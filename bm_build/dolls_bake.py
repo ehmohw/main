@@ -16,6 +16,7 @@ HEIGHT = 18.0                       # (units; Emma's doll stands about 18.6 with
 HEAD = ('head', 'face', 'eyes', 'jaw', 'hat', 'hair', 'crown', 'helm')          # (a part's name past its prefix starts with one of these)
 LEGS = ('leg', 'foot', 'boot')
 WEAPON = ('trident', 'spear', 'scythe', 'harpoon', 'gun', 'mace', 'tend')    # (not counted in the doll's height: it would only shrink him)
+DECAL = 0.15                        # (3.2f: how far a one-faced plate - a face, eyes - is lifted proud of what it's painted on, doll units)
 TINY = 0.12                         # (an element thinner than this in every direction, once shrunk, is dropped - a speck the eye can't find)
 
 
@@ -93,9 +94,11 @@ def bake(rp, parts, kh=1.55, kb=0.82, kl=0.62, groups=None, neck=None, hip=None,
     grows from and the legs shorten to (default: the lowest head part's joint, the highest leg part's)."""
     RyPI = _ry(math.pi)
     G = {m: (groups or {}).get(m, group(m)) for m, *_ in parts}
+    hp = [t for m, t, *_ in parts if G[m] == 'head']
+    low = min(hp, key=lambda t: t[1]) if hp else (0.0, 0.0, 0.0)
+    hx, hz = float(low[0]), float(low[2])                          # (where the neck is, across and forward - see warp())
     if neck is None:
-        hs = [t[1] for m, t, *_ in parts if G[m] == 'head']
-        neck = min(hs) if hs else None
+        neck = float(low[1]) if hp else None
     if hip is None:
         ls = [t[1] for m, t, *_ in parts if G[m] == 'legs']
         hip = max(ls) if ls else None
@@ -116,7 +119,14 @@ def bake(rp, parts, kh=1.55, kb=0.82, kl=0.62, groups=None, neck=None, hip=None,
             c0 = np.array(necks[g], dtype=float); h0 = np.array([0, hip0, 0.0]); h1 = np.array([0, hip1, 0.0])
             return kh, c0, h1 + kb * (c0 - h0)
         if g == 'legs': return kl, gnd, gnd                                                      # (about the ground)
-        if g == 'head' and neck is not None: return kh, np.array([0, neck, 0.0]), np.array([0, neck1, 0.0])
+        if g == 'head' and neck is not None:
+            # (3.2f, the owner: Nia's, Henry's and Bender's heads came off on the monument - the head grew about a point on the
+            #  centre line (0, neck, 0), and a four-legged follower's head is well forward of it: grown 1.55x away from that point
+            #  while the body shrank toward it, a gap opened at the neck. The head now grows about its OWN neck - the lowest head
+            #  part's joint, forward and all - and that point goes where the body's warp takes it (as the 'head:<name>' groups do).
+            #  An upright follower's neck is on the centre line already: the same as before.)
+            c0 = np.array([hx, neck, hz]); h0 = np.array([0, hip0, 0.0]); h1 = np.array([0, hip1, 0.0])
+            return kh, c0, h1 + kb * (c0 - h0)
         return kb, np.array([0, hip0, 0.0]), np.array([0, hip1, 0.0])
     raw, textures = [], {}
     for i, (mid, tr, L, R, sc) in enumerate(parts):
@@ -179,6 +189,12 @@ def bake(rp, parts, kh=1.55, kb=0.82, kl=0.62, groups=None, neck=None, hip=None,
         if max(abs(sz)) < TINY: continue
         qm = to_model(q)
         fr, to = qm + a * sig * S, qm + b * sig * S
+        # (3.2f, the owner: faces missing on the monument (Neighbor's) - a face or eyes plate lies a hair in front of the head it is
+        #  painted on; scaled down and turned, that hair was lost and it sank behind the head. A one-faced plate - a decal: a face,
+        #  eyes, a mouth, a mark - is lifted DECAL proud along the way it faces, in its own frame (its turn still about qm))
+        if len(faces) == 1:
+            nrm = {'north': (0, 0, -1), 'south': (0, 0, 1), 'west': (-1, 0, 0), 'east': (1, 0, 0), 'down': (0, -1, 0), 'up': (0, 1, 0)}[next(iter(faces))]
+            fr, to = fr + DECAL * np.array(nrm), to + DECAL * np.array(nrm)
         el = {'from': [round(v, 4) for v in fr], 'to': [round(v, 4) for v in to], 'faces': faces}
         x, y, z = _euler(Rt)
         if max(abs(x), abs(y), abs(z)) > 1e-3:

@@ -126,13 +126,40 @@ def fix_model(assets, m):
                 if not _differ(assets, m, ea, eb, fn, (pa + pb) / 2, ov, o):
                     continue
                 aa, ab = _area(ea, o), _area(eb, o)
-                j = ia if aa < ab else ib if ab < aa else max(ia, ib)          # (the smaller - the detail - comes forward)
+                if aa != ab:
+                    j = ia if aa < ab else ib                                    # (the smaller - the detail - comes forward)
+                elif pa != pb:
+                    # (3.2f, the owner: the Suitcase's and the Book's eyes were gone - the eyes a plate the same size as the face,
+                    #  laid just in front of it; a tie went to the later element, and that was the face, pushed out over them.
+                    #  Same size: the one already in front stays in front - the layering the art meant)
+                    j = (ib if pb > pa else ia) if fn in POS else (ia if pa < pb else ib)
+                else:
+                    j = max(ia, ib)
                 out = PUSH if fn in POS else -PUSH
                 if not _shift(els[j], fn, out):                                  # (past the model's bounds: the other steps back)
                     j = ib if j == ia else ia
                     if not _shift(els[j], fn, -out):
                         continue
                 moved.add((j, fn))
+                # (3.2f, the owner: the Suitcase's and the Book's eyes were gone - the face plate, a hair in front of the case,
+                #  was pushed out by PUSH, straight past the eyes laid just in front of it. What sits in front of the moved face
+                #  (overlapping it, within the push) is carried out with it by the same amount, so the stack keeps its order)
+                old = (pa if j == ia else pb); new = old + out
+                lo_, hi_ = (old, new + ZTOL) if out > 0 else (new - ZTOL, old)
+                ej = els[j]
+                for pc, ic in L:
+                    if ic == j or (ic, fn) in moved or not (lo_ < pc <= hi_ if out > 0 else lo_ <= pc < hi_):
+                        continue
+                    if (pc - old) * out <= 0:
+                        continue                                                      # (behind it: left where it is)
+                    ec = els[ic]
+                    if abs(ec['to'][ax] - ec['from'][ax]) > 0.1:
+                        continue                                                      # (only a decal plate - eyes, a mouth, a mark - is carried)
+                    ovc = [(max(min(ej['from'][k], ej['to'][k]), min(ec['from'][k], ec['to'][k])),
+                            min(max(ej['from'][k], ej['to'][k]), max(ec['from'][k], ec['to'][k]))) for k in o]
+                    # (to a full PUSH in front of the moved face's new plane - a hair in front would still fight)
+                    if all(hi - lo > MIN for lo, hi in ovc) and _shift(ec, fn, round(new + out - pc, 4)):
+                        moved.add((ic, fn))
     return len(moved)
 
 
