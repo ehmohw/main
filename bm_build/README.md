@@ -21,6 +21,15 @@ New structures only generate in **chunks that haven't been explored yet**. Fly o
 
 Without the resource pack, the tokens, keys, hats and rats show as missing textures. Everything still works.
 
+## New in 3.2f: the guides' eyes, and the monument's dolls fixed
+
+- **The Suitcase and the Little Handbook have their eyes again.** Their eyes are a separate plate laid just in front of the face. While building the resource pack, the pass that stops faces flickering against each other moved the face plate forward, past the eyes, which then sat hidden behind it. The pass now carries any plate stacked in front of a face it moves (eyes, a mouth, a marking) along with it, so the layering stays as drawn. When two plates are the same size, the one already in front stays in front. The Wisp and the Butterfly have no eyes by design.
+- **The Fifty's dolls look right.**
+  - **Nia, Henry and Bender** have their heads back on. A doll's head is grown big for the chibi look, but it was grown from a point on the body's centre line. A four-legged follower's head sits well forward of that, so it drifted away from the body. Each head now grows from its own neck.
+  - **Neighbor has his face back.** A face plate lies a hair in front of the head it's painted on. Shrunk down to doll size, that hair was lost and the face sank behind the head. Face and eye plates are now set slightly proud of what they're painted on.
+  - The same dolls are the ones Cecil sells and the ones in display cases, so those are fixed too.
+- **Behind the scenes:** every one of the 63 dolls in the pack was rendered front and side, as the monument places them, and checked.
+
 ## New in 3.2e: form items always come back, and Nullify stops shaking the screen
 
 - **Fixed: handing a follower the other form item could lose the one it held.** Give a Wraithfire Heart to a follower holding an Ethereal Gem (or the other way round), and it handed the old item back *before* taking the new one from your hand. With a full inventory there was no room, so the old item dropped at your feet with no message. Now the new item leaves your hand first, and the old one goes into the slot it leaves. This was wrong for every follower with both forms: the Gem of Creativity, Bender, Mr. Capshun, Celi, Democratus, Donado, the Eraser, the Keeper of Bonds, the Arachno-Lantern, Leo, the Bound Sovereign, Pearlman and Apophiss. Each one now tells you it gave the item back.
