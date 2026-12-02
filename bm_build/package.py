@@ -32,7 +32,7 @@ zipdir(root + '/out_p2/BlackMarket_DP', dist + '/BlackMarket_DP.zip', [(root + '
 zipdir(root + '/out_p2/BlackMarket_RP', dist + '/BlackMarket_RP.zip')
 with zipfile.ZipFile(dist + '/BlackMarket_source.zip', 'w') as z:
     for base, dirs, files in os.walk(root):
-        dirs[:] = sorted(d for d in dirs if d not in ('out', 'out_p2', 'dist', '__pycache__'))
+        dirs[:] = sorted(d for d in dirs if d not in ('out', 'out_p2', 'dist', '__pycache__', 'build', 'run', '.gradle', 'node_modules'))     # (3.2h: the mod's build, test server and Gradle cache too)
         for f in sorted(files):
             p = os.path.join(base, f); add(z, p, 'bm_build/' + os.path.relpath(p, root))
 open(dist + '/SHA1.txt', 'w').write(f"BlackMarket_RP.zip  {sha(dist + '/BlackMarket_RP.zip')}\n")
@@ -41,4 +41,13 @@ for _pk in ('BlackMarket_DP', 'BlackMarket_RP'):               # (and the zips h
     _n = sum(len(fs) for _b, _d, fs in os.walk(f'{root}/out_p2/{_pk}'))
     _z = len([i for i in zipfile.ZipFile(f'{dist}/{_pk}.zip').infolist() if not i.filename.startswith('README')])
     assert _z == _n, f'{_pk}.zip holds {_z} files, the build {_n}'
+# (3.2h) THE COMPANION MOD: one jar carrying the two zips just written (mod/build.gradle reads them from dist), named for the version
+import re as _re, subprocess as _sp
+_ver = _re.search(r"VERSION2 = 'v([^']+)'", open(root + '/gen_dp.py').read()).group(1)
+if os.environ.get('BM_NO_MOD') != '1':
+    _env = dict(os.environ, JAVA_HOME=os.environ.get('JAVA_HOME', '/usr/lib/jvm/java-25-openjdk-amd64'))
+    _r = _sp.run(['./gradlew', '--no-daemon', '--max-workers=1', '-q', 'build'], cwd=root + '/mod', env=_env, capture_output=True, text=True)
+    assert _r.returncode == 0, 'the companion mod did not build:\n' + _r.stdout[-3000:] + _r.stderr[-3000:]
+    shutil.copy(f'{root}/mod/build/libs/bmcompanion-{_ver}.jar', f'{dist}/BlackMarket_Companion-{_ver}.jar')
+    print(f'BlackMarket_Companion-{_ver}.jar  {os.path.getsize(dist + f"/BlackMarket_Companion-{_ver}.jar") // 1048576} MB')
 print(open(dist + '/SHA1.txt').read())

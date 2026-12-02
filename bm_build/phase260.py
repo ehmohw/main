@@ -134,7 +134,7 @@ def merge_words(vs):
 
 # (a main-menu button that's a setting - it goes to the Settings page; everything else stays where it was)
 SETTING = re.compile(r'(Companion size|Full size|^Gifts\b|Ophanim|^Form\b|Form: on|form: on|Element:|^Give back|^Take back|Living / ghostly|Casual / regal|'
-                     r'Gentry / chibi|Unbound / Bound|Grown / Little)', re.I)     # (3.1j: any case; Full size and Gifts too)
+                     r'Gentry / chibi|Unbound / Bound|Grown / Little|^Art skin)', re.I)     # (3.2g: the Gem's art skin)     # (3.1j: any case; Full size and Gifts too)
 SHORT = {'Take back the Ethereal Gem / Wraithfire Heart': 'Take back the gem / heart', 'Ethereal / Wraithfire Form: on / off': 'Ethereal / Wraithfire form'}
 # (3.0p) followers met outside the roster (phase125.WHO) - their bm:met/ key: (name, colour, the Handbook's hint)
 MET_EXTRA = {'escort': ('The Skiff Escort', '#9ad0ff', 'A Vorn Dreadnought\'s reactor, beaten on an invasion night.')}

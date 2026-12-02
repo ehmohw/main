@@ -106,7 +106,10 @@ class C(RP.Cfg):
     INTRO = [T('The Gem of Creativity', CG_C, bold=True), T(' - it made every Buddy there is. ', 'gray'), T('It can\'t talk; it shows you how it feels :)', 'white')]
     # (3.0a: its forms - shown only while it holds the Ethereal Gem or a Wraithfire Heart; _forms words them for the one it holds)
     BUTTONS = ((3, 'Its form: on / off', 'Wear the form - or be its own self.', 'p231/eth/toggle'),
-               (6, 'Take it back', 'It gives back what you gave it - and is its own self again.', 'p231/eth/take'))
+               (6, 'Take it back', 'It gives back what you gave it - and is its own self again.', 'p231/eth/take'),
+               # (3.2g: the art skin - the owner's drawing: on by default, off for the plain gem; and over its forms, if you like)
+               (7, 'Art skin: on / off', 'Its look from the story art - painted sides, glass wings, a crown of shards and confetti. Off: the plain gem.', 'p231/sk/skin'),
+               (10, 'Art skin over forms: on / off', 'Wear the art skin in its Ethereal and Wraithfire Forms too (their powers stay the same).', 'p231/sk/forms'))
     BURST = ['particle minecraft:end_rod ~ ~1 ~ 0.4 0.4 0.4 0.03 12', 'particle minecraft:dust{color:[0.4,1.0,0.7],scale:1.2} ~ ~1 ~ 0.4 0.4 0.4 0 10']
     FADE_SOUND = 'playsound minecraft:block.amethyst_block.chime neutral @a[distance=..20] ~ ~ ~ 1 1.4'
     SUMMON_EXTRA = ['playsound minecraft:block.amethyst_cluster.place neutral @a[distance=..24] ~ ~ ~ 1 1.2']
@@ -192,7 +195,7 @@ def rp(R):
 
     def faces(R2):                                       # (3.0a: each form's head - every emoticon, as its own form's head picks them)
         mdl = lambda n: {'type': 'minecraft:model', 'model': f'bm:item/{n}'}
-        for sfx in A.FORMS:
+        for sfx in A.LOOKS:
             R2.wj(f'assets/bm/items/cg_head{sfx}.json', {'model': {'type': 'minecraft:select', 'property': 'minecraft:custom_model_data', 'index': 0,
                                                                       'cases': [{'when': e, 'model': mdl(f'cg_head_x{C.FACE[e]}{sfx}' if C.FACE[e] else f'cg_head{sfx}')}
                                                                                 for e in C.EXPR], 'fallback': mdl(f'cg_head{sfx}')}})
@@ -604,12 +607,29 @@ def _forms(G, X):
                       f'execute as @a {mine} if score @s bm.cgfo matches 1 run scoreboard players operation #cgf bm.rng = @s bm.cgel'])
     dress = G.FUNCS['p231/dress']
     assert dress[0] == 'scoreboard players set #wk bm.rng 0', dress[0]          # (no rigpet FORM: the wardrobe's look is all it did)
-    lines = ['function bm:p231/eth/f']
+    # (3.2g) the look it wears, #cgs: the form's (#cgf) - or the ART SKIN (20), its owner's choice: on unless they've turned it off
+    #  (tag bm.cgplain), over a form only if they've asked (bm.cgskf 1). Only the look: what it can do still follows #cgf.
+    lines = ['function bm:p231/eth/f', 'scoreboard players operation #cgs bm.rng = #cgf bm.rng',
+             f'execute as @a {mine} unless entity @s[tag=bm.cgplain] if score #cgs bm.rng matches 0 run scoreboard players set #cgs bm.rng 20',
+             f'execute as @a {mine} unless entity @s[tag=bm.cgplain] if score @s bm.cgskf matches 1.. if score #cgs bm.rng matches 10..11 run scoreboard players set #cgs bm.rng 20']
     for p in A.PARTS:
-        lines.append(f'execute if score #cgf bm.rng matches 0 as {psel(p)} run data modify entity @s item.components."minecraft:item_model" set value "bm:cg_{p}"')
-        for n, (_i, _nm, _c, sfx) in GIVE.items():
-            lines.append(f'execute if score #cgf bm.rng matches {n} as {psel(p)} run data modify entity @s item.components."minecraft:item_model" set value "bm:cg_{p}{sfx}"')
+        lines.append(f'execute if score #cgs bm.rng matches 0 as {psel(p)} run data modify entity @s item.components."minecraft:item_model" set value "bm:cg_{p}"')
+        for n, sfx in [(n, sfx) for n, (_i, _nm, _c, sfx) in GIVE.items()] + [(20, A.ART)]:
+            lines.append(f'execute if score #cgs bm.rng matches {n} as {psel(p)} run data modify entity @s item.components."minecraft:item_model" set value "bm:cg_{p}{sfx}"')
     dress[0:0] = lines
+
+    # ---- (3.2g) the art skin's two switches (yours, as the Gem's owner; its Settings page): written so phase260 shows their state -
+    #  the skin a tag that means OFF (bm.cgplain), the forms a score that means ON (bm.cgskf)
+    G.FUNCS['load'][-1:-1] = ['scoreboard objectives add bm.cgskf dummy']
+    G.OBJECTIVES += ['bm.cgskf']
+    re_dress = ['scoreboard players operation #me bm.pid = @s bm.pid', f'{gem_of_me} function bm:p231/eth/redress', f'{gem_of_me} function bm:p231/eth/puff']
+    fn('p231/sk/skin', ['execute if entity @s[tag=bm.cgplain] run return run function bm:p231/sk/skin_on', 'tag @s add bm.cgplain'] + re_dress +
+       [csay('(the Gem folds its wings away and is a plain gem again: c:)')])
+    fn('p231/sk/skin_on', ['tag @s remove bm.cgplain'] + re_dress + [csay('(the Gem shakes out its glass wings, confetti everywhere: ^-^)')])
+    fn('p231/sk/forms', ['execute if score @s bm.cgskf matches 1.. run return run function bm:p231/sk/forms_off', 'scoreboard players set @s bm.cgskf 1'] + re_dress +
+       ['execute if entity @s[tag=bm.cgplain] run ' + say('Its forms will wear the art skin - once the art skin is on.', CG_LINE),
+        'execute unless entity @s[tag=bm.cgplain] run ' + csay('(the Gem keeps its painted look, whatever form it takes: :D)')])
+    fn('p231/sk/forms_off', ['scoreboard players set @s bm.cgskf 0'] + re_dress + [csay('(the Gem will wear each form\'s own look again: c:)')])
     # (as the Gem, at it) dressed again, now
     fn('p231/eth/redress', ['scoreboard players operation #me bm.pid = @s bm.pid',
                             f'execute as @e[type=minecraft:item_display,tag=bm.cgp_pet,tag=!bm.cgfade] {mine} run tag @s add {sel}',

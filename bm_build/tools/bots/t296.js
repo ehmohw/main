@@ -115,6 +115,20 @@ runT({ W: 'gem', NAME: 'The Gem of Creativity', ab: 'cg', q: 'cq', pfx: 'p231', 
       return !!hb; };
     await run('scoreboard players set TestRat bm.cgel 0'); await run('scoreboard players set TestRat bm.cgfo 0');
     for (const i of ['ethereal_gem', 'wraithfire_heart']) await run(`clear TestRat *[minecraft:custom_data~{bm:"${i}"}]`);
+    // (3.2g) THE ART SKIN (the owner's drawing): worn by default; its ⚙ Settings turns it off for the plain gem, and on again
+    const settings = async () => { await sneakMenu(0); await A.press(/Settings/); await sleep(400); return true; };
+    const plainTag = async () => (await cnt('@a[name=TestRat,tag=bm.cgplain]')) === 1;
+    await run('tag TestRat remove bm.cgplain'); await run('scoreboard players set TestRat bm.cgskf 0');      // (stage: a player who never touched it)
+    await sneakMenu(0); await A.click(/Send .* home/); await sleep(1200); await use(0); await wait(4000, async () => (await cnt(PET)) === 1); await sleep(1500);
+    ok('THE ART SKIN - worn by default: every part the art twin (painted sides, glass wings and crown, confetti)', (await all('_a')).ok, (await all('_a')).m);
+    ok('...its ⚙ Settings: "Art skin: on" and "Art skin over forms: off"', await settings() &&
+       A.buttons().some(b => /Art skin: on/.test(b.label)) && A.buttons().some(b => /Art skin over forms: off/.test(b.label)), A.buttons().map(b => b.label).join(' | '));
+    await A.press(/^Art skin: /); await sleep(1200);
+    ok('...pressed: the plain gem (yours: tag bm.cgplain), and the page says off', await plainTag() && (await all('')).ok &&
+       A.buttons().some(b => /^Art skin: off/.test(b.label)), (await all('')).m);
+    await A.press(/^Art skin: /); await sleep(1200);
+    ok('...pressed again: the art skin back', !(await plainTag()) && (await all('_a')).ok, (await all('_a')).m);
+    await A.press(/^Art skin: /); await sleep(1200);                           // (off again: the plain gem, for the forms' own checks)
     ok('ITS FORMS - in its own form: its own models, the wings a speck', (await all('')).ok, (await all('')).m);
     await run('loot replace entity TestRat hotbar.5 loot bm:items/ethereal_gem'); A.chats.length = 0; A.bars.length = 0;
     ok('...right-clicked holding the Ethereal Gem: it keeps it (yours no more; bm.cgel 10, worn)',
@@ -129,13 +143,21 @@ runT({ W: 'gem', NAME: 'The Gem of Creativity', ab: 'cg', q: 'cq', pfx: 'p231', 
     ok('...its PRISM in the form hits harder (7, not 5)', await wait(5000, async () => (await hp('bm.trpe')) < 300) && (await hp('bm.trpe')) <= 294, String(await hp('bm.trpe')));
     await run(`${O}kill @e[tag=bm.trpz]`); await calm(); await sleep(1500);
     // (3.0i moved the form switch and the take-back to its ⚙ Settings page)
-    const settings = async () => { await sneakMenu(0); await A.press(/Settings/); await sleep(400); return true; };
     ok('its ⚙ Settings, while it holds one: the form on / off, and take it back', await settings() &&
        A.buttons().some(b => /Ethereal \/ Wraithfire form/.test(b.label)) && A.buttons().some(b => /Take back the gem \/ heart/.test(b.label)), A.buttons().map(b => b.label).join(' | '));
     await A.press(/Ethereal \/ Wraithfire form/); await sleep(1200);
     ok('...Ethereal Form: off - its own models again (the gem kept)', (await score('bm.cgfo')) === 0 && (await score('bm.cgel')) === 10 && (await all('')).ok, (await all('')).m);
     await settings(); await A.press(/Ethereal \/ Wraithfire form/); await sleep(1200);
     ok('...and on - the Ethereal twins', (await score('bm.cgfo')) === 1 && (await all('_e')).ok, (await all('_e')).m);
+    // (3.2g) the art skin over a form: only when asked
+    await settings(); await A.press(/^Art skin: /); await sleep(1200);
+    ok('...the art skin on again: the Ethereal Form keeps its own look (not asked to)', !(await plainTag()) && (await all('_e')).ok, (await all('_e')).m);
+    await settings(); await A.press(/Art skin over forms/); await sleep(1200);
+    ok('..."Art skin over forms" on: the art twins, in the Ethereal Form (bm.cgskf 1)', (await score('bm.cgskf')) === 1 && (await all('_a')).ok, (await all('_a')).m);
+    ok('...the form\'s power is still the form\'s: it holds the Ethereal Gem, worn', (await score('bm.cgel')) === 10 && (await score('bm.cgfo')) === 1);
+    await settings(); await A.press(/Art skin over forms/); await sleep(1200);
+    ok('...and off: the Ethereal twins again', (await score('bm.cgskf')) === 0 && (await all('_e')).ok, (await all('_e')).m);
+    await settings(); await A.press(/^Art skin: /); await sleep(1200);
     await sneakMenu(0); await A.click(/Send .* home/); await sleep(1200); await use(0); await wait(4000, async () => (await cnt(PET)) === 1); await sleep(1500);
     ok('...sent home and called again: still Ethereal', (await cnt(PET)) === 1 && (await all('_e')).ok, (await all('_e')).m);
     await run('loot replace entity TestRat hotbar.5 loot bm:items/wraithfire_heart'); A.chats.length = 0;
@@ -154,4 +176,5 @@ runT({ W: 'gem', NAME: 'The Gem of Creativity', ab: 'cg', q: 'cq', pfx: 'p231', 
     await sneakMenu(0);
     ok('...and its menu has no form buttons now', !A.buttons().some(b => /Form: on|Take back the/.test(b.label)), A.buttons().map(b => b.label).join(' | '));
     await run('clear TestRat *[minecraft:custom_data~{bm:"wraithfire_heart"}]'); await sleep(800);
+    await run('tag TestRat remove bm.cgplain');                                 // (the art skin back on, as a new player has it)
   } });

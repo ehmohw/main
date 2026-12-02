@@ -21,6 +21,18 @@ New structures only generate in **chunks that haven't been explored yet**. Fly o
 
 Without the resource pack, the tokens, keys, hats and rats show as missing textures. Everything still works.
 
+## New in 3.2h: the Gem of Creativity's art skin, and the companion mod
+
+- **The Gem of Creativity wears your drawing now.** Its new default look comes from the story art: each side painted its own colour (cyan, lavender, pink, crimson, red, gold, yellow-green, green) with wet paint dripping and a few sparkles, the rainbow swirl on its table with its notes drifting in it, a silver edge on every facet, a crown of pale glass shards, long glassy wings in aqua and blush, and a ring of confetti cubes over its crown. Its faces are its emoticons, as ever.
+- **Two switches on its ⚙ Settings page** (yours alone, as its owner):
+  - **Art skin: on / off.** Off is the plain gem it always was.
+  - **Art skin over forms: on / off** (off unless you turn it on). With it on, the Gem keeps the art skin in its Ethereal and Wraithfire Forms too. The forms' powers stay exactly the same; only the look changes.
+- **The Black Market Companion mod (Fabric 26.3)** is one jar that carries both the datapack and the resource pack.
+  - **The world keeps its own copy.** On every start, the mod makes sure the world's `datapacks` folder has the Black Market datapack, putting one in or updating an older one in place (under the same file name, so it stays enabled). On a dedicated server this happens before the world loads, so the first start just works. A newer copy you put there yourself is left alone.
+  - **Removing the mod never touches your world.** The datapack it put in the world stays, and the world runs exactly as a plain datapack install. This was tested on a real Fabric server: a fresh world, the mod removed, an older copy updated, a newer copy kept.
+  - **Players with the mod** get the resource pack built in, switched on by default.
+  - The separate datapack and resource pack zips are still in every release.
+
 ## New in 3.2g: the characters sound like themselves
 
 Their lines now follow the voices set out in the story document and the companion guide. Nothing about the story, the bosses or who lives changed: only what people say.

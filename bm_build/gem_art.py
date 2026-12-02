@@ -139,6 +139,7 @@ def textures():
     for key, txt in EMOTES:
         T[f'cg_emo_{key}'] = emote_texture(txt)
     T.update(form_textures())
+    T.update(art_textures())
     return T
 
 
@@ -240,12 +241,13 @@ def gem_elements(cut=None, tex=('cg_crown', 'cg_pav', 'cg_table'), rim=None, glo
     tc, tp, tt = tex
     els = []
     g = octagon(dims=dims); tb = octagon(TK, dims); cu = octagon(0.14, dims)
+    pick = lambda t, i: t[i] if isinstance(t, (list, tuple)) else t     # (3.2g: a texture per facet - the art skin's painted sides)
     for i in range(8):
         j = (i + 1) % 8
         mid = np.array([(g[i][0] + g[j][0]) / 2, (g[i][1] + g[j][1]) / 2, 0.0])
-        els += facet((*g[i], ZG), (*g[j], ZG), (*tb[j], ZT_), (*tb[i], ZT_), tc, out=mid + [0, 0, -3])       # the crown
-        els += facet((*g[i], -ZG), (*g[j], -ZG), (*cu[j], ZC_), (*cu[i], ZC_), tp, out=mid + [0, 0, 3])      # the pavilion
-        gp = plate((*g[i], -ZG), (*g[j], -ZG), (*g[j], ZG), (*g[i], ZG), rim[0] if rim else tc, t=0.1, out=mid)   # the girdle
+        els += facet((*g[i], ZG), (*g[j], ZG), (*tb[j], ZT_), (*tb[i], ZT_), pick(tc, i), out=mid + [0, 0, -3])       # the crown
+        els += facet((*g[i], -ZG), (*g[j], -ZG), (*cu[j], ZC_), (*cu[i], ZC_), pick(tp, i), out=mid + [0, 0, 3])      # the pavilion
+        gp = plate((*g[i], -ZG), (*g[j], -ZG), (*g[j], ZG), (*g[i], ZG), rim[0] if rim else pick(tc, i), t=0.1, out=mid)   # the girdle
         if rim and rim[1]: gp['light_emission'] = rim[1]
         els.append(gp)
     step = 0.5                                     # the table: flat, face-on, sliced in rows to the octagon
@@ -309,6 +311,8 @@ def models():
     for p_ in WINGS:                                   # (3.0a: the wings - nothing to see in its own form, a speck at the joint)
         part(f'cg_{p_}', [{'from': [7.99, 7.99, 7.99], 'to': [8.01, 8.01, 8.01], 'faces': {'north': {'uv': [0, 0, 1, 1], 'texture': '#cg_glint'}}}])
     for name, els in form_models().items():
+        part(name, els)
+    for name, els in art_models().items():
         part(name, els)
     return M
 
@@ -382,6 +386,8 @@ DRAFT = ['idle_a', 'idle_b', 'walk_1', 'run_1', 'jump', 'sit_a', 'sit_b', 'sit_c
 import rigkit as _RK
 
 FORMS = ('_e', '_w')
+ART = '_a'                                       # (3.2g: the art skin - the owner's drawing; phase231 wears it by default)
+LOOKS = FORMS + (ART,)                           # (every suffixed set of parts: the forms, and the art skin)
 FORM_CUT = (5.4, 9.0, 2.9, -2.5, 4.3)            # (W, H, C, ZT, ZC)
 DY = FORM_CUT[1] - H                             # (2.0: its heart lifted, so its point hovers where the plain gem's does)
 HALO_RF, HALO_UP = 7.0, 21.0                     # (a form's halo: over its crown, clear of every point and wing in every pose)
@@ -463,19 +469,20 @@ def wing_elements(form, side=1):
     """a wing (side 1: his right, +x; -1: his left), from its joint: diamond blades ('_e') or feathers of wraith fire ('_w')"""
     o, up, n = _plane(side)
     W3 = lambda uv, lift=0.0: tuple(o[i] * uv[0] + up[i] * uv[1] + n[i] * lift for i in range(3))
-    e = form == '_e'
+    e = form in ('_e', ART)
+    art = form == ART
     els = []
-    for (a, b, w), (k, _c) in zip(FEATHERS, GEMS5):
+    for j, ((a, b, w), (k, _c)) in enumerate(zip(FEATHERS, GEMS5)):
         pts = []
         for f in (0.0, 0.35, 0.65, 0.86, 1.0):
             u_ = (a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f)
             if not e: u_ = (u_[0], u_[1] + 2.2 * f * f)                    # (a flame's feather curls up at its tip)
             pts.append(W3(u_, -0.15 - 0.12 * len(els) / 9))               # (just behind the arm, each a little behind the last)
-        els += blade(pts, w, n, f'cg_ew_{k}' if e else 'cg_wf_flame', 7 if e else 12, 11 if e else 15, t=0.45)
+        els += blade(pts, w * (1.15 if art else 1.0), n, f'cg_a_w{j + 1}' if art else f'cg_ew_{k}' if e else 'cg_wf_flame', 7 if e else 12, 11 if e else 15, t=0.45)
     arm = [W3(p, 0.2) for p in ARM]
     for i in range(len(arm) - 1):                                          # (the arm: the leading edge, in front of the blades)
-        els.append(_box(arm[i], arm[i + 1], 1.9 - 0.4 * i, 'cg_e_spike' if e else 'cg_wf_flame', 9 if e else 14, ext=0.3))
-    els.append(_box(W3((-0.4, -0.6), 0.2), W3((0.9, 0.7), 0.2), 2.4, 'cg_e_spike' if e else 'cg_wf_flame', 10 if e else 14))   # (the knot at its root)
+        els.append(_box(arm[i], arm[i + 1], 1.9 - 0.4 * i, 'cg_a_rim' if art else 'cg_e_spike' if e else 'cg_wf_flame', 9 if e else 14, ext=0.3))
+    els.append(_box(W3((-0.4, -0.6), 0.2), W3((0.9, 0.7), 0.2), 2.4, 'cg_a_rim' if art else 'cg_e_spike' if e else 'cg_wf_flame', 10 if e else 14))   # (the knot at its root)
     return els
 
 
@@ -487,8 +494,8 @@ def crown_elements(form):
         y0 = DY + (Hf if abs(x) <= Wf - Cf else Hf - Cf * 1.2 * (abs(x) - (Wf - Cf)) / Cf) - drop - 0.6
         a = math.radians(lean)
         A0, B0 = (x, y0, 0.0), (x + math.sin(a) * L, y0 + math.cos(a) * L, 0.0)
-        if form == '_e':
-            els += crystal(A0, B0, 1.5 if x == 0 else 1.2, 'cg_e_spike', light=9, tip_light=12)
+        if form in ('_e', ART):
+            els += crystal(A0, B0, 1.5 if x == 0 else 1.2, 'cg_e_spike' if form == '_e' else 'cg_a_glass', light=9, tip_light=12)
         else:
             mid = ((A0[0] + B0[0]) / 2 + 0.35 * (1 if x >= 0 else -1), (A0[1] + B0[1]) / 2, 0.0)
             els += [_box(A0, mid, 2.2 if x == 0 else 1.8, 'cg_wf_flame', 15, ext=0.2), _box(mid, B0, 1.3 if x == 0 else 1.0, 'cg_wf_flame', 15, ext=0.2)]
@@ -869,3 +876,105 @@ SHINY_PICK = 'harlequin'
 SHINY_TEX, SHINY_W = SHINY_OPTIONS[SHINY_PICK][1]
 SHINY_TEX = dict(SHINY_TEX, **SHINY_W)                  # (phase138 paints the Wraithfire set on the shiny look too)
 LOOK_SHINY_ONLY = tuple(SHINY_W)                        # (...and only on it: phase138)
+
+
+# ==================================================================================================== (3.2g) THE ART SKIN
+# From the owner's drawing (the story branch's art/Gem of Creativity.png): the Gem as it is when it's free - the same tall cut as its
+# forms, each side PAINTED its own colour (wet paint still dripping, a few white sparkles), the rainbow swirl on its table with its
+# notes drifting in it, a silver rim on every edge, a crown of pale glass shards, long glassy wings (pale aqua and blush, edged in
+# silver) and, for its halo, a ring of CONFETTI cubes over its crown. Its faces are its emoticons, as ever. The wearer's choice (phase231:
+# on by default; off for the plain gem), and over its two forms only if they ask for it.
+# the eight sides, as octagon() lists them: its -x side first, which is on your RIGHT as it faces you (its front is -z). As drawn, seen
+# face-on: right red, upper right crimson, top pink, upper left lavender, left cyan, lower left green, bottom yellow-green, lower right gold
+ART_SIDES = ((214, 34, 16), (200, 28, 88), (240, 104, 236), (196, 136, 252), (88, 236, 250), (112, 240, 76), (156, 204, 8), (218, 182, 14))
+ART_WINGS = ((112, 214, 240), (246, 168, 160), (96, 190, 246), (160, 232, 240), (248, 150, 176))       # (aqua, blush, sky, frost, rose)
+CONFETTI = ((236, 40, 24), (30, 110, 236), (246, 220, 30), (40, 210, 40), (150, 60, 230))
+
+
+def _sparkle(px, x, y, size, col=(255, 255, 255, 255)):
+    for d in range(-size, size + 1):
+        for (u, v) in ((x + d, y), (x, y + d)):
+            if 0 <= u < 32 and 0 <= v < 32: px[u, v] = col
+
+
+def _art_side(rgb, dark=False, seed=0):
+    """a painted side: its colour, a lighter wash of wet paint running down from its top edge (drips of different lengths), a few
+    white sparkles; the pavilion's (dark) a shade deeper"""
+    S = 32
+    k = 0.72 if dark else 1.0
+    base = tuple(int(c * k) for c in rgb)
+    wash = tuple(min(255, int(c * k * 1.18 + 26)) for c in rgb)
+    im = Image.new('RGBA', (S, S), (*base, 255)); px = im.load()
+    rnd = np.random.RandomState(1000 + seed)
+    for x in range(S):                                       # (the wash, and its drips)
+        L = 6 + int(4 * math.sin(x * 0.7 + seed)) + (rnd.randint(4, 12) if rnd.rand() < 0.18 else 0)
+        for y in range(min(S, max(2, L))):
+            px[x, y] = (*wash, 255)
+    for y in range(S):                                       # (a soft shade down its far side)
+        for x in range(S - 6, S):
+            r, g, b, a = px[x, y]
+            f = 0.9 - 0.02 * (x - (S - 6))
+            px[x, y] = (int(r * f), int(g * f), int(b * f), 255)
+    for _ in range(3):
+        _sparkle(px, rnd.randint(4, 28), rnd.randint(10, 28), rnd.choice([1, 2]))
+    return im
+
+
+def _art_rim():
+    """bright silver"""
+    im = Image.new('RGBA', (16, 16)); px = im.load()
+    for y in range(16):
+        for x in range(16):
+            v = int(206 + 34 * math.sin((x + y) * 0.35))
+            px[x, y] = (v, v, min(255, v + 10), 255)
+    return im
+
+
+def _art_glass(top, bottom):
+    """pale glass: one tint to another along it, a white streak of light, a silver edge"""
+    im = Image.new('RGBA', (16, 16)); px = im.load()
+    for y in range(16):
+        for x in range(16):
+            f = (x + y) / 30
+            c = [int(top[i] * (1 - f) + bottom[i] * f) for i in range(3)]
+            if x - y in (3, 4): c = [int(v * 0.4 + 255 * 0.6) for v in c]
+            if x in (0, 15) or y in (0, 15): c = [int(v * 0.5 + 230 * 0.5) for v in c]
+            px[x, y] = (*c, 255)
+    return im
+
+
+def _confetti(rgb):
+    im = Image.new('RGBA', (16, 16), (*rgb, 255)); px = im.load()
+    for y in range(16):
+        for x in range(16):
+            if x < 5 or y < 5: px[x, y] = tuple(min(255, int(c * 1.25 + 30)) for c in rgb) + (255,)
+            if x > 11 or y > 11: px[x, y] = tuple(int(c * 0.7) for c in rgb) + (255,)
+    return im
+
+
+def art_textures():
+    T = {}
+    for i, rgb in enumerate(ART_SIDES):
+        T[f'cg_a_s{i}'] = _art_side(rgb, seed=i)
+        T[f'cg_a_p{i}'] = _art_side(rgb, dark=True, seed=10 + i)
+    T['cg_a_rim'] = _art_rim()
+    T['cg_a_glass'] = _art_glass((214, 240, 248), (246, 214, 222))
+    for j, rgb in enumerate(ART_WINGS):
+        T[f'cg_a_w{j + 1}'] = _art_glass(rgb, tuple(min(255, int(c * 0.9 + 40)) for c in ART_WINGS[(j + 1) % len(ART_WINGS)]))
+    for j, rgb in enumerate(CONFETTI):
+        T[f'cg_a_c{j + 1}'] = _confetti(rgb)
+    return T
+
+
+def art_models():
+    cut = FORM_CUT
+    M = {}
+    body = gem_elements(cut, tex=([f'cg_a_s{i}' for i in range(8)], [f'cg_a_p{i}' for i in range(8)], 'cg_table'), rim=('cg_a_rim', 6), glow=6)
+    M[f'cg_body{ART}'] = _lift(body) + crown_elements(ART)
+    M[f'cg_head{ART}'] = _lift(face_elements('smile', cut[3], 'cg_emo_'))
+    for key, _t in EMOTES[1:]:
+        M[f'cg_head_x{key}{ART}'] = _lift(face_elements(key, cut[3], 'cg_emo_'))
+    M[f'cg_halo{ART}'] = halo_elements(HALO_RF, 10, tuple(f'cg_a_c{j + 1}' for j in range(len(CONFETTI))), dy=HALO_UP, k=0.85, light=11)
+    M[f'cg_wing_r{ART}'] = wing_elements(ART, 1)
+    M[f'cg_wing_l{ART}'] = wing_elements(ART, -1)
+    return M

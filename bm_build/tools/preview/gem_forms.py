@@ -25,7 +25,7 @@ what = sys.argv[1].split(',') if len(sys.argv) > 1 else ['both', 'faces', 'wings
 I = A.POSES['idle_a']
 TEX = A.textures()
 NIGHT_BG, NIGHT_GRID = (16, 18, 34), (34, 38, 52)
-NAMES = {'': 'its own form', '_e': 'ETHEREAL', '_w': 'WRAITHFIRE'}
+NAMES = {'': 'its own form', '_e': 'ETHEREAL', '_w': 'WRAITHFIRE', '_a': 'ART SKIN'}
 ROOTS = {}
 
 
@@ -109,30 +109,30 @@ def tile(pose, sfx, view=(-30, 12), span=2.3, center=(0, 1.15, 0), size=330, tex
 
 
 def lineup(view, text, sub=None, night=False, size=640, pose=I, frame=0):
-    """its own form - a player - the Ethereal Form - the Wraithfire Form"""
+    """its own form - a player - the art skin (3.2g) - the Ethereal Form - the Wraithfire Form"""
     s = scene(night, frame)
-    for x, sfx in ((-1.9, ''), (0.75, '_e'), (2.85, '_w')):
+    for x, sfx in ((-2.9, ''), (0.25, '_a'), (2.15, '_e'), (4.05, '_w')):
         gem(s, pose, sfx, at=(x, 0, 0))
-    K.person(s, (-0.6, 0, 0.0))
-    return label(s.render(view, size=size, span=7.0, center=(0.55, 1.1, 0)), text, sub, night)
+    K.person(s, (-1.5, 0, 0.0))
+    return label(s.render(view, size=size, span=8.6, center=(0.55, 1.1, 0)), text, sub, night)
 
 
 if 'both' in what:
-    K.sheet([lineup('front', 'front', 'its own form - a player - Ethereal - Wraithfire'), lineup((-35, 12), 'three-quarter'), lineup('back', 'back (the wings at its back)'),
+    K.sheet([lineup('front', 'front', 'its own form - a player - the art skin - Ethereal - Wraithfire'), lineup((-35, 12), 'three-quarter'), lineup('back', 'back (the wings at its back)'),
              lineup((-62, 8), 'from its left, low')],
             OUT + '/gem_forms_both.png', cols=2, title='The Gem of Creativity - its own form, the Ethereal Form, the Wraithfire Form (beside a player)')
-    for sfx in ('_e', '_w'):
+    for sfx in A.LOOKS:
         K.sheet([tile(I, sfx, v, text=t, size=380, frame=(i * 7) % A.FRAMES) for i, (v, t) in enumerate(
             (('front', 'front'), ((-35, 12), 'front 3/4'), ('side', 'side'), ((145, 15), 'back 3/4'), ('back', 'back'), ((-30, 55), 'from above')))],
                 OUT + f'/gem_form{sfx}_turnaround.png', cols=3, title=f'The Gem of Creativity - {NAMES[sfx].capitalize()} Form, all round')
 
 if 'faces' in what:
-    for sfx in ('_e', '_w'):
+    for sfx in A.LOOKS:
         tiles = [tile(I, sfx, 'front', span=1.35, center=(0, 1.08, 0), size=210, text=t, face=k) for k, t in A.EMOTES]
         K.sheet(tiles, OUT + f'/gem_form{sfx}_faces.png', cols=7, title=f'{NAMES[sfx].capitalize()} Form - every emoticon on its table ({len(A.EMOTES)})')
 
 if 'wings' in what:
-    for sfx in ('_e', '_w'):
+    for sfx in A.LOOKS:
         names = ['idle_a', 'idle_b', 'conjure_up', 'conjure', 'jump', 'happy', 'walk_1', 'run_1', 'sit_b', 'sit_a', 'hurt', 'tired']
         tiles = [tile(A.POSES[n], sfx, (-30, 14), text=n, sub='lift %d, sweep %d' % A.WING_POSE.get(n, (0, 0)), frame=(i * 5) % A.FRAMES, size=300)
                  for i, n in enumerate(names)]
@@ -141,7 +141,7 @@ if 'wings' in what:
         K.sheet(tiles, OUT + f'/gem_form{sfx}_wings.png', cols=7, title=f'{NAMES[sfx].capitalize()} Form - its wings: beating at rest, spread to conjure and leap, folded back to walk and rest')
 
 if 'night' in what:
-    K.sheet([lineup('front', 'by night', 'its own form - a player - Ethereal - Wraithfire', night=True),
+    K.sheet([lineup('front', 'by night', 'its own form - a player - the art skin - Ethereal - Wraithfire', night=True),
              lineup((-35, 12), 'by night, 3/4', night=True),
              lineup((-35, 12), 'by night, spread (conjuring)', night=True, pose=A.POSES['conjure'])],
             OUT + '/gem_forms_night.png', cols=1, title='By night - the crystal points, the wings, the halo and its face glow; its facets don\'t')
@@ -173,7 +173,7 @@ if 'looks' in what:
     K.sheet(tiles, OUT + '/gem_forms_looks.png', cols=5, title='The looks on the Ethereal Form (swirl and shards recoloured); the Wraithfire Form keeps its own')
 
 if 'orbit' in what:
-    for sfx in ('_e', '_w'):
+    for sfx in A.LOOKS:
         N = 24; frames = []
         for k in range(N):
             deg = 360.0 * k / N
@@ -230,13 +230,13 @@ if 'clip' in what:
     U = A.RIG_SCALE / 16
     # (a wing's elements that meet the gem on purpose: each blade's first slab and spine, the arm's first box, the knot)
     ROOTS_OF = {}
-    for sfx in ('_e', '_w'):
+    for sfx in A.LOOKS:
         els = A.wing_elements(sfx, 1); nb = len(A.FEATHERS) * 7
         ROOTS_OF[sfx] = {i for i in range(nb) if i % 7 in (0, 1)} | {nb, len(els) - 1}
     lines = []
     names = [n for n in A.POSES if not n.startswith('swim_') or n in ('swim_0', 'swim_2', 'swim_4', 'swim_6')]
     worst = 0.0
-    for sfx in ('_e', '_w'):
+    for sfx in A.LOOKS:
         for n in names:
             pose = A.POSES[n]
             hits = {}
