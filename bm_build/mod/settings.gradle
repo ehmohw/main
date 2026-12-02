@@ -1,0 +1,19 @@
+pluginManagement {
+	repositories {
+		maven {
+			name = 'Fabric'
+			url = 'https://maven.fabricmc.net/'
+		}
+		maven { url = 'https://repo1.maven.org/maven2/' }   // (Maven Central's mirror: the main host rate-limits this proxy)
+		mavenCentral()
+		gradlePluginPortal()
+	}
+}
+
+rootProject.name = 'bmcompanion'
+
+dependencyResolutionManagement {
+	repositories {
+		maven { url = 'https://repo1.maven.org/maven2/' }
+	}
+}

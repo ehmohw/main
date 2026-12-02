@@ -1,0 +1,52 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+// The mod carries the pack's own version: VERSION2 in gen_dp.py (v3.2g -> 3.2g)
+def packVersion = (file('../gen_dp.py').text =~ /VERSION2 = 'v([^']+)'/)[0][1]
+version = packVersion
+
+repositories {
+	maven { url = 'https://repo1.maven.org/maven2/' }
+}
+
+loom {
+	splitEnvironmentSourceSets()
+	mods {
+		"bmcompanion" {
+			sourceSet sourceSets.main
+			sourceSet sourceSets.client
+		}
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+}
+
+// The packs ride inside the jar: the datapack as its zip (written out into each world's datapacks folder), the resource
+// pack unpacked as a built-in pack for players with the mod. Both come from ../dist - run package.py first.
+def dpZip = file('../dist/BlackMarket_DP.zip')
+def rpZip = file('../dist/BlackMarket_RP.zip')
+
+processResources {
+	inputs.property "version", packVersion
+	inputs.file dpZip
+	inputs.file rpZip
+	from(dpZip) { into 'bundled' }
+	from(zipTree(rpZip)) { into 'resourcepacks/blackmarket' }
+	filesMatching("fabric.mod.json") {
+		expand "version": packVersion
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 25
+}
+
+java {
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}

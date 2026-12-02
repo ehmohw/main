@@ -1,0 +1,20 @@
+{
+	"schemaVersion": 1,
+	"id": "bmcompanion",
+	"version": "${version}",
+	"name": "Black Market Companion",
+	"description": "The Black Market datapack and resource pack in one jar. The world keeps its own copy of the datapack, so removing the mod never touches your world.",
+	"license": "All-Rights-Reserved",
+	"environment": "*",
+	"entrypoints": {
+		"preLaunch": ["net.blackmarket.companion.EarlyInstall"],
+		"main": ["net.blackmarket.companion.BMCompanion"],
+		"client": ["net.blackmarket.companion.BMCompanionClient"]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
