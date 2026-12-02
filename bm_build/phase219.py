@@ -301,9 +301,9 @@ PAIRS = {
                     ('capshun', '"Do you ever wish you were 3D?"', 'pxleo', 'Never. I am exactly enough.')]),
     'fanart': ('capshun', 'pxemma', 'Fan Art', '#ff6ac8', 'Mr. Capshun and 8-Bit Emma - she wants to be drawn',
                [PREGEN, P('jump_boost')],
-               [('pxemma', 'Mr. Capshun! Draw me! DRAW ME!'), ('capshun', '"You\'re already drawn. Sixteen colours\' worth."')],
-               [('pxemma', 'Can I have a cool cape in the sequel?', 'capshun', '"I\'ll talk to the developers."'),
-                ('capshun', '[Mr. Capshun narrates: "She hopped. She bounced. She did NOT stop."]', 'pxemma', 'NEVER!')]),
+               [('pxemma', 'Mr. Capshun! Draw me! DRAW ME!'), ('capshun', '"You\'re already drawn. Sixteen colors\' worth."')],
+               [('pxemma', 'Can I have a cool cape in the sequel?', 'capshun', '"Ask the Gem. It does the making. I just do the talking."'),
+                ('capshun', '[Mr. Capshun narrates: "She hops. She bounces. She does NOT stop."]', 'pxemma', 'NEVER!')]),
 
     # ================================================================== and a few more that make sense
     'sharksailor': ('tul', 'bones', 'Shark and Sailor', '#7ab8d8', 'Tullius and Bones - the drowned captain and the shark who didn\'t eat him',

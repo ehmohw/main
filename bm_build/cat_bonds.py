@@ -145,13 +145,13 @@ TRIOS = {
 BANTER = {
     'cat_pack': [('Henry', '(and Nia take turns batting at Bender\'s wagging tail)', 'Bender', '(wags harder. This is the best day of his life.)')],
     'night_court': [('Emma', 'The wizard, the princess, and the cat who owns them both.', 'Cecil', 'He does own us, doesn\'t he.')],
-    'autumn_court': [('Emma', 'Nia\'s colours match the leaves, Cecil! Look!', 'Cecil', 'All of autumn in one small cat.')],
+    'autumn_court': [('Emma', 'Nia\'s colors match the leaves, Cecil! Look!', 'Cecil', 'All of autumn in one small cat.')],
     'wild_pride': [('Bloo', '(lies down; both cats climb on top of him)', 'Henry', '(this is his throne now)')],
     'gentle_giant': [('Bender', '(carries Nia on his back like a little queen)', 'Bloo', '(walks very slowly beside them, so she won\'t fall)')],
     'night_hunt': [('Henry', '(leads the way through the dark, tail high)', 'Bender', '(follows, very proud to be in the pack)')],
     'queens_garden': [('Queen Ava', 'In my garden, the little ones are always safe.', 'Emma', 'Nia loves it here, Mother. Look at her.')],
     'playdate': [('Emma', 'Bender, gentle! She\'s little!', 'Bender', '(lies down, VERY gently, next to Nia)')],
     'midnight_romp': [('Emma', 'Race you both to the tree! ...Henry, that\'s cheating, you can climb!', 'Bender', '(barks at the tree)')],
-    'family_cats': [('Emma', 'My two favourite cats in the WHOLE world!', 'Henry', '(and Nia purr in stereo)')],
+    'family_cats': [('Emma', 'My two favorite cats in the WHOLE world! ...Don\'t tell Bender.', 'Henry', '(and Nia purr in stereo)')],
     'fishbowl': [('Fishy', 'TWO of them! Gentlemen, ladies - I implore you!', 'Henry', '(and Nia sit side by side, watching the bowl. Unblinking.)')],
 }

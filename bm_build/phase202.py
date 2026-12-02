@@ -278,20 +278,20 @@ def generate(G):
     line = lambda who, col, txt: tellraw('@a[distance=..24]', [T(who + ': ', col, bold=True), T(txt, 'white')])
     core = '@e[type=minecraft:marker,tag=bm.kingdom,distance=..70,sort=nearest,limit=1]'
     fn('p202/give/aegis', ['execute unless score @s bm.krank matches 2.. run return run ' +
-                           tellraw('@s', [T('Leo: ', '#5ab8e0', bold=True), T('"My shield hangs in this hall, waiting for a knight of the Tide. Earn that, and it\'s yours."', 'white'),
+                           tellraw('@s', [T('Leo: ', '#5ab8e0', bold=True), T('"My shield hangs in this hall. Make Knight of the Tide, and it\'s yours."', 'white'),
                                           T(' (Knight of the Tide: 12 favour)', 'dark_gray')]),
                            'tag @s add bm.kg_aegis', give('leo_aegis'),
-                           line('Leo', '#5ab8e0', 'I carried Emma out of here behind this shield, the night the palace fell.'),
-                           line('Leo', '#5ab8e0', 'You stand where I stood now. Take it - and hold the line for her.'),
+                           line('Leo', '#5ab8e0', 'The night of the raid, I was at the outer gate. I got here too late.'),
+                           line('Leo', '#5ab8e0', 'You stand where I should have stood. Take it. Don\'t be late for her.'),
                            'playsound minecraft:item.shield.block player @a[distance=..24] ~ ~ ~ 1 0.6', 'playsound minecraft:ui.toast.challenge_complete player @s ~ ~ ~ 1 1',
                            tellraw('@s', [T('  + ', 'gray'), T("Leo's Aegis", '#86a6c4', bold=True)])])
     fn('p202/give/cres', ['scoreboard players set #kr bm.rng 0', f'execute as {core} if score @s bm.kgst matches 1 run scoreboard players set #kr bm.rng 1',
                           'execute unless score #kr bm.rng matches 1 run return 0',
                           'execute unless score @s bm.krank matches 3.. run return run ' +
-                          tellraw('@s', [T('Emma: ', '#ff8ad8', bold=True), T('"There\'s something of mine I want you to have... when you\'re the kingdom\'s champion. Soon!"', 'white'),
+                          tellraw('@s', [T('Emma: ', '#ff8ad8', bold=True), T('"There\'s something of mine I want you to have - when you\'re the kingdom\'s champion. Which is going to be soon. I\'ve been counting."', 'white'),
                                          T(' (Royal Champion: 25 favour)', 'dark_gray')]),
                           'tag @s add bm.kg_cres', give('emma_crescent'),
-                          line('Emma', '#ff8ad8', 'My crescent! I hid it in the throne room wall before the war. Nobody ever found it. Not even Pearl.'),
+                          line('Emma', '#ff8ad8', 'My crescent! I hid it in the throne room wall when I was twelve. Nobody ever found it. Not even Aunt Pearl.'),
                           line('Emma', '#ff8ad8', "It's... a lot of axe. It suits you. Swing it like you mean it!"),
                           'particle minecraft:cherry_leaves ~ ~2 ~ 1 1 1 0 60', 'playsound minecraft:ui.toast.challenge_complete player @s ~ ~ ~ 1 1.2',
                           tellraw('@s', [T('  + ', 'gray'), T("Emma's Crescent", '#ff7ae0', bold=True)])])

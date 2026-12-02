@@ -238,7 +238,7 @@ def generate(G):
     fn('p96/tri_done', ['particle minecraft:splash ~ ~ ~ 0.2 0.2 0.2 0.1 16', 'particle minecraft:bubble_pop ~ ~ ~ 0.2 0.2 0.2 0.05 10',
                         'playsound minecraft:item.trident.return neutral @a[distance=..16] ~ ~ ~ 0.7 1.0',
                         'scoreboard players operation #me bm.pid = @s bm.pid', f'{sel_pet} run scoreboard players set @s bm.ler 8', 'kill @s'])
-    QUIPS = ['Stay down.', 'Hold the line!', 'Not today.', "That's one.", 'Steady...', 'For the shore!', 'You alright back there?']
+    QUIPS = ['Stay down.', 'Hold the line.', 'Not this time.', "That's one.", 'Steady.', 'Left.', 'You alright back there?']
     fn('p96/quip', ['scoreboard players set @s bm.leq 0', f'execute store result score #r bm.rng run random value 1..{len(QUIPS)}'] +
        [f'execute if score #r bm.rng matches {i + 1} on owner if entity @s[distance=..20] run ' + lesay(q) for i, q in enumerate(QUIPS)])
 
@@ -280,7 +280,7 @@ def generate(G):
                            'tag @e[tag=bm.lesel] remove bm.lesel', 'tag @e[tag=bm.lenew,distance=..4] remove bm.lenew',
                            'playsound minecraft:block.amethyst_block.resonate neutral @a[distance=..20] ~ ~ ~ 1 0.7',
                            'playsound minecraft:ambient.underwater.exit neutral @a[distance=..20] ~ ~ ~ 0.8 1.0',
-                           lesay('Leo, at your service. Lead on - I\'ll keep the wolves off your heels.')])
+                           lesay('Leo. I\'ve got your back. Lead on.')])
     fn('p96/rig_here', rig + ['tp @e[type=minecraft:item_display,tag=bm.lenew,distance=..1] ~ ~ ~ ~ 0'])
     fn('p96/rerig', ['kill @e[type=minecraft:item_display,tag=bm.lesel]', 'execute rotated as @s rotated ~ 0 run function bm:p96/rig_here',
                      'scoreboard players operation @e[type=minecraft:item_display,tag=bm.lenew,distance=..2] bm.pid = #me bm.pid',
@@ -291,7 +291,7 @@ def generate(G):
                        'execute as @e[type=minecraft:wolf,tag=bm.lesel2] on passengers run kill @s',
                        'execute as @e[type=minecraft:wolf,tag=bm.lesel2] run data remove entity @s Owner',
                        'execute as @e[type=minecraft:wolf,tag=bm.lesel2] run tp @s ~ -500 ~', 'kill @e[type=minecraft:wolf,tag=bm.lesel2]',
-                       lesay('Back to the shore, then. Call, and I\'ll come running.')])
+                       lesay('Heading back. Call if you need me.')])
 
     # ---- (2.67) a click box the size of him (the wolf under him is only knee-high): right-click him to sit him down / stand him up
     second.append('execute as @e[type=minecraft:wolf,tag=bm.leopet,tag=!bm.ffpet] unless function bm:p96/has_hit at @s run function bm:p96/add_hit')
@@ -307,12 +307,12 @@ def generate(G):
     tick.append('scoreboard players remove @a[scores={bm.lecl=1..}] bm.lecl 1')
     fn('p96/who', ['execute if score @s bm.lecl matches 1.. run return 0', 'scoreboard players set @s bm.lecl 10',
                    'scoreboard players operation #me bm.pid = @s bm.pid',
-                   f'execute unless score {lw} bm.pid = #me bm.pid run return run ' + lesay('I\'m sworn to someone else, friend - but well met.'),
+                   f'execute unless score {lw} bm.pid = #me bm.pid run return run ' + lesay('I\'m on someone else\'s watch. Sorry.'),
                    f'execute store success score #s0 bm.rng if data entity {lw} {{Sitting:1b}}',
                    f'execute if score #s0 bm.rng matches 1 run data modify entity {lw} Sitting set value 0b',
                    f'execute if score #s0 bm.rng matches 0 run data modify entity {lw} Sitting set value 1b',
                    'execute if score #s0 bm.rng matches 1 run ' + lesay('Up we go. Lead on.'),
-                   'execute if score #s0 bm.rng matches 0 run ' + lesay('A rest, then. I\'ll keep an eye out.'),
+                   'execute if score #s0 bm.rng matches 0 run ' + lesay('Alright. Resting. I\'ll keep watch.'),
                    f'execute if score #s0 bm.rng matches 0 as {lw} run function bm:p96/sat'])
     fn('p96/sat', face('smile', 30))
     G.FUNCS['admin/uninstall'].insert(0, 'kill @e[type=minecraft:interaction,tag=bm.lehit]')
@@ -326,7 +326,7 @@ def generate(G):
                      'scoreboard players add @s bm.lez 1', 'execute if score @s bm.lez matches 4.. run function bm:p96/fell'])
     fn('p96/fell', ['function bm:p96/fade', 'execute as @a if score @s bm.pid = #me bm.pid run function bm:p96/cooldown'])
     fn('p96/cooldown', [f'scoreboard players set @s bm.lecd {PET_CD}',
-                        tellraw('@s', PREFIX + [T('Leo goes down. ', SEA, bold=True), T('"...Just a scratch. Give me a minute - or five." ', CREAM),
+                        tellraw('@s', PREFIX + [T('Leo goes down. ', SEA, bold=True), T('"...Just a scratch. Give me five minutes." ', CREAM),
                                                 T(f'The crest needs {PET_CD // 60} minutes before he can come back.', 'gray')])])
     fn('p96/fade', ['execute as @e[type=minecraft:item_display,tag=bm.lep,tag=!bm.lefade] if score @s bm.pid = #me bm.pid run function bm:p96/fade1',
                     'execute as @e[type=minecraft:item_display,tag=bm.letr] if score @s bm.pid = #me bm.pid run kill @s',
@@ -383,8 +383,8 @@ def generate(G):
                      'playsound minecraft:item.shield.block neutral @a[distance=..20] ~ ~ ~ 1 0.8', 'playsound minecraft:item.trident.thunder neutral @a[distance=..20] ~ ~ ~ 0.25 1.6',
                      'execute store result score #r bm.rng run random value 1..3',
                      'execute if score #r bm.rng matches 1 as @a[tag=bm.leguard] run ' + lesay('Behind me! I\'ve got you.'),
-                     'execute if score #r bm.rng matches 2 as @a[tag=bm.leguard] run ' + lesay('Easy, easy - I\'m here. Catch your breath.'),
-                     'execute if score #r bm.rng matches 3 as @a[tag=bm.leguard] run ' + lesay('Over here, you sea-rats! Leave them be!')] + face('worried', 24))
+                     'execute if score #r bm.rng matches 2 as @a[tag=bm.leguard] run ' + lesay('Easy. I\'m here. Breathe.'),
+                     'execute if score #r bm.rng matches 3 as @a[tag=bm.leguard] run ' + lesay('Hey! Over here. Leave them alone.')] + face('worried', 24))
     fn('p96/duo_celi', ['execute as @a[tag=bm.leown] run effect give @s minecraft:strength 3 0 true',
                         'execute as @e[type=minecraft:wolf,tag=bm.celipet,distance=..16] if score @s bm.pid = #me bm.pid run effect give @s minecraft:resistance 3 0 true',
                         'execute as @a[tag=bm.leown] unless entity @s[advancements={bm:story/leo_celi=true}] run function bm:p96/duo_celi_first'])
@@ -397,14 +397,14 @@ def generate(G):
                         'execute as @a[tag=bm.leown] unless entity @s[advancements={bm:story/leo_emma=true}] run function bm:p96/duo_emma_first'])
     fn('p96/duo_emma_first', ['advancement grant @s only bm:story/leo_emma',
                               tellraw('@s', PREFIX + [T('The Knight\'s Vow! ', SEA, bold=True), T('Leo shields Emma: you regenerate, she\'s hard to hurt, and his guard comes back twice as fast.', 'gray')]),
-                              tellraw('@s', [T('Emma: ', '#ff8ad8', bold=True), T('"Leo! You came! Did you see my new ribbon?"', '#ffd8f0')]),
-                              tellraw('@s', [T('Leo: ', SEA, bold=True), T('"I did. It suits you. Stay behind me, Emma - I\'ll keep you safe."', CREAM)])])
+                              tellraw('@s', [T('Emma: ', '#ff8ad8', bold=True), T('"Leo! You came. ...Did you notice the bow? It\'s new. Not that it matters."', '#ffd8f0')]),
+                              tellraw('@s', [T('Leo: ', SEA, bold=True), T('"I noticed. Stay behind me."', CREAM)])])
     BANTER = {'celi': [('Celi', 'Try to keep up, sir knight.', 'Someone has to watch your back. You never do.'),
                        ('Leo', "You're overextending again, Celi.", "And you're SLOW again. Clank clank clank."),
                        ('Celi', 'I had that one.', 'You had it pinned to the wall by its own spear. Very impressive.')],
-             'emma': [('Emma', 'Leo, Leo! Did you see? I healed a whole fox!', 'I saw. Well done, Emma.'),
-                      ('Leo', 'Stay close, Emma. The dark has teeth out here.', "Okay! ...But I'm still cheering really loud!"),
-                      ('Emma', 'Do knights ever get scared?', 'All the time. You just stand in front of the scary thing anyway.')]}
+             'emma': [('Emma', 'Leo! Did you see that? I healed a fox. A whole fox. Okay, it was a small fox.', 'I saw. Nice work.'),
+                      ('Leo', 'Stay close. Something\'s out there.', "Yeah, I'm alright. ...I'm staying close."),
+                      ('Emma', 'Leo, do you ever get scared? If you don\'t mind me asking.', 'All the time. You stand in front of it anyway.')]}
     who = {'Celi': ('#8ed8ff', '#d8f0ff'), 'Emma': ('#ff8ad8', '#ffd8f0'), 'Leo': (SEA, CREAM)}
     def pair(k, first, a, b):
         other = {'celi': 'Celi', 'emma': 'Emma'}[k]
@@ -553,19 +553,19 @@ def generate(G):
     fast += ['execute as @e[type=minecraft:interaction,tag=bm.leenc] if data entity @s interaction at @s run function bm:p96/enc/click',
              'execute as @e[type=minecraft:interaction,tag=bm.leenc] if data entity @s attack at @s run function bm:p96/enc/poke']
     fn('p96/enc/click', ['tag @s add bm.lehere', 'execute on target run function bm:p96/enc/talk', 'tag @s remove bm.lehere', 'data remove entity @s interaction'])
-    fn('p96/enc/poke', ['execute on attacker run ' + lesay('Easy there, friend! Save it for the drowned.'), 'data remove entity @s attack'])
+    fn('p96/enc/poke', ['execute on attacker run ' + lesay('Hey. Easy. Save it for the drowned.'), 'data remove entity @s attack'])
     fn('p96/enc/talk', ['execute if score @e[type=minecraft:interaction,tag=bm.lehere,limit=1] bm.lew matches 1.. run return run ' + lesay('Eyes on the water! Here they come!'),
-                        f'execute if items entity @s container.* {holds} run return run ' + lesay("Good to see you, friend. The crest will bring me - whenever you need me."),
+                        f'execute if items entity @s container.* {holds} run return run ' + lesay("Hey. The crest calls me. Whenever you need it."),
                         'execute if items entity @s weapon.mainhand #minecraft:swords run return run function bm:p96/def/start',
                         'execute if items entity @s weapon.mainhand minecraft:trident run return run function bm:p96/def/start',
-                        lechat("Ho there, traveller. The drowned have come up out of that surf at my walls every night this week - and they're getting bolder."),
-                        lechat("If you'll stand with me, raise your blade - a sword or a trident - and we'll hold the fort together."),
+                        lechat("Hey. The drowned come out of that surf every night. Six nights running. They're getting bolder."),
+                        lechat("Want to help? Raise a sword or a trident. We hold the fort together."),
                         'playsound minecraft:entity.villager.ambient neutral @s ~ ~ ~ 0.4 0.7'])
     # ---- DEFEND THE FORT: three waves up the beach, the last with their Tidecaller
     fn('p96/def/start', ['execute as @e[type=minecraft:interaction,tag=bm.lehere,limit=1] run scoreboard players set @s bm.lew 1',
                          'execute as @e[type=minecraft:interaction,tag=bm.lehere,limit=1] run scoreboard players set @s bm.lel 0',
                          'tag @s add bm.ledef',
-                         'execute as @a[distance=..40] run ' + lechat("That's the spirit! Here they come - out of the surf! Keep them off the walls!"),
+                         'execute as @a[distance=..40] run ' + lechat("Alright. Here they come. Keep them off the walls."),
                          'playsound minecraft:block.bell.use neutral @a[distance=..48] ~ ~ ~ 1 0.8', 'playsound minecraft:event.raid.horn neutral @a[distance=..64] ~ ~ ~ 0.6 1.2',
                          'execute as @e[type=minecraft:interaction,tag=bm.lehere,limit=1] at @s run function bm:p96/def/wave'])
     def drowned(tags, captain=False, trident=False):
@@ -600,18 +600,18 @@ def generate(G):
                        'kill @e[tag=bm.lefoe]',
                        'execute if score @s bm.lew matches 3 run return run function bm:p96/def/win',
                        'scoreboard players add @s bm.lew 1', 'scoreboard players set @s bm.lel 0',
-                       'execute as @a[distance=..40] run ' + lesay('Well fought! Breathe - the tide\'s turning... here comes the next lot!'),
+                       'execute as @a[distance=..40] run ' + lesay('Good. Breathe. Next wave\'s coming.'),
                        'function bm:p96/def/wave'])
     fn('p96/def/lose', ['kill @e[tag=bm.lefoe,distance=..80]', 'scoreboard players set @s bm.lew 0', 'tag @a remove bm.ledef',
-                        'execute as @a[distance=..80] run ' + lechat("Fall back, fall back! ...I'll hold the gate. Come back when you're ready, friend.")])
+                        'execute as @a[distance=..80] run ' + lechat("Fall back. I'll hold the gate. Come back when you're ready.")])
     fn('p96/def/win', ['scoreboard players set @s bm.lew 0', 'tag @s add bm.lehere',
                        'execute as @a[distance=..40,gamemode=!spectator] at @s run function bm:p96/def/reward',
                        'execute as @a[tag=bm.ledef,distance=..40,limit=1] at @s run function bm:p96/def/joins',
                        'tag @a remove bm.ledef', 'execute as @e[type=minecraft:marker,tag=bm.lefort,distance=..2] run tag @s add bm.ledone',
                        'particle minecraft:splash ~ ~1 ~ 0.6 1 0.6 0.2 60', 'function bm:p96/enc/gone'])
-    fn('p96/def/reward', [lechat('We held! Ha - we held the fort! I knew you had it in you.'),
+    fn('p96/def/reward', [lechat('We held. ...Heck. We actually held.'),
                           f'execute if items entity @s container.* {holds} run return 0',
-                          lechat("Take my crest. Wherever you go, call - and I'll come. Someone ought to watch your back."),
+                          lechat("Take my crest. Call, and I'll come. Someone should watch your back."),
                           tellraw('@s', PREFIX + [T('Leo joins you! ', SEA, bold=True), T('He gives you his crest. Use it to call him; sneak + use to send him home. The fort\'s chest is yours.', 'gray')]),
                           give('leo_crest'), 'advancement grant @s only bm:story/leo_friend', 'playsound minecraft:ui.toast.challenge_complete player @s ~ ~ ~ 0.8 1.0'])
     fn('p96/def/joins', ['execute unless score @s bm.pid matches 1.. run function bm:p21/pid', 'scoreboard players operation #me bm.pid = @s bm.pid',
