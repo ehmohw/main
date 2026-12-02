@@ -357,7 +357,7 @@ def generate(G):
                         'particle minecraft:snowflake ~ ~1 ~ 0.4 0.6 0.4 0.02 30', 'particle minecraft:poof ~ ~0.6 ~ 0.3 0.4 0.3 0.02 10',
                         'playsound minecraft:block.note_block.bell neutral @a[distance=..24] ~ ~ ~ 1 1.6',
                         tellraw('@a[distance=..24]', [T('Pearlman: ', PEARL, bold=True),
-                                                      T('"Pearlman, Traveling Salespenguin, at your service! Gems, my friend - the finest polish this side of the iceberg."', 'white')])])
+                                                      T('"Pearlman, Traveling Salespenguin! Gems, pal - the finest polish this side of the iceberg. Read the fine print? There ain\'t any."', 'white')])])
     fn('p60/pm/stock1', ['scoreboard players operation #i bm.rng %= #9 bm.rng', 'execute store result storage bm:p60 pick.i int 1 run scoreboard players get #i bm.rng',
                          'function bm:p60/pm/stock with storage bm:p60 pick'])
     fn('p60/pm/stock', ['$data modify entity @e[type=minecraft:villager,tag=bm.pnew,limit=1,sort=nearest] Offers.Recipes append from storage bm:p60 offers[$(i)]'])
@@ -396,7 +396,7 @@ def generate(G):
                        'execute align xz positioned ~0.5 ~ ~0.5 run function bm:p60/pm/spawn', 'scoreboard players set #placed bm.rng 1'])
     LINES = ['"Splendid choice! Flipper-buffed, every one."', '"Each of them hums a little tune, you know. Not that anybody listens."',
              '"Nine of them there are. Nine! A funny number, nine."', '"Hold one up and let it find its home. They always know the way."',
-             '"Laid side by side, they say, the nine... ah, but I talk too much. Bad for business!"', '"Pearlman never forgets a customer. Or a tip."',
+             '"Laid side by side, they say, the nine... ah, but I talk too much. Bad for business!"', '"I never forget a customer. Or a tip."',
              '"Pleasure doing business! Mind the briefcase."', '"I had all nine once. Long ago. Long story. Penguins do not like to talk about it."']
     fn('p60/pm/sec', ['scoreboard players remove @s bm.pmt 1', 'execute if score @s bm.pmt matches ..0 run return run function bm:p60/pm/leave',
                       'execute unless entity @a[distance=..64] run return run function bm:p60/pm/leave',
@@ -407,8 +407,8 @@ def generate(G):
                       'execute store result score #r bm.rng run random value 0..30',
                       'execute if score #r bm.rng matches 0 run playsound minecraft:entity.parrot.ambient neutral @a[distance=..16] ~ ~ ~ 0.6 0.6',
                       'execute if score #r bm.rng matches 1 run particle minecraft:snowflake ~ ~1.2 ~ 0.3 0.4 0.3 0.01 4',
-                      'execute if score @s bm.pmt matches 60 run ' + tellraw('@a[distance=..24]', [T('Pearlman: ', PEARL, bold=True), T('"Last call! Pearlman waddles on in a minute, friends."', 'white')])])
-    fn('p60/pm/leave', [tellraw('@a[distance=..24]', [T('Pearlman ', PEARL, bold=True), T('tips his top hat and waddles off. "Toodle-oo!"', 'gray', italic=True)]),
+                      'execute if score @s bm.pmt matches 60 run ' + tellraw('@a[distance=..24]', [T('Pearlman: ', PEARL, bold=True), T('"Last call! I waddle on in a minute, folks."', 'white')])])
+    fn('p60/pm/leave', [tellraw('@a[distance=..24]', [T('Pearlman ', PEARL, bold=True), T('tips his top hat and waddles off. "Pleasure doin\' business!"', 'gray', italic=True)]),
                         'particle minecraft:snowflake ~ ~1 ~ 0.4 0.6 0.4 0.02 30', 'particle minecraft:poof ~ ~0.6 ~ 0.3 0.4 0.3 0.02 10',
                         'playsound minecraft:block.note_block.bell neutral @a[distance=..24] ~ ~ ~ 1 1.2',
                         'kill @e[type=minecraft:item_display,tag=bm.pearld,distance=..0.6]', 'tp @s ~ -400 ~', 'kill @s'])

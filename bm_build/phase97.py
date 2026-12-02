@@ -454,8 +454,8 @@ def generate(G):
     fn('p97/glare', face('glare', 30))
     fn('p97/duo_cecil_first', ['advancement grant @s only bm:story/demo_cecil',
                                tellraw('@s', PREFIX + [T('Old Rivals! ', STORM, bold=True), T('Democratus and Cecil each mean to outdo the other: you hit harder, Cecil is tougher, and Democratus charges twice as fast.', 'gray')]),
-                               tellraw('@s', [T('Cecil: ', '#b48cff', bold=True), T('"Oh. It\'s you. Still swinging that oversized gardening tool, old man?"', '#e8d8ff')]),
-                               tellraw('@s', [T('Democratus: ', STORM, bold=True), T('"Still playing with sparks, boy? Stay out of my way."', STORM_LT)])])
+                               tellraw('@s', [T('Cecil: ', '#b48cff', bold=True), T('"Oh. It\'s you. Still swinging that oversized gardening tool?"', '#e8d8ff')]),
+                               tellraw('@s', [T('Democratus: ', STORM, bold=True), T('"Still hiding under that hood, little exile? Stay out of my way."', STORM_LT)])])
     fn('p97/duo_kw', ['execute as @a[tag=bm.dmown] run effect give @s minecraft:speed 3 0 true', 'execute as @a[tag=bm.dmown] run effect give @s minecraft:jump_boost 3 0 true',
                       'execute as @e[type=minecraft:wolf,tag=bm.kxpet,distance=..16] if score @s bm.pid = #me bm.pid run function bm:p97/heir',
                       'execute unless predicate bm:p97/regen run effect give @s minecraft:regeneration 5 0 true',
@@ -465,9 +465,9 @@ def generate(G):
                             tellraw('@s', PREFIX + [T("The Storm's Heir! ", STORM, bold=True), T('Democratus walks beside what came after him: his gem, his storm - and none of his conscience. You\'re quicker, KillerWatt is tougher and charges faster, and Democratus heals.', 'gray')]),
                             tellraw('@s', [T('Democratus: ', STORM, bold=True), T('"So this is my anger, with nothing left to answer to. ...Stay where I can see you."', STORM_LT)]),
                             tellraw('@s', [T('KillerWatt: ', '#74d462', bold=True), T('*the shard on his chest - cut from Democratus\'s own scythe - flares at its old master*', '#c8f0c0', italic=True)])])
-    BANTER = [('cecil', [('Democratus', 'Your robe is smouldering again, boy.', 'Cecil', 'It is SUPPOSED to do that.'),
+    BANTER = [('cecil', [('Democratus', 'Your robe is smoking again, little exile.', 'Cecil', 'It\'s SUPPOSED to do that.'),
                          ('Cecil', 'I could have handled that one alone.', 'Democratus', 'Slowly. I was there first.'),
-                         ('Democratus', 'When I was your age I reaped storms, not chickens.', 'Cecil', 'When you were my age storms were still being invented.')]),
+                         ('Democratus', 'A thousand years, and you are still fighting chickens.', 'Cecil', 'Yeah? A thousand years, and you\'re still holding a grudge. We all got hobbies.')]),
               ('kw', [('Democratus', 'That shard was cut from my scythe. It was never meant to sit in something like you.', 'KillerWatt', '*he taps the gem with one claw, slowly - and grins*'),
                       ('KillerWatt', '*thunder rolls from somewhere deep in his chest - it sounds like laughter*', 'Democratus', 'Laugh. I had reasons. You only have appetite.'),
                       ('Democratus', 'I wanted the crown set right. You only want to wear the people under it.', 'KillerWatt', '*sparks lick a passing beetle until it walks like a puppet*')])]

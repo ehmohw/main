@@ -14,7 +14,7 @@ _RB = lambda c: '{B} at @s run particle minecraft:dust{color:[' + c + '],scale:1
 # who: (form name, its colours (r,g,b for the sparkle), the buff [as the Gem, the player tagged], intro (who, line) x2)
 FORMS = {
     'fishy': ('Creative Form: Rainbow Fin', '1.0,0.6,0.2', [f'effect give {_O} minecraft:dolphins_grace 3 0 true', f'effect give {_O} minecraft:conduit_power 3 0 true', f'effect give {_O} minecraft:luck 3 0 true'],
-              [('fishy', '"Good heavens - my scales! They\'re every colour at once!"'), ('gem', '(the Gem sparkles: ^-^)')]),
+              [('fishy', '"Good heavens - my scales! They\'re every color at once!"'), ('gem', '(the Gem sparkles: ^-^)')]),
     'batty': ('Creative Form: Prism Wings', '0.6,0.5,1.0', [f'effect give {_O} minecraft:night_vision 15 0 true', f'effect give {_O} minecraft:slow_falling 3 0 true', f'effect give {_O} minecraft:speed 3 1 true'],
               [('gem', '(the Gem looks at Batty a long time: :c ... then: c:)'), ('batty', '"...You\'re not mad? Even after everything? ...Thanks, Gem."')]),
     'eggbert': ('Creative Form: Golden Yolk', '1.0,0.85,0.3', [f'effect give {_O} minecraft:absorption 3 1 true', f'effect give {_O} minecraft:resistance 3 0 true'],
@@ -30,11 +30,11 @@ FORMS = {
     'emma': ('Creative Form: Dream Petals', '1.0,0.6,0.85', [f'effect give {_O} minecraft:regeneration 3 1 true', f'effect give {_O} minecraft:speed 3 0 true'],
              [('emma', '"My petals are glittering! Gem, did you do that?"'), ('gem', '(the Gem: c:)')]),
     'ava': ('Creative Form: Living Tide', '0.4,0.85,0.95', [f'effect give {_O} minecraft:water_breathing 3 0 true', f'effect give {_O} minecraft:dolphins_grace 3 0 true', f'effect give {_O} minecraft:regeneration 3 0 true'],
-            [('ava', '"The water remembers colour, little gem. Thank you."'), ('gem', '(the Gem: o3o)')]),
+            [('ava', '"The water remembers color, little gem. Thank you."'), ('gem', '(the Gem: o3o)')]),
     'demo': ('Creative Form: Painted Reaper', '0.5,0.9,0.4', [f'effect give {_O} minecraft:strength 3 1 true', f'effect give {_O} minecraft:night_vision 15 0 true'],
              [('demo', '"...I am sparkling. The Reaper does not sparkle. ...Leave it on."'), ('gem', '(the Gem: :3)')]),
     'kw': ('Creative Form: Rainbow Current', '1.0,0.9,0.25', [f'effect give {_O} minecraft:speed 3 2 true', f'effect give {_O} minecraft:haste 3 0 true'],
-           [('kw', '"...Colour, running through my current. Bright. Fragile. I want all of it."'), ('gem', '(the Gem flickers, uneasy: o.o)')]),   # (3.0e: in character - the parasite, not a cheerful spark)
+           [('kw', '"...Color, running through my current. Bright. Fragile. I want all of it."'), ('gem', '(the Gem flickers, uneasy: o.o)')]),   # (3.0e: in character - the parasite, not a cheerful spark)
     'pearlq': ('Creative Form: Pearlescent', '0.9,0.95,1.0', [f'effect give {_O} minecraft:luck 3 1 true', f'effect give {_O} minecraft:absorption 3 0 true'],
                [('pearlq', '"Pearlescent! Oh, it suits me. It REALLY suits me."'), ('gem', '(the Gem: ^-^)')]),
 }

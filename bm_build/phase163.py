@@ -673,8 +673,8 @@ def pairs(G, fn, tellraw, title, PREFIX, foe, second):
                   [('Dennis', 'You dig, I dig. You float, I... still dig.', 'Pistachio', 'A fine division of labour, sir.'),
                    ('Pistachio', 'Mr Dennis, your boots. On my clean floor.', 'Dennis', "It's a CAVE, Pistachio!")]),
         'palace': ('The Omega Palace', '#b48cff', ('wolf', 'bm.cecilpet'),
-                   [('Cecil', 'Pistachio. You left the kettle on. Again.'), ('Pistachio', 'I am a ghost, Master Cecil. The kettle is ALWAYS on.')],
-                   [('Pistachio', 'Shall I set a place for the guest at dinner, Master Cecil?', 'Cecil', 'Only if they survive the walk home.'),
+                   [('Cecil', 'Pistachio. You left the kettle on. Again.'), ('Pistachio', 'I am a ghost, sir. The kettle is ALWAYS on.')],
+                   [('Pistachio', 'Shall I set a place for the guest at dinner, sir?', 'Cecil', 'Only if they survive the walk home.'),
                     ('Cecil', 'Stop dusting my staff.', 'Pistachio', 'It is a matter of house pride, sir.')])}
     G.FUNCS['load'][-1:-1] = ['scoreboard objectives add bm.p163 dummy']
     G.OBJECTIVES += ['bm.p163']

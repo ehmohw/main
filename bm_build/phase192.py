@@ -72,7 +72,7 @@ P188.PAIRS.update({
                [f'effect give {O} minecraft:strength 3 1 true', f'execute at @s run effect give @e[{FOE},distance=..8] minecraft:weakness 3 0'],
                [('bloo', 'YOU. Scythe-man. I have waited a thousand years.'), ('demo', 'I remember your woods. I remember what I did. I will not ask you to forgive it.')],
                [('bloo', 'One wrong move, scythe-man.', 'demo', 'I know, beast. I would think less of you otherwise.'),
-                ('demo', 'I wanted to save the people, Bloo. I became the thing they needed saving from.', 'bloo', '...Hrrn. Fight, then. Talk less.')]),
+                ('demo', 'I fed the people, Bloo. Your kind would not march with me. What was I to do?', 'bloo', '...Hrrn. Fight, then. Talk less.')]),
     'alliance': ('bloo', 'leo', 'The Old Alliance', '#5ab8e0', 'Bloo and Leo - the woods and the kingdom, side by side again',
                  [f'effect give {O} minecraft:strength 3 0 true', f'effect give {O} minecraft:resistance 3 0 true',
                   'effect give @s minecraft:resistance 3 0 true', '{B} run effect give @s minecraft:resistance 3 0 true'],
@@ -160,7 +160,7 @@ LORE_BANTER = {
               ('Queen Pearl', 'What is left of the gem is the only reason the kingdom still breathes down there.', 'Queen Ava', 'Which is why we keep the doors open, and the vault shut.')],
     'dread': [('Democratus', 'I hear you have been asking where the sea-folk keep what is left of their gem, serpent.', 'Apophiss', 'My land is still dying, old man. A king does what he must.'),
               ('KillerWatt', '*sparks flicker; he stares hard at the serpent*', 'Apophiss', 'Do not look at me like that. I am only... planning.')],
-    'household': [('Pistachio', 'Master Cecil, the island has been dark three hundred years. You may stop apologising.', 'Cecil', 'It was the only spell big enough. I still hear his army screaming in the dark.')],
+    'household': [('Pistachio', 'Cecil, the island has been dark longer than I can remember. You may stop apologizing.', 'Cecil', 'It was the only spell big enough. I still hear his army screaming in the dark.')],
 }
 for _k, _v in LORE_BANTER.items():
     P100.BANTER[_k] += _v

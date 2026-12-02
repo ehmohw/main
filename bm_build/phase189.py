@@ -272,8 +272,8 @@ def generate(G):
         fn('p189/enc/recruit', [f'execute as {X.here} at @s run particle minecraft:heart ~ ~2 ~ 0.6 0.4 0.6 0 8',
                                 f'execute as {X.here} at @s run playsound minecraft:block.amethyst_block.resonate neutral @a[distance=..16] ~ ~ ~ 1 1.2',
                                 X.cchat('Emma...? My little Emma. Look at you - all grown up, and so brave.'),
-                                emma('...Mama?'),
-                                X.cchat('I held the door that night so you could get out. I would do it a thousand times.'),
+                                emma('...Mother?'),
+                                X.cchat('I kept him talking that night, so he would not find you. I would do it a thousand times.'),
                                 X.cchat('Take my locket, friend. Keep her safe - and when you call, I will come. The tide always comes back.'),
                                 'function bm:p189/enc/joined'])
 

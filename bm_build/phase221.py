@@ -59,7 +59,7 @@ SAY = {
     'henry': '(he is trying something new today: a sparkly starlit collar. He is very handsome and he knows it.)',
     'nia': '(she is trying something new today: a shimmering rainbow collar, and her bell sounds like starlight)',
     'rufus': '"Gold bandana today. Don\'t look at me like that - a rat can treat himself."',
-    'kettle': '"Look! I\'m PINK today! Pink is the best colour. Until tomorrow."',
+    'kettle': '"Look! I\'m PINK today! Pink is the best color. Until tomorrow."',
     'sky': 'Sunny: "We\'re trying something new today! Sherbet! Nimbus picked it." Nimbus: ":3"',
     'pxemma': "I'm trying something new today! NEON! Like the arcade at night!",
     'pxleo': 'Trying something new today! The arcade palette - for honour, and for style!',

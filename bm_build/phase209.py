@@ -106,12 +106,12 @@ def generate(G):
                    # (his look now, if he's out)
                    ['scoreboard players operation #me bm.pid = @s bm.pid',
                     'execute as @e[type=minecraft:cat,tag=bm.pmpet] if score @s bm.pid = #me bm.pid at @s run function bm:p209/change'])
-    fn('p209/pick/dynamic', ['scoreboard players set @s bm.pmsea 0', pmsay('"Dynamic it is! Pearlman dresses for the weather. A salesman must."')])
+    fn('p209/pick/dynamic', ['scoreboard players set @s bm.pmsea 0', pmsay('"Dynamic it is! I dress for the weather. A salesman\'s gotta."')])
     fn('p209/pick/off', ['scoreboard players set @s bm.pmsea 1', pmsay('"Back to basics. The classic black and white never goes out of style."')])
     LINES = {'fall': '"Autumn! Pumpkins, bats, and the crunch of leaves underfoot. My season."',
              'xmas': '"Ho ho - ahem. Season\'s greetings, and season\'s discounts!"',
              'easter': '"Spring has sprung! Mind the eggs - they\'re for display only."',
-             'summer': '"Sunglasses on. Pearlman is officially on holiday. Mostly."'}
+             'summer': '"Sunglasses on. I\'m officially on vacation. Mostly."'}
     for i, (k, nm, *_r) in enumerate(FORMS):
         fn(f'p209/pick/{k}', [f'execute unless entity @s[tag=bm.pmu_{k}] run return run function bm:p209/locked/{k}',
                               f'scoreboard players set @s bm.pmsea {i + 2}', pmsay(LINES[k])])

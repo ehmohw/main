@@ -399,7 +399,7 @@ def generate(G):
                               tellraw('@s', PREFIX + [T('The Knight\'s Vow! ', SEA, bold=True), T('Leo shields Emma: you regenerate, she\'s hard to hurt, and his guard comes back twice as fast.', 'gray')]),
                               tellraw('@s', [T('Emma: ', '#ff8ad8', bold=True), T('"Leo! You came. ...Did you notice the bow? It\'s new. Not that it matters."', '#ffd8f0')]),
                               tellraw('@s', [T('Leo: ', SEA, bold=True), T('"I noticed. Stay behind me."', CREAM)])])
-    BANTER = {'celi': [('Celi', 'Try to keep up, sir knight.', 'Someone has to watch your back. You never do.'),
+    BANTER = {'celi': [('Celi', 'Try to keep up, guard.', 'Someone has to watch your back. You never do.'),
                        ('Leo', "You're overextending again, Celi.", "And you're SLOW again. Clank clank clank."),
                        ('Celi', 'I had that one.', 'You had it pinned to the wall by its own spear. Very impressive.')],
              'emma': [('Emma', 'Leo! Did you see that? I healed a fox. A whole fox. Okay, it was a small fox.', 'I saw. Nice work.'),

@@ -76,8 +76,8 @@ FX.FOLK[W] = ('minecraft:wolf', 'bm.ompet', 'type=minecraft:item_display,tag=bm.
               (60, 140), [('happy', 40, 3), ('squint', 26, 6)], ('happy', 40), 'hurt', 'serious')
 P100.TRIOS['household'] = ('The Palace Household', '#b48cff', ('apo', 'pistachio', 'cecil'), 'The Palace Household', 'Walk with Apophiss, Pistachio and Cecil at once')
 P100.BANTER['household'] = [
-    ('Pistachio', 'Master Apophiss. You have tracked mud across three centuries of carpet.', 'Apophiss', 'I have no feet, ghost.'),
-    ('Cecil', 'So this is what the palace was like with everyone in it. Loud.', 'Pistachio', 'Lively, Master Cecil. The word is lively.'),
+    ('Pistachio', 'Master Apophiss. You have tracked mud across my carpet. Again.', 'Apophiss', 'I have no feet, ghost.'),
+    ('Cecil', 'So this is what the palace was like with everyone in it. Loud.', 'Pistachio', 'Lively, sir. The word is lively.'),
     ('Apophiss', 'The boy lives in my brother\'s west wing? Rent-free?', 'Cecil', 'You tried to conquer the world. I can live where I want.')]
 
 _figures0 = P134.figures
@@ -153,8 +153,8 @@ CYCLE = {0: (60, [(0, 'idle_a'), (30, 'idle_b')]), 1: (24, [(0, 'glide_a'), (6, 
          10: (24, [(0, 'glide_a'), (6, 'glide_m'), (12, 'glide_b'), (18, 'glide_m')])}
 DUR = {'idle_a': 30, 'idle_b': 30, 'glide_a': 6, 'glide_m': 6, 'glide_b': 6, 'sit': 20, 'sit_b': 20, 'bow': 10, 'claw_up': 5, 'claw': 3, 'flame_up': 6,
        'flame_swing': 2, 'flame_throw': 3, 'summon': 10, 'rally': 8}
-QUIPS = ['Kneel. Or don\'t - you\'ll be lying down soon enough.', 'Another subject for the Court!', 'Three hundred years, and still the best seat in the house.',
-         'Do mind my monocle.', 'Off you go, then. To my brother\'s keeping - he owes me.', 'I was a king, you know. I still am. Ask anyone dead.']
+QUIPS = ['Enough.', 'Another soul for the Court.', 'Centuries in the dark, and I still know where to strike.',
+         'You disturbed my house. You will not do it twice.', 'Off you go, then. To my brother\'s keeping. He has room.', 'I was a king, you know. I still am. Ask anyone dead.']
 
 
 def generate(G):
@@ -379,7 +379,7 @@ def generate(G):
                       f'execute if score #am bm.rng matches 0 if entity @e[type=minecraft:wolf,tag={sel2}] run scoreboard players set #am bm.rng 4',
                       f'execute if score #am bm.rng matches 2 run function bm:{pfx}/menu', f'execute if score #am bm.rng matches 4 run function bm:{pfx}/recall',
                       f'execute if score #am bm.rng matches 0 run function bm:{pfx}/try_summon', f'tag @e[tag={sel2}] remove {sel2}'])
-    hello = ('Coming, coming - a king never hurries. He merely arrives.', 'King Omega, at your service. Well - at your side. Service is Pistachio\'s department.',
+    hello = ('Coming, coming - a king never hurries. He merely arrives.', 'I am Omega, king of Omega Palace, on Omega Island. Quite redundant, I know. Lead on.',
              'Back to the palace, then. Do visit; the dead get so few callers.')
     fn(f'{pfx}/recall', [f'tp @e[type=minecraft:wolf,tag={sel2},limit=1] @s', f'data modify entity @e[type=minecraft:wolf,tag={sel2},limit=1] Sitting set value 0b',
                          f'function bm:{pfx}/burst', fysay(hello[0])])
@@ -462,7 +462,7 @@ def generate(G):
                       f'execute if score #act bm.pay matches {MENU + 1} if entity @e[type=minecraft:wolf,tag={sel2}] run function bm:{pfx}/sit',
                       f'execute if score #act bm.pay matches {MENU + 9} if entity @e[type=minecraft:wolf,tag={sel2}] run function bm:{pfx}/dismiss',
                       f'tag @e[tag={sel2}] remove {sel2}'])
-    sit_lines = ('Onward! The dead wait for no one - except me.', 'I shall rest a moment. Three hundred years of lying down, and still I enjoy a sit.')
+    sit_lines = ('Onward! The dead wait for no one - except me.', 'I shall rest a moment. Centuries of lying down, and still I enjoy a sit.')
     tw = f'@e[type=minecraft:wolf,tag={sel2},limit=1]'
     fn(f'{pfx}/sit', [f'execute store success score #s0 bm.rng if data entity {tw} {{Sitting:1b}}',
                       f'execute if score #s0 bm.rng matches 1 run data modify entity {tw} Sitting set value 0b',
@@ -580,7 +580,7 @@ def pairs(G, fn, tellraw, title, PREFIX, second):
                           'execute if score @s bm.p170h matches 40.. run function bm:p170/supper'] +
        each(mem, 'effect give @s minecraft:resistance 3 0 true') + each(mem, regen) + ['function bm:p100/banter_tick'])
     fn('p170/supper', ['scoreboard players set @s bm.p170h 0', 'effect give @s minecraft:saturation 1 1 true', 'playsound minecraft:entity.generic.eat player @s ~ ~ ~ 0.6 1.2',
-                       title('@s', 'actionbar', [T('Pistachio: ', '#7ae890', bold=True), T('Supper from the palace kitchen - Master Cecil helped. Do not ask what with.', '#d8ffe0')])])
+                       title('@s', 'actionbar', [T('Pistachio: ', '#7ae890', bold=True), T('Supper from the palace kitchen - Cecil helped. Do not ask with what.', '#d8ffe0')])])
     G.wjson('bm/advancement/story/trio_household.json', {'parent': 'bm:story/root', 'criteria': {'done': {'trigger': 'minecraft:impossible'}},
             'display': {'icon': {'id': TOTEM, 'components': {'minecraft:item_model': 'bm:pi_cloche'}}, 'title': T('The Palace Household', 'yellow'),
                         'description': T('Walk with Apophiss, Pistachio and Cecil at once', 'gray'), 'frame': 'goal', 'show_toast': True, 'announce_to_chat': True, 'hidden': True}})

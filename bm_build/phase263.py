@@ -174,7 +174,7 @@ def generate(G):
     fn('p263/old_friend', [f'tag @s add {MOB}', f'tag @s add {END}', f'execute unless score @s {SC} matches 0.. run scoreboard players set @s {SC} 0'])
     G.FUNCS[f'{pfx}/enc/joined'][0:0] = [f'tag @s add {MOB}', f'tag @s add {UN("zombie")}', f'scoreboard players set @s {SC} 1', 'scoreboard players set @s bm.ddcr 0',
                                          'scoreboard players set @s bm.ddog 0',
-                                         tellraw('@s', [T('Kettle: ', '#8ad8ff', bold=True), T('"Oh! Oh! I\'ve been practising MOBS! Look - "', '#d8f0ff'),
+                                         tellraw('@s', [T('Kettle: ', '#8ad8ff', bold=True), T('"Oh! Oh! I\'ve been practicing MOBS! Look - "', '#d8f0ff'),
                                                         T(' (he scribbles over the dragon, and it\'s a zombie now - a happy crayon zombie, arms straight out)', 'gray', italic=True)])]
     # ---- his dress: after the dragon's own (Crayon Green, the Creeper), before the wardrobe's look - the form's cards, the host tagged
     D_ = G.FUNCS[f'{pfx}/dress']

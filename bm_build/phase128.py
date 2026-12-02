@@ -75,7 +75,7 @@ def generate(G):
                                 T(' of 9. Still to find:', 'gray'), {'nbt': 'pmc[]', 'storage': 'bm:tmp', 'interpret': True, 'separator': ','}]),
         'playsound minecraft:block.note_block.chime player @s ~ ~ ~ 0.8 1.4'])
     fn('p128/earn', ['tag @s add bm.pmstat', 'advancement grant @s only bm:story/gold_standard', give('pearl_statue'), give('pearl_card'),
-                     tellraw('@s', [T('Pearlman: ', PEARL, bold=True), T('"All nine! My dear, dear connoisseur. Pearlman is touched - truly."', 'white')]),
+                     tellraw('@s', [T('Pearlman: ', PEARL, bold=True), T('"All nine! Kid, you\'re my best customer. I\'m touched. Truly. Don\'t tell anybody."', 'white')]),
                      tellraw('@s', [T('Pearlman ', PEARL, bold=True), T('tips his top hat and presses two things into your hands: a little golden statue of himself, '
                                                                          'and his business card.', 'gray', italic=True)]),
                      tellraw('@s', [T('Pearlman: ', PEARL, bold=True), T('"Set the statue in a village - folk there will practically give their wares away. And should you '
@@ -94,7 +94,7 @@ def generate(G):
     fn('p128/reissue', ['scoreboard players set #has bm.rng 0'] + has('pearl_statue') +
        ['execute as @e[type=minecraft:interaction,tag=bm.pmst] if score @s bm.pid = @a[tag=bm.pmrq,limit=1] bm.pid run scoreboard players set #has bm.rng 1'] +
        ['execute if score #has bm.rng matches 0 run ' + give('pearl_statue'),
-        'execute if score #has bm.rng matches 0 run ' + tellraw('@s', [T('Pearlman: ', PEARL, bold=True), T('"Misplaced your statue? Pearlman never forgets a customer. Here."', 'white')]),
+        'execute if score #has bm.rng matches 0 run ' + tellraw('@s', [T('Pearlman: ', PEARL, bold=True), T('"Misplaced your statue? I never forget a customer. Here."', 'white')]),
         'scoreboard players set #has bm.rng 0'] + has('pearl_card') +
        ['execute as @e[type=minecraft:cat,tag=bm.pmpet] if score @s bm.pid = @a[tag=bm.pmrq,limit=1] bm.pid run scoreboard players set #has bm.rng 1',
         'execute if score #has bm.rng matches 0 run ' + give('pearl_card'),
@@ -214,7 +214,7 @@ def generate(G):
                        'execute if score #s bm.rng matches 0 run data modify entity @e[type=minecraft:cat,tag=bm.pmsel2,limit=1] Sitting set value 1b',
                        'execute if score #s bm.rng matches 1 run ' + pmsay('"Onward! Lead the way."'),
                        'execute if score #s bm.rng matches 0 run ' + pmsay('"Pearlman shall mind the shop. Right here. Don\'t be long."')])
-    fn('p128/pm/dismiss', ['execute as @e[type=minecraft:cat,tag=bm.pmsel2] at @s run function bm:p128/pm/go', pmsay('"Toodle-oo! Call if you need an appraisal."')])
+    fn('p128/pm/dismiss', ['execute as @e[type=minecraft:cat,tag=bm.pmsel2] at @s run function bm:p128/pm/go', pmsay('"I\'m off! Call if you need an appraisal."')])
     # going home (as the cat, at it): a puff of snow, his model with him
     fn('p128/pm/go', ['scoreboard players add #gone bm.rng 1', 'scoreboard players operation #me bm.pid = @s bm.pid',
                       'execute as @e[type=minecraft:item_display,tag=bm.pmd] if score @s bm.pid = #me bm.pid run kill @s',
@@ -412,7 +412,7 @@ VOICE = {'take1': '"Is that... an ETHEREAL GEM? Pearlman shall appraise it. Pers
          'on2': '"Pearlman, Soul Broker. Sign here, and here, and... here. In blood is fine. Yours or theirs."',
          'off': '"Back to the old penguin suit. Classic. Timeless. Affordable."',
          'again': '"I am already wearing it, dear. Look at me. LOOK at me."',
-         'back': '"Returned in mint condition. Pearlman never cheats a customer. Usually."',
+         'back': '"Returned in mint condition. I never cheat a customer. Usually."',
          'none': '"Bring Pearlman an Ethereal Gem or a Wraithfire Heart - right-click him holding it - and watch his net worth soar."'}
 _sc = lambda n: f'score @s bm.pmef matches {n}'
 import phase99 as _P99
