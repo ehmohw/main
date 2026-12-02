@@ -24,6 +24,9 @@ Without the resource pack, the tokens, keys, hats and rats show as missing textu
 ## New in 3.2h: the Gem of Creativity's art skin, and the companion mod
 
 - **The Gem of Creativity wears your drawing now.** Its new default look comes from the story art: each side painted its own colour (cyan, lavender, pink, crimson, red, gold, yellow-green, green) with wet paint dripping and a few sparkles, the rainbow swirl on its table with its notes drifting in it, a silver edge on every facet, a crown of pale glass shards, long glassy wings in aqua and blush, and a ring of confetti cubes over its crown. Its faces are its emoticons, as ever.
+- **Its shiny and its forms in the new shape.** Its shiny is smooth black and pearl, with the gold in its edge light, crown shards and confetti. With "Art skin over forms" on, its Ethereal Form keeps the new shape in the five gems' colours (ruby, topaz, emerald, sapphire, amethyst) with gem-glass wings, and its Wraithfire Form becomes calm, cool dark glass with soul-blue glass wings. The wardrobe's looks recolour the art skin too.
+- **Its colours swirl round it,** as the plain gem's do: each painted side slowly passes its colour on to the next, and the colour wheel on its table turns.
+- **It glows by its own light.** The Gem (every look and form) is now as bright in the dark as at noon, and every second two faint motes of light drift off it, each second the next colour of the rainbow.
 - **Two switches on its ⚙ Settings page** (yours alone, as its owner):
   - **Art skin: on / off.** Off is the plain gem it always was.
   - **Art skin over forms: on / off** (off unless you turn it on). With it on, the Gem keeps the art skin in its Ethereal and Wraithfire Forms too. The forms' powers stay exactly the same; only the look changes.

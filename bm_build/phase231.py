@@ -78,6 +78,7 @@ class C(RP.Cfg):
     ATTRS = dict(armor=4, attack_damage=4, movement_speed=0.38, follow_range=32, step_height=1.1)
     SCALE = 0.7
     HIT = (0.6, 1.2)
+    BRIGHT = 15             # (3.2h: it glows by its own light - as bright in the dark as at noon, like the Arachno-Lantern's pumpkin)
     CYCLE = {0: (240, [(0, 'idle_a'), (40, 'idle_b'), (80, 'idle_a'), (120, 'idle_b'), (160, 'idle_a'), (200, 'idle_b')]),   # (3.0d: a slow, never-resting bob)
              1: (16, [(0, 'walk_0'), (4, 'walk_1'), (8, 'walk_2'), (12, 'walk_3')]),
              2: (12, [(0, 'run_0'), (3, 'run_1'), (6, 'run_2'), (9, 'run_3')]), 3: (None, [(0, 'jump')]),
@@ -361,6 +362,13 @@ def generate(G):
     KEY = {t: k for k, t in A.EMOTES}
     assert all(t in KEY for faces in EMO.values() for t in faces), [t for faces in EMO.values() for t in faces if t not in KEY]
     G.FUNCS['loop/second'].append(f'execute as @e[type=minecraft:wolf,tag={pet}] at @s run function bm:p231/emo/sec')
+    # (3.2h) ITS OWN GLOW: it shines by itself (Cfg BRIGHT) and, every second, two faint motes of light drift off it - each second the next
+    #  colour of the rainbow (#cgh, round six). Soft: tiny dust, two at a time - not the glowing outline, which shows through walls.
+    RAINBOW = ((1.0, 0.35, 0.45), (1.0, 0.75, 0.3), (0.95, 1.0, 0.4), (0.35, 1.0, 0.6), (0.4, 0.75, 1.0), (0.75, 0.45, 1.0))
+    G.FUNCS['loop/second'] += ['scoreboard players add #cgh bm.rng 1', f'execute if score #cgh bm.rng matches {len(RAINBOW)}.. run scoreboard players set #cgh bm.rng 0',
+                               f'execute as @e[type=minecraft:wolf,tag={pet}] at @s run function bm:p231/glow']
+    fn('p231/glow', [f'execute if score #cgh bm.rng matches {i} run particle minecraft:dust{{color:[{r},{g},{b}],scale:0.55}} ~ ~0.75 ~ 0.28 0.3 0.28 0 2'
+                     for i, (r, g, b) in enumerate(RAINBOW)])
     pick = lambda mood: ([f'execute store result score #e bm.rng run random value 1..{len(EMO[mood])}'] +
                          [f'execute if score #e bm.rng matches {i + 1} run return run function bm:p231/emo/x/{KEY[e]}' for i, e in enumerate(EMO[mood])])
     for mood in EMO:
@@ -724,10 +732,10 @@ def _forms(G, X):
         for t in (5, 10, 15):                        # (its facets flash)
             L += [at(t, f'execute as {parts} {mine} run data merge entity @s[type=minecraft:item_display] {{brightness:{{block:15,sky:15}}}}'),
                   at(t, f'particle minecraft:flash{{color:[{"1.0,1.0,1.0" if e else "0.45,0.9,1.0"},1.0]}} ~ ~1 ~ 0 0 0 0 1'),
-                  at(t + 2, f'execute as {parts} {mine} run data remove entity @s brightness')]
+                  at(t + 2, f'execute as {parts} {mine} run data merge entity @s[type=minecraft:item_display] {{brightness:{{block:15,sky:15}}}}')]   # (3.2h: back to its own glow, not the world's light)
         L += [at(14, f'playsound minecraft:block.beacon.power_select neutral @a[distance=..20] ~ ~ ~ 1 {1.4 if e else 0.8}')]
         # the change: its models, the wings out of nothing - unfolding - and a burst
-        L += [at(18, 'function bm:p231/eth/redress'), at(18, f'execute as {parts} {mine} run data remove entity @s brightness'),
+        L += [at(18, 'function bm:p231/eth/redress'), at(18, f'execute as {parts} {mine} run data merge entity @s[type=minecraft:item_display] {{brightness:{{block:15,sky:15}}}}'),
               at(18, f'execute as {parts} {mine} if entity @s[tag=bm.cgp_wing_r] run data merge entity @s {{start_interpolation:-1,interpolation_duration:0,transformation:{{scale:[0f,0f,0f]}}}}'),
               at(18, f'execute as {parts} {mine} if entity @s[tag=bm.cgp_wing_l] run data merge entity @s {{start_interpolation:-1,interpolation_duration:0,transformation:{{scale:[0f,0f,0f]}}}}'),
               at(19, 'function bm:p231/eth/pose_conjure'),
