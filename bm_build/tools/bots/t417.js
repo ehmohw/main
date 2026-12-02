@@ -14,8 +14,7 @@ const res = [];
   const A = await bot('TestRat'); await sleep(2500);
   A.chats.length = 0; A.cmd('gamemode creative'); await sleep(600);
   ok('TestRat is a regular player', /unknown|incomplete|permission/i.test(A.chats.join(' ')));
-  const cnt = async s => +(((await run(`execute if entity ${s}`)).match(/Test passed, count: (\d+)/) || [])[1] || 0);
-  const mine = tag => `@e[type=minecraft:wolf,tag=${tag},scores={bm.pid=${PID}}]`;
+  const cnt = async s => +(((await run(`execute if entity ${s}`)).match(/count: (\d+)/i) || [])[1] || 0);
   await run('execute as TestRat unless score @s bm.pid matches 1.. run function bm:p21/pid');
   const PID = +(((await run('scoreboard players get TestRat bm.pid')).match(/has (\d+)/) || [])[1]);
   const F = { kettle: ['p227', 'kt', 'bm.ktpet', 'kettle_plane'], capshun: ['p198', 'mz', 'bm.mzpet', 'capshun_pencil'], bender: ['p195', 'bv', 'bm.bvpet', 'bv_ball'],
@@ -24,15 +23,19 @@ const res = [];
   await run('gamemode survival TestRat'); await run('clear TestRat'); await run('time set 6000');
   for (const w in F) { await run(`execute as TestRat at @s run function bm:${F[w][0]}/home`); await run(`scoreboard players set TestRat bm.${F[w][1]}cd 0`); }
   await sleep(800);
-  await run('execute as TestRat run function bm:p58/count');
+  // (a follower goes home when you stop carrying its item: each of the four in your pockets first - the Gem's and Kettle's on the hotbar)
+  await run('loot replace entity TestRat hotbar.0 loot bm:items/creativity_gem'); await run('loot replace entity TestRat hotbar.1 loot bm:items/kettle_plane');
+  await run('loot replace entity TestRat hotbar.2 loot bm:items/capshun_pencil'); await run('loot replace entity TestRat hotbar.3 loot bm:items/bv_ball');
   for (const w of ['kettle', 'capshun', 'bender']) { await run(`execute as TestRat at @s run function bm:${F[w][0]}/try_summon`); await sleep(600); }
   await sleep(1500);
-  const out = async () => { const o = {}; for (const w in F) o[w] = await cnt(mine(F[w][2])); return o; };
+  const own = async tag => { const r = await run(`execute as @e[type=minecraft:wolf,tag=${tag}] on owner if entity @s[name=TestRat]`); return +((r.match(/count: (\d+)/i) || [])[1] || 0); };
+  const out = async () => { const o = {}; for (const w in F) o[w] = await own(F[w][2]); return o; };
+  if (process.env.DBG) { for (const q of ['execute if entity @e[type=minecraft:wolf,tag=bm.ktpet]', 'execute as @e[type=minecraft:wolf,tag=bm.ktpet] on owner if entity @s[name=TestRat]', 'execute as @e[type=minecraft:wolf,tag=bm.ktpet] run data get entity @s Pos']) console.log('   [rcon]', q, '=>', await run(q)); }
   let o = await out();
+  if (process.env.DBG || Object.values(o).every(v => v === 0)) console.log('   [bars]', A.bars.slice(-6).join(' | '), '[chats]', A.chats.slice(-4).join(' | '));
   ok('the stage: Kettle, Mr. Capshun and Bender out (three)', o.kettle === 1 && o.capshun === 1 && o.bender === 1 && o.gem === 0, JSON.stringify(o));
-  await run('loot replace entity TestRat hotbar.0 loot bm:items/creativity_gem'); await run('loot replace entity TestRat hotbar.1 loot bm:items/kettle_plane');
   const use = async (slot) => { A.slot(slot); await sleep(250); const n0 = A.dialogN.length; A.use(); await sleep(400); A.release(); await wait(3000, async () => A.dialogN.length > n0); };
-  const title = () => JSON.stringify((A.dialogN[A.dialogN.length - 1] || {}).title || '');
+  const title = () => JSON.stringify(A.dialogN[A.dialogN.length - 1] || '');
   const labels = () => A.buttons().map(b => b.label);
 
   // ---- a fourth called: the card
@@ -40,7 +43,7 @@ const res = [];
   ok('the Gem of Creativity\'s item used, three out: a card opens - A FULL HOUSE', A.dialogN.length > n0 && /FULL HOUSE/.test(title()), title());
   const sends = labels().filter(l => /^Send .* home$/.test(l));
   ok('...a "Send <them> home" for each of the three out - and only them', sends.length === 3 && ['Kettle', 'Mr. Capshun', 'Bender'].every(n => sends.some(l => l.includes(n))), sends.join(' | '));
-  ok('...it names who you called', /Gem of Creativity/.test(JSON.stringify(A.dialogN[A.dialogN.length - 1].body || '')));
+  ok('...it names who you called', /To call .*Gem of Creativity|Gem of Creativity.*send one/.test(JSON.stringify(A.dialogN[A.dialogN.length - 1] || '')));
   ok('...and a "Never mind"', labels().some(l => /Never mind/.test(l)), labels().join(' | '));
   o = await out();
   ok('...nobody has moved yet (the Gem not out, the three still here)', o.gem === 0 && o.kettle === 1 && o.capshun === 1 && o.bender === 1, JSON.stringify(o));

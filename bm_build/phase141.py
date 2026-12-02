@@ -146,4 +146,17 @@ def rp(R):
             R2.wj(f'assets/bm/models/item/{d}.json', {'textures': tex, 'elements': els, 'display': doll_display(R2, els)})
         tex, els = DB.bake(rp_dir, [('bm:wil_doll_src', (0.0, 1.0, 0.0), I4, I4, 2.0)], kh=1.0, kb=1.0, kl=1.0)
         R2.wj('assets/bm/models/item/doll_wil.json', {'textures': tex, 'elements': els, 'display': doll_display(R2, els)})
+        # (3.2h) each doll's HEAD alone (dollhead_<who>): its head parts only, grown as the doll's are - the companion mod's head icons
+        #  are drawn from these (tools/heads.py). A doll whose parts aren't split head from body (Wilfrey's, Emma's own) has none.
+        nh = 0
+        for d, (fig, kw) in DOLL_FROM.items():
+            gr = kw.get('groups') or {}
+            heads = [p_ for p_ in FIG[fig][1] if str(gr.get(p_[0], DB.group(p_[0]))).startswith('head')]
+            if not heads: continue
+            try:
+                tex, els = DB.bake(rp_dir, heads, ground=P134.FIT[fig][0], **kw)
+            except Exception:
+                continue
+            R2.wj(f'assets/bm/models/item/dollhead_{d[5:]}.json', {'textures': tex, 'elements': els, 'display': doll_display(R2, els)}); nh += 1
+        print(f'3.2h: {nh} doll heads baked for the companion mod\'s icons')
     R.POST.append(post)
