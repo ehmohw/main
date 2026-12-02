@@ -109,7 +109,7 @@ class C(RP.Cfg):
                (6, 'Take it back', 'It gives back what you gave it - and is its own self again.', 'p231/eth/take'),
                # (3.2g: the art skin - the owner's drawing: on by default, off for the plain gem; and over its forms, if you like)
                (7, 'Art skin: on / off', 'Its look from the story art - painted sides, glass wings, a crown of shards and confetti. Off: the plain gem.', 'p231/sk/skin'),
-               (10, 'Art skin over forms: on / off', 'Wear the art skin in its Ethereal and Wraithfire Forms too (their powers stay the same).', 'p231/sk/forms'))
+               (10, 'Art skin over forms: on / off', 'Its Ethereal and Wraithfire Forms in the art skin\'s shape too - their own colours and fire (their powers stay the same).', 'p231/sk/forms'))
     BURST = ['particle minecraft:end_rod ~ ~1 ~ 0.4 0.4 0.4 0.03 12', 'particle minecraft:dust{color:[0.4,1.0,0.7],scale:1.2} ~ ~1 ~ 0.4 0.4 0.4 0 10']
     FADE_SOUND = 'playsound minecraft:block.amethyst_block.chime neutral @a[distance=..20] ~ ~ ~ 1 1.4'
     SUMMON_EXTRA = ['playsound minecraft:block.amethyst_cluster.place neutral @a[distance=..24] ~ ~ ~ 1 1.2']
@@ -153,6 +153,9 @@ P134.figures = _figures
 import phase138 as P138
 P138.RECOL['gem'] = (P138.RECOL['gem'][0], tuple(P138.RECOL['gem'][1]) + tuple(k for k in A.LOOK_SIDE if k not in P138.RECOL['gem'][1]))
 P138.SIDE |= set(A.LOOK_SIDE)
+# (3.2h) ...and the art skin's painted sides, table and wing panes, the same way (gem_art.ART_LOOK_SIDE)
+P138.RECOL['gem'] = (P138.RECOL['gem'][0], tuple(P138.RECOL['gem'][1]) + tuple(k for k in A.ART_LOOK_SIDE if k not in P138.RECOL['gem'][1]))
+P138.SIDE |= set(A.ART_LOOK_SIDE)
 # (3.0h) ...but its SHINY look reaches the Wraithfire Form too: its smoky glass in Shiny Harlequin's black and pearl (gem_art.SHINY_W) -
 # every other look leaves it its own colours (phase138: LOOK_SHINY_ONLY, worn as they are)
 P138.RECOL['gem'] = (P138.RECOL['gem'][0], tuple(P138.RECOL['gem'][1]) + tuple(k for k in A.LOOK_SHINY_ONLY if k not in P138.RECOL['gem'][1]))
@@ -611,10 +614,10 @@ def _forms(G, X):
     #  (tag bm.cgplain), over a form only if they've asked (bm.cgskf 1). Only the look: what it can do still follows #cgf.
     lines = ['function bm:p231/eth/f', 'scoreboard players operation #cgs bm.rng = #cgf bm.rng',
              f'execute as @a {mine} unless entity @s[tag=bm.cgplain] if score #cgs bm.rng matches 0 run scoreboard players set #cgs bm.rng 20',
-             f'execute as @a {mine} unless entity @s[tag=bm.cgplain] if score @s bm.cgskf matches 1.. if score #cgs bm.rng matches 10..11 run scoreboard players set #cgs bm.rng 20']
+             f'execute as @a {mine} unless entity @s[tag=bm.cgplain] if score @s bm.cgskf matches 1.. if score #cgs bm.rng matches 10..11 run scoreboard players add #cgs bm.rng 20']   # (3.2h: 30 / 31 - the form in the art skin's shape)
     for p in A.PARTS:
         lines.append(f'execute if score #cgs bm.rng matches 0 as {psel(p)} run data modify entity @s item.components."minecraft:item_model" set value "bm:cg_{p}"')
-        for n, sfx in [(n, sfx) for n, (_i, _nm, _c, sfx) in GIVE.items()] + [(20, A.ART)]:
+        for n, sfx in [(n, sfx) for n, (_i, _nm, _c, sfx) in GIVE.items()] + [(20, A.ART), (30, '_ae'), (31, '_aw')]:
             lines.append(f'execute if score #cgs bm.rng matches {n} as {psel(p)} run data modify entity @s item.components."minecraft:item_model" set value "bm:cg_{p}{sfx}"')
     dress[0:0] = lines
 
@@ -628,7 +631,7 @@ def _forms(G, X):
     fn('p231/sk/skin_on', ['tag @s remove bm.cgplain'] + re_dress + [csay('(the Gem shakes out its glass wings, confetti everywhere: ^-^)')])
     fn('p231/sk/forms', ['execute if score @s bm.cgskf matches 1.. run return run function bm:p231/sk/forms_off', 'scoreboard players set @s bm.cgskf 1'] + re_dress +
        ['execute if entity @s[tag=bm.cgplain] run ' + say('Its forms will wear the art skin - once the art skin is on.', CG_LINE),
-        'execute unless entity @s[tag=bm.cgplain] run ' + csay('(the Gem keeps its painted look, whatever form it takes: :D)')])
+        'execute unless entity @s[tag=bm.cgplain] run ' + csay('(the Gem keeps its new shape, whatever form it takes: :D)')])
     fn('p231/sk/forms_off', ['scoreboard players set @s bm.cgskf 0'] + re_dress + [csay('(the Gem will wear each form\'s own look again: c:)')])
     # (as the Gem, at it) dressed again, now
     fn('p231/eth/redress', ['scoreboard players operation #me bm.pid = @s bm.pid',

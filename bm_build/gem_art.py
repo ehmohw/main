@@ -391,7 +391,7 @@ import rigkit as _RK
 
 FORMS = ('_e', '_w')
 ART = '_a'                                       # (3.2g: the art skin - the owner's drawing; phase231 wears it by default)
-LOOKS = FORMS + (ART,)                           # (every suffixed set of parts: the forms, and the art skin)
+LOOKS = FORMS + (ART, '_ae', '_aw')             # (every suffixed set of parts: the forms, the art skin, and its two forms - 3.2h)
 FORM_CUT = (5.4, 9.0, 2.9, -2.5, 4.3)            # (W, H, C, ZT, ZC)
 DY = FORM_CUT[1] - H                             # (2.0: its heart lifted, so its point hovers where the plain gem's does)
 HALO_RF, HALO_UP = 7.0, 21.0                     # (a form's halo: over its crown, clear of every point and wing in every pose)
@@ -1037,9 +1037,11 @@ def _edge(A, B, tex='cg_a_rim', w=EDGE, light=6):
     return _box(A, B, w, tex, light, diamond=False, ext=0.05)
 
 
-def art_body():
+def art_body(D=None):
     """the stone: its painted sides (the whole texture across each), a thin girdle in their colours, the colour wheel on its table
-    (no outline band: only a fine line of light catching each front edge)"""
+    (no outline band: only a fine line of light catching each front edge). D: the dress it wears (ART_DRESS: the art skin's own, or a
+    form's in the art skin's shape)"""
+    D = D or ART_DRESS['_a']
     W_, H_, C_, ZT_, ZC_ = ART_CUT
     ZG_ = -ART_ZG
     dims = (W_, H_, C_)
@@ -1048,13 +1050,15 @@ def art_body():
     for i in range(8):
         j = (i + 1) % 8
         mid = np.array([(g[i][0] + g[j][0]) / 2, (g[i][1] + g[j][1]) / 2, 0.0])
-        els += facet((*g[i], ZG_), (*g[j], ZG_), (*tb[j], ZT_), (*tb[i], ZT_), f'cg_a_s{i}', out=mid + [0, 0, -3], painted=True)
-        els += facet((*g[i], -ZG_), (*g[j], -ZG_), (*cu[j], ZC_), (*cu[i], ZC_), f'cg_a_p{i}', out=mid + [0, 0, 3], painted=True)
-        els.append(plate((*g[i], -ZG_), (*g[j], -ZG_), (*g[j], ZG_), (*g[i], ZG_), f'cg_a_s{i}', t=0.1, out=mid, uvbox=[0, 12, 16, 16]))   # (the girdle: its side's own paint)
+        els += facet((*g[i], ZG_), (*g[j], ZG_), (*tb[j], ZT_), (*tb[i], ZT_), D['side'](i), out=mid + [0, 0, -3], painted=True)
+        els += facet((*g[i], -ZG_), (*g[j], -ZG_), (*cu[j], ZC_), (*cu[i], ZC_), D['pav'](i), out=mid + [0, 0, 3], painted=True)
+        gp = plate((*g[i], -ZG_), (*g[j], -ZG_), (*g[j], ZG_), (*g[i], ZG_), D['girdle'](i), t=0.1, out=mid, uvbox=[0, 12, 16, 16])   # (the girdle: its side's own paint)
+        if D.get('girdle_light'): gp['light_emission'] = D['girdle_light']
+        els.append(gp)
         # light catching its edges: fine, bright, lit lines on the table's rim, each corner's edge and the girdle's front edge
-        els.append(_edge((*tb[i], ZT_ - 0.1), (*tb[j], ZT_ - 0.1), 'cg_a_shine', SHINE, 13))
-        els.append(_edge((*g[i], ZG_ - 0.06), (*tb[i], ZT_ - 0.1), 'cg_a_shine', SHINE, 13))
-        els.append(_edge((*g[i], ZG_ - 0.06), (*g[j], ZG_ - 0.06), 'cg_a_shine', SHINE, 13))
+        els.append(_edge((*tb[i], ZT_ - 0.1), (*tb[j], ZT_ - 0.1), D['shine'], SHINE, 13))
+        els.append(_edge((*g[i], ZG_ - 0.06), (*tb[i], ZT_ - 0.1), D['shine'], SHINE, 13))
+        els.append(_edge((*g[i], ZG_ - 0.06), (*g[j], ZG_ - 0.06), D['shine'], SHINE, 13))
     step = 0.5                                     # (the table, sliced in rows to its octagon - the colour wheel across all of it)
     y = -H_ * ART_TK
     k = 16 / (2 * max(W_, H_) * ART_TK)
@@ -1065,7 +1069,7 @@ def art_body():
             x1, x2 = min(xs), max(xs)
             lo, hi = [8 + x1, 8 + y, 8 + ZT_ - 0.05], [8 + x2, 8 + y + step, 8 + ZT_ + 0.15]
             uv = [min(16, max(0, v)) for v in (round(8 + x1 * k, 3), round(8 - (y + step) * k, 3), round(8 + x2 * k, 3), round(8 - y * k, 3))]
-            els.append({'from': lo, 'to': hi, 'light_emission': 8, 'faces': {'south': {'uv': uv, 'texture': '#cg_a_table'}, 'north': {'uv': uv, 'texture': '#cg_a_table'}}})
+            els.append({'from': lo, 'to': hi, 'light_emission': D['table_light'], 'faces': {'south': {'uv': uv, 'texture': f"#{D['table']}"}, 'north': {'uv': uv, 'texture': f"#{D['table']}"}}})
         y += step
     return els
 
@@ -1105,21 +1109,23 @@ def _glass_shard(A, B, w, tex='cg_a_glass', light=9):
     return out
 
 
-def art_crown():
-    """the fan of glass shards on its top, and the one at its shoulder (body-relative, its heart at ART_DY)"""
+def art_crown(D=None):
+    """the fan of glass shards on its top, and the one at its shoulder (body-relative, its heart at ART_DY); D: its dress"""
+    D = D or ART_DRESS['_a']
     Wf, Hf, Cf = ART_CUT[:3]
     els = []
     for x, lean, L, w in SHARDS:
         y0 = ART_DY + (Hf if abs(x) <= Wf - Cf else Hf - Cf * 1.2 * (abs(x) - (Wf - Cf)) / Cf) - 0.8
         a = math.radians(lean)
-        els += _glass_shard((x, y0, -0.2), (x + math.sin(a) * L, y0 + math.cos(a) * L, -0.2), w)
+        els += _glass_shard((x, y0, -0.2), (x + math.sin(a) * L, y0 + math.cos(a) * L, -0.2), w, D['shard'], D['shard_light'])
     ys = ART_DY + Hf - Cf * 1.2 - 0.6                       # (the shoulder: its -x side, high up - on your left as it faces you)
-    els += _glass_shard((-Wf + 0.6, ys, -0.6), (-Wf - 3.4, ys + 1.8, -0.6), 1.0)
+    els += _glass_shard((-Wf + 0.6, ys, -0.6), (-Wf - 3.4, ys + 1.8, -0.6), 1.0, D['shard'], D['shard_light'])
     return els
 
 
-def art_wing(side=1):
-    """a wing of four-cornered glass panes fitted like a puzzle, a thin gap between each, aqua to blush (side 1: his right, +x)"""
+def art_wing(side=1, D=None):
+    """a wing of four-cornered glass panes fitted like a puzzle, a thin gap between each, aqua to blush (side 1: his right, +x); D: its dress"""
+    D = D or ART_DRESS['_a']
     o, up, n = _plane(side)
     W3 = lambda uv, lift=0.0: np.array([(o[i] * uv[0] + up[i] * uv[1]) * WING_K + n[i] * lift for i in range(3)])
     els = []
@@ -1128,19 +1134,58 @@ def art_wing(side=1):
         lift = -0.15 - 0.03 * k_                               # (each a hair behind the last: they overlap, never fight)
         P = [W3(q, lift) for q in quad]
         big = abs(quad[1][0] - quad[0][0]) + abs(quad[2][1] - quad[1][1]) > 6
-        els += facet(P[0], P[1], P[2], P[3], f'cg_a_w{gl}', out=np.array(n), k=4 if big else 2, t=0.28, painted=True, pad=0.45)   # (strips overlapping: one solid pane)
-    els.append(_box(tuple(W3((-0.4, -0.4), 0.1)), tuple(W3((1.4, 1.2), 0.1)), 2.0, 'cg_a_glass', 9))      # (the knot at its root)
+        f_ = facet(P[0], P[1], P[2], P[3], D['pane'](gl, k_), out=np.array(n), k=4 if big else 2, t=0.28, painted=True, pad=0.45)   # (strips overlapping: one solid pane)
+        for e in f_:
+            if D.get('pane_light'): e['light_emission'] = D['pane_light']
+        els += f_
+    els.append(_box(tuple(W3((-0.4, -0.4), 0.1)), tuple(W3((1.4, 1.2), 0.1)), 2.0, D['shard'], D['shard_light']))      # (the knot at its root)
     return els
+
+
+# (3.2h) its dresses: the art skin's own, and its two forms in the art skin's shape ('_ae' the Ethereal Form: the five gem colours round
+# its sides, the swirl lit from within on its table, prismatic crystal shards, wing panes cut from those gems; '_aw' the Wraithfire Form:
+# smoky glass, its table drifting with soul-blue veins, shards and wings of soul fire, its faces ghost-white)
+_GEM5 = [k for k, _c in GEMS5]
+ART_DRESS = {
+    '_a': dict(side=lambda i: f'cg_a_s{i}', pav=lambda i: f'cg_a_p{i}', girdle=lambda i: f'cg_a_s{i}', shine='cg_a_shine', table='cg_a_table',
+               table_light=8, shard='cg_a_glass', shard_light=9, pane=lambda gl, k: f'cg_a_w{gl}', face='cg_emo_',
+               halo=(tuple(f'cg_a_c{j + 1}' for j in range(5)), 10, 11)),
+    '_ae': dict(side=lambda i: f'cg_ew_{_GEM5[i % 5]}', pav=lambda i: f'cg_ew_{_GEM5[(i + 2) % 5]}', girdle=lambda i: 'cg_e_spike', girdle_light=9,
+                shine='cg_a_shine', table='cg_table', table_light=10, shard='cg_e_spike', shard_light=10, pane=lambda gl, k: f'cg_ew_{_GEM5[k % 5]}',
+                pane_light=7, face='cg_emo_', halo=(tuple(f'cg_ew_{k}' for k in _GEM5) + ('cg_e_spike',), 12, 13)),
+    '_aw': dict(side=lambda i: 'cg_w_crown', pav=lambda i: 'cg_w_pav', girdle=lambda i: 'cg_wf_flame', girdle_light=12, shine='cg_wf_flame',
+                table='cg_w_table', table_light=10, shard='cg_wf_flame', shard_light=15, pane=lambda gl, k: 'cg_wf_flame', pane_light=12,
+                face='cg_emw_', halo=(('cg_w_glint',), 10, 15)),
+}
+ART_LOOKS = tuple(ART_DRESS)                     # ('_a', '_ae', '_aw')
 
 
 def art_models():
     lift = lambda els: _RK.transform(els, lambda v: [v[0], v[1] + ART_DY, v[2]])
     M = {}
-    M[f'cg_body{ART}'] = lift(art_body()) + art_crown()
-    M[f'cg_head{ART}'] = lift(face_elements('smile', ART_CUT[3], 'cg_emo_', ART_FACE))
-    for key, _t in EMOTES[1:]:
-        M[f'cg_head_x{key}{ART}'] = lift(face_elements(key, ART_CUT[3], 'cg_emo_', ART_FACE))
-    M[f'cg_halo{ART}'] = halo_elements(HALO_RF + 0.5, 10, tuple(f'cg_a_c{j + 1}' for j in range(len(CONFETTI))), dy=ART_HALO_UP, k=0.85, light=11)
-    M[f'cg_wing_r{ART}'] = art_wing(1)
-    M[f'cg_wing_l{ART}'] = art_wing(-1)
+    for sfx, D in ART_DRESS.items():
+        M[f'cg_body{sfx}'] = lift(art_body(D)) + art_crown(D)
+        M[f'cg_head{sfx}'] = lift(face_elements('smile', ART_CUT[3], D['face'], ART_FACE))
+        for key, _t in EMOTES[1:]:
+            M[f'cg_head_x{key}{sfx}'] = lift(face_elements(key, ART_CUT[3], D['face'], ART_FACE))
+        tex, n_, light = D['halo']
+        M[f'cg_halo{sfx}'] = halo_elements(HALO_RF + 0.5, n_, tex, dy=ART_HALO_UP, k=0.85, light=light)
+        M[f'cg_wing_r{sfx}'] = art_wing(1, D)
+        M[f'cg_wing_l{sfx}'] = art_wing(-1, D)
     return M
+
+
+# (3.2h) THE ART SKIN UNDER THE LOOKS. The wardrobe's looks recolour its painted sides, its table and its wing panes as they do the
+# plain gem's swirl (phase138 SIDE: on the swirl's range, so Ruby Facets make a ruby gem and ruby wings); its confetti, glass shards
+# and edge light keep their own colours on every look but the shiny. Its SHINY: Shiny Harlequin, as the plain gem's - its sides and
+# table black and pearl diamonds leaded in gold, its panes black and pearl in turn, gold-edged; gold shards, gold light along its
+# edges, and confetti in gold, black and pearl. (Its two forms wear the forms' own textures, so their looks and shiny come with them.)
+ART_LOOK_SIDE = tuple(f'cg_a_{c}{i}' for c in 'sp' for i in range(len(ART_SIDES))) + ('cg_a_table',) + tuple(f'cg_a_w{j + 1}' for j in range(5))
+_GOLD, _BLACK, _PEARL = (236, 186, 60), (24, 24, 34), (244, 236, 246)
+ART_SHINY = {**{f'cg_a_{c}{i}': harlequin for c in 'sp' for i in range(len(ART_SIDES))}, 'cg_a_table': harlequin,
+             **{f'cg_a_w{j + 1}': harlequin_shard(j % 2 == 0) for j in range(5)},
+             'cg_a_glass': lambda im: mono(im, ['#8a5a10', '#e8b840', '#fff4c0'], '#ffffff'),
+             'cg_a_shine': lambda im: mono(im, ['#c89030', '#f4d070', '#fffbe8'], '#ffffff'),
+             **{f'cg_a_c{j + 1}': (lambda c: (lambda im: _confetti(c)))((_GOLD, _BLACK, _PEARL, _GOLD, _BLACK)[j]) for j in range(5)}}
+SHINY_TEX = dict(SHINY_TEX, **ART_SHINY)
+LOOK_SHINY_ONLY = tuple(SHINY_W) + tuple(k for k in ART_SHINY if k not in ART_LOOK_SIDE)

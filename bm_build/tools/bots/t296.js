@@ -153,7 +153,7 @@ runT({ W: 'gem', NAME: 'The Gem of Creativity', ab: 'cg', q: 'cq', pfx: 'p231', 
     await settings(); await A.press(/^Art skin: /); await sleep(1200);
     ok('...the art skin on again: the Ethereal Form keeps its own look (not asked to)', !(await plainTag()) && (await all('_e')).ok, (await all('_e')).m);
     await settings(); await A.press(/Art skin over forms/); await sleep(1200);
-    ok('..."Art skin over forms" on: the art twins, in the Ethereal Form (bm.cgskf 1)', (await score('bm.cgskf')) === 1 && (await all('_a')).ok, (await all('_a')).m);
+    ok('..."Art skin over forms" on: the Ethereal Form in the art skin\'s shape (_ae; bm.cgskf 1)', (await score('bm.cgskf')) === 1 && (await all('_ae')).ok, (await all('_ae')).m);
     ok('...the form\'s power is still the form\'s: it holds the Ethereal Gem, worn', (await score('bm.cgel')) === 10 && (await score('bm.cgfo')) === 1);
     await settings(); await A.press(/Art skin over forms/); await sleep(1200);
     ok('...and off: the Ethereal twins again', (await score('bm.cgskf')) === 0 && (await all('_e')).ok, (await all('_e')).m);

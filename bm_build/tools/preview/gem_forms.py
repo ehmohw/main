@@ -25,7 +25,7 @@ what = sys.argv[1].split(',') if len(sys.argv) > 1 else ['both', 'faces', 'wings
 I = A.POSES['idle_a']
 TEX = A.textures()
 NIGHT_BG, NIGHT_GRID = (16, 18, 34), (34, 38, 52)
-NAMES = {'': 'its own form', '_e': 'ETHEREAL', '_w': 'WRAITHFIRE', '_a': 'ART SKIN'}
+NAMES = {'': 'its own form', '_e': 'ETHEREAL', '_w': 'WRAITHFIRE', '_a': 'ART SKIN', '_ae': 'ART SKIN, ETHEREAL', '_aw': 'ART SKIN, WRAITHFIRE'}
 ROOTS = {}
 
 
