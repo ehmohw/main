@@ -3,7 +3,7 @@ trios and calls p100/<key>, built here).
 
 PAIRS (Bender and ...)
 - EMMA, "Princess and Pup": Regeneration and Speed for you; both heal.
-- LEO, "Knight and Hound": Strength and Resistance; both tougher.
+- LEO, "Guard Dog": Strength and Resistance; both tougher.
 - CELI, "Snow Dog": Speed II; the foes round you slowed.
 - APOPHISS, "Hackles and Scales": Strength II; the foes round you weakened (he does NOT trust the snake).
 - DEMOCRATUS, "Storm Dog": Strength and Speed; in the rain, Strength II.
@@ -37,13 +37,13 @@ def _pair(k, b, name, col, desc, buff, intro, banter):
 
 _pair('pup', 'emma', 'Princess and Pup', '#ff8ad8', 'Bender and Emma - a princess and the goodest boy',
       [f'execute as {O} run {REGEN}', f'effect give {O} minecraft:speed 3 0 true', REGEN, '{B} run ' + REGEN],
-      [('Emma', 'A PUPPY! Who\'s a good boy? Who\'s the BEST boy?'), ('Bender', '(he flops over at her feet, belly up, tail thumping)')],
+      [('Emma', 'Bendy Boo! Who\'s a good boy? Fender Bender, dog defender - that\'s who!'), ('Bender', '(he flops over at her feet, belly up, tail thumping)')],
       [('Emma', 'Bender, sit! ...Bender, that\'s lying down.', 'Bender', '(it is lying down. It is a very good lie down.)'),
        ('Bender', '(he brings her a stick twice his size)', 'Emma', 'For ME? Bender, it\'s beautiful.')])
-_pair('hound', 'leo', 'Knight and Hound', '#5ab8e0', 'Bender and Leo - every knight needs a hound',
+_pair('hound', 'leo', 'Guard Dog', '#5ab8e0', 'Bender and Leo - on watch together',
       [f'effect give {O} minecraft:strength 3 0 true', f'effect give {O} minecraft:resistance 3 0 true',
        'effect give @s minecraft:resistance 3 0 true', '{B} run effect give @s minecraft:resistance 3 0 true'],
-      [('Leo', 'A hound! A proper hound. Heel, lad.'), ('Bender', '(he heels. Perfectly. Then licks the knight\'s gauntlet.)')],
+      [('Leo', 'Bender. Heel.'), ('Bender', '(he heels. Perfectly. Then licks Leo\'s gauntlet.)')],
       [('Leo', 'He keeps watch better than half the palace guard.', 'Bender', '(ears up, staring hard at a bush)'),
        ('Bender', '(he barks at Leo\'s reflection in his own shield)', 'Leo', 'Yes, that one is also me.')])
 _pair('snowdog', 'celi', 'Snow Dog', '#9ad8ff', 'Bender and Celi - zoomies in the snow',
@@ -54,7 +54,7 @@ _pair('snowdog', 'celi', 'Snow Dog', '#9ad8ff', 'Bender and Celi - zoomies in th
 _pair('hackles', 'apo', 'Hackles and Scales', '#3ad06a', 'Bender and Apophiss - the dog does not trust the snake',
       [f'effect give {O} minecraft:strength 3 1 true', f'execute at @s run effect give @e[{FOE},distance=..8] minecraft:weakness 3 0'],
       [('Bender', '(a low, rumbling growl, hackles all the way up)'), ('Apophiss', 'Hsss. The small beast does not like me.')],
-      [('Apophiss', 'I could swallow you whole, little dog.', 'Bender', '(he stands between the serpent and you, and does not move)'),
+      [('Apophiss', 'Wise dog. Keep watching me.', 'Bender', '(he stands between the serpent and you, and does not move)'),
        ('Bender', '(he growls at the serpent\'s tail)', 'Apophiss', 'It is attached to me. Leave it.')])
 _pair('stormdog', 'demo', 'Storm Dog', '#7ad06a', 'Bender and Democratus - the old general and the dog who isn\'t scared of thunder',
       [f'effect give {O} minecraft:strength 3 0 true', f'effect give {O} minecraft:speed 3 0 true',
@@ -79,19 +79,19 @@ _pair('outthere', 'stalker', "Something's Out There", '#a8ac70', 'Bender and the
        ('The Stalker', '(it crouches low beside the dog, very still)', 'Bender', '(he crouches too. They wait together.)')])
 _pair('pencil', 'capshun', 'A Dog in Pencil', '#f0f0f0', 'Bender and Mr. Capshun - the narrator meets a very good boy',
       [f'effect give {O} minecraft:luck 3 1 true', f'effect give {O} minecraft:jump_boost 3 0 true'],
-      [('Mr. Capshun', '"And then, a dog appeared. A very good dog. The best dog, frankly."'), ('Bender', '(he licks the stick figure. It smudges.)')],
+      [('Mr. Capshun', '"And here comes a dog. A very good dog. The best dog, frankly."'), ('Bender', '(he licks the stick figure. It smudges.)')],
       [('Mr. Capshun', '"He tried to bury my pencil. I let him. It\'s character development."', 'Bender', '(proud)'),
        ('Bender', '(he barks at Mr. Capshun\'s shadow, which is also flat)', 'Mr. Capshun', '"It\'s fine. Everyone does that the first time."')])
 _pair('noteating', 'fishy', 'Not for Eating', '#ffa040', 'Bender and Fishy - he has been told the fish is a friend',
       [f'effect give {O} minecraft:water_breathing 15 0 true', f'effect give {O} minecraft:dolphins_grace 3 0 true', f'effect give {O} minecraft:luck 3 0 true'],
-      [('Bender', '(he presses his nose to the bowl. It fogs up.)'), ('Fishy', '(a nervous blub)')],
+      [('Bender', '(he presses his nose to the bowl. It fogs up.)'), ('Fishy', 'Good afternoon, sir. ...Please don\'t.')],
       [('Fishy', '(he swims a little circle; the dog\'s head follows it round)', 'Bender', '(he licks the glass. Gently. Friend.)'),
-       ('Bender', '(he sits by the bowl, guarding it)', 'Fishy', '(a grateful blub)')])
+       ('Bender', '(he sits by the bowl, guarding it)', 'Fishy', 'Thank you, sir. Most gallant.')])
 _pair('customer', 'pearl', 'Best Customer', '#e8f2ff', 'Bender and Pearlman - a penguin who sells things and a dog who digs them up',
       [f'effect give {O} minecraft:hero_of_the_village 3 0 true', f'effect give {O} minecraft:luck 3 0 true'],
-      [('Pearlman', 'A DOG! Does the dog have money? The dog has a BONE. Pearlman accepts bones!'), ('Bender', '(he drops a very wet bone on the counter)')],
-      [('Pearlman', 'He dug up a diamond! Pearlman will buy it! For one biscuit!', 'Bender', '(he accepts. He is a very bad negotiator.)'),
-       ('Bender', '(he chases the penguin\'s waddle)', 'Pearlman', 'Pearlman is NOT a ball! ...Pearlman is a little bit flattered.')])
+      [('Pearlman', 'A DOG! Does the dog have money? The dog has a BONE. Okay. I take bones.'), ('Bender', '(he drops a very wet bone on the counter)')],
+      [('Pearlman', 'He dug up a diamond! I\'ll buy it! One biscuit, final offer!', 'Bender', '(he accepts. He is a very bad negotiator.)'),
+       ('Bender', '(he chases the penguin\'s waddle)', 'Pearlman', 'I am NOT a ball! ...Okay. I\'m a little flattered.')])
 
 TRIOS = {
     'guarddog': ('The Royal Guard Dog', '#ffc06a', ('emma', 'leo', B), 'The Royal Guard Dog', 'Walk with Emma, Leo and Bender at once'),
@@ -103,22 +103,22 @@ TRIOS = {
 }
 P100.TRIOS.update(TRIOS)
 P100.BANTER.update({
-    'guarddog': [('Emma', 'Leo, Bender is a knight now. I knighted him. With a carrot.', 'Leo', 'Sir Bender. ...He will outrank me by spring.'),
+    'guarddog': [('Emma', 'Leo, Bender is a knight now. I knighted him. With a carrot.', 'Leo', 'Sir Bender. ...He outranks me now.'),
                  ('Leo', 'Heel, Sir Bender.', 'Bender', '(he heels beside Emma instead. Leo sighs.)'),
-                 ('Bender', '(he barks once at the dark, and the knight\'s hand goes to his sword)', 'Leo', 'Good lad. I see it too.')],
+                 ('Bender', '(he barks once at the dark, and Leo\'s hand goes to his trident)', 'Leo', 'Good boy. I see it too.')],
     'patrol': [('Celi', 'Why is the dog faster than me in the snow? I LIVE in the snow.', 'Leo', 'Four legs, Celi.'),
                ('Bender', '(he bounds through a snowdrift and vanishes completely)', 'Celi', 'Ha! ...Leo. Leo, where did he go.'),
                ('Leo', 'Patrol formation. Bender on point.', 'Bender', '(he is already twenty blocks ahead)')],
     'hounds': [('Democratus', 'Three of us who do not fear the storm.', 'KillerWatt', '*sparks crawl toward the dog\'s fur - and the scythe comes down between them*'),
                ('Bender', '(he barks at the sky; the sky barks back)', 'Democratus', 'Ha! The storm likes him.'),
                ('KillerWatt', '*he crouches low beside Bender, watching the dark - watching the dog more*', 'Democratus', 'Eyes on the enemy, beast. Not the hound.')],
-    'household2': [('Pistachio', 'Master Cecil, the dog has tracked mud across the entire palace.', 'Cecil', 'He\'s family now, Pistachio. Family tracks mud.'),
+    'household2': [('Pistachio', 'Sir, the dog has tracked mud across the entire palace.', 'Cecil', 'He\'s family now, Pistachio. Family tracks mud.'),
                    ('Bender', '(he chases the ghost butler\'s coat-tails, straight through him)', 'Pistachio', 'Most undignified. ...Good boy.'),
-                   ('Cecil', 'Pistachio, could you conjure him a bone?', 'Pistachio', 'I could conjure him a ham, sir. He has earned a ham.')],
-    'kingshound': [('Omega', 'Every king needs a hound! Apophiss, look at his little EARS.', 'Apophiss', 'I am looking. He is growling at me.'),
+                   ('Cecil', 'Pistachio, could you find him a bone?', 'Pistachio', 'I could find him a ham, sir. He has earned a ham.')],
+    'kingshound': [('Omega', 'A hound. We kept them once, brother. Do you remember?', 'Apophiss', 'I remember. ...He is growling at me.'),
                    ('Bender', '(he sits between the two kings, very straight)', 'Omega', 'He thinks he is keeping the peace. Perhaps he is.'),
                    ('Apophiss', 'Fine. The small beast may stay.', 'Bender', '(he licks the serpent\'s claw once, quickly, then pretends he didn\'t)')],
-    'imaginary': [('Mr. Capshun', '"A stick figure, a fish and a dog walk into a story..."', 'Fishy', '(a delighted blub)'),
+    'imaginary': [('Mr. Capshun', '"A stick figure, a fish and a dog walk into a meadow..."', 'Fishy', '(a delighted blub)'),
                   ('Bender', '(he tries to fetch the narrator\'s pencil)', 'Mr. Capshun', '"No! That\'s how I MAKE things. ...Okay, one throw."'),
                   ('Fishy', '(he blows a bubble at the dog)', 'Bender', '(he catches it. It pops. He is astonished.)')],
 })

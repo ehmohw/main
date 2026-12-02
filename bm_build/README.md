@@ -2794,7 +2794,7 @@ its name and the attack's show on your action bar.
 - **Rage!** (charged, every 40 s): a growl, and he launches himself at a monster, lands on it and goes for the head (two savage
   bites). Then he backflips off onto the next monster near, up to five in a chain, biting each one harder (7, 10, 13, 16,
   19 a bite). Off the last he backflips away and lands neatly on his feet.
-- **Eleven pairs:** Emma (Princess and Pup), Leo (Knight and Hound), Celi (Snow Dog), Apophiss (Hackles and Scales), Democratus
+- **Eleven pairs:** Emma (Princess and Pup), Leo (Guard Dog), Celi (Snow Dog), Apophiss (Hackles and Scales), Democratus
   (Storm Dog), KillerWatt (Fetch!), Cecil (The Wizard's Familiar), the Stalker (Something's Out There), Mr. Capshun (A Dog in
   Pencil), Fishy (Not for Eating), Pearlman (Best Customer).
 - **Six trios:**
@@ -3222,7 +3222,7 @@ All five have the full set: a menu, sitting (right-click), a frame trick, a disp
 - **Ava + Pearl, "Sisters of the Tide":** Water Breathing, Dolphin's Grace and Conduit Power (Strength II underwater).
 - **Pearl + Emma, "The Fun Aunt":** Speed, Jump Boost II and Luck.
 - **Ava + Apophiss, "Unfinished Business":** Strength II; monsters round you wither.
-- **Ava + Tullius, "The Queen's Captain":** Water Breathing and Resistance for you and both of them.
+- **Ava + Tullius, "The Queen's Knight":** Water Breathing and Resistance for you and both of them.
 - **Pearl + Pearlman, "Pearls of Great Price":** Luck II and Hero of the Village.
 - **Bloo + Democratus, "Old Wounds":** Strength II; monsters round you weakened.
 - **Bloo + Leo, "The Old Alliance":** Strength and Resistance; both tougher.
