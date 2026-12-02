@@ -15,8 +15,10 @@ public final class Ui {
 
 	/** while the mod runs a datapack function for a player, that function's own menus (the dialog it would reopen) stay unsent */
 	static UUID quiet;
+	static String mute = "";                     // (the menu held back: a title it carries, upper case)
 
-	public static boolean quiet(ServerPlayer p) { return p.getUUID().equals(quiet); }
+	/** while the mod runs a function for this player, is this dialog (its title) the one held back? */
+	public static boolean quiet(ServerPlayer p, String title) { return p.getUUID().equals(quiet) && !mute.isEmpty() && title.toUpperCase().contains(mute); }
 
 	public static void init() {
 		PayloadTypeRegistry.serverboundPlay().register(BmPayload.ToServer.TYPE, BmPayload.ToServer.CODEC);
@@ -28,6 +30,7 @@ public final class Ui {
 				try {
 					String op = msg.tag().getStringOr("op", "");
 					if (op.startsWith("rp_") && Pack.ready()) Pack.handle(s, p, msg.tag());
+					else if (op.startsWith("bank_") && Bank.ready()) Bank.handle(s, p, msg.tag());
 				} catch (Exception e) {
 					org.slf4j.LoggerFactory.getLogger("bmcompanion").warn("Black Market: a screen's request failed", e);
 				}
@@ -37,13 +40,13 @@ public final class Ui {
 
 	static void send(ServerPlayer p, CompoundTag t) { ServerPlayNetworking.send(p, new BmPayload.ToClient(t)); }
 
-	/** the datapack's functions, as the player (at them), with its menus held back */
-	static void run(MinecraftServer s, ServerPlayer p, String... cmds) {
-		UUID was = quiet;
-		quiet = p.getUUID();
+	/** the datapack's functions, as the player (at them), with the menu titled `mute` held back (the screen refreshes instead) */
+	static void run(MinecraftServer s, ServerPlayer p, String mute, String... cmds) {
+		UUID was = quiet; String wasM = Ui.mute;
+		quiet = p.getUUID(); Ui.mute = mute;
 		try {
 			var src = s.createCommandSourceStack().withSuppressedOutput();
 			for (String c : cmds) s.getCommands().performPrefixedCommand(src, "execute as " + p.getStringUUID() + " at @s run " + c);
-		} finally { quiet = was; }
+		} finally { quiet = was; Ui.mute = wasM; }
 	}
 }

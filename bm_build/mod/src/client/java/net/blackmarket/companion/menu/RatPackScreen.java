@@ -309,7 +309,7 @@ public class RatPackScreen extends MultiButtonDialogScreen {
 			ask("rp_put", x -> x.putInt("slot", slot));
 			return true;
 		}
-		if (in(mx, my, x0 + w - 58, y0 + h - 22, 50, 16)) { click(); onClose(); return true; }
+		if (in(mx, my, x0 + w - 58, y0 + h - 22, 50, 16)) { click(); shut(); return true; }
 		return false;
 	}
 
@@ -329,6 +329,9 @@ public class RatPackScreen extends MultiButtonDialogScreen {
 	}
 
 	private static Runnable shade(GuiGraphicsExtractor g, int sx, int sy, int argb) { return () -> Pixel.rect(g, sx + 1, sy + 1, sx + 17, sy + 17, argb); }
+
+	/** close, sending nothing (Esc - onClose - runs the page's own exit, as the game's dialog would) */
+	public void shut() { runAction(Optional.empty(), net.minecraft.server.dialog.DialogAction.CLOSE); }
 
 	private void click() { this.minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F)); }
 }

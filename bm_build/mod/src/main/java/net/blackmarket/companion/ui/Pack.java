@@ -120,11 +120,11 @@ public final class Pack {
 			case "rp_open" -> {}
 			case "rp_use" -> {
 				Entry e = BY.get(ask.getStringOr("iid", ""));
-				if (e != null && count(s, p, e) > 0) Ui.run(s, p, "tag @s remove bm.rqtb", "function bm:p277/e/" + e.iid);
+				if (e != null && count(s, p, e) > 0) Ui.run(s, p, "THE RAT PACK", "tag @s remove bm.rqtb", "function bm:p277/e/" + e.iid);
 			}
 			case "rp_take" -> {
 				Entry e = BY.get(ask.getStringOr("iid", ""));
-				if (e != null && count(s, p, e) > 0 && !e.iid.equals("bm_handbook")) Ui.run(s, p, "function bm:p277/o/" + e.iid);
+				if (e != null && count(s, p, e) > 0 && !e.iid.equals("bm_handbook")) Ui.run(s, p, "THE RAT PACK", "function bm:p277/o/" + e.iid);
 			}
 			case "rp_put" -> put(s, p, ask.getIntOr("slot", -1));
 			default -> { return; }
@@ -146,7 +146,7 @@ public final class Pack {
 		ItemStack off = inv.getItem(Inventory.SLOT_OFFHAND);
 		inv.setItem(Inventory.SLOT_OFFHAND, st);
 		inv.setItem(slot, ItemStack.EMPTY);
-		Ui.run(s, p, "function bm:p277/add");
+		Ui.run(s, p, "THE RAT PACK", "function bm:p277/add");
 		ItemStack left = inv.getItem(Inventory.SLOT_OFFHAND);
 		inv.setItem(Inventory.SLOT_OFFHAND, off);
 		if (!left.isEmpty()) { if (inv.getItem(slot).isEmpty()) inv.setItem(slot, left); else inv.placeItemBackInInventory(left, net.minecraft.util.Prediction.SERVER_ONLY); }

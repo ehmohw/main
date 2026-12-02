@@ -2,6 +2,7 @@ package net.blackmarket.companion;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import net.blackmarket.companion.menu.BmMenus;
+import net.blackmarket.companion.menu.BankScreen;
 import net.blackmarket.companion.menu.RatPackScreen;
 import net.blackmarket.companion.net.BmPayload;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
@@ -30,10 +31,14 @@ public class BMCompanionClient implements ClientModInitializer {
 		// (the mod's own screens: what the server end sends them)
 		ClientPlayNetworking.registerGlobalReceiver(BmPayload.ToClient.TYPE, (msg, ctx) -> ctx.client().execute(() -> {
 			var t = msg.tag();
-			if (ctx.client().gui.screen() instanceof RatPackScreen rp) {
-				if (t.getStringOr("screen", "").equals("ratpack")) rp.update(t);
-				else if (t.getStringOr("screen", "").equals("close")) { rp.onClose(); if (ctx.client().player != null) ctx.client().player.sendOverlayMessage(Component.literal(t.getStringOr("why", ""))); }
+			String kind = t.getStringOr("screen", "");
+			var sc = ctx.client().gui.screen();
+			if (kind.equals("close") && (sc instanceof RatPackScreen || sc instanceof BankScreen)) {
+				if (sc instanceof RatPackScreen rp) rp.shut(); else ((BankScreen) sc).shut();
+				if (ctx.client().player != null) ctx.client().player.sendOverlayMessage(Component.literal(t.getStringOr("why", "")));
 			}
+			else if (sc instanceof RatPackScreen rp && kind.equals("ratpack")) rp.update(t);
+			else if (sc instanceof BankScreen bk && kind.equals("bank")) bk.update(t);
 		}));
 		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
 			while (menus.consumeClick()) {

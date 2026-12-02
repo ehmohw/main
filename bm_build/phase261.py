@@ -133,6 +133,15 @@ def generate(G):
     b_cur = snbt(P28.btn([T('Currencies ›', 'gold', bold=True)], CUR, width=150, tooltip=T(f'All {len(BANK)} currencies: deposit or take out each', 'gray')))
     line = P260.set_actions(d[0], sp, [b_cur] + rest)
     names = {c: (nm, col) for c, _o, nm, col in BANK}
+    # (the mod's bank screen reads the currencies from here: id, account score, name, colour, model, page code)
+    import json as _json, os as _os
+    MC = {'gold': '#ffaa00', 'green': '#55ff55', 'light_purple': '#ff55ff', 'red': '#ff5555', 'aqua': '#55ffff', 'yellow': '#ffff55',
+          'dark_purple': '#aa00aa', 'dark_red': '#aa0000', 'dark_aqua': '#00aaaa', 'blue': '#5555ff', 'dark_green': '#00aa00', 'white': '#ffffff'}
+    md = _os.path.join(_os.path.dirname(G.path('pack.mcmeta')), '..', 'mod_data')
+    _os.makedirs(md, exist_ok=True)
+    with open(_os.path.join(md, 'bank.json'), 'w') as fh:
+        _json.dump({'cur': [{'id': c, 'obj': o, 'name': nm, 'col': MC.get(col, col if col.startswith('#') else '#ffffff'), 'model': f'bm:{c}', 'page': page_code(i)}
+                            for i, (c, o, nm, col) in enumerate(BANK)]}, fh, indent=1)
     summary = [T('Tokens ', names['token'][1]), T('$(token)', 'white', bold=True), T('   Lucky Tokens ', names['lucky_token'][1]), T('$(lucky_token)', 'white', bold=True),
                T('\nMedallions ', names['medallion'][1]), T('$(medallion)', 'white', bold=True), T('   Trophies ', names['trophy'][1]), T('$(trophy)', 'white', bold=True)]
     k = line.index('body:[') + len('body:[')

@@ -1,5 +1,6 @@
 package net.blackmarket.companion.mixin.client;
 
+import net.blackmarket.companion.menu.BankScreen;
 import net.blackmarket.companion.menu.BmDialogScreen;
 import net.blackmarket.companion.menu.BmMenus;
 import net.blackmarket.companion.menu.RatPackScreen;
@@ -22,6 +23,11 @@ public class DialogScreensMixin {
 		try {
 			if (dialog instanceof MultiActionDialog m && BmMenus.takes(m) && RatPackScreen.isFront(m) && RatPackScreen.available()) {
 				@SuppressWarnings("unchecked") DialogScreen<T> s = (DialogScreen<T>) (DialogScreen<?>) new RatPackScreen(prev, m, access);
+				cir.setReturnValue(s);
+				return;
+			}
+			if (dialog instanceof MultiActionDialog m && BmMenus.takes(m) && BankScreen.isFront(m) && RatPackScreen.available()) {
+				@SuppressWarnings("unchecked") DialogScreen<T> s = (DialogScreen<T>) (DialogScreen<?>) new BankScreen(prev, m, access);
 				cir.setReturnValue(s);
 				return;
 			}
