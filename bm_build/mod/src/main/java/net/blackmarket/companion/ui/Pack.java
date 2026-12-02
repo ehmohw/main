@@ -56,7 +56,7 @@ public final class Pack {
 				Entry en = new Entry(e.get("iid").getAsString(), e.get("cat").getAsString(), e.get("obj").getAsString(), e.get("key").getAsString(),
 					e.get("kind").getAsString(), e.get("use").getAsBoolean(), e.get("name").getAsString(), col, e.get("real").getAsString(), e.get("code").getAsInt());
 				ENTRIES.add(en); BY.put(en.iid, en);
-				if (!en.iid.equals("bm_handbook")) PACKABLE.add(en.real);
+				if (!en.iid.equals("bm_handbook") && en.real != null && !en.real.isEmpty()) PACKABLE.add(en.real);
 			}
 			for (String b : List.of("backpack", "vacuum_satchel", "prime_cooler")) PACKABLE.add(b);
 		} catch (Exception e) {

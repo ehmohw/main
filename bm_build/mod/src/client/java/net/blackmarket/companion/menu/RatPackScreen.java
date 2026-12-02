@@ -50,7 +50,7 @@ public class RatPackScreen extends MultiButtonDialogScreen {
 
 	static final Map<String, String> HINT = Map.of(
 		"pocket", "Left-click: use it   Right-click: take it back", "keys", "On the Pack they count as carried.  Click: take one back",
-		"charms", "Left-click: switch it on / off   Right-click: take it back", "maps", "Left-click: break the seal   Right-click: take it back",
+		"charms", "Left-click: on / off   Right-click: take it back", "maps", "Left-click: break the seal   Right-click: take it back",
 		"mounts", "Left-click: call it   Right-click: take it back", "rpow", "Left-click: use it   Right-click: take it back",
 		"rpas", "They work as if carried.  Click: take one back", "rmat", "Kept safe.  Click: take the stack back",
 		"rarm", "Kept exactly as they were.  Click: take one back");
@@ -113,7 +113,7 @@ public class RatPackScreen extends MultiButtonDialogScreen {
 			things.add(new Thing(c.getStringOr("iid", ""), c.getStringOr("cat", ""), name, c.getIntOr("col", 0xFFFFFF), c.getIntOr("n", 1),
 				c.getStringOr("kind", "item"), c.getBooleanOr("use", false), c.getBooleanOr("takeOnly", false), on, st));
 		}
-		for (Tag x : t.getListOrEmpty("packable")) packable.add(x.asString().orElse(""));
+		for (Tag x : t.getListOrEmpty("packable")) x.asString().filter(v -> !v.isEmpty()).ifPresent(packable::add);
 		if (!loaded) {
 			loaded = true;
 			// (open on the first part that has anything on it)
@@ -183,7 +183,7 @@ public class RatPackScreen extends MultiButtonDialogScreen {
 		String hint = HINT.getOrDefault(tab, "");
 		g.text(f, Component.literal(f.plainSubstrByWidth(hint, x0 + w - 8 - gridX)), gridX, gridY - 11, 0xFFE8D6B8, true);
 		Pixel.well(g, gridX - 2, gridY - 2, gridX + cols * 18 + 2, gridY + rowsShown * 18 + 2, 0x24170E);
-		Thing hover = null;
+		Thing hover = null; List<Runnable> over = new ArrayList<>();
 		for (int i = 0; i < rowsShown * cols; i++) {
 			int sx = gridX + (i % cols) * 18, sy = gridY + (i / cols) * 18;
 			Pixel.slot(g, sx, sy);
@@ -193,13 +193,15 @@ public class RatPackScreen extends MultiButtonDialogScreen {
 			boolean hov = in(mx, my, sx, sy, 18, 18);
 			if (t.on != null && t.on) { Pixel.rect(g, sx, sy, sx + 18, sy + 18, 0xFF3FBF4F); Pixel.rect(g, sx + 1, sy + 1, sx + 17, sy + 17, 0xFF8B8B8B); }
 			g.item(t.stack, sx + 1, sy + 1);
-			if (t.n > 1) { g.nextStratum(); String c = t.n > 999 ? "999+" : String.valueOf(t.n); g.text(f, Component.literal(c), sx + 18 - f.width(c), sy + 10, 0xFFFFFFFF, true); }
-			if (t.on != null && !t.on) Pixel.rect(g, sx + 1, sy + 1, sx + 17, sy + 17, 0x88000000);
-			if (hov) { Pixel.rect(g, sx + 1, sy + 1, sx + 17, sy + 17, 0x80FFFFFF); hover = t; }
+			if (t.n > 1) { String c = t.n > 999 ? "999+" : String.valueOf(t.n); final int fx = sx, fy = sy; over.add(() -> g.text(f, Component.literal(c), fx + 18 - f.width(c), fy + 10, 0xFFFFFFFF, true)); }
+			if (t.on != null && !t.on) over.add(shade(g, sx, sy, 0xA0101010));
+			if (hov) { over.add(shade(g, sx, sy, 0x80FFFFFF)); hover = t; }
 		}
 		if (sh.isEmpty() && loaded) {
 			String e = "Nothing here yet - click something below to put it on.";
-			for (var l : f.split(Component.literal(e), cols * 18 - 12)) { g.text(f, l, gridX + 6, gridY + 6, 0xFFB8A890, true); break; }
+			var ls = f.split(Component.literal(e), cols * 18 - 16);
+			Pixel.rect(g, gridX + 2, gridY + 2, gridX + cols * 18 - 2, gridY + 8 + ls.size() * 10, 0xE0241710);
+			for (int li = 0; li < ls.size(); li++) g.text(f, ls.get(li), gridX + 6, gridY + 5 + li * 10, 0xFFF0E0C0, true);
 		}
 		int rows = (sh.size() + cols - 1) / cols;
 		if (rows > rowsShown) {
@@ -223,9 +225,12 @@ public class RatPackScreen extends MultiButtonDialogScreen {
 			g.item(st, sx + 1, sy + 1);
 			g.itemDecorations(f, st, sx + 1, sy + 1);
 			boolean ok = packable.contains(bmId(st));
-			if (!ok) Pixel.rect(g, sx + 1, sy + 1, sx + 17, sy + 17, 0x99201510);
-			if (in(mx, my, sx, sy, 18, 18)) { Pixel.rect(g, sx + 1, sy + 1, sx + 17, sy + 17, ok ? 0x80FFFFFF : 0x30FFFFFF); invHover = st; invHoverSlot = ok ? slot : -2; }
+			if (!ok) over.add(shade(g, sx, sy, 0xB0241710));
+			if (in(mx, my, sx, sy, 18, 18)) { over.add(shade(g, sx, sy, ok ? 0x80FFFFFF : 0x30FFFFFF)); invHover = st; invHoverSlot = ok ? slot : -2; }
 		}
+
+		g.nextStratum();                                             // (shades and counts over the items, not under them)
+		for (Runnable r : over) r.run();
 
 		// (Close)
 		int cx = x0 + w - 58, cy = y0 + h - 22;
@@ -322,6 +327,8 @@ public class RatPackScreen extends MultiButtonDialogScreen {
 		if (this.minecraft.options.keyInventory.matches(e)) { onClose(); return true; }
 		return super.keyPressed(e);
 	}
+
+	private static Runnable shade(GuiGraphicsExtractor g, int sx, int sy, int argb) { return () -> Pixel.rect(g, sx + 1, sy + 1, sx + 17, sy + 17, argb); }
 
 	private void click() { this.minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F)); }
 }
