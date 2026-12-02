@@ -118,7 +118,7 @@ def slot(im, cx, cy, r, col, who, selected=False, out=False):
             for xx in range(-r - 3, r + 4):
                 d = math.hypot(xx + 0.5, yy + 0.5)
                 if r + 2 < d <= r + 3: im.putpixel((cx + xx, cy + yy), (255, 255, 120, 255))
-    h = head(who, 2 * r - 4 if r > 10 else 16)
+    h = head(who, 32)
     im.alpha_composite(h, (cx - h.width // 2, cy - h.height // 2))
     if out:
         rect(im, cx + r - 5, cy - r, cx + r + 1, cy - r + 6, BLACK); rect(im, cx + r - 4, cy - r + 1, cx + r, cy - r + 5, (90, 220, 90))
@@ -128,7 +128,7 @@ def backdrop():
     """the title panorama, dimmed - as a menu sits over the game"""
     p = os.path.join(MC, 'textures/gui/title/background/panorama_0.png')
     bg = Image.open(p).convert('RGBA').resize((W, int(W * 1.0)), Image.NEAREST).crop((0, 60, W, 60 + H))
-    dim = Image.new('RGBA', (W, H), (16, 16, 28, 150))
+    dim = Image.new('RGBA', (W, H), (16, 16, 28, 105))
     bg.alpha_composite(dim)
     return bg
 
@@ -140,7 +140,7 @@ def save(im, name):
 # ================================================================ 1. a follower's menu (the Gem of Creativity)
 GEM = hexc('#5ae0a0')
 im = backdrop()
-x0, y0, x1, y1 = 98, 30, 330, 214
+x0, y0, x1, y1 = 98, 40, 330, 194
 panel(im, x0, y0, x1, y1, GEM, head_h=34)
 hd = head('gem', 32)
 rect(im, x0 + 6, y0 + 4, x0 + 40, y0 + 38, BLACK); rect(im, x0 + 7, y0 + 5, x0 + 39, y0 + 37, lift(GEM, 0.55))
@@ -170,7 +170,7 @@ for yy in range(-R - 22, R + 23):                       # (the ring's shadowed b
             im.putpixel((cx + xx, cy + yy), (0, 0, 0, 255) if d > R + 21 or d <= R - 21 else (24, 22, 40, 255))
 for i, (w, c, nm) in enumerate(FAV):
     a = -math.pi / 2 + i * 2 * math.pi / len(FAV)
-    slot(im, int(cx + R * math.cos(a)), int(cy + R * math.sin(a)), 18 if i == SEL else 15, hexc(c), w, i == SEL, w in OUTS)
+    slot(im, int(cx + R * math.cos(a)), int(cy + R * math.sin(a)), 19 if i == SEL else 18, hexc(c), w, i == SEL, w in OUTS)
 panel(im, cx - 46, cy - 28, cx + 46, cy + 30, hexc('#e0a860'))
 text_c(im, cx, cy - 22, 'Bender', (90, 54, 20), bold=True, shadow=False)
 text_c(im, cx, cy - 11, 'out with you', (40, 140, 50), shadow=False)
