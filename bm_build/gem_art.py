@@ -201,7 +201,7 @@ def _euler(M):
     return math.degrees(a), math.degrees(b), math.degrees(c)
 
 
-def plate(P0, P1, P2, P3, tex, t=0.12, out=None, spot=None):
+def plate(P0, P1, P2, P3, tex, t=0.12, out=None, spot=None, uvbox=None):
     """a thin plate over the quad P0-P1 (outer edge) / P3-P2 (inner edge), its face toward `out` (heart-relative design units)"""
     P0, P1, P2, P3 = map(np.array, (P0, P1, P2, P3))
     u = P1 - P0; wid = (np.linalg.norm(P1 - P0) + np.linalg.norm(P2 - P3)) / 2 + 0.12; u /= np.linalg.norm(u)
@@ -218,18 +218,21 @@ def plate(P0, P1, P2, P3, tex, t=0.12, out=None, spot=None):
     s = 0.5
     ux, uy = min(max(ux, s / 2), 16 - s / 2), min(max(uy, s / 2), 16 - s / 2)   # (3.0a: the forms' taller cut reaches past the swirl's top: its spot stays on it)
     uv = [round(max(0, ux - s / 2), 3), round(max(0, uy - s / 2), 3), round(min(16, ux + s / 2), 3), round(min(16, uy + s / 2), 3)]
+    if uvbox is not None: uv = [round(x, 3) for x in uvbox]          # (3.2h: the art skin - its painted side, all of it)
     face = {'uv': uv, 'texture': f'#{tex}'}
     return {'from': [round(x, 4) for x in lo], 'to': [round(x, 4) for x in hi],
             'rotation': {'origin': [round(x, 4) for x in cw], 'x': round(a, 3), 'y': round(b, 3), 'z': round(g, 3)},
             'faces': {d: dict(face) for d in ('north', 'south', 'east', 'west', 'up', 'down')}}
 
 
-def facet(P0, P1, P2, P3, tex, out, k=3, t=0.12):
-    """a trapezoid facet as k strips across its slant, each as wide as its own slice; all one tone"""
+def facet(P0, P1, P2, P3, tex, out, k=3, t=0.12, painted=False):
+    """a trapezoid facet as k strips across its slant, each as wide as its own slice; all one tone (3.2h, painted: its texture laid
+    across the whole facet instead - each strip its own band of it, outer edge at the top)"""
     P0, P1, P2, P3 = map(np.array, (P0, P1, P2, P3))
     spot = (P0 + P1 + P2 + P3) / 4
     L = lambda a, b, f: a + (b - a) * f
-    return [plate(L(P0, P3, j / k), L(P1, P2, j / k), L(P1, P2, (j + 1) / k), L(P0, P3, (j + 1) / k), tex, t=t, out=out, spot=spot) for j in range(k)]
+    return [plate(L(P0, P3, j / k), L(P1, P2, j / k), L(P1, P2, (j + 1) / k), L(P0, P3, (j + 1) / k), tex, t=t, out=out, spot=spot,
+                  uvbox=[0, 16 * j / k, 16, 16 * (j + 1) / k] if painted else None) for j in range(k)]
 
 
 def gem_elements(cut=None, tex=('cg_crown', 'cg_pav', 'cg_table'), rim=None, glow=0):
@@ -469,20 +472,19 @@ def wing_elements(form, side=1):
     """a wing (side 1: his right, +x; -1: his left), from its joint: diamond blades ('_e') or feathers of wraith fire ('_w')"""
     o, up, n = _plane(side)
     W3 = lambda uv, lift=0.0: tuple(o[i] * uv[0] + up[i] * uv[1] + n[i] * lift for i in range(3))
-    e = form in ('_e', ART)
-    art = form == ART
+    e = form == '_e'
     els = []
-    for j, ((a, b, w), (k, _c)) in enumerate(zip(FEATHERS, GEMS5)):
+    for (a, b, w), (k, _c) in zip(FEATHERS, GEMS5):
         pts = []
         for f in (0.0, 0.35, 0.65, 0.86, 1.0):
             u_ = (a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f)
             if not e: u_ = (u_[0], u_[1] + 2.2 * f * f)                    # (a flame's feather curls up at its tip)
             pts.append(W3(u_, -0.15 - 0.12 * len(els) / 9))               # (just behind the arm, each a little behind the last)
-        els += blade(pts, w * (1.15 if art else 1.0), n, f'cg_a_w{j + 1}' if art else f'cg_ew_{k}' if e else 'cg_wf_flame', 7 if e else 12, 11 if e else 15, t=0.45)
+        els += blade(pts, w, n, f'cg_ew_{k}' if e else 'cg_wf_flame', 7 if e else 12, 11 if e else 15, t=0.45)
     arm = [W3(p, 0.2) for p in ARM]
     for i in range(len(arm) - 1):                                          # (the arm: the leading edge, in front of the blades)
-        els.append(_box(arm[i], arm[i + 1], 1.9 - 0.4 * i, 'cg_a_rim' if art else 'cg_e_spike' if e else 'cg_wf_flame', 9 if e else 14, ext=0.3))
-    els.append(_box(W3((-0.4, -0.6), 0.2), W3((0.9, 0.7), 0.2), 2.4, 'cg_a_rim' if art else 'cg_e_spike' if e else 'cg_wf_flame', 10 if e else 14))   # (the knot at its root)
+        els.append(_box(arm[i], arm[i + 1], 1.9 - 0.4 * i, 'cg_e_spike' if e else 'cg_wf_flame', 9 if e else 14, ext=0.3))
+    els.append(_box(W3((-0.4, -0.6), 0.2), W3((0.9, 0.7), 0.2), 2.4, 'cg_e_spike' if e else 'cg_wf_flame', 10 if e else 14))   # (the knot at its root)
     return els
 
 
@@ -494,8 +496,8 @@ def crown_elements(form):
         y0 = DY + (Hf if abs(x) <= Wf - Cf else Hf - Cf * 1.2 * (abs(x) - (Wf - Cf)) / Cf) - drop - 0.6
         a = math.radians(lean)
         A0, B0 = (x, y0, 0.0), (x + math.sin(a) * L, y0 + math.cos(a) * L, 0.0)
-        if form in ('_e', ART):
-            els += crystal(A0, B0, 1.5 if x == 0 else 1.2, 'cg_e_spike' if form == '_e' else 'cg_a_glass', light=9, tip_light=12)
+        if form == '_e':
+            els += crystal(A0, B0, 1.5 if x == 0 else 1.2, 'cg_e_spike', light=9, tip_light=12)
         else:
             mid = ((A0[0] + B0[0]) / 2 + 0.35 * (1 if x >= 0 else -1), (A0[1] + B0[1]) / 2, 0.0)
             els += [_box(A0, mid, 2.2 if x == 0 else 1.8, 'cg_wf_flame', 15, ext=0.2), _box(mid, B0, 1.3 if x == 0 else 1.0, 'cg_wf_flame', 15, ext=0.2)]
@@ -966,15 +968,109 @@ def art_textures():
     return T
 
 
+# its own shape, as drawn: a broad stone with a big flat table and a short bevel (ART_CUT, ART_TK), a silver line on every edge; a fan of
+# thin flat glass shards on top, one jutting from its shoulder; and wide wings of flat angular panes - an upper tier reaching out and a
+# little up, a lower tier hanging down, small loose panes past the tips - each pane edged in silver
+ART_CUT = (5.8, 8.2, 2.5, -1.3, 2.6)            # (W, H, C, ZT, ZC: wider and flatter than the forms' cut, the table near the girdle)
+ART_TK = 0.6                                   # (its table: three-fifths of the face, as drawn)
+ART_DY = ART_CUT[1] - H                        # (its heart lifted so its point hovers where the plain gem's does)
+ART_HALO_UP = HALO_UP - 1.5                  # (its confetti close round its crown, as drawn)
+EDGE = 0.32                                    # (the silver lines' width)
+# a wing's panes, in the wing's own plane (u out from the joint, v up): (centre u, centre v, length, width, angle (deg), glass)
+PANES = ((5.6, 4.6, 9.2, 5.2, 24, 1), (12.6, 6.9, 9.0, 4.6, 16, 2), (18.8, 8.5, 4.4, 2.4, 12, 3), (22.4, 9.5, 2.0, 1.2, 12, 5), (23.8, 8.0, 1.4, 0.9, 12, 2),
+         (5.0, -1.2, 7.4, 4.2, -18, 4), (9.8, -4.3, 6.0, 3.4, -40, 5), (12.9, -7.5, 1.4, 1.1, -40, 1), (14.5, -6.1, 1.0, 0.8, -40, 3))
+# the crown's shards: (x on its top, lean (deg, outward), length, width); and the one at its shoulder (your left as it faces you)
+SHARDS = ((0.0, 0.0, 7.6, 1.7), (-1.7, -11.0, 6.2, 1.3), (1.8, 13.0, 6.6, 1.3), (-3.4, -28.0, 4.2, 1.0), (3.3, 31.0, 4.6, 1.0))
+
+
+def _edge(A, B, tex='cg_a_rim', w=EDGE, light=6):
+    return _box(A, B, w, tex, light, diamond=False, ext=0.05)
+
+
+def art_body():
+    """the stone: its painted sides (the whole texture across each), the swirl on its big table, silver on every edge"""
+    W_, H_, C_, ZT_, ZC_ = ART_CUT
+    dims = (W_, H_, C_)
+    g = octagon(dims=dims); tb = octagon(ART_TK, dims); cu = octagon(0.14, dims)
+    els = []
+    for i in range(8):
+        j = (i + 1) % 8
+        mid = np.array([(g[i][0] + g[j][0]) / 2, (g[i][1] + g[j][1]) / 2, 0.0])
+        els += facet((*g[i], ZG), (*g[j], ZG), (*tb[j], ZT_), (*tb[i], ZT_), f'cg_a_s{i}', out=mid + [0, 0, -3], painted=True)
+        els += facet((*g[i], -ZG), (*g[j], -ZG), (*cu[j], ZC_), (*cu[i], ZC_), f'cg_a_p{i}', out=mid + [0, 0, 3], painted=True)
+        gp = plate((*g[i], -ZG), (*g[j], -ZG), (*g[j], ZG), (*g[i], ZG), 'cg_a_rim', t=0.1, out=mid)
+        gp['light_emission'] = 6
+        els.append(gp)
+        # the silver lines: the table's rim, the girdle's front edge, and each corner's edge from one to the other
+        els.append(_edge((*tb[i], ZT_ - 0.08), (*tb[j], ZT_ - 0.08)))
+        els.append(_edge((*g[i], ZG - 0.05), (*g[j], ZG - 0.05)))
+        els.append(_edge((*g[i], ZG - 0.05), (*tb[i], ZT_ - 0.08)))
+    step = 0.5                                     # the table, as gem_elements cuts it - wider
+    y = -H_ * ART_TK
+    while y < H_ * ART_TK - 1e-6:
+        ym = y + step / 2
+        xs = [x / 8 for x in range(-90, 91) if inside(x / 8, ym, ART_TK, dims=dims)]
+        if xs:
+            x1, x2 = min(xs), max(xs)
+            lo, hi = [8 + x1, 8 + y, 8 + ZT_ - 0.05], [8 + x2, 8 + y + step, 8 + ZT_ + 0.15]
+            k = 16 / (2 * W_ * ART_TK)                 # (the swirl fills the table)
+            uv = [round(8 + x1 * k, 3), round(8 - (y + step) * k, 3), round(8 + x2 * k, 3), round(8 - y * k, 3)]
+            uv = [min(16, max(0, v)) for v in uv]
+            els.append({'from': lo, 'to': hi, 'light_emission': 6, 'faces': {'south': {'uv': uv, 'texture': '#cg_table'}, 'north': {'uv': uv, 'texture': '#cg_table'}}})
+        y += step
+    return els
+
+
+def _glass_shard(A, B, w, tex='cg_a_glass', light=9):
+    """a thin flat glass shard from A to its point at B, facing you: three slabs narrowing to the tip"""
+    P = lambda t: tuple(A[i] + (B[i] - A[i]) * t for i in range(3))
+    n = (0.0, 0.0, 1.0)
+    out = []
+    for a, b, k in ((0.0, 0.45, 1.0), (0.4, 0.78, 0.66), (0.74, 1.0, 0.3)):
+        out.append(_slab(P(a), P(b), w * k, 0.35, n, tex, light, ext=0.08))
+    return out
+
+
+def art_crown():
+    """the fan of glass shards on its top, and the one at its shoulder (body-relative, its heart at ART_DY)"""
+    Wf, Hf, Cf = ART_CUT[:3]
+    els = []
+    for x, lean, L, w in SHARDS:
+        y0 = ART_DY + (Hf if abs(x) <= Wf - Cf else Hf - Cf * 1.2 * (abs(x) - (Wf - Cf)) / Cf) - 0.8
+        a = math.radians(lean)
+        els += _glass_shard((x, y0, -0.2), (x + math.sin(a) * L, y0 + math.cos(a) * L, -0.2), w)
+    ys = ART_DY + Hf - Cf * 1.2 - 0.6                       # (the shoulder: its -x side, high up - on your left as it faces you)
+    els += _glass_shard((-Wf + 0.6, ys, -0.6), (-Wf - 3.4, ys + 1.8, -0.6), 1.0)
+    return els
+
+
+def art_wing(side=1):
+    """a wing of flat angular glass panes, each edged in silver (side 1: his right, +x; -1: his left)"""
+    o, up, n = _plane(side)
+    W3 = lambda u, v, lift=0.0: tuple(o[i] * u + up[i] * v + n[i] * lift for i in range(3))
+    els = []
+    for k_, (cu_, cv, L, w, ang, gl) in enumerate(PANES):
+        a = math.radians(ang)
+        d = (math.cos(a), math.sin(a)); p = (-math.sin(a), math.cos(a))
+        lift = -0.12 - 0.05 * k_                               # (each pane a hair behind the last: they overlap, never fight)
+        A = W3(cu_ - d[0] * L / 2, cv - d[1] * L / 2, lift); B = W3(cu_ + d[0] * L / 2, cv + d[1] * L / 2, lift)
+        els.append(_slab(A, B, w, 0.3, n, f'cg_a_w{gl}', 8, ext=0.0))
+        for sgn in (1, -1):                                     # (its long edges in silver)
+            Ae = W3(cu_ - d[0] * L / 2 + sgn * p[0] * w / 2, cv - d[1] * L / 2 + sgn * p[1] * w / 2, lift + 0.04)
+            Be = W3(cu_ + d[0] * L / 2 + sgn * p[0] * w / 2, cv + d[1] * L / 2 + sgn * p[1] * w / 2, lift + 0.04)
+            els.append(_slab(Ae, Be, 0.28, 0.38, n, 'cg_a_rim', 9, ext=0.12))
+    els.append(_box(W3(-0.4, -0.4, 0.1), W3(1.2, 1.0, 0.1), 2.0, 'cg_a_rim', 9))        # (the knot at its root)
+    return els
+
+
 def art_models():
-    cut = FORM_CUT
+    lift = lambda els: _RK.transform(els, lambda v: [v[0], v[1] + ART_DY, v[2]])
     M = {}
-    body = gem_elements(cut, tex=([f'cg_a_s{i}' for i in range(8)], [f'cg_a_p{i}' for i in range(8)], 'cg_table'), rim=('cg_a_rim', 6), glow=6)
-    M[f'cg_body{ART}'] = _lift(body) + crown_elements(ART)
-    M[f'cg_head{ART}'] = _lift(face_elements('smile', cut[3], 'cg_emo_'))
+    M[f'cg_body{ART}'] = lift(art_body()) + art_crown()
+    M[f'cg_head{ART}'] = lift(face_elements('smile', ART_CUT[3], 'cg_emo_'))
     for key, _t in EMOTES[1:]:
-        M[f'cg_head_x{key}{ART}'] = _lift(face_elements(key, cut[3], 'cg_emo_'))
-    M[f'cg_halo{ART}'] = halo_elements(HALO_RF, 10, tuple(f'cg_a_c{j + 1}' for j in range(len(CONFETTI))), dy=HALO_UP, k=0.85, light=11)
-    M[f'cg_wing_r{ART}'] = wing_elements(ART, 1)
-    M[f'cg_wing_l{ART}'] = wing_elements(ART, -1)
+        M[f'cg_head_x{key}{ART}'] = lift(face_elements(key, ART_CUT[3], 'cg_emo_'))
+    M[f'cg_halo{ART}'] = halo_elements(HALO_RF + 0.5, 10, tuple(f'cg_a_c{j + 1}' for j in range(len(CONFETTI))), dy=ART_HALO_UP, k=0.85, light=11)
+    M[f'cg_wing_r{ART}'] = art_wing(1)
+    M[f'cg_wing_l{ART}'] = art_wing(-1)
     return M
