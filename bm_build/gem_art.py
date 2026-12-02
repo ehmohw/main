@@ -43,6 +43,7 @@ TK = 0.5                                  # the table, as a share of the girdle
 ZG, ZT, ZC = -0.35, -1.9, 3.3             # the girdle's half thickness, the table's height (front), the culet's depth (back)
 O = np.array([8.0, 8.0, 8.0])             # (model units: the heart sits at the part's joint)
 ANIMATED = {f'cg_{k}': {'animation': {'frametime': 3, 'interpolate': True}} for k in ('table', 'crown', 'pav', 'a_table')}
+ANIMATED.update({f'cg_a_{c}{i}': {'animation': {'frametime': 6, 'interpolate': True}} for c in 'sp' for i in range(8)})   # (3.2h: the art skin's sides - a lap round the gem every ~10 s)
 ANIMATED.update({f'cg_w_{k}': {'animation': {'frametime': 3, 'interpolate': True}} for k in ('table', 'crown', 'pav')})   # (3.0a: the Wraithfire Form's smoke)
 ANIMATED['cg_wf_flame'] = {'animation': {'frametime': 2, 'interpolate': True}}                                         # (...and its flames, flickering)
 
@@ -957,9 +958,20 @@ def _confetti(rgb):
 
 def art_textures():
     T = {}
-    for i, rgb in enumerate(ART_SIDES):
-        T[f'cg_a_s{i}'] = _art_side(rgb, seed=i)
-        T[f'cg_a_p{i}'] = _art_side(rgb, dark=True, seed=10 + i)
+    # (the sides' paint travels round the gem: each side passes its colour on to the next, all the way round in one loop of the
+    #  animation - the plain gem's passive swirl, in the drawing's colours; frame 0 is the drawing as drawn)
+    n_ = len(ART_SIDES)
+    def tint(i, f):
+        t = (f / FRAMES) * n_
+        a, b = ART_SIDES[(i - int(t)) % n_], ART_SIDES[(i - int(t) - 1) % n_]
+        w = t - int(t)
+        return tuple(int(a[c] * (1 - w) + b[c] * w) for c in range(3))
+    for i in range(n_):
+        for kind, dark, seed in (('s', False, i), ('p', True, 10 + i)):
+            strip = Image.new('RGBA', (32, 32 * FRAMES))
+            for f in range(FRAMES):
+                strip.paste(_art_side(tint(i, f), dark=dark, seed=seed), (0, 32 * f))
+            T[f'cg_a_{kind}{i}'] = strip
     strip = Image.new('RGBA', (N, N * FRAMES))
     for f in range(FRAMES):
         strip.paste(_wheel(f), (0, f * N))
