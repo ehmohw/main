@@ -3,7 +3,7 @@
 // (3.0a: a scene - high above, a slow spiral down, twice round you, up over your head, and it DROPS into your hands; its halo always circling).
 // Its ways: CONJURE (a foe within 14: one of its 3D Buddies pops out of a sparkle at it, its own attack), PRISM (a foe close: a flash
 // off its facets), INSPIRATION (out of a fight: Haste and Luck for you), MASTERPIECE (three foes: three Buddies at once). It feels in
-// text - an emoticon on its face (2.96a: lit on its table facet - :) c: :o :3 o3o ^-^ ;( o.O ...): >:( in a fight. Then the shared list.
+// text - an emoticon on its face (2.96a: lit on its table facet - :) c: :O :3 o3o ^-^ ;-; lol ...): >_< in a fight. Then the shared list.
 // (3.0a) ITS FORMS: right-clicked holding the Ethereal Gem - it keeps it (the item gone from you), the resonance, its parts to their '_e' twins
 // (wings shown), every face on the new table, its Prism at 7; the menu's Ethereal Form: on / off both ways; sent home and called - still
 // Ethereal; handed a Wraithfire Heart - the Ethereal Gem comes back, '_w'; sneak + right-click empty-handed - the heart back, its own self.
@@ -86,7 +86,7 @@ runT({ W: 'gem', NAME: 'The Gem of Creativity', ab: 'cg', q: 'cq', pfx: 'p231', 
     ok('...an emoticon lit on its face, now and then (out of a fight)', await wait(15000, async () => /m_/.test(await face())), await face());
     await zom(2.0, 0, 'bm.trps'); await run(`${O}execute at ${PET} run tp @e[tag=bm.trps] ~1.4 ~ ~`); await cd('mc', 0);
     ok('PRISM - a foe beside it: a flash off its facets', await wait(5000, async () => (await hp('bm.trps')) < 300));
-    ok('...and in a fight its face says so, on its facet (>:( >:o :|)', await wait(4000, async () => /m_(angry|shout|flat)/.test(await face())), await face());
+    ok('...and in a fight its face says so, on its facet (>_< >.< :|)', await wait(4000, async () => /m_(angry|shout|flat)/.test(await face())), await face());
     await run(`${O}kill @e[tag=bm.trpz]`); await calm();
     await run(`${O}tp ${PET} ${X} ${Y + 1} ${Z}`); await zom(9, 0, 'bm.trpp'); await cd('rc', 0);
     ok('CONJURE - a foe 9 off: one of its Buddies pops out of a sparkle at it', await wait(6000, async () => (await cnt('@e[type=minecraft:marker,tag=bm.cgbdm]')) >= 1));

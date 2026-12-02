@@ -21,6 +21,23 @@ New structures only generate in **chunks that haven't been explored yet**. Fly o
 
 Without the resource pack, the tokens, keys, hats and rats show as missing textures. Everything still works.
 
+## New in 3.2g: the characters sound like themselves
+
+Their lines now follow the voices set out in the story document and the companion guide. Nothing about the story, the bosses or who lives changed: only what people say.
+
+- **Emma** talks like the sixteen-year-old she is: sweet with a temper, playful, polite with strangers ("If you don't mind me asking..."), rambling when she's excited, and fond of exact numbers. She calls Bender "Bendy Boo" and sings "Fender Bender, dog defender". She calls her mother "Mother", not "Mama".
+- **Leo** is a Royal Guard, not a storybook knight: short, plain lines, mostly under eight words ("Left.", "Not this time.", "Heck. We actually held."). "Ho there, traveller", "For honour!" and "my liege" are gone. At the palace he no longer claims to have carried Emma out: he was at the outer gate that night, and got there too late.
+- **Cecil** sounds like a casual grouch ("Yeah, I mind. Okay, bye now."). He and Democratus are the same age, and Cecil is the one who stopped him, not the one who helped him.
+- **Apophiss** is dry, never a cartoon villain: no "Hsss-hss-hss!" or "KNEEL!". After the truce he is plain and honest ("I did. It was a very good shield. ...I am sorry, guardsman."). He knows he made KillerWatt.
+- **Pearlman** speaks for himself now ("I", never "Pearlman is honoured"), in his brash hawker's voice. He asks about the fine print.
+- **Queen Pearl** is the sailor she grew up as: she calls everyone "love", and she's trying not to swear. **Queen Ava** forgives, and keeps the doors open. Pearl is the one who found Bender, and Ava remembers it.
+- **Tullius** is the knight who deserted a queen centuries ago and drowned, not Ava's guard captain. The pair is now "The Queen's Knight".
+- **Mr. Capshun** narrates in the present tense, and doesn't know he's in a story: no chapters, readers or spoilers. Sometimes he still sounds like the little girl he was made from ("And the brave girl climbs the BIG rock, and the crowd goes wild!").
+- **The Gem of Creativity** still never speaks. Its faces are now its canon emoticons only (;-; ToT >_< uwu XD :P :v >.> :/ and the rest), and "lol", its signature, has joined them.
+- **Pistachio** calls Cecil "sir", and no longer counts the years he can't remember. **King Omega** is regal and dry ("I am Omega, king of Omega Palace, on Omega Island. Quite redundant, I know."). **Bloo** is slow to speak and never threatening. **Fishy** has words, and offers sugar. **KillerWatt** stays cold, even with the cats.
+- Spelling in dialogue is American, as in the books (color, favorite, armor).
+- Renamed pairs: Leo and Bender are now "Guard Dog"; Ava and Tullius are "The Queen's Knight".
+
 ## New in 3.2f: the guides' eyes, and the monument's dolls fixed
 
 - **The Suitcase and the Little Handbook have their eyes again.** Their eyes are a separate plate laid just in front of the face. While building the resource pack, the pass that stops faces flickering against each other moved the face plate forward, past the eyes, which then sat hidden behind it. The pass now carries any plate stacked in front of a face it moves (eyes, a mouth, a marking) along with it, so the layering stays as drawn. When two plates are the same size, the one already in front stays in front. The Wisp and the Butterfly have no eyes by design.

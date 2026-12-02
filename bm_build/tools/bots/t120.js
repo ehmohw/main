@@ -173,10 +173,10 @@ const ONLY = process.argv[2] ? new RegExp(process.argv[2]) : null;
     await run('tag TestRat add bm.leown'); await run('scoreboard players set TestRat bm.menu 7950');
     await run('execute as TestRat run function bm:p119/hush'); A.chats.length = 0;
     await run('execute as TestRat at @s run function bm:p96/banter_1'); await sleep(500);
-    ok('Chatter off: Celi and Leo\'s banter doesn\'t reach you', !A.chats.some(c => /Try to keep up, sir knight/.test(c)));
+    ok('Chatter off: Celi and Leo\'s banter doesn\'t reach you', !A.chats.some(c => /Try to keep up, guard/.test(c)));
     await run('execute as TestRat run function bm:p119/hush'); A.chats.length = 0;
     await run('execute as TestRat at @s run function bm:p96/banter_1'); await sleep(500);
-    ok('Chatter on: it does', A.chats.some(c => /Try to keep up, sir knight/.test(c)));
+    ok('Chatter on: it does', A.chats.some(c => /Try to keep up, guard/.test(c)));
     await run('tag TestRat remove bm.leown');
   }
 

@@ -26,7 +26,7 @@ runT({ W: 'ava', NAME: 'Queen Ava', ab: 'av', q: 'aq', pfx: 'p189', prefix: 'av_
     await at(ex + 0.5, Y + 1, ez - 2, 0, 20);
     let eb = null; await wait(5000, async () => (eb = await entOf(ENC)) != null, 250); A.slot(8); await sleep(250);
     A.chats.length = 0; if (eb) A.interact(eb.entityId); await sleep(1500);
-    ok('right-clicked with Emma beside you: mother and daughter - her locket given', (await has('av_locket')) === 1 && A.chats.some(c => /My little Emma/.test(c)) && A.chats.some(c => /Mama/.test(c)),
+    ok('right-clicked with Emma beside you: mother and daughter - her locket given', (await has('av_locket')) === 1 && A.chats.some(c => /My little Emma/.test(c)) && A.chats.some(c => /Mother\?/.test(c)),
        A.chats.slice(-3).join(' | ').slice(0, 200));
   },
   abilities: async ({ A, run, ok, wait, O, cnt, nbt, num, fx, PET, model, zom, sneakMenu, X, Y, Z, sleep }) => {

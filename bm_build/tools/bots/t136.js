@@ -199,7 +199,7 @@ const res = []; const ONLY = process.argv[2] ? new RegExp(process.argv[2]) : nul
     ok('...Speed and Regeneration for you; the three tougher', await wait(3000, async () => (await hasFx('TestRat', 'speed')) && (await hasFx('TestRat', 'regeneration')) &&
        (await hasFx(sel('apo'), 'resistance')) && (await hasFx(sel('pistachio'), 'resistance')) && (await hasFx(sel('cecil'), 'resistance'))));
     await run('scoreboard players set TestRat bm.p170h 39'); A.bars.length = 0;
-    ok('...and supper from the palace kitchen ("Master Cecil helped")', await wait(3000, async () => A.bars.some(b => /Master Cecil helped/.test(b))), A.bars.slice(-1).join(''));
+    ok('...and supper from the palace kitchen ("Cecil helped")', await wait(3000, async () => A.bars.some(b => /Cecil helped/.test(b))), A.bars.slice(-1).join(''));
     await home();
   }
 

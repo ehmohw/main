@@ -60,7 +60,7 @@ EXTRA = {'grace': (['effect give @s minecraft:levitation 1 0'], 'minecraft:entit
 PUP = [(0, 'appear', 4), (5, 'idle_a', 4), (9, 'wind', 3), (13, 'strike', 2), (14, 'HIT', 0), (20, 'happy', 5), (27, 'vanish', 4), (32, 'GONE', 0)]
 # the emoticons: (mood, the faces it picks from)
 EMO = {'fight': ['>_<', '>.<', ':|'], 'hurt': [';-;', ':(', ':O'], 'rest': ['-_-', 'zzz', 'uwu'], 'conjure': ['XD', ':D', ':P'],
-       'love': ['<3', 'c:', '^-^'], 'idle': [':)', 'c:', ':3', 'o3o', '^-^', ':O', ';)', ':D', 'owo', '.-.', '._.', '>.>', ':/', 'lol', 'lol'], 'worry': [';-;', ':c', 'ToT']}
+       'love': ['<3', 'c:', '^-^'], 'idle': [':)', 'c:', ':3', 'o3o', '^-^', ':O', ';)', ':D', 'owo', '.-.', ':v', '>.>', ':/', 'lol', 'lol'], 'worry': [';-;', ':c', 'ToT']}
 
 
 class C(RP.Cfg):

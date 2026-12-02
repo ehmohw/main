@@ -54,7 +54,7 @@ const res = [];
   ok('the Monocle used: King Omega comes - his rig (twelve parts), a tame wolf under it, his own', (await cnt(PET)) === 1 &&
      (await cnt('@e[type=minecraft:item_display,tag=bm.omp_pet,tag=!bm.omfade]')) === 12 && (await score('bm.pid', PET)) === (await score('bm.pid')),
      `${await cnt('@e[type=minecraft:item_display,tag=bm.omp_pet,tag=!bm.omfade]')} parts`);
-  ok('..."King Omega, at your service"', A.bars.some(b => /King Omega, at your service/.test(b)), A.bars.slice(-1).join(''));
+  ok('..."I am Omega, king of Omega Palace"', A.bars.some(b => /Quite redundant, I know/.test(b)), A.bars.slice(-1).join(''));
   ok('...80 health, armour 12', (await num(PET, 'attributes[{id:"minecraft:max_health"}].base')) === 80 && (await num(PET, 'attributes[{id:"minecraft:armor"}].base')) === 12);
   ok('...the Monocle stays in the hand', (await has('om_monocle')) === 1);
   ok('sneak + use: his menu', await sneakMenu(0));
