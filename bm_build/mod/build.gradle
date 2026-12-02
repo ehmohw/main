@@ -26,6 +26,7 @@ loom {
 
 // (the menus' data: mod/menu_data.py writes it into gen/ from the built packs - package.py runs it first)
 sourceSets.client.resources.srcDir 'gen'
+sourceSets.main.resources.srcDir 'gen_main'      // (the Rat Pack's entries, for the server end: phase277 writes them)
 
 dependencies {
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"

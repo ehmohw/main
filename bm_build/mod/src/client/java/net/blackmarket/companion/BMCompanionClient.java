@@ -2,6 +2,9 @@ package net.blackmarket.companion;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import net.blackmarket.companion.menu.BmMenus;
+import net.blackmarket.companion.menu.RatPackScreen;
+import net.blackmarket.companion.net.BmPayload;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
@@ -24,6 +27,14 @@ public class BMCompanionClient implements ClientModInitializer {
 			ResourceLoader.registerBuiltinPack(Identifier.fromNamespaceAndPath("bmcompanion", "blackmarket"), mod,
 				Component.literal("Black Market"), PackActivationType.DEFAULT_ENABLED));
 		menus = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.bmcompanion.menus", InputConstants.UNKNOWN.getValue(), CAT));
+		// (the mod's own screens: what the server end sends them)
+		ClientPlayNetworking.registerGlobalReceiver(BmPayload.ToClient.TYPE, (msg, ctx) -> ctx.client().execute(() -> {
+			var t = msg.tag();
+			if (ctx.client().gui.screen() instanceof RatPackScreen rp) {
+				if (t.getStringOr("screen", "").equals("ratpack")) rp.update(t);
+				else if (t.getStringOr("screen", "").equals("close")) { rp.onClose(); if (ctx.client().player != null) ctx.client().player.sendOverlayMessage(Component.literal(t.getStringOr("why", ""))); }
+			}
+		}));
 		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
 			while (menus.consumeClick()) {
 				BmMenus.setPixel(!BmMenus.pixel());

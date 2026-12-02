@@ -3,3 +3,4 @@ run/
 .gradle/
 gen/
 run_client/
+gen_main/

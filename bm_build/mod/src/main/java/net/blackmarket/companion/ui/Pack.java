@@ -1,0 +1,158 @@
+package net.blackmarket.companion.ui;
+
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import net.blackmarket.companion.net.BmPayload;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.StringTag;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.scores.Objective;
+import net.minecraft.world.scores.ReadOnlyScoreInfo;
+
+import java.io.InputStreamReader;
+import java.io.Reader;
+import java.util.*;
+
+/**
+ * THE RAT PACK, served to the mod's screen. Everything is the datapack's: what's on the Pack is its scores (bm.rq_<item>) and
+ * the items it keeps (storage bm:pw p<pid>.rq_<item>); every press runs the datapack's own function for that row as the player
+ * (p277/e - use, or a charm's switch; p277/o - take it back; p277/add - put on what's in the off hand). The mod never writes
+ * the Pack itself, so a world played with it reads exactly the same without it.
+ * The entries come from the datapack build (phase277 writes mod_data/ratpack.json; mod/menu_data.py puts it in the jar).
+ */
+public final class Pack {
+	private Pack() {}
+
+	record Entry(String iid, String cat, String obj, String key, String kind, boolean use, String name, int col, String real, int code) {}
+
+	static final List<Entry> ENTRIES = new ArrayList<>();
+	static final Map<String, Entry> BY = new HashMap<>();
+	static final Set<String> PACKABLE = new HashSet<>();
+	static List<String> CATS = List.of();
+	static Set<String> TAKE_ONLY = Set.of();
+
+	static {
+		try (Reader r = new InputStreamReader(Objects.requireNonNull(Pack.class.getResourceAsStream("/data/bmcompanion/ratpack.json")))) {
+			JsonObject o = JsonParser.parseReader(r).getAsJsonObject();
+			List<String> cats = new ArrayList<>();
+			o.getAsJsonArray("cats").forEach(c -> cats.add(c.getAsString()));
+			CATS = cats;
+			Set<String> to = new HashSet<>();
+			o.getAsJsonArray("take_only").forEach(c -> to.add(c.getAsString()));
+			TAKE_ONLY = to;
+			for (var el : o.getAsJsonArray("entries")) {
+				JsonObject e = el.getAsJsonObject();
+				int col;
+				try { col = Integer.parseInt(e.get("col").getAsString().replace("#", ""), 16); } catch (Exception x) { col = 0xFFFFFF; }
+				Entry en = new Entry(e.get("iid").getAsString(), e.get("cat").getAsString(), e.get("obj").getAsString(), e.get("key").getAsString(),
+					e.get("kind").getAsString(), e.get("use").getAsBoolean(), e.get("name").getAsString(), col, e.get("real").getAsString(), e.get("code").getAsInt());
+				ENTRIES.add(en); BY.put(en.iid, en);
+				if (!en.iid.equals("bm_handbook")) PACKABLE.add(en.real);
+			}
+			for (String b : List.of("backpack", "vacuum_satchel", "prime_cooler")) PACKABLE.add(b);
+		} catch (Exception e) {
+			org.slf4j.LoggerFactory.getLogger("bmcompanion").warn("Black Market: no Rat Pack data in the jar - the Pack's own menus stay", e);
+		}
+	}
+
+	public static boolean ready() { return !ENTRIES.isEmpty(); }
+
+	// ---------------------------------------------------------------- reading the datapack's state
+	static int score(MinecraftServer s, ServerPlayer p, String obj) {
+		Objective o = s.getScoreboard().getObjective(obj);
+		if (o == null) return 0;
+		ReadOnlyScoreInfo i = s.getScoreboard().getPlayerScoreInfo(p, o);
+		return i == null ? 0 : i.value();
+	}
+
+	static boolean has(ServerPlayer p, String tag) { return p.entityTags().contains(tag); }
+
+	static String bmId(ItemStack st) {
+		CustomData cd = st.get(DataComponents.CUSTOM_DATA);
+		return cd == null ? "" : cd.copyTag().getStringOr("bm", "");
+	}
+
+	/** the player carries a Rat Pack (anywhere in their inventory) - the screen does what using one does */
+	static boolean carries(ServerPlayer p) {
+		Inventory inv = p.getInventory();
+		for (int i = 0; i < inv.getContainerSize(); i++) if (bmId(inv.getItem(i)).equals("partner_wheel")) return true;
+		return false;
+	}
+
+	static CompoundTag snapshot(MinecraftServer s, ServerPlayer p) {
+		CompoundTag t = new CompoundTag();
+		t.putString("screen", "ratpack");
+		int pid = score(s, p, "bm.pid");
+		CompoundTag kept = s.getCommandStorage().get(Identifier.fromNamespaceAndPath("bm", "pw")).getCompound("p" + pid).orElse(new CompoundTag());
+		ListTag list = new ListTag();
+		for (Entry e : ENTRIES) {
+			int n = e.obj.equals("bm.pwhb") ? (score(s, p, "bm.pwhb") > 0 ? 1 : 0) : score(s, p, e.obj);
+			if (n <= 0) continue;
+			CompoundTag c = new CompoundTag();
+			c.putString("iid", e.iid); c.putString("cat", e.cat); c.putString("name", e.name); c.putInt("col", e.col); c.putInt("n", n);
+			c.putString("kind", e.kind); c.putBoolean("use", e.use);
+			c.putBoolean("takeOnly", TAKE_ONLY.contains(e.cat));
+			kept.getCompound(e.key).ifPresent(it -> c.put("item", it.copy()));
+			if (e.kind.equals("carry")) c.putBoolean("on", score(s, p, "bm.rqo_" + e.iid) != 1);
+			if (e.kind.equals("worn")) c.putBoolean("on", has(p, "bm.rqw_" + e.iid));
+			list.add(c);
+		}
+		t.put("entries", list);
+		ListTag cats = new ListTag(); CATS.forEach(c -> cats.add(StringTag.valueOf(c))); t.put("cats", cats);
+		ListTag pk = new ListTag(); PACKABLE.forEach(c -> pk.add(StringTag.valueOf(c))); t.put("packable", pk);
+		return t;
+	}
+
+	// ---------------------------------------------------------------- the presses
+	static void handle(MinecraftServer s, ServerPlayer p, CompoundTag ask) {
+		String op = ask.getStringOr("op", "");
+		if (!carries(p)) { Ui.send(p, closed("You need your Rat Pack with you.")); return; }
+		switch (op) {
+			case "rp_open" -> {}
+			case "rp_use" -> {
+				Entry e = BY.get(ask.getStringOr("iid", ""));
+				if (e != null && count(s, p, e) > 0) Ui.run(s, p, "tag @s remove bm.rqtb", "function bm:p277/e/" + e.iid);
+			}
+			case "rp_take" -> {
+				Entry e = BY.get(ask.getStringOr("iid", ""));
+				if (e != null && count(s, p, e) > 0 && !e.iid.equals("bm_handbook")) Ui.run(s, p, "function bm:p277/o/" + e.iid);
+			}
+			case "rp_put" -> put(s, p, ask.getIntOr("slot", -1));
+			default -> { return; }
+		}
+		Ui.send(p, snapshot(s, p));
+	}
+
+	static int count(MinecraftServer s, ServerPlayer p, Entry e) {
+		return e.obj.equals("bm.pwhb") ? score(s, p, "bm.pwhb") : score(s, p, e.obj);
+	}
+
+	/** put on: the stack in that slot goes to the off hand for a moment and the Pack takes it as using the Pack would (p277/add);
+	 *  whatever it didn't take goes back to the slot, and the off hand gets back what it held */
+	static void put(MinecraftServer s, ServerPlayer p, int slot) {
+		Inventory inv = p.getInventory();
+		if (slot < 0 || slot >= 36) return;
+		ItemStack st = inv.getItem(slot);
+		if (st.isEmpty() || !PACKABLE.contains(bmId(st))) return;
+		ItemStack off = inv.getItem(Inventory.SLOT_OFFHAND);
+		inv.setItem(Inventory.SLOT_OFFHAND, st);
+		inv.setItem(slot, ItemStack.EMPTY);
+		Ui.run(s, p, "function bm:p277/add");
+		ItemStack left = inv.getItem(Inventory.SLOT_OFFHAND);
+		inv.setItem(Inventory.SLOT_OFFHAND, off);
+		if (!left.isEmpty()) { if (inv.getItem(slot).isEmpty()) inv.setItem(slot, left); else inv.placeItemBackInInventory(left, net.minecraft.util.Prediction.SERVER_ONLY); }
+	}
+
+	static CompoundTag closed(String why) {
+		CompoundTag t = new CompoundTag(); t.putString("screen", "close"); t.putString("why", why); return t;
+	}
+}

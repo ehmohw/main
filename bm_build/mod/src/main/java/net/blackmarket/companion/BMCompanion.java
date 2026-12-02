@@ -47,6 +47,7 @@ public class BMCompanion implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		ServerTickEvents.START_SERVER_TICK.register(BMCompanion::markPresent);
+		net.blackmarket.companion.ui.Ui.init();          // (the mod's screens: the Rat Pack, the banks, the heist)
 		// Any server (a singleplayer world too): make sure the world has its own copy. A dedicated server already did this
 		// before loading (EarlyInstall); a singleplayer world can only be given it now, so a fresh install needs the world
 		// reopened - worldgen and dimensions can't arrive with a reload.

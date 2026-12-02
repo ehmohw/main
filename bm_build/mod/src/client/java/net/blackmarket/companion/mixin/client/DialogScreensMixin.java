@@ -2,6 +2,7 @@ package net.blackmarket.companion.mixin.client;
 
 import net.blackmarket.companion.menu.BmDialogScreen;
 import net.blackmarket.companion.menu.BmMenus;
+import net.blackmarket.companion.menu.RatPackScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.dialog.DialogConnectionAccess;
 import net.minecraft.client.gui.screens.dialog.DialogScreen;
@@ -19,6 +20,11 @@ public class DialogScreensMixin {
 	@Inject(method = "createFromData", at = @At("HEAD"), cancellable = true)
 	private static <T extends Dialog> void bm$pixel(T dialog, Screen prev, DialogConnectionAccess access, CallbackInfoReturnable<DialogScreen<T>> cir) {
 		try {
+			if (dialog instanceof MultiActionDialog m && BmMenus.takes(m) && RatPackScreen.isFront(m) && RatPackScreen.available()) {
+				@SuppressWarnings("unchecked") DialogScreen<T> s = (DialogScreen<T>) (DialogScreen<?>) new RatPackScreen(prev, m, access);
+				cir.setReturnValue(s);
+				return;
+			}
 			if (dialog instanceof MultiActionDialog m && BmMenus.takes(m)) {
 				@SuppressWarnings("unchecked") DialogScreen<T> s = (DialogScreen<T>) (DialogScreen<?>) new BmDialogScreen(prev, m, access);
 				cir.setReturnValue(s);

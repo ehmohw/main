@@ -424,6 +424,16 @@ def generate(G):
     load[-1:-1] = [f'scoreboard objectives add {o} dummy' for o in objs]
     G.OBJECTIVES += objs
     rep['entries'] = len(E)
+    # (3.2i) the companion mod's Rat Pack screen reads the Pack from these: every entry, its score, where its item is kept, and the
+    #  datapack's own functions for it (use, take back, a charm's switch) - mod/menu_data.py copies this into the jar
+    import json as _json, os as _os
+    _md = _os.path.join(_os.path.dirname(G.path('pack.mcmeta')), '..', 'mod_data')
+    _os.makedirs(_md, exist_ok=True)
+    _json.dump({'cats': list(CATS) + ['bags', 'cols'], 'take_only': sorted(TAKE_ONLY),
+                'entries': [dict(iid=e['iid'], cat=e['cat'], obj=e['obj'], key='r' + e['path'][1:], kind=e['kind'], use=bool(e['use']),
+                                 name=e['name'], col=e['col'], real=e['real'], stack=e['stack'], code=ecode(e['n'])) for e in E],
+                'worn': WORN_CHARMS, 'carry': CARRY_CHARMS},
+               open(_os.path.join(_md, 'ratpack.json'), 'w'), indent=0)
     rep['usable'] = sum(1 for e in E if e['use'])
 
     # ---------------------------------------------------------------- who has what counted as carried (each second, and at once on a change)

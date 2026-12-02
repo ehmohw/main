@@ -2,6 +2,6 @@
 	"required": true,
 	"package": "net.blackmarket.companion.mixin",
 	"compatibilityLevel": "JAVA_25",
-	"mixins": ["TeleportToOwnerMixin", "FollowOwnerGoalMixin"],
+	"mixins": ["TeleportToOwnerMixin", "FollowOwnerGoalMixin", "QuietDialogMixin"],
 	"injectors": { "defaultRequire": 1 }
 }
