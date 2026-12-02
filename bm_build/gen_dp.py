@@ -118,7 +118,7 @@ import phase128 as R128      # 2.76: Pearlman's Golden Statue (all nine gems), P
 import phase129 as R129      # 2.76: the Ledger - every old one re-issued; the Office keeps Plan a Heist and the lounge
 import phase130 as R130      # 2.76: Wraithfire Emma - the form on/off, battle styles, charged attacks, she flies you
 import phase131 as R131      # 2.77: Apophiss - the Hollow's hidden boss (the serpent seal, his den) and the follower he becomes
-import phase132 as R132      # 2.77: Tullius - the drowned captain of the ghost ship (cold seas), and the follower he becomes
+import phase132 as R132      # 2.77: Tullius - the drowned knight of the ghost ship (cold seas), and the follower he becomes
 import phase133 as R133      # 2.77: the new pairs and trios (Tullius, Apophiss) and the hidden Royal Retinue
 import phase134 as R134      # 2.77b: follower figurines in display cases (punch: the item instead)
 import phase135 as R135      # 2.77c: weapons on the wall (Tullius's blunderbuss and harpoon, the scythe, both tendril sets)

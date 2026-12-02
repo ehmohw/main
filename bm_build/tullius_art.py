@@ -1,4 +1,4 @@
-"""2.76: TULLIUS - the drowned captain, Leo's rival (a draft for approval: rig, textures, faces, poses).
+"""2.76: TULLIUS - the drowned knight, Leo's rival (a draft for approval: rig, textures, faces, poses).
 
 From the reference art: a vengeful undead soldier of the sunken kingdom - a skull of icy blue bone under a cracked brow,
 one hollow black socket with a cold light deep in it - the other eye lost under a flap of torn flesh - frost-white hair spiking out under a tall, battered top hat (a torn

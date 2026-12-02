@@ -97,7 +97,7 @@ def generate(G):
     C.install(G)
 
     # ================================================================== shared: a summon loses its instant fanfare; the
-    # arrival begins instead. (phase142's entrance stays for Captain Tullius alone.)
+    # arrival begins instead. (phase142's entrance stays for Sir Tullius alone.)
     for k, (ent, tag, summon, new, sensed, song, name, col, epi, rage_line, enrage, loops) in BOSS.items():
         keep = []
         for l in G.FUNCS[summon]:

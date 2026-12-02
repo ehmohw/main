@@ -1,5 +1,5 @@
 """Phase 142 (2.78): every boss makes an entrance. KillerWatt and Apophiss had theirs; the Headless Horseman, the Sand Pharaoh,
-the Storm Roc, the Elder Treant, the Magma Colossus, the Voidwalker and Captain Tullius simply appeared. Now each arrives with a
+the Storm Roc, the Elder Treant, the Magma Colossus, the Voidwalker and Sir Tullius simply appeared. Now each arrives with a
 title card (name and epithet) for everyone within 64 blocks, a sting in its own sounds, a ring of its own colours sweeping in to
 where it stands over two seconds, and - for the darker ones - the light dipping for a moment.
 
@@ -21,7 +21,7 @@ BOSSES = {
                  [('minecraft:entity.ravager.roar', 1.0, 0.4), ('minecraft:block.lava.extinguish', 1.0, 0.6)], 'minecraft:flame', 'minecraft:lava', False),
     'voidwalker': ('p54/vwk/summon', 'THE VOIDWALKER', '#c070ff', 'between the stars, it waits',
                    [('minecraft:entity.warden.emerge', 0.8, 1.3), ('minecraft:entity.enderman.stare', 1.0, 0.5)], 'minecraft:reverse_portal', 'minecraft:portal', True),
-    'tullius': ('p132/b/spawn', 'CAPTAIN TULLIUS', '#8ad8f0', 'the drowned captain',
+    'tullius': ('p132/b/spawn', 'SIR TULLIUS', '#8ad8f0', 'the drowned knight',
                 [('minecraft:entity.elder_guardian.curse', 0.7, 0.6), ('minecraft:ambient.underwater.enter', 1.0, 0.7)], 'minecraft:splash', 'minecraft:bubble_column_up', True),
 }
 TICKS = 40

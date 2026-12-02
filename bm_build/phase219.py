@@ -26,7 +26,7 @@ MR. CAPSHUN + ... (every story needs a narrator):
 - KILLERWATT, "Shocking Twist": Speed II; the monsters round you glow.
 - LEO, "The Hero's Journey": Strength and Resistance.
 - DEMOCRATUS, "A Dark Chapter": Strength; the monsters round you wither.
-- TULLIUS, "The Ballad of the Drowned Captain": Water Breathing and Dolphin's Grace.
+- TULLIUS, "The Ballad of the Drowned Knight": Water Breathing and Dolphin's Grace.
 - THE FROG, "The Frog Prince (Unauthorised)": Jump Boost and Strength.
 - DONADO, "The Collar Tag Chronicles": Speed and Luck.
 - PEARLMAN, "Product Placement": Luck II and Hero of the Village.
@@ -209,7 +209,7 @@ PAIRS = {
                     [('demo', 'You know what I did, narrator.'), ('capshun', '"I do. I don\'t narrate it. I only narrate now."')],
                     [('capshun', '[Mr. Capshun narrates: "The old general says nothing. He does not need to."]', 'demo', '...Hm.'),
                      ('demo', 'Will you call me a villain?', 'capshun', '"Right now? Right now you\'re a man walking next to a stick figure. That\'s all I see."')]),
-    'ballad': ('capshun', 'tul', 'The Ballad of the Drowned Captain', '#7ad8ff', 'Mr. Capshun and Tullius - a sea shanty, badly',
+    'ballad': ('capshun', 'tul', 'The Ballad of the Drowned Knight', '#7ad8ff', 'Mr. Capshun and Tullius - a sea shanty, badly',
                [WB, P('dolphins_grace')],
                [('capshun', '"There once was a captain who drowned - "'), ('tul', 'Finish that line and you will drown too.')],
                [('tul', 'My ship was the finest in the cold seas.', 'capshun', '"[It is, right now, mostly holes.]"'),
@@ -306,7 +306,7 @@ PAIRS = {
                 ('capshun', '[Mr. Capshun narrates: "She hops. She bounces. She does NOT stop."]', 'pxemma', 'NEVER!')]),
 
     # ================================================================== and a few more that make sense
-    'sharksailor': ('tul', 'bones', 'Shark and Sailor', '#7ab8d8', 'Tullius and Bones - the drowned captain and the shark who didn\'t eat him',
+    'sharksailor': ('tul', 'bones', 'Shark and Sailor', '#7ab8d8', 'Tullius and Bones - the drowned knight and the shark who didn\'t eat him',
                     [WB, P('dolphins_grace'), P('conduit_power', t=12)],
                     [('tul', 'A shark. The last one I met ate my first mate.'), ('bones', '(he grins at the captain. Very innocently.)')],
                     [('bones', '(he swims round and round Tullius\'s boots)', 'tul', 'Yes, yes. You are terrifying. Good shark.'),

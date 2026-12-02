@@ -13,7 +13,7 @@ and ffmpeg - only to rebuild, never to build the packs).
     serpent   APOPHISS            Apophiss
     serpent2  THE SERPENT RISEN   Apophiss, transformed
     storm     STORMBORN           KillerWatt, Democratus's duel
-    tide      THE DROWNED CAPTAIN Captain Tullius
+    tide      THE DROWNED KNIGHT Sir Tullius
     blood     BLOOD MOON          the Scorching Arachno-Lantern
     vorn      MOTHERSHIP          the Vorn mothership bosses
     omega     KING OF THE DEAD    King Omega (2.82)
@@ -423,7 +423,7 @@ def storm():
 
 
 def tide():
-    """THE DROWNED CAPTAIN - a 6/8 shanty in A minor: oom-pah squeezebox, a ship's bell, a choir of the drowned"""
+    """THE DROWNED KNIGHT - a 6/8 shanty in A minor: oom-pah squeezebox, a ship's bell, a choir of the drowned"""
     tr = Track('tide', 180, 30, 6)
     prog = [('A2', 'm'), ('G2', 'M'), ('A2', 'm'), ('E2', 'M'), ('A2', 'm'), ('G2', 'M'), ('FE', None), ('A2', 'm')]
     M = mel('A4:2 C5 E5:2 D5 D5:2 B4 G4:3 A4:2 C5 E5:2 A5 G#5:3 E5:3 '

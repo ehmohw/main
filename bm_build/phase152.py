@@ -3,7 +3,7 @@
 - Twelve synthesised loops (tools/boss_music.py -> vendor/boss_*.ogg), one per kind of fight: the Wild Hunt (Horseman,
   Treant), Sands of the Dead (Pharaoh, Roc), the Abyss (Colossus, Voidwalker), Into the Depths (the dungeon bosses), the
   Hollow King and his Unbound form, Apophiss and the Serpent Risen, Stormborn (KillerWatt, Democratus's duel), the Drowned
-  Captain (Tullius), Blood Moon (the Arachno-Lantern) and Mothership (the Vorn bosses).
+  Knight (Tullius), Blood Moon (the Arachno-Lantern) and Mothership (the Vorn bosses).
 - Each player hears the theme of the strongest boss within 64 blocks (a second form outranks the first; Apophiss outranks
   everyone). It keeps playing while that boss is within 96 - so a step back doesn't restart it - and stops the moment the
   boss begins to die (a staged death plays in silence) or is gone. Apophiss's transformation is silent too: the Serpent

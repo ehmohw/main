@@ -16,7 +16,7 @@ DOLLS = [('doll_cecil', 'Cecil', '#9a6ad8', 'A felt doll of Cecil, staff and all
          ('doll_demo', 'Democratus', '#c0c8e0', 'A doll of Democratus, scythe and storm-cloak.', 'minecraft:electric_spark', 'minecraft:item.trident.thunder', 'minecraft:electric_spark'),
          ('doll_kw', 'KillerWatt', '#ffe04a', 'A doll of KillerWatt, tendrils crackling.', 'minecraft:electric_spark', 'minecraft:block.beacon.power_select', 'minecraft:wax_off'),
          ('doll_apo', 'Apophiss', '#3a7a3a', 'A doll of the Serpent King. It looks back.', 'minecraft:soul_fire_flame', 'minecraft:entity.wither.ambient', 'minecraft:soul'),
-         ('doll_tul', 'Tullius', '#7ab0c0', 'A doll of Captain Tullius, dripping wet.', 'minecraft:splash', 'minecraft:entity.player.splash', 'minecraft:dripping_water'),
+         ('doll_tul', 'Tullius', '#7ab0c0', 'A doll of Sir Tullius, dripping wet.', 'minecraft:splash', 'minecraft:entity.player.splash', 'minecraft:dripping_water'),
          ('doll_zib', 'Zib', '#7aff9a', 'A doll of Zib the Donadian. Batteries not included.', 'minecraft:glow', 'minecraft:block.beacon.activate', 'minecraft:glow'),
          ('doll_pearl', 'Pearlman', '#e8e8f0', 'A doll of Pearlman, salespenguin of the year.', 'minecraft:happy_villager', 'minecraft:block.note_block.pling', 'minecraft:end_rod'),
          ('doll_don', 'Donado', '#e8d29a', 'A plush Donado. Squeeze it and it wags.', 'minecraft:heart', 'minecraft:entity.wolf.ambient', 'minecraft:happy_villager'),

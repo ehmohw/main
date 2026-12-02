@@ -633,7 +633,7 @@ def generate(G):
     BOSSES = [('story/treant', 'The Elder Treant'), ('story/colossus', 'The Magma Colossus'), ('story/voidwalker', 'The Voidwalker'),
               ('story/horseman', 'The Headless Horseman'), ('story/pharaoh', 'The Sand Pharaoh'), ('story/storm_roc', 'The Storm Roc'),
               ('story/monstrosity', 'The Blood Moon Monstrosity'), ('story/overseer', 'A Vorn mothership\'s boss'),
-              ('story/demo_duel', 'Democratus, in a duel'), ('story/tullius', 'Tullius, the Drowned Captain'),
+              ('story/demo_duel', 'Democratus, in a duel'), ('story/tullius', 'Tullius, the Drowned Knight'),
               ('story/apophiss', 'Apophiss, the Serpent Beneath'), ('story/px_crown', 'The 8-Bit Serpent King'),
               ('story/sovereign', 'The Dread Sovereign'), ('story/sovereign_unbound', 'The Dread Sovereign, Unbound'),
               ('story/vexis', 'Admiral Vexis'), ('story/vexis_warframe', 'Admiral Vexis, the Warframe')]

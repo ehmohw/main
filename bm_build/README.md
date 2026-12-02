@@ -31,7 +31,7 @@ Their lines now follow the voices set out in the story document and the companio
 - **Apophiss** is dry, never a cartoon villain: no "Hsss-hss-hss!" or "KNEEL!". After the truce he is plain and honest ("I did. It was a very good shield. ...I am sorry, guardsman."). He knows he made KillerWatt.
 - **Pearlman** speaks for himself now ("I", never "Pearlman is honoured"), in his brash hawker's voice. He asks about the fine print.
 - **Queen Pearl** is the sailor she grew up as: she calls everyone "love", and she's trying not to swear. **Queen Ava** forgives, and keeps the doors open. Pearl is the one who found Bender, and Ava remembers it.
-- **Tullius** is the knight who deserted a queen centuries ago and drowned, not Ava's guard captain. The pair is now "The Queen's Knight".
+- **Tullius is the Drowned Knight**, as the elves call him: the Royal Guard who deserted centuries ago rather than burn what people remembered, kept alive in the ice. He is no longer Ava's guard captain. His boss bar, title card, achievement, doll, music and Mr. Capshun's ballad all use the new name, and the log on his ghost ship tells his real story.
 - **Mr. Capshun** narrates in the present tense, and doesn't know he's in a story: no chapters, readers or spoilers. Sometimes he still sounds like the little girl he was made from ("And the brave girl climbs the BIG rock, and the crowd goes wild!").
 - **The Gem of Creativity** still never speaks. Its faces are now its canon emoticons only (;-; ToT >_< uwu XD :P :v >.> :/ and the rest), and "lol", its signature, has joined them.
 - **Pistachio** calls Cecil "sir", and no longer counts the years he can't remember. **King Omega** is regal and dry ("I am Omega, king of Omega Palace, on Omega Island. Quite redundant, I know."). **Bloo** is slow to speak and never threatening. **Fishy** has words, and offers sugar. **KillerWatt** stays cold, even with the cats.
@@ -2279,7 +2279,7 @@ A Pokédex of partners, opened from the **Partner Wheel's** page with the new **
 
 **Bender + ...** Tullius *Ship's Dog* (Water Breathing, Dolphin's Grace) · the Frog *Frog and Dog* (Jump Boost II, Speed) · Wilfrey *The Gentle One* (Regeneration, Hero of the Village) · Pistachio *Ghost Dog* (Night Vision, Luck; a biscuit every 30 s) · King Omega *The King's Good Boy* (Resistance; the undead burn) · Ashur *Hot Dog* (Fire Resistance, Speed) · the Chef *Table Scraps* (a bite to eat every 20 s; both heal) · the Neighbor *Howl Along* (Speed, Jump Boost) · Queen Ava *A Dog for the Palace* (Water Breathing, Regeneration) · Queen Pearl *Spoiled Rotten* (Luck, Speed; cake every 30 s) · Bloo *Hackles Down* (Strength, Speed) · the Arachno-Lantern *Chase!* (Fire Resistance; embers every 10 s) · 8-Bit Cecil *A Wild Dog Appeared* (Haste II, Luck) · 8-Bit Leo *Pixel Hound* (Strength, Resistance) · 8-Bit Emma *Press A to Pet* (Speed, Jump Boost II) · the Sky Buddies *Chasing Clouds* (Jump Boost II, Slow Falling).
 
-**Mr. Capshun + ...** Celi *The Ice Queen's Chronicle* · Zib *First Contact* · Cecil *The Wizard's Biography* · KillerWatt *Shocking Twist* · Leo *The Hero's Journey* · Democratus *A Dark Chapter* · Tullius *The Ballad of the Drowned Captain* · the Frog *The Frog Prince (Unauthorised)* · Donado *The Collar Tag Chronicles* · Pearlman *Product Placement* · Wilfrey *The Gentle One's Tale* · Dennis *Dig Deeper* · Pistachio *The Butler Did It* · King Omega *Epilogue* · Ashur *Plot Heat* · the Chef *A Recipe for Adventure* · Queen Ava *The Lost Queen* · Queen Pearl *The Regent's Gossip* · Bloo *The Beast of the Old Songs* · the Stalker *A Horror Story* · the Arachno-Lantern *A Spooky Tale* · Bones *Jaws, but Nice* · 8-Bit Cecil *Retcon* · 8-Bit Leo *Sprite Work* · 8-Bit Emma *Fan Art*. (Each gives its own buff. The full list is in `phase219.py`.)
+**Mr. Capshun + ...** Celi *The Ice Queen's Chronicle* · Zib *First Contact* · Cecil *The Wizard's Biography* · KillerWatt *Shocking Twist* · Leo *The Hero's Journey* · Democratus *A Dark Chapter* · Tullius *The Ballad of the Drowned Knight* · the Frog *The Frog Prince (Unauthorised)* · Donado *The Collar Tag Chronicles* · Pearlman *Product Placement* · Wilfrey *The Gentle One's Tale* · Dennis *Dig Deeper* · Pistachio *The Butler Did It* · King Omega *Epilogue* · Ashur *Plot Heat* · the Chef *A Recipe for Adventure* · Queen Ava *The Lost Queen* · Queen Pearl *The Regent's Gossip* · Bloo *The Beast of the Old Songs* · the Stalker *A Horror Story* · the Arachno-Lantern *A Spooky Tale* · Bones *Jaws, but Nice* · 8-Bit Cecil *Retcon* · 8-Bit Leo *Sprite Work* · 8-Bit Emma *Fan Art*. (Each gives its own buff. The full list is in `phase219.py`.)
 
 **More pairs:** Tullius + Bones *Shark and Sailor* · Queen Ava + Bones *The Kingdom's Guardian* · Fishy + Bones *Natural Predators* · the Chef + Pistachio *Below Stairs* · Dennis + Pearlman *Weighed in Gold* · Zib + Donado *The Away Team* · the Sky Buddies + the Arachno-Lantern *Harvest Moon*.
 
@@ -4253,7 +4253,7 @@ The Headless Horseman, the Sand Pharaoh, the Storm Roc, the Elder Treant, the Ma
 - **Their big blows are telegraphed:** the Tyrant's slam, Bobbery's cleave, the Archmage's lances, the Broodmother's spit, the Marksman's hail, the Hollow King's decree.
 
 ### Boss themes
-- **Twelve new pieces of music, one for each kind of fight:** The Wild Hunt (Horseman, Treant), Sands of the Dead (Pharaoh, Roc), The Abyss (Colossus, Voidwalker), Into the Depths (the dungeon bosses), The Hollow King and Unbound (his second form), Apophiss and The Serpent Risen (his second form), Stormborn (KillerWatt and Democratus's duel), The Drowned Captain (Tullius), Blood Moon (the Arachno-Lantern) and Mothership (the Vorn bosses).
+- **Twelve new pieces of music, one for each kind of fight:** The Wild Hunt (Horseman, Treant), Sands of the Dead (Pharaoh, Roc), The Abyss (Colossus, Voidwalker), Into the Depths (the dungeon bosses), The Hollow King and Unbound (his second form), Apophiss and The Serpent Risen (his second form), Stormborn (KillerWatt and Democratus's duel), The Drowned Knight (Tullius), Blood Moon (the Arachno-Lantern) and Mothership (the Vorn bosses).
 - **You hear the theme of the strongest boss within 64 blocks.** It keeps playing if you step back (up to 96 blocks), loops every minute, and stops the moment the boss starts to die. Apophiss's transformation is silent; his second theme comes in with his second form.
 - **They play on the Jukebox/Note Blocks volume slider** and hold off the normal background music while they play. The roaming bosses no longer borrow vanilla music discs.
 
@@ -4559,7 +4559,7 @@ Showing Fishy your rare things used to mean carrying them past the Lounge's coat
 - Sneak and punch it to pick it up.
 
 ### Every boss makes an entrance
-- **The Headless Horseman, the Sand Pharaoh, the Storm Roc, the Elder Treant, the Magma Colossus, the Voidwalker and Captain Tullius** now arrive with:
+- **The Headless Horseman, the Sand Pharaoh, the Storm Roc, the Elder Treant, the Magma Colossus, the Voidwalker and Sir Tullius** now arrive with:
   - a title card (their name and an epithet) for everyone within 64 blocks;
   - a sting in their own sounds;
   - a ring of their own colours sweeping in to where they stand.
@@ -4782,7 +4782,7 @@ After the Hollow King falls, his throne room keeps one more secret.
 - **His menu** (sneak + use the Oath): Sit / follow, Ride him, Take off the saddle, Send him home.
 - **Like the others:** 5 minutes if he faints, and a frame keeps him. The Recruiter sells his Raid Contract (2 gutter trophies + 6 gutter medallions).
 
-### Tullius, the Drowned Captain: the ghost ship
+### Tullius, the Drowned Knight: the ghost ship
 - **The ghost ship** rides the swell in cold and frozen oceans (rare): frosted planks, torn sails, soul lanterns. Its hold has loot; the captain's cabin has his chest and his log. A ladder hangs down each side.
 - **He only rises for Leo.** Set foot on her deck with Leo, his old rival, in your company, and her captain comes up out of the sea. Without Leo the deck only creaks: "Her captain waits for an old rival: bring Leo."
   - Ops can switch this off: `/function bm:admin/settings`, "Tullius needs Leo" (on by default). Off, he rises for anyone who boards.

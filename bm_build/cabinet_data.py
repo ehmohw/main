@@ -82,7 +82,7 @@ EXHIBITS = {
         ('demo_scythe', ['demo_scythe'], 'Won from the storm reaper himself, in a fair fight.'),
     ],
     'deep': [
-        ('tul_blunderbuss', ['tul_blunderbuss'], "A drowned captain's gun, rimed with frost."),
+        ('tul_blunderbuss', ['tul_blunderbuss'], "A drowned knight's gun, rimed with frost."),
         ('tul_harpoon', ['tul_harpoon'], 'A barbed harpoon on a frozen rope.'),
         ('leo_trident', ['leo_trident', 'leo_spear'], "A knight's trident of blue steel and sea-glass."),
         ('tidal_tear', ['tidal_tear'], 'A drop of the deep sea, holding a garnet.'),

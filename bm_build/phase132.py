@@ -1,11 +1,11 @@
-"""2.77: TULLIUS, THE DROWNED CAPTAIN - a rare boss on a tattered ghost ship in the cold seas, and the follower he becomes.
+"""2.77: TULLIUS, THE DROWNED KNIGHT - a rare boss on a tattered ghost ship in the cold seas, and the follower he becomes.
 
 - THE GHOST SHIP: now and then, out on a cold or frozen ocean, a tattered ship rides the swell - frosted planks, torn
   sails, soul lanterns burning blue. Its hold has loot; the captain's cabin has his log; a ladder hangs down each side.
   Set foot on her deck with Leo in your company - his old rival - and her captain comes up out of the sea to meet you.
   (Without Leo the deck only creaks: he is waiting for someone. A server setting, on by default: /function
   bm:admin/settings - "Tullius needs Leo" - lets him rise for anyone.)
-- THE FIGHT: Tullius, the drowned captain of the sunken kingdom - Leo's old rival. His icy BLUNDERBUSS (a cone of ice
+- THE FIGHT: Tullius, the drowned knight of the sunken kingdom - Leo's old rival. His icy BLUNDERBUSS (a cone of ice
   shards - deadly up close, weaker at range), his HARPOON (thrown: it hooks you and REELS you in - and then the
   blunderbuss, point-blank), the THRUST of the harpoon up close. He is at home in the water: knocked or jumping over the
   side, he swims fast and LEAPS back aboard. At three-fifths he calls his frostbitten crew; at half THE FROST TAKES HIM:
@@ -293,11 +293,11 @@ def ship():
     S(17, 7, 3, 'cobweb'); S(9, 7, 9, 'cobweb'); S(19, 6, 8, 'soul_lantern[hanging=false,waterlogged=false]'); S(10, 2, 4, 'soul_lantern[hanging=false,waterlogged=false]')
     S(2, DECK + 1, CZ, 'chest[facing=east,type=single,waterlogged=false]', {'id': 'minecraft:chest', 'LootTable': 'bm:chests/p132_captain'})
     S(4, DECK + 1, CZ - 2, 'dark_oak_fence'); S(4, DECK + 2, CZ - 2, 'dark_oak_pressure_plate')
-    pages = [[{'text': "The Captain's Log\n\n", 'color': 'dark_aqua'}, {'text': 'Tullius, captain of the Sunken Guard.\n\nThe kingdom is gone. The serpent took it, and the sea took what the serpent left.'}],
-             [{'text': 'The princess lived. Leo carried her out of the water himself - Leo, of all people. He always did get the glory.\n\nI did not. I went down with my ship.'}],
-             [{'text': 'The cold kept me. I do not mind the cold. I mind the quiet.\n\nIf you are reading this, you are on my deck. Stay - and if you sail with Leo, tell him I am waiting.\n\n- T.'}]]
+    pages = [[{'text': "The Drowned Knight's Log\n\n", 'color': 'dark_aqua'}, {'text': 'Tullius, once of the Royal Guard.\n\nThey ordered me to burn what the people remembered. I would not do it. I would not refuse it either. So I ran.'}],
+             [{'text': 'I was drowning in the north when the ice found me. It keeps me now. Not alive. Not dead. Kept.\n\nThe elves call me the Drowned Knight. They pay my tolls. I am told I am very polite about it.'}],
+             [{'text': 'Somewhere there is a cure. I will find it before the ice finishes what the sea began.\n\nIf you are reading this, you are on my deck. If you sail with a young guard in my old armor, tell him I am waiting.\n\n- T.'}]]
     S(5, DECK + 1, CZ + 2, 'lectern[facing=east,has_book=true,powered=false]',
-      {'id': 'minecraft:lectern', 'Book': book_nbt("The Captain's Log", 'Tullius', pages), 'Page': Int(0)})
+      {'id': 'minecraft:lectern', 'Book': book_nbt("The Drowned Knight's Log", 'Tullius', pages), 'Page': Int(0)})
     Bd.marker(16.5, DECK + 1.0, CZ + 0.5, ['bm.tuship'])
     Bd.marker(4.5, DECK + 4.0, CZ + 0.5, ['bm.tuspawn'], -90.0)
     return Bd
@@ -315,7 +315,7 @@ def generate(G):
     objs = ['bm.tuid', 'bm.tuatk', 'bm.tut', 'bm.tuc', 'bm.tuph', 'bm.tur', 'bm.tulone', 'bm.tuk', 'bm.tucd', 'bm.tus', 'bm.tuf', 'bm.tua', 'bm.tux',
             'bm.tum', 'bm.tuv', 'bm.tuch', 'bm.tuz', 'bm.tuq', 'bm.tusl', 'bm.tul', 'bm.tucl', 'bm.tuw', 'bm.tufg', 'bm.tugc', 'bm.tuh', 'bm.tuhk', 'bm.tuhn']
     G.FUNCS['load'][-1:-1] = [f'scoreboard objectives add {o} dummy' for o in objs] + \
-        ['bossbar add bm:tub {text:"Tullius, the Drowned Captain",color:"aqua"}', 'bossbar set bm:tub color blue', 'bossbar set bm:tub style notched_10'] + \
+        ['bossbar add bm:tub {text:"Tullius, the Drowned Knight",color:"aqua"}', 'bossbar set bm:tub color blue', 'bossbar set bm:tub style notched_10'] + \
         [f'scoreboard players set #{n} bm.rng {n}' for n in (2, 3, 4, 5, 8, 10, 12, 14, 16, 20, 24, 40, 60, 61, 80, 100, 1200)]
     G.OBJECTIVES += objs
     foe = 'type=#bm:hostile,tag=!bm.npc,tag=!bm.tuboss'
@@ -477,7 +477,7 @@ def generate(G):
                          at(20, 'execute unless entity @e[type=minecraft:wolf,tag=bm.leopet,distance=..24] run ' + tuchat('Another one, come to rob the dead. The sea keeps what is hers - and so do I.', '@a[distance=..40]')),
                          at(56, 'function bm:p132/b/pose/taunt'), at(56, 'playsound minecraft:entity.stray.ambient hostile @a[distance=..40] ~ ~ ~ 1.5 0.5'),
                          at(56, 'title @a[distance=..40] times 10 50 15'), at(56, title('@a[distance=..40]', 'title', T('TULLIUS', ICE, bold=True))),
-                         at(56, title('@a[distance=..40]', 'subtitle', T('the Drowned Captain', ICE_LT))),
+                         at(56, title('@a[distance=..40]', 'subtitle', T('the Drowned Knight', ICE_LT))),
                          # (and down off the quarterdeck in one bound, onto the deck in front of you)
                          at(68, 'function bm:p132/b/pose/slam_up'), at(68, 'playsound minecraft:entity.dolphin.jump hostile @a[distance=..32] ~ ~ ~ 2 0.6'),
                          at(68, 'function bm:p132/b/leap_aim {d:2.5}'), at('69..82', 'function bm:p132/b/leap_arc'),
@@ -486,7 +486,7 @@ def generate(G):
                            tellraw('@a[distance=..40]', [T('Leo: ', '#5ab8e0', bold=True), T('"Tullius... I thought you went down with the ship."', '#d8f0ff')]),
                            tuchat('I did. It did not take.', '@a[distance=..40]')])
     fn('p132/b/begin', ['scoreboard players set @s bm.tuph 1', 'data merge entity @s {NoAI:0b,Invulnerable:0b}',
-                        'bossbar set bm:tub name {text:"Tullius, the Drowned Captain",color:"aqua"}', 'bossbar set bm:tub color blue', 'bossbar set bm:tub visible true',
+                        'bossbar set bm:tub name {text:"Tullius, the Drowned Knight",color:"aqua"}', 'bossbar set bm:tub color blue', 'bossbar set bm:tub visible true',
                         'function bm:p132/b/done', 'scoreboard players set @s bm.tuc 30'])
     # moving: on deck the husk's own feet; in the water he SWIMS - straight at you, fast; under the deck, he leaps aboard
     fn('p132/b/move', ['scoreboard players add @s bm.tuf 1', 'data modify entity @s InWaterTime set value -1',
@@ -753,11 +753,11 @@ def generate(G):
     fn('p132/b/fallen', ['playsound minecraft:entity.stray.death hostile @a[distance=..48] ~ ~ ~ 1.5 0.5', 'playsound minecraft:block.bell.use hostile @a[distance=..64] ~ ~ ~ 2 0.5',
                          'particle minecraft:snowflake ~ ~1.5 ~ 1.2 1.2 1.2 0.1 120', 'particle minecraft:splash ~ ~1 ~ 1 1 1 0.2 80',
                          'title @a[distance=..48] times 10 70 20', title('@a[distance=..48]', 'title', T('TULLIUS IS BEATEN', ICE, bold=True)),
-                         title('@a[distance=..48]', 'subtitle', T('the drowned captain kneels', 'gray', italic=True)),
+                         title('@a[distance=..48]', 'subtitle', T('the drowned knight kneels', 'gray', italic=True)),
                          tuchat('...Hah. Well fought. It has been a long time since anyone made me kneel. ...Fine. My doubloon, then. I will sail with you.', '@a[distance=..48]'),
                          'execute as @a[distance=..48,gamemode=!spectator] at @s run function bm:p132/reward',
                          'execute as @e[type=minecraft:marker,tag=bm.tuship,distance=..48] run function bm:p132/ship/beaten',
-                         tellraw('@a', PREFIX + [T('Tullius, the Drowned Captain', ICE, bold=True), T(' has been beaten on his ghost ship!', 'gray')])])
+                         tellraw('@a', PREFIX + [T('Tullius, the Drowned Knight', ICE, bold=True), T(' has been beaten on his ghost ship!', 'gray')])])
     fn('p132/ship/beaten', ['scoreboard players set @s bm.tuw 2', 'scoreboard players set @s bm.tut 1200'])
     fn('p132/reward', ['scoreboard players add @s bm.tuk 1', 'execute if score @s bm.tuk matches 1 run function bm:p132/first',
                        'execute store result score #r bm.rng run random value 1..100',
@@ -778,7 +778,7 @@ def generate(G):
                                                                                 'functions': [{'function': 'minecraft:set_count', 'count': G.uni(4, 10)}]}]}]})
     wjson('bm/advancement/story/tullius.json', {'parent': 'bm:story/root', 'criteria': {'done': {'trigger': 'minecraft:impossible'}},
                                                 'display': {'icon': {'id': 'minecraft:totem_of_undying', 'components': {'minecraft:item_model': 'bm:tul_coin'}},
-                                                            'title': T('The Drowned Captain', 'yellow'), 'description': T('Board the ghost ship in the cold seas and beat Tullius', 'gray'),
+                                                            'title': T('The Drowned Knight', 'yellow'), 'description': T('Board the ghost ship in the cold seas and beat Tullius', 'gray'),
                                                             'frame': 'challenge', 'show_toast': True, 'announce_to_chat': True, 'hidden': True}})
 
     # ================================================================== HIS WEAPONS
@@ -984,7 +984,7 @@ def generate(G):
                             'execute as @e[type=minecraft:item_display,tag=bm.tunew,distance=..4] run tag @s add bm.tusel', 'function bm:p132/grow',
                             'tag @e[tag=bm.tusel] remove bm.tusel', 'tag @e[tag=bm.tunew,distance=..4] remove bm.tunew',
                             'playsound minecraft:ambient.underwater.exit neutral @a[distance=..20] ~ ~ ~ 1 0.6', 'playsound minecraft:block.bell.use neutral @a[distance=..20] ~ ~ ~ 0.5 0.6',
-                            tusay('Captain Tullius, reporting. Try not to get us both killed.')])
+                            tusay('Sir Tullius, at your side. Do try not to get us both killed.')])
     fn('p132/rig_here', rig + ['tp @e[type=minecraft:item_display,tag=bm.tunew,distance=..1] ~ ~ ~ ~ 0'])
     fn('p132/rerig', ['kill @e[type=minecraft:item_display,tag=bm.tusel]', 'execute rotated as @s rotated ~ 0 run function bm:p132/rig_here',
                       'scoreboard players operation @e[type=minecraft:item_display,tag=bm.tunew,distance=..2] bm.pid = #me bm.pid',

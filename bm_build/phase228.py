@@ -141,7 +141,7 @@ P188.PAIRS.update({
                [('leo', '"Left. Two of them."', 'rufus', '"Two? That\'s double pay."'),
                 ('rufus', '"You ever think about going freelance, Leo? Good money."', 'leo', '"My sword is not for sale."'),
                 ('leo', '"...That was a fine shot, rat."', 'rufus', '"Put it in writing. I\'ll frame it."')]),
-    'rf_tul': ('rufus', 'tul', 'Privateers', '#7ad8ff', 'Rufus and Tullius - a drowned captain and a rat who\'d sail with anyone for the right price',
+    'rf_tul': ('rufus', 'tul', 'Privateers', '#7ad8ff', 'Rufus and Tullius - a drowned knight and a rat who\'d sail with anyone for the right price',
                [f'effect give {_O} minecraft:water_breathing 3 0 true', f'effect give {_O} minecraft:strength 3 0 true'],
                [('tul', '"Ship\'s rat. Every crew has one."'), ('rufus', '"Ship\'s MERCENARY, Captain. I bill by the knot."')],
                [('tul', '"On my ship, rats went overboard."', 'rufus', '"On mine, captains paid on time."'),
