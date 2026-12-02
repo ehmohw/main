@@ -34,7 +34,8 @@ def root(frame=0):
     if frame not in ROOTS:
         r = K.pack(A, f'{SCRATCH}/rp_gemf_f{frame}')
         for k in A.ANIMATED:
-            TEX[k].crop((0, frame * A.N, A.N, (frame + 1) * A.N)).save(f'{r}/assets/bm/textures/block/{k}.png')
+            n = TEX[k].width                     # (3.2h: a strip's frames are as tall as it is wide - the art skin's sides are 32)
+            TEX[k].crop((0, frame * n, n, (frame + 1) * n)).save(f'{r}/assets/bm/textures/block/{k}.png')
         ROOTS[frame] = r
     return ROOTS[frame]
 

@@ -977,6 +977,12 @@ def art_textures():
         strip.paste(_wheel(f), (0, f * N))
     T['cg_a_table'] = strip
     T['cg_a_rim'] = _art_rim()
+    shine = Image.new('RGBA', (16, 16)); spx = shine.load()     # (light on an edge: white at its heart, a cool silver toward its sides)
+    for y in range(16):
+        for x in range(16):
+            d = abs(x - 7.5) / 8
+            spx[x, y] = (int(255 - 40 * d), int(255 - 30 * d), 255, 255)
+    T['cg_a_shine'] = shine
     T['cg_a_glass'] = _art_glass((214, 240, 248), (246, 214, 222))
     AQUA, BLUSH = (120, 214, 236), (248, 186, 178)
     for j, (a, b) in enumerate(((AQUA, BLUSH), (BLUSH, AQUA), ((150, 226, 240), (246, 206, 196)), ((246, 176, 170), (160, 226, 238)), (AQUA, (236, 226, 236)))):
@@ -989,12 +995,13 @@ def art_textures():
 # its own shape, as drawn: a broad stone with a big flat table and a short bevel (ART_CUT, ART_TK), a silver line on every edge; a fan of
 # thin flat glass shards on top, one jutting from its shoulder; and wide wings of flat angular panes - an upper tier reaching out and a
 # little up, a lower tier hanging down, small loose panes past the tips - each pane edged in silver
-ART_CUT = (5.8, 8.4, 3.5, -1.7, 2.8)            # (W, H, C, ZT, ZC - measured off the drawing: deep corner cuts (a short top edge, long diagonals))
+ART_CUT = (5.8, 8.4, 3.5, -3.1, 4.6)            # (W, H, C, ZT, ZC - measured off the drawing: deep corner cuts (a short top edge, long diagonals))
 ART_TK = 0.5                                   # (its table: half the face, as drawn)
-ART_ZG = 0.35                                  # (its girdle's half thickness: the plain gem's - the drawing's white outline is only its style)
+ART_ZG = 0.7                                   # (its girdle's half thickness: the plain gem's - the drawing's white outline is only its style)
 ART_FACE = 1.3                                 # (its face, bigger on the table, as drawn)
 ART_DY = ART_CUT[1] - H                        # (its heart lifted so its point hovers where the plain gem's does)
 ART_HALO_UP = HALO_UP + 0.5                  # (its confetti close round its crown, as drawn)
+SHINE = 0.16                                   # (the light along its edges: a fine line, not a band)
 EDGE = 0.42                                    # (the silver lines' width)
 # a wing's panes, in the wing's own plane (u out from the joint, v up): (centre u, centre v, length, width, angle (deg), glass)
 # a wing's panes, traced off the drawing and fitted like a puzzle: each lobe is one outline cut into panes along SHARED edges (u out from the
@@ -1032,7 +1039,7 @@ def _edge(A, B, tex='cg_a_rim', w=EDGE, light=6):
 
 def art_body():
     """the stone: its painted sides (the whole texture across each), a thin girdle in their colours, the colour wheel on its table
-    (no outline: the drawing's white edges are only its style)"""
+    (no outline band: only a fine line of light catching each front edge)"""
     W_, H_, C_, ZT_, ZC_ = ART_CUT
     ZG_ = -ART_ZG
     dims = (W_, H_, C_)
@@ -1044,6 +1051,10 @@ def art_body():
         els += facet((*g[i], ZG_), (*g[j], ZG_), (*tb[j], ZT_), (*tb[i], ZT_), f'cg_a_s{i}', out=mid + [0, 0, -3], painted=True)
         els += facet((*g[i], -ZG_), (*g[j], -ZG_), (*cu[j], ZC_), (*cu[i], ZC_), f'cg_a_p{i}', out=mid + [0, 0, 3], painted=True)
         els.append(plate((*g[i], -ZG_), (*g[j], -ZG_), (*g[j], ZG_), (*g[i], ZG_), f'cg_a_s{i}', t=0.1, out=mid, uvbox=[0, 12, 16, 16]))   # (the girdle: its side's own paint)
+        # light catching its edges: fine, bright, lit lines on the table's rim, each corner's edge and the girdle's front edge
+        els.append(_edge((*tb[i], ZT_ - 0.1), (*tb[j], ZT_ - 0.1), 'cg_a_shine', SHINE, 13))
+        els.append(_edge((*g[i], ZG_ - 0.06), (*tb[i], ZT_ - 0.1), 'cg_a_shine', SHINE, 13))
+        els.append(_edge((*g[i], ZG_ - 0.06), (*g[j], ZG_ - 0.06), 'cg_a_shine', SHINE, 13))
     step = 0.5                                     # (the table, sliced in rows to its octagon - the colour wheel across all of it)
     y = -H_ * ART_TK
     k = 16 / (2 * max(W_, H_) * ART_TK)
