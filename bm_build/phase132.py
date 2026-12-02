@@ -483,7 +483,7 @@ def generate(G):
                          at(68, 'function bm:p132/b/leap_aim {d:2.5}'), at('69..82', 'function bm:p132/b/leap_arc'),
                          at(83, 'function bm:p132/b/land'), at(83, bface(None)), at(88, 'function bm:p132/b/begin')])
     fn('p132/b/leo_line', [tuchat('Leo. Still playing the loyal guard? Still keeping your oath?', '@a[distance=..40]'),
-                           tellraw('@a[distance=..40]', [T('Leo: ', '#5ab8e0', bold=True), T('"Tullius... I thought you went down with the ship."', '#d8f0ff')]),
+                           tellraw('@a[distance=..40]', [T('Leo: ', '#5ab8e0', bold=True), T('"Tullius. The deserter. ...Same armor as mine."', '#d8f0ff')]),
                            tuchat('I did. It did not take.', '@a[distance=..40]')])
     fn('p132/b/begin', ['scoreboard players set @s bm.tuph 1', 'data merge entity @s {NoAI:0b,Invulnerable:0b}',
                         'bossbar set bm:tub name {text:"Tullius, the Drowned Knight",color:"aqua"}', 'bossbar set bm:tub color blue', 'bossbar set bm:tub visible true',

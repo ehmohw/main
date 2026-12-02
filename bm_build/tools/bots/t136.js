@@ -90,8 +90,8 @@ const res = []; const ONLY = process.argv[2] ? new RegExp(process.argv[2]) : nul
     // ================================================================== Apophiss's two pairs, and his two trios
     A.chats.length = 0;
     ok('Apophiss and Emma', await call(['apo', 'emma']));
-    ok('FORGIVEN: its achievement and their words', await wait(4000, async () => (await adv('pair_forgiven')) && /I KNEW you were nice/.test(A.chats.join(' ')) &&
-       /purely the violence/i.test(A.chats.join(' '))), A.chats.slice(-2).join(' | ').slice(0, 200));
+    ok('FORGIVEN: its achievement and their words', await wait(4000, async () => (await adv('pair_forgiven')) && /I wasn't sure you would/.test(A.chats.join(' ')) &&
+       /Do not make it a ceremony/i.test(A.chats.join(' '))), A.chats.slice(-2).join(' | ').slice(0, 200));
     ok('...you regenerate; so does he', await wait(3000, async () => (await hasFx('TestRat', 'regeneration')) && (await hasFx(sel('apo'), 'regeneration'))));
     const w0 = await sc(sel('apo'), 'bm.apch'); await sleep(2200); const w1 = await sc(sel('apo'), 'bm.apch');
     ok('...his Wrath builds faster', w1 >= w0 + 2, `${w0} -> ${w1}`);
@@ -100,7 +100,7 @@ const res = []; const ONLY = process.argv[2] ? new RegExp(process.argv[2]) : nul
     await home();
     A.chats.length = 0;
     ok('Apophiss and KillerWatt', await call(['apo', 'kw']));
-    ok('VENOM AND VOLTS: its achievement and their words', await wait(4000, async () => (await adv('pair_volts')) && /worth talking to/.test(A.chats.join(' '))),
+    ok('VENOM AND VOLTS: its achievement and their words', await wait(4000, async () => (await adv('pair_volts')) && /I made you from a dead man/.test(A.chats.join(' '))),
        A.chats.slice(-2).join(' | ').slice(0, 200));
     ok('...you hit harder and see in the dark (Strength, Night Vision)', await wait(3000, async () => (await hasFx('TestRat', 'strength')) && (await hasFx('TestRat', 'night_vision'))));
     await home();

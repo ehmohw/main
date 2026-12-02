@@ -81,8 +81,8 @@ const res = []; const ONLY = process.argv[2] ? new RegExp(process.argv[2]) : nul
     ok('with Leo at your side, her captain comes up out of the sea (host + 9 parts)', await wait(5000, async () => (await cnt(boss)) === 1 &&
                                                                                       (await cnt('@e[type=minecraft:item_display,tag=bm.tub]')) === 9),
        `boss ${await cnt(boss)} parts ${await cnt('@e[type=minecraft:item_display,tag=bm.tub]')}`);
-    ok('...and knows Leo ("Still playing the knight?" / "I thought you went down with the ship.")', await wait(5000, async () => /Still playing the knight/.test(A.chats.join(' ')) &&
-                                                                                                        /went down with the ship/.test(A.chats.join(' '))),
+    ok('...and knows Leo ("Still playing the loyal guard?" / "The deserter.")', await wait(5000, async () => /Still playing the loyal guard/.test(A.chats.join(' ')) &&
+                                                                                                        /The deserter/.test(A.chats.join(' '))),
        A.chats.slice(-3).join(' | ').slice(0, 240));
     const bossTop = (await epos(boss)) || [0, 0, 0];
     ok('...he comes down off the quarterdeck in one bound, onto the deck in front of you', await wait(9000, async () => { const b = await epos(boss); return b && b[1] > DY + 0.5 && b[1] < DY + 2 && dist(b, await epos('TestRat')) < 6; }),
