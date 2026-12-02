@@ -42,7 +42,7 @@ W, H, C = 5.0, 7.0, 2.2                   # the girdle: half width, half height,
 TK = 0.5                                  # the table, as a share of the girdle
 ZG, ZT, ZC = -0.35, -1.9, 3.3             # the girdle's half thickness, the table's height (front), the culet's depth (back)
 O = np.array([8.0, 8.0, 8.0])             # (model units: the heart sits at the part's joint)
-ANIMATED = {f'cg_{k}': {'animation': {'frametime': 3, 'interpolate': True}} for k in ('table', 'crown', 'pav', 'a_table')}
+ANIMATED = {f'cg_{k}': {'animation': {'frametime': 3, 'interpolate': True}} for k in ('table', 'crown', 'pav', 'a_table', 'aw_table')}
 ANIMATED.update({f'cg_a_{c}{i}': {'animation': {'frametime': 6, 'interpolate': True}} for c in 'sp' for i in range(8)})   # (3.2h: the art skin's sides - a lap round the gem every ~10 s)
 ANIMATED.update({f'cg_w_{k}': {'animation': {'frametime': 3, 'interpolate': True}} for k in ('table', 'crown', 'pav')})   # (3.0a: the Wraithfire Form's smoke)
 ANIMATED['cg_wf_flame'] = {'animation': {'frametime': 2, 'interpolate': True}}                                         # (...and its flames, flickering)
@@ -934,17 +934,39 @@ def _art_rim():
 
 
 def _art_glass(top, bottom):
-    """pale glass: one tint across to another, a soft streak of light"""
+    """pale glass: one tint across to another, the same all the way down (a pane's strips each show a band of it: they match) - calm"""
     S = 32
     im = Image.new('RGBA', (S, S)); px = im.load()
     for y in range(S):
         for x in range(S):
             f = x / (S - 1)
             c = [top[i] * (1 - f) + bottom[i] * f for i in range(3)]
-            c = [v + (255 - v) * 0.25 * (1 - y / S) for v in c]          # (lighter toward its upper edge)
-            if 0 <= (x - y) - 6 < 4: c = [v * 0.5 + 255 * 0.5 for v in c]
             px[x, y] = tuple(int(min(255, v)) for v in c) + (255,)
     return im
+
+
+def _calm_across(im, a, b):
+    """a pane's calm painter: one colour across to another, the same all the way down (an animated strip's every frame)"""
+    W_, H_ = im.size
+    out = Image.new('RGBA', (W_, H_)); px = out.load()
+    for x in range(W_):
+        f = x / max(1, W_ - 1)
+        c = tuple(int(a[i] * (1 - f) + b[i] * f) for i in range(3))
+        for y in range(H_):
+            px[x, y] = (*c, 255)
+    return out
+
+
+def _calm(im, top, bottom):
+    """a calm painter: the texture's own size (an animated strip's every frame), a smooth fall from one colour to another"""
+    W_, H_ = im.size
+    out = Image.new('RGBA', (W_, H_)); px = out.load()
+    for y in range(H_):
+        f = (y % W_) / max(1, W_ - 1)
+        c = tuple(int(top[i] * (1 - f) + bottom[i] * f) for i in range(3))
+        for x in range(W_):
+            px[x, y] = (*c, 255)
+    return out
 
 
 def _confetti(rgb):
@@ -977,6 +999,22 @@ def art_textures():
         strip.paste(_wheel(f), (0, f * N))
     T['cg_a_table'] = strip
     T['cg_a_rim'] = _art_rim()
+    # (the Wraithfire Form in the art skin's shape: calm dark glass, the cool colours round its sides, lighter at the top)
+    for i in range(8):
+        c = COOL[(i * 3) % len(COOL)]
+        T[f'cg_aw_s{i}'] = _calm(Image.new('RGBA', (32, 32)), tuple(min(255, int(v * 1.25 + 30)) for v in c), tuple(int(v * 0.55) for v in c))
+        T[f'cg_aw_p{i}'] = _calm(Image.new('RGBA', (32, 32)), tuple(int(v * 0.7) for v in c), tuple(int(v * 0.35) for v in c))
+    strip = Image.new('RGBA', (N, N * FRAMES))
+    for f in range(FRAMES):
+        strip.paste(_wheel(f, COOL), (0, f * N))
+    T['cg_aw_table'] = strip
+    soul = tuple(int(v) for v in SOUL_RGB)
+    for j in range(5):
+        T[f'cg_aw_w{j + 1}'] = _art_glass(soul if j % 2 == 0 else (60, 120, 220), (40, 70, 180) if j % 2 == 0 else soul)
+    T['cg_aw_glass'] = _art_glass((200, 250, 255), soul)
+    for j, (k_, rgb) in enumerate(GEMS5):                     # (the Ethereal Form's panes: smooth glass in each gem's colour)
+        T[f'cg_ae_w{j}'] = _art_glass(tuple(min(255, int(c * 1.15 + 40)) for c in rgb), tuple(int(c * 0.8) for c in rgb))
+    T['cg_aw_shine'] = _calm(Image.new('RGBA', (16, 16)), (220, 252, 255), soul)
     shine = Image.new('RGBA', (16, 16)); spx = shine.load()     # (light on an edge: white at its heart, a cool silver toward its sides)
     for y in range(16):
         for x in range(16):
@@ -1074,7 +1112,7 @@ def art_body(D=None):
     return els
 
 
-def _wheel(f):
+def _wheel(f, palette=None):
     """one frame of the art skin's table: a colour wheel round its heart (hue by angle, turning f / FRAMES of the way), white at the
     very centre, the doodles drifting in it as on the plain gem's"""
     im = Image.new('RGBA', (N, N)); px = im.load()
@@ -1085,6 +1123,12 @@ def _wheel(f):
             r = math.hypot(x, y); a = math.atan2(y, x)
             h = (a / (2 * math.pi) + ph) % 1.0
             sat = min(1.0, 0.25 + r * 1.4)
+            if palette:                                      # (round a palette instead of the rainbow, white at the heart)
+                t = h * len(palette); a_, b_ = palette[int(t) % len(palette)], palette[(int(t) + 1) % len(palette)]; w = t - int(t)
+                col = [a_[c] * (1 - w) + b_[c] * w for c in range(3)]
+                col = [v * sat + 235 * (1 - sat) for v in col]
+                px[qx, py] = (int(col[0]), int(col[1]), int(col[2]), 255)
+                continue
             rr, gg, bb = colorsys.hsv_to_rgb(h, sat, 1.0)
             px[qx, py] = (int(rr * 255), int(gg * 255), int(bb * 255), 255)
     rnd = np.random.RandomState(7)
@@ -1135,26 +1179,31 @@ def art_wing(side=1, D=None):
         P = [W3(q, lift) for q in quad]
         big = abs(quad[1][0] - quad[0][0]) + abs(quad[2][1] - quad[1][1]) > 6
         f_ = facet(P[0], P[1], P[2], P[3], D['pane'](gl, k_), out=np.array(n), k=4 if big else 2, t=0.28, painted=True, pad=0.45)   # (strips overlapping: one solid pane)
-        for e in f_:
+        for js, e in enumerate(f_):
             if D.get('pane_light'): e['light_emission'] = D['pane_light']
+            dz = [n[i] * 0.035 * js for i in range(3)]        # (each strip a hair in front of the last: overlapping, never fighting)
+            e['from'] = [round(e['from'][i] + dz[i], 4) for i in range(3)]; e['to'] = [round(e['to'][i] + dz[i], 4) for i in range(3)]
+            e['rotation']['origin'] = [round(e['rotation']['origin'][i] + dz[i], 4) for i in range(3)]
         els += f_
     els.append(_box(tuple(W3((-0.4, -0.4), 0.1)), tuple(W3((1.4, 1.2), 0.1)), 2.0, D['shard'], D['shard_light']))      # (the knot at its root)
     return els
 
 
-# (3.2h) its dresses: the art skin's own, and its two forms in the art skin's shape ('_ae' the Ethereal Form: the five gem colours round
-# its sides, the swirl lit from within on its table, prismatic crystal shards, wing panes cut from those gems; '_aw' the Wraithfire Form:
-# smoky glass, its table drifting with soul-blue veins, shards and wings of soul fire, its faces ghost-white)
+# (3.2h) its dresses: the art skin's own, and its two forms in the art skin's shape. '_ae' the Ethereal Form: the five gems round its
+# sides (ruby, topaz, emerald, sapphire, amethyst), the swirl lit from within on its table, a prismatic girdle and shards, its wing
+# panes smooth glass in the gems' colours, its halo the gems' glints; '_aw' the Wraithfire Form: calm dark
+# glass in the cool colours (no smoke - the owner: "really noisy"), a cool colour wheel on its table, soul-blue glass shards and wings,
+# lit; its faces ghost-white)
 _GEM5 = [k for k, _c in GEMS5]
 ART_DRESS = {
     '_a': dict(side=lambda i: f'cg_a_s{i}', pav=lambda i: f'cg_a_p{i}', girdle=lambda i: f'cg_a_s{i}', shine='cg_a_shine', table='cg_a_table',
                table_light=8, shard='cg_a_glass', shard_light=9, pane=lambda gl, k: f'cg_a_w{gl}', face='cg_emo_',
                halo=(tuple(f'cg_a_c{j + 1}' for j in range(5)), 10, 11)),
     '_ae': dict(side=lambda i: f'cg_ew_{_GEM5[i % 5]}', pav=lambda i: f'cg_ew_{_GEM5[(i + 2) % 5]}', girdle=lambda i: 'cg_e_spike', girdle_light=9,
-                shine='cg_a_shine', table='cg_table', table_light=10, shard='cg_e_spike', shard_light=10, pane=lambda gl, k: f'cg_ew_{_GEM5[k % 5]}',
+                shine='cg_a_shine', table='cg_table', table_light=10, shard='cg_e_spike', shard_light=10, pane=lambda gl, k: f'cg_ae_w{k % 5}',
                 pane_light=7, face='cg_emo_', halo=(tuple(f'cg_ew_{k}' for k in _GEM5) + ('cg_e_spike',), 12, 13)),
-    '_aw': dict(side=lambda i: 'cg_w_crown', pav=lambda i: 'cg_w_pav', girdle=lambda i: 'cg_wf_flame', girdle_light=12, shine='cg_wf_flame',
-                table='cg_w_table', table_light=10, shard='cg_wf_flame', shard_light=15, pane=lambda gl, k: 'cg_wf_flame', pane_light=12,
+    '_aw': dict(side=lambda i: f'cg_aw_s{i}', pav=lambda i: f'cg_aw_p{i}', girdle=lambda i: f'cg_aw_s{i}', girdle_light=6, shine='cg_aw_shine',
+                table='cg_aw_table', table_light=10, shard='cg_aw_glass', shard_light=15, pane=lambda gl, k: f'cg_aw_w{gl}', pane_light=12,
                 face='cg_emw_', halo=(('cg_w_glint',), 10, 15)),
 }
 ART_LOOKS = tuple(ART_DRESS)                     # ('_a', '_ae', '_aw')
@@ -1180,12 +1229,24 @@ def art_models():
 # and edge light keep their own colours on every look but the shiny. Its SHINY: Shiny Harlequin, as the plain gem's - its sides and
 # table black and pearl diamonds leaded in gold, its panes black and pearl in turn, gold-edged; gold shards, gold light along its
 # edges, and confetti in gold, black and pearl. (Its two forms wear the forms' own textures, so their looks and shiny come with them.)
-ART_LOOK_SIDE = tuple(f'cg_a_{c}{i}' for c in 'sp' for i in range(len(ART_SIDES))) + ('cg_a_table',) + tuple(f'cg_a_w{j + 1}' for j in range(5))
+ART_LOOK_SIDE = tuple(f'cg_a_{c}{i}' for c in 'sp' for i in range(len(ART_SIDES))) + ('cg_a_table',) + tuple(f'cg_a_w{j + 1}' for j in range(5)) + tuple(f'cg_ae_w{j}' for j in range(5))
 _GOLD, _BLACK, _PEARL = (236, 186, 60), (24, 24, 34), (244, 236, 246)
-ART_SHINY = {**{f'cg_a_{c}{i}': harlequin for c in 'sp' for i in range(len(ART_SIDES))}, 'cg_a_table': harlequin,
-             **{f'cg_a_w{j + 1}': harlequin_shard(j % 2 == 0) for j in range(5)},
+_PEARL_HI, _PEARL_LO, _BLACK_HI, _BLACK_LO = (252, 248, 252), (206, 198, 214), (70, 72, 92), (14, 14, 22)
+ART_SHINY = {**{f'cg_a_{c}{i}': (lambda blk, dk: (lambda im: _calm(im, *((_BLACK_HI, _BLACK_LO) if blk else (_PEARL_HI, _PEARL_LO)))
+                                                  if not dk else _calm(im, *(((40, 40, 54), (8, 8, 12)) if blk else ((176, 168, 186), (120, 112, 132))))))(i % 2 == 0, c == 'p')
+                for c in 'sp' for i in range(len(ART_SIDES))},
+             'cg_a_table': lambda im: mono(im, ['#b89040', '#f0e4c8', '#ffffff'], '#ffffff'),
+             **{f'cg_a_w{j + 1}': (lambda blk: (lambda im: _calm_across(im, *((_BLACK_HI, _BLACK_LO) if blk else (_PEARL_HI, _PEARL_LO)))))(j % 2 == 0) for j in range(5)},
+             **{f'cg_ae_w{j}': (lambda blk: (lambda im: _calm_across(im, *((_BLACK_HI, _BLACK_LO) if blk else (_PEARL_HI, _PEARL_LO)))))(j % 2 == 0) for j in range(5)},
              'cg_a_glass': lambda im: mono(im, ['#8a5a10', '#e8b840', '#fff4c0'], '#ffffff'),
              'cg_a_shine': lambda im: mono(im, ['#c89030', '#f4d070', '#fffbe8'], '#ffffff'),
-             **{f'cg_a_c{j + 1}': (lambda c: (lambda im: _confetti(c)))((_GOLD, _BLACK, _PEARL, _GOLD, _BLACK)[j]) for j in range(5)}}
+             **{f'cg_a_c{j + 1}': (lambda c: (lambda im: _confetti(c)))((_GOLD, _BLACK, _PEARL, _GOLD, _BLACK)[j]) for j in range(5)},
+             # (its Wraithfire Form, shiny: the same calm black and pearl, a shade smokier)
+             **{f'cg_aw_{c}{i}': (lambda blk: (lambda im: _calm(im, *(((54, 56, 72), (10, 10, 16)) if blk else ((200, 196, 210), (130, 124, 142))))))(i % 2 == 0)
+                for c in 'sp' for i in range(8)},
+             'cg_aw_table': lambda im: mono(im, ['#383848', '#b0acc0', '#f0eef8'], '#ffffff'),
+             **{f'cg_aw_w{j + 1}': (lambda blk: (lambda im: _calm_across(im, *(((54, 56, 72), (10, 10, 16)) if blk else ((210, 206, 220), (150, 144, 160))))))(j % 2 == 0) for j in range(5)},
+             'cg_aw_glass': lambda im: mono(im, ['#8a5a10', '#e8b840', '#fff4c0'], '#ffffff'),
+             'cg_aw_shine': lambda im: mono(im, ['#c89030', '#f4d070', '#fffbe8'], '#ffffff')}
 SHINY_TEX = dict(SHINY_TEX, **ART_SHINY)
 LOOK_SHINY_ONLY = tuple(SHINY_W) + tuple(k for k in ART_SHINY if k not in ART_LOOK_SIDE)
