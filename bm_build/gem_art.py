@@ -201,11 +201,11 @@ def _euler(M):
     return math.degrees(a), math.degrees(b), math.degrees(c)
 
 
-def plate(P0, P1, P2, P3, tex, t=0.12, out=None, spot=None, uvbox=None):
+def plate(P0, P1, P2, P3, tex, t=0.12, out=None, spot=None, uvbox=None, pad=0.06):
     """a thin plate over the quad P0-P1 (outer edge) / P3-P2 (inner edge), its face toward `out` (heart-relative design units)"""
     P0, P1, P2, P3 = map(np.array, (P0, P1, P2, P3))
     u = P1 - P0; wid = (np.linalg.norm(P1 - P0) + np.linalg.norm(P2 - P3)) / 2 + 0.12; u /= np.linalg.norm(u)
-    v = (P2 + P3) / 2 - (P0 + P1) / 2; v -= v.dot(u) * u; hei = np.linalg.norm(v) + 0.06; v /= np.linalg.norm(v)
+    v = (P2 + P3) / 2 - (P0 + P1) / 2; v -= v.dot(u) * u; hei = np.linalg.norm(v) + pad; v /= np.linalg.norm(v)
     n = np.cross(u, v)
     c = (P0 + P1 + P2 + P3) / 4
     if out is not None and n.dot(out) < 0: u = -u; n = -n
@@ -225,14 +225,14 @@ def plate(P0, P1, P2, P3, tex, t=0.12, out=None, spot=None, uvbox=None):
             'faces': {d: dict(face) for d in ('north', 'south', 'east', 'west', 'up', 'down')}}
 
 
-def facet(P0, P1, P2, P3, tex, out, k=3, t=0.12, painted=False):
+def facet(P0, P1, P2, P3, tex, out, k=3, t=0.12, painted=False, pad=0.06):
     """a trapezoid facet as k strips across its slant, each as wide as its own slice; all one tone (3.2h, painted: its texture laid
     across the whole facet instead - each strip its own band of it, outer edge at the top)"""
     P0, P1, P2, P3 = map(np.array, (P0, P1, P2, P3))
     spot = (P0 + P1 + P2 + P3) / 4
     L = lambda a, b, f: a + (b - a) * f
     return [plate(L(P0, P3, j / k), L(P1, P2, j / k), L(P1, P2, (j + 1) / k), L(P0, P3, (j + 1) / k), tex, t=t, out=out, spot=spot,
-                  uvbox=[0, 16 * j / k, 16, 16 * (j + 1) / k] if painted else None) for j in range(k)]
+                  uvbox=[0, 16 * j / k, 16, 16 * (j + 1) / k] if painted else None, pad=pad) for j in range(k)]
 
 
 def gem_elements(cut=None, tex=('cg_crown', 'cg_pav', 'cg_table'), rim=None, glow=0):
@@ -933,7 +933,7 @@ def _art_rim():
 
 
 def _art_glass(top, bottom):
-    """pale glass: one tint across to another, a soft streak of light, a fine silver border"""
+    """pale glass: one tint across to another, a soft streak of light"""
     S = 32
     im = Image.new('RGBA', (S, S)); px = im.load()
     for y in range(S):
@@ -942,7 +942,6 @@ def _art_glass(top, bottom):
             c = [top[i] * (1 - f) + bottom[i] * f for i in range(3)]
             c = [v + (255 - v) * 0.25 * (1 - y / S) for v in c]          # (lighter toward its upper edge)
             if 0 <= (x - y) - 6 < 4: c = [v * 0.5 + 255 * 0.5 for v in c]
-            if x in (0, S - 1) or y in (0, S - 1): c = [v * 0.4 + 222 * 0.6 for v in c]
             px[x, y] = tuple(int(min(255, v)) for v in c) + (255,)
     return im
 
@@ -980,25 +979,37 @@ def art_textures():
 # little up, a lower tier hanging down, small loose panes past the tips - each pane edged in silver
 ART_CUT = (5.8, 8.4, 3.5, -1.7, 2.8)            # (W, H, C, ZT, ZC - measured off the drawing: deep corner cuts (a short top edge, long diagonals))
 ART_TK = 0.5                                   # (its table: half the face, as drawn)
-ART_ZG = 0.95                                  # (its girdle's half thickness: the drawing shows a thick silver side)
+ART_ZG = 0.35                                  # (its girdle's half thickness: the plain gem's - the drawing's white outline is only its style)
 ART_FACE = 1.3                                 # (its face, bigger on the table, as drawn)
 ART_DY = ART_CUT[1] - H                        # (its heart lifted so its point hovers where the plain gem's does)
 ART_HALO_UP = HALO_UP + 0.5                  # (its confetti close round its crown, as drawn)
 EDGE = 0.42                                    # (the silver lines' width)
 # a wing's panes, in the wing's own plane (u out from the joint, v up): (centre u, centre v, length, width, angle (deg), glass)
-# a wing's panes, traced off the drawing - each a four-cornered pane of glass (u out from the joint, v up, in the wing's plane; its first
-# edge the one nearest the gem): the UPPER LOBE a big pane rising outward, a long strip over it and an outer pane, two small loose panes
-# past its tip; the LOWER LOBE a pane angled down and out, one hanging nearly straight down, two small loose bits below
+# a wing's panes, traced off the drawing and fitted like a puzzle: each lobe is one outline cut into panes along SHARED edges (u out from the
+# joint, v up, in the wing's plane), then every pane drawn in toward its middle by PANE_GAP, so a thin even gap runs between neighbours.
+# UPPER LOBE: the big inner pane, a long strip over it, the outer pane; LOWER LOBE: a pane angled down and out, under it one hanging
+# down and one beside it; and a few small loose panes past the tips.
 WING_K = 0.8                                    # (the drawing's wings span about three and a half gems: this many units per traced unit)
-PANES = (((1.0, 2.0), (14.0, 5.5), (17.0, 10.5), (4.0, 7.5), 1),
-         ((2.6, 8.2), (13.0, 11.0), (14.4, 13.2), (4.2, 10.4), 2),
-         ((14.8, 5.8), (22.6, 7.6), (24.2, 10.8), (17.6, 10.4), 3),
-         ((23.0, 11.6), (26.0, 12.2), (26.5, 13.3), (23.6, 12.8), 5),
-         ((25.0, 8.6), (27.6, 9.0), (28.0, 10.0), (25.4, 9.7), 2),
-         ((1.0, 0.8), (12.2, -1.2), (14.2, -5.2), (3.4, -3.2), 4),
-         ((1.8, -3.6), (6.2, -4.6), (6.8, -13.4), (3.0, -11.0), 5),
-         ((8.0, -8.4), (9.7, -8.7), (10.0, -10.2), (8.3, -10.0), 1),
-         ((10.6, -6.4), (11.8, -6.5), (12.0, -7.6), (10.8, -7.5), 3))
+PANE_GAP = 0.45                                 # (traced units each pane is drawn in by: the gap between two is twice it)
+_A0, _A1, _B0, _B1, _C0, _C1, _T0, _T1 = (1.0, 1.5), (3.0, 9.0), (12.0, 4.5), (13.5, 11.2), (20.0, 6.6), (21.0, 11.4), (4.4, 12.4), (13.9, 14.0)
+_D0, _D1, _D2, _D3, _E = (1.0, 0.5), (11.0, -1.5), (12.5, -6.0), (4.5, -4.5), (8.0, -5.16)
+PANES = ((_A0, _B0, _B1, _A1, 1), (_A1, _B1, _T1, _T0, 2), (_B0, _C0, _C1, _B1, 3),
+         ((21.2, 7.0), (25.6, 8.2), (26.0, 10.6), (21.9, 11.0), 5), ((22.0, 12.0), (25.0, 12.6), (25.3, 13.7), (22.3, 13.3), 2),
+         (_D0, _D1, _D2, _D3, 4), (_D3, _E, (7.6, -13.0), (3.6, -11.4), 5), (_E, _D2, (11.0, -9.6), (7.8, -9.0), 1),
+         ((9.0, -11.0), (10.5, -11.3), (10.6, -12.4), (9.1, -12.2), 3), ((12.0, -10.6), (13.0, -10.8), (13.1, -11.7), (12.1, -11.5), 2))
+
+
+def _inset(quad, d):
+    """a pane drawn in toward its middle: each corner moved d along the line to the centre"""
+    cx = sum(q[0] for q in quad) / 4; cy = sum(q[1] for q in quad) / 4
+    out = []
+    for x, y in quad:
+        L = math.hypot(cx - x, cy - y) or 1.0
+        f = min(d / L, 0.45)
+        out.append((x + (cx - x) * f, y + (cy - y) * f))
+    return out
+
+
 # the crown's shards: (x on its top, lean (deg, outward), length, width); and the one at its shoulder (your left as it faces you)
 SHARDS = ((0.0, 0.0, 7.6, 1.7), (-1.7, -11.0, 6.2, 1.3), (1.8, 13.0, 6.6, 1.3), (-3.4, -28.0, 4.2, 1.0), (3.3, 31.0, 4.6, 1.0))
 
@@ -1008,8 +1019,8 @@ def _edge(A, B, tex='cg_a_rim', w=EDGE, light=6):
 
 
 def art_body():
-    """the stone: its painted sides (the whole texture across each), its thick silver girdle, the colour wheel on its table, silver
-    on every edge"""
+    """the stone: its painted sides (the whole texture across each), a thin girdle in their colours, the colour wheel on its table
+    (no outline: the drawing's white edges are only its style)"""
     W_, H_, C_, ZT_, ZC_ = ART_CUT
     ZG_ = -ART_ZG
     dims = (W_, H_, C_)
@@ -1020,14 +1031,7 @@ def art_body():
         mid = np.array([(g[i][0] + g[j][0]) / 2, (g[i][1] + g[j][1]) / 2, 0.0])
         els += facet((*g[i], ZG_), (*g[j], ZG_), (*tb[j], ZT_), (*tb[i], ZT_), f'cg_a_s{i}', out=mid + [0, 0, -3], painted=True)
         els += facet((*g[i], -ZG_), (*g[j], -ZG_), (*cu[j], ZC_), (*cu[i], ZC_), f'cg_a_p{i}', out=mid + [0, 0, 3], painted=True)
-        gp = plate((*g[i], -ZG_), (*g[j], -ZG_), (*g[j], ZG_), (*g[i], ZG_), 'cg_a_rim', t=0.1, out=mid, uvbox=[0, 0, 16, 16])
-        gp['light_emission'] = 6
-        els.append(gp)
-        # the silver lines: the table's rim, the girdle's front and back edges, and each corner's edge from the girdle to the table
-        els.append(_edge((*tb[i], ZT_ - 0.08), (*tb[j], ZT_ - 0.08)))
-        els.append(_edge((*g[i], ZG_ - 0.05), (*g[j], ZG_ - 0.05)))
-        els.append(_edge((*g[i], -ZG_ + 0.05), (*g[j], -ZG_ + 0.05)))
-        els.append(_edge((*g[i], ZG_ - 0.05), (*tb[i], ZT_ - 0.08)))
+        els.append(plate((*g[i], -ZG_), (*g[j], -ZG_), (*g[j], ZG_), (*g[i], ZG_), f'cg_a_s{i}', t=0.1, out=mid, uvbox=[0, 12, 16, 16]))   # (the girdle: its side's own paint)
     step = 0.5                                     # (the table, sliced in rows to its octagon - the colour wheel across all of it)
     y = -H_ * ART_TK
     k = 16 / (2 * max(W_, H_) * ART_TK)
@@ -1092,19 +1096,17 @@ def art_crown():
 
 
 def art_wing(side=1):
-    """a wing of four-cornered glass panes, each its whole texture (aqua to blush) and edged in silver (side 1: his right, +x)"""
+    """a wing of four-cornered glass panes fitted like a puzzle, a thin gap between each, aqua to blush (side 1: his right, +x)"""
     o, up, n = _plane(side)
     W3 = lambda uv, lift=0.0: np.array([(o[i] * uv[0] + up[i] * uv[1]) * WING_K + n[i] * lift for i in range(3)])
     els = []
     for k_, (*quad, gl) in enumerate(PANES):
-        lift = -0.15 - 0.06 * k_                               # (each a hair behind the last: they overlap, never fight)
+        quad = _inset(quad, PANE_GAP * (0.6 if abs(quad[1][0] - quad[0][0]) < 2.5 else 1.0))
+        lift = -0.15 - 0.03 * k_                               # (each a hair behind the last: they overlap, never fight)
         P = [W3(q, lift) for q in quad]
         big = abs(quad[1][0] - quad[0][0]) + abs(quad[2][1] - quad[1][1]) > 6
-        els += facet(P[0], P[1], P[2], P[3], f'cg_a_w{gl}', out=np.array(n), k=4 if big else 2, t=0.28, painted=True)
-        for a, b in ((0, 1), (1, 2), (2, 3), (3, 0)):           # (its edges in silver)
-            A = W3(quad[a], lift + 0.05); B = W3(quad[b], lift + 0.05)
-            els.append(_slab(tuple(A), tuple(B), 0.3 if big else 0.2, 0.36, n, 'cg_a_rim', 9, ext=0.12))
-    els.append(_box(tuple(W3((-0.4, -0.4), 0.1)), tuple(W3((1.4, 1.2), 0.1)), 2.0, 'cg_a_rim', 9))        # (the knot at its root)
+        els += facet(P[0], P[1], P[2], P[3], f'cg_a_w{gl}', out=np.array(n), k=4 if big else 2, t=0.28, painted=True, pad=0.45)   # (strips overlapping: one solid pane)
+    els.append(_box(tuple(W3((-0.4, -0.4), 0.1)), tuple(W3((1.4, 1.2), 0.1)), 2.0, 'cg_a_glass', 9))      # (the knot at its root)
     return els
 
 
