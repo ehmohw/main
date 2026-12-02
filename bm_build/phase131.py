@@ -880,9 +880,9 @@ def generate(G):
         at(166, 'function bm:p131/b/vx_end'),
         # (and then he speaks)
         at(166, 'function bm:p131/b/pose/idle_a'), at(170, bface('smug')),
-        at(170, apchat("Hsss... the little princess. All grown up. And she brought the tin knight, and the spark-fingered boy.", '@a[distance=..64]')),
+        at(170, apchat("The heir. Grown, a little. And the guardsman who was late. And Cecil - still hiding under that hood.", '@a[distance=..64]')),
         at(204, chat('Emma', "We beat you once, Apophiss! We'll beat you again!", '@a[distance=..64]')),
-        at(232, apchat('Once, child. ONCE. And while I slept, who do you think kept that "King" on his throne? His crown of shadow was MINE. I lent it. He wore it. You BROKE it.', '@a[distance=..64]')),
+        at(232, apchat('Once, child. Once. And while I slept, who do you think kept that "King" on his throne? His crown of shadow was mine. I lent it. You broke it.', '@a[distance=..64]')),
         at(272, 'function bm:p131/b/pose/battle'), at(272, bface(None)),
         at(272, 'playsound minecraft:entity.ravager.roar hostile @a[distance=..64] ~ ~ ~ 2 0.5'), at(280, 'function bm:p131/b/begin')])
     # (his rig at nothing - and growing in, in whatever pose he is in; the no-scale poses turn him without touching his size)
@@ -1135,7 +1135,7 @@ def generate(G):
         # (the eyes, and the laugh)
         at(176, bface('shock')), at(176, 'playsound minecraft:entity.witch.celebrate hostile @a[distance=..64] ~ ~ ~ 2 0.5'),
         at(176, 'playsound minecraft:entity.cat.hiss hostile @a[distance=..64] ~ ~ ~ 2 0.4'),
-        at(176, apchat('Hsss... hss-hss-HSSS. Did you really think the Hollow would let me die so EASILY?', '@a[distance=..64]')),
+        at(176, apchat('Did you think I came without a way out? I always plan to lose. I simply never lose the way you expect.', '@a[distance=..64]')),
         # (the change: the scales crack, the dark swirls up round him - and the ethereal king tears free)
         at(190, 'function bm:p131/b/pose/roar'), at(190, bface('smug')),
         at(190, 'playsound minecraft:entity.wither.spawn hostile @a[distance=..64] ~ ~ ~ 1 0.6'),
@@ -1146,7 +1146,7 @@ def generate(G):
         at('190..210', 'tp @s ~ ~0.03 ~')] +
        [at(t, 'particle minecraft:block{block_state:"minecraft:dark_prismarine"} ~ ~3 ~ 1.4 2 1.4 0.3 30') for t in range(194, 231, 6)] +
        [at(t, 'playsound minecraft:block.deepslate_tiles.break hostile @a[distance=..64] ~ ~ ~ 1.5 0.5') for t in range(194, 231, 6)] +
-       [at(205, apchat('That "king" wore a SLIVER of my power - and you could barely stand against HIM. Now face ALL of it!', '@a[distance=..64]')),
+       [at(205, apchat('That "king" wore a sliver of my power, and you could barely stand against him. Shall we see how you manage the rest?', '@a[distance=..64]')),
         at(215, 'playsound minecraft:item.trident.thunder hostile @a[distance=..64] ~ ~ ~ 1.5 0.6'),
         at(232, 'particle minecraft:flash{color:[0.75,0.5,1.0,1.0]} ~ ~3 ~ 0 0 0 0 1'), at(232, 'particle minecraft:explosion_emitter ~ ~2 ~ 0 0 0 0 1'),
         at(232, 'playsound minecraft:entity.ender_dragon.growl hostile @a[distance=..64] ~ ~ ~ 2 0.7'),
@@ -1817,13 +1817,13 @@ def generate(G):
                           'playsound minecraft:item.mace.smash_ground_heavy neutral @a[distance=..24] ~ ~ ~ 1.2 0.7',
                           f'execute as @e[{foe},distance=..6.5] run damage @s 24 minecraft:mob_attack by @e[type=minecraft:wolf,tag=bm.apme2,limit=1]',
                           f'effect give @e[{foe},distance=..6.5] minecraft:wither 5 1', 'function bm:p131/pet_ring', 'tag @s remove bm.apme2',
-                          'execute on owner if entity @s[distance=..24] run ' + apsay('KNEEL!')])
+                          'execute on owner if entity @s[distance=..24] run ' + apsay('Down.')])
     fn('p131/pet_ring', [f'summon minecraft:evoker_fangs ~{4.5 * math.cos(2 * math.pi * i / 14):.2f} ~ ~{4.5 * math.sin(2 * math.pi * i / 14):.2f} {{Warmup:{2 + i % 2 * 2},Tags:["bm.apfg"]}}'
                          for i in range(14)] +
        ['execute as @e[type=minecraft:evoker_fangs,tag=bm.apfg,distance=..8] run data modify entity @s Owner set from entity @e[type=minecraft:wolf,tag=bm.apme2,limit=1] UUID',
         'tag @e[type=minecraft:evoker_fangs,tag=bm.apfg] remove bm.apfg'])
-    QUIPS = ['Pathetic.', 'Kneel.', 'Another one for the den.', 'Is that all? Hss.', "Don't thank me. Truly, don't.", 'I have eaten worse. Recently.', 'Hsss-hss-hss!',
-             'That "king" of yours had a sliver of me. Imagine what ALL of me does.', 'I made a king out of a beggar once. Do try not to disappoint me as he did.']
+    QUIPS = ['Stay down.', 'Hm.', 'Another one for the den.', 'Is that all?', "Don't thank me. Truly, don't.", 'I have eaten worse. Recently.', 'That was not difficult.',
+             'That "king" of yours had a sliver of me. I would rather you never saw the rest.', 'I made a king out of a beggar once. It ended badly. Most things I made did.']
     fn('p131/hit_count', ['scoreboard players add @s bm.apq 1', 'execute if score @s bm.apq matches 10.. run function bm:p131/quip'])
     fn('p131/quip', ['scoreboard players set @s bm.apq 0', f'execute store result score #r bm.rng run random value 1..{len(QUIPS)}'] +
        [f'execute if score #r bm.rng matches {i + 1} on owner if entity @s[distance=..20] run ' + apsay(q) for i, q in enumerate(QUIPS)] + face('smug', 30))
