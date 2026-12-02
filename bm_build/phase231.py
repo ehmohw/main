@@ -59,8 +59,8 @@ EXTRA = {'grace': (['effect give @s minecraft:levitation 1 0'], 'minecraft:entit
 # the puppet's timeline (ticks): appear, its wind-up, the strike, happy, gone
 PUP = [(0, 'appear', 4), (5, 'idle_a', 4), (9, 'wind', 3), (13, 'strike', 2), (14, 'HIT', 0), (20, 'happy', 5), (27, 'vanish', 4), (32, 'GONE', 0)]
 # the emoticons: (mood, the faces it picks from)
-EMO = {'fight': ['>:(', '>:o', ':|'], 'hurt': [';(', 'D:', ':o'], 'rest': ['-_-', 'zZz', 'u_u'], 'conjure': ['\\o/', ':D', '*o*'],
-       'love': ['<3', 'c:', '^-^'], 'idle': [':)', 'c:', ':3', 'o3o', '^-^', ':o', ';)', ':D', 'owo', 'o.o', 'O.o', 'o.O', 'o.e'], 'worry': [';(', ':c', 'T_T']}
+EMO = {'fight': ['>_<', '>.<', ':|'], 'hurt': [';-;', ':(', ':O'], 'rest': ['-_-', 'zzz', 'uwu'], 'conjure': ['XD', ':D', ':P'],
+       'love': ['<3', 'c:', '^-^'], 'idle': [':)', 'c:', ':3', 'o3o', '^-^', ':O', ';)', ':D', 'owo', '.-.', '._.', '>.>', ':/', 'lol', 'lol'], 'worry': [';-;', ':c', 'ToT']}
 
 
 class C(RP.Cfg):
@@ -90,7 +90,7 @@ class C(RP.Cfg):
              10: (16, [(2 * i, f'swim_{i}') for i in range(A.SWIM_FRAMES)])}
     DUR = {'idle_a': 40, 'idle_b': 40, 'walk_0': 4, 'walk_1': 4, 'walk_2': 4, 'walk_3': 4, 'run_0': 3, 'run_1': 3, 'run_2': 3, 'run_3': 3,
            'jump': 4, 'sit_a': 30, 'sit_b': 40, 'sit_c': 40, 'happy': 10, 'conjure_up': 5, 'conjure': 3, 'hurt': 3, 'tired': 20}
-    QUIPS = ['(the Gem twinkles: :D)', '(the Gem spins with delight: ^-^)', '(the Gem glows: c:)', '(the Gem sparkles: :3)', '(the Gem hums happily: o3o)']
+    QUIPS = ['(the Gem twinkles: :D)', '(the Gem spins with delight: ^-^)', '(the Gem glows: c:)', '(the Gem sparkles: :3)', '(the Gem hums happily: o3o)', '(the Gem: lol)']
     HELLO = ('(the Gem floats down to you, sparkling: :D)', '(a swirl of colour, and the Gem is there: ^-^)', '(the Gem twinkles goodbye and drifts off: c:)')
     SIT = ('(the Gem lifts and brightens: :)', '(the Gem settles low and dims: -_-)')
     FAINT = '(the Gem\'s light goes dim: ;(  )'
@@ -531,7 +531,7 @@ def _cinematic(G, X):
         y = 0.2 + 0.35 * i
         fn(f'p231/cin/ring_{i}', [f'execute rotated {a} 0 positioned ^ ^{y:.2f} ^1.6 run particle minecraft:dust{{color:[{RAINBOW[(k + i) % 6]}],scale:1.2}} ~ ~ ~ 0.05 0.05 0.05 0 2'
                                   for k, a in enumerate(range(0, 360, 30))] + ['particle minecraft:end_rod ~ ~1 ~ 0.6 0.6 0.6 0.02 6'])
-    cue += [f'execute if score @s bm.cgct matches {CIN_DOWN + 1} run ' + tellraw(ME, [T('It swirls round you, sparkling, every colour there is. ', CG_LINE, italic=True), T(':D', '#ffffff', bold=True)]),
+    cue += [f'execute if score @s bm.cgct matches {CIN_DOWN + 1} run ' + tellraw(ME, [T('It swirls round you, sparkling, every color there is. ', CG_LINE, italic=True), T(':D', '#ffffff', bold=True)]),
             f'execute if score @s bm.cgct matches {CIN_DOWN + 1} run ' + (FXS.fx('cg_doodles', 1.6, 1.0) if 'cg_doodles' in FXS.names() else 'particle minecraft:end_rod ~ ~1 ~ 0.6 0.6 0.6 0.02 12'),
             f'execute if score @s bm.cgct matches {CIN_DOWN + 20} run ' + tellraw(ME, [T('Mr. Capshun: ', '#f0f0f0', bold=True), T('"[Mr. Capshun narrates: \'And the Gem chose them. Obviously. Look at them.\']"', '#d8e4ff')]),
             f'execute if score @s bm.cgct matches {CIN_DOWN + 45} run ' + tellraw(ME, [T('Kettle: ', '#8ad8ff', bold=True), T('"It\'s the GEM! It made me! Hi, Gem! HI!"', '#e0f4ff')]),
