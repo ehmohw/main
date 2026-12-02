@@ -12,7 +12,7 @@ const runT = require('./rigpet_t');
 runT({ W: 'gem', NAME: 'The Gem of Creativity', ab: 'cg', q: 'cq', pfx: 'p231', prefix: 'cg_', item: 'creativity_gem', parts: 5, figParts: 3, hp: 40, X: 17400, Z: 17600, pron: 'it',
   called: /floats down to you/, home: /twinkles goodbye/, sit: /settles low and dims/, stand: /lifts and brightens/,
   ways: ['Conjure', 'Prism', 'Inspiration', 'Masterpiece', 'Creative Forms'],
-  plain: 'Its own colours', looks: ['Ruby Facets', 'Sapphire Facets', 'Amethyst Facets'], lookPart: 'body',
+  plain: 'Its own colours', looks: ['Ruby Facets', 'Sapphire Facets', 'Amethyst Facets'], lookPart: 'body', lookModel: 'cg_body_a',      // (3.2h: at rest it wears the art skin - a look sits on it, cg_body_a_c1)
   encounter: async ({ A, run, ok, wait, O, cnt, has, nbt, X, Y, Z, sleep, use }) => {
     await run('scoreboard players set TestRat bm.cgel 0'); await run('scoreboard players set TestRat bm.cgfo 0');   // (whatever an earlier run left it holding)
     for (const t of ['bm.mzmet', 'bm.ktmet', 'bm.emmet']) await run(`tag TestRat add ${t}`);
