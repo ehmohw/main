@@ -7,14 +7,23 @@
 	"license": "All-Rights-Reserved",
 	"environment": "*",
 	"entrypoints": {
-		"preLaunch": ["net.blackmarket.companion.EarlyInstall"],
-		"main": ["net.blackmarket.companion.BMCompanion"],
-		"client": ["net.blackmarket.companion.BMCompanionClient"]
+		"preLaunch": [
+			"net.blackmarket.companion.EarlyInstall"
+		],
+		"main": [
+			"net.blackmarket.companion.BMCompanion"
+		],
+		"client": [
+			"net.blackmarket.companion.BMCompanionClient"
+		]
 	},
 	"depends": {
 		"fabricloader": ">=0.20.1",
 		"minecraft": "~26.3",
 		"java": ">=25",
 		"fabric-api": "*"
-	}
+	},
+	"mixins": [
+		"bmcompanion.mixins.json"
+	]
 }

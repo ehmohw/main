@@ -10,6 +10,11 @@ import org.slf4j.LoggerFactory;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.minecraft.world.scores.Objective;
+import net.minecraft.world.scores.ScoreAccess;
+import net.minecraft.world.scores.ScoreHolder;
+import net.minecraft.world.scores.Scoreboard;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
@@ -29,8 +34,19 @@ public class BMCompanion implements ModInitializer {
 		}
 	}
 
+	/** The datapack's "the mod is here" flag: #present bm.mod. Its load function sets it to 0 on every load; the mod sets it to 1 at
+	 *  the start of every tick - so with the mod gone it stays 0, and every feature the mod takes over falls back to the datapack. */
+	private static void markPresent(MinecraftServer server) {
+		Scoreboard sb = server.getScoreboard();
+		Objective obj = sb.getObjective("bm.mod");
+		if (obj == null) return;
+		ScoreAccess s = sb.getOrCreatePlayerScore(ScoreHolder.forNameOnly("#present"), obj);
+		if (s.get() != 1) s.set(1);
+	}
+
 	@Override
 	public void onInitialize() {
+		ServerTickEvents.START_SERVER_TICK.register(BMCompanion::markPresent);
 		// Any server (a singleplayer world too): make sure the world has its own copy. A dedicated server already did this
 		// before loading (EarlyInstall); a singleplayer world can only be given it now, so a fresh install needs the world
 		// reopened - worldgen and dimensions can't arrive with a reload.

@@ -45,7 +45,7 @@ function buttonsOf(d) {  // every button a dialog shows: its label and the comma
 }
 function bot(name) {
   return new Promise((res, rej) => {
-    const c = mc.createClient({ host: '127.0.0.1', port: 25565, username: name, version: '26.1.2', auth: 'offline', hideErrors: true });
+    const c = mc.createClient({ host: '127.0.0.1', port: +(process.env.BM_PORT || 25565), username: name, version: '26.1.2', auth: 'offline', hideErrors: true });
     c.seq = 1; c.bars = []; c.chats = []; c.ents = {}; c.pos = null; c.windows = [];
     c.on('error', () => {});
     // sounds heard (name + channel: 0 master, 1 music, 2 record, ...) and sounds stopped, as the client got them (2.80)
@@ -137,7 +137,7 @@ function bot(name) {
 // ---- RCON
 function rcon() {
   return new Promise((res) => {
-    const s = net.connect(25575, '127.0.0.1'); let id = 1; const wait = {}; let buf = Buffer.alloc(0);
+    const s = net.connect(+(process.env.BM_RCON || 25575), '127.0.0.1'); let id = 1; const wait = {}; let buf = Buffer.alloc(0);
     const send = (type, body) => new Promise((r) => {
       const i = id++; const b = Buffer.from(body, 'utf8'); const p = Buffer.alloc(14 + b.length);
       p.writeInt32LE(10 + b.length, 0); p.writeInt32LE(i, 4); p.writeInt32LE(type, 8); b.copy(p, 12); p.writeInt16LE(0, 12 + b.length);

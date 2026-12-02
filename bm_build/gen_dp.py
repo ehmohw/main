@@ -1617,6 +1617,7 @@ def build(out_dir):
         R280.generate(sys.modules[__name__])
         print('3.1f: Nullify in; Sunder on %d of Vexis\'s blows' % R280.late(sys.modules[__name__]))      # (after every item's menu is made)
         print('3.2h: a full house - %d followers\' calls ask who goes home (%d come back to their own menu)' % __import__('phase282').generate(sys.modules[__name__]))      # (after phase260's menus)
+        __import__('phase283').generate(sys.modules[__name__])      # 3.2h: the companion mod's flag (#present bm.mod: 0 on every load, the mod sets 1 each tick)
     useitem.generate(sys.modules[__name__])
     R129.check(sys.modules[__name__])                     # 2.76: no menu button is shadowed by an earlier route
     if hasattr(sys.modules[__name__], 'HELP_BUILDER'): FUNCS['admin/help'] = HELP_BUILDER()      # 2.29: lists every admin command

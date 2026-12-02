@@ -1,0 +1,33 @@
+package net.blackmarket.companion.mixin;
+
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+import net.blackmarket.companion.Followers;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.TamableAnimal;
+import net.minecraft.world.entity.ai.navigation.PathNavigation;
+
+/**
+ * A Black Market follower that falls behind RUNS to catch up instead of snapping to your side: it teleports only when it's far
+ * (32 blocks) or truly can't get to you (no path, past vanilla's 12). Without the mod: vanilla's teleport at 12, as always.
+ */
+@Mixin(TamableAnimal.class)
+public abstract class TeleportToOwnerMixin {
+	private static final double FAR_SQ = 32.0 * 32.0;
+	private static final double VANILLA_SQ = 12.0 * 12.0;
+
+	@Inject(method = "shouldTryTeleportToOwner", at = @At("HEAD"), cancellable = true)
+	private void bmcompanion$runFirst(CallbackInfoReturnable<Boolean> cir) {
+		TamableAnimal self = (TamableAnimal) (Object) this;
+		if (!Followers.isPackFollower(self)) return;
+		LivingEntity owner = self.getOwner();
+		if (owner == null) return;
+		double d2 = self.distanceToSqr(owner);
+		PathNavigation nav = self.getNavigation();
+		boolean cantReach = nav.isStuck() || nav.isDone();
+		cir.setReturnValue(d2 >= FAR_SQ || (d2 >= VANILLA_SQ && cantReach));
+	}
+}
