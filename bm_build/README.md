@@ -32,6 +32,8 @@ Without the resource pack, the tokens, keys, hats and rats show as missing textu
   - **Removing the mod never touches your world.** The datapack it put in the world stays, and the world runs exactly as a plain datapack install. This was tested on a real Fabric server: a fresh world, the mod removed, an older copy updated, a newer copy kept.
   - **Players with the mod** get the resource pack built in, switched on by default.
   - The separate datapack and resource pack zips are still in every release.
+  - **Installing it:** on a Fabric 26.3 server (Fabric Loader 0.20.1 or newer), put `BlackMarket_Companion-3.2h.jar` and the **Fabric API** mod (0.168.0+26.3 or newer) in the `mods` folder, then start the server. Players who want the built-in resource pack can put the same two jars in their own Fabric client's `mods` folder; players without the mod can still join.
+  - **From Paper:** Fabric expects the Nether and the End inside the world folder, where Paper keeps them in `world_nether` and `world_the_end`. A migration script that copies (never moves) them into place is coming next. Until then, try Fabric on a copy of your world.
 
 ## New in 3.2g: the characters sound like themselves
 

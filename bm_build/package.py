@@ -45,8 +45,12 @@ for _pk in ('BlackMarket_DP', 'BlackMarket_RP'):               # (and the zips h
 import re as _re, subprocess as _sp
 _ver = _re.search(r"VERSION2 = 'v([^']+)'", open(root + '/gen_dp.py').read()).group(1)
 if os.environ.get('BM_NO_MOD') != '1':
-    _env = dict(os.environ, JAVA_HOME=os.environ.get('JAVA_HOME', '/usr/lib/jvm/java-25-openjdk-amd64'))
-    _r = _sp.run(['./gradlew', '--no-daemon', '--max-workers=1', '-q', 'build'], cwd=root + '/mod', env=_env, capture_output=True, text=True)
+    _j25 = '/usr/lib/jvm/java-25-openjdk-amd64'                # (the Fabric toolchain needs Java 25; the container's default is 21)
+    _env = dict(os.environ, JAVA_HOME=_j25 if os.path.isdir(_j25) else os.environ.get('JAVA_HOME', ''))
+    for _try in range(3):                                  # (Maven Central rate-limits this container's proxy now and then: try again)
+        _r = _sp.run(['./gradlew', '--no-daemon', '--max-workers=1', '-q', 'build'], cwd=root + '/mod', env=_env, capture_output=True, text=True)
+        if _r.returncode == 0: break
+        __import__('time').sleep(60)
     assert _r.returncode == 0, 'the companion mod did not build:\n' + _r.stdout[-3000:] + _r.stderr[-3000:]
     shutil.copy(f'{root}/mod/build/libs/bmcompanion-{_ver}.jar', f'{dist}/BlackMarket_Companion-{_ver}.jar')
     print(f'BlackMarket_Companion-{_ver}.jar  {os.path.getsize(dist + f"/BlackMarket_Companion-{_ver}.jar") // 1048576} MB')
