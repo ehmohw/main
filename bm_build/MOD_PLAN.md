@@ -34,3 +34,16 @@ on a copy of the world first.
 ## Blocker to clear first
 This cloud environment's network blocks `meta.fabricmc.net` and `maven.fabricmc.net` (403 from the proxy).
 Ask the owner to approve those hosts (plus whatever Gradle/Loom needs) before starting.
+
+## Phase 2 (agreed 2026-12-02): menus, smoother animation, click targets
+All three live on the player's own client. The server and the datapack are untouched, so the pack works the same without the mod
+and players without the mod on the same server are unaffected.
+
+1. **Menus.** The datapack keeps sending its dialogs. A client with the mod opens its own screen for Black Market dialogs instead of
+   the vanilla one, built from the same dialog data (title, body, buttons, tooltips). Every button runs the action the dialog already
+   carries (`/trigger bm.act set N`), so routing, `bm.menu` checks and BUTTON_CODES.md are unchanged. Later: the follower's model drawn
+   beside its menu. Test: the bot tests still press dialogs as vanilla clients; a client test checks the screen sends the same command.
+2. **Smoother animation.** Client-side rendering only: ease the follower rigs' display entities between the poses the datapack sends
+   (no change to what the datapack sends).
+3. **Click targets.** Client-side only: a right-click that just misses a pack follower's or guide's interaction box is given to that
+   box (the same entity the datapack made, so the same function runs). Without the mod, the boxes behave as now.
