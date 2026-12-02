@@ -1,0 +1,78 @@
+"""The companion mod's menu data, from the built packs (run after gen_dp.py and gen_rp.py; package.py runs it before Gradle).
+
+Writes mod/gen/assets/bmcompanion/ (Gradle puts it in the jar):
+  menu/followers.json   every follower: the names their menus and buttons call them -> {key, colour}. The menus find a follower
+                        by the words in a title or a button ("Send Kettle home"), and show their head.
+  menu/items.json       every Black Market item's plain name -> its item model, so a button naming an item can show it.
+  textures/gui/heads/<key>.png   the head icons (mod/design/heads.py, from each follower's own chibi doll).
+python3 mod/menu_data.py   (from bm_build/)"""
+import json, os, re, shutil, sys, glob
+sys.path.insert(0, '.')
+import phase125 as P125
+
+DP = 'out_p2/BlackMarket_DP/data/bm'
+OUT = 'mod/gen/assets/bmcompanion'
+HEADS = 'mod/design/heads'
+
+
+def plain(c):
+    """a text component's words, its decorations (♥ ◆ ⛃ ...) left off"""
+    if isinstance(c, str): s = c
+    elif isinstance(c, list): s = ''.join(plain(x) for x in c)
+    else: s = c.get('text', '') + ''.join(plain(x) for x in c.get('extra', []))
+    return s
+
+
+def clean(s):
+    return re.sub(r'\s+', ' ', re.sub(r'[^\w\s\'\-.,&!?:()]', ' ', s)).strip()
+
+
+def followers():
+    out = {}
+    for w, row in P125.WHO.items():
+        nm, col = row[0], row[2]
+        names = {nm, nm[0].upper() + nm[1:]}
+        for f in glob.glob(f'{DP}/function/p99/dlg/{w}.mcfunction') + glob.glob(f'{DP}/function/p260/main/{w}_*.mcfunction'):
+            for t in re.findall(r'title:\[\{text:"([^"]+)"', open(f).read()):
+                if len(t) < 40 and not t.isupper(): names.add(t)
+        for n in names:
+            out[n] = {'key': w, 'color': col}
+    return out
+
+
+def items():
+    out = {}
+    for f in sorted(glob.glob(f'{DP}/loot_table/items/*.json')):
+        try: d = json.load(open(f))
+        except Exception: continue
+        for p in d.get('pools', []):
+            for e in p.get('entries', []):
+                mods = e.get('modifier') or []
+                mods = mods if isinstance(mods, list) else [mods]
+                comps = {}
+                for fn in mods + e.get('functions', []):
+                    if isinstance(fn, dict): comps = {**comps, **(fn.get('components') or {})}
+                nm, model = comps.get('minecraft:item_name') or comps.get('minecraft:custom_name'), comps.get('minecraft:item_model')
+                if not nm or not model: continue
+                n = clean(plain(nm))
+                if n and n not in out: out[n] = model
+    return out
+
+
+def main():
+    os.makedirs(f'{OUT}/menu', exist_ok=True)
+    fo, it = followers(), items()
+    json.dump(fo, open(f'{OUT}/menu/followers.json', 'w'), indent=0, sort_keys=True)
+    json.dump(it, open(f'{OUT}/menu/items.json', 'w'), indent=0, sort_keys=True)
+    hd = f'{OUT}/textures/gui/heads'
+    os.makedirs(hd, exist_ok=True)
+    n = 0
+    for p in glob.glob(f'{HEADS}/*.png'):
+        shutil.copy(p, hd); n += 1
+    missing = sorted({v['key'] for v in fo.values()} - {os.path.basename(p)[:-4] for p in glob.glob(f'{HEADS}/*.png')})
+    print(f'menu data: {len(fo)} follower names ({len({v["key"] for v in fo.values()})} followers), {len(it)} items, {n} heads'
+          + (f'; no head for: {", ".join(missing)}' if missing else ''))
+
+
+if __name__ == '__main__':
+    main()

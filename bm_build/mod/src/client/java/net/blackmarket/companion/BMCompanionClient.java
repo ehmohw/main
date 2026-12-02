@@ -1,18 +1,34 @@
 package net.blackmarket.companion;
 
+import com.mojang.blaze3d.platform.InputConstants;
+import net.blackmarket.companion.menu.BmMenus;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
 import net.fabricmc.fabric.api.resource.v1.pack.PackActivationType;
 import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.client.KeyMapping;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
-/** A player with the mod gets the Black Market resource pack built in, on by default (it can still be turned off). */
+/** A player with the mod gets the Black Market resource pack built in, on by default (it can still be turned off), and the
+ *  pack's menus drawn by the mod (menu/BmDialogScreen) - a key in Controls › Black Market switches back to the game's own. */
 public class BMCompanionClient implements ClientModInitializer {
+	static final KeyMapping.Category CAT = KeyMapping.Category.register(Identifier.fromNamespaceAndPath("bmcompanion", "keys"));
+	static KeyMapping menus;
+
 	@Override
 	public void onInitializeClient() {
 		FabricLoader.getInstance().getModContainer("bmcompanion").ifPresent(mod ->
 			ResourceLoader.registerBuiltinPack(Identifier.fromNamespaceAndPath("bmcompanion", "blackmarket"), mod,
 				Component.literal("Black Market"), PackActivationType.DEFAULT_ENABLED));
+		menus = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.bmcompanion.menus", InputConstants.UNKNOWN.getValue(), CAT));
+		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+			while (menus.consumeClick()) {
+				BmMenus.setPixel(!BmMenus.pixel());
+				if (mc.player != null) mc.player.sendOverlayMessage(Component.literal(BmMenus.pixel() ? "Black Market menus: the mod's" : "Black Market menus: classic"));
+			}
+		});
 	}
 }

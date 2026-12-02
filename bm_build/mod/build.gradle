@@ -12,6 +12,10 @@ repositories {
 
 loom {
 	splitEnvironmentSourceSets()
+	runs {
+		// (dev only: the test client logs what the pixel menus see)
+		client { vmArg "-Dbmcompanion.debug=true" }
+	}
 	mods {
 		"bmcompanion" {
 			sourceSet sourceSets.main
@@ -19,6 +23,9 @@ loom {
 		}
 	}
 }
+
+// (the menus' data: mod/menu_data.py writes it into gen/ from the built packs - package.py runs it first)
+sourceSets.client.resources.srcDir 'gen'
 
 dependencies {
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"

@@ -24,6 +24,10 @@
 		"fabric-api": "*"
 	},
 	"mixins": [
-		"bmcompanion.mixins.json"
+		"bmcompanion.mixins.json",
+		{
+			"config": "bmcompanion.client.mixins.json",
+			"environment": "client"
+		}
 	]
 }
