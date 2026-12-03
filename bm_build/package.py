@@ -47,6 +47,7 @@ _ver = _re.search(r"VERSION2 = 'v([^']+)'", open(root + '/gen_dp.py').read()).gr
 if os.environ.get('BM_NO_MOD') != '1':
     _sp.run([__import__('sys').executable, root + '/mod/menu_data.py'], check=True)    # (3.2i: the mod's menus read the build's data - fresh, before the jar)
     _sp.run([__import__("sys").executable, root + "/mod/shape_data.py"], check=True)    # (3.2j: the custom mobs' body shapes, for their hitboxes)
+    _sp.run([__import__("sys").executable, root + "/mod/wear_data.py"], check=True)    # (3.2j: the 3D wings and tendrils the mod draws on players)
     _j25 = '/usr/lib/jvm/java-25-openjdk-amd64'                # (the Fabric toolchain needs Java 25; the container's default is 21)
     _env = dict(os.environ, JAVA_HOME=_j25 if os.path.isdir(_j25) else os.environ.get('JAVA_HOME', ''))
     for _try in range(3):                                  # (Maven Central rate-limits this container's proxy now and then: try again)

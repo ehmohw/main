@@ -44,6 +44,11 @@ public class BMCompanionClient implements ClientModInitializer {
 			else if (sc instanceof RatPackScreen rp && kind.equals("ratpack")) rp.update(t);
 			else if (sc instanceof BankScreen bk && kind.equals("bank")) bk.update(t);
 		}));
+		// 3.2j: the 3D wings and KillerWatt's tendrils, drawn as part of the player (WearLayer)
+		net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback.EVENT.register((type, renderer, helper, ctx) -> {
+			if (renderer instanceof net.minecraft.client.renderer.entity.player.AvatarRenderer<?> ar)
+				helper.register(new net.blackmarket.companion.wear.WearLayer((net.minecraft.client.renderer.entity.RenderLayerParent<net.minecraft.client.renderer.entity.state.AvatarRenderState, net.minecraft.client.model.player.PlayerModel>) (Object) ar));
+		});
 		net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents.DISCONNECT.register((h, mc) -> net.blackmarket.companion.body.ClientBodies.clear());
 		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
 			if (mc.level != null && !mc.isPaused()) net.blackmarket.companion.body.ClientBodies.tick(mc.level);      // (3.2j: custom mobs turn on the arc)
