@@ -1,4 +1,4 @@
-// 2.72 (III): Smelling Salts, the Thief's Hourglass, the Alarm Jammer, Masterworks, the Codex, each tier's own finds
+// 2.72 (III): Smelling Salts, the Thief's Hourglass, (the Alarm Jammer - retired in 3.2i), Masterworks, the Codex, each tier's own finds
 const { bot, rcon, sleep } = require('./lib_resp');
 const { mk, rel, relf, fnText } = require('./h110');
 const res = [];
@@ -22,7 +22,7 @@ const res = [];
   // ================================================================== SMELLING SALTS
   if (want('salts')) {
     const gt = fnText('p70/r/lobby/init');
-    ok('Goldtooth sells the Smelling Salts, the Thief\'s Hourglass and the Alarm Jammer', ['smelling_salts', 'thiefs_hourglass', 'alarm_jammer'].every(i => gt.includes(`bm:"${i}"`)));
+    ok('Goldtooth sells the Smelling Salts and the Thief\'s Hourglass - not the Alarm Jammer (3.2i: retired with the alarm)', ['smelling_salts', 'thiefs_hourglass'].every(i => gt.includes(`bm:"${i}"`)) && !gt.includes('bm:"alarm_jammer"'));
     await heist('levers', 'a', 2); await begin(); await sleep(800); await begin(); await sleep(1500);   // (no kit: the ready check wants BEGIN twice - a knock-out only costs a try once the heist is under way)
     const q = (await qs('levers'))[0]; await go('levers', q, 12, 12);
     await run('effect clear TestRat'); await run('clear TestRat');
@@ -68,23 +68,7 @@ const res = [];
     ok('...a second turn in the same room: refused, the hourglass kept', (await sc('gallery', q, 'bm.gvz')) === z1 && (await count('thiefs_hourglass')) === 1);
   }
 
-  // ================================================================== THE ALARM JAMMER
-  if (want('jammer')) {
-    await heist('levers', 'a', 2); await begin();
-    await run('clear TestRat'); await give('alarm_jammer'); await give('alarm_jammer');
-    const g = await gi(); const I = `@e[type=minecraft:marker,tag=bm.gvinst,scores={bm.gvi=${g}},limit=1]`;
-    const ring = () => run(`execute in bm:gutter as ${I} at @s run function bm:p70/alarm`);
-    await run('scoreboard players set #add bm.rng 10'); const a0 = await alarm(); await ring(); const a1 = await alarm();
-    await asRat('function bm:p117/jam/use');
-    const j = await isc('bm.gvjam');
-    await run('scoreboard players set #add bm.rng 10'); await ring(); const a2 = await alarm();
-    ok('Jammer on: 30 seconds on the clock, and a mistake raises no alarm', a1 > a0 && j > 500 && a2 === a1 && (await count('alarm_jammer')) === 1, `${a0}->${a1}, jam ${j}, ${a2}`);
-    await asRat('function bm:p117/jam/use');
-    ok('...a second jammer while one hums: refused, kept', (await count('alarm_jammer')) === 1);
-    await run(`execute in bm:gutter run scoreboard players set ${I} bm.gvjam 3`); await sleep(600);
-    await run('scoreboard players set #add bm.rng 10'); await ring(); const a3 = await alarm();
-    ok('...when it splutters out, the alarm works again', (await isc('bm.gvjam')) === 0 && a3 > a2, `${a2} -> ${a3}`);
-  }
+  // (THE ALARM JAMMER: retired in 3.2i with the alarm - bought back for 20 Gutter Coins; t419 covers it)
 
   // ================================================================== MASTERWORKS
   if (want('mw')) {

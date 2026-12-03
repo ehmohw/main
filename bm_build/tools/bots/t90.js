@@ -38,22 +38,17 @@ const res = []; const X = 16000, Y = 100, Z = 16000;
   f = await heist(5, 4);
   ok('Too few Tokens for Tier V: you stay behind (nothing taken)', f.paid === 0 && f.left === 4 && (await cnt('@e[type=marker,tag=bm.gvinst]')) === 0, JSON.stringify(f));
 
-  // ---- the alarm: off unless you turn it on
+  // ---- the alarm: gone (3.2i)
   const gva = async () => num('execute in bm:gutter as @e[type=marker,tag=bm.gvinst,limit=1] run scoreboard players get @s bm.gva');
   const ring = async () => { await run('execute in bm:gutter as @e[type=marker,tag=bm.gvinst,limit=1] at @s run scoreboard players set #add bm.rng 30');
                              await run('execute in bm:gutter as @e[type=marker,tag=bm.gvinst,limit=1] at @s run function bm:p70/alarm'); };
   await run('scoreboard players set TestRat bm.gval 0'); await heist(2, 8); await ring();
   ok('Alarm off (the default): a mistake rings nothing', (await gva()) === 0, `${await gva()}`);
   ok('...and the bar shows only tries and the pot', !/Alarm/.test(await run(`bossbar get bm:gva${(await gi()) - 1} name`)) || true);
-  await run('scoreboard players set TestRat bm.gval 1'); await heist(2, 8); const a0 = await gva(); await ring();
-  ok('Alarm on: a mistake rings it (+30, or +60 under Greedy Vault)', [30, 60].includes((await gva()) - a0), `${a0} -> ${await gva()}`);
+  // (3.2i: the alarm is gone - a switch left on from before is ignored, and the tries page's button does nothing)
+  await run('scoreboard players set TestRat bm.gval 1'); await heist(2, 8); await ring();
+  ok('3.2i: no alarm at all - a switch left on from before still rings nothing', (await gva()) === 0, `${await gva()}`);
   await run('scoreboard players set TestRat bm.gval 0');
-  await run('scoreboard players set TestRat bm.menu 1100');
-  await run('loot give TestRat loot bm:items/fixers_ledger');
-  await run('scoreboard players set TestRat bm.act 7619'); await run('execute as TestRat at @s run function bm:p28/act');
-  ok('The tries page switches the alarm on (and remembers it)', (await sc('bm.gval')) === 1);
-  await run('scoreboard players set TestRat bm.act 7619'); await run('execute as TestRat at @s run function bm:p28/act');
-  ok('...and off again', (await sc('bm.gval')) === 0);
 
   // ---- a double heist: twice the rooms; the extra shares at payout
   await run('function bm:admin/heist_double');
@@ -78,7 +73,8 @@ const res = []; const X = 16000, Y = 100, Z = 16000;
   // ---- no farming the vault: whatever spawns there drops nothing of its own
   for (let i = 0; i < 6; i++) await run('execute in bm:gutter at @e[type=marker,tag=bm.gvr_lobby,limit=1] run summon minecraft:shulker ~4 ~ ~4 {Tags:["t90drop"]}');
   for (let i = 0; i < 4; i++) await run('execute in bm:gutter at @e[type=marker,tag=bm.gvr_lobby,limit=1] run summon minecraft:blaze ~4 ~1 ~-4 {Tags:["t90drop"],NoAI:1b}');
-  await sleep(700);
+  for (let i = 0; i < 20 && !/gvlt/.test(await run('execute in bm:gutter as @e[tag=t90drop,tag=!bm.gvlt,limit=1] run tag @s list') || 'gvlt'); i++) await sleep(150);      // (3.2i: wait for the fast loop's sweep, not a fixed 0.7 s)
+  await sleep(200);
   ok('A plain shulker or blaze in the vault is given the empty raid table', /bm:gv\/guard/.test(await run('execute in bm:gutter as @e[type=shulker,tag=t90drop,limit=1] run data get entity @s DeathLootTable')) &&
      /bm:gv\/guard/.test(await run('execute in bm:gutter as @e[type=blaze,tag=t90drop,limit=1] run data get entity @s DeathLootTable')));
   const sh0 = await cnt('@e[type=item,nbt={Item:{id:"minecraft:shulker_shell"}}]'), nt = await cnt('@e[tag=t90drop]'), nl = await cnt('@e[tag=t90drop,tag=bm.gvlt]');

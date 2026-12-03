@@ -63,7 +63,7 @@ item('salamander_salve', TOTEM, 'Salamander Salve', '#ff8a3a', ['A tin of ember-
                                                                 ('can\'t hurt you until the heist ends.', 'blue'), ('One heist a tin.', 'gray')],
      model='bm:salamander_salve', stack=8, cat='misc', comps=hold('none'))
 HOLD['salamander_salve'] = 'bm:p117/salve/use'
-P70.GOLDTOOTH_STOCK += [(24, 'smelling_salts', 1), (16, 'thiefs_hourglass', 1), (20, 'alarm_jammer', 1), (24, 'salamander_salve', 1)]
+P70.GOLDTOOTH_STOCK += [(24, 'smelling_salts', 1), (16, 'thiefs_hourglass', 1), (24, 'salamander_salve', 1)]     # (3.2i: the Alarm Jammer retired with the alarm - phase284)
 P72.KEEP += ['thiefs_hourglass', 'alarm_jammer', 'salamander_salve']
 
 # ---------------------------------------------------------------- each tier's own finds: (id, name, colour, lore, kind)
@@ -346,7 +346,7 @@ def generate(G):
     fn('p117/plume/back', ['clear @s ' + holds('phoenix_ash') + ' 1', G.give('phoenix_plume'), 'scoreboard players reset @s bm.phx',
                            'execute at @s run playsound minecraft:item.firecharge.use player @s ~ ~ ~ 1 1.2', say('Your Phoenix Plume blazes back to life.', '#ff6a30')])
     allf = [r[0] for row in TIER_FINDS.values() for r in row]
-    fn('admin/tier_finds', [G.give(i) for i in allf] + [G.give(i) for i in ('smelling_salts', 'thiefs_hourglass', 'alarm_jammer')])
+    fn('admin/tier_finds', [G.give(i) for i in allf] + [G.give(i) for i in ('smelling_salts', 'thiefs_hourglass')])
 
     # ================================================================== THE CODEX
     names = {**RM.NAMES, **R6.NAMES}

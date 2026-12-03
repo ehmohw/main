@@ -2,7 +2,6 @@
 // the Ledger, the room drawn, the room's curse and skull, a find already in the pot).
 // A job planned through the Ledger with the alarm OFF (the default):
 //  - its contract is never "Ghost" (keep the alarm under 25%) - there is no alarm to keep down (it was a free +2 shares);
-//  - the Alarm Jammer, used: "This job has no alarm" - and kept (it was spent on nothing, and the bar lost its tries/pot);
 //  - a cursed, hard-way (skull) room skipped through the Ledger: the way opens for a try, and the pot gets nothing - no "curse lifts"
 //    coins, no "hard way pays" cut (the skip says "no coins for the pot");
 //  - a find waiting in the pot, then out through the den door's "Leave the heist?" -> "Leave now": the find is gone - it stays behind
@@ -41,12 +40,7 @@ const res = [];
   await run(`execute in bm:gutter as @e[type=minecraft:marker,tag=bm.gvr_lobby] ${MINE} at @s run tp TestRat ~ ~ ~`); await sleep(600);
   await run(`execute in bm:gutter as @e[type=minecraft:marker,tag=bm.gvr_lobby] ${MINE} at @s run setblock ~11 ~1 ~3 minecraft:pale_oak_button[face=wall,facing=west,powered=true]`);
   await wait(6000, async () => (await iget('bm.gvst')) === 2, 300);
-  // ---- the jammer, on a job with no alarm
-  await run('loot replace entity TestRat hotbar.3 loot bm:items/alarm_jammer'); A.slot(3); await sleep(300);
-  A.bars.length = 0; A.chats.length = 0; A.use(); await sleep(500); A.release(); await sleep(700);
-  ok('the Alarm Jammer used on a job with no alarm: "This job has no alarm"', [...A.bars, ...A.chats].some(b => /no alarm/.test(b)), [...A.bars, ...A.chats].join(' | ').slice(0, 200));
-  ok('...and it\'s kept', (await has('alarm_jammer')) === 1);
-  ok('...nothing jammed', (await iget('bm.gvjam')) === 0, `${await iget('bm.gvjam')}`);
+  // (the Alarm Jammer on a job with no alarm: retired in 3.2i with the alarm - t419 covers its buy-back)
   // ---- a cursed, hard-way room, skipped
   const room = `@e[type=minecraft:marker,tag=bm.gvr_girder,scores={bm.gvi=${GI}},limit=1]`;
   if (!ok('the job has the Girder Climb', await passes(`execute in bm:gutter if entity ${room}`))) return done();

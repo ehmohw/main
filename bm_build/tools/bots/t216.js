@@ -34,7 +34,7 @@ const res = [];
     await run(`execute as ${n} unless score @s bm.pid matches 1.. run function bm:p21/pid`);
     await run(`execute in minecraft:overworld run tp ${n} ${13000.5 + i} 120 13000.5`);
     for (let k = 0; k < 16; k++) await run(`loot give ${n} loot bm:items/token`);
-    await run(`scoreboard players set ${n} bm.gvu 5`); await run(`scoreboard players set ${n} bm.gval 1`);
+    await run(`scoreboard players set ${n} bm.gvu 5`);
   }
   for (const n of NAMES) await run(`scoreboard players operation ${n} bm.pty = TestRat bm.pid`);
   await run('loot replace entity TestRat hotbar.7 loot bm:items/fixers_ledger');

@@ -31,7 +31,7 @@ const res = [];
     A.cmd('trigger bm.act set 7603'); await sleep(1500); A.cmd('trigger bm.act set 7613');
     return wait(40000, async () => /passed/.test(await run('execute if entity @a[name=TestRat,tag=bm.gvp]')) && (await slot()) !== from, 500); };
   for (let i = 0; i < 12; i++) await run('loot give TestRat loot bm:items/token');
-  await run('loot replace entity TestRat hotbar.7 loot bm:items/fixers_ledger'); await run('scoreboard players set TestRat bm.gvu 5'); await run('scoreboard players set TestRat bm.gval 1');
+  await run('loot replace entity TestRat hotbar.7 loot bm:items/fixers_ledger'); await run('scoreboard players set TestRat bm.gvu 5');
   A.slot(7); await sleep(300); await A.useWait(); await sleep(400); A.cmd('trigger bm.act set 7809'); await sleep(800);
   const in1 = await plan(); await sleep(2000);
   const GI1 = await num('scoreboard players get TestRat bm.gvi');

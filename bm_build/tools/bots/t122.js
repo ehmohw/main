@@ -28,12 +28,7 @@ const ONLY = process.argv[2] ? new RegExp(process.argv[2]) : null;
     const g0 = await cnt(`@e[tag=bm.gvg,scores={bm.gvi=${GI}}]`); await sleep(17000);
     const g1 = await cnt(`@e[tag=bm.gvg,scores={bm.gvi=${GI}}]`);
     ok('...and no patrols come, however long you take', g1 <= g0, `${g0} -> ${g1}`);
-    // alarm ON: patrols, but not once the vault's open
-    await run(`execute in bm:gutter run scoreboard players set ${I} bm.gval 1`); await run(`execute in bm:gutter run scoreboard players set ${I} bm.gvst 3`);
-    await run(`execute in bm:gutter run scoreboard players set ${I} bm.gvw 0`); await sleep(3000);
-    ok('Alarm on, vault open (the boss beaten): the patrol clock stops', (await num(`execute in bm:gutter run scoreboard players get ${I} bm.gvw`)) === 0);
-    await run(`execute in bm:gutter run scoreboard players set ${I} bm.gvst 2`); await sleep(3000);
-    ok('...while the heist is on, it runs as before', (await num(`execute in bm:gutter run scoreboard players get ${I} bm.gvw`)) >= 2);
+    // (alarm ON - patrols: gone in 3.2i with the alarm)
   }
 
   if (want('skip')) {
@@ -67,8 +62,10 @@ const ONLY = process.argv[2] ? new RegExp(process.argv[2]) : null;
     ok(`A wrong move calls a guard (${gA}); the room solved, it goes (${gB})`, gA >= 1 && gB === 0);
     // loose carpets: swept
     await at('levers', q2, `summon minecraft:item ${rel(6, 5, 12)} {Item:{id:"minecraft:moss_carpet",count:1}}`);
-    await at('levers', q2, `summon minecraft:item ${rel(7, 5, 12)} {Item:{id:"minecraft:red_carpet",count:1}}`); await sleep(2200);
-    const lo = await at('levers', q2, 'execute positioned ~-12.5 ~-6 ~-12.5 if entity @e[type=minecraft:item,dx=24,dy=26,dz=24]'); const lc = /passed/.test(lo) ? 1 : 0;
+    await at('levers', q2, `summon minecraft:item ${rel(7, 5, 12)} {Item:{id:"minecraft:red_carpet",count:1}}`); await sleep(1200);
+    const left = async () => /passed/.test(await at('levers', q2, 'execute positioned ~-12.5 ~-6 ~-12.5 if entity @e[type=minecraft:item,dx=24,dy=26,dz=24]'));
+    const t0 = Date.now(); while (Date.now() - t0 < 4000 && await left()) await sleep(300);      // (3.2i: a second's sweep - wait for it, not a fixed 2.2 s)
+    const lc = (await left()) ? 1 : 0;
     ok('Loose carpets in a room near the crew are swept up', lc === 0, `${lc}`);
     // boss bar: only near the guardian
     const s = GI - 1;
@@ -85,7 +82,7 @@ const ONLY = process.argv[2] ? new RegExp(process.argv[2]) : null;
     await run('execute as TestRat run function bm:p98/count');
     ok('Raiding alone: room for three followers', (await num('scoreboard players get #lim bm.rng')) === 3);
     const na = fs.readFileSync(OUT + 'p122/lives_show_na.mcfunction', 'utf8'), lm = fs.readFileSync(OUT + 'p75/lives_menu.mcfunction', 'utf8');
-    ok('Endless Vault / the Pit: the tries page has no ALARM switch (the alarm stays off)', !/set 7619/.test(na) && /gvpt matches 6\.\.7/.test(lm) && /unless score @s bm.gvpt matches 6\.\.7/.test(fs.readFileSync(OUT + 'p75/pick_lives.mcfunction', 'utf8')));
+    ok('Endless Vault / the Pit: the tries page has no ALARM switch (3.2i: no heist has one, and nothing turns the alarm on)', !/set 7619/.test(na) && !/bm\.gval/.test(fs.readFileSync(OUT + 'p75/pick_lives.mcfunction', 'utf8')));
     const mi = fs.readFileSync(OUT + 'p115/minecart/init.mcfunction', 'utf8');
     ok('The Minecart Run\'s shooting gallery is out of the draw', /if score @s bm.gvvar matches 0 store result score @s bm.gvvar run random value 1\.\.2/.test(mi));
     let tot = 0, ub = 0;

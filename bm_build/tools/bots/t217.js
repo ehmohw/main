@@ -25,7 +25,7 @@ const res = [];
   await run('tag TestRat add bm.adv');                                      // (the stage: in the Black Market's zone - what the old check refused)
   const inMkt = await passes('execute if entity @a[name=TestRat,tag=bm.adv]'); const mp = [];
   for (let i = 0; i < 12; i++) await run('loot give TestRat loot bm:items/token');
-  await run('loot replace entity TestRat hotbar.7 loot bm:items/fixers_ledger'); await run('scoreboard players set TestRat bm.gvu 5'); await run('scoreboard players set TestRat bm.gval 1');
+  await run('loot replace entity TestRat hotbar.7 loot bm:items/fixers_ledger'); await run('scoreboard players set TestRat bm.gvu 5');
   A.slot(7); await sleep(300); await A.useWait(); await sleep(400); A.cmd('trigger bm.act set 7809'); await sleep(800);
   A.cmd('trigger bm.act set 7601'); await sleep(1500); A.cmd('trigger bm.act set 7613');
   const went = await wait(40000, async () => (await num('scoreboard players get TestRat bm.gvi')) >= 1, 500);

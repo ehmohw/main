@@ -41,7 +41,7 @@ const res = [];
       await run(`tag ${n} remove bm.gvzap`); await run(`scoreboard players set ${n} bm.gvhc 0`);
       await run(`execute as ${n} unless score @s bm.pid matches 1.. run function bm:p21/pid`);
       for (let k = 0; k < 12; k++) await run(`loot give ${n} loot bm:items/token`);
-      await run(`scoreboard players set ${n} bm.gvu 5`); await run(`scoreboard players set ${n} bm.gval 1`);
+      await run(`scoreboard players set ${n} bm.gvu 5`);
     }
     for (const n of NAMES) await run(`scoreboard players operation ${n} bm.pty = TestRat bm.pid`);
     await run('loot replace entity TestRat hotbar.8 loot bm:items/fixers_ledger');

@@ -34,7 +34,7 @@ const res = [];
   await run('execute in minecraft:overworld run fill 12998 119 12998 13002 119 13002 stone'); await run('execute in minecraft:overworld run tp TestRat 13000.5 120 13000.5');
   await sleep(2000);
   for (let i = 0; i < 12; i++) await run('loot give TestRat loot bm:items/token');
-  await run('loot replace entity TestRat hotbar.7 loot bm:items/fixers_ledger'); await run('scoreboard players set TestRat bm.gvu 5'); await run('scoreboard players set TestRat bm.gval 1');
+  await run('loot replace entity TestRat hotbar.7 loot bm:items/fixers_ledger'); await run('scoreboard players set TestRat bm.gvu 5');
   A.slot(7); await sleep(300); await A.useWait(); await sleep(400); A.cmd('trigger bm.act set 7809'); await sleep(800);
   A.cmd('trigger bm.act set 7603'); await sleep(1500); A.cmd('trigger bm.act set 7613');
   ok('a Tier III job planned through the Ledger: TestRat is in its den', await wait(40000, async () => passes('execute if entity @a[name=TestRat,tag=bm.gvp]'), 500));

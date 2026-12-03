@@ -55,8 +55,8 @@ def attr(a, amt, slot, op='add_value', n=''):
 # ---------------------------------------------------------------- currency, tools
 item('gutter_coin', TOTEM, 'Gutter Coin', GOLD, ['A heavy coin stamped with a grinning rat.', ('Goldtooth takes them in the Fixer\'s Den.', 'gray'),
                                                 ('Good nowhere else - and that\'s the point.', 'dark_gray')], model='bm:gutter_coin', stack=64, cat='currency')
-item('smoke_bomb', TOTEM, 'Smoke Bomb', '#9a9aa8', ['A clay ball that fizzes when shaken.', ('Use in a heist: the alarm drops by 20,', 'blue'),
-                                                    ('and everyone near is invisible for 8 s.', 'blue')], model='bm:smoke_bomb', stack=16, cat='misc', comps=hold('none'))
+item('smoke_bomb', TOTEM, 'Smoke Bomb', '#9a9aa8', ['A clay ball that fizzes when shaken.', ('Use in a heist: everyone near', 'blue'),
+                                                    ('is invisible for 8 s.', 'blue')], model='bm:smoke_bomb', stack=16, cat='misc', comps=hold('none'))
 HOLD['smoke_bomb'] = 'bm:p71/smoke'
 item('skeleton_lockpick', TOTEM, 'Skeleton Lockpick', '#e8e0c8', ['It opens anything. Once.', ('Use in a heist room: beat its puzzle', 'blue'),
                                                                   ('(no trophy for that room).', 'gray')], model='bm:skeleton_lockpick', stack=8, cat='misc', comps=hold('none'))

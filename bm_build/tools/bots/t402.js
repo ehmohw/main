@@ -258,7 +258,7 @@ const { bot, rcon, sleep } = require('./lib_resp');
   await run('execute in minecraft:overworld run tp TestRat 13000.5 120 13000.5 0 0'); await sleep(2500);
   await run('loot replace entity TestRat hotbar.0 loot bm:items/partner_wheel');
   for (let i = 0; i < 8; i++) await run('loot give TestRat loot bm:items/token');
-  await run('loot give TestRat loot bm:items/fixers_ledger'); await run('scoreboard players set TestRat bm.gvu 5'); await run('scoreboard players set TestRat bm.gval 1');
+  await run('loot give TestRat loot bm:items/fixers_ledger'); await run('scoreboard players set TestRat bm.gvu 5');
   await run('scoreboard players set TestRat bm.menu 1100'); await run('scoreboard players set #act bm.pay 7601'); await run('execute as TestRat at @s run function bm:p70/pick_tier');
   await run('scoreboard players set #act bm.pay 7613'); await run('execute as TestRat at @s run function bm:p75/pick_lives');
   ok('into the heist', await wait(12000, async () => /bm\.gvp/.test(await run('data get entity TestRat Tags'))));
