@@ -5,7 +5,7 @@ right-click the Font: after the royal family's own business, Ava opens her HONOU
 (up to three: Ava herself can be honoured too).
   THE ROYAL BLESSING   the first time a follower stands before Ava at the Font, she blesses them: Vitality I, free.
   (2.94) ONE HONOUR, THREE RANKS - each raises all three below together, to II, IV and then V (the same height as before):
-                       I: 8 Royal Pearls and a tribute · II: 16 + 1 Dread Token and a rarer one · III: 28 + 3, their signature
+                       I: 3 Royal Pearls and a tribute · II: 10 + 1 Dread Token and a rarer one · III: 24 + 3, their signature
                        treasure and any one Elemental Gem (Water, Rock or Fire). The old per-honour ranks below are what it sets.
   VITALITY I-V         +20% health a level (V: twice their health)
   BULWARK I-V          +3 armour and +1 toughness a level
@@ -42,7 +42,7 @@ PEARLS = [6, 10, 16, 24, 32]
 DREAD = [0, 1, 2, 3, 5]
 # (2.94) ONE HONOUR, THREE RANKS - each rank raises all three at once (to II, IV, then V: the same height as before), far less
 # grind: (pearls, Dread Tokens, which of the follower's tributes, an Elemental Gem?)
-RANKS = [(2, 8, 0, 0, False), (4, 16, 1, 2, False), (5, 28, 3, 4, True)]   # (to level, pearls, Dread Tokens, tribute index, gem)
+RANKS = [(2, 3, 0, 0, False), (4, 10, 1, 2, False), (5, 24, 3, 4, True)]   # (to level, pearls, Dread Tokens, tribute index, gem)
 GEMS_ANY = ('water', 'rock', 'fire')
 GEM = {'v': ('water', 'Water Gem'), 'b': ('rock', 'Rock Gem'), 'm': ('fire', 'Fire Gem')}
 HASTE = [(80, 12, 3, None), (45, 24, 5, ('air', 'Air Gem'))]     # Swift Return: (faint seconds, pearls, Dread Tokens, gem)

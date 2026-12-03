@@ -717,7 +717,15 @@ def generate(G):
        ['execute if score #np bm.rng matches 2.. run function bm:p70/bond',
         tellraw('@s', P + [T('Your haul: ', GOLD, bold=True), {'score': {'name': '#sh', 'objective': 'bm.rng'}, 'color': 'white', 'bold': True}, T(' shares', 'gray'),
                            T(' (tier, modifiers, a clean getaway).', 'dark_gray')]),
-        'execute if score #glk bm.rng matches 1 run ' + tellraw('@s', P + [T('Lockdown cost you two shares.', 'red')])])
+        'execute if score #glk bm.rng matches 1 run ' + tellraw('@s', P + [T('Lockdown cost you two shares.', 'red')]),
+        'function bm:p70/pearls'])
+    # (3.2i) Royal Pearls for every heist won, a head: 1 at Tiers I-II, 2 at III-IV, 3 at V - the honours' pearls come from playing
+    fn('p70/pearls', ['loot give @s loot bm:items/royal_pearl', 'execute if score #gt bm.rng matches 3.. run loot give @s loot bm:items/royal_pearl',
+                      'execute if score #gt bm.rng matches 5.. run loot give @s loot bm:items/royal_pearl',
+                      'scoreboard players set #pn bm.rng 1', 'execute if score #gt bm.rng matches 3.. run scoreboard players set #pn bm.rng 2',
+                      'execute if score #gt bm.rng matches 5.. run scoreboard players set #pn bm.rng 3',
+                      tellraw('@s', P + [T('Royal Pearls in the haul: ', '#9fd8ff'), {'score': {'name': '#pn', 'objective': 'bm.rng'}, 'color': '#d8f4ff', 'bold': True},
+                                         T(' (for your followers\' honours).', 'dark_gray')])])
     fn('p70/haul_roll', [f'execute if score #gt bm.rng matches {t} run loot give @s loot bm:gv/t{t}' for t in range(1, 6)] +
        ['scoreboard players remove #i bm.rng 1', 'execute if score #i bm.rng matches 1.. run function bm:p70/haul_roll'])
     fn('p70/first_clear', ['scoreboard players operation @s bm.gvcl += #bit bm.rng'] +

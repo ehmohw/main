@@ -6,6 +6,7 @@
 //   another win: the count goes on (or starts again, on a mythic), "Mythic luck" said; the day's first win already claimed.
 //   no duplicates: every aura owned but one - the find is that one; Tier V's gear, the Cutlass had - the Scepter.
 //   the Office -> the Codex -> RAID ODDS: the table, your count, today's Tier V bonus.
+//   (3.2i) a won heist pays Royal Pearls: 3 at Tier V.
 const { bot, rcon, sleep } = require('./lib_resp');
 const res = [];
 (async () => { const R = await rcon(); const run = c => R.run(c);
@@ -58,6 +59,10 @@ const res = [];
   await win(h.gi);
   ok('won with 20 dry Tier IV-V wins behind: a mythic for certain - the one not found yet (Tier V\'s own Phoenix Plume, the Press found)',
      A.chats.some(c => /found a mythical Phoenix Plume/.test(c)) && (await sc('bm.cx_f_phoenix_plume')) === 1, A.chats.filter(c => /mythical|legendary|Rare find/.test(c)).join(' | ').slice(0, 220));
+  // (3.2i) every heist won pays Royal Pearls a head: 3 at Tier V, into their pockets
+  const pearls = +(((await run('clear TestRat *[minecraft:custom_data~{bm:"royal_pearl"}] 0')).match(/Found (\d+)/) || [0, 0])[1]);
+  ok('...and Royal Pearls for the win: 3 at Tier V, said ("Royal Pearls in the haul: 3")', pearls === 3 && A.chats.some(c => /Royal Pearls in the haul: 3/.test(c)),
+     `${pearls} | ${A.chats.filter(c => /Royal Pearls/.test(c)).join('')}`);
   ok('...the bad-luck count starts again (0), and says nothing', (await sc('bm.mpity')) === 0 && !A.chats.some(c => /Mythic luck/.test(c)), `${await sc('bm.mpity')}`);
   ok('...the day\'s first Tier V win claimed (a mythic is legendary-or-better: nothing added)', (await sc('bm.t5day')) === day && A.chats.some(c => /first Tier V win today/.test(c)),
      A.chats.filter(c => /Tier V win/.test(c)).join(' | '));

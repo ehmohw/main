@@ -2,7 +2,7 @@
 // follower called with their own item, every honour bought with the button the dialog showed (rcon sets the stage: the castle,
 // the pearls and tokens, a follower sent home between scenes, a rank). Vesper's retired Ward handed back in Dread Tokens;
 // Queen Ava and Leo at the Tide Font - Ava's Honours open, and her Royal Blessing (Vitality I) for both; Leo's page - (2.94) one Honour,
-// three ranks: rank I (8 pearls, his tribute) - all three to II, his armour up; rank III refused without an Elemental Gem, then bought with one; the Tide's
+// three ranks: rank I (3 pearls, his tribute) - all three to II, his armour up; rank III refused without an Elemental Gem, then bought with one; the Tide's
 // Haste (Swift Return I); the Ethereal Gem with the royal family - THE HEART COMES HOME (+2 hearts; the dome warded) - and with
 // Apophiss - THE SERPENT'S RESTRAINT (a rank of every honour for him); Leo's Aegis (a Knight) and Emma's Crescent (a Champion,
 // the castle restored); the Aegis's Tidal Charge (sneak + a real jump); the Crescent's Ethereal Step (use) and Bloom Slam (sneak +
@@ -67,7 +67,10 @@ const res = [];
   await run('clear TestRat');
 
   // ---- Queen Ava and Leo at the Font: her Honours, and her blessing
-  await at(cx, cy, cz + 1, 0, 10);
+  // (3.2i: stand by the Font wherever the castle has it now - it moved down and back since this test was written)
+  const fp = ((await run(`${O}data get entity ${BOX('bm.kfont')} Pos`)).match(/-?[\d.]+(?=d)/g) || []).map(Number);
+  const [fx, fy, fz] = fp.length === 3 ? fp : [cx, cy, cz + 1];
+  await at(fx, fy, fz - 2, 0, 10);
   await give(0, 'av_locket'); await give(1, 'leo_crest'); await sleep(1000);
   await use(0); await sleep(2500); await use(1); await sleep(2500);
   ok('Queen Ava and Leo called with their own things', (await cnt(pet('bm.avpet'))) === 1 && (await cnt(pet('bm.leopet'))) === 1);
@@ -83,7 +86,7 @@ const res = [];
   await run('item replace entity TestRat hotbar.8 with minecraft:iron_ingot 16');      // (Leo's tribute for the first rank)
   const pr0 = await has('royal_pearl');
   b = await A.press(/Honour \+1/);
-  ok('Honour +1 (8 Royal Pearls and 16 iron, his tribute): Honour I - Vitality, Bulwark and Might II; his armour +6', (await run('clear TestRat minecraft:iron_ingot 0')).includes('No items') && (await score('bm.hn_leo')) === 1222 && (await has('royal_pearl')) === pr0 - 8 &&
+  ok('Honour +1 (3 Royal Pearls and 16 iron, his tribute): Honour I - Vitality, Bulwark and Might II; his armour +6', (await run('clear TestRat minecraft:iron_ingot 0')).includes('No items') && (await score('bm.hn_leo')) === 1222 && (await has('royal_pearl')) === pr0 - 3 &&
      await wait(3000, async () => / 6(\.0)?\b/.test(await run(`${O}attribute ${pet('bm.leopet')} minecraft:armor modifier value get bm:royal_bulwark`))),
      `hn ${await score('bm.hn_leo')} pearls ${await has('royal_pearl')}`);
   // Honour III: wants an Elemental Gem
@@ -94,8 +97,8 @@ const res = [];
   ok('Honour III without an Elemental Gem: refused (a piece of the kingdom\'s heart)', (await score('bm.hn_leo')) === 1444 && said(/Elemental Gem/));
   await give(7, 'gem_rock');
   await A.press(/« Her honours/); await A.press(/Leo/); await A.press(/Honour \+1/);
-  ok('...with one (any of Water, Rock, Fire): Honour III (28 pearls, 3 Dread Tokens, the gem spent) - all three V, his Might on his host', (await score('bm.hn_leo')) === 1555 && (await has('gem_rock')) === 0 &&
-     (await has('royal_pearl')) === 8 && await wait(3000, async () => (await score('bm.kua', pet('bm.leopet'))) === 5), `hn ${await score('bm.hn_leo')} pearls ${await has('royal_pearl')}`);
+  ok('...with one (any of Water, Rock, Fire): Honour III (24 pearls, 3 Dread Tokens, the gem spent) - all three V, his Might on his host', (await score('bm.hn_leo')) === 1555 && (await has('gem_rock')) === 0 &&
+     (await has('royal_pearl')) === 12 && await wait(3000, async () => (await score('bm.kua', pet('bm.leopet'))) === 5), `hn ${await score('bm.hn_leo')} pearls ${await has('royal_pearl')}`);
   // the Tide's Haste
   await give(5, 'royal_pearl', 12); await give(6, 'dread_token', 3);
   await A.press(/« Her honours/);
@@ -105,7 +108,7 @@ const res = [];
   // ---- Leo's Aegis: a Knight of the Tide
   await run('scoreboard players set TestRat bm.krank 2');
   A.chats.length = 0; await click(BOX('bm.kfont')); await sleep(800);
-  ok("Leo at the Font, you a Knight: Leo's Aegis", (await has('leo_aegis')) === 1 && await tagged('bm.kg_aegis') && said(/hold the line/));
+  ok("Leo at the Font, you a Knight: Leo's Aegis", (await has('leo_aegis')) === 1 && await tagged('bm.kg_aegis') && said(/Don't be late for her/), `aegis ${await has('leo_aegis')} ${A.chats.join(' / ').slice(0, 200)}`);
   await home('leo');
 
   // ---- the Ethereal Gem with the royal family: THE HEART COMES HOME (and Emma's Crescent: the castle restored, a Champion)

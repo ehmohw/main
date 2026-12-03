@@ -29,6 +29,8 @@ Without the resource pack, the tokens, keys, hats and rats show as missing textu
   - on the **least you kept in the bank all that hour**: money put in just before payday, or passed to another account, earns nothing;
   - **1 for every 100 kept: never more than 10 Tokens and 3 Lucky Tokens an hour** - past 1,000 Tokens, keeping more earns nothing more.
   The savings page shows how long until the next payout and what it will be paid on. Accounts already open carry on under the new rules.
+- **Honours cost fewer Royal Pearls.** Rank I is now **3** pearls (was 8) and a tribute; rank II **10** (was 16) and 1 Dread Token; rank III **24** (was 28) with its 3 Dread Tokens, signature treasure and Elemental Gem as before - 37 pearls a follower instead of 52. Ranks already bought are kept.
+- **Every heist won pays Royal Pearls**, to each of the crew: 1 at Tiers I-II, 2 at III-IV, 3 at Tier V, whatever haul you picked. Honouring your followers now comes from playing, not only from the daily tribute.
 - **The optional auction interest** (`/function bm:admin/bank_interest_on`) pays the same way: 1 Token per 100 held, at most 10 each Dark Auction (it had no cap at all).
 - **With the companion mod, the banks are one screen.** The Rat Bank and the Gutter Bank list every currency by name with your balance; pick one, then say **how many** - type any number, use - and +, or 1 / 10 / 64 / All - and the two buttons say exactly what they'll do ("Deposit 250", "Take out 250"), greyed out when they can't. If what you take won't fit in your pockets, it says so first. Enter takes out, Shift+Enter deposits. (Without the mod, the bank's own pages are unchanged.)
 - **With the companion mod, the Rat Pack is one screen**: every part of the Pack as a tab, the things on it as their real items. Pick one to see what it does and press its buttons (Use, Switch on, Take back); click anything in your inventory to put it on. Charms say **Rest it** / **Make it active**; double-click uses, right-click takes back.
@@ -2731,7 +2733,7 @@ is out. (After the first, a Glitched Cartridge instead.)
 ### Queen Ava's Honours, simpler
 - **One Honour, three ranks**, instead of Vitality, Bulwark and Might at five ranks each. Each rank raises all three together:
   rank I to II, rank II to IV, rank III to V. The top is the same as before.
-- **Far less grind:** rank I is 8 Royal Pearls and a tribute; rank II is 16 and 1 Dread Token; rank III is 28 and 3 Dread
+- **Far less grind:** rank I is 3 Royal Pearls and a tribute; rank II is 10 and 1 Dread Token; rank III is 24 and 3 Dread
   Tokens, their signature treasure, and **any one** Elemental Gem (Water, Rock or Fire). Before, it was 33 Dread Tokens and
   three particular gems for every follower. Ranks already bought are kept.
 - **Easier to find:** the Tide Font now has a floating label (right-click it, with Queen Ava beside you, for her Honours), and
