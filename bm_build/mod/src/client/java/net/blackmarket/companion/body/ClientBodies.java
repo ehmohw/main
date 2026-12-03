@@ -30,8 +30,13 @@ public final class ClientBodies {
 	private static final boolean DEBUG = Boolean.getBoolean("bmcompanion.debug");
 	static final double MARGIN = 0.05;          // (a hair of slack round each part: thin tails and horns are still easy to hit)
 
+	private static final Map<Integer, Integer> WEAR = new HashMap<>();     // (a Champion's piece -> the bone it wears)
+
 	public static void update(CompoundTag t) {
-		BY_HOST.clear(); MEMBERS.clear();
+		BY_HOST.clear(); MEMBERS.clear(); WEAR.clear();
+		int[] w = t.getIntArray("w").orElse(new int[0]);
+		for (int i = 0; i + 1 < w.length; i += 2) WEAR.put(w[i], w[i + 1]);
+		if (DEBUG) org.slf4j.LoggerFactory.getLogger("bmcompanion").info("bodies: {} custom mobs, {} worn pieces", t.getListOrEmpty("b").size(), WEAR.size());
 		for (Tag x : t.getListOrEmpty("b")) {
 			if (!(x instanceof CompoundTag c)) continue;
 			Ref r = new Ref(c.getIntOr("a", 0), c.getIntArray("t").orElse(new int[0]), c.getIntArray("p").orElse(new int[0]));
@@ -41,7 +46,33 @@ public final class ClientBodies {
 		}
 	}
 
-	public static void clear() { BY_HOST.clear(); MEMBERS.clear(); }
+	public static void clear() { BY_HOST.clear(); MEMBERS.clear(); WEAR.clear(); }
+
+	/**
+	 * THE CHAMPIONS' REGALIA, KEPT ON. A Champion's medal and regalia are displays of their own that copy their bone (the
+	 * follower's head or body) once a tick on the server - a tick behind it, and starting each new pose a tick late - so
+	 * they trailed a follower on the move. Here a piece is drawn with its bone's own place, turn and pose, frame by frame
+	 * (DisplayWearMixin hands it the bone's pose), so it can't fall behind. Without the mod the pack's copying is all there is.
+	 */
+	public static Display boneOf(Display piece) {
+		if (WEAR.isEmpty()) return null;
+		Integer b = WEAR.get(piece.getId());
+		return b != null && piece.level().getEntity(b) instanceof Display d && !d.isRemoved() ? d : null;
+	}
+
+	static void wear(ClientLevel level) {
+		double lag = 0;
+		for (Map.Entry<Integer, Integer> e : WEAR.entrySet()) {
+			if (!(level.getEntity(e.getKey()) instanceof Display piece) || !(level.getEntity(e.getValue()) instanceof Display bone) || bone.isRemoved()) continue;
+			if (DEBUG) lag = Math.max(lag, piece.position().distanceTo(bone.position()));
+			piece.setPosRaw(bone.getX(), bone.getY(), bone.getZ());
+			piece.xo = bone.xo; piece.yo = bone.yo; piece.zo = bone.zo;
+			piece.xOld = bone.xOld; piece.yOld = bone.yOld; piece.zOld = bone.zOld;
+			piece.setYRot(bone.getYRot()); piece.setXRot(bone.getXRot());
+			piece.yRotO = bone.yRotO; piece.xRotO = bone.xRotO;
+		}
+		if (DEBUG && lag > 0.01) org.slf4j.LoggerFactory.getLogger("bmcompanion").info("worn: a piece was {} from its bone (now on it)", String.format("%.3f", lag));
+	}
 
 	/** is this a custom host, or one of its click boxes? (its plain box no longer counts: its body does) */
 	public static boolean member(Entity e) { return MEMBERS.contains(e.getId()); }
@@ -89,6 +120,10 @@ public final class ClientBodies {
 	 * crosshair tests, move together.)
 	 */
 	public static void tick(ClientLevel level) {
+		try { turns(level); } finally { wear(level); }
+	}
+
+	static void turns(ClientLevel level) {
 		for (Ref r : BY_HOST.values()) {
 			Entity host = level.getEntity(r.host);
 			if (host == null || r.parts.length < 2) continue;

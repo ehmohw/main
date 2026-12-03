@@ -138,11 +138,13 @@ public final class Bodies {
 			Map<Integer, Body> hosts = new HashMap<>(), members = new HashMap<>();
 			List<Display> parts = new ArrayList<>();
 			List<Interaction> relays = new ArrayList<>();
+			List<Display> worn = new ArrayList<>();            // (a Champion's medal and regalia: pieces that wear a bone)
 			java.util.Set<Integer> seen = new java.util.HashSet<>();
 			for (ServerPlayer p : level.players()) {
 				for (Entity e : level.getEntities((Entity) null, p.getBoundingBox().inflate(SCAN), Bodies::bm)) {
 					if (!seen.add(e.getId())) continue;
 					if (e instanceof Mob m && m.isInvisible() && m.isAlive()) hosts.put(m.getId(), new Body(m));
+					else if (e instanceof Display.ItemDisplay w && boneTag(w) != null) worn.add(w);
 					else if (e instanceof Display d && Geom.boxesOf(d) != null) parts.add(d);
 					else if (e instanceof Interaction i && i.entityTags().contains("bm.bhit")) relays.add(i);
 				}
@@ -181,7 +183,18 @@ public final class Bodies {
 			}
 			BY_HOST.put(level, hosts);
 			BY_MEMBER.put(level, members);
-			for (ServerPlayer p : level.players()) send(p, hosts.values());
+			// (each piece's bone: the nearest display carrying the tag the piece names - as the pack's own p205/follow finds it)
+			List<int[]> links = new ArrayList<>();
+			for (Display w : worn) {
+				String tag = boneTag((Display.ItemDisplay) w);
+				Display bone = null; double best = 64;
+				for (Display d : level.getEntitiesOfClass(Display.class, w.getBoundingBox().inflate(8), d -> d != w && d.entityTags().contains(tag))) {
+					double dd = d.distanceToSqr(w);
+					if (dd < best) { best = dd; bone = d; }
+				}
+				if (bone != null) links.add(new int[] { w.getId(), bone.getId(), });
+			}
+			for (ServerPlayer p : level.players()) send(p, hosts.values(), links);
 		}
 		PART_HOST.clear();
 		PART_HOST.putAll(sticky);
@@ -189,7 +202,17 @@ public final class Bodies {
 	}
 
 	/** the bodies near a modded player, when they've changed since the last time */
-	static void send(ServerPlayer p, java.util.Collection<Body> bodies) {
+	/** a piece that wears a bone (a Champion's medal or regalia: item_model bm:champ_..., custom_data {a:"bm.<bone tag>"}) -> that tag */
+	static String boneTag(Display.ItemDisplay d) {
+		var st = ((net.blackmarket.companion.mixin.ItemDisplayAccess) d).bm$item();
+		var model = st.get(net.minecraft.core.component.DataComponents.ITEM_MODEL);
+		if (model == null || !model.getPath().startsWith("champ_")) return null;
+		var cd = st.get(net.minecraft.core.component.DataComponents.CUSTOM_DATA);
+		String a = cd == null ? "" : cd.copyTag().getStringOr("a", "");
+		return a.startsWith("bm.") ? a : null;
+	}
+
+	static void send(ServerPlayer p, java.util.Collection<Body> bodies, List<int[]> links) {
 		if (!ServerPlayNetworking.canSend(p, BmPayload.ToClient.TYPE)) return;
 		ListTag list = new ListTag();
 		StringBuilder key = new StringBuilder();
@@ -203,12 +226,21 @@ public final class Bodies {
 			list.add(c);
 			key.append(b.host.getId()).append(Arrays.toString(t)).append(Arrays.toString(pa)).append(';');
 		}
+		List<Integer> flat = new ArrayList<>();
+		for (int[] l : links) {
+			Entity piece = p.level().getEntity(l[0]);
+			if (piece == null || piece.distanceTo(p) > SEND) continue;
+			flat.add(l[0]); flat.add(l[1]);
+		}
+		int[] wear = flat.stream().mapToInt(Integer::intValue).toArray();
+		key.append("w").append(Arrays.toString(wear));
 		String k = p.level().dimension() + ":" + key;
 		if (k.equals(SENT.get(p.getUUID()))) return;
 		SENT.put(p.getUUID(), k);
 		CompoundTag tag = new CompoundTag();
 		tag.putString("screen", "bodies");
 		tag.put("b", list);
+		tag.put("w", new IntArrayTag(wear));
 		ServerPlayNetworking.send(p, new BmPayload.ToClient(tag));
 	}
 }
