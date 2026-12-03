@@ -21,6 +21,11 @@ New structures only generate in **chunks that haven't been explored yet**. Fly o
 
 Without the resource pack, the tokens, keys, hats and rats show as missing textures. Everything still works.
 
+## New in 3.2j: heists without the alarm
+
+- **Heists have no alarm any more.** It was a switch on the tries page (off unless you turned it on); now there is no switch at all, and every job runs quiet: no alarm, no patrols, no lockdown, no "Ghost" contract, and mistakes in the rooms just start you over. Every win gets the clean-getaway share the alarm used to pay. The bar shows your tries and the pot.
+- **The Alarm Jammer is retired.** Goldtooth no longer sells it, and any you still carry are bought back for what they cost: 20 Gutter Coins each. The Smoke Bomb keeps its cloud of invisibility.
+
 ## New in 3.2i: savings that can't run away, and the companion mod's new menus
 
 - **Savings accounts pay differently now.** They used to pay every in-game day, in every currency, and catch up a week of days you were away - so on a server that runs all day, a full account turned into a stream of Tokens, Medallions and Trophies from nothing. Now:
@@ -30,8 +35,6 @@ Without the resource pack, the tokens, keys, hats and rats show as missing textu
   - **1 for every 100 kept: never more than 10 Tokens and 3 Lucky Tokens an hour** - past 1,000 Tokens, keeping more earns nothing more.
   The savings page shows how long until the next payout and what it will be paid on. Accounts already open carry on under the new rules.
 - **Honours cost fewer Royal Pearls.** Rank I is now **3** pearls (was 8) and a tribute; rank II **10** (was 16) and 1 Dread Token; rank III **24** (was 28) with its 3 Dread Tokens, signature treasure and Elemental Gem as before - 37 pearls a follower instead of 52. Ranks already bought are kept.
-- **Heists have no alarm any more.** It was a switch on the tries page (off unless you turned it on); now there is no switch at all, and every job runs quiet: no alarm, no patrols, no lockdown, no "Ghost" contract, and mistakes in the rooms just start you over. Every win gets the clean-getaway share the alarm used to pay. The bar shows your tries and the pot.
-- **The Alarm Jammer is retired.** Goldtooth no longer sells it, and any you still carry are bought back for what they cost: 20 Gutter Coins each. The Smoke Bomb keeps its cloud of invisibility.
 - **Every heist won pays Royal Pearls**, to each of the crew: 1 at Tiers I-II, 2 at III-IV, 3 at Tier V, whatever haul you picked. Honouring your followers now comes from playing, not only from the daily tribute.
 - **The optional auction interest** (`/function bm:admin/bank_interest_on`) pays the same way: 1 Token per 100 held, at most 10 each Dark Auction (it had no cap at all).
 - **With the companion mod, the banks are one screen.** The Rat Bank and the Gutter Bank list every currency by name with your balance; pick one, then say **how many** - type any number, use - and +, or 1 / 10 / 64 / All - and the two buttons say exactly what they'll do ("Deposit 250", "Take out 250"), greyed out when they can't. If what you take won't fit in your pockets, it says so first. Enter takes out, Shift+Enter deposits. (Without the mod, the bank's own pages are unchanged.)
