@@ -1,6 +1,6 @@
 """The companion mod's menu data, from the built packs (run after gen_dp.py and gen_rp.py; package.py runs it before Gradle).
 
-Writes mod/gen/assets/bmcompanion/ and mod/gen_main/data/bmcompanion/{ratpack,bank}.json (Gradle puts them in the jar):
+Writes mod/gen/assets/bmcompanion/ and mod/gen_main/data/bmcompanion/{ratpack,bank,gutter}.json (Gradle puts them in the jar):
   menu/followers.json   every follower: the names their menus and buttons call them -> {key, colour}. The menus find a follower
                         by the words in a title or a button ("Send Kettle home"), and show their head.
   menu/items.json       every Black Market item's plain name -> its item model, so a button naming an item can show it.
@@ -72,7 +72,7 @@ def main():
     missing = sorted({v['key'] for v in fo.values()} - {os.path.basename(p)[:-4] for p in glob.glob(f'{HEADS}/*.png')})
     # (the server end's: the Rat Pack's entries, as phase277 wrote them)
     os.makedirs('mod/gen_main/data/bmcompanion', exist_ok=True)
-    for f in ('ratpack.json', 'bank.json'):          # (phase277's Rat Pack entries, phase261's bank currencies)
+    for f in ('ratpack.json', 'bank.json', 'gutter.json'):   # (phase277's Rat Pack entries, phase261's and phase154's banks)
         shutil.copy(f'out_p2/mod_data/{f}', f'mod/gen_main/data/bmcompanion/{f}')
     print(f'menu data: {len(fo)} follower names ({len({v["key"] for v in fo.values()})} followers), {len(it)} items, {n} heads'
           + (f'; no head for: {", ".join(missing)}' if missing else ''))

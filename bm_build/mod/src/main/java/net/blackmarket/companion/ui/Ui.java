@@ -31,6 +31,7 @@ public final class Ui {
 					String op = msg.tag().getStringOr("op", "");
 					if (op.startsWith("rp_") && Pack.ready()) Pack.handle(s, p, msg.tag());
 					else if (op.startsWith("bank_") && Bank.ready()) Bank.handle(s, p, msg.tag());
+					else if (op.startsWith("gb_") && Gutter.ready()) Gutter.handle(s, p, msg.tag());
 				} catch (Exception e) {
 					org.slf4j.LoggerFactory.getLogger("bmcompanion").warn("Black Market: a screen's request failed", e);
 				}

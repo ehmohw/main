@@ -54,6 +54,13 @@ def generate(G):
     G.FUNCS['p80/bank_dlg'] = [f'$dialog show @s {P28.inline(acct)}']
 
     # ------------------------------------------------------------------ a currency's page
+    # (the mod's bank screen reads the Gutter Bank's currencies from here: key, name, item, colour, model, page code)
+    import json as _json, os as _os
+    md = _os.path.join(_os.path.dirname(G.path('pack.mcmeta')), '..', 'mod_data')
+    _os.makedirs(md, exist_ok=True)
+    with open(_os.path.join(md, 'gutter.json'), 'w') as fh:
+        _json.dump({'cur': [{'id': k, 'item': iid, 'name': nm, 'col': col, 'worth': w, 'page': PAGE0 + j,
+                             'model': ITEMS[iid]['comps'].get('minecraft:item_model', f'bm:{iid}')} for j, (k, nm, iid, col, w) in enumerate(CUR)]}, fh, indent=1)
     for j, (k, nm, iid, col, w) in enumerate(CUR):
         it = ITEMS[iid]
         icon = {'id': it['base'], 'count': Int(1), 'components': {'minecraft:item_name': T(nm, col)}}

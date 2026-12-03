@@ -66,6 +66,7 @@ public final class Bank {
 	static CompoundTag snapshot(MinecraftServer s, ServerPlayer p) {
 		CompoundTag t = new CompoundTag();
 		t.putString("screen", "bank");
+		t.putString("bank", "rat");
 		ListTag list = new ListTag();
 		for (Cur c : CUR) {
 			CompoundTag e = new CompoundTag();

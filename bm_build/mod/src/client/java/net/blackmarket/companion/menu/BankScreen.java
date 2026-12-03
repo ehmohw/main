@@ -41,6 +41,7 @@ public class BankScreen extends MultiButtonDialogScreen {
 	record Cur(String id, String name, int col, int bal, int held, ItemStack stack) {}
 
 	private final MultiActionDialog front;
+	private final boolean gutter;                     // (the vault's Gutter Bank, else the Rat Bank)
 	private final List<ActionButton> extra = new ArrayList<>();
 	private final List<Cur> cur = new ArrayList<>();
 	private String pick;
@@ -52,15 +53,28 @@ public class BankScreen extends MultiButtonDialogScreen {
 	public BankScreen(Screen prev, MultiActionDialog front, DialogConnectionAccess access) {
 		super(prev, front, access);
 		this.front = front;
-		for (ActionButton b : front.actions()) if (BmMenus.code(b) != 4094) extra.add(b);
-		ask("bank_open", null);
+		this.gutter = isGutter(front);
+		for (ActionButton b : front.actions()) { int c = BmMenus.code(b); if (gutter ? c < 7970 || c > 7978 : c != 4094) extra.add(b); }
+		ask(op("open"), null);
 	}
 
-	public static boolean isFront(MultiActionDialog d) {
+	private String op(String o) { return (gutter ? "gb_" : "bank_") + o; }
+
+	/** the Rat Bank's account page (Currencies ›, Deposit everything) */
+	public static boolean isRat(MultiActionDialog d) {
 		boolean cur = false, every = false;
 		for (ActionButton b : d.actions()) { int c = BmMenus.code(b); cur |= c == 4094; every |= c == 4071; }
 		return cur && every && d.common().title().getString().contains("Rat Bank");
 	}
+
+	/** the Gutter Bank's account page (its coins' buttons, Deposit everything) */
+	public static boolean isGutter(MultiActionDialog d) {
+		boolean coins = false, every = false;
+		for (ActionButton b : d.actions()) { int c = BmMenus.code(b); coins |= c == 7970; every |= c == 7840; }
+		return coins && every && d.common().title().getString().toUpperCase().contains("GUTTER BANK");
+	}
+
+	public static boolean isFront(MultiActionDialog d) { return isRat(d) || isGutter(d); }
 
 	private void ask(String op, Consumer<CompoundTag> more) {
 		CompoundTag t = new CompoundTag();
@@ -121,15 +135,15 @@ public class BankScreen extends MultiButtonDialogScreen {
 		Pixel.rect(g, x0 + 3, y0 + 3, bx1, by1, 0xFF14301F);
 		Pixel.rect(g, x0 + 3, by1 - 2, bx1, by1, 0xFF9A7418);
 		Pixel.rect(g, x0 + 3, by1, bx1, by1 + 1, 0xFF000000);
-		Identifier card = BmMenus.itemNamed("Banker's Card");
+		Identifier card = BmMenus.itemNamed(gutter ? "Gutter Coin" : "Banker's Card");
 		if (card != null) g.item(stack(card), x0 + 7, y0 + 5);
-		Component title = Component.literal("THE RAT BANK").withStyle(Style.EMPTY.withBold(true));
+		Component title = Component.literal(gutter ? "THE GUTTER BANK" : "THE RAT BANK").withStyle(Style.EMPTY.withBold(true));
 		g.text(f, title, x0 + 27, y0 + 9, 0xFF000000 | GOLD, true);
-		g.text(f, Component.literal("your account"), x0 + 27 + f.width(title) + 8, y0 + 9, 0xFFB8D8C0, true);
+		g.text(f, Component.literal(gutter ? "coins and spoils" : "your account"), x0 + 27 + f.width(title) + 8, y0 + 9, 0xFFB8D8C0, true);
 		new Theme.Bank().headerDeco(g, x0, y0, x0 + w, by1, GOLD);
 
 		// (the coins)
-		g.text(f, Component.literal("Currencies"), gx, gy - 10, 0xFFE8F0D8, true);
+		g.text(f, Component.literal(gutter ? "Coins and spoils" : "Currencies"), gx, gy - 10, 0xFFE8F0D8, true);
 		Pixel.well(g, gx - 2, gy - 2, gx + GC * CELL + 2, gy + rowsOfCoins() * CELL + 2, 0x10241A);
 		Cur hover = null;
 		List<Runnable> over = new ArrayList<>();
@@ -194,7 +208,8 @@ public class BankScreen extends MultiButtonDialogScreen {
 				ry += 22;
 			}
 			int ly = ry + 4;
-			for (var l : f.split(Component.literal("Kept against your name: safe from death, lava and thieves. A dot on a coin: you carry some."), pw - 8)) { g.text(f, l, px + 4, ly, 0xFF7E9A88, false); ly += 10; }
+			for (var l : f.split(Component.literal(gutter ? "The Armory and the shops pay from here first, then from your pockets. A dot on a coin: you carry some."
+				: "Kept against your name: safe from death, lava and thieves. A dot on a coin: you carry some."), pw - 8)) { g.text(f, l, px + 4, ly, 0xFF7E9A88, false); ly += 10; }
 		}
 
 		// (back / close)
@@ -261,7 +276,7 @@ public class BankScreen extends MultiButtonDialogScreen {
 					if (have <= 0) { flash(dep ? "You have no " + c.name + " on you." : "No " + c.name + " in your account."); return true; }
 					click();
 					int n = AMTS[k];
-					ask(dep ? "bank_dep" : "bank_take", t -> { t.putString("cur", c.id); t.putInt("n", n); });
+					ask(op(dep ? "dep" : "take"), t -> { t.putString("cur", c.id); t.putInt("n", n); });
 					return true;
 				}
 				ry += 22;
