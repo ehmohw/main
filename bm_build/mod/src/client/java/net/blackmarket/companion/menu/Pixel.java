@@ -68,4 +68,13 @@ final class Pixel {
 		rect(g, x, y, x + 17, y + 1, 0xFF373737); rect(g, x, y, x + 1, y + 17, 0xFF373737);
 		rect(g, x + 1, y + 17, x + 18, y + 18, 0xFFFFFFFF); rect(g, x + 17, y + 1, x + 18, y + 18, 0xFFFFFFFF);
 	}
+
+	/** (3.2j) a screen's note line - its own, or what the server said on the action bar - wrapped to fit, sitting on bottomY */
+	static void note(net.minecraft.client.gui.GuiGraphicsExtractor g, net.minecraft.client.gui.Font f, String msg, int cx, int bottomY, int maxW) {
+		var lines = f.split(net.minecraft.network.chat.Component.literal(msg), maxW - 8);
+		int lw = 0; for (var l : lines) lw = Math.max(lw, f.width(l));
+		int bw = lw + 8, bh = lines.size() * 10 + 3, bx = cx - bw / 2, by = bottomY - bh;
+		rect(g, bx, by, bx + bw, by + bh, 0xE0101010);
+		for (int k = 0; k < lines.size(); k++) g.centeredText(f, lines.get(k), cx, by + 3 + k * 10, 0xFFFFE080);
+	}
 }

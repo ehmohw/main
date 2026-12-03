@@ -314,9 +314,7 @@ public class BankScreen extends MultiButtonDialogScreen {
 		}
 
 		if (flash != null && System.currentTimeMillis() - flashAt < 3500) {
-			int fw2 = f.width(flash) + 8, fx2 = x0 + (w - fw2) / 2, fy2 = y0 + h - 22;
-			Pixel.rect(g, fx2, fy2, fx2 + fw2, fy2 + 13, 0xE0101010);
-			g.centeredText(f, Component.literal(flash), x0 + w / 2, fy2 + 3, 0xFFFFE080);
+			Pixel.note(g, f, flash, x0 + w / 2, y0 + h - 9, w - 24);
 		}
 
 		if (hover != null) {

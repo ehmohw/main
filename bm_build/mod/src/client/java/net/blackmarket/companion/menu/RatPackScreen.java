@@ -72,6 +72,7 @@ public class RatPackScreen extends MultiButtonDialogScreen {
 	private boolean loaded;
 	private int scroll;
 	private String flash; private long flashAt;
+	private String query = ""; private boolean searching;      // (3.2j: the search - every part of the Pack at once)
 
 	// laid out
 	private int x0, y0, w, h, tabX, tabW, gridX, gridY, cols = 9, rowsShown = 4, invX, invY, cardX, cardW;
@@ -132,7 +133,10 @@ public class RatPackScreen extends MultiButtonDialogScreen {
 
 	public void flash(String s) { flash = s; flashAt = System.currentTimeMillis(); }
 
-	private List<Thing> shown() { return things.stream().filter(x -> x.cat.equals(tab)).toList(); }
+	private List<Thing> shown() {
+		if (!query.isEmpty()) { String q = query.toLowerCase(java.util.Locale.ROOT); return things.stream().filter(x -> x.name.toLowerCase(java.util.Locale.ROOT).contains(q)).toList(); }
+		return things.stream().filter(x -> x.cat.equals(tab)).toList();
+	}
 	private int count(String cat) { int n = 0; for (Thing x : things) if (x.cat.equals(cat)) n++; return n; }
 
 	// ================================================================ layout
@@ -184,7 +188,7 @@ public class RatPackScreen extends MultiButtonDialogScreen {
 		// (the tabs: the Pack's parts, then the pages it opens)
 		int ty = y0 + 30;
 		for (Tab tb : TABS) {
-			boolean selTab = tb.key.equals(tab), hov = in(mx, my, tabX, ty, tabW, 14);
+			boolean selTab = tb.key.equals(tab) && query.isEmpty(), hov = in(mx, my, tabX, ty, tabW, 14);
 			boolean dlg = tb.code >= 0;
 			int base = dlg ? 0x5E4A3A : 0x8B6CC8;
 			if (selTab) base = 0xB48CFF;
@@ -196,14 +200,24 @@ public class RatPackScreen extends MultiButtonDialogScreen {
 			hits.add(tabX, ty, tabW, 14, () -> {
 				click();
 				if (tb.code >= 0) { ActionButton b = frontBtns.get(tb.code); if (b != null) runAction(b.action().flatMap(x -> x.createAction(Map.of())), front.common().afterAction()); }
-				else { tab = tb.key; scroll = 0; sel = null; }
+				else { tab = tb.key; scroll = 0; sel = null; query = ""; searching = false; }
 			});
 			ty += 15;
 		}
 
 		// (the part's things)
 		List<Thing> sh = shown();
-		g.text(f, Component.literal(f.plainSubstrByWidth(HINT.getOrDefault(tab, ""), cols * 18 + 4)), gridX, gridY - 11, 0xFFE8D6B8, true);
+		// (the search box, at the end of the hint's row: click it, or press /, and type - the whole Pack is searched)
+		int sw = 74, sx0 = gridX + cols * 18 + 2 - sw, sy0 = gridY - 13;
+		boolean sh0 = in(mx, my, sx0, sy0, sw, 11);
+		Pixel.rect(g, sx0, sy0, sx0 + sw, sy0 + 11, searching ? 0xFFFFE080 : sh0 ? 0xFFB48CFF : 0xFF5E4A3A);
+		Pixel.rect(g, sx0 + 1, sy0 + 1, sx0 + sw - 1, sy0 + 10, 0xFF1A120C);
+		String shownQ = query.isEmpty() && !searching ? "Search  ( / )" : f.plainSubstrByWidth(query + (searching && (System.currentTimeMillis() / 400) % 2 == 0 ? "_" : ""), sw - 6, true);
+		g.text(f, Component.literal(shownQ), sx0 + 3, sy0 + 2, query.isEmpty() && !searching ? 0xFF8C7A68 : 0xFFFFFFFF, false);
+		hits.add(sx0, sy0, sw, 11, () -> { click(); searching = true; });
+		if (sh0) tipText = "Search everything on the Pack - Esc clears";
+		String hint = query.isEmpty() ? HINT.getOrDefault(tab, "") : sh.size() + " found";
+		g.text(f, Component.literal(f.plainSubstrByWidth(hint, cols * 18 + 4 - sw - 4)), gridX, gridY - 11, 0xFFE8D6B8, true);
 		Pixel.well(g, gridX - 2, gridY - 2, gridX + cols * 18 + 2, gridY + rowsShown * 18 + 2, 0x24170E);
 		Thing hover = null; List<Runnable> over = new ArrayList<>();
 		for (int i = 0; i < rowsShown * cols; i++) {
@@ -223,7 +237,7 @@ public class RatPackScreen extends MultiButtonDialogScreen {
 				() -> { click(); takeBack(t); });
 		}
 		if (sh.isEmpty() && loaded) {
-			String e = "Nothing here yet - click something in your inventory below to put it on.";
+			String e = query.isEmpty() ? "Nothing here yet - click something in your inventory below to put it on." : "Nothing on the Pack is called that.";
 			var ls = f.split(Component.literal(e), cols * 18 - 16);
 			Pixel.rect(g, gridX + 2, gridY + 2, gridX + cols * 18 - 2, gridY + 8 + ls.size() * 10, 0xE0241710);
 			for (int li = 0; li < ls.size(); li++) g.text(f, ls.get(li), gridX + 6, gridY + 5 + li * 10, 0xFFF0E0C0, true);
@@ -315,9 +329,7 @@ public class RatPackScreen extends MultiButtonDialogScreen {
 		for (Runnable r : over) r.run();
 
 		if (flash != null && System.currentTimeMillis() - flashAt < 3500) {
-			int fw = f.width(flash) + 8, fx = x0 + (w - fw) / 2, fy = y0 + h - 22;
-			Pixel.rect(g, fx, fy, fx + fw, fy + 13, 0xE0101010);
-			g.centeredText(f, Component.literal(flash), x0 + w / 2, fy + 3, 0xFFFFE080);
+			Pixel.note(g, f, flash, x0 + w / 2, y0 + h - 9, w - 24);
 		}
 
 		// (tooltips)
@@ -380,8 +392,29 @@ public class RatPackScreen extends MultiButtonDialogScreen {
 	}
 
 	@Override
+	public void added() { super.added(); this.minecraft.textInputManager().startTextInput(this); }
+
+	@Override
+	public void removed() { this.minecraft.textInputManager().stopTextInput(this); super.removed(); }
+
+	@Override
+	public boolean charTyped(net.minecraft.client.input.CharacterEvent e) {
+		int ch = e.codepoint();
+		if (!searching) { if (ch == '/') { searching = true; return true; } return super.charTyped(e); }
+		if (ch >= 32 && ch != 127 && query.length() < 32) { query += new String(Character.toChars(ch)); scroll = 0; sel = null; }
+		return true;
+	}
+
+	@Override
 	public boolean keyPressed(KeyEvent e) {
 		int k = e.key();
+		if (searching) {      // (typing: letters go in the box - E doesn't close; Esc clears, Enter keeps the results)
+			if (k == InputConstants.KEY_BACKSPACE) { if (!query.isEmpty()) query = query.substring(0, query.offsetByCodePoints(query.length(), -1)); scroll = 0; return true; }
+			if (k == InputConstants.KEY_ESCAPE) { query = ""; searching = false; scroll = 0; return true; }
+			if (e.isConfirmation()) { searching = false; return true; }
+			if (k != InputConstants.KEY_UP && k != InputConstants.KEY_DOWN) return true;
+		}
+		if (k == InputConstants.KEY_ESCAPE && !query.isEmpty()) { query = ""; scroll = 0; return true; }
 		if (k == InputConstants.KEY_UP || k == InputConstants.KEY_DOWN) { mouseScrolled(0, 0, 0, k == InputConstants.KEY_UP ? 1 : -1); return true; }
 		Thing t = selected();
 		if (t != null && e.isConfirmation()) { click(); primary(t); return true; }

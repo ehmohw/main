@@ -27,6 +27,8 @@ Without the resource pack, the tokens, keys, hats and rats show as missing textu
 - **The Alarm Jammer is retired.** Goldtooth no longer sells it, and any you still carry are bought back for what they cost: 20 Gutter Coins each. The Smoke Bomb keeps its cloud of invisibility.
 - **With the companion mod, a key opens the Rat Pack.** Controls › Black Market › "Open the Rat Pack" (unbound until you choose a key). It does what using the Pack does, so it works from anywhere in your inventory, not just your hand. Without the Pack on you, it says so.
 - **With the companion mod, the trade screen shows your bank.** With your Banker's Card on you, a trader's screen shows your Rat Bank balance of the currencies its trades cost, and a small gold coin on each trade your pockets are short for but your bank covers. Hover the trade to see how much the bank puts in ("This trade: +25 Tokens from your account"). Without the card, the screen is as it always was.
+- **With the companion mod, the Rat Pack has a search box.** Press `/` (or click the box) and type: everything on the Pack whose name matches shows at once, whatever its tab. Esc clears it.
+- **With the companion mod, notes reach you inside the menus.** The bank and Rat Pack screens show the action-bar notes the pack sends (a savings tip, "not enough Tokens") along their bottom edge, so you no longer have to close the screen to read them.
 
 ## New in 3.2i: savings that can't run away, and the companion mod's new menus
 
