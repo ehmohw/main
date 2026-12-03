@@ -22,6 +22,10 @@ SAVE_EVERY = 3600                                    # seconds online (with the 
 SAVE_PER = 100                                       # 1 Token for every this many kept...
 SAVE_MAX = 10                                        # ...at most this many an hour (so past 1,000 kept, more earns nothing more)
 SAVE_PCT = 100 // SAVE_PER
+# what earns: (currency, account score, its "least this hour" score, 1 per this many, at most this many an hour, name, colour).
+# Only currencies the Exchange can't turn into Tokens (Medallions, Trophies and Dread Tokens would be Token interest past the cap).
+SAVE_EARN = [('token', 'bm.bk_tok', 'bm.bklo', SAVE_PER, SAVE_MAX, 'Tokens', 'gold'),
+             ('lucky_token', 'bm.bk_luck', 'bm.bklol', 100, 3, 'Lucky Tokens', 'green')]
 SAVE_CAP = {}                                        # (before 3.2i: each currency's own daily cap - other phases may still set these; unused)
 SAVE_CAP_ELSE = 0
 XS_EXTRA = []                                        # (2.84a) more account swaps: (src, n, dst, m, 'a', 'b', code, col_a, col_b, gate)
@@ -82,7 +86,7 @@ def generate(G):
         op_lines += [f'execute unless score @s {obj} matches 0.. run scoreboard players set @s {obj} 0',
                      f'execute store result storage bm:ui bk.{cur} int 1 run scoreboard players get @s {obj}']
     op_lines += ['data modify storage bm:ui bk.sv set value "Savings: none yet - the Teller in the Gilded Gutter opens one."',
-                 f'execute if score @s bm.bksv matches 1 run data modify storage bm:ui bk.sv set value "Savings: open - Tokens earn {SAVE_PCT}% an hour you play (up to {SAVE_MAX})."']
+                 f'execute if score @s bm.bksv matches 1 run data modify storage bm:ui bk.sv set value "Savings: open - Tokens and Lucky Tokens earn {SAVE_PCT}% an hour you play (capped)."']
     op_lines += ['data modify storage bm:ui bk.ac set value "off"', 'execute if score @s bm.bkac matches 1 run data modify storage bm:ui bk.ac set value "ON"']
     op_lines.append('function bm:p31/bank/dlg with storage bm:ui bk')
     fn('p31/bank/open', op_lines)
@@ -99,7 +103,7 @@ def generate(G):
     btns = [P28.btn([T(nm, col), T('   $(' + cur + ')', 'white')], page_code(i), tooltip=T(f'Deposit or take out your {nm}', 'gray'), width=150)
             for i, (cur, obj, nm, col) in enumerate(BANK)]
     btns.append(P28.btn(T('Deposit everything', 'gold'), DEP_ALL, tooltip=T('Every currency the bank keeps, from your pockets into your account', 'gray'), width=150))
-    btns.append(P28.btn(T('Savings account', '#7aff7a'), SAVE, tooltip=T('Hourly interest on the Tokens you keep here - the Teller opens one', 'gray'), width=150))
+    btns.append(P28.btn(T('Savings account', '#7aff7a'), SAVE, tooltip=T('Hourly interest on the Tokens and Lucky Tokens you keep here - the Teller opens one', 'gray'), width=150))
     # (2.83) THE EXCHANGE: change Tokens, Medallions and Trophies in your account up or down - at the Fence's rates both ways
     EXCH = 4074                                       # the page; 4075-4078 its four swaps
     import economy as _EC
@@ -264,59 +268,65 @@ def generate(G):
     #  It pays in Tokens, once for every hour you play with it open (bm.bksec counts your seconds online - the server's clock
     #  and time away count for nothing), on the LEAST you kept in the bank all that hour (bm.bklo): money moved in for the payout,
     #  or passed to someone else's account, earns nothing. 1 Token per SAVE_PER, at most SAVE_MAX an hour.)
+    los = [lo for _c, _o, lo, *_r in SAVE_EARN]
     load += ['scoreboard objectives add bm.bksv dummy', 'scoreboard objectives add bm.bkday dummy', 'scoreboard objectives add bm.bkint dummy',
-             'scoreboard objectives add bm.bksec dummy', 'scoreboard objectives add bm.bklo dummy']
-    G.OBJECTIVES += ['bm.bksv', 'bm.bkday', 'bm.bkint', 'bm.bksec', 'bm.bklo']
+             'scoreboard objectives add bm.bksec dummy'] + [f'scoreboard objectives add {lo} dummy' for lo in los]
+    G.OBJECTIVES += ['bm.bksv', 'bm.bkday', 'bm.bkint', 'bm.bksec'] + los
     at_teller = 'entity @e[type=minecraft:interaction,tag=bm.ledger,distance=..8,scores={bm.lgid=42}]'
     mins = SAVE_EVERY // 60
     every = 'hour' if SAVE_EVERY == 3600 else f'{mins} minutes'
+    earns = ' and '.join(f'{nm} (1 per {per}, up to {mx})' for _c, _o, _l, per, mx, nm, _col in SAVE_EARN)
     fn('p31/sav/btn', ['execute if score @s bm.bksv matches 1 run return run function bm:p31/sav/page',
                        f'execute if {at_teller} run return run function bm:p31/sav/open',
                        title('@s', 'actionbar', [T('Savings accounts are opened in person: ', 'gray'), T('the Teller, in the Gilded Gutter', 'gold')]),
                        'function bm:p31/bank/open'])
-    fn('p31/sav/open', ['scoreboard players set @s bm.bksv 1', 'scoreboard players set @s bm.bksec 0', 'scoreboard players reset @s bm.bklo',
-                        'scoreboard players set @s bm.bkint 0',
+    fn('p31/sav/open', ['scoreboard players set @s bm.bksv 1', 'scoreboard players set @s bm.bksec 0'] + [f'scoreboard players reset @s {lo}' for lo in los] +
+                       ['scoreboard players set @s bm.bkint 0',
                         'playsound minecraft:block.chiseled_bookshelf.insert player @s ~ ~ ~ 1 1.2', 'playsound minecraft:entity.villager.yes player @s ~ ~ ~ 0.6 1.4',
                         tellraw('@s', PREFIX + [T('The Teller: ', 'gold', bold=True),
-                                                T(f'"A savings account, then. For every {every} you\'re about, the bank pays you a Token for every {SAVE_PER} '
-                                                  f'you kept with us the whole {every} - up to {SAVE_MAX}. Pleasure doing business."', 'gray')]),
+                                                T(f'"A savings account, then. For every {every} you\'re about, the bank pays interest on what you kept with us '
+                                                  f'the whole {every}: {earns}. Pleasure doing business."', 'gray')]),
                         'function bm:p31/sav/page'])
+    rate = []
+    for _c, _o, _l, per, mx, nm, col in SAVE_EARN:
+        rate.append(P28.body([T(nm, col, bold=True), T(f': 1 for every {per} kept all {every}, at most {mx}. ', 'gray'),
+                              T('Next on ', 'gray'), T(f'$({_c})', col), T('.', 'gray')], 300))
     sp = P28.multi([T('Savings', '#7aff7a', bold=True), T('  ·  The Rat Bank', 'gray')],
-                   [P28.body([T('Open. ', '#7aff7a'), T(f'For every {every} you play, the bank pays ', 'gray'), T(f'1 Token for every {SAVE_PER}', 'gold'),
-                              T(f' you kept in your account all that {every} - ', 'gray'), T(f'at most {SAVE_MAX}', 'gold'), T('.', 'gray')], 300),
-                    P28.body([T('It counts the least you held during the ' + every + ', so money put in just before payday earns nothing. '
-                                'Time away earns nothing either. Your other currencies are kept safe, but only Tokens earn.', 'dark_gray')], 300),
-                    P28.body([T('Next payout in ', 'gray'), T('$(left)', 'white'), T(' min, on ', 'gray'), T('$(lo)', 'gold'), T(' Tokens so far.', 'gray')], 300),
-                    P28.body([T('Paid in so far: ', 'gray'), T('$(int)', 'white'), T(' Tokens.', 'gray')], 300)],
+                   [P28.body([T('Open. ', '#7aff7a'), T(f'For every {every} you play, the bank pays interest on what you kept all that {every}:', 'gray')], 300)] + rate +
+                   [P28.body([T('It counts the least you held during the ' + every + ', so money put in just before payday earns nothing. '
+                                'Time away earns nothing either. Your other currencies are kept safe, but don\'t earn.', 'dark_gray')], 300),
+                    P28.body([T('Next payout in ', 'gray'), T('$(left)', 'white'), T(' min.  Paid in so far: ', 'gray'), T('$(int)', 'white'), T('.', 'gray')], 300)],
                    [P28.btn(T('« Back to your account', 'gray'), BACK, width=200)], columns=1)
-    fn('p31/sav/page', [f'scoreboard players set @s bm.menu {P28.MENU["bank"]}', 'execute store result storage bm:ui sv.int int 1 run scoreboard players get @s bm.bkint',
-                        'execute unless score @s bm.bksec matches 0.. run scoreboard players set @s bm.bksec 0',
-                        f'scoreboard players set #sl bm.pay {SAVE_EVERY}', 'scoreboard players operation #sl bm.pay -= @s bm.bksec',
-                        'scoreboard players operation #sl bm.pay /= #60 bm.pay', 'scoreboard players add #sl bm.pay 1',
-                        'execute store result storage bm:ui sv.left int 1 run scoreboard players get #sl bm.pay',
-                        'execute unless score @s bm.bk_tok matches 0.. run scoreboard players set @s bm.bk_tok 0',
-                        'execute unless score @s bm.bklo matches 0.. run scoreboard players operation @s bm.bklo = @s bm.bk_tok',
-                        'execute store result storage bm:ui sv.lo int 1 run scoreboard players get @s bm.bklo',
-                        'function bm:p31/sav/pdlg with storage bm:ui sv'])
+    page = [f'scoreboard players set @s bm.menu {P28.MENU["bank"]}', 'execute store result storage bm:ui sv.int int 1 run scoreboard players get @s bm.bkint',
+            'execute unless score @s bm.bksec matches 0.. run scoreboard players set @s bm.bksec 0',
+            f'scoreboard players set #sl bm.pay {SAVE_EVERY}', 'scoreboard players operation #sl bm.pay -= @s bm.bksec',
+            'scoreboard players operation #sl bm.pay /= #60 bm.pay', 'scoreboard players add #sl bm.pay 1',
+            'execute store result storage bm:ui sv.left int 1 run scoreboard players get #sl bm.pay']
+    tick = ['scoreboard players add @s bm.bksec 1']
+    due = ['scoreboard players set @s bm.bksec 0', 'scoreboard players set #gt bm.pay 0']
+    paid = ['playsound minecraft:block.amethyst_block.chime player @s ~ ~ ~ 0.6 1.4',
+            tellraw('@s', PREFIX + [T(f'Your savings earned interest this {every} - added to your Rat Bank account:', 'gray')])]
+    for c, o, lo, per, mx, nm, col in SAVE_EARN:
+        load.append(f'scoreboard players set #{per} bm.pay {per}')
+        fill = [f'execute unless score @s {o} matches 0.. run scoreboard players set @s {o} 0',
+                f'execute unless score @s {lo} matches 0.. run scoreboard players operation @s {lo} = @s {o}']
+        page += fill + [f'execute store result storage bm:ui sv.{c} int 1 run scoreboard players get @s {lo}']
+        tick += fill + [f'scoreboard players operation @s {lo} < @s {o}']
+        due += [f'scoreboard players operation #g_{c} bm.pay = @s {lo}', f'scoreboard players operation #g_{c} bm.pay /= #{per} bm.pay',
+                f'execute if score #g_{c} bm.pay matches {mx + 1}.. run scoreboard players set #g_{c} bm.pay {mx}',
+                f'scoreboard players operation @s {o} += #g_{c} bm.pay', f'scoreboard players operation @s {lo} = @s {o}',
+                f'scoreboard players operation @s bm.bkint += #g_{c} bm.pay', f'scoreboard players operation #gt bm.pay += #g_{c} bm.pay']
+        paid.append(f'execute if score #g_{c} bm.pay matches 1.. run ' + tellraw('@s', [T('   +', col), {'score': {'name': f'#g_{c}', 'objective': 'bm.pay'}, 'color': col}, T(f' {nm}', col)]))
+    due.append('execute if score #gt bm.pay matches 1.. run function bm:p31/sav/paid')
+    tick.append(f'execute if score @s bm.bksec matches {SAVE_EVERY}.. run function bm:p31/sav/due')
+    fn('p31/sav/page', page + ['function bm:p31/sav/pdlg with storage bm:ui sv'])
     fn('p31/sav/pdlg', [f'$dialog show @s {P28.inline(sp)}'])
     load.append('scoreboard players set #60 bm.pay 60')
     # (every second, for each saver online: count the second, and keep the least they held this hour)
-    second.append('execute as @a[scores={bm.bksv=1}] run function bm:p31/sav/tick')
-    fn('p31/sav/tick', ['scoreboard players add @s bm.bksec 1',
-                        'execute unless score @s bm.bk_tok matches 0.. run scoreboard players set @s bm.bk_tok 0',
-                        'execute unless score @s bm.bklo matches 0.. run scoreboard players operation @s bm.bklo = @s bm.bk_tok',
-                        'scoreboard players operation @s bm.bklo < @s bm.bk_tok',
-                        f'execute if score @s bm.bksec matches {SAVE_EVERY}.. run function bm:p31/sav/due'])
-    fn('p31/sav/due', ['scoreboard players set @s bm.bksec 0',
-                       'scoreboard players operation #i bm.pay = @s bm.bklo', f'scoreboard players operation #i bm.pay /= #{SAVE_PER} bm.pay',
-                       f'execute if score #i bm.pay matches {SAVE_MAX + 1}.. run scoreboard players set #i bm.pay {SAVE_MAX}',
-                       'scoreboard players operation @s bm.bklo = @s bm.bk_tok',
-                       'execute if score #i bm.pay matches ..0 run return 0',
-                       'scoreboard players operation @s bm.bk_tok += #i bm.pay', 'scoreboard players operation @s bm.bklo += #i bm.pay',
-                       'scoreboard players operation @s bm.bkint += #i bm.pay',
-                       'playsound minecraft:block.amethyst_block.chime player @s ~ ~ ~ 0.6 1.4',
-                       tellraw('@s', PREFIX + [T('Your savings earned ', 'gray'), {'score': {'name': '#i', 'objective': 'bm.pay'}, 'color': 'gold'},
-                                               T(' Tokens this ' + every + ' - added to your Rat Bank account.', 'gray')])])
+    second.append('execute as @a[scores={bm.bksv=1}] at @s run function bm:p31/sav/tick')
+    fn('p31/sav/tick', tick)
+    fn('p31/sav/due', due)
+    fn('p31/sav/paid', paid)
     fn('admin/bank_interest_off', ['scoreboard players set #interest bm.pay 0', tellraw('@s', PREFIX + [T('Rat Bank interest off.', 'gray')])])
 
     # ------------------------------------------------------------------ the Concierge: weekly stock + repairs

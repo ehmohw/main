@@ -7,6 +7,7 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.scores.Objective;
 import net.minecraft.world.scores.ReadOnlyScoreInfo;
 import net.minecraft.world.scores.ScoreHolder;
@@ -76,6 +77,47 @@ public final class Bank {
 		}
 		t.put("cur", list);
 		return t;
+	}
+
+	// ---------------------------------------------------------------- trading from the account (mod only)
+	/** a trader's offer was picked: if the player's pockets are short of a currency it costs that the bank keeps, and they may bank
+	 *  where they stand (their card), the bank's own take_ function brings the rest out first - then the game moves the payment in
+	 *  from their pockets as ever. Only what fits in their pockets is taken, and whatever the trade doesn't use stays there. */
+	public static void payFor(ServerPlayer p, List<ItemStack> costs, List<ItemStack> inSlots) {
+		if (!ready()) return;
+		MinecraftServer s = p.level().getServer();
+		boolean checked = false;
+		for (ItemStack cost : costs) {
+			if (cost.isEmpty()) continue;
+			Cur c = BY.get(Pack.bmId(cost));
+			if (c == null) continue;
+			int have = held(p, c.id);
+			for (ItemStack st : inSlots) if (Pack.bmId(st).equals(c.id)) have += st.getCount();
+			int need = cost.getCount() - have;
+			if (need <= 0) continue;
+			if (!checked) { if (!can(s, p)) return; checked = true; }
+			int bal = Math.max(0, Pack.score(s, p, c.obj));
+			int n = Math.min(need, Math.min(bal, room(p, c.id, cost.getMaxStackSize())));
+			if (n <= 0) {
+				if (bal <= 0) p.sendOverlayMessage(net.minecraft.network.chat.Component.literal("Not enough " + c.name + " - in your pockets or your bank."));
+				else p.sendOverlayMessage(net.minecraft.network.chat.Component.literal("No room in your pockets to take " + c.name + " out of the bank."));
+				continue;
+			}
+			Ui.run(s, p, "THE RAT BANK", "function bm:p31/bank/take_" + c.id + " {n:" + n + "}");
+			p.sendOverlayMessage(net.minecraft.network.chat.Component.literal("Took " + n + " " + c.name + " from your Rat Bank account for this trade."));
+		}
+	}
+
+	/** room in the pockets (main inventory) for more of a currency */
+	static int room(ServerPlayer p, String id, int max) {
+		Inventory inv = p.getInventory();
+		int r = 0;
+		for (int i = 0; i < 36; i++) {
+			var st = inv.getItem(i);
+			if (st.isEmpty()) r += max;
+			else if (Pack.bmId(st).equals(id)) r += Math.max(0, st.getMaxStackSize() - st.getCount());
+		}
+		return r;
 	}
 
 	static void handle(MinecraftServer s, ServerPlayer p, CompoundTag ask) {

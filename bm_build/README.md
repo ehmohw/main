@@ -24,10 +24,10 @@ Without the resource pack, the tokens, keys, hats and rats show as missing textu
 ## New in 3.2i: savings that can't run away, and the companion mod's new menus
 
 - **Savings accounts pay differently now.** They used to pay every in-game day, in every currency, and catch up a week of days you were away - so on a server that runs all day, a full account turned into a stream of Tokens, Medallions and Trophies from nothing. Now:
-  - savings pay **in Tokens only** (your other currencies are still kept safe, but don't grow);
+  - savings pay **in Tokens and Lucky Tokens only** - the currencies the Exchange can't turn into Tokens; your others are still kept safe, but don't grow;
   - once for every **hour you play** - your own time online, not the server's clock - and time away pays nothing;
   - on the **least you kept in the bank all that hour**: money put in just before payday, or passed to another account, earns nothing;
-  - **1 Token for every 100 kept, never more than 10 an hour** - past 1,000 Tokens, keeping more earns nothing more.
+  - **1 for every 100 kept: never more than 10 Tokens and 3 Lucky Tokens an hour** - past 1,000 Tokens, keeping more earns nothing more.
   The savings page shows how long until the next payout and what it will be paid on. Accounts already open carry on under the new rules.
 - **The optional auction interest** (`/function bm:admin/bank_interest_on`) pays the same way: 1 Token per 100 held, at most 10 each Dark Auction (it had no cap at all).
 - **With the companion mod, the banks are one screen.** The Rat Bank and the Gutter Bank list every currency by name with your balance; pick one, then say **how many** - type any number, use - and +, or 1 / 10 / 64 / All - and the two buttons say exactly what they'll do ("Deposit 250", "Take out 250"), greyed out when they can't. If what you take won't fit in your pockets, it says so first. Enter takes out, Shift+Enter deposits. (Without the mod, the bank's own pages are unchanged.)
@@ -3569,7 +3569,7 @@ The first part of the hard-mode list. The rest (hard-mode Dark Auctions, dungeon
 
 **Dread Tokens**
 - **5 Black Market Trophies make one**, and one breaks back into 5: at Vesper, or on the Banker's Card's Exchange page (Trophies into Tokens only once the world is in hard mode).
-- **The Rat Bank keeps them** like any currency (since 3.2i, savings pay interest in Tokens only).
+- **The Rat Bank keeps them** like any currency (since 3.2i, savings pay interest in Tokens and Lucky Tokens only).
 
 **Vesper, the Dread Broker** stands in the red-and-white stall on the Fountain Plaza, only while hard mode is on.
 - **His trades** (right-click him): Trophies to Dread Tokens and back; a Sealed Palace Map to the nearest Omega Palace (1); the Auctioneer's Writ, which owes a Dark Auction tonight (2, one a day); the Serpent's Summons, so the next time you beat Apophiss you get the True Crown and the Mace (6); the Echo of the Hollow King, so he waits for you again and his first victory pays again (6); the Dread Compass (1); the Halo of Thorns and the Dreadwalker's Boots (2 each); and the long-term goods:
@@ -3818,7 +3818,7 @@ The first part of the hard-mode list. The rest (hard-mode Dark Auctions, dungeon
 
 ### The Rat Bank Teller: savings
 - In the Gilded Gutter, the Teller opens a **savings account** (the Banker's Card shows it anywhere, but only the Teller opens
-  one). Since 3.2i it pays 1 Token for every 100 you kept all hour, up to 10, for every hour you play (see 3.2i).
+  one). Since 3.2i it pays, for every hour you play, 1 for every 100 you kept all hour: up to 10 Tokens and 3 Lucky Tokens (see 3.2i).
 
 ### The presses
 - **The Counterfeiter's Press** now prints a Medallion about 1 day in 25, and a Trophy about 1 day in 200 (otherwise a Token).
