@@ -39,4 +39,11 @@ public abstract class MerchantPayMixin {
 			org.slf4j.LoggerFactory.getLogger("bmcompanion").warn("Black Market: paying a trade from the bank failed", e);
 		}
 	}
+
+	/** (3.2j) a trader's screen opened on the server: tell the player's client what their bank holds, for the offers' marks */
+	@Inject(method = "<init>(ILnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/world/item/trading/Merchant;)V", at = @At("RETURN"))
+	private void bm$tellBank(int id, net.minecraft.world.entity.player.Inventory inv, Merchant m, CallbackInfo ci) {
+		try { if (inv.player instanceof ServerPlayer p) Bank.tradeInfo(p); }
+		catch (Exception e) { org.slf4j.LoggerFactory.getLogger("bmcompanion").warn("Black Market: the trade screen's bank line failed", e); }
+	}
 }

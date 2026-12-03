@@ -106,6 +106,29 @@ public final class Bank {
 			Ui.run(s, p, "THE RAT BANK", "function bm:p31/bank/take_" + c.id + " {n:" + n + "}");
 			p.sendOverlayMessage(net.minecraft.network.chat.Component.literal("Took " + n + " " + c.name + " from your Rat Bank account for this trade."));
 		}
+		if (checked) tradeInfo(p);
+	}
+
+	/** (3.2j) the trade screen's bank line: what the account holds of each currency, if the player may bank where they stand
+	 *  (their card) - sent when a trader's screen opens and after each trade the bank helped pay; the client marks the offers it
+	 *  can top up. {screen:"tradebank", on:0} when they can't. */
+	public static void tradeInfo(ServerPlayer p) {
+		if (!ready()) return;
+		MinecraftServer s = p.level().getServer();
+		CompoundTag t = new CompoundTag();
+		t.putString("screen", "tradebank");
+		boolean on = can(s, p);
+		t.putBoolean("on", on);
+		if (on) {
+			ListTag list = new ListTag();
+			for (Cur c : CUR) {
+				CompoundTag e = new CompoundTag();
+				e.putString("id", c.id); e.putString("name", c.name); e.putInt("col", c.col); e.putInt("bal", Math.max(0, Pack.score(s, p, c.obj)));
+				list.add(e);
+			}
+			t.put("cur", list);
+		}
+		Ui.send(p, t);
 	}
 
 	/** room in the pockets (main inventory) for more of a currency */

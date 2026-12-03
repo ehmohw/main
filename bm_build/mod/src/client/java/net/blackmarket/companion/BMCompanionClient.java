@@ -33,6 +33,7 @@ public class BMCompanionClient implements ClientModInitializer {
 			var t = msg.tag();
 			String kind = t.getStringOr("screen", "");
 			var sc = ctx.client().gui.screen();
+			if (kind.equals("tradebank")) { net.blackmarket.companion.menu.TradeBank.update(t); return; }      // (3.2j: the trade screen's bank marks)
 			if (kind.equals("close") && (sc instanceof RatPackScreen || sc instanceof BankScreen)) {
 				if (sc instanceof RatPackScreen rp) rp.shut(); else ((BankScreen) sc).shut();
 				if (ctx.client().player != null) ctx.client().player.sendOverlayMessage(Component.literal(t.getStringOr("why", "")));

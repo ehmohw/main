@@ -25,6 +25,7 @@ Without the resource pack, the tokens, keys, hats and rats show as missing textu
 
 - **Heists have no alarm any more.** It was a switch on the tries page (off unless you turned it on); now there is no switch at all, and every job runs quiet: no alarm, no patrols, no lockdown, no "Ghost" contract, and mistakes in the rooms just start you over. Every win gets the clean-getaway share the alarm used to pay. The bar shows your tries and the pot.
 - **The Alarm Jammer is retired.** Goldtooth no longer sells it, and any you still carry are bought back for what they cost: 20 Gutter Coins each. The Smoke Bomb keeps its cloud of invisibility.
+- **With the companion mod, the trade screen shows your bank.** With your Banker's Card on you, a trader's screen shows your Rat Bank balance of the currencies its trades cost, and a small gold coin on each trade your pockets are short for but your bank covers. Hover the trade to see how much the bank puts in ("This trade: +25 Tokens from your account"). Without the card, the screen is as it always was.
 
 ## New in 3.2i: savings that can't run away, and the companion mod's new menus
 
