@@ -11,7 +11,8 @@
 		"ItemDisplayAccess",
 		"BlockDisplayAccess",
 		"ProjectileBodyMixin",
-		"ReachBodyMixin"
+		"ReachBodyMixin",
+		"FitStructureMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

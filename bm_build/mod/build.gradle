@@ -15,6 +15,7 @@ loom {
 	runs {
 		// (dev only: the test client logs what the pixel menus see)
 		client { vmArg "-Dbmcompanion.debug=true" }
+		server { vmArg "-Dbmcompanion.debug=true" }
 	}
 	mods {
 		"bmcompanion" {
