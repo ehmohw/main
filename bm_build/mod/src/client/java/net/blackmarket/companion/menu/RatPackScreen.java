@@ -51,11 +51,11 @@ public class RatPackScreen extends MultiButtonDialogScreen {
 
 	/** what each part of the Pack is for (the line above its slots) */
 	static final Map<String, String> HINT = Map.of(
-		"pocket", "Things you use - pick one to see what it does", "keys", "Keys on the Pack count as carried",
-		"charms", "Charms work while they're switched on", "maps", "Sealed treasure maps",
+		"pocket", "Things you use", "keys", "Keys count as carried",
+		"charms", "Charms work while on", "maps", "Sealed treasure maps",
 		"mounts", "Mounts you can call", "rpow", "Powers you use",
-		"rpas", "Passives work just by being on the Pack", "rmat", "Materials, kept safe",
-		"rarm", "Arms, kept exactly as they were");
+		"rpas", "Passives work on the Pack", "rmat", "Materials, kept safe",
+		"rarm", "Arms, kept as they were");
 
 	/** the main button's word for a part's things */
 	static final Map<String, String> VERB = Map.of("pocket", "Use", "maps", "Break the seal", "mounts", "Call it", "rpow", "Use");
