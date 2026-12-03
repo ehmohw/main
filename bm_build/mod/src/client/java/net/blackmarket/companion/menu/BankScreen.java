@@ -8,6 +8,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.dialog.DialogConnectionAccess;
 import net.minecraft.client.gui.screens.dialog.MultiButtonDialogScreen;
+import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
@@ -27,34 +28,43 @@ import java.util.*;
 import java.util.function.Consumer;
 
 /**
- * THE RAT BANK, as the mod draws it: one counting table instead of an account page, a currencies page and a page per currency.
- *   left: every currency the bank keeps, as a coin slot with your balance on it; click one to pick it;
- *   right: the one picked - in your account, on you - with Deposit 1 / 10 / 64 / all and Take 1 / 10 / 64 / all;
- *   below the coins: the account's other buttons (Deposit everything, Savings, Exchange, Auto-deposit, Send, the Pots), as they
- *   always were - they open the bank's own pages, whose "« Your account" comes back here.
- * The server end (ui/Bank) reads the bank's scores and runs its functions. Without it, the bank's own pages (BmDialogScreen).
+ * THE RAT BANK and THE GUTTER BANK, as the mod draws them: one counting table instead of an account page, a currencies page and
+ * a page per currency.
+ *   left: every currency the bank keeps, by name, with your balance - click one (or Up / Down) to pick it;
+ *   right: the one picked - in your account, in your pockets - then HOW MANY (type a number, or - / +, or 1 / 10 / 64 / All),
+ *   then two buttons that say what they'll do ("Deposit 250", "Take out 250"), grey when they can't. A take bigger than your
+ *   pockets hold says so before you press it.
+ *   below: the account's other buttons (Deposit everything, Savings, Exchange, ... and the way back), which open the bank's own
+ *   pages; their "« Your account" comes back here.
+ * The amount is the mod's alone: the datapack's pages offer 1, 10 or all. The server end (ui/Bank, ui/Gutter) runs the bank's
+ * own functions with it. Without the mod, the bank's own pages (drawn by BmDialogScreen).
  */
 public class BankScreen extends MultiButtonDialogScreen {
-	static final int FELT = 0x23452F, GOLD = 0xFFCF40;
-	static final int[] AMTS = {1, 10, 64, 0};          // (0: all)
+	static final int GOLD = 0xFFCF40, DEP = 0x3E7A52, TAKE = 0x8A6A2A, MUTED = 0xFF8FAE98, TEXT = 0xFFE8F0D8;
+	static final int ROW = 14, MAX = 999_999;
 
-	record Cur(String id, String name, int col, int bal, int held, ItemStack stack) {}
+	record Cur(String id, String item, String name, int col, int bal, int held, ItemStack stack) {}
 
 	private final MultiActionDialog front;
 	private final boolean gutter;                     // (the vault's Gutter Bank, else the Rat Bank)
 	private final List<ActionButton> extra = new ArrayList<>();
 	private final List<Cur> cur = new ArrayList<>();
+	private final Hits hits = new Hits();
 	private String pick;
+	private int amount = 1;                           // (how many; with `all`, everything there is)
+	private boolean all, typing;                      // (typing: the next digit adds on, rather than starting a new number)
+	private int listScroll;
+	private boolean loaded;
 	private String flash; private long flashAt;
 
-	private int x0, y0, w, h, gx, gy, px, py, pw;
-	static final int GC = 5, CELL = 22;
+	private int x0, y0, w, h, lx, ly, lw, px, py, pw;
 
 	public BankScreen(Screen prev, MultiActionDialog front, DialogConnectionAccess access) {
 		super(prev, front, access);
 		this.front = front;
 		this.gutter = isGutter(front);
 		for (ActionButton b : front.actions()) { int c = BmMenus.code(b); if (gutter ? c < 7970 || c > 7978 : c != 4094) extra.add(b); }
+		front.exitAction().filter(b -> b.action().isPresent()).ifPresent(extra::add);    // ("« Rat Pack", "« The Office")
 		ask(op("open"), null);
 	}
 
@@ -90,8 +100,9 @@ public class BankScreen extends MultiButtonDialogScreen {
 			ItemStack st = new ItemStack(Items.PAPER);
 			Identifier m = Identifier.tryParse(c.getStringOr("model", ""));
 			if (m != null) st.set(DataComponents.ITEM_MODEL, m);
-			cur.add(new Cur(c.getStringOr("id", ""), c.getStringOr("name", "?"), c.getIntOr("col", 0xFFFFFF), c.getIntOr("bal", 0), c.getIntOr("held", 0), st));
+			cur.add(new Cur(c.getStringOr("id", ""), c.getStringOr("item", c.getStringOr("id", "")), c.getStringOr("name", "?"), c.getIntOr("col", 0xFFFFFF), c.getIntOr("bal", 0), c.getIntOr("held", 0), st));
 		}
+		loaded = true;
 		if (pick == null || picked() == null) {
 			// (open on the first currency you have any of, else the first)
 			pick = cur.isEmpty() ? null : cur.get(0).id;
@@ -103,145 +114,235 @@ public class BankScreen extends MultiButtonDialogScreen {
 
 	private Cur picked() { for (Cur c : cur) if (c.id.equals(pick)) return c; return null; }
 
+	private void pickAt(int i) {
+		if (i < 0 || i >= cur.size()) return;
+		pick = cur.get(i).id;
+		typing = false;
+		int fit = rowsFit();
+		if (i < listScroll) listScroll = i;
+		if (i >= listScroll + fit) listScroll = i - fit + 1;
+	}
+
+	private int index() { for (int i = 0; i < cur.size(); i++) if (cur.get(i).id.equals(pick)) return i; return -1; }
+
+	// ================================================================ how many
+	/** what a deposit (dep) or a take would move now: the amount, but never more than there is */
+	private int moves(Cur c, boolean dep) {
+		int have = dep ? c.held : c.bal;
+		return all ? have : Math.min(amount, have);
+	}
+
+	/** room in the player's pockets for more of this currency (whole free slots, and the rest of its own stacks) */
+	private int room(Cur c) {
+		var p = this.minecraft.player;
+		if (p == null) return Integer.MAX_VALUE;
+		var inv = p.getInventory();
+		int r = 0;
+		for (int i = 0; i < 36; i++) {
+			ItemStack s = inv.getItem(i);
+			if (s.isEmpty()) r += 64;
+			else if (RatPackScreen.bmId(s).equals(c.item)) r += Math.max(0, s.getMaxStackSize() - s.getCount());
+		}
+		return r;
+	}
+
+	private void setAmount(int n) { all = false; amount = Math.max(0, Math.min(MAX, n)); typing = false; }
+
+	private void press(Cur c, boolean dep) {
+		int n = moves(c, dep);
+		if (n <= 0) {
+			flash(dep ? "You have no " + c.name + " on you." : all || amount > 0 ? "No " + c.name + " in your account." : "Type how many first.");
+			return;
+		}
+		click();
+		int send = all ? 0 : n;                       // (0: all - the bank's own "all", which also covers a balance past what fits)
+		ask(op(dep ? "dep" : "take"), t -> { t.putString("cur", c.id); t.putInt("n", send); });
+		typing = false;
+	}
+
 	// ================================================================ layout
 	@Override
 	protected void repositionElements() {
 		super.repositionElements();
-		w = Math.min(340, this.width - 8); h = Math.min(226, this.height - 6);
+		w = Math.min(400, this.width - 8); h = Math.min(236, this.height - 6);
 		x0 = (this.width - w) / 2; y0 = (this.height - h) / 2;
-		gx = x0 + 10; gy = y0 + 42;
-		px = gx + GC * CELL + 12; py = y0 + 32; pw = x0 + w - 10 - px;
+		lx = x0 + 8; ly = y0 + 42; lw = Math.min(150, (w - 24) * 2 / 5);
+		px = lx + lw + 10; py = y0 + 32; pw = x0 + w - 8 - px;
 	}
 
-	private int rowsOfCoins() { return Math.max(1, (cur.size() + GC - 1) / GC); }
-	private int extraY() { return gy + rowsOfCoins() * CELL + 6; }
-
-	static String abbr(int n) {
-		if (n < 1000) return String.valueOf(n);
-		if (n < 10000) return String.format(Locale.ROOT, "%.1fk", n / 1000.0).replace(".0k", "k");
-		if (n < 1000000) return (n / 1000) + "k";
-		return (n / 1000000) + "M";
+	/** the amount box takes typing for as long as the screen is open (the game sends typed characters only while asked to) */
+	@Override
+	public void added() {
+		super.added();
+		this.minecraft.textInputManager().startTextInput(this);
 	}
 
-	private static String amt(int a) { return a == 0 ? "All" : String.valueOf(a); }
+	@Override
+	public void removed() {
+		this.minecraft.textInputManager().stopTextInput(this);
+		super.removed();
+	}
+
+	private int rowsFit() { return Math.max(3, (y0 + h - 10 - ly) / ROW); }
+
+	static String num(int n) { return String.format(Locale.ROOT, "%,d", n); }
 
 	// ================================================================ drawing
 	@Override
 	public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float a) {
 		Font f = this.font;
+		hits.begin();
 		new Theme.Bank().body(g, x0, y0, x0 + w, y0 + h, GOLD);
-		// (the band: dark green leather, a gold edge)
+		// (the band: dark green leather, a gold edge; the close cross at its end)
 		int bx1 = x0 + w - 3, by1 = y0 + 24;
 		Pixel.rect(g, x0 + 3, y0 + 3, bx1, by1, 0xFF14301F);
 		Pixel.rect(g, x0 + 3, by1 - 2, bx1, by1, 0xFF9A7418);
 		Pixel.rect(g, x0 + 3, by1, bx1, by1 + 1, 0xFF000000);
-		Identifier card = BmMenus.itemNamed(gutter ? "Gutter Coin" : "Banker's Card");
-		if (card != null) g.item(stack(card), x0 + 7, y0 + 5);
+		Identifier icon = BmMenus.itemNamed(gutter ? "Gutter Coin" : "Banker's Card");
+		if (icon != null) g.item(stack(icon), x0 + 7, y0 + 5);
 		Component title = Component.literal(gutter ? "THE GUTTER BANK" : "THE RAT BANK").withStyle(Style.EMPTY.withBold(true));
 		g.text(f, title, x0 + 27, y0 + 9, 0xFF000000 | GOLD, true);
 		g.text(f, Component.literal(gutter ? "coins and spoils" : "your account"), x0 + 27 + f.width(title) + 8, y0 + 9, 0xFFB8D8C0, true);
-		new Theme.Bank().headerDeco(g, x0, y0, x0 + w, by1, GOLD);
+		String tip = null;
+		int cx = x0 + w - 20, cy = y0 + 6;
+		boolean ch = in(mx, my, cx, cy, 13, 13);
+		Pixel.button(g, cx, cy, 13, 13, 0x6E3030, ch, false);
+		g.centeredText(f, Component.literal("x"), cx + 7, cy + 2, 0xFFFFFFFF);
+		hits.add(cx, cy, 13, 13, () -> { click(); shut(); });
+		if (ch) tip = "Close";
 
-		// (the coins)
-		g.text(f, Component.literal(gutter ? "Coins and spoils" : "Currencies"), gx, gy - 10, 0xFFE8F0D8, true);
-		Pixel.well(g, gx - 2, gy - 2, gx + GC * CELL + 2, gy + rowsOfCoins() * CELL + 2, 0x10241A);
+		// (the list: every currency, its name and balance)
+		g.text(f, Component.literal(gutter ? "Coins and spoils" : "Currencies"), lx, ly - 10, TEXT, true);
+		g.text(f, Component.literal("in bank"), lx + lw - f.width("in bank"), ly - 10, MUTED, false);
+		int fit = rowsFit();
+		listScroll = Math.max(0, Math.min(listScroll, cur.size() - fit));
+		Pixel.well(g, lx - 2, ly - 2, lx + lw + 2, ly + fit * ROW + 2, 0x10241A);
 		Cur hover = null;
-		List<Runnable> over = new ArrayList<>();
-		for (int i = 0; i < cur.size(); i++) {
+		for (int r = 0; r < fit && listScroll + r < cur.size(); r++) {
+			int i = listScroll + r;
 			Cur c = cur.get(i);
-			int sx = gx + (i % GC) * CELL, sy = gy + (i / GC) * CELL;
-			boolean sel = c.id.equals(pick), hov = in(mx, my, sx, sy, CELL, CELL);
-			Pixel.rect(g, sx + 1, sy + 1, sx + CELL - 1, sy + CELL - 1, sel ? 0xFF000000 | GOLD : 0xFF0C1A12);
-			Pixel.slot(g, sx + 2, sy + 2);
-			g.item(c.stack, sx + 3, sy + 3);
-			if (c.bal == 0) over.add(() -> Pixel.rect(g, sx + 3, sy + 3, sx + 19, sy + 19, 0x90101010));
-			if (c.bal > 0) { String s = abbr(c.bal); over.add(() -> g.text(f, Component.literal(s), sx + 20 - f.width(s), sy + 12, 0xFFFFFFFF, true)); }
-			if (c.held > 0) over.add(() -> { Pixel.rect(g, sx + 3, sy + 3, sx + 6, sy + 6, 0xFF000000); Pixel.rect(g, sx + 3, sy + 3, sx + 5, sy + 5, 0xFF7AFF7A); });
-			if (hov) { over.add(() -> Pixel.rect(g, sx + 3, sy + 3, sx + 19, sy + 19, 0x60FFFFFF)); hover = c; }
+			int ry = ly + r * ROW;
+			boolean sel = c.id.equals(pick), hov = in(mx, my, lx, ry, lw, ROW);
+			if (sel) { Pixel.rect(g, lx, ry, lx + lw, ry + ROW, 0xFF000000 | GOLD); Pixel.rect(g, lx + 1, ry + 1, lx + lw - 1, ry + ROW - 1, 0xFF2F5C3F); }
+			else if (hov) Pixel.rect(g, lx, ry, lx + lw, ry + ROW, 0xFF1C3A28);
+			g.pose().pushMatrix();
+			g.pose().translate(lx + 2, ry + 1);
+			g.pose().scale(0.75f, 0.75f);
+			g.item(c.stack, 0, 0);
+			g.pose().popMatrix();
+			String bal = num(c.bal);
+			int nameW = lw - 20 - f.width(bal) - 6;
+			g.text(f, Component.literal(f.plainSubstrByWidth(c.name, nameW)), lx + 17, ry + 3, c.bal > 0 || c.held > 0 ? 0xFF000000 | c.col : 0xFF6E8A78, true);
+			g.text(f, Component.literal(bal), lx + lw - 3 - f.width(bal), ry + 3, c.bal > 0 ? 0xFFFFFFFF : 0xFF6E8A78, true);
+			final int idx = i;
+			hits.add(lx, ry, lw, ROW, () -> { click(); pickAt(idx); });
+			if (hov) hover = c;
 		}
-		if (cur.isEmpty()) g.text(f, Component.literal("Counting..."), gx + 4, gy + 6, 0xFFB8D8C0, true);
-
-		// (the account's other buttons)
-		int ey = extraY();
-		ActionButton extraHover = null;
-		for (int i = 0; i < extra.size(); i++) {
-			ActionButton b = extra.get(i);
-			int bw = GC * CELL, bx = gx, by = ey + i * 15;
-			boolean hov = in(mx, my, bx, by, bw, 14);
-			Pixel.button(g, bx, by, bw, 14, 0x2F5C3F, hov, false);
-			Component l = b.button().label();
-			g.text(f, Component.literal(f.plainSubstrByWidth(l.getString(), bw - 6)).withStyle(Style.EMPTY.withColor(BmMenus.accent(l, 0xFFFFFF))), bx + 4, by + 3, 0xFFFFFFFF, true);
-			if (hov) extraHover = b;
+		if (cur.size() > fit) {
+			int bx = lx + lw + 3, view = fit * ROW;
+			Pixel.rect(g, bx, ly, bx + 2, ly + view, 0xFF000000);
+			int th = Math.max(8, view * fit / cur.size()), ty = ly + (view - th) * listScroll / Math.max(1, cur.size() - fit);
+			Pixel.rect(g, bx, ty, bx + 2, ty + th, 0xFF000000 | GOLD);
 		}
+		if (!loaded) g.text(f, Component.literal("Counting..."), lx + 4, ly + 4, 0xFFB8D8C0, true);
 
 		// (the one picked)
 		Cur c = picked();
-		Pixel.well(g, px - 2, py - 2, px + pw + 2, y0 + h - 30, 0x10241A);
-		String tip = null;
+		Pixel.well(g, px - 2, py - 2, px + pw + 2, y0 + h - 8, 0x10241A);
 		if (c != null) {
 			g.pose().pushMatrix();
-			g.pose().translate(px + 4, py + 4);
+			g.pose().translate(px + 4, py + 3);
 			g.pose().scale(2f, 2f);
 			g.item(c.stack, 0, 0);
 			g.pose().popMatrix();
-			g.text(f, Component.literal(c.name).withStyle(Style.EMPTY.withBold(true)), px + 42, py + 6, 0xFF000000 | c.col, true);
-			g.text(f, Component.literal("In your account  ").append(Component.literal(String.format(Locale.ROOT, "%,d", c.bal)).withStyle(Style.EMPTY.withColor(GOLD).withBold(true))),
-				px + 42, py + 18, 0xFFB8D8C0, true);
-			g.text(f, Component.literal("On you  ").append(Component.literal(String.format(Locale.ROOT, "%,d", c.held)).withStyle(Style.EMPTY.withColor(0xFFFFFF))),
-				px + 42, py + 28, 0xFFB8D8C0, true);
+			g.text(f, Component.literal(c.name).withStyle(Style.EMPTY.withBold(true)), px + 42, py + 4, 0xFF000000 | c.col, true);
+			g.text(f, Component.literal("In the bank  ").append(Component.literal(num(c.bal)).withStyle(Style.EMPTY.withColor(GOLD).withBold(true))), px + 42, py + 16, 0xFFB8D8C0, true);
+			g.text(f, Component.literal("In your pockets  ").append(Component.literal(num(c.held)).withStyle(Style.EMPTY.withColor(0xFFFFFF))), px + 42, py + 26, 0xFFB8D8C0, true);
 
-			int ry = py + 46;
-			for (int row = 0; row < 2; row++) {
-				boolean dep = row == 0;
-				int have = dep ? c.held : c.bal;
-				g.text(f, Component.literal(dep ? "Deposit" : "Take out"), px + 4, ry + 4, dep ? 0xFF7AFF7A : 0xFFFFD27A, true);
-				int bx = px + 50, bw = (pw - 54 - 6) / 4;
-				for (int k = 0; k < 4; k++) {
-					int n = AMTS[k];
-					boolean ok = have > 0;
-					int x = bx + k * (bw + 2);
-					boolean hov = in(mx, my, x, ry, bw, 16);
-					Pixel.button(g, x, ry, bw, 16, dep ? 0x3E7A52 : 0x8A6A2A, hov && ok, !ok);
-					g.centeredText(f, Component.literal(amt(n)), x + bw / 2, ry + 4, ok ? 0xFFFFFFFF : 0xFF8A8A8A);
-					if (hov && ok) tip = (dep ? "Put " : "Take ") + (n == 0 ? "all " + String.format(Locale.ROOT, "%,d", have) : (n > have ? have : n) + "") + " " + c.name + (dep ? " into your account" : " out");
-				}
-				ry += 22;
+			// (how many: - [ field ] +, then the quick amounts)
+			int ay = py + 42;
+			g.text(f, Component.literal("Amount"), px + 4, ay + 4, TEXT, true);
+			int fx = px + 62, fw = Math.max(40, pw - 62 - 4 - 16);
+			tip = stepper(g, f, mx, my, fx - 16, ay, "-", () -> { if (all) { all = false; amount = Math.max(c.bal, c.held); } setAmount(amount - 1); }, tip, "One less (scroll on the box: 1, Shift: 10)");
+			Pixel.well(g, fx, ay, fx + fw, ay + 16, 0x0A160F);
+			String shown = all ? "All" : amount == 0 && typing ? "" : String.valueOf(amount);
+			boolean caret = (System.currentTimeMillis() / 500) % 2 == 0;
+			g.text(f, Component.literal(shown), fx + fw / 2 - f.width(shown) / 2, ay + 4, 0xFFFFFFFF, true);
+			if (caret) Pixel.rect(g, fx + fw / 2 + f.width(shown) / 2 + 1, ay + 3, fx + fw / 2 + f.width(shown) / 2 + 2, ay + 13, 0xFFFFFFFF);
+			hits.add(fx, ay, fw, 16, () -> { typing = false; flash("Type a number - it goes in the box."); });
+			if (in(mx, my, fx, ay, fw, 16)) tip = "Type a number, or scroll here to change it";
+			tip = stepper(g, f, mx, my, fx + fw, ay, "+", () -> { if (all) { all = false; amount = Math.max(c.bal, c.held); } setAmount(amount + 1); }, tip, "One more (scroll on the box: 1, Shift: 10)");
+
+			int qy = ay + 20, qn = 4, qw = (pw - 8 - (qn - 1) * 2) / qn;
+			int[] quick = {1, 10, 64, -1};
+			for (int k = 0; k < qn; k++) {
+				int n = quick[k], qx = px + 4 + k * (qw + 2);
+				boolean on = n < 0 ? all : !all && amount == n, hov = in(mx, my, qx, qy, qw, 14);
+				Pixel.button(g, qx, qy, qw, 14, on ? 0x9A7418 : 0x2F5C3F, hov, false);
+				g.centeredText(f, Component.literal(n < 0 ? "All" : String.valueOf(n)), qx + qw / 2, qy + 3, 0xFFFFFFFF);
+				hits.add(qx, qy, qw, 14, () -> { click(); if (n < 0) { all = true; typing = false; } else setAmount(n); });
 			}
-			int ly = ry + 4;
-			for (var l : f.split(Component.literal(gutter ? "The Armory and the shops pay from here first, then from your pockets. A dot on a coin: you carry some."
-				: "Kept against your name: safe from death, lava and thieves. A dot on a coin: you carry some."), pw - 8)) { g.text(f, l, px + 4, ly, 0xFF7E9A88, false); ly += 10; }
+
+			// (the two buttons, saying what they'll do)
+			int by = qy + 20, bw = (pw - 8 - 4) / 2;
+			int dn = moves(c, true), tn = moves(c, false);
+			tip = action(g, f, mx, my, px + 4, by, bw, DEP, "Deposit " + (all ? "all " : "") + num(dn), dn > 0, () -> press(c, true), tip,
+				dn > 0 ? "Put " + num(dn) + " " + c.name + " from your pockets into the bank  (Shift+Enter)" : c.held == 0 ? "You have none on you" : "Pick how many first");
+			tip = action(g, f, mx, my, px + 8 + bw, by, bw, TAKE, "Take out " + (all ? "all " : "") + num(tn), tn > 0, () -> press(c, false), tip,
+				tn > 0 ? "Take " + num(tn) + " " + c.name + " out of the bank, into your pockets  (Enter)" : c.bal == 0 ? "None in the bank" : "Pick how many first");
+			int ny = by + 24;
+			int room = room(c);
+			if (tn > room) g.text(f, Component.literal("Only " + num(room) + " fit in your pockets - the rest drops at your feet."), px + 4, ny, 0xFFFFB050, false);
+			else if (!all && amount > Math.max(c.bal, c.held) && amount > 0)
+				g.text(f, Component.literal("That's more than you have - it moves what there is."), px + 4, ny, MUTED, false);
+
+			// (the account's other buttons)
+			int my0 = ny + 12;
+			g.text(f, Component.literal(gutter ? "More at the Gutter Bank" : "More at the bank"), px + 4, my0, TEXT, true);
+			int ew = (pw - 8 - 2) / 2;
+			for (int i = 0; i < extra.size(); i++) {
+				ActionButton b = extra.get(i);
+				int ex = px + 4 + (i % 2) * (ew + 2), ey = my0 + 11 + (i / 2) * 15;
+				if (ey + 14 > y0 + h - 10) break;
+				boolean hov = in(mx, my, ex, ey, ew, 14);
+				Pixel.button(g, ex, ey, ew, 14, 0x24503A, hov, false);
+				Component l = b.button().label();
+				g.text(f, Component.literal(f.plainSubstrByWidth(l.getString().trim(), ew - 6)).withStyle(Style.EMPTY.withColor(BmMenus.accent(l, 0xFFFFFF))), ex + 3, ey + 3, 0xFFFFFFFF, true);
+				hits.add(ex, ey, ew, 14, () -> { click(); runAction(b.action().flatMap(x -> x.createAction(Map.of())), front.common().afterAction()); });
+				if (hov) tip = b.button().tooltip().map(Component::getString).orElse(l.getString());
+			}
 		}
 
-		// (back / close)
-		int cy = y0 + h - 24;
-		ActionButton exit = front.exitAction().orElse(null);
-		boolean hasBack = exit != null && exit.action().isPresent();
-		int cx = x0 + w - 60;
-		boolean ch = in(mx, my, cx, cy, 50, 16);
-		Pixel.button(g, cx, cy, 50, 16, 0x5E7A68, ch, false);
-		g.centeredText(f, Component.literal("Close"), cx + 25, cy + 4, 0xFFFFFFFF);
-		if (hasBack) {
-			int bx = cx - 82;
-			boolean bh = in(mx, my, bx, cy, 78, 16);
-			Pixel.button(g, bx, cy, 78, 16, 0x5E7A68, bh, false);
-			g.centeredText(f, exit.button().label(), bx + 39, cy + 4, 0xFFFFFFFF);
+		if (flash != null && System.currentTimeMillis() - flashAt < 3500) {
+			int fw2 = f.width(flash) + 8, fx2 = x0 + (w - fw2) / 2, fy2 = y0 + h - 22;
+			Pixel.rect(g, fx2, fy2, fx2 + fw2, fy2 + 13, 0xE0101010);
+			g.centeredText(f, Component.literal(flash), x0 + w / 2, fy2 + 3, 0xFFFFE080);
 		}
-
-		g.nextStratum();
-		for (Runnable r : over) r.run();
-
-		if (flash != null && System.currentTimeMillis() - flashAt < 3500) g.text(f, Component.literal(flash), gx, y0 + h - 20, 0xFFFFE080, true);
 
 		if (hover != null) {
 			List<Component> tl = new ArrayList<>();
 			tl.add(Component.literal(hover.name).withStyle(Style.EMPTY.withColor(hover.col)));
-			tl.add(Component.literal("In your account: " + String.format(Locale.ROOT, "%,d", hover.bal)).withStyle(Style.EMPTY.withColor(GOLD)));
-			tl.add(Component.literal("On you: " + String.format(Locale.ROOT, "%,d", hover.held)).withStyle(Style.EMPTY.withColor(0xAAAAAA)));
+			tl.add(Component.literal("In the bank: " + num(hover.bal)).withStyle(Style.EMPTY.withColor(GOLD)));
+			tl.add(Component.literal("In your pockets: " + num(hover.held)).withStyle(Style.EMPTY.withColor(0xAAAAAA)));
 			g.setComponentTooltipForNextFrame(f, tl, mx, my);
-		} else if (extraHover != null) {
-			Component tt = extraHover.button().tooltip().orElse(extraHover.button().label());
-			g.setComponentTooltipForNextFrame(f, List.of(extraHover.button().label(), tt), mx, my);
 		} else if (tip != null) g.setTooltipForNextFrame(f, Component.literal(tip), mx, my);
+		hits.end();
+	}
+
+	private String stepper(GuiGraphicsExtractor g, Font f, int mx, int my, int x, int y, String label, Runnable r, String tip, String says) {
+		boolean hov = in(mx, my, x, y, 16, 16);
+		Pixel.button(g, x, y, 16, 16, 0x2F5C3F, hov, false);
+		g.centeredText(f, Component.literal(label), x + 8, y + 4, 0xFFFFFFFF);
+		hits.add(x, y, 16, 16, () -> { click(); r.run(); });
+		return hov ? says : tip;
+	}
+
+	private String action(GuiGraphicsExtractor g, Font f, int mx, int my, int x, int y, int bw, int col, String label, boolean ok, Runnable r, String tip, String says) {
+		boolean hov = in(mx, my, x, y, bw, 20);
+		Pixel.button(g, x, y, bw, 20, col, hov && ok, !ok);
+		g.centeredText(f, Component.literal(f.plainSubstrByWidth(label, bw - 6)).withStyle(Style.EMPTY.withBold(ok)), x + bw / 2, y + 6, ok ? 0xFFFFFFFF : 0xFF8A8A8A);
+		hits.add(x, y, bw, 20, r);
+		return hov ? says : tip;
 	}
 
 	private static boolean in(double mx, double my, int x, int y, int w, int h) { return mx >= x && mx < x + w && my >= y && my < y + h; }
@@ -252,56 +353,50 @@ public class BankScreen extends MultiButtonDialogScreen {
 	// ================================================================ input
 	@Override
 	public boolean mouseClicked(MouseButtonEvent e, boolean dbl) {
-		double mx = e.x(), my = e.y();
-		if (e.button() != InputConstants.MOUSE_BUTTON_LEFT) return false;
-		for (int i = 0; i < cur.size(); i++) {
-			int sx = gx + (i % GC) * CELL, sy = gy + (i / GC) * CELL;
-			if (in(mx, my, sx, sy, CELL, CELL)) { click(); pick = cur.get(i).id; return true; }
-		}
-		int ey = extraY();
-		for (int i = 0; i < extra.size(); i++) {
-			int bw = GC * CELL, bx = gx, by = ey + i * 15;
-			if (in(mx, my, bx, by, bw, 14)) { click(); press(extra.get(i)); return true; }
-		}
-		Cur c = picked();
-		if (c != null) {
-			int ry = py + 46;
-			for (int row = 0; row < 2; row++) {
-				boolean dep = row == 0;
-				int have = dep ? c.held : c.bal;
-				int bx = px + 50, bw = (pw - 54 - 6) / 4;
-				for (int k = 0; k < 4; k++) {
-					int x = bx + k * (bw + 2);
-					if (!in(mx, my, x, ry, bw, 16)) continue;
-					if (have <= 0) { flash(dep ? "You have no " + c.name + " on you." : "No " + c.name + " in your account."); return true; }
-					click();
-					int n = AMTS[k];
-					ask(op(dep ? "dep" : "take"), t -> { t.putString("cur", c.id); t.putInt("n", n); });
-					return true;
-				}
-				ry += 22;
-			}
-		}
-		int cy = y0 + h - 24, cx = x0 + w - 60;
-		if (in(mx, my, cx, cy, 50, 16)) { click(); shut(); return true; }
-		ActionButton exit = front.exitAction().orElse(null);
-		if (exit != null && exit.action().isPresent() && in(mx, my, cx - 82, cy, 78, 16)) { click(); press(exit); return true; }
-		return false;
+		boolean left = e.button() == InputConstants.MOUSE_BUTTON_LEFT, right = e.button() == InputConstants.MOUSE_BUTTON_RIGHT;
+		if (!left && !right) return false;
+		return hits.click(e.x(), e.y(), right) || in(e.x(), e.y(), x0, y0, w, h);
 	}
 
-	private void press(ActionButton b) { runAction(b.action().flatMap(x -> x.createAction(Map.of())), front.common().afterAction()); }
+	@Override
+	public boolean mouseScrolled(double mx, double my, double dx, double dy) {
+		int d = (int) Math.signum(dy);
+		if (in(mx, my, lx, ly, lw, rowsFit() * ROW)) { listScroll -= d; return true; }
+		if (in(mx, my, px, py, pw, 60) && d != 0) {
+			Cur c = picked();
+			if (all) { all = false; amount = c == null ? 0 : Math.max(c.bal, c.held); }
+			setAmount(amount + d * (hasShift() ? 10 : 1));
+			return true;
+		}
+		return true;
+	}
+
+	private boolean hasShift() {
+		return InputConstants.isKeyDown(InputConstants.KEY_LSHIFT) || InputConstants.isKeyDown(InputConstants.KEY_RSHIFT);
+	}
+
+	@Override
+	public boolean charTyped(CharacterEvent e) {
+		int ch = e.codepoint();
+		if (ch >= '0' && ch <= '9') {
+			int d = ch - '0';
+			if (!typing || all) { all = false; amount = d; typing = true; }
+			else amount = (int) Math.min(MAX, amount * 10L + d);
+			return true;
+		}
+		if (ch == 'a' || ch == 'A') { all = true; typing = false; return true; }
+		return super.charTyped(e);
+	}
 
 	@Override
 	public boolean keyPressed(KeyEvent e) {
 		int k = e.key();
-		// (arrows walk the coins)
-		int i = -1;
-		for (int j = 0; j < cur.size(); j++) if (cur.get(j).id.equals(pick)) i = j;
-		if (i >= 0) {
-			int d = k == InputConstants.KEY_LEFT ? -1 : k == InputConstants.KEY_RIGHT ? 1 : k == InputConstants.KEY_UP ? -GC : k == InputConstants.KEY_DOWN ? GC : 0;
-			if (d != 0) { int n = i + d; if (n >= 0 && n < cur.size()) pick = cur.get(n).id; return true; }
-		}
-		if (this.minecraft.options.keyInventory.matches(e)) { onClose(); return true; }
+		if (k == InputConstants.KEY_BACKSPACE) { all = false; typing = true; amount /= 10; return true; }
+		if (k == InputConstants.KEY_UP || k == InputConstants.KEY_DOWN) { int i = index(); if (i >= 0) pickAt(i + (k == InputConstants.KEY_UP ? -1 : 1)); return true; }
+		Cur c = picked();
+		// (Enter takes out, Shift+Enter deposits - as the buttons' tooltips say)
+		if (c != null && e.isConfirmation()) { press(c, e.hasShiftDown()); return true; }
+		if (this.minecraft.options.keyInventory.matches(e)) { shut(); return true; }
 		return super.keyPressed(e);
 	}
 

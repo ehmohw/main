@@ -64,7 +64,7 @@ public final class Gutter {
 		for (Cur c : CUR) {
 			Ui.run(s, p, MUTE, "function bm:p154/avail_" + c.id);
 			CompoundTag e = new CompoundTag();
-			e.putString("id", c.id); e.putString("name", c.name); e.putInt("col", c.col); e.putString("model", c.model);
+			e.putString("id", c.id); e.putString("item", c.item); e.putString("name", c.name); e.putInt("col", c.col); e.putString("model", c.model);
 			e.putInt("bal", Math.max(0, fake(s, "#bka", "bm.rng"))); e.putInt("held", Bank.held(p, c.item));
 			list.add(e);
 		}
@@ -76,7 +76,7 @@ public final class Gutter {
 		String op = ask.getStringOr("op", "");
 		if (!open(s, p)) { Ui.send(p, Pack.closed("The Gutter Bank is the vault's - open it there.")); return; }
 		Cur c = BY.get(ask.getStringOr("cur", ""));
-		int n = Math.max(0, Math.min(ask.getIntOr("n", 0), 4096));
+		int n = Math.max(0, Math.min(ask.getIntOr("n", 0), 999999));
 		switch (op) {
 			case "gb_open" -> {}
 			case "gb_dep", "gb_take" -> {

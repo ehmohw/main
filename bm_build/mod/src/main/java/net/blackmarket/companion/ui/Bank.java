@@ -70,7 +70,7 @@ public final class Bank {
 		ListTag list = new ListTag();
 		for (Cur c : CUR) {
 			CompoundTag e = new CompoundTag();
-			e.putString("id", c.id); e.putString("name", c.name); e.putInt("col", c.col); e.putString("model", c.model);
+			e.putString("id", c.id); e.putString("item", c.id); e.putString("name", c.name); e.putInt("col", c.col); e.putString("model", c.model);
 			e.putInt("bal", Math.max(0, Pack.score(s, p, c.obj))); e.putInt("held", held(p, c.id));
 			list.add(e);
 		}
@@ -93,7 +93,7 @@ public final class Bank {
 					String sel = "*[minecraft:custom_data~{bm:\"" + c.id + "\"}]";
 					Ui.run(s, p, "THE RAT BANK",
 						"execute unless score @s " + c.obj + " matches 0.. run scoreboard players set @s " + c.obj + " 0",
-						"execute store result score #bmn bm.pay run clear @s " + sel + " " + Math.min(n, 4096),
+						"execute store result score #bmn bm.pay run clear @s " + sel + " " + Math.min(n, 999999),
 						"scoreboard players operation @s " + c.obj + " += #bmn bm.pay",
 						"playsound minecraft:block.chain.place player @s ~ ~ ~ 0.8 1.4",
 						"title @s actionbar [{text:\"Deposited \",color:\"gray\",italic:false},{score:{name:\"#bmn\",objective:\"bm.pay\"},color:\"gold\"},{text:\" " + c.name.replace("\"", "") + ".\",color:\"gray\",italic:false}]");
@@ -102,7 +102,7 @@ public final class Bank {
 			case "bank_take" -> {
 				if (c == null) return;
 				if (n <= 0) Ui.run(s, p, "THE RAT BANK", "function bm:p31/bank/take_all_" + c.id);
-				else Ui.run(s, p, "THE RAT BANK", "function bm:p31/bank/take_" + c.id + " {n:" + Math.min(n, 4096) + "}");
+				else Ui.run(s, p, "THE RAT BANK", "function bm:p31/bank/take_" + c.id + " {n:" + Math.min(n, 999999) + "}");
 			}
 			default -> { return; }
 		}
