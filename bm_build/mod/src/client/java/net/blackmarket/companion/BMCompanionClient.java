@@ -46,6 +46,7 @@ public class BMCompanionClient implements ClientModInitializer {
 		}));
 		net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents.DISCONNECT.register((h, mc) -> net.blackmarket.companion.body.ClientBodies.clear());
 		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+			if (mc.level != null && !mc.isPaused()) net.blackmarket.companion.body.ClientBodies.tick(mc.level);      // (3.2j: custom mobs turn on the arc)
 			while (pack.consumeClick()) {
 				if (mc.player == null || mc.gui.screen() != null || !ClientPlayNetworking.canSend(BmPayload.ToServer.TYPE)) continue;
 				var t = new net.minecraft.nbt.CompoundTag(); t.putString("op", "key_pack");

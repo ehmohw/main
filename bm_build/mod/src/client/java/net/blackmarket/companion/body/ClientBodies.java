@@ -27,6 +27,7 @@ public final class ClientBodies {
 
 	private static final Map<Integer, Ref> BY_HOST = new HashMap<>();
 	private static final Set<Integer> MEMBERS = new HashSet<>();
+	private static final boolean DEBUG = Boolean.getBoolean("bmcompanion.debug");
 	static final double MARGIN = 0.05;          // (a hair of slack round each part: thin tails and horns are still easy to hit)
 
 	public static void update(CompoundTag t) {
@@ -76,5 +77,60 @@ public final class ClientBodies {
 		}
 		if (target == null) target = level.getEntity(bestRef.host);
 		return target == null ? null : new EntityHitResult(target, at);
+	}
+
+	/**
+	 * SMOOTHER TURNS. The pack teleports every part to its joint each tick (rotated round the host), and the game moves a
+	 * display toward each new place in a straight line - so when a body turns, a part far from its middle (a tail, a wing,
+	 * a boss's arm) cuts the corner, and the whole model shrinks for a moment and swells back. After each tick, each part
+	 * is put back on the arc: its offset from the body's root part (the one nearest the host) is carried round with the
+	 * turn and eased from its old offset to its new one, while the root keeps the game's own path. Where it starts and
+	 * where it ends are the game's; only the way between is the body's. (Nothing on the server: what you see, and what your
+	 * crosshair tests, move together.)
+	 */
+	public static void tick(ClientLevel level) {
+		for (Ref r : BY_HOST.values()) {
+			Entity host = level.getEntity(r.host);
+			if (host == null || r.parts.length < 2) continue;
+			Display root = null; double near = Double.MAX_VALUE;
+			for (int pid : r.parts)
+				if (level.getEntity(pid) instanceof Display d && !d.isRemoved()) {
+					double dd = d.position().distanceToSqr(host.position());
+					if (dd < near) { near = dd; root = d; }
+				}
+			if (root == null) continue;
+			Vec3 rootOld = new Vec3(root.xo, root.yo, root.zo), rootNow = root.position();
+			boolean rootMoving = root.getInterpolation().hasActiveInterpolation();
+			Vec3 rootGoal = rootMoving ? root.getInterpolation().target().position() : rootNow;
+			// (every part is placed round the body by the body's turn - the root's - even one, like a head, that turns on its own)
+			float yawOld = root.yRotO, yawNow = root.getYRot(), yawGoal = rootMoving ? root.getInterpolation().target().yRot() : yawNow;
+			double before = 0, after = 0;
+			for (int pid : r.parts) {
+				if (!(level.getEntity(pid) instanceof Display d) || d == root || d.isRemoved() || !d.getInterpolation().hasActiveInterpolation()) continue;
+				var goal = d.getInterpolation().target();
+				Vec3 old = new Vec3(d.xo, d.yo, d.zo), now = d.position(), to = goal.position();
+				Vec3 path = to.subtract(old);
+				double len = path.lengthSqr();
+				if (len < 1e-8) continue;
+				double f = Math.max(0, Math.min(1, now.subtract(old).dot(path) / len));       // (how far along the game moved it this tick)
+				Vec3 lo = unturn(old.subtract(rootOld), yawOld), lt = unturn(to.subtract(rootGoal), yawGoal);
+				Vec3 at = rootNow.add(turn(lo.lerp(lt, f), yawNow));
+				before = Math.max(before, now.subtract(rootNow).horizontalDistance()); after = Math.max(after, at.subtract(rootNow).horizontalDistance());
+				d.setPosRaw(at.x, at.y, at.z);
+			}
+			if (DEBUG && before > 0) org.slf4j.LoggerFactory.getLogger("bmcompanion").info("turn: {} reach {} -> {}", host.getName().getString(),
+				String.format("%.3f", before), String.format("%.3f", after));
+		}
+	}
+
+	/** a world offset into a frame turned yaw degrees (x his left, z his front), and back */
+	static Vec3 unturn(Vec3 w, float yaw) {
+		double a = Math.toRadians(yaw), c = Math.cos(a), s = Math.sin(a);
+		return new Vec3(w.x * c + w.z * s, w.y, -w.x * s + w.z * c);
+	}
+
+	static Vec3 turn(Vec3 l, float yaw) {
+		double a = Math.toRadians(yaw), c = Math.cos(a), s = Math.sin(a);
+		return new Vec3(l.x * c - l.z * s, l.y, l.x * s + l.z * c);
 	}
 }
