@@ -1,0 +1,214 @@
+package net.blackmarket.companion.body;
+
+import net.blackmarket.companion.mixin.DisplayAccess;
+import net.blackmarket.companion.net.BmPayload;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.IntArrayTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Display;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.Interaction;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import org.joml.Matrix4f;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+
+/**
+ * 3.2j: CUSTOM HITBOXES. A custom-modelled mob (a follower, a boss, a kaiju) is an invisible vanilla host with its body drawn
+ * by item displays the datapack moves each tick. Without the mod you hit the host's plain box, and the click boxes the pack
+ * puts over it - the datapack's fallback, untouched. With the mod, the body is the model: its parts' boxes (Geom), so a
+ * blow, an arrow or a right-click lands where you see the mob, and not in the air beside it.
+ *
+ * Which parts are whose (worked out here, every half second, near players; never saved): a part is an item or block display
+ * with a shape, tagged bm.*, that doesn't turn to face you. Its host is an invisible Mob tagged bm.*, within reach of it
+ * (8 blocks, or twice the host's own size) and sharing a tag stem with it (bm.bop_head and bm.bopet: "bo"); the nearest, and
+ * kept while it stays near. A host's TARGETS are what a hit on its body counts as: the click box riding it (a follower's
+ * bm.<ab>hit - right-click to sit, its menu), else the boss's relay boxes near it (bm.bhit: a blow passed to the boss),
+ * else the host itself. Each modded player is sent the bodies near them ({screen:"bodies", b:[{a, t:[..], p:[..]}]}) when
+ * they change; the client tests your crosshair against them (PickBodyMixin). The server tests arrows (ProjectileBodyMixin)
+ * and lets a blow reach a part that is farther than the host's plain box (ReachBodyMixin).
+ */
+public final class Bodies {
+	private Bodies() {}
+
+	/** a host's body: its parts and what a hit on them counts as */
+	public static final class Body {
+		public final Mob host;
+		public final List<Display> parts = new ArrayList<>();
+		public final List<Entity> targets = new ArrayList<>();
+		Body(Mob host) { this.host = host; }
+
+		/** where along from->to (0..1) the segment first meets the body (each box grown by margin), or -1 */
+		public double clip(Vec3 from, Vec3 to, double margin) {
+			double best = -1;
+			for (Display d : parts) {
+				float[][] bs = Geom.boxesOf(d);
+				if (bs == null || d.isRemoved()) continue;
+				Matrix4f w = Geom.world(d, d.position(), d.getYRot(), d.getXRot(), DisplayAccess.bm$transformation(d.getEntityData()));
+				for (float[] b : bs) {
+					double t = Geom.clip(w, b, from, to, margin);
+					if (t >= 0 && (best < 0 || t < best)) best = t;
+				}
+			}
+			return best;
+		}
+
+		/** the whole body as one box (the host's own box with it) */
+		public AABB bounds() {
+			AABB u = host.getBoundingBox();
+			for (Display d : parts) {
+				float[][] bs = Geom.boxesOf(d);
+				if (bs == null || d.isRemoved()) continue;
+				Matrix4f w = Geom.world(d, d.position(), d.getYRot(), d.getXRot(), DisplayAccess.bm$transformation(d.getEntityData()));
+				for (float[] b : bs) u = u.minmax(Geom.bounds(w, b));
+			}
+			return u;
+		}
+	}
+
+	private static final Map<Level, Map<Integer, Body>> BY_HOST = new HashMap<>();     // host id -> its body
+	private static final Map<Level, Map<Integer, Body>> BY_MEMBER = new HashMap<>();   // host and target ids -> the body
+	private static final Map<Integer, Integer> PART_HOST = new HashMap<>();            // (sticky: a part's host, by id)
+	private static final Map<UUID, String> SENT = new HashMap<>();
+	private static final double SCAN = 48, SEND = 64;
+
+	public static void init() {
+		ServerTickEvents.END_SERVER_TICK.register(s -> { if (s.getTickCount() % 10 == 0) refresh(s); });
+		// (a player who joins - or comes back - has none of the bodies yet: send them all afresh)
+		net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.JOIN.register((h, sender, s) -> SENT.remove(h.getPlayer().getUUID()));
+		net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.DISCONNECT.register((h, s) -> SENT.remove(h.getPlayer().getUUID()));
+	}
+
+	/** the body a host or one of its targets belongs to (null for anything else) */
+	public static Body of(Entity e) {
+		Map<Integer, Body> m = BY_MEMBER.get(e.level());
+		Body b = m == null ? null : m.get(e.getId());
+		return b != null && !b.host.isRemoved() ? b : null;
+	}
+
+	/** every body in this level whose box meets the given one */
+	public static List<Body> near(Level level, AABB box) {
+		Map<Integer, Body> m = BY_HOST.get(level);
+		if (m == null || m.isEmpty()) return List.of();
+		List<Body> out = new ArrayList<>();
+		for (Body b : m.values()) if (!b.host.isRemoved() && b.host.getBoundingBox().inflate(reach(b.host)).intersects(box)) out.add(b);
+		return out;
+	}
+
+	public static boolean any(Level level) {
+		Map<Integer, Body> m = BY_HOST.get(level);
+		return m != null && !m.isEmpty();
+	}
+
+	static double reach(Mob host) {
+		return Math.max(8.0, 2.0 * Math.max(host.getBbWidth(), host.getBbHeight()));
+	}
+
+	static boolean bm(Entity e) {
+		for (String t : e.entityTags()) if (t.startsWith("bm.")) return true;
+		return false;
+	}
+
+	/** do two entities share a tag stem (bm.bop_head / bm.bopet: "bo")? */
+	static boolean kin(Entity a, Entity b) {
+		for (String x : a.entityTags()) {
+			if (!x.startsWith("bm.") || x.length() < 5) continue;
+			for (String y : b.entityTags())
+				if (y.startsWith("bm.") && y.length() >= 5 && x.charAt(3) == y.charAt(3) && x.charAt(4) == y.charAt(4)) return true;
+		}
+		return false;
+	}
+
+	static void refresh(MinecraftServer s) {
+		Map<Integer, Integer> sticky = new HashMap<>();
+		for (ServerLevel level : s.getAllLevels()) {
+			Map<Integer, Body> hosts = new HashMap<>(), members = new HashMap<>();
+			List<Display> parts = new ArrayList<>();
+			List<Interaction> relays = new ArrayList<>();
+			java.util.Set<Integer> seen = new java.util.HashSet<>();
+			for (ServerPlayer p : level.players()) {
+				for (Entity e : level.getEntities((Entity) null, p.getBoundingBox().inflate(SCAN), Bodies::bm)) {
+					if (!seen.add(e.getId())) continue;
+					if (e instanceof Mob m && m.isInvisible() && m.isAlive()) hosts.put(m.getId(), new Body(m));
+					else if (e instanceof Display d && Geom.boxesOf(d) != null) parts.add(d);
+					else if (e instanceof Interaction i && i.entityTags().contains("bm.bhit")) relays.add(i);
+				}
+			}
+			if (!hosts.isEmpty()) {
+				for (Display d : parts) {
+					Body owner = null;
+					Integer was = PART_HOST.get(d.getId());
+					if (was != null && hosts.containsKey(was) && d.distanceTo(hosts.get(was).host) <= reach(hosts.get(was).host) + 2) owner = hosts.get(was);
+					else {
+						double best = Double.MAX_VALUE;
+						for (Body b : hosts.values()) {
+							double dist = d.distanceTo(b.host);
+							if (dist <= reach(b.host) && dist < best && kin(d, b.host)) { best = dist; owner = b; }
+						}
+					}
+					if (owner == null) continue;
+					owner.parts.add(d);
+					sticky.put(d.getId(), owner.host.getId());
+				}
+				hosts.values().removeIf(b -> b.parts.isEmpty());
+				for (Body b : hosts.values()) for (Entity r : b.host.getPassengers()) if (r instanceof Interaction) b.targets.add(r);
+				for (Interaction r : relays) {
+					Body owner = null; double best = Double.MAX_VALUE;
+					for (Body b : hosts.values()) {
+						double dist = r.distanceTo(b.host);
+						if (dist <= reach(b.host) && dist < best && b.targets.stream().noneMatch(t -> t.getVehicle() == b.host)) { best = dist; owner = b; }
+					}
+					if (owner != null) owner.targets.add(r);
+				}
+				for (Body b : hosts.values()) {
+					if (b.targets.isEmpty()) b.targets.add(b.host);
+					members.put(b.host.getId(), b);
+					for (Entity t : b.targets) members.put(t.getId(), b);
+				}
+			}
+			BY_HOST.put(level, hosts);
+			BY_MEMBER.put(level, members);
+			for (ServerPlayer p : level.players()) send(p, hosts.values());
+		}
+		PART_HOST.clear();
+		PART_HOST.putAll(sticky);
+		SENT.keySet().retainAll(s.getPlayerList().getPlayers().stream().map(Entity::getUUID).toList());
+	}
+
+	/** the bodies near a modded player, when they've changed since the last time */
+	static void send(ServerPlayer p, java.util.Collection<Body> bodies) {
+		if (!ServerPlayNetworking.canSend(p, BmPayload.ToClient.TYPE)) return;
+		ListTag list = new ListTag();
+		StringBuilder key = new StringBuilder();
+		for (Body b : bodies) {
+			if (b.host.distanceTo(p) > SEND) continue;
+			int[] t = b.targets.stream().mapToInt(Entity::getId).toArray(), pa = b.parts.stream().mapToInt(Entity::getId).sorted().toArray();
+			CompoundTag c = new CompoundTag();
+			c.putInt("a", b.host.getId());
+			c.put("t", new IntArrayTag(t));
+			c.put("p", new IntArrayTag(pa));
+			list.add(c);
+			key.append(b.host.getId()).append(Arrays.toString(t)).append(Arrays.toString(pa)).append(';');
+		}
+		String k = p.level().dimension() + ":" + key;
+		if (k.equals(SENT.get(p.getUUID()))) return;
+		SENT.put(p.getUUID(), k);
+		CompoundTag tag = new CompoundTag();
+		tag.putString("screen", "bodies");
+		tag.put("b", list);
+		ServerPlayNetworking.send(p, new BmPayload.ToClient(tag));
+	}
+}

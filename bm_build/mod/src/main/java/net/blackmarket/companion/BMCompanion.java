@@ -48,6 +48,7 @@ public class BMCompanion implements ModInitializer {
 	public void onInitialize() {
 		ServerTickEvents.START_SERVER_TICK.register(BMCompanion::markPresent);
 		net.blackmarket.companion.ui.Ui.init();          // (the mod's screens: the Rat Pack, the banks, the heist)
+		net.blackmarket.companion.body.Bodies.init();      // (3.2j: custom mobs are hit where their model is)
 		// Any server (a singleplayer world too): make sure the world has its own copy. A dedicated server already did this
 		// before loading (EarlyInstall); a singleplayer world can only be given it now, so a fresh install needs the world
 		// reopened - worldgen and dimensions can't arrive with a reload.
@@ -72,6 +73,15 @@ public class BMCompanion implements ModInitializer {
 				+ ". This world's datapacks: " + (found.isEmpty() ? "none" : String.join(", ", found))
 				+ ". Removing the mod leaves the world's own copy in place."), false);
 			return 1;
-		})));
+		}).then(Commands.literal("bodies").executes(ctx -> {
+			// (3.2j: which custom mobs near you have their own hitboxes - each one's parts, and what a hit on it counts as)
+			var src = ctx.getSource();
+			var near = net.blackmarket.companion.body.Bodies.near(src.getLevel(), net.minecraft.world.phys.AABB.ofSize(src.getPosition(), 64, 64, 64));
+			StringBuilder sb = new StringBuilder("Custom mobs near you with their own hitboxes: " + near.size());
+			for (var b : near) sb.append("\n  ").append(b.host.getName().getString()).append(": ").append(b.parts.size()).append(" parts, a hit counts as ")
+				.append(b.targets.size() == 1 && b.targets.get(0) == b.host ? "it" : b.targets.size() + " click box" + (b.targets.size() == 1 ? "" : "es"));
+			src.sendSuccess(() -> Component.literal(sb.toString()), false);
+			return near.size();
+		}))));
 	}
 }

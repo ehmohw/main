@@ -35,6 +35,7 @@ public class BMCompanionClient implements ClientModInitializer {
 			var t = msg.tag();
 			String kind = t.getStringOr("screen", "");
 			var sc = ctx.client().gui.screen();
+			if (kind.equals("bodies")) { net.blackmarket.companion.body.ClientBodies.update(t); return; }      // (3.2j: custom mobs' bodies, for your crosshair)
 			if (kind.equals("tradebank")) { net.blackmarket.companion.menu.TradeBank.update(t); return; }      // (3.2j: the trade screen's bank marks)
 			if (kind.equals("close") && (sc instanceof RatPackScreen || sc instanceof BankScreen)) {
 				if (sc instanceof RatPackScreen rp) rp.shut(); else ((BankScreen) sc).shut();
@@ -43,6 +44,7 @@ public class BMCompanionClient implements ClientModInitializer {
 			else if (sc instanceof RatPackScreen rp && kind.equals("ratpack")) rp.update(t);
 			else if (sc instanceof BankScreen bk && kind.equals("bank")) bk.update(t);
 		}));
+		net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents.DISCONNECT.register((h, mc) -> net.blackmarket.companion.body.ClientBodies.clear());
 		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
 			while (pack.consumeClick()) {
 				if (mc.player == null || mc.gui.screen() != null || !ClientPlayNetworking.canSend(BmPayload.ToServer.TYPE)) continue;
