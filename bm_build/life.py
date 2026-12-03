@@ -1,0 +1,266 @@
+"""3.3a: LIFE MOMENTS - how a follower arrives, faints and goes home, played out by its own body (life_styles.py says how,
+follower by follower).
+
+A moment is a short timeline driven by a small anchor (a marker, bm.lfa) standing where the follower stands, facing its way:
+  - its real parts are taken off their usual animation (tag bm.lfp) and posed by the timeline: the follower's OWN poses (a
+    wave, a bow, a stagger), the whole body moved as one on top of that - grown from nothing or shrunk away (k), tipped
+    forward or back (pitch), lifted or sunk (dy), turned (spin) - eased from key to key, every tick;
+  - particles, sounds and faces on their beats.
+ARRIVE plays on a new follower (its host held still, NoAI, until it ends); FAINT and HOME play on the parts the follower
+leaves behind (the host is gone: it fell, or went home), anchored where it stood. At the end, an arrival hands the parts back
+to the follower; a faint or a going home takes them away.
+
+Beats (life_styles builds them):
+  ('rig', t, (k, dy, pitch, spin, dz), ease)   the whole body's state AT tick t, eased there from the last key
+  ('pose', t, name)                      the follower's pose from tick t (it moves there by the next key)
+  ('cmd', t, [commands])                 at the anchor: particles, sounds (run as the anchor, at it)
+  ('face', t, expr)                      the follower's face from tick t (if it has that expression)
+  ('say', t, text)                       the follower's line, to its owner's action bar
+End: the last tick (the moment is over after it)."""
+import math
+import re
+from nbt import snbt, F, Int, B
+import rigfol as RF
+from items import T
+
+OBJ_T, OBJ_M = 'bm.lft', 'bm.lfm'
+MOMENTS = {'arrive': 1, 'faint': 2, 'home': 3}
+SAFETY = 240                          # (ticks: an anchor older than this is cleared away with whatever it holds)
+
+
+class Rig:
+    """what the engine needs of a follower: W (its key), NAME, COL, A (its art: PARTS, PIVOT, PARENT, POSES, RIG_SCALE),
+    part_tag(p) (the tag a part carries), all_tag (every part of a summoned follower), fade_tag (its parts that are going),
+    host (selector of its summoned host, e.g. 'type=minecraft:wolf,tag=bm.bopet'), swap (parts whose model a pose sets),
+    pose_extra(name, psel) -> lines, face (phase95 key or None), billboard (sprites can't tip), form ((the owner's score, its
+    poses' suffix) - Ava's ghost, Pearl's gown, the Gentry's chibi: in that form a moment plays that form's poses), pfx (its
+    functions' folder: a follower with a size toggle has its moments twinned at the other size, compsize.finalize), anchor (the
+    part its faint starts from - rigpet's body, or the rig's BODY_PART), blocks (a body of block_displays riding its joints, the
+    Cairn's: dict(tag, pivot {part: (x, y, z)}, pose(name, dur) -> lines on tag=bm.lfs) - placed, posed and taken with it)"""
+    def __init__(self, **kw):
+        self.swap, self.pose_extra, self.face, self.billboard, self.held, self.form, self.pfx, self.blocks = (), None, None, None, None, None, None, None
+        self.anchor = None
+        self.__dict__.update(kw)
+        self.S = self.A.RIG_SCALE
+        self.U = self.S / 16
+        self.anchor = self.anchor or ('body' if 'body' in self.A.PARTS else self.A.PARTS[0])
+
+    def psel(self, p=None):
+        return '@e[type=minecraft:item_display,tag=bm.lfs' + (f',tag={self.part_tag(p)}]' if p else ']')
+
+
+def ease(e, x):
+    if e == 'in': return x * x
+    if e == 'out': return 1 - (1 - x) * (1 - x)
+    if e == 'io': return x * x * (3 - 2 * x)
+    if e == 'back':                                  # (overshoots, then settles: a pop)
+        c = 1.70158
+        return 1 + (c + 1) * (x - 1) ** 3 + c * (x - 1) ** 2
+    if e == 'step': return 0.0 if x < 1 else 1.0     # (holds, then jumps: pixel art)
+    return x
+
+
+def timeline(beats, end):
+    """(tick -> rig state (k, dy, pitch, spin, dz)) for every tick 0..end, from the rig keys"""
+    keys = sorted((b for b in beats if b[0] == 'rig'), key=lambda b: b[1])
+    assert keys and keys[0][1] == 0, 'a moment starts with a rig key at tick 0'
+    out = {}
+    for t in range(end + 1):
+        prev = max((k for k in keys if k[1] <= t), key=lambda k: k[1])
+        nxt = min((k for k in keys if k[1] > t), key=lambda k: k[1], default=None)
+        if nxt is None:
+            out[t] = prev[2]
+            continue
+        x = ease(nxt[3], (t - prev[1]) / (nxt[1] - prev[1]))
+        out[t] = tuple(a + (b - a) * x for a, b in zip(prev[2], nxt[2]))
+    return out
+
+
+def place_lines(R, k, dy, pitch, spin, dz=0.0):
+    """every part to its joint, the body grown by k, lifted dy, turned by spin, moved dz along its facing, tipped by pitch about its feet"""
+    pitch = 0.0 if R.billboard else pitch
+    pre = f'positioned ~ ~{dy:.3f} ~ ' if dy else ''
+    if spin or dz:
+        pre += f'rotated ~{spin:.1f} 0 ' + (f'positioned ^ ^ ^{dz:.3f} ' if dz else '')
+    if pitch:
+        pre += f'rotated ~ {pitch:.1f} '
+    out = []
+    for p, (x, y, z) in R.A.PIVOT.items():
+        u = R.U * k
+        out.append(f'execute {pre}positioned ^{-x * u:.4f} ^{y * u:.4f} ^{-z * u:.4f} run tp {R.psel(p)} ~ ~ ~ ~ ~')
+    if R.blocks:
+        u = R.U * k
+        for p, (x, y, z) in R.blocks['pivot'].items():
+            out.append(f'execute {pre}positioned ^{-x * u:.4f} ^{y * u:.4f} ^{-z * u:.4f} run '
+                       f'tp @e[type=minecraft:block_display,tag=bm.lfs,tag={R.blocks["tag"]}_{p}] ~ ~ ~ ~ ~')
+    return out
+
+
+def pose_lines(R, name, k, dur):
+    A = R.A
+    if R.form and isinstance(name, str) and name + R.form[1] in A.POSES:       # (the form's own pose, when the owner has it on)
+        return ([f'execute if score #lff bm.rng matches 0 run {l}' for l in pose_lines1(R, name, k, dur)] +
+                [f'execute if score #lff bm.rng matches 1 run {l}' for l in pose_lines1(R, name + R.form[1], k, dur)])
+    return pose_lines1(R, name, k, dur)
+
+
+def pose_lines1(R, name, k, dur):
+    A = R.A
+    pz = A.POSES[name] if isinstance(name, str) else name
+    lines = RF.pose(A, pz, max(R.S * k, 0.0001), max(1, dur), R.psel, swap=R.swap, keep=True)
+    if R.pose_extra and isinstance(name, str):
+        lines += R.pose_extra(name, R.psel)
+    if R.blocks and isinstance(name, str):
+        import compsize as CS
+        lines += [CS.scaled(l, max(k, 0.0001)) for l in R.blocks['pose'](name, max(1, dur))]
+    return lines
+
+
+def face_lines(R, expr):
+    if not R.face:
+        return []
+    import phase95 as FX
+    try:
+        ex = FX.exprs(R.face)
+    except Exception:
+        return []
+    if expr not in ex:
+        return []
+    head = FX.FOLK[R.face][2] if R.face in FX.FOLK else None
+    if not head:
+        return []
+    # (straight onto the head: the follower's own face controller isn't running for these parts)
+    hs = ','.join(x for x in head.split(',') if not x.startswith('tag=!'))
+    return [f'execute as @e[{hs},tag=bm.lfs] run data modify entity @s item.components."minecraft:custom_model_data" set value {{strings:["{expr}"]}}']
+
+
+def moment(G, R, name, beats, end, finish):
+    """the moment's functions: life/<W>/<name>/tick (run as the anchor, at it, every tick) and its ticks"""
+    fn = G.fn
+    base = f'life/{R.W}/{name}'
+    tl = timeline(beats, end)
+    events = sorted({b[1] for b in beats if b[0] in ('rig', 'pose')} | {end})
+    poses = sorted((b for b in beats if b[0] == 'pose'), key=lambda b: b[1])
+    cur = [None]
+    per = {t: [] for t in range(end + 1)}
+    last = None
+    for t in range(end + 1):
+        k, dy, pitch, spin, dz = st = tuple(round(v, 4) for v in tl[t])
+        if st != last or t in events:
+            per[t] += place_lines(R, k, dy, pitch, spin, dz)
+        last = st
+        if t in events and t < end:
+            nt = min(e for e in events if e > t)
+            ps = [b for b in poses if b[1] <= t]
+            if ps:
+                cur[0] = ps[-1][2]
+            if cur[0] is not None:
+                per[t] += pose_lines(R, cur[0], tl[nt][0], nt - t)
+        for b in beats:
+            if b[1] != t:
+                continue
+            if b[0] == 'cmd':
+                per[t] += list(b[2])
+            elif b[0] == 'face':
+                per[t] += face_lines(R, b[2])
+            elif b[0] == 'say':
+                per[t].append(G.title('@a[tag=bm.lfo]', 'actionbar', [T(f'{R.NAME}: ', R.COL, bold=True), T(b[2], getattr(R, 'LINE', 'white'))]))
+    per[end] += finish
+    disp = []
+    for t in range(end + 1):
+        if not per[t]:
+            continue
+        fn(f'{base}/t{t}', per[t])
+        disp.append(f'execute if score @s {OBJ_T} matches {t} run return run function bm:{base}/t{t}')
+    fn(f'{base}/tick', disp)
+
+
+BY_PFX = {}                                  # (a follower's function folder -> its W: compsize.finalize twins its moments)
+
+
+def attach(G, R, style):
+    """the follower's three moments, and the ways in: life/<W>/arrive (as the new host, at it, facing its way - its parts
+    tagged bm.lfn), life/<W>/faint and life/<W>/home (as the follower's anchor part - its body - at it)"""
+    fn = G.fn
+    W = R.W
+    for m in MOMENTS:                                  # (every pose a moment names is one this follower has)
+        bad = sorted({b[2] for b in style[m][0] if b[0] == 'pose' and b[2] not in R.A.POSES})
+        assert not bad, f'life: {W} {m} names poses it has not got: {bad}'
+    _setup(G)
+    if R.pfx:
+        BY_PFX[R.pfx] = W
+    tagall = f'tag=bm.lfa_{W}'
+    fn(f'life/{W}/run', ['scoreboard players operation #me bm.pid = @s bm.pid',
+                         f'execute as @e[type=minecraft:item_display,tag={R.all_tag},tag=bm.lfp,distance=..24] if score @s bm.pid = #me bm.pid run tag @s add bm.lfs',
+                         'execute as @a if score @s bm.pid = #me bm.pid run tag @s add bm.lfo'] +
+       ([f'execute as @e[type=minecraft:block_display,tag={R.blocks["tag"]},distance=..24] if score @s bm.pid = #me bm.pid run tag @s add bm.lfs'] if R.blocks else []) +
+       (['scoreboard players set #lff bm.rng 0', f'execute as @a[tag=bm.lfo] run scoreboard players operation #lff bm.rng = @s {R.form[0]}'] if R.form else []) +
+       [f'execute if score @s {OBJ_M} matches {n} run function bm:life/{W}/{m}/tick' for m, n in MOMENTS.items()] +
+       ['tag @a[tag=bm.lfo] remove bm.lfo', 'tag @e[tag=bm.lfs] remove bm.lfs'])
+    G.FUNCS['life/tick'].append(f'execute if entity @s[{tagall}] run return run function bm:life/{W}/run')
+    # ARRIVE: the host held still, invulnerable, until its entrance ends; then the parts are handed back
+    a_beats, a_end = style['arrive']
+    moment(G, R, 'arrive', a_beats, a_end,
+           [f'execute as {R.psel()} run tag @s remove bm.lfp'] + pose_lines(R, 'idle_a', 1.0, 4) + place_lines(R, 1, 0, 0, 0) +
+           ['scoreboard players operation #me bm.pid = @s bm.pid',
+            f'execute as @e[{R.host},tag=bm.lfh,distance=..6] if score @s bm.pid = #me bm.pid run function bm:life/{W}/release', 'kill @s'])
+    fn(f'life/{W}/release', ['tag @s remove bm.lfh', 'data merge entity @s {NoAI:0b,Invulnerable:0b}'])
+    fn(f'life/{W}/arrive', ['tag @s add bm.lfh', 'data merge entity @s {NoAI:1b,Invulnerable:1b}',
+                            f'summon minecraft:marker ~ ~ ~ {{Tags:["bm.lfa","bm.lfa_{W}","bm.lfnew"]}}',
+                            'tp @e[type=minecraft:marker,tag=bm.lfnew,distance=..1,limit=1] ~ ~ ~ ~ 0',
+                            f'scoreboard players set @e[type=minecraft:marker,tag=bm.lfnew,distance=..1] {OBJ_T} -1',
+                            f'scoreboard players set @e[type=minecraft:marker,tag=bm.lfnew,distance=..1] {OBJ_M} 1',
+                            'scoreboard players operation @e[type=minecraft:marker,tag=bm.lfnew,distance=..1] bm.pid = @s bm.pid',
+                            'tag @e[type=minecraft:marker,tag=bm.lfnew] remove bm.lfnew',
+                            f'execute as @e[type=minecraft:item_display,tag=bm.lfn,distance=..4] run function bm:life/take'])
+    # FAINT and HOME: from the body part, the anchor goes where the host stood (its joint, undone), facing its way
+    ax, ay, az = R.A.PIVOT[R.anchor]
+    for m in ('faint', 'home'):
+        beats, end = style[m]
+        moment(G, R, m, beats, end, [f'kill {R.psel()}'] + (['kill @e[type=minecraft:block_display,tag=bm.lfs]'] if R.blocks else []) + ['kill @s'])
+        fn(f'life/{W}/{m}', ['scoreboard players operation #me bm.pid = @s bm.pid',
+                            f'execute rotated as @s rotated ~ 0 positioned ^{ax * R.U:.4f} ^{-ay * R.U:.4f} ^{az * R.U:.4f} run '
+                            f'summon minecraft:marker ~ ~ ~ {{Tags:["bm.lfnew"]}}',
+                            f'execute rotated as @s rotated ~ 0 positioned ^{ax * R.U:.4f} ^{-ay * R.U:.4f} ^{az * R.U:.4f} run tp @e[type=minecraft:marker,tag=bm.lfnew,distance=..1,limit=1] ~ ~ ~ ~ 0',
+                            f'execute as @e[type=minecraft:marker,tag=bm.lfnew,distance=..8] run function bm:life/{W}/{m}_anchor',
+                            f'execute as @e[type=minecraft:item_display,tag={R.all_tag},distance=..24] if score @s bm.pid = #me bm.pid run function bm:life/{W}/give'] +
+           ([f'execute as @e[type=minecraft:block_display,tag={R.blocks["tag"]},distance=..24] if score @s bm.pid = #me bm.pid run tag @s add bm.lfp'] if R.blocks else []))
+        fn(f'life/{W}/{m}_anchor', ['tag @s remove bm.lfnew', 'tag @s add bm.lfa', f'tag @s add bm.lfa_{W}', 'scoreboard players operation @s bm.pid = #me bm.pid',
+                                    f'scoreboard players set @s {OBJ_M} {MOMENTS[m]}', f'scoreboard players set @s {OBJ_T} -1'])
+        # (from the follower's host, wherever it is: its body part starts it)
+        fn(f'life/{W}/{m}_host', ['scoreboard players operation #me bm.pid = @s bm.pid',
+                                 f'execute as @e[type=minecraft:item_display,tag={R.part_tag(R.anchor)},tag={R.all_tag},tag=!{R.fade_tag},distance=..24] if score @s bm.pid = #me bm.pid at @s run return run function bm:life/{W}/{m}'])
+    fn(f'life/{W}/give', [f'tag @s add {R.fade_tag}', 'tag @s add bm.lfp', 'tag @s remove bm.pfade'])
+
+
+def _setup(G):
+    if 'life/tick' in G.FUNCS:
+        return
+    fn = G.fn
+    G.FUNCS['load'][-1:-1] = [f'scoreboard objectives add {OBJ_T} dummy', f'scoreboard objectives add {OBJ_M} dummy']
+    G.OBJECTIVES += [OBJ_T, OBJ_M]
+    fn('life/tick', [f'scoreboard players add @s {OBJ_T} 1',
+                     f'execute if score @s {OBJ_T} matches {SAFETY}.. run return run function bm:life/expire'])
+    fn('life/all', ['execute as @e[type=minecraft:marker,tag=bm.lfa] at @s run function bm:life/tick'])
+    G.FUNCS['tick'].append('function bm:life/all')
+    fn('life/take', ['tag @s remove bm.lfn', 'tag @s add bm.lfp'])
+    fn('life/expire', ['scoreboard players operation #me bm.pid = @s bm.pid',
+                       'execute as @e[type=minecraft:item_display,tag=bm.lfp,distance=..24] if score @s bm.pid = #me bm.pid run kill @s', 'kill @s'])
+    G.FUNCS['admin/uninstall'].insert(0, 'kill @e[type=minecraft:marker,tag=bm.lfa]')
+
+
+def sizes(G, late, objs):
+    """(compsize.finalize) a follower with a size toggle: its moments' ticks twinned at the other size, played when its owner
+    has that size on (the anchor tagged bm.lfz each tick from the owner's choice) - so a kaiju at full size faints at full size"""
+    import compsize as CS
+    n = 0
+    for pfx, k, tag, _ in late:
+        W = BY_PFX.get(pfx)
+        if not W or pfx not in objs:
+            continue
+        names = sorted(f for f in G.FUNCS if re.fullmatch(rf'life/{W}/(arrive|faint|home)/t\d+', f))
+        n += CS.twin(G, names, k, 'bm.lfz')
+        run = G.FUNCS[f'life/{W}/run']
+        i = next(j for j, l in enumerate(run) if 'tag @s add bm.lfo' in l) + 1
+        run[i:i] = ['tag @s remove bm.lfz', f'execute if entity @a[tag=bm.lfo,scores={{{objs[pfx]}=1}}] run tag @s add bm.lfz']
+    return n

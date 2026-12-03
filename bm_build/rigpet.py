@@ -173,6 +173,13 @@ def _verb(C):
 
 
 def build(C, G, abilities, encounter):
+    import os as _os, json as _json
+    if _os.environ.get('BM_DUMP_RIGS'):                    # (dev: what each rig can do - its parts, joints, poses, faces)
+        with open(_os.environ['BM_DUMP_RIGS'], 'a') as _f:
+            _f.write(_json.dumps({'W': C.W, 'name': C.NAME, 'col': C.COL, 'pron': C.pron, 'parts': list(C.A.PARTS), 'parent': C.A.PARENT,
+                                  'poses': list(C.A.POSES), 'cycle': {str(k): v for k, v in C.CYCLE.items()}, 'swap': list(C.SWAP or ()),
+                                  'billboard': C.BILLBOARD, 'face': bool(getattr(C, 'FACE', None)), 'scale': C.A.RIG_SCALE,
+                                  'burst': C.BURST, 'fade_sound': C.FADE_SOUND}, default=str) + '\n')
     import phase28 as P28
     import phase73 as P73
     A, W, pfx, ab = C.A, C.W, C.pfx, C.ab
@@ -507,6 +514,26 @@ def build(C, G, abilities, encounter):
         enc_look = [f'execute as {psel(p)} run data modify entity @s item.components."minecraft:item_model" set value "bm:{A.PREFIX}{p}{C.FORM[1]}"' for p in A.PARTS]
     fn(f'{pfx}/enc/look', enc_look + ['return 0'])
     tick.append(f'execute as @e[type=minecraft:interaction,tag={enc}] at @s run function bm:{pfx}/enc/tick')
+    # ---- 3.3a: LIFE MOMENTS (life.py; each follower's own in life_styles.py): its arrival, its faint, its going home
+    import life as LF
+    import life_styles as LS
+    R = LF.Rig(W=W, NAME=C.NAME, COL=C.COL, LINE=C.LINE, A=A, part_tag=lambda p: f'bm.{ab}p_{p}', all_tag=f'bm.{ab}p_pet', fade_tag=fade,
+               host=f'type=minecraft:wolf,tag={pet}', swap=tuple(C.SWAP or ()), pose_extra=C.POSE_EXTRA, face=W, billboard=C.BILLBOARD,
+               form=(C.FORM[0], C.FORM[1]) if C.FORM else None, pfx=pfx,
+               anchor='body' if 'body' in A.PARTS else getattr(C, 'BODY_PART', 'head'), blocks=C.LIFE_BLOCKS() if getattr(C, 'LIFE_BLOCKS', None) else None)
+    assert W in LS.STYLE, f'life: {W} has no arrival, faint and going home of its own (life_styles.py)'
+    LF.attach(G, R, LS.STYLE[W])
+    sh = G.FUNCS[f'{pfx}/summon_here']
+    sh[sh.index(f'function bm:{pfx}/grow')] = f'execute as @e[type=minecraft:item_display,tag={new},distance=..4] run tag @s add bm.lfn'
+    j = next(k for k, l in enumerate(sh) if l.endswith(f'run function bm:{pfx}/burst'))
+    sh[j] = f'execute rotated ~180 0 as @e[type=minecraft:wolf,tag={new},limit=1,sort=nearest] positioned as @s run function bm:life/{W}/arrive'
+    G.FUNCS[f'{pfx}/tick'].insert(1, 'execute if entity @s[tag=bm.lfh] run return 0')        # (held while it arrives - after its first line, which others look for)
+    fl = G.FUNCS[f'{pfx}/fell']
+    fl[fl.index(f'function bm:{pfx}/fade')] = f'function bm:life/{W}/faint'
+    dm = G.FUNCS[f'{pfx}/dismiss']
+    dm[dm.index(f'execute as @e[type=minecraft:wolf,tag={sel2}] at @s run function bm:{pfx}/fade')] = f'execute as @e[type=minecraft:wolf,tag={sel2}] at @s run function bm:life/{W}/home_host'
+    go = G.FUNCS[f'{pfx}/go']
+    go[go.index(f'function bm:{pfx}/fade')] = f'function bm:life/{W}/home_host'
     ep = C.ENC_POSES
     fn(f'{pfx}/enc/tick', ([f'execute if score @s {shw} matches 1.. run return run function bm:{pfx}/enc/show'] if show else []) + [f'scoreboard players add @s {S("ef")} 1', f'scoreboard players operation #f bm.rng = @s {S("ef")}', 'scoreboard players operation #f bm.rng %= #80 bm.rng',
                            f'execute as @e[type=minecraft:item_display,tag=bm.{ab}encp,distance=..5] run tag @s add {sel}'] +

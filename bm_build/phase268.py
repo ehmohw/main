@@ -134,6 +134,9 @@ class Cairn(RP.Cfg):
     FADE_SOUND = 'playsound minecraft:block.stone.break neutral @a[distance=..20] ~ ~ ~ 1 0.8'
     SUMMON_EXTRA = ['playsound minecraft:block.stone.place neutral @a[distance=..24] ~ ~ ~ 1 0.8', 'playsound minecraft:block.anvil.place neutral @a[distance=..24] ~ ~ ~ 0.3 1.6']
     ENC_POSES = [(0, 'asm_2'), (12, 'idle_a'), (50, 'idle_b')]
+    # (3.3a: its arrival, faint and going home move its blocks too - life.py)
+    LIFE_BLOCKS = staticmethod(lambda: dict(tag='bm.axb', pivot={p: AR.PIVOT[p] for p in sorted({b[0] for b in BLK})},
+                                            pose=lambda name, dur: block_pose(AR.POSES[name], dur, sel='bm.lfs') if name in AR.POSES else []))
     ENC_PARTICLE = 'execute if score #f bm.rng matches 12 run particle minecraft:block{block_state:"minecraft:cobblestone"} ~ ~0.5 ~ 0.4 0.3 0.4 0 12'
     ADV = ('Made of Here', 'Build a waystone at dusk with the Gem of Creativity out - and meet what copies itself out of it')
     ADMIN_HINT = 'At dusk, with the Gem out, stack five different blocks into a column on high open ground and crouch beside it.'
@@ -283,7 +286,8 @@ def _blocks(G, C):
     G.FUNCS['admin/uninstall'][0:0] = ['kill @e[type=minecraft:block_display,tag=bm.axb]', 'kill @e[type=minecraft:block_display,tag=bm.axfx]']
     # ---- each tick, as its host: its own blocks tagged (bm.axbsel) round its tick; placed with its joints (rigpet's place)
     T_ = G.FUNCS[f'{pfx}/tick']
-    T_.insert(1, 'execute as @e[type=minecraft:block_display,tag=bm.axb,tag=!bm.axencb,distance=..6] if score @s bm.pid = #me bm.pid run tag @s add bm.axbsel')
+    hold = next((i + 1 for i, l in enumerate(T_) if 'tag=bm.lfh' in l), 1)            # (3.3a: after life's hold - a held host tags nothing)
+    T_.insert(hold, 'execute as @e[type=minecraft:block_display,tag=bm.axb,tag=!bm.axencb,distance=..6] if score @s bm.pid = #me bm.pid run tag @s add bm.axbsel')
     T_.insert(len(T_) - 1, f'function bm:{pfx}/btick')
     T_.append('tag @e[type=minecraft:block_display,tag=bm.axbsel] remove bm.axbsel')
     PL = G.FUNCS[f'{pfx}/place']
@@ -352,7 +356,7 @@ def _blocks(G, C):
     fn(f'{pfx}/sample_q', ['scoreboard players add @s bm.jxsm 1', 'execute if score @s bm.jxsm matches 5.. run function bm:p268/sample_now'])
     fn('p268/sample_now', ['scoreboard players set @s bm.jxsm 0', f'execute unless entity @e[type=minecraft:wolf,tag=bm.hypet,distance=..3] run function bm:{pfx}/sample'])      # (Henry asleep on its head: it doesn't re-skin)
     # ---- left without its host (sent home, fainted, gone): its blocks go, within the second, in a puff of their own dust
-    G.FUNCS['loop/second'].append('execute as @e[type=minecraft:block_display,tag=bm.axb,tag=!bm.axencb] at @s run function bm:p268/orphan_q')
+    G.FUNCS['loop/second'].append('execute as @e[type=minecraft:block_display,tag=bm.axb,tag=!bm.axencb,tag=!bm.lfp] at @s run function bm:p268/orphan_q')
     fn('p268/orphan_q', ['scoreboard players operation #me bm.pid = @s bm.pid', 'scoreboard players set #al bm.rng 0',
                          f'execute as @e[type=minecraft:wolf,tag=bm.{ab}pet,distance=..8] if score @s bm.pid = #me bm.pid run scoreboard players set #al bm.rng 1',
                          'execute if score #al bm.rng matches 0 run function bm:p268/crumble'])

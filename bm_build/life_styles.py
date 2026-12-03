@@ -1,0 +1,869 @@
+"""3.3a: how each follower arrives, faints and goes home (life.py plays them). Every follower has its own: its own poses,
+its own way of moving, its own particles and sounds - written for it, from who it is, not one effect recoloured.
+(life.check: every follower has all three of its own; none plays the placeholder, and every pose named is one it has.)
+
+The building blocks (each returns beats; a moment is a list of them and its last tick):
+  rig(t, k, dy, pitch, spin, ease, dz)   the whole body at tick t (k: its size, 1 = itself; dy: lifted, blocks; pitch: tipped,
+                                         + forward / - back, degrees; spin: turned, degrees; dz: moved along its facing,
+                                         blocks), eased there from the last key
+  pose(t, name)  face(t, expr)  say(t, text)  cmd(t, *commands)
+  cycle(t0, t1, poses, every)  a run of poses, one after another (a walk, a flicker of frames)
+  hops(...)  wobble(...)       bounding along; side to side (a waddle, a shiver)
+and the effects (commands, at the follower's feet): puff, ring, burst, column, rise, fall, rain, zig, spiral, spread, snd."""
+import math
+
+# --------------------------------------------------------------------------------------------------- the effects
+def _rgb(col):
+    c = col.lstrip('#')
+    return tuple(int(c[i:i + 2], 16) / 255 for i in (0, 2, 4))
+
+
+def dust(col, s=1.0):
+    r, g, b = _rgb(col)
+    return f'minecraft:dust{{color:[{r:.2f},{g:.2f},{b:.2f}],scale:{s:g}}}'
+
+
+def fade(c1, c2, s=1.0):
+    a, b = _rgb(c1), _rgb(c2)
+    return (f'minecraft:dust_color_transition{{from_color:[{a[0]:.2f},{a[1]:.2f},{a[2]:.2f}],'
+            f'to_color:[{b[0]:.2f},{b[1]:.2f},{b[2]:.2f}],scale:{s:g}}}')
+
+
+def blk(b):
+    return f'minecraft:block{{block_state:"minecraft:{b}"}}'
+
+
+def itm(i):
+    return f'minecraft:item{{item:"minecraft:{i}"}}'
+
+
+def puff(p, y=1.0, sp=0.3, n=12, v=0.02, sy=None):
+    return f'particle {p} ~ ~{y:g} ~ {sp:g} {sy if sy is not None else sp:g} {sp:g} {v:g} {n}'
+
+
+def ring(p, y=0.1, r=1.0, n=12, a0=0.0):
+    """points round a circle, still"""
+    return [f'particle {p} ~{r * math.cos(a0 + 2 * math.pi * i / n):.2f} ~{y:g} ~{r * math.sin(a0 + 2 * math.pi * i / n):.2f} 0 0 0 0 1' for i in range(n)]
+
+
+def burst(p, y=1.0, n=12, v=0.15, up=0.0):
+    """flung outward, level (up: a lift to each)"""
+    return [f'particle {p} ~ ~{y:g} ~ {math.cos(2 * math.pi * i / n):.2f} {up:g} {math.sin(2 * math.pi * i / n):.2f} {v:g} 0' for i in range(n)]
+
+
+def column(p, h=2.0, n=8, sp=0.15, y0=0.0):
+    return [f'particle {p} ~ ~{y0 + h * i / max(1, n - 1):.2f} ~ {sp:g} 0.05 {sp:g} 0 2' for i in range(n)]
+
+
+def rise(p, y=0.5, n=10, v=0.08, sp=0.35):
+    """drifting straight up (count 0: each moves along 0 1 0)"""
+    return [f'particle {p} ~{sp * math.cos(i * 2.4):.2f} ~{y:g} ~{sp * math.sin(i * 2.4):.2f} 0 1 0 {v:g} 0' for i in range(n)]
+
+
+def fall(p, y=3.0, n=10, v=0.12, sp=0.5):
+    """dropping straight down"""
+    return [f'particle {p} ~{sp * math.cos(i * 2.4):.2f} ~{y:g} ~{sp * math.sin(i * 2.4):.2f} 0 -1 0 {v:g} 0' for i in range(n)]
+
+
+def rain(p, y=2.5, sp=0.6, n=10):
+    return [f'particle {p} ~ ~{y:g} ~ {sp:g} 0.1 {sp:g} 0 {n}']
+
+
+def zig(p, y0=0.2, y1=1.8, w=0.6, n=7, seed=1):
+    """a scribble: a zigzag of dots up the body"""
+    out = []
+    m = n * 3
+    for i in range(m):
+        f = i / (m - 1)
+        side = 1 if (i // 3) % 2 == 0 else -1
+        x = side * w * (1 - 2 * ((i % 3) / 2)) * (0.4 + 0.6 * ((i * 7 + seed) % 5) / 4)
+        out.append(f'particle {p} ~{x:.2f} ~{y0 + (y1 - y0) * f:.2f} ~{0.15 * math.sin(i + seed):.2f} 0 0 0 0 1')
+    return out
+
+
+def snd(s, vol=0.8, pitch=1.0):
+    return f'playsound minecraft:{s} neutral @a[distance=..32] ~ ~ ~ {vol:g} {pitch:g}'
+
+
+# --------------------------------------------------------------------------------------------------- the beats
+def rig(t, k=1.0, dy=0.0, pitch=0.0, spin=0.0, ease='lin', dz=0.0):
+    return [('rig', t, (k, dy, pitch, spin, dz), ease)]
+
+
+def pose(t, name):
+    return [('pose', t, name)]
+
+
+def face(t, e):
+    return [('face', t, e)]
+
+
+def say(t, text):
+    return [('say', t, text)]
+
+
+def cmd(t, *cmds):
+    out = []
+    for c in cmds:
+        out += c if isinstance(c, list) else [c]
+    return [('cmd', t, out)]
+
+
+def cycle(t0, t1, poses, every=3):
+    """poses one after another from t0 until t1 (a walk, a run, a flicker of frames)"""
+    out = []
+    for i, t in enumerate(range(t0, t1, every)):
+        out += pose(t, poses[i % len(poses)])
+    return out
+
+
+def hops(t0, n, every, h=0.5, dz0=0.0, dz1=0.0, k=1.0, spin=0.0):
+    """n hops from t0, every `every` ticks: up h at each half, down at each end, moving dz0 -> dz1"""
+    out = []
+    for i in range(n):
+        a = t0 + i * every
+        z0 = dz0 + (dz1 - dz0) * i / n
+        z1 = dz0 + (dz1 - dz0) * (i + 1) / n
+        out += rig(a + every // 2, k, h, 0, spin, 'out', (z0 + z1) / 2) + rig(a + every, k, 0, 0, spin, 'in', z1)
+    return out
+
+
+def wobble(t0, t1, every=2, a=8.0, k=1.0, dy=0.0, dz0=0.0, dz1=0.0, base=0.0):
+    """side to side about `base` (a waddle, a shiver), moving dz0 -> dz1"""
+    out = []
+    n = max(1, (t1 - t0) // every)
+    for i, t in enumerate(range(t0 + every, t1 + 1, every), 1):
+        out += rig(t, k, dy, 0, base + (a if i % 2 else -a), 'io', dz0 + (dz1 - dz0) * min(1, i / n))
+    return out
+
+
+def spiral(t0, t1, p, y0=0.0, y1=2.0, r=0.8, turns=2.0, per=2, r1=None):
+    """a trail winding round the follower over ticks t0..t1 (per points a tick; r1: the radius it ends at)"""
+    out = []
+    n = max(1, t1 - t0)
+    for i in range(n + 1):
+        f = i / n
+        rr = r + ((r1 if r1 is not None else r) - r) * f
+        pts = []
+        for j in range(per):
+            a = 2 * math.pi * (turns * f + j / per)
+            pts.append(f'particle {p} ~{rr * math.cos(a):.2f} ~{y0 + (y1 - y0) * f:.2f} ~{rr * math.sin(a):.2f} 0 0 0 0 1')
+        out += cmd(t0 + i, pts)
+    return out
+
+
+def spread(t0, t1, p, r0=0.3, r1=1.6, y=0.05, n=14):
+    """a ring on the ground, widening (or closing) over t0..t1 (a puddle spreading)"""
+    out = []
+    for i, t in enumerate(range(t0, t1 + 1, 2)):
+        f = (t - t0) / max(1, t1 - t0)
+        out += cmd(t, ring(p, y, r0 + (r1 - r0) * f, n, a0=i * 0.4))
+    return out
+
+
+def flatten(*parts):
+    out = []
+    for p in parts:
+        out += p
+    return out
+
+
+M = flatten                                  # (a moment's beats)
+CRAYON = ('#ff4a4a', '#ffb02a', '#ffe84a', '#4ad84a', '#4ab0ff', '#b06aff')
+RAINBOW = ('#ff5a5a', '#ffa64a', '#fff05a', '#6aff7a', '#5ab4ff', '#c07aff')
+GOLD = itm('gold_nugget')
+
+# =================================================================================================== THE FOLLOWERS
+STYLE = {}
+
+
+def style(W, arrive, faint, home):
+    STYLE[W] = {'arrive': arrive, 'faint': faint, 'home': home}
+
+
+# ---- Queen Ava: the ghost queen of the Underwater Kingdom. Rises out of a pool of tide and curtseys; her ghost slips its form and
+#      drifts up as soul-light; a curtsey, and back down into the tide.
+AV, AV2 = '#6ad8e8', '#e8fcff'
+style('ava',
+      (M(rig(0, 0.9, -1.8), pose(0, 'tide'), cmd(0, snd('block.conduit.activate', 0.7, 1.3), ring('minecraft:splash', 0.1, 1.0, 14), ring(dust(AV, 1.4), 0.05, 1.2, 18)),
+         spread(0, 14, dust(AV, 1.2), 0.4, 1.5), cmd(6, rise('minecraft:dripping_water', 0.4, 10, 0.02, 0.5)),
+         rig(22, 1.0, 0.0, ease='io'), cmd(12, rise('minecraft:nautilus', 0.6, 12, 0.04)), cmd(22, snd('block.amethyst_block.chime', 0.6, 0.9)),
+         pose(22, 'curtsey'), face(22, 'happy'), rig(36, 1.0), pose(36, 'idle_a')), 38),
+      (M(rig(0, 1.0), pose(0, 'hurt'), face(0, 'hurt'), cmd(0, snd('entity.allay.hurt', 0.7, 0.6)),
+         pose(8, 'tired'), rig(14, 1.0, -0.25, 12, ease='io'), cmd(14, rise('minecraft:soul', 0.5, 8, 0.03)),
+         rig(26, 1.0, -0.25, 12), cmd(24, snd('block.conduit.deactivate', 0.8, 1.2), ring(fade(AV, AV2, 1.0), 0.1, 0.9, 14)),
+         rig(48, 0.0, 1.6, 12, ease='in'), cmd(30, rise(fade(AV2, AV, 1.0), 0.8, 14, 0.04)), cmd(38, rise('minecraft:nautilus', 1.2, 10, 0.06)),
+         cmd(48, snd('particle.soul_escape', 1.0, 0.8), puff('minecraft:soul', 2.0, 0.3, 8, 0.02))), 48),
+      (M(rig(0, 1.0), pose(0, 'curtsey'), face(0, 'happy'), say(0, 'The tide calls me home, little one. I am never far.'),
+         pose(14, 'cast_up'), cmd(14, snd('block.conduit.ambient.short', 0.8, 1.0)), pose(20, 'tide'), rig(20, 1.0),
+         spiral(20, 36, 'minecraft:splash', 0.1, 1.8, 0.9, 2.5, 3), rig(38, 1.0, -2.2, 0, 90, 'in'),
+         cmd(36, snd('entity.player.splash', 0.7, 1.4), ring(dust(AV, 1.2), 0.05, 1.3, 18)), cmd(38, ring('minecraft:bubble_pop', 0.1, 1.2, 14))), 38))
+
+# ---- Queen Pearl: regal, a flourish for everything. Sweeps in on a twirl of pearl light; swoons; bows out in a shower of pearls.
+PQ, PQ2 = '#5ae0d8', '#f4f0ff'
+style('pearlq',
+      (M(rig(0, 0.0, 0, 0, 540), pose(0, 'twirl'), cmd(0, snd('block.amethyst_block.resonate', 0.8, 1.4)), spiral(0, 14, fade(PQ, PQ2, 1.1), 0.0, 2.4, 0.9, 2.0, 3),
+         rig(14, 1.0, 0, 0, 0, ease='out'), cmd(14, burst('minecraft:end_rod', 1.2, 14, 0.08), snd('block.note_block.chime', 0.7, 1.6)),
+         pose(15, 'proclaim'), face(15, 'happy'), pose(26, 'bow'), rig(34, 1.0), pose(34, 'idle_a')), 36),
+      (M(rig(0, 1.0), pose(0, 'hurt'), face(0, 'hurt'), cmd(0, snd('entity.player.hurt', 0.6, 1.6)),
+         pose(6, 'tired'), rig(10, 1.0, 0, -6, 25, ease='io'),
+         rig(26, 1.0, -0.2, -84, 60, ease='in'), cmd(26, snd('block.amethyst_cluster.break', 0.8, 1.2), ring(dust(PQ, 1.2), 0.05, 1.0, 16)),
+         rig(40, 1.0, -0.2, -84, 60), cmd(36, rise(fade(PQ2, PQ, 0.9), 0.3, 14, 0.05)),
+         rig(52, 0.0, 0.4, -84, 60, ease='in'), cmd(50, burst('minecraft:end_rod', 0.3, 16, 0.05, 0.4), snd('block.amethyst_block.chime', 0.9, 0.7))), 52),
+      (M(rig(0, 1.0), pose(0, 'bow'), face(0, 'happy'), say(0, 'We take our leave. Do try to behave.'), cmd(2, snd('block.note_block.bell', 0.6, 1.2)),
+         pose(12, 'wink'), pose(20, 'twirl'), rig(20, 1.0),
+         rig(36, 0.0, 1.4, 0, 720, ease='in'), spiral(20, 36, dust(PQ2, 1.0), 0.0, 3.0, 0.7, 3.0, 2),
+         cmd(36, burst('minecraft:end_rod', 1.4, 18, 0.12, 0.2), rain('minecraft:white_ash', 3.2, 0.8, 20), snd('block.amethyst_block.resonate', 0.9, 1.7))), 36))
+
+# ---- Bloo: a hulking, horned, bat-winged cat-beast of the deep woods, who'd rather nobody looked at him. Drops out of the canopy
+#      and roars once; goes down hard, and the wind takes him off in a gust of dark leaves; turns his back and flaps away.
+LEAF = blk('spruce_leaves')
+style('bloo',
+      (M(rig(0, 1.0, 4.0, 10), pose(0, 'pounce'), cmd(0, snd('entity.phantom.flap', 0.9, 0.6), fall(LEAF, 4.5, 12, 0.1, 0.9)),
+         cmd(3, snd('entity.phantom.flap', 0.9, 0.5)), rig(9, 1.0, 0.0, 0, ease='in'), pose(8, 'crouch'),
+         cmd(9, snd('entity.ravager.step', 1.0, 0.7), burst(blk('podzol'), 0.1, 18, 0.2, 0.15), puff(LEAF, 0.4, 0.8, 12, 0.05)),
+         rig(13, 1.0, 0.15, -6, ease='out'), pose(13, 'roar'), face(13, 'angry'), cmd(13, snd('entity.polar_bear.warning', 0.7, 0.7), burst('minecraft:small_gust', 1.4, 8, 0.12)),
+         rig(22, 1.0, 0, 0, ease='io'), pose(26, 'hmph'), face(26, 'neutral'), rig(34, 1.0), pose(34, 'idle_a')), 36),
+      (M(rig(0, 1.0), pose(0, 'hurt'), face(0, 'hurt'), cmd(0, snd('entity.polar_bear.hurt', 0.8, 0.8)),
+         rig(6, 1.0, 0, -8, ease='out'), pose(8, 'tired'), cmd(10, snd('entity.wolf.growl', 0.7, 0.5)),
+         rig(22, 1.0, -0.4, 80, 20, 'in'), cmd(22, snd('entity.ravager.step', 1.0, 0.5), burst(blk('podzol'), 0.1, 20, 0.18), puff(LEAF, 0.3, 1.0, 14, 0.04)),
+         rig(34, 1.0, -0.4, 80, 20), cmd(30, snd('entity.phantom.flap', 0.6, 0.4)),
+         rig(46, 0.0, 0.6, 80, 140, 'in'), spiral(34, 46, LEAF, 0.2, 2.2, 0.8, 1.5, 4, 1.8),
+         cmd(40, snd('block.azalea_leaves.fall', 1.0, 0.7), burst('minecraft:small_gust', 0.8, 10, 0.18, 0.1))), 46),
+      (M(rig(0, 1.0), pose(0, 'hmph'), face(0, 'neutral'), say(0, '...Hmph. Don\'t follow me.'),
+         rig(10, 1.0, 0, 0, 180, 'io'), pose(12, 'crouch'), rig(16, 1.0, -0.15, 0, 180, 'io'),
+         pose(18, 'jump'), cmd(18, snd('entity.phantom.flap', 1.0, 0.6), burst('minecraft:small_gust', 0.2, 10, 0.2), puff(LEAF, 0.3, 0.8, 16, 0.08)),
+         cmd(22, snd('entity.phantom.flap', 1.0, 0.55)), cmd(26, snd('entity.phantom.flap', 0.8, 0.5), fall(LEAF, 3.5, 10, 0.06, 1.0)),
+         rig(32, 0.5, 6.0, -15, 180, 'in', 2.0)), 32))
+
+# ---- The Stalker: an eyeless Dread hunter that stopped. It doesn't speak. Unfolds out of the ground in jerks; screams, folds, and
+#      comes apart into ink; backs away, crawling, into nothing.
+style('stalker',
+      (M(rig(0, 1.0, -1.9, 30), pose(0, 'fold'), cmd(0, snd('entity.warden.emerge', 0.6, 1.4), puff('minecraft:sculk_soul', 0.2, 0.5, 10, 0.01)),
+         rig(5, 1.0, -1.2, 30, ease='step'), rig(9, 1.0, -0.7, 20, ease='step'), cmd(9, puff('minecraft:squid_ink', 0.4, 0.4, 8, 0.01)),
+         rig(13, 1.0, -0.2, 10, ease='step'), pose(13, 'unfold'), rig(16, 1.0, 0, 0, ease='step'), cmd(16, snd('block.sculk.break', 0.9, 0.5)),
+         pose(20, 'tilt'), rig(30, 1.0), cmd(30, snd('block.sculk_sensor.clicking', 0.6, 0.7)), pose(34, 'idle_a'), rig(36, 1.0)), 36),
+      (M(rig(0, 1.0), pose(0, 'scream'), cmd(0, snd('entity.ghast.hurt', 0.8, 0.5), burst('minecraft:sculk_charge_pop', 1.6, 10, 0.1)),
+         pose(8, 'hurt'), rig(10, 1.0, 0, -10, ease='step'), pose(12, 'fold'), rig(14, 1.0, -0.3, -25, ease='step'), rig(18, 1.0, -0.6, -50, ease='step'),
+         rig(22, 1.0, -0.9, -80, ease='step'), cmd(22, snd('block.sculk_shrieker.break', 0.8, 0.6), puff('minecraft:squid_ink', 0.4, 0.6, 20, 0.02)),
+         rig(40, 0.0, -1.3, -80, ease='in'), cmd(30, rise('minecraft:sculk_soul', 0.2, 8, 0.03)), cmd(38, puff('minecraft:large_smoke', 0.3, 0.4, 10, 0.01))), 40),
+      (M(rig(0, 1.0), pose(0, 'tilt'), say(0, '(it tilts its head at you, a long moment... and backs away into the dark)'),
+         rig(12, 1.0, 0, 20), cycle(12, 34, ['crawl_0', 'crawl_2', 'crawl_4', 'crawl_6'], 3),
+         rig(34, 1.0, -0.3, 20, 0, 'lin', -3.5), cmd(16, puff('minecraft:large_smoke', 0.2, 0.5, 8, 0.01)), cmd(26, puff('minecraft:squid_ink', 0.3, 0.6, 10, 0.01)),
+         rig(35, 0.0, -0.3, 20, 0, 'step', -3.5), cmd(35, snd('block.sculk_sensor.clicking_stop', 0.7, 0.6))), 35))
+
+# ---- The Arachno-Lantern: a carved gourd still burning, on long black legs. Cracks and unfolds, smouldering; gutters out, legs
+#      buckling, to a cold gourd in smoke; rears, flares, and skitters off trailing embers.
+style('lantern',
+      (M(rig(0, 0.45, 0.0), pose(0, 'tired'), cmd(0, snd('block.pumpkin.carve', 0.9, 0.7), puff('minecraft:flame', 0.4, 0.15, 6, 0.01)),
+         cmd(4, snd('block.wood.break', 0.7, 1.4), burst(blk('carved_pumpkin'), 0.4, 10, 0.15)),
+         rig(10, 1.0, 0.1, ease='back'), pose(10, 'rear'), cmd(10, snd('entity.spider.ambient', 0.8, 0.7), burst('minecraft:flame', 0.8, 10, 0.06)),
+         pose(18, 'stomp'), rig(20, 1.0), cmd(20, snd('entity.blaze.shoot', 0.5, 1.2), puff('minecraft:lava', 0.8, 0.2, 4, 0)), pose(28, 'idle_a'), rig(30, 1.0)), 30),
+      (M(rig(0, 1.0), pose(0, 'hurt'), cmd(0, snd('entity.spider.hurt', 0.8, 0.7)), pose(6, 'tired'),
+         rig(16, 0.9, -0.35, 8, ease='in'), cmd(12, snd('block.fire.extinguish', 0.7, 0.8), rise('minecraft:smoke', 0.9, 10, 0.04, 0.2)),
+         cmd(20, puff('minecraft:small_flame', 0.7, 0.1, 3, 0)), cmd(26, snd('block.fire.extinguish', 0.6, 0.6), rise('minecraft:large_smoke', 0.6, 8, 0.03, 0.2)),
+         rig(30, 0.4, -0.2, 8, ease='io'), rig(42, 0.0, -0.2, 8, ease='in'), cmd(42, puff('minecraft:campfire_cosy_smoke', 0.3, 0.1, 3, 0.01), snd('block.wood.break', 0.6, 0.8))), 42),
+      (M(rig(0, 1.0), pose(0, 'rear'), say(0, '(it clacks its legs together and its gourd flares - then off it skitters, smouldering)'),
+         cmd(0, snd('entity.spider.ambient', 0.9, 0.9)), pose(8, 'flare'), cmd(8, burst('minecraft:flame', 1.0, 14, 0.1), snd('entity.blaze.shoot', 0.7, 1.0)),
+         rig(14, 1.0), cycle(14, 32, ['run_0', 'run_1', 'run_2', 'run_3', 'run_4', 'run_5'], 2),
+         rig(32, 1.0, 0, 0, 0, 'in', 7.0), cmd(18, puff('minecraft:small_flame', 0.3, 0.3, 6, 0.01)), cmd(24, puff('minecraft:small_flame', 0.3, 0.3, 6, 0.01)),
+         cmd(28, snd('entity.spider.step', 0.8, 1.2)), rig(33, 0.0, 0, 0, 0, 'step', 7.0)), 33))
+
+# ---- Bones: Emma's shark, all grin, in his ball of water. The water gathers and he bursts in; goes belly-up and his ball bursts;
+#      a flip of the tail and a dive.
+style('bones',
+      (M(rig(0, 0.0, 0.6), pose(0, 'charge'), cmd(0, snd('block.bubble_column.upwards_inside', 0.8, 1.2)), spiral(0, 10, 'minecraft:falling_water', 2.0, 0.6, 1.4, 1.5, 3, 0.3),
+         rig(10, 1.15, 0.6, -10, ease='out'), cmd(10, snd('entity.dolphin.splash', 1.0, 0.9), burst('minecraft:splash', 0.8, 18, 0.25, 0.2), ring('minecraft:bubble_pop', 0.6, 0.9, 14)),
+         rig(16, 1.0, 0.0, ease='io'), pose(16, 'happy'), face(16, 'happy'), cmd(16, snd('entity.dolphin.play', 0.7, 1.0)), pose(26, 'idle_a'), rig(28, 1.0)), 28),
+      (M(rig(0, 1.0), pose(0, 'hurt'), face(0, 'hurt'), cmd(0, snd('entity.dolphin.hurt', 0.8, 0.8)), pose(6, 'thrash_a'), pose(9, 'thrash_b'), pose(12, 'tired'),
+         rig(26, 1.0, 0.6, -170, 0, 'io'), cmd(26, snd('entity.player.splash', 0.8, 1.4), burst('minecraft:splash', 0.8, 22, 0.3, 0.1), puff('minecraft:falling_water', 1.0, 0.6, 16)),
+         cmd(30, rise('minecraft:bubble_pop', 0.4, 10, 0.05)), rig(40, 1.0, 0.0, -170, 0, 'in'),
+         rig(50, 0.0, -0.2, -170, 0, 'in'), cmd(48, snd('block.bubble_column.bubble_pop', 0.8, 0.8), ring('minecraft:dripping_water', 0.6, 0.6, 10))), 50),
+      (M(rig(0, 1.0), pose(0, 'happy'), face(0, 'happy'), say(0, '(Bones grins his biggest grin, flicks his tail - and dives for home)'),
+         pose(10, 'thrash_a'), pose(13, 'thrash_b'), rig(14, 1.0), rig(22, 1.0, 1.6, -40, 0, 'out', 1.0), cmd(15, snd('entity.dolphin.jump', 0.9, 1.0)),
+         rig(32, 0.5, -2.0, 70, 0, 'in', 2.5), cmd(29, snd('entity.player.splash.high_speed', 1.0, 1.0), column('minecraft:splash', 2.4, 8), burst('minecraft:splash', 0.3, 20, 0.3, 0.3)),
+         cmd(32, ring('minecraft:bubble_pop', 0.1, 1.3, 16)), rig(33, 0.0, -2.0, 70, 0, 'step', 2.5)), 33))
+
+# ---- Bender: the goodest boy. Comes bounding in from afar, tail going, hearts; a yelp, a whine, a lie-down and a doze; grabs his
+#      ball and trots off home.
+style('bender',
+      (M(rig(0, 1.0, 0, 0, 0, dz=-6.0), cycle(0, 18, ['run_0', 'run_1', 'run_2', 'run_3'], 2), cmd(0, snd('entity.wolf.ambient', 0.8, 1.3)),
+         rig(18, 1.0, 0, 0, 0, 'out', 0.0), cmd(4, puff(blk('dirt'), 0.1, 0.3, 4, 0)), cmd(10, puff(blk('dirt'), 0.1, 0.3, 4, 0)), cmd(16, snd('entity.wolf.pant', 0.8, 1.2)),
+         pose(18, 'jump'), rig(22, 1.0, 0.6, -10, ease='out'), rig(26, 1.0, 0, 0, ease='in'), pose(26, 'happy'), face(26, 'happy'),
+         cmd(26, puff('minecraft:heart', 1.2, 0.4, 4, 0), snd('entity.wolf.ambient', 0.8, 1.5)), pose(36, 'idle_a'), rig(38, 1.0)), 38),
+      (M(rig(0, 1.0), pose(0, 'hurt'), face(0, 'hurt'), cmd(0, snd('entity.wolf.hurt', 0.8, 1.1)), pose(8, 'tired'), cmd(10, snd('entity.wolf.whine', 0.8, 1.0)),
+         pose(16, 'lie'), rig(18, 1.0, -0.05), pose(26, 'sleep'), cmd(26, snd('entity.wolf.whine', 0.6, 0.8)), rig(34, 1.0, -0.05),
+         rig(48, 0.0, -0.05, ease='in'), cmd(34, rise('minecraft:white_ash', 0.4, 8, 0.02)), cmd(46, puff('minecraft:poof', 0.3, 0.3, 10, 0.02))), 48),
+      (M(rig(0, 1.0), pose(0, 'sniff'), say(0, '(Bender grabs his ball, gives you one last tail-wag, and trots off home)'),
+         pose(8, 'bite_up'), pose(11, 'bite'), cmd(11, snd('entity.item.pickup', 0.6, 0.8)), pose(14, 'happy'), cmd(14, snd('entity.wolf.ambient', 0.7, 1.4)),
+         rig(14, 1.0), rig(20, 1.0, 0, 0, 180, 'io'), cycle(20, 40, ['walk_0', 'walk_1', 'walk_2', 'walk_3'], 3), rig(40, 1.0, 0, 0, 180, 'lin', 5.0),
+         cmd(26, puff(blk('dirt'), 0.1, 0.2, 3, 0)), cmd(34, puff(blk('dirt'), 0.1, 0.2, 3, 0)), rig(41, 0.0, 0, 0, 180, 'step', 5.0)), 41))
+
+# ---- Mr. Capshun: the narrator, a stick figure flat as paper. Peels up off the ground like a page, narrating himself; flutters
+#      down flat like a dropped sheet; turns side-on - and a flat man side-on is nobody at all.
+PAPER = itm('paper')
+INKY = dust('#1a1a1a', 0.5)
+style('capshun',
+      (M(rig(0, 1.0, 0.02, -90), say(0, '"And lo - our hero RETURNS." (he says, of himself)'), cmd(0, snd('item.book.page_turn', 1.0, 0.8), zig(INKY, 0.05, 0.1, 0.8, 5)),
+         rig(12, 1.0, 0.0, -20, ease='out'), cmd(8, snd('ui.cartography_table.take_result', 0.8, 1.2)),
+         rig(16, 1.0, 0, 0, ease='io'), pose(16, 'paint_a'), cmd(16, zig(dust('#1a1a1a', 0.6), 0.1, 1.9, 0.5, 6)), pose(22, 'paint_b'),
+         pose(28, 'wave_a'), face(28, 'happy'), cmd(28, snd('item.book.page_turn', 0.7, 1.4)), pose(38, 'idle_a'), rig(40, 1.0)), 40),
+      (M(rig(0, 1.0), pose(0, 'hurt'), face(0, 'hurt'), say(0, '"Our hero... has fainted." (He narrates this, faintly.)'), cmd(0, snd('item.book.put', 0.9, 1.4)),
+         pose(8, 'tired'), rig(10, 1.0, 0.3, -30, ease='out'), rig(16, 1.0, 0.25, 15, 20, 'io'), rig(22, 1.0, 0.18, -45, -10, 'io'), rig(28, 1.0, 0.1, 20, 15, 'io'),
+         rig(36, 1.0, 0.02, -90, 0, 'in'), cmd(36, snd('item.book.page_turn', 0.8, 0.6), puff(PAPER, 0.1, 0.4, 6, 0.05)),
+         rig(48, 0.0, 0.02, -90, ease='in'), cmd(44, zig(dust('#9a9a9a', 0.5), 0.05, 0.1, 0.8, 4))), 48),
+      (M(rig(0, 1.0), pose(0, 'wave_b'), face(0, 'happy'), say(0, '"And with that, he exits. Stage left." (He points. It is stage right.)'),
+         cmd(0, snd('item.book.page_turn', 0.8, 1.2)), pose(16, 'idle_a'), rig(16, 1.0), rig(24, 1.0, 0, 0, 90, 'in'), cmd(24, snd('item.book.put', 0.6, 2.0)),
+         rig(30, 1.0, 0, 0, 90), rig(31, 0.0, 0, 0, 90, 'step'), cmd(31, puff(PAPER, 1.0, 0.1, 3, 0.02))), 31))
+
+# ---- Kettle: the first Buddy, all play. Skips in on a jump rope; plops down and fades like a crayon rubbing; cartwheels off to
+#      recess.
+style('kettle',
+      (M(rig(0, 1.0, 0, 0, 0, dz=-4.0), cmd(0, snd('block.note_block.chime', 0.6, 1.6)),
+         hops(0, 5, 5, 0.45, -4.0, 0.0), cycle(0, 25, ['rope_a', 'rope_b'], 5),
+         cmd(5, snd('entity.player.attack.sweep', 0.3, 2.0)), cmd(15, snd('entity.player.attack.sweep', 0.3, 2.0)),
+         pose(26, 'happy'), face(26, 'happy'), cmd(26, burst(dust(CRAYON[0], 1.0), 1.4, 4, 0.08), burst(dust(CRAYON[4], 1.0), 1.4, 4, 0.08), snd('block.note_block.bell', 0.6, 1.4)),
+         pose(32, 'wave_b'), rig(42, 1.0), pose(42, 'idle_a')), 44),
+      (M(rig(0, 1.0), pose(0, 'hurt'), face(0, 'hurt'), cmd(0, snd('entity.player.hurt', 0.6, 1.8)), pose(6, 'tired'),
+         rig(14, 1.0, -0.5, -15, ease='in'), cmd(14, snd('block.wool.fall', 0.9, 1.0), puff(dust('#c8c8c8', 0.8), 0.2, 0.4, 8)),
+         rig(26, 1.0, -0.5, -15), [b for i, c in enumerate(CRAYON) for b in cmd(26 + i * 2, puff(dust(c, 0.9), 0.8, 0.35, 5, 0.01))],
+         rig(40, 0.0, -0.5, -15, ease='in'), cmd(40, snd('block.note_block.chime', 0.5, 0.6))), 40),
+      (M(rig(0, 1.0), pose(0, 'recess_a'), face(0, 'happy'), say(0, 'Recess is over! Bye bye! BYE! ...bye!'), pose(6, 'recess_b'), pose(12, 'wave_b'),
+         cmd(12, snd('block.note_block.bell', 0.6, 1.6)), rig(18, 1.0), cycle(18, 34, ['cart_0', 'cart_1', 'cart_2', 'cart_3'], 2),
+         rig(34, 1.0, 0, 0, 0, 'lin', 5.5), cmd(20, puff(dust(CRAYON[2], 0.8), 0.3, 0.2, 4)), cmd(26, puff(dust(CRAYON[3], 0.8), 0.3, 0.2, 4)),
+         cmd(30, snd('entity.player.attack.sweep', 0.4, 1.8)), rig(36, 0.0, 0.5, 0, 0, 'in', 6.5), cmd(36, puff(dust(CRAYON[5], 1.0), 0.6, 0.3, 8))), 36))
+
+# ---- Rufus Gnaw: rat for hire, for keeps. Marches in, salutes and flips a coin; goes down on a knee, then flat, his purse
+#      spilling; salutes, flips his coin, and is gone in a smoke bomb.
+style('rufus',
+      (M(rig(0, 1.0, 0, 0, 0, dz=-3.0), cycle(0, 16, ['walk_0', 'walk_1', 'walk_2', 'walk_3'], 3), cmd(0, snd('item.armor.equip_leather', 0.8, 1.0)),
+         rig(16, 1.0, 0, 0, 0, 'out', 0.0), cmd(6, snd('block.gravel.step', 0.5, 1.2)), cmd(12, snd('block.gravel.step', 0.5, 1.2)),
+         pose(16, 'salute'), face(16, 'happy'), cmd(17, snd('item.armor.equip_chain', 0.7, 1.4)),
+         pose(26, 'count_coins'), cmd(26, rise(GOLD, 1.0, 1, 0.25, 0.0), snd('block.chain.place', 0.5, 2.0)), pose(36, 'idle_a'), rig(38, 1.0)), 38),
+      (M(rig(0, 1.0), pose(0, 'hurt'), face(0, 'hurt'), cmd(0, snd('entity.player.hurt', 0.7, 1.4)), pose(6, 'tired'),
+         rig(12, 1.0, -0.35, 10, ease='in'), cmd(12, snd('item.armor.equip_chain', 0.7, 0.6), burst(GOLD, 0.6, 8, 0.15, 0.2)),
+         rig(26, 1.0, -0.35, 10), rig(36, 1.0, -0.4, -82, 0, 'in'), cmd(36, snd('block.chain.fall', 0.8, 1.0), burst(blk('dirt'), 0.1, 10, 0.12)),
+         rig(48, 0.0, -0.4, -82, ease='in'), cmd(44, puff('minecraft:smoke', 0.3, 0.4, 12, 0.01))), 48),
+      (M(rig(0, 1.0), pose(0, 'salute'), face(0, 'happy'), say(0, 'Contract stands. Whistle when there\'s work.'), cmd(0, snd('item.armor.equip_chain', 0.6, 1.4)),
+         pose(12, 'count_coins'), cmd(14, rise(GOLD, 1.2, 1, 0.3, 0.0), snd('block.chain.place', 0.6, 2.0)), pose(22, 'slash_up'), rig(22, 1.0),
+         cmd(24, snd('entity.generic.extinguish_fire', 0.8, 0.8), puff('minecraft:large_smoke', 0.8, 0.5, 30, 0.04), puff('minecraft:poof', 0.6, 0.6, 20, 0.05)),
+         rig(25, 0.0, ease='step'), cmd(28, puff('minecraft:smoke', 1.0, 0.6, 16, 0.02))), 28))
+
+# ---- Henry: a black cat with flair and a temper. Flips in and lands like he meant it; hisses, curls up, melts into shadow;
+#      struts off without a backward look.
+style('henry',
+      (M(rig(0, 1.0, 2.0, 0, 0, dz=-1.5), cycle(0, 10, ['flip_0', 'flip_1', 'flip_2', 'flip_3'], 2), cmd(0, snd('entity.cat.ambient', 0.7, 1.0)),
+         rig(10, 1.0, 0, 0, 0, 'in', 0.0), pose(10, 'land'), cmd(10, snd('block.wool.step', 0.8, 1.2), puff(dust('#1a1a1a', 0.8), 0.1, 0.3, 6)),
+         pose(16, 'strut'), face(16, 'happy'), pose(26, 'groom'), cmd(26, snd('entity.cat.purr', 0.6, 1.0)), pose(38, 'idle_a'), rig(40, 1.0)), 40),
+      (M(rig(0, 1.0), pose(0, 'hiss'), face(0, 'angry'), cmd(0, snd('entity.cat.hiss', 0.9, 1.0)), pose(8, 'hurt'), cmd(8, snd('entity.cat.hurt', 0.8, 1.0)),
+         pose(16, 'lie'), rig(18, 1.0, -0.05), pose(26, 'sleep'), cmd(26, snd('entity.cat.purr', 0.5, 0.8)),
+         rig(32, 1.0, -0.05), rig(46, 0.0, -0.05, ease='io'), cmd(34, puff('minecraft:squid_ink', 0.2, 0.3, 6, 0.0)), cmd(42, puff(dust('#101018', 1.2), 0.2, 0.4, 14))), 46),
+      (M(rig(0, 1.0), pose(0, 'strut'), say(0, '(Henry flicks his tail at you and saunters off - not looking back. Not even once.)'),
+         rig(8, 1.0, 0, 0, 180, 'io'), cycle(8, 30, ['walk_0', 'walk_1', 'walk_2', 'walk_3'], 3), rig(30, 1.0, 0, 0, 180, 'lin', 3.5),
+         pose(30, 'perch_hop'), rig(34, 1.0, 1.4, 0, 180, 'out', 4.6), cmd(31, snd('entity.cat.ambient', 0.6, 1.2)), rig(36, 0.0, 1.4, 0, 180, 'step', 4.6)), 36))
+
+# ---- Nia: Henry's tortoiseshell, who comes on clear, starry nights. Nothing about her is sad: she is simply, gently, there.
+#      Gathers out of starlight to a little bell; curls up and dims to a soft glow; blinks slowly at you and drifts up to the stars.
+NI = '#e0a050'
+STAR = 'minecraft:end_rod'
+style('nia',
+      (M(rig(0, 0.0, 0.4), cmd(0, snd('block.note_block.bell', 0.5, 2.0), fall(STAR, 3.0, 8, 0.05, 0.6)),
+         rig(20, 1.0, 0.0, ease='io'), spiral(2, 18, fade('#fff4d0', NI, 0.6), 1.6, 0.2, 0.6, 1.0, 2), cmd(12, puff('minecraft:firefly', 0.6, 0.6, 4, 0)),
+         pose(20, 'knead'), face(20, 'happy'), cmd(20, snd('entity.cat.purr', 0.7, 1.1)), pose(32, 'cuddle'), cmd(32, snd('block.note_block.bell', 0.4, 2.0)),
+         pose(44, 'idle_a'), rig(46, 1.0)), 46),
+      (M(rig(0, 1.0), pose(0, 'hurt'), cmd(0, snd('entity.cat.hurt', 0.6, 1.2)), pose(6, 'lie'), pose(16, 'sleep'), cmd(16, snd('entity.cat.purr', 0.6, 0.9)),
+         rig(20, 1.0, -0.05), rig(52, 0.0, -0.05, ease='io'), cmd(24, puff(fade('#fff4d0', NI, 0.7), 0.3, 0.4, 8, 0)),
+         cmd(34, puff('minecraft:firefly', 0.4, 0.5, 3, 0)), cmd(44, rise(STAR, 0.3, 6, 0.03, 0.3)), cmd(52, snd('block.note_block.bell', 0.4, 1.8))), 52),
+      (M(rig(0, 1.0), pose(0, 'groom'), say(0, '(Nia blinks at you, slow and soft - the way cats say "I love you" - and goes back up to the stars)'),
+         pose(16, 'sleep_b'), cmd(16, snd('entity.cat.purr', 0.6, 1.0)), rig(20, 1.0), rig(44, 0.0, 2.6, 0, 0, 'in'),
+         spiral(22, 44, fade('#fff4d0', '#a8c8ff', 0.6), 0.3, 3.0, 0.5, 2.0, 2), cmd(30, rise(STAR, 0.8, 6, 0.06, 0.3)),
+         cmd(44, snd('block.note_block.bell', 0.5, 2.0), burst(STAR, 2.8, 8, 0.04, 0.2))), 44))
+
+# ---- The Gem of Creativity: faceless, it speaks in emoticons. Sinks from on high in a rainbow spiral; drains grey and cracks;
+#      spins up into a burst of every colour it ever made.
+GM = '#5ae0a0'
+style('gem',
+      (M(rig(0, 0.6, 4.0), pose(0, 'happy'), cmd(0, snd('block.amethyst_block.resonate', 0.9, 1.6)),
+         [b for i, c in enumerate(RAINBOW) for b in spiral(i * 3, i * 3 + 6, dust(c, 0.9), 4.0 - i * 0.6, 3.4 - i * 0.6, 1.1, 0.7, 1)],
+         rig(18, 1.0, 0.0, 0, 720, 'out'), cmd(18, snd('block.amethyst_block.chime', 0.9, 1.8), burst('minecraft:end_rod', 1.0, 12, 0.06)),
+         say(20, '(:D)'), pose(22, 'conjure_up'), pose(28, 'conjure'), cmd(28, puff('minecraft:totem_of_undying', 1.0, 0.4, 10, 0.05)), pose(36, 'idle_a'), rig(38, 1.0)), 38),
+      (M(rig(0, 1.0), pose(0, 'hurt'), say(0, '(;( )'), cmd(0, snd('block.amethyst_cluster.hit', 0.9, 0.7)), pose(6, 'tired'),
+         rig(16, 1.0, -0.6, 0, 40, 'in'), cmd(16, snd('block.amethyst_block.fall', 1.0, 0.6), puff(fade(GM, '#6a6a6a', 1.0), 0.6, 0.3, 14)),
+         cmd(22, burst(blk('emerald_block'), 0.5, 10, 0.12)), say(24, '(-_- ...)'), rig(30, 1.0, -0.6, 0, 40),
+         rig(42, 0.0, -0.6, 0, 40, 'in'), cmd(40, snd('block.amethyst_cluster.break', 0.9, 0.5), puff(dust('#8a8a8a', 0.8), 0.6, 0.3, 10))), 42),
+      (M(rig(0, 1.0), pose(0, 'conjure_up'), say(0, '(the Gem twinkles goodbye: c: <3)'), cmd(0, snd('block.amethyst_block.chime', 0.8, 1.5)),
+         pose(10, 'conjure'), rig(12, 1.0), rig(30, 0.4, 4.5, 0, 1080, 'in'),
+         [b for i, c in enumerate(RAINBOW) for b in spiral(12 + i * 2, 30, dust(c, 0.8), 0.6, 4.2, 0.4 + i * 0.1, 2.0, 1)],
+         cmd(30, 'particle minecraft:firework ~ ~4.6 ~ 0.2 0.2 0.2 0.12 40', snd('entity.firework_rocket.twinkle', 1.0, 1.2)), rig(31, 0.0, 4.5, ease='step')), 31))
+
+# ---- The Gutter Gentry: Batty, Eggbert and the Count - Buddies, gentlefolk of the gutter (in their chibi look, the chibi poses).
+# Batty swoops in screeching; flips upside down - hanging, dizzy - and puffs into fluff; flaps off up into the night.
+BA = '#8a8ad8'
+style('batty',
+      (M(rig(0, 1.0, 3.0, 25, 0, dz=-3.5), cmd(0, snd('entity.bat.takeoff', 0.9, 1.2)),
+         rig(12, 1.0, 0.5, 0, 0, 'out', 0.0), cycle(0, 12, ['wing_flap', 'idle_a'], 2), cmd(6, snd('entity.bat.ambient', 0.6, 1.3)),
+         rig(16, 1.0, 0.0, ease='io'), pose(16, 'screech'), cmd(16, snd('entity.bat.ambient', 0.9, 1.6), burst(dust(BA, 0.8), 1.0, 10, 0.1)),
+         pose(26, 'happy'), face(26, 'happy'), pose(34, 'idle_a'), rig(36, 1.0)), 36),
+      (M(rig(0, 1.0), pose(0, 'hurt'), face(0, 'hurt'), cmd(0, snd('entity.bat.hurt', 0.9, 1.0)), pose(6, 'tired'),
+         rig(18, 1.0, 1.2, 180, 0, 'io'), cmd(18, snd('entity.bat.ambient', 0.6, 0.7)), [b for t in (20, 26, 32) for b in cmd(t, puff('minecraft:crit', 2.2, 0.3, 4, 0))],
+         rig(34, 1.0, 1.2, 180, 20), rig(44, 0.0, 1.0, 180, 20, 'in'), cmd(42, puff('minecraft:white_ash', 1.0, 0.4, 20, 0.02), puff(dust(BA, 0.6), 1.0, 0.3, 10))), 44),
+      (M(rig(0, 1.0), pose(0, 'happy'), say(0, '(Batty squeaks a goodbye and flutters off into the dark)'), cmd(0, snd('entity.bat.ambient', 0.7, 1.4)),
+         rig(8, 1.0), cycle(8, 30, ['wing_flap', 'idle_a'], 2), rig(30, 0.6, 5.0, -20, 0, 'in', 4.0),
+         [b for t in (8, 14, 20, 26) for b in cmd(t, snd('entity.bat.takeoff', 0.5, 1.3))], rig(31, 0.0, 5.0, ease='step')), 31))
+
+# Eggbert hatches - a wobble, a crack, POP; wobbles over and cracks, goo spilling; rolls himself home.
+style('eggbert',
+      (M(rig(0, 0.55), pose(0, 'tired'), wobble(0, 12, 2, 12, 0.55), cmd(0, snd('entity.turtle.egg_crack', 0.9, 1.0)), cmd(6, snd('entity.turtle.egg_crack', 0.9, 1.2), puff('minecraft:egg_crack', 0.4, 0.3, 6, 0)),
+         rig(16, 1.15, 0.2, ease='back'), pose(16, 'jump'), cmd(16, snd('entity.turtle.egg_hatch', 1.0, 1.0), burst(itm('egg'), 0.6, 10, 0.15, 0.2), puff('minecraft:egg_crack', 0.6, 0.4, 12, 0)),
+         rig(22, 1.0, 0, ease='io'), pose(22, 'happy'), face(22, 'happy'), pose(32, 'idle_a'), rig(34, 1.0)), 34),
+      (M(rig(0, 1.0), pose(0, 'hurt'), face(0, 'hurt'), cmd(0, snd('entity.turtle.hurt', 0.8, 1.4)), wobble(4, 20, 4, 15),
+         rig(30, 1.0, -0.1, 88, 0, 'in'), cmd(30, snd('entity.turtle.egg_crack', 1.0, 0.7), puff('minecraft:egg_crack', 0.3, 0.4, 14, 0), puff('minecraft:item_slime', 0.2, 0.4, 10, 0)),
+         rig(40, 1.0, -0.1, 88), rig(50, 0.0, -0.1, 88, ease='in'), cmd(48, burst(itm('egg'), 0.3, 8, 0.1, 0.15))), 50),
+      (M(rig(0, 1.0), pose(0, 'goo_throw_up'), say(0, '(Eggbert waves a claw - and rolls himself home, wobbling)'), cmd(0, snd('entity.turtle.ambient_land', 0.6, 1.4)),
+         pose(10, 'tired'), rig(12, 1.0), rig(16, 0.8, 0, 90, 0, 'io'), rig(36, 0.8, 0, 90 + 720, 0, 'lin', 5.0),
+         cmd(20, puff('minecraft:item_slime', 0.1, 0.2, 3)), cmd(28, puff('minecraft:item_slime', 0.1, 0.2, 3)), rig(37, 0.0, 0, 90, 0, 'step', 5.0)), 37))
+
+# The Count: a dapper gentleman, hat and cane. A conjurer's puff, a hop and a tip of the hat; topples over stiff as a plank; tips
+# his hat, strolls off swinging his cane, and vanishes in a twirl of stage smoke.
+style('count',
+      (M(rig(0, 0.0), pose(0, 'cane_up'), cmd(0, snd('entity.evoker.prepare_summon', 0.5, 1.6), puff('minecraft:white_smoke', 1.0, 0.5, 30, 0.04), puff('minecraft:crit', 1.2, 0.4, 10, 0.1)),
+         rig(4, 1.0, 0.0, ease='back'), cmd(4, snd('block.note_block.chime', 0.7, 1.2)), hops(6, 1, 6, 0.3), pose(12, 'tip_hat'), face(12, 'happy'),
+         cmd(13, snd('item.armor.equip_leather', 0.6, 1.4)), pose(24, 'cane'), pose(32, 'idle_a'), rig(34, 1.0)), 34),
+      (M(rig(0, 1.0), pose(0, 'hurt'), face(0, 'hurt'), cmd(0, snd('entity.player.hurt', 0.6, 0.9)), pose(6, 'tired'),
+         rig(16, 1.0, 0, -6, ease='io'), rig(28, 1.0, 0, -90, 0, 'in'), cmd(28, snd('block.wood.fall', 1.0, 0.8), burst(dust('#c8c8c8', 0.9), 0.1, 12, 0.12)),
+         rig(40, 1.0, 0, -90), rig(50, 0.0, 0, -90, ease='in'), cmd(48, puff('minecraft:white_smoke', 0.3, 0.4, 14, 0.02))), 50),
+      (M(rig(0, 1.0), pose(0, 'tip_hat'), face(0, 'happy'), say(0, '"Good day to you. Do mind the gutters."'), cmd(0, snd('item.armor.equip_leather', 0.6, 1.2)),
+         rig(10, 1.0, 0, 0, 180, 'io'), cycle(10, 28, ['walk_0', 'cane', 'walk_2', 'cane_up'], 3), rig(28, 1.0, 0, 0, 180, 'lin', 2.5),
+         rig(34, 0.0, 0.2, 0, 540, 'in', 2.5), cmd(31, snd('entity.evoker.prepare_summon', 0.4, 1.8)), spiral(28, 34, 'minecraft:white_smoke', 0.2, 2.0, 0.6, 1.5, 4),
+         cmd(34, puff('minecraft:crit', 1.0, 0.4, 10, 0.1))), 34))
+
+# ---- The Sky Buddies: Sunny, Snooze (and Twinkle) and Nimbus. Float down out of the sky on a sunbeam and twinkles; the sun sets
+#      on them as Nimbus drizzles; up they go, past a rainbow.
+SK = '#ffd04a'
+style('sky',
+      (M(rig(0, 1.0, 6.0), pose(0, 'forecast_a'), cmd(0, snd('block.beacon.power_select', 0.6, 1.6), column('minecraft:end_rod', 6.0, 10, 0.2)),
+         rig(24, 1.0, 0.0, ease='out'), cmd(8, fall('minecraft:firework', 5.0, 6, 0.05, 0.5)), cmd(14, puff('minecraft:falling_water', 3.0, 0.6, 6, 0)),
+         pose(24, 'forecast_b'), cmd(24, snd('block.amethyst_block.chime', 0.7, 1.6), ring(dust(SK, 1.2), 0.1, 1.2, 14)),
+         pose(30, 'happy'), face(30, 'happy'), pose(40, 'wave_a'), rig(48, 1.0), pose(48, 'idle_a')), 50),
+      (M(rig(0, 1.0), pose(0, 'hurt'), face(0, 'hurt'), cmd(0, snd('entity.player.hurt', 0.5, 1.8)), pose(8, 'drizzle'), cmd(8, rain('minecraft:falling_water', 2.4, 0.5, 12)),
+         cmd(14, rain('minecraft:falling_water', 2.4, 0.5, 12), snd('weather.rain', 0.4, 1.4)), pose(20, 'tired'), cmd(20, rain('minecraft:falling_water', 2.4, 0.5, 12)),
+         rig(22, 1.0), rig(46, 0.0, -0.8, 10, 0, 'in'), cmd(24, puff(fade(SK, '#3a3a8a', 1.2), 1.0, 0.6, 16)), cmd(34, puff(fade('#ff8a4a', '#2a2a6a', 1.2), 0.8, 0.6, 16)),
+         cmd(44, puff('minecraft:firework', 0.6, 0.4, 4, 0))), 46),
+      (M(rig(0, 1.0), pose(0, 'wave_b'), face(0, 'happy'), say(0, 'Sunny: "Same time tomorrow!" - Nimbus: ":3" - Snooze: "...zzz."'), cmd(0, snd('block.note_block.chime', 0.6, 1.4)),
+         pose(14, 'lull_a'), rig(16, 1.0), rig(40, 0.3, 7.0, 0, 0, 'in'),
+         [b for i, c in enumerate(RAINBOW) for b in cmd(18 + i, ring(dust(c, 1.0), 2.0 + i * 0.15, 1.6 - i * 0.12, 20))],
+         cmd(30, snd('block.amethyst_block.chime', 0.6, 2.0)), rig(41, 0.0, 7.0, ease='step')), 41))
+
+
+# ---- The 8-bit trio: sprites out of an old cartridge. Everything steps - no smooth motion - to chip-tune blips.
+def bits(t0, notes, vol=0.6):
+    """a chiptune: (dt, pitch) blips on the bit note"""
+    return flatten(*[cmd(t0 + dt, snd('block.note_block.bit', vol, p)) for dt, p in notes])
+
+
+UP = [(0, 1.0), (2, 1.26), (4, 1.5), (6, 2.0)]
+DOWN = [(0, 1.5), (3, 1.19), (6, 0.94), (9, 0.75), (12, 0.5)]
+# 8-Bit Emma: drops in from the top of the screen and lands stomping; the old game-over hop, and down off the bottom of the screen;
+# a power-up flash and she warps out.
+style('pxemma',
+      (M(rig(0, 1.0, 4.0), pose(0, 'stomp_0'), rig(2, 1.0, 3.0, ease='step'), rig(4, 1.0, 2.0, ease='step'), rig(6, 1.0, 1.0, ease='step'), rig(8, 1.0, 0.0, ease='step'),
+         cycle(8, 26, ['stomp_2', 'stomp_4', 'stomp_6', 'stomp_8'], 4), cmd(8, burst(dust('#ff6ac8', 1.4), 0.1, 8, 0.15)), bits(0, [(0, 2.0), (2, 1.5), (4, 1.0), (8, 0.7)]),
+         bits(26, UP), cycle(26, 36, ['idle_0', 'idle_2'], 5), rig(36, 1.0), pose(36, 'idle_a')), 38),
+      (M(rig(0, 1.0), pose(0, 'rest_0'), bits(0, [(0, 2.0)]), rig(10, 1.0), rig(11, 1.0, 1.0, ease='step'), rig(14, 1.0, 1.4, ease='step'), rig(18, 1.0, 1.0, ease='step'),
+         rig(21, 1.0, 0.0, ease='step'), rig(24, 1.0, -1.0, ease='step'), rig(27, 1.0, -2.0, ease='step'), rig(30, 0.0, -2.0, ease='step'), bits(14, DOWN),
+         cmd(30, puff(dust('#ff6ac8', 1.2), 0.2, 0.3, 8))), 30),
+      (M(rig(0, 1.0), say(0, 'GAME SAVED. Press START to continue!'), cycle(0, 21, ['power_0', 'power_1', 'power_2', 'power_3', 'power_4', 'power_5', 'power_6'], 3),
+         bits(0, [(0, 1.0), (3, 1.5), (6, 2.0), (9, 1.5), (12, 2.0)]), cmd(12, burst(dust('#ffe0f4', 1.4), 1.0, 12, 0.15)),
+         rig(21, 1.0), rig(23, 0.75, ease='step'), rig(25, 0.5, ease='step'), rig(27, 0.25, ease='step'), rig(29, 0.0, ease='step'), bits(21, UP, 0.7)), 29))
+# 8-Bit Leo: beamed in down a column of blue pixels, flickering into place, shield up; the hurt-flicker, on and off, until he's gone;
+# a sword flourish and he dashes off the edge of the screen.
+style('pxleo',
+      (M(rig(0, 0.0), pose(0, 'block_0'), cmd(0, column(dust('#4ab0ff', 1.6), 3.0, 8, 0.1)), bits(0, [(0, 0.8), (1, 1.0), (2, 1.2), (3, 1.4)]),
+         [b for t in range(4, 16, 2) for b in rig(t, 1.0 if (t // 2) % 2 else 0.0, ease='step')], rig(16, 1.0, ease='step'),
+         cycle(16, 28, ['block_2', 'block_4', 'block_6'], 4), bits(16, [(0, 1.5), (2, 2.0)]), rig(30, 1.0), pose(30, 'idle_a')), 32),
+      (M(rig(0, 1.0), pose(0, 'rest_0'), bits(0, [(0, 0.6), (2, 0.5)]),
+         [b for t in range(4, 32, 2) for b in rig(t, 0.0 if (t // 2) % 2 else 1.0, ease='step')], rig(32, 0.0, ease='step'), bits(20, DOWN),
+         cmd(32, column(dust('#4ab0ff', 1.0), 1.6, 5, 0.1))), 32),
+      (M(rig(0, 1.0), say(0, 'Quest log updated. See you next level!'), cycle(0, 18, ['slash_0', 'slash_2', 'slash_4', 'slash_6', 'slash_8'], 3),
+         bits(0, [(0, 2.0), (6, 1.5)]), rig(18, 1.0), cycle(18, 30, ['walk_0', 'walk_2', 'walk_4', 'walk_6'], 2),
+         [b for i, t in enumerate(range(20, 31, 2)) for b in rig(t, 1.0, 0, 0, 0, 'step', 1.2 * (i + 1))], rig(31, 0.0, 0, 0, 0, 'step', 7.2), bits(20, UP)), 31))
+# 8-Bit Cecil: a hex circle of purple pixels winds up, and he's there; bursts into pixels; hexes himself small, smaller - blip.
+CEX = '#b070ff'
+style('pxcecil',
+      (M(rig(0, 0.0), pose(0, 'hex_0'), [b for i in range(8) for b in cmd(i * 2, ring(dust(CEX, 1.4), 0.1 + i * 0.25, 1.0, 8, a0=i * 0.4))],
+         bits(0, [(0, 1.0), (4, 1.19), (8, 1.5), (12, 1.78)]), rig(16, 1.0, ease='step'), cmd(16, burst(dust(CEX, 1.6), 1.0, 12, 0.2)),
+         cycle(16, 30, ['hex_2', 'hex_4', 'hex_6', 'hex_8'], 3), rig(32, 1.0), pose(32, 'idle_a')), 34),
+      (M(rig(0, 1.0), pose(0, 'rest_0'), bits(0, [(0, 0.7), (3, 0.6)]), pose(8, 'rest_1'), rig(14, 1.0),
+         rig(15, 0.0, ease='step'), cmd(15, burst(dust(CEX, 1.8), 1.0, 16, 0.3, 0.2), burst(dust('#2a0a4a', 1.4), 0.6, 12, 0.22, 0.3)), bits(15, DOWN)), 30),
+      (M(rig(0, 1.0), say(0, 'Spell complete. Reloading... later!'), cycle(0, 18, ['attack_0', 'hex_2', 'hex_4', 'hex_6', 'hex_8'], 3),
+         bits(0, [(0, 1.5), (3, 1.78), (6, 2.0)]), rig(18, 1.0), rig(21, 0.6, ease='step'), rig(24, 0.3, ease='step'), rig(27, 0.1, ease='step'), rig(30, 0.0, ease='step'),
+         cmd(27, ring(dust(CEX, 1.0), 0.6, 0.3, 6)), bits(21, [(0, 1.0), (3, 1.5), (6, 2.0), (9, 0.5)])), 30))
+
+# ---- The Doodle Mob: Kettle's crayon dragon. Scribbled into being, stroke by stroke, and a puff of crayon fire; scribbled out;
+#      flaps off up the page in a crayon trail.
+style('dragon',
+      (M(rig(0, 0.0), cmd(0, snd('ui.cartography_table.take_result', 0.8, 1.2), zig(dust(CRAYON[3], 0.8), 0.1, 1.2, 0.8, 5, 1)),
+         rig(4, 0.35, ease='step'), cmd(4, zig(dust(CRAYON[5], 0.8), 0.3, 1.8, 0.7, 5, 3)), rig(8, 0.7, ease='step'), cmd(8, snd('ui.cartography_table.take_result', 0.8, 1.4), zig(dust(CRAYON[1], 0.8), 0.2, 2.0, 0.9, 6, 5)),
+         rig(12, 1.0, ease='step'), pose(12, 'happy'), face(12, 'happy'), pose(16, 'breathe_up'), pose(20, 'breathe'),
+         cmd(20, snd('entity.ender_dragon.growl', 0.25, 1.9), burst(dust(CRAYON[1], 1.2), 1.4, 8, 0.12), puff('minecraft:flame', 1.4, 0.2, 5, 0.03)), pose(30, 'idle_a'), rig(32, 1.0)), 32),
+      (M(rig(0, 1.0), pose(0, 'hurt'), face(0, 'hurt'), cmd(0, snd('entity.player.hurt', 0.5, 1.8)), pose(6, 'tired'), rig(10, 1.0),
+         cmd(10, snd('ui.cartography_table.take_result', 0.9, 0.8), zig(dust('#2a2a2a', 0.9), 0.1, 1.8, 0.8, 7, 2)), rig(14, 0.75, ease='step'),
+         cmd(16, zig(dust('#2a2a2a', 0.9), 0.1, 1.6, 0.8, 7, 4)), rig(20, 0.5, ease='step'), cmd(22, snd('ui.cartography_table.take_result', 0.9, 0.7), zig(dust('#2a2a2a', 0.9), 0.1, 1.2, 0.7, 6, 6)),
+         rig(26, 0.25, ease='step'), rig(32, 0.0, ease='step'), cmd(32, puff(dust('#6a6a6a', 0.7), 0.4, 0.3, 8))), 32),
+      (M(rig(0, 1.0), pose(0, 'happy'), say(0, '(the Doodle Mob gives a crayon roar - rawr! - and flaps off up the page)'), cmd(0, snd('entity.ender_dragon.growl', 0.2, 2.0)),
+         rig(8, 1.0), cycle(8, 34, ['flap_0', 'flap_1'], 3), rig(34, 0.5, 6.0, -25, 0, 'in', 3.0),
+         [b for i, t in enumerate(range(10, 34, 4)) for b in cmd(t, snd('entity.ender_dragon.flap', 0.4, 1.6), ring(dust(CRAYON[i % 6], 0.9), 0.4 + i * 0.9, 0.4, 6))],
+         rig(35, 0.0, 6.0, ease='step')), 35))
+
+# ---- The Eraser: hops in, bouncy, crumbs flying; rubs itself out, shrinking to crumbs; boings off home, squeaking.
+CRUMB = 'minecraft:item{item:{id:"minecraft:paper",components:{"minecraft:item_model":"bm:er_crumb_i"}}}'
+style('eraser',
+      (M(rig(0, 1.0, 0, 0, 0, dz=-4.0), hops(0, 4, 5, 0.6, -4.0, 0.0), cycle(0, 20, ['hop_up', 'hop'], 5),
+         [b for t in (5, 10, 15, 20) for b in cmd(t, snd('entity.slime.jump_small', 0.6, 1.6), puff(CRUMB, 0.1, 0.2, 3, 0.05))],
+         pose(20, 'slam'), cmd(20, snd('block.wool.place', 0.9, 0.8), burst(CRUMB, 0.1, 8, 0.12, 0.2)), pose(28, 'happy'), face(28, 'happy'), pose(36, 'idle_a'), rig(38, 1.0)), 38),
+      (M(rig(0, 1.0), pose(0, 'wince'), face(0, 'hurt'), cmd(0, snd('entity.slime.hurt_small', 0.8, 1.4)), cycle(6, 40, ['rub_0', 'rub_1'], 3), rig(6, 1.0),
+         [b for t in range(8, 40, 4) for b in cmd(t, snd('block.wool.hit', 0.6, 1.6), puff(CRUMB, 0.4, 0.3, 4, 0.08))],
+         rig(40, 0.1, -0.05, ease='io'), rig(44, 0.0, ease='in'), cmd(44, burst(CRUMB, 0.1, 10, 0.1, 0.15))), 44),
+      (M(rig(0, 1.0), pose(0, 'happy'), say(0, '(the Eraser squeaks goodbye - squee! - and boings off home)'), cmd(0, snd('entity.slime.jump_small', 0.7, 1.8)),
+         rig(8, 1.0, 0, 0, 180, 'io'), hops(8, 5, 5, 0.9, 0.0, 6.0, spin=180), cycle(8, 33, ['hop_up', 'hop'], 5),
+         [b for t in (13, 18, 23, 28, 33) for b in cmd(t, snd('entity.slime.jump_small', 0.5, 1.8))], rig(34, 0.0, 0, 0, 180, 'step', 6.0)), 34))
+
+# ---- The Cursor: a living mouse pointer. Clicked into being; freezes, hourglass, blue-screen; drags itself off the screen.
+CU = '#cfe8ff'
+style('cursor',
+      (M(rig(0, 0.0), cmd(0, snd('ui.button.click', 0.9, 1.6)), rig(3, 0.0), rig(4, 0.5, ease='step'), cmd(4, ring(dust(CU, 0.8), 0.6, 0.5, 8)),
+         rig(6, 0.5), rig(7, 1.0, ease='step'), cmd(7, snd('ui.button.click', 0.9, 2.0), ring(dust('#ffffff', 1.0), 0.8, 0.8, 12)),
+         pose(8, 'click'), rig(12, 1.0), pose(12, 'select'), face(12, 'happy'), pose(20, 'wave_a'), rig(28, 1.0), pose(28, 'idle_a')), 30),
+      (M(rig(0, 1.0), pose(0, 'wait_0'), face(0, 'hurt'), cmd(0, snd('block.note_block.bass', 0.8, 0.5)),
+         pose(6, 'wait_1'), pose(12, 'wait_0'), pose(18, 'wait_1'), cmd(18, snd('block.note_block.bass', 0.8, 0.5)),
+         rig(24, 1.0), rig(25, 1.0, 0, 0, 90, ease='step'), cmd(25, puff(dust('#1a3aff', 1.4), 1.0, 0.4, 20)),
+         rig(26, 1.0, ease='step'), rig(28, 0.6, ease='step'), rig(30, 0.3, ease='step'), rig(32, 0.0, ease='step'),
+         cmd(32, snd('block.beacon.deactivate', 0.8, 1.6), ring(dust('#1a3aff', 1.0), 0.6, 0.6, 12))), 32),
+      (M(rig(0, 1.0), pose(0, 'wave_b'), face(0, 'happy'), say(0, 'Logging off. Double-click me anytime!'),
+         pose(10, 'drag_0'), cmd(10, snd('ui.button.click', 0.7, 1.4)), pose(14, 'drag_1'),
+         rig(14, 1.0), rig(26, 1.0, 3.5, ease='in'), cmd(18, column(dust(CU, 0.7), 2.5, 8)),
+         rig(27, 0.0, 3.5, ease='step'), cmd(27, snd('ui.button.click', 0.8, 2.0))), 27))
+
+# ---- The Ink Blot: a drop of ink falls and SPLATS, and pulls itself together; spreads out into a flat puddle; flicks itself up
+#      into the air and rains back down as drips.
+INK = dust('#14142a', 1.3)
+style('inkblot',
+      (M(rig(0, 0.2, 3.5), rig(8, 0.2, 0.0, ease='in'), cmd(8, snd('entity.slime.squish', 0.9, 0.8), burst('minecraft:squid_ink', 0.2, 14, 0.15, 0.1), ring(INK, 0.05, 1.0, 14)),
+         rig(9, 1.2, -0.2, ease='step'), pose(9, 'splash'), rig(16, 1.0, 0, ease='back'), pose(16, 'wonder'), face(16, 'happy'), cmd(16, snd('block.honey_block.slide', 0.6, 1.4)),
+         pose(26, 'wonder_b'), pose(34, 'idle_a'), rig(36, 1.0)), 36),
+      (M(rig(0, 1.0), pose(0, 'hurt'), face(0, 'hurt'), cmd(0, snd('entity.slime.hurt', 0.8, 1.0)), pose(6, 'tired'), rig(10, 1.0),
+         rig(34, 0.0, -0.1, ease='io'), spread(10, 34, INK, 0.3, 1.6), cmd(14, snd('block.honey_block.slide', 0.8, 0.7)),
+         cmd(26, snd('entity.slime.squish', 0.7, 0.6)), cmd(36, puff('minecraft:squid_ink', 0.1, 0.6, 10, 0.0))), 38),
+      (M(rig(0, 1.0), pose(0, 'wave_b'), face(0, 'happy'), say(0, '(the Ink Blot waves a wobbly pod - then flicks itself up and away)'), cmd(0, snd('entity.slime.squish_small', 0.6, 1.3)),
+         pose(10, 'spike_up'), rig(12, 1.0, -0.1, ease='io'), pose(14, 'spike'), rig(22, 0.3, 4.0, 0, 0, 'out'), cmd(14, snd('entity.slime.jump', 0.8, 1.2), puff('minecraft:squid_ink', 0.4, 0.3, 8, 0.05)),
+         rig(23, 0.0, 4.0, ease='step'), cmd(24, rain(INK, 4.0, 0.4, 10)), cmd(30, rain('minecraft:squid_ink', 3.0, 0.5, 6))), 32))
+
+# ---- The Speech Bubble: POPS up like a comic panel, "!"; deflates with a long sigh and nods off; shouts its goodbye and pops.
+SB = '#ffd060'
+style('speech',
+      (M(rig(0, 0.0, 0.4), pose(0, 'alarm'), rig(6, 1.2, 0.2, ease='back'), rig(9, 1.0, 0.0, ease='io'), cmd(6, snd('entity.item.pickup', 0.9, 1.6), burst('minecraft:crit', 1.2, 10, 0.12)),
+         say(8, '!!! HI!! HELLO!!!'), pose(14, 'happy'), face(14, 'happy'), cmd(14, snd('entity.villager.yes', 0.5, 1.8)), pose(26, 'idle_a'), rig(28, 1.0)), 28),
+      (M(rig(0, 1.0), pose(0, 'awkward'), face(0, 'hurt'), cmd(0, snd('entity.villager.hurt', 0.6, 1.6)), pose(8, 'think'), say(8, '...'),
+         rig(10, 1.0), rig(36, 0.35, -0.1, 25, ease='io'), [b for t in range(12, 36, 4) for b in cmd(t, puff('minecraft:cloud', 1.0, 0.1, 2, 0.04))],
+         cmd(12, snd('block.fire.extinguish', 0.6, 1.8)), pose(30, 'sleep'), rig(46, 0.0, -0.1, 25, ease='in'), cmd(44, puff('minecraft:note', 0.6, 0.2, 2, 0))), 46),
+      (M(rig(0, 1.0), pose(0, 'shout_up'), say(0, 'OKAY BYE!!! ...talk soon? TALK SOON!!'), cmd(0, snd('entity.villager.celebrate', 0.6, 1.6)), pose(6, 'shout'), pose(14, 'shout_b'),
+         rig(16, 1.0), rig(22, 1.3, 0.1, ease='out'), rig(23, 0.0, 0.1, ease='step'),
+         cmd(23, snd('entity.item.pickup', 1.0, 2.0), snd('entity.firework_rocket.blast', 0.4, 2.0), burst('minecraft:poof', 1.2, 12, 0.1), burst(dust(SB, 1.0), 1.2, 10, 0.18))), 26))
+
+# ---- The Lightbringer: a herald of the Divine One. Glides down a beam of light, wings spread; kneels in prayer, feathers falling,
+#      and fades to a glow; blesses you and ascends on a pillar of light.
+LB, LB2 = '#ffe08a', '#fffaf0'
+FEATHER = 'minecraft:white_ash'
+style('lightbringer',
+      (M(rig(0, 1.0, 5.0), pose(0, 'wings_spread_up'), cmd(0, snd('block.beacon.activate', 0.7, 1.4), column('minecraft:end_rod', 7.0, 12, 0.15)),
+         rig(26, 1.0, 0.0, ease='out'), pose(12, 'wings_spread'), cmd(10, rain(FEATHER, 5.0, 0.8, 16)), cmd(20, column(dust(LB, 1.4), 4.0, 8, 0.25)),
+         cmd(26, snd('block.amethyst_block.resonate', 0.8, 1.2), ring(dust(LB2, 1.4), 0.05, 1.3, 20)), pose(28, 'bless_a'), face(28, 'happy'), pose(40, 'idle_a'), rig(42, 1.0)), 42),
+      (M(rig(0, 1.0), pose(0, 'hurt'), face(0, 'hurt'), cmd(0, snd('entity.allay.hurt', 0.7, 0.8)), pose(8, 'pray'), rig(14, 1.0, -0.3, ease='io'),
+         cmd(14, rain(FEATHER, 2.6, 0.7, 14)), cmd(22, puff(fade(LB, LB2, 1.2), 1.0, 0.5, 14)), rig(30, 1.0, -0.3), cmd(28, snd('block.beacon.deactivate', 0.8, 1.2)),
+         rig(50, 0.0, -0.3, ease='io'), cmd(34, rise('minecraft:end_rod', 0.6, 10, 0.04)), cmd(44, rise(dust(LB2, 1.0), 1.0, 10, 0.05))), 50),
+      (M(rig(0, 1.0), pose(0, 'bless'), face(0, 'happy'), say(0, 'Walk in the light. I will be watching over you.'), cmd(0, snd('block.amethyst_block.chime', 0.8, 1.4)),
+         pose(12, 'wings_spread_up'), pose(16, 'wings_spread'), rig(18, 1.0), rig(36, 0.6, 9.0, 0, 0, 'in'),
+         cmd(18, snd('block.beacon.power_select', 0.8, 1.6), column('minecraft:end_rod', 9.0, 14, 0.2)), cmd(24, rain(FEATHER, 4.0, 0.6, 18)), rig(37, 0.0, 9.0, ease='step')), 37))
+
+# ---- The Pale Dryad: rises out of the ground like a plant, and blooms; wilts, droops, and roots back down into the earth; a spore
+#      burst, and she comes apart into a swirl of pale leaves.
+PALE = 'minecraft:pale_oak_leaves'
+style('dryad',
+      (M(rig(0, 1.0, -2.2), pose(0, 'root_hold'), cmd(0, snd('block.moss.place', 1.0, 0.7), burst(blk('pale_moss_block'), 0.1, 16, 0.12, 0.2)),
+         rig(30, 1.0, 0.0, ease='io'), [b for t in range(2, 30, 6) for b in cmd(t, puff(blk('pale_moss_block'), 0.1, 0.5, 6, 0), snd('block.grass.place', 0.5, 0.8))],
+         pose(30, 'bloom_up'), pose(36, 'bloom'), face(36, 'happy'), cmd(36, snd('block.spore_blossom.place', 0.9, 1.2), rain('minecraft:falling_spore_blossom', 2.6, 0.8, 16)),
+         pose(46, 'idle_a'), rig(48, 1.0)), 48),
+      (M(rig(0, 1.0), pose(0, 'hurt'), face(0, 'hurt'), cmd(0, snd('block.big_dripleaf.tilt_down', 0.8, 0.8)), pose(8, 'tired'),
+         rig(24, 1.0, -0.1, 45, ease='io'), cmd(12, rain(PALE, 2.2, 0.6, 10)), cmd(20, rain(PALE, 2.0, 0.6, 10)), pose(26, 'root'),
+         rig(52, 1.0, -2.4, 45, ease='in'), [b for t in range(28, 52, 6) for b in cmd(t, puff(blk('rooted_dirt'), 0.1, 0.4, 6, 0), snd('block.rooted_dirt.break', 0.6, 0.7))]), 52),
+      (M(rig(0, 1.0), pose(0, 'spore_up'), say(0, 'Every seed comes home in the end. So do I. Mind the sprouts.'), cmd(0, snd('block.spore_blossom.break', 0.8, 1.0)),
+         pose(8, 'spore'), cmd(8, burst('minecraft:spore_blossom_air', 1.0, 14, 0.1, 0.1)), rig(14, 1.0), rig(34, 0.0, 0.6, 0, 360, 'in'),
+         spiral(14, 34, PALE, 0.2, 2.6, 0.5, 2.0, 3, 1.3), cmd(24, snd('block.azalea_leaves.fall', 0.8, 1.2)), cmd(34, rain('minecraft:falling_spore_blossom', 2.8, 0.8, 12))), 36))
+
+# ---- The Bound Sovereign: what's left of the Dread Sovereign, chained to whoever broke it - and somewhere in it, Aurel listens.
+#      Dragged up out of a crimson rift, chains rattling, a glint of gold in it; falls to its knees, the gold slips free, and it
+#      crumbles to ash; its chains draw it back down into the dark.
+SV = '#d0182e'
+style('sovereign',
+      (M(rig(0, 1.0, -2.6), pose(0, 'tired'), cmd(0, snd('block.chain.place', 1.0, 0.6), ring(dust(SV, 1.6), 0.05, 1.2, 16)), spread(0, 14, dust('#4a0010', 1.6), 0.6, 1.6),
+         [b for t in (4, 10, 16) for b in cmd(t, snd('block.chain.break', 0.8, 0.7), rise(dust(SV, 1.2), 0.2, 6, 0.06))],
+         rig(22, 1.0, 0.0, ease='io'), cmd(22, snd('entity.wither.ambient', 0.3, 0.7), puff('minecraft:soul_fire_flame', 1.6, 0.3, 8, 0.01)),
+         pose(26, 'slash_up'), cmd(30, 'particle minecraft:end_rod ~ ~2.6 ~ 0 0 0 0 1'), pose(34, 'idle_a'), rig(36, 1.0)), 36),
+      (M(rig(0, 1.0), pose(0, 'hurt'), cmd(0, snd('entity.wither.hurt', 0.5, 0.8), snd('block.chain.fall', 1.0, 0.8)), pose(8, 'tired'), rig(14, 1.0, -0.5, 12, ease='in'),
+         cmd(14, burst(dust(SV, 1.4), 0.4, 14, 0.12)), rig(26, 1.0, -0.5, 12), cmd(24, rise('minecraft:end_rod', 2.0, 3, 0.08, 0.1), snd('block.amethyst_block.chime', 0.6, 1.6)),
+         rig(44, 0.0, -0.8, 12, ease='in'), cmd(28, puff('minecraft:ash', 1.2, 0.5, 30, 0.01)), cmd(36, puff('minecraft:soul', 0.6, 0.4, 8, 0.02), snd('block.sand.fall', 0.8, 0.5))), 44),
+      (M(rig(0, 1.0), pose(0, 'tired'), say(0, '(it bows its head - and its chains draw it down, into the dark below)'), cmd(0, snd('block.chain.step', 0.8, 0.6)),
+         rig(10, 1.0), spread(10, 22, dust(SV, 1.4), 0.4, 1.4), rig(36, 1.0, -3.0, 0, 0, 'in'),
+         [b for t in (12, 20, 28) for b in cmd(t, snd('block.chain.break', 0.8, 0.6))], cmd(36, puff('minecraft:soul_fire_flame', 0.2, 0.4, 10, 0.02))), 36))
+
+# ---- Vexis, the Unlinked: one Vorn, alone in its own head, curious about everything. A teleport shimmer in hive-green; its gravity
+#      fails it, it floats up, and bursts into star dust; a beam takes it home.
+VX = '#7aff6a'
+style('vexis',
+      (M(rig(0, 0.0), pose(0, 'well'), cmd(0, snd('block.respawn_anchor.charge', 0.6, 1.6), column(dust(VX, 1.2), 2.6, 8, 0.3)),
+         [b for t in range(0, 14, 2) for b in rig(t + 1, 0.2 + t * 0.06 + (0.15 if t % 4 else 0), ease='step')],
+         cmd(6, puff('minecraft:electric_spark', 1.2, 0.5, 14, 0.1)), rig(14, 1.0, ease='back'),
+         cmd(14, snd('block.beacon.power_select', 0.7, 1.8), ring(dust(VX, 1.2), 0.05, 1.2, 16)), pose(18, 'happy'), face(18, 'happy'), pose(30, 'idle_a'), rig(32, 1.0)), 32),
+      (M(rig(0, 1.0), pose(0, 'hurt'), face(0, 'hurt'), cmd(0, snd('entity.shulker.hurt', 0.7, 1.4)), pose(8, 'tired'),
+         rig(30, 1.0, 1.2, -30, 25, 'io'), cmd(10, puff('minecraft:electric_spark', 1.0, 0.4, 10, 0.05)), cmd(20, snd('block.beacon.deactivate', 0.7, 1.4)),
+         rig(32, 0.0, 1.3, -30, 25, 'step'), cmd(32, burst('minecraft:end_rod', 2.2, 16, 0.12, 0.15), burst(dust(VX, 1.0), 2.2, 12, 0.2, 0.2), snd('entity.firework_rocket.twinkle', 0.8, 0.8))), 36),
+      (M(rig(0, 1.0), pose(0, 'happy'), say(0, '"Curious. All of it. I will return." (it tilts its head - and a beam takes it up)'), cmd(0, snd('entity.shulker.ambient', 0.6, 1.6)),
+         rig(12, 1.0), cmd(12, column(dust(VX, 1.0), 8.0, 14, 0.4), snd('block.beacon.activate', 0.7, 1.8)), rig(28, 0.5, 7.0, 0, 180, 'in'),
+         cmd(20, puff('minecraft:electric_spark', 2.0, 0.4, 10, 0.1)), rig(29, 0.0, 7.0, ease='step')), 29))
+
+# ---- The Mireling: a young Dread Mire, creepy but endearing. Gets up out of a bubbling dread puddle; melts into goop, its puddle
+#      spreading; dives head-first back into its puddle - gloop - and the puddle closes over.
+MR = '#e0384a'
+GOO = dust('#5a0a18', 1.4)
+style('mireling',
+      (M(rig(0, 1.0, -1.3), pose(0, 'getup'), cmd(0, snd('block.mud.place', 1.0, 0.6), ring(GOO, 0.05, 1.0, 14)), spread(0, 16, GOO, 0.5, 1.2),
+         [b for t in (2, 8, 14) for b in cmd(t, rise(dust(MR, 1.0), 0.1, 4, 0.04), snd('entity.slime.squish', 0.5, 0.5))],
+         rig(18, 1.0, 0.0, ease='out'), pose(20, 'happy_b'), face(20, 'happy'), cmd(20, snd('entity.slime.squish_small', 0.7, 1.2)), pose(32, 'idle_a'), rig(34, 1.0)), 34),
+      (M(rig(0, 1.0), pose(0, 'hurt'), face(0, 'hurt'), cmd(0, snd('entity.slime.hurt', 0.8, 0.6)), pose(6, 'tired'), rig(10, 1.0),
+         rig(36, 0.2, -0.25, ease='io'), spread(10, 36, GOO, 0.4, 1.8), cmd(14, puff('minecraft:item_slime', 0.4, 0.3, 6)),
+         cmd(24, snd('block.mud.break', 0.8, 0.6), puff(dust(MR, 1.0), 0.3, 0.4, 10)), rig(42, 0.0, -0.25, ease='in'), cmd(42, puff('minecraft:smoke', 0.1, 0.6, 8, 0.0))), 42),
+      (M(rig(0, 1.0), pose(0, 'happy_b'), say(0, '(it gurgles at you, happily - and slips back into its puddle)'), cmd(0, snd('entity.slime.squish_small', 0.6, 1.0)),
+         cmd(6, ring(GOO, 0.05, 1.0, 14)), pose(10, 'lash_up'), rig(12, 1.0, 0.3, -10, ease='out'), rig(22, 0.6, -2.0, 70, 0, 'in'),
+         cmd(20, snd('block.mud.place', 1.0, 0.7), burst(GOO, 0.1, 12, 0.15, 0.2)), rig(23, 0.0, -2.0, 70, ease='step'), spread(22, 30, GOO, 0.6, 0.2)), 30))
+
+# ---- The Keeper of Bonds: a spirit woven from the threads of every bond you've made. Woven up out of coloured threads, and bows;
+#      its threads unravel and fall away; a bow, a knot tied in the air, and it unravels upward into light.
+KE = '#ffd6f0'
+THREADS = ('#ffd6f0', '#a8e0ff', '#ffe8a8', '#c8a8ff', '#a8ffd0')
+style('keeper',
+      (M(rig(0, 0.3), pose(0, 'weave_hold'), cmd(0, snd('block.note_block.harp', 0.6, 1.0)),
+         [b for i, c in enumerate(THREADS) for b in spiral(i * 2, i * 2 + 18, dust(c, 0.6), 0.0, 2.6, 0.9, 3.0, 1)],
+         [b for i, p in enumerate((1.0, 1.26, 1.5, 2.0)) for b in cmd(6 + i * 4, snd('block.note_block.harp', 0.6, p))],
+         rig(26, 1.0, 0, ease='io'), pose(26, 'rise'), pose(34, 'bow'), face(34, 'happy'), cmd(34, burst(dust(KE, 1.0), 1.4, 12, 0.06)), pose(44, 'idle_a'), rig(46, 1.0)), 46),
+      (M(rig(0, 1.0), pose(0, 'hurt'), face(0, 'hurt'), cmd(0, snd('block.wool.break', 0.8, 1.2)), pose(8, 'tired'), rig(12, 1.0, 0, 8),
+         [b for i, c in enumerate(THREADS) for b in spiral(14 + i * 2, 40, dust(c, 0.6), 2.4, 0.1, 0.6, -2.0, 1, 1.6)],
+         cmd(20, snd('block.note_block.harp', 0.5, 0.8)), cmd(30, snd('block.note_block.harp', 0.5, 0.6)), rig(46, 0.0, -0.2, 8, ease='io')), 46),
+      (M(rig(0, 1.0), pose(0, 'bow'), face(0, 'happy'), say(0, 'Every thread holds. Even this one. (it ties a little knot in the air)'), cmd(0, snd('block.note_block.chime', 0.6, 1.2)),
+         pose(14, 'weave_up'), pose(18, 'weave'), cmd(18, ring(dust(KE, 1.2), 1.4, 0.3, 8), snd('block.note_block.harp', 0.6, 1.5)), rig(22, 1.0),
+         rig(42, 0.0, 2.4, 0, 0, 'in'), [b for i, c in enumerate(THREADS) for b in spiral(22 + i, 42, dust(c, 0.6), 0.2, 4.0, 0.7, 2.0, 1, 0.2)],
+         cmd(42, snd('block.note_block.chime', 0.7, 2.0), puff('minecraft:end_rod', 3.6, 0.2, 6, 0.02))), 42))
+
+# ---- The Rat King: he keeps count of every bond. A whistle, coins raining on him, a decree; topples back onto a heap of coins that
+#      scatters; a mock bow, a flipped coin, and he sinks back down to his Counting House - as above, so below.
+style('ratking',
+      (M(rig(0, 1.0, -0.6), pose(0, 'whistle_a'), cmd(0, snd('entity.player.levelup', 0.4, 0.6)), pose(4, 'whistle'), cmd(4, snd('block.note_block.flute', 0.8, 1.6)),
+         rig(12, 1.0, 0.0, ease='out'), cmd(6, rain(GOLD, 3.0, 0.8, 16)), cmd(12, rain(GOLD, 3.0, 0.8, 16), snd('block.chain.place', 0.6, 2.0)),
+         pose(14, 'decree_up'), pose(18, 'decree'), face(18, 'happy'), say(18, 'Make way! The King has come to count you.'), cmd(18, snd('entity.villager.celebrate', 0.6, 0.6), burst('minecraft:wax_on', 2.0, 10, 0.1)),
+         pose(34, 'idle_a'), rig(36, 1.0)), 36),
+      (M(rig(0, 1.0), pose(0, 'hurt'), face(0, 'hurt'), cmd(0, snd('entity.player.hurt', 0.7, 0.7)), pose(8, 'tired'), rig(14, 1.0, 0, -8, ease='io'),
+         rig(28, 1.0, -0.25, -84, 0, 'in'), cmd(28, snd('block.chain.fall', 1.0, 1.4), burst(GOLD, 0.3, 16, 0.2, 0.25), snd('entity.item.pickup', 0.8, 0.6)),
+         rig(40, 1.0, -0.25, -84), rig(50, 0.0, -0.25, -84, ease='in'), cmd(48, burst('minecraft:wax_on', 0.3, 8, 0.06), puff('minecraft:poof', 0.3, 0.4, 8, 0.02))), 50),
+      (M(rig(0, 1.0), pose(0, 'bow'), say(0, 'Your debts are noted. ...Kidding. Mostly.'), cmd(0, snd('entity.villager.ambient', 0.6, 0.6)),
+         pose(12, 'cut_a'), cmd(14, rise(GOLD, 1.6, 1, 0.35, 0.0), snd('block.chain.place', 0.6, 2.0)), pose(18, 'cut'), rig(20, 1.0),
+         rig(36, 1.0, -3.0, 0, 0, 'in'), spiral(20, 36, 'minecraft:wax_on', 1.8, 0.0, 0.6, 2.0, 2), cmd(36, snd('block.chain.step', 0.8, 0.7), rain(GOLD, 0.4, 0.6, 8))), 36))
+
+# ---- The Glitch: the leftover pixels of three sprites too many. Tears into view, jittering; segfaults - stutter, freeze, crash; rewinds
+#      itself out of existence, blip by blip.
+GL = '#ff3cc8'
+JIT = [(1, 0.6, 15), (2, 1.2, -20), (3, 0.3, 30), (4, 0.9, -10), (6, 0.0, 0), (7, 1.1, 25), (8, 0.7, -15), (10, 1.0, 0)]
+style('glitch',
+      (M(rig(0, 0.0), [b for t, k, s in JIT for b in rig(t, k, 0, 0, s, 'step')], cycle(0, 10, ['jit_1', 'jit_2'], 1),
+         [b for t in (0, 3, 7) for b in cmd(t, snd('block.note_block.bit', 0.6, 0.5 + t * 0.2), puff(dust(GL, 1.2), 1.0, 0.5, 10, 0), puff('minecraft:electric_spark', 1.0, 0.4, 6, 0.1))],
+         pose(12, 'snap_l'), pose(16, 'snap_r'), face(16, 'happy'), cmd(16, snd('ui.button.click', 0.7, 0.6)), pose(26, 'idle_a'), rig(28, 1.0)), 28),
+      (M(rig(0, 1.0), pose(0, 'hurt'), face(0, 'hurt'), cmd(0, snd('block.note_block.bit', 0.8, 0.5)), pose(6, 'segfault'),
+         cycle(10, 28, ['stutter_0', 'stutter_1'], 1), [b for t in range(10, 28, 3) for b in cmd(t, snd('block.note_block.bit', 0.5, 0.5 + (t % 5) * 0.3))],
+         rig(28, 1.0), cmd(28, snd('block.note_block.bass', 0.9, 0.5)), rig(36, 1.0), rig(37, 0.0, ease='step'),
+         cmd(37, burst(dust(GL, 1.6), 1.0, 14, 0.25), burst(dust('#000000', 1.2), 1.0, 10, 0.2, 0.2), snd('block.note_block.bit', 0.9, 0.5))), 40),
+      (M(rig(0, 1.0), pose(0, 'rew'), say(0, '> process exited with code 0 (it rewinds itself, blip by blip, out of the world)'), cmd(0, snd('block.note_block.bit', 0.6, 2.0)),
+         rig(11, 1.0), [b for t, k, s in JIT[:-1] for b in rig(12 + (10 - t), k, 0, 0, -s, 'step')], rig(23, 0.0, ease='step'),
+         [b for t in (12, 15, 18, 21) for b in cmd(t, snd('block.note_block.bit', 0.6, 2.0 - (t - 12) * 0.15))], cmd(23, ring(dust(GL, 1.0), 1.0, 0.4, 8))), 24))
+
+# ---- The Cake: Queen Pearl always wanted someone to finish the cake. Pops up off the plate in confetti and sprinkles; its candle
+#      blows out and it slumps, frosting and all; a boop, and it whirls off in a sprinkle tornado.
+CK = '#ff9ccb'
+SPRINKLES = ('#ff4a8a', '#4ad8ff', '#ffe84a', '#8aff6a', '#ffffff')
+style('cake',
+      (M(rig(0, 0.0), pose(0, 'hop'), rig(6, 1.15, 0.1, ease='back'), rig(10, 1.0, 0, ease='io'),
+         cmd(6, snd('entity.firework_rocket.blast', 0.5, 1.8), snd('block.note_block.chime', 0.7, 1.4), [l for c in SPRINKLES for l in burst(dust(c, 0.9), 1.0, 4, 0.18, 0.25)]),
+         pose(12, 'sprinkle'), face(12, 'happy'), cmd(12, rain(dust(SPRINKLES[0], 0.7), 2.2, 0.6, 6), rain(dust(SPRINKLES[1], 0.7), 2.2, 0.6, 6), rain(dust(SPRINKLES[2], 0.7), 2.2, 0.6, 6)),
+         pose(22, 'boop'), cmd(22, snd('entity.item.pickup', 0.6, 1.8)), pose(30, 'idle_a'), rig(32, 1.0)), 32),
+      (M(rig(0, 1.0), pose(0, 'hurt'), face(0, 'hurt'), cmd(0, snd('block.cake.add_candle', 0.8, 0.6)), pose(8, 'tired'),
+         cmd(12, snd('block.candle.extinguish', 1.0, 1.0), rise('minecraft:smoke', 1.3, 6, 0.03, 0.05)), rig(14, 1.0),
+         rig(28, 0.9, -0.3, 15, ease='in'), cmd(28, snd('block.honey_block.slide', 0.8, 1.2), burst(dust(CK, 1.2), 0.2, 14, 0.12)),
+         rig(44, 0.0, -0.3, 15, ease='in'), cmd(40, puff(dust('#fff4f8', 1.0), 0.2, 0.4, 10))), 44),
+      (M(rig(0, 1.0), pose(0, 'boop'), face(0, 'happy'), say(0, 'I\'ll save you a slice! The BIG one!'), cmd(0, snd('entity.item.pickup', 0.6, 1.8)),
+         pose(10, 'hop'), rig(12, 1.0), rig(34, 0.0, 2.4, 0, 1080, 'in'),
+         [b for i, c in enumerate(SPRINKLES) for b in spiral(12 + i, 34, dust(c, 0.8), 0.0, 3.0, 0.9 - i * 0.1, 3.0, 1, 0.2)],
+         cmd(24, snd('block.note_block.chime', 0.6, 1.8)), cmd(34, snd('entity.firework_rocket.twinkle', 0.6, 1.6))), 34))
+
+# ---- The Sapling: it grows. Sprouts from a seed, stage by stage; wilts, drops its leaves, and shrinks back to a seed; scatters its
+#      seeds and burrows home, spinning down into the soil.
+style('sapling',
+      (M(rig(0, 0.08), cmd(0, snd('item.bone_meal.use', 0.9, 1.0), puff(blk('dirt'), 0.1, 0.2, 6, 0)), rig(6, 0.08),
+         rig(10, 0.35, ease='out'), cmd(10, puff('minecraft:happy_villager', 0.3, 0.3, 6, 0), snd('block.grass.place', 0.7, 1.4)), rig(16, 0.35),
+         rig(20, 0.7, ease='out'), cmd(20, puff('minecraft:happy_villager', 0.6, 0.4, 8, 0), snd('block.grass.place', 0.7, 1.2)), rig(26, 0.7),
+         rig(30, 1.0, ease='back'), cmd(30, puff('minecraft:composter', 1.0, 0.5, 12, 0), snd('item.bone_meal.use', 0.9, 1.3)), pose(32, 'seeds'), pose(42, 'idle_a'), rig(44, 1.0)), 44),
+      (M(rig(0, 1.0), pose(0, 'hurt'), cmd(0, snd('block.grass.break', 0.8, 0.8)), rig(8, 1.0), rig(26, 1.0, -0.05, 40, ease='io'),
+         cmd(10, rain(blk('azalea_leaves'), 1.6, 0.5, 10)), cmd(18, rain(blk('azalea_leaves'), 1.4, 0.5, 10), snd('block.azalea_leaves.fall', 0.7, 0.8)),
+         rig(44, 0.08, -0.05, 0, ease='io'), cmd(44, rise(itm('wheat_seeds'), 0.3, 1, 0.15, 0.0), snd('block.grass.place', 0.6, 0.6)), rig(50, 0.0, -0.1, ease='in')), 50),
+      (M(rig(0, 1.0), pose(0, 'seeds'), say(0, '(the Sapling waves a twig - and burrows back into the soil, to grow some more)'), cmd(0, snd('block.grass.hit', 0.7, 1.4)),
+         cmd(6, burst(itm('wheat_seeds'), 0.6, 10, 0.14, 0.25)), pose(14, 'idle_a'), rig(16, 1.0), rig(36, 1.0, -1.6, 0, 720, 'in'),
+         [b for t in range(16, 36, 4) for b in cmd(t, puff(blk('dirt'), 0.1, 0.3, 6, 0.0), snd('block.rooted_dirt.break', 0.5, 1.0))], rig(37, 0.0, -1.6, ease='step')), 37))
+
+# ---- The Spawner: a dungeon spawner's pilot light that only makes friends now. Its flame spins up inside the cage as the cage forms;
+#      the light sputters out and the cold cage tips over; it spawns itself away in a whirl of flame.
+style('spawner',
+      (M(rig(0, 0.0, 0, 0, 360), pose(0, 'spawn'), cmd(0, snd('block.trial_spawner.spawn_mob', 0.8, 1.2)), spiral(0, 16, 'minecraft:flame', 0.2, 1.2, 0.5, 3.0, 2),
+         rig(16, 1.0, 0, 0, 0, 'out'), cmd(16, snd('block.trial_spawner.detect_player', 0.7, 1.4), puff('minecraft:poof', 0.6, 0.4, 10, 0.03)),
+         pose(20, 'command'), face(20, 'happy'), cmd(20, puff('minecraft:trial_spawner_detection', 0.8, 0.4, 10, 0.02)), pose(30, 'idle_a'), rig(32, 1.0)), 32),
+      (M(rig(0, 1.0), pose(0, 'hurt'), cmd(0, snd('block.trial_spawner.hit', 0.9, 0.8)), pose(8, 'chew'), cmd(10, puff('minecraft:small_flame', 0.6, 0.15, 3, 0)),
+         cmd(16, snd('block.fire.extinguish', 0.8, 1.0), rise('minecraft:smoke', 0.8, 8, 0.04, 0.15)), rig(20, 1.0), rig(30, 0.95, -0.1, 0, 0, 'io'),
+         rig(40, 0.95, -0.1, 85, 0, 'in'), cmd(40, snd('block.chain.fall', 1.0, 0.7), burst(blk('spawner'), 0.3, 10, 0.12)),
+         rig(52, 0.0, -0.1, 85, ease='in'), cmd(50, puff('minecraft:smoke', 0.3, 0.4, 10, 0.01))), 52),
+      (M(rig(0, 1.0), pose(0, 'command'), say(0, '(its pilot light flickers a cheery goodbye - and it spawns itself away)'), cmd(0, snd('block.trial_spawner.ambient', 0.9, 1.4)),
+         pose(10, 'spawn'), rig(12, 1.0), rig(30, 0.0, 0.8, 0, 900, 'in'), spiral(12, 30, 'minecraft:flame', 0.0, 2.0, 0.8, 3.0, 2, 0.2),
+         cmd(30, snd('block.trial_spawner.spawn_mob', 0.8, 1.6), puff('minecraft:trial_spawner_detection', 1.0, 0.4, 16, 0.04), puff('minecraft:poof', 0.8, 0.3, 10, 0.03))), 30))
+
+# ---- The Cairn: a little spirit that builds itself a body out of copies of the land. Its blocks fly in and CLACK together, and its
+#      amber eyes open; its body falls apart block by block; it settles into a tidy waystone, its light goes out, and it's gone.
+style('cairn',
+      (M(rig(0, 1.0), pose(0, 'asm_0'), cmd(0, snd('block.stone.place', 0.8, 0.8), burst(blk('cobblestone'), 0.6, 12, 0.2, 0.2)), pose(2, 'asm_1'),
+         [b for t in (4, 8, 12) for b in cmd(t, snd('block.stone.place', 0.7, 0.9 + t * 0.03), puff(blk('cobblestone'), 0.8, 0.4, 6, 0))], pose(10, 'asm_2'),
+         pose(18, 'asm_3'), cmd(18, snd('block.anvil.place', 0.4, 1.6), burst('minecraft:poof', 0.6, 8, 0.05)), face(22, 'happy'),
+         cmd(22, 'particle minecraft:end_rod ~ ~1.4 ~ 0.1 0.05 0.1 0 4'), pose(32, 'idle_a'), rig(34, 1.0)), 34),
+      (M(rig(0, 1.0), pose(0, 'hurt'), cmd(0, snd('block.stone.hit', 0.9, 0.7)), pose(8, 'faint'), cmd(8, snd('block.stone.break', 0.9, 0.8), burst(blk('cobblestone'), 0.8, 10, 0.12)),
+         rig(16, 1.0), cmd(16, snd('block.gravel.fall', 0.8, 0.8)), pose(20, 'asm_1'), cmd(22, puff(blk('gravel'), 0.4, 0.5, 14, 0)),
+         rig(34, 0.6, -0.3, ease='in'), cmd(30, snd('block.stone.break', 0.8, 0.6)), rig(42, 0.0, -0.3, ease='in'), cmd(42, puff('minecraft:poof', 0.3, 0.5, 14, 0.02))), 42),
+      (M(rig(0, 1.0), pose(0, 'sit_b'), say(0, '"Someone came this way." (it settles into a tidy little waystone, and its light goes out)'), cmd(0, snd('block.stone.place', 0.7, 0.7)),
+         rig(12, 1.0), cmd(12, column('minecraft:end_rod', 3.0, 8, 0.05, 1.0)), cmd(20, snd('block.beacon.deactivate', 0.6, 1.6)), rig(22, 1.0),
+         rig(34, 0.0, -0.2, ease='in'), [b for t in (24, 28, 32) for b in cmd(t, puff(blk('cobblestone'), 0.5, 0.4, 6, 0), snd('block.stone.break', 0.5, 1.0))]), 34))
+
+# ---- The Hollow Statue Knight: a statue knight's armour with a soul serpent inside - Sir Aldous Vane. The statue cracks and a soul
+#      lights his helm; the serpent hisses and slips away, and the armour falls to a heap; at ease, he turns back to stone.
+style('knight',
+      (M(rig(0, 1.0), pose(0, 'statue'), cmd(0, snd('block.stone.break', 0.9, 0.6), puff(blk('stone'), 1.0, 0.4, 16, 0)),
+         cmd(8, snd('block.stone.break', 0.9, 0.7), burst(blk('stone'), 1.2, 10, 0.15)), cmd(14, puff('minecraft:soul_fire_flame', 1.8, 0.1, 6, 0.01), snd('block.respawn_anchor.charge', 0.5, 0.8)),
+         pose(18, 'swing_0'), cmd(18, snd('item.armor.equip_iron', 0.9, 0.8)), pose(26, 'happy'), face(26, 'happy'), pose(36, 'idle_a'), rig(38, 1.0)), 38),
+      (M(rig(0, 1.0), pose(0, 'hurt'), cmd(0, snd('entity.iron_golem.hurt', 0.6, 1.2)), pose(8, 'hiss_up'), pose(12, 'hiss'), cmd(12, snd('entity.cat.hiss', 0.6, 0.5)),
+         cmd(16, rise('minecraft:soul', 1.4, 8, 0.05), snd('particle.soul_escape', 1.0, 0.7)), pose(22, 'heap_up'), pose(28, 'heap'),
+         cmd(28, snd('block.anvil.land', 0.4, 1.4), snd('item.armor.equip_iron', 0.8, 0.6), burst(blk('iron_block'), 0.3, 10, 0.12)),
+         rig(30, 1.0), rig(46, 0.0, -0.1, ease='in'), cmd(44, puff('minecraft:soul', 0.4, 0.4, 6, 0.02))), 46),
+      (M(rig(0, 1.0), pose(0, 'happy'), say(0, 'Sir Aldous: "At ease. I shall stand my watch elsewhere."'), cmd(0, snd('item.armor.equip_iron', 0.7, 1.0)),
+         pose(12, 'statue'), rig(14, 1.0), cmd(16, puff(dust('#8a8a8a', 1.2), 1.0, 0.4, 16), snd('block.stone.place', 0.8, 0.6)),
+         cmd(22, puff('minecraft:soul_fire_flame', 1.8, 0.05, 3, 0)), rig(24, 1.0), rig(38, 0.0, -0.1, ease='in'),
+         [b for t in (26, 30, 34) for b in cmd(t, puff(blk('stone'), 1.0, 0.4, 8, 0), snd('block.stone.break', 0.5, 0.8))]), 38))
+
+# ---- The Mimic: a chest with teeth, gum and two smug eyes. "Just a chest" - then the lid flips and it spits a coin; throws a tantrum,
+#      plays dead and falls over, coins spilling; licks its lips and swallows itself whole. GULP.
+style('mimic',
+      (M(rig(0, 1.0), pose(0, 'disguise'), cmd(0, snd('block.chest.locked', 0.6, 1.0)), rig(10, 1.0), cmd(10, snd('block.chest.open', 0.9, 0.9)), pose(10, 'snap_up'),
+         rig(13, 1.0, 0.3, ease='out'), pose(14, 'snap'), cmd(14, snd('entity.player.attack.strong', 0.4, 1.6)), rig(17, 1.0, 0, ease='in'),
+         pose(20, 'spit'), cmd(21, rise(GOLD, 0.8, 1, 0.3, 0.0), snd('entity.item.pickup', 0.6, 1.4)), pose(28, 'happy'), face(28, 'happy'), pose(36, 'idle_a'), rig(38, 1.0)), 38),
+      (M(rig(0, 1.0), pose(0, 'hurt'), cmd(0, snd('block.chest.close', 0.9, 0.6)), pose(6, 'tantrum'), wobble(6, 18, 3, 10),
+         pose(20, 'disguise'), cmd(20, snd('block.chest.close', 1.0, 0.8)), rig(30, 1.0, 0, -90, 0, 'in'), cmd(30, snd('block.wood.fall', 1.0, 0.7), burst(GOLD, 0.3, 12, 0.18, 0.2)),
+         rig(40, 1.0, 0, -90), rig(48, 0.0, 0, -90, ease='in'), cmd(46, puff('minecraft:poof', 0.3, 0.3, 8, 0.02))), 48),
+      (M(rig(0, 1.0), pose(0, 'stash'), say(0, '(it licks its lips at you - then swallows itself. GULP.)'), cmd(0, snd('block.chest.open', 0.8, 1.1)),
+         pose(12, 'gulp'), rig(14, 1.0), cmd(14, snd('entity.generic.eat', 1.0, 0.8)), pose(18, 'swallow'), rig(26, 0.0, 0.3, 0, 0, 'in'),
+         cmd(22, snd('entity.generic.eat', 1.0, 0.6)), cmd(26, snd('entity.player.burp', 1.0, 0.8), puff(GOLD, 0.3, 0.2, 3, 0.05))), 28))
+
+# ---- The Ferro: a sheeny black ferrofluid - friendly, cute, a bit terrifying. A puddle stands up into spikes and a grin; its spikes
+#      collapse with a magnetic whine to a still puddle; it melts, and the puddle slides away into the dark.
+METAL = dust('#14121e', 1.4)
+style('ferro',
+      (M(rig(0, 1.0), pose(0, 'melt'), cmd(0, snd('block.honey_block.slide', 0.8, 0.6), ring(METAL, 0.05, 0.8, 14)), spread(0, 8, METAL, 0.8, 0.4),
+         pose(10, 'burst_up'), cmd(10, snd('block.chain.place', 0.7, 0.6), puff('minecraft:electric_spark', 0.6, 0.3, 8, 0.05)), pose(14, 'burst'), rig(14, 1.08, ease='back'),
+         cmd(14, burst('minecraft:crit', 0.6, 12, 0.15), snd('entity.warden.sonic_charge', 0.2, 2.0)), rig(18, 1.0, ease='io'), pose(20, 'grin'), face(20, 'happy'), pose(32, 'idle_a'), rig(34, 1.0)), 34),
+      (M(rig(0, 1.0), pose(0, 'hurt'), cmd(0, snd('entity.slime.hurt', 0.8, 0.5)), pose(6, 'burst'), cmd(8, burst('minecraft:crit', 0.8, 10, 0.12)),
+         cmd(12, snd('block.beacon.deactivate', 0.6, 0.6)), pose(16, 'melt'), rig(18, 1.0), rig(36, 0.5, -0.2, ease='io'), spread(18, 36, METAL, 0.4, 1.4),
+         cmd(30, puff('minecraft:electric_spark', 0.2, 0.6, 6, 0.0)), rig(44, 0.0, -0.2, ease='in')), 44),
+      (M(rig(0, 1.0), pose(0, 'grin'), say(0, '(it grins its too-wide grin - then sinks into a puddle, and the puddle slides off into the dark)'), cmd(0, snd('block.honey_block.slide', 0.6, 1.0)),
+         pose(10, 'melt'), rig(12, 1.0), rig(20, 0.5, -0.25, ease='io'), cmd(20, ring(METAL, 0.05, 0.7, 12)),
+         rig(36, 0.5, -0.25, 0, 0, 'in', 5.0), [b for t in range(22, 36, 3) for b in cmd(t, snd('block.honey_block.slide', 0.4, 0.8))], rig(37, 0.0, -0.25, 0, 0, 'step', 5.0)), 37))
+
+# ---- The Atomic Rex: the nuclear dinosaur, three rows of glowing blue plates. Stomps in from afar, the ground shaking, and roars,
+#      its plates blazing; crashes down on its side, plates guttering; rumbles, turns, and stomps off home.
+RX = '#5ac8ff'
+STOMP = [snd('entity.ravager.step', 1.0, 0.6), puff(blk('deepslate'), 0.1, 0.8, 12, 0)]
+style('rex',
+      (M(rig(0, 1.0, 0, 0, 0, dz=-6.0), cycle(0, 24, ['walk_0', 'walk_1', 'walk_2', 'walk_3'], 6), rig(24, 1.0, 0, 0, 0, 'lin', 0.0),
+         [b for t in (3, 9, 15, 21) for b in cmd(t, *STOMP)], pose(26, 'roar'), cmd(26, snd('entity.ravager.roar', 1.0, 0.7), column('minecraft:soul_fire_flame', 3.0, 8, 0.25, 1.0)),
+         cmd(30, burst(dust(RX, 1.4), 2.4, 12, 0.15)), face(26, 'happy'), pose(40, 'idle_a'), rig(42, 1.0)), 42),
+      (M(rig(0, 1.0), pose(0, 'roar'), cmd(0, snd('entity.ravager.hurt', 1.0, 0.6)), rig(10, 1.0, 0, -6, ease='out'),
+         rig(24, 1.0, -0.2, 82, 30, 'in'), cmd(24, snd('entity.ravager.stunned', 1.0, 0.5), burst(blk('deepslate'), 0.2, 20, 0.25, 0.2), puff('minecraft:dust_plume', 0.2, 1.4, 20, 0.02)),
+         rig(36, 1.0, -0.2, 82, 30), cmd(30, puff('minecraft:soul_fire_flame', 1.0, 0.8, 10, 0.01)), cmd(38, puff(dust(RX, 1.0), 0.8, 0.8, 10)),
+         rig(52, 0.0, -0.4, 82, 30, 'in'), cmd(50, puff('minecraft:large_smoke', 0.4, 0.8, 12, 0.01))), 52),
+      (M(rig(0, 1.0), pose(0, 'happy'), say(0, '(the Rex rumbles at you, low and fond - and stomps off home)'), cmd(0, snd('entity.ravager.ambient', 0.8, 0.8)),
+         rig(12, 1.0, 0, 0, 180, 'io'), cycle(12, 36, ['walk_0', 'walk_1', 'walk_2', 'walk_3'], 6), rig(36, 1.0, 0, 0, 180, 'lin', 6.0),
+         [b for t in (15, 21, 27, 33) for b in cmd(t, *STOMP)], rig(37, 0.0, 0, 0, 180, 'step', 6.0)), 37))
+
+# ---- Talus, the Mossback Titan: the old mountain that guards the jungle. Leaps in, lands in a quake and beats its chest; sinks to its
+#      knees and turns to a mossy boulder, amethyst glinting; pounds the ground once and bounds off for the jungle.
+style('talus',
+      (M(rig(0, 1.0, 5.0, 10, 0, dz=-4.0), pose(0, 'leap_0'), cmd(0, snd('entity.ravager.roar', 0.6, 0.9)), rig(10, 1.0, 0, 0, 0, 'in', 0.0), pose(9, 'leap_1'),
+         cmd(10, snd('entity.generic.explode', 0.5, 1.4), burst(blk('mossy_cobblestone'), 0.2, 20, 0.3, 0.3), puff('minecraft:dust_plume', 0.2, 1.6, 20, 0.02)),
+         cycle(16, 30, ['beat_0', 'beat_1'], 3), [b for t in range(16, 30, 3) for b in cmd(t, snd('block.note_block.basedrum', 0.9, 0.7))],
+         pose(30, 'roar'), cmd(30, burst(blk('amethyst_cluster'), 2.0, 8, 0.12)), face(30, 'happy'), pose(42, 'idle_a'), rig(44, 1.0)), 44),
+      (M(rig(0, 1.0), pose(0, 'hurt'), cmd(0, snd('entity.iron_golem.hurt', 0.8, 0.6)), rig(14, 1.0, -0.6, 20, ease='in'), cmd(14, snd('block.stone.fall', 1.0, 0.6), burst(blk('stone'), 0.2, 14, 0.15)),
+         cmd(20, puff(blk('moss_block'), 1.0, 0.9, 20, 0), snd('block.moss.place', 0.9, 0.6)), cmd(28, puff(blk('amethyst_cluster'), 1.6, 0.4, 6, 0), snd('block.amethyst_block.chime', 0.7, 0.8)),
+         rig(30, 1.0, -0.6, 20), rig(48, 0.0, -0.9, 20, ease='in'), cmd(40, puff(dust('#5a6a4a', 1.4), 0.8, 0.8, 16))), 48),
+      (M(rig(0, 1.0), pose(0, 'pound_0'), say(0, '(Talus pounds the ground once - a goodbye - and bounds off for the jungle)'),
+         pose(4, 'pound_1'), cmd(4, snd('entity.generic.explode', 0.4, 1.6), burst(blk('mossy_cobblestone'), 0.2, 14, 0.2, 0.2)), rig(6, 1.0), rig(14, 1.0, 0, 0, 180, 'io'), pose(16, 'leap_0'),
+         rig(28, 0.7, 5.0, -10, 180, 'out', 6.0), cmd(16, snd('entity.ravager.step', 1.0, 0.7)), rig(29, 0.0, 5.0, ease='step')), 29))
+
+# ---- Trivyrn, the Three-World Wyrm: Squall (storm), Cinder (fire) and Hush (the void). The three worlds converge on it and it roars
+#      with three voices; its heads fall one by one - fire, then wind, then the void; Squall says they're leaving, and they fly.
+style('trivyrn',
+      (M(rig(0, 0.0), pose(0, 'storm_0'), cmd(0, burst('minecraft:electric_spark', 1.4, 8, 0.0)), rig(16, 1.0, ease='out'),
+         spiral(0, 16, 'minecraft:flame', 0.2, 2.4, 1.6, 1.0, 1, 0.3), spiral(0, 16, 'minecraft:electric_spark', 0.2, 2.4, 1.6, 1.0, 1, 0.3), spiral(0, 16, 'minecraft:portal', 0.2, 2.4, 1.6, 1.0, 1, 0.3),
+         cmd(4, snd('entity.breeze.wind_burst', 0.6, 1.0)), cmd(8, snd('entity.blaze.shoot', 0.6, 0.8)), cmd(12, snd('entity.enderman.ambient', 0.5, 0.5)),
+         pose(16, 'roar'), cmd(16, snd('entity.ender_dragon.growl', 0.4, 1.2), burst('minecraft:small_gust', 1.6, 8, 0.1)), face(16, 'happy'), pose(30, 'idle_a'), rig(32, 1.0)), 32),
+      (M(rig(0, 1.0), pose(0, 'hurt'), cmd(0, snd('entity.ender_dragon.hurt', 0.5, 1.2)), cmd(8, snd('block.fire.extinguish', 0.8, 0.8), puff('minecraft:smoke', 2.2, 0.3, 10, 0.02)),
+         cmd(16, snd('entity.breeze.death', 0.5, 0.8), puff('minecraft:small_gust', 2.2, 0.3, 4, 0)), cmd(24, snd('entity.enderman.death', 0.3, 0.6), puff('minecraft:reverse_portal', 2.2, 0.3, 14, 0.02)),
+         rig(26, 1.0), rig(38, 1.0, -0.3, 80, -20, 'in'), cmd(38, snd('entity.ravager.step', 1.0, 0.6), burst(blk('stone'), 0.2, 14, 0.2)),
+         rig(52, 0.0, -0.5, 80, -20, 'in'), cmd(48, puff('minecraft:portal', 0.8, 0.8, 16, 0.2))), 52),
+      (M(rig(0, 1.0), pose(0, 'gust_0'), say(0, 'Squall: "We\'re leaving." - Cinder: "FINALLY." - Hush: "..."'), cmd(0, snd('entity.breeze.idle_ground', 0.7, 1.0)),
+         pose(12, 'gust_1'), cmd(12, snd('entity.breeze.wind_burst', 1.0, 0.8), burst('minecraft:gust', 0.4, 6, 0.1)), rig(14, 1.0),
+         rig(34, 0.6, 7.0, -20, 0, 'in', 3.0), cmd(18, snd('entity.ender_dragon.flap', 0.8, 1.0)), cmd(26, snd('entity.ender_dragon.flap', 0.8, 1.0), rain('minecraft:small_flame', 3.0, 0.6, 6)),
+         rig(35, 0.0, 7.0, ease='step')), 35))
+
+# ---- The Golden Doodle: a gilded, sparkly, goofy goose. Waddles in honking and puffs up proud; flops over dramatically, feet in the
+#      air, in a burst of golden feathers; HONK - lays a golden egg - and waddles off, very pleased with herself.
+GD = '#ffd040'
+HONK = snd('entity.goat.screaming.ambient', 0.5, 1.8)
+style('gdoodle',
+      (M(rig(0, 1.0, 0, 0, 0, dz=-4.0), cycle(0, 22, ['walk_0', 'walk_1', 'walk_2', 'walk_3'], 3), wobble(0, 22, 3, 10, 1.0, 0.0, -4.0, 0.0),
+         cmd(4, HONK), rig(24, 1.0, 0, 0, 0, 'io', 0.0), pose(24, 'alert'), cmd(24, HONK, burst('minecraft:wax_on', 1.6, 8, 0.06)),
+         pose(32, 'proud'), face(32, 'happy'), cmd(32, puff(dust(GD, 1.0), 1.2, 0.5, 10), snd('entity.chicken.ambient', 0.6, 0.7)), pose(42, 'idle_a'), rig(44, 1.0)), 44),
+      (M(rig(0, 1.0), pose(0, 'hurt'), cmd(0, snd('entity.chicken.hurt', 0.9, 0.6)), pose(6, 'alert'), cmd(8, HONK),
+         rig(18, 1.0, 0.4, -40, 0, 'out'), rig(26, 1.0, 0.0, -170, 0, 'in'), cmd(26, snd('entity.chicken.death', 0.8, 0.7), puff('minecraft:white_ash', 0.5, 0.5, 20, 0.02), burst(dust(GD, 1.0), 0.4, 12, 0.15, 0.2)),
+         rig(40, 1.0, 0.0, -170), rig(50, 0.0, 0.0, -170, ease='in'), cmd(48, puff('minecraft:wax_on', 0.4, 0.4, 8, 0.02))), 50),
+      (M(rig(0, 1.0), pose(0, 'proud'), say(0, 'HONK. (she waddles off home, very pleased with herself)'), cmd(0, HONK),
+         pose(8, 'k_lay'), cmd(12, snd('entity.chicken.egg', 1.0, 0.8), puff(GOLD, 0.2, 0.1, 4, 0.03), puff('minecraft:wax_on', 0.3, 0.2, 6, 0)),
+         rig(16, 1.0, 0, 0, 180, 'io'), cycle(18, 40, ['walk_0', 'walk_1', 'walk_2', 'walk_3'], 3), wobble(18, 40, 3, 10, 1.0, 0.0, 0.0, 4.5, base=180),
+         cmd(30, HONK), rig(42, 1.0, 0, 0, 180, 'lin', 4.5), rig(43, 0.0, 0, 0, 180, 'step', 4.5)), 43))
+
+
+def default(W, col):
+    """(only until a follower's own are written) a plain grow, a fall and a fade - never shipped: life.check fails on it"""
+    return {'arrive': (flatten(rig(0, 0.0), rig(10, 1.0, ease='back'), cmd(0, puff(dust(col), 1.0, 0.4, 12)), pose(0, 'idle_a')), 12),
+            'faint': (flatten(rig(0, 1.0), rig(16, 0.0, -0.3, 40, ease='in'), pose(0, 'idle_a'), cmd(16, puff(dust(col), 0.6, 0.4, 16))), 16),
+            'home': (flatten(rig(0, 1.0), rig(14, 0.0, 1.0, ease='in'), pose(0, 'idle_a'), cmd(14, puff(dust(col), 1.2, 0.4, 16))), 14)}
+
+
+def of(W, col):
+    return STYLE.get(W) or default(W, col)

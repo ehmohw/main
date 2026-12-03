@@ -68,6 +68,7 @@ def resize(hit_tag=None, w=None, h=None, scale=None):
 
 def build(G, pfx, obj, tag, state_obj, host_big, host_small, say_on, say_off, fx=(), hit=None):
     """the host's switch (csz/on, csz/off) and the player's row (csz/toggle). hit: (click box tag, (w, h) full, (w, h) companion)"""
+    OBJ[pfx] = obj
     G.FUNCS['load'][-1:-1] = [f'scoreboard objectives add {obj} dummy']
     G.OBJECTIVES.append(obj)
     hb = resize(hit[0], *hit[1]) if hit else []
@@ -80,9 +81,11 @@ def build(G, pfx, obj, tag, state_obj, host_big, host_small, say_on, say_off, fx
     G.fn(f'{pfx}/csz/toggle_off', [f'scoreboard players set @s {obj} 0', say_off])
 
 
+OBJ = {}                       # (pfx -> the owner's score that turns its twin on: life.sizes plays its moments at that size too)
 LATE = []                      # (pfx, k, tag, extra function names): twinned by finalize, once every phase has added its lines
 
 
 def finalize(G):
     """(late in the build: after the wardrobe, the shinies, the outfits and every other pass that adds lines to a rig's poses)"""
-    return sum(twin(G, rig_functions(G, pfx, extra), k, tag) for pfx, k, tag, extra in LATE)
+    import life
+    return sum(twin(G, rig_functions(G, pfx, extra), k, tag) for pfx, k, tag, extra in LATE) + life.sizes(G, LATE, OBJ)
