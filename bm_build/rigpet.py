@@ -447,7 +447,7 @@ def build(C, G, abilities, encounter):
     tick.append(f'scoreboard players remove @a[scores={{{S("hc")}=1..}}] {S("hc")} 1')
     G.FUNCS['admin/uninstall'].insert(0, f'kill @e[type=minecraft:interaction,tag={hit_tag}]')
     # ---- fainting
-    tick += [f'execute as @e[type=minecraft:item_display,tag=bm.{ab}p_pet,tag=bm.{ab}p_body,tag=!{fade}] at @s run function bm:{pfx}/check',
+    tick += [f'execute as @e[type=minecraft:item_display,tag=bm.{ab}p_pet,tag=bm.{ab}p_body,tag=!{fade},tag=!bm.lfp] at @s run function bm:{pfx}/check',
              ]
     # (3.1j: the fading parts count down in ONE shared score, not one per follower - two world scans a tick, not 130)
     if 'scoreboard objectives add bm.pfl dummy' not in G.FUNCS['load']:
@@ -532,6 +532,7 @@ def build(C, G, abilities, encounter):
     fl[fl.index(f'function bm:{pfx}/fade')] = f'function bm:life/{W}/faint'
     dm = G.FUNCS[f'{pfx}/dismiss']
     dm[dm.index(f'execute as @e[type=minecraft:wolf,tag={sel2}] at @s run function bm:{pfx}/fade')] = f'execute as @e[type=minecraft:wolf,tag={sel2}] at @s run function bm:life/{W}/home_host'
+    dm.remove(csay(C.HELLO[2]))                                                      # (its home moment says its own goodbye)
     go = G.FUNCS[f'{pfx}/go']
     go[go.index(f'function bm:{pfx}/fade')] = f'function bm:life/{W}/home_host'
     ep = C.ENC_POSES

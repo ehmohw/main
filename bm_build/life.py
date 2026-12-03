@@ -191,9 +191,9 @@ def attach(G, R, style):
         BY_PFX[R.pfx] = W
     tagall = f'tag=bm.lfa_{W}'
     fn(f'life/{W}/run', ['scoreboard players operation #me bm.pid = @s bm.pid',
-                         f'execute as @e[type=minecraft:item_display,tag={R.all_tag},tag=bm.lfp,distance=..24] if score @s bm.pid = #me bm.pid run tag @s add bm.lfs',
+                         f'execute as @e[type=minecraft:item_display,tag={R.all_tag},tag=bm.lfp,distance=..64] if score @s bm.pid = #me bm.pid run tag @s add bm.lfs',
                          'execute as @a if score @s bm.pid = #me bm.pid run tag @s add bm.lfo'] +
-       ([f'execute as @e[type=minecraft:block_display,tag={R.blocks["tag"]},distance=..24] if score @s bm.pid = #me bm.pid run tag @s add bm.lfs'] if R.blocks else []) +
+       ([f'execute as @e[type=minecraft:block_display,tag={R.blocks["tag"]},distance=..64] if score @s bm.pid = #me bm.pid run tag @s add bm.lfs'] if R.blocks else []) +
        (['scoreboard players set #lff bm.rng 0', f'execute as @a[tag=bm.lfo] run scoreboard players operation #lff bm.rng = @s {R.form[0]}'] if R.form else []) +
        [f'execute if score @s {OBJ_M} matches {n} run function bm:life/{W}/{m}/tick' for m, n in MOMENTS.items()] +
        ['tag @a[tag=bm.lfo] remove bm.lfo', 'tag @e[tag=bm.lfs] remove bm.lfs'])
@@ -223,13 +223,13 @@ def attach(G, R, style):
                             f'summon minecraft:marker ~ ~ ~ {{Tags:["bm.lfnew"]}}',
                             f'execute rotated as @s rotated ~ 0 positioned ^{ax * R.U:.4f} ^{-ay * R.U:.4f} ^{az * R.U:.4f} run tp @e[type=minecraft:marker,tag=bm.lfnew,distance=..1,limit=1] ~ ~ ~ ~ 0',
                             f'execute as @e[type=minecraft:marker,tag=bm.lfnew,distance=..8] run function bm:life/{W}/{m}_anchor',
-                            f'execute as @e[type=minecraft:item_display,tag={R.all_tag},distance=..24] if score @s bm.pid = #me bm.pid run function bm:life/{W}/give'] +
-           ([f'execute as @e[type=minecraft:block_display,tag={R.blocks["tag"]},distance=..24] if score @s bm.pid = #me bm.pid run tag @s add bm.lfp'] if R.blocks else []))
+                            f'execute as @e[type=minecraft:item_display,tag={R.all_tag},distance=..64] if score @s bm.pid = #me bm.pid run function bm:life/{W}/give'] +
+           ([f'execute as @e[type=minecraft:block_display,tag={R.blocks["tag"]},distance=..64] if score @s bm.pid = #me bm.pid run tag @s add bm.lfp'] if R.blocks else []))
         fn(f'life/{W}/{m}_anchor', ['tag @s remove bm.lfnew', 'tag @s add bm.lfa', f'tag @s add bm.lfa_{W}', 'scoreboard players operation @s bm.pid = #me bm.pid',
                                     f'scoreboard players set @s {OBJ_M} {MOMENTS[m]}', f'scoreboard players set @s {OBJ_T} -1'])
         # (from the follower's host, wherever it is: its body part starts it)
         fn(f'life/{W}/{m}_host', ['scoreboard players operation #me bm.pid = @s bm.pid',
-                                 f'execute as @e[type=minecraft:item_display,tag={R.part_tag(R.anchor)},tag={R.all_tag},tag=!{R.fade_tag},distance=..24] if score @s bm.pid = #me bm.pid at @s run return run function bm:life/{W}/{m}'])
+                                 f'execute as @e[type=minecraft:item_display,tag={R.part_tag(R.anchor)},tag={R.all_tag},tag=!{R.fade_tag},distance=..64] if score @s bm.pid = #me bm.pid at @s run return run function bm:life/{W}/{m}'])
     fn(f'life/{W}/give', [f'tag @s add {R.fade_tag}', 'tag @s add bm.lfp', 'tag @s remove bm.pfade'])
 
 
@@ -245,7 +245,7 @@ def _setup(G):
     G.FUNCS['tick'].append('function bm:life/all')
     fn('life/take', ['tag @s remove bm.lfn', 'tag @s add bm.lfp'])
     fn('life/expire', ['scoreboard players operation #me bm.pid = @s bm.pid',
-                       'execute as @e[type=minecraft:item_display,tag=bm.lfp,distance=..24] if score @s bm.pid = #me bm.pid run kill @s', 'kill @s'])
+                       'execute as @e[type=minecraft:item_display,tag=bm.lfp,distance=..64] if score @s bm.pid = #me bm.pid run kill @s', 'kill @s'])
     G.FUNCS['admin/uninstall'].insert(0, 'kill @e[type=minecraft:marker,tag=bm.lfa]')
 
 
