@@ -29,7 +29,11 @@ public final class Ui {
 			s.execute(() -> {
 				try {
 					String op = msg.tag().getStringOr("op", "");
-					if (op.startsWith("rp_") && Pack.ready()) Pack.handle(s, p, msg.tag());
+					if (op.equals("key_pack")) {      // (3.2j: the Rat Pack's key - what using the Pack does, if it's with you)
+						if (Pack.carries(p)) run(s, p, "", "function bm:p179/w/use");
+						else p.sendOverlayMessage(net.minecraft.network.chat.Component.literal("You need your Rat Pack with you."));
+					}
+					else if (op.startsWith("rp_") && Pack.ready()) Pack.handle(s, p, msg.tag());
 					else if (op.startsWith("bank_") && Bank.ready()) Bank.handle(s, p, msg.tag());
 					else if (op.startsWith("gb_") && Gutter.ready()) Gutter.handle(s, p, msg.tag());
 				} catch (Exception e) {

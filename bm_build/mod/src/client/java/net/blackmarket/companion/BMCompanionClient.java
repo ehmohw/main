@@ -20,7 +20,7 @@ import net.minecraft.resources.Identifier;
  *  pack's menus drawn by the mod (menu/BmDialogScreen) - a key in Controls › Black Market switches back to the game's own. */
 public class BMCompanionClient implements ClientModInitializer {
 	static final KeyMapping.Category CAT = KeyMapping.Category.register(Identifier.fromNamespaceAndPath("bmcompanion", "keys"));
-	static KeyMapping menus;
+	static KeyMapping menus, pack;
 
 	@Override
 	public void onInitializeClient() {
@@ -28,6 +28,8 @@ public class BMCompanionClient implements ClientModInitializer {
 			ResourceLoader.registerBuiltinPack(Identifier.fromNamespaceAndPath("bmcompanion", "blackmarket"), mod,
 				Component.literal("Black Market"), PackActivationType.DEFAULT_ENABLED));
 		menus = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.bmcompanion.menus", InputConstants.UNKNOWN.getValue(), CAT));
+		// (3.2j) the Rat Pack without reaching for it: what using it does, if it's with you - unbound until you choose a key
+		pack = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.bmcompanion.pack", InputConstants.UNKNOWN.getValue(), CAT));
 		// (the mod's own screens: what the server end sends them)
 		ClientPlayNetworking.registerGlobalReceiver(BmPayload.ToClient.TYPE, (msg, ctx) -> ctx.client().execute(() -> {
 			var t = msg.tag();
@@ -42,6 +44,11 @@ public class BMCompanionClient implements ClientModInitializer {
 			else if (sc instanceof BankScreen bk && kind.equals("bank")) bk.update(t);
 		}));
 		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+			while (pack.consumeClick()) {
+				if (mc.player == null || mc.gui.screen() != null || !ClientPlayNetworking.canSend(BmPayload.ToServer.TYPE)) continue;
+				var t = new net.minecraft.nbt.CompoundTag(); t.putString("op", "key_pack");
+				ClientPlayNetworking.send(new BmPayload.ToServer(t));
+			}
 			while (menus.consumeClick()) {
 				BmMenus.setPixel(!BmMenus.pixel());
 				if (mc.player != null) mc.player.sendOverlayMessage(Component.literal(BmMenus.pixel() ? "Black Market menus: the mod's" : "Black Market menus: classic"));
