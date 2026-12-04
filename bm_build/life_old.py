@@ -34,7 +34,7 @@ OLD = [
     ('demo', 'p97', 'phase97_art', 'wolf', 'bm.dp_', 'bm.dmp', 'bm.dmnew', 'bm.dmpet', 'bm.dmfade', 'bm.dmsel2', None),
 ]
 
-LINE = {'frog': '#d8ffc8', 'donado': '#fff0d0', 'pearl': '#ffffff', 'cecil': '#e0d0ff', 'dennis': '#ffe0b0', 'pistachio': '#d8ffe0', 'emma': '#ffd0ec', 'celi': '#d8f0ff', 'leo': '#e8f4ff', 'demo': '#e0f8d8', 'apo': '#c8f0b0', 'tul': '#d8f4ff', 'fishy': '#ffe0b0', 'omega': '#e4ecff', 'ashur': '#ffd8b0', 'chef': '#fff0d0', 'neighbor': '#d8ecff'}            # (the colour its words are said in)
+LINE = {'zib': '#c8fff4', 'frog': '#d8ffc8', 'donado': '#fff0d0', 'pearl': '#ffffff', 'cecil': '#e0d0ff', 'dennis': '#ffe0b0', 'pistachio': '#d8ffe0', 'emma': '#ffd0ec', 'celi': '#d8f0ff', 'leo': '#e8f4ff', 'demo': '#e0f8d8', 'apo': '#c8f0b0', 'tul': '#d8f4ff', 'fishy': '#ffe0b0', 'omega': '#e4ecff', 'ashur': '#ffd8b0', 'chef': '#fff0d0', 'neighbor': '#d8ecff'}            # (the colour its words are said in)
 
 
 class _Art:
@@ -104,6 +104,7 @@ def adopt(G):
     n += _pearlman(G)
     n += _rider(G, 'frog', 'fg', 'bm.frogpet', 'bm.fp_new', 'p63/frog', 'frr')
     n += _rider(G, 'donado', 'dn', 'bm.donado', 'bm.dn_new', 'p63/don', 'dnr')
+    n += _zib(G)
     return n
 
 
@@ -170,34 +171,43 @@ def _pearlman(G):
     return 1
 
 
-def _rider(G, W, k, pet, new, rns, rk):
-    """the Frog with Mustache and Donado: jointed rigs (phase63) whose displays ride the wolf - played by the moment off their
-    seat (rider mode): their own poses, lifted by the seat's height (their offsets are from the wolf's back), set back on after
-    an arrival. Their bag (an item holder, never seen) stays out of it. Each part carries bm.lf_<k> (theirs share bm.fp_disp)."""
+def _seated(G, W, pet, allt, head, pfx, pose_of, names, scales, rest):
+    """a rig whose displays ride the wolf (the Frog, Donado, Zib), played by the moment off its seat (rider mode): its own poses
+    (pose_of(name) -> the follower's own pose lines, as the host, on its passengers), lifted by the seat's height (their offsets
+    are from the wolf's back); its own rest pose put back at once when it sits back on after an arrival."""
     import types
-    import phase63 as P63
     from phase20 import WOLF_TOP as TOP
-    F, pfx = G.FUNCS, f'p136/{k}'
-    rig = P63.frog_rig() if k == 'fg' else P63.don_rig()
-    names = list(P63.frog_poses() if k == 'fg' else P63.don_poses())
-    allt = f'bm.lf_{k}'
+    F = G.FUNCS
     lift = lambda m: f'translation:[{m.group(1)},{float(m.group(2)[:-1]) + TOP:.4f}f,'
     def seat_off(l):                                   # (as the host, on its seat -> one of the moment's parts, off it)
         m = re.match(r'execute on passengers if entity @s\[tag=([a-z_.]+)\] run data merge entity @s\[type=minecraft:item_display\] (.*)$', l)
         assert m, f'life_old {W}: {l[:80]}'
         return f'execute as @e[type=minecraft:item_display,tag=bm.lfs,tag={m.group(1)}] run data merge entity @s ' + re.sub(r'translation:\[([^,]+),([^,]+),', lift, m.group(2))
-    poses = {n: [seat_off(l) for l in F[f'{rns}/p/{n}_10'][2:]] for n in names}
-    weap = 'bm.fp_weap' if k == 'fg' else 'bm.dn_weap'
-    scales = {f'bm.{rk}_{n}': rig.S for n in rig.parts}
-    scales[weap] = 0.6 if k == 'fg' else 0.55
-    rest = [re.sub(r'interpolation_duration:\d+', 'interpolation_duration:0', l) for l in F[f'{rns}/p/idle0_10'][2:]] + ['scoreboard players set @s bm.rgp 0']
+    body = lambda n: [l for l in F[pose_of(n)] if l.startswith('execute on passengers ')]
+    poses = {n: [seat_off(l) for l in body(n)] for n in names}
+    rest = [re.sub(r'interpolation_duration:\d+', 'interpolation_duration:0', l) for l in body(rest)] + ['scoreboard players set @s bm.rgp 0']
     NAME, COL = _who(pet)
     R = LF.Rig(W=W, NAME=NAME, COL=COL, LINE=LINE[W],
                A=types.SimpleNamespace(POSES=poses, PARTS=(), PIVOT={'body': (0, TOP * 16, 0)}, RIG_SCALE=1.0),
-               part_tag=lambda p: f'bm.{rk}_head', all_tag=allt, fade_tag=f'bm.lf_{k}f', host=f'type=minecraft:wolf,tag={pet}', pfx=pfx,
-               anchor='body', rest='idle0', rigid=dict(sel='bm.lfs', place=['tp @e[type=minecraft:item_display,tag=bm.lfs] ~ ~ ~ ~ ~'], poses=poses, scales=scales),
+               part_tag=lambda p: head, all_tag=allt, fade_tag=f'{allt}f', host=f'type=minecraft:wolf,tag={pet}', pfx=pfx,
+               anchor='body', rest=names[0], rigid=dict(sel='bm.lfs', place=['tp @e[type=minecraft:item_display,tag=bm.lfs] ~ ~ ~ ~ ~'], poses=poses, scales=scales),
                rider=dict(top=TOP, rest=rest))
     LF.attach(G, R, LS.STYLE[W])
+    return R
+
+
+def _rider(G, W, k, pet, new, rns, rk):
+    """the Frog with Mustache and Donado: jointed rigs (phase63) riding the wolf (_seated). Their bag (an item holder, never
+    seen) stays out of it. Each part carries bm.lf_<k> (theirs share bm.fp_disp)."""
+    import phase63 as P63
+    F, pfx = G.FUNCS, f'p136/{k}'
+    rig = P63.frog_rig() if k == 'fg' else P63.don_rig()
+    names = list(P63.frog_poses() if k == 'fg' else P63.don_poses())
+    assert names[0] == 'idle0'
+    allt = f'bm.lf_{k}'
+    scales = {f'bm.{rk}_{n}': rig.S for n in rig.parts}
+    scales['bm.fp_weap' if k == 'fg' else 'bm.dn_weap'] = 0.6 if k == 'fg' else 0.55
+    R = _seated(G, W, pet, allt, f'bm.{rk}_head', pfx, lambda n: f'{rns}/p/{n}_10', names, scales, 'idle0')
     mark = [f'execute on passengers if entity @s[type=minecraft:item_display,tag=!bm.fp_bag] run tag @s add {allt}']
     # ARRIVE: his rig is built now (it was built by the next second's sweep), his parts marked his, taken by the moment
     h = F[f'{pfx}/here']
@@ -231,4 +241,43 @@ def _rider(G, W, k, pet, new, rns, rk):
     aw[:] = [l for l in aw if not (l.startswith('particle ') or l.startswith('playsound '))]
     hm = F[f'{pfx}/home']                                                     # (his menu's "send him home": his going says its own goodbye)
     hm[:] = [l for l in hm if not l.startswith('title @s actionbar')]
+    return 1
+
+
+def _zib(G):
+    """Zib, the alien trooper: a jointed rig riding the wolf (_seated), his parts his own already (bm.zbr, his pid from his rig)"""
+    F, W, pfx = G.FUNCS, 'zib', 'p72/zb'
+    names = sorted((n[len(pfx) + 3:] for n in F if n.startswith(f'{pfx}/p/')), key=lambda n: (n != 'idle0', n))
+    scales = {}
+    for l in F[f'{pfx}/rig']:
+        m = re.search(r'"(bm\.zbr_[a-z]+)".*scale:\[([0-9.]+)f', l)
+        if m:
+            scales[m.group(1)] = float(m.group(2))
+    assert len(scales) >= 8, scales
+    R = _seated(G, W, 'bm.zibpet', 'bm.zbr', 'bm.zbr_head', pfx, lambda n: f'{pfx}/p/{n}', names, scales, 'idle0')
+    # ARRIVE: his rig is built in his summon - taken by the moment there
+    sm = F[f'{pfx}/summon']
+    i = sm.index(f'execute as @e[type=minecraft:wolf,tag=bm.zbnew,limit=1,sort=nearest] at @s run function bm:{pfx}/rig')
+    sm[i + 1:i + 1] = ['execute as @e[type=minecraft:wolf,tag=bm.zbnew,limit=1,sort=nearest] on passengers run tag @s add bm.lfn',
+                       f'execute rotated ~180 0 as @e[{R.host},tag=bm.zbnew,limit=1,sort=nearest] positioned as @s run function bm:life/{W}/arrive']
+    sm[:] = [l for l in sm if not (l.startswith('particle ') or l.startswith('playsound '))]
+    F[f'{pfx}/tick'].insert(0, 'execute if entity @s[tag=bm.lfh] run return 0')
+    sec = F['loop/second']
+    for j, l in enumerate(sec):
+        if l == f'execute as @e[type=minecraft:wolf,tag=bm.zibpet] unless function bm:{pfx}/has_parts at @s run function bm:{pfx}/rig':
+            sec[j] = l.replace('tag=bm.zibpet]', 'tag=bm.zibpet,tag=!bm.lfh]')          # (no new rig while his parts are off their seat)
+        elif l.startswith('execute as @e[type=minecraft:item_display,tag=bm.zbr_head] unless function bm:p20/frog/has_vehicle'):
+            sec[j] = l.replace('tag=bm.zbr_head]', 'tag=bm.zbr_head,tag=!bm.lfp]')
+    # FAINT: where his wolf fell (the second's sweep finds his head off its seat)
+    fa = F[f'{pfx}/faint']
+    j = fa.index('scoreboard players reset @s bm.pid')
+    fa[j:j + 1] = [f'function bm:life/{W}/faint', 'execute unless entity @s[tag=bm.lfp] run scoreboard players reset @s bm.pid']
+    fa[:] = [l for l in fa if not (l.startswith('particle ') or l.startswith('playsound '))]
+    # HOME: beamed up (his menu, the follow rules) - his own going, from where he stands; its goodbye his moment's own
+    bu = F[f'{pfx}/beamup']
+    j = bu.index('execute on passengers run kill @s')
+    bu[j:j] = [f'execute if score @s bm.pid matches 1.. run function bm:life/{W}/home_host']
+    bu[:] = [l for l in bu if not (l.startswith('particle ') or l.startswith('playsound '))]
+    dm = F[f'{pfx}/dismiss']
+    dm[:] = [l for l in dm if not l.startswith('title @s actionbar')]
     return 1

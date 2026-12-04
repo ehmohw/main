@@ -1169,3 +1169,27 @@ style('donado',
          *[cmd(t, ring('minecraft:cloud', 0.1, 0.6, 4, a0=t)) for t in range(12, 30, 3)], cmd(30, snd('entity.wolf.ambient', 1.0, 1.7)),
          cycle(30, 46, ['run0', 'run1', 'run2', 'run3'], 2), rig(46, 0.0, 0.0, -6, 720, 'in', 9.0),
          *[shift(9.0 * ((t - 30) / 16) ** 2, cmd(t, puff('minecraft:cloud', 0.1, 0.2, 3, 0.01))) for t in range(32, 46, 2)], cmd(40, snd('entity.wolf.step', 0.8, 1.4))), 46))
+
+
+# ---- Zib: the alien trooper. Beamed down in a tractor beam, spinning, and lands scanning the area over his blaster; shot down,
+#      his suit sparks, he goes over backwards, his distress beacon blinks red - and his ship pulls him out in a flash; sent
+#      home, a salute and the beam takes him up.
+ZB, ZB2, ZRED = '#3ad8c8', '#c8fff4', '#ff4040'
+style('zib',
+      (M(rig(0, 0.3, 6.0), pose(0, 'jump'), cmd(0, snd('block.beacon.activate', 1.0, 1.6), column('minecraft:end_rod', 7.0, 12, 0.08)),
+         *[cmd(t, column(dust(ZB, 1.3), 7.0, 8, 0.25), ring(dust(ZB2, 1.0), 0.05, 0.7, 10, a0=t * 0.3)) for t in range(0, 18, 3)],
+         rig(16, 1.0, 0.0, 0, 720, 'out'), cmd(16, snd('block.beacon.power_select', 0.8, 1.8), burst(dust(ZB, 1.2), 0.2, 14, 0.12), ring('minecraft:end_rod', 0.1, 0.9, 12)),
+         pose(16, 'aim'), rig(20, 1.0, 0.0, 0, 735), rig(24, 1.0, 0.0, 0, 705, 'io'), rig(28, 1.0, 0.0, 0, 720, 'io'),
+         cmd(20, snd('block.note_block.bit', 0.6, 1.6)), cmd(24, snd('block.note_block.bit', 0.6, 1.9)),
+         pose(30, 'idle0'), rig(32, 1.0, 0.0, 0, 720)), 32),
+      (M(rig(0, 1.0), pose(0, 'charge'), cmd(0, snd('block.respawn_anchor.deplete', 0.8, 1.6), puff('minecraft:electric_spark', 0.8, 0.3, 14, 0.2)),
+         wobble(0, 10, 2, 9.0), cmd(6, puff('minecraft:electric_spark', 1.0, 0.3, 10, 0.2), snd('block.beacon.deactivate', 0.6, 1.8)),
+         pose(10, 'jump'), rig(18, 1.0, 0.15, -80, 0, 'in'), cmd(18, snd('entity.player.hurt', 0.6, 1.6), puff(blk('gravel'), 0.1, 0.4, 8)),
+         *[cmd(t, puff(dust(ZRED, 1.4), 0.5, 0.05, 4, 0.0), snd('block.note_block.bit', 0.7, 0.6)) for t in range(22, 42, 6)],
+         rig(42, 1.0, 0.15, -80), cmd(42, column('minecraft:end_rod', 6.0, 10, 0.1), snd('block.beacon.activate', 0.8, 2.0)),
+         rig(48, 0.0, 1.2, -80, 0, 'in'), cmd(48, burst('minecraft:end_rod', 0.5, 16, 0.2, 0.1), puff(dust(ZB2, 1.5), 0.5, 0.3, 12))), 48),
+      (M(rig(0, 1.0), pose(0, 'aim'), say(0, 'Beaming up. Call if you need me!'), cmd(0, snd('block.note_block.bit', 0.7, 1.4)),
+         pose(8, 'idle0'), cmd(8, snd('block.beacon.activate', 1.0, 1.4), ring(dust(ZB, 1.2), 0.05, 0.8, 14)),
+         *[cmd(t, column(dust(ZB, 1.3), 7.0, 8, 0.25)) for t in range(8, 36, 3)], cmd(12, column('minecraft:end_rod', 7.0, 12, 0.08)),
+         pose(14, 'jump'), rig(14, 1.0), rig(36, 0.0, 6.5, 0, 720, 'in'),
+         cmd(36, snd('block.beacon.deactivate', 0.8, 1.8), *[f'execute positioned ~ ~6.5 ~ run {l}' for l in burst('minecraft:end_rod', 0.0, 12, 0.15)])), 36))
