@@ -34,7 +34,7 @@ OLD = [
     ('demo', 'p97', 'phase97_art', 'wolf', 'bm.dp_', 'bm.dmp', 'bm.dmnew', 'bm.dmpet', 'bm.dmfade', 'bm.dmsel2', None),
 ]
 
-LINE = {'kw': '#d8ffc8', 'zib': '#c8fff4', 'frog': '#d8ffc8', 'donado': '#fff0d0', 'pearl': '#ffffff', 'cecil': '#e0d0ff', 'dennis': '#ffe0b0', 'pistachio': '#d8ffe0', 'emma': '#ffd0ec', 'celi': '#d8f0ff', 'leo': '#e8f4ff', 'demo': '#e0f8d8', 'apo': '#c8f0b0', 'tul': '#d8f4ff', 'fishy': '#ffe0b0', 'omega': '#e4ecff', 'ashur': '#ffd8b0', 'chef': '#fff0d0', 'neighbor': '#d8ecff'}            # (the colour its words are said in)
+LINE = {'wil': '#f4f4f4', 'kw': '#d8ffc8', 'zib': '#c8fff4', 'frog': '#d8ffc8', 'donado': '#fff0d0', 'pearl': '#ffffff', 'cecil': '#e0d0ff', 'dennis': '#ffe0b0', 'pistachio': '#d8ffe0', 'emma': '#ffd0ec', 'celi': '#d8f0ff', 'leo': '#e8f4ff', 'demo': '#e0f8d8', 'apo': '#c8f0b0', 'tul': '#d8f4ff', 'fishy': '#ffe0b0', 'omega': '#e4ecff', 'ashur': '#ffd8b0', 'chef': '#fff0d0', 'neighbor': '#d8ecff'}            # (the colour its words are said in)
 
 
 class _Art:
@@ -106,6 +106,7 @@ def adopt(G):
     n += _rider(G, 'donado', 'dn', 'bm.donado', 'bm.dn_new', 'p63/don', 'dnr')
     n += _zib(G)
     n += _kw(G)
+    n += _wil(G)
     return n
 
 
@@ -331,4 +332,42 @@ def _kw(G):
     va[:] = [l for l in va if not (l.startswith('particle ') or l.startswith('playsound '))]
     hm = F[f'{pfx}/home']
     hm[:] = [l for l in hm if not l.startswith('title @s actionbar')]
+    return 1
+
+
+def _wil(G):
+    """Wilfrey, the Kind Lord: his body is a vanilla wither skeleton (NoAI, kept on his wolf by his follow) - the moment moves,
+    turns and sizes it (mob mode); his faint was his body found without its wolf, his going home his fade."""
+    import types
+    F, W, pfx = G.FUNCS, 'wil', 'p2/wil'
+    NAME, COL = _who('bm.wilfrey')
+    R = LF.Rig(W=W, NAME=NAME, COL=COL, LINE=LINE[W], A=types.SimpleNamespace(POSES={'rest': []}, PARTS=(), PIVOT={'body': (0, 0, 0)}, RIG_SCALE=1.0),
+               part_tag=lambda p: 'bm.wil_body', all_tag='bm.wil_body', fade_tag='bm.wil_lf', host='type=minecraft:wolf,tag=bm.wilfrey', pfx=pfx,
+               anchor='body', rest='rest', mob='minecraft:wither_skeleton')
+    LF.attach(G, R, LS.STYLE[W])
+    # ARRIVE: his body is made in his summon - taken by the moment there
+    sm = F[f'{pfx}/summon']
+    g = next(j for j, l in enumerate(sm) if l.startswith('tag @e[') and l.endswith('remove bm.wnew'))
+    sm[g:g] = ['scoreboard players operation #me bm.pid = @s bm.pid',          # (his body make cleared the new tag from both: by owner)
+               'execute as @e[type=minecraft:wither_skeleton,tag=bm.wil_body,distance=..3] if score @s bm.pid = #me bm.pid run tag @s add bm.lfn',
+               f'execute rotated ~180 0 as @e[{R.host},distance=..3] if score @s bm.pid = #me bm.pid positioned as @s run function bm:life/{W}/arrive']
+    sm[:] = [l for l in sm if not (l.startswith('particle ') or l.startswith('playsound '))]
+    F[f'{pfx}/follow'].insert(0, 'execute if entity @s[tag=bm.lfh] run return 0')         # (his body is the moment's while he arrives)
+    sec = F['loop/second']
+    for j, l in enumerate(sec):                                                         # (a body in a moment isn't one without its wolf)
+        if l.startswith('execute as @e[type=minecraft:wither_skeleton,tag=bm.wil_body') and 'has_wolf' in l or 'p2/wil/fallen' in l:
+            sec[j] = l.replace('tag=bm.wil_body', 'tag=bm.wil_body,tag=!bm.lfp', 1).replace('scores={bm.wlg=3..}', 'scores={bm.wlg=2..}')
+    # FAINT: his body without its wolf - his faint where it stands, his locket's rest started as before
+    fl = F[f'{pfx}/fallen']
+    fl[:] = [l for l in fl if not l.startswith('particle ')]
+    k = fl.index('kill @s')
+    fl[k:k + 1] = [f'execute if score @s bm.pid matches 1.. run return run function bm:life/{W}/faint', 'kill @s']
+    # HOME: his fade (sent home, the follow rules, his locket put away) - his own going, from where his body stands
+    fd = F[f'{pfx}/fade']
+    fd[:] = [l for l in fd if not l.startswith('particle ')]
+    k = next(j for j, l in enumerate(fd) if 'tag=bm.wil_body]' in l)
+    fd[k:k] = [f'execute if score @s bm.pid matches 1.. run function bm:life/{W}/home_host']
+    fd[:] = [l.replace('tag=bm.wil_body]', 'tag=bm.wil_body,tag=!bm.lfp]') for l in fd]
+    dm = F[f'{pfx}/dismiss']
+    dm[:] = [l for l in dm if not l.startswith('title @s actionbar')]
     return 1

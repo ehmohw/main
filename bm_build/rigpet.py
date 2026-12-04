@@ -173,13 +173,6 @@ def _verb(C):
 
 
 def build(C, G, abilities, encounter):
-    import os as _os, json as _json
-    if _os.environ.get('BM_DUMP_RIGS'):                    # (dev: what each rig can do - its parts, joints, poses, faces)
-        with open(_os.environ['BM_DUMP_RIGS'], 'a') as _f:
-            _f.write(_json.dumps({'W': C.W, 'name': C.NAME, 'col': C.COL, 'pron': C.pron, 'parts': list(C.A.PARTS), 'parent': C.A.PARENT,
-                                  'poses': list(C.A.POSES), 'cycle': {str(k): v for k, v in C.CYCLE.items()}, 'swap': list(C.SWAP or ()),
-                                  'billboard': C.BILLBOARD, 'face': bool(getattr(C, 'FACE', None)), 'scale': C.A.RIG_SCALE,
-                                  'burst': C.BURST, 'fade_sound': C.FADE_SOUND}, default=str) + '\n')
     import phase28 as P28
     import phase73 as P73
     A, W, pfx, ab = C.A, C.W, C.pfx, C.ab

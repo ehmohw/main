@@ -7,7 +7,13 @@
 //   QUEEN PEARL  in her gown (bm.pqform 1): the moment plays the gown's poses (her parts carry the _r pose's transformation)
 //   THE CAIRN    its body is block displays: they're moved with it, and taken with it when it goes - none left behind
 //   THE REX      at full size (bm.rqcs 1): its moments play at full size (the anchor tagged bm.lfz)
-//   and the older followers, brought onto the same engine (life_old.py): Apophiss, Tullius, Fishy, Omega, Ashur, the Chef, the Neighbor
+//   and every older follower, brought onto the same engine (life_old.py), each in the way its body is built:
+//     rigfol rigs      Apophiss, Tullius, Fishy, Omega, Ashur, the Chef, the Neighbor, Dennis, Pistachio, Pearlman (no faint: he
+//                      can't be hurt - his entry skips it)
+//     older art        Emma (on a cat), Celi, Leo, Democratus
+//     hand-built       Cecil, KillerWatt (rigid mode: their own place and pose functions)
+//     riders           the Frog with Mustache, Donado, Zib (their displays ride the wolf: off the seat for the moment, back on after)
+//     a mob            Wilfrey (his wither skeleton moved, turned and sized; his locket staged awake, bm.conqb 6)
 // and nothing is left behind: no anchor, no part, no block.
 const { bot, rcon, sleep } = require('./lib_resp');
 const res = [];
@@ -56,27 +62,30 @@ const res = [];
     { W: 'donado', item: 'donado_tag', name: 'Donado', home: /off home/, pet: 'bm.donado', parts: 'bm.lf_dn', cd: 'bm.dncd' },
     { W: 'zib', item: 'donadian_medal', name: 'Zib', home: /Beaming up/, pet: 'bm.zibpet', parts: 'bm.zbr', cd: 'bm.zbcd' },
     { W: 'kw', item: 'kw_spark', name: 'KillerWatt', home: /goes home/, pet: 'bm.kxpet', parts: 'bm.kxp_pet', cd: 'bm.kxcd' },
+    { W: 'wil', item: 'wilfrey_locket', name: 'Wilfrey', home: /Rest well/, pet: 'bm.wilfrey', parts: 'bm.wil_body', cd: 'bm.wlcd', ptype: 'minecraft:wither_skeleton', pre: ['scoreboard players set TestRat bm.conqb 6'] },
     { W: 'pearl', item: 'pearl_card', name: 'Pearlman', home: /appraisal/, host: 'cat', pet: 'bm.pmpet', parts: 'bm.pmd', nofaint: true },   // (he can't be hurt: no faint)
     { W: 'demo', item: 'demo_seal', name: 'Democratus', home: /storm calls me back/, pet: 'bm.dmpet', parts: 'bm.dmp', cd: 'bm.dmcd' },
   ];
   for (const F of FOL.filter(f => !process.env.ONLY || process.env.ONLY.split(',').includes(f.W))) {
-    const PETT = F.pet || `bm.${F.ab}pet`, PT = F.parts || `bm.${F.ab}p_pet`, CD = F.cd || `bm.${F.ab}cd`, HOST = `minecraft:${F.host || 'wolf'}`;
+    const PTY = F.ptype || 'minecraft:item_display', PETT = F.pet || `bm.${F.ab}pet`, PT = F.parts || `bm.${F.ab}p_pet`, CD = F.cd || `bm.${F.ab}cd`, HOST = `minecraft:${F.host || 'wolf'}`;
     const PET = `@e[type=${HOST},tag=${PETT},limit=1]`;
-    const PARTS = `@e[type=minecraft:item_display,tag=${PT},x=${X},y=${Y},z=${Z},distance=..40]`;
+    const PARTS = `@e[type=${PTY},tag=${PT},x=${X},y=${Y},z=${Z},distance=..40]`;
     const ANCHOR = `@e[type=minecraft:marker,tag=bm.lfa_${F.W}]`, ANCHORZ = `@e[type=minecraft:marker,tag=bm.lfa_${F.W},tag=bm.lfz]`;
     const BLOCKS = F.blocks ? `@e[type=minecraft:block_display,tag=${F.blocks},x=${X},y=${Y},z=${Z},distance=..30]` : null;
     await run(`kill @e[type=${HOST},tag=${PETT}]`); await run(`scoreboard players set TestRat ${CD} 0`);
     if (F.form) await run(`scoreboard players set TestRat ${F.form[0]} ${F.form[1]}`);
     if (F.size) await run(`scoreboard players set TestRat ${F.size[0]} 1`);
+    for (const c of F.pre || []) await run(c);                 // (its own stage: Wilfrey's locket wakes only for the Hollow King's conqueror)
     await run('clear TestRat'); await run(`loot replace entity TestRat hotbar.0 loot bm:items/${F.item}`); await sleep(600);
     console.log(`---- ${F.name}`);
 
     // ---- ARRIVE
     A.bars.length = 0; await use(0);
     const came = await wait(3000, async () => (await cnt(PET)) === 1 && (await cnt(ANCHOR)) === 1, 50);
-    ok(`${F.name}: called - the arrival plays (its anchor, its host held still and unhurtable)`, came && /1b/.test(await nbt(PET, 'NoAI')) && /1b/.test(await nbt(PET, 'Invulnerable')));
+    ok(`${F.name}: called - the arrival plays (its anchor, its host held still and unhurtable)`, came && /1b/.test(await nbt(PET, 'NoAI')) && /1b/.test(await nbt(PET, 'Invulnerable')),
+       `host ${await cnt(PET)}, anchor ${await cnt(ANCHOR)}, NoAI ${await nbt(PET, 'NoAI')}`);
     if (F.form) {
-      const pz = await nbt(`@e[type=minecraft:item_display,tag=${PT},tag=bm.lfp,limit=1]`, 'Tags');
+      const pz = await nbt(`@e[type=${PTY},tag=${PT},tag=bm.lfp,limit=1]`, 'Tags');
       ok(`${F.name}: in her gown, her parts are the moment's (tagged bm.lfp)`, /bm\.lfp/.test(pz), pz.slice(0, 120));
     }
     if (F.size) ok(`${F.name}: at full size, the arrival plays at full size (anchor bm.lfz)`, (await cnt(ANCHORZ)) === 1);
@@ -84,7 +93,7 @@ const res = [];
     const done = await wait(5000, async () => (await cnt(ANCHOR)) === 0);
     await sleep(300);
     const n1 = await cnt(PARTS); ok(`${F.name}: the arrival ends - the anchor gone, the host let go (AI on, can be hurt), every part its own again`, done && !/1b/.test(await nbt(PET, 'NoAI')) &&
-       !/1b/.test(await nbt(PET, 'Invulnerable')) && (await cnt(`@e[type=minecraft:item_display,tag=${PT},tag=bm.lfp]`)) === 0 && n1 === n0, `parts ${n0} -> ${n1}, done ${done}, NoAI ${await nbt(PET, "NoAI")}, inv ${await nbt(PET, "Invulnerable")}, lfp ${await cnt(`@e[type=minecraft:item_display,tag=${PT},tag=bm.lfp]`)}`);
+       !/1b/.test(await nbt(PET, 'Invulnerable')) && (await cnt(`@e[type=${PTY},tag=${PT},tag=bm.lfp]`)) === 0 && n1 === n0, `parts ${n0} -> ${n1}, done ${done}, NoAI ${await nbt(PET, "NoAI")}, inv ${await nbt(PET, "Invulnerable")}, lfp ${await cnt(`@e[type=${PTY},tag=${PT},tag=bm.lfp]`)}`);
     if (BLOCKS) ok(`${F.name}: its block body stands (block displays round it)`, (await cnt(BLOCKS)) > 10, `${await cnt(BLOCKS)}`);
     await sleep(1500);
 

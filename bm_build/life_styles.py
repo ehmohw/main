@@ -1221,3 +1221,24 @@ style('kw',
          rig(26, 1.0, 0.1, ease='io'), rig(30, 0.9, 0.2), pose(30, 'roar'),
          rig(34, 0.0, 8.0, 0, 0, 'in'), cmd(30, snd('entity.lightning_bolt.thunder', 0.5, 1.8), f'particle {FLASH} ~ ~1.5 ~ 0 0 0 0 1',
                                          column('minecraft:electric_spark', 10.0, 16, 0.12), column(dust(KW2, 1.4), 10.0, 12, 0.1))), 34))
+
+
+# ---- Wilfrey, the Kind Lord: the knight of the Hollow Keep, a wither skeleton who chose kindness. Rises out of the earth as
+#      from his grave, soul-fire ringing him and a bell tolling; struck down, he staggers, sinks to a knee and crumbles to bone
+#      and ash, his soul slipping free; sent home, he bows, turns away and fades upward into ash and soul-light.
+WL, WL2 = '#f4f4f4', '#7fd8e8'
+style('wil',
+      (M(rig(0, 1.0, -2.4), cmd(0, snd('block.bell.resonate', 0.9, 0.7), ring('minecraft:soul_fire_flame', 0.1, 1.0, 14), puff(blk('soul_soil'), 0.1, 0.6, 16)),
+         spread(0, 16, dust(WL2, 1.1), 0.4, 1.6), *[cmd(t, puff(blk('soul_soil'), 0.1, 0.4, 6), rise('minecraft:soul', 0.3, 3, 0.05, 0.5)) for t in range(2, 24, 4)],
+         cmd(10, snd('block.bell.use', 0.8, 0.6)), rig(26, 1.0, 0.0, 0, 0, 'out'), cmd(26, snd('item.armor.equip_netherite', 1.0, 0.8), ring('minecraft:white_ash', 1.2, 0.8, 12)),
+         rig(30, 1.0, -0.12, ease='io'), rig(36, 1.0, 0.0, ease='io'), cmd(36, snd('block.amethyst_block.resonate', 0.6, 0.8)), rig(38, 1.0)), 38),
+      (M(rig(0, 1.0), cmd(0, snd('entity.wither_skeleton.hurt', 1.0, 0.7)), wobble(0, 12, 3, 10.0),
+         rig(18, 0.92, -0.45, 0, 0, 'in'), cmd(18, snd('entity.skeleton.step', 0.8, 0.6), puff(blk('soul_soil'), 0.1, 0.4, 8)),
+         rig(30, 0.92, -0.45), cmd(28, snd('entity.wither_skeleton.death', 0.7, 0.8)),
+         rig(44, 0.0625, -0.3, 0, 0, 'in'), *[cmd(t, puff(itm('bone'), 0.8, 0.4, 4, 0.08), puff('minecraft:white_ash', 1.0, 0.5, 12)) for t in range(30, 44, 3)],
+         cmd(36, rise('minecraft:soul', 0.8, 8, 0.06, 0.3)), cmd(44, snd('block.bone_block.break', 0.9, 0.7), puff(dust(WL, 1.2), 0.3, 0.5, 12))), 44),
+      (M(rig(0, 1.0), say(0, 'Rest well, friend. Call, and I will come.'), cmd(0, snd('block.bell.resonate', 0.7, 1.1)),
+         rig(6, 1.0, -0.15, ease='io'), rig(12, 1.0, 0.0, ease='io'), rig(22, 1.0, 0.0, 0, 180, 'io'),
+         cmd(22, snd('item.armor.equip_netherite', 0.7, 0.9)), spiral(22, 44, 'minecraft:soul', 0.2, 2.6, 0.7, 2.0, 2),
+         *[cmd(t, puff('minecraft:white_ash', 1.2, 0.5, 14)) for t in range(24, 44, 4)],
+         rig(44, 0.0625, 1.6, 0, 180, 'in', 1.0), cmd(44, snd('block.amethyst_block.chime', 0.8, 0.7), puff('minecraft:end_rod', 2.4, 0.3, 10, 0.02))), 44))
