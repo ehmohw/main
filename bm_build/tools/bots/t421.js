@@ -5,7 +5,7 @@
 //                and he's back to his idle pose after (bm.fdt -1); his signature (the shake) turns his body side to side
 //   QUEEN PEARL  her signature (twirl, flick, a wink) plays and ends
 //   THE CAIRN    no head: only its signature is in its pool, and it plays and ends
-//   THE REX      walked away from mid-fidget: leaving the idle state ends it at once
+//   THE REX      walked away from mid-fidget: it follows (the fidget on hold), and standing again, the fidget is dropped
 const { bot, rcon, sleep } = require('./lib_resp');
 const res = [];
 (async () => { const R = await rcon(); const run = c => R.run(c);
@@ -47,6 +47,7 @@ const res = [];
     await wait(3000, async () => (await cnt(PET)) === 1);
     await wait(6000, async () => (await cnt(`@e[type=minecraft:marker,tag=bm.lfa_${F.W}]`)) === 0);
     await sleep(3500);                                           // (settled: standing by you, idle)
+    await wait(8000, async () => (await score(PET, `bm.${F.q}s`)) === 0);
     ok(`${F.name}: called, standing idle by you (state 0)`, (await score(PET, `bm.${F.q}s`)) === 0, `state ${await score(PET, `bm.${F.q}s`)}`);
 
     if (F.natural) {
@@ -65,19 +66,24 @@ const res = [];
       ok(`${F.name}: looking about - his head turns aside`, mid !== idle, `${idle} -> ${mid}`);
       const end = await wait(6000, async () => (await score(PET, 'bm.fdt')) === -1);
       await sleep(800);
+      const yaw = t => Math.abs(+((t.match(/left_rotation:\[[^,]+,([^,]+)f/) || [0, 9])[1]));   // (the head's turn about y)
       const back = await rot('head');
-      ok(`${F.name}: ...and back to his idle pose after`, end && back === idle, `${back} vs ${idle}`);
+      ok(`${F.name}: ...and back from it after (his head no longer turned aside: his idle cycle carries on)`, end && yaw(mid) > 0.25 && yaw(back) < 0.2, `mid ${mid} back ${back}`);
     }
     // ---- the signature
     const pz0 = {};
     for (const p of F.parts || ['head', 'body', 'armr', 'legr']) pz0[p] = await rot(p);
-    await run(`scoreboard players set ${PET} bm.fdk ${F.sig}`); await run(`scoreboard players set ${PET} bm.fdt 0`);
+    await run(`scoreboard players set ${PET} bm.fdk ${F.walk ? 0 : F.sig}`); await run(`scoreboard players set ${PET} bm.fdt 0`);   // (walked from: its look-about, 2 s long)
     if (F.walk) {
-      await sleep(400);
-      ok(`${F.name}: its signature starts`, (await score(PET, 'bm.fdt')) > 0);
-      await at(X + 10.5, Y + 1, Z + 10.5, 0, 0);                  // (you walk off: it follows)
-      const cut = await wait(6000, async () => (await score(PET, 'bm.fdt')) === -1 && (await score(PET, `bm.${F.q}s`)) > 0, 50);
-      ok(`${F.name}: walked away from mid-fidget - it ends at once, it follows`, cut, `fdt ${await score(PET, 'bm.fdt')}, state ${await score(PET, `bm.${F.q}s`)}`);
+      await sleep(300);
+      ok(`${F.name}: a fidget starts`, (await score(PET, 'bm.fdt')) > 0);
+      await at(X + 11.5, Y + 1, Z + 0.5, 90, 0);                   // (you walk off 11 blocks: it walks after you - further, a tame host jumps to you)
+      const moving = await wait(8000, async () => (await score(PET, `bm.${F.q}s`)) > 0, 50);
+      const f1 = await score(PET, 'bm.fdt'); await sleep(400); const f2 = await score(PET, 'bm.fdt');
+      ok(`${F.name}: walked away from mid-fidget - it follows, the fidget on hold (its walk plays)`, moving && f1 === f2, `state ${await score(PET, `bm.${F.q}s`)}, fdt ${f1} -> ${f2}`);
+      const still = await wait(15000, async () => (await score(PET, `bm.${F.q}s`)) === 0, 100);
+      await sleep(300);
+      ok(`${F.name}: ...and standing by you again, the fidget is dropped (not picked up halfway)`, still && (await score(PET, 'bm.fdt')) === -1, `fdt ${await score(PET, 'bm.fdt')}`);
     } else {
       let moved = false;
       const s0 = F.stones ? await run(`${O}execute at TestRat run data get entity @e[type=minecraft:block_display,tag=${F.stones},sort=nearest,limit=1] transformation`) : '';
