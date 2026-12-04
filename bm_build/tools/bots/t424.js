@@ -3,10 +3,10 @@
 //   THE BOSSES     Democratus's duel plays his own theme (The Fall of the Second Son), KillerWatt's fight his (What's Left
 //                  After the Fall) - on the jukebox channel, as every boss theme; an Armada cipher guardian doesn't get the
 //                  Overworld's Mothership theme (an Overworld Vorn boss still does)
-//   THE NEIGHBOR   called with Emma (each with their own item): he conducts (his baton), notes spiral up, a record grows over
-//                  their heads and drops - Emma's Theme, at your feet; picked up, it's yours. Then Democratus's and
+//   THE NEIGHBOR   called with Emma (each with their own item): nothing yet (not every summon); a jukebox placed by them - he
+//                  conducts (his baton), notes spiral up, a record grows over the jukebox and drops - Emma's Theme, at your feet; picked up, it's yours. Then Democratus's and
 //                  KillerWatt's, the same way - and with all three, the fourth comes: The Ethereal Gem (the medley), and
-//                  "The Whole Story". Emma called back while he's still out: no second moment (he remembers). Both called
+//                  "The Whole Story". Emma called back while he's still out, a jukebox: no second moment (he remembers). Both called
 //                  afresh with her record on you: the moment plays, "you have it already", nothing drops
 //   EMMA AT HOME   in the Underwater Kingdom's dome with your Emma: her theme on the music channel ("Emma hums..."); she goes
 //                  home - it stops
@@ -62,16 +62,24 @@ const res = [];
 
   // ================================================================== the Neighbor's records
   await call('neighbor', 0); await sleep(2500);
+  // (a jukebox placed as a real block - the bot looks at the floor two blocks ahead and uses it; rcon clears it after)
+  const JX = X + 0.5, JZ = Z + 2.5;
+  const jukebox = async () => { await run(`${O}setblock ${X} ${Y + 1} ${Z + 2} minecraft:air`); await at(X + 0.5, Y + 1, Z + 0.5, 0, 52);
+    await run('item replace entity TestRat hotbar.8 with minecraft:jukebox');
+    await use(8); return /passed/.test(await run(`${O}execute if block ${X} ${Y + 1} ${Z + 2} minecraft:jukebox`)); };
   const moment = async (k, nm, slot) => {
     console.log(`---- the Neighbor and ${nm}`);
     A.titles.length = 0;
     const came = await call(k, slot);
-    const on = await wait(6000, async () => (await cnt('@e[type=minecraft:marker,tag=bm.nrec]')) === 1, 150);
-    ok(`${nm} called: the Neighbor raises his baton to them - the moment begins`, came && on && A.titles.some(t => /raises his baton/.test(t)), A.titles.slice(-2).join(' | '));
+    await sleep(3500);
+    ok(`${nm} called with the Neighbor out: nothing yet - no record every summon`, came && (await cnt('@e[type=minecraft:marker,tag=bm.nrec]')) === 0);
+    const placed = await jukebox();
+    const on = await wait(3000, async () => (await cnt('@e[type=minecraft:marker,tag=bm.nrec]')) === 1, 100);
+    ok(`...a jukebox placed by them: the Neighbor raises his baton to ${nm} - the moment begins, over the jukebox`, placed && on && A.titles.some(t => /raises his baton/.test(t)) &&
+       /passed/.test(await run(`${O}execute positioned ${JX} ${Y + 2} ${JZ} if entity @e[type=minecraft:marker,tag=bm.nrec,distance=..0.6]`)), A.titles.slice(-2).join(' | '));
     ok('...he conducts (his own signature moment)', await wait(1500, async () => (await cnt('@e[type=minecraft:marker,tag=bm.lfa_neighbor,scores={bm.lfm=11}]')) === 1));
     await sleep(1300);
-    ok('...a record grows over their heads', /scale:\[0\.9/.test(await run(`${O}data get entity @e[type=minecraft:item_display,tag=bm.nrdisc,limit=1] transformation`)) ||
-       (await cnt('@e[type=minecraft:item_display,tag=bm.nrdisc]')) === 1);
+    ok('...a record grows over the jukebox', (await cnt('@e[type=minecraft:item_display,tag=bm.nrdisc]')) === 1);
     return on;
   };
   const pickup = async (k) => {
@@ -79,22 +87,25 @@ const res = [];
     const pos = (await run(`${O}data get entity ${disc(k, X, Y, Z)} Pos`)).match(/\[(-?[\d.]+)d, (-?[\d.]+)d, (-?[\d.]+)d\]/);
     if (pos) await at(+pos[1], +pos[2], +pos[3]);
     const got = await wait(3000, async () => has(`music_disc_${k}`));
-    await sleep(600); await at(X + 0.5, Y + 1, Z + 0.5);
+    await sleep(600); await at(X + 0.5, Y + 1, Z + 0.5, 0, 0);
     return dropped && got;
   };
   for (const [k, nm, rec, slot] of [['emma', 'Emma', 'emma', 1], ['demo', 'Democratus', 'democratus', 2], ['kw', 'KillerWatt', 'killerwatt', 3]]) {
     A.chats.length = 0;
     await moment(k, nm, slot);
     ok(`...and drops: ${rec}'s record, picked up from the ground`, await pickup(rec), A.chats.filter(c => /record dropped/.test(c)).join(' '));
+    await run(`${O}setblock ${X} ${Y + 1} ${Z + 2} minecraft:air`);
     ok('...its marker and display gone after', await wait(3000, async () => (await cnt('@e[type=minecraft:marker,tag=bm.nrec]')) + (await cnt('@e[type=minecraft:item_display,tag=bm.nrdisc]')) === 0));
     if (k !== 'kw') await home(k);
   }
   ok('all three records: the fourth comes - The Ethereal Gem (the medley)', await wait(3000, async () => has('music_disc_medley')), A.chats.slice(-2).join(' | '));
   ok('..."The Whole Story" earned', /passed|count: 1/i.test(await run('execute if entity @a[name=TestRat,advancements={bm:story/medley=true}]')));
   await home('kw');
-  // (he remembers: Emma back while he's still out - no second moment)
-  await call('emma', 1); await sleep(4000);
-  ok('Emma called back while the Neighbor is still out: no second moment (he remembers)', (await cnt('@e[type=minecraft:marker,tag=bm.nrec]')) === 0);
+  // (he remembers: Emma back while he's still out - a jukebox, and no second moment)
+  await call('emma', 1); await sleep(2500); A.titles.length = 0;
+  await jukebox();
+  ok('Emma called back while the Neighbor is still out, a jukebox placed: no second moment - "he has played for everyone here already"',
+     await wait(3000, async () => A.titles.some(t => /played for everyone here already/.test(t))) && (await cnt('@e[type=minecraft:marker,tag=bm.nrec]')) === 0, A.titles.slice(-2).join(' | '));
   await home('emma'); await home('neighbor');
   // (both afresh, her record on you: the moment, "you have it already", nothing drops)
   await call('neighbor', 0); await sleep(2500);
@@ -102,6 +113,7 @@ const res = [];
   await moment('emma', 'Emma', 1);
   ok('...her record already on you: "you have it already", and nothing drops', await wait(4000, async () => A.titles.some(t => /have it already/.test(t))) &&
      (await cnt(disc('emma', X, Y, Z))) === 0, A.titles.slice(-2).join(' | '));
+  await run(`${O}setblock ${X} ${Y + 1} ${Z + 2} minecraft:air`);
   await home('emma'); await home('neighbor');
 
   // ================================================================== Emma at home: the Kingdom

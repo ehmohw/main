@@ -13,10 +13,10 @@ disc_emma.ogg, disc_medley.ogg, disc_apophiss.ogg - the approved "fuller" versio
                   four, never twice inside ten minutes, never over a boss's theme, never for anyone with the music off) her
                   theme plays on the music channel - "Emma hums..." - and stops if you leave the dome or she goes.
   THE NEIGHBOR    out with one of your followers who has a theme of their own (Emma, Democratus, KillerWatt, Tullius, the
-                  Bound Sovereign, Vexis, the Golden Doodle, King Omega, Apophiss, Wilfrey, the Arachno-Lantern), the
-                  Neighbor turns to them and conducts: notes spiral up between them, a record spins into being over their
-                  heads, rising through a scale - and drops at their owner's feet. Once per pairing per summon (the
-                  Neighbor's host remembers); the record itself only if you don't already have it with you.
+                  Bound Sovereign, Vexis, the Golden Doodle, King Omega, Apophiss, Wilfrey, the Arachno-Lantern): PLACE A
+                  JUKEBOX by them (the owner: not every summon) and the Neighbor turns to it and conducts - notes spiral up,
+                  a record spins into being over the jukebox, rising through a scale, and drops onto it. One follower per
+                  jukebox; each pairing once per summon (the Neighbor's host remembers); the record only if you haven't it.
   THE MEDLEY      own Emma's, Democratus's and KillerWatt's records and the fourth comes to you: The Ethereal Gem, all three
                   in the story's order (an advancement: "The Whole Story").
 """
@@ -40,7 +40,8 @@ PAIRS = {
     'wil': ('tag=bm.wilfrey', 'hollow', 'Wilfrey'),
     'lantern': ('type=minecraft:wolf,tag=bm.lnpet', 'blood_moon', 'the Arachno-Lantern'),
 }
-REACH = 12                      # (both within this of you, and of each other)
+REACH = 12                      # (both within this of you)
+RISE = 1.7                      # (the record grows this far over the jukebox, and drops back onto it)
 LEN = 64                        # (the moment, in ticks)
 SCALE = [0.5, 0.56, 0.63, 0.67, 0.75, 0.84, 0.94, 1.0]      # (a major scale, as note-block pitches)
 EMMA_LEN = 190                  # (seconds)
@@ -72,32 +73,48 @@ def generate(G):
     pz.insert(i + 1, 'loot give @s loot bm:items/music_disc_democratus')
 
     # ================================================================== the Neighbor's records
-    # (each second, as each player: your Neighbor out? then each of your themed followers near - a moment, once per pairing per summon)
-    second.append(f'execute as @a[gamemode=!spectator] at @s if entity {NB},distance=..{REACH}] run function bm:p286/nb/scan')
-    scan = ['execute store result score #me bm.pid run scoreboard players get @s bm.pid',
-            'tag @e[type=minecraft:wolf,tag=bm.nbpet] remove bm.nbmine',
-            f'execute as {NB},distance=..{REACH}] if score @s bm.pid = #me bm.pid run tag @s add bm.nbmine',
-            'execute unless entity @e[type=minecraft:wolf,tag=bm.nbmine] run return 0',
-            # (one moment at a time, per Neighbor)
-            'execute if entity @e[type=minecraft:marker,tag=bm.nrec,distance=..48] run return 0']
+    # (3.2l, the owner: "doesn't spawn a record every single time - maybe a trigger, such as placing down a jukebox". So: you place a
+    #  jukebox with your Neighbor and a themed follower of yours by you - the moment plays over that jukebox, for one of them; the next
+    #  jukebox, the next of them. Each pairing once per summon (the Neighbor's host remembers), and the record only if you haven't it.)
+    G.FUNCS['load'][-1:-1] = ['scoreboard objectives add bm.jbp minecraft.used:minecraft.jukebox']
+    G.OBJECTIVES += ['bm.jbp']
+    tick.append('execute as @a[scores={bm.jbp=1..}] at @s run function bm:p286/nb/placed')
+    placed = ['scoreboard players set @s bm.jbp 0',
+              'execute store result score #me bm.pid run scoreboard players get @s bm.pid',
+              'tag @e[type=minecraft:wolf,tag=bm.nbpet] remove bm.nbmine',
+              f'execute as {NB},distance=..{REACH}] if score @s bm.pid = #me bm.pid run tag @s add bm.nbmine',
+              'execute unless entity @e[type=minecraft:wolf,tag=bm.nbmine] run return 0',
+              'execute unless function bm:p286/nb/anyone run return 0',
+              # (one moment at a time, per Neighbor)
+              'execute if entity @e[type=minecraft:marker,tag=bm.nrec,distance=..48] run return 0',
+              # (the jukebox just placed: the one you're looking at)
+              'kill @e[type=minecraft:marker,tag=bm.nrnew]', 'scoreboard players set #ray bm.rng 0',
+              'execute anchored eyes positioned ^ ^ ^ run function bm:p286/nb/ray',
+              'execute unless entity @e[type=minecraft:marker,tag=bm.nrnew] run return 0']
     for k, (sel, rec, nm) in PAIRS.items():
-        scan.append(f'execute as @e[{sel},distance=..{REACH}] if score @s bm.pid = #me bm.pid unless entity @e[type=minecraft:wolf,tag=bm.nbmine,tag=bm.nbr_{k}] '
-                    f'at @s if entity @e[type=minecraft:wolf,tag=bm.nbmine,distance=..{REACH}] run return run function bm:p286/nb/begin_{k}')
-    fn('p286/nb/scan', scan)
+        placed.append(f'execute as @e[{sel},distance=..{REACH}] if score @s bm.pid = #me bm.pid unless entity @e[type=minecraft:wolf,tag=bm.nbmine,tag=bm.nbr_{k}] '
+                      f'at @s run return run function bm:p286/nb/begin_{k}')
+    placed += ['kill @e[type=minecraft:marker,tag=bm.nrnew]',
+               title('@s', 'actionbar', [T('The Neighbor', '#7ab8ff', bold=True), T(' has played for everyone here already - call them afresh for an encore.', 'gray')])]
+    fn('p286/nb/placed', placed)
+    fn('p286/nb/anyone', [f'execute as @e[{sel},distance=..{REACH}] if score @s bm.pid = #me bm.pid run return 1' for sel, _r, _n in PAIRS.values()] + ['return 0'])
+    fn('p286/nb/ray', ['execute if block ~ ~ ~ minecraft:jukebox align xyz positioned ~0.5 ~1 ~0.5 run return run summon minecraft:marker ~ ~ ~ {Tags:["bm.nrec","bm.nrnew"]}',
+                       'scoreboard players add #ray bm.rng 1', 'execute if score #ray bm.rng matches 28.. run return 0',
+                       'execute positioned ^ ^ ^0.25 run function bm:p286/nb/ray'])
     for k, (sel, rec, nm) in PAIRS.items():
-        # (as the partner, at it): the Neighbor remembers this pairing; a marker between them runs the moment, its owner tagged
+        # (as the partner, at it - the marker on the jukebox's top): the Neighbor remembers this pairing; its owner tagged
         fn(f'p286/nb/begin_{k}', [f'tag @e[type=minecraft:wolf,tag=bm.nbmine] add bm.nbr_{k}',
                                   'tag @a remove bm.nrown', 'execute as @a if score @s bm.pid = #me bm.pid run tag @s add bm.nrown',
-                                  'execute facing entity @e[type=minecraft:wolf,tag=bm.nbmine,limit=1] feet positioned ^ ^ ^1.2 run summon minecraft:marker ~ ~ ~ {Tags:["bm.nrec","bm.nrnew"]}',
                                   f'scoreboard players set @e[type=minecraft:marker,tag=bm.nrnew] bm.nrk {idx[k]}',
                                   'scoreboard players operation @e[type=minecraft:marker,tag=bm.nrnew] bm.pid = #me bm.pid',
                                   'scoreboard players set @e[type=minecraft:marker,tag=bm.nrnew] bm.nrt 0',
-                                  # (the record, not there yet: a display that will grow out of nothing over their heads)
-                                  f'execute at @e[type=minecraft:marker,tag=bm.nrnew] run summon minecraft:item_display ~ ~2.6 ~ {snbt(_disc_display(rec))}',
+                                  # (the record, not there yet: a display that will grow out of nothing over the jukebox)
+                                  f'execute at @e[type=minecraft:marker,tag=bm.nrnew] run summon minecraft:item_display ~ ~{RISE} ~ {snbt(_disc_display(rec))}',
                                   'execute at @e[type=minecraft:marker,tag=bm.nrnew] run scoreboard players operation @e[type=minecraft:item_display,tag=bm.nrdnew,distance=..4] bm.pid = #me bm.pid',
                                   'tag @e[type=minecraft:item_display,tag=bm.nrdnew] remove bm.nrdnew',
-                                  # (the Neighbor turns to them and conducts - his own signature, the baton)
-                                  f'execute as @e[type=minecraft:wolf,tag=bm.nbmine] at @s run rotate @s facing entity @e[{sel},limit=1,sort=nearest] feet',
+                                  # (both turn to the jukebox, and the Neighbor conducts - his own signature, the baton)
+                                  'rotate @s facing entity @e[type=minecraft:marker,tag=bm.nrnew,limit=1] feet',
+                                  'execute as @e[type=minecraft:wolf,tag=bm.nbmine] at @s run rotate @s facing entity @e[type=minecraft:marker,tag=bm.nrnew,limit=1] feet',
                                   'execute as @e[type=minecraft:wolf,tag=bm.nbmine] at @s unless entity @e[type=minecraft:marker,tag=bm.lfa_neighbor,distance=..30] run function bm:life/neighbor/fidget',
                                   'execute as @e[type=minecraft:wolf,tag=bm.nbmine] at @s run scoreboard players set @e[type=minecraft:marker,tag=bm.lfa_neighbor,distance=..30,sort=nearest,limit=1] bm.lfm 11',
                                   title('@a[tag=bm.nrown]', 'actionbar', [T('The Neighbor', '#7ab8ff', bold=True), T(' raises his baton to ', 'gray'), T(nm, 'white'), T('...', 'gray')]),
@@ -118,9 +135,9 @@ def generate(G):
     body += t(8, f'data merge entity {D} {{start_interpolation:0,interpolation_duration:28,transformation:{{left_rotation:[0f,1f,0f,0f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}}}')
     body += t(36, f'data merge entity {D} {{start_interpolation:0,interpolation_duration:6,transformation:{{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[1.05f,1.05f,1.05f]}}}}',
               'playsound minecraft:block.amethyst_block.chime neutral @a[distance=..24] ~ ~ ~ 1 1.2', 'playsound minecraft:block.note_block.chime neutral @a[distance=..24] ~ ~ ~ 1 1.0',
-              'particle minecraft:totem_of_undying ~ ~2.6 ~ 0.3 0.3 0.3 0.2 30', 'particle minecraft:note ~ ~2.9 ~ 0.6 0.3 0.6 1 8')
+              f'particle minecraft:totem_of_undying ~ ~{RISE} ~ 0.3 0.3 0.3 0.2 30', f'particle minecraft:note ~ ~{RISE + 0.3} ~ 0.6 0.3 0.6 1 8')
     # ...and drops (44 → 52), landing with a bump
-    body += t(44, f'execute as {D} at @s run tp @s ~ ~-2.35 ~', 'playsound minecraft:entity.item.pickup neutral @a[distance=..24] ~ ~ ~ 0.8 0.5')
+    body += t(44, f'execute as {D} at @s run tp @s ~ ~-{RISE - 0.25:.2f} ~', 'playsound minecraft:entity.item.pickup neutral @a[distance=..24] ~ ~ ~ 0.8 0.5')
     body += t(52, 'playsound minecraft:block.wood.place neutral @a[distance=..24] ~ ~ ~ 1 1.4', 'playsound minecraft:block.note_block.basedrum neutral @a[distance=..24] ~ ~ ~ 0.8 0.8',
               'particle minecraft:poof ~ ~0.2 ~ 0.3 0.05 0.3 0.02 10', 'function bm:p286/nb/land')
     body += t(LEN, f'kill {D}', 'kill @s')
