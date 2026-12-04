@@ -198,6 +198,22 @@ const res = [];
   ok('...filling as its moment comes', ps.length > 3 && ps[ps.length - 1] > ps[0], ps.map(p => p.toFixed(2)).join(' '));
   ok('...and cleared once it bursts', await wait(2500, async () => warns.length && (warns[warns.length - 1].h || []).length === 0));
 
+  // ================================================================== the Sovereign's sweep: its true arc, and real cover (a host staged with a pool of its own)
+  console.log('---- the sweep and cover');
+  await run(`${O}kill @e[tag=bm.db_snow]`); await run(`${O}kill @e[tag=bm.dbr_snow]`); await sleep(500);
+  await run(`${O}summon minecraft:husk ${X + 0.5} ${Y + 1} ${Z + 0.5} {Tags:["bm.usov","bm.svlive","bm.t425"],NoAI:1b,Silent:1b,Invulnerable:1b,Rotation:[0f,0f],attributes:[{id:"minecraft:max_health",base:740d}],Health:740f}`);
+  await run(`${O}scoreboard players set @e[tag=bm.t425] bm.svph 1`); await run(`${O}scoreboard players set @e[tag=bm.t425] bm.svhp 640`); await sleep(800);
+  const mt = async () => (await run('data get entity TestRat Tags')).match(/bm\.m(arc|cov)\b/g) || [];
+  const where = async (x, z) => { await run(`${O}tp TestRat ${X + x} ${Y + 1} ${Z + z}`); await sleep(400); return mt(); };
+  ok('the sweep\'s arc: in front of it', (await where(0.5, 6.5)).includes('bm.marc'));
+  ok('...out to the side, ahead', (await where(6.5, 3.5)).includes('bm.marc'));
+  ok('...not behind it', !(await where(0.5, -6.5)).includes('bm.marc'));
+  ok('...nor beyond its reach', !(await where(0.5, 18.5)).includes('bm.marc'));
+  ok('cover: in the open, none', !(await where(0.5, 8.5)).includes('bm.mcov'));
+  await run(`${O}fill ${X - 2} ${Y + 1} ${Z + 5} ${X + 2} ${Y + 6} ${Z + 5} minecraft:stone`);
+  ok('...a wall between: covered', (await where(0.5, 8.5)).includes('bm.mcov'));
+  await run(`${O}fill ${X - 2} ${Y + 1} ${Z + 5} ${X + 2} ${Y + 6} ${Z + 5} minecraft:air`); await run(`${O}kill @e[tag=bm.t425]`);
+
   // ================================================================== max health past 1024
   await run(`${O}summon minecraft:husk ${X + 20} ${Y + 1} ${Z + 20} {Tags:["bm.t425"],NoAI:1b,attributes:[{id:"minecraft:max_health",base:3000d}],Health:3000f}`); await sleep(300);
   ok('max health past 1024 (3000)', (await num(`${O}data get entity @e[tag=bm.t425,limit=1] Health`)) === 3000);

@@ -34,7 +34,6 @@ const res = [];
   ok('TestRat is a regular player', /unknown|incomplete/i.test(A.chats.join(' ')));
   await run('gamemode survival TestRat'); await run('clear TestRat'); await run('effect give TestRat minecraft:resistance 1200 4 true');
   await run('advancement revoke TestRat only bm:story/medley'); await run('time set 6000');
-  await run('item replace entity TestRat hotbar.8 with minecraft:jukebox 2');
   for (const k in P) await run(`kill @e[tag=${P[k][1]}]`);
   await run(`${O}forceload add ${X - 32} ${Z - 32} ${X + 32} ${Z + 32}`);
   await run(`${O}fill ${X - 24} ${Y} ${Z - 24} ${X + 24} ${Y} ${Z + 24} minecraft:stone`); await run(`${O}fill ${X - 24} ${Y + 1} ${Z - 24} ${X + 24} ${Y + 12} ${Z + 24} minecraft:air`);
@@ -67,8 +66,16 @@ const res = [];
   // (a jukebox placed as a real block - the bot looks at the floor two blocks ahead and uses it; rcon clears it after)
   const JX = X + 0.5, JZ = Z + 2.5;
   const jukebox = async () => { await run(`${O}setblock ${X} ${Y + 1} ${Z + 2} minecraft:air`); await at(X + 0.5, Y + 1, Z + 0.5, 0, 30);
-    await run('item replace entity TestRat hotbar.8 with minecraft:jukebox 2');      // (two: the slot never empties, so no record picked up lands there to be overwritten)
-    A.slot(8); await sleep(300); A.useOn(X, Y, Z + 2, 1); await sleep(600); return /passed/.test(await run(`${O}execute if block ${X} ${Y + 1} ${Z + 2} minecraft:jukebox`)); };
+    // (the jukebox in the off hand - no record picked up can land there - and an empty slot in the main hand, so the off hand places it)
+    // (a follower standing on the spot blocks the block, as it would a player's: the stage moves them a step aside first)
+    await run(`${O}execute as @e[tag=bm.ally,type=!minecraft:item_display,type=!minecraft:block_display,type=!minecraft:text_display,type=!minecraft:interaction,x=${X},y=${Y},z=${Z},distance=..16] run tp @s ${X + 3.5} ${Y + 1} ${Z - 2.5}`);
+    await run('item replace entity TestRat weapon.offhand with minecraft:jukebox'); await run('item replace entity TestRat hotbar.8 with minecraft:air');
+    A.slot(8); await sleep(300);
+    A.write('block_place', { hand: 'off_hand', location: { x: X, y: Y, z: Z + 2 }, direction: 1, cursorX: 0.5, cursorY: 0.5, cursorZ: 0.5, insideBlock: false, worldBorderHit: false, sequence: A.seq++ }); await sleep(600);
+    const okp = /passed/.test(await run(`${O}execute if block ${X} ${Y + 1} ${Z + 2} minecraft:jukebox`));
+    if (!okp) console.log('   [jukebox] block', await run(`${O}data get block ${X} ${Y + 1} ${Z + 2}`), '| ents', await run(`${O}execute positioned ${X + 0.5} ${Y + 1} ${Z + 2.5} run tag @e[distance=..1.2] list`),
+      '| off', await run('data get entity TestRat equipment.offhand'), '| pos', await run('data get entity TestRat Pos'));
+    return okp; };
   const moment = async (k, nm, slot) => {
     console.log(`---- the Neighbor and ${nm}`);
     A.titles.length = 0; A.bars.length = 0;
