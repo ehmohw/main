@@ -64,3 +64,29 @@ and every line of it asks `#present bm.mod` or reads a tag only the mod sets. Wi
 | Precision | Parry: a shield raised at most 8 ticks before the boss's blow cancels it and turns 150% back on the boss. Combos: a different blow within 10 ticks of another ignores the invulnerability frames. Adapt: x1.0-1.3 by the party's gear, up to x1.2 more for a fast kill (x1.5 at most). Targeting: whoever shot it for 15+ in the last 10 s (from over 6 away) becomes its target. |
 
 Test: `tools/bots/t425.js` on the Fabric server.
+
+## Phase 4 (3.2l, asked 2026-12-04): the kit - armour sets, pairs, trios, signature moves
+
+"Use the companion mod to add more functionality to appropriate armor sets without making them incredibly overpowered. You may also
+do this with duo/trio buffs, signature attacks, etc." One trick per set (a reforged set does its old set's trick a little better),
+each on a cooldown or a condition; all in `gear/Kit.java`; the pieces' tooltips name it (client). Without the mod nothing changes.
+
+| Set(s) | Trick |
+|---|---|
+| Shadowstep / Umbral | AMBUSH: a blow from behind while unseen +40% / +60% (once per foe in 3 s); unseen, monsters over 4 off lose you |
+| Juggernaut / Bastion | SHOULDER CHECK: sprint into a monster - 3 / 5 and thrown back (each foe once in 2 s) |
+| Architect / Master Mason | VEIN: crouched, an ore's vein comes too - 6 / 12 more (the tool wears, stops short of breaking) |
+| Tidecaller, Tidewarden / Leviathan | UNDERTOW: blows from the water drag and slow; Leviathan's (rain too) arc 30% to a second foe (1.5 s) |
+| Crimson Revenant / Sanguine Lord | BLOOD PRICE: under half health, blows heal 10% / 15% of their damage (2 hearts a second at most) |
+| Vampire Lord / Nosferatu | MIST STEP: at night, jump again in mid-air - a 6 / 8 block blink (10 s / 7 s rest) |
+| Hero of Time / Fierce Deity | SPIN ATTACK: crouch 1.5 s with a sword, let go - 80% / 100% of your attack round you, 3.5 / 4.5 (8 s rest) |
+| Lucky | LUCKY BREAK: a blow of 2 hearts or more, 1 in 10, misses (15 s rest) |
+| Dawnbringer | SUNSTRIKE: open daylight, blows on the undead +2 and set alight |
+| Xenoplate / Bounty Hunter | LOW GRAVITY: a second jump (2 s rest); the Hunter's SCREW ATTACK strikes what's near (4) |
+| Plumber | GROUND POUND: crouch in mid-air (2 up or more) - slam, 6 round you (6 s rest) |
+| Eldritch | VOID SKIN: 1 projectile in 4 passes through |
+| Starforged | STAR-SHIELD: a projectile turned back at its shooter (8 s rest) |
+
+Followers: OPENING (a signature move landing - atk.sig's bm.ksg - leaves the foe open 3 s: your next blow +35%); TAG TEAM (a pair,
+phase288's bm.mduo: you and either on one foe within 1.5 s, the second blow +20%, each foe once in 3 s); FORMATION (a trio, bm.mtrio:
+you and all three on one foe within 8 s - 8 to it, 4 round it, every 20 s). Blows in a foe's i-frames count as joining in. Test: t426.

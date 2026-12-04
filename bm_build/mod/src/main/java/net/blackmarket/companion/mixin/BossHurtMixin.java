@@ -22,7 +22,7 @@ public abstract class BossHurtMixin {
 	private void bm$blow(ServerLevel level, DamageSource src, float amount, CallbackInfoReturnable<Boolean> cir) {
 		Object self = this;
 		if (self instanceof ServerPlayer p) {
-			if (Fights.blow(p, src, amount)) cir.setReturnValue(false);
+			if (Fights.blow(p, src, amount) || net.blackmarket.companion.gear.Kit.dodge(p, src, amount)) cir.setReturnValue(false);
 		} else {
 			Fights.Fight f = Fights.ofHost((LivingEntity) self);
 			if (f != null) Fights.struck(f, src, amount);
@@ -33,6 +33,7 @@ public abstract class BossHurtMixin {
 	private float bm$amount(float amount, ServerLevel level, DamageSource src) {
 		LivingEntity self = (LivingEntity) (Object) this;
 		if (self instanceof ServerPlayer) return Fights.adapt(self, src, amount);
+		amount = net.blackmarket.companion.gear.Kit.dealt(self, src, amount);      // (3.2l: the sets' tricks, the pairs, trios and openings)
 		Fights.Fight f = Fights.ofHost(self);
 		return f == null ? amount : amount * Fights.weak(f, src);
 	}

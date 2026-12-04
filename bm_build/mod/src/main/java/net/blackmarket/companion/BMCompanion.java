@@ -50,6 +50,7 @@ public class BMCompanion implements ModInitializer {
 		net.blackmarket.companion.ui.Ui.init();          // (the mod's screens: the Rat Pack, the banks, the heist)
 		net.blackmarket.companion.body.Bodies.init();      // (3.2j: custom mobs are hit where their model is)
 		net.blackmarket.companion.boss.Fights.init();      // (3.2l: the hard bosses, harder - with the mod on the server)
+		net.blackmarket.companion.gear.Kit.init();         // (3.2l: the armour sets' tricks, pairs, trios and openings)
 		// Any server (a singleplayer world too): make sure the world has its own copy. A dedicated server already did this
 		// before loading (EarlyInstall); a singleplayer world can only be given it now, so a fresh install needs the world
 		// reopened - worldgen and dimensions can't arrive with a reload.
