@@ -52,6 +52,7 @@ const res = [];
     { W: 'emma', item: 'emma_ribbon', name: 'Emma', home: /Bye-bye/, host: 'cat', pet: 'bm.emmapet', parts: 'bm.emp', cd: 'bm.emcd' },
     { W: 'celi', item: 'celi_charm', name: 'Celi', home: /needs stabbing/, pet: 'bm.celipet', parts: 'bm.cep', cd: 'bm.cecd' },
     { W: 'leo', item: 'leo_crest', name: 'Leo', home: /Heading back/, pet: 'bm.leopet', parts: 'bm.lep', cd: 'bm.lecd' },
+    { W: 'pearl', item: 'pearl_card', name: 'Pearlman', home: /appraisal/, host: 'cat', pet: 'bm.pmpet', parts: 'bm.pmd', nofaint: true },   // (he can't be hurt: no faint)
     { W: 'demo', item: 'demo_seal', name: 'Democratus', home: /storm calls me back/, pet: 'bm.dmpet', parts: 'bm.dmp', cd: 'bm.dmcd' },
   ];
   for (const F of FOL.filter(f => !process.env.ONLY || process.env.ONLY.split(',').includes(f.W))) {
@@ -95,6 +96,7 @@ const res = [];
     ok(`${F.name}: ...and gone: no anchor, no part, no host`, gone && (await cnt(PARTS)) === 0 && (await cnt(PET)) === 0);
     if (BLOCKS) ok(`${F.name}: ...no block of its body left behind`, (await cnt(BLOCKS)) === 0, `${await cnt(BLOCKS)}`);
 
+    if (F.nofaint) continue;
     // ---- FAINT (called again, knocked out)
     await use(0); await wait(3000, async () => (await cnt(PET)) === 1); await wait(5000, async () => (await cnt(ANCHOR)) === 0); await sleep(1200);
     await run(`${O}kill ${PET}`);

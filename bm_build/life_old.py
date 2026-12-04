@@ -150,7 +150,10 @@ def _pearlman(G):
     LF.attach(G, R, LS.STYLE[W])
     sh = F[f'{pfx}/summon_here']
     g = next(k for k, l in enumerate(sh) if l.startswith('tag @e[') and l.endswith('remove bm.pmnew'))
-    sh[g:g] = ['execute as @e[type=minecraft:item_display,tag=bm.pmnew,distance=..4] run tag @s add bm.lfn',
+    sh[g:g] = ['scoreboard players operation #me bm.pid = @s bm.pid',          # (his rig is built by his tick, lazily: build it now, so he arrives whole)
+               f'execute as @e[{R.host},tag=bm.pmnew,limit=1,sort=nearest] at @s run function bm:{pfx}/rig',
+               'execute as @e[type=minecraft:item_display,tag=bm.pmsel,distance=..4] run tag @s add bm.lfn',
+               'tag @e[type=minecraft:item_display,tag=bm.pmsel] remove bm.pmsel',
                f'execute rotated ~180 0 as @e[{R.host},tag=bm.pmnew,limit=1,sort=nearest] positioned as @s run function bm:life/{W}/arrive']
     fx = lambda L: [l for l in L if not (l.startswith('particle ') or l.startswith('playsound '))]
     sh[:] = fx(sh)

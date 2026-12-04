@@ -227,7 +227,7 @@ def attach(G, R, style):
                          'execute as @a if score @s bm.pid = #me bm.pid run tag @s add bm.lfo'] +
        ([f'execute as @e[type=minecraft:block_display,tag={R.blocks["tag"]},distance=..64] if score @s bm.pid = #me bm.pid run tag @s add bm.lfs'] if R.blocks else []) +
        (['scoreboard players set #lff bm.rng 0', f'execute as @a[tag=bm.lfo] run scoreboard players operation #lff bm.rng = @s {R.form[0]}'] if R.form else []) +
-       [f'execute if score @s {OBJ_M} matches {n} run function bm:life/{W}/{m}/tick' for m, n in MOMENTS.items()] +
+       [f'execute if score @s {OBJ_M} matches {n} run function bm:life/{W}/{m}/tick' for m, n in MOMENTS.items() if style.get(m) is not None] +
        ['tag @a[tag=bm.lfo] remove bm.lfo', 'tag @e[tag=bm.lfs] remove bm.lfs'])
     G.FUNCS['life/tick'].append(f'execute if entity @s[{tagall}] run return run function bm:life/{W}/run')
     # ARRIVE: the host held still, invulnerable, until its entrance ends; then the parts are handed back
