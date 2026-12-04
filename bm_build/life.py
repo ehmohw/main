@@ -218,6 +218,47 @@ def moment(G, R, name, beats, end, finish):
 
 
 BY_PFX = {}                                  # (a follower's function folder -> its W: compsize.finalize twins its moments)
+FID0 = 10                                    # (3.2l: its idle fidgets are moments 10, 11, ...)
+ROLL = 0.035                                 # (a second's chance, once it stands idle by you: about one every half minute)
+
+
+def _fidgets(G, R, fids):
+    """(3.2l) IDLE FIDGETS for a follower on this engine (the older ones: rigpet's have fidget.py): each a short moment, played
+    like an arrival on the follower it is - its host held still a moment, its parts taken and handed back after, in its rest pose.
+    Started from loop/second while it stands idle by its owner (still, on the ground, not sitting, nothing hostile near)."""
+    if not fids:
+        return
+    fn, W = G.fn, R.W
+    for i, (beats, end) in enumerate(fids):
+        bad = sorted({b[2] for b in beats if b[0] == 'pose' and b[2] not in R.A.POSES})
+        assert not bad, f'life: {W} fidget {i} names poses it has not got: {bad}'
+        moment(G, R, f'fid{i}', beats, end,
+               [f'execute as {R.psel()} run tag @s remove bm.lfp'] + ([] if R.rider else pose_lines(R, R.rest, 1.0, 4) + place_lines(R, 1, 0, 0, 0)) +
+               ['scoreboard players operation #me bm.pid = @s bm.pid',
+                f'execute as @e[{R.host},tag=bm.lfh,distance=..6] if score @s bm.pid = #me bm.pid run function bm:life/{W}/release', 'kill @s'])
+    if 'life/fid_roll' not in G.FUNCS:
+        G.wjson('bm/predicate/life/fid_roll.json', {'condition': 'minecraft:random_chance', 'chance': ROLL})
+        G.wjson('bm/predicate/life/still.json', {'condition': 'minecraft:entity_properties', 'entity': 'this',
+                                                'predicate': {'minecraft:flags': {'is_on_ground': True}, 'minecraft:movement': {'horizontal_speed': {'max': 0.3}}}})   # (blocks a second)
+        fn('life/fid_roll', ['# (the older followers\' idle fidgets: life._fidgets)'])
+        G.FUNCS['loop/second'].append('function bm:life/fid_roll')
+    G.FUNCS['life/fid_roll'].append(f'execute as @e[{R.host},tag=!bm.lfh] if predicate bm:life/fid_roll at @s if predicate bm:life/still '
+                                    f'unless data entity @s {{Sitting:1b}} if entity @a[distance=..10,gamemode=!spectator] '
+                                    f'unless entity @e[type=#bm:hostile,distance=..12] run function bm:life/{W}/fidget')
+    fn(f'life/{W}/fidget', ['scoreboard players operation #me bm.pid = @s bm.pid',
+                            f'execute if entity @e[type=minecraft:marker,tag=bm.lfa_{W},distance=..8] run return 0',
+                            f'execute unless entity @e[type={R.ptype()},tag={R.all_tag},tag=!{R.fade_tag},tag=!bm.lfp,distance=..24] run return 0',
+                            'tag @s add bm.lfh', 'data merge entity @s {NoAI:1b}',
+                            f'summon minecraft:marker ~ ~ ~ {{Tags:["bm.lfa","bm.lfa_{W}","bm.lfnew"]}}',
+                            'tp @e[type=minecraft:marker,tag=bm.lfnew,distance=..1,limit=1] ~ ~ ~ ~ 0',
+                            f'scoreboard players set @e[type=minecraft:marker,tag=bm.lfnew,distance=..1] {OBJ_T} {-2 if R.rider else -1}',
+                            f'execute store result score @e[type=minecraft:marker,tag=bm.lfnew,distance=..1] {OBJ_M} run random value {FID0}..{FID0 + len(fids) - 1}',
+                            'scoreboard players operation @e[type=minecraft:marker,tag=bm.lfnew,distance=..1] bm.pid = @s bm.pid',
+                            'tag @e[type=minecraft:marker,tag=bm.lfnew] remove bm.lfnew',
+                            # (out to 24: a part it hides (Apophiss's mace) can be parked well off its body)
+                            f'execute as @e[type={R.ptype()},tag={R.all_tag},tag=!{R.fade_tag},tag=!bm.lfp,distance=..24] if score @s bm.pid = #me bm.pid run tag @s add bm.lfn'] +
+       ([f'execute as @e[type=minecraft:item_display,tag=bm.lfn,distance=..24] run ride @s dismount'] if R.rider else []) +
+       [f'execute as @e[type={R.ptype()},tag=bm.lfn,distance=..24] run function bm:life/take'])
 
 
 def attach(G, R, style):
@@ -240,6 +281,7 @@ def attach(G, R, style):
        ([f'execute as @e[type=minecraft:block_display,tag={R.blocks["tag"]},distance=..64] if score @s bm.pid = #me bm.pid run tag @s add bm.lfs'] if R.blocks else []) +
        (['scoreboard players set #lff bm.rng 0', f'execute as @a[tag=bm.lfo] run scoreboard players operation #lff bm.rng = @s {R.form[0]}'] if R.form else []) +
        [f'execute if score @s {OBJ_M} matches {n} run function bm:life/{W}/{m}/tick' for m, n in MOMENTS.items() if style.get(m) is not None] +
+       [f'execute if score @s {OBJ_M} matches {FID0 + i} run function bm:life/{W}/fid{i}/tick' for i in range(len(style.get('fidgets') or ()))] +
        ['tag @a[tag=bm.lfo] remove bm.lfo', 'tag @e[tag=bm.lfs] remove bm.lfs'])
     G.FUNCS['life/tick'].append(f'execute if entity @s[{tagall}] run return run function bm:life/{W}/run')
     # ARRIVE: the host held still, invulnerable, until its entrance ends; then the parts are handed back
@@ -260,6 +302,7 @@ def attach(G, R, style):
                             'tag @e[type=minecraft:marker,tag=bm.lfnew] remove bm.lfnew'] +
        ([f'execute as @e[type=minecraft:item_display,tag=bm.lfn,distance=..4] run ride @s dismount'] if R.rider else []) +
        [f'execute as @e[type={R.ptype()},tag=bm.lfn,distance=..4] run function bm:life/take'])
+    _fidgets(G, R, style.get('fidgets') or ())
     # FAINT and HOME: from the body part, the anchor goes where the host stood (its joint, undone), facing its way
     ax, ay, az = R.A.PIVOT[R.anchor]
     for m in ('faint', 'home'):

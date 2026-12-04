@@ -139,6 +139,13 @@ SIG = {
     'rex': [(1, P('stomp_0'), [snd('minecraft:block.piston.extend', 0.3, 1.2)]), (8, P('stomp_1'), [px('minecraft:cloud', -0.6, 0.3, 0.02, 4), snd('minecraft:entity.iron_golem.step', 0.6, 1.0)]), (18, IDLE, [])],
     'talus': alt(P('beat_0'), P('beat_1'), 6, 4, [snd('minecraft:block.note_block.basedrum', 0.6, 0.8)], [px('minecraft:crit', 0.0, 0.2, 0.05, 2)]),
     'trivyrn': [(1, P('roar'), [px('minecraft:small_flame', 0.2, 0.2, 0.03, 8), snd('minecraft:entity.ender_dragon.growl', 0.2, 1.6)]), (24, IDLE, [])],
+    # (the 8-bit trio: sprites - every move steps frame to frame, to a chip-tune blip)
+    'pxemma': [(1, P('power_0'), [snd('minecraft:block.note_block.bit', 0.4, 1.2)]), (4, P('power_1'), []), (7, P('power_2'), [snd('minecraft:block.note_block.bit', 0.4, 1.5)]),
+               (10, P('power_3'), [px('minecraft:dust{color:[1.0,0.42,0.78],scale:1.0}', 0.0, 0.4, 0.0, 8)]), (16, P('power_2'), []), (19, IDLE, [snd('minecraft:block.note_block.bit', 0.4, 1.8)]), (22, IDLE, [])],
+    'pxleo': [(1, P('block_0'), [snd('minecraft:block.note_block.bit', 0.4, 0.9)]), (4, P('block_1'), []), (7, P('block_2'), [snd('minecraft:item.shield.block', 0.3, 1.6),
+              px('minecraft:dust{color:[0.29,0.69,1.0],scale:1.0}', 0.0, 0.3, 0.0, 6)]), (16, P('block_1'), []), (19, IDLE, [snd('minecraft:block.note_block.bit', 0.4, 1.2)]), (22, IDLE, [])],
+    'pxcecil': [(1, P('hex_0'), [snd('minecraft:block.note_block.bit', 0.4, 0.8)]), (4, P('hex_1'), []), (7, P('hex_2'), [px('minecraft:witch', 0.0, 0.3, 0.0, 6)]),
+                (10, P('hex_3'), [snd('minecraft:block.note_block.bit', 0.4, 1.4)]), (16, P('hex_1'), []), (19, IDLE, []), (22, IDLE, [])],
     'gdoodle': [(1, P('alert'), [face('surprised', 10)]), (10, P('proud'), [face('happy', 20), px('minecraft:wax_on', 0.2, 0.3, 0.0, 5), snd('minecraft:entity.wolf.ambient', 0.4, 1.3)]), (32, IDLE, [])],
 }
 

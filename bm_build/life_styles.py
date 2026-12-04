@@ -1242,3 +1242,101 @@ style('wil',
          cmd(22, snd('item.armor.equip_netherite', 0.7, 0.9)), spiral(22, 44, 'minecraft:soul', 0.2, 2.6, 0.7, 2.0, 2),
          *[cmd(t, puff('minecraft:white_ash', 1.2, 0.5, 14)) for t in range(24, 44, 4)],
          rig(44, 0.0625, 1.6, 0, 180, 'in', 1.0), cmd(44, snd('block.amethyst_block.chime', 0.8, 0.7), puff('minecraft:end_rod', 2.4, 0.3, 10, 0.02))), 44))
+
+
+# =================================================================================================== IDLE FIDGETS (3.2l)
+# The older followers, standing about by you, now and then do something (life._fidgets plays them like a short arrival on
+# themselves): each looks about, and each has a little thing of its own - who it is, in its own poses, sounds and particles.
+# (rigpet's followers have theirs in fidget.py.)
+def fidgets(W, *moments):
+    STYLE[W]['fidgets'] = list(moments)
+
+
+def look(rest, a=28):
+    """a look round: turned one way, a blink, the other way, a blink, and back"""
+    return (M(rig(0, 1.0), pose(0, rest) if rest else [], rig(8, 1.0, 0, 0, a, 'io'), face(9, 'blink'), rig(18, 1.0, 0, 0, a), rig(28, 1.0, 0, 0, -a, 'io'),
+              face(29, 'blink'), rig(36, 1.0, 0, 0, -a), rig(44, 1.0, 0, 0, 0, 'io')), 44)
+
+
+# Apophiss: tastes the air - a slither in place, the tongue's hiss, a wisp of black fire
+fidgets('apo', look('idle_a', 22),
+        (M(rig(0, 1.0), cycle(0, 24, ['slither_a', 'slither_b'], 6), wobble(0, 24, 6, 7.0), cmd(2, snd('entity.cat.hiss', 0.35, 1.7)),
+           cmd(12, puff('minecraft:soul_fire_flame', 0.6, 0.25, 4, 0.01), snd('entity.cat.hiss', 0.3, 1.9)), pose(26, 'idle_a'), rig(30, 1.0)), 30))
+# Sir Tullius: stands his watch - on guard, sea-water dripping off his plate, the ship's bell far off
+fidgets('tul', look('idle_a', 20),
+        (M(rig(0, 1.0), pose(0, 'guard'), cmd(0, snd('block.bell.resonate', 0.25, 0.6), rain('minecraft:dripping_water', 1.6, 0.4, 6)),
+           cmd(14, rain('minecraft:dripping_water', 1.6, 0.4, 6)), pose(28, 'idle_a'), rig(34, 1.0)), 34))
+# Fishy: a little wave of his fins and a stream of bubbles
+fidgets('fishy', look('idle_a', 24),
+        (M(rig(0, 1.0), cycle(0, 18, ['wave_a', 'wave_b'], 4), face(0, 'happy'), cmd(0, snd('entity.fish.swim', 0.5, 1.4)),
+           cmd(4, rise('minecraft:bubble_pop', 0.8, 5, 0.05, 0.25)), cmd(12, rise('minecraft:bubble_pop', 0.8, 5, 0.05, 0.25)), pose(18, 'idle_a'), rig(22, 1.0)), 22))
+# King Omega: settles his monocle; a soul slips out and drifts round him
+fidgets('omega', look('idle_a', 20),
+        (M(rig(0, 1.0), pose(0, 'monocle'), cmd(4, snd('block.amethyst_block.chime', 0.5, 1.8), puff('minecraft:end_rod', 2.8, 0.05, 1, 0)),
+           rig(10, 1.0, 0.1, ease='io'), spiral(10, 28, 'minecraft:soul', 0.4, 2.2, 0.8, 1.0, 3, 0.8), rig(28, 1.0, 0.0, ease='io'), pose(30, 'idle_a'), rig(34, 1.0)), 34))
+# Ashur: can't keep still - her fire flares up round her fists, a pop of lava
+fidgets('ashur', look('idle', 26),
+        (M(rig(0, 1.0), pose(0, 'crouch'), pose(6, 'erupt'), cmd(6, snd('block.lava.pop', 0.6, 1.2), puff('minecraft:flame', 1.0, 0.3, 10, 0.03), puff('minecraft:lava', 0.8, 0.2, 2, 0)),
+           rig(6, 1.0, 0.2, ease='out'), rig(12, 1.0, 0.0, ease='in'), cmd(14, rise('minecraft:smoke', 1.2, 5, 0.04, 0.3)), pose(20, 'idle'), rig(24, 1.0)), 24))
+# The Chef: stirs his pot, tastes - magnifique
+fidgets('chef', look('idle_a', 22),
+        (M(rig(0, 1.0), cycle(0, 18, ['stir_a', 'stir_b'], 4), cmd(0, snd('block.brewing_stand.brew', 0.4, 1.4)), cmd(6, rise('minecraft:poof', 1.0, 4, 0.03, 0.2)),
+           pose(18, 'taste'), cmd(20, snd('entity.generic.drink', 0.5, 1.3)), face(22, 'happy'), cmd(24, puff('minecraft:happy_villager', 1.8, 0.25, 4, 0)),
+           pose(32, 'idle_a'), rig(36, 1.0)), 36))
+# The Neighbor: conducts a bar to a tune only he hears
+fidgets('neighbor', look('idle_a', 22),
+        (M(rig(0, 1.0), cycle(0, 24, ['conduct_a', 'conduct_b'], 4), face(0, 'happy'),
+           [b for i, t in enumerate(range(0, 24, 4)) for b in cmd(t, snd('block.note_block.harp', 0.4, (0.7, 0.9, 1.06, 1.19, 1.06, 0.9)[i]), puff('minecraft:note', 2.0, 0.4, 1, 0.5))],
+           pose(24, 'idle_a'), rig(28, 1.0)), 28))
+# Dennis: a practice swing of his wrench, and a spark off the ground
+fidgets('dennis', look('idle_a', 20),
+        (M(rig(0, 1.0), pose(0, 'swing_back'), pose(8, 'swing'), cmd(10, snd('block.anvil.land', 0.25, 1.6), puff('minecraft:crit', 0.2, 0.3, 6, 0.1), puff(itm('gold_nugget'), 0.2, 0.2, 3, 0.08)),
+           pose(18, 'idle_a'), rig(22, 1.0)), 22))
+# Pistachio: lifts his cloche a crack to check on the dish - a puff of steam - and a little bow
+fidgets('pistachio', look('idle_a', 20),
+        (M(rig(0, 1.0), pose(0, 'lid_up'), cmd(2, snd('block.note_block.bell', 0.4, 1.8), rise('minecraft:cloud', 1.2, 4, 0.03, 0.2)), pose(14, 'serve'),
+           pose(22, 'bow'), pose(32, 'idle_a'), rig(36, 1.0)), 36))
+# Emma: a happy little hop, humming, cherry petals
+fidgets('emma', look('idle_a', 24),
+        (M(rig(0, 1.0), pose(0, 'idle_hop'), face(0, 'happy'), hops(0, 2, 8, 0.3), cmd(0, snd('block.note_block.chime', 0.4, 1.4)),
+           cmd(8, snd('block.note_block.chime', 0.4, 1.6), puff('minecraft:cherry_leaves', 1.4, 0.4, 5, 0)), pose(16, 'wave_a'), pose(22, 'wave_b'), pose(28, 'idle_a'), rig(30, 1.0)), 30))
+# Celi: taps her foot - what's taking you so long - and huffs, frost on her breath
+fidgets('celi', look('idle', 26),
+        (M(rig(0, 1.0), cycle(0, 20, ['tap', 'idle'], 4), face(0, 'tsk'), [b for t in range(0, 20, 8) for b in cmd(t, snd('block.snow.step', 0.5, 1.4))],
+           pose(20, 'huff'), face(20, 'huff'), cmd(21, puff('minecraft:snowflake', 1.6, 0.15, 6, 0.02), snd('entity.polar_bear.ambient_baby', 0.25, 1.6)), pose(30, 'idle'), rig(34, 1.0)), 34))
+# Leo: plants his trident and stands guard a moment, the surf at his feet
+fidgets('leo', look('idle_a', 20),
+        (M(rig(0, 1.0), pose(0, 'guard'), cmd(0, snd('item.trident.hit_ground', 0.4, 1.2), ring('minecraft:splash', 0.1, 0.8, 10)), pose(18, 'salute'), face(18, 'smile'),
+           pose(30, 'idle_a'), rig(34, 1.0)), 34))
+# Democratus: a lazy whirl of his scythe, green sparks off the blade
+fidgets('demo', look('idle_a', 20),
+        (M(rig(0, 1.0), pose(0, 'swing_back'), pose(6, 'spin'), rig(6, 1.0), rig(18, 1.0, 0, 0, 360, 'io'), cmd(8, snd('entity.player.attack.sweep', 0.35, 0.8), burst(dust('#7aff6a', 0.9), 1.2, 10, 0.15)),
+           cmd(14, puff('minecraft:electric_spark', 1.4, 0.4, 6, 0.1)), pose(18, 'idle_a'), rig(22, 1.0, 0, 0, 360)), 22))
+# Cecil: a giggle, and a little hex flicked off his fingers just to see it fizz
+fidgets('cecil', look('idle', 20),
+        (M(rig(0, 1.0), pose(0, 'cast'), face(0, 'sly'), cmd(4, snd('entity.witch.celebrate', 0.35, 1.5), puff('minecraft:witch', 1.4, 0.25, 8, 0.02)),
+           cmd(10, puff(dust('#b070ff', 0.8), 1.6, 0.3, 6, 0.02)), pose(16, 'idle_b'), face(16, 'roll'), pose(26, 'idle'), rig(30, 1.0)), 30))
+# Pearlman: looks you over like a fine piece, left, right - and a glint off his loupe
+fidgets('pearl', look('idle_a', 18),
+        (M(rig(0, 1.0), pose(0, 'look_l'), pose(8, 'look_r'), pose(16, 'appraise'), cmd(18, snd('block.amethyst_block.chime', 0.5, 1.9), puff('minecraft:end_rod', 1.6, 0.1, 2, 0.01), puff(PEARL_D, 1.5, 0.2, 4, 0)),
+           pose(28, 'tip'), pose(34, 'idle_a'), rig(38, 1.0)), 38))
+# The Frog with Mustache: a croak, and a little hop on the spot
+fidgets('frog', look('idle0', 24),
+        (M(rig(0, 1.0), pose(0, 'idle0'), cmd(0, snd('entity.frog.ambient', 0.7, 0.9)), pose(6, 'hop1'), rig(10, 1.0, 0.4, ease='out'), pose(10, 'hop2'),
+           rig(14, 1.0, 0.0, ease='in'), pose(14, 'hop0'), cmd(14, snd('entity.frog.step', 0.6, 1.0), ring('minecraft:splash', 0.1, 0.6, 8)), pose(20, 'idle0'), rig(24, 1.0)), 24))
+# Donado: chases his own tail - a little spin, then sits up pleased
+fidgets('donado', look('idle1', 26),
+        (M(rig(0, 1.0), cycle(0, 20, ['run0', 'run1', 'run2', 'run3'], 2), rig(20, 1.0, 0, 0, 360, 'io'), cmd(0, snd('entity.wolf.pant', 0.4, 1.5)),
+           cmd(10, puff(dust(DN2, 0.7), 0.4, 0.3, 5, 0)), pose(20, 'sit'), cmd(22, snd('entity.wolf.ambient', 0.4, 1.6)), pose(32, 'idle1'), rig(34, 1.0, 0, 0, 360)), 34))
+# Zib: scans the area over his blaster, a sweep of beacon-light
+fidgets('zib', look('idle0', 30),
+        (M(rig(0, 1.0), pose(0, 'aim'), rig(8, 1.0, 0, 0, 35, 'io'), rig(20, 1.0, 0, 0, -35, 'io'), cmd(2, snd('block.beacon.ambient', 0.4, 1.8)),
+           cmd(8, puff('minecraft:end_rod', 1.2, 0.05, 1, 0)), cmd(20, puff('minecraft:end_rod', 1.2, 0.05, 1, 0)), rig(28, 1.0, 0, 0, 0, 'io'), pose(28, 'idle0'), rig(32, 1.0)), 32))
+# KillerWatt: a crackle runs through him - he crouches, sparks jumping between his tendrils
+fidgets('kw', look('idle_a', 22),
+        (M(rig(0, 1.0), pose(0, 'crouch'), pose(8, 'charge'), cmd(8, snd('block.respawn_anchor.charge', 0.3, 1.8), puff('minecraft:electric_spark', 1.4, 0.5, 10, 0.1)),
+           cmd(14, puff('minecraft:electric_spark', 1.8, 0.6, 8, 0.15), snd('entity.bee.loop_aggressive', 0.2, 2.0)), pose(22, 'idle_a'), rig(26, 1.0)), 26))
+# Wilfrey: his body is the old knight's own (a wither skeleton): he looks round, and a cold wisp rises off his armour
+fidgets('wil', look(None, 26),
+        (M(rig(0, 1.0), rig(10, 1.0, 0.0, -6, 0, 'io'), cmd(4, snd('entity.wither_skeleton.ambient', 0.3, 1.2), rise('minecraft:soul', 1.6, 4, 0.03, 0.3)),
+           rig(22, 1.0, 0.0, 0, 0, 'io'), cmd(16, puff(dust(WL2, 0.8), 1.8, 0.3, 6, 0)), rig(26, 1.0)), 26))
