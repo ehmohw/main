@@ -41,6 +41,8 @@ class Rig:
         self.swap, self.pose_extra, self.face, self.billboard, self.held, self.form, self.pfx, self.blocks = (), None, None, None, None, None, None, None
         self.anchor, self.rest = None, 'idle_a'          # (rest: the pose an arrival hands it back in)
         self.xf, self.pscale = None, None                # (an older rig: part_xf(pose, part) -> (turn, shift in blocks); each part's rest scale)
+        self.rigid = None                                # (a hand-built rig: dict(sel (its parts' select tag), place (its own place lines), poses
+                                                         #  {name: its own pose function's lines}, scales {part tag: rest scale}) - see place_lines)
         self.__dict__.update(kw)
         self.S = self.A.RIG_SCALE
         self.U = self.S / 16
@@ -77,14 +79,27 @@ def timeline(beats, end):
     return out
 
 
+def _rigid(R, line, k):
+    """one of a hand-built rig's own lines, on the moment's parts, its offsets and sizes grown by k"""
+    import compsize as CS
+    return CS.scaled(line.replace(f'tag={R.rigid["sel"]}', 'tag=bm.lfs'), max(k, 0.0001))
+
+
 def place_lines(R, k, dy, pitch, spin, dz=0.0):
-    """every part to its joint, the body grown by k, lifted dy, turned by spin, moved dz along its facing, tipped by pitch about its feet"""
+    """every part to its joint, the body grown by k, lifted dy, turned by spin, moved dz along its facing, tipped by pitch about its feet
+    (a hand-built rig: its own place lines, grown by k, under the same lift, turn and step - they set no tip of their own)"""
     pitch = 0.0 if R.billboard else pitch
     pre = f'positioned ~ ~{dy:.3f} ~ ' if dy else ''
     if spin or dz:
         pre += f'rotated ~{spin:.1f} 0 ' + (f'positioned ^ ^ ^{dz:.3f} ' if dz else '')
     if pitch:
         pre += f'rotated ~ {pitch:.1f} '
+    if R.rigid:
+        out = []
+        for l in R.rigid['place']:
+            l = _rigid(R, l, k)
+            out.append(f'execute {pre}{l[8:]}' if l.startswith('execute ') else f'execute {pre}run {l}' if pre else l)
+        return out
     out = []
     for p, (x, y, z) in R.A.PIVOT.items():
         u = R.U * k
@@ -107,6 +122,11 @@ def pose_lines(R, name, k, dur):
 
 def pose_lines1(R, name, k, dur):
     A = R.A
+    if R.rigid:                                         # (a hand-built rig: its own pose, grown by k, and each part at its rest size times k)
+        sc = lambda t: round(R.rigid['scales'][t] * max(k, 0.0001), 4)
+        return [_rigid(R, l, k) for l in R.rigid['poses'][name]] + [
+            f'execute as @e[type=minecraft:item_display,tag=bm.lfs,tag={t}] run data merge entity @s {{start_interpolation:0,interpolation_duration:{max(1, dur)},'
+            f'transformation:{{scale:[{sc(t)}f,{sc(t)}f,{sc(t)}f]}}}}' for t in R.rigid['scales']]
     pz = A.POSES[name] if isinstance(name, str) else name
     if R.xf:                                            # (an older rig: its art's own part_xf, each part at its own rest scale)
         k = max(k, 0.0001)
@@ -194,6 +214,8 @@ def attach(G, R, style):
     fn = G.fn
     W = R.W
     for m in MOMENTS:                                  # (every pose a moment names is one this follower has)
+        if style[m] is None:                           # (a moment it never has - Pearlman can't be knocked out)
+            continue
         bad = sorted({b[2] for b in style[m][0] if b[0] == 'pose' and b[2] not in R.A.POSES})
         assert not bad, f'life: {W} {m} names poses it has not got: {bad}'
     _setup(G)
@@ -226,6 +248,8 @@ def attach(G, R, style):
     # FAINT and HOME: from the body part, the anchor goes where the host stood (its joint, undone), facing its way
     ax, ay, az = R.A.PIVOT[R.anchor]
     for m in ('faint', 'home'):
+        if style[m] is None:
+            continue
         beats, end = style[m]
         moment(G, R, m, beats, end, [f'kill {R.psel()}'] + (['kill @e[type=minecraft:block_display,tag=bm.lfs]'] if R.blocks else []) + ['kill @s'])
         fn(f'life/{W}/{m}', ['scoreboard players operation #me bm.pid = @s bm.pid',
@@ -243,30 +267,33 @@ def attach(G, R, style):
     fn(f'life/{W}/give', [f'tag @s add {R.fade_tag}', 'tag @s add bm.lfp', 'tag @s remove bm.pfade'])
 
 
-def hook(G, R, new, sel2, go=None, pre=None):
+def hook(G, R, new, sel2, go=None, pre=None, summon=None):
     """wire a follower's own lifecycle to its moments (rigpet's followers, and the older rigfol-built ones that share its shape:
     {pfx}/summon_here, tick, check, fell, dismiss, go): its arrival plays instead of the grow-and-burst pop, its faint instead
     of the fade where it fell, its going home instead of the fade on dismiss / go - and the goodbye the dismiss used to say is
     the home moment's own now. new: the tag its summon_here gives the new host and parts; sel2: the host its dismiss sends; go: its
     follow rules' send-off (default {pfx}/go); pre: what its own fade did besides its body (Emma puts down whoever she carries) -
-    {pfx}/unhook, run before each moment."""
+    {pfx}/unhook, run before each moment; summon: the function that makes it (default {pfx}/summon_here)."""
     W, pfx, F = R.W, R.pfx, G.FUNCS
-    sh = F[f'{pfx}/summon_here']
+    sh = F[summon or f'{pfx}/summon_here']
     take = f'execute as @e[type=minecraft:item_display,tag={new},distance=..4] run tag @s add bm.lfn'
     arrive = f'execute rotated ~180 0 as @e[{R.host},tag={new},limit=1,sort=nearest] positioned as @s run function bm:life/{W}/arrive'
     j = [k for k, l in enumerate(sh) if l.endswith(f'run function bm:{pfx}/burst')]
-    assert len(j) <= 1, f'life.hook {W}: {pfx}/summon_here bursts {len(j)} times'
+    assert len(j) <= 1, f'life.hook {W}: its summon bursts {len(j)} times'
     if f'function bm:{pfx}/grow' in sh:                         # (its pop - grown from nothing - is the arrival's now)
         g = sh.index(f'function bm:{pfx}/grow')
         sh[g] = take
-    else:                                                        # (no grow: the parts are taken just before it would burst)
-        assert j, f'life.hook {W}: {pfx}/summon_here neither grows nor bursts'
+    elif j:                                                      # (no grow: the parts are taken just before it would burst)
         sh.insert(j[0], take)
         g, j = j[0], [j[0] + 1]
+    else:                                                        # (neither: just before its new parts stop being new)
+        g = next(k for k, l in enumerate(sh) if l.startswith('tag @e[') and l.endswith(f'remove {new}'))
+        sh.insert(g, take)
     if j:
         sh[j[0]] = arrive
     else:
         sh.insert(g + 1, arrive)
+    sh[:] = [l for l in sh if not (l.startswith('particle ') or l.startswith('playsound ') or l.startswith('execute positioned ~ ~ ~ run particle '))]   # (the old pop's sparkle: the arrival has its own)
     F[f'{pfx}/tick'].insert(1, 'execute if entity @s[tag=bm.lfh] run return 0')      # (held while it arrives - after its first line, which others look for)
     F[f'{pfx}/check'].insert(0, 'execute if entity @s[tag=bm.lfp] run return 0')     # (a part in a moment isn't lost, however far it reaches)
     for k, l in enumerate(F['tick']):                    # (nor counted down and cleared by its own fade - the moment takes it away)

@@ -1044,6 +1044,66 @@ style('demo',
          rig(20, 0.4, 6.0, 0, 0, 'in'), rig(21, 0.0, 6.0, ease='step'), cmd(18, rain('minecraft:electric_spark', 4.0, 0.4, 16))), 21))
 
 
+# ---- Dennis, the dwarf: digs his way up out of the ground in a spray of earth and gold, and knocks his wrench on it; drops face-first
+#      and his gold spills everywhere; waves, and digs himself back down, wrench and all.
+GOLD_D = dust('#ffcf40', 1.2)
+style('dennis',
+      (M(rig(0, 1.0, -1.8), pose(0, 'slam_up'), [b for t in range(0, 14, 3) for b in cmd(t, snd('block.gravel.break', 0.9, 0.8 + t / 30), burst(blk('dirt'), 0.1, 8, 0.2, 0.3), burst(blk('stone'), 0.1, 4, 0.15, 0.3))],
+         pose(4, 'slam'), pose(8, 'slam_up'), rig(14, 1.0, 0.0, ease='out'), cmd(14, burst(GOLD, 0.6, 10, 0.2, 0.3), snd('entity.item.pickup', 0.8, 0.8)),
+         pose(18, 'swing_back'), pose(22, 'swing'), cmd(23, snd('block.anvil.place', 0.4, 1.6), burst('minecraft:crit', 0.2, 8, 0.2)), pose(30, 'point'), face(30, 'happy'),
+         pose(38, 'idle_a'), rig(40, 1.0)), 40),
+      (M(rig(0, 1.0), pose(0, 'shock'), cmd(0, snd('entity.player.hurt', 0.9, 0.6)), pose(8, 'tired'), rig(18, 1.0, -0.3, 80, 0, 'in'),
+         cmd(18, snd('block.chain.fall', 1.0, 0.8), snd('entity.player.small_fall', 1.0, 0.7), burst(GOLD, 0.3, 16, 0.25, 0.2), burst(itm('gold_ingot'), 0.3, 6, 0.2, 0.3)),
+         cmd(22, snd('entity.item.pickup', 0.6, 0.6)), cmd(26, snd('entity.item.pickup', 0.5, 0.5)), rig(32, 1.0, -0.3, 80),
+         rig(46, 0.0, -0.5, 80, 0, 'in'), cmd(40, puff(blk('dirt'), 0.3, 0.6, 14, 0))), 46),
+      (M(rig(0, 1.0), pose(0, 'wave_a'), say(0, 'Back to the market, then. Mind the gold.'), pose(6, 'wave_b'), rig(12, 1.0, 0, 0, 180, 'io'),
+         cycle(12, 36, ['slam_up', 'slam'], 4), [b for t in range(14, 36, 4) for b in cmd(t, snd('block.gravel.break', 0.9, 1.0), burst(blk('dirt'), 0.1, 8, 0.2, 0.3), burst(blk('coarse_dirt'), 0.1, 4, 0.15, 0.2))],
+         rig(36, 1.0, -2.0, 0, 180, 'in'), cmd(36, snd('block.rooted_dirt.place', 1.0, 0.8), puff(blk('dirt'), 0.2, 0.4, 16, 0)), rig(37, 0.0, -2.0, 0, 180, 'step')), 37))
+
+# ---- Pistachio, the palace's dandy: served up under his cloche - the lid lifts in a puff of steam, the bell rings, and he bows; a wail,
+#      and he swoons, monocle flying; bows, raises his lid, and the cloche comes down - ding - and he's gone.
+STEAM = 'minecraft:cloud'
+style('pistachio',
+      (M(rig(0, 0.0), pose(0, 'lid_up'), cmd(0, puff(STEAM, 0.6, 0.3, 14, 0.02), snd('block.note_block.bell', 0.7, 1.6)), rig(8, 1.0, ease='out'),
+         [b for t in range(0, 10, 2) for b in cmd(t, rise(STEAM, 0.8, 2, 0.04, 0.3))], cmd(10, burst('minecraft:wax_on', 1.0, 12, 1.0), snd('block.amethyst_block.chime', 0.6, 1.6)),
+         pose(12, 'serve'), pose(22, 'bow'), face(22, 'happy'), cmd(22, snd('block.note_block.bell', 0.6, 2.0)), pose(32, 'idle_a'), rig(34, 1.0)), 34),
+      (M(rig(0, 1.0), pose(0, 'wail'), cmd(0, snd('entity.villager.hurt', 0.8, 1.6)), wobble(2, 12, 2, 8.0), rig(14, 1.0),
+         rig(24, 1.0, -0.3, -80, 0, 'in'), cmd(16, burst('minecraft:glow', 1.6, 6, 0.15, 0.3), snd('block.glass.hit', 0.8, 1.8)), cmd(24, snd('entity.player.small_fall', 0.8, 1.3), puff(STEAM, 0.3, 0.6, 10, 0.01)),
+         pose(20, 'tired'), rig(34, 1.0, -0.3, -80), rig(46, 0.0, -0.4, -80, 0, 'in'), cmd(42, puff(dust('#7ae890', 1.2), 0.4, 0.6, 14, 0))), 46),
+      (M(rig(0, 1.0), pose(0, 'bow'), say(0, 'I shall return to the Palace. Do wipe your feet.'), cmd(0, snd('block.note_block.bell', 0.5, 1.4)),
+         pose(14, 'lid_up'), rig(18, 1.0), rig(26, 0.0, 0.0, 0, 0, 'in'), [b for t in range(14, 26, 2) for b in cmd(t, rise(STEAM, 0.6, 2, 0.05, 0.4))],
+         cmd(26, snd('block.note_block.bell', 0.9, 2.0), snd('block.iron_trapdoor.close', 0.6, 1.6), puff(STEAM, 0.6, 0.4, 20, 0.03), burst('minecraft:wax_on', 0.8, 10, 1.0))), 26))
+
+
+# ---- Cecil, the giggling hex-wizard: rises turning out of a summoning circle of witch-light and flings a hex; a splash of his own potion
+#      goes wrong - he sits down hard, woozy, and fizzles away; bows, and steps backwards into a purple portal that swallows him.
+HEX = dust('#b48cff', 1.3)
+style('cecil',
+      (M(rig(0, 0.0), pose(0, 'air'), cmd(0, ring('minecraft:witch', 0.1, 1.4, 16), snd('entity.evoker.prepare_summon', 0.9, 1.3)), spread(0, 12, 'minecraft:enchant', 1.6, 0.3, 0.1, 16),
+         [b for t in range(0, 12, 2) for b in cmd(t, ring('minecraft:witch', 0.1, 1.4, 8, a0=t * 0.3), rise('minecraft:enchant', 0.2, 3, 0.3, 1.0))],
+         rig(12, 1.0, 0, 0, 360, 'back'), pose(14, 'cast'), cmd(15, snd('entity.evoker.cast_spell', 0.8, 1.5), burst(HEX, 1.2, 14, 0.15), burst('minecraft:witch', 1.4, 8, 0.2)),
+         face(15, 'happy'), pose(26, 'idle'), rig(30, 1.0, 0, 0, 360)), 30),
+      (M(rig(0, 1.0), pose(0, 'idle_b'), cmd(0, snd('entity.witch.hurt', 0.9, 1.3)), cmd(6, snd('entity.splash_potion.break', 1.0, 1.0), burst('minecraft:effect', 1.0, 16, 0.2), puff(HEX, 1.0, 0.5, 20, 0)),
+         pose(10, 'sit'), rig(12, 1.0, -0.3, ease='in'), wobble(14, 30, 3, 12.0, dy=-0.3), pose(22, 'sit_b'),
+         [b for t in range(14, 44, 4) for b in cmd(t, rise('minecraft:witch', 1.0, 2, 0.05, 0.4))], cmd(32, snd('entity.witch.death', 0.5, 1.6)),
+         rig(44, 0.0, -0.5, 0, 0, 'in'), cmd(42, puff('minecraft:portal', 0.6, 0.4, 30, 0.6))), 44),
+      (M(rig(0, 1.0), pose(0, 'cast'), say(0, "Call me when there's hexing to do."), cmd(0, snd('entity.witch.celebrate', 0.6, 1.4)),
+         [b for t in range(6, 28, 2) for b in cmd(t, column('minecraft:portal', 2.2, 6, 0.3), puff('minecraft:reverse_portal', 1.0, 0.5, 4, 0.05))], cmd(6, snd('block.portal.ambient', 0.5, 1.6)),
+         pose(10, 'idle'), rig(10, 1.0), rig(28, 0.0, 0.0, 0, 0, 'in', -1.4), cmd(28, snd('entity.enderman.teleport', 0.8, 1.3), burst(HEX, 1.0, 14, 0.2))), 28))
+
+
+# ---- Pearlman, off the clock: strolls up, tips his hat to a bell and a glint of pearl, and looks you over like a fine piece; (he can't
+#      be knocked out); tips his hat again and hops - and is gone in a gleam, like a pearl catching the light.
+PEARL_D = dust('#eef6ff', 1.2)
+style('pearl',
+      (M(rig(0, 1.0, 0, 0, 0, dz=-3.0), cycle(0, 16, ['walk_a', 'walk_up', 'walk_b', 'walk_up'], 4), rig(16, 1.0, 0, 0, 0, 'out', 0.0),
+         pose(16, 'tip_up'), pose(20, 'tip'), cmd(20, snd('block.note_block.bell', 0.8, 1.6), puff('minecraft:end_rod', 2.0, 0.2, 4, 0.02), burst(PEARL_D, 1.6, 8, 0.1)),
+         pose(28, 'look_l'), pose(32, 'look_r'), pose(36, 'appraise'), cmd(36, snd('entity.parrot.ambient', 0.6, 0.8)), pose(42, 'happy'), face(42, 'happy'), pose(50, 'idle_a'), rig(52, 1.0)), 52),
+      None,
+      (M(rig(0, 1.0), pose(0, 'tip_up'), say(0, "I'm off! Call if you need an appraisal."), pose(4, 'tip'), cmd(4, snd('block.note_block.bell', 0.8, 1.2)),
+         pose(12, 'jump'), rig(16, 1.15, 0.6, 0, 0, 'out'), rig(22, 0.0, 0.9, 0, 0, 'in'), cmd(22, snd('block.amethyst_block.chime', 1.0, 1.8), burst(PEARL_D, 1.2, 16, 0.2), puff('minecraft:end_rod', 1.2, 0.3, 10, 0.08), puff('minecraft:glow', 1.2, 0.4, 8, 0.02))), 22))
+
+
 def default(W, col):
     """(only until a follower's own are written) a plain grow, a fall and a fade - never shipped: life.check fails on it"""
     return {'arrive': (flatten(rig(0, 0.0), rig(10, 1.0, ease='back'), cmd(0, puff(dust(col), 1.0, 0.4, 12)), pose(0, 'idle_a')), 12),

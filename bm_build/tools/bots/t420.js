@@ -45,7 +45,10 @@ const res = [];
     { W: 'ashur', item: 'ashur_cinder', ab: 'as', name: 'Ashur', home: /Fine, FINE/ },
     { W: 'chef', item: 'chef_ladle', ab: 'kk', name: 'The Chef', home: /return to my stove/ },
     { W: 'neighbor', item: 'neighbor_baton', ab: 'nb', name: 'The Neighbor', home: /practise my scales/ },
+    { W: 'dennis', item: 'dw_horn', ab: 'dw', name: 'Dennis', home: /Mind the gold/ },
+    { W: 'pistachio', item: 'pi_cloche', ab: 'pi', name: 'Pistachio', home: /wipe your feet/ },
     // the oldest rigs: their own tag names
+    { W: 'cecil', item: 'cecil_gem', name: 'Cecil', home: /hexing to do/, pet: 'bm.cecilpet', parts: 'bm.cpet', cd: 'bm.cpcd' },
     { W: 'emma', item: 'emma_ribbon', name: 'Emma', home: /Bye-bye/, host: 'cat', pet: 'bm.emmapet', parts: 'bm.emp', cd: 'bm.emcd' },
     { W: 'celi', item: 'celi_charm', name: 'Celi', home: /needs stabbing/, pet: 'bm.celipet', parts: 'bm.cep', cd: 'bm.cecd' },
     { W: 'leo', item: 'leo_crest', name: 'Leo', home: /Heading back/, pet: 'bm.leopet', parts: 'bm.lep', cd: 'bm.lecd' },
