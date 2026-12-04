@@ -21,6 +21,22 @@ New structures only generate in **chunks that haven't been explored yet**. Fly o
 
 Without the resource pack, the tokens, keys, hats and rats show as missing textures. Everything still works.
 
+## New in 3.2k: followers come and go in their own way, and fidget while they wait
+
+- **Every follower arrives, faints and goes home in its own way.** Called, sent home or knocked out, each one now plays a short moment of its own instead of just appearing or vanishing, with its own poses, particles and sound, and no two alike. A few of them:
+  - **Zib** beams down in a light from above and beams back up; knocked out, his distress beacon calls him back.
+  - **KillerWatt** arrives in a lightning strike, faints in a short circuit, and leaves as a bolt.
+  - **Wilfrey** rises from the grave, crumbles to bone when he falls, and fades to ash going home.
+  - **The Frog with Mustache and Donado** hop off their seat for the moment and back on after.
+  - **Pearlman** can't be knocked out, so he only arrives and leaves.
+  This covers all of them, the oldest (Emma, Celi, Cecil, Leo, Democratus, Apophiss, Tullius, Fishy, Omega, Ashur, the Chef, the Neighbor, Dennis and Pistachio) as well as the newest. While a moment plays, the follower can't be hurt and stays where it is; afterwards nothing is left behind.
+- **Followers fidget while they wait.** A follower standing about by you now does something every half minute or so instead of only breathing on a loop:
+  - it looks around and blinks, cocks its head at you, stretches, or glances up at the sky;
+  - at night it's more likely to yawn, eyes heavy;
+  - it has a move all its own, with its own particles and sound: Bloo shakes off water, Henry kneads and purrs, Queen Pearl twirls and winks, Bender sniffs and digs, the Glitch stutters and rewinds, the Mimic disguises itself as a chest, the Cairn's stones loosen and click back together, Talus beats his chest, and so on.
+  Walk off and it comes after you at once, dropping the fidget. This covers 44 followers; the 8-Bit followers have the shared fidgets only, and the older followers listed above don't fidget yet.
+- **Bloo's face takes his look's colours.** Every look but his own blue kept his blue face (very plain on his pink shiny). Now the fur of his face is recoloured with the rest of him, and his yellow eyes, nose and snarl stay as they are. **Bones** (his grey face on the orange shiny) and **Batty** (his navy face on the gold fur) are fixed the same way.
+
 ## New in 3.2j: heists without the alarm
 
 - **Heists have no alarm any more.** It was a switch on the tries page (off unless you turned it on); now there is no switch at all, and every job runs quiet: no alarm, no patrols, no lockdown, no "Ghost" contract, and mistakes in the rooms just start you over. Every win gets the clean-getaway share the alarm used to pay. The bar shows your tries and the pot.
