@@ -47,3 +47,20 @@ and players without the mod on the same server are unaffected.
    (no change to what the datapack sends).
 3. **Click targets.** Client-side only: a right-click that just misses a pack follower's or guide's interaction box is given to that
    box (the same entity the datapack made, so the same function runs). Without the mod, the boxes behave as now.
+
+## Phase 3 (3.2l, agreed 2026-12-04): the hard fights, harder
+The owner asked how the mod could make hard mode, the Dread bosses, the Dread Sovereign and Vexis harder, then: "do all of this".
+Server side (`boss/Fights.java` and four mixins), so it applies to everyone on a modded server; the datapack's side is phase287,
+and every line of it asks `#present bm.mod` or reads a tag only the mod sets. Without the mod each fight is as it was.
+
+| Idea | What was built |
+|---|---|
+| Precise shapes | The Sovereign's Sweep hits its true arc (`bm.marc`); its cover ray is a real block raycast (`bm.mcov`). (The Slam ring already hit only grounded players, and Vexis's Plasma Sweep and pylons were already exact.) |
+| Weak points | Where a blow or arrow lands on the model (Bodies): Sovereign plate x0.6 / helm x1.5 (Armored), heart x1.5 (Broken), eye x1.6 (True); Vexis cockpit x1.6 / frame x0.7, head x1.5 later; Snowbeast hat x1.6; Witch head x1.4; Sawshark head x1.3. `/bmcompanion aim` reports the part under your crosshair. |
+| Anti-cheese | Blocks placed in a fight crumble after 1.5 s; boats and other vanilla rides are left; gliding stops; ender pearls and chorus fruit are refused. The boss answers (at most every 8 s): the Sovereign's chains, a Vexis drop-pod, a Dread sigil. |
+| Warnings | Modded clients are sent the hazards near them; circles fill as their moment comes, shockwave bands and the Sweep's arc are marked (client particles: only that player sees them). Wind-ups were not shortened: players without the client mod would lose the time. |
+| Health cap | Max health up to 1,000,000 (`MaxHealthMixin`); the Sovereign's pools now grow to 1600 and Vexis's to 1400 a phase with the party (900 / 760 without the mod). |
+| Sustain | Healing at 60% in a fight; one totem per fight; golden apple cooldown 20 s (45 s enchanted). |
+| Precision | Parry: a shield raised at most 8 ticks before the boss's blow cancels it and turns 150% back on the boss. Combos: a different blow within 10 ticks of another ignores the invulnerability frames. Adapt: x1.0-1.3 by the party's gear, up to x1.2 more for a fast kill (x1.5 at most). Targeting: whoever shot it for 15+ in the last 10 s (from over 6 away) becomes its target. |
+
+Test: `tools/bots/t425.js` on the Fabric server.

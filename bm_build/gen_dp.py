@@ -1622,6 +1622,7 @@ def build(out_dir):
         print('3.2i: the heist alarm is gone - %d tries pages without its switch; the Alarm Jammer bought back' % __import__('phase284').generate(sys.modules[__name__]))
         print('3.2l: the last %d bosses die staged (the Monstrosity, the Vorn three)' % __import__('phase285').generate(sys.modules[__name__]))      # (after phase16/32/67/149/241)
         print('3.2l: the characters\' themes - the Neighbor finds %d followers\' records' % __import__('phase286').generate(sys.modules[__name__]))      # (after phase79/97/124/152/187/199/260)
+        print('3.2l: the hard fights, harder with the mod - %d datapack hooks' % __import__('phase287').generate(sys.modules[__name__]))      # (after phase197/238/242)
     useitem.generate(sys.modules[__name__])
     R129.check(sys.modules[__name__])                     # 2.76: no menu button is shadowed by an earlier route
     if hasattr(sys.modules[__name__], 'HELP_BUILDER'): FUNCS['admin/help'] = HELP_BUILDER()      # 2.29: lists every admin command

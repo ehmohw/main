@@ -49,6 +49,7 @@ public class BMCompanion implements ModInitializer {
 		ServerTickEvents.START_SERVER_TICK.register(BMCompanion::markPresent);
 		net.blackmarket.companion.ui.Ui.init();          // (the mod's screens: the Rat Pack, the banks, the heist)
 		net.blackmarket.companion.body.Bodies.init();      // (3.2j: custom mobs are hit where their model is)
+		net.blackmarket.companion.boss.Fights.init();      // (3.2l: the hard bosses, harder - with the mod on the server)
 		// Any server (a singleplayer world too): make sure the world has its own copy. A dedicated server already did this
 		// before loading (EarlyInstall); a singleplayer world can only be given it now, so a fresh install needs the world
 		// reopened - worldgen and dimensions can't arrive with a reload.
@@ -73,7 +74,13 @@ public class BMCompanion implements ModInitializer {
 				+ ". This world's datapacks: " + (found.isEmpty() ? "none" : String.join(", ", found))
 				+ ". Removing the mod leaves the world's own copy in place."), false);
 			return 1;
-		}).then(Commands.literal("bodies").executes(ctx -> {
+		}).then(Commands.literal("aim").executes(ctx -> {
+			// (3.2l: the hard boss's part under your crosshair, and what a blow there counts for - its weak points)
+			var p = ctx.getSource().getPlayerOrException();
+			String a = net.blackmarket.companion.boss.Fights.aimed(p);
+			ctx.getSource().sendSuccess(() -> Component.literal("Aimed at: " + a), false);
+			return a.equals("none") ? 0 : 1;
+		})).then(Commands.literal("bodies").executes(ctx -> {
 			// (3.2j: which custom mobs near you have their own hitboxes - each one's parts, and what a hit on it counts as)
 			var src = ctx.getSource();
 			var near = net.blackmarket.companion.body.Bodies.near(src.getLevel(), net.minecraft.world.phys.AABB.ofSize(src.getPosition(), 64, 64, 64));

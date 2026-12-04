@@ -36,6 +36,7 @@ public class BMCompanionClient implements ClientModInitializer {
 			String kind = t.getStringOr("screen", "");
 			var sc = ctx.client().gui.screen();
 			if (kind.equals("bodies")) { net.blackmarket.companion.body.ClientBodies.update(t); return; }      // (3.2j: custom mobs' bodies, for your crosshair)
+			if (kind.equals("warn")) { net.blackmarket.companion.boss.Warnings.update(t); return; }      // (3.2l: the hard bosses' hazards, drawn)
 			if (kind.equals("tradebank")) { net.blackmarket.companion.menu.TradeBank.update(t); return; }      // (3.2j: the trade screen's bank marks)
 			if (kind.equals("close") && (sc instanceof RatPackScreen || sc instanceof BankScreen)) {
 				if (sc instanceof RatPackScreen rp) rp.shut(); else ((BankScreen) sc).shut();
@@ -49,9 +50,10 @@ public class BMCompanionClient implements ClientModInitializer {
 			if (renderer instanceof net.minecraft.client.renderer.entity.player.AvatarRenderer<?> ar)
 				helper.register(new net.blackmarket.companion.wear.WearLayer((net.minecraft.client.renderer.entity.RenderLayerParent<net.minecraft.client.renderer.entity.state.AvatarRenderState, net.minecraft.client.model.player.PlayerModel>) (Object) ar));
 		});
-		net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents.DISCONNECT.register((h, mc) -> net.blackmarket.companion.body.ClientBodies.clear());
+		net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents.DISCONNECT.register((h, mc) -> { net.blackmarket.companion.body.ClientBodies.clear(); net.blackmarket.companion.boss.Warnings.clear(); });
 		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
 			if (mc.level != null && !mc.isPaused()) net.blackmarket.companion.body.ClientBodies.tick(mc.level);      // (3.2j: custom mobs turn on the arc)
+			if (mc.level != null && !mc.isPaused()) net.blackmarket.companion.boss.Warnings.tick(mc.level);       // (3.2l)
 			while (pack.consumeClick()) {
 				if (mc.player == null || mc.gui.screen() != null || !ClientPlayNetworking.canSend(BmPayload.ToServer.TYPE)) continue;
 				var t = new net.minecraft.nbt.CompoundTag(); t.putString("op", "key_pack");

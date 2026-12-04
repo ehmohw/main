@@ -107,7 +107,7 @@ if defined:
 defs = {os.path.relpath(f, FN)[:-len('.mcfunction')] for f in glob.glob(FN + '**/*.mcfunction', recursive=True)}
 refs = set(re.findall(r'bm:([a-z0-9_/.\-]+)', ALL)) | set(re.findall(r'bm:([a-z0-9_/.\-]+)', ALLS))
 dyn = [re.compile('^' + re.escape(r).replace(r'\$\(', '(').split('(')[0]) for r in re.findall(r'bm:([a-z0-9_/.\-]*\$\([a-z_]+\)[a-z0-9_/.\-]*)', ALL)]
-ENTRY = ('admin/', 'load', 'tick', 'uninstall', 'loop/')
+ENTRY = ('admin/', 'load', 'tick', 'uninstall', 'loop/', 'mod/')      # (3.2l: mod/ - functions the companion mod runs)
 dead = sorted(d for d in defs if d not in refs and not d.startswith(ENTRY) and not any(r.match(d) for r in dyn))
 for d in dead: warns.append(f'DEAD FUNCTION {d}')
 

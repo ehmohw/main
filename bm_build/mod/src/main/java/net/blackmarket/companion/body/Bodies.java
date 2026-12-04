@@ -66,6 +66,21 @@ public final class Bodies {
 			return best;
 		}
 
+		/** the part the segment from->to meets first (each box grown by margin), or null - 3.2l: a boss's weak points */
+		public Display part(Vec3 from, Vec3 to, double margin) {
+			double best = -1; Display hit = null;
+			for (Display d : parts) {
+				float[][] bs = Geom.boxesOf(d);
+				if (bs == null || d.isRemoved()) continue;
+				Matrix4f w = Geom.world(d, d.position(), d.getYRot(), d.getXRot(), DisplayAccess.bm$transformation(d.getEntityData()));
+				for (float[] b : bs) {
+					double t = Geom.clip(w, b, from, to, margin);
+					if (t >= 0 && (best < 0 || t < best)) { best = t; hit = d; }
+				}
+			}
+			return hit;
+		}
+
 		/** the whole body as one box (the host's own box with it) */
 		public AABB bounds() {
 			AABB u = host.getBoundingBox();

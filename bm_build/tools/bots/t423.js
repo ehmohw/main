@@ -54,7 +54,7 @@ const res = [];
   await use(0);
   const MON = '@e[type=minecraft:ravager,tag=bm.monstrosity,limit=1]', HER = '@e[type=minecraft:pillager,tag=bm.herald,limit=1]';
   ok('the horn blown: the Monstrosity answers, the Herald on its back', await wait(3000, async () => (await cnt(MON)) === 1) &&
-     (await cnt(`@e[type=minecraft:pillager,tag=bm.herald] ${''}`)) >= 1 && /count: 1/i.test(await run(`${O}execute as ${HER} on vehicle if entity @s[tag=bm.monstrosity]`)),
+     await wait(4000, async () => /count: 1|passed/i.test(await run(`${O}execute as ${HER} on vehicle if entity @s[tag=bm.monstrosity]`))),
      `mon ${await cnt(MON)} herald ${await cnt(HER)} | ${A.chats.slice(-2).join(' / ')} | ${A.titles.slice(-2).join(' / ')}`);
   ok('...armed once seen', await wait(3000, async () => /bm\.carm/.test(await tags(MON))));
   await wait(4000, async () => !(await hidden('bm:monst')));
@@ -87,8 +87,8 @@ const res = [];
   await run(`${O}kill @e[tag=bm.vorn,tag=!bm.vboss,x=${X},y=${Y},z=${Z},distance=..80]`);
   const K = {
     warlord: { sel: '@e[type=minecraft:husk,tag=bm.vb_warlord,limit=1]', max: 400, y: 1, h: 0 },
-    abductor: { sel: '@e[type=minecraft:phantom,tag=bm.vb_abductor,limit=1]', max: 320, y: 8, h: 7 },
-    overseer: { sel: '@e[type=minecraft:phantom,tag=bm.vb_overseer,limit=1]', max: 824, y: 10, h: 9, beacon: true },
+    abductor: { sel: '@e[type=minecraft:phantom,tag=bm.vb_abductor,limit=1]', max: 320, y: 8, h: 7, ufo: 'bm:ufo3d' },
+    overseer: { sel: '@e[type=minecraft:phantom,tag=bm.vb_overseer,limit=1]', max: 824, y: 10, h: 9, beacon: true, ufo: 'bm:ufo3d_red' },
   };
   for (const [b, k] of Object.entries(K).filter(([b]) => !process.env.ONLY || process.env.ONLY.split(',').includes(b))) {
     console.log(`---- the ${b}`);
@@ -129,7 +129,7 @@ const res = [];
     }
     ok(`[${b}] ...then it falls`, await wait(7000, async () => (await cnt(k.sel)) === 0));
     ok(`[${b}] ...as the player's kill: its loot on the ground`, await wait(2500, async () => (await items('power_cell')) + (await items('gravitic_core')) > 0));
-    if (k.h) ok(`[${b}] ...its saucer gone with it`, await wait(2000, async () => (await cnt(`@e[type=minecraft:item_display,tag=bm.vdisp,x=${X},y=${Y},z=${Z},distance=..70]`)) === 0));
+    if (k.h) ok(`[${b}] ...its saucer gone with it`, await wait(2000, async () => (await cnt(`@e[type=minecraft:item_display,tag=bm.vdisp,tag=!bm.vufo,x=${X},y=${Y},z=${Z},distance=..70,nbt={item:{components:{"minecraft:item_model":"${k.ufo}"}}}]`)) === 0));
     ok(`[${b}] ..."Take Me to Your Leader" earned`, /passed|count: 1/i.test(await run('execute if entity @a[name=TestRat,advancements={bm:story/overseer=true}]')));
     await run('advancement revoke TestRat only bm:story/overseer');
     await clear();

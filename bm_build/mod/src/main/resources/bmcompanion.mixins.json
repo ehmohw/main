@@ -12,7 +12,11 @@
 		"BlockDisplayAccess",
 		"ProjectileBodyMixin",
 		"ReachBodyMixin",
-		"FitStructureMixin"
+		"FitStructureMixin",
+		"BossHurtMixin",
+		"MaxHealthMixin",
+		"BossUseMixin",
+		"BossPlaceMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

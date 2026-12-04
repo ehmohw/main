@@ -48,6 +48,8 @@ function bot(name) {
     const c = mc.createClient({ host: '127.0.0.1', port: +(process.env.BM_PORT || 25565), username: name, version: '26.1.2', auth: 'offline', hideErrors: true });
     c.seq = 1; c.bars = []; c.chats = []; c.ents = {}; c.pos = null; c.windows = [];
     c.on('error', () => {});
+    // (3.2l: a Fabric server - the companion mod's - pings during configuration and waits for the pong before letting you in)
+    c.on('ping', (p) => { if (c.state === 'configuration') try { c.write('pong', { id: p.id }); } catch (e) {} });
     // sounds heard (name + channel: 0 master, 1 music, 2 record, ...) and sounds stopped, as the client got them (2.80)
     c.sounds = []; c.stops = [];
     c.on('sound_effect', (p) => { try { const b = Buffer.from(p.data && p.data.data ? p.data.data : p.data); let i = 0;
