@@ -99,7 +99,7 @@ def place_lines(R, k, dy, pitch, spin, dz=0.0):
     if R.rigid:
         out = []
         for l in R.rigid['place']:
-            l = _rigid(R, l, k)
+            l = re.sub(r' ~ 0$', ' ~ ~', _rigid(R, l, k))           # (its tp keeps the moment's tip: an anchor stands level otherwise)
             out.append(f'execute {pre}{l[8:]}' if l.startswith('execute ') else f'execute {pre}run {l}' if pre else l)
         return out
     out = []

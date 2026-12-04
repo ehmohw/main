@@ -55,6 +55,7 @@ const res = [];
     { W: 'frog', item: 'frog_signet', name: 'The Frog with Mustache', home: /To my hut/, pet: 'bm.frogpet', parts: 'bm.lf_fg', cd: 'bm.fgcd' },
     { W: 'donado', item: 'donado_tag', name: 'Donado', home: /off home/, pet: 'bm.donado', parts: 'bm.lf_dn', cd: 'bm.dncd' },
     { W: 'zib', item: 'donadian_medal', name: 'Zib', home: /Beaming up/, pet: 'bm.zibpet', parts: 'bm.zbr', cd: 'bm.zbcd' },
+    { W: 'kw', item: 'kw_spark', name: 'KillerWatt', home: /goes home/, pet: 'bm.kxpet', parts: 'bm.kxp_pet', cd: 'bm.kxcd' },
     { W: 'pearl', item: 'pearl_card', name: 'Pearlman', home: /appraisal/, host: 'cat', pet: 'bm.pmpet', parts: 'bm.pmd', nofaint: true },   // (he can't be hurt: no faint)
     { W: 'demo', item: 'demo_seal', name: 'Democratus', home: /storm calls me back/, pet: 'bm.dmpet', parts: 'bm.dmp', cd: 'bm.dmcd' },
   ];

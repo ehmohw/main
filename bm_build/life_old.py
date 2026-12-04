@@ -34,7 +34,7 @@ OLD = [
     ('demo', 'p97', 'phase97_art', 'wolf', 'bm.dp_', 'bm.dmp', 'bm.dmnew', 'bm.dmpet', 'bm.dmfade', 'bm.dmsel2', None),
 ]
 
-LINE = {'zib': '#c8fff4', 'frog': '#d8ffc8', 'donado': '#fff0d0', 'pearl': '#ffffff', 'cecil': '#e0d0ff', 'dennis': '#ffe0b0', 'pistachio': '#d8ffe0', 'emma': '#ffd0ec', 'celi': '#d8f0ff', 'leo': '#e8f4ff', 'demo': '#e0f8d8', 'apo': '#c8f0b0', 'tul': '#d8f4ff', 'fishy': '#ffe0b0', 'omega': '#e4ecff', 'ashur': '#ffd8b0', 'chef': '#fff0d0', 'neighbor': '#d8ecff'}            # (the colour its words are said in)
+LINE = {'kw': '#d8ffc8', 'zib': '#c8fff4', 'frog': '#d8ffc8', 'donado': '#fff0d0', 'pearl': '#ffffff', 'cecil': '#e0d0ff', 'dennis': '#ffe0b0', 'pistachio': '#d8ffe0', 'emma': '#ffd0ec', 'celi': '#d8f0ff', 'leo': '#e8f4ff', 'demo': '#e0f8d8', 'apo': '#c8f0b0', 'tul': '#d8f4ff', 'fishy': '#ffe0b0', 'omega': '#e4ecff', 'ashur': '#ffd8b0', 'chef': '#fff0d0', 'neighbor': '#d8ecff'}            # (the colour its words are said in)
 
 
 class _Art:
@@ -105,6 +105,7 @@ def adopt(G):
     n += _rider(G, 'frog', 'fg', 'bm.frogpet', 'bm.fp_new', 'p63/frog', 'frr')
     n += _rider(G, 'donado', 'dn', 'bm.donado', 'bm.dn_new', 'p63/don', 'dnr')
     n += _zib(G)
+    n += _kw(G)
     return n
 
 
@@ -280,4 +281,54 @@ def _zib(G):
     bu[:] = [l for l in bu if not (l.startswith('particle ') or l.startswith('playsound '))]
     dm = F[f'{pfx}/dismiss']
     dm[:] = [l for l in dm if not l.startswith('title @s actionbar')]
+    return 1
+
+
+def _kw(G):
+    """KillerWatt: a hand-built rig (his own place and pose functions, his parts matched to his host by bm.kxid), played by the
+    moment (rigid mode). His faint was the orphan sweep's fall (shared with the KillerWatt boss: only his own branch is his
+    moment); his going home was his vanish."""
+    import types
+    F, W, pfx = G.FUNCS, 'kw', 'p79/pet'
+    poses = {n[len(pfx) + 6:]: F[n] for n in F if n.startswith(f'{pfx}/pose/')}
+    scales = {}
+    for l in F[f'{pfx}/rig']:
+        m = re.search(r'"(bm\.kxp_[a-z]+)".*scale:\[([0-9.]+)f', l)
+        if m:
+            scales[m.group(1)] = float(m.group(2))
+    by = float(re.search(r'\^([0-9.]+) \^0\.0000 run tp @e\[type=minecraft:item_display,tag=bm\.kxsel,tag=bm\.kxp_body\]', F[f'{pfx}/place'][0]).group(1))
+    NAME, COL = _who('bm.kxpet')
+    R = LF.Rig(W=W, NAME=NAME, COL=COL, LINE=LINE[W], A=types.SimpleNamespace(POSES=poses, PARTS=(), PIVOT={'body': (0, by * 16, 0)}, RIG_SCALE=1.0),
+               part_tag=lambda p: f'bm.kxp_{p}', all_tag='bm.kxp_pet', fade_tag='bm.kxlf', host='type=#bm:kw_hosts,tag=bm.kxpet', pfx=pfx,
+               anchor='body', rest='idle_a', rigid=dict(sel='bm.kxsel', place=F[f'{pfx}/place'], poses=poses, scales=scales))
+    LF.attach(G, R, LS.STYLE[W])
+    # ARRIVE: his rig is built in his summon (init) - taken by the moment there, facing whoever called him
+    sm = F[f'{pfx}/summon']
+    i = next(j for j, l in enumerate(sm) if l.endswith(f'run function bm:{pfx}/init'))
+    sm[i + 1:i + 1] = ['execute as @e[type=minecraft:item_display,tag=bm.kxp_pet,distance=..5] if score @s bm.kxid = #kid bm.rng run tag @s add bm.lfn',
+                       f'execute rotated ~ 0 positioned ^ ^ ^2 rotated ~180 0 as @e[type=minecraft:wolf,tag=bm.kxpet,distance=..1.5,limit=1,sort=nearest] '
+                       f'positioned as @s run function bm:life/{W}/arrive']
+    sm[:] = [l for l in sm if not (l.startswith('playsound ') or ' run particle ' in l)]
+    F[f'{pfx}/tick'].insert(0, 'execute if entity @s[tag=bm.lfh] run return 0')
+    # (a part in a moment isn't an orphan: no fall, no second faint)
+    fast = F['loop/fast']
+    k = fast.index('execute as @e[type=minecraft:item_display,tag=bm.kxp_body,tag=!bm.kxdying] at @s if entity @a[distance=..96] run function bm:p79/orphan')
+    fast[k] = fast[k].replace('tag=!bm.kxdying]', 'tag=!bm.kxdying,tag=!bm.lfp]')
+    # FAINT: his host gone (knocked out) - his own body part starts his faint, his rest of the fall (the cooldown, the note) after
+    orp = F['p79/orphan']
+    k = orp.index('execute if score #has bm.rng matches 1 run return 0')
+    orp[k + 1:k + 1] = [f'execute if entity @s[tag=bm.kxp_pet] if score @s bm.pid matches 1.. run return run function bm:{pfx}/lfaint']
+    G.fn(f'{pfx}/lfaint', [f'function bm:life/{W}/faint', f'function bm:{pfx}/fallen'])
+    fl = F[f'{pfx}/fallen']
+    fl[:] = [l for l in fl if not (l.startswith('particle ') or l.startswith('playsound '))]
+    # HOME: his vanish (sent home, the follow rules, his owner's death) - his own going, from where he stands; the rest of his
+    # rig (none, unless one was lost) cleared as before
+    va = F[f'{pfx}/vanish']
+    k = va.index('function bm:p79/unrig')
+    va[k:k + 1] = [f'execute if score @s bm.pid matches 1.. run function bm:life/{W}/home_host', f'function bm:{pfx}/unrig_rest']
+    G.fn(f'{pfx}/unrig_rest', [l.replace('tag=bm.kxp,', 'tag=bm.kxp,tag=!bm.lfp,') for l in F['p79/unrig']])
+    assert any('tag=!bm.lfp' in l for l in F[f'{pfx}/unrig_rest'])
+    va[:] = [l for l in va if not (l.startswith('particle ') or l.startswith('playsound '))]
+    hm = F[f'{pfx}/home']
+    hm[:] = [l for l in hm if not l.startswith('title @s actionbar')]
     return 1

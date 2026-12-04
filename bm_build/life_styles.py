@@ -1193,3 +1193,31 @@ style('zib',
          *[cmd(t, column(dust(ZB, 1.3), 7.0, 8, 0.25)) for t in range(8, 36, 3)], cmd(12, column('minecraft:end_rod', 7.0, 12, 0.08)),
          pose(14, 'jump'), rig(14, 1.0), rig(36, 0.0, 6.5, 0, 720, 'in'),
          cmd(36, snd('block.beacon.deactivate', 0.8, 1.8), *[f'execute positioned ~ ~6.5 ~ run {l}' for l in burst('minecraft:end_rod', 0.0, 12, 0.15)])), 36))
+
+
+# ---- KillerWatt: the storm-beast of the Spark. Comes down as a lightning strike - a flash, and he's crouched in the scorch,
+#      rises crackling and slams the ground; shorted out, he sputters, his glow drains grey and he falls on his face, his
+#      charge running out into the ground; sent home, he gathers his charge in a spiral and is gone up as a bolt.
+KW, KW2, KWG = '#74d462', '#e8ffd0', '#6a6a6a'
+FLASH = 'minecraft:flash{color:[0.75,1.0,0.6,1.0]}'
+style('kw',
+      (M(rig(0, 0.0), pose(0, 'crouch'), cmd(0, snd('entity.lightning_bolt.thunder', 0.4, 1.6), column('minecraft:electric_spark', 9.0, 14, 0.15, 1.0)),
+         rig(2, 1.0, 0.0, ease='step'), cmd(2, snd('entity.lightning_bolt.impact', 0.8, 1.4), f'particle {FLASH} ~ ~1 ~ 0 0 0 0 1',
+                                         ring('minecraft:large_smoke', 0.1, 1.0, 10), ring(dust(KWG, 1.6), 0.05, 1.2, 16)),
+         *[cmd(t, zig('minecraft:electric_spark', 0.3, 2.4, 0.9, 5, t)) for t in range(4, 16, 3)],
+         pose(10, 'roar'), rig(10, 1.0), rig(16, 1.0, 0.15, -6, 0, 'out'), cmd(12, snd('entity.ravager.roar', 0.5, 1.6)),
+         pose(18, 'slam_up'), pose(22, 'slam_dn'), rig(22, 1.0, 0.0, 8, 0, 'in'),
+         cmd(22, snd('entity.generic.explode', 0.4, 1.8), burst('minecraft:electric_spark', 0.2, 18, 0.5)), spread(22, 30, dust(KW, 1.3), 0.4, 2.0),
+         pose(28, 'idle_a'), rig(32, 1.0)), 32),
+      (M(rig(0, 1.0), pose(0, 'flinch'), cmd(0, snd('block.respawn_anchor.deplete', 0.9, 1.4), puff('minecraft:electric_spark', 1.4, 0.4, 16, 0.3)),
+         *[cmd(t, puff('minecraft:electric_spark', 1.6, 0.5, 5, 0.2), snd('block.redstone_torch.burnout', 0.4, 1.0 + t / 40)) for t in range(4, 24, 5)],
+         pose(8, 'crouch'), rig(14, 1.0, -0.1, ease='io'), cmd(14, rise(fade(KW, KWG, 1.2), 0.6, 10, 0.03)),
+         rig(30, 1.0, -0.1, 85, 0, 'in'), pose(26, 'fall'), cmd(30, snd('entity.iron_golem.death', 0.6, 1.4), puff(blk('stone'), 0.2, 0.8, 14)),
+         spread(30, 42, 'minecraft:electric_spark', 0.6, 2.6), cmd(36, puff('minecraft:large_smoke', 0.4, 0.8, 10, 0.01)),
+         rig(48, 0.0, -0.6, 85, 0, 'in'), cmd(48, snd('block.fire.extinguish', 0.6, 1.4), puff(dust(KWG, 1.4), 0.3, 0.8, 14))), 48),
+      (M(rig(0, 1.0), pose(0, 'call'), say(0, 'KillerWatt goes home. (The air smells of rain.)'), cmd(0, snd('entity.ravager.ambient', 0.6, 1.6)),
+         pose(8, 'charge'), spiral(8, 30, 'minecraft:electric_spark', 0.2, 2.6, 2.2, 3.0, 3, 0.3), cmd(8, snd('block.beacon.power_select', 0.7, 0.6)),
+         *[cmd(t, snd('block.redstone_torch.burnout', 0.3, 1.2 + t / 40)) for t in range(12, 30, 6)],
+         rig(26, 1.0, 0.1, ease='io'), rig(30, 0.9, 0.2), pose(30, 'roar'),
+         rig(34, 0.0, 8.0, 0, 0, 'in'), cmd(30, snd('entity.lightning_bolt.thunder', 0.5, 1.8), f'particle {FLASH} ~ ~1.5 ~ 0 0 0 0 1',
+                                         column('minecraft:electric_spark', 10.0, 16, 0.12), column(dust(KW2, 1.4), 10.0, 12, 0.1))), 34))
