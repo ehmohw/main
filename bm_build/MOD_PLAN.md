@@ -90,3 +90,20 @@ each on a cooldown or a condition; all in `gear/Kit.java`; the pieces' tooltips 
 Followers: OPENING (a signature move landing - atk.sig's bm.ksg - leaves the foe open 3 s: your next blow +35%); TAG TEAM (a pair,
 phase288's bm.mduo: you and either on one foe within 1.5 s, the second blow +20%, each foe once in 3 s); FORMATION (a trio, bm.mtrio:
 you and all three on one foe within 8 s - 8 to it, 4 round it, every 20 s). Blows in a foe's i-frames count as joining in. Test: t426.
+
+## Phase 5 (3.2l, asked 2026-12-04): protected ground, kept (guard/Guard.java, phase289)
+
+The owner: "use the mod to ensure structures get protected like they're supposed to? adventure mode enforcement has been broken
+for a long time", and "mobs must be unable to damage protected zones as well".
+
+- **Players.** On protected ground a Survival player is held to Adventure's rules (`Player.blockActionRestricted`, asked directly:
+  a Survival player's `mayBuild` would end the vanilla check first; `mayUseItemAt` defers to `can_place_on`). Protected ground is:
+  within a market's (30), crypt's (32) or dungeon's (36) marker, the Kingdom's (33), a ship's beam box; the Undercrown, Armada,
+  Loom Sanctuary, Locker Hall and Lounge by box; all of the Hollow Throne. A player carrying any place tag (`guard.IN`) is held
+  everywhere, so a switch to Adventure that didn't stick no longer matters. Creative and Spectator are left alone.
+- **Mobs and the world.** Explosions skip protected blocks (`ServerExplosion.calculateExplodedPositions`); mobs can't
+  `destroyBlock` there (ravagers, withers, silverfish...); zombies don't break doors; endermen neither take nor set blocks; fire
+  doesn't burn blocks away; item frames and paintings survive blasts, mob blows and the blast's shove (`push`/`move`).
+- **Kept in step.** phase289 checks the radii, boxes and tags against the datapack at build time.
+- Not covered: liquid flowing in from outside, farmland trampling.
+- Test: t427 (14/14).

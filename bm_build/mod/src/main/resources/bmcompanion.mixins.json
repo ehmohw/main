@@ -16,7 +16,18 @@
 		"BossHurtMixin",
 		"MaxHealthMixin",
 		"BossUseMixin",
-		"BossPlaceMixin"
+		"BossPlaceMixin",
+		"GuardPlayerMixin",
+		"GuardItemMixin",
+		"GuardBlastMixin",
+		"GuardMobMixin",
+		"GuardDoorMixin",
+		"DoorGoalAccess",
+		"GuardEndermanMixin",
+		"GuardEndermanPlaceMixin",
+		"GuardFireMixin",
+		"GuardFrameMixin",
+		"GuardHangMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

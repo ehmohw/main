@@ -1624,6 +1624,7 @@ def build(out_dir):
         print('3.2l: the characters\' themes - the Neighbor finds %d followers\' records' % __import__('phase286').generate(sys.modules[__name__]))      # (after phase79/97/124/152/187/199/260)
         print('3.2l: the hard fights, harder with the mod - %d datapack hooks' % __import__('phase287').generate(sys.modules[__name__]))      # (after phase197/238/242)
         print('3.2l: the kit with the mod - %d pairs and trios marked for it' % __import__('phase288').generate(sys.modules[__name__]))      # (after phase100/188's bonds)
+        print('3.2l: protected ground with the mod - %d places and tags checked against Guard.java' % __import__('phase289').generate(sys.modules[__name__]))      # (after guard.py)
     useitem.generate(sys.modules[__name__])
     R129.check(sys.modules[__name__])                     # 2.76: no menu button is shadowed by an earlier route
     if hasattr(sys.modules[__name__], 'HELP_BUILDER'): FUNCS['admin/help'] = HELP_BUILDER()      # 2.29: lists every admin command
