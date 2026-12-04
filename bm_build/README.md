@@ -21,6 +21,44 @@ New structures only generate in **chunks that haven't been explored yet**. Fly o
 
 Without the resource pack, the tokens, keys, hats and rats show as missing textures. Everything still works.
 
+## New in 3.2l: protected places that stay protected, a trick for every armour set, harder fights, and the characters' themes
+
+**Which files do you need?** With the companion mod you need only `BlackMarket_Companion-3.2l.jar` and the **Fabric API** in
+`mods`: the jar carries the datapack and the resource pack and puts the datapack in the world for you (an older copy already
+in the world's `datapacks` folder is updated in place, so there's nothing to remove). The two zips are for a plain install without the mod (vanilla or Paper), where everything
+below marked "with the mod" is left out.
+
+- **Protected places stay protected (with the mod).** The datapack's Adventure switch only worked while you stood on a market's
+  own floor, so walls could still come down. Now the ground itself is protected:
+  - a Survival player can't break or place blocks or empty buckets there, even reaching in from just outside;
+  - creeper and TNT blasts, mobs (ravagers, withers and the like), zombies at doors, endermen and fire can't damage it either;
+  - item frames and paintings survive blasts and mobs.
+  This covers markets, crypts, dungeons, the Underwater Kingdom, ships, the Undercrown, the Armada, the Loom Sanctuary, the
+  Locker Hall, the Lounge and the Hollow Throne. Creative players (operators building) are left alone.
+- **A trick for every fitting armour set (with the mod).** Each has a cooldown or a condition, and the pieces' tooltips name it:
+  Shadowstep/Umbral **Ambush**, Juggernaut/Bastion **Shoulder Check**, Architect/Master Mason **Vein** mining,
+  Tidecaller/Tidewarden/Leviathan **Undertow**, Crimson Revenant/Sanguine Lord **Blood Price**, Vampire Lord/Nosferatu
+  **Mist Step**, Hero of Time/Fierce Deity **Spin Attack**, Lucky **Lucky Break**, Dawnbringer **Sunstrike**,
+  Xenoplate/Bounty Hunter **Low Gravity** (and the Hunter's **Screw Attack**), Plumber **Ground Pound**, Eldritch **Void Skin**,
+  Starforged **Star-shield**.
+- **Followers fight together (with the mod).** A follower's signature move leaves the foe **open** (your next blow +35%); a
+  pair **tag-teams** (the second blow +20%); a trio makes a **formation strike** when you all hit one foe.
+- **The hard fights are harder (with the mod).** The Dread bosses, the Dread Sovereign and Vexis:
+  - the Sovereign's Sweep hits its true arc, and its cover is a real line of sight;
+  - weak points (a helm, a heart, an eye, a cockpit) take more, armour plate less;
+  - blocks placed mid-fight crumble, ender pearls and chorus fruit are refused, and the boss answers cheese;
+  - modded players see the hazards marked as they come;
+  - bigger health pools, less healing and one totem per fight;
+  - a well-timed shield parry turns the blow back, and mixed combos skip the hit delay.
+- **The last four bosses die in style.** The Blood Moon Monstrosity's heart slows and stops; the Vorn Warlord is pulled up by a
+  failing beam; the Abductor spirals down and crashes; the Overseer's core breaches.
+- **The characters' themes.**
+  - Democratus's and KillerWatt's fights have their own music, and a first win gives the record.
+  - Emma sometimes hums her theme in the Underwater Kingdom when she's with you.
+  - Place a jukebox by a follower who has a theme while the Neighbor is out, and he conducts their record into being.
+  - Own Emma's, Democratus's and KillerWatt's records and the medley, *The Ethereal Gem*, comes to you.
+- **The older followers fidget too** (Emma, Celi, Cecil, Leo and the rest), like the newer ones since 3.2k.
+
 ## New in 3.2k: followers come and go in their own way, and fidget while they wait
 
 - **Every follower arrives, faints and goes home in its own way.** Called, sent home or knocked out, each one now plays a short moment of its own instead of just appearing or vanishing, with its own poses, particles and sound, and no two alike. A few of them:
