@@ -45,13 +45,19 @@ const res = [];
     { W: 'ashur', item: 'ashur_cinder', ab: 'as', name: 'Ashur', home: /Fine, FINE/ },
     { W: 'chef', item: 'chef_ladle', ab: 'kk', name: 'The Chef', home: /return to my stove/ },
     { W: 'neighbor', item: 'neighbor_baton', ab: 'nb', name: 'The Neighbor', home: /practise my scales/ },
+    // the oldest rigs: their own tag names
+    { W: 'emma', item: 'emma_ribbon', name: 'Emma', home: /Bye-bye/, host: 'cat', pet: 'bm.emmapet', parts: 'bm.emp', cd: 'bm.emcd' },
+    { W: 'celi', item: 'celi_charm', name: 'Celi', home: /needs stabbing/, pet: 'bm.celipet', parts: 'bm.cep', cd: 'bm.cecd' },
+    { W: 'leo', item: 'leo_crest', name: 'Leo', home: /Heading back/, pet: 'bm.leopet', parts: 'bm.lep', cd: 'bm.lecd' },
+    { W: 'demo', item: 'demo_seal', name: 'Democratus', home: /storm calls me back/, pet: 'bm.dmpet', parts: 'bm.dmp', cd: 'bm.dmcd' },
   ];
   for (const F of FOL.filter(f => !process.env.ONLY || process.env.ONLY.split(',').includes(f.W))) {
-    const PET = `@e[type=minecraft:wolf,tag=bm.${F.ab}pet,limit=1]`;
-    const PARTS = `@e[type=minecraft:item_display,tag=bm.${F.ab}p_pet]`;
+    const PETT = F.pet || `bm.${F.ab}pet`, PT = F.parts || `bm.${F.ab}p_pet`, CD = F.cd || `bm.${F.ab}cd`, HOST = `minecraft:${F.host || 'wolf'}`;
+    const PET = `@e[type=${HOST},tag=${PETT},limit=1]`;
+    const PARTS = `@e[type=minecraft:item_display,tag=${PT},x=${X},y=${Y},z=${Z},distance=..40]`;
     const ANCHOR = `@e[type=minecraft:marker,tag=bm.lfa_${F.W}]`, ANCHORZ = `@e[type=minecraft:marker,tag=bm.lfa_${F.W},tag=bm.lfz]`;
     const BLOCKS = F.blocks ? `@e[type=minecraft:block_display,tag=${F.blocks},x=${X},y=${Y},z=${Z},distance=..30]` : null;
-    await run(`kill @e[type=minecraft:wolf,tag=bm.${F.ab}pet]`); await run(`scoreboard players set TestRat bm.${F.ab}cd 0`);
+    await run(`kill @e[type=${HOST},tag=${PETT}]`); await run(`scoreboard players set TestRat ${CD} 0`);
     if (F.form) await run(`scoreboard players set TestRat ${F.form[0]} ${F.form[1]}`);
     if (F.size) await run(`scoreboard players set TestRat ${F.size[0]} 1`);
     await run('clear TestRat'); await run(`loot replace entity TestRat hotbar.0 loot bm:items/${F.item}`); await sleep(600);
@@ -62,7 +68,7 @@ const res = [];
     const came = await wait(3000, async () => (await cnt(PET)) === 1 && (await cnt(ANCHOR)) === 1, 50);
     ok(`${F.name}: called - the arrival plays (its anchor, its host held still and unhurtable)`, came && /1b/.test(await nbt(PET, 'NoAI')) && /1b/.test(await nbt(PET, 'Invulnerable')));
     if (F.form) {
-      const pz = await nbt(`@e[type=minecraft:item_display,tag=bm.${F.ab}p_pet,tag=bm.lfp,limit=1]`, 'Tags');
+      const pz = await nbt(`@e[type=minecraft:item_display,tag=${PT},tag=bm.lfp,limit=1]`, 'Tags');
       ok(`${F.name}: in her gown, her parts are the moment's (tagged bm.lfp)`, /bm\.lfp/.test(pz), pz.slice(0, 120));
     }
     if (F.size) ok(`${F.name}: at full size, the arrival plays at full size (anchor bm.lfz)`, (await cnt(ANCHORZ)) === 1);
@@ -70,7 +76,7 @@ const res = [];
     const done = await wait(5000, async () => (await cnt(ANCHOR)) === 0);
     await sleep(300);
     const n1 = await cnt(PARTS); ok(`${F.name}: the arrival ends - the anchor gone, the host let go (AI on, can be hurt), every part its own again`, done && !/1b/.test(await nbt(PET, 'NoAI')) &&
-       !/1b/.test(await nbt(PET, 'Invulnerable')) && (await cnt(`@e[type=minecraft:item_display,tag=bm.${F.ab}p_pet,tag=bm.lfp]`)) === 0 && n1 === n0, `parts ${n0} -> ${n1}, done ${done}, NoAI ${await nbt(PET, "NoAI")}, inv ${await nbt(PET, "Invulnerable")}, lfp ${await cnt(`@e[type=minecraft:item_display,tag=bm.${F.ab}p_pet,tag=bm.lfp]`)}`);
+       !/1b/.test(await nbt(PET, 'Invulnerable')) && (await cnt(`@e[type=minecraft:item_display,tag=${PT},tag=bm.lfp]`)) === 0 && n1 === n0, `parts ${n0} -> ${n1}, done ${done}, NoAI ${await nbt(PET, "NoAI")}, inv ${await nbt(PET, "Invulnerable")}, lfp ${await cnt(`@e[type=minecraft:item_display,tag=${PT},tag=bm.lfp]`)}`);
     if (BLOCKS) ok(`${F.name}: its block body stands (block displays round it)`, (await cnt(BLOCKS)) > 10, `${await cnt(BLOCKS)}`);
     await sleep(1500);
 
@@ -94,11 +100,11 @@ const res = [];
     const out = await wait(6000, async () => (await cnt(ANCHOR)) === 0);
     await sleep(300);
     ok(`${F.name}: ...gone after: no anchor, no part; the cooldown on`, out && (await cnt(PARTS)) === 0 &&
-       +(((await run(`scoreboard players get TestRat bm.${F.ab}cd`)).match(/has (-?\d+)/) || [0, 0])[1]) > 0);
+       +(((await run(`scoreboard players get TestRat ${CD}`)).match(/has (-?\d+)/) || [0, 0])[1]) > 0);
     if (BLOCKS) ok(`${F.name}: ...no block of its body left behind`, (await cnt(BLOCKS)) === 0, `${await cnt(BLOCKS)}`);
     if (F.form) await run(`scoreboard players set TestRat ${F.form[0]} 0`);
     if (F.size) await run(`scoreboard players set TestRat ${F.size[0]} 0`);
-    await run(`scoreboard players set TestRat bm.${F.ab}cd 0`);
+    await run(`scoreboard players set TestRat ${CD} 0`);
   }
   ok('nothing left anywhere: no life anchor', (await cnt('@e[type=minecraft:marker,tag=bm.lfa]')) === 0);
   await run('clear TestRat');
