@@ -17,13 +17,15 @@ Importing does nothing; generate(G) runs last of the boss phases (it reads the s
 import re
 
 THEMES = {1: ('hunt', 60), 2: ('sands', 60), 3: ('abyss', 60), 4: ('dungeon', 60), 5: ('hollow', 64), 6: ('hollow2', 60), 7: ('serpent', 64),
-          8: ('serpent2', 64), 9: ('storm', 60), 10: ('tide', 60), 11: ('blood', 60), 12: ('vorn', 60)}
+          8: ('serpent2', 64), 9: ('storm', 60), 10: ('tide', 60), 11: ('blood', 60), 12: ('vorn', 60),
+          40: ('democratus', 120), 41: ('killerwatt', 120)}      # (3.2l: The Fall of the Second Son, What's Left After the Fall)
 ENTER, KEEP = 64, 96
 # (theme, boss) - in rising priority: when two are near, the later line wins
 WHO = [(1, 'type=minecraft:wither_skeleton,tag=bm.hhm'), (1, 'type=minecraft:creaking,tag=bm.trt'),
        (2, 'type=minecraft:husk,tag=bm.sph'), (2, 'type=minecraft:phantom,tag=bm.roc'),
        (3, 'type=minecraft:magma_cube,tag=bm.mcol'), (3, 'type=minecraft:enderman,tag=bm.vwk')]
-WHO_LATE = [(12, 'tag=bm.vboss'), (9, 'type=minecraft:husk,tag=bm.kxboss'), (9, 'type=minecraft:vindicator,tag=bm.dmboss'),
+WHO_LATE = [(12, 'tag=bm.vboss,tag=!bm.aguard'),        # (3.2l: not the Armada's cipher guardians - the owner: they had the Overworld's Mothership, not the Armada's battle music; phase244 plays its own)
+            (41, 'type=minecraft:husk,tag=bm.kxboss'), (40, 'type=minecraft:vindicator,tag=bm.dmboss'),      # (3.2l: their own themes, from the story)
             (10, 'type=minecraft:husk,tag=bm.tuboss'), (11, 'type=minecraft:giant,tag=bm.salboss'),
             (5, 'type=minecraft:wither_skeleton,tag=bm.boss_hollow'), (6, 'type=minecraft:wither,tag=bm.boss_hollow'),
             (7, 'type=minecraft:husk,tag=bm.apboss,scores={bm.apph=..1,bm.apatk=..6}'),       # (not while he transforms: a=7)

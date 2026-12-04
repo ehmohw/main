@@ -12,8 +12,9 @@ Machines and a mind: analog arpeggios, a pulsing sequencer, sub-bass, a theremin
 - A fight aboard (a Vorn foe - bm.vorn - or a dungeon mob within 20) has music of its own: THE BOARDERS on the early ships, THE
   DREADNOUGHT GUARD once you're aboard the warships (13 solved on). It holds 6 seconds past the last foe, so a lull doesn't
   flicker it.
-- The bosses keep their own (phase152: the Cipher guardians' Mothership; the Admiral's coming, forms, entrances and Unlinking,
-  phase242). While one plays, or one is dying (a staged death is silent), or Admiral Vexis is awake (bm.avx, not bm.vxdorm:
+- The cipher guardians are fights aboard too, within 64 (3.2l, the owner: they had the Overworld Vorn bosses' Mothership theme -
+  phase152 leaves them to us now). The Admiral keeps his own (his coming, forms, entrances and
+  Unlinking: phase242, phase152). While his plays, or one is dying (a staged death is silent), or Admiral Vexis is awake (bm.avx, not bm.vxdorm:
   its intro, its forms, its turns, its fall), this keeps still. After the fall (#afell): twelve seconds of silence, then THE QUIET
   AFTER (ar_after - the Unlinking's last part, the one voice left), once; then silence until the fleet regroups.
 - SMOOTH: every track is D minor, 160 BPM (a bar 1.5 s), in 8-bar sections (12 s) that start on D minor and lean back into it,
@@ -34,6 +35,7 @@ LEAD = 99                                   # (the swell leading in from silence
 TIERS = [(1, '..1'), (2, '2..5'), (3, '6..9'), (4, '10..13'), (5, '14..')]
 FIGHT2 = 13                                 # (the Dreadnought Guard from here: Dreadnought A's reactor is trial 14)
 FOE_R, CALM = 20, 6
+GUARD_R = 64                                # (a cipher guardian: a fight to this far - big, and two of them fly)
 SECTION, SWELL, LINE = 12, 3, 3             # (seconds: a section; the swell, over its last two bars; a two-bar line)
 AFTER_WAIT = 12                             # (seconds of silence after the fall before the quiet after)
 BOSS_R = 64                                 # (the Admiral awake within this: keep still - phase152 plays its music to 64)
@@ -71,6 +73,7 @@ def generate(G):
                        'execute if score #afell bm.p2 matches 1 run return 9',
                        f'execute if entity @e[tag=bm.vorn,type=!minecraft:player,tag=!bm.cdie,distance=..{FOE_R}] run scoreboard players set @s bm.xaq {CALM}',
                        f'execute if entity @e[tag=bm.dgmob,tag=!bm.cdie,distance=..{FOE_R}] run scoreboard players set @s bm.xaq {CALM}',
+                       f'execute if entity @e[tag=bm.aguard,tag=!bm.cdie,distance=..{GUARD_R}] run scoreboard players set @s bm.xaq {CALM}',
                        'execute if score @s bm.xaq matches 1.. run scoreboard players remove @s bm.xaq 1',
                        'execute if score @s bm.xaq matches 1.. run return run scoreboard players get #xfight bm.rng',
                        'return run scoreboard players get #xti bm.rng'])

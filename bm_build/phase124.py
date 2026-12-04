@@ -31,7 +31,21 @@ DISCS = {   # key: (title, lore, length s, label palette dark->light, descriptio
     'sovereign': ('The Dread Sovereign', 'From the ashes of the Dread Sovereign - its three forms, its fall.', 184, ('#14040a', '#8a0a1e', '#ff5a64'), '#d0182e'),    # (2.98: phase238 drops it)
     'vexis': ('Admiral Vexis', 'From the bridge of the Vorn Armada - the Warframe, the Hive-Link, Starfire, and the silence after.', 196, ('#06140a', '#2a8a3a', '#b6ff3c'), '#7aff6a'),    # (2.99: phase242 gives it)
     'aurel': ('Aurel', 'A pale record from the ashes - an elegy for the first light.', 120, ('#3a3220', '#c8b070', '#fff4d0'), '#fff4d0'),    # (2.98: the second fall)
+    # (3.2l: the characters' own themes - the story's music (Emma, Democratus, KillerWatt, the medley of all three) and the bosses' themes
+    #  as records: phase286 has the Neighbor find them, conducting beside their owners)
+    'emma': ("Emma's Theme", "Her own song - his melody made gentle, and a music box that remembers.", 190, ('#4a0a32', '#ff8ad8', '#ffe0f4'), '#ff8ad8'),
+    'democratus': ('The Fall of the Second Son', "Democratus's theme - an electric violin over a gallop, and a man falling.", 120, ('#140c2a', '#6a5ad8', '#d8d0ff'), '#8a7aff'),
+    'killerwatt': ("What's Left After the Fall", "KillerWatt's theme - his hook, taken by the storm.", 120, ('#3a2a04', '#ffe040', '#fff8b8'), '#ffe040'),
+    'medley': ('The Ethereal Gem', 'Emma, Democratus and KillerWatt - all three, in the story\'s order.', 884, ('#2a0a3a', '#c860d0', '#ffe8a0'), '#e0a0ff'),
+    'tullius': ('The Drowned Knight', "Tullius's theme - the deep, the cold, and a gentleman.", 60, ('#06202e', '#3a98c8', '#c8f0ff'), '#7ad8ff'),
+    'gdoodle': ('The Golden Doodle', 'A kazoo, a honk, and a great deal of gold.', 64, ('#4a3006', '#f0c040', '#fff2b8'), '#ffd040'),
+    'omega': ('King Omega', 'The ghost king of a dark island.', 64, ('#141a38', '#7a8ad8', '#e2e8ff'), '#9fb4ff'),
+    'apophiss': ('The Vault', "Apophiss's battle - pipe organ, low strings and a dark choir.", 120, ('#0c200c', '#3a7a2a', '#e0c860'), '#3ad06a'),
 }
+# (a record that is a boss's theme plays the boss's own file - no copy)
+SRC = {'democratus': 'music/boss_democratus', 'killerwatt': 'music/boss_killerwatt', 'tullius': 'music/boss_tide', 'gdoodle': 'music/boss_gdoodle1',
+       'omega': 'music/boss_omega'}
+CRATE = ['blood_moon', 'big_score', 'invasion', 'lucky', 'market', 'hollow']     # (Crate Digger's six - never the later ones)
 MARKET_PRICE = 6
 BIG_SCORE = 4                    # % of won hauls
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -99,7 +113,7 @@ def generate(G):
         add_pools('bm/loot_table/p2/hollow/isle.json', [disc_pool('hollow', 0.12)])
 
     # ================================================================== Crate Digger: all six records
-    six = ['blood_moon'] + [k for k in DISCS if k not in ('dread', 'dread2', 'pxapo', 'sovereign', 'aurel', 'vexis')]             # (2.94g: the Dread's record is hard mode's own - not one of the six)
+    six = CRATE             # (2.94g: the Dread's record is hard mode's own - not one of the six; nor any later)
     def icon(iid):
         it = ITEMS[iid]
         return {'id': it['base'], 'components': {'minecraft:item_model': it['comps'].get('minecraft:item_model', it['base'])}}
@@ -162,6 +176,9 @@ def rp(R):
         snd = json.load(open(sj)) if os.path.exists(sj) else {}
         os.makedirs(R2.p('assets', 'bm', 'sounds', 'records'), exist_ok=True)
         for k in DISCS:
+            if k in SRC:
+                snd[f'music_disc.{k}'] = {'sounds': [{'name': f'bm:{SRC[k]}', 'stream': True}]}
+                continue
             shutil.copy(os.path.join(HERE, 'vendor', f'disc_{k}.ogg'), R2.p('assets', 'bm', 'sounds', 'records', f'{k}.ogg'))
             snd[f'music_disc.{k}'] = {'sounds': [{'name': f'bm:records/{k}', 'stream': True}]}
         R2.wj('assets/bm/sounds.json', snd)

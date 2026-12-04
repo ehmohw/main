@@ -55,6 +55,8 @@ const res = [];
     const PET = `@e[type=${HOST},tag=${PETT},limit=1]`;
     const PARTS = `@e[type=${PTY},tag=${PT},x=${X},y=${Y},z=${Z},distance=..40]`;
     const ANCHOR = `@e[type=minecraft:marker,tag=bm.lfa_${F.W}]`;
+    await run('time set 6000'); await run('effect give TestRat minecraft:resistance 900 4 true');      // (by day, every one: the run is long)
+    await run(`${O}kill @e[type=#bm:hostile,x=${X},y=${Y},z=${Z},distance=..40]`);
     await run(`kill @e[type=${HOST},tag=${PETT}]`); await run(`scoreboard players set TestRat ${CD} 0`);
     for (const c of F.pre || []) await run(c);
     await run('clear TestRat'); await run(`loot replace entity TestRat hotbar.0 loot bm:items/${F.item}`); await sleep(600);
@@ -65,7 +67,7 @@ const res = [];
     await wait(6000, async () => (await cnt(ANCHOR)) === 0);
     await sleep(2500);
     const n0 = await cnt(PARTS);
-    ok(`${F.name}: called and standing by you (its parts ${n0})`, (await cnt(PET)) === 1 && n0 > 0);
+    ok(`${F.name}: called and standing by you (its parts ${n0})`, (await cnt(PET)) === 1 && n0 > 0, `hosts ${await cnt(PET.replace(',limit=1', ''))} ${await run(`data get entity ${PET} Pos`)}`);
     if (F.W === 'fishy') {
       const t0 = Date.now();
       const on = await wait(150000, async () => (await cnt(`@e[type=minecraft:marker,tag=bm.lfa_${F.W},scores={bm.lfm=10..11}]`)) === 1, 250);   // (a fidget's anchor: moment 10 or 11)
@@ -73,6 +75,7 @@ const res = [];
       await wait(5000, async () => (await cnt(ANCHOR)) === 0); await sleep(1000);
     }
     for (const k of [10, 11]) {
+      await wait(5000, async () => (await cnt(ANCHOR)) === 0);      // (a fidget of its own just begun: let it finish first)
       await run(`${O}execute as ${PET} at @s run function bm:life/${F.W}/fidget`);
       await run(`${O}scoreboard players set ${ANCHOR} bm.lfm ${k}`);
       await sleep(300);
@@ -82,7 +85,7 @@ const res = [];
       await sleep(400);
       const n1 = await cnt(PARTS);
       ok(`${F.name}: ...and it ends - the host let go, every part handed back`, done && !/1b/.test(await nbt(PET, 'NoAI')) && (await cnt(`@e[type=${PTY},tag=${PT},tag=bm.lfp]`)) === 0 && n1 === n0 && (await cnt(PET)) === 1,
-         `done ${done}, NoAI ${await nbt(PET, 'NoAI')}, parts ${n0} -> ${n1}`);
+         `done ${done}, NoAI ${await nbt(PET, 'NoAI')}, parts ${n0} -> ${n1}, hosts ${await cnt(PET.replace(',limit=1', ''))} ${await run(`data get entity ${PET} Pos`)}`);
       await sleep(600);
     }
     await run(`kill @e[type=${HOST},tag=${PETT}]`); await run(`${O}kill ${PARTS}`); await sleep(600);
