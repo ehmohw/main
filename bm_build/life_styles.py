@@ -161,6 +161,11 @@ def spread(t0, t1, p, r0=0.3, r1=1.6, y=0.05, n=14):
     return out
 
 
+def shift(dz, beats):
+    """the effects in these beats, dz along the follower's facing (where it is in a dash or a leap, not where it began)"""
+    return [(b[0], b[1], [f'execute positioned ^ ^ ^{dz:g} run {l}' for l in b[2]]) if b[0] == 'cmd' else b for b in beats]
+
+
 def flatten(*parts):
     out = []
     for p in parts:
@@ -1113,3 +1118,54 @@ def default(W, col):
 
 def of(W, col):
     return STYLE.get(W) or default(W, col)
+
+
+# ---- The Frog with Mustache: a knight of the swamp. Drops in from a great leap into a splash of pond, lands in a crouch and
+#      salutes; knocked flat on his back, legs kicking at the air, he sinks into a puddle of lily pads; sent home, he hops off in
+#      three bounds and a last great leap, gone in a burst of pond water.
+FG, FG2 = '#6ac850', '#b8f0a0'
+style('frog',
+      (M(rig(0, 0.0, 4.0), pose(0, 'air'), cmd(0, snd('entity.frog.long_jump', 0.9, 0.9)), spread(0, 6, dust(FG, 1.1), 0.3, 1.3),
+         rig(4, 1.0, 3.6, 0, 180, 'out'), rig(13, 1.0, 0.0, 0, 360, 'in'), pose(9, 'hop2'),
+         pose(13, 'hop0'), cmd(13, snd('entity.player.splash', 0.7, 1.5), snd('entity.frog.step', 1.0, 0.8), burst('minecraft:splash', 0.2, 16, 0.25, 0.3),
+                                 ring(blk('lily_pad'), 0.1, 1.1, 10), ring(dust(FG2, 1.0), 0.05, 1.4, 16)),
+         rig(16, 1.0, -0.05), rig(20, 1.0), pose(18, 'sit'), cmd(20, snd('item.armor.equip_chain', 0.8, 1.2)),
+         pose(24, 'hop1'), rig(24, 1.0, 0.25, 0, 0, 'out'), rig(28, 1.0, 0.0, ease='in'), cmd(26, snd('entity.frog.ambient', 1.0, 1.2)),
+         pose(28, 'idle0'), rig(32, 1.0)), 32),
+      (M(rig(0, 1.0), pose(0, 'hop0'), cmd(0, snd('entity.frog.hurt', 1.0, 0.8), puff('minecraft:splash', 0.6, 0.3, 10)),
+         wobble(0, 10, 2, 12.0), pose(10, 'hop1'), rig(14, 1.0, 0.25, -90, 0, 'out'), cmd(14, snd('entity.frog.death', 0.9, 1.0)),
+         cycle(14, 34, ['swim1', 'swim2', 'swim1', 'swim3'], 4), rig(34, 1.0, 0.2, -90),
+         pose(34, 'idle0'), cmd(34, snd('block.lily_pad.place', 0.8, 0.8)), spread(34, 46, blk('lily_pad'), 0.3, 1.3),
+         rig(50, 0.0, -0.3, -90, 0, 'in'), cmd(40, puff('minecraft:bubble_pop', 0.2, 0.5, 14)), spread(46, 50, 'minecraft:splash', 0.6, 1.4),
+         cmd(50, snd('entity.player.splash.high_speed', 0.5, 1.6), puff(dust(FG, 1.2), 0.2, 0.5, 12))), 50),
+      (M(rig(0, 1.0), pose(0, 'sit'), say(0, "To my hut, then! Ribbit - call me if there's a dragon to see to."), cmd(0, snd('entity.frog.ambient', 1.0, 1.0)),
+         pose(8, 'hop0'), cycle(10, 34, ['hop1', 'hop2', 'hop3', 'hop0'], 2), hops(10, 3, 8, 0.6, 0.0, 3.6),
+         cmd(10, snd('entity.frog.step', 0.8, 1.1), ring('minecraft:splash', 0.1, 0.5, 8)), cmd(18, snd('entity.frog.step', 0.8, 1.2)), cmd(26, snd('entity.frog.step', 0.8, 1.3)),
+         pose(34, 'hop1'), cmd(34, snd('entity.frog.long_jump', 1.0, 1.1)), rig(44, 0.0, 3.2, -30, 0, 'out', 6.0), pose(38, 'air'),
+         shift(6.0, cmd(44, burst('minecraft:splash', 3.4, 18, 0.3, 0.2), puff(dust(FG2, 1.1), 3.4, 0.4, 14)))), 44))
+
+
+# ---- Donado: Specimen 042, a pup who broke out of an alien pen. Tumbles out of a little tear in the air and dashes to your
+#      side; knocked out, he wobbles, flops down with stars round his head and is gone in tufts of fur; sent home, he chases
+#      his tail a round or two and zooms off, a dust trail behind him.
+DN, DN2 = '#e8d29a', '#8af0e8'
+style('donado',
+      (M(rig(0, 0.0, 0.6, 0, 0, 'lin', -4.0), pose(0, 'jump'), shift(-4.0, cmd(0, snd('block.beacon.power_select', 0.6, 1.8), ring(dust(DN2, 1.2), 0.9, 0.5, 14))),
+         shift(-4.0, spiral(0, 6, 'minecraft:reverse_portal', 0.4, 1.4, 0.6, 1.5, 3, 0.2)), shift(-4.0, cmd(6, ring(dust(DN2, 1.4), 0.9, 0.8, 18), snd('entity.wolf.ambient', 1.0, 1.4))),
+         rig(7, 1.0, 0.6, 0, 0, 'back', -4.0), rig(10, 1.0, 0.0, 0, 0, 'in', -3.6), cycle(10, 24, ['run0', 'run1', 'run2', 'run3'], 2),
+         rig(22, 1.0, 0.0, -8, 0, 'lin', -0.3), *[shift(-3.6 + 3.3 * (t - 10) / 12, cmd(t, puff('minecraft:cloud', 0.1, 0.15, 2, 0.01))) for t in range(12, 22, 3)],
+         cmd(22, snd('block.gravel.step', 0.8, 1.2), puff(blk('dirt'), 0.1, 0.3, 10)), rig(25, 1.0), pose(24, 'sit'),
+         cmd(26, snd('entity.wolf.ambient', 1.0, 1.6)), pose(30, 'idle1'), rig(32, 1.0)), 32),
+      (M(rig(0, 1.0), pose(0, 'jump'), cmd(0, snd('entity.wolf.hurt', 1.0, 1.3)), wobble(0, 12, 3, 10.0), pose(6, 'walk1'),
+         pose(12, 'sit'), rig(16, 1.0, -0.05), cmd(14, snd('entity.wolf.whine', 1.0, 1.2)),
+         *[cmd(t, ring('minecraft:crit', 1.1, 0.35, 6, a0=t * 0.5)) for t in range(16, 36, 2)],
+         rig(26, 1.0, -0.1, 70, 0, 'io'), cmd(26, snd('block.chain.place', 0.6, 1.6), puff(blk('dirt'), 0.1, 0.4, 6)),
+         rig(40, 1.0, -0.1, 70), cmd(38, snd('entity.wolf.whine', 0.8, 0.9)),
+         rig(50, 0.0, -0.1, 70, 0, 'in'), cmd(44, puff(blk('white_wool'), 0.4, 0.3, 14), puff(dust(DN, 1.0), 0.4, 0.4, 10)),
+         cmd(50, puff('minecraft:poof', 0.3, 0.2, 8, 0.02))), 50),
+      (M(rig(0, 1.0), pose(0, 'sit'), say(0, "Woof! (Donado's tail goes like a propeller. He's off home - a snack is surely waiting.)"),
+         cmd(0, snd('entity.wolf.ambient', 1.0, 1.4)), pose(6, 'jump'), rig(8, 1.0, 0.2, 0, 0, 'out'), rig(10, 1.0),
+         cycle(10, 30, ['run0', 'run1', 'run2', 'run3'], 2), rig(30, 1.0, 0.0, 0, 720, 'io'),
+         *[cmd(t, ring('minecraft:cloud', 0.1, 0.6, 4, a0=t)) for t in range(12, 30, 3)], cmd(30, snd('entity.wolf.ambient', 1.0, 1.7)),
+         cycle(30, 46, ['run0', 'run1', 'run2', 'run3'], 2), rig(46, 0.0, 0.0, -6, 720, 'in', 9.0),
+         *[shift(9.0 * ((t - 30) / 16) ** 2, cmd(t, puff('minecraft:cloud', 0.1, 0.2, 3, 0.01))) for t in range(32, 46, 2)], cmd(40, snd('entity.wolf.step', 0.8, 1.4))), 46))

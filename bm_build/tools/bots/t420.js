@@ -52,6 +52,8 @@ const res = [];
     { W: 'emma', item: 'emma_ribbon', name: 'Emma', home: /Bye-bye/, host: 'cat', pet: 'bm.emmapet', parts: 'bm.emp', cd: 'bm.emcd' },
     { W: 'celi', item: 'celi_charm', name: 'Celi', home: /needs stabbing/, pet: 'bm.celipet', parts: 'bm.cep', cd: 'bm.cecd' },
     { W: 'leo', item: 'leo_crest', name: 'Leo', home: /Heading back/, pet: 'bm.leopet', parts: 'bm.lep', cd: 'bm.lecd' },
+    { W: 'frog', item: 'frog_signet', name: 'The Frog with Mustache', home: /To my hut/, pet: 'bm.frogpet', parts: 'bm.lf_fg', cd: 'bm.fgcd' },
+    { W: 'donado', item: 'donado_tag', name: 'Donado', home: /off home/, pet: 'bm.donado', parts: 'bm.lf_dn', cd: 'bm.dncd' },
     { W: 'pearl', item: 'pearl_card', name: 'Pearlman', home: /appraisal/, host: 'cat', pet: 'bm.pmpet', parts: 'bm.pmd', nofaint: true },   // (he can't be hurt: no faint)
     { W: 'demo', item: 'demo_seal', name: 'Democratus', home: /storm calls me back/, pet: 'bm.dmpet', parts: 'bm.dmp', cd: 'bm.dmcd' },
   ];
@@ -89,7 +91,8 @@ const res = [];
     const b = A.click(/^Send .* home/);
     ok(`${F.name}: its menu's "Send ... home" pressed`, !!b, A.buttons().map(x => x.label).join(' | ').slice(0, 200));
     const going = await wait(3000, async () => (await cnt(ANCHOR)) === 1, 50);
-    ok(`${F.name}: sent home - its parts play it out (an anchor, the parts still there), its line said`, going && (await cnt(PARTS)) > 0 && A.bars.some(x => F.home.test(x)), A.bars.slice(-2).join(' / ').slice(0, 200));
+    await wait(1000, async () => A.bars.some(x => F.home.test(x)), 50);       // (a rider's moment starts a tick after its anchor: off its seat first)
+    ok(`${F.name}: sent home - its parts play it out (an anchor, the parts still there), its line said`, going && (await cnt(PARTS)) > 0 && A.bars.some(x => F.home.test(x)), `anchor ${going}, parts ${await cnt(PARTS)}, said: ` + A.bars.slice(-2).join(' / ').slice(0, 200));
     if (F.size) ok(`${F.name}: ...at full size (anchor bm.lfz)`, (await cnt(ANCHORZ)) === 1);
     const gone = await wait(5000, async () => (await cnt(ANCHOR)) === 0);
     await sleep(300);

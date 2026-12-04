@@ -41,6 +41,8 @@ class Rig:
         self.swap, self.pose_extra, self.face, self.billboard, self.held, self.form, self.pfx, self.blocks = (), None, None, None, None, None, None, None
         self.anchor, self.rest = None, 'idle_a'          # (rest: the pose an arrival hands it back in)
         self.xf, self.pscale = None, None                # (an older rig: part_xf(pose, part) -> (turn, shift in blocks); each part's rest scale)
+        self.rider = None                                # (parts that ride the host (the Frog, Donado): dict(top (the host's seat height), rest
+                                                         #  (as the host: its own rest pose, at once)) - off their seat for a moment, back on after)
         self.rigid = None                                # (a hand-built rig: dict(sel (its parts' select tag), place (its own place lines), poses
                                                          #  {name: its own pose function's lines}, scales {part tag: rest scale}) - see place_lines)
         self.__dict__.update(kw)
@@ -124,7 +126,7 @@ def pose_lines1(R, name, k, dur):
     A = R.A
     if R.rigid:                                         # (a hand-built rig: its own pose, grown by k, and each part at its rest size times k)
         sc = lambda t: round(R.rigid['scales'][t] * max(k, 0.0001), 4)
-        return [_rigid(R, l, k) for l in R.rigid['poses'][name]] + [
+        return [re.sub(r'interpolation_duration:\d+', f'interpolation_duration:{max(1, dur)}', _rigid(R, l, k)) for l in R.rigid['poses'][name]] + [
             f'execute as @e[type=minecraft:item_display,tag=bm.lfs,tag={t}] run data merge entity @s {{start_interpolation:0,interpolation_duration:{max(1, dur)},'
             f'transformation:{{scale:[{sc(t)}f,{sc(t)}f,{sc(t)}f]}}}}' for t in R.rigid['scales']]
     pz = A.POSES[name] if isinstance(name, str) else name
@@ -233,18 +235,21 @@ def attach(G, R, style):
     # ARRIVE: the host held still, invulnerable, until its entrance ends; then the parts are handed back
     a_beats, a_end = style['arrive']
     moment(G, R, 'arrive', a_beats, a_end,
-           [f'execute as {R.psel()} run tag @s remove bm.lfp'] + pose_lines(R, R.rest, 1.0, 4) + place_lines(R, 1, 0, 0, 0) +
+           [f'execute as {R.psel()} run tag @s remove bm.lfp'] + ([] if R.rider else pose_lines(R, R.rest, 1.0, 4) + place_lines(R, 1, 0, 0, 0)) +
            ['scoreboard players operation #me bm.pid = @s bm.pid',
             f'execute as @e[{R.host},tag=bm.lfh,distance=..6] if score @s bm.pid = #me bm.pid run function bm:life/{W}/release', 'kill @s'])
-    fn(f'life/{W}/release', ['tag @s remove bm.lfh', 'data merge entity @s {NoAI:0b,Invulnerable:0b}'])
+    fn(f'life/{W}/release', ['tag @s remove bm.lfh', 'data merge entity @s {NoAI:0b,Invulnerable:0b}'] +
+       (['tag @s add bm.lfr', f'execute as {R.psel()} run ride @s mount @e[{R.host},tag=bm.lfr,limit=1]', 'tag @s remove bm.lfr']   # (back on its seat, in its own rest pose)
+        + list(R.rider['rest']) if R.rider else []))
     fn(f'life/{W}/arrive', ['tag @s add bm.lfh', 'data merge entity @s {NoAI:1b,Invulnerable:1b}',
                             f'summon minecraft:marker ~ ~ ~ {{Tags:["bm.lfa","bm.lfa_{W}","bm.lfnew"]}}',
                             'tp @e[type=minecraft:marker,tag=bm.lfnew,distance=..1,limit=1] ~ ~ ~ ~ 0',
                             f'scoreboard players set @e[type=minecraft:marker,tag=bm.lfnew,distance=..1] {OBJ_T} -1',
                             f'scoreboard players set @e[type=minecraft:marker,tag=bm.lfnew,distance=..1] {OBJ_M} 1',
                             'scoreboard players operation @e[type=minecraft:marker,tag=bm.lfnew,distance=..1] bm.pid = @s bm.pid',
-                            'tag @e[type=minecraft:marker,tag=bm.lfnew] remove bm.lfnew',
-                            f'execute as @e[type=minecraft:item_display,tag=bm.lfn,distance=..4] run function bm:life/take'])
+                            'tag @e[type=minecraft:marker,tag=bm.lfnew] remove bm.lfnew'] +
+       ([f'execute as @e[type=minecraft:item_display,tag=bm.lfn,distance=..4] run ride @s dismount'] if R.rider else []) +
+       [f'execute as @e[type=minecraft:item_display,tag=bm.lfn,distance=..4] run function bm:life/take'])
     # FAINT and HOME: from the body part, the anchor goes where the host stood (its joint, undone), facing its way
     ax, ay, az = R.A.PIVOT[R.anchor]
     for m in ('faint', 'home'):
@@ -257,14 +262,20 @@ def attach(G, R, style):
                             f'summon minecraft:marker ~ ~ ~ {{Tags:["bm.lfnew"]}}',
                             f'execute rotated as @s rotated ~ 0 positioned ^{ax * R.U:.4f} ^{-ay * R.U:.4f} ^{az * R.U:.4f} run tp @e[type=minecraft:marker,tag=bm.lfnew,distance=..1,limit=1] ~ ~ ~ ~ 0',
                             f'execute as @e[type=minecraft:marker,tag=bm.lfnew,distance=..8] run function bm:life/{W}/{m}_anchor',
-                            f'execute as @e[type=minecraft:item_display,tag={R.all_tag},distance=..64] if score @s bm.pid = #me bm.pid run function bm:life/{W}/give'] +
+                            f'execute as @e[type=minecraft:item_display,tag={R.all_tag},distance=..64] if score @s bm.pid = #me bm.pid at @s run function bm:life/{W}/give'] +
            ([f'execute as @e[type=minecraft:block_display,tag={R.blocks["tag"]},distance=..64] if score @s bm.pid = #me bm.pid run tag @s add bm.lfp'] if R.blocks else []))
         fn(f'life/{W}/{m}_anchor', ['tag @s remove bm.lfnew', 'tag @s add bm.lfa', f'tag @s add bm.lfa_{W}', 'scoreboard players operation @s bm.pid = #me bm.pid',
-                                    f'scoreboard players set @s {OBJ_M} {MOMENTS[m]}', f'scoreboard players set @s {OBJ_T} -1'])
+                                    f'scoreboard players set @s {OBJ_M} {MOMENTS[m]}', f'scoreboard players set @s {OBJ_T} {-2 if R.rider else -1}'])
         # (from the follower's host, wherever it is: its body part starts it)
         fn(f'life/{W}/{m}_host', ['scoreboard players operation #me bm.pid = @s bm.pid',
                                  f'execute as @e[type=minecraft:item_display,tag={R.part_tag(R.anchor)},tag={R.all_tag},tag=!{R.fade_tag},distance=..64] if score @s bm.pid = #me bm.pid at @s run return run function bm:life/{W}/{m}'])
-    fn(f'life/{W}/give', [f'tag @s add {R.fade_tag}', 'tag @s add bm.lfp', 'tag @s remove bm.pfade'])
+    fn(f'life/{W}/give', [f'tag @s add {R.fade_tag}', 'tag @s add bm.lfp', 'tag @s remove bm.pfade'] + (
+        # (off its seat - where it rode, the seat's height over the feet - set down at the feet, the same height added to its
+        #  offset at once: it doesn't move. A tick later the moment starts from there.)
+        ['ride @s dismount', 'data merge entity @s {teleport_duration:0,interpolation_duration:0}', f'tp @s ~ ~-{R.rider["top"]} ~',
+         'execute store result score #lfy bm.rng run data get entity @s transformation.translation[1] 1000',
+         f'scoreboard players add #lfy bm.rng {round(R.rider["top"] * 1000)}',
+         'execute store result entity @s transformation.translation[1] float 0.001 run scoreboard players get #lfy bm.rng'] if R.rider else []))
 
 
 def hook(G, R, new, sel2, go=None, pre=None, summon=None):
