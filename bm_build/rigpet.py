@@ -173,6 +173,7 @@ def _verb(C):
 
 
 def build(C, G, abilities, encounter):
+    import fidget as FID
     import phase28 as P28
     import phase73 as P73
     A, W, pfx, ab = C.A, C.W, C.pfx, C.ab
@@ -221,6 +222,7 @@ def build(C, G, abilities, encounter):
     RF.cycles(fn, pfx, C.CYCLE, S('fr'), S('s'), lambda p: f'{pfx}/pose/{p}', tw=dict(G=G, A=A, S=SP, sel=psel, swap=C.SWAP) if getattr(C, 'TWEEN', True) else None)
     for name in {p for _per, frames in C.CYCLE.values() for _t, p in frames}:
         fn(f'{pfx}/pose/{name}', RF.pose(A, A.POSES[name], SP, C.DUR.get(name, 6), psel, swap=C.SWAP, keep=True) + C.POSE_EXTRA(name, psel))
+    FID.hook(G, C, A, SP, psel, pfx, S('fr'))                  # (3.2k: idle fidgets - fidget.py)
     G.FUNCS['load'][-1:-1] = [f'scoreboard players set #{n} bm.rng {n}' for n in RF.periods(C.CYCLE)]
     fn(f'{pfx}/grow', [f'execute as {psel(p)} run data merge entity @s {{start_interpolation:-1,interpolation_duration:0,transformation:{{scale:[{SP * A.PART_K.get(p, 1.0):.4f}f,{SP * A.PART_K.get(p, 1.0):.4f}f,{SP * A.PART_K.get(p, 1.0):.4f}f]}}}}'
                        for p in A.PARTS if not (hasattr(A, 'HIDDEN') and A.HIDDEN(p, A.POSES['idle_a']))] + [f'function bm:{pfx}/pose/idle_a'])

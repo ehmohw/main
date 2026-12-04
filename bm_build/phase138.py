@@ -195,14 +195,17 @@ RECOL = {'apo': ('apophiss_art', ('apo_scale', 'apo_scale_dk', 'apo_fin', 'apo_b
          'neighbor': ('neighbor_art', ('nb_white', 'nb_white_dk', 'nb_shirt')),
          'ava': ('ava_art', ('av_navy', 'av_navy_dk', 'av_skirt', 'av_bodice', 'av_navy_g', 'av_navy_dk_g', 'av_skirt_g', 'av_bodice_g')),   # (2.87: '_g' - her ghost's, recoloured as a set of their own)
          'pearlq': ('pearl_art', ('pq_dress', 'pq_dress_top', 'pq_gown', 'pq_gown_top', 'pq_cape')),
-         'bloo': ('bloo_art', ('bo_fur', 'bo_fur_dk', 'bo_mane')), 'stalker': ('stalker_art', ('st_skin', 'st_shade', 'st_ribs', 'st_back', 'st_face')), 'lantern': ('lantern_art', ('ln_rind', 'ln_rind_dk', 'ln_rind_top', 'ln_face', 'ln_face_glare', 'ln_face_shut')), 'bender': ('bender_art', ('bd_fur', 'bd_back', 'bd_fur_lt', 'bd_face', 'bd_face_happy', 'bd_face_blink', 'bd_face_alert')), 'bones': ('bones_art', ('bn_skin', 'bn_skin_dk', 'bn_flank', 'bn_side')), 'capshun': ('capshun_art', ('mz_ink',)), 'kettle': ('kettle_art', ('kt_ink',)), 'rufus': ('rufus_art', ('rf_red',)), 'henry': ('henry_art', ('hy_collar',)), 'nia': ('nia_art', ('ni_collar',)), 'gem': ('gem_art', ('cg_table', 'cg_crown', 'cg_pav')), 'batty': ('batty_art', ('gb_fur', 'gb_fur_dk', 'gb_fur_lt')), 'eggbert': ('eggbert_art', ('ge_goo',)), 'count': ('count_art', ('gc_band', 'gc_hat')), 'dragon': ('doodle_dragon_art', ('dd_body', 'dd_body_b', 'dd_head_b', 'dd_arm', 'dd_leg', 'dd_wing', 'dd_tail', 'dd_face', 'dd_face_happy', 'dd_face_surprised', 'dd_face_blink', 'dd_face_fierce', 'dd_face_sad', 'dd_face_puff', 'dd_face_roar', 'dd_face_dizzy', 'dd_body_g', 'dd_body_b_g', 'dd_head_b_g', 'dd_arm_g', 'dd_leg_g', 'dd_wing_g', 'dd_tail_g', 'dd_face_g', 'dd_face_happy_g', 'dd_face_surprised_g', 'dd_face_blink_g', 'dd_face_fierce_g', 'dd_face_sad_g', 'dd_face_puff_g', 'dd_face_roar_g', 'dd_face_dizzy_g')), 'eraser': ('eraser_art', ('er_slab', 'er_back', 'er_limb', 'er_under', 'er_rub', 'er_face', 'er_face_blink', 'er_face_focus', 'er_face_happy', 'er_face_sad', 'er_face_scared', 'er_face_wince')), 'cursor': ('cursor_art', ('cu_arrow', 'cu_arrow_blink', 'cu_arrow_determined', 'cu_arrow_glitch', 'cu_arrow_happy', 'cu_arrow_hurt', 'cu_arrow_surprised', 'cu_hand', 'cu_hand_blink', 'cu_hand_determined', 'cu_hand_glitch', 'cu_hand_happy', 'cu_hand_hurt', 'cu_hand_surprised', 'cu_ibeam', 'cu_ibeam_blink', 'cu_ibeam_determined', 'cu_ibeam_glitch', 'cu_ibeam_happy', 'cu_ibeam_hurt', 'cu_ibeam_surprised', 'cu_move', 'cu_move_blink', 'cu_move_determined', 'cu_move_glitch', 'cu_move_happy', 'cu_move_hurt', 'cu_move_surprised', 'cu_wait', 'cu_wait_blink', 'cu_wait_determined', 'cu_wait_glitch', 'cu_wait_happy', 'cu_wait_hurt', 'cu_wait_surprised', 'cu_wait_turn', 'cu_wait_turn_blink', 'cu_wait_turn_determined', 'cu_wait_turn_glitch', 'cu_wait_turn_happy', 'cu_wait_turn_hurt', 'cu_wait_turn_surprised')), 'inkblot': ('ink_blot_art', ('ib_ink', 'ib_ball', 'ib_puddle', 'ib_body_blot', 'ib_body_fist', 'ib_body_puddle', 'ib_body_question', 'ib_body_quill', 'ib_body_shield')), 'speech': ('speech_bubble_art', ('sbb_bub_puff', 'sbb_bub_shout', 'sbb_bub_speech', 'sbb_bub_thought', 'sbb_tail_puff', 'sbb_tail_shout', 'sbb_tail_speech', 'sbb_tail_thought')), 'lightbringer': ('lightbringer_art', ('lb_robe', 'lb_bodice', 'lb_robe_e', 'lb_bodice_e', 'lb_robe_w', 'lb_bodice_w')), 'dryad': ('pale_dryad_art', ('pd_cap', 'pd_cap_lit')), 'sovereign': ('dread_sovereign_art', ('ds_plate',)), 'vexis': ('vexis_art', ('vx_mantle',)), 'mireling': ('mireling_art', ('ml_hide', 'ml_rib', 'ml_fold', 'ml_pool', 'ml_drip', 'ml_spine', 'ml_lid', 'ml_glow', 'ml_hot', 'ml_barb')), 'keeper': ('keeper_art', ('kb_robe', 'kb_hood', 'kb_hair')), 'sky': ('sky_art', ('yb_cap',)),
+         'bloo': ('bloo_art', ('bo_fur', 'bo_fur_dk', 'bo_mane', 'bo_face', 'bo_face_scowl', 'bo_face_roar', 'bo_face_happy', 'bo_face_hurt', 'bo_face_blink')), 'stalker': ('stalker_art', ('st_skin', 'st_shade', 'st_ribs', 'st_back', 'st_face')), 'lantern': ('lantern_art', ('ln_rind', 'ln_rind_dk', 'ln_rind_top', 'ln_face', 'ln_face_glare', 'ln_face_shut')), 'bender': ('bender_art', ('bd_fur', 'bd_back', 'bd_fur_lt', 'bd_face', 'bd_face_happy', 'bd_face_blink', 'bd_face_alert')), 'bones': ('bones_art', ('bn_skin', 'bn_skin_dk', 'bn_flank', 'bn_side')), 'capshun': ('capshun_art', ('mz_ink',)), 'kettle': ('kettle_art', ('kt_ink',)), 'rufus': ('rufus_art', ('rf_red',)), 'henry': ('henry_art', ('hy_collar',)), 'nia': ('nia_art', ('ni_collar',)), 'gem': ('gem_art', ('cg_table', 'cg_crown', 'cg_pav')), 'batty': ('batty_art', ('gb_fur', 'gb_fur_dk', 'gb_fur_lt')), 'eggbert': ('eggbert_art', ('ge_goo',)), 'count': ('count_art', ('gc_band', 'gc_hat')), 'dragon': ('doodle_dragon_art', ('dd_body', 'dd_body_b', 'dd_head_b', 'dd_arm', 'dd_leg', 'dd_wing', 'dd_tail', 'dd_face', 'dd_face_happy', 'dd_face_surprised', 'dd_face_blink', 'dd_face_fierce', 'dd_face_sad', 'dd_face_puff', 'dd_face_roar', 'dd_face_dizzy', 'dd_body_g', 'dd_body_b_g', 'dd_head_b_g', 'dd_arm_g', 'dd_leg_g', 'dd_wing_g', 'dd_tail_g', 'dd_face_g', 'dd_face_happy_g', 'dd_face_surprised_g', 'dd_face_blink_g', 'dd_face_fierce_g', 'dd_face_sad_g', 'dd_face_puff_g', 'dd_face_roar_g', 'dd_face_dizzy_g')), 'eraser': ('eraser_art', ('er_slab', 'er_back', 'er_limb', 'er_under', 'er_rub', 'er_face', 'er_face_blink', 'er_face_focus', 'er_face_happy', 'er_face_sad', 'er_face_scared', 'er_face_wince')), 'cursor': ('cursor_art', ('cu_arrow', 'cu_arrow_blink', 'cu_arrow_determined', 'cu_arrow_glitch', 'cu_arrow_happy', 'cu_arrow_hurt', 'cu_arrow_surprised', 'cu_hand', 'cu_hand_blink', 'cu_hand_determined', 'cu_hand_glitch', 'cu_hand_happy', 'cu_hand_hurt', 'cu_hand_surprised', 'cu_ibeam', 'cu_ibeam_blink', 'cu_ibeam_determined', 'cu_ibeam_glitch', 'cu_ibeam_happy', 'cu_ibeam_hurt', 'cu_ibeam_surprised', 'cu_move', 'cu_move_blink', 'cu_move_determined', 'cu_move_glitch', 'cu_move_happy', 'cu_move_hurt', 'cu_move_surprised', 'cu_wait', 'cu_wait_blink', 'cu_wait_determined', 'cu_wait_glitch', 'cu_wait_happy', 'cu_wait_hurt', 'cu_wait_surprised', 'cu_wait_turn', 'cu_wait_turn_blink', 'cu_wait_turn_determined', 'cu_wait_turn_glitch', 'cu_wait_turn_happy', 'cu_wait_turn_hurt', 'cu_wait_turn_surprised')), 'inkblot': ('ink_blot_art', ('ib_ink', 'ib_ball', 'ib_puddle', 'ib_body_blot', 'ib_body_fist', 'ib_body_puddle', 'ib_body_question', 'ib_body_quill', 'ib_body_shield')), 'speech': ('speech_bubble_art', ('sbb_bub_puff', 'sbb_bub_shout', 'sbb_bub_speech', 'sbb_bub_thought', 'sbb_tail_puff', 'sbb_tail_shout', 'sbb_tail_speech', 'sbb_tail_thought')), 'lightbringer': ('lightbringer_art', ('lb_robe', 'lb_bodice', 'lb_robe_e', 'lb_bodice_e', 'lb_robe_w', 'lb_bodice_w')), 'dryad': ('pale_dryad_art', ('pd_cap', 'pd_cap_lit')), 'sovereign': ('dread_sovereign_art', ('ds_plate',)), 'vexis': ('vexis_art', ('vx_mantle',)), 'mireling': ('mireling_art', ('ml_hide', 'ml_rib', 'ml_fold', 'ml_pool', 'ml_drip', 'ml_spine', 'ml_lid', 'ml_glow', 'ml_hot', 'ml_barb')), 'keeper': ('keeper_art', ('kb_robe', 'kb_hood', 'kb_hair')), 'sky': ('sky_art', ('yb_cap',)),
          'pxemma': ('phase213', ()), 'pxleo': ('phase213', ()), 'pxcecil': ('phase213', ())}   # (3.0a: the dragon's = doodle_dragon_art.LOOK_TEX - the Ender drawing, his wings now too, and the OG green costume's '_g' set; never his glowing eyes) (2.94: the 8-bit trio - every frame; phase213 fills the names in)
 if __import__('rkflag').ON: RECOL['ratking'] = ('ratking_pet_art', __import__('ratking_pet_art').RECOL_KEYS)      # (3.0k: the Rat King - rkflag)
 # (2.82c) his fingers and eyelids took no outfit's colour: they go through the palette too, on the main set's brightness range
 # (so the scales come out as before, and the dark claws stay darker than the scales)
 SIDE = {'apo_claw', 'apo_lid', 'om_claw', 'om_lid'}
 HANDMADE = set()                                  # (3.0e: (follower, look) drawn by hand, every model its own - the Brood Mireling's 8 and 9, phase258)
-SIDE |= {'ml_glow', 'ml_hot', 'ml_barb'}           # (3.00: the Mireling's veins - mireling_art.LOOK_SIDE: a look's light colour IS its vein colour)
+SIDE |= {'ml_glow', 'ml_hot', 'ml_barb'}
+# (3.2k) Bloo's face sheets: his fur under his features (bloo_art.look_layers) - the fur recoloured on his coat's range, the eyes,
+# nose and mouth laid back over it as drawn. A look used to leave his whole face blue (the user: his pink shiny's face was blue)
+SIDE |= {'bo_face', 'bo_face_scowl', 'bo_face_roar', 'bo_face_happy', 'bo_face_hurt', 'bo_face_blink'}           # (3.00: the Mireling's veins - mireling_art.LOOK_SIDE: a look's light colour IS its vein colour)
 # (3.0d) a texture recoloured on its own toward the look's light end - (mid, light, light mixed this far to white): the Keeper's
 # pearl hair (its hood down) - so in a dark look it's a pale pearly tint of it, not the robe's own colour (it would read as a hood)
 PALE = {'kb_hair': 0.6}
@@ -215,6 +218,36 @@ _DD_CR = tuple(f'{n}_cp' for n in ('dd_body', 'dd_body_b', 'dd_head_b', 'dd_leg'
                tuple(f'dd_face_{k}' for k in ('happy', 'surprised', 'blink', 'fierce', 'sad', 'puff', 'roar', 'dizzy')))
 RECOL['dragon'] = (RECOL['dragon'][0], RECOL['dragon'][1] + _DD_CR)
 OWN_SETS.update({n: 'dd_cp' for n in _DD_CR})
+
+# (3.2k) faces painted on the skin itself, drawn in one sheet: split by colour (split_skin) - what matches the skin is recoloured
+# with it, the rest (eyes, scars, mouth) laid back over as drawn. Bones' grey face sat on his orange shiny, Batty's navy on his gold.
+AUTO_FACES = {'bones': ('bn_face', 'bn_face_happy', 'bn_face_blink', 'bn_face_angry'),
+              'batty': ('gb_bat_face', 'gb_bat_face_blink', 'gb_bat_face_happy', 'gb_bat_face_angry', 'gb_bat_face_surprised')}
+for _w, _ns in AUTO_FACES.items():
+    RECOL[_w] = (RECOL[_w][0], RECOL[_w][1] + _ns)
+    SIDE |= set(_ns)
+
+
+def split_skin(face, skins, tol=34):
+    """(the skin under, the features over): a texel is skin when its colour is within tol of one the skin textures use"""
+    from PIL import Image
+    pal = set()
+    for im in skins:
+        pal |= {p[:3] for p in im.convert('RGBA').getdata() if p[3]}
+    pal = list(pal)
+    face = face.convert('RGBA')
+    under, over = face.copy(), Image.new('RGBA', face.size, (0, 0, 0, 0))
+    fallback = pal[len(pal) // 2] if pal else (128, 128, 128)
+    for y in range(face.height):
+        for x in range(face.width):
+            p = face.getpixel((x, y))
+            if not p[3]:
+                continue
+            near = min(pal, key=lambda c: sum((c[i] - p[i]) ** 2 for i in range(3)), default=fallback)
+            if sum((near[i] - p[i]) ** 2 for i in range(3)) > tol * tol:
+                over.putpixel((x, y), p)
+                under.putpixel((x, y), near + (255,))         # (the skin's nearest colour beneath it)
+    return under, over
 
 
 def pale(im, name, pal):
@@ -243,6 +276,10 @@ def textures():
     import gild
     for w, (mod, keys) in RECOL.items():
         base = importlib.import_module(mod).textures()
+        layers = getattr(importlib.import_module(mod), 'look_layers', dict)()     # (3.2k: name -> (what a look recolours, laid back over it as drawn))
+        if w in AUTO_FACES:
+            layers.update({n: split_skin(base[n], [base[m] for m in keys if m not in AUTO_FACES[w]]) for n in AUTO_FACES[w]})
+        base.update({n: u for n, (u, _o) in layers.items()})
         only = set(getattr(importlib.import_module(mod), 'LOOK_SHINY_ONLY', ()))     # (3.0h: worn by the shiny look alone - every other look leaves them be)
         for k, (_n, pal) in P99.NEW[w][3].items():
             if (w, k) in HANDMADE: continue
@@ -272,6 +309,8 @@ def textures():
                     ims.update({n: f(base[n]) for n in keys if OWN_SETS.get(n) == g})
                 ims.update({n: f(base[n]) for n, f in getattr(mod_, 'SHINY_TEX', {}).items() if n in keys})   # (3.0g: a texture drawn, not recoloured - the Gem's opal)
             for name, im in ims.items():
+                if name in layers:
+                    im = im.copy(); im.alpha_composite(layers[name][1])
                 out[f'{name}_c{k}'] = im
     # (2.79a: the Golden Prince's skin - his wool, light and dark, in polished gold rather than yellow wool)
     import random

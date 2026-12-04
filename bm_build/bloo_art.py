@@ -89,27 +89,37 @@ def _horn(seed):
     return im
 
 
-def _face(kind=None):
+def _face(kind=None, layer=None):
     """the front of his head: 40 x 27 texels on the sheet (the head's front takes uv [0, 0, 10, 6.75] - 4 texels a unit, the
     pack's own scale), drawn texel by texel. From the art: heavy navy brows slammed down toward his nose, yellow eyes under
     them (the lids cut straight across by the brows, a black slit pupil) staring straight out - vicious, not sad; a pink nose;
     whiskers; and by default (his art's face) the snarl - the mouth wide open, dark red inside, a row of sharp white teeth
-    top and bottom and two great fangs. scowl: the mouth shut in a hard line, the fangs over it."""
-    im = _fur(1801, n=50); d = ImageDraw.Draw(im); px = im.load()
-    P = lambda x, y, c: px.__setitem__((x, y), hexc(c)) if 0 <= x < 64 and 0 <= y < 64 else None
+    top and bottom and two great fangs. scowl: the mouth shut in a hard line, the fangs over it.
+    (3.2k) layer: 'under' - his fur alone (the rim, muzzle, tufts, brows and whiskers: what a look recolours); 'over' - the
+    rest on a clear sheet (eyes, nose, mouth: never recoloured, phase138 LOOK_LAYERS); None - the two together."""
+    if layer is None:
+        im = _face(kind, 'under'); im.alpha_composite(_face(kind, 'over'))
+        return im
+    U = layer == 'under'
+    im = _fur(1801, n=50) if U else Image.new('RGBA', (64, 64), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im); px = im.load()
+    Pall = lambda x, y, c: px.__setitem__((x, y), hexc(c)) if 0 <= x < 64 and 0 <= y < 64 else None
+    P = (lambda x, y, c: None) if U else Pall           # (the features: on the 'over' sheet)
+    F = Pall if U else (lambda x, y, c: None)           # (the fur's own marks: on the 'under' sheet)
     ink, white, yel, yel_lt, yel_dk = '#0c1020', '#ffffff', '#f4d81e', '#fff28a', '#c09a10'
     brow = '#14203e'
     for y in range(27):                                                                      # (the rim of the face, darker)
-        P(0, y, FUR_DK); P(39, y, FUR_DK)
+        F(0, y, FUR_DK); F(39, y, FUR_DK)
     for x in range(40):
-        P(x, 0, FUR_DK)
+        F(x, 0, FUR_DK)
     # the muzzle, lighter; the cheek tufts (spiky, at the sides)
-    d.rectangle((9, 15, 30, 26), fill=hexc(FUR_LT))
+    if U:
+        d.rectangle((9, 15, 30, 26), fill=hexc(FUR_LT))
     for sx in (-1, 1):
         x0 = 0 if sx < 0 else 39
         for i, (dx, y) in enumerate(((0, 14), (1, 15), (2, 16), (3, 17), (1, 18), (2, 19), (4, 20), (2, 21), (1, 22))):
             for k in range(dx + 1):
-                P(x0 - sx * 0 + sx * (-k) if False else (x0 + (k if sx < 0 else -k)), y, FUR_LT)
+                F(x0 + (k if sx < 0 else -k), y, FUR_LT)
     # the eyes: a wedge each - the top edge cut by the brow, sloping DOWN toward the nose; a round-ish bottom
     for flip in (False, True):
         for i in range(12):                                                                  # i = 0 at the outer corner
@@ -137,12 +147,12 @@ def _face(kind=None):
                 x = 2 + i if not flip else 37 - i
                 top = 5 + (i * 5) // 13
                 for y in range(top, top + 3):
-                    P(x, y, brow)
+                    F(x, y, brow)
     else:
         for flip in (False, True):
             for i in range(14):
                 x = 2 + i if not flip else 37 - i
-                P(x, 6, brow); P(x, 7, brow)
+                F(x, 6, brow); F(x, 7, brow)
     # the nose (pink, a triangle), the split lip, the whiskers
     for y, (a, b) in enumerate(((17, 22), (18, 21), (19, 20))):
         for x in range(a, b + 1):
@@ -152,12 +162,13 @@ def _face(kind=None):
         for k, (y0, y1) in enumerate(((19, 17), (21, 21))):
             for t in range(9):
                 x = 20 + sx * (6 + t) if sx > 0 else 19 + sx * (6 + t)
-                P(x, round(y0 + (y1 - y0) * t / 8), '#1a2238')
+                F(x, round(y0 + (y1 - y0) * t / 8), '#1a2238')
     if kind in (None, 'roar'):
         top, bot = 19, 26                                                                     # wide open (roaring: wider still)
         if kind == 'roar': top = 18
-        d.rectangle((10, top, 29, bot), fill=hexc('#6a1010'))
-        d.rectangle((14, bot - 2, 25, bot), fill=hexc('#c84a4a'))                              # the tongue
+        if not U:
+            d.rectangle((10, top, 29, bot), fill=hexc('#6a1010'))
+            d.rectangle((14, bot - 2, 25, bot), fill=hexc('#c84a4a'))                              # the tongue
         for x in range(10, 30, 2):                                                             # the top teeth
             P(x, top, white); P(x + 1, top, white); P(x, top + 1, white)
         for x in range(11, 29, 2):                                                             # the bottom teeth
@@ -166,7 +177,7 @@ def _face(kind=None):
             for y in range(top, top + 4):
                 P(fx, y, white); P(fx + 1, y, white) if y < top + 3 else None
         for x in range(9, 31):
-            P(x, top - 1, ink); P(x, bot + 1 if bot < 26 else bot, ink) if False else None
+            P(x, top - 1, ink)
         for y in range(top, bot + 1):
             P(9, y, ink); P(30, y, ink)
     elif kind == 'happy':
@@ -183,6 +194,11 @@ def _face(kind=None):
         for fx in (13, 25):
             P(fx, 23, white); P(fx + 1, 23, white); P(fx, 24, white)
     return im
+
+
+def look_layers():
+    """(3.2k, phase138) each face sheet: (his fur alone, the features over it) - a look recolours the one, keeps the other"""
+    return {f'bo_face{"_" + k if k else ""}': (_face(k, 'under'), _face(k, 'over')) for k in (None,) + FACES}
 
 
 def textures():
