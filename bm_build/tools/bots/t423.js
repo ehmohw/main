@@ -48,12 +48,14 @@ const res = [];
   console.log('---- the Monstrosity');
   await run('scoreboard players set #forced bm.bm 1'); await run('time set midnight');
   ok('a Blood Moon is up', await wait(15000, async () => (await num('scoreboard players get #active bm.bm')) === 1, 500));
+  await run('kill @e[type=minecraft:pillager,tag=bm.herald]'); await run('kill @e[type=minecraft:ravager,tag=bm.monstrosity]');     // (none left from an earlier run)
   await at(X + 0.5, Y + 1, Z + 0.5);
-  await run('loot replace entity TestRat hotbar.0 loot bm:items/sum_monstrosity'); await sleep(300);
+  await run('loot replace entity TestRat hotbar.0 loot bm:items/sum_monstrosity'); await sleep(300); A.chats.length = 0; A.titles.length = 0;
   await use(0);
   const MON = '@e[type=minecraft:ravager,tag=bm.monstrosity,limit=1]', HER = '@e[type=minecraft:pillager,tag=bm.herald,limit=1]';
   ok('the horn blown: the Monstrosity answers, the Herald on its back', await wait(3000, async () => (await cnt(MON)) === 1) &&
-     (await cnt(`@e[type=minecraft:pillager,tag=bm.herald] ${''}`)) >= 1 && /count: 1/i.test(await run(`${O}execute as ${HER} on vehicle if entity @s[tag=bm.monstrosity]`)));
+     (await cnt(`@e[type=minecraft:pillager,tag=bm.herald] ${''}`)) >= 1 && /count: 1/i.test(await run(`${O}execute as ${HER} on vehicle if entity @s[tag=bm.monstrosity]`)),
+     `mon ${await cnt(MON)} herald ${await cnt(HER)} | ${A.chats.slice(-2).join(' / ')} | ${A.titles.slice(-2).join(' / ')}`);
   ok('...armed once seen', await wait(3000, async () => /bm\.carm/.test(await tags(MON))));
   await wait(4000, async () => !(await hidden('bm:monst')));
   const mv = await bar('bm:monst', 'value'), mmx = await bar('bm:monst', 'max');
@@ -78,19 +80,24 @@ const res = [];
   await run('scoreboard players set #forced bm.bm 0'); await run('function bm:bloodmoon/end');
 
   // =========================================================== THE VORN (an Invasion Night)
-  await run('scoreboard players set #inv bm.bm 1'); await run('time set midnight');
+  // (a real Invasion Night, as an admin sets one - not a Blood Moon day; the night's own boss already down (#iboss), so none lands here)
+  await run('time set 13000'); await sleep(2500); await run('scoreboard players set #bday bm.bm 0'); await run('function bm:admin/invasion_now'); await run('time add 4000');   // (time set would start a new day count: the admin's night re-rolled)
+  ok('an Invasion Night is on', await wait(15000, async () => /has 1/.test(await run('scoreboard players get #inv bm.bm')), 500));
+  await run('scoreboard players set #iboss bm.bm 1');
+  await run(`${O}kill @e[tag=bm.vorn,tag=!bm.vboss,x=${X},y=${Y},z=${Z},distance=..80]`);
   const K = {
     warlord: { sel: '@e[type=minecraft:husk,tag=bm.vb_warlord,limit=1]', max: 400, y: 1, h: 0 },
     abductor: { sel: '@e[type=minecraft:phantom,tag=bm.vb_abductor,limit=1]', max: 320, y: 8, h: 7 },
-    overseer: { sel: '@e[type=minecraft:phantom,tag=bm.vb_overseer,limit=1]', max: 1200, y: 10, h: 9, beacon: true },
+    overseer: { sel: '@e[type=minecraft:phantom,tag=bm.vb_overseer,limit=1]', max: 824, y: 10, h: 9, beacon: true },
   };
   for (const [b, k] of Object.entries(K).filter(([b]) => !process.env.ONLY || process.env.ONLY.split(',').includes(b))) {
     console.log(`---- the ${b}`);
     await at(X + 0.5, Y + 1, Z + 0.5);
     if (k.beacon) {
       await run('loot replace entity TestRat hotbar.0 loot bm:items/overcharged_beacon'); await sleep(300);
+      A.chats.length = 0; A.titles.length = 0;
       await use(0);
-      ok('[overseer] the Overcharged Beacon lit: the Overseer answers', await wait(10000, async () => (await cnt(k.sel)) === 1, 300));
+      ok('[overseer] the Overcharged Beacon lit: the Overseer answers', await wait(10000, async () => (await cnt(k.sel)) === 1, 300), A.chats.slice(-2).join(' / ') + ' | ' + A.titles.slice(-2).join(' / ') + ' | ' + await run('scoreboard players get #vfell bm.cfg'));
     } else {
       await run(`${O}execute positioned ${X + 0.5} ${Y + 1} ${Z + 8.5} run function bm:p32/boss/${b}`);
       await wait(3000, async () => (await cnt(k.sel)) === 1);
@@ -127,7 +134,7 @@ const res = [];
     await run('advancement revoke TestRat only bm:story/overseer');
     await clear();
   }
-  await run('scoreboard players set #inv bm.bm 0'); await run('time set day'); await run('clear TestRat');
+  await run('function bm:admin/invasion_stop'); await run('time set day'); await run('clear TestRat');
   await run(`${O}kill @e[type=minecraft:marker,tag=bm.becon]`);
   const f = res.filter(x => !x).length; console.log(`\n${res.length - f}/${res.length} passed`); process.exit(f ? 1 : 0);
 })();

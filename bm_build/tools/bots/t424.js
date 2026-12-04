@@ -41,7 +41,8 @@ const res = [];
   await at(X + 0.5, Y + 1, Z + 0.5);
 
   // ================================================================== the bosses' own themes
-  for (const [k, ent, tag, snd] of [['Democratus', 'vindicator', 'bm.dmboss', 'boss_democratus'], ['KillerWatt', 'husk', 'bm.kxboss', 'boss_killerwatt']]) {
+  // (Democratus's duel host with no duel on goes at once (p97/duel/orphan) - staged yielded, it stays for the theme)
+  for (const [k, ent, tag, snd] of [['Democratus', 'vindicator', 'bm.dmboss","bm.dmyield', 'boss_democratus'], ['KillerWatt', 'husk', 'bm.kxboss', 'boss_killerwatt']]) {
     A.sounds.length = 0;
     await run(`${O}summon minecraft:${ent} ${X + 0.5} ${Y + 1} ${Z + 8.5} {Tags:["${tag}","bm.t424"],NoAI:1b,Silent:1b,Invulnerable:1b,PersistenceRequired:1b}`);
     ok(`${k}'s fight plays his own theme (on the jukebox channel)`, await wait(4000, async () => A.sounds.some(s => s.name === `bm:music.${snd}` && s.cat === 2)),
@@ -64,9 +65,9 @@ const res = [];
   await call('neighbor', 0); await sleep(2500);
   // (a jukebox placed as a real block - the bot looks at the floor two blocks ahead and uses it; rcon clears it after)
   const JX = X + 0.5, JZ = Z + 2.5;
-  const jukebox = async () => { await run(`${O}setblock ${X} ${Y + 1} ${Z + 2} minecraft:air`); await at(X + 0.5, Y + 1, Z + 0.5, 0, 52);
+  const jukebox = async () => { await run(`${O}setblock ${X} ${Y + 1} ${Z + 2} minecraft:air`); await at(X + 0.5, Y + 1, Z + 0.5, 0, 30);
     await run('item replace entity TestRat hotbar.8 with minecraft:jukebox');
-    await use(8); return /passed/.test(await run(`${O}execute if block ${X} ${Y + 1} ${Z + 2} minecraft:jukebox`)); };
+    A.slot(8); await sleep(300); A.useOn(X, Y, Z + 2, 1); await sleep(600); return /passed/.test(await run(`${O}execute if block ${X} ${Y + 1} ${Z + 2} minecraft:jukebox`)); };
   const moment = async (k, nm, slot) => {
     console.log(`---- the Neighbor and ${nm}`);
     A.titles.length = 0;
@@ -137,7 +138,7 @@ const res = [];
   A.sounds.length = 0; A.titles.length = 0;
   await run('scoreboard players set #emforce bm.cfg 1');     // (the stage: her roll comes up)
   ok('inside the dome with your Emma: her theme plays (the music channel) - "Emma hums a tune you know"', await wait(4000, async () =>
-     A.sounds.some(s => s.name === 'bm:music.emma_theme' && s.cat === 1)) && A.titles.some(t => /Emma.*hums/.test(t)), A.sounds.map(s => s.name).join(' ').slice(0, 200));
+     A.sounds.some(s => s.name === 'bm:music.emma_theme' && s.cat === 1)) && A.titles.some(t => /Emma.*hums/.test(t)), JSON.stringify(A.sounds.filter(s => /emma/.test(s.name))) + ' | ' + A.titles.slice(-2).join(' / '));
   await run('scoreboard players set #emforce bm.cfg 0');
   A.stops.length = 0;
   await home('emma');

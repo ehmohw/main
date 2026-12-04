@@ -444,15 +444,19 @@ def generate(G):
                              'title @a[distance=..64] times 10 50 15', title('@a[distance=..64]', 'subtitle', T('It wants specimens.', 'gray', italic=True)),
                              title('@a[distance=..64]', 'title', T('THE ABDUCTOR', GREEN, bold=True))])
     OS = 22
+    # (3.2l: 1200 was never its health - max health stops at 1024 - and left no room for its staged death's buffer (phase285). Now 824,
+    #  under a lasting Resistance I: as hard to bring down as the 1024 it really was (824 / 0.8), and its phases at the same fractions)
+    OHP = 824
+    ores = {'id': 'minecraft:resistance', 'amplifier': B(0), 'duration': Int(-1), 'show_particles': B(0), 'show_icon': B(0), 'ambient': B(0)}
     overseer = {'Tags': ['bm.seen', 'bm.vorn', 'bm.vboss', 'bm.vb_overseer'], 'size': Int(OS), 'Silent': B(1), 'PersistenceRequired': B(1),
-                'CustomName': T('The Supercharged Overseer', RED, bold=True), 'CustomNameVisible': B(1), 'DeathLootTable': 'bm:p32/overseer', 'Health': F(1200),
-                'attributes': attrs(max_health=1200, attack_damage=12, follow_range=128, armor=14, armor_toughness=6), 'active_effects': [invis, fireres],
+                'CustomName': T('The Supercharged Overseer', RED, bold=True), 'CustomNameVisible': B(1), 'DeathLootTable': 'bm:p32/overseer', 'Health': F(OHP),
+                'attributes': attrs(max_health=OHP, attack_damage=12, follow_range=128, armor=14, armor_toughness=6), 'active_effects': [invis, fireres, ores],
                 'Passengers': [disp('bm:ufo3d_red', 13.0, round(-seat_phantom(OS) + 0.8, 3), ('bm.vdisp',))]}
     fn('p32/boss/overseer', [f'summon minecraft:phantom ~ ~ ~ {snbt(overseer)}', 'playsound minecraft:entity.ender_dragon.growl hostile @a[distance=..128] ~ ~ ~ 1 0.6',
                              'team join bm.vornred @e[tag=bm.vb_overseer,distance=..4]',
                              'title @a[distance=..96] times 10 60 20', title('@a[distance=..96]', 'subtitle', T('The hive answers its beacon.', 'gray', italic=True)),
                              title('@a[distance=..96]', 'title', T('THE SUPERCHARGED OVERSEER', RED, bold=True))])
-    for b, hp in (('warlord', 400), ('abductor', 320), ('overseer', 1200)):
+    for b, hp in (('warlord', 400), ('abductor', 320), ('overseer', 824)):
         second += [f'execute store result bossbar bm:{b} value run data get entity @e[tag=bm.vb_{b},limit=1] Health',
                    # (3.1z: the bar's top from the boss's own max health - the Armada's cipher guardians are tougher (520/640/900) and a
                    #  fixed max showed the Brood's bar full until it lost 200, the Overseer's never above three quarters)
@@ -509,8 +513,8 @@ def generate(G):
     fn('p32/boss/overseer_tick', ['scoreboard players add @s bm.xat 1', 'scoreboard players add @s bm.xat2 1', 'scoreboard players add @s bm.xlf 1',
                                   'particle minecraft:dust{color:[1.0,0.25,0.2],scale:3.0} ~ ~-1 ~ 4 0.4 4 0 30 force @a[distance=..128]',
                                   'execute store result score #mh bm.rng run data get entity @s Health',
-                                  'execute if score #mh bm.rng matches ..600 unless entity @s[tag=bm.rage] run function bm:p32/boss/o_phase2',
-                                  'execute if score #mh bm.rng matches ..240 unless entity @s[tag=bm.rage2] run function bm:p32/boss/o_phase3',
+                                  'execute if score #mh bm.rng matches ..485 unless entity @s[tag=bm.rage] run function bm:p32/boss/o_phase2',
+                                  'execute if score #mh bm.rng matches ..195 unless entity @s[tag=bm.rage2] run function bm:p32/boss/o_phase3',
                                   'execute if score @s bm.xat matches 3.. run function bm:p32/boss/volley_o',
                                   'execute if score @s bm.xat2 matches 9.. run function bm:p32/boss/tractor',
                                   'execute if score @s bm.xlf matches 12.. run function bm:p32/boss/deploy',

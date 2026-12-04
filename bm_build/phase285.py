@@ -210,4 +210,7 @@ def generate(G):
             if l in rep:
                 sec[i] = rep[l]; n += 1
     assert n == 12, n
+    # (the Armada's Navigator guardian is the Overseer at its own 900: not the Overworld one's Resistance - phase32's 824 under it)
+    if 'p241/guard/init_nav' in G.FUNCS:
+        G.FUNCS['p241/guard/init_nav'].append('effect clear @s minecraft:resistance')
     return 4
