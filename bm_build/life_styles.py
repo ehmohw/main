@@ -858,6 +858,192 @@ style('gdoodle',
          cmd(30, HONK), rig(42, 1.0, 0, 0, 180, 'lin', 4.5), rig(43, 0.0, 0, 0, 180, 'step', 4.5)), 43))
 
 
+# =================================================================================================== THE OLDER FOLLOWERS (3.3a)
+# (life_old.py wires these to the followers built before rigpet - each its own, like everyone else's)
+
+# ---- Apophiss, the Serpent King: he comes in black fire. Rises coiled out of a pool of it and roars; plays dead (his old trick) - keels
+#      over, still, and only then sinks away into black smoke; turns his back and slithers down into the black fire he came from.
+BLACK = dust('#1a1020', 1.6)
+style('apo',
+      (M(rig(0, 1.0, -3.0), pose(0, 'crouch'), spread(0, 10, 'minecraft:soul_fire_flame', 0.4, 2.4, 0.1, 16), cmd(0, snd('entity.warden.emerge', 0.7, 1.2), puff(BLACK, 0.2, 1.6, 30, 0)),
+         rig(16, 1.0, 0.0, ease='out'), [b for t in range(2, 16, 3) for b in cmd(t, column('minecraft:soul_fire_flame', 3.0, 6, 0.6), puff(BLACK, 1.0, 1.0, 10, 0.01))],
+         pose(18, 'roar'), cmd(18, snd('entity.warden.roar', 0.6, 1.3), burst(BLACK, 2.6, 16, 0.2)), face(18, 'happy'), pose(34, 'idle_a'), rig(36, 1.0)), 36),
+      (M(rig(0, 1.0), pose(0, 'tired'), cmd(0, snd('entity.warden.hurt', 0.8, 1.2)), pose(8, 'defeated'), rig(20, 1.0, -0.4, 0, 90, 'in'),
+         cmd(20, snd('entity.player.attack.knockback', 1.0, 0.5), burst(blk('blackstone'), 0.2, 16, 0.2)), rig(34, 1.0, -0.4, 0, 90),
+         cmd(34, snd('block.fire.extinguish', 0.8, 0.6), puff(BLACK, 0.6, 1.4, 30, 0.02)), rig(52, 0.0, -1.2, 0, 90, 'in'),
+         [b for t in range(36, 52, 4) for b in cmd(t, rise('minecraft:soul', 0.4, 4, 0.05, 1.2), puff('minecraft:large_smoke', 0.4, 1.0, 6, 0.01))]), 52),
+      (M(rig(0, 1.0), pose(0, 'idle_b'), say(0, 'Back to my den, then. Call when you need someone frightening.'), cmd(0, snd('entity.warden.sniff', 0.8, 1.2)),
+         rig(12, 1.0, 0, 0, 180, 'io'), cycle(12, 40, ['slither_a', 'slither_b'], 5), spread(12, 24, 'minecraft:soul_fire_flame', 0.3, 2.2, 0.1, 16),
+         cmd(16, snd('entity.warden.dig', 0.9, 1.0)), rig(40, 1.0, -3.4, 0, 180, 'in', 1.0), [b for t in range(20, 40, 4) for b in cmd(t, puff(BLACK, 0.3, 1.4, 12, 0.01))],
+         rig(41, 0.0, -3.4, 0, 180, 'step', 1.0)), 41))
+
+# ---- Sir Tullius, the Drowned Knight: the cold sea gives him up - he rises dripping, a ship's bell tolling, and stands on guard; the cold
+#      takes him - frost climbs him on his knees and he shatters like sea ice; he walks back into the sea he came from.
+ICE_C = dust('#8ad8f0', 1.2)
+style('tul',
+      (M(rig(0, 1.0, -2.2), pose(0, 'rise'), cmd(0, snd('block.bell.use', 0.7, 0.6), snd('entity.player.splash.high_speed', 0.8, 0.8), burst('minecraft:splash', 0.1, 16, 0.3, 0.3)),
+         rig(16, 1.0, 0.0, ease='out'), [b for t in range(0, 16, 2) for b in cmd(t, rise('minecraft:bubble_column_up', 0.1, 4, 0.2, 0.6), puff('minecraft:falling_water', 1.6, 0.4, 4, 0))],
+         cmd(20, snd('item.armor.equip_iron', 0.9, 0.8), burst(ICE_C, 1.2, 12, 0.1)), pose(20, 'guard'), cmd(26, puff('minecraft:snowflake', 1.4, 0.6, 12, 0.02)),
+         face(20, 'happy'), pose(32, 'idle_a'), rig(34, 1.0)), 34),
+      (M(rig(0, 1.0), pose(0, 'tired'), cmd(0, snd('entity.player.hurt_freeze', 1.0, 0.8)), pose(10, 'defeated'), rig(14, 1.0, -0.4, 8, ease='in'),
+         spiral(10, 34, 'minecraft:snowflake', 0.0, 2.2, 0.7, 2.5, 2), cmd(18, snd('block.powder_snow.step', 1.0, 0.6)), cmd(28, snd('entity.player.hurt_freeze', 0.7, 0.6)),
+         rig(36, 1.0, -0.4, 8), cmd(36, snd('block.glass.break', 1.0, 0.7), burst(blk('ice'), 1.0, 20, 0.25, 0.2), burst(blk('packed_ice'), 1.6, 12, 0.2)),
+         rig(38, 0.0, -0.4, 8, ease='in'), cmd(38, puff('minecraft:snowflake', 1.0, 0.6, 20, 0.05))), 38),
+      (M(rig(0, 1.0), pose(0, 'guard'), say(0, 'Back to the deep, then. You know where to find me.'), cmd(0, snd('block.bell.use', 0.6, 0.5)),
+         rig(10, 1.0, 0, 0, 180, 'io'), cycle(10, 40, ['walk_a', 'walk_b'], 5), rig(40, 1.0, -2.4, 0, 180, 'in', 4.0),
+         [b for t in range(22, 40, 3) for b in cmd(t, burst('minecraft:splash', 0.2, 8, 0.2, 0.2), rise('minecraft:bubble', 0.2, 3, 0.1, 0.5))],
+         cmd(22, snd('entity.player.splash', 0.8, 0.7)), cmd(34, snd('entity.player.swim', 0.8, 0.6)), rig(41, 0.0, -2.4, 0, 180, 'step', 4.0)), 41))
+
+# ---- Fishy, the gentleman goldfish: leaps up out of a splash and bows; flops, gasping, and fizzles away in bubbles; waves his fins,
+#      bows once more, and floats off home in a bubble that pops.
+style('fishy',
+      (M(rig(0, 0.4, -0.6), pose(0, 'walk_a'), cmd(0, snd('entity.player.splash', 0.7, 1.4), burst('minecraft:splash', 0.1, 16, 0.3, 0.4)),
+         rig(6, 1.0, 1.4, 0, 0, 'out'), rig(12, 1.0, 0, 0, 0, 'in'), cmd(12, snd('entity.fish.swim', 0.8, 1.2), puff('minecraft:bubble_pop', 0.8, 0.5, 14, 0.04)),
+         pose(14, 'bow'), cmd(14, snd('block.note_block.chime', 0.6, 1.5)), face(14, 'happy'), pose(28, 'idle_a'), rig(30, 1.0)), 30),
+      (M(rig(0, 1.0), pose(0, 'shock'), cmd(0, snd('entity.puffer_fish.blow_up', 0.9, 1.2)), wobble(4, 22, 2, 24.0),
+         [b for t in range(4, 22, 4) for b in cmd(t, snd('entity.cod.flop', 0.9, 1.1), burst('minecraft:splash', 0.2, 6, 0.15, 0.2))],
+         pose(22, 'tired'), rig(28, 1.0, -0.3, 85, 0, 'in'), [b for t in range(28, 46, 3) for b in cmd(t, rise('minecraft:bubble_pop', 0.6, 3, 0.06, 0.4))],
+         cmd(30, snd('entity.fish.swim', 0.5, 0.6)), rig(46, 0.0, -0.3, 85, 0, 'in')), 46),
+      (M(rig(0, 1.0), cycle(0, 14, ['wave_a', 'wave_b'], 3), say(0, 'Back to the Cabinet, then. Do bring me something marvellous!'),
+         pose(14, 'bow'), cmd(14, snd('block.note_block.chime', 0.6, 1.2)), rig(18, 1.0), spiral(18, 34, 'minecraft:bubble_pop', 0.2, 1.4, 0.7, 1.5, 2, 0.3),
+         rig(34, 0.6, 1.6, 0, 0, 'in'), cmd(34, snd('block.bubble_column.bubble_pop', 1.0, 1.0), burst('minecraft:bubble_pop', 2.0, 16, 0.12)),
+         rig(35, 0.0, 1.6, ease='step')), 35))
+
+# ---- King Omega, the ghost king: drifts up out of soul mist, spreads his arms in welcome and settles his monocle; on his knees, his
+#      souls slip out of him one by one and he fades upward; a courtly bow, and he glides off home to the palace, thinning as he goes.
+SOUL_C = dust('#9ad8ff', 1.4)
+style('omega',
+      (M(rig(0, 0.0, 0.4), pose(0, 'glide_a'), cmd(0, snd('particle.soul_escape', 1.0, 0.6), puff('minecraft:sculk_soul', 0.6, 1.4, 16, 0.02)),
+         spiral(0, 20, 'minecraft:soul', 0.0, 3.0, 2.0, 2.0, 2, 0.6), rig(20, 1.0, 0.0, ease='out'), cmd(10, snd('particle.soul_escape', 1.0, 0.9)),
+         pose(20, 'welcome'), cmd(20, burst(SOUL_C, 2.2, 14, 0.12)), pose(30, 'monocle'), cmd(32, snd('block.amethyst_block.chime', 0.6, 1.8), puff('minecraft:end_rod', 3.2, 0.1, 2, 0)),
+         face(30, 'happy'), pose(42, 'idle_a'), rig(44, 1.0)), 44),
+      (M(rig(0, 1.0), pose(0, 'shock'), cmd(0, snd('entity.vex.hurt', 0.8, 0.5)), pose(8, 'kneel'), rig(10, 1.0, -0.6, ease='in'),
+         [b for t in range(12, 34, 4) for b in cmd(t, snd('particle.soul_escape', 0.9, 0.7 + t / 60), rise('minecraft:soul', 1.6, 3, 0.1, 0.8))],
+         pose(26, 'fade'), rig(34, 0.8, 0.0, 0, 0, 'io'), rig(50, 0.0, 1.6, 0, 0, 'in'), cmd(44, puff(SOUL_C, 2.0, 1.0, 20, 0.02))), 50),
+      (M(rig(0, 1.0), pose(0, 'bow'), say(0, 'Back to the palace, then. Do visit; the dead get so few callers.'), cmd(0, snd('entity.allay.ambient_without_item', 0.7, 0.5)),
+         rig(14, 1.0), rig(22, 1.0, 0.4, 0, 180, 'io'), cycle(22, 46, ['glide_a', 'glide_b'], 6), rig(46, 0.0, 2.4, 0, 180, 'in', 5.0),
+         [b for t in range(22, 46, 3) for b in cmd(t, puff('minecraft:soul_fire_flame', 1.0, 0.6, 4, 0.01))], cmd(36, snd('particle.soul_escape', 0.8, 1.2))), 46))
+
+# ---- Ashur, fire follower: erupts up out of a column of flame, spoiling for a fight; her fire gutters out - she topples, smoking, ash
+#      drifting down; a dismissive wave, a twirl, and she whirls up into a pillar of flame and is gone.
+EMBER = dust('#ffb21a', 1.2)
+style('ashur',
+      (M(rig(0, 1.0, -1.2), pose(0, 'crouch'), cmd(0, snd('item.firecharge.use', 0.9, 0.8), column('minecraft:flame', 2.4, 8, 0.25)), rig(8, 1.0, -0.6, ease='io'),
+         [b for t in range(2, 9, 2) for b in cmd(t, column('minecraft:flame', 2.4, 6, 0.3), snd('block.lava.pop', 0.7, 0.8 + t / 20))],
+         pose(9, 'erupt'), rig(12, 1.0, 0.7, ease='out'), rig(16, 1.0, 0.0, ease='in'), cmd(10, snd('entity.blaze.shoot', 0.9, 0.9), burst('minecraft:flame', 1.0, 20, 0.25, 0.1), burst('minecraft:lava', 0.4, 6, 0.2)),
+         cmd(16, burst(EMBER, 0.1, 12, 0.2)), pose(22, 'idle'), face(22, 'happy'), cmd(22, puff('minecraft:small_flame', 1.2, 0.1, 3, 0)), rig(30, 1.0)), 30),
+      (M(rig(0, 1.0), pose(0, 'hurt'), cmd(0, snd('entity.player.hurt_on_fire', 1.0, 1.1)), pose(8, 'tired'), cmd(14, snd('block.fire.extinguish', 0.9, 0.9), puff('minecraft:large_smoke', 1.2, 0.4, 16, 0.02)),
+         rig(22, 1.0, -0.6, -75, 0, 'in'), cmd(22, snd('block.sand.fall', 0.8, 0.8), burst(blk('magma_block'), 0.2, 12, 0.15)),
+         [b for t in range(24, 46, 4) for b in cmd(t, rain('minecraft:white_ash', 2.4, 0.8, 16), rise('minecraft:smoke', 0.3, 3, 0.05, 0.4))],
+         rig(34, 1.0, -0.6, -75), rig(46, 0.0, -0.8, -75, 0, 'in')), 46),
+      (M(rig(0, 1.0), pose(0, 'wave'), say(0, 'Fine, FINE. Call me when something needs burning.'), cmd(0, snd('entity.blaze.ambient', 0.6, 1.4)),
+         pose(10, 'jump'), rig(10, 1.0), rig(26, 0.0, 1.0, 0, 900, 'in'), spiral(10, 26, 'minecraft:flame', 0.0, 2.6, 1.2, 2.5, 3, 0.1),
+         cmd(12, snd('item.firecharge.use', 0.9, 1.0)), cmd(24, snd('entity.blaze.shoot', 0.9, 1.3), column('minecraft:flame', 3.5, 10, 0.1), burst(EMBER, 1.2, 12, 0.15))), 26))
+
+# ---- The Chef: pops up out of a puff of flour and steam, stirs his pot and tastes - magnifique; dizzy, he spins and plops down in a
+#      cloud of flour, stars round his toque; waves, and waddles back to his stove, a trail of kitchen smoke behind him.
+FLOUR = dust('#f4efe4', 1.4)
+style('chef',
+      (M(rig(0, 0.0), pose(0, 'jump'), cmd(0, snd('block.wool.place', 0.9, 1.4), puff(FLOUR, 0.6, 0.6, 24, 0.02), puff('minecraft:cloud', 0.6, 0.4, 10, 0.02)),
+         rig(6, 1.0, 0.0, ease='back'), cycle(8, 20, ['stir_a', 'stir_b'], 3), [b for t in range(8, 20, 3) for b in cmd(t, snd('block.brewing_stand.brew', 0.4, 1.4), rise('minecraft:campfire_cosy_smoke', 1.2, 1, 0.02, 0.3))],
+         pose(20, 'taste'), cmd(22, snd('entity.generic.eat', 0.8, 1.2)), pose(28, 'wave_a'), face(28, 'happy'), cmd(28, snd('entity.villager.celebrate', 0.6, 1.4), puff('minecraft:happy_villager', 1.8, 0.4, 6)),
+         pose(36, 'idle_a'), rig(38, 1.0)), 38),
+      (M(rig(0, 1.0), pose(0, 'hurt'), cmd(0, snd('entity.player.hurt', 0.9, 0.7)), rig(14, 1.0, 0, 0, 360, 'io'), cmd(4, snd('entity.villager.no', 0.7, 1.2)),
+         [b for t in range(8, 40, 4) for b in cmd(t, ring('minecraft:crit', 1.9, 0.35, 5, a0=t * 0.5))], pose(14, 'tired'),
+         rig(20, 1.0, -0.4, -80, 360, 'in'), cmd(20, snd('block.wool.fall', 1.0, 0.7), puff(FLOUR, 0.3, 0.8, 30, 0.04)), rig(32, 1.0, -0.4, -80, 360),
+         rig(46, 0.0, -0.4, -80, 360, 'in'), cmd(40, puff('minecraft:cloud', 0.4, 0.6, 10, 0.01))), 46),
+      (M(rig(0, 1.0), pose(0, 'wave_a'), say(0, 'I return to my stove. Call me when you are hungry!'), cmd(0, snd('entity.villager.yes', 0.6, 1.3)),
+         rig(10, 1.0, 0, 0, 180, 'io'), cycle(10, 34, ['walk_a', 'walk_b'], 3), wobble(10, 34, 3, 10.0, base=180.0, dz0=0.0, dz1=4.0),
+         [b for t in range(12, 34, 3) for b in cmd(t, puff('minecraft:campfire_cosy_smoke', 0.8, 0.1, 1, 0.01))],
+         cmd(34, snd('block.smoker.smoke', 0.8, 1.0), puff('minecraft:poof', 0.8, 0.4, 16, 0.03)), rig(35, 0.0, 0, 0, 180, 'step', 4.0)), 35))
+
+# ---- The Neighbor, the musical lad next door: notes swirl together and he steps out of them on a rising chord, conducts a bar and bows;
+#      a sour note - he wilts as the music falls apart; a last bow, a falling scale, and he flutters off on his eighth-note wings.
+def harp(t0, notes, inst='harp', vol=0.7):
+    return flatten(*[cmd(t0 + dt, snd(f'block.note_block.{inst}', vol, p)) for dt, p in notes])
+
+
+style('neighbor',
+      (M(rig(0, 0.0), pose(0, 'idle_a'), spiral(0, 14, 'minecraft:note', 0.2, 2.2, 2.2, 1.5, 3, 0.3), rig(14, 1.0, ease='back'),
+         harp(0, [(0, 0.5), (4, 0.63), (8, 0.75), (12, 1.0)]), cycle(14, 26, ['conduct_a', 'conduct_b'], 3), harp(14, [(0, 1.0), (3, 1.26), (6, 1.5), (9, 2.0)], 'bell', 0.5),
+         pose(28, 'bow'), cmd(28, burst('minecraft:note', 1.8, 10, 1.0)), face(28, 'happy'), pose(36, 'wave_a'), rig(38, 1.0)), 38),
+      (M(rig(0, 1.0), pose(0, 'hurt'), harp(0, [(0, 0.53), (3, 0.5), (6, 0.56)], 'bass', 0.9), pose(10, 'tired'),
+         rig(24, 1.0, -0.3, 70, 30, 'in'), [b for t in range(6, 40, 4) for b in cmd(t, fall('minecraft:note', 2.6, 2, 0.08, 0.6))],
+         cmd(24, snd('block.note_block.didgeridoo', 0.8, 0.5)), rig(36, 1.0, -0.3, 70, 30), rig(46, 0.0, -0.3, 70, 30, 'in')), 46),
+      (M(rig(0, 1.0), pose(0, 'bow'), say(0, 'Off home to practise my scales. Call me for the next number!'),
+         harp(4, [(0, 2.0), (3, 1.78), (6, 1.59), (9, 1.5), (12, 1.33), (15, 1.19), (18, 1.06), (21, 1.0)]), pose(14, 'crescendo'),
+         rig(20, 1.0), rig(40, 0.0, 2.6, 0, 90, 'in'), [b for t in range(20, 40, 3) for b in cmd(t, rise('minecraft:note', 1.2, 2, 0.6, 0.6))],
+         cmd(30, snd('entity.parrot.fly', 0.8, 1.2))), 40))
+
+
+# ---- Emma, the cherry-grove girl: hops in humming on a swirl of cherry petals and waves hello; sits down, sways, and topples over
+#      softly as the petals cover her; blows you a hug, waves bye-bye and skips off, petals trailing behind.
+PETAL = 'minecraft:cherry_leaves'
+style('emma',
+      (M(rig(0, 0.0, 0, 0, 0, dz=-2.0), pose(0, 'idle_hop'), spiral(0, 12, PETAL, 0.2, 2.0, 1.6, 1.5, 2, 0.4), rig(4, 1.0, 0.6, 0, 0, 'out', -1.4), rig(8, 1.0, 0, 0, 0, 'in', -0.8),
+         rig(12, 1.0, 0.5, 0, 0, 'out', -0.3), rig(16, 1.0, 0, 0, 0, 'in', 0.0), harp(0, [(0, 1.19), (4, 1.5), (8, 1.33), (12, 1.78)], 'flute', 0.5),
+         cmd(16, puff(PETAL, 0.4, 0.6, 12, 0.02), snd('block.cherry_leaves.place', 0.8, 1.2)), cycle(18, 30, ['wave_a', 'wave_b'], 3), face(18, 'happy'),
+         cmd(20, snd('entity.player.levelup', 0.3, 1.8)), pose(32, 'idle_a'), rig(34, 1.0)), 34),
+      (M(rig(0, 1.0), pose(0, 'sit_a'), cmd(0, snd('entity.player.hurt', 0.8, 1.5)), wobble(2, 16, 4, 10.0), pose(10, 'sit_b'),
+         rig(26, 1.0, -0.4, 0, 0, 'in'), rig(30, 1.0, -0.4, 0, 0), rig(34, 1.0, -0.5, -80, 20, 'in'), cmd(34, snd('block.cherry_leaves.fall', 1.0, 0.9)),
+         [b for t in range(14, 50, 3) for b in cmd(t, rain(PETAL, 2.0, 0.6, 3))], cmd(42, puff(PETAL, 0.4, 0.5, 20, 0)), rig(50, 0.0, -0.5, -80, 20, 'in')), 50),
+      (M(rig(0, 1.0), cycle(0, 12, ['hug_a', 'hug_b'], 4), say(0, 'Bye-bye! Call me if you need me~'), cmd(4, burst(dust('#ff8ad8', 1.2), 1.4, 8, 0.1)), cmd(0, snd('entity.cat.purr', 0.6, 1.4)),
+         pose(12, 'wave_b'), rig(18, 1.0, 0, 0, 180, 'io'), pose(18, 'idle_hop'), hops(18, 4, 5, 0.5, 0.0, 3.6, 1.0, 180.0),
+         [b for t in range(18, 38, 3) for b in cmd(t, puff(PETAL, 0.2, 0.2, 3, 0.01))], harp(20, [(0, 1.78), (5, 1.5), (10, 1.33), (15, 1.19)], 'flute', 0.4),
+         rig(39, 0.0, 0, 0, 180, 'step', 3.6), cmd(38, puff(PETAL, 0.8, 0.5, 16, 0.03))), 39))
+
+# ---- Celi, fierce girl of the snow: drops out of the sky spear-first into a burst of ice - then huffs and taps her foot (what took you
+#      so long?); she crumples into a snowdrift that buries her; huffs, and stomps off, leaving icy footprints, gone in a flurry.
+SNOW_D = dust('#f0f8ff', 1.4)
+style('celi',
+      (M(rig(0, 1.0, 5.0), pose(0, 'stab_back'), cmd(0, snd('entity.player.attack.sweep', 0.8, 1.4)), [b for t in range(0, 7, 2) for b in cmd(t, puff('minecraft:snowflake', 1.0, 0.2, 4, 0.01))],
+         rig(6, 1.0, 0.0, ease='in'), pose(5, 'stab'), cmd(6, snd('block.glass.break', 0.7, 1.4), snd('entity.player.attack.crit', 0.8, 0.8), burst(blk('packed_ice'), 0.2, 18, 0.25, 0.25)), spread(6, 14, 'minecraft:snowflake', 0.2, 1.8, 0.05, 14),
+         pose(14, 'huff'), cmd(16, puff('minecraft:cloud', 1.4, 0.05, 3, 0.02), snd('entity.polar_bear.warning', 0.3, 1.8)), face(14, 'angry'),
+         cycle(20, 32, ['tap', 'idle'], 3), [b for t in (20, 26) for b in cmd(t, snd('block.snow.step', 0.8, 1.2))], rig(34, 1.0)), 34),
+      (M(rig(0, 1.0), pose(0, 'huff'), cmd(0, snd('entity.player.hurt_freeze', 0.9, 1.3)), pose(8, 'sit_a'), rig(14, 1.0, -0.2, ease='in'),
+         [b for t in range(10, 40, 3) for b in cmd(t, rain(blk('snow_block'), 2.2, 0.5, 6), puff(SNOW_D, 0.3 + (t - 10) / 40, 0.6, 6, 0))],
+         cmd(16, snd('block.snow.fall', 1.0, 0.8)), cmd(28, snd('block.snow.place', 1.0, 0.7)), rig(30, 1.0, -0.8, 0, 0, 'in'),
+         rig(42, 0.0, -1.2, 0, 0, 'in'), cmd(40, snd('block.powder_snow.break', 1.0, 0.8), puff(blk('snow_block'), 0.3, 0.6, 24, 0))), 42),
+      (M(rig(0, 1.0), pose(0, 'huff'), say(0, 'Fine. Call me when something actually needs stabbing.'), cmd(0, snd('entity.polar_bear.warning', 0.3, 1.6)),
+         rig(8, 1.0, 0, 0, 180, 'io'), cycle(8, 32, ['walk_a', 'walk_b'], 4), rig(32, 1.0, 0, 0, 180, 'lin', 4.0),
+         [b for t in range(10, 32, 4) for b in cmd(t, snd('block.snow.step', 0.9, 0.9), puff(blk('ice'), 0.05, 0.1, 3, 0))],
+         cmd(32, snd('entity.player.hurt_freeze', 0.6, 1.6), burst('minecraft:snowflake', 1.0, 20, 0.2), puff(SNOW_D, 1.0, 0.5, 20, 0.05)), rig(33, 0.0, 0, 0, 180, 'step', 4.0)), 33))
+
+# ---- Leo, knight of the shore: strides up out of the surf and plants his trident with a ring of sea-spray, then salutes; drops to a
+#      knee leaning on his trident as the tide washes over and takes him; salutes, and rides a riptide away, spinning up into the sky.
+style('leo',
+      (M(rig(0, 1.0, 0, 0, 0, dz=-4.0), cycle(0, 16, ['run_a', 'run_up', 'run_b', 'run_up'], 4), rig(16, 1.0, 0, 0, 0, 'out', 0.0),
+         [b for t in range(0, 16, 3) for b in cmd(t, burst('minecraft:splash', 0.1, 6, 0.2, 0.2), snd('entity.player.swim', 0.4, 1.2))],
+         pose(16, 'guard'), cmd(17, snd('item.trident.hit_ground', 1.0, 0.9), burst('minecraft:bubble_pop', 0.4, 10, 0.1)), spread(17, 25, 'minecraft:splash', 0.3, 2.0, 0.1, 18),
+         pose(26, 'salute'), cmd(26, snd('block.conduit.ambient.short', 1.0, 1.2)), face(26, 'happy'), pose(36, 'idle_a'), rig(38, 1.0)), 38),
+      (M(rig(0, 1.0), pose(0, 'guard'), cmd(0, snd('entity.player.hurt_drown', 0.9, 1.0)), pose(8, 'sit_staff'), rig(14, 1.0, -0.3, 6, ease='in'),
+         spread(14, 30, 'minecraft:splash', 2.6, 0.2, 0.2, 20), cmd(16, snd('ambient.underwater.enter', 0.8, 1.0)), cmd(30, snd('block.water.ambient', 1.0, 0.8)),
+         [b for t in range(24, 46, 3) for b in cmd(t, puff('minecraft:dripping_water', 1.6, 0.4, 4, 0), rise('minecraft:bubble', 0.3, 2, 0.1, 0.3))],
+         rig(32, 1.0, -0.4, 6), rig(46, 0.0, -1.0, 6, 0, 'in')), 46),
+      (M(rig(0, 1.0), pose(0, 'salute'), say(0, 'Heading back. Call if you need me.'), cmd(0, snd('item.armor.equip_chain', 0.8, 1.0)),
+         pose(12, 'throw_back'), rig(14, 1.0, 0, 0, 0), pose(16, 'thrust'), cmd(16, snd('item.trident.riptide_3', 1.0, 1.0)),
+         rig(30, 0.6, 5.0, -30, 1080, 'in', 3.0), spiral(16, 30, 'minecraft:splash', 0.2, 5.0, 0.8, 3.0, 3, 0.4), spiral(16, 30, 'minecraft:bubble', 0.2, 5.0, 0.5, 3.0, 2, 0.2),
+         rig(31, 0.0, 5.0, ease='step'), cmd(30, burst('minecraft:splash', 5.0, 16, 0.2))), 31))
+
+# ---- Democratus, the storm reaper: comes down in a bolt of green lightning, crouched where it struck, rises and whirls his scythe;
+#      yields - down on one knee as the storm in him sputters out in sparks; raises his scythe and the storm takes him back up.
+STORM_D = dust('#8aff6a', 1.4)
+BOLT = column('minecraft:electric_spark', 6.0, 14, 0.05) + column(STORM_D, 6.0, 10, 0.05)
+style('demo',
+      (M(rig(0, 1.0, -0.3), pose(0, 'kneel'), cmd(0, BOLT, snd('entity.lightning_bolt.thunder', 0.5, 1.4), snd('entity.lightning_bolt.impact', 0.8, 1.0), puff('minecraft:flash{color:[0.55,1.0,0.5,1.0]}', 1.0, 0, 1, 0)),
+         cmd(1, burst('minecraft:electric_spark', 0.2, 20, 0.4, 0.2), burst(blk('dirt'), 0.1, 10, 0.2, 0.3)), pose(8, 'kneel_b'), rig(14, 1.0, 0.0, ease='io'),
+         pose(14, 'swing_back'), pose(18, 'spin'), cmd(18, snd('entity.player.attack.sweep', 1.0, 0.7), ring('minecraft:sweep_attack', 1.0, 1.4, 6)), rig(24, 1.0, 0, 0, 360, 'io'),
+         spiral(18, 24, 'minecraft:electric_spark', 1.0, 1.0, 1.6, 1.0, 3), face(26, 'happy'), pose(28, 'idle_a'), rig(32, 1.0, 0, 0, 360)), 32),
+      (M(rig(0, 1.0), pose(0, 'yield'), cmd(0, snd('entity.player.hurt', 0.8, 0.6), snd('weather.rain.above', 0.6, 0.6)), rig(10, 1.0, -0.3, ease='in'),
+         [b for t in range(4, 36, 4) for b in cmd(t, puff('minecraft:electric_spark', 1.2, 0.6, 6 - t // 8, 0.2), snd('block.copper_bulb.turn_off', 0.5, 0.8 + t / 40))],
+         pose(16, 'kneel_b'), rig(30, 1.0, -0.4, 10, ease='in'), cmd(36, puff(STORM_D, 1.0, 0.6, 20, 0), snd('entity.lightning_bolt.thunder', 0.2, 0.6)),
+         rig(48, 0.0, -0.6, 10, 0, 'in'), cmd(46, puff('minecraft:smoke', 0.6, 0.5, 10, 0.01))), 48),
+      (M(rig(0, 1.0), pose(0, 'overhead'), say(0, 'The storm calls me back. Try not to bore me while I\'m gone.'), cmd(0, snd('entity.lightning_bolt.thunder', 0.3, 1.0)),
+         [b for t in range(2, 14, 3) for b in cmd(t, rise('minecraft:electric_spark', 2.4, 4, 0.3, 0.5))], rig(14, 1.0),
+         cmd(14, BOLT, snd('entity.lightning_bolt.impact', 1.0, 1.2), puff('minecraft:flash{color:[0.55,1.0,0.5,1.0]}', 1.0, 0, 1, 0)),
+         rig(20, 0.4, 6.0, 0, 0, 'in'), rig(21, 0.0, 6.0, ease='step'), cmd(18, rain('minecraft:electric_spark', 4.0, 0.4, 16))), 21))
+
+
 def default(W, col):
     """(only until a follower's own are written) a plain grow, a fall and a fade - never shipped: life.check fails on it"""
     return {'arrive': (flatten(rig(0, 0.0), rig(10, 1.0, ease='back'), cmd(0, puff(dust(col), 1.0, 0.4, 12)), pose(0, 'idle_a')), 12),

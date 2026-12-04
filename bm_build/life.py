@@ -39,7 +39,8 @@ class Rig:
     Cairn's: dict(tag, pivot {part: (x, y, z)}, pose(name, dur) -> lines on tag=bm.lfs) - placed, posed and taken with it)"""
     def __init__(self, **kw):
         self.swap, self.pose_extra, self.face, self.billboard, self.held, self.form, self.pfx, self.blocks = (), None, None, None, None, None, None, None
-        self.anchor = None
+        self.anchor, self.rest = None, 'idle_a'          # (rest: the pose an arrival hands it back in)
+        self.xf, self.pscale = None, None                # (an older rig: part_xf(pose, part) -> (turn, shift in blocks); each part's rest scale)
         self.__dict__.update(kw)
         self.S = self.A.RIG_SCALE
         self.U = self.S / 16
@@ -107,7 +108,16 @@ def pose_lines(R, name, k, dur):
 def pose_lines1(R, name, k, dur):
     A = R.A
     pz = A.POSES[name] if isinstance(name, str) else name
-    lines = RF.pose(A, pz, max(R.S * k, 0.0001), max(1, dur), R.psel, swap=R.swap, keep=True)
+    if R.xf:                                            # (an older rig: its art's own part_xf, each part at its own rest scale)
+        k = max(k, 0.0001)
+        lines = []
+        for p in A.PARTS:
+            q, t = R.xf(pz, p)
+            sc = round(R.pscale[p] * k, 4)
+            lines.append(f'execute as {R.psel(p)} run data merge entity @s {{start_interpolation:0,interpolation_duration:{max(1, dur)},transformation:{{'
+                         f'left_rotation:{snbt(RF.qf(q))},translation:[{t[0] * k:.4f}f,{t[1] * k:.4f}f,{t[2] * k:.4f}f],scale:[{sc}f,{sc}f,{sc}f]}}}}')
+    else:
+        lines = RF.pose(A, pz, max(R.S * k, 0.0001), max(1, dur), R.psel, swap=R.swap, keep=True)
     if R.pose_extra and isinstance(name, str):
         lines += R.pose_extra(name, R.psel)
     if R.blocks and isinstance(name, str):
@@ -201,7 +211,7 @@ def attach(G, R, style):
     # ARRIVE: the host held still, invulnerable, until its entrance ends; then the parts are handed back
     a_beats, a_end = style['arrive']
     moment(G, R, 'arrive', a_beats, a_end,
-           [f'execute as {R.psel()} run tag @s remove bm.lfp'] + pose_lines(R, 'idle_a', 1.0, 4) + place_lines(R, 1, 0, 0, 0) +
+           [f'execute as {R.psel()} run tag @s remove bm.lfp'] + pose_lines(R, R.rest, 1.0, 4) + place_lines(R, 1, 0, 0, 0) +
            ['scoreboard players operation #me bm.pid = @s bm.pid',
             f'execute as @e[{R.host},tag=bm.lfh,distance=..6] if score @s bm.pid = #me bm.pid run function bm:life/{W}/release', 'kill @s'])
     fn(f'life/{W}/release', ['tag @s remove bm.lfh', 'data merge entity @s {NoAI:0b,Invulnerable:0b}'])
@@ -231,6 +241,54 @@ def attach(G, R, style):
         fn(f'life/{W}/{m}_host', ['scoreboard players operation #me bm.pid = @s bm.pid',
                                  f'execute as @e[type=minecraft:item_display,tag={R.part_tag(R.anchor)},tag={R.all_tag},tag=!{R.fade_tag},distance=..64] if score @s bm.pid = #me bm.pid at @s run return run function bm:life/{W}/{m}'])
     fn(f'life/{W}/give', [f'tag @s add {R.fade_tag}', 'tag @s add bm.lfp', 'tag @s remove bm.pfade'])
+
+
+def hook(G, R, new, sel2, go=None, pre=None):
+    """wire a follower's own lifecycle to its moments (rigpet's followers, and the older rigfol-built ones that share its shape:
+    {pfx}/summon_here, tick, check, fell, dismiss, go): its arrival plays instead of the grow-and-burst pop, its faint instead
+    of the fade where it fell, its going home instead of the fade on dismiss / go - and the goodbye the dismiss used to say is
+    the home moment's own now. new: the tag its summon_here gives the new host and parts; sel2: the host its dismiss sends; go: its
+    follow rules' send-off (default {pfx}/go); pre: what its own fade did besides its body (Emma puts down whoever she carries) -
+    {pfx}/unhook, run before each moment."""
+    W, pfx, F = R.W, R.pfx, G.FUNCS
+    sh = F[f'{pfx}/summon_here']
+    take = f'execute as @e[type=minecraft:item_display,tag={new},distance=..4] run tag @s add bm.lfn'
+    arrive = f'execute rotated ~180 0 as @e[{R.host},tag={new},limit=1,sort=nearest] positioned as @s run function bm:life/{W}/arrive'
+    j = [k for k, l in enumerate(sh) if l.endswith(f'run function bm:{pfx}/burst')]
+    assert len(j) <= 1, f'life.hook {W}: {pfx}/summon_here bursts {len(j)} times'
+    if f'function bm:{pfx}/grow' in sh:                         # (its pop - grown from nothing - is the arrival's now)
+        g = sh.index(f'function bm:{pfx}/grow')
+        sh[g] = take
+    else:                                                        # (no grow: the parts are taken just before it would burst)
+        assert j, f'life.hook {W}: {pfx}/summon_here neither grows nor bursts'
+        sh.insert(j[0], take)
+        g, j = j[0], [j[0] + 1]
+    if j:
+        sh[j[0]] = arrive
+    else:
+        sh.insert(g + 1, arrive)
+    F[f'{pfx}/tick'].insert(1, 'execute if entity @s[tag=bm.lfh] run return 0')      # (held while it arrives - after its first line, which others look for)
+    F[f'{pfx}/check'].insert(0, 'execute if entity @s[tag=bm.lfp] run return 0')     # (a part in a moment isn't lost, however far it reaches)
+    for k, l in enumerate(F['tick']):                    # (nor counted down and cleared by its own fade - the moment takes it away)
+        if (l.startswith('kill @e[') or l.startswith('scoreboard players remove @e[')) and f'tag={R.fade_tag}]' in l:
+            F['tick'][k] = l.replace(f'tag={R.fade_tag}]', f'tag={R.fade_tag},tag=!bm.lfp]')
+    ht = R.host.split(',')[0]
+    if pre:
+        G.fn(f'{pfx}/unhook', pre)
+
+    def swap(f, old, new_line, unhook=f'function bm:{pfx}/unhook'):
+        L = F[f]
+        assert old in L, f'life.hook {W}: {f} has no line {old!r}'
+        i = L.index(old)
+        L[i:i + 1] = ([unhook] if pre else []) + [new_line]
+    swap(f'{pfx}/fell', f'function bm:{pfx}/fade', f'function bm:life/{W}/faint')
+    host = f'execute as @e[{ht},tag={sel2}] at @s run function bm:'
+    swap(f'{pfx}/dismiss', f'{host}{pfx}/fade', f'{host}life/{W}/home_host', unhook=f'{host}{pfx}/unhook')
+    dm = F[f'{pfx}/dismiss']
+    dm[:] = [l for l in dm if not l.startswith('title @s actionbar')]               # (its home moment says its own goodbye)
+    go = go or f'{pfx}/go'
+    if go in F:                                                                      # (sent off by the follow rules - not every older follower has it)
+        swap(go, f'function bm:{pfx}/fade', f'function bm:life/{W}/home_host')
 
 
 def _setup(G):

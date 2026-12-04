@@ -7,6 +7,7 @@
 //   QUEEN PEARL  in her gown (bm.pqform 1): the moment plays the gown's poses (her parts carry the _r pose's transformation)
 //   THE CAIRN    its body is block displays: they're moved with it, and taken with it when it goes - none left behind
 //   THE REX      at full size (bm.rqcs 1): its moments play at full size (the anchor tagged bm.lfz)
+//   and the older followers, brought onto the same engine (life_old.py): Apophiss, Tullius, Fishy, Omega, Ashur, the Chef, the Neighbor
 // and nothing is left behind: no anchor, no part, no block.
 const { bot, rcon, sleep } = require('./lib_resp');
 const res = [];
@@ -36,6 +37,14 @@ const res = [];
     { W: 'pearlq', item: 'pq_pearls', ab: 'pq', name: 'Queen Pearl', home: /take our leave/, form: ['bm.pqform', 1] },
     { W: 'cairn', item: 'waystone_heart', ab: 'ax', name: 'The Cairn', home: /Someone came this way/, blocks: 'bm.axb' },
     { W: 'rex', item: 'atomic_whistle', ab: 'ry', name: 'The Atomic Rex', home: /stomps off home/, size: ['bm.rqcs', 'bm.rqcz'] },
+    // the older followers (life_old.py)
+    { W: 'apo', item: 'apo_oath', ab: 'ap', name: 'Apophiss', home: /Back to my den/ },
+    { W: 'tul', item: 'tul_coin', ab: 'tu', name: 'Tullius', home: /Back to the deep/ },
+    { W: 'fishy', item: 'fy_bowl', ab: 'fy', name: 'Fishy', home: /Back to the Cabinet/ },
+    { W: 'omega', item: 'om_monocle', ab: 'om', name: 'Omega', home: /Back to the palace/ },
+    { W: 'ashur', item: 'ashur_cinder', ab: 'as', name: 'Ashur', home: /Fine, FINE/ },
+    { W: 'chef', item: 'chef_ladle', ab: 'kk', name: 'The Chef', home: /return to my stove/ },
+    { W: 'neighbor', item: 'neighbor_baton', ab: 'nb', name: 'The Neighbor', home: /practise my scales/ },
   ];
   for (const F of FOL.filter(f => !process.env.ONLY || process.env.ONLY.split(',').includes(f.W))) {
     const PET = `@e[type=minecraft:wolf,tag=bm.${F.ab}pet,limit=1]`;

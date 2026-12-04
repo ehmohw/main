@@ -447,7 +447,7 @@ def build(C, G, abilities, encounter):
     tick.append(f'scoreboard players remove @a[scores={{{S("hc")}=1..}}] {S("hc")} 1')
     G.FUNCS['admin/uninstall'].insert(0, f'kill @e[type=minecraft:interaction,tag={hit_tag}]')
     # ---- fainting
-    tick += [f'execute as @e[type=minecraft:item_display,tag=bm.{ab}p_pet,tag=bm.{ab}p_body,tag=!{fade},tag=!bm.lfp] at @s run function bm:{pfx}/check',
+    tick += [f'execute as @e[type=minecraft:item_display,tag=bm.{ab}p_pet,tag=bm.{ab}p_body,tag=!{fade}] at @s run function bm:{pfx}/check',
              ]
     # (3.1j: the fading parts count down in ONE shared score, not one per follower - two world scans a tick, not 130)
     if 'scoreboard objectives add bm.pfl dummy' not in G.FUNCS['load']:
@@ -523,18 +523,7 @@ def build(C, G, abilities, encounter):
                anchor='body' if 'body' in A.PARTS else getattr(C, 'BODY_PART', 'head'), blocks=C.LIFE_BLOCKS() if getattr(C, 'LIFE_BLOCKS', None) else None)
     assert W in LS.STYLE, f'life: {W} has no arrival, faint and going home of its own (life_styles.py)'
     LF.attach(G, R, LS.STYLE[W])
-    sh = G.FUNCS[f'{pfx}/summon_here']
-    sh[sh.index(f'function bm:{pfx}/grow')] = f'execute as @e[type=minecraft:item_display,tag={new},distance=..4] run tag @s add bm.lfn'
-    j = next(k for k, l in enumerate(sh) if l.endswith(f'run function bm:{pfx}/burst'))
-    sh[j] = f'execute rotated ~180 0 as @e[type=minecraft:wolf,tag={new},limit=1,sort=nearest] positioned as @s run function bm:life/{W}/arrive'
-    G.FUNCS[f'{pfx}/tick'].insert(1, 'execute if entity @s[tag=bm.lfh] run return 0')        # (held while it arrives - after its first line, which others look for)
-    fl = G.FUNCS[f'{pfx}/fell']
-    fl[fl.index(f'function bm:{pfx}/fade')] = f'function bm:life/{W}/faint'
-    dm = G.FUNCS[f'{pfx}/dismiss']
-    dm[dm.index(f'execute as @e[type=minecraft:wolf,tag={sel2}] at @s run function bm:{pfx}/fade')] = f'execute as @e[type=minecraft:wolf,tag={sel2}] at @s run function bm:life/{W}/home_host'
-    dm.remove(csay(C.HELLO[2]))                                                      # (its home moment says its own goodbye)
-    go = G.FUNCS[f'{pfx}/go']
-    go[go.index(f'function bm:{pfx}/fade')] = f'function bm:life/{W}/home_host'
+    LF.hook(G, R, new, sel2)
     ep = C.ENC_POSES
     fn(f'{pfx}/enc/tick', ([f'execute if score @s {shw} matches 1.. run return run function bm:{pfx}/enc/show'] if show else []) + [f'scoreboard players add @s {S("ef")} 1', f'scoreboard players operation #f bm.rng = @s {S("ef")}', 'scoreboard players operation #f bm.rng %= #80 bm.rng',
                            f'execute as @e[type=minecraft:item_display,tag=bm.{ab}encp,distance=..5] run tag @s add {sel}'] +

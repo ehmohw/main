@@ -1604,6 +1604,7 @@ def build(out_dir):
     if PHASE2: print('3.1: the guide -', __import__('phase276').generate(sys.modules[__name__]))      # (after phase260/261: its button joins the Handbook's front page)
     if PHASE2: print('3.1: the Rat Pack -', R277.generate(sys.modules[__name__]))
     if PHASE2: print('3.1: collector accounts -', R278.generate(sys.modules[__name__]))      # (after the Rat Pack: its Collectors page and auto-pack)      # (after the guide and every check of an item it holds; before the finalizers)
+    if PHASE2: print('3.3a: life moments for the older followers - %d adopted' % __import__('life_old').adopt(sys.modules[__name__]))      # (before compsize: it twins their full-size moments too)
     if PHASE2: print('3.0d: companion size - %d rig functions twinned (Apophiss, Omega)' % __import__('compsize').finalize(sys.modules[__name__]))
     print('3.0g: protected ground - %d ways-in words rate-limited, %d places\' tags guarded' % __import__('guard').generate(sys.modules[__name__]))      # (after every place's way in is written)
     R28.finalize(sys.modules[__name__])
