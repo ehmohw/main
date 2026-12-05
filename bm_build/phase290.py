@@ -23,6 +23,15 @@ ON = 'if score @s bm.rq_pwheel matches 1..'                 # (the wheel is on t
 def generate(G):
     F = G.FUNCS
     fn = G.fn
+
+    # (3.2n) THE PACK CARRIED: bm.rpc - phase277's "the Pack's things count as carried" (it was bm.pwc, which since 3.2l means the wheel)
+    PK = '*[minecraft:custom_data~{bm:"partner_wheel"}]'
+    F['loop/second'][0:0] = ['tag @a remove bm.rpc'] + [f'execute as @a if items entity @s {sl} {PK} run tag @s add bm.rpc' for sl in ('container.*', 'weapon.offhand', 'player.cursor')]
+    # (3.2n) the Pack's Partners › only once the wheel is on it
+    fa = F['p277/front_acts']
+    k = next(j for j, l in enumerate(fa) if '/trigger bm.act set 8661"' in l)
+    l = fa[k]; m = l.startswith('$')
+    fa[k] = ('$' if m else '') + 'execute if score @s bm.rq_pwheel matches 1.. run ' + (l[1:] if m else l)
     tell = lambda parts: 'tellraw @s ' + snbt([T('[', 'dark_gray'), T('Rat Pack', PURPLE, bold=True), T('] ', 'dark_gray')] + parts)
 
     use = F['p179/w/use']

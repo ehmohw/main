@@ -442,7 +442,7 @@ def generate(G):
     for e in E:
         if e['iid'] == 'bm_handbook' or e['cat'] in NOCARRY or e['iid'] in ALIAS: continue
         T_, O = e['tag'], e['obj']
-        tg += [f'tag @s remove {T_}', f'execute if entity @s[tag=bm.pwc,scores={{{O}=1..}}] run tag @s add {T_}']
+        tg += [f'tag @s remove {T_}', f'execute if entity @s[tag=bm.rpc,scores={{{O}=1..}}] run tag @s add {T_}']
         if e['kind'] == 'carry': tg.append(f'execute if score @s bm.rqo_{e["iid"]} matches 1 run tag @s remove {T_}')
         if e['kind'] == 'worn': tg.append(f'execute unless entity @s[tag=bm.rqw_{e["iid"]}] run tag @s remove {T_}')
     # the off-hand-only charms that are attributes: given while worn on the Pack (and not held in the off hand itself)
@@ -1134,7 +1134,7 @@ def generate(G):
                                  f'$execute if score #vtak bm.rng matches 1.. run data modify storage {rb(k, j)}.it.components."minecraft:container" set from storage bm:tmp vac.c',
                                  'execute if score #vtak bm.rng matches 1.. run playsound minecraft:entity.item.pickup player @s ~ ~ ~ 0.4 0.6'])
         fn(f'p277/c/{k}', [pid] + [f'function bm:p277/c/{k}{j} with storage bm:rp t' for j in range(BAGMAX)])
-        fast.append(f'execute as @a[tag=bm.pwc,tag=!bm.gvp,tag=!bm.gvdead,gamemode=!spectator,scores={{bm.rb_{k}=1..}}] at @s '
+        fast.append(f'execute as @a[tag=bm.rpc,tag=!bm.gvp,tag=!bm.gvdead,gamemode=!spectator,scores={{bm.rb_{k}=1..}}] at @s '
                     f'if entity @e[type=minecraft:item,distance=..{R},nbt={{PickupDelay:0s}}] run function bm:p277/c/{k}')
     # (the Prime Coolers' cuts -> Tokens, each second: as p148/cool/conv, from the Pack)
     for j in range(BAGMAX):
@@ -1156,7 +1156,7 @@ def generate(G):
             title('@s', 'actionbar', [T('Prime Cooler (Rat Pack): ', '#8ad8ff', bold=True), {'score': {'name': '#cn', 'objective': 'bm.rng'}, 'color': 'white'},
                                       T(' cuts -> ', 'gray'), {'score': {'name': '#ct', 'objective': 'bm.rng'}, 'color': '#ffcf40', 'bold': True}, T(' Tokens', '#ffcf40')])])
     fn('p277/cv', [pid] + [f'function bm:p277/cv/{j} with storage bm:rp t' for j in range(BAGMAX)])
-    second.append('execute as @a[tag=bm.pwc,tag=!bm.gvp,tag=!bm.gvdead,gamemode=!spectator,scores={bm.rb_pc=1..}] at @s run function bm:p277/cv')
+    second.append('execute as @a[tag=bm.rpc,tag=!bm.gvp,tag=!bm.gvdead,gamemode=!spectator,scores={bm.rb_pc=1..}] at @s run function bm:p277/cv')
 
     # ---------------------------------------------------------------- deposit / withdraw (a collector's page)
     cut_sel = '*[' + '|'.join(f'minecraft:custom_data~{{bm:"{c}"}}' for c in P148.PRIME_CUTS) + ']'
@@ -1312,7 +1312,7 @@ def generate(G):
         fn(f'p277/ap/k_{pg}', ba)
         run.append(f'execute {on_(pg, dfl[pg])} run function bm:p277/ap/k_{pg}')
     fn('p277/ap/run', run)
-    second.append('execute as @a[tag=bm.pwc,tag=!bm.gvp,tag=!bm.gvdead,gamemode=!spectator,scores={bm.pid=1..}] run function bm:p277/ap/run')
+    second.append('execute as @a[tag=bm.rpc,tag=!bm.gvp,tag=!bm.gvdead,gamemode=!spectator,scores={bm.pid=1..}] run function bm:p277/ap/run')
     # (NOPACK: one put on before is handed back - at your feet, as taking it back does - outside a heist)
     for iid in NOPACK:
         e = BY[iid]

@@ -92,7 +92,7 @@ public class RatPackScreen extends MultiButtonDialogScreen {
 	public static boolean isFront(MultiActionDialog d) {
 		boolean partners = false, pocket = false;
 		for (ActionButton b : d.actions()) { int c = BmMenus.code(b); partners |= c == 8661; pocket |= c == 8662; }
-		return partners && pocket && d.common().title().getString().contains("RAT PACK");
+		return pocket && d.common().title().getString().contains("RAT PACK");
 	}
 
 	private void ask(String op, java.util.function.Consumer<CompoundTag> more) {
@@ -188,6 +188,7 @@ public class RatPackScreen extends MultiButtonDialogScreen {
 		// (the tabs: the Pack's parts, then the pages it opens)
 		int ty = y0 + 30;
 		for (Tab tb : TABS) {
+			if (tb.code >= 0 && !frontBtns.containsKey(tb.code)) continue;      // (3.2n: Partners only once the wheel is on the Pack)
 			boolean selTab = tb.key.equals(tab) && query.isEmpty(), hov = in(mx, my, tabX, ty, tabW, 14);
 			boolean dlg = tb.code >= 0;
 			int base = dlg ? 0x5E4A3A : 0x8B6CC8;
