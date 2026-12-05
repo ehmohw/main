@@ -458,8 +458,8 @@ def models():
                _el((4.5, 26.2, -0.6), (5.0, 28.0, 0.6), 'em2_cheek', pv), _el((-5.0, 26.2, -0.6), (-4.5, 28.0, 0.6), 'em2_cheek', pv)]
         els[0]['faces']['north']['texture'] = '#' + face
         if ethereal:
-            els += [hr((-4.9, 30.6, -4.4), (4.9, 32.9, 4.4)), hr((-4.9, 25.0, 3.4), (4.9, 30.8, 4.6)),
-                    hr((4.5, 25.6, -2.4), (5.2, 30.8, 4.4)), hr((-5.2, 25.6, -2.4), (-4.5, 30.8, 4.4)),
+            els += [hr((-4.9, 30.6, -4.4), (4.9, 32.9, 4.4)), hr((-4.9, 24.1, 3.4), (4.9, 30.8, 4.6)),
+                    hr((4.5, 24.1, -4.0), (5.2, 30.8, 4.4)), hr((-5.2, 24.1, -4.0), (-4.5, 30.8, 4.4)),
                     hr((-4.9, 30.0, -4.6), (4.9, 30.8, -4.0)), hr((-4.9, 29.7, -4.6), (-1.2, 30.2, -4.0)), hr((1.8, 29.7, -4.6), (4.9, 30.2, -4.0)),
                     hr((4.2, 24.4, -3.4), (5.4, 28.6, -2.0)), hr((3.6, 23.6, -3.4), (5.4, 24.6, -2.0)), hr((-5.4, 25.4, -3.4), (-4.2, 28.6, -2.0))]
             # long hair down her back, a lock over her left shoulder, a high ponytail flicking out to her left with a flower tie
@@ -469,11 +469,13 @@ def models():
                     hr((-10.4, 33.6, 1.0), (-6.0, 35.8, 3.0), ('z', 50, (-6.0, 34.6, 2.0))),
                     _el((-1.8, 34.6, 0.2), (0.6, 36.4, 3.8), 'em2_pink', pv), _el((-1.0, 35.2, -0.1), (-0.2, 36.0, 0.3), 'ee_magenta', pv)]
             return els
+        # (3.2m, the owner: "slight bald spots are visible on the sides of emma's head model due to hair shortage" - the back and
+        #  side plates now reach the bottom of her head (y 24) and the sides forward to her temples, under the side locks)
         # (2.90c) her hair from the owner's front view of her: a fuller crown; a big swept bang from the part on her left,
         # stepping down across her brow to her right (no spikes - they don't read in blocks); side locks to her jaw curling
         # out; the ponytail high on her left, hanging beside her head to her shoulder; her old bow at its root
-        els += [hr((-4.9, 30.6, -4.4), (4.9, 33.4, 4.4)), hr((-4.9, 25.0, 3.4), (4.9, 30.8, 4.6)),
-                hr((4.5, 25.6, -2.4), (5.2, 30.8, 4.4)), hr((-5.2, 25.6, -2.4), (-4.5, 30.8, 4.4)),
+        els += [hr((-4.9, 30.6, -4.4), (4.9, 33.4, 4.4)), hr((-4.9, 24.1, 3.4), (4.9, 30.8, 4.6)),
+                hr((4.5, 24.1, -4.0), (5.2, 30.8, 4.4)), hr((-5.2, 24.1, -4.0), (-4.5, 30.8, 4.4)),
                 hr((-4.9, 30.6, -4.7), (4.9, 31.6, -4.0)),
                 hr((-4.9, 30.2, -4.75), (-2.8, 30.7, -4.0)),
                 hr((-2.9, 29.9, -4.85), (0.6, 30.7, -4.0)),
