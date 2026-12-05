@@ -1,4 +1,4 @@
-// t429 (3.2l/m): THE PARTNER WHEEL AND THE RAT PACK, APART - the owner: "Both items should be separate and live with the Fence. The
+// t429 (3.2l/m/n): THE PARTNER WHEEL AND THE RAT PACK, APART - the owner: "Both items should be separate and live with the Fence. The
 // partner wheel can be added to the ratpack", and "partners can be added to the wheel, but not to the rat pack UNLESS the wheel has
 // been added to the ratpack" (phase290). BM_PORT/BM_RCON as usual (either server).
 // rcon sets the stage (the items, a page's menu score, an old world's scores); a regular Survival player does the rest, with real
@@ -42,6 +42,7 @@ const res = [];
   ok('Emma\'s ribbon in the off hand, the Pack used: refused - "Partners go on a Partner Wheel"', (await score(`bm.pw${EM}`)) !== 1 &&
      A.chats.some(c => /Partners go on a Partner Wheel/.test(c)), A.chats.slice(-1).join(''));
   ok('...the ribbon still in the off hand', (await has('emma_ribbon')) === 1);
+  ok('3.2n: the Pack alone counts as the Pack carried (bm.rpc), not as the wheel (bm.pwc)', await wait(2500, async () => { const t = await run('tag TestRat list'); return /bm\.rpc/.test(t) && !/bm\.pwc/.test(t); }));
   await off(null);
   await run('scoreboard players set TestRat bm.menu 8660'); A.chats.length = 0;            // (stage: the Pack's front page open)
   A.cmd('trigger bm.act set 8661'); await sleep(900);

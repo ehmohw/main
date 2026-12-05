@@ -27,6 +27,11 @@ def generate(G):
     # (3.2n) THE PACK CARRIED: bm.rpc - phase277's "the Pack's things count as carried" (it was bm.pwc, which since 3.2l means the wheel)
     PK = '*[minecraft:custom_data~{bm:"partner_wheel"}]'
     F['loop/second'][0:0] = ['tag @a remove bm.rpc'] + [f'execute as @a if items entity @s {sl} {PK} run tag @s add bm.rpc' for sl in ('container.*', 'weapon.offhand', 'player.cursor')]
+    # (3.2n) auto-pack never takes the wheel: it goes on the Pack only when you put it there
+    kp = F['p277/ap/k_pocket']; n0 = len(kp)
+    kp[:] = [l for l in kp if 'p277/ap/e_pwheel' not in l]
+    assert len(kp) == n0 - 1, 'ap/e_pwheel'
+    del F['p277/ap/e_pwheel']
     # (3.2n) the Pack's Partners › only once the wheel is on it
     fa = F['p277/front_acts']
     k = next(j for j, l in enumerate(fa) if '/trigger bm.act set 8661"' in l)
