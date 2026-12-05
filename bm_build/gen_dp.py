@@ -1625,6 +1625,8 @@ def build(out_dir):
         print('3.2l: the hard fights, harder with the mod - %d datapack hooks' % __import__('phase287').generate(sys.modules[__name__]))      # (after phase197/238/242)
         print('3.2l: the kit with the mod - %d pairs and trios marked for it' % __import__('phase288').generate(sys.modules[__name__]))      # (after phase100/188's bonds)
         print('3.2l: protected ground with the mod - %d places and tags checked against Guard.java' % __import__('phase289').generate(sys.modules[__name__]))      # (after guard.py)
+        print('3.2l: the Partner Wheel apart from the Rat Pack - %d partners on it' % __import__('phase290').generate(sys.modules[__name__]))      # (last: after every phase that adds to the Pack's use)
+        print('3.2m: followers arrive on the floor before you - %d summons' % __import__('phase291').generate(sys.modules[__name__]))
     useitem.generate(sys.modules[__name__])
     R129.check(sys.modules[__name__])                     # 2.76: no menu button is shadowed by an earlier route
     if hasattr(sys.modules[__name__], 'HELP_BUILDER'): FUNCS['admin/help'] = HELP_BUILDER()      # 2.29: lists every admin command

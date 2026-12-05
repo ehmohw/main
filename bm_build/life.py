@@ -111,7 +111,13 @@ def place_lines(R, k, dy, pitch, spin, dz=0.0):
             out.append(f'execute {pre}{l[8:]}' if l.startswith('execute ') else f'execute {pre}run {l}' if pre else l)
         return out
     out = []
-    for p, (x, y, z) in R.A.PIVOT.items():
+    # (3.2m, the owner: "weapons don't keep up with followers in certain animations (Leo, Celi, and Democratus ... in their spawning
+    #  animations)" - a held weapon isn't in PIVOT: its art's joint() stands it at the hand's joint (Celi's forearms at her shoulders)
+    #  and its part_xf reaches out to the fist. Every part is moved now, each at its own joint)
+    jt = getattr(R.A, 'joint', None) if R.xf else None
+    parts = [p for p in R.A.PARTS if jt] if jt else list(R.A.PIVOT)
+    for p in parts:
+        x, y, z = jt(p) if jt else R.A.PIVOT[p]
         u = R.U * k
         out.append(f'execute {pre}positioned ^{-x * u:.4f} ^{y * u:.4f} ^{-z * u:.4f} run tp {R.psel(p)} ~ ~ ~ ~ ~')
     if R.blocks:
@@ -146,8 +152,12 @@ def pose_lines1(R, name, k, dur):
         for p in A.PARTS:
             q, t = R.xf(pz, p)
             sc = round(R.pscale[p] * k, 4)
+            # (3.2m, the owner: "Emma's wings vanish when she performs certain animations during her wraithfire form and they do
+            #  not come back" - a part built hidden (scale 0: Emma's wings) is shown by the follower's own form, never by its rest
+            #  size: a moment turns and moves it, and leaves its size as the form set it)
+            size = '' if R.pscale[p] == 0 else f',scale:[{sc}f,{sc}f,{sc}f]'
             lines.append(f'execute as {R.psel(p)} run data merge entity @s {{start_interpolation:0,interpolation_duration:{max(1, dur)},transformation:{{'
-                         f'left_rotation:{snbt(RF.qf(q))},translation:[{t[0] * k:.4f}f,{t[1] * k:.4f}f,{t[2] * k:.4f}f],scale:[{sc}f,{sc}f,{sc}f]}}}}')
+                         f'left_rotation:{snbt(RF.qf(q))},translation:[{t[0] * k:.4f}f,{t[1] * k:.4f}f,{t[2] * k:.4f}f]{size}}}}}')
     else:
         lines = RF.pose(A, pz, max(R.S * k, 0.0001), max(1, dur), R.psel, swap=R.swap, keep=True)
     if R.pose_extra and isinstance(name, str):

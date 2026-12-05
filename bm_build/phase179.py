@@ -139,6 +139,17 @@ item('partner_wheel', TOTEM, 'Partner Wheel', PURPLE,
       ('Carry it and its partners stay with you.', 'dark_aqua'), ('It remembers your partners - even a new wheel.', 'gray'),
       ('From Cecil.', 'dark_gray')], model='bm:partner_wheel', stack=1, cat='magic', comps=hold('none'))
 HOLD['partner_wheel'] = 'bm:p179/w/use'
+# (3.2l, the owner: "Both items should be separate and live with the Fence. The partner wheel can be added to the ratpack" -
+#  "partners can be added to the wheel, but not to the rat pack UNLESS the wheel has been added to the ratpack". The id
+#  partner_wheel stays the Rat Pack's (phase277); the wheel itself is pwheel again: partners go on it, and it goes on the Pack.)
+item('pwheel', TOTEM, 'Partner\u00a0Wheel', PURPLE,         # (a no-break space: phase277's rewording - "Partner Wheel" -> "Rat Pack" - leaves it be)
+     ['Every partner, on one wheel.', ('Hold a partner\'s summoning item in your', 'blue'), ('off hand and use the wheel: it goes on.', 'blue'),
+      ('Use the wheel alone: call a partner, send', 'blue'), ('them home, or take their item back out.', 'blue'),
+      ('Sneak + use: your partners out in the world', 'blue'), ('come back to your side at once.', 'blue'),
+      ('Carry it and its partners stay with you.', 'dark_aqua'), ('Put it on your Rat Pack (in your off hand,', 'light_purple'),
+      ('use the Pack) and the Pack takes partners too.', 'light_purple'), ('It remembers your partners - even a new wheel.', 'gray'),
+      ('From the Fence.', 'dark_gray')], model='bm:pwheel', stack=1, cat='magic', comps=hold('none'))
+HOLD['pwheel'] = 'bm:p179/w/wuse'
 WMENU = 3350                      # (its block: 3350-3449 - a partner's call/send home 3360+i, take out 3390+i)
 WMENU3 = 3700                     # (2.94: 3700-3819 - the second bank, partners 31 on)
 WMENU2 = 3450                     # (2.88: and 3450-3479 - a partner's Menu button 3450+i; 3420/3421 are the Skiff Escort's)
@@ -169,6 +180,7 @@ P73.follow_rules = _rules
 
 def extend_offers(O, offer):
     O['fence'].append(offer(('medallion', 3), ('partner_wheel', 1)))      # (3.1: the Rat Pack - the Fence sells it now; phase277)
+    O['fence'].append(offer(('medallion', 2), ('pwheel', 1)))             # (3.2l: and the Partner Wheel, its own item again)
 
 
 
@@ -314,8 +326,10 @@ def generate(G):
     G.OBJECTIVES += objs
     cap = lambda s: s[0].upper() + s[1:]
     # who carries a wheel - and for each partner on it, the tag every "has their item" check now also takes
-    W = holds('partner_wheel')
-    tags = ['tag @a remove bm.pwc'] + [f'execute as @a if items entity @s {sl} {W} run tag @s add bm.pwc' for sl in ('container.*', 'weapon.offhand', 'player.cursor')]
+    # (3.2l: the wheel - carried, or on a Rat Pack that's carried: phase277's bm.rqt_pwheel)
+    W = holds('pwheel')
+    tags = ['tag @a remove bm.pwc'] + [f'execute as @a if items entity @s {sl} {W} run tag @s add bm.pwc' for sl in ('container.*', 'weapon.offhand', 'player.cursor')] + \
+           ['tag @a[tag=bm.rqt_pwheel] add bm.pwc']
     for i, (w, *_r) in enumerate(PW):
         tags += [f'tag @a remove bm.pw_{w}', f'tag @a[tag=bm.pwc,scores={{bm.pw{i}=1}}] add bm.pw_{w}']
     second[0:0] = tags
@@ -592,6 +606,13 @@ def rp(R):
         c((4.5, 16, 7.5), (5.5, 21, 8.5), 's'), c((10.5, 16, 7.5), (11.5, 21, 8.5), 's'), c((4, 21, 7), (6, 23, 9), 'g'), c((10, 21, 7), (12, 23, 9), 'g')])
     # (3.1) the Rat Pack: a purple leather pack with a rat's ears and face on its flap, brass buckles (phase277)
     R.ICONS['partner_wheel'] = rat_pack_icon()
+    # (3.2l) the Partner Wheel, its own item again: six coloured spokes in a gold rim, a hub in the middle (its art before 3.1)
+    from PIL import Image as _I, ImageDraw as _D
+    im = _I.new('RGBA', (16, 16), (0, 0, 0, 0)); d = _D.Draw(im)
+    for n, col in enumerate(('#ff8ad8', '#b48cff', '#5ab8e0', '#7ad06a', '#ffe040', '#ff7040')):
+        d.pieslice((1, 1, 14, 14), n * 60 - 90, n * 60 - 30, fill=col)
+    d.ellipse((1, 1, 14, 14), outline='#c89a2a'); d.ellipse((6, 6, 9, 9), fill='#5a3a1a', outline='#ffd870')
+    R.ICONS['pwheel'] = im
 
     def post(R2):
         for layer in ('humanoid', 'humanoid_leggings'):
@@ -726,5 +747,5 @@ def late(G):
                     out.append(l)
             F[f] = out
     F['p179/w/act'].insert(0, f'execute if score #act bm.pay matches {B_PBACK} run return run function bm:p179/w/back')
-    G.fn('p179/w/back', ['execute unless items entity @s container.* *[minecraft:custom_data~{bm:\"partner_wheel\"}] unless items entity @s weapon.offhand *[minecraft:custom_data~{bm:\"partner_wheel\"}] run return run dialog clear @s', 'dialog clear @s', 'function bm:p179/w/open'])     # (3.1j: only with a Pack on you)
+    G.fn('p179/w/back', ['execute unless entity @s[tag=bm.pwc] unless items entity @s container.* *[minecraft:custom_data~{bm:\"partner_wheel\"}] unless items entity @s weapon.offhand *[minecraft:custom_data~{bm:\"partner_wheel\"}] run return run dialog clear @s', 'dialog clear @s', 'function bm:p179/w/open'])     # (3.1j: only with a Pack on you)
     return np_, nd

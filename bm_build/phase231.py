@@ -110,7 +110,9 @@ class C(RP.Cfg):
                (6, 'Take it back', 'It gives back what you gave it - and is its own self again.', 'p231/eth/take'),
                # (3.2g: the art skin - the owner's drawing: on by default, off for the plain gem; and over its forms, if you like)
                (7, 'Art skin: on / off', 'Its look from the story art - painted sides, glass wings, a crown of shards and confetti. Off: the plain gem.', 'p231/sk/skin'),
-               (10, 'Art skin over forms: on / off', 'Its Ethereal and Wraithfire Forms in the art skin\'s shape too - their own colours and fire (their powers stay the same).', 'p231/sk/forms'))
+               (10, 'Art skin over forms: on / off', 'Its Ethereal and Wraithfire Forms in the art skin\'s shape too - their own colours and fire (their powers stay the same).', 'p231/sk/forms'),
+               # (3.2m, the owner: "need a way to disable forced creative forms when the GoC is out" - phase233's outfits, yours to switch off)
+               (11, 'Creative forms: on / off', 'Whether your followers beside it put on their creative outfits. Off: they keep their own look (the pair\'s gifts stay).', 'p231/sk/cf'))
     BURST = ['particle minecraft:end_rod ~ ~1 ~ 0.4 0.4 0.4 0.03 12', 'particle minecraft:dust{color:[0.4,1.0,0.7],scale:1.2} ~ ~1 ~ 0.4 0.4 0.4 0 10']
     FADE_SOUND = 'playsound minecraft:block.amethyst_block.chime neutral @a[distance=..20] ~ ~ ~ 1 1.4'
     SUMMON_EXTRA = ['playsound minecraft:block.amethyst_cluster.place neutral @a[distance=..24] ~ ~ ~ 1 1.2']
@@ -640,6 +642,11 @@ def _forms(G, X):
     fn('p231/sk/forms', ['execute if score @s bm.cgskf matches 1.. run return run function bm:p231/sk/forms_off', 'scoreboard players set @s bm.cgskf 1'] + re_dress +
        ['execute if entity @s[tag=bm.cgplain] run ' + say('Its forms will wear the art skin - once the art skin is on.', CG_LINE),
         'execute unless entity @s[tag=bm.cgplain] run ' + csay('(the Gem keeps its new shape, whatever form it takes: :D)')])
+    import phase233 as P233
+    fn('p231/sk/cf', ['execute if entity @s[tag=bm.cfoff] run return run function bm:p231/sk/cf_on', 'tag @s add bm.cfoff'] +
+       [f'scoreboard players set @s bm.cf{w} 0' for w in P233.FORMS] +
+       [csay('(the Gem nods: everyone keeps their own look, then - c:)')])
+    fn('p231/sk/cf_on', ['tag @s remove bm.cfoff', csay('(the Gem bounces: dress-up time again! ^-^)')])
     fn('p231/sk/forms_off', ['scoreboard players set @s bm.cgskf 0'] + re_dress + [csay('(the Gem will wear each form\'s own look again: c:)')])
     # (as the Gem, at it) dressed again, now
     fn('p231/eth/redress', ['scoreboard players operation #me bm.pid = @s bm.pid',

@@ -4,8 +4,8 @@ THE LIST    the wheel's page has a GALLERY button: every follower in the pack, n
             many you've met. One you've met (held their item - bm:met/<kind>, as the Recruiter and Cecil's dolls use) is in their
             own colour; one you haven't is "???" - hover it for a hint where to look.
 VIEW IN 3D  a page of eight at a time: their own figurines (phase134's, from their real rigs), life-ish size (about 1.4 blocks),
-            in an arc in front of you, each on a slow turntable with its number and name over it. One you haven't met stands
-            there as a dark silhouette under "???" - who's that? A page stays a minute (or until you open another).
+            in an arc in front of you, each on a slow turntable with its number and name over it. One you haven't met is a
+            big grey question mark under "???" (3.2m: nothing of them shown) - who's that? A page stays a minute (or until you open another).
 (Codes, in the wheel's block - its router checks the wheel's menu: 3352 the list, 3353-3358 a page in 3D (then 3422 on), 3359 back to the wheel.)"""
 from items import T
 from nbt import snbt, F, Int
@@ -62,7 +62,7 @@ def generate(G):
 
     # ================================================================== the list
     btns = [P28.btn([T('◈ View in 3D: ', PURPLE), T(f'#{pg[0][0]:02d}-#{pg[-1][0]:02d}', 'white')], pg_code(i),
-                    tooltip=T(f'Followers #{pg[0][0]:02d} to #{pg[-1][0]:02d} as figurines in front of you - the ones you haven\'t met, as shadows', 'gray'))
+                    tooltip=T(f'Followers #{pg[0][0]:02d} to #{pg[-1][0]:02d} as figurines in front of you - the ones you haven\'t met, as question marks', 'gray'))
             for i, pg in enumerate(pages)]
     btns.append(P28.btn(T('« Partner Wheel', 'gray'), BACK))
     d = P28.multi([T('Follower Gallery', PURPLE, bold=True)],
@@ -89,7 +89,9 @@ def generate(G):
         cx, cz = (x0 + x1) / 2, (z0 + z1) / 2
         lit = {'block': Int(13), 'sky': Int(13)} if seen else {'block': Int(0), 'sky': Int(0)}
         out = []
-        for model, (x, y, z), L, R, sc in FIG[iid][1]:
+        # (3.2m, the owner: "players can view followers in the 3d gallery even if they haven't unlocked them yet" - the shadow was
+        #  their whole model, dimmed. One not met yet is only a big question mark now, nothing of them shown)
+        for model, (x, y, z), L, R, sc in (FIG[iid][1] if seen else ()):
             nb = {'Tags': ['bm.galx', 'bm.galsp', 'bm.galnew'], 'item': {'id': 'minecraft:paper', 'count': Int(1), 'components': {'minecraft:item_model': model}},
                   'item_display': 'fixed', 'brightness': lit, 'teleport_duration': Int(20),
                   'transformation': {'left_rotation': [F(round(v, 5)) for v in L], 'right_rotation': [F(round(v, 5)) for v in R],
@@ -99,6 +101,13 @@ def generate(G):
         tx = {'Tags': ['bm.galx', 'bm.galnew'], 'text': {'text': '', 'extra': label}, 'billboard': 'center', 'background': Int(0x40000000),
               'transformation': {'left_rotation': [F(0), F(0), F(0), F(1)], 'right_rotation': [F(0), F(0), F(0), F(1)],
                                  'translation': [F(0), F(0), F(0)], 'scale': [F(0.6)] * 3}}
+        if not seen:
+            q = {'Tags': ['bm.galx', 'bm.galsp', 'bm.galnew'], 'text': {'text': '?', 'color': '#8a8a8a', 'bold': True}, 'billboard': 'vertical',
+                 'background': Int(0), 'shadow': True, 'brightness': {'block': Int(8), 'sky': Int(8)},
+                 'transformation': {'left_rotation': [F(0), F(0), F(0), F(1)], 'right_rotation': [F(0), F(0), F(0), F(1)],
+                                    'translation': [F(0), F(0), F(0)], 'scale': [F(4.5)] * 3}}
+            out.append(f'summon minecraft:text_display ~ ~0.05 ~ {snbt(q)}')
+            h, f = 1.25, 1.0
         out.append(f'summon minecraft:text_display ~ ~{round(h * f + 0.25, 3)} ~ {snbt(tx)}')
         return out + ['execute as @e[type=minecraft:item_display,tag=bm.galnew,distance=..0.1] run tp @s ~ ~ ~ ~ 0']
     for n, w, nm, col, iid, a in E:

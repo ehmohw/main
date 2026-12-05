@@ -66,7 +66,8 @@ B_UNFOLD, B_TAKE, B_AUTO, B_CONV, B_DEP, B_WD1, B_WDA, B_BBACK, B_DEPALL = 9162,
 B_ROW0 = 9200                                      # (9200 + kind*10 + slot: a bag's / collector's row)
 
 # ------------------------------------------------------------------ what goes where (keyed by item id in storage and scores: no numbering to keep)
-POCKET = ['bm_handbook', 'bankers_card', 'fixers_ledger',      # (3.1b: the owner - the Banker's Card on the Pocket's first page)
+POCKET = ['bm_handbook', 'pwheel', 'bankers_card', 'fixers_ledger',      # (3.2l: the Partner Wheel - on the Pack, the Pack takes partners)
+               # (3.1b: the owner - the Banker's Card on the Pocket's first page)
            'particle_toggler', 'waytoken', 'crew_flare', 'courier_whistle', 'fixers_card', 'renewal_key',
           'ender_pouch', 'wayfarers_lodestar', 'enchanted_sundial', 'merchants_bell', 'lodestone_locket', 'bond_compass', 'chorus_compass',
           'surface_charm', 'lava_wader_charm',
@@ -196,7 +197,7 @@ def _reword_comp(c):
 
 
 for _iid, _it in ITEMS.items():
-    if _iid == 'partner_wheel': continue
+    if _iid in ('partner_wheel', 'pwheel'): continue        # (3.2l: the Partner Wheel, its own item again, keeps its words)
     _l = _it['comps'].get('minecraft:lore')
     if _l and any('heel' in str(x) for x in _l): _it['comps']['minecraft:lore'] = _reword_comp(_l)
 

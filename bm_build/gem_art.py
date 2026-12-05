@@ -1097,6 +1097,23 @@ def art_body(D=None):
         els.append(_edge((*tb[i], ZT_ - 0.1), (*tb[j], ZT_ - 0.1), D['shine'], SHINE, 13))
         els.append(_edge((*g[i], ZG_ - 0.06), (*tb[i], ZT_ - 0.1), D['shine'], SHINE, 13))
         els.append(_edge((*g[i], ZG_ - 0.06), (*g[j], ZG_ - 0.06), D['shine'], SHINE, 13))
+    # (3.2l, the owner: "there's a hole in its back" - the pavilion's facets meet a small octagon at its point (cu), open till now:
+    #  capped with a plate of its own paint, sliced to the octagon as the table is)
+    #  and a wider backing plate just inside the facets, where they narrow to the point and leave chinks between them
+    cs = 0.25
+    for sc, z0, z1 in ((0.14, ZC_ - 0.15, ZC_ + 0.05), (0.34, None, None), (0.55, None, None), (0.78, None, None)):
+        if z0 is None:                              # (inside the pavilion where it's this wide, a little short of its facets)
+            zs = -ZG_ + (1 - sc) / (1 - 0.14) * (ZC_ + ZG_)
+            z0, z1 = zs - 0.35, zs - 0.15
+        yc = -H_ * sc
+        while yc < H_ * sc - 1e-6:
+            ym = yc + cs / 2
+            xs = [x / 16 for x in range(-200, 201) if inside(x / 16, ym, sc, dims=dims)]
+            if xs:
+                x1, x2 = min(xs) - 0.06, max(xs) + 0.06
+                els.append({'from': [8 + x1, 8 + yc - 0.02, 8 + z0], 'to': [8 + x2, 8 + yc + cs + 0.02, 8 + z1],
+                            'faces': {'south': {'uv': [4, 4, 12, 12], 'texture': f"#{D['pav'](0)}"}, 'north': {'uv': [4, 4, 12, 12], 'texture': f"#{D['pav'](0)}"}}})
+            yc += cs
     step = 0.5                                     # (the table, sliced in rows to its octagon - the colour wheel across all of it)
     y = -H_ * ART_TK
     k = 16 / (2 * max(W_, H_) * ART_TK)
@@ -1162,8 +1179,7 @@ def art_crown(D=None):
         y0 = ART_DY + (Hf if abs(x) <= Wf - Cf else Hf - Cf * 1.2 * (abs(x) - (Wf - Cf)) / Cf) - 0.8
         a = math.radians(lean)
         els += _glass_shard((x, y0, -0.2), (x + math.sin(a) * L, y0 + math.cos(a) * L, -0.2), w, D['shard'], D['shard_light'])
-    ys = ART_DY + Hf - Cf * 1.2 - 0.6                       # (the shoulder: its -x side, high up - on your left as it faces you)
-    els += _glass_shard((-Wf + 0.6, ys, -0.6), (-Wf - 3.4, ys + 1.8, -0.6), 1.0, D['shard'], D['shard_light'])
+    # (3.2l, the owner: "1 extra crown spike sticking out on the right side that needs to be removed" - the shard at its shoulder is gone)
     return els
 
 
@@ -1209,14 +1225,24 @@ ART_DRESS = {
 ART_LOOKS = tuple(ART_DRESS)                     # ('_a', '_ae', '_aw')
 
 
+def art_face_k(txt):
+    """(3.2l, the owner: "some emojis are too large for the front facet") an emoticon's size on the art skin's table: ART_FACE, or
+    smaller - so the whole of it (its outline too) sits inside the table's width with a margin. A wide one (zzz, uwu, >_<) shrinks;
+    a short one (:) c: <3) keeps the bigger face."""
+    cols = sum(len(FONT[ch][0]) for ch in txt) + 5 * (len(txt) - 1)
+    ink = cols * 2 + 2                                         # (texture px, with the outline)
+    fit = 0.86 * 2 * ART_CUT[0] * ART_TK                       # (the table's width at its middle, less a margin)
+    return min(ART_FACE, fit / (ink * 2 * 8 * EMO_PX / 32))
+
+
 def art_models():
     lift = lambda els: _RK.transform(els, lambda v: [v[0], v[1] + ART_DY, v[2]])
     M = {}
     for sfx, D in ART_DRESS.items():
         M[f'cg_body{sfx}'] = lift(art_body(D)) + art_crown(D)
-        M[f'cg_head{sfx}'] = lift(face_elements('smile', ART_CUT[3], D['face'], ART_FACE))
-        for key, _t in EMOTES[1:]:
-            M[f'cg_head_x{key}{sfx}'] = lift(face_elements(key, ART_CUT[3], D['face'], ART_FACE))
+        M[f'cg_head{sfx}'] = lift(face_elements('smile', ART_CUT[3], D['face'], art_face_k(':)')))
+        for key, t_ in EMOTES[1:]:
+            M[f'cg_head_x{key}{sfx}'] = lift(face_elements(key, ART_CUT[3], D['face'], art_face_k(t_)))
         tex, n_, light = D['halo']
         M[f'cg_halo{sfx}'] = halo_elements(HALO_RF + 0.5, n_, tex, dy=ART_HALO_UP, k=0.85, light=light)
         M[f'cg_wing_r{sfx}'] = art_wing(1, D)

@@ -60,7 +60,7 @@ public final class Ui {
 	 *  Partners page, before that page cuts them into dialog pages: every partner's buttons with their own commands. The mod's
 	 *  screen groups them by partner; pressing one runs that button's own /trigger, as the page does. Nothing is changed. */
 	static void partners(MinecraftServer s, ServerPlayer p) {
-		if (!Pack.carries(p)) { CompoundTag t = new CompoundTag(); t.putString("screen", "close"); t.putString("why", "You need your Rat Pack with you."); send(p, t); return; }
+		if (!p.entityTags().contains("bm.pwc")) { CompoundTag t = new CompoundTag(); t.putString("screen", "close"); t.putString("why", "You need your Partner Wheel with you (or on your Rat Pack)."); send(p, t); return; }
 		run(s, p, "", "scoreboard players operation #me bm.pid = @s bm.pid", "data modify storage bm:tmp pw.acts set value []",
 			"function bm:p259/w/rows", "execute if score @s bm.pwesc matches 0.. run function bm:p184/wesc/row");
 		CompoundTag tmp = s.getCommandStorage().get(net.minecraft.resources.Identifier.fromNamespaceAndPath("bm", "tmp"));

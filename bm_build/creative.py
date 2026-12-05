@@ -101,7 +101,11 @@ def _fits(els):
 
 
 def _geom(m):
-    return json.dumps([m.get('elements', [])[:3], m.get('display', {}).get('fixed')], sort_keys=True)
+    # (3.2m, the owner: "kettle & capshun lose their headwear (such as in their creative forms) when blinking. it reappears when their
+    #  eyes open" - a face is the same head with another texture on it (#kt_face_blink), and comparing whole elements counted the
+    #  texture: no face got a twin, so every expression wore the head without the outfit. Only the shape counts now)
+    shape = [{k: e.get(k) for k in ('from', 'to', 'rotation')} for e in m.get('elements', [])[:3]]
+    return json.dumps([shape, m.get('display', {}).get('fixed')], sort_keys=True)
 
 
 # ---------------------------------------------------------------------------------------------------- the resource pack

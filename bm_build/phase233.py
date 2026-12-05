@@ -71,7 +71,8 @@ def generate(G):
     for w in FORMS:
         host, tag = P100.WHO[w]
         # (the pair, each second, as you: in form for three seconds more)
-        fn(f'p233/on/{w}', [f'execute unless score @s bm.cf{w} matches 1.. run playsound minecraft:block.amethyst_block.resonate player @a[distance=..16] ~ ~ ~ 1 1.4',
+        fn(f'p233/on/{w}', ['execute if entity @s[tag=bm.cfoff] run return 0',       # (3.2m: you've switched them off - the Gem's menu)
+                            f'execute unless score @s bm.cf{w} matches 1.. run playsound minecraft:block.amethyst_block.resonate player @a[distance=..16] ~ ~ ~ 1 1.4',
                             f'scoreboard players set @s bm.cf{w} 3'])
         sec.append(f'execute as @a[scores={{bm.cf{w}=1..}}] run scoreboard players remove @s bm.cf{w} 1')
         # (a few times a second: your partner's parts - every display about them - wear the outfit)
