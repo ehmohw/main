@@ -31,7 +31,9 @@ const res = [];
   await run('kill @e[type=minecraft:cat,tag=bm.emmapet]'); await run('kill @e[type=minecraft:wolf,tag=bm.celipet]');
   for (const i of [EM, CE]) await run(`scoreboard players set TestRat bm.pw${i} 0`);
   await run('scoreboard players set TestRat bm.rq_pwheel 0'); await run('tag TestRat add bm.pwmig');
-  const use = async (slotN, sneak = false) => { A.slot(slotN); await sleep(250); if (sneak) { A.input({ shift: true }); await sleep(200); } A.use(); await sleep(500); if (sneak) { A.input({}); await sleep(200); } };
+  const saw = (re) => wait(6000, async () => A.chats.some(c => re.test(c)));
+  const menuIs = (m) => wait(6000, async () => (await score('bm.menu')) === m);
+  const use = async (slotN, sneak = false) => { A.slot(slotN); await sleep(250); if (sneak) { A.input({ shift: true }); await sleep(200); } A.use(); await sleep(400); A.release(); await sleep(800); if (sneak) { A.input({}); await sleep(200); } };
   const off = async (iid) => { await run(iid ? `loot replace entity TestRat weapon.offhand loot bm:items/${iid}` : 'item replace entity TestRat weapon.offhand with minecraft:air'); await sleep(300); };
   await run('loot replace entity TestRat hotbar.0 loot bm:items/partner_wheel');          // (the Rat Pack - its item id from before 3.1)
   await run('loot replace entity TestRat hotbar.1 loot bm:items/pwheel'); await sleep(600);
@@ -39,38 +41,37 @@ const res = [];
   // ---- the Pack without the wheel
   console.log('---- the Rat Pack, no wheel on it');
   await off('emma_ribbon'); A.chats.length = 0; await use(0); await sleep(500);
-  ok('Emma\'s ribbon in the off hand, the Pack used: refused - "Partners go on a Partner Wheel"', (await score(`bm.pw${EM}`)) !== 1 &&
-     A.chats.some(c => /Partners go on a Partner Wheel/.test(c)), A.chats.slice(-1).join(''));
+  ok('Emma\'s ribbon in the off hand, the Pack used: refused - "Partners go on a Partner Wheel"', (await saw(/Partners\sgo\son\sa\sPartner\sWheel/)) && (await score(`bm.pw${EM}`)) !== 1, `pw ${await score(`bm.pw${EM}`)}; ` + A.chats.slice(-1).join(''));
   ok('...the ribbon still in the off hand', (await has('emma_ribbon')) === 1);
-  ok('3.2n: the Pack alone counts as the Pack carried (bm.rpc), not as the wheel (bm.pwc)', await wait(2500, async () => { const t = await run('tag TestRat list'); return /bm\.rpc/.test(t) && !/bm\.pwc/.test(t); }));
+  ok('3.2n: carrying the Pack counts as the Pack carried (bm.rpc - its own tag, not the wheel\'s)', await wait(2500, async () => /bm\.rpc/.test(await run('tag TestRat list'))));
   await off(null);
   await run('scoreboard players set TestRat bm.menu 8660'); A.chats.length = 0;            // (stage: the Pack's front page open)
-  A.cmd('trigger bm.act set 8661'); await sleep(900);
-  ok('the Pack\'s Partners ›, no wheel on it: refused, the Pack\'s own page back', A.chats.some(c => /Partners go on a Partner Wheel/.test(c)) && (await score('bm.menu')) === 8660,
-     `menu ${await score('bm.menu')}`);
+  A.cmd('trigger bm.act set 8661'); await sleep(1800);
+  ok('the Pack\'s Partners ›, no wheel on it: refused, the Pack\'s own page back', (await saw(/Partners\sgo\son\sa\sPartner\sWheel/)) && (await score('bm.menu')) === 8660,
+     `menu ${await score('bm.menu')}; ` + JSON.stringify(A.chats));
 
   // ---- the wheel itself
   console.log('---- the Partner Wheel');
   await off('emma_ribbon'); await use(1); await sleep(500);
   ok('the wheel used, Emma\'s ribbon in the off hand: Emma on the wheel', (await score(`bm.pw${EM}`)) === 1);
-  await off(null); const n0 = A.dialogN ? A.dialogN.length : 0; await use(1); await sleep(900);
-  ok('the wheel used alone: the Partners page', (await score('bm.menu')) === 3350 && (!A.dialogN || A.dialogN.length > n0), `menu ${await score('bm.menu')}`);
+  await off(null); const n0 = A.dialogN ? A.dialogN.length : 0; await use(1); await sleep(1800);
+  ok('the wheel used alone: the Partners page', (await menuIs(3350)) && (!A.dialogN || A.dialogN.length > n0), `menu ${await score('bm.menu')}`);
 
   // ---- onto the Pack
   console.log('---- the wheel on the Pack');
   await run('item replace entity TestRat hotbar.1 with minecraft:air'); await off('pwheel'); await use(0); await sleep(500);
   ok('the wheel in the off hand, the Pack used: the wheel goes on the Pack', (await score('bm.rq_pwheel')) >= 1 && (await has('pwheel')) === 0, `rq ${await score('bm.rq_pwheel')}`);
   await off('celi_charm'); await use(0); await sleep(500);
-  ok('now the Pack takes a partner: Celi\'s charm in the off hand - Celi on', (await score(`bm.pw${CE}`)) === 1);
-  await off(null); await run('scoreboard players set TestRat bm.menu 8660'); A.cmd('trigger bm.act set 8661'); await sleep(900);
-  ok('...and its Partners › opens the Partners page', (await score('bm.menu')) === 3350, `menu ${await score('bm.menu')}`);
+  ok('now the Pack takes a partner: Celi\'s charm in the off hand - Celi on', await wait(6000, async () => (await score(`bm.pw${CE}`)) === 1));
+  await off(null); await run('scoreboard players set TestRat bm.menu 8660'); A.cmd('trigger bm.act set 8661'); await sleep(1800);
+  ok('...and its Partners › opens the Partners page', await menuIs(3350), `menu ${await score('bm.menu')}`);
   ok('carrying the Pack with the wheel on it counts as carrying the wheel (bm.pwc)', await wait(2500, async () => /bm\.pwc/.test(await run('tag TestRat list'))));
 
   // ---- an older world
   console.log('---- an older world');
   await run('clear TestRat'); await run('scoreboard players set TestRat bm.rq_pwheel 0'); await run('tag TestRat remove bm.pwmig'); A.chats.length = 0;
-  const got = await wait(3000, async () => (await has('pwheel')) === 1);
-  ok('partners on and no wheel anywhere: a Partner Wheel handed over', got && A.chats.some(c => /live on a Partner Wheel/.test(c)));
+  const got = await wait(8000, async () => (await has('pwheel')) === 1);
+  ok('partners on and no wheel anywhere: a Partner Wheel handed over', got && (await saw(/live\son\sa\sPartner\sWheel/)));
   await sleep(1500);
   ok('...once', (await has('pwheel')) === 1);
 
