@@ -1430,10 +1430,14 @@ def generate(G):
     # ================================================================== the words: the wheel is the Rat Pack wherever a player reads it
     nw = 0
     tx = re.compile(r'(text:")((?:[^"\\]|\\.)*)(")')
+    # (3.2m: the Partner Wheel's own lore keeps its words wherever it's spelled out - the Fence's offers - as on the item itself)
+    _texts = lambda c: [c] if isinstance(c, str) else [v for x in c for v in _texts(x)] if isinstance(c, list) else \
+        [v for k, x in c.items() for v in ([x] if k == 'text' and isinstance(x, str) else _texts(x))] if isinstance(c, dict) else []
+    keep = {t for t in _texts(ITEMS['pwheel']['comps'].get('minecraft:lore', [])) if 'heel' in t}
     for name, L in F.items():
         for i, l in enumerate(L):
             if 'heel' not in l: continue
-            nl = tx.sub(lambda mm: mm.group(1) + reword(mm.group(2)) + mm.group(3), l)
+            nl = tx.sub(lambda mm: mm.group(0) if mm.group(2) in keep else mm.group(1) + reword(mm.group(2)) + mm.group(3), l)
             if nl != l: L[i] = nl; nw += 1
     rep['lines reworded'] = nw
     G.FUNCS['admin/help'] += [tellraw('@s', [T('/function bm:admin/rat_pack', 'yellow'), T('  the Rat Pack, and one of every tool, key, charm, map and call it holds', 'gray')])]
