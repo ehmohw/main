@@ -26,6 +26,16 @@ public class DialogScreensMixin {
 				cir.setReturnValue(s);
 				return;
 			}
+			if (dialog instanceof MultiActionDialog m && BmMenus.takes(m) && net.blackmarket.companion.menu.PartnersScreen.isPage(m) && RatPackScreen.available()) {
+				@SuppressWarnings("unchecked") DialogScreen<T> s = (DialogScreen<T>) (DialogScreen<?>) new net.blackmarket.companion.menu.PartnersScreen(prev, m, access);
+				cir.setReturnValue(s);
+				return;
+			}
+			if (dialog instanceof MultiActionDialog m && !BmMenus.pixel() && BmMenus.ours(m)) {      // (3.2l: classic, with a way back)
+				@SuppressWarnings("unchecked") DialogScreen<T> s = (DialogScreen<T>) (DialogScreen<?>) new net.blackmarket.companion.menu.ClassicScreen(prev, m, access);
+				cir.setReturnValue(s);
+				return;
+			}
 			if (dialog instanceof MultiActionDialog m && BmMenus.takes(m) && BankScreen.isFront(m) && RatPackScreen.available()) {
 				@SuppressWarnings("unchecked") DialogScreen<T> s = (DialogScreen<T>) (DialogScreen<?>) new BankScreen(prev, m, access);
 				cir.setReturnValue(s);

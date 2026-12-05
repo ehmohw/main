@@ -67,8 +67,10 @@ public final class BmMenus {
 	}
 
 	// ---------------------------------------------------------------- which dialogs
-	public static boolean takes(MultiActionDialog d) {
-		if (!pixel()) return false;
+	public static boolean takes(MultiActionDialog d) { return pixel() && ours(d); }
+
+	/** one of the datapack's menus the mod can draw (whichever way the switch is) */
+	public static boolean ours(MultiActionDialog d) {
 		if (!d.common().inputs().isEmpty()) return false;
 		for (DialogBody b : d.common().body()) if (!(b instanceof PlainMessage) && !(b instanceof ItemBody)) return false;
 		boolean ours = false;

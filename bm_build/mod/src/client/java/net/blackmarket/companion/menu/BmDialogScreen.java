@@ -372,7 +372,7 @@ public class BmDialogScreen extends MultiButtonDialogScreen {
 		Pixel.rect(g, tx, ty, tx + 9, ty + 9, 0xFF000000);
 		Pixel.rect(g, tx + 1, ty + 1, tx + 8, ty + 8, th ? 0xFFFFFFA0 : Pixel.lift(accent, 0.55) | 0xFF000000);
 		Pixel.rect(g, tx + 2, ty + 3, tx + 7, ty + 4, 0xFF000000); Pixel.rect(g, tx + 2, ty + 5, tx + 7, ty + 6, 0xFF000000);
-		if (th) g.setTooltipForNextFrame(f, Component.literal("Classic menus (the game's own dialogs). Switch back: Controls › Black Market."), mx, my);
+		if (th) g.setTooltipForNextFrame(f, Component.literal("Switch to classic menus (the game's own dialogs) - a \"Mod menus\" button on them switches back"), mx, my);
 
 		if (hover != null) {
 			List<Component> tip = new ArrayList<>();

@@ -38,11 +38,12 @@ public class BMCompanionClient implements ClientModInitializer {
 			if (kind.equals("bodies")) { net.blackmarket.companion.body.ClientBodies.update(t); return; }      // (3.2j: custom mobs' bodies, for your crosshair)
 			if (kind.equals("warn")) { net.blackmarket.companion.boss.Warnings.update(t); return; }      // (3.2l: the hard bosses' hazards, drawn)
 			if (kind.equals("tradebank")) { net.blackmarket.companion.menu.TradeBank.update(t); return; }      // (3.2j: the trade screen's bank marks)
-			if (kind.equals("close") && (sc instanceof RatPackScreen || sc instanceof BankScreen)) {
-				if (sc instanceof RatPackScreen rp) rp.shut(); else ((BankScreen) sc).shut();
+			if (kind.equals("close") && (sc instanceof RatPackScreen || sc instanceof BankScreen || sc instanceof net.blackmarket.companion.menu.PartnersScreen)) {
+				if (sc instanceof RatPackScreen rp) rp.shut(); else if (sc instanceof net.blackmarket.companion.menu.PartnersScreen ps) ps.shut(); else ((BankScreen) sc).shut();
 				if (ctx.client().player != null) ctx.client().player.sendOverlayMessage(Component.literal(t.getStringOr("why", "")));
 			}
 			else if (sc instanceof RatPackScreen rp && kind.equals("ratpack")) rp.update(t);
+			else if (sc instanceof net.blackmarket.companion.menu.PartnersScreen ps && kind.equals("partners")) ps.update(t);
 			else if (sc instanceof BankScreen bk && kind.equals("bank")) bk.update(t);
 		}));
 		// 3.2j: the 3D wings and KillerWatt's tendrils, drawn as part of the player (WearLayer)
@@ -60,6 +61,11 @@ public class BMCompanionClient implements ClientModInitializer {
 			for (String l : d) if (!l.isEmpty()) lines.add(net.minecraft.network.chat.Component.literal(" " + l).withStyle(net.minecraft.ChatFormatting.LIGHT_PURPLE));
 		});
 		net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents.DISCONNECT.register((h, mc) -> { net.blackmarket.companion.body.ClientBodies.clear(); net.blackmarket.companion.boss.Warnings.clear(); });
+		// (3.2l: the classic menus get a way back - the owner: "if you switch it to the classic datapack UI, you can't switch it back")
+		net.fabricmc.fabric.api.client.screen.v1.ScreenEvents.AFTER_INIT.register((mc, screen, sw, sh) -> {
+			if (screen instanceof net.blackmarket.companion.menu.ClassicScreen cs)
+				net.fabricmc.fabric.api.client.screen.v1.Screens.getWidgets(screen).add(cs.wayBack(sw));
+		});
 		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
 			if (mc.level != null && !mc.isPaused()) net.blackmarket.companion.body.ClientBodies.tick(mc.level);      // (3.2j: custom mobs turn on the arc)
 			if (mc.level != null && !mc.isPaused()) net.blackmarket.companion.boss.Warnings.tick(mc.level);       // (3.2l)

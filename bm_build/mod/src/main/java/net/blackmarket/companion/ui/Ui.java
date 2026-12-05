@@ -33,6 +33,7 @@ public final class Ui {
 						if (Pack.carries(p)) run(s, p, "", "function bm:p179/w/use");
 						else p.sendOverlayMessage(net.minecraft.network.chat.Component.literal("You need your Rat Pack with you."));
 					}
+					else if (op.equals("pw_list")) partners(s, p);
 					else if (op.startsWith("rp_") && Pack.ready()) Pack.handle(s, p, msg.tag());
 					else if (op.startsWith("bank_") && Bank.ready()) Bank.handle(s, p, msg.tag());
 					else if (op.startsWith("gb_") && Gutter.ready()) Gutter.handle(s, p, msg.tag());
@@ -53,5 +54,20 @@ public final class Ui {
 			var src = s.createCommandSourceStack().withSuppressedOutput();
 			for (String c : cmds) s.getCommands().performPrefixedCommand(src, "execute as " + p.getStringUUID() + " at @s run " + c);
 		} finally { quiet = was; Ui.mute = wasM; }
+	}
+
+	/** 3.2l: THE PARTNERS PAGE, whole - the datapack's own rows (p259/w/rows, and the Skiff Escort's) as it builds them for its
+	 *  Partners page, before that page cuts them into dialog pages: every partner's buttons with their own commands. The mod's
+	 *  screen groups them by partner; pressing one runs that button's own /trigger, as the page does. Nothing is changed. */
+	static void partners(MinecraftServer s, ServerPlayer p) {
+		if (!Pack.carries(p)) { CompoundTag t = new CompoundTag(); t.putString("screen", "close"); t.putString("why", "You need your Rat Pack with you."); send(p, t); return; }
+		run(s, p, "", "scoreboard players operation #me bm.pid = @s bm.pid", "data modify storage bm:tmp pw.acts set value []",
+			"function bm:p259/w/rows", "execute if score @s bm.pwesc matches 0.. run function bm:p184/wesc/row");
+		CompoundTag tmp = s.getCommandStorage().get(net.minecraft.resources.Identifier.fromNamespaceAndPath("bm", "tmp"));
+		net.minecraft.nbt.ListTag acts = tmp.getCompound("pw").flatMap(c -> c.getList("acts")).orElse(new net.minecraft.nbt.ListTag());
+		CompoundTag t = new CompoundTag();
+		t.putString("screen", "partners");
+		t.put("acts", acts.copy());
+		send(p, t);
 	}
 }
