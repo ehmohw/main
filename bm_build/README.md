@@ -21,6 +21,27 @@ New structures only generate in **chunks that haven't been explored yet**. Fly o
 
 Without the resource pack, the tokens, keys, hats and rats show as missing textures. Everything still works.
 
+## New in 3.2m: followers arrive where you can see them, the Partner Wheel back on its own, and a round of fixes
+
+**Which files do you need?** With the companion mod you need only `BlackMarket_Companion-3.2m.jar` and the **Fabric API** in
+`mods` (it carries the datapack and the resource pack). The two zips are for a plain install without the mod.
+
+- **Followers arrive in front of you**, about three blocks out (beside or behind you if that spot is blocked), standing on the
+  floor - never on top of you, and never hanging in the air because you happened to look up or down while calling them.
+- **The Partner Wheel is its own item again**, sold by the Fence beside the Rat Pack. Partners go on the wheel (a partner's item
+  in your off hand, use the wheel); used alone it opens the Partners page. Put the wheel on your Rat Pack (wheel in the off hand,
+  use the Pack) and the Pack takes partners and opens Partners too - without it, the Pack says so. If you already had partners,
+  you're handed a Partner Wheel once; nobody is lost.
+- **Weapons keep up**: Leo's trident, Celi's spear and Democratus's scythe stay in their hands through arrivals, faints,
+  going home and idle fidgets.
+- **Emma's wings** stay out through her fidgets in her Ethereal and Wraithfire forms; **her hair** now covers the sides and back
+  of her head.
+- **Kettle and Mr. Capshun** keep their creative-form hats while blinking (and with every other expression).
+- **Creative forms can be switched off**: the Gem of Creativity's menu, "Creative forms: on / off" - your followers beside it
+  keep their own look (the pair's gifts stay).
+- **The Gallery** shows a follower you haven't met as a big "?" - nothing of them until you've met them.
+- **The Gem's art skin**: the stray crown spike is gone, every face fits the front facet, and the hole in its back is closed.
+
 ## New in 3.2l: protected places that stay protected, a trick for every armour set, harder fights, and the characters' themes
 
 **Which files do you need?** With the companion mod you need only `BlackMarket_Companion-3.2l.jar` and the **Fabric API** in
