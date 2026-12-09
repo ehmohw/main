@@ -37,7 +37,7 @@ OFFER = {
     'dragon': ('minecraft:black_dye', 'black dye (a crayon)'), 'eraser': ('minecraft:pink_dye', 'pink dye'),
     'cursor': ('minecraft:white_dye', 'white dye'), 'inkblot': ('minecraft:ink_sac', 'an ink sac'),
     'speech': ('minecraft:writable_book', 'a book and quill'), 'dryad': ('minecraft:brown_mushroom', 'a brown mushroom'),
-    'sovereign': ('minecraft:chain', 'a chain'), 'vexis': ('minecraft:ender_eye', 'an eye of ender'),
+    'sovereign': ('minecraft:iron_chain', 'an iron chain'), 'vexis': ('minecraft:ender_eye', 'an eye of ender'),
     'mireling': ('minecraft:lily_pad', 'a lily pad'), 'keeper': ('minecraft:lead', 'a lead'),
     'ratking': ('minecraft:gold_ingot', 'a gold ingot'), 'glitch': ('minecraft:redstone', 'redstone dust'),
     'cake': ('minecraft:sugar', 'sugar'), 'sapling': ('minecraft:bone_meal', 'bone meal'),

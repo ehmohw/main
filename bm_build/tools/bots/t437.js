@@ -58,7 +58,9 @@ const res = [];
   // (stage: the doll set down at bx,bz - a real use on the block's top)
   let spot = 0;
   const setDown = async (D) => {
-    const bx = X - 10 + (spot % 10) * 2, bz = Z - 6 + 4 * Math.floor(spot / 10); spot++;
+    const sp = spot % 40; spot++;                 // (forty spots on the floor, cleared before reuse)
+    const bx = X - 10 + (sp % 10) * 2, bz = Z - 8 + 4 * Math.floor(sp / 10);
+    await run(`${O}kill @e[type=minecraft:item_display,x=${bx + 0.5},y=${Y + 1},z=${bz + 0.5},distance=..0.6]`); await run(`${O}kill @e[type=minecraft:interaction,x=${bx + 0.5},y=${Y + 1},z=${bz + 0.5},distance=..0.6]`);
     await run('clear TestRat'); await run(`loot replace entity TestRat hotbar.0 loot bm:items/${D.doll}`);
     await run(`${O}tp TestRat ${bx + 0.5} ${Y + 1} ${bz + 2.5} 180 45`); await wait(2000, async () => A.pos && Math.abs(A.pos.z - (bz + 2.5)) < 0.05, 100); await sleep(300);
     A.slot(0); await sleep(200); A.use(); await sleep(350); A.release(); await sleep(600);

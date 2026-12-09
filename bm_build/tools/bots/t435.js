@@ -45,7 +45,7 @@ const res = [];
     await run(`${O}execute at ${at} run tag @e[type=minecraft:item_display,distance=..${r}] add t435s`);
     const out = [];
     for (let i = 0; i < 80; i++) { const s = await run(`${O}data get entity @e[type=minecraft:item_display,tag=t435s,limit=1] item`);
-      if (!/has the following/.test(s)) break; out.push(s); await run(`${O}tag @e[type=minecraft:item_display,tag=t435s,limit=1] remove t435s`); }
+      if (/No entity/.test(s)) break; if (/has the following/.test(s)) out.push(s); await run(`${O}tag @e[type=minecraft:item_display,tag=t435s,limit=1] remove t435s`); }   // (a display with no item - an empty hand - skipped, not the end)
     await run(`${O}tag @e[tag=t435s] remove t435s`);
     // (and every mob's gear near it: the pet's own, and a body it wears its look on - Wilfrey's wither skeleton)
     await run(`${O}execute at ${at} run tag @e[type=!minecraft:player,type=!minecraft:item_display,type=!minecraft:interaction,type=!minecraft:marker,distance=..${r}] add t435e`);
@@ -95,6 +95,7 @@ const res = [];
     const s0 = await snap(pet, 6); await sleep(1200); const s0b = await snap(pet, 6);
     const anim = new Set(diff(s0, s0b));
     const own = new Set([...s0, ...s0b]);
+    if (process.env.DBG) { console.log('  own:', [...own].join(' ').slice(0, 300)); console.log('  pet:', (await run(`${O}data get entity ${pet} Pos`)).slice(0, 160)); }
     const bs = () => A.buttons().map(b => b.label);
     // LOOK ›
     const lk = A.buttons().find(b => /^Look ›/.test(b.label));
@@ -129,7 +130,10 @@ const res = [];
     }
     // SIZE
     if (A.buttons().some(b => /^Size:/.test(b.label))) {
-      const sc = async () => +((await run(`${O}attribute ${pet} minecraft:scale get`)).match(/is (-?[\d.]+)/) || [0, NaN])[1];
+      // (the Lightbringer's companion size is her Ophanim wheel drawn small - the tag bm.lhcz on her - not her host's scale)
+      const sc = name === 'lightbringer'
+        ? async () => (/Test passed/.test(await run(`${O}execute if entity ${pet.replace(/]$/, ',tag=bm.lhcz]')}`)) ? 0.5 : 1)
+        : async () => +((await run(`${O}attribute ${pet} minecraft:scale get`)).match(/is (-?[\d.]+)/) || [0, NaN])[1];
       const z0 = await sc(); await A.press(/^Size:/);
       ok(`${name}: Size - companion: the host shrinks`, /Companion/.test(bs().join('|')) && await wait(3000, async () => (await sc()) < z0 - 0.01), `${z0} -> ${await sc()}`);
       await A.press(/^Size:/);

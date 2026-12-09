@@ -67,7 +67,7 @@ follower isn't changed.
   diamond, Batty: glow berries, Eggbert: an egg, The Count: a clock, 8-Bit Cecil: an amethyst shard, 8-Bit Leo: a
   nautilus shell, 8-Bit Emma: a cooked salmon, The Sky Buddies: white wool (a cloud), The Doodle Mob: black dye (a
   crayon), The Eraser: pink dye, The Cursor: white dye, The Ink Blot: an ink sac, The Speech Bubble: a book and quill,
-  The Pale Dryad: a brown mushroom, The Bound Sovereign: a chain, Vexis, the Unlinked: an eye of ender, The Mireling: a
+  The Pale Dryad: a brown mushroom, The Bound Sovereign: an iron chain, Vexis, the Unlinked: an eye of ender, The Mireling: a
   lily pad, The Keeper of Bonds: a lead, The Rat King: a gold ingot, The Glitch: redstone dust, The Cake: sugar, The
   Sapling: bone meal, The Spawner: a blaze rod, The Cairn: a honeycomb (amber), The Hollow Statue Knight: a shield, The
   Mimic: a chest, The Ferro: a compass, The Atomic Rex: a glow ink sac, Talus: a moss block, Trivyrn: a fire charge, The

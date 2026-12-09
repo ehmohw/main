@@ -260,7 +260,8 @@ def pale(im, name, pal):
 FROG_SKIN = {1: ('light_blue_wool', 'blue_wool'), 2: ('orange_wool', 'red_wool'), 3: ('brown_wool', 'brown_terracotta'), 4: ('yellow_wool', 'yellow_terracotta')}
 import shiny as _SH
 FROG_SKIN[_SH.KEY['frog']] = _SH.FROG_SKIN                  # (2.94t: his shiny skin)
-ITEMS_OF = {'apo': lambda n: n.startswith('apo_'), 'tul': lambda n: n.startswith('tu_'), 'frog': lambda n: n == 'frog',
+ITEMS_OF = {'apo': lambda n: n.startswith('apo_'), 'tul': lambda n: n.startswith('tu_'), 'frog': lambda n: n == 'frog' or n.startswith('frr_'),     # (3.2t: and his rig, which had none of his looks)
+            
             'don': lambda n: n == 'donado' or (n.startswith('dnr_') and not n.startswith('dnr_eyes')), 'pearl': lambda n: n == 'pearlman' or (n.startswith('pmr_') and n.count('_') == 1), 'fishy': lambda n: n.startswith('fy_') and n != 'fy_bowl',
             'dennis': lambda n: n.startswith('dw_') and n != 'dw_horn', 'pistachio': lambda n: n.startswith('ps_'), 'omega': lambda n: n.startswith('om_') and n not in ('om_monocle', 'om_banner', 'om_brazier'),
             'ashur': lambda n: n.startswith('as_'), 'chef': lambda n: n.startswith('cf_'), 'neighbor': lambda n: n.startswith('nb_'),
@@ -433,12 +434,14 @@ def generate(G):
         ['execute as @e[type=minecraft:item_display,tag=bm.tup_pet] if score @s bm.pid = #me bm.pid run function bm:p138/sfx'], 'Tullius')
     # ---- the Frog and Donado: the flip-book body riding the wolf (its pose and helm stay in its custom_model_data)
     # (2.79a: Donado in the overworld wears his rig - every part of it but his eyes takes the look, as the old body did)
-    for w, host, bodies, refresh, nm in (('frog', 'bm.frogpet,tag=!bm.fvault,tag=!bm.ffpet', ['bm.fp_body'], 'p20/frog/refresh', 'The Frog'),
+    for w, host, bodies, refresh, nm in (('frog', 'bm.frogpet,tag=!bm.fvault,tag=!bm.ffpet', ['bm.fp_body', 'bm.frr'], 'p20/frog/refresh', 'The Frog'),
                                          ('don', 'bm.donado,tag=!bm.ffpet', ['bm.dn_body', 'bm.dnr,tag=!bm.dnr_eyes'], 'p25/don/refresh', 'Donado')):
         on = [f'execute on passengers if entity @s[tag={b}] run function bm:p138/sfx' for b in bodies]
         fn(f'p138/{w}/dress', [f'function bm:p138/k/{w}'] + on)
         G.FUNCS[refresh].append(f'function bm:p138/{w}/dress')
         now(w, [f'execute as @e[type=minecraft:wolf,tag={host}] if score @s bm.pid = #me bm.pid at @s run function bm:p138/{w}/now2'], on, nm)
+    # (3.2t: the rig Frog wears his look too - his head is redrawn on every blink, so it takes the look again there)
+    G.FUNCS['p63/frog/headmodel'].append('function bm:p138/frog/dress')
     # (the old-body check used to take any model but "bm:frog" for a stale one)
     sec = G.FUNCS['loop/second']
     k = next(i for i, l in enumerate(sec) if 'tag=bm.fp_body] unless items entity @s contents *[minecraft:item_model="bm:frog"]' in l)

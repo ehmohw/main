@@ -48,7 +48,7 @@ const res = [];
     await run(`${O}execute at ${at} run tag @e[type=minecraft:item_display,distance=..${r}] add t436s`);
     const out = [];
     for (let i = 0; i < 80; i++) { const s = await run(`${O}data get entity @e[type=minecraft:item_display,tag=t436s,limit=1] item`);
-      if (!/has the following/.test(s)) break; out.push(s); await run(`${O}tag @e[type=minecraft:item_display,tag=t436s,limit=1] remove t436s`); }
+      if (/No entity/.test(s)) break; if (/has the following/.test(s)) out.push(s); await run(`${O}tag @e[type=minecraft:item_display,tag=t436s,limit=1] remove t436s`); }   // (a display with no item - an empty hand - skipped, not the end)
     await run(`${O}tag @e[tag=t436s] remove t436s`);
     return tokens(out);
   };
@@ -232,7 +232,10 @@ const res = [];
     A.slot(1); await sleep(300);
     ok(`${k}: ...its menu`, await menu(sx, sz), D().slice(0, 100));
     if (bs().some(l => /^Size:/.test(l))) {
-      const sc = async () => parseFloat(((await run(`${O}attribute ${PET(K, sx, sz)} minecraft:scale get`)).match(/is (-?[\d.]+)/) || [0, 'NaN'])[1]);
+      // (the Lightbringer's companion size is her Ophanim wheel drawn small - the tag bm.lhcz - not her host's scale)
+      const sc = k === 'lightbringer'
+        ? async () => (/Test passed/.test(await run(`${O}execute if entity ${PET(K, sx, sz).replace(/]$/, ',tag=bm.lhcz]')}`)) ? 0.5 : 1)
+        : async () => parseFloat(((await run(`${O}attribute ${PET(K, sx, sz)} minecraft:scale get`)).match(/is (-?[\d.]+)/) || [0, 'NaN'])[1]);
       const z0 = await sc(); await A.press(/^Size:/); await sleep(1500); const z1 = await sc();
       ok(`${k}: ...Size: companion (smaller)`, z1 < z0, `${z0} -> ${z1}`);
       await A.press(/^Size:/); await sleep(1500);
