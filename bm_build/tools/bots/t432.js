@@ -126,9 +126,9 @@ const res = [];
      && (await mdl('wingr')) === 'ew_wingr', `${await mdl('body')}, ${await mdl('legl')}, ${await mdl('wingr')}`);
   await menu();
   ok('...her menu shows "Style: Tempest", in Tempest\'s cavalry blue', lbls().some(l => /^⚔ Style: Tempest/.test(l))
-     && JSON.stringify(A.dialogN[A.dialogN.length - 1]).toLowerCase().includes('#5b84e6'), lbls().join(' | '));
+     && JSON.stringify(A.dialogN[A.dialogN.length - 1]).toLowerCase().includes('#8498cd'), lbls().join(' | '));
   // (3.2p) her colour round her in the form: a cavalry-blue aura, each second (dust particles as the client got them)
-  const blue = A.parts.filter(p => p.t > Date.now() - 4000 && p.rgb && Math.abs(p.rgb[0] - 0.30) < 0.03 && Math.abs(p.rgb[1] - 0.46) < 0.03 && Math.abs(p.rgb[2] - 0.88) < 0.03).length;
+  const blue = A.parts.filter(p => p.t > Date.now() - 4000 && p.rgb && Math.abs(p.rgb[0] - 0.52) < 0.03 && Math.abs(p.rgb[1] - 0.60) < 0.03 && Math.abs(p.rgb[2] - 0.80) < 0.03).length;
   ok('...and round her, Tempest\'s cavalry-blue aura', blue >= 8, `${blue} blue dust in 4 s; seen ${[...new Set(A.parts.slice(-200).map(p => p.rgb ? p.rgb.map(v => v.toFixed(2)).join(',') : p.id))].slice(0, 12).join(' | ')}`);
   A.click(/^⚔ Style/); await sleep(1000); A.click(/^« Back$/); await sleep(1000);
   ok('« Back from her styles: her Wraithfire menu again', lbls().some(l => /^Wraithfire Form: /.test(l)), lbls().join(' | '));

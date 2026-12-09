@@ -21,6 +21,12 @@ New structures only generate in **chunks that haven't been explored yet**. Fly o
 
 Without the resource pack, the tokens, keys, hats and rats show as missing textures. Everything still works.
 
+## New in 3.2q: softer style colours
+
+- **Emma's battle style colours are softer**, keeping the same hues: a dusky lavender for Guardian, a pale sea glass for
+  Huntress and a muted cavalry blue for Tempest. This covers her armour, her aura and strike particles, and the style's
+  name in her menu.
+
 ## New in 3.2p: Emma's menu, tidied, and a colour for each battle style
 
 **Emma's menu, tidied.** Her menu had grown into a wall of a dozen buttons; it's now a short main page with sub-pages:

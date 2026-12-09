@@ -38,13 +38,13 @@ BY = f'minecraft:magic by {ME}'
 DMG, DMG_GEM, LANCE_D = 14, 18, 16
 CYC_D, REQ_D, STAR_D, STAR_GEM, STAR_SPL = 8, 22, 40, 50, 14
 FLY = 0.44                                                  # (KillerWatt's ethereal flight: blocks a tick)
-# (3.2p) each style has its colour - Guardian purple, Huntress sea-glass green, Tempest cavalry blue: her aura in the form, her strikes, her menu
+# (3.2p, softened in 3.2q: "the colors could be softer") each style has its colour - Guardian purple, Huntress sea-glass green, Tempest cavalry blue: her aura in the form, her strikes, her menu
 # style: range, lance every n s, splash radius/damage, ward radius/damage, charge a second, foes round you for the Cyclone
-STYLES = {1: dict(name='Guardian', col='#b585ff', rgb=(0.70, 0.45, 1.0), r=16, lance=3, sr=4, sd=7, wr=4, wd=8, ch=8, cyc=2,
+STYLES = {1: dict(name='Guardian', col='#b597d8', rgb=(0.71, 0.59, 0.85), r=16, lance=3, sr=4, sd=7, wr=4, wd=8, ch=8, cyc=2,
                   tip='Monsters near you first; a stronger Soul Ward round you; surrounded, she whirls.'),
-          2: dict(name='Huntress', col='#8ee0bf', rgb=(0.55, 0.88, 0.74), r=28, lance=1, sr=3, sd=6, wr=3, wd=5, ch=8, cyc=4,
+          2: dict(name='Huntress', col='#a4d6c0', rgb=(0.64, 0.84, 0.75), r=28, lance=1, sr=3, sd=6, wr=3, wd=5, ch=8, cyc=4,
                   tip='28 blocks; a Wraith Lance every second; the biggest threat - a boss - first.'),
-          3: dict(name='Tempest', col='#5b84e6', rgb=(0.30, 0.46, 0.88), r=24, lance=2, sr=5, sd=9, wr=3, wd=5, ch=16, cyc=3,
+          3: dict(name='Tempest', col='#8498cd', rgb=(0.52, 0.60, 0.80), r=24, lance=2, sr=5, sd=9, wr=3, wd=5, ch=16, cyc=3,
                   tip='Every strike bursts wide; her wraithfire charges twice as fast.')}
 C_FLY, C_STYLE = 7310, 7311                                 # (her menu: 7311-7313 the styles)
 C_LOOK = 7314                                               # (3.2o: her look in the form - Wraithfire / her dress / Ethereal; bm.emws, yours)
