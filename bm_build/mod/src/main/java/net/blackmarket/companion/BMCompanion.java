@@ -49,6 +49,7 @@ public class BMCompanion implements ModInitializer {
 		ServerTickEvents.START_SERVER_TICK.register(BMCompanion::markPresent);
 		net.blackmarket.companion.ui.Ui.init();          // (the mod's screens: the Rat Pack, the banks, the heist)
 		net.blackmarket.companion.body.Bodies.init();      // (3.2j: custom mobs are hit where their model is)
+		net.blackmarket.companion.body.FollowerAI.init();  // (3.2n: a follower is its own mob - its own AI, silent, never drawn)
 		net.blackmarket.companion.boss.Fights.init();      // (3.2l: the hard bosses, harder - with the mod on the server)
 		net.blackmarket.companion.gear.Kit.init();         // (3.2l: the armour sets' tricks, pairs, trios and openings)
 		// Any server (a singleplayer world too): make sure the world has its own copy. A dedicated server already did this

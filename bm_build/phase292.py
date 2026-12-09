@@ -33,7 +33,7 @@ CALL = re.compile(r'function bm:([\w/.-]+)')
 
 def generate(G):
     import phase125
-    import P28
+    import phase28 as P28
     F, fn = G.FUNCS, G.fn
     WHO = phase125.WHO
     pets = {tag for (_n, _p, _c, _h, tag, *_r) in WHO.values()}

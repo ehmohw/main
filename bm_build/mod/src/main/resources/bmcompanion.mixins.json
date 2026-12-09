@@ -23,6 +23,7 @@
 		"GuardMobMixin",
 		"GuardDoorMixin",
 		"DoorGoalAccess",
+		"MobGoalsAccess",
 		"GuardEndermanMixin",
 		"GuardEndermanPlaceMixin",
 		"GuardFireMixin",
