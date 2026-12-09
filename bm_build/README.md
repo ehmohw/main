@@ -32,7 +32,7 @@ Without the resource pack, the tokens, keys, hats and rats show as missing textu
 - **Buff ›** opens a page with her five buffs, the one she's using ticked ✔. Pick one and you're back on her menu.
 - **Style ›** opens her three battle styles in the same way, each with a line on how she fights.
 - **Each battle style has its own colour:** Guardian is **purple**, Huntress **sea-glass green** and Tempest **cavalry blue**.
-  You see it in a ring and drift of light round her every second in her Wraithfire Form, in her strikes and their crescents,
+  Her **armour itself** takes the colour (her wings stay frosted soul-blue), and changes the moment you pick a style. You also see it in a ring and drift of light round her every second in her Wraithfire Form, in her strikes and their crescents,
   in a burst when you pick the style, and on its name in her menu.
 - **Esc** (« Back) on a sub-page returns to her menu. On the main page it closes the menu, or returns to the Partners page if
   you came from there.

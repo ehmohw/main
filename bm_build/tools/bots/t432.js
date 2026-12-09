@@ -8,6 +8,7 @@
 //   the cheer (her hands-up pose, state 6) as she buffs, standing by you for 45 s: a few times at most (it was every 3 s: 15)
 //   Buff cheer: off - never in 30 s; on again
 //   Ethereal: right-clicked - she sits (state 4, not her hover); again - she stands; walking after you on the ground - she walks (state 1)
+//   (3.2p) her armour in her style's colour: Huntress green unset, cavalry blue once Tempest is picked
 //   Wraithfire Emma (the heart given her by the player): her menu's Look - her dress, Ethereal, Wraithfire - wings out, still in the form
 //   her ribbon hung in an item frame by the player: Emma climbs out, and buffs nobody (10 s beside her, none of her effects)
 const { bot, rcon, sleep } = require('./lib_resp');
@@ -23,10 +24,9 @@ const res = [];
   await run(`${O}fill ${X - 20} ${Y} ${Z - 20} ${X + 20} ${Y} ${Z + 20} minecraft:stone`);
   await run(`${O}fill ${X - 20} ${Y + 1} ${Z - 20} ${X + 20} ${Y + 10} ${Z + 20} minecraft:air`);
   const A = await bot('TestRat'); await sleep(800); await run(`${O}tp TestRat ${X + 0.5} ${Y + 1} ${Z + 0.5} 0 0`); await sleep(1200); A.stand();
-  // dust particles as the client gets them: their colour (26.x sends it as an int RGB; floats on older ones)
-  A.parts = []; A.on('world_particles', p => { try { const d = p.particle || {}; let rgb = null; const c = d.data && (d.data.color ?? d.data.fromColor);
-    if (typeof c === 'number') rgb = [(c >> 16 & 255) / 255, (c >> 8 & 255) / 255, (c & 255) / 255]; else if (c && c.x != null) rgb = [c.x, c.y, c.z];
-    else if (Array.isArray(c)) rgb = c; A.parts.push({ t: Date.now(), id: d.type ?? d.particleId, rgb, raw: A.parts.length < 1 ? JSON.stringify(p).slice(0, 300) : null }); } catch (e) {} });
+  // dust particles as the client gets them (26.x, unparsed by the library: a varint particle id - 21 is dust - then its colour, ARGB)
+  A.parts = []; A.on('world_particles', p => { try { const raw = p.data && (p.data.data || p.data); const b = Buffer.from(raw);
+    A.parts.push({ t: Date.now(), id: b[0], rgb: b[0] === 21 ? [b[2] / 255, b[3] / 255, b[4] / 255] : null }); } catch (e) {} });
   const eidOf = async sel => { const m = (await run(`${O}data get entity ${sel} UUID`)).match(/\[I; (-?\d+), (-?\d+), (-?\d+), (-?\d+)\]/); if (!m) return null;
     const h = m.slice(1).map(v => ((+v) >>> 0).toString(16).padStart(8, '0')).join(''); const u = `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
     const e = Object.values(A.ents).find(e => e.objectUUID === u); return e ? e.entityId : null; };
@@ -100,7 +100,7 @@ const res = [];
   ok('the heart given to Emma (right-clicked holding it): her Wraithfire Form', await wait(4000, () => hasTag('bm.emwl')));
   const mdl = async p => ((await run(`execute at ${EM} run data get entity @e[type=minecraft:item_display,tag=bm.ep_${p},sort=nearest,limit=1] item.components."minecraft:item_model"`)).match(/"bm:([\w]+)"/) || [0, '?'])[1];
   const wingOut = async () => +((await run(`execute at ${EM} run data get entity @e[type=minecraft:item_display,tag=bm.ep_wingr,sort=nearest,limit=1] transformation.scale[0]`)).match(/([\d.]+)f/) || [0, 0])[1] > 0;
-  ok('...in her Wraithfire armour', (await mdl('body')) === 'ew_body', await mdl('body'));
+  ok('...in her Wraithfire armour, in Huntress sea-glass green (her style, unset)', (await mdl('body')) === 'ew2_body' && (await mdl('armr')) === 'ew2_armr', `${await mdl('body')}, ${await mdl('armr')}`);
   await menu();
   const look = () => (A.buttons().find(b => /^Look: /.test(b.label || b.text || '')) || {}).label || '';
   ok('her menu has "Look: Wraithfire"', /Look: Wraithfire/.test(look()), A.buttons().map(b => b.label || b.text).join(' | ').slice(0, 240));
@@ -113,7 +113,7 @@ const res = [];
   ok('pressed: Ethereal white - wings out, still in the form', b2 === 'ee_body' && w2 === 'ee_wingr' && await wingOut() && await hasTag('bm.emwl'), `body ${b2}, wing ${w2}`);
   ok('...and she still flies (hovering or flying, not walking the ground)', [5, 7, 9, 12].includes(await ems()) || await wait(3000, async () => [5, 7, 9].includes(await ems())), `state ${await ems()}`);
   A.click(/^Look: /); await sleep(1500);
-  ok('pressed again: back in her Wraithfire armour', (await mdl('body')) === 'ew_body', await mdl('body'));
+  ok('pressed again: back in her Wraithfire armour', (await mdl('body')) === 'ew2_body', await mdl('body'));
   // (3.2p) the form's page: the form, flying, Buff ›, Style ›, Look - and the styles on their own page
   ok('her Wraithfire menu: Form, Fly with me, Buff ›, Style ›, Look, Wardrobe ›, Settings, Send her home',
      ['Wraithfire Form: ', 'Fly with me', '✦ Buff: ', '⚔ Style: ', 'Look: ', 'Wardrobe ›', 'Settings', 'Send her home'].every(w => lbls().some(l => l.includes(w))), lbls().join(' | '));
@@ -122,6 +122,8 @@ const res = [];
      ['Guardian', 'Huntress', 'Tempest'].every(w => lbls().some(l => l.endsWith(w))) && lbls().some(l => /^✔ Huntress/.test(l)) && lbls().includes('« Back'), lbls().join(' | '));
   A.click(/Tempest$/); await sleep(1200);
   ok('...Tempest picked: hers now (bm.emsty 3)', /has 3 /.test(await run('scoreboard players get TestRat bm.emsty')));
+  ok('...and her armour turns cavalry blue (ew3_), her wings as they were', await wait(3000, async () => (await mdl('body')) === 'ew3_body' && (await mdl('legl')) === 'ew3_legl')
+     && (await mdl('wingr')) === 'ew_wingr', `${await mdl('body')}, ${await mdl('legl')}, ${await mdl('wingr')}`);
   await menu();
   ok('...her menu shows "Style: Tempest", in Tempest\'s cavalry blue', lbls().some(l => /^⚔ Style: Tempest/.test(l))
      && JSON.stringify(A.dialogN[A.dialogN.length - 1]).toLowerCase().includes('#5b84e6'), lbls().join(' | '));

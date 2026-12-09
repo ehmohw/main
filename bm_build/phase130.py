@@ -154,7 +154,15 @@ def generate(G):
                            'execute if score #ews bm.rng matches 1 run return run function bm:p130/look/dress',
                            'execute if score #ews bm.rng matches 2 run return run function bm:p130/look/ethskin',
                            'function bm:p130/look/wraith'])
-    fn('p130/look/wraith', look('ew', 'ew') + [cond('execute if entity @s[tag=bm.emcar]', model('armr', 'ew_armr_free')), bright])
+    # (3.2p) the owner: "I was hoping the armor itself would change colors" - her armour in her battle style's colour (ew1_ Guardian
+    # purple, ew2_ Huntress sea-glass green, ew3_ Tempest cavalry blue); the wings stay frosted soul-blue
+    sty_of = ['scoreboard players set #wsty bm.rng 2', 'execute on owner if score @s bm.emsty matches 1..3 run scoreboard players operation #wsty bm.rng = @s bm.emsty']
+    fn('p130/look/wraith', sty_of + [f'execute if score #wsty bm.rng matches {n} run function bm:p130/look/wraith{n}' for n in STYLES])
+    for n in STYLES:
+        fn(f'p130/look/wraith{n}', [model(p, f'ew{n}_{p}') for p in WPARTS] + [model(w, f'ew_{w}') for w in WINGS] +
+           [cond('execute if entity @s[tag=bm.emcar]', model('armr', f'ew{n}_armr_free')), bright])
+    fn('p130/look/arm_free', sty_of + [cond(f'execute if score #wsty bm.rng matches {n}', model('armr', f'ew{n}_armr_free')) for n in STYLES])
+    fn('p130/look/arm', sty_of + [cond(f'execute if score #wsty bm.rng matches {n}', model('armr', f'ew{n}_armr')) for n in STYLES])
     fn('p130/look/dress', [model(p, f'em_{p}') for p in ('body', 'head', 'armr', 'arml', 'legr', 'legl')] +
        ['scoreboard players operation #emo bm.rng = @s bm.emm', 'function bm:p57/outfit'] + [model(w, f'ew_{w}') for w in WINGS] +
        ['execute as @e[type=minecraft:item_display,tag=bm.emsel,tag=!bm.ep_wingr,tag=!bm.ep_wingl,tag=!bm.ep_wingro,tag=!bm.ep_winglo] run data remove entity @s brightness',
@@ -424,7 +432,7 @@ def generate(G):
     fn('p130/carry/on_emma', ['execute on vehicle if entity @s[type=minecraft:cat,tag=bm.emmapet] run return 1', 'return 0'])
     fn('p130/carry/lift', ['tag @s add bm.emcar', 'data modify entity @s Sitting set value 1b', 'data modify entity @s NoGravity set value 1b',
                            'data modify entity @s Motion[1] set value 0.42d', 'scoreboard players operation #me bm.pid = @s bm.pid', sel_parts,
-                           model('armr', 'ew_armr_free'), 'tag @e[type=minecraft:item_display,tag=bm.emsel] remove bm.emsel',
+                           'function bm:p130/look/arm_free', 'tag @e[type=minecraft:item_display,tag=bm.emsel] remove bm.emsel',
                            'particle minecraft:soul_fire_flame ~ ~1 ~ 0.5 0.4 0.5 0.06 30', 'particle minecraft:end_rod ~ ~1.5 ~ 0.6 0.4 0.6 0.05 16',
                            'playsound minecraft:block.amethyst_block.resonate neutral @a[distance=..16] ~ ~ ~ 1 1.5'])
     # every tick, carrying: KillerWatt's ethereal flight
@@ -456,7 +464,7 @@ def generate(G):
     # she lets go (you sneaked; she lost the form; she fainted or went home): her axe back, gravity back
     fn('p130/carry/end', ['tag @s remove bm.emcar', 'data modify entity @s Sitting set value 0b', 'data modify entity @s NoGravity set value 0b',
                           'scoreboard players operation #me bm.pid = @s bm.pid', sel_parts,
-                          cond('execute if entity @s[tag=bm.emwl]', model('armr', 'ew_armr')),
+                          'execute if entity @s[tag=bm.emwl] run function bm:p130/look/arm',
                           cond('execute unless entity @s[tag=bm.emwl] if score @s bm.eme matches 1..', model('armr', 'ee_armr')),
                           'tag @e[type=minecraft:item_display,tag=bm.emsel] remove bm.emsel', 'scoreboard players set @s bm.ems -1'])
     fn('p130/carry/drop', ['execute on passengers run ride @s dismount', 'function bm:p130/carry/end'])
@@ -516,6 +524,7 @@ def generate(G):
                                                                   3: 'Tempest - let\'s blow them all away~!'}[s]) for s in STYLES] +
        ['scoreboard players operation #me bm.pid = @s bm.pid',
         ] + [f'execute if score @s bm.emsty matches {s} as @e[type=minecraft:cat,tag=bm.emmapet,tag=bm.emwl] if score @s bm.pid = #me bm.pid at @s run function bm:p130/st/{s}/burst' for s in STYLES] +
+       ['execute as @e[type=minecraft:cat,tag=bm.emmapet,tag=bm.emwl] if score @s bm.pid = #me bm.pid at @s run function bm:p130/look/re'] +
        ['playsound minecraft:block.amethyst_block.chime player @s ~ ~ ~ 1 1.5', 'function bm:p57/menu'])
     # the form's own words
     tg = G.FUNCS['p127/em/toggle']
@@ -575,10 +584,32 @@ def _wraith(img, kind):
     return out
 
 
+def _restyle(img, rgb):
+    """(3.2p) her soul-cyan armour in a battle style's colour: every tinted pixel takes the style's hue, its saturation scaled
+    to the style's (sea glass is softer than soul cyan), its lightness kept - dark steel stays dark, the glow stays bright"""
+    import colorsys
+    from PIL import Image
+    th, _, ts = colorsys.rgb_to_hls(*rgb)
+    out = Image.new('RGBA', img.size)
+    for y in range(img.size[1]):
+        for x in range(img.size[0]):
+            r, g, b, a = img.getpixel((x, y))
+            h, l, s = colorsys.rgb_to_hls(r / 255, g / 255, b / 255)
+            if s > 0.08: h, s = th, min(1.0, s * ts / 0.85)
+            out.putpixel((x, y), tuple(int(round(v * 255)) for v in colorsys.hls_to_rgb(h, l, s)) + (a,))
+    return out
+
+
+WING_TEX = ('ew_feather', 'ew_down')                        # (the wings' own: they stay soul-blue in every style)
+
+
 def textures():
     T_ = EA.textures()
     kinds = {'ee_feather': 'feather', 'ee_down': 'feather', 'ee_blade': 'blade'}
-    return {'ew' + k[2:]: _wraith(v, kinds.get(k, 'armour')) for k, v in T_.items() if k.startswith('ee_') and k != 'ee_face'}
+    ew = {'ew' + k[2:]: _wraith(v, kinds.get(k, 'armour')) for k, v in T_.items() if k.startswith('ee_') and k != 'ee_face'}
+    for n, st in STYLES.items():
+        ew.update({f'ew{n}' + k[2:]: _restyle(v, st['rgb']) for k, v in list(ew.items()) if k.startswith('ew_') and k not in WING_TEX})
+    return ew
 
 
 def rp(R):
@@ -597,13 +628,19 @@ def rp(R):
             if any(f['texture'][1:].replace('ew_', 'ee_') in glow for f in e['faces'].values()): e['light_emission'] = 12
             els2.append(e)
         return tex2, els2
+    def styled(n, model):                                    # (3.2p: the same model on its style's textures)
+        tex, els = model
+        return {k: (v.replace('bm:block/ew_', f'bm:block/ew{n}_') if not any(v.endswith(w) for w in WING_TEX) else v) for k, v in tex.items()}, els
     for p in WPARTS + WINGS:
         tex, els = M[f'ee_{p}']
         R.HATS[f'ew_{p}'] = recast(tex, els)
+        if p in WPARTS:
+            for n in STYLES: R.HATS[f'ew{n}_{p}'] = styled(n, R.HATS[f'ew_{p}'])
     # (carrying you: her right hand free - the arm without the axe, a thumb out like her left)
     tex, els = M['ee_armr']
     cx = EA.PIVOT['armr'][0]
     free = copy.deepcopy(els[:5]) + [EA._el((cx - 1.5, 13.4, -0.6), (cx - 0.6, 14.6, 0.2), 'ee_glove', EA.PIVOT['armr'])]
     used = sorted({f['texture'][1:] for e in free for f in e['faces'].values()})
     R.HATS['ew_armr_free'] = recast({k: tex.get(k, f'bm:block/{k}') for k in used}, free)
-    R.DISPLAY_3D_EXTRA = getattr(R, 'DISPLAY_3D_EXTRA', ()) + ('ew_',)
+    for n in STYLES: R.HATS[f'ew{n}_armr_free'] = styled(n, R.HATS['ew_armr_free'])
+    R.DISPLAY_3D_EXTRA = getattr(R, 'DISPLAY_3D_EXTRA', ()) + ('ew_',) + tuple(f'ew{n}_' for n in STYLES)
