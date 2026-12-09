@@ -70,6 +70,18 @@ public class BmDialogScreen extends MultiButtonDialogScreen {
 	private Identifier titleItem;
 	private final Map<Identifier, ItemStack> stacks = new HashMap<>();
 
+	// (3.2r) a follower's own pages: tabs over the panel (Menu / Settings / Wardrobe - the pages' own buttons, lifted out of
+	// the grid), and a side panel at its left: their live model and how they're doing (the crew feed, as the HUD has it)
+	private int page;                                   // 0 their menu, 1 settings, 2 wardrobe
+	private Btn tabSet, tabWd, tabBack;
+	private final int[][] tabBox = new int[3][];
+	private boolean side;
+	private int sx0, sy0, sh;
+	static final int SIDE_W = 118, TAB_H = 15;
+	private static float turn;                          // (the turntable: kept across pages, dragged by the mouse)
+	private static long turnAt;
+	private boolean dragging;
+
 	// ---------------------------------------------------------------- laid out
 	private int px0, py0, pw, ph;          // the panel
 	private int headH;                      // the header band
@@ -108,11 +120,31 @@ public class BmDialogScreen extends MultiButtonDialogScreen {
 
 		for (ActionButton ab : dlg.actions()) btns.add(classify(ab));
 		exit = dlg.exitAction().map(this::classify).orElse(null);
+		if (titleWho != null) tabs();
 		theme = Theme.of(name + " " + titleSub.getString(), btns);
 		if (theme.icon != null) titleItem = BmMenus.itemNamed(theme.icon);
 		if (titleItem == null && titleWho == null) titleItem = BmMenus.itemNamed(titleCase(name));
 		for (DialogBody b : dlg.common().body()) if (b instanceof ItemBody ib) itemBodies.add(ib);
 	}
+
+	private void tabs() {
+		String sub = titleSub.getString().toLowerCase(Locale.ROOT);
+		page = sub.contains("settings") ? 1 : sub.contains("wardrobe") ? 2 : 0;
+		for (Btn b : btns) {
+			if (b.kind != Kind.BUTTON) continue;
+			String t = strip(b.text.getString());
+			if (tabSet == null && t.equals("Settings")) tabSet = b;
+			else if (tabWd == null && t.startsWith("Wardrobe")) tabWd = b;
+		}
+		if (tabSet == null && tabWd == null) return;                  // (not one of their pages: no tabs)
+		btns.remove(tabSet); btns.remove(tabWd);
+		if (page != 0) for (Btn b : btns) if (b.kind == Kind.NAV && b.text.getString().contains("Back")) { tabBack = b; break; }
+	}
+
+	private boolean tabbed() { return tabSet != null || tabWd != null; }
+
+	/** a tab's button: its page's own (null where it isn't here, or it's this page) */
+	private Btn tabBtn(int i) { return i == page ? null : i == 0 ? tabBack : i == 1 ? tabSet : tabWd; }
 
 	private static String titleCase(String s) {
 		StringBuilder b = new StringBuilder();
@@ -235,7 +267,8 @@ public class BmDialogScreen extends MultiButtonDialogScreen {
 		for (Btn b : btns) if (b.kind == Kind.BUTTON) bw = Math.max(bw, b.ab.button().width());
 		want = Math.max(want, cols * Math.max(bw, 120) + (cols - 1) * GAP);
 		want = Math.max(want, f.width(titleMain) + f.width(titleSub) + 80);
-		pw = Math.min(Math.max(want + 2 * PAD, 236), this.width - 16);
+		side = titleWho != null && this.width >= Math.max(want + 2 * PAD, 236) + SIDE_W + 6 + 16;
+		pw = Math.min(Math.max(want + 2 * PAD, 236), this.width - 16 - (side ? SIDE_W + 6 : 0));
 		int inner = pw - 2 * PAD;
 
 		headH = (titleWho != null || titleItem != null) ? 40 : (titleSub.getString().isEmpty() ? 24 : 32);
@@ -290,12 +323,23 @@ public class BmDialogScreen extends MultiButtonDialogScreen {
 		if (exit != null) foot.add(exit);
 		int footH = foot.isEmpty() ? 0 : BH + 8;
 
-		int maxH = this.height - 16;
+		int maxH = this.height - 16 - (tabbed() ? TAB_H : 0);
 		int fixed = headH + 6 + footH + PAD;
 		int view = Math.min(contentH, maxH - fixed);
 		ph = fixed + view + 2;
-		px0 = (this.width - pw) / 2;
-		py0 = Math.max(8, (this.height - ph) / 2);
+		px0 = (this.width - pw - (side ? SIDE_W + 6 : 0)) / 2 + (side ? SIDE_W + 6 : 0);
+		py0 = Math.max(8 + (tabbed() ? TAB_H : 0), (this.height - ph + (tabbed() ? TAB_H : 0)) / 2);
+		if (side) { sx0 = px0 - SIDE_W - 6; sy0 = py0; sh = Math.max(ph, Math.min(170, this.height - 8 - py0)); }
+		if (tabbed()) {
+			int tw = 64, x = px0 + 8;
+			for (int i = 0; i < 3; i++) {
+				tabBox[i] = null;
+				if (i == 1 && tabSet == null || i == 2 && tabWd == null) continue;
+				if (i == 0 && page != 0 && tabBack == null) continue;
+				tabBox[i] = new int[]{x, py0 - TAB_H + 1, x + tw, py0 + 1};
+				x += tw + 2;
+			}
+		}
 		viewY0 = py0 + headH + 6;
 		viewY1 = viewY0 + view;
 		footY = viewY1 + 6;
@@ -327,8 +371,10 @@ public class BmDialogScreen extends MultiButtonDialogScreen {
 	@Override
 	public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float a) {
 		Font f = this.font;
+		if (tabbed()) tabStrip(g, mx, my);
 		theme.panel(g, px0, py0, px0 + pw, py0 + ph, accent);
 		header(g);
+		if (side) sidePanel(g, mx, my);
 
 		g.enableScissor(px0 + 3, viewY0, px0 + pw - 3, viewY1);
 		int ox = px0 + PAD, oy = viewY0 - (int) scroll;
@@ -379,6 +425,84 @@ public class BmDialogScreen extends MultiButtonDialogScreen {
 			if (hover.kind == Kind.SLOT) tip.add(hover.text);
 			hover.ab.button().tooltip().ifPresent(tip::add);
 			if (!tip.isEmpty()) g.setComponentTooltipForNextFrame(f, tip, mx, my);
+		}
+	}
+
+	static final String[] TAB_NAMES = {"Menu", "⚙ Settings", "Wardrobe"};
+
+	private void tabStrip(GuiGraphicsExtractor g, int mx, int my) {
+		Font f = this.font;
+		for (int i = 0; i < 3; i++) {
+			int[] b = tabBox[i];
+			if (b == null) continue;
+			boolean on = i == page, h = !on && in(b, mx, my);
+			Pixel.rect(g, b[0], b[1], b[2], b[3], 0xFF000000);
+			int bg = on ? accent | 0xFF000000 : h ? Pixel.mul(accent, 0.75) | 0xFF000000 : Pixel.mul(accent, 0.45) | 0xFF000000;
+			Pixel.rect(g, b[0] + 1, b[1] + 1, b[2] - 1, b[3], bg);
+			if (on) Pixel.rect(g, b[0] + 1, b[1] + 1, b[2] - 1, b[1] + 2, Pixel.lift(accent, 0.45) | 0xFF000000);
+			boolean light = on && Pixel.lum(accent) > 0.78;
+			int ink = light ? Pixel.mul(accent, 0.22) | 0xFF000000 : on ? 0xFFFFFFFF : h ? 0xFFFFFFA0 : 0xFFD8D8D8;
+			String t = TAB_NAMES[i];
+			g.text(f, Component.literal(t), (b[0] + b[2] - f.width(t)) / 2, b[1] + 4, ink, !light);
+		}
+	}
+
+	private static boolean in(int[] b, double mx, double my) { return b != null && mx >= b[0] && mx < b[2] && my >= b[1] && my < b[3]; }
+
+	private int[] modelBox() { return new int[]{sx0 + 6, sy0 + 6, sx0 + SIDE_W - 6, sy0 + 6 + Math.min(112, sh - 70)}; }
+
+	static final String[] STATE_NAME = {"Following", "Sitting", "Holding here", "Fighting"};
+	static final String[] MODE_NAME = {"Aggressive", "Neutral", "Passive"};
+
+	private void sidePanel(GuiGraphicsExtractor g, int mx, int my) {
+		Font f = this.font;
+		theme.panel(g, sx0, sy0, sx0 + SIDE_W, sy0 + sh, accent);
+		int[] m = modelBox();
+		Pixel.well(g, m[0], m[1], m[2], m[3], theme.well);
+		long now = System.currentTimeMillis();
+		if (!dragging) turn += (turnAt == 0 ? 0 : Math.min(100, now - turnAt)) * 0.02f;
+		turnAt = now;
+		CrewHud.F c = CrewHud.of(titleWho.key(), titleMain.getString());
+		var mc = this.minecraft;
+		net.minecraft.world.entity.Entity host = c != null && mc.level != null ? mc.level.getEntity(c.id()) : null;
+		boolean drew = FollowerPreview.draw(g, host, m[0] + 1, m[1] + 1, m[2] - 1, m[3] - 1, turn);
+		if (!drew) {
+			int s = 48, hx = (m[0] + m[2] - s) / 2, hy = (m[1] + m[3] - s) / 2 - 4;
+			g.blit(RenderPipelines.GUI_TEXTURED, titleWho.head(), hx, hy, 0, 0, s, s, 32, 32, 32, 32);
+			String t = "Not out right now";
+			g.text(f, Component.literal(t), (m[0] + m[2] - f.width(t)) / 2, hy + s + 4, 0xFFB0B0B0, true);
+		} else if (in(m, mx, my) && !dragging) {
+			g.setTooltipForNextFrame(f, Component.literal("Drag to turn them round"), mx, my);
+		}
+		int x = sx0 + 7, y = m[3] + 5, w = SIDE_W - 14;
+		if (c == null) return;
+		// (health)
+		float k = Math.max(0, Math.min(1, c.hp() / c.max()));
+		String hp = Math.round(c.hp()) + " / " + Math.round(c.max());
+		g.text(f, Component.literal("Health"), x, y, 0xFFE4E4E4, true);
+		g.text(f, Component.literal(hp), x + w - f.width(hp), y, 0xFFFFFFFF, true);
+		y += 10;
+		Pixel.rect(g, x, y, x + w, y + 5, 0xFF000000);
+		Pixel.rect(g, x + 1, y + 1, x + 1 + Math.round((w - 2) * k), y + 4, k < 0.3f ? 0xFFE04030 : Pixel.mul(c.col(), 0.95) | 0xFF000000);
+		y += 8;
+		if (c.ch() >= 0) {
+			String ch = c.ch() + "%";
+			g.text(f, Component.literal("Charge"), x, y, 0xFFE4E4E4, true);
+			g.text(f, Component.literal(ch), x + w - f.width(ch), y, 0xFFFFFFFF, true);
+			y += 10;
+			Pixel.rect(g, x, y, x + w, y + 4, 0xFF000000);
+			Pixel.rect(g, x + 1, y + 1, x + 1 + Math.round((w - 2) * c.ch() / 100f), y + 3, c.ch() >= 100 ? 0xFFFFE070 : Pixel.lift(c.col(), 0.3) | 0xFF000000);
+			y += 7;
+		}
+		int st = Math.max(0, Math.min(3, c.st()));
+		g.text(f, Component.literal(CrewHud.STATE[st] + " " + (c.ord() ? "On your order" : STATE_NAME[st])), x, y, c.ord() ? 0xFFFF7A5A : CrewHud.STATE_COL[st], true);
+		y += 10;
+		int md = Math.max(0, Math.min(2, c.mode()));
+		g.text(f, Component.literal("Mode: " + MODE_NAME[md]), x, y, CrewHud.MODE_COL[md], true);
+		y += 10;
+		if (c.sp() >= 0) {
+			String sp = c.sg() ? "✦ Signature: now!" : c.sp() == 0 ? "✦ Signature ready" : "✧ Signature in " + c.sp() + "s";
+			g.text(f, Component.literal(sp), x, y, c.sg() ? 0xFFFFFFFF : c.sp() == 0 ? 0xFFFFD040 : 0xFF909090, true);
 		}
 	}
 
@@ -512,7 +636,21 @@ public class BmDialogScreen extends MultiButtonDialogScreen {
 		}
 		for (Btn b : btns) if (over(b, mx, my)) { press(b); return true; }
 		if (exit != null && over(exit, mx, my)) { press(exit); return true; }
+		if (tabbed()) for (int i = 0; i < 3; i++) if (in(tabBox[i], mx, my) && tabBtn(i) != null) { press(tabBtn(i)); return true; }
+		if (side && in(modelBox(), mx, my)) { dragging = true; return true; }
 		return false;
+	}
+
+	@Override
+	public boolean mouseDragged(MouseButtonEvent e, double dx, double dy) {
+		if (dragging) { turn += (float) dx * 2.2f; return true; }
+		return super.mouseDragged(e, dx, dy);
+	}
+
+	@Override
+	public boolean mouseReleased(MouseButtonEvent e) {
+		if (dragging) { dragging = false; return true; }
+		return super.mouseReleased(e);
 	}
 
 	@Override

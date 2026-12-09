@@ -115,7 +115,7 @@ public final class Crew {
 			for (TamableAnimal f : fs) {
 				Info i = info(f);
 				CompoundTag t = new CompoundTag();
-				t.putString("key", i.key()); t.putString("name", i.name()); t.putInt("col", i.color());
+				t.putString("key", i.key()); t.putString("name", i.name()); t.putInt("col", i.color()); t.putInt("id", f.getId());
 				t.putFloat("hp", f.getHealth()); t.putFloat("max", f.getMaxHealth());
 				int st = f.isOrderedToSit() ? 1 : HOLD.containsKey(f.getUUID()) ? 2 : f.getTarget() != null ? 3 : 0;
 				t.putInt("st", st);

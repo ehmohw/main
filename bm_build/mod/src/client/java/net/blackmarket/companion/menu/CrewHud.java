@@ -28,7 +28,7 @@ import java.util.Properties;
 public final class CrewHud {
 	private CrewHud() {}
 
-	record F(String key, String name, int col, float hp, float max, int st, int mode, int sp, boolean sg, int ch, boolean ord, BmMenus.Who face) {}
+	record F(String key, String name, int col, float hp, float max, int st, int mode, int sp, boolean sg, int ch, boolean ord, BmMenus.Who face, int id) {}
 
 	static List<F> crew = List.of();
 	static int focus = -1, rally = -1;
@@ -43,12 +43,20 @@ public final class CrewHud {
 			int col = c.getIntOr("col", 0xFFFFFF);
 			out.add(new F(key, c.getStringOr("name", "?"), col, c.getFloatOr("hp", 0), Math.max(1, c.getFloatOr("max", 1)),
 				c.getIntOr("st", 0), c.getIntOr("mode", 0), c.contains("sp") ? c.getIntOr("sp", 0) : -1, c.getBooleanOr("sg", false),
-				c.contains("ch") ? c.getIntOr("ch", 0) : -1, c.getBooleanOr("ord", false), new BmMenus.Who(key, col)));
+				c.contains("ch") ? c.getIntOr("ch", 0) : -1, c.getBooleanOr("ord", false), new BmMenus.Who(key, col), c.getIntOr("id", -1)));
 		}
 		crew = out;
 		focus = t.contains("foc") ? t.getIntOr("foc", 0) : -1;
 		rally = t.contains("rally") ? t.getIntOr("rally", 0) : -1;
 		at = System.currentTimeMillis();
+	}
+
+	/** (3.2r) the nearest out follower with this name - for their own menu's side panel; null when none is near */
+	static F of(String key, String name) {
+		if (System.currentTimeMillis() - at > 3000) return null;
+		for (F c : crew) if (c.key.equals(key)) return c;
+		for (F c : crew) if (c.name.equalsIgnoreCase(name)) return c;
+		return null;
 	}
 
 	public static void clear() { crew = List.of(); focus = rally = -1; }
