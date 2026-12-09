@@ -374,6 +374,7 @@ def _forms_dp(G, X):
         item_of[w] = e[3] if e else ('wilfrey_locket' if w == 'wil' else None)
     figs = figure_items()
     order = [w for w in P179.SLOTS if w != 'ferro' and w in P125.WHO and item_of.get(w) in figs]
+    globals()['FERRO_ORDER'] = order                      # (3.2t: the try-on menu (phase295) offers the same forms, by number)
     side_p = os.path.join(G.OUTROOT, SIDECAR)
     side = json.load(open(side_p)) if os.path.exists(side_p) else {}
     if not side:

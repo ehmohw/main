@@ -42,7 +42,7 @@ const res = [];
   ok('Leo\'s crest right-clicked into it: a little Leo stands on the cushion (7 parts)', (await figs()) === 7, `parts ${await figs()}`);
   ok('...the crest is in the case (and out of the hand)', /leo_crest/.test(await nbt(itemSel, 'item')) && (await has('TestRat', 'leo_crest')) === 0);
   ok('...the crest itself is hidden while he stands there', (await scaleOf(itemSel)) === 0);
-  ok('...the bot is told how to have the item instead', /Punch the case to show the item/.test(A.bars.join(' ')), A.bars.slice(-1).join('').slice(0, 120));
+  ok('...the bot is told how to have the item instead', /Punch the case: try on their looks, or show the item/.test(A.bars.join(' ')), A.bars.slice(-1).join('').slice(0, 120));
   const sc = await scaleOf(`${FIG.slice(0, -1)},limit=1]`);
   ok('...shrunk to fit (a figurine, not Leo)', sc > 0.1 && sc < 0.32, `part scale ${sc}`);
   const ys = []; for (let k = 0; k < 7; k++) ys.push(+(((await run(`${O}data get entity @e[type=minecraft:item_display,tag=bm.dcfg,limit=1,sort=random] transformation.translation[1]`)).match(/(-?[\d.]+)f/) || [0, 0])[1]));
@@ -53,7 +53,10 @@ const res = [];
   { const stray = `@e[type=!minecraft:player,type=!minecraft:item_display,type=!minecraft:interaction,type=!minecraft:marker,type=!minecraft:text_display,x=${X},y=${Y},z=${Z},distance=..6]`;
     ok('...still as stone (display parts only - nothing with AI)', (await cnt(stray)) === 0, (await run(`${O}execute as ${stray.slice(0, -1)},limit=1] at @s run tp @s ~ ~ ~`)).slice(0, 140)); }
   // (punch: the item; again: the figurine)
-  A.bars.length = 0; box = await entOf(A, caseSel); if (box) A.attack(box.entityId); await sleep(700);
+  // (3.2t: the punch opens the figurine's menu (phase295) - its "Show the item instead", pressed as the client got it)
+  A.bars.length = 0; box = await entOf(A, caseSel); { const n0 = A.dialogN.length; if (box) A.attack(box.entityId); await sleep(700);
+    ok('a punch: the figurine\'s menu (try on its looks)', A.dialogN.length > n0 && /figurine/.test(JSON.stringify(A.dialogN[A.dialogN.length - 1])));
+    await A.press(/^Show the item instead/, 800); await sleep(500); }
   ok('a punch: the crest itself on show, the figurine gone', (await figs()) === 0 && Math.abs((await scaleOf(itemSel)) - 0.5) < 0.01, A.bars.slice(-1).join('').slice(0, 120));
   ok('..."The item itself. (Punch again for the figurine.)"', /The item itself/.test(A.bars.join(' ')));
   ok('...and the case is still there (only sneak + punch picks it up)', (await cnt(caseSel)) === 1);

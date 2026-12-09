@@ -58,8 +58,12 @@ class Cfg:
         return []
 
 
+CFGS = {}
+
+
 def register(C):
     """the module-level registries (as phase187 does them at import)"""
+    CFGS[C.W] = C                                                         # (3.2t: every rigpet follower, by its key - phase295's try-on)
     W, pet = C.W, f'bm.{C.ab}pet'
     HOLD[C.ITEM] = f'bm:{C.pfx}/use'
     if C.FORM and C.FORM_WARDROBE:                                        # (3.0: the form as a row of its wardrobe - off / on)

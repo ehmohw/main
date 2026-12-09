@@ -21,6 +21,26 @@ New structures only generate in **chunks that haven't been explored yet**. Fly o
 
 Without the resource pack, the tokens, keys, hats and rats show as missing textures. Everything still works.
 
+## New in 3.2t: try on any look - framed followers and display-case figurines
+
+A **preview** for everyone: any outfit or form, even ones you haven't unlocked. Nothing is bought or unlocked, and your own
+follower isn't changed.
+
+- **A follower in an item frame:** right-click the frame (it used to sit them down) for their menu:
+  - **Look ›** goes through every outfit in their wardrobe, the locked and hidden ones too, and **‹ Back a look** goes back.
+    The button names the look they're wearing.
+  - **Form ›** goes through their forms: Ethereal and Wraithfire for the gem-takers, the Gentry's chibi looks, Queen Ava's
+    ghostly form, Queen Pearl's regal outfit, the Keeper's Sunlit hood, the Lightbringer's Herald and Ophanim, the
+    Sovereign's Armored, Broken and True shapes, Vexis's three, the Mireling full-grown, the Golden Doodle's forms, the
+    Ferro's copies, and the Doodle Mob's mobs.
+  - **Size** switches the big ones (Apophiss, Omega, the Rat King, the Lightbringer) between full and companion size.
+  - **Sit down / Stand up**, **Back into the frame / Out of the frame** (sneak + right-click still does this too), and
+    **Their own look again**.
+  - The frame keeps the choice: a framed follower who faints comes back wearing it. Taking the item out ends it.
+- **A figurine in a display case:** punch the case (it used to swap the figurine for the item) for its menu: **Look ›**,
+  **Form ›** (where their models have one), **Show the item instead**, and **Their own look again**. The case keeps the look
+  while you swap between the item and the figurine; a new item in the case starts plain.
+
 ## New in 3.2s: a crew HUD you can move, and holds that never make a second copy
 
 Again with the **companion mod**; without it, nothing changes.

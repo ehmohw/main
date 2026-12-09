@@ -272,7 +272,7 @@ if PHASE2:
     import phase278 as R278   # 3.1: collector accounts - the Stone Collector and the Wood Box; the Jar and the Magnet reworked (after phase174)
 
 OUT = None
-VERSION2 = 'v3.2s'                               # (the phase-2 version: the load message, pack.mcmeta, BUTTON_CODES.md)
+VERSION2 = 'v3.2t'                               # (the phase-2 version: the load message, pack.mcmeta, BUTTON_CODES.md)
 FUNCS = {}
 
 
@@ -1630,6 +1630,7 @@ def build(out_dir):
         print('3.2n: battle modes and quiet followers - %d roots, %d functions, %d foe selectors, %d particle lines' % __import__('phase292').generate(sys.modules[__name__]))
         print('3.2n: one way back to Survival - %d ways out' % __import__('phase293').generate(sys.modules[__name__]))
         print('3.2p: Emma\'s menu, tidied - %d buttons on her page, %d in her Wraithfire Form' % __import__('phase294').generate(sys.modules[__name__]))
+        print('3.2t: try them on - %d framed followers with a menu (%d looks, %d forms), %d figurines; %d owner reads asked of anchors too' % __import__('phase295').generate(sys.modules[__name__]))      # (last: phase68's, phase134's and every look's functions written)
     useitem.generate(sys.modules[__name__])
     R129.check(sys.modules[__name__])                     # 2.76: no menu button is shadowed by an earlier route
     if hasattr(sys.modules[__name__], 'HELP_BUILDER'): FUNCS['admin/help'] = HELP_BUILDER()      # 2.29: lists every admin command
