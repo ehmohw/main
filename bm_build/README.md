@@ -32,6 +32,7 @@ Without the resource pack, the tokens, keys, hats and rats show as missing textu
   gliding along in her hover pose. Moving fast, she still flies; she still lifts off to strike.
 - **A quieter cheer:** Emma used to throw her hands up every time she buffed you (every 3 seconds). Now it's about one buff
   in ten, and her **Settings** page has a **Buff cheer** switch to turn it off altogether.
+- **An Emma out of an item frame buffs nobody** (and lends Cecil no Harmony) - she's there to be looked at.
 
 ## New in 3.2n: battle modes, quiet followers, and a round of fixes
 

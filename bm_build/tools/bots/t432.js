@@ -7,6 +7,7 @@
 //   the cheer (her hands-up pose, state 6) as she buffs, standing by you for 45 s: a few times at most (it was every 3 s: 15)
 //   Buff cheer: off - never in 30 s; on again
 //   Ethereal: right-clicked - she sits (state 4, not her hover); again - she stands; walking after you on the ground - she walks (state 1)
+//   her ribbon hung in an item frame by the player: Emma climbs out, and buffs nobody (10 s beside her, none of her effects)
 const { bot, rcon, sleep } = require('./lib_resp');
 const res = [];
 (async () => { const R = await rcon(); const run = c => R.run(c);
@@ -63,7 +64,21 @@ const res = [];
   }
   ok('following you on the ground, she walks (state 1) - not only a glide', walked, `states seen ${[...seen].join(',')}`);
   await run(`scoreboard players set ${EM} bm.eme 1`); await sleep(2500);
-  await run(`kill ${EM.replace(',limit=1', '')}`);
+  await run(`kill ${EM.replace(',limit=1', '')}`); await sleep(500);
+  // (3.2o) an Emma out of an item frame buffs nobody: the ribbon hung in a frame by the player, and 10 s (three of her buff pulses) beside her
+  await run(`${O}fill ${X - 2} ${Y + 1} ${Z + 5} ${X + 2} ${Y + 3} ${Z + 5} minecraft:stone`);
+  await run(`${O}summon minecraft:item_frame ${X} ${Y + 2} ${Z + 4} {Facing:2b,Tags:["bm.t432f"]}`); await sleep(400);
+  await run('loot replace entity TestRat hotbar.0 loot bm:items/emma_ribbon'); await run('effect clear TestRat'); await sleep(300);
+  await run(`${O}tp TestRat ${X + 0.5} ${Y + 1} ${Z + 2.5} 0 -10`); await sleep(1000); A.stand();
+  const FR = `@e[type=minecraft:item_frame,tag=bm.t432f,limit=1]`;
+  let fr = null; await wait(4000, async () => (fr = await eidOf(FR)) != null, 250);
+  A.slot(0); await sleep(300); if (fr) A.interact(fr); await sleep(2500);
+  const FE = '@e[type=minecraft:cat,tag=bm.emmapet,tag=bm.ffpet]';
+  ok('her ribbon in a frame: Emma climbs out', /Found|count: 1|passed/i.test(await run(`${O}execute if entity ${FE}`)));
+  await sleep(10000);
+  const eff = await run('data get entity TestRat active_effects');
+  ok('...and in 10 s beside her you get none of her buffs', !/speed|jump_boost|strength|haste|regeneration|resistance|absorption/.test(eff), eff.replace(/^.*data: /, '').slice(0, 200));
+  await run(`kill ${FE}`); await run(`${O}kill @e[type=minecraft:item_frame,tag=bm.t432f]`);
   await run(`${O}forceload remove ${X - 24} ${Z - 24} ${X + 24} ${Z + 24}`);
   const n = res.filter(Boolean).length; console.log(`\n${n}/${res.length} passed`); process.exit(n === res.length ? 0 : 1);
 })().catch(e => { console.error(e); process.exit(2); });

@@ -304,6 +304,7 @@ def generate(G):
                'execute as @e[type=minecraft:cat,tag=bm.emmapet] at @s run function bm:p57/sec']
     fn('p57/sec', ['scoreboard players operation #me bm.pid = @s bm.pid', 'tag @s remove bm.harmony',
                    'execute as @e[type=minecraft:wolf,tag=bm.cecilpet,distance=..12] if score @s bm.pid = #me bm.pid run tag @s add bm.emmine',
+                   'execute if entity @s[tag=bm.ffpet] run tag @e[type=minecraft:wolf,tag=bm.emmine] remove bm.emmine',   # (3.2o: nor does she lend Cecil her Harmony)
                    'execute if entity @e[type=minecraft:wolf,tag=bm.emmine] run tag @s add bm.harmony',
                    'tag @e[type=minecraft:wolf,tag=bm.emmine] add bm.harmony',
                    'execute if entity @s[tag=bm.harmony] run function bm:p57/harmony',
@@ -332,7 +333,9 @@ def generate(G):
         for lvl in range(4):
             fn(f'p57/buff/{m}_{lvl}', [f'effect give @s minecraft:{e} 5 {a} true' for e, a in effects(m, lvl)] +
                [f'particle minecraft:dust{{color:{COL[m]},scale:1.1}} ~ ~1 ~ 0.35 0.5 0.35 0 6'])
-    pulse = ['scoreboard players set @s bm.emq 0', 'scoreboard players set #lvl bm.rng 0',
+    pulse = ['scoreboard players set @s bm.emq 0',
+             'execute if entity @s[tag=bm.ffpet] run return 0',        # (3.2o: an Emma out of an item frame buffs nobody - the owner)
+             'scoreboard players set #lvl bm.rng 0',
              'execute if entity @s[tag=bm.harmony] run scoreboard players add #lvl bm.rng 1', 'execute if score @s bm.eme matches 1.. run scoreboard players add #lvl bm.rng 2',
              'scoreboard players operation #mode bm.rng = @s bm.emm', 'tag @s add bm.emme']
     for m in MODES:
