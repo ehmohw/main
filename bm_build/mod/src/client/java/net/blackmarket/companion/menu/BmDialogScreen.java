@@ -465,7 +465,9 @@ public class BmDialogScreen extends MultiButtonDialogScreen {
 		CrewHud.F c = CrewHud.of(titleWho.key(), titleMain.getString());
 		var mc = this.minecraft;
 		net.minecraft.world.entity.Entity host = c != null && mc.level != null ? mc.level.getEntity(c.id()) : null;
-		boolean drew = FollowerPreview.draw(g, host, m[0] + 1, m[1] + 1, m[2] - 1, m[3] - 1, turn);
+		boolean drew;
+		try { drew = FollowerPreview.draw(g, host, m[0] + 1, m[1] + 1, m[2] - 1, m[3] - 1, turn); }
+		catch (RuntimeException ex) { drew = false; }                    // (never a broken menu: their head instead)
 		if (!drew) {
 			int s = 48, hx = (m[0] + m[2] - s) / 2, hy = (m[1] + m[3] - s) / 2 - 4;
 			g.blit(RenderPipelines.GUI_TEXTURED, titleWho.head(), hx, hy, 0, 0, s, s, 32, 32, 32, 32);

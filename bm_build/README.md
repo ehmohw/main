@@ -21,6 +21,39 @@ New structures only generate in **chunks that haven't been explored yet**. Fly o
 
 Without the resource pack, the tokens, keys, hats and rats show as missing textures. Everything still works.
 
+## New in 3.2r: your crew, with the companion mod
+
+These need the **Black Market companion mod** (Fabric). Without it, the pack plays exactly as before. The new keys are under
+**Options → Controls → Black Market**. Only the Partner Wheel has a key by default (**G**); bind the others as you like.
+
+- **The Partner Wheel is now a real wheel.** Hold **G**:
+  - **The outer ring** shows up to eight partners: your **favourites**, or the first eight if you haven't picked any.
+    Mark a favourite with the **★** on their card on the Partners page.
+  - Let go of the key (or click) over a partner to **call them**, or **send them home** if they're out. Right-click a
+    partner to open **their own menu**.
+  - **The inner ring** holds your four orders (below).
+  - **A quick tap** of G opens the Partners page, as using the wheel item does.
+  - The partners still need the Partner Wheel with you (or on your Rat Pack), just like the item. The wheel runs the
+    Partners page's own buttons, so nothing about the item changes.
+- **Orders for your followers.** Each is on the wheel's inner ring and on its own key:
+  - **⚔ Attack:** your followers go after the mob you're looking at, for 20 seconds. It works in any battle mode. Wraithfire
+    Emma marks it, just as your own blow would.
+  - **■ Hold / Follow:** they stay where they stand and fight anything that comes near. Press it again to have them follow.
+  - **↺ Regroup:** cancels holds and orders and brings everyone back to you. With the Partner Wheel, they use its recall.
+  - **✦ Rally:** every follower nearby gets their signature move ready at once. It can be used every 30 seconds.
+- **The crew HUD**, at the left of the screen, shows each follower near you on one line: their head, name, health, what they're
+  doing (▶ following, ⏸ sitting, ■ holding, ⚔ fighting; red when it's your order), their battle mode (A/N/P) and
+  their signature move (✦ gold when it's ready). Followers with a charge also get a charge bar, such as Emma's wraithfire.
+  It hides while the wheel is open, and its own key turns it off (the setting is remembered).
+- **Followers' menus became proper screens:**
+  - **Tabs** along the top: **Menu · ⚙ Settings · Wardrobe**. These are the pages' own buttons, moved out of the grid.
+  - **A side panel** shows the follower **live in 3D**, exactly as they stand right now: their form, their outfit, sitting
+    or not. They turn slowly, and you can drag them round. Below that are their health, charge, state, battle mode and
+    signature move.
+  - If they're not out, the panel shows their portrait instead.
+- **Smarter pathing:** followers open wooden doors and swim instead of avoiding water. When stuck, they first try a new route and
+  only teleport after about eight seconds. They never teleport off a Hold post.
+
 ## New in 3.2q: softer style colours
 
 - **Emma's battle style colours are softer**, keeping the same hues: a dusky lavender for Guardian, a pale sea glass for
