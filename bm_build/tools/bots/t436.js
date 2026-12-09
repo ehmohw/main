@@ -174,10 +174,12 @@ const res = [];
       await run(`${O}tp TestRat ${sx + 0.5} ${Y + 1} ${sz - 2.0} 0 15`); await sleep(900);
       ok('...stand 1\'s menu', await menu(sx, sz)); await A.press(/^Look ›/); await sleep(1200);
       const L1 = await look4();
-      ok('...stand 1 in another look: stand 2, the frame and TestRat\'s own unchanged', L1[0] !== L0[0] && L1[1] === L0[1] && L1[2] === L0[2] && L1[3] === L0[3]);
+      ok('...stand 1 in another look: stand 2, the frame and TestRat\'s own unchanged', L1[0] !== L0[0] && L1[1] === L0[1] && L1[2] === L0[2] && L1[3] === L0[3],
+         ['stand 1', 'stand 2', 'frame', 'own'].map((w, j) => `${w}: ${L0[j] === L1[j] ? 'same' : `${L0[j]} -> ${L1[j]}`}`).join(' | ').slice(0, 900));
       await A.press(/^Their own look again/); await sleep(1200);
       const L2 = await look4();
-      ok('...stand 1 back in their own look: still nobody else changed', L2[1] === L0[1] && L2[2] === L0[2] && L2[3] === L0[3]);
+      ok('...stand 1 back in their own look: still nobody else changed', L2[1] === L0[1] && L2[2] === L0[2] && L2[3] === L0[3],
+         ['stand 1', 'stand 2', 'frame', 'own'].map((w, j) => `${w}: ${L0[j] === L2[j] ? 'same' : `${L0[j]} -> ${L2[j]}`}`).join(' | ').slice(0, 900));
       ok('...TestRat\'s own outfit scores untouched', (await score('TestRat', 'bm.cosr')) == null || (await score('TestRat', 'bm.cosr')) === 0);
       // tidy the extras: the frame's item punched out, TestRat's own sent off, stand 2 taken down
       await run(`${O}tp TestRat ${X + 4.5} ${Y + 1} ${Z + 3.5} 0 -10`); await sleep(800); A.attack(fr.entityId); await sleep(1200);

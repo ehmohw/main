@@ -22,7 +22,7 @@ const res = [];
   ok('TestRat is a regular player', /unknown|incomplete/i.test(A.chats.join(' ')));
   await run('gamemode survival TestRat'); await run('clear TestRat');
   await run(`${O}forceload add ${X - 16} ${Z - 16} ${X + 16} ${Z + 16}`);
-  await run(`${O}fill ${X - 8} ${Y} ${Z - 8} ${X + 14} ${Y} ${Z + 8} minecraft:stone`); await run(`${O}fill ${X - 8} ${Y + 1} ${Z - 8} ${X + 14} ${Y + 6} ${Z + 8} minecraft:air`);   // (a doll a block: room for them all)
+  await run(`${O}fill ${X - 8} ${Y} ${Z - 8} ${X + 14} ${Y} ${Z + 14} minecraft:stone`); await run(`${O}fill ${X - 8} ${Y + 1} ${Z - 8} ${X + 14} ${Y + 6} ${Z + 14} minecraft:air`);   // (3.2t: to Z+14 - a fourth row of dolls (61+) put TestRat over air at Z+11.5, kicked for flying)   // (a doll a block: room for them all)
   await run(`${O}kill @e[type=!minecraft:player,x=${X},y=${Y},z=${Z},distance=..24]`);
   // (Cecil's trades: all thirteen)
   const trades = require('fs').readFileSync('/home/user/main/bm_build/out_p2/BlackMarket_DP/data/bm/function/' + 'npc/wizard.mcfunction', 'utf8').toString();
