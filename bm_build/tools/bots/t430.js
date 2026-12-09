@@ -8,6 +8,7 @@
 //   Neutral: the husk left alone; the cow you hit becomes his foe (bm.ptg = your pid) and he hurts it
 //   Passive: nothing is hurt by him, even what you hit; his own bite does nothing (attack_damage x0)
 //   Particles: Off - his host carries bm.fnop within a second; On again - gone
+//   Leo's own Settings page: Particles on / off - for him alone (bm.fnp_leo), his host quiet, the others' switch untouched
 const { bot, rcon, sleep } = require('./lib_resp');
 const res = [];
 (async () => { const R = await rcon(); const run = c => R.run(c);
@@ -81,6 +82,17 @@ const res = [];
   ok('...his host is quiet (bm.fnop) within a second or two', await wait(3000, async () => /bm\.fnop\b/.test(await run(`${O}tag ${LEO} list`))));
   ok('Particles: Off - pressed: On again', (await press(/Particles: Off/)) && !/bm\.fnopp/.test(await run('tag TestRat list')));
   ok('...his host loud again', await wait(3000, async () => !/bm\.fnop\b/.test(await run(`${O}tag ${LEO} list`))));
+
+  // ---- one follower's own: Leo's Settings page
+  console.log('---- Leo\'s Settings page');
+  await run('execute as TestRat at @s run function bm:p260/fs/open/leo'); await sleep(900);        // (stage: his Settings page open, as his menu's Settings button does)
+  const pb = A.buttons().find(b => /^Particles: on/.test(b.label));
+  ok('Leo\'s Settings page has "Particles: on"', !!pb, A.buttons().map(b => b.label).join(' | ').slice(0, 300));
+  if (pb) { A.click(/^Particles: on/); await sleep(1200); }
+  ok('...pressed: off for Leo (bm.fnp_leo), the page again showing "off"', /bm\.fnp_leo/.test(await run('tag TestRat list')) && A.buttons().some(b => /^Particles: off/.test(b.label)));
+  ok('...his host is quiet (bm.fnop), the all-followers switch still on', !/bm\.fnopp/.test(await run('tag TestRat list')) && await wait(3000, async () => /bm\.fnop\b/.test(await run(`${O}tag ${LEO} list`))));
+  A.click(/^Particles: off/); await sleep(1200);
+  ok('...pressed again: on, and his host loud again', !/bm\.fnp_leo/.test(await run('tag TestRat list')) && await wait(3000, async () => !/bm\.fnop\b/.test(await run(`${O}tag ${LEO} list`))));
 
   await run('kill @e[type=minecraft:wolf,tag=bm.leopet]'); await clean();
   await run(`${O}fill ${X - 20} ${Y} ${Z - 20} ${X + 20} ${Y + 10} ${Z + 20} minecraft:air`);

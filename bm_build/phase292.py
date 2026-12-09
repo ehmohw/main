@@ -113,9 +113,12 @@ def generate(G):
     if 'life/tick' in F:
         F['life/tick'][0:0] = ['execute store result score #fpart bm.rng if entity @s[tag=bm.fnop]']      # (as each moment's marker)
     # (each moment's marker: its follower's owner chose quiet -> the marker carries bm.fnop; life/<W>/... runs as it)
-    G.FUNCS['loop/second'].append('execute as @a[tag=bm.fnopp] run function bm:fm/mark_moments')
+    import life
+    G.FUNCS['loop/second'].append('execute if entity @e[type=minecraft:marker,tag=bm.lfa,tag=!bm.fnop,limit=1] as @a[scores={bm.pid=1..}] run function bm:fm/mark_moments')
     fn('fm/mark_moments', ['scoreboard players operation #me bm.pid = @s bm.pid',
-                           'execute as @e[type=minecraft:marker,tag=bm.lfa] if score @s bm.pid = #me bm.pid run tag @s add bm.fnop'])
+                           'execute if entity @s[tag=bm.fnopp] as @e[type=minecraft:marker,tag=bm.lfa] if score @s bm.pid = #me bm.pid run tag @s add bm.fnop'] +
+       [f'execute if entity @s[tag=bm.fnp_{w}] as @e[type=minecraft:marker,tag=bm.lfa_{w}] if score @s bm.pid = #me bm.pid run tag @s add bm.fnop'
+        for w in sorted(set(WHO) & set(life.HOSTS))])
 
     # ---------------------------------------------------------------- the settings, onto the hosts (each second)
     G.wjson('bm/tags/entity_type/fm_hosts.json', {'values': [f'minecraft:{h}' for h in hosts]})
@@ -126,12 +129,19 @@ def generate(G):
     fn('fm/push', ['scoreboard players operation #me bm.pid = @s bm.pid',
                    'execute store result score #fmv bm.rng run scoreboard players get @s bm.fmode',
                    'execute store result score #fnp bm.rng if entity @s[tag=bm.fnopp]',
-                   f'execute as {sel} if score @s bm.pid = #me bm.pid run function bm:fm/host'])
+                   'tag @s add bm.fmme', f'execute as {sel} if score @s bm.pid = #me bm.pid run function bm:fm/host', 'tag @s remove bm.fmme'])
+    # (its particles: off for all of yours - the Partners page - or for this one - its own Settings page, tag bm.fnp_<w> on you)
     fn('fm/host', ['execute unless function bm:fm/is_pet run return 0',
                    'scoreboard players operation @s bm.fmode = #fmv bm.rng',
-                   'execute if score #fnp bm.rng matches 1 run tag @s add bm.fnop', 'execute if score #fnp bm.rng matches 0 run tag @s remove bm.fnop',
+                   'scoreboard players operation #fnq bm.rng = #fnp bm.rng',
+                   'function bm:fm/one',
+                   'execute if score #fnq bm.rng matches 1 run tag @s add bm.fnop', 'execute if score #fnq bm.rng matches 0 run tag @s remove bm.fnop',
                    'execute if score #fmv bm.rng matches 2 unless entity @s[tag=bm.fmpas] run function bm:fm/pas_on',
                    'execute unless score #fmv bm.rng matches 2 if entity @s[tag=bm.fmpas] run function bm:fm/pas_off'])
+    one = []
+    for w, (_n, _p, _c, _h, tag, *_r) in sorted(WHO.items()):
+        one.append(f'execute if entity @s[tag={tag}] if entity @a[tag=bm.fmme,tag=bm.fnp_{w},limit=1] run return run scoreboard players set #fnq bm.rng 1')
+    fn('fm/one', one + ['return 0'])
     fn('fm/is_pet', [f'execute if entity @s[tag={t}] run return 1' for t in sorted(pets)] + ['return fail'])
     fn('fm/pas_on', ['tag @s add bm.fmpas', 'attribute @s minecraft:attack_damage modifier add bm:fm_passive -1 add_multiplied_total',
                      'data remove entity @s angry_at', 'data modify entity @s anger_end_time set value 0L'])

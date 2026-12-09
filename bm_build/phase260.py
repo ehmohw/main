@@ -41,7 +41,8 @@ PS_ROWS = {'mus': 5671, 'mkt': 5672, 'shp': 5673, 'chat': 5674, 'shk': 5675, 'ke
 B_NPBACK, B_MORE = 5680, 5681                                # ("« Your settings" on the Particle Toggler; the crew's "Not signed yet")
 FS0, FSN = 6100, 11                                          # (a follower's settings block: 6100 + 11 i .. +10)
 FS_W = 200                                                   # (3.0p: a settings row's width - two columns)
-S_BACK, S_KEEP, S_WD, S_PX = 0, 2, 3, 4                      # (its slots: back (and the menu), keep up, wardrobe, proxies 4..10; 1 free)
+S_BACK, S_KEEP, S_WD, S_PX = 0, 2, 3, 4                      # (its slots: back (and the menu), keep up, wardrobe, proxies 4..10)
+S_PART = 1                                                   # (3.2n: their particles on / off - yours, for this follower: tag bm.fnp_<w>; phase292 quiets them)
 TAGS = {'mus': 'bm.nomus', 'mkt': 'bm.nomkm', 'shp': 'bm.noshp', 'shk': 'bm.noshk'}
 
 item(ITEM, TOTEM, 'Black Market Handbook', COL,
@@ -361,6 +362,10 @@ def generate(G):
         rows.append((S_KEEP, btn([T('Keep up: ', 'gray'), '@@RAW:r_keep@@', T('  ✦', 'dark_gray')], S_KEEP,
                                  'A partner left behind comes back to your side once you\'re on the ground or in water - for all your partners.'),
                      ['function bm:p179/k/toggle']))
+        rows.append((S_PART, btn([T('Particles: ', 'gray'), '@@RAW:r_part@@'], S_PART,
+                                 f'{nm}\'s particles - their attacks\', moves\', arrivals\'. (Every follower\'s at once: the Partners page.)'),
+                     [f'execute store success score #fnt bm.rng if entity @s[tag=bm.fnp_{w}]', f'execute if score #fnt bm.rng matches 1 run tag @s remove bm.fnp_{w}',
+                      f'execute if score #fnt bm.rng matches 0 run tag @s add bm.fnp_{w}']))
         slot = S_PX
         prox = []
         gates = {}                                             # (3.0p) slot -> the condition it's shown under (None: always)
@@ -404,6 +409,7 @@ def generate(G):
             opn += [st(f'r_s{s_n}', T('off', '#ff8a8a', bold=True)), f'execute {on_if} run ' + st(f'r_s{s_n}', T('on', 'white', bold=True))]
         opn += [                st('r_chat', T('on', 'white', bold=True)), 'execute if entity @s[tag=bm.hush] run ' + st('r_chat', T('off', '#ff8a8a', bold=True)),
                 st('r_keep', T('off', '#ff8a8a', bold=True)), 'execute if entity @s[tag=bm.pwkeep] run ' + st('r_keep', T('on', 'white', bold=True)),
+                st('r_part', T('on', 'white', bold=True)), f'execute if entity @s[tag=bm.fnp_{w}] run ' + st('r_part', T('off', '#ff8a8a', bold=True)),
                 f'scoreboard players set @s bm.menu {B}', f'function bm:p260/fs/dlg/{w} with storage bm:ui wd']
         # (3.0p: a row shown only when unlocked - one page for each set of what's unlocked: bit j for its j-th condition)
         gl = sorted({g for s, *_r in rows for g in [gates.get(s)] if g})
