@@ -109,7 +109,7 @@ def generate(G):
        [f'execute if score @s bm.ffk matches {n} run return run function bm:p296/spawn_{k}' for k, (n, *_r) in kinds.items()])
     for k, (n, _it, host, tag, _s, _d, _sel, name, col) in kinds.items():
         fn(f'p296/spawn_{k}', [f'function bm:{here[k]}',
-                               f'execute as @e[type=minecraft:{host},tag={tag},distance=..8] if score @s bm.pid = #ff bm.pid run function bm:p296/hold',
+                               f'execute as @e[type=minecraft:{host},tag={tag},distance=..8] if score @s bm.pid = #ff bm.pid positioned ~ ~ ~ run function bm:p296/hold',
                                'execute as @a[distance=..10] run ' + title('@s', 'actionbar', [
                                    T(f'{P295._cap(name)} takes their place on the stand. ', col),
                                    T('(Right-click: sit / stand. Sneak + right-click: turn. Punch: looks, forms & more.)', 'gray')])])
@@ -131,7 +131,7 @@ def generate(G):
                        'execute as @e[tag=bm.ffp,sort=furthest] run function bm:p68/dup',
                        'scoreboard players operation #sit bm.rng = @s bm.ffsit',
                        'execute store result score #turn bm.rng if entity @s[tag=bm.sdturn]',
-                       'execute as @e[tag=bm.ffp,tag=!bm.ffdup] run function bm:p296/keep',
+                       'execute as @e[tag=bm.ffp,tag=!bm.ffdup] positioned ~ ~ ~ run function bm:p296/keep',
                        'execute if score @s bm.ffm matches 3.. run function bm:p296/spawn',
                        'tag @e[tag=bm.ffp] remove bm.ffp', 'tag @e[tag=bm.ffdup] remove bm.ffdup'])
     fn('p296/rebox', [f'execute if entity @s[nbt={{Small:1b}}] run summon minecraft:interaction ~ ~ ~ {box("small")}',
