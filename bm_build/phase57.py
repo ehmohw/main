@@ -130,6 +130,7 @@ def generate(G):
     fn('p57/anim', anim)
     # (as the host) what she's doing now -> #st
     fn('p57/state', ['execute if score @s bm.eme matches 1.. if score @s bm.emk matches 1.. run return run scoreboard players set #st bm.rng 7',
+                     'execute if score @s bm.eme matches 1.. if data entity @s {Sitting:1b} run return run scoreboard players set #st bm.rng 4',   # (3.2o: she sits in her Ethereal Form too)
                      'execute if score @s bm.eme matches 1.. run return run function bm:p57/state_eth',
                      'execute if score @s bm.emw matches 1.. run return run scoreboard players set #st bm.rng 8',
                      'execute if data entity @s {Sitting:1b} run return run scoreboard players set #st bm.rng 4',
@@ -149,7 +150,9 @@ def generate(G):
                          'execute store result score #vx bm.rng run data get entity @s Motion[0] 1000', 'execute store result score #vz bm.rng run data get entity @s Motion[2] 1000',
                          'scoreboard players operation #vx bm.rng *= #vx bm.rng', 'scoreboard players operation #vz bm.rng *= #vz bm.rng',
                          'scoreboard players operation #vx bm.rng += #vz bm.rng',
-                         'execute if score #vx bm.rng matches 900.. run scoreboard players set #st bm.rng 5'])
+                         'execute if score #vx bm.rng matches 900.. run return run scoreboard players set #st bm.rng 5',
+                         # (3.2o) touched down: at a walking pace, on the ground, she walks (her wings folded on her back) - not a glide
+                         'execute if score #vx bm.rng matches 500.. if data entity @s {OnGround:1b} run scoreboard players set #st bm.rng 1'])
     # every tick, for each Emma: find her parts, pick the state, play its frames, stand the parts at the joints
     tick.append('execute as @e[type=minecraft:cat,tag=bm.emmapet] at @s run function bm:p57/tick')
     fn('p57/tick', ['scoreboard players operation #me bm.pid = @s bm.pid',
@@ -340,9 +343,12 @@ def generate(G):
     pulse += ['execute if score #mode bm.rng matches 4 run scoreboard players remove @s bm.emh 3',
               'execute if score #mode bm.rng matches 4 if score @s bm.emh matches ..0 as @a[distance=..10,gamemode=!spectator] at @s run function bm:p57/quickheal',
               'tag @s remove bm.emme',
-              'execute unless score @s bm.ems matches 1..3 unless score @s bm.eme matches 1.. run scoreboard players set @s bm.emk 6',
+              # (3.2o: the owner - "she constantly throws her hands in the air": now 1 pulse in 10, and off with her Settings page's Buff cheer)
+              'execute unless score @s bm.ems matches 1..3 unless score @s bm.eme matches 1.. if predicate bm:p57/cheer unless function bm:p57/no_cheer run scoreboard players set @s bm.emk 6',
               'playsound minecraft:block.amethyst_block.chime neutral @a[distance=..12] ~ ~ ~ 0.4 1.8']
     fn('p57/pulse', pulse)
+    G.wjson('bm/predicate/p57/cheer.json', {'condition': 'minecraft:random_chance', 'chance': 0.1})
+    fn('p57/no_cheer', ['execute on owner if entity @s[tag=bm.emnoc] run return 1', 'return fail'])
     fn('p57/quickheal', ['execute store result score #h bm.rng run data get entity @s Health', 'execute unless score #h bm.rng matches ..7 run return 0',
                          'effect give @s minecraft:instant_health 1 0 true', 'particle minecraft:heart ~ ~2 ~ 0.4 0.3 0.4 0 5',
                          'playsound minecraft:entity.allay.item_given player @s ~ ~ ~ 1 1.4',

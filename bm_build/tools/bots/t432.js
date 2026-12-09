@@ -1,0 +1,69 @@
+// t432 (3.2o): EMMA - A QUIETER CHEER, AND HER ETHEREAL FORM SITS AND WALKS (phase57, phase260) - the owner: "Can you give ethereal
+// Emma a sitting animation and also a walking animation if she happens to touch down on the ground?" and "she constantly throws her
+// hands in the air ... Can we make that much more sparse or add an option to disable it?" BM_PORT/BM_RCON as usual.
+// rcon sets the stage (a floor, the ribbon, her Ethereal Form called up - p57/ascend, what her charge does - and her state read back).
+// A regular Survival player does the rest: the ribbon used, her Settings page's Buff cheer pressed (its own command, as the client
+// received it), and Emma right-clicked empty-handed to sit and stand.
+//   the cheer (her hands-up pose, state 6) as she buffs, standing by you for 45 s: a few times at most (it was every 3 s: 15)
+//   Buff cheer: off - never in 30 s; on again
+//   Ethereal: right-clicked - she sits (state 4, not her hover); again - she stands; walking after you on the ground - she walks (state 1)
+const { bot, rcon, sleep } = require('./lib_resp');
+const res = [];
+(async () => { const R = await rcon(); const run = c => R.run(c);
+  const ok = (n, p, d = '') => { res.push(!!p); console.log((p ? 'PASS ' : 'FAIL ') + n + (d ? '  -- ' + d : '')); return !!p; };
+  const wait = async (ms, fn, step = 200) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { if (await fn()) return true; await sleep(step); } return await fn(); };
+  const O = 'execute in minecraft:overworld run ';
+  const X = 22600, Y = 120, Z = 22600;
+  const EM = '@e[type=minecraft:cat,tag=bm.emmapet,limit=1]';
+  const ems = async () => +((await run(`scoreboard players get ${EM} bm.ems`)).match(/has (-?\d+)/) || [0, -99])[1];
+  await run(`${O}forceload add ${X - 24} ${Z - 24} ${X + 24} ${Z + 24}`); await sleep(1500);
+  await run(`${O}fill ${X - 20} ${Y} ${Z - 20} ${X + 20} ${Y} ${Z + 20} minecraft:stone`);
+  await run(`${O}fill ${X - 20} ${Y + 1} ${Z - 20} ${X + 20} ${Y + 10} ${Z + 20} minecraft:air`);
+  const A = await bot('TestRat'); await sleep(800); await run(`${O}tp TestRat ${X + 0.5} ${Y + 1} ${Z + 0.5} 0 0`); await sleep(1200); A.stand();
+  const eidOf = async sel => { const m = (await run(`${O}data get entity ${sel} UUID`)).match(/\[I; (-?\d+), (-?\d+), (-?\d+), (-?\d+)\]/); if (!m) return null;
+    const h = m.slice(1).map(v => ((+v) >>> 0).toString(16).padStart(8, '0')).join(''); const u = `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
+    const e = Object.values(A.ents).find(e => e.objectUUID === u); return e ? e.entityId : null; };
+  A.chats.length = 0; A.cmd('gamemode creative'); await sleep(600);
+  ok('TestRat is a regular player', /unknown|incomplete|permission/i.test(A.chats.join(' ')));
+  await run('gamemode survival TestRat'); await run('clear TestRat'); await run('effect give TestRat minecraft:resistance 900 4 true');
+  await run('time set 6000'); await run('tag TestRat remove bm.emnoc'); await run('scoreboard players reset TestRat bm.emcd');
+  await run(`${O}kill @e[type=!minecraft:player,x=${X},y=${Y},z=${Z},distance=..40]`); await run(`kill ${EM.replace(',limit=1', '')}`); await sleep(500);
+  await run('loot replace entity TestRat hotbar.0 loot bm:items/emma_ribbon'); await sleep(500);
+  A.slot(0); await sleep(250); A.use(); await sleep(400); A.release(); await sleep(600);
+  ok('Emma called with her ribbon', await wait(5000, async () => /Found|count: 1|passed/i.test(await run(`${O}execute if entity ${EM}`))));
+  await sleep(4000); A.slot(8); await sleep(200);                                // (her arrival; an empty hand from here)
+  // count her cheers: each time she enters state 6
+  const cheers = async ms => { let n = 0, prev = -1; const t0 = Date.now(); while (Date.now() - t0 < ms) { const s = await ems(); if (s === 6 && prev !== 6) n++; prev = s; await sleep(150); } return n; };
+  const c1 = await cheers(45000);
+  ok('standing by you for 45 s, her hands-up cheer plays a few times at most (it was every 3 s)', c1 <= 5, `${c1} cheers`);
+  // Buff cheer: off, from her Settings page
+  await run('execute as TestRat at @s run function bm:p260/fs/open/emma'); await sleep(800);
+  const btn = A.buttons().find(b => /Buff cheer/.test(b.label || b.text || ''));
+  ok('her Settings page has "Buff cheer: on"', btn && /Buff cheer: on/.test(btn.label || btn.text), A.buttons().map(b => b.label || b.text).join(' | ').slice(0, 300));
+  A.click(/Buff cheer/); await sleep(1000);
+  ok('...pressed: off (bm.emnoc), the page again showing "off"', /has \d+ tag.*bm\.emnoc/.test(await run('tag TestRat list'))
+     && A.buttons().some(b => /Buff cheer: off/.test(b.label || b.text || '')));
+  const c2 = await cheers(30000);
+  ok('Buff cheer off: not once in 30 s', c2 === 0, `${c2} cheers`);
+  A.click(/Buff cheer/); await sleep(1000);
+  ok('...pressed again: on', !/bm\.emnoc/.test(await run('tag TestRat list')));
+  // her Ethereal Form: sits when told, walks when she's on the ground
+  await run(`execute as ${EM} at @s run function bm:p57/ascend`); await sleep(1500);
+  ok('Ethereal Form: she hovers (state 9)', await wait(3000, async () => [9, 5].includes(await ems())), `state ${await ems()}`);
+  const eid = await eidOf(EM);
+  A.interact(eid); await sleep(1500);
+  ok('right-clicked empty-handed: she sits, in her Ethereal Form (state 4)', await wait(2000, async () => (await ems()) === 4), `state ${await ems()}`);
+  A.interact(eid); await sleep(1500);
+  ok('right-clicked again: she stands (hovering again)', await wait(3000, async () => (await ems()) !== 4), `state ${await ems()}`);
+  // walk off: she follows on the ground at a walking pace
+  let walked = false; const seen = new Set();
+  for (let i = 0; i < 6 && !walked; i++) {
+    await run(`${O}tp TestRat ${X + 0.5 + (i % 2 ? -10 : 10)} ${Y + 1} ${Z + 0.5}`); await sleep(200); A.stand();
+    const t0 = Date.now(); while (Date.now() - t0 < 4000) { const s = await ems(); seen.add(s); if (s === 1) { walked = true; break; } await sleep(100); }
+  }
+  ok('following you on the ground, she walks (state 1) - not only a glide', walked, `states seen ${[...seen].join(',')}`);
+  await run(`scoreboard players set ${EM} bm.eme 1`); await sleep(2500);
+  await run(`kill ${EM.replace(',limit=1', '')}`);
+  await run(`${O}forceload remove ${X - 24} ${Z - 24} ${X + 24} ${Z + 24}`);
+  const n = res.filter(Boolean).length; console.log(`\n${n}/${res.length} passed`); process.exit(n === res.length ? 0 : 1);
+})().catch(e => { console.error(e); process.exit(2); });

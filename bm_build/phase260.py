@@ -383,6 +383,11 @@ def generate(G):
                 base = lab
             prox.append((c, mm, re.sub(r'(?<=[{,])width:\d+', f'width:{FS_W}', with_code(base, B + slot)), slot)); slot += 1      # (3.0p: every row FS_W wide - a 120 from its menu, or a look and its state, scrolled)
             gates[slot - 1] = row_gate(w, c)
+        if w == 'emma':                                        # (3.2o: her hands-up cheer at each buff - the owner: "much more sparse or an option to disable it")
+            rows.append((slot, btn([T('Buff cheer: ', 'gray'), '@@RAW:r_emc@@'], slot, 'Emma throws her hands up now and then as she buffs you - or never.'),
+                         ['execute store success score #fnt bm.rng if entity @s[tag=bm.emnoc]', 'execute if score #fnt bm.rng matches 1 run tag @s remove bm.emnoc',
+                          'execute if score #fnt bm.rng matches 0 run tag @s add bm.emnoc']))
+            slot += 1
         assert slot <= FSN, (w, f'{slot - S_PX} switches for the settings page - the block holds {FSN - S_PX}')
         sw_state = []                                          # (3.1o) (slot, score) - a switch whose score is known shows its state
         for c, mm, b, s in prox:
@@ -410,6 +415,7 @@ def generate(G):
         opn += [                st('r_chat', T('on', 'white', bold=True)), 'execute if entity @s[tag=bm.hush] run ' + st('r_chat', T('off', '#ff8a8a', bold=True)),
                 st('r_keep', T('off', '#ff8a8a', bold=True)), 'execute if entity @s[tag=bm.pwkeep] run ' + st('r_keep', T('on', 'white', bold=True)),
                 st('r_part', T('on', 'white', bold=True)), f'execute if entity @s[tag=bm.fnp_{w}] run ' + st('r_part', T('off', '#ff8a8a', bold=True)),
+                *([st('r_emc', T('on', 'white', bold=True)), 'execute if entity @s[tag=bm.emnoc] run ' + st('r_emc', T('off', '#ff8a8a', bold=True))] if w == 'emma' else []),
                 f'scoreboard players set @s bm.menu {B}', f'function bm:p260/fs/dlg/{w} with storage bm:ui wd']
         # (3.0p: a row shown only when unlocked - one page for each set of what's unlocked: bit j for its j-th condition)
         gl = sorted({g for s, *_r in rows for g in [gates.get(s)] if g})
