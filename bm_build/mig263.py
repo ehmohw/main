@@ -29,6 +29,10 @@ def cond(c):
     elif t == 'inverted': c['term'] = cond(c['term'])
     elif t in ('reference', 'value_check', 'block_state_property', 'alternative'):
         raise ValueError(f'26.3: loot condition {t} no longer exists - rewrite it')
+    elif t == 'int_value_check' and 'test' not in c:
+        raise ValueError('26.3: int_value_check takes "value" and "test" ({min, max}), not "range"')
+    elif t == 'entity_properties' and isinstance(c.get('predicate'), dict) and 'type' in c['predicate']:
+        raise ValueError('26.3: an entity predicate names its type as "minecraft:entity_type", not "type"')
     return c
 
 

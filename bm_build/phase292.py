@@ -81,10 +81,10 @@ def generate(G):
 
     # ---------------------------------------------------------------- the predicate
     fixed = lambda n: {'type': 'minecraft:score', 'target': {'type': 'minecraft:fixed', 'name': n}, 'score': 'bm.rng'}
-    mode_is = lambda v: {'condition': 'minecraft:int_value_check', 'value': fixed('#fmode'), 'range': v}
+    mode_is = lambda v: {'condition': 'minecraft:int_value_check', 'value': fixed('#fmode'), 'test': {'min': v, 'max': v}}
     G.wjson('bm/predicate/fm/foe.json', {'condition': 'minecraft:any_of', 'terms': [
         {'condition': 'minecraft:all_of', 'terms': [mode_is(0), {'condition': 'minecraft:entity_properties', 'entity': 'this',
-                                                                 'predicate': {'type': '#bm:hostile'}}]},
+                                                                 'predicate': {'minecraft:entity_type': '#bm:hostile'}}]},
         {'condition': 'minecraft:all_of', 'terms': [mode_is(1), {'condition': 'minecraft:entity_scores', 'entity': 'this',
                                                                  'scores': {'bm.ptg': {'min': fixed('#fmp'), 'max': fixed('#fmp')}}}]}]})
     n_sel = n_part = 0
@@ -176,6 +176,15 @@ def generate(G):
                     tooltip=T('Your followers\' particles are off (press: turn them back on)', 'gray'))
     op[k:k] = [f'execute {c} run ' + add(b) for c, b in btns] + \
               ['execute unless entity @s[tag=bm.fnopp] run ' + add(p_on), 'execute if entity @s[tag=bm.fnopp] run ' + add(p_off)]
+    # (no partners on the wheel - a follower called by its own item still fights by your mode: the page keeps both switches)
+    pre = 'execute unless data storage bm:tmp pw.acts[0] run return run dialog show @s '
+    e = next(j for j, l in enumerate(op) if l.startswith(pre))
+    dlg = op[e][len(pre):]
+    assert dlg.count('actions:[') == 1, 'p179/w/open: the no-partners page changed shape'
+    pc = [('unless entity @s[tag=bm.fnopp]', p_on), ('if entity @s[tag=bm.fnopp]', p_off)]
+    fn('fm/empty', [f'execute {c} {q} run return run dialog show @s ' + dlg.replace('actions:[', f'actions:[{snbt(b)},{snbt(pb)},', 1)
+                    for c, b in btns for q, pb in pc])
+    op[e] = 'execute unless data storage bm:tmp pw.acts[0] run return run function bm:fm/empty'
     act = F['p259/w/act']
     assert act[-1] == 'function bm:p28/stale', act[-1]
     act[-1:-1] = [f'execute if score #act bm.pay matches {MODE_CODE} run return run function bm:fm/mode',

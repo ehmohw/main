@@ -24,7 +24,11 @@ const res = [];
   const EM = slot('emma_ribbon'), CE = slot('celi_charm');
   ok('the wheel\'s slots read from the build (Emma, Celi)', EM >= 0 && CE >= 0, `${EM}, ${CE}`);
 
-  const A = await bot('TestRat'); await sleep(2000); A.stand();
+  // (a floor to stand on, wherever the last test left TestRat)
+  await R.run('execute in minecraft:overworld run forceload add 22592 22592 22608 22608'); await sleep(1500);
+  await R.run('execute in minecraft:overworld run fill 22596 120 22596 22604 120 22604 minecraft:stone');
+  await R.run('execute in minecraft:overworld run fill 22596 121 22596 22604 123 22604 minecraft:air');
+  const A = await bot('TestRat'); await sleep(800); await R.run('execute in minecraft:overworld run tp TestRat 22600.5 121 22600.5'); await sleep(1200); A.stand();
   A.chats.length = 0; A.cmd('gamemode creative'); await sleep(600);
   ok('TestRat is a regular player', /unknown|incomplete|permission/i.test(A.chats.join(' ')));
   await run('gamemode survival TestRat'); await run('clear TestRat'); await run('effect give TestRat minecraft:resistance 600 4 true');

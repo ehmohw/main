@@ -12,10 +12,18 @@ import guard
 
 def generate(G):
     F, fn = G.FUNCS, G.fn
-    tags = sorted(set(guard.IN.values()))
+    # guard's places, and any other place that switches a player to Adventure under its own tag (the Rat King's hall, bm.rwadv)
+    tags = set(guard.IN.values())
+    for f, L in F.items():
+        if f.startswith('guard/') or f.startswith('admin/') or 'gamemode adventure @s' not in L: continue
+        tags |= {l.split()[-1] for l in L if l.startswith('tag @s add ') and len(l.split()) == 4}
+    tags = sorted(tags)
     fn('guard/held', [f'execute if entity @s[tag={t}] run return 1' for t in tags] +
        ['return fail'])
-    fn('guard/to_surv', ['$tag @s remove $(t)', 'execute at @s if function bm:guard/held run return 0',
+    # (the Gutter is a whole dimension: a place inside it - the Lounge, the Locker Hall - hands you back to it, not to Survival)
+    assert 'bm.gvadv' in tags and 'p74/vault_adv' in F, 'the Gutter\'s hold moved'
+    fn('guard/to_surv', ['$tag @s remove $(t)', 'execute at @s if dimension bm:gutter run tag @s add bm.gvadv',
+                         'execute at @s if function bm:guard/held run return 0',
                          'execute if entity @s[gamemode=adventure] run gamemode survival @s'])
     n = 0
     for f, L in F.items():
