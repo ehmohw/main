@@ -21,7 +21,7 @@ New structures only generate in **chunks that haven't been explored yet**. Fly o
 
 Without the resource pack, the tokens, keys, hats and rats show as missing textures. Everything still works.
 
-## New in 3.2t: try on any look - framed followers and display-case figurines
+## New in 3.2t: try on any look - framed followers, display-case figurines, and followers on armor stands
 
 A **preview** for everyone: any outfit or form, even ones you haven't unlocked. Nothing is bought or unlocked, and your own
 follower isn't changed.
@@ -40,6 +40,20 @@ follower isn't changed.
 - **A figurine in a display case:** punch the case (it used to swap the figurine for the item) for its menu: **Look ›**,
   **Form ›** (where their models have one), **Show the item instead**, and **Their own look again**. The case keeps the look
   while you swap between the item and the figurine; a new item in the case starts plain.
+- **A follower on an armor stand:** hold a follower's summoning item and right-click a plain armor stand (visible, wearing
+  and holding nothing). The item goes onto the stand, the stand turns invisible, and the follower stands on it at full size,
+  holding still and unhurtable.
+  - **Right-click:** sit down / stand up. **Sneak + right-click:** turn slowly round, or stop.
+  - **Punch:** the stand's menu: **Look ›**, **Form ›** and **Size** (as in a frame), **Sit**, **Turn**, **Their own look
+    again**, and **Take them down** (the item back in your hand, the stand a plain stand again).
+  - Each stand is the follower's own "owner", so every stand, every frame and your own follower can wear a different look
+    of the same follower at once, and changing one never changes another.
+  - If the stand is destroyed, the item drops where it stood. Followers won't go on display where they won't come out (the
+    market, dungeons).
+  - While you hold a follower's item, plain stands near you take your right-click for this; put the item away and they're
+    ordinary stands again.
+- **A fix to the new menus:** opening one forgets the last you opened, so a button always acts on the frame, case or stand
+  you opened it from.
 
 ## New in 3.2s: a crew HUD you can move, and holds that never make a second copy
 

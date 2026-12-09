@@ -1631,6 +1631,7 @@ def build(out_dir):
         print('3.2n: one way back to Survival - %d ways out' % __import__('phase293').generate(sys.modules[__name__]))
         print('3.2p: Emma\'s menu, tidied - %d buttons on her page, %d in her Wraithfire Form' % __import__('phase294').generate(sys.modules[__name__]))
         print('3.2t: try them on - %d framed followers with a menu (%d looks, %d forms), %d figurines; %d owner reads asked of anchors too' % __import__('phase295').generate(sys.modules[__name__]))      # (last: phase68's, phase134's and every look's functions written)
+        print('3.2t: on a stand - %d followers can stand on display on an armor stand (%d summoning items)' % __import__('phase296').generate(sys.modules[__name__]))      # (after phase295: its looks, forms and find)
     useitem.generate(sys.modules[__name__])
     R129.check(sys.modules[__name__])                     # 2.76: no menu button is shadowed by an earlier route
     if hasattr(sys.modules[__name__], 'HELP_BUILDER'): FUNCS['admin/help'] = HELP_BUILDER()      # 2.29: lists every admin command

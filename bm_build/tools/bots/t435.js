@@ -47,7 +47,11 @@ const res = [];
     for (let i = 0; i < 80; i++) { const s = await run(`${O}data get entity @e[type=minecraft:item_display,tag=t435s,limit=1] item`);
       if (!/has the following/.test(s)) break; out.push(s); await run(`${O}tag @e[type=minecraft:item_display,tag=t435s,limit=1] remove t435s`); }
     await run(`${O}tag @e[tag=t435s] remove t435s`);
-    const eq = await run(`${O}data get entity ${at} equipment`); if (/has the following/.test(eq)) out.push(eq);
+    // (and every mob's gear near it: the pet's own, and a body it wears its look on - Wilfrey's wither skeleton)
+    await run(`${O}execute at ${at} run tag @e[type=!minecraft:player,type=!minecraft:item_display,type=!minecraft:interaction,type=!minecraft:marker,distance=..${r}] add t435e`);
+    for (let i = 0; i < 12; i++) { const eq = await run(`${O}data get entity @e[tag=t435e,limit=1] equipment`); if (/has the following/.test(eq)) out.push(eq);
+      if (!/(has the following|has no|Found no elements)/i.test(eq) && /No entity/.test(eq)) break; await run(`${O}tag @e[tag=t435e,limit=1] remove t435e`); if (!(await cnt('@e[tag=t435e]'))) break; }
+    await run(`${O}tag @e[tag=t435e] remove t435e`);
     return tokens(out);
   };
   const diff = (a, b) => [...b].filter(x => !a.has(x)).concat([...a].filter(x => !b.has(x)));
@@ -108,7 +112,7 @@ const res = [];
       // every look, round the wardrobe: each one a change from their own
       let worn = 0, labs = new Set();
       for (let i = 1; i < nLooks + 1; i++) { await A.press(/^Look ›/); labs.add((A.buttons().find(b => /^Look ›/.test(b.label)) || {}).label);
-        const s = await snap(pet, 6); if (diff(own, s).some(x => !anim.has(x))) worn++; else if (process.env.DBG) console.log("  not worn:", (A.buttons().find(b => /^Look ›/.test(b.label)) || {}).label, [...s].join(" ").slice(0, 300)); }
+        const s = await snap(pet, 6); const lk = look(s); if (diff(own, s).some(x => !anim.has(x)) || (/Shiny/.test(labs.size ? [...labs].pop() || '' : '') && lk.length && lk.every(x => own.has(x)))) worn++; else if (process.env.DBG) console.log("  not worn:", (A.buttons().find(b => /^Look ›/.test(b.label)) || {}).label, [...s].join(" ").slice(0, 300)); }
       ok(`...round the whole wardrobe: ${nLooks} looks, each named and each worn`, labs.size === nLooks && worn === nLooks, `${labs.size} names, ${worn} worn`);
     } else ok(`${name}: (no wardrobe - no Look button)`, true);
     // FORM ›

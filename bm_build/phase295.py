@@ -18,6 +18,7 @@ THE CASE    punch a display case showing a figurine (phase134): its menu, where 
             a missing model. The case keeps it (bm.pvl / bm.pvf on its click box); a new item in the case starts plain.
 Codes: 700-708 (the frame's menu, bm.menu 700), 720-727 (the case's, bm.menu 720)."""
 import os
+import re
 import json
 from items import T
 from nbt import snbt
@@ -32,9 +33,12 @@ CASE = '@e[type=minecraft:interaction,tag=bm.dchit,tag=bm.pvsel,limit=1]'
 ITEM_D = '@e[type=minecraft:item_display,tag=bm.dcitem,distance=..0.05,limit=1]'
 # the big ones' companion size (compsize: the owner's score, 1 = companion size, read `on owner` each tick)
 SIZE = {'apo': 'bm.apcs', 'omega': 'bm.omcs', 'ratking': 'bm.rwcs', 'lightbringer': 'bm.lhcs'}
+SIZE_FORM = {'lightbringer': 'bm.lhoph'}     # (its companion size is its Ophanim form's: Size puts that form on too)
 SOV = {1: 'Armored', 2: 'Broken', 3: 'True'}
 GOOSE = {1: 'Eldritch', 2: 'Lightbringer'}
 OUT = {'n': 0}
+# (a menu opened: whatever else you had open answers to you no more - a button finds the one you opened last)
+CLEAR = 'execute as @e[type=minecraft:armor_stand,tag=bm.ffa] if score @s bm.pvp = #me bm.pid run scoreboard players reset @s bm.pvp'
 
 
 def key99(w):
@@ -254,7 +258,12 @@ def generate(G):
             fn(f'{base}/f', [f'execute if score @s bm.pvf matches {i} run return run function bm:{base}/f{i}' for i in range(len(F))])
             _cycle(fn, f'{base}/f', 'bm.pvf', len(F), f'{base}/f')
         if Z:
-            fn(f'{base}/z', [f'execute if score @s {Z} matches 1 run return run scoreboard players set @s {Z} 0', f'scoreboard players set @s {Z} 1'])
+            need = []
+            if w in SIZE_FORM:
+                o = SIZE_FORM[w]
+                i = next(i for i, (_nm, _c, ls) in enumerate(F) if f'scoreboard players set @s {o} 1' in ls)
+                need = [f'execute unless score @s {o} matches 1 run scoreboard players set @s bm.pvf {i}', f'execute unless score @s {o} matches 1 run function bm:{base}/f{i}']
+            fn(f'{base}/z', [f'execute if score @s {Z} matches 1 run return run scoreboard players set @s {Z} 0'] + need + [f'scoreboard players set @s {Z} 1'])
         fn(f'{base}/reset', ['scoreboard players set @s bm.pvl 0', 'scoreboard players set @s bm.pvf 0'] +
            ([f'function bm:{base}/l'] if L else []) + ([f'function bm:{base}/f'] if F else []) + ([f'scoreboard players set @s {Z} 0'] if Z else []))
         # the menu (as you; the anchor tagged bm.pvsel)
@@ -282,6 +291,21 @@ def generate(G):
         fn(f'{base}/page', page)
         dlg = P28.multi([T(_cap(name), col, bold=True), T('  ·  in the frame', 'gray')], [note] if (L or F or Z) else [], btns, columns=2, exit_label='Done')
         fn(f'{base}/dlg', [f'$dialog show @s {P28.inline(dlg)}'])
+    # (a wardrobe's _now that leaves framed followers out - the Frog's, Donado's: written when a frame's follower shared its
+    #  hanger's id; an anchor has an id of its own now, so the preview's copy takes them in)
+    unf = {}
+    for nm in [x for x in G.FUNCS if x.startswith('p295/f/') and re.match(r'.*/[lf]\d+$', x)]:
+        L_ = G.FUNCS[nm]
+        for j, l in enumerate(L_):
+            m_ = re.fullmatch(r'function bm:([\w/]+)', l)
+            if not m_ or not any('tag=!bm.ffpet' in x for x in G.FUNCS.get(m_.group(1), [])):
+                continue
+            src = m_.group(1)
+            if src not in unf:
+                unf[src] = 'p295/now/' + src.replace('/', '_')
+                fn(unf[src], [x.replace(',tag=!bm.ffpet', '') for x in G.FUNCS[src]])
+            L_[j] = f'function bm:{unf[src]}'
+    OUT['unfiltered'] = len(unf)
     # (as the anchor, at it) by kind
     disp = lambda what: [f'execute if score @s bm.ffk matches {v[0]} run return run function bm:p295/f/{w}/{what}' for w, v in kinds.items()
                          if (what[0] == 'l' and len(looks(w)) > 1) or (what[0] == 'f' and len(forms(w)) > 1) or (what == 'z' and w in SIZE) or what == 'reset']
@@ -292,7 +316,8 @@ def generate(G):
     rot = G.FUNCS['p68/rot']
     k = next(i for i, l in enumerate(rot) if l.endswith('at @s run function bm:p68/toggle_sit'))
     rot[k] = rot[k].replace('function bm:p68/toggle_sit', 'function bm:p295/f/open')
-    fn('p295/f/open', ['scoreboard players operation @e[type=minecraft:armor_stand,tag=bm.ffas,limit=1] bm.pvp = @s bm.pid',
+    fn('p295/f/open', ['scoreboard players operation #me bm.pid = @s bm.pid', CLEAR,
+                       'scoreboard players operation @e[type=minecraft:armor_stand,tag=bm.ffas,limit=1] bm.pvp = @s bm.pid',
                        'tag @e[type=minecraft:armor_stand,tag=bm.ffas,limit=1] add bm.pvsel', 'function bm:p295/f/page', 'tag @e[tag=bm.pvsel] remove bm.pvsel',
                        'playsound minecraft:entity.item_frame.rotate_item player @s ~ ~ ~ 0.6 1.3'])
     for kk in kinds:
@@ -386,7 +411,9 @@ def generate(G):
     k = next(i for i, l in enumerate(pu) if l.endswith('run return run function bm:p134/fig/to_item'))
     pu[k] = pu[k].replace('function bm:p134/fig/to_item', 'function bm:p295/c/punch')
     fn('p295/c/punch', ['function bm:p295/c/which', 'execute if score #pvi bm.rng matches -1 run return run function bm:p134/fig/to_item',
-                        'execute on attacker run scoreboard players operation #pv bm.pid = @s bm.pid', 'scoreboard players operation @s bm.pvp = #pv bm.pid',
+                        'execute on attacker run scoreboard players operation #pv bm.pid = @s bm.pid',
+                        'execute as @e[type=minecraft:interaction,tag=bm.dchit] if score @s bm.pvp = #pv bm.pid run scoreboard players reset @s bm.pvp',
+                        'scoreboard players operation @s bm.pvp = #pv bm.pid',
                         'tag @s add bm.pvsel', 'execute on attacker run function bm:p295/c/page', 'tag @s remove bm.pvsel',
                         'playsound minecraft:block.amethyst_block.chime block @a[distance=..16] ~ ~ ~ 0.5 1.8'])
     fn('p295/c/find', ['execute as @e[type=minecraft:interaction,tag=bm.dchit,distance=..12,sort=nearest] if score @s bm.pvp = #me bm.pid run return run tag @s add bm.pvsel'])
