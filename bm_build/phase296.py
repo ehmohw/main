@@ -88,7 +88,7 @@ def generate(G):
     box = lambda size: snbt(dict({'Tags': ['bm.sdi', 'bm.sdnew'], 'response': B(1)}, **BOX[size]))
     fn('p296/make', ['function bm:p21/pid', 'scoreboard players operation #ff bm.pid = @s bm.pid',
                      'tag @s add bm.ffa', 'tag @s add bm.sda', 'execute if entity @s[nbt={NoGravity:1b}] run tag @s add bm.sdng',
-                     'data merge entity @s {Invisible:1b,Invulnerable:1b,NoGravity:1b}',
+                     'data merge entity @s[type=minecraft:armor_stand] {Invisible:1b,Invulnerable:1b,NoGravity:1b}',
                      'scoreboard players operation @s bm.ffk = #k bm.rng', 'scoreboard players set @s bm.ffon 1', 'scoreboard players set @s bm.ffsit 0',
                      'scoreboard players set @s bm.ffcd 0', 'scoreboard players set @s bm.ffm 0', 'scoreboard players operation @s bm.cpel = #el bm.rng',
                      'scoreboard players set @s bm.pvl 0', 'scoreboard players set @s bm.pvf 0',
@@ -159,7 +159,7 @@ def generate(G):
                      'function bm:p68/find', 'execute as @e[tag=bm.ffp] at @s run function bm:p68/drop', 'tag @e[tag=bm.ffp] remove bm.ffp',
                      'execute as @e[type=minecraft:interaction,tag=bm.sdi,distance=..1.5] if score @s bm.pid = #ff bm.pid run kill @s',
                      'execute as @e[type=minecraft:marker,tag=bm.sdm,distance=..1.5] if score @s bm.pid = #ff bm.pid run kill @s',
-                     'data merge entity @s {Invisible:0b,Invulnerable:0b}',
+                     'data merge entity @s[type=minecraft:armor_stand] {Invisible:0b,Invulnerable:0b}',
                      'execute unless entity @s[tag=bm.sdng] run data merge entity @s {NoGravity:0b}',
                      'tag @s remove bm.ffa', 'tag @s remove bm.sda', 'tag @s remove bm.sdng', 'tag @s remove bm.sdturn',
                      'scoreboard players reset @s',

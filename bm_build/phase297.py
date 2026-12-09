@@ -68,6 +68,18 @@ def lore_line(G=None):
     return out
 
 
+def lore():
+    """each doll's tooltip: the gift it takes - before its "Sneak + punch: pick it up". Run early (gen_dp, at the item
+    setup), before the shops copy the dolls into their trades."""
+    from items import _wrap_dots
+    for d, (txt, col) in lore_line().items():
+        L = ITEMS[d]['comps']['minecraft:lore']
+        if any(txt[:30] in str(x) for x in L):
+            continue
+        k = next((i for i, x in enumerate(L) if 'Sneak + punch' in str(x)), len(L))
+        L[k:k] = [T(t_, c_) for t_, c_ in _wrap_dots(txt, col)]
+
+
 def generate(G):
     import phase179 as P179
     fn, title, give = G.fn, G.title, G.give
@@ -113,11 +125,5 @@ def generate(G):
         click = G.FUNCS[clicks[hit]]
         click[0:0] = ['tag @s add bm.p297me', f'execute on target if items entity @s weapon.mainhand {gift} run function bm:p297/{k}', 'tag @s remove bm.p297me']
         n += 1
-    # (each doll's tooltip: the gift it takes - before its "Sneak + punch: pick it up")
-    from items import _wrap_dots
-    for d, (txt, col) in lore_line().items():
-        L = ITEMS[d]['comps']['minecraft:lore']
-        k = next((i for i, x in enumerate(L) if 'Sneak + punch' in str(x)), len(L))
-        L[k:k] = [T(t_, c_) for t_, c_ in _wrap_dots(txt, col)]
     OUT['n'] = n
     return n, len(set(g for g, _w in OFFER.values()))

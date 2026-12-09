@@ -270,6 +270,8 @@ if PHASE2:
     import phase281 as R281   # 3.1v: The Fifty - a monument to every follower of the Compass (its item, before the Rat Pack lists items)
     import phase277 as R277   # 3.1: the Rat Pack (after every item is registered: it renames the wheel, lists what goes on it)
     import phase278 as R278   # 3.1: collector accounts - the Stone Collector and the Wood Box; the Jar and the Magnet reworked (after phase174)
+    import phase297 as R297   # 3.2t: each doll's tooltip names the gift it takes (before the shops copy the dolls)
+    R297.lore()
 
 OUT = None
 VERSION2 = 'v3.2t'                               # (the phase-2 version: the load message, pack.mcmeta, BUTTON_CODES.md)
