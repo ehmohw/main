@@ -52,7 +52,7 @@ const res = [];
   A.chats.length = 0; A.cmd('gamemode creative'); await sleep(600);
   ok('TestRat is a regular player', /unknown|incomplete|permission/i.test(A.chats.join(' ')));
   await run('gamemode survival TestRat'); await run('clear TestRat'); await run('effect give TestRat minecraft:resistance 900 4 true');
-  await run('time set 6000'); await run('difficulty normal');
+  await run('time set 6000'); await run('difficulty normal'); await run('scoreboard players set TestRat bm.pw0 0'); await run('scoreboard players reset TestRat bm.emcd');      // (a fresh start: the wheel empty of her ribbon, her rest over)
   await run('loot replace entity TestRat hotbar.0 loot bm:items/emma_ribbon'); await sleep(400);
   A.slot(0); await sleep(250); A.use(); await sleep(400); A.release(); await sleep(600);
   ok('Emma called with her ribbon (as a player)', await wait(15000, async () => (await cnt(EM)) === 1));
@@ -164,15 +164,18 @@ const res = [];
   await run(`${O}fill ${RX - 3} ${Y + 1} ${RZ - 3} ${RX + 3} ${Y + 3} ${RZ + 3} minecraft:stone_bricks hollow`);
   await run(`${O}setblock ${RX - 3} ${Y + 1} ${RZ} minecraft:oak_door[facing=east,half=lower,open=false]`);
   await run(`${O}setblock ${RX - 3} ${Y + 2} ${RZ} minecraft:oak_door[facing=east,half=upper,open=false]`);
-  await tp(RX - 9.5, RZ + 0.5, -90); await sleep(400);
+  await tp(RX - 7.5, RZ + 0.5, -90); await sleep(400);
   if ((await cnt(EM)) === 0 && home) ask({ op: 'pw_do', cmd: cmdOf(home) });     // (her row again - "Call Emma": the wheel holds her ribbon)
-  ok('Emma called again (from the wheel), outside the room', await wait(15000, async () => (await cnt(EM)) === 1));
-  await sleep(4000);
+  ok('Emma out, beside you outside the room', await wait(20000, async () => (await cnt(EM)) === 1 && dist(await pos(EM), [RX - 7.5, 0, RZ + 0.5]) < 4),
+     `${dist(await pos(EM), [RX - 7.5, 0, RZ + 0.5]).toFixed(1)} from you`);
+  await sleep(1500);
   await tp(RX + 1.5, RZ + 0.5, -90);
-  let opened = false;
+  let opened = false, through = false; const trace = [];
+  // (the door's own block updates, as a client sees it swing - quicker than any poll)
+  A.on('block_change', p => { const l = p.location; if (l && l.x === RX - 3 && l.z === RZ && (l.y === Y + 1 || l.y === Y + 2)) opened = true; });
   const inRoom = await wait(7000, async () => { if (/passed/i.test(await run(`${O}execute if block ${RX - 3} ${Y + 1} ${RZ} minecraft:oak_door[open=true]`))) opened = true;
-    const p = await pos(EM); return p && Math.abs(p[0] - RX) < 2.6 && Math.abs(p[2] - RZ) < 2.6; }, 100);
-  ok('a closed wooden door between you: she opens it and comes through (inside in 7 s, before any teleport)', opened && inRoom, `opened ${opened}, in ${inRoom}`);
+    const p = await pos(EM); if (p) { trace.push(p.map(v => v.toFixed(1)).join(',')); if (p[0] > RX - 4 && p[0] < RX - 1.5 && Math.abs(p[2] - RZ - 0.5) < 1) through = true; } return p && Math.abs(p[0] - RX) < 2.6 && Math.abs(p[2] - RZ) < 2.6; }, 100);
+  ok('a closed wooden door between you: she opens it and walks through the doorway (inside in 7 s, no teleport)', opened && through && inRoom, `opened ${opened}, through ${through}, in ${inRoom}; ${trace.filter((t, i) => i % 3 === 0).join(' ')}`);
 
   // tidy
   await run(`kill ${EM.replace(',limit=1', '')}`); await run('clear TestRat');
