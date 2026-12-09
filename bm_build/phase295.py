@@ -194,6 +194,8 @@ def twin_reads(G):
     # (and a call to a function that only does such reads - Emma's p78/emma_read: her ribbon, dress and outfit into #emr, #emd, #emoo)
     rd = re.compile(r'^(?:execute (?:(?:if|unless) \S+ .*? )?run )?scoreboard players (?:operation #\w+ \S+ = @s \S+|set #\w+ \S+ -?\d+|add #\w+ \S+ -?\d+)$')
     pure = {nm for nm, ls in G.FUNCS.items() if ls and all(rd.match(x) for x in ls)}
+    # (the read's own filter rides along: `@a[tag=bm.emkw_o]` must stay a filter, or every anchor passes it)
+    anc = lambda f: '@e[type=minecraft:armor_stand,tag=bm.ffa' + (',' + f[1:-1] if f else '') + ']'
     call = re.compile(r'^execute as @a(\[[^ ]*\])? (if score @s bm\.pid = #\w+ bm\.(?:pid|rng)(?: (?:if|unless) .*?)? run function bm:([\w/]+))$')
     n = 0
     for name, L in G.FUNCS.items():
@@ -203,10 +205,10 @@ def twin_reads(G):
             m = pat.match(l)
             c = call.match(l)
             if c and c.group(3) in pure:
-                out.append(f'execute as @e[type=minecraft:armor_stand,tag=bm.ffa] {c.group(2)}')
+                out.append(f'execute as {anc(c.group(1))} {c.group(2)}')
                 n += 1
             elif m:
-                out.append(f'execute as @e[type=minecraft:armor_stand,tag=bm.ffa] {m.group(2)}')
+                out.append(f'execute as {anc(m.group(1))} {m.group(2)}')
                 n += 1
         if len(out) != len(L):
             L[:] = out

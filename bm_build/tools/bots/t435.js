@@ -108,7 +108,7 @@ const res = [];
       // every look, round the wardrobe: each one a change from their own
       let worn = 0, labs = new Set();
       for (let i = 1; i < nLooks + 1; i++) { await A.press(/^Look ›/); labs.add((A.buttons().find(b => /^Look ›/.test(b.label)) || {}).label);
-        const s = await snap(pet, 6); if (diff(own, s).some(x => !anim.has(x))) worn++; }
+        const s = await snap(pet, 6); if (diff(own, s).some(x => !anim.has(x))) worn++; else if (process.env.DBG) console.log("  not worn:", (A.buttons().find(b => /^Look ›/.test(b.label)) || {}).label, [...s].join(" ").slice(0, 300)); }
       ok(`...round the whole wardrobe: ${nLooks} looks, each named and each worn`, labs.size === nLooks && worn === nLooks, `${labs.size} names, ${worn} worn`);
     } else ok(`${name}: (no wardrobe - no Look button)`, true);
     // FORM ›
