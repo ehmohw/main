@@ -23,6 +23,10 @@ const res = [];
   await run(`${O}fill ${X - 20} ${Y} ${Z - 20} ${X + 20} ${Y} ${Z + 20} minecraft:stone`);
   await run(`${O}fill ${X - 20} ${Y + 1} ${Z - 20} ${X + 20} ${Y + 10} ${Z + 20} minecraft:air`);
   const A = await bot('TestRat'); await sleep(800); await run(`${O}tp TestRat ${X + 0.5} ${Y + 1} ${Z + 0.5} 0 0`); await sleep(1200); A.stand();
+  // dust particles as the client gets them: their colour (26.x sends it as an int RGB; floats on older ones)
+  A.parts = []; A.on('world_particles', p => { try { const d = p.particle || {}; let rgb = null; const c = d.data && (d.data.color ?? d.data.fromColor);
+    if (typeof c === 'number') rgb = [(c >> 16 & 255) / 255, (c >> 8 & 255) / 255, (c & 255) / 255]; else if (c && c.x != null) rgb = [c.x, c.y, c.z];
+    else if (Array.isArray(c)) rgb = c; A.parts.push({ t: Date.now(), id: d.type ?? d.particleId, rgb, raw: A.parts.length < 1 ? JSON.stringify(p).slice(0, 300) : null }); } catch (e) {} });
   const eidOf = async sel => { const m = (await run(`${O}data get entity ${sel} UUID`)).match(/\[I; (-?\d+), (-?\d+), (-?\d+), (-?\d+)\]/); if (!m) return null;
     const h = m.slice(1).map(v => ((+v) >>> 0).toString(16).padStart(8, '0')).join(''); const u = `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
     const e = Object.values(A.ents).find(e => e.objectUUID === u); return e ? e.entityId : null; };
@@ -119,7 +123,11 @@ const res = [];
   A.click(/Tempest$/); await sleep(1200);
   ok('...Tempest picked: hers now (bm.emsty 3)', /has 3 /.test(await run('scoreboard players get TestRat bm.emsty')));
   await menu();
-  ok('...her menu shows "Style: Tempest"', lbls().some(l => /^⚔ Style: Tempest/.test(l)), lbls().join(' | '));
+  ok('...her menu shows "Style: Tempest", in Tempest\'s cavalry blue', lbls().some(l => /^⚔ Style: Tempest/.test(l))
+     && JSON.stringify(A.dialogN[A.dialogN.length - 1]).toLowerCase().includes('#5b84e6'), lbls().join(' | '));
+  // (3.2p) her colour round her in the form: a cavalry-blue aura, each second (dust particles as the client got them)
+  const blue = A.parts.filter(p => p.t > Date.now() - 4000 && p.rgb && Math.abs(p.rgb[0] - 0.30) < 0.03 && Math.abs(p.rgb[1] - 0.46) < 0.03 && Math.abs(p.rgb[2] - 0.88) < 0.03).length;
+  ok('...and round her, Tempest\'s cavalry-blue aura', blue >= 8, `${blue} blue dust in 4 s; seen ${[...new Set(A.parts.slice(-200).map(p => p.rgb ? p.rgb.map(v => v.toFixed(2)).join(',') : p.id))].slice(0, 12).join(' | ')}`);
   A.click(/^⚔ Style/); await sleep(1000); A.click(/^« Back$/); await sleep(1000);
   ok('« Back from her styles: her Wraithfire menu again', lbls().some(l => /^Wraithfire Form: /.test(l)), lbls().join(' | '));
   A.click(/^Wraithfire Form: /); await sleep(1500);

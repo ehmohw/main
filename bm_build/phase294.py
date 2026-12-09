@@ -98,13 +98,13 @@ def generate(G):
                  P28.body([T('Charged to 100% with monsters near, she takes her Ethereal Form and fights.', 'dark_gray')])]
     base_btns = [buff_btn, wardrobe, settings, home]
     wf_body = [P28.body([T('Wraithfire Form: ', 'gray'), T('$(st)', SOUL, bold=True), T('     Charge: ', 'gray'), T('$(ch)%', 'white', bold=True)]),
-               P28.body([T('Buff: ', 'gray'), T('$(mode)', 'white', bold=True), T(' (level II)     Style: ', 'gray'), T('$(sty)', SOUL, bold=True),
+               P28.body([T('Buff: ', 'gray'), T('$(mode)', 'white', bold=True), T(' (level II)     Style: ', 'gray'), T('$(sty)', '$(styc)', bold=True),
                          T('     Look: ', 'gray'), T('$(look)', SOUL, bold=True)], 300)]
     wf_btns = [b([T('Wraithfire Form: ', 'gray'), T('$(st)', SOUL, bold=True)], 7307,
                  'On: she stays ethereal and fights hard - crescents, lances, a ward round you, charged attacks - and can carry you. Off: her usual self.'),
                b(T('Fly with me', SOUL, bold=True), P130.C_FLY, 'She lifts you from behind and flies you. Sneak to land. (Or sneak + right-click her empty-handed.)'),
                buff_btn,
-               b([T('⚔ Style: ', 'gray'), T('$(sty)', SOUL, bold=True), T(' ›', 'gray')], C_STYLES, 'How she fights: Guardian, Huntress or Tempest.'),
+               b([T('⚔ Style: ', 'gray'), T('$(sty)', '$(styc)', bold=True), T(' ›', 'gray')], C_STYLES, 'How she fights: Guardian, Huntress or Tempest.'),
                b([T('Look: ', 'gray'), T('$(look)', SOUL, bold=True)], P130.C_LOOK,
                  'Press to change how she looks in the form: her armour, her dress or her Ethereal white - her wings and flying stay.'),
                wardrobe, settings, home]

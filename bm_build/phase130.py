@@ -38,12 +38,13 @@ BY = f'minecraft:magic by {ME}'
 DMG, DMG_GEM, LANCE_D = 14, 18, 16
 CYC_D, REQ_D, STAR_D, STAR_GEM, STAR_SPL = 8, 22, 40, 50, 14
 FLY = 0.44                                                  # (KillerWatt's ethereal flight: blocks a tick)
+# (3.2p) each style has its colour - Guardian purple, Huntress sea-glass green, Tempest cavalry blue: her aura in the form, her strikes, her menu
 # style: range, lance every n s, splash radius/damage, ward radius/damage, charge a second, foes round you for the Cyclone
-STYLES = {1: dict(name='Guardian', col='#8ae4ff', r=16, lance=3, sr=4, sd=7, wr=4, wd=8, ch=8, cyc=2,
+STYLES = {1: dict(name='Guardian', col='#b585ff', rgb=(0.70, 0.45, 1.0), r=16, lance=3, sr=4, sd=7, wr=4, wd=8, ch=8, cyc=2,
                   tip='Monsters near you first; a stronger Soul Ward round you; surrounded, she whirls.'),
-          2: dict(name='Huntress', col=SOUL, r=28, lance=1, sr=3, sd=6, wr=3, wd=5, ch=8, cyc=4,
+          2: dict(name='Huntress', col='#8ee0bf', rgb=(0.55, 0.88, 0.74), r=28, lance=1, sr=3, sd=6, wr=3, wd=5, ch=8, cyc=4,
                   tip='28 blocks; a Wraith Lance every second; the biggest threat - a boss - first.'),
-          3: dict(name='Tempest', col='#b8f4ff', r=24, lance=2, sr=5, sd=9, wr=3, wd=5, ch=16, cyc=3,
+          3: dict(name='Tempest', col='#5b84e6', rgb=(0.30, 0.46, 0.88), r=24, lance=2, sr=5, sd=9, wr=3, wd=5, ch=16, cyc=3,
                   tip='Every strike bursts wide; her wraithfire charges twice as fast.')}
 C_FLY, C_STYLE = 7310, 7311                                 # (her menu: 7311-7313 the styles)
 C_LOOK = 7314                                               # (3.2o: her look in the form - Wraithfire / her dress / Ethereal; bm.emws, yours)
@@ -199,7 +200,15 @@ def generate(G):
     for s, c in STYLES.items():
         R = c['r']
         foe_r = f'@e[{FOE},distance=..{R}]'
-        fn(f'p130/st/{s}', [f'execute if entity {foe_r} unless score @s bm.emwc matches 100.. run scoreboard players add @s bm.emwc {c["ch"]}',
+        dc = 'dust{color:[%.2f,%.2f,%.2f],scale:%s}' % (*c['rgb'], '%s')
+        aura = [f'particle minecraft:{dc % 1.1} ^{0.8 * math.cos(math.radians(45 * j)):.2f} ^1.1 ^{0.8 * math.sin(math.radians(45 * j)):.2f} 0 0 0 0 1' for j in range(8)] + \
+               [f'particle minecraft:{dc % 0.9} ~ ~1.5 ~ 0.35 0.45 0.35 0 4']
+        fn(f'p130/st/{s}/aura', aura)
+        # (her style picked: a burst of its colour round her)
+        fn(f'p130/st/{s}/burst', [f'particle minecraft:{dc % 1.5} ~ ~1.2 ~ 0.6 0.7 0.6 0.02 40',
+                                  'particle minecraft:flash{color:[%.2f,%.2f,%.2f,1.0]} ~ ~1.2 ~ 0 0 0 0 1' % c['rgb'],
+                                  'particle minecraft:soul_fire_flame ~ ~1.2 ~ 0.4 0.6 0.4 0.04 12'])
+        fn(f'p130/st/{s}', [f'function bm:p130/st/{s}/aura', f'execute if entity {foe_r} unless score @s bm.emwc matches 100.. run scoreboard players add @s bm.emwc {c["ch"]}',
                             f'execute if score @s bm.emwc matches 100.. run function bm:p130/st/{s}/charged',
                             'execute if score @s bm.emxa matches 1.. run return 0',
                             f'execute if entity @s[tag=bm.emcar] run return run function bm:p130/st/{s}/air',
@@ -230,11 +239,13 @@ def generate(G):
                                 f'execute as @e[{FOE},distance=..{c["sr"]},tag=!bm.emtgt] at @s run function bm:p130/splash{c["sd"]}',
                                 'tag @s remove bm.emtgt',
                                 'particle minecraft:sweep_attack ~ ~1 ~ 0.6 0.3 0.6 0 3', 'particle minecraft:soul_fire_flame ~ ~1 ~ 0.6 0.5 0.6 0.04 18',
-                                f'particle minecraft:dust{{color:[0.35,0.88,1.0],scale:1.6}} ~ ~1 ~ {c["sr"] * 0.3:.1f} 0.4 {c["sr"] * 0.3:.1f} 0 24',
-                                f'execute facing entity {ME} feet run function bm:p130/crescent',
+                                f'particle minecraft:{dc % 1.6} ~ ~1 ~ {c["sr"] * 0.3:.1f} 0.4 {c["sr"] * 0.3:.1f} 0 24',
+                                f'execute facing entity {ME} feet run function bm:p130/st/{s}/crescent',
                                 f'scoreboard players add {ME} bm.emwc 4',
                                 'playsound minecraft:entity.player.attack.sweep neutral @a[distance=..20] ~ ~ ~ 1 1.2',
                                 'playsound minecraft:particle.soul_escape neutral @a[distance=..20] ~ ~ ~ 1.4 1.1'])
+        fn(f'p130/st/{s}/crescent', [f'particle minecraft:{dc % 1.3} ^ ^{1.0 + 0.06 * i:.2f} ^{0.6 * i:.1f} 0 0 0 0 1' for i in range(1, 22)] +
+           [f'particle minecraft:soul_fire_flame ^ ^{1.0 + 0.06 * i:.2f} ^{0.6 * i:.1f} 0 0 0 0 1' for i in range(2, 22, 3)])
         # the lance: your mark, else the farthest - a piercing line, stopped by walls
         fn(f'p130/st/{s}/lance', ['scoreboard players set @s bm.emln 0',
                                   f'execute as @e[{FOE},tag=bm.emfoc,distance=4..{R}] if score @s bm.emfo = #me bm.pid run tag @s add bm.emltc',
@@ -279,8 +290,6 @@ def generate(G):
     fn('p130/lance_hit', ['tag @s add bm.emlh', f'damage @s {LANCE_D} {BY}', 'data merge entity @s {Fire:100s}',
                           'particle minecraft:soul_fire_flame ~ ~1 ~ 0.3 0.5 0.3 0.06 12'])
     fn('p130/swing', ['scoreboard players set @s bm.emk 6', 'kill @e[type=minecraft:marker,tag=bm.emaim,distance=..48]'])
-    fn('p130/crescent', [f'particle minecraft:dust{{color:[0.45,0.92,1.0],scale:1.3}} ^ ^{1.0 + 0.06 * i:.2f} ^{0.6 * i:.1f} 0 0 0 0 1' for i in range(1, 22)] +
-       [f'particle minecraft:soul_fire_flame ^ ^{1.0 + 0.06 * i:.2f} ^{0.6 * i:.1f} 0 0 0 0 1' for i in range(2, 22, 3)])
     fn('p130/charged_note', ['tag @s add bm.emwcn', 'particle minecraft:soul_fire_flame ~ ~2 ~ 0.6 0.9 0.6 0.05 30',
                              'playsound minecraft:block.beacon.power_select neutral @a[distance=..16] ~ ~ ~ 0.8 1.7',
                              'execute on owner run ' + title('@s', 'actionbar', [T('✦ Emma\'s wraithfire is CHARGED', SOUL, bold=True),
@@ -487,6 +496,8 @@ def generate(G):
     k = mn.index('execute if score @s bm.emwf matches 1 run return run function bm:p127/em/menu_show with storage bm:tmp em')
     mn[k:k] = ['data modify storage bm:tmp em.sty set value "Huntress"'] + \
               [f'execute if score @s bm.emsty matches {s} run data modify storage bm:tmp em.sty set value "{c["name"]}"' for s, c in STYLES.items()] + \
+              [f'data modify storage bm:tmp em.styc set value "{STYLES[2]["col"]}"'] + \
+              [f'execute if score @s bm.emsty matches {s} run data modify storage bm:tmp em.styc set value "{c["col"]}"' for s, c in STYLES.items()] + \
               ['data modify storage bm:tmp em.look set value "Wraithfire"',
                'execute if score @s bm.emws matches 1 run data modify storage bm:tmp em.look set value "Her dress"',
                'execute if score @s bm.emws matches 2 run data modify storage bm:tmp em.look set value "Ethereal"',
@@ -503,6 +514,8 @@ def generate(G):
        [f'execute if score @s bm.emsty matches {s} run ' + emsay({1: 'Guardian - nothing gets near you. I\'ve got your back!',
                                                                   2: 'Huntress - I\'ll take them down before they reach us.',
                                                                   3: 'Tempest - let\'s blow them all away~!'}[s]) for s in STYLES] +
+       ['scoreboard players operation #me bm.pid = @s bm.pid',
+        ] + [f'execute if score @s bm.emsty matches {s} as @e[type=minecraft:cat,tag=bm.emmapet,tag=bm.emwl] if score @s bm.pid = #me bm.pid at @s run function bm:p130/st/{s}/burst' for s in STYLES] +
        ['playsound minecraft:block.amethyst_block.chime player @s ~ ~ ~ 1 1.5', 'function bm:p57/menu'])
     # the form's own words
     tg = G.FUNCS['p127/em/toggle']
