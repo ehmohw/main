@@ -157,10 +157,10 @@ def generate(G):
     fn('p130/look/dress', [model(p, f'em_{p}') for p in ('body', 'head', 'armr', 'arml', 'legr', 'legl')] +
        ['scoreboard players operation #emo bm.rng = @s bm.emm', 'function bm:p57/outfit'] + [model(w, f'ew_{w}') for w in WINGS] +
        ['execute as @e[type=minecraft:item_display,tag=bm.emsel,tag=!bm.ep_wingr,tag=!bm.ep_wingl,tag=!bm.ep_wingro,tag=!bm.ep_winglo] run data remove entity @s brightness',
-        'execute as @e[type=minecraft:item_display,tag=bm.emsel,tag=bm.ep_wingr] run data merge entity @s {brightness:{block:15,sky:15}}',
-        'execute as @e[type=minecraft:item_display,tag=bm.emsel,tag=bm.ep_wingl] run data merge entity @s {brightness:{block:15,sky:15}}',
-        'execute as @e[type=minecraft:item_display,tag=bm.emsel,tag=bm.ep_wingro] run data merge entity @s {brightness:{block:15,sky:15}}',
-        'execute as @e[type=minecraft:item_display,tag=bm.emsel,tag=bm.ep_winglo] run data merge entity @s {brightness:{block:15,sky:15}}'])
+        'execute as @e[type=minecraft:item_display,tag=bm.emsel,tag=bm.ep_wingr] run data merge entity @s {brightness:{block:15,sky:15},interpolation_duration:10}',
+        'execute as @e[type=minecraft:item_display,tag=bm.emsel,tag=bm.ep_wingl] run data merge entity @s {brightness:{block:15,sky:15},interpolation_duration:10}',
+        'execute as @e[type=minecraft:item_display,tag=bm.emsel,tag=bm.ep_wingro] run data merge entity @s {brightness:{block:15,sky:15},interpolation_duration:10}',
+        'execute as @e[type=minecraft:item_display,tag=bm.emsel,tag=bm.ep_winglo] run data merge entity @s {brightness:{block:15,sky:15},interpolation_duration:10}'])
     fn('p130/look/ethskin', [model('head', 'ee_head')] + look('ee', 'ee') + [bright])
     # her menu's Look: the next one, on the Emma out with you now
     fn('p130/look/next', ['execute unless score @s bm.emwf matches 1 run return run function bm:p28/stale',
