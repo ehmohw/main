@@ -31,7 +31,8 @@ Without the resource pack, the tokens, keys, hats and rats show as missing textu
   passive or not, or another player - for 15 seconds after your hit), and **Passive** (they never attack). It's your setting
   and applies to every follower you have out.
 - **Follower particles off.** The **Particles** button beside it turns off your followers' particles (their attacks', their
-  moves', their arrivals and goodbyes).
+  moves', their arrivals and goodbyes). Each follower's own **Settings** page also has a **Particles** switch, to quiet just
+  that one.
 - **The Rat Pack:** the Partners tab is gone. Put your Partner Wheel on the Pack and use it from the Pocket (double-click it in
   the mod's Rat Pack screen): the Partners page opens. The Pack no longer pulls your wheel onto itself with auto-pack.
   Things on the Pack count as carried again - the Black Market key, the Handbook, Collectors.
@@ -41,7 +42,10 @@ Without the resource pack, the tokens, keys, hats and rats show as missing textu
 - **Heists:** a follower sent home because the crew was full (the Gem of Creativity, for one) now takes its whole model with it.
 - **Protected places** no longer flip you between Adventure and Survival where two of them meet (the chat spam of "Set game
   mode to Survival").
-- **With the mod:** the bank screen no longer drops your frame rate, and the wolf or cat under a custom follower is never drawn.
+- **With the mod:** the bank screen no longer drops your frame rate. Custom followers are their own mobs: the wolf or cat
+  underneath is never drawn and never heard, the mod runs their AI (follow, sit, fight by your battle mode), and you hit and
+  pick them by their own model's hitbox. The hidden host stays only so the datapack (and a plain install without the mod)
+  still knows where they are.
 
 ## New in 3.2m: followers arrive where you can see them, the Partner Wheel back on its own, and a round of fixes
 
