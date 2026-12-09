@@ -2,6 +2,7 @@
 // Emma a sitting animation and also a walking animation if she happens to touch down on the ground?" and "she constantly throws her
 // hands in the air ... Can we make that much more sparse or add an option to disable it?" BM_PORT/BM_RCON as usual.
 // rcon sets the stage (a floor, the ribbon, her Ethereal Form called up - p57/ascend, what her charge does - and her state read back).
+// (3.2p) Her menu as tidied: the main page's buttons, Buff › and Style › pages pressed through, « Back, and the form off from the main page.
 // A regular Survival player does the rest: the ribbon used, her Settings page's Buff cheer pressed (its own command, as the client
 // received it), and Emma right-clicked empty-handed to sit and stand.
 //   the cheer (her hands-up pose, state 6) as she buffs, standing by you for 45 s: a few times at most (it was every 3 s: 15)
@@ -49,6 +50,24 @@ const res = [];
   ok('Buff cheer off: not once in 30 s', c2 === 0, `${c2} cheers`);
   A.click(/Buff cheer/); await sleep(1000);
   ok('...pressed again: on', !/bm\.emnoc/.test(await run('tag TestRat list')));
+  // (3.2p) her menu, tidied: four buttons, and the buffs on a page of their own
+  const lbls = () => A.buttons().map(b => b.label);
+  const menu = async () => { A.slot(0); await sleep(200); A.input({ shift: true }); await sleep(300); A.use(); await sleep(400); A.release(); A.input({}); await sleep(900); };
+  await menu();
+  ok('her menu (sneak + use the ribbon): Buff ›, Wardrobe ›, Settings, Send her home - nothing else',
+     lbls().some(l => /^✦ Buff: .* ›$/.test(l)) && lbls().includes('Wardrobe ›') && lbls().some(l => /Settings/.test(l)) && lbls().some(l => /Send her home/.test(l))
+     && !lbls().some(l => /^(Speed|Offense|Defense|Healing|Mining)$/.test(l)), lbls().join(' | '));
+  A.click(/^✦ Buff/); await sleep(1000);
+  ok('Buff › : the five buffs, hers (Healing) ticked, and « Back', lbls().filter(l => /Speed|Offense|Defense|Healing|Mining/.test(l)).length === 5
+     && lbls().some(l => /^✔ Healing/.test(l)) && lbls().includes('« Back'), lbls().join(' | '));
+  A.click(/Speed$/); await sleep(1000);
+  ok('...Speed picked: hers now (bm.emm 1), and her menu back, showing "Buff: Speed"',
+     /has 1 /.test(await run(`scoreboard players get ${EM} bm.emm`)) && lbls().some(l => /^✦ Buff: Speed ›/.test(l)), lbls().join(' | '));
+  A.click(/^✦ Buff/); await sleep(1000);
+  ok('...her Buff page again, Speed ticked', lbls().some(l => /^✔ Speed/.test(l)), lbls().join(' | '));
+  A.click(/^« Back$/); await sleep(1000);
+  ok('« Back: her menu again', lbls().some(l => /^✦ Buff: Speed ›/.test(l)), lbls().join(' | '));
+  A.click(/^✦ Buff/); await sleep(1000); A.click(/Healing$/); await sleep(1000);
   // her Ethereal Form: sits when told, walks when she's on the ground
   await run(`execute as ${EM} at @s run function bm:p57/ascend`); await sleep(1500);
   ok('Ethereal Form: she hovers (state 9)', await wait(3000, async () => [9, 5].includes(await ems())), `state ${await ems()}`);
@@ -78,7 +97,6 @@ const res = [];
   const mdl = async p => ((await run(`execute at ${EM} run data get entity @e[type=minecraft:item_display,tag=bm.ep_${p},sort=nearest,limit=1] item.components."minecraft:item_model"`)).match(/"bm:([\w]+)"/) || [0, '?'])[1];
   const wingOut = async () => +((await run(`execute at ${EM} run data get entity @e[type=minecraft:item_display,tag=bm.ep_wingr,sort=nearest,limit=1] transformation.scale[0]`)).match(/([\d.]+)f/) || [0, 0])[1] > 0;
   ok('...in her Wraithfire armour', (await mdl('body')) === 'ew_body', await mdl('body'));
-  const menu = async () => { A.slot(0); await sleep(200); A.input({ shift: true }); await sleep(300); A.use(); await sleep(400); A.release(); A.input({}); await sleep(900); };
   await menu();
   const look = () => (A.buttons().find(b => /^Look: /.test(b.label || b.text || '')) || {}).label || '';
   ok('her menu has "Look: Wraithfire"', /Look: Wraithfire/.test(look()), A.buttons().map(b => b.label || b.text).join(' | ').slice(0, 240));
@@ -92,6 +110,21 @@ const res = [];
   ok('...and she still flies (hovering or flying, not walking the ground)', [5, 7, 9, 12].includes(await ems()) || await wait(3000, async () => [5, 7, 9].includes(await ems())), `state ${await ems()}`);
   A.click(/^Look: /); await sleep(1500);
   ok('pressed again: back in her Wraithfire armour', (await mdl('body')) === 'ew_body', await mdl('body'));
+  // (3.2p) the form's page: the form, flying, Buff ›, Style ›, Look - and the styles on their own page
+  ok('her Wraithfire menu: Form, Fly with me, Buff ›, Style ›, Look, Wardrobe ›, Settings, Send her home',
+     ['Wraithfire Form: ', 'Fly with me', '✦ Buff: ', '⚔ Style: ', 'Look: ', 'Wardrobe ›', 'Settings', 'Send her home'].every(w => lbls().some(l => l.includes(w))), lbls().join(' | '));
+  A.click(/^⚔ Style/); await sleep(1000);
+  ok('Style › : Guardian, Huntress, Tempest - Huntress (hers, unset) ticked, and « Back',
+     ['Guardian', 'Huntress', 'Tempest'].every(w => lbls().some(l => l.endsWith(w))) && lbls().some(l => /^✔ Huntress/.test(l)) && lbls().includes('« Back'), lbls().join(' | '));
+  A.click(/Tempest$/); await sleep(1200);
+  ok('...Tempest picked: hers now (bm.emsty 3)', /has 3 /.test(await run('scoreboard players get TestRat bm.emsty')));
+  await menu();
+  ok('...her menu shows "Style: Tempest"', lbls().some(l => /^⚔ Style: Tempest/.test(l)), lbls().join(' | '));
+  A.click(/^⚔ Style/); await sleep(1000); A.click(/^« Back$/); await sleep(1000);
+  ok('« Back from her styles: her Wraithfire menu again', lbls().some(l => /^Wraithfire Form: /.test(l)), lbls().join(' | '));
+  A.click(/^Wraithfire Form: /); await sleep(1500);
+  ok('Wraithfire Form: off, from the main page - her usual self', !(await hasTag('bm.emwl')) || /has 0 /.test(await run('scoreboard players get TestRat bm.emst')), await run('scoreboard players get TestRat bm.emst'));
+  await run('scoreboard players reset TestRat bm.emsty');
   await run(`kill ${EM.replace(',limit=1', '')}`); await run('scoreboard players set TestRat bm.emwf 0'); await run('scoreboard players set TestRat bm.emst 0');
   await run('scoreboard players reset TestRat bm.emcd'); await sleep(500);
   // (3.2o) an Emma out of an item frame buffs nobody: the ribbon hung in a frame by the player, and 10 s (three of her buff pulses) beside her

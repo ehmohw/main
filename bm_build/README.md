@@ -21,6 +21,20 @@ New structures only generate in **chunks that haven't been explored yet**. Fly o
 
 Without the resource pack, the tokens, keys, hats and rats show as missing textures. Everything still works.
 
+## New in 3.2p: Emma's menu, tidied
+
+**Emma's menu, tidied.** Her menu had grown into a wall of a dozen buttons; it's now a short main page with sub-pages:
+
+- **Her main page** shows a status line at the top (her buff and charge; in her Wraithfire Form, also the form, her style and
+  her look) and only a few buttons: **✦ Buff ›**, **Wardrobe ›**, **Settings** and **Send her home**.
+- **In her Wraithfire Form**, the form's own buttons sit on that page as well: **Wraithfire Form: on/off**, **Fly with me**,
+  **⚔ Style ›** and **Look**.
+- **Buff ›** opens a page with her five buffs, the one she's using ticked ✔. Pick one and you're back on her menu.
+- **Style ›** opens her three battle styles in the same way, each with a line on how she fights.
+- **Esc** (« Back) on a sub-page returns to her menu. On the main page it closes the menu, or returns to the Partners page if
+  you came from there.
+- A **›** after a button's name means it opens another page.
+
 ## New in 3.2o: Emma sits and walks in her Ethereal Form, Wraithfire Emma's looks, and a quieter cheer
 
 **Which files do you need?** With the companion mod you need only `BlackMarket_Companion-3.2o.jar` and the **Fabric API** in
