@@ -20,7 +20,7 @@ import net.minecraft.resources.Identifier;
  *  pack's menus drawn by the mod (menu/BmDialogScreen) - a key in Controls › Black Market switches back to the game's own. */
 public class BMCompanionClient implements ClientModInitializer {
 	static final KeyMapping.Category CAT = KeyMapping.Category.register(Identifier.fromNamespaceAndPath("bmcompanion", "keys"));
-	static KeyMapping menus, pack, wheel, hud, attack, hold, regroup, rally;
+	static KeyMapping menus, pack, wheel, hud, hudMove, attack, hold, regroup, rally;
 
 	/** an order's own key: to the server (Attack: what you're looking at) */
 	static void order(net.minecraft.client.Minecraft mc, KeyMapping k, String c) {
@@ -51,6 +51,7 @@ public class BMCompanionClient implements ClientModInitializer {
 		regroup = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.bmcompanion.regroup", InputConstants.UNKNOWN.getValue(), CAT));
 		rally = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.bmcompanion.rally", InputConstants.UNKNOWN.getValue(), CAT));
 		hud = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.bmcompanion.crewhud", InputConstants.UNKNOWN.getValue(), CAT));
+		hudMove = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.bmcompanion.crewhud_move", InputConstants.UNKNOWN.getValue(), CAT));
 		net.fabricmc.fabric.api.client.rendering.v1.PictureInPictureRendererRegistry.register(ctx -> new net.blackmarket.companion.menu.FollowerPreview.Renderer(ctx.minecraft().getEntityRenderDispatcher()));
 		net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry.attachElementBefore(
 			net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements.CHAT, Identifier.fromNamespaceAndPath("bmcompanion", "crew"),
@@ -113,8 +114,9 @@ public class BMCompanionClient implements ClientModInitializer {
 			order(mc, attack, "attack"); order(mc, hold, "hold"); order(mc, regroup, "regroup"); order(mc, rally, "special");
 			while (hud.consumeClick()) {
 				net.blackmarket.companion.menu.CrewHud.toggle();
-				if (mc.player != null) mc.player.sendOverlayMessage(Component.literal(net.blackmarket.companion.menu.CrewHud.shown() ? "Crew HUD: on" : "Crew HUD: off"));
+				if (mc.player != null) mc.player.sendOverlayMessage(Component.literal(net.blackmarket.companion.menu.CrewHud.shown() ? "Crew HUD: on" : "Crew HUD: off  (Your Settings › Crew HUD… turns it back on, too)"));
 			}
+			while (hudMove.consumeClick()) if (mc.gui.screen() == null) mc.gui.setScreen(new net.blackmarket.companion.menu.CrewHudEditor(null));
 			while (menus.consumeClick()) {
 				BmMenus.setPixel(!BmMenus.pixel());
 				if (mc.player != null) mc.player.sendOverlayMessage(Component.literal(BmMenus.pixel() ? "Black Market menus: the mod's" : "Black Market menus: classic"));

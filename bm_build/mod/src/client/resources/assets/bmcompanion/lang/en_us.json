@@ -7,5 +7,6 @@
 	"key.bmcompanion.hold": "Order: hold here / follow",
 	"key.bmcompanion.regroup": "Order: regroup",
 	"key.bmcompanion.rally": "Order: rally (signature moves)",
-	"key.bmcompanion.crewhud": "Crew HUD on / off"
+	"key.bmcompanion.crewhud": "Crew HUD on / off",
+	"key.bmcompanion.crewhud_move": "Crew HUD settings (move it)"
 }

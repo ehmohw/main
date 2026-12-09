@@ -27,6 +27,7 @@ const res = [];
   const flag = +(((await run('scoreboard players get #present bm.mod')).match(/has (-?\d+)/) || [])[1] ?? -1);
   ok('the mod is here (#present bm.mod is 1)', flag === 1, `#present ${flag}`);
 
+  await run('gamerule spawn_mobs false');      // (no mob spawned in the dark under the floor for her to go after (⚔) - put back after)
   await run(`${O}forceload add ${X - 48} ${Z - 48} ${X + 48} ${Z + 48}`); await sleep(1500);
   await run(`${O}fill ${X - 45} ${Y} ${Z - 20} ${X + 45} ${Y} ${Z + 20} minecraft:stone`);
   for (let y = Y + 1; y <= Y + 9; y += 3) await run(`${O}fill ${X - 45} ${y} ${Z - 20} ${X + 45} ${y + 2} ${Z + 20} minecraft:air`);
@@ -99,12 +100,14 @@ const res = [];
   // ================================================================== REGROUP
   console.log('---- regroup');
   ask({ op: 'cmd', c: 'hold' }); await sleep(600);
-  await tp(X - 30.5, Z + 0.5, 90); await sleep(1500);
-  const far = dist(await pos(EM), [X - 30.5, 0, Z + 0.5]);
+  // (3.2s: 30 blocks from her post, wherever the fight left it - inside the hold's leash, 48; further, she'd come by herself)
+  const gp = await pos(EM), GX = Math.floor(gp[0]) - 30, GZ = Math.floor(gp[2]);
+  await tp(GX + 0.5, GZ + 0.5, 90); await sleep(1500);
+  const far = dist(await pos(EM), [GX + 0.5, 0, GZ + 0.5]);
   A.bars.length = 0;
   ask({ op: 'cmd', c: 'regroup' }); await sleep(600);
-  ok('Regroup from 30 blocks off (on hold): she comes back', far > 20 && await wait(4000, async () => dist(await pos(EM), [X - 30.5, 0, Z + 0.5]) < 8),
-     `was ${far.toFixed(1)}, now ${dist(await pos(EM), [X - 30.5, 0, Z + 0.5]).toFixed(1)}`);
+  ok('Regroup from 30 blocks off (on hold): she comes back', far > 20 && await wait(4000, async () => dist(await pos(EM), [GX + 0.5, 0, GZ + 0.5]) < 8),
+     `was ${far.toFixed(1)}, now ${dist(await pos(EM), [GX + 0.5, 0, GZ + 0.5]).toFixed(1)}`);
   ok('...the hold ended (the feed: following)', await wait(2000, async () => (emma() || {}).st === 0), JSON.stringify(emma()));
 
   // ================================================================== RALLY
@@ -175,8 +178,10 @@ const res = [];
   A.on('block_change', p => { const l = p.location; if (l && l.x === RX - 3 && l.z === RZ && (l.y === Y + 1 || l.y === Y + 2)) opened = true; });
   const inRoom = await wait(7000, async () => { if (/passed/i.test(await run(`${O}execute if block ${RX - 3} ${Y + 1} ${RZ} minecraft:oak_door[open=true]`))) opened = true;
     const p = await pos(EM); if (p) { trace.push(p.map(v => v.toFixed(1)).join(',')); if (p[0] > RX - 4 && p[0] < RX - 1.5 && Math.abs(p[2] - RZ - 0.5) < 1) through = true; } return p && Math.abs(p[0] - RX) < 2.6 && Math.abs(p[2] - RZ) < 2.6; }, 100);
+  if (!inRoom) console.log('  (her: ' + await run(`${O}data get entity ${EM} Tags`) + ' / ' + await run(`${O}data get entity ${EM} Sitting`) + ')');
   ok('a closed wooden door between you: she opens it and walks through the doorway (inside in 7 s, no teleport)', opened && through && inRoom, `opened ${opened}, through ${through}, in ${inRoom}; ${trace.filter((t, i) => i % 3 === 0).join(' ')}`);
 
+  await run('gamerule spawn_mobs true');
   // tidy
   await run(`kill ${EM.replace(',limit=1', '')}`); await run('clear TestRat');
   const pass = res.filter(Boolean).length;

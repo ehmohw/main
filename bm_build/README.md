@@ -21,6 +21,30 @@ New structures only generate in **chunks that haven't been explored yet**. Fly o
 
 Without the resource pack, the tokens, keys, hats and rats show as missing textures. Everything still works.
 
+## New in 3.2s: a crew HUD you can move, and holds that never make a second copy
+
+Again with the **companion mod**; without it, nothing changes.
+
+- **Turn the crew HUD on or off, and put it where you like.** Open **Your Settings** (from the Black Market menu) and press
+  **Crew HUD…**:
+  - **Crew HUD: On / Off** turns it on or off.
+  - **Drag the HUD** anywhere on the screen. It snaps to the edges and the middle, with guide lines to show where.
+  - **Reset position** puts it back at the left.
+  - With nobody out, it shows a sample crew so you can still place it.
+  - Your choice is remembered, and the HUD keeps its place when you resize the window.
+  - Two keys can do this too (unbound until you set them, under **Options → Controls → Black Market**): **Crew HUD**
+    turns it on or off, and **Crew HUD settings** opens the same screen.
+- **Hold no longer risks a duplicate follower.** Before, a follower held while you went far away could be left in a chunk
+  that unloaded. The pack then saw them as "not out", and a call from the wheel or **Keep up** summoned a second one.
+  Now:
+  - **A post has a leash.** If you go more than 48 blocks from it (less on a server with a short view distance), the
+    follower leaves the post to catch up with you, and tells you so. The same happens if you teleport, warp or use a pearl.
+    If you change dimension, they stay behind and are handled by the safety net below.
+  - **A held follower's chunk stays loaded** for as long as they hold, so they can't drop out of the world behind you.
+  - **A safety net for the rest** (a dimension change, or a crash or restart while someone was holding). The follower keeps
+    a mark, and when they load again the mod looks for a second copy of them that's yours. If it finds one, it removes the old copy. If
+    not, it takes the mark off and brings them to you. Until then, nothing teleports them.
+
 ## New in 3.2r: your crew, with the companion mod
 
 These need the **Black Market companion mod** (Fabric). Without it, the pack plays exactly as before. The new keys are under
@@ -44,7 +68,7 @@ These need the **Black Market companion mod** (Fabric). Without it, the pack pla
 - **The crew HUD**, at the left of the screen, shows each follower near you on one line: their head, name, health, what they're
   doing (▶ following, ⏸ sitting, ■ holding, ⚔ fighting; red when it's your order), their battle mode (A/N/P) and
   their signature move (✦ gold when it's ready). Followers with a charge also get a charge bar, such as Emma's wraithfire.
-  It hides while the wheel is open, and its own key turns it off (the setting is remembered).
+  It hides while the wheel is open, and its own key turns it off (the setting is remembered). (3.2s: you can also move it.)
 - **Followers' menus became proper screens:**
   - **Tabs** along the top: **Menu · ⚙ Settings · Wardrobe**. These are the pages' own buttons, moved out of the grid.
   - **A side panel** shows the follower **live in 3D**, exactly as they stand right now: their form, their outfit, sitting

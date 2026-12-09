@@ -58,6 +58,7 @@ public class BmDialogScreen extends MultiButtonDialogScreen {
 		String count; boolean back;               // (a slot's "×3"; a slot in "take back" mode: "↩")
 		int accent; boolean dim;
 		int x, y, w, h;                           // (laid out, in content coordinates)
+		Runnable run; Component tip;              // (3.2s: a button of the mod's own, not the dialog's - no action of its own)
 		Btn(ActionButton ab, Kind kind, int code) { this.ab = ab; this.kind = kind; this.code = code; }
 	}
 
@@ -121,6 +122,14 @@ public class BmDialogScreen extends MultiButtonDialogScreen {
 		for (ActionButton ab : dlg.actions()) btns.add(classify(ab));
 		exit = dlg.exitAction().map(this::classify).orElse(null);
 		if (titleWho != null) tabs();
+		// (3.2s) Your Settings: the crew HUD's own settings, a button of the mod's beside the page's
+		if (name.trim().equalsIgnoreCase("YOUR SETTINGS")) {
+			Btn b = new Btn(null, Kind.BUTTON, -1);
+			b.text = Component.literal("Crew HUD…");
+			b.tip = Component.literal("The crew HUD (your followers at the side of the screen): on or off, and where it sits. A mod setting, on this computer.");
+			b.run = () -> this.minecraft.gui.setScreen(new CrewHudEditor(this));
+			btns.add(b);
+		}
 		theme = Theme.of(name + " " + titleSub.getString(), btns);
 		if (theme.icon != null) titleItem = BmMenus.itemNamed(theme.icon);
 		if (titleItem == null && titleWho == null) titleItem = BmMenus.itemNamed(titleCase(name));
@@ -264,7 +273,7 @@ public class BmDialogScreen extends MultiButtonDialogScreen {
 		int want = 0;
 		for (DialogBody b : dlg.common().body()) if (b instanceof PlainMessage pm) want = Math.max(want, pm.width() + 12);
 		int bw = 0;
-		for (Btn b : btns) if (b.kind == Kind.BUTTON) bw = Math.max(bw, b.ab.button().width());
+		for (Btn b : btns) if (b.kind == Kind.BUTTON && b.ab != null) bw = Math.max(bw, b.ab.button().width());
 		want = Math.max(want, cols * Math.max(bw, 120) + (cols - 1) * GAP);
 		want = Math.max(want, f.width(titleMain) + f.width(titleSub) + 80);
 		side = titleWho != null && this.width >= Math.max(want + 2 * PAD, 236) + SIDE_W + 6 + 16;
@@ -423,7 +432,7 @@ public class BmDialogScreen extends MultiButtonDialogScreen {
 		if (hover != null) {
 			List<Component> tip = new ArrayList<>();
 			if (hover.kind == Kind.SLOT) tip.add(hover.text);
-			hover.ab.button().tooltip().ifPresent(tip::add);
+			if (hover.ab != null) hover.ab.button().tooltip().ifPresent(tip::add); else if (hover.tip != null) tip.add(hover.tip);
 			if (!tip.isEmpty()) g.setComponentTooltipForNextFrame(f, tip, mx, my);
 		}
 	}
@@ -676,6 +685,7 @@ public class BmDialogScreen extends MultiButtonDialogScreen {
 
 	private void press(Btn b) {
 		click();
+		if (b.run != null) { b.run.run(); return; }
 		runAction(b.ab.action().flatMap(a -> a.createAction(Map.of())), dlg.common().afterAction());
 	}
 

@@ -33,7 +33,6 @@ public final class CrewHud {
 	static List<F> crew = List.of();
 	static int focus = -1, rally = -1;
 	static long at;
-	private static Boolean shown;
 
 	public static void update(CompoundTag t) {
 		List<F> out = new ArrayList<>();
@@ -61,31 +60,47 @@ public final class CrewHud {
 
 	public static void clear() { crew = List.of(); focus = rally = -1; }
 
-	// ---------------------------------------------------------------- shown or not (config/bmcompanion.properties: crewhud=on|off)
+	// ---------------------------------------------------------------- settings (config/bmcompanion.properties)
+	// crewhud=on|off; crewhud.x / crewhud.y: where it sits, each 0..1 across the room the screen leaves it (0 left/top,
+	// 1 right/bottom - so a HUD at the bottom grows upwards, one on the right stays on screen); moved in CrewHudEditor
 	private static Path cfg() { return FabricLoader.getInstance().getConfigDir().resolve("bmcompanion.properties"); }
+	static final float DEF_X = 0f, DEF_Y = 0.45f;
+	private static Boolean shown;
+	static float fx = DEF_X, fy = DEF_Y;
 
-	public static boolean shown() {
-		if (shown == null) {
-			shown = true;
-			try {
-				Properties p = new Properties();
-				if (Files.exists(cfg())) try (Reader r = Files.newBufferedReader(cfg())) { p.load(r); }
-				shown = !"off".equalsIgnoreCase(p.getProperty("crewhud", "on").trim());
-			} catch (Exception ignored) {}
-		}
-		return shown;
+	private static Properties load() {
+		Properties p = new Properties();
+		try { if (Files.exists(cfg())) try (Reader r = Files.newBufferedReader(cfg())) { p.load(r); } } catch (Exception ignored) {}
+		return p;
 	}
 
-	public static void toggle() {
-		shown = !shown();
+	private static void read() {
+		if (shown != null) return;
+		Properties p = load();
+		shown = !"off".equalsIgnoreCase(p.getProperty("crewhud", "on").trim());
+		try { fx = clamp(Float.parseFloat(p.getProperty("crewhud.x", "" + DEF_X))); } catch (Exception e) { fx = DEF_X; }
+		try { fy = clamp(Float.parseFloat(p.getProperty("crewhud.y", "" + DEF_Y))); } catch (Exception e) { fy = DEF_Y; }
+	}
+
+	static float clamp(float v) { return Float.isNaN(v) ? 0 : Math.max(0, Math.min(1, v)); }
+
+	static void save() {
 		try {
-			Properties p = new Properties();
-			if (Files.exists(cfg())) try (Reader r = Files.newBufferedReader(cfg())) { p.load(r); }
-			p.setProperty("crewhud", shown ? "on" : "off");
+			Properties p = load();
+			p.setProperty("crewhud", shown() ? "on" : "off");
+			p.setProperty("crewhud.x", String.valueOf(fx)); p.setProperty("crewhud.y", String.valueOf(fy));
 			Files.createDirectories(cfg().getParent());
 			try (Writer w = Files.newBufferedWriter(cfg())) { p.store(w, "Black Market companion"); }
 		} catch (Exception ignored) {}
 	}
+
+	public static boolean shown() { read(); return shown; }
+
+	public static void toggle() {
+		read(); shown = !shown; save();
+	}
+
+	static void set(boolean on, float x, float y) { read(); shown = on; fx = clamp(x); fy = clamp(y); save(); }
 
 	static final String[] STATE = {"▶", "⏸", "■", "⚔"};
 	static final int[] STATE_COL = {0xFF9AD8FF, 0xFFB0B0B0, 0xFFFFD060, 0xFFFF8A6A};
@@ -96,15 +111,41 @@ public final class CrewHud {
 	public static void draw(GuiGraphicsExtractor g, DeltaTracker dt) {
 		Minecraft mc = Minecraft.getInstance();
 		if (!shown() || mc.player == null || crew.isEmpty() || System.currentTimeMillis() - at > 3000) return;
-		if (mc.gui.screen() instanceof PartnerWheel) return;               // (the wheel shows the same)
-		Font f = mc.font;
-		int rows = Math.min(8, crew.size());
-		int rowH = 22, w = 118;
-		int x = 4, y = Math.max(4, g.guiHeight() / 2 - (rows * rowH + 14) / 2 - 20);
-		// (your order, your rally)
+		if (mc.gui.screen() instanceof PartnerWheel || mc.gui.screen() instanceof CrewHudEditor) return;   // (the wheel shows the same; the editor its own)
+		int[] wh = size(crew, focus, rally);
+		int[] xy = place(g.guiWidth(), g.guiHeight(), wh[0], wh[1]);
+		render(g, crew, focus, rally, xy[0], xy[1]);
+	}
+
+	static final int ROW_H = 22, W = 118, MARGIN = 4;
+
+	static List<String> heads(int focus, int rally) {
 		List<String> heads = new ArrayList<>();
 		if (focus >= 0) heads.add("⚔ Order " + focus + "s");
 		if (rally >= 0) heads.add("✦ Rally " + rally + "s");
+		return heads;
+	}
+
+	/** its width and height, as drawn */
+	static int[] size(List<F> list, int focus, int rally) {
+		int rows = Math.min(8, list.size());
+		int h = rows * ROW_H + 2 + (heads(focus, rally).isEmpty() ? 0 : 13) + (list.size() > rows ? 12 : 0);
+		return new int[]{W, h};
+	}
+
+	/** where it goes on a screen this size (its top-left) */
+	static int[] place(int sw, int sh, int w, int h) {
+		read();
+		return new int[]{MARGIN + Math.round(fx * Math.max(0, sw - w - 2 * MARGIN)), MARGIN + Math.round(fy * Math.max(0, sh - h - 2 * MARGIN))};
+	}
+
+	static void render(GuiGraphicsExtractor g, List<F> list, int focus, int rally, int x, int y) {
+		Minecraft mc = Minecraft.getInstance();
+		Font f = mc.font;
+		int rows = Math.min(8, list.size());
+		int rowH = ROW_H, w = W;
+		// (your order, your rally)
+		List<String> heads = heads(focus, rally);
 		if (!heads.isEmpty()) {
 			String s = String.join("   ", heads);
 			Pixel.rect(g, x, y, x + f.width(s) + 8, y + 11, 0x90000000);
@@ -113,8 +154,7 @@ public final class CrewHud {
 		}
 		Pixel.rect(g, x, y, x + w, y + rows * rowH + 2, 0x70000000);
 		for (int i = 0; i < rows; i++) {
-			F c = crew.get(i);
-			int ry = y + 1 + i * rowH;
+			F c = list.get(i);			int ry = y + 1 + i * rowH;
 			// (head)
 			int hb = c.ord ? 0xFFFF5A3A : c.st == 3 ? 0xFFB0503A : 0xFF000000;
 			Pixel.rect(g, x + 2, ry + 1, x + 22, ry + 21, hb);
@@ -147,6 +187,6 @@ public final class CrewHud {
 				Pixel.rect(g, bx, by + 5, bx + bw * Math.min(100, c.ch) / 100, by + 7, c.ch >= 100 ? 0xFFFFFFFF : 0xFF5AE0FF);
 			}
 		}
-		if (crew.size() > rows) g.text(f, Component.literal("+" + (crew.size() - rows) + " more"), x + 4, y + rows * rowH + 4, 0xFFB0B0B0, true);
+		if (list.size() > rows) g.text(f, Component.literal("+" + (list.size() - rows) + " more"), x + 4, y + rows * rowH + 4, 0xFFB0B0B0, true);
 	}
 }

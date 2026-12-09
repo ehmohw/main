@@ -61,6 +61,23 @@ public final class Crew {
 	static final Map<UUID, Focus> FOCUS = new HashMap<>();
 	/** a follower's post, while it holds */
 	static final Map<UUID, Vec3> HOLD = new HashMap<>();
+	/** (3.2s) whose order each hold is */
+	static final Map<UUID, UUID> HOLD_BY = new HashMap<>();
+	/**
+	 * (3.2s) NEVER A SECOND COPY - a follower can't be held where its chunk unloads: the Partner Wheel (and every "is she out?"
+	 * check in the pack) sees only loaded followers, so one left holding in an unloaded chunk reads as gone - called again, a
+	 * second copy, and the first back when its chunk loads. So:
+	 *   THE LEASH   walk more than LEASH blocks from their post (or change dimension, or log off) and they leave it - to you
+	 *               ("Emma left her post to catch up"); LEASH stays well inside the distance the server keeps loaded.
+	 *   THE MARK    a held follower carries the tag bm.held (saved with it, so it outlasts a restart or a chunk that unloads
+	 *               anyway - an ender pearl, a /tp, a crash). One found loading with the mark and no hold of ours behind it is a
+	 *               stray: if its owner already has another of it out, the stray goes (quietly - no faint, no rest); if not,
+	 *               the mark comes off and it's a follower like any other (brought to its owner where it can be).
+	 */
+	static final String HELD = "bm.held";
+	static final boolean DEBUG = Boolean.getBoolean("bmcompanion.debug");
+	static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger("bmcompanion");
+	static final java.util.Set<UUID> STRAYS = new java.util.HashSet<>();
 	static final Map<UUID, Long> RALLIED = new HashMap<>();
 
 	static {
@@ -80,7 +97,11 @@ public final class Crew {
 	}
 
 	public static void init() {
-		ServerTickEvents.END_SERVER_TICK.register(s -> { if (s.getTickCount() % 10 == 5) hud(s); });
+		ServerTickEvents.END_SERVER_TICK.register(s -> { if (s.getTickCount() % 10 == 5) { leash(s); strays(s); hud(s); } });
+		net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents.ENTITY_LOAD.register((e, level) -> {
+			if (DEBUG && e instanceof TamableAnimal && e.entityTags().contains(HELD)) LOG.info("[crew] load {} held={} at {}", e.getUUID(), HOLD.containsKey(e.getUUID()), e.position());
+			if (e instanceof TamableAnimal && e.entityTags().contains(HELD) && !HOLD.containsKey(e.getUUID())) STRAYS.add(e.getUUID());
+		});
 	}
 
 	public static Info info(Entity e) {
@@ -105,7 +126,6 @@ public final class Crew {
 	static void hud(MinecraftServer s) {
 		long now = s.overworld().getGameTime();
 		FOCUS.values().removeIf(f -> f.until < now);
-		HOLD.keySet().removeIf(u -> { Entity e = null; for (ServerLevel l : s.getAllLevels()) if ((e = l.getEntity(u)) != null) break; return e == null || !e.isAlive(); });
 		for (ServerPlayer p : s.getPlayerList().getPlayers()) {
 			if (!ServerPlayNetworking.canSend(p, BmPayload.ToClient.TYPE)) continue;
 			ListTag list = new ListTag();
@@ -164,14 +184,14 @@ public final class Crew {
 			}
 			case "hold" -> {
 				boolean any = fs.stream().anyMatch(f -> HOLD.containsKey(f.getUUID()));
-				if (any) { for (TamableAnimal f : fs) HOLD.remove(f.getUUID()); say(p, "▶ Follow me.", 0x7AD0FF); return; }
+				if (any) { for (TamableAnimal f : fs) release(f); say(p, "▶ Follow me.", 0x7AD0FF); return; }
 				int n = 0;
-				for (TamableAnimal f : fs) if (!f.isOrderedToSit()) { HOLD.put(f.getUUID(), f.position()); f.getNavigation().stop(); n++; }
+				for (TamableAnimal f : fs) if (!f.isOrderedToSit()) { hold(f, p); f.getNavigation().stop(); n++; }
 				say(p, n == 0 ? "None of your followers are standing near to hold." : "■ Hold here. (Again, or Regroup: follow me.)", 0xFFD060);
 			}
 			case "regroup" -> {
 				FOCUS.remove(p.getUUID());
-				for (TamableAnimal f : fs) { HOLD.remove(f.getUUID()); if (f.getTarget() != null) f.setTarget(null); }
+				for (TamableAnimal f : fs) { release(f); if (f.getTarget() != null) f.setTarget(null); }
 				if (p.entityTags().contains("bm.pwc")) { run(s, p, "function bm:p179/w/recall"); return; }
 				int n = 0;
 				for (TamableAnimal f : fs) {
@@ -205,6 +225,12 @@ public final class Crew {
 
 	/** (hold) a follower's post, or null */
 	public static Vec3 post(TamableAnimal f) { return HOLD.get(f.getUUID()); }
+	/** 3.2s: still carrying a hold's mark, but not held (left behind unloaded, or after a restart): it waits for strays() -
+	 *  which looks for a twin first - and no teleport moves it before that (else it could land by you beside its twin) */
+	public static boolean stray(TamableAnimal f) {
+		if (!f.entityTags().contains(HELD) || HOLD.containsKey(f.getUUID())) return false;
+		STRAYS.add(f.getUUID()); return true;
+	}
 	/** (attack) the one its owner set it on, while the order stands */
 	static LivingEntity ordered(ServerPlayer p) {
 		Focus foc = FOCUS.get(p.getUUID());
@@ -214,7 +240,94 @@ public final class Crew {
 		return le;
 	}
 	/** calling a follower (the datapack's own summon) ends its hold */
-	public static void release(TamableAnimal f) { HOLD.remove(f.getUUID()); }
+	public static void release(TamableAnimal f) { HOLD.remove(f.getUUID()); HOLD_BY.remove(f.getUUID()); f.removeTag(HELD); }
+
+	static void hold(TamableAnimal f, ServerPlayer p) { HOLD.put(f.getUUID(), f.position()); HOLD_BY.put(f.getUUID(), p.getUUID()); f.addTag(HELD); pin(f); }
+
+	/** their post's chunk kept loaded while they hold it - a short ticket (the game's own portal one: 15 s), renewed every half
+	 *  second: a teleport away (a pearl, a /tp, a warp) can't unload them before the leash brings them along; done, it lapses */
+	static void pin(TamableAnimal f) {
+		if (f.level() instanceof ServerLevel l) l.getChunkSource().addTicketWithRadius(net.minecraft.server.level.TicketType.PORTAL, f.chunkPosition(), 2);
+	}
+
+	static Entity find(MinecraftServer s, UUID u) {
+		for (ServerLevel l : s.getAllLevels()) { Entity e = l.getEntity(u); if (e != null) return e; }
+		return null;
+	}
+
+	/** how far from their post you may go: well inside what the server keeps loaded (and ticking) around you */
+	static double leashOf(MinecraftServer s) {
+		int ch = Math.min(s.getPlayerList().getViewDistance(), s.getPlayerList().getSimulationDistance());
+		return Math.max(24, Math.min(48, (ch - 1) * 16));
+	}
+
+	/** (every half second) each hold: still loaded, its owner still near enough - else it ends */
+	static void leash(MinecraftServer s) {
+		double leash = leashOf(s);
+		for (UUID u : new ArrayList<>(HOLD.keySet())) {
+			Entity e = find(s, u);
+			if (!(e instanceof TamableAnimal f) || !f.isAlive()) {
+				// (gone from the loaded world already: its mark stays on it, and STRAYS deals with it when it's back)
+				if (DEBUG) LOG.info("[crew] hold {}: not loaded (found {})", u, e);
+				HOLD.remove(u); HOLD_BY.remove(u); continue;
+			}
+			pin(f);
+			ServerPlayer p = s.getPlayerList().getPlayer(HOLD_BY.getOrDefault(u, new UUID(0, 0)));
+			Vec3 post = HOLD.get(u);
+			if (p == null) { release(f); continue; }                     // (logged off: they stand easy where they are)
+			if (p.level() != f.level()) {                                  // (another dimension: left behind, still marked - watched as a stray)
+				HOLD.remove(u); HOLD_BY.remove(u); STRAYS.add(u); continue;
+			}
+			if (p.position().distanceTo(post) <= leash) continue;
+			release(f);
+			f.tryToTeleportToOwner();
+			if (DEBUG) LOG.info("[crew] leash: {} released, now {} from its owner", u, Math.sqrt(f.distanceToSqr(p)));
+			if (f.distanceToSqr(p) > 16 * 16) { f.addTag(HELD); STRAYS.add(u); }      // (no room by you to land: marked, watched as a stray)
+			Info i = info(f);
+			say(p, "■ " + (i == null ? f.getName().getString() : i.name()) + " left " + (i == null ? "their" : "the") + " post to catch up with you.", 0xFFD060);
+		}
+	}
+
+	/** (every half second) each marked follower loaded with no hold behind it - watched till it's settled: another of it out
+	 *  for the same owner, and the stray goes; its owner here in its dimension, and the mark comes off as it rejoins them */
+	static void strays(MinecraftServer s) {
+		if (STRAYS.isEmpty()) return;
+		for (UUID u : new ArrayList<>(STRAYS)) {
+			Entity e = find(s, u);
+			if (!(e instanceof TamableAnimal f) || !f.isAlive() || HOLD.containsKey(u)) { STRAYS.remove(u); continue; }   // (unloaded again: its load brings it back)
+			Info i = info(f);
+			var ref = f.getOwnerReference();
+			UUID owner = ref == null ? null : ref.getUUID();
+			boolean twin = false;
+			if (i != null && owner != null) {
+				String tag = null;
+				for (String t : f.entityTags()) if (BY_TAG.get(t) == i) { tag = t; break; }
+				final String kind = tag;
+				for (ServerLevel l : s.getAllLevels()) {
+					for (Entity o : l.getAllEntities()) {
+						if (o == f || !(o instanceof TamableAnimal t) || !t.isAlive() || kind == null || !t.entityTags().contains(kind)) continue;
+						var r = t.getOwnerReference();
+						if (r != null && owner.equals(r.getUUID())) { twin = true; break; }
+					}
+					if (twin) break;
+				}
+			}
+			if (DEBUG) LOG.info("[crew] stray {} twin={} owner={}", u, twin, owner);
+			if (twin) {
+				org.slf4j.LoggerFactory.getLogger("bmcompanion").info("Black Market: a held {} left in an unloaded chunk came back while another is out - removed",
+					i.name());
+				for (Entity part : f.getIndirectPassengers()) part.discard();
+				f.discard();
+				STRAYS.remove(u);
+				continue;
+			}
+			ServerPlayer p = owner == null ? null : s.getPlayerList().getPlayer(owner);
+			if (owner == null || i == null) { f.removeTag(HELD); STRAYS.remove(u); continue; }       // (not a follower we know: just the mark off)
+			if (p == null || p.level() != f.level()) continue;                                         // (waiting: its owner away)
+			if (!f.isOrderedToSit()) f.tryToTeleportToOwner();                                         // (sitting: left sitting)
+			f.removeTag(HELD); STRAYS.remove(u);
+		}
+	}
 
 	static void say(ServerPlayer p, String s, int col) {
 		p.sendOverlayMessage(Component.literal(s).withStyle(st -> st.withColor(col)));

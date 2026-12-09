@@ -140,7 +140,7 @@ public final class FollowerAI {
 	record Last(net.minecraft.world.phys.Vec3 at, int since) {}
 	static final java.util.Map<TamableAnimal, Last> LAST = new WeakHashMap<>();
 	static void unstick(TamableAnimal f, ServerPlayer p) {
-		if (f.isOrderedToSit() || Crew.post(f) != null || f.getTarget() != null || f.isPassenger() || f.distanceToSqr(p) < 6 * 6 || f.level() != p.level()) { LAST.remove(f); return; }
+		if (f.isOrderedToSit() || Crew.post(f) != null || Crew.stray(f) || f.getTarget() != null || f.isPassenger() || f.distanceToSqr(p) < 6 * 6 || f.level() != p.level()) { LAST.remove(f); return; }
 		Last l = LAST.get(f);
 		if (l == null || l.at().distanceToSqr(f.position()) > 1.0) { LAST.put(f, new Last(f.position(), f.tickCount)); return; }
 		int idle = f.tickCount - l.since();
