@@ -155,10 +155,11 @@ public final class Bodies {
 			List<Interaction> relays = new ArrayList<>();
 			List<Display> worn = new ArrayList<>();            // (a Champion's medal and regalia: pieces that wear a bone)
 			java.util.Set<Integer> seen = new java.util.HashSet<>();
+			java.util.Set<Integer> hide = new java.util.HashSet<>();     // (3.2t: every invisible pack mob - a host the client never draws, measured parts or not)
 			for (ServerPlayer p : level.players()) {
 				for (Entity e : level.getEntities((Entity) null, p.getBoundingBox().inflate(SCAN), Bodies::bm)) {
 					if (!seen.add(e.getId())) continue;
-					if (e instanceof Mob m && m.isInvisible() && m.isAlive()) hosts.put(m.getId(), new Body(m));
+					if (e instanceof Mob m && m.isInvisible() && m.isAlive()) { hosts.put(m.getId(), new Body(m)); hide.add(m.getId()); }
 					else if (e instanceof Display.ItemDisplay w && boneTag(w) != null) worn.add(w);
 					else if (e instanceof Display d && Geom.boxesOf(d) != null) parts.add(d);
 					else if (e instanceof Interaction i && i.entityTags().contains("bm.bhit")) relays.add(i);
@@ -209,7 +210,7 @@ public final class Bodies {
 				}
 				if (bone != null) links.add(new int[] { w.getId(), bone.getId(), });
 			}
-			for (ServerPlayer p : level.players()) send(p, hosts.values(), links);
+			for (ServerPlayer p : level.players()) send(p, hosts.values(), links, hide);
 		}
 		PART_HOST.clear();
 		PART_HOST.putAll(sticky);
@@ -227,7 +228,7 @@ public final class Bodies {
 		return a.startsWith("bm.") ? a : null;
 	}
 
-	static void send(ServerPlayer p, java.util.Collection<Body> bodies, List<int[]> links) {
+	static void send(ServerPlayer p, java.util.Collection<Body> bodies, List<int[]> links, java.util.Set<Integer> hide) {
 		if (!ServerPlayNetworking.canSend(p, BmPayload.ToClient.TYPE)) return;
 		ListTag list = new ListTag();
 		StringBuilder key = new StringBuilder();
@@ -249,6 +250,10 @@ public final class Bodies {
 		}
 		int[] wear = flat.stream().mapToInt(Integer::intValue).toArray();
 		key.append("w").append(Arrays.toString(wear));
+		// (3.2t: the owner saw the Gem's host under its model - a host whose parts had no shape the server could measure was
+		// never named, so never hidden. Now every invisible pack mob near you is named, to be hidden, whatever its parts.)
+		int[] hid = hide.stream().filter(id -> { Entity h = p.level().getEntity(id); return h != null && h.distanceTo(p) <= SEND; }).mapToInt(Integer::intValue).sorted().toArray();
+		key.append("h").append(Arrays.toString(hid));
 		String k = p.level().dimension() + ":" + key;
 		if (k.equals(SENT.get(p.getUUID()))) return;
 		SENT.put(p.getUUID(), k);
@@ -256,6 +261,7 @@ public final class Bodies {
 		tag.putString("screen", "bodies");
 		tag.put("b", list);
 		tag.put("w", new IntArrayTag(wear));
+		tag.put("h", new IntArrayTag(hid));
 		ServerPlayNetworking.send(p, new BmPayload.ToClient(tag));
 	}
 }

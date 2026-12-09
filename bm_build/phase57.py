@@ -46,7 +46,7 @@ def generate(G):
     say = lambda txt, col='gray': title('@s', 'actionbar', T(txt, col))
     emsay = lambda txt: title('@s', 'actionbar', [T('Emma: ', PINK, bold=True), T(txt, '#ffd0ec')])
     tick, fast, second = [], [], []
-    objs = ['bm.emm', 'bm.emc', 'bm.eme', 'bm.ems', 'bm.emf', 'bm.emk', 'bm.emcd', 'bm.emh', 'bm.emz', 'bm.emi', 'bm.emq', 'bm.emw', 'bm.emt', 'bm.emph', 'bm.emfi']
+    objs = ['bm.emm', 'bm.emc', 'bm.eme', 'bm.ems', 'bm.emf', 'bm.emk', 'bm.emcd', 'bm.emh', 'bm.emz', 'bm.emi', 'bm.emq', 'bm.emw', 'bm.emt', 'bm.emph', 'bm.emfi', 'bm.emwk']
     G.FUNCS['load'][-1:-1] = [f'scoreboard objectives add {o} dummy' for o in objs] + \
         [f'scoreboard players set #{n} bm.rng {n}' for n in (12, 16, 24, 60, 80, 240)]
     G.OBJECTIVES += objs
@@ -152,9 +152,16 @@ def generate(G):
                          'scoreboard players operation #vx bm.rng += #vz bm.rng',
                          # (3.2o) catching up (faster than an amble, about 0.09 a tick) she flies; slower, on the ground, she touches down and
                          # walks (her wings folded on her back) - not a glide. (#vx is her speed squared, in thousandths: 900 was barely moving)
+                         # (3.2t) the owner: "walk (I have speed II) - she jerks to the ground and rises straight back up". Setting off,
+                         # she sped up through the walking band for a few ticks and touched down, then flew. Now she touches down only
+                         # after walking slowly for 12 ticks running (bm.emwk); till then she flies.
+                         'execute if score #vx bm.rng matches 8000.. run scoreboard players set @s bm.emwk 0',
                          'execute if score #vx bm.rng matches 8000.. run return run scoreboard players set #st bm.rng 5',
-                         'execute if score #vx bm.rng matches 500.. if data entity @s {OnGround:1b} run return run scoreboard players set #st bm.rng 1',
-                         'execute if score #vx bm.rng matches 900.. run scoreboard players set #st bm.rng 5'])
+                         'execute unless score #vx bm.rng matches 500.. run scoreboard players set @s bm.emwk 0',
+                         'execute if score #vx bm.rng matches 500.. if data entity @s {OnGround:1b} run scoreboard players add @s bm.emwk 1',
+                         'execute if score #vx bm.rng matches 500.. unless data entity @s {OnGround:1b} run scoreboard players set @s bm.emwk 0',
+                         'execute if score @s bm.emwk matches 12.. run return run scoreboard players set #st bm.rng 1',
+                         'execute if score #vx bm.rng matches 500.. run scoreboard players set #st bm.rng 5'])
     # every tick, for each Emma: find her parts, pick the state, play its frames, stand the parts at the joints
     tick.append('execute as @e[type=minecraft:cat,tag=bm.emmapet] at @s run function bm:p57/tick')
     fn('p57/tick', ['scoreboard players operation #me bm.pid = @s bm.pid',

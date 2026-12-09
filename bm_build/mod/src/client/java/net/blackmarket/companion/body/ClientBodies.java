@@ -31,9 +31,11 @@ public final class ClientBodies {
 	static final double MARGIN = 0.05;          // (a hair of slack round each part: thin tails and horns are still easy to hit)
 
 	private static final Map<Integer, Integer> WEAR = new HashMap<>();     // (a Champion's piece -> the bone it wears)
+	private static final Set<Integer> HIDE = new HashSet<>();             // (3.2t: every invisible pack mob near you - never drawn)
 
 	public static void update(CompoundTag t) {
-		BY_HOST.clear(); MEMBERS.clear(); WEAR.clear();
+		BY_HOST.clear(); MEMBERS.clear(); WEAR.clear(); HIDE.clear();
+		for (int h : t.getIntArray("h").orElse(new int[0])) HIDE.add(h);
 		int[] w = t.getIntArray("w").orElse(new int[0]);
 		for (int i = 0; i + 1 < w.length; i += 2) WEAR.put(w[i], w[i + 1]);
 		if (DEBUG) org.slf4j.LoggerFactory.getLogger("bmcompanion").info("bodies: {} custom mobs, {} worn pieces", t.getListOrEmpty("b").size(), WEAR.size());
@@ -46,7 +48,7 @@ public final class ClientBodies {
 		}
 	}
 
-	public static void clear() { BY_HOST.clear(); MEMBERS.clear(); WEAR.clear(); }
+	public static void clear() { BY_HOST.clear(); MEMBERS.clear(); WEAR.clear(); HIDE.clear(); }
 
 	/**
 	 * THE CHAMPIONS' REGALIA, KEPT ON. A Champion's medal and regalia are displays of their own that copy their bone (the
@@ -78,7 +80,7 @@ public final class ClientBodies {
 	public static boolean member(Entity e) { return MEMBERS.contains(e.getId()); }
 
 	/** 3.2n: a custom mob's host - never drawn: its body is the model (the owner: "I still see invisible wolves") */
-	public static boolean host(Entity e) { return BY_HOST.containsKey(e.getId()); }
+	public static boolean host(Entity e) { return BY_HOST.containsKey(e.getId()) || HIDE.contains(e.getId()); }
 
 	/** the first body along from->to: what it counts as, and where; null when none is met */
 	public static EntityHitResult pick(ClientLevel level, Entity viewer, Vec3 from, Vec3 to, float pt) {

@@ -41,7 +41,7 @@ public final class Geom {
 	private static Map<Identifier, float[][][]> shapes;
 
 	/** an item model's boxes: [0] as the model is ("none" and the rest), [1] through its "fixed" transform */
-	static float[][][] shape(Identifier model) {
+	static synchronized float[][][] shape(Identifier model) {   // (3.2t: synchronized - it now fills its cache, from the server's thread and the client's)
 		if (shapes == null) {
 			Map<Identifier, float[][][]> m = new HashMap<>();
 			try (Reader r = new InputStreamReader(Objects.requireNonNull(Geom.class.getResourceAsStream("/data/bmcompanion/shapes.json")))) {
@@ -56,7 +56,17 @@ public final class Geom {
 			}
 			shapes = m;
 		}
-		return shapes.get(model);
+		if (shapes.containsKey(model)) return shapes.get(model);
+		float[][][] got;
+		// (3.2t: a look, a skin or a blink is the same part in other colours - cg_body_c3, frr_head_iron_blink: the shape of the
+		// model it was made from. Without this the Gem in a look had no body: its host was drawn and its turns not smoothed.)
+		String path = model.getPath();
+		for (int cut = path.lastIndexOf('_'); cut > 0; cut = path.lastIndexOf('_', cut - 1)) {
+			got = shapes.get(Identifier.fromNamespaceAndPath(model.getNamespace(), path.substring(0, cut)));
+			if (got != null) { shapes.put(model, got); return got; }
+		}
+		shapes.put(model, null);
+		return null;
 	}
 
 	private static float[][] boxes(JsonArray a) {
