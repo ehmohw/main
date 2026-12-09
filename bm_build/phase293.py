@@ -22,7 +22,8 @@ def generate(G):
        ['return fail'])
     # (the Gutter is a whole dimension: a place inside it - the Lounge, the Locker Hall - hands you back to it, not to Survival)
     assert 'bm.gvadv' in tags and 'p74/vault_adv' in F, 'the Gutter\'s hold moved'
-    fn('guard/to_surv', ['$tag @s remove $(t)', 'execute at @s if dimension bm:gutter run tag @s add bm.gvadv',
+    fn('guard/gutter_hold', ['execute if dimension bm:gutter run tag @s add bm.gvadv'])
+    fn('guard/to_surv', ['$tag @s remove $(t)', 'execute at @s run function bm:guard/gutter_hold',
                          'execute at @s if function bm:guard/held run return 0',
                          'execute if entity @s[gamemode=adventure] run gamemode survival @s'])
     n = 0

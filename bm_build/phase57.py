@@ -150,9 +150,11 @@ def generate(G):
                          'execute store result score #vx bm.rng run data get entity @s Motion[0] 1000', 'execute store result score #vz bm.rng run data get entity @s Motion[2] 1000',
                          'scoreboard players operation #vx bm.rng *= #vx bm.rng', 'scoreboard players operation #vz bm.rng *= #vz bm.rng',
                          'scoreboard players operation #vx bm.rng += #vz bm.rng',
-                         'execute if score #vx bm.rng matches 900.. run return run scoreboard players set #st bm.rng 5',
-                         # (3.2o) touched down: at a walking pace, on the ground, she walks (her wings folded on her back) - not a glide
-                         'execute if score #vx bm.rng matches 500.. if data entity @s {OnGround:1b} run scoreboard players set #st bm.rng 1'])
+                         # (3.2o) catching up (faster than an amble, about 0.09 a tick) she flies; slower, on the ground, she touches down and
+                         # walks (her wings folded on her back) - not a glide. (#vx is her speed squared, in thousandths: 900 was barely moving)
+                         'execute if score #vx bm.rng matches 8000.. run return run scoreboard players set #st bm.rng 5',
+                         'execute if score #vx bm.rng matches 500.. if data entity @s {OnGround:1b} run return run scoreboard players set #st bm.rng 1',
+                         'execute if score #vx bm.rng matches 900.. run scoreboard players set #st bm.rng 5'])
     # every tick, for each Emma: find her parts, pick the state, play its frames, stand the parts at the joints
     tick.append('execute as @e[type=minecraft:cat,tag=bm.emmapet] at @s run function bm:p57/tick')
     fn('p57/tick', ['scoreboard players operation #me bm.pid = @s bm.pid',
