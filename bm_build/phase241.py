@@ -339,10 +339,21 @@ def generate(G):
     fn('p241/rx/break', ['particle minecraft:explosion ~ ~1 ~ 0.4 0.4 0.4 0 3', 'playsound minecraft:entity.generic.explode hostile @a[distance=..32] ~ ~ ~ 1 1.2',
                          'kill @e[type=minecraft:item_display,tag=bm.arcond,distance=..0.5]', 'kill @s'])
     fn('p241/rx/reinforce', ['scoreboard players set @s bm.wt 0',
+                             'execute store result score #arx bm.rng if entity @e[type=minecraft:husk,tag=bm.vtroop,distance=..24]',
+                             'execute if score #arx bm.rng matches 6.. run return 0',
                              f'execute as @e[type=minecraft:marker,tag=bm.pet_wsp,tag=bm.d_{d},distance=..16,sort=random,limit=2] at @s run function bm:p32/spawn/trooper',
                              'execute unless entity @e[type=minecraft:marker,tag=bm.pet_wsp,tag=bm.d_' + d + ',distance=..16] positioned ~3 ~ ~3 run function bm:p32/spawn/trooper',
                              'tag @e[tag=bm.vtroop,tag=!bm.avorn,distance=..20] add bm.vstay',
+                             'execute as @e[type=minecraft:husk,tag=bm.vtroop,tag=!bm.arxt,distance=..20] run function bm:p241/rx/mark',
                              title('@a[distance=..40]', 'actionbar', T('Vorn reinforcements beaming in!', RED, bold=True))])
+    # (3.2n) the owner: "the ones that spawn in the reactor rooms drop waaaay too much currency with high looting" - they beam in
+    #  every 15 seconds for as long as the reactor stands: each one now drops a single Xenite shard at most (no Looting bonus),
+    #  and no more than six beam in at once.
+    wjson('bm/loot_table/p241/rx_trooper.json', {'type': 'minecraft:entity', 'pools': [
+        {'rolls': 1, 'conditions': [{'condition': 'minecraft:killed_by_player'}, {'condition': 'minecraft:random_chance', 'chance': 0.5}],
+         'entries': [{'type': 'minecraft:loot_table', 'value': 'bm:items/xenite_green'}, {'type': 'minecraft:loot_table', 'value': 'bm:items/xenite_violet'},
+                     {'type': 'minecraft:loot_table', 'value': 'bm:items/xenite_cyan'}]}]})
+    fn('p241/rx/mark', ['tag @s add bm.arxt', 'data modify entity @s DeathLootTable set value "bm:p241/rx_trooper"'])
     fn('p241/rx/spoils', [give('xenite_red', 6), give('star_core'), 'function bm:p241/key',
                           f'execute if score #hard bm.cfg matches 1 unless entity @s[tag=bm.acoord] run tag @s add bm.acoord'])
 
@@ -392,6 +403,25 @@ def generate(G):
        ['scoreboard players set #avstep bm.p2 1'])
     second.append(f'execute unless score #avstep bm.p2 matches 1 if score #aver bm.p2 matches 1.. in {END} if loaded {sx} {sy} {sz} run function bm:p241/fix/vstep')
     tick.append('execute as @e[type=minecraft:husk,tag=bm.avorn,tag=bm.adone,tag=!bm.agear] run function bm:p241/dress/gear')
+    # (3.2n) the owner: "many of the vorn in other combat wave rooms can spawn with floating cross bows or helmets" - a summoned husk
+    #  is given the game's own random gear and may pick things up (a crossbow, a helmet off the floor) after its gear came off once.
+    #  Now it can't pick anything up, and anything it holds or wears is taken off again, each second.
+    G.FUNCS['p241/dress/trooper'].insert(0, 'data merge entity @s {CanPickUpLoot:0b}')
+    for slot in ('weapon.mainhand', 'weapon.offhand', 'armor.head', 'armor.chest', 'armor.legs', 'armor.feet'):
+        second.append(f'execute as @e[type=minecraft:husk,tag=bm.vorn,tag=bm.vrg] if items entity @s {slot} * run item replace entity @s {slot} with minecraft:air')
+    # (3.2n) the owner: "the vorn in the armada are generally way too easy" - the Armada's own Vorn (its waves, its guards, the
+    #  reactors' reinforcements) are tougher than the invasions' ones: twice the health, harder blows, armour, a step quicker.
+    fn('p241/tough', ['tag @s add bm.atough',
+                      'attribute @s minecraft:max_health modifier add bm:armada_hp 1.0 add_multiplied_base',
+                      'attribute @s minecraft:attack_damage modifier add bm:armada_dmg 0.6 add_multiplied_base',
+                      'attribute @s minecraft:armor modifier add bm:armada_armor 6 add_value',
+                      'attribute @s minecraft:armor_toughness modifier add bm:armada_tough 2 add_value',
+                      'attribute @s minecraft:movement_speed modifier add bm:armada_speed 0.12 add_multiplied_base',
+                      'attribute @s minecraft:knockback_resistance modifier add bm:armada_kb 0.4 add_value',
+                      'attribute @s minecraft:follow_range modifier add bm:armada_follow 16 add_value',
+                      'effect give @s minecraft:instant_health 1 10 true'])
+    second.append(f'execute in {END} as @e[type=#bm:hostile,tag=!bm.atough,{BOX}] if entity @s[tag=bm.vorn] run function bm:p241/tough')
+    second.append(f'execute in {END} as @e[type=#bm:hostile,tag=!bm.atough,tag=bm.avorn,{BOX}] run function bm:p241/tough')
 
     # ---- the hive's voice: one line to each player, the first time they come near
     for key in sorted({v[0] for v in M['voices']}):

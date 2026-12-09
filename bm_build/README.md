@@ -21,6 +21,28 @@ New structures only generate in **chunks that haven't been explored yet**. Fly o
 
 Without the resource pack, the tokens, keys, hats and rats show as missing textures. Everything still works.
 
+## New in 3.2n: battle modes, quiet followers, and a round of fixes
+
+**Which files do you need?** With the companion mod you need only `BlackMarket_Companion-3.2n.jar` and the **Fabric API** in
+`mods` (it carries the datapack and the resource pack). The two zips are for a plain install without the mod.
+
+- **Battle modes for every follower.** On the Partners page (use your Partner Wheel), the **Battle** button cycles:
+  **Aggressive** (as before: they attack every hostile mob in range), **Neutral** (they attack whatever you attack - any mob,
+  passive or not, or another player - for 15 seconds after your hit), and **Passive** (they never attack). It's your setting
+  and applies to every follower you have out.
+- **Follower particles off.** The **Particles** button beside it turns off your followers' particles (their attacks', their
+  moves', their arrivals and goodbyes).
+- **The Rat Pack:** the Partners tab is gone. Put your Partner Wheel on the Pack and use it from the Pocket (double-click it in
+  the mod's Rat Pack screen): the Partners page opens. The Pack no longer pulls your wheel onto itself with auto-pack.
+  Things on the Pack count as carried again - the Black Market key, the Handbook, Collectors.
+- **The Armada:** its Vorn are much tougher (twice the health, harder blows, armour), they can't keep or pick up gear (no more
+  floating crossbows or helmets), and the reactor rooms' reinforcements drop one shard at most, with no Looting bonus (and no more
+  than six beam in at once).
+- **Heists:** a follower sent home because the crew was full (the Gem of Creativity, for one) now takes its whole model with it.
+- **Protected places** no longer flip you between Adventure and Survival where two of them meet (the chat spam of "Set game
+  mode to Survival").
+- **With the mod:** the bank screen no longer drops your frame rate, and the wolf or cat under a custom follower is never drawn.
+
 ## New in 3.2m: followers arrive where you can see them, the Partner Wheel back on its own, and a round of fixes
 
 **Which files do you need?** With the companion mod you need only `BlackMarket_Companion-3.2m.jar` and the **Fabric API** in

@@ -1,0 +1,24 @@
+package net.blackmarket.companion.mixin.client;
+
+import net.blackmarket.companion.body.ClientBodies;
+import net.minecraft.client.renderer.culling.Frustum;
+import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
+import net.minecraft.world.entity.Entity;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+/**
+ * 3.2n: THE HOST STAYS UNSEEN - the owner: "I still see invisible wolves". A custom mob (a follower, a boss) is a vanilla host
+ * under its model, kept invisible by an effect; when that effect is lost (milk, a cleanse, a moment between commands) the wolf,
+ * cat or husk underneath showed through. With the mod a host the server named as a body's (Bodies) is never drawn at all - its
+ * model is what you see, and the crosshair already finds the model.
+ */
+@Mixin(EntityRenderDispatcher.class)
+public abstract class HideHostMixin {
+	@Inject(method = "shouldRender", at = @At("HEAD"), cancellable = true)
+	private <E extends Entity> void bm$hideHost(E e, Frustum f, double x, double y, double z, float pt, CallbackInfoReturnable<Boolean> cir) {
+		if (ClientBodies.host(e)) cir.setReturnValue(false);
+	}
+}

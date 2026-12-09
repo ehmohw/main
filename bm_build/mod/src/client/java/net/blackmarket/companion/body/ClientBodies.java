@@ -77,6 +77,9 @@ public final class ClientBodies {
 	/** is this a custom host, or one of its click boxes? (its plain box no longer counts: its body does) */
 	public static boolean member(Entity e) { return MEMBERS.contains(e.getId()); }
 
+	/** 3.2n: a custom mob's host - never drawn: its body is the model (the owner: "I still see invisible wolves") */
+	public static boolean host(Entity e) { return BY_HOST.containsKey(e.getId()); }
+
 	/** the first body along from->to: what it counts as, and where; null when none is met */
 	public static EntityHitResult pick(ClientLevel level, Entity viewer, Vec3 from, Vec3 to, float pt) {
 		double best = -1; Ref bestRef = null;

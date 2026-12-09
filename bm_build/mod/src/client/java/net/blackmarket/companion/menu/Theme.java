@@ -84,8 +84,8 @@ abstract class Theme {
 		void body(GuiGraphicsExtractor g, int x0, int y0, int x1, int y1, int a) {
 			int felt = 0x23452F;
 			Pixel.window(g, x0, y0, x1, y1, felt, 0x2F5C3F, 0x152A1C);
-			for (int y = y0 + 4; y < y1 - 4; y += 2)
-				for (int x = x0 + 4 + (y & 2); x < x1 - 4; x += 4) Pixel.rect(g, x, y, x + 1, y + 1, 0xFF264B33);
+			// (3.2n: the felt's weave as faint bands - it was a dot every 4 pixels, ~11,000 rects a frame: the owner's FPS drop)
+			for (int y = y0 + 6; y < y1 - 6; y += 4) Pixel.rect(g, x0 + 4, y, x1 - 4, y + 1, 0xFF264B33);
 			int gold = 0xFFFFCF40, dk = 0xFF9A7418;
 			Pixel.rect(g, x0 + 4, y1 - 6, x1 - 4, y1 - 5, gold); Pixel.rect(g, x0 + 4, y1 - 5, x1 - 4, y1 - 4, dk);
 			Pixel.rect(g, x0 + 4, y0 + 4, x0 + 5, y1 - 4, gold); Pixel.rect(g, x1 - 5, y0 + 4, x1 - 4, y1 - 4, dk);

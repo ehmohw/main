@@ -232,7 +232,7 @@ def generate(G):
     holds = f'*[minecraft:custom_data~{{bm:"{P260.ITEM}"}}]'
     F['load'][-1:-1] = ['scoreboard objectives add bm.pwhb dummy']
     G.OBJECTIVES.append('bm.pwhb')
-    second += ['tag @a remove bm.pw_hb', 'tag @a[tag=bm.pwc,scores={bm.pwhb=1}] add bm.pw_hb']
+    second += ['tag @a remove bm.pw_hb', 'tag @a[tag=bm.rpc,scores={bm.pwhb=1}] add bm.pw_hb']
     use = F['p179/w/use']
     use.insert(1, f'execute if items entity @s weapon.offhand {holds} run return run function bm:p276/hb_add')
     fn('p276/hb_add', ['execute if score @s bm.pwhb matches 1 run return run ' + say(T('Your Handbook is on your wheel already.', 'gray')),

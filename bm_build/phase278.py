@@ -264,7 +264,7 @@ def generate(G):
         H = holds(iid)
         second += [f'tag @a remove bm.cbh_{k}', f'execute as @a if items entity @s container.* {H} run tag @s add bm.cbh_{k}',
                    f'execute as @a if items entity @s weapon.offhand {H} run tag @s add bm.cbh_{k}',
-                   f'tag @a[tag=bm.pwc,scores={{bm.rcb_{k}=1}}] add bm.cbh_{k}']
+                   f'tag @a[tag=bm.rpc,scores={{bm.rcb_{k}=1}}] add bm.cbh_{k}']
         on = f'unless score @s bm.cba_{k} matches 2' if KINDS[k][4] else f'if score @s bm.cba_{k} matches 1'
         second.append(f'execute as @a[tag=bm.cbh_{k},tag=!bm.gvp,tag=!bm.gvdead,gamemode=!spectator,scores={{bm.pid=1..}}] {on} at @s '
                       f'unless dimension bm:gutter run function bm:p278/c/{k}')

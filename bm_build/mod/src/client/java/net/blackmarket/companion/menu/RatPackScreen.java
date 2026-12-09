@@ -46,7 +46,7 @@ public class RatPackScreen extends MultiButtonDialogScreen {
 	static final List<Tab> TABS = List.of(
 		new Tab("pocket", "Pocket", -1), new Tab("keys", "Keyring", -1), new Tab("charms", "Charms", -1), new Tab("maps", "Maps", -1),
 		new Tab("mounts", "Mounts", -1), new Tab("rpow", "Powers", -1), new Tab("rpas", "Passives", -1), new Tab("rmat", "Materials", -1),
-		new Tab("rarm", "Arms", -1), new Tab("partners", "Partners", 8661), new Tab("bags", "Bags", 8667), new Tab("cols", "Collectors", 8668),
+		new Tab("rarm", "Arms", -1), new Tab("bags", "Bags", 8667), new Tab("cols", "Collectors", 8668),
 		new Tab("settings", "Settings", 8669));
 
 	/** what each part of the Pack is for (the line above its slots) */

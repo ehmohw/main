@@ -227,6 +227,7 @@ def moment(G, R, name, beats, end, finish):
     fn(f'{base}/tick', disp)
 
 
+HOSTS = {}                                   # (3.2n: W -> its host selector, for the heist's own send-home: phase290)
 BY_PFX = {}                                  # (a follower's function folder -> its W: compsize.finalize twins its moments)
 FID0 = 10                                    # (3.2l: its idle fidgets are moments 10, 11, ...)
 ROLL = 0.035                                 # (a second's chance, once it stands idle by you: about one every half minute)
@@ -349,6 +350,7 @@ def hook(G, R, new, sel2, go=None, pre=None, summon=None):
     follow rules' send-off (default {pfx}/go); pre: what its own fade did besides its body (Emma puts down whoever she carries) -
     {pfx}/unhook, run before each moment; summon: the function that makes it (default {pfx}/summon_here)."""
     W, pfx, F = R.W, R.pfx, G.FUNCS
+    HOSTS[W] = R.host
     sh = F[summon or f'{pfx}/summon_here']
     take = f'execute as @e[type=minecraft:item_display,tag={new},distance=..4] run tag @s add bm.lfn'
     arrive = f'execute rotated ~180 0 as @e[{R.host},tag={new},limit=1,sort=nearest] positioned as @s run function bm:life/{W}/arrive'

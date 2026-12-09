@@ -120,7 +120,7 @@ public final class Pack {
 			case "rp_open" -> {}
 			case "rp_use" -> {
 				Entry e = BY.get(ask.getStringOr("iid", ""));
-				if (e != null && count(s, p, e) > 0) Ui.run(s, p, "THE RAT PACK", "tag @s remove bm.rqtb", "function bm:p277/e/" + e.iid);
+				if (e != null && count(s, p, e) > 0) Ui.run(s, p, e.iid.equals("pwheel") ? "" : "THE RAT PACK", "tag @s remove bm.rqtb", "function bm:p277/e/" + e.iid);      // (3.2n: the wheel opens its Partners page - not held back as the Pack's own)
 			}
 			case "rp_take" -> {
 				Entry e = BY.get(ask.getStringOr("iid", ""));

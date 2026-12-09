@@ -32,11 +32,17 @@ def generate(G):
     kp[:] = [l for l in kp if 'p277/ap/e_pwheel' not in l]
     assert len(kp) == n0 - 1, 'ap/e_pwheel'
     del F['p277/ap/e_pwheel']
-    # (3.2n) the Pack's Partners › only once the wheel is on it
+    # (3.2n) a heist's send-home (the crew over its limit, the vault's leaving) goes home properly: a rig follower's body went with
+    #  its host only if it rode it - the owner: "The GoC's model seems to get stuck ... when 3 followers are active in a heist and
+    #  another one is hired. it won't disappear"
+    import life
+    dm = F['p89/fv/dismiss']
+    k = dm.index('execute on passengers run kill @s')
+    dm[k:k] = [f'execute if entity @s[{h}] run function bm:life/{w}/home_host' for w, h in sorted(life.HOSTS.items()) if f'life/{w}/home_host' in F]
+    # (3.2n) no Partners › on the Pack's front page: the wheel itself, used from the Pocket, opens the Partners page
     fa = F['p277/front_acts']
     k = next(j for j, l in enumerate(fa) if '/trigger bm.act set 8661"' in l)
-    l = fa[k]; m = l.startswith('$')
-    fa[k] = ('$' if m else '') + 'execute if score @s bm.rq_pwheel matches 1.. run ' + (l[1:] if m else l)
+    del fa[k]      # (3.2n, the owner: "do away with the follower tab and just have the wheel open it" - the wheel on the Pocket, used)
     tell = lambda parts: 'tellraw @s ' + snbt([T('[', 'dark_gray'), T('Rat Pack', PURPLE, bold=True), T('] ', 'dark_gray')] + parts)
 
     use = F['p179/w/use']
