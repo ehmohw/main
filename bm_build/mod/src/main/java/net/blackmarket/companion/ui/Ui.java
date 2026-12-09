@@ -34,6 +34,12 @@ public final class Ui {
 						else p.sendOverlayMessage(net.minecraft.network.chat.Component.literal("You need your Rat Pack with you."));
 					}
 					else if (op.equals("pw_list")) partners(s, p);
+					else if (op.equals("cmd")) net.blackmarket.companion.body.Crew.command(s, p, msg.tag());     // (3.2r: your orders)
+					else if (op.equals("pw_do")) wheel(s, p, msg.tag().getStringOr("cmd", ""));
+					else if (op.equals("pw_open")) {      // (3.2r: the Partner Wheel's key, tapped - the wheel's own Partners page)
+						if (p.entityTags().contains("bm.pwc")) run(s, p, "", "function bm:p179/w/open");
+						else p.sendOverlayMessage(net.minecraft.network.chat.Component.literal("You need your Partner Wheel with you (or on your Rat Pack)."));
+					}
 					else if (op.startsWith("rp_") && Pack.ready()) Pack.handle(s, p, msg.tag());
 					else if (op.startsWith("bank_") && Bank.ready()) Bank.handle(s, p, msg.tag());
 					else if (op.startsWith("gb_") && Gutter.ready()) Gutter.handle(s, p, msg.tag());
@@ -42,6 +48,15 @@ public final class Ui {
 				}
 			});
 		});
+	}
+
+	/** 3.2r: a partner picked on the Partner Wheel (the mod's radial): that partner's own Partners-page button, run as the page
+	 *  runs it - the page opened (its menu set) with the page itself held back, then its code. Only a /trigger bm.act code. */
+	static void wheel(MinecraftServer s, ServerPlayer p, String cmd) {
+		var m = java.util.regex.Pattern.compile("^/?trigger bm\\.act set (\\d+)$").matcher(cmd.trim());
+		if (!m.matches()) return;
+		if (!p.entityTags().contains("bm.pwc")) { p.sendOverlayMessage(net.minecraft.network.chat.Component.literal("You need your Partner Wheel with you (or on your Rat Pack).")); return; }
+		run(s, p, "PARTNERS", "function bm:p179/w/open", "scoreboard players set @s bm.act " + m.group(1), "function bm:p28/act");
 	}
 
 	static void send(ServerPlayer p, CompoundTag t) { ServerPlayNetworking.send(p, new BmPayload.ToClient(t)); }

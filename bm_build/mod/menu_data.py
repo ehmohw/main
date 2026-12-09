@@ -13,6 +13,8 @@ import phase125 as P125
 DP = 'out_p2/BlackMarket_DP/data/bm'
 OUT = 'mod/gen/assets/bmcompanion'
 HEADS = 'mod/design/heads'
+# (3.2r) a follower with a charge the HUD shows: [objective on its host, the form it counts in ('' always, 'tag:X' while tagged X)]
+CHARGE = {'emma': [['bm.emwc', 'tag:bm.emwl'], ['bm.emc', '']]}
 
 
 def plain(c):
@@ -74,6 +76,9 @@ def main():
     os.makedirs('mod/gen_main/data/bmcompanion', exist_ok=True)
     for f in ('ratpack.json', 'bank.json', 'gutter.json'):   # (phase277's Rat Pack entries, phase261's and phase154's banks)
         shutil.copy(f'out_p2/mod_data/{f}', f'mod/gen_main/data/bmcompanion/{f}')
+    # (3.2r: the crew - each follower's host tag, for the mod's follower HUD and commands: crew.json, main side)
+    crew = [{'key': w, 'name': r[0], 'color': r[2], 'tag': r[4], 'charge': CHARGE.get(w, [])} for w, r in P125.WHO.items() if len(r) > 4]
+    json.dump({'crew': crew}, open('mod/gen_main/data/bmcompanion/crew.json', 'w'), indent=0)
     print(f'menu data: {len(fo)} follower names ({len({v["key"] for v in fo.values()})} followers), {len(it)} items, {n} heads'
           + (f'; no head for: {", ".join(missing)}' if missing else ''))
 

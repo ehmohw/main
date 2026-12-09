@@ -1,5 +1,11 @@
 {
 	"key.bmcompanion.menus": "Pixel menus on / off",
 	"key.bmcompanion.pack": "Open the Rat Pack",
-	"key.category.bmcompanion.keys": "Black Market"
+	"key.category.bmcompanion.keys": "Black Market",
+	"key.bmcompanion.wheel": "Partner Wheel (hold)",
+	"key.bmcompanion.attack": "Order: attack what I'm looking at",
+	"key.bmcompanion.hold": "Order: hold here / follow",
+	"key.bmcompanion.regroup": "Order: regroup",
+	"key.bmcompanion.rally": "Order: rally (signature moves)",
+	"key.bmcompanion.crewhud": "Crew HUD on / off"
 }

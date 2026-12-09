@@ -23,6 +23,7 @@ public abstract class TeleportToOwnerMixin {
 	private void bmcompanion$runFirst(CallbackInfoReturnable<Boolean> cir) {
 		TamableAnimal self = (TamableAnimal) (Object) this;
 		if (!Followers.isPackFollower(self)) return;
+		if (net.blackmarket.companion.body.Crew.post(self) != null) { cir.setReturnValue(false); return; }   // (3.2r: holding its post)
 		LivingEntity owner = self.getOwner();
 		if (owner == null) return;
 		double d2 = self.distanceToSqr(owner);

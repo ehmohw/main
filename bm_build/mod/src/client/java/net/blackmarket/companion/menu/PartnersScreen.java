@@ -239,6 +239,7 @@ public class PartnersScreen extends MultiButtonDialogScreen {
 			Pixel.rect(g, rx, ry, rx + rw, ry + rowH - 1, bg);
 			if (sel) { Pixel.rect(g, rx, ry, rx + 2, ry + rowH - 1, 0xFFFFE080); }
 			face(g, f, p, rx + 3, ry + 1, 16);
+			if (PartnerWheel.Favourites.has(p.name)) g.text(f, Component.literal("★"), rx + 13, ry + 9, 0xFFFFE070, true);
 			int nameW = rw - 24 - (p.out ? 26 : 0);
 			g.text(f, Component.literal(f.plainSubstrByWidth(p.name, nameW)).withStyle(Style.EMPTY.withColor(p.col)), rx + 23, ry + 5, 0xFFFFFFFF, true);
 			if (p.out) {
@@ -268,6 +269,18 @@ public class PartnersScreen extends MultiButtonDialogScreen {
 			for (var l : f.split(Component.literal(loaded && all.isEmpty() ? "" : "Pick a partner on the left."), cardW - 12)) { g.text(f, l, kx + 6, yy, 0xFFB8A890, false); yy += 10; }
 		} else {
 			face(g, f, p, kx + (cardW - 40) / 2, ky + 6, 40);
+			// (3.2r) ★ on the wheel: your favourites are the ones the Partner Wheel's key rings round you (eight at most)
+			{
+				boolean fav = PartnerWheel.Favourites.has(p.name);
+				int sx = kx + cardW - 18, sy = ky + 4;
+				boolean hov = in(mx, my, sx, sy, 14, 14);
+				Pixel.button(g, sx, sy, 14, 14, fav ? 0xC89A2A : 0x4A3A2A, hov, false);
+				g.centeredText(f, Component.literal(fav ? "★" : "☆"), sx + 7, sy + 3, fav ? 0xFFFFF0A0 : 0xFFC0B0A0);
+				hits.add(sx, sy, 14, 14, () -> { click();
+					if (!PartnerWheel.Favourites.toggle(p.name)) flash("Your wheel holds eight - take one off first.");
+					else flash(PartnerWheel.Favourites.has(p.name) ? p.name + " is on your wheel (hold G)." : p.name + " is off your wheel."); });
+				if (hov) tip = fav ? "On your Partner Wheel's ring - click to take off" : "Put on your Partner Wheel's ring (hold its key: G)";
+			}
 			int yy = ky + 50;
 			for (var l : f.split(Component.literal(p.name).withStyle(Style.EMPTY.withColor(p.col).withBold(true)), cardW - 10).stream().limit(2).toList()) { g.centeredText(f, l, kx + cardW / 2, yy, 0xFFFFFFFF); yy += 10; }
 			String where = p.out ? "● Out with you" : "At home";

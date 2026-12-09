@@ -65,7 +65,7 @@ public final class FollowerAI {
 			List<TamableAnimal> near = level.getEntitiesOfClass(TamableAnimal.class, p.getBoundingBox().inflate(64), Followers::isPackFollower);
 			for (TamableAnimal f : near) {
 				if (!DONE.contains(f)) own(f);
-				if (f.getOwner() == p) fight(f, p, mode == null ? 0 : modeOf(s, f, mode));
+				if (f.getOwner() == p) { fight(f, p, mode == null ? 0 : modeOf(s, f, mode)); unstick(f, p); }
 			}
 		}
 	}
@@ -82,8 +82,17 @@ public final class FollowerAI {
 		g.bm$goals().removeAllGoals(x -> true);
 		g.bm$targets().removeAllGoals(x -> true);
 		g.bm$goals().addGoal(1, new FloatGoal(f));
+		// (3.2r) the way to you: through doors (opened, and shut behind - never in a protected place: GuardDoorMixin), and across
+		// water rather than round every pond
+		f.getNavigation().setCanOpenDoors(true);
+		f.getNavigation().setCanFloat(true);
+		f.setPathfindingMalus(net.minecraft.world.level.pathfinder.PathType.DOOR_WOOD_CLOSED, 0.0f);
+		f.setPathfindingMalus(net.minecraft.world.level.pathfinder.PathType.WATER, 2.0f);
+		f.setPathfindingMalus(net.minecraft.world.level.pathfinder.PathType.WATER_BORDER, 0.0f);
+		g.bm$goals().addGoal(3, new net.minecraft.world.entity.ai.goal.OpenDoorGoal(f, true));
 		g.bm$goals().addGoal(2, new SitWhenOrderedToGoal(f));
 		g.bm$goals().addGoal(4, new MeleeAttackGoal(f, 1.2, true));
+		g.bm$goals().addGoal(5, new HoldGoal(f));                 // (3.2r: Hold - its post, before following you)
 		g.bm$goals().addGoal(6, new FollowOwnerGoal(f, 1.0, 6.0f, 2.5f));
 		g.bm$goals().addGoal(9, new LookAtPlayerGoal(f, Player.class, 8.0f));
 		g.bm$goals().addGoal(10, new RandomLookAroundGoal(f));
@@ -93,6 +102,21 @@ public final class FollowerAI {
 	/** its foe, by its owner's battle mode */
 	static void fight(TamableAnimal f, ServerPlayer p, int mode) {
 		LivingEntity t = f.getTarget();
+		// (3.2r) your order first: the one you set them on, whatever the mode; holding, only what comes near its post
+		LivingEntity ord = f.isOrderedToSit() ? null : Crew.ordered(p);
+		if (ord != null && ok(f, p, ord)) { if (t != ord) f.setTarget(ord); return; }
+		net.minecraft.world.phys.Vec3 post = Crew.post(f);
+		if (post != null) {
+			if (t != null && (t.position().distanceToSqr(post) > Crew.HOLD_R * Crew.HOLD_R || !ok(f, p, t))) f.setTarget(t = null);
+			if (mode == 2 || f.isOrderedToSit()) return;
+			if (t == null) {
+				for (LivingEntity e : p.level().getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(post, post).inflate(Crew.HOLD_R),
+						e -> e.getType().builtInRegistryHolder().is(HOSTILE) || e == p.getLastHurtByMob())) {
+					if (ok(f, p, e)) { f.setTarget(e); break; }
+				}
+			}
+			return;
+		}
 		if (mode == 2 || f.isOrderedToSit()) { if (t != null) f.setTarget(null); return; }
 		if (t != null && ok(f, p, t) && t.distanceToSqr(p) < 32 * 32) {
 			if (mode == 0 || t == p.getLastHurtByMob() || t == recentHit(p)) return;
@@ -110,6 +134,35 @@ public final class FollowerAI {
 			}
 		}
 		if (next != t) f.setTarget(next);
+	}
+
+	/** 3.2r: STUCK - following you, but it hasn't got anywhere for 4 s: a fresh path; for 8 s: it comes to you (a safe spot by you) */
+	record Last(net.minecraft.world.phys.Vec3 at, int since) {}
+	static final java.util.Map<TamableAnimal, Last> LAST = new WeakHashMap<>();
+	static void unstick(TamableAnimal f, ServerPlayer p) {
+		if (f.isOrderedToSit() || Crew.post(f) != null || f.getTarget() != null || f.isPassenger() || f.distanceToSqr(p) < 6 * 6 || f.level() != p.level()) { LAST.remove(f); return; }
+		Last l = LAST.get(f);
+		if (l == null || l.at().distanceToSqr(f.position()) > 1.0) { LAST.put(f, new Last(f.position(), f.tickCount)); return; }
+		int idle = f.tickCount - l.since();
+		if (idle >= 160) { f.tryToTeleportToOwner(); LAST.remove(f); }
+		else if (idle >= 80 && idle < 90) f.getNavigation().moveTo(p, 1.2);
+	}
+
+	/** a foe any follower of p's may go for */
+	static boolean okFor(ServerPlayer p, LivingEntity e) { return ok(null, p, e); }
+
+	/** 3.2r: HOLD - at its post: back to it when it's strayed (a fight over), else stand there - never following you */
+	static final class HoldGoal extends net.minecraft.world.entity.ai.goal.Goal {
+		final TamableAnimal f;
+		HoldGoal(TamableAnimal f) { this.f = f; setFlags(java.util.EnumSet.of(Flag.MOVE)); }
+		@Override public boolean canUse() { return Crew.post(f) != null && f.getTarget() == null && !f.isOrderedToSit(); }
+		@Override public boolean canContinueToUse() { return canUse(); }
+		@Override public void tick() {
+			var post = Crew.post(f);
+			if (post == null) return;
+			if (f.position().distanceToSqr(post) > 2.25) { if (f.getNavigation().isDone()) f.getNavigation().moveTo(post.x, post.y, post.z, 1.1); }
+			else if (!f.getNavigation().isDone()) f.getNavigation().stop();
+		}
 	}
 
 	static LivingEntity recentHit(ServerPlayer p) {

@@ -20,7 +20,20 @@ import net.minecraft.resources.Identifier;
  *  pack's menus drawn by the mod (menu/BmDialogScreen) - a key in Controls › Black Market switches back to the game's own. */
 public class BMCompanionClient implements ClientModInitializer {
 	static final KeyMapping.Category CAT = KeyMapping.Category.register(Identifier.fromNamespaceAndPath("bmcompanion", "keys"));
-	static KeyMapping menus, pack;
+	static KeyMapping menus, pack, wheel, hud, attack, hold, regroup, rally;
+
+	/** an order's own key: to the server (Attack: what you're looking at) */
+	static void order(net.minecraft.client.Minecraft mc, KeyMapping k, String c) {
+		while (k.consumeClick()) {
+			if (mc.player == null || mc.gui.screen() != null || !ClientPlayNetworking.canSend(BmPayload.ToServer.TYPE)) continue;
+			var t = new net.minecraft.nbt.CompoundTag(); t.putString("op", "cmd"); t.putString("c", c);
+			if (c.equals("attack")) {
+				var e = mc.hitResult instanceof net.minecraft.world.phys.EntityHitResult eh ? eh.getEntity() : mc.crosshairPickEntity;
+				t.putInt("id", e == null ? -1 : e.getId());
+			}
+			ClientPlayNetworking.send(new BmPayload.ToServer(t));
+		}
+	}
 
 	@Override
 	public void onInitializeClient() {
@@ -30,6 +43,17 @@ public class BMCompanionClient implements ClientModInitializer {
 		menus = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.bmcompanion.menus", InputConstants.UNKNOWN.getValue(), CAT));
 		// (3.2j) the Rat Pack without reaching for it: what using it does, if it's with you - unbound until you choose a key
 		pack = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.bmcompanion.pack", InputConstants.UNKNOWN.getValue(), CAT));
+		// (3.2r) the Partner Wheel, held: a radial (G unless you change it); your orders on keys of their own too, unbound till you
+		// choose; the crew HUD on and off
+		wheel = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.bmcompanion.wheel", InputConstants.KEY_G, CAT));
+		attack = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.bmcompanion.attack", InputConstants.UNKNOWN.getValue(), CAT));
+		hold = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.bmcompanion.hold", InputConstants.UNKNOWN.getValue(), CAT));
+		regroup = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.bmcompanion.regroup", InputConstants.UNKNOWN.getValue(), CAT));
+		rally = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.bmcompanion.rally", InputConstants.UNKNOWN.getValue(), CAT));
+		hud = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.bmcompanion.crewhud", InputConstants.UNKNOWN.getValue(), CAT));
+		net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry.attachElementBefore(
+			net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements.CHAT, Identifier.fromNamespaceAndPath("bmcompanion", "crew"),
+			net.blackmarket.companion.menu.CrewHud::draw);
 		// (the mod's own screens: what the server end sends them)
 		ClientPlayNetworking.registerGlobalReceiver(BmPayload.ToClient.TYPE, (msg, ctx) -> ctx.client().execute(() -> {
 			var t = msg.tag();
@@ -38,6 +62,11 @@ public class BMCompanionClient implements ClientModInitializer {
 			if (kind.equals("bodies")) { net.blackmarket.companion.body.ClientBodies.update(t); return; }      // (3.2j: custom mobs' bodies, for your crosshair)
 			if (kind.equals("warn")) { net.blackmarket.companion.boss.Warnings.update(t); return; }      // (3.2l: the hard bosses' hazards, drawn)
 			if (kind.equals("tradebank")) { net.blackmarket.companion.menu.TradeBank.update(t); return; }      // (3.2j: the trade screen's bank marks)
+			if (kind.equals("crew")) { net.blackmarket.companion.menu.CrewHud.update(t); return; }      // (3.2r: your followers, for the HUD)
+			if (sc instanceof net.blackmarket.companion.menu.PartnerWheel pw) {      // (3.2r: the wheel's partners)
+				if (kind.equals("partners")) pw.update(t); else if (kind.equals("close")) pw.noWheel();
+				return;
+			}
 			if (kind.equals("close") && (sc instanceof RatPackScreen || sc instanceof BankScreen || sc instanceof net.blackmarket.companion.menu.PartnersScreen)) {
 				if (sc instanceof RatPackScreen rp) rp.shut(); else if (sc instanceof net.blackmarket.companion.menu.PartnersScreen ps) ps.shut(); else ((BankScreen) sc).shut();
 				if (ctx.client().player != null) ctx.client().player.sendOverlayMessage(Component.literal(t.getStringOr("why", "")));
@@ -60,7 +89,7 @@ public class BMCompanionClient implements ClientModInitializer {
 			lines.add(net.minecraft.network.chat.Component.literal("With the companion mod (full set):").withStyle(net.minecraft.ChatFormatting.LIGHT_PURPLE));
 			for (String l : d) if (!l.isEmpty()) lines.add(net.minecraft.network.chat.Component.literal(" " + l).withStyle(net.minecraft.ChatFormatting.LIGHT_PURPLE));
 		});
-		net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents.DISCONNECT.register((h, mc) -> { net.blackmarket.companion.body.ClientBodies.clear(); net.blackmarket.companion.boss.Warnings.clear(); });
+		net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents.DISCONNECT.register((h, mc) -> { net.blackmarket.companion.body.ClientBodies.clear(); net.blackmarket.companion.boss.Warnings.clear(); net.blackmarket.companion.menu.CrewHud.clear(); });
 		// (3.2l: the classic menus get a way back - the owner: "if you switch it to the classic datapack UI, you can't switch it back")
 		net.fabricmc.fabric.api.client.screen.v1.ScreenEvents.AFTER_INIT.register((mc, screen, sw, sh) -> {
 			if (screen instanceof net.blackmarket.companion.menu.ClassicScreen cs)
@@ -73,6 +102,17 @@ public class BMCompanionClient implements ClientModInitializer {
 				if (mc.player == null || mc.gui.screen() != null || !ClientPlayNetworking.canSend(BmPayload.ToServer.TYPE)) continue;
 				var t = new net.minecraft.nbt.CompoundTag(); t.putString("op", "key_pack");
 				ClientPlayNetworking.send(new BmPayload.ToServer(t));
+			}
+			// (3.2r) the wheel: opened as the key goes down, acted on as it comes up (PartnerWheel)
+			while (wheel.consumeClick()) {
+				if (mc.player == null || mc.gui.screen() != null) continue;
+				if (!ClientPlayNetworking.canSend(BmPayload.ToServer.TYPE)) { mc.player.sendOverlayMessage(Component.literal("This server doesn't have the Black Market mod.")); continue; }
+				mc.gui.setScreen(new net.blackmarket.companion.menu.PartnerWheel(wheel));
+			}
+			order(mc, attack, "attack"); order(mc, hold, "hold"); order(mc, regroup, "regroup"); order(mc, rally, "special");
+			while (hud.consumeClick()) {
+				net.blackmarket.companion.menu.CrewHud.toggle();
+				if (mc.player != null) mc.player.sendOverlayMessage(Component.literal(net.blackmarket.companion.menu.CrewHud.shown() ? "Crew HUD: on" : "Crew HUD: off"));
 			}
 			while (menus.consumeClick()) {
 				BmMenus.setPixel(!BmMenus.pixel());
