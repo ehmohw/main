@@ -46,6 +46,8 @@ STYLES = {1: dict(name='Guardian', col='#8ae4ff', r=16, lance=3, sr=4, sd=7, wr=
           3: dict(name='Tempest', col='#b8f4ff', r=24, lance=2, sr=5, sd=9, wr=3, wd=5, ch=16, cyc=3,
                   tip='Every strike bursts wide; her wraithfire charges twice as fast.')}
 C_FLY, C_STYLE = 7310, 7311                                 # (her menu: 7311-7313 the styles)
+C_LOOK = 7314                                               # (3.2o: her look in the form - Wraithfire / her dress / Ethereal; bm.emws, yours)
+LOOKS = {0: ('Wraithfire', SOUL), 1: ('Her dress', PINK), 2: ('Ethereal', '#e0b0ff')}
 # where she holds you from (the carry): her feet above her host's, and behind you
 CARRY_DY, CARRY_BACK = 0.55, 0.45                         # (her eyes just over your head)
 
@@ -90,7 +92,7 @@ def generate(G):
     fn, wjson, title, tellraw, PREFIX = G.fn, G.wjson, G.title, G.tellraw, G.PREFIX
     say = lambda txt, col='gray': title('@s', 'actionbar', T(txt, col))
     emsay = lambda txt: title('@s', 'actionbar', [T('Emma: ', PINK, bold=True), T(txt, '#ffd0ec')])
-    objs = ['bm.emwc', 'bm.emsty', 'bm.emxa', 'bm.emxk', 'bm.emln', 'bm.emyaw', 'bm.emfo', 'bm.emlt']
+    objs = ['bm.emwc', 'bm.emws', 'bm.emsty', 'bm.emxa', 'bm.emxk', 'bm.emln', 'bm.emyaw', 'bm.emfo', 'bm.emlt']
     G.FUNCS['load'][-1:-1] = [f'scoreboard objectives add {o} dummy' for o in objs] + ['scoreboard players set #10 bm.rng 10', 'scoreboard players set #6 bm.rng 6']
     G.OBJECTIVES += objs
     tick, second = [], []
@@ -144,8 +146,32 @@ def generate(G):
     def look(form, wing_form):
         return [model(p, f'{form}_{p}') for p in WPARTS] + [model(w, f'{wing_form}_{w}') for w in WINGS]
     sel_parts = 'execute as @e[type=minecraft:item_display,tag=bm.emp,tag=!bm.emfade] if score @s bm.pid = #me bm.pid run tag @s add bm.emsel'
-    fn('p130/look/apply', look('ew', 'ew') + [cond('execute if entity @s[tag=bm.emcar]', model('armr', 'ew_armr_free')),
-                                             'execute as @e[type=minecraft:item_display,tag=bm.emsel] run data merge entity @s {brightness:{block:15,sky:15},interpolation_duration:10}'])
+    # (3.2o) the owner: "a way to switch Wraithfire Emma's appearance to her dress or ethereal skin - but she keeps the wings and can
+    # still fly". Only the look changes: the form (fighting, flying, carrying you) stays; the wings stay out.
+    bright = 'execute as @e[type=minecraft:item_display,tag=bm.emsel] run data merge entity @s {brightness:{block:15,sky:15},interpolation_duration:10}'
+    fn('p130/look/apply', ['scoreboard players set #ews bm.rng 0', 'execute on owner run scoreboard players operation #ews bm.rng = @s bm.emws',
+                           'execute if score #ews bm.rng matches 1 run return run function bm:p130/look/dress',
+                           'execute if score #ews bm.rng matches 2 run return run function bm:p130/look/ethskin',
+                           'function bm:p130/look/wraith'])
+    fn('p130/look/wraith', look('ew', 'ew') + [cond('execute if entity @s[tag=bm.emcar]', model('armr', 'ew_armr_free')), bright])
+    fn('p130/look/dress', [model(p, f'em_{p}') for p in ('body', 'head', 'armr', 'arml', 'legr', 'legl')] +
+       ['scoreboard players operation #emo bm.rng = @s bm.emm', 'function bm:p57/outfit'] + [model(w, f'ew_{w}') for w in WINGS] +
+       ['execute as @e[type=minecraft:item_display,tag=bm.emsel,tag=!bm.ep_wingr,tag=!bm.ep_wingl,tag=!bm.ep_wingro,tag=!bm.ep_winglo] run data remove entity @s brightness',
+        'execute as @e[type=minecraft:item_display,tag=bm.emsel,tag=bm.ep_wingr] run data merge entity @s {brightness:{block:15,sky:15}}',
+        'execute as @e[type=minecraft:item_display,tag=bm.emsel,tag=bm.ep_wingl] run data merge entity @s {brightness:{block:15,sky:15}}',
+        'execute as @e[type=minecraft:item_display,tag=bm.emsel,tag=bm.ep_wingro] run data merge entity @s {brightness:{block:15,sky:15}}',
+        'execute as @e[type=minecraft:item_display,tag=bm.emsel,tag=bm.ep_winglo] run data merge entity @s {brightness:{block:15,sky:15}}'])
+    fn('p130/look/ethskin', [model('head', 'ee_head')] + look('ee', 'ee') + [bright])
+    # her menu's Look: the next one, on the Emma out with you now
+    fn('p130/look/next', ['execute unless score @s bm.emwf matches 1 run return run function bm:p28/stale',
+                          'scoreboard players add @s bm.emws 1', 'execute unless score @s bm.emws matches 0..2 run scoreboard players set @s bm.emws 0',
+                          'scoreboard players operation #me bm.pid = @s bm.pid',
+                          'execute as @e[type=minecraft:cat,tag=bm.emmapet,tag=bm.emwl] if score @s bm.pid = #me bm.pid at @s run function bm:p130/look/re'] +
+       [f'execute if score @s bm.emws matches {k} run ' + emsay({0: 'Back in my Wraithfire armour~', 1: 'My dress - but I\'m keeping the wings!',
+                                                                2: 'All shining white again~'}[k]) for k in LOOKS] +
+       ['playsound minecraft:block.amethyst_block.chime player @s ~ ~ ~ 1 1.3', 'function bm:p57/menu'])
+    fn('p130/look/re', [sel_parts, 'function bm:p130/look/apply', 'tag @e[type=minecraft:item_display,tag=bm.emsel] remove bm.emsel',
+                        'particle minecraft:soul_fire_flame ~ ~1.6 ~ 0.4 0.8 0.4 0.04 20'])
     fn('p130/look/on', ['tag @s add bm.emwl', sel_parts, 'function bm:p130/look/apply', 'tag @e[type=minecraft:item_display,tag=bm.emsel] remove bm.emsel',
                         'particle minecraft:soul_fire_flame ~ ~1.6 ~ 0.5 0.9 0.5 0.06 40', 'particle minecraft:flash{color:[0.55,0.92,1.0,1.0]} ~ ~1.6 ~ 0 0 0 0 1',
                         'playsound minecraft:particle.soul_escape neutral @a[distance=..20] ~ ~ ~ 2 0.9'])
@@ -452,6 +478,7 @@ def generate(G):
                     [btn(1), btn(2), btn(3), btn(4), btn(5), P28.btn(T('Wardrobe', '#ff8ad8', bold=True), 7306, tooltip=T('Her ribbons, dresses and outfits', 'gray'), width=120),
                      P28.btn(T('Wraithfire Form: on/off', SOUL, bold=True), 7307, tooltip=T('Her Wraithfire Form - or her usual self.', 'gray'), width=120),
                      P28.btn(T('Fly with me', SOUL, bold=True), C_FLY, tooltip=T('She lifts you from behind and flies you. Sneak to land.', 'gray'), width=120),
+                     P28.btn([T('Look: ', 'gray'), T('$(look)', SOUL, bold=True)], C_LOOK, tooltip=T('How she looks in her Wraithfire Form: her armour, her dress or her Ethereal white - her wings, her blade-work and her flying stay.', 'gray'), width=120),
                      sty(1), sty(2), sty(3),
                      P28.btn(T('Take back the heart', '#9ad8ff'), 7308, tooltip=T('She gives the Wraithfire Heart back to you.', 'gray'), width=120),
                      P28.btn(T('Send her home', 'gray'), 7309, width=120)], columns=2, exit_label='Close')
@@ -460,12 +487,16 @@ def generate(G):
     k = mn.index('execute if score @s bm.emwf matches 1 run return run function bm:p127/em/menu_show with storage bm:tmp em')
     mn[k:k] = ['data modify storage bm:tmp em.sty set value "Huntress"'] + \
               [f'execute if score @s bm.emsty matches {s} run data modify storage bm:tmp em.sty set value "{c["name"]}"' for s, c in STYLES.items()] + \
-              ['data modify storage bm:tmp em.ch set value 0',
+              ['data modify storage bm:tmp em.look set value "Wraithfire"',
+               'execute if score @s bm.emws matches 1 run data modify storage bm:tmp em.look set value "Her dress"',
+               'execute if score @s bm.emws matches 2 run data modify storage bm:tmp em.look set value "Ethereal"',
+               'data modify storage bm:tmp em.ch set value 0',
                'execute if score @e[type=minecraft:cat,tag=bm.emsel2,limit=1] bm.emwc matches 0.. store result storage bm:tmp em.ch int 1 run scoreboard players get @e[type=minecraft:cat,tag=bm.emsel2,limit=1] bm.emwc']
-    G.FUNCS['p28/act'].append(f'execute if score #act bm.pay matches {C_FLY}..{C_STYLE + 2} run return run function bm:p57/act')
+    G.FUNCS['p28/act'].append(f'execute if score #act bm.pay matches {C_FLY}..{C_LOOK} run return run function bm:p57/act')
     ea = G.FUNCS['p57/act']
     k = ea.index('tag @e[tag=bm.emsel2] remove bm.emsel2')
-    ea[k:k] = [f'execute if score #act bm.pay matches {C_FLY} run function bm:p130/menu_fly'] + \
+    ea[k:k] = [f'execute if score #act bm.pay matches {C_FLY} run function bm:p130/menu_fly',
+               f'execute if score #act bm.pay matches {C_LOOK} run function bm:p130/look/next'] + \
               [f'execute if score #act bm.pay matches {C_STYLE + s - 1} run function bm:p130/style {{s:{s}}}' for s in STYLES]
     fn('p130/menu_fly', ['execute unless score @s bm.emwf matches 1 run return run function bm:p28/stale', 'function bm:p130/carry/start'])
     fn('p130/style', ['execute unless score @s bm.emwf matches 1 run return run function bm:p28/stale', '$scoreboard players set @s bm.emsty $(s)'] +

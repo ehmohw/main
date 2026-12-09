@@ -21,7 +21,7 @@ New structures only generate in **chunks that haven't been explored yet**. Fly o
 
 Without the resource pack, the tokens, keys, hats and rats show as missing textures. Everything still works.
 
-## New in 3.2o: Emma sits and walks in her Ethereal Form, and a quieter cheer
+## New in 3.2o: Emma sits and walks in her Ethereal Form, Wraithfire Emma's looks, and a quieter cheer
 
 **Which files do you need?** With the companion mod you need only `BlackMarket_Companion-3.2o.jar` and the **Fabric API** in
 `mods` (it carries the datapack and the resource pack). The two zips are for a plain install without the mod.
@@ -32,6 +32,9 @@ Without the resource pack, the tokens, keys, hats and rats show as missing textu
   gliding along in her hover pose. Moving fast, she still flies; she still lifts off to strike.
 - **A quieter cheer:** Emma used to throw her hands up every time she buffed you (every 3 seconds). Now it's about one buff
   in ten, and her **Settings** page has a **Buff cheer** switch to turn it off altogether.
+- **Wraithfire Emma's look:** her menu (sneak + use her ribbon) has a **Look** button: her Wraithfire armour, **her dress**
+  (whatever her wardrobe has her in) or her **Ethereal** white. Only the look changes - she keeps her wings, still flies,
+  fights and can carry you. It's your choice, so it stays when you call her again.
 - **An Emma out of an item frame buffs nobody** (and lends Cecil no Harmony) - she's there to be looked at.
 
 ## New in 3.2n: battle modes, quiet followers, and a round of fixes

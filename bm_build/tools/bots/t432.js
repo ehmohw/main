@@ -7,6 +7,7 @@
 //   the cheer (her hands-up pose, state 6) as she buffs, standing by you for 45 s: a few times at most (it was every 3 s: 15)
 //   Buff cheer: off - never in 30 s; on again
 //   Ethereal: right-clicked - she sits (state 4, not her hover); again - she stands; walking after you on the ground - she walks (state 1)
+//   Wraithfire Emma (the heart given her by the player): her menu's Look - her dress, Ethereal, Wraithfire - wings out, still in the form
 //   her ribbon hung in an item frame by the player: Emma climbs out, and buffs nobody (10 s beside her, none of her effects)
 const { bot, rcon, sleep } = require('./lib_resp');
 const res = [];
@@ -65,6 +66,34 @@ const res = [];
   ok('following you on the ground, she walks (state 1) - not only a glide', walked, `states seen ${[...seen].join(',')}`);
   await run(`scoreboard players set ${EM} bm.eme 1`); await sleep(2500);
   await run(`kill ${EM.replace(',limit=1', '')}`); await sleep(500);
+  // (3.2o) Wraithfire Emma's look: her armour, her dress or her Ethereal white - the wings stay, and so does the form
+  await run('scoreboard players reset TestRat bm.emcd'); await run('clear TestRat'); await run('scoreboard players set TestRat bm.emws 0');
+  await run('loot replace entity TestRat hotbar.0 loot bm:items/emma_ribbon'); await run('loot replace entity TestRat hotbar.1 loot bm:items/wraithfire_heart');
+  await run(`${O}tp TestRat ${X + 0.5} ${Y + 1} ${Z + 0.5} 0 0`); await sleep(500); A.stand();
+  A.slot(0); await sleep(250); A.use(); await sleep(400); A.release();
+  await wait(5000, async () => /Found|count: 1|passed/i.test(await run(`${O}execute if entity ${EM}`))); await sleep(3500);
+  A.slot(1); await sleep(300); A.interact(await eidOf(EM)); await sleep(2500);
+  const hasTag = async t => /Found|count: 1|passed/i.test(await run(`${O}execute if entity @e[type=minecraft:cat,tag=bm.emmapet,tag=${t}]`));
+  ok('the heart given to Emma (right-clicked holding it): her Wraithfire Form', await wait(4000, () => hasTag('bm.emwl')));
+  const mdl = async p => ((await run(`execute at ${EM} run data get entity @e[type=minecraft:item_display,tag=bm.ep_${p},sort=nearest,limit=1] item.components."minecraft:item_model"`)).match(/"bm:([\w]+)"/) || [0, '?'])[1];
+  const wingOut = async () => +((await run(`execute at ${EM} run data get entity @e[type=minecraft:item_display,tag=bm.ep_wingr,sort=nearest,limit=1] transformation.scale[0]`)).match(/([\d.]+)f/) || [0, 0])[1] > 0;
+  ok('...in her Wraithfire armour', (await mdl('body')) === 'ew_body', await mdl('body'));
+  const menu = async () => { A.slot(0); await sleep(200); A.input({ shift: true }); await sleep(300); A.use(); await sleep(400); A.release(); A.input({}); await sleep(900); };
+  await menu();
+  const look = () => (A.buttons().find(b => /^Look: /.test(b.label || b.text || '')) || {}).label || '';
+  ok('her menu has "Look: Wraithfire"', /Look: Wraithfire/.test(look()), A.buttons().map(b => b.label || b.text).join(' | ').slice(0, 240));
+  A.click(/^Look: /); await sleep(1500);
+  const b1 = await mdl('body'), w1 = await mdl('wingr');
+  ok('pressed: her dress - her wings still out, still in the form', /^em_body/.test(b1) && w1 === 'ew_wingr' && await wingOut() && await hasTag('bm.emwl'), `body ${b1}, wing ${w1}`);
+  ok('...the menu again, showing "Look: Her dress"', /Look: Her dress/.test(look()), look());
+  A.click(/^Look: /); await sleep(1500);
+  const b2 = await mdl('body'), w2 = await mdl('wingr');
+  ok('pressed: Ethereal white - wings out, still in the form', b2 === 'ee_body' && w2 === 'ee_wingr' && await wingOut() && await hasTag('bm.emwl'), `body ${b2}, wing ${w2}`);
+  ok('...and she still flies (hovering or flying, not walking the ground)', [5, 7, 9, 12].includes(await ems()) || await wait(3000, async () => [5, 7, 9].includes(await ems())), `state ${await ems()}`);
+  A.click(/^Look: /); await sleep(1500);
+  ok('pressed again: back in her Wraithfire armour', (await mdl('body')) === 'ew_body', await mdl('body'));
+  await run(`kill ${EM.replace(',limit=1', '')}`); await run('scoreboard players set TestRat bm.emwf 0'); await run('scoreboard players set TestRat bm.emst 0');
+  await run('scoreboard players reset TestRat bm.emcd'); await sleep(500);
   // (3.2o) an Emma out of an item frame buffs nobody: the ribbon hung in a frame by the player, and 10 s (three of her buff pulses) beside her
   await run(`${O}fill ${X - 2} ${Y + 1} ${Z + 5} ${X + 2} ${Y + 3} ${Z + 5} minecraft:stone`);
   await run(`${O}summon minecraft:item_frame ${X} ${Y + 2} ${Z + 4} {Facing:2b,Tags:["bm.t432f"]}`); await sleep(400);
