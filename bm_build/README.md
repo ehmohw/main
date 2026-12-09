@@ -52,6 +52,26 @@ follower isn't changed.
     market, dungeons).
   - While you hold a follower's item, plain stands near you take your right-click for this; put the item away and they're
     ordinary stands again.
+- **A doll brings them back:** set a follower's doll down and right-click it holding the gift that follower loves. The
+  gift is taken and their summoning item is yours again, as long as you've met them and their item isn't anywhere about you:
+  not on your Partner Wheel, in your inventory, off hand, ender chest, or a bag or shulker box you carry. Otherwise the doll
+  says why and keeps nothing. Each doll's tooltip names its gift. The Lightbringer keeps her own way back (her doll by a
+  Golden Cross). The gifts:
+  Emma: a cooked salmon, Cecil: an amethyst shard, Celi: blue ice, Leo: a nautilus shell, Democratus: a lightning rod,
+  KillerWatt: a block of redstone, Apophiss: a soul lantern, Tullius: prismarine crystals, Zib: glowstone dust,
+  Pearlman: a raw cod, Donado: a bone, Wilfrey: a lily of the valley, the Frog: a slimeball, Fishy: dried kelp, Dennis:
+  an iron ingot, Pistachio: a pumpkin pie, King Omega: a soul torch, Ashur: magma cream, the Chef: a baked potato, the
+  Neighbor: a note block, Queen Ava: a blue orchid, Queen Pearl: an ender pearl, Bloo: blaze powder, The Stalker: a
+  spider eye, The Arachno-Lantern: a carved pumpkin, Bender: a snowball, Bones: a cooked cod, Mr. Capshun: a sheet of
+  paper, Kettle: a feather, Rufus Gnaw: an emerald (his fee), Henry: a raw salmon, Nia: a bell, The Gem of Creativity: a
+  diamond, Batty: glow berries, Eggbert: an egg, The Count: a clock, 8-Bit Cecil: an amethyst shard, 8-Bit Leo: a
+  nautilus shell, 8-Bit Emma: a cooked salmon, The Sky Buddies: white wool (a cloud), The Doodle Mob: black dye (a
+  crayon), The Eraser: pink dye, The Cursor: white dye, The Ink Blot: an ink sac, The Speech Bubble: a book and quill,
+  The Pale Dryad: a brown mushroom, The Bound Sovereign: a chain, Vexis, the Unlinked: an eye of ender, The Mireling: a
+  lily pad, The Keeper of Bonds: a lead, The Rat King: a gold ingot, The Glitch: redstone dust, The Cake: sugar, The
+  Sapling: bone meal, The Spawner: a blaze rod, The Cairn: a honeycomb (amber), The Hollow Statue Knight: a shield, The
+  Mimic: a chest, The Ferro: a compass, The Atomic Rex: a glow ink sac, Talus: a moss block, Trivyrn: a fire charge, The
+  Golden Doodle: a golden carrot.
 - **A fix to the new menus:** opening one forgets the last you opened, so a button always acts on the frame, case or stand
   you opened it from.
 
