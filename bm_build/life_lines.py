@@ -450,6 +450,78 @@ char('gem', V(NB + 'chime', 1.9, 0.25, 'once'), loves=['minecraft:emerald'], lik
      portal=['(the Gem zips through after you: :O)'], sun=['(the Gem soaks up the sun, every facet ablaze: ^-^)'], seat=['(the Gem settles on the step like a jewel on a cushion)'],
      wave=['(the Gem: o/)'], cheer=['(the Gem: \\o/)'], hello=['(the Gem draws a little hello for {other}: :D)'])
 
+# 3.4e: THE KEEPER OF BONDS - the owner: "add idle animations for the Keeper of Bonds and interactions for her". It floats (its
+# motes, wings and loom alive all the while - the client's Anim), weaves at an unseen loom now and then, spreads its six wings,
+# and ties threads of light between you and the others (its scenes, below).
+char('keeper', V('minecraft:block.amethyst_block.chime', 1.15, 0.05), chill='fine', naps=False, fetches=False,
+     loves=['minecraft:string'], likes=['minecraft:pink_petals', 'minecraft:amethyst_shard', 'minecraft:white_wool', 'minecraft:glow_berries'],
+     hates=['minecraft:shears'],
+     thunder=['"Loud. The threads hum when the sky does that."', '(the motes draw in close, like chicks under a wing)'],
+     hurt=['"{you}! Your thread just shook. Are you all right?"', '(every mote round it flares at once)'],
+     low=['"Your thread is thin, {you}. Let me hold it a while."', '"Not yet. Not today. I won\'t let it go."'],
+     kill=['"That one had no threads at all. How sad."', '(a mote pulses, pleased with you)'],
+     rain=['"Rain on the loom. Everything smells like wet wool."', '(the threads bead with water, like dew on a web)'],
+     cold=['"The threads go stiff in the cold. So do I."'],
+     dance=['(the motes spin faster, in time)', '"Oh, I know this one. Every loom has a rhythm."'],
+     bed=['"Sleep, {you}. I\'ll keep hold of every thread till morning."'], morning=['"Good morning. All fifty-one threads, still here. I counted."'],
+     pet=['"Oh! ...That one was warm. Thank you."', '(the motes swirl round your hand, curious)', '"Careful - you\'ll tangle me."'],
+     love=['"String! A whole skein of it! Oh, the things I could weave with this."'], like=['"A {item}. I\'ll weave it into something. Thank you."'],
+     meh=['"A {item}... I\'ll find a thread in it somewhere."'], hate=['"Shears. ...Please put those away. Slowly."'],
+     fetch=['"Here - it was tied to you all along."'],
+     idle=['"Every friend you\'ve made is a thread. You have more than you think, {you}."', '(it hums, and the motes turn a little faster)',
+           '"There is a knot in the loom I\'ve never untied. I think it\'s you and Emma."', '"Fifty-one. Fifty-one. ...Yes. All here."',
+           '(it weaves a loose thread back into the air, humming)'],
+     spot=['"This place has a thread of its own. Can you feel it?"'], days=['"{days} days of thread. That\'s a lot of weaving."'],
+     bond=['"{level}. I tied that one myself."'], portal=['"Wait - the thread\'s caught on the frame - there."'],
+     sun=['(the sun catches its wings, and every feather glows)'], seat=['(it floats down and hovers, just off the cushion)'],
+     wave=['(it waves a sleeve, and a thread waves with it)'], cheer=['(the motes burst out in a ring of light!)'], hello=['"{other}. Your thread\'s looking bright today."'])
+
+# 3.4e: how big each is (Bender brings each a stick sized to them: a twig for Nia, a log for Bloo)
+SIZE = {'emma': 0.8, 'celi': 0.9, 'leo': 1.1, 'cecil': 0.9, 'kw': 0.6, 'demo': 1.2, 'apo': 1.4, 'tul': 1.1, 'omega': 1.5, 'fishy': 0.9, 'dennis': 0.7,
+        'pistachio': 0.7, 'ashur': 1.0, 'chef': 1.0, 'neighbor': 1.0, 'ava': 1.0, 'pearlq': 1.0, 'bloo': 1.9, 'bender': 1.0, 'bones': 0.8,
+        'capshun': 1.0, 'kettle': 0.6, 'henry': 0.45, 'nia': 0.4, 'lightbringer': 1.3, 'sovereign': 1.6, 'glitch': 0.7, 'gdoodle': 0.9, 'gem': 0.5,
+        'keeper': 1.3}
+# 3.4e: a follower's own idle moves - (gesture, ticks, particle, how many, a line to say (sometimes), the particles' height)
+MOVES = {'keeper': [('weave', 70, 'end_rod', 6, 'idle', 1.3), ('spread', 60, 'wax_on', 12, '', 1.5), ('weave', 50, 'glow', 4, '', 1.2),
+                    ('spread', 40, 'end_rod', 10, '', 1.6)]}
+
+# 3.4e: the everyone-partners' extras - each one's answer when Bender brings them a stick ('stick'), and when Mr. Capshun
+# interviews them ('interview')
+for _k, (_stick, _iv) in {
+    'emma': ('A stick! A royal sceptre! I knight thee Sir Bender!', 'It\'s the best! Every day\'s an adventure. Can I say hi to Mum?'),
+    'celi': ('...It\'s a good stick. Don\'t tell anyone I said that.', 'Cold. Fast. Mostly Leo complaining. Next question.'),
+    'leo': ('A fine blade, good dog. I\'ll keep it by my trident.', 'An honour. I keep watch, and {you} keeps finding things that need watching.'),
+    'cecil': ('A wand? For ME? ...It\'s crooked. I love it.', 'Darling, I am the main character. Everyone else follows ME.'),
+    'kw': ('STICK! Conducts nothing. Useless. LOVE IT.', 'Bzzt! Fast! Loud! Ten out of ten! Would possess again!'),
+    'demo': ('(he takes it gravely, and tucks it in his belt)', 'I was a prince once. Now I walk behind someone. It is... better.'),
+    'apo': ('A sceptre. Small. ...I have had worse.', 'I have served kings. This one feeds me. A marked improvement.'),
+    'tul': ('Ha. A sword for a mutt. ...Thanks, I suppose.', 'No comment. ...Fine. The pay\'s bad and the company\'s worse. I stay anyway.'),
+    'omega': ('A tribute. At last, someone in this realm understands protocol.', 'Write this down: I ALLOW {you} to lead. For now.'),
+    'fishy': ('A splendid specimen! Oak, I believe. It goes in the museum!', 'Splendid! A new exhibit every day! Do put that in the catalogue.'),
+    'dennis': ('A stick? Any gold on it? ...No? Still nice.', 'Good digging, better company. And {you} hasn\'t robbed me. Yet.'),
+    'pistachio': ('I shall serve it under the cloche. Presentation is everything.', 'Hospitality is a calling. {you} is my most demanding guest.'),
+    'ashur': ('(it catches fire. Ashur winces.) ...Sorry, Bender.', 'Hot. Very hot. Sorry about the eyebrows, everyone.'),
+    'chef': ('Firewood! The dog brings ingredients! Bravo!', 'Everyone is hungry, nobody washes up. It is just like a kitchen!'),
+    'neighbor': ('A drumstick! And a one, and a two...', 'Oh, it\'s ever so lovely. Everyone pops round. Like a block party!'),
+    'ava': ('Oh, how thoughtful. I\'ll put it in a vase.', 'I came to keep an eye on Emma. I stayed for everyone else.'),
+    'pearlq': ('Darling, it\'s divine. A wand for a queen!', 'Fabulous, darling. Don\'t print the part where I cried at the sunset.'),
+    'bloo': ('(Bloo takes the log Bender has dragged over. Snap. Toothpick.)', 'Hrrnh. Walk. Eat. Sleep. Keep the small ones safe. ...Good life.'),
+    'bender': ('(Bender already has a stick. Bender has ALL the sticks.)', '(Bender licks the microphone. That\'s a yes.)'),
+    'bones': ('(Bones swallows the stick whole. Bender stares.)', '(Bones grins. So many teeth. Interview over.)'),
+    'capshun': ('[narrates: "He was given a stick. It was the best day of his life."]', '[narrates: "He interviewed himself. It went well."]'),
+    'kettle': ('A STICK! It\'s a sword! It\'s a horse! It\'s a SWORD-HORSE!', 'It\'s like recess forever! Can I be on the next page?'),
+    'henry': ('(Henry bats the tiny stick under the nearest bush. Gone forever.)', '(Henry turns his back on the microphone. No comment.)'),
+    'nia': ('(Nia sniffs the twig, sits on it, and claims it)', '(Nia\'s bell jingles once. Make of that what you will.)'),
+    'lightbringer': ('A staff for a pilgrim. The Light thanks you, small one.', 'I walk where the Light leads. Today it leads behind {you}.'),
+    'sovereign': ('"...A branch. Mine was an empire." (it keeps it anyway)', '"Once, I ruled the dark. Now I follow. It is... quieter."'),
+    'glitch': ('"ST1CK.3X3 R3C31V3D"', '"Q: H0W 1S 1T? A: 404 W0RDS N0T F0UND. G00D THOUGH."'),
+    'gdoodle': ('(she snatches it and runs. HONK.)', '(she honks into the microphone. It is very loud.)'),
+    'gem': ('(the Gem draws the stick a little crown: ^-^)', '(the Gem draws a heart, then a smiley, then {you}: <3)'),
+    'keeper': ('"A gift, freely given. That\'s a thread too, you know."', '"Every bond is a thread. Following {you}, I can see all of them."'),
+}.items():
+    C[_k]['lines']['stick'] = [_stick]
+    C[_k]['lines']['interview'] = [_iv]
+
 # --------------------------------------------------------------------------------------------------------------------------
 # DUOS AND TRIOS: little scenes two or three of them play out together, standing about with you. Beats: (tick, who (0, 1, 2),
 # what, ...) -
@@ -466,12 +538,17 @@ char('gem', V(NB + 'chime', 1.9, 0.25, 'once'), loves=['minecraft:emerald'], lik
 #   own moment (bm:<function>, run as it, the others tagged bm.life_o; posed by the pack for hold ticks)
 #   ('sketch', kind, ticks, j)  the Gem's drawing in the air, for j (duck, capshun, butterfly, crown)    j = -1: you
 # A scene with 'with' names who must be in it; one named 'any' (in 'with') plays with ANYONE out beside them ({other} is them).
-# 'when': 'idle' (default), 'night', 'day', 'rain'.
+# 'when': 'idle' (default), 'night', 'day', 'rain'. (3.4e's beats - props, cushions, threads - are listed with its scenes, at the end.)
 S = []
 
 
-def scene(name, who, beats, when='idle', weight=1.0):
-    S.append(dict(name=name, who=list(who), when=when, weight=weight, beats=[list(b) for b in beats]))
+def scene(name, who, beats, when='idle', weight=1.0, cushions=None, cmax=None):
+    d = dict(name=name, who=list(who), when=when, weight=weight, beats=[list(b) for b in beats])
+    if cushions is not None:
+        d['cushions'] = cushions
+    if cmax is not None:
+        d['cmax'] = cmax
+    S.append(d)
 
 
 scene('mother_and_daughter', ['ava', 'emma'], [
@@ -686,3 +763,218 @@ scene('henry_legs', ['henry', 'any'], [
 scene('nia_sits', ['nia', 'any'], [
     (0, 0, 'go', 1, 0.9), (22, 0, 'g', 'sit', 80), (24, 0, 'say', '(Nia sits down next to {other}, very close, and looks up)'), (54, 1, 'look', 0),
     (56, 1, 'say', '@pet'), (90, 0, 'say', '(Nia\'s bell jingles. She approves.)')], weight=1.2)
+
+# ==================================================================================================================== 3.4e
+# THE OWNER'S "do them all": props held and handed about, cushions raced for, a rewind gone wrong, lines of light, the
+# everyone-partners' sticks and interviews - and the Keeper of Bonds. Beats new in 3.4e:
+#   ('prop', item, ticks, motion, x, y, z, scale[, 'size:j'])   something held (item: minecraft:cake, bm:tul_coin - the pack's
+#       own model - or 'doll:j', j's own doll) at x left / y up / z forward of them; motion: hold, flip (tossed up and caught),
+#       spin, over (over their head); 'size:j' scales it to j (SIZE)
+#   ('give', j, x, y, z)  the last prop, handed to j (-1: you)    ('pmove', motion)  the last prop moves another way    ('drop',)
+#   ('grab', j, part)     j's part (Leo's trident), snatched: in their mouth now       ('return', j, part)  given back
+#   ('seat', j, text)     onto a free cushion near you (beaten to it: another; none left - to j (-2: stay put) and say text,
+#                         {me} their own name)       ('rise',)  up off it
+#   ('back', j, ticks)    backing away from j, still facing it        ('circle', -1, ticks)  round you
+#   ('thread', j, k, ticks, 'r,g,b' | 'col:i')   a line of light from j to k (i's own colour)
+#   ('say', '@!hello')    one of its lines, backwards
+# A scene with cushions=N needs N free cushions near you (cmax: no more than that).
+H = (-0.4, 0.95, 0.3)         # (a hand: where a held thing sits)
+
+# ---- the first picks
+scene('doll_appraisal', ['cecil', 'any'], [
+    (0, 0, 'look', 1), (2, 0, 'say', 'Hold still, {other}. I\'m appraising you.'), (4, 0, 'g', 'point', 24), (6, 1, 'look', 0),
+    (26, 0, 'pxat', 'witch', 12, 0, 1.2, 0.7, 0.2), (26, 0, 'snd', 'minecraft:entity.illusioner.cast_spell', 1.4),
+    (28, 0, 'prop', 'doll:1', 190, 'spin', 0, 1.15, 0.75, 0.6),
+    (50, 1, 'face', 'surprised', 40), (52, 1, 'say', 'Is that... me?'),
+    (80, 0, 'g', 'sniff', 30), (82, 0, 'say', '(Cecil sniffs it, and squints)'), (84, 0, 'pmove', 'hold'),
+    (120, 0, 'say', 'Hm. The likeness is... adequate. Eight out of ten.'), (124, 0, 'g', 'tilt', 24),
+    (160, 0, 'say', 'The real one\'s a seven.'), (162, 0, 'face', 'smug', 40), (176, 1, 'say', 'HEY.'), (178, 1, 'g', 'lunge', 12),
+    (190, 0, 'drop'), (190, 0, 'pxat', 'witch', 16, 0, 1.2, 0.7, 0.25), (192, 0, 'say', '(and it\'s gone in a puff of purple smoke)')], weight=1.3)
+scene('coin_flip', ['tul', 'leo'], [
+    (0, 0, 'look', 1), (0, 1, 'look', 0), (2, 0, 'prop', 'bm:tul_coin', 330, 'hold', *H, 0.35),
+    (4, 0, 'say', 'Settle it with a coin, Leo. Heads, I win. Tails, you lose.'), (40, 1, 'say', 'Fine. Toss it.'),
+    (60, 0, 'g', 'throw', 16), (62, 0, 'pmove', 'flip'), (90, 0, 'face', 'smirk', 40), (92, 0, 'say', 'Heads! I win.'),
+    (126, 1, 'say', 'Wait. Say the rules again.'), (128, 1, 'g', 'tilt', 24),
+    (160, 0, 'say', 'Heads I win, tails you lose. I said it plain.'), (196, 1, 'face', 'angry', 40), (198, 1, 'say', 'That\'s - that isn\'t - REMATCH.'),
+    (200, 1, 'g', 'fist', 30), (204, 0, 'g', 'laugh', 24),
+    (240, 0, 'g', 'throw', 16), (242, 0, 'pmove', 'flip'), (270, 0, 'say', 'Tails! You lose.'), (300, 1, 'say', 'I\'m writing this down.'), (302, 1, 'g', 'shake', 16)],
+      weight=1.3)
+scene('cloche_trick', ['pistachio', 'chef'], [
+    (0, 0, 'look', 1), (0, 1, 'look', 0), (2, 0, 'say', 'Chef. A little something, from my kitchen.'), (4, 0, 'g', 'bow', 20),
+    (40, 0, 'hide', 'lid', 110), (40, 0, 'snd', 'minecraft:block.chain.place', 1.6), (42, 0, 'prop', 'minecraft:cake', 110, 'hold', -0.32, 0.72, 0.28, 0.35),
+    (44, 0, 'pxat', 'happy_villager', 6, -0.3, 0.9, 0.3, 0.15), (46, 0, 'say', 'Voila.'),
+    (70, 1, 'face', 'shock', 40), (72, 1, 'say', 'A CAKE? Under a cloche? In front of ME?'),
+    (110, 1, 'face', 'angry', 50), (112, 1, 'say', 'I AM cake! I am THE cake! This is an insult to cake!'), (114, 1, 'g', 'fist', 30),
+    (150, 0, 'drop'), (150, 0, 'show', 'lid'), (150, 0, 'snd', 'minecraft:block.chain.place', 1.3),
+    (152, 0, 'say', 'Then you\'ll appreciate the presentation. Kitchen\'s closed.'), (190, 1, 'say', 'Mamma mia...'), (192, 1, 'g', 'shake', 16)], weight=1.3)
+scene('cloche_reverse', ['pistachio', 'chef'], [
+    (0, 0, 'look', 1), (0, 1, 'look', 0), (2, 0, 'say', 'Chef. Tonight\'s special. Do take a look.'),
+    (40, 0, 'hide', 'lid', 110), (40, 0, 'snd', 'minecraft:block.chain.place', 1.6), (42, 0, 'prop', 'doll:1', 110, 'hold', -0.32, 0.78, 0.28, 0.35),
+    (46, 0, 'say', 'Voila. A tiny Chef. Served warm.'),
+    (70, 1, 'face', 'shock', 40), (72, 1, 'say', 'Is that ME? On a PLATTER?'), (74, 1, 'g', 'flinch', 14),
+    (110, 0, 'say', 'You did say you were cake.'), (112, 0, 'face', 'happy', 40),
+    (150, 0, 'drop'), (150, 0, 'show', 'lid'), (150, 0, 'snd', 'minecraft:block.chain.place', 1.3),
+    (152, 1, 'say', 'I need to sit down.'), (154, 1, 'g', 'shake', 16)], weight=1.0)
+scene('rewind_wrong', ['glitch', 'any'], [
+    (0, 0, 'look', 1), (2, 1, 'say', '@hello'), (30, 0, 'say', '"<< R3W1ND <<"'), (32, 0, 'g', 'spin', 16), (34, 0, 'px', 'electric_spark', 10),
+    (34, 1, 'pxat', 'electric_spark', 12, 0, 0.9, 0, 0.3), (36, 1, 'back', 0, 40), (40, 1, 'say', '@!hello'),
+    (80, 1, 'face', 'surprised', 40), (82, 1, 'say', '...Why did I just walk backwards? And what did I SAY?'),
+    (120, 0, 'say', '"UND0. UND0. H3H3H3"'), (122, 0, 'g', 'laugh', 24)], weight=1.3)
+scene('fire_and_ice_2', ['ashur', 'celi', 'leo'], [
+    (0, 0, 'look', 1), (0, 1, 'look', 0), (2, 0, 'say', 'Out of the way, Leo. Ice-elf and I have business.'), (20, 2, 'look', 0),
+    (40, 1, 'say', 'Stay right there, Leo. You make a lovely wall.'),
+    (70, 0, 'px', 'flame', 10), (70, 1, 'px', 'snowflake', 10), (72, 2, 'pxat', 'flame', 10, 0.35, 1.0, 0, 0.15), (72, 2, 'pxat', 'snowflake', 10, -0.35, 1.0, 0, 0.15),
+    (74, 2, 'g', 'shiver', 40), (76, 2, 'face', 'shock', 50),
+    (110, 2, 'say', 'Half of me is on fire. The other half is frozen.'), (112, 2, 'pxat', 'smoke', 8, 0.35, 1.4, 0, 0.1),
+    (150, 2, 'say', 'I\'d like a word. With both halves of you.'), (152, 2, 'face', 'angry', 50),
+    (186, 0, 'say', 'Sorry! Sorry.'), (188, 0, 'g', 'bow', 16), (200, 1, 'g', 'laugh', 24), (202, 1, 'say', 'Hold still. I\'m evening you out.'),
+    (206, 1, 'pxat', 'snowflake', 10, 0, 1.0, 0.5, 0.2)], weight=1.3)
+
+# ---- on the cushions
+scene('musical_cushions', ['any', 'any', 'any'], [
+    (0, 0, 'say', 'Musical cushions! When the music stops - SIT!'), (4, 0, 'g', 'cheer', 20),
+    (20, 0, 'circle', -1, 110), (20, 1, 'circle', -1, 110), (20, 2, 'circle', -1, 110),
+    (24, 0, 'snd', 'minecraft:block.note_block.harp', 1.0), (40, 0, 'snd', 'minecraft:block.note_block.harp', 1.19), (56, 0, 'snd', 'minecraft:block.note_block.harp', 1.33),
+    (72, 0, 'snd', 'minecraft:block.note_block.harp', 1.5), (88, 0, 'snd', 'minecraft:block.note_block.harp', 1.33), (104, 0, 'snd', 'minecraft:block.note_block.harp', 1.19),
+    (120, 0, 'snd', 'minecraft:block.note_block.harp', 1.0), (130, 0, 'snd', 'minecraft:block.note_block.bass', 0.6),
+    (132, 0, 'seat', -2, '(... {me} is left standing, and sulks)'), (132, 1, 'seat', -2, '(... {me} is left standing, and sulks)'),
+    (132, 2, 'seat', -2, '(... {me} is left standing, and sulks)'),
+    (200, 0, 'say', '@cheer'), (230, 1, 'say', '@cheer')], cushions=2, cmax=2, weight=1.6)
+scene('story_time', ['cecil', 'kettle'], [
+    (0, 0, 'seat', -2, ''), (4, 1, 'seat', 0, ''), (40, 0, 'look', 1), (40, 1, 'look', 0),
+    (44, 0, 'say', 'Gather round, Kettle. This is the tale of the Hollow King.'), (80, 1, 'say', 'Is it scary?'),
+    (110, 0, 'say', 'Terribly. He ate his own crown. Then he ate his own TEETH.'), (114, 0, 'face', 'smirk', 40), (120, 1, 'g', 'flinch', 14),
+    (160, 0, 'say', '...and on stormy nights, you can still hear him chewing.'), (164, 0, 'snd', 'minecraft:entity.zombie.ambient', 0.6),
+    (180, 1, 'face', 'shock', 50), (182, 1, 'g', 'shiver', 50), (210, 0, 'say', 'The end. Sleep well.'),
+    (240, 1, 'say', 'I\'m never sleeping again.')], cushions=1, weight=1.4)
+scene('story_time_gem', ['cecil', 'gem'], [
+    (0, 0, 'seat', -2, ''), (40, 0, 'look', 1), (40, 1, 'look', 0),
+    (44, 0, 'say', 'Gem. Draw this. A ghost, in a castle, and nobody remembers his name.'), (80, 1, 'say', '(the Gem draws: o.o)'),
+    (84, 1, 'sketch', 'ghost', 150, 0), (86, 1, 'g', 'spin', 20),
+    (110, 0, 'say', '...He wanders the halls. Forever. Saying "ooooo".'), (150, 0, 'say', 'Hm. He looks friendlier than I meant.'), (154, 0, 'g', 'tilt', 24),
+    (190, 1, 'say', '(the Gem draws the ghost a little hat: ^-^)'), (220, 0, 'say', '...Fine. He can stay.')], cushions=1, weight=1.3)
+scene('story_time_capshun', ['cecil', 'capshun'], [
+    (0, 0, 'seat', -2, ''), (4, 1, 'seat', 0, ''), (40, 0, 'look', 1), (40, 1, 'look', 0),
+    (44, 0, 'say', 'Once, there was a wizard more handsome than any king...'), (80, 1, 'say', '[narrates: "The wizard, it was clear, was Cecil."]'),
+    (116, 0, 'say', '...and the whole kingdom fell into the sea. Because of the wizard.'), (120, 0, 'face', 'smirk', 40),
+    (156, 1, 'say', '[narrates: "That is not how it happened."]'), (158, 1, 'g', 'scribble', 30), (194, 0, 'say', 'My story. My rules.'),
+    (230, 1, 'say', '[narrates: "Fin. Sort of."]')], cushions=1, weight=1.3)
+scene('nap_pile', ['henry', 'nia', 'bloo'], [
+    (0, 2, 'seat', -2, ''), (10, 0, 'seat', 2, ''), (14, 1, 'seat', 2, ''),
+    (50, 2, 'say', 'Hrrnh. ...Nap.'), (60, 0, 'g', 'nap', 220), (66, 1, 'g', 'nap', 220), (60, 0, 'face', 'sleepy', 200), (66, 1, 'face', 'sleepy', 200),
+    (70, 0, 'say', '(Henry curls up, nose under his tail)'), (90, 1, 'say', '(Nia flops onto Henry. Henry allows it.)'),
+    (120, 2, 'face', 'sleepy', 150), (122, 2, 'say', '(Bloo\'s eyes close. Something enormous starts to purr.)'), (126, 2, 'pxat', 'note', 3, 0, 1.6, 0, 0.3),
+    (200, 0, 'pxat', 'note', 2, 0, 0.6, 0, 0.2), (260, 1, 'say', '(... a small, contented snore)')], weight=1.5)
+
+# ---- the quick ones
+scene('gdoodle_trident', ['gdoodle', 'leo'], [
+    (0, 0, 'go', 1, 1.0), (24, 0, 'g', 'sniff', 20), (40, 0, 'grab', 1, 'trident'), (42, 0, 'say', '(HONK!)'), (44, 1, 'face', 'shock', 40),
+    (46, 1, 'say', 'HEY! That\'s MINE! Give it back!'), (60, 1, 'chase', 0, 150),
+    (120, 0, 'say', '(she runs in delighted circles, trident in her beak)'),
+    (216, 0, 'return', 1, 'trident'), (218, 0, 'say', '(she drops it at his feet. Honk.)'),
+    (240, 1, 'say', '...Thank you. Wipe your beak next time.'), (242, 1, 'g', 'shake', 16)], weight=1.3)
+scene('gdoodle_coin', ['gdoodle', 'tul'], [
+    (0, 1, 'prop', 'bm:tul_coin', 330, 'hold', *H, 0.35), (2, 1, 'say', 'Heads, I - '), (10, 1, 'g', 'throw', 16), (12, 1, 'pmove', 'flip'),
+    (24, 0, 'give', 0, 0, 1.3, 0.75), (26, 0, 'say', '(SNATCH. HONK.)'), (30, 1, 'face', 'fury', 40), (32, 1, 'say', 'You FEATHERED THIEF!'),
+    (50, 1, 'chase', 0, 150), (110, 1, 'say', 'That\'s pirate gold! Pirate! GOLD!'),
+    (206, 0, 'give', 1, *H), (208, 0, 'say', '(she gives it back. She has, however, licked it.)'),
+    (240, 1, 'say', '...Heads. I win. Obviously.')], weight=1.3)
+scene('staring_contest', ['fishy', 'bones'], [
+    (0, 0, 'look', 1), (0, 1, 'look', 0), (2, 0, 'say', 'A staring contest, Bones. First to blink loses. Begin!'), (6, 0, 'turn', 1), (8, 1, 'turn', 0),
+    (40, 0, 'face', 'serious', 120), (60, 1, 'pxat', 'bubble', 4, 0, 0.6, 0.3, 0.1), (90, 0, 'pxat', 'bubble', 3, 0, 1.4, 0.2, 0.1),
+    (130, 1, 'say', '(Bones blinks. Bones has never blinked before. Nobody knew he could.)'),
+    (150, 0, 'g', 'cheer', 24), (152, 0, 'say', 'HA! Splendid! A new exhibit: "The Blink".'), (190, 1, 'g', 'wag', 30)], weight=1.2)
+scene('staring_fish', ['fishy', 'bones'], [
+    (0, 0, 'look', 1), (0, 1, 'look', 0), (2, 0, 'say', 'A staring contest, Bones. First to look away loses. Begin!'), (6, 0, 'turn', 1), (8, 1, 'turn', 0),
+    (60, 0, 'prop', 'minecraft:tropical_fish', 100, 'hold', 1.6, 0.7, 1.2, 0.5), (62, 0, 'say', '(a fish swims lazily past)'),
+    (90, 1, 'look', 0), (92, 1, 'give', 1, 0, 0.45, 0.7), (100, 1, 'drop'), (100, 1, 'snd', 'minecraft:entity.generic.eat', 0.8),
+    (102, 1, 'say', '(CHOMP.)'), (130, 0, 'say', '...That counts as looking away.'), (132, 0, 'g', 'shake', 16), (160, 1, 'g', 'wag', 30)], weight=1.1)
+scene('tape_measure', ['dennis', 'demo'], [
+    (0, 0, 'go', 1, 1.2), (24, 0, 'look', 1), (26, 0, 'say', 'Hold still, big lad. Measuring you up for a suit of gold.'),
+    (30, 0, 'thread', 0, 1, 110, '1.0,0.85,0.2'), (32, 0, 'g', 'scribble', 60), (50, 1, 'look', 0), (52, 1, 'say', 'Why.'),
+    (90, 0, 'circle', 1, 60), (92, 0, 'say', 'Six foot... seven-ish... arms like tree trunks...'),
+    (156, 1, 'face', 'serious', 80), (158, 1, 'g', 'fist', 60), (160, 1, 'pxat', 'electric_spark', 16, -0.55, 2.0, 0.15, 0.3),
+    (162, 1, 'snd', 'minecraft:entity.lightning_bolt.impact', 2.0), (164, 1, 'say', '...Measure this.'),
+    (180, 0, 'g', 'flinch', 14), (182, 0, 'say', 'Right! Right. Medium it is.')], weight=1.2)
+scene('threats', ['omega', 'sovereign'], [
+    (0, 0, 'look', 1), (0, 1, 'look', 0), (2, 0, 'say', 'I have buried kings.'), (4, 0, 'px', 'soul', 3),
+    (36, 1, 'say', '"I have buried the sun."'), (38, 1, 'px', 'smoke', 5),
+    (70, 0, 'say', 'I have buried MORE kings.'), (72, 0, 'px', 'soul', 8), (74, 0, 'px', 'soul_fire_flame', 6),
+    (104, 1, 'say', '"I have buried - "'), (106, 1, 'px', 'large_smoke', 12), (108, 1, 'px', 'smoke', 14),
+    (120, 1, 'g', 'flinch', 12), (122, 1, 'say', '(the Dread Sovereign coughs out a small, sad cloud of smoke)'), (124, 1, 'px', 'poof', 8),
+    (160, 0, 'say', '...Bless you.'), (196, 1, 'say', '"...Thank you."')], weight=1.2)
+for _cat in ('henry', 'nia'):
+    scene(f'lullaby_{_cat}', ['neighbor', _cat], [
+        (0, 0, 'look', 1), (2, 0, 'say', '♪ Hush now, little whiskers, the moon\'s on the rise... ♪'),
+        (4, 0, 'snd', 'minecraft:block.note_block.harp', 0.8), (20, 0, 'snd', 'minecraft:block.note_block.harp', 1.0), (36, 0, 'snd', 'minecraft:block.note_block.harp', 0.9),
+        (10, 1, 'go', 0, 1.0, 0.35), (40, 1, 'face', 'sleepy', 120),
+        (60, 0, 'say', '♪ ...close your eyes, little whiskers... ♪'), (62, 0, 'snd', 'minecraft:block.note_block.harp', 0.7),
+        (70, 1, 'turn', 0), (70, 1, 'g', 'nap', 160), (72, 1, 'say', '(the cat falls asleep mid-step, one paw still in the air)'),
+        (120, 0, 'say', 'Works every time.'), (122, 0, 'g', 'laugh', 20)], when='night', weight=1.2)
+
+# ---- the trios
+scene('old_team_2', ['emma', 'celi', 'leo'], [
+    (0, 1, 'look', 2), (2, 1, 'g', 'tilt', 50), (24, 2, 'look', 1), (26, 2, 'face', 'blush', 100), (28, 2, 'say', '...What?'),
+    (50, 0, 'look', 1), (52, 0, 'face', 'smirk', 60), (54, 0, 'say', 'Leo and Celi, sitting in a tree...'), (56, 0, 'g', 'dance', 40),
+    (90, 1, 'look', 0), (92, 1, 'face', 'angry', 40), (94, 1, 'say', 'Emma.'),
+    (120, 2, 'say', 'There\'s no tree! Where is there a tree?!'), (122, 2, 'g', 'lookup', 30),
+    (150, 0, 'g', 'laugh', 30), (152, 0, 'say', 'K-I-S-S - '), (170, 1, 'g', 'swat', 12), (172, 0, 'g', 'flinch', 12), (174, 0, 'say', 'OW. Worth it.')], weight=1.5)
+scene('kw_third_try', ['kw', 'emma', 'apo'], [
+    (0, 0, 'look', 1), (2, 0, 'say', 'Third time\'s the charm. BOTH of you. At ONCE.'), (4, 0, 'pxat', 'electric_spark', 10, 0, 1.4, 0, 0.4),
+    (30, 1, 'look', 0), (30, 2, 'look', 0), (32, 1, 'say', 'Don\'t you DARE.'), (50, 2, 'face', 'smug', 40), (52, 2, 'say', 'Oh, let him try.'),
+    (80, 0, 'g', 'lunge', 12), (88, 0, 'hide', '*', 70), (88, 1, 'pxat', 'electric_spark', 24, 0, 1.0, 0, 0.5), (88, 2, 'pxat', 'electric_spark', 24, 0, 1.4, 0, 0.6),
+    (88, 1, 'snd', 'minecraft:entity.lightning_bolt.impact', 1.8), (90, 1, 'g', 'shiver', 40), (90, 2, 'g', 'shiver', 40),
+    (96, 0, 'say', '(KillerWatt splits in two, and crackles into both of them at once)'),
+    (130, 1, 'face', 'angry', 40), (132, 1, 'g', 'slap', 12), (134, 2, 'g', 'swat', 12),
+    (136, 0, 'show', '*'), (136, 0, 'fling', 1, 1.2), (136, 0, 'g', 'tumble', 18), (138, 1, 'pxat', 'flash{color:[0.6,1.0,0.4,1.0]}', 1, 0, 1, 0.4, 0),
+    (170, 0, 'say', 'Ow. Ow. Twice the ow.'), (174, 0, 'g', 'shiver', 20), (200, 1, 'say', 'Every. Single. Time.'), (220, 2, 'say', 'Hah. Again tomorrow?')], weight=1.2)
+scene('light_breaks', ['leo', 'tul', 'lightbringer'], [
+    (0, 0, 'look', 1), (0, 1, 'look', 0), (2, 1, 'say', 'Say that again, Leo. I dare you.'), (4, 1, 'face', 'sneer', 40),
+    (36, 0, 'say', 'Gladly. You\'re a coward and a - '), (38, 0, 'g', 'point', 30), (40, 1, 'g', 'aim', 120), (42, 0, 'g', 'block', 120),
+    (50, 2, 'look', 0), (52, 2, 'pxat', 'flash{color:[1.0,0.95,0.7,1.0]}', 1, 0, 1.5, 0.4, 0), (52, 2, 'px', 'end_rod', 20),
+    (54, 2, 'snd', 'minecraft:block.beacon.activate', 1.6), (56, 0, 'face', 'shock', 60), (56, 1, 'face', 'shock', 60),
+    (60, 2, 'say', 'ENOUGH.'), (100, 2, 'say', 'The Light is tired of you both. Put. It. Down.'),
+    (140, 0, 'say', 'He started it.'), (140, 1, 'say', 'He started it.'), (176, 2, 'say', 'And I am finishing it.'), (178, 2, 'g', 'bow', 20),
+    (204, 0, 'look', 1), (204, 1, 'look', 0), (206, 1, 'g', 'shake', 16)], weight=1.2)
+
+# ---- the everyone-partners' extras
+scene('bender_stick', ['bender', 'any'], [
+    (0, 0, 'prop', 'minecraft:stick', 220, 'hold', 0, 0.5, 0.62, 0.8, 'size:1'), (2, 0, 'go', 1, 1.1),
+    (30, 0, 'say', '(Bender trots up with a stick - just {other}-sized)'), (32, 0, 'g', 'wag', 40), (34, 1, 'look', 0),
+    (60, 0, 'give', 1, *H), (62, 0, 'g', 'playbow', 30), (64, 1, 'say', '@stick'), (66, 1, 'g', 'catch', 14),
+    (110, 0, 'g', 'wag', 50)], weight=1.2)
+scene('capshun_interview', ['capshun', 'any'], [
+    (0, 0, 'go', 1, 1.6), (26, 0, 'look', 1), (28, 0, 'say', '[Mr. Capshun narrates: "{other}, in your own words. What\'s it like, following {you} around?"]'),
+    (30, 0, 'g', 'point', 30), (60, 1, 'look', 0), (62, 1, 'say', '@interview'),
+    (110, 0, 'g', 'scribble', 40), (112, 0, 'say', '[narrates: "Riveting stuff."]')], weight=1.2)
+
+# ---- the Keeper of Bonds: its threads
+scene('keeper_ties', ['keeper', 'any'], [
+    (0, 0, 'look', 1), (2, 0, 'say', 'Hold still, {other}. Your thread to {you} has come loose.'), (6, 1, 'look', 0),
+    (30, 0, 'g', 'weave', 90), (34, 0, 'thread', 1, -1, 120, 'col:1'), (36, 0, 'px', 'end_rod', 8),
+    (70, 0, 'say', '...There. Tied. Brighter than yesterday.'), (100, 1, 'say', '@pet'), (130, 0, 'g', 'spread', 40)], weight=1.3)
+scene('keeper_knot', ['keeper', 'any', 'any'], [
+    (0, 0, 'look', 1), (2, 0, 'say', 'You two. Hold out your hands.'), (6, 1, 'look', 0), (6, 2, 'look', 0),
+    (30, 0, 'g', 'weave', 90), (34, 0, 'thread', 1, 2, 150, 'col:1'), (36, 0, 'thread', 2, 1, 150, 'col:2'), (40, 0, 'px', 'end_rod', 10),
+    (70, 0, 'say', 'There. A double knot. You\'re stuck with each other now.'),
+    (110, 1, 'look', 2), (110, 2, 'look', 1), (112, 1, 'say', '@hello'), (150, 2, 'g', 'laugh', 24)], weight=1.2)
+scene('keeper_counts', ['keeper', 'any'], [
+    (0, 0, 'g', 'spread', 60), (2, 0, 'say', '(the motes slow round the Keeper - and one of them glows {other}\'s colour)'), (6, 0, 'px', 'end_rod', 12),
+    (40, 1, 'look', 0), (44, 0, 'look', 1), (46, 0, 'say', 'That one\'s yours, {other}. It\'s grown since you met {you}.'),
+    (80, 1, 'say', '@hello'), (110, 0, 'g', 'weave', 50)], weight=1.1)
+scene('keeper_bender', ['keeper', 'bender'], [
+    (0, 1, 'circle', 0, 100), (2, 1, 'say', '(Bender chases a mote round and round the Keeper, tail going like mad)'), (4, 0, 'g', 'spread', 50),
+    (60, 0, 'say', 'Yes, that one\'s yours. The brightest gold in the whole loom.'),
+    (110, 0, 'look', 1), (112, 0, 'g', 'weave', 50), (114, 0, 'thread', 0, 1, 60, '1.0,0.8,0.4'),
+    (116, 0, 'say', '(it ties a loose thread round his collar, in a little bow)'), (150, 1, 'g', 'sit', 60), (152, 1, 'say', '(Bender sits very straight. He is so proud.)')],
+      weight=1.4)
+scene('keeper_capshun', ['keeper', 'capshun'], [
+    (0, 1, 'look', 0), (2, 1, 'say', '[Mr. Capshun narrates: "And at the end of every story, a loom - and every thread of it, a friend."]'),
+    (40, 0, 'look', 1), (42, 0, 'say', 'You tell it well. I only weave it.'), (44, 0, 'g', 'weave', 50),
+    (90, 1, 'say', '[narrates: "He tried to count the threads. He lost count. He started again, happily."]'), (92, 1, 'g', 'scribble', 40),
+    (130, 0, 'say', 'Fifty. Fifty-one, now - counting me.'), (132, 0, 'g', 'spread', 40)], weight=1.4)
+scene('keeper_emma', ['keeper', 'emma'], [
+    (0, 1, 'look', 0), (2, 1, 'say', 'Keeper! Which one\'s mine? Which mote?'), (4, 1, 'g', 'hop', 12),
+    (30, 0, 'say', 'The pink one. It never sits still.'), (32, 0, 'g', 'spread', 40), (34, 0, 'thread', 0, 1, 80, 'col:1'),
+    (70, 1, 'face', 'happy', 50), (72, 1, 'say', 'It\'s just like me!'), (74, 1, 'g', 'spin', 20),
+    (110, 0, 'say', 'Exactly like you.')], weight=1.2)

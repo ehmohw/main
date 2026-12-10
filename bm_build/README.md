@@ -1,4 +1,4 @@
-# Black Market — v3.4d (Java 26.4)
+# Black Market — v3.4e (Java 26.4)
 
 The Black Market now ships as **one complete pack, boss dungeons included** (the old "Phase 2 TEST" build is the main version). This README covers the market and the world; `README_PHASE2.md` covers the seven boss dungeons and the Hollow King's gear.
 
@@ -20,6 +20,48 @@ A data pack + resource pack. No mods required, and it works alongside Fabric.
 New structures only generate in **chunks that haven't been explored yet**. Fly out to fresh land, or use the admin commands below to place one for testing.
 
 Without the resource pack, the tokens, keys, hats and rats show as missing textures. Everything still works.
+
+## New in 3.4e: thirty new scenes, and the Keeper of Bonds comes alive
+
+Still Minecraft Java 26.4; a drop-in update over 3.4d. Everything here needs the Companion mod.
+
+**The Keeper of Bonds** is now part of follower life:
+- **Idle:** its two rings of motes tip and settle, its six wings breathe open and shut, and the loom at its heart sways.
+  Now and then it works an unseen loom, or spreads its wings wide in a shower of light.
+- **Lines:** its own lines for weather, gifts, petting, fights and more. It loves string and hates shears.
+- **Scenes:**
+  - It ties a thread of light between you and another follower.
+  - It double-knots two followers together.
+  - It counts the motes and finds someone's.
+  - It ties Bender a little bow.
+  - It talks stories with Mr. Capshun.
+  - It tells Emma which mote is hers.
+
+**New scenes:**
+- **Props:**
+  - Cecil conjures someone's own doll and appraises it.
+  - Tullius flips his coin: heads he wins, tails you lose.
+  - Pistachio lifts the cloche on a cake, and the Chef is outraged. Or he lifts it on a tiny Chef doll.
+- **Rewind gone wrong:** the Glitch rewinds someone. They walk backwards and say their line backwards.
+- **Fire and ice, again:** Leo ends up between Ashur and Celi, half singed and half frosted.
+- **On cushions:**
+  - **Musical cushions:** three followers and only two free cushions. The one left standing sulks.
+  - **Story time:** Cecil tells Kettle a grim story. With the Gem of Creativity instead, it sketches the ghost. With Mr.
+    Capshun instead, he "corrects" the story.
+  - **Nap pile:** Henry, Nia and Bloo pile onto the cushions, or onto each other.
+- **Quick ones:**
+  - The Golden Doodle steals Leo's trident, or Tullius's coin mid-flip, and gets chased.
+  - Fishy and Bones have a staring contest.
+  - Dennis measures Democratus for a suit of gold.
+  - Omega and the Dread Sovereign trade threats until somebody coughs.
+  - The Neighbor sings Henry or Nia to sleep (at night).
+- **Trios:**
+  - The old team again: Emma teases Leo and Celi.
+  - KillerWatt tries possessing Emma and Apophiss at once.
+  - The Lightbringer breaks up Leo and Tullius.
+- **The everyone-partners:**
+  - Bender brings every follower a stick sized to them: a twig for Nia, a log for Bloo.
+  - Mr. Capshun interviews every follower, and each answers in its own words.
 
 ## New in 3.4d: Cecil sits too
 

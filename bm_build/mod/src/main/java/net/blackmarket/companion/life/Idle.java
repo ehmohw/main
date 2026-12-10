@@ -88,6 +88,8 @@ final class Idle {
 				Life.gesture(st.f, "nap", 900, -1);
 				Life.face(st.f, st.r, "sleepy", 300);
 				Life.say(st, "sun", null, false);
+			} else if (r < 0.0235 && st.r.j.has("moves")) {                            // 3.4e: one of its own idle moves (the Keeper's weaving, its wings)
+				move(st);
 			}
 		}
 		// a thought aloud
@@ -99,6 +101,19 @@ final class Idle {
 				if (Life.chance(0.5)) Life.gesture(st.f, Life.chance(0.5) ? "tilt" : "nod", 16, -1);
 			}
 		}
+	}
+
+	/** 3.4e: one of its own idle moves (roster "moves": gesture, ticks, particle, count, a line, the particles' height) */
+	static boolean move(Life.S st) {
+		if (!st.r.j.has("moves")) return false;
+		var mv = st.r.j.getAsJsonArray("moves");
+		var m = mv.get(ThreadLocalRandom.current().nextInt(mv.size())).getAsJsonArray();
+		Life.gesture(st.f, m.get(0).getAsString(), m.get(1).getAsInt(), -1);
+		if (m.size() > 2 && !m.get(2).getAsString().isEmpty())
+			Life.at(st.f, "particle minecraft:" + m.get(2).getAsString() + " ~ ~" + String.format(java.util.Locale.ROOT, "%.2f", m.size() > 5 ? m.get(5).getAsDouble() : st.f.getBbHeight() * 0.9)
+				+ " ~ 0.5 0.4 0.5 0.01 " + (m.size() > 3 ? m.get(3).getAsInt() : 8));
+		if (m.size() > 4 && !m.get(4).getAsString().isEmpty() && Life.chance(0.4)) Life.say(st, m.get(4).getAsString(), null, false);
+		return true;
 	}
 
 	/** a standable spot near c (a random one) */

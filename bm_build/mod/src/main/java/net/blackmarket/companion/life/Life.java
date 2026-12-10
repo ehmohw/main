@@ -435,4 +435,10 @@ public final class Life {
 		String why = Scenes.force(p, name);
 		return why == null ? "Playing " + name : "Can't play " + name + ": " + why;
 	}
+
+	/** 3.4e: (the test hook) one of key's own idle moves, now */
+	public static String move(ServerPlayer p, String key) {
+		for (S st : crew(p)) if (st.r.key.equals(key)) return Idle.move(st) ? "Moving " + key : "No moves of its own: " + key;
+		return "Not out: " + key;
+	}
 }

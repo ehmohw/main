@@ -40,6 +40,10 @@ final class Scenes {
 		final java.util.Set<String> hidden = new java.util.HashSet<>();   // ("a:role" - shown again when it ends)
 		final Map<Integer, Integer> turns = new HashMap<>();             // (a -> who it keeps its body turned to: -1 you)
 		int waitA = -1, waitUntil, pausedFor;
+		// 3.4e
+		final List<Object[]> seats = new ArrayList<>();    // {a, fallback j, text if none} - headed for a cushion
+		final List<int[]> grabs = new ArrayList<>();       // {a (has it), j (it's theirs)} with the part in hidden
+		final List<Object[]> threads = new ArrayList<>();  // {j, k, until, "r,g,b"} - a line of light between two of them
 
 		Run(String name, Life.S[] cast, JsonArray beats, ServerPlayer owner) {
 			this.name = name; this.cast = cast; this.beats = beats; this.owner = owner;
@@ -73,6 +77,8 @@ final class Scenes {
 			for (Props.Prop p : props) p.discard();
 			for (String h : hidden) { String[] k = h.split(":", 2); Life.gesture(cast[Integer.parseInt(k[0])].f, "show:" + k[1], 0, -1); }
 			for (int[] f : fetches) if (f[3] < 2) { Life.S c = cast[f[0]]; c.carried = ItemStack.EMPTY; Life.carry(c.f, ItemStack.EMPTY); }
+			for (int[] g : grabs) { Life.S c = cast[g[0]]; c.carried = ItemStack.EMPTY; Life.carry(c.f, ItemStack.EMPTY); }
+			grabs.clear();
 		}
 
 		net.minecraft.world.entity.Entity who(int j) { return j < 0 ? owner : cast[j].f; }
@@ -81,7 +87,7 @@ final class Scenes {
 		String other(int a) { return cast[(a + 1) % cast.length].r.name; }
 
 		void step() {
-			for (Life.S c : cast) if (c.scene != this || !c.f.isAlive() || Life.held(c) || c.f.getTarget() != null) {
+			for (Life.S c : cast) if (c.scene != this || !c.f.isAlive() || Life.held(c) && c.cushion == null || c.f.getTarget() != null) {
 				abort(c.r.key + (c.scene != this ? " left it" : !c.f.isAlive() ? " gone" : Life.held(c) ? " held" : " fighting")); return; }
 			// (the pack posing one of them for a moment - its own idle move, a jolt: the scene waits for it, 10 s at most)
 			boolean posed = false;
@@ -104,7 +110,7 @@ final class Scenes {
 				gathered = true; start = Life.now;
 				for (Life.S c : cast) { c.moveTo = null; c.moveToE = null; c.f.getNavigation().stop(); }
 			}
-			fetches(); turns();
+			fetches(); turns(); seats(); threads();
 			if (waitA >= 0) {                                // (held till the fetch is done)
 				boolean pending = false;
 				for (int[] f : fetches) if (f[0] == waitA && f[3] < 2) pending = true;
@@ -126,14 +132,17 @@ final class Scenes {
 				case "say" -> {
 					String text = b.get(3).getAsString();
 					Map<String, String> fill = new HashMap<>();
-					fill.put("other", other(a)); fill.put("you", owner.getName().getString());
-					if (text.startsWith("@")) text = Speech.pick(c.r, text.substring(1), fill);
+					fill.put("other", other(a)); fill.put("you", owner.getName().getString()); fill.put("me", c.r.name);
+					boolean rev = text.startsWith("@!");                 // (3.4e: one of its lines, backwards - the Glitch's rewind gone wrong)
+					if (rev) { text = Speech.pick(c.r, text.substring(2), fill); if (text != null) text = new StringBuilder(text).reverse().toString(); }
+					else if (text.startsWith("@")) text = Speech.pick(c.r, text.substring(1), fill);
 					else text = Speech.fill(text, fill);
 					if (text != null) Life.sayText(c, text);
 				}
 				case "face" -> Life.face(c.f, c.r, b.get(3).getAsString(), b.get(4).getAsInt());
 				case "g" -> Life.gesture(c.f, b.get(3).getAsString(), b.get(4).getAsInt(), c.lookId);
 				case "go" -> { turns.remove(a); Life.go(c, cast[b.get(3).getAsInt()].f, b.get(4).getAsDouble(), b.size() > 5 ? b.get(5).getAsDouble() : 0.9); }
+				case "back" -> moves.add(new int[] { 2, a, b.get(3).getAsInt(), Life.now + b.get(4).getAsInt() });
 				case "chase" -> moves.add(new int[] { 0, a, b.get(3).getAsInt(), Life.now + b.get(4).getAsInt() });
 				case "circle" -> moves.add(new int[] { 1, a, b.get(3).getAsInt(), Life.now + b.get(4).getAsInt() });
 				case "px" -> Life.particles(c.f, "minecraft:" + b.get(3).getAsString(), b.get(4).getAsInt());
@@ -170,7 +179,120 @@ final class Scenes {
 					Props.Prop p = Props.sketch(c, b.get(3).getAsString(), b.get(4).getAsInt(), who(b.get(5).getAsInt()));
 					if (p != null) props.add(p);
 				}
+				// 3.4e
+				case "prop" -> {                                   // ('prop', item, ticks, motion, x, y, z, scale[, "size:j"])  item "doll:j": j's own doll
+					String item = b.get(3).getAsString();
+					if (item.startsWith("doll:")) { Life.S d = cast[Integer.parseInt(item.substring(5))]; item = d.r.j.has("doll") ? d.r.j.get("doll").getAsString() : "minecraft:totem_of_undying"; }
+					double sc = b.get(9).getAsDouble();
+					if (b.size() > 10 && b.get(10).getAsString().startsWith("size:")) sc *= size(cast[Integer.parseInt(b.get(10).getAsString().substring(5))]);
+					Props.Prop p = Props.held(c.f, item, b.get(4).getAsInt(), b.get(5).getAsString(),
+						new Vec3(b.get(6).getAsDouble(), b.get(7).getAsDouble(), b.get(8).getAsDouble()), sc);
+					if (p != null) props.add(p);
+				}
+				case "give" -> {                                   // ('give', j, x, y, z)  the last prop, to j (-1: you)
+					Props.Prop p = last();
+					if (p != null) { Props.give(p, who(b.get(3).getAsInt()), new Vec3(b.get(4).getAsDouble(), b.get(5).getAsDouble(), b.get(6).getAsDouble()));
+						p.motion = "hold"; }
+				}
+				case "drop" -> { Props.Prop p = last(); if (p != null) { Life.at(p.e, "particle minecraft:poof ~ ~ ~ 0.1 0.1 0.1 0.01 4"); p.discard(); } }
+				case "pmove" -> { Props.Prop p = last(); if (p != null) { p.motion = b.get(3).getAsString(); p.t0 = Life.now; p.dur = Math.max(p.dur, 24); } }
+				case "grab" -> {                                   // ('grab', j, part)  snatched off j: it's in a's mouth now
+					Life.S j = cast[b.get(3).getAsInt()];
+					String part = b.get(4).getAsString();
+					ItemStack it = Props.part(j, part);
+					if (it.isEmpty()) break;
+					hidden.add(b.get(3).getAsInt() + ":" + part); Life.gesture(j.f, "hide:" + part, 2400, -1);
+					c.carried = it; Life.carry(c.f, it);
+					grabs.add(new int[] { a, b.get(3).getAsInt() });
+					Life.at(c.f, "playsound minecraft:entity.item.pickup neutral @a ~ ~ ~ 0.8 1.2");
+				}
+				case "return" -> {                                 // ('return', j, part)  given back
+					int jj = b.get(3).getAsInt(); String part = b.get(4).getAsString();
+					grabs.removeIf(g -> g[0] == a && g[1] == jj);
+					c.carried = ItemStack.EMPTY; Life.carry(c.f, ItemStack.EMPTY);
+					hidden.remove(jj + ":" + part); Life.gesture(cast[jj].f, "show:" + part, 0, -1);
+					Life.gesture(cast[jj].f, "catch", 14, c.f.getId());
+				}
+				case "seat" -> {                                   // ('seat', j, text)  onto a free cushion; none: to j (-2: stay), and text
+					int jj = b.get(3).getAsInt(); String text = b.size() > 4 ? b.get(4).getAsString() : "";
+					seats.removeIf(o -> (int) o[0] == a);
+					if (!Cushions.sits(c) || !(c.f.level() instanceof net.minecraft.server.level.ServerLevel level)) { noSeat(a, jj, text); break; }
+					var cu = Cushions.free(level, owner.position(), 8, java.util.Arrays.asList(cast));
+					if (cu == null) { noSeat(a, jj, text); break; }
+					turns.remove(a);
+					c.cushion = cu; c.stage = 0; Life.go(c, cu, 1.5, 1.15);
+					seats.add(new Object[] { a, jj, text });
+				}
+				case "rise" -> {
+					seats.removeIf(o -> (int) o[0] == a);
+					if (c.cushion != null) { c.cushion = null; c.f.setOrderedToSit(false); c.f.setInSittingPose(false); Cushions.off(c.f); }
+				}
+				case "thread" -> {                                 // ('thread', j, k, ticks, "r,g,b" | "col:i")  i's own colour
+					String col = b.get(6).getAsString();
+					if (col.startsWith("col:")) { int rgb = cast[Integer.parseInt(col.substring(4))].r.col;
+						col = String.format(java.util.Locale.ROOT, "%.2f,%.2f,%.2f", (rgb >> 16 & 255) / 255f, (rgb >> 8 & 255) / 255f, (rgb & 255) / 255f); }
+					threads.add(new Object[] { b.get(3).getAsInt(), b.get(4).getAsInt(), Life.now + b.get(5).getAsInt(), col });
+					Life.at(c.f, "playsound minecraft:block.amethyst_block.resonate neutral @a ~ ~ ~ 0.7 1.5");
+				}
 				default -> {}
+			}
+		}
+
+		Props.Prop last() { for (int i = props.size() - 1; i >= 0; i--) if (props.get(i).holder != null && !props.get(i).done) return props.get(i); return null; }
+
+		/** how big someone is (life_lines' SIZE: Bender's sticks) */
+		static double size(Life.S s) { return s.r.j.has("size") ? s.r.j.get("size").getAsDouble() : 1; }
+
+		void noSeat(int a, int j, String text) {
+			Life.S c = cast[a];
+			if (j > -2) Life.go(c, who(j).position(), 0.9, 1.0);
+			if (!text.isEmpty()) {
+				Map<String, String> fill = new HashMap<>();
+				fill.put("other", other(a)); fill.put("you", owner.getName().getString()); fill.put("me", c.r.name);
+				Life.sayText(c, Speech.fill(text, fill));
+			}
+		}
+
+		/** the ones headed for a cushion: on it when beside it; beaten to it - another, or none left */
+		void seats() {
+			for (var it = seats.iterator(); it.hasNext(); ) {
+				Object[] o = it.next();
+				int a = (int) o[0];
+				Life.S c = cast[a];
+				var cu = c.cushion;
+				if (cu == null) { it.remove(); continue; }
+				if (c.f.getVehicle() == cu) { it.remove(); continue; }
+				boolean taken = !cu.isAlive() || !cu.getPassengers().isEmpty();
+				if (taken) {
+					var other = c.f.level() instanceof net.minecraft.server.level.ServerLevel level ? Cushions.free(level, owner.position(), 8, java.util.List.of()) : null;
+					if (other != null) { c.cushion = other; Life.go(c, other, 1.5, 1.15); continue; }
+					c.cushion = null; it.remove();
+					Life.gesture(c.f, "shake", 16, -1);
+					noSeat(a, (int) o[1], (String) o[2]);
+					continue;
+				}
+				if (c.f.position().distanceTo(cu.position()) < 1.6 && Cushions.mount(c.f, cu)) {
+					c.stage = 1; c.moveTo = null; c.moveToE = null; c.f.getNavigation().stop();
+					it.remove();
+				}
+			}
+		}
+
+		/** the lines of light (the Keeper's threads; Dennis's tape) */
+		void threads() {
+			threads.removeIf(o -> Life.now > (int) o[2]);
+			if (Life.now % 2 != 0) return;
+			for (Object[] o : threads) {
+				var a = who((int) o[0]); var b = who((int) o[1]);
+				Vec3 p = a.position().add(0, a.getBbHeight() * 0.65, 0), q = b.position().add(0, b.getBbHeight() * 0.65, 0);
+				double len = p.distanceTo(q);
+				int n = (int) Math.min(24, Math.max(4, len * 5));
+				StringBuilder cmd = new StringBuilder();
+				for (int i = 0; i <= n; i++) {
+					double u = i / (double) n;
+					Vec3 x = p.add(q.subtract(p).scale(u)).add(0, -0.25 * Math.sin(Math.PI * u), 0);   // (a little slack in it)
+					Life.at(a, String.format(java.util.Locale.ROOT, "particle minecraft:dust{color:[%s],scale:0.5} %.3f %.3f %.3f 0 0 0 0 1", o[3], x.x, x.y, x.z));
+				}
 			}
 		}
 
@@ -221,8 +343,24 @@ final class Scenes {
 		/** the chases (a after b, b running off - kept near you) and the circling (a round b) */
 		void moves(int t) {
 			moves.removeIf(m -> {
-				Life.S a = cast[m[1]], b = cast[m[2]];
-				if (Life.now > m[3]) { a.moveTo = null; a.moveToE = null; if (m[0] == 0) { b.moveTo = null; b.moveToE = null; } return true; }
+				Life.S a = cast[m[1]], b = m[2] < 0 ? null : cast[m[2]];
+				if (Life.now > m[3]) { a.moveTo = null; a.moveToE = null; if (m[0] == 0 && b != null) { b.moveTo = null; b.moveToE = null; } return true; }
+				if (m[0] == 2) {                                   // backing off from j, still facing it
+					net.minecraft.world.entity.Entity j = who(m[2]);
+					Vec3 d = a.f.position().subtract(j.position()).multiply(1, 0, 1);
+					if (d.lengthSqr() < 0.01) d = new Vec3(0, 0, 1);
+					d = d.normalize();
+					a.moveTo = null; a.moveToE = null; a.f.getNavigation().stop();
+					float yaw = (float) Math.toDegrees(Math.atan2(d.x, -d.z));
+					a.f.setYRot(yaw); a.f.setYBodyRot(yaw); a.f.setYHeadRot(yaw);
+					if (a.f.onGround() || a.r.kind.equals("float")) { a.f.setDeltaMovement(d.x * 0.09, a.f.getDeltaMovement().y, d.z * 0.09); a.f.needsSync = true; }
+					return false;
+				}
+				if (b == null) {                                   // (circling you)
+					double ang = (Life.now % 120) / 120.0 * Math.PI * 2 + m[1] * Math.PI * 2 / cast.length;
+					Life.go(a, owner.position().add(Math.cos(ang) * 2.6, 0, Math.sin(ang) * 2.6), 0.6, 1.1);
+					return false;
+				}
 				if (m[0] == 0) {
 					Life.go(a, b.f, 1.0, 1.3);
 					if (b.moveTo == null || b.arrived || b.f.distanceTo(a.f) < 2.5) {
@@ -270,9 +408,10 @@ final class Scenes {
 		double total = 0;
 		for (JsonObject sc : Roster.SCENES) {
 			String name = sc.get("name").getAsString(), when = sc.has("when") ? sc.get("when").getAsString() : "idle";
-			if (when.equals("day") && !day || when.equals("cold") && !pp.cold) continue;
+			if (when.equals("day") && !day || when.equals("cold") && !pp.cold || when.equals("night") && (t < 13000 || t > 23000)) continue;
 			Integer at = pp.sceneAt.get(name);
 			if (at != null && Life.now - at < 12000) continue;
+			if (sc.has("cushions") && !cushionsFit(p, sc)) continue;
 			Life.S[] cast = cast(sc.getAsJsonArray("who"), free);
 			if (cast == null) continue;
 			double w = sc.has("weight") ? sc.get("weight").getAsDouble() : 1;
@@ -289,6 +428,15 @@ final class Scenes {
 			return play(p, pp, sc, (Life.S[]) f[1]);
 		}
 		return false;
+	}
+
+	/** 3.4e: a cushion scene needs its cushions free near you (musical cushions: one fewer than them, exactly) */
+	static boolean cushionsFit(ServerPlayer p, JsonObject sc) {
+		int n = 0;
+		for (var cu : p.level().getEntitiesOfClass(net.minecraft.world.entity.decoration.Cushion.class, p.getBoundingBox().inflate(8, 2, 8)))
+			if (cu.isAlive() && cu.getPassengers().isEmpty()) n++;
+		int min = sc.get("cushions").getAsInt(), max = sc.has("cmax") ? sc.get("cmax").getAsInt() : 99;
+		return n >= min && n <= max;
 	}
 
 	static boolean play(ServerPlayer p, Life.P pp, JsonObject sc, Life.S[] cast) {

@@ -35,6 +35,9 @@ final class Props {
 		String sketch;                                  // (a sketch: its kind; and who it's for)
 		Entity aud;
 		String cur = "";
+		// 3.4e: a held prop (a doll, a coin, a cake, a stick): it follows its holder - at off (x left, y up, z forward), or
+		// tossed up and caught (flip), turning (spin), over their head (over); handed on (give) it flies across to the new one
+		Entity holder; Vec3 off; String motion; Entity was; int gaveAt = -1000; float spin;
 
 		void discard() {
 			if (e != null && !e.isRemoved()) e.discard();
@@ -82,6 +85,70 @@ final class Props {
 		return p;
 	}
 
+	/** 3.4e: the item c's part shows (Leo's trident, off his model), or EMPTY */
+	static ItemStack part(Life.S c, String part) {
+		Display.ItemDisplay held = null; double bd = 1e9;
+		for (Display.ItemDisplay d : c.f.level().getEntitiesOfClass(Display.ItemDisplay.class, c.f.getBoundingBox().inflate(3), x -> x.entityTags().contains(c.r.pre + part))) {
+			double dd = d.distanceToSqr(c.f);
+			if (dd < bd) { bd = dd; held = d; }
+		}
+		return held == null ? ItemStack.EMPTY : held.getSlot(0).get().copy();
+	}
+
+	/** item: an item id (minecraft:cake), or a model of the pack's own (bm:tul_coin - shown on paper) */
+	static ItemStack stack(String item) {
+		if (item.startsWith("bm:")) {
+			ItemStack it = new ItemStack(Items.PAPER);
+			it.set(DataComponents.ITEM_MODEL, Identifier.parse(item));
+			return it;
+		}
+		var i = net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(Identifier.parse(item));
+		return new ItemStack(i.isPresent() ? i.get() : Items.PAPER);
+	}
+
+	/** 3.4e: item held by holder, at off, moving as motion says, for ticks (the scene's end clears it sooner) */
+	static Prop held(Entity holder, String item, int ticks, String motion, Vec3 off, double scale) {
+		ServerLevel level = (ServerLevel) holder.level();
+		Prop p = new Prop();
+		p.holder = holder; p.off = off; p.motion = motion; p.item = stack(item);
+		p.t0 = Life.now; p.dur = Math.max(10, ticks);
+		p.from = at(p, 0);
+		String sc = String.format(java.util.Locale.ROOT, "%.2ff", scale);
+		p.e = spawn(level, p.from, "teleport_duration:2,item_display:\"fixed\",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:["
+			+ sc + "," + sc + "," + sc + "]}");
+		if (p.e == null) return null;
+		p.e.getSlot(0).set(p.item.copy());
+		Life.at(p.e, "particle minecraft:poof ~ ~ ~ 0.1 0.1 0.1 0.01 3");
+		ALL.add(p);
+		return p;
+	}
+
+	/** where a held prop is now (its holder's off, turned with the holder's body) */
+	static Vec3 at(Prop p, int el) {
+		Entity h = p.holder;
+		float yaw = h instanceof net.minecraft.world.entity.LivingEntity le ? le.yBodyRot : h.getYRot();
+		Vec3 o = p.off;
+		if (p.motion.equals("over")) o = new Vec3(0, h.getBbHeight() + 0.55 + 0.05 * Math.sin(el * 0.2), 0);
+		Vec3 w = o.yRot((float) Math.toRadians(-yaw));
+		Vec3 here = h.position().add(w);
+		if (p.motion.equals("flip")) {                                  // (up, turning over and over, and caught - the first 24 ticks)
+			double u = Math.min(1, el / 24.0);
+			here = here.add(0, 2.4 * 4 * u * (1 - u), 0);
+		}
+		if (p.was != null && Life.now - p.gaveAt < 10) {               // (handed on: across from the last one)
+			double u = (Life.now - p.gaveAt) / 10.0;
+			Vec3 from = p.was.position().add(0, p.was.getBbHeight() * 0.6, 0);
+			here = from.add(here.subtract(from).scale(u)).add(0, 0.6 * Math.sin(Math.PI * u), 0);
+		}
+		return here;
+	}
+
+	/** onto someone else (or you) */
+	static void give(Prop p, Entity to, Vec3 off) {
+		if (p.holder == null) return;
+		p.was = p.holder; p.gaveAt = Life.now; p.holder = to; p.off = off;
+	}
+
 	/** the Gem's drawing, for aud: kind duck, capshun, butterfly or crown */
 	static Prop sketch(Life.S c, String kind, int ticks, Entity aud) {
 		ServerLevel level = (ServerLevel) c.f.level();
@@ -113,6 +180,16 @@ final class Props {
 		if (p.done) return;
 		if (p.e == null || p.e.isRemoved()) { p.done = true; return; }
 		int el = Life.now - p.t0;
+		if (p.holder != null) {
+			if (el >= p.dur || !p.holder.isAlive()) { Life.at(p.e, "particle minecraft:poof ~ ~ ~ 0.1 0.1 0.1 0.01 4"); p.discard(); return; }
+			float yaw = p.holder instanceof net.minecraft.world.entity.LivingEntity le ? le.yBodyRot : p.holder.getYRot();
+			if (p.motion.equals("spin") || p.motion.equals("flip") && el < 24) p.spin += p.motion.equals("flip") ? 47 : 9;
+			else p.spin *= 0.8f;
+			if (p.motion.equals("flip") && el == 1) Life.at(p.e, "playsound minecraft:block.chain.place neutral @a ~ ~ ~ 0.6 2.0");
+			if (p.motion.equals("flip") && el == 24) Life.at(p.e, "playsound minecraft:entity.item.pickup neutral @a ~ ~ ~ 0.6 1.6");
+			p.e.snapTo(at(p, el), yaw + p.spin, 0);
+			return;
+		}
 		if (p.sketch == null) {
 			if (p.landed) return;
 			double u = Math.min(1, el / (double) p.dur);
@@ -164,6 +241,10 @@ final class Props {
 				double ang = el * 0.09;
 				at = a.add(perp.scale(Math.cos(ang) * 0.9)).add(p.dir.scale(-Math.sin(ang) * 0.9)).add(0, h + 0.15 + 0.25 * Math.sin(ang * 3), 0);
 				f = (el / 3) % 2 == 0 ? "butterfly_0" : "butterfly_1";
+			}
+			case "ghost" -> {                                                 // 3.4e: Cecil's story's ghost - drifting before them, wavering
+				at = a.subtract(p.dir.scale(1.2)).add(perp.scale(0.9 * Math.sin(el * 0.04))).add(0, h * 0.9 + 0.15 * Math.sin(el * 0.11), 0);
+				f = (el / 6) % 2 == 0 ? "ghost_0" : "ghost_1";
 			}
 			default -> {                                                      // the crown: over their head
 				double rise = Math.min(1, el / 15.0);

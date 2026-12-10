@@ -298,6 +298,9 @@ public final class Anim {
 				else ar.rotateZ((-140 + 20 * (float) Math.sin(t * 0.9)) * D * e);
 			}
 			case "cheer" -> { if (quad) { ar.rotateX(-40 * D * e); al.rotateX(-40 * D * e); } else { ar.rotateZ(-150 * D * e); al.rotateZ(150 * D * e); } }
+			// 3.4e: weaving (hands out in front, working an unseen loom, one over the other) and spreading (arms - and wings - open wide)
+			case "weave" -> { float k = (float) Math.sin(t * 0.45); ar.rotateX((-62 + 14 * k) * D * e).rotateY(-18 * k * D * e); al.rotateX((-62 - 14 * k) * D * e).rotateY(-18 * k * D * e); }
+			case "spread" -> { ar.rotateZ(-62 * D * e).rotateX(-15 * D * e); al.rotateZ(62 * D * e).rotateX(-15 * D * e); }
 			case "dance" -> { if (!quad) { float k = (float) Math.sin(t * 0.4); ar.rotateZ(-(60 + 50 * k) * D * e); al.rotateZ((60 - 50 * k) * D * e); } }
 			case "hug" -> { ar.rotateX(-75 * D * e); al.rotateX(-75 * D * e); }
 			case "point" -> ar.rotateX(-90 * D * e);
@@ -342,6 +345,26 @@ public final class Anim {
 			st[0] = clamp(st[0], -60, 60); st[2] = clamp(st[2], -45, 45);
 			Quaternionf q = new Quaternionf().rotateY(st[0] * D).rotateX(st[2] * D);
 			m.rot.merge(sp.getKey(), q, (a, c) -> a.mul(c));
+		}
+		// 3.4e: the Keeper of Bonds - always a little alive: its two rings of motes tipping and settling (out of step with each
+		// other), its six wings breathing open and shut in a slow ripple from the top pair down, the loom at its heart swaying;
+		// spread wide on "spread", working on "weave"
+		if ("keeper".equals(who.key)) {
+			float spread = g.equals("spread") ? e : 0, weave = g.equals("weave") ? e : 0;
+			m.rot.merge("motes", new Quaternionf().rotateX(5 * D * (float) Math.sin(t * 0.05)).rotateZ(4 * D * (float) Math.sin(t * 0.037)), (a, c) -> a.mul(c));
+			m.rot.merge("motesb", new Quaternionf().rotateX(-4 * D * (float) Math.sin(t * 0.043 + 1)).rotateZ(-5 * D * (float) Math.sin(t * 0.031 + 2)), (a, c) -> a.mul(c));
+			String[][] pairs = { { "wing_ur", "wing_ul" }, { "wing_mr", "wing_ml" }, { "wing_lr", "wing_ll" } };
+			for (int i = 0; i < 3; i++) {
+				float k = (6 + 2 * i) * (float) Math.sin(t * 0.09 - i * 0.7) + (38 - 8 * i) * spread + 4 * weave * (float) Math.sin(t * 0.45);
+				m.rot.merge(pairs[i][0], new Quaternionf().rotateY(k * D), (a, c) -> a.mul(c));
+				m.rot.merge(pairs[i][1], new Quaternionf().rotateY(-k * D), (a, c) -> a.mul(c));
+			}
+			m.rot.merge("loom", new Quaternionf().rotateZ((3 * (float) Math.sin(t * 0.06) + 10 * weave * (float) Math.sin(t * 0.45)) * D), (a, c) -> a.mul(c));
+			if (weave > 0) {
+				m.rot.merge("threadr", new Quaternionf().rotateX(25 * D * weave * (float) Math.sin(t * 0.45)), (a, c) -> a.mul(c));
+				m.rot.merge("threadl", new Quaternionf().rotateX(-25 * D * weave * (float) Math.sin(t * 0.45)), (a, c) -> a.mul(c));
+			}
+			if (spread > 0 && who.head != null) m.rot.merge(who.head, new Quaternionf().rotateX(-14 * D * spread), (a, c) -> a.mul(c));
 		}
 		// tails with no spring of their own still wag
 		if (g.equals("wag")) for (String tl : who.tail) if (!who.springs.containsKey(tl)) m.rot.merge(tl, new Quaternionf().rotateY(35 * D * (float) Math.sin(t * 1.4) * e), (a, c) -> a.mul(c));

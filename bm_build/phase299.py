@@ -29,6 +29,7 @@ ROSTER = {
     'lightbringer': ('lightbringer_art', None, 'biped'), 'sovereign': ('dread_sovereign_art', None, 'biped'),
     'glitch': ('glitch_pet_art', None, 'float'), 'gdoodle': ('goldendoodle_pet_art', None, 'bird'),
     'gem': ('gem_art', 'bm.cgp_', 'float'),                     # (3.4b: the Gem of Creativity - its sketches for Kettle, Capshun and Emma)
+    'keeper': ('keeper_art', None, 'float'),                    # (3.4e: the Keeper of Bonds - its idle weaving and wings, and its threads)
 }
 # the parts each follower's displays really carry, where the art module's names differ (from the built pack's tags)
 PARTS = {
@@ -40,7 +41,7 @@ SPRING_NAMES = {'tail': (9, 70), 'tail1': (10, 40), 'tail2': (8, 45), 'tail3': (
                 'cape': (7, 45), 'skirt': (12, 22), 'wingl': (11, 25), 'wingr': (11, 25), 'winglo': (9, 30), 'wingro': (9, 30), 'finl': (12, 30), 'finr': (12, 30),
                 'weed': (6, 60), 'fish': (14, 20), 'tend': (6, 50), 'tendl': (6, 50), 'neck1': (14, 12), 'neck2': (12, 16), 'neck3': (10, 20),
                 'w1l': (11, 20), 'w1r': (11, 20), 'w2l': (10, 24), 'w2r': (10, 24), 'w3l': (9, 28), 'w3r': (9, 28), 'trail': (6, 60), 'shards': (8, 30),
-                'lid': (10, 30), 'wing_r': (11, 25), 'wing_l': (11, 25), 'bubble': (6, 30), 'chunk': (8, 40), 'pool': (4, 0)}
+                'lid': (10, 30), 'threadr': (7, 55), 'threadl': (7, 55), 'wing_r': (11, 25), 'wing_l': (11, 25), 'bubble': (6, 30), 'chunk': (8, 40), 'pool': (4, 0)}
 NOT_SPRINGS = {'pool'}
 HEAD = {'fishy': 'fish', 'cecil': 'head'}
 
@@ -105,6 +106,11 @@ def generate(G):
         c = LL.C[key]
         out[key] = dict(name=name, pron=pron, col=int(col[1:], 16), host=host, pre=pre or f'bm.{ab}p_', kind=kind, parts=list(parts),
                         parent=parents(key, A, parts), bones=bones(key, parts, kind), springs=springs, exprs=exprs, **c)
+        # 3.4e: its doll (Cecil's appraisal conjures it), its size (Bender's sticks), its own idle moves
+        out[key]['doll'] = 'bm:emma3d' if key == 'emma' else f'bm:doll_{key}'
+        out[key]['size'] = LL.SIZE.get(key, 1.0)
+        if key in LL.MOVES:
+            out[key]['moves'] = LL.MOVES[key]
     for s in LL.S:
         for w in s['who']:
             assert w == 'any' or w in out, (s['name'], w)
@@ -122,7 +128,8 @@ def generate(G):
 # THE GEM'S SKETCHES - what it draws in the air for Kettle (a duck that waddles, then flies), Mr. Capshun (a tiny glowing him,
 # clipboard and caption box) and Emma (a butterfly; a little crown): line drawings in light, two frames each, flat items the mod
 # shows on a display that always faces you, moving them along their own paths and flipping their frames.
-SKETCHES = ('duck_w0', 'duck_w1', 'duck_f0', 'duck_f1', 'capshun_0', 'capshun_1', 'butterfly_0', 'butterfly_1', 'crown_0', 'crown_1')
+SKETCHES = ('duck_w0', 'duck_w1', 'duck_f0', 'duck_f1', 'capshun_0', 'capshun_1', 'butterfly_0', 'butterfly_1', 'crown_0', 'crown_1',
+            'ghost_0', 'ghost_1')                               # (3.4e: the ghost in Cecil's story)
 
 
 def sketch(name):
@@ -166,6 +173,16 @@ def sketch(name):
         d.ellipse((16 - w * 3 // 4, 15, 15, 23), outline=B); d.ellipse((17, 15, 16 + w * 3 // 4, 23), outline=B)
         d.line((16, 8, 16, 24), fill=GLOW)
         d.line((16, 8, 13, 3), fill=GLOW); d.line((16, 8, 19, 3), fill=GLOW)
+    elif kind == 'ghost':
+        k = int(f)
+        W, E = (225, 235, 255, 255), (150, 110, 230, 255)
+        d.arc((8, 3, 24, 19), 180, 360, fill=W)                                          # the head
+        d.line((8, 11, 8, 25), fill=W); d.line((24, 11, 24, 25), fill=W)                  # the sheet
+        hem = [(8, 25), (11, 28 - 2 * k), (14, 25), (17, 28 - 2 * (1 - k)), (20, 25), (24, 28 - 2 * k)]
+        for a, b in zip(hem, hem[1:]): d.line((*a, *b), fill=W)
+        d.ellipse((11, 10, 14, 14), outline=E); d.ellipse((18, 10, 21, 14), outline=E)     # hollow eyes
+        d.ellipse((14, 17, 18, 21 + k), outline=E)                                        # "ooooo"
+        d.line((4 - k, 15, 7, 17), fill=GLOW); d.line((25, 17, 28 + k, 15), fill=GLOW)  # little arms, waving
     elif kind == 'crown':
         k = int(f)
         G = (255, 214, 90, 255)

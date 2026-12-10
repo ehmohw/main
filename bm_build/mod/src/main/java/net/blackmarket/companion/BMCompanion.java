@@ -105,6 +105,12 @@ public class BMCompanion implements ModInitializer {
 				String r = net.blackmarket.companion.life.Life.scene(p, net.minecraft.commands.arguments.StringArgument.getString(ctx, "name"));
 				ctx.getSource().sendSuccess(() -> Component.literal(r), false);
 				return r.startsWith("Playing") ? 1 : 0;
+			}))).then(Commands.literal("move").then(Commands.argument("who", net.minecraft.commands.arguments.StringArgument.word()).executes(ctx -> {
+				// (3.4e: one of that follower's own idle moves, now - the Keeper's weaving)
+				var p = net.minecraft.commands.arguments.EntityArgument.getPlayer(ctx, "player");
+				String r = net.blackmarket.companion.life.Life.move(p, net.minecraft.commands.arguments.StringArgument.getString(ctx, "who"));
+				ctx.getSource().sendSuccess(() -> Component.literal(r), false);
+				return r.startsWith("Moving") ? 1 : 0;
 			})))))));
 	}
 }
