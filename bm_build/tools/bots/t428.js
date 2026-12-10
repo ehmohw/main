@@ -40,23 +40,26 @@ const res = [];
   for (const [k, iid, host, wpn, hand] of WHO) for (const [pitch, how] of [[70, 'looking down at the floor'], [-35, 'looking up']]) {
     console.log(`---- ${k}, ${how}`);
     await run(`${O}kill @e[type=!minecraft:player,x=${X},y=${Y},z=${Z},distance=..40]`); await run('clear TestRat');
-    await run(`loot replace entity TestRat hotbar.0 loot bm:items/${iid}`); await sleep(600);
+    // (the one just killed fainted: its rest timer cleared, so each call is a fresh one)
+    await run(`${O}kill @e[type=minecraft:armor_stand,tag=bm.ffas]`); for (const o of ['bm.lecd', 'bm.cecd', 'bm.dmcd', 'bm.fycd', 'bm.cgcd']) await run(`scoreboard players set TestRat ${o} 0`);
+    await run(`loot replace entity TestRat hotbar.0 loot bm:items/${iid}`); await sleep(3000);   // (the last arrival's own run over first)
     await at(pitch); await use(0);
     const came = await wait(3000, async () => (await cnt(host)) === 1, 100);
-    if (!ok(`${k}: called, ${how}`, came)) continue;
+    if (!came) { await run('execute as TestRat run function bm:p58/count'); console.log('  #fc', await run('scoreboard players get #fc bm.rng'), '|', await run(`${O}execute as @e[type=minecraft:wolf,x=${X},y=${Y},z=${Z},distance=..40] run data get entity @s Tags`), '| bars', A.bars.slice(-3).join(' / ')); }
+    if (!ok(`${k}: called, ${how}`, came, came ? '' : (A.bars.slice(-2).concat(A.chats.slice(-2))).join(' | '))) continue;
     const p = await pos(host);
     const dx = p[0] - (X + 0.5), dz = p[2] - (Z + 0.5), d = Math.hypot(dx, dz);
     ok(`${k}: arrives in front of you, out where you can watch (2+ blocks), not on top of you`, d >= 1.9 && dz > 0.5, `${d.toFixed(2)} out, dz ${dz.toFixed(2)}`);
     ok(`${k}: ...on the floor, not floating`, Math.abs(p[1] - (Y + 1)) < 0.05, `y ${p[1].toFixed(3)} (floor ${Y + 1})`);
     if (wpn) {      // (a held weapon, through the arrival: at the hand's joint every tick, as the arm is)
-      let worst = 0;
+      // (both read in ONE command, so in one tick: two separate reads can straddle a tick while the body moves)
+      let miss = 0, n = 0;
       for (let i = 0; i < 12; i++) {
-        const w = await pos(`@e[type=minecraft:item_display,tag=${wpn},limit=1,sort=nearest,x=${X},y=${Y},z=${Z}]`);
-        const h = await pos(`@e[type=minecraft:item_display,tag=${hand},limit=1,sort=nearest,x=${X},y=${Y},z=${Z}]`);
-        if (w && h) worst = Math.max(worst, Math.hypot(w[0] - h[0], w[1] - h[1], w[2] - h[2]));
+        const r = await run(`${O}execute as @e[type=minecraft:item_display,tag=${wpn},limit=1,sort=nearest,x=${X},y=${Y},z=${Z}] at @s if entity @e[type=minecraft:item_display,tag=${hand},distance=..0.05]`);
+        if (/passed|failed/i.test(r)) { n++; if (!/passed/.test(r)) miss++; }
         await sleep(120);
       }
-      ok(`${k}: the weapon keeps up through the arrival (at the hand's joint every tick)`, worst < 0.05, `furthest ${worst.toFixed(3)}`);
+      ok(`${k}: the weapon keeps up through the arrival (at the hand's joint every tick)`, n >= 10 && miss === 0, `${miss} of ${n} reads off the hand`);
     }
     if (k === 'gem') {
       const m = (await nbt('@e[type=minecraft:item_display,tag=bm.cgp_body,limit=1,sort=nearest,x=' + X + ',y=' + Y + ',z=' + Z + ']', 'item.components."minecraft:item_model"')).replace(/"/g, '');

@@ -72,9 +72,10 @@ const res = [];
   // ================================================================== AMBUSH
   console.log('---- the sets');
   await wear('shadowstep'); await sword();
+  await at(X + 0.5, Y + 1, Z - 1.1, 0);                                    // (in place first: the bot only learns of the dummy within its view)
   let d = await dummy(X + 0.5, Z + 0.5, { still: true, yaw: 0 });          // (facing south, +Z)
   let e = await eidOf(d);
-  await at(X + 0.5, Y + 1, Z - 1.1, 0); A.input({ shift: true });
+  A.input({ shift: true });
   ok('Shadowstep, crouched: unseen (the set\'s own invisibility)', await wait(3000, async () => /passed/.test(await run('execute if entity @a[name=TestRat,nbt={active_effects:[{id:"minecraft:invisibility"}]}]'))));
   A.bars.length = 0;
   let h0 = await hp(d); await swing(e); const back = h0 - await hp(d);
@@ -242,13 +243,17 @@ const res = [];
   await sword();
   // OPENING: Leo's Shield Charge needs a foe 3.5-10 from him
   A.bars.length = 0;
-  d = await dummy(X + 0.5, Z - 2.5, { hp: 2000, still: true }); e = await eidOf(d);
   // (you fight beside it, a blow a second - your followers with you; it stands still, so you stay at its side)
   const fight = async (n, re) => { await at(X + 0.5, Y + 1, Z - 3.8, 0); for (let i = 0; i < n; i++) { A.attack(e); await sleep(1000); if (A.bars.some(b => re.test(b))) return true; } return false; };
-  // (his charge needs room - a foe 3.5 to 10 from him: you stand back (he's at your side), and when it lands you step in and strike)
-  const opening = await (async () => { for (let r = 0; r < 7; r++) { A.bars.length = 0; await at(X + 0.5, Y + 1, Z - 9.5, 0);
-    if (await wait(9000, async () => A.bars.some(b => /An opening/.test(b)), 100)) { await at(X + 0.5, Y + 1, Z - 3.8, 0);
-      for (let i = 0; i < 4; i++) { A.attack(e); await sleep(500); if (A.bars.some(b => /OPENING!/.test(b))) return true; } } } return false; })();
+  // (his charge needs room - a foe 3.5 to 10 from him. Followers arrive a few blocks out in front of you now (3.2u's arrival), so each
+  //  round puts a fresh dummy 7 blocks on from wherever Leo stands; when the charge lands you step in beside it and strike)
+  const opening = await (async () => { for (let r = 0; r < 7; r++) { await run(`${O}kill @e[tag=bm.t426]`);
+    const lp = await pos('@e[tag=bm.leopet,limit=1]'); if (!lp) continue;
+    const dz = Math.round(lp[2] + 7) + 0.5; d = await dummy(X + 0.5, dz, { hp: 2000, still: true }); e = await eidOf(d); A.bars.length = 0;
+    if (await wait(9000, async () => A.bars.some(b => /An opening/.test(b)), 100)) { await at(X + 0.5, Y + 1, dz - 1.3, 0);
+      for (let i = 0; i < 4; i++) { A.attack(e); await sleep(500); if (A.bars.some(b => /OPENING!/.test(b))) return true; } }
+    await at(X + 0.5, Y + 1, Z - 8.5, 0); await sleep(1500); } return false; })();
+  await run(`${O}kill @e[tag=bm.t426]`); d = await dummy(X + 0.5, Z - 2.5, { hp: 2000, still: true }); e = await eidOf(d);
   ok('OPENING: Leo\'s Shield Charge lands - "an opening" - and your next blow on it: "OPENING!"', opening && A.bars.some(b => /An opening/.test(b)), A.bars.slice(-3).join(' | '));
   // TAG TEAM: Leo and Henry, a pair
   ok('Henry called too - Leo and Henry, a pair (marked for the mod)', await call('henry_tag', 'bm.hypet', 2) &&

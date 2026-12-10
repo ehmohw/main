@@ -85,8 +85,9 @@ const res = [];
   for (let i = 0; i < 40 && process.env.DBG; i++) { await sleep(200); console.log('   ', await score('bm.bvrp', BV), await score('bm.bvrn', BV), await score('bm.bvrt', BV), (await run(`data get entity ${BV} Pos`)).slice(-50), await run('execute as @e[tag=bm.t255r] run data get entity @s Tags'), await run('execute as @e[tag=bm.t255r] run data get entity @s Pos')); }
   ok('...latched on its head, mauling it (it is bitten)', await wait(5000, async () => (await cnt('@e[tag=bm.t255r,nbt={Health:300.0f}]')) <= 2));
   if (process.env.DBG) console.log('   pets', await cnt('@e[type=minecraft:wolf,tag=bm.bvpet]'), await run(`data get entity @e[tag=bm.t255r,limit=1,sort=random] Health`), await run('execute as @e[tag=bm.t255r] run data get entity @s Health'), await run(`scoreboard players get ${BV} bm.bvrn`));
-  ok('...backflips from one to the next: all three bitten, the chain three long', await wait(12000, async () => (await cnt('@e[tag=bm.t255r,nbt={Health:300.0f}]')) === 0) &&
-     (await score('bm.bvrn', BV)) === 3, `untouched ${await cnt('@e[tag=bm.t255r,nbt={Health:300.0f}]')}, chain ${await score('bm.bvrn', BV)}`);
+  // (the wait is on the chain itself too: anything else that scratches them mustn't cut it short)
+  ok('...backflips from one to the next: all three bitten, the chain three long', await wait(12000, async () => (await cnt('@e[tag=bm.t255r,nbt={Health:300.0f}]')) === 0 &&
+     (await score('bm.bvrn', BV)) === 3), `untouched ${await cnt('@e[tag=bm.t255r,nbt={Health:300.0f}]')}, chain ${await score('bm.bvrn', BV)}`);
   ok('...a last backflip off - and he lands on his feet, the rage over (gravity back, on the ground)', await wait(10000, async () =>
      (await score('bm.bvrp', BV)) === 0 && /NoGravity:0b|^((?!NoGravity:1b).)*$/s.test(await run(`data get entity ${BV}`)) && /1b/.test(await run(`data get entity ${BV} OnGround`))),
      `phase ${await score('bm.bvrp', BV)}`);

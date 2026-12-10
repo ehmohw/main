@@ -40,7 +40,7 @@ const res = [];
   await at(X + 1.5, Y + 1, Z + 0.5, -90); await pick();
   ok('inside, on a floor the datapack doesn\'t know (still Survival)', /data: 0\b/.test(await run('data get entity TestRat playerGameType')));
   A.bars.length = 0;
-  await A.mine(X + 3, Y + 1, Z, 400, 4); await sleep(600);
+  await A.mine(X + 3, Y + 1, Z, 3500, 4); await sleep(600);
   ok('a wall block mined: it stays - "Protected ground"', await is(X + 3, Y + 1, Z, 'oak_planks') && A.bars.some(b => /Protected ground/.test(b)), A.bars.slice(-1).join(''));
   await run('item replace entity TestRat hotbar.1 with minecraft:cobblestone 8'); A.slot(1); await sleep(200);
   A.useOn(X + 1, Y, Z + 2, 1); await sleep(600);
@@ -51,10 +51,11 @@ const res = [];
   // (from just outside: a wall block 29 out, the player 32 out - the datapack's way in never reaches them)
   await run(`${O}setblock ${X + 29} ${Y + 1} ${Z} minecraft:oak_planks`);
   await at(X + 32.5, Y + 1, Z + 0.5, 90); await pick(); A.bars.length = 0;
-  await A.mine(X + 29, Y + 1, Z, 400, 5); await sleep(600);
+  await A.mine(X + 29, Y + 1, Z, 3500, 5); await sleep(600);
   ok('the wall reached from outside the zone: it stays', await is(X + 29, Y + 1, Z, 'oak_planks'));
   await run(`${O}setblock ${X + 36} ${Y + 1} ${Z} minecraft:oak_planks`);
-  await A.mine(X + 36, Y + 1, Z, 400, 4); await sleep(600);
+  await at(X + 32.5, Y + 1, Z + 0.5, -90); // (26.4 holds a dig to the block's real break time: planks take ~3 s with a pickaxe, so dig that long, facing it)
+  await A.mine(X + 36, Y + 1, Z, 3500, 4); await sleep(600);
   ok('...a block outside it: mined as ever', !(await is(X + 36, Y + 1, Z, 'oak_planks')));
   await run('gamemode creative TestRat'); await at(X + 1.5, Y + 1, Z + 0.5, -90); await sleep(300);
   await A.mine(X + 3, Y + 3, Z + 2, 100, 4); await sleep(600);

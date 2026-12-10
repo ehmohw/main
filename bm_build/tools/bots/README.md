@@ -78,6 +78,18 @@ it: `chunks.js`, which both rcon helpers (`lib.js`, `lib_resp.js`) send every co
 - (3.3a) **The modded server (`mod/run`) needs `allow-flight=true`** in its `server.properties`, as `~/bm_srv` has. Without it a
   bot whose last test left it in mid-air is kicked on joining ("multiplayer.disconnect.flying"), and every check after fails
   from "TestRat is a regular player" on (t255, t405 and t428 all did, one after another).
+- (3.3a) **26.4 holds a dig to the block's real break time.** A 0.4 s `A.mine` on planks with a pickaxe (~3 s by rights) now
+  leaves the block standing, so a "protected: it stays" check passes whether or not anything protects it. Dig for the full
+  time, facing the block (t427 does).
+- (3.3a) **Followers arrive a few blocks out in front of you**, so staging that assumed they appear on the player puts them in
+  the wrong place (t426's Opening: Leo landed 3 blocks from the dummy, inside his charge's 3.5 minimum). Stage from where the
+  follower actually stands.
+- (3.3a) **Calling the same follower again**: one killed by the stage faints and rests (its `bm.XXcd` on the player), and a call
+  during the last arrival's own run is lost. Clear the rest timer and the `bm.ffas` stand, and wait out the arrival (t428).
+- (3.3a) **Two rcon reads are two ticks.** Comparing two moving entities' positions from separate commands measures the motion
+  between ticks; test them together in one `execute ... if entity ...[distance=..d]` (t428's weapon-in-hand check).
+- (3.3a) **Wait on the thing itself.** t255 waited until no zombie was at full health and then read the chain length, but
+  anything else that scratches them ended the wait early; it now waits on the chain count too.
 - (3.0e) **Coordinates in a test string:** `` `${z}.5` `` with z = -3122 is -3122.5 - the centre of block -3123, not -3122. Compare
   with where the bot really stands (`A.pos`), and write a return-to-block teleport as `tp @s $(x) $(y) $(z)` (whole x/z are the
   block's centre), never `$(z).5` (the Armada's void catch and phase251's send-back were a block off on negative z that way).
