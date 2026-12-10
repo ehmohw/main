@@ -75,6 +75,9 @@ it: `chunks.js`, which both rcon helpers (`lib.js`, `lib_resp.js`) send every co
 
 ## Things that have bitten before
 
+- (3.3a) **The modded server (`mod/run`) needs `allow-flight=true`** in its `server.properties`, as `~/bm_srv` has. Without it a
+  bot whose last test left it in mid-air is kicked on joining ("multiplayer.disconnect.flying"), and every check after fails
+  from "TestRat is a regular player" on (t255, t405 and t428 all did, one after another).
 - (3.0e) **Coordinates in a test string:** `` `${z}.5` `` with z = -3122 is -3122.5 - the centre of block -3123, not -3122. Compare
   with where the bot really stands (`A.pos`), and write a return-to-block teleport as `tp @s $(x) $(y) $(z)` (whole x/z are the
   block's centre), never `$(z).5` (the Armada's void catch and phase251's send-back were a block off on negative z that way).
