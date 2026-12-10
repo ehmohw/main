@@ -85,14 +85,14 @@ const res = [];
 
   // ================================================================== ATTACK
   console.log('---- attack');
-  await run(`${O}summon minecraft:zombie ${X + 18.5} ${Y + 1} ${Z + 4.5} {Tags:["bm.t433z"],PersistenceRequired:1b,NoAI:1b,Silent:1b,Health:200f,Attributes:[{id:"minecraft:max_health",base:200}]}`);
+  await run(`${O}summon minecraft:zombie ${X + 18.5} ${Y + 1} ${Z + 4.5} {Tags:["bm.t433z"],PersistenceRequired:1b,NoAI:1b,Silent:1b,Health:200f,attributes:[{id:"minecraft:max_health",base:200}]}`);
   await sleep(800);
   const zid = await eidOf('@e[tag=bm.t433z,limit=1]');
   A.bars.length = 0;
   ask({ op: 'cmd', c: 'attack', id: -5 }); await sleep(600);
   ok('Attack at nothing: refused ("Look at a mob")', A.bars.some(b => /Look at a mob/.test(b)), A.bars.slice(-1).join(''));
   ask({ op: 'cmd', c: 'attack', id: zid }); await sleep(600);
-  ok('Attack at the zombie: "Get Zombie!"', A.bars.some(b => /Get Zombie/.test(b)), A.bars.slice(-1).join(''));
+  ok('Attack at the zombie: "Get Zombie!"', A.bars.some(b => /Get Zombie/.test(b)), A.bars.slice(-1).join('') + ` (zombie id ${zid})`);
   ok('...the order stands in the feed (its seconds) and she\'s on it (⚔, red)', await wait(3000, async () => { const f = last(); const e = emma(); return f && f.foc > 0 && e && e.ord; }), JSON.stringify(last() && { foc: last().foc, e: emma() }));
   ok('...and she hurts it', await wait(12000, async () => { const m = (await run(`${O}data get entity @e[tag=bm.t433z,limit=1] Health`)).match(/([\d.]+)f/); return !m || +m[1] < 200; }));
   await run(`${O}kill @e[tag=bm.t433z]`); await sleep(500);
