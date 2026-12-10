@@ -33,7 +33,12 @@ The whole pack now runs on **Minecraft Java 26.4**. It needs 26.4: 26.3 won't lo
   traders rebuild their lists the first time they load, so every shop is stocked as usual.
 - **The Companion mod** (`BlackMarket_Companion-3.3a.jar`) is built for 26.4. It needs Fabric Loader 0.20.1 or newer
   and **Fabric API 0.169.3+26.4** or newer. Its screens (the Partner Wheel, the crew HUD, the bank, the Rat Pack and the
-  menus) are rebuilt for 26.4's new menu drawing. Everything else works as in 3.2t.
+  menus) are rebuilt for 26.4's new menu drawing. 26.4 also rebuilt the trade screen, so the Banker's Card marks (the
+  gold coin on a trade your bank can top up, and the "+N from your account" line) now follow the new scrolling trade
+  list. Everything else works as in 3.2t.
+- **The Cairn's ore:** the two glowing ore chunks on the Cairn's chest never showed. Their file names had capital
+  letters, which the game skips. They're renamed and show now, and the build checks every file name from now on.
+  A Cairn that's already out gets them the next time you call it.
 - The snowball sparkle some effects use is drawn with 26.4's item particle; it looks the same.
 
 ## New in 3.2t: try on any look - framed followers, display-case figurines, and followers on armor stands
