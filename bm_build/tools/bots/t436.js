@@ -175,11 +175,11 @@ const res = [];
       ok('...stand 1\'s menu', await menu(sx, sz)); await A.press(/^Look ›/); await sleep(1200);
       const L1 = await look4();
       ok('...stand 1 in another look: stand 2, the frame and TestRat\'s own unchanged', L1[0] !== L0[0] && L1[1] === L0[1] && L1[2] === L0[2] && L1[3] === L0[3],
-         ['stand 1', 'stand 2', 'frame', 'own'].map((w, j) => `${w}: ${L0[j] === L1[j] ? 'same' : `${L0[j]} -> ${L1[j]}`}`).join(' | ').slice(0, 900));
+         ['stand 1', 'stand 2', 'frame', 'own'].map((w, j) => L0[j] === L1[j] ? '' : `${w}: ${[...L1[j].split(' ')].filter(x => !L0[j].split(' ').includes(x)).join(' ')} (was ${[...L0[j].split(' ')].filter(x => !L1[j].split(' ').includes(x)).join(' ')})`).filter(x => x).join(' | ').slice(0, 900));
       await A.press(/^Their own look again/); await sleep(1200);
       const L2 = await look4();
       ok('...stand 1 back in their own look: still nobody else changed', L2[1] === L0[1] && L2[2] === L0[2] && L2[3] === L0[3],
-         ['stand 1', 'stand 2', 'frame', 'own'].map((w, j) => `${w}: ${L0[j] === L2[j] ? 'same' : `${L0[j]} -> ${L2[j]}`}`).join(' | ').slice(0, 900));
+         ['stand 1', 'stand 2', 'frame', 'own'].map((w, j) => L0[j] === L2[j] ? '' : `${w}: ${[...L2[j].split(' ')].filter(x => !L0[j].split(' ').includes(x)).join(' ')} (was ${[...L0[j].split(' ')].filter(x => !L2[j].split(' ').includes(x)).join(' ')})`).filter(x => x).join(' | ').slice(0, 900));
       ok('...TestRat\'s own outfit scores untouched', (await score('TestRat', 'bm.cosr')) == null || (await score('TestRat', 'bm.cosr')) === 0);
       // tidy the extras: the frame's item punched out, TestRat's own sent off, stand 2 taken down
       await run(`${O}tp TestRat ${X + 4.5} ${Y + 1} ${Z + 3.5} 0 -10`); await sleep(800); A.attack(fr.entityId); await sleep(1200);
@@ -230,7 +230,8 @@ const res = [];
     const up = await putUp(K, sx, sz) && await wait(6000, async () => (await cnt(PET(K, sx, sz))) === 1);
     if (!ok(`${k}: on the stand`, up, A.bars.slice(-1).join('').slice(0, 120))) { await run(`${O}kill @e[type=minecraft:armor_stand,x=${sx + 0.5},y=${Y + 1},z=${sz + 0.5},distance=..1]`); await sleep(1500); await run('clear TestRat'); continue; }
     await sleep(2500);
-    ok(`${k}: ...held there (NoAI, on the stand)`, /1b/.test(await get(PET(K, sx, sz), 'NoAI')) && (await cnt(PET(K, sx, sz).replace('distance=..1.2', 'distance=..0.4'))) === 1);
+    ok(`${k}: ...held there (NoAI, on the stand)`, /1b/.test(await get(PET(K, sx, sz), 'NoAI')) && (await cnt(PET(K, sx, sz).replace('distance=..1.2', 'distance=..0.4'))) === 1,
+       `NoAI ${await get(PET(K, sx, sz), 'NoAI')}; Pos ${await get(PET(K, sx, sz), 'Pos')} (stand at ${sx + 0.5} ${Y + 1} ${sz + 0.5})`);
     A.slot(1); await sleep(300);
     ok(`${k}: ...its menu`, await menu(sx, sz), D().slice(0, 100));
     if (bs().some(l => /^Size:/.test(l))) {
