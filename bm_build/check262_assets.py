@@ -17,8 +17,12 @@ def E(msg): errs.append(msg)
 # ---------------- pack.mcmeta
 
 dpm = json.load(open(f'{DP}/pack.mcmeta'))['pack']; rpm = json.load(open(f'{RP}/pack.mcmeta'))['pack']
-if dpm['min_format'] != [121, 0] or dpm["max_format"] not in (121, [121, 0]): E(f'data pack format {dpm}')
-if rpm['min_format'] != [97, 1] or rpm["max_format"] not in (97, [97, 1]): E(f'resource pack format {rpm}')
+# (3.3a) the formats the jar itself names (26.4: data 129, resources 104) - whichever version BM_MC points at
+import zipfile as _zf
+_vj = json.loads(_zf.ZipFile(C.MC + 'client.jar').read('version.json')); _pv = _vj['pack_version']; VER = _vj['id']
+_d, _r = [_pv['data_major'], _pv['data_minor']], [_pv['resource_major'], _pv['resource_minor']]
+if dpm['min_format'] != _d or dpm["max_format"] not in (_d[0], _d): E(f'data pack format {dpm} (want {_d})')
+if rpm['min_format'] != _r or rpm["max_format"] not in (_r[0], _r): E(f'resource pack format {rpm} (want {_r})')
 
 # ---------------- structures: block states + block entities + entities
 BE_OK = {'lectern', 'sign', 'hanging_sign', 'chest', 'barrel', 'vault', 'trial_spawner', 'jigsaw', 'mob_spawner'}   # (2.75: jigsaw - the graveyard's yard + crypt pieces; 2.91: the Forge's blaze cages)
@@ -309,7 +313,7 @@ def walk_item_model(f, m):
     if t == 'minecraft:model':
         mp = m['model'].split(':')
         if mp[0] == 'bm' and not os.path.exists(f'{RP}/assets/bm/models/{mp[1]}.json'): E(f'{f}: missing model {m["model"]}')
-        if mp[0] == 'minecraft' and mp[1] not in REG['model']: E(f'{f}: vanilla model {m["model"]} not in 26.3')
+        if mp[0] == 'minecraft' and mp[1] not in REG['model']: E(f'{f}: vanilla model {m["model"]} not in {VER}')
     elif t == 'minecraft:select':
         DCTX = {'none', 'thirdperson_lefthand', 'thirdperson_righthand', 'firstperson_lefthand', 'firstperson_righthand', 'head', 'gui', 'ground', 'fixed', 'on_shelf'}
         if m.get('property') == 'minecraft:display_context':        # (2.60: an item drawn one way in the hand, another on the head)
@@ -403,7 +407,7 @@ for ln in ALL_LINES:
         atl, spr = (m.group(1), m.group(2)) if m.group(1) else (m.group(4), m.group(3))
         ns_, path = spr.split(':') if ':' in spr else ('minecraft', spr)
         if atl == 'items' and not path.startswith('item/') and spr not in RENAMED: E(f'inline sprite {spr}: not in the items atlas (only item/ textures)')
-        elif ns_ == 'minecraft' and path not in REG['texture']: E(f'inline sprite {spr}: not in 26.3')
+        elif ns_ == 'minecraft' and path not in REG['texture']: E(f'inline sprite {spr}: not in {VER}')
         elif ns_ != 'minecraft' and not os.path.exists(f'{RP}/assets/{ns_}/textures/{path}.png'): E(f'inline sprite {spr}: texture missing')
 
 
@@ -416,11 +420,11 @@ for f in glob.glob(f'{RP}/assets/bm/models/item/*.json'):
     if 'parent' in d:
         ns, pp = d['parent'].split(':') if ':' in d['parent'] else ('minecraft', d['parent'])
         if ns == 'bm' and not os.path.exists(f'{RP}/assets/bm/models/{pp}.json'): E(f'{f}: parent model {d["parent"]} missing')   # (2.67: a pack model can inherit another)
-        elif ns != 'bm' and pp not in REG['model']: E(f'{f}: parent model {d["parent"]} not in 26.3')
+        elif ns != 'bm' and pp not in REG['model']: E(f'{f}: parent model {d["parent"]} not in {VER}')
     for k, t in d.get('textures', {}).items():
         ns_, path = t.split(':')
         if ns_ == 'minecraft':
-            if path not in REG['texture']: E(f'{f}: vanilla texture {t} not in 26.3')
+            if path not in REG['texture']: E(f'{f}: vanilla texture {t} not in {VER}')
         elif t in RENAMED:
             r_ns, r_path = RENAMED[t].split(':')
             if (r_path not in REG['texture']) if r_ns == 'minecraft' else not os.path.exists(f'{RP}/assets/{r_ns}/textures/{r_path}.png'):
@@ -456,5 +460,5 @@ for png in glob.glob(f'{RP}/assets/bm/textures/**/*.png', recursive=True):
     if im.mode != 'RGBA' or w != h or w & (w - 1): E(f'{png}: texture should be square power-of-two RGBA (or an animated strip with a .mcmeta)')
 
 for e in errs: print('✗', e)
-print(f'structures + JSON + resource pack vs 26.3: {len(errs)} errors')
+print(f'structures + JSON + resource pack vs {VER}: {len(errs)} errors')
 sys.exit(1 if errs else 0)

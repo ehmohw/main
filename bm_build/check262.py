@@ -752,7 +752,7 @@ def run():
     made = set(re.findall(r'scoreboard objectives add (\S+)', load))
     for o in sorted(o for o in OBJ_REFS - made if ':' not in o):          # (a ':' = a macro placeholder's stand-in, not a real name)
         print(f'✗ objective used but never created: {o}'); errs += 1
-    print(f'\n{n} command lines checked against the 26.3 command tree: {errs} errors')
+    print(f'\n{n} command lines checked against the {os.path.basename(MC.rstrip("/"))} command tree: {errs} errors')
     for w in sorted(set(WARN))[:20]: print('  note:', w)
     return errs
 

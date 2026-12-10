@@ -1,5 +1,5 @@
-// Minimal 26.3 test bot (26.1.2 protocol data patched to 26.3's packet table) + RCON.
-process.env.PV = '777';
+// Test bot for 26.4 (26.1.2 protocol data patched to 26.4's packet table; 26.3 with BM_VER=26.3 node postinstall.js) + RCON.
+process.env.PV = (() => { try { return require('fs').readFileSync(__dirname + '/active_version.txt', 'utf8').trim() === '26.3' ? '777' : '778'; } catch (e) { return '778'; } })();   // (3.3a: 26.4 is 778 - postinstall.js says which table is in)
 const mc = require('minecraft-protocol');
 const net = require('net');
 const chunks = require('./chunks');
