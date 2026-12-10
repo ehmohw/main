@@ -52,7 +52,7 @@ const res = [];
     await run(`${O}tag @e[tag=t436s] remove t436s`);
     return tokens(out);
   };
-  const key = (t) => [...t].filter(x => x !== 's:"blink"').sort().join(' ');   // (3.2t: a blink isn't a look)
+  const key = (t) => [...t].filter(x => !/^s:/.test(x)).sort().join(' ');   // (3.2t: a blink isn't a look; 3.3a: nor is any face - an idle mood ("happy") came and went mid-check)
 
   const X = 16900, Y = 100, Z = 16100;
   const A = await bot('TestRat'); await sleep(2500); A.stand(); await sleep(300);
@@ -166,7 +166,7 @@ const res = [];
       await run(`${O}execute as TestRat at @s run function bm:${fs.readFileSync(FN + `p68/spawn_${walk}.mcfunction`, 'utf8').match(/^function bm:(\S+)/)[1]}`); await sleep(5000);
       const OWN = `@e[type=minecraft:${K.host},tag=${K.tag},tag=!bm.ffpet,x=${X + 12},y=${Y + 1},z=${Z},distance=..10,limit=1]`;
       ok('...and TestRat\'s own, out the usual way', (await cnt(OWN)) === 1 && (await score(OWN, 'bm.pid')) === mypid);
-      await run(`${O}data merge entity ${OWN} {NoAI:1b}`); await run(`${O}tp ${OWN} ${X + 12.5} ${Y + 1} ${Z + 0.5}`); await sleep(1500);
+      await run(`${O}data merge entity ${OWN} {NoAI:1b}`); await run(`${O}tag ${OWN} add bm.held`); await run(`${O}tp ${OWN} ${X + 12.5} ${Y + 1} ${Z + 0.5}`); await sleep(1500);   // (3.3a: held - she stays put while TestRat walks to stand 1)
       const look4 = async () => [await snap(PET(K, sx, sz), 2.5), await snap(PET(K, bx, bz), 2.5), await snap(FPET, 2.5), await snap(OWN, 2.5)].map(key);
       const L0 = await look4();
       ok('...four of one follower, four different looks (stand 1, stand 2, frame, TestRat\'s own)', new Set(L0).size === 4);
