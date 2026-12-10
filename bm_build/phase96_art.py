@@ -23,7 +23,7 @@ SKIN, SKIN_DK = '#9a6c50', '#7e5440'
 HAIR = ('#1c1816', '#24201c', '#2c2622', '#342e28', '#3e3630')
 STEEL, STEEL_DK, STEEL_LT = '#b4b8c0', '#868c96', '#dfe2e8'
 BLUE, BLUE_LT, BLUE_DK = '#3f8fd6', '#78bce8', '#24528c'
-LEO_EXPR = ('blink', 'smile', 'serious', 'worried', 'hurt', 'surprised', 'sleepy', 'blush')     # (3.4b: blush - when Celi eyes him; appended: the others keep their numbers)
+LEO_EXPR = ('blink', 'smile', 'serious', 'worried', 'hurt', 'surprised', 'sleepy', 'blush', 'talk')     # (3.4b: blush - when Celi eyes him; appended: the others keep their numbers)
 
 
 # ---------------------------------------------------------------------------------------------------- textures
@@ -80,8 +80,8 @@ def face(expr=None):
         d.rectangle((x0 + 3, y0, x0 + 5, y0 + 2), fill=P('#2f8a3a')); d.rectangle((x0 + 4, y0 + 1, x0 + 4, y0 + 1), fill=P('#0e1a10'))
         d.line((x0, y0, x0 + 8, y0), fill=P(LID))
         d.line((x0 + 2, y0 + 3, x0 + 6, y0 + 3), fill=P('#7e5440')); d.point((x0 + 1, y0 + 2), fill=P('#7e5440')); d.point((x0 + 7, y0 + 2), fill=P('#7e5440'))
-    if expr in (None, 'worried', 'surprised'):
-        eye(9, False, wide=expr != None); eye(23, True, wide=expr != None)
+    if expr in (None, 'worried', 'surprised', 'talk'):
+        eye(9, False, wide=expr not in (None, 'talk')); eye(23, True, wide=expr not in (None, 'talk'))
     elif expr == 'blush':                                                                    # (3.4b) caught out: eyes wide, glancing away
         eye(9, False, wide=True); eye(23, True, wide=True)
         for cx in (9, 23):
@@ -135,6 +135,8 @@ def face(expr=None):
     elif expr == 'hurt':                                                                     # teeth gritted
         d.rectangle((12, 25, 20, 27), fill=P(M)); d.rectangle((13, 26, 19, 26), fill=P('#f0ece4'))
         for x in (15, 17): im.putpixel((x, 26), P('#a89a8a'))
+    elif expr == 'talk':                                                                     # (3.4f) mid-word: open, teeth glinting
+        d.ellipse((13, 25, 19, 29), fill=P(M)); d.line((14, 25, 18, 25), fill=P('#f0ece4')); d.ellipse((15, 27, 17, 29), fill=P('#7a3a30'))
     elif expr == 'blush':                                                                    # a flustered wobble
         for x, y in ((13, 26), (14, 25), (15, 26), (16, 27), (17, 26), (18, 25), (19, 26)): im.putpixel((x, y), P(M))
     for cx in (6, 26): d.ellipse((cx - 2, 21, cx + 2, 23), fill=P('#a8624c' if expr == 'smile' else '#8e5e48'))   # cheeks

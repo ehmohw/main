@@ -5,6 +5,7 @@ import com.google.gson.JsonObject;
 import net.blackmarket.companion.body.Crew;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.core.BlockPos;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayList;
@@ -45,9 +46,12 @@ final class Scenes {
 		final List<int[]> grabs = new ArrayList<>();       // {a (has it), j (it's theirs)} with the part in hidden
 		final List<Object[]> threads = new ArrayList<>();  // {j, k, until, "r,g,b"} - a line of light between two of them
 
+		// 3.4f
+		Vec3[] marks;                                      // (each one's spot for the scene)
+
 		Run(String name, Life.S[] cast, JsonArray beats, ServerPlayer owner) {
 			this.name = name; this.cast = cast; this.beats = beats; this.owner = owner;
-			gatherUntil = Life.now + 60;
+			gatherUntil = Life.now + 90;
 			from = owner.position();
 			int last = 0;
 			for (var b : beats) last = Math.max(last, b.getAsJsonArray().get(0).getAsInt());
@@ -100,15 +104,38 @@ final class Scenes {
 			for (Props.Prop p : props) Props.tick(p);
 			if (!gathered) {
 				Life.S lead = cast[0];
-				boolean close = true;
-				for (int i = 1; i < cast.length; i++) {
+				if (marks == null) marks = marks();
+				boolean close = true;                          // (3.4f: each to a spot of their own - spaced, facing you - not a huddle)
+				for (int i = 0; i < cast.length; i++) {
 					Life.S c = cast[i];
-					if (c.f.distanceTo(lead.f) > 3.2) { close = false; if (c.moveTo == null) Life.go(c, lead.f, 2.2, 0.9); }
+					if (flat(c.f.position(), marks[i]) > 0.8) {
+						close = false;
+						if (c.moveTo == null || c.moveTo.distanceToSqr(marks[i]) > 0.04) Life.go(c, marks[i], 0.3, 0.9);
+					}
 				}
 				if (!close && Life.now < gatherUntil) return;
-				if (!close) { abort("couldn't gather"); return; }
+				if (DEBUG) {
+					StringBuilder w = new StringBuilder("scene " + name + " gathered" + (close ? "" : " (not all on their spots)") + ":");
+					for (int k = 0; k < cast.length; k++) w.append(' ').append(cast[k].r.key).append(String.format(" %.1f off [%.1f %.1f %.1f] at [%.1f %.1f %.1f]", flat(cast[k].f.position(), marks[k]), marks[k].x, marks[k].y, marks[k].z, cast[k].f.getX(), cast[k].f.getY(), cast[k].f.getZ()));
+					w.append(String.format(" you [%.1f %.1f]", owner.getX(), owner.getZ()));
+					org.slf4j.LoggerFactory.getLogger("bmcompanion").info(w.toString());
+				}
+				if (!close) {                                  // (someone couldn't reach their spot: close enough to the lead will do)
+					for (int i = 1; i < cast.length; i++) if (cast[i].f.distanceTo(lead.f) > 3.6) {
+						StringBuilder w = new StringBuilder("couldn't gather:");
+						for (int k = 0; k < cast.length; k++) w.append(' ').append(cast[k].r.key).append(String.format(" %.1f off its spot (moving %s)", flat(cast[k].f.position(), marks[k]), cast[k].moveTo != null));
+						abort(w.toString()); return;
+					}
+				}
 				gathered = true; start = Life.now;
 				for (Life.S c : cast) { c.moveTo = null; c.moveToE = null; c.f.getNavigation().stop(); }
+				for (Life.S c : cast) {                        // (3.4f: half to the others, half to you - a little stage)
+					Vec3 t = Vec3.ZERO; int k = 0;
+					for (Life.S o : cast) if (o != c) { t = t.add(o.f.position()); k++; }
+					t = k > 0 ? t.scale(1.0 / k).add(owner.position()).scale(0.5) : owner.position();
+					float yaw = (float) (Math.toDegrees(Math.atan2(t.z - c.f.getZ(), t.x - c.f.getX())) - 90);
+					c.f.setYRot(yaw); c.f.setYBodyRot(yaw); c.f.setYHeadRot(yaw);
+				}
 			}
 			fetches(); turns(); seats(); threads();
 			if (waitA >= 0) {                                // (held till the fetch is done)
@@ -243,6 +270,47 @@ final class Scenes {
 		Props.Prop last() { for (int i = props.size() - 1; i >= 0; i--) if (props.get(i).holder != null && !props.get(i).done) return props.get(i); return null; }
 
 		/** how big someone is (life_lines' SIZE: Bender's sticks) */
+		static double flat(Vec3 a, Vec3 b) { double x = a.x - b.x, z = a.z - b.z; return Math.sqrt(x * x + z * z); }
+
+		/** (3.4f) the cast's spots: a shallow arc across your view, facing you, at least 3.2 blocks off - the lead in the
+		 *  middle, and the bigger the two neighbours, the wider the gap between them - each on ground they can stand on */
+		Vec3[] marks() {
+			int n = cast.length;
+			Vec3 o = owner.position(), a = cast[0].f.position();
+			Vec3 d = a.subtract(o).multiply(1, 0, 1);
+			if (d.lengthSqr() < 0.25) d = Vec3.directionFromRotation(0, owner.getYRot());
+			d = d.multiply(1, 0, 1).normalize();
+			if (flat(a, o) < 3.2) a = new Vec3(o.x + d.x * 3.2, a.y, o.z + d.z * 3.2);
+			Vec3 side = new Vec3(-d.z, 0, d.x);
+			int[] seq = new int[n];                            // (left to right: the lead in the middle, the rest either side)
+			int mid = (n - 1) / 2; seq[mid] = 0;
+			for (int i = 1, l = mid - 1, r = mid + 1; i < n; i++) { if (i % 2 == 1 && r < n) seq[r++] = i; else if (l >= 0) seq[l--] = i; else seq[r++] = i; }
+			double[] off = new double[n];
+			for (int k = 1; k < n; k++) off[k] = off[k - 1] + Math.min(4.0, 0.8 + 0.85 * (size(cast[seq[k - 1]]) + size(cast[seq[k]])));
+			double shift = n == 2 ? (off[0] + off[1]) / 2 : off[mid];
+			Vec3[] m = new Vec3[n];
+			var level = (net.minecraft.server.level.ServerLevel) owner.level();
+			for (int k = 0; k < n; k++) {
+				double x = off[k] - shift;
+				Vec3 p = a.add(side.scale(x)).subtract(d.scale(0.18 * Math.abs(x)));   // (the ends a little nearer you)
+				m[seq[k]] = stand(level, p);
+			}
+			return m;
+		}
+
+		static Vec3 stand(net.minecraft.server.level.ServerLevel level, Vec3 p) {
+			BlockPos b = BlockPos.containing(p);
+			for (int dy = 2; dy >= -3; dy--) {
+				BlockPos at = b.above(dy);
+				if (level.getBlockState(at.below()).isFaceSturdy(level, at.below(), net.minecraft.core.Direction.UP)
+					&& level.getBlockState(at).getCollisionShape(level, at).isEmpty() && level.getBlockState(at.above()).getCollisionShape(level, at.above()).isEmpty()
+					&& level.getFluidState(at).isEmpty())
+					return new Vec3(p.x, at.getY(), p.z);
+			}
+			Vec3 near = Idle.near(level, p, 0, 1.2);
+			return near != null ? near : p;
+		}
+
 		static double size(Life.S s) { return s.r.j.has("size") ? s.r.j.get("size").getAsDouble() : 1; }
 
 		void noSeat(int a, int j, String text) {

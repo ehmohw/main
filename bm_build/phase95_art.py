@@ -13,8 +13,8 @@ import math, random
 from PIL import Image, ImageDraw
 from phase57_art import hexc
 
-EMMA_EXPR = ('blink', 'wink', 'happy', 'sad', 'hurt', 'serious', 'surprised', 'sleepy', 'panic', 'angry')      # (2.94m: panic and angry - her Easter eggs)
-CELI_EXPR = ('blink', 'tsk', 'huff', 'hurt', 'serious', 'surprised', 'sleepy')
+EMMA_EXPR = ('blink', 'wink', 'happy', 'sad', 'hurt', 'serious', 'surprised', 'sleepy', 'panic', 'angry', 'talk')      # (2.94m: panic and angry - her Easter eggs; 3.4f: talk - appended, the others keep their numbers)
+CELI_EXPR = ('blink', 'tsk', 'huff', 'hurt', 'serious', 'surprised', 'sleepy', 'talk')     # (3.4f: talk)
 CECIL_EXPR = ('blink', 'deadpan', 'roll', 'sly', 'hurt', 'serious', 'surprised', 'sleepy', 'blush')     # (2.94m: blush - Emma's hug)
 
 
@@ -67,7 +67,7 @@ def emma_face(expr, eye_dark, eye_mid, eye_light, eye_glow, pupil):
         x0, y0 = cx - 5, 13; sx = 1 if not flip else -1
         a, b = (x0 + 2, x0 + 8) if not flip else (x0 + 8, x0 + 2)
         d.line((a, y0 + 3, b, y0 + 7), fill=P(LASH), width=2); d.line((b, y0 + 7, a, y0 + 11), fill=P(LASH), width=2)
-    if expr in (None, 'sad', 'serious', 'sleepy'):
+    if expr in (None, 'sad', 'serious', 'sleepy', 'talk'):
         lid = {'serious': 4, 'sleepy': 7}.get(expr, 0)                               # (sleepy: the lids heavy, half down)
         eye_open(9, False, lid); eye_open(27, True, lid)
     elif expr == 'surprised':
@@ -114,6 +114,9 @@ def emma_face(expr, eye_dark, eye_mid, eye_light, eye_glow, pupil):
     elif expr == 'panic':                                                            # (2.94m) a wobbling wail, the tongue curled
         d.polygon([(13, 29), (15, 27), (17, 28), (19, 27), (21, 28), (23, 27), (23, 31), (13, 31)], fill=P('#4a1410'))
         d.ellipse((16, 29, 22, 32), fill=P('#c04a58'))
+    elif expr == 'talk':                                                             # (3.4f) mid-word: a soft open mouth, a little tongue
+        d.ellipse((15, 27, 20, 31), fill=P('#5a1a14')); d.chord((16, 29, 19, 32), 180, 360, fill=P('#f07a8a'))
+        d.line((16, 27, 19, 27), fill=P(MOUTH))
     elif expr == 'angry':                                                            # (2.94m) "Frik you!" - a shout
         d.ellipse((14, 26, 22, 32), fill=P('#4a1410')); d.chord((15, 29, 21, 33), 180, 360, fill=P('#c04a58'))
         d.line((15, 27, 21, 27), fill=P('#ffffff'))
@@ -199,7 +202,7 @@ def celi_face(expr):
         d.ellipse((x0 + 3, y0 + 1, x0 + 7, y0 + 6), fill=P('#f4c830')); d.ellipse((x0 + 4, y0 + 2, x0 + 6, y0 + 5), fill=P('#c88a10'))
         d.arc((x0 - 1, y0 - 3, x0 + 11, y0 + 8), 200, 340, fill=P(LID), width=2)
         d.point((x0 + 4, y0 + 2), fill=P('#ffffff'))
-    if expr in (None, 'serious'):
+    if expr in (None, 'serious', 'talk'):
         eye(9, False); eye(27, True)
     elif expr == 'surprised':
         wide(9, False); wide(27, True)
@@ -245,6 +248,9 @@ def celi_face(expr):
         d.ellipse((17, 27, 20, 30), fill=P(M)); d.ellipse((18, 28, 19, 29), fill=P('#5a3a7a'))
     elif expr == 'sleepy':
         d.line((17, 28, 20, 28), fill=P(M)); d.polygon([(19, 28), (20, 28), (19.5, 29.5)], fill=P('#ffffff'))
+    elif expr == 'talk':                                                                   # (3.4f) mid-word: open, one fang showing
+        d.ellipse((16, 27, 21, 31), fill=P(M)); d.ellipse((17, 29, 20, 31), fill=P('#5a3a7a'))
+        d.polygon([(19, 27.5), (20, 27.5), (19.5, 29.5)], fill=P('#ffffff'))
     elif expr == 'serious':
         d.line((15, 27, 21, 27), fill=P(M)); d.line((15, 27, 15, 29), fill=P(M)); d.line((21, 27, 21, 29), fill=P(M))
         for fx in (16, 20): d.polygon([(fx, 28), (fx + 1, 28), (fx + 0.5, 30)], fill=P('#ffffff'))

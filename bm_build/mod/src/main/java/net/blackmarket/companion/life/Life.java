@@ -96,6 +96,7 @@ public final class Life {
 		});
 		ServerTickEvents.END_SERVER_TICK.register(s -> {
 			now = s.getTickCount();
+			if (Roster.ready()) try { Mouths.tick(); } catch (Exception e) { org.slf4j.LoggerFactory.getLogger("bmcompanion").warn("mouths", e); }
 			if (now % RATE == 0 && Roster.ready()) try { tick(s); } catch (Exception e) { org.slf4j.LoggerFactory.getLogger("bmcompanion").warn("follower life", e); }
 			if (now % 6000 == 0) Bonds.save();
 		});
@@ -302,6 +303,7 @@ public final class Life {
 		if (e == null || t == null) return;
 		sb.getOrCreatePlayerScore(host, e).set(idx + 1);
 		sb.getOrCreatePlayerScore(host, t).set(ticks);
+		Mouths.hold(host, ticks);
 	}
 
 	/** a line of its own, for a moment (none if it has said something in the last few seconds, unless it must) */
@@ -350,6 +352,21 @@ public final class Life {
 	// ------------------------------------------------------------------------------------------------ walking about
 
 	/** where life sends it: a goal of the follower's own (FollowerAI puts it in, before following you) */
+	/** (3.4f) STAY - in a scene, once everyone's on their spot: with nowhere the scene sends it, it holds its spot (never
+	 *  wandering back to you mid-line) */
+	public static final class Stay extends Goal {
+		final TamableAnimal f;
+		public Stay(TamableAnimal f) { this.f = f; setFlags(EnumSet.of(Flag.MOVE)); }
+		@Override public boolean canUse() {
+			S st = STATES.get(f);
+			return st != null && st.scene != null && st.scene.gathered && !st.scene.done && st.moveTo == null && f.getTarget() == null
+				&& f.getOwner() != null && f.distanceToSqr(f.getOwner()) < 16 * 16;
+		}
+		@Override public boolean canContinueToUse() { return canUse(); }
+		@Override public void start() { f.getNavigation().stop(); }
+		@Override public void tick() { if (!f.getNavigation().isDone()) f.getNavigation().stop(); }
+	}
+
 	public static final class Walk extends Goal {
 		final TamableAnimal f;
 		public Walk(TamableAnimal f) { this.f = f; setFlags(EnumSet.of(Flag.MOVE)); }
@@ -370,6 +387,12 @@ public final class Life {
 				st.arrived = true; st.moveTo = null; f.getNavigation().stop();
 				if (st.moveToE != null) f.getLookControl().setLookAt(st.moveToE, 30, 30);
 				st.moveToE = null;
+				return;
+			}
+			double fx = f.getX() - st.moveTo.x, fz = f.getZ() - st.moveTo.z;
+			if (st.moveDist < 0.6 && fx * fx + fz * fz < 2.2 * 2.2 && Math.abs(f.getY() - st.moveTo.y) < 1.1) {   // (3.4f: a spot to stand on exactly -
+				f.getNavigation().stop();                                                                          //  the last steps straight there; a
+				f.getMoveControl().setWantedPosition(st.moveTo.x, st.moveTo.y, st.moveTo.z, st.speed);             //  path calls the block "reached" a block early)
 				return;
 			}
 			if (f.tickCount % 10 == 0 || f.getNavigation().isDone()) f.getNavigation().moveTo(st.moveTo.x, st.moveTo.y, st.moveTo.z, st.speed);

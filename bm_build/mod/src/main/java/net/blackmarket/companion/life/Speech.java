@@ -49,6 +49,7 @@ public final class Speech {
 		t.putInt("a", host.getId());
 		t.putString("k", r.key);
 		t.putString("t", text);
+		Mouths.start(host, r, text);
 		boolean ownerTold = false;
 		for (ServerPlayer p : host.level().getServer().getPlayerList().getPlayers()) {
 			if (p.level() != host.level() || p.distanceTo(host) > HEAR) continue;

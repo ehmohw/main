@@ -1,4 +1,4 @@
-# Black Market — v3.4e (Java 26.4)
+# Black Market — v3.4f (Java 26.4)
 
 The Black Market now ships as **one complete pack, boss dungeons included** (the old "Phase 2 TEST" build is the main version). This README covers the market and the world; `README_PHASE2.md` covers the seven boss dungeons and the Hollow King's gear.
 
@@ -20,6 +20,19 @@ A data pack + resource pack. No mods required, and it works alongside Fabric.
 New structures only generate in **chunks that haven't been explored yet**. Fly out to fresh land, or use the admin commands below to place one for testing.
 
 Without the resource pack, the tokens, keys, hats and rats show as missing textures. Everything still works.
+
+## New in 3.4f: room to perform, and talking mouths
+
+- **Scenes give everyone their own spot.** Before a scene starts, each character in it walks to a spot of their own:
+  a shallow arc across your view, facing you, at least 3 blocks away. The one leading the scene stands in the middle,
+  and bigger characters get wider gaps. Once everyone is on their spot, they turn half towards each other and half
+  towards you, and the scene begins. No more huddles where nobody can see who's talking. (If someone can't reach their
+  spot, say in a narrow corridor, the scene plays anyway as long as they're close.)
+- **Emma, Celi and Leo move their mouths when they talk.** Each has a new open-mouthed face. While one of them is
+  speaking, the mouth opens and shuts in syllables, in time with the speech bubble typing out. Actions in brackets
+  aren't spoken, so the mouth stays still for those. A face a scene or a mood is showing (a smirk, a wince, a blink)
+  is left alone. Cecil is only glowing eyes, so his face doesn't change.
+- (Needs the Companion mod: both features run in it.)
 
 ## New in 3.4e: thirty new scenes, and the Keeper of Bonds comes alive
 
