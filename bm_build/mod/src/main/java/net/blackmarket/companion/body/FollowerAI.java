@@ -89,6 +89,8 @@ public final class FollowerAI {
 		f.setPathfindingMalus(net.minecraft.world.level.pathfinder.PathType.DOOR_WOOD_CLOSED, 0.0f);
 		f.setPathfindingMalus(net.minecraft.world.level.pathfinder.PathType.WATER, 2.0f);
 		f.setPathfindingMalus(net.minecraft.world.level.pathfinder.PathType.WATER_BORDER, 0.0f);
+		// (3.3c) round the webs: cobwebs are on 26.4's "sticky" pathfinding list (phase298) - a follower goes further round than most
+		f.setPathfindingMalus(net.minecraft.world.level.pathfinder.PathType.STICKY, 16.0f);
 		g.bm$goals().addGoal(3, new net.minecraft.world.entity.ai.goal.OpenDoorGoal(f, true));
 		g.bm$goals().addGoal(2, new SitWhenOrderedToGoal(f));
 		g.bm$goals().addGoal(4, new MeleeAttackGoal(f, 1.2, true));

@@ -28,7 +28,10 @@
 		"GuardEndermanPlaceMixin",
 		"GuardFireMixin",
 		"GuardFrameMixin",
-		"GuardHangMixin"
+		"GuardHangMixin",
+		"ShrugSplashMixin",
+		"ShrugCloudMixin",
+		"ShrugArrowMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

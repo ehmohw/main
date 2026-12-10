@@ -1,4 +1,4 @@
-# Black Market — v3.3b (Java 26.4)
+# Black Market — v3.3c (Java 26.4)
 
 The Black Market now ships as **one complete pack, boss dungeons included** (the old "Phase 2 TEST" build is the main version). This README covers the market and the world; `README_PHASE2.md` covers the seven boss dungeons and the Hollow King's gear.
 
@@ -20,6 +20,24 @@ A data pack + resource pack. No mods required, and it works alongside Fabric.
 New structures only generate in **chunks that haven't been explored yet**. Fly out to fresh land, or use the admin commands below to place one for testing.
 
 Without the resource pack, the tokens, keys, hats and rats show as missing textures. Everything still works.
+
+## New in 3.3c: bosses shrug off potion tricks, and mobs walk round cobwebs
+
+Still Minecraft Java 26.4; a drop-in update over 3.3b. Two of 26.4's new lists, put to work.
+
+- **Bosses shrug off potion tricks** (with the Companion mod). A Splash or Lingering Potion, or a tipped arrow, that would
+  slow, weaken, poison, wither, float or freeze a boss now lasts **2 seconds at most** on it, and the thrower is told
+  "It shrugs it off". This covers every boss with a bossbar: the seven boss dungeons, the Dread three, the Sovereign,
+  Vexis, the Monstrosity, the vault guardians and the rest. Ordinary mobs take potions as always. The bosses' own fight
+  mechanics and the market's ability items are left alone: only potions and tipped arrows are cut short. In a lingering
+  cloud a boss stays affected while it stands in it, but each touch lasts 2 seconds.
+  - 26.4's own "immune to" lists work per mob *type*, and the bosses are husks, drowned and vindicators like any others,
+    so listing those types would have made every husk in the world immune. The pack keeps its own list instead,
+    `#bm:boss_shrugs` (Slowness, Weakness, Poison, Wither, Levitation, Freezing). Edit it in a data pack to change which
+    effects bosses shrug off. Without the mod nothing reads it, and fights are as before.
+- **Mobs walk round cobwebs.** Cobwebs are on 26.4's "sticky" pathfinding list now (with honey), so walking mobs go
+  round a web when there's a way, rather than straight into it. That means followers in crypts and dungeons no longer get
+  stuck in the webs on their way to you. With the mod, followers go further round than other mobs.
 
 ## New in 3.3b: the Partner Wheel's key, and longer attack orders
 
