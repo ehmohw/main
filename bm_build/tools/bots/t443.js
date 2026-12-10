@@ -134,7 +134,7 @@ const res = [];
   ok('MUSICAL CUSHIONS: it plays (three of them, two cushions)', /Playing/.test(await play('musical_cushions')));
   ok('...round you they go, to the music', await wait(4000, async () => /\[musical_cushions\]/.test(await report())));
   ok('...the music stops: two of them sit on the two cushions', await wait(25000, async () => await riding() === 2, 500), `riding ${await riding()}`);
-  ok('...and the one left standing sulks (the Keeper floats - it never sits)', /left standing/.test(sayText('keeper')), sayText('keeper'));
+  ok('...and the one left standing sulks (the Keeper floats - she never sits)', /left standing/.test(sayText('keeper')), sayText('keeper'));
   await sleep(2000);
   ok('...still sat (the scene isn\'t stopped by their sitting)', await riding() === 2 && /\[musical_cushions\]/.test(await report()), await report());
   await ended('musical_cushions');

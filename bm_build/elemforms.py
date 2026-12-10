@@ -635,7 +635,7 @@ THEY = {'her': 'she', 'him': 'he', 'it': 'it'}
 
 
 def _pron(k):
-    return {'celi': 'her', 'eraser': 'it', 'lantern': 'it', 'keeper': 'it', 'sovereign': 'it'}.get(k, 'him')
+    return {'celi': 'her', 'eraser': 'it', 'lantern': 'it', 'keeper': 'her', 'sovereign': 'it'}.get(k, 'him')
 
 
 def generate(G):

@@ -25,17 +25,17 @@ Without the resource pack, the tokens, keys, hats and rats show as missing textu
 
 Still Minecraft Java 26.4; a drop-in update over 3.4d. Everything here needs the Companion mod.
 
-**The Keeper of Bonds** is now part of follower life:
-- **Idle:** its two rings of motes tip and settle, its six wings breathe open and shut, and the loom at its heart sways.
-  Now and then it works an unseen loom, or spreads its wings wide in a shower of light.
-- **Lines:** its own lines for weather, gifts, petting, fights and more. It loves string and hates shears.
+**The Keeper of Bonds** is now part of follower life, and she's a she now (she was "it" before):
+- **Idle:** her two rings of motes tip and settle, her six wings breathe open and shut, and the loom at her heart sways.
+  Now and then she works an unseen loom, or spreads her wings wide in a shower of light.
+- **Lines:** her own lines for weather, gifts, petting, fights and more. She loves string and hates shears.
 - **Scenes:**
-  - It ties a thread of light between you and another follower.
-  - It double-knots two followers together.
-  - It counts the motes and finds someone's.
-  - It ties Bender a little bow.
-  - It talks stories with Mr. Capshun.
-  - It tells Emma which mote is hers.
+  - She ties a thread of light between you and another follower.
+  - She double-knots two followers together.
+  - She counts the motes and finds someone's.
+  - She ties Bender a little bow.
+  - She talks stories with Mr. Capshun.
+  - She tells Emma which mote is hers.
 
 **Scenes are rarer now, so each one feels special.** A scene starts at most once every 15 to 30 minutes (chosen at random
 each time), and only while you've been standing around for a while. The chatter setting still scales it: quiet is 30 to

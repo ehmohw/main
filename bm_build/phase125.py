@@ -85,7 +85,7 @@ WHO = {   # follower: (name, pronoun, colour, host type, host tag, try (as you),
     'pxleo': ('8-Bit Leo', 'him', '#4ab0ff', 'wolf', 'bm.xlpet', 'p213l/try_summon', 'p213l/home'),
     'pxemma': ('8-Bit Emma', 'her', '#ff6ac8', 'wolf', 'bm.xmpet', 'p213e/try_summon', 'p213e/home'),
     'sky': ('The Sky Buddies', 'them', '#ffd04a', 'wolf', 'bm.ybpet', 'p211/try_summon', 'p211/home'),
-    'keeper': ('The Keeper of Bonds', 'it', '#ffd6f0', 'wolf', 'bm.tkpet', 'p254/try_summon', 'p254/home'),   # (3.0: [keeper hook] the 51st - last, as the gallery's last)
+    'keeper': ('The Keeper of Bonds', 'her', '#ffd6f0', 'wolf', 'bm.tkpet', 'p254/try_summon', 'p254/home'),   # (3.0: [keeper hook] the 51st - last, as the gallery's last)
 }
 if __import__('rkflag').ON: WHO['ratking'] = ('The Rat King', 'him', '#ffc23a', 'wolf', 'bm.rwpet', 'p262/try_summon', 'p262/home')   # (the 52nd - the Keeper's counterpart)      # (3.0k: the Rat King - rkflag)
 __import__('fol5').reg(__name__, globals())      # (3.1: the new followers - fol5, fol5flag)

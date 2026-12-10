@@ -115,7 +115,7 @@ class RatKing(RP.Cfg):
               ("The King's Cut", 'every monster you kill with him near: one in three pays a tithe - gold nuggets, now and then an emerald, very rarely a Token'),
               ('Bonds and Debts', 'with the Keeper of Bonds out too: Luck and Haste for you - one weaves the bonds, the other keeps the books'),
               ('Companion size', 'his menu: as large and imposing as on his throne, or about a head shorter than you - his hitbox with it')]
-    INTRO = [T('The Rat King', COL, bold=True), T(' - the Keeper\'s counterpart: where it weaves every bond, he keeps the books on them. ', 'gray'),
+    INTRO = [T('The Rat King', COL, bold=True), T(' - the Keeper\'s counterpart: where she weaves every bond, he keeps the books on them. ', 'gray'),
              T('"A debt is a bond too, if you ask me."', LINE, italic=True)]
     BURST = ['particle minecraft:dust{color:[1.0,0.78,0.2],scale:1.2} ~ ~1.2 ~ 0.5 0.8 0.5 0 20', 'particle minecraft:large_smoke ~ ~0.6 ~ 0.4 0.4 0.4 0.02 10',
              'particle minecraft:wax_on ~ ~1.4 ~ 0.5 0.7 0.5 0 10']

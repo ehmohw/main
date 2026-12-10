@@ -344,7 +344,7 @@ ASSAULT['keeper'] = R('p254', 'qb', 34, None,
               'minecraft:block.amethyst_block.break', 0.7)},
     tl={1: ['P tug_up', S('block.amethyst_block.resonate', 1, 1.2)], 3: ['P tug', 'H1', 'PULLX 3..10'], 12: ['P weave_up', S('block.amethyst_cluster.step', 1, 0.8)],
         15: ['P weave', 'H1'], 18: ['P weave_hold', at('particle minecraft:end_rod ~ ~1 ~ 0.6 0.6 0.6 0.01 20')], 23: ['P weave_end', 'H2'], 30: ['P bow']})
-NAMES['keeper'] = ('Bound Fast', 'casts a thread and tugs the monster in, weaves it into its web and pulls the web tight')
+NAMES['keeper'] = ('Bound Fast', 'casts a thread and tugs the monster in, weaves it into her web and pulls the web tight')
 
 # ---- THE RAT KING: a decree, the sceptre - and his court answers the whistle
 ASSAULT['ratking'] = R('p262', 'qw', 34, D(1.6, 1.0, 0),

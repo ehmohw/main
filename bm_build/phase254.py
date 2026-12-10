@@ -57,10 +57,10 @@ SEQ_END = 120                                   # (the send-off: ticks from the 
 item('bond_thread', TOTEM, 'The Bond Thread', COL,
      ['A spool of golden thread, wound in every colour', 'of every friend you have walked beside.',
       ('Woven by the Keeper of Bonds, for you alone.', 'light_purple'),
-      ('Use: call the Keeper (again: call it over).', 'blue'), ('Sneak + use: its menu.', 'blue'), ('A tug, a mending, and THE WEAVE.', 'blue'),
-      ('The Fourth Thread: it never counts among', 'blue'), ('your three followers - four can walk with you.', 'blue'),
-      ('Lifeline: once a day, near you, its thread', 'blue'), ('catches a blow that would kill you.', 'blue'),
-      ('If it faints: 2 minutes before it can return.', 'gray')],
+      ('Use: call the Keeper (again: call her over).', 'blue'), ('Sneak + use: her menu.', 'blue'), ('A tug, a mending, and THE WEAVE.', 'blue'),
+      ('The Fourth Thread: she never counts among', 'blue'), ('your three followers - four can walk with you.', 'blue'),
+      ('Lifeline: once a day, near you, her thread', 'blue'), ('catches a blow that would kill you.', 'blue'),
+      ('If she faints: 2 minutes before she can return.', 'gray')],
      model='bm:bond_thread', stack=1, cat='magic', glint=True, comps=hold('none'), tier=3)
 
 
@@ -69,7 +69,7 @@ class Keeper(RP.Cfg):
     W, NAME, COL, LINE, pfx, ab, q = 'keeper', 'The Keeper of Bonds', COL, LINE, 'p254', 'tk', 'qb'
     A = RF2.art(KA)
     MENU, PET_HP, PET_CD, ITEM = 5250, 40, 120, 'bond_thread'
-    pron, they = 'it', 'it'
+    pron, they = 'her', 'she'
     FACE = dict(KA.FACE_MAP)
     ATTRS = dict(armor=6, attack_damage=4, movement_speed=0.36, follow_range=32, step_height=1.1)
     SCALE, HIT = 1.0, (0.9, 2.2)                # (3.0c: it stands 2.14 tall now - was 2.34)
@@ -77,12 +77,12 @@ class Keeper(RP.Cfg):
     #        bm.qbhd on the owner picks the '_h' models of KA.HOOD_PARTS (the head - a model per face - and the body's cowl);
     #        the wardrobe's looks ride on top (phase138's '_c<k>', the hair recoloured with the cloth); the figurine, the doll
     #        and the frame keep the hood up
-    FORM = ('bm.qbhd', KA.HOOD_SFX, 'Sunlit', None, '(it lowers its hood - pearl hair, combed back tight, and a sunburst of light behind it)',
-            '(it draws its hood up again, and the sunlight folds away inside it)',
-            'Its hood down: hair of pearl in a high ponytail, a sunburst of light behind its head.')
+    FORM = ('bm.qbhd', KA.HOOD_SFX, 'Sunlit', None, '(she lowers her hood - pearl hair, combed back tight, and a sunburst of light behind her)',
+            '(she draws her hood up again, and the sunlight folds away inside it)',
+            'Her hood down: hair of pearl in a high ponytail, a sunburst of light behind her head.')
     FORM_PARTS = KA.HOOD_PARTS
-    FORM_WARDROBE = (5288, GOLD, 'Sunlit - its hood down: hair of pearl in a high, tight ponytail, and a sunburst of light behind its head. '
-                                 'Every look and every face still on it. On or off here.')
+    FORM_WARDROBE = (5288, GOLD, 'Sunlit - her hood down: hair of pearl in a high, tight ponytail, and a sunburst of light behind her head. '
+                                 'Every look and every face still on her. On or off here.')
     CYCLE = P235.cycle((240, [(0, 'idle_a'), (80, 'idle_b'), (160, 'idle_c'), (210, 'idle_a')]), (240, [(0, 'sit_a'), (120, 'sit_b')]),
                        (None, [(0, 'happy')]),
                        {8: (None, [(0, 'tug_up'), (6, 'tug'), (14, 'idle_a')]),
@@ -91,27 +91,27 @@ class Keeper(RP.Cfg):
                         14: (None, [(0, 'gift'), (16, 'happy'), (28, 'idle_a')])})
     DUR = dict(P235._DUR, tug_up=4, tug=2, weave_up=6, weave=6, weave_hold=8, weave_end=8, mend_a=4, mend=6, gift=8,
                tend_a=30, tend_b=30, bow=12, rise=10)
-    QUIPS = ['(it hums, and the motes round it turn a little faster)', '"Every one of them is still with you. I can feel the threads."',
-             '(it tucks a loose thread back into its sleeve, very carefully)', '"You walk so far. The tapestry keeps getting longer."',
-             '(its eyes of light crinkle into happy little crescents)', '"Shall I tell you a secret? Emma\'s thread was the first."']
-    HELLO = ('(the Keeper glides back to your side, the motes round it settling)', '(a thread of light draws itself out of the air - and the Keeper of Bonds is there, its loom aglow)',
-             '(it bows, unravels into a hundred bright threads, and is gone)')
-    SIT = ('"Shall we go on? There are always more threads."', '(it kneels on its robe, folds its wings, and weaves a little while it waits)')
+    QUIPS = ['(she hums, and the motes round her turn a little faster)', '"Every one of them is still with you. I can feel the threads."',
+             '(she tucks a loose thread back into her sleeve, very carefully)', '"You walk so far. The tapestry keeps getting longer."',
+             '(her eyes of light crinkle into happy little crescents)', '"Shall I tell you a secret? Emma\'s thread was the first."']
+    HELLO = ('(the Keeper glides back to your side, the motes round her settling)', '(a thread of light draws itself out of the air - and the Keeper of Bonds is there, her loom aglow)',
+             '(she bows, unravels into a hundred bright threads, and is gone)')
+    SIT = ('"Shall we go on? There are always more threads."', '(she kneels on her robe, folds her wings, and weaves a little while she waits)')
     FAINT = '"Only a loose thread... I will mend it..."'
-    NOT_YOURS = '(it bows to you, kindly - but its thread runs to somebody else)'
-    POWERS = [('Tug', 'a foe 2.5 to 10 off, every 3 s: a thread cast out - the foe yanked in toward it, 5'),
+    NOT_YOURS = '(she bows to you, kindly - but her thread runs to somebody else)'
+    POWERS = [('Tug', 'a foe 2.5 to 10 off, every 3 s: a thread cast out - the foe yanked in toward her, 5'),
               ('Mend', 'you, hurt in a fight, every 10 s: you and every follower of yours near - Instant Health and Regeneration II'),
-              ('The Weave', 'charged, every minute: a web of threads over every foe within 8 - bound fast and weakened, 7, and 6 more as it pulls tight'),
+              ('The Weave', 'charged, every minute: a web of threads over every foe within 8 - bound fast and weakened, 7, and 6 more as she pulls tight'),
               ('Gift', 'out of a fight beside you, every minute: a small gift - a little useful thing, or a kindness'),
               ('Bond', 'each of your other followers out near you is a thread pulled taut: Luck, then Regeneration, and with three Resistance and Strength - '
-                       'and from two on, your followers near it hit a little harder'),
-              ('The Fourth Thread', 'it is never counted among your followers: with it out, three others can walk with you too - four in all'),
-              ('Lifeline', 'out and within 24 of you, once a day: a blow that would kill you, its thread catches instead - you live, with Regeneration and a '
-                           'little Absorption; then it rests until dawn. (It rests in an empty off hand, unseen; with that hand full it can only catch you at '
+                       'and from two on, your followers near her hit a little harder'),
+              ('The Fourth Thread', 'she is never counted among your followers: with her out, three others can walk with you too - four in all'),
+              ('Lifeline', 'out and within 24 of you, once a day: a blow that would kill you, her thread catches instead - you live, with Regeneration and a '
+                           'little Absorption; then she rests until dawn. (It rests in an empty off hand, unseen; with that hand full she can only catch you at '
                            'the brink - two hearts or less)'),
-              ('The Motes', 'fifty bonds circle it, each a friend\'s colour - slowly, always')]
+              ('The Motes', 'fifty bonds circle her, each a friend\'s colour - slowly, always')]
     INTRO = [T('The Keeper of Bonds', COL, bold=True), T(' - woven from the threads of every bond you have made. ', 'gray'),
-             T('The more friends beside you, the stronger it holds.', LINE, italic=True)]
+             T('The more friends beside you, the stronger her thread holds.', LINE, italic=True)]
     BURST = ['particle minecraft:end_rod ~ ~1.2 ~ 0.4 0.7 0.4 0.04 20', 'particle minecraft:dust{color:[1.0,0.84,0.94],scale:1.1} ~ ~1.2 ~ 0.5 0.7 0.5 0 12',
              'particle minecraft:dust{color:[0.6,0.8,1.0],scale:0.9} ~ ~1.4 ~ 0.5 0.7 0.5 0 8']
     FADE_SOUND = 'playsound minecraft:block.amethyst_block.resonate neutral @a[distance=..20] ~ ~ ~ 0.8 1.4'
@@ -120,7 +120,7 @@ class Keeper(RP.Cfg):
     ENC_POSES = [(0, 'tend_a'), (40, 'tend_b')]
     ENC_PARTICLE = 'execute if score #f bm.rng matches 20 run particle minecraft:end_rod ~ ~1.6 ~ 0.4 0.4 0.4 0.01 3'
     ADV = ('The Keeper of Bonds', 'Meet every friend there is to meet - and take the last thread from the Loom Sanctuary')
-    ADMIN_HINT = 'Meet every other follower: the Compass of Bonds leads to the Loom Sanctuary in the sky, where it waits.'
+    ADMIN_HINT = 'Meet every other follower: the Compass of Bonds leads to the Loom Sanctuary in the sky, where she waits.'
     MEET_HINT = 'Meet every other follower, and follow the Compass of Bonds into the sky.'
 
 
@@ -143,8 +143,8 @@ P188.VNAME.update({'keeper': 'the Keeper of Bonds'})
 P188.PAIRS.update({
     'tk_bender': ('keeper', 'bender', 'The Goodest Thread', '#e0a860', 'The Keeper of Bonds and Bender - one of the very first threads, and one of the brightest',
                   _eff(('speed', 0), ('regeneration', 0)),
-                  [('bender', '(chases a mote round and round it, tail going like mad)'), ('keeper', '"Yes, that one is yours. The brightest gold in the whole loom."')],
-                  [('keeper', '(it ties a loose thread round his collar in a little bow)', 'bender', '(sits very straight. He is so proud.)')]),
+                  [('bender', '(chases a mote round and round her, tail going like mad)'), ('keeper', '"Yes, that one is yours. The brightest gold in the whole loom."')],
+                  [('keeper', '(she ties a loose thread round his collar in a little bow)', 'bender', '(sits very straight. He is so proud.)')]),
     'tk_capshun': ('keeper', 'capshun', 'The Last Chapter', '#f0f0f0', 'The Keeper of Bonds and Mr. Capshun - the narrator, and the one who keeps every story',
                    _eff(('luck', 0), ('haste', 0)),
                    [('capshun', '[Mr. Capshun narrates: "And at the end of every story, a loom - and every thread of it, a friend."]'), ('keeper', '"You tell it well. I only weave it."')],
@@ -244,10 +244,10 @@ def _abilities(G, X):
     # GIFT: out of a fight, a small gift - one of six
     say = lambda line: 'execute unless entity @s[tag=bm.hush] run ' + G.title('@s', 'actionbar', [T('The Keeper of Bonds: ', COL, bold=True), T(line, LINE, italic=True)])
     GIFTS = [(['give @s minecraft:golden_carrot 3'], '(a little gift: three golden carrots, tied with a ribbon of thread)'),
-             (['give @s minecraft:experience_bottle 4'], '(a little gift: four bottles of light it caught in its loom)'),
+             (['give @s minecraft:experience_bottle 4'], '(a little gift: four bottles of light she caught in her loom)'),
              (['give @s minecraft:arrow 16'], '(a little gift: a bundle of arrows, their fletching woven bright)'),
-             (['give @s minecraft:emerald 2'], '(a little gift: two emeralds it found in the hem of its robe)'),
-             (['effect give @s minecraft:speed 120 0 true', 'effect give @s minecraft:haste 120 0 true'], '(a little gift: it ties a thread round your wrist - your step is lighter)'),
+             (['give @s minecraft:emerald 2'], '(a little gift: two emeralds she found in the hem of her robe)'),
+             (['effect give @s minecraft:speed 120 0 true', 'effect give @s minecraft:haste 120 0 true'], '(a little gift: she ties a thread round your wrist - your step is lighter)'),
              (['effect give @s minecraft:luck 300 0 true', 'effect give @s minecraft:hero_of_the_village 120 0 true'], '(a little gift: a kind word, woven into your cloak - folk will be kind to you)')]
     fn(f'{pfx}/kind', ['execute on owner if entity @s[distance=..8,tag=!bm.nogift_kb] at @s run function bm:p254/gift_you'])
     fn('p254/gift_you', [f'execute store result score #r bm.rng run random value 1..{len(GIFTS)}'] +
@@ -282,16 +282,16 @@ def _encounter(G, X):
     fn('p254/enc/arrive', ['function bm:p254/enc/spawn', 'particle minecraft:end_rod ~ ~1.2 ~ 0.6 1 0.6 0.04 40',
                            'playsound minecraft:block.amethyst_block.resonate neutral @a[distance=..32] ~ ~ ~ 1 0.8',
                            tellraw(f'@a[{BOX},tag=bm.kbcomp,tag=!bm.tkmet]', [T('On the dais, before the great loom, someone is weaving. ', LINE, italic=True),
-                                                                               T('Fifty little lights turn slowly round it - and every one of them is a colour you know.', 'gray', italic=True)])])
+                                                                               T('Fifty little lights turn slowly round her - and every one of them is a colour you know.', 'gray', italic=True)])])
     # ---- talking to it
     ksay = lambda txt: title('@s', 'actionbar', [T('The Keeper of Bonds: ', COL, bold=True), T(txt, LINE)])
     kchat = lambda parts: tellraw('@s', [T('The Keeper of Bonds: ', COL, bold=True)] + parts)
-    fn('p254/enc/talk', [f'execute if score {X.here} bm.qbsq matches 1.. run return run ' + ksay('(it is weaving the last thread - only a moment more)'),
+    fn('p254/enc/talk', [f'execute if score {X.here} bm.qbsq matches 1.. run return run ' + ksay('(she is weaving the last thread - only a moment more)'),
                          f'execute if entity @s[tag=bm.tkmet] run return run ' + ksay('"I am already with you. Feel the thread in your pack - it is warm."'),
                          f'execute if {holds} run return run ' + ksay('"I am already with you. Feel the thread in your pack - it is warm."'),
                          f'execute unless entity @s[tag=bm.kbcomp] unless {compass} run return run function bm:p254/enc/not_yet',
                          'function bm:p254/enc/farewell'])
-    fn('p254/enc/not_yet', [kchat([T('(it looks up from the loom, and its eyes of light crinkle, kindly) ', 'gray', italic=True),
+    fn('p254/enc/not_yet', [kchat([T('(she looks up from the loom, and her eyes of light crinkle, kindly) ', 'gray', italic=True),
                                    T('"Not yet, little one. Your tapestry still has threads to spin - friends you have not met. '
                                      'When the compass finds you, come back. I will be here."', LINE)]),
                             'playsound minecraft:block.amethyst_block.chime player @s ~ ~ ~ 0.6 1.6'])
@@ -304,7 +304,7 @@ def _encounter(G, X):
     n = {'score': {'name': '@s', 'objective': 'bm.qbn'}, 'color': GOLD, 'bold': True}
     fn('p254/enc/farewell', count + ['execute unless score @s bm.pid matches 1.. run function bm:p21/pid',
                                      f'scoreboard players set {X.here} bm.qbsq 1', f'scoreboard players operation {X.here} bm.qbo = @s bm.pid',
-                                     kchat([T('(it sets down its shuttle, and turns to you) ', 'gray', italic=True),
+                                     kchat([T('(she sets down her shuttle, and turns to you) ', 'gray', italic=True),
                                             T('"There you are. I have been weaving you for a long time, you know."', LINE)]),
                                      kchat([T('"Every friend you walked beside left a thread in my loom - Emma\'s pink first, and then the rest, one by one, '
                                               'each in its own colour."', LINE)]),
@@ -337,7 +337,7 @@ def _encounter(G, X):
                          'tag @s remove bm.tkhere',
                          'execute if score #kbg bm.rng matches 0 run scoreboard players set @s bm.qbsq 0'])          # (they left before it was done: it goes back to its loom)
     fn('p254/enc/given', ['scoreboard players set #kbg bm.rng 1',
-                          kchat([T('(it draws the last thread out of the loom - gold, and every colour at once - winds it round a little spool, '
+                          kchat([T('(she draws the last thread out of the loom - gold, and every colour at once - winds it round a little spool, '
                                    'and puts it in your hands) ', 'gray', italic=True),
                                  T('"There. Wherever you go now, I go with you - and every bond you have made goes with us both."', LINE)]),
                           'particle minecraft:totem_of_undying ~ ~1 ~ 0.6 1 0.6 0.3 40',
@@ -376,8 +376,8 @@ def generate(G):
     _fourth_thread(G)
     _lifeline(G)
     fn('admin/keeper_reset', ['tag @s remove bm.tkmet', 'clear @s *[minecraft:custom_data~{bm:"bond_thread"}]',
-                              G.title('@s', 'actionbar', T('The Keeper has not met you yet: on the island with the Compass, it waits at its loom.', COL))])
-    G.FUNCS['admin/help'].append(G.tellraw('@s', [T('/function bm:admin/keeper_reset', 'yellow'), T('  the Keeper forgets you (bm.tkmet, its thread taken back)', 'gray')]))
+                              G.title('@s', 'actionbar', T('The Keeper has not met you yet: on the island with the Compass, she waits at her loom.', COL))])
+    G.FUNCS['admin/help'].append(G.tellraw('@s', [T('/function bm:admin/keeper_reset', 'yellow'), T('  the Keeper forgets you (bm.tkmet, her thread taken back)', 'gray')]))
 
 
 # ---------------------------------------------------------------- (3.0e) THE FOURTH THREAD and LIFELINE
@@ -470,11 +470,11 @@ def _lifeline(G):
         'playsound minecraft:item.lead.tied player @a[distance=..16] ~ ~ ~ 1 0.7',
         tellraw('@s', [T('The Keeper of Bonds: ', COL, bold=True), T('(a thread snaps taut round you, and holds) ', 'gray', italic=True),
                        T('"Not yet. Your thread is not finished - I have you."', LINE)]),
-        tellraw('@s', [T('(Lifeline: it rests now, until dawn.)', 'dark_gray', italic=True)])])
+        tellraw('@s', [T('(Lifeline: she rests now, until dawn.)', 'dark_gray', italic=True)])])
     # ---- its menu and its ways: "Lifeline: ready" / "resting until dawn"
     fn('p254/life/state', ['scoreboard players set #llr bm.rng 1', f'execute if score @s {LL_DAY} = #day bm.bm run scoreboard players set #llr bm.rng 0'])
-    states = {1: [T('Lifeline: ', COL, bold=True), T('ready', '#9af09a', bold=True), T(' - its thread is with you today.', 'gray')],
-              0: [T('Lifeline: ', COL, bold=True), T('resting until dawn', '#c8b0d8', italic=True), T(' - it caught you once today.', 'gray')]}
+    states = {1: [T('Lifeline: ', COL, bold=True), T('ready', '#9af09a', bold=True), T(' - her thread is with you today.', 'gray')],
+              0: [T('Lifeline: ', COL, bold=True), T('resting until dawn', '#c8b0d8', italic=True), T(' - she caught you once today.', 'gray')]}
 
     def with_state(L, width):
         out = ['function bm:p254/life/state']

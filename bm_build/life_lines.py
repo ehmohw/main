@@ -450,14 +450,14 @@ char('gem', V(NB + 'chime', 1.9, 0.25, 'once'), loves=['minecraft:emerald'], lik
      portal=['(the Gem zips through after you: :O)'], sun=['(the Gem soaks up the sun, every facet ablaze: ^-^)'], seat=['(the Gem settles on the step like a jewel on a cushion)'],
      wave=['(the Gem: o/)'], cheer=['(the Gem: \\o/)'], hello=['(the Gem draws a little hello for {other}: :D)'])
 
-# 3.4e: THE KEEPER OF BONDS - the owner: "add idle animations for the Keeper of Bonds and interactions for her". It floats (its
-# motes, wings and loom alive all the while - the client's Anim), weaves at an unseen loom now and then, spreads its six wings,
-# and ties threads of light between you and the others (its scenes, below).
+# 3.4e: THE KEEPER OF BONDS - the owner: "add idle animations for the Keeper of Bonds and interactions for her". She floats (her
+# motes, wings and loom alive all the while - the client's Anim), weaves at an unseen loom now and then, spreads her six wings,
+# and ties threads of light between you and the others (her scenes, below).
 char('keeper', V('minecraft:block.amethyst_block.chime', 1.15, 0.05), chill='fine', naps=False, fetches=False,
      loves=['minecraft:string'], likes=['minecraft:pink_petals', 'minecraft:amethyst_shard', 'minecraft:white_wool', 'minecraft:glow_berries'],
      hates=['minecraft:shears'],
      thunder=['"Loud. The threads hum when the sky does that."', '(the motes draw in close, like chicks under a wing)'],
-     hurt=['"{you}! Your thread just shook. Are you all right?"', '(every mote round it flares at once)'],
+     hurt=['"{you}! Your thread just shook. Are you all right?"', '(every mote round her flares at once)'],
      low=['"Your thread is thin, {you}. Let me hold it a while."', '"Not yet. Not today. I won\'t let it go."'],
      kill=['"That one had no threads at all. How sad."', '(a mote pulses, pleased with you)'],
      rain=['"Rain on the loom. Everything smells like wet wool."', '(the threads bead with water, like dew on a web)'],
@@ -468,13 +468,13 @@ char('keeper', V('minecraft:block.amethyst_block.chime', 1.15, 0.05), chill='fin
      love=['"String! A whole skein of it! Oh, the things I could weave with this."'], like=['"A {item}. I\'ll weave it into something. Thank you."'],
      meh=['"A {item}... I\'ll find a thread in it somewhere."'], hate=['"Shears. ...Please put those away. Slowly."'],
      fetch=['"Here - it was tied to you all along."'],
-     idle=['"Every friend you\'ve made is a thread. You have more than you think, {you}."', '(it hums, and the motes turn a little faster)',
+     idle=['"Every friend you\'ve made is a thread. You have more than you think, {you}."', '(she hums, and the motes turn a little faster)',
            '"There is a knot in the loom I\'ve never untied. I think it\'s you and Emma."', '"Fifty-one. Fifty-one. ...Yes. All here."',
-           '(it weaves a loose thread back into the air, humming)'],
+           '(she weaves a loose thread back into the air, humming)'],
      spot=['"This place has a thread of its own. Can you feel it?"'], days=['"{days} days of thread. That\'s a lot of weaving."'],
      bond=['"{level}. I tied that one myself."'], portal=['"Wait - the thread\'s caught on the frame - there."'],
-     sun=['(the sun catches its wings, and every feather glows)'], seat=['(it floats down and hovers, just off the cushion)'],
-     wave=['(it waves a sleeve, and a thread waves with it)'], cheer=['(the motes burst out in a ring of light!)'], hello=['"{other}. Your thread\'s looking bright today."'])
+     sun=['(the sun catches her wings, and every feather glows)'], seat=['(she floats down and hovers, just off the cushion)'],
+     wave=['(she waves a sleeve, and a thread waves with it)'], cheer=['(the motes burst out in a ring of light!)'], hello=['"{other}. Your thread\'s looking bright today."'])
 
 # 3.4e: how big each is (Bender brings each a stick sized to them: a twig for Nia, a log for Bloo)
 SIZE = {'emma': 0.8, 'celi': 0.9, 'leo': 1.1, 'cecil': 0.9, 'kw': 0.6, 'demo': 1.2, 'apo': 1.4, 'tul': 1.1, 'omega': 1.5, 'fishy': 0.9, 'dennis': 0.7,
@@ -967,7 +967,7 @@ scene('keeper_bender', ['keeper', 'bender'], [
     (0, 1, 'circle', 0, 100), (2, 1, 'say', '(Bender chases a mote round and round the Keeper, tail going like mad)'), (4, 0, 'g', 'spread', 50),
     (60, 0, 'say', 'Yes, that one\'s yours. The brightest gold in the whole loom.'),
     (110, 0, 'look', 1), (112, 0, 'g', 'weave', 50), (114, 0, 'thread', 0, 1, 60, '1.0,0.8,0.4'),
-    (116, 0, 'say', '(it ties a loose thread round his collar, in a little bow)'), (150, 1, 'g', 'sit', 60), (152, 1, 'say', '(Bender sits very straight. He is so proud.)')],
+    (116, 0, 'say', '(she ties a loose thread round his collar, in a little bow)'), (150, 1, 'g', 'sit', 60), (152, 1, 'say', '(Bender sits very straight. He is so proud.)')],
       weight=1.4)
 scene('keeper_capshun', ['keeper', 'capshun'], [
     (0, 1, 'look', 0), (2, 1, 'say', '[Mr. Capshun narrates: "And at the end of every story, a loom - and every thread of it, a friend."]'),
