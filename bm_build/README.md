@@ -74,6 +74,17 @@ follower isn't changed.
   Golden Doodle: a golden carrot.
 - **A fix to the new menus:** opening one forgets the last you opened, so a button always acts on the frame, case or stand
   you opened it from.
+- **The Frog wears his looks again:** since he moved to his newer body, his recolours, gold skins and shiny skin didn't show
+  on him (on your wheel or anywhere else). Every part of his body takes the look now, and his head keeps it when he blinks.
+- **Emma doesn't dip as you set off:** in her Wraithfire (or Ethereal) Form, walking off from a standstill had her drop to the
+  ground for a moment and fly straight back up. She stays in the air now, and only touches down to walk once she has been
+  walking slowly beside you for half a second.
+- **The display case's "Show the item instead"** says "The item itself. (Punch again for the figurine.)" again.
+- **With the companion mod:**
+  - **No host under a model.** A custom mob's invisible host could still be drawn under its model, as under the Gem of
+    Creativity. Every invisible Black Market mob near you is now hidden.
+  - **Any follower in a look** (the Gem's, for one) is now a full custom body again. That means hits landing on its model, and
+    its wings and face keeping up as it spins. The mod only knew the shapes of each follower's plain models, not of their looks.
 
 ## New in 3.2s: a crew HUD you can move, and holds that never make a second copy
 
