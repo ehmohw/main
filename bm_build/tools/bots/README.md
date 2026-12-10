@@ -1,6 +1,6 @@
 # Playtest bots
 
-Real players for the Black Market datapack. Each bot is a minecraft-protocol client that logs into a local 26.3
+Real players for the Black Market datapack. Each bot is a minecraft-protocol client that logs into a local 26.4
 server as an ordinary, non-operator player and plays: it holds and uses items, right-clicks entities, presses the
 dialog buttons the server sent it, rides, and walks. rcon (the server console) only sets the stage: building an
 arena, teleporting, handing out items with loot tables, reading scores and NBT to check results.
@@ -11,7 +11,7 @@ From `bm_build/`, once per fresh container and again after a restart:
 
     tools/setup_test_env.sh --start
 
-That fetches the 26.3 jars, builds the checkers' reference data, creates the test server in `~/bm_srv`, installs
+That fetches the 26.4 jars, builds the checkers' reference data, creates the test server in `~/bm_srv`, installs
 these packages and starts the server with the built pack. Then:
 
     cd tools/bots
@@ -24,8 +24,20 @@ After rebuilding the pack, `tools/dev.sh --no-build` installs it and `/reload`s.
 dimensions or worldgen.
 
 `npm install` also runs `postinstall.js`, which patches minecraft-protocol 1.68.0 and minecraft-data 3.117.0 for
-26.3: the 26.3 packet table (`patches/`), the 26.3 protocol number in the handshake (`PV=777`, set by the libraries)
-and bundle packets passed straight through. The versions are pinned; the patch stops loudly if they change.
+26.4 (3.3a): the 26.4 packet table (`patches/minecraft-data-26.1-protocol-as-26.4.json`), the protocol number in the
+handshake (`PV=778`, set by the libraries) and bundle packets passed straight through. The versions are pinned; the
+patch stops loudly if they change. `BM_VER=26.3 node postinstall.js` puts the 26.3 table back (PV 777) for a 26.3
+server; the libraries read which one is in from `active_version.txt`.
+
+What 26.4 changed for a bot (all handled in `postinstall.js`, the libraries and `patches/mk264.py`, which writes the
+26.4 table from the 26.3 one - rerun it, not hand-edit the json):
+- Login: compression is announced in login but switched on only after `login_acknowledged`; `login_finished` gained a
+  session id and an options byte.
+- Configuration gained `commands` (0x15); play gained `add_entity_motion` at 0x02, which moves every later play id by
+  one. The play login packet lost `hashedSeed`/`isDebug` and gained `onlineMode` (before `enforcesSecureChat`).
+- Packets whose shape changed and that no test reads (commands, transfer, explosion, sync_entity_position) are read raw.
+- Player actions gained `CANCEL_USE_ITEM` at 7: swap hands is 8 and stab 9. Tests keep writing 26.3's numbers (swap 7);
+  the libraries shift anything from 7 up.
 
 ## Writing a test (the owner's rule)
 
@@ -216,7 +228,7 @@ it: `chunks.js`, which both rcon helpers (`lib.js`, `lib_resp.js`) send every co
 - Donado (and anything else with a rig) gets new parts on its first second out: the old one-piece body is killed. Read
   the rig's parts (`bm.dnr_torso` and so on), not `bm.dn_body` (t165).
 - 26.3's player actions gained `CHANGE_DESTROY_DIRECTION` at 1: 6 is RELEASE_USE_ITEM (what `A.release()` sends) and 7 is
-  SWAP_ITEM_WITH_OFFHAND, the F key. Press it with `A.swap()`; hold `A.input({ shift: true })` first for sneak + F (t174).
+  SWAP_ITEM_WITH_OFFHAND, the F key (on the wire 8 in 26.4, which put CANCEL_USE_ITEM at 7; the libraries shift it). Press it with `A.swap()`; hold `A.input({ shift: true })` first for sneak + F (t174).
 - 26.3 leaves an effect's `amplifier` out when it is 0: `active_effects[{id:...}].amplifier` finds nothing for a level I
   effect. Test that the effect is there, then read the amplifier or take 0 (t174).
 - `effect give ... 255` is amplifier -1 (a signed byte), and the effect does nothing. Use 120 or so for "a lot" (t173).
@@ -802,6 +814,7 @@ and function calls. The ones known to be stale (wholly or in part) are marked.
 | `t435.js` | 3.2t: try them on (phase295) - a regular player with nothing unlocked. FRAMES: every framed follower (read from phase68's functions) hung in a frame, the frame right-clicked empty-handed: its menu; Look › (named, worn), ‹ Back a look, the whole wardrobe round (each worn), every Form › (each taken), Size (the host shrinks, then full), Their own look again (the look off), Sit down / Stand up, nothing unlocked; punched out. CASES: every figurine (phase295's list) put in a case, punched: its menu; every Look › and Form › changes the figurine; Show the item instead; punched back in that look; Their own look again; taken out. `node t435.js frames leo apo` / `node t435.js cases leo_crest` for some. |
 | `t436.js` | 3.2t: followers on armor stands (phase296) - a regular survival player. THE WALK (Emma by default): a plain stand, the item in hand, the stand right-clicked (the click box the pack puts on it while the item is held) - on the stand, invisible stand, an id of its own, NoAI + Invulnerable, the item off the hand and kept in the stand's marker, still there 3 s on; right-click sits / stands; sneak + right-click turns / stops (yaw read twice); punch opens the menu (Look ›, Form ›, Sit, Turn); nothing unlocked. APART (Emma): two stands, a frame and TestRat's own Emma in four different looks; stand 1 changed (and reset) - the other three unchanged. Take them down: the item back, the follower, boxes and marker gone, the stand plain; the box comes with the item in hand and goes when it's put away. The stand /killed: the item drops, they go. A stand in a helmet: refused, says so. Then each kind (default emma apo dragon leo; `all` = every phase68 kind) up, held, its menu (Size where it has one), down. `node t436.js [kind...|all]` |
 | `t437.js` | 3.2t: a doll brings them back (phase297) - a regular survival player; each doll's gift, follower, item and wheel slot read from the pack. The Lightbringer's doll keeps her own way (no gift); every other doll takes one. Cecil's doll: the tooltip names the gift; set down (a real use), the gift in hand, right-clicked: never met - nothing, says why; met but his gem in the inventory / off hand / ender chest / a shulker box carried / on the wheel - nothing, "you still have"; something else in hand - only a twirl; met and lost - one gift taken, the gem back; at once again - "you still have". Then each doll (default emma_doll doll_don doll_rex; `all` = every one) met and lost: gift taken, item back. `node t437.js [all|doll...]` |
+| `t438.js` | 3.2t: Wraithfire Emma doesn't dip as you set off (phase57 p57/state_eth) - a regular survival player with Speed II: the ribbon used, the heart given to Emma by right-clicking her; idle she hovers; three set-offs (stand 4 s, walk 14 blocks) and her body never drops below 1.2 above the floor (read every ~50 ms, fading parts left out); walking slowly beside you she still touches down (t432's walk kept). `node t438.js` |
 | `snap_emma.js` | (a tool, not a test) Wraithfire Emma's parts as the server places them - a regular player calls her and gives her the heart; each part's model, transformation and place go to `tools/preview/emma_wf_parts.json`, which `tools/preview/emma_styles.py` renders in each battle style's colours |
 | `t396.js` | 3.0p: the Lightbringer's cross, her doll and the Dread Ember, as a regular player. (a) Hard mode, noon, never met her: a Golden Cross set down (sneak + use) brings the puff of light, then her descent (her rig's translation eases down from about 7 blocks, interpolated, while its parts never move), then her feather, bm:met/lightbringer and her follower; a second cross brings nothing. (b) Her feather gone, she goes home. Her doll set by the cross brings her down again with a new feather ("You lost my feather"). With the feather on the Partner Wheel (off hand, wheel used), only a hint; not in hard mode, only a hint. (c) The Sovereign fallen (admin/under/fell, bm.dfin), TestRat fresh again: a cross by day still brings her. (d) The Dread Ember used: #dfell 0; with the count past its mark, the normal dusk roll books tonight ("Tonight is a Dread Night"), the Dread Night falls at 13000, and dawn ends it. Menus: the Handbook's "Followers met: N of <every bm:met/>" and "Places found: 6 of 6"; its Followers page title isn't inherited-bold; the wheel's "⌂ Send all home" and Cecil's "his ways" tooltip. |
 | `t397.js` | 3.1a, as a regular player: the Piercing Blow SEEN - forty Champions (rcon: honours at rank III; their other blow and kid-1/2 signatures held by rcon) called with their own item beside a still zombie in full diamond (armour 20, toughness 8, 200 health): each one's Rank III move (atk.sig kid 3, phase226b) plays out on screen - no part of the model ever hidden (no `bm.prhid`), the host never moving more than ~1.5 blocks a game tick (an eased dash, no teleport), and 24.5 (14 x Might V) landing through the armour over its blows. Then Cecil, one of the seven who still vanish: hidden, one blow of 24.5, whole again. `ONLY=celi,zib` picks. |
@@ -812,7 +825,7 @@ and function calls. The ones known to be stale (wholly or in part) are marked.
 | `horseman.js` | Headless Horseman play-test: spawn him near a survival bot at night, watch him fight, then kill him. |
 | `lecterns.js` | Place the market at all four turns; check every lectern (blocks and ledger displays) faces the same way relative to the market. |
 | `mpatch.js` | A market placed deep underground (as an old market would be): the 2.20 patch - shaft to the surface, dock rat, docks sign, water dried. |
-| `play.js` | Play-test suite: two real (bot) players exercise the custom items on the live 26.3 server. |
+| `play.js` | Play-test suite: two real (bot) players exercise the custom items on the live 26.4 server. |
 | `regalia.js` | The Hollow King's Regalia + Sepulchre: names, wither immunity, waking by tier (trims, buffs), Wither Nova, Grave Quake. |
 | `skiff3.js` | skiff: the hull boards the skiff (2nd passenger) at the right height, steps off when the pilot leaves, re-boards after them |
 | `sweep.js` | Use every right-click / consumable item once as a real player and record what visibly happened. (3.1t) `active.json` comes from `python3 active_json.py` after a build (every item an advancement fires on when used or eaten - 1290); a regular player; each item held for its own use time (capped at 5.6 s - hold-to-use items say 100000), from full health, after 1.5 s to settle; a bar, chat, inventory, effects, XP, a ride, a window, a dialog, entities near, sounds and particles well above the empty-handed background, or an entity appearing within 4 blocks (a bolt that's gone by the end still counts) - health doesn't count (the world moves it). Food is eaten on an emptied stomach. `START`/`END` slice it, `IDS=a,b` picks; a full run takes about 2.5 hours, so slice it (about 430 a slice). NONE lines are the ones to look at: 3.1t's were all items that need a target, a sneak or their follower out, except Cecil's robes (fixed). (3.1u) `STAGE` sets up what an item needs on a stone floor: `mob` (a husk that can't walk, 4 blocks ahead), `wall` (3 ahead), `floor` (looking down, used on the floor), `sneak`, or a mix (`wall+sneak`); it then also counts blocks changed and a hurt, frozen or moved husk. Run the plain sweep's NONE items through each stage: an item NONE in every one is dead (3.1u: the Treasurer's Scepter, fixed). |

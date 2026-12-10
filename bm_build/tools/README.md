@@ -1,7 +1,8 @@
-# Port / verification tools (26.3)
+# Port / verification tools (26.4)
 
-- `build_ref263.py` builds the static checkers' reference data straight from the 26.3 jars (the server's data
-  generator reports + the client's assets). Expects `$BM_MC/server.jar` and `$BM_MC/client.jar` (default `/home/claude/mc264`).
+- `build_ref263.py` builds the static checkers' reference data straight from the 26.4 jars (the server's data
+  generator reports + the client's assets; the name is historical). 26.4's command report spells arguments
+  `argument: {type, ...}`: it is turned back into 26.3's `parser`/`properties` so the checkers read either. Expects `$BM_MC/server.jar` and `$BM_MC/client.jar` (default `/home/claude/mc264`).
 - `gt263.sh <out|out_p2> [extra pack] [test selector]` runs the real server headless in GameTest mode
   (`-DbundlerMainClass=net.minecraft.gametest.Main`) with the built data pack. Load errors land in its log.
   Set `BM_SCRATCH`, `JAVA` and `BM_SERVER_JAR` for your machine.
@@ -21,7 +22,7 @@
 - `access.py <dungeon> <x> <z> | all | recheck <dungeon> <x> <z>` places a dungeon (or the graveyard) in real terrain on the
   local test server and proves a player can walk from the surrounding land or sea to its entrance.
 - `setup_test_env.sh [--start]` sets up a fresh container, or brings it back after a restart. Each step is skipped when already done:
-  the `/home/claude/bm_build` link, the 26.3 jars (from Mojang, SHA-1 checked), the checkers' reference data, the test server in
+  the `/home/claude/bm_build` link, the 26.4 jars (from Mojang, SHA-1 checked; `BM_VER`/`BM_MC` pick another), the checkers' reference data, the test server in
   `$BM_SRV` (default `~/bm_srv`), and the bots' packages. `--start` starts the server with the pack in place, or reloads it if it's running.
 - `dev.sh [--no-build] [--restart]` builds the Phase 2 packs, installs the data pack into the local test server (`$BM_SRV`, default `~/bm_srv`) and reloads it.
 - `bots/`: the playtest bots - real, non-operator players driven by minecraft-protocol (see `bots/README.md`).

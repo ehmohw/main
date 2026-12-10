@@ -1,4 +1,4 @@
-# Black Market — v3.0a (Java 26.3)
+# Black Market — v3.3a (Java 26.4)
 
 The Black Market now ships as **one complete pack, boss dungeons included** (the old "Phase 2 TEST" build is the main version). This README covers the market and the world; `README_PHASE2.md` covers the seven boss dungeons and the Hollow King's gear.
 
@@ -20,6 +20,21 @@ A data pack + resource pack. No mods required, and it works alongside Fabric.
 New structures only generate in **chunks that haven't been explored yet**. Fly out to fresh land, or use the admin commands below to place one for testing.
 
 Without the resource pack, the tokens, keys, hats and rats show as missing textures. Everything still works.
+
+## New in 3.3a: Java 26.4 (Deep Freeze)
+
+The whole pack now runs on **Minecraft Java 26.4**. It needs 26.4: 26.3 won't load this version (keep 3.2t for a 26.3 world).
+
+- **Pack formats:** the data pack is format 129 and the resource pack is format 104. Install them the same way as before.
+- **Your world comes along:** open a 26.3 world in 26.4 with this pack, and everything you own carries over. 26.4 removed the
+  "silent" sound that some ability items used. Older copies of those items still work, but they make a default sound
+  until they're replaced. New copies from the market are silent again.
+- **Merchants restock:** 26.4 throws away a villager's trade list if any trade names that sound. The market's own
+  traders rebuild their lists the first time they load, so every shop is stocked as usual.
+- **The Companion mod** (`BlackMarket_Companion-3.3a.jar`) is built for 26.4. It needs Fabric Loader 0.20.1 or newer
+  and **Fabric API 0.169.3+26.4** or newer. Its screens (the Partner Wheel, the crew HUD, the bank, the Rat Pack and the
+  menus) are rebuilt for 26.4's new menu drawing. Everything else works as in 3.2t.
+- The snowball sparkle some effects use is drawn with 26.4's item particle; it looks the same.
 
 ## New in 3.2t: try on any look - framed followers, display-case figurines, and followers on armor stands
 
