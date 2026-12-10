@@ -8,7 +8,7 @@ import net.minecraft.client.gui.screens.dialog.DialogConnectionAccess;
 import net.minecraft.client.gui.screens.dialog.MultiButtonDialogScreen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
@@ -103,7 +103,7 @@ public class BmDialogScreen extends MultiButtonDialogScreen {
 	// ================================================================ reading the dialog
 	private void read() {
 		Component t = dlg.common().title();
-		List<Component> parts = t.toFlatList();
+		List<Component> parts = BmMenus.flat(t);
 		// (the title: its first part is the name, bold and coloured; the rest, "  ·  Pocket", the subtitle)
 		int i = 0;
 		while (i < parts.size() && parts.get(i).getString().isBlank()) i++;
@@ -239,7 +239,7 @@ public class BmDialogScreen extends MultiButtonDialogScreen {
 	private static String strip(String s) { return s.replaceAll("[^\\p{L}\\p{N}\\s'\\-.,&!?:()]", " ").replaceAll("\\s+", " ").trim(); }
 
 	private static Component trimComponent(MutableComponent c) {
-		List<Component> ps = c.toFlatList();
+		List<Component> ps = BmMenus.flat(c);
 		MutableComponent out = Component.empty();
 		boolean lead = true;
 		for (int i = 0; i < ps.size(); i++) {
@@ -378,7 +378,8 @@ public class BmDialogScreen extends MultiButtonDialogScreen {
 
 	// ================================================================ drawing
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float a) {
+	public void extractRenderState(GuiGraphicsExtractor g) {
+		int mx = g.mouseX(), my = g.mouseY(); float a = g.partialTicks();   // (26.4: the mouse and the partial tick come with the graphics)
 		Font f = this.font;
 		if (tabbed()) tabStrip(g, mx, my);
 		theme.panel(g, px0, py0, px0 + pw, py0 + ph, accent);
@@ -479,7 +480,7 @@ public class BmDialogScreen extends MultiButtonDialogScreen {
 		catch (RuntimeException ex) { drew = false; }                    // (never a broken menu: their head instead)
 		if (!drew) {
 			int s = 48, hx = (m[0] + m[2] - s) / 2, hy = (m[1] + m[3] - s) / 2 - 4;
-			g.blit(RenderPipelines.GUI_TEXTURED, titleWho.head(), hx, hy, 0, 0, s, s, 32, 32, 32, 32);
+			g.blit(GuiPipeline.TEXTURED, titleWho.head(), hx, hy, 0, 0, s, s, 32, 32, 32, 32);
 			String t = "Not out right now";
 			g.text(f, Component.literal(t), (m[0] + m[2] - f.width(t)) / 2, hy + s + 4, 0xFFB0B0B0, true);
 		} else if (in(m, mx, my) && !dragging) {
@@ -531,7 +532,7 @@ public class BmDialogScreen extends MultiButtonDialogScreen {
 			Pixel.rect(g, bx, by, bx + 34, by + 34, 0xFF000000);
 			Pixel.rect(g, bx + 1, by + 1, bx + 33, by + 33, Pixel.lift(accent, 0.55) | 0xFF000000);
 			Pixel.rect(g, bx + 1, by + 31, bx + 33, by + 33, Pixel.lift(accent, 0.3) | 0xFF000000);
-			if (titleWho != null) g.blit(RenderPipelines.GUI_TEXTURED, titleWho.head(), bx + 1, by + 1, 0, 0, 32, 32, 32, 32);
+			if (titleWho != null) g.blit(GuiPipeline.TEXTURED, titleWho.head(), bx + 1, by + 1, 0, 0, 32, 32, 32, 32);
 			else {
 				var pose = g.pose();
 				pose.pushMatrix(); pose.translate(bx + 1, by + 1); pose.scale(2f, 2f);
@@ -559,7 +560,7 @@ public class BmDialogScreen extends MultiButtonDialogScreen {
 		if (b.who != null) col = b.who.color();
 		Pixel.button(g, x, y, b.w, b.h, col, hover && !b.dim, b.dim);
 		int ix = -1;
-		if (b.who != null) { g.blit(RenderPipelines.GUI_TEXTURED, b.who.head(), x + 2, y + 2, 0, 0, 16, 16, 32, 32, 32, 32); ix = 20; }
+		if (b.who != null) { g.blit(GuiPipeline.TEXTURED, b.who.head(), x + 2, y + 2, 0, 0, 16, 16, 32, 32, 32, 32); ix = 20; }
 		else if (b.item != null) { g.item(stack(b.item), x + 2, y + 2); ix = 20; }
 		int textCol = b.dim ? 0xFFB0B0B0 : (hover ? 0xFFFFFFA0 : 0xFFFFFFFF);
 		Component words = recolour(b.text, b.dim);
@@ -613,7 +614,7 @@ public class BmDialogScreen extends MultiButtonDialogScreen {
 	/** a label's words, to sit on its button: the accent colour gives way to white; the greys stay, lightened */
 	private static Component recolour(Component c, boolean dim) {
 		MutableComponent out = Component.empty();
-		for (Component p : c.toFlatList()) {
+		for (Component p : BmMenus.flat(c)) {
 			Style s = p.getStyle();
 			int v = s.getColor() == null ? BmMenus.WHITE : s.getColor().getValue() & 0xFFFFFF;
 			int nc = dim ? 0xB0B0B0 : (v == BmMenus.GRAY ? 0xE4E4E4 : v == BmMenus.DARK_GRAY ? 0xC8C8C8 : 0xFFFFFF);
@@ -690,6 +691,6 @@ public class BmDialogScreen extends MultiButtonDialogScreen {
 	}
 
 	private void click() {
-		this.minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+		this.minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
 	}
 }

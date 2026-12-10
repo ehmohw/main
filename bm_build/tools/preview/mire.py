@@ -217,7 +217,7 @@ if 'items' in what:
         two = ic.resize((32, 32), Image.NEAREST); d.rectangle((x + 180, 40, x + 180 + 35, 40 + 35), fill=(139, 139, 139)); strip.paste(two, (x + 182, 42), two)
         d.text((x, 180), n, fill=(10, 10, 10), font=FNT)
         x += 300
-    van = '/home/claude/mc263/client/assets/minecraft/textures/item/'
+    van = '/home/claude/mc264/client/assets/minecraft/textures/item/'
     row = [Image.open(os.path.join(ROOT, 'assets', 'bm', 'textures', 'item', n + '.png')).convert('RGBA') for n in names]
     for n in ('ink_sac', 'honey_bottle', 'potion', 'echo_shard', 'slime_ball'):
         f = van + n + '.png'

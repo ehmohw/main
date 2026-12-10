@@ -366,7 +366,7 @@ def rp(R):
     import sprites294
     R.ICONS['hollow_wings'] = sprites294.hollow_wings()          # (2.94y: the Wings of the Damned's own icon)
     from PIL import Image
-    VAN = '/home/claude/mc263/client/assets/minecraft'
+    VAN = '/home/claude/mc264/client/assets/minecraft'
 
     def post(R2):
         import copy, os

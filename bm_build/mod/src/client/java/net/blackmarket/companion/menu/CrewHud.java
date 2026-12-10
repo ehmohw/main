@@ -5,7 +5,7 @@ import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
@@ -108,7 +108,8 @@ public final class CrewHud {
 	static final int[] MODE_COL = {0xFFFF6A5A, 0xFFE8D06A, 0xFF8AD08A};
 
 	// ---------------------------------------------------------------- drawing
-	public static void draw(GuiGraphicsExtractor g, DeltaTracker dt) {
+	public static void draw(GuiGraphicsExtractor g) {
+		DeltaTracker dt = g.deltaTracker();   // (26.4: a HUD element gets only the graphics)
 		Minecraft mc = Minecraft.getInstance();
 		if (!shown() || mc.player == null || crew.isEmpty() || System.currentTimeMillis() - at > 3000) return;
 		if (mc.gui.screen() instanceof PartnerWheel || mc.gui.screen() instanceof CrewHudEditor) return;   // (the wheel shows the same; the editor its own)
@@ -160,7 +161,7 @@ public final class CrewHud {
 			Pixel.rect(g, x + 2, ry + 1, x + 22, ry + 21, hb);
 			Pixel.rect(g, x + 3, ry + 2, x + 21, ry + 20, 0xFF3A2A1E);
 			var pose = g.pose(); pose.pushMatrix(); pose.translate(x + 3, ry + 2); pose.scale(18 / 32f, 18 / 32f);
-			g.blit(RenderPipelines.GUI_TEXTURED, c.face.head(), 0, 0, 0, 0, 32, 32, 32, 32);
+			g.blit(GuiPipeline.TEXTURED, c.face.head(), 0, 0, 0, 0, 32, 32, 32, 32);
 			pose.popMatrix();
 			// (name, state, mode, special)
 			int tx = x + 25;

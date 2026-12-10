@@ -33,6 +33,12 @@ MY_ENTITY_TAGS = {f[len(ROOT_DP) + len('/bm/tags/entity_type/'):-5] for f in glo
 MY_DIALOGS = {f[len(ROOT_DP) + len('/bm/dialog/'):-5] for f in glob.glob(ROOT_DP + '/bm/dialog/**/*.json', recursive=True)}   # 1.18
 _SJ = os.path.join(os.path.dirname(ROOT_DP), '..', 'BlackMarket_RP', 'assets', 'bm', 'sounds.json')
 MY_SOUNDS = {'bm:' + k for k in json.load(open(_SJ))} if os.path.exists(_SJ) else set()     # (2.65: the pack's own sound events)
+
+
+def sound_ok(v):
+    """A sound event: a vanilla id, or inline {"sound_id": ...} naming a vanilla or the pack's own sound (3.3a)."""
+    if isinstance(v, dict): return set(v) <= {'sound_id', 'range'} and (strip_ns(ns(v.get('sound_id', ''))) in REG['sound_event'] or v.get('sound_id') in MY_SOUNDS)
+    return isinstance(v, str) and strip_ns(ns(v)) in REG['sound_event']
 OBJECTIVES = set()
 WARN = []
 
@@ -216,7 +222,7 @@ def check_component(key, v, where):
     elif k == 'consumable':
         if set(v) - {'consume_seconds', 'animation', 'sound', 'has_consume_particles', 'on_consume_effects'}: raise PErr(f'{w}: unknown keys')
         if 'animation' in v and v['animation'] not in ANIMS: raise PErr(f'{w}: bad animation {v["animation"]}')
-        if 'sound' in v and strip_ns(ns(v['sound'])) not in REG['sound_event']: raise PErr(f'{w}: unknown sound {v["sound"]}')
+        if 'sound' in v and not sound_ok(v['sound']): raise PErr(f'{w}: unknown sound {v["sound"]}')
         for e in v.get('on_consume_effects', []):
             if strip_ns(ns(e['type'])) not in REG['consume_effect_type']: raise PErr(f'{w}: bad consume effect type')
             for ef in e.get('effects', []):
@@ -225,7 +231,7 @@ def check_component(key, v, where):
         if set(v) - {'slot', 'equip_sound', 'asset_id', 'camera_overlay', 'allowed_entities', 'dispensable', 'swappable',
                      'damage_on_hurt', 'equip_on_interact', 'can_be_sheared', 'shearing_sound'}: raise PErr(f'{w}: unknown keys')
         if v['slot'] not in SLOTS_EQ - {'any', 'hand', 'armor'}: raise PErr(f'{w}: bad slot')
-        if 'equip_sound' in v and strip_ns(ns(v['equip_sound'])) not in REG['sound_event']: raise PErr(f'{w}: bad sound')
+        if 'equip_sound' in v and not sound_ok(v['equip_sound']): raise PErr(f'{w}: bad sound')
     elif k == 'dyed_color':
         if not isinstance(v, int): raise PErr(f'{w}: must be int (1.21.5+)')
     elif k == 'unbreakable':

@@ -83,8 +83,9 @@ const res = [];
   // walk off: she follows on the ground at a walking pace (3.2t: walked slowly, as a player - setting off she flies, and touches down
   // only after walking slowly a while: teleporting away had her catch up at a flier's speed)
   let walked = false; const seen = new Set();
-  const slowW = (async () => { for (let i = 0; i < 2 && !walked; i++) await A.walkTo(X + 0.5 + (i % 2 ? -10 : 10), Z + 0.5, 0.06); })();
-  { const t0 = Date.now(); while (Date.now() - t0 < 30000 && !walked) { const s = await ems(); seen.add(s); if (s === 1) walked = true; await sleep(100); } }
+  await run(`scoreboard players set ${EM} bm.eme 200`);   // (staging: the form lasts ~30 s, and the walk below takes about as long)
+  const slowW = (async () => { for (let i = 0; i < 3 && !walked; i++) await A.walkTo(X + 0.5 + (i % 2 ? -15 : 15), Z + 0.5, 0.06); })();
+  { const t0 = Date.now(); while (Date.now() - t0 < 45000 && !walked) { const s = await ems(); seen.add(s); if (s === 1) walked = true; await sleep(100); } }
   await slowW.catch(() => {}); A.stand();
   ok('following you on the ground, she walks (state 1) - not only a glide', walked, `states seen ${[...seen].join(',')}`);
   await run(`scoreboard players set ${EM} bm.eme 1`); await sleep(2500);

@@ -48,7 +48,7 @@ ABIL = {1: ('kit_horn', 'Bulwark Horn', '#c0392b', 'minecraft:goat_horn', 30,
              ('weakness, blindness and darkness.', 'blue'), ('Alone: a stronger heal for you.', 'blue'), ('Every 24 seconds.', 'gray')])}
 for _r, (_iid, _nm, _col, _model, _cd, _lore) in ABIL.items():
     item(_iid, TOTEM, _nm, _col, _lore, model=_model, stack=1, cat='weapon', glint=True,
-         comps={'minecraft:consumable': consumable(0.15, 'none', 'minecraft:intentionally_empty', False),
+         comps={'minecraft:consumable': consumable(0.15, 'none', {'sound_id': 'bm:silent'}, False),
                 'minecraft:use_cooldown': {'seconds': float(_cd), 'cooldown_group': f'bm:{_iid}'}})
     _nm0, _c0, _d0, _arm0, _hand0 = P72.ROLES[_r]
     _hand0.insert(1, _iid)

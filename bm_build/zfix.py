@@ -13,7 +13,7 @@ import os
 from PIL import Image
 
 ZTOL, PUSH, MIN, LIMIT, ROUNDS = 0.03, 0.06, 0.05, 6000, 6
-VANILLA = '/home/claude/mc263/client/assets'
+VANILLA = '/home/claude/mc264/client/assets'
 AX = {'east': 0, 'west': 0, 'up': 1, 'down': 1, 'south': 2, 'north': 2}
 POS = ('east', 'up', 'south')
 _tex = {}

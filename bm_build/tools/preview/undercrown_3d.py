@@ -12,7 +12,7 @@ from PIL import Image
 from scipy import ndimage
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..'))
 
-TEXD = '/home/claude/mc263/client/assets/minecraft/textures/'
+TEXD = '/home/claude/mc264/client/assets/minecraft/textures/'
 OUT = os.environ.get('UC3D_OUT', '/tmp/claude-0/-home-user-main/99867ee9-8c51-5a94-9ce7-6ff9e7d41656/scratchpad/previews/undercrown/3d')
 
 EMPTY, SOLID, CUBECUT, CROSS, GLASS = 0, 1, 2, 3, 4

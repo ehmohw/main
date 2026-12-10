@@ -66,7 +66,7 @@ def extend_offers(O, offer):
 
 
 def _stack_ids():
-    d = json.load(open('/home/claude/mc263/item_components.json'))
+    d = json.load(open('/home/claude/mc264/item_components.json'))
     by = {}
     for iid, comps in d.items():
         by.setdefault(comps.get('minecraft:max_stack_size', 64), []).append('minecraft:' + iid)

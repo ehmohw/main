@@ -314,4 +314,4 @@ def generate(G):
 
 def rp(R):
     import kingdom_art
-    kingdom_art.rp(R, '/home/claude/mc263/client/assets/minecraft/textures')       # (phase180.VAN; importing phase180 here wants its dolls)
+    kingdom_art.rp(R, '/home/claude/mc264/client/assets/minecraft/textures')       # (phase180.VAN; importing phase180 here wants its dolls)

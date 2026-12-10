@@ -11,7 +11,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
@@ -133,7 +133,8 @@ public class PartnerWheel extends Screen {
 
 	// ================================================================ drawing
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float a) {
+	public void extractRenderState(GuiGraphicsExtractor g) {
+		int mx = g.mouseX(), my = g.mouseY(); float a = g.partialTicks();   // (26.4: the mouse and the partial tick come with the graphics)
 		Font f = font;
 		int cx = width / 2, cy = height / 2;
 		g.fill(0, 0, width, height, 0x50000000);
@@ -174,7 +175,7 @@ public class PartnerWheel extends Screen {
 			Pixel.rect(g, bx, by, bx + s, by + s, 0xFF3A2A1E);
 			if (p.face != null) {
 				var pose = g.pose(); pose.pushMatrix(); pose.translate(bx, by); pose.scale(s / 32f, s / 32f);
-				g.blit(RenderPipelines.GUI_TEXTURED, p.face.head(), 0, 0, 0, 0, 32, 32, 32, 32);
+				g.blit(GuiPipeline.TEXTURED, p.face.head(), 0, 0, 0, 0, 32, 32, 32, 32);
 				pose.popMatrix();
 			} else g.centeredText(f, Component.literal(p.name.isEmpty() ? "?" : p.name.substring(0, 1)), o[0], o[1] - 4, 0xFFFFFFFF);
 			if (p.dim) Pixel.rect(g, bx, by, bx + s, by + s, 0x90000000);
@@ -227,7 +228,7 @@ public class PartnerWheel extends Screen {
 			CompoundTag t = new CompoundTag(); t.putString("op", "pw_do"); t.putString("cmd", cmd.startsWith("/") ? cmd.substring(1) : cmd);
 			send(t);
 		} else return;
-		minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+		minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
 		onClose();
 	}
 

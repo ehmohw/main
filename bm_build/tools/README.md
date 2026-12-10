@@ -1,7 +1,7 @@
 # Port / verification tools (26.3)
 
 - `build_ref263.py` builds the static checkers' reference data straight from the 26.3 jars (the server's data
-  generator reports + the client's assets). Expects `$BM_MC/server.jar` and `$BM_MC/client.jar` (default `/home/claude/mc263`).
+  generator reports + the client's assets). Expects `$BM_MC/server.jar` and `$BM_MC/client.jar` (default `/home/claude/mc264`).
 - `gt263.sh <out|out_p2> [extra pack] [test selector]` runs the real server headless in GameTest mode
   (`-DbundlerMainClass=net.minecraft.gametest.Main`) with the built data pack. Load errors land in its log.
   Set `BM_SCRATCH`, `JAVA` and `BM_SERVER_JAR` for your machine.

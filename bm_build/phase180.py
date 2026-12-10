@@ -298,7 +298,7 @@ def generate(G):
 
 
 # ================================================================== resource pack
-VAN = '/home/claude/mc263/client/assets/minecraft/textures'
+VAN = '/home/claude/mc264/client/assets/minecraft/textures'
 EYE_FRAMES = 2
 
 

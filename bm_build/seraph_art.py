@@ -31,7 +31,7 @@ from PIL import Image
 import rigkit
 from rigkit import el
 
-VAN = '/home/claude/mc263/client/assets/minecraft/textures'
+VAN = '/home/claude/mc264/client/assets/minecraft/textures'
 
 # ---------------------------------------------------------------------------------------------------- the palette
 WHITE = (255, 255, 255)

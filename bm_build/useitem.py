@@ -15,7 +15,7 @@ HOLD_REPEAT = {}  # iid -> function run EVERY tick the button is held (#first bm
 
 
 def hold(anim='none', extra=None):
-    c = {'minecraft:consumable': {'consume_seconds': 100000.0, 'animation': anim, 'sound': 'minecraft:intentionally_empty',
+    c = {'minecraft:consumable': {'consume_seconds': 100000.0, 'animation': anim, 'sound': {'sound_id': 'bm:silent'},
                                   'has_consume_particles': False},
          'minecraft:use_effects': {'can_sprint': True, 'speed_multiplier': 1.0, 'interact_vibrations': False}}
     if extra: c.update(extra)

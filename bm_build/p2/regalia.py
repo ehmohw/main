@@ -239,7 +239,7 @@ def rp(R):
     """Sepulchre: the vanilla mace, darkened to bone and bruise."""
     import io, zipfile
     from PIL import Image
-    with zipfile.ZipFile('/home/claude/mc263/client.jar') as z:
+    with zipfile.ZipFile('/home/claude/mc264/client.jar') as z:
         im = Image.open(io.BytesIO(z.read('assets/minecraft/textures/item/mace.png'))).convert('RGBA')
     out = Image.new('RGBA', im.size, (0, 0, 0, 0))
     lo, hi = (24, 12, 34), (196, 150, 240)

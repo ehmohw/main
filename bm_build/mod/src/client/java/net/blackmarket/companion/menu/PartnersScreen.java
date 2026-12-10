@@ -10,7 +10,7 @@ import net.minecraft.client.gui.screens.dialog.DialogConnectionAccess;
 import net.minecraft.client.gui.screens.dialog.MultiButtonDialogScreen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
@@ -170,7 +170,8 @@ public class PartnersScreen extends MultiButtonDialogScreen {
 
 	// ================================================================ drawing
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float a) {
+	public void extractRenderState(GuiGraphicsExtractor g) {
+		int mx = g.mouseX(), my = g.mouseY(); float a = g.partialTicks();   // (26.4: the mouse and the partial tick come with the graphics)
 		Font f = this.font;
 		hits.begin();
 		String tip = null; List<Component> tipLines = null;
@@ -338,7 +339,7 @@ public class PartnersScreen extends MultiButtonDialogScreen {
 		Pixel.rect(g, x, y, x + size, y + size, 0xFF3A2A1E);
 		if (p.face != null) {
 			var pose = g.pose(); pose.pushMatrix(); pose.translate(x, y); pose.scale(size / 32f, size / 32f);
-			g.blit(RenderPipelines.GUI_TEXTURED, p.face.head(), 0, 0, 0, 0, 32, 32, 32, 32);
+			g.blit(GuiPipeline.TEXTURED, p.face.head(), 0, 0, 0, 0, 32, 32, 32, 32);
 			pose.popMatrix();
 		} else if (p.icon != null) {
 			var pose = g.pose(); pose.pushMatrix(); pose.translate(x + size / 2f - 4 * size / 16f, y + size / 2f - 4 * size / 16f); pose.scale(size / 16f, size / 16f);
@@ -394,5 +395,5 @@ public class PartnersScreen extends MultiButtonDialogScreen {
 
 	public void shut() { runAction(Optional.empty(), DialogAction.CLOSE); }
 
-	private void click() { this.minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F)); }
+	private void click() { this.minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK)); }
 }

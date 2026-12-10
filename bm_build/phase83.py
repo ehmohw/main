@@ -171,7 +171,7 @@ def generate(G):
     LOOKS = {'off': 'kw_tendrils_eth', 'rng': 'kw_tendrils_eth_r', 'hit': 'kw_tendrils_eth_s'}
     for lk, asset in LOOKS.items():
         wjson(f'bm/item_modifier/p83/kw_{lk}.json', {'function': 'minecraft:set_components', 'components': {'minecraft:equippable': {
-            'slot': 'chest', 'swappable': True, 'asset_id': f'bm:{asset}', 'equip_sound': 'minecraft:intentionally_empty'}}})
+            'slot': 'chest', 'swappable': True, 'asset_id': f'bm:{asset}', 'equip_sound': {'sound_id': 'bm:silent'}}}})
     fn('p83/look', ['execute if score @s bm.kwmd matches 1 run return run item modify entity @s armor.chest bm:p83/kw_rng', 'item modify entity @s armor.chest bm:p83/kw_off'])
     G.FUNCS['p59/kw/look'].insert(0, f'execute if {eth} run return run function bm:p83/look')
     G.FUNCS['p59/kw/flash'].insert(0, f'execute if {eth} unless score @s bm.kwfl matches 1.. run item modify entity @s armor.chest bm:p83/kw_hit')

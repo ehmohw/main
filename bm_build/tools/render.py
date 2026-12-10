@@ -13,7 +13,7 @@ import json, math, os
 import numpy as np
 from PIL import Image
 
-VANILLA = '/home/claude/mc263/client/assets'
+VANILLA = '/home/claude/mc264/client/assets'
 
 
 def rx(a):

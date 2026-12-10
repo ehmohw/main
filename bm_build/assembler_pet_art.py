@@ -21,7 +21,7 @@ import random
 from PIL import Image
 from fol5_kit import Rig, hexc, mix, limb, T, cells, soft, glow, eye, alpha, recolor, gem, brow_stone, put
 
-VAN = '/home/claude/mc263/client/assets/minecraft/textures/block'
+VAN = '/home/claude/mc264/client/assets/minecraft/textures/block'
 GRASS, FOLIAGE = '#91bd59', '#77ab2f'
 
 

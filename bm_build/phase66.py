@@ -316,7 +316,7 @@ def generate(G):
                         cesay("What? Can't you see I'm busy being bored? ...If you want something, bring a snowball and see if you've got the nerve."),
                         'playsound minecraft:entity.player.hurt_freeze neutral @s ~ ~ ~ 0.4 1.8'])
     fn('p66/enc/recruit', ['item modify entity @s weapon.mainhand {function:"minecraft:set_count",count:-1,add:true}',
-                           'execute as @e[type=minecraft:interaction,tag=bm.cehere,limit=1] at @s run particle minecraft:item_snowball ~ ~1.5 ~ 0.2 0.2 0.2 0.1 16',
+                           'execute as @e[type=minecraft:interaction,tag=bm.cehere,limit=1] at @s run particle minecraft:item{item:"minecraft:snowball"} ~ ~1.5 ~ 0.2 0.2 0.2 0.1 16',
                            tellraw('@s', [T('Celi: ', ICE, bold=True), T('"...Did you just— Ha! You\'ve got guts, I\'ll give you that."', '#d8f0ff')]),
                            tellraw('@s', [T('Celi: ', ICE, bold=True), T('"Fine. I\'m coming with you. Don\'t slow me down, and DON\'T get in the way of my spear."', '#d8f0ff')]),
                            tellraw('@s', PREFIX + [T('Celi joins you! ', ICE, bold=True), T('She tosses you her Moon Charm. Use it to call her; sneak + use to send her home.', 'gray')]),

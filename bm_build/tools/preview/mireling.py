@@ -218,7 +218,7 @@ if 'items' in what:
     for n, im in others:
         b = im.resize((128, 128), Image.NEAREST); d.rectangle((x - 4, 36, x + 131, 171), fill=(139, 139, 139)); strip.paste(b, (x, 40), b)
         d.text((x, 176), n + " (the Mire's)", fill=(40, 40, 40), font=font(12, False)); x += 170
-    van = '/home/claude/mc263/client/assets/minecraft/textures/item/'
+    van = '/home/claude/mc264/client/assets/minecraft/textures/item/'
     row = [ic] + [im for _n, im in others]
     for n in ('ink_sac', 'ender_pearl', 'slime_ball', 'echo_shard', 'pumpkin_seeds', 'torchflower_seeds'):
         if os.path.exists(van + n + '.png'): row.append(Image.open(van + n + '.png').convert('RGBA'))

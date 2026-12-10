@@ -66,7 +66,7 @@ TIER_TAG = {1: ('✦ Tier I — Token goods', 'gold'), 2: ('✦✦ Tier II — M
             3: ('✦✦✦ Tier III — Trophy goods', '#ffb300')}
 
 
-ITEM_VERSION = 52      # (3.2t: every doll's tooltip names the gift that brings its follower's item back)
+ITEM_VERSION = 53      # (3.3a: 26.4 removed minecraft:intentionally_empty - held-ability items, wings and phase77 use inline bm:silent)
 CAT_SYMBOL = {'currency': '❖', 'lucky': '☘', 'key': '⚿', 'map': '⚑', 'meat': '♨', 'feast': '♨', 'food': '♨', 'jackpot': '★',
               'builder': '⚒', 'cosmetic': '✿', 'skin': '✎', 'book': '☙', 'blood': '☽', 'weather': '☁', 'relic': '♥',
               'p2key': '⚿', 'p2map': '⚑', 'p2emblem': '♛', 'p2vkey': '⚿', 'p2prop': '✦', 'p2hidden': '✧', 'p2lucky': '☘',

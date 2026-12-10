@@ -267,5 +267,6 @@ def rp(R):
     def post(R2):
         dst = R2.p('assets', 'bm', 'sounds', 'records', 'blood_moon.ogg')
         shutil.copy('/home/claude/bm_build/vendor/blood_moon.ogg', dst)
-        R2.wj('assets/bm/sounds.json', {'music_disc.blood_moon': {'sounds': [{'name': 'bm:records/blood_moon', 'stream': True}]}})
+        R2.wj('assets/bm/sounds.json', {'music_disc.blood_moon': {'sounds': [{'name': 'bm:records/blood_moon', 'stream': True}]},
+                                         'silent': {'sounds': []}})   # 3.3a: 26.4 removed minecraft:intentionally_empty
     R.POST.append(post)

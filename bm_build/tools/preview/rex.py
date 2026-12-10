@@ -231,7 +231,7 @@ if 'items' in what:
         d.rectangle((x + 150, y + 4, x + 150 + 17, y + 4 + 17), fill=(139, 139, 139)); strip.paste(ic, (x + 151, y + 5), ic)
         two = ic.resize((32, 32), Image.NEAREST); d.rectangle((x + 180, y + 4, x + 180 + 35, y + 4 + 35), fill=(139, 139, 139)); strip.paste(two, (x + 182, y + 6), two)
         d.text((x + 150, y + 50), n, fill=(10, 10, 10), font=FNT)
-    van = '/home/claude/mc263/client/assets/minecraft/textures/item/'
+    van = '/home/claude/mc264/client/assets/minecraft/textures/item/'
     row = [Image.open(os.path.join(ROOT, 'assets', 'bm', 'textures', 'item', n + '.png')).convert('RGBA') for n in names]
     for n in ('bone', 'goat_horn', 'turtle_egg', 'map', 'heart_of_the_sea', 'recovery_compass'):
         f = van + n + '.png'

@@ -55,14 +55,32 @@ public final class Fit {
 			}
 			rules = m;
 		}
-		return rules.get(id);
+		return id == null ? null : rules.get(id);
+	}
+
+	private static Map<Identifier, Rule> rules() { rule(null); return rules; }
+
+	/** 26.4: the generation context hands out a HolderGetter.Provider, which can't name a structure - so each of the pack's
+	 * structures (the rules' ids) is looked up and compared. Remembered per structure: they're fixed while a world is open. */
+	private static final Map<Structure, Optional<Identifier>> IDS = java.util.Collections.synchronizedMap(new java.util.IdentityHashMap<>());
+
+	private static Identifier idOf(Structure.GenerationContext ctx, Structure self) {
+		return IDS.computeIfAbsent(self, s -> {
+			var getter = ctx.registryAccess().lookup(Registries.STRUCTURE);
+			if (getter.isEmpty()) return Optional.empty();
+			for (Identifier id : rules().keySet()) {
+				var h = getter.get().get(net.minecraft.resources.ResourceKey.create(Registries.STRUCTURE, id));
+				if (h.isPresent() && h.get().value() == s) return Optional.of(id);
+			}
+			return Optional.empty();
+		}).orElse(null);
 	}
 
 	/** the game's own choice, or a better-fitting one nearby (find: the game's choice for a given start chunk) */
 	public static Optional<Structure.GenerationStub> fit(Structure self, Structure.GenerationContext ctx, Optional<Structure.GenerationStub> found,
 			Function<Structure.GenerationContext, Optional<Structure.GenerationStub>> find) {
 		if (found.isEmpty() || BUSY.get()) return found;
-		Identifier id = ctx.registryAccess().lookupOrThrow(Registries.STRUCTURE).getKey(self);
+		Identifier id = idOf(ctx, self);
 		Rule rule = id == null ? null : rule(id);
 		if (rule == null) return found;
 		BUSY.set(true);
@@ -127,8 +145,8 @@ public final class Fit {
 		boolean land = rule.mode().equals("land");
 		for (int i = 0; i < nx; i++) for (int k = 0; k < nz; k++) {
 			int x = x0 + (x1 - x0) * i / (nx - 1), z = z0 + (z1 - z0) * k / (nz - 1);
-			int top = ctx.chunkGenerator().getBaseHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, ctx.heightAccessor(), ctx.randomState());
-			int floor = ctx.chunkGenerator().getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, ctx.heightAccessor(), ctx.randomState());
+			int top = ctx.chunkGenerator().getFirstFreeHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, ctx.heightAccessor(), ctx.randomState());
+			int floor = ctx.chunkGenerator().getFirstFreeHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, ctx.heightAccessor(), ctx.randomState());
 			int depth = top - floor;
 			n++;
 			if (land) {

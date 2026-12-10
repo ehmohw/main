@@ -5,7 +5,7 @@ full-bright on a billboarded display, tumbling through the air."""
 import os
 from PIL import Image
 
-VANILLA = '/home/claude/mc263/client/assets/minecraft/textures/item'
+VANILLA = '/home/claude/mc264/client/assets/minecraft/textures/item'
 THROWN = ('diamond', 'iron_ingot', 'gold_ingot', 'copper_ingot', 'netherite_ingot')
 # how far each is heated toward the ramp, and how high up the ramp it gets: iron white-hot, gold a yellow glow, copper orange-red;
 # netherite stays dark, glowing cherry-red from within; the diamond keeps its blue, its dark edge gone red-hot round it
@@ -28,7 +28,7 @@ def _src(name):
     if os.path.exists(p):
         return Image.open(p).convert('RGBA')
     import zipfile, io                                                                  # (no extracted assets: the client jar)
-    with zipfile.ZipFile('/home/claude/mc263/client.jar') as z:
+    with zipfile.ZipFile('/home/claude/mc264/client.jar') as z:
         return Image.open(io.BytesIO(z.read(f'assets/minecraft/textures/item/{name}.png'))).convert('RGBA')
 
 

@@ -165,7 +165,7 @@ public final class BmMenus {
 
 	/** the first colour in a line that says something (not white, grey or black) */
 	public static int accent(Component c, int dflt) {
-		for (Component part : c.toFlatList()) {
+		for (Component part : BmMenus.flat(c)) {
 			TextColor tc = part.getStyle().getColor();
 			if (tc == null || part.getString().isBlank()) continue;
 			int v = tc.getValue() & 0xFFFFFF;
@@ -178,12 +178,20 @@ public final class BmMenus {
 	/** every part of a line is dark grey: the datapack's way of showing a button that can't be pressed now */
 	public static boolean dimmed(Component c) {
 		boolean any = false;
-		for (Component part : c.toFlatList()) {
+		for (Component part : BmMenus.flat(c)) {
 			if (part.getString().isBlank()) continue;
 			TextColor tc = part.getStyle().getColor();
 			if (tc == null || (tc.getValue() & 0xFFFFFF) != DARK_GRAY) return false;
 			any = true;
 		}
 		return any;
+	}
+
+	/** a text's parts, each with its full style (26.4 dropped Component.toFlatList; this is what it did) */
+	public static java.util.List<Component> flat(Component c) {
+		java.util.List<Component> out = new java.util.ArrayList<>();
+		c.visitUnbounded((st, s) -> { if (!s.isEmpty()) out.add(Component.literal(s).withStyle(st)); return java.util.Optional.empty(); },
+				net.minecraft.network.chat.Style.EMPTY);
+		return out;
 	}
 }

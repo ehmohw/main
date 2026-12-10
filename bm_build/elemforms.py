@@ -502,7 +502,7 @@ def build_rp(root, log=print, vanilla=None):
 
 def rp(R):
     def post(R2):
-        van = '/home/claude/mc263/client/assets'
+        van = '/home/claude/mc264/client/assets'
         build_rp(R2.p(), vanilla=van if os.path.isdir(van) else None)
     R.POST.append(post)
 

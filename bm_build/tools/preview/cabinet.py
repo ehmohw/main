@@ -3,7 +3,7 @@
     python3 tools/preview/cabinet.py [out.png] [wing]
 
 Reads out_p2's p145/hall/build.mcfunction (fill / setblock, the case and label summons), textures the blocks from the
-26.3 client jar's assets (extracted at /home/claude/mc263/client - tools/setup_test_env.sh fetches it) and the cases'
+26.4 client jar's assets (extracted at /home/claude/mc264/client - tools/setup_test_env.sh fetches it) and the cases'
 icons from out_p2's resource pack. The roof and the near (south and east) walls are cut down so the room shows; the
 wing given (default: the Hollow) is drawn as if half its exhibits had been shown.
 """
@@ -15,7 +15,7 @@ BMB = os.path.normpath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, BMB)
 import cabinet_data as CAB                                     # noqa: E402
 
-TEX = '/home/claude/mc263/client/assets/minecraft/textures/block/'
+TEX = '/home/claude/mc264/client/assets/minecraft/textures/block/'
 RP = os.path.join(BMB, 'out_p2', 'BlackMarket_RP', 'assets', 'bm')
 DP = os.path.join(BMB, 'out_p2', 'BlackMarket_DP', 'data', 'bm')
 A, B, C = 22, 11, 26                                           # (px per block: screen x, screen y per x/z, screen y per y)

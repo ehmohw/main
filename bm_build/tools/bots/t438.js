@@ -42,7 +42,7 @@ const res = [];
   ok('her body part, as the client has it', bid != null);   // (one Emma on this floor: her body is the only ep_body here)
   // (her body's height, read as fast as rcon answers - about every 50 ms: the library doesn't decode this version's move packets)
   let by = NaN, live = true;
-  const BSEL = `@e[type=minecraft:item_display,tag=bm.ep_body,x=${X},y=${Y + 1},z=${Z},distance=..30,limit=1]`;
+  const BSEL = `@e[type=minecraft:item_display,tag=bm.ep_body,tag=!bm.emfade,x=${X},y=${Y + 1},z=${Z},distance=..30,limit=1]`;
   (async () => { while (live) { const m = (await run(`${O}data get entity ${BSEL} Pos[1]`)).match(/data: (-?[\d.]+)d?/); if (m) by = +m[1]; await sleep(30); } })();
   const floor = Y + 1;
   ok('standing by you: she hovers (her body well above the floor)', await wait(4000, async () => by - floor > 1.2), `${(by - floor).toFixed(2)} above the floor`);

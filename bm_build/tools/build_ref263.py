@@ -1,7 +1,7 @@
-"""Build the static checkers' 26.3 reference data from the jars alone (no 26.2 copy needed).
+"""Build the static checkers' reference data (26.3 or 26.4) from the jars alone (no 26.2 copy needed).
 
 usage: python3 tools/build_ref263.py
-  expects $BM_MC/server.jar and $BM_MC/client.jar (default /home/claude/mc263); runs the data generator if needed.
+  expects $BM_MC/server.jar and $BM_MC/client.jar (default /home/claude/mc264); runs the data generator if needed.
 """
 import json, os, glob, subprocess, sys, zipfile
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -58,7 +58,31 @@ for b, v in json.load(open(f'{REP}/blocks.json')).items():
     dflt = next((s.get('properties', {}) for s in v['states'] if s.get('default')), {})
     blocks[st(b)] = [v.get('properties', {}), dflt]
 json.dump(blocks, open(f'{MC}/blocks.json', 'w'))
-json.dump(json.load(open(f'{REP}/commands.json')), open(f'{MC}/commands.json', 'w'))
+BRIG = {'minecraft:integer': 'brigadier:integer', 'minecraft:long': 'brigadier:long', 'minecraft:float': 'brigadier:float',
+        'minecraft:double': 'brigadier:double', 'minecraft:bool': 'brigadier:bool'}
+STR = {'minecraft:word': 'word', 'minecraft:quoted_string': 'phrase', 'minecraft:greedy_string': 'greedy'}
+
+
+def old_args(n):
+    """26.4 reports an argument as {"argument": {"type": ..., props}}; the checkers read 26.3's {"parser", "properties"}."""
+    a = n.pop('argument', None)
+    n.pop('permissions', None)
+    if a is not None:
+        a = dict(a); t = a.pop('type')
+        if t in BRIG: n['parser'] = BRIG[t]
+        elif t in STR: n['parser'] = 'brigadier:string'; a = {'type': STR[t]}
+        elif t == 'minecraft:entity':
+            n['parser'] = t; a = {'type': 'players' if a.get('players_only') else 'entities', 'amount': 'single' if a.get('single_result') else 'multiple'}
+        elif t == 'minecraft:score_holder': n['parser'] = t; a = {'amount': 'multiple' if a.get('multiple') else 'single'}
+        else:
+            n['parser'] = t
+            for k in ('auto_center', 'context'): a.pop(k, None)
+        if a: n['properties'] = a
+    for c in n.get('children', {}).values(): old_args(c)
+    return n
+
+
+json.dump(old_args(json.load(open(f'{REP}/commands.json'))), open(f'{MC}/commands.json', 'w'))
 comps = {}
 for f in glob.glob(f'{REP}/minecraft/components/item/*.json'):
     comps[os.path.basename(f)[:-5]] = json.load(open(f))['components']

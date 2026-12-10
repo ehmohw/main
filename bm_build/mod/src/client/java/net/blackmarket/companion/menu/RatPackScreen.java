@@ -162,7 +162,8 @@ public class RatPackScreen extends MultiButtonDialogScreen {
 	private Thing selected() { if (sel == null) return null; for (Thing t : things) if (t.iid.equals(sel)) return t; return null; }
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float a) {
+	public void extractRenderState(GuiGraphicsExtractor g) {
+		int mx = g.mouseX(), my = g.mouseY(); float a = g.partialTicks();   // (26.4: the mouse and the partial tick come with the graphics)
 		Font f = this.font;
 		hits.begin();
 		new Theme.RatPack().body(g, x0, y0, x0 + w, y0 + h, PURPLE);
@@ -428,5 +429,5 @@ public class RatPackScreen extends MultiButtonDialogScreen {
 	/** close, sending nothing (Esc - onClose - runs the page's own exit, as the game's dialog would) */
 	public void shut() { runAction(Optional.empty(), net.minecraft.server.dialog.DialogAction.CLOSE); }
 
-	private void click() { this.minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F)); }
+	private void click() { this.minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK)); }
 }

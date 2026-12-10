@@ -129,7 +129,7 @@ def textures():
 
 
 # ================================================================================================= the loot tables
-VANILLA = '/home/claude/mc263/gen/out/data/minecraft/loot_table'
+VANILLA = '/home/claude/mc264/gen/out/data/minecraft/loot_table'
 
 
 def _vanilla_dir():

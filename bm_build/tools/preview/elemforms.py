@@ -17,7 +17,7 @@ REAL = K.REAL_RP
 SCR = os.path.join(OUT, 'rp_scratch')
 shutil.rmtree(SCR, ignore_errors=True); os.makedirs(SCR)
 FIG = P134.figures()
-VAN = '/home/claude/mc263/client/assets'
+VAN = '/home/claude/mc264/client/assets'
 Tw = EF.Twins(REAL, SCR, VAN if os.path.isdir(VAN) else None)
 NAMES = {'bender': 'Bender', 'capshun': 'Mr. Capshun', 'sovereign': 'The Bound Sovereign', 'keeper': 'The Keeper of Bonds', 'lantern': 'The Arachno-Lantern',
          'leo': 'Leo', 'celi': 'Celi', 'demo': 'Democratus', 'eraser': 'The Eraser (joke)', 'don': 'Donado (joke)'}

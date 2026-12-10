@@ -2,19 +2,19 @@
 # Set up the build + playtest environment in a fresh container, or bring it back after a restart. Safe to run again:
 # each step is skipped when it's already done.
 #   1. /home/claude/bm_build -> this bm_build      (gen_dp writes its output through that path)
-#   2. the 26.3 server and client jars in $BM_MC   (default /home/claude/mc263; from Mojang, SHA-1 checked)
+#   2. the 26.4 server and client jars in $BM_MC   (default /home/claude/mc264; from Mojang, SHA-1 checked)
 #   3. the static checkers' reference data         (tools/build_ref263.py, from the jars)
 #   4. a local test server in $BM_SRV              (default ~/bm_srv: offline mode, rcon 127.0.0.1:25575 "bmtest",
 #                                                   seed 20261005, flight allowed - the bots expect all of it)
-#   5. the playtest bots' packages                 (tools/bots: npm install, which also patches the protocol for 26.3)
+#   5. the playtest bots' packages                 (tools/bots: npm install, which also patches the protocol for 26.4)
 #   6. with --start: start the server if it isn't running (the pack goes in first: its dimensions load only at start),
 #      or reinstall the pack and /reload if it is
 #   usage: tools/setup_test_env.sh [--start]
 set -e
 BM="$(cd "$(dirname "$0")/.." && pwd)"
-MC="${BM_MC:-/home/claude/mc263}"
+MC="${BM_MC:-/home/claude/mc264}"
 SRV="${BM_SRV:-$HOME/bm_srv}"
-VER=26.3
+VER="${BM_VER:-26.4}"
 JAVA="${JAVA:-/usr/lib/jvm/java-25-openjdk-amd64/bin/java}"
 [ -x "$JAVA" ] || JAVA="$(command -v java)"
 START=0; for a in "$@"; do [ "$a" = --start ] && START=1; done

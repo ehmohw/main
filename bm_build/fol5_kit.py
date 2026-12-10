@@ -403,7 +403,7 @@ def stripes(cols, w, seed=0, vertical=True, alpha=255):
 
 
 # ---------------------------------------------------------------------------------------------------- faces
-VANILLA_TEX = __import__('os').path.join(__import__('os').environ.get('BM_MC', '/home/claude/mc263'), 'client', 'assets', 'minecraft', 'textures')
+VANILLA_TEX = __import__('os').path.join(__import__('os').environ.get('BM_MC', '/home/claude/mc264'), 'client', 'assets', 'minecraft', 'textures')
 
 
 def van(rel, fallback=None):

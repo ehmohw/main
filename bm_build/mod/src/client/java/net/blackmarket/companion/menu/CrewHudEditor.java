@@ -66,8 +66,9 @@ public class CrewHudEditor extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float a) {
-		super.extractRenderState(g, mx, my, a);
+	public void extractRenderState(GuiGraphicsExtractor g) {
+		int mx = g.mouseX(), my = g.mouseY(); float a = g.partialTicks();   // (26.4: the mouse and the partial tick come with the graphics)
+		super.extractRenderState(g);
 		int[] b = box();
 		CrewHud.render(g, rows(), -1, -1, b[0], b[1]);
 		if (!on) Pixel.rect(g, b[0], b[1], b[0] + b[2], b[1] + b[3], 0xA0000000);

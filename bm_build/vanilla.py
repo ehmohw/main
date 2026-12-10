@@ -12,7 +12,7 @@ import colorsys
 from PIL import Image
 
 SKIP = {'rat_chef', 'rat_lucky', 'rat_pirate', 'rat_prof', 'rat_soldier', 'rat_familiar', 'blue_marlin', 'bloomheart_gem', 'cecil_gem'}
-V = '/home/claude/mc263/client/assets/minecraft/textures/item/'
+V = '/home/claude/mc264/client/assets/minecraft/textures/item/'
 
 
 def _lum(c):

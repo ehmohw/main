@@ -651,8 +651,8 @@ def build(out_dir):
     if os.path.exists(OUT): shutil.rmtree(OUT)
     os.makedirs(OUT)
     wj('pack.mcmeta', {'pack': {'description': [{'text': 'Black Market ', 'color': 'dark_purple', 'bold': True},
-                                                {'text': 'textures & models (Java 26.3)', 'color': 'gray'}],
-                                'min_format': [97, 1], 'max_format': 97}})
+                                                {'text': 'textures & models (Java 26.4)', 'color': 'gray'}],
+                                'min_format': [104, 0], 'max_format': 104}})
     import phase18
     import phase22
     import phase24

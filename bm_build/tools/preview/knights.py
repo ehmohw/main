@@ -150,7 +150,7 @@ if 'items' in what:
         d.text((x, 180), A.STATUES[kind], fill=(10, 10, 10), font=FNT)
         x += 300
     # a hotbar row with some vanilla items for comparison
-    van = '/home/claude/mc263/client/assets/minecraft/textures/item/'
+    van = '/home/claude/mc264/client/assets/minecraft/textures/item/'
     row = [Image.open(os.path.join(ROOT, 'assets', 'bm', 'textures', 'item', A.STATUES[k] + '.png')).convert('RGBA') for k in A.KINDS]
     for n in ('iron_sword', 'mace', 'totem_of_undying', 'armor_stand'):
         f = van + n + '.png'

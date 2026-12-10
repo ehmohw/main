@@ -110,7 +110,7 @@ def generate(G):
     fn('p66/sg/pierce', ['tag @s add bm.ceme', f'execute as @e[{FOE},distance=..2.8,sort=nearest,limit=1] at @s run function bm:p66/sg/pierced', 'tag @s remove bm.ceme',
                          'playsound minecraft:item.trident.hit neutral @a[distance=..16] ~ ~ ~ 1 1.2', 'playsound minecraft:block.glass.break neutral @a[distance=..16] ~ ~ ~ 0.4 1.6'])
     fn('p66/sg/pierced', [f'damage @s 12 minecraft:mob_attack {cby}', 'effect give @s minecraft:slowness 2 4', 'particle minecraft:snowflake ~ ~1 ~ 0.3 0.5 0.3 0.05 20',
-                          'particle minecraft:item_snowball ~ ~1 ~ 0.3 0.4 0.3 0.1 10'])
+                          'particle minecraft:item{item:"minecraft:snowball"} ~ ~1 ~ 0.3 0.4 0.3 0.1 10'])
     back = f'facing entity @e[{FOE},distance=..12,sort=nearest,limit=1] feet rotated ~ 0'
     vault = {t: [f'execute {back} positioned ^ ^0.32 ^-0.42 if block ~ ~ ~ #bm:grap_pass if block ~ ~1 ~ #bm:grap_pass run tp @s ~ ~ ~'] for t in range(9, 13)}
     vault.update({t: [f'execute {back} positioned ^ ^-0.3 ^-0.38 if block ~ ~ ~ #bm:grap_pass if block ~ ~1 ~ #bm:grap_pass run tp @s ~ ~ ~'] for t in range(13, 17)})

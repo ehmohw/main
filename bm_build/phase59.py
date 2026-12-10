@@ -123,7 +123,7 @@ def generate(G):
     LOOKS = {'off': 'kw_tendrils', 'rng': 'kw_tendrils_r', 'hit': 'kw_tendrils_s'}
     for lk, asset in LOOKS.items():
         wjson(f'bm/item_modifier/p59/kw_{lk}.json', {'function': 'minecraft:set_components', 'components': {'minecraft:equippable': {
-            'slot': 'chest', 'swappable': True, 'asset_id': f'bm:{asset}', 'equip_sound': 'minecraft:intentionally_empty'}}})
+            'slot': 'chest', 'swappable': True, 'asset_id': f'bm:{asset}', 'equip_sound': {'sound_id': 'bm:silent'}}}})
     tick.append(f'execute as @a[gamemode=!spectator] if {worn} at @s run function bm:p59/kw/tick')
     tick.append(f'execute as @a[tag=bm.kwon] unless {worn} run tag @s remove bm.kwon')
     G.FUNCS['load'][-1:-1] = ['kill @e[type=minecraft:item_display,tag=bm.kwt]']          # (the old teleported tendrils, from before 2.54)

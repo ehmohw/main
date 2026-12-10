@@ -274,7 +274,7 @@ if PHASE2:
     R297.lore()
 
 OUT = None
-VERSION2 = 'v3.2t'                               # (the phase-2 version: the load message, pack.mcmeta, BUTTON_CODES.md)
+VERSION2 = 'v3.3a'                               # (the phase-2 version: the load message, pack.mcmeta, BUTTON_CODES.md)
 FUNCS = {}
 
 
@@ -1283,8 +1283,8 @@ def build(out_dir):
     os.makedirs(OUT)
     with open(path('pack.mcmeta'), 'w') as f:
         json.dump({'pack': {'description': [{'text': 'Black Market ', 'color': 'dark_purple', 'bold': True},
-                                            {'text': (f'{VERSION2} (Java 26.3)' if PHASE2 else 'v1.28 (Java 26.3)'), 'color': 'gray'}],
-                            'min_format': [121, 0], 'max_format': 121}}, f, indent=1)
+                                            {'text': (f'{VERSION2} (Java 26.4)' if PHASE2 else 'v1.28 (Java 26.4)'), 'color': 'gray'}],
+                            'min_format': [129, 0], 'max_format': 129}}, f, indent=1)
     gen_npcs()
     second = gen_mobs()
     gen_feasts()

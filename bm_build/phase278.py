@@ -29,7 +29,7 @@ from items import item, T, TOTEM, ITEMS, DYNAMIC
 from useitem import hold, HOLD
 from nbt import snbt, B, Int
 
-MC = '/home/claude/mc263/'
+MC = '/home/claude/mc264/'
 VAN = MC + 'client/assets/minecraft/textures/'
 _REG = set(x.split(':')[-1] for x in json.load(open(MC + 'registries.json'))['item'])
 _COMP = json.load(open(MC + 'item_components.json'))

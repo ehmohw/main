@@ -477,7 +477,7 @@ def generate(G):
 def rp(R):
     import sys, copy
     from PIL import Image, ImageDraw
-    VAN = '/home/claude/mc263/client/assets/minecraft/textures'
+    VAN = '/home/claude/mc264/client/assets/minecraft/textures'
     hexc = R.hexc
     def tint(path, mul, accent=None):
         im = Image.open(path).convert('RGBA'); px = im.load()

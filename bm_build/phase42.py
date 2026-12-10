@@ -870,7 +870,7 @@ FACE = ['................', '................', '................', '...#.......
 SKIN = {1: None, 2: ('#26303a', '#8ea6b8'), 3: ('#1d3a30', '#5ab08a'), 4: ('#a89878', '#fff6e4')}
 GLOW = {1: ('#c85a00', '#ffb000', '#fff2a0'), 2: ('#1a7a98', '#40e0ff', '#e0ffff'), 3: ('#2e8a18', '#8aff3a', '#eeffb8'),
         4: ('#b82a5a', '#ff6aa8', '#ffe4f2')}
-VANILLA = '/home/claude/mc263/client.jar'
+VANILLA = '/home/claude/mc264/client.jar'
 
 
 def _vanilla(name):

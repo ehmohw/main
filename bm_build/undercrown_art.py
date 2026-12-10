@@ -37,7 +37,7 @@ from rigkit import el, seg, euler
 
 PIV = (8.0, 8.0, 8.0)                      # (3D models here are built straight in model units)
 FRONT = (0.0, 0.0, -1.0)
-VAN = '/home/claude/mc263/client/assets/minecraft/textures/item/'
+VAN = '/home/claude/mc264/client/assets/minecraft/textures/item/'
 VOID, VOID_L, RED, RED_L = (22, 16, 26), (48, 34, 54), (208, 24, 46), (255, 90, 100)
 RED_D, EMBER = (118, 12, 28), (255, 170, 150)
 FLAT = ('ublack_seal', 'ukey', 'ukey_victor', 'sov_eye', 'dawnshard', 'unwriting', 'chainwhip', 'nine_lives', 'ulantern_wick')

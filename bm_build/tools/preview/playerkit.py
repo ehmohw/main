@@ -10,7 +10,7 @@ import math
 import numpy as np
 
 S = 0.9375                          # (the player model's scale)
-VAN = '/home/claude/mc263/client/assets/minecraft/textures'
+VAN = '/home/claude/mc264/client/assets/minecraft/textures'
 SKIN = 'minecraft:entity/player/wide/steve'
 
 

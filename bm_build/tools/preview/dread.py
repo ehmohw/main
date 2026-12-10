@@ -38,7 +38,7 @@ def full_pack(root):
             f = os.path.join(root, *a); os.makedirs(os.path.dirname(f), exist_ok=True); return f
         @staticmethod
         def wj(rel, obj): json.dump(obj, open(R.p(*rel.split('/')), 'w'))
-    dread_set_art.rp(R); dread_armor.rp(R, '/home/claude/mc263/client/assets/minecraft/textures')
+    dread_set_art.rp(R); dread_armor.rp(R, '/home/claude/mc264/client/assets/minecraft/textures')
     for m in R.TEXTURE_MODS:
         for k, im in m.textures().items(): im.save(R.p('assets', 'bm', 'textures', 'block', k + '.png'))
     for name, (tex, els) in R.HATS.items():

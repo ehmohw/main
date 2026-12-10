@@ -211,7 +211,7 @@ def _tex_ok(sprite):
     import os
     ns_, p = sprite.split(':', 1)
     if ns_ == 'minecraft':
-        return os.path.exists(f'/home/claude/mc263/client/assets/minecraft/textures/{p}.png')
+        return os.path.exists(f'/home/claude/mc264/client/assets/minecraft/textures/{p}.png')
     root = os.environ.get('BM_OUT') or '/home/claude/bm_build/out_p2'
     rp = f'{root}/BlackMarket_RP/assets/{ns_}/textures/{p}.png'
     return os.path.exists(rp) or not os.path.isdir(f'{root}/BlackMarket_RP')      # (no resource pack built: trust the name)
