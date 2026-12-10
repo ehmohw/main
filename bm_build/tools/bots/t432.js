@@ -80,12 +80,12 @@ const res = [];
   ok('right-clicked empty-handed: she sits, in her Ethereal Form (state 4)', await wait(2000, async () => (await ems()) === 4), `state ${await ems()}`);
   A.interact(eid); await sleep(1500);
   ok('right-clicked again: she stands (hovering again)', await wait(3000, async () => (await ems()) !== 4), `state ${await ems()}`);
-  // walk off: she follows on the ground at a walking pace
+  // walk off: she follows on the ground at a walking pace (3.2t: walked slowly, as a player - setting off she flies, and touches down
+  // only after walking slowly a while: teleporting away had her catch up at a flier's speed)
   let walked = false; const seen = new Set();
-  for (let i = 0; i < 6 && !walked; i++) {
-    await run(`${O}tp TestRat ${X + 0.5 + (i % 2 ? -10 : 10)} ${Y + 1} ${Z + 0.5}`); await sleep(200); A.stand();
-    const t0 = Date.now(); while (Date.now() - t0 < 4000) { const s = await ems(); seen.add(s); if (s === 1) { walked = true; break; } await sleep(100); }
-  }
+  const slowW = (async () => { for (let i = 0; i < 2 && !walked; i++) await A.walkTo(X + 0.5 + (i % 2 ? -10 : 10), Z + 0.5, 0.06); })();
+  { const t0 = Date.now(); while (Date.now() - t0 < 30000 && !walked) { const s = await ems(); seen.add(s); if (s === 1) walked = true; await sleep(100); } }
+  await slowW.catch(() => {}); A.stand();
   ok('following you on the ground, she walks (state 1) - not only a glide', walked, `states seen ${[...seen].join(',')}`);
   await run(`scoreboard players set ${EM} bm.eme 1`); await sleep(2500);
   await run(`kill ${EM.replace(',limit=1', '')}`); await sleep(500);
@@ -140,6 +140,7 @@ const res = [];
   // (3.2o) an Emma out of an item frame buffs nobody: the ribbon hung in a frame by the player, and 10 s (three of her buff pulses) beside her
   await run(`${O}fill ${X - 2} ${Y + 1} ${Z + 5} ${X + 2} ${Y + 3} ${Z + 5} minecraft:stone`);
   await run(`${O}summon minecraft:item_frame ${X} ${Y + 2} ${Z + 4} {Facing:2b,Tags:["bm.t432f"]}`); await sleep(400);
+  await run('clear TestRat');   // (3.2t: the Wraithfire Heart kept from the steps before gives fire resistance while carried - not hers)
   await run('loot replace entity TestRat hotbar.0 loot bm:items/emma_ribbon'); await run('effect clear TestRat'); await sleep(300);
   await run(`${O}tp TestRat ${X + 0.5} ${Y + 1} ${Z + 2.5} 0 -10`); await sleep(1000); A.stand();
   const FR = `@e[type=minecraft:item_frame,tag=bm.t432f,limit=1]`;
