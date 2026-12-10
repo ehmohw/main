@@ -37,6 +37,10 @@ Still Minecraft Java 26.4; a drop-in update over 3.4d. Everything here needs the
   - It talks stories with Mr. Capshun.
   - It tells Emma which mote is hers.
 
+**Scenes are rarer now, so each one feels special.** A scene starts at most once every 15 to 30 minutes (chosen at random
+each time), and only while you've been standing around for a while. The chatter setting still scales it: quiet is 30 to
+60 minutes, lots is 7.5 to 15.
+
 **New scenes:**
 - **Props:**
   - Cecil conjures someone's own doll and appraises it.

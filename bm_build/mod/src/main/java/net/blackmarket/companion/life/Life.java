@@ -70,7 +70,7 @@ public final class Life {
 
 	/** one owner's */
 	static final class P {
-		Vec3 lastPos = Vec3.ZERO; int idleSince, lastHurtSay = -10000, lastLowSay = -10000, lastColdSay = -10000, lastChatter, lastScene = -10000,
+		Vec3 lastPos = Vec3.ZERO; int idleSince, lastHurtSay = -10000, lastLowSay = -10000, lastColdSay = -10000, lastChatter, lastScene = -10000, nextScene = -1,
 			lastThunder = -10000, lastDance = -10000, lastEmote = -10000, wokeAt = -1;
 		boolean wasRaining, wasLow, sleeping, jukebox, cold;
 		final java.util.Set<Integer> seen = new java.util.HashSet<>();
@@ -420,7 +420,8 @@ public final class Life {
 		if (!Roster.ready()) return "Follower life: the roster isn't loaded (is the pack 3.4a or newer?)";
 		StringBuilder sb = new StringBuilder("Follower life for " + p.getName().getString() + ":");
 		P pp = player(p);
-		sb.append(" idle ").append((now - pp.idleSince) / 20).append("s, fetch ").append(pp.fetch ? "on" : "off").append(", chatter ").append(pp.chatter);
+		sb.append(" idle ").append((now - pp.idleSince) / 20).append("s, fetch ").append(pp.fetch ? "on" : "off").append(", chatter ").append(pp.chatter)
+			.append(", next scene in ").append(pp.nextScene < 0 ? "-" : Math.max(0, (pp.nextScene - now) / 20) + "s");
 		for (S st : crew(p)) {
 			Bonds.Memo m = Bonds.of(p.getUUID(), st.r.key);
 			sb.append("\n  ").append(st.r.key).append(": ").append(st.act.isEmpty() ? "-" : st.act)

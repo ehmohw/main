@@ -31,7 +31,7 @@ public class LifeScreen extends Screen {
 			"Their lines in chat as well (Always), only when bubbles are off, or never.");
 		row(cx, y += 24, () -> "Chatter: " + switch (LifeSettings.chatter) { case 0 -> "Quiet"; case 2 -> "Lots"; default -> "Some"; },
 			() -> LifeSettings.chatter = (LifeSettings.chatter + 1) % 3,
-			"How much they talk on their own, and how often they play out little scenes together. Quiet still answers you.");
+			"How much they talk on their own, and how often they play out little scenes together (some: one every 15-30 minutes; quiet: half as often; lots: twice). Quiet still answers you.");
 		row(cx, y += 24, () -> "Fetching: " + on(LifeSettings.fetch), () -> LifeSettings.fetch = !LifeSettings.fetch,
 			"They bring you what drops out of your reach (never what you throw away).");
 		row(cx, y += 24, () -> "Their movement: " + on(LifeSettings.motion), () -> LifeSettings.motion = !LifeSettings.motion,

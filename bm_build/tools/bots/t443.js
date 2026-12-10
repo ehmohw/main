@@ -103,6 +103,8 @@ const res = [];
   ok('...only the Keeper has moves of its own', /No moves/.test(await run('bmcompanion life TestRat move bender')));
 
   ok('KEEPER TIES A THREAD: it plays', /Playing/.test(await play('keeper_ties')));
+  { const m = (await report()).match(/next scene in (\d+)s/), n = m ? +m[1] : -1;    // (the owner: "once every 15-30 minutes" - chatter here is quiet: 30-60)
+    ok('SCENES ARE RARE: the next one can\'t start for 30-60 minutes (quiet chatter; some: 15-30)', n >= 1795 && n <= 3600, `next in ${n}s`); }
   ok('...it weaves, and speaks', await wait(10000, async () => gest(id.keeper, 'weave') && says('keeper')), sayText('keeper'));
   ok('...and the other answers', await wait(10000, async () => says('bender') || says('cecil')));
   await ended('keeper_ties');

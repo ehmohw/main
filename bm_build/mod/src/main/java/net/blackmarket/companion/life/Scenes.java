@@ -18,7 +18,7 @@ import java.util.concurrent.ThreadLocalRandom;
  * little scene together (life_lines.py: Ava fussing over Emma, Pearl's twirl lesson, the old team's hands-in, Bender sniffing
  * a newcomer hello, the zoomies ...). A scene gathers its cast close, then plays its beats on time: lines, looks, faces,
  * gestures, chases, circling, particles, sounds. Anything real (a fight, you walking off, one of them sat or called away)
- * ends it at once, for all of them. How often: the chatter setting (quiet: rarely; lots: often); each scene waits 10 minutes
+ * ends it at once, for all of them. How often: 3.4e - one every 15-30 minutes (quiet chatter: 30-60; lots: 7.5-15); each scene waits 10 minutes
  * before it can come again.
  */
 final class Scenes {
@@ -395,8 +395,10 @@ final class Scenes {
 		}
 		RUNS.removeIf(r -> r.done);
 		boolean idle = !fight && Life.now - pp.idleSince > Idle.STILL + 100 && !pp.sleeping;
-		int gap = pp.chatter == 0 ? 4800 : pp.chatter == 2 ? 900 : 2000;
-		if (!idle || Life.now - pp.lastScene < gap || !Life.chance(0.08)) return;
+		// 3.4e (the owner: "if they happen too often, it doesn't feel special - once every 15-30 minutes"): the next scene comes a
+		// random 15-30 minutes after the last (quiet chatter: 30-60; lots: 7.5-15), and only once you've stood about a while
+		if (pp.nextScene < 0) pp.nextScene = Life.now + gap(pp);
+		if (!idle || Life.now < pp.nextScene || !Life.chance(0.08)) return;
 		for (Run r : RUNS) if (r.owner == p) return;
 		start(p, pp, crew);
 	}
@@ -434,6 +436,12 @@ final class Scenes {
 		return false;
 	}
 
+	/** 3.4e: ticks till the next scene may start - 15 to 30 minutes (halved on lots of chatter, doubled on quiet) */
+	static int gap(Life.P pp) {
+		int g = 18000 + ThreadLocalRandom.current().nextInt(18001);
+		return pp.chatter == 0 ? g * 2 : pp.chatter == 2 ? g / 2 : g;
+	}
+
 	/** 3.4e: a cushion scene needs its cushions free near you (musical cushions: one fewer than them, exactly) */
 	static boolean cushionsFit(ServerPlayer p, JsonObject sc) {
 		int n = 0;
@@ -449,6 +457,7 @@ final class Scenes {
 		for (Life.S c : cast) { Life.begin(c, "scene", 2400); c.scene = run; }
 		RUNS.add(run);
 		pp.lastScene = Life.now;
+		pp.nextScene = Life.now + gap(pp);
 		pp.sceneAt.put(name, Life.now);
 		return true;
 	}
