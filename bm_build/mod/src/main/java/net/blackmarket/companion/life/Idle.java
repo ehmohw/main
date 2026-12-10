@@ -27,7 +27,7 @@ final class Idle {
 
 	static void tick(ServerPlayer p, Life.P pp, List<Life.S> crew, boolean fight) {
 		ServerLevel level = (ServerLevel) p.level();
-		boolean idle = !fight && Life.now - pp.idleSince > STILL && !pp.sleeping;
+		boolean idle = !fight && Life.now - pp.idleSince > (p.getVehicle() instanceof net.minecraft.world.entity.decoration.Cushion ? 40 : STILL) && !pp.sleeping;   // (sat on a cushion: settled sooner)
 		// hello: one newly out with the others greets one of them
 		java.util.Set<Integer> ids = new java.util.HashSet<>();
 		for (Life.S st : crew) ids.add(st.f.getId());
@@ -48,6 +48,14 @@ final class Idle {
 		for (Life.S st : crew) {
 			// the idle things stop when you move on
 			if (!idle && (st.act.equals("wander") || st.act.equals("seat") || st.act.equals("nap"))) { Life.end(st); continue; }
+			if (st.act.equals("seat") && st.cushion != null && st.stage >= 1 && st.f.getVehicle() != st.cushion) { Life.end(st); continue; }   // (its cushion gone from under it)
+			if (st.act.equals("seat") && st.cushion != null && st.stage == 0 && (!st.cushion.isAlive() || !st.cushion.getPassengers().isEmpty())) { Life.end(st); continue; }   // (taken first)
+			if (st.act.equals("seat") && st.arrived && st.stage == 0 && st.cushion != null) {   // on its cushion, in its own seated pose
+				if (!st.cushion.isAlive() || !st.cushion.getPassengers().isEmpty() || st.f.distanceTo(st.cushion) > 2.2 || !Cushions.mount(st.f, st.cushion)) { Life.end(st); continue; }
+				st.stage = 1;
+				if (Life.chance(0.5)) Life.say(st, "seat", null, false);
+				continue;
+			}
 			if (st.act.equals("seat") && st.arrived && st.stage == 0) {
 				st.stage = 1;
 				Life.gesture(st.f, "sit", 6000, -1);
@@ -60,9 +68,15 @@ final class Idle {
 		}
 		if (!idle) return;
 
+		boolean onCushion = p.getVehicle() instanceof net.minecraft.world.entity.decoration.Cushion;   // (you've sat down: they join you)
 		for (Life.S st : crew) {
 			if (!Life.free(st) || st.scene != null) continue;
 			double r = ThreadLocalRandom.current().nextDouble();
+			if ((r < 0.018 || onCushion && r < 0.08) && Cushions.sits(st)) {                 // a cushion, first
+				var cu = Cushions.free(level, p.position(), onCushion ? 8 : 6, crew);
+				if (cu != null) { Life.begin(st, "seat", onCushion ? 0 : 1200); st.cushion = cu; Life.go(st, cu, 1.5, 0.7); continue; }   // (a cushion isn't walked into: it's mounted from beside it)
+			}
+			if (onCushion) continue;
 			if (r < 0.012) {                                                         // a wander
 				Vec3 to = near(level, p.position(), 2.5, 5);
 				if (to != null) { Life.begin(st, "wander", 200); Life.go(st, to, 0.8, 0.6); }

@@ -1,4 +1,4 @@
-# Black Market — v3.4b (Java 26.4)
+# Black Market — v3.4c (Java 26.4)
 
 The Black Market now ships as **one complete pack, boss dungeons included** (the old "Phase 2 TEST" build is the main version). This README covers the market and the world; `README_PHASE2.md` covers the seven boss dungeons and the Hollow King's gear.
 
@@ -20,6 +20,20 @@ A data pack + resource pack. No mods required, and it works alongside Fabric.
 New structures only generate in **chunks that haven't been explored yet**. Fly out to fresh land, or use the admin commands below to place one for testing.
 
 Without the resource pack, the tokens, keys, hats and rats show as missing textures. Everything still works.
+
+## New in 3.4c: followers sit on cushions
+
+Still Minecraft Java 26.4; a drop-in update over 3.4b. With the Companion mod, 26.3's cushions are seats for your
+followers too. On a cushion a follower really sits: it rides the cushion, in its own seated pose.
+
+- **You sit, they join you.** Sit down on a cushion, and after a moment the followers with you each take a free cushion
+  nearby (never yours, never the same one). Get up and walk off, and they get up and come along.
+- **Taking a seat.** When you stand around for a while, a follower looking for somewhere to sit picks a free cushion
+  before a stair or a slab.
+- **Told to sit by a cushion.** Sneak + right-click a follower to sit it down (as always): right beside a free cushion,
+  it sits on the cushion instead. A right-click stands it up and off it.
+- The ones that don't sit (the Gem, Fishy and Apophiss) leave the cushions alone, and Emma won't sit while she's
+  carrying you.
 
 ## New in 3.4b: new scenes, and the Gem joins in
 

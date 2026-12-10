@@ -63,6 +63,8 @@ public final class Life {
 		ItemEntity fetching; ItemStack carried = ItemStack.EMPTY; int carriedAt;
 		Scenes.Run scene;
 		int lastGesture, stage;
+		net.minecraft.world.entity.decoration.Cushion cushion;   // (the cushion its idle seat is on, or headed for)
+		int sitSince = -1;                                       // (when it was told to sit: a cushion only for a sit that holds)
 		S(TamableAnimal f) { this.f = f; }
 	}
 
@@ -175,7 +177,8 @@ public final class Life {
 		st.flags = fl;
 		if (f.getTarget() != null) { st.lookId = f.getTarget().getId(); st.lookUntil = now + 20; }
 		else if (st.lookUntil < now) st.lookId = -1;
-		if (!st.act.isEmpty() && (fight || (st.scene != null ? held(st) : busy(st)) || (st.actUntil > 0 && now > st.actUntil))) {
+		Cushions.order(st, crew);
+		if (!st.act.isEmpty() && (fight || (st.scene != null ? held(st) : busy(st) && !Cushions.seated(st)) || (st.actUntil > 0 && now > st.actUntil))) {
 			if (st.scene != null) { Scenes.Run r = st.scene; st.scene = null; r.abort(st.r.key + (fight ? ": a fight" : busy(st) ? ": busy (sit " + f.isOrderedToSit() + ", ride " + f.isPassenger() + ", noai " + f.isNoAi() + ", post " + (Crew.post(f) != null) + ", cdl " + f.entityTags().contains("bm.cdl") + ")" : ": out of time")); }
 			end(st);
 		}
@@ -201,6 +204,10 @@ public final class Life {
 		if (st.act.equals("fetch")) drop(st);
 		if (st.scene != null) { Scenes.Run r = st.scene; st.scene = null; r.abort(st.r.key + " stopped (" + (st.act.isEmpty() ? "-" : st.act) + ")"); }
 		boolean held = st.act.equals("seat") || st.act.equals("nap") || st.act.equals("dance") || st.act.equals("bed") || st.act.equals("sitwith");
+		if (st.cushion != null) {                       // (up off its cushion)
+			var cu = st.cushion; st.cushion = null;
+			if (st.stage >= 1 || st.f.getVehicle() == cu) { st.f.setOrderedToSit(false); st.f.setInSittingPose(false); Cushions.off(st.f); }   // (its sit was ours - even if the cushion's gone)
+		}
 		st.act = ""; st.actUntil = 0; st.fetching = null; st.moveTo = null; st.moveToE = null; st.arrived = false;
 		if (held) gesture(st.f, "stop", 0, -1);
 	}
