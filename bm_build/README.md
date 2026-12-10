@@ -1,4 +1,4 @@
-# Black Market — v3.3c (Java 26.4)
+# Black Market — v3.4a (Java 26.4)
 
 The Black Market now ships as **one complete pack, boss dungeons included** (the old "Phase 2 TEST" build is the main version). This README covers the market and the world; `README_PHASE2.md` covers the seven boss dungeons and the Hollow King's gear.
 
@@ -20,6 +20,46 @@ A data pack + resource pack. No mods required, and it works alongside Fabric.
 New structures only generate in **chunks that haven't been explored yet**. Fly out to fresh land, or use the admin commands below to place one for testing.
 
 Without the resource pack, the tokens, keys, hats and rats show as missing textures. Everything still works.
+
+## New in 3.4a: follower life (with the Companion mod)
+
+Still Minecraft Java 26.4; a drop-in update over 3.3c. With the Companion mod on both the server and your client, 28
+followers come to life: Emma, Celi, Leo, Cecil, KillerWatt, Democratus, Apophiss, Tullius, Omega, Fishy, Dennis, Pistachio,
+Ashur, the Chef, the Neighbor, Ava, the Pearl Queen, Bloo, Bender, Bones, Mr. Capshun, Kettle, Henry, Nia, the Lightbringer,
+the Dread Sovereign, the Glitch and the Golden Doodle. Without the mod, everything is as it was.
+
+- **They look at things.** Their heads turn to you when you're close, to whoever they're talking to, and to whatever
+  they're reacting to. Their eyes follow.
+- **Secondary motion.** Tails, ears, capes and hair swing and settle on springs. They breathe, lean into turns, and squash
+  a little when they land.
+- **Feet on the ground.** Followers no longer float a little above the floor, and they don't bob when running in.
+- **Speech bubbles and voice blips.** Lines type out in a bubble over a follower's head, in its colour and with its name,
+  and each character has a voice: a blip per letter for the talkers, one call per line for the animals (Bender, Henry,
+  Nia, Bones, the Golden Doodle). Bubbles stack when several followers talk at once, dim behind walls and fade with distance.
+  **Each one can be turned off on its own** (see Settings below). A player without the mod sees the lines in chat
+  ("Bender: ...").
+- **They react to the world.** Thunder, rain (some love it, some hate it), the cold, a jukebox (they dance), you getting
+  hurt or nearly dying, a big kill, you going to bed and the morning after, and following you through a portal.
+- **Idle life.** Stand still a while and they wander, sit on a nearby stair or slab, nap in the sun, and chat.
+- **Duos and trios.** Followers who know each other play out little scenes when they're out together: Ava and Emma,
+  the Pearl Queen and Ava, the royal family, the old team (Emma, Celi and Leo), Leo and Tullius's rivalry, Apophiss and
+  Omega, Pistachio's palace, the Lightbringer and the Dread Sovereign at dawn and dusk, the Glitch rewinding Mr. Capshun,
+  zoomies with Bender, Henry and Nia, and about thirty more. Bender, Mr. Capshun, Henry and Nia have a scene with everyone:
+  Bender greets them, Mr. Capshun narrates them, Henry sits on their legs, and Nia climbs up and sits on them.
+- **Petting and gifts.** Sneak + right-click a follower with an empty hand to pet it. Sneak + right-click with an item to
+  offer it: each character loves, likes or hates certain things (a bone for Bender), and won't take what it hates. Other
+  items work as before (sneak + right-click still sits them down).
+- **The emote ring.** Hold Shift on the Partner Wheel for Wave, Cheer, Dance, Sit and Come. Your followers answer.
+- **Bond and memory.** Time together, pets, gifts and fights build a bond with each follower, from "New friends" up to
+  "Kindred", and they say so when it grows. They remember the day you met (and mark anniversaries) and your favourite
+  spot together.
+- **Fetching.** A drop out of your reach (from a mob or a dig, never something you threw away) gets carried back to you
+  in a follower's mouth or hands.
+- **Pathing.** Followers come through portals after you rather than popping in later.
+
+**Settings:** Your Settings › **Follower Life…**, saved on your computer. Speech bubbles on/off, voice blips on/off, lines
+in chat (when bubbles are off / always / never), chatter (quiet / some / lots: how often they talk and play scenes on their
+own), fetching on/off, and their movement on/off.
 
 ## New in 3.3c: bosses shrug off potion tricks, and mobs walk round cobwebs
 
