@@ -88,6 +88,9 @@ it: `chunks.js`, which both rcon helpers (`lib.js`, `lib_resp.js`) send every co
   during the last arrival's own run is lost. Clear the rest timer and the `bm.ffas` stand, and wait out the arrival (t428).
 - (3.3a) **Two rcon reads are two ticks.** Comparing two moving entities' positions from separate commands measures the motion
   between ticks; test them together in one `execute ... if entity ...[distance=..d]` (t428's weapon-in-hand check).
+- (3.3c) **A hot reload can run the plain server out of memory.** `tools/dev.sh --no-build` reloads in place, and with this
+  pack's size the old and new copies together overran the 4 GB heap (`OutOfMemoryError`, RCON stopped). If a reload times
+  out, check `~/bm_srv/run.log`; `--restart` loads it fresh.
 - (3.3a) **Wait on the thing itself.** t255 waited until no zombie was at full health and then read the chain length, but
   anything else that scratches them ended the wait early; it now waits on the chain count too.
 - (3.0e) **Coordinates in a test string:** `` `${z}.5` `` with z = -3122 is -3122.5 - the centre of block -3123, not -3122. Compare
