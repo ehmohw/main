@@ -281,8 +281,12 @@ public final class Crew {
 			if (p.position().distanceTo(post) <= leash) continue;
 			release(f);
 			f.tryToTeleportToOwner();
+			// (3.2t: the game's own hop looks for a free spot round you and can find none - it missed at 56 blocks and at 600 in
+			// t434's runs; then they come to your feet, as the pack's own call puts them)
+			if (f.distanceToSqr(p) > 16 * 16 && f.level() == p.level()) f.teleportTo(p.getX(), p.getY(), p.getZ());
 			if (DEBUG) LOG.info("[crew] leash: {} released, now {} from its owner", u, Math.sqrt(f.distanceToSqr(p)));
-			if (f.distanceToSqr(p) > 16 * 16) { f.addTag(HELD); STRAYS.add(u); }      // (no room by you to land: marked, watched as a stray)
+			// (3.2t: no room by you to land - left unmarked, so the pack's own rule takes them home or, with Keep up, back to you
+			// once you land: marked, they'd have been kept from that, and stood at the old post)
 			Info i = info(f);
 			say(p, "■ " + (i == null ? f.getName().getString() : i.name()) + " left " + (i == null ? "their" : "the") + " post to catch up with you.", 0xFFD060);
 		}

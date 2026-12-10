@@ -52,7 +52,7 @@ const res = [];
     await run(`${O}tag @e[tag=t436s] remove t436s`);
     return tokens(out);
   };
-  const key = (t) => [...t].sort().join(' ');
+  const key = (t) => [...t].filter(x => x !== 's:"blink"').sort().join(' ');   // (3.2t: a blink isn't a look)
 
   const X = 16900, Y = 100, Z = 16100;
   const A = await bot('TestRat'); await sleep(2500); A.stand(); await sleep(300);

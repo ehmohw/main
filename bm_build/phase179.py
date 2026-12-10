@@ -512,6 +512,11 @@ def generate(G):
             {'condition': 'minecraft:entity_properties', 'entity': 'this', 'predicate': {'minecraft:flags': {'is_on_ground': True}}},
             {'condition': 'minecraft:location_check', 'predicate': {'fluid': {'fluids': '#minecraft:water'}}}]},
         {'condition': 'minecraft:inverted', 'term': {'condition': 'minecraft:entity_properties', 'entity': 'this', 'predicate': {'minecraft:vehicle': {}}}}]})
+    # (3.2t) a partner the companion mod holds at a post (bm.held - only the mod sets it) is the mod's to bring along: its leash
+    # teleports them to you within half a second of your going too far. Sent home here first, on the tick of a /tp or a pearl,
+    # they were gone before it could (t434).
+    for nm_ in [n for n in G.FUNCS if re.fullmatch(r'p73/fol/\w+_far', n)]:
+        G.FUNCS[nm_].insert(0, 'execute if entity @s[tag=bm.held] run return run tag @a remove bm.fown')
     kept, objs_k = 0, []
     for i, (w, nm, col, host, tag, try_, home, iid) in enumerate(PW):
         e = FOLLOW.get(host_tag(w))

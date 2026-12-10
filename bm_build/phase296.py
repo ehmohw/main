@@ -265,4 +265,14 @@ def generate(G):
     P28.MENU.update({'tryon_stand': SMENU})
     G.FUNCS['loop/fast'][-1:-1] = fast
     G.FUNCS['loop/second'][-1:-1] = second
+    # (a follower's own "wake up" - NoAI off once their move is done - never reaches one on a stand: Bender's and Henry's skipped
+    # nobody, and woke theirs every second)
+    woke = 0
+    for name in list(G.FUNCS):
+        L = G.FUNCS[name]
+        for i, l in enumerate(L):
+            if 'NoAI:0b' in l and l.startswith('execute as @e[') and 'bm.sdpet' not in l and 'data merge entity @s {NoAI:0b' in l:
+                L[i] = l.replace('execute as @e[', 'execute as @e[tag=!bm.sdpet,', 1); woke += 1
+    assert woke >= 2, woke
+    OUT['woke'] = woke
     return OUT['n'], len(items)
