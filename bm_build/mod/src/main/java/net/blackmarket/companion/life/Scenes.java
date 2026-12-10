@@ -357,7 +357,7 @@ final class Scenes {
 					a.moveTo = null; a.moveToE = null; a.f.getNavigation().stop();
 					float yaw = (float) Math.toDegrees(Math.atan2(d.x, -d.z));
 					a.f.setYRot(yaw); a.f.setYBodyRot(yaw); a.f.setYHeadRot(yaw);
-					if (a.f.onGround() || a.r.kind.equals("float")) { a.f.setDeltaMovement(d.x * 0.09, a.f.getDeltaMovement().y, d.z * 0.09); a.f.needsSync = true; }
+					a.f.move(net.minecraft.world.entity.MoverType.SELF, new Vec3(d.x * 0.3, 0, d.z * 0.3));   // (a step back each scene step, every 5 ticks - walls still stop it)
 					return false;
 				}
 				if (b == null) {                                   // (circling you)

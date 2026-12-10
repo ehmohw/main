@@ -180,8 +180,10 @@ const res = [];
   await wait(3000, async () => /R3W1ND/.test(sayText('glitch')), 100);
   const who2 = ['keeper', 'pistachio', 'chef'].filter(k => k !== 'glitch');
   const d0 = {}; for (const k of who2) d0[k] = await dist(k, 'glitch');
-  await sleep(2200);
+  const trail = [];
+  for (let i = 0; i < 8; i++) { await sleep(280); const r = []; for (const k of who2) r.push((await dist(k, 'glitch')).toFixed(2)); trail.push(r.join('/')); }
   let backed = null; for (const k of who2) if (await dist(k, 'glitch') - d0[k] > 0.8) backed = k;
+  if (!backed) console.log('   trail (' + who2.join('/') + '): ' + trail.join('  '));
   ok('...the other walks backwards, away from the Glitch', backed !== null, JSON.stringify(d0));
   ok('...and says its last line backwards', await wait(5000, async () => who2.some(k => /hctilG ehT/.test(sayText(k)))), who2.map(k => sayText(k)).join(' / '));
   await ended('rewind_wrong');
