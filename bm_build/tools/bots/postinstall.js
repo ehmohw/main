@@ -28,5 +28,8 @@ edit('minecraft-protocol/src/client/compress.js', '  function onCompressionReque
      '  function onCompressionRequest (packet) {\n    if (+process.env.PV >= 778 && client.state === \'login\') { client.bmThreshold = packet.threshold; return }\n    client.compressionThreshold = packet.threshold');
 edit('minecraft-protocol/src/client/play.js', "      client.write('login_acknowledged', {})\n",
      "      client.write('login_acknowledged', {})\n      if (client.bmThreshold !== undefined) { client.compressionThreshold = client.bmThreshold; client.bmThreshold = undefined }\n");
+// (26.4) the command tree is read raw - minecraft-protocol's signed-argument scan would call it impossible and disconnect
+edit('minecraft-protocol/src/client/chat.js', "  client.on('declare_commands', (packet) => {\n",
+     "  client.on('declare_commands', (packet) => {\n    if (!packet.nodes) return\n");
 fs.writeFileSync(path.join(__dirname, 'active_version.txt'), VER + '\n');
 console.log(`bm-bots: minecraft-protocol patched for ${VER}`);

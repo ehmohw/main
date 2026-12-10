@@ -82,6 +82,8 @@ function bot(name) {
     });
     c.on('kick_disconnect', (p) => console.log('KICKED', name, JSON.stringify(p).slice(0, 300)));
     setTimeout(() => rej(new Error('login timeout')), 20000);
+    // (3.3a: 26.4 put CANCEL_USE_ITEM at 7 in the player actions - swap 7->8, stab 8->9; tests keep writing 26.3's numbers)
+    if (+process.env.PV >= 778) { const w0 = c.write.bind(c); c.write = (n, p) => w0(n, n === 'block_dig' && p.status >= 7 ? { ...p, status: p.status + 1 } : p); }
     c.slot = (i) => c.write('held_item_slot', { slotId: i });
     c.use = (hand = 'main_hand') => c.write('use_item', { hand, sequence: c.seq++, rotation: { x: c.pos ? c.pos.yaw : 0, y: c.pos ? c.pos.pitch : 0 } });
     c.release = () => c.write('block_dig', { status: 6, location: { x: 0, y: 0, z: 0 }, face: 0, sequence: c.seq++ });
