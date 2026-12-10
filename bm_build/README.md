@@ -32,7 +32,8 @@ followers too. On a cushion a follower really sits: it rides the cushion, in its
   before a stair or a slab.
 - **Told to sit by a cushion.** Sneak + right-click a follower to sit it down (as always): right beside a free cushion,
   it sits on the cushion instead. A right-click stands it up and off it.
-- The ones that don't sit (the Gem, Fishy and Apophiss) leave the cushions alone, and Emma won't sit while she's
+- The ones that float or slither and don't sit (Cecil, Pistachio, the Glitch, the Gem, Bones, Apophiss and Omega) leave the
+  cushions alone, and Emma won't sit while she's
   carrying you.
 
 ## New in 3.4b: new scenes, and the Gem joins in
