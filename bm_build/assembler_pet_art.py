@@ -72,8 +72,8 @@ BLOCKS = [
     ('legl', 'core', (-2.4, 4.4, 0), (3.2, 5.2, 3.2), 'limb', 'limbtop'),
     ('belt', 'core', (0, 7.9, 0), (9.4, 2.0, 6.4), 'trim', None),
     ('torso', 'core', (0, 12.4, 0), (10.0, 7.0, 7.0), 'core', None),
-    ('oreA', 'torso', (3.0, 14.2, -3.55), (2.4, 2.4, 0.6), 'ore', None),
-    ('oreB', 'torso', (-3.4, 10.6, -3.55), (2.0, 2.0, 0.6), 'ore2', None),
+    ('orea', 'torso', (3.0, 14.2, -3.55), (2.4, 2.4, 0.6), 'ore', None),
+    ('oreb', 'torso', (-3.4, 10.6, -3.55), (2.0, 2.0, 0.6), 'ore2', None),
     ('shr', 'torso', (6.2, 15.0, 0), (4.2, 3.4, 4.6), 'trim', None),
     ('shl', 'torso', (-6.2, 15.0, 0), (4.2, 3.4, 4.6), 'trim', None),
     ('armr', 'shr', (6.6, 11.2, 0), (3.0, 5.0, 3.0), 'limb', 'limbtop'),
@@ -243,7 +243,7 @@ POSES.update({
     # BLOCK STORM (its big move): arms up, its own blocks loosening - a vortex of copies whirls round the foe
     'storm': P(_face='focus', _show=('storm',), shr=limb(1, 0, 150), shl=limb(-1, 0, 150), head=T(-12),
                _o_peb1=(2, 4, 0), _o_peb2=(-2, 5, 0), _o_peb3=(0, 4, 0), _o_brow=(0, 0.8, 0), _o_tuft=(0.4, 1.4, 0)),
-    'hurt': P(_face='hurt', core=T(-12, 0, 8), head=T(-8), _o_oreA=(0.8, 0.4, -0.6), _o_peb3=(2, -3, 0)),
+    'hurt': P(_face='hurt', core=T(-12, 0, 8), head=T(-8), _o_orea=(0.8, 0.4, -0.6), _o_peb3=(2, -3, 0)),
 })
 R.DRAFT = ['idle_a', 'idle_b', 'walk_0', 'sit_a', 'sit_b', 'asm_0', 'asm_1', 'asm_2', 'faint', 'fling_up', 'fling', 'storm', 'hurt']
 DOLL = {'kh': 1.55, 'kb': 0.82, 'kl': 0.62}

@@ -459,6 +459,14 @@ for png in glob.glob(f'{RP}/assets/bm/textures/**/*.png', recursive=True):
         h = w
     if im.mode != 'RGBA' or w != h or w & (w - 1): E(f'{png}: texture should be square power-of-two RGBA (or an animated strip with a .mcmeta)')
 
+# (3.3a) a resource path takes only a-z 0-9 _ - . / : the game skips any other file without a word (the Cairn's oreA/oreB never drew)
+for root in (f'{RP}/assets', f'{DP}/data'):
+    for f in glob.glob(f'{root}/**/*', recursive=True):
+        rel = os.path.relpath(f, root)
+        if os.path.isfile(f) and not f.endswith('.mcmeta') and not re.fullmatch(r'[a-z0-9_.\-/]+', rel): E(f'{rel}: not a valid resource path (lower case a-z 0-9 _ - . only)')
+for m in sorted(set(re.findall(r'"?minecraft:item_model"?[=:] ?"(bm:[^"]*)"', txt))):
+    if '$(' not in m and not re.fullmatch(r'bm:[a-z0-9_.\-/]+', m): E(f'item_model {m}: not a valid resource id')
+
 for e in errs: print('✗', e)
 print(f'structures + JSON + resource pack vs {VER}: {len(errs)} errors')
 sys.exit(1 if errs else 0)

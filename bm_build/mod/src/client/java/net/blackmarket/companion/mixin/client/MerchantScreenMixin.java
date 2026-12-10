@@ -3,6 +3,8 @@ package net.blackmarket.companion.mixin.client;
 import net.blackmarket.companion.menu.TradeBank;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.components.AbstractWidget;
+import net.minecraft.client.gui.components.ScrollableLayout;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.MerchantScreen;
 import net.minecraft.network.chat.Component;
@@ -25,12 +27,12 @@ import java.util.Set;
  *  card - or a server without the mod - nothing is drawn. */
 @Mixin(MerchantScreen.class)
 public abstract class MerchantScreenMixin extends AbstractContainerScreen<MerchantMenu> {
-	@Shadow private int scrollOff;
+	@Shadow private ScrollableLayout tradeArea;      // (3.3a: 26.4 lists the trades as buttons in a scroll area - no more scrollOff)
 
 	protected MerchantScreenMixin() { super(null, null, null); }
 
 	@Inject(method = "extractContents", at = @At("TAIL"))
-	private void bm$bankMarks(GuiGraphicsExtractor g, int mx, int my, float a, CallbackInfo ci) {
+	private void bm$bankMarks(GuiGraphicsExtractor g, CallbackInfo ci) {
 		if (!TradeBank.on || TradeBank.CUR.isEmpty()) return;
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.player == null) return;
@@ -48,15 +50,18 @@ public abstract class MerchantScreenMixin extends AbstractContainerScreen<Mercha
 		g.centeredText(this.font, line, this.leftPos + this.imageWidth / 2, this.topPos - 11, 0xFFFFFFFF);
 		// the marks: a trade the bank tops up
 		g.nextStratum();
-		int y0 = this.topPos + 18;
-		for (int i = 0; i < 7 && i + scrollOff < offers.size(); i++) {
-			MerchantOffer o = offers.get(i + scrollOff);
+		if (tradeArea == null) return;
+		int top = tradeArea.getY(), bot = top + tradeArea.getHeight();
+		List<AbstractWidget> btns = new ArrayList<>();
+		((ScrollableLayoutAccess) tradeArea).bm$content().visitWidgets(w -> { if (w instanceof TradeOfferAccess) btns.add(w); });
+		for (AbstractWidget w : btns) {
+			MerchantOffer o = ((TradeOfferAccess) w).bm$offer();
 			int ta = TradeBank.topUp(inv, o.getCostA(), pay), tb = TradeBank.topUp(inv, o.getCostB(), pay);
 			if (ta < 0 || tb < 0 || ta + tb == 0) continue;
-			int x = this.leftPos + 4, y = y0 + i * 20 + 1;      // (the cost's top-left corner: its count is bottom-right)
+			int x = w.getX() - 1, y = w.getY() + 1;      // (the cost's top-left corner - the button draws it at +5,+1 - its count is bottom-right)
+			if (y < top || y + 6 > bot) continue;      // (scrolled out of the list)
 			g.fill(x, y, x + 6, y + 6, 0xFF6A4A10); g.fill(x + 1, y + 1, x + 5, y + 5, 0xFFFFCF40); g.fill(x + 2, y + 2, x + 3, y + 3, 0xFFFFF2B0);
-			int bx = this.leftPos + 5, by = y0 + i * 20;
-			if (mx >= bx && mx < bx + 88 && my >= by && my < by + 20) {      // (hovering the trade: what the bank puts in, under the screen)
+			if (w.isHovered()) {      // (hovering the trade: what the bank puts in, under the screen)
 				Component tip = Component.literal("This trade: ").withColor(0xE8D27A);
 				boolean first = true;
 				for (var st : List.of(o.getCostA(), o.getCostB())) {
