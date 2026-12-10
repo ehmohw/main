@@ -41,7 +41,11 @@ def generate(G):
 
     # ================================================================== the hug
     sec.append('execute as @e[type=minecraft:cat,tag=bm.emmapet] at @s run function bm:p217/hug/sec')
+    # (3.4b: with the companion mod, the hug is one of its scenes - life_lines 'the_hug', the same pose, its lines in bubbles - so the
+    #  pack's own roll steps aside, and the lines below are left to the scene)
+    nomod = 'execute unless score #present bm.mod matches 1 run '
     fn('p217/hug/sec', ['execute if score @s bm.emhc matches 1.. run return run scoreboard players remove @s bm.emhc 1',
+                        'execute if score #present bm.mod matches 1 run return 0',
                         'execute if score @s bm.emhg matches 1.. run return 0',
                         'execute unless score @s bm.ems matches 0 run return 0', 'execute if score @s bm.eme matches 1.. run return 0',
                         'execute if data entity @s {NoAI:1b} run return 0', 'execute if data entity @s {Sitting:1b} run return 0',
@@ -63,12 +67,12 @@ def generate(G):
                           f'execute at {C} rotated as {C} rotated ~ 0 positioned ^0.491 ^ ^0.379 run tp @s ~ ~ ~ ~80 0',      # (...she at his left, turned in)
                           ] + [f'execute as {C} run {l}' for l in P95.face_cmd('cecil', 'deadpan', CEC_PUT_OUT)] + P95.face_cmd('emma', 'happy', HUG_TICKS) +
        ['tag @a remove bm.emhugown', 'particle minecraft:heart ~ ~1.6 ~ 0.4 0.3 0.4 0 6', 'playsound minecraft:entity.cat.purr neutral @a[distance=..16] ~ ~ ~ 1 1.3',
-        emline(T('(she throws her arms around Cecil) ', '#ffd0ec', italic=True), T('"Cecil!! C\'mere, you! You\'re the BEST."', '#ffd0ec')),
-        own([T('Cecil: ', '#b48cff', bold=True), T('"Hey- HEY. Personal space, Emma. I\'m holding a staff here."', '#d8c8ff')])])
+        nomod + emline(T('(she throws her arms around Cecil) ', '#ffd0ec', italic=True), T('"Cecil!! C\'mere, you! You\'re the BEST."', '#ffd0ec')),
+        nomod + own([T('Cecil: ', '#b48cff', bold=True), T('"Hey- HEY. Personal space, Emma. I\'m holding a staff here."', '#d8c8ff')])])
     # (Cecil, as in the art: put out at first - then he gives in, and he blushes)
     fn('p217/hug/soften', [f'execute as @e[type=minecraft:wolf,tag=bm.cecilpet,tag=bm.emhugging,distance=..3] run {l}' for l in P95.face_cmd('cecil', 'blush', HUG_TICKS - CEC_PUT_OUT)] +
        ['particle minecraft:heart ~ ~1.5 ~ 0.4 0.2 0.4 0 3',
-        own([T('Cecil: ', '#b48cff', bold=True), T('"...Mrph. Fine. Just this once." ', '#d8c8ff'),
+        nomod + own([T('Cecil: ', '#b48cff', bold=True), T('"...Mrph. Fine. Just this once." ', '#d8c8ff'),
              T('(He doesn\'t pull away. His eyes glow a little warmer - is he blushing?)', '#d8c8ff', italic=True)])])
     from phase57_art import qa, qmul
     q = qa('x', 36.1)                                     # (his free arm tucked back, out of her way)

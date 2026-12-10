@@ -52,14 +52,27 @@ public final class Anim {
 		Integer host = ClientLife.PART.get(d.getId());
 		if (host == null) return rs;
 		RAW.put(d.getId(), rs);
+		ClientLife.State s = ClientLife.STATES.get(host);
+		if (s != null && !s.hide.isEmpty() && hidden(s, host, d.getId())) {                // (3.4b: thrown, or inside someone)
+			var in0 = rs.transformation();
+			return new Display.RenderState(p -> new Transformation(new Matrix4f(in0.get(p).getMatrix()).scale(0.0001f)), rs.billboardConstraints(),
+				rs.brightnessOverride(), rs.shadowRadius(), rs.shadowStrength(), rs.glowColorOverride());
+		}
 		LifeSettings.read();
 		if (!LifeSettings.motion) return rs;
-		ClientLife.State s = ClientLife.STATES.get(host);
 		if (s != null && (s.flags & 32) != 0) return rs;      // (the pack's own moment: it poses them itself)
 		var inner = rs.transformation();
 		int id = d.getId();
 		return new Display.RenderState(p -> bend(d, id, host, inner.get(p)), rs.billboardConstraints(), rs.brightnessOverride(),
 			rs.shadowRadius(), rs.shadowStrength(), rs.glowColorOverride());
+	}
+
+	static boolean hidden(ClientLife.State s, int host, int part) {
+		float now = ClientLife.now(0);
+		s.hide.values().removeIf(until -> until < now);
+		if (s.hide.containsKey("*")) return true;
+		ClientLife.Body b = ClientLife.BODIES.get(host);
+		return b != null && s.hide.containsKey(b.role(part));
 	}
 
 	static Transformation bend(Display d, int id, int host, Transformation tr) {
@@ -210,6 +223,13 @@ public final class Anim {
 			case "lunge" -> gt.z += 0.45f * (float) Math.sin(Math.PI * u);
 			case "laugh" -> gt.y += 0.03f * (float) Math.abs(Math.sin(t * 1.6)) * e;
 			case "wag" -> { if (who.tail.isEmpty()) gq.rotateY(7 * D * (float) Math.sin(t * 1.0) * e); }
+			// 3.4b
+			case "playbow" -> { gq.rotateX(14 * D * e); gt.y -= 0.06f * e; if (who.tail.isEmpty()) gq.rotateY(5 * D * (float) Math.sin(t * 1.2) * e); }
+			case "pounce" -> { float k = (float) Math.sin(Math.PI * u); gt.z += 0.7f * k; gt.y += 0.4f * k; gq.rotateX(-12 * D * k); }
+			case "tumble" -> { gq.rotateX(-(float) (2 * Math.PI) * smooth(u)); }
+			case "throw" -> { float k = u < 0.55f ? -smooth(u / 0.55f) : (u < 0.75f ? -1 + 2 * smooth((u - 0.55f) / 0.2f) : 1 - smooth((u - 0.75f) / 0.25f)); gq.rotateX(10 * D * k); }
+			case "fist" -> { gt.x += 0.012f * (float) Math.sin(t * 7) * e; gt.y += 0.04f * e; }
+			case "block" -> gt.z -= 0.05f * e;
 			default -> {}
 		}
 		Vector3f feet = new Vector3f((float) hp.x, (float) hp.y, (float) hp.z);
@@ -246,6 +266,9 @@ public final class Anim {
 				case "scribble" -> h.rotateX(15 * D * e);
 				case "dance" -> h.rotateZ(10 * D * (float) Math.sin(t * 0.4) * e);
 				case "flinch" -> h.rotateX(-10 * D * e);
+				case "playbow" -> h.rotateX(-20 * D * e).rotateZ(12 * D * (float) Math.sin(t * 0.5) * e);
+				case "fist" -> h.rotateX(-8 * D * e);
+				case "block" -> h.rotateX(10 * D * e);
 				default -> {}
 			}
 			if (napA > 0.001f) h.rotateX(25 * D * napA);
@@ -280,6 +303,17 @@ public final class Anim {
 			case "point" -> ar.rotateX(-90 * D * e);
 			case "swat" -> ar.rotateX(-100 * D * (float) Math.sin(Math.PI * u));
 			case "scribble" -> ar.rotateX(-55 * D * e).rotateY(10 * D * (float) Math.sin(t * 2) * e);
+			// 3.4b
+			case "aim" -> ar.rotateX(-88 * D * e).rotateY(4 * D * (float) Math.sin(t * 0.3) * e);
+			case "fist" -> { ar.rotateX(-95 * D * e).rotateZ(-15 * D * e); ar.rotateY(3 * D * (float) Math.sin(t * 7) * e); }
+			case "block" -> { if (quad) { ar.rotateX(-30 * D * e); } else { ar.rotateX(-100 * D * e).rotateY(-35 * D * e); al.rotateX(-100 * D * e).rotateY(35 * D * e); } }
+			case "throw" -> {                                       // (wound back over the shoulder, then through)
+				float k = u < 0.55f ? smooth(u / 0.55f) : 1 - smooth((u - 0.55f) / 0.3f);
+				ar.rotateX((-170 * k + (u >= 0.55f ? -60 * (float) Math.sin(Math.PI * Math.min(1, (u - 0.55f) / 0.45f)) : 0)) * D);
+			}
+			case "catch" -> { if (quad) ar.rotateX(-30 * D * e); else { ar.rotateX(-70 * D * e); al.rotateX(-50 * D * e); } }
+			case "slap" -> ar.rotateZ(-110 * D * (float) Math.sin(Math.PI * u)).rotateX(-50 * D * (float) Math.sin(Math.PI * u));
+			case "playbow", "pounce" -> { if (quad) { ar.rotateX(-55 * D * e); al.rotateX(-55 * D * e); } }
 			default -> {}
 		}
 		if (who.armr != null && !isIdentity(ar)) m.rot.put(who.armr, ar);

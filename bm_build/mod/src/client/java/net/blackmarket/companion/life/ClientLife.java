@@ -53,6 +53,7 @@ public final class ClientLife {
 		public int flags, look = -1;
 		public String g = ""; public float gAt; public int gTicks, gOther = -1;
 		public ItemStack carried = ItemStack.EMPTY;
+		public final java.util.Map<String, Float> hide = new java.util.HashMap<>();   // (3.4b: a part gone a while - "*" all of it - till when)
 		final Anim.Motion m = new Anim.Motion();
 	}
 
@@ -74,13 +75,18 @@ public final class ClientLife {
 			}
 			case "lifeg" -> {
 				State s = state(t.getIntOr("a", 0));
-				s.g = t.getStringOr("g", ""); s.gTicks = t.getIntOr("t", 0); s.gOther = t.getIntOr("o", -1); s.gAt = now(0);
+				String g = t.getStringOr("g", "");
+				if (g.startsWith("hide:")) { s.hide.put(g.substring(5), now(0) + Math.max(20, t.getIntOr("t", 0))); return true; }
+				if (g.startsWith("show:")) { if (g.equals("show:*")) s.hide.remove("*"); s.hide.remove(g.substring(5)); return true; }
+				s.g = g; s.gTicks = t.getIntOr("t", 0); s.gOther = t.getIntOr("o", -1); s.gAt = now(0);
 				if (s.g.equals("stop")) s.g = "";
 			}
 			case "lifec" -> {
 				State s = state(t.getIntOr("a", 0));
 				String i = t.getStringOr("i", "");
 				s.carried = i.isEmpty() ? ItemStack.EMPTY : new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse(i)));
+				String m = t.getStringOr("m", "");
+				if (!m.isEmpty() && !s.carried.isEmpty()) s.carried.set(net.minecraft.core.component.DataComponents.ITEM_MODEL, Identifier.parse(m));
 			}
 			case "say" -> Bubbles.say(t.getIntOr("a", 0), t.getStringOr("k", ""), t.getStringOr("t", ""));
 			default -> { return false; }

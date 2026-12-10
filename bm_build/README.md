@@ -1,4 +1,4 @@
-# Black Market — v3.4a (Java 26.4)
+# Black Market — v3.4b (Java 26.4)
 
 The Black Market now ships as **one complete pack, boss dungeons included** (the old "Phase 2 TEST" build is the main version). This README covers the market and the world; `README_PHASE2.md` covers the seven boss dungeons and the Hollow King's gear.
 
@@ -20,6 +20,26 @@ A data pack + resource pack. No mods required, and it works alongside Fabric.
 New structures only generate in **chunks that haven't been explored yet**. Fly out to fresh land, or use the admin commands below to place one for testing.
 
 Without the resource pack, the tokens, keys, hats and rats show as missing textures. Everything still works.
+
+## New in 3.4b: new scenes, and the Gem joins in
+
+Still Minecraft Java 26.4; a drop-in update over 3.4a. With the Companion mod, nine new scenes, and the Gem of Creativity
+comes to life too (29 followers):
+
+- **Emma and Bender play.** Bender drops into a play bow, Emma pounces, and they chase each other round.
+- **Emma and Leo train.** Leo lunges, Emma blocks; they trade a few lines.
+- **Trident fetch.** Leo throws his trident (it really leaves his hand and flies), Bender runs it down and carries it
+  back in his jaws, and Leo catches it.
+- **The Gem's sketches.** The Gem of Creativity draws little animated sketches in the air: a duck that waddles, then flies
+  off (for Kettle), a tiny Mr. Capshun (he narrates it), and a butterfly that turns into a crown (for Emma).
+- **Democratus' power.** He closes his fist; his eye glows and his staff crackles.
+- **KillerWatt tries to possess someone.** He dives into Emma or Apophiss and vanishes into them; they shiver, and
+  then slap him (Emma) or swat him (Apophiss) back out, and he's thrown clear.
+- **Tullius "accidentally" aims at Leo.** For a long, awkward moment.
+- **Leo blushes when Celi eyes him.** He has a new blush face.
+- **The hug, polished.** Emma's hug of Cecil is now one of the scenes. She runs to him, he says no, she hugs him anyway
+  (the pack's own side hug), and he blushes and gives in ("Tell no one." "I'm telling EVERYONE."). With the mod, its
+  lines are in bubbles instead of chat. Without the mod, the hug is as it was.
 
 ## New in 3.4a: follower life (with the Companion mod)
 

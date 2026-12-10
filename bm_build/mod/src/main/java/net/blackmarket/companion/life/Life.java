@@ -148,11 +148,12 @@ public final class Life {
 				Reactions.tick(p, pp, crew, fight);
 				Idle.tick(p, pp, crew, fight);
 				Fetch.tick(p, pp, crew, fight);
-				Scenes.tick(p, pp, crew, fight);
 				Memory.tick(p, pp, crew);
 			}
+			Scenes.tick(p, pp, crew, fight);                   // (with none of them left near, a scene still ends - and its props go)
 			states(p);
 		}
+		Props.sweep(s);
 		// (a follower gone - fainted, sent home, unloaded - drops what it carried where it was)
 		STATES.entrySet().removeIf(e -> {
 			S st = e.getValue();
@@ -174,13 +175,23 @@ public final class Life {
 		st.flags = fl;
 		if (f.getTarget() != null) { st.lookId = f.getTarget().getId(); st.lookUntil = now + 20; }
 		else if (st.lookUntil < now) st.lookId = -1;
-		if (!st.act.isEmpty() && (fight || busy(st) || (st.actUntil > 0 && now > st.actUntil))) end(st);
+		if (!st.act.isEmpty() && (fight || (st.scene != null ? held(st) : busy(st)) || (st.actUntil > 0 && now > st.actUntil))) {
+			if (st.scene != null) { Scenes.Run r = st.scene; st.scene = null; r.abort(st.r.key + (fight ? ": a fight" : busy(st) ? ": busy (sit " + f.isOrderedToSit() + ", ride " + f.isPassenger() + ", noai " + f.isNoAi() + ", post " + (Crew.post(f) != null) + ", cdl " + f.entityTags().contains("bm.cdl") + ")" : ": out of time")); }
+			end(st);
+		}
 	}
 
 	/** it can't do anything of its own now: sitting by your order, riding, held at a post, in the pack's own moment */
 	static boolean busy(S st) {
 		TamableAnimal f = st.f;
-		return f.isOrderedToSit() || f.isPassenger() || f.isNoAi() || Crew.post(f) != null || f.entityTags().contains("bm.cdl");
+		return f.isNoAi() || held(st);
+	}
+
+	/** 3.4b: busy for good (sat by you, riding, posted, cuddled) - not just the pack posing it for a moment (NoAI: its own idle
+	 *  moves, an arrival, a hug), which a scene waits out rather than ends */
+	static boolean held(S st) {
+		TamableAnimal f = st.f;
+		return f.isOrderedToSit() || f.isPassenger() || Crew.post(f) != null || f.entityTags().contains("bm.cdl");
 	}
 
 	static boolean free(S st) { return st.act.isEmpty() && !busy(st) && st.f.getTarget() == null; }
@@ -188,7 +199,7 @@ public final class Life {
 	/** stop what it's doing (its gesture too) */
 	static void end(S st) {
 		if (st.act.equals("fetch")) drop(st);
-		if (st.scene != null) { Scenes.Run r = st.scene; st.scene = null; r.abort(); }
+		if (st.scene != null) { Scenes.Run r = st.scene; st.scene = null; r.abort(st.r.key + " stopped (" + (st.act.isEmpty() ? "-" : st.act) + ")"); }
 		boolean held = st.act.equals("seat") || st.act.equals("nap") || st.act.equals("dance") || st.act.equals("bed") || st.act.equals("sitwith");
 		st.act = ""; st.actUntil = 0; st.fetching = null; st.moveTo = null; st.moveToE = null; st.arrived = false;
 		if (held) gesture(st.f, "stop", 0, -1);
@@ -258,6 +269,8 @@ public final class Life {
 		t.putString("screen", "lifec");
 		t.putInt("a", host.getId());
 		t.putString("i", it.isEmpty() ? "" : BuiltInRegistries.ITEM.getKey(it.getItem()).toString());
+		var model = it.isEmpty() ? null : it.get(net.minecraft.core.component.DataComponents.ITEM_MODEL);
+		if (model != null) t.putString("m", model.toString());   // (the pack's items are vanilla bases with their own model)
 		for (ServerPlayer p : host.level().getServer().getPlayerList().getPlayers())
 			if (p.level() == host.level() && p.distanceTo(host) < NEAR && ServerPlayNetworking.canSend(p, BmPayload.ToClient.TYPE))
 				ServerPlayNetworking.send(p, new BmPayload.ToClient(t));

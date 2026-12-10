@@ -28,6 +28,7 @@ ROSTER = {
     'kettle': ('kettle_art', None, 'biped'), 'henry': ('henry_art', None, 'quad'), 'nia': ('nia_art', None, 'quad'),
     'lightbringer': ('lightbringer_art', None, 'biped'), 'sovereign': ('dread_sovereign_art', None, 'biped'),
     'glitch': ('glitch_pet_art', None, 'float'), 'gdoodle': ('goldendoodle_pet_art', None, 'bird'),
+    'gem': ('gem_art', 'bm.cgp_', 'float'),                     # (3.4b: the Gem of Creativity - its sketches for Kettle, Capshun and Emma)
 }
 # the parts each follower's displays really carry, where the art module's names differ (from the built pack's tags)
 PARTS = {
@@ -39,7 +40,7 @@ SPRING_NAMES = {'tail': (9, 70), 'tail1': (10, 40), 'tail2': (8, 45), 'tail3': (
                 'cape': (7, 45), 'skirt': (12, 22), 'wingl': (11, 25), 'wingr': (11, 25), 'winglo': (9, 30), 'wingro': (9, 30), 'finl': (12, 30), 'finr': (12, 30),
                 'weed': (6, 60), 'fish': (14, 20), 'tend': (6, 50), 'tendl': (6, 50), 'neck1': (14, 12), 'neck2': (12, 16), 'neck3': (10, 20),
                 'w1l': (11, 20), 'w1r': (11, 20), 'w2l': (10, 24), 'w2r': (10, 24), 'w3l': (9, 28), 'w3r': (9, 28), 'trail': (6, 60), 'shards': (8, 30),
-                'lid': (10, 30), 'bubble': (6, 30), 'chunk': (8, 40), 'pool': (4, 0)}
+                'lid': (10, 30), 'wing_r': (11, 25), 'wing_l': (11, 25), 'bubble': (6, 30), 'chunk': (8, 40), 'pool': (4, 0)}
 NOT_SPRINGS = {'pool'}
 HEAD = {'fishy': 'fish', 'cecil': 'head'}
 
@@ -112,5 +113,77 @@ def generate(G):
             assert c['lines'].get(need), (key, need)
         for p, q in c['parent'].items():
             assert q is None or q in c['parent'] or q in c['parts'], (key, p, q)
+    generate_34b(G)
     G.wjson('bm/life/roster.json', {'v': 1, 'bond': LL.BOND, 'f': out, 'scenes': LL.S})
     return len(out), len(LL.S), sum(len(v) for c in out.values() for v in c['lines'].values())
+
+
+# ==================================================================================================================== 3.4b
+# THE GEM'S SKETCHES - what it draws in the air for Kettle (a duck that waddles, then flies), Mr. Capshun (a tiny glowing him,
+# clipboard and caption box) and Emma (a butterfly; a little crown): line drawings in light, two frames each, flat items the mod
+# shows on a display that always faces you, moving them along their own paths and flipping their frames.
+SKETCHES = ('duck_w0', 'duck_w1', 'duck_f0', 'duck_f1', 'capshun_0', 'capshun_1', 'butterfly_0', 'butterfly_1', 'crown_0', 'crown_1')
+
+
+def sketch(name):
+    from PIL import Image, ImageDraw
+    im = Image.new('RGBA', (32, 32), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    GLOW, MINT = (190, 255, 228, 255), (90, 224, 160, 255)
+    kind, f = name.rsplit('_', 1)
+    if kind == 'duck':
+        Y, O = (255, 226, 102, 255), (255, 150, 60, 255)
+        fly = f.startswith('f'); k = int(f[1])
+        by = 16 if not fly else 13
+        d.ellipse((7, by, 23, by + 9), outline=Y)                                         # the body
+        d.ellipse((19, by - 7, 27, by + 1), outline=Y)                                    # the head
+        d.point((24, by - 4), fill=GLOW)                                                  # the eye
+        d.polygon([(27, by - 4), (31, by - 3), (27, by - 2)], outline=O)                 # the beak
+        d.line((7, by + 3, 4, by + 1), fill=Y)                                            # the tail
+        if fly:
+            wy = by - 7 if k == 0 else by + 9
+            d.line((11, by + 3, 15, wy), fill=GLOW); d.line((15, wy, 19, by + 3), fill=GLOW)
+        else:
+            d.line((11, by + 6, 15, by + 2), fill=GLOW); d.line((15, by + 2, 19, by + 6), fill=GLOW)
+            lx = (12, 17) if k == 0 else (14, 15)
+            for x, dx in zip(lx, (-1, 1)):
+                d.line((x, by + 9, x + dx, 30), fill=O); d.line((x + dx, 30, x + dx + 2, 30), fill=O)
+    elif kind == 'capshun':
+        k = int(f)
+        d.ellipse((10, 8, 18, 16), outline=GLOW)                                          # his head
+        d.point((12, 11), fill=MINT); d.point((16, 11), fill=MINT); d.line((12, 14, 16, 14), fill=MINT)
+        d.line((14, 16, 14, 24), fill=GLOW)                                               # body
+        d.line((14, 24, 11, 30), fill=GLOW); d.line((14, 24, 17, 30), fill=GLOW)
+        d.line((14, 18, 9, 22 - 3 * k), fill=GLOW)                                        # the pencil arm, writing
+        d.line((9, 22 - 3 * k, 8, 20 - 3 * k), fill=(255, 226, 102, 255))
+        d.rectangle((17, 18, 22, 24), outline=(255, 200, 150, 255)); d.line((14, 19, 17, 21), fill=GLOW)   # the clipboard
+        d.rectangle((1, 0, 30, 6), outline=MINT)                                          # the caption box
+        for i in range(3 + k): d.line((4 + i * 6, 3, 7 + i * 6, 3), fill=GLOW)
+    elif kind == 'butterfly':
+        k = int(f)
+        P, B = (255, 140, 210, 255), (140, 200, 255, 255)
+        w = 12 if k == 0 else 5
+        d.ellipse((16 - w, 7, 15, 16), outline=P); d.ellipse((17, 7, 16 + w, 16), outline=P)     # upper wings
+        d.ellipse((16 - w * 3 // 4, 15, 15, 23), outline=B); d.ellipse((17, 15, 16 + w * 3 // 4, 23), outline=B)
+        d.line((16, 8, 16, 24), fill=GLOW)
+        d.line((16, 8, 13, 3), fill=GLOW); d.line((16, 8, 19, 3), fill=GLOW)
+    elif kind == 'crown':
+        k = int(f)
+        G = (255, 214, 90, 255)
+        d.line((5, 24, 27, 24), fill=G); d.line((5, 24, 5, 12), fill=G); d.line((27, 24, 27, 12), fill=G)
+        d.line((5, 12, 11, 19), fill=G); d.line((11, 19, 16, 9), fill=G); d.line((16, 9, 21, 19), fill=G); d.line((21, 19, 27, 12), fill=G)
+        for x, y in ((5, 11), (16, 8), (27, 11)): d.ellipse((x - 1, y - 2, x + 1, y), outline=(255, 120, 170, 255))
+        for x, y in (((9, 4), (25, 6)) if k == 0 else ((3, 7), (22, 3))):
+            d.line((x - 2, y, x + 2, y), fill=GLOW); d.line((x, y - 2, x, y + 2), fill=GLOW)
+    return im
+
+
+def rp(R):
+    for n in SKETCHES:
+        R.ICONS[f'life_sk_{n}'] = sketch(n)
+
+
+def generate_34b(G):
+    """the hug as a scene (life_lines 'the_hug'): run as Emma, Cecil tagged bm.life_o by the mod - the pack's own side hug (phase217)"""
+    G.fn('p299/hug', ['tag @e[type=minecraft:wolf,tag=bm.cecilpet,tag=bm.life_o,limit=1] add bm.emhugc',
+                      'execute if entity @e[type=minecraft:wolf,tag=bm.emhugc] run function bm:p217/hug/start',
+                      'tag @e[type=minecraft:wolf,tag=bm.emhugc] remove bm.emhugc'])

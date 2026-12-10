@@ -436,6 +436,20 @@ char('gdoodle', V(NB + 'didgeridoo', 1.6, 0.1, 'once'), loves=['minecraft:gold_i
      wave=['(HONK!)'], cheer=['(HONK HONK!)'], hello=['(she honks at {other}. Friendly. Probably.)'])
 
 
+char('gem', V(NB + 'chime', 1.9, 0.25, 'once'), loves=['minecraft:emerald'], likes=['minecraft:paper', 'minecraft:ink_sac', 'minecraft:glow_ink_sac', 'minecraft:amethyst_shard'],
+     hates=['minecraft:flint'],
+     thunder=['(the Gem flickers with every flash: O_O)'], hurt=['(the Gem flashes red at whatever hit you: >_<)'], low=['(the Gem hovers close, glowing as bright as it can: ;-;)'],
+     kill=['(the Gem: XD)', '(the Gem spins in a victory loop: :D)'], rain=['(raindrops run down its facets in little rainbows: owo)'], cold=['(frost creeps over its facets: :c)'],
+     dance=['(the Gem bobs in time, flashing colours on the beat: ^-^)'], bed=['(the Gem dims to a soft night-light glow: zzz)'], morning=['(the Gem brightens with the sun: :D)'],
+     pet=['(the Gem chimes softly: uwu)', '(it nuzzles your hand, warm as a sunbeam: <3)', '(the Gem: ^-^)'],
+     love=['(an EMERALD! The Gem sparkles all over: <3 <3 <3)'], like=['(the Gem takes the {item} and doodles a thank-you in the air: :3)'],
+     meh=['(the Gem turns the {item} over, puzzled: .-.)'], hate=['(flint - a thing for SCRATCHING. The Gem backs away: D:)'],
+     fetch=['(the Gem floats it back to you on a ribbon of light: c:)'],
+     idle=['(the Gem doodles a tiny star in the air, then rubs it out: :P)', '(it hums a chord only it can hear: owo)', '(the Gem draws a little smiley next to you: :))'],
+     spot=['(the Gem draws a heart over your favourite spot: <3)'], days=['(the Gem draws a little cake in the air - {days} candles: :D)'], bond=['(the Gem glows warmer: {level}! <3)'],
+     portal=['(the Gem zips through after you: :O)'], sun=['(the Gem soaks up the sun, every facet ablaze: ^-^)'], seat=['(the Gem settles on the step like a jewel on a cushion)'],
+     wave=['(the Gem: o/)'], cheer=['(the Gem: \\o/)'], hello=['(the Gem draws a little hello for {other}: :D)'])
+
 # --------------------------------------------------------------------------------------------------------------------------
 # DUOS AND TRIOS: little scenes two or three of them play out together, standing about with you. Beats: (tick, who (0, 1, 2),
 # what, ...) -
@@ -444,6 +458,13 @@ char('gdoodle', V(NB + 'didgeridoo', 1.6, 0.1, 'once'), loves=['minecraft:gold_i
 #   ('face', mood, ticks)  an expression                    point, lunge, swat, sniff, scribble, lean)
 #   ('go', j, dist)        walk to j                       ('chase', j, ticks) run after j     ('circle', j, ticks) round j
 #   ('px', particle, n)    particles round them            ('snd', sound, pitch)
+#   3.4b: ('turn', j)  turn the whole body to j       ('toss', part, dist, ticks)  throw that part of it (Leo's trident) - it flies and lands
+#   ('fetchp', j)      run to what was tossed, carry it back to j (who catches it: the part is back in their hand)
+#   ('wait', most)     hold the scene till the fetch is done (at most that long)    ('fling', j, power)  thrown off j, tumbling
+#   ('hide', part|'*', ticks) / ('show', part|'*')     a part (or all of it) gone - KillerWatt inside someone
+#   ('pxat', particle, n, x, y, z, spread)  particles at a point on it (x left, y up, z forward)    ('dp', function, hold)  the pack's
+#   own moment (bm:<function>, run as it, the others tagged bm.life_o; posed by the pack for hold ticks)
+#   ('sketch', kind, ticks, j)  the Gem's drawing in the air, for j (duck, capshun, butterfly, crown)    j = -1: you
 # A scene with 'with' names who must be in it; one named 'any' (in 'with') plays with ANYONE out beside them ({other} is them).
 # 'when': 'idle' (default), 'night', 'day', 'rain'.
 S = []
@@ -542,8 +563,14 @@ scene('shark_trouble', ['demo', 'bones'], [
     (0, 1, 'circle', 0, 50), (4, 0, 'say', 'Keep that shark away from me.'), (6, 0, 'g', 'flinch', 12), (56, 1, 'say', '(Bones grins up at him, very hopefully)'),
     (96, 0, 'say', 'I have been inside a shark. You will not be the second.'), (136, 1, 'say', '(Bones rolls belly-up. Democratus sighs, and pats him. Once.)'), (138, 0, 'g', 'lean', 20)])
 scene('the_hug', ['emma', 'cecil'], [
-    (0, 0, 'go', 1, 1.0), (24, 0, 'say', 'Cecil! Hug!'), (26, 0, 'g', 'hug', 50), (28, 1, 'face', 'blush', 60), (30, 1, 'say', 'Must you?'),
-    (70, 0, 'say', 'Yes!'), (100, 1, 'say', '...Fine. Briefly.'), (102, 1, 'g', 'hug', 20), (126, 1, 'say', 'Tell no one.')])
+    (0, 0, 'go', 1, 1.2), (24, 0, 'look', 1), (26, 0, 'face', 'happy', 40), (28, 0, 'say', 'Ceciiiil!'), (30, 0, 'g', 'hop', 12),
+    (34, 1, 'look', 0), (36, 1, 'face', 'deadpan', 40), (38, 1, 'say', 'No.'),
+    (50, 0, 'dp', 'p299/hug', 96),
+    (54, 0, 'say', 'C\'mere, you! You\'re the BEST.'), (64, 1, 'say', 'Hey - HEY. Personal space, Emma. I\'m holding a staff here.'),
+    (96, 1, 'say', '...Mrph. Fine. Just this once.'), (100, 1, 'pxat', 'heart', 2, 0, 1.6, 0.2, 0.25),
+    (118, 0, 'say', '(she squeezes tighter, eyes shut, very pleased with herself)'), (122, 0, 'pxat', 'heart', 3, 0, 1.7, 0, 0.3),
+    (150, 1, 'say', 'Tell no one.'), (154, 1, 'face', 'blush', 40), (174, 0, 'say', 'I\'m telling EVERYONE.'), (178, 0, 'g', 'laugh', 24),
+    (180, 1, 'face', 'roll', 30)], weight=1.5)
 scene('big_cat_little_cats', ['bloo', 'nia'], [
     (0, 1, 'go', 0, 1.0), (24, 1, 'say', '(Nia curls up against Bloo\'s side)'), (26, 1, 'g', 'nap', 120), (40, 0, 'say', 'Hrrrnh.'), (80, 0, 'say', '...Fine. Stay.'),
     (84, 0, 'g', 'nap', 80), (86, 0, 'px', 'heart', 2)])
@@ -559,6 +586,90 @@ scene('the_buddies', ['capshun', 'kettle', 'glitch'], [
 scene('warm_up', ['ashur', 'any'], [
     (0, 0, 'look', 1), (2, 0, 'say', 'You\'re shivering, {other}. Come here.'), (6, 1, 'go', 0, 1.2), (30, 0, 'px', 'flame', 8), (34, 1, 'g', 'lean', 40),
     (60, 1, 'face', 'happy', 40)], when='cold', weight=1.5)
+# 3.4b, the owner's ideas: "Emma chasing and playing with Bender, Emma and Leo training, Leo using his trident to play fetch with
+# Bender, the GoC animating little sketches to entertain Kettle, Capshun, or Emma, Democratus closing his fist as his eye glows and
+# staff crackles, KillerWatt trying to possess Apophiss or Emma and being slapped / thrown off, Tullius 'accidentally' aiming his gun
+# at Leo, Leo blushing when Celi eyes him"
+scene('emma_and_bender', ['emma', 'bender'], [
+    (0, 0, 'look', 1), (2, 0, 'say', 'Bender! Bender, look at me! ...Wanna play?'), (4, 0, 'g', 'hop', 12),
+    (26, 1, 'look', 0), (28, 1, 'g', 'playbow', 40), (30, 1, 'say', '(Bender drops into a play bow, tail going like mad)'),
+    (66, 0, 'say', 'You can\'t catch me!'), (68, 0, 'g', 'laugh', 20), (72, 1, 'chase', 0, 80),
+    (156, 0, 'say', 'My turn! Come back here!'), (160, 0, 'chase', 1, 70),
+    (234, 1, 'turn', 0), (236, 1, 'g', 'pounce', 14), (238, 1, 'say', '(Bender wheels round and pounces - she goes down giggling)'), (242, 0, 'g', 'sit', 60),
+    (246, 0, 'say', 'Hahaha - okay, OKAY, you win!'), (276, 1, 'g', 'wag', 50), (280, 0, 'pxat', 'heart', 4, 0, 1.1, 0.3, 0.3)], when='day', weight=1.4)
+scene('training', ['emma', 'leo'], [
+    (0, 0, 'look', 1), (0, 1, 'look', 0), (2, 1, 'turn', 0), (4, 1, 'say', 'Stance, Emma. Feet apart. Like I showed you.'), (42, 0, 'turn', 1),
+    (44, 0, 'say', 'Like this?'), (46, 0, 'g', 'block', 30),
+    (80, 1, 'say', 'Good. Now - block!'), (86, 1, 'g', 'lunge', 14), (88, 0, 'g', 'block', 18), (92, 0, 'snd', 'minecraft:item.shield.block', 1.2), (92, 0, 'pxat', 'crit', 6, 0, 1.2, 0.5, 0.1),
+    (110, 1, 'g', 'lunge', 14), (112, 0, 'g', 'flinch', 12), (114, 0, 'face', 'hurt', 20), (116, 0, 'say', 'Ow! Too fast!'),
+    (148, 1, 'say', 'Again. The Kingdom won\'t wait for you to be ready.'), (150, 1, 'face', 'serious', 40),
+    (188, 1, 'g', 'lunge', 14), (190, 0, 'g', 'block', 18), (194, 0, 'snd', 'minecraft:item.shield.block', 1.0), (194, 0, 'pxat', 'crit', 8, 0, 1.2, 0.5, 0.1),
+    (214, 0, 'g', 'lunge', 14), (218, 1, 'g', 'flinch', 10), (220, 0, 'face', 'happy', 50), (222, 0, 'say', 'HA! Got you!'),
+    (252, 1, 'face', 'smile', 50), (254, 1, 'say', '...You did. Well done, Princess.'), (258, 1, 'g', 'nod', 16), (276, 0, 'g', 'cheer', 24)], weight=1.4)
+scene('trident_fetch', ['leo', 'bender'], [
+    (0, 0, 'look', 1), (2, 0, 'say', 'Bender. You want it? You want the trident?'), (4, 0, 'g', 'tilt', 24),
+    (22, 1, 'look', 0), (24, 1, 'g', 'playbow', 34), (26, 1, 'say', '(Bender wants the trident more than anything in the world)'),
+    (58, 0, 'face', 'smile', 40), (60, 0, 'g', 'throw', 18), (68, 0, 'toss', 'trident', 9, 22), (70, 0, 'say', 'Go on, then - fetch!'),
+    (72, 1, 'fetchp', 0), (74, 1, 'wait', 300),
+    (76, 1, 'g', 'wag', 40), (78, 1, 'say', '(Bender trots back, very proud, trident in his jaws)'),
+    (106, 0, 'say', 'Good boy. ...It\'s slobbery. Of course it\'s slobbery.'), (110, 0, 'g', 'shake', 16), (140, 1, 'g', 'playbow', 30),
+    (142, 1, 'say', '(Again? Again. AGAIN.)')], when='day', weight=1.4)
+scene('sketch_duck', ['gem', 'kettle'], [
+    (0, 0, 'look', 1), (0, 1, 'look', 0), (2, 1, 'say', 'Gem! Gem! Draw me something!'), (6, 1, 'g', 'hop', 12),
+    (30, 0, 'say', '(the Gem spins, and draws in the air with light: :D)'), (32, 0, 'g', 'spin', 20), (36, 0, 'pxat', 'end_rod', 8, 0, 0.8, 0.5, 0.3),
+    (44, 0, 'sketch', 'duck', 150, 1), (66, 1, 'say', 'A DUCK! It\'s a duck! It\'s waddling!'), (70, 1, 'g', 'cheer', 22),
+    (116, 1, 'say', 'It can FLY?!'), (118, 1, 'g', 'lookup', 50), (170, 1, 'say', 'Again! AGAIN!'), (172, 1, 'g', 'hop', 12), (176, 0, 'say', '(the Gem: ^-^)')], weight=1.3)
+scene('sketch_capshun', ['gem', 'capshun'], [
+    (0, 0, 'look', 1), (0, 1, 'look', 0), (2, 0, 'say', '(the Gem draws a tiny Mr. Capshun in the air, clipboard and all: :3)'), (4, 0, 'g', 'spin', 20),
+    (8, 0, 'sketch', 'capshun', 150, 1), (40, 1, 'say', '[narrates: "A small, glowing man appeared."] ...Is that me?'),
+    (84, 1, 'say', '[narrates: "He was, frankly, very handsome."]'), (88, 1, 'g', 'laugh', 24), (126, 1, 'g', 'scribble', 30),
+    (128, 1, 'say', '[narrates: "And they all lived happily ever after. Fin."]'), (166, 0, 'say', '(the Gem: c:)')], weight=1.3)
+scene('sketch_butterfly', ['gem', 'emma'], [
+    (0, 0, 'look', 1), (0, 1, 'look', 0), (2, 1, 'say', 'Gem, can you make something pretty?'), (28, 0, 'say', '(the Gem twirls: <3)'), (30, 0, 'g', 'spin', 20),
+    (34, 0, 'sketch', 'butterfly', 130, 1), (58, 1, 'face', 'happy', 60), (60, 1, 'say', 'A butterfly! Look - it likes me!'), (64, 1, 'g', 'wave', 30),
+    (104, 1, 'g', 'spin', 22), (150, 1, 'say', 'Can I keep it? ...Oh. It\'s gone.'), (152, 1, 'face', 'sad', 30),
+    (172, 0, 'sketch', 'crown', 90, 1), (174, 0, 'say', '(the Gem draws a little crown over her head: ^-^)'),
+    (196, 1, 'face', 'happy', 50), (198, 1, 'say', 'A crown! Mum would LOVE this.'), (202, 1, 'g', 'cheer', 20)], weight=1.3)
+scene('demo_power', ['demo', 'any'], [
+    (0, 1, 'look', 0), (2, 0, 'say', '(Democratus goes very still)'), (20, 0, 'face', 'serious', 110), (22, 0, 'g', 'fist', 96),
+    (26, 0, 'pxat', 'dust{color:[0.72,0.42,1.0],scale:0.6}', 6, 0.1, 1.62, 0.28, 0.02), (28, 0, 'snd', 'minecraft:block.beacon.power_select', 1.7),
+    (34, 0, 'pxat', 'electric_spark', 14, -0.55, 2.1, 0.15, 0.25), (36, 0, 'snd', 'minecraft:entity.lightning_bolt.impact', 2.0),
+    (44, 0, 'pxat', 'dust{color:[0.72,0.42,1.0],scale:0.6}', 8, 0.1, 1.62, 0.28, 0.02), (48, 0, 'pxat', 'electric_spark', 20, -0.55, 2.1, 0.15, 0.3),
+    (56, 0, 'pxat', 'electric_spark', 26, -0.55, 2.0, 0.15, 0.35), (58, 0, 'snd', 'minecraft:block.respawn_anchor.charge', 1.4),
+    (62, 0, 'say', '"I remember what this hand did. What it can still do."'), (66, 0, 'pxat', 'dust{color:[0.72,0.42,1.0],scale:0.7}', 10, 0.1, 1.62, 0.28, 0.03),
+    (70, 1, 'g', 'flinch', 12), (72, 1, 'face', 'surprised', 40), (74, 0, 'pxat', 'electric_spark', 30, -0.55, 2.0, 0.15, 0.4),
+    (124, 0, 'face', 'smirk', 50), (126, 0, 'say', '...Relax. I am only stretching.'), (150, 1, 'say', '@hello')], weight=0.8)
+scene('possess_emma', ['kw', 'emma'], [
+    (0, 0, 'look', 1), (2, 0, 'say', 'Bzzt. Bzzzt. Hey, princess. Nice body you got there.'), (4, 0, 'pxat', 'electric_spark', 8, 0, 1.4, 0, 0.4),
+    (40, 1, 'look', 0), (42, 1, 'face', 'serious', 40), (44, 1, 'say', 'Don\'t. You. Dare.'),
+    (80, 0, 'go', 1, 0.2, 1.6), (84, 0, 'g', 'lunge', 12), (92, 0, 'hide', '*', 80), (92, 1, 'pxat', 'electric_spark', 30, 0, 1.0, 0, 0.5),
+    (92, 1, 'snd', 'minecraft:entity.lightning_bolt.impact', 1.8), (94, 1, 'g', 'shiver', 44), (94, 1, 'face', 'panic', 44),
+    (98, 0, 'say', '(KillerWatt pours into her like current down a wire)'), (110, 1, 'pxat', 'electric_spark', 16, 0, 1.0, 0, 0.4),
+    (140, 1, 'face', 'angry', 50), (142, 1, 'say', 'Get - OUT!'), (144, 1, 'g', 'slap', 12),
+    (146, 0, 'show', '*'), (146, 0, 'fling', 1, 1.1), (146, 0, 'g', 'tumble', 18), (148, 1, 'pxat', 'flash{color:[0.6,1.0,0.4,1.0]}', 1, 0, 1, 0.4, 0),
+    (178, 0, 'say', 'Ow. Okay. OKAY. Worth a try.'), (182, 1, 'say', 'Every. Single. Time.'), (184, 1, 'g', 'shake', 16)], weight=1.2)
+scene('possess_apo', ['kw', 'apo'], [
+    (0, 0, 'look', 1), (2, 0, 'say', 'Bzzt. Wings. A mace. A whole KING. I could do a lot with that.'), (4, 0, 'pxat', 'electric_spark', 8, 0, 1.4, 0, 0.4),
+    (40, 1, 'look', 0), (42, 1, 'face', 'smug', 40), (44, 1, 'say', 'Little spark. You would not like it in here.'),
+    (80, 0, 'go', 1, 0.2, 1.6), (84, 0, 'g', 'lunge', 12), (92, 0, 'hide', '*', 80), (92, 1, 'pxat', 'electric_spark', 30, 0, 1.4, 0, 0.6),
+    (92, 1, 'snd', 'minecraft:entity.lightning_bolt.impact', 1.6), (94, 1, 'g', 'shiver', 40), (94, 1, 'face', 'shock', 40),
+    (100, 0, 'say', '(KillerWatt crackles into the old king\'s coils)'), (126, 1, 'face', 'tired', 30),
+    (130, 0, 'say', '...Oh. Oh no. There are a LOT of ghosts in here.'), (146, 1, 'g', 'swat', 12),
+    (148, 0, 'show', '*'), (148, 0, 'fling', 1, 1.2), (148, 0, 'g', 'tumble', 18),
+    (176, 1, 'face', 'smug', 50), (178, 1, 'say', 'I did warn you.'), (210, 0, 'say', 'Nope. Nope nope nope.'), (212, 0, 'g', 'shiver', 30)], weight=1.2)
+scene('accidental_aim', ['tul', 'leo'], [
+    (0, 0, 'look', 1), (2, 0, 'say', 'Just cleaning it. Don\'t mind me.'), (6, 0, 'turn', 1), (8, 0, 'g', 'aim', 170),
+    (26, 1, 'look', 0), (28, 1, 'face', 'worried', 50), (30, 1, 'say', 'Tullius. That\'s pointed at me.'),
+    (66, 0, 'look', -1), (68, 0, 'face', 'sneer', 60), (70, 0, 'say', 'Is it? Huh. So it is.'),
+    (106, 1, 'face', 'serious', 50), (108, 1, 'say', '...Put. It. Down.'), (112, 0, 'look', 1),
+    (144, 0, 'say', 'Accidents happen at sea, Leo. Terrible accidents.'),
+    (184, 0, 'g', 'laugh', 24), (186, 0, 'say', 'Relax! It isn\'t even loaded. ...Probably.'), (220, 1, 'say', 'I\'m sleeping with one eye open.'), (222, 1, 'g', 'shake', 16)], weight=1.2)
+scene('leo_blushes', ['celi', 'leo'], [
+    (0, 0, 'look', 1), (2, 0, 'g', 'tilt', 50), (20, 1, 'look', 0), (22, 1, 'face', 'surprised', 18),
+    (40, 1, 'face', 'blush', 100), (42, 1, 'say', 'What? What is it? Is there something on my face?'), (46, 1, 'g', 'lookup', 30),
+    (80, 0, 'say', 'No. Just looking.'),
+    (118, 1, 'say', '...Right. Good. Fine. Lovely weather we\'re having.'), (122, 1, 'g', 'shake', 14),
+    (158, 0, 'say', 'Leo. You\'re as red as a beet.'), (160, 0, 'g', 'laugh', 22), (164, 1, 'face', 'blush', 60), (166, 1, 'say', 'I am NOT.')], weight=1.2)
 scene('chattering', ['any', 'any'], [(0, 0, 'look', 1), (0, 1, 'look', 0), (2, 0, 'say', '@idle'), (60, 1, 'g', 'nod', 14), (62, 1, 'say', '@idle'), (110, 0, 'g', 'laugh', 20)],
       weight=0.4)
 

@@ -23,7 +23,7 @@ SKIN, SKIN_DK = '#9a6c50', '#7e5440'
 HAIR = ('#1c1816', '#24201c', '#2c2622', '#342e28', '#3e3630')
 STEEL, STEEL_DK, STEEL_LT = '#b4b8c0', '#868c96', '#dfe2e8'
 BLUE, BLUE_LT, BLUE_DK = '#3f8fd6', '#78bce8', '#24528c'
-LEO_EXPR = ('blink', 'smile', 'serious', 'worried', 'hurt', 'surprised', 'sleepy')
+LEO_EXPR = ('blink', 'smile', 'serious', 'worried', 'hurt', 'surprised', 'sleepy', 'blush')     # (3.4b: blush - when Celi eyes him; appended: the others keep their numbers)
 
 
 # ---------------------------------------------------------------------------------------------------- textures
@@ -82,6 +82,13 @@ def face(expr=None):
         d.line((x0 + 2, y0 + 3, x0 + 6, y0 + 3), fill=P('#7e5440')); d.point((x0 + 1, y0 + 2), fill=P('#7e5440')); d.point((x0 + 7, y0 + 2), fill=P('#7e5440'))
     if expr in (None, 'worried', 'surprised'):
         eye(9, False, wide=expr != None); eye(23, True, wide=expr != None)
+    elif expr == 'blush':                                                                    # (3.4b) caught out: eyes wide, glancing away
+        eye(9, False, wide=True); eye(23, True, wide=True)
+        for cx in (9, 23):
+            x0, y0 = cx - 4, 15
+            d.rectangle((x0 + 3, y0 - 1, x0 + 5, y0 + 4), fill=P('#f4f0e8'))
+            d.rectangle((x0 + 5, y0 - 1, x0 + 7, y0 + 4), fill=P('#2f8a3a')); d.rectangle((x0 + 5, y0 + 2, x0 + 7, y0 + 4), fill=P('#56c45e'))
+            d.rectangle((x0 + 6, y0 + 1, x0 + 6, y0 + 2), fill=P('#0e1a10'))
     elif expr == 'sleepy':                                                                   # (2.67) the lids half down
         eye(9, False, lid=3); eye(23, True, lid=3)
     elif expr == 'serious':
@@ -98,7 +105,7 @@ def face(expr=None):
                 y = 12 + (1 if dx * s > 0 else 0) + (1 if dx * s > 2 else 0)
             elif expr == 'surprised':                     # both up, high
                 y = 10 + (1 if abs(dx) > 3 else 0)
-            elif expr == 'worried':                       # inner ends raised
+            elif expr in ('worried', 'blush'):            # inner ends raised
                 y = 12 - (1 if dx * s > 0 else 0) - (1 if dx * s > 2 else 0)
             elif expr == 'smile':                         # soft and level, both lifted a little
                 y = 11 + (1 if abs(dx) > 3 else 0)
@@ -128,7 +135,13 @@ def face(expr=None):
     elif expr == 'hurt':                                                                     # teeth gritted
         d.rectangle((12, 25, 20, 27), fill=P(M)); d.rectangle((13, 26, 19, 26), fill=P('#f0ece4'))
         for x in (15, 17): im.putpixel((x, 26), P('#a89a8a'))
+    elif expr == 'blush':                                                                    # a flustered wobble
+        for x, y in ((13, 26), (14, 25), (15, 26), (16, 27), (17, 26), (18, 25), (19, 26)): im.putpixel((x, y), P(M))
     for cx in (6, 26): d.ellipse((cx - 2, 21, cx + 2, 23), fill=P('#a8624c' if expr == 'smile' else '#8e5e48'))   # cheeks
+    if expr == 'blush':                                                                      # (3.4b) red to the ears, three strokes a cheek
+        for cx in (6, 26):
+            d.ellipse((cx - 4, 20, cx + 4, 24), fill=P('#e0607a'))
+            for k in (-2, 0, 2): d.line((cx + k - 1, 23, cx + k + 1, 21), fill=P('#b83a58'))
     for x in range(6, 27): im.putpixel((x, 31), P('#6e4a38'))                               # the jaw line
     for x in range(9, 24): im.putpixel((x, 30), P('#86593f'))
     return im

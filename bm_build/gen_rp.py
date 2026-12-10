@@ -986,6 +986,8 @@ if __name__ == '__main__':
     phase281.rp(sys.modules[__name__])
     import phase286                           # (3.2l: the characters' themes - Emma's on the music channel)
     phase286.rp(sys.modules[__name__])
+    import phase299                           # (3.4b: the Gem's sketches)
+    phase299.rp(sys.modules[__name__])
     import noparts                            # (3.0b: the Particle Toggler)
     noparts.rp(sys.modules[__name__])
     import phase250                           # (2.99a: [market music hook] the market's theme, bm:music.market_theme)
