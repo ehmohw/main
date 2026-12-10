@@ -1,4 +1,4 @@
-# Black Market — v3.3a (Java 26.4)
+# Black Market — v3.3b (Java 26.4)
 
 The Black Market now ships as **one complete pack, boss dungeons included** (the old "Phase 2 TEST" build is the main version). This README covers the market and the world; `README_PHASE2.md` covers the seven boss dungeons and the Hollow King's gear.
 
@@ -21,6 +21,18 @@ New structures only generate in **chunks that haven't been explored yet**. Fly o
 
 Without the resource pack, the tokens, keys, hats and rats show as missing textures. Everything still works.
 
+## New in 3.3b: the Partner Wheel's key, and longer attack orders
+
+Still Minecraft Java 26.4; a drop-in update over 3.3a (the same world, the same Fabric Loader and Fabric API).
+
+- **The Partner Wheel opens with V.** 26.4's own **Quick Actions** key is also G, and it took the press first, so holding
+  G opened the Party dialog and the wheel never came up. The wheel now defaults to **V**, and if yours was still on G it
+  moves to V by itself the first time you join. Rebind it under Options → Controls → Black Market.
+- **Attack orders reach farther.** The attack key and the wheel's Attack slot pick the mob under your crosshair up to about
+  32 blocks away, not just within arm's reach. Your own pets are never picked.
+- 26.4's new **Repeat Recipe/Trade** key is R. The Rat Pack's key is unbound by default, so they don't clash; if you bound
+  the Pack to R yourself, pick another key for one of them.
+
 ## New in 3.3a: Java 26.4 (Deep Freeze)
 
 The whole pack now runs on **Minecraft Java 26.4**. It needs 26.4: 26.3 won't load this version (keep 3.2t for a 26.3 world).
@@ -36,11 +48,6 @@ The whole pack now runs on **Minecraft Java 26.4**. It needs 26.4: 26.3 won't lo
   menus) are rebuilt for 26.4's new menu drawing. 26.4 also rebuilt the trade screen, so the Banker's Card marks (the
   gold coin on a trade your bank can top up, and the "+N from your account" line) now follow the new scrolling trade
   list. Everything else works as in 3.2t.
-- **The Partner Wheel key is now V.** 26.4's own Quick Actions key is G too, and it took the press, so the wheel never
-  opened. The wheel now defaults to **V**, and if yours was still on G it moves to V by itself the first time you join.
-  Rebind it under Options → Controls → Black Market.
-- **Attack orders reach farther:** the attack key (and the wheel's Attack slot) now picks the mob under your crosshair up
-  to about 32 blocks away, not just within arm's reach. Your own pets are never picked.
 - **The Cairn's ore:** the two glowing ore chunks on the Cairn's chest never showed. Their file names had capital
   letters, which the game skips. They're renamed and show now, and the build checks every file name from now on.
   A Cairn that's already out gets them the next time you call it.
