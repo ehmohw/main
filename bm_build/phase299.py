@@ -9,7 +9,7 @@ life_lines.py (what each says and likes, and the duo and trio scenes). Without t
 exactly as before.
 
 Per follower: its name, colour and pronoun; its host's tag and its parts' tag prefix (a part's role is the rest of its tag:
-bm.ep_head -> head); its kind (biped, quad, serpent, fish, float, bird) and bones (head, arms, legs, tails); its skeleton (each
+bm.ep_head -> head); its kind (biped, robe, quad, serpent, fish, float, bird; a robe walks and sits but has no legs to fold - Cecil) and bones (head, arms, legs, tails); its skeleton (each
 part's parent, from its art's PARENT, or by name for the older rigs that have none); its springs (tails, hair, capes, wings, fins
 - parts that swing behind the body); its faces (phase95: a mood is shown with bm.fxe / bm.fxt, as the pack's own faces are); its
 voice, weather, gifts and lines."""
@@ -19,7 +19,7 @@ import life_lines as LL
 # key -> (art module, part tag prefix (None: bm.<ab>p_), kind)
 ROSTER = {
     'emma': ('phase57_art', 'bm.ep_', 'biped'), 'celi': ('phase66_art', 'bm.cp6_', 'biped'), 'leo': ('phase96_art', 'bm.lp_', 'biped'),
-    'cecil': ('cecil2_art', 'bm.cp_', 'float'), 'kw': ('phase79_art', 'bm.kxp_', 'biped'), 'demo': ('phase97_art', 'bm.dp_', 'biped'),
+    'cecil': ('cecil2_art', 'bm.cp_', 'robe'), 'kw': ('phase79_art', 'bm.kxp_', 'biped'), 'demo': ('phase97_art', 'bm.dp_', 'biped'),
     'apo': ('apophiss_art', None, 'serpent'), 'tul': ('tullius_art', None, 'biped'), 'omega': ('omega_art', None, 'serpent'),
     'fishy': ('fishy_art', None, 'biped'), 'dennis': ('dennis_art', None, 'biped'), 'pistachio': ('pistachio_art', None, 'float'),
     'ashur': ('ashur_art', None, 'biped'), 'chef': ('chef_art', None, 'biped'), 'neighbor': ('neighbor_art', None, 'biped'),

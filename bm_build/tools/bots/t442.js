@@ -1,13 +1,14 @@
 // t442 (3.4b): CUSHIONS AS SEATS (the mod's life/Cushions, Idle) - the owner: "cushions have been added and could be used for
 // sitting animations". 26.3's cushions are seats: a follower on one rides it, in its own seated pose. Fabric with the mod only:
 //   BM_PORT=25566 BM_RCON=25576 node t442.js
-// A regular (non-op) player with the mod's channel calls Leo and Bender with their own items; rcon only sets the stage (the
+// A regular (non-op) player with the mod's channel calls Leo, Bender and Cecil with their own items; rcon only sets the stage (the
 // cushions, the place):
 //   TOLD TO SIT    sneak + right-click Leo (dirt in hand: the pack's sit) beside a free cushion - he sits ON it (riding it,
-//                  Sitting); a right-click stands him - off it, and no tag of ours left on him
-//   YOU SIT DOWN   the player right-clicks a cushion and sits; with free cushions round about, Leo and Bender each take one
+//                  Sitting); a right-click stands him - off it, and no tag of ours left on him. Then Cecil the same (3.4d: his
+//                  robe made him a "floater", left out of sitting)
+//   YOU SIT DOWN   the player right-clicks a cushion and sits; with free cushions round about, Leo, Bender and Cecil each take one
 //                  (riding it, seated) - never the one you're on, never the same one
-//   YOU GET UP     sneak off it and walk away - both get up off their cushions and come along
+//   YOU GET UP     sneak off it and walk away - all three get up off their cushions and come along
 const { bot, rcon, sleep } = require('./lib_resp');
 const nbt = require('prismarine-nbt');
 const res = [];
@@ -17,8 +18,8 @@ const res = [];
   const O = 'execute in minecraft:overworld run ';
   const X = 24680, Y = 120, Z = 24600;
   const report = async () => await run('bmcompanion life TestRat');
-  const HOST = { leo: 'minecraft:wolf,tag=bm.leopet', bender: 'minecraft:wolf,tag=bm.bvpet' };
-  const ITEM = { leo: 'leo_crest', bender: 'bv_ball' }, CD = { leo: 'bm.lecd', bender: 'bm.bvcd' };
+  const HOST = { leo: 'minecraft:wolf,tag=bm.leopet', bender: 'minecraft:wolf,tag=bm.bvpet', cecil: 'minecraft:wolf,tag=bm.cecilpet' };
+  const ITEM = { leo: 'leo_crest', bender: 'bv_ball', cecil: 'cecil_gem' }, CD = { leo: 'bm.lecd', bender: 'bm.bvcd', cecil: 'bm.cpcd' };
   const sel = (k) => `@e[type=${HOST[k]},limit=1,sort=nearest,x=${X},y=${Y},z=${Z},distance=..40]`;
   const CU = `minecraft:cushion,x=${X},y=${Y},z=${Z},distance=..20`;
 
@@ -52,8 +53,8 @@ const res = [];
     A.write('custom_payload', { channel: 'bmcompanion:ask', data: nbt.protos.big.createPacketBuffer('anonymousNbt', v) }); };
   ask({ op: 'life_opt', fetch: 1, chatter: 0 }); await sleep(400);      // (quiet: no scene of their own in the middle)
 
-  // ================================================================ Leo and Bender, called with their own items
-  const ks = ['leo', 'bender'];
+  // ================================================================ Leo, Bender and Cecil, called with their own items
+  const ks = ['leo', 'bender', 'cecil'];
   for (let i = 0; i < ks.length; i++) { await run(`scoreboard players set TestRat ${CD[ks[i]]} 0`); await run(`loot replace entity TestRat hotbar.${i} loot bm:items/${ITEM[ks[i]]}`); }
   await sleep(500);
   for (let i = 0; i < ks.length; i++) {
@@ -61,22 +62,26 @@ const res = [];
     A.slot(i); await sleep(250); A.use(); await sleep(400); A.release(); await sleep(1600); }
   A.slot(8);
   for (let i = 0; i < ks.length; i++) { await run(`item replace entity TestRat inventory.${i} from entity TestRat hotbar.${i}`); await run(`item replace entity TestRat hotbar.${i} with minecraft:air`); }
-  ok('Leo and Bender called with their own items', await wait(10000, async () => /\n  leo:/.test(await report()) && /\n  bender:/.test(await report()), 500), await report());
+  ok('Leo, Bender and Cecil called with their own items', await wait(10000, async () => /\n  leo:/.test(await report()) && /\n  bender:/.test(await report()) && /\n  cecil:/.test(await report()), 500), await report());
   await wait(20000, async () => !/flags (3[2-9]|[4-9]\d)/.test(await report()), 500);
   for (const k of ks) if (await sitting(k)) await run(`${O}data modify entity ${sel(k)} Sitting set value 0b`);
   await sleep(1500);
 
-  // ================================================================ told to sit beside a cushion
-  const lp = (await run(`${O}data get entity ${sel('leo')} Pos`)).match(/\[(-?[\d.]+)d, (-?[\d.]+)d, (-?[\d.]+)d\]/).slice(1).map(Number);
-  await run(`${O}summon minecraft:cushion ${lp[0].toFixed(2)} ${Math.floor(lp[1])} ${(lp[2] + 0.6).toFixed(2)} {color:"red"}`);
+  // ================================================================ told to sit beside a cushion (Leo, and Cecil: a robe, not a floater)
   await run('item replace entity TestRat hotbar.8 with minecraft:dirt 1'); await sleep(400);
-  await touch(sel('leo'), true);
-  ok('TOLD TO SIT: sneak + right-click sits Leo (the pack\'s sit)', await wait(3000, async () => await sitting('leo')));
-  ok('...and beside a free cushion, he sits ON it (riding it)', await wait(3000, async () => await onCushion('leo')), await report());
-  ok('...still seated there a moment later', (await sleep(3000), await onCushion('leo') && await sitting('leo')));
-  await touch(sel('leo'), false);
-  ok('...a right-click stands him: up off the cushion', await wait(3000, async () => !(await onCushion('leo')) && !(await sitting('leo'))), await report());
-  ok('...no tag of ours left on him', !(await tagged('leo')));
+  for (const [k, Name] of [['leo', 'Leo'], ['cecil', 'Cecil (a robe, not a floater: he sits like the rest)']]) {
+    await run(`${O}kill @e[type=${CU}]`);
+    await A.walkTo(X + 1.7, Z + 0.5); await A.walkTo(X + 0.5, Z + 0.5);   // (a step and back: no idle seat of another's takes the new cushion first)
+    const lp = (await run(`${O}data get entity ${sel(k)} Pos`)).match(/\[(-?[\d.]+)d, (-?[\d.]+)d, (-?[\d.]+)d\]/).slice(1).map(Number);
+    await run(`${O}summon minecraft:cushion ${lp[0].toFixed(2)} ${Math.floor(lp[1])} ${(lp[2] + 0.6).toFixed(2)} {color:"red"}`);
+    await touch(sel(k), true);
+    ok(`TOLD TO SIT: sneak + right-click sits ${Name} (the pack's sit)`, await wait(3000, async () => await sitting(k)));
+    ok('...and beside a free cushion, sits ON it (riding it)', await wait(3000, async () => await onCushion(k)), await report());
+    ok('...still seated there a moment later', (await sleep(3000), await onCushion(k) && await sitting(k)));
+    await touch(sel(k), false);
+    ok('...a right-click stands them: up off the cushion', await wait(3000, async () => !(await onCushion(k)) && !(await sitting(k))), await report());
+    ok('...no tag of ours left', !(await tagged(k)));
+  }
   await run('item replace entity TestRat hotbar.8 with minecraft:air');
   await run(`${O}kill @e[type=${CU}]`);
   await sleep(1500);
@@ -90,18 +95,18 @@ const res = [];
   const me = await entOf(mine);
   A.interact(me.entityId, false); await sleep(300); A.ride(180, 0, {});
   ok('YOU SIT DOWN: TestRat right-clicks a cushion and sits on it', await wait(3000, async () => /Cushion has/.test(await run(`${O}execute as TestRat on vehicle run data get entity @s Pos`))));
-  if (process.env.TRACE) for (let i = 0; i < 10; i++) { await sleep(2000); console.log('   ', (await run(`${O}data get entity ${sel('leo')} Pos`)).slice(-48), (await run(`${O}data get entity ${sel('bender')} Pos`)).slice(-48), (await report()).replace(/\n/g,' |').slice(-110)); }
-  ok('...Leo and Bender each take a cushion of their own (riding it, seated)', await wait(40000, async () => await onCushion('leo') && await onCushion('bender') && await sitting('leo') && await sitting('bender'), 500), await report());
-  const lv = await vehicle(sel('leo')), bv = await vehicle(sel('bender')), mv = await run(`${O}data get entity ${mine} UUID`);
-  ok('...not the one you\'re on, and not the same one', lv && bv && lv.slice(-60) !== bv.slice(-60) && !mv.includes(lv.slice(-50)) && !mv.includes(bv.slice(-50)));
-  ok('...and they stay put while you sit', (await sleep(5000), await onCushion('leo') && await onCushion('bender')));
+  const all = async (fn) => { for (const k of ks) if (!(await fn(k))) return false; return true; };
+  ok('...Leo, Bender and Cecil each take a cushion of their own (riding it, seated)', await wait(40000, async () => await all(onCushion) && await all(sitting), 500), await report());
+  const vs = []; for (const k of ks) vs.push((await vehicle(sel(k))).slice(-50)); const mv = await run(`${O}data get entity ${mine} UUID`);
+  ok('...not the one you\'re on, and none the same', vs.every(v => v && !mv.includes(v)) && new Set(vs).size === ks.length);
+  ok('...and they stay put while you sit', (await sleep(5000), await all(onCushion)));
 
   // ================================================================ you get up and walk off
   A.ride(180, 0, { shift: true }); await sleep(600); A.ride(180, 0, {}); await sleep(300); A.unride();
   ok('YOU GET UP: TestRat sneaks off the cushion', await wait(3000, async () => !/Cushion has/.test(await run(`${O}execute as TestRat on vehicle run data get entity @s Pos`))));
   await sleep(500); A.stand(); await A.walkTo(X + 0.5, Z + 5.5);
-  ok('...both get up off their cushions', await wait(8000, async () => !(await onCushion('leo')) && !(await onCushion('bender')) && !(await sitting('leo')) && !(await sitting('bender')), 500), await report());
-  ok('...no tag of ours left on either', !(await tagged('leo')) && !(await tagged('bender')));
+  ok('...all three get up off their cushions', await wait(8000, async () => await all(async k => !(await onCushion(k)) && !(await sitting(k))), 500), await report());
+  ok('...no tag of ours left on any', await all(async k => !(await tagged(k))));
 
   // (the stage cleared: the cushions, their items away - they go home)
   await run(`${O}kill @e[type=${CU}]`);
