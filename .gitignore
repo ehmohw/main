@@ -4,3 +4,4 @@ dist/
 __pycache__/
 *.pyc
 dist32t/
+bm_build/shots_34e/
