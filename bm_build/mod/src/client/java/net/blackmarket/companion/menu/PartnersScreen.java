@@ -279,7 +279,7 @@ public class PartnersScreen extends MultiButtonDialogScreen {
 				g.centeredText(f, Component.literal(fav ? "★" : "☆"), sx + 7, sy + 3, fav ? 0xFFFFF0A0 : 0xFFC0B0A0);
 				hits.add(sx, sy, 14, 14, () -> { click();
 					if (!PartnerWheel.Favourites.toggle(p.name)) flash("Your wheel holds eight - take one off first.");
-					else flash(PartnerWheel.Favourites.has(p.name) ? p.name + " is on your wheel (hold G)." : p.name + " is off your wheel."); });
+					else flash(PartnerWheel.Favourites.has(p.name) ? p.name + " is on your wheel (hold " + net.blackmarket.companion.BMCompanionClient.wheelKey() + ")." : p.name + " is off your wheel."); });
 				if (hov) tip = fav ? "On your Partner Wheel's ring - click to take off" : "Put on your Partner Wheel's ring (hold its key: G)";
 			}
 			int yy = ky + 50;

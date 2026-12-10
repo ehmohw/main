@@ -28,7 +28,7 @@ import java.util.*;
 
 /**
  * 3.2r: THE PARTNER WHEEL, AS A WHEEL - the owner: "the radial favorite menu so the partner wheel actually functions as a wheel".
- * Hold its key (Controls › Black Market › Partner Wheel, G unless you change it):
+ * Hold its key (Controls › Black Market › Partner Wheel, V unless you change it):
  *   OUTER RING   up to eight of your partners - your favourites (★ them on the Partners page), else the first eight. Let go of
  *                the key (or click) over one: called, or sent home if they're out - the Partners page's own button, run by the
  *                server as that page would (ui/Ui "pw_do"). Right-click one: their own menu.
@@ -63,7 +63,7 @@ public class PartnerWheel extends Screen {
 		super(Component.literal("Partner Wheel"));
 		this.key = key;
 		Minecraft mc = Minecraft.getInstance();
-		Entity t = mc.hitResult instanceof EntityHitResult eh ? eh.getEntity() : mc.crosshairPickEntity;
+		Entity t = net.blackmarket.companion.BMCompanionClient.aimed(mc);      // (3.3a: out to 32 blocks, not just in reach)
 		target = t == null ? -1 : t.getId();
 		targetName = t == null ? null : t.getName().getString();
 		CompoundTag q = new CompoundTag(); q.putString("op", "pw_list");

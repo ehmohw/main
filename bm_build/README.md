@@ -36,6 +36,11 @@ The whole pack now runs on **Minecraft Java 26.4**. It needs 26.4: 26.3 won't lo
   menus) are rebuilt for 26.4's new menu drawing. 26.4 also rebuilt the trade screen, so the Banker's Card marks (the
   gold coin on a trade your bank can top up, and the "+N from your account" line) now follow the new scrolling trade
   list. Everything else works as in 3.2t.
+- **The Partner Wheel key is now V.** 26.4's own Quick Actions key is G too, and it took the press, so the wheel never
+  opened. The wheel now defaults to **V**, and if yours was still on G it moves to V by itself the first time you join.
+  Rebind it under Options → Controls → Black Market.
+- **Attack orders reach farther:** the attack key (and the wheel's Attack slot) now picks the mob under your crosshair up
+  to about 32 blocks away, not just within arm's reach. Your own pets are never picked.
 - **The Cairn's ore:** the two glowing ore chunks on the Cairn's chest never showed. Their file names had capital
   letters, which the game skips. They're renamed and show now, and the build checks every file name from now on.
   A Cairn that's already out gets them the next time you call it.
