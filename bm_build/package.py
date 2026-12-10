@@ -1,6 +1,6 @@
 """Package dist/ zips deterministically (fixed timestamps), so an unchanged resource pack keeps the same SHA1."""
 import os, zipfile, hashlib, shutil
-root = '/home/claude/bm_build'; dist = root + '/dist'
+root = os.path.dirname(os.path.abspath(__file__)); dist = root + '/dist'     # (3.3a: its own tree - not always /home/claude/bm_build)
 
 
 def add(z, path, arc):
