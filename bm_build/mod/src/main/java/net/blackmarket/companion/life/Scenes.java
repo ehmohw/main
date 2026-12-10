@@ -131,6 +131,8 @@ final class Scenes {
 				case "look" -> { c.lookId = who(b.get(3).getAsInt()).getId(); c.lookUntil = Life.now + 200; }
 				case "say" -> {
 					String text = b.get(3).getAsString();
+					int alt = text.indexOf("||");                     // (3.4e: "spoken||wordless" - an animal cast as 'any' (Bender: a dog) never talks)
+					if (alt >= 0) text = c.r.animal() ? text.substring(alt + 2) : text.substring(0, alt);
 					Map<String, String> fill = new HashMap<>();
 					fill.put("other", other(a)); fill.put("you", owner.getName().getString()); fill.put("me", c.r.name);
 					boolean rev = text.startsWith("@!");                 // (3.4e: one of its lines, backwards - the Glitch's rewind gone wrong)

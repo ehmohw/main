@@ -114,6 +114,8 @@ def generate(G):
     for s in LL.S:
         for w in s['who']:
             assert w == 'any' or w in out, (s['name'], w)
+        for b in s['beats']:     # (3.4e: 'any' can be an animal - Bender is a dog: a fixed line there needs its wordless half, 'spoken||wordless')
+            assert not (b[2] == 'say' and s['who'][b[1]] == 'any' and not b[3].startswith('@') and '||' not in b[3]), (s['name'], b)
     for key, c in out.items():
         for need in ('pet', 'idle', 'hello', 'kill', 'hurt', 'fetch', 'love', 'like', 'meh', 'hate'):
             assert c['lines'].get(need), (key, need)

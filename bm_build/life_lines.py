@@ -777,6 +777,7 @@ scene('nia_sits', ['nia', 'any'], [
 #   ('back', j, ticks)    backing away from j, still facing it        ('circle', -1, ticks)  round you
 #   ('thread', j, k, ticks, 'r,g,b' | 'col:i')   a line of light from j to k (i's own colour)
 #   ('say', '@!hello')    one of its lines, backwards
+#   ('say', 'spoken||wordless')  the wordless one for an animal (Bender, Bones, Henry, Nia, the Golden Doodle, the Gem) - they never talk
 # A scene with cushions=N needs N free cushions near you (cmax: no more than that).
 H = (-0.4, 0.95, 0.3)         # (a hand: where a held thing sits)
 
@@ -785,10 +786,10 @@ scene('doll_appraisal', ['cecil', 'any'], [
     (0, 0, 'look', 1), (2, 0, 'say', 'Hold still, {other}. I\'m appraising you.'), (4, 0, 'g', 'point', 24), (6, 1, 'look', 0),
     (26, 0, 'pxat', 'witch', 12, 0, 1.2, 0.7, 0.2), (26, 0, 'snd', 'minecraft:entity.illusioner.cast_spell', 1.4),
     (28, 0, 'prop', 'doll:1', 190, 'spin', 0, 1.15, 0.75, 0.6),
-    (50, 1, 'face', 'surprised', 40), (52, 1, 'say', 'Is that... me?'),
+    (50, 1, 'face', 'surprised', 40), (52, 1, 'say', 'Is that... me?||({me} stares at the little doll of {me}, head on one side)'),
     (80, 0, 'g', 'sniff', 30), (82, 0, 'say', '(Cecil sniffs it, and squints)'), (84, 0, 'pmove', 'hold'),
     (120, 0, 'say', 'Hm. The likeness is... adequate. Eight out of ten.'), (124, 0, 'g', 'tilt', 24),
-    (160, 0, 'say', 'The real one\'s a seven.'), (162, 0, 'face', 'smug', 40), (176, 1, 'say', 'HEY.'), (178, 1, 'g', 'lunge', 12),
+    (160, 0, 'say', 'The real one\'s a seven.'), (162, 0, 'face', 'smug', 40), (176, 1, 'say', 'HEY.||({me} lets out an offended huff)'), (178, 1, 'g', 'lunge', 12),
     (190, 0, 'drop'), (190, 0, 'pxat', 'witch', 16, 0, 1.2, 0.7, 0.25), (192, 0, 'say', '(and it\'s gone in a puff of purple smoke)')], weight=1.3)
 scene('coin_flip', ['tul', 'leo'], [
     (0, 0, 'look', 1), (0, 1, 'look', 0), (2, 0, 'prop', 'bm:tul_coin', 330, 'hold', *H, 0.35),
@@ -817,8 +818,8 @@ scene('cloche_reverse', ['pistachio', 'chef'], [
     (152, 1, 'say', 'I need to sit down.'), (154, 1, 'g', 'shake', 16)], weight=1.0)
 scene('rewind_wrong', ['glitch', 'any'], [
     (0, 0, 'look', 1), (2, 1, 'say', '@hello'), (30, 0, 'say', '"<< R3W1ND <<"'), (32, 0, 'g', 'spin', 16), (34, 0, 'px', 'electric_spark', 10),
-    (34, 1, 'pxat', 'electric_spark', 12, 0, 0.9, 0, 0.3), (36, 1, 'back', 0, 40), (40, 1, 'say', '@!hello'),
-    (80, 1, 'face', 'surprised', 40), (82, 1, 'say', '...Why did I just walk backwards? And what did I SAY?'),
+    (34, 1, 'pxat', 'electric_spark', 12, 0, 0.9, 0, 0.3), (36, 1, 'back', 0, 40), (40, 1, 'say', '@!hello||({me} trots backwards, tail first, looking very confused)'),
+    (80, 1, 'face', 'surprised', 40), (82, 1, 'say', '...Why did I just walk backwards? And what did I SAY?||({me} sniffs the ground where it just was. Something is very wrong.)'),
     (120, 0, 'say', '"UND0. UND0. H3H3H3"'), (122, 0, 'g', 'laugh', 24)], weight=1.3)
 scene('fire_and_ice_2', ['ashur', 'celi', 'leo'], [
     (0, 0, 'look', 1), (0, 1, 'look', 0), (2, 0, 'say', 'Out of the way, Leo. Ice-elf and I have business.'), (20, 2, 'look', 0),
@@ -832,7 +833,7 @@ scene('fire_and_ice_2', ['ashur', 'celi', 'leo'], [
 
 # ---- on the cushions
 scene('musical_cushions', ['any', 'any', 'any'], [
-    (0, 0, 'say', 'Musical cushions! When the music stops - SIT!'), (4, 0, 'g', 'cheer', 20),
+    (0, 0, 'say', 'Musical cushions! When the music stops - SIT!||({me} starts running circles round you - and everyone joins in)'), (4, 0, 'g', 'cheer', 20),
     (20, 0, 'circle', -1, 110), (20, 1, 'circle', -1, 110), (20, 2, 'circle', -1, 110),
     (24, 0, 'snd', 'minecraft:block.note_block.harp', 1.0), (40, 0, 'snd', 'minecraft:block.note_block.harp', 1.19), (56, 0, 'snd', 'minecraft:block.note_block.harp', 1.33),
     (72, 0, 'snd', 'minecraft:block.note_block.harp', 1.5), (88, 0, 'snd', 'minecraft:block.note_block.harp', 1.33), (104, 0, 'snd', 'minecraft:block.note_block.harp', 1.19),

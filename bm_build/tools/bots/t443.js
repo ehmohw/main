@@ -86,6 +86,9 @@ const res = [];
   await run(`${O}tp TestRat ${X + 0.5} ${Y + 1} ${Z + 0.5} 0 20`); await sleep(1500);
   ok('the roster now has the Keeper of Bonds', await wait(4000, async () => seen(t => t.screen === 'liferoster' && /"keeper"/.test(t.j))));
   ask({ op: 'life_opt', fetch: 1, chatter: 0 }); await sleep(400);
+  const animalSays = [];                    // (every line the animals said, all test long: Bender is a dog - never a word)
+  A.on('custom_payload', (p) => { if (p.channel !== 'bmcompanion:show') return;
+    try { const t = nbt.simplify(nbt.protos.big.parsePacketBuffer('anonymousNbt', p.data).data); if (t.screen === 'say' && /^(bender|bones|henry|nia|gdoodle)$/.test(t.k)) animalSays.push(t.k + ': ' + t.t); } catch (e) {} });
   const sayText = (k) => screens.filter(t => t.screen === 'say' && t.k === k).map(t => t.t).join(' | ');
   const propNbt = async () => await run(`${O}data get entity @e[type=minecraft:item_display,tag=bm.lifeprop,limit=1,x=${X},y=${Y},z=${Z},distance=..40]`);
   const id = {};
@@ -198,7 +201,11 @@ const res = [];
      && /Every bond is a thread|Everyone is hungry/.test(sayText('keeper') + sayText('chef'))), sayText('keeper') + ' / ' + sayText('chef'));
   await ended('capshun_interview');
 
-  await home(['capshun', 'chef', 'keeper']);
+  ok('the animals never spoke a word (Bender: only barks and actions, in brackets)', animalSays.length > 0 && animalSays.every(l => /^[a-z]+: [(\[]/.test(l)), animalSays.join(' | ').slice(0, 400));
+  ok('...and in the doll appraisal, Bender as the other: wordless', await (async () => {
+    animalSays.length = 0; await home(['chef', 'keeper', 'capshun']); await call(['cecil', 'bender']); await sleep(3000);
+    await play('doll_appraisal'); await ended('doll_appraisal'); return animalSays.some(l => /^bender: \(/.test(l)) && animalSays.every(l => /^[a-z]+: [(\[]/.test(l)); })(), animalSays.join(' | '));
+  await home(['cecil', 'bender']);
   await run(`${O}kill @e[type=minecraft:item_display,tag=bm.lifeprop]`);
   await run('tag TestRat remove bm.tkmet'); await run('clear TestRat');
   const pass = res.filter(Boolean).length;
