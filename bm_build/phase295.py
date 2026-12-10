@@ -421,7 +421,7 @@ def generate(G):
                       'scoreboard players operation #me bm.pid = @s bm.pid', 'function bm:p295/c/find',
                       f'execute unless entity {CASE} run return run ' + say('(That case isn\'t near you any more.)'),
                       f'execute as {CASE} at @s unless entity @e[type=minecraft:item_display,tag=bm.dcfg,distance=..0.8] run return run function bm:p295/c/gone',
-                      f'execute if score #act bm.pay matches {C_ITEM} as {CASE} at @s run return run function bm:p295/c/item',
+                      f'execute if score #act bm.pay matches {C_ITEM} run return run function bm:p295/c/item_p',
                       f'execute if score #act bm.pay matches {C_LOOK} as {CASE} at @s run function bm:p295/c/do_ln',
                       f'execute if score #act bm.pay matches {C_LOOKB} as {CASE} at @s run function bm:p295/c/do_lb',
                       f'execute if score #act bm.pay matches {C_FORM} as {CASE} at @s run function bm:p295/c/do_fn',
@@ -431,6 +431,9 @@ def generate(G):
                       'function bm:p295/c/page', 'tag @e[tag=bm.pvsel] remove bm.pvsel'])
     fn('p295/c/gone', ['tag @s remove bm.pvsel', 'execute on attacker run ' + say('(The figurine isn\'t in that case any more.)')])
     fn('p295/c/item', ['tag @s remove bm.pvsel', 'function bm:p134/fig/to_item'])
+    # (as the player who pressed it: the case swapped, then the word the punch used to give - its "on attacker" has none here)
+    fn('p295/c/item_p', [f'execute as {CASE} at @s run function bm:p295/c/item',
+                         'title @s actionbar ' + snbt(T('The item itself. (Punch again for the figurine.)', '#e8d29a'))])
     fn('p295/c/reset', ['scoreboard players set @s bm.pvl 0', 'scoreboard players set @s bm.pvf 0', 'function bm:p295/c/do_s'])
 
     # ================================================================== the routes (exact codes: these blocks are this phase's own)

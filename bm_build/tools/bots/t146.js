@@ -53,7 +53,7 @@ const res = [];
     ok('...still there by the frame ten seconds on (within 20 blocks: Wilfrey roams fast)', (await cnt(pet.replace('distance=..10', 'distance=..20'))) === 1,
        `${await cnt(pet.replace('distance=..10', 'distance=..20'))} near; ${(await run(`${O}data get entity @e[type=minecraft:${host},tag=${tag},tag=bm.ffpet,limit=1] Pos`)).replace(/^.*data: /, '')}`);
     A.attack(fr.entityId); await sleep(500);
-    ok('the item punched out of the frame: out it drops', await wait(1500, async () => (await cnt(`@e[type=minecraft:item,x=${X + dx},y=${Y + 2},z=${Z + 4},distance=..3]`)) >= 1));
+    ok(`${name}: the item punched out of the frame: out it drops`, await wait(1500, async () => (await cnt(`@e[type=minecraft:item,x=${X + dx},y=${Y + 2},z=${Z + 4},distance=..3]`)) >= 1));
     ok(`...and ${name} goes with it`, await wait(3000, async () => (await cnt(pet)) === 0));
     if (name === 'Wilfrey') ok('...his bones too', await wait(3000, async () => (await cnt(`@e[type=minecraft:wither_skeleton,tag=bm.wil_body,x=${X + dx},y=${Y + 2},z=${Z + 4},distance=..12]`)) === 0));
     await run(`${O}kill @e[type=minecraft:item,x=${X + dx},y=${Y + 2},z=${Z + 4},distance=..4]`);

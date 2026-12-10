@@ -4,9 +4,9 @@
 // down (state 1, her body 1 block lower), then flew (state 5). Now she touches down only after walking slowly for 12 ticks running.
 // rcon sets the stage (a floor, the ribbon and the heart in TestRat's hands, Speed II). A regular Survival player does the rest: the
 // ribbon used, the heart given to Emma by right-clicking her, then standing and walking off, three times. Her body's height is read
-// as the client sees it (its move packets, every tick) - no dip of a few ticks slips between two rcon reads.
-//   idle: she hovers (her body ~2.6 above the floor)
-//   each of three set-offs (stand 4 s, then walk 14 blocks at a sprint's pace): her body never drops below 2.0 above the floor
+// read every ~50 ms (rcon, as fast as it answers) - a dip lasts several ticks, so none slips between two reads.
+//   idle: she hovers (her body 1.58 above the floor; walking, 0.58)
+//   each of three set-offs (stand 4 s, then walk 14 blocks at a sprint's pace): her body never drops below 1.2 above the floor (the old dip: to 0.58, all three times)
 //   walking slowly beside you on the ground for a while (state 1 seen), she still walks - t432's walk kept
 const { bot, rcon, sleep } = require('./lib_resp');
 const res = [];
@@ -39,14 +39,13 @@ const res = [];
   // her body part, followed through its move packets
   const BODY = '@e[type=minecraft:item_display,tag=bm.ep_body,sort=nearest,limit=1]';
   const bid = await wait(4000, async () => (await eidOf(`${BODY.replace('sort=nearest', `x=${X - 14},y=${Y + 1},z=${Z},sort=nearest`)}`)) != null) ? await eidOf(BODY.replace('sort=nearest', `x=${X - 14},y=${Y + 1},z=${Z},sort=nearest`)) : null;
-  ok('her body part, as the client has it', bid != null);
-  let by = bid != null && A.ents[bid] ? A.ents[bid].y : NaN;
-  A.on('packet', (d) => { if (!d || d.entityId !== bid) return;
-    if (d.position && typeof d.position.y === 'number') by = d.position.y;
-    else if (typeof d.y === 'number' && !('dY' in d)) by = d.y;
-    else if (typeof d.dY === 'number') by += d.dY / 4096; });
+  ok('her body part, as the client has it', bid != null);   // (one Emma on this floor: her body is the only ep_body here)
+  // (her body's height, read as fast as rcon answers - about every 50 ms: the library doesn't decode this version's move packets)
+  let by = NaN, live = true;
+  const BSEL = `@e[type=minecraft:item_display,tag=bm.ep_body,x=${X},y=${Y + 1},z=${Z},distance=..30,limit=1]`;
+  (async () => { while (live) { const m = (await run(`${O}data get entity ${BSEL} Pos[1]`)).match(/data: (-?[\d.]+)d?/); if (m) by = +m[1]; await sleep(30); } })();
   const floor = Y + 1;
-  ok('standing by you: she hovers (her body well above the floor)', await wait(4000, async () => by - floor > 2.0), `${(by - floor).toFixed(2)} above the floor`);
+  ok('standing by you: she hovers (her body well above the floor)', await wait(4000, async () => by - floor > 1.2), `${(by - floor).toFixed(2)} above the floor`);
   // three set-offs: stand, then walk off at a sprint's pace (Speed II) - her body's lowest while she sets off
   const lows = [], states = new Set();
   for (let k = 0; k < 3; k++) {
@@ -56,8 +55,8 @@ const res = [];
     const tx = k % 2 ? X - 14.5 : X + 14.5; await A.walkTo(tx, Z + 0.5, 0.42);
     await sleep(1500); clearInterval(tr); clearInterval(st); lows.push(low);
   }
-  ok('three times, standing then walking off: she never touches down on the way (her body stays over 2.0 above the floor)',
-     lows.every(l => l > 2.0), `lowest each time: ${lows.map(l => l.toFixed(2)).join(', ')}; states seen ${[...states].join(',')}`);
+  ok('three times, standing then walking off: she never touches down on the way (her body stays over 1.2 above the floor: 1.58 hovering, 0.58 walking)',
+     lows.every(l => l > 1.2), `lowest each time: ${lows.map(l => l.toFixed(2)).join(', ')}; states seen ${[...states].join(',')}`);
   // walking slowly beside you: after a while she touches down and walks (state 1) - the ground walk kept
   A.stand(); await sleep(3000);
   let walked = false; const seen = new Set();
@@ -65,6 +64,7 @@ const res = [];
   const t0 = Date.now(); while (Date.now() - t0 < 30000 && !walked) { const s = await ems(); seen.add(s); if (s === 1) walked = true; await sleep(100); }
   await slow.catch(() => {});
   ok('walking slowly a good while: she touches down and walks (state 1) - not only a glide', walked, `states seen ${[...seen].join(',')}`);
+  live = false; await sleep(100);
   await run(`kill ${EM.replace(',limit=1', '')}`); await run('effect clear TestRat'); await run('clear TestRat');
   await run(`${O}forceload remove ${X - 24} ${Z - 24} ${X + 24} ${Z + 24}`);
   console.log(`${res.filter(x => x).length}/${res.length} passed`);
