@@ -27,6 +27,7 @@ for _pk in ('BlackMarket_DP', 'BlackMarket_RP'):
     assert os.path.exists(_st), f'{_pk}: no finished build (a generator is running, or failed) - rebuild before packaging'
     assert int(open(_st).read()) == _n, f'{_pk}: {_n} files, but the build finished with {open(_st).read()} - rebuild'
 # 2.21: one pack - the full build (dungeons included) is the release
+os.makedirs(dist, exist_ok=True)
 for f in os.listdir(dist): os.remove(os.path.join(dist, f))
 zipdir(root + '/out_p2/BlackMarket_DP', dist + '/BlackMarket_DP.zip', [(root + '/README.md', 'README.md'), (root + '/README_PHASE2.md', 'README_DUNGEONS.md')])
 zipdir(root + '/out_p2/BlackMarket_RP', dist + '/BlackMarket_RP.zip')
