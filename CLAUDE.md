@@ -8,6 +8,8 @@ Everything lives in `bm_build/`.
 - **Deploy** to the test server: `tools/dev.sh --no-build`. New registry entries (a damage type, a dimension, worldgen) need `--restart`:
   a plain reload fails on them and leaves the old pack running.
 - **Package:** `python3 package.py`, which writes `dist/BlackMarket_DP.zip` and `dist/BlackMarket_RP.zip`.
+- **Sending a package (the owner's rule):** always send it as ONE zipped folder (`dist/BlackMarket_<version>.zip`, holding the DP zip, the RP zip and
+  the Companion jar), never the bare jar: a zip is what downloads cleanly.
 - **Version:** `VERSION2` in `gen_dp.py`. Bump the letter for every package sent, and give it a README section.
 
 ## Menu buttons: read `bm_build/BUTTON_CODES.md` first
