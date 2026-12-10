@@ -839,7 +839,7 @@ scene('musical_cushions', ['any', 'any', 'any'], [
     (120, 0, 'snd', 'minecraft:block.note_block.harp', 1.0), (130, 0, 'snd', 'minecraft:block.note_block.bass', 0.6),
     (132, 0, 'seat', -2, '(... {me} is left standing, and sulks)'), (132, 1, 'seat', -2, '(... {me} is left standing, and sulks)'),
     (132, 2, 'seat', -2, '(... {me} is left standing, and sulks)'),
-    (200, 0, 'say', '@cheer'), (230, 1, 'say', '@cheer')], cushions=2, cmax=2, weight=1.6)
+    (200, 0, 'say', '@cheer'), (240, 1, 'say', '@cheer'), (330, 2, 'say', '@idle')], cushions=2, cmax=2, weight=1.6)
 scene('story_time', ['cecil', 'kettle'], [
     (0, 0, 'seat', -2, ''), (4, 1, 'seat', 0, ''), (40, 0, 'look', 1), (40, 1, 'look', 0),
     (44, 0, 'say', 'Gather round, Kettle. This is the tale of the Hollow King.'), (80, 1, 'say', 'Is it scary?'),

@@ -271,7 +271,9 @@ final class Scenes {
 					noSeat(a, (int) o[1], (String) o[2]);
 					continue;
 				}
-				if (c.f.position().distanceTo(cu.position()) < 1.6 && Cushions.mount(c.f, cu)) {
+				double d = c.f.position().distanceTo(cu.position());
+				if (d >= 2.2 && c.moveTo == null) Life.go(c, cu, 1.2, 1.15);         // (its walk there given up short - again)
+				if (d < 2.2 && Cushions.mount(c.f, cu)) {
 					c.stage = 1; c.moveTo = null; c.moveToE = null; c.f.getNavigation().stop();
 					it.remove();
 				}

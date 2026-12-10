@@ -178,7 +178,7 @@ public final class Life {
 		if (f.getTarget() != null) { st.lookId = f.getTarget().getId(); st.lookUntil = now + 20; }
 		else if (st.lookUntil < now) st.lookId = -1;
 		Cushions.order(st, crew);
-		if (!st.act.isEmpty() && (fight || (st.scene != null ? held(st) : busy(st) && !Cushions.seated(st)) || (st.actUntil > 0 && now > st.actUntil))) {
+		if (!st.act.isEmpty() && (fight || (st.scene != null ? held(st) && st.cushion == null : busy(st) && !Cushions.seated(st)) || (st.actUntil > 0 && now > st.actUntil))) {
 			if (st.scene != null) { Scenes.Run r = st.scene; st.scene = null; r.abort(st.r.key + (fight ? ": a fight" : busy(st) ? ": busy (sit " + f.isOrderedToSit() + ", ride " + f.isPassenger() + ", noai " + f.isNoAi() + ", post " + (Crew.post(f) != null) + ", cdl " + f.entityTags().contains("bm.cdl") + ")" : ": out of time")); }
 			end(st);
 		}
