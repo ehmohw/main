@@ -74,7 +74,7 @@ const res = [];
   // ================================================================== THE FRAMES
   if (part !== 'cases') for (const K of KINDS.filter(k => !ONLY.length || ONLY.includes(k.k))) {
     const name = K.k;
-    await run('time set noon');
+    await run('time set noon'); await run(`scoreboard players set TestRat bm.wu${name} 0`);   // (3.3a: nothing of theirs unlocked - t163 leaves Fishy's looks unlocked)
     await run(`${O}kill @e[type=minecraft:item_frame,tag=bm.t435f]`); await run(`${O}kill @e[type=minecraft:item,x=${X},y=${Y},z=${Z},distance=..12]`);
     await run(`${O}summon minecraft:item_frame ${X} ${Y + 2} ${Z + 4} {Facing:2b,Tags:["bm.t435f"]}`); await sleep(400);
     await run(`loot replace entity TestRat hotbar.0 loot bm:items/${K.item}`); await run('item replace entity TestRat hotbar.1 with minecraft:air'); await sleep(300);
@@ -113,7 +113,7 @@ const res = [];
       // every look, round the wardrobe: each one a change from their own
       let worn = 0, labs = new Set();
       for (let i = 1; i < nLooks + 1; i++) { await A.press(/^Look ›/); labs.add((A.buttons().find(b => /^Look ›/.test(b.label)) || {}).label);
-        const s = await snap(pet, 6); const lk = look(s); if (diff(own, s).some(x => !anim.has(x)) || (/Shiny/.test(labs.size ? [...labs].pop() || '' : '') && lk.length && lk.every(x => own.has(x)))) worn++; else if (process.env.DBG) console.log("  not worn:", (A.buttons().find(b => /^Look ›/.test(b.label)) || {}).label, [...s].join(" ").slice(0, 300)); }
+        let s = null; await wait(3000, async () => { s = await snap(pet, 6); return diff(own, s).some(x => !anim.has(x)); }, 300); /* (3.3a: a look can land a tick or two after the press) */ const lk = look(s); if (diff(own, s).some(x => !anim.has(x)) || (/Shiny/.test(labs.size ? [...labs].pop() || '' : '') && lk.length && lk.every(x => own.has(x)))) worn++; else if (process.env.DBG) console.log("  not worn:", (A.buttons().find(b => /^Look ›/.test(b.label)) || {}).label, [...s].join(" ").slice(0, 300)); }
       ok(`...round the whole wardrobe: ${nLooks} looks, each named and each worn`, labs.size === nLooks && worn === nLooks, `${labs.size} names, ${worn} worn`);
     } else ok(`${name}: (no wardrobe - no Look button)`, true);
     // FORM ›
@@ -171,7 +171,7 @@ const res = [];
     const figSnap = async () => { const out = []; await run(`${O}tag ${FIG} add t435s`);
       for (let i = 0; i < 60; i++) { const s = await run(`${O}data get entity @e[type=minecraft:item_display,tag=t435s,limit=1] item`); if (!/has the following/.test(s)) break; out.push(s);
         await run(`${O}tag @e[type=minecraft:item_display,tag=t435s,limit=1] remove t435s`); }
-      await run(`${O}tag @e[tag=t435s] remove t435s`); return out.sort().join('\n'); };
+      await run(`${O}tag @e[tag=t435s] remove t435s`); return out.map(l => l.replace(/"minecraft:custom_model_data": \{\}, /g, '')).sort().join('\n'); };   // (3.3a: 26.4 keeps an empty custom_model_data a rebuilt part carries - it draws the same)
     for (const iid of FIGS.filter(i => !ONLY.length || ONLY.includes(i))) {
       let box = await entOf(A, caseSel); if (!box) { ok('the case is there', false); break; }
       await run(`loot replace entity TestRat hotbar.1 loot bm:items/${iid}`); A.slot(1); await sleep(300);
