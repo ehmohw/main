@@ -1,0 +1,331 @@
+package net.blackmarket.companion.life;
+
+import com.mojang.math.Transformation;
+import net.minecraft.client.Minecraft;
+import net.minecraft.world.entity.Display;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.phys.Vec3;
+import org.joml.Matrix4f;
+import org.joml.Quaternionf;
+import org.joml.Vector3f;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * 3.4a: THEY MOVE LIKE THEY'RE ALIVE - on your screen, frame by frame, on each roster follower's own model parts (the pack still
+ * places and poses every part; this bends what it placed, as it's drawn):
+ *   LOOKING      the head turns to what it's looking at (its target in a fight, you when you're near, the one it's talking to)
+ *   SPRINGS      tails, capes, hair, wings and fins swing behind a turn and trail a run, and settle
+ *   BREATHING    a slow breath (and a float's bob); a lean into turns and runs; a squash when it lands from a fall
+ *   FEET         the model keeps up with its body exactly (no floating behind as it climbs, drops or runs in)
+ *   GESTURES     what the server says it does: wave, nod, shake, tilt, cheer, hop, spin, bow, dance, sit, nap, flinch, shiver,
+ *                hug, lean, wag, look up, point, lunge, swat, sniff, scribble, laugh
+ * How: a part's drawn transformation M becomes Base^-1 . W . Base . M, where Base is the part's own place and turn this frame and
+ * W the world-space change - the whole body's (G, about its feet) and then each bone's from its root down to the part, each
+ * turning about that bone's own joint. Your setting (Follower Life: Motion) turns it all off.
+ */
+public final class Anim {
+	private Anim() {}
+
+	/** one follower's motion, kept between frames */
+	static final class Motion {
+		float lastT = -1, yaw, yawRate, speed, lookYaw, lookPitch, squashAt = -1000, squashAmt, sitAmt, napAmt;
+		boolean init, wasAir; double px, py, pz, fall;
+		final Map<String, float[]> spr = new HashMap<>();   // role -> {sway, swayV, swing, swingV}
+		// this frame
+		float key = -1;
+		Matrix4f g = new Matrix4f();
+		final Map<String, Quaternionf> rot = new HashMap<>();
+		final Map<Integer, Matrix4f> w = new HashMap<>();
+		final Map<String, Integer> byRole = new HashMap<>();
+	}
+
+	static final Map<Integer, Display.RenderState> RAW = new HashMap<>();
+	static final float D = (float) Math.PI / 180f;
+
+	/** the mixin's hook: a roster part's render state, bent by its life (or as it was) */
+	public static Display.RenderState wrap(Display d, Display.RenderState rs) {
+		if (rs == null || ClientLife.PART.isEmpty()) return rs;
+		Integer host = ClientLife.PART.get(d.getId());
+		if (host == null) return rs;
+		RAW.put(d.getId(), rs);
+		LifeSettings.read();
+		if (!LifeSettings.motion) return rs;
+		ClientLife.State s = ClientLife.STATES.get(host);
+		if (s != null && (s.flags & 32) != 0) return rs;      // (the pack's own moment: it poses them itself)
+		var inner = rs.transformation();
+		int id = d.getId();
+		return new Display.RenderState(p -> bend(d, id, host, inner.get(p)), rs.billboardConstraints(), rs.brightnessOverride(),
+			rs.shadowRadius(), rs.shadowStrength(), rs.glowColorOverride());
+	}
+
+	static Transformation bend(Display d, int id, int host, Transformation tr) {
+		try {
+			float pt = Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
+			Matrix4f w = world(host, id, pt);
+			if (w == null) return tr;
+			Matrix4f base = base(d, pt);
+			Matrix4f m = new Matrix4f(base).invertAffine().mul(w).mul(base).mul(tr.getMatrix());
+			return new Transformation(m);
+		} catch (Exception e) { return tr; }
+	}
+
+	static Matrix4f base(Display d, float pt) {
+		Vec3 p = d.getPosition(pt);
+		return new Matrix4f().translation((float) p.x, (float) p.y, (float) p.z)
+			.rotate(new Quaternionf().rotationYXZ(-d.getYRot(pt) * D, d.getXRot(pt) * D, 0));
+	}
+
+	/** where part's bone (its joint) is in the world this frame */
+	static Vector3f joint(Display d, float pt) {
+		Display.RenderState rs = RAW.get(d.getId());
+		Vector3f t = new Vector3f();
+		if (rs != null) t.set(rs.transformation().get(d.calculateInterpolationProgress(pt)).translation());
+		return base(d, pt).transformPosition(t);
+	}
+
+	/** the world change W for one part this frame (null: none) */
+	static Matrix4f world(int hostId, int partId, float pt) {
+		var mc = Minecraft.getInstance();
+		if (mc.level == null) return null;
+		ClientLife.Body b = ClientLife.BODIES.get(hostId);
+		ClientLife.Who who = ClientLife.who(b);
+		if (who == null) return null;
+		ClientLife.State s = ClientLife.state(hostId);
+		Motion m = s.m;
+		float t = ClientLife.now(pt);
+		if (m.key != t) { if (!frame(mc, b, who, s, m, t, pt)) return null; }
+		Matrix4f got = m.w.get(partId);
+		if (got != null) return got;
+		// G, then each bone from the root down to this part, each about its own joint
+		String role = b.role(partId);
+		List<String> chain = new ArrayList<>();
+		boolean biped = who.kind.equals("biped");
+		for (String r = role; r != null && !r.isEmpty() && chain.size() < 12; r = who.parent.get(r)) {
+			chain.add(r);
+			if (biped && who.legs.contains(r)) break;        // (a biped's legs stay planted when its body bows)
+		}
+		Matrix4f w = new Matrix4f(m.g);
+		Entity host = mc.level.getEntity(hostId);
+		float yaw = m.yaw;
+		Quaternionf ry = new Quaternionf().rotationY(-yaw * D), ryi = new Quaternionf(ry).conjugate();
+		for (int i = chain.size() - 1; i >= 0; i--) {
+			Quaternionf q = m.rot.get(chain.get(i));
+			if (q == null) continue;
+			Integer pid = m.byRole.get(chain.get(i));
+			if (pid == null || !(mc.level.getEntity(pid) instanceof Display bone)) continue;
+			Vector3f j = joint(bone, pt);
+			Quaternionf qw = new Quaternionf(ry).mul(q).mul(ryi);
+			w.mul(new Matrix4f().translation(j).rotate(qw).translate(-j.x, -j.y, -j.z));
+		}
+		m.w.put(partId, w);
+		return host == null ? null : w;
+	}
+
+	/** this frame's G and bone turns for one follower */
+	static boolean frame(Minecraft mc, ClientLife.Body b, ClientLife.Who who, ClientLife.State s, Motion m, float t, float pt) {
+		Entity host = mc.level.getEntity(b.host);
+		if (host == null) return false;
+		m.key = t; m.w.clear(); m.rot.clear(); m.byRole.clear();
+		for (int i = 0; i < b.parts.length; i++) if (i < b.roles.length && !b.roles[i].isEmpty()) m.byRole.put(b.roles[i], b.parts[i]);
+		Integer rootId = who.body != null ? m.byRole.get(who.body) : null;
+		if (rootId == null && b.parts.length > 0) rootId = b.parts[0];
+		Display root = rootId != null && mc.level.getEntity(rootId) instanceof Display d ? d : null;
+		if (root == null) return false;
+		float yaw = root.getYRot(pt);
+		float dt = m.lastT < 0 ? 0 : Math.max(0, Math.min(0.1f, (t - m.lastT) / 20f));
+		if (t < m.lastT - 1) dt = 0;
+		m.lastT = t;
+		// how it's moving: its turn rate, its speed forward, landing
+		if (!m.init) { m.init = true; m.yaw = yaw; m.px = host.getX(); m.py = host.getY(); m.pz = host.getZ(); }
+		Vec3 hp = host.getPosition(pt);
+		if (dt > 0) {
+			float dy = wrap(yaw - m.yaw);
+			m.yawRate += (dy / dt - m.yawRate) * Math.min(1, dt * 8);
+			double fx = -Math.sin(yaw * D), fz = Math.cos(yaw * D);
+			double vf = ((hp.x - m.px) * fx + (hp.z - m.pz) * fz) / dt;
+			m.speed += (float) ((vf - m.speed) * Math.min(1, dt * 6));
+			double vy = (hp.y - m.py) / dt;
+			if (!host.onGround()) { m.wasAir = true; m.fall = Math.min(m.fall, vy); }
+			else if (m.wasAir) {
+				m.wasAir = false;
+				if (m.fall < -6) { m.squashAt = t; m.squashAmt = (float) Math.min(0.22, -m.fall * 0.012); }
+				m.fall = 0;
+			}
+		}
+		m.yaw = yaw; m.px = hp.x; m.py = hp.y; m.pz = hp.z;
+		boolean held = (s.flags & 2) != 0;                    // (riding: the mount carries it - no body sway of its own)
+
+		// the gesture, and its envelope
+		String g = s.g;
+		float el = t - s.gAt, u = s.gTicks > 0 ? Math.min(1, Math.max(0, el / s.gTicks)) : 0;
+		if (!g.isEmpty() && s.gTicks > 0 && el > s.gTicks + 6) { s.g = ""; g = ""; }
+		float e = g.isEmpty() ? 0 : smooth(Math.min(Math.min(1, el / 5f), Math.max(0, (s.gTicks - el) / 6f)));
+		boolean sit = g.equals("sit") || g.equals("nap");
+		m.sitAmt += ((sit ? 1 : 0) - m.sitAmt) * Math.min(1, dt * 5);
+		m.napAmt += ((g.equals("nap") ? 1 : 0) - m.napAmt) * Math.min(1, dt * 3);
+		float sitA = smooth(m.sitAmt), napA = smooth(m.napAmt);
+
+		// G: the whole body about its feet
+		Vector3f gt = new Vector3f();                         // (local: x left, y up, z forward)
+		Quaternionf gq = new Quaternionf();
+		float sy = 1, sxz = 1;
+		if (!held) {
+			// breathing (deeper asleep) and a float's bob
+			float br = napA > 0.5f ? 0.03f : 0.014f, period = napA > 0.5f ? 90 : 60;
+			sy *= 1 + br * (float) Math.sin(t * 2 * Math.PI / period);
+			if (who.kind.equals("float") || who.kind.equals("fish")) gt.y += 0.05f * (float) Math.sin(t * 2 * Math.PI / 50);
+			// leaning into turns and runs
+			gq.rotateZ(clamp(m.yawRate * 0.05f, -7, 7) * D);
+			gq.rotateX(clamp(m.speed * 0.9f, -3, 5) * D);
+			// landing
+			float su = (t - m.squashAt) / 6f;
+			if (su >= 0 && su < 1) { float k = (1 - su) * (1 - su) * m.squashAmt; sy *= 1 - k; sxz *= 1 + k * 0.5f; }
+			// keeping up with the body (no floating behind)
+			Vec3 lag = lag(host, root, pt);
+			if (lag != null) {
+				Vector3f l = new Vector3f((float) lag.x, (float) lag.y, (float) lag.z);
+				new Quaternionf().rotationY(yaw * D).transform(l);    // (to local)
+				gt.add(l);
+			}
+		}
+		// sitting and napping
+		boolean legged = who.kind.equals("biped") || who.kind.equals("quad") || who.kind.equals("bird");
+		if (sitA > 0.001f) {
+			if (who.kind.equals("biped")) gt.y -= 0.38f * sitA;
+			else if (who.kind.equals("quad")) gt.y -= 0.12f * sitA + 0.18f * napA;
+			else gt.y -= 0.15f * sitA;
+		}
+		switch (g) {
+			case "hop" -> gt.y += 0.35f * (float) Math.sin(Math.PI * u);
+			case "cheer" -> gt.y += 0.18f * (float) Math.abs(Math.sin(u * Math.PI * 3)) * e;
+			case "spin" -> gq.rotateY((float) (2 * Math.PI) * smooth(u));
+			case "dance" -> { gq.rotateZ(8 * D * (float) Math.sin(t * 0.4) * e); gt.y += 0.07f * (float) Math.abs(Math.sin(t * 0.4)) * e; }
+			case "flinch" -> { gt.z -= 0.16f * e; gq.rotateX(-6 * D * e); }
+			case "shiver" -> { gt.x += 0.025f * (float) Math.sin(t * 9) * e; gt.z += 0.02f * (float) Math.sin(t * 11) * e; }
+			case "hug" -> gt.z += 0.15f * e;
+			case "lunge" -> gt.z += 0.45f * (float) Math.sin(Math.PI * u);
+			case "laugh" -> gt.y += 0.03f * (float) Math.abs(Math.sin(t * 1.6)) * e;
+			case "wag" -> { if (who.tail.isEmpty()) gq.rotateY(7 * D * (float) Math.sin(t * 1.0) * e); }
+			default -> {}
+		}
+		Vector3f feet = new Vector3f((float) hp.x, (float) hp.y, (float) hp.z);
+		Quaternionf ry = new Quaternionf().rotationY(-yaw * D);
+		Vector3f gw = ry.transform(new Vector3f(gt));
+		m.g = new Matrix4f().translation(feet).translate(gw).rotate(new Quaternionf(ry).mul(gq).mul(new Quaternionf(ry).conjugate()))
+			.rotate(ry).scale(sxz, sy, sxz).rotate(new Quaternionf(ry).conjugate()).translate(-feet.x, -feet.y, -feet.z);
+
+		// the head: looking, and the head's part of a gesture
+		if (who.head != null) {
+			Entity look = s.look >= 0 ? mc.level.getEntity(s.look) : s.gOther >= 0 && !g.isEmpty() ? mc.level.getEntity(s.gOther) : null;
+			if (look == null && mc.player != null && mc.player.distanceTo(host) < 5.5 && (s.flags & 4) == 0) look = mc.player;
+			float ty = 0, tp = 0;
+			Integer hid = m.byRole.get(who.head);
+			if (look != null && hid != null && mc.level.getEntity(hid) instanceof Display hd) {
+				Vec3 from = hd.getPosition(pt).add(0, 0.2, 0), to = look.getEyePosition(pt);
+				Vector3f d = new Vector3f((float) (to.x - from.x), (float) (to.y - from.y), (float) (to.z - from.z));
+				new Quaternionf().rotationY(yaw * D).transform(d);
+				ty = clamp((float) Math.toDegrees(Math.atan2(d.x, d.z)), -55, 55);
+				tp = clamp((float) -Math.toDegrees(Math.atan2(d.y, Math.sqrt(d.x * d.x + d.z * d.z))), -30, 30);
+				if (Math.abs(Math.toDegrees(Math.atan2(d.x, d.z))) > 110) { ty = 0; tp = 0; }
+			}
+			if (napA > 0.5f) { ty = 0; tp = 0; }
+			m.lookYaw += (ty - m.lookYaw) * Math.min(1, dt * 6);
+			m.lookPitch += (tp - m.lookPitch) * Math.min(1, dt * 6);
+			Quaternionf h = new Quaternionf().rotateY(m.lookYaw * D).rotateX(m.lookPitch * D);
+			switch (g) {
+				case "nod" -> h.rotateX(18 * D * (float) Math.sin(u * Math.PI * 4) * e);
+				case "shake" -> h.rotateY(25 * D * (float) Math.sin(u * Math.PI * 6) * e);
+				case "tilt", "lean" -> h.rotateZ(16 * D * e);
+				case "laugh" -> h.rotateX((-12 + 5 * (float) Math.sin(t * 1.6)) * D * e);
+				case "lookup" -> h.rotateX(-35 * D * e);
+				case "sniff" -> h.rotateX((22 + 6 * (float) Math.sin(t * 2.5)) * D * e);
+				case "scribble" -> h.rotateX(15 * D * e);
+				case "dance" -> h.rotateZ(10 * D * (float) Math.sin(t * 0.4) * e);
+				case "flinch" -> h.rotateX(-10 * D * e);
+				default -> {}
+			}
+			if (napA > 0.001f) h.rotateX(25 * D * napA);
+			m.rot.put(who.head, h);
+		}
+		// the body
+		if (who.body != null) {
+			Quaternionf q = new Quaternionf();
+			switch (g) {
+				case "bow" -> q.rotateX(35 * D * e);
+				case "laugh" -> q.rotateX(-8 * D * e);
+				case "hug" -> q.rotateX(8 * D * e);
+				case "lean" -> q.rotateZ(12 * D * e);
+				case "lunge" -> q.rotateX(15 * D * (float) Math.sin(Math.PI * u));
+				default -> {}
+			}
+			if (who.kind.equals("quad") && sitA > 0) q.rotateX(-22 * D * sitA * (1 - napA));
+			if (who.kind.equals("biped") && napA > 0) q.rotateX(10 * D * napA);
+			if (!isIdentity(q)) m.rot.put(who.body, q);
+		}
+		// arms (a quad's front legs)
+		boolean quad = who.kind.equals("quad");
+		Quaternionf ar = new Quaternionf(), al = new Quaternionf();
+		switch (g) {
+			case "wave" -> {
+				if (quad) ar.rotateX((-50 + 12 * (float) Math.sin(t * 0.9)) * D * e);
+				else ar.rotateZ((-140 + 20 * (float) Math.sin(t * 0.9)) * D * e);
+			}
+			case "cheer" -> { if (quad) { ar.rotateX(-40 * D * e); al.rotateX(-40 * D * e); } else { ar.rotateZ(-150 * D * e); al.rotateZ(150 * D * e); } }
+			case "dance" -> { if (!quad) { float k = (float) Math.sin(t * 0.4); ar.rotateZ(-(60 + 50 * k) * D * e); al.rotateZ((60 - 50 * k) * D * e); } }
+			case "hug" -> { ar.rotateX(-75 * D * e); al.rotateX(-75 * D * e); }
+			case "point" -> ar.rotateX(-90 * D * e);
+			case "swat" -> ar.rotateX(-100 * D * (float) Math.sin(Math.PI * u));
+			case "scribble" -> ar.rotateX(-55 * D * e).rotateY(10 * D * (float) Math.sin(t * 2) * e);
+			default -> {}
+		}
+		if (who.armr != null && !isIdentity(ar)) m.rot.put(who.armr, ar);
+		if (who.arml != null && !isIdentity(al)) m.rot.put(who.arml, al);
+		// legs: sitting
+		if (legged && sitA > 0.001f) {
+			if (who.kind.equals("biped") || who.kind.equals("bird")) for (String l : who.legs) m.rot.merge(l, new Quaternionf().rotateX(-80 * D * sitA), (a, c) -> a.mul(c));
+			else {
+				for (String l : who.back) m.rot.merge(l, new Quaternionf().rotateX(-70 * D * sitA), (a, c) -> a.mul(c));
+				if (napA > 0) for (String l : who.front) m.rot.merge(l, new Quaternionf().rotateX(-70 * D * napA), (a, c) -> a.mul(c));
+			}
+		}
+		// springs: tails, capes, hair, wings, fins (a tail wags on "wag")
+		for (var sp : who.springs.entrySet()) {
+			float[] st = m.spr.computeIfAbsent(sp.getKey(), k -> new float[4]);
+			float w0 = sp.getValue()[0], z = Math.max(0.1f, sp.getValue()[1] / 100f);
+			float swayT = clamp(-m.yawRate * 0.12f, -35, 35), swingT = clamp(-m.speed * 6f, -30, 20);
+			if (g.equals("wag") && who.tail.contains(sp.getKey())) swayT += 35 * (float) Math.sin(t * 1.4) * e;
+			if (g.equals("dance")) swayT += 15 * (float) Math.sin(t * 0.4) * e;
+			int n = dt > 0 ? (int) Math.ceil(dt / 0.01f) : 0;
+			float h = n > 0 ? dt / n : 0;
+			for (int i = 0; i < n; i++) {
+				st[1] += (-w0 * w0 * (st[0] - swayT) - 2 * z * w0 * st[1]) * h; st[0] += st[1] * h;
+				st[3] += (-w0 * w0 * (st[2] - swingT) - 2 * z * w0 * st[3]) * h; st[2] += st[3] * h;
+			}
+			st[0] = clamp(st[0], -60, 60); st[2] = clamp(st[2], -45, 45);
+			Quaternionf q = new Quaternionf().rotateY(st[0] * D).rotateX(st[2] * D);
+			m.rot.merge(sp.getKey(), q, (a, c) -> a.mul(c));
+		}
+		// tails with no spring of their own still wag
+		if (g.equals("wag")) for (String tl : who.tail) if (!who.springs.containsKey(tl)) m.rot.merge(tl, new Quaternionf().rotateY(35 * D * (float) Math.sin(t * 1.4) * e), (a, c) -> a.mul(c));
+		return true;
+	}
+
+	/** how far the model trails its body this frame (the host's lag minus the root part's), or null */
+	static Vec3 lag(Entity host, Display root, float pt) {
+		Vec3 goal = root.getInterpolation().hasActiveInterpolation() ? root.getInterpolation().target().position() : root.position();
+		Vec3 hostLag = host.getPosition(pt).subtract(host.position()), rootLag = root.getPosition(pt).subtract(goal);
+		Vec3 d = hostLag.subtract(rootLag);
+		double l = d.length();
+		if (l < 1e-4 || l > 2) return null;
+		return d;
+	}
+
+	static boolean isIdentity(Quaternionf q) { return Math.abs(q.w) > 0.99999f; }
+	static float smooth(float x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }
+	static float clamp(float v, float lo, float hi) { return Math.max(lo, Math.min(hi, v)); }
+	static float wrap(float a) { a %= 360; if (a > 180) a -= 360; if (a < -180) a += 360; return a; }
+}

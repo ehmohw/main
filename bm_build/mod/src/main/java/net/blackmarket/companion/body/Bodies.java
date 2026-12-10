@@ -239,8 +239,18 @@ public final class Bodies {
 			c.putInt("a", b.host.getId());
 			c.put("t", new IntArrayTag(t));
 			c.put("p", new IntArrayTag(pa));
+			// (3.4a: a roster follower's key and each part's role, in the order of p - the client's follower life moves its bones)
+			var who = net.blackmarket.companion.life.Roster.of(b.host);
+			String roles = "";
+			if (who != null) {
+				StringBuilder rs = new StringBuilder();
+				for (int id : pa) { Entity e = p.level().getEntity(id); String r = e == null ? null : net.blackmarket.companion.life.Roster.role(who, e); rs.append(r == null ? "" : r).append(','); }
+				roles = rs.toString();
+				c.putString("k", who.key);
+				c.putString("r", roles);
+			}
 			list.add(c);
-			key.append(b.host.getId()).append(Arrays.toString(t)).append(Arrays.toString(pa)).append(';');
+			key.append(b.host.getId()).append(Arrays.toString(t)).append(Arrays.toString(pa)).append(roles).append(';');
 		}
 		List<Integer> flat = new ArrayList<>();
 		for (int[] l : links) {

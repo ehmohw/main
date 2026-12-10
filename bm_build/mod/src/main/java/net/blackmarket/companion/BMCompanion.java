@@ -51,6 +51,7 @@ public class BMCompanion implements ModInitializer {
 		net.blackmarket.companion.body.Bodies.init();      // (3.2j: custom mobs are hit where their model is)
 		net.blackmarket.companion.body.Crew.init();        // (3.2r: your crew - the HUD's feed, your orders)
 		net.blackmarket.companion.body.FollowerAI.init();  // (3.2n: a follower is its own mob - its own AI, silent, never drawn)
+		net.blackmarket.companion.life.Life.init();        // (3.4a: follower life - reactions, idle life, scenes, petting, bond, fetching)
 		net.blackmarket.companion.boss.Fights.init();      // (3.2l: the hard bosses, harder - with the mod on the server)
 		net.blackmarket.companion.gear.Kit.init();         // (3.2l: the armour sets' tricks, pairs, trios and openings)
 		// Any server (a singleplayer world too): make sure the world has its own copy. A dedicated server already did this
@@ -92,6 +93,18 @@ public class BMCompanion implements ModInitializer {
 				.append(b.targets.size() == 1 && b.targets.get(0) == b.host ? "it" : b.targets.size() + " click box" + (b.targets.size() == 1 ? "" : "es"));
 			src.sendSuccess(() -> Component.literal(sb.toString()), false);
 			return near.size();
-		}))));
+		})).then(Commands.literal("life").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)))
+			// (3.4a, for tests and the curious: a player's roster followers - what each is doing, your bond - or a named scene, now)
+			.then(Commands.argument("player", net.minecraft.commands.arguments.EntityArgument.player()).executes(ctx -> {
+				var p = net.minecraft.commands.arguments.EntityArgument.getPlayer(ctx, "player");
+				String r = net.blackmarket.companion.life.Life.report(p);
+				ctx.getSource().sendSuccess(() -> Component.literal(r), false);
+				return 1;
+			}).then(Commands.literal("scene").then(Commands.argument("name", com.mojang.brigadier.arguments.StringArgumentType.word()).executes(ctx -> {
+				var p = net.minecraft.commands.arguments.EntityArgument.getPlayer(ctx, "player");
+				String r = net.blackmarket.companion.life.Life.scene(p, com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "name"));
+				ctx.getSource().sendSuccess(() -> Component.literal(r), false);
+				return r.startsWith("Playing") ? 1 : 0;
+			})))))));
 	}
 }

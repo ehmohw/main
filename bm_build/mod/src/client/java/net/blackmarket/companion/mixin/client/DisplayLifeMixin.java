@@ -1,0 +1,19 @@
+package net.blackmarket.companion.mixin.client;
+
+import net.blackmarket.companion.life.Anim;
+import net.minecraft.world.entity.Display;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+/** 3.4a: a roster follower's part is drawn bent by its life - its look, its springs, its gestures (life/Anim) */
+@Mixin(Display.class)
+public class DisplayLifeMixin {
+	@Inject(method = "renderState", at = @At("RETURN"), cancellable = true)
+	private void bm$life(CallbackInfoReturnable<Display.RenderState> cir) {
+		Display.RenderState rs = cir.getReturnValue();
+		Display.RenderState w = Anim.wrap((Display) (Object) this, rs);
+		if (w != rs) cir.setReturnValue(w);
+	}
+}

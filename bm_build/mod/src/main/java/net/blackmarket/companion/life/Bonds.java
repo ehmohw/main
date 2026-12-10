@@ -1,0 +1,101 @@
+package net.blackmarket.companion.life;
+
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.google.gson.reflect.TypeToken;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.world.level.storage.LevelResource;
+
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
+
+/**
+ * 3.4a: BOND AND MEMORY - what each follower remembers of you, kept with the world (data/bmcompanion_life.json): your bond
+ * (points: time together, pets, gifts, fights won - its level's name from the roster: New friends ... Kindred), the day you met,
+ * the gifts you've given (its favourite: the one it loved most, most often), the place you spend most of your time together
+ * (a 16-block square, by minutes spent standing about there), and how often you've petted it. Its lines draw on all of it.
+ */
+public final class Bonds {
+	private Bonds() {}
+
+	public static final class Memo {
+		public int pts;
+		public long met = -1;                  // (the world's day you met, as the mod first saw you together)
+		public long lastDay = -1;              // (the day its anniversary line was last said)
+		public int pets;
+		public Map<String, Integer> gifts = new HashMap<>();      // item -> how much it liked them all (love 3, like 1)
+		public Map<String, Integer> spots = new HashMap<>();      // "dim|cx|cz" -> minutes spent there together
+		public String lastSpot;                // (the square you were last in together - "back at your spot" only after time away)
+		public long awayFrom;                  // (the tick you left it)
+		public long lastPetGain, lastGiftGain, lastFightGain;
+	}
+
+	private static Map<String, Map<String, Memo>> data = new HashMap<>();     // player uuid -> follower key -> memo
+	private static Path file;
+	private static boolean dirty;
+	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
+
+	public static void load(MinecraftServer s) {
+		file = s.getWorldPath(LevelResource.ROOT).resolve("data").resolve("bmcompanion_life.json");
+		data = new HashMap<>();
+		try {
+			if (Files.exists(file)) {
+				Map<String, Map<String, Memo>> m = GSON.fromJson(Files.readString(file), new TypeToken<Map<String, Map<String, Memo>>>() {}.getType());
+				if (m != null) data = m;
+			}
+		} catch (Exception e) {
+			org.slf4j.LoggerFactory.getLogger("bmcompanion").warn("Black Market: follower memories didn't load: {}", e.toString());
+		}
+	}
+
+	public static void save() {
+		if (!dirty || file == null) return;
+		try {
+			Files.createDirectories(file.getParent());
+			Path tmp = file.resolveSibling(file.getFileName() + ".tmp");
+			Files.writeString(tmp, GSON.toJson(data));
+			Files.move(tmp, file, java.nio.file.StandardCopyOption.REPLACE_EXISTING, java.nio.file.StandardCopyOption.ATOMIC_MOVE);
+			dirty = false;
+		} catch (Exception e) {
+			org.slf4j.LoggerFactory.getLogger("bmcompanion").warn("Black Market: follower memories didn't save: {}", e.toString());
+		}
+	}
+
+	public static Memo of(UUID player, String key) {
+		dirty = true;
+		return data.computeIfAbsent(player.toString(), k -> new HashMap<>()).computeIfAbsent(key, k -> new Memo());
+	}
+
+	public static Memo peek(UUID player, String key) {
+		var m = data.get(player.toString());
+		return m == null ? null : m.get(key);
+	}
+
+	public static void touch() { dirty = true; }
+
+	/** add points; the new level's name if this crossed into one, else null */
+	public static String gain(UUID player, String key, int n) {
+		Memo m = of(player, key);
+		int before = Roster.bondLevel(m.pts);
+		m.pts = Math.max(0, m.pts + n);
+		int after = Roster.bondLevel(m.pts);
+		return after > before ? Roster.bondName(m.pts) : null;
+	}
+
+	/** its favourite gift (the item it liked most, all told), or null */
+	public static String favourite(Memo m) {
+		String best = null; int n = 0;
+		for (var e : m.gifts.entrySet()) if (e.getValue() > n) { n = e.getValue(); best = e.getKey(); }
+		return best;
+	}
+
+	/** its favourite place with you: the square you've stood about in longest (5 minutes at least), or null */
+	public static String spot(Memo m) {
+		String best = null; int n = 4;
+		for (var e : m.spots.entrySet()) if (e.getValue() > n) { n = e.getValue(); best = e.getKey(); }
+		return best;
+	}
+}

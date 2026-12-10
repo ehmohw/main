@@ -1,0 +1,414 @@
+package net.blackmarket.companion.life;
+
+import net.blackmarket.companion.Followers;
+import net.blackmarket.companion.body.Crew;
+import net.blackmarket.companion.net.BmPayload;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.TamableAnimal;
+import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.scores.Objective;
+
+import java.util.ArrayList;
+import java.util.EnumSet;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import java.util.WeakHashMap;
+import java.util.concurrent.ThreadLocalRandom;
+
+/**
+ * 3.4a: FOLLOWER LIFE - the server's half (the client's, life/ClientLife and life/Anim, is how they move and how they're heard).
+ * For the roster's followers (the prominent ones: phase299), out with their owner:
+ *   REACTIONS     thunder, you hurt, you nearly dead, a big kill, the rain coming on, the cold, a jukebox playing near (they
+ *                 dance), you going to bed (they settle by you, and say good morning) - each in their own words and ways.
+ *   IDLE LIFE     standing about with you (8 s still, no fight): they wander a little, sit on stairs and slabs, nap in the sun,
+ *                 say what's on their minds - and play out little scenes together, two or three of them (life/Scenes).
+ *   PETTING       sneak + right-click one with an empty hand: it leans in, its own way. With something in hand: a GIFT - its
+ *                 favourite, something it likes, something it hates, or (food or flowers) something it's polite about.
+ *   EMOTES        the Partner Wheel's emote ring (wave, cheer, dance, sit with me, come here): they answer.
+ *   BOND          time, pets, gifts and fights grow your bond (life/Bonds) - and they remember: the day you met, your
+ *                 favourite place together, their favourite gift.
+ *   FETCHING      what drops in a fight or a dig, out of your reach, one of them brings you (not what you throw away).
+ * Every line goes through Speech (a bubble and blips on a modded client, chat on a vanilla one); every move is a gesture the
+ * client plays on the follower's own bones ({screen:"lifeg"}); every face is the pack's own (bm.fxe / bm.fxt, phase95).
+ */
+public final class Life {
+	private Life() {}
+
+	static final int RATE = 5;                     // (ticks between thinks)
+	static final double NEAR = 48;
+
+	/** one follower's life */
+	static final class S {
+		final TamableAnimal f; Roster.F r; ServerPlayer owner;
+		int lastSay = -10000, lookId = -1, lookUntil, flags, sentFlags = -1, sentLook = -2;
+		String act = "";                           // ("", "wander", "seat", "nap", "dance", "bed", "fetch", "scene", "sitwith", "come")
+		int actUntil;
+		Vec3 moveTo; Entity moveToE; double moveDist = 1.2, speed = 0.8; boolean arrived;
+		ItemEntity fetching; ItemStack carried = ItemStack.EMPTY; int carriedAt;
+		Scenes.Run scene;
+		int lastGesture, stage;
+		S(TamableAnimal f) { this.f = f; }
+	}
+
+	/** one owner's */
+	static final class P {
+		Vec3 lastPos = Vec3.ZERO; int idleSince, lastHurtSay = -10000, lastLowSay = -10000, lastColdSay = -10000, lastChatter, lastScene = -10000,
+			lastThunder = -10000, lastDance = -10000, lastEmote = -10000, wokeAt = -1;
+		boolean wasRaining, wasLow, sleeping, jukebox, cold;
+		final java.util.Set<Integer> seen = new java.util.HashSet<>();
+		boolean fetch = true; int chatter = 1;    // (the player's own settings: fetching on, chatter 0 quiet / 1 some / 2 lots)
+		final Map<String, Integer> sceneAt = new HashMap<>();
+		long day = -1;
+	}
+
+	static final Map<TamableAnimal, S> STATES = new WeakHashMap<>();
+	static final Map<UUID, P> PLAYERS = new HashMap<>();
+	static final List<ItemStack> SPILL = new ArrayList<>();
+	static MinecraftServer server;
+	static int now;
+
+	public static void init() {
+		ServerLifecycleEvents.SERVER_STARTED.register(s -> { server = s; Roster.load(s); Bonds.load(s); });
+		ServerLifecycleEvents.END_DATA_PACK_RELOAD.register((s, rm, ok) -> { Roster.load(s); for (ServerPlayer p : s.getPlayerList().getPlayers()) sendRoster(p); });
+		ServerLifecycleEvents.SERVER_STOPPING.register(s -> { for (S st : STATES.values()) drop(st); Bonds.save(); });
+		net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.JOIN.register((h, sender, s) -> s.execute(() -> sendRoster(h.getPlayer())));
+		ServerTickEvents.END_SERVER_TICK.register(s -> {
+			now = s.getTickCount();
+			if (now % RATE == 0 && Roster.ready()) try { tick(s); } catch (Exception e) { org.slf4j.LoggerFactory.getLogger("bmcompanion").warn("follower life", e); }
+			if (now % 6000 == 0) Bonds.save();
+		});
+		Reactions.init();
+		Touch.init();
+	}
+
+	/** the client's half of the roster (bodies, bones, voices) */
+	static void sendRoster(ServerPlayer p) {
+		if (!Roster.ready() || !ServerPlayNetworking.canSend(p, BmPayload.ToClient.TYPE)) return;
+		CompoundTag t = new CompoundTag();
+		t.putString("screen", "liferoster");
+		t.putString("j", Roster.forClient);
+		ServerPlayNetworking.send(p, new BmPayload.ToClient(t));
+	}
+
+	public static P player(ServerPlayer p) { return PLAYERS.computeIfAbsent(p.getUUID(), u -> new P()); }
+
+	/** a roster follower's life, if it is one (and owned) */
+	static S state(TamableAnimal f) {
+		S s = STATES.get(f);
+		if (s == null) {
+			Roster.F r = Roster.of(f);
+			if (r == null) return null;
+			s = new S(f); s.r = r;
+			STATES.put(f, s);
+		}
+		return s;
+	}
+
+	/** the roster followers out with p (near them, theirs) */
+	static List<S> crew(ServerPlayer p) {
+		List<S> out = new ArrayList<>();
+		if (!(p.level() instanceof ServerLevel level)) return out;
+		for (TamableAnimal f : level.getEntitiesOfClass(TamableAnimal.class, p.getBoundingBox().inflate(NEAR), Followers::isPackFollower)) {
+			if (f.getOwner() != p || !f.isAlive()) continue;
+			S s = state(f);
+			if (s != null) { s.owner = p; out.add(s); }
+		}
+		return out;
+	}
+
+	static void tick(MinecraftServer s) {
+		for (ServerPlayer p : s.getPlayerList().getPlayers()) {
+			P pp = player(p);
+			List<S> crew = crew(p);
+			if (p.position().distanceToSqr(pp.lastPos) > 0.8 * 0.8 || p.isSprinting() || p.isFallFlying()) { pp.idleSince = now; pp.lastPos = p.position(); }
+			boolean fight = p.tickCount - p.getLastHurtByMobTimestamp() < 100 || p.tickCount - p.getLastHurtMobTimestamp() < 100;
+			for (S st : crew) if (st.f.getTarget() != null) fight = true;
+			for (S st : crew) think(st, p, pp, crew, fight);
+			if (!crew.isEmpty()) {
+				Reactions.tick(p, pp, crew, fight);
+				Idle.tick(p, pp, crew, fight);
+				Fetch.tick(p, pp, crew, fight);
+				Scenes.tick(p, pp, crew, fight);
+				Memory.tick(p, pp, crew);
+			}
+			states(p);
+		}
+		// (a follower gone - fainted, sent home, unloaded - drops what it carried where it was)
+		STATES.entrySet().removeIf(e -> {
+			S st = e.getValue();
+			if (e.getKey().isRemoved() || !e.getKey().isAlive()) { drop(st); return true; }
+			return false;
+		});
+	}
+
+	/** the follower's own state, each think: its flags for the client, its activity ending on time */
+	static void think(S st, ServerPlayer p, P pp, List<S> crew, boolean fight) {
+		TamableAnimal f = st.f;
+		int fl = 0;
+		if (f.isOrderedToSit() || f.isInSittingPose()) fl |= 1;
+		if (f.isPassenger()) fl |= 2;
+		if (st.act.equals("nap") || st.act.equals("bed") || f.entityTags().contains("bm.cdl")) fl |= 4;
+		if (f.getTarget() != null) fl |= 8;
+		if (f.isInWater()) fl |= 16;
+		if (f.isNoAi()) fl |= 32;
+		st.flags = fl;
+		if (f.getTarget() != null) { st.lookId = f.getTarget().getId(); st.lookUntil = now + 20; }
+		else if (st.lookUntil < now) st.lookId = -1;
+		if (!st.act.isEmpty() && (fight || busy(st) || (st.actUntil > 0 && now > st.actUntil))) end(st);
+	}
+
+	/** it can't do anything of its own now: sitting by your order, riding, held at a post, in the pack's own moment */
+	static boolean busy(S st) {
+		TamableAnimal f = st.f;
+		return f.isOrderedToSit() || f.isPassenger() || f.isNoAi() || Crew.post(f) != null || f.entityTags().contains("bm.cdl");
+	}
+
+	static boolean free(S st) { return st.act.isEmpty() && !busy(st) && st.f.getTarget() == null; }
+
+	/** stop what it's doing (its gesture too) */
+	static void end(S st) {
+		if (st.act.equals("fetch")) drop(st);
+		if (st.scene != null) { Scenes.Run r = st.scene; st.scene = null; r.abort(); }
+		boolean held = st.act.equals("seat") || st.act.equals("nap") || st.act.equals("dance") || st.act.equals("bed") || st.act.equals("sitwith");
+		st.act = ""; st.actUntil = 0; st.fetching = null; st.moveTo = null; st.moveToE = null; st.arrived = false;
+		if (held) gesture(st.f, "stop", 0, -1);
+	}
+
+	static void begin(S st, String act, int ticks) { st.stage = 0; st.act = act; st.actUntil = ticks > 0 ? now + ticks : 0; st.arrived = false; }
+
+	static void go(S st, Vec3 to, double dist, double speed) { st.moveTo = to; st.moveToE = null; st.moveDist = dist; st.speed = speed; st.arrived = false; }
+
+	static void go(S st, Entity to, double dist, double speed) { st.moveToE = to; st.moveTo = to.position(); st.moveDist = dist; st.speed = speed; st.arrived = false; }
+
+	/** what's carried goes back on the ground (a fetch cut short) */
+	static void drop(S st) {
+		if (st.carried.isEmpty()) return;
+		ItemStack it = st.carried; st.carried = ItemStack.EMPTY;
+		if (st.f.level() instanceof ServerLevel level && !st.f.isRemoved()) {
+			ItemEntity e = new ItemEntity(level, st.f.getX(), st.f.getY() + 0.3, st.f.getZ(), it);
+			e.setDefaultPickUpDelay();
+			level.addFreshEntity(e);
+		} else if (st.owner != null && !st.owner.isRemoved()) {
+			if (!st.owner.getInventory().add(it)) give(st.owner, it);
+		}
+		carry(st.f, ItemStack.EMPTY);
+	}
+
+	// ------------------------------------------------------------------------------------------------ to the clients
+
+	/** the flags and look targets of the roster followers near p, when they've changed */
+	static final Map<UUID, String> SENT = new HashMap<>();
+	static void states(ServerPlayer p) {
+		if (!ServerPlayNetworking.canSend(p, BmPayload.ToClient.TYPE) || now % 10 != 0) return;
+		ListTag l = new ListTag();
+		StringBuilder key = new StringBuilder();
+		for (S st : STATES.values()) {
+			if (st.f.level() != p.level() || st.f.distanceToSqr(p) > NEAR * NEAR) continue;
+			CompoundTag c = new CompoundTag();
+			c.putInt("a", st.f.getId()); c.putInt("s", st.flags); c.putInt("l", st.lookId); c.putString("k", st.r.key);
+			l.add(c);
+			key.append(st.f.getId()).append(':').append(st.flags).append(':').append(st.lookId).append(';');
+		}
+		String k = key.toString();
+		if (k.equals(SENT.get(p.getUUID()))) return;
+		SENT.put(p.getUUID(), k);
+		CompoundTag t = new CompoundTag();
+		t.putString("screen", "life");
+		t.put("f", l);
+		ServerPlayNetworking.send(p, new BmPayload.ToClient(t));
+	}
+
+	/** a move the follower makes on its own bones (the client's Anim): wave, nod, cheer, sit, nap ... ("stop": back to normal) */
+	public static void gesture(Entity host, String g, int ticks, int other) {
+		if (host.level().getServer() == null) return;
+		CompoundTag t = new CompoundTag();
+		t.putString("screen", "lifeg");
+		t.putInt("a", host.getId()); t.putString("g", g); t.putInt("t", ticks); t.putInt("o", other);
+		for (ServerPlayer p : host.level().getServer().getPlayerList().getPlayers())
+			if (p.level() == host.level() && p.distanceTo(host) < NEAR && ServerPlayNetworking.canSend(p, BmPayload.ToClient.TYPE))
+				ServerPlayNetworking.send(p, new BmPayload.ToClient(t));
+		S st = host instanceof TamableAnimal ta ? STATES.get(ta) : null;
+		if (st != null) st.lastGesture = now;
+	}
+
+	/** what it carries in its mouth or hands, for the client to draw (empty: nothing) */
+	static void carry(Entity host, ItemStack it) {
+		if (host.level().getServer() == null) return;
+		CompoundTag t = new CompoundTag();
+		t.putString("screen", "lifec");
+		t.putInt("a", host.getId());
+		t.putString("i", it.isEmpty() ? "" : BuiltInRegistries.ITEM.getKey(it.getItem()).toString());
+		for (ServerPlayer p : host.level().getServer().getPlayerList().getPlayers())
+			if (p.level() == host.level() && p.distanceTo(host) < NEAR && ServerPlayNetworking.canSend(p, BmPayload.ToClient.TYPE))
+				ServerPlayNetworking.send(p, new BmPayload.ToClient(t));
+	}
+
+	/** one of the pack's faces, by mood (its nearest expression), for ticks */
+	static final Map<String, String[]> MOODS = Map.of(
+		"happy", new String[] { "happy", "grin", "smile", "wink", "proud" },
+		"surprised", new String[] { "surprised", "alert", "tsk", "shock" },
+		"sad", new String[] { "sad", "hurt" },
+		"sleepy", new String[] { "sleepy", "tired", "blink" },
+		"angry", new String[] { "angry", "serious", "huff", "hiss" },
+		"blush", new String[] { "blush", "happy", "wink" },
+		"love", new String[] { "blush", "happy", "wink" });
+	public static void face(Entity host, Roster.F r, String mood, int ticks) {
+		if (r.exprs.isEmpty() || host.level().getServer() == null) return;
+		int idx = -1;
+		for (String m : MOODS.getOrDefault(mood, new String[] { mood })) { idx = r.exprs.indexOf(m); if (idx >= 0) break; }
+		if (idx < 0) return;
+		var sb = host.level().getServer().getScoreboard();
+		Objective e = sb.getObjective("bm.fxe"), t = sb.getObjective("bm.fxt");
+		if (e == null || t == null) return;
+		sb.getOrCreatePlayerScore(host, e).set(idx + 1);
+		sb.getOrCreatePlayerScore(host, t).set(ticks);
+	}
+
+	/** a line of its own, for a moment (none if it has said something in the last few seconds, unless it must) */
+	static boolean say(S st, String moment, Map<String, String> fill, boolean must) {
+		if (!must && now - st.lastSay < 80) return false;
+		Map<String, String> f = new HashMap<>();
+		if (st.owner != null) f.put("you", st.owner.getName().getString());
+		if (fill != null) f.putAll(fill);
+		String line = Speech.pick(st.r, moment, f);
+		if (line == null) return false;
+		st.lastSay = now;
+		Speech.say(st.f, st.r, line, st.owner);
+		return true;
+	}
+
+	static void sayText(S st, String text) {
+		st.lastSay = now;
+		Speech.say(st.f, st.r, text, st.owner);
+	}
+
+	/** a command at the follower (particles, sounds), as the server, quietly */
+	static void at(Entity e, String cmd) {
+		MinecraftServer s = e.level().getServer();
+		if (s == null || !(e.level() instanceof ServerLevel level)) return;
+		var src = s.createCommandSourceStack().withSuppressedOutput().withPermission(net.minecraft.server.permissions.LevelBasedPermissionSet.OWNER)
+			.withLevel(level).withPosition(e.position()).withEntity(e);
+		try { s.getCommands().performPrefixedCommand(src, cmd); } catch (Exception ignored) {}
+	}
+
+	static void particles(Entity e, String particle, int n) {
+		double h = e.getBbHeight() + 0.3;
+		at(e, String.format(java.util.Locale.ROOT, "particle %s ~ ~%.2f ~ 0.3 0.25 0.3 0.02 %d", particle, h, n));
+	}
+
+	/** onto the ground at p's feet (their inventory full) */
+	static void give(ServerPlayer p, ItemStack it) {
+		ItemEntity e = new ItemEntity(p.level(), p.getX(), p.getY() + 0.2, p.getZ(), it);
+		e.setNoPickUpDelay();
+		p.level().addFreshEntity(e);
+	}
+
+	static S pick(List<S> l) { return l.isEmpty() ? null : l.get(ThreadLocalRandom.current().nextInt(l.size())); }
+
+	static boolean chance(double p) { return ThreadLocalRandom.current().nextDouble() < p; }
+
+	// ------------------------------------------------------------------------------------------------ walking about
+
+	/** where life sends it: a goal of the follower's own (FollowerAI puts it in, before following you) */
+	public static final class Walk extends Goal {
+		final TamableAnimal f;
+		public Walk(TamableAnimal f) { this.f = f; setFlags(EnumSet.of(Flag.MOVE)); }
+		S st() { return STATES.get(f); }
+		@Override public boolean canUse() {
+			S st = st();
+			return st != null && st.moveTo != null && !busy(st) && f.getTarget() == null && f.getOwner() != null && f.distanceToSqr(f.getOwner()) < 24 * 24;
+		}
+		@Override public boolean canContinueToUse() { return canUse(); }
+		@Override public void tick() {
+			S st = st();
+			if (st == null || st.moveTo == null) return;
+			if (st.moveToE != null) {
+				if (!st.moveToE.isAlive() || st.moveToE.isRemoved()) { st.moveTo = null; st.moveToE = null; return; }
+				st.moveTo = st.moveToE.position();
+			}
+			if (f.position().distanceToSqr(st.moveTo) <= st.moveDist * st.moveDist) {
+				st.arrived = true; st.moveTo = null; f.getNavigation().stop();
+				if (st.moveToE != null) f.getLookControl().setLookAt(st.moveToE, 30, 30);
+				st.moveToE = null;
+				return;
+			}
+			if (f.tickCount % 10 == 0 || f.getNavigation().isDone()) f.getNavigation().moveTo(st.moveTo.x, st.moveTo.y, st.moveTo.z, st.speed);
+		}
+		@Override public void stop() { f.getNavigation().stop(); }
+	}
+
+	// ------------------------------------------------------------------------------------------------ the player's own settings
+
+	public static void options(ServerPlayer p, CompoundTag t) {
+		P pp = player(p);
+		pp.fetch = t.getIntOr("fetch", 1) != 0;
+		pp.chatter = Math.max(0, Math.min(2, t.getIntOr("chatter", 1)));
+	}
+
+	/** the emote ring: you wave, cheer, dance, sit or call - they answer */
+	public static void emote(ServerPlayer p, String e) {
+		P pp = player(p);
+		if (now - pp.lastEmote < 20) return;
+		pp.lastEmote = now;
+		List<S> crew = crew(p);
+		crew.removeIf(st -> busy(st) || st.f.getTarget() != null || st.f.distanceTo(p) > 16);
+		if (crew.isEmpty()) { p.sendOverlayMessage(net.minecraft.network.chat.Component.literal("Nobody's near enough to see.")); return; }
+		S talker = pick(crew);
+		for (S st : crew) {
+			if (st.scene != null || !st.act.isEmpty()) end(st);
+			st.lookId = p.getId(); st.lookUntil = now + 60;
+			switch (e) {
+				case "wave" -> { gesture(st.f, "wave", 30, p.getId()); face(st.f, st.r, "happy", 40); }
+				case "cheer" -> { gesture(st.f, "cheer", 30, p.getId()); face(st.f, st.r, "happy", 40); particles(st.f, "minecraft:happy_villager", 6); }
+				case "dance" -> { begin(st, "dance", 240); gesture(st.f, "dance", 240, -1); face(st.f, st.r, "happy", 120); }
+				case "sit" -> { begin(st, "sitwith", 0); go(st, p, 1.8, 0.8); gesture(st.f, "sit", 6000, p.getId()); }
+				case "come" -> { go(st, p, 1.4, 1.0); begin(st, "come", 120); }
+				default -> {}
+			}
+			Bonds.Memo m = Bonds.of(p.getUUID(), st.r.key);
+			if (now - m.lastFightGain > 1200) { m.lastFightGain = now; Memory.gain(st, 1); }
+		}
+		String moment = switch (e) { case "wave", "come" -> "wave"; case "cheer" -> "cheer"; case "dance" -> "dance"; case "sit" -> "seat"; default -> null; };
+		if (moment != null && talker != null) say(talker, moment, null, true);
+		if (e.equals("dance")) particles(talker.f, "minecraft:note", 6);
+	}
+
+	// ------------------------------------------------------------------------------------------------ /bmcompanion life (tests)
+
+	/** p's roster followers out with them: what each is doing, and your bond */
+	public static String report(ServerPlayer p) {
+		if (!Roster.ready()) return "Follower life: the roster isn't loaded (is the pack 3.4a or newer?)";
+		StringBuilder sb = new StringBuilder("Follower life for " + p.getName().getString() + ":");
+		P pp = player(p);
+		sb.append(" idle ").append((now - pp.idleSince) / 20).append("s, fetch ").append(pp.fetch ? "on" : "off").append(", chatter ").append(pp.chatter);
+		for (S st : crew(p)) {
+			Bonds.Memo m = Bonds.of(p.getUUID(), st.r.key);
+			sb.append("\n  ").append(st.r.key).append(": ").append(st.act.isEmpty() ? "-" : st.act)
+				.append(st.scene != null ? " [" + st.scene.name + "]" : "").append(" flags ").append(st.flags)
+				.append(", bond ").append(m.pts).append(" (").append(Roster.bondName(m.pts)).append("), pets ").append(m.pets)
+				.append(st.carried.isEmpty() ? "" : ", carrying " + BuiltInRegistries.ITEM.getKey(st.carried.getItem()));
+		}
+		return sb.toString();
+	}
+
+	public static String scene(ServerPlayer p, String name) {
+		String why = Scenes.force(p, name);
+		return why == null ? "Playing " + name : "Can't play " + name + ": " + why;
+	}
+}

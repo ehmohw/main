@@ -81,12 +81,16 @@ public class BMCompanionClient implements ClientModInitializer {
 		net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry.attachElementBefore(
 			net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements.CHAT, Identifier.fromNamespaceAndPath("bmcompanion", "crew"),
 			net.blackmarket.companion.menu.CrewHud::draw);
+		net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry.attachElementBefore(
+			net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements.CHAT, Identifier.fromNamespaceAndPath("bmcompanion", "bubbles"),
+			net.blackmarket.companion.life.Bubbles::draw);      // (3.4a: what your followers say, over their heads)
 		// (the mod's own screens: what the server end sends them)
 		ClientPlayNetworking.registerGlobalReceiver(BmPayload.ToClient.TYPE, (msg, ctx) -> ctx.client().execute(() -> {
 			var t = msg.tag();
 			String kind = t.getStringOr("screen", "");
 			var sc = ctx.client().gui.screen();
-			if (kind.equals("bodies")) { net.blackmarket.companion.body.ClientBodies.update(t); return; }      // (3.2j: custom mobs' bodies, for your crosshair)
+			if (kind.equals("bodies")) { net.blackmarket.companion.body.ClientBodies.update(t); net.blackmarket.companion.life.ClientLife.bodies(t); return; }
+			if (net.blackmarket.companion.life.ClientLife.handle(kind, t)) return;      // (3.4a: follower life - their states, gestures, lines)      // (3.2j: custom mobs' bodies, for your crosshair)
 			if (kind.equals("warn")) { net.blackmarket.companion.boss.Warnings.update(t); return; }      // (3.2l: the hard bosses' hazards, drawn)
 			if (kind.equals("tradebank")) { net.blackmarket.companion.menu.TradeBank.update(t); return; }      // (3.2j: the trade screen's bank marks)
 			if (kind.equals("crew")) { net.blackmarket.companion.menu.CrewHud.update(t); return; }      // (3.2r: your followers, for the HUD)
@@ -116,7 +120,7 @@ public class BMCompanionClient implements ClientModInitializer {
 			lines.add(net.minecraft.network.chat.Component.literal("With the companion mod (full set):").withStyle(net.minecraft.ChatFormatting.LIGHT_PURPLE));
 			for (String l : d) if (!l.isEmpty()) lines.add(net.minecraft.network.chat.Component.literal(" " + l).withStyle(net.minecraft.ChatFormatting.LIGHT_PURPLE));
 		});
-		net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents.DISCONNECT.register((h, mc) -> { net.blackmarket.companion.body.ClientBodies.clear(); net.blackmarket.companion.boss.Warnings.clear(); net.blackmarket.companion.menu.CrewHud.clear(); });
+		net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents.DISCONNECT.register((h, mc) -> { net.blackmarket.companion.body.ClientBodies.clear(); net.blackmarket.companion.boss.Warnings.clear(); net.blackmarket.companion.menu.CrewHud.clear(); net.blackmarket.companion.life.ClientLife.clear(); });
 		// (3.2l: the classic menus get a way back - the owner: "if you switch it to the classic datapack UI, you can't switch it back")
 		net.fabricmc.fabric.api.client.screen.v1.ScreenEvents.AFTER_INIT.register((mc, screen, sw, sh) -> {
 			if (screen instanceof net.blackmarket.companion.menu.ClassicScreen cs)

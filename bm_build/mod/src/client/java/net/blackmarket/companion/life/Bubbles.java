@@ -1,0 +1,192 @@
+package net.blackmarket.companion.life;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.FormattedCharSequence;
+import net.minecraft.world.entity.Display;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ThreadLocalRandom;
+
+/**
+ * 3.4a: SPEECH BUBBLES AND VOICES. A follower's line types out in a bubble over its head (its colour round the edge; a doing,
+ * in brackets, in grey italics), with its voice as it types - a blip a letter or two (a talker), or its call once (an animal:
+ * Bender's woof, Nia's mew). Behind a wall the bubble shows faintly; far off it fades. Each is its own setting (Follower Life:
+ * Speech bubbles, Voice blips), and lines can go in chat as well, or instead. What it carries home on a fetch shows by its head.
+ */
+public final class Bubbles {
+	private Bubbles() {}
+
+	static final class Line {
+		final int host; final String key, text; final long at; int typed; long lastBlip;
+		Line(int host, String key, String text) { this.host = host; this.key = key; this.text = text; this.at = System.currentTimeMillis(); }
+		long life() { return (long) (text.length() / CPS * 1000) + 2600 + text.length() * 40L; }
+	}
+
+	static final float CPS = 38;
+	static final Map<Integer, Line> LINES = new HashMap<>();
+
+	public static void say(int host, String key, String text) {
+		if (text.isBlank()) return;
+		LifeSettings.read();
+		var mc = Minecraft.getInstance();
+		ClientLife.Who w = ClientLife.ROSTER.get(key);
+		if (LifeSettings.inChat() && mc.player != null) mc.player.sendSystemMessage(ClientLife.chatLine(w, key, text));
+		Line l = new Line(host, key, text);
+		LINES.put(host, l);
+		if (LifeSettings.blips && w != null && !w.each) blip(mc, host, w);        // (an animal: its call, once)
+	}
+
+	public static void clear() { LINES.clear(); }
+
+	static void blip(Minecraft mc, int host, ClientLife.Who w) {
+		if (mc.level == null || w.voice.isEmpty()) return;
+		Entity e = mc.level.getEntity(host);
+		if (e == null) return;
+		SoundEvent se = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(w.voice));
+		if (se == null) return;
+		float p = w.pitch * (1 + (ThreadLocalRandom.current().nextFloat() * 2 - 1) * w.wobble);
+		mc.level.playLocalSound(e.getX(), e.getY() + e.getBbHeight(), e.getZ(), se, SoundSource.NEUTRAL, w.each ? 0.32f : 0.6f, p, false);
+	}
+
+	/** the HUD layer: each bubble at its follower's head */
+	public static void draw(GuiGraphicsExtractor g) {
+		var mc = Minecraft.getInstance();
+		if (mc.level == null || mc.player == null) { if (mc.level == null) LINES.clear(); return; }
+		LifeSettings.read();
+		long now = System.currentTimeMillis();
+		LINES.values().removeIf(l -> now - l.at > l.life() || mc.level.getEntity(l.host) == null);
+		float pt = g.partialTicks();
+		var cam = mc.gameRenderer.mainCamera();
+		Vec3 eye = cam.position();
+		// what they carry home
+		for (var en : ClientLife.STATES.entrySet()) {
+			if (en.getValue().carried.isEmpty()) continue;
+			Entity h = mc.level.getEntity(en.getKey());
+			if (h == null) continue;
+			Vec3 at = mouth(mc, en.getKey(), h, pt);
+			int[] xy = screen(mc, g, eye, at);
+			if (xy == null) continue;
+			double dist = eye.distanceTo(at);
+			float sc = (float) Math.max(0.35, Math.min(1.2, 6 / Math.max(1, dist)));
+			g.pose().pushMatrix();
+			g.pose().translate(xy[0], xy[1]);
+			g.pose().scale(sc, sc);
+			g.item(en.getValue().carried, -8, -8);
+			g.pose().popMatrix();
+		}
+		if (!LifeSettings.bubbles) {          // (blips alone, with no bubble: they still type, unseen)
+			for (Line l : LINES.values()) type(mc, l, now);
+			return;
+		}
+		for (Line l : LINES.values()) {
+			Entity h = mc.level.getEntity(l.host);
+			type(mc, l, now);
+			Vec3 at = top(mc, l.host, h, pt);
+			double dist = eye.distanceTo(at);
+			if (dist > 28) continue;
+			int[] xy = screen(mc, g, eye, at);
+			if (xy == null) continue;
+			float alpha = (float) Math.min(1, Math.max(0, (28 - dist) / 8));
+			long left = l.at + l.life() - now;
+			if (left < 400) alpha *= left / 400f;
+			var hit = mc.level.clip(new ClipContext(eye, at, ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, mc.player));
+			if (hit.getType() == HitResult.Type.BLOCK && hit.getLocation().distanceTo(eye) < dist - 0.5) alpha *= 0.35f;
+			if (alpha < 0.03f) continue;
+			ClientLife.Who w = ClientLife.ROSTER.get(l.key);
+			int col = w != null ? w.col : 0xFFFFFF;
+			boolean doing = l.text.startsWith("(");
+			String shown = l.text.substring(0, Math.min(l.text.length(), l.typed));
+			Component c = Component.literal(shown).withStyle(s -> s.withItalic(doing).withColor(doing ? 0xB8B8C0 : 0xF4F4F4));
+			int wrap = 150;
+			List<FormattedCharSequence> rows = mc.font.split(Component.literal(l.text).withStyle(s -> s.withItalic(doing)), wrap);
+			List<FormattedCharSequence> typedRows = mc.font.split(c, wrap);
+			int bw = 0;
+			for (FormattedCharSequence r : rows) bw = Math.max(bw, mc.font.width(r));
+			int bh = rows.size() * 10;
+			float sc = (float) Math.max(0.6, Math.min(1, 9 / Math.max(1, dist)));
+			g.pose().pushMatrix();
+			g.pose().translate(xy[0], xy[1]);
+			g.pose().scale(sc, sc);
+			int x0 = -bw / 2 - 5, y0 = -bh - 14, x1 = bw / 2 + 5, y1 = -6;
+			int a = (int) (alpha * 0xD0) << 24, ab = (int) (alpha * 0xFF) << 24;
+			g.fill(x0, y0, x1, y1, a | 0x14121C);
+			g.outline(x0, y0, x1 - x0, y1 - y0, ab | (col & 0xFFFFFF));
+			// (the tail, toward its head)
+			for (int i = 0; i < 4; i++) g.fill(-3 + i, y1 + i, 4 - i, y1 + i + 1, ab | (col & 0xFFFFFF));
+			// (its name, small, on the edge)
+			String name = w != null ? w.name : l.key;
+			g.pose().pushMatrix();
+			g.pose().translate(x0 + 4, y0 - 4);
+			g.pose().scale(0.6f, 0.6f);
+			int nw = mc.font.width(name);
+			g.fill(-2, -1, nw + 2, 9, a | 0x14121C);
+			g.text(mc.font, name, 0, 0, ab | (col & 0xFFFFFF), false);
+			g.pose().popMatrix();
+			int y = y0 + 4;
+			for (FormattedCharSequence r : typedRows) { g.text(mc.font, r, -bw / 2, y, ab | 0xFFFFFF, false); y += 10; }
+			g.pose().popMatrix();
+		}
+	}
+
+	/** reveal letters on time, blipping as it goes (a talker's voice) */
+	static void type(Minecraft mc, Line l, long now) {
+		int want = (int) Math.min(l.text.length(), (now - l.at) / 1000f * CPS);
+		if (want <= l.typed) return;
+		ClientLife.Who w = ClientLife.ROSTER.get(l.key);
+		boolean voice = LifeSettings.blips && w != null && w.each && !l.text.startsWith("(");
+		for (int i = l.typed; i < want; i++) {
+			char ch = l.text.charAt(i);
+			if (voice && Character.isLetterOrDigit(ch) && i % 2 == 0 && now - l.lastBlip > 55) { l.lastBlip = now; blip(mc, l.host, w); }
+		}
+		l.typed = want;
+	}
+
+	/** over its head (its model's top: the highest of its parts, or its body's top) */
+	static Vec3 top(Minecraft mc, int host, Entity h, float pt) {
+		double y = h.getBbHeight();
+		ClientLife.Body b = ClientLife.BODIES.get(host);
+		ClientLife.Who w = ClientLife.who(b);
+		Vec3 base = h.getPosition(pt);
+		if (b != null && w != null && w.head != null) {
+			for (int i = 0; i < b.parts.length; i++)
+				if (i < b.roles.length && b.roles[i].equals(w.head) && mc.level.getEntity(b.parts[i]) instanceof Display d)
+					y = Math.max(y, d.getPosition(pt).y - base.y + 0.55);
+		}
+		return base.add(0, y + 0.45, 0);
+	}
+
+	/** by its mouth (its head part, a little forward) */
+	static Vec3 mouth(Minecraft mc, int host, Entity h, float pt) {
+		ClientLife.Body b = ClientLife.BODIES.get(host);
+		ClientLife.Who w = ClientLife.who(b);
+		float yaw = h.getYRot(pt) * (float) Math.PI / 180f;
+		Vec3 fwd = new Vec3(-Math.sin(yaw), 0, Math.cos(yaw));
+		if (b != null && w != null && w.head != null)
+			for (int i = 0; i < b.parts.length; i++)
+				if (i < b.roles.length && b.roles[i].equals(w.head) && mc.level.getEntity(b.parts[i]) instanceof Display d)
+					return d.getPosition(pt).add(fwd.scale(0.35)).add(0, 0.1, 0);
+		return h.getPosition(pt).add(0, h.getBbHeight() * 0.7, 0).add(fwd.scale(0.4));
+	}
+
+	/** a world point on the HUD (gui pixels), or null behind you */
+	static int[] screen(Minecraft mc, GuiGraphicsExtractor g, Vec3 eye, Vec3 at) {
+		var cam = mc.gameRenderer.mainCamera();
+		Vec3 f = new Vec3(cam.forwardVector().x(), cam.forwardVector().y(), cam.forwardVector().z());
+		if (at.subtract(eye).dot(f) < 0.1) return null;
+		Vec3 ndc = mc.gameRenderer.projectPointToScreen(at);
+		if (Math.abs(ndc.x) > 1.3 || Math.abs(ndc.y) > 1.3) return null;
+		return new int[] { (int) ((ndc.x + 1) / 2 * g.guiWidth()), (int) ((1 - ndc.y) / 2 * g.guiHeight()) };
+	}
+}

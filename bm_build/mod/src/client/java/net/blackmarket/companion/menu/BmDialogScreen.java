@@ -129,6 +129,11 @@ public class BmDialogScreen extends MultiButtonDialogScreen {
 			b.tip = Component.literal("The crew HUD (your followers at the side of the screen): on or off, and where it sits. A mod setting, on this computer.");
 			b.run = () -> this.minecraft.gui.setScreen(new CrewHudEditor(this));
 			btns.add(b);
+			Btn l = new Btn(null, Kind.BUTTON, -1);      // (3.4a) follower life: bubbles, blips, chat, chatter, fetching, movement
+			l.text = Component.literal("Follower Life…");
+			l.tip = Component.literal("Your followers' speech bubbles and voice blips (each on or off), lines in chat, how much they chatter, fetching, and their movement. A mod setting, on this computer.");
+			l.run = () -> this.minecraft.gui.setScreen(new net.blackmarket.companion.life.LifeScreen(this));
+			btns.add(l);
 		}
 		theme = Theme.of(name + " " + titleSub.getString(), btns);
 		if (theme.icon != null) titleItem = BmMenus.itemNamed(theme.icon);

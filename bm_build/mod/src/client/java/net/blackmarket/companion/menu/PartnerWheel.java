@@ -35,6 +35,8 @@ import java.util.*;
  *   INNER RING   your orders (body/Crew): ⚔ Attack (what you were looking at as you opened it) · ■ Hold / Follow · ↺ Regroup ·
  *                ✦ Rally. These work without the Partner Wheel item; the partners need it with you (or on your Rat Pack), as
  *                the item itself does.
+ *   EMOTES       (3.4a) hold Shift with the wheel open: the inner ring is your emotes - wave, cheer, dance, sit with me,
+ *                come here - and the followers near you answer (life/Life.emote).
  *   TAP          the key pressed and let go without picking anything: the Partners page, as using the wheel opens it.
  * The middle names what you're over. Esc or letting go in the middle: nothing.
  */
@@ -49,6 +51,14 @@ public class PartnerWheel extends Screen {
 		new Cmd("hold", "■", "Hold", "Stay where you stand - and fight what comes near. Again: follow me.", 0xE8C050),
 		new Cmd("regroup", "↺", "Regroup", "Orders dropped - everyone back to your side", 0x7AC85A),
 		new Cmd("special", "✦", "Rally", "Their signature moves, ready now (every 30 s)", 0xD0A0FF)};
+	static final Cmd[] EMOTES = {
+		new Cmd("wave", "☺", "Wave", "Wave to them - they wave back", 0x6AC8E8),
+		new Cmd("cheer", "★", "Cheer", "A cheer - they cheer with you", 0xE8C050),
+		new Cmd("dance", "♪", "Dance", "Dance - they dance too, a while", 0xE080C0),
+		new Cmd("sit", "▾", "Sit with me", "They come and sit by you, till you move", 0x9AD06A),
+		new Cmd("come", "➜", "Come here", "They come to you", 0xD0A0FF)};
+
+	private boolean emo() { return minecraft != null && minecraft.hasShiftDown(); }
 
 	private final KeyMapping key;
 	private final int target;                         // (what you were looking at: Attack's mob, -1 none)
@@ -121,6 +131,7 @@ public class PartnerWheel extends Screen {
 		double dx = mx - width / 2.0, dy = my - height / 2.0, d = Math.hypot(dx, dy);
 		if (d < R_IN * 0.8) return -1;
 		double ang = (Math.toDegrees(Math.atan2(dx, -dy)) + 360) % 360;   // (0 up, clockwise)
+		if ((d < R_SPLIT || partners.isEmpty()) && emo()) return 20 + (int) (((ang + 36) % 360) / 72);
 		if (d < R_SPLIT || partners.isEmpty()) return (int) (((ang + 45) % 360) / 90);
 		int n = partners.size();
 		return 10 + (int) (((ang + 180.0 / n) % 360) / (360.0 / n));
@@ -153,7 +164,15 @@ public class PartnerWheel extends Screen {
 			for (int s = R_IN; s < Math.min(d, R_OUT + 20); s += 3) Pixel.rect(g, cx + (int) (dx / d * s), cy + (int) (dy / d * s), cx + (int) (dx / d * s) + 1, cy + (int) (dy / d * s) + 1, 0x90FFFFFF);
 		}
 		// ---------------------------------------------------------- INNER: your orders
-		for (int i = 0; i < 4; i++) {
+		for (int i = 0; i < (emo() ? 5 : 4); i++) {
+			if (emo()) {      // (3.4a: Shift - your emotes)
+				Cmd c = EMOTES[i];
+				int[] o = spot(i * 72, R_CMD, cx, cy);
+				Pixel.button(g, o[0] - 21, o[1] - 13, 42, 26, c.col(), hover == 20 + i, false);
+				g.centeredText(f, Component.literal(c.glyph()), o[0], o[1] - 9, 0xFFFFFFFF);
+				g.centeredText(f, Component.literal(f.plainSubstrByWidth(c.label(), 40)), o[0], o[1] + 2, 0xFFFFFFFF);
+				continue;
+			}
 			Cmd c = CMDS[i];
 			int[] o = spot(i * 90, R_CMD, cx, cy);
 			boolean hov = hover == i, dim = i == 0 && target < 0;
@@ -191,6 +210,9 @@ public class PartnerWheel extends Screen {
 			l1 = c.glyph() + " " + c.label();
 			l2 = hover == 0 ? (targetName != null ? "→ " + targetName : "Look at a mob first") : c.tip();
 			c1 = 0xFF000000 | c.col();
+		} else if (hover >= 20 && hover < 25) {
+			Cmd c = EMOTES[hover - 20];
+			l1 = c.glyph() + " " + c.label(); l2 = c.tip(); c1 = 0xFF000000 | c.col();
 		} else if (hover >= 10 && hover - 10 < n) {
 			P p = partners.get(hover - 10);
 			l1 = (p.out ? "Send " + p.name + " home" : "Call " + p.name);
@@ -200,7 +222,7 @@ public class PartnerWheel extends Screen {
 			l1 = "Partner Wheel";
 			l2 = !loaded ? "…" : noWheel ? "No Partner Wheel with you - orders only"
 				: partners.isEmpty() ? "No partners on your wheel yet"
-				: Favourites.list().isEmpty() ? "★ favourites on the Partners page (tap the key)" : null;
+				: Favourites.list().isEmpty() ? "★ favourites on the Partners page (tap the key)" : emo() ? null : "Hold Shift: emotes";
 			c1 = 0xFF000000 | PURPLE;
 		}
 		int by = cy + R_OUT + 34;
@@ -219,6 +241,10 @@ public class PartnerWheel extends Screen {
 			Cmd c = CMDS[h];
 			CompoundTag t = new CompoundTag(); t.putString("op", "cmd"); t.putString("c", c.id());
 			if (c.id().equals("attack")) t.putInt("id", target);
+			send(t);
+		} else if (h >= 20 && h < 25) {      // (3.4a: an emote)
+			picked = true;
+			CompoundTag t = new CompoundTag(); t.putString("op", "emote"); t.putString("e", EMOTES[h - 20].id());
 			send(t);
 		} else if (h >= 10 && h - 10 < partners.size()) {
 			P p = partners.get(h - 10);

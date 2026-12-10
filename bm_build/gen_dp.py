@@ -1636,6 +1636,7 @@ def build(out_dir):
         print('3.2t: on a stand - %d followers can stand on display on an armor stand (%d summoning items)' % __import__('phase296').generate(sys.modules[__name__]))      # (after phase295: its looks, forms and find)
         print('3.2t: a doll brings them back - %d dolls take a gift (%d different gifts)' % __import__('phase297').generate(sys.modules[__name__]))      # (after every doll's click is written)
         print('3.3c: 26.4\'s lists put to work - %d effects bosses shrug off, %d blocks mobs walk round' % __import__('phase298').generate(sys.modules[__name__]))
+        print('3.4a: follower life - %d followers, %d duo and trio scenes, %d lines (the Companion reads bm:life/roster)' % __import__('phase299').generate(sys.modules[__name__]))
     useitem.generate(sys.modules[__name__])
     R129.check(sys.modules[__name__])                     # 2.76: no menu button is shadowed by an earlier route
     if hasattr(sys.modules[__name__], 'HELP_BUILDER'): FUNCS['admin/help'] = HELP_BUILDER()      # 2.29: lists every admin command

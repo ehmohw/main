@@ -1,0 +1,87 @@
+package net.blackmarket.companion.life;
+
+import net.fabricmc.fabric.api.event.player.UseEntityCallback;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.Interaction;
+import net.minecraft.world.entity.TamableAnimal;
+import net.minecraft.world.item.ItemStack;
+
+import java.util.Map;
+
+/**
+ * 3.4a: PETTING AND GIFTS. Sneak + right-click your own roster follower (or its click box):
+ *   an empty hand pets it - it leans in (its own way: a wag, a purr, a huff), a little bond, now and then a line;
+ *   something in hand it cares about (its loves, likes or hates), or any food or flower, is a GIFT - it says what it thinks,
+ *   takes it (not one it hates), and remembers which you gave. Anything else passes through to the pack as before.
+ */
+final class Touch {
+	private Touch() {}
+
+	static void init() {
+		UseEntityCallback.EVENT.register((player, level, hand, target, hit) -> {
+			if (level.isClientSide() || hand != InteractionHand.MAIN_HAND || !player.isShiftKeyDown() || !(player instanceof ServerPlayer p) || !Roster.ready()) return InteractionResult.PASS;
+			Entity e = target instanceof Interaction && target.getVehicle() != null ? target.getVehicle() : target;
+			if (!(e instanceof TamableAnimal f) || f.getOwner() != p) return InteractionResult.PASS;
+			Life.S st = Life.state(f);
+			if (st == null) return InteractionResult.PASS;
+			st.owner = p;
+			ItemStack held = p.getMainHandItem();
+			if (held.isEmpty()) { pet(st, p); return InteractionResult.SUCCESS; }
+			String what = taste(st.r, held);
+			if (what == null) return InteractionResult.PASS;
+			gift(st, p, held, what);
+			return InteractionResult.SUCCESS;
+		});
+	}
+
+	static void pet(Life.S st, ServerPlayer p) {
+		Life.P pp = Life.player(p);
+		if (Life.now - st.lastGesture < 10) return;
+		if (st.scene != null) Life.end(st);
+		st.lookId = p.getId(); st.lookUntil = Life.now + 60;
+		Life.gesture(st.f, st.r.animal() ? "wag" : "lean", 40, p.getId());
+		Life.face(st.f, st.r, "blush", 50);
+		Life.particles(st.f, "minecraft:heart", 2);
+		Bonds.Memo m = Bonds.of(p.getUUID(), st.r.key);
+		m.pets++;
+		if (Life.now - m.lastPetGain > 600) { m.lastPetGain = Life.now; Memory.gain(st, 1); }
+		if (Life.chance(pp.chatter == 0 ? 0.15 : 0.45)) Life.say(st, "pet", null, false);
+	}
+
+	/** "love", "like", "hate", "meh" (food or flowers), or null (it doesn't care) */
+	static String taste(Roster.F r, ItemStack it) {
+		String id = BuiltInRegistries.ITEM.getKey(it.getItem()).toString();
+		if (r.loves.contains(id)) return "love";
+		if (r.likes.contains(id)) return "like";
+		if (r.hates.contains(id)) return "hate";
+		if (it.has(DataComponents.FOOD) || it.is(ItemTags.BEE_FOOD)) return "meh";
+		return null;
+	}
+
+	static void gift(Life.S st, ServerPlayer p, ItemStack held, String what) {
+		if (Life.now - st.lastGesture < 10) return;
+		if (st.scene != null) Life.end(st);
+		String name = held.getHoverName().getString();
+		String id = BuiltInRegistries.ITEM.getKey(held.getItem()).toString();
+		st.lookId = p.getId(); st.lookUntil = Life.now + 60;
+		Life.say(st, what, Map.of("item", name), true);
+		Bonds.Memo m = Bonds.of(p.getUUID(), st.r.key);
+		switch (what) {
+			case "love" -> { Life.gesture(st.f, "cheer", 30, p.getId()); Life.face(st.f, st.r, "love", 80); Life.particles(st.f, "minecraft:heart", 7); }
+			case "like" -> { Life.gesture(st.f, st.r.animal() ? "wag" : "nod", 24, p.getId()); Life.face(st.f, st.r, "happy", 60); Life.particles(st.f, "minecraft:heart", 3); }
+			case "hate" -> { Life.gesture(st.f, "shake", 24, p.getId()); Life.face(st.f, st.r, "angry", 60); return; }   // (it won't take it)
+			default -> { Life.gesture(st.f, "tilt", 20, p.getId()); Life.face(st.f, st.r, "happy", 30); }
+		}
+		if (!p.getAbilities().instabuild) held.shrink(1);
+		int score = what.equals("love") ? 3 : what.equals("like") ? 1 : 0;
+		if (score > 0) m.gifts.merge(id, score, Integer::sum);
+		if (Life.now - m.lastGiftGain > 1200) { m.lastGiftGain = Life.now; Memory.gain(st, score + 1); }
+		Bonds.touch();
+	}
+}

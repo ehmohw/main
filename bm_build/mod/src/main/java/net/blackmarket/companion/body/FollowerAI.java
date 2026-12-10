@@ -95,6 +95,7 @@ public final class FollowerAI {
 		g.bm$goals().addGoal(2, new SitWhenOrderedToGoal(f));
 		g.bm$goals().addGoal(4, new MeleeAttackGoal(f, 1.2, true));
 		g.bm$goals().addGoal(5, new HoldGoal(f));                 // (3.2r: Hold - its post, before following you)
+		g.bm$goals().addGoal(5, new net.blackmarket.companion.life.Life.Walk(f));   // (3.4a: where its own life takes it - a seat, a fetch, a scene)
 		g.bm$goals().addGoal(6, new FollowOwnerGoal(f, 1.0, 6.0f, 2.5f));
 		g.bm$goals().addGoal(9, new LookAtPlayerGoal(f, Player.class, 8.0f));
 		g.bm$goals().addGoal(10, new RandomLookAroundGoal(f));

@@ -34,6 +34,8 @@ public final class Ui {
 						else p.sendOverlayMessage(net.minecraft.network.chat.Component.literal("You need your Rat Pack with you."));
 					}
 					else if (op.equals("pw_list")) partners(s, p);
+					else if (op.equals("life_opt")) net.blackmarket.companion.life.Life.options(p, msg.tag());     // (3.4a: your follower-life settings)
+					else if (op.equals("emote")) net.blackmarket.companion.life.Life.emote(p, msg.tag().getStringOr("e", ""));   // (3.4a: the wheel's emote ring)
 					else if (op.equals("cmd")) net.blackmarket.companion.body.Crew.command(s, p, msg.tag());     // (3.2r: your orders)
 					else if (op.equals("pw_do")) wheel(s, p, msg.tag().getStringOr("cmd", ""));
 					else if (op.equals("pw_open")) {      // (3.2r: the Partner Wheel's key, tapped - the wheel's own Partners page)

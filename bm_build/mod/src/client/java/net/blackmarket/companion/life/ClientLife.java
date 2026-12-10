@@ -1,0 +1,155 @@
+package net.blackmarket.companion.life;
+
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import net.minecraft.client.Minecraft;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.ItemStack;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+/**
+ * 3.4a: FOLLOWER LIFE, the client's half. What the server tells a modded client:
+ *   liferoster  every roster follower's body plan (bones, parents, springs) and voice
+ *   bodies      (with ClientBodies) each roster follower's host, its parts and each part's role
+ *   life        each one's state near you (sitting, riding, asleep, fighting, swimming, held) and what it's looking at
+ *   lifeg       a gesture to play on its bones (wave, nod, cheer, sit, nap ...)
+ *   lifec       what it carries (a fetch)
+ *   say         a line it says (Bubbles: a bubble and its voice, or chat - as you've set)
+ * Anim moves the bones each frame from all of this.
+ */
+public final class ClientLife {
+	private ClientLife() {}
+
+	public static final class Who {
+		public String key, name, kind;
+		public int col;
+		public final Map<String, String> parent = new HashMap<>();
+		public String head, body, armr, arml;
+		public final Set<String> legs = new HashSet<>(), front = new HashSet<>(), back = new HashSet<>(), tail = new HashSet<>();
+		public final Map<String, float[]> springs = new HashMap<>();
+		public String voice = ""; public float pitch = 1, wobble = 0.1f; public boolean each = true;
+	}
+
+	public static final class Body {
+		final int host; final String key; final int[] parts; final String[] roles;
+		Body(int host, String key, int[] parts, String[] roles) { this.host = host; this.key = key; this.parts = parts; this.roles = roles; }
+		String role(int part) { for (int i = 0; i < parts.length; i++) if (parts[i] == part) return i < roles.length ? roles[i] : ""; return null; }
+	}
+
+	/** a follower's live state on this client */
+	public static final class State {
+		public int flags, look = -1;
+		public String g = ""; public float gAt; public int gTicks, gOther = -1;
+		public ItemStack carried = ItemStack.EMPTY;
+		final Anim.Motion m = new Anim.Motion();
+	}
+
+	static final Map<String, Who> ROSTER = new HashMap<>();
+	static final Map<Integer, Body> BODIES = new HashMap<>();
+	static final Map<Integer, Integer> PART = new HashMap<>();      // part id -> host id
+	static final Map<Integer, State> STATES = new HashMap<>();
+
+	public static State state(int host) { return STATES.computeIfAbsent(host, h -> new State()); }
+
+	public static boolean handle(String kind, CompoundTag t) {
+		switch (kind) {
+			case "liferoster" -> roster(t.getStringOr("j", ""));
+			case "life" -> {
+				for (Tag x : t.getListOrEmpty("f")) if (x instanceof CompoundTag c) {
+					State s = state(c.getIntOr("a", 0));
+					s.flags = c.getIntOr("s", 0); s.look = c.getIntOr("l", -1);
+				}
+			}
+			case "lifeg" -> {
+				State s = state(t.getIntOr("a", 0));
+				s.g = t.getStringOr("g", ""); s.gTicks = t.getIntOr("t", 0); s.gOther = t.getIntOr("o", -1); s.gAt = now(0);
+				if (s.g.equals("stop")) s.g = "";
+			}
+			case "lifec" -> {
+				State s = state(t.getIntOr("a", 0));
+				String i = t.getStringOr("i", "");
+				s.carried = i.isEmpty() ? ItemStack.EMPTY : new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse(i)));
+			}
+			case "say" -> Bubbles.say(t.getIntOr("a", 0), t.getStringOr("k", ""), t.getStringOr("t", ""));
+			default -> { return false; }
+		}
+		return true;
+	}
+
+	static void roster(String j) {
+		ROSTER.clear();
+		if (j.isEmpty()) return;
+		try {
+			JsonObject o = JsonParser.parseString(j).getAsJsonObject();
+			for (var e : o.entrySet()) {
+				JsonObject f = e.getValue().getAsJsonObject();
+				Who w = new Who();
+				w.key = e.getKey(); w.name = f.get("name").getAsString(); w.kind = f.get("kind").getAsString(); w.col = f.get("col").getAsInt();
+				if (f.has("parent")) for (var p : f.getAsJsonObject("parent").entrySet()) if (!p.getValue().isJsonNull()) w.parent.put(p.getKey(), p.getValue().getAsString());
+				JsonObject b = f.getAsJsonObject("bones");
+				w.head = str(b, "head"); w.body = str(b, "body"); w.armr = str(b, "armr"); w.arml = str(b, "arml");
+				set(b, "legs", w.legs); set(b, "front", w.front); set(b, "back", w.back); set(b, "tail", w.tail);
+				if (f.has("springs")) for (JsonElement s : f.getAsJsonArray("springs")) {
+					JsonArray a = s.getAsJsonArray();
+					w.springs.put(a.get(0).getAsString(), new float[] { a.get(1).getAsFloat(), a.get(2).getAsFloat() });
+				}
+				JsonObject v = f.getAsJsonObject("voice");
+				if (v != null) { w.voice = v.get("s").getAsString(); w.pitch = v.get("p").getAsFloat(); w.wobble = v.get("w").getAsFloat(); w.each = !"once".equals(v.get("m").getAsString()); }
+				ROSTER.put(w.key, w);
+			}
+		} catch (Exception ex) {
+			org.slf4j.LoggerFactory.getLogger("bmcompanion").warn("follower life: the roster didn't read: {}", ex.toString());
+		}
+		LifeSettings.send();
+	}
+
+	static String str(JsonObject o, String k) { return o.has(k) && !o.get(k).isJsonNull() ? o.get(k).getAsString() : null; }
+	static void set(JsonObject o, String k, Set<String> out) { if (o.has(k) && o.get(k).isJsonArray()) for (JsonElement e : o.getAsJsonArray(k)) out.add(e.getAsString()); }
+
+	/** the roster followers among the bodies (ClientBodies has the rest) */
+	public static void bodies(CompoundTag t) {
+		BODIES.clear(); PART.clear();
+		for (Tag x : t.getListOrEmpty("b")) {
+			if (!(x instanceof CompoundTag c) || c.getStringOr("k", "").isEmpty()) continue;
+			int host = c.getIntOr("a", 0);
+			int[] parts = c.getIntArray("p").orElse(new int[0]);
+			String[] roles = c.getStringOr("r", "").split(",", -1);
+			BODIES.put(host, new Body(host, c.getStringOr("k", ""), parts, roles));
+			for (int p : parts) PART.put(p, host);
+		}
+		STATES.keySet().retainAll(BODIES.keySet());
+	}
+
+	public static void clear() { BODIES.clear(); PART.clear(); STATES.clear(); Bubbles.clear(); }
+
+	/** game time, in ticks with the fraction */
+	static float now(float pt) {
+		var mc = Minecraft.getInstance();
+		return mc.level == null ? 0 : (mc.level.getGameTime() % 100000L) + pt;
+	}
+
+	static Who who(Body b) { return b == null ? null : ROSTER.get(b.key); }
+
+	/** a line, in chat (the pack's way: Name: "line") */
+	static Component chatLine(Who w, String key, String text) {
+		String name = w != null ? w.name : key;
+		int col = w != null ? w.col : 0xFFFFFF;
+		boolean doing = text.startsWith("(") || text.startsWith("[") || text.startsWith("\"");
+		return Component.literal(name + ": ").withStyle(s -> s.withColor(col).withBold(true))
+			.append(Component.literal(doing ? text : "\"" + text + "\"").withStyle(s -> s.withColor(0xE8E8E8).withBold(false).withItalic(doing)));
+	}
+
+	static List<Integer> hosts() { return new ArrayList<>(BODIES.keySet()); }
+}
