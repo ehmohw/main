@@ -90,6 +90,8 @@ public final class Bubbles {
 			for (Line l : LINES.values()) type(mc, l, now);
 			return;
 		}
+		// (worked out first, nearest first: a bubble that would cover a nearer one sits above it instead)
+		List<Object[]> todo = new java.util.ArrayList<>();
 		for (Line l : LINES.values()) {
 			Entity h = mc.level.getEntity(l.host);
 			type(mc, l, now);
@@ -104,29 +106,39 @@ public final class Bubbles {
 			var hit = mc.level.clip(new ClipContext(eye, at, ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, mc.player));
 			if (hit.getType() == HitResult.Type.BLOCK && hit.getLocation().distanceTo(eye) < dist - 0.5) alpha *= 0.35f;
 			if (alpha < 0.03f) continue;
+			todo.add(new Object[] { l, xy, dist, alpha });
+		}
+		todo.sort(java.util.Comparator.comparingDouble(o -> (double) o[2]));
+		List<int[]> placed = new java.util.ArrayList<>();
+		for (Object[] o : todo) {
+			Line l = (Line) o[0]; int[] xy = (int[]) o[1]; double dist = (double) o[2]; float alpha = (float) o[3];
 			ClientLife.Who w = ClientLife.ROSTER.get(l.key);
 			int col = w != null ? w.col : 0xFFFFFF;
 			boolean doing = l.text.startsWith("(");
-			String shown = l.text.substring(0, Math.min(l.text.length(), l.typed));
-			Component c = Component.literal(shown).withStyle(s -> s.withItalic(doing).withColor(doing ? 0xB8B8C0 : 0xF4F4F4));
-			int wrap = 150;
-			List<FormattedCharSequence> rows = mc.font.split(Component.literal(l.text).withStyle(s -> s.withItalic(doing)), wrap);
-			List<FormattedCharSequence> typedRows = mc.font.split(c, wrap);
+			List<String> rows = wrap(mc, l.text, 150);
 			int bw = 0;
-			for (FormattedCharSequence r : rows) bw = Math.max(bw, mc.font.width(r));
+			for (String r : rows) bw = Math.max(bw, mc.font.width(r));
 			int bh = rows.size() * 10;
 			float sc = (float) Math.max(0.6, Math.min(1, 9 / Math.max(1, dist)));
+			// (its box on the screen; lifted clear of any nearer bubble it would cover)
+			int lift = 0;
+			for (int tries = 0; tries < 6; tries++) {
+				int rx0 = xy[0] - (int) ((bw / 2 + 5) * sc), rx1 = xy[0] + (int) ((bw / 2 + 5) * sc);
+				int ry1 = xy[1] - lift - (int) (6 * sc), ry0 = ry1 - (int) ((bh + 8) * sc) - 6;
+				int[] hitBox = null;
+				for (int[] p : placed) if (rx0 < p[2] && rx1 > p[0] && ry0 < p[3] && ry1 > p[1]) { hitBox = p; break; }
+				if (hitBox == null) { placed.add(new int[] { rx0, ry0, rx1, ry1 }); break; }
+				lift += ry1 - hitBox[1] + 2;
+			}
 			g.pose().pushMatrix();
-			g.pose().translate(xy[0], xy[1]);
+			g.pose().translate(xy[0], xy[1] - lift);
 			g.pose().scale(sc, sc);
 			int x0 = -bw / 2 - 5, y0 = -bh - 14, x1 = bw / 2 + 5, y1 = -6;
 			int a = (int) (alpha * 0xD0) << 24, ab = (int) (alpha * 0xFF) << 24;
 			g.fill(x0, y0, x1, y1, a | 0x14121C);
 			g.outline(x0, y0, x1 - x0, y1 - y0, ab | (col & 0xFFFFFF));
-			// (the tail, toward its head)
-			for (int i = 0; i < 4; i++) g.fill(-3 + i, y1 + i, 4 - i, y1 + i + 1, ab | (col & 0xFFFFFF));
-			// (its name, small, on the edge)
-			String name = w != null ? w.name : l.key;
+			if (lift == 0) for (int i = 0; i < 4; i++) g.fill(-3 + i, y1 + i, 4 - i, y1 + i + 1, ab | (col & 0xFFFFFF));   // (the tail, toward its head)
+			String name = w != null ? w.name : l.key;       // (its name, small, on the edge)
 			g.pose().pushMatrix();
 			g.pose().translate(x0 + 4, y0 - 4);
 			g.pose().scale(0.6f, 0.6f);
@@ -134,10 +146,30 @@ public final class Bubbles {
 			g.fill(-2, -1, nw + 2, 9, a | 0x14121C);
 			g.text(mc.font, name, 0, 0, ab | (col & 0xFFFFFF), false);
 			g.pose().popMatrix();
-			int y = y0 + 4;
-			for (FormattedCharSequence r : typedRows) { g.text(mc.font, r, -bw / 2, y, ab | 0xFFFFFF, false); y += 10; }
+			// (typed so far, row by row on the finished line's own rows - so nothing jumps as it types)
+			int y = y0 + 4, left = l.typed;
+			for (String r : rows) {
+				if (left <= 0) break;
+				String part = r.substring(0, Math.min(r.length(), left));
+				left -= r.length() + 1;
+				g.text(mc.font, Component.literal(part).withStyle(st -> st.withItalic(doing)), -bw / 2, y, ab | (doing ? 0xB8B8C0 : 0xF4F4F4), false);
+				y += 10;
+			}
 			g.pose().popMatrix();
 		}
+	}
+
+	/** the line's rows, by words, wrap pixels wide (the rows' lengths add up to the text's, one space between each) */
+	static List<String> wrap(Minecraft mc, String text, int wrap) {
+		List<String> out = new java.util.ArrayList<>();
+		StringBuilder row = new StringBuilder();
+		for (String word : text.split(" ", -1)) {
+			String next = row.isEmpty() ? word : row + " " + word;
+			if (!row.isEmpty() && mc.font.width(next) > wrap) { out.add(row.toString()); row.setLength(0); row.append(word); }
+			else { row.setLength(0); row.append(next); }
+		}
+		out.add(row.toString());
+		return out;
 	}
 
 	/** reveal letters on time, blipping as it goes (a talker's voice) */

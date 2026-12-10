@@ -29,8 +29,9 @@ public final class Bonds {
 		public Map<String, Integer> gifts = new HashMap<>();      // item -> how much it liked them all (love 3, like 1)
 		public Map<String, Integer> spots = new HashMap<>();      // "dim|cx|cz" -> minutes spent there together
 		public String lastSpot;                // (the square you were last in together - "back at your spot" only after time away)
-		public long awayFrom;                  // (the tick you left it)
-		public long lastPetGain, lastGiftGain, lastFightGain;
+		public transient long awayFrom;        // (the tick you left it - this run)
+		// (server ticks, this run only - a fresh server's count starts at 0, so these start long ago, and aren't saved)
+		public transient long lastPetGain = -100000, lastGiftGain = -100000, lastFightGain = -100000;
 	}
 
 	private static Map<String, Map<String, Memo>> data = new HashMap<>();     // player uuid -> follower key -> memo

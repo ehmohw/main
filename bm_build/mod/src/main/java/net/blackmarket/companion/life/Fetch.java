@@ -48,7 +48,7 @@ final class Fetch {
 			if (it.distanceToSqr(p) < 3 * 3 || claimed(crew, it)) continue;
 			if (it.getOwner() == p) continue;                                       // (what you threw stays thrown)
 			boolean pack = false;
-			for (String t : it.entityTags()) if (t.startsWith("bm.")) { pack = true; break; }
+			for (String t : it.entityTags()) if (t.startsWith("bm.") && !t.equals("bm.twchk")) { pack = true; break; }   // (bm.twchk: the pack has looked at it, nothing more)
 			if (pack) continue;
 			Life.S best = null; double bd = 1e9;
 			for (Life.S st : crew) {

@@ -28,11 +28,13 @@ final class Scenes {
 		final String name; final Life.S[] cast; final JsonArray beats; final ServerPlayer owner;
 		int start, idx, end; boolean done, gathered;
 		final int gatherUntil;
+		final Vec3 from;                                   // (where you were as it began: wander off 8 blocks and it ends)
 		final List<int[]> moves = new ArrayList<>();      // {kind 0 chase / 1 circle, a, b, until}
 
 		Run(String name, Life.S[] cast, JsonArray beats, ServerPlayer owner) {
 			this.name = name; this.cast = cast; this.beats = beats; this.owner = owner;
 			gatherUntil = Life.now + 60;
+			from = owner.position();
 			int last = 0;
 			for (var b : beats) last = Math.max(last, b.getAsJsonArray().get(0).getAsInt());
 			end = last + 50;
@@ -128,7 +130,7 @@ final class Scenes {
 		// the scenes on (this player's)
 		for (Run r : new ArrayList<>(RUNS)) {
 			if (r.owner != p) continue;
-			if (fight || Life.now - pp.idleSince < 5 || pp.sleeping) r.abort();
+			if (fight || pp.sleeping || r.from.distanceToSqr(p.position()) > 64 || p.level() != r.cast[0].f.level()) r.abort();
 			else r.step();
 		}
 		RUNS.removeIf(r -> r.done);

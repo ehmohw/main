@@ -55,8 +55,8 @@ public class PartnerWheel extends Screen {
 		new Cmd("wave", "☺", "Wave", "Wave to them - they wave back", 0x6AC8E8),
 		new Cmd("cheer", "★", "Cheer", "A cheer - they cheer with you", 0xE8C050),
 		new Cmd("dance", "♪", "Dance", "Dance - they dance too, a while", 0xE080C0),
-		new Cmd("sit", "▾", "Sit with me", "They come and sit by you, till you move", 0x9AD06A),
-		new Cmd("come", "➜", "Come here", "They come to you", 0xD0A0FF)};
+		new Cmd("sit", "▾", "Sit", "They come and sit by you, till you move", 0x9AD06A),
+		new Cmd("come", "➜", "Come", "They come to you", 0xD0A0FF)};
 
 	private boolean emo() { return minecraft != null && minecraft.hasShiftDown(); }
 

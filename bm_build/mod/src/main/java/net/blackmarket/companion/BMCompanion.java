@@ -100,9 +100,9 @@ public class BMCompanion implements ModInitializer {
 				String r = net.blackmarket.companion.life.Life.report(p);
 				ctx.getSource().sendSuccess(() -> Component.literal(r), false);
 				return 1;
-			}).then(Commands.literal("scene").then(Commands.argument("name", com.mojang.brigadier.arguments.StringArgumentType.word()).executes(ctx -> {
+			}).then(Commands.literal("scene").then(Commands.argument("name", net.minecraft.commands.arguments.StringArgument.word()).executes(ctx -> {
 				var p = net.minecraft.commands.arguments.EntityArgument.getPlayer(ctx, "player");
-				String r = net.blackmarket.companion.life.Life.scene(p, com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "name"));
+				String r = net.blackmarket.companion.life.Life.scene(p, net.minecraft.commands.arguments.StringArgument.getString(ctx, "name"));
 				ctx.getSource().sendSuccess(() -> Component.literal(r), false);
 				return r.startsWith("Playing") ? 1 : 0;
 			})))))));
