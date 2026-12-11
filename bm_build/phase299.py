@@ -42,7 +42,7 @@ SPRING_NAMES = {'tail': (9, 70), 'tail1': (10, 40), 'tail2': (8, 45), 'tail3': (
                 'weed': (6, 60), 'fish': (14, 20), 'tend': (6, 50), 'tendl': (6, 50), 'neck1': (14, 12), 'neck2': (12, 16), 'neck3': (10, 20),
                 'w1l': (11, 20), 'w1r': (11, 20), 'w2l': (10, 24), 'w2r': (10, 24), 'w3l': (9, 28), 'w3r': (9, 28), 'trail': (6, 60), 'shards': (8, 30),
                 'lid': (10, 30), 'threadr': (7, 55), 'threadl': (7, 55), 'wing_r': (11, 25), 'wing_l': (11, 25), 'bubble': (6, 30), 'chunk': (8, 40), 'pool': (4, 0)}
-NOT_SPRINGS = {'pool'}
+NOT_SPRINGS = {'pool', 'bubble'}            # (3.4g: a bubble holds its follower - Bones's; swung, it tipped into a great flat disc)
 HEAD = {'fishy': 'fish', 'cecil': 'head'}
 
 
