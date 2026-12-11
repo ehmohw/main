@@ -1648,7 +1648,7 @@ def build(out_dir):
         import creative
         print('creative: %d lines set only the strings of a display\'s custom_model_data (the outfit flag beside them stays)' % creative.keep_flags(sys.modules[__name__]))      # 2.96a
     print('3.0b: the Particle Toggler - %d gear functions (%d particle lines) and %d loop lines answer to it' % NOP.apply(sys.modules[__name__]))      # (late: every phase's gear written; before noglow / optimize / prune)
-    print('stillstand:', stillstand.apply(sys.modules[__name__]), 'rig animations hold still on a stand')      # 3.4g
+    print('stillstand: %d rig animations hold still on a stand; %d arrival / going-home lines quiet on one' % stillstand.apply(sys.modules[__name__]))      # 3.4g
     print('noglow:', noglow.apply(sys.modules[__name__]), 'glow lines kept off invisible hosts')      # 2.80e
     print('omega tithe: %d custom-mob loot tables, %d currency pools tripled' % R172.finalize(sys.modules[__name__]))
     print('2.82t: %d loot tables, %d pools of map pieces / Skiff parts give one you lack' % R173.finalize(sys.modules[__name__]))

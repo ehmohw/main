@@ -109,7 +109,14 @@ def generate(G):
                       'execute unless function bm:p37/allowed run return 0'] +
        [f'execute if score @s bm.ffk matches {n} run return run function bm:p296/spawn_{k}' for k, (n, *_r) in kinds.items()])
     for k, (n, _it, host, tag, _s, _d, _sel, name, col) in kinds.items():
-        fn(f'p296/spawn_{k}', [f'function bm:{here[k]}',
+        fn(f'p296/spawn_{k}', ['scoreboard players set #lfq bm.rng 1', f'function bm:{here[k]}',
+                               # (3.4g, the owner: "Character placed on armor stands dont need to play their entry and exit animation" -
+                               #  the arrival run to its end at once, quietly: stillstand.py)
+                               #  (held first - its arrival's end lets it go, and a follower let go with no player for an owner goes home
+                               #  - then held again)
+                               f'execute as @e[type=minecraft:{host},tag={tag},distance=..8] if score @s bm.pid = #ff bm.pid positioned ~ ~ ~ run function bm:p296/hold',
+                               'execute as @e[type=minecraft:marker,tag=bm.lfa,distance=..8] if score @s bm.pid = #ff bm.pid at @s run function bm:life/ffwd',
+                               'scoreboard players set #lfq bm.rng 0',
                                f'execute as @e[type=minecraft:{host},tag={tag},distance=..8] if score @s bm.pid = #ff bm.pid positioned ~ ~ ~ run function bm:p296/hold',
                                'execute as @a[distance=..10] run ' + title('@s', 'actionbar', [
                                    T(f'{P295._cap(name)} takes their place on the stand. ', col),
@@ -161,12 +168,19 @@ def generate(G):
                       'execute if data entity @s data.item run summon minecraft:item ~ ~0.5 ~ {Item:{id:"minecraft:stone",count:1},PickupDelay:10s,Tags:["bm.sddrop"]}',
                       'data modify entity @e[type=minecraft:item,tag=bm.sddrop,limit=1,sort=nearest] Item set from entity @s data.item',
                       'tag @e[tag=bm.sddrop] remove bm.sddrop',
+                      'scoreboard players set #lfq bm.rng 1',                    # (3.4g: gone at once, quietly)
                       'function bm:p68/find', 'execute as @e[tag=bm.ffp] at @s run function bm:p68/drop', 'tag @e[tag=bm.ffp] remove bm.ffp',
+                      'execute as @e[type=minecraft:marker,tag=bm.lfa,distance=..8] if score @s bm.pid = #ff bm.pid at @s run function bm:life/ffwd',
+                      'scoreboard players set #lfq bm.rng 0',
                       'execute as @e[type=minecraft:interaction,tag=bm.sdi,distance=..1.5] if score @s bm.pid = #ff bm.pid run kill @s',
                       'kill @s'])
     # (as the stand) the display taken down: the follower goes, the boxes and marker go, the stand plain again (the item: the caller's)
     fn('p296/undo', ['scoreboard players operation #ff bm.pid = @s bm.pid',
+                     # (3.4g: gone at once, quietly - no going-home moment played out: stillstand.py)
+                     'scoreboard players set #lfq bm.rng 1',
                      'function bm:p68/find', 'execute as @e[tag=bm.ffp] at @s run function bm:p68/drop', 'tag @e[tag=bm.ffp] remove bm.ffp',
+                     'execute as @e[type=minecraft:marker,tag=bm.lfa,distance=..8] if score @s bm.pid = #ff bm.pid at @s run function bm:life/ffwd',
+                     'scoreboard players set #lfq bm.rng 0',
                      'execute as @e[type=minecraft:interaction,tag=bm.sdi,distance=..1.5] if score @s bm.pid = #ff bm.pid run kill @s',
                      'execute as @e[type=minecraft:marker,tag=bm.sdm,distance=..1.5] if score @s bm.pid = #ff bm.pid run kill @s',
                      'data merge entity @s[type=minecraft:armor_stand] {Invisible:0b,Invulnerable:0b}',

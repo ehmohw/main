@@ -107,6 +107,10 @@ const res = [];
     const petN = await wait(5000, async () => (await cnt(PET(K, sx, sz))) === 1);
     ok(`${walk}: right-clicked - on the stand`, petN, A.bars.slice(-1).join('').slice(0, 140));
     ok('...it says how ("takes their place on the stand")', /takes their place on the stand/.test(A.bars.join(' ')));
+    // (3.4g, the owner: "Character placed on armor stands dont need to play their entry and exit animation" - an arrival lasts
+    //  a couple of seconds; on a stand none is left running a moment after the click)
+    ok('...no arrival played: no moment running there, no part held by one', (await cnt(`@e[type=minecraft:marker,tag=bm.lfa,x=${sx + 0.5},y=${Y + 1},z=${sz + 0.5},distance=..6]`)) === 0
+       && (await cnt(`@e[type=minecraft:item_display,tag=bm.lfp,x=${sx + 0.5},y=${Y + 1},z=${sz + 0.5},distance=..6]`)) === 0);
     ok('...the stand: invisible, the owner (bm.sda)', /1b/.test(await get(STAND(sx, sz), 'Invisible')) && (await cnt(`${STAND(sx, sz).slice(0, -1)},tag=bm.sda]`)) === 1);
     const spid = await score(STAND(sx, sz), 'bm.pid');
     ok('...an id of its own: not TestRat\'s, and the follower\'s', spid != null && spid !== mypid && (await score(PET(K, sx, sz), 'bm.pid')) === spid, `${spid} / ${mypid}`);
@@ -208,7 +212,12 @@ const res = [];
 
     // ---- Take them down
     await run(`${O}tp TestRat ${sx + 0.5} ${Y + 1} ${sz - 2.0} 0 15`); await sleep(900);
+    let seen = 0; const watch = (async () => { const t0 = Date.now(); while (Date.now() - t0 < 2500) {
+      seen += await cnt(`@e[type=minecraft:marker,tag=bm.lfa,x=${sx + 0.5},y=${Y + 1},z=${sz + 0.5},distance=..6]`); await sleep(50); } })();
     ok('Take them down (from the menu)', await takeDown(sx, sz));
+    await watch;
+    ok('...no going-home played: gone at once (no moment ever running there)', seen === 0
+       && (await cnt(`@e[type=minecraft:item_display,x=${sx + 0.5},y=${Y + 1},z=${sz + 0.5},distance=..3]`)) === 0, `moment seen ${seen}x`);
     await sleep(1500);
     ok('...the item back with TestRat', await has(K.item));
     ok('...the follower gone, the boxes and the marker gone', (await cnt(PET(K, sx, sz))) === 0 && (await cnt(BOXI(sx, sz))) === 0 && (await cnt(MARK(sx, sz))) === 0);
