@@ -1,4 +1,4 @@
-# Black Market — v3.4g (Java 26.4)
+# Black Market — v3.4h (Java 26.4)
 
 The Black Market now ships as **one complete pack, boss dungeons included** (the old "Phase 2 TEST" build is the main version). This README covers the market and the world; `README_PHASE2.md` covers the seven boss dungeons and the Hollow King's gear.
 
@@ -20,6 +20,12 @@ A data pack + resource pack. No mods required, and it works alongside Fabric.
 New structures only generate in **chunks that haven't been explored yet**. Fly out to fresh land, or use the admin commands below to place one for testing.
 
 Without the resource pack, the tokens, keys, hats and rats show as missing textures. Everything still works.
+
+## New in 3.4h: statues and a rounder bubble
+
+- **Followers on armor stands skip their entrance and exit.** Placing one on a stand, or taking it down, no longer plays the arrival or going-home moment (no particles, sounds or chat): it simply appears or vanishes.
+- **Bones's giant bubble stays round.** Its wobble used to squash it into a big flat disc.
+- A full sweep of every follower's idles, walking and poses turned up nothing else.
 
 ## New in 3.4g: steadier followers
 
