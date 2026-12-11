@@ -28,6 +28,7 @@ ST = '@e[type=minecraft:armor_stand,tag=bm.sdst,limit=1]'                 # (a p
 PLAIN = 'type=minecraft:armor_stand,tag=!bm.ffa,nbt=!{Invisible:1b},nbt=!{Marker:1b}'
 BOX = {'big': {'width': F(0.8), 'height': F(2.1)}, 'small': {'width': F(0.6), 'height': F(1.1)}}
 TURN = 3                                                                  # (degrees a tick: a slow turn, 2 seconds a quarter)
+STIR = 30                                                                 # (ticks a statue may move to settle into a pose)
 OUT = {'n': 0}
 
 
@@ -113,7 +114,16 @@ def generate(G):
                                'execute as @a[distance=..10] run ' + title('@s', 'actionbar', [
                                    T(f'{P295._cap(name)} takes their place on the stand. ', col),
                                    T('(Right-click: sit / stand. Sneak + right-click: turn. Punch: looks, forms & more.)', 'gray')])])
-    fn('p296/hold', ['tag @s add bm.ffpet', 'tag @s add bm.sdpet', 'data merge entity @s {NoAI:1b,Invulnerable:1b,PersistenceRequired:1b}', 'tp @s ~ ~ ~ ~ 0'])
+    fn('p296/hold', ['tag @s add bm.ffpet', 'tag @s add bm.sdpet', 'data merge entity @s {NoAI:1b,Invulnerable:1b,PersistenceRequired:1b}', 'tp @s ~ ~ ~ ~ 0',
+                     f'scoreboard players set @s bm.sdmv {STIR}'])
+    # (3.4g, the owner: "armor stand followers shouldn't move at all - they're essentially statues for display only" - a
+    #  follower on a stand gets STIR ticks to settle into its pose (arriving, sitting or standing, a new look, form or size),
+    #  then its own animation stops (stillstand.py guards every rig's anim and fidget with this score): a statue. The client
+    #  draws a NoAI host exactly as posed, with no breathing, looking or swaying of its own.)
+    G.FUNCS['load'][-1:-1] = ['scoreboard objectives add bm.sdmv dummy']
+    G.FUNCS['tick'].append('scoreboard players remove @e[tag=bm.sdpet,scores={bm.sdmv=1..}] bm.sdmv 1')
+    fn('p296/stir', ['scoreboard players operation #ff bm.pid = @s bm.pid', 'function bm:p68/find',
+                     f'scoreboard players set @e[tag=bm.ffp] bm.sdmv {STIR}', 'tag @e[tag=bm.ffp] remove bm.ffp'])
 
     # ---- each second, each stand (phase68's anchor check hands it here): the item's marker still there? the follower held still
     an = G.FUNCS['p68/anchor']
@@ -185,6 +195,7 @@ def generate(G):
                       'scoreboard players operation #ff bm.pid = @s bm.pid', 'function bm:p68/find',
                       'execute if score #s bm.rng matches 1 as @e[tag=bm.ffp] run data modify entity @s Sitting set value 1b',
                       'execute if score #s bm.rng matches 0 as @e[tag=bm.ffp] run data modify entity @s Sitting set value 0b',
+                      f'scoreboard players set @e[tag=bm.ffp] bm.sdmv {STIR}',
                       'tag @e[tag=bm.ffp] remove bm.ffp'])
     fn('p296/turn', [f'execute as {SEL} at @s run function bm:p296/turn_a',
                      f'execute if entity {SEL.replace("limit=1", "tag=bm.sdturn,limit=1")} run return run ' + say('They turn slowly round. (Sneak + right-click again to stop.)'),
@@ -246,6 +257,7 @@ def generate(G):
                     f'execute if score #act bm.pay matches {S_SIZE} as {ANC} at @s run function bm:p295/f/do_z',
                     f'execute if score #act bm.pay matches {S_RESET} as {ANC} at @s run function bm:p295/f/do_reset',
                     f'execute if score #act bm.pay matches {S_LOOK}..{S_RESET} at {ANC} run particle minecraft:wax_on ~ ~1 ~ 0.3 0.5 0.3 0 6',
+                    f'execute if score #act bm.pay matches {S_LOOK}..{S_RESET} as {ANC} at @s run function bm:p296/stir',
                     'tag @e[tag=bm.sdsel] remove bm.sdsel',
                     'function bm:p296/page', 'tag @e[tag=bm.pvsel] remove bm.pvsel'])
     fn('p296/lost', ['tag @e[tag=bm.pvsel] remove bm.pvsel', say('(That stand isn\'t near you any more.)')])

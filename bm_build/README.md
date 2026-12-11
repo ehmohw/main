@@ -1,4 +1,4 @@
-# Black Market — v3.4f (Java 26.4)
+# Black Market — v3.4g (Java 26.4)
 
 The Black Market now ships as **one complete pack, boss dungeons included** (the old "Phase 2 TEST" build is the main version). This README covers the market and the world; `README_PHASE2.md` covers the seven boss dungeons and the Hollow King's gear.
 
@@ -20,6 +20,20 @@ A data pack + resource pack. No mods required, and it works alongside Fabric.
 New structures only generate in **chunks that haven't been explored yet**. Fly out to fresh land, or use the admin commands below to place one for testing.
 
 Without the resource pack, the tokens, keys, hats and rats show as missing textures. Everything still works.
+
+## New in 3.4g: steadier followers
+
+- **No more walking jitter.** Followers' models no longer shudder or dip into the floor as they walk. The model is drawn
+  right on its follower, instead of being nudged a tick ahead on some frames and not others.
+- **A head turn first, then the body.** A follower standing near you turns just its head to look at you. Its body only
+  turns once you've moved well round it (or when it walks off), and then smoothly.
+- **Gentler motion.** Leaning into turns, breathing and the swing of capes, tails and wings are all much softer, so
+  followers no longer look squishy or fling their parts about when they turn.
+- **Heads keep up when sitting.** When a follower sits and turns to face you, its head turns with its body instead of
+  trailing half a second behind.
+- **The Gem of Creativity's face is always visible.** Its face no longer turns edge-on into the gem to "look" at you.
+- **Followers on armor stands are statues.** A follower on a stand settles into its pose (standing or sitting, a new
+  look, form or size) and then holds perfectly still. Sneak + right-click still turns it slowly round if you want.
 
 ## New in 3.4f: room to perform, and talking mouths
 

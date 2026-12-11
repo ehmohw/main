@@ -33,7 +33,8 @@ public final class Anim {
 	/** one follower's motion, kept between frames */
 	static final class Motion {
 		float lastT = -1, yaw, yawRate, speed, lookYaw, lookPitch, squashAt = -1000, squashAmt, sitAmt, napAmt;
-		boolean init, wasAir; double px, py, pz, fall;
+		boolean init, wasAir, turning; double px, py, pz, fall;
+		float body;                                       // (3.4g: the yaw its body is shown at - it turns only when it must)
 		final Map<String, float[]> spr = new HashMap<>();   // role -> {sway, swayV, swing, swingV}
 		// this frame
 		float key = -1;
@@ -45,6 +46,8 @@ public final class Anim {
 
 	static final Map<Integer, Display.RenderState> RAW = new HashMap<>();
 	static final float D = (float) Math.PI / 180f;
+	static final java.util.Set<String> FLAT_FACE = java.util.Set.of("gem");   // (its "head" is a face drawn on its body, not a head)
+	static final boolean ANIMLOG = Boolean.getBoolean("bmcompanion.animlog");
 
 	/** the mixin's hook: a roster part's render state, bent by its life (or as it was) */
 	public static Display.RenderState wrap(Display d, Display.RenderState rs) {
@@ -61,6 +64,10 @@ public final class Anim {
 		LifeSettings.read();
 		if (!LifeSettings.motion) return rs;
 		if (s != null && (s.flags & 32) != 0) return rs;      // (the pack's own moment: it poses them itself)
+		// (3.4g, the owner: "armor stand followers shouldn't move at all - they're essentially statues for display only" - a
+		//  host with no AI (a follower on a stand, or the pack posing them) is drawn exactly as posed: no breathing, looking
+		//  or swaying of its own)
+		if (Minecraft.getInstance().level != null && Minecraft.getInstance().level.getEntity(host) instanceof net.minecraft.world.entity.Mob mob && mob.isNoAi()) return rs;
 		var inner = rs.transformation();
 		int id = d.getId();
 		return new Display.RenderState(p -> bend(d, id, host, inner.get(p)), rs.billboardConstraints(), rs.brightnessOverride(),
@@ -153,10 +160,24 @@ public final class Anim {
 		if (t < m.lastT - 1) dt = 0;
 		m.lastT = t;
 		// how it's moving: its turn rate, its speed forward, landing
-		if (!m.init) { m.init = true; m.yaw = yaw; m.px = host.getX(); m.py = host.getY(); m.pz = host.getZ(); }
+		if (!m.init) { m.init = true; m.yaw = yaw; m.body = yaw; m.px = host.getX(); m.py = host.getY(); m.pz = host.getZ(); }
 		Vec3 hp = host.getPosition(pt);
+		float bodyWas = m.body;
+		{	// (3.4g, the owner: "a simple head turn ... their body turning when the player moves far enough" - the body holds still
+			//  while it stands, and its head does the looking; it turns (smoothly) only when the way it faces is 60 degrees off,
+			//  or as it walks)
+			float off = wrap(yaw - m.body);
+			double mvx = hp.x - m.px, mvz = hp.z - m.pz;
+			boolean moving = dt > 0 && Math.sqrt(mvx * mvx + mvz * mvz) / dt > 0.6;
+			if (moving || Math.abs(off) > 60 || (s.flags & 2) != 0 || !LifeSettings.motion) m.turning = true;
+			if (m.turning) {
+				float step = (moving ? 540 : 240) * dt;
+				m.body = Math.abs(off) <= step ? yaw : m.body + Math.signum(off) * step;
+				if (Math.abs(wrap(yaw - m.body)) < 2 && !moving) m.turning = false;
+			}
+		}
 		if (dt > 0) {
-			float dy = wrap(yaw - m.yaw);
+			float dy = wrap(m.body - bodyWas);
 			m.yawRate += (dy / dt - m.yawRate) * Math.min(1, dt * 8);
 			double fx = -Math.sin(yaw * D), fz = Math.cos(yaw * D);
 			double vf = ((hp.x - m.px) * fx + (hp.z - m.pz) * fz) / dt;
@@ -188,22 +209,18 @@ public final class Anim {
 		float sy = 1, sxz = 1;
 		if (!held) {
 			// breathing (deeper asleep) and a float's bob
-			float br = napA > 0.5f ? 0.03f : 0.014f, period = napA > 0.5f ? 90 : 60;
-			sy *= 1 + br * (float) Math.sin(t * 2 * Math.PI / period);
+			float br = napA > 0.5f ? 0.03f : 0.008f, period = napA > 0.5f ? 90 : 60;
+			if (Math.abs(m.speed) < 0.4f) sy *= 1 + br * (float) Math.sin(t * 2 * Math.PI / period);   // (3.4g: breathing only standing still)
 			if (who.kind.equals("float") || who.kind.equals("fish")) gt.y += 0.05f * (float) Math.sin(t * 2 * Math.PI / 50);
 			// leaning into turns and runs
-			gq.rotateZ(clamp(m.yawRate * 0.05f, -7, 7) * D);
-			gq.rotateX(clamp(m.speed * 0.9f, -3, 5) * D);
+			gq.rotateZ(clamp(m.yawRate * 0.02f, -2.5f, 2.5f) * D);       // (3.4g: gentler - it read as squishy)
+			gq.rotateX(clamp(m.speed * 0.6f, -2, 3) * D);
 			// landing
 			float su = (t - m.squashAt) / 6f;
-			if (su >= 0 && su < 1) { float k = (1 - su) * (1 - su) * m.squashAmt; sy *= 1 - k; sxz *= 1 + k * 0.5f; }
+			if (su >= 0 && su < 1) { float k = (1 - su) * (1 - su) * Math.min(0.1f, m.squashAmt); sy *= 1 - k; sxz *= 1 + k * 0.5f; }
 			// keeping up with the body (no floating behind)
-			Vec3 lag = lag(host, root, pt);
-			if (lag != null) {
-				Vector3f l = new Vector3f((float) lag.x, (float) lag.y, (float) lag.z);
-				new Quaternionf().rotationY(yaw * D).transform(l);    // (to local)
-				gt.add(l);
-			}
+			// (3.4g: no "keeping up" shift any more - the model is drawn on its host already, and the shift, a tick of movement
+			//  on some frames and not others, made every follower jitter as it walked, and dipped them into the floor on steps)
 		}
 		// sitting and napping
 		boolean legged = who.kind.equals("biped") || who.kind.equals("quad") || who.kind.equals("bird");
@@ -233,13 +250,23 @@ public final class Anim {
 			default -> {}
 		}
 		Vector3f feet = new Vector3f((float) hp.x, (float) hp.y, (float) hp.z);
+		if (ANIMLOG) {
+			Vec3 rp = root.getPosition(pt);
+			Vector3f gw0 = new Quaternionf().rotationY(-yaw * D).transform(new Vector3f(gt));
+			org.slf4j.LoggerFactory.getLogger("bmanim").info(String.format("ANIM %s %d %.3f %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f", who.key, System.nanoTime() / 1000000, pt,
+				hp.x, hp.y, hp.z, rp.x + gw0.x, rp.y + gw0.y, rp.z + gw0.z, rp.x, rp.z));
+		}
 		Quaternionf ry = new Quaternionf().rotationY(-yaw * D);
 		Vector3f gw = ry.transform(new Vector3f(gt));
 		m.g = new Matrix4f().translation(feet).translate(gw).rotate(new Quaternionf(ry).mul(gq).mul(new Quaternionf(ry).conjugate()))
 			.rotate(ry).scale(sxz, sy, sxz).rotate(new Quaternionf(ry).conjugate()).translate(-feet.x, -feet.y, -feet.z);
+		float hold = wrap(m.body - yaw);                      // (3.4g: shown at its body's yaw, not the host's)
+		if (Math.abs(hold) > 0.01f)
+			m.g = new Matrix4f().translation(feet).rotate(new Quaternionf().rotationY(-hold * D)).translate(-feet.x, -feet.y, -feet.z).mul(m.g);
 
 		// the head: looking, and the head's part of a gesture
-		if (who.head != null) {
+		if (who.head != null && !FLAT_FACE.contains(who.key)) {   // (3.4g: the Gem's face is a plate on its table - turned to look, it
+			//  swung edge-on into the stone and was hidden)
 			Entity look = s.look >= 0 ? mc.level.getEntity(s.look) : s.gOther >= 0 && !g.isEmpty() ? mc.level.getEntity(s.gOther) : null;
 			if (look == null && mc.player != null && mc.player.distanceTo(host) < 5.5 && (s.flags & 4) == 0) look = mc.player;
 			float ty = 0, tp = 0;
@@ -247,8 +274,13 @@ public final class Anim {
 			if (look != null && hid != null && mc.level.getEntity(hid) instanceof Display hd) {
 				Vec3 from = hd.getPosition(pt).add(0, 0.2, 0), to = look.getEyePosition(pt);
 				Vector3f d = new Vector3f((float) (to.x - from.x), (float) (to.y - from.y), (float) (to.z - from.z));
-				new Quaternionf().rotationY(yaw * D).transform(d);
-				ty = clamp((float) Math.toDegrees(Math.atan2(d.x, d.z)), -55, 55);
+				// (3.4g, the owner: "follower's heads seem to lag behind their body when they go to sit" - the pack turns a sitting
+				//  follower to face you, and the head, eased from where it was looking relative to the body, swung round after it a
+				//  half second late: carried by the body's turn, it keeps looking where it looked, and only its own look is eased)
+				Vector3f d0 = new Quaternionf().rotationY(bodyWas * D).transform(new Vector3f(d));
+				new Quaternionf().rotationY(m.body * D).transform(d);
+				m.lookYaw = clamp(m.lookYaw + wrap((float) Math.toDegrees(Math.atan2(d.x, d.z) - Math.atan2(d0.x, d0.z))), -65, 65);
+				ty = clamp((float) Math.toDegrees(Math.atan2(d.x, d.z)), -65, 65);
 				tp = clamp((float) -Math.toDegrees(Math.atan2(d.y, Math.sqrt(d.x * d.x + d.z * d.z))), -30, 30);
 				if (Math.abs(Math.toDegrees(Math.atan2(d.x, d.z))) > 110) { ty = 0; tp = 0; }
 			}
@@ -333,7 +365,7 @@ public final class Anim {
 		for (var sp : who.springs.entrySet()) {
 			float[] st = m.spr.computeIfAbsent(sp.getKey(), k -> new float[4]);
 			float w0 = sp.getValue()[0], z = Math.max(0.1f, sp.getValue()[1] / 100f);
-			float swayT = clamp(-m.yawRate * 0.12f, -35, 35), swingT = clamp(-m.speed * 6f, -30, 20);
+			float swayT = clamp(-m.yawRate * 0.04f, -15, 15), swingT = clamp(-m.speed * 4f, -18, 12);   // (3.4g: a third as hard - they flung)
 			if (g.equals("wag") && who.tail.contains(sp.getKey())) swayT += 35 * (float) Math.sin(t * 1.4) * e;
 			if (g.equals("dance")) swayT += 15 * (float) Math.sin(t * 0.4) * e;
 			int n = dt > 0 ? (int) Math.ceil(dt / 0.01f) : 0;
@@ -342,7 +374,7 @@ public final class Anim {
 				st[1] += (-w0 * w0 * (st[0] - swayT) - 2 * z * w0 * st[1]) * h; st[0] += st[1] * h;
 				st[3] += (-w0 * w0 * (st[2] - swingT) - 2 * z * w0 * st[3]) * h; st[2] += st[3] * h;
 			}
-			st[0] = clamp(st[0], -60, 60); st[2] = clamp(st[2], -45, 45);
+			st[0] = clamp(st[0], -25, 25); st[2] = clamp(st[2], -25, 25);
 			Quaternionf q = new Quaternionf().rotateY(st[0] * D).rotateX(st[2] * D);
 			m.rot.merge(sp.getKey(), q, (a, c) -> a.mul(c));
 		}
@@ -373,8 +405,10 @@ public final class Anim {
 
 	/** how far the model trails its body this frame (the host's lag minus the root part's), or null */
 	static Vec3 lag(Entity host, Display root, float pt) {
-		Vec3 goal = root.getInterpolation().hasActiveInterpolation() ? root.getInterpolation().target().position() : root.position();
-		Vec3 hostLag = host.getPosition(pt).subtract(host.position()), rootLag = root.getPosition(pt).subtract(goal);
+		// (3.4g: only a real gap between where the host is drawn and where the model is drawn, beyond where each one stands this
+		//  tick - measured against the model's interpolation target, it pushed a walking model a tick ahead, and only on some
+		//  frames: every follower jittered as it walked)
+		Vec3 hostLag = host.getPosition(pt).subtract(host.position()), rootLag = root.getPosition(pt).subtract(root.position());
 		Vec3 d = hostLag.subtract(rootLag);
 		double l = d.length();
 		if (l < 1e-4 || l > 2) return null;

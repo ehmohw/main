@@ -52,6 +52,17 @@ const res = [];
     await run(`${O}tag @e[tag=t436s] remove t436s`);
     return tokens(out);
   };
+  // (3.4g: a statue - every part's pose, place and facing, as the server holds them)
+  const poses = async (at, r) => {
+    await run(`${O}execute at ${at} run tag @e[type=minecraft:item_display,distance=..${r}] add t436q`);
+    const out = [];
+    for (let i = 0; i < 80; i++) { const sel = '@e[type=minecraft:item_display,tag=t436q,limit=1]';
+      const t = await run(`${O}data get entity ${sel} transformation`); if (/No entity/.test(t)) break;
+      out.push(t.replace(/^.*?has the following entity data: /, '') + ' ' + (await run(`${O}data get entity ${sel} Pos`)).replace(/^.*?data: /, '') + ' ' + (await run(`${O}data get entity ${sel} Rotation`)).replace(/^.*?data: /, ''));
+      await run(`${O}tag ${sel} remove t436q`); }
+    await run(`${O}tag @e[tag=t436q] remove t436q`);
+    return out.sort().join('\n');
+  };
   const key = (t) => [...t].filter(x => !/^s:/.test(x)).sort().join(' ');   // (3.2t: a blink isn't a look; 3.3a: nor is any face - an idle mood ("happy") came and went mid-check)
 
   const X = 16900, Y = 100, Z = 16100;
@@ -104,6 +115,10 @@ const res = [];
     ok('...the box that took the click gone, the stand\'s own there', (await cnt(BOXO(sx, sz))) === 0 && (await cnt(BOXI(sx, sz))) === 1);
     await sleep(3000);
     ok('...three seconds on, still standing on the stand', (await cnt(PET(K, sx, sz).replace('distance=..1.2', 'distance=..0.3'))) === 1);
+    // (3.4g, the owner: "armor stand followers shouldn't move at all - they're essentially statues for display only")
+    const still0 = await poses(STAND(sx, sz), 2.5); await sleep(3000); const still1 = await poses(STAND(sx, sz), 2.5);
+    ok('...a statue: every part exactly as it was three seconds before (no idle cycle, no fidget, no turning)', still0.length > 0 && still0 === still1,
+       still0 === still1 ? '' : still0.split('\n').filter(l => !still1.includes(l)).slice(0, 2).join(' | ').slice(0, 240));
     // right-click: sit / stand
     A.slot(1); await sleep(300);
     let b = await entOf(A, BOXI(sx, sz)); A.bars.length = 0; A.interact(b.entityId); await sleep(900);
