@@ -83,14 +83,14 @@ class C(RP.Cfg):
              1: (16, [(0, 'walk_0'), (4, 'walk_1'), (8, 'walk_2'), (12, 'walk_3')]),
              2: (12, [(0, 'run_0'), (3, 'run_1'), (6, 'run_2'), (9, 'run_3')]), 3: (None, [(0, 'jump')]),
              4: (480, [(0, 'sit_a'), (120, 'sit_b'), (160, 'sit_c'), (200, 'sit_b'), (240, 'sit_c'), (280, 'sit_a')]),
-             6: (None, [(0, 'happy')]),
+             6: (None, [(2 * i, n) for i, n in enumerate(A.TWIRL)]),          # (3.4j: the twirl in 60-degree steps - no wings through the gem)
              7: (None, [(0, 'conjure_up'), (3, 'conjure')]),
              8: (None, [(0, 'conjure_up'), (6, 'conjure'), (14, 'idle_a')]),
-             12: (None, [(0, 'conjure_up'), (8, 'conjure'), (14, 'conjure_up'), (20, 'conjure'), (30, 'happy')]),
-             14: (None, [(0, 'happy'), (16, 'idle_b')]),
+             12: (None, [(0, 'conjure_up'), (8, 'conjure'), (14, 'conjure_up'), (20, 'conjure')] + [(30 + 2 * i, n) for i, n in enumerate(A.TWIRL)]),
+             14: (None, [(2 * i, n) for i, n in enumerate(A.TWIRL)] + [(16, 'idle_b')]),
              10: (16, [(2 * i, f'swim_{i}') for i in range(A.SWIM_FRAMES)])}
     DUR = {'idle_a': 40, 'idle_b': 40, 'walk_0': 4, 'walk_1': 4, 'walk_2': 4, 'walk_3': 4, 'run_0': 3, 'run_1': 3, 'run_2': 3, 'run_3': 3,
-           'jump': 4, 'sit_a': 30, 'sit_b': 40, 'sit_c': 40, 'happy': 10, 'conjure_up': 5, 'conjure': 3, 'hurt': 3, 'tired': 20}
+           'jump': 4, 'sit_a': 30, 'sit_b': 40, 'sit_c': 40, 'happy': 3, **{f'twirl_{k}': 2 for k in range(1, 6)}, 'conjure_up': 5, 'conjure': 3, 'hurt': 3, 'tired': 20}
     QUIPS = ['(the Gem twinkles: :D)', '(the Gem spins with delight: ^-^)', '(the Gem glows: c:)', '(the Gem sparkles: :3)', '(the Gem hums happily: o3o)', '(the Gem: lol)']
     HELLO = ('(the Gem floats down to you, sparkling: :D)', '(a swirl of colour, and the Gem is there: ^-^)', '(the Gem twinkles goodbye and drifts off: c:)')
     SIT = ('(the Gem lifts and brightens: :)', '(the Gem settles low and dims: -_-)')
@@ -116,7 +116,7 @@ class C(RP.Cfg):
     BURST = ['particle minecraft:end_rod ~ ~1 ~ 0.4 0.4 0.4 0.03 12', 'particle minecraft:dust{color:[0.4,1.0,0.7],scale:1.2} ~ ~1 ~ 0.4 0.4 0.4 0 10']
     FADE_SOUND = 'playsound minecraft:block.amethyst_block.chime neutral @a[distance=..20] ~ ~ ~ 1 1.4'
     SUMMON_EXTRA = ['playsound minecraft:block.amethyst_cluster.place neutral @a[distance=..24] ~ ~ ~ 1 1.2']
-    ENC_POSES = [(0, 'idle_a'), (40, 'happy'), (60, 'idle_b')]
+    ENC_POSES = [(0, 'idle_a')] + [(40 + 2 * i, n) for i, n in enumerate(A.TWIRL)] + [(60, 'idle_b')]
     ADV = ('The Creative Spark', 'The Gem of Creativity comes to you')
     ADMIN_HINT = 'Walk with Mr. Capshun, Kettle and Emma at once.'
     MEET_HINT = 'Mr. Capshun, Kettle and Emma, together.'

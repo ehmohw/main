@@ -349,8 +349,12 @@ POSES = {
     # balanced on its point, turning slowly (the cycle steps it round)
     'sit_b': P(body=qs(('y', 45), ('z', 6)), halo=spin(11.25), _off=(0, -11.6, 0)),
     'sit_c': P(body=qs(('y', 135), ('z', -6)), halo=spin(33.75), _off=(0, -11.6, 0)),
-    # a twirl - all the way round, up on its toes
-    'happy': P(body=qs(('y', 180), ('z', 8)), halo=spin(67.5), _off=(0, 2.5, 0)),
+    # a twirl - all the way round, up on its toes. (3.4j, the owner: "the GoC's wings still clipping sometimes when it spins around" -
+    #  a display part's turn is interpolated as a turn but its place as a straight line, so one 180-degree pose swung the wings at its
+    #  back straight through the gem. The twirl is now five 60-degree steps (TWIRL, phase231's cycles), and 'happy' itself - played
+    #  on its own from anywhere, a life moment's - only a little happy turn, up on its toes.)
+    **{f'twirl_{k}': P(body=qs(('y', 60 * k), ('z', 8)), _off=(0, 2.5, 0)) for k in range(1, 6)},
+    'happy': P(body=qs(('y', 24), ('z', 8)), halo=spin(67.5), _off=(0, 2.5, 0)),
     # conjuring a Buddy: rising, the crown tipped up - then flaring forward, the halo flung round
     'conjure_up': P(body=qs(('x', -18)), halo=spin(30), _off=(0, 3.0, 0)),
     'conjure': P(body=qs(('x', 12), ('y', 8)), halo=spin(110), _off=(0, 5.0, 0)),
@@ -370,6 +374,7 @@ HALO_TURN = 120                                    # (ticks for one full turn of
 for _p in POSES.values():
     _p.pop('halo', None)
 
+TWIRL = [f'twirl_{k}' for k in range(1, 6)] + ['happy']          # (3.4j: all the way round, 60 degrees a step - 2 ticks each)
 DRAFT = ['idle_a', 'idle_b', 'walk_1', 'run_1', 'jump', 'sit_a', 'sit_b', 'sit_c', 'happy', 'conjure_up', 'conjure', 'hurt', 'tired', 'swim_2']
 
 
@@ -661,7 +666,7 @@ def wingpose(lift, sweep):
     return {'wing_r': r, 'wing_l': (r[0], -r[1], -r[2], r[3])}          # (mirrored across his middle)
 
 
-WING_POSE = {'idle_a': (0, 0), 'idle_b': (12, -6), 'jump': (24, -14), 'sit_a': (0, 44), 'sit_b': (2, 30), 'sit_c': (2, 30), 'happy': (14, -16),
+WING_POSE = {**{f'twirl_{k}': (14, -16) for k in range(1, 6)}, 'idle_a': (0, 0), 'idle_b': (12, -6), 'jump': (24, -14), 'sit_a': (0, 44), 'sit_b': (2, 30), 'sit_c': (2, 30), 'happy': (14, -16),
              'conjure_up': (26, 8), 'conjure': (16, -24), 'hurt': (0, 36), 'tired': (0, 46)}
 WING_POSE.update({f'walk_{k}': (5 + 5 * math.sin(math.pi * k / 2), 18) for k in range(4)})
 WING_POSE.update({f'run_{k}': (-8 + 3 * math.sin(math.pi * k / 2), 38) for k in range(4)})
