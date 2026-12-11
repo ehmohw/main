@@ -6,7 +6,7 @@ steps out of it and makes themselves at home, wandering around the frame (they d
 - Sneak + right-click the frame: send them back into it, or call them out again - so the item can hang there as
   plain decoration.
 - Take the item out (or break the frame): they go with it.
-- They faint like any follower: 5 minutes later they're back by the frame.
+- (3.4h) They can't be hurt; one that strays too far vanishes and is back by the frame a moment later.
 - They won't come out where they won't be summoned (in the market, in a dungeon).
 A framed follower is nobody's: its "owner" is an invisible marker armor stand at the frame (the tamed wolf or cat
 wanders near it and walks back to it, the vanilla way), carrying an id of its own - so it never follows, buffs or
@@ -86,7 +86,12 @@ def generate(G):
         # two of them (a chunk that loaded late): the extra one goes
         'execute as @e[tag=bm.ffp,sort=furthest] run function bm:p68/dup',
         'execute if score @s bm.ffsit matches 1 as @e[tag=bm.ffp,tag=!bm.ffdup] run data modify entity @s Sitting set value 1b',
-        'execute if score @s bm.ffm matches 3.. run function bm:p68/fainted',
+        # (3.4h) a framed follower can't be hurt (a moment's release can clear it: put it back), and one that strays past 24 blocks goes - back by the frame at once
+        'execute as @e[tag=bm.ffp] run data merge entity @s {Invulnerable:1b}',
+        'tag @s add bm.ffhere',
+        'execute as @e[tag=bm.ffp] at @s unless entity @e[type=minecraft:armor_stand,tag=bm.ffhere,distance=..24] run function bm:p68/drop',
+        'tag @s remove bm.ffhere',
+        'execute if score @s bm.ffm matches 2.. run function bm:p68/fainted',
         'tag @e[tag=bm.ffp] remove bm.ffp', 'tag @e[tag=bm.ffdup] remove bm.ffdup'])
     fn('p68/back', ['scoreboard players set @s bm.ffcd 0', 'function bm:p68/spawn'])
     # (#ff = the id) tag the follower(s) of this frame: bm.ffp
@@ -99,10 +104,8 @@ def generate(G):
        [f'execute if entity @s[tag={tag}] run return run function bm:p68/drop_{k}' for k, (_n, _i, _h, tag, *_r) in KINDS.items()])
     for k, (_n, _i, _h, _t, _s, dismiss, sel, *_r) in KINDS.items():
         fn(f'p68/drop_{k}', [f'tag @s add {sel}', f'function bm:{dismiss}', f'tag @e[tag={sel}] remove {sel}'])
-    fn('p68/fainted', [f'scoreboard players set @s bm.ffcd {CD}', 'scoreboard players set @s bm.ffm 0', 'scoreboard players set @s bm.ffsit 0'] +
-       [f'execute if score @s bm.ffk matches {n} run ' + tellraw('@a[distance=..32]', PREFIX + [T(f'{name} faints! ', col, bold=True),
-                                                                                              T(f'Back by the frame in {CD // 60} minutes.', 'gray')])
-        for k, (n, _i, _h, _t, _s, _d, _sel, name, col) in KINDS.items()])
+    # (3.4h) gone (strayed, or somehow lost): back by the frame next second - no cooldown, no word in chat
+    fn('p68/fainted', ['scoreboard players set @s bm.ffcd 1', 'scoreboard players set @s bm.ffm 0', 'scoreboard players set @s bm.ffsit 0'])
     # the frame's gone, or the item's out of it: the follower goes, and so does the anchor
     fn('p68/gone', ['tag @e[tag=bm.ffsel] remove bm.ff', 'tag @e[tag=bm.ffsel] remove bm.ffsel', 'function bm:p68/find',
                     'execute as @e[tag=bm.ffp] at @s run function bm:p68/drop', 'tag @e[tag=bm.ffp] remove bm.ffp', 'kill @s'])

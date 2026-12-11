@@ -58,7 +58,8 @@ public final class Ui {
 		var m = java.util.regex.Pattern.compile("^/?trigger bm\\.act set (\\d+)$").matcher(cmd.trim());
 		if (!m.matches()) return;
 		if (!p.entityTags().contains("bm.pwc")) { p.sendOverlayMessage(net.minecraft.network.chat.Component.literal("You need your Partner Wheel with you (or on your Rat Pack).")); return; }
-		run(s, p, "PARTNERS", "function bm:p179/w/open", "scoreboard players set @s bm.act " + m.group(1), "function bm:p28/act");
+		run(s, p, "PARTNERS", "function bm:p179/w/open", "scoreboard players set @s bm.act " + m.group(1), "function bm:p28/act",
+			"tag @s remove bm.pwreo", "scoreboard players set @s bm.menu 0");      // (3.4h: the owner - V just calls them; the Partners page the dialog reopens after a call stays shut)
 	}
 
 	static void send(ServerPlayer p, CompoundTag t) { ServerPlayNetworking.send(p, new BmPayload.ToClient(t)); }

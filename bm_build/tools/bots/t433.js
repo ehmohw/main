@@ -149,10 +149,12 @@ const res = [];
   await run('scoreboard objectives remove t433x');
   // (her row pressed from the wheel, both ways: the page's own button, so Call and Send home toggle)
   const out0 = await cnt(EM);
+  const dnA = A.dialogN.length;
   if (row) { ask({ op: 'pw_do', cmd: cmdOf(row) }); }
   ok(`her row pressed from the wheel (${out0 ? 'Send home' : 'Call'}): ${out0 ? 'she goes home' : 'she comes'}, as the page does it`,
      row && await wait(15000, async () => (await cnt(EM)) === (out0 ? 0 : 1)), `${cmdOf(row)}; out ${await cnt(EM)}`);
   await sleep(1500);
+  ok('...and that\'s all: no menu opens (3.4h: V just calls - the Partners page stays shut)', A.dialogN.length === dnA, `${A.dialogN.length - dnA} dialog(s)`);
   if (row) { ask({ op: 'pw_do', cmd: cmdOf(row) }); }
   ok('...pressed again: the other way', row && await wait(15000, async () => (await cnt(EM)) === out0), `out ${await cnt(EM)}`);
   const dn0 = A.dialogN.length;
