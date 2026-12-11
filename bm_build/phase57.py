@@ -91,14 +91,14 @@ def generate(G):
     DUR.update({f'hover_{i}': 3 for i in range(ART.HOVER_FRAMES)})
     DUR.update({f'swim_{i}': 3 for i in range(ART.SWIM_FRAMES)})
     DUR.update({f'loco_{b}_{f}': ART.LOCO_STEP[b][1] for b in ART.LOCO_STEP for f in range(4)})
-    def xf_nbt(pose, p):
-        rot, tr = ART.part_xf(pose, p)
+    def xf_nbt(pose, p, slim=False):
+        rot, tr = (ART.slim_xf if slim else ART.part_xf)(pose, p)
         return f'left_rotation:{snbt(qf(rot))},translation:[{tr[0]:.4f}f,{tr[1]:.4f}f,{tr[2]:.4f}f]'
     for name, pose in ART.POSES.items():
         d = DUR[name]
-        fn(f'p57/pose/{name}', [f'execute as @e[type=minecraft:item_display,tag=bm.emsel,tag=bm.ep_{p}] run data merge entity @s '
-                                f'{{start_interpolation:0,interpolation_duration:{d},transformation:{{{xf_nbt(pose, p)}}}}}'
-                                for p in ART.PARTS])
+        fn(f'p57/pose/{name}', [f'execute as @e[type=minecraft:item_display,tag=bm.emsel,tag=bm.ep_{p}{tg}] run data merge entity @s '
+                                f'{{start_interpolation:0,interpolation_duration:{d},transformation:{{{xf_nbt(pose, p, sl)}}}}}'
+                                for p in ART.PARTS for tg, sl in ((('',  False),) if p not in ('armr', 'arml') else ((',tag=!bm.epslim', False), (',tag=bm.epslim', True)))])   # (3.4i: slim outfits)
 
     # ---- the animation driver: state 0 idle, 1 walk, 2 run, 3 air, 4 sit, 5 fly, 6 cast, 7 strike, 8 wave, 9 hover, 10 swim, 20 hug
     CYCLE = {0: (240, [(0, 'idle_a'), (40, 'idle_b'), (80, 'idle_a'), (120, 'idle_hop'), (124, 'idle_b'), (160, 'idle_a'), (200, 'idle_b')]),

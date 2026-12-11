@@ -271,6 +271,10 @@ def generate(G):
         out += [model(f'tag=bm.ep_{p}', f'em_{p}_o{o}').replace('execute as', f'execute if score #emoo bm.rng matches {o} as') for p in ('armr', 'arml', 'legr', 'legl', 'head')]
         out += [model('tag=bm.ep_body', f'em_body_o{o}_m{m}').replace('execute as', f'execute if score #emoo bm.rng matches {o} if score #emo bm.rng matches {m} as')
                 for m in (1, 2, 3, 4, 5)]
+    # (3.4i) the slim outfits: her arm parts tagged, for their own pose lines (phase57_art.slim_xf)
+    out += ['tag @e[type=minecraft:item_display,tag=bm.emsel,tag=bm.ep_armr] remove bm.epslim', 'tag @e[type=minecraft:item_display,tag=bm.emsel,tag=bm.ep_arml] remove bm.epslim',
+            'execute if score #emoo bm.rng matches 1.. run tag @e[type=minecraft:item_display,tag=bm.emsel,tag=bm.ep_armr] add bm.epslim',
+            'execute if score #emoo bm.rng matches 1.. run tag @e[type=minecraft:item_display,tag=bm.emsel,tag=bm.ep_arml] add bm.epslim']
     for o, (nm, c) in OUTFITS.items():
         fn(f'p89/use/outfit{o}', ['execute if score @s bm.gvhc matches 1.. run return 0', 'scoreboard players set @s bm.gvhc 2',
                                   'execute if predicate bm:p20/sneaking run scoreboard players set @s bm.coso 0',

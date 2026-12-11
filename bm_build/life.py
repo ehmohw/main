@@ -156,8 +156,14 @@ def pose_lines1(R, name, k, dur):
             #  not come back" - a part built hidden (scale 0: Emma's wings) is shown by the follower's own form, never by its rest
             #  size: a moment turns and moves it, and leaves its size as the form set it)
             size = '' if R.pscale[p] == 0 else f',scale:[{sc}f,{sc}f,{sc}f]'
-            lines.append(f'execute as {R.psel(p)} run data merge entity @s {{start_interpolation:0,interpolation_duration:{max(1, dur)},transformation:{{'
-                         f'left_rotation:{snbt(RF.qf(q))},translation:[{t[0] * k:.4f}f,{t[1] * k:.4f}f,{t[2] * k:.4f}f]{size}}}}}')
+            # (3.4i: Emma's arms in a slim outfit - phase57_art.slim_xf - their own line)
+            var = [(R.psel(p), q, t)]
+            if R.W == 'emma' and p in ('armr', 'arml') and R.xf is A.part_xf:
+                q2, t2 = A.slim_xf(pz, p)
+                var = [(R.psel(p)[:-1] + ',tag=!bm.epslim]', q, t), (R.psel(p)[:-1] + ',tag=bm.epslim]', q2, t2)]
+            for sel, q, t in var:
+                lines.append(f'execute as {sel} run data merge entity @s {{start_interpolation:0,interpolation_duration:{max(1, dur)},transformation:{{'
+                             f'left_rotation:{snbt(RF.qf(q))},translation:[{t[0] * k:.4f}f,{t[1] * k:.4f}f,{t[2] * k:.4f}f]{size}}}}}')
     else:
         lines = RF.pose(A, pz, max(R.S * k, 0.0001), max(1, dur), R.psel, swap=R.swap, keep=True)
     if R.pose_extra and isinstance(name, str):

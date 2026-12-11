@@ -620,6 +620,23 @@ def torso(lean=0.0, tilt=0.0, turn=0.0):
 
 I = (0.0, 0.0, 0.0, 1.0)
 FOLD = dict(armr=limb(1, 24, -26), arml=limb(-1, 24, -26))       # (hands together in front, from the wider shoulders)
+# (3.4i, the owner: "Emma's model/pose needs to be adjusted when in her purple hoodie or flower top so that there isn't clipping") -
+#  her dress's puffed bodice hid her folded arms' upper ends; the Flower Top and the Cozy Sweater are slim, and the arms showed
+#  sunk in her chest. In those two (her arm parts tagged bm.epslim, phase89) the shoulders sit SLIM_DX design pixels further
+#  out in every pose, and the folded hands open a little (FOLD -> FOLD_SLIM): 2 px deep -> about 0.4 (tools/clipaudit's boxes).
+FOLD_SLIM = dict(armr=limb(1, 28, -14), arml=limb(-1, 28, -14))
+SLIM_DX = 1.0
+
+
+def slim_xf(pose, p):
+    """part_xf for her arms in a slim outfit (anything else: as ever)"""
+    if p not in ('armr', 'arml'):
+        return part_xf(pose, p)
+    if pose.get(p) == FOLD[p]:
+        pose = dict(pose); pose[p] = FOLD_SLIM[p]
+    rot, tr = part_xf(pose, p)
+    sx = 1 if p == 'armr' else -1
+    return rot, (tr[0] - sx * SLIM_DX * RIG_SCALE / 16, tr[1], tr[2])
 def wings(inner, outer, lift=0.0):
     """Wing beat: the inner halves sweep (about y) and lift (about z); the outer halves follow at their own angle."""
     return dict(wingr=qmul(qa('y', -inner), qa('z', -lift)), wingl=qmul(qa('y', inner), qa('z', lift)),
