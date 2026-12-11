@@ -1,4 +1,4 @@
-# Black Market — v3.4h (Java 26.4)
+# Black Market — v3.4i (Java 26.4)
 
 The Black Market now ships as **one complete pack, boss dungeons included** (the old "Phase 2 TEST" build is the main version). This README covers the market and the world; `README_PHASE2.md` covers the seven boss dungeons and the Hollow King's gear.
 
@@ -20,6 +20,11 @@ A data pack + resource pack. No mods required, and it works alongside Fabric.
 New structures only generate in **chunks that haven't been explored yet**. Fly out to fresh land, or use the admin commands below to place one for testing.
 
 Without the resource pack, the tokens, keys, hats and rats show as missing textures. Everything still works.
+
+## New in 3.4i: framed followers stay put, V just calls
+
+- **Framed followers can't be hurt.** A follower that came out of an item frame never faints, and nothing appears in chat. If one wanders too far from its frame it vanishes and is back beside the frame a moment later, with no cooldown. Taking the item out (or breaking the frame) still sends it away.
+- **V on the Partner Wheel just calls.** Releasing V over a partner calls them (or sends them home) without opening a menu. Tapping V still opens the Partners page, and right-clicking a partner still opens their own menu.
 
 ## New in 3.4h: statues and a rounder bubble
 
