@@ -1,4 +1,4 @@
-# Black Market — v3.4i (Java 26.4)
+# Black Market — v3.4j (Java 26.4)
 
 The Black Market now ships as **one complete pack, boss dungeons included** (the old "Phase 2 TEST" build is the main version). This README covers the market and the world; `README_PHASE2.md` covers the seven boss dungeons and the Hollow King's gear.
 
@@ -20,6 +20,11 @@ A data pack + resource pack. No mods required, and it works alongside Fabric.
 New structures only generate in **chunks that haven't been explored yet**. Fly out to fresh land, or use the admin commands below to place one for testing.
 
 Without the resource pack, the tokens, keys, hats and rats show as missing textures. Everything still works.
+
+## New in 3.4j: Emma's slim outfits, the Gem's twirl
+
+- **Emma's arms stay outside her chest in the Flower Top and the Cozy Sweater.** Her dress's puffy bodice hid where her clasped arms crossed her body; the slimmer tops didn't. In those two outfits her shoulders sit a pixel wider and her hands rest loosely together. Her dress and other forms are unchanged.
+- **The Gem of Creativity's wings no longer swing through it when it twirls.** The twirl now goes all the way round in quick steps, and its plain happy pose is a small turn on its toes.
 
 ## New in 3.4i: framed followers stay put, V just calls
 
