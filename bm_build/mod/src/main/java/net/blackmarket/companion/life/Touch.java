@@ -1,5 +1,6 @@
 package net.blackmarket.companion.life;
 
+import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -24,6 +25,17 @@ final class Touch {
 	private Touch() {}
 
 	static void init() {
+		// (3.4k, the owner: "I can hit Emma when she's out as a follower, but not most other followers. And if my followers are in
+		//  neutral mode, they will begin attacking her as well." - the game spares a tamed WOLF from its owner's blows, and nearly
+		//  every follower's body is one; Emma's is a cat, and a blow that lands also sets your wolves on her (their own "attack what
+		//  my owner attacks"). Your own follower - any of the pack's - doesn't take your blow at all,
+		//  so nothing is hurt and nobody is set on it. A follower that isn't yours is left as it was.)
+		AttackEntityCallback.EVENT.register((player, level, hand, target, hit) -> {
+			if (level.isClientSide()) return InteractionResult.PASS;
+			// (its body only: a click box takes no damage, and the pack reads punches on those - menus, picking up)
+			if (target instanceof TamableAnimal f && f.getOwner() == player && f.entityTags().stream().anyMatch(t -> t.startsWith("bm."))) return InteractionResult.FAIL;
+			return InteractionResult.PASS;
+		});
 		UseEntityCallback.EVENT.register((player, level, hand, target, hit) -> {
 			if (level.isClientSide() || hand != InteractionHand.MAIN_HAND || !player.isShiftKeyDown() || !(player instanceof ServerPlayer p) || !Roster.ready()) return InteractionResult.PASS;
 			Entity e = target instanceof Interaction && target.getVehicle() != null ? target.getVehicle() : target;

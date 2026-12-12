@@ -59,7 +59,7 @@ public final class Ui {
 		if (!m.matches()) return;
 		if (!p.entityTags().contains("bm.pwc")) { p.sendOverlayMessage(net.minecraft.network.chat.Component.literal("You need your Partner Wheel with you (or on your Rat Pack).")); return; }
 		run(s, p, "PARTNERS", "function bm:p179/w/open", "scoreboard players set @s bm.act " + m.group(1), "function bm:p28/act",
-			"tag @s remove bm.pwreo", "scoreboard players set @s bm.menu 0");      // (3.4h: the owner - V just calls them; the Partners page the dialog reopens after a call stays shut)
+			"tag @s remove bm.pwreo");      // (3.4h: the owner - V just calls them; the Partners page the dialog reopens after a call stays shut. 3.4k: and nothing more - a reset of bm.menu here left a partner's own menu, opened from the wheel, with every button stale: Emma's Settings, her Wraithfire form)
 	}
 
 	static void send(ServerPlayer p, CompoundTag t) { ServerPlayNetworking.send(p, new BmPayload.ToClient(t)); }
