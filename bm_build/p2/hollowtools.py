@@ -25,7 +25,7 @@ MODES = {  # iid: (fortune-mode enchantments, silk-mode enchantments)
     'conq_shovel': (ench(efficiency=10, fortune=4), ench(efficiency=10, silk_touch=1)),
     'conq_hoe': (ench(efficiency=10, fortune=5), ench(efficiency=10, silk_touch=1)),
 }
-LOGS = ['oak_log', 'spruce_log', 'birch_log', 'jungle_log', 'acacia_log', 'dark_oak_log', 'mangrove_log', 'cherry_log', 'pale_oak_log',
+LOGS = ['oak_log', 'spruce_log', 'birch_log', 'jungle_log', 'acacia_log', 'dark_oak_log', 'mangrove_log', 'cherry_log', 'pale_oak_log', 'poplar_log',
         'crimson_stem', 'warped_stem']
 CROPS = [('wheat', 7), ('carrots', 7), ('potatoes', 7), ('beetroots', 3), ('nether_wart', 3), ('melon_stem', 7), ('pumpkin_stem', 7),
          ('sweet_berry_bush', 3), ('pitcher_crop', 4)]
