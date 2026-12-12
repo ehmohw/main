@@ -1,5 +1,6 @@
 package net.blackmarket.companion.life;
 
+import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.minecraft.core.component.DataComponents;
@@ -30,6 +31,13 @@ final class Touch {
 		//  every follower's body is one; Emma's is a cat, and a blow that lands also sets your wolves on her (their own "attack what
 		//  my owner attacks"). Your own follower - any of the pack's - doesn't take your blow at all,
 		//  so nothing is hurt and nobody is set on it. A follower that isn't yours is left as it was.)
+		// (3.4l) a mob a player named (bm.named, the pack's) is nobody's foe: nothing a follower does - its bite, its bolt, its
+		// trident in flight - lands on it (the pack's own selectors skip it; this catches the blows that don't go through one)
+		ServerLivingEntityEvents.ALLOW_DAMAGE.register((victim, src, amt) -> {
+			if (!victim.entityTags().contains("bm.named")) return true;
+			return !(follower(src.getEntity()) || follower(src.getDirectEntity())
+					|| (src.getDirectEntity() instanceof net.minecraft.world.entity.projectile.Projectile pr && follower(pr.getOwner())));
+		});
 		AttackEntityCallback.EVENT.register((player, level, hand, target, hit) -> {
 			if (level.isClientSide()) return InteractionResult.PASS;
 			// (its body only: a click box takes no damage, and the pack reads punches on those - menus, picking up)
@@ -95,5 +103,11 @@ final class Touch {
 		if (score > 0) m.gifts.merge(id, score, Integer::sum);
 		if (Life.now - m.lastGiftGain > 1200) { m.lastGiftGain = Life.now; Memory.gain(st, score + 1); }
 		Bonds.touch();
+	}
+
+	static boolean follower(Entity e) {
+		if (e == null) return false;
+		for (String t : e.entityTags()) if (t.equals("bm.ally") || (t.startsWith("bm.") && t.endsWith("pet"))) return true;
+		return false;
 	}
 }

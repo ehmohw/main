@@ -45,7 +45,7 @@ LORE = {
                        ('LEECH: one blow in four heals you 3.', 'aqua'), ('3D wings, for screenshots: /trigger bm.wings3d', 'dark_gray')],
     'dread_greaves': [('Cracked void-plate, bone at the knee.', 'gray'), ('Worn: Poison and Wither can\'t take you.', 'blue'),
                       ('HEX: one blow in four - 5 more through', 'aqua'), ('its armour, weakened and withering.', 'aqua')],
-    'dread_treads': [('Clawed boots of the deep Dread.', 'gray'), ('Worn: no fall damage; Dolphin\'s Grace.', 'blue'),
+    'dread_treads': [('Clawed boots of the deep Dread.', 'gray'), ('Worn: no fall damage; Dolphin\'s Grace;', 'blue'), ('you walk up a full block.', 'blue'),
                      ('FRENZY: one blow in four - 5 more,', 'aqua'), ('and Strength for you.', 'aqua')],
 }
 SET_LORE = [('THE SET - DREAD RENDING: sneak and strike:', RED), ('24 through every armour, 8 round it (45 s).', RED),
@@ -58,6 +58,7 @@ for _iid, (_base, _slot, _arm, _nm, _hn, _asset, _boss) in PIECES.items():
             attr('knockback_resistance', 0.1, _slot, ident=f'bm:{_iid}_kb')]
     if _iid == 'dread_carapace': mods.append(attr('max_health', 4, _slot, ident='bm:dread_carapace_hp'))
     if _iid == 'dread_treads': mods.append(attr('fall_damage_multiplier', -1, _slot, op='add_multiplied_total', ident='bm:dread_treads_fall'))
+    if _iid == 'dread_treads': mods.append(attr('step_height', 0.5, _slot, ident='bm:dread_treads_step'))      # (3.4l: up a full block, as the Hero of Time's)
     comps = dict(UNBR, **{'minecraft:item_model': 'bm:dread_helm' if _iid == 'dread_visage' else f'bm:{_iid}',
                           'minecraft:equippable': eq, 'minecraft:attribute_modifiers': mods})
     if _iid == 'dread_carapace': comps['minecraft:glider'] = {}

@@ -84,7 +84,9 @@ def generate(G):
     mode_is = lambda v: {'condition': 'minecraft:int_value_check', 'value': fixed('#fmode'), 'test': {'min': v, 'max': v}}
     G.wjson('bm/predicate/fm/foe.json', {'condition': 'minecraft:any_of', 'terms': [
         {'condition': 'minecraft:all_of', 'terms': [mode_is(0), {'condition': 'minecraft:entity_properties', 'entity': 'this',
-                                                                 'predicate': {'minecraft:entity_type': '#bm:hostile'}}]},
+                                                                 'predicate': {'minecraft:entity_type': '#bm:hostile'}},
+                                                    {'condition': 'minecraft:inverted', 'term': {'condition': 'minecraft:entity_properties', 'entity': 'this',
+                                                     'predicate': {'minecraft:nbt': '{Tags:["bm.named"]}'}}}]},
         {'condition': 'minecraft:all_of', 'terms': [mode_is(1), {'condition': 'minecraft:entity_scores', 'entity': 'this',
                                                                  'scores': {'bm.ptg': {'min': fixed('#fmp'), 'max': fixed('#fmp')}}}]}]})
     n_sel = n_part = 0

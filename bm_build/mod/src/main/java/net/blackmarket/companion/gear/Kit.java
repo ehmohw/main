@@ -218,7 +218,7 @@ public final class Kit {
 	public static boolean hostile(Entity e) {
 		if (!(e instanceof LivingEntity le) || !le.isAlive() || !(e instanceof Enemy)) return false;
 		Set<String> t = e.entityTags();
-		return !t.contains("bm.npc") && !t.contains("bm.ally") && !(e instanceof OwnableEntity o && o.getOwner() != null);
+		return !t.contains("bm.npc") && !t.contains("bm.ally") && !t.contains("bm.named") && !(e instanceof OwnableEntity o && o.getOwner() != null);
 	}
 
 	static List<LivingEntity> foesNear(ServerLevel lv, Vec3 at, double r) {

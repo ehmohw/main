@@ -36,8 +36,10 @@ _FOE = re.compile(r'type=(' + '|'.join(re.escape(t) for t in _FOE_TYPES) + r')(?
 
 
 def _skip_wil(sel):
-    if not _FOE.search(sel) or 'bm.wil_body' in sel: return sel
-    return sel[:-1] + ',tag=!bm.wil_body]'
+    if not _FOE.search(sel): return sel
+    # (3.4l: and a mob a player name-tagged - bm.named, below - is nobody's foe: no follower picks it, no armour's aura hits it)
+    add = ''.join(f',tag=!{t}' for t in ('bm.wil_body', 'bm.named') if f'tag=!{t}' not in sel)
+    return sel[:-1] + add + ']' if add else sel
 
 
 def finalize(G):
@@ -50,4 +52,19 @@ def finalize(G):
             if new != l: lines[i] = new; n += 1
     G.FUNCS['allies/tag'] = [f'tag @e[type=minecraft:{ty},tag={t},tag=!bm.ally] add bm.ally' for t, ty in _hosts().items()]
     G.FUNCS['loop/second'].append('function bm:allies/tag')
+    # 3.4l: NAMED - a mob a player name-tagged. Each monster is looked at once (bm.nchk): one already named then is the pack's
+    # (bm.prenamed: every mob the pack names carries tags of its own) unless it carries none but bm.seen (every mob's first-sight
+    # mark, mobs/init) - a player's, from before the update. Naming one later: the name tag's use (advancement allies/named) marks
+    # the named mobs round the player that weren't named when first seen.
+    G.FUNCS['loop/second'].append('execute as @e[type=#bm:hostile,tag=!bm.nchk] run function bm:allies/nchk')
+    G.FUNCS['allies/nchk'] = ['execute store result score #nt bm.rng run data get entity @s Tags', 'execute if entity @s[tag=bm.seen] run scoreboard players remove #nt bm.rng 1',
+                              'tag @s add bm.nchk', 'execute unless data entity @s CustomName run return 0',
+                              'execute if score #nt bm.rng matches ..0 run return run tag @s add bm.named', 'tag @s add bm.prenamed']
+    # (the advancement fires before the name is on the mob: looked at a tick later, round whoever used a name tag)
+    G.FUNCS['allies/named'] = ['advancement revoke @s only bm:allies/named', 'tag @s add bm.namer', 'schedule function bm:allies/named_late 1t append']
+    G.FUNCS['allies/named_late'] = ['execute as @a[tag=bm.namer] at @s run function bm:allies/named_at']
+    G.FUNCS['allies/named_at'] = ['tag @s remove bm.namer',
+                                  'execute as @e[type=#bm:hostile,tag=bm.nchk,tag=!bm.named,tag=!bm.prenamed,distance=..10] if data entity @s CustomName run tag @s add bm.named']
+    G.wjson('bm/advancement/allies/named.json', {'criteria': {'i': {'trigger': 'minecraft:player_interacted_with_entity', 'conditions': {
+        'item': {'items': 'minecraft:name_tag'}}}}, 'rewards': {'function': 'bm:allies/named'}})
     return n
