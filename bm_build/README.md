@@ -1,4 +1,4 @@
-# Black Market — v3.4j (Java 26.4)
+# Black Market — v3.4k (Java 26.4)
 
 The Black Market now ships as **one complete pack, boss dungeons included** (the old "Phase 2 TEST" build is the main version). This README covers the market and the world; `README_PHASE2.md` covers the seven boss dungeons and the Hollow King's gear.
 
@@ -20,6 +20,11 @@ A data pack + resource pack. No mods required, and it works alongside Fabric.
 New structures only generate in **chunks that haven't been explored yet**. Fly out to fresh land, or use the admin commands below to place one for testing.
 
 Without the resource pack, the tokens, keys, hats and rats show as missing textures. Everything still works.
+
+## New in 3.4k: hands off your own followers, the wheel's menus fixed
+
+- **Your own followers don't take your blows.** Emma could be hurt by her owner (her body is a cat, which the game doesn't protect the way it does a wolf), and in Neutral mode your other followers then went after her. A punch on your own follower now does nothing.
+- **Menus opened from the Partner Wheel work again.** Since 3.4h, a follower's own menu opened from the wheel had every button refused, so Emma's Settings, and her Wraithfire form, couldn't be reached. Fixed; V still just calls your partner.
 
 ## New in 3.4j: Emma's slim outfits, the Gem's twirl
 
