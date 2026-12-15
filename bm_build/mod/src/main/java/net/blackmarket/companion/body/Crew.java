@@ -97,7 +97,7 @@ public final class Crew {
 	}
 
 	public static void init() {
-		ServerTickEvents.END_SERVER_TICK.register(s -> { if (s.getTickCount() % 10 == 5) { leash(s); strays(s); hud(s); } });
+		ServerTickEvents.END_SERVER_TICK.register(s -> { if (s.getTickCount() % 10 == 5) { leash(s); strays(s); joiners(s); hud(s); } });
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents.ENTITY_LOAD.register((e, level) -> {
 			if (DEBUG && e instanceof TamableAnimal && e.entityTags().contains(HELD)) LOG.info("[crew] load {} held={} at {}", e.getUUID(), HOLD.containsKey(e.getUUID()), e.position());
 			if (e instanceof TamableAnimal && e.entityTags().contains(HELD) && !HOLD.containsKey(e.getUUID())) STRAYS.add(e.getUUID());
@@ -289,6 +289,22 @@ public final class Crew {
 			// once you land: marked, they'd have been kept from that, and stood at the old post)
 			Info i = info(f);
 			say(p, "■ " + (i == null ? f.getName().getString() : i.name()) + " left " + (i == null ? "their" : "the") + " post to catch up with you.", 0xFFD060);
+		}
+	}
+
+	/** 3.4l: the owner - "followers brought out while the group is on hold do not stay still but begin following". While any
+	 *  follower of yours holds a post, one newly out (called, swapped in, back from home: under 5 s in the world) holds too,
+	 *  where it arrived. A follower you called again that was already out keeps what it was doing. */
+	static void joiners(MinecraftServer s) {
+		if (HOLD_BY.isEmpty()) return;
+		for (UUID pu : new java.util.HashSet<>(HOLD_BY.values())) {
+			ServerPlayer p = s.getPlayerList().getPlayer(pu);
+			if (p == null) continue;
+			for (TamableAnimal f : mine(p, NEAR)) {
+				if (HOLD.containsKey(f.getUUID()) || f.isOrderedToSit() || f.tickCount > 100 || f.isPassenger()) continue;
+				hold(f, p); f.getNavigation().stop();
+				if (DEBUG) LOG.info("[crew] {} joins the hold at {}", f.getUUID(), f.position());
+			}
 		}
 	}
 

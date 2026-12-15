@@ -294,6 +294,12 @@ def generate(G):
     fn('p57/check', ['scoreboard players operation #me bm.pid = @s bm.pid',
                      f'{sel_pet.replace("tag=bm.emmapet]", "tag=bm.emmapet,distance=..16]")} run return run scoreboard players set @s bm.emz 0',
                      'scoreboard players add @s bm.emz 1', 'execute if score @s bm.emz matches 4.. run function bm:p57/fell'])
+    # (3.4l: the owner - "Emma died, but her chat bubbles kept appearing and she did not respawn on her own": her model had come
+    #  apart from a living Emma (16 blocks off for 4 ticks) and fell as if she had - the ribbon resting, and the return after a
+    #  faint skipping her, since she was still out. A model left behind by a living Emma now just goes; she rebuilds it on her)
+    G.FUNCS['p57/check'][-1:-1] = [f'{sel_pet.replace("execute ", "execute if score @s bm.emz matches 4.. ", 1)} run return run function bm:p57/orphan']
+    fn('p57/orphan', [
+                      'execute as @e[type=minecraft:item_display,tag=bm.emp,tag=!bm.emfade] if score @s bm.pid = #me bm.pid run kill @s'])
     fn('p57/fell', ['function bm:p57/fade', 'execute as @a if score @s bm.pid = #me bm.pid run function bm:p57/cooldown'])
     fn('p57/cooldown', [f'scoreboard players set @s bm.emcd {PET_CD}',
                         tellraw('@s', PREFIX + [T('Emma has fallen. ', PINK, bold=True),

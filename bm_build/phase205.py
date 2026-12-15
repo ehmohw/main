@@ -192,7 +192,10 @@ def generate(G):
     tick += ['execute as @e[type=minecraft:item_display,tag=bm.chp,tag=!bm.chp_wil] at @s run function bm:p205/follow with entity @s item.components."minecraft:custom_data"',
              'execute as @e[type=minecraft:item_display,tag=bm.chp_wil] at @s at @e[type=minecraft:wither_skeleton,tag=bm.wil_body,distance=..8,sort=nearest,limit=1] rotated ~ 0 run tp @s ~ ~ ~ ~ 0',
              'scoreboard players add #cht bm.rng 1', 'execute if score #cht bm.rng matches 4.. run function bm:p205/auras']
-    fn('p205/follow', ['$execute at @s run tp @s @e[type=minecraft:item_display,tag=$(a),distance=..8,sort=nearest,limit=1]',
+    # (3.4l: the owner - "Champion regalia doesn't always keep up with followers, and gets left behind when they die": a piece
+    #  whose bone is gone (died, sent home) or out of reach (a hop past 8 blocks) goes at once; the next second puts it back on them)
+    fn('p205/follow', ['$execute unless entity @e[type=minecraft:item_display,tag=$(a),distance=..8] run return run kill @s',
+                       '$execute at @s run tp @s @e[type=minecraft:item_display,tag=$(a),distance=..8,sort=nearest,limit=1]',
                        '$execute at @s store success score #ch bm.rng run data modify entity @s transformation set from entity @e[type=minecraft:item_display,tag=$(a),distance=..1,sort=nearest,limit=1] transformation',
                        '$execute if score #ch bm.rng matches 1 run data modify entity @s interpolation_duration set from entity @e[type=minecraft:item_display,tag=$(a),distance=..1,sort=nearest,limit=1] interpolation_duration',
                        'execute if score #ch bm.rng matches 1 run data modify entity @s start_interpolation set value 0'])

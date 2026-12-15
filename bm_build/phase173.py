@@ -218,7 +218,7 @@ def generate(G):
         i = AR_IDX[w]
         assert call in F, call
         second += [f'execute as @a[tag=!bm.arw{i}] at @s unless dimension bm:gutter if score @s {cd} matches {PET_CD - 10}.. run tag @s add bm.arw{i}',
-                   f'execute as @a[tag=bm.arw{i}] unless score @s {cd} matches 1.. at @s run function bm:p173/ar/back_{i}']
+                   f'execute as @a[tag=bm.arw{i}] unless score @s {cd} matches 1.. unless score @s bm.arwt matches 1.. at @s run function bm:p173/ar/back_{i}']
         fn(f'p173/ar/back_{i}', [f'tag @s remove bm.arw{i}', 'execute if dimension bm:gutter run return 0',
                                  f'execute unless score @s {ar_obj(i)} matches 0.. run scoreboard players set @s {ar_obj(i)} 0',
                                  f'scoreboard players operation #q bm.rng = @s {ar_obj(i)}', f'scoreboard players set #bit bm.rng {ar_bit(i)}',
@@ -226,9 +226,18 @@ def generate(G):
                                  'execute if score #q bm.rng matches 1 run return 0',
                                  'scoreboard players operation #me bm.pid = @s bm.pid',
                                  f'execute as @e[type=minecraft:{typ},tag={tag}] if score @s bm.pid = #me bm.pid run return 0',
-                                 f'function bm:{call}'])
+                                 # (3.4l: the owner - "Emma died ... and she did not respawn on her own": the one try failed (a place
+                                 #  she won't come, a full house) and that was that. A full house now just leaves her home - no card
+                                 #  popping up unasked; anything else, she tries again every 20 s till she's back)
+                                 'execute if function bm:p58/full run return 0',
+                                 f'function bm:{call}',
+                                 f'execute as @e[type=minecraft:{typ},tag={tag}] if score @s bm.pid = #me bm.pid run return 0',
+                                 f'tag @s add bm.arw{i}', 'scoreboard players set @s bm.arwt 20'])
         # (the Frog and Donado come back owed a free return at their hut: no need, they're back)
+    second.append('scoreboard players remove @a[scores={bm.arwt=1..}] bm.arwt 1')
     F['loop/second'] += second
+    G.FUNCS['load'][-1:-1] = ['scoreboard objectives add bm.arwt dummy']
+    G.OBJECTIVES += ['bm.arwt']
     import phase99 as P99
     F['p28/act'].append(f'execute if score #act bm.pay matches {AR_CODE}..{AR_CODE + min(len(AR), 31) - 1} run return run function bm:p173/ar/act')
     if len(AR) > 31:

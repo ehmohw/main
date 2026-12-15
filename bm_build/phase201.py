@@ -378,10 +378,10 @@ def generate(G):
                       P28.body([T('Every follower you\'ve met (??? - not met yet). The price is the same as at the Font.', 'gray')], 320)],
                      [B_(f'@@RAW:l_{w}@@', FAR + IDX[w], w=150) for w in FOL], columns=2)
     fn('p201/far/list_dlg', [f'$dialog show @s {P28.inline(flst)}'])
-    fn('p201/far/pick', [f'execute if score #act bm.pay matches {FAR + IDX[w]} run return run function bm:p201/far/p/{w}' for w in FOL])
     for w in FOL:
         met = f'bm:met/{MET_KEY.get(w, w)}'
-        fn(f'p201/far/p/{w}', [f'execute unless entity @s[advancements={{{met}=true}}] run return run function bm:p201/far/unmet',
+        fn(f'p201/far/p/{w}', ['execute unless entity @s[tag=bm.hnfar] run return run function bm:p28/stale',
+                               f'execute unless entity @s[advancements={{{met}=true}}] run return run function bm:p201/far/unmet',
                                f'scoreboard players set @s bm.hnsel {IDX[w]}', f'function bm:p201/bless/{w}', 'function bm:p201/page'])
     fn('p201/far/unmet', [say('Queen Ava: "I have not met that one. Bring them to me - or find them first."', AVA_C), 'function bm:p201/far/open'])
 
@@ -389,8 +389,8 @@ def generate(G):
     G.FUNCS['p28/act'].append(f'execute if score #act bm.pay matches {MENU}..{MENU + 99} run return run function bm:p201/act')
     fn('p201/act', [f'execute unless score @s bm.menu matches {MENU} run return run function bm:p28/stale',
                     'execute unless entity @s[tag=bm.hnfar] unless entity @e[type=minecraft:interaction,tag=bm.kfont,distance=..8] run return run function bm:p28/stale',
-                    f'execute if entity @s[tag=bm.hnfar] if score #act bm.pay matches {FAR}..{FAR + len(FOL)} run return run function bm:p201/far/pick',
                     f'execute if entity @s[tag=bm.hnfar] if score #act bm.pay matches {MENU + 9} run return run function bm:p201/far/open'] +
+       [f'execute if score #act bm.pay matches {FAR + IDX[w]} run return run function bm:p201/far/p/{w}' for w in FOL] +
        [f'execute if score #act bm.pay matches {MENU + 1 + k} unless score @s bm.hns{k} matches 1.. run return run function bm:p201/open' for k in range(3)] +
        [f'execute if score #act bm.pay matches {MENU + 1 + k} run scoreboard players operation @s bm.hnsel = @s bm.hns{k}' for k in range(3)] +
        [f'execute if score #act bm.pay matches {MENU + 1}..{MENU + 3} run return run function bm:p201/page',

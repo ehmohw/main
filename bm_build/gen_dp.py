@@ -229,6 +229,8 @@ import phase259 as R259      # 3.0i: the wheel's teams, sorting and sit-all; ban
 import phase260 as R260      # 3.0j: the Handbook, a Settings page per follower, Stay here, your own settings, the crew page
 import elemforms as EFM      # 3.0h (redone: elemforms_art / elemforms_designs - new shapes per character); 3.0g: Ethereal and Wraithfire forms for ten more followers (the wardrobe rows, the gem's lore, the ways: at import)
 EFM.setup()
+import formtoggle as FTG   # 3.4l: Cecil's, KillerWatt's and Apophiss's form hidden, its powers kept (a wardrobe row each: at import)
+FTG.setup()
 import phase257 as R257      # 3.0d: the death sprites - holy fire, ash, star dust, goop bubbles (the three dramatic deaths)
 import phase258 as R258      # 3.0e: the Brood-Mire - the Vorn's alien Mire (outer End, the Armada, invasion nights); Brood Ichor; the Brood Mireling
 import phase241 as R241      # 2.99: the Vorn Armada - the Vorn's hard-mode dungeon, a hive-fleet round a star in the End (its kinds of trial register on import)
@@ -1563,6 +1565,7 @@ def build(out_dir):
     R225.generate(sys.modules[__name__])                 # 2.94x: the Smuggler's Waytoken
     if PHASE2: R226.generate(sys.modules[__name__])      # 2.95c: the Piercing Blow
     print('3.0g: Ethereal and Wraithfire forms - %d blow lines answer to them' % EFM.generate(sys.modules[__name__]))      # (every follower's blows written; before the attack kit and Might)
+    print('3.4l: the form hidden, its powers kept - %d lines' % FTG.generate(sys.modules[__name__]))
     if PHASE2: print('bite impacts: %d followers' % atk.biters(sys.modules[__name__]))
     if PHASE2: print('alternate swings: %d followers' % atk.alternates(sys.modules[__name__]))
     if PHASE2: print('attack kit: %d follower blows with an impact, %d animations with a hit-stop' % atk.finalize(sys.modules[__name__]))

@@ -134,6 +134,16 @@ public class BmDialogScreen extends MultiButtonDialogScreen {
 			l.tip = Component.literal("Your followers' speech bubbles and voice blips (each on or off), lines in chat, how much they chatter, fetching, and their movement. A mod setting, on this computer.");
 			l.run = () -> this.minecraft.gui.setScreen(new net.blackmarket.companion.life.LifeScreen(this));
 			btns.add(l);
+			// (3.4l: the owner - "need to be able to disable follower's picking up items for you": it was in Follower Life…, a
+			// page in; now a switch right here too)
+			net.blackmarket.companion.life.LifeSettings.read();
+			Btn f = new Btn(null, Kind.BUTTON, -1);
+			Runnable lab = () -> f.text = Component.literal("Followers fetch items: " + (net.blackmarket.companion.life.LifeSettings.fetch ? "On" : "Off"));
+			lab.run();
+			f.tip = Component.literal("On: out of a fight, a follower brings you what drops out of your reach (never what you throw away). Off: they leave items be. A mod setting, on this computer.");
+			f.run = () -> { net.blackmarket.companion.life.LifeSettings.fetch = !net.blackmarket.companion.life.LifeSettings.fetch;
+				net.blackmarket.companion.life.LifeSettings.save(); lab.run(); };
+			btns.add(f);
 		}
 		theme = Theme.of(name + " " + titleSub.getString(), btns);
 		if (theme.icon != null) titleItem = BmMenus.itemNamed(theme.icon);
