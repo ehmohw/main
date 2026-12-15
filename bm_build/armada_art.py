@@ -894,9 +894,43 @@ def _mothership():
     return E
 
 
+_FACE_N = {'north': (0, 0, -1), 'south': (0, 0, 1), 'east': (1, 0, 0), 'west': (-1, 0, 0), 'up': (0, 1, 0), 'down': (0, -1, 0)}
+MS_EYE = [(x, y, z) for x in (7.4, 8.0, 8.6) for z in (7.4, 8.0, 8.6) for y in (10.6, 11.4, 12.2, 13.0, 13.8, 14.6)]
+
+
+def _pilot_view(E):
+    """3.4l: the pilot couldn't see out - the visor, its brow and the dome's inner steps stood right before their eyes. Every
+    cockpit face that turns toward the pilot's head (MS_EYE) is left out: from inside the dome it is all window, from outside
+    the cockpit looks as it did (those faces only ever showed inward)."""
+    def rotv(v, r, inv=False):
+        a = math.radians(r['angle']) * (-1 if inv else 1); c, s = math.cos(a), math.sin(a); x, y, z = v
+        if r['axis'] == 'x': return (x, y * c - z * s, y * s + z * c)
+        if r['axis'] == 'y': return (x * c + z * s, y, -x * s + z * c)
+        return (x * c - y * s, x * s + y * c, z)
+    out = []
+    for e in E:
+        lo, hi = e['from'], e['to']; ctr = [(lo[i] + hi[i]) / 2 for i in range(3)]
+        r = e.get('rotation') if e.get('rotation', {}).get('angle') else None
+        if r: o = r['origin']; ctr = [a + b for a, b in zip(rotv([ctr[i] - o[i] for i in range(3)], r), o)]
+        if ctr[1] < 9.4 or math.hypot(ctr[0] - 8, ctr[2] - 8) > 5.2:
+            out.append(e); continue
+        keep = {}
+        for f, fd in e['faces'].items():
+            n = _FACE_N[f]; k = [i for i in range(3) if n[i]][0]
+            plane = hi[k] if n[k] > 0 else lo[k]
+            seen = False
+            for p in MS_EYE:
+                q = p
+                if r: o = r['origin']; q = [a + b for a, b in zip(rotv([p[i] - o[i] for i in range(3)], r, True), o)]
+                if (q[k] - plane) * n[k] > 0: seen = True; break
+            if not seen: keep[f] = fd
+        if keep: out.append(dict(e, faces=keep))
+    return out
+
+
 def mothership():
     """(tex, elements) for R.HATS - its textures by name (the am_ block textures, a froglight)"""
-    E = _mothership()
+    E = _pilot_view(_mothership())
     used = sorted({f['texture'][1:] for e in E for f in e['faces'].values()})
     tex = {u: ('minecraft:block/verdant_froglight_side' if u == 'frog' else f'bm:block/{u}') for u in used}
     return tex, E
