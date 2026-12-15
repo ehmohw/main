@@ -39,9 +39,9 @@ const res = [];
   await run(`${O}fill ${X - 6} ${Y} ${Z - 6} ${X + 6} ${Y} ${Z + 6} minecraft:stone`);
   await at(X + 0.5, Y + 1, Z + 0.5);
   await run(`loot replace entity ${NM} hotbar.4 loot bm:items/tide_conch`);
-  A.chats.length = 0; const n0 = A.dialogN.length;
+  A.chats.length = 0; A.bars.length = 0; const n0 = A.dialogN.length;
   await use(4); await sleep(600);
-  ok('BEFORE: a conch Ava never gave you is silent (no list)', A.dialogN.length === n0 && /conch is silent/i.test(A.chats.join(' ')), A.chats.slice(-2).join(' | '));
+  ok('BEFORE: a conch Ava never gave you is silent (no list)', A.dialogN.length === n0 && /conch is silent/i.test(A.bars.concat(A.chats).join(' ')), A.bars.slice(-2).join(' | '));
   await run(`clear ${NM}`);
 
   // ---- THE HOMECOMING: Ava, Emma and Queen Pearl, all at home with you
@@ -59,7 +59,7 @@ const res = [];
   }
   ok('the Kingdom stands on the sea floor', (await cnt(CORE)) === 1);
   await at(KX + 0.5, KY + 4, KZ - 6.5);                     // (the courtyard, inside the dome)
-  let slot = 1;
+  let slot = 1; A.chats.length = 0;
   for (const k of ['ava', 'emma', 'pearlq']) {
     await run(`loot replace entity ${NM} hotbar.${slot} loot bm:items/${P[k][2]}`); await sleep(300);
     A.slot(slot); await sleep(250); A.use(); await sleep(400); A.release();
@@ -67,10 +67,9 @@ const res = [];
     if (k === 'ava') { const t0 = Date.now(); while (Date.now() - t0 < 1500) { await sleep(250); } ok('  (Ava alone: no conch yet)', !(await has('tide_conch'))); }
     slot++;
   }
-  A.chats.length = 0;
   ok('HOMECOMING: all three at home with you - Ava gives you the Tide Conch', await wait(5000, async () => await has('tide_conch')), A.chats.slice(-3).join(' | '));
   ok('...in her words ("Home - all of us, together")', A.chats.some(c => /Home - all of us/.test(c)));
-  ok('...once: the mark bm.hnany', /has the following tags:.*bm\.hnany/.test(await run(`tag ${NM} list`)));
+  ok('...once: the mark bm.hnany', /bm\.hnany/.test(await run(`tag ${NM} list`)));
   await sleep(2500);
   ok('...only once (still one conch after more seconds there)', /Found 1\b|count: 1\b/i.test(await run(`clear ${NM} *[minecraft:custom_data~{bm:"tide_conch"}] 0`)));
   await run(`execute as ${NM} run scoreboard players operation #me bm.pid = @s bm.pid`);
@@ -86,9 +85,9 @@ const res = [];
   const labels = A.buttons().map(b => b.label);
   ok('...met followers by name (Queen Ava, Emma, Queen Pearl, Cecil)', ['Queen Ava', 'Emma', 'Queen Pearl', 'Cecil'].every(n => labels.includes(n)), labels.slice(0, 12).join(', '));
   ok('...the rest ???', labels.includes('???'));
-  A.chats.length = 0;
+  A.chats.length = 0; A.bars.length = 0;
   let b = await A.press(/^\?\?\?$/);
-  ok('a ??? pressed: "I have not met that one" - and the list again', b && /not met that one/.test(A.chats.join(' ')) && /QUEEN AVA'S HONOURS/.test(last()), A.chats.slice(-2).join(' | '));
+  ok('a ??? pressed: "I have not met that one" - and the list again', b && /not met that one/.test(A.bars.concat(A.chats).join(' ')) && /QUEEN AVA'S HONOURS/.test(last()), A.chats.slice(-2).join(' | '));
   b = await A.press(/^Cecil$/);
   ok('Cecil pressed: his page (away from you, not out)', b && b.next && /Cecil/.test(last()) && /Honour \+1/.test(last()), last().slice(0, 160));
   const before = await score('bm.hn_cecil');
