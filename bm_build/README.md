@@ -1,4 +1,4 @@
-# Black Market — v3.4k (Java 26.4)
+# Black Market — v3.4l (Java 26.4)
 
 The Black Market now ships as **one complete pack, boss dungeons included** (the old "Phase 2 TEST" build is the main version). This README covers the market and the world; `README_PHASE2.md` covers the seven boss dungeons and the Hollow King's gear.
 
@@ -20,6 +20,22 @@ A data pack + resource pack. No mods required, and it works alongside Fabric.
 New structures only generate in **chunks that haven't been explored yet**. Fly out to fresh land, or use the admin commands below to place one for testing.
 
 Without the resource pack, the tokens, keys, hats and rats show as missing textures. Everything still works.
+
+## New in 3.4l: Ava's Tide Conch, forms off with powers kept, and a batch of fixes
+
+- **The Tide Conch: Queen Ava's Honours anywhere.** Bring your Ava, Emma and Queen Pearl home to the Underwater Kingdom together, and Ava gives you her conch. Use it anywhere to open her Honours for any follower you've met, whether they're out or not, at the Font's usual prices. Lost it? The Font gives you another.
+- **Hide a form, keep its powers.** Every follower with an Ethereal or Wraithfire form can now hide it and still keep everything it gives. Emma, the Guardian of the Cosmos, the Lightbringer and the elemental followers have it in their menus; Cecil, KillerWatt and Apophiss have a new row in their wardrobes.
+- **Followers called while the group is on Hold hold too**, instead of wandering after you.
+- **The Partner Wheel's "full house" card works:** choosing who goes home sends them and brings the new follower.
+- **Followers fetching items:** a switch on the Your Settings page (it was only under Follower Life).
+- **Xenite from the Dreadnought's guards:** about one shard a guard now, down from about three. Looting never changed it; the guards' own drops were too generous.
+- **The mothership's pilot can see out:** the cockpit walls facing the pilot are gone; from outside it looks the same.
+- **Follower models stay together while following** (Leo's limbs, Bender's legs, bodies sliding after Hold and Follow).
+- **Champion regalia** goes with its follower, never left behind when they die.
+- **Emma** rebuilds her body if it falls apart while she's alive, and comes back on her own if her first return fails. Flying with her, looking up or down only climbs or dives while you hold forward.
+- **Poplar logs** are in the heist crate and count for the Wood Box. Headsman's Grief fells poplars.
+- **Followers in Aggressive mode never attack player-named mobs**, and passive armour damage (the final boss's set and its holy version) spares them. Only player-named mobs; the pack's own named mobs are fair game.
+- **The final boss's boots and their holy version step up a full block**, like the Triforce set. Boots you already have get it too.
 
 ## New in 3.4k: hands off your own followers, the wheel's menus fixed
 
