@@ -222,6 +222,18 @@ def generate(G):
     # time - a trooper's table otherwise (in p32/, so King Omega's tithe triples it too)
     obj = json.load(open(G.path('data', 'bm', 'loot_table', 'p32', 'trooper.json')))
     obj['pools'] = [p for p in obj['pools'] if 'xenite_red' not in json.dumps(p)]
+    # (3.4l) the owner: "It's easy to farm xenite on Dreadnought ships with a high looting sword. They drop tons of it."
+    #  Looting was never in it (t451: 2.8 shards a guard plain, 3.1 with Looting III - chance); it was the guards' own table:
+    #  1-2 shards every kill, another 1 in 3, and a ship's worth of guards every half hour. The sure 1-2 is now one shard
+    #  half the time (about 0.95 a guard with the 35% shard and the 10% red, from 2.9).
+    p0 = obj['pools'][0]
+    assert 'xenite_green' in json.dumps(p0) and 'chance' not in json.dumps(p0.get('condition')), p0.get('condition')
+    p0['condition'] = mig263.conds(([p0['condition']] if 'condition' in p0 else []) + [{'type': 'minecraft:random_chance', 'chance': 0.5}])
+    for e in p0['entries']:
+        for k in ('functions', 'modifier'):
+            for f_ in e.get(k, []):
+                if isinstance(f_, dict) and str(f_.get('function', f_.get('type', ''))).endswith('set_count'):
+                    f_['count'] = 1
     obj['pools'] += mig263.convert('bm/loot_table/p32/guardian.json', to_json(mig263.custom_data_snbt(
         {'type': 'minecraft:entity', 'pools': [{'rolls': 1, 'entries': [G.loot_entry('xenite_red')], 'conditions': [G.KILLED, G.chance(0.10)]}]})))['pools']
     json.dump(obj, open(G.path('data', 'bm', 'loot_table', 'p32', 'guardian.json'), 'w'), indent=1, ensure_ascii=False)

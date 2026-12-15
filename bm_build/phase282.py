@@ -68,12 +68,15 @@ def generate(G):
         nm, _pr, col, *_r = WHO[w]
         who = [T('You already have three followers with you. To call ', 'white'), T(nm, col, bold=True), T(', send one of them home:', 'white')]
         fn(f'p282/ask/{w}', ['scoreboard players operation #me bm.pid = @s bm.pid', f'scoreboard players set @s bm.fhw {idx[w]}',
-                             f'scoreboard players set @s bm.menu {MENU}',
+                             f'scoreboard players set @s bm.menu {MENU}', 'tag @s add bm.fhcard',
                              f'data modify storage bm:ui fh set value {{acts:[],r_who:{snbt(who)}}}', 'function bm:p282/rows',
                              'function bm:p282/show with storage bm:ui fh', 'return 1'])
 
     # ---- its buttons (as you): send that one home, call the one you asked for, and back to its menu
-    picks = [f'execute unless score @s bm.menu matches {MENU} run return run function bm:p28/stale',
+    # (3.4l: the owner - from the wheel, "it just closes when choosing a follower to send home": a press counted stale once anything
+    #  else had set bm.menu while the card was up. The card keeps its own mark (bm.fhcard) till it's answered)
+    picks = [f'execute unless score @s bm.menu matches {MENU} unless entity @s[tag=bm.fhcard] run return run function bm:p28/stale',
+             'tag @s remove bm.fhcard',
              f'execute if score #act bm.pay matches {NEVER} run return run function bm:p282/never']
     for v in ws:
         picks.append(f'execute if score #act bm.pay matches {SEND0 + idx[v]} run return run function bm:p282/swap/{v}')

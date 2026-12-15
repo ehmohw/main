@@ -3,9 +3,9 @@
 // The owner: "trying to summon a follower from the quick access wheel, while 3 followers are already active, brings up the
 // replace a follower menu. however, it just closes when choosing a follower to send home" - and "followers brought out while the
 // group is on hold do not stay still but begin following".
-// A regular (non-op) player with the mod's channel. rcon sets the stage (three followers out: Leo, Celi, Cecil - their own calls,
+// A regular (non-op) player with the mod's channel. rcon sets the stage (three followers out: Tullius, KillerWatt, Cecil - their own calls, their items carried,
 // run as the player); Emma's ribbon goes on the Partner Wheel as a player puts it there (ribbon in the off hand, the wheel used).
-//   FULL HOUSE   Emma's row pressed on the radial wheel: the card comes up; "Send Leo home" pressed (its own command): Leo goes,
+//   FULL HOUSE   Emma's row pressed on the radial wheel: the card comes up; "Send Tullius home" pressed (its own command): Leo goes,
 //                Emma comes - three out
 //   GROUP HOLD   Hold (the crew command); Emma sent home and called again from the wheel: she holds where she arrives (the
 //                mark bm.held), and stays put while you walk 12 blocks off; Hold again ("follow me"): she comes
@@ -18,7 +18,7 @@ const res = [];
   const NM = 'Wheel' + (Date.now() % 100000);
   const O = 'execute in minecraft:overworld run ';
   const X = 25400, Y = 120, Z = 25400;
-  const F = { leo: '@e[type=minecraft:wolf,tag=bm.leopet]', celi: '@e[type=minecraft:wolf,tag=bm.celipet]', cecil: '@e[type=minecraft:wolf,tag=bm.cecilpet]',
+  const F = { tul: '@e[type=minecraft:wolf,tag=bm.tupet]', kw: '@e[type=minecraft:wolf,tag=bm.kxpet]', cecil: '@e[type=minecraft:wolf,tag=bm.cecilpet]',
               emma: '@e[type=minecraft:cat,tag=bm.emmapet]' };
   const mine = async (k) => { await run(`${O}execute as ${F[k]} if score @s bm.pid = ${NM} bm.pid run tag @s add bm.t450m`);
     const m = (await run(`${O}execute if entity @e[tag=bm.t450m]`)).match(/count: (\d+)/i); await run(`${O}tag @e[tag=bm.t450m] remove bm.t450m`); return m ? +m[1] : 0; };
@@ -40,15 +40,18 @@ const res = [];
   ok(`${NM} is a regular player`, /unknown|incomplete|permission/i.test(A.chats.join(' ')));
   await run(`gamemode survival ${NM}`); await run(`clear ${NM}`); await run(`effect give ${NM} minecraft:resistance 900 4 true`);
   await run('time set 6000'); await run('gamerule doMobSpawning false');
-  await run(`${O}fill ${X - 20} ${Y} ${Z - 20} ${X + 20} ${Y} ${Z + 20} minecraft:stone`); await run(`${O}fill ${X - 20} ${Y + 1} ${Z - 20} ${X + 20} ${Y + 6} ${Z + 20} minecraft:air`);
   await run(`${O}tp ${NM} ${X + 0.5} ${Y + 1} ${Z + 0.5} -90 0`); await sleep(1500);
+  await run(`${O}fill ${X - 20} ${Y} ${Z - 20} ${X + 20} ${Y} ${Z + 20} minecraft:stone`); await run(`${O}fill ${X - 20} ${Y + 1} ${Z - 20} ${X + 20} ${Y + 6} ${Z + 20} minecraft:air`);
+  await run(`${O}tp ${NM} ${X + 0.5} ${Y + 1} ${Z + 0.5} -90 0`); await sleep(500);
   A.stand();
   await run(`execute as ${NM} run function bm:p21/pid`);
   for (const o of ['bm.emcd', 'bm.lecd', 'bm.cecd', 'bm.cpcd']) await run(`scoreboard players reset ${NM} ${o}`);
-  // (the three out: their own calls, run as the player - the stage)
-  for (const f of ['p96/try_summon', 'p66/try_summon', 'p46/pet/try_summon']) { await run(`execute as ${NM} at @s run function bm:${f}`); await sleep(1200); }
-  const three = [await mine('leo'), await mine('celi'), await mine('cecil')];
-  ok('the stage: Leo, Celi and Cecil out', three.every(n => n === 1), JSON.stringify(three));
+  // (the three out: their own calls, run as the player, their items carried - the stage)
+  for (const [i, it] of [[1, 'tul_coin'], [2, 'kw_spark'], [3, 'cecil_gem']]) await run(`loot replace entity ${NM} hotbar.${i} loot bm:items/${it}`);
+  for (const f of ['p132/try_summon', 'p79/pet/try', 'p46/pet/try_summon']) { await run(`execute as ${NM} at @s run function bm:${f}`); await sleep(1200); }
+  await sleep(2000);
+  const three = [await mine('tul'), await mine('kw'), await mine('cecil')];
+  ok('the stage: Tullius, KillerWatt and Cecil out', three.every(n => n === 1), JSON.stringify(three));
 
   // Emma's ribbon onto the wheel, as a player does it
   await run(`loot replace entity ${NM} hotbar.0 loot bm:items/emma_ribbon`); await run(`loot replace entity ${NM} hotbar.4 loot bm:items/pwheel`); await sleep(300);
@@ -67,12 +70,12 @@ const res = [];
   ok('the wheel: the full-house card comes up', await wait(4000, async () => A.dialogN.length > n0 && /FULL HOUSE/.test(A.dialogs[A.dialogs.length - 1])),
      (A.dialogs[A.dialogs.length - 1] || '').slice(0, 120));
   const btns = A.buttons().map(b => b.label);
-  ok('...a "Send Leo home" button on it', btns.some(l => /Send Leo home/.test(l)), btns.join(' | '));
-  const b = A.click(/Send Leo home/);
+  ok('...a "Send Tullius home" button on it', btns.some(l => /Send Tullius home/.test(l)), btns.join(' | '));
+  const b = A.click(/Send Tullius home/);
   ok('...pressed (its own command)', !!b, b && b.command);
-  ok('Leo goes home and Emma comes: Emma out, Leo gone', await wait(8000, async () => (await mine('emma')) === 1 && (await mine('leo')) === 0),
-     `emma ${await mine('emma')}, leo ${await mine('leo')}`);
-  ok('...three out (Celi, Cecil, Emma)', (await mine('celi')) === 1 && (await mine('cecil')) === 1);
+  ok('Tullius goes home and Emma comes: Emma out, Tullius gone', await wait(8000, async () => (await mine('emma')) === 1 && (await mine('tul')) === 0),
+     `emma ${await mine('emma')}, tullius ${await mine('tul')}`);
+  ok('...three out (KillerWatt, Cecil, Emma)', (await mine('kw')) === 1 && (await mine('cecil')) === 1);
 
   // ================================================================== the group hold
   console.log('---- the group hold');
@@ -80,7 +83,7 @@ const res = [];
   A.bars.length = 0;
   ask({ op: 'cmd', c: 'hold' }); await sleep(800);
   const held = async (k) => /count: [1-9]/i.test(await run(`${O}execute if entity ${F[k].slice(0, -1)},tag=bm.held]`));
-  ok('Hold: Celi, Cecil and Emma hold their posts', (await held('celi')) && (await held('cecil')) && (await held('emma')), A.bars.slice(-1).join(''));
+  ok('Hold: KillerWatt, Cecil and Emma hold their posts', (await held('kw')) && (await held('cecil')) && (await held('emma')), A.bars.slice(-1).join(''));
   row = await rowOf(/emma_ribbon/);
   ask({ op: 'pw_do', cmd: cmdOf(row) });                    // (her row: "Send Emma home")
   ok('Emma sent home from the wheel', await wait(6000, async () => (await mine('emma')) === 0));
@@ -98,7 +101,7 @@ const res = [];
      `${dist(await pos(E1), [X + 12.5, 0, Z + 0.5]).toFixed(1)} from you`);
 
   // tidy: everyone home
-  for (const k of ['celi', 'cecil', 'emma', 'leo']) await run(`${O}execute as ${F[k]} if score @s bm.pid = ${NM} bm.pid run tp @s ~ -500 ~`);
+  for (const k of ['kw', 'cecil', 'emma', 'tul']) await run(`${O}execute as ${F[k]} if score @s bm.pid = ${NM} bm.pid run tp @s ~ -500 ~`);
   await run(`clear ${NM}`);
   const pass = res.filter(Boolean).length;
   console.log(`\n${pass}/${res.length} passed`);

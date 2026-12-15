@@ -369,14 +369,14 @@ def generate(G):
     for w in FOL:
         nm, _pr, col = WHO[w][0], WHO[w][1], WHO[w][2]
         met = f'bm:met/{MET_KEY.get(w, w)}'
-        open_ += [f'data modify storage bm:ui hf.l_{w} set value {snbt(T("???", "dark_gray"))}',
-                  f'execute if entity @s[advancements={{{met}=true}}] run data modify storage bm:ui hf.l_{w} set value {snbt(T(nm, col, bold=True))}']
+        open_ += [f'data modify storage bm:ui hf.r_{w} set value {snbt(T("???", "dark_gray"))}',
+                  f'execute if entity @s[advancements={{{met}=true}}] run data modify storage bm:ui hf.r_{w} set value {snbt(T(nm, col, bold=True))}']
     open_ += ['function bm:p201/far/list_dlg with storage bm:ui hf']
     fn('p201/far/open', open_)
     flst = P28.multi([T("QUEEN AVA'S HONOURS", AVA_C, bold=True), T('  ·  the Tide Conch', 'gray')],
                      [P28.body([T('"Who shall I honour? They need not stand before me - the tide reaches them all."', '#bfe8ff', italic=True)], 320),
                       P28.body([T('Every follower you\'ve met (??? - not met yet). The price is the same as at the Font.', 'gray')], 320)],
-                     [B_(f'@@RAW:l_{w}@@', FAR + IDX[w], w=150) for w in FOL], columns=2)
+                     [B_(f'@@RAW:r_{w}@@', FAR + IDX[w], w=150) for w in FOL], columns=2)
     fn('p201/far/list_dlg', [f'$dialog show @s {P28.inline(flst)}'])
     for w in FOL:
         met = f'bm:met/{MET_KEY.get(w, w)}'
