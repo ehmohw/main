@@ -400,12 +400,19 @@ def generate(G):
                 'scoreboard players operation #wfp bm.rng = @s bm.pid',
                 'execute if score #wfs bm.rng matches 0 as @a if score @s bm.pid = #wfp bm.rng if score @s bm.emwf matches 1 if score @s bm.emst matches 1 run scoreboard players set #wfs bm.rng 1',
                 'execute if score #wfs bm.rng matches 1 run tag @s add bm.emwfs',
+                # (3.4l, the owner: "the option to turn the form off while they still keep the attack buffs" - the heart held, the form
+                #  off: bm.emwfp, her Wraithfire fighting and blessing in her usual look - phase130)
+                'tag @s remove bm.emwfp',
+                'execute if score #wfs bm.rng matches 0 on owner if score @s bm.emwf matches 1 unless score @s bm.emst matches 1 run scoreboard players set #wfs bm.rng 2',
+                'execute if score #wfs bm.rng matches 0 as @a if score @s bm.pid = #wfp bm.rng if score @s bm.emwf matches 1 unless score @s bm.emst matches 1 run scoreboard players set #wfs bm.rng 2',
+                'execute if score #wfs bm.rng matches 2 run tag @s add bm.emwfp',
                 'execute if entity @s[tag=bm.emwfs] if score @s bm.eme matches 0 run function bm:p57/ascend',
                 'execute if entity @s[tag=bm.emwfs] if score @s bm.eme matches 1..29 run scoreboard players set @s bm.eme 30',
                 'execute if entity @s[tag=bm.emwfs] run particle minecraft:soul_fire_flame ~ ~1.2 ~ 0.3 0.5 0.3 0.01 2']
     pu = G.FUNCS['p57/pulse']
     k = next(i for i, l in enumerate(pu) if l == 'tag @s remove bm.emme')
     pu.insert(k, 'execute if entity @s[tag=bm.emwfs] as @a[distance=..10,gamemode=!spectator] at @s run function bm:p127/em/bless')
+    pu.insert(k, 'execute if entity @s[tag=bm.emwfp] as @a[distance=..10,gamemode=!spectator] at @s run function bm:p127/em/bless')
     fn('p127/em/bless', ['effect give @s minecraft:fire_resistance 5 0 true', 'effect give @s minecraft:regeneration 5 0 true',
                          'particle minecraft:soul_fire_flame ~ ~1 ~ 0.3 0.5 0.3 0.01 3'])
     # her menu: with the heart, STAY ETHEREAL (on / off) and TAKE THE HEART BACK

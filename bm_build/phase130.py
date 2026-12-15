@@ -196,11 +196,13 @@ def generate(G):
     # ================================================================== fighting: a turn a second, in her Wraithfire Form
     eth = G.FUNCS['p57/ethereal']
     eth.insert(0, 'execute if entity @s[tag=bm.emwfs] run return run function bm:p130/eth')
-    fn('p130/eth', ['scoreboard players set @s bm.eme 30', 'effect give @s minecraft:resistance 3 2 true', 'tag @s add bm.emme',
+    fn('p130/eth', ['execute unless entity @s[tag=bm.emwfp] run scoreboard players set @s bm.eme 30', 'effect give @s minecraft:resistance 3 2 true', 'tag @s add bm.emme',
                     'scoreboard players set #sty bm.rng 2', 'execute on owner run tag @s add bm.emo2',
                     'execute on owner if score @s bm.emsty matches 1..3 run scoreboard players operation #sty bm.rng = @s bm.emsty'] +
        [f'execute if score #sty bm.rng matches {s} run function bm:p130/st/{s}' for s in STYLES] +
        ['tag @s remove bm.emme', 'tag @a[tag=bm.emo2] remove bm.emo2'])
+    # (3.4l) the form off, the heart kept (bm.emwfp, phase127): the same turn a second - in her usual look (no eme: not ethereal)
+    G.FUNCS['p57/sec'].append('execute if entity @s[tag=bm.emwfp] run function bm:p130/eth')
     fn('p130/is_big', ['execute if entity @s[tag=bm.boss] run return 1', 'execute if entity @s[tag=bm.salboss] run return 1',
                        'execute if entity @s[tag=bm.kxboss] run return 1', 'execute if entity @s[tag=bm.vboss] run return 1',
                        'execute if entity @s[type=#bm:p130_big] run return 1', 'return 0'])
@@ -533,7 +535,7 @@ def generate(G):
             "Not here - the heart won't burn in the vault. Back home, though~!", "Not here - the heart won't burn in the vault. Back home, though~!")
     of = G.FUNCS['p127/em/off']
     for i, l in enumerate(of):
-        of[i] = l.replace('Phew - okay, back to plain old me! Tell me when you want me shining again.', 'Wraithfire Form - off. Back to plain old me! Just say when~')
+        of[i] = l.replace('Phew - okay, back to plain old me! Tell me when you want me shining again.', 'Wraithfire Form - off! Plain old me - but its fire still fights with me~')
     of.insert(1, 'execute as @e[type=minecraft:cat,tag=bm.emsel2,tag=bm.emcar] run function bm:p130/carry/drop')
     G.FUNCS['p127/em/take'].insert(1, 'execute as @e[type=minecraft:cat,tag=bm.emsel2,tag=bm.emcar] run function bm:p130/carry/drop')
     # (only her own rider: another player's Emma flying close by keeps hers)

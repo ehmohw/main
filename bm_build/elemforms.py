@@ -779,19 +779,26 @@ def _one(G, k, holds, F, foe):
     # ---- each second while a form shows (as the player): the aura; Wraithfire - fire can't touch you beside it
     import phase138 as P138
     h = P138.AURA[k][2]
-    G.FUNCS['loop/second'].append(f'execute as @a[scores={{{o}=11..12}}] run function bm:{p}/sec')
-    fn(f'{p}/sec', ['scoreboard players operation #me bm.pid = @s bm.pid', f'function bm:{p}/f', f'{pet} bm:{p}/sec2'])
-    fn(f'{p}/sec2', [f'execute if score #efv bm.rng matches 1 run particle minecraft:end_rod ~ ~{h * 0.75:.2f} ~ 0.35 0.5 0.35 0.01 2',
-                     f'execute if score #efv bm.rng matches 1 run particle minecraft:dust{{color:[0.7,0.92,1.0],scale:0.8}} ~ ~{h * 0.75:.2f} ~ 0.4 0.5 0.4 0 2',
-                     f'execute if score #efv bm.rng matches 1 run particle minecraft:dust{{color:[1.0,0.6,0.85],scale:0.7}} ~ ~{h * 0.75:.2f} ~ 0.4 0.5 0.4 0 1',
-                     f'execute if score #efv bm.rng matches 2 run particle minecraft:soul_fire_flame ~ ~{h * 0.75:.2f} ~ 0.3 0.5 0.3 0.01 2',
-                     f'execute if score #efv bm.rng matches 2 run particle minecraft:soul ~ ~{h * 0.9:.2f} ~ 0.3 0.4 0.3 0.01 1',
+    # (3.4l, the owner: the form off, they "still keep the attack buffs" - what it holds gives the powers (#efv: 1 or 11 the gem,
+    #  2 or 12 the heart); whether it shows (#efsh) only the look and its shimmer)
+    G.FUNCS['loop/second'].append(f'execute as @a[scores={{{o}=1..12}}] run function bm:{p}/sec')
+    fn(f'{p}/sec', ['scoreboard players operation #me bm.pid = @s bm.pid', f'scoreboard players operation #efv bm.rng = @s {o}',
+                    'scoreboard players operation #efv bm.rng %= #10 bm.rng', 'execute store success score #efsh bm.rng if score @s ' + o + ' matches 11..12',
+                    'execute unless score #efv bm.rng matches 1..2 run return 0', f'{pet} bm:{p}/sec2'])
+    if k == 'don': G.FUNCS['loop/second'].insert(0, 'tag @e[type=minecraft:wolf,tag=bm.efpw] remove bm.efpw')
+    fn(f'{p}/sec2', [f'execute if score #efsh bm.rng matches 1 if score #efv bm.rng matches 1 run particle minecraft:end_rod ~ ~{h * 0.75:.2f} ~ 0.35 0.5 0.35 0.01 2',
+                     f'execute if score #efsh bm.rng matches 1 if score #efv bm.rng matches 1 run particle minecraft:dust{{color:[0.7,0.92,1.0],scale:0.8}} ~ ~{h * 0.75:.2f} ~ 0.4 0.5 0.4 0 2',
+                     f'execute if score #efsh bm.rng matches 1 if score #efv bm.rng matches 1 run particle minecraft:dust{{color:[1.0,0.6,0.85],scale:0.7}} ~ ~{h * 0.75:.2f} ~ 0.4 0.5 0.4 0 1',
+                     f'execute if score #efsh bm.rng matches 1 if score #efv bm.rng matches 2 run particle minecraft:soul_fire_flame ~ ~{h * 0.75:.2f} ~ 0.3 0.5 0.3 0.01 2',
+                     f'execute if score #efsh bm.rng matches 1 if score #efv bm.rng matches 2 run particle minecraft:soul ~ ~{h * 0.9:.2f} ~ 0.3 0.4 0.3 0.01 1',
                      'execute if score #efv bm.rng matches 2 on owner if entity @s[distance=..16] run effect give @s minecraft:fire_resistance 3 0 true'] +
-       ([f'function bm:elf/{k}/joke'] if k in JOKE else []))
+       ([f'function bm:elf/{k}/joke'] if k in JOKE else []) + (['tag @s add bm.efpw'] if k == 'don' else []))
     # ---- (as a struck foe, the blow's *me host tagged) #efx: that host's owner's form
     if D['me']:
         fn(f'elf/q/{k}', ['scoreboard players set #efx bm.rng 0',
+                          f'execute as @e[type=minecraft:wolf,tag={D["me"]},limit=1] on owner if score @s {o} matches 1 run scoreboard players set #efx bm.rng 1',
                           f'execute as @e[type=minecraft:wolf,tag={D["me"]},limit=1] on owner if score @s {o} matches 11 run scoreboard players set #efx bm.rng 1',
+                          f'execute as @e[type=minecraft:wolf,tag={D["me"]},limit=1] on owner if score @s {o} matches 2 run scoreboard players set #efx bm.rng 2',
                           f'execute as @e[type=minecraft:wolf,tag={D["me"]},limit=1] on owner if score @s {o} matches 12 run scoreboard players set #efx bm.rng 2'])
     fn(f'elf/hit/{k}', ['execute if score #efx bm.rng matches 1 at @s run function bm:elf/hit1', 'execute if score #efx bm.rng matches 2 at @s run function bm:elf/hit2'] +
        (['execute if score #efx bm.rng matches 1 at @s run function bm:elf/eraser/hit_erase'] if k == 'eraser' else []))
@@ -835,12 +842,12 @@ def hits(G):
         n += 1
     assert all(per.get(k) for k, D in FOL.items() if D['me']), ('no blow of theirs found', [k for k, D in FOL.items() if D['me'] and not per.get(k)])
     # (Donado bites with the dog under him - no blow line: a monster just hurt near him, by him, in a form)
-    G.FUNCS['tick'].append('execute as @e[type=minecraft:wolf,tag=bm.donado,tag=bm.efh] at @s as @e[type=#bm:hostile,distance=..4] if data entity @s {HurtTime:9s} '
+    G.FUNCS['tick'].append('execute as @e[type=minecraft:wolf,tag=bm.donado,tag=bm.efpw] at @s as @e[type=#bm:hostile,distance=..4] if data entity @s {HurtTime:9s} '
                            'run function bm:elf/don/bit')
-    G.fn('elf/don/bit', ['scoreboard players set #efx bm.rng 0', 'execute on attacker if entity @s[type=minecraft:wolf,tag=bm.donado,tag=bm.efh] on owner run function bm:elf/don/q2',
+    G.fn('elf/don/bit', ['scoreboard players set #efx bm.rng 0', 'execute on attacker if entity @s[type=minecraft:wolf,tag=bm.donado] on owner run function bm:elf/don/q2',
                          'execute if score #efx bm.rng matches 1.. run function bm:elf/hit/don'])
-    G.fn('elf/don/q2', [f'execute if score @s {obj("don")} matches 11 run scoreboard players set #efx bm.rng 1',
-                        f'execute if score @s {obj("don")} matches 12 run scoreboard players set #efx bm.rng 2'])
+    G.fn('elf/don/q2', [f'execute if score @s {obj("don")} matches 11 run scoreboard players set #efx bm.rng 1', f'execute if score @s {obj("don")} matches 1 run scoreboard players set #efx bm.rng 1',
+                        f'execute if score @s {obj("don")} matches 12 run scoreboard players set #efx bm.rng 2', f'execute if score @s {obj("don")} matches 2 run scoreboard players set #efx bm.rng 2'])
     return n
 
 

@@ -773,13 +773,15 @@ def _forms(G, X):
     # ---- its powers in a form: PRISM (Ethereal: 7, every colour; Wraithfire: it sets them alight); INSPIRATION (Wraithfire: Fire Resistance)
     pr = G.FUNCS['p231/prism']
     i = pr.index('scoreboard players set #pd bm.rng 5')
-    pr[i + 1:i + 1] = ['scoreboard players operation #me bm.pid = @s bm.pid', 'function bm:p231/eth/f', 'execute if score #cgf bm.rng matches 10 run scoreboard players set #pd bm.rng 7']
+    # (3.4l, the owner: the form off, it "still keeps the attack buffs" - its powers by what it holds (p231/eth/fp), worn or not)
+    fn('p231/eth/fp', ['scoreboard players set #cgf bm.rng 0', f'execute as @a {mine} run scoreboard players operation #cgf bm.rng = @s bm.cgel'])
+    pr[i + 1:i + 1] = ['scoreboard players operation #me bm.pid = @s bm.pid', 'function bm:p231/eth/fp', 'execute if score #cgf bm.rng matches 10 run scoreboard players set #pd bm.rng 7']
     G.FUNCS['p231/prismed'] += ['execute if score #cgf bm.rng matches 10 run particle minecraft:end_rod ~ ~1 ~ 0.3 0.4 0.3 0.06 8',
                                 'execute if score #cgf bm.rng matches 10 run particle minecraft:dust{color:[1.0,0.85,0.2],scale:1.0} ~ ~1 ~ 0.3 0.4 0.3 0 6',
                                 'execute if score #cgf bm.rng matches 10 run particle minecraft:dust{color:[0.7,0.35,1.0],scale:1.0} ~ ~1 ~ 0.3 0.4 0.3 0 6',
                                 'execute if score #cgf bm.rng matches 11 run data modify entity @s Fire set value 100s',
                                 'execute if score #cgf bm.rng matches 11 run particle minecraft:soul_fire_flame ~ ~1 ~ 0.3 0.5 0.3 0.03 14']
-    G.FUNCS['p231/insp_you'] += ['execute if score @s bm.cgfo matches 1 if score @s bm.cgel matches 11 run effect give @s minecraft:fire_resistance 60 0 true']
+    G.FUNCS['p231/insp_you'] += ['execute if score @s bm.cgel matches 11 run effect give @s minecraft:fire_resistance 60 0 true']
     # ---- a modest shimmer about it while it wears one (each second, with its feelings)
     G.FUNCS['p231/emo/sec'].insert(0, 'function bm:p231/eth/aura')
     fn('p231/eth/aura', ['scoreboard players operation #me bm.pid = @s bm.pid', 'function bm:p231/eth/f',

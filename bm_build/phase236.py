@@ -650,7 +650,7 @@ def elements(G):
     """(after RP.build) her elemental forms: the dress lines, the click, the menu's Element / Give back, what they do. -> dress lines"""
     fn, title, tellraw = G.fn, G.title, G.tellraw
     C = Lightbringer
-    objs = ['bm.lhel', 'bm.lheg', 'bm.lhwh']
+    objs = ['bm.lhel', 'bm.lheg', 'bm.lhwh', 'bm.lhpw']
     G.FUNCS['load'][-1:-1] = [f'scoreboard objectives add {o} dummy' for o in objs]
     G.OBJECTIVES += objs
     csay = lambda txt: title('@s', 'actionbar', [T('The Lightbringer: ', HOLY, bold=True), T(txt, '#fff4d0')])
@@ -721,7 +721,14 @@ def elements(G):
     for name in [f'{C.pfx}/ranged', f'{C.pfx}/crowd', f'{C.pfx}/crowd2', f'{C.pfx}/crowd3']:
         L = G.FUNCS[name]
         k = next(i for i, l in enumerate(L) if l.startswith('scoreboard players set #pd bm.rng')) + 1
-        L[k:k] = ['function bm:p236l/el/q', 'execute if score #lhx bm.rng matches 1 run scoreboard players add #pd bm.rng 3']
+        L[k:k] = ['function bm:p236l/el/qp', 'execute if score #lhx bm.rng matches 1 run scoreboard players add #pd bm.rng 3']
+    # (3.4l, the owner: the form off, she "still keeps the attack buffs" - #lhx by the form she last wore while she still holds it
+    #  (bm.lhpw), shown or not; the look and its shimmer by what shows)
+    fn('p236l/el/qp', ['function bm:p236l/el/q', 'execute unless score #lhx bm.rng matches 0 run return 0',
+                       'execute on owner if score @s bm.lhpw matches 1 if score @s bm.lheg matches 1 run scoreboard players set #lhx bm.rng 1',
+                       'execute on owner if score @s bm.lhpw matches 2 if score @s bm.lhwh matches 1 run scoreboard players set #lhx bm.rng 2'])
+    G.FUNCS['p236l/el/to1'].insert(0, 'scoreboard players set @s bm.lhpw 1')
+    G.FUNCS['p236l/el/to2'].insert(0, 'scoreboard players set @s bm.lhpw 2')
     G.FUNCS[f'{C.pfx}/smitten'] += ['execute if score #lhx bm.rng matches 1 run particle minecraft:end_rod ~ ~1.2 ~ 0.3 0.5 0.3 0.12 12',
                                     'execute if score #lhx bm.rng matches 2 run function bm:p236l/el/sear']
     fn('p236l/el/sear', ['data modify entity @s Fire set value 100s', 'particle minecraft:soul_fire_flame ~ ~0.8 ~ 0.3 0.5 0.3 0.03 16'])
@@ -731,6 +738,10 @@ def elements(G):
                          'execute if score #lhx bm.rng matches 1 run particle minecraft:dust{color:[0.92,0.85,1.0],scale:0.7} ~ ~1.3 ~ 0.4 0.6 0.4 0 2',
                          'execute if score #lhx bm.rng matches 2 run particle minecraft:soul_fire_flame ~ ~1.3 ~ 0.3 0.6 0.3 0.01 2',
                          'execute if score #lhx bm.rng matches 2 on owner if entity @s[distance=..16] run effect give @s minecraft:fire_resistance 3 0 true'])
+    G.FUNCS['p236l/sec'][0:0] = ['function bm:p236l/el/fr']
+    fn('p236l/el/fr', ['function bm:p236l/el/qp', 'execute unless score #lhx bm.rng matches 2 run return 0', 'function bm:p236l/el/q',
+                       'execute if score #lhx bm.rng matches 2 run return 0',
+                       'execute on owner if entity @s[distance=..16] run effect give @s minecraft:fire_resistance 3 0 true'])
     return n_lines
 
 

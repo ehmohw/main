@@ -27,14 +27,23 @@ Each follower's honours are yours and theirs for good: they carry them everywher
 every form (Wraithfire and the gem forms stack on top). Ava only walks with you in hard mode, so the honours are hard mode's.
 Vesper's Ward and Vigor are retired: every Dread Token spent on them is handed back the next time you're online. (His
 Swift Return stays with him.)"""
-from items import T, ITEMS
+from items import T, ITEMS, item
 from nbt import snbt, Int
+from useitem import hold, HOLD
 import math
 import re
 
 AVA_C, PEARL_C, GOLD = '#6ad8e8', '#d8f4ff', '#ffd66a'
+# (3.4l) THE TIDE CONCH - Queen Ava's Honours anywhere: given the first time Ava, Emma and Queen Pearl are all in the Underwater
+# Kingdom with you (p201/far below); use it and her Honours open wherever you are, for every follower you've met, out or not
+item('tide_conch', 'minecraft:nautilus_shell', 'The Tide Conch', '#6ad8e8',
+     ['Queen Ava\'s own conch. Hold it to your ear:', 'the Tide Font answers.', ('Use it: her Honours, anywhere - for any', 'yellow'),
+      ('follower you\'ve met, with you or not.', 'yellow'), ('From the royal family\'s homecoming.', 'dark_gray')],
+     stack=1, cat='misc', glint=True, comps=hold())
+HOLD['tide_conch'] = 'bm:p201/far/use'
 POSS = {'him': 'his', 'it': 'its', 'them': 'their'}         # (3.0p: a follower's pronoun -> its possessive)
 MENU = 4100                                 # (its block: 4100-4199)
+FAR = 4120                                  # (3.4l: the Tide Conch's list - 4120 + a follower's number, up to 4199)
 STATS = [('v', 'Vitality', '#ff8a9a', '+20% health a level'), ('b', 'Bulwark', '#9ad0ff', '+3 armour, +1 toughness a level'),
          ('m', 'Might', '#ffb05a', '+15% damage a level - special attacks too')]
 UNIT = {'v': 1, 'b': 10, 'm': 100}          # a follower's honours in one score: v + 10 b + 100 m + 1000 (blessed)
@@ -143,7 +152,7 @@ def generate(G):
                      'execute as @e[type=minecraft:wolf,tag=bm.avpet,distance=..12] if score @s bm.pid = #me bm.pid run scoreboard players set #av bm.rng 1',
                      'execute if score #av bm.rng matches 0 run return 0', 'scoreboard players set @s bm.khint 60',
                      G.title('@s', 'actionbar', [T('Queen Ava: ', AVA_C, bold=True), T('"Right-click the Font - and I will honour those who stand with you."', '#bfe8ff')])])
-    fn('p201/open', ['scoreboard players set #ns bm.rng 0', 'scoreboard players operation #me bm.pid = @s bm.pid',
+    fn('p201/open', ['tag @s remove bm.hnfar', 'scoreboard players set #ns bm.rng 0', 'scoreboard players operation #me bm.pid = @s bm.pid',
                      'scoreboard players set @s bm.hns0 0', 'scoreboard players set @s bm.hns1 0', 'scoreboard players set @s bm.hns2 0',
                      'data modify storage bm:ui hn set value {r_l0:{text:"—",color:"dark_gray"},r_l1:{text:"—",color:"dark_gray"},r_l2:{text:"—",color:"dark_gray"}}',
                      'execute unless score @s bm.fret matches 0.. run scoreboard players set @s bm.fret 0',
@@ -332,10 +341,56 @@ def generate(G):
         tellraw('@s', [T('  + ', 'gray'), T('Apophiss', '#3aff9a', bold=True), T(' gains a rank of every honour (Vitality, Bulwark, Might), 2 Heartstones, 16 Royal Pearls', 'gray')]),
         'playsound minecraft:ui.toast.challenge_complete player @s ~ ~ ~ 1 0.8'])
 
+    # ---------------------------------------------------------------- (3.4l) THE TIDE CONCH: her Honours anywhere
+    # THE HOMECOMING (each second, in the Kingdom): your own Ava, Emma and Queen Pearl all there with you - the conch, once
+    second.append('execute as @a[tag=bm.kin,tag=!bm.hnany] at @s run function bm:p201/far/try')
+    fam = [('ava', 'wolf', 'bm.avpet'), ('emma', 'cat', 'bm.emmapet'), ('pearlq', 'wolf', 'bm.pqpet')]
+    fn('p201/far/try', ['scoreboard players operation #me bm.pid = @s bm.pid'] +
+       [f'execute unless entity @e[type=minecraft:{t},tag={g},distance=..40,predicate=bm:p201/mine] run return 0' for _w, t, g in fam] +
+       ['tag @s add bm.hnany', 'loot give @s loot bm:items/tide_conch',
+        tellraw('@s', P + [T('Queen Ava: ', AVA_C, bold=True), T('"Home - all of us, together. Take this: my own conch. Wherever you are, the Font will hear '
+                                                                'you, and I will honour any who walk with you - beside you or not."', '#bfe8ff', italic=True)]),
+        tellraw('@s', P + [T('The Tide Conch', AVA_C, bold=True), T(' is yours: use it for her Honours, anywhere, for any follower you\'ve met.', 'gray')]),
+        'playsound minecraft:block.conduit.activate player @s ~ ~ ~ 1 1.2', 'playsound minecraft:ui.toast.challenge_complete player @s ~ ~ ~ 0.6 1.4',
+        'particle minecraft:nautilus ~ ~1.2 ~ 0.6 0.8 0.6 0.4 40'])
+    G.wjson('bm/predicate/p201/mine.json', {'condition': 'minecraft:entity_scores', 'entity': 'this',
+                                           'scores': {'bm.pid': {'min': {'type': 'minecraft:score', 'target': {'type': 'minecraft:fixed', 'name': '#me'}, 'score': 'bm.pid'},
+                                                                 'max': {'type': 'minecraft:score', 'target': {'type': 'minecraft:fixed', 'name': '#me'}, 'score': 'bm.pid'}}}})
+    # (a lost conch: the Font gives another)
+    G.FUNCS['p201/open'][1:1] = [f'execute if entity @s[tag=bm.hnany] unless items entity @s container.* {holds("tide_conch")} unless items entity @s weapon.offhand {holds("tide_conch")} '
+                                 'run function bm:p201/far/regive']
+    fn('p201/far/regive', ['loot give @s loot bm:items/tide_conch', say('The Font hands you back the Tide Conch.', AVA_C)])
+    # THE LIST: every follower, met ones by name (the gallery's met advancements), the rest ???
+    from phase220 import MET_KEY
+    assert FAR + len(FOL) <= MENU + 99, len(FOL)
+    fn('p201/far/use', ['execute unless entity @s[tag=bm.hnany] run return run ' + say('The conch is silent. It only answers the one Queen Ava gave it to.', 'gray'),
+                        'function bm:p201/far/open', 'playsound minecraft:block.conduit.ambient.short player @s ~ ~ ~ 1 1.3'])
+    open_ = ['tag @s add bm.hnfar', f'scoreboard players set @s bm.menu {MENU}', 'data remove storage bm:ui hf']
+    for w in FOL:
+        nm, _pr, col = WHO[w][0], WHO[w][1], WHO[w][2]
+        met = f'bm:met/{MET_KEY.get(w, w)}'
+        open_ += [f'data modify storage bm:ui hf.l_{w} set value {snbt(T("???", "dark_gray"))}',
+                  f'execute if entity @s[advancements={{{met}=true}}] run data modify storage bm:ui hf.l_{w} set value {snbt(T(nm, col, bold=True))}']
+    open_ += ['function bm:p201/far/list_dlg with storage bm:ui hf']
+    fn('p201/far/open', open_)
+    flst = P28.multi([T("QUEEN AVA'S HONOURS", AVA_C, bold=True), T('  ·  the Tide Conch', 'gray')],
+                     [P28.body([T('"Who shall I honour? They need not stand before me - the tide reaches them all."', '#bfe8ff', italic=True)], 320),
+                      P28.body([T('Every follower you\'ve met (??? - not met yet). The price is the same as at the Font.', 'gray')], 320)],
+                     [B_(f'@@RAW:l_{w}@@', FAR + IDX[w], w=150) for w in FOL], columns=2)
+    fn('p201/far/list_dlg', [f'$dialog show @s {P28.inline(flst)}'])
+    fn('p201/far/pick', [f'execute if score #act bm.pay matches {FAR + IDX[w]} run return run function bm:p201/far/p/{w}' for w in FOL])
+    for w in FOL:
+        met = f'bm:met/{MET_KEY.get(w, w)}'
+        fn(f'p201/far/p/{w}', [f'execute unless entity @s[advancements={{{met}=true}}] run return run function bm:p201/far/unmet',
+                               f'scoreboard players set @s bm.hnsel {IDX[w]}', f'function bm:p201/bless/{w}', 'function bm:p201/page'])
+    fn('p201/far/unmet', [say('Queen Ava: "I have not met that one. Bring them to me - or find them first."', AVA_C), 'function bm:p201/far/open'])
+
     # ---------------------------------------------------------------- the router
     G.FUNCS['p28/act'].append(f'execute if score #act bm.pay matches {MENU}..{MENU + 99} run return run function bm:p201/act')
     fn('p201/act', [f'execute unless score @s bm.menu matches {MENU} run return run function bm:p28/stale',
-                    'execute unless entity @e[type=minecraft:interaction,tag=bm.kfont,distance=..8] run return run function bm:p28/stale'] +
+                    'execute unless entity @s[tag=bm.hnfar] unless entity @e[type=minecraft:interaction,tag=bm.kfont,distance=..8] run return run function bm:p28/stale',
+                    f'execute if entity @s[tag=bm.hnfar] if score #act bm.pay matches {FAR}..{FAR + len(FOL)} run return run function bm:p201/far/pick',
+                    f'execute if entity @s[tag=bm.hnfar] if score #act bm.pay matches {MENU + 9} run return run function bm:p201/far/open'] +
        [f'execute if score #act bm.pay matches {MENU + 1 + k} unless score @s bm.hns{k} matches 1.. run return run function bm:p201/open' for k in range(3)] +
        [f'execute if score #act bm.pay matches {MENU + 1 + k} run scoreboard players operation @s bm.hnsel = @s bm.hns{k}' for k in range(3)] +
        [f'execute if score #act bm.pay matches {MENU + 1}..{MENU + 3} run return run function bm:p201/page',
