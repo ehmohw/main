@@ -34,7 +34,7 @@ VAN = MC + 'client/assets/minecraft/textures/'
 _REG = set(x.split(':')[-1] for x in json.load(open(MC + 'registries.json'))['item'])
 _COMP = json.load(open(MC + 'item_components.json'))
 ok = lambda xs: [x for x in xs if x in _REG]
-WOODS = ['oak', 'spruce', 'birch', 'jungle', 'acacia', 'dark_oak', 'mangrove', 'cherry', 'pale_oak']
+WOODS = ['oak', 'spruce', 'birch', 'jungle', 'acacia', 'dark_oak', 'mangrove', 'cherry', 'pale_oak', 'poplar']
 FUNGI = ['crimson', 'warped']
 
 KINDS = {   # key: (item, name, colour, [(category, [items])], auto-collect at first)

@@ -55,7 +55,7 @@ CRATES = ('crate_raw', 'crate_adventure', 'crate_mineral', 'crate_stone', 'crate
 STONES = ('stone', 'cobblestone', 'stone_bricks', 'mossy_cobblestone', 'smooth_stone', 'andesite', 'polished_andesite', 'diorite', 'polished_diorite',
           'granite', 'polished_granite', 'deepslate', 'cobbled_deepslate', 'deepslate_bricks', 'polished_deepslate', 'tuff', 'tuff_bricks', 'calcite',
           'blackstone', 'polished_blackstone_bricks', 'sandstone', 'red_sandstone', 'mud_bricks', 'bricks')
-LOGS = ('oak_log', 'spruce_log', 'birch_log', 'jungle_log', 'acacia_log', 'dark_oak_log', 'mangrove_log', 'cherry_log', 'pale_oak_log',
+LOGS = ('oak_log', 'spruce_log', 'birch_log', 'jungle_log', 'acacia_log', 'dark_oak_log', 'mangrove_log', 'cherry_log', 'pale_oak_log', 'poplar_log',
         'crimson_stem', 'warped_stem')
 PRESS_MAX = 7
 # (2.82b) every printed day: 1 in PRESS_TRO a Trophy, PRESS_MED in 200 a Medallion, else a Token

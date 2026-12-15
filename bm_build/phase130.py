@@ -452,9 +452,9 @@ def generate(G):
                            'execute if score #fw bm.rng matches 0 run data modify entity @s Motion[0] set value 0.0d',
                            'execute if score #fw bm.rng matches 0 run data modify entity @s Motion[2] set value 0.0d',
                            'scoreboard players set #vy bm.rng 0',
-                           'execute if score #pitch bm.rng matches ..-25 run scoreboard players set #vy bm.rng 1',
+                           'execute if score #fw bm.rng matches 1 if score #pitch bm.rng matches ..-25 run scoreboard players set #vy bm.rng 1',
                            'execute if score #jp bm.rng matches 1 run scoreboard players set #vy bm.rng 1',
-                           'execute if score #pitch bm.rng matches 40.. run scoreboard players set #vy bm.rng -1',
+                           'execute if score #fw bm.rng matches 1 if score #pitch bm.rng matches 40.. run scoreboard players set #vy bm.rng -1',      # (3.4l, the owner: looking up or down climbs or sinks only with forward held - jump rises, still)
                            'execute if score #vy bm.rng matches 1 unless block ~ ~2.3 ~ #bm:grap_pass run scoreboard players set #vy bm.rng 0',
                            'execute if score #vy bm.rng matches 1 run data modify entity @s Motion[1] set value 0.24d',
                            'execute if score #vy bm.rng matches -1 run data modify entity @s Motion[1] set value -0.24d',

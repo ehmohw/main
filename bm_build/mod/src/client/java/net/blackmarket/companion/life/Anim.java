@@ -163,19 +163,11 @@ public final class Anim {
 		if (!m.init) { m.init = true; m.yaw = yaw; m.body = yaw; m.px = host.getX(); m.py = host.getY(); m.pz = host.getZ(); }
 		Vec3 hp = host.getPosition(pt);
 		float bodyWas = m.body;
-		{	// (3.4g, the owner: "a simple head turn ... their body turning when the player moves far enough" - the body holds still
-			//  while it stands, and its head does the looking; it turns (smoothly) only when the way it faces is 60 degrees off,
-			//  or as it walks)
-			float off = wrap(yaw - m.body);
-			double mvx = hp.x - m.px, mvz = hp.z - m.pz;
-			boolean moving = dt > 0 && Math.sqrt(mvx * mvx + mvz * mvz) / dt > 0.6;
-			if (moving || Math.abs(off) > 60 || (s.flags & 2) != 0 || !LifeSettings.motion) m.turning = true;
-			if (m.turning) {
-				float step = (moving ? 540 : 240) * dt;
-				m.body = Math.abs(off) <= step ? yaw : m.body + Math.signum(off) * step;
-				if (Math.abs(wrap(yaw - m.body)) < 2 && !moving) m.turning = false;
-			}
-		}
+		// (3.4l, the owner: "the new code that allows followers to track the player is resulting in a lot of wonky movements" - 3.4g
+		//  drew the body held at its own yaw, turned back about its feet, while the host turned: any part not yet bent (a part the
+		//  pack had just re-summoned, after hold / follow) stayed at the host's yaw, and limbs came apart - Leo's arms, Bender's legs
+		//  - and the whole model slid round as the held body caught up. The body faces as its host does again; the head still looks.)
+		m.body = yaw; m.turning = false;
 		if (dt > 0) {
 			float dy = wrap(m.body - bodyWas);
 			m.yawRate += (dy / dt - m.yawRate) * Math.min(1, dt * 8);
