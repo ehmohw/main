@@ -32,7 +32,10 @@
 		"ShrugSplashMixin",
 		"ShrugCloudMixin",
 		"ShrugArrowMixin",
-		"HostSyncMixin"
+		"HostSyncMixin",
+		"ParkSaveMixin",
+		"ParkPosMixin",
+		"StopMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

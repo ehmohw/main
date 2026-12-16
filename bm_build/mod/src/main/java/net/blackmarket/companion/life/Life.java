@@ -85,10 +85,13 @@ public final class Life {
 	static MinecraftServer server;
 	static int now;
 
+	/** The server stopping (Outlive, from StopMixin - Fabric's SERVER_STOPPING never fires on the 26.4 server): every life
+	 *  animation let go, the bonds saved. */
+	public static void stopping() { for (S st : STATES.values()) drop(st); Bonds.save(); }
+
 	public static void init() {
 		ServerLifecycleEvents.SERVER_STARTED.register(s -> { server = s; Roster.load(s); Bonds.load(s); });
 		ServerLifecycleEvents.END_DATA_PACK_RELOAD.register((s, rm, ok) -> { Roster.load(s); for (ServerPlayer p : s.getPlayerList().getPlayers()) sendRoster(p); });
-		ServerLifecycleEvents.SERVER_STOPPING.register(s -> { for (S st : STATES.values()) drop(st); Bonds.save(); });
 		net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.JOIN.register((h, sender, s) -> s.execute(() -> sendRoster(h.getPlayer())));
 		// (a client whose channel registers after it joined gets it then)
 		net.fabricmc.fabric.api.networking.v1.ClientboundPlayChannelEvents.REGISTER.register((h, sender, s, channels) -> {

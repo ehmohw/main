@@ -22,6 +22,14 @@ removed** (with some features missing):
   own way as the fallback. If the mod can't do something in a given case, hand it back to the datapack's function.
 - Test both ways: on the modded server, on the plain server, and on a copy of the modded world opened on the plain server.
   t455 shows the pattern.
+- **And the world must still open with BOTH removed** (a later Minecraft the pack and the mod never caught up with). Vanilla
+  already keeps items (dropping only a pack enchantment, song or pattern) and turns pack paintings vanilla. What the pack and
+  the mod add for it (outlive.py, `Park`, `Outlive`):
+  - Invisibility is a 60-second lease at amplifier 7, renewed each second, never infinite, so a host shows as its plain mob once
+    the pack is gone. Never give a host infinite invisibility (the build rewrites it, and a sweep converts any that appear).
+  - At a stop the Companion runs `bm:mod/stop`: followers out go home, anything fading goes, so no body is saved standing.
+  - A player saved inside a pack dimension is written at the Overworld's spawn; the Companion puts them back on login.
+  - Check with `tools/bare_vanilla.sh` (t456) and `tools/park_check.sh` (t457).
 
 ## Menu buttons: read `bm_build/BUTTON_CODES.md` first
 
