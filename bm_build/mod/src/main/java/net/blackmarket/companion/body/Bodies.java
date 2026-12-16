@@ -123,6 +123,13 @@ public final class Bodies {
 		return out;
 	}
 
+	/** every body worked out, in every level (the last half-second's list) */
+	public static List<Body> all() {
+		List<Body> out = new ArrayList<>();
+		for (Map<Integer, Body> m : BY_HOST.values()) for (Body b : m.values()) if (!b.host.isRemoved()) out.add(b);
+		return out;
+	}
+
 	public static boolean any(Level level) {
 		Map<Integer, Body> m = BY_HOST.get(level);
 		return m != null && !m.isEmpty();

@@ -48,7 +48,7 @@ public final class ClientBodies {
 		}
 	}
 
-	public static void clear() { BY_HOST.clear(); MEMBERS.clear(); WEAR.clear(); HIDE.clear(); }
+	public static void clear() { BY_HOST.clear(); MEMBERS.clear(); WEAR.clear(); HIDE.clear(); LAST_OFF.clear(); }
 
 	/**
 	 * THE CHAMPIONS' REGALIA, KEPT ON. A Champion's medal and regalia are displays of their own that copy their bone (the
@@ -115,62 +115,42 @@ public final class ClientBodies {
 		return target == null ? null : new EntityHitResult(target, at);
 	}
 
-	/**
-	 * SMOOTHER TURNS. The pack teleports every part to its joint each tick (rotated round the host), and the game moves a
-	 * display toward each new place in a straight line - so when a body turns, a part far from its middle (a tail, a wing,
-	 * a boss's arm) cuts the corner, and the whole model shrinks for a moment and swells back. After each tick, each part
-	 * is put back on the arc: its offset from the body's root part (the one nearest the host) is carried round with the
-	 * turn and eased from its old offset to its new one, while the root keeps the game's own path. Where it starts and
-	 * where it ends are the game's; only the way between is the body's. (Nothing on the server: what you see, and what your
-	 * crosshair tests, move together.)
-	 */
 	public static void tick(ClientLevel level) {
-		try { turns(level); } finally { wear(level); }
+		try { glue(level); } finally { wear(level); }
 	}
 
-	static void turns(ClientLevel level) {
+	/**
+	 * 3.4m: A BODY KEPT TOGETHER (the client's half). The host and its parts each came with their own smoothing - the host
+	 * eased over three ticks, each part over its own teleport time - so between the server's updates the parts slid on the
+	 * host, and a part far from the middle (a leg, a tail) lagged or ran ahead. Now each part is drawn where the server last
+	 * put it relative to its host (its offset from the host, both as last sent), round the host as it is being drawn: the
+	 * whole body moves with the host's own smoothing, as one. Its turn, pose and look are the part's own, as before.
+	 * (Display only - nothing sent back, and the server's places are the truth: the crosshair tests what you see.)
+	 */
+	static final Map<Integer, Vec3> LAST_OFF = new HashMap<>();
+	static void glue(ClientLevel level) {
+		Map<Integer, Vec3> seen = new HashMap<>();
+		double worst = 0;
 		for (Ref r : BY_HOST.values()) {
 			Entity host = level.getEntity(r.host);
-			if (host == null || r.parts.length < 2) continue;
-			Display root = null; double near = Double.MAX_VALUE;
-			for (int pid : r.parts)
-				if (level.getEntity(pid) instanceof Display d && !d.isRemoved()) {
-					double dd = d.position().distanceToSqr(host.position());
-					if (dd < near) { near = dd; root = d; }
-				}
-			if (root == null) continue;
-			Vec3 rootOld = new Vec3(root.xo, root.yo, root.zo), rootNow = root.position();
-			boolean rootMoving = root.getInterpolation().hasActiveInterpolation();
-			Vec3 rootGoal = rootMoving ? root.getInterpolation().target().position() : rootNow;
-			// (every part is placed round the body by the body's turn - the root's - even one, like a head, that turns on its own)
-			float yawOld = root.yRotO, yawNow = root.getYRot(), yawGoal = rootMoving ? root.getInterpolation().target().yRot() : yawNow;
-			double before = 0, after = 0;
+			if (host == null || host.isRemoved()) continue;
+			Vec3 hostGoal = host.getInterpolation().hasActiveInterpolation() ? host.getInterpolation().target().position() : host.position();
+			Vec3 hostNow = host.position(), hostOld = new Vec3(host.xo, host.yo, host.zo);
 			for (int pid : r.parts) {
-				if (!(level.getEntity(pid) instanceof Display d) || d == root || d.isRemoved() || !d.getInterpolation().hasActiveInterpolation()) continue;
-				var goal = d.getInterpolation().target();
-				Vec3 old = new Vec3(d.xo, d.yo, d.zo), now = d.position(), to = goal.position();
-				Vec3 path = to.subtract(old);
-				double len = path.lengthSqr();
-				if (len < 1e-8) continue;
-				double f = Math.max(0, Math.min(1, now.subtract(old).dot(path) / len));       // (how far along the game moved it this tick)
-				Vec3 lo = unturn(old.subtract(rootOld), yawOld), lt = unturn(to.subtract(rootGoal), yawGoal);
-				Vec3 at = rootNow.add(turn(lo.lerp(lt, f), yawNow));
-				before = Math.max(before, now.subtract(rootNow).horizontalDistance()); after = Math.max(after, at.subtract(rootNow).horizontalDistance());
+				if (!(level.getEntity(pid) instanceof Display d) || d.isRemoved()) continue;
+				Vec3 goal = d.getInterpolation().hasActiveInterpolation() ? d.getInterpolation().target().position() : d.position();
+				Vec3 off = goal.subtract(hostGoal);
+				if (off.lengthSqr() > 32 * 32) continue;                 // (a part sent far off - a throw, a fade: its own way)
+				Vec3 was = LAST_OFF.getOrDefault(pid, off);
+				Vec3 at = hostNow.add(off), from = hostOld.add(was);
+				if (DEBUG) worst = Math.max(worst, at.distanceTo(d.position()));
 				d.setPosRaw(at.x, at.y, at.z);
+				d.xo = from.x; d.yo = from.y; d.zo = from.z;
+				d.xOld = from.x; d.yOld = from.y; d.zOld = from.z;
+				seen.put(pid, off);
 			}
-			if (DEBUG && before > 0) org.slf4j.LoggerFactory.getLogger("bmcompanion").info("turn: {} reach {} -> {}", host.getName().getString(),
-				String.format("%.3f", before), String.format("%.3f", after));
 		}
-	}
-
-	/** a world offset into a frame turned yaw degrees (x his left, z his front), and back */
-	static Vec3 unturn(Vec3 w, float yaw) {
-		double a = Math.toRadians(yaw), c = Math.cos(a), s = Math.sin(a);
-		return new Vec3(w.x * c + w.z * s, w.y, -w.x * s + w.z * c);
-	}
-
-	static Vec3 turn(Vec3 l, float yaw) {
-		double a = Math.toRadians(yaw), c = Math.cos(a), s = Math.sin(a);
-		return new Vec3(l.x * c - l.z * s, l.y, l.x * s + l.z * c);
+		LAST_OFF.clear(); LAST_OFF.putAll(seen);
+		if (DEBUG && worst > 0.05) org.slf4j.LoggerFactory.getLogger("bmcompanion").info("glue: a part was {} off its place on the body", String.format("%.3f", worst));
 	}
 }

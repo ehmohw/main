@@ -31,7 +31,8 @@
 		"GuardHangMixin",
 		"ShrugSplashMixin",
 		"ShrugCloudMixin",
-		"ShrugArrowMixin"
+		"ShrugArrowMixin",
+		"HostSyncMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
