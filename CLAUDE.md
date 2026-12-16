@@ -12,6 +12,17 @@ Everything lives in `bm_build/`.
   the Companion jar), never the bare jar: a zip is what downloads cleanly.
 - **Version:** `VERSION2` in `gen_dp.py`. Bump the letter for every package sent, and give it a README section.
 
+## The Companion mod: retiring the datapack (the owner's rule)
+
+We're moving the datapack's work into the Companion, one system at a time, but **the world must keep working if the mod is
+removed** (with some features missing):
+- The mod expands vanilla. Never register new blocks, items, entities, dimensions or other registry entries, and never save
+  mod-only data a vanilla world can't read. Use vanilla entities, tags, scores and components the datapack already understands.
+- Gate each takeover on `#present bm.mod` (every load sets it to 0; the mod sets it to 1 each tick), and keep the datapack's
+  own way as the fallback. If the mod can't do something in a given case, hand it back to the datapack's function.
+- Test both ways: on the modded server, on the plain server, and on a copy of the modded world opened on the plain server.
+  t455 shows the pattern.
+
 ## Menu buttons: read `bm_build/BUTTON_CODES.md` first
 
 It is the living legend of every `/trigger bm.act set N` code. For each one it lists:
