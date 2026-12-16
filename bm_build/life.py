@@ -310,7 +310,15 @@ def attach(G, R, style):
     fn(f'life/{W}/release', ['tag @s remove bm.lfh', 'data merge entity @s {NoAI:0b,Invulnerable:0b}'] +
        (['tag @s add bm.lfr', f'execute as {R.psel()} run ride @s mount @e[{R.host},tag=bm.lfr,limit=1]', 'tag @s remove bm.lfr']   # (back on its seat, in its own rest pose)
         + list(R.rider['rest']) if R.rider else []))
-    fn(f'life/{W}/arrive', ['tag @s add bm.lfh', 'data merge entity @s {NoAI:1b,Invulnerable:1b}',
+    # (3.4m) WITH THE MOD, A WALK-IN: the new host is only marked (bm.lfwalk, and which follower it is: bm.lfw_<W>) and keeps its
+    #  AI; the mod (life/Arrivals) sets it down on the ground a few strides behind you, its parts with it, and it runs to you
+    #  for real - over the ground, not floating in a line through the air. Where there's no good spot, or for a follower that
+    #  doesn't walk, the mod runs this function again as the host with bm.lfnowalk, and the entrance below plays as ever.
+    #  Without the mod (#present 0 - every load sets it), always the entrance below.
+    walk = [] if R.rider else [f'execute if score #present bm.mod matches 1 unless entity @s[tag=bm.lfnowalk] run tag @s add bm.lfw_{W}',
+                               'execute if score #present bm.mod matches 1 unless entity @s[tag=bm.lfnowalk] run return run tag @s add bm.lfwalk',
+                               f'tag @s remove bm.lfw_{W}', 'tag @s remove bm.lfnowalk']
+    fn(f'life/{W}/arrive', walk + ['tag @s add bm.lfh', 'data merge entity @s {NoAI:1b,Invulnerable:1b}',
                             f'summon minecraft:marker ~ ~ ~ {{Tags:["bm.lfa","bm.lfa_{W}","bm.lfnew"]}}',
                             'tp @e[type=minecraft:marker,tag=bm.lfnew,distance=..1,limit=1] ~ ~ ~ ~ 0',
                             f'scoreboard players set @e[type=minecraft:marker,tag=bm.lfnew,distance=..1] {OBJ_T} -1',

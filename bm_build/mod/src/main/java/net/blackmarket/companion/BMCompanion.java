@@ -50,6 +50,7 @@ public class BMCompanion implements ModInitializer {
 		net.blackmarket.companion.ui.Ui.init();          // (the mod's screens: the Rat Pack, the banks, the heist)
 		net.blackmarket.companion.body.Bodies.init();      // (3.2j: custom mobs are hit where their model is)
 		net.blackmarket.companion.body.Glue.init();        // (3.4m: a body's parts carried on with their host, each tick)
+		net.blackmarket.companion.life.Arrivals.init();    // (3.4m: a called follower walks in from a few strides off)
 		net.blackmarket.companion.body.Crew.init();        // (3.2r: your crew - the HUD's feed, your orders)
 		net.blackmarket.companion.body.FollowerAI.init();  // (3.2n: a follower is its own mob - its own AI, silent, never drawn)
 		net.blackmarket.companion.life.Life.init();        // (3.4a: follower life - reactions, idle life, scenes, petting, bond, fetching)
