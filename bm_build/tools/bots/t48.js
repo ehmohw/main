@@ -22,7 +22,8 @@ const res = [];
   await run(`tp TestRat ${X + 0.5} ${Y + 1} ${Z + 0.5} 0 50`); await sleep(400);
   A.use(); await sleep(250); A.release(); await sleep(600);
   ok('Use the Hollow Gate on the ground: it stands (frame + five sockets), and leaves your hand',
-     (await cnt('@e[type=marker,tag=bm.hgate]')) === 1 && (await cnt('@e[type=item_display,tag=bm.hgd]')) === 1 && (await cnt('@e[type=interaction,tag=bm.hgs]')) === 5 && (await inv('*[custom_data~{bm:"hollow_gate"}]')) === 0);
+     (await cnt('@e[type=marker,tag=bm.hgate,tag=bm.hgblk]')) === 1 && (await cnt('@e[type=item_display,tag=bm.hgd]')) === 0 &&   // (3.4n: an arch of blocks, no model - t458)
+     (await cnt('@e[type=interaction,tag=bm.hgs]')) === 5 && (await inv('*[custom_data~{bm:"hollow_gate"}]')) === 0);
   const rot = await run('data get entity @e[type=marker,tag=bm.hgate,limit=1] Rotation[0]');
   ok('...squared up to face you', /180\.0f|-180\.0f/.test(rot), rot.slice(-12));
   // ---- sockets

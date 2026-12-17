@@ -35,7 +35,8 @@
 		"HostSyncMixin",
 		"ParkSaveMixin",
 		"ParkPosMixin",
-		"StopMixin"
+		"StopMixin",
+		"PlaceMarkMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

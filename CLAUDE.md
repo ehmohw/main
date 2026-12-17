@@ -30,6 +30,10 @@ removed** (with some features missing):
   - At a stop the Companion runs `bm:mod/stop`: followers out go home, anything fading goes, so no body is saved standing.
   - A player saved inside a pack dimension is written at the Overworld's spawn; the Companion puts them back on login.
   - Check with `tools/bare_vanilla.sh` (t456) and `tools/park_check.sh` (t457).
+- What the Companion has taken over so far, each with the pack's own way kept behind it: part placing (`modplace.py` and
+  `body/Places`: a rig's place function moves its root part and the mod places the rest; `#noplace bm.mod 1` to compare, t459),
+  and the Gutter's and Hollow Throne's player rules (`moddim.py` and `body/Dims`: `bm:mod/dim/*`, run only while someone is
+  there, t460).
 
 ## Menu buttons: read `bm_build/BUTTON_CODES.md` first
 

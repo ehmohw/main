@@ -74,7 +74,8 @@ const LOG = process.env.BM_LOG || (process.env.HOME + '/bm_srv/logs/latest.log')
     process.exit(res.every(Boolean) ? 0 : 1);
   } else {
     const log = fs.readFileSync(LOG, 'utf8');
-    const bad = log.split('\n').filter(l => /\/(ERROR|FATAL)\]|Exception|Tried to load invalid|Couldn't (load|parse)/.test(l) && !/minecraftservices|authlib|UnknownHostException|discovery/.test(l));
+    const bad = log.split('\n').filter(l => /\/(ERROR|FATAL)\]|Exception|Tried to load invalid|Couldn't (load|parse)/.test(l) && !/minecraftservices|authlib|UnknownHostException|discovery/.test(l)
+      && !/Unknown structure start: bm:/.test(l));      // (3.4n: a chunk holding a pack structure's start - vanilla drops the start, keeps the blocks)
     ok('BARE: no pack loaded (bare vanilla)', !/bm:/.test(await run('datapack list enabled')) && /Missing data pack/.test(log), (await run('datapack list enabled')).slice(0, 120));
     ok('BARE: the world loaded with no errors', bad.length === 0, bad.slice(0, 4).join(' | ').slice(0, 400));
     await run(`${O}forceload add ${X - 16} ${Z - 16} ${X + 16} ${Z + 16}`); await sleep(1500);

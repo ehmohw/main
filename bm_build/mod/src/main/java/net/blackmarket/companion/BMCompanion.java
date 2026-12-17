@@ -47,6 +47,7 @@ public class BMCompanion implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		ServerTickEvents.START_SERVER_TICK.register(BMCompanion::markPresent);
+		net.blackmarket.companion.body.Dims.init();        // (3.4n: the Gutter's and the Hollow Throne's rules, run while someone's there - moddim.py)
 		net.blackmarket.companion.ui.Ui.init();          // (the mod's screens: the Rat Pack, the banks, the heist)
 		net.blackmarket.companion.body.Bodies.init();      // (3.2j: custom mobs are hit where their model is)
 		net.blackmarket.companion.body.Glue.init();        // (3.4m: a body's parts carried on with their host, each tick)

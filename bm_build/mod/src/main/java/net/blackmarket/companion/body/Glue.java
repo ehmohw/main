@@ -39,7 +39,9 @@ public final class Glue {
 	static String fmt(Vec3 v) { return String.format("%.3f,%.3f,%.3f", v.x, v.y, v.z); }
 
 	public static void init() {
+		Places.init();
 		ServerTickEvents.END_SERVER_TICK.register(s -> {
+			Places.run(s);
 			if (off(s)) return;
 			for (Bodies.Body b : Bodies.all()) {
 				var h = b.host;

@@ -1,8 +1,12 @@
 """Phase 2.48: the Hollow Gate - a real portal to the Hollow Throne.
 
 - THE HOLLOW GATE (placeable; the reward for conquering Wilfrey's Keep, and sold by The Fence): a worn deepslate archway,
-  4 blocks tall, with five empty sockets - one cut for each Conquest Emblem, in conquest order up and over the arch.
-  Use it on the ground to set it up (it squares itself to face you; it needs a clear 4x5 space).
+  with five empty sockets - one cut for each Conquest Emblem, in conquest order up and over the arch.
+  Use it on the ground to set it up (it squares itself to face you; it needs a clear space 5 wide and 5 high).
+- 3.4n: THE ARCH IS REAL BLOCKS (the owner: "make the hollow throne portal an actual solid block"): polished and chiselled
+  deepslate, deepslate tiles, and crying obsidian for the five sockets - vanilla blocks, so with the pack (and the Companion)
+  gone the arch still stands in the world. Break any of its blocks and the gate falls: the Hollow Gate and its Emblems drop,
+  the rest of the arch crumbles (no blocks to farm). Gates set up before 3.4n are rebuilt in blocks when their space is clear.
 - SOCKETS: right-click a socket holding its Emblem to set it in (it glows in its dungeon's colour). Sneak + punch a
   socket to take its Emblem back. With all five set, the arch fills with the swirling dark of the Hollow and hums.
 - PASSING THROUGH: walk into the open gate. Only those whose record shows all five conquests may pass - anyone else is
@@ -23,11 +27,24 @@ SOCK_M = {'brood': (-8, 4, 4), 'frost': (-8, 16, 4), 'tide': (8, 28.5, 3), 'hex'
 def _loc(xm, ym, zm): return (round(-(xm - 8) / 16 * S, 3), round((ym + 14) / 16 * S, 3), round(-(zm - 8) / 16 * S + 0.06, 3))
 SOCK = {d: _loc(*m) for d, m in SOCK_M.items()}
 TY = round((8 + 14) / 16 * S, 4)                 # lifts model y = -14 to the ground
+# 3.4n: the arch in blocks - (column ^x, row) -> block; the 3x3 opening is columns -1..1, rows 0..2
+FRAME = {}
+for c in (2, -2):
+    FRAME[(c, 0)] = 'minecraft:polished_deepslate'
+    FRAME[(c, 1)] = FRAME[(c, 2)] = 'minecraft:crying_obsidian'
+    FRAME[(c, 3)] = 'minecraft:chiseled_deepslate'
+for c in (-1, 0, 1): FRAME[(c, 3)] = 'minecraft:deepslate_tiles'
+FRAME[(0, 4)] = 'minecraft:crying_obsidian'
+FRAME[(1, 4)] = FRAME[(-1, 4)] = 'minecraft:deepslate_tile_slab'
+OPEN = [(c, r) for c in (-1, 0, 1) for r in (0, 1, 2)]
+SOCKB = {'brood': (2, 1), 'frost': (2, 2), 'tide': (0, 4), 'hex': (-2, 2), 'keep': (-2, 1)}
+SOCKN = {d: (c, r + 0.5, 0.56) for d, (c, r) in SOCKB.items()}      # the socket's face, just proud of its block
+def cell(c, r): return f'^{c} ^{r + 0.5} ^'
 
 if '--phase2' in sys.argv:
     item('hollow_gate', TOTEM, 'Hollow Gate', HG,
          ['An archway of old deepslate, cold to the touch.', 'Five empty sockets run up and over it.',
-          ('Use on the ground: set it up (it needs a 4x5 space).', 'blue'),
+          ('Use on the ground: set it up (it needs a 5x5 space).', 'blue'),
           ('Set a Conquest Emblem in each socket and it opens', 'blue'), ('onto the Hollow Throne.', 'blue'),
           ('Only those who have conquered all five may pass.', 'gray'),
           ('Sneak + punch a socket: take its Emblem back.', 'dark_gray'), ('Sneak + punch an empty gate: pack it up.', 'dark_gray')],
@@ -75,14 +92,17 @@ def generate(G):
        [f'execute if entity @a[tag=bm.placer,y_rotation={lo}..{hi}] run tp @e[type=minecraft:marker,tag=bm.hgnew,distance=..0.5] ~ ~ ~ {yaw} 0'
         for lo, hi, yaw in ((-45, 44.99, 180), (45, 134.99, -90), (135, 180, 0), (-180, -135.01, 0), (-135, -45.01, 90))] +
        ['execute as @e[type=minecraft:marker,tag=bm.hgnew,distance=..0.5] at @s run function bm:p61/space'])
-    pts = [(x, y) for x in (-1.5, -0.75, 0, 0.75, 1.5) for y in (0.3, 1.3, 2.3, 3.3, 4.1)]
-    fn('p61/space', [f'execute unless block ^{x} ^{y} ^ #minecraft:replaceable run return run function bm:p61/nospace' for x, y in pts] +
+    cells = sorted(FRAME) + OPEN
+    fn('p61/space', [f'execute unless block {cell(c, r)} #minecraft:replaceable run return run function bm:p61/nospace' for c, r in cells] +
        ['function bm:p61/build'])
-    fn('p61/nospace', ['kill @s', title('@a[tag=bm.placer]', 'actionbar', T('The gate needs a clear space 4 wide and 5 high.', 'gray'))])
+    fn('p61/nospace', ['kill @s', title('@a[tag=bm.placer]', 'actionbar', T('The gate needs a clear space 5 wide and 5 high.', 'gray'))])
+    # the arch, in blocks (as the marker): set, and taken away again (only the gate's own blocks - never one put in a gap since)
+    fn('p61/blocks', [f'setblock {cell(c, r)} {b}' + ('[type=bottom]' if b.endswith('_slab') else '') for (c, r), b in sorted(FRAME.items())] +
+       [f'setblock {cell(c, r)} minecraft:air' for c, r in OPEN])
+    fn('p61/unblocks', [f'execute if block {cell(c, r)} {b} run setblock {cell(c, r)} minecraft:air' for (c, r), b in sorted(FRAME.items())])
     sbox = lambda d: {'Tags': ['bm.hgs', f'bm.hgs_{d}', 'bm.hgnew'], 'width': F(0.55), 'height': F(0.55), 'response': B(1)}
-    fn('p61/build', ['tag @s remove bm.hgnew', 'scoreboard players set #placed bm.rng 1',
-                     f'summon minecraft:item_display ~ ~ ~ {snbt(disp("bm:hollow_gate", ["bm.hgd", "bm.hgnew"]))}'] +
-       [f'execute positioned ^{x} ^{y - 0.27} ^{z} run summon minecraft:interaction ~ ~ ~ {snbt(sbox(d))}' for d, (x, y, z) in SOCK.items()] +
+    fn('p61/build', ['tag @s remove bm.hgnew', 'tag @s add bm.hgblk', 'scoreboard players set #placed bm.rng 1', 'function bm:p61/blocks'] +
+       [f'execute positioned ^{x} ^{y - 0.27} ^{z} run summon minecraft:interaction ~ ~ ~ {snbt(sbox(d))}' for d, (x, y, z) in SOCKN.items()] +
        ['execute as @e[tag=bm.hgnew,distance=..5] at @s rotated as @e[type=minecraft:marker,tag=bm.hgate,sort=nearest,limit=1] run tp @s ~ ~ ~ ~ 0',
         'tag @e[tag=bm.hgnew,distance=..5] remove bm.hgnew',
         'playsound minecraft:block.deepslate.place block @a[distance=..24] ~ ~ ~ 1 0.6', 'playsound minecraft:block.respawn_anchor.charge block @a[distance=..24] ~ ~ ~ 0.6 0.5',
@@ -123,16 +143,43 @@ def generate(G):
                     title('@a[tag=bm.hgu]', 'actionbar', T('Take the Emblems out first.', 'gray')),
                     'loot give @a[tag=bm.hgu,limit=1] loot bm:items/hollow_gate',
                     'kill @e[type=minecraft:interaction,tag=bm.hgs,distance=..4.6]', 'kill @e[type=minecraft:item_display,tag=bm.hgd,distance=..0.2]',
-                    'kill @e[type=minecraft:item_display,tag=bm.hgp,distance=..0.2]',
+                    'kill @e[type=minecraft:item_display,tag=bm.hgp,distance=..0.2]', 'execute if entity @s[tag=bm.hgblk] run function bm:p61/unblocks',
                     'playsound minecraft:block.deepslate.break block @a[distance=..24] ~ ~ ~ 1 0.6', 'particle minecraft:ash ~ ~2 ~ 1 1.5 0.3 0 40', 'kill @s'])
+
+    # ================================================================== 3.4n: a block of the arch broken - the gate falls
+    fast.append('execute as @e[type=minecraft:marker,tag=bm.hgate,tag=bm.hgblk] at @s if entity @a[distance=..24] run function bm:p61/intact')
+    second.append('execute as @e[type=minecraft:marker,tag=bm.hgate,tag=bm.hgblk] at @s unless entity @a[distance=..24] run function bm:p61/intact')
+    fn('p61/intact', [f'execute unless block {cell(c, r)} {b} run return run function bm:p61/fall' for (c, r), b in sorted(FRAME.items())])
+    kinds = sorted(set(FRAME.values()))
+    fn('p61/fall', ['loot spawn ~ ~1 ~ loot bm:items/hollow_gate'] +
+       [f'execute as @e[type=minecraft:interaction,tag=bm.hgs_{d},tag=bm.hgfull,distance=..4.6] at @s run loot spawn ~ ~0.3 ~ loot bm:items/emblem_{d}' for d in ORDER5] +
+       ['kill @e[type=minecraft:interaction,tag=bm.hgs,distance=..4.6]', 'kill @e[type=minecraft:item_display,tag=bm.hge,distance=..4.8]',
+        'kill @e[type=minecraft:item_display,tag=bm.hgp,distance=..0.2]', 'function bm:p61/unblocks'] +
+       # (the broken block's own drop goes with the arch: a gate is not a quarry)
+       [f'execute positioned ^ ^2.5 ^ run kill @e[type=minecraft:item,distance=..4,nbt={{Item:{{id:"{k}"}}}}]' for k in kinds] +
+       ['playsound minecraft:block.deepslate.break block @a[distance=..24] ~ ~ ~ 1 0.5', 'playsound minecraft:block.respawn_anchor.deplete block @a[distance=..24] ~ ~ ~ 1 0.6',
+        'particle minecraft:ash ~ ~2 ~ 1.2 1.5 0.3 0 60', tellraw('@a[distance=..12]', [T('The Hollow Gate falls apart.', HG, italic=True)]), 'kill @s'])
+
+    # ================================================================== 3.4n: a gate from before - rebuilt in blocks where its space is clear
+    second.append('execute as @e[type=minecraft:marker,tag=bm.hgate,tag=!bm.hgblk] at @s if entity @a[distance=..48] run function bm:p61/migrate')
+    fn('p61/migrate', [f'execute unless block {cell(c, r)} #minecraft:replaceable run return 0' for c, r in cells] +
+       ['tag @s add bm.hgblk', 'function bm:p61/blocks'] +
+       [f'execute positioned ^{x} ^{y - 0.27} ^{z} run tp @e[type=minecraft:interaction,tag=bm.hgs_{d},distance=..4.6,sort=nearest,limit=1] ~ ~ ~' for d, (x, y, z) in SOCKN.items()] +
+       [f'execute positioned ^{x} ^{y} ^{z} rotated as @s run tp @e[type=minecraft:item_display,tag=bm.hge_{d},distance=..4.8,sort=nearest,limit=1] ~ ~ ~ ~ 0' for d, (x, y, z) in SOCKN.items()] +
+       ['kill @e[type=minecraft:item_display,tag=bm.hgd,distance=..0.2]',
+        'execute if entity @s[tag=bm.hgon] run kill @e[type=minecraft:item_display,tag=bm.hgp,distance=..0.2]',
+        'execute if entity @s[tag=bm.hgon] run function bm:p61/pane'])
 
     # ================================================================== opening and closing (as the gate's marker)
     portal = disp('bm:hollow_portal', ['bm.hgp', 'bm.hgnew'], bright=15)
+    pane = disp('bm:hollow_pane', ['bm.hgp', 'bm.hgnew'], sc=1, ty=1.5, bright=15)          # 3.4n: fills the 3x3 opening of the block arch
+    fn('p61/pane', ['execute if entity @s[tag=bm.hgblk] run summon minecraft:item_display ~ ~ ~ ' + snbt(pane),
+                    'execute unless entity @s[tag=bm.hgblk] run summon minecraft:item_display ~ ~ ~ ' + snbt(portal),
+                    'execute rotated as @s run tp @e[tag=bm.hgnew,distance=..0.5] ~ ~ ~ ~ 0', 'tag @e[tag=bm.hgnew,distance=..0.5] remove bm.hgnew'])
     fn('p61/check', ['execute store result score #hgn bm.rng if entity @e[type=minecraft:interaction,tag=bm.hgs,tag=bm.hgfull,distance=..4.6]',
                      'execute if score #hgn bm.rng matches 5 unless entity @s[tag=bm.hgon] run return run function bm:p61/open',
                      'execute unless score #hgn bm.rng matches 5 if entity @s[tag=bm.hgon] run function bm:p61/close'])
-    fn('p61/open', ['tag @s add bm.hgon', f'summon minecraft:item_display ~ ~ ~ {snbt(portal)}',
-                    'execute rotated as @s run tp @e[tag=bm.hgnew,distance=..0.5] ~ ~ ~ ~ 0', 'tag @e[tag=bm.hgnew,distance=..0.5] remove bm.hgnew',
+    fn('p61/open', ['tag @s add bm.hgon', 'function bm:p61/pane',
                     'playsound minecraft:block.end_portal.spawn block @a[distance=..48] ~ ~ ~ 0.8 0.7',
                     'playsound minecraft:block.respawn_anchor.set_spawn block @a[distance=..32] ~ ~ ~ 1 0.5',
                     'particle minecraft:reverse_portal ^ ^2 ^ 0.7 1.3 0.7 0.2 120', 'particle minecraft:flash{color:[0.85,0.8,1.0,1.0]} ^ ^2 ^ 0 0 0 0 1',
@@ -150,7 +197,8 @@ def generate(G):
     # ================================================================== passing through
     fast.append('execute as @e[type=minecraft:marker,tag=bm.hgate,tag=bm.hgon] at @s if entity @a[distance=..3] run function bm:p61/door')
     fn('p61/door', ['tag @s add bm.hgme'] +
-       [f'execute positioned ^{x} ^0.4 ^ as @a[distance=..0.72,gamemode=!spectator] at @s run function bm:p61/pass' for x in (-0.6, 0, 0.6)] +
+       [f'execute if entity @s[tag=!bm.hgblk] positioned ^{x} ^0.4 ^ as @a[distance=..0.72,gamemode=!spectator] at @s run function bm:p61/pass' for x in (-0.6, 0, 0.6)] +
+       [f'execute if entity @s[tag=bm.hgblk] positioned ^{x} ^0.4 ^ as @a[distance=..0.8,gamemode=!spectator] at @s run function bm:p61/pass' for x in (-1, 0, 1)] +
        ['tag @s remove bm.hgme'])
     fn('p61/pass', ['execute if score @s bm.hgcd matches 1.. run return 0', 'scoreboard players set @s bm.hgcd 30',
                     'execute unless score @s bm.conq matches 5.. run return run function bm:p61/bounce',
@@ -230,4 +278,7 @@ def rp(R):
         pane = c((-4, -12, 7.6), (20, 24, 8.4), 'p')
         for f in pane['faces'].values(): f['uv'] = [0, 0, 16, 16]
         model('hollow_portal', {'p': 'hg_portal'}, [pane], {'fixed': {'rotation': [0, 0, 0], 'translation': [0, 0, 0], 'scale': [1, 1, 1]}})
+        big = c((-16, -16, 7.6), (32, 32, 8.4), 'p')                                    # 3.4n: the block arch's 3x3 opening
+        for f in big['faces'].values(): f['uv'] = [0, 0, 16, 16]
+        model('hollow_pane', {'p': 'hg_portal'}, [big], {'fixed': {'rotation': [0, 0, 0], 'translation': [0, 0, 0], 'scale': [1, 1, 1]}})
     R.POST.append(post)
