@@ -63,6 +63,9 @@ public final class Present {
 		ServerTickEvents.START_SERVER_TICK.register(Present::tick);
 	}
 
+	/** the loaded entities carrying tag t (null if the pack doesn't list it) - kept current within the tick */
+	public static Set<Entity> entities(String t) { return byTag.get(t); }
+
 	static boolean server(Entity e) { return server != null && !e.level().isClientSide(); }
 
 	static void on(String t) {

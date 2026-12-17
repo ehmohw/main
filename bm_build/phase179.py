@@ -333,7 +333,13 @@ def generate(G):
            ['tag @a[tag=bm.rqt_pwheel] add bm.pwc']
     for i, (w, *_r) in enumerate(PW):
         tags += [f'tag @a remove bm.pw_{w}', f'tag @a[tag=bm.pwc,scores={{bm.pw{i}=1}}] add bm.pw_{w}']
-    second[0:0] = tags
+    # (3.4o) with the Companion these tags are kept in Java, each tick (body/Wheel.java, from bm/mod/wheel.json): the loop's
+    # copy stands down while it does (#wheel bm.mod 1, set by the mod, reset by load); #nowheel bm.mod 1 hands it back (A/B)
+    fn('p179/carry', tags)
+    second[0:0] = ['execute unless score #wheel bm.mod matches 1 run function bm:p179/carry']
+    load[-1:-1] = ['scoreboard players reset #wheel bm.mod']
+    G.wjson('bm/mod/wheel.json', {'v': 1, 'item': 'pwheel', 'pack_tag': 'bm.rqt_pwheel', 'carry_tag': 'bm.pwc',
+                                  'slots': [w for w, *_r in PW]})
     patched = {w: 0 for w, *_r in PW}
     for name, L in list(G.FUNCS.items()):
         if name.startswith('p179/'): continue

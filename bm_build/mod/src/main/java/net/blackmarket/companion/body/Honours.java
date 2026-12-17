@@ -1,0 +1,176 @@
+package net.blackmarket.companion.body;
+
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.functions.CommandFunction;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.ServerFunctionManager;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Display;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.scores.Objective;
+import net.minecraft.world.scores.ScoreHolder;
+import net.minecraft.world.scores.Scoreboard;
+import net.blackmarket.companion.mixin.DisplayAccess;
+import net.blackmarket.companion.mixin.ItemDisplayAccess;
+
+import java.io.Reader;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Set;
+
+/**
+ * 3.4o: QUEEN AVA'S HONOURS, KEPT BY THE COMPANION (the pack's half: modhonours.py). Three jobs of the pack's loops, done here
+ * from bm/mod/honours.json on the same scores:
+ * - each follower out keeps its owner's honour (bm.hn_<who>, from the owner online or a stand-in bm.ffa); when it differs from
+ *   the one applied (bm.hnap), the pack's own p201/apply runs as the follower - so the ranks themselves are still the pack's;
+ * - the Champion's regalia (bm.chp) rides the bone it's worn on (custom_data "a"): moved onto it each tick, its transformation
+ *   copied when it changes, gone when its bone is;
+ * - the Tide's Haste: a faint timer over 80 s (rank I) or 45 s (rank II) is brought down to it.
+ * #honours bm.mod 1 tells the pack's lines to stand down; #nohonour bm.mod 1 hands them back (a test's A/B).
+ */
+public final class Honours {
+	private Honours() {}
+
+	record Folk(String tag, EntityType<?> type, String obj) {}
+	static List<Folk> folk = List.of();
+	static List<String> haste = List.of();
+	static boolean regalia;
+	static CommandFunction<CommandSourceStack> apply;
+
+	static void load(MinecraftServer s) {
+		folk = List.of(); haste = List.of(); regalia = false; apply = null;
+		var res = s.getResourceManager().getResource(Identifier.fromNamespaceAndPath("bm", "mod/honours.json"));
+		if (res.isEmpty()) return;
+		try (Reader r = res.get().openAsReader()) {
+			JsonObject o = JsonParser.parseReader(r).getAsJsonObject();
+			List<Folk> f = new ArrayList<>();
+			for (JsonElement e : o.getAsJsonArray("folk")) {
+				JsonObject x = e.getAsJsonObject();
+				f.add(new Folk(x.get("tag").getAsString(), BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.parse(x.get("type").getAsString())), x.get("obj").getAsString()));
+			}
+			List<String> h = new ArrayList<>();
+			for (JsonElement e : o.getAsJsonArray("haste")) h.add(e.getAsString());
+			apply = s.getFunctions().get(Identifier.parse(o.get("apply").getAsString())).orElse(null);
+			if (apply == null && !f.isEmpty()) throw new IllegalStateException("no " + o.get("apply").getAsString());
+			folk = f; haste = h; regalia = o.get("regalia").getAsBoolean();
+		} catch (Exception ex) {
+			net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: the honours didn't load, the pack keeps them: {}", ex.toString());
+			folk = List.of(); haste = List.of(); regalia = false; apply = null;
+		}
+	}
+
+	public static void init() {
+		ServerLifecycleEvents.SERVER_STARTED.register(Honours::load);
+		ServerLifecycleEvents.END_DATA_PACK_RELOAD.register((s, rm, ok) -> load(s));
+		ServerTickEvents.START_SERVER_TICK.register(Honours::tick);
+	}
+
+	static Scoreboard sb;
+	static Integer get(ScoreHolder h, Objective o) { if (o == null) return null; var i = sb.getPlayerScoreInfo(h, o); return i == null ? null : i.value(); }
+	static void set(ScoreHolder h, Objective o, int v) { var i = sb.getPlayerScoreInfo(h, o); if (i == null || i.value() != v) sb.getOrCreatePlayerScore(h, o).set(v); }
+	static final ScoreHolder HON = ScoreHolder.forNameOnly("#honours"), ME = ScoreHolder.forNameOnly("#me"), HV = ScoreHolder.forNameOnly("#hv"),
+			FMODE = ScoreHolder.forNameOnly("#fmode"), FMP = ScoreHolder.forNameOnly("#fmp"), FPART = ScoreHolder.forNameOnly("#fpart");
+
+	static void tick(MinecraftServer s) {
+		if (folk.isEmpty() && haste.isEmpty() && !regalia) return;
+		sb = s.getScoreboard();
+		Objective mod = sb.getObjective("bm.mod");
+		if (mod == null) return;
+		boolean on = !Glue.flag(s, "#nohonour");
+		set(HON, mod, on ? 1 : 0);
+		if (!on) return;
+		try { keep(s); } catch (Exception e) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: honours failed", e); }
+		try { if (regalia) regalia(); } catch (Exception e) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: regalia failed", e); }
+		try { haste(s); } catch (Exception e) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: the Tide's Haste failed", e); }
+	}
+
+	/** each follower out: its owner's honour, applied by the pack when it changes */
+	static void keep(MinecraftServer s) {
+		Objective pid = sb.getObjective("bm.pid"), hnap = sb.getObjective("bm.hnap"), rng = sb.getObjective("bm.rng"), fmode = sb.getObjective("bm.fmode");
+		if (pid == null || hnap == null || rng == null || folk.isEmpty()) return;
+		CommandSourceStack base = null;
+		Set<Entity> stands = Present.entities("bm.ffa");
+		for (Folk f : folk) {
+			Set<Entity> hosts = Present.entities(f.tag);
+			Objective obj = sb.getObjective(f.obj);
+			if (hosts == null || hosts.isEmpty()) continue;
+			for (Entity e : hosts.toArray(Entity[]::new)) {
+				if (e.isRemoved() || !e.isAlive() || e.getType() != f.type || !(e.level() instanceof ServerLevel lvl)) continue;
+				Integer p = get(e, pid);
+				if (p == null || p < 1) continue;
+				int hv = 0;
+				for (ServerPlayer pl : s.getPlayerList().getPlayers())
+					if (p.equals(get(pl, pid))) { Integer v = get(pl, obj); hv = v == null ? 0 : v; }
+				if (stands != null)
+					for (Entity a : stands)
+						if (!a.isRemoved() && a instanceof net.minecraft.world.entity.decoration.ArmorStand && p.equals(get(a, pid))) { Integer v = get(a, obj); hv = v == null ? 0 : v; }
+				Integer was = get(e, hnap);
+				if (was != null && was == hv) continue;
+				set(e, hnap, hv);
+				// (what the pack's own line had set by now: the follower's mode, id and quiet; whose; the rank)
+				if (fmode != null) { Integer m = get(e, fmode); set(FMODE, rng, m == null ? 0 : m); }
+				set(FMP, rng, p);
+				set(FPART, rng, e.entityTags().contains("bm.fnop") ? 1 : 0);
+				set(ME, pid, p); set(HV, rng, hv);
+				if (base == null) base = s.getFunctions().getGameLoopSender();
+				ServerFunctionManager.execute(apply, base.withEntity(e).withLevel(lvl).withPosition(e.position()).withRotation(e.getRotationVector()));
+			}
+		}
+	}
+
+	/** the Champion's regalia onto the bone each piece is worn on */
+	static void regalia() {
+		Set<Entity> pieces = Present.entities("bm.chp");
+		if (pieces == null || pieces.isEmpty()) return;
+		for (Entity e : pieces.toArray(Entity[]::new)) {
+			if (e.isRemoved() || !(e instanceof Display.ItemDisplay d) || d.entityTags().contains("bm.chp_wil") || !(d.level() instanceof ServerLevel lvl)) continue;
+			CustomData cd = ((ItemDisplayAccess) d).bm$item().get(DataComponents.CUSTOM_DATA);
+			String a = cd == null ? "" : cd.copyTag().getStringOr("a", "");
+			if (a.isEmpty()) continue;                            // (the pack's macro can't run without it either)
+			Display.ItemDisplay bone = null;
+			double best = 64.0001;
+			for (Display.ItemDisplay o : lvl.getEntitiesOfClass(Display.ItemDisplay.class, d.getBoundingBox().inflate(8.5), x -> x != d && x.entityTags().contains(a))) {
+				double q = o.distanceToSqr(d);
+				if (q <= best) { best = q; bone = o; }
+			}
+			if (bone == null) { d.kill(lvl); continue; }
+			if (d.getX() != bone.getX() || d.getY() != bone.getY() || d.getZ() != bone.getZ() || d.getYRot() != bone.getYRot() || d.getXRot() != bone.getXRot())
+				d.teleportTo(lvl, bone.getX(), bone.getY(), bone.getZ(), Set.of(), bone.getYRot(), bone.getXRot(), false);
+			var tb = DisplayAccess.bm$transformation(bone.getEntityData());
+			if (!tb.equals(DisplayAccess.bm$transformation(d.getEntityData()))) {
+				DisplayAccess da = (DisplayAccess) d;
+				da.bm$setTransformation(tb);
+				da.bm$setInterpolation(((DisplayAccess) bone).bm$interpolation());
+				da.bm$setInterpolationDelay(0);
+			}
+		}
+	}
+
+	/** the Tide's Haste: a faint rests 80 s at rank I, 45 s at rank II */
+	static void haste(MinecraftServer s) {
+		if (haste.isEmpty()) return;
+		Objective fret = sb.getObjective("bm.fret");
+		if (fret == null) return;
+		for (ServerPlayer p : s.getPlayerList().getPlayers()) {
+			Integer r = get(p, fret);
+			if (r == null || (r != 1 && r != 2)) continue;
+			int cap = r == 1 ? 80 : 45;
+			for (String cdn : haste) {
+				Objective cd = sb.getObjective(cdn);
+				Integer v = get(p, cd);
+				if (v != null && v > cap) set(p, cd, cap);
+			}
+		}
+	}
+}

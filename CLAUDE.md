@@ -39,8 +39,16 @@ removed** (with some features missing):
   `body/Present`): the mod keeps that 0 while no loaded entity has the tag, so the line is skipped; the pack's load leaves the
   scores unset, so without the mod every line runs. A new loop line `execute as @e[type=...,tag=K]` gets this automatically.
   Lines that look for a player carrying a pack item (`if items entity @s ... custom_data~{bm:"X"}`) get the same with
-  `#X bm.mitem` (`moditems.py`, `body/Carried`). A/B switches on `bm.mod`: `#nogate 1` (every gated line runs), `#nodims 1`
-  (the dimension lines back to the loops), `#noplace 1` (the pack places parts).
+  `#X bm.mitem` (`moditems.py`, `body/Carried`). Since 3.4o the entity gate covers every function's lines (not load, not the
+  button routers).
+  Five systems are worked out in Java on the pack's own scores, calling the pack's functions only for the moments:
+  - faces (`modfaces.py`, `body/Faces`, t462);
+  - the Partner Wheel's carry tags (`p179/carry`, `body/Wheel`);
+  - Ava's honours, the Champion's regalia and the Tide's Haste (`modhonours.py`, `body/Honours`);
+  - display cases' turning (`modcases.py`, `body/Cases`);
+  - auras and cosmetic sparkles (`modlooks.py`, `body/Looks`). t463 covers the last four.
+  A/B switches on `bm.mod`: `#nogate 1` (every gated line runs), `#nodims 1` (the dimension lines back to the loops),
+  `#noplace 1` (the pack places parts), and `#noface`, `#nowheel`, `#nohonour`, `#nocase`, `#nolooks` for the five above.
 
 ## Menu buttons: read `bm_build/BUTTON_CODES.md` first
 

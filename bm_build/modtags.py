@@ -21,11 +21,14 @@ OBJ = 'bm.mtag'
 def apply(G):
     F = G.FUNCS
     tags, n = set(), 0
-    for loop in LOOPS:
+    # (3.4o: every function, not just the loops - the same test holds anywhere. Not load, and not the button routers: they run
+    # once a press, and the menu checks read their lines as `execute if score #act bm.pay matches N ...`)
+    router = re.compile(r'(^p28/act$|/act$|/act_\d+$|/act/[\w]+$)')
+    for loop in [n for n in F if not n.startswith('mod/') and n != 'load' and not router.search(n)]:
         out = []
         for l in F[loop]:
             m = _L.match(l)
-            if m:
+            if m and '#act bm.pay' not in m.group(1):          # (a button's own line: left as the menu checks read it)
                 args = m.group(3).split(',')
                 ty = next((a[5:] for a in args if a.startswith('type=') and not a.startswith('type=!')), None)
                 tag = next((a[4:] for a in args if a.startswith('tag=') and not a.startswith('tag=!')), None)
@@ -35,7 +38,10 @@ def apply(G):
                     continue
             out.append(l)
         F[loop][:] = out
+    tags |= set(getattr(G, 'MTAG_EXTRA', ()))       # (tags the mod looks up for itself: modfaces.py)
     G.wjson('bm/mod/present.json', {'v': 1, 'tags': sorted(tags)})
-    F['load'][-1:-1] = [f'scoreboard objectives add {OBJ} dummy', f'scoreboard players reset * {OBJ}']
+    # (the objective first of all: a gated line in anything load runs must find it - 3.4o, now that every function is gated)
+    F['load'][0:0] = [f'scoreboard objectives add {OBJ} dummy']
+    F['load'][-1:-1] = [f'scoreboard players reset * {OBJ}']
     if 'admin/uninstall' in F: F['admin/uninstall'][-1:-1] = [f'scoreboard objectives remove {OBJ}']
     return n, len(tags)
