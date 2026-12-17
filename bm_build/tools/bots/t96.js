@@ -47,7 +47,7 @@ const res = []; const X = 18400, Y = 110, Z = 18400;
   const U = (await run('data get entity TestRat UUID')).replace(/^.*data: /, '').trim();
   const click = async () => { await run(`data merge entity @e[type=interaction,tag=bm.leenc,limit=1] {interaction:{timestamp:1L,player:${U}}}`); await sleep(500); };
   A.chats.length = 0; await click();
-  ok('Talk: he asks you to raise a blade with him', /raise your blade/.test(A.chats.join(' ')) && (await num('scoreboard players get @e[type=interaction,tag=bm.leenc,limit=1] bm.lew')) === 0, A.chats.slice(-1)[0]);
+  ok('Talk: he asks you to raise a blade with him', /raise your blade|Raise a sword or a trident/i.test(A.chats.join(' ')) && (await num('scoreboard players get @e[type=interaction,tag=bm.leenc,limit=1] bm.lew')) === 0, A.chats.slice(-1)[0]);
   await run('item replace entity TestRat weapon.mainhand with minecraft:iron_sword'); await sleep(300); await click(); await sleep(600);
   const w1 = await cnt('@e[type=drowned,tag=bm.lefoe]');
   ok('A sword raised: DEFEND THE FORT - wave 1 of the drowned (4), in turtle shells', (await num('scoreboard players get @e[type=interaction,tag=bm.leenc,limit=1] bm.lew')) === 1 && w1 === 4 &&
@@ -116,12 +116,15 @@ const res = []; const X = 18400, Y = 110, Z = 18400;
   // (3.2a: down to about 3 hearts of HIS max - TestRat keeps lasting max-health gifts, so a flat 17 left him at 17 of 28)
   // (a few small hits, not one big one: a single 28 could kill him outright)
   // (stop once at or under his 8: he guards then, and one more hit would spend the absorption he gives)
-  for (let i = 0; i < 20; i++) { const hp = await fl('data get entity TestRat Health'); if (!(hp > 8)) break; await run(`damage TestRat ${Math.min(4, Math.max(1, Math.ceil(hp - 5)))} minecraft:generic`); await sleep(600); }
-  for (let i = 0; i < 15 && !((await num('scoreboard players get @e[type=wolf,tag=bm.leopet,limit=1] bm.leg')) >= 25); i++) await sleep(200);
+  let absSeen = false;      // (watched as it's given: the zombie he turns - or the stage's own next hit - can spend it, and spent absorption ends)
+  for (let i = 0; i < 20; i++) { const hp = await fl('data get entity TestRat Health'); if (!(hp > 8)) break; await run(`damage TestRat ${Math.min(4, Math.max(1, Math.ceil(hp - 5)))} minecraft:generic`);
+    for (let j = 0; j < 3; j++) { await sleep(200); if (/absorption/.test(await run('data get entity TestRat active_effects'))) absSeen = true; } }
+  for (let i = 0; i < 15 && !((await num('scoreboard players get @e[type=wolf,tag=bm.leopet,limit=1] bm.leg')) >= 25); i++) { if (/absorption/.test(await run('data get entity TestRat active_effects'))) absSeen = true; await sleep(200); }
+  if (/absorption/.test(await run('data get entity TestRat active_effects'))) absSeen = true;
   const gres = await run('data get entity TestRat active_effects[{id:"minecraft:resistance"}].amplifier');
   const gdbg = `hp ${await fl('data get entity TestRat Health')} leg ${await num('scoreboard players get @e[type=wolf,tag=bm.leopet,limit=1] bm.leg')} z ${await cnt('@e[type=zombie,tag=bm.t96z]')} eff ${(await run('data get entity TestRat active_effects')).slice(-150)}`;
-  ok('You at 3 hearts with a zombie about: Leo is on guard - Resistance II and absorption for you', /: 1b?$/.test(gres.trim()) && /absorption/.test(await run('data get entity TestRat active_effects')) &&
-     (await num('scoreboard players get @e[type=wolf,tag=bm.leopet,limit=1] bm.leg')) >= 25, gres + ' ' + gdbg);
+  ok('You at 3 hearts with a zombie about: Leo is on guard - Resistance II and absorption for you', /: 1b?$/.test(gres.trim()) && absSeen &&
+     (await num('scoreboard players get @e[type=wolf,tag=bm.leopet,limit=1] bm.leg')) >= 25, gres + ' ' + gdbg + ' ALL ' + (await run('data get entity TestRat active_effects')).replace(/show_\w+: \db, /g, ''));
   let f2 = '';      // (faces change every few ticks: watch for it a moment, not one snapshot)
   for (let i = 0; i < 12 && !/worried|blink/.test(f2); i++) { f2 = await cmd('type=item_display,tag=bm.lp_head,tag=!bm.leencp'); if (!/worried|blink/.test(f2)) await sleep(150); }
   ok('...and he looks worried for you', /worried|blink/.test(f2), f2);
@@ -149,8 +152,11 @@ const res = []; const X = 18400, Y = 110, Z = 18400;
   await run('scoreboard players set TestRat bm.act 9920'); await sleep(600);
   ok('...Send him home: he goes', (await cnt('@e[type=wolf,tag=bm.leopet]')) === 0);
   await press(false);
-  const sm = await allModels('bm.lep,tag=!bm.leencp');
-  ok('Called fresh: he arrives with a salute (two fingers off the helm)', sm.includes('bm:le_arml_salute'), sm.join(' '));
+  // (3.2: his arrival - life_styles: he strides up out of the surf, plants his trident and salutes, a pose of the moment - took
+  //  the place of the old salute arm model; its anchor, bm.lfa_leo, holds him while it plays)
+  const arr = await (async () => { for (let i = 0; i < 20; i++) { if ((await cnt('@e[type=marker,tag=bm.lfa_leo]')) >= 1) return true; await sleep(100); } return false; })();
+  ok('Called fresh: his arrival plays (up out of the surf, a salute at its end)', arr);
+  await sleep(2500);
   await sleep(1800);
   ok('...then his arm comes down', (await allModels('bm.lep,tag=!bm.leencp')).includes('bm:le_arml'));
   await run('item replace entity TestRat weapon.mainhand with air'); await run('clear TestRat *[minecraft:custom_data~{bm:"leo_crest"}]'); await sleep(4200);
@@ -189,7 +195,8 @@ const res = []; const X = 18400, Y = 110, Z = 18400;
   ok('...and back down: the dress again, and the ribbon chosen while she was ethereal', /_d3_m\d/.test(dm) && /em_head_r5/.test(dm) && !/ee_(?!wing)/.test(dm), dm.split(' ').filter(m => /_d|head|ee_/.test(m)).join(' '));
   await run('execute as @e[type=cat,tag=bm.emmapet] at @s run function bm:p62/emma_go'); await sleep(600);
   await run('execute as TestRat at @s run function bm:p57/summon_here'); await sleep(1800);
-  ok('...sent home and called again: still dressed', /_d3_m\d/.test(await ms()) && /em_head_r5/.test(await ms()));
+  { let sm = ''; for (let i = 0; i < 10 && !(/_d3_m\d/.test(sm) && /em_head_r5/.test(sm)); i++) { sm = await ms(); await sleep(300); }
+  ok('...sent home and called again: still dressed', /_d3_m\d/.test(sm) && /em_head_r5/.test(sm), sm.split(' ').filter(m => /_d|head|ee_/.test(m)).join(' ') + ' cats ' + await cnt('@e[type=cat,tag=bm.emmapet]')); }
   await hold('cos_outfit_2'); await press(false); await sleep(300);
   await run('execute as @e[type=cat,tag=bm.emmapet] at @s run function bm:p62/emma_go'); await sleep(600);
   await run('execute as TestRat at @s run function bm:p57/summon_here'); await sleep(1800);
@@ -222,11 +229,11 @@ const res = []; const X = 18400, Y = 110, Z = 18400;
   ok('Cecil called with a gem in: his robe in its colour', cm.some(m => /cec2_head_/.test(m)), cm.join(' '));
   await run('execute as @e[type=wolf,tag=bm.cecilpet] at @s run function bm:p62/cecil_go'); await sleep(500);
   await run('execute as TestRat at @s run function bm:p46/pet/summon'); await sleep(400);
-  const cg = await cmd('type=item_display,tag=bm.cp_eyes');
-  ok('Cecil arrives rolling his eyes', /roll/.test(cg), cg); await sleep(1100);
+  let cg = ''; for (let i = 0; i < 12 && !/roll/.test(cg); i++) { cg = await cmd('type=item_display,tag=bm.cp_eyes,tag=bm.cpet,tag=!bm.cpfade'); if (!/roll/.test(cg)) await sleep(200); }
+  ok('Cecil arrives rolling his eyes', /roll/.test(cg), cg); await sleep(600);
   ok('...and again after a recall', (await allModels('bm.cpet')).some(m => /cec2_head_/.test(m)));
   // Cecil's face: he blinks, rolls his eyes, goes deadpan - the eyes change model over a while
-  const seen = new Set(); for (let i = 0; i < 60; i++) { seen.add((await cmd('type=item_display,tag=bm.cp_eyes')).replace(/^.*data: /, '').trim()); await sleep(250); }
+  const seen = new Set(); for (let i = 0; i < 60; i++) { seen.add((await cmd('type=item_display,tag=bm.cp_eyes,tag=bm.cpet,tag=!bm.cpfade')).replace(/^.*data: /, '').trim()); await sleep(250); }
   ok('Cecil\'s eyes move: blinks, a deadpan look, a sly one...', seen.size >= 2 || [...seen].some(x => /deadpan|sly|roll|blink/.test(x)), [...seen].join(' | '));
   await run('scoreboard players reset TestRat bm.cpel');
   await run('execute as @e[type=wolf,tag=bm.cecilpet] at @s run function bm:p62/cecil_go'); await sleep(400);
@@ -246,6 +253,7 @@ const res = []; const X = 18400, Y = 110, Z = 18400;
   await run('execute as @e[type=cat,tag=bm.emmapet] at @s run function bm:p62/emma_go'); await sleep(400);
 
   // ================================================================== THE ETHEREAL GEM
+  A.slot(0); await sleep(300);      // (the main hand is hotbar slot 0 - the first gem given - or wiping it below takes whichever gem is in the slot held)
   await run('clear TestRat'); await run(`tp TestRat ${X + 0.5} ${Y} ${Z + 20.5} 180 0`);
   const gemIds = fs.readdirSync(`${DP}/function/p60/gem`).filter(f => /^use_/.test(f)).map(f => f.replace(/^use_|\.mcfunction$/g, ''));
   await run('clear TestRat');

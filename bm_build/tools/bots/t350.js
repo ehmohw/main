@@ -62,7 +62,7 @@ const X = 21400, Y = 100, Z = 16400;
     const h1 = await num(`${O}data get entity ${HUSK} Health`);
     ok('Emma ethereal for 30 s, a husk near: Wilfrey never hurt (his wolf at full health throughout)', minHp >= hp0 && hp0 > 0, `wolf ${hp0} -> lowest ${minHp}`);
     ok('...and her strike never aimed at him (her aim marker never at his body)', onHim === 0, `${aims} aims seen, ${onHim} on Wilfrey`);
-    ok('...while the husk was struck', h1 < h0, `husk ${h0} -> ${h1}`);
+    ok('...while the husk was struck (or struck down)', isNaN(h1) || h1 < h0, `husk ${h0} -> ${h1}`);
     await run(`${O}execute as ${EMMA} run scoreboard players set @s bm.eme 1`); await sleep(2500);
   }
 

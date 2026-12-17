@@ -3,7 +3,7 @@
 //     as "???" (its name nowhere on the page), with a hint on hover;
 //   meeting one (holding their item) adds them: the count one up, their name now shown;
 //   View in 3D, #01-#08: eight figures (their parts, and eight labels) in an arc in front of you; Emma's (met) lit, an unmet
-//     one's dark (a silhouette) under "???"; they turn (a turntable); another page: the first page goes; a minute on: all gone;
+//     one only a big question mark under "???" (3.2m); they turn (a turntable); another page: the first page goes; a minute on: all gone;
 //   "« Partner Wheel": the wheel's page again. (rcon sets the stage: which followers are met, an empty field.)
 const { bot, rcon, sleep } = require('./lib_resp');
 const res = [];
@@ -50,19 +50,20 @@ const res = [];
 
   // ---- View in 3D, #01-#08
   await A.press(/#01-#08/); await sleep(1500);
-  const labels = await cnt(`@e[type=minecraft:text_display,tag=bm.galx,x=${X},y=${Y},z=${Z},distance=..12]`);
+  const labels = await cnt(`@e[type=minecraft:text_display,tag=bm.galx,tag=!bm.galsp,x=${X},y=${Y},z=${Z},distance=..12]`);
   const parts = await cnt(`@e[type=minecraft:item_display,tag=bm.galsp,x=${X},y=${Y},z=${Z},distance=..12]`);
-  ok('View in 3D #01-#08: eight labels, and the figures\' parts, in front of you', labels === 8 && parts > 40, `labels ${labels}, parts ${parts}`);
-  const front = await cnt(`@e[type=minecraft:text_display,tag=bm.galx,x=${X - 5},y=${Y - 1},z=${Z},dx=10,dy=5,dz=8]`);   // (facing south: z+)
+  const qs = await cnt(`@e[type=minecraft:text_display,tag=bm.galsp,x=${X},y=${Y},z=${Z},distance=..12]`);
+  ok('View in 3D #01-#08: eight labels, the met figures\' parts, a big ? for each unmet one', labels === 8 && parts > 10 && qs === 5, `labels ${labels}, parts ${parts}, ?s ${qs}`);
+  const front = await cnt(`@e[type=minecraft:text_display,tag=bm.galx,tag=!bm.galsp,x=${X - 5},y=${Y - 1},z=${Z},dx=10,dy=5,dz=8]`);   // (facing south: z+)
   ok('...in an arc in front (facing south: all of them south of you, 3-5 blocks out)', front === 8 &&
-     (await cnt(`@e[type=minecraft:text_display,tag=bm.galx,x=${X},y=${Y + 1},z=${Z},distance=..3]`)) === 0, `${front}`);
-  const tx = await run(`${O}data get entity @e[type=minecraft:text_display,tag=bm.galx,limit=1,sort=nearest,x=${X - 2.4},y=${Y + 2},z=${Z + 4}] text`);
-  const all = []; for (let i = 0; i < 8; i++) all.push(await run(`${O}data get entity @e[type=minecraft:text_display,tag=bm.galx,limit=1,sort=nearest,x=${X + 0.5 + 4.6 * Math.sin(-(i - 3.5) * 20 * Math.PI / 180)},y=${Y + 2},z=${Z + 0.5 + 4.6 * Math.cos((i - 3.5) * 20 * Math.PI / 180)}] text`));
+     (await cnt(`@e[type=minecraft:text_display,tag=bm.galx,tag=!bm.galsp,x=${X},y=${Y + 1},z=${Z},distance=..3]`)) === 0, `${front}`);
+  const tx = await run(`${O}data get entity @e[type=minecraft:text_display,tag=bm.galx,tag=!bm.galsp,limit=1,sort=nearest,x=${X - 2.4},y=${Y + 2},z=${Z + 4}] text`);
+  const all = []; for (let i = 0; i < 8; i++) all.push(await run(`${O}data get entity @e[type=minecraft:text_display,tag=bm.galx,tag=!bm.galsp,limit=1,sort=nearest,x=${X + 0.5 + 4.6 * Math.sin(-(i - 3.5) * 20 * Math.PI / 180)},y=${Y + 2},z=${Z + 0.5 + 4.6 * Math.cos((i - 3.5) * 20 * Math.PI / 180)}] text`));
   ok('...labelled: "#01 Emma" (met), "#02 ???" (Celi, not met), "#06 Leo" (met now)', all.some(t => /#01 /.test(t) && /Emma/.test(t)) && all.some(t => /#02 /.test(t) && /\?\?\?/.test(t)) &&
      all.some(t => /#06 /.test(t) && /Leo/.test(t)) && !all.some(t => /Celi/.test(t)), all.map(t => (t.match(/"#\d+ "|text: "[^"]*"/g) || []).join('')).join(' | ').slice(0, 300));
   const lit = await run(`${O}data get entity @e[type=minecraft:item_display,tag=bm.galsp,limit=1,sort=nearest,x=${X + 0.5 + 4.6 * Math.sin(-(0 - 3.5) * 20 * Math.PI / 180)},y=${Y + 1},z=${Z + 0.5 + 4.6 * Math.cos((0 - 3.5) * 20 * Math.PI / 180)}] brightness`);
-  const dark = await run(`${O}data get entity @e[type=minecraft:item_display,tag=bm.galsp,limit=1,sort=nearest,x=${X + 0.5 + 4.6 * Math.sin(-(1 - 3.5) * 20 * Math.PI / 180)},y=${Y + 1},z=${Z + 0.5 + 4.6 * Math.cos((1 - 3.5) * 20 * Math.PI / 180)}] brightness`);
-  ok('...Emma\'s figure lit, Celi\'s a dark silhouette', /block: 13/.test(lit) && /block: 0/.test(dark), `${lit} | ${dark}`);
+  const dark = await run(`${O}data get entity @e[type=minecraft:text_display,tag=bm.galsp,limit=1,sort=nearest,x=${X + 0.5 + 4.6 * Math.sin(-(1 - 3.5) * 20 * Math.PI / 180)},y=${Y + 1},z=${Z + 0.5 + 4.6 * Math.cos((1 - 3.5) * 20 * Math.PI / 180)}] text`);
+  ok('...Emma\'s figure lit, Celi (not met) only a big question mark', /block: 13/.test(lit) && /"\?"|'\?'|text: "\?"/.test(dark), `${lit} | ${dark}`);
   const r0 = await run(`${O}data get entity @e[type=minecraft:item_display,tag=bm.galsp,limit=1,sort=nearest,x=${X},y=${Y + 1},z=${Z + 4}] Rotation[0]`);
   await sleep(2100);
   const r1 = await run(`${O}data get entity @e[type=minecraft:item_display,tag=bm.galsp,limit=1,sort=nearest,x=${X},y=${Y + 1},z=${Z + 4}] Rotation[0]`);
@@ -70,12 +71,12 @@ const res = [];
   // ---- another page: the first goes
   n0 = A.dialogN.length; await use(0); await wait(3000, async () => A.dialogN.length > n0); await A.press(/Gallery/); await sleep(600);
   await A.press(/#09-#16/); await sleep(1500);
-  const p2 = []; for (let i = 0; i < 8; i++) p2.push(await run(`${O}data get entity @e[type=minecraft:text_display,tag=bm.galx,limit=1,sort=nearest,x=${X + 0.5 + 4.6 * Math.sin(-(i - 3.5) * 20 * Math.PI / 180)},y=${Y + 2},z=${Z + 0.5 + 4.6 * Math.cos((i - 3.5) * 20 * Math.PI / 180)}] text`));
-  ok('another page, #09-#16: the first page gone, eight new labels', (await cnt('@e[type=minecraft:text_display,tag=bm.galx]')) === 8 && p2.some(t => /#09 /.test(t)) && !p2.some(t => /#01 /.test(t)));
+  const p2 = []; for (let i = 0; i < 8; i++) p2.push(await run(`${O}data get entity @e[type=minecraft:text_display,tag=bm.galx,tag=!bm.galsp,limit=1,sort=nearest,x=${X + 0.5 + 4.6 * Math.sin(-(i - 3.5) * 20 * Math.PI / 180)},y=${Y + 2},z=${Z + 0.5 + 4.6 * Math.cos((i - 3.5) * 20 * Math.PI / 180)}] text`));
+  ok('another page, #09-#16: the first page gone, eight new labels', (await cnt('@e[type=minecraft:text_display,tag=bm.galx,tag=!bm.galsp]')) === 8 && p2.some(t => /#09 /.test(t)) && !p2.some(t => /#01 /.test(t)));
   // ---- back to the wheel
   n0 = A.dialogN.length; await use(0); await wait(3000, async () => A.dialogN.length > n0); await A.press(/Gallery/); await sleep(600);
-  await A.press(/Partner Wheel/); await sleep(600);
-  ok('"« Partner Wheel": the wheel\'s page again', A.buttons().some(b => /Gallery/.test(JSON.stringify(b))) && /Call|Send/.test(page()));
+  await A.press(/« (Rat Pack|Partner Wheel)/); await sleep(600);   // (3.1: the wheel's words read "Rat Pack")
+  ok('"« Rat Pack": the wheel\'s page again (its Gallery, Emma on it)', A.buttons().some(b => /Gallery/.test(JSON.stringify(b))) && A.buttons().some(b => /Emma/.test(JSON.stringify(b))), page().slice(0, 120) + ' || ' + A.buttons().map(b => b.label).join(' | ').slice(0, 200));
   // ---- a minute on: gone
   await run('scoreboard players set @e[tag=bm.galx] bm.galt 2');
   ok('a minute on, the page is gone', await wait(4000, async () => (await cnt('@e[tag=bm.galx]')) === 0));

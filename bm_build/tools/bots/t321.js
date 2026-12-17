@@ -9,7 +9,7 @@
 //            your Atomic Rex": it comes - and stays out with the whistle only on the wheel; "Send ... home"; "Take it back off"
 //   skiff    a Vorn Skiff Key onto the Mounts page the same way; "Call your Vorn Skiff": its ghast and hull appear, you aboard;
 //            the wheel used aboard fires its laser; off it, left parked, it folds away and the page offers the call again
-//   node t321.js [rex|egg|wheel|skiff]
+//   node t321.js [egg|skiff]   (3.4p: the rex and wheel sections retired - the rex is a follower since 3.1: t397)
 const { bot, rcon, sleep } = require('./lib_resp');
 const ONLY = process.argv[2];
 const on = (s) => !ONLY || ONLY === s;
@@ -52,44 +52,7 @@ const HOST = '@e[type=minecraft:horse,tag=bm.rxh';
   await run('scoreboard players reset TestRat bm.rxrc'); await run('scoreboard players reset TestRat bm.rxcb');
   await run('time set day'); await run('weather clear');
 
-  if (on('rex')) {
-    await yard(); await at(O, YX + 0.5, YY, YZ + 0.5, 0, 0);
-    await run('loot replace entity TestRat hotbar.0 loot bm:items/atomic_whistle'); A.slot(0); await sleep(400);
-    A.bars.length = 0; await useItem();
-    ok('the whistle used: the Atomic Rex comes (its host, 23 parts)', await wait(4000, async () => (await cnt(O, mine('atomic'))) === 1 && (await parts()) === 23),
-       `${await cnt(O, mine('atomic'))} host, ${await parts()} parts`);
-    ok('...beside you, sat (nobody aboard: gait -1, stock-still)', (await sc(`${mine('atomic').slice(0, -1)},limit=1]`, 'bm.rxw')) === -1 &&
-       (await num(O, `attribute ${mine('atomic').slice(0, -1)},limit=1] minecraft:movement_speed base get`)) === 0);
-    ok('...never glowing (an invisible host)', (await cnt(O, `${mine('atomic').slice(0, -1)},nbt={Glowing:1b}]`)) === 0);
-    const hp = await pos(O, `${mine('atomic').slice(0, -1)},limit=1]`);
-    const e = await entOf(O, `${mine('atomic').slice(0, -1)},limit=1]`);
-    if (e) A.interact(e.entityId); await sleep(800);
-    ok('right-clicked: you climb on its back', await riding('bm.rxh'));
-    A.ride(0, 0, { forward: true }); await sleep(1500);
-    ok('...forward: it walks (gait 1, pace 0.33)', (await sc(`${mine('atomic').slice(0, -1)},limit=1]`, 'bm.rxw')) === 1 &&
-       Math.abs((await num(O, `attribute ${mine('atomic').slice(0, -1)},limit=1] minecraft:movement_speed base get`)) - 0.33) < 0.001);
-    A._in = { forward: true, sprint: true }; await sleep(1200);
-    ok('...sprinting: it runs (gait 2, pace 0.45)', (await sc(`${mine('atomic').slice(0, -1)},limit=1]`, 'bm.rxw')) === 2);
-    A._in = {}; await sleep(800);
-    // (a husk ahead, on the ground: look 38 degrees down from the saddle - the beam leaves the mouth along your look)
-    const hz = hp[2] + 3.77 + 6;
-    await run(`${O}summon minecraft:husk ${hp[0]} ${YY} ${hz} {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["bm.t321z"],Health:200f,attributes:[{id:"minecraft:max_health",base:200d}]}`);
-    A._pitch = 38; A.pos.yaw = 0; A.pos.pitch = 38; await sleep(400);
-    await useItem();
-    await sleep(500);
-    ok('used, riding, looking ahead: the breath charges (breath state, the tail\'s plates lit)', (await sc(`${mine('atomic').slice(0, -1)},limit=1]`, 'bm.rxs')) === 2 &&
-       /_charged/.test(await run(`${O}data get entity @e[type=minecraft:item_display,tag=bm.rxp_tail4,distance=..40,x=${YX},y=${YY},z=${YZ},limit=1] item.components."minecraft:item_model"`)));
-    await sleep(3200);
-    const zh = await num(O, `data get entity @e[type=minecraft:husk,tag=bm.t321z,limit=1] Health`);
-    ok('...the beam: the husk in front is hurt', zh < 199, `husk health ${zh}`);
-    ok('...and the breath recharges (8 s on its cooldown)', (await sc('TestRat', 'bm.rxcb')) >= 4);
-    A._pitch = 0; A._in = { shift: true }; await sleep(800); A._in = {}; await sleep(300); A.unride(); A.stand(); await sleep(600);
-    ok('sneak: off its back - and it sits again', !(await riding('bm.rxh')) && await wait(3000, async () => (await sc(`${mine('atomic').slice(0, -1)},limit=1]`, 'bm.rxw')) === -1));
-    A.input({ shift: true }); await sleep(200); await useItem(); await sleep(300); A.input({}); await sleep(800);
-    ok('sneak + use: home it goes (no host, no rig)', (await cnt(O, mine('atomic'))) === 0 && (await parts()) === 0);
-    await run(`${O}kill @e[type=minecraft:husk,tag=bm.t321z]`);
-  }
-
+  // (3.4p: the rex section is gone - since 3.1 the Atomic Rex is a follower (phase272); t397 covers its whistle, riding and powers)
   if (on('egg')) {
     await run('clear TestRat'); await run('tag TestRat remove bm.rxhatch'); await run('advancement revoke TestRat only bm:story/rex_atomic');
     // (the pool's chunks held first, as the yard's: it used to pass only on a stray force-load left from an older run)
@@ -115,33 +78,13 @@ const HOST = '@e[type=minecraft:horse,tag=bm.rxh';
 
   // (the wheel: open it, its Mounts button, a button on the Mounts page)
   const openWheel = async () => { A.slot(1); await sleep(200); return A.useWait(1500); };
-  const mounts = async () => { if (!(await openWheel())) return false; const b = await A.press(/Mounts/); return !!(b && b.next); };
+  const mounts = async () => { if (!(await openWheel())) return false; await A.press(/Rat Pack/); await sleep(300); const b = await A.press(/Mounts/); return !!(b && b.next); };   // (3.3: the Mounts page is the Rat Pack's: « Rat Pack, Mounts ›)
 
-  if (on('wheel')) {
-    await yard(); await at(O, YX + 0.5, YY, YZ + 0.5, 0, 0); await run('clear TestRat');
-    await run('scoreboard players reset TestRat bm.pwrx'); await run('scoreboard players reset TestRat bm.pwsk');
-    await run('loot replace entity TestRat hotbar.1 loot bm:items/partner_wheel');
-    await run('loot replace entity TestRat weapon.offhand loot bm:items/atomic_whistle'); await sleep(300);
-    await openWheel(); await sleep(500);
-    ok('the whistle in the off hand, the wheel used: it goes on (off hand empty)', (await sc('TestRat', 'bm.pwrx')) === 1 && (await has('atomic_whistle')) === 0);
-    ok('the wheel: a Mounts button; pressed - the Mounts page', await mounts() && A.buttons().some(b => /Call your Atomic Rex/.test(b.label)) &&
-       A.buttons().some(b => /Take it back off/.test(b.label)) && A.buttons().some(b => /Partners/.test(b.label)), A.buttons().map(b => b.label).join(' | '));
-    await A.press(/Call your Atomic Rex/); await sleep(800);
-    ok('"Call your Atomic Rex": it comes', await wait(4000, async () => (await cnt(O, mine('atomic'))) === 1));
-    await sleep(2500);
-    ok('...and stays out - the whistle only on the wheel you carry', (await cnt(O, mine('atomic'))) === 1);
-    ok('the page again: "Send your Atomic Rex home"', await mounts() && A.buttons().some(b => /Send your Atomic Rex home/.test(b.label)));
-    await A.press(/Send your Atomic Rex home/); await sleep(800);
-    ok('...pressed: home it goes', (await cnt(O, mine('atomic'))) === 0 && (await parts()) === 0);
-    ok('the page\'s « Partners button goes back to the wheel', await mounts() && !!(await A.press(/Partners/)) && A.buttons().some(b => /Mounts/.test(b.label)));
-    await mounts(); await A.press(/Take it back off/); await sleep(800);
-    ok('"Take it back off the wheel": the whistle is back in your pack', (await has('atomic_whistle')) === 1 && (await sc('TestRat', 'bm.pwrx')) < 1);
-  }
-
+  // (3.4p: the wheel section is gone - the whistle goes on the Rat Pack as every follower's item does: t397's shared list)
   if (on('skiff')) {
     await yard(); await at(O, YX + 0.5, YY, YZ + 0.5, 0, 0); await run('clear TestRat');
     await run('scoreboard players reset TestRat bm.pwsk');
-    await run('loot replace entity TestRat hotbar.1 loot bm:items/partner_wheel');
+    await run('loot replace entity TestRat hotbar.1 loot bm:items/pwheel');
     await run('loot replace entity TestRat weapon.offhand loot bm:items/skiff_key'); await sleep(300);
     await openWheel(); await sleep(500);
     ok('a Vorn Skiff Key in the off hand, the wheel used: on the Mounts page', (await sc('TestRat', 'bm.pwsk')) === 1 && (await has('skiff_key')) === 0);
@@ -160,8 +103,9 @@ const HOST = '@e[type=minecraft:horse,tag=bm.rxh';
        (await cnt(O, `@e[type=minecraft:item_display,tag=bm.skdisp,distance=..20,x=${YX},y=${YY},z=${YZ}]`)) === 0, 500));
     await mounts(); await sleep(400);
     ok('...and the page offers "Call your Vorn Skiff" again', A.buttons().some(b => /Call your Vorn Skiff/.test(b.label)), A.buttons().map(b => b.label).join(' | '));
-    await mounts(); await A.press(/Take it back off/); await sleep(800);
-    ok('"Take it back off the wheel": the key is back', (await has('skiff_key')) === 1);
+    // (3.3: the Rat Pack's page: "Press to: Use" switched to "Take back", then the skiff's row)
+    await mounts(); await A.press(/Press to/); await sleep(500); const tb = A.buttons().map(b => b.label).join(' | '); await A.press(/Skiff/); await sleep(800);
+    ok('"Take it back off the wheel": the key is back', (await has('skiff_key')) === 1, tb);
   }
 
   await run('function bm:admin/rex/home'); await run('clear TestRat');

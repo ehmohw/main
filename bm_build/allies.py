@@ -33,10 +33,13 @@ def _fix(sel):
 # (Every other follower host and every tamed animal is a wolf, cat or bat - in none of these tags.)
 _FOE_TYPES = ('#bm:hostile', '#bm:gv_hostile', '#bm:p42_foe', '#bm:frz_target', '#bm:p255_wild', '#minecraft:undead', '#minecraft:skeletons')
 _FOE = re.compile(r'type=(' + '|'.join(re.escape(t) for t in _FOE_TYPES) + r')(?=[,\]])')
+# (3.4p: and phase292's battle-mode predicate, which stands for #bm:hostile in every follower's foe pick - it runs first, so Emma's
+#  Ethereal strike, picking predicate=bm:fm/foe, went for Wilfrey's body again: t350)
+_FOE_P = re.compile(r'predicate=bm:fm/foe(?=[,\]])')
 
 
 def _skip_wil(sel):
-    if not _FOE.search(sel): return sel
+    if not _FOE.search(sel) and not _FOE_P.search(sel): return sel
     # (3.4l: and a mob a player name-tagged - bm.named, below - is nobody's foe: no follower picks it, no armour's aura hits it)
     add = ''.join(f',tag=!{t}' for t in ('bm.wil_body', 'bm.named') if f'tag=!{t}' not in sel)
     return sel[:-1] + add + ']' if add else sel
@@ -47,7 +50,7 @@ def finalize(G):
     for name, lines in G.FUNCS.items():
         for i, l in enumerate(lines):
             if '@e[' not in l: continue
-            new = _SEL.sub(lambda m: _skip_wil(m.group(0)), l) if '#' in l else l
+            new = _SEL.sub(lambda m: _skip_wil(m.group(0)), l) if ('#' in l or 'fm/foe' in l) else l
             if any(m in new for m in _MARK): new = _SEL.sub(lambda m: _fix(m.group(0)), new)
             if new != l: lines[i] = new; n += 1
     G.FUNCS['allies/tag'] = [f'tag @e[type=minecraft:{ty},tag={t},tag=!bm.ally] add bm.ally' for t, ty in _hosts().items()]

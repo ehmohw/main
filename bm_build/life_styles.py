@@ -1087,7 +1087,7 @@ style('cecil',
       (M(rig(0, 0.0), pose(0, 'air'), cmd(0, ring('minecraft:witch', 0.1, 1.4, 16), snd('entity.evoker.prepare_summon', 0.9, 1.3)), spread(0, 12, 'minecraft:enchant', 1.6, 0.3, 0.1, 16),
          [b for t in range(0, 12, 2) for b in cmd(t, ring('minecraft:witch', 0.1, 1.4, 8, a0=t * 0.3), rise('minecraft:enchant', 0.2, 3, 0.3, 1.0))],
          rig(12, 1.0, 0, 0, 360, 'back'), pose(14, 'cast'), cmd(15, snd('entity.evoker.cast_spell', 0.8, 1.5), burst(HEX, 1.2, 14, 0.15), burst('minecraft:witch', 1.4, 8, 0.2)),
-         face(15, 'happy'), pose(26, 'idle'), rig(30, 1.0, 0, 0, 360)), 30),
+         face(15, 'roll'), pose(26, 'idle'), rig(30, 1.0, 0, 0, 360)), 30),     # (3.4p: he rolls his eyes as he comes - phase95's greet)
       (M(rig(0, 1.0), pose(0, 'idle_b'), cmd(0, snd('entity.witch.hurt', 0.9, 1.3)), cmd(6, snd('entity.splash_potion.break', 1.0, 1.0), burst('minecraft:effect', 1.0, 16, 0.2), puff(HEX, 1.0, 0.5, 20, 0)),
          pose(10, 'sit'), rig(12, 1.0, -0.3, ease='in'), wobble(14, 30, 3, 12.0, dy=-0.3), pose(22, 'sit_b'),
          [b for t in range(14, 44, 4) for b in cmd(t, rise('minecraft:witch', 1.0, 2, 0.05, 0.4))], cmd(32, snd('entity.witch.death', 0.5, 1.6)),

@@ -18,6 +18,9 @@ const res = [];
   for (let i = 0; i < K.length; i++) { A.slot(i); await sleep(250); A.use(); await sleep(300); A.release(); await sleep(2500); }
   await sleep(8000); await run('scoreboard players set PunchRat bm.fmode 1'); A.slot(8);
   const pid = (await run('scoreboard players get PunchRat bm.pid')).match(/has (-?\d+)/)[1];
+  // (3.4p: the blow refused is the Companion's - on the plain server the game's own rules apply (it spares a wolf its owner
+  //  tamed, never a cat): there only the rest is checked - no foe mark, nobody set on her)
+  const modded = /has 1\b/.test(await run('scoreboard players get #present bm.mod'));
   for (const [, host, tag] of K) {
     const sel = `@e[type=minecraft:${host},tag=${tag},scores={bm.pid=${pid}},limit=1]`;
     await run(`${O}tp ${sel} ${X + 0.5} ${Y + 1} ${Z + 2.0}`); await run(`${O}data merge entity ${sel} {NoAI:1b}`); await sleep(600);
@@ -28,13 +31,14 @@ const res = [];
     await run(`${O}tp PunchRat ${X + 0.5} ${Y + 1} ${Z + 0.5} 0 20`); await sleep(500);
     if (e) A.attack(e.entityId); await sleep(700);
     const h1 = (await run(`${O}data get entity ${sel} Health`)).split(': ').pop();
-    ok(`${tag}: punched by its owner - not hurt`, !!e && h1 === h0.split(': ').pop(), `seen ${!!e}; ${h0.split(': ').pop()} -> ${h1}`);
+    if (modded) ok(`${tag}: punched by its owner - not hurt`, !!e && h1 === h0.split(': ').pop(), `seen ${!!e}; ${h0.split(': ').pop()} -> ${h1}`);
+    else ok(`${tag}: punched by its owner (plain server: the blow lands, as the game has it)`, !!e);
     ok('...and not marked as your foe (Neutral)', /none is set|Can't get/.test(await run(`scoreboard players get ${sel} bm.ptg`)));
     await run(`${O}data merge entity ${sel} {NoAI:0b}`);
   }
   await sleep(6000);
   { const sel = `@e[type=minecraft:cat,tag=bm.emmapet,scores={bm.pid=${pid}},limit=1]`; const h = (await run(`${O}data get entity ${sel} Health`)).split(': ').pop();
-    ok('six seconds on, Emma still unhurt: nobody set on her', /^60/.test(h), h); }
+    ok('six seconds on, Emma still unhurt: nobody set on her', (modded ? /^60/ : /^(60|59\.)/).test(h), h); }   // (plain: only the punch itself, a fraction)
   await homeAll(run, 'PunchRat');
   await run(`${O}forceload remove ${X - 8} ${Z - 8} ${X + 8} ${Z + 8}`); await run('scoreboard players set PunchRat bm.fmode 0'); await run('clear PunchRat');
   console.log(`${res.filter(x => x).length}/${res.length} passed`); A.end(); process.exit(0);

@@ -294,7 +294,10 @@ def attach(G, R, style):
         BY_PFX[R.pfx] = W
     tagall = f'tag=bm.lfa_{W}'
     fn(f'life/{W}/run', ['scoreboard players operation #me bm.pid = @s bm.pid',
-                         f'execute as @e[type={R.ptype()},tag={R.all_tag},tag=bm.lfp,distance=..64] if score @s bm.pid = #me bm.pid run tag @s add bm.lfs',
+                         # (3.4p: a going moment's parts are faded, an arrival's and a fidget's aren't: so the old follower's
+                         #  going-home, still playing, never takes - and at its end kills - the new one called a moment later)
+                         f'execute if score @s {OBJ_M} matches 2..3 as @e[type={R.ptype()},tag={R.all_tag},tag=bm.lfp,tag={R.fade_tag},distance=..64] if score @s bm.pid = #me bm.pid run tag @s add bm.lfs',
+                         f'execute unless score @s {OBJ_M} matches 2..3 as @e[type={R.ptype()},tag={R.all_tag},tag=bm.lfp,tag=!{R.fade_tag},distance=..64] if score @s bm.pid = #me bm.pid run tag @s add bm.lfs',
                          'execute as @a if score @s bm.pid = #me bm.pid run tag @s add bm.lfo'] +
        ([f'execute as @e[type=minecraft:block_display,tag={R.blocks["tag"]},distance=..64] if score @s bm.pid = #me bm.pid run tag @s add bm.lfs'] if R.blocks else []) +
        (['scoreboard players set #lff bm.rng 0', f'execute as @a[tag=bm.lfo] run scoreboard players operation #lff bm.rng = @s {R.form[0]}'] if R.form else []) +

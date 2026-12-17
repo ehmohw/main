@@ -134,7 +134,7 @@ const MET = fs.readdirSync(path.join(ROOT, 'out_p2/BlackMarket_DP/data/bm/advanc
       // the last page: whatever's left, no Next to press, the buffs and « Raid Crew still there
       const last = NP(); for (let k = 2; k < last; k++) p = await A.press(/^Next/);
       ok(`...the last page (${last} of ${last}): the rest, Next greyed, « Raid Crew still there`, p && p.next && last >= 5 && wd().length >= 1 && wd().length <= 12 &&
-         !A.buttons().some(b => /^Next/.test(b.label) && b.command) && labels().some(l => /« Raid Crew/.test(l)), labels().join(' | ').slice(0, 300));
+         !A.buttons().some(b => /^Next.*\d\/\d/.test(b.label))   /* (3.0y: a greyed Next keeps its code - no "p/n" on it) */ && labels().some(l => /« Raid Crew/.test(l)), labels().join(' | ').slice(0, 300));
       R0('...Outfits, the last page');
     }
   }

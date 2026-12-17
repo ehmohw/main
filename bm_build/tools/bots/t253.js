@@ -30,7 +30,7 @@ const res = [];
   const X = 26000, Y = 31, Z = 26000;
   const CORE = `@e[type=minecraft:marker,tag=bm.kingdom,x=${X},y=${Y},z=${Z},distance=..60,limit=1]`;
   const BOX = (t) => `@e[type=minecraft:interaction,tag=${t},x=${X},y=${Y},z=${Z},distance=..70,limit=1]`;
-  const cx = X + 0.5, cy = Y + 4, cz = Z + 6.5;
+  let cx = X + 0.5, cy = Y + 4, cz = Z + 6.5;          // (re-read from the Font itself once it's built: the kingdom fits its ground)
   const pet = (tag) => `@e[tag=${tag},tag=!bm.ffpet,x=${X},y=${Y},z=${Z},distance=..60,limit=1]`;
 
 
@@ -53,6 +53,8 @@ const res = [];
   }
   await run(`${O}execute positioned ${X} ${Y} ${Z} run function bm:admin/kingdom`); await sleep(2500);
   await run(`scoreboard players set ${CORE} bm.kbr -1`);
+  { const fp = ((await run(`${O}data get entity ${BOX('bm.kfont')} Pos`)).match(/\[(-?[\d.]+)d, (-?[\d.]+)d, (-?[\d.]+)d\]/) || []).slice(1).map(Number);
+    if (fp.length) { cx = fp[0]; cy = fp[1]; cz = fp[2] - 3; } }      // (stand two blocks in front of it, as before)
 
   // ---- Queen Ava and Leo at the Font; Leo one rank short of every honour's height
   await at(cx, cy, cz + 1, 0, 10);
@@ -64,7 +66,7 @@ const res = [];
   await run('item replace entity TestRat hotbar.8 with minecraft:heart_of_the_sea 1');
   A.chats.length = 0; A.titles.length = 0; A.dialogN.length = 0; await click(BOX('bm.kfont')); await sleep(1200);
   await A.press(/Leo/);
-  ok("Leo's page: Honour +1 (2.94: the last of three ranks) asks his last tribute (a Heart of the Sea) and an Elemental Gem", /heart of the sea/i.test(screen()) && /Elemental Gem/.test(screen()), screen().slice(0, 400));
+  ok("Leo's page: Honour +1 (2.94: the last of three ranks) asks his last tribute (a Heart of the Sea) and an Elemental Gem", /heart of the sea/i.test(screen()) && /Elemental Gem/.test(screen()), (screen() || `no screen | ${A.chats.slice(-3).join(' / ')} | ${A.bars.slice(-2).join(' / ')} | font ${await cnt(BOX('bm.kfont'))}`).slice(0, 400));
   await A.press(/Honour \+1/); await sleep(1500);
   ok('Honour III bought (Might V with it): Leo is a CHAMPION OF THE TIDE (the title), the advancement, the Champion\'s Ribbon', (await score('bm.hn_leo')) === 1555 && said(/Champion of the Tide/) &&
      /true|done/i.test(await run('execute if entity @a[name=TestRat,advancements={bm:story/champion_tide=true}]').then(r => /passed|count: 1/i.test(r) ? 'true' : 'no')) &&
