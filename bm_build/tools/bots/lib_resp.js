@@ -165,4 +165,13 @@ function rcon() {
   });
 }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-module.exports = { bot, rcon, sleep, text, plain, flat, buttonsOf };
+
+// Every partner of WHO's sent home the pack's own way (the wheel's Send all home), and any "back after a faint" an earlier test
+// left (phase173's bm.arw<i>) forgotten - so a test starts with nobody out and nobody on the way. Never drop a partner into the
+// void to clear the stage: that's a faint, and the pack brings them back two minutes later, into the next test.
+async function homeAll(run, who = 'TestRat') {
+  await run(`execute as ${who} at @s run function bm:p179/w/sendall`); await run(`dialog clear ${who}`);
+  await sleep(1200);
+  for (let i = 0; i < 64; i++) await run(`tag ${who} remove bm.arw${i}`);
+}
+module.exports = { bot, rcon, sleep, text, plain, flat, buttonsOf, homeAll };

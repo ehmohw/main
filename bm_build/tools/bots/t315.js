@@ -16,7 +16,7 @@ const P = [];
 for (const m of use.matchAll(/weapon\.offhand \*\[minecraft:custom_data~\{bm:"([a-z0-9_]+)"\}\] run return run function bm:p179\/w\/add(\d+)/g)) {
   const i = +m[2];
   const row = fs.readFileSync(path.join(FN, `p179/w/row${i}.mcfunction`), 'utf8');
-  const host = row.match(/execute as (@e\[type=minecraft:[a-z_]+,tag=[^\]]+\]) if score @s bm\.pid = #me bm\.pid/)[1];
+  const host = row.match(/execute (?:unless score \S+ bm\.mtag matches 0 )?as (@e\[type=minecraft:[a-z_]+,tag=[^\]]+\]) if score @s bm\.pid = #me bm\.pid/)[1];
   const leg = fs.readFileSync(path.join(__dirname, '../../BUTTON_CODES.md'), 'utf8').split('\n').find(l => l.includes(`p179/w/row${i} |`) && /\| Call /.test(l));
   const name = leg.match(/\| Call (.+?) \/ Send /)[1];
   P.push({ i, iid: m[1], host, name });
@@ -44,7 +44,7 @@ for (const m of use.matchAll(/weapon\.offhand \*\[minecraft:custom_data~\{bm:"([
   const pid = await sc('TestRat', 'bm.pid');
   const empty = async () => { for (const p of P) await run(`scoreboard players set TestRat bm.pw${p.i} 0`); await run(`data remove storage bm:pw p${pid}`); };
   await empty();
-  await run('loot replace entity TestRat hotbar.0 loot bm:items/partner_wheel'); A.slot(0); await sleep(400);
+  await run('loot replace entity TestRat hotbar.0 loot bm:items/pwheel'); A.slot(0); await sleep(400);
   const mine = (p) => `${p.host.slice(0, -1)},x=${X},y=${Y},z=${Z},distance=..48]`;
   const ours = async (p) => /passed/.test(await run(`${O}execute as ${mine(p)} if score @s bm.pid = TestRat bm.pid`));
   const rowOf = (p) => { const bs = A.buttons(); const k = bs.findIndex(b => new RegExp(`^(Call|Send) ${p.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}( home)?$`).test(b.label.replace(/^\W+\s*/, '').trim()));
@@ -53,7 +53,7 @@ for (const m of use.matchAll(/weapon\.offhand \*\[minecraft:custom_data~\{bm:"([
   const send = async (b) => { const n0 = A.dialogN.length; A.cmd(b.command.replace(/^\//, '')); await wait(2000, async () => A.dialogN.length > n0, 50); };
 
   for (const p of P.filter(p => !ONLY.length || ONLY.includes(p.name))) {
-    await run(`${O}kill ${mine(p)}`); await run('clear TestRat'); await run('loot replace entity TestRat hotbar.0 loot bm:items/partner_wheel');
+    await run(`${O}kill ${mine(p)}`); await run('clear TestRat'); await run('loot replace entity TestRat hotbar.0 loot bm:items/pwheel');
     await run(`${O}tp TestRat ${X + 0.5} ${Y + 1} ${Z + 0.5} 0 0`);
     A.chats.length = 0;
     await run(`loot replace entity TestRat weapon.offhand loot bm:items/${p.iid}`); await sleep(300); await open();

@@ -29,7 +29,7 @@ const { bot, rcon, sleep } = require('./lib_resp');
   await run(`data remove storage bm:pw p${pid}`);
 
   // ---- four partners on the wheel, as a player: the item in the off hand, the wheel used
-  await run('loot replace entity TestRat hotbar.0 loot bm:items/partner_wheel'); A.slot(0); await sleep(400);
+  await run('loot replace entity TestRat hotbar.0 loot bm:items/pwheel'); A.slot(0); await sleep(400);
   const ON = [['emma_ribbon', 0, 'Emma'], ['cart_leo', 45, '8-Bit Leo'], ['cart_emma', 46, '8-Bit Emma'], ['sky_mobile', 47, 'The Sky Buddies']];
   for (const [iid, i, nm] of ON) {
     await run(`loot replace entity TestRat weapon.offhand loot bm:items/${iid}`); await sleep(300); await A.useWait(1500);
@@ -72,7 +72,7 @@ const { bot, rcon, sleep } = require('./lib_resp');
   await run(`${O}execute as ${dsel} at @s run tag @s remove bm.gd${j}d`); await run(`${O}execute as ${dsel} at @s run tag @s add bm.gd${j - 1}d`);
   await run(`${O}execute as ${dsel} at @s run tag @e[type=minecraft:interaction,distance=..0.6] remove bm.gd${j}`); await run(`${O}execute as ${dsel} at @s run tag @e[type=minecraft:interaction,distance=..0.6] add bm.gd${j - 1}`);
   await run(`${O}execute as ${dsel} at @s run tag @e[type=minecraft:marker,distance=..0.6] remove bm.gd${j}m`); await run(`${O}execute as ${dsel} at @s run tag @e[type=minecraft:marker,distance=..0.6] add bm.gd${j - 1}m`);
-  await run(`${O}execute as ${dsel} run tag @s remove bm.gdok`);
+  await run(`${O}execute as ${dsel} run tag @s remove bm.gdok2`);
   ok('...under an old number (re-tagged as the doll before it): re-tagged by the doll it shows', await wait(3000, async () => new RegExp(`bm\\.gd${j}d`).test(await tagsOf(dsel)) && !new RegExp(`bm\\.gd${j - 1}d`).test(await tagsOf(dsel))));
   const isel = `@e[type=minecraft:interaction,x=${X},y=${Y},z=${Z},distance=..6,limit=1]`;
   ok('...its click box and marker too', new RegExp(`bm\\.gd${j}"`).test(await tagsOf(isel)) && /passed/.test(await run(`${O}execute if entity @e[type=minecraft:marker,tag=bm.gd${j}m,x=${X},y=${Y},z=${Z},distance=..6]`)));

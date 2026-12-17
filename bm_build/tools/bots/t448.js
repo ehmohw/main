@@ -3,7 +3,7 @@
 // Neutral mode calls Emma, Leo and Cecil with their items and punches each one's body (a real attack packet): none loses health
 // (the Companion refuses a player's blow on their own follower - Emma's body is a cat, which the game didn't spare as it does a
 // wolf), none is marked as the player's foe (bm.ptg), and six seconds on Emma is still unhurt - nobody was set on her.
-const { bot, rcon, sleep } = require('./lib_resp');
+const { bot, rcon, sleep, homeAll } = require('./lib_resp');
 const res = [];
 (async () => { const R = await rcon(); const run = c => R.run(c);
   const ok = (n, p, d = '') => { res.push(!!p); console.log((p ? 'PASS ' : 'FAIL ') + n + (d ? '  -- ' + d : '')); return !!p; }; const O = 'execute in minecraft:overworld run ';
@@ -35,7 +35,7 @@ const res = [];
   await sleep(6000);
   { const sel = `@e[type=minecraft:cat,tag=bm.emmapet,scores={bm.pid=${pid}},limit=1]`; const h = (await run(`${O}data get entity ${sel} Health`)).split(': ').pop();
     ok('six seconds on, Emma still unhurt: nobody set on her', /^60/.test(h), h); }
-  for (const [, host, tag] of K) await run(`${O}execute as @e[type=minecraft:${host},tag=${tag},scores={bm.pid=${pid}}] run tp @s ~ -300 ~`);
+  await homeAll(run, 'PunchRat');
   await run(`${O}forceload remove ${X - 8} ${Z - 8} ${X + 8} ${Z + 8}`); await run('scoreboard players set PunchRat bm.fmode 0'); await run('clear PunchRat');
   console.log(`${res.filter(x => x).length}/${res.length} passed`); A.end(); process.exit(0);
 })();

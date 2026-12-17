@@ -28,7 +28,7 @@ const res = [];
   await run(`${O}tp TestRat ${X + 0.5} ${Y + 1} ${Z + 0.5} 0 0`); await sleep(1000); A.stand();
   await run('loot replace entity TestRat hotbar.1 loot bm:items/emma_ribbon'); await run('loot replace entity TestRat hotbar.2 loot bm:items/cecil_gem'); await sleep(1500);
   await run('clear TestRat'); await run('scoreboard players set TestRat bm.pw0 1');            // (Emma on the wheel: its page has partners)
-  await run('loot replace entity TestRat hotbar.0 loot bm:items/partner_wheel'); await sleep(800);
+  await run('loot replace entity TestRat hotbar.0 loot bm:items/pwheel'); await sleep(800);
 
   const flat = c => c == null ? '' : typeof c === 'string' ? c : Array.isArray(c) ? c.map(flat).join('') : (c.text || '') + flat(c.extra);   // (a component, as read)
   const page = () => { const d = (A.dialogN[A.dialogN.length - 1] || {}).data || {}; return flat(d.title) + ' | ' + [].concat(d.body || []).map(b => flat(b.contents)).join(' | '); };

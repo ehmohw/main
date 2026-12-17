@@ -8,7 +8,7 @@
 //     through his window.
 //   the gear: the Plasma Cutter sets a zombie alight and glowing; full Xenoplate: Jump Boost and the Deflector's shield;
 //     full Warplate under a third of your health: the Shockwave hurts a zombie beside you.
-const { bot, rcon, sleep } = require('./lib_resp');
+const { bot, rcon, sleep, homeAll } = require('./lib_resp');
 const res = [];
 (async () => { const R = await rcon(); const run = c => R.run(c);
   const ok = (n, p, d = '') => { res.push(!!p); console.log((p ? 'PASS ' : 'FAIL ') + n + (d ? '  -- ' + d : '')); return !!p; };
@@ -50,8 +50,9 @@ const res = [];
 
   // ================================================================== 2. the Partner Wheel
   await run('scoreboard players set TestRat bm.emcd 0'); await run('scoreboard players set TestRat bm.pw0 0');
+  await homeAll(run);   // (any partner of ours an earlier test left out, whatever kind)
   await run(`${O}execute as @e[type=minecraft:cat,tag=bm.emmapet] run function bm:p62/emma_go`);
-  await run('loot replace entity TestRat hotbar.0 loot bm:items/partner_wheel'); await run('loot replace entity TestRat weapon.offhand loot bm:items/emma_ribbon');
+  await run('loot replace entity TestRat hotbar.0 loot bm:items/pwheel'); await run('loot replace entity TestRat weapon.offhand loot bm:items/emma_ribbon');
   A.slot(0); await sleep(500);
   await A.useWait(1500);
   ok('Emma\'s Ribbon in the off hand + use the wheel: it goes on', (await has('emma_ribbon')) === 0 && (await sc('TestRat', 'bm.pw0')) === 1, `${await has('emma_ribbon')} ribbons, pw0 ${await sc('TestRat', 'bm.pw0')}`);
@@ -80,7 +81,7 @@ const res = [];
   await A.press(/Chatter: off/); await sleep(700);
   ok('...pressed again: chatter back on', !(await hushed()) && A.buttons().some(b => /Chatter: on/.test(b.label)));
   await A.useWait(1500); await sleep(700);
-  ok('...the wheel has no chatter switch of its own now, but Your settings', !A.buttons().some(b => /^Chatter/.test(b.label)) && A.buttons().some(b => /Your settings/.test(b.label)));
+  ok('...the wheel has no chatter switch of its own now; the Rat Pack\'s Settings has Your settings', !A.buttons().some(b => /^Chatter/.test(b.label)) && !!(await A.press(/« Rat Pack/)) && (await sleep(700), !!(await A.press(/Settings ›/))) && (await sleep(700), A.buttons().some(b => /Your settings/.test(b.label))));
   await A.press(/Your settings/); await sleep(700);
   const c2 = await A.press(/Follower chatter: on/); await sleep(700);
   ok('...on Your settings: off, and the page comes back reading "off"', !!c2 && c2.next && await hushed() && A.buttons().some(b => /chatter: off/.test(b.label)),

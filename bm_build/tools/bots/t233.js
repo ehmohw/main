@@ -47,7 +47,7 @@ const res = [];
   await run(`execute in ${OW} run fill ${X - 22} ${Y} ${Z - 22} ${X + 22} ${Y + 1} ${Z + 22} minecraft:air`);
 
   // ================================================================== the Partner Wheel and the Skiff Escort
-  await run('clear TestRat'); await run('loot give TestRat loot bm:items/partner_wheel');
+  await run('clear TestRat'); await run('loot give TestRat loot bm:items/pwheel');
   await run('item replace entity TestRat weapon.offhand with minecraft:paper'); await run('loot replace entity TestRat weapon.offhand loot bm:items/skiff_escort_crimson');
   const pid = (await run('scoreboard players get TestRat bm.pid')).match(/has (\d+)/);
   A.chats.length = 0; await use('partner_wheel');

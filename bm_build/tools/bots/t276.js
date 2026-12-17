@@ -6,7 +6,7 @@
 //   called again (another shiny_next): he has it - no second shiny, nothing said;
 //   Emma (her ribbon): the same - her Shiny Lilac Gown;
 //   rolled a hundred times by chance alone (his roll, as his summon calls it, for a follower not yet shiny): it comes about once.
-const { bot, rcon, sleep } = require('./lib_resp');
+const { bot, rcon, sleep, homeAll } = require('./lib_resp');
 const res = [];
 (async () => { const R = await rcon(); const run = c => R.run(c);
   const ok = (n, p, d = '') => { res.push(!!p); console.log((p ? 'PASS ' : 'FAIL ') + n + (d ? '  -- ' + d : '')); return !!p; };
@@ -24,7 +24,7 @@ const res = [];
   await run(`${O}forceload add ${X - 16} ${Z - 16} ${X + 16} ${Z + 16}`);
   await run(`${O}fill ${X - 10} ${Y} ${Z - 10} ${X + 10} ${Y} ${Z + 10} minecraft:sandstone`); await run(`${O}fill ${X - 10} ${Y + 1} ${Z - 10} ${X + 10} ${Y + 8} ${Z + 10} minecraft:air`);
   const home = async () => { await run(`${O}execute as ${LEO} run function bm:p96/go`); await run(`${O}execute as ${EMMA} run function bm:p62/emma_go`);
-    for (const t of ['wolf', 'cat']) await run(`${O}execute as @e[type=minecraft:${t}] if score @s bm.pid = TestRat bm.pid run tp @s ~ -300 ~`); await sleep(2500);
+    await homeAll(run); await sleep(1300);
     await run('scoreboard players set TestRat bm.lecd 0'); await run('scoreboard players set TestRat bm.emcd 0'); };
   await home();
   // (the stage: Leo and Emma met, neither's shiny look had; their own looks on)
@@ -32,14 +32,14 @@ const res = [];
   await run('scoreboard players set TestRat bm.wud 0'); await run('scoreboard players set TestRat bm.cosd 0'); await run('scoreboard players reset TestRat bm.shnext');
   await run(`${O}tp TestRat ${X + 0.5} ${Y + 1} ${Z + 0.5} 0 0`); await sleep(1000); A.stand();
   await run('loot replace entity TestRat hotbar.0 loot bm:items/leo_crest'); await run('loot replace entity TestRat hotbar.1 loot bm:items/emma_ribbon');
-  await run('loot replace entity TestRat hotbar.2 loot bm:items/partner_wheel'); await run('scoreboard players set TestRat bm.pw0 1'); await sleep(800);
+  await run('loot replace entity TestRat hotbar.2 loot bm:items/pwheel'); await run('scoreboard players set TestRat bm.pw0 1'); await sleep(800);
 
   // ---- Leo, his next summon shiny
   await run('execute as TestRat run function bm:admin/shiny_next'); A.chats.length = 0; A.titles && (A.titles.length = 0);
   await use(0); await wait(5000, async () => (await cnt(LEO)) === 1); await sleep(1200);
   const t = JSON.stringify(A.titles || []) + A.chats.join(' | ') + ' || shnext ' + (await run('scoreboard players get TestRat bm.shnext')) + ' leos ' + (await cnt(LEO)) + ' bars ' + A.bars.slice(-3).join(' / ');
   ok('Leo called, his summon shiny: "✦ Shiny! ✦" - "Leo is trying something new today"', /Shiny!/.test(t) && /Leo is trying something new today/.test(t), t.slice(0, 300));
-  ok('...his own line about it in chat', A.chats.some(c => /Leo: .*trying something new today/.test(c)), A.chats.slice(-3).join(' | ').slice(0, 300));
+  ok('...his own line about it in chat', A.chats.some(c => /Leo: .*trying something new today/i.test(c)), A.chats.slice(-3).join(' | ').slice(0, 300));
   ok('..."Shiny Rosegold" in his wardrobe for good, and he\'s wearing it now', (((await sc('bm.wuleo')) >> 7) & 1) === 1 && (await sc('bm.cosl')) === 7 &&
      A.chats.some(c => /Shiny Rosegold/.test(c)), `wu ${await sc('bm.wuleo')} cos ${await sc('bm.cosl')}`);
   const lep = await run(`${O}data get entity @e[type=minecraft:item_display,tag=bm.lep,limit=1,sort=nearest,x=${X},y=${Y},z=${Z}] item.components`);

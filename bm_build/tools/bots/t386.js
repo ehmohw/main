@@ -5,7 +5,7 @@
 //   bank      the Banker's Card: the account page - the four balances in its text, Currencies › and the account's own buttons, no
 //             currency rows; Currencies ›: the 13, « Your account; Tokens: its page (Deposit all); « back: the account.
 //   crew      the Fixer's Ledger -> Raid Crew: "N on" in the title, "? How the crew works" (its tooltip the rules), pressed: the page.
-//   outfits   Raid Crew -> Outfits (every follower met: 51 wardrobes): page 1 of 5, Next to page 3, Previous to 2; a wardrobe
+//   outfits   Raid Crew -> Outfits (every follower met: 51 wardrobes): page 1, Next to page 3, Previous to 2; a wardrobe
 //             from page 2 opens; the page is remembered when you come back.
 //   recruiter his book (opened as his NPC does - he stands in the den): 51 names, paged; Hirelings › on every page and back.
 //   tailor    the same for the Tailor's followers.
@@ -37,6 +37,7 @@ const MET = fs.readdirSync(path.join(ROOT, 'out_p2/BlackMarket_DP/data/bm/advanc
   const shown = () => { const d = A.dialogN[A.dialogN.length - 1] || {}; return d.data || d; };
   const title = () => JSON.stringify(shown().title || '');
   const body = () => JSON.stringify(shown().body || '');
+  const pg = k => new RegExp('^Next.*\\b' + k + '/\\d+');      // (page k of however many: the roster grows)
   const labels = () => A.buttons().map(b => b.label);
   const acts = () => JSON.stringify(shown().actions || '');      // (a page number or a greyed arrow has no action: not a button the client can press)
   const unrouted = () => A.buttons().filter(b => /bm\.act set \d+/.test(b.command) && !routed.has(+b.command.match(/set (\d+)/)[1])).map(b => b.label);
@@ -49,7 +50,7 @@ const MET = fs.readdirSync(path.join(ROOT, 'out_p2/BlackMarket_DP/data/bm/advanc
     const pid = +((await run('scoreboard players get TestRat bm.pid')).match(/has (-?\d+)/) || [0, 0])[1];
     for (let i = 0; i < 60; i++) await run(`scoreboard players set TestRat bm.pw${i} ${i < 12 ? 1 : 0}`);
     await run('tag TestRat remove bm.pwfo'); await run('tag TestRat remove bm.pwaz'); await run('scoreboard players set TestRat bm.pg_wh 0');
-    await run('clear TestRat'); await run('loot replace entity TestRat hotbar.0 loot bm:items/partner_wheel');
+    await run('clear TestRat'); await run('loot replace entity TestRat hotbar.0 loot bm:items/pwheel');
     await use(0);
     const calls = () => labels().filter(l => /^\W*\s*(Call|Send) /.test(l) && !/Send all|Bring them|Team/.test(l));
     ok('the wheel, 12 partners on it: page 1 - 8 partner rows, "Page 1 of 2", Next ›, no ‹ Previous to press', calls().length === 8 && acts().includes('Page 1 of 2') &&
@@ -101,7 +102,7 @@ const MET = fs.readdirSync(path.join(ROOT, 'out_p2/BlackMarket_DP/data/bm/advanc
   if (on('crew') || on('outfits')) {
     await allMet(true);
     await run('clear TestRat'); await run('loot replace entity TestRat hotbar.0 loot bm:items/fixers_ledger');
-    await use(0); let p = await A.press(/Raid Crew/);
+    await use(0); await sleep(1000); let p = await A.press(/Raid Crew/); await sleep(500);
     if (on('crew')) {
       const how = A.buttons().find(b => /How the crew works/.test(b.label));
       ok('the Fixer\'s Ledger -> Raid Crew: "N on" in the title, and "? How the crew works"', p && p.next && /\d+ on/.test(title()) && !!how, title().slice(0, 200));
@@ -113,26 +114,27 @@ const MET = fs.readdirSync(path.join(ROOT, 'out_p2/BlackMarket_DP/data/bm/advanc
     }
     if (on('outfits')) {
       await run('scoreboard players set TestRat bm.pg_ow 0');
-      p = await A.press(/^Outfits/);
-      const wd = () => labels().filter(l => /'s wardrobe$/.test(l));
-      ok('Raid Crew -> Outfits, every follower met: page 1 - 12 wardrobes, Next ›', p && p.next && wd().length === 12 && labels().some(l => /^Next.*1\/5/.test(l)), labels().join(' | ').slice(0, 300));
+      await sleep(1000); p = await A.press(/^Outfits/); await sleep(500);
+      const wd = () => labels().filter(l => /'s? wardrobe$/.test(l));
+      const NP = () => +((labels().find(l => /^Next/.test(l)) || '').match(/\/(\d+)/) || [0, 0])[1];
+      ok('Raid Crew -> Outfits, every follower met: page 1 - 12 wardrobes, Next ›', p && p.next && wd().length === 12 && labels().some(l => pg(1).test(l)), labels().join(' | ').slice(0, 300));
       R0('...Outfits page 1');
       const w1 = wd()[0];
       await A.press(/^Next/); p = await A.press(/^Next/);
-      ok('...Next twice: page 3 of 5, other wardrobes', p && p.next && labels().some(l => /^Next.*3\/5/.test(l)) && !wd().includes(w1), labels().join(' | ').slice(0, 200));
+      ok('...Next twice: page 3 of 5, other wardrobes', p && p.next && labels().some(l => pg(3).test(l)) && !wd().includes(w1), labels().join(' | ').slice(0, 200));
       p = await A.press(/Previous/);
       const w2 = wd()[0];
-      ok('...‹ Previous: page 2', p && p.next && labels().some(l => /^Next.*2\/5/.test(l)));
+      ok('...‹ Previous: page 2', p && p.next && labels().some(l => pg(2).test(l)));
       R0('...Outfits page 2');
       p = await A.press(new RegExp('^' + w2.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$'));
       ok(`...${w2}: their wardrobe`, p && p.next && /wardrobe/.test(title()), title().slice(0, 100));
       p = await A.press(/« Outfits/);
-      ok('...« Outfits & buffs: back on page 2 (remembered)', p && p.next && labels().some(l => /^Next.*2\/5/.test(l)), labels().join(' | ').slice(0, 200));
+      ok('...« Outfits & buffs: back on page 2 (remembered)', p && p.next && labels().some(l => pg(2).test(l)), labels().join(' | ').slice(0, 200));
       // the last page: whatever's left, no Next to press, the buffs and « Raid Crew still there
-      await A.press(/^Next/); await A.press(/^Next/); p = await A.press(/^Next/);
-      ok('...the last page (5 of 5): the rest, Next greyed, « Raid Crew still there', p && p.next && wd().length === 51 - 48 &&
+      const last = NP(); for (let k = 2; k < last; k++) p = await A.press(/^Next/);
+      ok(`...the last page (${last} of ${last}): the rest, Next greyed, « Raid Crew still there`, p && p.next && last >= 5 && wd().length >= 1 && wd().length <= 12 &&
          !A.buttons().some(b => /^Next/.test(b.label) && b.command) && labels().some(l => /« Raid Crew/.test(l)), labels().join(' | ').slice(0, 300));
-      R0('...Outfits page 5');
+      R0('...Outfits, the last page');
     }
   }
 
@@ -141,32 +143,32 @@ const MET = fs.readdirSync(path.join(ROOT, 'out_p2/BlackMarket_DP/data/bm/advanc
     await run('scoreboard players set TestRat bm.pg_rc 0');
     await run('execute as TestRat at @s run function bm:p137/rc/main'); await sleep(800);     // (the stage: as his NPC's click does - he's in the den)
     const names = () => labels().filter(l => / coins$|SIGNED|FILED|IN YOUR PACK/.test(l));
-    ok('the Recruiter, 51 met: page 1 - 12 names, Hirelings ›, Next ›', names().length === 12 && labels().some(l => /^Hirelings/.test(l)) && labels().some(l => /^Next.*1\/5/.test(l)),
+    ok('the Recruiter, 51 met: page 1 - 12 names, Hirelings ›, Next ›', names().length === 12 && labels().some(l => /^Hirelings/.test(l)) && labels().some(l => pg(1).test(l)),
        labels().join(' | ').slice(0, 300));
     R0('...his page 1');
     let p = await A.press(/^Next/);
-    ok('...Next: page 2, Hirelings › still there', p && p.next && labels().some(l => /^Next.*2\/5/.test(l)) && labels().some(l => /^Hirelings/.test(l)));
+    ok('...Next: page 2, Hirelings › still there', p && p.next && labels().some(l => pg(2).test(l)) && labels().some(l => /^Hirelings/.test(l)));
     p = await A.press(/^Hirelings/);
     ok('...Hirelings ›: their page', p && p.next && /HIRELINGS/.test(title()));
     R0('...the hirelings\' page');
     p = await A.press(/« The Recruiter/);
-    ok('...« The Recruiter: back on page 2', p && p.next && labels().some(l => /^Next.*2\/5/.test(l)));
+    ok('...« The Recruiter: back on page 2', p && p.next && labels().some(l => pg(2).test(l)));
   }
 
   if (on('tailor')) {
     await allMet(true);
     await run('scoreboard players set TestRat bm.pg_tl 0');
     await run('execute as TestRat at @s run function bm:p103/tl/main'); await sleep(800);     // (the stage: the Tailor stands in the den)
-    ok('the Tailor, 51 met: page 1 - Next ›, Display cases', labels().some(l => /^Next.*1\/5/.test(l)) && labels().some(l => /Display cases/.test(l)), labels().join(' | ').slice(0, 300));
+    ok('the Tailor, 51 met: page 1 - Next ›, Display cases', labels().some(l => pg(1).test(l)) && labels().some(l => /Display cases/.test(l)), labels().join(' | ').slice(0, 300));
     R0('...his page 1');
     let p = await A.press(/^Next/);
     const f = labels().find(l => !/Next|Previous|Display cases|Auras|«/.test(l));
-    ok('...Next: page 2', p && p.next && labels().some(l => /^Next.*2\/5/.test(l)));
+    ok('...Next: page 2', p && p.next && labels().some(l => pg(2).test(l)));
     p = await A.press(new RegExp('^' + f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$'));
     ok(`...${f}: their stock`, p && p.next && /the Tailor/.test(title()), title().slice(0, 100));
     R0('...their stock');
     p = await A.press(/« The Tailor/);
-    ok('...« The Tailor: back on page 2', p && p.next && labels().some(l => /^Next.*2\/5/.test(l)));
+    ok('...« The Tailor: back on page 2', p && p.next && labels().some(l => pg(2).test(l)));
   }
   await allMet(false); await run('clear TestRat');
   console.log(`${res.filter(x => x).length}/${res.length} passed`);

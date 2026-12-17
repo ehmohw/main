@@ -7,7 +7,7 @@
 //   slam   Emma a Champion (Honours III), a husk near, NOT ethereal: for 25 s her Axe Roll never starts (bm.prgo / bm.ksg);
 //          made ethereal: within 25 s it does
 //   node t350.js [wil|slam]
-const { bot, rcon, sleep } = require('./lib_resp');
+const { bot, rcon, sleep, homeAll } = require('./lib_resp');
 const ONLY = process.argv[2];
 const on = (s) => !ONLY || ONLY === s;
 const O = 'execute in minecraft:overworld run ';
@@ -27,7 +27,7 @@ const X = 21400, Y = 100, Z = 16400;
   const HUSK = `@e[type=minecraft:husk,tag=t350,limit=1]`;
   const home = async () => { await run(`${O}execute as @e[type=minecraft:cat,tag=bm.emmapet] at @s run function bm:p62/emma_go`);
     await run('execute as TestRat run function bm:p138/home/wil'); await sleep(1500);
-    for (const t of ['wolf', 'cat', 'wither_skeleton']) await run(`${O}execute as @e[type=minecraft:${t},x=${X},y=${Y},z=${Z},distance=..40] if score @s bm.pid = TestRat bm.pid run tp @s ~ -300 ~`);
+    await homeAll(run);
     await run('scoreboard players set TestRat bm.emcd 0'); await run('scoreboard players set TestRat bm.wlcd 0'); await sleep(1500); };
   const husk = async (dz) => { await run(`${O}kill @e[type=minecraft:husk,tag=t350]`);
     await run(`${O}summon minecraft:husk ${X + 0.5} ${Y} ${Z + dz + 0.5} {Tags:["t350","bm.seen"],NoAI:1b,PersistenceRequired:1b,Health:200f,attributes:[{id:"minecraft:max_health",base:200d}]}`); };

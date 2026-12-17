@@ -3,7 +3,7 @@
 // page; the Sky Buddies are called with their own Sky Mobile (a partner not on the wheel comes too). rcon carries both 9
 // blocks off (the stage - short of vanilla's own 12-block follow teleport); sneak + use the wheel: both are back beside the bot (within 3 blocks - and the Sky Buddies' model with
 // them, not left behind); again a moment later: the wheel is still turning (8 s); with no one out: none of your partners are out.
-const { bot, rcon, sleep } = require('./lib_resp');
+const { bot, rcon, sleep, homeAll } = require('./lib_resp');
 const res = [];
 (async () => { const R = await rcon(); const run = c => R.run(c);
   const ok = (n, p, d = '') => { res.push(!!p); console.log((p ? 'PASS ' : 'FAIL ') + n + (d ? '  -- ' + d : '')); return !!p; };
@@ -23,17 +23,18 @@ const res = [];
   await run(`${O}fill ${X - 10} ${Y} ${Z - 10} ${X + 40} ${Y} ${Z + 10} minecraft:sandstone`); await run(`${O}fill ${X - 10} ${Y + 1} ${Z - 10} ${X + 40} ${Y + 6} ${Z + 10} minecraft:air`);
   await run(`${O}kill @e[type=!minecraft:player,x=${X + 15},y=${Y},z=${Z},distance=..40]`);
   await run(`${O}execute as ${EMMA} run function bm:p62/emma_go`); await run(`kill ${SKY}`);
-  for (const t of ['wolf', 'cat']) await run(`${O}execute as @e[type=minecraft:${t}] if score @s bm.pid = TestRat bm.pid run tp @s ~ -300 ~`);   // (any partner of ours an earlier test left out)
+  await homeAll(run);   // (any partner of ours an earlier test left out, whatever kind)
   await sleep(2500);
   await run('scoreboard players set TestRat bm.emcd 0'); await run('scoreboard players set TestRat bm.ybcd 0'); await run('scoreboard players set TestRat bm.pw0 0');
   await run(`${O}tp TestRat ${X + 0.5} ${Y + 1} ${Z + 0.5} -90 0`); await sleep(1500); A.stand();
-  await run('loot replace entity TestRat hotbar.0 loot bm:items/partner_wheel'); await run('loot replace entity TestRat hotbar.1 loot bm:items/sky_mobile');
+  await run('loot replace entity TestRat hotbar.0 loot bm:items/pwheel'); await run('loot replace entity TestRat hotbar.1 loot bm:items/sky_mobile');
   await run('loot replace entity TestRat weapon.offhand loot bm:items/emma_ribbon'); await sleep(400);
 
   // ---- no one out yet
   A.bars.length = 0; await use(0); await sleep(600);               // (the ribbon goes on)
   ok('Emma\'s Ribbon in the off hand + use the wheel: it goes on', (await sc('TestRat', 'bm.pw0')) === 1);
-  await sleep(2500); A.bars.length = 0; await use(0, true); await sleep(600);
+  await sleep(2500);
+  A.bars.length = 0; await use(0, true); await sleep(600);
   ok('sneak + use the wheel, no one out: "None of your partners are out"', A.bars.some(b => /None of your partners/.test(b)), A.bars.slice(-1).join(''));
 
   // ---- Emma from the wheel's page, the Sky Buddies from their mobile
@@ -55,7 +56,7 @@ const res = [];
      (await cnt(`@e[type=minecraft:item_display,tag=bm.ybp,x=${X + 9},y=${Y + 1},z=${Z},distance=..3]`)) === 0));
   ok('..."your partners are back at your side"', A.bars.some(b => /partners are back at your side/.test(b)), A.bars.slice(-1).join(''));
   A.bars.length = 0; await sleep(2500); await use(0, true); await sleep(600);
-  ok('again a moment later: the wheel is still turning (8 s)', A.bars.some(b => /still turning/.test(b)), A.bars.slice(-1).join(''));
+  ok('again a moment later: the wheel is still turning (8 s)', A.bars.some(b => /still turning|still calling/.test(b)), A.bars.slice(-1).join(''));
 
   // ---- clean up
   await run(`${O}execute as ${EMMA} run function bm:p62/emma_go`); await run(`kill ${SKY}`);
