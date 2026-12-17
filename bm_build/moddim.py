@@ -6,7 +6,8 @@ loop/second, each a scan of every player, every tick or second, though nobody is
 
 With the Companion (#present bm.mod 1) those lines move: each pack dimension's are written to bm:mod/dim/<dim>_<tick|fast|
 second>, which the mod runs - on the same beat, at the start of the tick, as the loops did - only while a player is in that
-dimension. The loops keep the same lines behind `#present bm.mod matches 0`, so without the mod nothing changes.
+dimension. The loops keep the same lines behind `unless score #dims bm.mod matches 1` (the mod sets it each tick it runs
+them, the pack's load resets it), so without the mod nothing changes. `#nodims bm.mod 1` hands them back to the loops (A/B).
 
 A line moves when its first test is that the player is IN one of the pack's dimensions (`execute as @a[...] at @s if
 dimension bm:X ...`, or `execute in bm:X as @a[...]`): with nobody there it does nothing. A line that acts on players
@@ -16,7 +17,7 @@ import re
 DIMS = ['gutter', 'hollow_throne']
 LOOPS = {'tick': 'tick', 'loop/fast': 'fast', 'loop/second': 'second'}
 _IN = re.compile(r'^execute (?:as @a(?:\[[^\]]*\])? at @s if dimension bm:(\w+)\b|in bm:(\w+) as @a\b)')
-GATE = 'execute if score #present bm.mod matches 0 run '
+GATE = 'execute unless score #dims bm.mod matches 1 run '      # (the mod sets #dims 1 while it runs them; load resets it)
 
 
 def apply(G):
@@ -36,4 +37,5 @@ def apply(G):
                 out.append(l)
         F[loop][:] = out
     for k, ls in moved.items(): G.fn(f'mod/dim/{k}', ls or ['return 0'])
+    F['load'][-1:-1] = ['scoreboard players reset #dims bm.mod']
     return n, sum(1 for ls in moved.values() if ls)

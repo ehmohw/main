@@ -47,6 +47,9 @@ public class BMCompanion implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		ServerTickEvents.START_SERVER_TICK.register(BMCompanion::markPresent);
+		net.blackmarket.companion.body.Clicks.init();      // (3.4n: clicks on the pack's interactions answered as they happen - modclick.py)
+		net.blackmarket.companion.body.Present.init();     // (3.4n: loop lines skipped while none of their entities is loaded - modtags.py)
+		net.blackmarket.companion.body.Carried.init();     // (3.4n: loop lines skipped while nobody carries their item - moditems.py)
 		net.blackmarket.companion.body.Dims.init();        // (3.4n: the Gutter's and the Hollow Throne's rules, run while someone's there - moddim.py)
 		net.blackmarket.companion.ui.Ui.init();          // (the mod's screens: the Rat Pack, the banks, the heist)
 		net.blackmarket.companion.body.Bodies.init();      // (3.2j: custom mobs are hit where their model is)

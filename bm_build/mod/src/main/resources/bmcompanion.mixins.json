@@ -36,7 +36,10 @@
 		"ParkSaveMixin",
 		"ParkPosMixin",
 		"StopMixin",
-		"PlaceMarkMixin"
+		"PlaceMarkMixin",
+		"ClickMixin",
+		"PresentLookupMixin",
+		"PresentTagMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

@@ -31,6 +31,14 @@ public final class Glue {
 		return i != null && i.value() >= 1;
 	}
 
+	/** a switch the pack (or a test) sets: #<name> bm.mod >= 1 */
+	public static boolean flag(net.minecraft.server.MinecraftServer s, String name) {
+		var o = s.getScoreboard().getObjective("bm.mod");
+		if (o == null) return false;
+		var i = s.getScoreboard().getPlayerScoreInfo(net.minecraft.world.scores.ScoreHolder.forNameOnly(name), o);
+		return i != null && i.value() >= 1;
+	}
+
 	static boolean fading(Display d) {
 		for (String t : d.entityTags()) if (t.endsWith("fade")) return true;
 		return false;

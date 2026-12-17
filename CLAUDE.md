@@ -34,6 +34,13 @@ removed** (with some features missing):
   `body/Places`: a rig's place function moves its root part and the mod places the rest; `#noplace bm.mod 1` to compare, t459),
   and the Gutter's and Hollow Throne's player rules (`moddim.py` and `body/Dims`: `bm:mod/dim/*`, run only while someone is
   there, t460).
+  Clicks on the pack's interaction entities (`modclick.py`, `body/Clicks`: `bm:mod/click/*`, run as the clicked one the tick
+  after its click data changes, t461). And most loop lines now start with `unless score #<tag> bm.mtag matches 0` (`modtags.py`,
+  `body/Present`): the mod keeps that 0 while no loaded entity has the tag, so the line is skipped; the pack's load leaves the
+  scores unset, so without the mod every line runs. A new loop line `execute as @e[type=...,tag=K]` gets this automatically.
+  Lines that look for a player carrying a pack item (`if items entity @s ... custom_data~{bm:"X"}`) get the same with
+  `#X bm.mitem` (`moditems.py`, `body/Carried`). A/B switches on `bm.mod`: `#nogate 1` (every gated line runs), `#nodims 1`
+  (the dimension lines back to the loops), `#noplace 1` (the pack places parts).
 
 ## Menu buttons: read `bm_build/BUTTON_CODES.md` first
 

@@ -55,8 +55,9 @@ const res = [];
   ok('...the rest of the arch crumbles away', (await blk(X + 2, Y + 1, GZ, 'minecraft:air')) && (await blk(X, Y + 5, GZ, 'minecraft:air')) && (await blk(X, Y + 4, GZ, 'minecraft:air')));
   const drops = async (id) => cnt(`@e[type=minecraft:item,x=${X},y=${Y + 2},z=${GZ},distance=..6,nbt={Item:{id:"${id}"}}]`);
   const gateDrop = await cnt(`@e[type=minecraft:item,x=${X},y=${Y + 2},z=${GZ},distance=..6,nbt={Item:{components:{"minecraft:custom_data":{bm:"hollow_gate"}}}}]`);
-  let emb = 0; for (const d of ['brood', 'frost', 'tide', 'hex', 'keep']) emb += await cnt(`@e[type=minecraft:item,x=${X},y=${Y + 2},z=${GZ},distance=..6,nbt={Item:{components:{"minecraft:custom_data":{bm:"emblem_${d}"}}}}]`);
-  ok('...the Hollow Gate and all five Emblems drop', gateDrop === 1 && emb === 5, `gate ${gateDrop}, emblems ${emb}`);
+  let emb = 0; for (const d of ['brood', 'frost', 'tide', 'hex', 'keep']) emb += (await inv(`*[custom_data~{bm:"emblem_${d}"}]`)) + await cnt(`@e[type=minecraft:item,x=${X},y=${Y + 2},z=${GZ},distance=..6,nbt={Item:{components:{"minecraft:custom_data":{bm:"emblem_${d}"}}}}]`);
+  const gateHeld = await inv('*[custom_data~{bm:"hollow_gate"}]');   // (one may already be in the hand of the player beside it)
+  ok('...the Hollow Gate and all five Emblems drop', gateDrop + gateHeld === 1 && emb === 5, `gate ${gateDrop}, emblems ${emb}`);
   await run(`${O}kill @e[type=minecraft:item,x=${X},y=${Y + 2},z=${GZ},distance=..8]`);
   // ---- no farming: a block broken with its drop (an explosion's way) - the drop goes with the arch
   await run(`gamemode survival ${NM}`); await run(`clear ${NM}`);

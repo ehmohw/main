@@ -54,6 +54,14 @@ public final class Dims {
 	static void tick(MinecraftServer s) {
 		ticks++;
 		if (dims.isEmpty()) return;
+		// (#dims bm.mod 1: the loops' copies stand down; #nodims bm.mod 1 hands the lines back to them - a test's A/B)
+		var o = s.getScoreboard().getObjective("bm.mod");
+		if (o == null) return;
+		boolean on = !Glue.flag(s, "#nodims");
+		var h = net.minecraft.world.scores.ScoreHolder.forNameOnly("#dims");
+		var cur = s.getScoreboard().getPlayerScoreInfo(h, o);
+		if (cur == null || cur.value() != (on ? 1 : 0)) s.getScoreboard().getOrCreatePlayerScore(h, o).set(on ? 1 : 0);
+		if (!on) return;
 		CommandSourceStack src = null;
 		for (Dim d : dims) {
 			ServerLevel l = null;

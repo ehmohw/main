@@ -1656,6 +1656,9 @@ def build(out_dir):
     print('3.4m outlive: %d invisibility lines leased; %d follow functions, %d host lines sent home at a stop (bm:mod/stop)' % __import__('outlive').apply(sys.modules[__name__]))
     print('3.4n parts placed by the Companion: %d place functions, %d parts; %d left to the pack' % __import__('modplace').apply(sys.modules[__name__]))
     print('3.4n the pack\'s dimensions kept by the Companion: %d loop lines in %d groups (bm:mod/dim/*)' % __import__('moddim').apply(sys.modules[__name__]))
+    print('3.4n clicks answered by the Companion: %d loop lines, %d tags (bm:mod/click/*)' % __import__('modclick').apply(sys.modules[__name__]))
+    print('3.4n loop lines that wait for their entities: %d lines, %d tags (#<tag> bm.mtag)' % __import__('modtags').apply(sys.modules[__name__]))
+    print('3.4n loop lines that wait for their item: %d lines, %d items (#<id> bm.mitem)' % __import__('moditems').apply(sys.modules[__name__]))
     print('omega tithe: %d custom-mob loot tables, %d currency pools tripled' % R172.finalize(sys.modules[__name__]))
     print('2.82t: %d loot tables, %d pools of map pieces / Skiff parts give one you lack' % R173.finalize(sys.modules[__name__]))
     for line in optimize.optimize(sys.modules[__name__]): print('optimize:', line)      # 2.15: cheaper entity selectors, quiet dungeons/markets
