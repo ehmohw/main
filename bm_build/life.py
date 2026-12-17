@@ -235,6 +235,7 @@ def moment(G, R, name, beats, end, finish):
 
 HOSTS = {}                                   # (3.2n: W -> its host selector, for the heist's own send-home: phase290)
 BY_PFX = {}                                  # (a follower's function folder -> its W: compsize.finalize twins its moments)
+HOOKED = []                                  # (summon function, pfx, its take line: dress_late puts back what its grow dressed)
 FID0 = 10                                    # (3.2l: its idle fidgets are moments 10, 11, ...)
 ROLL = 0.035                                 # (a second's chance, once it stands idle by you: about one every half minute)
 
@@ -383,6 +384,7 @@ def hook(G, R, new, sel2, go=None, pre=None, summon=None):
         sh[j[0]] = arrive
     else:
         sh.insert(g + 1, arrive)
+    HOOKED.append((summon or f'{pfx}/summon_here', pfx, take))
     sh[:] = [l for l in sh if not (l.startswith('particle ') or l.startswith('playsound ') or l.startswith('execute positioned ~ ~ ~ run particle '))]   # (the old pop's sparkle: the arrival has its own)
     F[f'{pfx}/tick'].insert(1, 'execute if entity @s[tag=bm.lfh] run return 0')      # (held while it arrives - after its first line, which others look for)
     F[f'{pfx}/check'].insert(0, 'execute if entity @s[tag=bm.lfp] run return 0')     # (a part in a moment isn't lost, however far it reaches)
@@ -424,6 +426,23 @@ def _setup(G):
                        'execute as @e[type=minecraft:wither_skeleton,tag=bm.lfp,distance=..64] if score @s bm.pid = #me bm.pid at @s run tp @s ~ ~-500 ~',
                        'execute as @e[type=minecraft:wither_skeleton,tag=bm.lfp] if score @s bm.pid = #me bm.pid run kill @s', 'kill @s'])
     G.FUNCS['admin/uninstall'].insert(0, 'kill @e[type=minecraft:marker,tag=bm.lfa]')
+
+
+def dress_late(G):
+    """(compsize.finalize, after every phase) a hooked summon no longer runs its grow - the arrival took its place - so the
+    looks other phases dress onto grow (a wardrobe pick: phase78, phase99, phase138) went with it, and a follower called with a
+    costume on came out in its plain look (t148). Each such call is put back in the summon, just after its new parts are taken
+    (their selection tags still on them), before the arrival plays."""
+    n = 0
+    for summon, pfx, take in HOOKED:
+        sh, grow = G.FUNCS.get(summon), G.FUNCS.get(f'{pfx}/grow', [])
+        if not sh or take not in sh:
+            continue
+        extra = [l for l in grow if re.fullmatch(r'function bm:[\w/]*dress[\w/]*', l) and l not in sh]
+        i = sh.index(take) + 1
+        sh[i:i] = extra
+        n += len(extra)
+    return n
 
 
 def sizes(G, late, objs):

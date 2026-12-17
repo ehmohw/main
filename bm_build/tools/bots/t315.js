@@ -58,16 +58,16 @@ for (const m of use.matchAll(/weapon\.offhand \*\[minecraft:custom_data~\{bm:"([
     A.chats.length = 0;
     await run(`loot replace entity TestRat weapon.offhand loot bm:items/${p.iid}`); await sleep(300); await open();
     const on = (await sc('TestRat', `bm.pw${p.i}`)) === 1 && (await has(p.iid)) === 0;
-    const told = A.chats.some(c => /goes on your Partner Wheel/.test(c));
+    const told = A.chats.some(c => /goes on your (Partner Wheel|Rat Pack)/.test(c));
     await open();
     const r = rowOf(p);
     const others = A.buttons().filter(b => /^(Call|Send) /.test(b.label.replace(/^\W+\s*/, '').trim())).length;
-    ok(`${p.name} (slot ${p.i}, ${p.iid}): on the wheel; its page has their row and only theirs`, on && told && r && others === 1, `on ${on}, told ${told}, row ${!!r}, rows ${others}`);
+    ok(`${p.name} (slot ${p.i}, ${p.iid}): on the wheel; its page has their row and only theirs`, on && told && r && others === 1, `on ${on}, told ${told}, row ${!!r}, rows ${others}` + (on ? '' : ` | ${A.bars.slice(-2).join(' / ')} | ${A.chats.slice(-2).join(' / ')}`.slice(0, 300)));
     if (!r) { await empty(); continue; }
     await send(r.head);
     const came = await wait(8000, async () => ours(p));
     await open(); const r2 = rowOf(p);
-    ok(`...Call ${p.name}: THEY come, and the row says Send ${p.name} home`, came && r2 && /Send/.test(r2.head.label), `came ${came}, row ${r2 ? r2.head.label : '-'}`);
+    ok(`...Call ${p.name}: THEY come, and the row says Send ${p.name} home`, came && r2 && /Send/.test(r2.head.label), `came ${came}, row ${r2 ? r2.head.label : '-'}` + (came ? '' : ` | ${A.bars.slice(-3).join(' / ')} | ${A.chats.slice(-3).join(' / ')}`.slice(0, 400)));
     if (r2 && r2.menu) {
       const n0 = A.dialogs.length; await send(r2.menu);
       const d = A.dialogs.slice(n0).join(' ');

@@ -41,24 +41,30 @@ const res = [];
   // ================================================================== 1. the hug
   await use(0); await use(1);
   ok('Emma and Cecil called with their own items', await wait(5000, async () => (await cnt(EM)) === 1 && (await cnt(CE)) === 1));
-  await run(`${O}tp ${CE} ${X + 2.5} ${Y + 1} ${Z + 2.5}`); await run(`${O}tp ${EM} ${X + 1.5} ${Y + 1} ${Z + 2.0}`);
-  await run(`${O}scoreboard players set ${EM} bm.emhc 0`); A.chats.length = 0;
-  await run('scoreboard players set #hug1 bm.cfg 1');                                        // (the stage: the rare roll made certain)
-  const hugged = await wait(15000, async () => (await sc(EM, 'bm.emhg')) > 0, 200);
-  await run('scoreboard players set #hug1 bm.cfg 0');
-  ok('idle together: Emma hugs Cecil - her hug state (20)', hugged && (await sc(EM, 'bm.ems')) === 20, `hg ${await sc(EM, 'bm.emhg')} ems ${await sc(EM, 'bm.ems')}`);
-  ok('...both held still in it (NoAI), she close in front of him', /1b/.test(await run(`${O}data get entity ${EM} NoAI`)) && /1b/.test(await run(`${O}data get entity ${CE} NoAI`)) &&
-     await (async () => {
-       const p = async s => ((await run(`${O}data get entity ${s} Pos`)).match(/\[(-?[\d.]+)d, (-?[\d.]+)d, (-?[\d.]+)d\]/) || []).slice(1).map(Number);
-       const a = await p(EM), b = await p(CE); return Math.hypot(a[0] - b[0], a[2] - b[2]) < 0.9; })());
-  const ceyes = async () => run(`${O}data get entity @e[type=minecraft:item_display,tag=bm.cpet,tag=bm.cp_eyes,limit=1] item.components."minecraft:custom_model_data"`);
-  ok('...her face beams (happy); Cecil put out at first (deadpan), "Personal space"', (await face()) === 'happy' && /"deadpan"/.test(await ceyes()) &&
-     A.chats.some(c => /C'mere, you/.test(c)) && A.chats.some(c => /Personal space/.test(c)), `${await face()} ${await ceyes()} | ${A.chats.slice(-2).join(' | ').slice(0, 200)}`);
-  ok('...then he gives in: he blushes, "Fine. Just this once." (his free arm tucked back out of her way)', await wait(4000, async () => /"blush"/.test(await ceyes()) &&
-     (await cnt('@e[type=minecraft:item_display,tag=bm.cp_larm,tag=bm.cphug]')) === 1 && A.chats.some(c => /Just this once/.test(c)), 200), `${await ceyes()}`);
-  ok('...it ends: both free again (no NoAI), back to idle, his arm his own', await wait(8000, async () => (await sc(EM, 'bm.emhg')) === 0 && !/1b/.test(await run(`${O}data get entity ${EM} NoAI`)) &&
-     !/1b/.test(await run(`${O}data get entity ${CE} NoAI`)) && (await sc(EM, 'bm.ems')) !== 20 && (await cnt('@e[type=minecraft:item_display,tag=bm.cphug]')) === 0));
-  ok('...and not again for half an hour', (await sc(EM, 'bm.emhc')) > 1700, `rest ${await sc(EM, 'bm.emhc')}`);
+  // (3.4b: with the companion mod the hug is one of its own scenes - life_lines 'the_hug', its lines in bubbles - and the pack's
+  //  roll steps aside, phase217; so the pack's hug is checked only where the mod isn't)
+  const modded = /has 1/.test(await run('scoreboard players get #present bm.mod'));
+  if (modded) console.log('(the companion mod is here: the hug is its scene - the pack\'s own hug checks are for the plain server)');
+  else {
+    await run(`${O}tp ${CE} ${X + 2.5} ${Y + 1} ${Z + 2.5}`); await run(`${O}tp ${EM} ${X + 1.5} ${Y + 1} ${Z + 2.0}`);
+    await run(`${O}scoreboard players set ${EM} bm.emhc 0`); A.chats.length = 0;
+    await run('scoreboard players set #hug1 bm.cfg 1');                                        // (the stage: the rare roll made certain)
+    const hugged = await wait(15000, async () => (await sc(EM, 'bm.emhg')) > 0, 200);
+    await run('scoreboard players set #hug1 bm.cfg 0');
+    ok('idle together: Emma hugs Cecil - her hug state (20)', hugged && (await sc(EM, 'bm.ems')) === 20, `hg ${await sc(EM, 'bm.emhg')} ems ${await sc(EM, 'bm.ems')}`);
+    ok('...both held still in it (NoAI), she close in front of him', /1b/.test(await run(`${O}data get entity ${EM} NoAI`)) && /1b/.test(await run(`${O}data get entity ${CE} NoAI`)) &&
+       await (async () => {
+         const p = async s => ((await run(`${O}data get entity ${s} Pos`)).match(/\[(-?[\d.]+)d, (-?[\d.]+)d, (-?[\d.]+)d\]/) || []).slice(1).map(Number);
+         const a = await p(EM), b = await p(CE); return Math.hypot(a[0] - b[0], a[2] - b[2]) < 0.9; })());
+    const ceyes = async () => run(`${O}data get entity @e[type=minecraft:item_display,tag=bm.cpet,tag=bm.cp_eyes,limit=1] item.components."minecraft:custom_model_data"`);
+    ok('...her face beams (happy); Cecil put out at first (deadpan), "Personal space"', (await face()) === 'happy' && /"deadpan"/.test(await ceyes()) &&
+       A.chats.some(c => /C'mere, you/.test(c)) && A.chats.some(c => /Personal space/.test(c)), `${await face()} ${await ceyes()} | ${A.chats.slice(-2).join(' | ').slice(0, 200)}`);
+    ok('...then he gives in: he blushes, "Fine. Just this once." (his free arm tucked back out of her way)', await wait(4000, async () => /"blush"/.test(await ceyes()) &&
+       (await cnt('@e[type=minecraft:item_display,tag=bm.cp_larm,tag=bm.cphug]')) === 1 && A.chats.some(c => /Just this once/.test(c)), 200), `${await ceyes()}`);
+    ok('...it ends: both free again (no NoAI), back to idle, his arm his own', await wait(8000, async () => (await sc(EM, 'bm.emhg')) === 0 && !/1b/.test(await run(`${O}data get entity ${EM} NoAI`)) &&
+       !/1b/.test(await run(`${O}data get entity ${CE} NoAI`)) && (await sc(EM, 'bm.ems')) !== 20 && (await cnt('@e[type=minecraft:item_display,tag=bm.cphug]')) === 0));
+    ok('...and not again for half an hour', (await sc(EM, 'bm.emhc')) > 1700, `rest ${await sc(EM, 'bm.emhc')}`);
+  }
 
   // ================================================================== 2. her KillerWatt look
   ok('Emma in her own clothes before', (await model('head')) !== 'bm:emkw_head', await model('head'));

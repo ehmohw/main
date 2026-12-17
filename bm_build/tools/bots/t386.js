@@ -1,7 +1,7 @@
 // 3.0k: THE MENUS, TIDIED (phase261), as a regular (non-op) player pressing what the client was sent - every screen's buttons are
 // routed in BUTTON_CODES.md, and every page is walked:
 //   wheel     12 partners on it: page 1 has 8 "Call" rows, "Page 1 of 2" and Next ›; Next: the other 4 and ‹ Previous; Previous:
-//             page 1 again. No Chatter / Keep up rows; "⚙ Your settings": its page (Keep up, chatter), « Back: the wheel.
+//             page 1 again. No Chatter / Keep up rows; « Rat Pack › Settings › "⚙ Your settings": its page (Keep up, chatter), « Back: the Pack.
 //   bank      the Banker's Card: the account page - the four balances in its text, Currencies › and the account's own buttons, no
 //             currency rows; Currencies ›: the 13, « Your account; Tokens: its page (Deposit all); « back: the account.
 //   crew      the Fixer's Ledger -> Raid Crew: "N on" in the title, "? How the crew works" (its tooltip the rules), pressed: the page.
@@ -55,7 +55,7 @@ const MET = fs.readdirSync(path.join(ROOT, 'out_p2/BlackMarket_DP/data/bm/advanc
     const calls = () => labels().filter(l => /^\W*\s*(Call|Send) /.test(l) && !/Send all|Bring them|Team/.test(l));
     ok('the wheel, 12 partners on it: page 1 - 8 partner rows, "Page 1 of 2", Next ›, no ‹ Previous to press', calls().length === 8 && acts().includes('Page 1 of 2') &&
        A.buttons().some(b => /^Next/.test(b.label) && b.command), labels().join(' | ').slice(0, 300));
-    ok('...no Chatter or Keep up rows (they\'re on Your settings), and ⚙ Your settings', !labels().some(l => /^Chatter|^Keep up/.test(l)) && labels().some(l => /Your settings/.test(l)));
+    ok('...no Chatter or Keep up rows (they\'re on Your settings, off the Rat Pack\'s Settings), and « Rat Pack', !labels().some(l => /^Chatter|^Keep up/.test(l)) && labels().some(l => /« Rat Pack/.test(l)));
     R0('...page 1');
     const first = calls()[0];
     let p = await A.press(/^Next/);
@@ -67,11 +67,12 @@ const MET = fs.readdirSync(path.join(ROOT, 'out_p2/BlackMarket_DP/data/bm/advanc
     ok('...used again: the page you were on (1)', acts().includes('Page 1 of 2'));
     await A.press(/^Next/); await use(0);
     ok('...on page 2, used again: still page 2 (remembered)', acts().includes('Page 2 of 2'));
+    await A.press(/« Rat Pack/); await sleep(700); await A.press(/Settings ›/); await sleep(700);      // (3.2: the Rat Pack's Settings has it)
     p = await A.press(/Your settings/);
     ok('...⚙ Your settings: its page, with Keep up and chatter', p && p.next && /YOUR SETTINGS/.test(title()) && labels().some(l => /^Keep up/.test(l)) && labels().some(l => /chatter/.test(l)));
     R0('...Your settings');
     p = await A.press(/« Back/);
-    ok('...« Back: the wheel', p && p.next && /Page \d of 2/.test(acts()));
+    ok('...« Back: the Rat Pack', p && p.next && labels().some(l => /Settings ›/.test(l)), labels().join(' | ').slice(0, 200));
     for (let i = 0; i < 60; i++) await run(`scoreboard players set TestRat bm.pw${i} 0`);
     await run(`data remove storage bm:pw p${pid}`); await run('clear TestRat');
   }
@@ -143,7 +144,7 @@ const MET = fs.readdirSync(path.join(ROOT, 'out_p2/BlackMarket_DP/data/bm/advanc
     await run('scoreboard players set TestRat bm.pg_rc 0');
     await run('execute as TestRat at @s run function bm:p137/rc/main'); await sleep(800);     // (the stage: as his NPC's click does - he's in the den)
     const names = () => labels().filter(l => / coins$|SIGNED|FILED|IN YOUR PACK/.test(l));
-    ok('the Recruiter, 51 met: page 1 - 12 names, Hirelings ›, Next ›', names().length === 12 && labels().some(l => /^Hirelings/.test(l)) && labels().some(l => pg(1).test(l)),
+    ok('the Recruiter, every follower met: page 1 - 12 names, Hirelings ›, Next ›', names().length === 12 && labels().some(l => /^Hirelings/.test(l)) && labels().some(l => pg(1).test(l)),
        labels().join(' | ').slice(0, 300));
     R0('...his page 1');
     let p = await A.press(/^Next/);
@@ -159,7 +160,7 @@ const MET = fs.readdirSync(path.join(ROOT, 'out_p2/BlackMarket_DP/data/bm/advanc
     await allMet(true);
     await run('scoreboard players set TestRat bm.pg_tl 0');
     await run('execute as TestRat at @s run function bm:p103/tl/main'); await sleep(800);     // (the stage: the Tailor stands in the den)
-    ok('the Tailor, 51 met: page 1 - Next ›, Display cases', labels().some(l => pg(1).test(l)) && labels().some(l => /Display cases/.test(l)), labels().join(' | ').slice(0, 300));
+    ok('the Tailor, every follower met: page 1 - Next ›, Display cases', labels().some(l => pg(1).test(l)) && labels().some(l => /Display cases/.test(l)), labels().join(' | ').slice(0, 300));
     R0('...his page 1');
     let p = await A.press(/^Next/);
     const f = labels().find(l => !/Next|Previous|Display cases|Auras|«/.test(l));

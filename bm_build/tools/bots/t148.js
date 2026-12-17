@@ -29,6 +29,7 @@ const res = [];
   await sleep(1500);
   for (const o of ['bm.tucd', 'bm.wlcd', 'bm.costu', 'bm.wutul', 'bm.cospm', 'bm.wupearl', 'bm.coswl', 'bm.wuwil']) await run(`scoreboard players set TestRat ${o} 0`);
   await run('scoreboard players set TestRat bm.conq 6'); await run('scoreboard players set TestRat bm.conqb 6');
+  await run('scoreboard players set TestRat bm.pmsea 1');     // (Pearlman's seasons off: a season's outfit replaces his wardrobe colour, phase209)
   await run('tag TestRat remove bm.auown_tul'); await run('tag TestRat remove bm.au_tul');
   await run(`${O}tp TestRat ${X + 0.5} ${Y + 1} ${Z + 0.5} 0 0`); await sleep(1500);
   const kit = ['tul_coin', 'cos_tul_2', 'cos_aura_tul', 'pearl_card', 'cos_pearl_1', 'wilfrey_locket', 'cos_wil_4', 'fixers_ledger'];

@@ -88,4 +88,5 @@ LATE = []                      # (pfx, k, tag, extra function names): twinned by
 def finalize(G):
     """(late in the build: after the wardrobe, the shinies, the outfits and every other pass that adds lines to a rig's poses)"""
     import life
+    life.dress_late(G)
     return sum(twin(G, rig_functions(G, pfx, extra), k, tag) for pfx, k, tag, extra in LATE) + life.sizes(G, LATE, OBJ)
