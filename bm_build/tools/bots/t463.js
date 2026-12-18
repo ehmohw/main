@@ -1,6 +1,6 @@
 // 3.4o: THE WHEEL, THE HONOURS, THE CASES AND THE LOOKS, KEPT BY THE COMPANION (phase179 + body/Wheel, modhonours + body/Honours,
-// modcases + body/Cases, modlooks + body/Looks), as a regular (non-op) player. On the modded server each part runs twice - the
-// Companion's way, then the pack's own (#nowheel / #nohonour / #nocase / #nolooks bm.mod 1) - and once on the plain server:
+// modcases + body/Cases, modlooks + body/Looks), as a regular (non-op) player. The modded server only (3.4r: the Companion is
+// required, the pack's own way is gone):
 //  WHEEL    Emma's Ribbon in the off hand and the wheel used: on it. Carrying the wheel, you carry bm.pwc and bm.pw_emma (her
 //           follow rules read those); the wheel dropped (Q): both gone; picked back up: back.
 //  HONOURS  Emma called; her owner's honour set (rcon, the stage: bm.hn_emma 2): she takes it (bm.hnap 2) and her health grows;
@@ -10,7 +10,7 @@
 //  CASES    a figurine set turning (bm.dcmspin, an item display) turns ~3 degrees a tick; an item on the cushion (bm.dcspin) steps
 //           a sixth of a turn a second (bm.dca, its left_rotation).
 //  LOOKS    Emma's rare aura: with bm.au_emma on you, her particles come (counted off the wire); without it, none of hers.
-// Run: BM_PORT=25566 BM_RCON=25576 node t463.js (modded), node t463.js (plain).
+// Run: BM_PORT=25566 BM_RCON=25576 node t463.js.
 const { bot, rcon, sleep } = require('./lib_resp');
 const res = [];
 (async () => { const R = await rcon(); const run = c => R.run(c);
@@ -23,6 +23,7 @@ const res = [];
   const X = 18020, Y = 100, Z = 16040;
   const EM = '@e[type=minecraft:cat,tag=bm.emmapet,limit=1]';
   const modded = /has 1/.test(await run('scoreboard players get #present bm.mod'));
+  if (!modded) { console.log('FAIL the Companion is required (3.4r: the pack\'s own way is gone) - run on the modded server: BM_PORT=25566 BM_RCON=25576'); process.exit(1); }
   const A = await bot('TestRat'); await sleep(2500); A.stand(); await sleep(300);
   let parts = 0; A.on('packet', (d, m) => { if (m.name === 'world_particles') parts++; });
   A.chats.length = 0; A.cmd('gamemode creative'); await sleep(500);
@@ -40,7 +41,7 @@ const res = [];
   for (const f of SW) await run(`scoreboard players reset ${f} bm.mod`);
   const pw0 = await sc('TestRat', 'bm.pid');
 
-  for (const mode of modded ? ['mod', 'pack'] : ['pack']) {
+  for (const mode of ['mod']) {
     const tag = `[${mode}] `;
     if (mode === 'pack' && modded) for (const f of SW) await run(`scoreboard players set ${f} bm.mod 1`);
     await sleep(400);

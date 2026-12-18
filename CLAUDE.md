@@ -17,14 +17,16 @@ Everything lives in `bm_build/`.
 ## The Companion mod: retiring the datapack (the owner's rule)
 
 We're moving the datapack's work into the Companion, one system at a time, until the datapack is entirely redundant and
-removed and only the mod is required. Meanwhile, and after, **the world must keep working if the mod is removed** (with some
-features missing; once the pack is gone, that means the world still opens and plays in vanilla):
+removed and only the mod is required. **Since 3.4r the Companion is required** (the owner: "move systems over fully, drop
+the fallback"): a ported system lives in the mod alone, and **the world must still open and play in vanilla if the mod is
+removed** (with the ported features missing):
 - The mod expands vanilla. Never register new blocks, items, entities, dimensions or other registry entries, and never save
   mod-only data a vanilla world can't read. Use vanilla entities, tags, scores and components the datapack already understands.
-- Gate each takeover on `#present bm.mod` (every load sets it to 0; the mod sets it to 1 each tick), and keep the datapack's
-  own way as the fallback. If the mod can't do something in a given case, hand it back to the datapack's function.
-- Test both ways: on the modded server, on the plain server, and on a copy of the modded world opened on the plain server.
-  t455 shows the pattern.
+- Move each system over fully; keep no datapack fallback for it. `nofallback.py` (a build pass, after the mod passes) deletes
+  every line gated on the mod's absence (`if score #present bm.mod matches 0`, `unless score #<system> bm.mod matches 1`), the
+  place functions' own placing lines, and the functions only those lines called. Cases the mod hands to the pack's function on
+  purpose (a pair or gift it doesn't model) are calls, not fallbacks, and stay.
+- Test ported systems on the modded server, as a player. The plain server still runs what isn't ported yet.
 - **And the world must still open with BOTH removed** (a later Minecraft the pack and the mod never caught up with). Vanilla
   already keeps items (dropping only a pack enchantment, song or pattern) and turns pack paintings vanilla. What the pack and
   the mod add for it (outlive.py, `Park`, `Outlive`):
@@ -33,8 +35,8 @@ features missing; once the pack is gone, that means the world still opens and pl
   - At a stop the Companion runs `bm:mod/stop`: followers out go home, anything fading goes, so no body is saved standing.
   - A player saved inside a pack dimension is written at the Overworld's spawn; the Companion puts them back on login.
   - Check with `tools/bare_vanilla.sh` (t456) and `tools/park_check.sh` (t457).
-- What the Companion has taken over so far, each with the pack's own way kept behind it: part placing (`modplace.py` and
-  `body/Places`: a rig's place function moves its root part and the mod places the rest; `#noplace bm.mod 1` to compare, t459),
+- What the Companion has taken over so far: part placing (`modplace.py` and
+  `body/Places`: a rig's place function moves its root part and the mod places the rest, t459),
   and the Gutter's and Hollow Throne's player rules (`moddim.py` and `body/Dims`: `bm:mod/dim/*`, run only while someone is
   there, t460).
   Clicks on the pack's interaction entities (`modclick.py`, `body/Clicks`: `bm:mod/click/*`, run as the clicked one the tick
@@ -64,8 +66,9 @@ features missing; once the pack is gone, that means the world still opens and pl
     fire-salve lines wait on `#bm.gvfire bm.mtag`.
   - golden dolls' gifts (`moddolls.py`, `body/Dolls`, t467): run only with a player within 32 blocks; gifts that touch mobs stay
     with the pack.
-  A/B switches on `bm.mod`: `#nogate 1` (every gated line runs), `#nodims 1` (the dimension lines back to the loops),
-  `#noplace 1` (the pack places parts), and `#noface`, `#nowheel`, `#nohonour`, `#nocase`, `#nolooks`, `#nofollow`, `#nopairs`, `#nostrikes`, `#noregalia`, `#noorphans`, `#nodolls` for the ten above.
+  Debug switches on `bm.mod`: `#nogate 1` (every gated line runs); `#nodims`, `#noplace`, `#noface`, `#nowheel`, `#nohonour`,
+  `#nocase`, `#nolooks`, `#nofollow`, `#nopairs`, `#nostrikes`, `#noregalia`, `#noorphans`, `#nodolls` now just turn that
+  system OFF (since 3.4r there's no pack way to hand it back to).
 
 ## Menu buttons: read `bm_build/BUTTON_CODES.md` first
 

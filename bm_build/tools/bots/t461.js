@@ -1,10 +1,10 @@
 // t461 (3.4n): CLICKS ANSWERED BY THE COMPANION (modclick.py, body/Clicks) and LOOP LINES THAT WAIT FOR THEIR ENTITIES
-// (modtags.py, body/Present). Runs on BOTH servers (reads #present bm.mod). A regular player sets up a Hollow Gate and works
+// (modtags.py, body/Present). The modded server only (3.4r: the Companion is required). A regular player sets up a Hollow Gate and works
 // its sockets with REAL clicks (use_entity / attack packets on the socket's interaction, not data set by rcon):
 //   CLICK      holding the Emblem of the Brood, right-click its socket: it goes in
 //   PUNCH      sneak + punch it: it comes back out
 //   (modded)   the loops' copies of the click lines stand down - the mod answers within a tick or two
-//   PRESENCE   (modded) #bm.hgate bm.mtag is 1 while the gate stands, 0 once it's packed up; (plain) never set - every line runs
+//   PRESENCE   (modded) #bm.hgate bm.mtag is 1 while the gate stands, 0 once it's packed up
 const { bot, rcon, sleep } = require('./lib_resp');
 const X = 10880, Y = 200, Z = 10800;
 const res = [];
@@ -15,6 +15,7 @@ const res = [];
   const flag = async () => +(((await run('scoreboard players get #present bm.mod')).match(/has (-?\d+)/) || [])[1] ?? 0);
   const modded = await wait(6000, async () => (await flag()) === 1, 500);
   console.log(modded ? '(the modded server)' : '(the plain server)');
+  if (!modded) { console.log('FAIL the Companion is required (3.4r: the pack\'s own way is gone) - run on the modded server: BM_PORT=25566 BM_RCON=25576'); process.exit(1); }
   const NM = 'Click' + (Date.now() % 100000);
   const cnt = async (sel) => { const m = (await run(`${O}execute if entity ${sel}`)).match(/count: (\d+)/i); return m ? +m[1] : 0; };
   const inv = async (q) => { const m = (await run(`clear ${NM} ${q} 0`)).match(/Found (\d+)/); return m ? +m[1] : 0; };

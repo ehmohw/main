@@ -2,8 +2,9 @@
 // marks the rest (bm.mpg) and returns; the mod puts each marked part where the function's own lines would have. **The modded
 // server only** (`BM_PORT=25566 BM_RCON=25576`).
 //   EVERY TABLE   for each of the place functions taken over (data/bm/mod/places.json): a stand-in rig (one item display per
-//                 part, tagged as the real one is) placed once by the pack's lines (#noplace bm.mod 1) and once by the mod, from
-//                 the same spot and facing - every part lands in the same place (within 0.002) and faces the same way
+//                 part, tagged as the real one is) placed by the mod from a set spot and facing - every part lands where its
+//                 table says (the offset ^x ^y ^z turned by the facing, within 0.002) and faces the facing plus its turn. (3.4r:
+//                 the pack's own placing lines are gone - the Companion is required - so the table is the reference.)
 //   NO LEFTOVERS  the marks are cleared (no bm.mpg scores left on any display)
 //   AS A PLAYER   a regular player calls Bender with his ball: his parts sit on their places round him (mod placing)
 const fs = require('fs'), path = require('path');
@@ -27,8 +28,9 @@ const res = [];
   const num = s => +(s.match(/(-?[\d.E-]+)[df]?$/) || [])[1];
   const read = async (sel) => { const p = await run(`${O}data get entity ${sel} Pos`), r = await run(`${O}data get entity ${sel} Rotation[0]`);
     const m = p.match(/\[(-?[\d.E-]+)d, (-?[\d.E-]+)d, (-?[\d.E-]+)d\]/); return m ? [+m[1], +m[2], +m[3], num(r)] : null; };
-  const place = async (t, sel, mod) => {
-    await run(`scoreboard players set #noplace bm.mod ${mod ? 0 : 1}`);
+  const want = (p) => { const a = YAW * Math.PI / 180, [x, y, z] = p.o;      // (^x is left, ^z forward; yaw 0 faces +Z)
+    return [BX + x * Math.cos(a) - z * Math.sin(a), BY + y, BZ + x * Math.sin(a) + z * Math.cos(a), YAW + (p.r || 0)]; };
+  const place = async (t, sel) => {
     await run(`${O}tp @e[type=minecraft:item_display,tag=t459] ${X} ${Y + 3} ${Z} 0 0`);
     for (const s of sel) await run(`${O}tag @e[type=minecraft:item_display,tag=t459] add ${s}`);
     await run(`${O}execute positioned ${BX} ${BY} ${BZ} rotated ${YAW} 0 run function bm:${t.f}`);
@@ -42,20 +44,19 @@ const res = [];
   for (const t of T) {
     const sel = selOf(t.f).filter(g => !t.p[0].t.includes(g));
     for (const p of t.p) await run(`${O}summon minecraft:item_display ${X} ${Y + 3} ${Z} {Tags:["t459",${p.t.map(g => `"${g}"`).join(',')}]}`);
-    const a = await place(t, sel, false), b = await place(t, sel, true);
+    const b = await place(t, sel), a = t.p.map(want);
     for (let i = 0; i < t.p.length; i++) {
       nparts++;
       if (!a[i] || !b[i]) { bad.push(`${t.f}#${i} unread`); continue; }
       const d = Math.hypot(a[i][0] - b[i][0], a[i][1] - b[i][1], a[i][2] - b[i][2]);
       let dy = Math.abs(((a[i][3] - b[i][3]) % 360 + 540) % 360 - 180);
       worst = Math.max(worst, d);
-      const moved = Math.hypot(a[i][0] - X, a[i][1] - Y - 3, a[i][2] - Z) > 0.01;
+      const moved = Math.hypot(b[i][0] - X, b[i][1] - Y - 3, b[i][2] - Z) > 0.01;
       if (d > 0.002 || dy > 0.05 || !moved) bad.push(`${t.f} ${t.p[i].t.join('+')}: ${d.toFixed(4)} / ${dy.toFixed(2)}deg${moved ? '' : ' (never placed)'}`);
     }
     await run(`${O}kill @e[type=minecraft:item_display,tag=t459]`);
   }
-  await run('scoreboard players set #noplace bm.mod 0');
-  ok(`every table (${T.length} rigs, ${nparts} parts): the mod puts each part where the pack's lines do`, bad.length === 0, bad.length ? bad.slice(0, 6).join('; ') : `worst ${worst.toFixed(5)}`);
+  ok(`every table (${T.length} rigs, ${nparts} parts): the mod puts each part where its table says`, bad.length === 0, bad.length ? bad.slice(0, 6).join('; ') : `worst ${worst.toFixed(5)}`);
   const mpg = (await run(`${O}execute as @e[type=minecraft:item_display] if score @s bm.mpg matches -2147483648.. run tag @s add t459m`), await run(`${O}execute if entity @e[tag=t459m]`));
   ok('no marks left behind (bm.mpg cleared)', !/count: [1-9]/i.test(mpg), mpg.slice(-40));
   await run(`${O}tag @e[tag=t459m] remove t459m`);

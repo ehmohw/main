@@ -6,8 +6,7 @@
 //   cooldown  Ashur a Champion, his strike cooldown (bm.prcd) at 4, no hostile near: it counts down
 //   idle      cooldown 0, still no hostile: he doesn't strike (bm.prgo stays 0, bm.prcd stays 0)
 //   strike    a husk 5 blocks off: he strikes (bm.prgo 1, or his cooldown set again)
-// On the modded server each runs twice: the Companion's (#pairs / #strikes bm.mod 1) and, with #nopairs / #nostrikes 1, the pack's.
-// On the plain server, once - the pack's.
+// The modded server only (3.4r: the Companion is required, the pack's own way is gone).
 const { bot, rcon, sleep, homeAll, cdObjectives } = require('./lib_resp');
 const res = [];
 (async () => { const R = await rcon(); const run = c => R.run(c);
@@ -19,6 +18,7 @@ const res = [];
   A.chats.length = 0; A.cmd('gamemode creative'); await sleep(500);
   ok('TestRat is a regular player', /unknown|incomplete/i.test(A.chats.join(' ')));
   const MODDED = /has 1\b/.test(await run('scoreboard players get #present bm.mod'));
+  if (!MODDED) { console.log('FAIL the Companion is required (3.4r: the pack\'s own way is gone) - run on the modded server: BM_PORT=25566 BM_RCON=25576'); process.exit(1); }
   await run(`${O}forceload add ${X - 32} ${Z - 32} ${X + 32} ${Z + 32}`);
   await run(`${O}fill ${X - 28} ${Y - 1} ${Z - 12} ${X + 12} ${Y - 1} ${Z + 12} minecraft:stone`);
   await run(`${O}fill ${X - 28} ${Y} ${Z - 12} ${X + 12} ${Y + 5} ${Z + 12} minecraft:air`);
@@ -41,7 +41,7 @@ const res = [];
   };
   const husk = async () => run(`${O}summon minecraft:husk ${X + 0.5} ${Y} ${Z + 5.5} {Tags:["t466","bm.seen"],NoAI:1b,Invulnerable:1b,PersistenceRequired:1b}`);
 
-  const modes = MODDED ? [['the Companion\'s', 0], ['the pack\'s (#nopairs, #nostrikes)', 1]] : [['the pack\'s (no Companion)', 0]];
+  const modes = [['the Companion\'s', 0]];
   for (const [who, off] of modes) {
     if (MODDED) { await run(`scoreboard players set #nopairs bm.mod ${off}`); await run(`scoreboard players set #nostrikes bm.mod ${off}`); }
     await sleep(300);

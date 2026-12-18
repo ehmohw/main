@@ -1,6 +1,6 @@
 // t460 (3.4n): THE PACK'S DIMENSIONS, KEPT BY THE COMPANION (moddim.py, body/Dims). The Gutter's and the Hollow Throne's
-// rules for the players in them run from bm:mod/dim/* - by the mod, only while someone's there - and the loops skip them; on
-// the plain server the loops run them as ever. Runs on BOTH servers (it reads #present bm.mod to know which), as a regular
+// rules for the players in them run from bm:mod/dim/* - by the mod, only while someone's there - and the loops skip them; 
+// (3.4r: the Companion is required - the loops' copies are gone). The modded server only, as a regular
 // player put in place by rcon:
 //   THE GUTTER     stepping into the Locker Hall: the honours note it (bm.hb_gg) and the gem rule takes you in (bm.gemlob);
 //                  stepping back out to the Overworld lets the gem rule go
@@ -15,6 +15,7 @@ const res = [];
   const flag = async () => +(((await run('scoreboard players get #present bm.mod')).match(/has (-?\d+)/) || [])[1] ?? 0);
   const modded = await wait(6000, async () => (await flag()) === 1, 500);
   console.log(modded ? '(the modded server)' : '(the plain server)');
+  if (!modded) { console.log('FAIL the Companion is required (3.4r: the pack\'s own way is gone) - run on the modded server: BM_PORT=25566 BM_RCON=25576'); process.exit(1); }
   const NM = 'Dim' + (Date.now() % 100000);
   const A = await bot(NM); await sleep(1200);
   A.chats.length = 0; A.cmd('gamemode creative'); await sleep(600);

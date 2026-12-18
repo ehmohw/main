@@ -2,8 +2,8 @@
 // their own items; then each face, read off their heads (custom_model_data): the greeting (Emma beams, Leo smiles); blinks keep
 // coming (the blink clock wound back); a hit (hurt); a monster comes near (startled, then the fighting face) and goes (calm again);
 // sitting at night (sleepy); low on health (sad / panic); Leo's worry when YOU are hurt. With the mod the per-tick work is Java's
-// (#faces bm.mod 1, the pack's tick lines stand down); the same run again with #noface bm.mod 1 (the pack's own way). On the
-// plain server: the pack's way only. Run: BM_PORT=25566 BM_RCON=25576 node t462.js (modded), node t462.js (plain).
+// (#faces bm.mod 1, the pack's tick lines stand down); the modded server only (3.4r: the Companion is required,
+// the pack's own way is gone). Run: BM_PORT=25566 BM_RCON=25576 node t462.js.
 const { bot, rcon, sleep } = require('./lib_resp');
 const res = [];
 (async () => { const R = await rcon(); const run = c => R.run(c);
@@ -20,6 +20,7 @@ const res = [];
   const le = () => fc('@e[type=minecraft:item_display,tag=bm.lep,tag=bm.lp_head,tag=!bm.lefade,limit=1]');
   const full = async (sel) => run(`${O}execute store result entity ${sel} Health float 1 run attribute ${sel} minecraft:max_health get`);
   const modded = /has 1/.test(await run('scoreboard players get #present bm.mod'));
+  if (!modded) { console.log('FAIL the Companion is required (3.4r: the pack\'s own way is gone) - run on the modded server: BM_PORT=25566 BM_RCON=25576'); process.exit(1); }
   const A = await bot('TestRat'); await sleep(2500); A.stand(); await sleep(300);
   A.chats.length = 0; A.cmd('gamemode creative'); await sleep(500);
   ok('TestRat is a regular player', /unknown|incomplete/i.test(A.chats.join(' ')));
@@ -35,7 +36,7 @@ const res = [];
   for (const [i, iid] of ['emma_ribbon', 'leo_crest'].entries()) await run(`loot replace entity TestRat hotbar.${i} loot bm:items/${iid}`);
   await run('scoreboard players reset #noface bm.mod');
 
-  for (const mode of modded ? ['mod', 'pack'] : ['pack']) {
+  for (const mode of ['mod']) {
     const tag = `[${mode}] `;
     if (mode === 'pack' && modded) await run('scoreboard players set #noface bm.mod 1');
     await sleep(300);

@@ -3,8 +3,7 @@
 //   kept      her ribbon in your pocket: five seconds on she's still out (her bm.fmis 0)
 //   stash     the ribbon gone from you: within a few seconds "You put ... away - Emma heads home", and she's gone
 //   far       you 150 blocks off, she held where she stands (NoAI, her chunk loaded): "Emma couldn't keep up and went home", and she's gone
-// On the modded server each runs twice: the Companion's (#follow bm.mod 1) and, with #nofollow bm.mod 1, the pack's own. On the
-// plain server, once - the pack's.
+// The modded server only (3.4r: the Companion is required, the pack's own way is gone).
 const { bot, rcon, sleep, homeAll, cdObjectives } = require('./lib_resp');
 const res = [];
 (async () => { const R = await rcon(); const run = c => R.run(c);
@@ -16,6 +15,7 @@ const res = [];
   A.chats.length = 0; A.cmd('gamemode creative'); await sleep(500);
   ok('TestRat is a regular player', /unknown|incomplete/i.test(A.chats.join(' ')));
   const MODDED = /has 1\b/.test(await run('scoreboard players get #present bm.mod'));
+  if (!MODDED) { console.log('FAIL the Companion is required (3.4r: the pack\'s own way is gone) - run on the modded server: BM_PORT=25566 BM_RCON=25576'); process.exit(1); }
   await run(`${O}forceload add ${X - 16} ${Z - 16} ${X + 16} ${Z + 16}`);
   await run(`${O}fill ${X - 10} ${Y - 1} ${Z - 10} ${X + 10} ${Y - 1} ${Z + 10} minecraft:stone`);
   await run(`${O}fill ${X - 10} ${Y} ${Z - 10} ${X + 10} ${Y + 5} ${Z + 10} minecraft:air`);
@@ -31,7 +31,7 @@ const res = [];
     return wait(5000, async () => (await cnt(EMMA())) === 1);
   };
 
-  const modes = MODDED ? [['the Companion\'s', 0], ['the pack\'s (#nofollow)', 1]] : [['the pack\'s (no Companion)', 0]];
+  const modes = [['the Companion\'s', 0]];
   for (const [who, nf] of modes) {
     if (MODDED) await run(`scoreboard players set #nofollow bm.mod ${nf}`);
     await sleep(300);
