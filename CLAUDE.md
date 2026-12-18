@@ -10,16 +10,15 @@ Everything lives in `bm_build/`.
 - **Package:** `python3 package.py`, which writes `dist/BlackMarket_DP.zip` and `dist/BlackMarket_RP.zip`.
 - **Sending a package (the owner's rule):** always send it as ONE zipped folder (`dist/BlackMarket_<version>.zip`, holding the DP zip, the RP zip and
   the Companion jar), never the bare jar: a zip is what downloads cleanly.
-- **Dropping the DP zip (the owner's wish):** once the datapack is redundant, leave `BlackMarket_DP.zip` out of the package.
-  It isn't yet: the Companion still calls the pack's functions for every moment, and the pack is the fallback when the mod is
-  removed. The jar already carries the DP (`PackInstaller` writes it into each world's datapacks folder), so the separate zip
-  is only for playing without the mod. When that's no longer needed, check with the owner, then drop it from `package.py`'s bundle.
-- **Version:** `VERSION2` in `gen_dp.py`. Bump the letter for every package sent, and give it a README section.
+- **The end state (the owner's goal):** the Companion alone. Once the datapack is entirely redundant it is removed, from the
+  package and from the jar (`PackInstaller`'s bundled copy), and only the mod is required. Until then the DP zip stays in the
+  package and the jar keeps installing the pack.
 
 ## The Companion mod: retiring the datapack (the owner's rule)
 
-We're moving the datapack's work into the Companion, one system at a time, but **the world must keep working if the mod is
-removed** (with some features missing):
+We're moving the datapack's work into the Companion, one system at a time, until the datapack is entirely redundant and
+removed and only the mod is required. Meanwhile, and after, **the world must keep working if the mod is removed** (with some
+features missing; once the pack is gone, that means the world still opens and plays in vanilla):
 - The mod expands vanilla. Never register new blocks, items, entities, dimensions or other registry entries, and never save
   mod-only data a vanilla world can't read. Use vanilla entities, tags, scores and components the datapack already understands.
 - Gate each takeover on `#present bm.mod` (every load sets it to 0; the mod sets it to 1 each tick), and keep the datapack's
