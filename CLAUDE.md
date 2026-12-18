@@ -45,15 +45,17 @@ removed** (with some features missing):
   `#X bm.mdrop` (`moddrops.py`, `body/Dropped`), and the new-mob rolls (`@e[type=K,tag=!bm.seen]`) `#K bm.mseen` (`modseen.py`,
   `body/Unseen`); t465. Since 3.4o the entity gate covers every function's lines (not load, not the
   button routers).
-  Six systems are worked out in Java on the pack's own scores, calling the pack's functions only for the moments:
+  Seven systems are worked out in Java on the pack's own scores, calling the pack's functions only for the moments:
   - faces (`modfaces.py`, `body/Faces`, t462);
   - the Partner Wheel's carry tags (`p179/carry`, `body/Wheel`);
   - Ava's honours, the Champion's regalia and the Tide's Haste (`modhonours.py`, `body/Honours`);
   - display cases' turning (`modcases.py`, `body/Cases`);
   - auras and cosmetic sparkles (`modlooks.py`, `body/Looks`). t463 covers the last four.
   - followers' follow rules: owner gone or stopped, tickets, too far, item away (`modfollow.py`, `body/Follow`, t464).
+  - pairs and Champion strikes (`modpairs.py`, `body/Pairs`, t466): Java skips the seconds they'd do nothing (no partner
+    near, cooldown running, no hostile) and counts `bm.prcd` down; the pack's `p188/<w>` / `p226/sec/<w>` runs for the rest.
   A/B switches on `bm.mod`: `#nogate 1` (every gated line runs), `#nodims 1` (the dimension lines back to the loops),
-  `#noplace 1` (the pack places parts), and `#noface`, `#nowheel`, `#nohonour`, `#nocase`, `#nolooks`, `#nofollow` for the six above.
+  `#noplace 1` (the pack places parts), and `#noface`, `#nowheel`, `#nohonour`, `#nocase`, `#nolooks`, `#nofollow`, `#nopairs`, `#nostrikes` for the seven above.
 
 ## Menu buttons: read `bm_build/BUTTON_CODES.md` first
 

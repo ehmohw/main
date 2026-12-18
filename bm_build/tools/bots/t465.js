@@ -37,6 +37,7 @@ const res = [];
   if (MODDED) {
     // (the score while one lies there: a Fallen Star set down out of reach - a paddle is cleared too soon to catch)
     const STAR = `@e[type=minecraft:item,tag=t465s]`;
+    await run('kill @e[type=minecraft:item,nbt={Item:{components:{"minecraft:custom_data":{bm:"fallen_star"}}}}]');   // (stars fall at night: clear any lying about)
     ok('...#fallen_star bm.mdrop 0 while none is about', await wait(2000, async () => (await sc('#fallen_star', 'bm.mdrop')) === '0'), await sc('#fallen_star', 'bm.mdrop'));
     await run(`${O}summon minecraft:item ${X + 6.5} ${Y} ${Z + 6.5} {Tags:["t465s"],PickupDelay:32767,Age:-32768,Item:{id:"minecraft:stone",count:1}}`);
     await run(`${O}loot replace entity @e[type=minecraft:item,tag=t465s,limit=1] contents loot bm:items/fallen_star`);

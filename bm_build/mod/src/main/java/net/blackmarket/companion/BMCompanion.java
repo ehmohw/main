@@ -55,6 +55,7 @@ public class BMCompanion implements ModInitializer {
 		net.blackmarket.companion.body.Dims.init();        // (3.4n: the Gutter's and the Hollow Throne's rules, run while someone's there - moddim.py)
 		net.blackmarket.companion.body.Faces.init();       // (3.4o: the followers' faces worked out in Java - modfaces.py)
 		net.blackmarket.companion.body.Follow.init();      // (3.4p: the follow rules worked out in Java - modfollow.py)
+		net.blackmarket.companion.body.Pairs.init();       // (3.4p: pair checks and Champion strikes skipped in Java while they would do nothing - modpairs.py)
 		net.blackmarket.companion.body.Wheel.init();       // (3.4o: the Partner Wheel's 'carrying it counts' tags, kept each tick - phase179)
 		net.blackmarket.companion.body.Honours.init();     // (3.4o: Ava's honours kept, the Champion's regalia, the Tide's Haste - modhonours.py)
 		net.blackmarket.companion.body.Cases.init();       // (3.4o: the display cases' turning - modcases.py)

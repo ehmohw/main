@@ -1667,6 +1667,7 @@ def build(out_dir):
     print('3.4o looks kept by the Companion: %d auras, %d sparkles' % __import__('modlooks').apply(sys.modules[__name__]))
     print('3.4p leaps hold their move to the landing: %d moves' % __import__('leaphold').apply(sys.modules[__name__]))
     print('3.4p follow rules kept by the Companion: %d followers (%d left to the pack)' % __import__('modfollow').apply(sys.modules[__name__]))
+    print('3.4p pairs and Champion strikes kept by the Companion: %d pair checks, %d strikes (%d left to the pack)' % __import__('modpairs').apply(sys.modules[__name__]))
     print('3.4n loop lines that wait for their entities: %d lines, %d tags (#<tag> bm.mtag)' % __import__('modtags').apply(sys.modules[__name__]))
     print('3.4p new-mob rolls that wait for a new mob: %d lines, %d kinds (#<kind> bm.mseen)' % __import__('modseen').apply(sys.modules[__name__]))
     print('3.4p loop lines that wait for an item on the ground: %d lines, %d items (#<id> bm.mdrop)' % __import__('moddrops').apply(sys.modules[__name__]))
