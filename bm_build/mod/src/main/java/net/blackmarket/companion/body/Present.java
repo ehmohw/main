@@ -77,11 +77,14 @@ public final class Present {
 	}
 
 	public static void added(Entity e) {
+		Dropped.added(e);                                // (3.4p: the item entities, for the lines that wait for one on the ground)
+		Unseen.added(e);                                 // (3.4p: and mobs not yet seen, for the new-mob rolls)
 		if (!server(e)) return;
 		for (String t : e.entityTags()) { var set = byTag.get(t); if (set != null) { set.add(e); on(t); } }
 	}
 
 	public static void removed(Entity e) {
+		Dropped.removed(e);
 		if (!server(e)) return;
 		for (String t : e.entityTags()) { var set = byTag.get(t); if (set != null) set.remove(e); }
 	}
@@ -95,6 +98,7 @@ public final class Present {
 	}
 
 	public static void untagged(Entity e, String t) {
+		Unseen.untagged(e, t);
 		if (!server(e)) return;
 		var set = byTag.get(t);
 		if (set != null) set.remove(e);

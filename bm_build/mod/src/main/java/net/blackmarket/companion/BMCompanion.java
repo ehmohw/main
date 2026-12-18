@@ -50,6 +50,8 @@ public class BMCompanion implements ModInitializer {
 		net.blackmarket.companion.body.Clicks.init();      // (3.4n: clicks on the pack's interactions answered as they happen - modclick.py)
 		net.blackmarket.companion.body.Present.init();     // (3.4n: loop lines skipped while none of their entities is loaded - modtags.py)
 		net.blackmarket.companion.body.Carried.init();     // (3.4n: loop lines skipped while nobody carries their item - moditems.py)
+		net.blackmarket.companion.body.Unseen.init();      // (3.4p: the new-mob rolls skipped while no mob of their kind is new - modseen.py)
+		net.blackmarket.companion.body.Dropped.init();     // (3.4p: loop lines skipped while none of their item is on the ground - moddrops.py)
 		net.blackmarket.companion.body.Dims.init();        // (3.4n: the Gutter's and the Hollow Throne's rules, run while someone's there - moddim.py)
 		net.blackmarket.companion.body.Faces.init();       // (3.4o: the followers' faces worked out in Java - modfaces.py)
 		net.blackmarket.companion.body.Follow.init();      // (3.4p: the follow rules worked out in Java - modfollow.py)

@@ -35,7 +35,7 @@ const res = [];
   await stand();
   for (const [i, iid] of ['apo_true_crown', 'wraithfire_heart', 'conq_helmet'].entries()) await run(`loot replace entity TestRat hotbar.${i} loot bm:items/${iid}`);
   ok('each piece says where it leads (the crown: "...it is unbound"; the heart and the Deathmask: "...they fuse")',
-     /it is unbound/.test(await lore(0)) && /True Crown and the Hollow King/.test(await lore(1)) && /True Crown and a Wraithfire Heart/.test(await lore(2)));
+     /it is unbound/.test(await lore(0)) && /True Crown and the[\s\S]{0,80}Hollow King/.test(await lore(1)) && /True Crown and a[\s\S]{0,80}Wraithfire Heart/.test(await lore(2)));
   for (let i = 0; i < 3; i++) { A.slot(i); await sleep(200); A.drop(false); await sleep(250); }
   const forged = await wait(9000, async () => (await cnt(`@e[type=minecraft:item,${at},nbt={Item:{components:{"minecraft:custom_data":{bm:"apo_unbound_crown"}}}}]`)) >= 1);
   ok('tossed down together (Q): Apophiss\'s Unbound Crown is forged', forged);

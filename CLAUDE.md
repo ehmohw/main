@@ -41,7 +41,9 @@ removed** (with some features missing):
   Since 3.4p so does a plain command on them (`scoreboard players remove @e[type=...,tag=K] ...`, `tag`, `kill`, `tp`, `effect`,
   `data merge entity`, `ride`), as `execute unless score #K bm.mtag matches 0 run <command>`.
   Lines that look for a player carrying a pack item (`if items entity @s ... custom_data~{bm:"X"}`) get the same with
-  `#X bm.mitem` (`moditems.py`, `body/Carried`). Since 3.4o the entity gate covers every function's lines (not load, not the
+  `#X bm.mitem` (`moditems.py`, `body/Carried`). Since 3.4p, lines that look through dropped items for one of the pack's get
+  `#X bm.mdrop` (`moddrops.py`, `body/Dropped`), and the new-mob rolls (`@e[type=K,tag=!bm.seen]`) `#K bm.mseen` (`modseen.py`,
+  `body/Unseen`); t465. Since 3.4o the entity gate covers every function's lines (not load, not the
   button routers).
   Six systems are worked out in Java on the pack's own scores, calling the pack's functions only for the moments:
   - faces (`modfaces.py`, `body/Faces`, t462);
