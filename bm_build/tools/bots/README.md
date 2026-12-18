@@ -54,6 +54,9 @@ Never rely on just running functions. Play as a regular player:
 
 `lib_resp.js` is the current library: `bot(name)`, `rcon()` (returns `run(cmd)` and `end()`), `sleep(ms)`. `lib.js` is
 the older one, without dialog tracking, and many early tests use it. `h110.js` holds helpers for single-room heists.
+`lib_resp.js` also has `homeAll(run, who)` (every partner of `who` sent home through the Rat Pack's own Send All, the dialog
+cleared, and their `bm.arw*` return marks dropped) and `cdObjectives()` (every rest / cooldown objective, `bm.*cd*`, read
+from the built pack's load).
 
 ## Chunks: every test leaves them as it found them (the standard)
 
@@ -423,6 +426,20 @@ it: `chunks.js`, which both rcon helpers (`lib.js`, `lib_resp.js`) send every co
   KillerWatts, with `limit=1` watching the wrong one. Use `require('./stage').sendAllHome(run)` (the game's own send-home) for
   followers. The void drop is still fine for bosses and plain mobs. (18 older tests still drop followers this way; they pass, but
   if one shows a phantom duplicate, this is why.)
+
+- (3.4p) **A fainted follower comes back by itself:** phase173 marks the owner `bm.arw<i>`, and once the rest is over the follower is
+  called again. Dropping one in the void is a faint, so it returns mid-test. Stage with `homeAll`; after resetting cooldowns,
+  remove the `bm.arw*` tags too.
+- (3.4p) **The Partner Wheel is `bm:items/pwheel`;** `bm:items/partner_wheel` is the Rat Pack. "Your settings" is on the Rat Pack:
+  its front page, then "⚙ Settings ›". So is the Mounts page (« Rat Pack, Mounts ›); a row there is taken back with the
+  "Press to: Use" switch set to "Take back".
+- (3.4p) **`scoreboard objectives list` over rcon is cut short** once there are many objectives (the modded server's list
+  was). Read objective names from the built pack instead (`cdObjectives()`).
+- (3.4p) **A greyed "Next ›" keeps its code** (3.0y: an action-less button closes the dialog). Tell it by its missing "p/n".
+- (3.4p) **Built lines may start with the presence gate** (`execute unless score #<tag> bm.mtag matches 0 ...`, and since 3.4p
+  `... run <command>` before plain commands on tagged entities). A regex reading built functions must allow it.
+- (3.4p) **Choose the live parts:** `tag=bm.cp_eyes` alone can find a faded or leftover copy (a figurine's, a going-home's).
+  Add the follower's own tag and `tag=!<fade tag>`.
 
 ## Index
 

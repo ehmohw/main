@@ -12,24 +12,27 @@ most one turn of its loop.)"""
 import re
 
 LOOPS = ['tick', 'loop/fast', 'loop/second']
-_L = re.compile(r'^execute (as @a(?:\[[^\]]*\])?(?: at @s)? if items entity @s [\w.*]+ \*\[minecraft:custom_data~\{bm:"(\w+)"\}\].*)$')
+_L = re.compile(r'^execute (as @a(?:\[[^\]]*\])?(?: at @s)? if items entity @s [\w.*]+ \*\[minecraft:custom_data~\{(?:bm:"(\w+)"(?:,\w+:[\w.]+)*|(bm_\w+):1b)\}\].*)$')
+# (3.4p: also an id with more fields after it - they only narrow it - and the items known by a flag of their own, {bm_shift:1b}:
+#  #bm_shift bm.mitem, kept by the mod from the custom_data keys it sees)
 OBJ = 'bm.mitem'
 
 
 def apply(G):
     F = G.FUNCS
-    ids, n = set(), 0
+    ids, keys, n = set(), set(), 0
     for loop in LOOPS:
         out = []
         for l in F[loop]:
             m = _L.match(l)
             if m:
-                out.append(f'execute unless score #{m.group(2)} {OBJ} matches 0 {m.group(1)}')
-                ids.add(m.group(2)); n += 1
+                k = m.group(2) or m.group(3)
+                out.append(f'execute unless score #{k} {OBJ} matches 0 {m.group(1)}')
+                (keys if m.group(3) else ids).add(k); n += 1
             else:
                 out.append(l)
         F[loop][:] = out
-    G.wjson('bm/mod/carried.json', {'v': 1, 'ids': sorted(ids)})
+    G.wjson('bm/mod/carried.json', {'v': 1, 'ids': sorted(ids), 'keys': sorted(keys)})
     F['load'][-1:-1] = [f'scoreboard objectives add {OBJ} dummy', f'scoreboard players reset * {OBJ}']
     if 'admin/uninstall' in F: F['admin/uninstall'][-1:-1] = [f'scoreboard objectives remove {OBJ}']
-    return n, len(ids)
+    return n, len(ids) + len(keys)

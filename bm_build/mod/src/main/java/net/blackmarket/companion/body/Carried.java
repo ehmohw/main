@@ -29,20 +29,24 @@ public final class Carried {
 	private Carried() {}
 
 	static Set<String> ids = Set.of();
+	static Set<String> keys = Set.of();             // (3.4p: the ones known by a flag key of their own - bm_shift:1b)
 	static final Map<String, Integer> written = new HashMap<>();
 
 	static void load(MinecraftServer s) {
-		Set<String> m = new HashSet<>();
+		Set<String> m = new HashSet<>(), k = new HashSet<>();
 		var res = s.getResourceManager().getResource(Identifier.fromNamespaceAndPath("bm", "mod/carried.json"));
 		if (res.isPresent()) {
 			try (Reader r = res.get().openAsReader()) {
-				for (JsonElement e : JsonParser.parseReader(r).getAsJsonObject().getAsJsonArray("ids")) m.add(e.getAsString());
+				var o = JsonParser.parseReader(r).getAsJsonObject();
+				for (JsonElement e : o.getAsJsonArray("ids")) m.add(e.getAsString());
+				if (o.has("keys")) for (JsonElement e : o.getAsJsonArray("keys")) { m.add(e.getAsString()); k.add(e.getAsString()); }   // (3.4p: flags, {bm_shift:1b})
 			} catch (Exception ex) {
 				net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: the carried-item list didn't load: {}", ex.toString());
 				m.clear();
 			}
 		}
 		ids = m;
+		keys = k;
 		written.clear();
 	}
 
@@ -56,8 +60,10 @@ public final class Carried {
 		if (st.isEmpty()) return;
 		CustomData cd = st.get(DataComponents.CUSTOM_DATA);
 		if (cd == null) return;
-		String id = cd.copyTag().getStringOr("bm", "");
+		var tag = cd.copyTag();
+		String id = tag.getStringOr("bm", "");
 		if (!id.isEmpty() && ids.contains(id)) into.add(id);
+		if (!keys.isEmpty()) for (String key : tag.keySet()) if (keys.contains(key) && tag.getByteOr(key, (byte) 0) == 1) into.add(key);
 	}
 
 	static void tick(MinecraftServer s) {

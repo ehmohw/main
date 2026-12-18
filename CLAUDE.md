@@ -38,6 +38,8 @@ removed** (with some features missing):
   after its click data changes, t461). And most loop lines now start with `unless score #<tag> bm.mtag matches 0` (`modtags.py`,
   `body/Present`): the mod keeps that 0 while no loaded entity has the tag, so the line is skipped; the pack's load leaves the
   scores unset, so without the mod every line runs. A new loop line `execute as @e[type=...,tag=K]` gets this automatically.
+  Since 3.4p so does a plain command on them (`scoreboard players remove @e[type=...,tag=K] ...`, `tag`, `kill`, `tp`, `effect`,
+  `data merge entity`, `ride`), as `execute unless score #K bm.mtag matches 0 run <command>`.
   Lines that look for a player carrying a pack item (`if items entity @s ... custom_data~{bm:"X"}`) get the same with
   `#X bm.mitem` (`moditems.py`, `body/Carried`). Since 3.4o the entity gate covers every function's lines (not load, not the
   button routers).

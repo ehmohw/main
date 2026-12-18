@@ -12,7 +12,7 @@ const res = [];
   await run(`${O}forceload add ${X - 8} ${Z - 8} ${X + 8} ${Z + 8}`);
   await run(`${O}fill ${X - 8} ${Y} ${Z - 8} ${X + 8} ${Y} ${Z + 8} minecraft:stone`); await run(`${O}fill ${X - 8} ${Y + 1} ${Z - 8} ${X + 8} ${Y + 5} ${Z + 8} minecraft:air`);
   await run(`${O}tp PunchRat ${X + 0.5} ${Y + 1} ${Z + 0.5} 0 0`); await run('gamemode survival PunchRat'); await run('clear PunchRat'); await sleep(800);
-  const L = await run('scoreboard objectives list'); for (const o of (L.match(/\[[^\]]+\]/g) || []).map(x => x.slice(1, -1)).filter(x => /^bm\.\w*cd\w*$/.test(x))) await run(`scoreboard players set PunchRat ${o} 0`);
+  for (const o of require('./lib_resp').cdObjectives()) await run(`scoreboard players set PunchRat ${o} 0`);   // (3.4p: from the pack's own list)
   const K = [['emma_ribbon', 'cat', 'bm.emmapet'], ['leo_crest', 'wolf', 'bm.leopet'], ['cecil_gem', 'wolf', 'bm.cecilpet']];
   for (let i = 0; i < K.length; i++) await run(`loot replace entity PunchRat hotbar.${i} loot bm:items/${K[i][0]}`);
   for (let i = 0; i < K.length; i++) { A.slot(i); await sleep(250); A.use(); await sleep(300); A.release(); await sleep(2500); }
@@ -23,6 +23,7 @@ const res = [];
   const modded = /has 1\b/.test(await run('scoreboard players get #present bm.mod'));
   for (const [, host, tag] of K) {
     const sel = `@e[type=minecraft:${host},tag=${tag},scores={bm.pid=${pid}},limit=1]`;
+    if (!/count/i.test(await run(`${O}execute if entity ${sel}`))) { ok(`${tag}: out (called with its item)`, false, await run(`${O}execute if entity @e[type=minecraft:${host},tag=${tag}]`)); continue; }
     await run(`${O}tp ${sel} ${X + 0.5} ${Y + 1} ${Z + 2.0}`); await run(`${O}data merge entity ${sel} {NoAI:1b}`); await sleep(600);
     const h0 = await run(`${O}data get entity ${sel} Health`); const inv = await run(`${O}data get entity ${sel} Invulnerable`);
     const m = (await run(`${O}data get entity ${sel} UUID`)).match(/\[I; (-?\d+), (-?\d+), (-?\d+), (-?\d+)\]/);

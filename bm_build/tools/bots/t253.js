@@ -82,7 +82,8 @@ const res = [];
      `medal ${await cnt(P('medal'))} body ${await cnt(P('body'))} head ${await cnt(P('head'))} | ${await run(`${O}data get entity @e[type=minecraft:item_display,tag=bm.chp_leo,tag=bm.chq_head,limit=1] item.components`)}`);
   await sleep(1500);
   const onBone = async (part, bone) => /passed|count: 1/i.test(await run(`${O}execute as ${P(part)} at @s if entity @e[type=minecraft:item_display,tag=${bone},distance=..0.2]`));
-  ok('...each piece rides its bone: the medal and the mantle on his body', await onBone('medal', 'bm.lp_body') && await onBone('body', 'bm.lp_body'));
+  const boneDbg = async () => `medal ${await run(`${O}data get entity ${P('medal').slice(0, -1)},limit=1] Pos`)} bodies ${await run(`${O}execute if entity @e[type=minecraft:item_display,tag=bm.lp_body]`)} body0 ${await run(`${O}data get entity @e[type=minecraft:item_display,tag=bm.lp_body,limit=1,sort=nearest,x=${X},y=${Y},z=${Z}] Pos`)}`.replace(/[A-Za-z ]+has the following entity data: /g, '');
+  ok('...each piece rides its bone: the medal and the mantle on his body', await onBone('medal', 'bm.lp_body') && await onBone('body', 'bm.lp_body'), await boneDbg());
   // they keep up as he walks: take him a few blocks off and look again
   await at(cx + 6, cy, cz + 1, 0, 10); await sleep(3500);
   ok('...and keep to them as he follows you', await onBone('body', 'bm.lp_body') && await onBone('medal', 'bm.lp_body'));

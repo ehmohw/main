@@ -10,12 +10,30 @@ in the same tick sees it), and the line is passed over. Without the mod the scor
 every line runs as before. The lines keep their place in the loops: nothing runs in a different order.
 
 A line takes the check only when its first selector must find an entity for it to do anything (the line starts with
-`as`, `at` or `if entity` on it, after nothing but score tests), and that selector names a non-player type and a tag."""
+`as`, `at` or `if entity` on it, after nothing but score tests and an `in <dimension>`), and that selector names a tag
+(3.4p: of any type or none, players too - the mod counts a tag wherever it is)."""
 import re
 
 LOOPS = ['tick', 'loop/fast', 'loop/second']
-_L = re.compile(r'^execute ((?:(?:if|unless) score \S+ \S+ matches \S+ )*)(as|at|if entity) @e\[([^\]]*)\]')
+_L = re.compile(r'^execute ((?:(?:if|unless) score \S+ \S+ matches \S+ )*(?:in \S+ )?)(as|at|if entity) @e\[([^\]]*)\]')
 OBJ = 'bm.mtag'
+
+
+# (3.4p) the same for a plain command whose target is the pack's own entities: `scoreboard players add/remove/set/reset
+# @e[type=X,tag=K] ...`, `tag @e[...] add/remove ...`, `kill @e[...]`, `effect give/clear @e[...]`, `data merge entity @e[...]`,
+# `tp @e[...] ...` - each touches nothing (and does nothing) while no entity carries K. ~400 lines, many every tick.
+_P = re.compile(r'^(?:scoreboard players (?:add|remove|set|reset|operation) |tag |kill |effect (?:give|clear) |data merge entity |tp |ride )'
+                r'@e\[([^\]]*)\]')
+
+
+def _gate_tag(args):
+    if 'nbt=' in args:                                       # (an nbt filter: left as it is)
+        return None
+    args = re.sub(r'\{[^{}]*\}', '{}', args).split(',')       # (a scores filter only narrows the match: its commas set aside)
+    tag = next((a[4:] for a in args if a.startswith('tag=') and not a.startswith('tag=!')), None)
+    if tag and re.fullmatch(r'[\w.]+', tag):
+        return tag
+    return None
 
 
 def apply(G):
@@ -30,10 +48,16 @@ def apply(G):
             m = _L.match(l)
             if m and '#act bm.pay' not in m.group(1):          # (a button's own line: left as the menu checks read it)
                 args = m.group(3).split(',')
-                ty = next((a[5:] for a in args if a.startswith('type=') and not a.startswith('type=!')), None)
                 tag = next((a[4:] for a in args if a.startswith('tag=') and not a.startswith('tag=!')), None)
-                if ty and tag and ty not in ('player', 'minecraft:player') and not ty.startswith('#') and re.fullmatch(r'[\w.]+', tag):
+                if tag and re.fullmatch(r'[\w.]+', tag):      # (3.4p: any type, or none - the mod counts a tag on any entity, players too)
                     out.append(f'execute unless score #{tag} {OBJ} matches 0 {l[8:]}')       # (the test folded into the line's own execute)
+                    tags.add(tag); n += 1
+                    continue
+            m2 = _P.match(l)
+            if m2:                       # (3.4p: a plain command on its entities - nothing to do while none carries the tag)
+                tag = _gate_tag(m2.group(1))
+                if tag:
+                    out.append(f'execute unless score #{tag} {OBJ} matches 0 run {l}')
                     tags.add(tag); n += 1
                     continue
             out.append(l)

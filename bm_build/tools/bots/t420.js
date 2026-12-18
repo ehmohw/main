@@ -28,6 +28,7 @@ const res = [];
   const at = async (x, y, z, yaw, pitch) => { await run(`${O}tp TestRat ${x} ${y} ${z} ${yaw} ${pitch}`); await wait(2000, async () => A.pos && Math.abs(A.pos.x - x) < 0.05 && Math.abs(A.pos.z - z) < 0.05); await sleep(300); };
   const X = 16700, Y = 100, Z = 16000;
   const A = await bot('TestRat'); await sleep(2500); A.stand(); await sleep(300);
+  const MODDED = /has 1\b/.test(await run('scoreboard players get #present bm.mod'));   // (3.4p: the Companion is here)
   A.chats.length = 0; A.cmd('gamemode creative'); await sleep(500);
   ok('TestRat is a regular player', /unknown|incomplete/i.test(A.chats.join(' ')));
   await run('gamemode survival TestRat'); await run('effect give TestRat minecraft:resistance 900 4 true'); await run('clear TestRat');
@@ -81,10 +82,16 @@ const res = [];
 
     // ---- ARRIVE
     A.bars.length = 0; await use(0);
-    const came = await wait(3000, async () => (await cnt(PET)) === 1 && (await cnt(ANCHOR)) === 1, 50);
-    ok(`${F.name}: called - the arrival plays (its anchor, its host held still and unhurtable)`, came && /1b/.test(await nbt(PET, 'NoAI')) && /1b/.test(await nbt(PET, 'Invulnerable')),
-       `host ${await cnt(PET)}, anchor ${await cnt(ANCHOR)}, NoAI ${await nbt(PET, 'NoAI')}`);
-    if (F.form) {
+    // (3.4p: with the Companion a follower walks in - its host marked bm.lfwalk, its AI on, no anchor - and the pack's entrance
+    //  plays only where there's no good spot for it; without it, always the entrance)
+    //  (the mod takes its bm.lfwalk off the tick it sets it down: a walk-in shows as a host with its AI on and no anchor)
+    let walked = false;
+    const came = await wait(3000, async () => (await cnt(PET)) === 1 && ((await cnt(ANCHOR)) === 1 || MODDED), 50);
+    if (MODDED && came) { await sleep(300); walked = (await cnt(ANCHOR)) === 0 && !/1b/.test(await nbt(PET, 'NoAI')); }
+    if (walked) ok(`${F.name}: called - with the Companion it walks in (its AI on, no entrance)`, came && (await cnt(PARTS)) > 0, `parts ${await cnt(PARTS)}`);
+    else ok(`${F.name}: called - the arrival plays (its anchor, its host held still and unhurtable)`, came && /1b/.test(await nbt(PET, 'NoAI')) && /1b/.test(await nbt(PET, 'Invulnerable')),
+       `host ${await cnt(PET)}, anchor ${await cnt(ANCHOR)}, NoAI ${await nbt(PET, 'NoAI')}, Invulnerable ${await nbt(PET, 'Invulnerable')}`);
+    if (F.form && !walked) {
       const pz = await nbt(`@e[type=${PTY},tag=${PT},tag=bm.lfp,limit=1]`, 'Tags');
       ok(`${F.name}: in her gown, her parts are the moment's (tagged bm.lfp)`, /bm\.lfp/.test(pz), pz.slice(0, 120));
     }

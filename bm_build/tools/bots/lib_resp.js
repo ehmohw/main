@@ -169,9 +169,14 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // Every partner of WHO's sent home the pack's own way (the wheel's Send all home), and any "back after a faint" an earlier test
 // left (phase173's bm.arw<i>) forgotten - so a test starts with nobody out and nobody on the way. Never drop a partner into the
 // void to clear the stage: that's a faint, and the pack brings them back two minutes later, into the next test.
+// (3.4p: every rest / cooldown objective (bm.*cd*), from the built pack's load - rcon cuts a long "objectives list" short)
+function cdObjectives() {
+  const L = require('fs').readFileSync(require('path').join(__dirname, '../../out_p2/BlackMarket_DP/data/bm/function/load.mcfunction'), 'utf8');
+  return [...new Set((L.match(/objectives add (bm\.\w*cd\w*) /g) || []).map(x => x.split(' ')[2]))];
+}
 async function homeAll(run, who = 'TestRat') {
   await run(`execute as ${who} at @s run function bm:p179/w/sendall`); await run(`dialog clear ${who}`);
   await sleep(1200);
   for (let i = 0; i < 64; i++) await run(`tag ${who} remove bm.arw${i}`);
 }
-module.exports = { bot, rcon, sleep, text, plain, flat, buttonsOf, homeAll };
+module.exports = { cdObjectives, bot, rcon, sleep, text, plain, flat, buttonsOf, homeAll };

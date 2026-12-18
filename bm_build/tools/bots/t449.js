@@ -15,7 +15,7 @@ const res = [];
   await run(`${O}fill ${X - 10} ${Y} ${Z - 10} ${X + 10} ${Y} ${Z + 10} minecraft:stone`); await run(`${O}fill ${X - 10} ${Y + 1} ${Z - 10} ${X + 10} ${Y + 5} ${Z + 10} minecraft:air`);
   await run(`${O}fill ${X - 10} ${Y + 1} ${Z - 10} ${X + 10} ${Y + 4} ${Z + 10} minecraft:glass hollow`);
   await run(`${O}tp ${P} ${X + 0.5} ${Y + 1} ${Z + 0.5} 0 0`); await run(`gamemode survival ${P}`); await run(`clear ${P}`); await run(`effect give ${P} minecraft:resistance infinite 4 true`); await run('time set midnight');
-  const L = await run('scoreboard objectives list'); for (const o of (L.match(/\[[^\]]+\]/g) || []).map(x => x.slice(1, -1)).filter(x => /^bm\.\w*cd\w*$/.test(x))) await run(`scoreboard players set ${P} ${o} 0`);
+  for (const o of require('./lib_resp').cdObjectives()) await run(`scoreboard players set ${P} ${o} 0`);
   await run(`scoreboard players set ${P} bm.fmode 0`);
   // the zombies: kept still, side by side, 3 blocks out
   const Zs = [['named', X - 2], ['plain', X + 0], ['lucky', X + 2]];
