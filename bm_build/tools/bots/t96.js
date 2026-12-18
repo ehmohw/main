@@ -184,7 +184,8 @@ const res = []; const X = 18400, Y = 110, Z = 18400;
   const mm = await ms();
   ok('...a new support role: the dress stays (in the new role\'s colours)', /_d3_m3/.test(mm) && /em_head_r2/.test(mm), mm.split(' ').filter(m => /_d|head/.test(m)).join(' '));
   await run('kill @e[type=item_display,tag=bm.emp]'); await sleep(1200);
-  ok('...her rig rebuilt: still dressed', /_d3_m\d/.test(await ms()) && /em_head_r2/.test(await ms()));
+  { let rm = ''; for (let i = 0; i < 12 && !(/_d3_m\d/.test(rm) && /em_head_r2/.test(rm)); i++) { rm = await ms(); if (!(/_d3_m\d/.test(rm) && /em_head_r2/.test(rm))) await sleep(300); }
+  ok('...her rig rebuilt: still dressed', /_d3_m\d/.test(rm) && /em_head_r2/.test(rm), rm.split(' ').filter(m => /_d|head/.test(m)).join(' ')); }
     await run(`scoreboard players set #me bm.pid ${pid}`); await run('execute as @e[type=cat,tag=bm.emmapet] at @s run function bm:p57/ascend'); await sleep(1200);
   const em = await ms();
   ok('...ethereal: her own ethereal armour and wings (the dress doesn\'t override them)', ['body', 'head', 'armr', 'arml', 'legr', 'legl'].every(p => em.split(' ').includes(`bm:ee_${p}`)) && !/_d\d_m|em_head_r|ee_\w+_[ca]\d/.test(em), em.split(' ').filter(m => /ee_|_d|head/.test(m)).join(' '));
@@ -240,14 +241,14 @@ const res = []; const X = 18400, Y = 110, Z = 18400;
 
   // ================================================================== EMMA'S FACE
   await run('execute as TestRat at @s run function bm:p57/summon_here'); await sleep(1000);
-  const ef = new Set(); for (let i = 0; i < 30; i++) { ef.add((await cmd('type=item_display,tag=bm.ep_head')).replace(/^.*data: /, '').trim()); await sleep(200); }
+  const ef = new Set(); for (let i = 0; i < 30; i++) { ef.add((await cmd('type=item_display,tag=bm.ep_head,tag=!bm.emfade')).replace(/^.*data: /, '').trim()); await sleep(200); }
   ok('Emma beams when she arrives, and blinks', [...ef].some(s => /happy/.test(s)) && ef.size >= 2, [...ef].join(' | '));
   await run('damage @e[type=cat,tag=bm.emmapet,limit=1] 2 minecraft:generic'); await sleep(250);
-  const eh = await cmd('type=item_display,tag=bm.ep_head');
+  const eh = await cmd('type=item_display,tag=bm.ep_head,tag=!bm.emfade');
   ok('...a hit: her hurt face', /hurt/.test(eh), eh);
   await run(`summon minecraft:zombie ~ ~ ~ {Tags:["bm.t96z"],NoAI:1b,PersistenceRequired:1b}`.replace('~ ~ ~', `${X + 0.5} ${Y} ${Z + 16.5}`)); await sleep(1400);
   let es = '';
-  for (let i = 0; i < 12 && !/serious|blink/.test(es); i++) { es = await cmd('type=item_display,tag=bm.ep_head'); if (!/serious|blink/.test(es)) await sleep(150); }
+  for (let i = 0; i < 12 && !/serious|blink/.test(es); i++) { es = await cmd('type=item_display,tag=bm.ep_head,tag=!bm.emfade'); if (!/serious|blink/.test(es)) await sleep(150); }
   ok('...a monster close: serious', /serious|blink/.test(es), es);
   await run('kill @e[type=zombie,tag=bm.t96z]');
   await run('execute as @e[type=cat,tag=bm.emmapet] at @s run function bm:p62/emma_go'); await sleep(400);

@@ -1544,7 +1544,11 @@ def build(out_dir):
     #  player's name-tagged pet, Wilfrey's body, the hidden trio's Eggbert, a statue: they were renamed and re-statted
     for _n, _lines in FUNCS.items():
         if _n.startswith('mobs/init/') and _lines and _lines[0] == 'tag @s add bm.seen':
-            _lines[1:1] = ['execute if data entity @s CustomName run return 0', 'execute if data entity @s {NoAI:1b} run return 0']
+            _lines[1:1] = ['execute if data entity @s CustomName run return 0', 'execute if data entity @s {NoAI:1b} run return 0',
+                           # (3.4p: and one the pack summoned with tags of its own - Leo's drowned in their turtle shells came out of
+                           #  the roll in diamond: #ptag, read before bm.seen goes on)
+                           'execute if score #ptag bm.rng matches 1 run return 0']
+            _lines[0:0] = ['scoreboard players set #ptag bm.rng 0', 'execute if data entity @s Tags[0] run scoreboard players set #ptag bm.rng 1']
     R95.generate(sys.modules[__name__])
     if PHASE2: R217.generate(sys.modules[__name__])      # 2.94m: Emma's Easter eggs (after her faces)
     if PHASE2: R218.generate(sys.modules[__name__])      # 2.94o: the raid reward overhaul (after every heist find)
@@ -1661,6 +1665,7 @@ def build(out_dir):
     print('3.4o honours kept by the Companion: %d followers, %d faint timers, regalia %d' % __import__('modhonours').apply(sys.modules[__name__]))
     print('3.4o display cases\' turning kept by the Companion: %d of 3' % __import__('modcases').apply(sys.modules[__name__]))
     print('3.4o looks kept by the Companion: %d auras, %d sparkles' % __import__('modlooks').apply(sys.modules[__name__]))
+    print('3.4p follow rules kept by the Companion: %d followers (%d left to the pack)' % __import__('modfollow').apply(sys.modules[__name__]))
     print('3.4n loop lines that wait for their entities: %d lines, %d tags (#<tag> bm.mtag)' % __import__('modtags').apply(sys.modules[__name__]))
     print('3.4n loop lines that wait for their item: %d lines, %d items (#<id> bm.mitem)' % __import__('moditems').apply(sys.modules[__name__]))
     print('omega tithe: %d custom-mob loot tables, %d currency pools tripled' % R172.finalize(sys.modules[__name__]))

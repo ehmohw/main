@@ -85,12 +85,12 @@ if [ $START = 1 ]; then
   [ -d "$BM/out_p2/BlackMarket_DP" ] || { say "building the pack"; (cd "$BM" && python3 gen_dp.py --phase2 | tail -1); }
   if [ -f "$SRV/server.pid" ] && kill -0 "$(cat "$SRV/server.pid")" 2>/dev/null; then
     say "the server is running - installing the pack and reloading"
+    BM_SRV="$SRV" "$BM/tools/dev.sh" --no-build
   else
     say "starting the server with the pack in place"
     rm -rf "$SRV/world/datapacks/"*; mkdir -p "$SRV/world/datapacks"
     cp -r "$BM/out_p2/BlackMarket_DP" "$SRV/world/datapacks/BlackMarket_DP"
-    "$SRV/start.sh"
+    "$SRV/start.sh"   # (no /reload after a cold start: the pack is already loaded, and a reload holds two copies - past 4G)
   fi
-  BM_SRV="$SRV" "$BM/tools/dev.sh" --no-build
 fi
 say "ready (server: $SRV)"
