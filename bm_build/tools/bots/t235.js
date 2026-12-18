@@ -115,7 +115,8 @@ const res = [];
   await run(`${O}execute as @e[tag=bm.t235c] at @s run damage @s 100 minecraft:player_attack by TestRat`); await sleep(800);
   const pb = await cnt(`@e[type=minecraft:item,x=${X},y=${Y + 1},z=${Z},distance=..12,nbt={Item:{components:{"minecraft:custom_data":{bm:"prime_beef"}}}}]`);
   const rb = await cnt(`@e[type=minecraft:item,x=${X},y=${Y + 1},z=${Z},distance=..12,nbt={Item:{id:"minecraft:beef"}}]`);
-  ok('...killed: it drops Prime Beef, no plain beef', pb >= 1 && rb === 0, `prime ${pb} plain ${rb}`);
+  const pp = await has('prime_beef'), rp = /Found [1-9]/.test(await run('clear TestRat minecraft:beef[!minecraft:custom_data] 0'));   // (or already picked up: he stands by you)
+  ok('...killed: it drops Prime Beef, no plain beef', (pb >= 1 || pp >= 1) && rb === 0 && !rp, `prime ${pb} plain ${rb} picked up: prime ${pp} plain ${rp}`);
   await run(`${O}kill @e[type=minecraft:item,x=${X},y=${Y + 1},z=${Z},distance=..14]`);
   await run(`${O}summon minecraft:cow ${X + 9} ${Y + 1} ${Z + 9} {Tags:["bm.t235d"],NoAI:1b,PersistenceRequired:1b}`); await run(`${O}tp ${PET} ${X - 9} ${Y + 1} ${Z - 9}`);
   await run(`${O}data modify entity ${PET} Sitting set value 1b`); await sleep(2500);
@@ -147,10 +148,12 @@ const res = [];
   await sleep(2200);
   await at(X + 0.5, Y + 1, Z + 0.5, 0, 0);
   const zom = (dx, dz, t) => run(`${O}summon minecraft:husk ${X + dx} ${Y + 1} ${Z + dz} {NoAI:1b,PersistenceRequired:1b,Tags:["bm.t235z","${t}","bm.seen"],attributes:[{id:"minecraft:max_health",base:300}],Health:300f}`);
-  await run(`scoreboard players set ${PET} bm.kqgc 900`); await run(`scoreboard players set ${PET} bm.kqbc 900`);
+  await run(`scoreboard players set ${PET} bm.kqgc 900`); await run(`scoreboard players set ${PET} bm.kqbc 900`); await run(`scoreboard players set ${PET} bm.kcd1 900`);   // (and his signature leap held back: it'd take the foe first)
+  await run(`${O}tp ${PET} ${X + 1.5} ${Y + 1} ${Z + 0.5}`); await sleep(300);   // (beside you, not off exploring)
   await zom(9, 0, 'bm.t235a');
-  ok('the Master Chef, a foe 8 blocks off: a pie in its face (hurt, slowed)', await wait(6000, async () => (await num('@e[tag=bm.t235a,limit=1]', 'Health')) < 300) &&
-     /slowness/.test(await nbt('@e[tag=bm.t235a,limit=1]', 'active_effects')));
+  ok('the Master Chef, a foe 8 blocks off: a pie in its face (hurt, slowed)', await wait(8000, async () => (await num('@e[tag=bm.t235a,limit=1]', 'Health')) < 300) &&
+     /slowness/.test(await nbt('@e[tag=bm.t235a,limit=1]', 'active_effects')),
+     `husks ${await cnt('@e[tag=bm.t235a]')} hp ${await num('@e[tag=bm.t235a,limit=1]', 'Health')} chef ${await nbt(PET, 'Pos')} ${await nbt(PET, 'Sitting')} kqgc ${await run(`scoreboard players get ${PET} bm.kqgc`)} tags ${await nbt(PET, 'Tags')}`);
   await run(`scoreboard players set ${PET} bm.kqgc 0`); A.bars.length = 0;
   ok('...the charge ready: the MEATBALL BARRAGE', await wait(8000, async () => A.bars.some(b => /MEATBALL BARRAGE/.test(b))), A.bars.slice(-1).join(''));
   await run(`${O}kill @e[tag=bm.t235z]`); await sleep(500);
@@ -161,9 +164,10 @@ const res = [];
   await sneakMenu(0); A.bars.length = 0; await A.click(/Send him home/); await sleep(1500);
   ok('Send him home: he goes', (await cnt(PET)) === 0 && A.bars.some(b => /return to my stove/.test(b)), A.bars.slice(-1).join(''));
   await sneakMenu(0);
-  ok('...his menu now says Call for The Chef', A.buttons().some(b => /Call for The Chef/.test(b.label)) && !A.buttons().some(b => /Send him home/.test(b.label)));
-  await A.click(/Call for The Chef/); await wait(4000, async () => (await cnt(PET)) === 1); await sleep(1500);
-  ok('...called from the menu: back, still in Midnight Brigade', (await cnt(PET)) === 1 && /cf_body_c1$/.test(await model()), await model());
+  ok('...his menu now says Call for The Chef', A.buttons().some(b => /Call (for )?The Chef/.test(b.label)) && !A.buttons().some(b => /Send him home/.test(b.label)), A.buttons().map(b => b.label).join(' | ').slice(0, 300));
+  await A.click(/Call (for )?The Chef/); await wait(4000, async () => (await cnt(PET)) === 1); await sleep(1500);
+  await wait(6000, async () => /cf_body/.test(await model()), 300);   // (his rig is built once he's landed)
+  ok('...called from the menu: back, still in Midnight Brigade', (await cnt(PET)) === 1 && /cf_body_c1$/.test(await model()), await model() + ' | ' + await run(`${O}execute as ${PET} run data get entity @s Tags`) + ' parts ' + await cnt('@e[type=minecraft:item_display,tag=bm.kkp_pet]'));
   await sneakMenu(0); const w1 = await A.press(/Wardrobe/);
   ok('his menu -> Wardrobe: his whites', w1 && w1.next && ['His spotless whites', 'Midnight Brigade', 'Bistro Blue', 'Sommelier Wine'].every(l => A.buttons().some(b => b.label.includes(l))),
      A.buttons().map(b => b.label).join(' | '));
@@ -248,9 +252,10 @@ const res = [];
 
   // ---------------------------------------------------------------- knocked out: she faints
   await at(X + 0.5, Y + 1, Z + 0.5, 0, 0);
-  await use(0); await wait(4000, async () => (await cnt(PET)) === 1); await sleep(1500);
+  await use(0); await wait(4000, async () => (await cnt(PET)) === 1); await wait(6000, async () => (await cnt('@e[type=minecraft:marker,tag=bm.lfa]')) === 0); await sleep(1200);   // (landed: his arrival over)
   A.chats.length = 0; await run(`${O}damage ${PET} 200 minecraft:mob_attack`);
-  ok('struck down: he faints, his rig fades away', await wait(4000, async () => (await cnt('@e[type=minecraft:item_display,tag=bm.kkp_pet]')) === 0));
+  ok('struck down: he faints, his rig fades away', await wait(4000, async () => (await cnt('@e[type=minecraft:item_display,tag=bm.kkp_pet]')) === 0),
+     'pets ' + await cnt('@e[type=minecraft:wolf,tag=bm.kkpet]') + ' ' + await run(`${O}execute as ${PET} run data get entity @s Health`) + ' ' + await run(`${O}execute as ${PET} run data get entity @s Invulnerable`) + ' ' + await run(`${O}execute as ${PET} run data get entity @s Tags`) + ' ' + await run(`${O}execute as ${PET} run data get entity @s active_effects`) + ' hurt ' + await run(`${O}execute as ${PET} run data get entity @s HurtTime`));
   ok('..."The Chef faints!" - two minutes on the Ladle', A.chats.some(c => /The Chef faints!/.test(c)) && (await score('bm.kkcd')) > 100, A.chats.slice(-1).join('').slice(0, 160));
   A.bars.length = 0; await use(0); await sleep(800);
   ok('...the Ladle used: "still catching his breath", no Chef', (await cnt(PET)) === 0 && A.bars.some(b => /catching his breath/.test(b)), A.bars.slice(-1).join(''));

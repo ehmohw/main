@@ -37,6 +37,7 @@ const res = [];
     await sleep(500);
     const hp = async (t) => +(((await run(`${O}data get entity @e[tag=${t},limit=1] Health`)).match(/([\d.]+)f/) || [0, -1])[1]);
     const last = {}, n = {}, first = {}, amt = {}; for (const t of tags) { last[t] = await hp(t); n[t] = 0; amt[t] = []; }
+    for (const o of ['bm.kcd1', 'bm.kcd3']) await run(`${O}scoreboard players set ${BV} ${o} 9000`);   // (his signature moves held back: their blows would land among the chomps)
     await run(`${O}scoreboard players set ${BV} bm.bvrg 0`);
     const t0 = Date.now(); let k = 0;
     while (Date.now() - t0 < 25000) {

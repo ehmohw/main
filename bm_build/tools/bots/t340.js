@@ -1,7 +1,7 @@
 // 3.0g: THE UNDERCROWN'S COMBAT ROOMS (p2/logic waves, p2/undercfg.WAVE_MIX, phase237's p237/wkit) as a regular (non-op) player -
 // trial 4, the Frostbound Thralls. rcon sets the stage (the Undercrown placed, its progress at trial 3, TestRat stood in the room,
 // mobs killed off or moved, a wave's age) and checks; the bot is the player in the room the waves come for.
-//   mix      each wave by count, not 12/12/18 Dread: wave 1 is 8 (5 Dread, 3 armoured), wave 2 9 (5 + 4), wave 3 10 (6 + 4); the
+//   mix      each wave by count, not 12/12/18 Dread: each wave's count as p2/undercfg.WAVE_MIX has it (3.0h: 12, 13, 15); the
 //            armoured in diamond or netherite (bm.uarm), never a Dread's dress
 //   clear    the last of a wave killed by ANOTHER MOB (a zombie's blow, by rcon): the wave counts as cleared all the same and the
 //            next one rises; a wave mob LOST outside the room (moved off, out of reach): the wave clears without it - and the stray
@@ -12,6 +12,8 @@ const { bot, rcon, sleep } = require('./lib_resp');
 const OX = 2560, OZ = -2560;                                  // (p2/undercfg.ORIGIN)
 const N = 'execute in minecraft:the_nether run ';
 const WM = 'tag=bm.wm_under4';
+// (the waves' mix, as p2/undercfg.py has it: [(Dread, armoured) per wave] - 3.0h made them 12, 13 and 15)
+const MIX = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', '..', 'p2', 'undercfg.py'), 'utf8').match(/^WAVE_MIX = (\[.*?\])\s/m)[1].replace(/\(/g, '[').replace(/\)/g, ']'));
 
 (async () => {
   const res = [];
@@ -56,9 +58,10 @@ const WM = 'tag=bm.wm_under4';
        `wv ${await sc(CT, 'bm.wv')}, ${await cnt(`@e[${WM},tag=!bm.t340old]`)} mobs`);
     await sleep(500);
     const n = await cnt(`@e[${WM},tag=!bm.t340old]`), dr = await cnt(`@e[${WM},tag=!bm.t340old,tag=bm.dread]`), ar = await cnt(`@e[${WM},tag=!bm.t340old,tag=bm.uarm]`);
+    if (process.env.DBG) console.log('   ', await run(`${N}execute as @e[${WM},tag=!bm.t340old] run data get entity @s Tags`), '|', await run(`${N}execute as @e[${WM},tag=bm.uarm] run data get entity @s equipment.chest.id`));
     ok(`...exactly ${el + pl}: ${el} Dread, ${pl} armoured`, n === el + pl && dr === el && ar === pl, `${n} mobs: ${dr} Dread, ${ar} armoured`);
-    const dia = await cntIf(`execute as @e[${WM},tag=bm.uarm] if items entity @s armor.chest minecraft:diamond_chestplate`);
-    const net = await cntIf(`execute as @e[${WM},tag=bm.uarm] if items entity @s armor.chest minecraft:netherite_chestplate`);
+    const dia = await cnt(`@e[${WM},tag=!bm.t340old,tag=bm.uarm,nbt={equipment:{chest:{id:"minecraft:diamond_chestplate"}}}]`);   // (one count: 'execute as ... if items' reports each one apart)
+    const net = await cnt(`@e[${WM},tag=!bm.t340old,tag=bm.uarm,nbt={equipment:{chest:{id:"minecraft:netherite_chestplate"}}}]`);
     const dreadDress = await cntIf(`execute as @e[${WM},tag=bm.uarm] if items entity @s armor.head *[minecraft:item_model="bm:dread_helm"]`);
     ok('...the armoured in diamond or netherite (none in a Dread\'s dress)', dia + net === ar && dreadDress === 0, `${dia} diamond, ${net} netherite, ${dreadDress} dread-dressed`);
   };
@@ -69,31 +72,33 @@ const WM = 'tag=bm.wm_under4';
     await sleep(300); await run(`${N}kill @e[type=minecraft:zombie,tag=bm.t340k]`); return true;
   };
 
-  await wave(1, 5, 3);
+  await wave(1, ...MIX[0]);
   // ---- CLEAR: the last one killed by another mob
-  await run(`${N}kill @e[${WM},sort=random,limit=7]`);
+  await run(`${N}kill @e[${WM},sort=random,limit=${MIX[0][0] + MIX[0][1] - 1}]`);
   ok('one left of wave 1: the wave holds', (await cnt(`@e[${WM}]`)) === 1 && await wait(4000, async () => (await sc(CT, 'bm.wv')) === 1) && (await sc(CT, 'bm.wt')) === 0);
   A.bars.length = 0;
   ok('...killed by a zombie\'s blow (no player\'s): gone', await killBy(`@e[${WM},limit=1]`) && (await cnt(`@e[${WM}]`)) === 0);
   ok('...the wave counts as cleared ("Wave cleared")', await wait(3000, async () => A.bars.some(b => /Wave cleared/.test(b))), A.bars.slice(-2).join(' / '));
-  await wave(2, 5, 4);
+  await wave(2, ...MIX[1]);
 
   // ---- stepping out of the room for 2 s: the waves aren't called off
-  if (hub) { await at(hub[0], hub[1] + 1, hub[2]); await sleep(2000); }
-  await here();
-  ok('stepping out of the room for 2 s and back: still wave 2, its mobs still there', (await sc(CT, 'bm.wv')) === 2 && (await cnt(`@e[${WM}]`)) >= 9);
+  const tr = async (w) => process.env.DBG && console.log('   ', w, await cnt(`@e[${WM}]`), 'kinds', await cnt(`@e[${WM},type=zombie]`), await cnt(`@e[${WM},type=stray]`), await cnt(`@e[${WM},tag=bm.udread]`), await cnt(`@e[${WM},tag=bm.uarm]`), await cnt(`@e[${WM},tag=bm.tiered]`), 'persist', await cnt(`@e[${WM},nbt={PersistenceRequired:1b}]`), 'udk', await cnt(`@e[x=${OX},y=0,z=${OZ},dx=224,dy=200,dz=224,type=!player,type=!marker,type=!item_display,type=!text_display,type=!interaction,type=!block_display]`), await run(`${N}execute as @e[${WM}] run data get entity @s Pos`).then(r => (r.match(/\[[^\]]*\]/g) || []).map(p => p.replace(/d/g, '').split(', ').map(v => Math.round(+v.replace(/[\[\]]/g, ''))).join(',')).join(' ')));
+  await tr('before'); if (hub) { await at(hub[0], hub[1] + 1, hub[2]); await tr('at hub'); if (process.env.DBG) { const seq = []; for (let i = 0; i < 20; i++) { seq.push(await cnt(`@e[${WM}]`) + '/' + await sc(CT, 'bm.wab') + '/' + await sc(CT, 'bm.wt')); await sleep(100); } console.log('    seq', seq.join(' ')); } else await sleep(2000); }
+  await tr('2s'); await here(); await tr('back'); await sleep(3000); await tr('back+3s');
+  ok('stepping out of the room for 2 s and back: still wave 2, its mobs still there', (await sc(CT, 'bm.wv')) === 2 && (await cnt(`@e[${WM}]`)) >= MIX[1][0] + MIX[1][1] - 2,   // (a stray arrow can take one: the Strays shoot)
+     `wv ${await sc(CT, 'bm.wv')}, ${await cnt(`@e[${WM}]`)} mobs`);
 
   // ---- LOST: one carried out of the room (out of reach), the rest killed - the wave clears without it
   await run(`${N}tag @e[${WM},tag=bm.dread,limit=1] add bm.t340old`);
   await run(`${N}execute as @e[${WM},tag=bm.t340old] run data merge entity @s {NoAI:1b,Invulnerable:1b}`);
   await run(`${N}tp @e[${WM},tag=bm.t340old] ${c[0]} ${c[1] + 30} ${c[2]}`);
-  await run(`${N}kill @e[${WM},tag=!bm.t340old,sort=random,limit=7]`);
+  await run(`${N}kill @e[${WM},tag=!bm.t340old,sort=random,limit=${Math.max(1, (await cnt(`@e[${WM},tag=!bm.t340old]`)) - 1)}]`);   // (all but one: it goes to a mob's blow)
   await killBy(`@e[${WM},tag=!bm.t340old,limit=1]`);
   ok('one carried out of the room, the rest dead: the wave clears without it', await wait(6000, async () => (await sc(CT, 'bm.wv')) === 3), `wv ${await sc(CT, 'bm.wv')}`);
   const lost = await pos(`@e[${WM},tag=bm.t340old,limit=1]`);
   ok('...and the stray is fetched back down into the room as the next rises', lost && Math.abs(lost[1] - c[1]) < 4 && Math.hypot(lost[0] - c[0], lost[2] - c[2]) < 24, String(lost));
   await run(`${N}execute as @e[${WM},tag=bm.t340old] run data merge entity @s {NoAI:0b,Invulnerable:0b}`);
-  await wave(3, 6, 4);
+  await wave(3, ...MIX[2]);
 
   // ---- LATE: a wave 90 s old with one left glows; 150 s old, it's taken and the wave is done (the trial solved)
   await run(`${N}kill @e[${WM},tag=bm.t340old]`);

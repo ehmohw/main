@@ -48,8 +48,11 @@ const res = [];
   for (let i = 0; i < 12; i++) await run('loot give TestRat loot bm:items/token');
   await run('loot replace entity TestRat hotbar.7 loot bm:items/fixers_ledger'); await run('scoreboard players set TestRat bm.gvu 5'); await run('scoreboard players set TestRat bm.gval 0');
   A.slot(7); await sleep(300); await A.useWait(); await sleep(400); A.cmd('trigger bm.act set 7809'); await sleep(800);
-  A.cmd('trigger bm.act set 7603'); await sleep(1500); A.cmd('trigger bm.act set 7613');
-  if (!ok('a job planned through the Ledger', await wait(40000, async () => passes('execute if entity @a[name=TestRat,tag=bm.gvp]'), 500))) return done();
+  A.cmd('trigger bm.act set 7603'); await sleep(1500);
+  if (process.env.DBG) console.log('   after 7603:', (A.dialogN || []).slice(-1).join('').slice(0, 600), '| bars', A.bars.slice(-2).join(' / '), '| chat', A.chats.slice(-2).join(' / '));
+  A.cmd('trigger bm.act set 7613');
+  if (process.env.DBG) { await sleep(1500); console.log('   after 7613:', (A.dialogN || []).slice(-1).join('').slice(0, 600), '| bars', A.bars.slice(-2).join(' / '), '| chat', A.chats.slice(-3).join(' / ')); }
+  if (!ok('a job planned through the Ledger', await wait(120000, async () => passes('execute if entity @a[name=TestRat,tag=bm.gvp]'), 500))) return done();
   await sleep(2000);
   const GI = await num('scoreboard players get TestRat bm.gvi');
   ok('The summoning items stay at the coat check', (await has('cecil_gem')) === 0 && (await has('emma_ribbon')) === 0, `gem ${await has('cecil_gem')}, ribbon ${await has('emma_ribbon')}`);

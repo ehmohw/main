@@ -4,7 +4,7 @@
 // shared list.
 const runT = require('./rigpet_t');
 runT({ W: 'bloo', NAME: 'Bloo', ab: 'bo', q: 'bk', pfx: 'p191', prefix: 'bo_', item: 'bo_claw', parts: 11, hp: 70, X: 16660, Z: 16000, pron: 'him',
-  called: /^.*What\./, home: /quieter without you/, sit: /Don't touch me/, stand: /Fine\. Moving/, story: /His story/,
+  called: /^.*What\./, home: /quieter without you|Don't follow me/, sit: /Don't touch me/, stand: /Fine\. Moving/, story: /His story/,
   ways: ['Claw Rake', 'Pounce', 'Feral Roar', 'The Wild Hunt', 'Woodland Guardian'],
   plain: 'His own wild blue', looks: ['Shadow Pelt', 'Ember Mane', 'Frost Coat'],
   encounter: async ({ A, run, ok, wait, O, cnt, at, entOf, num, has, X, Y, Z, ENC, sleep }) => {
@@ -27,14 +27,17 @@ runT({ W: 'bloo', NAME: 'Bloo', ab: 'bo', q: 'bk', pfx: 'p191', prefix: 'bo_', i
   abilities: async ({ A, run, ok, wait, O, cnt, nbt, num, score, fx, PET, zom, X, Y, Z, sleep }) => {
     const cd = async (o, v) => run(`scoreboard players set ${PET} bm.bk${o} ${v}`);
     for (const o of ['gc', 'bc', 'rc', 'mc']) await cd(o, 900);
+    await run(`scoreboard players set ${PET} bm.kcd1 9000`);   // (his signature leap held back: at 4..12 it'd take the foe before the move under test)
     await zom(3, 0, 'bm.trpr'); await run(`${O}execute at ${PET} run tp @e[tag=bm.trpr] ~1.5 ~ ~`); await cd('mc', 0);
     ok('the CLAW RAKE - the foe hurt, and it bleeds (Wither)', await wait(5000, async () => (await num('@e[tag=bm.trpr,limit=1]', 'Health')) < 300) &&
        /wither/.test(await nbt('@e[tag=bm.trpr,limit=1]', 'active_effects')));
     ok('...FRENZY builds', await wait(4000, async () => (await score('bm.bkk', PET)) >= 1), `frenzy ${await score('bm.bkk', PET)}`);
     await run(`${O}kill @e[tag=bm.trpz]`); await cd('mc', 900);
     await run(`${O}tp ${PET} ${X} ${Y + 1} ${Z}`); await zom(10, 0, 'bm.trpp'); await cd('rc', 0);
+    if (process.env.DBG) { const tr = []; for (let i = 0; i < 40; i++) { tr.push(`${(await num(PET, 'Pos[0]')).toFixed(1)}/${await score('bm.kd', PET)}/${await score('bm.bkx', PET)}/${await score('bm.bka', PET)}`); await sleep(50); } console.log('TRACE ' + tr.join(' ')); }
     ok('the POUNCE - a foe 10 off: he lands on it (slowed)', await wait(6000, async () => (await cnt(`@e[type=minecraft:wolf,tag=bm.bopet,x=${X + 10},y=${Y + 1},z=${Z},distance=..3]`)) === 1) &&
-       /slowness/.test(await nbt('@e[tag=bm.trpp,limit=1]', 'active_effects')));
+       /slowness/.test(await nbt('@e[tag=bm.trpp,limit=1]', 'active_effects')),
+       `bloo ${await nbt(PET, 'Pos')} tags ${await nbt(PET, 'Tags')} sit ${await nbt(PET, 'Sitting')} bkx ${await score('bm.bkx', PET)} bkrc ${await score('bm.bkrc', PET)} ksg ${await score('bm.ksg', PET)} husk ${await nbt('@e[tag=bm.trpp,limit=1]', 'Pos')}`);
     await run(`${O}kill @e[tag=bm.trpz]`); await cd('rc', 900); await run(`${O}tp ${PET} ${X + 1.5} ${Y + 1} ${Z + 0.5}`); await run('effect clear TestRat'); await run('effect give TestRat minecraft:resistance 900 4 true');
     await zom(3, 2, 'bm.trpb'); await zom(3, -2, 'bm.trpb'); await run(`${O}execute at ${PET} run tp @e[tag=bm.trpb] ~3 ~ ~1`); await cd('bc', 0);
     ok('the FERAL ROAR - two foes near: they cower (Weakness II)', await wait(6000, async () => (await cnt('@e[tag=bm.trpb,nbt={active_effects:[{id:"minecraft:weakness",amplifier:1b}]}]')) >= 1));

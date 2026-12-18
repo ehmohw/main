@@ -120,7 +120,8 @@ const res = []; const ONLY = process.argv[2] ? new RegExp(process.argv[2]) : nul
     A.cmd('trigger bm.act set 8301'); await sleep(600);
     ok('Wait here: he sits', /1b/.test(await run(`${O}data get entity @e[type=minecraft:cat,tag=bm.pmpet,limit=1] Sitting`)));
     await run('scoreboard players set TestRat bm.menu 970'); A.cmd('trigger bm.act set 8309'); await sleep(700);
-    ok('Send him home: gone, model and all', (await count('@e[type=minecraft:cat,tag=bm.pmpet]')) === 0 && (await count('@e[type=minecraft:item_display,tag=bm.pmd]')) === 0);
+    let hc = 1, hd = 1; for (let i = 0; i < 20 && (hc || hd); i++) { hc = await count('@e[type=minecraft:cat,tag=bm.pmpet]'); hd = await count('@e[type=minecraft:item_display,tag=bm.pmd]'); if (hc || hd) await sleep(300); }   // (he fades out on his way)
+    ok('Send him home: gone, model and all', hc === 0 && hd === 0, `cats ${hc} parts ${hd}`);
     // put the card away: he goes home by himself
     A.use(); await sleep(400); A.release(); await sleep(1500);
     await run('item replace entity TestRat hotbar.1 with minecraft:air'); await sleep(4500);

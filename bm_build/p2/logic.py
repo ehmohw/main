@@ -97,7 +97,7 @@ def generate(G, builds):
                                'setblock ~ ~ ~ minecraft:waxed_copper_bulb[lit=true,powered=false]'])
     fn('p2/util/locked', [title('@a[distance=..6]', 'actionbar', T('The mechanism is locked. Something earlier in this place must be solved first.', 'gray', italic=True)),
                           'playsound minecraft:block.iron_trapdoor.close block @a[distance=..8] ~ ~ ~ 0.6 0.6'])
-    fn('p2/util/vanish', ['particle minecraft:large_smoke ~ ~1 ~ 0.4 0.6 0.4 0.02 15', 'tp @s ~ -400 ~'])
+    fn('p2/util/vanish', ['particle minecraft:large_smoke ~ ~1 ~ 0.4 0.6 0.4 0.02 15', 'tp @s ~ -400 ~', 'kill @s'])   # (3.4p: and gone - one stuck at 150 s could be tough or invulnerable, and outlast the void; its drops fall below the world)
 
     for d, B in builds.items():
         cfg, fl = D[d], FLAVOR[d]
@@ -427,7 +427,11 @@ def generate(G, builds):
                         tot = el + pl
                         first, more = min(tot, nsp), max(0, tot - nsp)
                         spawn = [f'execute as {el_sel(d, n, "wsp", R, f",sort=random,limit={first}")} at @s run function bm:p2/{d}/pz{n}_sp{k}'] if first else []
-                        spawn += [f'execute as {el_sel(d, n, "wsp", R, f",sort=random,limit={more}")} at @s run function bm:p2/{d}/pz{n}_one{k}'] if more else []
+                        # (the rest in rounds of at most one per spawn point: one `limit=` over the points can't pick a point twice, and
+                        #  capped a wave at twice their number - 12 for the Undercrown's 13 and 15, 3.4p)
+                        while more > 0 and nsp:
+                            c = min(more, nsp); more -= c
+                            spawn += [f'execute as {el_sel(d, n, "wsp", R, f",sort=random,limit={c}")} at @s run function bm:p2/{d}/pz{n}_one{k}']
                         spawn += [f'execute unless entity {el_sel(d, n, "wsp", R)} at @a[distance=..{R},gamemode=!spectator,sort=random,limit=1] run function bm:p2/{d}/pz{n}_sp{k}'] + \
                                  [f'execute unless entity {el_sel(d, n, "wsp", R)} at @a[distance=..{R},gamemode=!spectator,sort=random,limit=1] run function bm:p2/{d}/pz{n}_one{k}'] * (tot - 1)
                         spawn += [f'tag @e[tag={wm},tag=bm.wnew,sort=random,limit={el}] add {mix["tag"]}',

@@ -1143,7 +1143,7 @@ def gen_loops(second_mob_lines):
     # (2.58: a boss with Resistance could survive the void for ever - and blocked its own respawn: now it's removed outright)
     fn('despawn_far', ['tp @s ~ -400 ~', 'kill @s'])
     second = ['scoreboard players reset @a bm.csnd'] + list(second_mob_lines) + [
-        'execute as @e[tag=bm.tiered,tag=!bm.hhm,tag=!bm.salboss,tag=!bm.monstrosity,tag=!bm.herald] at @s unless dimension bm:gutter unless entity @a[distance=..100] run function bm:despawn_far',     # (2.64: never the heist's own - a knocked-out crew left the vault boss to vanish, an instant win)
+        'execute as @e[tag=bm.tiered,tag=!bm.hhm,tag=!bm.salboss,tag=!bm.monstrosity,tag=!bm.herald,tag=!bm.dgmob] at @s unless dimension bm:gutter unless entity @a[distance=..100] run function bm:despawn_far',   # (3.4p: never a dungeon's own - its room keeps and clears them: a Dread wave went with you out of the room)     # (2.64: never the heist's own - a knocked-out crew left the vault boss to vanish, an instant win)
         # (2.82c) the Blood Moon's bosses come from a monster's spawn, anywhere up to 128 blocks off: at 100 the sweep took them the
         #  second they rose (the Arachno-Lantern "died" on the spot; a natural Monstrosity was never seen). They go at 160.
         # (3.0g, the owner: "it still immediately died when it naturally spawned") the Arachno-Lantern stays till the Blood Moon ends
@@ -1665,6 +1665,7 @@ def build(out_dir):
     print('3.4o honours kept by the Companion: %d followers, %d faint timers, regalia %d' % __import__('modhonours').apply(sys.modules[__name__]))
     print('3.4o display cases\' turning kept by the Companion: %d of 3' % __import__('modcases').apply(sys.modules[__name__]))
     print('3.4o looks kept by the Companion: %d auras, %d sparkles' % __import__('modlooks').apply(sys.modules[__name__]))
+    print('3.4p leaps hold their move to the landing: %d moves' % __import__('leaphold').apply(sys.modules[__name__]))
     print('3.4p follow rules kept by the Companion: %d followers (%d left to the pack)' % __import__('modfollow').apply(sys.modules[__name__]))
     print('3.4n loop lines that wait for their entities: %d lines, %d tags (#<tag> bm.mtag)' % __import__('modtags').apply(sys.modules[__name__]))
     print('3.4n loop lines that wait for their item: %d lines, %d items (#<id> bm.mitem)' % __import__('moditems').apply(sys.modules[__name__]))
