@@ -10,6 +10,10 @@ Everything lives in `bm_build/`.
 - **Package:** `python3 package.py`, which writes `dist/BlackMarket_DP.zip` and `dist/BlackMarket_RP.zip`.
 - **Sending a package (the owner's rule):** always send it as ONE zipped folder (`dist/BlackMarket_<version>.zip`, holding the DP zip, the RP zip and
   the Companion jar), never the bare jar: a zip is what downloads cleanly.
+- **Dropping the DP zip (the owner's wish):** once the datapack is redundant, leave `BlackMarket_DP.zip` out of the package.
+  It isn't yet: the Companion still calls the pack's functions for every moment, and the pack is the fallback when the mod is
+  removed. The jar already carries the DP (`PackInstaller` writes it into each world's datapacks folder), so the separate zip
+  is only for playing without the mod. When that's no longer needed, check with the owner, then drop it from `package.py`'s bundle.
 - **Version:** `VERSION2` in `gen_dp.py`. Bump the letter for every package sent, and give it a README section.
 
 ## The Companion mod: retiring the datapack (the owner's rule)
