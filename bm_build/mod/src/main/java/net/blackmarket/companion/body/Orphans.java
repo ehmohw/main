@@ -1,0 +1,133 @@
+package net.blackmarket.companion.body;
+
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.functions.CommandFunction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.ServerFunctionManager;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.scores.Objective;
+import net.minecraft.world.scores.ScoreHolder;
+import net.minecraft.world.scores.Scoreboard;
+
+import java.io.Reader;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Set;
+
+/**
+ * 3.4q: ORPHANED HOSTS (the pack's half: modorph.py). Once a second each follower host asks whether its head part is still with it
+ * (its tags, its id, within reach); three seconds without and the bare host is dropped. Here that's counted in Java on the pack's
+ * own score (bm.orph), and the pack's p173/orph/drop runs, as the host and at it, for the drop. A host without an id is left to
+ * the pack's own function. #orphans bm.mod 1 tells the pack's lines to stand down; #noorphans 1 hands them back (A/B).
+ */
+public final class Orphans {
+	private Orphans() {}
+
+	static final class Part { EntityType<?> type; String[] tags; int r; }
+	static final class Host { String k, tag; EntityType<?> type; Part[] parts; CommandFunction<CommandSourceStack> own; }
+	static List<Host> hosts = List.of();
+	static CommandFunction<CommandSourceStack> drop;
+
+	static void load(MinecraftServer s) {
+		List<Host> hs = new ArrayList<>();
+		CommandFunction<CommandSourceStack> d = null;
+		var res = s.getResourceManager().getResource(Identifier.fromNamespaceAndPath("bm", "mod/orphans.json"));
+		if (res.isPresent()) {
+			try (Reader r = res.get().openAsReader()) {
+				JsonObject root = JsonParser.parseReader(r).getAsJsonObject();
+				d = Faces.fn(s, root.get("drop").getAsString());
+				if (d == null) throw new IllegalStateException("the drop function is missing");
+				for (JsonElement el : root.getAsJsonArray("hosts")) {
+					JsonObject o = el.getAsJsonObject();
+					Host h = new Host();
+					h.k = o.get("k").getAsString(); h.tag = o.get("tag").getAsString();
+					h.type = BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.parse(o.get("type").getAsString()));
+					h.own = Faces.fn(s, "bm:p173/orph/" + h.k);
+					if (h.own == null) throw new IllegalStateException("an orphan check is missing for " + h.k);
+					List<Part> ps = new ArrayList<>();
+					for (JsonElement q : o.getAsJsonArray("parts")) {
+						JsonObject p = q.getAsJsonObject();
+						Part x = new Part();
+						x.type = BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.parse(p.get("type").getAsString()));
+						x.tags = p.getAsJsonArray("tags").asList().stream().map(JsonElement::getAsString).toArray(String[]::new);
+						x.r = p.get("r").getAsInt();
+						ps.add(x);
+					}
+					h.parts = ps.toArray(Part[]::new);
+					hs.add(h);
+				}
+			} catch (Exception ex) {
+				net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: the orphan checks didn't load, the pack keeps them: {}", ex.toString());
+				hs.clear(); d = null;
+			}
+		}
+		hosts = hs; drop = d;
+		net.blackmarket.companion.BMCompanion.LOG.info("Black Market: {} orphan checks kept by the Companion", hs.size());
+	}
+
+	public static void init() {
+		ServerLifecycleEvents.SERVER_STARTED.register(Orphans::load);
+		ServerLifecycleEvents.END_DATA_PACK_RELOAD.register((s, rm, ok) -> load(s));
+		ServerLifecycleEvents.SERVER_STOPPED.register(s -> { hosts = List.of(); drop = null; });
+		ServerTickEvents.START_SERVER_TICK.register(Orphans::tick);       // (after Present: its sets are current)
+	}
+
+	static final ScoreHolder ORPHANS = ScoreHolder.forNameOnly("#orphans");
+	static Scoreboard sb;
+	static Objective pid, orph;
+
+	static void tick(MinecraftServer s) {
+		if (hosts.isEmpty()) return;
+		sb = s.getScoreboard();
+		Objective mod = sb.getObjective("bm.mod");
+		if (mod == null) return;
+		pid = sb.getObjective("bm.pid"); orph = sb.getObjective("bm.orph");
+		boolean on = pid != null && orph != null && drop != null && !Glue.flag(s, "#noorphans");
+		Faces.sb = sb;
+		Faces.set(ORPHANS, mod, on ? 1 : 0);
+		if (!on || s.getTickCount() % 20 != 0) return;
+		CommandSourceStack base = s.getFunctions().getGameLoopSender();
+		for (Host h : hosts) {
+			Set<Entity> set = Present.entities(h.tag);
+			if (set == null || set.isEmpty()) continue;
+			for (Entity e : set.toArray(Entity[]::new)) {
+				if (e.isRemoved() || e.getType() != h.type || !(e.level() instanceof ServerLevel lvl)) continue;
+				try { one(h, e, lvl, base); }
+				catch (Exception ex) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: an orphan check failed ({})", h.k, ex); }
+			}
+		}
+	}
+
+	static void one(Host h, Entity e, ServerLevel lvl, CommandSourceStack base) {
+		Integer me = Faces.get(e, pid);
+		if (me == null) { ServerFunctionManager.execute(h.own, Faces.at(base, e, lvl)); return; }   // (the pack's own, exactly)
+		if (has(h, e, lvl, me)) { Faces.set(e, orph, 0); return; }
+		int n = Faces.get0(e, orph) + 1;
+		Faces.set(e, orph, n);
+		if (n >= 3) ServerFunctionManager.execute(drop, Faces.at(base, e, lvl));
+	}
+
+	static boolean has(Host h, Entity e, ServerLevel lvl, int me) {
+		for (Part p : h.parts) {
+			Set<Entity> them = Present.entities(p.tags[0]);
+			if (them == null) continue;
+			outer:
+			for (Entity d : them) {
+				if (d.isRemoved() || d.getType() != p.type || d.level() != lvl || d.distanceToSqr(e) > (double) p.r * p.r) continue;
+				for (String t : p.tags) if (!d.entityTags().contains(t)) continue outer;
+				Integer v = Faces.get(d, pid);
+				if (v != null && v == me) return true;
+			}
+		}
+		return false;
+	}
+}

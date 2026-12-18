@@ -45,7 +45,7 @@ removed** (with some features missing):
   `#X bm.mdrop` (`moddrops.py`, `body/Dropped`), and the new-mob rolls (`@e[type=K,tag=!bm.seen]`) `#K bm.mseen` (`modseen.py`,
   `body/Unseen`); t465. Since 3.4o the entity gate covers every function's lines (not load, not the
   button routers).
-  Seven systems are worked out in Java on the pack's own scores, calling the pack's functions only for the moments:
+  Ten systems are worked out in Java on the pack's own scores, calling the pack's functions only for the moments:
   - faces (`modfaces.py`, `body/Faces`, t462);
   - the Partner Wheel's carry tags (`p179/carry`, `body/Wheel`);
   - Ava's honours, the Champion's regalia and the Tide's Haste (`modhonours.py`, `body/Honours`);
@@ -54,8 +54,15 @@ removed** (with some features missing):
   - followers' follow rules: owner gone or stopped, tickets, too far, item away (`modfollow.py`, `body/Follow`, t464).
   - pairs and Champion strikes (`modpairs.py`, `body/Pairs`, t466): Java skips the seconds they'd do nothing (no partner
     near, cooldown running, no hostile) and counts `bm.prcd` down; the pack's `p188/<w>` / `p226/sec/<w>` runs for the rest.
+  - the Champion's regalia (`modregalia.py`, `body/Regalia`, t467): the whole mark-keep-sweep block (pieces kept, aura tags,
+    the ability cooldown); `p205/sec/<w>` runs only to put a piece or use the ability. Pieces are copied onto their bones at
+    the tick's END, after Places and the glue (`Honours.afterBones`), or they trail a step behind.
+  - orphaned hosts (`modorph.py`, `body/Orphans`, t467): `bm.orph` counted in Java, `p173/orph/drop` for the drop. The
+    fire-salve lines wait on `#bm.gvfire bm.mtag`.
+  - golden dolls' gifts (`moddolls.py`, `body/Dolls`, t467): run only with a player within 32 blocks; gifts that touch mobs stay
+    with the pack.
   A/B switches on `bm.mod`: `#nogate 1` (every gated line runs), `#nodims 1` (the dimension lines back to the loops),
-  `#noplace 1` (the pack places parts), and `#noface`, `#nowheel`, `#nohonour`, `#nocase`, `#nolooks`, `#nofollow`, `#nopairs`, `#nostrikes` for the seven above.
+  `#noplace 1` (the pack places parts), and `#noface`, `#nowheel`, `#nohonour`, `#nocase`, `#nolooks`, `#nofollow`, `#nopairs`, `#nostrikes`, `#noregalia`, `#noorphans`, `#nodolls` for the ten above.
 
 ## Menu buttons: read `bm_build/BUTTON_CODES.md` first
 

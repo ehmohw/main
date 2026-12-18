@@ -1,5 +1,6 @@
 package net.blackmarket.companion.body;
 
+import net.minecraft.server.MinecraftServer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.world.entity.Display;
 import net.minecraft.world.phys.Vec3;
@@ -50,6 +51,13 @@ public final class Glue {
 		Places.init();
 		ServerTickEvents.END_SERVER_TICK.register(s -> {
 			Places.run(s);
+			glue(s);
+			Honours.afterBones(s);                                // (3.4q: the regalia onto the bones where they end the tick)
+		});
+	}
+
+	static void glue(MinecraftServer s) {
+		{
 			if (off(s)) return;
 			for (Bodies.Body b : Bodies.all()) {
 				var h = b.host;
@@ -64,6 +72,6 @@ public final class Glue {
 					d.setPos(to.x, to.y, to.z);
 				}
 			}
-		});
+		}
 	}
 }

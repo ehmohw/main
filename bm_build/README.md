@@ -21,6 +21,21 @@ New structures only generate in **chunks that haven't been explored yet**. Fly o
 
 Without the resource pack, the tokens, keys, hats and rats show as missing textures. Everything still works.
 
+## New in 3.4q: the Companion runs much of the pack, followers walk in, and fixes
+
+- **The Companion runs much of the datapack's work, so the server does less.** Part placing, clicks, faces, the follow rules, honours, display cases, auras, pairs, Champion strikes and regalia, golden dolls' gifts and more are now worked out in the mod. A tick takes about half the time it did. Without the mod everything still works the old way; remove it and the world keeps running on the datapack.
+- **Called followers walk in** (with the Companion): they appear on solid ground a few strides behind you and run to you, instead of popping up beside you.
+- **Follower bodies hold together** (with the Companion): parts move with their follower every tick, so bodies no longer slide or trail while running.
+- **Champion regalia stays exactly on its follower** while they walk (with the Companion it trailed a step behind).
+- **The Hollow Gate is built of real blocks** (deepslate and crying obsidian). Breaking it drops the gate and its emblems.
+- **Followers called in a costume wear it again** (Leo, Democratus, Celi, Apophiss and Tullius came out in their plain look).
+- **Calling a follower right after sending another home** no longer makes the new one vanish.
+- **Emma's Ethereal strike never targets Wilfrey.**
+- **Signature leaps land on their target** (Bloo's pounce was cut short mid-air).
+- **Undercrown waves are their full size** (they were capped at 12 foes), **a Dread wave stays put** when you step out of its room, and the last stragglers of a wave are always cleared.
+- **Mobs the pack summons** (Leo's drowned and others) no longer roll random diamond gear.
+- **A world opens even with both the pack and the mod removed.** Invisible hosts show as their plain mob within a minute, and followers go home when the server stops.
+
 ## New in 3.4l: Ava's Tide Conch, forms off with powers kept, and a batch of fixes
 
 - **The Tide Conch: Queen Ava's Honours anywhere.** Bring your Ava, Emma and Queen Pearl home to the Underwater Kingdom together, and Ava gives you her conch. Use it anywhere to open her Honours for any follower you've met, whether they're out or not, at the Font's usual prices. Lost it? The Font gives you another.

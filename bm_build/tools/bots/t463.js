@@ -81,14 +81,16 @@ const res = [];
 
     // ================================================================ REGALIA
     await run(`${O}summon minecraft:item_display ${X + 3.5} ${Y + 1.5} ${Z + 3.5} {Tags:["bm.t463b","bm.t463"],Rotation:[90f,0f],transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0.3f,0f],scale:[1f,1f,1f]},item:{id:"minecraft:stone",count:1}}`);
-    await run(`${O}summon minecraft:item_display ${X + 6.5} ${Y + 1.5} ${Z + 3.5} {Tags:["bm.chp","bm.t463"],item:{id:"minecraft:gold_nugget",count:1,components:{"minecraft:custom_data":{a:"bm.t463b"}}}}`);
+    // (a piece no Champion keeps is swept within a second (the pack's own rule, and the Companion's): set down again if it is)
     const PC = '@e[type=minecraft:item_display,tag=bm.chp,tag=bm.t463,limit=1]', BN = '@e[type=minecraft:item_display,tag=bm.t463b,limit=1]';
-    ok(tag + 'a Champion\'s piece rides its bone: on it, facing its way', await wait(2000, async () => (await num(`data get entity ${PC} Pos[0]`)) === X + 3.5 && (await num(`data get entity ${PC} Rotation[0]`)) === 90),
+    const piece = async () => { if (!(await cnt(PC))) { await run(`${O}summon minecraft:item_display ${X + 6.5} ${Y + 1.5} ${Z + 3.5} {Tags:["bm.chp","bm.t463"],item:{id:"minecraft:gold_nugget",count:1,components:{"minecraft:custom_data":{a:"bm.t463b"}}}}`); await sleep(150); } };
+    await piece();
+    ok(tag + 'a Champion\'s piece rides its bone: on it, facing its way', await wait(3000, async () => (await piece(), await num(`data get entity ${PC} Pos[0]`)) === X + 3.5 && (await num(`data get entity ${PC} Rotation[0]`)) === 90),
        `${await num(`data get entity ${PC} Pos[0]`)} ${await num(`data get entity ${PC} Rotation[0]`)}`);
-    ok(tag + '...its transformation copied from the bone', await wait(2000, async () => Math.abs((await num(`data get entity ${PC} transformation.translation[1]`)) - 0.3) < 0.01));
+    ok(tag + '...its transformation copied from the bone', await wait(3000, async () => (await piece(), Math.abs((await num(`data get entity ${PC} transformation.translation[1]`)) - 0.3) < 0.01)));
     await run(`${O}tp ${BN} ${X + 2.5} ${Y + 1.5} ${Z + 1.5}`); await run(`${O}data merge entity ${BN} {transformation:{translation:[0f,0.7f,0f]}}`);
-    ok(tag + '...the bone moved and posed: the piece keeps up', await wait(2000, async () => (await num(`data get entity ${PC} Pos[2]`)) === Z + 1.5 && Math.abs((await num(`data get entity ${PC} transformation.translation[1]`)) - 0.7) < 0.01));
-    await run(`${O}kill ${BN}`);
+    ok(tag + '...the bone moved and posed: the piece keeps up', await wait(3000, async () => (await piece(), await num(`data get entity ${PC} Pos[2]`)) === Z + 1.5 && Math.abs((await num(`data get entity ${PC} transformation.translation[1]`)) - 0.7) < 0.01));
+    await piece(); await run(`${O}kill ${BN}`);
     ok(tag + '...the bone gone: the piece gone', await wait(2000, async () => (await cnt(PC)) === 0));
 
     // ================================================================ CASES

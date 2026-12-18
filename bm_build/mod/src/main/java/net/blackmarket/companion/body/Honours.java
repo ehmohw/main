@@ -91,7 +91,6 @@ public final class Honours {
 		set(HON, mod, on ? 1 : 0);
 		if (!on) return;
 		try { keep(s); } catch (Exception e) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: honours failed", e); }
-		try { if (regalia) regalia(); } catch (Exception e) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: regalia failed", e); }
 		try { haste(s); } catch (Exception e) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: the Tide's Haste failed", e); }
 	}
 
@@ -127,6 +126,12 @@ public final class Honours {
 				ServerFunctionManager.execute(apply, base.withEntity(e).withLevel(lvl).withPosition(e.position()).withRotation(e.getRotationVector()));
 			}
 		}
+	}
+
+	/** at the tick's end, after the bones are placed and glued (Glue): the regalia onto them, so a piece never trails its bone */
+	static void afterBones(MinecraftServer s) {
+		if (!regalia || sb == null || Glue.flag(s, "#nohonour")) return;
+		try { regalia(); } catch (Exception e) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: regalia failed", e); }
 	}
 
 	/** the Champion's regalia onto the bone each piece is worn on */

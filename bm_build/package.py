@@ -28,7 +28,10 @@ for _pk in ('BlackMarket_DP', 'BlackMarket_RP'):
     assert int(open(_st).read()) == _n, f'{_pk}: {_n} files, but the build finished with {open(_st).read()} - rebuild'
 # 2.21: one pack - the full build (dungeons included) is the release
 os.makedirs(dist, exist_ok=True)
-for f in os.listdir(dist): os.remove(os.path.join(dist, f))
+for f in os.listdir(dist):
+    _p = os.path.join(dist, f)
+    if not os.path.isdir(_p): os.remove(_p)
+    elif f.startswith('BlackMarket_'): shutil.rmtree(_p)          # (an earlier send's bundle folder; other folders - music - stay)
 zipdir(root + '/out_p2/BlackMarket_DP', dist + '/BlackMarket_DP.zip', [(root + '/README.md', 'README.md'), (root + '/README_PHASE2.md', 'README_DUNGEONS.md')])
 zipdir(root + '/out_p2/BlackMarket_RP', dist + '/BlackMarket_RP.zip')
 with zipfile.ZipFile(dist + '/BlackMarket_source.zip', 'w') as z:
@@ -59,4 +62,11 @@ if os.environ.get('BM_NO_MOD') != '1':
     assert _r.returncode == 0, 'the companion mod did not build:\n' + _r.stdout[-3000:] + _r.stderr[-3000:]
     shutil.copy(f'{root}/mod/build/libs/bmcompanion-{_ver}.jar', f'{dist}/BlackMarket_Companion-{_ver}.jar')
     print(f'BlackMarket_Companion-{_ver}.jar  {os.path.getsize(dist + f"/BlackMarket_Companion-{_ver}.jar") // 1048576} MB')
+    # (the owner's rule: ONE zipped folder - the DP zip, the RP zip and the Companion jar - never the bare jar)
+    _b = f'{dist}/BlackMarket_{_ver}'
+    os.makedirs(_b, exist_ok=True)
+    for _f in ('BlackMarket_DP.zip', 'BlackMarket_RP.zip', f'BlackMarket_Companion-{_ver}.jar'): shutil.copy(f'{dist}/{_f}', f'{_b}/{_f}')
+    with zipfile.ZipFile(_b + '.zip', 'w', zipfile.ZIP_STORED) as _z:
+        for _f in sorted(os.listdir(_b)): _z.write(f'{_b}/{_f}', f'BlackMarket_{_ver}/{_f}')
+    print(f'BlackMarket_{_ver}.zip  {os.path.getsize(_b + ".zip") // 1048576} MB (send this one)')
 print(open(dist + '/SHA1.txt').read())

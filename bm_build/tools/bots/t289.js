@@ -3,7 +3,7 @@
 // seconds the Champion vanishes - every part of their model gone - comes back at the zombie, and lands one blow of REND straight
 // through the armour: 14 x Might V = 24.5 off its health, armour or no armour. Then they're whole again, free to move.
 // King Omega (Ghastly Lunge: out of the ground), Cecil (Shadow Veil), Emma (a cat), KillerWatt, the Frog (no "by" tag of his own).
-// (2.95e) not everyone vanishes: Emma (Axe Roll - up in a somersault, the axe slammed down), Bender (Savage Maul - claws, then up on its head, chomping) and Leo (Shield Bash - stunned, then
+// (2.95e) not everyone vanishes: Emma (Axe Roll, in her Ethereal Form since 3.0g - up in a somersault, the axe slammed down), Bender (Savage Maul - claws, then up on its head, chomping) and Leo (Shield Bash - stunned, then
 // the trident three times) go in where you can see them, every part of them in sight, the same 24.5 split over several blows.
 // ALL=1: every follower, the same way (Wilfrey's conquests staged by rcon); Bloo, Bones, Democratus, the Chef and Tullius assault too.
 // (the Champion's other blow is held off for the test - rcon - so every drop in health is told apart)
@@ -72,7 +72,10 @@ const res = [];
   };
   const assault = async (w, nm, H, typ) => {
     let hp = 200, drops = [], seen = 0, hidMax = 0, stun = false, up = 0; const t0 = Date.now();
+    // (3.0g: Emma's Axe Roll comes only in her Ethereal Form - started here and kept up, as t350 stages it)
+    if (w === 'emma') await run(`${O}execute as ${H} at @s run function bm:p57/ascend`);
     while (Date.now() - t0 < 14000) {
+      if (w === 'emma') await run(`${O}scoreboard players set ${H} bm.eme 30`);
       const h = await num(`${O}data get entity @e[type=minecraft:zombie,tag=bm.t289foe,limit=1] Health`);
       const on = (await num(`${O}scoreboard players get ${H} bm.ksw`)) === 3 && (await num(`${O}scoreboard players get ${H} bm.ksg`)) >= 1;
       if (on) seen++;
@@ -85,7 +88,7 @@ const res = [];
     }
     const sum = drops.reduce((a, b) => a + b, 0);
     ok(`...${nm} doesn't vanish: the move plays out in plain sight, on their own poses (no part of them hidden)`, seen > 0 && hidMax === 0, `move ticks seen ${seen}, parts hidden ${hidMax}`);
-    ok(`...two or more blows straight through full diamond, 24.5 in all (14 x Might V, split; with a blow of their own the same moment, more)`, drops.length >= (w === 'emma' ? 1 : 2) && sum > 24 && sum < 42, `drops ${drops.join(', ')} = ${sum.toFixed(1)}`);
+    ok(`...two or more blows straight through full diamond, 24.5 in all (14 x Might V, split; with a blow of their own the same moment, more - Emma's ethereal blows, 14 each, land between)`, (w === 'emma' ? drops.some(d => d > 24 && d < 25) && sum < 80 : drops.length >= 2 && sum > 24 && sum < 42), `drops ${drops.join(', ')} = ${sum.toFixed(1)}`);
     if (w === 'leo') ok('...the shield bash stuns it first (slowed to a standstill, weakened)', stun);
     if (w === 'bender') ok('...and Bender up on its head, chomping', up > Y + 1.9, `highest ${up.toFixed(2)}`);
     if (w === 'emma') ok('...and Emma up in the air for her roll (a block and more) before the slam', up > Y + 2.2, `highest ${up.toFixed(2)}`);

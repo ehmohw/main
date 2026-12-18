@@ -277,7 +277,7 @@ if PHASE2:
     R297.lore()
 
 OUT = None
-VERSION2 = 'v3.4l'                               # (the phase-2 version: the load message, pack.mcmeta, BUTTON_CODES.md)
+VERSION2 = 'v3.4q'                               # (the phase-2 version: the load message, pack.mcmeta, BUTTON_CODES.md)
 FUNCS = {}
 
 
@@ -1667,6 +1667,9 @@ def build(out_dir):
     print('3.4o looks kept by the Companion: %d auras, %d sparkles' % __import__('modlooks').apply(sys.modules[__name__]))
     print('3.4p leaps hold their move to the landing: %d moves' % __import__('leaphold').apply(sys.modules[__name__]))
     print('3.4p follow rules kept by the Companion: %d followers (%d left to the pack)' % __import__('modfollow').apply(sys.modules[__name__]))
+    print('3.4q golden dolls\' gifts wait for someone near: %d dolls (%d left to the pack)' % __import__('moddolls').apply(sys.modules[__name__]))
+    print('3.4q orphan checks kept by the Companion: %d hosts (%d left to the pack); %d fire-salve lines wait for a bm.gvfire player' % __import__('modorph').apply(sys.modules[__name__]))
+    print('3.4q the Champion\'s regalia kept by the Companion: %d Champions, %d pieces' % __import__('modregalia').apply(sys.modules[__name__]))
     print('3.4p pairs and Champion strikes kept by the Companion: %d pair checks, %d strikes (%d left to the pack)' % __import__('modpairs').apply(sys.modules[__name__]))
     print('3.4n loop lines that wait for their entities: %d lines, %d tags (#<tag> bm.mtag)' % __import__('modtags').apply(sys.modules[__name__]))
     print('3.4p new-mob rolls that wait for a new mob: %d lines, %d kinds (#<kind> bm.mseen)' % __import__('modseen').apply(sys.modules[__name__]))
