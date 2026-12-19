@@ -83,6 +83,7 @@ def key(path):
     return re.split(r'[.\[{]', path, 1)[0]
 swrites, sreads = set(), defaultdict(set)
 for f, s in texts.items():
+    if f.endswith('/bm/mod/ticks.json'): continue      # (3.4s: the clock's source lines, kept for the checkers; checked as mod/ft)
     for l in s.splitlines():
         for st, p in re.findall(r'data (?:modify|merge|remove) storage (\S+) (\S+)', l): swrites.add((st, key(p)))
         for st, p in re.findall(r'store (?:result|success) storage (\S+) (\S+)', l): swrites.add((st, key(p)))
@@ -99,9 +100,9 @@ for (st, k), where in sorted(sreads.items()):
 # ---------------------------------------------------------------- 4. items
 defined = {os.path.basename(f)[:-5] for f in glob.glob(f'{DATA}/bm/loot_table/items/*.json')}     # (every item has its give table)
 if defined:
-    for f, s in texts.items():
+    for f, s in texts.items():          # (3.4s: loop/second's retired-item sweeps live in the clock now: bm/mod, mod/ft)
         for iid in set(re.findall(r'custom_data[^{]*\{\s*bm\s*:\s*\\?"([a-z0-9_]+)\\?"', s)):
-            if iid not in defined and '/retire/' not in f and 'loop/second' not in f: errs.append(f'ITEM {iid}: tested in {os.path.relpath(f, DATA)} but no such item')
+            if iid not in defined and '/retire/' not in f and 'loop/second' not in f and '/bm/mod/' not in f and '/mod/ft/' not in f: errs.append(f'ITEM {iid}: tested in {os.path.relpath(f, DATA)} but no such item')
 
 # ---------------------------------------------------------------- 5. dead functions
 defs = {os.path.relpath(f, FN)[:-len('.mcfunction')] for f in glob.glob(FN + '**/*.mcfunction', recursive=True)}

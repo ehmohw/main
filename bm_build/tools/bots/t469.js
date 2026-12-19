@@ -1,11 +1,12 @@
-// t469 (3.4s): THE FOLLOWERS' PER-TICK FUNCTIONS, run by the Companion (modtick.py / body/Ticks) - as a regular (non-op) player.
-// KillerWatt called with his spark (the item used as an item); rcon only sets the stage (a floor, the debug switches, KillerWatt
-// moved) and reads scores, positions and the pack's files:
-//   tables    ticks.json loaded (hosts, programs); the pack's tick no longer runs any of those functions itself
-//   runs      KillerWatt out: his frame count (bm.kxf, added to each tick by his tick function) climbs about 20 a second
+// t469 (3.4s): THE PACK'S CLOCK, run by the Companion (modtick.py / body/Ticks) - as a regular (non-op) player. KillerWatt called
+// with his spark (the item used as an item); rcon only sets the stage (a floor, the debug switches, KillerWatt moved, falling
+// blocks) and reads scores, positions and the pack's files:
+//   tables    ticks.json loaded: the tick, zone tick and the three loops; the tick tag empty, no loop function left in the pack
+//   runs      KillerWatt out: his frame count (bm.kxf, added to each tick by his tick function, run in Java) climbs ~20 a second
 //   places    KillerWatt moved 5 blocks: his body (placed from his tick) is back on him within a second
-//   off       #noticks 1 (the debug switch): his count stops - nothing else runs his tick; back to 0, it climbs again
-//   A/B       #tickpack 1 (debug: the pack's own function run as each host instead of the compiled program): it still climbs
+//   second    the once-a-second loop runs: its count of falling blocks (#fbn bm.rng) sees three set down
+//   off       #noticks 1 (the debug switch): his count stops - nothing else runs the clock; back to 0, it climbs again
+//   A/B       #tickpack 1 (debug: the pack's own function run as each one instead of its program): it still climbs
 // The modded server only. Run: BM_PORT=25566 BM_RCON=25576 node t469.js
 const fs = require('fs'), path = require('path');
 const { bot, rcon, sleep, homeAll, cdObjectives } = require('./lib_resp');
@@ -21,11 +22,14 @@ const res = [];
   A.chats.length = 0; A.cmd('gamemode creative'); await sleep(500);
   ok('TestRat is a regular player', /unknown|incomplete/i.test(A.chats.join(' ')));
   if (!/has 1\b/.test(await run('scoreboard players get #present bm.mod'))) { console.log('FAIL the Companion is required - run on the modded server: BM_PORT=25566 BM_RCON=25576'); process.exit(1); }
-  ok(`the tables loaded: ${T.hosts.length} hosts, ${Object.keys(T.progs).length} programs`, T.hosts.length > 100 && T.hosts.every(h => T.progs[h.fn]));
-  const tick = fs.readFileSync(path.join(DP, 'function/tick.mcfunction'), 'utf8');
-  const left = T.hosts.filter(h => tick.includes(`run function ${h.fn}\n`) || tick.endsWith(`run function ${h.fn}`));
-  ok('...and the pack\'s tick no longer runs them', left.length === 0, left.map(h => h.fn).join(' '));
-  ok('KillerWatt\'s tick is one of them', T.hosts.some(h => h.fn === 'bm:p79/pet/tick' && h.tag === 'bm.kxpet'));
+  const G = Object.fromEntries(T.groups.map(g => [g.n, g]));
+  ok(`the tables loaded: ${T.groups.map(g => g.n).join(', ')}; ${Object.keys(T.progs).length} programs`,
+     ['tick', 'loop/fast', 'loop/second', 'loop/second_b'].every(n => G[n]) && G['loop/second'].every === 20 && G['loop/second_b'].phase === 10);
+  const tag = JSON.parse(fs.readFileSync(path.join(DP, '../minecraft/tags/function/tick.json'), 'utf8'));
+  ok('...the tick tag is empty, and the pack has no tick or loop function of its own', tag.values.length === 0 &&
+     ['tick', 'loop/fast', 'loop/second', 'loop/second_b'].every(n => !fs.existsSync(path.join(DP, `function/${n}.mcfunction`))));
+  const kwl = G.tick.prog.find(([c, a]) => a[0] === 'each' && a[1].tag === 'bm.kxpet');
+  ok('KillerWatt\'s tick is a loop of the clock, running his compiled program', !!kwl && kwl[1][1].body[0][1][0] === 'prog' && kwl[1][1].body[0][1][1] === 'bm:p79/pet/tick');
 
   const KW = '@e[type=minecraft:wolf,tag=bm.kxpet,limit=1]', BODY = '@e[type=minecraft:item_display,tag=bm.kxp_body,limit=1]';
   const cnt = async (sel) => { const m = (await run(`${O}execute if entity ${sel}`)).match(/count: (\d+)/i); return m ? +m[1] : 0; };
@@ -50,6 +54,11 @@ const res = [];
   await run(`${O}tp ${KW} ${X + 5.5} ${Y} ${Z + 0.5}`);
   const near = async () => /passed/i.test(await run(`${O}execute at ${KW} if entity @e[type=minecraft:item_display,tag=bm.kxp_body,distance=..2.5]`));
   ok('places: moved 5 blocks, his body is back on him', await wait(1500, near, 100));
+
+  for (let i = 0; i < 3; i++) await run(`${O}summon minecraft:falling_block ${X - 6 + i} ${Y + 2} ${Z - 6} {NoGravity:1b,BlockState:{Name:"minecraft:sand"},Time:-2000,Tags:["t469fb"]}`);
+  const fbn = async () => +(((await run('scoreboard players get #fbn bm.rng')).match(/has (-?\d+)/) || [0, -1])[1]);
+  ok('second: the once-a-second loop counts the falling blocks (#fbn bm.rng)', await wait(2500, async () => (await fbn()) >= 3), `${await fbn()}`);
+  await run(`${O}kill @e[type=minecraft:falling_block,tag=t469fb]`);
 
   await set('#noticks', 1); await sleep(200);
   [a, b] = await climb();

@@ -26,7 +26,8 @@ removed** (with the ported features missing):
   every line gated on the mod's absence (`if score #present bm.mod matches 0`, `unless score #<system> bm.mod matches 1`), the
   place functions' own placing lines, and the functions only those lines called. Cases the mod hands to the pack's function on
   purpose (a pair or gift it doesn't model) are calls, not fallbacks, and stay.
-- Test ported systems on the modded server, as a player. The plain server still runs what isn't ported yet.
+- Test ported systems on the modded server, as a player. Since 3.4s the plain server runs no clock (the Companion runs it), so
+  its tests only show what still works without the mod (items, menus, places), and the bare-vanilla checks.
 - **And the world must still open with BOTH removed** (a later Minecraft the pack and the mod never caught up with). Vanilla
   already keeps items (dropping only a pack enchantment, song or pattern) and turns pack paintings vanilla. What the pack and
   the mod add for it (outlive.py, `Park`, `Outlive`):
@@ -68,15 +69,20 @@ removed** (with the ported features missing):
   - follower bookkeeping (`modkeep.py`, `body/Keep`, t468): parts with no vehicle removed (or a head's follower faints), the
     fire salve shared, the Gutter's blood pools, the Partner Wheel's keep and lost, fainted followers coming back, model parts lit (`unlit`). The first
     port with no pack fallback at all: its loop lines are simply gone.
-  - the followers' (and their bosses') per-tick functions (`modtick.py`, `body/Ticks`, t469): `tick.mcfunction`'s
-    `execute as @e[type=T,tag=K] at @s run function bm:.../tick` lines are gone; each function is compiled into `ticks.json`
-    (score, tag and sit tests, score and tag actions, function calls done in Java; any other line becomes a one-line
-    `bm:mod/ft/<n>` run only when its leading tests pass). A function with a macro line or a `return` inside a raw line stays
-    with the pack. Ticks run at the tick's START, before `tick.mcfunction`; skip dying hosts (`isAlive`, not `isRemoved`).
+  - the pack's whole clock (`modtick.py`, `body/Ticks`, t469): `bm:tick`, `bm:zone/tick` and the three loops (`loop/fast`
+    every 5 ticks, `loop/second` every 20, `loop/second_b` 10 after it) are compiled, line by line and in order, into
+    `ticks.json` and run by the Companion at the tick's START; the tick tag is empty and the loops are no longer scheduled.
+    Score, tag, sit and player-near tests and score/tag actions run in Java; each `execute [..] as @e|@a[type,tag,scores,
+    limit=1] [..] at @s [..] run ..` line is a Java loop over the entities `Present` tracks (or the players), and a function
+    it calls runs as its compiled program; any other line is a one-line `bm:mod/ft/<n>` run once its leading tests hold (a
+    `return` inside one comes back through `#ftr bm.mod` and `bm:mod/fr/<n>`). Each group keeps its source lines (`src`) for
+    the checkers (`clocksrc.py`) and the tests (`tools/bots/clock.js`). Skip dying entities (`isAlive`, not `isRemoved`).
+    Without the Companion nothing runs the clock: the pack's items, menus and places are there, its living parts stand still.
   Debug switches on `bm.mod`: `#nogate 1` (every gated line runs); `#nodims`, `#noplace`, `#noface`, `#nowheel`, `#nohonour`,
   `#nocase`, `#nolooks`, `#nofollow`, `#nopairs`, `#nostrikes`, `#noregalia`, `#noorphans`, `#nodolls`, `#nokeep`, `#noticks` now just turn that
-  system OFF (since 3.4r there's no pack way to hand it back to). `#tickpack 1` (or the tag `bm.tickpack` on a host) runs the
-  pack's own tick function as each host instead of the compiled program: an A/B for a suspected compile bug.
+  system OFF (since 3.4r there's no pack way to hand it back to); `#noticks 1` stops the whole clock. `#tickpack 1` (or the tag
+  `bm.tickpack` on an entity) runs the pack's own function as each entity instead of its compiled program: an A/B for a
+  suspected compile bug.
 
 ## Menu buttons: read `bm_build/BUTTON_CODES.md` first
 

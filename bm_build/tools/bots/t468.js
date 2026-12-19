@@ -26,7 +26,7 @@ const res = [];
   if (!/has 1\b/.test(await run('scoreboard players get #present bm.mod'))) { console.log('FAIL the Companion is required - run on the modded server: BM_PORT=25566 BM_RCON=25576'); process.exit(1); }
   ok(`the tables loaded: ${K.unridden.length} unridden, ${K.salve.length} salve, ${K.blood.length} blood, ${K.wheel.length} wheel, ${K.back.length} come-backs`,
      K.unridden.length > 50 && K.salve.length > 50 && K.blood.length > 50 && K.wheel.length > 50 && K.back.length > 50 && K.unlit.length > 40);
-  const loop = fs.readFileSync(path.join(__dirname, '../../out_p2/BlackMarket_DP/data/bm/function/loop/second.mcfunction'), 'utf8');
+  const loop = (JSON.parse(fs.readFileSync(path.join(__dirname, '../../out_p2/BlackMarket_DP/data/bm/mod/ticks.json'), 'utf8')).groups.find(g => g.n === 'loop/second') || { src: [] }).src.join('\n');   // (3.4s: the clock is the Companion's)
   ok('...and the pack\'s loop no longer runs them', !/(frog|p41)\/has_vehicle|salve_owner|blood_pet|p179\/k\/(seen|lost)|ar\/back_|\/unlit$/m.test(loop));
   const W = K.wheel.find(w => w.tag === 'bm.emmapet'), B = K.back.find(b => b.cd === 'bm.emcd');
   ok('Emma has a wheel slot and a come-back', !!W && !!B, `${W && W.obj} ${B && B.tag}`);

@@ -23,7 +23,9 @@ module.exports = async function run(C) {
   const entOf = async (sel) => { const u = await uuidOf(sel); return Object.values(A.ents).find(e => e.objectUUID === u); };
   const use = async (slot, sneak = false) => { A.slot(slot); await sleep(250); if (sneak) { A.input({ shift: true }); await sleep(200); } A.use(); await sleep(400); A.release(); if (sneak) { A.input({}); await sleep(150); } };
   const hold = async (slot, ms = 1600) => { A.slot(slot); await sleep(250); A.use(); await sleep(ms); A.release(); await sleep(400); };
-  const sneakMenu = async (slot) => { const n0 = A.dialogN.length; await use(slot, true); await wait(3000, async () => A.dialogN.length > n0); return A.dialogN.length > n0; };
+  const gvhc = async () => +(((await run('scoreboard players get TestRat bm.gvhc')).match(/has (-?\d+)/) || [0, 0])[1]);
+  const sneakMenu = async (slot) => { await wait(2600, async () => (await gvhc()) <= 0);   // (the item's use cooldown, bm.gvhc: counted down each second)
+    const n0 = A.dialogN.length; await use(slot, true); await wait(3000, async () => A.dialogN.length > n0); return A.dialogN.length > n0; };
   const dd = (d) => d && (d.data || d);
   const at = async (x, y, z, yaw, pitch) => { await run(`${O}tp TestRat ${x} ${y} ${z} ${yaw} ${pitch}`); await wait(2000, async () => A.pos && Math.abs(A.pos.x - x) < 0.05 && Math.abs(A.pos.z - z) < 0.05, 100); await sleep(300); };
   const fx = async () => await nbt('@a[name=TestRat,limit=1]', 'active_effects');
@@ -138,7 +140,7 @@ module.exports = async function run(C) {
   await sneakMenu(0); await A.press(/Send .* home/); await sleep(1200); await use(0); await wait(4000, async () => (await cnt(PET)) === 1); await sleep(1500);
   await hold(1); await sleep(800);
   ok(`the first look used while out: picked (bm.cos${ab} 1) and worn (${LM}_c1)`, (await score(`bm.cos${ab}`)) === 1 && new RegExp(`${LM}_c1$`).test(await model()), await model());
-  await sneakMenu(0); A.bars.length = 0; await A.click(/Send .* home/); await sleep(1500);
+  await sneakMenu(0); A.bars.length = 0; await A.click(/Send .* home/); await wait(4000, async () => (await cnt(PET)) === 0); await sleep(300);   // (its leave-home moment plays first: up to ~2 s)
   ok('Send home: goes', (await cnt(PET)) === 0 && A.bars.some(b => C.home.test(b)), A.bars.slice(-1).join(''));
   await sneakMenu(0);
   ok(`...the menu now says Call ${C.NAME}`, A.buttons().some(b => new RegExp(esc(callL)).test(b.label)) && !A.buttons().some(b => /Send .* home/.test(b.label)), A.buttons().map(b => b.label).join(' | '));

@@ -60,6 +60,7 @@ for f in sorted(glob.glob(ROOT + 'p17/npc/*.mcfunction') + glob.glob(ROOT + 'npc
 import json
 DP = C.ROOT_DP
 src = {f[len(ROOT):-len('.mcfunction')]: open(f, encoding='utf-8').read() for f in glob.glob(ROOT + '**/*.mcfunction', recursive=True)}
+src.update(__import__('clocksrc').read(DP))      # (3.4s: the clock is the Companion's - its lines in ticks.json)
 tick = src.get('tick', '')
 enabled = set(re.findall(r'scoreboard players enable @a (\S+)', tick))
 cmds = []

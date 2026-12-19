@@ -277,7 +277,7 @@ if PHASE2:
     R297.lore()
 
 OUT = None
-VERSION2 = 'v3.4q'                               # (the phase-2 version: the load message, pack.mcmeta, BUTTON_CODES.md)
+VERSION2 = 'v3.4s'                               # (the phase-2 version: the load message, pack.mcmeta, BUTTON_CODES.md)
 FUNCS = {}
 
 
@@ -1189,7 +1189,7 @@ HOSTILE = ['zombie', 'husk', 'drowned', 'skeleton', 'stray', 'bogged', 'wither_s
 
 def gen_tags_worldgen():
     wjson('minecraft/tags/function/load.json', {'values': ['bm:load']})
-    wjson('minecraft/tags/function/tick.json', {'values': ['bm:tick'] + (['bm:zone/tick'] if 'zone/tick' in FUNCS else [])})      # (3.0i: the protected places' way in, on its own - guard.py)
+    wjson('minecraft/tags/function/tick.json', {'values': []})      # (3.4s: the clock - bm:tick, bm:zone/tick and the loops - is the Companion's: modtick.py)
     wjson('bm/tags/block/market_floor.json', {'values': sorted(set(S.MARKET_FLOOR) | {'minecraft:' + b for b in M2.FLOOR_BLOCKS})})
     wjson('bm/tags/block/zone_floor.json', {'values': sorted(set(S.MARKET_FLOOR + S.CRYPT_FLOOR) | {'minecraft:' + b for b in M2.FLOOR_BLOCKS})})
     wjson('bm/tags/entity_type/hostile.json', {'values': [{'id': f'minecraft:{h}', 'required': False} for h in HOSTILE]})
@@ -1677,7 +1677,6 @@ def build(out_dir):
     print('3.4p loop lines that wait for an item on the ground: %d lines, %d items (#<id> bm.mdrop)' % __import__('moddrops').apply(sys.modules[__name__]))
     print('3.4n loop lines that wait for their item: %d lines, %d items (#<id> bm.mitem)' % __import__('moditems').apply(sys.modules[__name__]))
     print('3.4r the Companion is required: %d fallback lines, %d place functions trimmed, %d functions only they called dropped' % __import__('nofallback').apply(sys.modules[__name__]))
-    print('3.4s per-tick functions run by the Companion: %d hosts, %d programs, %d lines (%d done in Java), %d one-line functions' % __import__('modtick').apply(sys.modules[__name__]))
     print('omega tithe: %d custom-mob loot tables, %d currency pools tripled' % R172.finalize(sys.modules[__name__]))
     print('2.82t: %d loot tables, %d pools of map pieces / Skiff parts give one you lack' % R173.finalize(sys.modules[__name__]))
     for line in optimize.optimize(sys.modules[__name__]): print('optimize:', line)      # 2.15: cheaper entity selectors, quiet dungeons/markets
@@ -1697,6 +1696,7 @@ def build(out_dir):
     fn('admin/fb_flood', ['tellraw @a[gamemode=creative] ' + json.dumps({'text': '[Black Market] Thousands of falling blocks at once - removed to save the server.', 'color': 'red'}),
                           'say Black Market: a flood of falling blocks was removed to keep the server alive.',
                           'kill @e[type=minecraft:falling_block]'])
+    print('3.4s the clock run by the Companion: %d groups, %d entity loops, %d programs, %d lines (%d done in Java), %d one-line functions, %d returns' % __import__('modtick').apply(sys.modules[__name__]))
     # 2.78: uninstall removes every objective the pack makes and clears everything it schedules (it was written before most
     #       phases had added theirs: 153 of ~950 objectives were left behind)
     import re as _re

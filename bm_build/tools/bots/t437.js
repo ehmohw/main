@@ -24,9 +24,10 @@ const res = [];
     const h = m.slice(1).map(v => (Number(v) >>> 0).toString(16).padStart(8, '0')).join(''); return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`; };
   const entOf = async (sel) => { const u = await uuidOf(sel); return Object.values(A.ents).find(e => e.objectUUID === u); };
 
-  // ---- what the pack has: each doll's click (loop/fast), its gift and its follower's p297 function (met, item, wheel slot)
+  // ---- what the pack has: each doll's click (bm:mod/click), its gift and its follower's p297 function (met, item, wheel slot)
   const DOLL = {};
-  for (const l of fs.readFileSync(FN + 'loop/fast.mcfunction', 'utf8').split('\n')) {
+  const clicks = fs.readdirSync(FN + 'mod/click').map(f => fs.readFileSync(FN + 'mod/click/' + f, 'utf8')).join('\n');   // (3.4n: clicks are the Companion's - modclick.py)
+  for (const l of clicks.split('\n')) {
     const m = l.match(/tag=bm\.(\w+)hit\] if data entity @s interaction at @s run function bm:(\S+)/); if (!m) continue;
     const doll = m[1] === 'emma' ? 'emma_doll' : m[1]; if (!/^doll_|^emma_doll$/.test(doll)) continue;
     const c = fs.readFileSync(FN + m[2].replace(/$/, '.mcfunction'), 'utf8');

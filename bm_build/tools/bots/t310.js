@@ -5,7 +5,7 @@
 const runT = require('./rigpet_t'); const kit = require('./doodle_kit');
 const fs = require('fs');
 runT({ W: 'dryad', NAME: 'The Pale Dryad', ab: 'py', q: 'qd', pfx: 'p236p', prefix: 'pd_', item: 'dryad_cap', parts: 15, figParts: 15, hp: 28, X: 17900, Z: 16000, pron: 'her',
-  called: /pitter-patters back to you/, home: /sinks back into the moss/, sit: /ring of mushrooms/, stand: /Up we go/,
+  called: /pitter-patters back to you/, home: /sinks back into the moss|Every seed comes home/, sit: /ring of mushrooms/, stand: /Up we go/,
   ways: ['Swipe', 'Spores', 'Roots', 'Heal', 'Bloom', 'Night Glow'], plain: 'Pale Garden blue', looks: ['Toadstool Cap', 'Violet Cap', 'Amber Cap'],
   encounter: async (ctx) => {
     const K = kit(ctx, 'qd');
@@ -27,7 +27,7 @@ runT({ W: 'dryad', NAME: 'The Pale Dryad', ab: 'py', q: 'qd', pfx: 'p236p', pref
     await K.home(); await ctx.at(X + 0.5, Y + 1, Z - 1.5, 0, 10); await run('effect clear TestRat'); await run('effect give TestRat minecraft:resistance 900 4 true'); await K.cd('k', 0);
     ok('BLOOM - out of a fight beside you: Regeneration', await wait(6000, async () => /regeneration/.test(await fx())));
     const DP = '/home/user/main/bm_build/out_p2/BlackMarket_DP/data/bm/function';
-    ok('NIGHT GLOW - by night, her glow loop runs each second', /bm\.pypet[^\n]*p236\/night[^\n]*p236p\/glow/.test(fs.readFileSync(`${DP}/loop/second.mcfunction`, 'utf8')) &&
+    ok('NIGHT GLOW - by night, her glow loop runs each second', /bm\.pypet[^\n]*p236\/night[^\n]*p236p\/glow/.test(require('./clock')('loop/second')) &&
        /dust\{color:\[0\.4,0\.66,1\.0\]/.test(fs.readFileSync(`${DP}/p236p/glow.mcfunction`, 'utf8')));
     await K.calm(); await run('time set noon');
   } });
