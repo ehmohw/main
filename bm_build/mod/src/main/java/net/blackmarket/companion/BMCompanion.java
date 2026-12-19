@@ -59,6 +59,7 @@ public class BMCompanion implements ModInitializer {
 		net.blackmarket.companion.body.Regalia.init();     // (3.4q: the Champion's regalia worked out in Java - modregalia.py)
 		net.blackmarket.companion.body.Orphans.init();     // (3.4q: orphaned hosts counted in Java - modorph.py)
 		net.blackmarket.companion.body.Dolls.init();       // (3.4q: golden dolls' gifts wait for someone near - moddolls.py)
+		net.blackmarket.companion.body.Keep.init();        // (3.4r: follower bookkeeping - modkeep.py)
 		net.blackmarket.companion.body.Wheel.init();       // (3.4o: the Partner Wheel's 'carrying it counts' tags, kept each tick - phase179)
 		net.blackmarket.companion.body.Honours.init();     // (3.4o: Ava's honours kept, the Champion's regalia, the Tide's Haste - modhonours.py)
 		net.blackmarket.companion.body.Cases.init();       // (3.4o: the display cases' turning - modcases.py)

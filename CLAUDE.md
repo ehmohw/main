@@ -50,7 +50,7 @@ removed** (with the ported features missing):
   `#X bm.mdrop` (`moddrops.py`, `body/Dropped`), and the new-mob rolls (`@e[type=K,tag=!bm.seen]`) `#K bm.mseen` (`modseen.py`,
   `body/Unseen`); t465. Since 3.4o the entity gate covers every function's lines (not load, not the
   button routers).
-  Ten systems are worked out in Java on the pack's own scores, calling the pack's functions only for the moments:
+  Eleven systems are worked out in Java on the pack's own scores, calling the pack's functions only for the moments:
   - faces (`modfaces.py`, `body/Faces`, t462);
   - the Partner Wheel's carry tags (`p179/carry`, `body/Wheel`);
   - Ava's honours, the Champion's regalia and the Tide's Haste (`modhonours.py`, `body/Honours`);
@@ -62,12 +62,14 @@ removed** (with the ported features missing):
   - the Champion's regalia (`modregalia.py`, `body/Regalia`, t467): the whole mark-keep-sweep block (pieces kept, aura tags,
     the ability cooldown); `p205/sec/<w>` runs only to put a piece or use the ability. Pieces are copied onto their bones at
     the tick's END, after Places and the glue (`Honours.afterBones`), or they trail a step behind.
-  - orphaned hosts (`modorph.py`, `body/Orphans`, t467): `bm.orph` counted in Java, `p173/orph/drop` for the drop. The
-    fire-salve lines wait on `#bm.gvfire bm.mtag`.
+  - orphaned hosts (`modorph.py`, `body/Orphans`, t467): `bm.orph` counted in Java, `p173/orph/drop` for the drop.
   - golden dolls' gifts (`moddolls.py`, `body/Dolls`, t467): run only with a player within 32 blocks; gifts that touch mobs stay
     with the pack.
+  - follower bookkeeping (`modkeep.py`, `body/Keep`, t468): parts with no vehicle removed (or a head's follower faints), the
+    fire salve shared, the Gutter's blood pools, the Partner Wheel's keep and lost, fainted followers coming back. The first
+    port with no pack fallback at all: its loop lines are simply gone.
   Debug switches on `bm.mod`: `#nogate 1` (every gated line runs); `#nodims`, `#noplace`, `#noface`, `#nowheel`, `#nohonour`,
-  `#nocase`, `#nolooks`, `#nofollow`, `#nopairs`, `#nostrikes`, `#noregalia`, `#noorphans`, `#nodolls` now just turn that
+  `#nocase`, `#nolooks`, `#nofollow`, `#nopairs`, `#nostrikes`, `#noregalia`, `#noorphans`, `#nodolls`, `#nokeep` now just turn that
   system OFF (since 3.4r there's no pack way to hand it back to).
 
 ## Menu buttons: read `bm_build/BUTTON_CODES.md` first

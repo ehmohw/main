@@ -1669,6 +1669,7 @@ def build(out_dir):
     print('3.4p follow rules kept by the Companion: %d followers (%d left to the pack)' % __import__('modfollow').apply(sys.modules[__name__]))
     print('3.4q golden dolls\' gifts wait for someone near: %d dolls (%d left to the pack)' % __import__('moddolls').apply(sys.modules[__name__]))
     print('3.4q orphan checks kept by the Companion: %d hosts (%d left to the pack); %d fire-salve lines wait for a bm.gvfire player' % __import__('modorph').apply(sys.modules[__name__]))
+    print('3.4r follower bookkeeping kept by the Companion: %d unridden, %d salve, %d blood, %d wheel keeps, %d come-backs (%d lines gone)' % __import__('modkeep').apply(sys.modules[__name__]))
     print('3.4q the Champion\'s regalia kept by the Companion: %d Champions, %d pieces' % __import__('modregalia').apply(sys.modules[__name__]))
     print('3.4p pairs and Champion strikes kept by the Companion: %d pair checks, %d strikes (%d left to the pack)' % __import__('modpairs').apply(sys.modules[__name__]))
     print('3.4n loop lines that wait for their entities: %d lines, %d tags (#<tag> bm.mtag)' % __import__('modtags').apply(sys.modules[__name__]))
