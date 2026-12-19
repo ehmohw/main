@@ -7,6 +7,7 @@
 //   come-back her rest over (bm.arw<i> on you, her cooldown 0): she comes back on her own, at your side
 //   mark      her cooldown high again: you're marked bm.arw<i> (waiting for her rest), outside the Gutter
 //   unridden  a stray hitbox (an interaction with a follower's hitbox tag, riding nothing): gone within a couple of seconds
+//   unlit     a model part not yet lit (no bm.rplit) with a fixed brightness: the brightness cleared, tagged bm.rplit
 //   blood     a stand-in follower host in the Gutter (a cat with Emma's host tag and bm.ffpet, held still): nothing; a blood pool (bm.blood)
 //             set down beside it: Regeneration and Resistance
 // The modded server only. Run: BM_PORT=25566 BM_RCON=25576 node t468.js
@@ -24,9 +25,9 @@ const res = [];
   ok('TestRat is a regular player', /unknown|incomplete/i.test(A.chats.join(' ')));
   if (!/has 1\b/.test(await run('scoreboard players get #present bm.mod'))) { console.log('FAIL the Companion is required - run on the modded server: BM_PORT=25566 BM_RCON=25576'); process.exit(1); }
   ok(`the tables loaded: ${K.unridden.length} unridden, ${K.salve.length} salve, ${K.blood.length} blood, ${K.wheel.length} wheel, ${K.back.length} come-backs`,
-     K.unridden.length > 50 && K.salve.length > 50 && K.blood.length > 50 && K.wheel.length > 50 && K.back.length > 50);
+     K.unridden.length > 50 && K.salve.length > 50 && K.blood.length > 50 && K.wheel.length > 50 && K.back.length > 50 && K.unlit.length > 40);
   const loop = fs.readFileSync(path.join(__dirname, '../../out_p2/BlackMarket_DP/data/bm/function/loop/second.mcfunction'), 'utf8');
-  ok('...and the pack\'s loop no longer runs them', !/(frog|p41)\/has_vehicle|salve_owner|blood_pet|p179\/k\/(seen|lost)|ar\/back_/.test(loop));
+  ok('...and the pack\'s loop no longer runs them', !/(frog|p41)\/has_vehicle|salve_owner|blood_pet|p179\/k\/(seen|lost)|ar\/back_|\/unlit$/m.test(loop));
   const W = K.wheel.find(w => w.tag === 'bm.emmapet'), B = K.back.find(b => b.cd === 'bm.emcd');
   ok('Emma has a wheel slot and a come-back', !!W && !!B, `${W && W.obj} ${B && B.tag}`);
   await run(`${O}forceload add ${X - 16} ${Z - 16} ${X + 16} ${Z + 16}`);
@@ -84,6 +85,13 @@ const res = [];
   const U = K.unridden.find(u => u.type === 'minecraft:interaction' && !u.fn && !u.nots.length);
   await run(`${O}summon minecraft:interaction ${X + 4} ${Y} ${Z + 4} {Tags:["t468u",${U.tags.map(t => `"${t}"`).join(',')}]}`);
   ok(`unridden: a stray ${U.tags[0]} hitbox riding nothing is gone`, await wait(3000, async () => (await cnt('@e[tag=t468u]')) === 0));
+
+  // unlit: a model part not yet lit, with a fixed brightness
+  const UL = K.unlit[0];
+  await run(`${O}summon minecraft:item_display ${X + 3} ${Y + 1} ${Z + 3} {Tags:["t468l",${UL.tags.map(t => `"${t}"`).join(',')}],brightness:{sky:15,block:15}}`);
+  ok(`unlit: a ${UL.tags[0]} part not yet lit loses its fixed brightness and is tagged bm.rplit`,
+     await wait(3000, async () => /passed/i.test(await run(`${O}execute if entity @e[tag=t468l,tag=bm.rplit]`)) && !/sky/.test(await run(`${O}data get entity @e[tag=t468l,limit=1] brightness`))));
+  await run(`${O}kill @e[tag=t468l]`);
 
   // blood: a stand-in for a follower in the Gutter (a cat with Emma's host tag and bm.ffpet, held still), a blood pool set down beside it
   const SI = '@e[type=minecraft:cat,tag=t468s,limit=1]';

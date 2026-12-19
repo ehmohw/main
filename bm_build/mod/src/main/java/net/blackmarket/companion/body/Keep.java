@@ -35,7 +35,7 @@ import java.util.Set;
  * 3.4r: FOLLOWER BOOKKEEPING (the pack's half: modkeep.py; the Companion is required, the pack's lines are gone). Once a second:
  * parts left without a vehicle are removed (or a head's follower faints), followers share their owner's fire salve and are healed
  * by the Gutter's blood pools, the Partner Wheel's keep counts down (and calls the lost function at 0), and fainted followers come
- * back on their own once the rest is over. The pack's functions still do each moment. #nokeep bm.mod 1 turns it off (debug).
+ * back on their own once the rest is over, and model parts are lit. The pack's functions still do each moment. #nokeep bm.mod 1 turns it off (debug).
  */
 public final class Keep {
 	private Keep() {}
@@ -48,6 +48,7 @@ public final class Keep {
 	static List<Kind> salve = List.of(), blood = List.of();
 	static List<Slot> wheel = List.of();
 	static List<Back> back = List.of();
+	static List<Unr> unlit = List.of();
 	static String bloodTag = "bm.blood", keepTag = "bm.pwkeep";
 	static ResourceKey<Level> gutter;
 
@@ -61,7 +62,7 @@ public final class Keep {
 
 	static void load(MinecraftServer s) {
 		List<Unr> u = new ArrayList<>(); List<Kind> sa = new ArrayList<>(), bl = new ArrayList<>();
-		List<Slot> wh = new ArrayList<>(); List<Back> bk = new ArrayList<>();
+		List<Slot> wh = new ArrayList<>(); List<Back> bk = new ArrayList<>(); List<Unr> ul = new ArrayList<>();
 		var res = s.getResourceManager().getResource(Identifier.fromNamespaceAndPath("bm", "mod/keep.json"));
 		if (res.isPresent()) {
 			try (Reader r = res.get().openAsReader()) {
@@ -89,22 +90,27 @@ public final class Keep {
 					x.tag = o.get("tag").getAsString(); x.cd = o.get("cd").getAsString(); x.min = o.get("min").getAsInt(); x.fn = need(s, o.get("fn").getAsString());
 					bk.add(x);
 				}
+				if (root.has("unlit")) for (JsonElement el : root.getAsJsonArray("unlit")) {
+					JsonObject o = el.getAsJsonObject(); Unr x = new Unr();
+					x.tags = strs(o, "tags"); x.nots = strs(o, "nots");
+					ul.add(x);
+				}
 				bloodTag = root.get("blood_tag").getAsString(); keepTag = root.get("keep_tag").getAsString();
 				gutter = ResourceKey.create(Registries.DIMENSION, Identifier.parse(root.get("gutter").getAsString()));
 			} catch (Exception ex) {
 				net.blackmarket.companion.BMCompanion.LOG.error("Black Market: the follower bookkeeping didn't load: {}", ex.toString());
-				u.clear(); sa.clear(); bl.clear(); wh.clear(); bk.clear();
+				u.clear(); sa.clear(); bl.clear(); wh.clear(); bk.clear(); ul.clear();
 			}
 		}
-		unr = u; salve = sa; blood = bl; wheel = wh; back = bk;
-		net.blackmarket.companion.BMCompanion.LOG.info("Black Market: follower bookkeeping - {} unridden, {} salve, {} blood, {} wheel, {} come-backs",
-				u.size(), sa.size(), bl.size(), wh.size(), bk.size());
+		unr = u; salve = sa; blood = bl; wheel = wh; back = bk; unlit = ul;
+		net.blackmarket.companion.BMCompanion.LOG.info("Black Market: follower bookkeeping - {} unridden, {} salve, {} blood, {} wheel, {} come-backs, {} unlit",
+				u.size(), sa.size(), bl.size(), wh.size(), bk.size(), ul.size());
 	}
 
 	public static void init() {
 		ServerLifecycleEvents.SERVER_STARTED.register(Keep::load);
 		ServerLifecycleEvents.END_DATA_PACK_RELOAD.register((s, rm, ok) -> load(s));
-		ServerLifecycleEvents.SERVER_STOPPED.register(s -> { unr = List.of(); salve = List.of(); blood = List.of(); wheel = List.of(); back = List.of(); });
+		ServerLifecycleEvents.SERVER_STOPPED.register(s -> { unr = List.of(); salve = List.of(); blood = List.of(); wheel = List.of(); back = List.of(); unlit = List.of(); });
 		ServerTickEvents.START_SERVER_TICK.register(Keep::tick);
 	}
 
@@ -133,6 +139,7 @@ public final class Keep {
 		step("blood", () -> blood(s, base));
 		step("wheel", () -> wheel(base));
 		step("come-backs", () -> back(base));
+		step("unlit", Keep::unlit);
 	}
 
 	static void step(String what, Runnable r) {
@@ -191,6 +198,15 @@ public final class Keep {
 				if (v != null && v == 0) ServerFunctionManager.execute(w.lost, base.withEntity(pl).withLevel(pl.level()));
 			}
 		}
+	}
+
+	static void unlit() {
+		for (Unr u : unlit)
+			for (Entity e : of(u.tags[0])) {
+				if (e.isRemoved() || !(e instanceof net.minecraft.world.entity.Display.ItemDisplay d) || !tagged(e, u.tags, u.nots)) continue;
+				d.setBrightnessOverride(null);
+				e.addTag("bm.rplit");
+			}
 	}
 
 	static void back(CommandSourceStack base) {

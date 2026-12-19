@@ -66,7 +66,7 @@ removed** (with the ported features missing):
   - golden dolls' gifts (`moddolls.py`, `body/Dolls`, t467): run only with a player within 32 blocks; gifts that touch mobs stay
     with the pack.
   - follower bookkeeping (`modkeep.py`, `body/Keep`, t468): parts with no vehicle removed (or a head's follower faints), the
-    fire salve shared, the Gutter's blood pools, the Partner Wheel's keep and lost, fainted followers coming back. The first
+    fire salve shared, the Gutter's blood pools, the Partner Wheel's keep and lost, fainted followers coming back, model parts lit (`unlit`). The first
     port with no pack fallback at all: its loop lines are simply gone.
   Debug switches on `bm.mod`: `#nogate 1` (every gated line runs); `#nodims`, `#noplace`, `#noface`, `#nowheel`, `#nohonour`,
   `#nocase`, `#nolooks`, `#nofollow`, `#nopairs`, `#nostrikes`, `#noregalia`, `#noorphans`, `#nodolls`, `#nokeep` now just turn that

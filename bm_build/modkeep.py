@@ -8,6 +8,7 @@ Five families of once-a-second lines, one per follower (or part kind), that loop
 - BLOOD     a follower in the Gutter within reach of a blood pool (bm.blood) is healed (p174/blood_pet);
 - WHEEL     the Partner Wheel's keep (phase179 k/seen<i>, k/lost<i>): a follower out sets its owner's bm.pwo<i> to 5 (unless
             sent home, ..-1); each second it counts down; at 0 the follower was lost - k/lost<i>;
+- UNLIT     a model part not yet lit (tag=!bm.rplit, and not fading): its fixed brightness cleared, tagged bm.rplit;
 - BACK      a follower that fainted comes back on its own (phase173 ar): the rest running down marks the player bm.arw<i>; once
             over (and the retry clock bm.arwt with it), p173/ar/back_<i>.
 The tables: data/bm/mod/keep.json. The pack's functions still do every moment (the faint, lost, back, blood_pet calls)."""
@@ -23,6 +24,8 @@ BLOOD = re.compile(r'^execute ' + _G + r'in bm:gutter as @e\[type=([\w:]+),tag=(
 SEEN = re.compile(r'^execute ' + _G + r'as @e\[type=([\w:]+),tag=([\w.]+)\] run function bm:p179/k/seen(\d+)$')
 MARK = re.compile(r'^execute as @a\[tag=!bm\.arw(\d+)\] at @s unless dimension bm:gutter if score @s ([\w.]+) matches (-?\d+)\.\. '
                   r'run tag @s add bm\.arw(\d+)$')
+UNLIT = re.compile(r'^execute ' + _G + r'as @e\[type=minecraft:item_display((?:,tag=!?[\w.]+)+)\] run function bm:([\w/]+/unlit)$')
+UNLIT_BODY = ['data remove entity @s brightness', 'tag @s add bm.rplit']
 BACK = re.compile(r'^execute as @a\[tag=bm\.arw(\d+)\] unless score @s ([\w.]+) matches 1\.\. unless score @s bm\.arwt matches 1\.\. '
                   r'at @s run function bm:p173/ar/back_(\d+)$')
 HEAD = ['execute store result score #fmode bm.rng run scoreboard players get @s bm.fmode',
@@ -38,7 +41,7 @@ def seen_body(i):
 def apply(G):
     F = G.FUNCS
     L = F['loop/second']
-    unr, salve, blood, wheel, back, drop = [], [], [], [], [], set()
+    unr, salve, blood, wheel, back, unlit, drop = [], [], [], [], [], [], set()
     vehicle_ok = all(F.get(f) == ['return run execute on vehicle if entity @s'] for f in ('p20/frog/has_vehicle', 'p41/has_vehicle'))
     salve_ok = F.get('p173/salve_owner') == ['execute on owner if entity @s[tag=bm.gvfire] run return 1', 'return 0']
     marks = {}
@@ -67,6 +70,12 @@ def apply(G):
             if F.get(f'p179/k/seen{i}') in (seen_body(i), seen_body(i)[len(HEAD):]) and f'p179/k/lost{i}' in F and L.count(rm) == 1 and L.count(lo) == 1:
                 wheel.append(dict(i=int(i), type=m.group(1), tag=m.group(2), obj=f'bm.pwo{i}', lost=f'bm:p179/k/lost{i}'))
                 drop |= {n, L.index(rm), L.index(lo)}; continue
+        m = UNLIT.match(l)
+        if m and F.get(m.group(2)) == UNLIT_BODY:
+            tags = [t[4:] for t in m.group(1).lstrip(',').split(',')]
+            if '!bm.rplit' in tags:
+                unlit.append(dict(tags=[t for t in tags if not t.startswith('!')], nots=[t[1:] for t in tags if t.startswith('!')]))
+                drop.add(n); continue
         m = BACK.match(l)
         if m and m.group(1) == m.group(3) and m.group(1) in marks and marks[m.group(1)][1] == m.group(2) and f'p173/ar/back_{m.group(1)}' in F:
             i = m.group(1)
@@ -74,10 +83,10 @@ def apply(G):
             drop |= {n, marks[i][0]}
     L[:] = [l for n, l in enumerate(L) if n not in drop]
     G.wjson('bm/mod/keep.json', {'v': 1, 'unridden': unr, 'salve': salve, 'blood': blood, 'blood_tag': 'bm.blood', 'gutter': 'bm:gutter',
-                                 'wheel': wheel, 'keep_tag': 'bm.pwkeep', 'back': back})
+                                 'wheel': wheel, 'keep_tag': 'bm.pwkeep', 'back': back, 'unlit': unlit})
     G.MTAG_EXTRA = (set(getattr(G, 'MTAG_EXTRA', ())) | {u['tags'][0] for u in unr} | {s['tag'] for s in salve} | {b['tag'] for b in blood}
-                    | {w['tag'] for w in wheel} | {b['tag'] for b in back} | {'bm.blood', 'bm.pwkeep', 'bm.gvfire'})
+                    | {w['tag'] for w in wheel} | {b['tag'] for b in back} | {u['tags'][0] for u in unlit} | {'bm.blood', 'bm.pwkeep', 'bm.gvfire'})
     assert all(u['tags'] for u in unr)
-    left = [l for l in L if 'has_vehicle' in l or 'salve_owner' in l or 'blood_pet' in l or 'p179/k/' in l or 'ar/back_' in l]
+    left = [l for l in L if 'has_vehicle' in l or 'salve_owner' in l or 'blood_pet' in l or 'p179/k/' in l or 'ar/back_' in l or l.endswith('/unlit')]
     if left: print('   bookkeeping lines left to the pack (an unusual shape):', len(left), left[0][:120])
-    return len(unr), len(salve), len(blood), len(wheel), len(back), len(drop)
+    return len(unr), len(salve), len(blood), len(wheel), len(back), len(unlit), len(drop)
