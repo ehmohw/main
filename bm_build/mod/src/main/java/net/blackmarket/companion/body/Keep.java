@@ -161,7 +161,7 @@ public final class Keep {
 	static void salve() {
 		for (Kind k : salve)
 			for (Entity e : of(k.tag)) {
-				if (e.isRemoved() || e.getType() != k.type || !(e instanceof LivingEntity le)) continue;
+				if (!e.isAlive() || e.getType() != k.type || !(e instanceof LivingEntity le)) continue;
 				if (e instanceof OwnableEntity oe && oe.getOwner() instanceof ServerPlayer o && o.entityTags().contains("bm.gvfire"))
 					le.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 60, 0, false, false), null);
 			}
@@ -171,11 +171,11 @@ public final class Keep {
 		ServerLevel g = gutter == null ? null : s.getLevel(gutter);
 		if (g == null || blood.isEmpty()) return;
 		List<Entity> pools = new ArrayList<>();
-		for (Entity b : of(bloodTag)) if (!b.isRemoved() && b.level() == g) pools.add(b);
+		for (Entity b : of(bloodTag)) if (b.isAlive() && b.level() == g) pools.add(b);
 		if (pools.isEmpty()) return;
 		for (Kind k : blood)
 			for (Entity e : of(k.tag)) {
-				if (e.isRemoved() || e.getType() != k.type || e.level() != g) continue;
+				if (!e.isAlive() || e.getType() != k.type || e.level() != g) continue;
 				double r2 = (double) k.r * k.r;
 				for (Entity b : pools)
 					if (b.distanceToSqr(e) <= r2) { ServerFunctionManager.execute(k.fn, Faces.at(base, e, g)); break; }
@@ -189,9 +189,9 @@ public final class Keep {
 			Objective o = sb.getObjective(w.obj);
 			if (o == null) continue;
 			Set<Integer> out = new HashSet<>();
-			if (pid != null) for (Entity e : of(w.tag)) if (!e.isRemoved() && e.getType() == w.type) { Integer p = Faces.get(e, pid); if (p != null) out.add(p); }
+			if (pid != null) for (Entity e : of(w.tag)) if (e.isAlive() && e.getType() == w.type) { Integer p = Faces.get(e, pid); if (p != null) out.add(p); }
 			for (Entity e : keepers) {
-				if (!(e instanceof ServerPlayer pl) || pl.isRemoved()) continue;
+				if (!(e instanceof ServerPlayer pl) || !pl.isAlive()) continue;
 				Integer me = pid == null ? null : Faces.get(pl, pid), v = Faces.get(pl, o);
 				if (me != null && out.contains(me) && !(v != null && v <= -1)) { v = 5; }
 				if (v != null && v >= 1) { v = v - 1; Faces.set(pl, o, v); }

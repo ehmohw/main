@@ -50,7 +50,7 @@ removed** (with the ported features missing):
   `#X bm.mdrop` (`moddrops.py`, `body/Dropped`), and the new-mob rolls (`@e[type=K,tag=!bm.seen]`) `#K bm.mseen` (`modseen.py`,
   `body/Unseen`); t465. Since 3.4o the entity gate covers every function's lines (not load, not the
   button routers).
-  Eleven systems are worked out in Java on the pack's own scores, calling the pack's functions only for the moments:
+  Twelve systems are worked out in Java on the pack's own scores, calling the pack's functions only for the moments:
   - faces (`modfaces.py`, `body/Faces`, t462);
   - the Partner Wheel's carry tags (`p179/carry`, `body/Wheel`);
   - Ava's honours, the Champion's regalia and the Tide's Haste (`modhonours.py`, `body/Honours`);
@@ -68,9 +68,15 @@ removed** (with the ported features missing):
   - follower bookkeeping (`modkeep.py`, `body/Keep`, t468): parts with no vehicle removed (or a head's follower faints), the
     fire salve shared, the Gutter's blood pools, the Partner Wheel's keep and lost, fainted followers coming back, model parts lit (`unlit`). The first
     port with no pack fallback at all: its loop lines are simply gone.
+  - the followers' (and their bosses') per-tick functions (`modtick.py`, `body/Ticks`, t469): `tick.mcfunction`'s
+    `execute as @e[type=T,tag=K] at @s run function bm:.../tick` lines are gone; each function is compiled into `ticks.json`
+    (score, tag and sit tests, score and tag actions, function calls done in Java; any other line becomes a one-line
+    `bm:mod/ft/<n>` run only when its leading tests pass). A function with a macro line or a `return` inside a raw line stays
+    with the pack. Ticks run at the tick's START, before `tick.mcfunction`; skip dying hosts (`isAlive`, not `isRemoved`).
   Debug switches on `bm.mod`: `#nogate 1` (every gated line runs); `#nodims`, `#noplace`, `#noface`, `#nowheel`, `#nohonour`,
-  `#nocase`, `#nolooks`, `#nofollow`, `#nopairs`, `#nostrikes`, `#noregalia`, `#noorphans`, `#nodolls`, `#nokeep` now just turn that
-  system OFF (since 3.4r there's no pack way to hand it back to).
+  `#nocase`, `#nolooks`, `#nofollow`, `#nopairs`, `#nostrikes`, `#noregalia`, `#noorphans`, `#nodolls`, `#nokeep`, `#noticks` now just turn that
+  system OFF (since 3.4r there's no pack way to hand it back to). `#tickpack 1` (or the tag `bm.tickpack` on a host) runs the
+  pack's own tick function as each host instead of the compiled program: an A/B for a suspected compile bug.
 
 ## Menu buttons: read `bm_build/BUTTON_CODES.md` first
 

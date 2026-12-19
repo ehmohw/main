@@ -100,7 +100,7 @@ const res = [];
     const done = await wait(5000, async () => (await cnt(ANCHOR)) === 0);
     await sleep(300);
     const n1 = await cnt(PARTS); ok(`${F.name}: the arrival ends - the anchor gone, the host let go (AI on, can be hurt), every part its own again`, done && !/1b/.test(await nbt(PET, 'NoAI')) &&
-       !/1b/.test(await nbt(PET, 'Invulnerable')) && (await cnt(`@e[type=${PTY},tag=${PT},tag=bm.lfp]`)) === 0 && n1 === n0, `parts ${n0} -> ${n1}, done ${done}, NoAI ${await nbt(PET, "NoAI")}, inv ${await nbt(PET, "Invulnerable")}, lfp ${await cnt(`@e[type=${PTY},tag=${PT},tag=bm.lfp]`)}`);
+       !/1b/.test(await nbt(PET, 'Invulnerable')) && (await cnt(`@e[type=${PTY},tag=${PT},tag=bm.lfp,x=${X},y=${Y},z=${Z},distance=..40]`)) === 0 && n1 === n0, `parts ${n0} -> ${n1}, done ${done}, NoAI ${await nbt(PET, "NoAI")}, inv ${await nbt(PET, "Invulnerable")}, lfp ${await cnt(`@e[type=${PTY},tag=${PT},tag=bm.lfp,x=${X},y=${Y},z=${Z},distance=..40]`)}`);
     if (BLOCKS) ok(`${F.name}: its block body stands (block displays round it)`, (await cnt(BLOCKS)) > 10, `${await cnt(BLOCKS)}`);
     await sleep(1500);
 

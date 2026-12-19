@@ -1677,6 +1677,7 @@ def build(out_dir):
     print('3.4p loop lines that wait for an item on the ground: %d lines, %d items (#<id> bm.mdrop)' % __import__('moddrops').apply(sys.modules[__name__]))
     print('3.4n loop lines that wait for their item: %d lines, %d items (#<id> bm.mitem)' % __import__('moditems').apply(sys.modules[__name__]))
     print('3.4r the Companion is required: %d fallback lines, %d place functions trimmed, %d functions only they called dropped' % __import__('nofallback').apply(sys.modules[__name__]))
+    print('3.4s per-tick functions run by the Companion: %d hosts, %d programs, %d lines (%d done in Java), %d one-line functions' % __import__('modtick').apply(sys.modules[__name__]))
     print('omega tithe: %d custom-mob loot tables, %d currency pools tripled' % R172.finalize(sys.modules[__name__]))
     print('2.82t: %d loot tables, %d pools of map pieces / Skiff parts give one you lack' % R173.finalize(sys.modules[__name__]))
     for line in optimize.optimize(sys.modules[__name__]): print('optimize:', line)      # 2.15: cheaper entity selectors, quiet dungeons/markets
