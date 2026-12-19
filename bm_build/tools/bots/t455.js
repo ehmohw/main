@@ -2,9 +2,9 @@
 // out, not on the player", and they "float when arriving". A regular (non-op) player calls Bender with his ball; rcon sets the
 // stage only (a floor; a closed stone cell). Run it on both servers - it reads #present bm.mod and expects each side's way:
 //   WITH THE MOD (BM_PORT=25566 BM_RCON=25576)
-//     OPEN GROUND   Bender is set down a few strides behind you (4-9 blocks, on the floor, his AI on - not held), his body with
+//     OPEN GROUND   Bender is set down a few strides in front of you (3.4t; 4-9 blocks, on the floor, his AI on - not held), his body with
 //                   him; he runs to you (within 3.5 blocks in 6 s), his body on its place as he comes
-//     A CLOSED CELL no spot behind you: his own entrance instead (held: bm.lfh, NoAI), then free
+//     A CLOSED CELL no spot in front of you: his own entrance instead (held: bm.lfh, NoAI), then free
 //   WITHOUT IT (the plain server, BM_PORT=25565 BM_RCON=25575): his own entrance, as ever (held by you: bm.lfh, NoAI). Also run on a
 //   copy of the modded world opened on the plain server (the mod removed): it loads with no errors, and the same holds.
 const { bot, rcon, sleep } = require('./lib_resp');
@@ -41,7 +41,7 @@ const res = [];
   const p0 = await pos(BV), t0 = await tags(BV), held0 = /bm\.lfh/.test(t0);
   if (modOn) {
     ok('OPEN GROUND: set down a few strides off (4-9 blocks), not on you', p0 && flat(p0, me) >= 4 && flat(p0, me) <= 9.2, p0 && flat(p0, me).toFixed(2));
-    ok('...behind you (you face east: he is west of you)', p0 && p0[0] < me[0] - 2, p0 && p0.map(v => v.toFixed(1)).join(' '));
+    ok('...in front of you, where you see him (3.4t: you face east: he is east of you)', p0 && p0[0] > me[0] + 2, p0 && p0.map(v => v.toFixed(1)).join(' '));
     ok('...on the floor', p0 && Math.abs(p0[1] - (Y + 1)) < 0.05);
     ok('...free to move (not held: no bm.lfh, his AI on)', !held0 && !(await noAI()), t0);
     ok('...his body with him (its body part within 1.5 blocks)', (await cnt(`@e[type=minecraft:item_display,tag=bm.bvp_body,x=${p0[0]},y=${p0[1]},z=${p0[2]},distance=..1.5]`)) === 1);

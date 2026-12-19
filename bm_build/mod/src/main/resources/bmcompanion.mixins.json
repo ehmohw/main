@@ -33,6 +33,7 @@
 		"ShrugCloudMixin",
 		"ShrugArrowMixin",
 		"HostSyncMixin",
+		"ArrivalHoldMixin",
 		"ParkSaveMixin",
 		"ParkPosMixin",
 		"StopMixin",

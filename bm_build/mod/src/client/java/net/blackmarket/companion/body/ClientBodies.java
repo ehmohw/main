@@ -48,7 +48,7 @@ public final class ClientBodies {
 		}
 	}
 
-	public static void clear() { BY_HOST.clear(); MEMBERS.clear(); WEAR.clear(); HIDE.clear(); LAST_OFF.clear(); }
+	public static void clear() { BY_HOST.clear(); MEMBERS.clear(); WEAR.clear(); HIDE.clear(); LAST_OFF.clear(); LAST_TURN.clear(); }
 
 	/**
 	 * THE CHAMPIONS' REGALIA, KEPT ON. A Champion's medal and regalia are displays of their own that copy their bone (the
@@ -128,8 +128,10 @@ public final class ClientBodies {
 	 * (Display only - nothing sent back, and the server's places are the truth: the crosshair tests what you see.)
 	 */
 	static final Map<Integer, Vec3> LAST_OFF = new HashMap<>();
+	static final Map<Integer, float[]> LAST_TURN = new HashMap<>();
 	static void glue(ClientLevel level) {
 		Map<Integer, Vec3> seen = new HashMap<>();
+		Map<Integer, float[]> turns = new HashMap<>();
 		double worst = 0;
 		for (Ref r : BY_HOST.values()) {
 			Entity host = level.getEntity(r.host);
@@ -148,9 +150,22 @@ public final class ClientBodies {
 				d.xo = from.x; d.yo = from.y; d.zo = from.z;
 				d.xOld = from.x; d.yOld = from.y; d.zOld = from.z;
 				seen.put(pid, off);
+				// (3.4t, the owner: "the models often break when making followers sit" - a follower that sits turns to face you
+				//  at once; its parts' places, glued, were at the new turn that tick while each part's own turn eased over its
+				//  teleport time, so for two ticks every part stood at its new joint still turned the old way - head, arms and
+				//  hair apart. Its turn is glued the same way: the turn the server last sent, eased over the one tick from the
+				//  one before, with the place.)
+				if (d.getInterpolation().hasActiveInterpolation()) {
+					float yaw = d.getInterpolation().target().yRot(), pitch = d.getInterpolation().target().xRot();
+					float[] last = LAST_TURN.getOrDefault(pid, new float[] { d.getYRot(), d.getXRot() });
+					d.setYRot(yaw); d.setXRot(pitch);
+					d.yRotO = yaw - net.minecraft.util.Mth.wrapDegrees(yaw - last[0]); d.xRotO = last[1];
+					turns.put(pid, new float[] { yaw, pitch });
+				} else turns.put(pid, new float[] { d.getYRot(), d.getXRot() });
 			}
 		}
 		LAST_OFF.clear(); LAST_OFF.putAll(seen);
+		LAST_TURN.clear(); LAST_TURN.putAll(turns);
 		if (DEBUG && worst > 0.05) org.slf4j.LoggerFactory.getLogger("bmcompanion").info("glue: a part was {} off its place on the body", String.format("%.3f", worst));
 	}
 }

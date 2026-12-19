@@ -78,6 +78,9 @@ removed** (with the ported features missing):
     `return` inside one comes back through `#ftr bm.mod` and `bm:mod/fr/<n>`). Each group keeps its source lines (`src`) for
     the checkers (`clocksrc.py`) and the tests (`tools/bots/clock.js`). Skip dying entities (`isAlive`, not `isRemoved`).
     Without the Companion nothing runs the clock: the pack's items, menus and places are there, its living parts stand still.
+  - arrivals (`life/Arrivals`, t455, t470): a called follower is set down 5-8 blocks IN FRONT of its owner (within 55 degrees
+    of their facing, never behind: the owner wants to see it arrive) and walks in. The pack's new displays are kept from players
+    (`ArrivalHoldMixin` on `ChunkMap.addEntity`) until the tick's end, once placed, so no model is ever seen in pieces.
   Debug switches on `bm.mod`: `#nogate 1` (every gated line runs); `#nodims`, `#noplace`, `#noface`, `#nowheel`, `#nohonour`,
   `#nocase`, `#nolooks`, `#nofollow`, `#nopairs`, `#nostrikes`, `#noregalia`, `#noorphans`, `#nodolls`, `#nokeep`, `#noticks` now just turn that
   system OFF (since 3.4r there's no pack way to hand it back to); `#noticks 1` stops the whole clock. `#tickpack 1` (or the tag

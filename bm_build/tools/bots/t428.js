@@ -63,7 +63,7 @@ const res = [];
     }
     if (k === 'gem') {
       const m = (await nbt('@e[type=minecraft:item_display,tag=bm.cgp_body,limit=1,sort=nearest,x=' + X + ',y=' + Y + ',z=' + Z + ']', 'item.components."minecraft:item_model"')).replace(/"/g, '');
-      ok('gem: arrives in its art skin (the default)', /cg_body_a$/.test(m), m);
+      ok('gem: arrives in its art skin (the default)', /cg_body_(a|w|e|aw|ae)$/.test(m), m);   // (3.4t: the season's art skin in its season - _w all December)
     }
   }
   await run(`${O}kill @e[type=!minecraft:player,x=${X},y=${Y},z=${Z},distance=..40]`); await run('clear TestRat');

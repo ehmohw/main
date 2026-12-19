@@ -37,11 +37,44 @@ public final class Arrivals {
 
 	static final Set<String> WALKERS = Set.of("biped", "quad", "robe", "serpent");
 	static final double[] DIST = { 7.0, 6.0, 8.0, 5.0 };
-	static final float[] TURN = { 0, 30, -30, 60, -60, 90, -90, 135, -135, 180 };
+	static final float[] TURN = { 0, 20, -20, 40, -40, 55, -55 };   // (3.4t: in front, where you see it - never behind you)
 	static final boolean DEBUG = Boolean.getBoolean("bmcompanion.debug");
 
 	public static void init() {
 		ServerTickEvents.END_SERVER_TICK.register(Arrivals::tick);
+	}
+
+	/**
+	 * 3.4t: NOT SEEN UNTIL IT'S WHOLE. A called follower's new parts (the pack's display entities) were sent to players the moment
+	 * the pack summoned them, on you, before the walk-in moved them and before Places had put them together: you saw a scatter of
+	 * parts that then shot off to the spot. Now they aren't sent at all when summoned (ChunkMap.addEntity, ArrivalHoldMixin); a
+	 * walk-in's are sent a tick later, at the spot, put together; any other pack display at the end of the tick it was made (or
+	 * loaded), once the pack's functions and Places have set it where it belongs. (Tracking only:
+	 * the entities are in the world all along, and nothing is saved.)
+	 */
+	static final java.util.Map<Entity, Integer> HELD = new java.util.IdentityHashMap<>();
+	static boolean releasing;
+
+	public static boolean hold(Entity e) {
+		if (releasing || !(e instanceof Display) || !packPart(e)) return false;
+		HELD.put(e, -1);
+		return true;
+	}
+
+	/** one of the pack's displays (its parts are summoned with a bm. tag - the follower's arrival tag comes a line later) */
+	static boolean packPart(Entity e) {
+		for (String t : e.entityTags()) if (t.startsWith("bm.")) return true;
+		return false;
+	}
+
+	static void release(java.util.function.Predicate<Entity> which) {
+		var it = HELD.entrySet().iterator();
+		List<Entity> go = new ArrayList<>();
+		while (it.hasNext()) { var en = it.next(); if (which.test(en.getKey())) { go.add(en.getKey()); it.remove(); } }
+		releasing = true;
+		try {
+			for (Entity e : go) if (!e.isRemoved() && e.level() instanceof ServerLevel l) l.getChunkSource().addEntity(e);
+		} finally { releasing = false; }
 	}
 
 	/** walking in: until it reaches you (or 6 s), then its hello - its own voice, as its entrance had */
@@ -49,6 +82,8 @@ public final class Arrivals {
 	static final List<Walk> WALKING = new ArrayList<>();
 
 	static void tick(MinecraftServer s) {
+		int now = s.getTickCount();
+		release(e -> HELD.get(e) >= 0 && HELD.get(e) <= now);     // (last tick's walk-ins: put together where they stand now)
 		for (ServerLevel level : s.getAllLevels()) {
 			List<TamableAnimal> news = new ArrayList<>();
 			for (ServerPlayer p : level.players())
@@ -56,6 +91,7 @@ public final class Arrivals {
 					if (!news.contains(f)) news.add(f);
 			for (TamableAnimal f : news) arrive(s, level, f);
 		}
+		release(e -> HELD.get(e) < 0);                               // (new parts no walk-in took: shown as they are)
 		WALKING.removeIf(wk -> {
 			TamableAnimal f = wk.f();
 			if (f.isRemoved()) return true;
@@ -102,6 +138,7 @@ public final class Arrivals {
 		f.setYHeadRot(face); f.setYBodyRot(face);
 		f.getNavigation().stop();
 		for (Display d : parts) {                                     // (its new parts with it - the pack places them on it from now)
+			if (HELD.containsKey(d)) HELD.put(d, s.getTickCount() + 1);   // (kept from players a tick more: Places puts them together first)
 			d.removeTag("bm.lfn");
 			Vec3 to = d.position().add(by);
 			d.snapTo(to.x, to.y, to.z, d.getYRot() + (face - p.getYRot() - 180), d.getXRot());
@@ -111,9 +148,10 @@ public final class Arrivals {
 		if (DEBUG) org.slf4j.LoggerFactory.getLogger("bmcompanion").info("arrive: {} walks in from {} blocks off", w, String.format("%.1f", spot.distanceTo(p.position())));
 	}
 
-	/** a spot behind p, a few strides off, on solid ground, with room for f, out of water, that can see p - or null */
+	/** a spot in front of p, in its view, a few strides off, on solid ground, with room for f, out of water, that can see p - or
+	 *  null (then the pack's own entrance plays) */
 	static Vec3 spot(ServerLevel level, TamableAnimal f, ServerPlayer p) {
-		float back = p.getYRot() + 180;
+		float back = p.getYRot();                                     // (3.4t: the way p looks - it was behind p, out of sight)
 		for (double dist : DIST) {
 			for (float turn : TURN) {
 				double a = Math.toRadians(back + turn);

@@ -145,6 +145,19 @@ public final class Anim {
 		return host == null ? null : w;
 	}
 
+	/** how far a sitting biped comes down: its hips' height above its feet, less a leg's half-width (0.38 if unknown) */
+	static float hipDrop(Minecraft mc, ClientLife.Who who, Motion m, Vec3 feet, float pt) {
+		float hip = 0; int n = 0;
+		for (String l : who.legs) {
+			Integer pid = m.byRole.get(l);
+			if (pid == null || !(mc.level.getEntity(pid) instanceof Display leg) || !RAW.containsKey(pid)) continue;
+			hip += joint(leg, pt).y - (float) feet.y; n++;
+		}
+		if (n == 0) return 0.38f;
+		hip /= n;
+		return hip <= 0.05f || hip > 4 ? 0.38f : hip * 0.86f;
+	}
+
 	/** this frame's G and bone turns for one follower */
 	static boolean frame(Minecraft mc, ClientLife.Body b, ClientLife.Who who, ClientLife.State s, Motion m, float t, float pt) {
 		Entity host = mc.level.getEntity(b.host);
@@ -217,7 +230,10 @@ public final class Anim {
 		// sitting and napping
 		boolean legged = who.kind.equals("biped") || who.kind.equals("quad") || who.kind.equals("bird");
 		if (sitA > 0.001f) {
-			if (who.kind.equals("biped")) gt.y -= 0.38f * sitA;
+			// (3.4t, the owner: "they tend to clip into the ground when playing idle animations" - a biped sat by dropping a
+			//  fixed 0.38: a small follower (Celi, Emma) sank into the floor to the waist, a tall one (KillerWatt) sat on air.
+			//  Its legs swing out flat from the hip, so the hip comes down to the floor: the drop is its own hip's height.)
+			if (who.kind.equals("biped")) gt.y -= hipDrop(mc, who, m, hp, pt) * sitA;
 			else if (who.kind.equals("quad")) gt.y -= 0.12f * sitA + 0.18f * napA;
 			else gt.y -= 0.15f * sitA;
 		}
