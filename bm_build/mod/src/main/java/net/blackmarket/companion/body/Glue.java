@@ -61,7 +61,7 @@ public final class Glue {
 			if (off(s)) return;
 			for (Bodies.Body b : Bodies.all()) {
 				var h = b.host;
-				if (h.isRemoved()) continue;
+				if (h.isRemoved() || !h.isAlive()) continue;              // (3.4u: a host dying - dropped 500 down by its going home - takes no parts with it)
 				Vec3 moved = h.position().subtract(h.xo, h.yo, h.zo);
 				if (moved.lengthSqr() < 1e-8) continue;
 				for (Display d : b.parts) {

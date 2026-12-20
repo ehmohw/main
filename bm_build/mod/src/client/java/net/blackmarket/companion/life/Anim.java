@@ -68,6 +68,11 @@ public final class Anim {
 		//  host with no AI (a follower on a stand, or the pack posing them) is drawn exactly as posed: no breathing, looking
 		//  or swaying of its own)
 		if (Minecraft.getInstance().level != null && Minecraft.getInstance().level.getEntity(host) instanceof net.minecraft.world.entity.Mob mob && mob.isNoAi()) return rs;
+		// (3.4u, the owner: "when sending them home, their model quickly vanishes and then their animation plays" - the pack
+		//  drops a follower's old host 500 blocks down as its going-home moment takes the parts, and the host lies dying there
+		//  for a second: bent round it, every part was drawn down there until the bodies were next worked out. A host that is
+		//  gone or dying has nothing to bend its parts round: they're drawn as the pack places them.)
+		if (Minecraft.getInstance().level != null && !(Minecraft.getInstance().level.getEntity(host) instanceof net.minecraft.world.entity.LivingEntity le && le.isAlive())) return rs;
 		var inner = rs.transformation();
 		int id = d.getId();
 		return new Display.RenderState(p -> bend(d, id, host, inner.get(p)), rs.billboardConstraints(), rs.brightnessOverride(),

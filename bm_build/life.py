@@ -24,7 +24,8 @@ import rigfol as RF
 from items import T
 
 OBJ_T, OBJ_M = 'bm.lft', 'bm.lfm'
-MOMENTS = {'arrive': 1, 'faint': 2, 'home': 3}
+MOMENTS = {'arrive': 1, 'faint': 2, 'home': 3, 'home_e': 4}   # (3.4u: home_e - its going home in its form, when it has one: Emma's)
+EXTRA0 = 6                                   # (3.4u: a follower's extra moments - Emma's rise into her form - 6, 7, ...)
 SAFETY = 240                          # (ticks: an anchor older than this is cleared away with whatever it holds)
 
 
@@ -218,7 +219,11 @@ def moment(G, R, name, beats, end, finish):
             if b[1] != t:
                 continue
             if b[0] == 'cmd':
-                per[t] += list(b[2])
+                # (3.4u: an effect bursts where the body is at that tick - a follower that walks or dashes off (dz) and goes in a
+                #  puff had its puff back where it started. Effects a style already moved (shift) are left as they are.)
+                dz_t = round(tl[t][4], 3)
+                per[t] += [f'execute rotated ~{tl[t][3]:.1f} 0 positioned ^ ^ ^{dz_t:g} run {l}' if dz_t and l.startswith('particle ') else l
+                           for l in b[2]]
             elif b[0] == 'face':
                 per[t] += face_lines(R, b[2])
             elif b[0] == 'say':
@@ -279,13 +284,39 @@ def _fidgets(G, R, fids):
        [f'execute as @e[type={R.ptype()},tag=bm.lfn,distance=..24] run function bm:life/take'])
 
 
+def _extra(G, R, name, n, beats, end):
+    """(3.4u) one of a follower's extra moments (Emma's rise into her Wraithfire Form): played like a fidget - its host held still,
+    its parts taken and handed back after, in its rest pose - started by its own function, life/<W>/<name>, run as its host, at it.
+    Returns 0 (and plays nothing) while another of its moments plays; `life/<W>/<name>` returns 1 when it starts."""
+    fn, W = G.fn, R.W
+    bad = sorted({b[2] for b in beats if b[0] == 'pose' and b[2] not in R.A.POSES})
+    assert not bad, f'life: {W} {name} names poses it has not got: {bad}'
+    moment(G, R, name, beats, end,
+           [f'execute as {R.psel()} run tag @s remove bm.lfp'] + ([] if R.rider else pose_lines(R, R.rest, 1.0, 4) + place_lines(R, 1, 0, 0, 0)) +
+           ['scoreboard players operation #me bm.pid = @s bm.pid',
+            f'execute as @e[{R.host},tag=bm.lfh,distance=..8] if score @s bm.pid = #me bm.pid run function bm:life/{W}/release', 'kill @s'])
+    fn(f'life/{W}/{name}', ['scoreboard players operation #me bm.pid = @s bm.pid',
+                            f'execute if entity @e[type=minecraft:marker,tag=bm.lfa_{W},distance=..8] run return 0',
+                            f'execute unless entity @e[type={R.ptype()},tag={R.all_tag},tag=!{R.fade_tag},tag=!bm.lfp,distance=..24] run return 0',
+                            'tag @s add bm.lfh', 'data merge entity @s {NoAI:1b}',
+                            f'summon minecraft:marker ~ ~ ~ {{Tags:["bm.lfa","bm.lfa_{W}","bm.lfnew"]}}',
+                            'tp @e[type=minecraft:marker,tag=bm.lfnew,distance=..1,limit=1] ~ ~ ~ ~ 0',
+                            f'scoreboard players set @e[type=minecraft:marker,tag=bm.lfnew,distance=..1] {OBJ_T} {-2 if R.rider else -1}',
+                            f'scoreboard players set @e[type=minecraft:marker,tag=bm.lfnew,distance=..1] {OBJ_M} {n}',
+                            'scoreboard players operation @e[type=minecraft:marker,tag=bm.lfnew,distance=..1] bm.pid = @s bm.pid',
+                            'tag @e[type=minecraft:marker,tag=bm.lfnew] remove bm.lfnew',
+                            f'execute as @e[type={R.ptype()},tag={R.all_tag},tag=!{R.fade_tag},tag=!bm.lfp,distance=..24] if score @s bm.pid = #me bm.pid run tag @s add bm.lfn'] +
+       ([f'execute as @e[type=minecraft:item_display,tag=bm.lfn,distance=..24] run ride @s dismount'] if R.rider else []) +
+       [f'execute as @e[type={R.ptype()},tag=bm.lfn,distance=..24] run function bm:life/take', 'return 1'])
+
+
 def attach(G, R, style):
     """the follower's three moments, and the ways in: life/<W>/arrive (as the new host, at it, facing its way - its parts
     tagged bm.lfn), life/<W>/faint and life/<W>/home (as the follower's anchor part - its body - at it)"""
     fn = G.fn
     W = R.W
     for m in MOMENTS:                                  # (every pose a moment names is one this follower has)
-        if style[m] is None:                           # (a moment it never has - Pearlman can't be knocked out)
+        if style.get(m) is None:                           # (a moment it never has - Pearlman can't be knocked out)
             continue
         bad = sorted({b[2] for b in style[m][0] if b[0] == 'pose' and b[2] not in R.A.POSES})
         assert not bad, f'life: {W} {m} names poses it has not got: {bad}'
@@ -296,13 +327,14 @@ def attach(G, R, style):
     fn(f'life/{W}/run', ['scoreboard players operation #me bm.pid = @s bm.pid',
                          # (3.4p: a going moment's parts are faded, an arrival's and a fidget's aren't: so the old follower's
                          #  going-home, still playing, never takes - and at its end kills - the new one called a moment later)
-                         f'execute if score @s {OBJ_M} matches 2..3 as @e[type={R.ptype()},tag={R.all_tag},tag=bm.lfp,tag={R.fade_tag},distance=..64] if score @s bm.pid = #me bm.pid run tag @s add bm.lfs',
-                         f'execute unless score @s {OBJ_M} matches 2..3 as @e[type={R.ptype()},tag={R.all_tag},tag=bm.lfp,tag=!{R.fade_tag},distance=..64] if score @s bm.pid = #me bm.pid run tag @s add bm.lfs',
+                         f'execute if score @s {OBJ_M} matches 2..4 as @e[type={R.ptype()},tag={R.all_tag},tag=bm.lfp,tag={R.fade_tag},distance=..64] if score @s bm.pid = #me bm.pid run tag @s add bm.lfs',
+                         f'execute unless score @s {OBJ_M} matches 2..4 as @e[type={R.ptype()},tag={R.all_tag},tag=bm.lfp,tag=!{R.fade_tag},distance=..64] if score @s bm.pid = #me bm.pid run tag @s add bm.lfs',
                          'execute as @a if score @s bm.pid = #me bm.pid run tag @s add bm.lfo'] +
        ([f'execute as @e[type=minecraft:block_display,tag={R.blocks["tag"]},distance=..64] if score @s bm.pid = #me bm.pid run tag @s add bm.lfs'] if R.blocks else []) +
        (['scoreboard players set #lff bm.rng 0', f'execute as @a[tag=bm.lfo] run scoreboard players operation #lff bm.rng = @s {R.form[0]}'] if R.form else []) +
        [f'execute if score @s {OBJ_M} matches {n} run function bm:life/{W}/{m}/tick' for m, n in MOMENTS.items() if style.get(m) is not None] +
        [f'execute if score @s {OBJ_M} matches {FID0 + i} run function bm:life/{W}/fid{i}/tick' for i in range(len(style.get('fidgets') or ()))] +
+       [f'execute if score @s {OBJ_M} matches {EXTRA0 + i} run function bm:life/{W}/{x}/tick' for i, x in enumerate(style.get('extra') or {})] +
        ['tag @a[tag=bm.lfo] remove bm.lfo', 'tag @e[tag=bm.lfs] remove bm.lfs'])
     G.FUNCS['life/tick'].append(f'execute if entity @s[{tagall}] run return run function bm:life/{W}/run')
     # ARRIVE: the host held still, invulnerable, until its entrance ends; then the parts are handed back
@@ -332,10 +364,12 @@ def attach(G, R, style):
        ([f'execute as @e[type=minecraft:item_display,tag=bm.lfn,distance=..4] run ride @s dismount'] if R.rider else []) +
        [f'execute as @e[type={R.ptype()},tag=bm.lfn,distance=..4] run function bm:life/take'])
     _fidgets(G, R, style.get('fidgets') or ())
+    for i, (x, (beats, end)) in enumerate((style.get('extra') or {}).items()):
+        _extra(G, R, x, EXTRA0 + i, beats, end)
     # FAINT and HOME: from the body part, the anchor goes where the host stood (its joint, undone), facing its way
     ax, ay, az = R.A.PIVOT[R.anchor]
-    for m in ('faint', 'home'):
-        if style[m] is None:
+    for m in ('faint', 'home', 'home_e'):
+        if style.get(m) is None:
             continue
         beats, end = style[m]
         moment(G, R, m, beats, end, ([f'tp {R.psel()} ~ ~-500 ~'] if R.mob else []) + [f'kill {R.psel()}'] + (['kill @e[type=minecraft:block_display,tag=bm.lfs]'] if R.blocks else []) + ['kill @s'])
@@ -349,7 +383,9 @@ def attach(G, R, style):
         fn(f'life/{W}/{m}_anchor', ['tag @s remove bm.lfnew', 'tag @s add bm.lfa', f'tag @s add bm.lfa_{W}', 'scoreboard players operation @s bm.pid = #me bm.pid',
                                     f'scoreboard players set @s {OBJ_M} {MOMENTS[m]}', f'scoreboard players set @s {OBJ_T} {-2 if R.rider else -1}'])
         # (from the follower's host, wherever it is: its body part starts it)
-        fn(f'life/{W}/{m}_host', ['scoreboard players operation #me bm.pid = @s bm.pid',
+        # (3.4u: its going home in its form - Emma ethereal or in Wraithfire - when the host says it's in it: style['home_e_if'])
+        alt = [f'execute {style["home_e_if"]} run return run function bm:life/{W}/home_e_host'] if m == 'home' and style.get('home_e') and style.get('home_e_if') else []
+        fn(f'life/{W}/{m}_host', alt + ['scoreboard players operation #me bm.pid = @s bm.pid',
                                  f'execute as @e[type={R.ptype()},tag={R.part_tag(R.anchor)},tag={R.all_tag},tag=!{R.fade_tag},distance=..64] if score @s bm.pid = #me bm.pid at @s run return run function bm:life/{W}/{m}'])
     fn(f'life/{W}/give', [f'tag @s add {R.fade_tag}', 'tag @s add bm.lfp', 'tag @s remove bm.pfade'] + (
         # (off its seat - where it rode, the seat's height over the feet - set down at the feet, the same height added to its
@@ -457,7 +493,7 @@ def sizes(G, late, objs):
         W = BY_PFX.get(pfx)
         if not W or pfx not in objs:
             continue
-        names = sorted(f for f in G.FUNCS if re.fullmatch(rf'life/{W}/(arrive|faint|home)/t\d+', f))
+        names = sorted(f for f in G.FUNCS if re.fullmatch(rf'life/{W}/(arrive|faint|home|home_e)/t\d+', f))
         n += CS.twin(G, names, k, 'bm.lfz')
         run = G.FUNCS[f'life/{W}/run']
         i = next(j for j, l in enumerate(run) if 'tag @s add bm.lfo' in l) + 1

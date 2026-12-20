@@ -406,7 +406,10 @@ def generate(G):
                 'execute if score #wfs bm.rng matches 0 on owner if score @s bm.emwf matches 1 unless score @s bm.emst matches 1 run scoreboard players set #wfs bm.rng 2',
                 'execute if score #wfs bm.rng matches 0 as @a if score @s bm.pid = #wfp bm.rng if score @s bm.emwf matches 1 unless score @s bm.emst matches 1 run scoreboard players set #wfs bm.rng 2',
                 'execute if score #wfs bm.rng matches 2 run tag @s add bm.emwfp',
-                'execute if entity @s[tag=bm.emwfs] if score @s bm.eme matches 0 run function bm:p57/ascend',
+                # (3.4u, the owner: "i'd have her wait to transition until the animation is done. and the transition animation
+                #  should be cool!" - not while one of her moments holds her (her entrance: bm.lfh); then her rise into it, a
+                #  moment of its own (life_styles: emma's 'rise') - or, if it can't play (another of hers is playing), next second)
+                'execute if entity @s[tag=bm.emwfs] if score @s bm.eme matches 0 unless entity @s[tag=bm.lfh] at @s run function bm:life/emma/rise',
                 'execute if entity @s[tag=bm.emwfs] if score @s bm.eme matches 1..29 run scoreboard players set @s bm.eme 30',
                 'execute if entity @s[tag=bm.emwfs] run particle minecraft:soul_fire_flame ~ ~1.2 ~ 0.3 0.5 0.3 0.01 2']
     pu = G.FUNCS['p57/pulse']

@@ -1300,6 +1300,43 @@ fidgets('pistachio', look('idle_a', 20),
 fidgets('emma', look('idle_a', 24),
         (M(rig(0, 1.0), pose(0, 'idle_hop'), face(0, 'happy'), hops(0, 2, 8, 0.3), cmd(0, snd('block.note_block.chime', 0.4, 1.4)),
            cmd(8, snd('block.note_block.chime', 0.4, 1.6), puff('minecraft:cherry_leaves', 1.4, 0.4, 5, 0)), pose(16, 'wave_a'), pose(22, 'wave_b'), pose(28, 'idle_a'), rig(30, 1.0)), 30))
+# ---- 3.4u, the owner: "take Emma's intro and exit animations into consideration for if she has her ethereal form active. it
+#      should probably play differently. if she exits in her wraithfire form, her summoning animation plays with her in her dress,
+#      but she immediately transitions, and it looks wonky. i'd have her wait to transition until the animation is done. and the
+#      transition animation should be cool!"
+#  RISE (her Wraithfire Form coming back once her entrance is over - p127's second, life/emma/rise): soul fire coils up round
+#  her, she lifts and turns once, and at the top a flash - she's ethereal, wings opening - then she settles, hovering.
+#  HOME_E (going home in her form, ethereal or Wraithfire): a wave, then up on her wings in a spiral of light, turning faster,
+#  and gone in a burst of prismatic light and petals (soul fire too, in Wraithfire).
+EM_ETH, EM_SOUL = '#e8d8ff', '#5ae0ff'
+EM_HOST = '@e[type=minecraft:cat,tag=bm.emmapet,tag=bm.lfh,distance=..8]'
+EM_WF = 'execute if entity @a[tag=bm.lfo,scores={bm.emwf=1,bm.emst=1}] run '      # (her owner has her Wraithfire on)
+EM_NWF = 'execute unless entity @a[tag=bm.lfo,scores={bm.emwf=1,bm.emst=1}] run '
+STYLE['emma']['extra'] = {'rise': (M(
+    rig(0, 1.0), pose(0, 'cast'), face(0, 'happy'),
+    cmd(0, snd('block.respawn_anchor.charge', 0.7, 1.3), snd('particle.soul_escape', 1.0, 0.8), ring('minecraft:soul_fire_flame', 0.1, 1.2, 14)),
+    spiral(0, 16, 'minecraft:soul_fire_flame', 0.0, 2.6, 1.1, 2.0, 2, 0.3), spiral(2, 16, dust(EM_SOUL, 1.1), 0.0, 2.4, 0.8, 2.0, 2, 0.2),
+    [b for t in (4, 8, 12) for b in cmd(t, snd('block.amethyst_block.chime', 0.6, 0.9 + t / 20))],
+    rig(16, 1.0, 1.1, 0, 360, 'io'), pose(14, 'hover_0'),
+    cmd(16, f'execute as {EM_HOST} if score @s bm.pid = #me bm.pid at @s run function bm:p57/ascend',
+        'particle minecraft:flash{color:[0.6,0.95,1.0,1.0]} ~ ~2.0 ~ 0 0 0 0 1', burst('minecraft:end_rod', 2.0, 20, 0.16, 0.1),
+        burst('minecraft:soul_fire_flame', 1.8, 16, 0.12), snd('entity.illusioner.cast_spell', 0.8, 1.3), snd('block.beacon.power_select', 0.7, 1.6)),
+    spread(16, 26, dust(EM_SOUL, 1.3), 0.4, 2.2, 0.1, 16), cycle(16, 34, [f'hover_{i}' for i in range(0, 16, 2)], 2),
+    cmd(24, rise('minecraft:soul', 0.6, 8, 0.04), puff(PETAL, 1.4, 0.6, 10, 0.02)),
+    rig(36, 1.0, 0.0, 0, 360, 'io')), 36)}
+STYLE['emma']['home_e_if'] = 'if score @s bm.eme matches 1..'
+STYLE['emma']['home_e'] = (M(
+    rig(0, 1.0), cycle(0, 10, ['wave_a', 'wave_b'], 3), face(0, 'happy'), say(0, 'I\'ll keep shining for you! Call me back soon~'),
+    cmd(0, snd('block.amethyst_block.chime', 0.7, 1.5)),
+    pose(10, 'hover_0'), rig(12, 1.0, 0.3, 0, 0, 'out'), cycle(12, 34, [f'hover_{i}' for i in range(16)], 1),
+    cmd(12, snd('block.beacon.power_select', 0.6, 1.8), ring(dust(EM_ETH, 1.2), 0.1, 1.0, 14)),
+    spiral(12, 32, 'minecraft:end_rod', 0.2, 3.6, 0.9, 3.0, 2, 0.3), spiral(14, 32, PETAL, 0.2, 3.4, 1.1, 2.5, 3, 0.5),
+    [b for t in range(14, 32, 3) for b in cmd(t, EM_WF + puff('minecraft:soul_fire_flame', 0.4 + (t - 12) / 6, 0.3, 3, 0.01))],
+    rig(32, 1.0, 3.2, 0, 720, 'in'),
+    cmd(32, 'particle minecraft:flash{color:[1.0,0.9,1.0,1.0]} ~ ~3.6 ~ 0 0 0 0 1', burst('minecraft:end_rod', 3.6, 28, 0.2, 0.1),
+        rain(PETAL, 4.0, 1.2, 24), [EM_WF + l for l in burst('minecraft:soul_fire_flame', 3.6, 20, 0.16)], [EM_NWF + l for l in burst(dust(EM_ETH, 1.4), 3.6, 20, 0.18)],
+        snd('entity.firework_rocket.twinkle', 1.0, 1.2), snd('block.amethyst_block.break', 0.8, 1.6), snd('block.beacon.deactivate', 0.6, 1.8)),
+    rig(33, 0.0, 3.2, 0, 720, 'step')), 33)
 # Celi: taps her foot - what's taking you so long - and huffs, frost on her breath
 fidgets('celi', look('idle', 26),
         (M(rig(0, 1.0), cycle(0, 20, ['tap', 'idle'], 4), face(0, 'tsk'), [b for t in range(0, 20, 8) for b in cmd(t, snd('block.snow.step', 0.5, 1.4))],

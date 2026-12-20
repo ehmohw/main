@@ -136,6 +136,7 @@ public final class ClientBodies {
 		for (Ref r : BY_HOST.values()) {
 			Entity host = level.getEntity(r.host);
 			if (host == null || host.isRemoved()) continue;
+			if (host instanceof net.minecraft.world.entity.LivingEntity le && !le.isAlive()) continue;   // (3.4u: dying - dropped away by its going home: its parts aren't on it any more)
 			Vec3 hostGoal = host.getInterpolation().hasActiveInterpolation() ? host.getInterpolation().target().position() : host.position();
 			Vec3 hostNow = host.position(), hostOld = new Vec3(host.xo, host.yo, host.zo);
 			for (int pid : r.parts) {

@@ -1,7 +1,8 @@
 // 3.4t: A FOLLOWER ARRIVES WHERE YOU CAN SEE IT, IN ONE PIECE (mod life/Arrivals, mixin/ArrivalHoldMixin) - the modded server only
 // (BM_PORT=25566 BM_RCON=25576). The owner: "i want to see them arrive ... their disassembled parts appear briefly in front of and
 // then shoot behind me". A regular Survival player, facing four ways in turn, uses a follower's own item (KillerWatt's spark,
-// Celi's charm, Bloo's claw): its host is set down in FRONT of the player (within 60 degrees of where they face, 4-9 blocks out),
+// Celi's charm, Bloo's claw): its host is set down in FRONT of the player (within 60 degrees of where they face, 2-9 blocks out:
+// 3.4u, where the pack put it when that's a good spot, else 3-6 out, and its own entrance plays there),
 // and every model part the player's client is sent is first sent where the body is (within 3 blocks of the host) - never at the
 // spot it was summoned and then moved.
 const { bot, rcon, sleep } = require('./lib_resp');
@@ -36,7 +37,7 @@ const res = [];
     const hx = +m[1], hz = +m[3], dx = hx - (X + 0.5), dz = hz - (Z + 0.5), dist = Math.hypot(dx, dz);
     const fx = -Math.sin(yaw * Math.PI / 180), fz = Math.cos(yaw * Math.PI / 180);
     const ang = Math.acos(Math.max(-1, Math.min(1, (dx * fx + dz * fz) / (dist || 1)))) * 180 / Math.PI;
-    ok(`${F.n} (facing ${yaw}): set down in front of the player`, ang <= 60 && dist >= 4 && dist <= 9.5, `${dist.toFixed(1)} blocks out, ${ang.toFixed(0)} degrees off`);
+    ok(`${F.n} (facing ${yaw}): set down in front of the player`, ang <= 60 && dist >= 2 && dist <= 9.5, `${dist.toFixed(1)} blocks out, ${ang.toFixed(0)} degrees off`);
     // (the parts: the item displays the client was sent near the arrival)
     const parts = [...seen.values()].filter(e => Math.hypot(e.x - (X + 0.5), e.z - (Z + 0.5)) < 16 && e.t === 75);
     if (process.env.DBG) console.log(parts.map(e => `${e.t}@${e.x.toFixed(1)},${e.z.toFixed(1)}`).join(" "));
