@@ -68,6 +68,8 @@ public class PartnerWheel extends Screen {
 	private boolean loaded, noWheel;
 	private int hover = -1;                           // (0-3 a command, 10+ a partner)
 	private boolean picked;
+	private boolean kept;                             // (3.4u: up after a call or a send-home - the key again shuts it)
+	private long again;                               // (when the ring was last asked for again)
 
 	public PartnerWheel(KeyMapping key) {
 		super(Component.literal("Partner Wheel"));
@@ -250,12 +252,37 @@ public class PartnerWheel extends Screen {
 			P p = partners.get(h - 10);
 			String cmd = right ? p.menu : p.lead;
 			if (cmd == null) return;
-			picked = true;
 			CompoundTag t = new CompoundTag(); t.putString("op", "pw_do"); t.putString("cmd", cmd.startsWith("/") ? cmd.substring(1) : cmd);
 			send(t);
+			if (!right) {
+				// (3.4u, the owner: "the partner wheel menu quickly flashes away when you summon or send home a partner. it
+				// should remain entirely" - a call or a send-home leaves the wheel up, its ring asked for again as they go or
+				// come; Esc, a click outside or the key again shuts it)
+				kept = true; again = System.currentTimeMillis();
+				minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
+				CompoundTag q = new CompoundTag(); q.putString("op", "pw_list"); send(q);
+				return;
+			}
+			picked = true;
 		} else return;
 		minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
 		onClose();
+	}
+
+	@Override
+	public boolean keyPressed(KeyEvent e) {
+		if (kept && key.matches(e)) { onClose(); return true; }
+		return super.keyPressed(e);
+	}
+
+	@Override
+	public void tick() {
+		super.tick();
+		// (the ring once more a moment after a pick: an arrival or a goodbye can take the pack a beat to settle)
+		if (again > 0 && System.currentTimeMillis() - again > 600) {
+			again = 0;
+			CompoundTag q = new CompoundTag(); q.putString("op", "pw_list"); send(q);
+		}
 	}
 
 	static void send(CompoundTag t) { if (ClientPlayNetworking.canSend(BmPayload.ToServer.TYPE)) ClientPlayNetworking.send(new BmPayload.ToServer(t)); }
@@ -271,6 +298,7 @@ public class PartnerWheel extends Screen {
 	@Override
 	public boolean keyReleased(KeyEvent e) {
 		if (key.matches(e)) {
+			if (kept) return true;                    // (kept up after a pick: the key's press shuts it, its release nothing)
 			if (hover >= 0) act(hover, false);
 			else if (System.currentTimeMillis() - opened < 300) {        // (a tap: the Partners page)
 				picked = true; onClose();

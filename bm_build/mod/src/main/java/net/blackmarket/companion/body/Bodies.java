@@ -158,7 +158,7 @@ public final class Bodies {
 		Map<Integer, Integer> sticky = new HashMap<>();
 		for (ServerLevel level : s.getAllLevels()) {
 			Map<Integer, Body> hosts = new HashMap<>(), members = new HashMap<>();
-			List<Display> parts = new ArrayList<>();
+			List<Display> parts = new ArrayList<>(), loose = new ArrayList<>();
 			List<Interaction> relays = new ArrayList<>();
 			List<Display> worn = new ArrayList<>();            // (a Champion's medal and regalia: pieces that wear a bone)
 			java.util.Set<Integer> seen = new java.util.HashSet<>();
@@ -169,6 +169,7 @@ public final class Bodies {
 					if (e instanceof Mob m && m.isInvisible() && m.isAlive()) { hosts.put(m.getId(), new Body(m)); hide.add(m.getId()); }
 					else if (e instanceof Display.ItemDisplay w && boneTag(w) != null) worn.add(w);
 					else if (e instanceof Display d && Geom.boxesOf(d) != null) parts.add(d);
+					else if (e instanceof Display d) loose.add(d);
 					else if (e instanceof Interaction i && i.entityTags().contains("bm.bhit")) relays.add(i);
 				}
 			}
@@ -182,6 +183,38 @@ public final class Bodies {
 						for (Body b : hosts.values()) {
 							double dist = d.distanceTo(b.host);
 							if (dist <= reach(b.host) && dist < best && kin(d, b.host)) { best = dist; owner = b; }
+						}
+					}
+					if (owner == null) continue;
+					owner.parts.add(d);
+					sticky.put(d.getId(), owner.host.getId());
+				}
+				// (3.4u: the rest of each body - its parts whose shape the mod doesn't know: a look's or a form's model, a cosmetic,
+				//  a shiny palette. They're its own when they carry the same part prefix as its known parts (bm.ep_ from bm.ep_head)
+				//  or its roster prefix. Before, they weren't in the body at all: the glue carried the known parts on with the host
+				//  each tick and left these a tick behind, so a moving follower came apart - the owner: "Emma's model just separated
+				//  terribly as she was fighting ... her entire torso rising above her head". Their shape stays unknown: they move
+				//  with the body, they're not hit.)
+				Map<Body, java.util.Set<String>> pres = new HashMap<>();
+				for (Body b : hosts.values()) {
+					java.util.Set<String> ps = new java.util.HashSet<>();
+					for (Display d : b.parts) for (String t : d.entityTags()) { int u = t.indexOf('_'); if (t.startsWith("bm.") && u > 3) ps.add(t.substring(0, u + 1)); }
+					var who = net.blackmarket.companion.life.Roster.of(b.host);
+					if (who != null) ps.add(who.pre);
+					pres.put(b, ps);
+				}
+				for (Display d : loose) {
+					Body owner = null;
+					Integer was = PART_HOST.get(d.getId());
+					if (was != null && hosts.containsKey(was) && d.distanceTo(hosts.get(was).host) <= reach(hosts.get(was).host) + 2) owner = hosts.get(was);
+					else {
+						double best = Double.MAX_VALUE;
+						for (Body b : hosts.values()) {
+							double dist = d.distanceTo(b.host);
+							if (dist > reach(b.host) || dist >= best) continue;
+							boolean mine = false;
+							for (String t : d.entityTags()) { int u = t.indexOf('_'); if (u > 3 && pres.get(b).contains(t.substring(0, u + 1))) { mine = true; break; } }
+							if (mine) { best = dist; owner = b; }
 						}
 					}
 					if (owner == null) continue;

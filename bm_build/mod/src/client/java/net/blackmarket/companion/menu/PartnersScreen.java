@@ -77,6 +77,9 @@ public class PartnersScreen extends MultiButtonDialogScreen {
 		return false;
 	}
 
+	/** the page came back (a call or a send-home reopens it): the same screen, its rows asked for again */
+	public void refresh() { ask(); }
+
 	private void ask() {
 		CompoundTag t = new CompoundTag(); t.putString("op", "pw_list");
 		ClientPlayNetworking.send(new BmPayload.ToServer(t));

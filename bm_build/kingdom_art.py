@@ -284,7 +284,13 @@ def rp(R, van):
         R2.wj('assets/bm/models/item/emma_crescent.json', {'parent': 'minecraft:item/handheld', 'textures': {'layer0': 'bm:item/emma_crescent'},
                                                            'display': {'thirdperson_righthand': {'rotation': [0, -90, 55], 'translation': [0, 6, 0.5], 'scale': [1.25, 1.25, 0.85]},
                                                                        'firstperson_righthand': {'rotation': [0, -90, 25], 'translation': [1.13, 4.2, 1.13], 'scale': [0.95, 0.95, 0.68]}}})
-        R2.wj('assets/bm/items/emma_crescent.json', {'model': {'type': 'minecraft:model', 'model': 'bm:item/emma_crescent'}})
+        # (3.4u, the owner: "Player doesn't hold Emma's axe correctly. Also, it should be modeled like the axe she holds" - in the
+        #  hand, on the ground and in a frame it's her own axe, the very elements on her ethereal right arm (phase57_art's ee_armr),
+        #  stood up with her grip (where her fist closes on the shaft) at the hand; the inventory keeps the owner's sprite)
+        R2.wj('assets/bm/models/item/emma_crescent_3d.json', crescent_3d(R2))
+        R2.wj('assets/bm/items/emma_crescent.json', {'model': {'type': 'minecraft:select', 'property': 'minecraft:display_context',
+              'cases': [{'when': 'gui', 'model': {'type': 'minecraft:model', 'model': 'bm:item/emma_crescent'}}],
+              'fallback': {'type': 'minecraft:model', 'model': 'bm:item/emma_crescent_3d'}}})
         shield = {'thirdperson_righthand': {'rotation': [0, 90, 0], 'translation': [0, 0, -2], 'scale': [1.0, 1.0, 1.0]},
                   'thirdperson_lefthand': {'rotation': [0, 90, 0], 'translation': [0, 0, -2], 'scale': [1.0, 1.0, 1.0]},
                   'firstperson_righthand': {'rotation': [0, 180, 5], 'translation': [-2, 1, -4], 'scale': [0.8, 0.8, 0.8]},
@@ -320,3 +326,36 @@ if __name__ == '__main__':
     for i, (k, im) in enumerate(icons().items()): sheet.alpha_composite(im, (192 + 16 * (i % 8), 16 * (i // 8)))
     sheet.resize((sheet.width * 4, sheet.height * 4), Image.NEAREST).save(os.path.join(out, 'kingdom_art.png'))
     print('wrote', os.path.join(out, 'kingdom_art.png'))
+
+# (3.4u) Emma's axe as an item: ee_armr's axe elements (shaft, collar, ribbon wrap, crescent, tips), turned so the shaft stands
+#  up (+y, the head at the top), the crescent out to one side in the item's plane (x), the axe's thickness through it (z);
+#  her grip - the shaft where her fist closes on it - at the model's middle (8, 8, 8), which the hand holds
+def crescent_3d(R2):
+    import json
+    arm = json.load(open(R2.p('assets', 'bm', 'models', 'item', 'ee_armr.json')))
+    els = arm['elements']
+    fist = next(e for e in els if any(f['texture'] == '#ee_glove' for f in e['faces'].values()))
+    shaft = next(e for e in els if any(f['texture'] == '#ee_shaft' for f in e['faces'].values()))
+    gx = (shaft['from'][0] + shaft['to'][0]) / 2; gy = (shaft['from'][1] + shaft['to'][1]) / 2
+    gz = (fist['from'][2] + fist['to'][2]) / 2
+    # old -> new: x' = 8 + (y - gy), y' = 8 - (z - gz), z' = 8 + (x - gx); each face goes with its normal
+    FACE = {'up': 'east', 'down': 'west', 'north': 'up', 'south': 'down', 'east': 'south', 'west': 'north'}
+    out = []
+    for e in els[els.index(shaft):]:          # (the axe: from the shaft on, as phase57_art's arm() adds it - before it, her arm)
+        a, b = e['from'], e['to']
+        f = [8 + (a[1] - gy), 8 - (b[2] - gz), 8 + (a[0] - gx)]
+        t = [8 + (b[1] - gy), 8 - (a[2] - gz), 8 + (b[0] - gx)]
+        out.append({'from': [round(v, 3) for v in f], 'to': [round(v, 3) for v in t],
+                    'faces': {FACE[k]: v for k, v in e['faces'].items()}})
+    used = {f['texture'][1:] for e in out for f in e['faces'].values()}
+    tex = {k: v for k, v in arm['textures'].items() if k in used}
+    tex['particle'] = arm['textures'].get('ee_steel', next(iter(tex.values())))
+    return {'textures': tex, 'elements': out, 'display': {
+        # (held as she holds it: from the fist forward, the crescent hanging beneath the head)
+        'thirdperson_righthand': {'rotation': [0, -90, 0], 'translation': [0, 0, 0], 'scale': [0.8, 0.8, 0.8]},
+        'thirdperson_lefthand': {'rotation': [0, 90, 0], 'translation': [0, 0, 0], 'scale': [0.8, 0.8, 0.8]},
+        'firstperson_righthand': {'rotation': [0, -90, 10], 'translation': [2, 1, 0], 'scale': [0.6, 0.6, 0.6]},
+        'firstperson_lefthand': {'rotation': [0, 90, -10], 'translation': [2, 1, 0], 'scale': [0.6, 0.6, 0.6]},
+        'ground': {'rotation': [0, 0, 0], 'translation': [0, -2, 0], 'scale': [0.4, 0.4, 0.4]},
+        'fixed': {'rotation': [0, 0, -45], 'translation': [-1.6, -4.0, 0], 'scale': [0.5, 0.5, 0.5]},
+        'head': {'rotation': [0, 0, 0], 'translation': [0, 0, 0], 'scale': [0.6, 0.6, 0.6]}}}

@@ -81,6 +81,9 @@ removed** (with the ported features missing):
   - arrivals (`life/Arrivals`, t455, t470): a called follower is set down 5-8 blocks IN FRONT of its owner (within 55 degrees
     of their facing, never behind: the owner wants to see it arrive) and walks in. The pack's new displays are kept from players
     (`ArrivalHoldMixin` on `ChunkMap.addEntity`) until the tick's end, once placed, so no model is ever seen in pieces.
+  - bodies (`body/Bodies`, 3.4u): a body is EVERY display on its host - the shaped (`Geom`) parts and the loose ones whose
+    tag prefix (`bm.ep_`, ...) matches - so the glue carries all of them and the client knows every role (head, wings). Leaving
+    the loose ones out split models apart (Emma's wings turning alone, her torso above her head, the bubble at cat height).
   Debug switches on `bm.mod`: `#nogate 1` (every gated line runs); `#nodims`, `#noplace`, `#noface`, `#nowheel`, `#nohonour`,
   `#nocase`, `#nolooks`, `#nofollow`, `#nopairs`, `#nostrikes`, `#noregalia`, `#noorphans`, `#nodolls`, `#nokeep`, `#noticks` now just turn that
   system OFF (since 3.4r there's no pack way to hand it back to); `#noticks 1` stops the whole clock. `#tickpack 1` (or the tag

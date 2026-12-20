@@ -79,6 +79,11 @@ public final class Bubbles {
 			int[] xy = screen(mc, g, eye, at);
 			if (xy == null) continue;
 			double dist = eye.distanceTo(at);
+			// (3.4u, the owner: "if a follower is bringing me a drop, i can see the drop they're holding through walls" - it's
+			//  drawn over the screen, so nothing in the world hid it: now only while you could see their mouth)
+			if (dist > 32) continue;
+			var seen = mc.level.clip(new ClipContext(eye, at, ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, mc.player));
+			if (seen.getType() == HitResult.Type.BLOCK && seen.getLocation().distanceTo(eye) < dist - 0.3) continue;
 			float sc = (float) Math.max(0.35, Math.min(1.2, 6 / Math.max(1, dist)));
 			g.pose().pushMatrix();
 			g.pose().translate(xy[0], xy[1]);

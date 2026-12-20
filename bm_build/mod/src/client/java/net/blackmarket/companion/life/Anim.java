@@ -32,7 +32,7 @@ public final class Anim {
 
 	/** one follower's motion, kept between frames */
 	static final class Motion {
-		float lastT = -1, yaw, yawRate, speed, lookYaw, lookPitch, squashAt = -1000, squashAmt, sitAmt, napAmt;
+		float lastT = -1, yaw, yawRate, speed, lookYaw, lookPitch, squashAt = -1000, squashAmt, sitAmt, napAmt, seatAmt;
 		boolean init, wasAir, turning; double px, py, pz, fall;
 		float body;                                       // (3.4g: the yaw its body is shown at - it turns only when it must)
 		final Map<String, float[]> spr = new HashMap<>();   // role -> {sway, swayV, swing, swingV}
@@ -145,6 +145,8 @@ public final class Anim {
 		return host == null ? null : w;
 	}
 
+	static final float FOLD = -70;     // (3.4u: a seated biped's wings and capes, swung back behind her - a positive turn brought them forward over her lap)
+
 	/** how far a sitting biped comes down: its hips' height above its feet, less a leg's half-width (0.38 if unknown) */
 	static float hipDrop(Minecraft mc, ClientLife.Who who, Motion m, Vec3 feet, float pt) {
 		float hip = 0; int n = 0;
@@ -206,6 +208,9 @@ public final class Anim {
 		boolean sit = g.equals("sit") || g.equals("nap");
 		m.sitAmt += ((sit ? 1 : 0) - m.sitAmt) * Math.min(1, dt * 5);
 		m.napAmt += ((g.equals("nap") ? 1 : 0) - m.napAmt) * Math.min(1, dt * 3);
+		// (3.4u: told to sit - the pack poses that itself; all the client adds is the wings' and capes' fold, below)
+		boolean seated = host instanceof net.minecraft.world.entity.TamableAnimal ta && ta.isInSittingPose();
+		m.seatAmt += ((seated ? 1 : 0) - m.seatAmt) * Math.min(1, dt * 5);
 		float sitA = smooth(m.sitAmt), napA = smooth(m.napAmt);
 
 		// G: the whole body about its feet
@@ -364,11 +369,20 @@ public final class Anim {
 		// legs: sitting
 		if (legged && sitA > 0.001f) {
 			if (who.kind.equals("biped") || who.kind.equals("bird")) for (String l : who.legs) m.rot.merge(l, new Quaternionf().rotateX(-80 * D * sitA), (a, c) -> a.mul(c));
+			// (3.4u, the owner: "having ethereal emma sit messes up her wings" - wings and capes hang from the shoulders nearly to
+			// the ground, so a sitting biped's drop put their tips under it: seated, they fan back behind her instead)
+
 			else {
 				for (String l : who.back) m.rot.merge(l, new Quaternionf().rotateX(-70 * D * sitA), (a, c) -> a.mul(c));
 				if (napA > 0) for (String l : who.front) m.rot.merge(l, new Quaternionf().rotateX(-70 * D * napA), (a, c) -> a.mul(c));
 			}
 		}
+		// (3.4u, the owner: "having ethereal emma sit messes up her wings" - wings and capes hang from the shoulders nearly to
+		// the ground, so seated (told to sit, or a sit gesture) their tips went under it: they fan back behind instead)
+		float fold = Math.max(sitA, smooth(m.seatAmt));
+		if (who.kind.equals("biped") && fold > 0.001f && who.body != null) for (var pe : who.parent.entrySet())
+			if ((pe.getKey().contains("wing") || pe.getKey().contains("cape")) && who.body.equals(pe.getValue()))
+				m.rot.merge(pe.getKey(), new Quaternionf().rotateX(FOLD * D * fold), (a, c) -> a.mul(c));
 		// springs: tails, capes, hair, wings, fins (a tail wags on "wag")
 		for (var sp : who.springs.entrySet()) {
 			float[] st = m.spr.computeIfAbsent(sp.getKey(), k -> new float[4]);
