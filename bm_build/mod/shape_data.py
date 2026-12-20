@@ -158,7 +158,7 @@ def models_of(node, out):
 def used_models():
     """the item models the datapack names (on its displays, its gear, anything)"""
     ids = set()
-    pat = re.compile(r'item_model"?\s*[:=]\s*\\?"(bm:[a-z0-9_/.]+)')
+    pat = re.compile(r'item_model"?\s*(?:[:=]|set value)\s*\\?"(bm:[a-z0-9_/.]+)')
     for f in glob.glob(f'{DP}/**/*', recursive=True):
         if os.path.isfile(f) and f.endswith(('.mcfunction', '.json')):
             ids.update(pat.findall(open(f, encoding='utf-8').read()))
