@@ -56,18 +56,29 @@ public final class Glue {
 		});
 	}
 
+	static final java.util.Map<java.util.UUID, Vec3> LAST = new java.util.HashMap<>();
+
 	static void glue(MinecraftServer s) {
+		if (s.getTickCount() % 200 == 0) LAST.keySet().removeIf(u -> Bodies.all().stream().noneMatch(b -> b.host.getUUID().equals(u)));
 		{
 			if (off(s)) return;
 			for (Bodies.Body b : Bodies.all()) {
 				var h = b.host;
 				if (h.isRemoved() || !h.isAlive()) continue;              // (3.4u: a host dying - dropped 500 down by its going home - takes no parts with it)
-				Vec3 moved = h.position().subtract(h.xo, h.yo, h.zo);
+				// (3.4w, the owner: "followers with catch up mode can have their models get stuck upon catching up". A host
+				//  teleported to its owner has its old place reset to the new one, so it read as not having moved and its parts
+				//  stayed behind. Where the host ended the last tick is kept here: a jump carries every part still back there.)
+				Vec3 hn = h.position(), was = LAST.get(h.getUUID());
+				LAST.put(h.getUUID(), hn);
+				boolean jumped = was != null && was.distanceToSqr(h.xo, h.yo, h.zo) > 4 * 4 && was.distanceToSqr(hn) > 4 * 4;
+				Vec3 from = jumped ? was : new Vec3(h.xo, h.yo, h.zo);
+				Vec3 moved = hn.subtract(from);
 				if (moved.lengthSqr() < 1e-8) continue;
 				for (Display d : b.parts) {
 					if (d.isRemoved() || d.level() != h.level() || fading(d)) continue;
 					Vec3 now = d.position();
-					if (now.distanceToSqr(h.xo, h.yo, h.zo) > 32 * 32) continue;
+					if (now.distanceToSqr(from) > 32 * 32) continue;
+					if (jumped && now.distanceToSqr(hn) < now.distanceToSqr(from)) continue;   // (already set down with it: an arrival)
 					Vec3 to = now.add(moved);
 					d.setPos(to.x, to.y, to.z);
 				}

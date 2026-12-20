@@ -48,7 +48,7 @@ public final class ClientBodies {
 		}
 	}
 
-	public static void clear() { BY_HOST.clear(); MEMBERS.clear(); WEAR.clear(); HIDE.clear(); LAST_OFF.clear(); LAST_TURN.clear(); }
+	public static void clear() { BY_HOST.clear(); MEMBERS.clear(); WEAR.clear(); HIDE.clear(); LAST_OFF.clear(); LAST_TURN.clear(); TRUTH.clear(); DRAWN.clear(); }
 
 	/**
 	 * THE CHAMPIONS' REGALIA, KEPT ON. A Champion's medal and regalia are displays of their own that copy their bone (the
@@ -129,9 +129,11 @@ public final class ClientBodies {
 	 */
 	static final Map<Integer, Vec3> LAST_OFF = new HashMap<>();
 	static final Map<Integer, float[]> LAST_TURN = new HashMap<>();
+	static final Map<Integer, Vec3> TRUTH = new HashMap<>(), DRAWN = new HashMap<>();
 	static void glue(ClientLevel level) {
 		Map<Integer, Vec3> seen = new HashMap<>();
 		Map<Integer, float[]> turns = new HashMap<>();
+		Map<Integer, Vec3> truths = new HashMap<>(), drawn = new HashMap<>();
 		double worst = 0;
 		for (Ref r : BY_HOST.values()) {
 			Entity host = level.getEntity(r.host);
@@ -141,13 +143,24 @@ public final class ClientBodies {
 			Vec3 hostNow = host.position(), hostOld = new Vec3(host.xo, host.yo, host.zo);
 			for (int pid : r.parts) {
 				if (!(level.getEntity(pid) instanceof Display d) || d.isRemoved()) continue;
-				Vec3 goal = d.getInterpolation().hasActiveInterpolation() ? d.getInterpolation().target().position() : d.position();
+				// (3.4w: the part's place as the SERVER last put it. Once its own easing ended, d.position() was the place this glue
+				//  had drawn it at - read back as the server's, so while the host still eased (sitting down, settling after a
+				//  fidget) every quiet part crept off the body a little each tick, and stayed off: the owner's split models.
+				//  A part placed outright by the server (no easing) is told apart by not being where the glue left it.)
+				Vec3 goal;
+				if (d.getInterpolation().hasActiveInterpolation()) goal = d.getInterpolation().target().position();
+				else {
+					Vec3 truth = TRUTH.get(pid), left = DRAWN.get(pid);
+					goal = truth != null && left != null && d.position().distanceToSqr(left) < 1e-8 ? truth : d.position();
+				}
+				truths.put(pid, goal);
 				Vec3 off = goal.subtract(hostGoal);
 				if (off.lengthSqr() > 32 * 32) continue;                 // (a part sent far off - a throw, a fade: its own way)
 				Vec3 was = LAST_OFF.getOrDefault(pid, off);
 				Vec3 at = hostNow.add(off), from = hostOld.add(was);
 				if (DEBUG) worst = Math.max(worst, at.distanceTo(d.position()));
 				d.setPosRaw(at.x, at.y, at.z);
+				drawn.put(pid, at);
 				d.xo = from.x; d.yo = from.y; d.zo = from.z;
 				d.xOld = from.x; d.yOld = from.y; d.zOld = from.z;
 				seen.put(pid, off);
@@ -167,6 +180,8 @@ public final class ClientBodies {
 		}
 		LAST_OFF.clear(); LAST_OFF.putAll(seen);
 		LAST_TURN.clear(); LAST_TURN.putAll(turns);
+		TRUTH.clear(); TRUTH.putAll(truths);
+		DRAWN.clear(); DRAWN.putAll(drawn);
 		if (DEBUG && worst > 0.05) org.slf4j.LoggerFactory.getLogger("bmcompanion").info("glue: a part was {} off its place on the body", String.format("%.3f", worst));
 	}
 }
