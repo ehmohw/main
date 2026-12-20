@@ -64,6 +64,15 @@ public final class Anim {
 		LifeSettings.read();
 		if (!LifeSettings.motion) return rs;
 		if (s != null && (s.flags & 32) != 0) return rs;      // (the pack's own moment: it poses them itself)
+		// (3.4v, the owner: "look what happens to Emma's model after performing an idle animation ... it was so clean prior to
+		//  porting to the mod" / "look what happened when I sat her down" / "it's actually the worst it's ever been now". The pack
+		//  poses every follower itself, every few ticks - idle, walk, hover, sit. Bent on top of that by the client's own life
+		//  (breathing, looking, springs, a seated fold), a body the pack had already posed came apart: her outer wings knocked
+		//  off, her head under her torso seated - worst once 3.4u let the client see all her parts. Now the client bends a body
+		//  only while it plays something of its own (a gesture or a duo/trio scene: lifeg), never while the pack has it sitting;
+		//  the rest of the time it is drawn exactly as the pack posed it, as before the mod.)
+		if (s == null || s.g.isEmpty()) return rs;
+		if (Minecraft.getInstance().level != null && Minecraft.getInstance().level.getEntity(host) instanceof net.minecraft.world.entity.TamableAnimal ta && ta.isInSittingPose()) return rs;
 		// (3.4g, the owner: "armor stand followers shouldn't move at all - they're essentially statues for display only" - a
 		//  host with no AI (a follower on a stand, or the pack posing them) is drawn exactly as posed: no breathing, looking
 		//  or swaying of its own)
