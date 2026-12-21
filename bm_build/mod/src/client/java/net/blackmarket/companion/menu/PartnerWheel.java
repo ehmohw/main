@@ -144,15 +144,11 @@ public class PartnerWheel extends Screen {
 
 	// ================================================================ picking: by the mouse's direction from the middle
 	private int at(double mx, double my) {
-		int cx = width / 2, cy = height / 2;
-		if (pageCount() > 1) {
-			int py = cy + R_OUT + 31;
-			if (my >= py && my <= py + 14) {
-				if (mx >= cx - 74 && mx <= cx - 60) return 30;      // (< prev page)
-				if (mx >= cx + 60 && mx <= cx + 74) return 31;      // (> next page)
-			}
+		double dx = mx - width / 2.0, dy = my - height / 2.0, d = Math.hypot(dx, dy);
+		if (pageCount() > 1 && Math.abs(dy) <= 10) {
+			if (dx >= -R_IN - 16 && dx <= -R_IN - 2) return 30;      // (< prev page)
+			if (dx >= R_IN + 2 && dx <= R_IN + 16) return 31;        // (> next page)
 		}
-		double dx = mx - cx, dy = my - cy, d = Math.hypot(dx, dy);
 		if (d < R_IN * 0.8) return -1;
 		double ang = (Math.toDegrees(Math.atan2(dx, -dy)) + 360) % 360;   // (0 up, clockwise)
 		if ((d < R_SPLIT || partners.isEmpty()) && emo()) return 20 + (int) (((ang + 36) % 360) / 72);
@@ -258,16 +254,14 @@ public class PartnerWheel extends Screen {
 			c1 = 0xFF000000 | PURPLE;
 		}
 		int by = cy + R_OUT + 34;
-		if (pc > 1) {
-			Pixel.button(g, cx - 74, by - 3, 14, 14, PURPLE, hover == 30, false);
-			g.centeredText(f, Component.literal("◀"), cx - 67, by, 0xFFFFFFFF);
-			Pixel.button(g, cx + 60, by - 3, 14, 14, PURPLE, hover == 31, false);
-			g.centeredText(f, Component.literal("▶"), cx + 67, by, 0xFFFFFFFF);
-		}
 		g.centeredText(f, Component.literal(l1), cx, by, c1);
 		if (l2 != null) for (var line : f.split(Component.literal(l2), 260)) { by += 10; g.centeredText(f, line, cx, by, 0xFFD8D0E0); }
-		// (the HUD's line for each, in the middle box: how many are out, plus page count if >1 page)
+		// (the HUD's line for each, in the middle box: how many are out, plus page arrows if >1 page)
 		if (pc > 1) {
+			Pixel.button(g, cx - R_IN - 16, cy - 9, 14, 18, PURPLE, hover == 30, false);
+			g.centeredText(f, Component.literal("◀"), cx - R_IN - 9, cy - 4, 0xFFFFFFFF);
+			Pixel.button(g, cx + R_IN + 2, cy - 9, 14, 18, PURPLE, hover == 31, false);
+			g.centeredText(f, Component.literal("▶"), cx + R_IN + 9, cy - 4, 0xFFFFFFFF);
 			g.centeredText(f, Component.literal((page + 1) + "/" + pc), cx, cy - 10, 0xFFFFE080);
 			g.centeredText(f, Component.literal(CrewHud.crew.size() + " near"), cx, cy + 2, 0xFFA898C0);
 		} else {
