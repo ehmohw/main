@@ -55,7 +55,45 @@ public final class FollowerAI {
 	static final double NEAR = 16;            // (how far round you a follower looks for a foe, in Aggressive)
 
 	public static void init() {
-		ServerTickEvents.END_SERVER_TICK.register(s -> { if (s.getTickCount() % 10 == 0) tick(s); });
+		ServerTickEvents.END_SERVER_TICK.register(s -> {
+			if (s.getTickCount() % 2 == 0) separate(s);
+			if (s.getTickCount() % 10 == 0) tick(s);
+		});
+	}
+
+	/** 3.5d: personal space - gently steer nearby followers apart so they don't stack or walk inside one another */
+	static void separate(MinecraftServer s) {
+		final double MIN = 1.4, MIN2 = MIN * MIN;
+		for (ServerPlayer p : s.getPlayerList().getPlayers()) {
+			if (!(p.level() instanceof ServerLevel level)) continue;
+			List<TamableAnimal> near = level.getEntitiesOfClass(TamableAnimal.class, p.getBoundingBox().inflate(24),
+				e -> Followers.isPackFollower(e) && e.isAlive() && !e.isOrderedToSit() && !e.isInSittingPose() && !e.isPassenger() && !e.isNoAi() && e.getTarget() == null);
+			int n = near.size();
+			if (n < 2) continue;
+			for (int i = 0; i < n; i++) {
+				TamableAnimal a = near.get(i);
+				double px = 0, pz = 0;
+				for (int j = 0; j < n; j++) {
+					if (i == j) continue;
+					TamableAnimal b = near.get(j);
+					if (Math.abs(a.getY() - b.getY()) > 1.5) continue;
+					double dx = a.getX() - b.getX(), dz = a.getZ() - b.getZ();
+					double d2 = dx * dx + dz * dz;
+					if (d2 >= MIN2) continue;
+					if (d2 < 1e-4) {
+						double ang = (a.getId() * 2.399963229728653) % (Math.PI * 2);
+						dx = Math.cos(ang); dz = Math.sin(ang); d2 = 1.0;
+					}
+					double d = Math.sqrt(d2), w = (MIN - Math.min(d, MIN)) / MIN;
+					px += (dx / d) * w; pz += (dz / d) * w;
+				}
+				double len = Math.hypot(px, pz);
+				if (len > 1e-4) {
+					double push = Math.min(0.11, 0.085 * len);
+					a.setDeltaMovement(a.getDeltaMovement().add(px / len * push, 0, pz / len * push));
+				}
+			}
+		}
 	}
 
 	static void tick(MinecraftServer s) {
