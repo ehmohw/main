@@ -219,6 +219,25 @@ public final class Crew {
 				p.level().playSound(null, p.blockPosition(), SoundEvents.RAID_HORN.value(), SoundSource.PLAYERS, 0.35f, 1.6f);
 				say(p, "✦ Rally! Signature moves ready.", 0xFFE070);
 			}
+			case "mode" -> {
+				int m = Math.max(0, Math.min(2, t.getIntOr("m", 1)));
+				Objective obj = s.getScoreboard().getObjective("bm.fmode");
+				if (obj == null) return;
+				int n = 0;
+				for (TamableAnimal f : fs) {
+					s.getScoreboard().getOrCreatePlayerScore(f, obj).set(m);
+					if (m == 2 && f.getTarget() != null) f.setTarget(null);
+					n++;
+				}
+				String[] names = { "Aggressive", "Neutral", "Passive" };
+				int[] cols = { 0xFF6A5A, 0xFFE870, 0x8AD08A };
+				if (n == 0) say(p, "None of your followers are near.", 0xAAAAAA);
+				else {
+					p.level().playSound(null, p.blockPosition(), SoundEvents.UI_BUTTON_CLICK.value(), SoundSource.PLAYERS, 0.35f, m == 0 ? 1.2f : m == 1 ? 1.0f : 0.85f);
+					say(p, "Battle mode: " + names[m] + " (" + n + " follower" + (n == 1 ? "" : "s") + ")", cols[m]);
+					hud(s);
+				}
+			}
 			default -> {}
 		}
 	}

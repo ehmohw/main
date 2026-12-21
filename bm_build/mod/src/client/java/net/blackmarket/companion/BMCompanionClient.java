@@ -20,7 +20,7 @@ import net.minecraft.resources.Identifier;
  *  pack's menus drawn by the mod (menu/BmDialogScreen) - a key in Controls › Black Market switches back to the game's own. */
 public class BMCompanionClient implements ClientModInitializer {
 	static final KeyMapping.Category CAT = KeyMapping.Category.register(Identifier.fromNamespaceAndPath("bmcompanion", "keys"));
-	static KeyMapping menus, pack, wheel, hud, hudMove, attack, hold, regroup, rally;
+	static KeyMapping menus, pack, wheel, partnersKey, hud, hudMove, attack, hold, regroup, rally;
 
 	/** an order's own key: to the server (Attack: what you're looking at) */
 	static void order(net.minecraft.client.Minecraft mc, KeyMapping k, String c) {
@@ -71,6 +71,7 @@ public class BMCompanionClient implements ClientModInitializer {
 		// choose; the crew HUD on and off. (3.3a: it was G, which is vanilla's Quick Actions key - that opened first, so the
 		// wheel never did. A wheel still on G while Quick Actions is too moves to V once, below.)
 		wheel = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.bmcompanion.wheel", InputConstants.KEY_V, CAT));
+		partnersKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.bmcompanion.partners", InputConstants.KEY_B, CAT));
 		attack = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.bmcompanion.attack", InputConstants.UNKNOWN.getValue(), CAT));
 		hold = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.bmcompanion.hold", InputConstants.UNKNOWN.getValue(), CAT));
 		regroup = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.bmcompanion.regroup", InputConstants.UNKNOWN.getValue(), CAT));
@@ -142,12 +143,18 @@ public class BMCompanionClient implements ClientModInitializer {
 				var t = new net.minecraft.nbt.CompoundTag(); t.putString("op", "key_pack");
 				ClientPlayNetworking.send(new BmPayload.ToServer(t));
 			}
-			// (3.2r) the wheel: opened as the key goes down, acted on as it comes up (PartnerWheel)
+			// (3.5e) the wheel: tap to toggle open/closed; Partners Page has its own rebindable key (default B)
 			while (wheel.consumeClick()) {
 				if (mc.player == null || mc.gui.screen() != null) continue;
 				if (System.currentTimeMillis() - net.blackmarket.companion.menu.PartnerWheel.closedAt < 250) continue;
 				if (!ClientPlayNetworking.canSend(BmPayload.ToServer.TYPE)) { mc.player.sendOverlayMessage(Component.literal("This server doesn't have the Black Market mod.")); continue; }
 				mc.gui.setScreen(new net.blackmarket.companion.menu.PartnerWheel(wheel));
+			}
+			while (partnersKey.consumeClick()) {
+				if (mc.player == null || mc.gui.screen() != null) continue;
+				if (!ClientPlayNetworking.canSend(BmPayload.ToServer.TYPE)) { mc.player.sendOverlayMessage(Component.literal("This server doesn't have the Black Market mod.")); continue; }
+				var t = new net.minecraft.nbt.CompoundTag(); t.putString("op", "pw_open");
+				ClientPlayNetworking.send(new BmPayload.ToServer(t));
 			}
 			order(mc, attack, "attack"); order(mc, hold, "hold"); order(mc, regroup, "regroup"); order(mc, rally, "special");
 			while (hud.consumeClick()) {

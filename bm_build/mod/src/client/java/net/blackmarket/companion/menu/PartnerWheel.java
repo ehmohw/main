@@ -70,10 +70,15 @@ public class PartnerWheel extends Screen {
 	private boolean loaded, noWheel;
 	private int hover = -1;                           // (0-3 a command, 10+ a partner)
 	private boolean picked;
-	private boolean kept;                             // (3.4u: up after a call or a send-home - the key again shuts it)
+	private boolean kept = true;                      // (3.5e: tap V to open and stay open; press V again, Esc, or click outside to close)
 	private boolean sawRelease;                       // (3.5d: ignore OS key-repeat while V is held down)
 	private long again;                               // (when the ring was last asked for again)
 	public static long closedAt;                      // (3.5d: debounce reopen after closing so holding V never pops up Partners menu)
+	private int dragIdx = -1;                         // (3.5e: index in partners being click-dragged to reorder, -1 none)
+	private double dragStartX, dragStartY;
+	private boolean dragging;
+	static final String[] MODE_NAMES = { "Aggressive", "Neutral", "Passive" };
+	static final int[] MODE_COLS = { 0xE05A4A, 0xD8B840, 0x58B86A };
 
 	public PartnerWheel(KeyMapping key) {
 		super(Component.literal("Partner Wheel"));
@@ -154,6 +159,15 @@ public class PartnerWheel extends Screen {
 				if (mx >= cx + 60 && mx <= cx + 74) return 31;      // (> next page)
 			}
 		}
+		// (3.5e: battle mode buttons at the bottom: 40=Aggressive, 41=Neutral, 42=Passive)
+		int my0 = cy + R_OUT + 58;
+		if (my >= my0 && my <= my0 + 16) {
+			int bw = 64, gap = 6, startX = cx - (bw * 3 + gap * 2) / 2;
+			for (int i = 0; i < 3; i++) {
+				int bx = startX + i * (bw + gap);
+				if (mx >= bx && mx <= bx + bw) return 40 + i;
+			}
+		}
 		double dx = mx - cx, dy = my - cy, d = Math.hypot(dx, dy);
 		if (d < R_IN * 0.8) return -1;
 		double ang = (Math.toDegrees(Math.atan2(dx, -dy)) + 360) % 360;   // (0 up, clockwise)
@@ -212,23 +226,38 @@ public class PartnerWheel extends Screen {
 		// ---------------------------------------------------------- OUTER: your partners (paged, 8 per ring)
 		int start = pageStart(), n = pageSize(), pc = pageCount();
 		for (int i = 0; i < n; i++) {
-			P p = partners.get(start + i);
+			int idx = start + i;
+			P p = partners.get(idx);
 			int[] o = spot(i * 360.0 / n, R_OUT, cx, cy);
 			boolean hov = hover == 10 + i;
+			boolean isDragged = dragging && dragIdx == idx;
 			int s = hov ? 30 : 26;
 			int bx = o[0] - s / 2, by = o[1] - s / 2;
-			Pixel.rect(g, bx - 2, by - 2, bx + s + 2, by + s + 2, hov ? 0xFFFFE080 : p.out ? 0xFF3FBF4F : 0xFF000000);
+			int border = isDragged ? 0x60FFE080 : hov ? (dragging ? 0xFF60FFFF : 0xFFFFE080) : p.out ? 0xFF3FBF4F : 0xFF000000;
+			Pixel.rect(g, bx - 2, by - 2, bx + s + 2, by + s + 2, border);
 			Pixel.rect(g, bx, by, bx + s, by + s, 0xFF3A2A1E);
 			if (p.face != null) {
 				var pose = g.pose(); pose.pushMatrix(); pose.translate(bx, by); pose.scale(s / 32f, s / 32f);
 				g.blit(GuiPipeline.TEXTURED, p.face.head(), 0, 0, 0, 0, 32, 32, 32, 32);
 				pose.popMatrix();
 			} else g.centeredText(f, Component.literal(p.name.isEmpty() ? "?" : p.name.substring(0, 1)), o[0], o[1] - 4, 0xFFFFFFFF);
-			if (p.dim) Pixel.rect(g, bx, by, bx + s, by + s, 0x90000000);
+			if (p.dim || isDragged) Pixel.rect(g, bx, by, bx + s, by + s, 0x90000000);
 			String nm = f.plainSubstrByWidth(p.name, 64);
 			int ty = by + s + 4;
 			Pixel.rect(g, o[0] - f.width(nm) / 2 - 2, ty - 1, o[0] + f.width(nm) / 2 + 2, ty + 9, 0xA0000000);
 			g.centeredText(f, Component.literal(nm), o[0], ty, 0xFF000000 | p.col);
+		}
+		// (3.5e: draw dragged partner icon following the cursor)
+		if (dragging && dragIdx >= 0 && dragIdx < partners.size()) {
+			P dp = partners.get(dragIdx);
+			int ds = 28, dbx = mx - ds / 2, dby = my - ds / 2;
+			Pixel.rect(g, dbx - 2, dby - 2, dbx + ds + 2, dby + ds + 2, 0xFFFFE080);
+			Pixel.rect(g, dbx, dby, dbx + ds, dby + ds, 0xFF3A2A1E);
+			if (dp.face != null) {
+				var pose = g.pose(); pose.pushMatrix(); pose.translate(dbx, dby); pose.scale(ds / 32f, ds / 32f);
+				g.blit(GuiPipeline.TEXTURED, dp.face.head(), 0, 0, 0, 0, 32, 32, 32, 32);
+				pose.popMatrix();
+			} else g.centeredText(f, Component.literal(dp.name.isEmpty() ? "?" : dp.name.substring(0, 1)), mx, my - 4, 0xFFFFFFFF);
 		}
 		// ---------------------------------------------------------- the middle: what you're over
 		String l1, l2 = null; int c1 = 0xFFFFFFFF;
@@ -240,15 +269,27 @@ public class PartnerWheel extends Screen {
 		} else if (hover >= 20 && hover < 25) {
 			Cmd c = EMOTES[hover - 20];
 			l1 = c.glyph() + " " + c.label(); l2 = c.tip(); c1 = 0xFF000000 | c.col();
+		} else if (hover >= 40 && hover <= 42) {
+			int m = hover - 40;
+			l1 = "Battle Mode: " + MODE_NAMES[m];
+			l2 = m == 0 ? "Attack nearby hostiles automatically" : m == 1 ? "Fight what you hit or what hurts you" : "Never attack — stay peaceful";
+			c1 = 0xFF000000 | MODE_COLS[m];
 		} else if (hover == 30 || hover == 31) {
 			l1 = hover == 30 ? "◀ Previous page" : "Next page ▶";
 			l2 = "Page " + (page + 1) + " of " + pc + " (or scroll mouse wheel)";
 			c1 = 0xFF000000 | PURPLE;
 		} else if (hover >= 10 && hover - 10 < n) {
 			P p = partners.get(start + hover - 10);
-			l1 = (p.out ? "Send " + p.name + " home" : "Call " + p.name);
-			l2 = p.dim ? p.tip : "Right-click: " + p.name + "'s menu";
-			c1 = 0xFF000000 | p.col;
+			if (dragging && dragIdx >= 0 && dragIdx < partners.size()) {
+				P dp = partners.get(dragIdx);
+				l1 = dragIdx == start + hover - 10 ? "Drag onto another slot to swap" : "Swap " + dp.name + " ↔ " + p.name;
+				l2 = "Release to reorder your favourites";
+				c1 = 0xFF60FFFF;
+			} else {
+				l1 = (p.out ? "Send " + p.name + " home" : "Call " + p.name);
+				l2 = p.dim ? p.tip : "Drag: reorder · Right-click: menu";
+				c1 = 0xFF000000 | p.col;
+			}
 		} else {
 			l1 = "Partner Wheel";
 			l2 = !loaded ? "…" : noWheel ? "No Partner Wheel with you - orders only"
@@ -268,6 +309,19 @@ public class PartnerWheel extends Screen {
 		}
 		g.centeredText(f, Component.literal(l1), cx, by, c1);
 		if (l2 != null) for (var line : f.split(Component.literal(l2), 260)) { by += 10; g.centeredText(f, line, cx, by, 0xFFD8D0E0); }
+		// (3.5e: bottom battle mode buttons - Aggressive / Neutral / Passive)
+		int my0 = cy + R_OUT + 58;
+		int bw = 64, gap = 6, startX = cx - (bw * 3 + gap * 2) / 2;
+		int curMode = CrewHud.crew.isEmpty() ? -1 : CrewHud.crew.get(0).mode();
+		boolean allSame = !CrewHud.crew.isEmpty() && CrewHud.crew.stream().allMatch(x -> x.mode() == curMode);
+		for (int i = 0; i < 3; i++) {
+			int bx = startX + i * (bw + gap);
+			boolean hov = hover == 40 + i;
+			boolean active = allSame && curMode == i;
+			if (active) Pixel.rect(g, bx - 1, my0 - 1, bx + bw + 1, my0 + 17, 0xFFFFE080);
+			Pixel.button(g, bx, my0, bw, 16, MODE_COLS[i], hov, false);
+			g.centeredText(f, Component.literal(MODE_NAMES[i]), bx + bw / 2, my0 + 4, 0xFFFFFFFF);
+		}
 		// (the HUD's line for each, in the middle box: how many are out, plus page count if >1 page)
 		if (pc > 1) {
 			g.centeredText(f, Component.literal((page + 1) + "/" + pc), cx, cy - 10, 0xFFFFE080);
@@ -291,6 +345,12 @@ public class PartnerWheel extends Screen {
 			picked = true;
 			CompoundTag t = new CompoundTag(); t.putString("op", "emote"); t.putString("e", EMOTES[h - 20].id());
 			send(t);
+		} else if (h >= 40 && h <= 42) {
+			CompoundTag t = new CompoundTag(); t.putString("op", "cmd"); t.putString("c", "mode"); t.putInt("m", h - 40);
+			send(t);
+			kept = true;
+			minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
+			return;
 		} else if (h == 30) { flip(-1); return; }
 		else if (h == 31) { flip(1); return; }
 		else if (h >= 10 && h - 10 < pageSize()) {
@@ -356,19 +416,55 @@ public class PartnerWheel extends Screen {
 	public boolean mouseClicked(MouseButtonEvent e, boolean dbl) {
 		int h = at(e.x(), e.y());
 		if (h < 0) { onClose(); return true; }
-		act(h, e.button() == InputConstants.MOUSE_BUTTON_RIGHT);
+		boolean right = e.button() == InputConstants.MOUSE_BUTTON_RIGHT;
+		if (!right && h >= 10 && h - 10 < pageSize() && !Favourites.list().isEmpty()) {
+			dragIdx = pageStart() + (h - 10);
+			dragStartX = e.x(); dragStartY = e.y();
+			dragging = false;
+			return true;
+		}
+		act(h, right);
 		return true;
+	}
+
+	@Override
+	public boolean mouseDragged(MouseButtonEvent e, double dx, double dy) {
+		if (dragIdx >= 0 && !dragging && Math.hypot(e.x() - dragStartX, e.y() - dragStartY) > 6.0) {
+			dragging = true;
+			kept = true;
+		}
+		return dragging || super.mouseDragged(e, dx, dy);
+	}
+
+	@Override
+	public boolean mouseReleased(MouseButtonEvent e) {
+		if (dragIdx >= 0 && e.button() == InputConstants.MOUSE_BUTTON_LEFT) {
+			int from = dragIdx;
+			boolean wasDrag = dragging;
+			dragIdx = -1; dragging = false;
+			int h = at(e.x(), e.y());
+			if (wasDrag) {
+				if (h >= 10 && h - 10 < pageSize()) {
+					int to = pageStart() + (h - 10);
+					if (from != to && from < partners.size() && to < partners.size()) {
+						P a = partners.get(from), b = partners.get(to);
+						partners.set(from, b); partners.set(to, a);
+						Favourites.swap(a.name, b.name);
+						minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
+					}
+				}
+				return true;
+			}
+			if (h >= 10 && h - 10 < pageSize()) act(h, false);
+			return true;
+		}
+		return super.mouseReleased(e);
 	}
 
 	@Override
 	public boolean keyReleased(KeyEvent e) {
 		if (key.matches(e)) {
-			if (kept) { sawRelease = true; return true; }   // (kept up after a pick: next fresh press shuts it, not OS key-repeat)
-			if (hover >= 0) act(hover, false);
-			else if (System.currentTimeMillis() - opened < 300) {        // (a tap: the Partners page)
-				picked = true; onClose();
-				CompoundTag t = new CompoundTag(); t.putString("op", "pw_open"); send(t);
-			} else onClose();
+			sawRelease = true;                        // (3.5e: wheel stays open on release; next fresh press of V closes it)
 			return true;
 		}
 		return super.keyReleased(e);
@@ -393,6 +489,14 @@ public class PartnerWheel extends Screen {
 			if (l.remove(name)) { save(); return true; }
 			if (l.size() >= MAX) return false;
 			l.add(name); save(); return true;
+		}
+		public static void swap(String a, String b) {
+			List<String> l = list();
+			int ia = l.indexOf(a), ib = l.indexOf(b);
+			if (ia >= 0 && ib >= 0 && ia != ib) {
+				l.set(ia, b); l.set(ib, a);
+				save();
+			}
 		}
 		private static void save() { try { Files.createDirectories(file().getParent()); Files.write(file(), list()); } catch (Exception ignored) {} }
 	}
