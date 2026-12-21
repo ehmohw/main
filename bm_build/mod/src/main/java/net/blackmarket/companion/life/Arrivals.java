@@ -40,7 +40,7 @@ public final class Arrivals {
 
 	static final Set<String> WALKERS = Set.of("biped", "quad", "robe", "serpent");
 	static final double[] DIST = { 4.0, 5.0, 3.0, 6.0 };          // (3.4u: near enough to see the entrance well, not on top of you)
-	static final float[] TURN = { 0, 20, -20, 40, -40, 55, -55 };   // (3.4t: in front, where you see it - never behind you)
+	static final float[] TURN = { 0, 24, -24, 48, -48, 72, -72, 95, -95 };   // (3.5h: wider fan so multiple summoned followers don't stack)
 	static final boolean DEBUG = Boolean.getBoolean("bmcompanion.debug");
 
 	public static void init() {
@@ -104,7 +104,7 @@ public final class Arrivals {
 		Roster.F who = Roster.of(f);
 		ServerPlayer p = f.getOwner() instanceof ServerPlayer o && o.level() == level ? o : null;
 		Vec3 spot = null;
-		if (p != null && who != null && WALKERS.contains(who.kind) && Followers.isPackFollower(f))
+		if (p != null && who != null && Followers.isPackFollower(f) && (WALKERS.contains(who.kind) || crowded(level, f, f.position())))
 			spot = good(level, f, p, f.position()) ? f.position() : spot(level, f, p);
 		float face = p == null ? f.getYRot() : (float) (Mth.atan2(p.getZ() - (spot == null ? f.getZ() : spot.z), p.getX() - (spot == null ? f.getX() : spot.x)) * Mth.RAD_TO_DEG) - 90f;
 		if (spot != null && spot.distanceToSqr(f.position()) > 1e-4) {  // (set down there before anyone has seen it, its new parts with it)
@@ -137,9 +137,20 @@ public final class Arrivals {
 		return fits(level, f, p, v);
 	}
 
+	/** is another pack follower already standing right here? */
+	static boolean crowded(ServerLevel level, TamableAnimal f, Vec3 v) {
+		AABB near = new AABB(v.x - 1.8, v.y - 2.0, v.z - 1.8, v.x + 1.8, v.y + 2.0, v.z + 1.8);
+		for (TamableAnimal o : level.getEntitiesOfClass(TamableAnimal.class, near, e -> e != f && e.isAlive() && Followers.isPackFollower(e))) {
+			double dx = o.getX() - v.x, dz = o.getZ() - v.z;
+			if (dx * dx + dz * dz < 1.8 * 1.8) return true;
+		}
+		return false;
+	}
+
 	static boolean fits(ServerLevel level, TamableAnimal f, ServerPlayer p, Vec3 v) {
 		AABB box = f.getDimensions(f.getPose()).makeBoundingBox(v);
 		if (!level.noCollision(f, box) || level.containsAnyLiquid(box)) return false;
+		if (crowded(level, f, v)) return false;
 		Vec3 eye = v.add(0, Math.min(1.0, f.getBbHeight() * 0.8), 0);
 		return level.clip(new ClipContext(eye, p.getEyePosition(), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, f)).getType() == HitResult.Type.MISS;
 	}

@@ -1,5 +1,7 @@
 package net.blackmarket.companion.mixin;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -8,18 +10,32 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import net.blackmarket.companion.Followers;
+import net.blackmarket.companion.body.FollowerAI;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.ai.goal.FollowOwnerGoal;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
+import net.minecraft.world.phys.Vec3;
 
-/** ...and while it's behind, it hurries: the further back, the faster (up to 1.8x its walk), easing off as it closes in. */
+/** ...and while it's behind, it hurries: the further back, the faster (up to 1.8x its walk), easing off as it closes in.
+ *  When 2+ pack followers follow the same owner, each paths to its own formation slot behind the owner so they don't walk inside one another. */
 @Mixin(FollowOwnerGoal.class)
 public abstract class FollowOwnerGoalMixin {
 	@Shadow @Final private TamableAnimal tamable;
 	@Shadow private LivingEntity owner;
 	@Shadow @Final private PathNavigation navigation;
 	@Shadow @Final private double speedModifier;
+
+	@WrapOperation(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/ai/navigation/PathNavigation;moveTo(Lnet/minecraft/world/entity/Entity;D)Z"))
+	private boolean bmcompanion$formation(PathNavigation nav, Entity target, double speed, Operation<Boolean> orig) {
+		if (owner != null && Followers.isPackFollower(tamable) && tamable.level() instanceof ServerLevel level) {
+			Vec3 slot = FollowerAI.formationSpot(level, tamable, owner);
+			if (slot != null && nav.moveTo(slot.x, slot.y, slot.z, speed)) return true;
+		}
+		return orig.call(nav, target, speed);
+	}
 
 	@Inject(method = "tick", at = @At("TAIL"))
 	private void bmcompanion$hurry(CallbackInfo ci) {
