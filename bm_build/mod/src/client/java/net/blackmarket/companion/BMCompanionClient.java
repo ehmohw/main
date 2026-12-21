@@ -145,6 +145,7 @@ public class BMCompanionClient implements ClientModInitializer {
 			// (3.2r) the wheel: opened as the key goes down, acted on as it comes up (PartnerWheel)
 			while (wheel.consumeClick()) {
 				if (mc.player == null || mc.gui.screen() != null) continue;
+				if (System.currentTimeMillis() - net.blackmarket.companion.menu.PartnerWheel.closedAt < 250) continue;
 				if (!ClientPlayNetworking.canSend(BmPayload.ToServer.TYPE)) { mc.player.sendOverlayMessage(Component.literal("This server doesn't have the Black Market mod.")); continue; }
 				mc.gui.setScreen(new net.blackmarket.companion.menu.PartnerWheel(wheel));
 			}
