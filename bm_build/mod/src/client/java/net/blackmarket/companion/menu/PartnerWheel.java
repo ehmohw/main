@@ -65,6 +65,7 @@ public class PartnerWheel extends Screen {
 	private final String targetName;
 	private final long opened = System.currentTimeMillis();
 	private final List<P> partners = new ArrayList<>();
+	private final List<P> active = new ArrayList<>(); // (3.5k: all currently summoned followers, always shown at the top of the wheel)
 	private int page;                                 // (3.5c: 8 partners per page, scroll or arrows to flip through up to 64 favourites)
 	private static final int PER_PAGE = 8;
 	private boolean loaded, noWheel;
@@ -96,6 +97,7 @@ public class PartnerWheel extends Screen {
 	// ================================================================ the partners (the same list the Partners page gets)
 	public void update(CompoundTag t) {
 		partners.clear();
+		active.clear();
 		var ops = minecraft.level == null ? null : minecraft.level.registryAccess().createSerializationContext(NbtOps.INSTANCE);
 		List<P> all = new ArrayList<>();
 		String name = null, lead = null, tip = null, menu = null; boolean out = false, dim = false;
@@ -112,6 +114,7 @@ public class PartnerWheel extends Screen {
 			tip = comp(ops, a.get("tooltip")).getString();
 		}
 		if (name != null) all.add(make(name, out, dim, lead, menu, tip));
+		for (P p : all) if (p.out) active.add(p);
 		List<String> fav = Favourites.list();
 		if (!fav.isEmpty()) {
 			for (String n : fav) for (P p : all) if (p.name.equals(n) && partners.size() < Favourites.MAX) partners.add(p);
@@ -152,6 +155,18 @@ public class PartnerWheel extends Screen {
 	// ================================================================ picking: by the mouse's direction from the middle
 	private int at(double mx, double my) {
 		int cx = width / 2, cy = height / 2;
+		// (3.5k: active followers bar at the top of the wheel: 100 + i)
+		if (!active.isEmpty()) {
+			int as = 22, agap = 6, ay = Math.max(16, cy - R_OUT - 48);
+			int totalW = active.size() * as + (active.size() - 1) * agap;
+			int ax0 = cx - totalW / 2;
+			if (my >= ay - 2 && my <= ay + as + 2) {
+				for (int i = 0; i < active.size(); i++) {
+					int bx = ax0 + i * (as + agap);
+					if (mx >= bx - 2 && mx <= bx + as + 2) return 100 + i;
+				}
+			}
+		}
 		if (pageCount() > 1) {
 			int py = cy + R_OUT + 31;
 			if (my >= py && my <= py + 14) {
@@ -205,6 +220,28 @@ public class PartnerWheel extends Screen {
 		if (hover >= 0) {
 			double dx = mx - cx, dy = my - cy, d = Math.max(1, Math.hypot(dx, dy));
 			for (int s = R_IN; s < Math.min(d, R_OUT + 20); s += 3) Pixel.rect(g, cx + (int) (dx / d * s), cy + (int) (dy / d * s), cx + (int) (dx / d * s) + 1, cy + (int) (dy / d * s) + 1, 0x90FFFFFF);
+		}
+		// ---------------------------------------------------------- TOP: active followers bar (always visible at top!)
+		if (!active.isEmpty()) {
+			int as = 22, agap = 6, ay = Math.max(16, cy - R_OUT - 48);
+			int totalW = active.size() * as + (active.size() - 1) * agap;
+			int ax0 = cx - totalW / 2;
+			Pixel.rect(g, ax0 - 6, ay - 13, ax0 + totalW + 6, ay + as + 5, 0xA0140E1C);
+			Pixel.rect(g, ax0 - 6, ay - 13, ax0 + totalW + 6, ay - 12, 0xFF3FBF4F);
+			g.centeredText(f, Component.literal("Active (" + active.size() + ")"), cx, ay - 11, 0xFF70E880);
+			for (int i = 0; i < active.size(); i++) {
+				P ap = active.get(i);
+				int bx = ax0 + i * (as + agap);
+				boolean hov = hover == 100 + i;
+				int border = hov ? 0xFFFFE080 : 0xFF3FBF4F;
+				Pixel.rect(g, bx - 2, ay - 2, bx + as + 2, ay + as + 2, border);
+				Pixel.rect(g, bx, ay, bx + as, ay + as, 0xFF3A2A1E);
+				if (ap.face != null) {
+					var pose = g.pose(); pose.pushMatrix(); pose.translate(bx, ay); pose.scale(as / 32f, as / 32f);
+					g.blit(GuiPipeline.TEXTURED, ap.face.head(), 0, 0, 0, 0, 32, 32, 32, 32);
+					pose.popMatrix();
+				} else g.centeredText(f, Component.literal(ap.name.isEmpty() ? "?" : ap.name.substring(0, 1)), bx + as / 2, ay + as / 2 - 4, 0xFFFFFFFF);
+			}
 		}
 		// ---------------------------------------------------------- INNER: your orders
 		for (int i = 0; i < (emo() ? 5 : 4); i++) {
@@ -284,6 +321,11 @@ public class PartnerWheel extends Screen {
 			l1 = hover == 30 ? "◀ Previous page" : "Next page ▶";
 			l2 = "Page " + (page + 1) + " of " + pc + " (or scroll mouse wheel)";
 			c1 = 0xFF000000 | PURPLE;
+		} else if (hover >= 100 && hover - 100 < active.size()) {
+			P ap = active.get(hover - 100);
+			l1 = "Send " + ap.name + " home";
+			l2 = "Active follower · Click: send home · Right-click: menu";
+			c1 = 0xFF000000 | ap.col;
 		} else if (hover >= 10 && hover - 10 < n) {
 			P p = partners.get(start + hover - 10);
 			if (dragging && dragIdx >= 0 && dragIdx < partners.size()) {
@@ -370,7 +412,20 @@ public class PartnerWheel extends Screen {
 			return;
 		} else if (h == 30) { flip(-1); return; }
 		else if (h == 31) { flip(1); return; }
-		else if (h >= 10 && h - 10 < pageSize()) {
+		else if (h >= 100 && h - 100 < active.size()) {
+			P p = active.get(h - 100);
+			String cmd = right ? p.menu : p.lead;
+			if (cmd == null) return;
+			CompoundTag t = new CompoundTag(); t.putString("op", "pw_do"); t.putString("cmd", cmd.startsWith("/") ? cmd.substring(1) : cmd);
+			send(t);
+			if (!right) {
+				kept = true; again = System.currentTimeMillis();
+				minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
+				CompoundTag q = new CompoundTag(); q.putString("op", "pw_list"); send(q);
+				return;
+			}
+			picked = true;
+		} else if (h >= 10 && h - 10 < pageSize()) {
 			P p = partners.get(pageStart() + h - 10);
 			String cmd = right ? p.menu : p.lead;
 			if (cmd == null) return;
