@@ -159,8 +159,8 @@ public class PartnerWheel extends Screen {
 				if (mx >= cx + 60 && mx <= cx + 74) return 31;      // (> next page)
 			}
 		}
-		// (3.5e: battle mode buttons at the bottom: 40=Aggressive, 41=Neutral, 42=Passive)
-		int my0 = cy + R_OUT + 58;
+		// (3.5e: battle mode buttons at the bottom: 40=Aggressive, 41=Neutral, 42=Passive; 3.5i: 43=Send All Home below Neutral)
+		int my0 = Math.min(height - 38, cy + R_OUT + 58);
 		if (my >= my0 && my <= my0 + 16) {
 			int bw = 64, gap = 6, startX = cx - (bw * 3 + gap * 2) / 2;
 			for (int i = 0; i < 3; i++) {
@@ -168,6 +168,8 @@ public class PartnerWheel extends Screen {
 				if (mx >= bx && mx <= bx + bw) return 40 + i;
 			}
 		}
+		int my1 = my0 + 20, hw = 92;
+		if (my >= my1 && my <= my1 + 16 && mx >= cx - hw / 2 && mx <= cx + hw / 2) return 43;
 		double dx = mx - cx, dy = my - cy, d = Math.hypot(dx, dy);
 		if (d < R_IN * 0.8) return -1;
 		double ang = (Math.toDegrees(Math.atan2(dx, -dy)) + 360) % 360;   // (0 up, clockwise)
@@ -274,6 +276,10 @@ public class PartnerWheel extends Screen {
 			l1 = "Battle Mode: " + MODE_NAMES[m];
 			l2 = m == 0 ? "Attack nearby hostiles automatically" : m == 1 ? "Fight what you hit or what hurts you" : "Never attack — stay peaceful";
 			c1 = 0xFF000000 | MODE_COLS[m];
+		} else if (hover == 43) {
+			l1 = "Send All Home";
+			l2 = "Dismiss every follower you currently have out";
+			c1 = 0xFFD0A0FF;
 		} else if (hover == 30 || hover == 31) {
 			l1 = hover == 30 ? "◀ Previous page" : "Next page ▶";
 			l2 = "Page " + (page + 1) + " of " + pc + " (or scroll mouse wheel)";
@@ -309,8 +315,8 @@ public class PartnerWheel extends Screen {
 		}
 		g.centeredText(f, Component.literal(l1), cx, by, c1);
 		if (l2 != null) for (var line : f.split(Component.literal(l2), 260)) { by += 10; g.centeredText(f, line, cx, by, 0xFFD8D0E0); }
-		// (3.5e: bottom battle mode buttons - Aggressive / Neutral / Passive)
-		int my0 = cy + R_OUT + 58;
+		// (3.5e: bottom battle mode buttons - Aggressive / Neutral / Passive; 3.5i: Send All Home directly below Neutral)
+		int my0 = Math.min(height - 38, cy + R_OUT + 58);
 		int bw = 64, gap = 6, startX = cx - (bw * 3 + gap * 2) / 2;
 		int curMode = CrewHud.crew.isEmpty() ? -1 : CrewHud.crew.get(0).mode();
 		boolean allSame = !CrewHud.crew.isEmpty() && CrewHud.crew.stream().allMatch(x -> x.mode() == curMode);
@@ -322,6 +328,10 @@ public class PartnerWheel extends Screen {
 			Pixel.button(g, bx, my0, bw, 16, MODE_COLS[i], hov, false);
 			g.centeredText(f, Component.literal(MODE_NAMES[i]), bx + bw / 2, my0 + 4, 0xFFFFFFFF);
 		}
+		int my1 = my0 + 20, hw = 92;
+		boolean anyOut = !CrewHud.crew.isEmpty() || partners.stream().anyMatch(P::out);
+		Pixel.button(g, cx - hw / 2, my1, hw, 16, 0x9E64C8, hover == 43, !anyOut);
+		g.centeredText(f, Component.literal("Send All Home"), cx, my1 + 4, anyOut ? 0xFFFFFFFF : 0xFFA0A0A0);
 		// (the HUD's line for each, in the middle box: how many are out, plus page count if >1 page)
 		if (pc > 1) {
 			g.centeredText(f, Component.literal((page + 1) + "/" + pc), cx, cy - 10, 0xFFFFE080);
@@ -350,6 +360,13 @@ public class PartnerWheel extends Screen {
 			send(t);
 			kept = true;
 			minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
+			return;
+		} else if (h == 43) {
+			CompoundTag t = new CompoundTag(); t.putString("op", "cmd"); t.putString("c", "home_all");
+			send(t);
+			kept = true; again = System.currentTimeMillis();
+			minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
+			CompoundTag q = new CompoundTag(); q.putString("op", "pw_list"); send(q);
 			return;
 		} else if (h == 30) { flip(-1); return; }
 		else if (h == 31) { flip(1); return; }

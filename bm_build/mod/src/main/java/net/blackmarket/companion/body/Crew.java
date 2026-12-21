@@ -238,6 +238,12 @@ public final class Crew {
 					hud(s);
 				}
 			}
+			case "home_all" -> {
+				FOCUS.remove(p.getUUID());
+				for (TamableAnimal f : fs) release(f);
+				run(s, p, "function bm:p179/w/sendall", "tag @s remove bm.pwreo");
+				hud(s);
+			}
 			default -> {}
 		}
 	}
