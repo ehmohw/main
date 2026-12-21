@@ -64,7 +64,7 @@ public final class Glue {
 			if (off(s)) return;
 			for (Bodies.Body b : Bodies.all()) {
 				var h = b.host;
-				if (h.isRemoved() || !h.isAlive()) continue;              // (3.4u: a host dying - dropped 500 down by its going home - takes no parts with it)
+				if (h.isRemoved() || !h.isAlive() || h.entityTags().contains("bm.npc")) continue;              // (3.4u: a host dying - dropped 500 down by its going home - takes no parts with it; NPCs stay put)
 				// (3.4w, the owner: "followers with catch up mode can have their models get stuck upon catching up". A host
 				//  teleported to its owner has its old place reset to the new one, so it read as not having moved and its parts
 				//  stayed behind. Where the host ended the last tick is kept here: a jump carries every part still back there.)
@@ -75,7 +75,7 @@ public final class Glue {
 				Vec3 moved = hn.subtract(from);
 				if (moved.lengthSqr() < 1e-8) continue;
 				for (Display d : b.parts) {
-					if (d.isRemoved() || d.level() != h.level() || fading(d)) continue;
+					if (d.isRemoved() || d.level() != h.level() || fading(d) || d.entityTags().contains("bm.npc")) continue;
 					Vec3 now = d.position();
 					if (now.distanceToSqr(from) > 32 * 32) continue;
 					if (jumped && now.distanceToSqr(hn) < now.distanceToSqr(from)) continue;   // (already set down with it: an arrival)

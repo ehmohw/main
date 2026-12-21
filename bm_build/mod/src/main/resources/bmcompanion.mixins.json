@@ -6,6 +6,7 @@
 		"TeleportToOwnerMixin",
 		"FollowOwnerGoalMixin",
 		"QuietDialogMixin",
+		"QuietTriggerMixin",
 		"MerchantPayMixin",
 		"DisplayAccess",
 		"ItemDisplayAccess",

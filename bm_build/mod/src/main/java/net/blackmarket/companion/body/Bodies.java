@@ -146,15 +146,27 @@ public final class Bodies {
 
 	static boolean skipPart(Display d) {
 		var tags = d.entityTags();
-		return tags.contains("bm.cgbd") || tags.contains("bm.cgbdp") || tags.contains("bm.fxs");
+		return tags.contains("bm.cgbd") || tags.contains("bm.cgbdp") || tags.contains("bm.fxs")
+			|| tags.contains("bm.crowd") || tags.contains("bm.walker") || tags.contains("bm.acrew")
+			|| tags.contains("bm.gvdrat") || tags.contains("bm.vledger_d") || tags.contains("bm.key_display");
+	}
+
+	private static boolean metaTag(String t) {
+		return t.startsWith("bm.crw_") || t.startsWith("bm.mt") || t.equals("bm.seen") || t.equals("bm.new")
+			|| t.equals("bm.td") || t.equals("bm.r3d") || t.equals("bm.rv") || t.equals("bm.lfp")
+			|| t.equals("bm.ally") || t.equals("bm.named") || t.equals("bm.hold") || t.equals("bm.park");
 	}
 
 	/** do two entities share a tag stem (bm.bop_head / bm.bopet: "bo")? */
 	static boolean kin(Entity a, Entity b) {
-		for (String x : a.entityTags()) {
-			if (!x.startsWith("bm.") || x.length() < 5) continue;
-			for (String y : b.entityTags())
-				if (y.startsWith("bm.") && y.length() >= 5 && x.charAt(3) == y.charAt(3) && x.charAt(4) == y.charAt(4)) return true;
+		var ta = a.entityTags();
+		var tb = b.entityTags();
+		if (ta.contains("bm.npc") != tb.contains("bm.npc")) return false;
+		if (ta.contains("bm.rat_sprite") && a.distanceTo(b) > 1.5) return false;
+		for (String x : ta) {
+			if (!x.startsWith("bm.") || x.length() < 5 || metaTag(x)) continue;
+			for (String y : tb)
+				if (y.startsWith("bm.") && y.length() >= 5 && !metaTag(y) && x.charAt(3) == y.charAt(3) && x.charAt(4) == y.charAt(4)) return true;
 		}
 		return false;
 	}
@@ -171,6 +183,14 @@ public final class Bodies {
 			for (ServerPlayer p : level.players()) {
 				for (Entity e : level.getEntities((Entity) null, p.getBoundingBox().inflate(SCAN), Bodies::bm)) {
 					if (!seen.add(e.getId())) continue;
+					if (e instanceof Display.ItemDisplay cd && cd.entityTags().contains("bm.crowd")) {
+						// (3.5d: clean up any stray Black Market crowd/guard rat dragged outside the Market by the old kin() bug)
+						boolean inMkt = !level.getEntities((Entity) null, cd.getBoundingBox().inflate(96),
+							x -> x.entityTags().contains("bm.mkt") || x.entityTags().contains("bm.market_door")).isEmpty()
+							|| !level.getEntities((Entity) null, cd.getBoundingBox().inflate(48),
+							x -> x instanceof Mob && x.entityTags().contains("bm.npc")).isEmpty();
+						if (!inMkt) { cd.discard(); continue; }
+					}
 					if (e instanceof Mob m && m.isInvisible() && m.isAlive()) { hosts.put(m.getId(), new Body(m)); hide.add(m.getId()); }
 					else if (e instanceof Display.ItemDisplay w && boneTag(w) != null) worn.add(w);
 					else if (e instanceof Display d && !skipPart(d) && Geom.boxesOf(d) != null) parts.add(d);
@@ -186,6 +206,7 @@ public final class Bodies {
 					else {
 						double best = Double.MAX_VALUE;
 						for (Body b : hosts.values()) {
+							if (d.entityTags().contains("bm.npc") != b.host.entityTags().contains("bm.npc")) continue;
 							double dist = d.distanceTo(b.host);
 							if (dist <= reach(b.host) && dist < best && kin(d, b.host)) { best = dist; owner = b; }
 						}
@@ -215,6 +236,7 @@ public final class Bodies {
 					else {
 						double best = Double.MAX_VALUE;
 						for (Body b : hosts.values()) {
+							if (d.entityTags().contains("bm.npc") != b.host.entityTags().contains("bm.npc")) continue;
 							double dist = d.distanceTo(b.host);
 							if (dist > reach(b.host) || dist >= best) continue;
 							boolean mine = false;

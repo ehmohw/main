@@ -5,9 +5,16 @@ import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.ServerScoreboard;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.scores.Objective;
+import net.minecraft.world.scores.ReadOnlyScoreInfo;
+import net.minecraft.world.scores.ScoreAccess;
+import net.minecraft.world.scores.criteria.ObjectiveCriteria;
 
 import java.util.UUID;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /** The server end of the mod's screens: a player's screen asks (BmPayload.ToServer), this answers with what it shows. */
 public final class Ui {
@@ -38,6 +45,7 @@ public final class Ui {
 					else if (op.equals("emote")) net.blackmarket.companion.life.Life.emote(p, msg.tag().getStringOr("e", ""));   // (3.4a: the wheel's emote ring)
 					else if (op.equals("cmd")) net.blackmarket.companion.body.Crew.command(s, p, msg.tag());     // (3.2r: your orders)
 					else if (op.equals("pw_do")) wheel(s, p, msg.tag().getStringOr("cmd", ""));
+					else if (op.equals("trigger")) trigger(s, p, msg.tag().getStringOr("cmd", ""));
 					else if (op.equals("pw_open")) {      // (3.2r: the Partner Wheel's key, tapped - the wheel's own Partners page)
 						if (p.entityTags().contains("bm.pwc")) run(s, p, "", "function bm:p179/w/open");
 						else p.sendOverlayMessage(net.minecraft.network.chat.Component.literal("You need your Partner Wheel with you (or on your Rat Pack)."));
@@ -50,6 +58,28 @@ public final class Ui {
 				}
 			});
 		});
+	}
+
+	private static final Pattern TRIG = Pattern.compile("^/?trigger\\s+(bm\\.[A-Za-z0-9_.-]+)(?:\\s+(set|add)\\s+(-?\\d+))?$");
+
+	/** Runs a Black Market menu/dialog /trigger bm.* directly on the player's scoreboard with zero chat feedback. */
+	static void trigger(MinecraftServer s, ServerPlayer p, String cmd) {
+		Matcher m = TRIG.matcher(cmd.trim());
+		if (!m.matches()) return;
+		ServerScoreboard sb = s.getScoreboard();
+		Objective obj = sb.getObjective(m.group(1));
+		if (obj == null || obj.getCriteria() != ObjectiveCriteria.TRIGGER) return;
+		ReadOnlyScoreInfo info = sb.getPlayerScoreInfo(p, obj);
+		if (info == null || info.isLocked()) return;
+		String mode = m.group(2);
+		int val = 1;
+		if (mode != null) {
+			try { val = Integer.parseInt(m.group(3)); } catch (NumberFormatException e) { return; }
+		}
+		ScoreAccess sa = sb.getOrCreatePlayerScore(p, obj);
+		sa.lock();
+		if ("set".equals(mode)) sa.set(val);
+		else sa.add(val);
 	}
 
 	/** 3.2r: a partner picked on the Partner Wheel (the mod's radial): that partner's own Partners-page button, run as the page
