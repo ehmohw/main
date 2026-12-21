@@ -66,6 +66,12 @@ public final class Ui {
 	static void trigger(MinecraftServer s, ServerPlayer p, String cmd) {
 		Matcher m = TRIG.matcher(cmd.trim());
 		if (!m.matches()) return;
+		if ("bm.act".equals(m.group(1)) && "set".equals(m.group(2)) && m.group(3) != null) {
+			try {
+				int code = Integer.parseInt(m.group(3));
+				if (net.blackmarket.companion.life.ChaosGem.handleAction(s, p, code)) return;
+			} catch (NumberFormatException ignored) {}
+		}
 		ServerScoreboard sb = s.getScoreboard();
 		Objective obj = sb.getObjective(m.group(1));
 		if (obj == null || obj.getCriteria() != ObjectiveCriteria.TRIGGER) return;
@@ -87,6 +93,10 @@ public final class Ui {
 	static void wheel(MinecraftServer s, ServerPlayer p, String cmd) {
 		var m = java.util.regex.Pattern.compile("^/?trigger bm\\.act set (\\d+)$").matcher(cmd.trim());
 		if (!m.matches()) return;
+		try {
+			int code = Integer.parseInt(m.group(1));
+			if (net.blackmarket.companion.life.ChaosGem.handleAction(s, p, code)) return;
+		} catch (NumberFormatException ignored) {}
 		if (!p.entityTags().contains("bm.pwc")) { p.sendOverlayMessage(net.minecraft.network.chat.Component.literal("You need your Partner Wheel with you (or on your Rat Pack).")); return; }
 		run(s, p, "PARTNERS", "function bm:p179/w/open", "scoreboard players set @s bm.act " + m.group(1), "function bm:p28/act",
 			"tag @s remove bm.pwreo");      // (3.4h: the owner - V just calls them; the Partners page the dialog reopens after a call stays shut. 3.4k: and nothing more - a reset of bm.menu here left a partner's own menu, opened from the wheel, with every button stale: Emma's Settings, her Wraithfire form)
@@ -112,10 +122,11 @@ public final class Ui {
 		run(s, p, "", "scoreboard players operation #me bm.pid = @s bm.pid", "data modify storage bm:tmp pw.acts set value []",
 			"function bm:p259/w/rows", "execute if score @s bm.pwesc matches 0.. run function bm:p184/wesc/row");
 		CompoundTag tmp = s.getCommandStorage().get(net.minecraft.resources.Identifier.fromNamespaceAndPath("bm", "tmp"));
-		net.minecraft.nbt.ListTag acts = tmp.getCompound("pw").flatMap(c -> c.getList("acts")).orElse(new net.minecraft.nbt.ListTag());
+		net.minecraft.nbt.ListTag acts = tmp.getCompound("pw").flatMap(c -> c.getList("acts")).orElse(new net.minecraft.nbt.ListTag()).copy();
+		net.blackmarket.companion.life.ChaosGem.appendPartnerRow(p, acts);
 		CompoundTag t = new CompoundTag();
 		t.putString("screen", "partners");
-		t.put("acts", acts.copy());
+		t.put("acts", acts);
 		send(p, t);
 	}
 }

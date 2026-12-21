@@ -68,6 +68,7 @@ public final class Glue {
 	public static void beforeSend(ServerLevel level) {
 		Places.run(level);
 		glue(level);
+		net.blackmarket.companion.life.ChaosGem.syncParts(level);
 		Honours.afterBones(level);
 	}
 

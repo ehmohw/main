@@ -24,6 +24,7 @@ public final class Outlive {
 		if (done) return;
 		done = true;
 		try { net.blackmarket.companion.life.Life.stopping(); } catch (Exception e) { BMCompanion.LOG.warn("follower life failed to stop", e); }
+		try { net.blackmarket.companion.life.ChaosGem.stopping(s); } catch (Exception e) { BMCompanion.LOG.warn("chaos gem failed to stop", e); }
 		try {
 			if (s.getFunctions().get(STOP).isEmpty()) { BMCompanion.LOG.info("Black Market: the server stops (this pack has no bm:mod/stop)"); return; }
 			BMCompanion.LOG.info("Black Market: the server stops - followers out go home (bm:mod/stop, {} players on)", s.getPlayerList().getPlayerCount());

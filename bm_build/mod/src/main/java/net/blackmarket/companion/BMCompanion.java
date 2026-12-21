@@ -74,6 +74,7 @@ public class BMCompanion implements ModInitializer {
 		net.blackmarket.companion.body.Crew.init();        // (3.2r: your crew - the HUD's feed, your orders)
 		net.blackmarket.companion.body.FollowerAI.init();  // (3.2n: a follower is its own mob - its own AI, silent, never drawn)
 		net.blackmarket.companion.life.Life.init();        // (3.4a: follower life - reactions, idle life, scenes, petting, bond, fetching)
+		net.blackmarket.companion.life.ChaosGem.init();    // (3.5i: Follower #65 - The Gem of Chaos, Dread antithesis of Creativity)
 		net.blackmarket.companion.boss.Fights.init();      // (3.2l: the hard bosses, harder - with the mod on the server)
 		net.blackmarket.companion.gear.Kit.init();         // (3.2l: the armour sets' tricks, pairs, trios and openings)
 		// Any server (a singleplayer world too): make sure the world has its own copy. A dedicated server already did this
@@ -133,6 +134,38 @@ public class BMCompanion implements ModInitializer {
 				String r = net.blackmarket.companion.life.Life.move(p, net.minecraft.commands.arguments.StringArgument.getString(ctx, "who"));
 				ctx.getSource().sendSuccess(() -> Component.literal(r), false);
 				return r.startsWith("Moving") ? 1 : 0;
-			})))))));
+			}))))).then(Commands.literal("chaos").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)))
+				.then(Commands.literal("catalyst").executes(ctx -> {
+					var p = ctx.getSource().getPlayerOrException();
+					var st = net.blackmarket.companion.life.ChaosGem.makeCatalyst();
+					if (!p.getInventory().add(st)) p.level().addFreshEntity(new net.minecraft.world.entity.item.ItemEntity(p.level(), p.getX(), p.getY() + 0.3, p.getZ(), st));
+					ctx.getSource().sendSuccess(() -> Component.literal("Gave Cracked Prism Catalyst (use on a Dread Night in Overworld)."), false);
+					return 1;
+				})).then(Commands.literal("boss").executes(ctx -> {
+					var p = ctx.getSource().getPlayerOrException();
+					net.blackmarket.companion.life.ChaosGem.spawnBoss(p);
+					return 1;
+				})).then(Commands.literal("unlock").executes(ctx -> {
+					var p = ctx.getSource().getPlayerOrException();
+					net.blackmarket.companion.life.ChaosGem.unlockFollower(ctx.getSource().getServer(), p, true);
+					return 1;
+				})).then(Commands.literal("doll").executes(ctx -> {
+					var p = ctx.getSource().getPlayerOrException();
+					var d1 = net.blackmarket.companion.life.ChaosGem.makeDoll();
+					var d2 = net.blackmarket.companion.life.ChaosGem.makeGoldenDoll();
+					if (!p.getInventory().add(d1)) p.level().addFreshEntity(new net.minecraft.world.entity.item.ItemEntity(p.level(), p.getX(), p.getY() + 0.3, p.getZ(), d1));
+					if (!p.getInventory().add(d2)) p.level().addFreshEntity(new net.minecraft.world.entity.item.ItemEntity(p.level(), p.getX(), p.getY() + 0.3, p.getZ(), d2));
+					ctx.getSource().sendSuccess(() -> Component.literal("Gave Gem of Chaos Chibi Doll & Golden Doll."), false);
+					return 1;
+				})).then(Commands.literal("scene").executes(ctx -> {
+					var p = ctx.getSource().getPlayerOrException();
+					String r = net.blackmarket.companion.life.ChaosGem.startCreationCollapseScene(p, null, null);
+					ctx.getSource().sendSuccess(() -> Component.literal(r), false);
+					return 1;
+				})).then(Commands.literal("transmute").executes(ctx -> {
+					var p = ctx.getSource().getPlayerOrException();
+					net.blackmarket.companion.life.ChaosGem.transmute(p);
+					return 1;
+				})))));
 	}
 }

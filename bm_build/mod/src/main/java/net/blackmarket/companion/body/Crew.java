@@ -241,6 +241,7 @@ public final class Crew {
 			case "home_all" -> {
 				FOCUS.remove(p.getUUID());
 				for (TamableAnimal f : fs) release(f);
+				net.blackmarket.companion.life.ChaosGem.dismissAllFor(p);
 				run(s, p, "function bm:p179/w/sendall", "tag @s remove bm.pwreo");
 				hud(s);
 			}

@@ -1,6 +1,7 @@
 package net.blackmarket.companion.mixin.client;
 
 import net.blackmarket.companion.life.Anim;
+import net.blackmarket.companion.life.ChaosAnim;
 import net.minecraft.world.entity.Display;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -13,7 +14,10 @@ public class DisplayLifeMixin {
 	@Inject(method = "renderState", at = @At("RETURN"), cancellable = true)
 	private void bm$life(CallbackInfoReturnable<Display.RenderState> cir) {
 		Display.RenderState rs = cir.getReturnValue();
-		Display.RenderState w = Anim.wrap((Display) (Object) this, rs);
+		Display self = (Display) (Object) this;
+		Display.RenderState cw = ChaosAnim.wrap(self, rs);
+		if (cw != rs) { cir.setReturnValue(cw); return; }
+		Display.RenderState w = Anim.wrap(self, rs);
 		if (w != rs) cir.setReturnValue(w);
 	}
 }

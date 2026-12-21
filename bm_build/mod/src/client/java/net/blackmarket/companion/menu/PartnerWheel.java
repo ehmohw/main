@@ -489,7 +489,7 @@ public class PartnerWheel extends Screen {
 
 	// ================================================================ favourites (config/bmcompanion_favourites.txt, one name a line)
 	public static final class Favourites {
-		public static final int MAX = 64;
+		public static final int MAX = 65;
 		private static List<String> list;
 		private static Path file() { return FabricLoader.getInstance().getConfigDir().resolve("bmcompanion_favourites.txt"); }
 		public static List<String> list() {
