@@ -387,7 +387,8 @@ def generate(G):
         'particle minecraft:cherry_leaves ~ ~1.5 ~ 1 1 1 0 60',
         'playsound minecraft:block.beacon.activate neutral @a[distance=..32] ~ ~ ~ 1 1.4', 'playsound minecraft:block.amethyst_block.resonate neutral @a[distance=..32] ~ ~ ~ 1 0.8',
         'execute on owner run function bm:p57/ascend_owner',
-        'execute if entity @s[tag=bm.emwl] run function bm:p130/look/re'])   # (3.4w: the Wraithfire look she wears stays on: the ascend's white skin was covering it))
+        'execute if entity @s[tag=bm.emwl] run return run function bm:p130/look/re',   # (3.4w: the Wraithfire look she wears stays on: the ascend's white skin was covering it)
+        'execute if entity @s[tag=bm.emwfs] run function bm:p130/look/on'])            # (3.5g: wait until ascend/rise climax before swapping out of her dress)
     fn('p57/ethereal_look', swap('ee') + ['execute as @e[type=minecraft:item_display,tag=bm.emsel] run data merge entity @s {brightness:{block:15,sky:15},interpolation_duration:10}'] +
        [f'execute as @e[type=minecraft:item_display,tag=bm.emsel,tag=bm.ep_{w}] run data merge entity @s {{start_interpolation:0,interpolation_duration:12,transformation:{{scale:[{S}f,{S}f,{S}f]}}}}'
         for w in ('wingr', 'wingl', 'wingro', 'winglo')])
