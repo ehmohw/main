@@ -144,7 +144,10 @@ public final class BmMenus {
 			boolean l = i == 0 || !Character.isLetterOrDigit(text.charAt(i - 1));
 			int e = i + n.length();
 			boolean r = e >= text.length() || !Character.isLetterOrDigit(text.charAt(e));
-			if (l && r) return followers.get(n);
+			if (!l || !r) continue;
+			// (skip item-count trades like "32 Bones -> 1 Token" or "16 Cake": a number directly before the word is an item quantity, not the follower)
+			if (text.substring(0, i).matches(".*\\b\\d+\\s*$")) continue;
+			return followers.get(n);
 		}
 		return null;
 	}
