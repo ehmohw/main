@@ -91,14 +91,31 @@ public final class Glue {
 				Vec3 from = jumped ? was : new Vec3(anchor.xo, anchor.yo, anchor.zo);
 				return new AnchorMove(from, hn, hn.subtract(from), jumped);
 			});
-			if (am.moved.lengthSqr() < 1e-8) continue;
-			for (Display d : b.parts) {
-				if (d.isRemoved() || d.level() != level || fading(d) || d.entityTags().contains("bm.npc")) continue;
-				Vec3 now = d.position();
-				if (now.distanceToSqr(am.from) > 32 * 32) continue;
-				if (am.jumped && now.distanceToSqr(am.hn) < now.distanceToSqr(am.from)) continue;   // (already set down with it: an arrival)
-				Vec3 to = now.add(am.moved);
-				d.setPos(to.x, to.y, to.z);
+			if (am.moved.lengthSqr() >= 1e-8) {
+				for (Display d : b.parts) {
+					if (d.isRemoved() || d.level() != level || fading(d) || d.entityTags().contains("bm.npc")) continue;
+					Vec3 now = d.position();
+					if (now.distanceToSqr(am.from) > 32 * 32) continue;
+					if (am.jumped && now.distanceToSqr(am.hn) < now.distanceToSqr(am.from)) continue;   // (already set down with it: an arrival)
+					Vec3 to = now.add(am.moved);
+					d.setPos(to.x, to.y, to.z);
+				}
+			}
+			// (3.5j: Emma's Cat host rides high on a Cushion while her sit_a pose only drops -0.26, leaving her skirt
+			//  hovering ~0.30 blocks above the cushion. Idempotently align all her parts flush onto the cushion top.)
+			if (h.entityTags().contains("bm.emmapet") && h.getVehicle() instanceof net.minecraft.world.entity.decoration.Cushion cu) {
+				Display body = null;
+				for (Display d : b.parts) if (!d.isRemoved() && d.entityTags().contains("bm.ep_body")) { body = d; break; }
+				if (body != null) {
+					double targetY = cu.getY() + 0.56;
+					double dy = targetY - body.getY();
+					if (Math.abs(dy) > 0.005 && Math.abs(dy) < 1.2) {
+						for (Display d : b.parts) {
+							if (d.isRemoved() || d.level() != level || fading(d)) continue;
+							d.setPos(d.getX(), d.getY() + dy, d.getZ());
+						}
+					}
+				}
 			}
 		}
 	}

@@ -179,7 +179,13 @@ public final class Life {
 		if (st.act.equals("nap") || st.act.equals("bed") || f.entityTags().contains("bm.cdl")) fl |= 4;
 		if (f.getTarget() != null) fl |= 8;
 		if (f.isInWater()) fl |= 16;
-		if (f.isNoAi() || f.entityTags().contains("bm.lfh") || hovering(f)) fl |= 32;
+		if (f.isNoAi() || f.entityTags().contains("bm.lfh")) fl |= 32;
+		if (hovering(f)) fl |= 64;
+		boolean sittingNow = (fl & 1) != 0;
+		if (sittingNow && (st.flags & 1) == 0 && !Cushions.seated(st)) {
+			// (3.5j: cancel any leftover standalone gesture like Touch.pet's "lean" the instant a follower sits!)
+			gesture(f, "stop", 0, -1);
+		}
 		st.flags = fl;
 		if (f.getTarget() != null) { st.lookId = f.getTarget().getId(); st.lookUntil = now + 20; }
 		else if (st.lookUntil < now) st.lookId = -1;
@@ -209,7 +215,7 @@ public final class Life {
 	static boolean held(S st) {
 		TamableAnimal f = st.f;
 		return f.isOrderedToSit() || f.isPassenger() || Crew.post(f) != null || f.entityTags().contains("bm.cdl")
-			|| f.entityTags().contains("bm.lfh") || hovering(f);
+			|| f.entityTags().contains("bm.lfh");
 	}
 
 	static boolean free(S st) { return st.act.isEmpty() && !busy(st) && st.f.getTarget() == null; }

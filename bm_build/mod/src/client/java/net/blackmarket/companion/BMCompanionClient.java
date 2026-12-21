@@ -93,6 +93,7 @@ public class BMCompanionClient implements ClientModInitializer {
 			if (kind.equals("bodies")) { net.blackmarket.companion.body.ClientBodies.update(t); net.blackmarket.companion.life.ClientLife.bodies(t); return; }
 			if (net.blackmarket.companion.life.ClientLife.handle(kind, t)) return;      // (3.4a: follower life - their states, gestures, lines)      // (3.2j: custom mobs' bodies, for your crosshair)
 			if (kind.equals("warn")) { net.blackmarket.companion.boss.Warnings.update(t); return; }      // (3.2l: the hard bosses' hazards, drawn)
+			if (kind.equals("rift_preview")) { net.blackmarket.companion.body.RiftPreview.update(t); return; } // (3.5j: Pocket Rift hologram lock)
 			if (kind.equals("tradebank")) { net.blackmarket.companion.menu.TradeBank.update(t); return; }      // (3.2j: the trade screen's bank marks)
 			if (kind.equals("crew")) { net.blackmarket.companion.menu.CrewHud.update(t); return; }      // (3.2r: your followers, for the HUD)
 			if (sc instanceof net.blackmarket.companion.menu.PartnerWheel pw) {      // (3.2r: the wheel's partners)
@@ -121,7 +122,7 @@ public class BMCompanionClient implements ClientModInitializer {
 			lines.add(net.minecraft.network.chat.Component.literal("With the companion mod (full set):").withStyle(net.minecraft.ChatFormatting.LIGHT_PURPLE));
 			for (String l : d) if (!l.isEmpty()) lines.add(net.minecraft.network.chat.Component.literal(" " + l).withStyle(net.minecraft.ChatFormatting.LIGHT_PURPLE));
 		});
-		net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents.DISCONNECT.register((h, mc) -> { net.blackmarket.companion.body.ClientBodies.clear(); net.blackmarket.companion.boss.Warnings.clear(); net.blackmarket.companion.menu.CrewHud.clear(); net.blackmarket.companion.life.ClientLife.clear(); });
+		net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents.DISCONNECT.register((h, mc) -> { net.blackmarket.companion.body.ClientBodies.clear(); net.blackmarket.companion.boss.Warnings.clear(); net.blackmarket.companion.body.RiftPreview.clear(); net.blackmarket.companion.menu.CrewHud.clear(); net.blackmarket.companion.life.ClientLife.clear(); });
 		// (3.2l: the classic menus get a way back - the owner: "if you switch it to the classic datapack UI, you can't switch it back")
 		net.fabricmc.fabric.api.client.screen.v1.ScreenEvents.AFTER_INIT.register((mc, screen, sw, sh) -> {
 			if (screen instanceof net.blackmarket.companion.menu.ClassicScreen cs)
@@ -138,6 +139,7 @@ public class BMCompanionClient implements ClientModInitializer {
 			}
 			if (mc.level != null && !mc.isPaused()) net.blackmarket.companion.body.ClientBodies.tick(mc.level);      // (3.2j: custom mobs turn on the arc)
 			if (mc.level != null && !mc.isPaused()) net.blackmarket.companion.boss.Warnings.tick(mc.level);       // (3.2l)
+			if (mc.level != null && !mc.isPaused()) net.blackmarket.companion.body.RiftPreview.tick(mc.level);    // (3.5j: Pocket Rift 3D hologram)
 			while (pack.consumeClick()) {
 				if (mc.player == null || mc.gui.screen() != null || !ClientPlayNetworking.canSend(BmPayload.ToServer.TYPE)) continue;
 				var t = new net.minecraft.nbt.CompoundTag(); t.putString("op", "key_pack");

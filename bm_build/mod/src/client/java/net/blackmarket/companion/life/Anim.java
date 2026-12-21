@@ -72,7 +72,13 @@ public final class Anim {
 		//  only while it plays something of its own (a gesture or a duo/trio scene: lifeg), never while the pack has it sitting;
 		//  the rest of the time it is drawn exactly as the pack posed it, as before the mod.)
 		if (s == null || s.g.isEmpty()) return rs;
-		if (Minecraft.getInstance().level != null && Minecraft.getInstance().level.getEntity(host) instanceof net.minecraft.world.entity.TamableAnimal ta && ta.isInSittingPose()) return rs;
+		// (3.5j: hovering Wraithfire/Ethereal Emma may dance/wave/cheer cleanly, only skip sit/nap drops!)
+		if ((s.flags & 64) != 0 && (s.g.equals("sit") || s.g.equals("nap"))) return rs;
+		// (3.5j: if the follower is sitting — either via server flag or client pose — wipe any lingering pet/lean gesture immediately!)
+		boolean sitting = (s.flags & 1) != 0 || (Minecraft.getInstance().level != null
+			&& Minecraft.getInstance().level.getEntity(host) instanceof net.minecraft.world.entity.TamableAnimal ta
+			&& (ta.isInSittingPose() || ta.isOrderedToSit()));
+		if (sitting) { s.g = ""; return rs; }
 		// (3.4g, the owner: "armor stand followers shouldn't move at all - they're essentially statues for display only" - a
 		//  host with no AI (a follower on a stand, or the pack posing them) is drawn exactly as posed: no breathing, looking
 		//  or swaying of its own)

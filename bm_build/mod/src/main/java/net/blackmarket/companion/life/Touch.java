@@ -65,7 +65,10 @@ final class Touch {
 		if (Life.now - st.lastGesture < 10) return;
 		if (st.scene != null) Life.end(st);
 		st.lookId = p.getId(); st.lookUntil = Life.now + 60;
-		Life.gesture(st.f, st.r.animal() ? "wag" : "lean", 40, p.getId());
+		// (3.5j: don't bend a sitting follower's body with "lean"/"wag" — keeps seated poses 100% clean)
+		if (!st.f.isOrderedToSit() && !st.f.isInSittingPose()) {
+			Life.gesture(st.f, st.r.animal() ? "wag" : "lean", 40, p.getId());
+		}
 		Life.face(st.f, st.r, "blush", 50);
 		Life.particles(st.f, "minecraft:heart", 2);
 		Bonds.Memo m = Bonds.of(p.getUUID(), st.r.key);

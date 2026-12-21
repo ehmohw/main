@@ -85,11 +85,6 @@ final class Reactions {
 						if (first == null) first = st;
 					} else if (st.act.equals("dance") && Life.now - st.lastGesture > 900) {
 						Life.gesture(st.f, style, 1200, -1); Life.face(st.f, st.r, "happy", 100);
-					} else if (Life.hovering(st.f) && Life.chance(0.35)) {
-						// (hovering Emma keeps her pose untouched for zero model separation, still vibes with notes + happy face)
-						Life.face(st.f, st.r, "happy", 60);
-						Life.particles(st.f, "minecraft:note", 2);
-						if (Life.chance(0.4)) Life.particles(st.f, "minecraft:cherry_leaves", 4);
 					}
 				}
 				if (first != null && Life.now - pp.lastDance > 1200) {
