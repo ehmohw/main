@@ -72,20 +72,52 @@ final class Reactions {
 				if (!likes) Life.particles(t.f, "minecraft:snowflake", 6);
 			}
 		}
-		// a jukebox playing near: they dance till it stops
+		// a jukebox playing near: they dance till it stops (preppy followers get signature dance animations!)
 		if (Life.now % 20 == 0) {
-			boolean music = jukebox(level, p.blockPosition(), 12);
+			boolean music = jukebox(level, p.blockPosition(), 16);
 			if (music && !fight) {
 				Life.S first = null;
-				for (Life.S st : crew) if (Life.free(st) && st.f.distanceTo(p) < 16) {
-					Life.begin(st, "dance", 0); Life.gesture(st.f, "dance", 1200, -1); Life.face(st.f, st.r, "happy", 100);
-					if (first == null) first = st;
+				for (Life.S st : crew) {
+					if (st.f.distanceTo(p) >= 20) continue;
+					String style = danceStyle(st.r.key);
+					if (Life.free(st)) {
+						Life.begin(st, "dance", 0); Life.gesture(st.f, style, 1200, -1); Life.face(st.f, st.r, "happy", 100);
+						if (first == null) first = st;
+					} else if (st.act.equals("dance") && Life.now - st.lastGesture > 900) {
+						Life.gesture(st.f, style, 1200, -1); Life.face(st.f, st.r, "happy", 100);
+					} else if (Life.hovering(st.f) && Life.chance(0.35)) {
+						// (hovering Emma keeps her pose untouched for zero model separation, still vibes with notes + happy face)
+						Life.face(st.f, st.r, "happy", 60);
+						Life.particles(st.f, "minecraft:note", 2);
+						if (Life.chance(0.4)) Life.particles(st.f, "minecraft:cherry_leaves", 4);
+					}
 				}
-				if (first != null && Life.now - pp.lastDance > 1200) { pp.lastDance = Life.now; Life.say(first, "dance", null, true); Life.particles(first.f, "minecraft:note", 5); }
-				else if (first == null) for (Life.S st : crew) if (st.act.equals("dance") && Life.chance(0.25)) Life.particles(st.f, "minecraft:note", 1);
+				if (first != null && Life.now - pp.lastDance > 1200) {
+					pp.lastDance = Life.now;
+					Life.say(first, "dance", null, true);
+					Life.particles(first.f, "minecraft:note", 5);
+				} else if (first == null) {
+					for (Life.S st : crew) if (st.act.equals("dance") && Life.chance(0.35)) {
+						Life.particles(st.f, "minecraft:note", 2);
+						if ("emma".equals(st.r.key) && Life.chance(0.4)) Life.particles(st.f, "minecraft:cherry_leaves", 4);
+						else if ("gdoodle".equals(st.r.key) && Life.chance(0.4)) Life.particles(st.f, "minecraft:heart", 2);
+						else if ("pearlq".equals(st.r.key) && Life.chance(0.4)) Life.particles(st.f, "minecraft:end_rod", 3);
+					}
+				}
 			} else if (pp.jukebox) for (Life.S st : crew) if (st.act.equals("dance")) Life.end(st);
 			pp.jukebox = music;
 		}
+	}
+
+	/** Signature jukebox / emote dance style per follower */
+	static String danceStyle(String key) {
+		return switch (key) {
+			case "emma" -> "dance_twirl";
+			case "pearlq" -> "dance_waltz";
+			case "gdoodle", "bender", "henry", "nia" -> "dance_zoom";
+			case "ava", "celi", "bloo", "fishy", "gem", "capshun" -> "dance_pop";
+			default -> "dance";
+		};
 	}
 
 	static boolean jukebox(ServerLevel level, BlockPos at, int r) {

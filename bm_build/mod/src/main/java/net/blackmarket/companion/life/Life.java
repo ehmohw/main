@@ -105,6 +105,7 @@ public final class Life {
 		});
 		Reactions.init();
 		Touch.init();
+		EmmaAxe.init();
 	}
 
 	/** the client's half of the roster (bodies, bones, voices) */
@@ -155,6 +156,7 @@ public final class Life {
 				Idle.tick(p, pp, crew, fight);
 				Fetch.tick(p, pp, crew, fight);
 				Memory.tick(p, pp, crew);
+				EmmaAxe.tick(p, pp, crew, fight);
 			}
 			Scenes.tick(p, pp, crew, fight);                   // (with none of them left near, a scene still ends - and its props go)
 			states(p);
@@ -444,7 +446,7 @@ public final class Life {
 			switch (e) {
 				case "wave" -> { gesture(st.f, "wave", 30, p.getId()); face(st.f, st.r, "happy", 40); }
 				case "cheer" -> { gesture(st.f, "cheer", 30, p.getId()); face(st.f, st.r, "happy", 40); particles(st.f, "minecraft:happy_villager", 6); }
-				case "dance" -> { begin(st, "dance", 240); gesture(st.f, "dance", 240, -1); face(st.f, st.r, "happy", 120); }
+				case "dance" -> { begin(st, "dance", 240); gesture(st.f, Reactions.danceStyle(st.r.key), 240, -1); face(st.f, st.r, "happy", 120); }
 				case "sit" -> { begin(st, "sitwith", 0); go(st, p, 1.8, 0.8); gesture(st.f, "sit", 6000, p.getId()); }
 				case "come" -> { go(st, p, 1.4, 1.0); begin(st, "come", 120); }
 				default -> {}
@@ -477,6 +479,7 @@ public final class Life {
 	}
 
 	public static String scene(ServerPlayer p, String name) {
+		if ("emma_axe".equalsIgnoreCase(name)) return EmmaAxe.forceScene(p);
 		String why = Scenes.force(p, name);
 		return why == null ? "Playing " + name : "Can't play " + name + ": " + why;
 	}
