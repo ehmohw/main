@@ -41,11 +41,12 @@ public final class Places {
 
 	static Line[][] tables = new Line[0][];
 	static final Set<Entity> MARKED = Collections.newSetFromMap(new IdentityHashMap<>());
+	static boolean running;
 	static long placed;
 
 	/** from PlaceMarkMixin: a score set in bm.mpg - a part marked by a place function this tick */
 	public static void mark(ScoreHolder h, Objective o) {
-		if (h instanceof Display d && "bm.mpg".equals(o.getName())) MARKED.add(d);
+		if (!running && h instanceof Display d && "bm.mpg".equals(o.getName())) MARKED.add(d);
 	}
 
 	static void load(MinecraftServer s) {
@@ -92,53 +93,77 @@ public final class Places {
 		ServerLifecycleEvents.END_DATA_PACK_RELOAD.register((s, rm, ok) -> load(s));
 	}
 
-	/** at the end of the tick, before Glue carries the parts on with their hosts */
-	public static void run(MinecraftServer s) {
+	/** right before ChunkMap.sendEntityChanges() for this level (and before Glue carries the parts on with their hosts) */
+	public static void run(ServerLevel level) {
 		if (MARKED.isEmpty()) return;
-		List<Entity> marked = new ArrayList<>(MARKED);
-		MARKED.clear();
+		List<Entity> marked = new ArrayList<>();
+		var it = MARKED.iterator();
+		while (it.hasNext()) {
+			Entity e = it.next();
+			if (e.isRemoved()) { it.remove(); continue; }
+			if (e.level() == level) { marked.add(e); it.remove(); }
+		}
+		if (marked.isEmpty()) return;
+		placeMarked(level.getServer(), marked);
+	}
+
+	/** end-of-tick cleanup: flush any marked entities from levels that didn't tick and reset the call counter */
+	public static void finishTick(MinecraftServer s) {
+		if (!MARKED.isEmpty()) {
+			List<Entity> rest = new ArrayList<>(MARKED);
+			MARKED.clear();
+			placeMarked(s, rest);
+		}
+		var sb = s.getScoreboard();
+		var mod = sb.getObjective("bm.mod");
+		if (mod != null) sb.getOrCreatePlayerScore(ScoreHolder.forNameOnly("#mpc"), mod).set(0);
+	}
+
+	private static void placeMarked(MinecraftServer s, List<Entity> marked) {
 		var sb = s.getScoreboard();
 		var obj = sb.getObjective("bm.mpg");
-		var mod = sb.getObjective("bm.mod");
 		if (obj == null) return;
-		Map<Integer, List<Entity>> calls = new HashMap<>();
-		for (Entity e : marked) {
-			var info = sb.getPlayerScoreInfo(e, obj);
-			if (info == null) continue;
-			sb.resetSinglePlayerScore(e, obj);
-			if (!e.isRemoved()) calls.computeIfAbsent(info.value(), v -> new ArrayList<>()).add(e);
-		}
-		MARKED.clear();                                   // (the resets above aren't marks)
-		if (mod != null) sb.getOrCreatePlayerScore(ScoreHolder.forNameOnly("#mpc"), mod).set(0);
-		for (var c : calls.entrySet()) {
-			int k = c.getKey() & 4095;
-			if (k >= tables.length) continue;
-			Line[] t = tables[k];
-			Entity[] at = new Entity[t.length];
-			for (Entity e : c.getValue()) {
-				Set<String> tags = e.entityTags();
-				for (int i = 0; i < t.length; i++) {
-					boolean all = true;
-					for (String g : t[i].tags) if (!tags.contains(g)) { all = false; break; }
-					if (all) { if (at[i] == null) at[i] = e; break; }
+		running = true;
+		try {
+			Map<Integer, List<Entity>> calls = new HashMap<>();
+			for (Entity e : marked) {
+				var info = sb.getPlayerScoreInfo(e, obj);
+				if (info == null) continue;
+				sb.resetSinglePlayerScore(e, obj);
+				if (!e.isRemoved()) calls.computeIfAbsent(info.value(), v -> new ArrayList<>()).add(e);
+			}
+			for (var c : calls.entrySet()) {
+				int k = c.getKey() & 4095;
+				if (k >= tables.length) continue;
+				Line[] t = tables[k];
+				Entity[] at = new Entity[t.length];
+				for (Entity e : c.getValue()) {
+					Set<String> tags = e.entityTags();
+					for (int i = 0; i < t.length; i++) {
+						boolean all = true;
+						for (String g : t[i].tags) if (!tags.contains(g)) { all = false; break; }
+						if (all) { if (at[i] == null) at[i] = e; break; }
+					}
+				}
+				Entity root = at[0];
+				if (root == null) continue;
+				float ctx = root.getYRot() - t[0].yaw;
+				double a = Math.toRadians(ctx), cos = Math.cos(a), sin = Math.sin(a);
+				// ^x ^y ^z at pitch 0: left (cos, 0, sin) * x, up * y, forward (-sin, 0, cos) * z
+				double ox = root.getX() - (cos * t[0].x - sin * t[0].z), oy = root.getY() - t[0].y, oz = root.getZ() - (sin * t[0].x + cos * t[0].z);
+				if (!(root.level() instanceof ServerLevel lvl)) continue;
+				for (int i = 1; i < t.length; i++) {
+					Entity e = at[i];
+					if (e == null) continue;
+					Line l = t[i];
+					double x = ox + cos * l.x - sin * l.z, y = oy + l.y, z = oz + sin * l.x + cos * l.z;
+					if (e.level() != lvl) continue;
+					e.teleportTo(lvl, x, y, z, Set.of(), ctx + l.yaw, 0f, true);
+					placed++;
 				}
 			}
-			Entity root = at[0];
-			if (root == null) continue;
-			float ctx = root.getYRot() - t[0].yaw;
-			double a = Math.toRadians(ctx), cos = Math.cos(a), sin = Math.sin(a);
-			// ^x ^y ^z at pitch 0: left (cos, 0, sin) * x, up * y, forward (-sin, 0, cos) * z
-			double ox = root.getX() - (cos * t[0].x - sin * t[0].z), oy = root.getY() - t[0].y, oz = root.getZ() - (sin * t[0].x + cos * t[0].z);
-			if (!(root.level() instanceof ServerLevel lvl)) continue;
-			for (int i = 1; i < t.length; i++) {
-				Entity e = at[i];
-				if (e == null) continue;
-				Line l = t[i];
-				double x = ox + cos * l.x - sin * l.z, y = oy + l.y, z = oz + sin * l.x + cos * l.z;
-				if (e.level() != lvl) continue;
-				e.teleportTo(lvl, x, y, z, Set.of(), ctx + l.yaw, 0f, true);
-				placed++;
-			}
+		} finally {
+			running = false;
 		}
 	}
 }

@@ -48,7 +48,7 @@ public final class ClientBodies {
 		}
 	}
 
-	public static void clear() { BY_HOST.clear(); MEMBERS.clear(); WEAR.clear(); HIDE.clear(); LAST_OFF.clear(); LAST_TURN.clear(); TRUTH.clear(); DRAWN.clear(); }
+	public static void clear() { BY_HOST.clear(); MEMBERS.clear(); WEAR.clear(); HIDE.clear(); LAST_OFF.clear(); LAST_ANCHOR.clear(); LAST_TURN.clear(); TRUTH.clear(); DRAWN.clear(); }
 
 	/**
 	 * THE CHAMPIONS' REGALIA, KEPT ON. A Champion's medal and regalia are displays of their own that copy their bone (the
@@ -128,10 +128,12 @@ public final class ClientBodies {
 	 * (Display only - nothing sent back, and the server's places are the truth: the crosshair tests what you see.)
 	 */
 	static final Map<Integer, Vec3> LAST_OFF = new HashMap<>();
+	static final Map<Integer, Integer> LAST_ANCHOR = new HashMap<>();
 	static final Map<Integer, float[]> LAST_TURN = new HashMap<>();
 	static final Map<Integer, Vec3> TRUTH = new HashMap<>(), DRAWN = new HashMap<>();
 	static void glue(ClientLevel level) {
 		Map<Integer, Vec3> seen = new HashMap<>();
+		Map<Integer, Integer> anchors = new HashMap<>();
 		Map<Integer, float[]> turns = new HashMap<>();
 		Map<Integer, Vec3> truths = new HashMap<>(), drawn = new HashMap<>();
 		double worst = 0;
@@ -139,9 +141,14 @@ public final class ClientBodies {
 			Entity host = level.getEntity(r.host);
 			if (host == null || host.isRemoved()) continue;
 			if (host instanceof net.minecraft.world.entity.LivingEntity le && !le.isAlive()) continue;   // (3.4u: dying - dropped away by its going home: its parts aren't on it any more)
-			Vec3 hostGoal = host.getPositionCodec().getBase();
-			if (hostGoal.equals(Vec3.ZERO) && host.position().lengthSqr() > 1) hostGoal = host.position();
-			Vec3 hostNow = host.position(), hostOld = new Vec3(host.xo, host.yo, host.zo);
+			// (3.5i: a passenger like Capshun riding Bender receives no server position packets, so its own
+			//  packetPositionCodec stays frozen at its pre-mount ground spot while its client position sits at
+			//  vehicle + rideY — causing a +0.64 block float and double horizontal drift. Anchor to rootVehicle!)
+			Entity anchor = host.isPassenger() ? host.getRootVehicle() : host;
+			int anchorId = anchor.getId();
+			Vec3 hostGoal = anchor.getPositionCodec().getBase();
+			if (hostGoal.equals(Vec3.ZERO) && anchor.position().lengthSqr() > 1) hostGoal = anchor.position();
+			Vec3 hostNow = anchor.position(), hostOld = new Vec3(anchor.xo, anchor.yo, anchor.zo);
 			for (int pid : r.parts) {
 				if (!(level.getEntity(pid) instanceof Display d) || d.isRemoved()) continue;
 				// (3.5c: use the authoritative server position from packetPositionCodec, never corrupted by setPosRaw
@@ -151,14 +158,16 @@ public final class ClientBodies {
 				truths.put(pid, goal);
 				Vec3 off = goal.subtract(hostGoal);
 				if (off.lengthSqr() > 32 * 32) continue;                 // (a part sent far off - a throw, a fade: its own way)
-				Vec3 was = LAST_OFF.getOrDefault(pid, off);
-				Vec3 at = hostNow.add(off), from = hostOld.add(was);
+				boolean sameAnchor = Integer.valueOf(anchorId).equals(LAST_ANCHOR.get(pid));
+				Vec3 was = sameAnchor ? LAST_OFF.getOrDefault(pid, off) : off;
+				Vec3 at = hostNow.add(off), from = sameAnchor ? hostOld.add(was) : at;
 				if (DEBUG) worst = Math.max(worst, at.distanceTo(d.position()));
 				d.setPosRaw(at.x, at.y, at.z);
 				drawn.put(pid, at);
 				d.xo = from.x; d.yo = from.y; d.zo = from.z;
 				d.xOld = from.x; d.yOld = from.y; d.zOld = from.z;
 				seen.put(pid, off);
+				anchors.put(pid, anchorId);
 				// (3.4t, the owner: "the models often break when making followers sit" - a follower that sits turns to face you
 				//  at once; its parts' places, glued, were at the new turn that tick while each part's own turn eased over its
 				//  teleport time, so for two ticks every part stood at its new joint still turned the old way - head, arms and
@@ -174,6 +183,7 @@ public final class ClientBodies {
 			}
 		}
 		LAST_OFF.clear(); LAST_OFF.putAll(seen);
+		LAST_ANCHOR.clear(); LAST_ANCHOR.putAll(anchors);
 		LAST_TURN.clear(); LAST_TURN.putAll(turns);
 		TRUTH.clear(); TRUTH.putAll(truths);
 		DRAWN.clear(); DRAWN.putAll(drawn);

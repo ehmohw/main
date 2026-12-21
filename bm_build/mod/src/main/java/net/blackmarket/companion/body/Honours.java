@@ -128,18 +128,21 @@ public final class Honours {
 		}
 	}
 
-	/** at the tick's end, after the bones are placed and glued (Glue): the regalia onto them, so a piece never trails its bone */
-	static void afterBones(MinecraftServer s) {
-		if (!regalia || sb == null || Glue.flag(s, "#nohonour")) return;
-		try { regalia(); } catch (Exception e) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: regalia failed", e); }
+	/** right before entity packets go out (after Places & Glue): regalia onto their bones in this level */
+	static void afterBones(ServerLevel level) {
+		MinecraftServer s = level.getServer();
+		if (!regalia || Glue.flag(s, "#nohonour")) return;
+		if (sb == null) sb = s.getScoreboard();
+		try { regalia(level); } catch (Exception e) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: regalia failed", e); }
 	}
 
-	/** the Champion's regalia onto the bone each piece is worn on */
-	static void regalia() {
+	/** the Champion's regalia onto the bone each piece is worn on (null level = all levels) */
+	static void regalia(ServerLevel onlyLevel) {
 		Set<Entity> pieces = Present.entities("bm.chp");
 		if (pieces == null || pieces.isEmpty()) return;
 		for (Entity e : pieces.toArray(Entity[]::new)) {
 			if (e.isRemoved() || !(e instanceof Display.ItemDisplay d) || d.entityTags().contains("bm.chp_wil") || !(d.level() instanceof ServerLevel lvl)) continue;
+			if (onlyLevel != null && lvl != onlyLevel) continue;
 			CustomData cd = ((ItemDisplayAccess) d).bm$item().get(DataComponents.CUSTOM_DATA);
 			String a = cd == null ? "" : cd.copyTag().getStringOr("a", "");
 			if (a.isEmpty()) continue;                            // (the pack's macro can't run without it either)

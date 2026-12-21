@@ -1,8 +1,10 @@
 package net.blackmarket.companion.body;
 
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.world.entity.Display;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 
 
@@ -50,38 +52,52 @@ public final class Glue {
 	public static void init() {
 		Places.init();
 		ServerTickEvents.END_SERVER_TICK.register(s -> {
-			Places.run(s);
-			glue(s);
-			Honours.afterBones(s);                                // (3.4q: the regalia onto the bones where they end the tick)
+			Places.finishTick(s);
+			if (s.getTickCount() % 200 == 0) {
+				var live = new java.util.HashSet<java.util.UUID>();
+				for (Bodies.Body b : Bodies.all()) {
+					live.add(b.host.getUUID());
+					live.add(b.host.getRootVehicle().getUUID());
+				}
+				LAST.keySet().retainAll(live);
+			}
 		});
 	}
 
+	/** 3.5i: invoked from SyncBodiesMixin right before ChunkMap.sendEntityChanges() so all parts go out in sync */
+	public static void beforeSend(ServerLevel level) {
+		Places.run(level);
+		glue(level);
+		Honours.afterBones(level);
+	}
+
+	record AnchorMove(Vec3 from, Vec3 hn, Vec3 moved, boolean jumped) {}
 	static final java.util.Map<java.util.UUID, Vec3> LAST = new java.util.HashMap<>();
 
-	static void glue(MinecraftServer s) {
-		if (s.getTickCount() % 200 == 0) LAST.keySet().removeIf(u -> Bodies.all().stream().noneMatch(b -> b.host.getUUID().equals(u)));
-		{
-			if (off(s)) return;
-			for (Bodies.Body b : Bodies.all()) {
-				var h = b.host;
-				if (h.isRemoved() || !h.isAlive() || h.entityTags().contains("bm.npc")) continue;              // (3.4u: a host dying - dropped 500 down by its going home - takes no parts with it; NPCs stay put)
-				// (3.4w, the owner: "followers with catch up mode can have their models get stuck upon catching up". A host
-				//  teleported to its owner has its old place reset to the new one, so it read as not having moved and its parts
-				//  stayed behind. Where the host ended the last tick is kept here: a jump carries every part still back there.)
-				Vec3 hn = h.position(), was = LAST.get(h.getUUID());
-				LAST.put(h.getUUID(), hn);
-				boolean jumped = was != null && was.distanceToSqr(h.xo, h.yo, h.zo) > 4 * 4 && was.distanceToSqr(hn) > 4 * 4;
-				Vec3 from = jumped ? was : new Vec3(h.xo, h.yo, h.zo);
-				Vec3 moved = hn.subtract(from);
-				if (moved.lengthSqr() < 1e-8) continue;
-				for (Display d : b.parts) {
-					if (d.isRemoved() || d.level() != h.level() || fading(d) || d.entityTags().contains("bm.npc")) continue;
-					Vec3 now = d.position();
-					if (now.distanceToSqr(from) > 32 * 32) continue;
-					if (jumped && now.distanceToSqr(hn) < now.distanceToSqr(from)) continue;   // (already set down with it: an arrival)
-					Vec3 to = now.add(moved);
-					d.setPos(to.x, to.y, to.z);
-				}
+	static void glue(ServerLevel level) {
+		if (off(level.getServer())) return;
+		java.util.Map<java.util.UUID, AnchorMove> moves = new java.util.HashMap<>();
+		for (Bodies.Body b : Bodies.all()) {
+			var h = b.host;
+			if (h.level() != level || h.isRemoved() || !h.isAlive() || h.entityTags().contains("bm.npc")) continue;
+			// (3.5i: a passenger like Capshun riding Bender moves with its root vehicle, not its own xo/yo/zo
+			//  which can hold pre-mount coordinates or be clobbered by entity tick order.)
+			Entity anchor = h.isPassenger() ? h.getRootVehicle() : h;
+			AnchorMove am = moves.computeIfAbsent(anchor.getUUID(), u -> {
+				Vec3 hn = anchor.position(), was = LAST.get(u);
+				LAST.put(u, hn);
+				boolean jumped = was != null && was.distanceToSqr(anchor.xo, anchor.yo, anchor.zo) > 4 * 4 && was.distanceToSqr(hn) > 4 * 4;
+				Vec3 from = jumped ? was : new Vec3(anchor.xo, anchor.yo, anchor.zo);
+				return new AnchorMove(from, hn, hn.subtract(from), jumped);
+			});
+			if (am.moved.lengthSqr() < 1e-8) continue;
+			for (Display d : b.parts) {
+				if (d.isRemoved() || d.level() != level || fading(d) || d.entityTags().contains("bm.npc")) continue;
+				Vec3 now = d.position();
+				if (now.distanceToSqr(am.from) > 32 * 32) continue;
+				if (am.jumped && now.distanceToSqr(am.hn) < now.distanceToSqr(am.from)) continue;   // (already set down with it: an arrival)
+				Vec3 to = now.add(am.moved);
+				d.setPos(to.x, to.y, to.z);
 			}
 		}
 	}

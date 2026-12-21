@@ -39,6 +39,7 @@
 		"ParkPosMixin",
 		"StopMixin",
 		"PlaceMarkMixin",
+		"SyncBodiesMixin",
 		"ClickMixin",
 		"PresentLookupMixin",
 		"PresentTagMixin"
