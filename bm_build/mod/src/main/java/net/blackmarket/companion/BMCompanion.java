@@ -75,6 +75,7 @@ public class BMCompanion implements ModInitializer {
 		net.blackmarket.companion.body.FollowerAI.init();  // (3.2n: a follower is its own mob - its own AI, silent, never drawn)
 		net.blackmarket.companion.life.Life.init();        // (3.4a: follower life - reactions, idle life, scenes, petting, bond, fetching)
 		net.blackmarket.companion.life.ChaosGem.init();    // (3.5i: Follower #65 - The Gem of Chaos, Dread antithesis of Creativity)
+		net.blackmarket.companion.body.DreadStalker.init(); // (3.5k: Dread Stalker creative-only kill + daytime cleanup)
 		net.blackmarket.companion.body.RiftConfirm.init(); // (3.5j: Pocket Rift holographic preview & 2-step placement confirm)
 		net.blackmarket.companion.boss.Fights.init();      // (3.2l: the hard bosses, harder - with the mod on the server)
 		net.blackmarket.companion.gear.Kit.init();         // (3.2l: the armour sets' tricks, pairs, trios and openings)

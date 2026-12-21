@@ -2,6 +2,7 @@ package net.blackmarket.companion.life;
 
 import net.blackmarket.companion.Followers;
 import net.blackmarket.companion.body.Crew;
+import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
@@ -24,6 +25,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -49,6 +51,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.component.ItemLore;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.JukeboxBlockEntity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.scores.Objective;
@@ -60,26 +63,18 @@ import java.util.*;
 import java.util.concurrent.ThreadLocalRandom;
 
 /**
- * 3.5i: FOLLOWER #65 — THE GEM OF CHAOS.
- * The Dread-corrupted antithesis to The Gem of Creativity (GoC).
+ * 3.5k: FOLLOWER #65 — THE GEM OF CHAOS (Unified GoC-Grade Overhaul).
+ * The Dread-corrupted twin & antithesis to The Gem of Creativity (GoC).
  *
- * Implements the full Black Market Follower Checklist cleanly in Java (100% vanilla-safe):
- *  - Boss Unlock Rite: Buy Cracked Prism Catalyst from Vesper (15 DT, Hollow King + GoC required) and shatter it on a
- *    Dread Night (when Creativity cannot be summoned) to battle the 3-phase Wild Gem of Chaos boss.
- *  - Follower #65: Always summonable on Dread Nights (entering Dread Overdrive Form!), full AI/orders/HUD/Partner Wheel
- *    (slot #65, appended at end), Entropy Fracture bouncing shards + detonatable Unstable Crystals, Phase Rift blink.
- *  - Complete Checklist:
- *      1. Interactive Follower Menu (Sit/Stand, Transmutation, 6 Cosmetics, Rare Singularity Aura, Shiny Toggle, Raid/Doll, Dismiss)
- *      2. Item Frame Gimmick (framing chaos_prism grants Dread Ward + buff surge + Dread Night bonus drop)
- *      3. Armor Stand Display Statue (static non-moving full 3D model on armor stands)
- *      4. Display Case Figurine (compact non-clipping cx_figurine inside floor/wall display cases)
- *      5. Matching Chibi Doll (doll_chaos + gdoll_chaos, placeable, form-cyclable, framable)
- *      6. Sitting Pose & Idle Cycle
- *      7. 6 Persisted Cosmetic Palettes (Obsidian, Crimson Dread, Void Violet, Gilded, Diamond, Netherite)
- *      8. Rare Singularity Particle Aura (10 DT or raid unlock)
- *      9. Shiny Clean Paradox Variant (1/25 summon discovery -> permanent toggle)
- *     10. Duos with all 4 everyone-partners (Bender, Capshun, Henry, Nia) + Creation & Collapse Duo Ultimate with GoC
- *     11. Raid Contract (Gutter Vault / Raid Crew support)
+ * Unified with Claude's Black Market follower architecture:
+ *  - 5-part sculpted 233-facet crystal rig (body, face, halo, wing_r, wing_l) matching GoC's exact bone offsets,
+ *    scale 0.8f, teleport_duration = 2, registered in Bodies/ClientBodies for silky 60 FPS movement & exact hitboxes.
+ *  - Follower Item ("The Gem of Chaos" / chaos_prism): Use = Call / Call Over (recall); Sneak + Use = Wardrobe Menu!
+ *  - Partner Wheel: Offhand-add via Rat Pack or Partner Wheel (bm.pw64 = 1), plus Take the item back (code 9970).
+ *  - Raid Contract: NEVER auto-given — purchased strictly from The Recruiter in the Heist Den once unlocked (bm.cx_own >= 1).
+ *  - Item Frame Trick: Framing chaos_prism lets The Gem of Chaos climb out and live at home around the frame (p68 style!).
+ *  - Death Cleanup & Orphan Sweeper: Owner death immediately dismisses active pet & discards all parts; 1s orphan sweep.
+ *  - Visible Flying Spinning Crystal Shard Projectiles (Entropy Fracture) + Unstable Crystals + Rich Emoticon Personality & Jukebox Dance!
  */
 public final class ChaosGem {
 	private ChaosGem() {}
@@ -89,27 +84,43 @@ public final class ChaosGem {
 	public static final int COLOR = 0xD848FF;
 
 	private static final String[] LOOK_NAMES = {
-		"Obsidian Fracture", "Crimson Dread", "Void Violet", "Gilded Chaos", "Diamond Chaos", "Netherite Chaos"
+		"Its own colours", "Crimson Facets", "Void Facets", "Gilded Facets", "Diamond Facets", "Netherite Facets"
 	};
-	private static final String[] LOOK_MODELS = {
-		"bm:cx_body", "bm:cx_body_crimson", "bm:cx_body_void", "bm:cx_body_gilded", "bm:cx_body_diamond", "bm:cx_body_netherite"
+	private static final String[] LOOK_COLORS = {
+		"#d848ff", "#e8345a", "#8e62ff", "#f2b838", "#48dcff", "#b882b4"
 	};
-	private static final String[] PART_ROLES = { "core", "body", "face", "ring1", "ring2", "wing_r", "wing_l" };
+	private static final String[] LOOK_SUFS = {
+		"", "_crimson", "_void", "_gilded", "_diamond", "_netherite"
+	};
+	private static final String[] PART_ROLES = { "body", "face", "halo", "wing_r", "wing_l" };
 
-	private static final DustParticleOptions DUST_MAG = new DustParticleOptions(0xD838FF, 1.35f);
-	private static final DustParticleOptions DUST_CRIM = new DustParticleOptions(0xFF2058, 1.45f);
-	private static final DustParticleOptions DUST_CYAN = new DustParticleOptions(0x40F0FF, 1.25f);
-	private static final DustParticleOptions DUST_GOLD = new DustParticleOptions(0xFFD050, 1.25f);
+	private static final DustParticleOptions DUST_MAG  = new DustParticleOptions(0xD838FF, 1.3f);
+	private static final DustParticleOptions DUST_CRIM = new DustParticleOptions(0xFF2458, 1.4f);
+	private static final DustParticleOptions DUST_CYAN = new DustParticleOptions(0x48F0FF, 1.2f);
+	private static final DustParticleOptions DUST_GOLD = new DustParticleOptions(0xFFD050, 1.2f);
+
+	private static final String[] IDLE_QUIPS = {
+		"(the Gem flickers with a dark glint: >:D)",
+		"(the Gem tilts its crown and grins: ^w^)",
+		"(the Gem hums a low 8-bit chord: :3)",
+		"(the Gem watches the shadows stretch: o_o)",
+		"(the Gem spins a tiny prism spark: >:D)",
+		"(the Gem chimes softly in reverse: ^w^)"
+	};
 
 	static final class PetState {
 		final UUID owner;
+		final UUID frameId; // non-null if this is a home Item Frame pet (p68 style!)
 		final Map<String, UUID> parts = new HashMap<>();
-		int attackCd, specialCd, duoCd, chatterCd, faceTimer, sitIdleCd;
+		int attackCd, specialCd, duoCd, chatterCd = 300, faceTimer, atkAnimTimer, happyTimer;
 		String face = "grin";
-		boolean overdrive, shiny;
+		boolean overdrive, shiny, walking, dancing;
 		int look;
 		int tick;
-		PetState(UUID owner) { this.owner = owner; }
+		float yaw;
+		PetState(UUID owner, UUID frameId, float yaw) {
+			this.owner = owner; this.frameId = frameId; this.yaw = yaw;
+		}
 	}
 
 	static final class BossState {
@@ -117,8 +128,9 @@ public final class ChaosGem {
 		final ServerBossEvent bar;
 		final Map<String, UUID> parts = new HashMap<>();
 		Vec3 home;
-		int phase = 1, tick = 0, attackCd = 40, specialCd = 110, mirageCd = 160;
+		int phase = 1, tick = 0, attackCd = 42, specialCd = 115, mirageCd = 170, atkAnimTimer = 0;
 		String face = "grin";
+		float yaw = 0f;
 		BossState(UUID summoner, ServerBossEvent bar, Vec3 home) {
 			this.summoner = summoner; this.bar = bar; this.home = home;
 		}
@@ -127,10 +139,30 @@ public final class ChaosGem {
 	static final class Crystal {
 		final UUID displayId;
 		final UUID owner;
-		final boolean hostile; // true = boss crystal, false = follower crystal
+		final boolean hostile;
 		int life;
 		Crystal(UUID id, UUID owner, boolean hostile, int life) {
 			this.displayId = id; this.owner = owner; this.hostile = hostile; this.life = life;
+		}
+	}
+
+	/** Visible flying spinning 3D crystal shard projectile for Entropy Fracture & boss volleys! */
+	static final class Shard {
+		final UUID displayId;
+		final UUID sourceId;
+		final UUID ownerId;
+		final boolean hostile;
+		final boolean overdrive;
+		final boolean shiny;
+		final List<UUID> targets;
+		int targetIdx = 0;
+		Vec3 pos;
+		float dmg;
+		int life = 70;
+		Shard(UUID displayId, UUID sourceId, UUID ownerId, boolean hostile, boolean over, boolean shiny, Vec3 start, List<UUID> targets, float dmg) {
+			this.displayId = displayId; this.sourceId = sourceId; this.ownerId = ownerId;
+			this.hostile = hostile; this.overdrive = over; this.shiny = shiny;
+			this.pos = start; this.targets = targets; this.dmg = dmg;
 		}
 	}
 
@@ -141,10 +173,10 @@ public final class ChaosGem {
 	}
 
 	private static final Map<UUID, PetState> PETS = new HashMap<>();
+	private static final Map<UUID, UUID> FRAME_PETS = new HashMap<>(); // frame UUID -> pet Wolf UUID
 	private static final Map<UUID, BossState> BOSSES = new HashMap<>();
 	private static final List<Crystal> CRYSTALS = new ArrayList<>();
-	private static final Map<UUID, Long> RIFT_CD = new HashMap<>();
-	private static final Map<UUID, Long> FRAME_CD = new HashMap<>();
+	private static final List<Shard> SHARDS = new ArrayList<>();
 	private static final Map<UUID, SceneState> SCENES = new HashMap<>();
 	private static int globalTick = 0;
 
@@ -153,7 +185,14 @@ public final class ChaosGem {
 		ServerLifecycleEvents.SERVER_STARTED.register(ChaosGem::ensureObjectives);
 		ServerTickEvents.END_SERVER_TICK.register(ChaosGem::tick);
 
-		// Right-click items (Catalyst, Prism, Raid Contract)
+		// CRITICAL FIX #1: Cleanly dismiss & discard The Gem of Chaos when its owner dies!
+		ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
+			if (entity instanceof ServerPlayer p) {
+				dismissAllFor(p);
+			}
+		});
+
+		// Right-click items (Catalyst, The Gem of Chaos prism, Raid Contract)
 		UseItemCallback.EVENT.register((player, level, hand) -> {
 			if (level.isClientSide() || hand != InteractionHand.MAIN_HAND || !(player instanceof ServerPlayer p)) return InteractionResult.PASS;
 			ItemStack st = p.getMainHandItem();
@@ -161,7 +200,7 @@ public final class ChaosGem {
 			if (bm == null) return InteractionResult.PASS;
 			switch (bm) {
 				case "chaos_catalyst" -> { useCatalyst(p, st); return InteractionResult.SUCCESS; }
-				case "chaos_prism" -> { usePrism(p, st); return InteractionResult.SUCCESS; }
+				case "chaos_prism" -> { usePrism(p); return InteractionResult.SUCCESS; }
 				case "chaos_contract" -> { useContract(p, st); return InteractionResult.SUCCESS; }
 				default -> { return InteractionResult.PASS; }
 			}
@@ -181,7 +220,7 @@ public final class ChaosGem {
 			return InteractionResult.SUCCESS;
 		});
 
-		// Right-click entities (Follower sit/menu, ItemFrame trick, ArmorStand statue, DisplayCase figurine, Placed Doll form cycle)
+		// Right-click entities (Follower sit/pet/gift/menu, ItemFrame p68 trick, ArmorStand statue, DisplayCase figurine, Doll cycle)
 		UseEntityCallback.EVENT.register((player, level, hand, target, hit) -> {
 			if (level.isClientSide() || hand != InteractionHand.MAIN_HAND || !(player instanceof ServerPlayer p)) return InteractionResult.PASS;
 			ItemStack held = p.getMainHandItem();
@@ -189,22 +228,32 @@ public final class ChaosGem {
 
 			// 1. Clicking The Gem of Chaos follower directly
 			if (target instanceof Wolf w && w.entityTags().contains(HOST_TAG)) {
-				if (w.getOwner() != p) {
-					sayChaos(p, "(it flickers a crimson [ACCESS_DENIED] at you)");
+				PetState ps = PETS.get(w.getUUID());
+				if (ps != null && ps.frameId != null) {
+					// Home frame pet: right-click toggles sit/stand, sneak+right-click pets!
+					if (p.isShiftKeyDown()) petChaos(p, w, ps);
+					else toggleSit(p, w);
 					return InteractionResult.SUCCESS;
 				}
-				if (p.isShiftKeyDown()) openMenu(p);
-				else toggleSit(p, w);
+				if (w.getOwner() != p) {
+					sayChaos(p, "(the Gem narrows its eyes at you: >_<)");
+					return InteractionResult.SUCCESS;
+				}
+				if (p.isShiftKeyDown()) {
+					if ("chaos_prism".equals(bm)) openWardrobe(p);
+					else petChaos(p, w, ps);
+				} else if (!held.isEmpty() && tryGift(p, w, ps, held)) {
+					return InteractionResult.SUCCESS;
+				} else {
+					toggleSit(p, w);
+				}
 				return InteractionResult.SUCCESS;
 			}
 
-			// 2. Item Frame Gimmick (clicking an ItemFrame holding chaos_prism)
-			if (target instanceof ItemFrame frame) {
-				ItemStack framed = frame.getItem();
-				if ("chaos_prism".equals(bmId(framed))) {
-					triggerFrameGimmick(p, frame);
-					return InteractionResult.SUCCESS;
-				}
+			// 2. Unified Item Frame Trick (p68 pattern: Right-click = look / sit-stand; Sneak+Right-click = in / out!)
+			if (target instanceof ItemFrame frame && "chaos_prism".equals(bmId(frame.getItem()))) {
+				handleFrameClick(p, frame);
+				return InteractionResult.SUCCESS;
 			}
 
 			// 3. Armor Stand Display Statue (holding chaos_prism and clicking an ArmorStand)
@@ -213,7 +262,7 @@ public final class ChaosGem {
 				return InteractionResult.SUCCESS;
 			}
 
-			// 4. Display Case Figurine (holding chaos_prism and clicking a Black Market display case interaction/display)
+			// 4. Display Case Figurine (holding chaos_prism and clicking a Black Market display case)
 			if ("chaos_prism".equals(bm) && target.entityTags().stream().anyMatch(t -> t.startsWith("bm.dc"))) {
 				placeDisplayCaseFigurine(p, target, held);
 				return InteractionResult.SUCCESS;
@@ -232,13 +281,11 @@ public final class ChaosGem {
 		// Attacking entities: shatter Unstable Crystals OR pick up placed Dolls/Statues
 		AttackEntityCallback.EVENT.register((player, level, hand, target, hit) -> {
 			if (level.isClientSide() || !(player instanceof ServerPlayer p) || !(level instanceof ServerLevel sl)) return InteractionResult.PASS;
-			// Break Armor Stand statue cleanly
 			if (target instanceof ArmorStand stand && stand.entityTags().contains("bm.cx_has_statue")) {
 				clearStatue(sl, stand);
 				give(p, makePrism());
 				return InteractionResult.PASS;
 			}
-			// Pick up placed doll
 			if (target instanceof Display.ItemDisplay d && d.entityTags().contains("bm.cxdoll")) {
 				boolean gold = d.entityTags().contains("bm.cxgdoll");
 				d.discard();
@@ -246,11 +293,9 @@ public final class ChaosGem {
 				sl.playSound(null, p.blockPosition(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.7f, 1.3f);
 				return InteractionResult.SUCCESS;
 			}
-			// Detonate nearby Unstable Crystals when player attacks a mob!
 			if (target instanceof LivingEntity le && validFoe(le, p)) {
 				detonateNear(sl, le.position(), p, 3.6);
 			}
-			// Also let player directly hit a boss crystal to stagger boss!
 			if (target instanceof Display.ItemDisplay d && d.entityTags().contains("bm.cxcrys")) {
 				detonateNear(sl, d.position(), p, 2.0);
 				return InteractionResult.SUCCESS;
@@ -263,9 +308,9 @@ public final class ChaosGem {
 	private static void ensureObjectives(MinecraftServer s) {
 		Scoreboard sb = s.getScoreboard();
 		for (String name : new String[]{
-			"bm.cx_own", "bm.cx_look", "bm.cx_aura_own", "bm.cx_aura",
+			"bm.cx_own", "bm.pw64", "bm.cx_look", "bm.cx_aura_own", "bm.cx_aura",
 			"bm.cx_shiny_own", "bm.cx_shiny", "bm.cx_over_force", "bm.cx_raid",
-			"bm.cx_tday", "bm.cx_tcnt", "bm.cx_ch", "bm.cx_fday"
+			"bm.cx_tday", "bm.cx_tcnt", "bm.cx_ch", "bm.cx_quiet"
 		}) {
 			if (sb.getObjective(name) == null) {
 				sb.addObjective(name, ObjectiveCriteria.DUMMY, Component.literal(name), ObjectiveCriteria.RenderType.INTEGER, false, null);
@@ -297,6 +342,11 @@ public final class ChaosGem {
 		MinecraftServer s = p.level().getServer();
 		if (s == null) return false;
 		return score(s, p, "bm.cx_own") >= 1 || hasItem(p, "chaos_prism");
+	}
+
+	public static boolean onWheel(ServerPlayer p) {
+		MinecraftServer s = p.level().getServer();
+		return s != null && score(s, p, "bm.pw64") >= 1;
 	}
 
 	public static boolean isOut(ServerPlayer p) {
@@ -332,17 +382,22 @@ public final class ChaosGem {
 		return (T) type.create(sl, EntitySpawnReason.COMMAND);
 	}
 
-	// ================================================================ ITEM FACTORIES (100% Vanilla Components)
+	// ================================================================ ITEM FACTORIES (Unified with GoC!)
 	public static ItemStack makeCatalyst() {
 		ItemStack st = new ItemStack(Items.AMETHYST_SHARD);
 		CompoundTag cd = new CompoundTag(); cd.putString("bm", "chaos_catalyst");
 		st.set(DataComponents.CUSTOM_DATA, CustomData.of(cd));
 		st.set(DataComponents.ITEM_MODEL, Identifier.fromNamespaceAndPath("bm", "chaos_catalyst"));
-		st.set(DataComponents.ITEM_NAME, Component.literal("✦ Cracked Prism Catalyst ✦").withStyle(s -> s.withColor(0xFF3078).withBold(true).withItalic(false)));
+		st.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
+		st.set(DataComponents.MAX_STACK_SIZE, 1);
+		st.set(DataComponents.ITEM_NAME, Component.literal("✦ ").withStyle(s -> s.withColor(0xFFB300).withItalic(false))
+			.append(Component.literal("Cracked Prism Catalyst").withStyle(s -> s.withColor(0xFF3078).withBold(true).withItalic(false)))
+			.append(Component.literal(" ✦").withStyle(s -> s.withColor(0xFFB300).withItalic(false))));
 		st.set(DataComponents.LORE, new ItemLore(List.of(
-			Component.literal("A Dread-fractured mirror of Creativity's prism.").withStyle(s -> s.withColor(0xC8A0C0).withItalic(true)),
-			Component.literal("Use during a Dread Night in the Overworld").withStyle(s -> s.withColor(0xFF6090).withItalic(false)),
-			Component.literal("where Creativity dares not enter.").withStyle(s -> s.withColor(0x9090A0).withItalic(false))
+			Component.literal("A Dread-fractured mirror of Creativity's prism.").withStyle(s -> s.withColor(0xAAAAAA).withItalic(false)),
+			Component.literal("Use during a Dread Night in the Overworld").withStyle(s -> s.withColor(0x5555FF).withItalic(false)),
+			Component.literal("where Creativity dares not enter.").withStyle(s -> s.withColor(0x5555FF).withItalic(false)),
+			Component.literal("Black Market goods — no questions asked").withStyle(s -> s.withColor(0x555555).withItalic(true))
 		)));
 		return st;
 	}
@@ -352,12 +407,23 @@ public final class ChaosGem {
 		CompoundTag cd = new CompoundTag(); cd.putString("bm", "chaos_prism");
 		st.set(DataComponents.CUSTOM_DATA, CustomData.of(cd));
 		st.set(DataComponents.ITEM_MODEL, Identifier.fromNamespaceAndPath("bm", "chaos_prism"));
-		st.set(DataComponents.ITEM_NAME, Component.literal("◈ Fractured Dread Prism ◈").withStyle(s -> s.withColor(COLOR).withBold(true).withItalic(false)));
+		st.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
+		st.set(DataComponents.MAX_STACK_SIZE, 1);
+		// Exact unified naming & lore pattern as The Gem of Creativity!
+		st.set(DataComponents.ITEM_NAME, Component.literal("✦ ").withStyle(s -> s.withColor(0xFFB300).withItalic(false))
+			.append(Component.literal("✦ ").withStyle(s -> s.withColor(COLOR).withItalic(false)))
+			.append(Component.literal("The Gem of Chaos").withStyle(s -> s.withColor(COLOR).withBold(true).withItalic(false)))
+			.append(Component.literal(" ✦").withStyle(s -> s.withColor(COLOR).withItalic(false)))
+			.append(Component.literal(" ✦").withStyle(s -> s.withColor(0xFFB300).withItalic(false))));
 		st.set(DataComponents.LORE, new ItemLore(List.of(
-			Component.literal("Follower #65 · The Gem of Chaos").withStyle(s -> s.withColor(0xFF55A8).withBold(true).withItalic(false)),
-			Component.literal("Right-click: Summon / Send home (works on Dread Nights!)").withStyle(s -> s.withColor(0xD0C8E0).withItalic(false)),
-			Component.literal("Sneak + Right-click while out: Phase Rift blink").withStyle(s -> s.withColor(0x70E8FF).withItalic(false)),
-			Component.literal("Item Frame: Dread Ward · Armor Stand: Statue").withStyle(s -> s.withColor(0x9090A8).withItalic(false))
+			Component.literal("A Dread-cut obsidian gem, and all the colours").withStyle(s -> s.withColor(0xAAAAAA).withItalic(false)),
+			Component.literal("gone dark inside it.").withStyle(s -> s.withColor(0xAAAAAA).withItalic(false)),
+			Component.literal("Use: call the Gem (again: call it over).").withStyle(s -> s.withColor(0x5555FF).withItalic(false)),
+			Component.literal("Sneak + use: its menu.").withStyle(s -> s.withColor(0x5555FF).withItalic(false)),
+			Component.literal("Thrives on Dread Nights — enters Dread Overdrive.").withStyle(s -> s.withColor(0xFF55FF).withItalic(false)),
+			Component.literal("(it says: >:D )").withStyle(s -> s.withColor(0x555555).withItalic(false)),
+			Component.literal("✦✦✦ Tier III — Trophy goods").withStyle(s -> s.withColor(0xFFB300).withItalic(false)),
+			Component.literal("Black Market goods — no questions asked").withStyle(s -> s.withColor(0x555555).withItalic(true))
 		)));
 		return st;
 	}
@@ -366,11 +432,16 @@ public final class ChaosGem {
 		ItemStack st = new ItemStack(Items.PAPER);
 		CompoundTag cd = new CompoundTag(); cd.putString("bm", "chaos_contract");
 		st.set(DataComponents.CUSTOM_DATA, CustomData.of(cd));
-		st.set(DataComponents.ITEM_MODEL, Identifier.fromNamespaceAndPath("bm", "chaos_contract"));
-		st.set(DataComponents.ITEM_NAME, Component.literal("Raid Contract: The Gem of Chaos").withStyle(s -> s.withColor(0xFF48A0).withBold(true).withItalic(false)));
+		st.set(DataComponents.ITEM_MODEL, Identifier.parse("minecraft:paper"));
+		st.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
+		st.set(DataComponents.MAX_STACK_SIZE, 1);
+		st.set(DataComponents.ITEM_NAME, Component.literal("✦ ").withStyle(s -> s.withColor(COLOR).withItalic(false))
+			.append(Component.literal("Raid Contract: The Gem of Chaos").withStyle(s -> s.withColor(COLOR).withBold(true).withItalic(false)))
+			.append(Component.literal(" ✦").withStyle(s -> s.withColor(COLOR).withItalic(false))));
 		st.set(DataComponents.LORE, new ItemLore(List.of(
-			Component.literal("Right-click to sign The Gem of Chaos onto your Raid Crew.").withStyle(s -> s.withColor(0xC8C0D8).withItalic(false)),
-			Component.literal("Joins Gutter Vault raids and boosts raid spoils.").withStyle(s -> s.withColor(0x9090A8).withItalic(true))
+			Component.literal("Signed in violet ink, sealed in obsidian wax.").withStyle(s -> s.withColor(0xAAAAAA).withItalic(false)),
+			Component.literal("Use once to file The Gem of Chaos on your Raid Crew.").withStyle(s -> s.withColor(0x5555FF).withItalic(false)),
+			Component.literal("Black Market goods — no questions asked").withStyle(s -> s.withColor(0x555555).withItalic(true))
 		)));
 		return st;
 	}
@@ -382,8 +453,9 @@ public final class ChaosGem {
 		st.set(DataComponents.ITEM_MODEL, Identifier.fromNamespaceAndPath("bm", "doll_chaos"));
 		st.set(DataComponents.ITEM_NAME, Component.literal("Gem of Chaos Doll").withStyle(s -> s.withColor(COLOR).withBold(true).withItalic(false)));
 		st.set(DataComponents.LORE, new ItemLore(List.of(
-			Component.literal("A chibi fractured prism with a tiny glowing >:D face.").withStyle(s -> s.withColor(0xC8B8D8).withItalic(true)),
-			Component.literal("Place on ground (Sneak+Right-click to cycle forms) or frame.").withStyle(s -> s.withColor(0x9090A8).withItalic(false))
+			Component.literal("A chibi faceted Dread gem with a glowing >:D face.").withStyle(s -> s.withColor(0xAAAAAA).withItalic(false)),
+			Component.literal("Use on a block to place (Sneak+use to cycle forms).").withStyle(s -> s.withColor(0x5555FF).withItalic(false)),
+			Component.literal("Black Market goods — no questions asked").withStyle(s -> s.withColor(0x555555).withItalic(true))
 		)));
 		return st;
 	}
@@ -393,19 +465,21 @@ public final class ChaosGem {
 		CompoundTag cd = new CompoundTag(); cd.putString("bm", "gdoll_chaos");
 		st.set(DataComponents.CUSTOM_DATA, CustomData.of(cd));
 		st.set(DataComponents.ITEM_MODEL, Identifier.fromNamespaceAndPath("bm", "gdoll_chaos"));
+		st.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
 		st.set(DataComponents.ITEM_NAME, Component.literal("✦ Golden Gem of Chaos Doll ✦").withStyle(s -> s.withColor(0xFFD048).withBold(true).withItalic(false)));
 		st.set(DataComponents.LORE, new ItemLore(List.of(
-			Component.literal("Grants Speed, Night Vision & Strength to players nearby.").withStyle(s -> s.withColor(0xFFE090).withItalic(false))
+			Component.literal("Grants Speed, Night Vision & Strength nearby.").withStyle(s -> s.withColor(0x5555FF).withItalic(false)),
+			Component.literal("Black Market goods — no questions asked").withStyle(s -> s.withColor(0x555555).withItalic(true))
 		)));
 		return st;
 	}
 
-	// ================================================================ ITEM ACTIONS
+	// ================================================================ ITEM ACTIONS (EXACT GoC PATTERN!)
 	private static void useCatalyst(ServerPlayer p, ItemStack st) {
 		MinecraftServer s = p.level().getServer();
 		if (s == null || !(p.level() instanceof ServerLevel sl)) return;
 		if (sl.dimension() != Level.OVERWORLD) {
-			sayChaos(p, "The Cracked Prism hums faintly — it needs the Overworld sky.");
+			sayChaos(p, "(the Cracked Prism hums faintly — it needs the Overworld sky)");
 			return;
 		}
 		if (!isDreadNight(s)) {
@@ -421,14 +495,15 @@ public final class ChaosGem {
 		spawnBoss(p);
 	}
 
-	private static void usePrism(ServerPlayer p, ItemStack st) {
+	/** Matches p231/use.mcfunction: Sneak+Use -> Menu; Use while out -> Recall (call it over); Use while away -> Call! */
+	private static void usePrism(ServerPlayer p) {
+		if (p.isShiftKeyDown()) {
+			openWardrobe(p);
+			return;
+		}
 		Wolf pet = findOwnPet(p);
 		if (pet != null) {
-			if (p.isShiftKeyDown()) {
-				triggerPhaseRift(p, pet);
-			} else {
-				dismissPet(p, pet, true);
-			}
+			recallPet(p, pet);
 		} else {
 			summonPet(p);
 		}
@@ -440,13 +515,17 @@ public final class ChaosGem {
 		setScore(s, p, "bm.cx_raid", 1);
 		if (!p.getAbilities().instabuild) st.shrink(1);
 		p.level().playSound(null, p.blockPosition(), SoundEvents.UI_CARTOGRAPHY_TABLE_TAKE_RESULT, SoundSource.PLAYERS, 0.9f, 1.1f);
-		sayChaos(p, "Raid Contract signed! The Gem of Chaos now answers your Raid Crew calls.");
+		p.sendSystemMessage(Component.literal("[").withStyle(x -> x.withColor(0x555555))
+			.append(Component.literal("Heist").withStyle(x -> x.withColor(0xFFCF40).withBold(true)))
+			.append(Component.literal("] ").withStyle(x -> x.withColor(0x555555)))
+			.append(Component.literal("Raid Contract: The Gem of Chaos").withStyle(x -> x.withColor(COLOR).withBold(true)))
+			.append(Component.literal(" is filed on your Raid Crew!").withStyle(x -> x.withColor(0xAAAAAA))));
 	}
 
-	// ================================================================ BOSS ENCOUNTER (3 PHASES)
+	// ================================================================ BOSS ENCOUNTER (3 PHASES, SCULPTED 1.5x MODEL)
 	public static void spawnBoss(ServerPlayer p) {
 		if (!(p.level() instanceof ServerLevel sl)) return;
-		Vec3 at = p.position().add(p.getLookAngle().multiply(1, 0, 1).normalize().scale(8)).add(0, 3.2, 0);
+		Vec3 at = p.position().add(p.getLookAngle().multiply(1, 0, 1).normalize().scale(8)).add(0, 3.0, 0);
 		Husk host = createEntity(sl, "minecraft:husk");
 		if (host == null) return;
 		host.setPos(at.x, at.y, at.z);
@@ -458,11 +537,9 @@ public final class ChaosGem {
 		host.setCustomNameVisible(false);
 		host.addTag(BOSS_TAG);
 		host.addTag("bm.seen");
-		var mh = host.getAttribute(Attributes.MAX_HEALTH);
-		if (mh != null) mh.setBaseValue(400.0);
+		var mh = host.getAttribute(Attributes.MAX_HEALTH); if (mh != null) mh.setBaseValue(400.0);
 		host.setHealth(400.0f);
-		var ar = host.getAttribute(Attributes.ARMOR);
-		if (ar != null) ar.setBaseValue(8.0);
+		var ar = host.getAttribute(Attributes.ARMOR); if (ar != null) ar.setBaseValue(8.0);
 		host.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 1200, 7, false, false, false));
 		sl.addFreshEntity(host);
 
@@ -473,10 +550,10 @@ public final class ChaosGem {
 		);
 		bar.addPlayer(p);
 		BossState bs = new BossState(p.getUUID(), bar, at);
-		spawnRigParts(sl, host, bs.parts, true, 1.65f, 0, false, false);
+		bs.yaw = yawToward(at, p.position());
+		spawnRigParts(sl, host, bs.parts, true, 1.45f, 0, false, false, false);
 		BOSSES.put(host.getUUID(), bs);
 
-		// Dramatic entrance burst + Dread boss audio
 		sl.sendParticles(ParticleTypes.EXPLOSION_EMITTER, at.x, at.y, at.z, 1, 0, 0, 0, 0);
 		sl.sendParticles(DUST_CRIM, at.x, at.y, at.z, 60, 1.8, 1.8, 1.8, 0.08);
 		sl.sendParticles(DUST_MAG, at.x, at.y, at.z, 50, 1.6, 1.6, 1.6, 0.08);
@@ -486,7 +563,7 @@ public final class ChaosGem {
 			if (q.distanceToSqr(at) <= 64 * 64) {
 				bar.addPlayer(q);
 				q.sendSystemMessage(Component.literal("[Black Market] ").withStyle(s -> s.withColor(0x8020A0).withBold(true))
-					.append(Component.literal("Creativity cannot enter a Dread Night — its fractured reflection answers instead! ").withStyle(s -> s.withColor(0xD8A8D8)))
+					.append(Component.literal("Creativity cannot enter a Dread Night — its fractured twin answers instead! ").withStyle(s -> s.withColor(0xD8A8D8)))
 					.append(Component.literal("The Gem of Chaos awakens! >:D").withStyle(s -> s.withColor(0xFF3080).withBold(true))));
 			}
 		}
@@ -501,6 +578,7 @@ public final class ChaosGem {
 			Entity e = findEntity(s, entry.getKey());
 			if (!(e instanceof Husk host) || !(host.level() instanceof ServerLevel sl)) {
 				bs.bar.removeAllPlayers();
+				discardParts(s, bs.parts);
 				it.remove();
 				continue;
 			}
@@ -510,42 +588,40 @@ public final class ChaosGem {
 				continue;
 			}
 			bs.tick++;
-			// Renew 60s invisibility lease every second (CLAUDE.md rule: never infinite!)
+			if (bs.atkAnimTimer > 0) {
+				bs.atkAnimTimer--;
+				if (bs.atkAnimTimer == 0) setPartTag(sl, bs.parts, "bm.cxp_atk", false);
+			}
 			if (bs.tick % 20 == 0) {
 				host.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 1200, 7, false, false, false));
 				host.removeEffect(MobEffects.GLOWING);
 			}
 			float hpFrac = host.getHealth() / host.getMaxHealth();
 			bs.bar.setProgress(Math.max(0f, Math.min(1f, hpFrac)));
-			// Update nearby players on bossbar
 			for (ServerPlayer pl : sl.players()) {
 				if (pl.distanceToSqr(host) <= 56 * 56) bs.bar.addPlayer(pl);
 				else bs.bar.removePlayer(pl);
 			}
-			// Phase transitions
 			int nextPhase = hpFrac <= 0.30f ? 3 : hpFrac <= 0.65f ? 2 : 1;
 			if (nextPhase != bs.phase) {
 				bs.phase = nextPhase;
 				onBossPhaseChange(sl, host, bs);
 			}
-			// Pick target player
 			ServerPlayer target = nearestPlayer(sl, host.position(), 40);
 			if (target != null) {
-				// Smooth orbiting movement around target
-				double ang = bs.tick * (bs.phase == 3 ? 0.055 : bs.phase == 2 ? 0.04 : 0.028);
+				double ang = bs.tick * (bs.phase == 3 ? 0.05 : bs.phase == 2 ? 0.038 : 0.026);
 				double rad = bs.phase == 3 ? 6.5 : 8.5;
 				double tx = target.getX() + Math.cos(ang) * rad;
 				double tz = target.getZ() + Math.sin(ang) * rad;
-				double ty = target.getY() + 2.8 + Math.sin(bs.tick * 0.09) * 0.8;
-				Vec3 cur = host.position();
-				Vec3 next = cur.lerp(new Vec3(tx, ty, tz), 0.14);
+				double ty = target.getY() + 2.6 + Math.sin(bs.tick * 0.08) * 0.7;
+				Vec3 next = host.position().lerp(new Vec3(tx, ty, tz), 0.12);
 				host.setPos(next.x, next.y, next.z);
-				float yaw = yawToward(next, target.position());
-				host.setYRot(yaw); host.setYHeadRot(yaw); host.setYBodyRot(yaw);
+				float wantYaw = yawToward(next, target.position());
+				bs.yaw = Mth.approachDegrees(bs.yaw, wantYaw, 12f);
+				host.setYRot(bs.yaw); host.setYHeadRot(bs.yaw); host.setYBodyRot(bs.yaw);
 
-				// Attacks
 				if (--bs.attackCd <= 0) {
-					bs.attackCd = bs.phase == 3 ? 34 : bs.phase == 2 ? 46 : 58;
+					bs.attackCd = bs.phase == 3 ? 36 : bs.phase == 2 ? 48 : 60;
 					bossShardVolley(sl, host, bs, target);
 				}
 				if (--bs.specialCd <= 0) {
@@ -559,55 +635,49 @@ public final class ChaosGem {
 					spawnCrystal(sl, target.position().add(randOff(4.5), 0.7, randOff(4.5)), host.getUUID(), true, 160);
 				}
 			}
-			// Ambient Dread particles
 			if (bs.tick % 4 == 0) {
-				sl.sendParticles(bs.phase == 3 ? DUST_CRIM : DUST_MAG, host.getX(), host.getY() + 0.9, host.getZ(), 4, 0.7, 0.7, 0.7, 0.02);
-				if (bs.phase == 3) sl.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, host.getX(), host.getY() + 0.9, host.getZ(), 2, 0.5, 0.5, 0.5, 0.02);
+				sl.sendParticles(bs.phase == 3 ? DUST_CRIM : DUST_MAG, host.getX(), host.getY() + 1.2, host.getZ(), 4, 0.7, 0.7, 0.7, 0.02);
+				if (bs.phase == 3) sl.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, host.getX(), host.getY() + 1.2, host.getZ(), 2, 0.5, 0.5, 0.5, 0.02);
 			}
 		}
 	}
 
 	private static void onBossPhaseChange(ServerLevel sl, Husk host, BossState bs) {
-		sl.sendParticles(ParticleTypes.EXPLOSION, host.getX(), host.getY() + 1, host.getZ(), 3, 1.0, 1.0, 1.0, 0.1);
-		sl.sendParticles(DUST_CRIM, host.getX(), host.getY() + 1, host.getZ(), 55, 2.0, 1.5, 2.0, 0.1);
+		sl.sendParticles(ParticleTypes.EXPLOSION, host.getX(), host.getY() + 1.2, host.getZ(), 3, 1.0, 1.0, 1.0, 0.1);
+		sl.sendParticles(DUST_CRIM, host.getX(), host.getY() + 1.2, host.getZ(), 55, 2.0, 1.5, 2.0, 0.1);
 		playGlitchChime(sl, host.position(), bs.phase == 3 ? 1.4f : 0.9f);
 		sl.playSound(null, host.blockPosition(), SoundEvents.ENDER_DRAGON_GROWL, SoundSource.HOSTILE, 0.8f, 1.3f);
 		if (bs.phase == 2) {
 			bs.face = "glitch";
 			updateRigModels(sl, bs.parts, 0, false, false, "glitch");
-			broadcastNear(sl, host.position(), 48, "The Gem of Chaos: \"[PHASE_2] Gravity is optional! X_X\"", 0xFF48A0);
+			broadcastNear(sl, host.position(), 48, "The Gem of Chaos: \"(its facets fracture with violet light: X_X)\"", 0xFF48A0);
 		} else if (bs.phase == 3) {
 			bs.face = "overdrive";
 			bs.bar.setColor(BossEvent.BossBarColor.RED);
 			bs.bar.setName(Component.literal("✦ The Gem of Chaos — DREAD OVERDRIVE ✦").withStyle(s -> s.withColor(0xFF2050).withBold(true)));
 			updateRigModels(sl, bs.parts, 0, true, false, "overdrive");
-			for (UUID pid : bs.parts.values()) {
-				Entity pe = sl.getEntity(pid);
-				if (pe != null) pe.addTag("bm.cxp_over");
-			}
-			broadcastNear(sl, host.position(), 48, "The Gem of Chaos: \"◈_◈ OVERDRIVE UNLOCKED — SHATTER THE CRYSTALS IF YOU CAN!\"", 0xFF2858);
+			setPartTag(sl, bs.parts, "bm.cxp_over", true);
+			broadcastNear(sl, host.position(), 48, "The Gem of Chaos: \"(DREAD OVERDRIVE ENGAGED — shatter its crystals! ◈_◈)\"", 0xFF2858);
 		}
 	}
 
 	private static void bossShardVolley(ServerLevel sl, Husk host, BossState bs, ServerPlayer target) {
+		bs.atkAnimTimer = 14;
+		setPartTag(sl, bs.parts, "bm.cxp_atk", true);
 		int count = bs.phase == 3 ? 3 : bs.phase == 2 ? 2 : 1;
-		Vec3 from = host.position().add(0, 1.0, 0);
+		Vec3 from = host.position().add(0, 1.35, 0);
 		for (int i = 0; i < count; i++) {
-			Vec3 to = target.getEyePosition().add((i - (count - 1) / 2.0) * 1.1, 0, 0);
-			drawBeam(sl, from, to, bs.phase == 3 ? DUST_CRIM : DUST_MAG, 14);
-		}
-		if (target.distanceTo(host) <= 18) {
-			target.hurtServer(sl, sl.damageSources().indirectMagic(host, host), bs.phase == 3 ? 8.0f : 6.0f);
-			applyChaosDebuff(target);
+			Vec3 start = from.add((i - (count - 1) / 2.0) * 0.8, 0.15, 0);
+			spawnShard(sl, host.getUUID(), host.getUUID(), true, bs.phase == 3, false, start, List.of(target.getUUID()), bs.phase == 3 ? 8.0f : 6.0f);
 		}
 		playGlitchChime(sl, from, 1.25f);
 	}
 
 	private static void bossRiftBlink(ServerLevel sl, Husk host, ServerPlayer target) {
-		Vec3 dest = target.position().add(randOff(7), 3.0, randOff(7));
-		sl.sendParticles(DUST_MAG, host.getX(), host.getY() + 1, host.getZ(), 24, 0.7, 0.7, 0.7, 0.05);
+		Vec3 dest = target.position().add(randOff(7), 2.8, randOff(7));
+		sl.sendParticles(DUST_MAG, host.getX(), host.getY() + 1.2, host.getZ(), 24, 0.7, 0.7, 0.7, 0.05);
 		host.setPos(dest.x, dest.y, dest.z);
-		sl.sendParticles(DUST_CYAN, dest.x, dest.y + 1, dest.z, 24, 0.7, 0.7, 0.7, 0.05);
+		sl.sendParticles(DUST_CYAN, dest.x, dest.y + 1.2, dest.z, 24, 0.7, 0.7, 0.7, 0.05);
 		sl.playSound(null, host.blockPosition(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.HOSTILE, 0.8f, 1.4f);
 	}
 
@@ -640,44 +710,43 @@ public final class ChaosGem {
 
 	private static void onBossDefeated(MinecraftServer s, ServerLevel sl, Husk host, BossState bs) {
 		bs.bar.removeAllPlayers();
-		for (UUID pid : bs.parts.values()) {
-			Entity pe = sl.getEntity(pid);
-			if (pe != null) pe.discard();
-		}
-		Vec3 at = host.position().add(0, 1.0, 0);
+		discardParts(s, bs.parts);
+		Vec3 at = host.position().add(0, 1.2, 0);
 		sl.sendParticles(ParticleTypes.EXPLOSION_EMITTER, at.x, at.y, at.z, 1, 0, 0, 0, 0);
 		sl.sendParticles(ParticleTypes.END_ROD, at.x, at.y, at.z, 70, 1.5, 1.5, 1.5, 0.15);
 		sl.sendParticles(DUST_MAG, at.x, at.y, at.z, 60, 1.6, 1.6, 1.6, 0.1);
 		sl.playSound(null, BlockPos.containing(at), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 1.0f, 1.05f);
 		playGlitchChime(sl, at, 1.6f);
 
-		// Reward summoner (and any nearby fighter within 48 blocks)
 		Set<ServerPlayer> winners = new HashSet<>();
 		ServerPlayer sum = s.getPlayerList().getPlayer(bs.summoner);
 		if (sum != null) winners.add(sum);
 		for (ServerPlayer pl : sl.players()) if (pl.distanceToSqr(at) <= 48 * 48) winners.add(pl);
-		for (ServerPlayer pl : winners) {
-			unlockFollower(s, pl, true);
-		}
+		for (ServerPlayer pl : winners) unlockFollower(s, pl, true);
 	}
 
+	/** FIX #2: NEVER auto-gives Raid Contract! Only grants The Gem of Chaos & unlocks it at the Heist Den Recruiter! */
 	public static void unlockFollower(MinecraftServer s, ServerPlayer p, boolean celebrate) {
-		boolean first = score(s, p, "bm.cx_own") < 1;
 		setScore(s, p, "bm.cx_own", 1);
-		if (!hasItem(p, "chaos_prism")) give(p, makePrism());
-		if (first && !hasItem(p, "chaos_contract")) give(p, makeContract());
+		if (!hasItem(p, "chaos_prism") && score(s, p, "bm.pw64") < 1) give(p, makePrism());
 		if (celebrate) {
-			p.sendSystemMessage(Component.literal("[Black Market] ").withStyle(st -> st.withColor(0x9030D0).withBold(true))
-				.append(Component.literal("✦ The Singularity Stabilizes! ✦ ").withStyle(st -> st.withColor(COLOR).withBold(true)))
-				.append(Component.literal("Follower #65 — The Gem of Chaos — is now yours! (Check your Fractured Dread Prism & Partner Wheel!)").withStyle(st -> st.withColor(0xE8D8F8))));
+			p.sendSystemMessage(Component.literal("[").withStyle(st -> st.withColor(0x555555))
+				.append(Component.literal("Black Market").withStyle(st -> st.withColor(0xAA00AA).withBold(true)))
+				.append(Component.literal("] ").withStyle(st -> st.withColor(0x555555)))
+				.append(Component.literal("✦ The Gem of Chaos ✦ ").withStyle(st -> st.withColor(COLOR).withBold(true)))
+				.append(Component.literal("stabilizes and joins you! Hold it in your offhand with your Rat Pack to add it to your Partner Wheel. (Its Raid Contract is now on The Recruiter's ledger in the Heist Den.)").withStyle(st -> st.withColor(0xE8D8F8))));
 		}
 	}
 
 	// ================================================================ FOLLOWER #65 LIFECYCLE
 	public static Wolf findOwnPet(ServerPlayer p) {
-		if (!(p.level() instanceof ServerLevel sl)) return null;
-		for (Wolf w : sl.getEntitiesOfClass(Wolf.class, p.getBoundingBox().inflate(96), e -> e.isAlive() && e.entityTags().contains(HOST_TAG) && e.getOwner() == p)) {
-			return w;
+		MinecraftServer s = p.level().getServer();
+		if (s == null) return null;
+		for (var entry : PETS.entrySet()) {
+			PetState ps = entry.getValue();
+			if (ps.frameId != null || !p.getUUID().equals(ps.owner)) continue;
+			Entity e = findEntity(s, entry.getKey());
+			if (e instanceof Wolf w && w.isAlive()) return w;
 		}
 		return null;
 	}
@@ -685,27 +754,75 @@ public final class ChaosGem {
 	public static void summonPet(ServerPlayer p) {
 		MinecraftServer s = p.level().getServer();
 		if (s == null || !(p.level() instanceof ServerLevel sl)) return;
-		if (findOwnPet(p) != null) { dismissPet(p, findOwnPet(p), true); return; }
+		Wolf existing = findOwnPet(p);
+		if (existing != null) { recallPet(p, existing); return; }
 		setScore(s, p, "bm.cx_own", 1);
 
-		// 1 in 25 Shiny discovery roll if not yet owned!
+		// 1 in 25 Shiny discovery roll if not yet owned (unified with GoC!)
 		boolean shinyNow = score(s, p, "bm.cx_shiny") >= 1;
 		if (score(s, p, "bm.cx_shiny_own") < 1 && ThreadLocalRandom.current().nextInt(25) == 0) {
 			setScore(s, p, "bm.cx_shiny_own", 1);
 			setScore(s, p, "bm.cx_shiny", 1);
 			shinyNow = true;
 			p.sendSystemMessage(Component.literal("The Gem of Chaos: ").withStyle(st -> st.withColor(0x50F0FF).withBold(true))
-				.append(Component.literal("\"TRY1NG S0M3TH1NG N3W T0DAY... [PARADOX_WHITE]. Not a single dead crack. Feels weirdly clean >:D\"").withStyle(st -> st.withColor(0xE8FFFF).withItalic(true))));
+				.append(Component.literal("(its dark facets flare pure pearl-white and cyan — Shiny Paradox unlocked! >:D)").withStyle(st -> st.withColor(0xE8FFFF).withItalic(true))));
 		}
 
-		int look = Math.max(0, Math.min(LOOK_MODELS.length - 1, score(s, p, "bm.cx_look")));
+		int look = Math.max(0, Math.min(LOOK_SUFS.length - 1, score(s, p, "bm.cx_look")));
 		boolean over = isDreadNight(s) || score(s, p, "bm.cx_over_force") >= 1;
 
-		Vec3 pos = p.position().add(p.getLookAngle().multiply(1, 0, 1).normalize().scale(2.2));
-		Wolf w = createEntity(sl, "minecraft:wolf");
+		Vec3 pos = p.position().add(p.getLookAngle().multiply(1, 0, 1).normalize().scale(2.0));
+		float yaw = yawToward(pos, p.position());
+		Wolf w = spawnHostWolf(sl, p, pos, yaw, false);
 		if (w == null) return;
+
+		int pid = score(s, p, "bm.pid");
+		if (pid > 0) setScore(s, w, "bm.pid", pid);
+		setScore(s, w, "bm.fmode", 1);
+		setScore(s, w, "bm.cx_ch", over ? 100 : 25);
+
+		PetState ps = new PetState(p.getUUID(), null, yaw);
+		ps.look = look; ps.shiny = shinyNow; ps.overdrive = over;
+		ps.face = over ? "overdrive" : shinyNow ? "shiny" : "grin";
+		spawnRigParts(sl, w, ps.parts, false, 0.8f, look, over, shinyNow, false);
+		PETS.put(w.getUUID(), ps);
+
+		sl.sendParticles(over ? DUST_CRIM : shinyNow ? DUST_CYAN : DUST_MAG, pos.x, pos.y + 0.95, pos.z, 26, 0.45, 0.55, 0.45, 0.05);
+		playGlitchChime(sl, pos, over ? 1.35f : 1.15f);
+		sayChaos(p, over ? "(the Gem blazes crimson under the Dread sky: ◈_◈)" : "(the Gem drops out of a violet spark beside you: >:D)");
+	}
+
+	/** Matches GoC p231/recall: calls an active Gem over to your side without dismissing it! */
+	public static void recallPet(ServerPlayer p, Wolf w) {
+		if (!(p.level() instanceof ServerLevel sl)) return;
+		PetState ps = PETS.get(w.getUUID());
+		Vec3 dest = p.position().add(p.getLookAngle().multiply(1, 0, 1).normalize().scale(1.8));
+		if (w.level() != sl) {
+			// Cross-dimension recall: cleanly re-summon in player's new dimension!
+			dismissPet(p, w, false);
+			summonPet(p);
+			return;
+		}
+		w.setOrderedToSit(false);
+		w.setInSittingPose(false);
+		w.teleportTo(dest.x, dest.y, dest.z);
+		if (ps != null) {
+			setPartTag(sl, ps.parts, "bm.cxp_sit", false);
+			ps.face = ps.overdrive ? "overdrive" : ps.shiny ? "shiny" : "grin";
+			updateFaceModel(sl, ps.parts, ps.face);
+			ps.yaw = yawToward(dest, p.position());
+		}
+		sl.sendParticles(DUST_MAG, dest.x, dest.y + 0.95, dest.z, 20, 0.4, 0.5, 0.4, 0.04);
+		playGlitchChime(sl, dest, 1.3f);
+		sayChaos(p, "(the Gem drops out of a tiny violet rift beside you: >:D)");
+	}
+
+	private static Wolf spawnHostWolf(ServerLevel sl, ServerPlayer owner, Vec3 pos, float yaw, boolean frameHome) {
+		Wolf w = createEntity(sl, "minecraft:wolf");
+		if (w == null) return null;
 		w.setPos(pos.x, pos.y, pos.z);
-		w.tame(p);
+		w.setYRot(yaw); w.setYHeadRot(yaw); w.setYBodyRot(yaw);
+		if (owner != null) w.tame(owner);
 		w.setSilent(true);
 		w.setPersistenceRequired();
 		w.setCustomName(Component.literal("The Gem of Chaos").withStyle(st -> st.withColor(COLOR).withBold(true)));
@@ -713,6 +830,11 @@ public final class ChaosGem {
 		w.addTag(HOST_TAG);
 		w.addTag("bm.seen");
 		w.addTag("bm.ally");
+		if (frameHome) {
+			w.addTag("bm.ffpet");
+			w.setOrderedToSit(true);
+			w.setInSittingPose(true);
+		}
 		var mh = w.getAttribute(Attributes.MAX_HEALTH); if (mh != null) mh.setBaseValue(60.0);
 		w.setHealth(60.0f);
 		var ar = w.getAttribute(Attributes.ARMOR); if (ar != null) ar.setBaseValue(10.0);
@@ -720,73 +842,67 @@ public final class ChaosGem {
 		var step = w.getAttribute(Attributes.STEP_HEIGHT); if (step != null) step.setBaseValue(1.2);
 		w.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 1200, 7, false, false, false));
 		sl.addFreshEntity(w);
-
-		// Copy owner pid and default Neutral mode (1)
-		int pid = score(s, p, "bm.pid");
-		if (pid > 0) setScore(s, w, "bm.pid", pid);
-		setScore(s, w, "bm.fmode", 1);
-		setScore(s, w, "bm.cx_ch", over ? 100 : 25);
-
-		PetState ps = new PetState(p.getUUID());
-		ps.look = look; ps.shiny = shinyNow; ps.overdrive = over;
-		ps.face = over ? "overdrive" : shinyNow ? "shiny" : "grin";
-		spawnRigParts(sl, w, ps.parts, false, 1.0f, look, over, shinyNow);
-		PETS.put(w.getUUID(), ps);
-
-		sl.sendParticles(over ? DUST_CRIM : shinyNow ? DUST_CYAN : DUST_MAG, pos.x, pos.y + 1.0, pos.z, 28, 0.5, 0.6, 0.5, 0.06);
-		playGlitchChime(sl, pos, over ? 1.35f : 1.1f);
-		sayChaos(p, over ? "(a Dread tear opens — The Gem of Chaos flares in OVERDRIVE! ◈_◈)" : "(a sharp glitch-chime splits the air — The Gem of Chaos drops in! >:D)");
+		return w;
 	}
 
 	public static void dismissPet(ServerPlayer p, Wolf w, boolean msg) {
 		if (w == null) return;
 		PetState ps = PETS.remove(w.getUUID());
+		if (ps != null && ps.frameId != null) FRAME_PETS.remove(ps.frameId);
 		if (w.level() instanceof ServerLevel sl) {
-			if (ps != null) {
-				for (UUID pid : ps.parts.values()) {
-					Entity pe = sl.getEntity(pid);
-					if (pe != null) pe.discard();
-				}
+			if (ps != null) discardParts(sl.getServer(), ps.parts);
+			for (Display.ItemDisplay d : sl.getEntitiesOfClass(Display.ItemDisplay.class, w.getBoundingBox().inflate(8),
+					x -> x.entityTags().contains("bm.cxp_part") && !x.entityTags().contains("bm.cxp_statue") && dOwnerMatches(x, w.getId()))) {
+				d.discard();
 			}
-			// Clean any stray parts near w just in case
-			for (Display.ItemDisplay d : sl.getEntitiesOfClass(Display.ItemDisplay.class, w.getBoundingBox().inflate(4),
-					x -> x.entityTags().contains("bm.cxp_part") && !x.entityTags().contains("bm.cxp_statue") && !x.entityTags().contains("bm.cxp_boss"))) {
-				if (d.entityTags().contains("bm.cxo_" + w.getId())) d.discard();
-			}
-			sl.sendParticles(DUST_MAG, w.getX(), w.getY() + 1.0, w.getZ(), 20, 0.4, 0.4, 0.4, 0.05);
-			playGlitchChime(sl, w.position(), 0.75f);
+			sl.sendParticles(DUST_MAG, w.getX(), w.getY() + 0.95, w.getZ(), 18, 0.35, 0.4, 0.35, 0.04);
+			playGlitchChime(sl, w.position(), 0.78f);
 		}
 		Crew.release(w);
 		w.discard();
-		if (msg && p != null) sayChaos(p, "(it folds into a tiny neon glitch and blinks home.)");
+		if (msg && p != null) sayChaos(p, "(the Gem folds into a quiet violet glint and blinks home: -_-)");
+	}
+
+	private static boolean dOwnerMatches(Display.ItemDisplay d, int hostId) {
+		return d.entityTags().contains("bm.cxo_" + hostId);
 	}
 
 	public static void dismissAllFor(ServerPlayer p) {
-		Wolf w = findOwnPet(p);
-		if (w != null) dismissPet(p, w, false);
+		MinecraftServer s = p.level().getServer();
+		if (s == null) return;
+		for (UUID u : new ArrayList<>(PETS.keySet())) {
+			PetState ps = PETS.get(u);
+			if (ps == null || ps.frameId != null || !p.getUUID().equals(ps.owner)) continue;
+			Entity e = findEntity(s, u);
+			if (e instanceof Wolf w) dismissPet(p, w, false);
+			else {
+				discardParts(s, ps.parts);
+				PETS.remove(u);
+			}
+		}
 	}
 
 	/** Called by Outlive.stopping(s) before world save so no Chaos body is ever left standing! */
 	public static void stopping(MinecraftServer s) {
 		for (UUID u : new ArrayList<>(PETS.keySet())) {
+			PetState ps = PETS.get(u);
 			Entity e = findEntity(s, u);
 			if (e instanceof Wolf w) dismissPet(null, w, false);
+			else if (ps != null) { discardParts(s, ps.parts); PETS.remove(u); }
 		}
 		PETS.clear();
+		FRAME_PETS.clear();
 		for (var entry : new ArrayList<>(BOSSES.entrySet())) {
 			entry.getValue().bar.removeAllPlayers();
+			discardParts(s, entry.getValue().parts);
 			Entity e = findEntity(s, entry.getKey());
-			if (e != null && e.level() instanceof ServerLevel sl) {
-				for (UUID pid : entry.getValue().parts.values()) { Entity pe = sl.getEntity(pid); if (pe != null) pe.discard(); }
-				e.discard();
-			}
-		}
-		BOSSES.clear();
-		for (Crystal c : CRYSTALS) {
-			Entity e = findEntity(s, c.displayId);
 			if (e != null) e.discard();
 		}
+		BOSSES.clear();
+		for (Crystal c : CRYSTALS) { Entity e = findEntity(s, c.displayId); if (e != null) e.discard(); }
 		CRYSTALS.clear();
+		for (Shard sh : SHARDS) { Entity e = findEntity(s, sh.displayId); if (e != null) e.discard(); }
+		SHARDS.clear();
 	}
 
 	private static void toggleSit(ServerPlayer p, Wolf w) {
@@ -796,49 +912,86 @@ public final class ChaosGem {
 		w.getNavigation().stop();
 		PetState ps = PETS.get(w.getUUID());
 		if (ps != null && w.level() instanceof ServerLevel sl) {
-			for (UUID pid : ps.parts.values()) {
-				Entity pe = sl.getEntity(pid);
-				if (pe != null) { if (sit) pe.addTag("bm.cxp_sit"); else pe.removeTag("bm.cxp_sit"); }
-			}
+			setPartTag(sl, ps.parts, "bm.cxp_sit", sit);
 			ps.face = sit ? "sleep" : (ps.overdrive ? "overdrive" : ps.shiny ? "shiny" : "grin");
 			updateFaceModel(sl, ps.parts, ps.face);
 		}
 		playGlitchChime(w.level(), w.position(), sit ? 0.8f : 1.25f);
-		sayChaos(p, sit ? "(it lowers into standby mode, gyro rings flat. -_-)" : "(rings snap upright with a static pop! >:D)");
+		sayChaos(p, sit ? "(the Gem tucks its wings and dims: -_-)" : "(the Gem lifts and brightens: >:D)");
 	}
 
-	// ================================================================ RIG PARTS & PRE-SEND SYNC (ZERO SEPARATION!)
-	private static void spawnRigParts(ServerLevel sl, Entity host, Map<String, UUID> out, boolean boss, float scale, int look, boolean over, boolean shiny) {
+	private static void petChaos(ServerPlayer p, Wolf w, PetState ps) {
+		if (!(w.level() instanceof ServerLevel sl)) return;
+		sl.sendParticles(ParticleTypes.HEART, w.getX(), w.getY() + 1.35, w.getZ(), 5, 0.35, 0.25, 0.35, 0.02);
+		playGlitchChime(sl, w.position(), 1.48f);
+		if (ps != null) {
+			ps.face = "happy"; ps.faceTimer = 55; ps.happyTimer = 35;
+			updateFaceModel(sl, ps.parts, "happy");
+			setPartTag(sl, ps.parts, "bm.cxp_happy", true);
+		}
+		sayChaos(p, "(the Gem purrs in bitcrushed amethyst: ^w^)");
+	}
+
+	private static boolean tryGift(ServerPlayer p, Wolf w, PetState ps, ItemStack held) {
+		if (!(w.level() instanceof ServerLevel sl)) return false;
+		if (held.is(Items.AMETHYST_SHARD) || held.is(Items.ECHO_SHARD) || held.is(Items.DIAMOND)) {
+			if (!p.getAbilities().instabuild) held.shrink(1);
+			w.heal(20f);
+			if (ps != null) {
+				ps.face = "happy"; ps.faceTimer = 70; ps.happyTimer = 40;
+				updateFaceModel(sl, ps.parts, "happy");
+				setPartTag(sl, ps.parts, "bm.cxp_happy", true);
+			}
+			sl.sendParticles(ParticleTypes.HEART, w.getX(), w.getY() + 1.3, w.getZ(), 8, 0.4, 0.3, 0.4, 0.02);
+			playGlitchChime(sl, w.position(), 1.55f);
+			sayChaos(p, "(it absorbs the crystal shimmer eagerly! ^w^)");
+			return true;
+		}
+		if (held.is(Items.OBSIDIAN) || held.is(Items.CRYING_OBSIDIAN)) {
+			if (!p.getAbilities().instabuild) held.shrink(1);
+			w.heal(12f);
+			if (ps != null) { ps.face = "grin"; ps.faceTimer = 50; updateFaceModel(sl, ps.parts, "grin"); }
+			sl.sendParticles(DUST_MAG, w.getX(), w.getY() + 1.1, w.getZ(), 14, 0.35, 0.35, 0.35, 0.03);
+			playGlitchChime(sl, w.position(), 1.25f);
+			sayChaos(p, "(dark, jagged, just its style: >:D)");
+			return true;
+		}
+		return false;
+	}
+
+	// ================================================================ 5-PART SCULPTED RIG & SILKY PRE-SEND SYNC
+	private static void spawnRigParts(ServerLevel sl, Entity host, Map<String, UUID> out, boolean boss, float scale, int look, boolean over, boolean shiny, boolean sit) {
 		for (String role : PART_ROLES) {
 			Display.ItemDisplay d = createEntity(sl, "minecraft:item_display");
 			if (d == null) continue;
-			d.setPos(host.getX(), host.getY() + 1.05, host.getZ());
+			d.setPos(host.getX(), host.getY() + 0.95, host.getZ());
+			d.setYRot(host.getYRot()); d.setXRot(0f);
 			d.setItemTransform(ItemDisplayContext.FIXED);
+			// CRITICAL FIX #3: Smooth 2-tick position & yaw interpolation (matches GoC!)
+			d.setPosRotInterpolationDuration(2);
 			d.addTag("bm.cxp_part");
 			d.addTag("bm.cxp_" + role);
 			d.addTag("bm.cxo_" + host.getId());
 			if (boss) d.addTag("bm.cxp_boss");
 			if (over) d.addTag("bm.cxp_over");
-			setDisplayItem(d, modelForRole(role, look, over, shiny, over ? "overdrive" : shiny ? "shiny" : "grin"));
-			if (scale != 1.0f) {
-				var tr = new com.mojang.math.Transformation(new org.joml.Vector3f(), new org.joml.Quaternionf(), new org.joml.Vector3f(scale, scale, scale), new org.joml.Quaternionf());
-				((net.blackmarket.companion.mixin.DisplayAccess) d).bm$setTransformation(tr);
-			}
+			if (sit) d.addTag("bm.cxp_sit");
+			setDisplayItem(d, modelForRole(role, look, over, shiny, sit ? "sleep" : over ? "overdrive" : shiny ? "shiny" : "grin"));
+			var tr = new com.mojang.math.Transformation(new org.joml.Vector3f(), new org.joml.Quaternionf(), new org.joml.Vector3f(scale, scale, scale), new org.joml.Quaternionf());
+			((net.blackmarket.companion.mixin.DisplayAccess) d).bm$setTransformation(tr);
 			sl.addFreshEntity(d);
 			out.put(role, d.getUUID());
 		}
 	}
 
 	private static String modelForRole(String role, int look, boolean over, boolean shiny, String face) {
+		String suf = over ? "_overdrive" : shiny ? "_shiny" : LOOK_SUFS[Math.max(0, Math.min(LOOK_SUFS.length - 1, look))];
 		return switch (role) {
-			case "core" -> "bm:cx_core";
-			case "body" -> over ? "bm:cx_body_overdrive" : shiny ? "bm:cx_body_shiny" : LOOK_MODELS[Math.max(0, Math.min(LOOK_MODELS.length - 1, look))];
-			case "face" -> "bm:cx_face_" + face;
-			case "ring1" -> shiny && !over ? "bm:cx_ring1_shiny" : "bm:cx_ring1";
-			case "ring2" -> shiny && !over ? "bm:cx_ring2_shiny" : "bm:cx_ring2";
-			case "wing_r" -> shiny && !over ? "bm:cx_wing_r_shiny" : "bm:cx_wing_r";
-			case "wing_l" -> shiny && !over ? "bm:cx_wing_l_shiny" : "bm:cx_wing_l";
-			default -> "bm:cx_core";
+			case "body"   -> "bm:cx_body" + suf;
+			case "face"   -> "bm:cx_face_" + face;
+			case "halo"   -> "bm:cx_halo" + suf;
+			case "wing_r" -> "bm:cx_wing_r" + suf;
+			case "wing_l" -> "bm:cx_wing_l" + suf;
+			default -> "bm:cx_body";
 		};
 	}
 
@@ -864,47 +1017,104 @@ public final class ChaosGem {
 		}
 	}
 
-	/** Invoked by Glue.beforeSend(level) right before ChunkMap.sendEntityChanges() — ALL 7 parts go out in lockstep! */
+	private static void setPartTag(ServerLevel sl, Map<String, UUID> parts, String tag, boolean on) {
+		for (UUID pid : parts.values()) {
+			Entity pe = sl.getEntity(pid);
+			if (pe != null) { if (on) pe.addTag(tag); else pe.removeTag(tag); }
+		}
+	}
+
+	private static void discardParts(MinecraftServer s, Map<String, UUID> parts) {
+		if (s == null || parts == null) return;
+		for (UUID pid : parts.values()) {
+			Entity pe = findEntity(s, pid);
+			if (pe != null) pe.discard();
+		}
+	}
+
+	/**
+	 * Invoked by Glue.beforeSend(level) right before ChunkMap.sendEntityChanges().
+	 * Uses GoC's EXACT local bone offsets (^left ^up ^fwd) + smoothed yaw + teleport_duration=2 + Bodies/ClientBodies glue!
+	 */
 	public static void syncParts(ServerLevel level) {
 		for (var entry : PETS.entrySet()) {
 			Entity e = level.getEntity(entry.getKey());
 			if (!(e instanceof Wolf w) || !w.isAlive()) continue;
 			PetState ps = entry.getValue();
-			double yOff = w.isOrderedToSit() ? 0.55 : 1.18;
-			float yaw = w.getYRot();
+			double yBase = w.isOrderedToSit() ? 0.60 : 0.95;
+
+			float targetYaw = w.getYRot();
 			LivingEntity tgt = w.getTarget();
-			if (tgt != null && tgt.isAlive()) yaw = yawToward(w.position(), tgt.position());
-			else if (w.getOwner() != null && w.distanceTo(w.getOwner()) <= 14 && w.getDeltaMovement().horizontalDistanceSqr() < 0.002) {
-				yaw = yawToward(w.position(), w.getOwner().position());
+			if (tgt != null && tgt.isAlive()) {
+				targetYaw = yawToward(w.position(), tgt.position());
+			} else if (ps.frameId != null) {
+				ServerPlayer near = nearestPlayer(level, w.position(), 10);
+				if (near != null) targetYaw = yawToward(w.position(), near.position());
+			} else if (w.getOwner() != null && w.distanceTo(w.getOwner()) <= 14 && w.getDeltaMovement().horizontalDistanceSqr() < 0.002) {
+				targetYaw = yawToward(w.position(), w.getOwner().position());
 			}
-			for (UUID pid : ps.parts.values()) {
-				if (level.getEntity(pid) instanceof Display.ItemDisplay d) {
-					d.setPos(w.getX(), w.getY() + yOff, w.getZ());
-					d.setYRot(yaw); d.setXRot(0f);
-				}
-			}
+			ps.yaw = Mth.approachDegrees(ps.yaw, targetYaw, 14f);
+			placeFiveParts(level, ps.parts, w.getX(), w.getY(), w.getZ(), yBase, ps.yaw, 1.0);
 		}
 		for (var entry : BOSSES.entrySet()) {
 			Entity e = level.getEntity(entry.getKey());
 			if (!(e instanceof Husk host) || !host.isAlive()) continue;
-			float yaw = host.getYRot();
-			for (UUID pid : entry.getValue().parts.values()) {
-				if (level.getEntity(pid) instanceof Display.ItemDisplay d) {
-					d.setPos(host.getX(), host.getY() + 1.0, host.getZ());
-					d.setYRot(yaw); d.setXRot(0f);
-				}
-			}
+			BossState bs = entry.getValue();
+			placeFiveParts(level, bs.parts, host.getX(), host.getY(), host.getZ(), 1.15, bs.yaw, 1.45 / 0.8);
 		}
 	}
 
-	// ================================================================ SERVER TICK (PET AI, DUOS, CRYSTALS, FRAMES, DOLLS)
+	/** Places all 5 parts at GoC's exact local bone coordinates (^left ^up ^fwd) around (hx, hy, hz). */
+	private static void placeFiveParts(ServerLevel level, Map<String, UUID> parts, double hx, double hy, double hz, double yBase, float yawDeg, double wingScale) {
+		double rad = Math.toRadians(yawDeg);
+		// Minecraft yaw: forward = (-sin(rad), cos(rad)), left = (cos(rad), sin(rad))
+		double fx = -Math.sin(rad), fz = Math.cos(rad);
+		double lx =  Math.cos(rad), lz = Math.sin(rad);
+
+		for (var pe : parts.entrySet()) {
+			if (!(level.getEntity(pe.getValue()) instanceof Display.ItemDisplay d)) continue;
+			double localL = 0, localU = yBase, localF = 0;
+			if ("wing_r".equals(pe.getKey())) {
+				localL = -0.085 * wingScale; localU = yBase + 0.19 * wingScale; localF = -0.165 * wingScale;
+			} else if ("wing_l".equals(pe.getKey())) {
+				localL =  0.085 * wingScale; localU = yBase + 0.19 * wingScale; localF = -0.165 * wingScale;
+			}
+			d.setPos(hx + lx * localL + fx * localF, hy + localU, hz + lz * localL + fz * localF);
+			d.setYRot(yawDeg); d.setXRot(0f);
+		}
+	}
+
+	// ================================================================ SERVER TICK (PETS, SHARDS, CRYSTALS, ORPHAN SWEEP, FRAMES)
 	private static void tick(MinecraftServer s) {
 		globalTick++;
 		tickBosses(s);
 		tickPets(s);
+		tickShards(s);
 		tickCrystals(s);
 		tickScenes(s);
-		if (globalTick % 20 == 0) tickWorldItems(s);
+		if (globalTick % 20 == 0) {
+			tickWorldItems(s);
+			sweepOrphanParts(s);
+		}
+	}
+
+	/** CRITICAL FIX #1B: Every second, sweep any orphaned Chaos rig display parts left behind by crashes/deaths/unloads! */
+	private static void sweepOrphanParts(MinecraftServer s) {
+		Set<UUID> validParts = new HashSet<>();
+		for (PetState ps : PETS.values()) validParts.addAll(ps.parts.values());
+		for (BossState bs : BOSSES.values()) validParts.addAll(bs.parts.values());
+		for (ServerLevel sl : s.getAllLevels()) {
+			List<Display.ItemDisplay> stray = new ArrayList<>();
+			for (Entity e : sl.getAllEntities()) {
+				if (e instanceof Display.ItemDisplay d && !d.isRemoved()) {
+					var tg = d.entityTags();
+					if (tg.contains("bm.cxp_part") && !tg.contains("bm.cxp_statue") && !validParts.contains(d.getUUID())) {
+						stray.add(d);
+					}
+				}
+			}
+			for (Display.ItemDisplay d : stray) d.discard();
+		}
 	}
 
 	private static void tickPets(MinecraftServer s) {
@@ -915,52 +1125,112 @@ public final class ChaosGem {
 			var entry = it.next();
 			PetState ps = entry.getValue();
 			Entity e = findEntity(s, entry.getKey());
-			if (!(e instanceof Wolf w) || !(w.level() instanceof ServerLevel sl)) { it.remove(); continue; }
+			if (!(e instanceof Wolf w) || !(w.level() instanceof ServerLevel sl)) {
+				discardParts(s, ps.parts);
+				if (ps.frameId != null) FRAME_PETS.remove(ps.frameId);
+				it.remove();
+				continue;
+			}
 			if (!w.isAlive() || w.isRemoved()) {
-				for (UUID pid : ps.parts.values()) { Entity pe = sl.getEntity(pid); if (pe != null) pe.discard(); }
+				discardParts(s, ps.parts);
+				if (ps.frameId != null) FRAME_PETS.remove(ps.frameId);
 				it.remove();
 				continue;
 			}
 			ps.tick++;
-			ServerPlayer owner = s.getPlayerList().getPlayer(ps.owner);
-			if (owner == null) { dismissPet(null, w, false); it.remove(); continue; }
 
-			// Renew 60s invisibility lease & keep glowing off host (CLAUDE.md rule!)
+			// Home Item Frame pet (p68 style): stays anchored cleanly at its frame!
+			if (ps.frameId != null) {
+				Entity fr = sl.getEntity(ps.frameId);
+				if (!(fr instanceof ItemFrame frame) || !frame.isAlive() || !"chaos_prism".equals(bmId(frame.getItem())) || frame.entityTags().contains("bm.cxfr_in")) {
+					discardParts(s, ps.parts);
+					FRAME_PETS.remove(ps.frameId);
+					w.discard();
+					it.remove();
+					continue;
+				}
+				if (ps.tick % 20 == 0) {
+					w.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 1200, 7, false, false, false));
+					w.removeEffect(MobEffects.GLOWING);
+				}
+				if (ps.happyTimer > 0 && --ps.happyTimer == 0) setPartTag(sl, ps.parts, "bm.cxp_happy", false);
+				if (ps.faceTimer > 0 && --ps.faceTimer == 0) {
+					ps.face = w.isOrderedToSit() ? "sleep" : "grin";
+					updateFaceModel(sl, ps.parts, ps.face);
+				}
+				continue;
+			}
+
+			// Active follower pet: check owner is online & alive (FIX #1: no leftover model on owner death!)
+			ServerPlayer owner = s.getPlayerList().getPlayer(ps.owner);
+			if (owner == null || !owner.isAlive() || owner.isRemoved()) {
+				discardParts(s, ps.parts);
+				Crew.release(w);
+				w.discard();
+				it.remove();
+				continue;
+			}
+
+			// Smooth walk state detection for wing-sweep animation
+			boolean moving = !w.isOrderedToSit() && w.getDeltaMovement().horizontalDistanceSqr() > 0.0025;
+			if (moving != ps.walking) {
+				ps.walking = moving;
+				setPartTag(sl, ps.parts, "bm.cxp_walk", moving);
+			}
+			if (ps.atkAnimTimer > 0 && --ps.atkAnimTimer == 0) setPartTag(sl, ps.parts, "bm.cxp_atk", false);
+			if (ps.happyTimer > 0 && --ps.happyTimer == 0) setPartTag(sl, ps.parts, "bm.cxp_happy", false);
+
 			if (ps.tick % 20 == 0) {
 				w.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 1200, 7, false, false, false));
 				w.removeEffect(MobEffects.GLOWING);
-				// Auto Overdrive sync (Dread Night or menu toggle)
+
+				// Auto Overdrive sync (Dread Night or Settings toggle)
 				boolean wantOver = dread || score(s, owner, "bm.cx_over_force") >= 1;
 				if (wantOver != ps.overdrive) {
 					ps.overdrive = wantOver;
-					updateRigModels(sl, ps.parts, ps.look, ps.overdrive, ps.shiny, ps.overdrive ? "overdrive" : (ps.shiny ? "shiny" : "grin"));
-					for (UUID pid : ps.parts.values()) {
-						Entity pe = sl.getEntity(pid);
-						if (pe != null) { if (wantOver) pe.addTag("bm.cxp_over"); else pe.removeTag("bm.cxp_over"); }
-					}
-					if (wantOver) sayChaos(owner, "◈_◈ DREAD OVERDRIVE ENGAGED!");
+					updateRigModels(sl, ps.parts, ps.look, ps.overdrive, ps.shiny, w.isOrderedToSit() ? "sleep" : ps.overdrive ? "overdrive" : (ps.shiny ? "shiny" : "grin"));
+					setPartTag(sl, ps.parts, "bm.cxp_over", wantOver);
+					if (wantOver) sayChaos(owner, "(the Gem flares blazing crimson — Dread Overdrive! ◈_◈)");
 				}
-				// Dread Night passive aura: shields owner from Dread debuffs & boosts power!
+
+				// Dread Night passive aura: shields owner from Darkness/Weakness & empowers!
 				if (dread && owner.level() == sl && owner.distanceToSqr(w) <= 24 * 24) {
 					owner.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 260, 0, true, false, false));
 					owner.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 60, 0, true, false, false));
 					owner.removeEffect(MobEffects.DARKNESS);
 					owner.removeEffect(MobEffects.WEAKNESS);
 				}
+
+				// Jukebox dance check!
+				boolean juke = !w.isOrderedToSit() && hasPlayingJukeboxNear(sl, w.blockPosition(), 10);
+				if (juke != ps.dancing) {
+					ps.dancing = juke;
+					setPartTag(sl, ps.parts, "bm.cxp_dance", juke);
+					if (juke) {
+						ps.face = "happy"; updateFaceModel(sl, ps.parts, "happy");
+					} else if (ps.faceTimer <= 0) {
+						ps.face = ps.overdrive ? "overdrive" : ps.shiny ? "shiny" : "grin";
+						updateFaceModel(sl, ps.parts, ps.face);
+					}
+				}
+				if (ps.dancing) {
+					sl.sendParticles(ParticleTypes.NOTE, w.getX(), w.getY() + 1.5, w.getZ(), 1, 0.3, 0.2, 0.3, 0.5);
+				}
+
 				// Rare Singularity Aura particles (if owned & toggled on)
 				if (score(s, owner, "bm.cx_aura_own") >= 1 && score(s, owner, "bm.cx_aura") >= 1) {
 					for (int k = 0; k < 6; k++) {
 						double a = (globalTick * 0.2) + k * Math.PI / 3.0;
-						sl.sendParticles(k % 2 == 0 ? DUST_MAG : DUST_CRIM, w.getX() + Math.cos(a) * 0.9, w.getY() + 1.1, w.getZ() + Math.sin(a) * 0.9, 1, 0, 0, 0, 0);
+						sl.sendParticles(k % 2 == 0 ? DUST_MAG : DUST_CRIM, w.getX() + Math.cos(a) * 0.85, w.getY() + 0.95, w.getZ() + Math.sin(a) * 0.85, 1, 0, 0, 0, 0);
 					}
-					sl.sendParticles(ParticleTypes.END_ROD, w.getX(), w.getY() + 1.2, w.getZ(), 2, 0.4, 0.4, 0.4, 0.02);
+					sl.sendParticles(ParticleTypes.END_ROD, w.getX(), w.getY() + 1.1, w.getZ(), 2, 0.35, 0.35, 0.35, 0.02);
 				}
-				// Charge regeneration
+
 				int ch = score(s, w, "bm.cx_ch");
 				if (ch < 100) setScore(s, w, "bm.cx_ch", Math.min(100, ch + (ps.overdrive ? 8 : 4)));
 			}
 
-			// Combat: Entropy Fracture bouncing crystal shard!
+			// Combat: Launch visible flying spinning Entropy Fracture crystal shard!
 			if (ps.attackCd > 0) ps.attackCd--;
 			if (ps.specialCd > 0) ps.specialCd--;
 			LivingEntity foe = w.getTarget();
@@ -975,60 +1245,152 @@ public final class ChaosGem {
 				checkDuos(s, sl, w, ps, owner);
 			}
 
-			// Sitting idle cycle (sleep -_- with occasional mischievous >:D peek)
-			if (w.isOrderedToSit() && ps.tick % 100 == 0) {
+			// Charming GoC-style idle quips & spontaneous emoticon personality!
+			if (ps.chatterCd > 0) ps.chatterCd--;
+			if (ps.chatterCd <= 0 && !w.isOrderedToSit() && foe == null && owner.level() == sl && owner.distanceToSqr(w) <= 16 * 16) {
+				ps.chatterCd = 550 + ThreadLocalRandom.current().nextInt(500);
+				if (score(s, owner, "bm.cx_quiet") < 1 && !owner.entityTags().contains("bm.hush")) {
+					String line = IDLE_QUIPS[ThreadLocalRandom.current().nextInt(IDLE_QUIPS.length)];
+					sayChaos(owner, line);
+					playGlitchChime(sl, w.position(), 1.25f + ThreadLocalRandom.current().nextFloat() * 0.25f);
+					String emo = line.contains("^w^") ? "happy" : line.contains("o_o") ? "err" : "grin";
+					ps.face = emo; ps.faceTimer = 60;
+					updateFaceModel(sl, ps.parts, emo);
+				}
+			}
+
+			// Sitting idle blink cycle
+			if (w.isOrderedToSit() && ps.tick % 120 == 0) {
 				String nextF = ps.face.equals("sleep") ? "grin" : "sleep";
 				ps.face = nextF;
 				updateFaceModel(sl, ps.parts, nextF);
 			}
 
 			// Reset temporary expression face
-			if (ps.faceTimer > 0 && --ps.faceTimer == 0 && !w.isOrderedToSit()) {
+			if (ps.faceTimer > 0 && --ps.faceTimer == 0 && !w.isOrderedToSit() && !ps.dancing) {
 				ps.face = ps.overdrive ? "overdrive" : (ps.shiny ? "shiny" : "grin");
 				updateFaceModel(sl, ps.parts, ps.face);
 			}
 
-			// Ambient subtle particles
-			if (ps.tick % 8 == 0) {
-				sl.sendParticles(ps.overdrive ? DUST_CRIM : ps.shiny ? DUST_CYAN : DUST_MAG, w.getX(), w.getY() + (w.isOrderedToSit() ? 0.6 : 1.15), w.getZ(), 2, 0.35, 0.35, 0.35, 0.01);
+			// Subtle jewel ambient sparkles
+			if (ps.tick % 10 == 0) {
+				sl.sendParticles(ps.overdrive ? DUST_CRIM : ps.shiny ? DUST_CYAN : DUST_MAG,
+					w.getX(), w.getY() + (w.isOrderedToSit() ? 0.6 : 1.0), w.getZ(), 1, 0.32, 0.32, 0.32, 0.01);
 			}
 		}
 	}
 
+	private static boolean hasPlayingJukeboxNear(ServerLevel sl, BlockPos center, int r) {
+		for (int dx = -r; dx <= r; dx++) {
+			for (int dy = -3; dy <= 3; dy++) {
+				for (int dz = -r; dz <= r; dz++) {
+					BlockPos p = center.offset(dx, dy, dz);
+					if (sl.getBlockEntity(p) instanceof JukeboxBlockEntity jb && jb.getSongPlayer().isPlaying()) return true;
+				}
+			}
+		}
+		return false;
+	}
+
+	// ================================================================ VISIBLE FLYING CRYSTAL SHARD ATTACKS!
 	private static void fireEntropyFracture(ServerLevel sl, Wolf w, PetState ps, ServerPlayer owner, LivingEntity primary) {
-		Vec3 from = w.position().add(0, 1.2, 0);
-		List<LivingEntity> chain = new ArrayList<>();
-		chain.add(primary);
-		// Rebound up to 2 extra foes within 6 blocks!
+		Vec3 from = w.position().add(0, 1.05, 0);
+		List<UUID> chain = new ArrayList<>();
+		chain.add(primary.getUUID());
 		LivingEntity prev = primary;
 		for (int hop = 0; hop < 2; hop++) {
 			LivingEntity next = null; double best = 36.0;
-			for (LivingEntity cand : sl.getEntitiesOfClass(LivingEntity.class, prev.getBoundingBox().inflate(6), x -> validFoe(x, owner) && !chain.contains(x))) {
+			for (LivingEntity cand : sl.getEntitiesOfClass(LivingEntity.class, prev.getBoundingBox().inflate(6), x -> validFoe(x, owner) && !chain.contains(x.getUUID()))) {
 				double d2 = cand.distanceToSqr(prev);
 				if (d2 < best) { best = d2; next = cand; }
 			}
 			if (next == null) break;
-			chain.add(next);
+			chain.add(next.getUUID());
 			prev = next;
 		}
-		DustParticleOptions beamCol = ps.overdrive ? DUST_CRIM : ps.shiny ? DUST_CYAN : DUST_MAG;
-		Vec3 cur = from;
-		float dmg = ps.overdrive ? 10.0f : 7.0f;
-		for (LivingEntity victim : chain) {
-			Vec3 to = victim.position().add(0, victim.getBbHeight() * 0.55, 0);
-			drawBeam(sl, cur, to, beamCol, 10);
-			victim.hurtServer(sl, sl.damageSources().indirectMagic(owner, owner), dmg);
-			applyChaosDebuff(victim);
-			cur = to;
-			dmg *= 0.8f;
-		}
-		playGlitchChime(sl, from, ps.overdrive ? 1.45f : 1.2f);
-		ps.face = "angry"; ps.faceTimer = 25;
+		float dmg = ps.overdrive ? 10.0f : 7.5f;
+		spawnShard(sl, w.getUUID(), owner.getUUID(), false, ps.overdrive, ps.shiny, from, chain, dmg);
+		playGlitchChime(sl, from, ps.overdrive ? 1.45f : 1.25f);
+		ps.face = "angry"; ps.faceTimer = 28; ps.atkAnimTimer = 14;
 		updateFaceModel(sl, ps.parts, "angry");
-		// Spawn a detonatable Unstable Crystal next to the primary target (35% chance or every 2nd shot)
+		setPartTag(sl, ps.parts, "bm.cxp_atk", true);
 		if (ps.specialCd <= 0) {
 			ps.specialCd = 100;
-			spawnCrystal(sl, primary.position().add(randOff(1.4), 0.7, randOff(1.4)), owner.getUUID(), false, 160);
+			spawnCrystal(sl, primary.position().add(randOff(1.3), 0.7, randOff(1.3)), owner.getUUID(), false, 160);
+		}
+	}
+
+	private static void spawnShard(ServerLevel sl, UUID sourceId, UUID ownerId, boolean hostile, boolean over, boolean shiny, Vec3 start, List<UUID> targets, float dmg) {
+		Display.ItemDisplay d = createEntity(sl, "minecraft:item_display");
+		if (d == null) return;
+		d.setPos(start.x, start.y, start.z);
+		d.setItemTransform(ItemDisplayContext.FIXED);
+		d.setPosRotInterpolationDuration(2);
+		d.addTag("bm.cxshard");
+		setDisplayItem(d, over ? "bm:cx_shard_overdrive" : shiny ? "bm:cx_shard_shiny" : "bm:cx_shard");
+		var tr = new com.mojang.math.Transformation(new org.joml.Vector3f(), new org.joml.Quaternionf(), new org.joml.Vector3f(0.7f, 0.7f, 0.7f), new org.joml.Quaternionf());
+		((net.blackmarket.companion.mixin.DisplayAccess) d).bm$setTransformation(tr);
+		sl.addFreshEntity(d);
+		SHARDS.add(new Shard(d.getUUID(), sourceId, ownerId, hostile, over, shiny, start, targets, dmg));
+	}
+
+	private static void tickShards(MinecraftServer s) {
+		if (SHARDS.isEmpty()) return;
+		var it = SHARDS.iterator();
+		while (it.hasNext()) {
+			Shard sh = it.next();
+			Entity de = findEntity(s, sh.displayId);
+			if (!(de instanceof Display.ItemDisplay d) || !(d.level() instanceof ServerLevel sl) || --sh.life <= 0) {
+				if (de != null) de.discard();
+				it.remove();
+				continue;
+			}
+			// Advance to next alive target in ricochet chain
+			LivingEntity tgt = null;
+			while (sh.targetIdx < sh.targets.size()) {
+				Entity te = sl.getEntity(sh.targets.get(sh.targetIdx));
+				if (te instanceof LivingEntity le && le.isAlive()) { tgt = le; break; }
+				sh.targetIdx++;
+			}
+			if (tgt == null) {
+				d.discard();
+				it.remove();
+				continue;
+			}
+			Vec3 goal = tgt.position().add(0, tgt.getBbHeight() * 0.55, 0);
+			Vec3 delta = goal.subtract(sh.pos);
+			double dist = delta.length();
+			double speed = sh.overdrive ? 1.35 : 1.05;
+			DustParticleOptions trail = sh.overdrive ? DUST_CRIM : sh.shiny ? DUST_CYAN : DUST_MAG;
+
+			if (dist <= speed + 0.45) {
+				// Impact!
+				sh.pos = goal;
+				d.setPos(goal.x, goal.y, goal.z);
+				Entity atk = sl.getEntity(sh.ownerId);
+				if (sh.hostile && tgt instanceof ServerPlayer sp && !sp.isCreative() && !sp.isSpectator()) {
+					sp.hurtServer(sl, sl.damageSources().indirectMagic(atk, atk), sh.dmg);
+					applyChaosDebuff(sp);
+				} else if (!sh.hostile) {
+					tgt.hurtServer(sl, sl.damageSources().indirectMagic(atk, atk), sh.dmg);
+					applyChaosDebuff(tgt);
+				}
+				sl.sendParticles(trail, goal.x, goal.y, goal.z, 12, 0.25, 0.25, 0.25, 0.04);
+				sl.sendParticles(ParticleTypes.CRIT, goal.x, goal.y, goal.z, 6, 0.2, 0.2, 0.2, 0.06);
+				sl.playSound(null, BlockPos.containing(goal), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.NEUTRAL, 0.7f, 1.4f + sh.targetIdx * 0.18f);
+				sh.dmg *= 0.82f;
+				sh.targetIdx++;
+				if (sh.targetIdx >= sh.targets.size()) {
+					d.discard();
+					it.remove();
+				}
+			} else {
+				Vec3 step = delta.normalize().scale(speed);
+				sh.pos = sh.pos.add(step);
+				d.setPos(sh.pos.x, sh.pos.y, sh.pos.z);
+				d.setYRot(yawToward(sh.pos, goal));
+				sl.sendParticles(trail, sh.pos.x, sh.pos.y, sh.pos.z, 2, 0.06, 0.06, 0.06, 0);
+			}
 		}
 	}
 
@@ -1042,53 +1404,13 @@ public final class ChaosGem {
 		}
 	}
 
-	// ================================================================ PHASE RIFT MOBILITY
-	private static void triggerPhaseRift(ServerPlayer p, Wolf w) {
-		if (!(p.level() instanceof ServerLevel sl)) return;
-		long now = sl.getGameTime();
-		long last = RIFT_CD.getOrDefault(p.getUUID(), -9999L);
-		if (now - last < 240) {
-			int rem = (int) ((240 - (now - last) + 19) / 20);
-			p.sendOverlayMessage(Component.literal("Phase Rift recharging (" + rem + "s)").withStyle(s -> s.withColor(0xA090B0)));
-			return;
-		}
-		RIFT_CD.put(p.getUUID(), now);
-		Vec3 start = p.position();
-		Vec3 dir = p.getLookAngle().normalize();
-		Vec3 dest = start;
-		for (int step = 1; step <= 8; step++) {
-			Vec3 cand = start.add(dir.scale(step));
-			BlockPos bp = BlockPos.containing(cand);
-			if (sl.getBlockState(bp).isAir() && sl.getBlockState(bp.above()).isAir()) dest = cand;
-			else break;
-		}
-		// Shockwave at departure & arrival
-		riftBurst(sl, start, p);
-		p.teleportTo(sl, dest.x, dest.y, dest.z, Set.of(), p.getYRot(), p.getXRot(), false);
-		p.resetFallDistance();
-		riftBurst(sl, dest, p);
-		p.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 30, 3, false, false, true));
-		p.addEffect(new MobEffectInstance(MobEffects.SPEED, 60, 1, false, false, true));
-		sl.playSound(null, p.blockPosition(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 0.9f, 1.35f);
-		playGlitchChime(sl, dest, 1.5f);
-		p.sendOverlayMessage(Component.literal("◈ Phase Rift! ◈").withStyle(s -> s.withColor(0x70E8FF).withBold(true)));
-	}
-
-	private static void riftBurst(ServerLevel sl, Vec3 at, ServerPlayer owner) {
-		sl.sendParticles(DUST_MAG, at.x, at.y + 1.0, at.z, 26, 1.1, 0.7, 1.1, 0.06);
-		sl.sendParticles(DUST_CYAN, at.x, at.y + 1.0, at.z, 18, 0.9, 0.6, 0.9, 0.05);
-		for (LivingEntity foe : sl.getEntitiesOfClass(LivingEntity.class, AABB.ofSize(at, 6, 4, 6), e -> validFoe(e, owner))) {
-			foe.hurtServer(sl, sl.damageSources().indirectMagic(owner, owner), 10.0f);
-			applyChaosDebuff(foe);
-		}
-	}
-
 	// ================================================================ UNSTABLE CRYSTALS
 	private static void spawnCrystal(ServerLevel sl, Vec3 pos, UUID owner, boolean hostile, int life) {
 		Display.ItemDisplay d = createEntity(sl, "minecraft:item_display");
 		if (d == null) return;
 		d.setPos(pos.x, pos.y, pos.z);
 		d.setItemTransform(ItemDisplayContext.FIXED);
+		d.setPosRotInterpolationDuration(2);
 		d.addTag("bm.cxcrys");
 		setDisplayItem(d, "bm:cx_crystal");
 		sl.addFreshEntity(d);
@@ -1107,7 +1429,6 @@ public final class ChaosGem {
 				it.remove();
 				continue;
 			}
-			d.setYRot((d.getYRot() + 9f) % 360f);
 			if (c.life % 10 == 0 && d.level() instanceof ServerLevel sl) {
 				sl.sendParticles(c.hostile ? DUST_CRIM : DUST_MAG, d.getX(), d.getY(), d.getZ(), 2, 0.15, 0.25, 0.15, 0);
 			}
@@ -1124,14 +1445,13 @@ public final class ChaosGem {
 			d.discard();
 			it.remove();
 			sl.sendParticles(ParticleTypes.EXPLOSION, at.x, at.y, at.z, 1, 0, 0, 0, 0);
-			sl.sendParticles(DUST_CRIM, at.x, at.y, at.z, 32, 1.4, 1.0, 1.4, 0.08);
-			sl.sendParticles(DUST_CYAN, at.x, at.y, at.z, 22, 1.2, 0.8, 1.2, 0.06);
+			sl.sendParticles(DUST_CRIM, at.x, at.y, at.z, 28, 1.3, 0.9, 1.3, 0.07);
+			sl.sendParticles(DUST_CYAN, at.x, at.y, at.z, 18, 1.1, 0.7, 1.1, 0.05);
 			sl.playSound(null, BlockPos.containing(at), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1.0f, 0.55f);
 			if (c.hostile) {
-				// Shattering a boss crystal blasts the boss back for 25 bonus stagger damage!
 				for (UUID bu : BOSSES.keySet()) {
 					if (sl.getEntity(bu) instanceof Husk boss && boss.isAlive() && boss.distanceToSqr(at) <= 24 * 24) {
-						drawBeam(sl, at, boss.position().add(0, 1.0, 0), DUST_CYAN, 16);
+						drawBeam(sl, at, boss.position().add(0, 1.2, 0), DUST_CYAN, 16);
 						boss.hurtServer(sl, sl.damageSources().indirectMagic(p, p), 25.0f);
 						p.sendOverlayMessage(Component.literal("✦ Crystal Shatter — 25 stagger damage to Chaos! ✦").withStyle(s -> s.withColor(0x60F0FF).withBold(true)));
 					}
@@ -1144,13 +1464,12 @@ public final class ChaosGem {
 		}
 	}
 
-	// ================================================================ DUOS (ALL 4 EVERYONE-PARTNERS + GOC ULTIMATE!)
+	// ================================================================ DUOS (BENDER, CAPSHUN, HENRY, NIA + GOC ULTIMATE!)
 	private static void checkDuos(MinecraftServer s, ServerLevel sl, Wolf w, PetState ps, ServerPlayer owner) {
 		List<TamableAnimal> allies = sl.getEntitiesOfClass(TamableAnimal.class, w.getBoundingBox().inflate(12),
 			e -> e != w && e.isAlive() && e.getOwner() == owner && Followers.isPackFollower(e));
 		if (allies.isEmpty()) return;
 
-		// 1. Creation & Collapse Duo Ultimate with The Gem of Creativity (when fighting 2+ foes!)
 		TamableAnimal goc = null, bender = null, capshun = null, henry = null, nia = null;
 		for (TamableAnimal a : allies) {
 			var tg = a.entityTags();
@@ -1167,55 +1486,50 @@ public final class ChaosGem {
 				ps.duoCd = 600;
 				return;
 			}
-			// Out of combat: occasional Creation & Collapse rival-sibling banter scene!
 			if (foes.isEmpty() && ThreadLocalRandom.current().nextInt(12) == 0 && !SCENES.containsKey(owner.getUUID())) {
 				startCreationCollapseScene(owner, w, goc);
 				ps.duoCd = 1800;
 				return;
 			}
 		}
-		// 2. Everyone-partner Duos (Bender, Capshun, Henry, Nia)
-		int roll = ThreadLocalRandom.current().nextInt(16);
-		if (roll != 0) return;
+		if (ThreadLocalRandom.current().nextInt(16) != 0) return;
 		if (bender != null) {
 			ps.duoCd = 900;
 			owner.addEffect(new MobEffectInstance(MobEffects.SPEED, 200, 1, true, false, true));
 			owner.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 200, 0, true, false, true));
 			sl.sendParticles(DUST_GOLD, bender.getX(), bender.getY() + 0.9, bender.getZ(), 12, 0.4, 0.4, 0.4, 0.02);
-			sayDuo(owner, "Good Boy, Bad Omen", "Bender tries to fetch one of Chaos's floating obsidian shards — both zoom off sparking with Speed II & Strength!");
+			sayDuo(owner, "Good Boy, Bad Omen", "Bender chases one of Chaos's orbiting halo crystals — both zoom off sparking with Speed II & Strength!");
 		} else if (capshun != null) {
 			ps.duoCd = 900;
 			owner.addEffect(new MobEffectInstance(MobEffects.LUCK, 300, 1, true, false, true));
 			owner.addEffect(new MobEffectInstance(MobEffects.HASTE, 200, 1, true, false, true));
-			sayDuo(owner, "Unreliable Narrator", "Mr. Capshun: \"And then our hero— [ERR: SCRIPT HIJACKED >:D] —wait, give my pencil back!\"");
+			sayDuo(owner, "Unreliable Narrator", "Mr. Capshun: \"And then our hero— >:D —hey, give my pencil back!\"");
 		} else if (henry != null) {
 			ps.duoCd = 900;
 			owner.addEffect(new MobEffectInstance(MobEffects.SPEED, 200, 1, true, false, true));
 			owner.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 300, 0, true, false, true));
-			sayDuo(owner, "Nine Lives, Zero Rules", "Henry bats at Chaos's spinning gyro ring like a laser pointer, scattering neon sparks everywhere!");
+			sayDuo(owner, "Nine Lives, Zero Rules", "Henry bats at Chaos's orbiting diamond halo like a laser pointer, scattering violet sparks!");
 		} else if (nia != null) {
 			ps.duoCd = 900;
 			owner.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 160, 1, true, false, true));
 			owner.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 300, 1, true, false, true));
 			ps.face = "happy"; ps.faceTimer = 80; updateFaceModel(sl, ps.parts, "happy");
-			sayDuo(owner, "Static & Purr", "Nia curls up against Chaos's warm core; Chaos reluctantly switches to ^_^ and radiates a soothing ward.");
+			sayDuo(owner, "Static & Purr", "Nia curls up beside Chaos; the Gem softens to ^w^ and radiates a warm ward.");
 		}
 	}
 
 	private static void triggerPrismaticSingularity(MinecraftServer s, ServerLevel sl, Wolf chaos, TamableAnimal goc, ServerPlayer owner, List<LivingEntity> foes) {
 		setScore(s, chaos, "bm.cx_ch", 0);
 		Vec3 center = foes.get(0).position().add(0, 1.0, 0);
-		// Dread vortex pull!
 		for (LivingEntity f : foes) {
 			if (f.position().distanceToSqr(center) <= 9 * 9) {
 				Vec3 pull = center.subtract(f.position()).scale(0.65);
 				f.setPos(f.getX() + pull.x, f.getY() + 0.35, f.getZ() + pull.z);
 			}
 		}
-		// 5 cascading rainbow + void beams from GoC & Chaos into the singularity!
 		int[] cols = { 0xFF3060, 0xFFB020, 0x50F080, 0x40D8FF, 0xD848FF };
 		for (int i = 0; i < 5; i++) {
-			Vec3 src = (i % 2 == 0 ? goc : chaos).position().add(0, 1.3, 0);
+			Vec3 src = (i % 2 == 0 ? goc : chaos).position().add(0, 1.2, 0);
 			drawBeam(sl, src, center.add(randOff(0.7), randOff(0.5), randOff(0.7)), new DustParticleOptions(cols[i], 1.5f), 14);
 		}
 		sl.sendParticles(ParticleTypes.EXPLOSION_EMITTER, center.x, center.y, center.z, 1, 0, 0, 0, 0);
@@ -1258,15 +1572,15 @@ public final class ChaosGem {
 					sl.playSound(null, ge.blockPosition(), SoundEvents.NOTE_BLOCK_CHIME.value(), SoundSource.NEUTRAL, 0.9f, 1.8f);
 					sl.sendParticles(ParticleTypes.HAPPY_VILLAGER, ge.getX(), ge.getY() + 1.3, ge.getZ(), 8, 0.4, 0.4, 0.4, 0);
 					p.sendSystemMessage(Component.literal("The Gem of Creativity: ").withStyle(st -> st.withColor(0x5AE0A0).withBold(true))
-						.append(Component.literal("♪ (sketches a neat little smiling rainbow star in mid-air :D) ♪").withStyle(st -> st.withColor(0xD8FFE8).withItalic(true))));
+						.append(Component.literal("(sketches a bright little smiling rainbow star in mid-air: :D)").withStyle(st -> st.withColor(0xD8FFE8).withItalic(true))));
 					sc.nextTick = globalTick + 45;
 				}
 				case 1 -> {
 					playGlitchChime(sl, chaos.position(), 1.35f);
-					drawBeam(sl, chaos.position().add(0, 1.2, 0), ge.position().add(0, 1.3, 0), DUST_CRIM, 10);
+					drawBeam(sl, chaos.position().add(0, 1.1, 0), ge.position().add(0, 1.2, 0), DUST_CRIM, 10);
 					if (ps != null) { ps.face = "grin"; ps.faceTimer = 60; updateFaceModel(sl, ps.parts, "grin"); }
 					p.sendSystemMessage(Component.literal("The Gem of Chaos: ").withStyle(st -> st.withColor(COLOR).withBold(true))
-						.append(Component.literal("*bzzzt!* (immediately gives the star obsidian spikes, laser eyes, and flips it upside-down >:D)").withStyle(st -> st.withColor(0xF8D0FF).withItalic(true))));
+						.append(Component.literal("(immediately gives the star obsidian spikes and flips it upside-down: >:D)").withStyle(st -> st.withColor(0xF8D0FF).withItalic(true))));
 					sc.nextTick = globalTick + 50;
 				}
 				case 2 -> {
@@ -1277,10 +1591,10 @@ public final class ChaosGem {
 				}
 				default -> {
 					playGlitchChime(sl, chaos.position(), 1.55f);
-					sl.sendParticles(ParticleTypes.FIREWORK, (chaos.getX() + ge.getX()) / 2, chaos.getY() + 1.5, (chaos.getZ() + ge.getZ()) / 2, 16, 0.5, 0.5, 0.5, 0.08);
+					sl.sendParticles(ParticleTypes.FIREWORK, (chaos.getX() + ge.getX()) / 2, chaos.getY() + 1.4, (chaos.getZ() + ge.getZ()) / 2, 16, 0.5, 0.5, 0.5, 0.08);
 					if (ps != null) { ps.face = "happy"; ps.faceTimer = 50; updateFaceModel(sl, ps.parts, "happy"); }
 					p.sendSystemMessage(Component.literal("The Gem of Chaos: ").withStyle(st -> st.withColor(COLOR).withBold(true))
-						.append(Component.literal("\"...okay, the sunglasses stay. ^_^\"  [Creation & Collapse +20 Chaos Charge]").withStyle(st -> st.withColor(0xF8D0FF).withItalic(true))));
+						.append(Component.literal("(...okay, the sunglasses stay: ^w^)").withStyle(st -> st.withColor(0xF8D0FF).withItalic(true))));
 					setScore(s, chaos, "bm.cx_ch", Math.min(100, score(s, chaos, "bm.cx_ch") + 20));
 					it.remove();
 				}
@@ -1288,7 +1602,7 @@ public final class ChaosGem {
 		}
 	}
 
-	// ================================================================ CHAOS TRANSMUTATION (DAILY UTILITY)
+	// ================================================================ CHAOS TRANSMUTATION
 	public static void transmute(ServerPlayer p) {
 		MinecraftServer s = p.level().getServer();
 		if (s == null || !(p.level() instanceof ServerLevel sl)) return;
@@ -1299,20 +1613,19 @@ public final class ChaosGem {
 		}
 		int used = score(s, p, "bm.cx_tcnt");
 		if (used >= 3) {
-			sayChaos(p, "Chaos Transmutation is spent for today (3/3). Resets at dawn!");
+			sayChaos(p, "(its facets dim — Chaos Transmutation is spent for today, 3/3)");
 			return;
 		}
 		ItemStack input = p.getOffhandItem();
 		if (input.isEmpty() || bmId(input) != null) input = p.getMainHandItem();
 		if (input.isEmpty() || bmId(input) != null) {
-			sayChaos(p, "Hold any non-Black-Market item in your offhand (or main hand) to transmute! (" + (3 - used) + "/3 left today)");
+			sayChaos(p, "(hold any regular item in your offhand or hand to transmute — " + (3 - used) + "/3 left)");
 			return;
 		}
 		input.shrink(1);
 		setScore(s, p, "bm.cx_tcnt", used + 1);
 		int roll = ThreadLocalRandom.current().nextInt(100);
-		ItemStack out;
-		String label;
+		ItemStack out; String label;
 		if (roll < 8) { out = new ItemStack(Items.NETHERITE_SCRAP, 1); label = "Netherite Scrap"; }
 		else if (roll < 20) { out = new ItemStack(Items.ENCHANTED_GOLDEN_APPLE, 1); label = "Enchanted Golden Apple"; }
 		else if (roll < 42) { out = new ItemStack(Items.DIAMOND, 2 + ThreadLocalRandom.current().nextInt(3)); label = out.getCount() + "x Diamond"; }
@@ -1323,36 +1636,58 @@ public final class ChaosGem {
 		sl.sendParticles(DUST_MAG, p.getX(), p.getY() + 1.2, p.getZ(), 24, 0.5, 0.5, 0.5, 0.08);
 		sl.sendParticles(DUST_GOLD, p.getX(), p.getY() + 1.2, p.getZ(), 14, 0.4, 0.4, 0.4, 0.05);
 		playGlitchChime(sl, p.position(), 1.5f);
-		sayChaos(p, "[ERR] matter_table corrupted → produced " + label + "! (" + (2 - used) + "/3 left today) >:D");
+		sayChaos(p, "(it fractures your offering into " + label + "! >:D · " + (2 - used) + "/3 left)");
 	}
 
-	// ================================================================ ITEM FRAME GIMMICK, ARMOR STAND STATUE, DISPLAY CASE, DOLLS
-	private static void triggerFrameGimmick(ServerPlayer p, ItemFrame frame) {
+	// ================================================================ UNIFIED ITEM FRAME TRICK (p68 PATTERN!), ARMOR STAND STATUE, DISPLAY CASE, DOLLS
+	private static void handleFrameClick(ServerPlayer p, ItemFrame frame) {
 		if (!(p.level() instanceof ServerLevel sl)) return;
-		MinecraftServer s = sl.getServer();
-		long now = sl.getGameTime();
-		if (now - FRAME_CD.getOrDefault(frame.getUUID(), -999L) < 100) return;
-		FRAME_CD.put(frame.getUUID(), now);
-		Vec3 at = frame.position();
-		sl.sendParticles(DUST_MAG, at.x, at.y, at.z, 22, 0.5, 0.5, 0.5, 0.04);
-		sl.sendParticles(DUST_CYAN, at.x, at.y, at.z, 12, 0.4, 0.4, 0.4, 0.03);
-		playGlitchChime(sl, at, 1.35f);
-		for (ServerPlayer q : sl.players()) {
-			if (q.distanceToSqr(at) <= 12 * 12) {
-				q.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0, true, false, true));
-				q.addEffect(new MobEffectInstance(MobEffects.SPEED, 400, 1, true, false, true));
-				q.addEffect(new MobEffectInstance(MobEffects.HASTE, 400, 0, true, false, true));
-				q.removeEffect(MobEffects.DARKNESS);
+		UUID petId = FRAME_PETS.get(frame.getUUID());
+		if (p.isShiftKeyDown()) {
+			// Sneak + Right-click frame: in / out!
+			if (frame.entityTags().contains("bm.cxfr_in")) {
+				frame.removeTag("bm.cxfr_in");
+				spawnFramePet(sl, frame, p);
+			} else {
+				frame.addTag("bm.cxfr_in");
+				if (petId != null && sl.getEntity(petId) instanceof Wolf w) dismissPet(null, w, false);
+				FRAME_PETS.remove(frame.getUUID());
+				p.sendOverlayMessage(Component.literal("The Gem of Chaos slips back into its frame.").withStyle(x -> x.withColor(COLOR)));
+			}
+			playGlitchChime(sl, frame.position(), 1.15f);
+		} else {
+			// Right-click frame: open wardrobe to try on looks or toggle sit/stand!
+			if (petId != null && sl.getEntity(petId) instanceof Wolf w) {
+				toggleSit(p, w);
+			} else {
+				openWardrobe(p);
 			}
 		}
-		int day = (int) (sl.getGameTime() / 24000L);
-		if (isDreadNight(s) && score(s, p, "bm.cx_fday") != day) {
-			setScore(s, p, "bm.cx_fday", day);
-			ItemEntity drop = new ItemEntity(sl, at.x, at.y - 0.3, at.z, new ItemStack(Items.DIAMOND, 2));
-			sl.addFreshEntity(drop);
-			sayChaos(p, "(the framed Dread Prism glitches violently and drops 2 Diamonds at its foot! >:D)");
-		} else {
-			sayChaos(p, "(the framed Dread Prism chimes in reverse — Speed II, Haste & Dread Ward!)");
+	}
+
+	private static void spawnFramePet(ServerLevel sl, ItemFrame frame, ServerPlayer near) {
+		if (FRAME_PETS.containsKey(frame.getUUID())) return;
+		var dir = frame.getDirection();
+		Vec3 at = frame.position().add(dir.getStepX() * 0.85, -0.35, dir.getStepZ() * 0.85);
+		float yaw = dir.toYRot();
+		Wolf w = spawnHostWolf(sl, null, at, yaw, true);
+		if (w == null) return;
+		MinecraftServer s = sl.getServer();
+		int look = near != null ? Math.max(0, Math.min(LOOK_SUFS.length - 1, score(s, near, "bm.cx_look"))) : 0;
+		boolean shiny = near != null && score(s, near, "bm.cx_shiny") >= 1;
+		boolean over = isDreadNight(s);
+		PetState ps = new PetState(near != null ? near.getUUID() : new UUID(0, 0), frame.getUUID(), yaw);
+		ps.look = look; ps.shiny = shiny; ps.overdrive = over; ps.face = "grin";
+		spawnRigParts(sl, w, ps.parts, false, 0.8f, look, over, shiny, false);
+		PETS.put(w.getUUID(), ps);
+		FRAME_PETS.put(frame.getUUID(), w.getUUID());
+		sl.sendParticles(DUST_MAG, at.x, at.y + 0.9, at.z, 18, 0.35, 0.4, 0.35, 0.04);
+		playGlitchChime(sl, at, 1.25f);
+		for (ServerPlayer q : sl.players()) {
+			if (q.distanceToSqr(at) <= 10 * 10) {
+				q.sendOverlayMessage(Component.literal("The Gem of Chaos climbs out of the frame and makes itself at home. ").withStyle(st -> st.withColor(COLOR))
+					.append(Component.literal("(Right-click the frame: sit / stand. Sneak + right-click: in / out.)").withStyle(st -> st.withColor(0xAAAAAA))));
+			}
 		}
 	}
 
@@ -1360,32 +1695,35 @@ public final class ChaosGem {
 		if (!(p.level() instanceof ServerLevel sl)) return;
 		if (stand.entityTags().contains("bm.cx_has_statue")) {
 			clearStatue(sl, stand);
-			sayChaos(p, "Removed The Gem of Chaos statue from the armor stand.");
+			sayChaos(p, "(removed The Gem of Chaos display statue)");
 			return;
 		}
 		stand.addTag("bm.cx_has_statue");
 		stand.setInvisible(true);
 		MinecraftServer s = sl.getServer();
-		int look = score(s, p, "bm.cx_look");
+		int look = Math.max(0, Math.min(LOOK_SUFS.length - 1, score(s, p, "bm.cx_look")));
 		boolean over = score(s, p, "bm.cx_over_force") >= 1;
 		boolean shiny = score(s, p, "bm.cx_shiny") >= 1;
+		Map<String, UUID> sp = new HashMap<>();
 		for (String role : PART_ROLES) {
 			Display.ItemDisplay d = createEntity(sl, "minecraft:item_display");
 			if (d == null) continue;
-			d.setPos(stand.getX(), stand.getY() + 1.25, stand.getZ());
-			d.setYRot(stand.getYRot()); d.setXRot(0f);
 			d.setItemTransform(ItemDisplayContext.FIXED);
 			d.addTag("bm.cxp_part");
 			d.addTag("bm.cxp_" + role);
 			d.addTag("bm.cxp_statue");
 			d.addTag("bm.cxst_" + stand.getUUID());
 			setDisplayItem(d, modelForRole(role, look, over, shiny, over ? "overdrive" : shiny ? "shiny" : "grin"));
+			var tr = new com.mojang.math.Transformation(new org.joml.Vector3f(), new org.joml.Quaternionf(), new org.joml.Vector3f(0.8f, 0.8f, 0.8f), new org.joml.Quaternionf());
+			((net.blackmarket.companion.mixin.DisplayAccess) d).bm$setTransformation(tr);
 			sl.addFreshEntity(d);
+			sp.put(role, d.getUUID());
 		}
+		placeFiveParts(sl, sp, stand.getX(), stand.getY(), stand.getZ(), 0.95, stand.getYRot(), 1.0);
 		if (!p.getAbilities().instabuild) held.shrink(1);
-		sl.sendParticles(DUST_MAG, stand.getX(), stand.getY() + 1.2, stand.getZ(), 18, 0.4, 0.4, 0.4, 0.03);
+		sl.sendParticles(DUST_MAG, stand.getX(), stand.getY() + 1.0, stand.getZ(), 18, 0.4, 0.4, 0.4, 0.03);
 		playGlitchChime(sl, stand.position(), 1.15f);
-		sayChaos(p, "Placed static Gem of Chaos statue on Armor Stand! (Punch stand to reclaim.)");
+		sayChaos(p, "(placed static Gem of Chaos display on the Armor Stand — punch stand to reclaim)");
 	}
 
 	private static void clearStatue(ServerLevel sl, ArmorStand stand) {
@@ -1404,27 +1742,27 @@ public final class ChaosGem {
 		if (fig == null) return;
 		fig.setPos(at.x, at.y, at.z);
 		fig.setItemTransform(ItemDisplayContext.FIXED);
-		fig.addTag("bm.dcmspin"); // Auto-rotates cleanly via Cases.java!
+		fig.addTag("bm.dcmspin");
 		fig.addTag("bm.cxfig");
 		setDisplayItem(fig, "bm:cx_figurine");
-		var tr = new com.mojang.math.Transformation(new org.joml.Vector3f(), new org.joml.Quaternionf(), new org.joml.Vector3f(0.45f, 0.45f, 0.45f), new org.joml.Quaternionf());
+		var tr = new com.mojang.math.Transformation(new org.joml.Vector3f(), new org.joml.Quaternionf(), new org.joml.Vector3f(0.42f, 0.42f, 0.42f), new org.joml.Quaternionf());
 		((net.blackmarket.companion.mixin.DisplayAccess) fig).bm$setTransformation(tr);
 		sl.addFreshEntity(fig);
 		sl.sendParticles(DUST_MAG, at.x, at.y, at.z, 14, 0.25, 0.25, 0.25, 0.02);
 		playGlitchChime(sl, at, 1.4f);
-		sayChaos(p, "Placed The Gem of Chaos figurine in the Display Case!");
+		sayChaos(p, "(placed The Gem of Chaos figurine in the Display Case)");
 	}
 
 	private static void spawnPlacedDoll(ServerLevel sl, Vec3 pos, float yaw, boolean gold) {
 		Display.ItemDisplay d = createEntity(sl, "minecraft:item_display");
 		if (d == null) return;
-		d.setPos(pos.x, pos.y + 0.32, pos.z);
+		d.setPos(pos.x, pos.y + 0.34, pos.z);
 		d.setYRot(yaw); d.setXRot(0f);
 		d.setItemTransform(ItemDisplayContext.FIXED);
 		d.addTag("bm.cxdoll");
 		if (gold) d.addTag("bm.cxgdoll");
 		setDisplayItem(d, gold ? "bm:gdoll_chaos" : "bm:doll_chaos");
-		var tr = new com.mojang.math.Transformation(new org.joml.Vector3f(), new org.joml.Quaternionf(), new org.joml.Vector3f(0.62f, 0.62f, 0.62f), new org.joml.Quaternionf());
+		var tr = new com.mojang.math.Transformation(new org.joml.Vector3f(), new org.joml.Quaternionf(), new org.joml.Vector3f(0.58f, 0.58f, 0.58f), new org.joml.Quaternionf());
 		((net.blackmarket.companion.mixin.DisplayAccess) d).bm$setTransformation(tr);
 		sl.addFreshEntity(d);
 	}
@@ -1439,15 +1777,13 @@ public final class ChaosGem {
 	}
 
 	private static void tickWorldItems(MinecraftServer s) {
-		boolean dread = isDreadNight(s);
 		for (ServerPlayer p : s.getPlayerList().getPlayers()) {
 			if (!(p.level() instanceof ServerLevel sl)) continue;
-			// Framed prism ambient pulse & Dread Night room ward
-			for (ItemFrame f : sl.getEntitiesOfClass(ItemFrame.class, p.getBoundingBox().inflate(14), fr -> "chaos_prism".equals(bmId(fr.getItem())))) {
-				sl.sendParticles(dread ? DUST_CRIM : DUST_MAG, f.getX(), f.getY(), f.getZ(), 2, 0.25, 0.25, 0.25, 0.01);
-				if (dread && p.distanceToSqr(f) <= 10 * 10) {
-					p.removeEffect(MobEffects.DARKNESS);
-					p.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 240, 0, true, false, false));
+			// Unified p68 Item Frame trick: any un-tucked frame holding chaos_prism lets Chaos climb out at home!
+			for (ItemFrame f : sl.getEntitiesOfClass(ItemFrame.class, p.getBoundingBox().inflate(18),
+					fr -> "chaos_prism".equals(bmId(fr.getItem())) && !fr.entityTags().contains("bm.cxfr_in"))) {
+				if (!FRAME_PETS.containsKey(f.getUUID())) {
+					spawnFramePet(sl, f, p);
 				}
 			}
 			// Placed Golden Doll passive buff aura
@@ -1460,38 +1796,67 @@ public final class ChaosGem {
 		}
 	}
 
-	// ================================================================ INTERACTIVE FOLLOWER MENU (Codes 9960..9970)
-	public static void openMenu(ServerPlayer p) {
+	// ================================================================ UNIFIED GoC-STYLE WARDROBE & SETTINGS MENUS (Codes 9960..9979)
+	public static void openMenu(ServerPlayer p) { openWardrobe(p); }
+
+	public static void openWardrobe(ServerPlayer p) {
 		MinecraftServer s = p.level().getServer();
 		if (s == null) return;
 		boolean out = isOut(p);
-		Wolf w = findOwnPet(p);
-		boolean sitting = w != null && w.isOrderedToSit();
 		int look = Math.max(0, Math.min(LOOK_NAMES.length - 1, score(s, p, "bm.cx_look")));
+
+		StringBuilder acts = new StringBuilder();
+		// Row 1: Home/Call + Settings (exact GoC p99/dlg/gem.mcfunction layout!)
+		acts.append("{label:[{text:\"").append(out ? "Send The Gem of Chaos home" : "Call The Gem of Chaos")
+			.append("\",color:\"").append(out ? "#ff8888" : "#d848ff")
+			.append("\",italic:false,bold:true}],width:190,action:{type:\"minecraft:run_command\",command:\"/trigger bm.act set 9960\"}},");
+		acts.append("{label:[{text:\"⚙ \",color:\"#d848ff\",italic:false},{text:\"Settings\",color:\"white\",italic:false,bold:true}],"
+			+ "tooltip:{text:\"Its switches in one place: chatter, overdrive, aura, shiny, transmutation...\",color:\"gray\",italic:false},"
+			+ "width:190,action:{type:\"minecraft:run_command\",command:\"/trigger bm.act set 9971\"}}");
+		// 6 Facet Wardrobe looks
+		for (int i = 0; i < LOOK_NAMES.length; i++) {
+			boolean worn = (i == look);
+			acts.append(",{label:[{text:\"").append(LOOK_NAMES[i]).append("\",color:\"").append(LOOK_COLORS[i])
+				.append("\",italic:false,bold:true},{text:\"  \",color:\"white\",italic:false,bold:false},{text:\"")
+				.append(worn ? "WORN" : "WEAR").append("\",color:\"").append(worn ? "#7aff7a" : "gray")
+				.append("\",italic:false,bold:").append(worn ? "true" : "false")
+				.append("}],width:190,action:{type:\"minecraft:run_command\",command:\"/trigger bm.act set ").append(9972 + i).append("\"}}");
+		}
+
+		String snbt = "{type:\"minecraft:multi_action\","
+			+ "title:[{text:\"The Gem of Chaos\",color:\"#d848ff\",italic:false,bold:true},{text:\"  ·  wardrobe\",color:\"gray\",italic:false,bold:false}],"
+			+ "body:[{type:\"minecraft:plain_message\",contents:[{text:\"Pick any facet look at any time — every look reshapes its gem, crystalline wings, and orbiting halo.\",color:\"gray\",italic:false}],width:330}],"
+			+ "actions:[" + acts + "],columns:2,exit_action:{label:\"Close\"},pause:false,after_action:\"close\"}";
+
+		var src = s.createCommandSourceStack().withSuppressedOutput();
+		s.getCommands().performPrefixedCommand(src, "dialog show " + p.getStringUUID() + " " + snbt);
+	}
+
+	public static void openSettings(ServerPlayer p) {
+		MinecraftServer s = p.level().getServer();
+		if (s == null) return;
+		boolean quiet = score(s, p, "bm.cx_quiet") >= 1;
+		boolean overForce = score(s, p, "bm.cx_over_force") >= 1;
 		boolean auraOwn = score(s, p, "bm.cx_aura_own") >= 1;
 		boolean auraOn = auraOwn && score(s, p, "bm.cx_aura") >= 1;
 		boolean shinyOwn = score(s, p, "bm.cx_shiny_own") >= 1;
 		boolean shinyOn = shinyOwn && score(s, p, "bm.cx_shiny") >= 1;
-		boolean overForce = score(s, p, "bm.cx_over_force") >= 1;
 		boolean raidOn = score(s, p, "bm.cx_raid") >= 1;
 		int day = (int) (p.level().getGameTime() / 24000L);
 		int left = score(s, p, "bm.cx_tday") == day ? Math.max(0, 3 - score(s, p, "bm.cx_tcnt")) : 3;
 
 		String snbt = "{type:\"minecraft:multi_action\","
-			+ "title:[{text:\"The Gem of Chaos\",color:\"#d848ff\",italic:false,bold:true},{text:\"  ·  Follower #65\",color:\"gray\",italic:false,bold:false}],"
-			+ "body:["
-			+ "{type:\"minecraft:plain_message\",contents:[{text:\"The Dread-corrupted antithesis of Creativity. Thrives on Dread Nights.\",color:\"#d8b8e8\",italic:true}],width:320},"
-			+ "{type:\"minecraft:plain_message\",contents:[{text:\"Look: \",color:\"gray\",italic:false},{text:\"" + LOOK_NAMES[look] + "\",color:\"#ff60b0\",italic:false,bold:true}"
-			+ ",{text:\"   ·   Transmute: \",color:\"gray\",italic:false},{text:\"" + left + "/3 today\",color:\"#70e8ff\",italic:false,bold:true}],width:320}"
-			+ "],actions:["
-			+ btn(out ? (sitting ? "Stand Up" : "Sit Down") : "Call The Gem of Chaos", "#d848ff", "Summon, sit, or stand", 9961) + ","
-			+ btn("Chaos Transmutation (" + left + "/3)", "#70e8ff", "Hold any vanilla item in offhand/hand to transmute into chaotic loot!", 9962) + ","
-			+ btn("Cosmetic: " + LOOK_NAMES[look], "#ff80c8", "Cycle 6 persisted crystal looks (Obsidian, Crimson, Void, Gilded, Diamond, Netherite)", 9963) + ","
-			+ btn(auraOwn ? ("Singularity Aura: " + (auraOn ? "ON" : "OFF")) : "Buy Singularity Aura (10 DT)", "#ffd060", "Rare Dread vortex particle aura", 9964) + ","
-			+ btn(shinyOwn ? ("Shiny Paradox: " + (shinyOn ? "ON" : "OFF")) : "Shiny Paradox (Locked · 1/25)", "#60f0ff", "Rare White-Gold & Cyan Glitch palette", 9965) + ","
+			+ "title:[{text:\"The Gem of Chaos\",color:\"#d848ff\",italic:false,bold:true},{text:\"  ·  settings\",color:\"gray\",italic:false,bold:false}],"
+			+ "body:[{type:\"minecraft:plain_message\",contents:[{text:\"Raid Crew: \",color:\"gray\",italic:false},{text:\""
+			+ (raidOn ? "FILED" : "Buy contract at Heist Den Recruiter")
+			+ "\",color:\"" + (raidOn ? "#7aff7a" : "#ffe08a") + "\",italic:false,bold:true}],width:330}],"
+			+ "actions:["
+			+ btn("Chatter: " + (quiet ? "QUIET" : "ON"), quiet ? "gray" : "#7aff7a", "Toggle its actionbar emoticon quips", 9978) + ","
 			+ btn("Dread Overdrive: " + (overForce ? "ALWAYS" : "AUTO"), "#ff3868", "Auto activates on Dread Nights, or force Overdrive anytime", 9966) + ","
-			+ btn("Claim Chibi Doll & Raid Contract", "#a8e070", "Raid Crew: " + (raidOn ? "Signed" : "Unsigned") + " · Also gives Cecil's Chibi Doll", 9967) + ","
-			+ btn("Send Home", "#c86070", "Dismiss The Gem of Chaos", 9968)
+			+ btn(auraOwn ? ("Singularity Aura: " + (auraOn ? "ON" : "OFF")) : "Singularity Aura (10 DT)", "#ffd060", "Rare Dread vortex particle aura", 9964) + ","
+			+ btn(shinyOwn ? ("Shiny Paradox: " + (shinyOn ? "ON" : "OFF")) : "Shiny Paradox (1/25)", "#60f0ff", "Rare pearl-white & ice-cyan variant (1/25 on summon)", 9965) + ","
+			+ btn("Chaos Transmutation (" + left + "/3)", "#70e8ff", "Hold a regular item in offhand/hand to transmute!", 9962) + ","
+			+ btn("‹ Back to Wardrobe", "#d848ff", "Return to facet looks", 9969)
 			+ "],columns:2,exit_action:{label:\"Close\"},pause:false,after_action:\"close\"}";
 
 		var src = s.createCommandSourceStack().withSuppressedOutput();
@@ -1501,46 +1866,49 @@ public final class ChaosGem {
 	private static String btn(String label, String color, String tip, int code) {
 		return "{label:[{text:\"" + label.replace("\"", "'") + "\",color:\"" + color + "\",italic:false,bold:true}],"
 			+ "tooltip:{text:\"" + tip.replace("\"", "'") + "\",color:\"gray\",italic:false},"
-			+ "width:185,action:{type:\"minecraft:run_command\",command:\"/trigger bm.act set " + code + "\"}}";
+			+ "width:190,action:{type:\"minecraft:run_command\",command:\"/trigger bm.act set " + code + "\"}}";
 	}
 
-	/** Handles menu trigger codes 9960..9970 from Ui.trigger() / Ui.wheel() cleanly without chat spam. */
+	/** Handles menu trigger codes 9960..9979 from Ui.trigger() / Ui.wheel() cleanly without chat spam. */
 	public static boolean handleAction(MinecraftServer s, ServerPlayer p, int code) {
-		if (code < 9960 || code > 9970) return false;
+		if (code < 9960 || code > 9979) return false;
 		switch (code) {
-			case 9960 -> { // Partner Wheel Call / Send Home toggle
+			case 9960 -> {
 				if (isOut(p)) dismissPet(p, findOwnPet(p), true);
 				else summonPet(p);
 			}
-			case 9969 -> openMenu(p); // Partner Wheel right-click / Menu button
+			case 9969 -> openWardrobe(p);
+			case 9971 -> openSettings(p);
+			case 9970 -> {
+				// Take the item back off the Partner Wheel / Rat Pack (matches row63!)
+				if (score(s, p, "bm.pw64") >= 1) {
+					setScore(s, p, "bm.pw64", 0);
+					p.removeTag("bm.pw_chaos");
+					give(p, makePrism());
+					p.level().playSound(null, p.blockPosition(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.7f, 1.2f);
+					p.sendOverlayMessage(Component.literal("The Gem of Chaos comes off your Rat Pack.").withStyle(x -> x.withColor(COLOR)));
+				}
+			}
 			case 9961 -> {
 				Wolf w = findOwnPet(p);
 				if (w == null) summonPet(p);
 				else toggleSit(p, w);
 			}
 			case 9962 -> transmute(p);
-			case 9963 -> {
-				int next = (score(s, p, "bm.cx_look") + 1) % LOOK_NAMES.length;
-				setScore(s, p, "bm.cx_look", next);
-				refreshPetAppearance(s, p);
-				sayChaos(p, "Cosmetic look set to: " + LOOK_NAMES[next]);
-				openMenu(p);
-			}
 			case 9964 -> {
 				if (score(s, p, "bm.cx_aura_own") >= 1) {
 					int on = score(s, p, "bm.cx_aura") >= 1 ? 0 : 1;
 					setScore(s, p, "bm.cx_aura", on);
 					sayChaos(p, "Singularity Aura: " + (on == 1 ? "ON" : "OFF"));
-					openMenu(p);
+					openSettings(p);
 				} else {
-					// Buy rare Singularity Aura for 10 Dread Tokens via Vesper's exact payment function!
 					var src = s.createCommandSourceStack().withSuppressedOutput();
 					s.getCommands().performPrefixedCommand(src, "scoreboard players set #need bm.pay 10");
 					s.getCommands().performPrefixedCommand(src, "execute as " + p.getStringUUID() + " at @s if function bm:p177/pay run scoreboard players set @s bm.cx_aura_own 1");
 					if (score(s, p, "bm.cx_aura_own") >= 1) {
 						setScore(s, p, "bm.cx_aura", 1);
-						sayChaos(p, "✦ Unlocked & equipped rare Singularity Aura! ✦");
-						openMenu(p);
+						sayChaos(p, "✦ Unlocked & equipped Singularity Aura! ✦");
+						openSettings(p);
 					} else {
 						p.sendOverlayMessage(Component.literal("You need 10 Dread Tokens (pockets or Rat Bank) for the Singularity Aura.").withStyle(x -> x.withColor(0xFF5570)));
 					}
@@ -1548,31 +1916,35 @@ public final class ChaosGem {
 			}
 			case 9965 -> {
 				if (score(s, p, "bm.cx_shiny_own") < 1) {
-					sayChaos(p, "Shiny Clean Paradox hasn't appeared yet (1 in 25 chance on summon!).");
+					sayChaos(p, "(Shiny Paradox hasn't appeared yet — 1 in 25 chance when called)");
 				} else {
 					int on = score(s, p, "bm.cx_shiny") >= 1 ? 0 : 1;
 					setScore(s, p, "bm.cx_shiny", on);
 					refreshPetAppearance(s, p);
-					sayChaos(p, "Shiny Clean Paradox: " + (on == 1 ? "ON" : "OFF"));
-					openMenu(p);
+					openSettings(p);
 				}
 			}
 			case 9966 -> {
 				int on = score(s, p, "bm.cx_over_force") >= 1 ? 0 : 1;
 				setScore(s, p, "bm.cx_over_force", on);
 				refreshPetAppearance(s, p);
-				sayChaos(p, "Dread Overdrive: " + (on == 1 ? "ALWAYS ON" : "AUTO (Dread Nights)"));
-				openMenu(p);
-			}
-			case 9967 -> {
-				if (score(s, p, "bm.cx_raid") < 1) { setScore(s, p, "bm.cx_raid", 1); sayChaos(p, "Raid Contract signed for Gutter Vault raids!"); }
-				if (!hasItem(p, "doll_chaos")) give(p, makeDoll());
-				if (!hasItem(p, "chaos_prism")) give(p, makePrism());
-				sayChaos(p, "Claimed Chibi Gem of Chaos Doll & ensured Fractured Dread Prism!");
+				openSettings(p);
 			}
 			case 9968 -> {
 				Wolf w = findOwnPet(p);
 				if (w != null) dismissPet(p, w, true);
+			}
+			case 9978 -> {
+				int on = score(s, p, "bm.cx_quiet") >= 1 ? 0 : 1;
+				setScore(s, p, "bm.cx_quiet", on);
+				openSettings(p);
+			}
+			case 9972, 9973, 9974, 9975, 9976, 9977 -> {
+				int idx = code - 9972;
+				setScore(s, p, "bm.cx_look", idx);
+				refreshPetAppearance(s, p);
+				sayChaos(p, "(its facets shift into " + LOOK_NAMES[idx] + ": >:D)");
+				openWardrobe(p);
 			}
 			default -> { return false; }
 		}
@@ -1584,51 +1956,68 @@ public final class ChaosGem {
 		if (w == null || !(w.level() instanceof ServerLevel sl)) return;
 		PetState ps = PETS.get(w.getUUID());
 		if (ps == null) return;
-		ps.look = Math.max(0, Math.min(LOOK_MODELS.length - 1, score(s, p, "bm.cx_look")));
+		ps.look = Math.max(0, Math.min(LOOK_SUFS.length - 1, score(s, p, "bm.cx_look")));
 		ps.shiny = score(s, p, "bm.cx_shiny") >= 1;
 		ps.overdrive = isDreadNight(s) || score(s, p, "bm.cx_over_force") >= 1;
 		ps.face = w.isOrderedToSit() ? "sleep" : (ps.overdrive ? "overdrive" : ps.shiny ? "shiny" : "grin");
 		updateRigModels(sl, ps.parts, ps.look, ps.overdrive, ps.shiny, ps.face);
-		for (UUID pid : ps.parts.values()) {
-			Entity pe = sl.getEntity(pid);
-			if (pe != null) { if (ps.overdrive) pe.addTag("bm.cxp_over"); else pe.removeTag("bm.cxp_over"); }
-		}
+		setPartTag(sl, ps.parts, "bm.cxp_over", ps.overdrive);
 	}
 
-	/** Appends Follower #65 at the END of PartnersScreen / PartnerWheel lists when unlocked! */
+	/**
+	 * FIX #4: Unified Partner Wheel row — appears once the player adds The Gem of Chaos (chaos_prism)
+	 * to their Partner Wheel / Rat Pack (bm.pw64 >= 1), with exact Call/Home, Menu, and Take the item back buttons!
+	 */
 	public static void appendPartnerRow(ServerPlayer p, net.minecraft.nbt.ListTag acts) {
-		if (!ownsChaos(p)) return;
+		if (!onWheel(p)) return;
 		boolean out = isOut(p);
 		CompoundTag lead = new CompoundTag();
 		CompoundTag lbl = new CompoundTag();
 		lbl.putString("text", out ? "Send The Gem of Chaos home" : "Call The Gem of Chaos");
-		lbl.putString("color", "#d848ff");
+		lbl.putString("color", out ? "#c8c8c8" : "#d848ff");
 		lbl.putBoolean("italic", false);
 		lead.put("label", lbl);
 		CompoundTag act = new CompoundTag();
 		act.putString("command", "/trigger bm.act set 9960");
 		lead.put("action", act);
 		CompoundTag tip = new CompoundTag();
-		tip.putString("text", "Follower #65 · Dread antithesis of Creativity (works on Dread Nights!)");
+		tip.putString("text", out ? "The Gem of Chaos goes home" : "Call The Gem of Chaos (works on Dread Nights!)");
 		lead.put("tooltip", tip);
 		acts.add(lead);
 
 		CompoundTag menu = new CompoundTag();
 		CompoundTag mlbl = new CompoundTag();
-		mlbl.putString("text", "The Gem of Chaos Menu");
-		mlbl.putString("color", "#ff80c8");
+		mlbl.putString("text", "⚙ Menu");
+		mlbl.putString("color", "white");
 		mlbl.putBoolean("italic", false);
 		menu.put("label", mlbl);
 		CompoundTag mact = new CompoundTag();
 		mact.putString("command", "/trigger bm.act set 9969");
 		menu.put("action", mact);
+		CompoundTag mtip = new CompoundTag();
+		mtip.putString("text", "The Gem of Chaos's own menu — wardrobe, settings and powers");
+		menu.put("tooltip", mtip);
 		acts.add(menu);
+
+		CompoundTag take = new CompoundTag();
+		CompoundTag tlbl = new CompoundTag();
+		tlbl.putString("text", "Take the item back");
+		tlbl.putString("color", "gray");
+		tlbl.putBoolean("italic", false);
+		take.put("label", tlbl);
+		CompoundTag tact = new CompoundTag();
+		tact.putString("command", "/trigger bm.act set 9970");
+		take.put("action", tact);
+		CompoundTag ttip = new CompoundTag();
+		ttip.putString("text", "The Gem of Chaos comes off the Rat Pack");
+		take.put("tooltip", ttip);
+		acts.add(take);
 	}
 
 	// ================================================================ HELPERS & AUDIO
 	private static void playGlitchChime(Level level, Vec3 at, float basePitch) {
 		BlockPos bp = BlockPos.containing(at);
-		level.playSound(null, bp, SoundEvents.NOTE_BLOCK_BIT.value(), SoundSource.NEUTRAL, 0.7f, basePitch);
+		level.playSound(null, bp, SoundEvents.NOTE_BLOCK_BIT.value(), SoundSource.NEUTRAL, 0.65f, basePitch);
 		level.playSound(null, bp, SoundEvents.NOTE_BLOCK_CHIME.value(), SoundSource.NEUTRAL, 0.45f, Math.max(0.5f, basePitch * 0.72f));
 		level.playSound(null, bp, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.NEUTRAL, 0.4f, Math.min(2.0f, basePitch * 1.18f));
 	}
@@ -1679,7 +2068,7 @@ public final class ChaosGem {
 		if (e == null || !e.isAlive() || e == owner || e.isInvulnerable()) return false;
 		if (e instanceof Player) return false;
 		if (Followers.isPackFollower(e)) return false;
-		for (String t : e.entityTags()) if (t.equals("bm.npc") || t.equals("bm.named") || t.equals("bm.ffpet")) return false;
+		for (String t : e.entityTags()) if (t.equals("bm.npc") || t.equals("bm.named") || t.equals("bm.ffpet") || t.equals("bm.stalker")) return false;
 		return e instanceof net.minecraft.world.entity.monster.Enemy || e.entityTags().contains(BOSS_TAG)
 			|| (e instanceof Mob m && m.getTarget() == owner);
 	}
