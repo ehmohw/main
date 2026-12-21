@@ -139,20 +139,15 @@ public final class ClientBodies {
 			Entity host = level.getEntity(r.host);
 			if (host == null || host.isRemoved()) continue;
 			if (host instanceof net.minecraft.world.entity.LivingEntity le && !le.isAlive()) continue;   // (3.4u: dying - dropped away by its going home: its parts aren't on it any more)
-			Vec3 hostGoal = host.getInterpolation().hasActiveInterpolation() ? host.getInterpolation().target().position() : host.position();
+			Vec3 hostGoal = host.getPositionCodec().getBase();
+			if (hostGoal.equals(Vec3.ZERO) && host.position().lengthSqr() > 1) hostGoal = host.position();
 			Vec3 hostNow = host.position(), hostOld = new Vec3(host.xo, host.yo, host.zo);
 			for (int pid : r.parts) {
 				if (!(level.getEntity(pid) instanceof Display d) || d.isRemoved()) continue;
-				// (3.4w: the part's place as the SERVER last put it. Once its own easing ended, d.position() was the place this glue
-				//  had drawn it at - read back as the server's, so while the host still eased (sitting down, settling after a
-				//  fidget) every quiet part crept off the body a little each tick, and stayed off: the owner's split models.
-				//  A part placed outright by the server (no easing) is told apart by not being where the glue left it.)
-				Vec3 goal;
-				if (d.getInterpolation().hasActiveInterpolation()) goal = d.getInterpolation().target().position();
-				else {
-					Vec3 truth = TRUTH.get(pid), left = DRAWN.get(pid);
-					goal = truth != null && left != null && d.position().distanceToSqr(left) < 1e-8 ? truth : d.position();
-				}
+				// (3.5c: use the authoritative server position from packetPositionCodec, never corrupted by setPosRaw
+				//  or rotation-only packets reading a stale interpolated position on sit/stand/hover transitions.)
+				Vec3 goal = d.getPositionCodec().getBase();
+				if (goal.equals(Vec3.ZERO) && d.position().lengthSqr() > 1) goal = d.position();
 				truths.put(pid, goal);
 				Vec3 off = goal.subtract(hostGoal);
 				if (off.lengthSqr() > 32 * 32) continue;                 // (a part sent far off - a throw, a fade: its own way)

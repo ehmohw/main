@@ -114,8 +114,10 @@ class C(RP.Cfg):
                # (3.2m, the owner: "need a way to disable forced creative forms when the GoC is out" - phase233's outfits, yours to switch off)
                (11, 'Creative forms: on / off', 'Whether your followers beside it put on their creative outfits. Off: they keep their own look (the pair\'s gifts stay).', 'p231/sk/cf'))
     BURST = ['particle minecraft:end_rod ~ ~1 ~ 0.4 0.4 0.4 0.03 12', 'particle minecraft:dust{color:[0.4,1.0,0.7],scale:1.2} ~ ~1 ~ 0.4 0.4 0.4 0 10']
-    FADE_SOUND = 'playsound minecraft:block.amethyst_block.chime neutral @a[distance=..20] ~ ~ ~ 1 1.4'
-    SUMMON_EXTRA = ['playsound minecraft:block.amethyst_cluster.place neutral @a[distance=..24] ~ ~ ~ 1 1.2']
+    FADE_SOUND = 'playsound minecraft:block.note_block.bit neutral @a[distance=..20] ~ ~ ~ 0.9 1.0'
+    SUMMON_EXTRA = ['playsound minecraft:block.note_block.bit neutral @a[distance=..24] ~ ~ ~ 0.9 1.0',
+                    'playsound minecraft:block.note_block.bit neutral @a[distance=..24] ~ ~ ~ 0.8 1.5',
+                    'playsound minecraft:block.note_block.bit neutral @a[distance=..24] ~ ~ ~ 0.8 2.0']
     ENC_POSES = [(0, 'idle_a')] + [(40 + 2 * i, n) for i, n in enumerate(A.TWIRL)] + [(60, 'idle_b')]
     ADV = ('The Creative Spark', 'The Gem of Creativity comes to you')
     ADMIN_HINT = 'Walk with Mr. Capshun, Kettle and Emma at once.'
@@ -274,7 +276,8 @@ def generate(G):
         fn(f'p231/bd/{n}/hit', ['scoreboard players operation #me bm.pid = @s bm.pid',
                                 f'execute as @e[type=minecraft:wolf,tag={pet}] if score @s bm.pid = #me bm.pid run tag @s add bm.cgme',
                                 f'execute as @e[{foe},distance=..3,sort=nearest,limit=1] at @s run function bm:p231/bd/{n}/struck',
-                                'tag @e[tag=bm.cgme] remove bm.cgme', f'playsound {snd} neutral @a[distance=..20] ~ ~ ~ 1 1.1'])
+                                'tag @e[tag=bm.cgme] remove bm.cgme', f'playsound {snd} neutral @a[distance=..20] ~ ~ ~ 1 1.1',
+                                'playsound minecraft:block.note_block.bit neutral @a[distance=..20] ~ ~ ~ 0.7 1.78'])
         fn(f'p231/bd/{n}/struck', ['damage @s 8 minecraft:mob_attack by @e[type=minecraft:wolf,tag=bm.cgme,limit=1]'] + ex)
         tl = []
         for t, pose_name, dur in PUP:
@@ -288,14 +291,18 @@ def generate(G):
                            'execute as @e[type=minecraft:marker,tag=bm.cgbdnew,distance=..1] run function bm:p231/bd/mark'] +
        [f'execute if score #bk bm.rng matches {k} run function bm:p231/bd/{n}/spawn' for k, n in enumerate(ORDER, 1)] +
        [FXS.fx('cg_conjure', 1.6, 0.8) if 'cg_conjure' in FXS.names() else 'particle minecraft:end_rod ~ ~0.8 ~ 0.4 0.4 0.4 0.05 16',
-        'playsound minecraft:block.amethyst_block.resonate neutral @a[distance=..24] ~ ~ ~ 1 1.6'])
+        'playsound minecraft:block.amethyst_block.resonate neutral @a[distance=..24] ~ ~ ~ 1 1.6',
+        'playsound minecraft:block.note_block.bit neutral @a[distance=..24] ~ ~ ~ 0.85 1.26',
+        'playsound minecraft:block.note_block.bit neutral @a[distance=..24] ~ ~ ~ 0.75 1.68'])
     fn('p231/bd/mark', ['tag @s remove bm.cgbdnew', 'scoreboard players operation @s bm.cgbk = #bk bm.rng', 'scoreboard players operation @s bm.cgbid = #cgbid bm.rng',
                         'scoreboard players operation @s bm.pid = #me bm.pid', 'scoreboard players set @s bm.cgbt 0'])
     G.FUNCS['tick'].append('execute as @e[type=minecraft:marker,tag=bm.cgbdm] at @s run function bm:p231/bd/tick')
     fn('p231/bd/tick', ['scoreboard players add @s bm.cgbt 1', 'scoreboard players operation #bid bm.rng = @s bm.cgbid'] +
        [f'execute if score @s bm.cgbk matches {k} run function bm:p231/bd/{n}/tick' for k, n in enumerate(ORDER, 1)])
-    fn('p231/bd/gone', ['execute as @e[type=minecraft:item_display,tag=bm.cgbdp,distance=..4] if score @s bm.cgbid = #bid bm.rng run kill @s',
-                        'particle minecraft:end_rod ~ ~0.6 ~ 0.3 0.3 0.3 0.02 8', 'kill @s'])
+    fn('p231/bd/gone', ['scoreboard players operation #bid bm.rng = @s bm.cgbid',
+                        'execute as @e[type=minecraft:item_display,tag=bm.cgbdp] if score @s bm.cgbid = #bid bm.rng run kill @s',
+                        'particle minecraft:end_rod ~ ~0.6 ~ 0.3 0.3 0.3 0.02 8',
+                        'playsound minecraft:block.note_block.bit neutral @a[distance=..20] ~ ~ ~ 0.5 0.89', 'kill @s'])
     G.FUNCS['loop/second'].append('execute as @e[type=minecraft:marker,tag=bm.cgbdm,scores={bm.cgbt=80..}] at @s run function bm:p231/bd/gone')
     G.FUNCS['admin/uninstall'].insert(0, 'kill @e[tag=bm.cgbd]')
     G.FUNCS['admin/uninstall'].insert(0, 'kill @e[type=minecraft:marker,tag=bm.cgbdm]')
@@ -325,7 +332,8 @@ def generate(G):
         fn(f'{pfx}/prism', hit(5) + [f'execute as @e[{foe},distance=..3.5,sort=nearest,limit=1] at @s run function bm:{pfx}/prismed'] + end)
         fn(f'{pfx}/prismed', [f'function bm:{pfx}/hurt', 'particle minecraft:dust{color:[1.0,0.3,0.6],scale:1.0} ~ ~1 ~ 0.3 0.4 0.3 0 6',
                               'particle minecraft:dust{color:[0.3,0.7,1.0],scale:1.0} ~ ~1 ~ 0.3 0.4 0.3 0 6', 'particle minecraft:dust{color:[0.4,1.0,0.5],scale:1.0} ~ ~1 ~ 0.3 0.4 0.3 0 6',
-                              'playsound minecraft:block.amethyst_block.hit neutral @a[distance=..16] ~ ~ ~ 1 1.4'])
+                              'playsound minecraft:block.amethyst_block.hit neutral @a[distance=..16] ~ ~ ~ 1 1.4',
+                              'playsound minecraft:block.note_block.bit neutral @a[distance=..16] ~ ~ ~ 0.8 1.5'])
         # (a Buddy at the monster - a random one near it, facing the Gem)
         fn(f'{pfx}/conj', [f'execute as @e[{foe},distance=..14,sort=random,limit=1] at @s facing entity @e[type=minecraft:wolf,tag={pet},distance=..16,sort=nearest,limit=1] feet '
                            f'rotated ~ 0 positioned ^ ^ ^1.1 run function bm:p231/bd/conjure_as',
@@ -335,7 +343,8 @@ def generate(G):
         fn(f'{pfx}/insp', ['execute on owner if entity @s[distance=..8] run function bm:p231/insp_you',
                            FXS.fx('cg_sparkle', 1.4, 1.0) if 'cg_sparkle' in FXS.names() else 'particle minecraft:end_rod ~ ~1 ~ 0.4 0.4 0.4 0.03 12'])
         fn('p231/insp_you', ['effect give @s minecraft:haste 60 0 true', 'effect give @s minecraft:luck 60 0 true',
-                             'particle minecraft:end_rod ~ ~1.2 ~ 0.3 0.4 0.3 0.02 10', 'playsound minecraft:block.amethyst_block.chime player @s ~ ~ ~ 1 1.6'])
+                             'particle minecraft:end_rod ~ ~1.2 ~ 0.3 0.4 0.3 0.02 10', 'playsound minecraft:block.note_block.bit player @s ~ ~ ~ 0.85 1.5',
+                             'playsound minecraft:block.note_block.bit player @s ~ ~ ~ 0.85 2.0'])
         return lines
 
     def encounter(G, X):
@@ -543,7 +552,7 @@ def _cinematic(G, X):
         cue.append(f'execute if score @s bm.cgct matches {t} run playsound minecraft:block.amethyst_block.chime player {ME} ~ ~ ~ 1 {0.8 + 0.2 * i:.1f}')
     for i, t in enumerate(range(CIN_DOWN + 1, CIN_SWIRL + 1, 10)):
         cue += [f'execute if score @s bm.cgct matches {t} run function bm:p231/cin/ring_{i}',
-                f'execute if score @s bm.cgct matches {t} run playsound minecraft:block.note_block.chime player {ME} ~ ~ ~ 0.8 {1.0 + 0.15 * i:.2f}']
+                f'execute if score @s bm.cgct matches {t} run playsound minecraft:block.note_block.bit player {ME} ~ ~ ~ 0.8 {1.0 + 0.15 * i:.2f}']
         y = 0.2 + 0.35 * i
         fn(f'p231/cin/ring_{i}', [f'execute rotated {a} 0 positioned ^ ^{y:.2f} ^1.6 run particle minecraft:dust{{color:[{RAINBOW[(k + i) % 6]}],scale:1.2}} ~ ~ ~ 0.05 0.05 0.05 0 2'
                                   for k, a in enumerate(range(0, 360, 30))] + ['particle minecraft:end_rod ~ ~1 ~ 0.6 0.6 0.6 0.02 6'])

@@ -144,6 +144,11 @@ public final class Bodies {
 		return false;
 	}
 
+	static boolean skipPart(Display d) {
+		var tags = d.entityTags();
+		return tags.contains("bm.cgbd") || tags.contains("bm.cgbdp") || tags.contains("bm.fxs");
+	}
+
 	/** do two entities share a tag stem (bm.bop_head / bm.bopet: "bo")? */
 	static boolean kin(Entity a, Entity b) {
 		for (String x : a.entityTags()) {
@@ -168,8 +173,8 @@ public final class Bodies {
 					if (!seen.add(e.getId())) continue;
 					if (e instanceof Mob m && m.isInvisible() && m.isAlive()) { hosts.put(m.getId(), new Body(m)); hide.add(m.getId()); }
 					else if (e instanceof Display.ItemDisplay w && boneTag(w) != null) worn.add(w);
-					else if (e instanceof Display d && Geom.boxesOf(d) != null) parts.add(d);
-					else if (e instanceof Display d) loose.add(d);
+					else if (e instanceof Display d && !skipPart(d) && Geom.boxesOf(d) != null) parts.add(d);
+					else if (e instanceof Display d && !skipPart(d)) loose.add(d);
 					else if (e instanceof Interaction i && i.entityTags().contains("bm.bhit")) relays.add(i);
 				}
 			}

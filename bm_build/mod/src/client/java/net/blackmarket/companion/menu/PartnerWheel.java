@@ -65,6 +65,8 @@ public class PartnerWheel extends Screen {
 	private final String targetName;
 	private final long opened = System.currentTimeMillis();
 	private final List<P> partners = new ArrayList<>();
+	private int page;                                 // (3.5c: 8 partners per page, scroll or arrows to flip through up to 64 favourites)
+	private static final int PER_PAGE = 8;
 	private boolean loaded, noWheel;
 	private int hover = -1;                           // (0-3 a command, 10+ a partner)
 	private boolean picked;
@@ -105,12 +107,14 @@ public class PartnerWheel extends Screen {
 		if (name != null) all.add(make(name, out, dim, lead, menu, tip));
 		List<String> fav = Favourites.list();
 		if (!fav.isEmpty()) {
-			for (String n : fav) for (P p : all) if (p.name.equals(n) && partners.size() < 8) partners.add(p);
+			for (String n : fav) for (P p : all) if (p.name.equals(n) && partners.size() < Favourites.MAX) partners.add(p);
 		}
 		if (partners.isEmpty()) {
-			for (P p : all) if (p.out && partners.size() < 8) partners.add(p);
-			for (P p : all) if (!p.out && partners.size() < 8) partners.add(p);
+			for (P p : all) if (p.out && partners.size() < Favourites.MAX) partners.add(p);
+			for (P p : all) if (!p.out && partners.size() < Favourites.MAX) partners.add(p);
 		}
+		int maxPage = Math.max(0, (partners.size() - 1) / PER_PAGE);
+		if (page > maxPage) page = maxPage;
 		loaded = true;
 	}
 
@@ -128,14 +132,29 @@ public class PartnerWheel extends Screen {
 		catch (Exception e) { return Component.empty(); }
 	}
 
+	private int pageCount() { return Math.max(1, (partners.size() + PER_PAGE - 1) / PER_PAGE); }
+	private int pageStart() { return page * PER_PAGE; }
+	private int pageSize() { return Math.max(0, Math.min(PER_PAGE, partners.size() - pageStart())); }
+	private void flip(int delta) {
+		int pc = pageCount();
+		if (pc <= 1) return;
+		page = Math.floorMod(page + delta, pc);
+		minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
+	}
+
 	// ================================================================ picking: by the mouse's direction from the middle
 	private int at(double mx, double my) {
 		double dx = mx - width / 2.0, dy = my - height / 2.0, d = Math.hypot(dx, dy);
+		if (pageCount() > 1 && Math.abs(dy) <= 10) {
+			if (dx >= -R_IN - 16 && dx <= -R_IN - 2) return 30;      // (< prev page)
+			if (dx >= R_IN + 2 && dx <= R_IN + 16) return 31;        // (> next page)
+		}
 		if (d < R_IN * 0.8) return -1;
 		double ang = (Math.toDegrees(Math.atan2(dx, -dy)) + 360) % 360;   // (0 up, clockwise)
 		if ((d < R_SPLIT || partners.isEmpty()) && emo()) return 20 + (int) (((ang + 36) % 360) / 72);
 		if (d < R_SPLIT || partners.isEmpty()) return (int) (((ang + 45) % 360) / 90);
-		int n = partners.size();
+		int n = pageSize();
+		if (n <= 0) return -1;
 		return 10 + (int) (((ang + 180.0 / n) % 360) / (360.0 / n));
 	}
 
@@ -184,10 +203,10 @@ public class PartnerWheel extends Screen {
 			String lab = c.id().equals("hold") && CrewHud.crew.stream().anyMatch(x -> x.st() == 2) ? "Follow" : c.label();
 			g.centeredText(f, Component.literal(lab), o[0], o[1] + 2, dim ? 0xFFA0A0A0 : 0xFFFFFFFF);
 		}
-		// ---------------------------------------------------------- OUTER: your partners
-		int n = partners.size();
+		// ---------------------------------------------------------- OUTER: your partners (paged, 8 per ring)
+		int start = pageStart(), n = pageSize(), pc = pageCount();
 		for (int i = 0; i < n; i++) {
-			P p = partners.get(i);
+			P p = partners.get(start + i);
 			int[] o = spot(i * 360.0 / n, R_OUT, cx, cy);
 			boolean hov = hover == 10 + i;
 			int s = hov ? 30 : 26;
@@ -215,8 +234,12 @@ public class PartnerWheel extends Screen {
 		} else if (hover >= 20 && hover < 25) {
 			Cmd c = EMOTES[hover - 20];
 			l1 = c.glyph() + " " + c.label(); l2 = c.tip(); c1 = 0xFF000000 | c.col();
+		} else if (hover == 30 || hover == 31) {
+			l1 = hover == 30 ? "◀ Previous page" : "Next page ▶";
+			l2 = "Page " + (page + 1) + " of " + pc + " (or scroll mouse wheel)";
+			c1 = 0xFF000000 | PURPLE;
 		} else if (hover >= 10 && hover - 10 < n) {
-			P p = partners.get(hover - 10);
+			P p = partners.get(start + hover - 10);
 			l1 = (p.out ? "Send " + p.name + " home" : "Call " + p.name);
 			l2 = p.dim ? p.tip : "Right-click: " + p.name + "'s menu";
 			c1 = 0xFF000000 | p.col;
@@ -224,15 +247,27 @@ public class PartnerWheel extends Screen {
 			l1 = "Partner Wheel";
 			l2 = !loaded ? "…" : noWheel ? "No Partner Wheel with you - orders only"
 				: partners.isEmpty() ? "No partners on your wheel yet"
-				: Favourites.list().isEmpty() ? "★ favourites on the Partners page (tap the key)" : emo() ? null : "Hold Shift: emotes";
+				: Favourites.list().isEmpty() ? "★ favourites on the Partners page (tap the key)"
+				: emo() ? null
+				: pc > 1 ? "Scroll / ◀▶: page " + (page + 1) + "/" + pc + " · Hold Shift: emotes"
+				: "Hold Shift: emotes";
 			c1 = 0xFF000000 | PURPLE;
 		}
 		int by = cy + R_OUT + 34;
 		g.centeredText(f, Component.literal(l1), cx, by, c1);
 		if (l2 != null) for (var line : f.split(Component.literal(l2), 260)) { by += 10; g.centeredText(f, line, cx, by, 0xFFD8D0E0); }
-		// (the HUD's line for each, in the middle box: how many are out)
-		g.centeredText(f, Component.literal(String.valueOf(CrewHud.crew.size())), cx, cy - 8, 0xFFFFFFFF);
-		g.centeredText(f, Component.literal("near"), cx, cy + 2, 0xFFA898C0);
+		// (the HUD's line for each, in the middle box: how many are out, plus page arrows if >1 page)
+		if (pc > 1) {
+			Pixel.button(g, cx - R_IN - 16, cy - 9, 14, 18, PURPLE, hover == 30, false);
+			g.centeredText(f, Component.literal("◀"), cx - R_IN - 9, cy - 4, 0xFFFFFFFF);
+			Pixel.button(g, cx + R_IN + 2, cy - 9, 14, 18, PURPLE, hover == 31, false);
+			g.centeredText(f, Component.literal("▶"), cx + R_IN + 9, cy - 4, 0xFFFFFFFF);
+			g.centeredText(f, Component.literal((page + 1) + "/" + pc), cx, cy - 10, 0xFFFFE080);
+			g.centeredText(f, Component.literal(CrewHud.crew.size() + " near"), cx, cy + 2, 0xFFA898C0);
+		} else {
+			g.centeredText(f, Component.literal(String.valueOf(CrewHud.crew.size())), cx, cy - 8, 0xFFFFFFFF);
+			g.centeredText(f, Component.literal("near"), cx, cy + 2, 0xFFA898C0);
+		}
 	}
 
 	// ================================================================ doing it
@@ -248,8 +283,10 @@ public class PartnerWheel extends Screen {
 			picked = true;
 			CompoundTag t = new CompoundTag(); t.putString("op", "emote"); t.putString("e", EMOTES[h - 20].id());
 			send(t);
-		} else if (h >= 10 && h - 10 < partners.size()) {
-			P p = partners.get(h - 10);
+		} else if (h == 30) { flip(-1); return; }
+		else if (h == 31) { flip(1); return; }
+		else if (h >= 10 && h - 10 < pageSize()) {
+			P p = partners.get(pageStart() + h - 10);
 			String cmd = right ? p.menu : p.lead;
 			if (cmd == null) return;
 			CompoundTag t = new CompoundTag(); t.putString("op", "pw_do"); t.putString("cmd", cmd.startsWith("/") ? cmd.substring(1) : cmd);
@@ -270,8 +307,18 @@ public class PartnerWheel extends Screen {
 	}
 
 	@Override
+	public boolean mouseScrolled(double mx, double my, double sx, double sy) {
+		if (pageCount() > 1 && sy != 0) { flip(sy < 0 ? 1 : -1); return true; }
+		return super.mouseScrolled(mx, my, sx, sy);
+	}
+
+	@Override
 	public boolean keyPressed(KeyEvent e) {
 		if (kept && key.matches(e)) { onClose(); return true; }
+		if (pageCount() > 1) {
+			if (e.key() == InputConstants.KEY_LEFT || e.key() == InputConstants.KEY_A) { flip(-1); return true; }
+			if (e.key() == InputConstants.KEY_RIGHT || e.key() == InputConstants.KEY_D) { flip(1); return true; }
+		}
 		return super.keyPressed(e);
 	}
 
@@ -311,6 +358,7 @@ public class PartnerWheel extends Screen {
 
 	// ================================================================ favourites (config/bmcompanion_favourites.txt, one name a line)
 	public static final class Favourites {
+		public static final int MAX = 64;
 		private static List<String> list;
 		private static Path file() { return FabricLoader.getInstance().getConfigDir().resolve("bmcompanion_favourites.txt"); }
 		public static List<String> list() {
@@ -321,11 +369,11 @@ public class PartnerWheel extends Screen {
 			return list;
 		}
 		public static boolean has(String name) { return list().contains(name); }
-		/** on or off; a ninth comes on in place of none - the wheel holds eight */
+		/** on or off; paged wheel holds up to MAX (64) favourites */
 		public static boolean toggle(String name) {
 			List<String> l = list();
 			if (l.remove(name)) { save(); return true; }
-			if (l.size() >= 8) return false;
+			if (l.size() >= MAX) return false;
 			l.add(name); save(); return true;
 		}
 		private static void save() { try { Files.createDirectories(file().getParent()); Files.write(file(), list()); } catch (Exception ignored) {} }

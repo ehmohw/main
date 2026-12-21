@@ -669,8 +669,8 @@ POSES = {
     # jump: arms up in a cheer, one heel kicked up behind
     'jump': P(body=torso(), head=torso(lean=-10), legr=limb(1, 18), legl=limb(-1, -60), armr=limb(1, 10, 145), arml=limb(-1, 10, 145)),
     # sit: legs out in front, hands in her lap, swinging her feet, head tilting
-    'sit_a': P(-0.42, body=torso(lean=-4), head=torso(lean=4, tilt=9), legr=limb(1, 84), legl=limb(-1, 74), armr=limb(1, 42, -14), arml=limb(-1, 42, -14)),
-    'sit_b': P(-0.42, body=torso(lean=-4), head=torso(lean=4, tilt=-9), legr=limb(1, 72), legl=limb(-1, 86), armr=limb(1, 42, -14), arml=limb(-1, 42, -14)),
+    'sit_a': P(-0.26, body=torso(lean=-4), head=torso(lean=4, tilt=9), legr=limb(1, 84), legl=limb(-1, 74), armr=limb(1, -15, -14), arml=limb(-1, 42, -14)),
+    'sit_b': P(-0.26, body=torso(lean=-4), head=torso(lean=4, tilt=-9), legr=limb(1, 72), legl=limb(-1, 86), armr=limb(1, -15, -14), arml=limb(-1, 42, -14)),
     # cast (a buff): a little cheer
     'cast': P(0.03, body=torso(), head=torso(lean=-8), armr=limb(1, 20, 150), arml=limb(-1, 20, 150)),
     # wave at Cecil

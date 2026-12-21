@@ -177,7 +177,7 @@ public final class Life {
 		if (st.act.equals("nap") || st.act.equals("bed") || f.entityTags().contains("bm.cdl")) fl |= 4;
 		if (f.getTarget() != null) fl |= 8;
 		if (f.isInWater()) fl |= 16;
-		if (f.isNoAi()) fl |= 32;
+		if (f.isNoAi() || f.entityTags().contains("bm.lfh") || hovering(f)) fl |= 32;
 		st.flags = fl;
 		if (f.getTarget() != null) { st.lookId = f.getTarget().getId(); st.lookUntil = now + 20; }
 		else if (st.lookUntil < now) st.lookId = -1;
@@ -194,11 +194,20 @@ public final class Life {
 		return f.isNoAi() || held(st);
 	}
 
+	static boolean hovering(TamableAnimal f) {
+		if (server == null) return false;
+		Objective eme = server.getScoreboard().getObjective("bm.eme");
+		if (eme == null) return false;
+		var info = server.getScoreboard().getPlayerScoreInfo(f, eme);
+		return info != null && info.value() >= 1;
+	}
+
 	/** 3.4b: busy for good (sat by you, riding, posted, cuddled) - not just the pack posing it for a moment (NoAI: its own idle
 	 *  moves, an arrival, a hug), which a scene waits out rather than ends */
 	static boolean held(S st) {
 		TamableAnimal f = st.f;
-		return f.isOrderedToSit() || f.isPassenger() || Crew.post(f) != null || f.entityTags().contains("bm.cdl");
+		return f.isOrderedToSit() || f.isPassenger() || Crew.post(f) != null || f.entityTags().contains("bm.cdl")
+			|| f.entityTags().contains("bm.lfh") || hovering(f);
 	}
 
 	static boolean free(S st) { return st.act.isEmpty() && !busy(st) && st.f.getTarget() == null; }
@@ -309,6 +318,13 @@ public final class Life {
 		Mouths.hold(host, ticks);
 	}
 
+	private static final float[] GEM_NOTES = { 0.89f, 1.0f, 1.12f, 1.26f, 1.5f, 1.68f, 1.89f };
+	static void gemChirp(S st) {
+		if (!"gem".equals(st.r.key)) return;
+		float p = GEM_NOTES[ThreadLocalRandom.current().nextInt(GEM_NOTES.length)];
+		at(st.f, String.format(java.util.Locale.ROOT, "playsound minecraft:block.note_block.bit neutral @a[distance=..18] ~ ~ ~ 0.7 %.2f", p));
+	}
+
 	/** a line of its own, for a moment (none if it has said something in the last few seconds, unless it must) */
 	static boolean say(S st, String moment, Map<String, String> fill, boolean must) {
 		if (!must && now - st.lastSay < 80) return false;
@@ -319,12 +335,14 @@ public final class Life {
 		if (line == null) return false;
 		st.lastSay = now;
 		Speech.say(st.f, st.r, line, st.owner);
+		gemChirp(st);
 		return true;
 	}
 
 	static void sayText(S st, String text) {
 		st.lastSay = now;
 		Speech.say(st.f, st.r, text, st.owner);
+		gemChirp(st);
 	}
 
 	/** a command at the follower (particles, sounds), as the server, quietly */

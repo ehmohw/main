@@ -258,17 +258,19 @@ def _fidgets(G, R, fids):
         moment(G, R, f'fid{i}', beats, end,
                [f'execute as {R.psel()} run tag @s remove bm.lfp'] + ([] if R.rider else pose_lines(R, R.rest, 1.0, 4) + place_lines(R, 1, 0, 0, 0)) +
                ['scoreboard players operation #me bm.pid = @s bm.pid',
-                f'execute as @e[{R.host},tag=bm.lfh,distance=..6] if score @s bm.pid = #me bm.pid run function bm:life/{W}/release', 'kill @s'])
+                f'execute as @e[{R.host},tag=bm.lfh,distance=..64] if score @s bm.pid = #me bm.pid run function bm:life/{W}/release', 'kill @s'])
     if 'life/fid_roll' not in G.FUNCS:
         G.wjson('bm/predicate/life/fid_roll.json', {'condition': 'minecraft:random_chance', 'chance': ROLL})
         G.wjson('bm/predicate/life/still.json', {'condition': 'minecraft:entity_properties', 'entity': 'this',
                                                 'predicate': {'minecraft:flags': {'is_on_ground': True}, 'minecraft:movement': {'horizontal_speed': {'max': 0.3}}}})   # (blocks a second)
         fn('life/fid_roll', ['# (the older followers\' idle fidgets: life._fidgets)'])
         G.FUNCS['loop/second'].append('function bm:life/fid_roll')
-    G.FUNCS['life/fid_roll'].append(f'execute as @e[{R.host},tag=!bm.lfh] if predicate bm:life/fid_roll at @s if predicate bm:life/still '
+    hover_guard = 'unless score @s bm.eme matches 1.. ' if W == 'emma' else ''
+    G.FUNCS['life/fid_roll'].append(f'execute as @e[{R.host},tag=!bm.lfh] {hover_guard}if predicate bm:life/fid_roll at @s if predicate bm:life/still '
                                     f'unless data entity @s {{Sitting:1b}} if entity @a[distance=..10,gamemode=!spectator] '
                                     f'unless entity @e[type=#bm:hostile,distance=..12] run function bm:life/{W}/fidget')
-    fn(f'life/{W}/fidget', ['scoreboard players operation #me bm.pid = @s bm.pid',
+    fn(f'life/{W}/fidget', (['execute if score @s bm.eme matches 1.. run return 0'] if W == 'emma' else []) +
+                           ['scoreboard players operation #me bm.pid = @s bm.pid',
                             f'execute if entity @e[type=minecraft:marker,tag=bm.lfa_{W},distance=..8] run return 0',
                             f'execute unless entity @e[type={R.ptype()},tag={R.all_tag},tag=!{R.fade_tag},tag=!bm.lfp,distance=..24] run return 0',
                             'tag @s add bm.lfh', 'data merge entity @s {NoAI:1b}',
@@ -342,7 +344,7 @@ def attach(G, R, style):
     moment(G, R, 'arrive', a_beats, a_end,
            [f'execute as {R.psel()} run tag @s remove bm.lfp'] + ([] if R.rider else pose_lines(R, R.rest, 1.0, 4) + place_lines(R, 1, 0, 0, 0)) +
            ['scoreboard players operation #me bm.pid = @s bm.pid',
-            f'execute as @e[{R.host},tag=bm.lfh,distance=..6] if score @s bm.pid = #me bm.pid run function bm:life/{W}/release', 'kill @s'])
+            f'execute as @e[{R.host},tag=bm.lfh,distance=..64] if score @s bm.pid = #me bm.pid run function bm:life/{W}/release', 'kill @s'])
     fn(f'life/{W}/release', ['tag @s remove bm.lfh', 'data merge entity @s {NoAI:0b,Invulnerable:0b}'] +
        (['tag @s add bm.lfr', f'execute as {R.psel()} run ride @s mount @e[{R.host},tag=bm.lfr,limit=1]', 'tag @s remove bm.lfr']   # (back on its seat, in its own rest pose)
         + list(R.rider['rest']) if R.rider else []))

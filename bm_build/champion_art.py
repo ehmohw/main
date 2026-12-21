@@ -582,6 +582,9 @@ def models(who, hb, bb):
             dz = 0.22 * (b.z1 - b.z0)                               # (toward his head, clear of the skull on his flank)
             med.append(dict(e, **{'from': [round(b.x0 + b.x1 - tz, 3), fy, round(fx + dz, 3)], 'to': [round(b.x0 + b.x1 - fz, 3), ty, round(tx + dz, 3)]}))
         return head, body, med
+    if who == 'gem':
+        # (the owner's call: centered beneath the ':D' emoticon on the front flat rainbow facet, Z=6.05, Y=4.5..11.5)
+        return head, body, medal(b, at=(8.0, 5.35, 5.95), k=0.42)
     beast = BEASTS.get(who, 0)
     opt = MEDAL_OPT.get(who, {})
     return head, body, medal(b, beast, place_medal(b, bb, hb, body, beast, opt), opt.get('k'))

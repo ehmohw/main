@@ -171,7 +171,9 @@ public final class Anim {
 		}
 		if (n == 0) return 0.38f;
 		hip /= n;
-		return hip <= 0.05f || hip > 4 ? 0.38f : hip * 0.86f;
+		if (hip <= 0.05f || hip > 4) return 0.38f;
+		// Hovering bipeds (e.g. Ethereal Emma at +1.5844) shouldn't plunge 1.36 blocks downward on sit/nap
+		return Math.min(hip, 1.0f) * 0.86f;
 	}
 
 	/** this frame's G and bone turns for one follower */
