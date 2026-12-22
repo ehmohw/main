@@ -103,9 +103,7 @@ public class BMCompanion implements ModInitializer {
 				+ ". This world's datapacks: " + (found.isEmpty() ? "none" : String.join(", ", found))
 				+ ". Removing the mod leaves the world's own copy in place."), false);
 			return 1;
-		}).then(Commands.literal("hum").executes(ctx -> hum(ctx.getSource(), ""))
-			.then(Commands.argument("tune", com.mojang.brigadier.arguments.StringArgumentType.word()).suggests((c, b) -> { for (String t : java.util.List.of("theme", "living_mice", "sweden", "wet_hands", "minecraft", "warmth", "so_below", "the_end")) if (t.startsWith(b.getRemainingLowerCase())) b.suggest(t); return b.buildFuture(); })
-				.executes(ctx -> hum(ctx.getSource(), com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "tune")))))
+		}).then(hums())
 		.then(Commands.literal("aim").executes(ctx -> {
 			// (3.2l: the hard boss's part under your crosshair, and what a blow there counts for - its weak points)
 			var p = ctx.getSource().getPlayerOrException();
@@ -172,6 +170,13 @@ public class BMCompanion implements ModInitializer {
 					net.blackmarket.companion.life.ChaosGem.transmute(p);
 					return 1;
 				})))));
+	}
+
+	/** (each tune its own word: a string argument is refused here, and with it the whole world's loading) */
+	private static com.mojang.brigadier.builder.LiteralArgumentBuilder<net.minecraft.commands.CommandSourceStack> hums() {
+		var h = Commands.literal("hum").executes(ctx -> hum(ctx.getSource(), ""));
+		for (String t : List.of("theme", "living_mice", "sweden", "wet_hands", "minecraft", "warmth", "so_below", "the_end")) h.then(Commands.literal(t).executes(ctx -> hum(ctx.getSource(), t)));
+		return h;
 	}
 
 	private static int hum(net.minecraft.commands.CommandSourceStack src, String tune) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
