@@ -32,7 +32,7 @@ final class Dangers {
 
 	static void init() {
 		Present.watch("bm.gvinst");
-		for (String f : new String[] { "dangers.txt", "sightsee.txt", "perils.txt", "foes.txt", "mirror.txt" }) for (var e : Words.read(f).entrySet()) LINES.computeIfAbsent(e.getKey(), k -> new HashMap<>()).putAll(e.getValue());
+		for (String f : new String[] { "dangers.txt", "sightsee.txt", "perils.txt", "foes.txt", "mirror.txt", "doings.txt" }) for (var e : Words.read(f).entrySet()) LINES.computeIfAbsent(e.getKey(), k -> new HashMap<>()).putAll(e.getValue());
 	}
 
 	static boolean has(String key, String what) { var m = LINES.get(key); return m != null && m.containsKey(what); }

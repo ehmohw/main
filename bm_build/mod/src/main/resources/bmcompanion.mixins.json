@@ -50,7 +50,10 @@
 		"HushCustomMixin",
 		"HushSpawnerMixin",
 		"ShriekMixin",
-		"SensorMixin"
+		"SensorMixin",
+		"CraftedMixin",
+		"AnvilMixin",
+		"BrewMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
