@@ -77,7 +77,7 @@ STYLE = {
     'zib': (None, ['cape'], False, ['minecraft:electric_spark ~ ~1 ~ 0.4 0.5 0.4 0.05 3', 'minecraft:glow ~ ~1 ~ 0.4 0.5 0.4 0 1']),
     'cecil': (None, ['ruff', 'cape'], True, ['minecraft:enchant ~ ~1.2 ~ 0.5 0.6 0.5 0.5 6', 'minecraft:witch ~ ~1 ~ 0.4 0.5 0.4 0 1']),
     'kw': (None, ['bolts'], True, ['minecraft:electric_spark ~ ~1.2 ~ 0.6 0.8 0.6 0.1 6', 'minecraft:dust{color:[1.0,0.9,0.2],scale:1.2} ~ ~1 ~ 0.6 0.7 0.6 0 2']),
-    'leo': (None, ['pauldrons', 'cape'], True, ['minecraft:bubble_pop ~ ~1 ~ 0.4 0.6 0.4 0 2', 'minecraft:dust{color:[0.35,0.75,0.95],scale:1.0} ~ ~1 ~ 0.5 0.6 0.5 0 3']),
+    'leo': (None, ['knight_pauldrons', 'cape'], True, ['minecraft:bubble_pop ~ ~1 ~ 0.4 0.6 0.4 0 2', 'minecraft:dust{color:[0.35,0.75,0.95],scale:1.0} ~ ~1 ~ 0.5 0.6 0.5 0 3']),
     'demo': (None, ['cape'], True, ['minecraft:electric_spark ~ ~1.4 ~ 0.6 0.8 0.6 0.05 3', 'minecraft:dust{color:[0.45,0.85,0.4],scale:1.1} ~ ~1 ~ 0.6 0.7 0.6 0 3']),
     'apo': (None, [], True, ['minecraft:soul_fire_flame ~ ~1 ~ 0.8 0.8 0.8 0.01 3', 'minecraft:smoke ~ ~1 ~ 0.8 0.8 0.8 0 2']),
     'tul': (None, ['pauldrons', 'cape'], True, ['minecraft:snowflake ~ ~1 ~ 0.5 0.6 0.5 0.01 2', 'minecraft:bubble_pop ~ ~1 ~ 0.4 0.6 0.4 0 1']),
@@ -334,6 +334,11 @@ def body_piece(kind, b, fierce):
             out += [box((x0, top - 1.8, b.z0 - 0.6), (x1, top + 0.6, b.z1 + 0.6), P),
                     box((x0 + 0.3, top + 0.6, b.z0 - 0.3), (x1 - 0.3, top + 1.2, b.z1 + 0.3), PL),
                     box((x0, top - 2.2, b.z0 - 0.7), (x1, top - 1.8, b.z1 + 0.7), G)]
+    elif kind == 'knight_pauldrons':                   # (3.6b) Leo's: over the steel he already wears on his shoulders (0.2-4.4 wide, up to 20.3) and
+        for s in (-1, 1):                              #  clear of his collar (from 4.4 in): the plain ones shared the collar's face and flickered
+            m = lambda x0, x1: (x0, x1) if s < 0 else (16 - x1, 16 - x0)
+            (a0, a1), (c0, c1), (t0, t1) = m(-0.35, 4.3), m(0.05, 3.95), m(-0.45, 4.35)
+            out += [box((a0, 17.2, 5.0), (a1, 19.9, 11.0), P), box((c0, 19.9, 5.4), (c1, 20.5, 10.6), PL), box((t0, 16.7, 4.9), (t1, 17.2, 11.1), G)]
     elif kind == 'spikes':                             # spiked dark pauldrons
         for s in (-1, 1):
             x0, x1 = (b.x0 - 1.6, b.x0 + b.w * 0.3) if s < 0 else (b.x1 - b.w * 0.3, b.x1 + 1.6)
