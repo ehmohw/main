@@ -296,6 +296,25 @@ public final class Anim {
 				gq.rotateZ(10 * D * beat * e);
 				gq.rotateY(12 * D * (float) Math.sin(t * 0.26) * e);
 			}
+			case "dance_march" -> {
+				float beat = (float) Math.sin(t * 0.44);
+				gt.y += 0.08f * (float) Math.abs(beat) * e;
+				gq.rotateZ(5 * D * beat * e);
+				gq.rotateX(-3 * D * e);
+			}
+			case "dance_float" -> {
+				float sway = (float) Math.sin(t * 0.28);
+				gt.y += (0.16f + 0.09f * (float) Math.sin(t * 0.42)) * e;
+				gq.rotateZ(8 * D * sway * e);
+				gq.rotateY((float) (Math.PI * 0.22) * (float) Math.sin(t * 0.18) * e);
+			}
+			case "dance_sway" -> {
+				float sway = (float) Math.sin(t * 0.36);
+				gt.x += 0.11f * sway * e;
+				gt.y += 0.05f * (float) Math.abs(Math.cos(t * 0.36)) * e;
+				gq.rotateZ(10 * D * sway * e);
+				gq.rotateY(14 * D * (float) Math.cos(t * 0.36) * e);
+			}
 			case "flinch" -> { gt.z -= 0.16f * e; gq.rotateX(-6 * D * e); }
 			case "shiver" -> { gt.x += 0.025f * (float) Math.sin(t * 9) * e; gt.z += 0.02f * (float) Math.sin(t * 11) * e; }
 			case "hug" -> gt.z += 0.15f * e;
@@ -363,6 +382,9 @@ public final class Anim {
 				case "dance_waltz" -> h.rotateZ(12 * D * (float) Math.sin(t * 0.32) * e).rotateX(-6 * D * e);
 				case "dance_zoom" -> h.rotateZ(18 * D * (float) Math.sin(t * 0.72) * e).rotateX((-10 + 12 * (float) Math.sin(t * 1.44)) * D * e);
 				case "dance_pop" -> h.rotateZ(14 * D * (float) Math.sin(t * 0.52) * e).rotateX(9 * D * (float) Math.sin(t * 1.04) * e);
+				case "dance_march" -> h.rotateX((8 * (float) Math.abs(Math.sin(t * 0.44)) - 4) * D * e).rotateY(6 * D * (float) Math.sin(t * 0.22) * e);
+				case "dance_float" -> h.rotateZ(11 * D * (float) Math.sin(t * 0.28) * e).rotateX(-8 * D * e);
+				case "dance_sway" -> h.rotateZ(15 * D * (float) Math.sin(t * 0.36) * e).rotateY(12 * D * (float) Math.cos(t * 0.36) * e);
 				case "flinch" -> h.rotateX(-10 * D * e);
 				case "playbow" -> h.rotateX(-20 * D * e).rotateZ(12 * D * (float) Math.sin(t * 0.5) * e);
 				case "fist" -> h.rotateX(-8 * D * e);
@@ -385,6 +407,9 @@ public final class Anim {
 				case "dance_waltz" -> q.rotateX(-5 * D * e).rotateY(10 * D * (float) Math.sin(t * 0.32) * e);
 				case "dance_pop" -> q.rotateY(16 * D * (float) Math.sin(t * 0.52) * e);
 				case "dance_zoom" -> q.rotateX(8 * D * (float) Math.sin(t * 0.72) * e);
+				case "dance_march" -> q.rotateY(8 * D * (float) Math.sin(t * 0.44) * e);
+				case "dance_float" -> q.rotateX(-7 * D * e).rotateZ(6 * D * (float) Math.sin(t * 0.28) * e);
+				case "dance_sway" -> q.rotateY(18 * D * (float) Math.sin(t * 0.36) * e).rotateZ(7 * D * (float) Math.cos(t * 0.36) * e);
 				default -> {}
 			}
 			if (who.kind.equals("quad") && sitA > 0) q.rotateX(-22 * D * sitA * (1 - napA));
@@ -438,6 +463,30 @@ public final class Anim {
 					al.rotateZ((85 - 55 * k) * D * e).rotateX((-40 * Math.max(0, -c)) * D * e);
 				}
 			}
+			case "dance_march" -> {
+				float k = (float) Math.sin(t * 0.44);
+				if (quad) { ar.rotateX((-45 * Math.max(0, k)) * D * e); al.rotateX((-45 * Math.max(0, -k)) * D * e); }
+				else {
+					ar.rotateX((-55 * k - 15) * D * e).rotateZ(-18 * D * e);
+					al.rotateX((55 * k - 15) * D * e).rotateZ(18 * D * e);
+				}
+			}
+			case "dance_float" -> {
+				float k = (float) Math.sin(t * 0.28);
+				if (quad) { ar.rotateX((-25 + 15 * k) * D * e); al.rotateX((-25 - 15 * k) * D * e); }
+				else {
+					ar.rotateZ(-(52 + 20 * k) * D * e).rotateX(-18 * D * e);
+					al.rotateZ((52 + 20 * k) * D * e).rotateX(-18 * D * e);
+				}
+			}
+			case "dance_sway" -> {
+				float k = (float) Math.sin(t * 0.36);
+				if (quad) { ar.rotateX((-30 + 20 * k) * D * e); al.rotateX((-30 - 20 * k) * D * e); }
+				else {
+					ar.rotateZ(-(68 + 30 * k) * D * e).rotateY(18 * k * D * e);
+					al.rotateZ((68 - 30 * k) * D * e).rotateY(18 * k * D * e);
+				}
+			}
 			case "hug" -> { ar.rotateX(-75 * D * e); al.rotateX(-75 * D * e); }
 			case "point" -> ar.rotateX(-90 * D * e);
 			case "swat" -> ar.rotateX(-100 * D * (float) Math.sin(Math.PI * u));
@@ -469,12 +518,12 @@ public final class Anim {
 			}
 		}
 		// lively footwork / prance steps during signature dances
-		if (legged && e > 0.001f && (g.equals("dance_twirl") || g.equals("dance_pop") || g.equals("dance_zoom"))) {
-			float rate = g.equals("dance_zoom") ? 0.72f : 0.55f;
+		if (legged && e > 0.001f && (g.equals("dance_twirl") || g.equals("dance_pop") || g.equals("dance_zoom") || g.equals("dance_march"))) {
+			float rate = g.equals("dance_zoom") ? 0.72f : g.equals("dance_march") ? 0.44f : 0.55f;
 			float k = (float) Math.sin(t * rate);
 			int idx = 0;
 			for (String l : (who.kind.equals("quad") ? who.back : who.legs)) {
-				float ang = (idx++ % 2 == 0 ? k : -k) * (g.equals("dance_zoom") ? 34f : 22f);
+				float ang = (idx++ % 2 == 0 ? k : -k) * (g.equals("dance_zoom") ? 34f : g.equals("dance_march") ? 32f : 22f);
 				m.rot.merge(l, new Quaternionf().rotateX(ang * D * e), (a, c) -> a.mul(c));
 			}
 		}
@@ -494,6 +543,9 @@ public final class Anim {
 			if (g.equals("dance_twirl") || g.equals("dance_pop")) swayT += 26 * (float) Math.sin(t * 0.55) * e;
 			if (g.equals("dance_waltz")) swayT += 20 * (float) Math.sin(t * 0.32) * e;
 			if (g.equals("dance_zoom")) swayT += 36 * (float) Math.sin(t * 0.9) * e;
+			if (g.equals("dance_march")) swayT += 16 * (float) Math.sin(t * 0.44) * e;
+			if (g.equals("dance_float")) swayT += 22 * (float) Math.sin(t * 0.28) * e;
+			if (g.equals("dance_sway")) swayT += 30 * (float) Math.sin(t * 0.36) * e;
 			int n = dt > 0 ? (int) Math.ceil(dt / 0.01f) : 0;
 			float h = n > 0 ? dt / n : 0;
 			for (int i = 0; i < n; i++) {

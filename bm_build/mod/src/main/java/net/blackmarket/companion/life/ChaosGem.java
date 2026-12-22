@@ -44,6 +44,7 @@ import net.minecraft.world.entity.Display;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Interaction;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.TamableAnimal;
@@ -253,25 +254,28 @@ public final class ChaosGem {
 			ItemStack held = p.getMainHandItem();
 			String bm = bmId(held);
 
-			// 1. Clicking The Gem of Chaos follower directly
-			if (target instanceof Wolf w && w.entityTags().contains(HOST_TAG)) {
-				PetState ps = PETS.get(w.getUUID());
+			// 1. Clicking The Gem of Chaos follower directly (either its Wolf host OR its riding bm.cxhit click-box!)
+			Wolf clickedChaos = (target instanceof Wolf w0 && w0.entityTags().contains(HOST_TAG)) ? w0
+				: (target instanceof Interaction inter && inter.entityTags().contains("bm.cxhit") && inter.getVehicle() instanceof Wolf w1 && w1.entityTags().contains(HOST_TAG)) ? w1
+				: null;
+			if (clickedChaos != null) {
+				PetState ps = PETS.get(clickedChaos.getUUID());
 				if (ps != null && ps.frameId != null) {
-					if (p.isShiftKeyDown()) petChaos(p, w, ps);
-					else toggleSit(p, w);
+					if (p.isShiftKeyDown()) petChaos(p, clickedChaos, ps);
+					else toggleSit(p, clickedChaos);
 					return InteractionResult.SUCCESS;
 				}
-				if (w.getOwner() != p) {
+				if (clickedChaos.getOwner() != p) {
 					sayChaos(p, "(its iris narrows sharply with a warning chime)");
 					return InteractionResult.SUCCESS;
 				}
 				if (p.isShiftKeyDown()) {
 					if ("chaos_prism".equals(bm)) openWardrobe(p);
-					else petChaos(p, w, ps);
-				} else if (!held.isEmpty() && tryGift(p, w, ps, held)) {
+					else petChaos(p, clickedChaos, ps);
+				} else if (!held.isEmpty() && tryGift(p, clickedChaos, ps, held)) {
 					return InteractionResult.SUCCESS;
 				} else {
-					toggleSit(p, w);
+					toggleSit(p, clickedChaos);
 				}
 				return InteractionResult.SUCCESS;
 			}
@@ -333,7 +337,7 @@ public final class ChaosGem {
 	private static void ensureObjectives(MinecraftServer s) {
 		Scoreboard sb = s.getScoreboard();
 		for (String name : new String[]{
-			"bm.cx_own", "bm.pw64", "bm.cx_look", "bm.cx_aura_own", "bm.cx_aura",
+			"bm.cx_own", "bm.pw64", "bm.cx_look", "bm.cx_wucos", "bm.cx_aura_own", "bm.cx_aura",
 			"bm.cx_shiny_own", "bm.cx_shiny", "bm.cx_over_force", "bm.cx_raid",
 			"bm.cx_tday", "bm.cx_tcnt", "bm.cx_ch", "bm.cx_quiet"
 		}) {
@@ -369,6 +373,35 @@ public final class ChaosGem {
 	}
 
 	public static boolean isOut(ServerPlayer p) { return findOwnPet(p) != null; }
+
+	public static boolean ownsLook(MinecraftServer s, ServerPlayer p, int idx) {
+		if (idx == 0) return true; // Default Obsidian Spire is always owned
+		if (idx < 0 || idx >= LOOK_NAMES.length) return false;
+		return (score(s, p, "bm.cx_wucos") & (1 << idx)) != 0;
+	}
+
+	/** Called by Life.emote() so The Gem of Chaos reacts when you wave, cheer, dance, or call! */
+	public static boolean onEmote(ServerPlayer p, String emote) {
+		Wolf w = findOwnPet(p);
+		if (w == null || w.level() != p.level() || w.distanceTo(p) > 18 || w.isOrderedToSit()) return false;
+		PetState ps = PETS.get(w.getUUID());
+		if (ps == null || !(w.level() instanceof ServerLevel sl)) return false;
+		switch (emote) {
+			case "wave", "cheer" -> {
+				ps.eye = "happy"; ps.eyeTimer = 60; ps.happyTimer = 36; ps.lastSyncedState = -1;
+				sl.sendParticles(DUST_MAG, w.getX(), w.getY() + 1.4, w.getZ(), 10, 0.35, 0.35, 0.35, 0.04);
+				playChaosChime(sl, w.position(), 1.45f);
+			}
+			case "dance" -> {
+				ps.eye = "happy"; ps.eyeTimer = 180; ps.dancing = true; ps.lastSyncedState = -1;
+				sl.sendParticles(ParticleTypes.NOTE, w.getX(), w.getY() + 1.5, w.getZ(), 4, 0.3, 0.2, 0.3, 0.5);
+				playChaosChime(sl, w.position(), 1.55f);
+			}
+			case "come" -> recallPet(p, w);
+			default -> { return false; }
+		}
+		return true;
+	}
 
 	private static boolean hasItem(ServerPlayer p, String id) {
 		for (int i = 0; i < p.getInventory().getContainerSize(); i++) {
@@ -817,7 +850,23 @@ public final class ChaosGem {
 		var step = w.getAttribute(Attributes.STEP_HEIGHT); if (step != null) step.setBaseValue(1.2);
 		w.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 1200, 7, false, false, false));
 		sl.addFreshEntity(w);
+		// Riding Interaction click-box covering the floating Gothic Spire so right-clicking anywhere sits/stands cleanly!
+		ensureHitbox(sl, w);
 		return w;
+	}
+
+	private static void ensureHitbox(ServerLevel sl, Wolf w) {
+		if (!w.getPassengers().isEmpty()) return;
+		Interaction hit = createEntity(sl, "minecraft:interaction");
+		if (hit != null) {
+			hit.setPos(w.getX(), w.getY(), w.getZ());
+			hit.setWidth(1.15f);
+			hit.setHeight(1.90f);
+			hit.setResponse(true);
+			hit.addTag("bm.cxhit");
+			sl.addFreshEntity(hit);
+			hit.startRiding(w, true, true);
+		}
 	}
 
 	public static void dismissPet(ServerPlayer p, Wolf w, boolean msg) {
@@ -834,6 +883,7 @@ public final class ChaosGem {
 			playChaosChime(sl, w.position(), 0.78f);
 		}
 		Crew.release(w);
+		for (Entity pass : new ArrayList<>(w.getPassengers())) pass.discard();
 		w.discard();
 		if (msg && p != null) sayChaos(p, "(the Spire folds into dark crystal dust and fades home)");
 	}
@@ -1050,14 +1100,17 @@ public final class ChaosGem {
 		for (PetState ps : PETS.values()) validParts.addAll(ps.parts.values());
 		for (BossState bs : BOSSES.values()) validParts.addAll(bs.parts.values());
 		for (ServerLevel sl : s.getAllLevels()) {
-			List<Display.ItemDisplay> stray = new ArrayList<>();
+			List<Entity> stray = new ArrayList<>();
 			for (Entity e : sl.getAllEntities()) {
-				if (e instanceof Display.ItemDisplay d && !d.isRemoved()) {
+				if (e.isRemoved()) continue;
+				if (e instanceof Display.ItemDisplay d) {
 					var tg = d.entityTags();
 					if (tg.contains("bm.cxp_part") && !tg.contains("bm.cxp_statue") && !validParts.contains(d.getUUID())) stray.add(d);
+				} else if (e instanceof Interaction inter && inter.entityTags().contains("bm.cxhit")) {
+					if (!(inter.getVehicle() instanceof Wolf w) || !w.isAlive() || !PETS.containsKey(w.getUUID())) stray.add(inter);
 				}
 			}
-			for (Display.ItemDisplay d : stray) d.discard();
+			for (Entity d : stray) d.discard();
 		}
 	}
 
@@ -1086,6 +1139,7 @@ public final class ChaosGem {
 				if (ps.tick % 20 == 0) {
 					w.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 1200, 7, false, false, false));
 					w.removeEffect(MobEffects.GLOWING);
+					ensureHitbox(sl, w);
 				}
 				if (ps.happyTimer > 0) ps.happyTimer--;
 				if (ps.eyeTimer > 0 && --ps.eyeTimer == 0) ps.eye = w.isOrderedToSit() ? "sleep" : "calm";
@@ -1110,6 +1164,7 @@ public final class ChaosGem {
 			if (ps.tick % 20 == 0) {
 				w.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 1200, 7, false, false, false));
 				w.removeEffect(MobEffects.GLOWING);
+				ensureHitbox(sl, w);
 
 				boolean wantOver = dread || score(s, owner, "bm.cx_over_force") >= 1;
 				if (wantOver != ps.overdrive) {
@@ -1670,15 +1725,20 @@ public final class ChaosGem {
 		);
 	}
 
+	private static final int[] LOOK_PRICES = { 0, 64, 64, 640, 1024, 1536 };
+
 	public static void openWardrobe(ServerPlayer p) {
 		MinecraftServer s = p.level().getServer();
 		if (s == null) return;
 		boolean out = isOut(p);
 		int look = Math.max(0, Math.min(LOOK_NAMES.length - 1, score(s, p, "bm.cx_look")));
+		if (!ownsLook(s, p, look)) look = 0;
 
 		Component title = Component.literal("The Gem of Chaos").withStyle(st -> st.withColor(COLOR).withBold(true).withItalic(false))
 			.append(Component.literal("  ·  wardrobe").withStyle(st -> st.withColor(0xAAAAAA).withBold(false).withItalic(false)));
-		Component body = Component.literal("Choose any facet finish — reshapes its Gothic Spire, crescent scythe pinions, and broken crown.").withStyle(st -> st.withColor(0xAAAAAA).withItalic(false));
+		Component body = Component.literal("Every finish you've unlocked is yours for good — ").withStyle(st -> st.withColor(0xAAAAAA).withItalic(false))
+			.append(Component.literal("locked").withStyle(st -> st.withColor(0x555555).withBold(true).withItalic(false)))
+			.append(Component.literal(" finishes and its Singularity Aura are sold by the Tailor in the Heist Den for Gutter Coins.").withStyle(st -> st.withColor(0xAAAAAA).withItalic(false)));
 
 		List<ActionButton> btns = new ArrayList<>();
 		btns.add(makeBtn(
@@ -1693,12 +1753,16 @@ public final class ChaosGem {
 			CODE_SETTINGS, 190
 		));
 		for (int i = 0; i < LOOK_NAMES.length; i++) {
-			boolean worn = (i == look);
-			final int col = LOOK_COLORS[i];
-			Component lbl = Component.literal(LOOK_NAMES[i]).withStyle(st -> st.withColor(col).withBold(true).withItalic(false))
+			boolean owned = ownsLook(s, p, i);
+			boolean worn = owned && (i == look);
+			final int col = owned ? LOOK_COLORS[i] : 0x555555;
+			String status = worn ? "WORN" : owned ? "READY" : "LOCKED";
+			int stCol = worn ? 0x7AFF7A : owned ? 0xAAAAAA : 0x555555;
+			Component lbl = Component.literal(LOOK_NAMES[i]).withStyle(st -> st.withColor(col).withBold(owned).withItalic(false))
 				.append(Component.literal("  ").withStyle(st -> st.withColor(0xFFFFFF).withBold(false).withItalic(false)))
-				.append(Component.literal(worn ? "WORN" : "WEAR").withStyle(st -> st.withColor(worn ? 0x7AFF7A : 0xAAAAAA).withBold(worn).withItalic(false)));
-			btns.add(makeBtn(lbl, "Equip " + LOOK_NAMES[i], CODE_LOOK_0 + i, 190));
+				.append(Component.literal(status).withStyle(st -> st.withColor(stCol).withBold(worn).withItalic(false)));
+			String tip = owned ? ("Equip " + LOOK_NAMES[i]) : ("Locked — sold by the Tailor in the Heist Den (" + LOOK_PRICES[i] + " Gutter Coins)");
+			btns.add(makeBtn(lbl, tip, CODE_LOOK_0 + i, 190));
 		}
 
 		var common = new CommonDialogData(title, Optional.empty(), true, false, DialogAction.CLOSE, List.of(new PlainMessage(body, 330)), List.of());
@@ -1734,8 +1798,8 @@ public final class ChaosGem {
 			"Auto activates on Dread Nights, or force Overdrive anytime", CODE_OVERDRV, 190
 		));
 		btns.add(makeBtn(
-			Component.literal(auraOwn ? ("Singularity Aura: " + (auraOn ? "ON" : "OFF")) : "Singularity Aura (10 DT)").withStyle(st -> st.withColor(0xFFD060).withBold(true).withItalic(false)),
-			"Rare orbiting Dread vortex particle aura", CODE_AURA, 190
+			Component.literal(auraOwn ? ("Singularity Aura: " + (auraOn ? "ON" : "OFF")) : "Singularity Aura (LOCKED)").withStyle(st -> st.withColor(auraOwn ? 0xFFD060 : 0x555555).withBold(auraOwn).withItalic(false)),
+			auraOwn ? "Toggle orbiting Dread vortex particle aura" : "Sold by the Tailor in the Heist Den (Auras · 1280 Gutter Coins)", CODE_AURA, 190
 		));
 		btns.add(makeBtn(
 			Component.literal(shinyOwn ? ("Shiny Paradox: " + (shinyOn ? "ON" : "OFF")) : "Shiny Paradox (1/25)").withStyle(st -> st.withColor(0x60F0FF).withBold(true).withItalic(false)),
@@ -1786,16 +1850,8 @@ public final class ChaosGem {
 					setScore(s, p, "bm.cx_aura", on);
 					openSettings(p);
 				} else {
-					var src = s.createCommandSourceStack().withSuppressedOutput();
-					s.getCommands().performPrefixedCommand(src, "scoreboard players set #need bm.pay 10");
-					s.getCommands().performPrefixedCommand(src, "execute as " + p.getStringUUID() + " at @s if function bm:p177/pay run scoreboard players set @s bm.cx_aura_own 1");
-					if (score(s, p, "bm.cx_aura_own") >= 1) {
-						setScore(s, p, "bm.cx_aura", 1);
-						sayChaos(p, "✦ Unlocked & equipped Singularity Aura! ✦");
-						openSettings(p);
-					} else {
-						p.sendOverlayMessage(Component.literal("You need 10 Dread Tokens (pockets or Rat Bank) for the Singularity Aura.").withStyle(x -> x.withColor(0xFF5570)));
-					}
+					p.sendOverlayMessage(Component.literal("Singularity Aura is sold by the Tailor in the Heist Den (Auras · 1280 Gutter Coins).").withStyle(x -> x.withColor(0xFFE08A)));
+					openSettings(p);
 				}
 			}
 			case CODE_SHINY -> {
@@ -1825,6 +1881,11 @@ public final class ChaosGem {
 			}
 			case CODE_LOOK_0, CODE_LOOK_0 + 1, CODE_LOOK_0 + 2, CODE_LOOK_0 + 3, CODE_LOOK_0 + 4, CODE_LOOK_0 + 5 -> {
 				int idx = code - CODE_LOOK_0;
+				if (!ownsLook(s, p, idx)) {
+					p.sendOverlayMessage(Component.literal(LOOK_NAMES[idx] + " is locked — buy it from the Tailor in the Heist Den (" + LOOK_PRICES[idx] + " Gutter Coins).").withStyle(x -> x.withColor(0xFFE08A)));
+					openWardrobe(p);
+					return true;
+				}
 				setScore(s, p, "bm.cx_look", idx);
 				refreshPetAppearance(s, p);
 				sayChaos(p, "(its spire refracts into " + LOOK_NAMES[idx] + ")");

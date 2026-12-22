@@ -71,8 +71,10 @@ public final class Life {
 	/** one owner's */
 	static final class P {
 		Vec3 lastPos = Vec3.ZERO; int idleSince, lastHurtSay = -10000, lastLowSay = -10000, lastColdSay = -10000, lastChatter, lastScene = -10000, nextScene = -1,
-			lastThunder = -10000, lastDance = -10000, lastEmote = -10000, wokeAt = -1;
-		boolean wasRaining, wasLow, sleeping, jukebox, cold;
+			lastThunder = -10000, lastDance = -10000, lastEmote = -10000, wokeAt = -1,
+			lastCampfire = -10000, lastBiomeSay = -10000, lastClutch = -10000, lastCushionBond = -10000;
+		boolean wasRaining, wasLow, sleeping, jukebox, cold, wasDreadNight;
+		String lastPlace = "";
 		final java.util.Set<Integer> seen = new java.util.HashSet<>();
 		boolean fetch = true; int chatter = 1;    // (the player's own settings: fetching on, chatter 0 quiet / 1 some / 2 lots)
 		final Map<String, Integer> sceneAt = new HashMap<>();
@@ -106,6 +108,7 @@ public final class Life {
 		Reactions.init();
 		Touch.init();
 		EmmaAxe.init();
+		GearCombos.init();
 	}
 
 	/** the client's half of the roster (bodies, bones, voices) */
@@ -157,6 +160,7 @@ public final class Life {
 				Fetch.tick(p, pp, crew, fight);
 				Memory.tick(p, pp, crew);
 				EmmaAxe.tick(p, pp, crew, fight);
+				GearCombos.tick(p, pp, crew, fight);
 			}
 			Scenes.tick(p, pp, crew, fight);                   // (with none of them left near, a scene still ends - and its props go)
 			states(p);
@@ -442,9 +446,14 @@ public final class Life {
 		P pp = player(p);
 		if (now - pp.lastEmote < 20) return;
 		pp.lastEmote = now;
+		boolean chaosAnswered = ChaosGem.onEmote(p, e);
 		List<S> crew = crew(p);
 		crew.removeIf(st -> busy(st) || st.f.getTarget() != null || st.f.distanceTo(p) > 16);
-		if (crew.isEmpty()) { p.sendOverlayMessage(net.minecraft.network.chat.Component.literal("Nobody's near enough to see.")); return; }
+		if (crew.isEmpty()) {
+			if (!chaosAnswered) p.sendOverlayMessage(net.minecraft.network.chat.Component.literal("Nobody's near enough to see."));
+			return;
+		}
+		ServerLevel sl = p.level() instanceof ServerLevel l ? l : null;
 		S talker = pick(crew);
 		for (S st : crew) {
 			if (st.scene != null || !st.act.isEmpty()) end(st);
@@ -453,7 +462,18 @@ public final class Life {
 				case "wave" -> { gesture(st.f, "wave", 30, p.getId()); face(st.f, st.r, "happy", 40); }
 				case "cheer" -> { gesture(st.f, "cheer", 30, p.getId()); face(st.f, st.r, "happy", 40); particles(st.f, "minecraft:happy_villager", 6); }
 				case "dance" -> { begin(st, "dance", 240); gesture(st.f, Reactions.danceStyle(st.r.key), 240, -1); face(st.f, st.r, "happy", 120); }
-				case "sit" -> { begin(st, "sitwith", 0); go(st, p, 1.8, 0.8); gesture(st.f, "sit", 6000, p.getId()); }
+				case "sit" -> {
+					var cu = (sl != null && Cushions.sits(st)) ? Cushions.free(sl, p.position(), 8, crew) : null;
+					if (cu != null) {
+						begin(st, "sitwith", 0);
+						st.cushion = cu;
+						go(st, cu, 1.5, 0.9);
+					} else {
+						begin(st, "sitwith", 0);
+						go(st, p, 1.8, 0.8);
+						gesture(st.f, "sit", 6000, p.getId());
+					}
+				}
 				case "come" -> { go(st, p, 1.4, 1.0); begin(st, "come", 120); }
 				default -> {}
 			}

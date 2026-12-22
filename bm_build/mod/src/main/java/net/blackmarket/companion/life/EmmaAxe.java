@@ -102,11 +102,12 @@ final class EmmaAxe {
 			as.axeUsedAt = Life.now;
 			Life.S emma = findEmma(Life.crew(p), p, 18);
 			if (emma == null || emma.f.isOrderedToSit()) return InteractionResult.PASS;
-			// Synchronized melee cherry-petal spark (3s cooldown)
+			// Synchronized melee cherry-petal spark (3s cooldown; Trusted+ bond deals +6 instead of +4)
 			if (Life.now - as.lastSpark >= 60) {
 				as.lastSpark = Life.now;
 				ServerLevel sl = (ServerLevel) level;
-				victim.hurtServer(sl, sl.damageSources().indirectMagic(p, p), 4.0f);
+				boolean trusted = Roster.bondLevel(Bonds.of(p.getUUID(), "emma").pts) >= 4;
+				victim.hurtServer(sl, sl.damageSources().indirectMagic(p, p), trusted ? 6.0f : 4.0f);
 				Life.at(victim, "particle minecraft:cherry_leaves ~ ~1.0 ~ 0.35 0.45 0.35 0.03 10");
 				Life.at(victim, "particle minecraft:dust{color:[1.0,0.48,0.88],scale:1.2} ~ ~1.0 ~ 0.25 0.3 0.25 0 8");
 				Life.at(victim, "playsound minecraft:block.amethyst_block.chime player @a[distance=..16] ~ ~ ~ 0.55 1.7");
@@ -124,7 +125,8 @@ final class EmmaAxe {
 			if (!p.isShiftKeyDown()) return InteractionResult.PASS;
 			Life.S emma = findEmma(Life.crew(p), p, 24);
 			if (emma == null || emma.f.isOrderedToSit()) return InteractionResult.PASS;
-			if (Life.now - as.lastDuo >= 320) {
+			int cd = Roster.bondLevel(Bonds.of(p.getUUID(), "emma").pts) >= 4 ? 240 : 320;
+			if (Life.now - as.lastDuo >= cd) {
 				startDuoAttack(p, emma, as);
 			}
 			return InteractionResult.PASS;

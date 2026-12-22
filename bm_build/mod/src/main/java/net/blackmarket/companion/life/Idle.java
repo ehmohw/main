@@ -61,8 +61,16 @@ final class Idle {
 				Life.gesture(st.f, "sit", 6000, -1);
 				if (Life.chance(0.5)) Life.say(st, "seat", null, false);
 			}
+			if (st.act.equals("sitwith") && st.cushion != null && st.stage >= 1 && st.f.getVehicle() != st.cushion) { Life.end(st); continue; }
+			if (st.act.equals("sitwith") && st.cushion != null && st.stage == 0 && (!st.cushion.isAlive() || !st.cushion.getPassengers().isEmpty())) { Life.end(st); continue; }
+			if (st.act.equals("sitwith") && st.arrived && st.stage == 0 && st.cushion != null) {
+				if (!st.cushion.isAlive() || !st.cushion.getPassengers().isEmpty() || st.f.distanceTo(st.cushion) > 2.4 || !Cushions.mount(st.f, st.cushion)) { Life.end(st); continue; }
+				st.stage = 1;
+				continue;
+			}
 			if (st.act.equals("sitwith") && st.arrived && st.stage == 0) st.stage = 1;
 			if (st.act.equals("sitwith") && p.position().distanceToSqr(pp.lastPos) > 0.01 && Life.now - pp.idleSince < 5) Life.end(st);
+			if (st.act.equals("campfire") && (!idle || fight)) { Life.end(st); continue; }
 			if (st.act.equals("come") && st.arrived) { Life.end(st); Life.gesture(st.f, "hop", 12, p.getId()); }
 			if (st.act.equals("wander") && st.arrived) { st.arrived = false; st.actUntil = Math.min(st.actUntil, Life.now + 60); }
 		}

@@ -4,20 +4,30 @@ import net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents;
 import net.fabricmc.fabric.api.entity.event.v1.ServerEntityLevelChangeEvents;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.Style;
+import net.minecraft.network.chat.TextColor;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.TamableAnimal;
+import net.minecraft.world.entity.decoration.Cushion;
+import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.block.CampfireBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.JukeboxBlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.portal.TeleportTransition;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.ThreadLocalRandom;
 
 /**
  * 3.4a: THEY NOTICE THE WORLD. Thunder near (they flinch and look up), you hurt or nearly dead, a big kill (a cheer, a bond
@@ -96,23 +106,234 @@ final class Reactions {
 						Life.particles(st.f, "minecraft:note", 2);
 						if ("emma".equals(st.r.key) && Life.chance(0.4)) Life.particles(st.f, "minecraft:cherry_leaves", 4);
 						else if ("gdoodle".equals(st.r.key) && Life.chance(0.4)) Life.particles(st.f, "minecraft:heart", 2);
-						else if ("pearlq".equals(st.r.key) && Life.chance(0.4)) Life.particles(st.f, "minecraft:end_rod", 3);
+						else if (("pearlq".equals(st.r.key) || "sovereign".equals(st.r.key) || "lightbringer".equals(st.r.key)) && Life.chance(0.4)) Life.particles(st.f, "minecraft:end_rod", 3);
+						else if (("leo".equals(st.r.key) || "apo".equals(st.r.key)) && Life.chance(0.35)) Life.particles(st.f, "minecraft:flame", 2);
+						else if (("celi".equals(st.r.key) || "fishy".equals(st.r.key)) && Life.chance(0.4)) Life.particles(st.f, "minecraft:splash", 4);
+						else if ("tul".equals(st.r.key) && Life.chance(0.4)) Life.particles(st.f, "minecraft:snowflake", 3);
+						else if (("keeper".equals(st.r.key) || "omega".equals(st.r.key) || "glitch".equals(st.r.key)) && Life.chance(0.4)) Life.particles(st.f, "minecraft:portal", 4);
+						else if (("bloo".equals(st.r.key) || "ava".equals(st.r.key)) && Life.chance(0.35)) Life.particles(st.f, "minecraft:happy_villager", 2);
 					}
 				}
 			} else if (pp.jukebox) for (Life.S st : crew) if (st.act.equals("dance")) Life.end(st);
 			pp.jukebox = music;
+
+			// 3.5n Pillar 2: Campfire hangouts (evening/night or rain, standing still near a lit campfire)
+			tickCampfire(level, p, pp, crew, fight);
+		}
+
+		// 3.5n Pillar 2 & 4: Biome/Dimension/Dread Night reactions + Inseparable Cushion Bond moment
+		if (Life.now % 40 == 0) {
+			tickWorldAtmosphere(level, p, pp, crew, fight);
+			tickCushionBond(p, pp, crew, fight);
 		}
 	}
 
-	/** Signature jukebox / emote dance style per follower */
+	/** Signature jukebox / emote dance style for all 30 Life Engine followers */
 	static String danceStyle(String key) {
 		return switch (key) {
 			case "emma" -> "dance_twirl";
-			case "pearlq" -> "dance_waltz";
-			case "gdoodle", "bender", "henry", "nia" -> "dance_zoom";
+			case "pearlq", "sovereign", "lightbringer" -> "dance_waltz";
+			case "gdoodle", "bender", "henry", "nia", "bones" -> "dance_zoom";
 			case "ava", "celi", "bloo", "fishy", "gem", "capshun" -> "dance_pop";
+			case "leo", "tul", "demo", "kw", "chef", "kettle", "neighbor" -> "dance_march";
+			case "apo", "omega", "glitch", "keeper", "dennis" -> "dance_float";
+			case "cecil", "ashur", "pistachio" -> "dance_sway";
 			default -> "dance";
 		};
+	}
+
+	/** 3.5n Pillar 2: Cozy Campfire Hangouts during night or rain when resting near a lit campfire */
+	private static void tickCampfire(ServerLevel level, ServerPlayer p, Life.P pp, List<Life.S> crew, boolean fight) {
+		if (fight || pp.sleeping || Life.now - pp.idleSince < 100) return;
+		long tod = level.getDefaultClockTime() % 24000L;
+		boolean cozyTime = tod >= 12000L || level.isRaining();
+		if (!cozyTime) return;
+		BlockPos fire = findLitCampfire(level, p.blockPosition(), 8);
+		if (fire == null) return;
+		Vec3 fc = Vec3.atBottomCenterOf(fire);
+		int gathered = 0;
+		Life.S talker = null;
+		int idx = 0;
+		for (Life.S st : crew) {
+			if (st.f.distanceToSqr(fc) > 14 * 14) continue;
+			if (st.act.equals("campfire")) {
+				gathered++;
+				if (talker == null) talker = st;
+				if (st.arrived) {
+					st.lookId = p.getId(); st.lookUntil = Life.now + 40;
+					if (Life.chance(0.22)) Life.particles(st.f, "minecraft:heart", 1);
+				}
+				continue;
+			}
+			if (Life.free(st) && st.scene == null && gathered < 4) {
+				double ang = (idx++ * 1.55) + (p.getYRot() * Math.PI / 180.0);
+				Vec3 spot = fc.add(Math.cos(ang) * 2.1, 0, Math.sin(ang) * 2.1);
+				Life.begin(st, "campfire", 600);
+				Life.go(st, spot, 1.0, 0.72);
+				Life.face(st.f, st.r, "happy", 100);
+				gathered++;
+				if (talker == null) talker = st;
+			}
+		}
+		if (talker != null && Life.now - pp.lastCampfire > 3600) {
+			pp.lastCampfire = Life.now;
+			Life.sayText(talker, campfireLine(talker.r.key));
+			Life.face(talker.f, talker.r, "happy", 100);
+			Life.particles(talker.f, "minecraft:flame", 4);
+		}
+	}
+
+	private static BlockPos findLitCampfire(ServerLevel level, BlockPos center, int r) {
+		BlockPos best = null;
+		double bd = r * r + 1;
+		for (BlockPos bp : BlockPos.betweenClosed(center.offset(-r, -2, -r), center.offset(r, 2, r))) {
+			BlockState bs = level.getBlockState(bp);
+			if (bs.getBlock() instanceof CampfireBlock && bs.getValue(CampfireBlock.LIT)) {
+				double d = bp.distSqr(center);
+				if (d < bd) { bd = d; best = bp.immutable(); }
+			}
+		}
+		return best;
+	}
+
+	private static String campfireLine(String key) {
+		return switch (key) {
+			case "emma" -> "Nothing beats warming up by a campfire with everyone after a long day.";
+			case "leo" -> "Fire's steady, perimeter's quiet. I'll take first watch while you rest.";
+			case "celi" -> "Okay, even I have to admit — a warm campfire hits different.";
+			case "tul" -> "Cracklin' embers and good company. Now that's a proper camp!";
+			case "chef" -> "Hold on — if we had skewers I'd be roasting dinner over these coals right now!";
+			case "apo" -> "A humble flame, yet even the sun began as a spark. Rest easy.";
+			case "demo" -> "Warmth in the dark... don't get too comfortable, but enjoy the quiet.";
+			case "pearlq" -> "How wonderfully cozy. Let us stay by the firelight a little while longer.";
+			case "gdoodle" -> "*curls up happily beside the crackling campfire, tail thumping!*";
+			case "bender" -> "*flops down warm by the embers with a contented huff!*";
+			case "gem" -> "(( ^v^ ))  *cozy campfire chiptune hum!*";
+			default -> "That campfire feels great — nice to slow down and catch our breath.";
+		};
+	}
+
+	/** 3.5n Pillar 2: Biome, Dimension, and Dread Night awareness for the 30 Life Engine followers */
+	private static void tickWorldAtmosphere(ServerLevel level, ServerPlayer p, Life.P pp, List<Life.S> crew, boolean fight) {
+		if (fight || pp.sleeping || crew.isEmpty()) return;
+		// Dread Night onset reaction
+		boolean dread = Life.server != null && ChaosGem.isDreadNight(Life.server);
+		if (dread && !pp.wasDreadNight) {
+			pp.wasDreadNight = true;
+			Life.S t = Life.pick(crew);
+			if (t != null) {
+				Life.sayText(t, dreadLine(t.r.key));
+				Life.face(t.f, t.r, "surprised", 80);
+				if (!Life.busy(t)) Life.gesture(t.f, "flinch", 18, -1);
+			}
+			return;
+		}
+		if (!dread) pp.wasDreadNight = false;
+
+		// Dimension / Atmospheric Biome commentary
+		String dim = level.dimension().identifier().getPath();
+		String bio = level.getBiome(p.blockPosition()).unwrapKey().map(k -> k.identifier().getPath()).orElse("");
+		String place = dim.equals("the_nether") ? "nether"
+			: dim.equals("the_end") ? "end"
+			: bio.contains("deep_dark") ? "deep_dark"
+			: bio.contains("cherry_grove") ? "cherry_grove"
+			: bio.contains("pale_garden") ? "pale_garden"
+			: bio.contains("mushroom") ? "mushroom"
+			: "";
+		if (place.isEmpty()) { pp.lastPlace = ""; return; }
+		if (!place.equals(pp.lastPlace) && Life.now - pp.lastBiomeSay > 3600) {
+			pp.lastPlace = place;
+			pp.lastBiomeSay = Life.now;
+			Life.S t = Life.pick(crew);
+			if (t != null) {
+				Life.sayText(t, placeLine(t.r.key, place));
+				String mood = (place.equals("cherry_grove") || place.equals("mushroom")) ? "happy" : "surprised";
+				Life.face(t.f, t.r, mood, 70);
+				if (!Life.busy(t)) Life.gesture(t.f, mood.equals("happy") ? "hop" : "lookup", 24, -1);
+			}
+		}
+	}
+
+	private static String dreadLine(String key) {
+		return switch (key) {
+			case "emma" -> "The sky just turned wrong... stay close to me, okay? It's a Dread Night!";
+			case "leo" -> "Dread Night! Blades ready — nobody gets past my shield tonight.";
+			case "celi" -> "Ugh, Dread Night chills! Stick together and watch the shadows!";
+			case "apo" -> "A Dread Night falls. Keep my sunlight close — do not let the dark isolate you.";
+			case "demo" -> "Heh... Dread Night. Stay sharp; the things out tonight don't play fair.";
+			case "gem" -> "(( ;_; ))  *static glitch!*  Too much Dread out here!";
+			case "keeper" -> "The threads pull taut... a Dread Night has begun. Hold fast to your crew.";
+			default -> "Something's wrong with the night sky... a Dread Night! Stay close!";
+		};
+	}
+
+	private static String placeLine(String key, String place) {
+		return switch (place) {
+			case "nether" -> switch (key) {
+				case "emma" -> "Whoa, it's scorching down here! Watch your step around all that lava!";
+				case "celi" -> "No water anywhere down here... let's make this quick, yeah?";
+				case "leo" -> "Nether heat's brutal on armor. Keep your guard up around piglins and ghasts.";
+				case "tul" -> "My frost's hissin' in this heat! Good thing I pack extra chill!";
+				default -> "Whew, the Nether never gets any cooler. Stay sharp!";
+			};
+			case "end" -> switch (key) {
+				case "emma" -> "All that endless void below... stay right beside me, okay?";
+				case "keeper" -> "The End — where loose threads unravel into starlight. Tread lightly.";
+				case "gem" -> "(( o_o ))  *floaty void chimes!*";
+				default -> "Don't look down into the void... and don't stare at the Endermen!";
+			};
+			case "deep_dark" -> switch (key) {
+				case "leo" -> "Shh... Deep Dark. Quiet steps — don't wake whatever's listening down here.";
+				case "emma" -> "*whispers* Sculk everywhere... let's tiptoe, okay?";
+				case "demo" -> "Sculk sensors... breathe quiet, move smart.";
+				default -> "*whispers* Deep Dark... watch the sensors and stay quiet!";
+			};
+			case "cherry_grove" -> switch (key) {
+				case "emma" -> "Cherry blossoms! Oh, I love it here — look at all the pink petals!";
+				case "pearlq" -> "What a lovely cherry grove — practically made for a stroll.";
+				case "gdoodle" -> "*snaps happily at drifting cherry petals!*";
+				default -> "Whoa, cherry blossoms everywhere! What a peaceful spot.";
+			};
+			case "pale_garden" -> switch (key) {
+				case "emma" -> "This Pale Garden gives me goosebumps... keep your eyes on the trees.";
+				case "leo" -> "Pale oak and watching eyes. Don't turn your back on a Creaking.";
+				default -> "Creepy quiet in this Pale Garden... watch the shadows between the trunks.";
+			};
+			default -> "Mushroom islands! At least nothing hostile spawns out here — nice breather.";
+		};
+	}
+
+	/** 3.5n Pillar 4: Inseparable+ (Bond Level 5+) heartfelt Cushion Moment */
+	private static void tickCushionBond(ServerPlayer p, Life.P pp, List<Life.S> crew, boolean fight) {
+		if (fight || pp.sleeping || !(p.getVehicle() instanceof Cushion)) return;
+		if (Life.now - pp.lastCushionBond < 6000) return;
+		Life.S best = null;
+		int bestPts = -1;
+		for (Life.S st : crew) {
+			if (st.f.distanceTo(p) > 6.5 || !(st.f.getVehicle() instanceof Cushion)) continue;
+			int pts = Bonds.of(p.getUUID(), st.r.key).pts;
+			if (Roster.bondLevel(pts) >= 5 && pts > bestPts) { bestPts = pts; best = st; }
+		}
+		if (best == null) return;
+		pp.lastCushionBond = Life.now;
+		String line = switch (best.r.key) {
+			case "emma" -> "Sitting right here with you like this... honestly, it's my favorite part of every adventure.";
+			case "leo" -> "You've got my shield for life, you know. Good to just sit and breathe for a minute.";
+			case "celi" -> "Don't make a big deal out of it, okay? ...I'm really glad you're my partner.";
+			case "pearlq" -> "In all my travels, I have never known finer company than right beside you.";
+			case "apo" -> "Beside you, even the quietest hour shines like noon. Thank you for walking with me.";
+			case "gdoodle" -> "*leans warmly against your side on the cushion with the happiest sigh!*";
+			case "gem" -> "(( <3 ))  *warm, gentle golden chiptune lullaby!*";
+			default -> "Just sitting here together after everything we've been through... wouldn't trade it for anything.";
+		};
+		Life.sayText(best, line);
+		Life.face(best.f, best.r, "love", 120);
+		best.lookId = p.getId(); best.lookUntil = Life.now + 100;
+		Life.particles(best.f, "minecraft:heart", 6);
+		Life.particles(p, "minecraft:heart", 4);
+		Life.at(p, "playsound minecraft:block.amethyst_block.chime player @a[distance=..12] ~ ~ ~ 0.6 1.45");
+		p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 160, 0, false, true));
+		Memory.gain(best, 2);
 	}
 
 	static boolean jukebox(ServerLevel level, BlockPos at, int r) {
@@ -132,8 +353,24 @@ final class Reactions {
 		List<Life.S> crew = Life.crew(p);
 		crew.removeIf(st -> st.f.distanceTo(p) > 20);
 		if (crew.isEmpty()) return;
-		if (p.getHealth() < 6 && !pp.wasLow) {
+		if (p.getHealth() <= 6.0f && !pp.wasLow) {
 			pp.wasLow = true;
+			// 3.5n Pillar 4: Close friends+ (Bond Level 3+) Clutch Save (5-min cooldown)
+			if (Life.now - pp.lastClutch > 6000) {
+				Life.S saver = null;
+				int bestPts = -1;
+				for (Life.S st : crew) {
+					if (st.f.isOrderedToSit() || st.f.isNoAi()) continue;
+					int pts = Bonds.of(p.getUUID(), st.r.key).pts;
+					if (Roster.bondLevel(pts) >= 3 && pts > bestPts) { bestPts = pts; saver = st; }
+				}
+				if (saver != null) {
+					pp.lastClutch = Life.now;
+					pp.lastLowSay = Life.now;
+					triggerClutchSave(p, saver);
+					return;
+				}
+			}
 			if (Life.now - pp.lastLowSay > 600) {
 				pp.lastLowSay = Life.now;
 				Life.S t = Life.pick(crew);
@@ -149,6 +386,46 @@ final class Reactions {
 			Life.S t = Life.pick(crew);
 			if (Life.say(t, "hurt", null, false)) { Life.face(t.f, t.r, "surprised", 30); t.lookId = p.getId(); t.lookUntil = Life.now + 30; }
 		}
+	}
+
+	/** 3.5n Pillar 4: Close friends+ Bond Perk — Clutch Save bursts foes back and shields you when HP drops <= 3 hearts */
+	private static void triggerClutchSave(ServerPlayer p, Life.S saver) {
+		Component banner = Component.empty()
+			.append(Component.literal("✦ CLUTCH SAVE: ").withStyle(Style.EMPTY.withColor(TextColor.fromRgb(0xFFD060)).withBold(true)))
+			.append(Component.literal(saver.r.name + " shields you!").withStyle(Style.EMPTY.withColor(TextColor.fromRgb(saver.r.col)).withBold(true)))
+			.append(Component.literal(" ✦").withStyle(Style.EMPTY.withColor(TextColor.fromRgb(0xFFD060)).withBold(true)));
+		p.sendOverlayMessage(banner);
+		String line = switch (saver.r.key) {
+			case "emma" -> "Not on my watch! Hang on — I've got you!";
+			case "leo" -> "Get behind my shield! Nobody's taking you down today!";
+			case "celi" -> "Hey, don't you dare fall! Back off, all of you!";
+			case "apo" -> "Solar ward! Rise — your light isn't going out here!";
+			case "demo" -> "Tch... stay standing! I'm not done fighting beside you!";
+			case "tul" -> "Hold the line! Catch your breath — I'll shove 'em back!";
+			case "pearlq" -> "Hands off my partner! Take a breath — I have you!";
+			default -> "I've got you! Catch your breath — I won't let you fall!";
+		};
+		Life.sayText(saver, line);
+		Life.face(saver.f, saver.r, "surprised", 80);
+		if (!Life.busy(saver)) Life.gesture(saver.f, "cheer", 30, p.getId());
+		saver.lookId = p.getId(); saver.lookUntil = Life.now + 60;
+
+		p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 100, 1, false, true));
+		p.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 240, 1, false, true));
+		p.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 100, 0, false, true));
+		Life.at(p, "particle minecraft:totem_of_undying ~ ~1.0 ~ 0.6 0.6 0.6 0.25 28");
+		Life.at(p, "particle minecraft:heart ~ ~1.2 ~ 0.5 0.4 0.5 0.04 8");
+		Life.at(p, "playsound minecraft:item.totem.use player @a[distance=..20] ~ ~ ~ 0.45 1.35");
+
+		if (p.level() instanceof ServerLevel sl) {
+			for (LivingEntity foe : sl.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(5.5),
+					e -> e instanceof Enemy && e.isAlive() && e != p)) {
+				Vec3 push = foe.position().subtract(p.position());
+				double len = Math.sqrt(push.x * push.x + push.z * push.z);
+				if (len > 0.05) foe.setDeltaMovement(push.x / len * 0.95, 0.35, push.z / len * 0.95);
+			}
+		}
+		Memory.gain(saver, 3);
 	}
 
 	/** a big kill (by you or one of them): a cheer, a point */
