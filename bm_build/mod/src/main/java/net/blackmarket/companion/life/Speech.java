@@ -9,9 +9,12 @@ import net.minecraft.network.chat.TextColor;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.ThreadLocalRandom;
+import java.util.regex.Pattern;
 
 /**
  * 3.4a: A FOLLOWER SPEAKS. A modded player near it is sent the line ({screen:"say", a: its host, k: who, t: the line}) and their
@@ -23,13 +26,69 @@ public final class Speech {
 
 	static final double HEAR = 24;
 
+	/** 3.5r: Whole-word proper-name matchers so followers never speak about another follower as if they're present when they aren't out! */
+	private static final Map<String, Pattern> FOLLOWER_REFS = Map.ofEntries(
+		Map.entry("emma", Pattern.compile("\\bEmma\\b")),
+		Map.entry("leo", Pattern.compile("\\bLeo\\b")),
+		Map.entry("cecil", Pattern.compile("\\bCecil\\b")),
+		Map.entry("celi", Pattern.compile("\\bCeli\\b")),
+		Map.entry("bender", Pattern.compile("\\b(?:Bender|Bendy)\\b")),
+		Map.entry("apo", Pattern.compile("\\bApophiss\\b")),
+		Map.entry("tul", Pattern.compile("\\bTullius\\b")),
+		Map.entry("fishy", Pattern.compile("\\bFishy\\b")),
+		Map.entry("pistachio", Pattern.compile("\\bPistachio\\b")),
+		Map.entry("omega", Pattern.compile("\\bOmega\\b(?!\\s+Island)")),
+		Map.entry("ashur", Pattern.compile("\\bAshur\\b")),
+		Map.entry("ava", Pattern.compile("\\bAva\\b")),
+		Map.entry("pearlq", Pattern.compile("\\bPearl\\b")),
+		Map.entry("bloo", Pattern.compile("\\bBloo\\b")),
+		Map.entry("bones", Pattern.compile("\\bBones\\b")),
+		Map.entry("capshun", Pattern.compile("\\bCapshun\\b")),
+		Map.entry("kettle", Pattern.compile("\\bKettle\\b")),
+		Map.entry("henry", Pattern.compile("\\bHenry\\b")),
+		Map.entry("nia", Pattern.compile("\\bNia\\b")),
+		Map.entry("kw", Pattern.compile("\\bKillerWatt\\b")),
+		Map.entry("demo", Pattern.compile("\\bDemocratus\\b")),
+		Map.entry("dennis", Pattern.compile("\\bDennis\\b")),
+		Map.entry("chef", Pattern.compile("\\bChef\\b")),
+		Map.entry("neighbor", Pattern.compile("\\bNeighbor\\b")),
+		Map.entry("lightbringer", Pattern.compile("\\bLightbringer\\b")),
+		Map.entry("sovereign", Pattern.compile("\\bSovereign\\b")),
+		Map.entry("keeper", Pattern.compile("\\bKeeper\\b")),
+		Map.entry("glitch", Pattern.compile("\\bGlitch\\b")),
+		Map.entry("gdoodle", Pattern.compile("\\bGolden Doodle\\b")),
+		Map.entry("gem", Pattern.compile("\\b(?:The|the) Gem\\b"))
+	);
+
+	private static boolean mentionsAbsentFollower(String speakerKey, String rawLine, Set<String> active) {
+		if (active == null) return false;
+		for (var e : FOLLOWER_REFS.entrySet()) {
+			String refKey = e.getKey();
+			if (refKey.equals(speakerKey) || active.contains(refKey)) continue;
+			if (e.getValue().matcher(rawLine).find()) return true;
+		}
+		return false;
+	}
+
 	/** one of a follower's lines for a moment (never the one it said last), filled in; null if it has none */
 	public static String pick(Roster.F r, String moment, Map<String, String> fill) {
+		return pick(r, moment, fill, null);
+	}
+
+	/** 3.5r: Same as pick(), skipping any line that references another follower who is not currently active on the field */
+	public static String pick(Roster.F r, String moment, Map<String, String> fill, Set<String> active) {
 		List<String> l = r.lines.get(moment);
 		if (l == null || l.isEmpty()) return null;
+		List<String> pool = l;
+		if (active != null && !"hello".equals(moment)) {
+			List<String> ok = new ArrayList<>(l.size());
+			for (String s : l) if (!mentionsAbsentFollower(r.key, s, active)) ok.add(s);
+			if (ok.isEmpty()) return null;
+			pool = ok;
+		}
 		String last = LAST.get(r.key + "/" + moment);
-		String t = l.get(ThreadLocalRandom.current().nextInt(l.size()));
-		if (l.size() > 1 && t.equals(last)) t = l.get((l.indexOf(t) + 1) % l.size());
+		String t = pool.get(ThreadLocalRandom.current().nextInt(pool.size()));
+		if (pool.size() > 1 && t.equals(last)) t = pool.get((pool.indexOf(t) + 1) % pool.size());
 		LAST.put(r.key + "/" + moment, t);
 		return fill(t, fill);
 	}

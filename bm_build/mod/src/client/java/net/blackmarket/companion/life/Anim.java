@@ -72,8 +72,8 @@ public final class Anim {
 		//  only while it plays something of its own (a gesture or a duo/trio scene: lifeg), never while the pack has it sitting;
 		//  the rest of the time it is drawn exactly as the pack posed it, as before the mod.)
 		if (s == null || s.g.isEmpty()) return rs;
-		// (3.5j: hovering Wraithfire/Ethereal Emma may dance/wave/cheer cleanly, only skip sit/nap drops!)
-		if ((s.flags & 64) != 0 && (s.g.equals("sit") || s.g.equals("nap"))) return rs;
+		// (3.5r: hovering Wraithfire/Ethereal Emma may dance/wave/cheer/nap/sleep cleanly — only skip standalone "sit"!)
+		if ((s.flags & 64) != 0 && s.g.equals("sit")) return rs;
 		// (3.5j: if the follower is sitting — either via server flag or client pose — wipe any lingering pet/lean gesture immediately!)
 		boolean sitting = (s.flags & 1) != 0 || (Minecraft.getInstance().level != null
 			&& Minecraft.getInstance().level.getEntity(host) instanceof net.minecraft.world.entity.TamableAnimal ta
@@ -233,6 +233,7 @@ public final class Anim {
 		if (!g.isEmpty() && s.gTicks > 0 && el > s.gTicks + 6) { s.g = ""; g = ""; }
 		float e = g.isEmpty() ? 0 : smooth(Math.min(Math.min(1, el / 5f), Math.max(0, (s.gTicks - el) / 6f)));
 		boolean sleep = g.equals("sleep");
+		float sl = sleep ? smooth(Math.min(1, el / 8f)) * smooth(Math.max(0, (s.gTicks - el) / 8f)) : 0f;
 		boolean sit = g.equals("sit") || g.equals("nap");
 		m.sitAmt += ((sit ? 1 : 0) - m.sitAmt) * Math.min(1, dt * 5);
 		m.napAmt += (((g.equals("nap") || sleep) ? 1 : 0) - m.napAmt) * Math.min(1, dt * 3);
@@ -240,6 +241,8 @@ public final class Anim {
 		boolean seated = host instanceof net.minecraft.world.entity.TamableAnimal ta && ta.isInSittingPose();
 		m.seatAmt += ((seated ? 1 : 0) - m.seatAmt) * Math.min(1, dt * 5);
 		float sitA = smooth(m.sitAmt), napA = smooth(m.napAmt);
+		// (3.5r: Wraithfire/Ethereal Emma hovers +1.0 block above feet via place_fly; ease her smoothly down to bed/ground level when sleeping/napping!)
+		float hoverDrop = ((s.flags & 64) != 0) ? (sleep ? sl : napA) : 0f;
 
 		// G: the whole body about its feet
 		Vector3f gt = new Vector3f();                         // (local: x left, y up, z forward)
@@ -266,14 +269,13 @@ public final class Anim {
 			// (3.4t, the owner: "they tend to clip into the ground when playing idle animations" - a biped sat by dropping a
 			//  fixed 0.38: a small follower (Celi, Emma) sank into the floor to the waist, a tall one (KillerWatt) sat on air.
 			//  Its legs swing out flat from the hip, so the hip comes down to the floor: the drop is its own hip's height.)
-			if (who.kind.equals("biped")) gt.y -= hipDrop(mc, who, m, hp, pt) * sitA;
+			if (who.kind.equals("biped")) gt.y -= (((s.flags & 64) != 0) ? 0.50f : hipDrop(mc, who, m, hp, pt)) * sitA;
 			else if (who.kind.equals("quad")) gt.y -= 0.12f * sitA + 0.18f * napA;
 			else gt.y -= 0.15f * sitA;
 		}
 		switch (g) {
 			case "sleep" -> {
-				// 3.5p: rigid full-body lie-down on a bed (head toward pillow at -Z, feet toward +Z) or clear flat ground
-				float sl = smooth(Math.min(1, el / 8f)) * smooth(Math.max(0, (s.gTicks - el) / 8f));
+				// 3.5p-3.5r: rigid full-body lie-down on a bed (head toward pillow at -Z, feet toward +Z) or clear flat ground
 				gq.rotateX(-85 * D * sl);
 				gt.y += 0.15f * sl;
 			}
@@ -352,7 +354,9 @@ public final class Anim {
 		Quaternionf ry = new Quaternionf().rotationY(-yaw * D);
 		Vector3f gw = ry.transform(new Vector3f(gt));
 		m.g = new Matrix4f().translation(feet).translate(gw).rotate(new Quaternionf(ry).mul(gq).mul(new Quaternionf(ry).conjugate()))
-			.rotate(ry).scale(sxz, sy, sxz).rotate(new Quaternionf(ry).conjugate()).translate(-feet.x, -feet.y, -feet.z);
+			.rotate(ry).scale(sxz, sy, sxz).rotate(new Quaternionf(ry).conjugate())
+			.translate(0, -hoverDrop, 0)
+			.translate(-feet.x, -feet.y, -feet.z);
 		float hold = wrap(m.body - yaw);                      // (3.4g: shown at its body's yaw, not the host's)
 		if (Math.abs(hold) > 0.01f)
 			m.g = new Matrix4f().translation(feet).rotate(new Quaternionf().rotationY(-hold * D)).translate(-feet.x, -feet.y, -feet.z).mul(m.g);
@@ -404,7 +408,6 @@ public final class Anim {
 				default -> {}
 			}
 			if (sleep) {
-				float sl = smooth(Math.min(1, el / 8f)) * smooth(Math.max(0, (s.gTicks - el) / 8f));
 				h.rotateZ(14 * D * sl);
 			} else if (napA > 0.001f) {
 				h.rotateX(25 * D * napA);

@@ -348,9 +348,15 @@ public final class Life {
 	static boolean say(S st, String moment, Map<String, String> fill, boolean must) {
 		if (!must && now - st.lastSay < 80) return false;
 		Map<String, String> f = new HashMap<>();
-		if (st.owner != null) f.put("you", st.owner.getName().getString());
+		java.util.Set<String> active = new java.util.HashSet<>();
+		active.add(st.r.key);
+		if (st.owner != null) {
+			f.put("you", st.owner.getName().getString());
+			for (S mate : crew(st.owner)) active.add(mate.r.key);
+			if (ChaosGem.isOut(st.owner)) active.add("chaos");
+		}
 		if (fill != null) f.putAll(fill);
-		String line = Speech.pick(st.r, moment, f);
+		String line = Speech.pick(st.r, moment, f, active);
 		if (line == null) return false;
 		st.lastSay = now;
 		Speech.say(st.f, st.r, line, st.owner);
