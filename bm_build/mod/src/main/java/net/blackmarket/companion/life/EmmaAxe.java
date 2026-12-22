@@ -97,7 +97,7 @@ final class EmmaAxe {
 	static void init() {
 		AttackEntityCallback.EVENT.register((player, level, hand, target, hit) -> {
 			if (level.isClientSide() || hand != InteractionHand.MAIN_HAND || !(player instanceof ServerPlayer p)) return InteractionResult.PASS;
-			if (!isEmmaAxe(p.getMainHandItem()) || !(target instanceof LivingEntity victim) || !validFoe(victim, p)) return InteractionResult.PASS;
+			if (!isEmmaAxe(p.getMainHandItem()) || !(target instanceof LivingEntity victim) || Foes.spared(victim, p)) return InteractionResult.PASS;
 			AxeState as = of(p.getUUID());
 			as.axeUsedAt = Life.now;
 			Life.S emma = findEmma(Life.crew(p), p, 18);
@@ -107,7 +107,7 @@ final class EmmaAxe {
 				as.lastSpark = Life.now;
 				ServerLevel sl = (ServerLevel) level;
 				boolean trusted = Roster.bondLevel(Bonds.of(p.getUUID(), "emma").pts) >= 4;
-				victim.hurtServer(sl, sl.damageSources().indirectMagic(p, p), trusted ? 6.0f : 4.0f);
+				Foes.spark(victim, sl, p, trusted ? 6.0f : 4.0f);
 				Life.at(victim, "particle minecraft:cherry_leaves ~ ~1.0 ~ 0.35 0.45 0.35 0.03 10");
 				Life.at(victim, "particle minecraft:dust{color:[1.0,0.48,0.88],scale:1.2} ~ ~1.0 ~ 0.25 0.3 0.25 0 8");
 				Life.at(victim, "playsound minecraft:block.amethyst_block.chime player @a[distance=..16] ~ ~ ~ 0.55 1.7");
@@ -333,7 +333,7 @@ final class EmmaAxe {
 
 		for (LivingEntity e : hit) {
 			e.hurtServer(level, level.damageSources().indirectMagic(p, p), 24.0f);
-			e.addEffect(new MobEffectInstance(MobEffects.GLOWING, 80, 0, false, false));
+			Foes.glow(e, 80);
 			e.setDeltaMovement(e.getDeltaMovement().add(dir.x * 0.35, 0.42, dir.z * 0.35));
 			Life.at(e, "particle minecraft:cherry_leaves ~ ~1 ~ 0.3 0.4 0.3 0.03 8");
 		}
@@ -341,23 +341,7 @@ final class EmmaAxe {
 
 	private static void collectFoes(ServerLevel level, ServerPlayer p, Vec3 at, double r, Set<LivingEntity> out) {
 		AABB box = new AABB(at.x - r, at.y - r, at.z - r, at.x + r, at.y + r, at.z + r);
-		for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, box, x -> validAoEFoe(x, p))) out.add(e);
-	}
-
-	private static boolean validAoEFoe(LivingEntity e, ServerPlayer p) {
-		if (!validFoe(e, p)) return false;
-		return e instanceof net.minecraft.world.entity.monster.Enemy
-			|| e == p.getLastHurtByMob() || e == p.getLastHurtMob()
-			|| e.entityTags().contains("bm.boss");
-	}
-
-	private static boolean validFoe(LivingEntity e, ServerPlayer p) {
-		if (e == null || !e.isAlive() || e == p || e.isInvulnerable()) return false;
-		if (e instanceof Player) return false;
-		if (Followers.isPackFollower(e)) return false;
-		if (e instanceof TamableAnimal ta && ta.getOwner() != null) return false;
-		for (String t : e.entityTags()) if (t.equals("bm.npc") || t.equals("bm.named") || t.equals("bm.ally") || t.equals("bm.ffpet")) return false;
-		return true;
+		for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, box, x -> Foes.caught(x, p))) out.add(e);
 	}
 
 	private static void spawnAt(ServerPlayer p, Vec3 pos, String cmd) {

@@ -12,9 +12,11 @@ import net.minecraft.world.scores.Objective;
 import net.minecraft.world.scores.ScoreHolder;
 
 import java.io.Reader;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.IdentityHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -59,8 +61,24 @@ public final class Present {
 	public static void init() {
 		ServerLifecycleEvents.SERVER_STARTED.register(Present::load);
 		ServerLifecycleEvents.END_DATA_PACK_RELOAD.register((s, rm, ok) -> load(s));
-		ServerLifecycleEvents.SERVER_STOPPED.register(s -> { byTag = new HashMap<>(); server = null; obj = null; });
+		ServerLifecycleEvents.SERVER_STOPPED.register(s -> { byTag = new HashMap<>(); own.values().forEach(Set::clear); server = null; obj = null; });
 		ServerTickEvents.START_SERVER_TICK.register(Present::tick);
+	}
+
+	/** 3.5s: tags the mod itself follows (nothing in the pack asks for them): the loaded entities carrying one, without walking
+	 *  every entity in the world each second to find them. Named once, before the server starts; never null after that. */
+	private static final Map<String, Set<Entity>> own = new HashMap<>();
+
+	public static void watch(String... tags) {
+		for (String t : tags) own.computeIfAbsent(t, k -> Collections.newSetFromMap(new IdentityHashMap<>()));
+	}
+
+	/** a copy, safe to discard from */
+	public static List<Entity> watched(String t) {
+		var set = own.get(t);
+		if (set == null || set.isEmpty()) return List.of();
+		set.removeIf(e -> e.isRemoved() || !(e.level() instanceof ServerLevel l) || l.getEntity(e.getId()) != e || !e.entityTags().contains(t));
+		return new ArrayList<>(set);
 	}
 
 	/** the loaded entities carrying tag t (null if the pack doesn't list it) - kept current within the tick */
@@ -79,17 +97,22 @@ public final class Present {
 	public static void added(Entity e) {
 		Dropped.added(e);                                // (3.4p: the item entities, for the lines that wait for one on the ground)
 		Unseen.added(e);                                 // (3.4p: and mobs not yet seen, for the new-mob rolls)
+		if (e.level().isClientSide()) return;
+		for (String t : e.entityTags()) { var mine = own.get(t); if (mine != null) mine.add(e); }
 		if (!server(e)) return;
 		for (String t : e.entityTags()) { var set = byTag.get(t); if (set != null) { set.add(e); on(t); } }
 	}
 
 	public static void removed(Entity e) {
 		Dropped.removed(e);
+		if (!e.level().isClientSide()) for (String t : e.entityTags()) { var mine = own.get(t); if (mine != null) mine.remove(e); }
 		if (!server(e)) return;
 		for (String t : e.entityTags()) { var set = byTag.get(t); if (set != null) set.remove(e); }
 	}
 
 	public static void tagged(Entity e, String t) {
+		var mine = own.get(t);
+		if (mine != null && !e.level().isClientSide()) mine.add(e);
 		if (!server(e)) return;
 		var set = byTag.get(t);
 		if (set == null) return;
@@ -99,6 +122,8 @@ public final class Present {
 
 	public static void untagged(Entity e, String t) {
 		Unseen.untagged(e, t);
+		var mine = own.get(t);
+		if (mine != null) mine.remove(e);
 		if (!server(e)) return;
 		var set = byTag.get(t);
 		if (set != null) set.remove(e);

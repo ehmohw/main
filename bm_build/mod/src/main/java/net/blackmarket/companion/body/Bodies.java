@@ -144,6 +144,8 @@ public final class Bodies {
 		return false;
 	}
 
+	private static final java.util.Set<java.util.UUID> CROWD = new java.util.HashSet<>();      // (the crowd rats already checked)
+
 	static boolean skipPart(Display d) {
 		var tags = d.entityTags();
 		return tags.contains("bm.cgbd") || tags.contains("bm.cgbdp") || tags.contains("bm.fxs")
@@ -184,8 +186,10 @@ public final class Bodies {
 			for (ServerPlayer p : level.players()) {
 				for (Entity e : level.getEntities((Entity) null, p.getBoundingBox().inflate(SCAN), Bodies::bm)) {
 					if (!seen.add(e.getId())) continue;
-					if (e instanceof Display.ItemDisplay cd && cd.entityTags().contains("bm.crowd")) {
-						// (3.5d: clean up any stray Black Market crowd/guard rat dragged outside the Market by the old kin() bug)
+					if (e instanceof Display.ItemDisplay cd && cd.tickCount > 200 && cd.entityTags().contains("bm.crowd") && CROWD.add(cd.getUUID())) {
+						// (3.5d: clean up any stray Black Market crowd/guard rat dragged outside the Market by the old kin() bug.
+						//  3.5s: each rat looked at once, ten seconds after it loads: this ran a 96-block search for every rat twice a
+						//  second, and a Market still loading round you, its marker not there yet, lost its crowd for good)
 						boolean inMkt = !level.getEntities((Entity) null, cd.getBoundingBox().inflate(96),
 							x -> x.entityTags().contains("bm.mkt") || x.entityTags().contains("bm.market_door")).isEmpty()
 							|| !level.getEntities((Entity) null, cd.getBoundingBox().inflate(48),

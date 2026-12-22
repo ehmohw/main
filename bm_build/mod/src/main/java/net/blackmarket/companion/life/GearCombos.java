@@ -153,7 +153,7 @@ final class GearCombos {
 		AttackEntityCallback.EVENT.register((player, level, hand, target, hit) -> {
 			if (level.isClientSide() || hand != InteractionHand.MAIN_HAND || !(player instanceof ServerPlayer p)) return InteractionResult.PASS;
 			Kit kit = matchItem(p.getMainHandItem());
-			if (kit == null || !(target instanceof LivingEntity victim) || !validFoe(victim, p)) return InteractionResult.PASS;
+			if (kit == null || !(target instanceof LivingEntity victim) || Foes.spared(victim, p)) return InteractionResult.PASS;
 			Life.S fol = findFollower(Life.crew(p), p, kit.key, 18);
 			if (fol == null || fol.f.isOrderedToSit()) return InteractionResult.PASS;
 			Track tr = of(p.getUUID(), kit.key);
@@ -161,7 +161,7 @@ final class GearCombos {
 				tr.lastSpark = Life.now;
 				boolean trusted = isTrusted(p, kit.key);
 				float bonus = trusted ? 6.0f : 4.0f;
-				victim.hurtServer((ServerLevel) level, level.damageSources().indirectMagic(p, p), bonus);
+				Foes.spark(victim, (ServerLevel) level, p, bonus);
 				Life.at(victim, "particle " + kit.particle + " ~ ~1.0 ~ 0.35 0.45 0.35 0.04 10");
 				Life.at(victim, "particle minecraft:dust{color:[" + kit.dustRgb + "],scale:1.2} ~ ~1.0 ~ 0.25 0.3 0.25 0 8");
 				fol.lookId = victim.getId(); fol.lookUntil = Life.now + 40;
@@ -244,7 +244,7 @@ final class GearCombos {
 		Memory.gain(fol, 2);
 
 		// Hit foes in strike zone + signature secondary effect per follower!
-		List<LivingEntity> foes = sl.getEntitiesOfClass(LivingEntity.class, AABB.ofSize(center, 7.5, 4.5, 7.5), e -> validFoe(e, p));
+		List<LivingEntity> foes = sl.getEntitiesOfClass(LivingEntity.class, AABB.ofSize(center, 7.5, 4.5, 7.5), e -> Foes.caught(e, p));
 		float dmg = switch (kit.key) {
 			case "apo", "kw", "lightbringer" -> 24f;
 			case "leo", "tul", "demo", "ashur", "bones", "cecil" -> 22f;
@@ -254,7 +254,7 @@ final class GearCombos {
 		for (LivingEntity foe : foes) {
 			foe.hurtServer(sl, sl.damageSources().indirectMagic(p, p), dmg);
 			switch (kit.key) {
-				case "leo", "gem", "lightbringer" -> foe.addEffect(new MobEffectInstance(MobEffects.GLOWING, 100, 0));
+				case "leo", "gem", "lightbringer" -> Foes.glow(foe, 100);
 				case "celi", "chef" -> { Vec3 kb = foe.position().subtract(origin).normalize().scale(0.85); foe.push(kb.x, 0.35, kb.z); if ("chef".equals(kit.key)) foe.igniteForSeconds(4); }
 				case "tul"  -> foe.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 100, 2));
 				case "apo", "ashur" -> foe.igniteForSeconds(5);
@@ -280,12 +280,5 @@ final class GearCombos {
 		}
 
 		p.sendOverlayMessage(Component.literal("✦ DUO COMBO: " + kit.comboName + "! ✦").withStyle(st -> st.withColor(kit.color).withBold(true)));
-	}
-
-	private static boolean validFoe(LivingEntity e, ServerPlayer owner) {
-		if (e == null || !e.isAlive() || e == owner || e.isInvulnerable()) return false;
-		if (e instanceof Player || Followers.isPackFollower(e)) return false;
-		for (String t : e.entityTags()) if (t.equals("bm.npc") || t.equals("bm.named") || t.equals("bm.ffpet") || t.equals("bm.stalker")) return false;
-		return true;
 	}
 }

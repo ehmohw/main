@@ -111,6 +111,9 @@ def generate(G):
         out[key]['size'] = LL.SIZE.get(key, 1.0)
         if key in LL.MOVES:
             out[key]['moves'] = LL.MOVES[key]
+    # 3.5s: +400 lines and 26 scenes from the Companion Guide. They'd been written into the built roster only, so any rebuild lost them.
+    import lore_chatter_expansion as LCE
+    LCE.apply_to_roster({'f': out, 'scenes': LL.S})
     for s in LL.S:
         for w in s['who']:
             assert w == 'any' or w in out, (s['name'], w)

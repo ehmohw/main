@@ -7,6 +7,9 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.commands.TriggerCommand;
 import net.minecraft.world.scores.Objective;
+import net.minecraft.server.level.ServerPlayer;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
@@ -23,5 +26,13 @@ public class QuietTriggerMixin {
 			@Local(argsOnly = true) Objective objective) {
 		if (objective != null && objective.getName().startsWith("bm.")) return;
 		orig.call(src, msg, broadcast);
+	}
+
+	/** 3.5s: the Gem of Chaos's own codes, typed or pressed in a plain dialog (a client without the mod): the pack has no router
+	 *  for them, so every button of its menu did nothing there. The mod's screens come in by Ui.trigger, not here. */
+	@Inject(method = "setValue", at = @At("HEAD"), cancellable = true)
+	private static void bm$chaos(CommandSourceStack src, ServerPlayer p, Objective objective, int value, CallbackInfoReturnable<Integer> cir) {
+		if (!"bm.act".equals(objective.getName())) return;
+		if (net.blackmarket.companion.life.ChaosGem.handleAction(p.level().getServer(), p, value)) cir.setReturnValue(value);
 	}
 }

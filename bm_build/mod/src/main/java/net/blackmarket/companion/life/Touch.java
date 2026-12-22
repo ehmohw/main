@@ -56,6 +56,8 @@ final class Touch {
 			if (f.entityTags().contains(ChaosGem.HOST_TAG)) return InteractionResult.PASS;
 			Life.S st = Life.state(f);
 			ItemStack held = p.getMainHandItem();
+			// (3.5s: a Black Market item is never taken for the plain item it's made from - only food is eaten, as before)
+			if (ChaosGem.bmId(held) != null && !held.has(DataComponents.FOOD)) return InteractionResult.PASS;
 			if (st == null) {
 				// 3.5q: Support mineral feeding & themed daily gifts for non-roster pack followers (Mimic, Cairn, Knight, Stalker, Wilfrey, Dryad, etc.)
 				Crew.Info ci = Crew.info(f);
@@ -210,7 +212,7 @@ final class Touch {
 		"minecraft:iron_ingot", "minecraft:leather", "minecraft:blue_dye", "minecraft:light_blue_dye",
 		"minecraft:cyan_dye", "minecraft:lapis_lazuli", "minecraft:gold_ingot", "minecraft:copper_ingot",
 		"minecraft:netherite_ingot", "minecraft:netherite_scrap", "minecraft:diamond", "minecraft:flint",
-		"minecraft:chain", "minecraft:iron_nugget", "minecraft:string", "minecraft:phantom_membrane",
+		"minecraft:iron_chain", "minecraft:iron_nugget", "minecraft:string", "minecraft:phantom_membrane",
 		"minecraft:obsidian"
 	);
 

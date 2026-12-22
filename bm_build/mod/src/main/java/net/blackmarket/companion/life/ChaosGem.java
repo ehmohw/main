@@ -215,6 +215,7 @@ public final class ChaosGem {
 
 	// ================================================================ INIT & HOOKS
 	public static void init() {
+		net.blackmarket.companion.body.Present.watch(HOST_TAG, BOSS_TAG, "bm.cxp_part", "bm.cxhit", "bm.cxcrys", "bm.cxshard", "bm.cxdoll", "bm.cxfig", "bm.cxbox");
 		ServerLifecycleEvents.SERVER_STARTED.register(ChaosGem::ensureObjectives);
 		ServerTickEvents.END_SERVER_TICK.register(ChaosGem::tick);
 
@@ -253,8 +254,9 @@ public final class ChaosGem {
 			return InteractionResult.SUCCESS;
 		});
 
-		UseEntityCallback.EVENT.register((player, level, hand, target, hit) -> {
+		UseEntityCallback.EVENT.register((player, level, hand, hitEntity, hit) -> {
 			if (level.isClientSide() || hand != InteractionHand.MAIN_HAND || !(player instanceof ServerPlayer p)) return InteractionResult.PASS;
+			Entity target = boxed(hitEntity);
 			ItemStack held = p.getMainHandItem();
 			String bm = bmId(held);
 
@@ -313,8 +315,9 @@ public final class ChaosGem {
 			return InteractionResult.PASS;
 		});
 
-		AttackEntityCallback.EVENT.register((player, level, hand, target, hit) -> {
+		AttackEntityCallback.EVENT.register((player, level, hand, hitEntity, hit) -> {
 			if (level.isClientSide() || !(player instanceof ServerPlayer p) || !(level instanceof ServerLevel sl)) return InteractionResult.PASS;
+			Entity target = boxed(hitEntity);
 			if (target instanceof ArmorStand stand && stand.entityTags().contains("bm.cx_has_statue")) {
 				clearStatue(sl, stand);
 				give(p, makePrism());
@@ -322,6 +325,7 @@ public final class ChaosGem {
 			}
 			if (target instanceof Display.ItemDisplay d && d.entityTags().contains("bm.cxdoll")) {
 				boolean gold = d.entityTags().contains("bm.cxgdoll");
+				unbox(sl, d);
 				d.discard();
 				give(p, gold ? makeGoldenDoll() : makeDoll());
 				sl.playSound(null, p.blockPosition(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.7f, 1.3f);
@@ -360,8 +364,8 @@ public final class ChaosGem {
 	}
 
 	public static void setScore(MinecraftServer s, ScoreHolder h, String obj, int v) {
-		ensureObjectives(s);
 		Objective o = s.getScoreboard().getObjective(obj);
+		if (o == null) { ensureObjectives(s); o = s.getScoreboard().getObjective(obj); }
 		if (o != null) s.getScoreboard().getOrCreatePlayerScore(h, o).set(v);
 	}
 
@@ -375,6 +379,12 @@ public final class ChaosGem {
 	public static boolean onWheel(ServerPlayer p) {
 		MinecraftServer s = p.level().getServer();
 		return s != null && score(s, p, "bm.pw64") >= 1;
+	}
+
+	/** earned, on the Rat Pack, or its Reliquary in hand */
+	static boolean owns(ServerPlayer p) {
+		MinecraftServer s = p.level().getServer();
+		return s != null && (score(s, p, "bm.cx_own") >= 1 || onWheel(p) || hasItem(p, "chaos_prism"));
 	}
 
 	public static boolean isOut(ServerPlayer p) { return findOwnPet(p) != null; }
@@ -447,7 +457,7 @@ public final class ChaosGem {
 
 		for (LivingEntity foe : sl.getEntitiesOfClass(LivingEntity.class, AABB.ofSize(center, 8.0, 4.5, 8.0), e -> validFoe(e, p))) {
 			foe.hurtServer(sl, sl.damageSources().indirectMagic(p, p), 24.0f);
-			foe.addEffect(new MobEffectInstance(MobEffects.GLOWING, 100, 0));
+			Foes.glow(foe, 100);
 			foe.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 100, 1));
 		}
 		p.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 120, 1, true, false, true));
@@ -671,7 +681,7 @@ public final class ChaosGem {
 			BossState bs = entry.getValue();
 			Entity e = findEntity(s, entry.getKey());
 			if (!(e instanceof Husk host) || !(host.level() instanceof ServerLevel sl)) {
-				bs.bar.removeAllPlayers(); discardParts(s, bs.parts); it.remove(); continue;
+				bs.bar.removeAllPlayers(); discardParts(s, bs.parts); it.remove(); refund(s, bs); continue;
 			}
 			if (!host.isAlive() || host.isRemoved()) {
 				onBossDefeated(s, sl, host, bs); it.remove(); continue;
@@ -718,6 +728,14 @@ public final class ChaosGem {
 				if (bs.phase == 3) sl.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, host.getX(), host.getY() + 1.2, host.getZ(), 2, 0.5, 0.5, 0.5, 0.02);
 			}
 		}
+	}
+
+	/** 3.5s: the rite ended by nobody (its chunk unloaded, the server stopped): the summoner's catalyst comes back */
+	private static void refund(MinecraftServer s, BossState bs) {
+		ServerPlayer p = s.getPlayerList().getPlayer(bs.summoner);
+		if (p == null || p.getAbilities().instabuild) return;
+		give(p, makeCatalyst());
+		p.sendSystemMessage(Component.literal("The rite broke off before it was finished. Your catalyst is back.").withStyle(x -> x.withColor(COLOR)));
 	}
 
 	private static void onBossPhaseChange(ServerLevel sl, Husk host, BossState bs) {
@@ -1034,9 +1052,10 @@ public final class ChaosGem {
 			discardParts(s, entry.getValue().parts);
 			Entity e = findEntity(s, entry.getKey());
 			if (e != null) e.discard();
+			refund(s, entry.getValue());
 		}
 		BOSSES.clear();
-		for (Crystal c : CRYSTALS) { Entity e = findEntity(s, c.displayId); if (e != null) e.discard(); }
+		for (Crystal c : CRYSTALS) { Entity e = findEntity(s, c.displayId); if (e != null) { if (e.level() instanceof ServerLevel sl) unbox(sl, e); e.discard(); } }
 		CRYSTALS.clear();
 		for (Shard sh : SHARDS) { Entity e = findEntity(s, sh.displayId); if (e != null) e.discard(); }
 		SHARDS.clear();
@@ -1239,28 +1258,40 @@ public final class ChaosGem {
 		}
 	}
 
+	/** What a crash or an unloaded chunk leaves behind. (3.5s: the bodies too - a host whose state was dropped came back with its
+	 *  chunk as a plain wolf called "The Gem of Chaos", or a 400-heart husk standing still; and only these entities are looked
+	 *  at, through Present, not every entity in every world each second.) */
 	private static void sweepOrphanParts(MinecraftServer s) {
-		Set<UUID> validParts = new HashSet<>();
-		for (PetState ps : PETS.values()) validParts.addAll(ps.parts.values());
-		for (BossState bs : BOSSES.values()) validParts.addAll(bs.parts.values());
-		for (ServerLevel sl : s.getAllLevels()) {
-			List<Entity> stray = new ArrayList<>();
-			for (Entity e : sl.getAllEntities()) {
-				if (e.isRemoved()) continue;
-				if (e instanceof Display.ItemDisplay d) {
-					var tg = d.entityTags();
-					if (tg.contains("bm.cxp_part") && !tg.contains("bm.cxp_statue") && !validParts.contains(d.getUUID())) stray.add(d);
-				} else if (e instanceof Interaction inter && inter.entityTags().contains("bm.cxhit")) {
-					if (!(inter.getVehicle() instanceof Wolf w) || !w.isAlive() || !PETS.containsKey(w.getUUID())) stray.add(inter);
-				}
-			}
-			for (Entity d : stray) d.discard();
+		Set<UUID> valid = new HashSet<>();
+		for (PetState ps : PETS.values()) valid.addAll(ps.parts.values());
+		for (BossState bs : BOSSES.values()) valid.addAll(bs.parts.values());
+		for (Crystal c : CRYSTALS) valid.add(c.displayId);
+		for (Shard sh : SHARDS) valid.add(sh.displayId);
+		for (Entity e : watched(HOST_TAG)) if (!PETS.containsKey(e.getUUID())) { if (e instanceof TamableAnimal t) Crew.release(t); e.discard(); }
+		for (Entity e : watched(BOSS_TAG)) if (e.isAlive() && !BOSSES.containsKey(e.getUUID())) e.discard();
+		for (Entity e : watched("bm.cxp_part")) if (!e.entityTags().contains("bm.cxp_statue") && !valid.contains(e.getUUID())) e.discard();
+		for (Entity e : watched("bm.cxcrys")) if (!valid.contains(e.getUUID())) e.discard();
+		for (Entity e : watched("bm.cxshard")) if (!valid.contains(e.getUUID())) e.discard();
+		for (Entity e : watched("bm.cxhit")) if (!(e.getVehicle() instanceof Wolf w) || !PETS.containsKey(w.getUUID())) e.discard();
+		// (dolls placed before 3.5s have no click box yet)
+		for (Entity e : watched("bm.cxdoll")) if (!e.entityTags().contains("bm.cxboxed") && e.level() instanceof ServerLevel sl) box(sl, e, 0.36, 0.6f, 0.75f);
+		for (Entity e : watched("bm.cxbox")) {
+			UUID of = boxOf(e);
+			if (e.tickCount > 100 && (of == null || !(e.level() instanceof ServerLevel sl) || sl.getEntity(of) == null)) e.discard();
+		}
+		// (a figurine whose display case is gone)
+		for (Entity e : watched("bm.cxfig")) {
+			UUID of = boxOf(e);
+			if (e.tickCount > 100 && of != null && e.level() instanceof ServerLevel sl && sl.getEntity(of) == null) e.discard();
 		}
 	}
+
+	private static List<Entity> watched(String tag) { return net.blackmarket.companion.body.Present.watched(tag); }
 
 	private static void tickPets(MinecraftServer s) {
 		if (PETS.isEmpty()) return;
 		boolean dread = isDreadNight(s);
+		List<ServerPlayer> across = new ArrayList<>();
 		var it = PETS.entrySet().iterator();
 		while (it.hasNext()) {
 			var entry = it.next();
@@ -1270,6 +1301,8 @@ public final class ChaosGem {
 				discardParts(s, ps.parts);
 				if (ps.frameId != null) FRAME_PETS.remove(ps.frameId);
 				it.remove();
+				ServerPlayer left = ps.frameId != null ? null : s.getPlayerList().getPlayer(ps.owner);
+				if (left != null && left.isAlive()) sayChaos(left, "(too far away to feel you any more, the Spire folds itself home)");
 				continue;
 			}
 			ps.tick++;
@@ -1305,6 +1338,8 @@ public final class ChaosGem {
 			if (ps.atkAnimTimer > 0) ps.atkAnimTimer--;
 			if (ps.happyTimer > 0) ps.happyTimer--;
 
+			// (3.5s: through a portal with you, as every follower goes; sitting, it stays where it was put)
+			if (ps.tick % 20 == 0 && owner.level() != w.level() && !w.isOrderedToSit()) { across.add(owner); continue; }
 			if (ps.tick % 20 == 0) {
 				// 3.5r: Enforce Heist Den & Raid follower rules (outside vault / missing Raid Contract / multiplayer 1-follower cap)
 				if (owner.level() instanceof ServerLevel osl && osl.dimension().identifier().equals(Identifier.fromNamespaceAndPath("bm", "gutter"))) {
@@ -1413,16 +1448,23 @@ public final class ChaosGem {
 					w.getX(), w.getY() + (w.isOrderedToSit() ? 0.65 : 1.05), w.getZ(), 1, 0.32, 0.32, 0.32, 0.01);
 			}
 		}
+		for (ServerPlayer p : across) {       // (after the walk above: calling it adds to PETS)
+			dismissAllFor(p);
+			summonPet(p);
+		}
 	}
 
-	private static boolean hasPlayingJukeboxNear(ServerLevel sl, BlockPos center, int r) {
-		for (int dx = -r; dx <= r; dx++) {
-			for (int dy = -3; dy <= 3; dy++) {
-				for (int dz = -r; dz <= r; dz++) {
-					if (sl.getBlockEntity(center.offset(dx, dy, dz)) instanceof JukeboxBlockEntity jb && jb.getSongPlayer().isPlaying()) return true;
-				}
+	private static boolean hasPlayingJukeboxNear(ServerLevel sl, BlockPos c, int r) {
+		for (int cx = (c.getX() - r) >> 4; cx <= (c.getX() + r) >> 4; cx++)
+			for (int cz = (c.getZ() - r) >> 4; cz <= (c.getZ() + r) >> 4; cz++) {
+				var ch = sl.getChunkSource().getChunkNow(cx, cz);
+				if (ch == null) continue;
+				for (var be : ch.getBlockEntities().values())
+					if (be instanceof JukeboxBlockEntity jb && jb.getSongPlayer().isPlaying()) {
+						BlockPos q = jb.getBlockPos();
+						if (Math.abs(q.getX() - c.getX()) <= r && Math.abs(q.getY() - c.getY()) <= 3 && Math.abs(q.getZ() - c.getZ()) <= r) return true;
+					}
 			}
-		}
 		return false;
 	}
 
@@ -1519,7 +1561,7 @@ public final class ChaosGem {
 			case 1 -> le.addEffect(new MobEffectInstance(MobEffects.LEVITATION, 22, 1));
 			case 2 -> le.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 80, 1));
 			case 3 -> le.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 80, 1));
-			default -> le.addEffect(new MobEffectInstance(MobEffects.GLOWING, 100, 0));
+			default -> Foes.glow(le, 100);
 		}
 	}
 
@@ -1533,6 +1575,7 @@ public final class ChaosGem {
 		d.addTag("bm.cxcrys");
 		setSyncedDisplayItem(d, "bm:cx_crystal", 7, 0);
 		sl.addFreshEntity(d);
+		box(sl, d, 0.45, 0.9f, 0.9f);
 		CRYSTALS.add(new Crystal(d.getUUID(), owner, hostile, life));
 		sl.sendParticles(DUST_CRIM, pos.x, pos.y, pos.z, 10, 0.25, 0.35, 0.25, 0.02);
 	}
@@ -1544,7 +1587,8 @@ public final class ChaosGem {
 			Crystal c = it.next();
 			Entity e = findEntity(s, c.displayId);
 			if (!(e instanceof Display.ItemDisplay d) || !d.isAlive() || --c.life <= 0) {
-				if (e != null) e.discard(); it.remove(); continue;
+				if (e != null) { if (e.level() instanceof ServerLevel sl) unbox(sl, e); e.discard(); }
+				it.remove(); continue;
 			}
 			if (c.life % 10 == 0 && d.level() instanceof ServerLevel sl) {
 				sl.sendParticles(c.hostile ? DUST_CRIM : DUST_MAG, d.getX(), d.getY(), d.getZ(), 2, 0.15, 0.25, 0.15, 0);
@@ -1558,7 +1602,7 @@ public final class ChaosGem {
 			Crystal c = it.next();
 			Entity e = sl.getEntity(c.displayId);
 			if (!(e instanceof Display.ItemDisplay d) || d.position().distanceToSqr(pos) > radius * radius) continue;
-			Vec3 at = d.position(); d.discard(); it.remove();
+			Vec3 at = d.position(); unbox(sl, d); d.discard(); it.remove();
 			sl.sendParticles(ParticleTypes.EXPLOSION, at.x, at.y, at.z, 1, 0, 0, 0, 0);
 			sl.sendParticles(DUST_CRIM, at.x, at.y, at.z, 28, 1.3, 0.9, 1.3, 0.07);
 			sl.sendParticles(DUST_CYAN, at.x, at.y, at.z, 18, 1.1, 0.7, 1.1, 0.05);
@@ -1567,13 +1611,13 @@ public final class ChaosGem {
 				for (UUID bu : BOSSES.keySet()) {
 					if (sl.getEntity(bu) instanceof Husk boss && boss.isAlive() && boss.distanceToSqr(at) <= 24 * 24) {
 						drawBeam(sl, at, boss.position().add(0, 1.2, 0), DUST_CYAN, 16);
-						boss.hurtServer(sl, sl.damageSources().indirectMagic(p, p), 25.0f);
+						Foes.spark(boss, sl, p, 25.0f);
 						p.sendOverlayMessage(Component.literal("✦ Crystal Shatter — 25 stagger damage to Chaos! ✦").withStyle(s -> s.withColor(0x60F0FF).withBold(true)));
 					}
 				}
 			} else {
 				for (LivingEntity foe : sl.getEntitiesOfClass(LivingEntity.class, AABB.ofSize(at, 7, 5, 7), x -> validFoe(x, p))) {
-					foe.hurtServer(sl, sl.damageSources().indirectMagic(p, p), 14.0f);
+					Foes.spark(foe, sl, p, 14.0f);
 				}
 			}
 		}
@@ -1634,7 +1678,7 @@ public final class ChaosGem {
 				owner.addEffect(new MobEffectInstance(MobEffects.SPEED, 200, 0, true, false, true));
 				for (LivingEntity foe : sl.getEntitiesOfClass(LivingEntity.class, owner.getBoundingBox().inflate(12), x -> validFoe(x, owner))) {
 					foe.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 140, 1));
-					foe.addEffect(new MobEffectInstance(MobEffects.GLOWING, 140, 0));
+					Foes.glow(foe, 140);
 				}
 				sl.sendParticles(DUST_CRIM, w.getX(), w.getY() + 1.3, w.getZ(), 22, 0.6, 0.5, 0.6, 0.05);
 				playChaosChime(sl, w.position(), 0.78f);
@@ -1676,7 +1720,7 @@ public final class ChaosGem {
 			setScore(s, w, "bm.cx_ch", Math.min(100, score(s, w, "bm.cx_ch") + 20));
 			for (LivingEntity foe : sl.getEntitiesOfClass(LivingEntity.class, owner.getBoundingBox().inflate(10), x -> validFoe(x, owner))) {
 				foe.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 100, 0));
-				foe.addEffect(new MobEffectInstance(MobEffects.GLOWING, 100, 0));
+				Foes.glow(foe, 100);
 			}
 			drawBeam(sl, w.position().add(0, 1.3, 0), sovereign.position().add(0, 1.4, 0), DUST_CRIM, 12);
 			sl.sendParticles(DUST_MAG, sovereign.getX(), sovereign.getY() + 1.3, sovereign.getZ(), 16, 0.5, 0.5, 0.5, 0.03);
@@ -1766,7 +1810,7 @@ public final class ChaosGem {
 		playChaosChime(sl, center, 1.4f);
 		for (LivingEntity f : sl.getEntitiesOfClass(LivingEntity.class, AABB.ofSize(center, 9, 6, 9), x -> validFoe(x, owner))) {
 			f.hurtServer(sl, sl.damageSources().indirectMagic(owner, owner), 28.0f);
-			f.addEffect(new MobEffectInstance(MobEffects.GLOWING, 100, 0));
+			Foes.glow(f, 100);
 		}
 		owner.sendOverlayMessage(Component.literal("✦ DUO ULTIMATE: PRISMATIC SINGULARITY! ✦").withStyle(st -> st.withColor(0xFF70E0).withBold(true)));
 	}
@@ -1834,7 +1878,7 @@ public final class ChaosGem {
 	public static void transmute(ServerPlayer p) {
 		MinecraftServer s = p.level().getServer();
 		if (s == null || !(p.level() instanceof ServerLevel sl)) return;
-		int day = (int) (sl.getGameTime() / 24000L);
+		int day = (int) (sl.getDefaultClockTime() / 24000L);     // (the day everything else counts by: sleeping brings the next one)
 		if (score(s, p, "bm.cx_tday") != day) { setScore(s, p, "bm.cx_tday", day); setScore(s, p, "bm.cx_tcnt", 0); }
 		int used = score(s, p, "bm.cx_tcnt");
 		if (used >= 3) { sayChaos(p, "(its core dims — Chaos Transmutation is spent for today, 3/3)"); return; }
@@ -1842,6 +1886,12 @@ public final class ChaosGem {
 		if (input.isEmpty() || bmId(input) != null) input = p.getMainHandItem();
 		if (input.isEmpty() || bmId(input) != null) {
 			sayChaos(p, "(hold any regular item in your offhand or hand to transmute — " + (3 - used) + "/3 left)");
+			return;
+		}
+		var box = input.get(DataComponents.CONTAINER);
+		var bundle = input.get(DataComponents.BUNDLE_CONTENTS);
+		if ((box != null && box.nonEmptyItems().iterator().hasNext()) || (bundle != null && !bundle.isEmpty())) {
+			sayChaos(p, "(it won't touch that while there are things inside)");
 			return;
 		}
 		input.shrink(1);
@@ -1913,7 +1963,7 @@ public final class ChaosGem {
 	private static void toggleArmorStandStatue(ServerPlayer p, ArmorStand stand, ItemStack held) {
 		if (!(p.level() instanceof ServerLevel sl)) return;
 		if (stand.entityTags().contains("bm.cx_has_statue")) {
-			clearStatue(sl, stand); sayChaos(p, "(removed The Gem of Chaos display statue)"); return;
+			clearStatue(sl, stand); give(p, makePrism()); sayChaos(p, "(the statue comes down, and its Reliquary is back with you)"); return;
 		}
 		stand.addTag("bm.cx_has_statue"); stand.setInvisible(true);
 		MinecraftServer s = sl.getServer();
@@ -1949,10 +1999,16 @@ public final class ChaosGem {
 	private static void placeDisplayCaseFigurine(ServerPlayer p, Entity caseEntity, ItemStack held) {
 		if (!(p.level() instanceof ServerLevel sl)) return;
 		Vec3 at = caseEntity.position().add(0, 0.45, 0);
+		var there = sl.getEntitiesOfClass(Display.ItemDisplay.class, new AABB(at, at).inflate(0.4), e -> e.entityTags().contains("bm.cxfig"));
+		if (!there.isEmpty()) {          // (3.5s: a second click takes it off - they used to pile up, and never came out)
+			there.forEach(Entity::discard);
+			sayChaos(p, "(the figurine is out of the case)");
+			return;
+		}
 		Display.ItemDisplay fig = createEntity(sl, "minecraft:item_display");
 		if (fig == null) return;
 		fig.setPos(at.x, at.y, at.z); fig.setItemTransform(ItemDisplayContext.FIXED);
-		fig.addTag("bm.dcmspin"); fig.addTag("bm.cxfig");
+		fig.addTag("bm.dcmspin"); fig.addTag("bm.cxfig"); fig.addTag("bm.cxof_" + caseEntity.getUUID());
 		setSyncedDisplayItem(fig, "bm:cx_figurine", 0, 0);
 		var tr = new com.mojang.math.Transformation(new org.joml.Vector3f(), new org.joml.Quaternionf(), new org.joml.Vector3f(0.45f, 0.45f, 0.45f), new org.joml.Quaternionf());
 		((net.blackmarket.companion.mixin.DisplayAccess) fig).bm$setTransformation(tr);
@@ -1972,6 +2028,7 @@ public final class ChaosGem {
 		var tr = new com.mojang.math.Transformation(new org.joml.Vector3f(), new org.joml.Quaternionf(), new org.joml.Vector3f(0.60f, 0.60f, 0.60f), new org.joml.Quaternionf());
 		((net.blackmarket.companion.mixin.DisplayAccess) d).bm$setTransformation(tr);
 		sl.addFreshEntity(d);
+		box(sl, d, 0.36, 0.6f, 0.75f);
 	}
 
 	private static void cycleDollForm(ServerPlayer p, Display.ItemDisplay d) {
@@ -2108,6 +2165,10 @@ public final class ChaosGem {
 	/** Handles trigger codes 99650..99679 cleanly without chat spam. Returns true if handled. */
 	public static boolean handleAction(MinecraftServer s, ServerPlayer p, int code) {
 		if (code < CODE_MIN || code > CODE_MAX) return false;
+		if (!owns(p)) {              // (3.5s: a typed /trigger could call it, and even keep it, without ever beating it)
+			p.sendOverlayMessage(Component.literal("The Gem of Chaos doesn't answer to you yet.").withStyle(x -> x.withColor(COLOR)));
+			return true;
+		}
 		switch (code) {
 			case CODE_TOGGLE -> {
 				if (isOut(p)) dismissPet(p, findOwnPet(p), true);
@@ -2290,12 +2351,35 @@ public final class ChaosGem {
 
 	private static double randOff(double r) { return (ThreadLocalRandom.current().nextDouble() * 2 - 1) * r; }
 
-	private static boolean validFoe(LivingEntity e, ServerPlayer owner) {
-		if (e == null || !e.isAlive() || e == owner || e.isInvulnerable()) return false;
-		if (e instanceof Player) return false;
-		if (Followers.isPackFollower(e)) return false;
-		for (String t : e.entityTags()) if (t.equals("bm.npc") || t.equals("bm.named") || t.equals("bm.ffpet") || t.equals("bm.stalker")) return false;
-		return e instanceof net.minecraft.world.entity.monster.Enemy || e.entityTags().contains(BOSS_TAG)
-			|| (e instanceof Mob m && m.getTarget() == owner);
+	private static boolean validFoe(LivingEntity e, ServerPlayer owner) { return Foes.caught(e, owner); }
+
+	// ================================================================ CLICK BOXES (3.5s)
+	/** No client can click a display: a placed doll could never be picked up, or a crystal hit. Each gets an interaction where it
+	 *  stands, tagged with the display it's for; a box whose display has gone is swept. */
+	private static void box(ServerLevel sl, Entity of, double down, float w, float h) {
+		Interaction b = createEntity(sl, "minecraft:interaction");
+		if (b == null) return;
+		b.setPos(of.getX(), of.getY() - down, of.getZ());
+		b.setWidth(w); b.setHeight(h); b.setResponse(true);
+		b.addTag("bm.cxbox"); b.addTag("bm.cxof_" + of.getUUID());
+		of.addTag("bm.cxboxed");
+		sl.addFreshEntity(b);
+	}
+
+	private static UUID boxOf(Entity b) {
+		for (String t : b.entityTags()) if (t.startsWith("bm.cxof_")) try { return UUID.fromString(t.substring(8)); } catch (IllegalArgumentException e) { return null; }
+		return null;
+	}
+
+	/** the display a click box stands for; anything else is itself */
+	private static Entity boxed(Entity hit) {
+		if (!(hit instanceof Interaction) || !hit.entityTags().contains("bm.cxbox") || !(hit.level() instanceof ServerLevel sl)) return hit;
+		UUID id = boxOf(hit);
+		Entity of = id == null ? null : sl.getEntity(id);
+		return of == null ? hit : of;
+	}
+
+	private static void unbox(ServerLevel sl, Entity of) {
+		for (Interaction b : sl.getEntitiesOfClass(Interaction.class, of.getBoundingBox().inflate(2), x -> of.getUUID().equals(boxOf(x)))) b.discard();
 	}
 }

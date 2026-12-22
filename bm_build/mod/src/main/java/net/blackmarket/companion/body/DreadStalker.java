@@ -28,6 +28,7 @@ public final class DreadStalker {
 	private DreadStalker() {}
 
 	public static void init() {
+		Present.watch("bm.stalker", "bm.stkpart");
 		// 1. Creative-only kill on punch (Survival remains unkillable via Resistance 10)
 		AttackEntityCallback.EVENT.register((player, level, hand, target, hit) -> {
 			if (level.isClientSide() || !(player instanceof ServerPlayer p) || !(level instanceof ServerLevel sl)) return InteractionResult.PASS;
@@ -47,22 +48,12 @@ public final class DreadStalker {
 			return InteractionResult.PASS;
 		});
 
-		// 2. Hardcoded daytime / non-Dread-Night sweep (every second across all loaded chunks)
+		// 2. Hardcoded daytime / non-Dread-Night sweep (every second, over the ones Present follows)
 		ServerTickEvents.END_SERVER_TICK.register(s -> {
 			if (s.getTickCount() % 20 != 0) return;
 			if (isDreadNight(s)) return;
-			for (ServerLevel sl : s.getAllLevels()) {
-				List<Entity> stalkers = new ArrayList<>();
-				List<Entity> parts = new ArrayList<>();
-				for (Entity e : sl.getAllEntities()) {
-					if (e.isRemoved()) continue;
-					var tags = e.entityTags();
-					if (tags.contains("bm.stalker")) stalkers.add(e);
-					else if (tags.contains("bm.stkpart")) parts.add(e);
-				}
-				for (Entity st : stalkers) vanish(sl, st);
-				for (Entity pt : parts) if (!pt.isRemoved()) pt.discard();
-			}
+			for (Entity st : Present.watched("bm.stalker")) if (st.level() instanceof ServerLevel sl) vanish(sl, st);
+			for (Entity pt : Present.watched("bm.stkpart")) pt.discard();
 		});
 	}
 

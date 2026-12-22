@@ -48,7 +48,7 @@ public final class ClientBodies {
 		}
 	}
 
-	public static void clear() { BY_HOST.clear(); MEMBERS.clear(); WEAR.clear(); HIDE.clear(); LAST_OFF.clear(); LAST_ANCHOR.clear(); LAST_TURN.clear(); TRUTH.clear(); DRAWN.clear(); }
+	public static void clear() { BY_HOST.clear(); MEMBERS.clear(); WEAR.clear(); HIDE.clear(); LAST_OFF.clear(); LAST_ANCHOR.clear(); LAST_TURN.clear(); }
 
 	/**
 	 * THE CHAMPIONS' REGALIA, KEPT ON. A Champion's medal and regalia are displays of their own that copy their bone (the
@@ -130,12 +130,10 @@ public final class ClientBodies {
 	static final Map<Integer, Vec3> LAST_OFF = new HashMap<>();
 	static final Map<Integer, Integer> LAST_ANCHOR = new HashMap<>();
 	static final Map<Integer, float[]> LAST_TURN = new HashMap<>();
-	static final Map<Integer, Vec3> TRUTH = new HashMap<>(), DRAWN = new HashMap<>();
 	static void glue(ClientLevel level) {
 		Map<Integer, Vec3> seen = new HashMap<>();
 		Map<Integer, Integer> anchors = new HashMap<>();
 		Map<Integer, float[]> turns = new HashMap<>();
-		Map<Integer, Vec3> truths = new HashMap<>(), drawn = new HashMap<>();
 		double worst = 0;
 		for (Ref r : BY_HOST.values()) {
 			Entity host = level.getEntity(r.host);
@@ -155,7 +153,6 @@ public final class ClientBodies {
 				//  or rotation-only packets reading a stale interpolated position on sit/stand/hover transitions.)
 				Vec3 goal = d.getPositionCodec().getBase();
 				if (goal.equals(Vec3.ZERO) && d.position().lengthSqr() > 1) goal = d.position();
-				truths.put(pid, goal);
 				Vec3 off = goal.subtract(hostGoal);
 				if (off.lengthSqr() > 32 * 32) continue;                 // (a part sent far off - a throw, a fade: its own way)
 				boolean sameAnchor = Integer.valueOf(anchorId).equals(LAST_ANCHOR.get(pid));
@@ -163,7 +160,6 @@ public final class ClientBodies {
 				Vec3 at = hostNow.add(off), from = sameAnchor ? hostOld.add(was) : at;
 				if (DEBUG) worst = Math.max(worst, at.distanceTo(d.position()));
 				d.setPosRaw(at.x, at.y, at.z);
-				drawn.put(pid, at);
 				d.xo = from.x; d.yo = from.y; d.zo = from.z;
 				d.xOld = from.x; d.yOld = from.y; d.zOld = from.z;
 				seen.put(pid, off);
@@ -185,8 +181,6 @@ public final class ClientBodies {
 		LAST_OFF.clear(); LAST_OFF.putAll(seen);
 		LAST_ANCHOR.clear(); LAST_ANCHOR.putAll(anchors);
 		LAST_TURN.clear(); LAST_TURN.putAll(turns);
-		TRUTH.clear(); TRUTH.putAll(truths);
-		DRAWN.clear(); DRAWN.putAll(drawn);
 		if (DEBUG && worst > 0.05) org.slf4j.LoggerFactory.getLogger("bmcompanion").info("glue: a part was {} off its place on the body", String.format("%.3f", worst));
 	}
 }
