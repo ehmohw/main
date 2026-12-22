@@ -151,8 +151,9 @@ public final class Crew {
 				}
 				if (foc != null && f.getTarget() != null && f.getTarget().getUUID().equals(foc.who())) t.putBoolean("ord", true);
 				net.blackmarket.companion.life.Roster.F rf = net.blackmarket.companion.life.Roster.of(f);
-				if (rf != null) {
-					var memo = net.blackmarket.companion.life.Bonds.peek(p.getUUID(), rf.key);
+				String bkey = rf != null ? rf.key : i.key();
+				var memo = net.blackmarket.companion.life.Bonds.peek(p.getUUID(), bkey);
+				if (rf != null || (memo != null && memo.pts > 0)) {
 					int pts = memo == null ? 0 : memo.pts;
 					t.putInt("blv", net.blackmarket.companion.life.Roster.bondLevel(pts));
 					t.putInt("bmax", net.blackmarket.companion.life.Roster.bondMaxLevel());

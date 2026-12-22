@@ -275,6 +275,7 @@ public final class ChaosGem {
 				}
 				if (p.isShiftKeyDown()) {
 					if ("chaos_prism".equals(bm)) openWardrobe(p);
+					else if (!held.isEmpty() && tryGift(p, clickedChaos, ps, held)) return InteractionResult.SUCCESS;
 					else petChaos(p, clickedChaos, ps);
 				} else if (!held.isEmpty() && tryGift(p, clickedChaos, ps, held)) {
 					return InteractionResult.SUCCESS;
@@ -998,25 +999,37 @@ public final class ChaosGem {
 
 	private static boolean tryGift(ServerPlayer p, Wolf w, PetState ps, ItemStack held) {
 		if (!(w.level() instanceof ServerLevel sl)) return false;
-		if (held.is(Items.AMETHYST_SHARD) || held.is(Items.ECHO_SHARD) || held.is(Items.DIAMOND)) {
-			if (!p.getAbilities().instabuild) held.shrink(1);
-			w.heal(20f);
-			if (ps != null) { ps.eye = "happy"; ps.eyeTimer = 70; ps.happyTimer = 45; ps.lastSyncedState = -1; }
-			sl.sendParticles(ParticleTypes.HEART, w.getX(), w.getY() + 1.35, w.getZ(), 8, 0.4, 0.3, 0.4, 0.02);
-			playChaosChime(sl, w.position(), 1.55f);
-			sayChaos(p, "(the Spire draws the crystal's luster into its rift core)");
+		String id = BuiltInRegistries.ITEM.getKey(held.getItem()).toString();
+		if (!Touch.isMineralOrOre(id)) return false;
+		String itemName = held.getHoverName().getString();
+		long day = sl.getDefaultClockTime() / 24000L;
+		Bonds.Memo m = Bonds.of(p.getUUID(), "chaos");
+		if (m.lastFedDay == day) {
+			playChaosChime(sl, w.position(), 0.95f);
+			sayChaos(p, "(its obsidian core hums contentedly — already fed minerals today)");
+			p.sendOverlayMessage(Component.literal("Already fed The Gem of Chaos minerals today (1 meal per in-game day).").withStyle(s -> s.withColor(0xAAAAAA)));
 			return true;
 		}
-		if (held.is(Items.OBSIDIAN) || held.is(Items.CRYING_OBSIDIAN)) {
-			if (!p.getAbilities().instabuild) held.shrink(1);
-			w.heal(12f);
-			if (ps != null) { ps.eye = "calm"; ps.eyeTimer = 50; ps.lastSyncedState = -1; }
-			sl.sendParticles(DUST_MAG, w.getX(), w.getY() + 1.1, w.getZ(), 14, 0.35, 0.35, 0.35, 0.03);
-			playChaosChime(sl, w.position(), 1.25f);
-			sayChaos(p, "(dark volcanic glass — it absorbs the shard with a deep hum)");
-			return true;
-		}
-		return false;
+		if (!p.getAbilities().instabuild) held.shrink(1);
+		m.lastFedDay = day;
+		boolean fav = Touch.isPreciousMineral(id) || held.is(Items.OBSIDIAN) || held.is(Items.CRYING_OBSIDIAN);
+		int xp = fav ? 14 : 8;
+		w.heal(fav ? 18f : 10f);
+		m.gifts.merge(id, fav ? 3 : 1, Integer::sum);
+		if (ps != null) { ps.eye = "happy"; ps.eyeTimer = 70; ps.happyTimer = 45; ps.lastSyncedState = -1; }
+		sl.sendParticles(fav ? ParticleTypes.HEART : DUST_MAG, w.getX(), w.getY() + 1.3, w.getZ(), fav ? 8 : 14, 0.35, 0.3, 0.35, 0.03);
+		if (fav) sl.sendParticles(ParticleTypes.END_ROD, w.getX(), w.getY() + 1.3, w.getZ(), 6, 0.35, 0.3, 0.35, 0.02);
+		playChaosChime(sl, w.position(), fav ? 1.55f : 1.25f);
+		sayChaos(p, fav
+			? "(the Spire draws the " + itemName + "'s luster into its rift core with a resonant chord)"
+			: "(the Spire absorbs the " + itemName + " with a deep, pleased hum)");
+		String lvUp = Bonds.gain(p.getUUID(), "chaos", xp);
+		Bonds.touch();
+		p.sendOverlayMessage(Component.literal(lvUp != null
+			? "✦ Bond Up! The Gem of Chaos is now " + lvUp + "! (+" + xp + " Bond XP) ✦"
+			: "✦ Fed The Gem of Chaos " + itemName + "! (+" + xp + " Bond XP) ✦")
+			.withStyle(s -> s.withColor(fav ? 0xFFE066 : COLOR).withBold(fav || lvUp != null)));
+		return true;
 	}
 
 	// ================================================================ 5-PART GOTHIC SPIRE RIG & SYNCED CLIENT ANIMATION DATA

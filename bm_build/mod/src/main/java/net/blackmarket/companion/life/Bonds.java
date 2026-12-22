@@ -26,6 +26,7 @@ public final class Bonds {
 		public long met = -1;                  // (the world's day you met, as the mod first saw you together)
 		public long lastDay = -1;              // (the day its anniversary line was last said)
 		public long lastFedDay = -1;           // (3.5o: in-game day last fed — 1 meal per in-game day)
+		public long lastGiftDay = -1;          // (3.5q: in-game day last gifted — 1 themed gift per in-game day)
 		public boolean foundFavFood;           // (3.5o: whether player has discovered its favorite food)
 		public int pets;
 		public Map<String, Integer> gifts = new HashMap<>();      // item -> how much it liked them all (love 3, like 1)

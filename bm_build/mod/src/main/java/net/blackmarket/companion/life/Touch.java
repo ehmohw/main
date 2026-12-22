@@ -1,5 +1,6 @@
 package net.blackmarket.companion.life;
 
+import net.blackmarket.companion.body.Crew;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
@@ -51,14 +52,38 @@ final class Touch {
 			if (level.isClientSide() || hand != InteractionHand.MAIN_HAND || !player.isShiftKeyDown() || !(player instanceof ServerPlayer p) || !Roster.ready()) return InteractionResult.PASS;
 			Entity e = target instanceof Interaction && target.getVehicle() != null ? target.getVehicle() : target;
 			if (!(e instanceof TamableAnimal f) || f.getOwner() != p) return InteractionResult.PASS;
+			// ChaosGem handles its own Sneak+Right-Click (wardrobe/mineral feed/pet)
+			if (f.entityTags().contains(ChaosGem.HOST_TAG)) return InteractionResult.PASS;
 			Life.S st = Life.state(f);
-			if (st == null) return InteractionResult.PASS;
-			st.owner = p;
 			ItemStack held = p.getMainHandItem();
+			if (st == null) {
+				// 3.5q: Support mineral feeding & themed daily gifts for non-roster pack followers (Mimic, Cairn, Knight, Stalker, Wilfrey, Dryad, etc.)
+				Crew.Info ci = Crew.info(f);
+				if (ci == null || held.isEmpty()) return InteractionResult.PASS;
+				return tryNonRosterTreatOrGift(p, f, ci, held) ? InteractionResult.SUCCESS : InteractionResult.PASS;
+			}
+			st.owner = p;
 			if (held.isEmpty()) { pet(st, p); return InteractionResult.SUCCESS; }
+			String id = BuiltInRegistries.ITEM.getKey(held.getItem()).toString();
+			// 3.5q: Mineral / Ore feeding for Gem of Creativity (and mineral eaters) — 1x/day via lastFedDay
+			if (MINERAL_FEEDERS.contains(st.r.key) && isMineralOrOre(id)) {
+				feedMineral(st, p, held, id);
+				return InteractionResult.SUCCESS;
+			}
+			// 3.5q: Undead/villainous followers accept mob drops (including rotten_flesh / spider_eye!) as daily themed gifts BEFORE food rejection!
+			if (UNDEAD_VILLAIN.contains(st.r.key) && isMobDrop(id)) {
+				themedGift(st, p, held, id, "mobdrop");
+				return InteractionResult.SUCCESS;
+			}
 			// 3.5o: Daily Feeding System — any edible food feeds 1x per in-game day (favorite = bonus XP, disliked = refused)
 			if (held.has(DataComponents.FOOD)) {
 				feed(st, p, held);
+				return InteractionResult.SUCCESS;
+			}
+			// 3.5q: Themed Daily Gifts (flowers/gems for female followers, armor/tool repair for warriors, or roster loves/likes/hates) — 1x/day
+			String theme = matchTheme(st.r.key, held, id);
+			if (theme != null) {
+				themedGift(st, p, held, id, theme);
 				return InteractionResult.SUCCESS;
 			}
 			String what = taste(st.r, held);
@@ -98,22 +123,417 @@ final class Touch {
 	static void gift(Life.S st, ServerPlayer p, ItemStack held, String what) {
 		if (Life.now - st.lastGesture < 10) return;
 		if (st.scene != null) Life.end(st);
+		long day = p.level().getDefaultClockTime() / 24000L;
+		Bonds.Memo m = Bonds.of(p.getUUID(), st.r.key);
 		String name = held.getHoverName().getString();
 		String id = BuiltInRegistries.ITEM.getKey(held.getItem()).toString();
 		st.lookId = p.getId(); st.lookUntil = Life.now + 60;
+		if ("hate".equals(what)) {
+			Life.say(st, what, Map.of("item", name), true);
+			if (!st.f.isOrderedToSit() && !st.f.isInSittingPose()) Life.gesture(st.f, "shake", 24, p.getId());
+			Life.face(st.f, st.r, "angry", 60);
+			return;
+		}
+		if (m.lastGiftDay == day) {
+			Life.face(st.f, st.r, "happy", 40);
+			if (!st.f.isOrderedToSit() && !st.f.isInSittingPose()) Life.gesture(st.f, "nod", 20, p.getId());
+			Life.sayText(st, alreadyGiftedLine(st.r, name));
+			p.sendOverlayMessage(Component.literal("Already gifted " + st.r.name + " today (1 gift per in-game day).").withStyle(s -> s.withColor(0xAAAAAA)));
+			return;
+		}
 		Life.say(st, what, Map.of("item", name), true);
-		Bonds.Memo m = Bonds.of(p.getUUID(), st.r.key);
 		switch (what) {
-			case "love" -> { Life.gesture(st.f, "cheer", 30, p.getId()); Life.face(st.f, st.r, "love", 80); Life.particles(st.f, "minecraft:heart", 7); }
-			case "like" -> { Life.gesture(st.f, st.r.animal() ? "wag" : "nod", 24, p.getId()); Life.face(st.f, st.r, "happy", 60); Life.particles(st.f, "minecraft:heart", 3); }
-			case "hate" -> { Life.gesture(st.f, "shake", 24, p.getId()); Life.face(st.f, st.r, "angry", 60); return; }   // (it won't take it)
-			default -> { Life.gesture(st.f, "tilt", 20, p.getId()); Life.face(st.f, st.r, "happy", 30); }
+			case "love" -> { if (!st.f.isOrderedToSit() && !st.f.isInSittingPose()) Life.gesture(st.f, "cheer", 30, p.getId()); Life.face(st.f, st.r, "love", 80); Life.particles(st.f, "minecraft:heart", 7); }
+			case "like" -> { if (!st.f.isOrderedToSit() && !st.f.isInSittingPose()) Life.gesture(st.f, st.r.animal() ? "wag" : "nod", 24, p.getId()); Life.face(st.f, st.r, "happy", 60); Life.particles(st.f, "minecraft:heart", 3); }
+			default -> { if (!st.f.isOrderedToSit() && !st.f.isInSittingPose()) Life.gesture(st.f, "tilt", 20, p.getId()); Life.face(st.f, st.r, "happy", 30); }
 		}
 		if (!p.getAbilities().instabuild) held.shrink(1);
+		m.lastGiftDay = day;
 		int score = what.equals("love") ? 3 : what.equals("like") ? 1 : 0;
+		int xp = what.equals("love") ? 10 : what.equals("like") ? 6 : 3;
 		if (score > 0) m.gifts.merge(id, score, Integer::sum);
-		if (Life.now - m.lastGiftGain > 1200) { m.lastGiftGain = Life.now; Memory.gain(st, score + 1); }
+		Memory.gain(st, xp);
+		p.sendOverlayMessage(Component.literal("✦ Gifted " + st.r.name + " " + name + "! (+" + xp + " Bond XP) ✦").withStyle(s -> s.withColor(0x90E890)));
 		Bonds.touch();
+	}
+
+	// ================================================================ 3.5q MINERAL FEEDING & THEMED DAILY GIFTS (1/DAY)
+	static final Set<String> MINERAL_FEEDERS = Set.of("gem", "chaos", "mimic", "cairn", "ferro", "talus");
+	static final Set<String> FEMALE_FOLLOWERS = Set.of("emma", "celi", "ava", "pearlq", "nia", "gdoodle", "pxemma", "dryad");
+	static final Set<String> UNDEAD_VILLAIN = Set.of(
+		"demo", "apo", "omega", "sovereign", "bones", "ashur",
+		"stalker", "wil", "vexis", "lantern", "mireling", "ratking", "count", "spawner"
+	);
+	static final Set<String> WARRIOR_FOLLOWERS = Set.of(
+		"leo", "tul", "celi", "lightbringer", "sovereign", "kw", "bloo", "demo", "omega", "ashur", "cecil",
+		"pxleo", "knight", "ferro", "zib"
+	);
+
+	private static final Set<String> PRECIOUS_MINERALS = Set.of(
+		"minecraft:diamond", "minecraft:emerald", "minecraft:amethyst_shard", "minecraft:amethyst_cluster",
+		"minecraft:echo_shard", "minecraft:netherite_scrap", "minecraft:netherite_ingot", "minecraft:ancient_debris",
+		"minecraft:gold_ingot", "minecraft:raw_gold", "minecraft:lapis_lazuli", "minecraft:quartz",
+		"minecraft:prismarine_crystals", "minecraft:heart_of_the_sea", "minecraft:nether_star"
+	);
+
+	private static final Set<String> COMMON_MINERALS = Set.of(
+		"minecraft:coal", "minecraft:charcoal", "minecraft:iron_ingot", "minecraft:raw_iron", "minecraft:iron_nugget",
+		"minecraft:gold_nugget", "minecraft:copper_ingot", "minecraft:raw_copper", "minecraft:redstone",
+		"minecraft:flint", "minecraft:glowstone_dust", "minecraft:prismarine_shard", "minecraft:obsidian",
+		"minecraft:crying_obsidian", "minecraft:calcite", "minecraft:budding_amethyst", "minecraft:amethyst_block"
+	);
+
+	private static final Set<String> GEMS = Set.of(
+		"minecraft:diamond", "minecraft:emerald", "minecraft:amethyst_shard", "minecraft:lapis_lazuli",
+		"minecraft:prismarine_crystals", "minecraft:quartz", "minecraft:echo_shard", "minecraft:heart_of_the_sea",
+		"minecraft:nether_star", "minecraft:gold_ingot"
+	);
+
+	private static final Set<String> RARE_MOB_DROPS = Set.of(
+		"minecraft:blaze_rod", "minecraft:blaze_powder", "minecraft:ender_pearl", "minecraft:ghast_tear",
+		"minecraft:phantom_membrane", "minecraft:wither_skeleton_skull", "minecraft:skeleton_skull",
+		"minecraft:zombie_head", "minecraft:creeper_head", "minecraft:wither_rose", "minecraft:breeze_rod",
+		"minecraft:shulker_shell", "minecraft:nether_star", "minecraft:echo_shard", "minecraft:sculk_catalyst"
+	);
+
+	private static final Set<String> COMMON_MOB_DROPS = Set.of(
+		"minecraft:rotten_flesh", "minecraft:bone", "minecraft:spider_eye", "minecraft:fermented_spider_eye",
+		"minecraft:gunpowder", "minecraft:string", "minecraft:slime_ball", "minecraft:magma_cream",
+		"minecraft:ink_sac", "minecraft:glow_ink_sac"
+	);
+
+	private static final Set<String> LEO_FAV_REPAIR = Set.of(
+		"minecraft:iron_ingot", "minecraft:leather", "minecraft:blue_dye"
+	);
+
+	private static final Set<String> WARRIOR_REPAIR = Set.of(
+		"minecraft:iron_ingot", "minecraft:leather", "minecraft:blue_dye", "minecraft:light_blue_dye",
+		"minecraft:cyan_dye", "minecraft:lapis_lazuli", "minecraft:gold_ingot", "minecraft:copper_ingot",
+		"minecraft:netherite_ingot", "minecraft:netherite_scrap", "minecraft:diamond", "minecraft:flint",
+		"minecraft:chain", "minecraft:iron_nugget", "minecraft:string", "minecraft:phantom_membrane",
+		"minecraft:obsidian"
+	);
+
+	static boolean isMineralOrOre(String id) {
+		return PRECIOUS_MINERALS.contains(id) || COMMON_MINERALS.contains(id) || id.endsWith("_ore") || id.endsWith("_ingot");
+	}
+
+	static boolean isPreciousMineral(String id) {
+		return PRECIOUS_MINERALS.contains(id) || id.contains("diamond_ore") || id.contains("emerald_ore") || id.contains("gold_ore");
+	}
+
+	static boolean isFlower(ItemStack held, String id) {
+		return held.is(ItemTags.BEE_FOOD)
+			|| id.equals("minecraft:spore_blossom") || id.equals("minecraft:flowering_azalea")
+			|| id.equals("minecraft:pink_petals") || id.equals("minecraft:cherry_sapling")
+			|| id.equals("minecraft:wither_rose") || id.equals("minecraft:wildflowers")
+			|| id.endsWith("_tulip") || id.endsWith("_eyeblossom");
+	}
+
+	static boolean isMobDrop(String id) {
+		return RARE_MOB_DROPS.contains(id) || COMMON_MOB_DROPS.contains(id);
+	}
+
+	private static String matchTheme(String key, ItemStack held, String id) {
+		// Leo & warriors first for signature repair items (iron_ingot / leather / blue_dye)
+		if (WARRIOR_FOLLOWERS.contains(key) && WARRIOR_REPAIR.contains(id)) {
+			// Female warriors (e.g. Celi) receiving gems -> female gem gift; iron/leather/blue_dye -> warrior repair
+			if (FEMALE_FOLLOWERS.contains(key) && GEMS.contains(id)) return "gem";
+			return "warrior";
+		}
+		if (FEMALE_FOLLOWERS.contains(key)) {
+			if (isFlower(held, id)) return "flower";
+			if (GEMS.contains(id)) return "gem";
+		}
+		if (UNDEAD_VILLAIN.contains(key) && isMobDrop(id)) return "mobdrop";
+		return null;
+	}
+
+	/** 3.5q: Feed minerals/ores to Roster mineral eaters (The Gem of Creativity) — 1x/day via lastFedDay */
+	private static void feedMineral(Life.S st, ServerPlayer p, ItemStack held, String id) {
+		if (Life.now - st.lastGesture < 10) return;
+		if (st.scene != null) Life.end(st);
+		long day = p.level().getDefaultClockTime() / 24000L;
+		Bonds.Memo m = Bonds.of(p.getUUID(), st.r.key);
+		String itemName = held.getHoverName().getString();
+		st.lookId = p.getId(); st.lookUntil = Life.now + 60;
+		if (m.lastFedDay == day) {
+			Life.face(st.f, st.r, "happy", 40);
+			Life.sayText(st, "(the Gem hums contentedly, already full of minerals today: -_-)");
+			p.sendOverlayMessage(Component.literal("Already fed " + st.r.name + " today (1 meal per in-game day).").withStyle(s -> s.withColor(0xAAAAAA)));
+			return;
+		}
+		if (!p.getAbilities().instabuild) held.shrink(1);
+		m.lastFedDay = day;
+		boolean precious = isPreciousMineral(id);
+		int xp = precious ? 14 : 8;
+		st.f.heal(precious ? 8.0f : 5.0f);
+		m.gifts.merge(id, precious ? 3 : 1, Integer::sum);
+		Life.face(st.f, st.r, precious ? "love" : "happy", 80);
+		if (!st.f.isOrderedToSit() && !st.f.isInSittingPose()) Life.gesture(st.f, precious ? "cheer" : "hop", 28, p.getId());
+		Life.particles(st.f, precious ? "minecraft:heart" : "minecraft:happy_villager", precious ? 7 : 5);
+		if (precious) Life.particles(st.f, "minecraft:end_rod", 6);
+		Life.at(st.f, "playsound minecraft:block.amethyst_block.chime player @a[distance=..14] ~ ~ ~ 0.85 " + (precious ? "1.45" : "1.15"));
+		Life.sayText(st, precious
+			? "(the Gem absorbs the " + itemName + " with a dazzling prismatic chime: :D <3)"
+			: "(the Gem crunches the " + itemName + " into bright sparkles: :))");
+		p.sendOverlayMessage(Component.literal("✦ Fed " + st.r.name + " " + itemName + "! (+" + xp + " Bond XP) ✦")
+			.withStyle(s -> s.withColor(precious ? 0xFFE066 : 0x80FF40).withBold(precious)));
+		Memory.gain(st, xp);
+		Bonds.touch();
+	}
+
+	/** 3.5q: Themed daily gift for Roster followers (flowers/gems, mob drops, warrior repair) — 1x/day via lastGiftDay */
+	private static void themedGift(Life.S st, ServerPlayer p, ItemStack held, String id, String theme) {
+		if (Life.now - st.lastGesture < 10) return;
+		if (st.scene != null) Life.end(st);
+		long day = p.level().getDefaultClockTime() / 24000L;
+		Bonds.Memo m = Bonds.of(p.getUUID(), st.r.key);
+		String itemName = held.getHoverName().getString();
+		st.lookId = p.getId(); st.lookUntil = Life.now + 60;
+		if (m.lastGiftDay == day) {
+			Life.face(st.f, st.r, "happy", 40);
+			if (!st.f.isOrderedToSit() && !st.f.isInSittingPose()) Life.gesture(st.f, "nod", 20, p.getId());
+			Life.sayText(st, alreadyGiftedLine(st.r, itemName));
+			p.sendOverlayMessage(Component.literal("Already gifted " + st.r.name + " today (1 gift per in-game day).").withStyle(s -> s.withColor(0xAAAAAA)));
+			return;
+		}
+		if (!p.getAbilities().instabuild) held.shrink(1);
+		m.lastGiftDay = day;
+
+		boolean special = switch (theme) {
+			case "gem" -> true;
+			case "mobdrop" -> RARE_MOB_DROPS.contains(id);
+			case "warrior" -> ("leo".equals(st.r.key) && LEO_FAV_REPAIR.contains(id)) || id.contains("netherite") || id.equals("minecraft:diamond");
+			default -> st.r.loves.contains(id);
+		};
+		int xp = switch (theme) {
+			case "warrior" -> ("leo".equals(st.r.key) && LEO_FAV_REPAIR.contains(id)) ? 12 : (special ? 10 : 8);
+			case "gem" -> 10;
+			case "mobdrop" -> special ? 10 : 7;
+			default -> special ? 10 : 7;
+		};
+		m.gifts.merge(id, special ? 3 : 1, Integer::sum);
+		if (!st.f.isOrderedToSit() && !st.f.isInSittingPose()) {
+			Life.gesture(st.f, special ? "cheer" : (st.r.animal() ? "wag" : "nod"), special ? 30 : 24, p.getId());
+		}
+		Life.face(st.f, st.r, special ? "love" : "happy", special ? 85 : 65);
+		Life.particles(st.f, "minecraft:heart", special ? 7 : 4);
+		if (special) Life.particles(st.f, "minecraft:end_rod", 5);
+		String snd = switch (theme) {
+			case "warrior" -> "minecraft:block.anvil.use";
+			case "gem" -> "minecraft:block.amethyst_block.chime";
+			case "mobdrop" -> "minecraft:entity.experience_orb.pickup";
+			default -> "minecraft:entity.player.levelup";
+		};
+		Life.at(st.f, "playsound " + snd + " player @a[distance=..14] ~ ~ ~ 0.55 " + ("warrior".equals(theme) ? "1.35" : "1.25"));
+		Life.sayText(st, themedGiftLine(st.r, itemName, id, theme));
+		p.sendOverlayMessage(Component.literal("✦ Gifted " + st.r.name + " " + itemName + "! (+" + xp + " Bond XP) ✦")
+			.withStyle(s -> s.withColor(special ? 0xFFE066 : 0x80FF40).withBold(special)));
+		Memory.gain(st, xp);
+		Bonds.touch();
+	}
+
+	/** 3.5q: Mineral feeding & themed daily gifts for non-roster followers (Mimic, Cairn, Knight, Stalker, Wilfrey, Dryad, 8-Bit Emma/Leo, etc.) */
+	private static boolean tryNonRosterTreatOrGift(ServerPlayer p, TamableAnimal f, Crew.Info ci, ItemStack held) {
+		String key = ci.key();
+		String id = BuiltInRegistries.ITEM.getKey(held.getItem()).toString();
+		String itemName = held.getHoverName().getString();
+		long day = p.level().getDefaultClockTime() / 24000L;
+		Bonds.Memo m = Bonds.of(p.getUUID(), key);
+
+		// 1. Mineral / Ore Feeding (The Mimic, The Cairn, Ferro, Talus) — 1x/day via lastFedDay
+		if (MINERAL_FEEDERS.contains(key) && isMineralOrOre(id)) {
+			if (m.lastFedDay == day) {
+				p.sendSystemMessage(nonRosterChat(ci, nonRosterFullMineral(key)));
+				p.sendOverlayMessage(Component.literal("Already fed " + ci.name() + " minerals today (1 meal per in-game day).").withStyle(s -> s.withColor(0xAAAAAA)));
+				return true;
+			}
+			if (!p.getAbilities().instabuild) held.shrink(1);
+			m.lastFedDay = day;
+			boolean precious = isPreciousMineral(id);
+			int xp = precious ? 14 : 8;
+			f.heal(precious ? 10.0f : 6.0f);
+			m.gifts.merge(id, precious ? 3 : 1, Integer::sum);
+			Life.particles(f, precious ? "minecraft:heart" : "minecraft:happy_villager", precious ? 7 : 5);
+			if (precious) Life.particles(f, "minecraft:end_rod", 5);
+			String snd = "mimic".equals(key) ? "minecraft:block.chest.close" : "minecraft:block.amethyst_block.chime";
+			Life.at(f, "playsound " + snd + " player @a[distance=..14] ~ ~ ~ 0.8 " + (precious ? "1.35" : "1.05"));
+			p.sendSystemMessage(nonRosterChat(ci, nonRosterMineralLine(key, itemName, precious)));
+			String lvUp = Bonds.gain(p.getUUID(), key, xp);
+			Bonds.touch();
+			p.sendOverlayMessage(Component.literal(lvUp != null
+				? "✦ Bond Up! " + ci.name() + " is now " + lvUp + "! (+" + xp + " Bond XP) ✦"
+				: "✦ Fed " + ci.name() + " " + itemName + "! (+" + xp + " Bond XP) ✦")
+				.withStyle(s -> s.withColor(precious ? 0xFFE066 : 0x80FF40).withBold(precious || lvUp != null)));
+			return true;
+		}
+
+		// 2. Themed Daily Gifts for non-roster followers (female flowers/gems, undead mob drops, warrior repair) — 1x/day via lastGiftDay
+		String theme = matchTheme(key, held, id);
+		if (theme == null) return false;
+		if (m.lastGiftDay == day) {
+			p.sendSystemMessage(nonRosterChat(ci, nonRosterAlreadyGifted(key)));
+			p.sendOverlayMessage(Component.literal("Already gifted " + ci.name() + " today (1 gift per in-game day).").withStyle(s -> s.withColor(0xAAAAAA)));
+			return true;
+		}
+		if (!p.getAbilities().instabuild) held.shrink(1);
+		m.lastGiftDay = day;
+		boolean special = "gem".equals(theme) || RARE_MOB_DROPS.contains(id) || ("pxleo".equals(key) && LEO_FAV_REPAIR.contains(id));
+		int xp = special ? 10 : 7;
+		m.gifts.merge(id, special ? 3 : 1, Integer::sum);
+		Life.particles(f, "minecraft:heart", special ? 6 : 4);
+		if (special) Life.particles(f, "minecraft:end_rod", 4);
+		Life.at(f, "playsound minecraft:entity.experience_orb.pickup player @a[distance=..14] ~ ~ ~ 0.65 1.3");
+		p.sendSystemMessage(nonRosterChat(ci, nonRosterGiftLine(key, ci.name(), itemName, theme)));
+		String lvUp = Bonds.gain(p.getUUID(), key, xp);
+		Bonds.touch();
+		p.sendOverlayMessage(Component.literal(lvUp != null
+			? "✦ Bond Up! " + ci.name() + " is now " + lvUp + "! (+" + xp + " Bond XP) ✦"
+			: "✦ Gifted " + ci.name() + " " + itemName + "! (+" + xp + " Bond XP) ✦")
+			.withStyle(s -> s.withColor(special ? 0xFFE066 : 0x80FF40).withBold(special || lvUp != null)));
+		return true;
+	}
+
+	private static Component nonRosterChat(Crew.Info ci, String line) {
+		boolean doing = line.startsWith("(");
+		return Component.literal(ci.name() + ": ").withStyle(s -> s.withColor(ci.color()).withBold(true))
+			.append(Component.literal(doing ? line : "\"" + line + "\"").withStyle(s -> s.withColor(0xE8E8E8).withBold(false).withItalic(doing)));
+	}
+
+	private static String nonRosterMineralLine(String key, String itemName, boolean precious) {
+		return switch (key) {
+			case "mimic" -> precious
+				? "(CHOMP! The Mimic snaps its lid joyfully over the glittering " + itemName + " and rattles with glee!)"
+				: "(CHOMP! The Mimic gulps down the " + itemName + " with a satisfied wooden clack!)";
+			case "cairn" -> precious
+				? "(the Cairn's waystone heart blazes warmly as it absorbs the " + itemName + " with a resonant chime)"
+				: "(the Cairn draws the " + itemName + " into its stacked stones with a calm, pleased rumble)";
+			case "ferro" -> "(magnetic sparks dance cheerfully as the Ferro assimilates the " + itemName + ")";
+			case "talus" -> "(Talus rumbles deeply, mossy stone glowing softly as it absorbs the " + itemName + ")";
+			default -> "(absorbs the " + itemName + " contentedly)";
+		};
+	}
+
+	private static String nonRosterFullMineral(String key) {
+		return switch (key) {
+			case "mimic" -> "(the Mimic burps a tiny puff of gold dust — already full of minerals today)";
+			case "cairn" -> "(the Cairn's waystone glows steadily — already nourished with minerals today)";
+			default -> "(already had its fill of minerals today)";
+		};
+	}
+
+	private static String nonRosterGiftLine(String key, String name, String itemName, String theme) {
+		return switch (key) {
+			case "pxemma" -> "flower".equals(theme)
+				? "Ooh, a pixel-perfect " + itemName + "! Thank you so much!!"
+				: "Whoa, a shiny " + itemName + "!! Looks awesome — thank you!";
+			case "pxleo" -> "Good " + itemName + ". Keeps gear ready.";
+			case "dryad" -> "(pale blossoms stir gently around the Pale Dryad as she accepts the " + itemName + ")";
+			case "knight" -> "(The Hollow Statue Knight salutes crisply, folding the " + itemName + " into its stone plate)";
+			case "stalker" -> "(The Stalker's shadow coils silently around the " + itemName + " with an approving rasp)";
+			case "wil" -> "(Wilfrey's bones rattle appreciatively as he pockets the " + itemName + ")";
+			case "vexis" -> "(Vexis's chains chime darkly as it claims the " + itemName + ")";
+			case "lantern" -> "(the Arachno-Lantern's flame flares brightly around the " + itemName + ")";
+			case "mireling" -> "(the Mireling chitters happily and tucks the " + itemName + " into its moss)";
+			case "ratking" -> "(the Rat King's crown glints approvingly as it accepts the " + itemName + ")";
+			case "count" -> "(the Count gives a crisp, theatrical bow over the " + itemName + ")";
+			case "spawner" -> "(sparks swirl eagerly inside the Spawner's cage over the " + itemName + ")";
+			default -> "(" + name + " accepts the " + itemName + " gratefully)";
+		};
+	}
+
+	private static String nonRosterAlreadyGifted(String key) {
+		return switch (key) {
+			case "pxemma" -> "Hehe, you already spoiled me today! Save that for tomorrow!";
+			case "pxleo" -> "Already received gear today. Tomorrow.";
+			default -> "(already received a gift earlier today)";
+		};
+	}
+
+	private static String alreadyGiftedLine(Roster.F r, String itemName) {
+		return switch (r.key) {
+			case "gem" -> "(the Gem chimes softly, already received a gift today: -_-)";
+			case "bender" -> "(he wags politely at the " + itemName + " — already got a treat today)";
+			case "bones" -> "(he bumps your hand gently — already claimed his prize today)";
+			case "henry" -> "(Henry blinks serenely — already accepted today's tribute)";
+			case "nia" -> "(Nia purrs softly, already gifted today)";
+			case "gdoodle" -> "(she preens her golden feathers — already received today's shiny)";
+			case "kw" -> "(gives a low, contented hum — already received a gift today)";
+			case "bloo" -> "Already got gift today. Hrn.";
+			case "glitch" -> "\"D41LY_G1FT_C4P R34CH3D. TRY T0M0RR0W!\"";
+			case "emma" -> "Aww, you already spoiled me today! Save that " + itemName + " for tomorrow, okay?";
+			case "leo" -> "Already gifted today. Save it.";
+			case "cecil" -> "Whoa, easy — you already hooked me up today! Catch me tomorrow, kid.";
+			case "celi" -> "One gift a day, pal — don't go spoiling me. Bring that " + itemName + " tomorrow.";
+			case "apo" -> "You have already presented a gift today. Restraint is a virtue — save it for the morrow.";
+			case "pearlq" -> "Bless your generous heart, sweetheart, you already treated me today! Save it for tomorrow.";
+			case "tul" -> "Easy there, mate — already took my share of plunder today! Tomorrow at dawn.";
+			case "fishy" -> "Oh, how terribly generous, though you already gifted me today! Perhaps tomorrow!";
+			case "omega" -> "One tribute per day suffices. Hold that " + itemName + " until dawn.";
+			case "ashur" -> "Already got my share today — bring that " + itemName + " back tomorrow.";
+			case "ava" -> "You've already been so kind to me today... save that " + itemName + " for tomorrow.";
+			case "demo" -> "Already took a cut today. Save the " + itemName + " for tomorrow.";
+			case "lightbringer" -> "Your generosity already blessed me today, friend. Save that for tomorrow.";
+			case "sovereign" -> "Today's tribute is already sealed. Offer the " + itemName + " tomorrow.";
+			default -> r.animal() ? "(already received a gift earlier today)" : "You already gave me a gift today — save that " + itemName + " for tomorrow!";
+		};
+	}
+
+	private static String themedGiftLine(Roster.F r, String itemName, String id, String theme) {
+		if ("flower".equals(theme)) {
+			return switch (r.key) {
+				case "emma" -> "Ooh, a " + itemName + "?! For me?! It's gorgeous — I'm pressing it right into my journal!";
+				case "celi" -> "Wait — a " + itemName + "? ...Okay, fine, that's actually really sweet. Thanks.";
+				case "ava" -> "Oh... a " + itemName + ". How gentle and thoughtful of you — I'll treasure it.";
+				case "pearlq" -> "Well bless my soul — a fresh " + itemName + " for an old sea queen! Thank you, sweetheart!";
+				case "nia" -> "(Nia sniffs the " + itemName + " delicately and rubs her cheek against your hand, purring)";
+				case "gdoodle" -> "(she tucks the " + itemName + " by her golden wing with a happy little honk!)";
+				default -> r.animal() ? "(sniffs the " + itemName + " happily)" : "What a lovely " + itemName + " — thank you!";
+			};
+		}
+		if ("gem".equals(theme)) {
+			return switch (r.key) {
+				case "emma" -> "Whoa, a " + itemName + "!! Look how it sparkles — you're seriously the best!!";
+				case "celi" -> "Whoa — a " + itemName + "?! Okay, you definitely know how to pick a gift. Mine now!";
+				case "ava" -> "A " + itemName + "... it shines like starlight. Thank you so much.";
+				case "pearlq" -> "Well blow me—pardon my French! A gleaming " + itemName + "! Proper treasure, love!";
+				case "nia" -> "(Nia's eyes gleam wide at the sparkling " + itemName + ", bell jingling joyfully!)";
+				case "gdoodle" -> "(she admires the gleaming " + itemName + " and lets out a triumphant golden HONK!)";
+				default -> r.animal() ? "(eyes the glittering " + itemName + " with delight!)" : "A " + itemName + "?! Stunning — thank you!";
+			};
+		}
+		if ("mobdrop".equals(theme)) {
+			return switch (r.key) {
+				case "demo" -> "Heh... " + itemName + "? Fresh off a kill, too. Now THAT'S a gift worth keeping.";
+				case "apo" -> "Ah — " + itemName + ". Deliciously grim. You have a surprisingly refined taste in trophies.";
+				case "omega" -> itemName + " — spoils of the dark. A fitting tribute. You have my respect.";
+				case "sovereign" -> "Spoils torn from the fallen... " + itemName + " is a worthy offering. Accepted.";
+				case "ashur" -> "Ha! " + itemName + "?! Proper battle loot — keep the trophies coming!";
+				case "bones" -> "(CHOMP! Bones snaps up the " + itemName + " eagerly and circles you with ecstatic shark blubs!)";
+				default -> r.animal() ? "(claims the " + itemName + " eagerly!)" : "Fine trophy — I'll gladly take this " + itemName + ".";
+			};
+		}
+		// theme == "warrior" (armor & tool repair / upkeep / blue dye for Leo!)
+		return switch (r.key) {
+			case "leo" -> {
+				if ("minecraft:blue_dye".equals(id)) yield "Blue dye. Keeps the crest sharp. Thanks.";
+				if ("minecraft:iron_ingot".equals(id)) yield "Good iron. My armor needed patching.";
+				if ("minecraft:leather".equals(id)) yield "Fresh leather. Good for straps. Thanks.";
+				yield "Solid gear upkeep. Much appreciated.";
+			}
+			case "tul" -> "Fine " + itemName + "! Keeps a captain's steel sharp and boots patched — much obliged, mate!";
+			case "celi" -> "Ooh, " + itemName + " — handy for keeping my spear and gear in top shape. Smart move!";
+			case "lightbringer" -> "This " + itemName + " will mend both blade and plate. My gratitude, friend.";
+			case "sovereign" -> "Good " + itemName + " for the armor's upkeep. Well brought.";
+			case "cecil" -> "Hey, " + itemName + "! Gotta keep the gear looking sharp — nice thinking, kid.";
+			case "demo" -> "Heh, " + itemName + " for the gear? Practical. I'll take it.";
+			case "omega" -> "Fine " + itemName + ". Well-kept steel decides battles before they begin.";
+			case "ashur" -> "Solid " + itemName + "! Throw it in the forge and we're set!";
+			case "kw" -> "(sparks dance happily over the " + itemName + " as he welds a loose plate)";
+			case "bloo" -> "Good " + itemName + ". Strong. Hrn.";
+			default -> r.animal() ? "(accepts the " + itemName + " appreciatively)" : "Great " + itemName + " — handy for keeping gear repaired!";
+		};
 	}
 
 	// ================================================================ 3.5o DAILY FEEDING (1 FOOD / IN-GAME DAY)
