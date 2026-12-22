@@ -280,7 +280,7 @@ def generate(G):
                            'tag @e[tag=bm.lesel] remove bm.lesel', 'tag @e[tag=bm.lenew,distance=..4] remove bm.lenew',
                            'playsound minecraft:block.amethyst_block.resonate neutral @a[distance=..20] ~ ~ ~ 1 0.7',
                            'playsound minecraft:ambient.underwater.exit neutral @a[distance=..20] ~ ~ ~ 0.8 1.0',
-                           lesay('Leo. I\'ve got your back. Lead on.')])
+                           lesay('I\'ve got your back. Lead on.')])
     fn('p96/rig_here', rig + ['tp @e[type=minecraft:item_display,tag=bm.lenew,distance=..1] ~ ~ ~ ~ 0'])
     fn('p96/rerig', ['kill @e[type=minecraft:item_display,tag=bm.lesel]', 'execute rotated as @s rotated ~ 0 run function bm:p96/rig_here',
                      'scoreboard players operation @e[type=minecraft:item_display,tag=bm.lenew,distance=..2] bm.pid = #me bm.pid',

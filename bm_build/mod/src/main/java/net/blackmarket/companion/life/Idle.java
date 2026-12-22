@@ -79,6 +79,7 @@ final class Idle {
 				if (Life.chance(0.5)) saySeat(st, false);
 				continue;
 			}
+			if (st.act.equals("seat") && st.arrived && st.stage == 0 && Cushions.sitter(level, st.f.position(), st.f) != null) { Life.end(st); continue; }   // (3.5u: someone sat there first)
 			if (st.act.equals("seat") && st.arrived && st.stage == 0) {
 				st.stage = 1;
 				Life.gesture(st.f, "sit", 6000, -1);
@@ -122,7 +123,7 @@ final class Idle {
 				if (to != null) { Life.begin(st, "wander", 200); Life.go(st, to, 0.8, 0.6); }
 			} else if (r < 0.018 && !st.r.kind.equals("float") && !st.r.kind.equals("fish") && !st.r.kind.equals("serpent")) {   // a seat
 				SeatSpot spot = seat(level, p.blockPosition(), 6);
-				if (spot != null && !taken(crew, spot.pos())) {
+				if (spot != null && !taken(crew, spot.pos()) && Cushions.sitter(level, spot.pos(), st.f) == null) {
 					Life.begin(st, "seat", 1200);
 					st.seatKind = spot.kind();
 					Life.go(st, spot.pos(), 0.5, 0.7);

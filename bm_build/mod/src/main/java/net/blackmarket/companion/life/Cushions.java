@@ -34,6 +34,7 @@ final class Cushions {
 		for (Cushion cu : level.getEntitiesOfClass(Cushion.class, new AABB(c, c).inflate(r, 2, r))) {
 			if (!cu.isAlive() || !cu.getPassengers().isEmpty()) continue;
 			if (!ordered && crew.stream().anyMatch(o -> o.cushion == cu)) continue;
+			if (sitter(level, cu.position(), null) != null) continue;              // (3.5u: somebody sat there without riding it)
 			var above = cu.blockPosition().above();
 			if (!level.getBlockState(above).getCollisionShape(level, above).isEmpty()) continue;
 			double d = cu.position().distanceToSqr(c);
@@ -75,8 +76,39 @@ final class Cushions {
 		if (st.sitSince < 0) st.sitSince = Life.now;
 		if (Life.now - st.sitSince < 10) return;                         // (the click's own toggles settled first: vanilla's, then the pack's)
 		if (f.isPassenger() || f.getPassengers().stream().anyMatch(e -> e instanceof net.minecraft.world.entity.player.Player) || f.isNoAi() || Crew.post(f) != null) return;   // (its model rides it; a player on it - Emma carrying you - doesn't sit)
-		if (st.cushion != null || !sits(st) || !(f.level() instanceof ServerLevel level)) return;
+		if (st.cushion != null || !(f.level() instanceof ServerLevel level)) return;
+		// (3.5u, the owner: "Ensure followers don't try to sit on the same cushion, slab, or chair together" - told to sit where another
+		//  already does, it takes the next free place beside: the later one moves, never both)
+		TamableAnimal there = sitter(level, f.position(), f);
+		if (there != null && (there.isPassenger() || there.getId() < f.getId())) {
+			Vec3 to = beside(level, f.position());
+			if (to != null) { f.teleportTo(to.x, to.y, to.z); st.sitSince = Life.now; return; }
+		}
+		if (!sits(st)) return;
 		Cushion cu = free(level, f.position(), 1.6, crew, true);
 		if (cu != null) mount(f, cu);
+	}
+
+	/** a follower sitting or lying within a seat's width of c (not `but`), or null */
+	static TamableAnimal sitter(ServerLevel level, Vec3 c, TamableAnimal but) {
+		for (TamableAnimal o : level.getEntitiesOfClass(TamableAnimal.class, new AABB(c, c).inflate(0.8, 1.2, 0.8), o -> o != but && o.isAlive() && net.blackmarket.companion.Followers.isPackFollower(o))) {
+			Life.S s = Life.STATES.get(o);
+			boolean down = o.isOrderedToSit() || o.isInSittingPose() || o.isPassenger() || s != null && (s.lying != 0 || s.act.equals("seat") && s.arrived);
+			if (down && Math.hypot(o.getX() - c.x, o.getZ() - c.z) < 0.8) return o;
+		}
+		return null;
+	}
+
+	/** the nearest standing room round c, a seat's width from it and from anyone else sitting */
+	private static Vec3 beside(ServerLevel level, Vec3 c) {
+		for (double r = 1.0; r <= 2.2; r += 0.4) for (int i = 0; i < 8; i++) {
+			double a = i * Math.PI / 4;
+			for (double dy : new double[] { 0, 0.5, -0.5, 1, -1 }) {
+				Vec3 v = new Vec3(c.x + Math.cos(a) * r, Math.floor((c.y + dy) * 2) / 2, c.z + Math.sin(a) * r);
+				AABB box = new AABB(v.x - 0.3, v.y + 0.02, v.z - 0.3, v.x + 0.3, v.y + 1.7, v.z + 0.3);
+				if (level.noCollision(box) && !level.noCollision(box.move(0, -0.2, 0)) && sitter(level, v, null) == null) return v;
+			}
+		}
+		return null;
 	}
 }

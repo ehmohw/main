@@ -17,6 +17,8 @@ import net.minecraft.world.entity.TamableAnimal;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -49,19 +51,42 @@ public final class Quips {
 		if (c == null || !Roster.ready() || p.level().getServer() == null || !p.level().getServer().isSameThread()) return false;
 		String t = c.getString();
 		int i = t.indexOf(": ");
-		if (i < 2 || i > 28 || t.length() < i + 3) return false;
-		String key = names().get(t.substring(0, i));
-		if (key == null || !ServerPlayNetworking.canSend(p, BmPayload.ToClient.TYPE)) return false;
-		LivingEntity host = host(p, key);
-		if (host == null) return false;
-		String line = t.substring(i + 2).trim();
-		while (line.length() > 2 && line.startsWith("\"") && line.endsWith("\"") && line.indexOf('"', 1) == line.length() - 1) line = line.substring(1, line.length() - 1);
-		if (line.isEmpty()) return false;
-		Crew.Info info = Crew.info(host);
-		Roster.F r = host instanceof TamableAnimal f ? Roster.of(f) : null;
-		Chatter.offer(new Chatter.Line(host, key, info != null ? info.name() : t.substring(0, i), info != null ? info.color() : 0xFFFFFF, r, line, p, false,
-			Chatter.Kind.PACK, Chatter.patience(Chatter.Kind.PACK)));
-		return true;
+		if (i < 2 || i > 28 || t.length() < i + 3 || !names().containsKey(t.substring(0, i))) return false;
+		if (!ServerPlayNetworking.canSend(p, BmPayload.ToClient.TYPE)) return false;
+		// 3.5u: one message can be a whole exchange (Emma: "Hi Cecil!"  Cecil: "Hehehe...") - each says its own part, in order. If any of
+		// them isn't here, it stays where it was
+		List<Chatter.Line> out = new ArrayList<>();
+		for (String part : parts(t)) {
+			int k = part.indexOf(": ");
+			String name = part.substring(0, k), key = names().get(name), line = part.substring(k + 2).trim();
+			LivingEntity host = host(p, key);
+			if (host == null) return false;
+			while (line.length() > 2 && line.startsWith("\"") && line.endsWith("\"") && line.indexOf('"', 1) == line.length() - 1) line = line.substring(1, line.length() - 1);
+			if (line.isEmpty()) continue;
+			Crew.Info info = Crew.info(host);
+			Roster.F r = host instanceof TamableAnimal f ? Roster.of(f) : null;
+			out.add(new Chatter.Line(host, key, info != null ? info.name() : name, info != null ? info.color() : 0xFFFFFF, r, line, p, false, Chatter.Kind.PACK, Chatter.patience(Chatter.Kind.PACK)));
+		}
+		out.forEach(Chatter::offer);
+		return !out.isEmpty();
+	}
+
+	/** "A: ...  B: ..." -> its speakers' parts (a new one starts at a name the pack calls a follower by, after a gap) */
+	private static List<String> parts(String t) {
+		List<String> out = new ArrayList<>();
+		int from = 0;
+		for (int c = t.indexOf(": ", t.indexOf(": ") + 2); c > 0; c = t.indexOf(": ", c + 2)) {
+			int at = -1;
+			for (String n : names().keySet()) {
+				int b = c - n.length();
+				if (b > from + 2 && t.startsWith(n, b) && Character.isWhitespace(t.charAt(b - 1)) && ("\".!?)*".indexOf(t.substring(from, b).stripTrailing().charAt(t.substring(from, b).stripTrailing().length() - 1)) >= 0) && (at < 0 || b < at)) at = b;
+			}
+			if (at < 0) continue;
+			out.add(t.substring(from, at).trim());
+			from = at;
+		}
+		out.add(t.substring(from).trim());
+		return out;
 	}
 
 	/** that follower near p: p's own first */
