@@ -99,6 +99,7 @@ public class PartnersScreen extends MultiButtonDialogScreen {
 			rowCodes.add(code);
 			if (code == 3507) continue;                                     // ("nobody's out - show everyone": the Show button does it)
 			String text = label.getString().trim();
+			if (text.startsWith("What's on your mind")) continue;               // (3.6o: it's in their own menu; read as a partner, it took the Menu and Take buttons of the one above)
 			if (text.startsWith("Take the") && cur != null) {
 				cur.takeCmd = cmd;
 				String tp = tip.getString();

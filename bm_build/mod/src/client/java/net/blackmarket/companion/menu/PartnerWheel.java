@@ -114,6 +114,7 @@ public class PartnerWheel extends Screen {
 			String text = label.getString().trim();
 			if (PartnersScreen.codeOf(cmd) == 3507) continue;
 			if (text.startsWith("Take the")) continue;
+			if (text.startsWith("What's on your mind")) continue;                    // (3.6o: under each one that's out (Hearts.rows): it was read as another partner, and took their Menu button)
 			if (text.contains("Menu") && name != null && menu == null) { menu = cmd; continue; }
 			if (name != null) all.add(make(name, out, dim, lead, menu, tip));
 			name = PartnersScreen.nameOf(text); lead = cmd; menu = null; out = text.contains("Send ") && text.contains(" home"); dim = BmMenus.dimmed(label);
@@ -430,7 +431,7 @@ public class PartnerWheel extends Screen {
 				CompoundTag q = new CompoundTag(); q.putString("op", "pw_list"); send(q);
 				return;
 			}
-			picked = true;
+			picked = true; via = this; gone = 0;
 		} else if (h >= 10 && h - 10 < pageSize()) {
 			P p = partners.get(pageStart() + h - 10);
 			String cmd = right ? p.menu : p.lead;
