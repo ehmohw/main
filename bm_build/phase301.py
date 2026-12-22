@@ -24,23 +24,81 @@ LOOKS = [   # (code, its bit in bm.cx_wucos, name, price, colour) - ChaosGem.LOO
     (7442, 2, 'Crimson Dread', 64, '#ff3050'), (7443, 4, 'Abyssal Void', 64, '#a050ff'), (7444, 8, 'Gilded Spire', 640, '#ffd050'),
     (7445, 16, 'Diamond Monolith', 1024, '#48f0ff'), (7446, 32, 'Netherite Obelisk', 1536, '#8a7080')]
 AURA, AURA_PRICE, CONTRACT_PRICE, CATALYST_PRICE = 'Singularity Aura', 1280, 192, 15
-BONDS = [   # (advancement, title, colour, words, frame)
-    ('pair_cx_bender', 'Good Boy, Bad Omen', '#d848ff', 'The Gem of Chaos and Bender - he leaps for its orbiting obsidian needles', 'task'),
-    ('pair_cx_capshun', 'Unreliable Narrator', '#d848ff', 'The Gem of Chaos and Mr. Capshun - his sketch lines fracture into violet geometry', 'task'),
-    ('pair_cx_emma', 'Wraithfire & Rift', '#ff7ad0', 'The Gem of Chaos and Emma - soul flame and violet crystal resonating as one', 'task'),
-    ('pair_cx_gem', 'Creation & Collapse', '#ff70e0', 'The Gem of Chaos and The Gem of Creativity - two halves of the Ethereal spectrum', 'challenge'),
-    ('pair_cx_henry', 'Nine Lives, Zero Rules', '#d848ff', 'The Gem of Chaos and Henry - batting sparks off the razor pinions', 'task'),
-    ('pair_cx_keeper', 'Mended Fracture', '#ffd6f0', 'The Gem of Chaos and The Keeper of Bonds - golden thread stitching a cracked spire', 'task'),
-    ('pair_cx_nia', 'Static & Purr', '#d848ff', 'The Gem of Chaos and Nia - starlight iris softened by a quiet purr', 'task'),
-    ('pair_cx_sovereign', 'Crown of the Dread Sovereign', '#ff3070', 'The Gem of Chaos and The Bound Sovereign - obsidian crown and dread chains aligned', 'challenge'),
-    ('pair_cx_stalker', 'Children of the Dread Night', '#ff2860', 'The Gem of Chaos and The Stalker - dread-born hunters prowling in harmony', 'challenge'),
-    ('trio_cx_dread', 'The Dread Court', '#ff2458', 'The Gem of Chaos, The Bound Sovereign, and The Stalker - the dread trinity unleashed', 'challenge'),
-    ('trio_cx_spectrum', 'The Fractured Crown', '#ffb300', 'The Gem of Chaos, The Gem of Creativity, and The Bound Sovereign - Creation, Chaos, and the Crown', 'challenge'),
-]
 
+# ---- its items (the Companion hands them out from their own loot tables, bm:items/<id>)
+item('chaos_prism', 'minecraft:amethyst_shard', 'The Fractured Reliquary', COL,
+     ['Obsidian, wrapped tight around something that did not want to be kept.', 'It hums when you\'re angry. It hums louder when you aren\'t.',
+      ('Use: call the Gem of Chaos (again: call it over).', 'blue'), ('Sneak + use: its menu.', 'blue'),
+      ('It alone walks a Dread Night with you.', 'light_purple'), ('If it breaks: it folds itself home. Call it again.', 'gray')],
+     model='bm:chaos_prism', stack=1, cat='magic', glint=True, tier=3)
+item('chaos_catalyst', 'minecraft:amethyst_shard', 'Cracked Prism', '#ff3078',
+     ['One of Creativity\'s prisms. It dropped this one, once, and drew over the gap.', 'Something on the other side of the crack is drawing back.',
+      ('Use on a Dread Night, under the open Overworld sky:', 'blue'), ('call out what\'s in there. Bring friends, and room.', 'blue')],
+     model='bm:chaos_catalyst', stack=1, cat='magic', glint=True, tier=3)
+item('chaos_contract', 'minecraft:paper', 'Raid Contract: The Gem of Chaos', COL,
+     ['Signed in violet ink. The signature keeps moving.', ('Use: sign it on to your Raid Crew, for good.', 'blue')], model='bm:chaos_contract', stack=1, cat='misc', glint=True)
 item('doll_chaos', 'minecraft:paper', 'Gem of Chaos Doll', COL, ['A miniature obsidian Dread Spire with a glowing violet eye.', ('Right-click a block: set it down.', 'blue'),
                                                                  ('Sneak + right-click it: its other forms.', 'blue'), ('Punch: pick it up.', 'gray')],
      model='bm:doll_chaos', stack=16, cat='fun')
+
+
+# ---- its bonds: pairs and trios like everyone's (phase188's, phase100's) - what they give each second side by side, how they meet, what
+#      they say. (Until 3.5t the mod did its own: a burst of effects now and then, its own banners, everything granted at a glance.)
+def _bonds():
+    import phase100 as P100, phase125 as P125, phase188 as P188
+    O, REGEN = P188.O, P188.REGEN
+    P100.WHO.setdefault('chaos', ('wolf', 'bm.cxpet'))
+    P188.VNAME['chaos'] = NAME; P100.VOICE.setdefault(NAME, (COL, '#ecc8ff'))
+    for w in ('gem', 'sovereign', 'stalker', 'keeper', 'henry', 'nia', 'bender', 'capshun', 'emma'):
+        r = P125.WHO[w]
+        P100.WHO.setdefault(w, (r[3], r[4])); nm = P188.VNAME.setdefault(w, r[0][:1].upper() + r[0][1:]); P100.VOICE.setdefault(nm, (r[2], '#e8e4f0'))
+    e = lambda x, t=3, a=0: f'effect give {O} minecraft:{x} {t} {a} true'
+    foes = lambda x, a=0: f'effect give @e[{P188.FOE},distance=..8] minecraft:{x} 3 {a}'
+    P188.PAIRS.update({
+        'cx_gem': ('chaos', 'gem', 'Creation and Collapse', COL, 'The Gem of Chaos and the Gem of Creativity - one draws it, one breaks it', [e('haste'), e('luck'), e('strength')],
+                   [('gem', '(it draws a small star in the air, and pushes it over: :D ?)'), ('chaos', '(it turns the star inside out. It gives it back.)')],
+                   [('gem', '(a flower, in light: ^-^)', 'chaos', '(it adds one thorn. It thinks about it, and adds another.)'),
+                    ('chaos', '(it cracks a pebble, very neatly, into nine)', 'gem', '(o_o ... it colours in all nine)')]),
+        'cx_sovereign': ('chaos', 'sovereign', 'The Crown and the Crack', '#ff3070', 'The Gem of Chaos and the Bound Sovereign - it knew its king before the chains', [e('strength', 3, 1), e('resistance'), foes('weakness')],
+                         [('sovereign', 'You. You were in the crown, once. I had wondered where you fell.'), ('chaos', '(it dips its spire. It has not dipped it to anybody else.)')],
+                         [('sovereign', 'Do you miss it? The dark, whole?', 'chaos', '(a long low note. Then a shorter, lighter one.)'),
+                          ('chaos', '(it settles over the Sovereign\'s head, exactly where a crown would go)', 'sovereign', '...No. Not again. But I thank you.')]),
+        'cx_stalker': ('chaos', 'stalker', 'Children of the Night', '#ff2860', 'The Gem of Chaos and the Stalker - out on the one night nobody else is', [e('night_vision', 15), e('speed'), foes('slowness')],
+                       [('stalker', '(it stops. It looks up at the spire for a very long time.)'), ('chaos', '(its eye narrows to a line. Then, slowly, it opens.)')],
+                       [('stalker', '(it stands exactly where the spire\'s shadow falls)', 'chaos', '(it moves the shadow over, so there\'s room)')]),
+        'cx_emma': ('chaos', 'emma', 'Wraithfire and Rift', '#ff7ad0', 'The Gem of Chaos and Emma - she waved first', [e('fire_resistance', 12), e('speed'), '{B} run ' + REGEN],
+                    [('emma', 'Hi! I\'m Emma! Are you - oh, wow, you\'re all pointy. Can I...? No? Okay. I\'ll just stand here, then.'), ('chaos', '(it leans, about an inch, toward her)')],
+                    [('emma', 'It hums when I hum! Listen - see? It does the low part.', 'chaos', '(it does the low part)'),
+                     ('chaos', '(it breaks a thornbush out of her way without being asked)', 'emma', 'See, everyone\'s wrong about you.')]),
+        'cx_keeper': ('chaos', 'keeper', 'Mended', '#ffd050', 'The Gem of Chaos and the Keeper of Bonds - gold in every crack', [f'execute as {O} run {REGEN}', e('resistance'), REGEN],
+                      [('keeper', 'I could mend you, little one. I would only ask first.'), ('chaos', '(it considers this for longer than it considers most things. It shows one crack. Just the one.)')],
+                      [('keeper', 'There. Gold, where it broke. Does it hurt?', 'chaos', '(it chimes - and for once the note is in tune)')]),
+        'cx_bender': ('chaos', 'bender', 'Good Boy, Bad Omen', '#e0a860', 'The Gem of Chaos and Bender - he thinks it\'s a stick', [e('speed', 3, 1), e('strength')],
+                      [('bender', '(he looks at the biggest needle on its crown. He sits. He is being SO good.)'), ('chaos', '(it looks at the dog. It lowers one needle.)')],
+                      [('chaos', '(it throws a shard of itself across the field)', 'bender', '(HE BRINGS IT BACK)'),
+                       ('bender', '(growls at nothing, just behind the spire)', 'chaos', '(the nothing leaves)')]),
+        'cx_capshun': ('chaos', 'capshun', 'Unreliable Narrator', '#f0f0f0', 'The Gem of Chaos and Mr. Capshun - it edits', [e('luck', 3, 1), e('haste')],
+                       [('capshun', '[Mr. Capshun narrates: "And then a dreadful spire appeared, and was perfectly nice about it."]'), ('chaos', '(it crosses out "nice")')],
+                       [('capshun', '[Mr. Capshun narrates: "All was calm."]', 'chaos', '(it adds a comma. Things are now less calm.)')]),
+        'cx_henry': ('chaos', 'henry', 'Nine Lives, No Rules', '#c8b8a8', 'The Gem of Chaos and Henry - knocking things off things', [e('speed'), e('night_vision', 15), e('jump_boost')],
+                     [('henry', '(Henry looks the spire up and down, and pushes a flowerpot off a ledge, to see)'), ('chaos', '(it pushes off the ledge)')],
+                     [('henry', '(bats at a drifting shard, twice, and pretends he didn\'t)', 'chaos', '(it drifts the shard back past him, slower)')]),
+        'cx_nia': ('chaos', 'nia', 'Static and Purr', '#b8a8d8', 'The Gem of Chaos and Nia - it\'s warm up there', [f'execute as {O} run {REGEN}', e('absorption', 12), REGEN],
+                   [('nia', '(Nia finds the warm side of the spire, and leans on it)'), ('chaos', '(it stops spinning. It doesn\'t want to wake her.)')],
+                   [('chaos', '(it hums, very low, a note it has clearly practised)', 'nia', '(purrs the other half)')])})
+    P188.ICON.update({k: 'bm:chaos_prism' for k in P188.PAIRS if k.startswith('cx_')} | {'cx_spectrum': 'bm:chaos_prism', 'cx_dread': 'bm:chaos_prism'})
+    T3 = {'cx_spectrum': ('Every Colour and None', '#ffb300', ('chaos', 'gem', 'sovereign'), 'Every Colour and None', 'Walk with the Gem of Chaos, the Gem of Creativity and the Bound Sovereign at once'),
+          'cx_dread': ('The Dread\'s Own', '#ff2458', ('chaos', 'sovereign', 'stalker'), 'The Dread\'s Own', 'Walk with the Gem of Chaos, the Bound Sovereign and the Stalker at once')}
+    P100.TRIOS.update(T3); P188.TRIOS.update(T3)
+    P100.BANTER.update({
+        'cx_spectrum': [('The Bound Sovereign', 'Light, and its shadow, and I between you. I know this story.', 'The Gem', '(it draws a better ending: ^-^)'),
+                        (NAME, '(it scratches out the last page)', 'The Gem', '(it draws the page again. It is very patient: :) )')],
+        'cx_dread': [('The Bound Sovereign', 'My court. What is left of it. ...It is better company, smaller.', NAME, '(it chimes once, like a glass being raised)'),
+                     ('The Stalker', '(it has not blinked in some time)', 'The Bound Sovereign', 'It is happy. That is how you can tell.')]})
+    return T3
+
+
+T3 = _bonds()
 
 
 def extend_offers(O, offer):
@@ -70,21 +128,16 @@ def generate(G):
     own = 'execute if score @s bm.cx_own matches 1.. '
     yes = 'playsound minecraft:entity.villager.yes player @s ~ ~ ~ 0.8 1'
 
-    # ---- Vesper: the catalyst (yours to buy with the Gem of Creativity on your Rat Pack or carried)
-    cat = {'minecraft:custom_data': {'bm': 'chaos_catalyst'}, 'minecraft:item_model': 'bm:chaos_catalyst',
-           'minecraft:item_name': T('✦ Cracked Prism Catalyst ✦', '#ff3078', bold=True),
-           'minecraft:lore': [T('A Dread-fractured mirror of Creativity\'s prism.', '#c8a0c0', italic=True), T('Use during a Dread Night in the Overworld', '#ff6090'),
-                              T('where Creativity dares not enter.', '#9090a0')]}
-    comps = lambda c: ','.join(f'{k}={snbt(v)}' for k, v in c.items())
+    # ---- Vesper: the cracked prism (yours to buy with the Gem of Creativity on your Rat Pack or carried)
     fn('p177/chaos_buy', [
         'execute unless score @s bm.pw32 matches 1 unless items entity @s container.* *[minecraft:custom_data~{bm:"creativity_gem"}] '
-        'run return run ' + G.title('@s', 'actionbar', [T('Vesper: ', '#b0102a'), T('"Bring Creativity\'s bond first — the Catalyst mirrors only a gem you already hold."', '#c8a0a0', italic=True)]),
+        'run return run ' + G.title('@s', 'actionbar', [T('Vesper: ', '#b0102a'), T('"You do not keep the Gem that dropped it. Come back when you do."', '#c8a0a0', italic=True)]),
         f'scoreboard players set #need bm.pay {CATALYST_PRICE}', 'execute unless function bm:p177/pay run return run function bm:p177/poor',
-        f'give @s minecraft:amethyst_shard[{comps(cat)}] 1', 'playsound minecraft:block.amethyst_block.chime player @s ~ ~ ~ 0.9 0.7',
-        tellraw('@s', [T('Vesper: ', '#b0102a', bold=True), T('"Shatter it on a Dread Night — when Creativity dares not step outside. Good luck."', '#d8a8c8', italic=True)])])
+        'loot give @s loot bm:items/chaos_catalyst', 'playsound minecraft:block.amethyst_block.chime player @s ~ ~ ~ 0.9 0.7',
+        tellraw('@s', [T('Vesper: ', '#b0102a', bold=True), T('"It was mine for one night. That was enough. Do not open it indoors."', '#d8a8c8', italic=True)])])
     F['p177/act'].append(f'execute if score #act bm.pay matches {B_CATALYST} run return run function bm:p177/chaos_buy')
-    b = P28.btn([T('Cracked Prism Catalyst', COL, bold=True)], B_CATALYST, width=180,
-                tooltip=T(f'{CATALYST_PRICE} Dread Tokens · Requires owning The Gem of Creativity. Use on a Dread Night to awaken Follower #65: The Gem of Chaos.', 'gray'))
+    b = P28.btn([T('Cracked Prism', COL, bold=True)], B_CATALYST, width=180,
+                tooltip=T(f'{CATALYST_PRICE} Dread Tokens · for whoever already keeps the Gem of Creativity. Something is on the other side of the crack.', 'gray'))
     d = F['p177/open_dlg']; k = next(i for i, l in enumerate(d) if 'dialog show' in l); assert d[k].count('],columns:2,exit_action') == 1
     d[k] = d[k].replace('],columns:2,exit_action', f',{P28.inline(b)}],columns:2,exit_action')
 
@@ -126,16 +179,12 @@ def generate(G):
                        unlocked(AURA, '#ffd060', 'Toggle it in its Settings menu.'), yes, 'function bm:p103/tl/auras'])
 
     # ---- the Recruiter: its Raid Contract
-    contract = {'minecraft:item_name': {'text': '', 'italic': False, 'extra': [{'text': '✦ ', 'color': COL}, {'text': f'Raid Contract: {NAME}', 'color': COL, 'bold': True}, {'text': ' ✦', 'color': COL}]},
-                'minecraft:lore': [T('Signed in violet ink, sealed in obsidian wax.', 'gray'), T(f'Use once to file {NAME} on your Raid Crew.', 'blue'),
-                                   T('Black Market goods — no questions asked', 'dark_gray', italic=True)],
-                'minecraft:item_model': 'bm:chaos_contract', 'minecraft:enchantment_glint_override': True, 'minecraft:max_stack_size': 1, 'minecraft:custom_data': {'bm': 'chaos_contract'}}
     carried = 'if items entity @s container.* *[minecraft:custom_data~{bm:"chaos_contract"}]'
     fn('p137/rc/f63', ['scoreboard players set #rcp bm.rng 0', 'execute unless score @s bm.cx_own matches 1.. run return run function bm:p137/rc/note {t:"He only deals in names you know."}',
                        f'execute if score @s bm.cx_raid matches 1.. run return run function bm:p137/rc/note {{t:"{NAME} is signed on already."}}',
                        f'execute {carried} run return run function bm:p137/rc/note {{t:"You have that contract - use it to sign {NAME} on."}}', 'function bm:p103/wallet',
                        f'execute if score #tw bm.rng matches ..{CONTRACT_PRICE - 1} run return run function bm:p137/rc/poor {{n:{CONTRACT_PRICE}}}', f'scoreboard players set #need bm.rng {CONTRACT_PRICE}',
-                       'function bm:p103/spend', f'give @s minecraft:paper[{comps(contract)}] 1', yes,
+                       'function bm:p103/spend', 'loot give @s loot bm:items/chaos_contract', yes,
                        tellraw('@s', [T('[', 'dark_gray'), T('Heist', '#ffcf40', bold=True), T('] ', 'dark_gray'), T('The Recruiter hands you ', 'gray'),
                                       T(f'Raid Contract: {NAME}', COL, bold=True), T('. Use it once to sign it on.', 'gray')]), 'function bm:p137/rc/reopen'])
     F['p137/rc/act'].append(f'execute if score #act bm.pay matches {B_CONTRACT} run return run function bm:p137/rc/f63')
@@ -148,7 +197,7 @@ def generate(G):
     # ---- the Rat Pack and the Partner Wheel: put on from the off hand (or by the Pack's auto-pack), called back with the rest. Its row on
     #      the Partners page is the mod's own (ChaosGem.appendPartnerRow)
     HAS = 'if items entity @s weapon.offhand *[minecraft:custom_data~{bm:"chaos_prism"}] '
-    word = 'Fractured Dread Reliquary'
+    word = 'The Fractured Reliquary'
     fn(f'p179/w/add{SLOT}', [f'execute if score @s bm.pw{SLOT} matches 1 run return run ' + G.title('@s', 'actionbar', T(f'{word} is on your Rat Pack already.', 'gray')),
                              'function bm:p179/w/pid', f'function bm:p179/w/addm{SLOT} with storage bm:tmp pw', 'item replace entity @s weapon.offhand with minecraft:air',
                              f'scoreboard players set @s bm.pw{SLOT} 1', 'scoreboard players set @s bm.cx_own 1',
@@ -182,12 +231,20 @@ def generate(G):
     F['p282/call'].append(f'execute if score @s bm.fhw matches {FHW} run return run scoreboard players set @s bm.cx_call 1')
     F['p282/never'].append(f'execute if score @s bm.fhw matches {FHW} run scoreboard players set @s bm.menu 0')
 
-    # ---- its bonds (granted by the mod)
-    for k, title, col, words, frame in BONDS:
-        G.wjson(f'bm/advancement/story/{k}.json', {'parent': 'bm:story/root', 'criteria': {'done': {'trigger': 'minecraft:impossible'}},
-                'display': {'icon': {'id': 'minecraft:amethyst_shard', 'components': {'minecraft:item_model': 'bm:chaos_prism'}}, 'title': T(title, col), 'description': T(words, 'gray'),
-                            'frame': frame, 'show_toast': True, 'announce_to_chat': True, 'hidden': True}})
-    return len(LOOKS), len(BONDS)
+    # ---- its trios' gifts (phase100 finds the three and calls these each second, as you)
+    import phase188 as P188
+    mine = lambda k: f'@e[type=minecraft:{P188.P100.WHO[k][0]},tag={P188.P100.WHO[k][1]},distance=..24]'
+    each = lambda mem, cmd: [f'execute as {mine(m)} if function bm:p100/is_mine run {cmd}' for m in mem]
+    fn('p100/cx_spectrum', [P188.REGEN] + [f'effect give @s minecraft:{x} 3 0 true' for x in ('strength', 'speed', 'luck', 'resistance')] + each(T3['cx_spectrum'][2], P188.REGEN) + ['function bm:p100/banter_tick'])
+    fn('p100/cx_dread', ['effect give @s minecraft:strength 3 1 true', 'effect give @s minecraft:resistance 3 0 true', 'effect give @s minecraft:night_vision 15 0 true',
+                         f'effect give @e[{P188.FOE},distance=..10] minecraft:weakness 3 0'] + each(T3['cx_dread'][2], 'effect give @s minecraft:resistance 3 0 true') + ['function bm:p100/banter_tick'])
+    for k, (nm, col, mem, at, desc) in T3.items():
+        G.wjson(f'bm/advancement/story/trio_{k}.json', {'parent': 'bm:story/root', 'criteria': {'done': {'trigger': 'minecraft:impossible'}},
+                'display': {'icon': {'id': 'minecraft:totem_of_undying', 'components': {'minecraft:item_model': 'bm:chaos_prism'}}, 'title': T(at, 'yellow'), 'description': T(desc, 'gray'),
+                            'frame': 'goal', 'show_toast': True, 'announce_to_chat': True, 'hidden': True}})
+    # ---- its fight: no Stalker comes while it lasts (#cxfight bm.bm, kept by the mod; the ones out leave)
+    F['p181/stk/try'].insert(0, 'execute if score #cxfight bm.bm matches 1 run return 0')
+    return len(LOOKS), sum(k.startswith('cx_') for k in P188.PAIRS) + len(T3)
 
 
 def rp(R):

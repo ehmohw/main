@@ -71,7 +71,7 @@ public final class DreadStalker {
 		return info == null ? -1 : info.value();
 	}
 
-	private static void vanish(ServerLevel sl, Entity stalker) {
+	public static void vanish(ServerLevel sl, Entity stalker) {
 		if (stalker.isRemoved()) return;
 		MinecraftServer s = sl.getServer();
 		int sid = stalkerId(s, stalker);
