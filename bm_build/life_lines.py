@@ -503,10 +503,32 @@ char('keeper', V('minecraft:block.amethyst_block.chime', 1.15, 0.05), chill='fin
      wave=['(she waves a sleeve, and a thread waves with it)'], cheer=['(the motes burst out in a ring of light!)'], hello=['"{other}. Your thread\'s looking bright today."'])
 
 # 3.4e: how big each is (Bender brings each a stick sized to them: a twig for Nia, a log for Bloo)
+# 3.6i: VEXIS, the Unlinked (armada_lore, phase243): ten thousand voices, once; now one, precise and curious, and rather taken with toast
+char('vexis', V(NB + 'bit', 1.05, 0.05), wet='likes', chill='fine', loves=['minecraft:golden_carrot'], likes=['minecraft:cookie', 'minecraft:glow_berries', 'minecraft:dandelion', 'minecraft:amethyst_shard'],
+     hates=['minecraft:rotten_flesh', 'minecraft:sculk'],
+     thunder=['The sky is shouting. At nobody. It simply felt like it.', 'I counted the gap. Three seconds. Nobody asked me to.'],
+     hurt=['STOP. There is only one of that person!', 'You have damaged my friend. I say that as a former expert in damage.'],
+     low=['You are fading. No. I know what silence sounds like, and I will not have it from you.', 'Sit down. Please. That was not an order. I am only asking very hard.'],
+     kill=['It has stopped. I do not cheer. I used to cheer.', 'Resolved.', 'One fewer. I have begun to count them as ones.'],
+     rain=['It lands wherever it likes. I am delighted every time.'], cold=['The dark between stars was colder. Nobody had made gloves for it.'],
+     dance=['(it sways, half a beat late, and then ON the beat, and looks astonished)', 'My foot is moving. I have checked. It is doing it for FUN.'],
+     bed=['I shall keep watch. I am good at watching. I am learning to do it kindly.'], morning=['You came back. You close your eyes for eight hours and you simply come back. Every time!'],
+     pet=['(it holds perfectly still, and then it leans)', 'What is that for? ...It is not for anything? Continue.', 'I had ten thousand hands, and nobody ever did that with one.', 'I have decided that I like this. I decided it myself.'],
+     love=['For me? For - which one of - oh. There is only the one. Thank you.'], like=['{item}. I have chosen to like it.'], meh=['{item}. It is adequate. I am told that you can say that, and nobody is shot.'],
+     hate=['No, thank you. ...Did you hear that? I said NO, and nothing happened. Marvellous.'], fetch=['I have retrieved {item}. Nobody retrieved it FOR me. I bent down.'],
+     idle=['(it is watching an ant. It has been watching the same ant for some time.)', 'I had a thought just now, and nobody else had it. I looked round to check.', 'There are eleven kinds of silence. This is the ninth. It is a nice one.',
+           '(it writes its name in the dirt with one finger. Once. It looks at it.)', 'What do you do, when nobody is telling you what to do? ...All of it? At ONCE?', 'I ate a biscuit. Then I wanted another. The first one did not explain the second one.',
+           '(it says "I", very quietly, to hear how it sounds)', 'I used to know where everyone was. Now I have to look up. I see much more this way.', 'Is that one a weed? Who decides? ...Then I say that it is a flower.'],
+     spot=['We have stood here before. I remember it with only my own memory.'], days=['{days} days. I had a fleet for an age, and I could not tell you one day of it. I can tell you all of these.'],
+     bond=['{level}. That is a link. But nobody is at the other end pulling it. I like this kind.'], portal=['A crossing. I will keep hold of your sleeve. It is not for navigation.'],
+     sun=['(it has turned its face up, and shut all of its eyes)'], seat=['(it sits down, in stages, and seems pleased with each one)'], wave=['(it raises one hand, exactly as high as yours)', 'Hello! I am returning it! I like returning it!'],
+     cheer=['Hooray. ...HOORAY! Oh, it is much better loud!'], hello=['{other}. Good. I hoped that it would be you. I did not know, and I HOPED.'],
+     stick=['A stick. What is its function? ...Oh. OH. It is for THROWING. Again!'], interview=['State my name? Vexis. State my number? There is not a number. That is the whole of my answer.'])
+
 SIZE = {'emma': 0.8, 'celi': 0.9, 'leo': 1.1, 'cecil': 0.9, 'kw': 0.6, 'demo': 1.2, 'apo': 1.4, 'tul': 1.1, 'omega': 1.5, 'fishy': 0.9, 'pearl': 0.8, 'dennis': 0.7,
         'pistachio': 0.7, 'ashur': 1.0, 'chef': 1.0, 'neighbor': 1.0, 'ava': 1.0, 'pearlq': 1.0, 'bloo': 1.9, 'bender': 1.0, 'bones': 0.8,
         'capshun': 1.0, 'kettle': 0.6, 'henry': 0.45, 'nia': 0.4, 'lightbringer': 1.3, 'sovereign': 1.6, 'glitch': 0.7, 'gdoodle': 0.9, 'gem': 0.5,
-        'keeper': 1.3}
+        'keeper': 1.3, 'vexis': 0.9}
 # 3.4e: a follower's own idle moves - (gesture, ticks, particle, how many, a line to say (sometimes), the particles' height)
 MOVES = {'keeper': [('weave', 70, 'end_rod', 6, 'idle', 1.3), ('spread', 60, 'wax_on', 12, '', 1.5), ('weave', 50, 'glow', 4, '', 1.2),
                     ('spread', 40, 'end_rod', 10, '', 1.6)]}

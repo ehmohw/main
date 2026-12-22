@@ -235,3 +235,30 @@ gem: (it holds the drawing up again. It adds a sign, with an arrow: DRAGON.)
 -emma: It's a very brave duck, and I love it.
 +emma: Duck! ...It's a REALLY good duck, though.
 -gem: (it draws a tiny flame coming out of the duck) ...:)
+@vexis+cecil
+vexis: You put the socks away in no order at all.
+cecil: It's a SOCK DRAWER! It's the one place in the universe with no rules!
+vexis: I could improve it.
+cecil: You said you weren't gonna SAY that any more!
++vexis: Pairs. That's all I ask. Just PAIRS.
+-cecil: Fine. But I'm keeping ONE odd one. For freedom.
++cecil: Power to the SOCKS!
+-vexis: ...Chaos. All right. I'm told it's good for me.
+@vexis+emma
+emma: A cloud can so look like a rabbit!
+vexis: It is water vapour.
+emma: It's water vapour shaped like a RABBIT!
+vexis: I've been looking for eleven minutes. It is NOT a rabbit.
++emma: See? They see it too!
+-vexis: ...Oh. OH. It's the EARS. It was the ears the whole time.
++vexis: Thank you. It is plainly a boat.
+-emma: You SAW something! You saw a BOAT! That COUNTS!
+@vexis+dennis
+dennis: You don't need a chart for a hole. You just dig.
+vexis: Then how do you know when you've arrived?
+dennis: There's a bottom.
+vexis: And if there ISN'T?
++dennis: There's always a bottom. That's what I love about 'em.
+-vexis: I've been in a place with no bottom. I'll bring the chart anyway.
++vexis: Thank you. Two charts.
+-dennis: Bring what you like. I'll be in the hole.

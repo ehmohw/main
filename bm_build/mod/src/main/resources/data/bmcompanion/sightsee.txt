@@ -590,3 +590,22 @@ s.bastion: Theirs all run to gold. Gold never once pulled back.
 s.endcity: They let go of everything, very gently, one at a time. I've never seen it done so well.
 s.outpost: There's somebody's father in that cage. His thread goes all the way over that hill.
 s.wreck: These still go to the shore. Nobody ever told them they could let go.
+@vexis
+g.up: A better hull. Good. There is only one of you in there.
+g.down: I have calculated it twice. The other one was better. I am sorry. I am trying to be tactful.
+g.first: At last. I had been worrying. It is a new thing, worrying. It is very loud.
+g.same: You have changed your outside, for no reason. I would like to try that.
+g.bare: So that is the shape of you. I thought that you might be a machine.
+g.cold: You have taken off your plating, in the dark, with things in it. Explain this to me. Quickly.
+s.pyramid: So much stone, so that one person would be remembered. I used to think it was a waste.
+s.jungle: They hid it, and then the forest hid THEM.
+s.monument: One eye, and a great many servants. Shall we give them the afternoon off?
+s.mansion: Many rooms, one cruelty. It is badly run. I say that as an expert.
+s.stronghold: A door between worlds. Please, do be careful what you go through one FOR.
+s.city: It called for help, and the thing that came was worse. I have been the thing that came.
+s.trial: It tests you, and then it REWARDS you. We only did the first part.
+s.fortress: A supply line, over fire. Whoever built this was frightened of walking.
+s.bastion: They are guarding gold from everyone, including each other.
+s.endcity: These people went out among the stars, and took nothing. I did not know that was allowed.
+s.outpost: Cages. I am going to open that one. I have a great many to make up for.
+s.wreck: They were all going somewhere different, on the one boat. And then they were not.

@@ -9,6 +9,14 @@ N = lambda s: [round(float(x.rstrip('fd')), 4) for x in s.split(',')]
 HINT_CHAOS = 'Something is drawn on the other side of the page. Bring a Cracked Prism to a Dread Night.'
 
 
+def outfits():
+    """3.6i: what each follower can be dressed in, for the mod (life/Wardrobe): who | the player's score for it | 1=Name | ..."""
+    import phase99
+    with open('mod/gen_main/data/bmcompanion/outfits.txt', 'w', encoding='utf8') as f:
+        for g in phase99.groups():
+            f.write(' | '.join([g[0], g[2]] + [f"{k}={v[0]}{' Ribbon' if g[1] == 'ribbon' else ''}" for k, v in sorted(g[4].items())]) + '\n')
+
+
 def main():
     import phase220
     crew = json.load(open('mod/gen_main/data/bmcompanion/crew.json'))['crew']
@@ -26,6 +34,7 @@ def main():
                 parts.append(dict(m=m[1], t=g('translation'), l=g('left_rotation'), s=g('scale'), r=g('right_rotation'), d=(re.search(r'item_display:"(\w+)"', l) or [0, 'none'])[1]))
         assert parts, k
         out.append(dict(k=k, n=c['name'], c=c['color'], kind=words[k][0], e=words[k][1], h=phase220.HINT.get(k, HINT_CHAOS), p=parts))
+    outfits()
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     json.dump(out, open(OUT, 'w', encoding='utf8'), separators=(',', ':'), ensure_ascii=False)
     print(f'dex: {len(out)} followers, {sum(len(x["p"]) for x in out)} parts, {os.path.getsize(OUT) // 1024} KB')

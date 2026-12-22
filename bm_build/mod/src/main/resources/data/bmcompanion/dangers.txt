@@ -647,3 +647,24 @@ h.boss: He has a mother. Do be brisk, but do be kind.
 h.vault: You looked at each other before you looked at the gold. I saw that.
 h.win: Tighter than when you went in. That's what I came for.
 h.fail: Never mind the treasure! Count heads! COUNT HEADS!
+@vexis
+n.blood: The moon has turned the colour of a warship. Stay close.
+n.inv: They are here. Those are my ships. Stand behind me. They still remember my face, a little.
+n.dread: Something is out there that has never once been told no. I know how to say it. I learned it from you.
+n.lucky: They are falling, and people are WISHING on them? On rocks? ...May I have one?
+v.dragon: One mind, for an entire world. Look how tired she is.
+v.wither: Three heads, and they agree about everything. That is never a good sign.
+v.warden: It hears. It does not listen. I know the difference now.
+v.elder: One eye, watching everything. It must be so lonely in there.
+v.ravager: Somebody has put a saddle on its anger. Remove whoever is holding the reins.
+v.creaking: A puppet. Look for the hand. There is always somebody at the other end.
+b.deep: It is listening for us. I will be as quiet as one person.
+b.soul: There are voices in the sand, and none of them agree. Good. Good for them.
+b.basalt: A burnt world. I did not do this one. I checked.
+b.pale: There is no colour here. We would have called it finished.
+b.void: Out there is where I fell from. It looks smaller than it did.
+h.in: I have planned eleven thousand invasions. This one has a coat check.
+h.boss: He is in charge. He looks exhausted. I can recommend stopping.
+h.vault: It is only yellow metal. And yet you are all smiling. I am beginning to see it.
+h.win: We took something, and nobody was improved. I believe this is called "fun".
+h.fail: It went wrong, and we are all still here. In the fleet, those never went together.

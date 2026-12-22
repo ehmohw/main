@@ -1,0 +1,29 @@
+# 3.6i: VEXIS, BACK AMONG ITS OWN. (life/Homecoming.) @place, then what it says there, one at a time, as you go through it: "move; face; words"
+# crash_site mothership red_mothership armada bridge (the Flagship's: where it stood)   -   fallen: the Armada, once its Admiral's been beaten again
+@crash_site
+lookup; surprised; A scout. It came down alone. I sent it. I sent all of them.
+tilt; worried; The engine failed in four places. They would have known, all the way down. We would have let them.
+nod; serious; There were two seats. Only one belt has been unfastened. ...Good. I hope that you ran.
+@mothership
+shiver; worried; Oh. It has said "welcome back". Do not worry. It says that to a voice I haven't got any more.
+point; serious; Third door. Do not touch the green one. The green one is a nursery. I know. I KNOW what is in the nursery.
+tilt; surprised; They are looking at me. They are waiting for the order. ...There isn't one. Go home. Go HOME. ...They don't know what it means.
+headdown; worried; I used to feel this whole ship, like a hand. Now it is only a room that I am standing in. It is so much smaller. So am I. I like it.
+nod; happy; If you find anybody in the pens, open the pens. I will hold the door. I would like to be the one who holds the door.
+@red_mothership
+flinch; panic; A Dreadnought. I named this class. I was pleased with the name.
+point; serious; The reactor is below us. It is running on a piece of a star. The star did not agree to it.
+shiver; worried; It is louder, on the red ones. It is asking me what I am. I keep on saying "one". It does not have a box for that.
+nod; angry; These have never lost. That is what I used to say. Shall we go and make a liar of me?
+@armada
+shiver; panic; ...There it is. The Hive-Star. I had forgotten that it was beautiful. I was only ever told that it was fuel.
+headdown; worried; Ten thousand voices, and I know every one, and not one of them knows me. Stay near. Say something. Say anything. Something ordinary.
+tilt; surprised; I learned to walk on this deck. Before. There was somebody holding my hand. I had forgotten that there was a hand.
+point; serious; The charts are that way. Every light on them is a world. I marked them. I did it very neatly.
+nod; worried; They will offer to take me back. They will be kind about it. If I go quiet, {you}, say my name. One name. It's enough.
+shake; angry; "IMPROVE," it says. No. NO. I have had a biscuit. I have been rained on. You have NOTHING to improve me with.
+lookup; happy; Do you know, I am not frightened? I looked for it. It is only sadness, and it is quite a normal size.
+@bridge
+shiver; worried; This is where I stood. Just here. You can see the marks. I stood for so long that the floor learned it.
+lookup; surprised; I looked out of that window for an age, and thought that I was looking at everything. I was looking at a star. It was eating it that made me stop seeing it.
+nod; happy; And that is where you stood. You cut the strings, and I asked you to show me. ...You did. Thank you. I wanted to say it here.

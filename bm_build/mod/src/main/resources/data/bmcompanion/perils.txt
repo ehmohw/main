@@ -311,3 +311,13 @@ d.drown: Hold tight! I'm reeling you in!
 d.fire: Your ends are singeing! Pinch them out!
 d.cactus: It's nothing but needles. Not one eye in the lot, so they're no use to anybody.
 d.lava: Thread burns! It'll BURN! Get out before I lose hold of you!
+@vexis
+k.1: That was an alarm. I know alarms. Walk as if you are not here.
+k.2: Twice. It is adjusting. We would be adjusting.
+k.3: It has very nearly worked out where we are. I know, because I would have.
+k.4: It is coming up. I was the thing that came, once. RUN, please.
+d.fall: Gravity did that. I can speak to it, if you like. We are acquainted.
+d.drown: That is not air! Up! UP! You only have the one of you!
+d.fire: You are burning. This is not the useful kind.
+d.cactus: It has one defence, and you walked into it. I admire its focus.
+d.lava: OUT! I have watched a star eat things. Get OUT!

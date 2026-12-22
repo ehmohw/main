@@ -176,6 +176,14 @@ final class Sights {
 		add(BOSSES, "demo", "pearl", "This fella needs a sandwich and a long talk!");
 		add(BOSSES, "omega", "pearl", "Your majesty! Loved the palace! Please don't kill us!");
 		add(BOSSES, "sovereign", "pearl", "I don't do business with that one. Nobody does. Read the... just HIT it!");
+		add(BOSSES, "vexis", "vexis", "That is who I was. Do not hesitate on my account. Cut the link. Somebody is still in there; somebody was.");
+		add(BOSSES, "sovereign", "vexis", "It says 'I', and it means everybody. I know that trick. Break it.");
+		add(DREAD, "sentinel", "vexis", "It is still guarding the door. Nobody has told it that it may stop. I would like to tell it.");
+		add(DREAD, "monstrosity", "vexis", "So many, forced to be one. ...I am going to need a moment. No. I am going to need to HIT it.");
+		add(PLACES, "dim:gutter", "vexis", "Nobody here agrees about anything. I could live here.");
+		add(PLACES, "p199_kingdom", "vexis", "They built a whole kingdom under a lid, and somebody still thought to put in windows.");
+		add(PLACES, "graveyard", "vexis", "One stone for each. One. I would like to read all of the names, please. Take as long as you need; I shall be some time.");
+		add(PLACES, "black_market", "vexis", "Everyone is shouting a different number. It's the loveliest noise.");
 		add(BOSSES, "vexis", "pearl", "Lady, whatever you're sellin', we already got one!");
 		add(BOSSES, "lantern", "pearl", "That's a GOURD! That's a prize-winnin', fire-breathin' GOURD!");
 		add(BOSSES, "chaos", "pearl", "The other one's evil?! There's an EVIL one?!");
@@ -404,6 +412,7 @@ final class Sights {
 		Map.entry("leo", "Too close. I'm the one wearing the metal. Under the trees - no. Not under the trees."),
 		Map.entry("celi", "One jellyfish, two jellyfish - okay, that was ZERO jellyfish!"),
 		Map.entry("pearl", "WHOA! Okay! That one's above my price range!"),
+		Map.entry("vexis", "That was four metres away. I would like it to be more metres."),
 		Map.entry("tul", "I've ridden out worse on a wetter deck. Not much worse."),
 		Map.entry("cecil", "That wasn't me! ...This time it really wasn't me!"),
 		Map.entry("ashur", "Show-off."),

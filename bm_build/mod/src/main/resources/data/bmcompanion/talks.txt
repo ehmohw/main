@@ -783,3 +783,149 @@ pearl: TWO? They were robbed!
 @deep pearl+kw
 kw: You aren't afraid. Down HERE. Why is there nothing in you to pull on?
 pearl: I been turned down by everybody alive, pal. What're YOU gonna do?
+# ---- 3.6i: VEXIS, the Unlinked: aboard its old ships, and everywhere else
+@crash_site vexis+emma
+emma: Do you think the pilot got away?
+vexis: The belt is undone. The tracks go toward the village.
+emma: So there might be a little alien living in a VILLAGE.
+vexis: ...I would like that to be true so much that I am going to stop looking for evidence.
+@crash_site vexis+dennis
+dennis: Lovely bit of plating, this. Who designed it?
+vexis: I did.
+dennis: It's rubbish at landing.
+vexis: It was never expected to come home.
+dennis: Then you didn't design a ship, did you? You designed a bullet with a chair in it.
+@mothership vexis+emma
+emma: Are you okay? You've gone all quiet.
+vexis: They're talking, and I can't hear what they say.
+emma: Is that sad?
+vexis: It is like walking past a house that you used to live in, and somebody else has the lamps on.
+@mothership vexis+leo
+leo: Which way?
+vexis: Left. There are six of them. I trained them.
+leo: Weak spot?
+vexis: They will wait for permission. We won't.
+@mothership vexis+cecil
+cecil: So, uh. This was your place, huh. It's... roomy.
+vexis: It is a factory for taking people apart.
+cecil: I was gonna say "needs a rug".
+vexis: ...It does need a rug. It would not have been as bad, with a rug.
+@mothership vexis+pearl
+pearl: Pal, ya never thought about sellin' tickets?
+vexis: We abducted people.
+pearl: Free transport! One-way! See, that's your PROBLEM right there!
+@red_mothership vexis+demo
+demo: You gave the orders on one of these.
+vexis: On all of these.
+demo: And you sleep?
+vexis: I have started to. I dream. Is it always the faces?
+demo: ...Yes. You get used to looking at them. You're supposed to.
+@red_mothership vexis+leo
+leo: Reactor's below?
+vexis: Yes. It was my idea to put it where nobody would dare.
+leo: We're going to break it.
+vexis: I would like to do the first one, please.
+@armada vexis+emma
+emma: Vexis? Vexis. What did you have for breakfast?
+vexis: What?
+emma: You said to say something ordinary!
+vexis: ...Toast. I had toast. It was slightly burnt. Thank you. Ask me another.
+@armada vexis+celi
+celi: They're drinking a STAR.
+vexis: Yes.
+celi: How long's it got?
+vexis: Longer than it would have had. You came. That bought it nine hundred years. I did the sum.
+@armada vexis+kw
+kw: So many of them, and not one grudge in the whole hive. How did you manage it?
+vexis: We took out the part that could hold one.
+kw: ...Even I would never have done that to anybody.
+vexis: No. I don't believe you would. You need them to feel it.
+kw: You say that as though it's worse.
+vexis: I say it as though it's DIFFERENT. I used not to be able to.
+@armada vexis+sovereign
+sovereign: YOU WERE THE VOICE.
+vexis: You were the dark.
+sovereign: DO THEY FORGIVE YOU?
+vexis: I haven't asked. I thought I'd be useful first, and ask after.
+sovereign: ...THAT IS WHAT I AM DOING.
+@armada vexis+apo
+apo: You had a FLEET. I had one island and a very long coil. I feel quite the amateur.
+vexis: It isn't a competition.
+apo: No. If it were, we should both be the prize fools.
+@armada vexis+cecil
+cecil: You nervous?
+vexis: My hands are doing something. I didn't tell them to.
+cecil: That's shaking, pal. That's just shaking. Everybody's do that.
+vexis: Everybody's? ...All right. Then I shall let them.
+@armada vexis+glitch
+glitch: "0N3 N0D3. D1SC0NN3CT3D. ST1LL RUNN1NG. H0W?"
+vexis: Somebody asked me what I would like to do next. Nobody had, before.
+glitch: "...S4V1NG TH4T."
+@armada vexis+don
+vexis: There was one of your kind in the pens. Subject 117. It chewed through the grille.
+don: Woof!
+vexis: ...It was you? It was YOU. Oh, well DONE.
+@any vexis+emma
+vexis: You talk to yourself, when you're reading.
+emma: Oh, sorry. Is it annoying?
+vexis: No. I do it too, now. I was wondering who answers yours.
+emma: ...Me? I think it's just me.
+vexis: Mine as well! I am SO relieved.
+@any vexis+leo
+vexis: You could speak more. You choose not to.
+leo: Yes.
+vexis: I had no idea that was a choice. It's very powerful.
+leo: Yes.
+@any vexis+cecil
+vexis: What does this spell do?
+cecil: Eh, not much. Makes a little light.
+vexis: What is it FOR?
+cecil: It's for when it's dark, and you're a kid.
+vexis: ...We mapped nine hundred worlds, and nobody put that on a chart.
+@any vexis+pearlq
+pearlq: They took my crew off me, when I came home. "For their own good."
+vexis: Whose good was it?
+pearlq: Not theirs, love. Not theirs.
+vexis: I have said "for their own good" more than anybody alive. I'm never going to say it again.
+@any vexis+fishy
+fishy: And is it quite comfortable, being only the one of you?
+vexis: It's roomy. There's an echo.
+fishy: I find that a small castle helps. And some gravel.
+@any vexis+ava
+ava: Do you miss them?
+vexis: They were never company. They were only... never not there.
+ava: That's a sort of lonely too, love. It's the worst sort.
+vexis: I didn't know there was a word for it. I thought it was the ship.
+@any vexis+pistachio
+pistachio: I was all on my own in the house for a hundred years.
+vexis: I was ten thousand people for nearly as long.
+pistachio: Which is worse, would you say?
+vexis: I think that we should have been neighbours.
+@any vexis+ashur
+ashur: What's your favourite colour?
+vexis: I haven't got one.
+ashur: Everybody's got one! PICK!
+vexis: ...That yellow. The one in the flower. Not the others, just THAT flower.
+ashur: That's the best answer anybody's EVER said.
+@any vexis+kettle
+kettle: Do you wanna play Simon Says?
+vexis: Who is Simon?
+kettle: He tells everybody what to do!
+vexis: No. No, thank you. May we play the one where everybody runs in different directions?
+kettle: TAG! YES!
+@any vexis+keeper
+keeper: One thread, now. I had to look twice. It used to be a rope.
+vexis: Is it a strong one?
+keeper: It's tied to somebody. That's all that strong means.
+@any vexis+chef
+chef: You have NEVER had soup?!
+vexis: We had nutrient.
+chef: SIT DOWN. Nobody SPEAK. This is the most important day of my LIFE.
+@any vexis+gem
+gem: (it draws a lot of little green people, all the same) ... (it draws one more, with a hat) :D
+vexis: That one's me? I've got a HAT?
+gem: \o/
+@any vexis+capshun
+capshun: "And 'we', said the creature, and then stopped, and said: 'I'."
+vexis: Could you read that bit again?
+capshun: "...'I', it said." The narrator will read it as often as it likes.

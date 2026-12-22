@@ -149,3 +149,7 @@ last: no u
 scold: I hold your thread, you know. All of it. Think about that. | Strike them again, and I shall tie you to somebody VERY talkative.
 oh: You've snapped a thread. A small one. Go and mend it, while it's warm. | Oh, don't. Those are so hard to spin again.
 last: I've never once seen that end well, and I have seen how everything ends.
+@vexis
+scold: Stop. That was an unkindness, and nobody ordered you to do it. That makes it WORSE. | I have commanded cruelty. It has a sound. You are making it.
+oh: It was smaller than you. We always chose the ones that were smaller. Please do not. | That was a someone. I have only just learned to tell. How is it that you forgot?
+last: I ended whole worlds, and I am trying to be sorry. What is YOUR plan?

@@ -30,6 +30,7 @@ ROSTER = {
     'glitch': ('glitch_pet_art', None, 'float'), 'gdoodle': ('goldendoodle_pet_art', None, 'bird'),
     'gem': ('gem_art', 'bm.cgp_', 'float'),                     # (3.4b: the Gem of Creativity - its sketches for Kettle, Capshun and Emma)
     'pearl': ('pearlman_art', 'bm.pmp_', 'biped'),              # (3.6c, the owner: he had no life of his own - nothing to pet, nothing to say)
+    'vexis': ('vexis_art', None, 'biped'),                      # (3.6i, the owner: "Vexis needs to be added to the followers' full of life")
     'keeper': ('keeper_art', None, 'float'),                    # (3.4e: the Keeper of Bonds - its idle weaving and wings, and its threads)
 }
 # the parts each follower's displays really carry, where the art module's names differ (from the built pack's tags)

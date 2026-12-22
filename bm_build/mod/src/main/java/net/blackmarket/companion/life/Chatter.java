@@ -52,7 +52,10 @@ public final class Chatter {
 			|| p.level() instanceof net.minecraft.server.level.ServerLevel l && !l.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, p.getBoundingBox().inflate(28), Moments::isMajorBoss).isEmpty();
 	}
 
-	/** nobody's talking to p, or about to */
+	/** nobody's talking to p, or about to - whatever the place (quiet: and it's a place for small talk) */
+	static boolean still(ServerPlayer p) { Floor f = floor(p); return Life.now >= f.busy && f.next.isEmpty(); }
+
+	/** nobody's talking to p, or about to, and it's no bad moment */
 	static boolean quiet(ServerPlayer p) { if (hushed(p)) return false; Floor f = floor(p); return Life.now >= f.busy && f.next.isEmpty(); }
 
 	/** would a line of this kind be let through now? (asked before one is picked, so none is used up on nothing) */

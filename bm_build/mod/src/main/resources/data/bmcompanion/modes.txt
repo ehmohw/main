@@ -219,3 +219,10 @@ s: There, you've some give in you again. A thread that can't snap can't really h
 g: The thread's still tied! It goes to NOTHING! It just goes to NOTHING! | I have them. I have the end. Why is there no one ON it?!
 b: Ah! Tight again! Oh, my dear, I nearly pulled the whole basket apart.
 m: Your thread went slack, that day, with you right in front of me. I've tied it twice since.
+@vexis
+c: You made that from nothing. No star was harmed? ...You must show me how. | Unlimited resources. Please be careful. I had those.
+f: You have no engine. I have looked for the engine. | Come and see! No - I cannot. You go. Tell me what the clouds are like from one person high.
+g: {you}? Your signal has - you never had a signal. How do I FIND you, if there is no signal? | This is what it was like. When the link was cut. Please. Say one word.
+b: There. One voice. Yours. Do not go silent on me again; I have had enough silence to know the kinds.
+s: You can be harmed again. I will stand a little nearer.
+m: You went silent, once, in front of me. I listened for you for a long time. I would like you to know that somebody did.

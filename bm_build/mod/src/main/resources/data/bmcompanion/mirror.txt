@@ -1,0 +1,259 @@
+# 3.6i: THEIR DOUBLES, AND THEIR CLOTHES. (life/Doubles, life/Wardrobe, through life/Dangers.) @follower, then key: a line | another
+# t: meet (another player's one of it) re (what that one says back) frame (one of it standing at a frame) two (two of somebody ELSE: {other})
+# o: new (an outfit never worn before: {outfit}) again (one it's worn) off (back in its own)
+@emma
+t.meet: You're ME! What's your favourite pie? ...That's MY favourite pie! | Oh wow. Is that what my hair does at the back?!
+t.re: Quick! What am I thinking? ...YES! I KNEW it! | Do you also have a Leo? Is he also like that?
+t.frame: Um. {you}? Why's there a ME on the wall? Hello? Me? ...She's not answering. I ALWAYS answer. | Is that what I look like when I'm not talking? I've never seen it before.
+t.two: TWO {other}s?! Can we keep both?
+o.new: {outfit}! It's got TWIRL! Watch! It's got so much TWIRL!
+o.again: Ooh, this one! I've missed this one.
+o.off: Back to being me-shaped! Comfy.
+@celi
+t.meet: Nope. There's one of me. That's the whole POINT of me. | Nice spear. Where'd you get it? ...Yeah. Me too.
+t.re: Bet I'm faster. | We're not doing the thing where we talk at the same - stop it. STOP it.
+t.frame: Why am I on a WALL? Who approved this? | She's just standing there. Blink, weirdo.
+t.two: Great. Two {other}s. As if one wasn't plenty.
+o.new: {outfit}, huh? ...Okay. Okay! I look DANGEROUS.
+o.again: This one's got a good pocket. I'm into it.
+o.off: Finally. I can move my arms.
+@leo
+t.meet: ...Good posture. | Who trained you?
+t.re: Same as you. | I'll take left.
+t.frame: He hasn't moved. Good discipline. | That's me. Why is that me?
+t.two: I count two {other}s. Confirm.
+o.new: {outfit}. It'll do. ...I like it.
+o.again: Fits. Still.
+o.off: Better. I know this one.
+@cecil
+t.meet: Whoa. WHOA. Handsome guy! Who's the handsome guy?! | Okay, which one of us did the cloning spell? Because I'm not paying for it twice.
+t.re: I was gonna say that! He stole my line! That's MY line! | One of us is the evil one. It's you. I called it first.
+t.frame: Did I take that nap standing up? ...Wait. I'm over HERE. | Hey! Hey, buddy! ...Rude. I'm so RUDE.
+t.two: Two {other}s! That's either magic or I need to sit down.
+o.new: {outfit}! Oh, I am INSUFFERABLE in this. I'm gonna be the WORST.
+o.again: The people demanded it back. The people is me.
+o.off: Ahh, the classics. Smells like home. Smells like soup.
+@kw
+t.meet: Another? No. I would have FELT another. ...You're very handsome. | I know what you're thinking. Naturally.
+t.re: You're less than I expected. | Don't look at me like that. I invented that look.
+t.frame: It has my shape, and nothing behind it. Is that what they'd have preferred? | How still I am. How well-behaved. I don't care for it.
+t.two: Two {other}s. Twice the shame. Generous.
+o.new: {outfit}. You're dressing me. I ought to mind. ...Is it meant to be this comfortable?
+o.again: This, again. I was rather hoping so. Don't repeat that.
+o.off: Myself once more. There's a draught.
+@demo
+t.meet: One of me was a mistake. Two's a policy. | Did you go back for him, too? ...Good.
+t.re: Don't. Whatever you're about to say. I've already thought it. | You look tired. I'm not being kind, I've just got a mirror.
+t.frame: So that's how I look when I'm no trouble to anyone. | Someone's hung me up. About time. Where's the noose?
+t.two: Two {other}s, and still only one supper.
+o.new: {outfit}. Somebody went without so that this could be made. ...No? You just BOUGHT it? For me?
+o.again: Hm. The good cloak. What's the occasion?
+o.off: Back to rags. They're honest rags.
+@apo
+t.meet: At LAST. An equal. | How tall you are. How well you carry it. We must never be seen together, nobody would look at anything else.
+t.re: After you. No, no. After ME. | I was about to compliment you. I see that you were about to as well.
+t.frame: A likeness! In my honour! ...I might have been asked about the lighting. | He is not saying anything. That cannot possibly be me.
+t.two: A second {other}. How repetitive.
+o.new: {outfit}. Oh. OH. Hold up a mirror. Hold up SEVERAL.
+o.again: Ah, my old friend. It has missed me.
+o.off: As nature intended. Nature had excellent taste.
+@pearl
+t.meet: Hey! That's my corner! Find your own - hey, nice coat! Who's your guy? | Pal! Partner! Two carts! TWO CARTS! We could own this TOWN!
+t.re: I'll give ya nine for that hat. ...Ya'd give ME nine for MINE? Deal! | Never kid a kidder, pal. ...Unless it's a slow day.
+t.frame: Who's mindin' the store?! ...I am?! I'm not PAYIN' me for that! | Look at him. Not sellin' a thing. I'm FIRED.
+t.two: Two {other}s! Buy one, get one! What am I bid?!
+o.new: {outfit}! Look at me! I'd buy anythin' from this guy!
+o.again: The customers love this one. I've had two compliments. One was me.
+o.off: The original packagin'! Mint condition!
+@tul
+t.meet: Blow me down! It's a mirror wi' LEGS! | Ye drowned an' all, did ye? Same night? ...Aye. Same night.
+t.re: Permission to come aboard me own self? | Ye owe me five gold. Ye'll remember what for.
+t.frame: Who's that ugly - oh. | He's on watch, is he? Someone ought to relieve me.
+t.two: Seein' double! Two {other}s! And I've not touched a drop! It goes straight through!
+o.new: {outfit}! Now THAT'S a captain! They'll be singin' about these buttons!
+o.again: Me shore-leave best! Lovely!
+o.off: Ahh. Salt and seaweed. That's the proper cut.
+@omega
+t.meet: I have been a ghost for an age, and you are the first thing that has ever haunted ME. | Were you a good king? ...No. I did not think so. Better now, though.
+t.re: I forgive you. I thought that one of us ought to say it. | You flicker at the edges. So I do that, as well.
+t.frame: So that is what it is, to look upon one's own ghost. I owe a number of people an apology. | There I am, and I am at peace. How strange to be jealous of it.
+t.two: {other}, and {other}. Has one of you died? It is all right, if so.
+o.new: {outfit}. I had thought that the dead were finished with new things.
+o.again: I wore this on a good day. I should like another.
+o.off: As I was. It weighs nothing. It never did, I suppose.
+@fishy
+t.meet: Good heavens! It's MOI! | I say, we've the same castle! Did you get it at the same shop?
+t.re: Shall we bow? ...We're bowing. We're slopping. Do let's stop! | Charmed! Charmed! No, no, *I'm* charmed!
+t.frame: That fellow's very still. Has anyone changed his water? | One had hoped for an oil painting, but how flattering!
+t.two: A pair of {other}s! Like candlesticks!
+o.new: {outfit}! One feels positively AMBASSADORIAL!
+o.again: An old favourite! It brings out my orange.
+o.off: Back to one's own bowl! Bliss!
+@dennis
+t.meet: Which shift are you? | That's my pick. ...That's YOUR pick. Same nick in it and everything.
+t.re: You'll want to watch that left knee. It goes in about an hour. | Two of us. Good. We'll be done by tea.
+t.frame: I'm slacking! Look at me! I'm SLACKING! | Good frame, that. Mitred corners. The fella in it's a bit rough.
+t.two: Two {other}s. Right. I'll need a longer list.
+o.new: {outfit}. It's CLEAN. What am I meant to do in something CLEAN?
+o.again: This one's worn in just right.
+o.off: That's better. That's got proper dirt on it.
+@pistachio
+t.meet: Oh! I've a ghost! I mean, I'm - oh, you know what I mean, sir, you're ME! | Do you dust the top of the wardrobes, or only the bits people see? ...Oh, thank goodness. Both.
+t.re: After you with the feather duster. | I like what you've done with the sheet.
+t.frame: I've left one of me out! I'm so sorry, I'll put me away directly! | He's gathering dust. I'll just - may I? It's only me.
+t.two: Two {other}s for dinner! I'll lay another place.
+o.new: {outfit}! For ME? But who'll be waiting on me, dressed like that?
+o.again: I pressed it specially. I hoped you'd ask.
+o.off: Back in the old uniform. I do feel more useful.
+@ashur
+t.meet: TWINS! WE'RE TWINS! WHO'S OLDER?! | You wanna throw rocks at each other? ...BEST FRIEND!
+t.re: I'M OLDER! | JINX! JINX JINX JINX!
+t.frame: Why won't she PLAY? ...I'm boring when I'm on a wall. | Hey! HEY! You're ME! Do something COOL!
+t.two: TWO {other}s! One for each TEAM!
+o.new: {outfit}! I look like a grown-up! A COOL one! With POWERS!
+o.again: This one! THIS one's the one I win things in!
+o.off: Me again! It was itchy.
+@chef
+t.meet: Two of us?! In ONE kitchen?! IMPOSSIBLE! | You! You salt it BEFORE or AFTER? ...CORRECT!
+t.re: He is a GENIUS! Who IS he?! | Taste this. ...He says it needs salt! He is RIGHT! I HATE him!
+t.frame: Why am I standing there?! The stew is BURNING! | They have HUNG me! Like a HAM!
+t.two: Two {other}s! I need more BOWLS!
+o.new: {outfit}! It is TOO beautiful! I will spill on it! I am ALREADY spilling on it!
+o.again: Ah! There is still sauce on it! Good sauce!
+o.off: The apron. The TRUE skin of a chef.
+@neighbor
+t.meet: Hey hey! Howdy, neighbor! ...Hey, that's MY howdy! | You take the low part, I'll take the high part! Count us in!
+t.re: And a-one! And a-two! | That's harmony, neighbor! That's what that IS!
+t.frame: Tough crowd. I'm the crowd! | He's holding a real long rest. REAL long.
+t.two: Two {other}s! It's a duet!
+o.new: {outfit}! Now THIS is a stage outfit! Where's the stage?!
+o.again: Back by popular demand!
+o.off: Unplugged and comfy! That's my kinda set!
+@ava
+t.meet: Oh, my dear. You look as if you could use a hug. I know that I could. | Is your girl well? ...Mine, too. Oh, I am glad.
+t.re: Have you been sleeping? No. Nor have I. We ought to scold each other. | You've kept the ring. So have I.
+t.frame: I do look tired. Has nobody told me that I look tired? | There's a me who stays at home. I hope that somebody talks to her.
+t.two: Two {other}s! Two to worry about. Oh, well. There's always room.
+o.new: {outfit}. Oh, it's lovely. I haven't had a new thing since - it's lovely. Thank you.
+o.again: I was wearing this the day that we laughed so much. Do you remember?
+o.off: There. That's only me, then.
+@pearlq
+t.meet: Bloody - pardon me. Bloody - PARDON us! | Right. Which of us is captain? ...Both. Fine. You take the port side.
+t.re: Race you up the rigging! | I'd know that hat anywhere! I STOLE that hat!
+t.frame: That's me, stuck indoors. I've had NIGHTMARES like this. | She looks proper royal. I never look like that. It must be the not moving.
+t.two: Two {other}s! That's a crew, near enough!
+o.new: {outfit}! Oh, I could start a WAR in this! Or stop one! Depends on the shoes!
+o.again: Lucky, this one. I've only been shot at in it twice.
+o.off: That's better. I can climb in this.
+@bloo
+t.meet: You're big. | You smell like me. ...Good smell.
+t.re: Hrn. Same. | You take the sunny side.
+t.frame: Small. Quiet. That's not me. ...Is it? | Who's looking after him?
+t.two: Two {other}s. More to carry.
+o.new: {outfit}. Soft. Is it for me? For keeps?
+o.again: I like that one. It's got your smell on it.
+o.off: Just fur. Good.
+@bender
+t.meet: (sniff. Sniff sniff. It's HIM. He sniffs himself. He's still here. So who's THAT?! His tail doesn't know what to do.) | (they go round and round and round each other, and now nobody knows which one's yours)
+t.re: (the other one's got the same idea, at exactly the same time, and they've bumped noses) | (they've found one stick. They've each got an end. Neither of them's ever been so happy.)
+t.frame: (he barks at it. It doesn't bark back. He brings it his second-best sausage, and waits.) | (he sits down next to himself, very straight, and copies him)
+t.two: (he sniffs {other}. He sniffs {other}. He looks at you: you've got a spare.)
+o.new: (he's turning in circles, trying to see his own back. {outfit}! He's a GOOD BOY in {outfit}!)
+o.again: (he puts his head through the hole all by himself)
+o.off: (a very long shake, nose to tail)
+@bones
+t.meet: (circles. The other one circles. It's the most polite threat anyone has ever seen.) | (he shows all his teeth. The other one shows all his teeth. Same teeth! FRIENDS!)
+t.re: (chomp? Chomp. They've agreed on something.) | (they swim side by side, exactly in time, and everybody else backs away)
+t.frame: (he bumps it with his nose. It doesn't bump back. He tries again, gentler.) | (he hovers next to it, quite still, to see what the point of it is)
+t.two: (one {other} for each side of his mouth. He's JOKING. Look, he's smiling.)
+o.new: (he's never looked so sharp, and that's a high bar. {outfit}! He does a slow pass, so that everyone can see.)
+o.again: (a pleased little barrel roll)
+o.off: (sleek again. Whoosh.)
+@capshun
+t.meet: "'Good evening,' said the narrator. 'Good evening,' narrated the narrator." | "There were now two narrators, and the story began to go in two directions at once."
+t.re: "The other one was the unreliable narrator." | "'He's wrong,' they both said."
+t.frame: "And there, on the wall, was the author photo." | "He had stopped mid-sentence. The narrator felt a chill, and quickly finished this one."
+t.two: "A twist! There were TWO {other}s! The narrator had not planned for that."
+o.new: "And in the next illustration, the narrator was wearing {outfit}. Nobody explained it. He looked marvellous."
+o.again: "He wore it in an earlier chapter, to great acclaim."
+o.off: "Plain black and white. The classics never date."
+@kettle
+t.meet: You're ME! You're ME! Turn sideways! ...WE'RE BOTH GONE! | Are you flat too?! We could make a BOOK!
+t.re: TA-DA! ...Hey! I was going to do ta-da! | I'm it! No, YOU'RE it! We're BOTH it! Who's RUNNING?!
+t.frame: I'm a PICTURE! I mean, I was ALREADY a picture, but now I'm in a FRAME! | Psst! Hey, me! Blink if you're playing statues! ...I'm SO good at it!
+t.two: Two {other}s! No fair! I want two of EVERYBODY!
+o.new: {outfit}! I'm all COLOURED IN! Look at the back! Did they do the back?!
+o.again: This one's my fast one! It makes me fast!
+o.off: Back to plain paper! You can draw on me again!
+@henry
+t.meet: (they've stopped a yard apart. Neither one blinks. This could take the rest of the day.) | (for the first time in his life, somebody is looking at him the way he looks at everybody)
+t.re: (the other one yawned first. Henry has won. He'll be telling people about it.) | (they've both turned their backs, at the same moment. It's a sign of enormous respect.)
+t.frame: (he's found a statue of himself. It's about time.) | (he looks at it. He looks at you. He'd have made it larger.)
+t.two: (another {other}. He was barely putting up with the first.)
+o.new: (he sits perfectly still, in {outfit}, and lets you look. You may look for one minute.)
+o.again: (this one shows off his good side. They're all his good side.)
+o.off: (he washes. Everywhere. For an hour.)
+@nia
+t.meet: (jingle? ...Jingle?! There's an ECHO! With EARS!) | (POUNCE! They both pounced! They've met in the middle!)
+t.re: (jingle jingle! JINGLE JINGLE! They're having a conversation!) | (the other one's chasing her tail. She's chasing the other one's tail. It goes round and round.)
+t.frame: (she's behind it. She's in front of it. There's no way IN to it! How did she get IN there?!) | (she boops it, very gently. It doesn't boop. She sits down beside it, in case it's sad.)
+t.two: (one {other} for the front lap, and one {other} for the back lap!)
+o.new: (she's in {outfit}! She's stuck in {outfit}! No, she isn't! She's MAGNIFICENT!)
+o.again: (she came running when she saw which one it was)
+o.off: (wriggle, wriggle, POP. Free!)
+@lightbringer
+t.meet: Two dawns, in one sky. The shadows won't know which way to fall. | I had wondered what it was like, to have me walk into a room. It's quite bright, isn't it?
+t.re: Shine on, sister. I shall take the other half. | Do you doubt, too? ...Oh, good. I thought that it was only me.
+t.frame: A lamp that nobody has lit. Give me a moment with her. | She stands so quietly. I'd forgotten that light can do that.
+t.two: {other}, and {other} again. The light has a favourite, it seems.
+o.new: {outfit}. I'd thought that light went with everything. Now I am certain.
+o.again: I wore this into the dark once. It did very well.
+o.off: Only the light I was given. It's enough.
+@sovereign
+t.meet: NO. ONE WAS TOO MANY. ...HELLO. | ARE YOU BOUND, OR ARE YOU HIM? ...GOOD. SIT WITH ME.
+t.re: BOUND. | I AM ALSO SORRY.
+t.frame: I AM ON A WALL. I DO NOT FRIGHTEN ANYBODY. LEAVE IT UP. | HE IS VERY QUIET. I HOPE THAT HE IS HAVING A GOOD THOUGHT.
+t.two: TWO OF {other}. WHICH ONE DO I GUARD. ...BOTH.
+o.new: {outfit}. IT IS NOT MADE OF ANYONE. THANK YOU.
+o.again: THIS ONE. A CHILD WAVED AT ME IN THIS ONE.
+o.off: MY OWN. IT IS HEAVY. I KNOW WHY.
+@glitch
+t.meet: "DUPL1C4T3 1NST4NC3 D3T3CT3D! ...H1, M3!" | "1D C0NFL1CT! 1 W4S H3R3 F1RST! ...S0 W4S 1!"
+t.re: "C0PY 0F M3 (2).3X3" | "M3RG3? N0. H1GH F1V3? Y3S."
+t.frame: "1S TH4T MY S4V3 F1L3?!" | "M3: FR0Z3N. H4V3 Y0U TR13D C0NTR0L-4LT-D3L3T3?"
+t.two: "{other} D3T3CT3D TW1C3. N0T MY F4ULT. TH1S T1M3."
+o.new: "N3W SK1N 3QU1PP3D: {outfit}! R4R1TY: Y3S!"
+o.again: "L04D1NG F4V0UR1T3 PR3S3T..."
+o.off: "R3S3T T0 D3F4ULT. CL4SS1C M3."
+@gdoodle
+t.meet: (HONK?! There is ONE golden goose! There has only EVER been ONE golden - HONK! HONK HONK HONK!) | (they've squared up, necks out. Then each of them sees how good the other one looks.)
+t.re: (HONK. A salute, from one legend to another.) | (they've started preening each other. It's going to be a while.)
+t.frame: (a portrait! In GOLD! FINALLY somebody's done it properly!) | (she tilts her head. It doesn't. She adjusts her neck to match. Yes. That IS her best angle.)
+t.two: (she bites one {other}, and then the other, to see if they're both real)
+o.new: ({outfit}! She parades. There's no parade. There is NOW.)
+o.again: (she arches her neck. She knows EXACTLY how she looks.)
+o.off: (pure gold, head to foot. Who needs clothes?)
+@gem
+t.meet: :O ... :O ... :D :D | (it draws a mirror round the other one. The other one draws a mirror round IT.) ???
+t.re: :D :D ! | (they're drawing the same duck, from both ends. They've met in the middle.) \o/
+t.frame: ? (it draws a little speech bubble next to it, and waits) ... :( | (it draws the framed one a friend, so that it isn't by itself) :)
+t.two: O_O O_O (it draws two of them, holding hands)
+o.new: *o* *o* *o* (it draws sparkles all round itself)
+o.again: ^-^
+o.off: :) (it colours itself back in)
+@keeper
+t.meet: Oh! You've my basket! Then who's been holding - oh, there are TWO ends! | I've often wondered who ties mine. It's you, isn't it?
+t.re: And you tie mine. Well. That explains the knots. | Hold this end a moment, dear. There. Now we'll never lose each other.
+t.frame: There's a thread from me to me. It hums, just a little. | She's only resting. Every spool has to stop turning some time.
+t.two: Two {other}s, on the one thread. Now, how did I do that?
+o.new: {outfit}. Oh, feel that weave. Somebody had time, and love, and very good light.
+o.again: I've mended this one twice. That's how you know that it's a favourite.
+o.off: My own old robe. I know where every stitch of it came from.
+@vexis
+t.meet: Another Vexis. ...What are you thinking? You don't know what I'm thinking, either? Oh, THANK you. | We are - no. I am, and YOU are. Two. That's two separate people. How marvellous.
+t.re: I'm one, too! | I have decided to like the colour yellow. Which did you choose? ...GREEN? How could you possibly - oh, this is WONDERFUL.
+t.frame: It has my face. It isn't linked to me. I tried. ...I'm glad. I hope that it's happy. | Hello. You needn't stand to attention. Nobody's going to give an order.
+t.two: Two {other}s, and they're not even connected. They just happen to be alike. I'll need to sit down.
+o.new: {outfit}. I've never been given a thing that wasn't issued. ...Is it all right if I keep looking at it?
+o.again: I asked myself which one I'd like, and there was an ANSWER.
+o.off: Only me. I used to think that was too little to go out in.

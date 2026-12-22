@@ -202,7 +202,7 @@ final class Touch {
 	static final Set<String> FEMALE_FOLLOWERS = Set.of("emma", "celi", "ava", "pearlq", "nia", "gdoodle", "pxemma", "dryad");
 	static final Set<String> UNDEAD_VILLAIN = Set.of(
 		"demo", "apo", "omega", "sovereign", "bones", "ashur",
-		"stalker", "wil", "vexis", "lantern", "mireling", "ratking", "count", "spawner", "kw", "eggbert", "batty"
+		"stalker", "wil", "lantern", "mireling", "ratking", "count", "spawner", "kw", "eggbert", "batty"
 	);
 	static final Set<String> WARRIOR_FOLLOWERS = Set.of(
 		"leo", "tul", "pearl", "celi", "lightbringer", "sovereign", "kw", "bloo", "demo", "omega", "ashur", "cecil",
@@ -508,7 +508,6 @@ final class Touch {
 			case "knight" -> "(The Hollow Statue Knight salutes crisply, folding the " + itemName + " into its stone plate)";
 			case "stalker" -> "(The Stalker's shadow coils silently around the " + itemName + " with an approving rasp)";
 			case "wil" -> "(Wilfrey's bones rattle appreciatively as he pockets the " + itemName + ")";
-			case "vexis" -> "(Vexis's chains chime darkly as it claims the " + itemName + ")";
 			case "lantern" -> "(the Arachno-Lantern's flame flares brightly around the " + itemName + ")";
 			case "mireling" -> "(the Mireling chitters happily and tucks the " + itemName + " into its moss)";
 			case "ratking" -> "(the Rat King's crown glints approvingly as it accepts the " + itemName + ")";

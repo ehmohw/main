@@ -366,3 +366,46 @@ wish: camp:fire ~ Cook over an open fire ~ I'm always in kitchens. Take me somew
 wish: bring:pumpkin ~ Pick the perfect pumpkin ~ A quest! A SERIOUS quest! I require a pumpkin. Not any pumpkin. THE pumpkin. ~ You'll know it when you see it. It will look back at you. ~ (knock knock) ...Oh. Oh, that's a B flat. That's PERFECT. ~ Anyone can cook a good pumpkin. To choose one, you have to care about somebody.
 k: cake ~ The Corner Piece ~ saturation:hungry ~ A chef gives away every slice but one. That is the rule. The last is for the cook, alone, standing up, in the dark. I'm tired of eating it alone. Here is the corner piece. - Votre Chef ~ Don't eat it! It's symbolic! ...It's also delicious. Oh, the agony of it. DON'T eat it.
 home: smoker furnace campfire cauldron ~ nod ~ campfire_cosy_smoke ~ (he tastes it, shuts his eyes, and adds one single grain of salt) | Nobody lift that lid! NOBODY LIFT THAT LID!
+@vexis
+hi: You called one name. I answered. That still surprises me. | I am here. Only I. It takes much less time to arrive. | {you}. I came by myself. I am becoming good at it.
+am: The star has come up. Nobody ordered it to. I watched.
+night: I used to have a chart of these. Every light was marked. I would rather just look.
+rain: Water, from above, without a purpose. I have been standing in it for some time.
+snow: No two are the same. We would have corrected that. I am glad nobody did.
+hot: Your star is very small, and very well-behaved.
+ocean: It moves, and nobody is moving it.
+cave: It is quiet down here. I know quiet now. It used to frighten me. Now I bring my own.
+nether: It smells of the Forge. I do not like how well I know that.
+end: Far out, past the islands, there is a red star. Do not ask me to point. I would be exact.
+cherry: They fall off, and the tree is not alarmed. I asked it.
+village: So many of them, and not one knows what the next is thinking. How do they stand it? ...How wonderful.
+p.market: Each of them wants something different. I counted. Then I bought a button. I wanted a button. | He asked me my price. I said I had been a fleet. He said that was not a number.
+p.ship: The walls are humming a word. I know the word. I am not going to answer it. | Left, then left, then down. I drew these corridors. I am sorry about the corridors.
+p.grave: One stone each. One name each. We never wrote any of them down. | I would like to have a stone, one day. With one name on it.
+p.old: This was somebody's, and then nobody's. I am the same, the other way about. | They kept a chair for each person. We had no chairs.
+p.dungeon: There are four of them behind that door. They are breathing out of step. Good. It is easier when they are out of step. | A trap. The angle is poor. I could improve - no. Leave it. It has character.
+p.dread: Something here speaks with one voice, to make you feel that you are not alone. Do not listen. I was that voice. | It is asking me in. It is very polite. So were we.
+p.deep: I am small, in the dark, and I am not connected to anything. ...Would you walk where I can hear you? | Nothing answers down here. I called, once. Out of habit.
+p.nether: Hot. Loud. Poorly organised. I find that I am fond of it. | Fire for a ceiling. I have worked in worse. I have BUILT worse.
+p.ruin: We left places like this behind us. I did not look back at them. I am looking now. | A cup. Somebody was going to finish that.
+p.odd: I have no category for this. I have been standing here enjoying that. | What is it for? ...It does not have to be for anything? Say that again.
+m.elite: That one believes that it is better. I used to be certain of it.
+m.champ: Large. Decorated. Adored by itself. I recognise the type.
+m.blood: A red light in the sky means that somebody is giving an order. Do not obey it.
+r.place: I think about {place} at night. I have only the one pair of eyes' worth of it. It is enough. | At {place}, you asked what I thought. I had to go and find out.
+r.boss: {boss} fell. I have been on that side of it. You were kinder than you needed to be, with me. | When {boss} came, you stood in front of me. There used to be ten thousand of me. Nobody ever did that.
+r.close: You nearly stopped. If you had, there would have been one fewer voice. I had not understood, before, how much one is.
+r.storm: The sky made a mistake, very loudly, and then it was over. I should like to do it like that.
+low: It is quiet in here today. Not the good quiet. | I counted the worlds again. I should not count them.
+high: I chose a biscuit. There were two kinds. I CHOSE. | I made a joke to a cow. It was not a good joke. It was mine.
+fr: {other}, what are you thinking? No - do not tell me. I like that I do not know. | {other}, you walk on my left. I have noticed that I leave room for you. | {other}, if you were a planet, I would have turned the fleet round.
+re: I will keep that. I have a place for things people say to me. It used to be full of orders. | Thank you. I did not know that could be said to one person. | ...That is kind. I am checking whether it is an order. It is not.
+food: golden_carrot ; glow_berries cookie apple bread ; rotten_flesh spider_eye dried_kelp
+hint: There is a carrot, and somebody has made it GOLD. For no reason. I think about that person often. | We were fed through a tube. I have been told that food can have a crunch.
+picky: {other} does not like it. {other} is ALLOWED not to like it. May I have it?
+yuck: {other} ate that on purpose. I respect it. I will never understand it.
+biome: meadow flower cherry plains
+wish: biome:flower ~ See things that grew by themselves ~ May I want something? I have been practising. I want to see a great many flowers. ~ Somewhere they came up without being told where. ~ They are not in rows. None of them are in ROWS. ~ We made the red crystal grow by feeding it a star. These did it with rain. I would like to sit here until I have understood that.
+wish: village:people ~ Be one person in a crowd ~ I have been a crowd. I have never been IN one. Could we try it? ~ A village will do. I shall stand where people stand. ~ That one nodded to me. It did not know what I was. It just nodded. ~ I said "good morning" eleven times. Nine said it back. I was not in charge of any of them. It was the best day that I have had.
+k: ender_pearl ~ One Voice ~ night_vision ~ This was in the link when you cut it. It is a lens. I charted by it, before I was improved. It is the only thing I own that was mine first. I would like you to see by it. - Vexis (I signed it. One name. It fits on the line.) ~ Hold out your hand. This was never the hive's.
+home: bookshelf cartography_table bell flower_pot ~ tilt ~ end_rod ~ (it moves one book, and steps back, and moves it back again. It didn't have to. It just wanted to see if it could.) | I have put your things in order. Then I put one of them out of order. I hope that you find it.

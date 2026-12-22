@@ -249,3 +249,11 @@ f.creeper: It's coming undone! Get AWAY from it!
 f.alien: They cut people out of their own lives, and leave the ends hanging. Give me those SCISSORS.
 f.lucky: So many golden threads, all snagged on one creature. Let's have them loose.
 f.prime: Somebody brushed that coat every day. You can feel it. Waste nothing.
+@vexis
+f.warden: You intend to fight it. You. One of you. ...That is what they said about me.
+f.creaking: You are striking the puppet. Follow the link back to the tree. I know a good deal about links.
+f.enderman: It does not like to be observed. I was observed by ten thousand. I would have done the same.
+f.creeper: It is about to become a great many pieces! Back! I have never understood them!
+f.alien: That is one of mine. It was somebody, once. Do it quickly. Please. | He still turns his head when I speak. Look. He nearly remembers. | They are not wicked. They are only not alone. It comes to the same thing.
+f.lucky: Fortune has gathered on that one. Statistically, it is somebody's turn. Yours, I think.
+f.prime: An excellent specimen. ...I am sorry. I heard it as I said it. An excellent COW.
