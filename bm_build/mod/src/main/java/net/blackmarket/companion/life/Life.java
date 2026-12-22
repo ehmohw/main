@@ -79,7 +79,7 @@ public final class Life {
 			lastCampfire = -10000, lastBiomeSay = -10000, lastClutch = -10000, lastCushionBond = -10000,
 			lastFishSay = -10000, lastOreSay = -10000, lastSnackSay = -10000, lastCreeperWarn = -10000,
 			lastChefSnack = -10000, lastLightQuirk = -10000, lastTreasureQuirk = -10000;
-		boolean wasRaining, wasLow, sleeping, jukebox, cold, wasDreadNight, wasFishing;
+		boolean wasRaining, wasLow, sleeping, jukebox, cold, wasFishing;
 		String lastPlace = "";
 		final java.util.Set<Integer> seen = new java.util.HashSet<>();
 		boolean fetch = true; int chatter = 1;    // (the player's own settings: fetching on, chatter 0 quiet / 1 some / 2 lots)
@@ -96,10 +96,11 @@ public final class Life {
 
 	/** The server stopping (Outlive, from StopMixin - Fabric's SERVER_STOPPING never fires on the 26.4 server): every life
 	 *  animation let go, the bonds saved. */
-	public static void stopping() { Chatter.stopping(); Sights.stopping(); Hearts.stopping(); Travelling.stopping(); Pearlman.stopping(); for (S st : STATES.values()) { drop(st); if (st.lying != 0) up(st); } HomeLife.stopping(server); Bonds.save(); }
+	public static void stopping() { Chatter.stopping(); Sights.stopping(); Hearts.stopping(); Travelling.stopping(); Pearlman.stopping(); Dangers.stopping(); for (S st : STATES.values()) { drop(st); if (st.lying != 0) up(st); } HomeLife.stopping(server); Bonds.save(); }
 
 	public static void init() {
 		Pearlman.init();
+		Dangers.init();
 		ServerLifecycleEvents.SERVER_STARTED.register(s -> { server = s; Roster.load(s); Bonds.load(s); });
 		ServerLifecycleEvents.END_DATA_PACK_RELOAD.register((s, rm, ok) -> { Roster.load(s); for (ServerPlayer p : s.getPlayerList().getPlayers()) sendRoster(p); });
 		net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.JOIN.register((h, sender, s) -> s.execute(() -> sendRoster(h.getPlayer())));
@@ -175,7 +176,7 @@ public final class Life {
 				Hearts.tick(p, pp, crew, fight);
 			}
 			Sights.night(p);
-			if (now % 20 == 0) net.blackmarket.companion.body.HeistSize.tick(p);
+			if (now % 20 == 0) { net.blackmarket.companion.body.HeistSize.tick(p); if (p.level() instanceof ServerLevel here && !pp.sleeping) Dangers.tick(here, p, crew, fight); }
 			Scenes.tick(p, pp, crew, fight);                   // (with none of them left near, a scene still ends - and its props go)
 			states(p);
 		}

@@ -504,28 +504,12 @@ final class Reactions {
 	/** 3.5n Pillar 2: Biome, Dimension, and Dread Night awareness for the 30 Life Engine followers */
 	private static void tickWorldAtmosphere(ServerLevel level, ServerPlayer p, Life.P pp, List<Life.S> crew, boolean fight) {
 		if (fight || pp.sleeping || crew.isEmpty()) return;
-		// Dread Night onset reaction
-		boolean dread = Life.server != null && ChaosGem.isDreadNight(Life.server);
-		if (dread && !pp.wasDreadNight) {
-			pp.wasDreadNight = true;
-			Life.S t = Life.pick(crew);
-			if (t != null) {
-				Life.sayText(t, dreadLine(t.r), Chatter.Kind.REACT);
-				Life.face(t.f, t.r, "surprised", 80);
-				if (!Life.busy(t)) Life.gesture(t.f, "flinch", 18, -1);
-			}
-			return;
-		}
-		if (!dread) pp.wasDreadNight = false;
-
+		// (3.6c: the nights, and the grimmest biomes, are life/Dangers now)
 		// Dimension / Atmospheric Biome commentary
 		String dim = level.dimension().identifier().getPath();
 		String bio = level.getBiome(p.blockPosition()).unwrapKey().map(k -> k.identifier().getPath()).orElse("");
 		String place = dim.equals("the_nether") ? "nether"
-			: dim.equals("the_end") ? "end"
-			: bio.contains("deep_dark") ? "deep_dark"
 			: bio.contains("cherry_grove") ? "cherry_grove"
-			: bio.contains("pale_garden") ? "pale_garden"
 			: bio.contains("mushroom") ? "mushroom"
 			: "";
 		if (place.isEmpty()) { pp.lastPlace = ""; return; }
@@ -540,25 +524,6 @@ final class Reactions {
 				if (!Life.busy(t)) Life.gesture(t.f, mood.equals("happy") ? "hop" : "lookup", 24, -1);
 			}
 		}
-	}
-
-	private static String dreadLine(Roster.F r) {
-		return switch (r.key) {
-			case "emma" -> "The sky just turned wrong... stay close to me, okay? It's a Dread Night!";
-			case "leo" -> "Dread Night. Blades ready. Stay close.";
-			case "celi" -> "Ugh, Dread Night chills! Stick together and watch the shadows!";
-			case "apo" -> "A Dread Night falls. Keep my sunlight close — do not let the dark isolate you.";
-			case "demo" -> "Heh... Dread Night. Stay sharp; the things out tonight don't play fair.";
-			case "gem" -> "ToT";
-			case "bender" -> "(ears flatten and a low warning growl rumbles as the Dread Night falls)";
-			case "bones" -> "(circles tightly beside you as the sky turns dark with Dread)";
-			case "henry" -> "(Henry's fur bristles at the unnatural Dread Night sky)";
-			case "nia" -> "(Nia presses close to your leg, hissing softly at the Dread Night)";
-			case "gdoodle" -> "(hisses nervously and spreads her golden wings against the Dread Night)";
-			case "kw" -> "They'll come to ME first tonight. Old habit. Stay close, and let them be disappointed.";
-			case "keeper" -> "The threads pull taut... a Dread Night has begun. Hold fast to your crew.";
-			default -> r.animal() ? "(bristles uneasily as the Dread Night settles in)" : "Something's wrong with the night sky... a Dread Night! Stay close!";
-		};
 	}
 
 	private static String placeLine(Roster.F r, String place) {
@@ -589,30 +554,11 @@ final class Reactions {
 				case "pearl" -> "I'm a PENGUIN! In the NETHER! Who planned this route?!";
 				default -> "Whew, the Nether never gets any cooler. Stay sharp!";
 			};
-			case "end" -> switch (key) {
-				case "emma" -> "All that endless void below... stay right beside me, okay?";
-				case "pearl" -> "No walls, no floor, no RENT. Watch your step, sweetheart.";
-				case "keeper" -> "The End — where loose threads unravel into starlight. Tread lightly.";
-				default -> "Don't look down into the void... and don't stare at the Endermen!";
-			};
-			case "deep_dark" -> switch (key) {
-				case "leo" -> "Deep Dark. Quiet steps.";
-				case "pearl" -> "(whispers, which for him is just talkin') I can do quiet. This is me doin' quiet.";
-				case "emma" -> "(whispers) Sculk everywhere... let's tiptoe, okay?";
-				case "demo" -> "Sculk sensors... breathe quiet, move smart.";
-				default -> "(whispers) Deep Dark... watch the sensors and stay quiet!";
-			};
 			case "cherry_grove" -> switch (key) {
 				case "emma" -> "Cherry blossoms! Oh, I love it here — look at all the pink petals!";
 				case "pearl" -> "Petals by the bagful! 'Genuine royal confetti'. We're rich.";
 				case "pearlq" -> "What a lovely cherry grove — practically made for a stroll.";
 				default -> "Whoa, cherry blossoms everywhere! What a peaceful spot.";
-			};
-			case "pale_garden" -> switch (key) {
-				case "emma" -> "This Pale Garden gives me goosebumps... keep your eyes on the trees.";
-				case "leo" -> "Pale oak. Watch your back.";
-				case "pearl" -> "No colour, no birds, no customers. Three stars.";
-				default -> "Creepy quiet in this Pale Garden... watch the shadows between the trunks.";
 			};
 			default -> "Mushroom islands! At least nothing hostile spawns out here — nice breather.";
 		};

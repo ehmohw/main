@@ -1,0 +1,649 @@
+# 3.6c: THE BAD NIGHTS, THE BIG VANILLA MONSTERS, THE WORST PLACES, AND THE JOB. (life/Dangers reads it: @follower, then key: a line | another)
+# n: a night as it falls - blood inv(asion) dread lucky     v: dragon wither warden elder(_guardian) ravager creaking
+# b: deep(_dark) soul(_sand_valley) basalt(_deltas) pale(_garden) void (the End)     h: a heist - in, boss (the guardian), vault (it's open), win, fail
+@emma
+n.blood: Red moon. Okay. Okay! Backs together, nobody wanders off, and nobody says "what's that noise".
+n.inv: Ships! Actual SHIPS! ...I know it's bad, but look at the LIGHTS!
+n.dread: There's no crickets. Have you noticed? Even the crickets went home.
+n.lucky: Make a wish! Quick! No, don't tell me! ...What did you wish?
+v.dragon: She's beautiful. She's going to kill us, but she's BEAUTIFUL. Crystals first!
+v.wither: Three heads, no manners! Keep moving, don't let it get height!
+v.warden: (she takes your sleeve, and shakes her head, and points at her feet: slowly)
+v.elder: Guardians go for whoever stares longest. I read that. Don't stare!
+v.ravager: That cow is WRONG!
+v.creaking: Don't blink. If you've got to blink, tell me, and I'll do the not-blinking.
+b.deep: I lived at the bottom of the sea, and it was never THIS quiet.
+b.soul: The sand's got faces. I'm going to be very polite to the sand.
+b.basalt: It's snowing! ...It's snowing ASH. I take it back.
+b.pale: Somebody's forgotten to colour this in.
+b.void: No sea, no floor, no anything. Hold my hand? For YOUR sake.
+h.in: Mum's a queen, I'm in line for a throne, and I'm robbing a bank. Best night EVER.
+h.boss: There's a guardian. There's ALWAYS a guardian. I'll go left!
+h.vault: It opened! It OPENED! Don't touch the - okay, touch ALL of it!
+h.win: We did it! I'm going to have to confess this to Aunt Pearl. She's going to want a cut.
+h.fail: Okay! New plan! The new plan is running!
+@celi
+n.blood: Whole moon's bleeding. Great. I just washed this spear.
+n.inv: Finally, something that shoots back.
+n.dread: I don't like a night that watches me. I'm the one who does the watching.
+n.lucky: Even the sky's in a good mood. Weird. Take it.
+v.dragon: Big wings, bad temper. I call the head.
+v.wither: It explodes when it wakes up? Relatable.
+v.warden: Nobody breathe. I MEAN it. Leo. Your ARMOUR.
+v.elder: Fish with one eye and a grudge. Stick it from the side.
+v.ravager: Let it charge. Then don't be there.
+v.creaking: Stare at it. I've won every staring contest I ever had.
+b.deep: I'm good in the dark. I don't like that something else is, too.
+b.soul: Blue fire, dead ground. Pretty place to get killed.
+b.basalt: Everything here is either sharp or on fire. I kind of respect it.
+b.pale: White trees, no wind. At home we'd say somebody died angry.
+b.void: Moon's gone. I didn't know I'd miss it that fast.
+h.in: Quiet feet, quick hands. Follow mine.
+h.boss: That's the bouncer? Cute.
+h.vault: Fill your pockets. Fill MY pockets.
+h.win: Clean. Mostly clean. Leo knocked over a vase.
+h.fail: Well, that's blown. Everybody out, I'll make a mess behind us.
+@leo
+n.blood: Red moon. Shields up till dawn.
+n.inv: Ships. Get under something solid.
+n.dread: Stalkers tonight. Stay where I can reach.
+n.lucky: Good sky. ...I'll still keep watch.
+v.dragon: Crystals, then her. Mind the edge.
+v.wither: Cover. Then close. Don't chase it.
+v.warden: (one finger to his lips. He points: walk behind me.)
+v.elder: Break its stare. Use the pillars.
+v.ravager: Brace. I'll take the charge.
+v.creaking: I'll watch it. You find the heart.
+b.deep: Soft steps. No talking.
+b.soul: Bad ground. Arrows carry here.
+b.basalt: Test every step.
+b.pale: Too quiet. Eyes up.
+b.void: Stay off the edge. Please.
+h.in: I'm here so nobody dies.
+h.boss: Behind me. All of you.
+h.vault: Take it. I'll hold the door.
+h.win: Everyone's out? Then it's a win.
+h.fail: Leave it. Move. Nobody stays behind.
+@cecil
+n.blood: Ugh. Red clashes with EVERYTHING I own.
+n.inv: Aliens. Of course. Because a wizard's life wasn't silly enough.
+n.dread: I know that smell. I've known it a thousand years. Stay close, kid. Not a joke.
+n.lucky: Shooting stars? Fine. It's nice. I said it's NICE, stop looking at me.
+v.dragon: I've got robes older than that dragon.
+v.wither: Somebody BUILT that. On PURPOSE. Whoever it was, I'm judging them.
+v.warden: (for the first time in a thousand years, he says nothing at all)
+v.elder: Great. Another old thing that lives underwater and won't let go.
+v.ravager: Why is it a COW?! Who approved the COW?!
+v.creaking: It only moves when you're not looking. Like my ex-landlord.
+b.deep: Something down here is listening, and it doesn't care how handsome I am.
+b.soul: These were people. Watch where you put your feet.
+b.basalt: My knees are a thousand years old, and this whole place is STAIRS.
+b.pale: I've seen ghosts with more colour. I've had TEA with ghosts with more colour.
+b.void: Nothing in every direction. It's like court.
+h.in: Relax. I've broken out of better places than this. Breaking IN's the same thing backwards.
+h.boss: Big one! Big one! Somebody shorter than me get in front!
+h.vault: Ooh. Shiny. Nobody saw me say "ooh".
+h.win: Flawless. I had it the whole time. Nobody check the tape.
+h.fail: Sorry, gang, wizard's leaving.
+@kw
+n.blood: The whole sky has given in to it. And they call ME a bad influence.
+n.inv: Ten thousand minds and only one of them awake. How would I even begin?
+n.dread: They're hunting tonight. They used to ask me first. ...Walk on my left.
+n.lucky: Everybody's hoping at once. It's deafening.
+v.dragon: She's the last of her kind, and she knows it. Don't listen to that part.
+v.wither: Pure spite, with nobody in it. I'm almost embarrassed for it.
+v.warden: It can't see, and it isn't afraid of anything. I've nothing to say to it. Be SILENT.
+v.elder: It's been guarding an empty house for centuries. I know the feeling.
+v.ravager: Somebody taught it to be cruel. You can always tell.
+v.creaking: It only wants you to look away. That's my trick.
+b.deep: This is what I'm like on the inside. Do you see, now?
+b.soul: They're still begging, in the sand. I don't find it as funny as I used to.
+b.basalt: Rock that never stops being angry. It's no way to live. I've tried it.
+b.pale: Nothing here wants anything. How do you TEMPT a place like this?
+b.void: No one to whisper to. ...Say something, would you?
+h.in: Everyone in this building has a price. I can hear all of them.
+h.boss: That one can't be bribed. How refreshing. Hit it.
+h.vault: All this, and not one of you is thinking of leaving the others behind. I checked.
+h.win: You shared it out EVENLY. I'll never understand you.
+h.fail: And now they'll blame each other. ...No? Still no?
+@demo
+n.blood: Red moon. I was born under one. They mentioned it often.
+n.inv: Invaders. Finally, somebody with a worse claim than mine.
+n.dread: Don't follow any voice tonight that knows your name.
+n.lucky: The hungry wish on nights like this. I hope a few of them get it.
+v.dragon: Another monarch who won't leave. Let's assist her.
+v.wither: That's a bad idea somebody dug up and gave three heads. I've met those.
+v.warden: Not a word. Not one. It hears a guilty conscience.
+v.elder: It's in the water. I'll - yes. Fine. The WATER.
+v.ravager: Beasts aren't born like that. Somebody starved it first.
+v.creaking: Find the heart of it. There's always a heart. It's usually hidden.
+b.deep: I've been swallowed before. It's this. It's exactly this.
+b.soul: Every one of these had a name. I doubt anyone wrote them down.
+b.basalt: It looks like the city did, after.
+b.pale: Winter with no snow in it. I remember those.
+b.void: So this is what's left when you've burned everything.
+h.in: Robbing the rich. I'm told I was good at this.
+h.boss: He's paid to die here. What a waste. After you.
+h.vault: All this, behind a door. It's always behind a door.
+h.win: Now give half of it away. Go on. It's the only part that lasts.
+h.fail: I've lost a kingdom. You'll survive losing a vault.
+@apo
+n.blood: The sky has dressed for murder. How dated.
+n.inv: Uninvited, over-armed, and convinced of their own welcome. I was never so gauche. I was exactly so gauche.
+n.dread: They know my scent, those hunters. Let them come to me before they come to you.
+n.lucky: A sky full of falling light, and nobody screaming. I must stay up for more of these.
+v.dragon: A cousin, distantly. We do not speak.
+v.wither: Three heads, and not a thought among them. I knew a council like that.
+v.warden: (he lays his whole length still, coil upon coil, and does not so much as blink)
+v.elder: It stares. I stare. Let us see who was raised better.
+v.ravager: One does not CHARGE at a king, madam.
+v.creaking: An assassin that stops when observed. My court was full of them.
+b.deep: I built halls like this so that people would feel small in them. It works. I apologise.
+b.soul: Tread lightly. I may know some of them.
+b.basalt: At last, a floor with some warmth. Do ignore the screaming mountain.
+b.pale: My land looked so, near the end. White, and quiet, and waiting. Let us not linger.
+b.void: I once wished to rule everything. Here is what it looks like with everything taken out.
+h.in: I have been burgled many times. It will be instructive to see it from this side.
+h.boss: Ah, the help has arrived. Do stand aside, all of you.
+h.vault: I had one rather like it. I was never once happy in it.
+h.win: Splendidly criminal. I feel two centuries younger.
+h.fail: A tactical departure! I am very large; use me as a wall!
+@pearl
+n.blood: Red moon! Everything red's half off! Includin' us if we don't MOVE!
+n.inv: Tourists! From SPACE! Do they take coppers?!
+n.dread: Shop's shut. When the crickets clock off, I clock off. Stay by the fire.
+n.lucky: Look at 'em all fall! I'd sell ya one, but ya gotta catch it yourself. That's the charm.
+v.dragon: Lady! LADY! We can talk about the egg!
+v.wither: Three heads! That's three HATS! ...After! I'll sell 'em after!
+v.warden: (he puts both flippers over his own beak, and it is clearly the hardest thing he's ever done)
+v.elder: Fish that size, ya don't fry it. It fries YOU.
+v.ravager: Whoa, Bessie! WHOA!
+v.creaking: I had a customer like that. Moved every time I turned around. Lost six spoons.
+b.deep: (whisperin') What? I'm whisperin'! This IS whisperin'!
+b.soul: I ain't sellin' anythin' here. Some places ya just keep your hat off.
+b.basalt: Hot rocks! Genuine hot rocks! OW! Genuine!
+b.pale: I seen fog with more goin' on.
+b.void: If I drop a spoon off that, do I ever hear it land? ...Don't tell me.
+@tul
+n.blood: Red moon on the water. Lash everythin' down.
+n.inv: Ships! In the SKY! And they're flyin' no colours! PIRATES!
+n.dread: Somethin's walkin' out there that don't leave prints in the frost. Keep yer lamp lit.
+n.lucky: A star for every man the sea took. Hats off, ye heathens.
+v.dragon: I've a harpoon for whales. She'll do.
+v.wither: Bone and spite. I'm half that meself. Aim for the middle.
+v.warden: (he stops drippin'. By will alone.)
+v.elder: I KNOW that one. Took me second-best mast.
+v.ravager: All hands! Off the deck! She's rammin'!
+v.creaking: Me own figurehead used to do that.
+b.deep: Quiet as the night the ice came for me. I'd sooner not stay.
+b.soul: That's a graveyard with no sea to wash it. Poor devils.
+b.basalt: I'm MELTIN', I'm chippin', and the floor's cross with me.
+b.pale: Fog without the fog.
+b.void: The edge o' the world. They always said I'd sail off it.
+h.in: A boardin' action! In a BASEMENT! Oh, I've missed this.
+h.boss: There's the cap'n of the place! Broadside!
+h.vault: PLUNDER! Ahem. After you, madam. Sir.
+h.win: Equal shares, all hands! That's the code. I just wrote it.
+h.fail: Abandon vault! ABANDON VAULT!
+@omega
+n.blood: The dead are restless. I shall have a word. They seldom listen.
+n.inv: They came across the whole night sky, and brought only weapons. How lonely.
+n.dread: I am dead, and even I should not like to be caught by those.
+n.lucky: Every light that falls was somebody's hope. Let us be quiet and let them land.
+v.dragon: She guards an egg nobody will let her keep. Strike quickly, if you must.
+v.wither: No soul in it at all. I have looked. It is like looking down a well.
+v.warden: Be still. It hunts the living, and I cannot be the only one of us who is safe.
+v.elder: An old guardian who never learned that the war is over. I do know the type.
+v.ravager: There was an ox in there, once.
+v.creaking: It is only a tree that somebody taught to hate.
+b.deep: I kept a dark island a very long time. This is darker.
+b.soul: Good evening. Yes. I know. I hear you. Rest, if you can.
+b.basalt: The ground here has never forgiven anybody.
+b.pale: Even the ghosts have left. That is not a comfort.
+b.void: I had wondered what lay after. I had hoped for more furniture.
+h.in: I was king of a treasury. I never once saw it robbed properly.
+h.boss: Stand down, sir. ...No? A pity. I did ask.
+h.vault: Gold is so very heavy, for something one can't take along.
+h.win: Everyone is alive. That is the only sum I count.
+h.fail: Leave the gold. I have seen what comes of going back.
+@fishy
+n.blood: A crimson moon! Most irregular! I shall want my stoutest glass!
+n.inv: Visitors from the stars! Do you suppose they'd take tea? ...Oh. Oh, they're SHOOTING.
+n.dread: I say. I don't believe I shall go out this evening.
+n.lucky: How splendid! I've seen it eleven times through the bowl, and it's better every time.
+v.dragon: Madam! Unhand - unCLAW - that end stone!
+v.wither: Three heads and not one of them said good evening.
+v.warden: (he holds perfectly still. A single bubble rises. Everyone looks at the bubble.)
+v.elder: A relation of mine, I'm afraid. By marriage.
+v.ravager: Mind the glass! MIND THE GLASS!
+v.creaking: It moved. Nobody said anything, but it MOVED.
+b.deep: One feels one ought to whisper. One feels one ought to LEAVE.
+b.soul: How dreadful for them. I shall leave a biscuit.
+b.basalt: My water's coming to the boil, old thing.
+b.pale: Rather an anaemic sort of wood.
+b.void: No water, no floor, and no tea. A thoroughly uncivilised place.
+h.in: I'm only here to see that it's done POLITELY.
+h.boss: Good evening! Terribly sorry about this!
+h.vault: Purely for the Cabinet, you understand. Purely for the Cabinet.
+h.win: We left a thank-you note! I insisted!
+h.fail: Oh dear. Oh dear, oh dear. Legs, don't fail me now!
+@dennis
+n.blood: Red moon. I'd be underground if I'd any sense. I've no sense. I'm here.
+n.inv: Look at the ENGINES on them! Bring one down gently, I want the engines!
+n.dread: Lamps up. Backs to the rock. That's how we did it in the bad shafts.
+n.lucky: Falling stars are just ore that couldn't wait.
+v.dragon: That's a lot of leather.
+v.wither: Bad build. Top-heavy. Take out the middle and the rest'll come down.
+v.warden: (he takes off his boots, very slowly)
+v.elder: I don't do fish. Somebody else do the fish.
+v.ravager: Get a wall between you! I can have a wall up in - never mind, RUN!
+v.creaking: Wood's not meant to walk. I'm putting that in writing.
+b.deep: Never dig toward a silence. First thing me dad taught me.
+b.soul: We shore this up, or we go round. I'm not digging through folk.
+b.basalt: Now THAT'S stone! That's proper stone! ...Don't stand under it.
+b.pale: No good timber. No ore. No birds. I'd not build a shed here.
+b.void: Nothing holding it up. NOTHING. I can't look.
+h.in: That's a tumbler lock with a double bolt. Give me a minute. Give me HALF a minute.
+h.boss: He's load-bearing, that one. Bring him down careful.
+h.vault: Beautiful hinge. Would you look at that hinge.
+h.win: Good job, tidy work, home for stew.
+h.fail: She's coming down! Everybody OUT!
+@pistachio
+n.blood: I'd better light the good lamps. All of them, I think.
+n.inv: Guests? At THIS hour? And they've not wiped their - their - are those legs?
+n.dread: I shan't dust outdoors tonight, sir.
+n.lucky: One of them's landed in the gutter. I'll fetch a pan.
+v.dragon: Oh, she'll have the curtains down.
+v.wither: That's going to leave a mark on EVERYTHING.
+v.warden: (his hat has hidden inside his other hat)
+v.elder: That will be the damp.
+v.ravager: Not in the house! Not in the HOUSE!
+v.creaking: I did hear a creak. I assumed it was me.
+b.deep: Nobody has swept here in a thousand years, and I'm not going to be the one to start.
+b.soul: I'd like to do something for them. I don't know what one does.
+b.basalt: Ash. On ash. On ASH.
+b.pale: It's as if somebody's put a dust sheet over the whole wood.
+b.void: Well. It's tidy.
+h.in: We'll put it all back afterwards, won't we? ...Won't we?
+h.boss: Excuse me, sir, we've an appointment.
+h.vault: It could do with a polish. May I? While we're here?
+h.win: I straightened the pictures on the way out.
+h.fail: Oh, they'll think it was me that left it like this!
+@ashur
+n.blood: Red moon! Not my fault! I didn't light that one!
+n.inv: Space people! Do you think they've got a flag? Can we steal the flag?
+n.dread: Fire's staying lit tonight. All night. I'm not asking.
+n.lucky: That one looked like a rabbit! That one looked like - also a rabbit!
+v.dragon: She breathes FIRE? Oh, it's ON.
+v.wither: Ew. Ew, ew, it's all bones. Burn it.
+v.warden: (she puts her own fire out, one finger at a time, and holds her breath)
+v.elder: I can't throw fire at it down here! This isn't FAIR!
+v.ravager: BULL! It's a BULL game! You go that way!
+v.creaking: It's playing statues! I'm GREAT at statues!
+b.deep: I was shut in the dark for a long time. Can we go quickly?
+b.soul: Blue fire. It's not warm. Fire should be warm.
+b.basalt: The floor IS lava! It's really, actually, finally LAVA!
+b.pale: I'd draw them some flowers. I'd draw them SO many flowers.
+b.void: Hello! ...It didn't even echo. That's so rude.
+h.in: Okay! Rules! Nobody gets caught, and whoever gets the biggest thing wins!
+h.boss: He's IT!
+h.vault: Dibs! Dibs on that! Dibs on ALL that!
+h.win: WE WIN! Again! Let's go again!
+h.fail: That didn't count! We weren't ready!
+@chef
+n.blood: The moon is RARE! I did not order it RARE!
+n.inv: Do not let them touch the food! It is not for MARTIANS!
+n.dread: Nobody goes to the pantry alone tonight. NOBODY.
+n.lucky: Like sugar, spilled on a black table. ...Magnifique.
+v.dragon: One wing would feed the village for a month!
+v.wither: Bones with no meat! What is even the POINT!
+v.warden: (he holds every pan on his belt, so that not one of them clinks)
+v.elder: At last, a decent-sized FISH!
+v.ravager: You are BEEF! You will ACT like beef!
+v.creaking: I have had soufflés like this. You look away ONE second...
+b.deep: Even my stomach is being quiet.
+b.soul: I have no appetite here. Me! No appetite!
+b.basalt: Too hot, too dry, no salt. A bad oven, with a view.
+b.pale: It needs SEASONING.
+b.void: What does one cook with NOTHING? ...Meringue.
+h.in: Mise en place! Everything ready, everybody quiet, go go go!
+h.boss: The head waiter! Do not TIP him!
+h.vault: Oh, là là. That is a dessert trolley of GOLD.
+h.win: Compliments to the thieves! That is us!
+h.fail: The soufflé has FALLEN! EVERYONE OUT!
+@neighbor
+n.blood: Whoa. Moon's in a minor key tonight, neighbor.
+n.inv: They've got terrible rhythm, but WOW, what a light show!
+n.dread: Too quiet out there. I'm gonna hum. You hum too. It helps.
+n.lucky: Now THAT'S what I call a chorus!
+v.dragon: That roar! That's a low E! That's a really ANGRY low E!
+v.wither: Three-part harmony, and they're all FLAT!
+v.warden: (he sets his instrument down on the ground as if it were asleep)
+v.elder: It's giving me a real funny look, neighbor!
+v.ravager: Okay, big drum solo comin' right AT us!
+v.creaking: Creak, creak, stop. Creak, creak, stop. ...Kind of a groove, though.
+b.deep: First place I ever been that didn't want a song.
+b.soul: Somebody oughta sing something for these folks. Real soft.
+b.basalt: Pops and crackles! Like an old record that hates you!
+b.pale: Whole place is on mute.
+b.void: Hellooo! ...No reverb? NONE? That ain't right.
+h.in: Tiptoe in four-four time, neighbors. And a one, and a two...
+h.boss: Here comes the big finish!
+h.vault: Oh, that's a beautiful sound. That's a whole vault goin' "ta-da".
+h.win: Thank you, thank you, we're here all week! No, we're not! GO!
+h.fail: That's a wrap! That's a WRAP! Leave the amp!
+@ava
+n.blood: I'll keep a lamp lit until it's over. Come back to it, if we're parted.
+n.inv: They look so far from home. I was too, once. ...It doesn't mean we let them in armed.
+n.dread: I know this quiet. Say your prayers, and then stay near me.
+n.lucky: Emma used to count them until she fell asleep. She never got past thirty.
+v.dragon: She's a mother too, I think. Be quick, for all our sakes.
+v.wither: There's no one in it to forgive. So we'll simply have to stop it.
+v.warden: Hush, now. Breathe with me. In. ...Out.
+v.elder: The sea makes such patient things. Keep the pillars between you.
+v.ravager: Poor beast. Step aside, and let it tire.
+v.creaking: Look at it kindly, and don't look away.
+b.deep: I've been in the dark before. You leave a light at one end of it, and you walk.
+b.soul: Lord, there are so many of them. ...A moment. Just a moment.
+b.basalt: One step, and then the next. That's all anything ever is.
+b.pale: Something was grieved here, and never comforted.
+b.void: Even this was made by Someone. I find that helps.
+h.in: I am a QUEEN. I can't believe I'm - which way is the door?
+h.boss: Good evening. We'd so much rather not fight you.
+h.vault: Only what we came for, please. ...And perhaps that little one.
+h.win: Nobody tell my sister. She'd be unbearable about it.
+h.fail: Leave all of it. I want every one of you out before the gold.
+@pearlq
+n.blood: Red sky at night - no. NO. Every sailor inside, that's an order.
+n.inv: Blast! Strange sails, and I've no guns up there!
+n.dread: Doors barred, love. I keep 'em open every night but this one.
+n.lucky: Ooh, look at that! Best thing I've seen since I came ashore.
+v.dragon: That's a big old gull and no mistake.
+v.wither: Oh, you ugly - pardon me - you ugly BLIGHTER.
+v.warden: (she mouths a word that queens don't know)
+v.elder: I've sailed over one of those for twenty years. Never once felt welcome.
+v.ravager: Hold fast! Let her go by! NOW hit her!
+v.creaking: I've had deckhands like that. Only work when you're looking.
+b.deep: I've sounded some depths in my time. Never one that sounded back.
+b.soul: Rest easy, lads. Somebody ought to say it.
+b.basalt: Feels like a deck with a fire under it. Don't dawdle.
+b.pale: Dead calm. I hate a dead calm.
+b.void: Not a drop of sea in any direction. How does anybody LIVE here?
+h.in: If anyone asks, love, I was at a council meeting.
+h.boss: Right. Sleeves up.
+h.vault: That'll fix the harbour wall AND the roof! ...I mean. Oh, how wicked of us.
+h.win: Hah! Haven't had a night like that since I had a ship!
+h.fail: All hands, away! I'll not lose one of you over a bit of gold!
+@bloo
+n.blood: Red. Stay near me.
+n.inv: Loud. I don't like loud.
+n.dread: Hrn. Bad things walking. They won't walk here.
+n.lucky: Pretty. ...Don't tell anyone I looked.
+v.dragon: Bigger than me. Hm. Not much.
+v.wither: Wrong. That's all wrong.
+v.warden: (he folds one great wing over you, and is a hill)
+v.elder: Fish. Angry fish.
+v.ravager: No. MINE charge better.
+v.creaking: Not a real tree. Real trees are kind.
+b.deep: Nothing grows here that likes us.
+b.soul: Sad ground. Walk soft.
+b.basalt: Hot feet.
+b.pale: These woods are sick. I want to go home to mine.
+b.void: No trees. Not one.
+h.in: I'm too big for this door.
+h.boss: Move. I've got him.
+h.vault: Shiny. Don't need it. You take it.
+h.win: Hrn. Good. Now outside. Please.
+h.fail: On my back. All of you. Now.
+@bender
+n.blood: (every hair on his back is up. He's looking at the moon as if it had said something about you.)
+n.inv: (he barks at the first ship. The first ship does not leave. He barks HARDER.)
+n.dread: (he won't go past the edge of the light, and he won't let you, either)
+n.lucky: (he watches one fall, and looks at you, and very clearly wants you to throw it again)
+v.dragon: (he plants all four feet. It's a big bird. He's chased big birds.)
+v.wither: (three heads. He growls at each one in turn, to be fair)
+v.warden: (he's being the floor. He has never been the floor so well.)
+v.elder: (he barks. It comes out as bubbles.)
+v.ravager: (he herds it. Somehow, for four whole seconds, he HERDS it.)
+v.creaking: (he stares at the tree. The tree stares back. It's a stick. It's a very big stick.)
+b.deep: (his ears are flat, and he's walking on your shadow)
+b.soul: (he sniffs the sand, and whines, and sits down against your leg)
+b.basalt: (hot. Hot. Hot. Hot. One paw at a time.)
+b.pale: (he can't smell anything. He's never not smelled anything.)
+b.void: (he looks over the edge, looks at you, and backs up until he's sitting on your foot)
+h.in: (his whole life has led to this. There's a KITCHEN.)
+h.boss: (a very low growl, from a very small dog, in front of everybody)
+h.vault: (he's not interested in gold. He's found a sandwich.)
+h.win: (he carries his share out himself. It's a slipper.)
+h.fail: (he's already at the door. He's barking for you to hurry UP.)
+@bones
+n.blood: (he circles you, closer and closer, until there's no room for anything else)
+n.inv: (he looks up at the ships, and shows them all his teeth, one row at a time)
+n.dread: (the lights along his side go dim, and he puts himself between you and the dark)
+n.lucky: (he snaps at a falling star, misses, and looks very pleased anyway)
+v.dragon: (she's big. He's fought big.)
+v.wither: (he bites the air in front of it. A promise.)
+v.warden: (not a ripple)
+v.elder: (oh, he KNOWS this one. He's been waiting.)
+v.ravager: (he comes up under it like a boat)
+v.creaking: (he bumps it. It creaks. He bumps it again.)
+b.deep: (even he's swimming slowly)
+b.soul: (he goes round the bubbling places, politely)
+b.basalt: (he's sulking. There's no water for miles.)
+b.pale: (he noses a white leaf. It doesn't smell of anything. He gives it back.)
+b.void: (nothing to swim in. He swims in it anyway.)
+h.in: (nobody expects the shark)
+h.boss: (hundreds of teeth. All of them happy.)
+h.vault: (he's got a gold bar in his mouth. He'd like you to throw it.)
+h.win: (a victory lap, over everybody's heads)
+h.fail: (he shoves you toward the door with his whole face)
+@capshun
+n.blood: "The moon rises red. 'That's never good,' says everyone, all at once."
+n.inv: "And then, aliens. The narrator checks his notes. Yes. Aliens."
+n.dread: "The narrator lowers his voice. He's not doing it for effect."
+n.lucky: "For once, the sky does something kind, and nobody knows quite what to say."
+v.dragon: "She's three hundred feet of fury. Our hero has a pointy stick."
+v.wither: "It has three heads, and has made up all three minds."
+v.warden: "           "
+v.elder: "It glares. It has been practising."
+v.ravager: "They do not, in fact, have time to discuss it."
+v.creaking: "The tree did not move. The tree did not move. The tree is closer."
+b.deep: "Chapter nine. The one you read with the light on."
+b.soul: "The narrator takes off his hat. He hasn't got a hat. He does it anyway."
+b.basalt: "The ground tries to kill them. The ceiling, not to be outdone, joins in."
+b.pale: "It's as though the artist ran out of paint. The narrator finds this personally upsetting."
+b.void: "And beyond the edge of the page: nothing. He's always wondered."
+h.in: "'We'll be in and out in ten minutes,' they said, in chapter one."
+h.boss: "Enter, stage left, a very large problem."
+h.vault: "The door swings wide. Everyone forgets the plan."
+h.win: "And they got away with it. The narrator is as surprised as anyone."
+h.fail: "The plan had one flaw. It was the plan."
+@kettle
+n.blood: (he turns sideways, so the moon can't see him)
+n.inv: (he waves at the ships! Nobody waves back. He waves BIGGER.)
+n.dread: (he's holding on to your sleeve with one flat little hand)
+n.lucky: (he jumps for one! And that one! AND THAT ONE!)
+v.dragon: (he puts up his fists. They're circles.)
+v.wither: (three heads! He looks at his own one, a bit jealous)
+v.warden: (it can't hear him. He's paper. He tiptoes anyway, because it's a game now.)
+v.elder: (staring contest! He hasn't got eyelids!)
+v.ravager: (olé!)
+v.creaking: (red light! ...Green light! ...RED LIGHT!)
+b.deep: (he draws a tiny smile on the wall, so that it isn't so lonely)
+b.soul: (he pats the sand. There, there.)
+b.basalt: (the floor is lava! He's been training for this!)
+b.pale: (he gets out a crayon)
+b.void: (he drops a paper plane off the edge. It goes, and goes, and goes.)
+h.in: (he slides under the door. Ta-da.)
+h.boss: (he hides behind him! He's flat! It's working!)
+h.vault: (he makes a snow angel in the gold)
+h.win: (he bows! Everybody bows! There's no time to bow!)
+h.fail: (he folds himself into a plane and goes out over everybody's heads)
+@henry
+n.blood: (he looks at the red moon with contempt, and then gets under your coat)
+n.inv: (he watches the ships. Something in his face says: birds?)
+n.dread: (he's very big, suddenly, and all of it is tail)
+n.lucky: (he watches every single one fall. He'd never admit it.)
+v.dragon: (that is a bird. He's decided. That's a BIRD.)
+v.wither: (he hisses three times. Once each.)
+v.warden: (nobody in the world is quieter than a cat who wants to be)
+v.elder: (it's a fish. It's the most fish he's ever seen.)
+v.ravager: (he's on your head. He'll be on your head until it's gone.)
+v.creaking: (he sharpens his claws on it)
+b.deep: (his eyes are enormous)
+b.soul: (he shakes each paw, every step)
+b.basalt: (warm! WARM! ...too warm)
+b.pale: (he sits down in the middle of it and washes, to show it he isn't bothered)
+b.void: (he pushes a pebble off the edge. He waits. He looks at you.)
+h.in: (he's already inside. He's always already inside.)
+h.boss: (between its feet, at exactly the wrong moment)
+h.vault: (he finds the one warm spot in the whole vault, and it's on the money)
+h.win: (he strolls out with his tail up, as if it had been his house all along)
+h.fail: (gone. Not a sound. He's waiting outside, and he's cross with you.)
+@nia
+n.blood: (her bell's gone silent. She's holding it still with her chin.)
+n.inv: (lights! LIGHTS! She'd like to catch one!)
+n.dread: (she's inside your collar)
+n.lucky: (she leaps at the sky, over and over, bell going like mad)
+v.dragon: (she makes the noise she makes at birds)
+v.wither: (every hair. EVERY hair.)
+v.warden: (she sits down on her own bell)
+v.elder: (she dips one paw in. It looks at her. She takes the paw back.)
+v.ravager: (straight up the nearest wall)
+v.creaking: (she climbs it. It isn't sure what to do about that.)
+b.deep: (her bell sounds much too loud, and she knows it)
+b.soul: (she won't put her feet down. You're carrying her now.)
+b.basalt: (hop. Hop. HOP. Hop.)
+b.pale: (she chases a white leaf. It's no fun. It doesn't even try.)
+b.void: (she looks over, and says one very small "mrrp")
+h.in: (somebody's taken her bell off for the job. She's carrying it. In her mouth. It's jingling.)
+h.boss: (she's untied its boots)
+h.vault: (she knocks over one coin. Then all of them.)
+h.win: (she's got a necklace on. Nobody saw where from.)
+h.fail: (that was HER. She stepped on the thing. She'd like to go home now.)
+@lightbringer
+n.blood: Let it be as red as it likes. Morning has never once failed to come.
+n.inv: They crossed the dark between the stars, and learned nothing on the way.
+n.dread: I am with you. Say it back to me, if it helps.
+n.lucky: The heavens, at play. I had almost forgotten that they do that.
+v.dragon: Great queen, your watch is over.
+v.wither: A thing made to put out light. Come, then. Try.
+v.warden: (his light goes down to a single ember, cupped in both hands)
+v.elder: You have guarded this drowned place long enough.
+v.ravager: What did they do to you?
+v.creaking: A forest's own nightmare. Hold it in your sight.
+b.deep: There is no dark so deep that one small lamp does not change it.
+b.soul: Peace. Peace to every one of you.
+b.basalt: Fire without mercy. There is another kind.
+b.pale: It is not dead. It has only forgotten the sun.
+b.void: I was told there would be nothing here. But we are here.
+h.in: I was sent to bring light to the world. I do not recall THIS being mentioned.
+h.boss: Lay down your charge, and be at rest.
+h.vault: So much gold, and none of it as bright as your face just now.
+h.win: I shall have to answer for this. I find I'm smiling.
+h.fail: Go! I will be the last one out!
+@sovereign
+n.blood: THAT IS NOT MINE. I CHECKED.
+n.inv: THEY OBEY ONE VOICE. I KNOW HOW THAT ENDS.
+n.dread: THESE NIGHTS WERE MINE. I AM SORRY. STAY.
+n.lucky: SMALL LIGHTS. MANY. GOOD.
+v.dragon: OLD. PROUD. ALONE. YES.
+v.wither: EMPTY.
+v.warden: ...
+v.elder: IT STILL GUARDS. NOBODY TOLD IT.
+v.ravager: SIT.
+v.creaking: I SEE YOU.
+b.deep: I LIVED IN PLACES LIKE THIS. I DO NOT MISS IT.
+b.soul: I HEAR THEM. I HEAR ALL OF THEM.
+b.basalt: WARM.
+b.pale: I DID NOT DO THIS ONE.
+b.void: THIS IS HOW IT WAS BEFORE I CHOSE A SIDE.
+h.in: I ONCE TOOK A WORLD. THIS IS A CUPBOARD.
+h.boss: LITTLE GUARD. GO HOME.
+h.vault: YOU ARE HAPPY. GOOD. TAKE MORE.
+h.win: WE STOLE. TOGETHER. I LIKED THE SECOND PART.
+h.fail: BEHIND ME.
+@glitch
+n.blood: "M00N C0L0R: 3RR0R. EXP3CT3D: N1C3."
+n.inv: "UN1D3NT1F13D 0BJ3CTS. 1D3NT1FY1NG... RUD3."
+n.dread: "S0UND F1L3 'CR1CK3TS' N0T F0UND."
+n.lucky: "RARE 3V3NT! SCR33NSH0T! SCR33NSH0T!"
+v.dragon: "F1NAL B0SS D3T3CT3D. ...W41T. TH3R3'S M0R3 AFT3R?"
+v.wither: "THR33 H34DS. 0N3 BR41N C3LL. SH4R3D."
+v.warden: "V0LUM3: 0. V0LUM3: 0. V0LUM3: 0."
+v.elder: "BUFF3R1NG L4S3R... 0H N0 1T'S N0T M1N3."
+v.ravager: "C0W.EXE H4S ST0PP3D B31NG 4 C0W."
+v.creaking: "1T 0NLY R3ND3RS WH3N Y0U L00K."
+b.deep: "BR1GHTN3SS: M00DY. ...WHY 1S 1T STUCK 0N M00DY."
+b.soul: "S0 M4NY S4V3 F1L3S. N0B0DY C4M3 B4CK F0R TH3M."
+b.basalt: "FL00R T3XTUR3: P41N."
+b.pale: "T3XTUR3S N0T L04D3D."
+b.void: "0UT 0F B0UNDS! W3'R3 0UT 0F B0UNDS! 1T'S M3! 1'M H0M3!"
+h.in: "H4CK1NG... H4CK1NG... TH3 D00R W4S 0P3N."
+h.boss: "4 W1LD M1D-B0SS 4PP34RS!"
+h.vault: "L00T! L00T! L00T! 1NV3NT0RY FULL. ST1LL L00T1NG."
+h.win: "GG. GG 3Z. 1T W4S N0T 3Z."
+h.fail: "R3L04D1NG L4ST CH3CKP01NT... TH3R3 1SN'T 0N3. RUN."
+@gdoodle
+n.blood: (HONK. At the moon. The moon has been warned.)
+n.inv: (she flies straight at the first ship. You talk her down. She honks at it all the way back.)
+n.dread: (she's got you under one wing, whether you like it or not)
+n.lucky: (she's caught one. She won't show you. It's glowing through her beak.)
+v.dragon: (ANOTHER BIRD. In HER sky.)
+v.wither: (three heads, and she bites all of them)
+v.warden: (the longest she has ever gone without honking. She's shaking.)
+v.elder: (she sits on the water right above it. Dominance.)
+v.ravager: (she hisses. It STOPS. It actually stops.)
+v.creaking: (she nests in it)
+b.deep: (one tiny, tiny honk)
+b.soul: (she lowers her neck, and walks through without a sound)
+b.basalt: (indignant slapping of hot feet)
+b.pale: (she drops one gold feather. It's the only colour for a mile.)
+b.void: (HOOOONK. No echo. She's never been so insulted.)
+h.in: (she goes in through the front. She doesn't know any other way.)
+h.boss: (HONK HONK HONK HONK HONK)
+h.vault: (GOLD. She knew it. She KNEW she had family.)
+h.win: (she leaves by the front, too)
+h.fail: (she's not leaving. You're carrying her. She's biting the guards over your shoulder.)
+@gem
+n.blood: D:
+n.inv: :O !!!
+n.dread: ._.
+n.lucky: *_* ! ! !
+v.dragon: :O :O :O
+v.wither: >:(
+v.warden: :x
+v.elder: o_o   O_O
+v.ravager: moo???
+v.creaking: -_o
+b.deep: (its light goes very small) :s
+b.soul: :(
+b.basalt: >_< hot
+b.pale: (it makes one single flower) :)
+b.void: ...hi? ...hi? ...hi?
+h.in: B)
+h.boss: uh oh
+h.vault: $_$ lol
+h.win: \\o/
+h.fail: X_X
+@keeper
+n.blood: So many threads pulled tight tonight. Hold yours. I have the other end.
+n.inv: Their threads all run to a single hand. How terribly it must ache.
+n.dread: Something out there cuts what I weave. Stay within arm's reach of one another.
+n.lucky: Ah. Every one of those is somebody, thinking of somebody.
+v.dragon: Only one thread on her, and it goes to that egg.
+v.wither: No threads. None at all. I have never seen anything so cold.
+v.warden: (she lays a thread across your lips: hush)
+v.elder: It has tied itself to a place where nobody lives any more.
+v.ravager: Somebody cut every kind thread it had.
+v.creaking: There is a heart in the wood, and a thread to it. Follow the thread.
+b.deep: Tie this round your wrist. If we are parted, pull.
+b.soul: Loose ends. Oh, my dears. All these loose ends.
+b.basalt: My threads keep singeing. We should not stay.
+b.pale: Nothing here is tied to anything.
+b.void: The edge of the weave. Don't lean on it.
+h.in: A crew is only a knot in a hurry. Pull together.
+h.boss: He has a mother. Do be brisk, but do be kind.
+h.vault: You looked at each other before you looked at the gold. I saw that.
+h.win: Tighter than when you went in. That's what I came for.
+h.fail: Never mind the treasure! Count heads! COUNT HEADS!

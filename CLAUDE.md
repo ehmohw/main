@@ -200,6 +200,9 @@ host by `Bodies.kin` (a shared tag stem, NPC with NPC), so a new display that is
 - `body/OneOfEach` (3.5z) - never two of a follower: 2 s before one who's gone home can be called again (`CallFunctionMixin`, on every follower's own `call`
   function from `phase125.WHO`), brought along when you teleport with Keep up on, and old copies taken out the moment their chunk loads.
 - **New fixes and features go in the mod, not the datapack** (the owner, again, at 3.5z), and the owner does the playtesting.
+- `Dangers` (3.6c) - special nights, the great vanilla monsters, the worst biomes, and heists: every line in `dangers.txt`, all 20 for each main follower.
+- `Hums` (client, 3.6c) - Emma's humming: notes by ear. Matrices on the client are floats: measure from the follower (`Anim.origin`), never from world zero.
+- A new display that's set down (a statue, a doll, a prop) goes in `Bodies.SET_DOWN` if its tag's first two letters are a follower's, or it walks off with them.
 - `HeistSize` (3.5w, `body/`) - every size toggle held at companion size in the vault; a new size toggle goes in its `SIZES`.
 - `ChaosBoss` - the Gem of Chaos's fight: every blow is shown before it lands. `#cxfight bm.bm` 1 keeps Stalkers away.
 - **Buttons are the mod's (the owner's rule).** A press goes as the mod's packet to `Ui.press`, which runs the compiled router at once: no

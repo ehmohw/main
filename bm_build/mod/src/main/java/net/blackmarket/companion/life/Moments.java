@@ -165,8 +165,9 @@ final class Moments {
 			boolean already = false;
 			for (Life.S s : crew) if (s.fetching == it) { already = true; break; }
 			if (already) continue;
-			Life.S runner = pickPlayful(crew, p);
-			if (runner == null) return;
+			// (3.6c, the owner: "I don't mind Emma playing fetch with a snowball or stick, but the bone doesn't make much sense lol": a bone's for the dog, and the shark)
+			Life.S runner = pickPlayful(st.is(Items.BONE) ? crew.stream().filter(c -> c.r.key.equals("bender") || c.r.key.equals("bones")).toList() : crew, p);
+			if (runner == null) continue;
 			Life.begin(runner, "playfetch", 280);
 			runner.fetching = it;
 			Life.go(runner, it, 1.0, 1.35);
@@ -542,6 +543,7 @@ final class Moments {
 			ms.bossHalfSaid = false;
 			if (Life.now - ms.lastBossCry >= 1200) {
 				ms.lastBossCry = Life.now;
+				if (Dangers.boss(p, boss, crew)) return;                                   // (3.6c: the great vanilla ones, and a heist's guardian)
 				Life.S known = Sights.knows(boss, crew), t = known != null ? known : Life.pick(crew);
 				if (t != null) {
 					String own = known != null ? Sights.say(boss, t) : null;
