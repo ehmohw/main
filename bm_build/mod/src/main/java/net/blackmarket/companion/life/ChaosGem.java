@@ -327,7 +327,8 @@ public final class ChaosGem {
 				boolean gold = d.entityTags().contains("bm.cxgdoll");
 				unbox(sl, d);
 				d.discard();
-				give(p, gold ? makeGoldenDoll() : makeDoll());
+				if (gold) give(p, makeGoldenDoll());
+				else runAs(sl.getServer(), p, "loot give @s loot bm:items/doll_chaos");       // (the very one Cecil sells, so they stack)
 				sl.playSound(null, p.blockPosition(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.7f, 1.3f);
 				return InteractionResult.SUCCESS;
 			}
@@ -543,7 +544,7 @@ public final class ChaosGem {
 		ItemStack st = new ItemStack(Items.PAPER);
 		CompoundTag cd = new CompoundTag(); cd.putString("bm", "chaos_contract");
 		st.set(DataComponents.CUSTOM_DATA, CustomData.of(cd));
-		st.set(DataComponents.ITEM_MODEL, Identifier.parse("minecraft:paper"));
+		st.set(DataComponents.ITEM_MODEL, Identifier.parse("bm:chaos_contract"));
 		st.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
 		st.set(DataComponents.MAX_STACK_SIZE, 1);
 		st.set(DataComponents.ITEM_NAME, Component.literal("✦ ").withStyle(s -> s.withColor(COLOR).withItalic(false))

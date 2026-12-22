@@ -38,6 +38,8 @@ class Rig:
     functions' folder: a follower with a size toggle has its moments twinned at the other size, compsize.finalize), anchor (the
     part its faint starts from - rigpet's body, or the rig's BODY_PART), blocks (a body of block_displays riding its joints, the
     Cairn's: dict(tag, pivot {part: (x, y, z)}, pose(name, dur) -> lines on tag=bm.lfs) - placed, posed and taken with it)"""
+    moment = ''                                         # (the moment being written: moment())
+
     def __init__(self, **kw):
         self.swap, self.pose_extra, self.face, self.billboard, self.held, self.form, self.pfx, self.blocks = (), None, None, None, None, None, None, None
         self.anchor, self.rest = None, 'idle_a'          # (rest: the pose an arrival hands it back in)
@@ -120,6 +122,8 @@ def place_lines(R, k, dy, pitch, spin, dz=0.0):
     for p in parts:
         x, y, z = jt(p) if jt else R.A.PIVOT[p]
         u = R.U * k
+        if R.W == 'gem' and R.moment == 'arrive' and p.startswith('wing_'):          # (3.5: its forms' wings cut into the body as it spun in)
+            x, z = x + (1.6 if x > 0 else -1.6), z + 1.6
         out.append(f'execute {pre}positioned ^{-x * u:.4f} ^{y * u:.4f} ^{-z * u:.4f} run tp {R.psel(p)} ~ ~ ~ ~ ~')
     if R.blocks:
         u = R.U * k
@@ -197,6 +201,7 @@ def moment(G, R, name, beats, end, finish):
     """the moment's functions: life/<W>/<name>/tick (run as the anchor, at it, every tick) and its ticks"""
     fn = G.fn
     base = f'life/{R.W}/{name}'
+    R.moment = name
     tl = timeline(beats, end)
     events = sorted({b[1] for b in beats if b[0] in ('rig', 'pose')} | {end})
     poses = sorted((b for b in beats if b[0] == 'pose'), key=lambda b: b[1])

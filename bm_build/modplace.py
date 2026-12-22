@@ -64,7 +64,8 @@ def apply(G):
         memo[fn] = True
         return True
 
-    take = [n for n in sorted(pure) if pinned(n)]
+    # (3.5: Emma's flight is placed by the pack, as in the build her model was playtested whole in)
+    take = [n for n in sorted(pure) if pinned(n) and n != 'p57/place_fly']
     assert len(take) < MAXK
     tables = []
     for k, n in enumerate(take):

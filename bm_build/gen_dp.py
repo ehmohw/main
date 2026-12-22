@@ -273,6 +273,7 @@ if PHASE2:
     import phase281 as R281   # 3.1v: The Fifty - a monument to every follower of the Compass (its item, before the Rat Pack lists items)
     import phase277 as R277   # 3.1: the Rat Pack (after every item is registered: it renames the wheel, lists what goes on it)
     import phase278 as R278   # 3.1: collector accounts - the Stone Collector and the Wood Box; the Jar and the Magnet reworked (after phase174)
+    import phase301 as R301   # 3.5s: the Gem of Chaos's doll (before the shops copy the dolls)
     import phase297 as R297   # 3.2t: each doll's tooltip names the gift it takes (before the shops copy the dolls)
     R297.lore()
 
@@ -574,6 +575,7 @@ def all_offers():
     R248.extend_offers(O, offer)       # (2.99a: the Backpack at the Fence's)
     NOP.extend_offers(O, offer)        # (3.0b: the Particle Toggler at the Fence's)
     if PHASE2: R260.extend_offers(O, offer)      # (3.0j: the Handbook at the Fence's)
+    if PHASE2: R301.extend_offers(O, offer)      # (3.5s: the Gem of Chaos's doll at Cecil's)
     if PHASE2: R278.extend_offers(O, offer)      # (3.1: the Stone Collector and the Wood Box at the Fence's)
     R202.extend_offers(O, offer)       # (2.92: Leo's Trident and the Bloomheart leave Cecil for the Royal Steward)
     # 2.82: follower cosmetics are raid exclusives (the Tailor in the den) - no overworld trader sells one
@@ -1645,6 +1647,7 @@ def build(out_dir):
         print('3.2t: a doll brings them back - %d dolls take a gift (%d different gifts)' % __import__('phase297').generate(sys.modules[__name__]))      # (after every doll's click is written)
         print('3.3c: 26.4\'s lists put to work - %d effects bosses shrug off, %d blocks mobs walk round' % __import__('phase298').generate(sys.modules[__name__]))
         print('3.4a: follower life - %d followers, %d duo and trio scenes, %d lines (the Companion reads bm:life/roster)' % __import__('phase299').generate(sys.modules[__name__]))
+        print('3.5s: the Gem of Chaos, the pack\'s half - %d looks at the Tailor\'s, %d bonds' % R301.generate(sys.modules[__name__]))      # (last: after phase282's card, phase290's wheel)
     useitem.generate(sys.modules[__name__])
     R129.check(sys.modules[__name__])                     # 2.76: no menu button is shadowed by an earlier route
     if hasattr(sys.modules[__name__], 'HELP_BUILDER'): FUNCS['admin/help'] = HELP_BUILDER()      # 2.29: lists every admin command

@@ -189,7 +189,7 @@ def generate(G):
     fn('p130/look/eth', look('ee', 'ee'))
     sec = G.FUNCS['p57/sec']
     k = sec.index('execute if score @s bm.eme matches 1.. run function bm:p57/ethereal')
-    sec[k:k] = ['execute if entity @s[tag=bm.emwfs] unless entity @s[tag=bm.emwl] run function bm:p130/look/on',
+    sec[k:k] = ['execute if entity @s[tag=bm.emwfs] if score @s bm.eme matches 1.. unless entity @s[tag=bm.lfh] unless entity @s[tag=bm.lfwalk] unless entity @s[tag=bm.emwl] run function bm:p130/look/on',      # (3.5: not before she has risen into it)
                 'execute unless entity @s[tag=bm.emwfs] if entity @s[tag=bm.emwl] run function bm:p130/look/off']
     G.FUNCS['p57/rerig'] += ['execute if entity @s[tag=bm.emwl] run function bm:p130/look/apply']
 

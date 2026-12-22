@@ -39,6 +39,7 @@ def followers():
                 if len(t) < 40 and not t.isupper(): names.add(t)
         for n in names:
             out[n] = {'key': w, 'color': col}
+    for n in ('The Gem of Chaos', 'Gem of Chaos'): out[n] = {'key': 'chaos', 'color': '#d848ff'}      # (3.5s: the mod's own follower, not in WHO; its head is in src/client/resources)
     return out
 
 
@@ -71,13 +72,14 @@ def main():
     n = 0
     for p in glob.glob(f'{HEADS}/*.png'):
         shutil.copy(p, hd); n += 1
-    missing = sorted({v['key'] for v in fo.values()} - {os.path.basename(p)[:-4] for p in glob.glob(f'{HEADS}/*.png')})
+    missing = sorted({v['key'] for v in fo.values()} - {'chaos'} - {os.path.basename(p)[:-4] for p in glob.glob(f'{HEADS}/*.png')})
     # (the server end's: the Rat Pack's entries, as phase277 wrote them)
     os.makedirs('mod/gen_main/data/bmcompanion', exist_ok=True)
     for f in ('ratpack.json', 'bank.json', 'gutter.json'):   # (phase277's Rat Pack entries, phase261's and phase154's banks)
         shutil.copy(f'out_p2/mod_data/{f}', f'mod/gen_main/data/bmcompanion/{f}')
     # (3.2r: the crew - each follower's host tag, for the mod's follower HUD and commands: crew.json, main side)
     crew = [{'key': w, 'name': r[0], 'color': r[2], 'tag': r[4], 'charge': CHARGE.get(w, [])} for w, r in P125.WHO.items() if len(r) > 4]
+    crew.append({'key': 'chaos', 'name': 'The Gem of Chaos', 'color': '#d848ff', 'tag': 'bm.cxpet', 'charge': [['bm.cx_ch', '']]})      # (3.5s: the mod's own)
     json.dump({'crew': crew}, open('mod/gen_main/data/bmcompanion/crew.json', 'w'), indent=0)
     print(f'menu data: {len(fo)} follower names ({len({v["key"] for v in fo.values()})} followers), {len(it)} items, {n} heads'
           + (f'; no head for: {", ".join(missing)}' if missing else ''))

@@ -154,6 +154,19 @@ def generate(G):
             auto.append(f'execute {AUTO_AWAY[cur]} if items entity @s container.* {has} run function bm:p31/bank/auto_{cur}')
             continue
         auto += [f'execute store result score #n bm.pay run clear @s {has}', f'scoreboard players operation @s {obj} += #n bm.pay', 'scoreboard players operation #atot bm.pay += #n bm.pay']
+    # (3.5: and what lies on the ground within 8 blocks, once it can be picked up; not a raid reward still held for its owner)
+    near = '@e[type=minecraft:item,distance=..8,tag=!bm.rqwd,nbt={PickupDelay:0s}]'
+    ground = []
+    for cur, obj, nm, col in BANK:
+        if cur in AUTO_SKIP: continue
+        away = AUTO_AWAY[cur] + ' ' if cur in AUTO_AWAY else ''
+        ground += ['scoreboard players set #gc bm.pay 0',
+                   f'execute {away}as {near} if items entity @s contents *[minecraft:custom_data~{{bm:"{cur}"}}] run function bm:p31/bank/auto_take',
+                   f'scoreboard players operation @s {obj} += #gc bm.pay', 'scoreboard players operation #atot bm.pay += #gc bm.pay']
+    fn('p31/bank/auto_ground', ground)
+    fn('p31/bank/auto_take', ['scoreboard players set #gn bm.pay 1', 'execute store result score #gn bm.pay run data get entity @s Item.count',
+                              'scoreboard players operation #gc bm.pay += #gn bm.pay', 'kill @s'])
+    auto += [f'execute if entity {near} run function bm:p31/bank/auto_ground']
     auto += ['execute if score #atot bm.pay matches 1.. run playsound minecraft:block.chain.place player @s ~ ~ ~ 0.3 1.8']
     fn('p31/bank/auto', auto)
     fn('p31/bank/auto_tok', [f'scoreboard players remove #n bm.pay {KEEP_TOK}', 'execute store result storage bm:ui at.n int 1 run scoreboard players get #n bm.pay',

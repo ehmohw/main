@@ -409,9 +409,9 @@ def generate(G):
                 # (3.4u, the owner: "i'd have her wait to transition until the animation is done. and the transition animation
                 #  should be cool!" - not while one of her moments holds her (her entrance: bm.lfh); then her rise into it, a
                 #  moment of its own (life_styles: emma's 'rise') - or, if it can't play (another of hers is playing), next second)
-                'execute if entity @s[tag=bm.emwfs] if score @s bm.eme matches 0 unless entity @s[tag=bm.lfh] unless data entity @s {Sitting:1b} at @s run function bm:life/emma/rise',
+                'execute if entity @s[tag=bm.emwfs] if score @s bm.eme matches 0 unless entity @s[tag=bm.lfh] unless entity @s[tag=bm.lfwalk] unless data entity @s {Sitting:1b} at @s run function bm:life/emma/rise',
                 'execute if entity @s[tag=bm.emwfs] if score @s bm.eme matches 1..29 run scoreboard players set @s bm.eme 30',
-                'execute if entity @s[tag=bm.emwfs] run particle minecraft:soul_fire_flame ~ ~1.2 ~ 0.3 0.5 0.3 0.01 2']
+                'execute if entity @s[tag=bm.emwfs] if score @s bm.eme matches 1.. run particle minecraft:soul_fire_flame ~ ~1.2 ~ 0.3 0.5 0.3 0.01 2']
     pu = G.FUNCS['p57/pulse']
     k = next(i for i, l in enumerate(pu) if l == 'tag @s remove bm.emme')
     pu.insert(k, 'execute if entity @s[tag=bm.emwfs] as @a[distance=..10,gamemode=!spectator] at @s run function bm:p127/em/bless')

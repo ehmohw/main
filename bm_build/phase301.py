@@ -1,0 +1,200 @@
+"""3.5s: THE GEM OF CHAOS, the pack's half - follower 65 lives in the Companion (life/ChaosGem.java: its rite, boss, body, menus);
+what the pack still does for it is here: where it's bought (Vesper's catalyst, the Tailor's looks and aura, the Recruiter's
+contract, Cecil's doll), its place on the Rat Pack and the Partner Wheel, the three-follower cap and the full-house card, the raid
+crew's count, its bond advancements, and its art (vendor/chaos: models and textures as they were made in 3.5l - there is no
+generator for them, so they're kept as files).
+
+It was first patched straight into a built pack and never into the source; this is that work, written where a build makes it.
+
+Its numbers (saved in worlds - never move them): 64 on the Rat Pack (bm.pw64, storage bm:pw p<pid>.k64), 63 on the full-house card.
+A new follower would take 64 next: skip over it (generate() stops the build if one lands on it)."""
+import json, os, shutil
+from items import T, item
+from nbt import snbt
+import phase28 as P28
+
+NAME, COL = 'The Gem of Chaos', '#d848ff'
+TCOL = '#e040c8'                       # (its name at the Tailor's)
+SLOT, FHW = 64, 63
+HOST = 'type=minecraft:wolf,tag=bm.cxpet'
+OUT = HOST + ',tag=!bm.ffpet'          # (not a framed one)
+HERE = os.path.dirname(os.path.abspath(__file__))
+B_CATALYST, B_PAGE, B_AURA, B_CONTRACT, B_SWAP = 3249, 3915, 8439, 8084, 7074
+LOOKS = [   # (code, its bit in bm.cx_wucos, name, price, colour) - ChaosGem.LOOK_NAMES, in its order
+    (7442, 2, 'Crimson Dread', 64, '#ff3050'), (7443, 4, 'Abyssal Void', 64, '#a050ff'), (7444, 8, 'Gilded Spire', 640, '#ffd050'),
+    (7445, 16, 'Diamond Monolith', 1024, '#48f0ff'), (7446, 32, 'Netherite Obelisk', 1536, '#8a7080')]
+AURA, AURA_PRICE, CONTRACT_PRICE, CATALYST_PRICE = 'Singularity Aura', 1280, 192, 15
+BONDS = [   # (advancement, title, colour, words, frame)
+    ('pair_cx_bender', 'Good Boy, Bad Omen', '#d848ff', 'The Gem of Chaos and Bender - he leaps for its orbiting obsidian needles', 'task'),
+    ('pair_cx_capshun', 'Unreliable Narrator', '#d848ff', 'The Gem of Chaos and Mr. Capshun - his sketch lines fracture into violet geometry', 'task'),
+    ('pair_cx_emma', 'Wraithfire & Rift', '#ff7ad0', 'The Gem of Chaos and Emma - soul flame and violet crystal resonating as one', 'task'),
+    ('pair_cx_gem', 'Creation & Collapse', '#ff70e0', 'The Gem of Chaos and The Gem of Creativity - two halves of the Ethereal spectrum', 'challenge'),
+    ('pair_cx_henry', 'Nine Lives, Zero Rules', '#d848ff', 'The Gem of Chaos and Henry - batting sparks off the razor pinions', 'task'),
+    ('pair_cx_keeper', 'Mended Fracture', '#ffd6f0', 'The Gem of Chaos and The Keeper of Bonds - golden thread stitching a cracked spire', 'task'),
+    ('pair_cx_nia', 'Static & Purr', '#d848ff', 'The Gem of Chaos and Nia - starlight iris softened by a quiet purr', 'task'),
+    ('pair_cx_sovereign', 'Crown of the Dread Sovereign', '#ff3070', 'The Gem of Chaos and The Bound Sovereign - obsidian crown and dread chains aligned', 'challenge'),
+    ('pair_cx_stalker', 'Children of the Dread Night', '#ff2860', 'The Gem of Chaos and The Stalker - dread-born hunters prowling in harmony', 'challenge'),
+    ('trio_cx_dread', 'The Dread Court', '#ff2458', 'The Gem of Chaos, The Bound Sovereign, and The Stalker - the dread trinity unleashed', 'challenge'),
+    ('trio_cx_spectrum', 'The Fractured Crown', '#ffb300', 'The Gem of Chaos, The Gem of Creativity, and The Bound Sovereign - Creation, Chaos, and the Crown', 'challenge'),
+]
+
+item('doll_chaos', 'minecraft:paper', 'Gem of Chaos Doll', COL, ['A miniature obsidian Dread Spire with a glowing violet eye.', ('Right-click a block: set it down.', 'blue'),
+                                                                 ('Sneak + right-click it: its other forms.', 'blue'), ('Punch: pick it up.', 'gray')],
+     model='bm:doll_chaos', stack=16, cat='fun')
+
+
+def extend_offers(O, offer):
+    import phase141 as P141
+    O['wizard'].append(offer(P141.PRICE, ('doll_chaos', 1)))
+
+
+def _after(ls, needle, new):
+    """new lines, right after the last line with needle in it"""
+    k = max(i for i, l in enumerate(ls) if needle in l)
+    ls[k + 1:k + 1] = new
+
+
+def _before(ls, needle, new):
+    k = next(i for i, l in enumerate(ls) if needle in l)
+    ls[k:k] = new
+
+
+def generate(G):
+    F, fn, tellraw, PREFIX = G.FUNCS, G.fn, G.tellraw, G.PREFIX
+    assert f'p179/w/add{SLOT}' not in F and f'p277/ap/f{SLOT}' not in F, f'slot {SLOT} on the Rat Pack is the Gem of Chaos: a new follower takes the next one'
+    import phase282 as P282
+    assert f'execute if score @s bm.fhw matches {FHW} run return run function' not in '\n'.join(F['p282/call']), f'{FHW} on the full-house card is the Gem of Chaos'
+    objs = ['bm.pw64', 'bm.cx_own', 'bm.cx_raid', 'bm.cx_wucos', 'bm.cx_aura_own', 'bm.cx_aura', 'bm.cx_swap', 'bm.cx_call']
+    F['load'][-1:-1] = [f'scoreboard objectives add {o} dummy' for o in objs]
+    G.OBJECTIVES += objs
+    own = 'execute if score @s bm.cx_own matches 1.. '
+    yes = 'playsound minecraft:entity.villager.yes player @s ~ ~ ~ 0.8 1'
+
+    # ---- Vesper: the catalyst (yours to buy with the Gem of Creativity on your Rat Pack or carried)
+    cat = {'minecraft:custom_data': {'bm': 'chaos_catalyst'}, 'minecraft:item_model': 'bm:chaos_catalyst',
+           'minecraft:item_name': T('✦ Cracked Prism Catalyst ✦', '#ff3078', bold=True),
+           'minecraft:lore': [T('A Dread-fractured mirror of Creativity\'s prism.', '#c8a0c0', italic=True), T('Use during a Dread Night in the Overworld', '#ff6090'),
+                              T('where Creativity dares not enter.', '#9090a0')]}
+    comps = lambda c: ','.join(f'{k}={snbt(v)}' for k, v in c.items())
+    fn('p177/chaos_buy', [
+        'execute unless score @s bm.pw32 matches 1 unless items entity @s container.* *[minecraft:custom_data~{bm:"creativity_gem"}] '
+        'run return run ' + G.title('@s', 'actionbar', [T('Vesper: ', '#b0102a'), T('"Bring Creativity\'s bond first — the Catalyst mirrors only a gem you already hold."', '#c8a0a0', italic=True)]),
+        f'scoreboard players set #need bm.pay {CATALYST_PRICE}', 'execute unless function bm:p177/pay run return run function bm:p177/poor',
+        f'give @s minecraft:amethyst_shard[{comps(cat)}] 1', 'playsound minecraft:block.amethyst_block.chime player @s ~ ~ ~ 0.9 0.7',
+        tellraw('@s', [T('Vesper: ', '#b0102a', bold=True), T('"Shatter it on a Dread Night — when Creativity dares not step outside. Good luck."', '#d8a8c8', italic=True)])])
+    F['p177/act'].append(f'execute if score #act bm.pay matches {B_CATALYST} run return run function bm:p177/chaos_buy')
+    b = P28.btn([T('Cracked Prism Catalyst', COL, bold=True)], B_CATALYST, width=180,
+                tooltip=T(f'{CATALYST_PRICE} Dread Tokens · Requires owning The Gem of Creativity. Use on a Dread Night to awaken Follower #65: The Gem of Chaos.', 'gray'))
+    d = F['p177/open_dlg']; k = next(i for i, l in enumerate(d) if 'dialog show' in l); assert d[k].count('],columns:2,exit_action') == 1
+    d[k] = d[k].replace('],columns:2,exit_action', f',{P28.inline(b)}],columns:2,exit_action')
+
+    # ---- the Tailor: its looks, and its aura
+    act = F['p103/tl/act']
+    row, dlg = ['execute unless score @s bm.cx_own matches 1.. run return run function bm:p103/tl/main', 'function bm:p103/wallet', 'scoreboard players set @s bm.menu 7740'], []
+    has = lambda bit: ['execute unless score @s bm.cx_wucos matches 0.. run scoreboard players set @s bm.cx_wucos 0', 'scoreboard players operation #q bm.rng = @s bm.cx_wucos',
+                       f'scoreboard players set #bit bm.rng {bit}', 'scoreboard players operation #q bm.rng /= #bit bm.rng', 'scoreboard players operation #q bm.rng %= #2 bm.rng']
+    unlocked = lambda what, col, how: tellraw('@s', PREFIX + [T('Unlocked ', 'gray'), T(what, col, bold=True), T(f' for {NAME}! {how}', 'gray')])
+    for i, (code, bit, nm, price, col) in enumerate(LOOKS):
+        row += has(bit) + [f'data modify storage bm:ui tl.r_cx{i} set value {snbt(T(f"{price} coins", "#ffcf40"))}',
+                           f'execute if score #q bm.rng matches 1 run data modify storage bm:ui tl.r_cx{i} set value {snbt(T("OWNED", "#7aff7a", bold=True))}']
+        dlg.append(P28.btn([T(nm, col, bold=True), T('  '), f'@@RAW:r_cx{i}@@'], code, width=220))
+        fn(f'p103/tl/cx{i}', ['execute unless score @s bm.menu matches 7740 run return run function bm:p28/stale'] + has(bit) + [
+            'scoreboard players set #tlp bm.rng 66', f'execute if score #q bm.rng matches 1 run return run function bm:p103/tl/note {{t:"{nm} is in {NAME}\'s wardrobe already."}}',
+            'function bm:p103/wallet', f'execute if score #tw bm.rng matches ..{price - 1} run return run function bm:p103/tl/poor {{n:{price}}}',
+            f'scoreboard players set #need bm.rng {price}', 'function bm:p103/spend', f'scoreboard players add @s bm.cx_wucos {bit}',
+            unlocked(nm, TCOL, 'Equip it in its Wardrobe menu.'), yes, 'function bm:p103/tl/p_chaos'])
+        act.append(f'execute if score #act bm.pay matches {code} run return run function bm:p103/tl/cx{i}')
+    fn('p103/tl/p_chaos', row + ['function bm:p103/tl/p_chaos_dlg with storage bm:ui tl'])
+    dl = P28.multi([T(NAME.upper(), TCOL, bold=True), T('  ·  the Tailor', 'gray')],
+                   [P28.body([T('You have ', 'gray'), T('$(w)', '#ffcf40', bold=True), T(' coins to spend', 'gray'),
+                              T(' (Gutter Bank and pockets; Medallions count 16, Trophies 128).', 'dark_gray')], 360)],
+                   dlg + [P28.btn([T('« The Tailor', 'gray')], 7740, width=180)], columns=2)
+    fn('p103/tl/p_chaos_dlg', [f'$dialog show @s {P28.inline(dl)}'])
+    act.append(f'execute if score #act bm.pay matches {B_PAGE} run return run function bm:p103/tl/p_chaos')
+    act.append(f'execute if score #act bm.pay matches {B_AURA} run return run function bm:p138/tl/a64')
+    F['p103/tl/reopen'].append('execute if score #tlp bm.rng matches 66 run return run function bm:p103/tl/p_chaos')
+    add = lambda st, x: f'data modify storage bm:ui {st}.acts append value {snbt(x)}'
+    _before(F['p103/tl/main'], 'function bm:p261/pg/tl', [own + 'run ' + add('tl', P28.btn([T(NAME, TCOL, bold=True)], B_PAGE, width=180))])
+    _before(F['p103/tl/auras'], 'function bm:p261/pg/ta', [
+        own + f'{w} score @s bm.cx_aura_own matches 1.. run ' + add('tl', P28.btn([T(AURA, TCOL, bold=True), T(f' ({NAME})  ', 'gray'), t], B_AURA, width=200))
+        for w, t in (('unless', T(f'{AURA_PRICE} coins', '#ffcf40')), ('if', T('OWNED', '#7aff7a', bold=True)))])
+    _before(F['p28/act'], 'matches 7729 run return run function bm:p104/leave_now', [f'execute if score #act bm.pay matches {B_PAGE} if score @s bm.menu matches 7740 run return run function bm:p103/tl/act'])
+    fn('p138/tl/a64', ['execute unless score @s bm.menu matches 7740 run return run function bm:p28/stale', 'scoreboard players set #tlp bm.rng 65',
+                       f'execute if score @s bm.cx_aura_own matches 1.. run return run function bm:p103/tl/note {{t:"{NAME} has {AURA} already."}}', 'function bm:p103/wallet',
+                       f'execute if score #tw bm.rng matches ..{AURA_PRICE - 1} run return run function bm:p103/tl/poor {{n:{AURA_PRICE}}}', f'scoreboard players set #need bm.rng {AURA_PRICE}',
+                       'function bm:p103/spend', 'scoreboard players set @s bm.cx_aura_own 1', 'scoreboard players set @s bm.cx_aura 1',
+                       unlocked(AURA, '#ffd060', 'Toggle it in its Settings menu.'), yes, 'function bm:p103/tl/auras'])
+
+    # ---- the Recruiter: its Raid Contract
+    contract = {'minecraft:item_name': {'text': '', 'italic': False, 'extra': [{'text': '✦ ', 'color': COL}, {'text': f'Raid Contract: {NAME}', 'color': COL, 'bold': True}, {'text': ' ✦', 'color': COL}]},
+                'minecraft:lore': [T('Signed in violet ink, sealed in obsidian wax.', 'gray'), T(f'Use once to file {NAME} on your Raid Crew.', 'blue'),
+                                   T('Black Market goods — no questions asked', 'dark_gray', italic=True)],
+                'minecraft:item_model': 'bm:chaos_contract', 'minecraft:enchantment_glint_override': True, 'minecraft:max_stack_size': 1, 'minecraft:custom_data': {'bm': 'chaos_contract'}}
+    carried = 'if items entity @s container.* *[minecraft:custom_data~{bm:"chaos_contract"}]'
+    fn('p137/rc/f63', ['scoreboard players set #rcp bm.rng 0', 'execute unless score @s bm.cx_own matches 1.. run return run function bm:p137/rc/note {t:"He only deals in names you know."}',
+                       f'execute if score @s bm.cx_raid matches 1.. run return run function bm:p137/rc/note {{t:"{NAME} is signed on already."}}',
+                       f'execute {carried} run return run function bm:p137/rc/note {{t:"You have that contract - use it to sign {NAME} on."}}', 'function bm:p103/wallet',
+                       f'execute if score #tw bm.rng matches ..{CONTRACT_PRICE - 1} run return run function bm:p137/rc/poor {{n:{CONTRACT_PRICE}}}', f'scoreboard players set #need bm.rng {CONTRACT_PRICE}',
+                       'function bm:p103/spend', f'give @s minecraft:paper[{comps(contract)}] 1', yes,
+                       tellraw('@s', [T('[', 'dark_gray'), T('Heist', '#ffcf40', bold=True), T('] ', 'dark_gray'), T('The Recruiter hands you ', 'gray'),
+                                      T(f'Raid Contract: {NAME}', COL, bold=True), T('. Use it once to sign it on.', 'gray')]), 'function bm:p137/rc/reopen'])
+    F['p137/rc/act'].append(f'execute if score #act bm.pay matches {B_CONTRACT} run return run function bm:p137/rc/f63')
+    st = lambda k, t: f'execute if score #st bm.rng matches {k} run ' + add('rc', P28.btn([T(NAME, COL, bold=True), T('  '), t], B_CONTRACT, width=180))
+    _before(F['p137/rc/main'], 'execute store result storage bm:ui rc.n int 1', [
+        'scoreboard players set #st bm.rng 0', own + 'run scoreboard players add #n bm.rng 1', own + 'run scoreboard players set #st bm.rng 1',
+        f'execute if score #st bm.rng matches 1 {carried} run scoreboard players set #st bm.rng 2', own + 'if score @s bm.cx_raid matches 1.. run scoreboard players set #st bm.rng 3',
+        st(1, T(f'{CONTRACT_PRICE} coins', '#ffcf40')), st(2, T('IN YOUR PACK', '#ffe08a', bold=True)), st(3, T('FILED', '#7aff7a', bold=True))])
+
+    # ---- the Rat Pack and the Partner Wheel: put on from the off hand (or by the Pack's auto-pack), called back with the rest. Its row on
+    #      the Partners page is the mod's own (ChaosGem.appendPartnerRow)
+    HAS = 'if items entity @s weapon.offhand *[minecraft:custom_data~{bm:"chaos_prism"}] '
+    word = 'Fractured Dread Reliquary'
+    fn(f'p179/w/add{SLOT}', [f'execute if score @s bm.pw{SLOT} matches 1 run return run ' + G.title('@s', 'actionbar', T(f'{word} is on your Rat Pack already.', 'gray')),
+                             'function bm:p179/w/pid', f'function bm:p179/w/addm{SLOT} with storage bm:tmp pw', 'item replace entity @s weapon.offhand with minecraft:air',
+                             f'scoreboard players set @s bm.pw{SLOT} 1', 'scoreboard players set @s bm.cx_own 1',
+                             'playsound minecraft:block.enchantment_table.use player @s ~ ~ ~ 0.6 1.6', 'particle minecraft:enchant ~ ~1.2 ~ 0.3 0.4 0.3 0.6 20',
+                             tellraw('@s', PREFIX + [T(NAME, COL, bold=True), T(' goes on your Rat Pack. ', 'gray'), T(f'(Use the Rat Pack to call {NAME}.)', 'dark_gray')])])
+    fn(f'p179/w/addm{SLOT}', [f'$data modify storage bm:pw p$(pid).k{SLOT} set from entity @s equipment.offhand'])
+    use = F['p179/w/use']
+    egg = 'minecraft:custom_data~{bm:"doodle_egg"}'
+    k = next(i for i, l in enumerate(use) if l.startswith('execute unless score @s bm.rq_pwheel') and egg in l); use[k] = use[k].replace(egg, egg + '|minecraft:custom_data~{bm:"chaos_prism"}', 1)
+    _after(use, 'function bm:p179/w/add63', [f'execute if score @s bm.rq_pwheel matches 1.. {HAS}run return run function bm:p179/w/add{SLOT}'])
+    _after(F['p179/w/wuse'], 'function bm:p179/w/add63', [f'execute {HAS}run return run function bm:p179/w/add{SLOT}'])
+    _after(F['p179/w/recall'], 'function bm:p179/w/fetch', [f'execute as @e[{OUT}] if score @s bm.pid = #me bm.pid at @s run function bm:p179/w/fetch'])
+    _after(F['p259/w/rows'], 'bm.pw63 matches 1', [f'execute if score @s bm.pw{SLOT} matches 1 run scoreboard players set #pwany bm.rng 1'])
+    _after(F['p277/ap/k_fol'], 'function bm:p277/ap/f63', [f'execute unless score @s bm.pw{SLOT} matches 1 if items entity @s container.* *[minecraft:custom_data~{{bm:"chaos_prism"}},!minecraft:custom_data~{{bm_rpno:1b}}] run function bm:p277/ap/f{SLOT}'])
+    fn(f'p277/ap/f{SLOT}', ['data modify storage bm:rp a.id set value "chaos_prism"', f'data modify storage bm:rp a.i set value {SLOT}', 'execute unless function bm:p277/ap/find run return 0',
+                            'function bm:p277/ap/fol with storage bm:rp a', 'scoreboard players set @s bm.cx_own 1',
+                            tellraw('@s', [T('[', 'dark_gray'), T('Rat Pack', '#b48cff', bold=True), T('] ', 'dark_gray'), T(NAME, COL, bold=True),
+                                           T(' is on your Rat Pack now (Partners page). ', 'gray'), T('Take it out any time from there.', 'dark_gray')])])
+
+    # ---- the three-follower cap, the raid crew's, and the full-house card (bm.cx_swap / bm.cx_call: the mod sends it home / calls it)
+    F['p58/count'][-1:-1] = [f'execute as @e[{OUT},tag=!bm.cx_going] on owner if entity @s[tag=bm.fcme] run scoreboard players add #fc bm.rng 1']
+    _before(F['p98/count'], 'scoreboard players set #np bm.rng 0', [f'execute as @e[{OUT}] if score @s bm.pid = #me bm.pid run scoreboard players add #fc bm.rng 1'])
+    who = [T('You already have three followers with you. To call ', 'white'), T(NAME, COL, bold=True), T(', send one of them home:', 'white')]
+    fn('p282/ask/chaos', ['scoreboard players operation #me bm.pid = @s bm.pid', f'scoreboard players set @s bm.fhw {FHW}', f'scoreboard players set @s bm.menu {P282.MENU}', 'tag @s add bm.fhcard',
+                          f'data modify storage bm:ui fh set value {{acts:[],r_who:{snbt(who)}}}', 'function bm:p282/rows', 'function bm:p282/show with storage bm:ui fh', 'return 1'])
+    b = P28.btn([T('Send ', 'gray'), T(NAME, COL, bold=True), T(' home', 'gray')], B_SWAP, width=240, tooltip=T(f'{NAME} goes home, and the one you called comes.', 'gray'))
+    F['p282/rows'].append(f'execute as @e[{OUT}] if score @s bm.pid = #me bm.pid run data modify storage bm:ui fh.acts append value {snbt(b)}')
+    fn('p282/swap/chaos', ['scoreboard players operation #me bm.pid = @s bm.pid', f'execute as @e[{OUT}] if score @s bm.pid = #me bm.pid run tag @s add bm.cx_going',
+                           'scoreboard players set @s bm.cx_swap 1', 'function bm:p282/call'])
+    F['p282/act'].append(f'execute if score #act bm.pay matches {B_SWAP} run return run function bm:p282/swap/chaos')
+    F['p282/call'].append(f'execute if score @s bm.fhw matches {FHW} run return run scoreboard players set @s bm.cx_call 1')
+    F['p282/never'].append(f'execute if score @s bm.fhw matches {FHW} run scoreboard players set @s bm.menu 0')
+
+    # ---- its bonds (granted by the mod)
+    for k, title, col, words, frame in BONDS:
+        G.wjson(f'bm/advancement/story/{k}.json', {'parent': 'bm:story/root', 'criteria': {'done': {'trigger': 'minecraft:impossible'}},
+                'display': {'icon': {'id': 'minecraft:amethyst_shard', 'components': {'minecraft:item_model': 'bm:chaos_prism'}}, 'title': T(title, col), 'description': T(words, 'gray'),
+                            'frame': frame, 'show_toast': True, 'announce_to_chat': True, 'hidden': True}})
+    return len(LOOKS), len(BONDS)
+
+
+def rp(R):
+    def post(R2):
+        src = os.path.join(HERE, 'vendor', 'chaos')
+        for d, _, fs in os.walk(src):
+            for f in fs:
+                p = os.path.relpath(os.path.join(d, f), src).split(os.sep)
+                shutil.copy(os.path.join(d, f), R2.p('assets', 'bm', *p))
+    R.POST.append(post)

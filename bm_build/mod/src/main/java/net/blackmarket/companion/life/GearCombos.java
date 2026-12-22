@@ -102,7 +102,7 @@ final class GearCombos {
 			new String[]{ "ORDER UP — FLAMBÉ SLAM!", "SIZZLING HOT! COMING THROUGH!", "BAM! DINNER'S SERVED!", "EXTRA CRISPY — TOGETHER!" },
 			new String[]{ "Now THAT'S proper cookware! Sneak-use in a fight and we'll serve 'em a Flambé Skillet Slam!", "Seasoned to perfection! Ready to turn up the heat in the kitchen?", "Never underestimate a heavy pan — sneak-use beside me for a sizzling combo!" }),
 		new Kit("gem", "Chromatic Prism Burst",
-			Set.of("prism_bow", "pixel_blade", "gem_prism", "starcaller_bow"), 0x70F0FF,
+			Set.of("prism_bow", "pixel_blade", "starcaller_bow"), 0x70F0FF,
 			"minecraft:end_rod", "0.45,0.94,1.0", "minecraft:block.note_block.bit", 1.55f,
 			new String[]{ ":D !", "XD", "lol", "gg" },
 			new String[]{ "o3o", ":P", "lol" }),

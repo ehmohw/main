@@ -142,8 +142,8 @@ def corners(G, Bd, name, x0, z0, x1, z1, y, second):
     if Bd is not None: mark(Bd, name, x0, z0, x1, z1, y)
     G.fn(f'settle/{name}/try', [
         f'execute unless loaded ~-{R} ~ ~-{R} run return 0',
-        f'execute positioned ~{w - 1} ~ ~{d - 1} if loaded ~{R} ~ ~{R} if entity @e[type=minecraft:marker,tag={tag},distance=..0.8] run return run function bm:settle/{name}/go_a',
-        f'execute positioned ~{d - 1} ~ ~{w - 1} if loaded ~{R} ~ ~{R} if entity @e[type=minecraft:marker,tag={tag},distance=..0.8] run return run function bm:settle/{name}/go_b'])
+        f'execute positioned ~{w - 1} ~ ~{d - 1} if loaded ~{R} ~ ~{R} if entity @e[type=minecraft:marker,tag={tag},distance=..0.8] at @s run return run function bm:settle/{name}/go_a',
+        f'execute positioned ~{d - 1} ~ ~{w - 1} if loaded ~{R} ~ ~{R} if entity @e[type=minecraft:marker,tag={tag},distance=..0.8] at @s run return run function bm:settle/{name}/go_b'])
     for k, (a, b) in (('a', (w, d)), ('b', (d, w))):
         G.fn(f'settle/{name}/go_{k}', ['function bm:settle/pick', f'function bm:settle/{name}/{k} with storage bm:settle',
                                        f'kill @e[type=minecraft:marker,tag={tag},dx={a - 1},dy=1,dz={b - 1}]'])

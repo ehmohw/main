@@ -310,7 +310,10 @@ def generate(G):
     fn('p177/ledger_spawn', [f'summon minecraft:item_display ~ ~ ~ {snbt(book)}', f'summon minecraft:interaction ~ ~ ~ {snbt(box)}',
                              f'summon minecraft:text_display ~ ~ ~ {snbt(sign)}'])
     patch = G.FUNCS['p35/patch']
-    patch += [f'execute if score #hard bm.cfg matches 1 positioned {vpos} unless entity @e[type=minecraft:villager,tag=bm.vesper,distance=..3] rotated ~ 0 run function bm:p177/spawn',
+    patch += [f'execute if score #hard bm.cfg matches 1 positioned {vpos} unless entity @e[type=minecraft:villager,tag=bm.vesper,distance=..3] rotated ~90 0 run function bm:p177/spawn',
+              # (3.5: she stood side-on to her own counter; the ones already standing are turned once)
+              f'execute if score #hard bm.cfg matches 1 positioned {vpos} rotated ~90 0 as @e[type=minecraft:villager,tag=bm.vesper,tag=!bm.vface,distance=..3] run tp @s ~ ~ ~ ~ 0',
+              f'execute if score #hard bm.cfg matches 1 positioned {vpos} run tag @e[type=minecraft:villager,tag=bm.vesper,tag=!bm.vface,distance=..3] add bm.vface',
               f'execute if score #hard bm.cfg matches 1 positioned {vpos} as @e[type=minecraft:villager,tag=bm.vesper,distance=..3] run data modify entity @s Offers set value {snbt(vesper["Offers"])}',
               f'execute if score #hard bm.cfg matches 1 positioned {lpos} unless entity @e[type=minecraft:interaction,tag=bm.vledger,distance=..1] run function bm:p177/ledger_spawn',
               f'execute if score #hard bm.cfg matches 1 positioned {lnpos} if block ~ ~ ~ minecraft:lantern run setblock ~ ~ ~ minecraft:soul_lantern',

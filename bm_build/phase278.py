@@ -41,17 +41,19 @@ KINDS = {   # key: (item, name, colour, [(category, [items])], auto-collect at f
     'stone': ('stone_collector', 'Stone Collector', '#a8a8b0', [
         ('Natural', ok(['stone', 'cobblestone', 'mossy_cobblestone', 'granite', 'diorite', 'andesite', 'deepslate', 'cobbled_deepslate', 'tuff',
                         'calcite', 'dripstone_block', 'blackstone', 'basalt', 'smooth_basalt', 'netherrack', 'end_stone', 'sandstone', 'red_sandstone',
-                        'obsidian'])),
+                        'obsidian', 'calcite_slab', 'calcite_stairs', 'calcite_wall', 'ice', 'packed_ice', 'blue_ice', 'brittle_ice'])),
         ('Polished', ok(['polished_granite', 'polished_diorite', 'polished_andesite', 'polished_deepslate', 'polished_tuff', 'polished_blackstone',
                          'polished_basalt', 'smooth_stone', 'smooth_sandstone', 'smooth_red_sandstone', 'cut_sandstone', 'cut_red_sandstone',
-                         'smooth_quartz', 'quartz_block', 'purpur_block'])),
+                         'smooth_quartz', 'quartz_block', 'purpur_block', 'polished_calcite', 'polished_calcite_slab', 'polished_calcite_stairs',
+                         'polished_calcite_wall'])),
         ('Bricks', ok(['stone_bricks', 'mossy_stone_bricks', 'cracked_stone_bricks', 'deepslate_bricks', 'cracked_deepslate_bricks', 'deepslate_tiles',
                        'cracked_deepslate_tiles', 'tuff_bricks', 'polished_blackstone_bricks', 'cracked_polished_blackstone_bricks', 'nether_bricks',
                        'cracked_nether_bricks', 'red_nether_bricks', 'end_stone_bricks', 'bricks', 'mud_bricks', 'prismarine_bricks', 'quartz_bricks',
-                       'resin_bricks'])),
+                       'resin_bricks', 'polished_calcite_bricks', 'polished_calcite_brick_slab', 'polished_calcite_brick_stairs', 'polished_calcite_brick_wall',
+                       'packed_ice_bricks', 'packed_ice_brick_slab', 'packed_ice_brick_stairs', 'packed_ice_brick_wall'])),
         ('Chiseled', ok(['chiseled_stone_bricks', 'chiseled_deepslate', 'chiseled_tuff', 'chiseled_tuff_bricks', 'chiseled_polished_blackstone',
                          'chiseled_sandstone', 'chiseled_red_sandstone', 'chiseled_nether_bricks', 'chiseled_quartz_block', 'quartz_pillar',
-                         'purpur_pillar', 'chiseled_resin_bricks']))], False),
+                         'purpur_pillar', 'chiseled_resin_bricks', 'calcite_pillar', 'chiseled_packed_ice']))], False),
     'wood': ('wood_box', 'Wood Box', '#c89a5a', [
         ('Logs', ok([f'{w}_log' for w in WOODS] + [f'{w}_wood' for w in WOODS] + [f'{f}_stem' for f in FUNGI] + [f'{f}_hyphae' for f in FUNGI] + ['bamboo_block'])),
         ('Stripped logs', ok([f'stripped_{w}_log' for w in WOODS] + [f'stripped_{w}_wood' for w in WOODS] + [f'stripped_{f}_stem' for f in FUNGI] +
@@ -194,7 +196,8 @@ def rp(R):
 def sprite(x):
     for cand in (f'item/{x}', f'block/{x}', f'block/{x}_side', f'block/{x.replace("_wood", "_log").replace("_hyphae", "_stem")}',
                  f'block/{x}_front', f'block/{x}_top', {'smooth_quartz': 'block/quartz_block_bottom', 'smooth_sandstone': 'block/sandstone_top',
-                                                        'smooth_red_sandstone': 'block/red_sandstone_top', 'quartz_block': 'block/quartz_block_side'}.get(x, '')):
+                                                        'smooth_red_sandstone': 'block/red_sandstone_top', 'quartz_block': 'block/quartz_block_side'}.get(x, ''),
+                 *(c for s in ('_slab', '_stairs', '_wall') if x.endswith(s) for c in (f'block/{x[:-len(s)]}', f'block/{x[:-len(s)]}s')), f'block/{x}_0'):
         if cand and os.path.exists(VAN + cand + '.png'):
             atlas = 'minecraft:items' if cand.startswith('item/') else 'minecraft:blocks'
             return {'type': 'object', 'object': 'atlas', 'atlas': atlas, 'sprite': f'minecraft:{cand}', 'fallback': {'text': '◆', 'color': 'gray'}}

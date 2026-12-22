@@ -12,7 +12,7 @@ THE PLATE         armour layers: the Tidewarden's steel-blue plate trimmed in se
                   Pearlguard's pearl-white scale trimmed in rose.
 Model space for the helms and the crown: drawn for a head filling 3..13 on every axis (head display x1.28, as dread_armor)."""
 import os
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageOps
 
 from phase57_art import hexc
 
@@ -71,7 +71,7 @@ def aegis_sprite():
 
 
 def crescent_sprite():
-    return _fit(REF('emma_axe.png'), 64)
+    return ImageOps.mirror(_fit(REF('emma_axe.png'), 64))      # (3.5: handle at the lower left, blade up right, as every held tool is drawn)
 
 
 def insignia_sprite(size=64):
