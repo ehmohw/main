@@ -147,9 +147,14 @@ public final class Honours {
 			String a = cd == null ? "" : cd.copyTag().getStringOr("a", "");
 			if (a.isEmpty()) continue;                            // (the pack's macro can't run without it either)
 			Display.ItemDisplay bone = null;
-			double best = 64.0001;
+			double best = 1064.0001;
+			Objective ids = sb.getObjective("bm.pid");
+			Integer mine = OneOfEach.val(sb, d, ids);
 			for (Display.ItemDisplay o : lvl.getEntitiesOfClass(Display.ItemDisplay.class, d.getBoundingBox().inflate(8.5), x -> x != d && x.entityTags().contains(a))) {
-				double q = o.distanceToSqr(d);
+				// (3.6a: its own wearer's bone - the nearest of anybody's, and a crown hopped onto the framed Emma its Emma walked past)
+				Integer whose = mine == null ? null : OneOfEach.val(sb, o, ids);
+				if (whose != null && !whose.equals(mine)) continue;
+				double q = o.distanceToSqr(d) + (mine != null && whose == null ? 1000 : 0);      // (a bone with no owner's mark: only if there's no other)
 				if (q <= best) { best = q; bone = o; }
 			}
 			if (bone == null) { d.kill(lvl); continue; }
