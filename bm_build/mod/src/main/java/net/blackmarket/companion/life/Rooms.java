@@ -498,7 +498,7 @@ public final class Rooms {
 	private static String missing(Live l) { List<String> w = wants(l); return w.isEmpty() ? null : w.get(rnd(w.size())); }
 
 	/** a name put into a line, with a capital where a sentence starts, and all in capitals for one who talks in them */
-	private static String with(String line, String slot, String t) {
+	static String with(String line, String slot, String t) {
 		StringBuilder b = new StringBuilder(line);
 		boolean loud = line.replace(slot, "").chars().noneMatch(Character::isLowerCase) && line.length() > slot.length() + 8;
 		for (int i; (i = b.indexOf(slot)) >= 0; ) {

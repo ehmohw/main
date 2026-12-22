@@ -1,0 +1,30 @@
+# 3.6p: two of them, both in a form (or the first in one). a b | the first's form, the second's (eth, wf, any, none) | who: line | who: line ...
+emma cecil | eth eth | cecil: Look at you, kid. That's how it's meant to look. | emma: You've got it on too! It suits your eyebrows! | cecil: EVERYTHING suits my eyebrows!
+emma cecil | wf wf | emma: Cecil, your beard's on fire! | cecil: YOUR beard's on fire! | emma: I haven't GOT a beard! | cecil: Not any more!
+emma leo | eth none | leo: You're glowing, Em. | emma: Is it too much? | leo: No. I can find you.
+emma leo | eth eth | emma: We match! Leo! We MATCH! | leo: I'd noticed. | emma: You're smiling! I can see it! You're lit up!
+emma leo | wf wf | emma: Is yours cold? Mine's cold! | leo: Mine too. It's all right. It doesn't burn.
+emma demo | eth none | demo: I can't look straight at it, lass. | emma: You can. It isn't cross. | demo: ...No. No, it isn't, is it?
+emma demo | eth eth | demo: The two of us. In that. Your family and mine'd have a fit. | emma: Good! We'll wave at them!
+emma apo | eth any | apo: I remember that light, child. From underneath. | emma: You were very heavy! | apo: I was BLEEDING. Majestically.
+emma apo | eth none | apo: You held that over me once. I had done nothing to deserve it. | emma: You didn't have to deserve it. You just had to hold STILL.
+emma kw | eth none | kw: I'll keep to the shade, if it's all the same to you. | emma: You can come closer! It won't bite! | kw: That's rather what worries me.
+emma kw | eth eth | emma: It LET you! It let you in! | kw: Yes. I keep looking behind me, for whoever it meant.
+emma pearl | eth any | pearl: That's the light, toots. That's the one I'd close up shop for. | emma: Pearlman! You never close up shop! | pearl: I did once. Best deal I ever made.
+emma celi | eth eth | celi: Bet I'm brighter. | emma: Bet you're NOT! | celi: ...Okay, tie. Don't tell Leo that we tied.
+emma celi | wf any | emma: Celi! Watch! I can do a loop! | celi: Do it again. I wasn't looking. ...I was looking. Do it again.
+emma bender | eth any | emma: Who's a shiny boy? WHO'S a shiny boy? | bender: (him! HIM! It's HIM! He's the shiny boy!)
+emma gem | eth any | gem: <3 (it holds up its light to hers. They're the same.) | emma: Hello, little cousin! | gem: ^-^ !!
+celi leo | wf wf | celi: You look good on fire. | leo: You too. | celi: That's the nicest thing anybody's ever said to anybody.
+celi leo | eth none | leo: You look like the moon. | celi: ...Say something normal. Quick. | leo: You look like a big lamp. | celi: Thank you.
+demo cecil | eth any | cecil: It took you back, huh? | demo: Aye. I don't know why. | cecil: It's not real big on keeping score. I've checked. For, like, a thousand years.
+demo cecil | wf wf | demo: You're cold, old man. | cecil: YOU'RE cold! We're both cold! That's how it works! | demo: Sit down. I'll fetch the soup.
+kw demo | any any | kw: I came out of the worst of you, you know. | demo: I know. | kw: And here we both stand, lit up like a feast day. | demo: Then something of it got better. Pass the bread.
+kw sovereign | eth eth | sovereign: YOU. AND ME. WE ARE BOTH IN THE LIGHT. | kw: So we are. I keep waiting to be asked to leave. | sovereign: NOBODY IS ASKING. I HAVE BEEN LISTENING.
+apo celi | any any | apo: Admit it. I am the more dazzling. | celi: You're the more LONG.
+apo pearl | eth eth | pearl: Look at us! Two luxury items! | apo: One luxury item. And a novelty.
+bender capshun | eth any | capshun: "The dog, by this point, was mostly light." | bender: (woof! He's mostly DOG!)
+cecil capshun | wf any | capshun: "The wizard was, once again, on fire." | cecil: On PURPOSE! Put "on purpose"! | capshun: "'On purpose,' he claimed."
+sovereign emma | any any | sovereign: SMALL ONE. YOUR LIGHT IS TOUCHING MY HAND. | emma: Is that all right? | sovereign: YES. DO NOT MOVE IT.
+keeper sovereign | any any | keeper: Give me your hand, dear. The big one. | sovereign: THEY ARE BOTH THE BIG ONE. | keeper: Then I'll need more wool.
+keeper gem | any any | keeper: You're all the same light, you know. It's only the thread that's different. | gem: *-* (it draws a very long line, with everybody on it)

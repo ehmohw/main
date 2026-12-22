@@ -124,11 +124,25 @@ public final class Hearts {
 		String s = l.get(ThreadLocalRandom.current().nextInt(l.size()));
 		if (l.size() > 1 && s.equals(LAST.get(key + what))) s = l.get((l.indexOf(s) + 1) % l.size());
 		LAST.put(key + what, s);
-		for (int i = 0; i + 1 < fill.length; i += 2) s = s.replace("{" + fill[i] + "}", fill[i + 1]);
+		for (int i = 0; i + 1 < fill.length; i += 2) {
+			String slot = "{" + fill[i] + "}", v = fill[i + 1];
+			if (fill[i].equals("boss")) { String bare = the(v).replaceFirst("^the ", ""); s = s.replace("the " + slot, "the " + bare).replace("good " + slot, "good " + bare); v = the(v); }
+			if (!v.isEmpty()) s = Rooms.with(s, slot, v);
+		}
 		return s;
 	}
 
 	private static String you(ServerPlayer p, String s) { return s == null ? null : s.replace("{you}", p.getName().getString()); }
+
+	private static final Set<String> TITLED = Set.of("king", "queen", "admiral", "captain", "lord", "lady", "sir", "mr.", "count", "president");
+	/** 3.6p (Emma: "you stood your ground against Warden"): a boss as you'd say it - the Warden, the Hollow King; but Apophiss, King Omega */
+	static String the(String name) {
+		String n = name.contains(", ") ? name.substring(0, name.indexOf(", ")) : name;                 // ("Tullius, the Drowned Knight")
+		if (n.regionMatches(true, 0, "the ", 0, 4)) return "the " + n.substring(4);
+		for (var t : BuiltInRegistries.ENTITY_TYPE) if (t.getDescription().getString().equalsIgnoreCase(n)) return "the " + n;
+		int sp = n.indexOf(' ');
+		return sp < 0 || TITLED.contains(n.substring(0, sp).toLowerCase(java.util.Locale.ROOT)) ? n : "the " + n;      // (one word, or a title: it's their name)
+	}
 
 	static boolean say(Life.S st, String what, Chatter.Kind k, String... fill) {
 		String s = line(st.r.key, what, fill);

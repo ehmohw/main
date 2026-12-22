@@ -230,6 +230,11 @@ host by `Bodies.kin` (a shared tag stem, NPC with NPC), so a new display that is
   hidden stand (`bm.rma`) carrying your scores; the host has `bm.rmpet` besides `bm.ffpet`, and `HomeLife` leaves it alone. Never saved standing. Words `rooms.txt` (`r.*`), what they keep `belongings.txt`
   (cheap items only), favourites `tastes.txt`: a new main follower needs all three. World data: `bmcompanion_rooms.json`.
 - `Chase` also carries a friend (3.6n, `carry.txt`); `gear/Treads` - the Tombstride Treads' step; heads tip back for a player overhead (client `Anim.above`: the head's own tracking only shows during a gesture).
+- `Forms` (3.6p) - Ethereal and Wraithfire: taking one, wearing it, seeing another in one, pair talks (`forms.txt`, `form_talks.txt`), and going to look at a gem, the Ethereal Gem or a Wraithfire Heart that's
+  set down (`bm.gh_<el>`, `bm.eshr_hit`, `bm.wfh`). A new main follower needs its `x.*` and `z.*` lines; one that takes the forms, `e.*` / `w.*` / `y.*` too and its score in `Forms.of`.
+- A name put into a line goes through `Rooms.with` (capital at a sentence's start) and a boss's through `Hearts.the` ("the Warden", but "Apophiss").
+- The wheel and the Partners page read the pack's buttons in order (Call / Send home, Menu, Take back): any button added between them must be skipped in BOTH `PartnerWheel.update` and `PartnersScreen`.
+- In a bot check, give the bot the follower's own item first: without it the follower goes home within 2 s.
 - `HeistSize` (3.5w, `body/`) - every size toggle held at companion size in the vault; a new size toggle goes in its `SIZES`.
 - `ChaosBoss` - the Gem of Chaos's fight: every blow is shown before it lands. `#cxfight bm.bm` 1 keeps Stalkers away.
 - **Buttons are the mod's (the owner's rule).** A press goes as the mod's packet to `Ui.press`, which runs the compiled router at once: no

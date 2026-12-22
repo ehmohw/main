@@ -1,0 +1,272 @@
+# 3.6p: ETHEREAL AND WRAITHFIRE. (life/Forms, through life/Dangers.) x: seeing {other} in that form. z: something set down (eth the Ethereal Gem, wf a Wraithfire Heart, gem: {gem}).
+# For those who take the forms: e.on / w.on taking it, e.be / w.be wearing it, y.same / y.mix with {other} in the same one, or the other.
+@emma
+e.on: Oh! There it is! Hello, light! | Everybody stand back! I'm about to be VERY impressive!
+e.be: I can hear it humming. It hums a little flat. I'd never tell it. | It's like being full of morning. | Do I look scary? Good scary? I can do my eyebrows!
+w.on: Ooh, it TICKLES! Cold fire's so STRANGE! | Blue! I'm BLUE! Everybody look, I'm BLUE!
+w.be: It doesn't burn. It just sort of... leans on you. | I tried to toast bread on myself. It came out COLD.
+y.same: We MATCH, {other}! We could be a TEAM! We need a team WAVE! | {other}! You're all glowy too! Race you to that cloud!
+y.mix: You're the other one, {other}! Quick, stand next to me, we'll look like a FLAG! | Is yours cold, {other}? Mine's not! Swap! Can we swap?
+x.eth: You're SPARKLING, {other}! Turn round! Do it again! | That light likes you, {other}. I can tell. It's fussy.
+x.wf: {other}, you're on FIRE! On purpose! That's the best kind! | Can I warm my hands on you, {other}? ...Oh. It's cold. Never mind!
+z.eth: Careful with it! ...Sorry. It's only that it's been dropped before. | It's singing. Can you hear it? It does that when it's near me.
+z.wf: That's a heart. You can see it going. Hello, heart. | It's the saddest colour of fire. Somebody should sit with it.
+z.gem: A {gem}! Oh, it's a piece of the big one! Hello, little piece! | Can I hold the {gem}? With both hands! Both hands and no running!
+@celi
+e.on: Okay. WOW. Okay. Is my hair doing it too? | If anybody calls me "sparkly", I'm throwing something.
+e.be: I feel like the moon looks. | I can see right through my own hand. Weird. Cool. Weird.
+w.on: Fire. On ME. I hate fire. ...I don't hate THIS. | Blue flames. Fine. That's my colour. I'll allow it.
+w.be: It's the first fire I've ever met that isn't rude about it. | I left footprints, and they're all burning. This is the best day.
+y.same: You're wearing my look, {other}. You're wearing it WELL. Ugh. | Okay, {other}. Two of us. Nobody stands a chance.
+y.mix: You do light, I'll do fire, {other}. Meet in the middle. | We look like an argument, {other}. A really good-looking one.
+x.eth: Show-off. ...Do the thing with the light again, {other}. | {other}, you look like you fell in a chandelier. I'm jealous.
+x.wf: That's a lot of fire, {other}. Stand over THERE with it. | {other} looks terrifying. I'm so proud.
+z.eth: So that's what all the fuss was about. ...Yeah. Okay. I get it. | It looks at you. Don't tell me that it doesn't.
+z.wf: Somebody put a heart out in the yard. Is that not weird to ANYONE? | It's kind of beautiful. In a "don't touch it" way.
+z.gem: That {gem} would look great on a spear. I'm just SAYING. | Shiny. What's it do? Does it do it at people?
+@leo
+e.on: Bright. I'll manage. | Stay behind me. I'm a lantern now.
+e.be: It's quiet, in here. | Feels like standing watch at dawn.
+w.on: Cold. All right. | It's burning. It isn't hurting.
+w.be: No one gets past this. | Don't hug me yet.
+y.same: Good. Two of us. | On your left, {other}.
+y.mix: Light and fire. We'll hold. | You take the dark side, {other}.
+x.eth: You look well, {other}. | That suits you, {other}.
+x.wf: You all right in there, {other}? | Still you, {other}? Good.
+z.eth: That needs a guard. I'll stay. | Don't leave it out overnight.
+z.wf: That's a heart. Mind it. | Blue fire. I'll watch it.
+z.gem: A {gem}. Keep it dry. | People have died for less.
+@cecil
+e.on: NOW we're cooking! With LIGHT! | Oh, I remember this one! It goes straight to the BEARD!
+e.be: I can see everything! I can see my own HAT! | A thousand years, and it still gives me goosebumps. On my GOOSEBUMPS.
+w.on: Whoa! That's a cold one! Right down the ROBE! | Swallowed it! You're not supposed to chew it, right?
+w.be: Look at this sleeve! It's on fire! I'm not even TRYING! | I sneezed, and it got the curtains. There weren't any curtains. It found some.
+y.same: Look at us, {other}! Two peas! Two enormous glowing peas! | Hey, {other}, if we stand really close, do we cancel out? Don't stand really close!
+y.mix: Yours is hot, mine's cold, {other}! Somebody get us some SOUP! | Between the two of us, {other}, I think that we're a lighthouse!
+x.eth: Easy with that, {other}! It's older than ME! And I'm older than STAIRS! | Look at you, {other}! Kid! You're a CHANDELIER!
+x.wf: {other}! You're smoking! That's not slang! You're SMOKING! | I had a robe go like that once, {other}. Mine wasn't on purpose.
+z.eth: I saw that thing break. I heard it. ...Anyway! Nice lighting in here! | Hey there, old friend. You look good in one piece.
+z.wf: Is it supposed to beat? It's BEATING! Hi! | Nobody tell it that it's a heart! It'll get EMOTIONAL!
+z.gem: Ooh! {gem}! I've got the spell for that! I've got NINE spells for that! | One {gem}, going spare! Don't mind if I DO! ...Fine! I'll just LOOK!
+@kw
+e.on: The very light that used to turn me away. It's let me in. I don't know what to do with my face. | How odd. I'd thought that it would hurt.
+e.be: It's very quiet in here. Nothing to feed on. I find I'm not hungry. | I keep waiting for it to notice what I am. I believe it has. I believe that it doesn't mind.
+w.on: Ah. A fire made of grief. I know my way around this. | It's cold, and it's patient. We'll get on.
+w.be: Every flame in it was somebody's. I'm being careful with them. | They look at me and see what they expected. It's restful. It isn't kind, but it's restful.
+y.same: We're lit by the same lamp, {other}. That would have amused me, once. | I can see right through you, {other}. For once, I mean the light.
+y.mix: You carry the one and I the other, {other}. Between us there's hardly any dark left. What a waste. | Stand a little nearer, {other}. I want to see which of us flickers.
+x.eth: {other}. That light. I'm standing just outside of it. Force of habit. | You've no idea how you look, {other}. I'll not tell you. It would spoil it.
+x.wf: You're wearing somebody's sorrow, {other}, and it fits. Look after it. | It becomes you, {other}. Most things do, when they're burning.
+z.eth: I wanted that more than I've ever wanted anything. ...Put it a little further off, would you? | It's looking at me. It's not even angry. That's the worst thing about it.
+z.wf: A heart, left out where anyone might see. How brave. How unwise. | Listen. It isn't beating. It's asking.
+z.gem: A splinter. A {gem}. There's a scream in it still, if you hold it to your ear. | So small, and it broke so many people. I'm almost fond of it.
+@demo
+e.on: No. Not me. I've not earned... ...oh. It doesn't ask, does it? | It took me back. After all that. It took me back.
+e.be: I broke this once. I'm in it now. I don't know how to stand. | Folk ought to have this. All of them. Not one man on a hill.
+w.on: Aye. That's nearer my measure. | It's cold. I've been colder.
+w.be: This is what's left when the shouting's done. | I could've lit every hearth in the kingdom with this. I'd have started with the poorest.
+y.same: You and me, {other}. In the one light. I'd not have dreamt it. | Stand easy, {other}. There's room in it.
+y.mix: Your light, my fire, {other}. Somebody'd write a ballad. A short one. | I'll take the burning half, {other}. I'm used to it.
+x.eth: It never looked like that on me, {other}. It looks right on you. | Hold on to it, {other}. Don't ever try to take a piece.
+x.wf: You're burning, {other}. I'll sit with you till it's done. | That fire's honest, {other}. It doesn't pretend to be warm.
+z.eth: I'll stand over here. I've no right to be any closer. | One piece. I only took one piece. You know the rest.
+z.wf: That's a heart that's had enough. Let it be. | Put it where the cold folk can get to it.
+z.gem: That {gem}'s a crumb of what I broke. I count them, when I see them. | Don't let anyone go to war for a {gem}. Trust me on it.
+@apo
+e.on: AH! At LAST! A light that does me JUSTICE! | Do not adjust your eyes. It is meant to be like this.
+e.be: I am a chandelier with opinions. | A child held this light over me once, when she'd every reason not to. I do not wear it lightly.
+w.on: Oh, that's chilly! Oh, that is positively GLACIAL! ...Is it flattering? | One's scales have never been so dramatic.
+w.be: I look like the end of the world. I've never felt so pretty. | I went to the pond to look at myself. The pond has retired.
+y.same: You too, {other}? We shall have to agree on which of us is the good side. | How well we go together, {other}. I shall stand slightly in front.
+y.mix: Fire and light! {other}, we are an OPERA! | You bring the gloom, {other}, and I shall bring the glamour. Or do I have those the wrong way about?
+x.eth: Radiant, {other}. I use the word with care. I usually use it about me. | That light has judgement, {other}. It chose you AND me.
+x.wf: You smoulder, {other}! Few can! It's all in the neck! | Mind the drapes, {other}. Mind ME.
+z.eth: There it sits. I would have burned the sea for it. And someone's put it by the FLOWERBED. | One bows, a little. Nobody saw that.
+z.wf: What a tragic little lamp. I feel that we'd have a great deal to say to each other. | Is it... weeping? Someone fetch it a cushion.
+z.gem: A {gem}! It would go beautifully on the third crown. | One {gem}. Alone. On the GROUND. Has it no family?
+@pearl
+e.on: PEARLMAN'S gone PREMIUM! | Ooh, that's the good stuff! What's that go for? WHAT? For an OUNCE?!
+e.be: Ya can't afford me now, sweetheart. I can't afford me now! | I'm a limited edition! There's only one! It's sold out!
+w.on: Brrr! And I'm a PENGUIN! | That's a real cold flame! I could keep fish in this!
+w.be: Fire sale! Get it? GET IT? I been waitin' forty years for that one! | Everythin' I touch gets a little ghosty. I'm chargin' extra.
+y.same: {other}! Baby! Matchin' set! Ya know what a matchin' set GOES for?! | Same line, {other}! Same season! We're a COLLECTION!
+y.mix: I got the hot item, ya got the cool item, {other}! Together, that's a BUNDLE! | Two flavours, {other}! Try 'em both! No refunds!
+x.eth: {other}, ya look like a million gold! Before tax! | Hold still, {other}, I'm appraisin' ya!
+x.wf: {other}! Ya burnin'! That bad for the merchandise? | That's a heck of a look, {other}! Does it come in a hat?
+z.eth: Ya just gonna LEAVE that there?! Where's the GLASS? Where's the GUARD? Where's the GIFT SHOP?! | I held that, once. It cost me everythin' I had. ...I'd do it again. Same price.
+z.wf: What's that, a heart? Whose? Do they know it's gone? | I dunno, pal. Ya can't put a sticker on that.
+z.gem: {gem}! Good condition! One careless owner! | I could get ya four times what ya paid for that {gem}! What'd ya pay? ...I could get ya TWICE!
+@gem
+e.on: :O ... *-* ! ! ! (it's come home to itself) | \o/ (every colour that it's got, all at once)
+e.be: ^-^ ~ ~ ~ (it draws a big stone, and a small stone, and a line between them) | *u* (it hums. The grass has gone pink.)
+w.on: o_o ! brrr >_< | O_O (it draws itself in blue. It checks. It IS blue.)
+w.be: ~ ~ :) ~ ~ (it's drawing in smoke) | u_u (it's lit a very small candle off its own ear)
+y.same: \o/ \o/ (it draws {other} and itself, in the same crayon) | :D = :D (that one's {other})
+y.mix: (it draws half a circle for {other}, and half for itself. It fits.) :) | o_o + O_O = \o/
+x.eth: *o* !! (it draws {other} with a great big shine) | <3 (it holds up a colour next to {other}, to check. It's a match.)
+x.wf: O_O (it draws {other} a bucket of water. It thinks. It crosses out the bucket.) | :o ~ ~ ~ (it warms its hands at {other}, and gets them cold)
+z.eth: :') <3 (it goes right up close, and leans on it) | (it draws a big one and a little one, and writes nothing, and hugs the drawing) <3
+z.wf: :( ... (it draws it a friend) | u_u <3 (it sits down next to it, and glows in time)
+z.gem: :D ! (it draws two stones, holding hands) | \o ! (it waves at the {gem}. It waits, in case it waves back.)
+@bender
+e.on: (he's made of LIGHT! He's trying to catch his own TAIL! It's a RAINBOW!) | (he shakes himself, and it goes all over everybody. It's only light.)
+e.be: (he's found that there's a spot on the wall, and it goes wherever HE goes) | (his nose glows. He keeps going cross-eyed, to look at it.)
+w.on: (sneeze! Blue! He's sneezed BLUE!) | (he's on fire. He's looking at you. Is that all right? Is he allowed?)
+w.be: (every stick that he brings back is lit) | (he's lying on his back in it, and it's going everywhere, and he's never been so happy)
+y.same: (he and {other} are the same colour! They're the same DOG! He's going to tell everyone!) | (sniff. {other} smells of sky, too.)
+y.mix: (he runs round and round {other} till it's all one swirl) | (he's bright, and {other}'s bright, and they're different, and that's a GAME)
+x.eth: (woof! {other}'s gone all SHINY! He's licking {other}, to see if it comes off!) | (he's brought {other} a ball. It's very important that shiny people still play ball.)
+x.wf: (he barks at the fire. The fire is {other}. He stops barking. He wags at the fire.) | (he's lying across {other}'s feet, to put them out)
+z.eth: (he sits down in front of it. He doesn't know why. It felt like a sitting-down sort of thing.) | (he doesn't bark at it. He doesn't even sniff it. He just stays.)
+z.wf: (it's a heart. He knows about those. He's got a big one. He's lying next to it so that it isn't alone.) | (he's put his ball beside it, very gently)
+z.gem: (is it a ball? It's a BALL! It's NOT a ball. He's going to carry it anyway.) | (the {gem} doesn't roll. He's nosed it four times. It just doesn't ROLL.)
+@capshun
+e.on: "And in a blaze of light, the narrator became, at long last, ILLUSTRATED." | "He'd always said that his writing was luminous."
+e.be: "He glowed. It was hard to be subtle about it, so he wasn't." | "Every word he spoke had a small halo. The commas looked especially fine."
+w.on: "Dramatic lighting! From BELOW! He'd been asking for it since chapter two!" | "The pages caught. The pages did not burn. The narrator breathed out."
+w.be: "It was that kind of chapter: blue, and flickering, and a little sad." | "He'd become a ghost story. He read himself aloud, to see."
+y.same: "He and {other} shone alike, and the reader began to suspect a THEME." | "'Snap,' said {other}. Or would have, if the narrator had written it in time."
+y.mix: "One of light, and one of flame: {other} and he made rather a good cover." | "It was contrast, that's what it was. {other} did half of it, without being asked."
+x.eth: "{other} shone. The narrator reached for an adjective, and found that they'd all gone home." | "And here, dear reader, {other} was suddenly drawn in a much better ink."
+x.wf: "{other} burned, blue and quiet, and somehow the scene got better." | "'Is that hot?' somebody asked {other}. It was the narrator. He'd forgotten himself."
+z.eth: "And there it stood: the thing that the whole story had been about. Somebody had put it next to a bush." | "He lowered his voice. You do, around the important props."
+z.wf: "It beat, once, in the quiet. The narrator put down his pen." | "A heart, on its own, on a stone. He'd have cut the line for being too much. It was simply THERE."
+z.gem: "A {gem}, on the ground, unguarded. It would matter later. They always do." | "He made a note of the {gem}, in the margin, and drew a small arrow."
+@sovereign
+e.on: THIS LIGHT DROVE ME OUT, BEFORE. NOW IT IS LETTING ME STAND IN IT. | I DO NOT DESERVE THIS. I WILL HOLD IT VERY CAREFULLY.
+e.be: I THREW A SHADOW FOR AN AGE. I LOOKED FOR IT, JUST NOW. IT IS GONE. | CHILDREN COULD SEE ME COMING, IN THIS. THEY WOULD HAVE TIME TO WAVE.
+w.on: COLD FIRE. I KNOW THOSE VOICES. I AM SORRY. I AM SORRY. | IT DOES NOT HATE ME. IT HAS EVERY RIGHT.
+w.be: I AM CARRYING THEM. IT IS THE LEAST THAT I CAN DO. | IT IS HEAVY. GOOD. IT SHOULD BE.
+y.same: {other}. WE ARE THE SAME LIGHT. TELL NO ONE HOW HAPPY I AM. | STAND CLOSE, {other}. I WILL NOT FLICKER.
+y.mix: YOU ARE ONE HALF, {other}. I WILL BE THE OTHER. GENTLY. | {other}, OUR EDGES TOUCH, AND NOTHING BREAKS. LOOK.
+x.eth: {other}. I AM NOT LOOKING AWAY. IT IS BRIGHT. I WANT TO SEE. | YOU ARE WHAT I WAS AFRAID OF, {other}. I AM GLAD THAT I LOST.
+x.wf: ARE YOU IN PAIN, {other}. SAY SO. I WILL CARRY IT. | I KNOW THAT FIRE, {other}. LET IT TALK. THEN LET IT GO.
+z.eth: I WILL NOT TOUCH IT. I WILL SIT HERE. IS THIS FAR ENOUGH. | IT SEES ME. IT HAS NOT GONE OUT.
+z.wf: WHO WAS THIS. DOES ANYBODY KNOW. I WOULD LIKE TO SAY THE NAME. | A SMALL HEART. I HAVE MOVED THE STONES, SO THAT NOBODY TRIPS ON IT.
+z.gem: A {gem}. SO LITTLE. I COULD CLOSE MY HAND ON IT. I WILL NOT. | IT IS PRETTY. I AM ALLOWED TO THINK SO, NOW.
+@keeper
+e.on: Oh! Every thread in the basket's lit up! I can see where they all GO! | There now. That's what they look like from the other side.
+e.be: I could mend anything, by this. Bring me something torn. | You've a very bright thread on you, dear. It's the one that ties you to me.
+w.on: Ah. These are the ones that got cut. Hello, my loves. | It's cold on the fingers. You don't stop knitting for that.
+w.be: Every flame's a stitch that somebody dropped. I'm picking them up. | They don't burn the wool. They know better.
+y.same: We're off the same bobbin today, {other}! | Hold still, {other}, you've a bright bit that's joined on to MY bright bit.
+y.mix: Warp and weft, {other}. You go across, and I'll go down. | Two colours, {other}! NOW we can have a pattern!
+x.eth: I can see all your knots, {other}. They're beautiful knots. | Don't fidget, {other}, you're shedding light on my good shawl.
+x.wf: You've some old threads burning there, {other}. Would you like to tell me whose? | Come and sit, {other}. I'll hold the ends while it burns down.
+z.eth: Every thread that I've ever tied leads back to that. | It was in pieces for so long. Look at the joins! You can hardly tell!
+z.wf: That's a heart with nobody on the other end. Give me a moment. ...There. It's got ME. | I'll knit it something. I don't know what fits a heart. A sock, probably.
+z.gem: One {gem}. That's a dropped stitch, that is, out of something very large. | Tie a bit of red on the {gem}, dear, so it can find its way back.
+@tul
+x.eth: Shiver me - would ye LOOK at {other}! Like the sun comin' up through the porthole! | I'd follow {other} home in a fog, shinin' like that!
+x.wf: {other}'s got the corpse-lights on! I've seen ships follow those! | Cold fire, {other}? That's the only sort I can sit next to!
+z.eth: Now THAT's worth more than any chest I drowned for. | I'll not touch it. Me hands drip.
+z.wf: That's a drowned sort o' flame. I feel quite at home. | Poor blue thing. I'll sing it somethin'. Quietly.
+z.gem: A {gem}! That'd be me eye, if I'd a socket for it! | In me day we'd have buried that {gem}, and lost the map!
+@omega
+x.eth: I had forgotten that there was a light like that. Stand there a while, {other}. | {other}. For a moment, I had a shadow. Thank you.
+x.wf: That is our fire, {other}. The dead's. You wear it kindly. | It doesn't burn you, {other}? No. It wouldn't. It knows a friend.
+z.eth: It tests nobody. It only shines, and you find out for yourself. | Leave it uncovered. It has been shut away enough.
+z.wf: I know this flame. It's what we leave on for each other. | Somebody was loved very much, to burn like that.
+z.gem: A {gem}. My court would have quarrelled over it for a year. | It's a small thing, to have outlived so many kings.
+@fishy
+x.eth: {other}! You're REFRACTING! I ought to know, I'm behind GLASS! | Divine, {other}! Simply divine! I can see my own bowl in you!
+x.wf: {other}! You're ALIGHT! I've got WATER! I'm IN the water! We can work something out! | Blue is so slimming on a flame, {other}!
+z.eth: Is that the REAL one? In the FLESH? In the MINERAL? I feel quite faint! | One removes one's hat. ...One would lose one's lid. One NODS.
+z.wf: Good heavens, it's BEATING! Is it a pet? May I call it Percival? | How very melancholy! I shall read to it on Thursdays!
+z.gem: A {gem}! For the CABINET! Between Gerald and Lady Smooth! | Exquisite! It's the exact colour of my third-favourite pebble!
+@dennis
+x.eth: You're a hazard, {other}. There's glare. ...It's good glare. | By 'eck, {other}. You could light a shaft with that.
+x.wf: Who's left {other} on? | That's not a naked flame, is it, {other}? There's REGULATIONS.
+z.eth: I've dug all my life, and I've never dug up owt like that. | Nobody tap it. NOBODY tap it.
+z.wf: That's a pilot light, that is. For what, though? | It wants a bracket. I'll make it a bracket.
+z.gem: Nice cut on that {gem}. No tool marks. That bothers me. | I'd know a {gem} anywhere. You get a feel for it. In your knees.
+@pistachio
+x.eth: Oh, {other}! I'll never get the shine off the FLOOR! ...I don't WANT to! | You look like the chandelier in the great hall, {other}! Before I dropped it!
+x.wf: {other}, you're the same as me! Only more so! | Shall I open a window, {other}? You're a bit smoky, dear.
+z.eth: I daren't dust it. I'll dust NEAR it. | Oh my. Oh, it's so clean!
+z.wf: Hello, little one. Are you new? I was new, once. It gets easier. | I've put a doily under it.
+z.gem: A {gem}, left out in all weathers! I'll fetch a soft cloth! | It's got a smudge. There. It HAD a smudge.
+@ashur
+x.eth: {other} LOOKS LIKE A STAR! CAN I THROW YOU?! | WHOA! {other}! How do I get it?! Do I have to be GOOD?!
+x.wf: That's COLD fire! Fire's not ALLOWED to be cold, {other}! | {other}'s doing FIRE! I do fire! We're FIRE FRIENDS!
+z.eth: I'm not going to touch it! I'm only going to nearly touch it! | It's so pretty that I forgot to be loud.
+z.wf: It's a fire that's SAD! I didn't know that they could be! ...Hey. Hey, fire. I'm here. | I'll give it one of my sparks. I've got loads.
+z.gem: IS THAT A {gem}?! IS IT A MAGIC ROCK?! IT'S MY BEST ROCK! | It's a rock, but somebody LOVED it!
+@chef
+x.eth: {other}! You are GLAZED! PERFECTLY! | What light! {other}, stand by the PIES! I must see the CRUST!
+x.wf: A COLD flame, {other}?! What do you COOK on that?! SALAD?! | {other}! You are burning on the OUTSIDE, and RAW in the middle!
+z.eth: It does not need SALT. I never say that. NEVER. | I have seen sugar that wished it was THAT.
+z.wf: A heart! On its own! With no GARNISH! Who SERVED this?! | It simmers. Do NOT stir it.
+z.gem: A {gem}! Is it a SWEET? I have bitten it! It is NOT a sweet! | Beautiful. I will make it again, out of JELLY.
+@neighbor
+x.eth: Woah, {other}! You're a major chord! All of you! At ONCE! | Somebody turned {other} up to eleven!
+x.wf: Ooh, that's a minor key, {other}. That's a BEAUTIFUL minor key. | {other}'s got the blues, neighbor! LITERALLY!
+z.eth: Listen! It's holding one note! It's been holding it since before there were songs! | I'm not gonna play over that. I'm just gonna listen.
+z.wf: Slow tempo. Boom... boom... Hey. I know that one. Everybody does. | That heart's got a good, sad beat. I'll put something gentle on top.
+z.gem: Tap the {gem}! Ting! That's an A! That's a perfect A! | A {gem}! You ever rub one round the rim of a glass?
+@ava
+x.eth: Oh, {other}. Look at you. I want to call somebody in to see. | You're so bright, {other}. Are you warm enough?
+x.wf: {other}, sweetheart, does it hurt? You'd say, wouldn't you? | It's a sad sort of fire, {other}. Come and be near people.
+z.eth: It was always such a lot to ask of anyone, carrying that. | It's beautiful. I'd still sooner have the people.
+z.wf: Oh, it's a heart. Oh, somebody bring it in, it's cold out. | I'll just stay here with it for a bit. You go on.
+z.gem: A {gem}. The children used to bring me stones like that. Less shiny. I kept them all. | That would look pretty on the sill.
+@pearlq
+x.eth: {other}! You look like TREASURE! Nobody move! I'm EXPERIENCED! | Would you look at {other}! I've had crowns that did less!
+x.wf: {other}'s lit the ghost lamps! I've seen a whole crew jump overboard at less! | That's a proper haunted look, {other}! Can I borrow it for a council meeting?
+z.eth: And we just LEAVE it there, do we? Growing up's a terrible thing. | I could have that in my coat in two seconds. I WON'T! I'm only saying! TWO!
+z.wf: That's no lamp. That's somebody. Hats off, you lot. | A cold little beacon. It'll bring somebody home.
+z.gem: A {gem}! Mine! ...I mean, ours! I mean, YOURS! It's a hard habit to break! | I once swapped a boat for a {gem} like that. I still had the boat, after. Don't ask.
+@bloo
+x.eth: Bright cub. Like snow with the sun on it. | Your light's soft, {other}. I can keep my eyes open.
+x.wf: You're cold, {other}. Get under my wing. | Hrn. That fire's got no smoke. {other}'s all right, though.
+z.eth: Old. Older than the hills. It smells of the first morning. | I'll lie round it. Nobody'll get past me.
+z.wf: It's lonely. I'll keep it company. | A heart's meant to be inside of something.
+z.gem: Pretty stone. The mountain'll want it back. | A {gem}. I slept on one. It was not good.
+@bones
+x.eth: (he swims through {other}'s light, and comes out striped) | (he's never seen {other} like this. He's bumping {other}'s hand, for more.)
+x.wf: (bubble. Cold blue. {other} looks like the deep down places, where the lanterns are fish.) | (he's circling {other}, slowly, to keep the wind off)
+z.eth: (he stops. He remembers that light. He was little. There was a kingdom. He lies down beside it.) | (three hundred teeth, and not one of them would dare)
+z.wf: (he nudges it. It's cold. He curls his whole self round it.) | (he's brought it a fish. It's a heart. It might be hungry.)
+z.gem: (he's got it in his mouth. He's giving it BACK! He's giving it back! In a minute!) | (it's like the ones in the reef at home. He's put it in the sand, the right way up.)
+@kettle
+x.eth: {other}! You're like the inside of a BUBBLE! | You're so shiny that I can see ME! Hi, me!
+x.wf: {other}'s got a fire on! I'm made of PAPER! I'm going to wave from HERE! | Is it a pretend fire, {other}? It's a REALLY GOOD ONE!
+z.eth: Ooh! Is it a night light? Is it EVERYBODY'S night light? | I made it a hat! It's too small! The hat, not the light!
+z.wf: It's a heart! Like on a valentine! But a REAL one! But SAD! | I'll do my best trick for it! TA-DA! ...I think that it smiled!
+z.gem: Can I have the {gem}? Can I LICK it? Can I have it to LOOK at? | It's a TREASURE! We have to draw a MAP! And then LOSE it!
+@henry
+x.eth: ({other} is shining. He has moved so that it shines on him.) | (he squints at {other}. That's far too much, before noon.)
+x.wf: (a fire that isn't warm. He's never been so let down by {other}.) | (he's staring at a place just behind {other}. He won't say what's there.)
+z.eth: (he sits, tail round his feet, and looks at it for one whole hour. It looked away first.) | (he hasn't pushed it off anything. That's how you know.)
+z.wf: (he's sitting on the cold side of it, so that it has a warm side) | (one slow blink, for the heart. He doesn't give those out.)
+z.gem: (tap. Tap. Tap. It's nearly at the edge.) | (the {gem} is in his spot. The {gem} has been told.)
+@nia
+x.eth: (SPARKLES! On the FLOOR! On the WALL! {other}'s MAKING them! POUNCE!) | (she's sat on {other}'s head, to be nearer to the shiny)
+x.wf: (blue! Wiggly! She's batted it! It's cold! She's batted it AGAIN!) | (hiss! ...Mew? It's {other}! She knew that! She ALWAYS knew that!)
+z.eth: (she's purring at it. It's purring BACK.) | (no pounce. She doesn't know why! Her feet won't do it!)
+z.wf: (she's curled up against it, in a ball. Jingle. There. Now it's got a cat.) | (it goes thump. She goes purr. Thump, purr. Thump, purr.)
+z.gem: (she's rolled the {gem} under something! She's looking under the something! She's STUCK under the something!) | (it's got a little light in it! It MOVES when SHE moves!)
+@lightbringer
+x.eth: Why, {other}! We could be sisters, or thereabouts! | You're giving off a morning, {other}! I didn't send that one!
+x.wf: Even a cold flame's a flame, {other}. You're still family. | I'll stand well back, {other}. That kind looks better in the dark.
+z.eth: Ah. There you are, my elder. I've only ever been your echo. | I rise every day, and that's never once set.
+z.wf: That's the light people leave on when there's nobody coming. I'll sit with it till noon. | I can't warm it. I've tried. I'll keep trying.
+z.gem: Look how the {gem} drinks me in! What a thirsty little thing! | There's an afternoon caught in that {gem}. I wondered where I'd left it.
+@glitch
+x.eth: "RTX: 0N! {other}, Y0U L00K 4M4Z1NG! MY F4N'S G01NG R34LLY F4ST!" | "{other} H4S B33N UPSC4L3D!"
+x.wf: "{other}'S G0T TH3 SH4D3RS STUCK! 1T'S C00L! D0N'T F1X 1T!" | "D3BUFF: 0N F1R3. D4M4G3: 0. {other}, 1S TH1S 4 C0SM3T1C?!"
+z.eth: "0RP... 0H. 0H, TH4T'S TH3 S0URC3 C0D3." | "1 TR13D T0 C0PY 1T. 1T S41D 'N0', V3RY K1NDLY."
+z.wf: "H34RTB34T... 0N3 P1NG 4 S3C0ND. ST1LL 0NL1N3." | "1'LL ST4Y C0NN3CT3D. 1N C4S3 1T T1M3S 0UT."
+z.gem: "L00T: {gem}! R4R1TY: PURPL3! 1 L0V3 PURPL3!" | "1S TH3 {gem} ST4CK4BL3? C4N 1 S1T 0N 1T?"
+@gdoodle
+x.eth: (she looks at {other}. She looks at herself. She turns up her own shine, just slightly.) | (honk. It's not GOLD, {other}. But it's trying.)
+x.wf: (a dreadful colour. It does something for {other}. She'll never say so.) | (she's fanning {other} with one wing. It's to put {other} out. It's making it worse.)
+z.eth: (she bows. All the way down. Nobody's ever seen the back of her neck before.) | (honk, very quietly. It's the only thing here that she'd let go in front.)
+z.wf: (she's plucked one of her own feathers, and laid it down there, and dared you to mention it) | (she's told it to stand up straight. Then she stood next to it.)
+z.gem: (is the {gem} for HER? It's for HER. It's not gold. She'll take it under advisement.) | (she's sat on it. It'll hatch.)
+@vexis
+x.eth: Nine spectra, {other}, and you're in all of them! I didn't know that a person COULD be! | {other}! That isn't efficient at ALL! It's going EVERYWHERE! It's marvellous!
+x.wf: {other}, that fire has no fuel! I've checked! It simply WANTS to! | My sensors say that you're cold, {other}. The rest of me says to come and stand here.
+z.eth: We'd have wanted that, once. To USE. I'm just... standing next to it. On a Tuesday. | It isn't sending orders. It's just on. I didn't know that a thing so large could just be ON.
+z.wf: It's a heart, and it's on its own, and it's STILL GOING. I understand that extremely well. | I've logged it as "friend". There wasn't a box for that. I made a box.
+z.gem: A {gem}. We'd have catalogued it. I'm going to say "ooh" at it, instead. Ooh! | It's just a pretty stone! That's ALL it is! I get to know that!
