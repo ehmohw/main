@@ -448,3 +448,189 @@ r.visit: May I come in, {other}? You could say no! ...You didn't! | You've put y
 r.host: {other}! A guest! I've read about guests! | Would you care for a biscuit, {other}? There are TWO kinds. You may have an OPINION.
 r.steal: I had seven possessions. There are now six. | We used to take things, and call it "collection". I know what it's called now. | That was my {item}. MINE. I'd only just learned the word.
 r.back: You returned it. Voluntarily. I'm going to think about that for days.
+# 3.6q: new (you put in something it loves: {thing}) love / scare (a painting: {painting}) frame (it'd like somewhere to hang things) stand (its {piece} goes on the armour stand)
+@emma
+r.new: You got me {thing}! You REMEMBERED! I'm going to look at it ALL DAY! | {thing}! In MY room! Everybody come and SEE!
+r.love: I make up stories about {painting}. Today it's got a dragon in it. | Goodnight, {painting}. I say that every night. It's only polite.
+r.scare: Could {painting} go somewhere else? It watches me read. | I turned {painting} round, but then the BACK was looking at me.
+r.frame: If there was an empty frame, I could put up my biscuit! It's a very IMPORTANT biscuit! | I've got something to show off, and nowhere to show it! It's AGONY!
+r.stand: My {piece}'s got a stand! It looks like somebody invisible came to stay!
+@celi
+r.new: You got {thing}? For here? ...Shut up. I'm not smiling. | Okay, {thing} makes the whole room. Don't move it. EVER.
+r.love: I'd live in {painting}, if it had snacks. | {painting}'s good. It's got weather in it.
+r.scare: {painting} has to go. Or I do. It's not going to be me. | Who painted {painting}? I only want to talk to them.
+r.frame: Put a frame up. I've got an arrow that deserves one. | I hit something perfectly, once. It should be on a WALL.
+r.stand: My {piece} looks better on that thing than on me. Annoying.
+@leo
+r.new: You brought {thing}. That's kind. | {thing}. That's just right.
+r.love: I like {painting}. It's quiet. | {painting}. I'd walk there.
+r.scare: I don't turn my back on {painting}. | {painting}'s following me round the room.
+r.frame: A frame would be good. I've a drawing. | I'd like to hang something up. It's small.
+r.stand: {piece}'s on the stand. Ready.
+@cecil
+r.new: Is that {thing}?! For ME?! I'm not crying! It's the FUMES! | {thing}! NOW it's a laboratory! It was a cupboard with AMBITIONS!
+r.love: I've BEEN in {painting}! Nice people! No doors! | See {painting}? I stare at it for an hour, and it gives me ideas! They're all bad!
+r.scare: {painting} blinked. Don't tell me it didn't blink. | I tried magicking {painting} off the wall. It magicked ME off the wall.
+r.frame: I need a FRAME! I've got a storm in a bottle, and it wants to be LOOKED at! | How'm I supposed to be eccentric without things hanging up?
+r.stand: Ha! The {piece}'s got its own SHOULDERS now!
+@kw
+r.new: {thing}. You noticed what I lingered on. I'll have to be more careful. Or less. | You brought {thing}, and asked for nothing. I've checked twice.
+r.love: {painting} knows something. We don't discuss it. | I sit with {painting} in the evenings. Neither of us pretends to be nice.
+r.scare: {painting} is relentlessly happy. I feel as if I'm being told off. | Turn {painting} to the wall. It's looking at me as though I might be all right.
+r.frame: An empty frame would do. I've one or two things that I'd like to be asked about. | I've begun to keep things. I'd like them where I can doubt them properly.
+r.stand: The {piece}'s on its stand. From behind, you'd swear that somebody was waiting for you.
+@demo
+r.new: {thing}, for me? You've put thought into that. That's worth more than the thing. | I'll get some use out of {thing}. I'll get a lot of use.
+r.love: There's honest work in {painting}. You can see it. | {painting}'s the sort of place I was fighting for.
+r.scare: Take down {painting}. I've been looked at like that by better-dressed men. | I don't trust {painting}. It's never missed a meal.
+r.frame: A bit of a frame'd be grand. I've a stalk of wheat that means something. | I never had a wall to hang a thing on. I'd like to try it.
+r.stand: Hung the {piece} up. It looks ready to say something.
+@apo
+r.new: {thing}! The room and I both THANK you. The room is less eloquent. | You have procured {thing}! I shall coil round it at once!
+r.love: {painting} has taste. It hangs where it can see me. | I gaze at {painting}, and it, I feel, gazes back with interest.
+r.scare: Remove {painting}! It is lowering the TONE! I can hear the tone LANDING! | I cannot sleep under {painting}. I have tried it with both eyes shut.
+r.frame: Frames! I require frames! There is so much of me to exhibit! | An empty wall, and I with treasures in a drawer! It is a scandal!
+r.stand: The {piece} is upon its stand. You may file past.
+@pearl
+r.new: Is that {thing}?! Sweetheart! That's top-shelf! That's the shelf ABOVE the shelf! | {thing}! In here! I just went up a whole tax bracket!
+r.love: Ya see {painting}? I wouldn't sell it for a hundred. ...Ya got a hundred? | {painting}! That's class! I tell everybody it's my cousin's!
+r.scare: I put a sticker on {painting}. "FREE". Nobody took it. | {painting}'s bad for business! It's bad for my SLEEP!
+r.frame: Ya got any frames? A display's half the sale! | Gimme one little frame, and I'll show ya the fish that MADE me!
+r.stand: Look at the {piece} on that stand! It's sellin' ITSELF!
+@tul
+r.new: {thing}! Aboard MY cabin! I'll not have a dry eye! I'll not have an eye! | Would ye look at that! {thing}! She's shipshape now!
+r.love: {painting} takes me right back out there. | I salute {painting}, of a mornin'. It's never saluted back. I respect that.
+r.scare: {painting}'s bad luck! I should know! I'm what bad luck LOOKS like! | I'll not sleep under {painting}. I'll not sleep anyway. But I'll not do it THERE.
+r.frame: Give us a frame for the bulkhead! I've an old shell with a story! | A sailor wants his bits an' bobs on the wall, where they can't roll!
+r.stand: Me {piece}'s on the stand! I said good mornin' to it! Twice!
+@omega
+r.new: {thing}. You thought of me among the living. I don't know how to thank you. | I'd have gone another age without asking for {thing}. You saw it anyway.
+r.love: I've grown fond of {painting}. We're both very still. | {painting} is good company. It has never once asked how I died.
+r.scare: Might {painting} be moved? It's too loud for me. | I walked through the wall to get away from {painting}. It was the wall that it was on.
+r.frame: An empty frame would be a kindness. I've a flower that I'd like to be asked about. | I should like to leave something on a wall. It needn't be my name.
+r.stand: The {piece} rests upon its stand. It's lighter there than it ever was on me.
+@fishy
+r.new: {thing}! Oh, I'm quite OVERCOME! I'm bubbling! That's not a figure of speech! | You found me {thing}! The Cabinet shall hear of this! I AM the Cabinet!
+r.love: {painting}! What brushwork! I assume! I'm terribly short-sighted! | I had {painting} moved, so that I could float beside it. It's the high point of my mornings!
+r.scare: There's something about {painting} that wants to EAT me! | {painting}! Dreadful! I've had to hang a bit of kelp over my own bowl!
+r.frame: A frame! One frame! Lady Smooth has been asking for her portrait! | How is one to be a collector, with nowhere to COLLECT upon?
+r.stand: My {piece}, upon a stand! It has SHOULDERS! I'm envious!
+@dennis
+r.new: {thing}. That's a proper bit of kit, that is. Ta. | Somebody's gone and got me {thing}. I've got something in my eye. It's sawdust.
+r.love: {painting}'s level. I checked. It's the most relaxing thing in here. | I like {painting}. You can tell what it's FOR.
+r.scare: I can't be doing with {painting}. There's nowt holding it up. In the picture, I mean. | {painting}'s not right. I've measured it. It's not right in there.
+r.frame: Stick us a frame up. Four corners, all square. I'll be happy just with the frame. | I've a bolt that wants framing. It's had quite a journey.
+r.stand: {piece}'s on its stand. Regulations.
+@pistachio
+r.new: {thing}! For my own room! Oh, sir, I'll have to sit down! I can't sit! I'll have to HOVER down! | You shouldn't have got me {thing}! I'm so glad that you did!
+r.love: I dust {painting} first, every day. It's my little treat. | {painting} makes me want to put a clean cloth on something.
+r.scare: I dust {painting} with my eyes shut, sir. | I said good evening to {painting}, and I'm nearly certain that it said it back.
+r.frame: If there were a little frame, sir, I've a note that somebody wrote me. It said "thank you". | I'd keep a frame ever so clean, if I had one.
+r.stand: My {piece} has a stand! It's never had anywhere to be but me!
+@ashur
+r.new: {thing}! THAT'S THE BEST ONE! I'm putting it by my BED, so it's the FIRST thing I SEE! | You got {thing} for ME?! Not for SHARING?! For ME?!
+r.love: {painting} IS ME! That's ME in it! I'm WINNING! | I made a noise for {painting}! It goes KSSHHHH!
+r.scare: I don't like {painting}. It's too quiet. It's quiet at ME. | I threw a sock at {painting}, and it didn't even FLINCH.
+r.frame: I need a FRAME! For my ROCK! It WON! | Everybody else gets things on the wall! I've got a STICK that did a BATTLE!
+r.stand: My {piece}'s on the stand! Now there's TWO monsters!
+@chef
+r.new: {thing}! At LAST! Now I can WORK! ...I mean REST! I mean WORK! | You bring me {thing}! I will put you in a PIE! As a COMPLIMENT!
+r.love: {painting}! I weep into the STOCK! It is better for it! | I look at {painting}, and I am HUNGRY! That is ART!
+r.scare: {painting} has put me off my LUNCH! MINE! | The milk turned. It was {painting}. I am CERTAIN that it was {painting}.
+r.frame: A frame! For the CARROT! It is a MASTERPIECE, and it is in a DRAWER! | Where are the FRAMES?! A great chef must hang his FAILURES! I have ONE! It is TOAST!
+r.stand: The {piece} stands! It looks as if it is about to SHOUT!
+@neighbor
+r.new: Heyyy, {thing}! That's the missing instrument! | You brought {thing} round? What a neighbor! WHAT a neighbor!
+r.love: {painting}'s got rhythm! Look at it! Bum, bum, BAH! | I wrote a tune for {painting}. It's in the key of yellow.
+r.scare: I can't find the beat in {painting}. There's no beat in there, neighbor. Not one. | I hum louder, when I walk past {painting}.
+r.frame: Got a spare frame? I've got a verse that rhymes "house" with "house"! | An empty frame's like a rest in the music, neighbor! I'd love to fill it!
+r.stand: Ladies and gentlemen, on the stand: my {piece}!
+@ava
+r.new: You found me {thing}. Oh, you do listen, don't you? | {thing}! I'll have to keep finding reasons to walk past it.
+r.love: I look at {painting}, and I feel that somebody's just about to come in. | I've grown so fond of {painting}. It's like a window on a nice day.
+r.scare: I've put a tea towel over {painting}. Just at night, love. | I'm sure that {painting}'s very clever. I'd sooner it was clever in the hall.
+r.frame: I don't suppose there's a frame going spare? I've a loaf that I want to keep for ever. | A wall's for people's things. I've a flower that I'd like up.
+r.stand: I've hung my {piece} up on the stand. It looks as though it's off to do the beans.
+@pearlq
+r.new: {thing}! Where'd you nab it? BOUGHT it? With MONEY? How exotic! | Ha! {thing}! You'll make a captain's cabin of this yet!
+r.love: {painting}! THAT'S what I see when I shut my eyes in council! | I'd trade two treaties for {painting}. I've only got two treaties.
+r.scare: {painting} looks like every man who ever told me to sit up straight. | I threw a dagger at {painting}. Then I threw another one, to be sure.
+r.frame: Nail us up a frame! I've a doubloon with a STORY! | What's a cabin without a bit of stolen treasure on the wall? HONEST treasure! Honest!
+r.stand: There's my {piece}, on the stand! It's got more bearing than half my navy!
+@bloo
+r.new: You brought {thing}. Hrn. My tail's going. | {thing}. The den smells right now.
+r.love: I like {painting}. It's like looking out. | {painting}'s a good place. I'd lie down there.
+r.scare: Don't like {painting}. My back's gone up. | I sleep facing {painting}. In case.
+r.frame: I've a feather. It should be up high. A frame would do. | Things on the wall don't get slept on. I'd like that, for my good stick.
+@bender
+r.new: ({thing}! It's HIS! He's run round it nine times! He's asleep against it!) | (he's bringing everybody in, one at a time, by the sleeve, to see {thing})
+r.love: (he sits in front of {painting}, and wags. It's the best telly he's ever seen.) | (he's licked {painting}. Only the good bit.)
+r.scare: (he's growling at {painting}. It's growling back. It's not. But it MIGHT.) | (he won't come past {painting}, unless you hold his paw)
+r.frame: (he's put a bone on the floor, right under an empty bit of wall. He's looking at the wall. He's looking at you.) | (every good dog has a boot in a frame. Everybody knows that.)
+@bones
+r.new: (ooh! {thing}! Bubble! Bubble bubble! He's gone round it so fast that he's made a whirlpool!) | (he's curled round {thing}, and he's not letting anybody else see it, and now he's showing everybody)
+r.love: (he hangs in front of {painting}, quite still. There might be fish in it.) | (he's bumped {painting}, very gently, to see if it's wet)
+r.scare: (he's hiding behind you. He's fourteen feet long. {painting} can still see him.) | (three hundred teeth, and he's scared of {painting})
+r.frame: (he's got a tooth to show you, and no way to hold it up. He's got FINS.) | (he nudges the bare wall. Bump. He nudges his tooth. Bump. Do you see?)
+@capshun
+r.new: "And with the arrival of {thing}, the room finally had a second act." | "{thing}! wrote the narrator, and underlined it."
+r.love: "He'd used {painting} in three different chapters. It never complained." | "There was something in {painting} that made him want to begin again with 'Once'."
+r.scare: "He'd run out of ways to describe {painting}. That was what frightened him." | "The narrator didn't look at {painting}. The narrator was very careful to tell you so."
+r.frame: "On the bare wall hung nothing at all, which was, he hinted, a waste of a good first line." | "Had there been a frame, there might've been a flashback."
+r.stand: "The {piece} stood in the corner, like a character waiting for its cue."
+@kettle
+r.new: {thing}! {thing}! I'm going to say it till it isn't a WORD any more! | It's like you looked in my HEAD! And {thing} was IN there!
+r.love: I wave at {painting}, and I'm PRETTY sure it wiggles! | {painting}'s my friend! It's FLAT, like ME!
+r.scare: I don't want to look at {painting}! I'm looking! I don't LIKE it! I'm STILL LOOKING! | If {painting} comes alive, I'm going to pretend to be a NAPKIN!
+r.frame: Can I have a frame? I want to put ME in it! And then jump OUT! TA-DA! | I've got a picture of me when I was SMALLER! It needs a WALL!
+r.stand: My {piece}'s having its OWN party! On a STAND!
+@henry
+r.new: (he's walked past {thing} four times without looking at it. He's delighted.) | (it's {thing}. He'll take it from here. You may go.)
+r.love: (he's been staring at {painting} since noon. It moved. He's the only one who knows.) | ({painting} has his full approval. That's one ear, slightly forward.)
+r.scare: (his tail's the size of a broom. It's nothing to do with {painting}. It's a draught.) | (he's hissed at {painting}. Then he washed, as if somebody else had done it.)
+r.frame: (he's laid a feather below the bare wall. He won't be explaining it.) | (there's a piece of string that wants to be on record)
+@nia
+r.new: (jingle! JINGLE! {thing}! She's IN it! She's ON it! She's UNDER it!) | (she's brought you a feather. It's a trade. You gave her {thing}.)
+r.love: (there's something in {painting}, and it's going to come out, and she's going to be READY) | (she's climbed the curtain, to be level with {painting})
+r.scare: (she's gone FLAT. She's gone so flat that she's a RUG. It's {painting}.) | (she's in your hood. She's staying in your hood. {painting} can't see in your hood.)
+r.frame: (she's carried her string up the wall three times. It keeps falling down. There ought to be a THING there.) | (mew! She pats the wall. Mew! She pats the tiny bell.)
+@lightbringer
+r.new: {thing}! Oh, I'll have to come up from a new side, just to see it lit! | You chose {thing} for me? I shan't set for an hour!
+r.love: I light {painting} first of everything, in the mornings. Don't tell the others. | Whoever made {painting} had been out in me all day.
+r.scare: I can't seem to light {painting}. It simply takes it. | I've gone round {painting} at every hour. It's got no sunny side.
+r.frame: A frame's a small window. I'd so like another window. | I've a torch that I'm proud of. It ought to be up where I can shine on it.
+@sovereign
+r.new: {thing}. IT IS FOR ME. I ASKED THREE PEOPLE. THEY ALL SAID YES. | YOU BROUGHT {thing}. I HAVE STOOD NEXT TO IT ALL DAY. IT IS NOT AFRAID OF ME.
+r.love: {painting} IS KIND TO LOOK AT. I LOOK AT IT KINDLY. | IN {painting}, NOTHING IS WRONG. I GO THERE.
+r.scare: {painting} REMEMBERS ME AS I WAS. PLEASE. TAKE IT DOWN. | I STOOD IN FRONT OF {painting}, SO THAT NOBODY SMALL WOULD SEE IT.
+r.frame: I HAVE A DRAWING. I WOULD LIKE IT WHERE I CAN SEE IT WHEN I AM SAD. | A FRAME. SMALL. I WILL NOT CRUSH IT. I HAVE PRACTISED ON AN EGG.
+r.stand: THE {piece} IS ON THE STAND. NOT ON ME. GOOD.
+@glitch
+r.new: "N3W 1T3M 1N R00M: {thing}! R4T1NG: 5 ST4RS!" | "Y0U SP4WN3D {thing}! 1N *MY* R00M!"
+r.love: "1 Z00M3D 1N 0N {painting}. 1T'S P1X3LS! 1T'S 4LL P1X3LS! L1K3 M3!" | "S3T 4S W4LLP4P3R: {painting}."
+r.scare: "{painting} D03SN'T L04D. 1T'S JUST... TH3R3. W4TCH1NG TH3 B4R." | "3RR0R: {painting} M4D3 3Y3 C0NT4CT."
+r.frame: "3MPTY SL0T N33D3D! 1 W4NT T0 D1SPL4Y MY F1RST P1X3L!" | "PL34S3 4DD 1TEM FR4M3. 1'V3 G0T 4 C00K13 T0 S4V3."
+r.stand: "3QU1PP3D: {piece}. 0N: TH3 ST4ND. N0T M3."
+@gdoodle
+r.new: ({thing}. She looks at it. She looks at you. You may kiss the wing.) | (honk! {thing}! She's had it moved an inch. NOW it's perfect.)
+r.love: (she stands beside {painting}, so that people can compare) | (she's told {painting} that it's the second-finest thing in the room. It took it very well.)
+r.scare: (she won't be in the same room as {painting}. It'll have to go. SHE isn't.) | (HONK at {painting}! HONK! It didn't even curtsey!)
+r.frame: (all this gold, and no frames. It's as if you WANT her to moult for nothing.) | (she's holding up one feather, against the wall, and waiting for you to be ashamed)
+r.stand: (the {piece} has its own stand. So it should.)
+@gem
+r.new: *o* ! ! (it draws {thing}, and then you, and then a heart so big that it goes off the page) | \o/ \o/ (it's dancing round {thing})
+r.love: *-* ... <3 (it's copied {painting}. It's put you in the corner.) | (it holds a brush up to {painting}, with one eye shut, and nods) ^-^
+r.scare: >_< (it's drawn a curtain, and stuck it over {painting}) | D: ... (it's drawn {painting} a smile. It didn't help.)
+r.frame: [ ] ... [ ] ... :) ? (it draws a frame, and it points to the wall) | (it's got so many pictures that it's sitting on them) u_u
+@keeper
+r.new: {thing}! And there's a new thread already, look, from it to you! | You found {thing}! I had a needle ready. I always know.
+r.love: There's a good strong line through {painting}. It starts at the hand that made it. | I sit and knit with {painting}. It keeps very good time.
+r.scare: There's nothing tied to {painting}, dear. Nothing at all. I don't like to look. | {painting}'s got a loose end. I keep on reaching for it.
+r.frame: My first knot's in a drawer. It ought to be up where people can see how crooked it is. | A frame or two, dear? It does things good to be looked at.
+r.stand: I've put my {piece} round its shoulders. It looked cold.
+@vexis
+r.new: {thing}! I like it! I didn't have to look up whether I like it! | You brought me {thing}. I've updated the list. The list is SO long now. It's got four things.
+r.love: I looked at {painting} for an hour. It didn't do anything. It was a WONDERFUL hour. | I have a favourite painting! It's {painting}! I have a FAVOURITE!
+r.scare: {painting} reminds me of a briefing. | I don't care for {painting}. ...I'm allowed not to! Isn't that marvellous?!
+r.frame: Could there be a frame? I've kept something. I'd like people to ask me why. | On the ship, nobody was permitted a picture. I'd like to be excessively permitted.
+r.stand: My {piece}'s on the stand! It's got its arms open! It looks pleased to see me!

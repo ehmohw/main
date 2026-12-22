@@ -1,0 +1,135 @@
+# 3.6q: what each hangs up of its own. wear: onto an armor stand (item, or item#colour). show: into an empty frame. Cheap things only. (Name ~ note)
+@emma
+wear leather_chestplate#ff8ad8: Adventuring Coat ~ There's a biscuit in every pocket.
+wear leather_helmet#ffd0f0: Rain Hat ~ She likes the noise that it makes.
+show cookie: First Prize ~ She awarded it. She also won it.
+show book: Page Two Hundred and Eleven ~ It's a very good page.
+@celi
+wear leather_chestplate#a8dcff: Winter Coat ~ She wears it in summer. She runs cold, she says.
+wear leather_helmet#e8f8ff: Hood ~ For dramatic arrivals.
+show snowball: The One That Hit Leo ~ She says that it's the same one.
+show arrow: Bullseye ~ There's a hole in it, from the next one.
+@leo
+wear chainmail_helmet: Spare Helm ~ Polished.
+wear chainmail_chestplate: Spare Mail ~ Mended twice.
+wear chainmail_leggings: Spare Greaves ~ Folded, somehow.
+show compass: Way Home ~ It works.
+show paper: Emma's Drawing ~ He says that it's him.
+@cecil
+wear leather_helmet#6a30a8: Second-Best Hat ~ The best one's in the wash. The wash is on fire.
+wear leather_chestplate#7a40c0: Formal Robe ~ There's soup on it. It's formal soup.
+show glass_bottle: World's Smallest Storm ~ Don't shake it.
+show clock: Thousand-Year Watch ~ It's a bit slow.
+@kw
+wear leather_chestplate#181820: An Empty Coat ~ He likes how nobody's in it.
+show black_dye: The Last of a Shadow ~ It was given freely. He checked.
+show poppy: Evidence of Kindness ~ Exhibit A.
+@demo
+wear leather_chestplate#6a4a2a: Speaking Coat ~ Patched at the elbows. He leans, when he talks.
+show wheat: First Good Harvest ~ Everybody got some.
+show bowl: Never Again Empty ~ He means it.
+@apo
+wear golden_helmet: The Third Crown ~ For informal occasions.
+show gold_nugget: Portrait of Myself (Small) ~ Hold it to the light. Closer.
+show glass_bottle: Applause ~ Bottled. A very good year.
+@pearl
+wear leather_chestplate#101014: Dinner Jacket ~ He's always dressed for dinner.
+wear leather_helmet#101014: Spare Top Hat ~ SALE! Not for sale.
+show gold_nugget: Employee of the Month ~ Forty years runnin'.
+show cod: The Big One ~ It got bigger every time he told it.
+@tul
+wear copper_helmet: Diving Helm ~ It didn't help.
+wear chainmail_chestplate: Knight's Mail ~ It's more barnacle than mail.
+show compass: She Points Home ~ She hasn't in years. He likes to look.
+show nautilus_shell: Me Old Lodger ~ It moved out. No hard feelings.
+@omega
+wear golden_helmet: The Old Crown ~ He likes it better on the stand.
+wear leather_chestplate#303858: Robe of State ~ It never did keep the cold out.
+show white_tulip: From a Visitor ~ The first in an age.
+show feather: The Last Letter's Quill ~ It said "come in".
+@fishy
+wear leather_chestplate#802040: Smoking Jacket ~ It's never been near a fire. He's a FISH.
+show glass: Spare Monocle, Framed ~ The frame's for the frame.
+show gravel: Lady Smooth ~ She's away from the Cabinet on loan.
+@dennis
+wear copper_helmet: Hard Hat ~ Regulations.
+wear leather_chestplate#d87020: Site Jacket ~ Somebody's written "BOSS" on it. It was him.
+show iron_nugget: The Missing Bolt ~ Found it. It was in his beard.
+show raw_copper: First Dig ~ It isn't worth owt. That's not the point.
+@pistachio
+wear leather_chestplate#f4f4f4: Best Apron ~ For company.
+wear leather_helmet#6a9a50: Sunday Hat ~ It hasn't got eyes. It's shy.
+show feather: Duster, Retired ~ Forty thousand shelves.
+show paper: A Thank-You Note ~ He's read it so often that it's gone soft.
+@ashur
+wear leather_helmet#e04010: MONSTER HEAD ~ ROAR!!!
+wear leather_chestplate#a02808: MONSTER BODY ~ The tail fell off. It was scary, though.
+show cobblestone: BEST ROCK ~ THE WINNER!
+show stick: The Sword That Did It ~ Did what? IT!
+@chef
+wear leather_helmet#fcfcfc: The Tall Hat ~ It was taller. It was in an ACCIDENT.
+wear leather_chestplate#fcfcfc: Whites ~ They are NOT white. They are HONEST.
+show carrot: The Perfect Carrot ~ NOBODY is to eat it. It is HISTORY.
+show charcoal: Toast, First Attempt ~ We do not SPEAK of it. We FRAME it.
+@neighbor
+wear leather_chestplate#3868c0: Stage Jacket ~ It's got a spare rhythm in the pocket.
+show stick: Lucky Drumstick ~ It's the one that stayed.
+show paper: First Verse Ever ~ It rhymes "house" with "house".
+@ava
+wear leather_chestplate#70a868: Garden Coat ~ Seeds in one pocket, string in the other.
+show bread: The First Loaf ~ It's a brick, bless it. It's a lovely brick.
+show pink_tulip: Picked For Me ~ She never said by whom. She only smiles.
+@pearlq
+wear leather_helmet#201818: The Real Hat ~ The crown's for Tuesdays.
+wear leather_chestplate#a01828: The Red Coat ~ It's not stolen. The PAPERS are stolen.
+show gold_nugget: First Doubloon ~ She says that she earned it. She winks.
+show string: Best Knot in the Fleet ~ Nobody's undone it. She can't undo it.
+@bloo
+show feather: Little Bird's ~ It said thank you.
+show stick: Good Stick ~ From a good day.
+@bender
+show bone: Champion Bone ~ (he dug it up. He'd buried it. He was amazed.)
+show leather_boots: The First Boot ~ (it started everything)
+@bones
+show bone: Baby Tooth ~ (his. It's as big as your hand.)
+show kelp: Good Weed, Best Weed ~ (he picked it himself)
+@capshun
+wear leather_chestplate#584030: Narrating Jacket ~ "Leather at the elbows, and ink at the cuffs."
+show paper: First Line ~ "It was a dark and stormy..." It's been crossed out.
+show feather: The Quill in Question ~ "It knows what it did."
+@kettle
+wear leather_helmet#fafafa: Party Hat ~ It's the SAME party! It never STOPPED!
+show paper: Me When I Was Little ~ I was a smaller piece of paper!
+show red_dye: The Best Colour, Framed ~ So nobody uses it ALL!
+@henry
+show string: Exhibit One ~ (the ball it came from is still at large)
+show feather: Unfinished Business ~ (it's coming back. He's waiting.)
+@nia
+show string: The Longest String ~ (it's as long as FOUR of her!)
+show gold_nugget: Tiny Bell ~ (it went ting. Once. It was the best ting.)
+@lightbringer
+show torch: The First to Say Hello ~ It was dark, and it wasn't afraid of her.
+show sunflower: Good Listener ~ It turns when she talks.
+@sovereign
+wear chainmail_helmet: THE OLD HELM ~ IT IS EMPTY. HE LIKES IT EMPTY.
+show poppy: THE FIRST ONE ~ SOMEBODY SMALL GAVE IT TO HIM. THEY WERE NOT AFRAID.
+show paper: A DRAWING OF ME ~ IT HAS A SMILE ON IT. HE DID NOT KNOW THAT IT COULD.
+@glitch
+wear leather_helmet#d030d0: "H4T.3X3" ~ "ST0PP3D W0RK1NG. ST1LL STYL1SH."
+show redstone: "F1RST P1X3L" ~ "TH3Y GR0W UP S0 F4ST."
+show cookie: "S4V3D" ~ "N3V3R D3L3T3."
+@gdoodle
+wear golden_helmet: The Everyday Crown ~ (there's one for best. You haven't earned it.)
+show gold_nugget: A Lesser Feather of Mine ~ (it's still better than yours)
+show bread: The Tribute of the Ducks ~ (they know their place)
+@gem
+show pink_dye: \o/ ~ (its first ever pink)
+show paper: :) + :) ~ (you, and it)
+@keeper
+wear leather_chestplate#b83030: The Good Shawl ~ There's a bit of everybody in it.
+show string: The First Knot ~ It's crooked. It's held, all the same.
+show shears: Never Used ~ May it stay so.
+@vexis
+wear leather_chestplate#f0e060: A Coat, Not a Uniform ~ It has a pocket. It chose the pocket.
+show dandelion: The First Thing I Kept ~ It isn't rare. It's MINE.
+show stone: A Stone's Portrait of Itself ~ It thought of that by itself.

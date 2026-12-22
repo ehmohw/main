@@ -229,6 +229,8 @@ host by `Bodies.kin` (a shared tag stem, NPC with NPC), so a new display that is
 - `Rooms` (3.6o) - an item renamed "<Name>'s Room" in an item frame is that follower's room: it lives there while it isn't out with you. The body is the pack's framed one (`p68/spawn_<k>`) owned by a
   hidden stand (`bm.rma`) carrying your scores; the host has `bm.rmpet` besides `bm.ffpet`, and `HomeLife` leaves it alone. Never saved standing. Words `rooms.txt` (`r.*`), what they keep `belongings.txt`
   (cheap items only), favourites `tastes.txt`: a new main follower needs all three. World data: `bmcompanion_rooms.json`.
+- Rooms (3.6q): `furnish.txt` (blocks, framed things, paintings loved and feared), `furnish_own.txt` (what each hangs on an armor stand or in a frame), comforts everyone likes in `Rooms.COMFORTS`. **Nothing a
+  follower puts out may be worth stealing (the owner's rule):** keepsakes are named paper with the thing's `item_model`, stand pieces have no armor, enchanting or repair. A thing is known by its number: append, never insert.
 - `Chase` also carries a friend (3.6n, `carry.txt`); `gear/Treads` - the Tombstride Treads' step; heads tip back for a player overhead (client `Anim.above`: the head's own tracking only shows during a gesture).
 - `Forms` (3.6p) - Ethereal and Wraithfire: taking one, wearing it, seeing another in one, pair talks (`forms.txt`, `form_talks.txt`), and going to look at a gem, the Ethereal Gem or a Wraithfire Heart that's
   set down (`bm.gh_<el>`, `bm.eshr_hit`, `bm.wfh`). A new main follower needs its `x.*` and `z.*` lines; one that takes the forms, `e.*` / `w.*` / `y.*` too and its score in `Forms.of`.
