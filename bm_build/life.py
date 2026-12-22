@@ -501,7 +501,7 @@ def sizes(G, late, objs):
         W = BY_PFX.get(pfx)
         if not W or pfx not in objs:
             continue
-        names = sorted(f for f in G.FUNCS if re.fullmatch(rf'life/{W}/(arrive|faint|home|home_e)/t\d+', f))
+        names = sorted(f for f in G.FUNCS if re.fullmatch(rf'life/{W}/(arrive|faint|home|home_e|fid\d+)/t\d+', f))
         n += CS.twin(G, names, k, 'bm.lfz')
         run = G.FUNCS[f'life/{W}/run']
         i = next(j for j, l in enumerate(run) if 'tag @s add bm.lfo' in l) + 1

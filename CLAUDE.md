@@ -4,12 +4,12 @@ Everything lives in `bm_build/`.
 
 - **Fresh container, or after a restart:** run `bm_build/tools/setup_test_env.sh --start`. It fetches the 26.3 jars, builds the checkers' reference data, creates and starts the test server (`~/bm_srv`), and installs the bots. Each step is skipped when it's already done.
 - **Build:** `python3 gen_dp.py --phase2` (the datapack; it also rewrites `BUTTON_CODES.md`). Add `python3 gen_rp.py --phase2` when art changes.
-- **Checks** (from `bm_build/`, with `BM_OUT=$PWD/out_p2`): `check262.py`, `check_logic.py`, `check262_nbt.py`, `check262_assets.py`, `check_trades.py`, `check_xref.py`. Each must report 0 errors and 0 dead functions.
+- **Checks** (from `bm_build/`, with `BM_OUT=$PWD/out_p2`): `check262.py`, `check_logic.py`, `check262_nbt.py`, `check262_assets.py`, `check_trades.py`, `check_xref.py`, `check_sizes.py` (size toggles). Each must report 0 errors and 0 dead functions.
 - **Deploy** to the test server: `tools/dev.sh --no-build`. New registry entries (a damage type, a dimension, worldgen) need `--restart`:
   a plain reload fails on them and leaves the old pack running.
 - **Package:** `python3 package.py`, which writes `dist/BlackMarket_DP.zip` and `dist/BlackMarket_RP.zip`.
-- **Sending a package (the owner's rule):** always send it as ONE zipped folder (`dist/BlackMarket_<version>.zip`, holding the DP zip, the RP zip and
-  the Companion jar), never the bare jar: a zip is what downloads cleanly.
+- **Sending a package (the owner's rule):** ONE zip (`dist/BlackMarket_<version>.zip`) holding just the Companion jar, never the bare jar. The jar
+  installs the datapack and carries the resource pack, so those aren't sent separately (3.5u).
 - **The end state (the owner's goal):** the Companion alone. Once the datapack is entirely redundant it is removed, from the
   package and from the jar (`PackInstaller`'s bundled copy), and only the mod is required. Until then the DP zip stays in the
   package and the jar keeps installing the pack.

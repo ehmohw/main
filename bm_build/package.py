@@ -72,11 +72,9 @@ if os.environ.get('BM_NO_MOD') != '1':
     assert _r.returncode == 0, 'the companion mod did not build:\n' + _r.stdout[-3000:] + _r.stderr[-3000:]
     shutil.copy(f'{root}/mod/build/libs/bmcompanion-{_ver}.jar', f'{dist}/BlackMarket_Companion-{_ver}.jar')
     print(f'BlackMarket_Companion-{_ver}.jar  {os.path.getsize(dist + f"/BlackMarket_Companion-{_ver}.jar") // 1048576} MB')
-    # (the owner's rule: ONE zipped folder - the DP zip, the RP zip and the Companion jar - never the bare jar)
-    _b = f'{dist}/BlackMarket_{_ver}'
-    os.makedirs(_b, exist_ok=True)
-    for _f in ('BlackMarket_DP.zip', 'BlackMarket_RP.zip', f'BlackMarket_Companion-{_ver}.jar'): shutil.copy(f'{dist}/{_f}', f'{_b}/{_f}')
-    with zipfile.ZipFile(_b + '.zip', 'w', zipfile.ZIP_STORED) as _z:
-        for _f in sorted(os.listdir(_b)): _z.write(f'{_b}/{_f}', f'BlackMarket_{_ver}/{_f}')
-    print(f'BlackMarket_{_ver}.zip  {os.path.getsize(_b + ".zip") // 1048576} MB (send this one)')
+    # (the owner, 3.5u: "if the datapack and RP are inside the mod .jar now, is there any reason to spend time packaging those as separate
+    #  files?" - none: ONE zip with the jar in it, which installs the datapack and carries the resource pack. dist keeps the two zips.)
+    with zipfile.ZipFile(f'{dist}/BlackMarket_{_ver}.zip', 'w', zipfile.ZIP_STORED) as _z:
+        _z.write(f'{dist}/BlackMarket_Companion-{_ver}.jar', f'BlackMarket_{_ver}/BlackMarket_Companion-{_ver}.jar')
+    print(f'BlackMarket_{_ver}.zip  {os.path.getsize(f"{dist}/BlackMarket_{_ver}.zip") // 1048576} MB (send this one)')
 print(open(dist + '/SHA1.txt').read())

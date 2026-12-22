@@ -402,7 +402,7 @@ def generate(G):
     BANTER = {'celi': [('Celi', 'Try to keep up, guard.', 'Someone has to watch your back. You never do.'),
                        ('Leo', "You're overextending again, Celi.", "And you're SLOW again. Clank clank clank."),
                        ('Celi', 'I had that one.', 'You had it pinned to the wall by its own spear. Very impressive.')],
-             'emma': [('Emma', 'Leo! Did you see that? I healed a fox. A whole fox. Okay, it was a small fox.', 'I saw. Nice work.'),
+             'emma': [('Emma', 'Leo! Did you see? The whole drill, and I never looked at my feet once. ...Okay, once.', 'I saw. Nice work.'),
                       ('Leo', 'Stay close. Something\'s out there.', "Yeah, I'm alright. ...I'm staying close."),
                       ('Emma', 'Leo, do you ever get scared? If you don\'t mind me asking.', 'All the time. You stand in front of it anyway.')]}
     who = {'Celi': ('#8ed8ff', '#d8f0ff'), 'Emma': ('#ff8ad8', '#ffd8f0'), 'Leo': (SEA, CREAM)}

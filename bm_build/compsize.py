@@ -47,6 +47,9 @@ def twin(G, names, k, tag):
 def rig_functions(G, pfx, extra=()):
     """a follower's own size-bearing functions: its poses (and their tweens), its place, its grow"""
     names = sorted(n for n in G.FUNCS if n.startswith(f'{pfx}/pose/'))
+    # (3.5u, the owner: "Apophiss, when in companion size, suddenly grew to full-size when playing idle animations": the idle fidgets -
+    #  fidget.py's here, life.py's fid0.. in life.sizes - had no twin, so each one posed the rig at its other size)
+    names += sorted(n for n in G.FUNCS if n.startswith(f'{pfx}/fid/') and any('transformation:' in l for l in G.FUNCS[n]))
     names += [n for n in (f'{pfx}/place', f'{pfx}/grow') + tuple(extra) if n in G.FUNCS]
     return names
 
