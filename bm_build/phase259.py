@@ -336,8 +336,6 @@ def wheel(G):
                bag('pearl_card'),                                                                                  # (in a bag or a shulker box on you)
                'execute if score #has bm.rng matches 1 run ' + title('@s', 'actionbar', [T('Pearlman: ', '#5ac8ff', bold=True),
                                                                                        T('"You still have my card, I see. Splendid - do keep it close."', 'white')])]
-    k = next(i for i, l in enumerate(rq) if l.startswith('execute if score #has bm.rng matches 0 run give') and 'pearl_statue' in l)
-    rq[k:k] = [f'execute if items entity @s player.cursor {holds("pearl_statue")} run scoreboard players set #has bm.rng 1', bag('pearl_statue')]
 
     # ---------------------------------------------------------------- (a) the Gallery's pages: from the roster, codes reserved
     pages = -(-len(P125_WHO()) // P220.PER)
