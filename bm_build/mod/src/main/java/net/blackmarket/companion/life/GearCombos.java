@@ -74,7 +74,48 @@ final class GearCombos {
 			Set.of("blob_cane"), 0x62E8FF,
 			"minecraft:item_slime", "0.38,0.92,1.0", "minecraft:entity.slime.jump", 0.85f,
 			new String[]{ "Boing! Royal Bounce — UP THEY GO!", "Bouncy castle protocol! NOW!", "Watch the ceiling — SLAM!", "Wobble-combo! Together!" },
-			new String[]{ "Whoa, you brought the cane! Sneak-use with me around and we'll launch 'em straight into orbit!", "Careful, it's a tiny bit sticky... in the best possible way! Ready to bounce?", "Best cane in the Black Market! Let's do a Royal Bounce!" })
+			new String[]{ "Whoa, you brought the cane! Sneak-use with me around and we'll launch 'em straight into orbit!", "Careful, it's a tiny bit sticky... in the best possible way! Ready to bounce?", "Best cane in the Black Market! Let's do a Royal Bounce!" }),
+		// 3.5o Wave 2: 8 more Life Engine signature gear combos!
+		new Kit("cecil", "Arcane Starfall",
+			Set.of("cecil_staff", "archmage_staff", "crescent_staff"), 0xB478FF,
+			"minecraft:enchant", "0.72,0.46,1.0", "minecraft:block.amethyst_block.resonate", 1.25f,
+			new String[]{ "Channel the weave — Arcane Starfall!", "Precision cast! Together!", "Stars align — RELEASE!", "Classic arcana, modern punch!" },
+			new String[]{ "Ah, a proper staff! Sneak-use when foes close in and I'll weave an Arcane Starfall with you.", "Your grip on the focus is remarkably steady. Ready to cast in tandem?", "Mind the ley-lines — sneak-use beside me whenever you want some starry fireworks!" }),
+		new Kit("kw", "Arc Overload",
+			Set.of("staff_of_sparks", "killerwatt_tendrils"), 0x58E8FF,
+			"minecraft:electric_spark", "0.35,0.92,1.0", "minecraft:entity.lightning_bolt.impact", 1.65f,
+			new String[]{ "MAX VOLTAGE — ARC OVERLOAD!", "ZAP 'EM! TOGETHER!", "CRANK THE AMPS TO ELEVEN!", "HIGH VOLTAGE DELIVERY — NOW!" },
+			new String[]{ "YEAH! Feel that static?! Sneak-use beside me and we'll fry the whole room with Arc Overload!", "Hair's standing on end already! Let's discharge some sparks together!", "Careful, that thing runs hot — sneak-use when you're ready to light 'em up!" }),
+		new Kit("pearlq", "Radiant Pearl Nova",
+			Set.of("oathblade", "pearl_bell", "royal_pearl", "deep_pearl"), 0xFFE8F4,
+			"minecraft:end_rod", "1.0,0.88,0.95", "minecraft:block.amethyst_block.chime", 1.45f,
+			new String[]{ "Shine bright — Radiant Pearl Nova!", "Grace and brilliance — NOW!", "Together, let our light shimmer!", "A royal flourish — STRIKE!" },
+			new String[]{ "Such exquisite poise with that pearl relic! Sneak-use beside me for a Radiant Pearl Nova.", "It gleams wonderfully in your hands. Whenever you wish, let us dazzle our foes together.", "A true partner in splendour — sneak-use when ready!" }),
+		new Kit("ashur", "Cinder Tempest",
+			Set.of("skin_blaze_staff", "charm_cinder", "cinder_scale"), 0xFF7030,
+			"minecraft:flame", "1.0,0.42,0.16", "minecraft:entity.blaze.shoot", 0.90f,
+			new String[]{ "Stoke the coals — Cinder Tempest!", "Burn 'em to ash — TOGETHER!", "Feel the forge heat — IGNITE!", "Embers rising — NOW!" },
+			new String[]{ "Heh, good heat on that piece. Sneak-use while I'm near and we'll whip up a Cinder Tempest.", "Smells like volcanic ash and trouble — my favorite combo. Ready to torch 'em?", "Keep the flame steady; sneak-use and I'll fan it into a firestorm!" }),
+		new Kit("chef", "Flambé Skillet Slam",
+			Set.of("skin_frying_pan", "chef_ladle"), 0xFFAA40,
+			"minecraft:flame", "1.0,0.65,0.22", "minecraft:block.anvil.place", 1.55f,
+			new String[]{ "ORDER UP — FLAMBÉ SLAM!", "SIZZLING HOT! COMING THROUGH!", "BAM! DINNER'S SERVED!", "EXTRA CRISPY — TOGETHER!" },
+			new String[]{ "Now THAT'S proper cookware! Sneak-use in a fight and we'll serve 'em a Flambé Skillet Slam!", "Seasoned to perfection! Ready to turn up the heat in the kitchen?", "Never underestimate a heavy pan — sneak-use beside me for a sizzling combo!" }),
+		new Kit("gem", "Chromatic Prism Burst",
+			Set.of("prism_bow", "pixel_blade", "gem_prism", "starcaller_bow"), 0x70F0FF,
+			"minecraft:end_rod", "0.45,0.94,1.0", "minecraft:block.note_block.bit", 1.55f,
+			new String[]{ "(( >w< ))  *PRISM BURST CHIPTUNE!!*", "(( ^o^ ))  *8-BIT COMBO LASER!!*", "(( ★_★ ))  *RAINBOW OVERDRIVE!!*" },
+			new String[]{ "(( ^v^ ))  *excited 8-bit arpeggio! Sneak-use for Chromatic Prism Burst!*", "(( o_o ))  *happy prism chime! Matched colours!!*" }),
+		new Kit("lightbringer", "Dawnbreaker Beam",
+			Set.of("light_bow", "starcaller_bow"), 0xFFE680,
+			"minecraft:wax_on", "1.0,0.92,0.48", "minecraft:block.beacon.power_select", 1.55f,
+			new String[]{ "Let dawn break — TOGETHER!", "Banish the shadows — DAWNBREAKER!", "Radiant arrow, radiant strike!", "No darkness endures our light!" },
+			new String[]{ "The light answers your hand clearly. Sneak-use beside me to unleash a Dawnbreaker Beam.", "A beacon in dark times — let our rays converge when foes draw near." }),
+		new Kit("bones", "Gravewell Reckoning",
+			Set.of("gravewell_staff", "skin_bone", "sanguine_fang"), 0xD8D0C0,
+			"minecraft:soul_fire_flame", "0.82,0.78,0.72", "minecraft:entity.skeleton.ambient", 0.75f,
+			new String[]{ "Rattle 'em — Gravewell Reckoning!", "Bone-chilling combo — NOW!", "From the crypt — STRIKE!", "No rest for the wicked!" },
+			new String[]{ "Ooh, nice rattle on that relic! Sneak-use with me nearby for a Gravewell Reckoning!", "Got a bone to pick with the monsters? Sneak-use and we'll settle the score!" })
 	);
 
 	static final class Track {
@@ -205,31 +246,37 @@ final class GearCombos {
 		// Hit foes in strike zone + signature secondary effect per follower!
 		List<LivingEntity> foes = sl.getEntitiesOfClass(LivingEntity.class, AABB.ofSize(center, 7.5, 4.5, 7.5), e -> validFoe(e, p));
 		float dmg = switch (kit.key) {
-			case "apo" -> 24f;
-			case "leo", "tul", "demo" -> 22f;
-			case "celi" -> 20f;
+			case "apo", "kw", "lightbringer" -> 24f;
+			case "leo", "tul", "demo", "ashur", "bones", "cecil" -> 22f;
+			case "celi", "pearlq", "gem" -> 20f;
 			default -> 18f;
 		};
 		for (LivingEntity foe : foes) {
 			foe.hurtServer(sl, sl.damageSources().indirectMagic(p, p), dmg);
 			switch (kit.key) {
-				case "leo"  -> foe.addEffect(new MobEffectInstance(MobEffects.GLOWING, 100, 0));
-				case "celi" -> { Vec3 kb = foe.position().subtract(origin).normalize().scale(0.8); foe.push(kb.x, 0.35, kb.z); }
+				case "leo", "gem", "lightbringer" -> foe.addEffect(new MobEffectInstance(MobEffects.GLOWING, 100, 0));
+				case "celi", "chef" -> { Vec3 kb = foe.position().subtract(origin).normalize().scale(0.85); foe.push(kb.x, 0.35, kb.z); if ("chef".equals(kit.key)) foe.igniteForSeconds(4); }
 				case "tul"  -> foe.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 100, 2));
-				case "apo"  -> foe.igniteForSeconds(5);
-				case "demo" -> { p.heal(2.5f); fol.f.heal(4.0f); }
+				case "apo", "ashur" -> foe.igniteForSeconds(5);
+				case "demo", "bones" -> { p.heal(2.5f); fol.f.heal(4.0f); if ("bones".equals(kit.key)) foe.addEffect(new MobEffectInstance(MobEffects.WITHER, 80, 1)); }
 				case "bloo" -> foe.push(0, 0.85, 0);
+				case "kw"   -> foe.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 1));
+				case "pearlq" -> foe.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 100, 1));
+				case "cecil" -> foe.addEffect(new MobEffectInstance(MobEffects.LEVITATION, 25, 0));
 			}
 		}
 
 		// Player buffs matching the kit
 		switch (kit.key) {
-			case "leo"  -> { p.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 120, 1, true, false, true)); p.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 160, 1, true, false, true)); }
-			case "celi" -> { p.heal(6.0f); fol.f.heal(8.0f); p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 100, 1, true, false, true)); }
-			case "tul"  -> p.addEffect(new MobEffectInstance(MobEffects.SPEED, 120, 1, true, false, true));
-			case "apo"  -> p.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 140, 1, true, false, true));
-			case "demo" -> p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 80, 1, true, false, true));
+			case "leo", "cecil" -> { p.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 120, 1, true, false, true)); p.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 160, 1, true, false, true)); }
+			case "celi", "pearlq" -> { p.heal(6.0f); fol.f.heal(8.0f); p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 100, 1, true, false, true)); }
+			case "tul", "gem" -> p.addEffect(new MobEffectInstance(MobEffects.SPEED, 120, 1, true, false, true));
+			case "apo", "lightbringer" -> { p.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 140, 1, true, false, true)); if ("lightbringer".equals(kit.key)) p.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 200, 0, true, false, false)); }
+			case "demo", "bones" -> p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 80, 1, true, false, true));
 			case "bloo" -> { p.addEffect(new MobEffectInstance(MobEffects.JUMP_BOOST, 140, 1, true, false, true)); p.addEffect(new MobEffectInstance(MobEffects.SPEED, 140, 1, true, false, true)); }
+			case "kw"   -> { p.addEffect(new MobEffectInstance(MobEffects.SPEED, 120, 1, true, false, true)); p.addEffect(new MobEffectInstance(MobEffects.HASTE, 120, 1, true, false, true)); }
+			case "ashur" -> { p.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 200, 0, true, false, true)); p.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 120, 0, true, false, true)); }
+			case "chef" -> { p.addEffect(new MobEffectInstance(MobEffects.SATURATION, 40, 0, true, false, true)); p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 100, 1, true, false, true)); }
 		}
 
 		p.sendOverlayMessage(Component.literal("✦ DUO COMBO: " + kit.comboName + "! ✦").withStyle(st -> st.withColor(kit.color).withBold(true)));

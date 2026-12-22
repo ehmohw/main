@@ -3,7 +3,10 @@ package net.blackmarket.companion.life;
 import net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents;
 import net.fabricmc.fabric.api.entity.event.v1.ServerEntityLevelChangeEvents;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
+import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
 import net.minecraft.network.chat.TextColor;
@@ -16,9 +19,16 @@ import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.decoration.Cushion;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.BarrelBlock;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CampfireBlock;
+import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.JukeboxBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -43,6 +53,10 @@ final class Reactions {
 		EntitySleepEvents.START_SLEEPING.register((e, pos) -> { if (e instanceof ServerPlayer p) bed(p, pos); });
 		EntitySleepEvents.STOP_SLEEPING.register((e, pos) -> { if (e instanceof ServerPlayer p) wake(p); });
 		ServerEntityLevelChangeEvents.AFTER_PLAYER_CHANGE_LEVEL.register(Reactions::portal);
+		// 3.5o Feature #3: Rare Ore Hype when mining Diamond / Emerald / Ancient Debris!
+		PlayerBlockBreakEvents.AFTER.register((level, player, pos, state, be) -> {
+			if (!level.isClientSide() && player instanceof ServerPlayer p) onBreakRareOre(p, state);
+		});
 	}
 
 	static void tick(ServerPlayer p, Life.P pp, List<Life.S> crew, boolean fight) {
@@ -121,11 +135,227 @@ final class Reactions {
 			tickCampfire(level, p, pp, crew, fight);
 		}
 
-		// 3.5n Pillar 2 & 4: Biome/Dimension/Dread Night reactions + Inseparable Cushion Bond moment
+		// 3.5n Pillar 2 & 4 + 3.5o Feature #3 & #5: Cozy reactions & everyday utility quirks
+		tickCreeperWarn(level, p, pp, crew);
+		tickFishing(level, p, pp, crew, fight);
+		tickSnack(p, pp, crew, fight);
 		if (Life.now % 40 == 0) {
 			tickWorldAtmosphere(level, p, pp, crew, fight);
 			tickCushionBond(p, pp, crew, fight);
+			tickUtilityQuirks(level, p, pp, crew, fight);
 		}
+	}
+
+	/** 3.5o Feature #3: Creeper ambush warning when a Creeper starts hissing within 7.5 blocks */
+	private static void tickCreeperWarn(ServerLevel level, ServerPlayer p, Life.P pp, List<Life.S> crew) {
+		if (crew.isEmpty() || Life.now - pp.lastCreeperWarn < 300) return;
+		List<Creeper> creepers = level.getEntitiesOfClass(Creeper.class, p.getBoundingBox().inflate(7.5), c -> c.isAlive() && c.getSwellDir() > 0);
+		if (creepers.isEmpty()) return;
+		Creeper c = creepers.get(0);
+		Life.S t = Life.pick(crew);
+		if (t == null) return;
+		pp.lastCreeperWarn = Life.now;
+		t.lookId = c.getId(); t.lookUntil = Life.now + 40;
+		Life.face(t.f, t.r, "surprised", 50);
+		if (!Life.busy(t)) Life.gesture(t.f, "flinch", 16, c.getId());
+		Life.sayText(t, switch (t.r.key) {
+			case "emma" -> "CREEPER! Watch out — jump back!!";
+			case "leo" -> "Creeper hissing — SHIELDS UP! Back away!";
+			case "celi" -> "WHOA, CREEPER!! Move, move, MOVE!";
+			case "tul" -> "Fuse is lit — CREEPER AT YOUR BACK!";
+			case "gem" -> "(( ! _ ! ))  *ALARM BEEP! CREEPER!!*";
+			default -> "Watch out — Creeper's about to blow!!";
+		});
+		Life.at(p, "playsound minecraft:block.note_block.pling player @a[distance=..12] ~ ~ ~ 0.9 1.85");
+	}
+
+	/** 3.5o Feature #3: Fishing Buddy — settle by the water, watch the bobber, cheer catches or tease junk! */
+	private static void tickFishing(ServerLevel level, ServerPlayer p, Life.P pp, List<Life.S> crew, boolean fight) {
+		boolean fishing = p.fishing != null && p.fishing.isAlive();
+		if (fishing && !fight) {
+			int sittingBy = 0;
+			for (Life.S st : crew) {
+				if (st.f.distanceTo(p) > 16) continue;
+				if (st.act.equals("fish")) {
+					st.lookId = p.fishing.getId(); st.lookUntil = Life.now + 30;
+					sittingBy++;
+					continue;
+				}
+				if (Life.free(st) && st.scene == null && sittingBy < 2) {
+					double side = (sittingBy == 0 ? 1.8 : -1.8);
+					Vec3 look = p.getLookAngle().multiply(1, 0, 1);
+					if (look.lengthSqr() < 0.01) look = new Vec3(0, 0, 1);
+					look = look.normalize();
+					Vec3 right = new Vec3(-look.z, 0, look.x);
+					Life.begin(st, "fish", 0);
+					Life.go(st, p.position().add(right.scale(side)), 1.2, 0.72);
+					st.lookId = p.fishing.getId(); st.lookUntil = Life.now + 40;
+					sittingBy++;
+				}
+			}
+		} else if (pp.wasFishing && !fishing && !fight && Life.now - pp.lastFishSay > 400) {
+			// Just reeled in! Check for a fresh catch flying toward the player
+			List<ItemEntity> drops = level.getEntitiesOfClass(ItemEntity.class, p.getBoundingBox().inflate(10), ie -> ie.tickCount <= 12 && !ie.getItem().isEmpty());
+			if (!drops.isEmpty()) {
+				String id = BuiltInRegistries.ITEM.getKey(drops.get(0).getItem().getItem()).getPath();
+				boolean junk = id.equals("leather_boots") || id.equals("stick") || id.equals("rotten_flesh") || id.equals("bowl") || id.equals("string") || id.equals("bone") || id.equals("lily_pad") || id.equals("tripwire_hook");
+				boolean good = id.contains("cod") || id.contains("salmon") || id.contains("fish") || id.equals("enchanted_book") || id.equals("name_tag") || id.equals("nautilus_shell") || id.equals("saddle") || id.equals("bow") || id.equals("fishing_rod");
+				if (junk || good) {
+					Life.S t = Life.pick(crew);
+					if (t != null) {
+						pp.lastFishSay = Life.now;
+						if (good) {
+							Life.sayText(t, switch (t.r.key) {
+								case "emma" -> "Ooh, nice catch!! Look at that!";
+								case "celi" -> "Ha! Now THAT'S a proper catch!";
+								case "chef" -> "Fresh off the line! Hand it over and I'll sear it up!";
+								case "fishy" -> "...Wait. We're not eating that one right in front of me, are we?";
+								case "gem" -> "(( ^o^ ))  *victory fishing fanfare!*";
+								default -> "Nice reel! Great catch!";
+							});
+							Life.face(t.f, t.r, "happy", 60);
+							if (!Life.busy(t)) Life.gesture(t.f, "cheer", 26, p.getId());
+							Life.particles(t.f, "minecraft:happy_villager", 5);
+							Memory.gain(t, 1);
+						} else {
+							Life.sayText(t, switch (t.r.key) {
+								case "emma" -> "Pfft — hey, maybe someone really needed that soggy old boot!";
+								case "celi" -> "Hahaha, cleaning up the river one piece of junk at a time!";
+								case "tul" -> "Har! Seen better treasure washed up on a sandbar — cast again!";
+								default -> "Heh, better luck on the next cast!";
+							});
+							Life.face(t.f, t.r, "happy", 50);
+							if (!Life.busy(t)) Life.gesture(t.f, "laugh", 28, p.getId());
+						}
+					}
+				}
+			}
+		}
+		pp.wasFishing = fishing;
+	}
+
+	/** 3.5o Feature #3: Rare Ore Hype (Diamond, Emerald, Ancient Debris) */
+	private static void onBreakRareOre(ServerPlayer p, BlockState state) {
+		if (!Roster.ready()) return;
+		String ore = (state.is(Blocks.DIAMOND_ORE) || state.is(Blocks.DEEPSLATE_DIAMOND_ORE)) ? "diamonds"
+			: (state.is(Blocks.EMERALD_ORE) || state.is(Blocks.DEEPSLATE_EMERALD_ORE)) ? "emeralds"
+			: state.is(Blocks.ANCIENT_DEBRIS) ? "Ancient Debris"
+			: null;
+		if (ore == null) return;
+		Life.P pp = Life.player(p);
+		if (Life.now - pp.lastOreSay < 1800) return;
+		List<Life.S> crew = Life.crew(p);
+		crew.removeIf(st -> st.f.distanceTo(p) > 16);
+		if (crew.isEmpty()) return;
+		Life.S t = Life.pick(crew);
+		pp.lastOreSay = Life.now;
+		t.lookId = p.getId(); t.lookUntil = Life.now + 50;
+		Life.face(t.f, t.r, "happy", 70);
+		if (!Life.busy(t)) Life.gesture(t.f, "hop", 20, p.getId());
+		Life.particles(t.f, "minecraft:end_rod", 8);
+		Life.sayText(t, switch (t.r.key) {
+			case "emma" -> "Ooh, " + ore + "!! Shiny! Check if there's more in the vein!";
+			case "leo" -> "Good eye — " + ore + "! Solid haul down here.";
+			case "tul" -> "Arr, " + ore + "! Now THAT'S proper plunder!";
+			case "pearlq" -> "Exquisite! Fresh " + ore + " — what a splendid find!";
+			case "gem" -> "(( ★_★ ))  *sparkly 8-bit treasure jingle!!*";
+			default -> "Whoa, " + ore + "! Nice find!";
+		});
+		Memory.gain(t, 1);
+	}
+
+	/** 3.5o Feature #3: Snack / Picnic Reactions when the player eats food */
+	private static void tickSnack(ServerPlayer p, Life.P pp, List<Life.S> crew, boolean fight) {
+		if (fight || crew.isEmpty() || !p.isUsingItem()) return;
+		ItemStack use = p.getUseItem();
+		if (use.isEmpty() || !use.has(DataComponents.FOOD)) return;
+		for (Life.S st : crew) if (st.f.distanceTo(p) <= 10) { st.lookId = p.getId(); st.lookUntil = Life.now + 35; }
+		if (Life.now - pp.lastSnackSay < 2400) return;
+		pp.lastSnackSay = Life.now;
+		// Prefer food-motivated buddies first (dogs & Chef), then anyone else!
+		Life.S t = null;
+		for (Life.S st : crew) {
+			if (st.f.distanceTo(p) <= 12 && ("chef".equals(st.r.key) || "gdoodle".equals(st.r.key) || "bender".equals(st.r.key) || "henry".equals(st.r.key))) { t = st; break; }
+		}
+		if (t == null) t = Life.pick(crew);
+		if (t == null) return;
+		String food = use.getHoverName().getString();
+		boolean dog = "gdoodle".equals(t.r.key) || "bender".equals(t.r.key) || "henry".equals(t.r.key);
+		if (dog) {
+			Life.sayText(t, "*stares intently at your " + food + ", tail wagging at full speed!*");
+			if (!Life.busy(t)) Life.gesture(t.f, "wag", 36, p.getId());
+			Life.face(t.f, t.r, "happy", 60);
+		} else if ("chef".equals(t.r.key)) {
+			Life.sayText(t, "Mmm, " + food + "? Decent choice — though give me two minutes with a skillet and I'd make it five-star!");
+			if (!Life.busy(t)) Life.gesture(t.f, "nod", 24, p.getId());
+			Life.face(t.f, t.r, "happy", 60);
+		} else {
+			Life.sayText(t, switch (t.r.key) {
+				case "emma" -> "Ooh, snack break! Save me a bite of that " + food + "!";
+				case "celi" -> "Hey, don't hog all the " + food + " — adventure makes me hungry too!";
+				case "pearlq" -> "A delightful little picnic break. Do enjoy your " + food + "!";
+				default -> "Good call grabbing a bite — stay topped up!";
+			});
+			Life.face(t.f, t.r, "happy", 50);
+		}
+	}
+
+	/** 3.5o Feature #5: Signature Everyday Utility Quirks (non-combat, zero overlap with duo/trio buffs) */
+	private static void tickUtilityQuirks(ServerLevel level, ServerPlayer p, Life.P pp, List<Life.S> crew, boolean fight) {
+		if (fight || pp.sleeping || crew.isEmpty()) return;
+		for (Life.S st : crew) {
+			if (st.f.isOrderedToSit() || st.f.distanceTo(p) > 14) continue;
+			// 1. Chef tosses a warm snack when your hunger drops <= 12 (6 shanks), 3-min CD
+			if ("chef".equals(st.r.key) && p.getFoodData().getFoodLevel() <= 12 && Life.now - pp.lastChefSnack > 3600) {
+				pp.lastChefSnack = Life.now;
+				ItemStack snack = switch (ThreadLocalRandom.current().nextInt(3)) {
+					case 0 -> new ItemStack(Items.COOKED_BEEF, 2);
+					case 1 -> new ItemStack(Items.BAKED_POTATO, 3);
+					default -> new ItemStack(Items.PUMPKIN_PIE, 1);
+				};
+				if (!p.getInventory().add(snack)) Life.give(p, snack);
+				Life.sayText(st, "Your stomach's growling louder than a Ravager! Here — fresh off my stove, eat up!");
+				Life.face(st.f, st.r, "happy", 70);
+				if (!Life.busy(st)) Life.gesture(st.f, "cheer", 26, p.getId());
+				Life.particles(st.f, "minecraft:flame", 6);
+				Life.at(p, "playsound minecraft:entity.item.pickup player @a[distance=..10] ~ ~ ~ 0.7 1.3");
+			}
+			// 2. Apophiss / Lightbringer gentle lantern glow in pitch-black caves/darkness
+			if (("apo".equals(st.r.key) || "lightbringer".equals(st.r.key)) && level.getMaxLocalRawBrightness(p.blockPosition()) <= 3) {
+				Life.particles(st.f, "minecraft:end_rod", 3);
+				p.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 120, 0, true, false, false));
+				if (Life.now - pp.lastLightQuirk > 4800) {
+					pp.lastLightQuirk = Life.now;
+					Life.sayText(st, "apo".equals(st.r.key)
+						? "Pitch dark down here... stay close to my golden glow, friend."
+						: "Let my light guide your steps through the dark.");
+					Life.face(st.f, st.r, "happy", 60);
+				}
+			}
+			// 3. Pistachio treasure-nose alert near chests/barrels or rare ores (2-min CD)
+			if ("pistachio".equals(st.r.key) && Life.now - pp.lastTreasureQuirk > 2400) {
+				BlockPos found = findTreasureNearby(level, p.blockPosition(), 6);
+				if (found != null) {
+					pp.lastTreasureQuirk = Life.now;
+					Life.sayText(st, "Ooh! My nose is twitching — there's loot or something shiny right nearby!");
+					Life.face(st.f, st.r, "happy", 70);
+					if (!Life.busy(st)) Life.gesture(st.f, "hop", 20, p.getId());
+					Life.at(st.f, String.format(java.util.Locale.ROOT, "particle minecraft:happy_villager %d.5 %d.7 %d.5 0.3 0.3 0.3 0.02 8", found.getX(), found.getY(), found.getZ()));
+				}
+			}
+		}
+	}
+
+	private static BlockPos findTreasureNearby(ServerLevel level, BlockPos c, int r) {
+		for (BlockPos bp : BlockPos.betweenClosed(c.offset(-r, -3, -r), c.offset(r, 3, r))) {
+			BlockState bs = level.getBlockState(bp);
+			if (bs.is(Blocks.DIAMOND_ORE) || bs.is(Blocks.DEEPSLATE_DIAMOND_ORE) || bs.is(Blocks.EMERALD_ORE)
+				|| bs.is(Blocks.DEEPSLATE_EMERALD_ORE) || bs.is(Blocks.ANCIENT_DEBRIS)
+				|| bs.getBlock() instanceof ChestBlock || bs.getBlock() instanceof BarrelBlock) {
+				return bp.immutable();
+			}
+		}
+		return null;
 	}
 
 	/** Signature jukebox / emote dance style for all 30 Life Engine followers */

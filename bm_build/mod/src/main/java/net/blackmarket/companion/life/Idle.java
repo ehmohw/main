@@ -71,6 +71,7 @@ final class Idle {
 			if (st.act.equals("sitwith") && st.arrived && st.stage == 0) st.stage = 1;
 			if (st.act.equals("sitwith") && p.position().distanceToSqr(pp.lastPos) > 0.01 && Life.now - pp.idleSince < 5) Life.end(st);
 			if (st.act.equals("campfire") && (!idle || fight)) { Life.end(st); continue; }
+			if (st.act.equals("fish") && (!pp.wasFishing || fight)) { Life.end(st); continue; }
 			if (st.act.equals("come") && st.arrived) { Life.end(st); Life.gesture(st.f, "hop", 12, p.getId()); }
 			if (st.act.equals("wander") && st.arrived) { st.arrived = false; st.actUntil = Math.min(st.actUntil, Life.now + 60); }
 		}

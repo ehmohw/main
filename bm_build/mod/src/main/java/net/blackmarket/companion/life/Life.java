@@ -72,8 +72,10 @@ public final class Life {
 	static final class P {
 		Vec3 lastPos = Vec3.ZERO; int idleSince, lastHurtSay = -10000, lastLowSay = -10000, lastColdSay = -10000, lastChatter, lastScene = -10000, nextScene = -1,
 			lastThunder = -10000, lastDance = -10000, lastEmote = -10000, wokeAt = -1,
-			lastCampfire = -10000, lastBiomeSay = -10000, lastClutch = -10000, lastCushionBond = -10000;
-		boolean wasRaining, wasLow, sleeping, jukebox, cold, wasDreadNight;
+			lastCampfire = -10000, lastBiomeSay = -10000, lastClutch = -10000, lastCushionBond = -10000,
+			lastFishSay = -10000, lastOreSay = -10000, lastSnackSay = -10000, lastCreeperWarn = -10000,
+			lastChefSnack = -10000, lastLightQuirk = -10000, lastTreasureQuirk = -10000;
+		boolean wasRaining, wasLow, sleeping, jukebox, cold, wasDreadNight, wasFishing;
 		String lastPlace = "";
 		final java.util.Set<Integer> seen = new java.util.HashSet<>();
 		boolean fetch = true; int chatter = 1;    // (the player's own settings: fetching on, chatter 0 quiet / 1 some / 2 lots)
@@ -89,7 +91,7 @@ public final class Life {
 
 	/** The server stopping (Outlive, from StopMixin - Fabric's SERVER_STOPPING never fires on the 26.4 server): every life
 	 *  animation let go, the bonds saved. */
-	public static void stopping() { for (S st : STATES.values()) drop(st); Bonds.save(); }
+	public static void stopping() { for (S st : STATES.values()) drop(st); HomeLife.stopping(server); Bonds.save(); }
 
 	public static void init() {
 		ServerLifecycleEvents.SERVER_STARTED.register(s -> { server = s; Roster.load(s); Bonds.load(s); });
@@ -165,6 +167,7 @@ public final class Life {
 			Scenes.tick(p, pp, crew, fight);                   // (with none of them left near, a scene still ends - and its props go)
 			states(p);
 		}
+		if (now % 20 == 0) HomeLife.tick(s);               // (3.5o: Living Base Hangout Mode for Item Frame home followers)
 		Props.sweep(s);
 		// (a follower gone - fainted, sent home, unloaded - drops what it carried where it was)
 		STATES.entrySet().removeIf(e -> {
@@ -392,8 +395,9 @@ public final class Life {
 		public Stay(TamableAnimal f) { this.f = f; setFlags(EnumSet.of(Flag.MOVE)); }
 		@Override public boolean canUse() {
 			S st = STATES.get(f);
-			return st != null && st.scene != null && st.scene.gathered && !st.scene.done && st.moveTo == null && f.getTarget() == null
-				&& f.getOwner() != null && f.distanceToSqr(f.getOwner()) < 16 * 16;
+			if (st == null || f.getTarget() != null || f.getOwner() == null || f.distanceToSqr(f.getOwner()) >= 16 * 16) return false;
+			if (st.act.equals("pose") && st.moveTo == null) return true;
+			return st.scene != null && st.scene.gathered && !st.scene.done && st.moveTo == null;
 		}
 		@Override public boolean canContinueToUse() { return canUse(); }
 		@Override public void start() { f.getNavigation().stop(); }
@@ -454,6 +458,52 @@ public final class Life {
 			return;
 		}
 		ServerLevel sl = p.level() instanceof ServerLevel l ? l : null;
+		if ("pose".equals(e)) {
+			// 3.5o Feature #6: Group Pose! Line active followers neatly beside you facing the camera for 8 seconds!
+			Vec3 look = p.getLookAngle().multiply(1, 0, 1);
+			if (look.lengthSqr() < 0.01) look = new Vec3(0, 0, 1);
+			look = look.normalize();
+			Vec3 right = new Vec3(-look.z, 0, look.x);
+			int slot = 0;
+			for (S st : crew) {
+				if (st.scene != null || !st.act.isEmpty()) end(st);
+				double side = (slot % 2 == 0 ? 1 : -1) * (1.35 + (slot / 2) * 1.35);
+				double back = -0.35 - (slot / 2) * 0.25;
+				slot++;
+				Vec3 spot = p.position().add(right.scale(side)).add(look.scale(back));
+				if (sl != null && sl.noCollision(st.f, st.f.getDimensions(st.f.getPose()).makeBoundingBox(spot))) {
+					st.f.teleportTo(spot.x, spot.y, spot.z);
+				}
+				st.f.getNavigation().stop();
+				st.f.setYRot(p.getYRot()); st.f.setYHeadRot(p.getYRot()); st.f.setYBodyRot(p.getYRot());
+				begin(st, "pose", 160);
+				st.lookId = -1; st.lookUntil = now + 160;
+				String g = switch (st.r.key) {
+					case "gdoodle", "bender", "henry", "nia" -> "playbow";
+					case "keeper" -> "spread";
+					case "emma", "pearlq", "celi", "ava" -> "wave";
+					default -> "cheer";
+				};
+				gesture(st.f, g, 160, -1);
+				face(st.f, st.r, "emma".equals(st.r.key) || "pearlq".equals(st.r.key) ? "blush" : "happy", 160);
+				particles(st.f, "minecraft:end_rod", 5);
+				Bonds.Memo m = Bonds.of(p.getUUID(), st.r.key);
+				if (now - m.lastFightGain > 1200) { m.lastFightGain = now; Memory.gain(st, 1); }
+			}
+			at(p, "playsound minecraft:block.amethyst_block.chime player @a[distance=..16] ~ ~ ~ 0.85 1.65");
+			p.sendOverlayMessage(net.minecraft.network.chat.Component.literal("✦ Group Pose! Strike a pose for 8 seconds! (Press F5!) ✦")
+				.withStyle(st -> st.withColor(0xFF90D8).withBold(true)));
+			S talker = pick(crew);
+			if (talker != null) sayText(talker, switch (talker.r.key) {
+				case "emma" -> "Say cheese! Everyone look at the camera!";
+				case "leo" -> "Stand tall, crew — make it a good one!";
+				case "celi" -> "Alright, alright — hold still, don't blink!";
+				case "pearlq" -> "Marvelous! Strike your finest pose, everyone!";
+				case "gem" -> "(( ^v^ ))  *flashy chiptune camera chime!*";
+				default -> "Group photo! Hold that pose!";
+			});
+			return;
+		}
 		S talker = pick(crew);
 		for (S st : crew) {
 			if (st.scene != null || !st.act.isEmpty()) end(st);

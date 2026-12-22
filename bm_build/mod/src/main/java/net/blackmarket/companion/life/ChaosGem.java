@@ -232,6 +232,10 @@ public final class ChaosGem {
 				case "chaos_catalyst" -> { useCatalyst(p, st); return InteractionResult.SUCCESS; }
 				case "chaos_prism"    -> { usePrism(p); return InteractionResult.SUCCESS; }
 				case "chaos_contract" -> { useContract(p, st); return InteractionResult.SUCCESS; }
+				case "dread_heart", "dread_lantern", "dread_totem", "dread_bell", "art_dreadheart", "eld_axe" -> {
+					if (p.isShiftKeyDown()) tryDreadDuoCombo(p);
+					return InteractionResult.PASS;
+				}
 				default -> { return InteractionResult.PASS; }
 			}
 		});
@@ -398,9 +402,57 @@ public final class ChaosGem {
 				playChaosChime(sl, w.position(), 1.55f);
 			}
 			case "come" -> recallPet(p, w);
+			case "pose" -> {
+				Vec3 look = p.getLookAngle().multiply(1, 0, 1);
+				if (look.lengthSqr() < 0.01) look = new Vec3(0, 0, 1);
+				look = look.normalize();
+				Vec3 right = new Vec3(-look.z, 0, look.x);
+				Vec3 spot = p.position().add(right.scale(-1.45)).add(look.scale(-0.35));
+				w.teleportTo(spot.x, spot.y, spot.z);
+				ps.yaw = p.getYRot();
+				ps.eye = "happy"; ps.eyeTimer = 160; ps.happyTimer = 160; ps.lastSyncedState = -1;
+				sl.sendParticles(DUST_MAG, spot.x, spot.y + 1.4, spot.z, 14, 0.4, 0.4, 0.4, 0.04);
+				sl.sendParticles(DUST_CYAN, spot.x, spot.y + 1.4, spot.z, 10, 0.4, 0.4, 0.4, 0.04);
+				playChaosChime(sl, spot, 1.55f);
+			}
 			default -> { return false; }
 		}
 		return true;
+	}
+
+	/** 3.5o Gear Combo Wave 2: Sneak + Right-Click with a Dread relic/weapon beside The Gem of Chaos -> Dread Fracture Rift! */
+	private static void tryDreadDuoCombo(ServerPlayer p) {
+		Wolf w = findOwnPet(p);
+		if (w == null || w.isOrderedToSit() || w.level() != p.level() || w.distanceTo(p) > 24) return;
+		PetState ps = PETS.get(w.getUUID());
+		if (ps == null || ps.duoCd > 0 || !(p.level() instanceof ServerLevel sl)) return;
+		ps.duoCd = 280; // 14s cooldown
+		ps.atkAnimTimer = 18;
+		ps.eye = "overdrive"; ps.eyeTimer = 60; ps.lastSyncedState = -1;
+
+		Vec3 dir = p.getLookAngle().multiply(1, 0, 1);
+		if (dir.lengthSqr() < 0.01) dir = new Vec3(0, 0, 1);
+		dir = dir.normalize();
+		Vec3 origin = p.position().add(0, 1.1, 0);
+		Vec3 center = origin.add(dir.scale(4.0));
+		drawBeam(sl, origin, w.position().add(0, 1.2, 0), DUST_MAG, 12);
+		for (int i = -4; i <= 4; i++) {
+			sl.sendParticles(DUST_CRIM, center.x + i * 0.55, center.y, center.z + i * 0.55, 2, 0.1, 0.2, 0.1, 0);
+			sl.sendParticles(DUST_CYAN, center.x + i * 0.55, center.y, center.z - i * 0.55, 2, 0.1, 0.2, 0.1, 0);
+		}
+		sl.sendParticles(ParticleTypes.REVERSE_PORTAL, center.x, center.y, center.z, 36, 1.4, 0.8, 1.4, 0.15);
+		playChaosChime(sl, center, 1.45f);
+		sl.playSound(null, BlockPos.containing(center), SoundEvents.TRIDENT_THUNDER.value(), SoundSource.PLAYERS, 0.65f, 1.5f);
+
+		for (LivingEntity foe : sl.getEntitiesOfClass(LivingEntity.class, AABB.ofSize(center, 8.0, 4.5, 8.0), e -> validFoe(e, p))) {
+			foe.hurtServer(sl, sl.damageSources().indirectMagic(p, p), 24.0f);
+			foe.addEffect(new MobEffectInstance(MobEffects.GLOWING, 100, 0));
+			foe.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 100, 1));
+		}
+		p.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 120, 1, true, false, true));
+		p.addEffect(new MobEffectInstance(MobEffects.SPEED, 120, 1, true, false, true));
+		p.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 100, 0, true, false, true));
+		p.sendOverlayMessage(Component.literal("✦ DUO COMBO: Dread Fracture Rift! ✦").withStyle(st -> st.withColor(COLOR).withBold(true)));
 	}
 
 	private static boolean hasItem(ServerPlayer p, String id) {

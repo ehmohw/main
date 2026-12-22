@@ -56,7 +56,8 @@ public class PartnerWheel extends Screen {
 		new Cmd("cheer", "★", "Cheer", "A cheer - they cheer with you", 0xE8C050),
 		new Cmd("dance", "♪", "Dance", "Dance - they dance too, a while", 0xE080C0),
 		new Cmd("sit", "▾", "Sit", "They come and sit by you, till you move", 0x9AD06A),
-		new Cmd("come", "➜", "Come", "They come to you", 0xD0A0FF)};
+		new Cmd("come", "➜", "Come", "They come to you", 0xD0A0FF),
+		new Cmd("pose", "✦", "Pose!", "Line up beside you and hold a group photo pose (8 s)", 0xFF80C8)};
 
 	private boolean emo() { return minecraft != null && minecraft.hasShiftDown(); }
 
@@ -188,7 +189,7 @@ public class PartnerWheel extends Screen {
 		double dx = mx - cx, dy = my - cy, d = Math.hypot(dx, dy);
 		if (d < R_IN * 0.8) return -1;
 		double ang = (Math.toDegrees(Math.atan2(dx, -dy)) + 360) % 360;   // (0 up, clockwise)
-		if ((d < R_SPLIT || partners.isEmpty()) && emo()) return 20 + (int) (((ang + 36) % 360) / 72);
+		if ((d < R_SPLIT || partners.isEmpty()) && emo()) return 20 + (int) (((ang + 30) % 360) / 60);
 		if (d < R_SPLIT || partners.isEmpty()) return (int) (((ang + 45) % 360) / 90);
 		int n = pageSize();
 		if (n <= 0) return -1;
@@ -244,10 +245,10 @@ public class PartnerWheel extends Screen {
 			}
 		}
 		// ---------------------------------------------------------- INNER: your orders
-		for (int i = 0; i < (emo() ? 5 : 4); i++) {
-			if (emo()) {      // (3.4a: Shift - your emotes)
+		for (int i = 0; i < (emo() ? EMOTES.length : 4); i++) {
+			if (emo()) {      // (3.4a: Shift - your emotes; 3.5o: 6 evenly-spaced slices including Group Pose!)
 				Cmd c = EMOTES[i];
-				int[] o = spot(i * 72, R_CMD, cx, cy);
+				int[] o = spot(i * (360.0 / EMOTES.length), R_CMD, cx, cy);
 				Pixel.button(g, o[0] - 21, o[1] - 13, 42, 26, c.col(), hover == 20 + i, false);
 				g.centeredText(f, Component.literal(c.glyph()), o[0], o[1] - 9, 0xFFFFFFFF);
 				g.centeredText(f, Component.literal(f.plainSubstrByWidth(c.label(), 40)), o[0], o[1] + 2, 0xFFFFFFFF);
@@ -305,7 +306,7 @@ public class PartnerWheel extends Screen {
 			l1 = c.glyph() + " " + c.label();
 			l2 = hover == 0 ? (targetName != null ? "→ " + targetName : "Look at a mob first") : c.tip();
 			c1 = 0xFF000000 | c.col();
-		} else if (hover >= 20 && hover < 25) {
+		} else if (hover >= 20 && hover < 20 + EMOTES.length) {
 			Cmd c = EMOTES[hover - 20];
 			l1 = c.glyph() + " " + c.label(); l2 = c.tip(); c1 = 0xFF000000 | c.col();
 		} else if (hover >= 40 && hover <= 42) {
@@ -393,7 +394,7 @@ public class PartnerWheel extends Screen {
 			CompoundTag t = new CompoundTag(); t.putString("op", "cmd"); t.putString("c", c.id());
 			if (c.id().equals("attack")) t.putInt("id", target);
 			send(t);
-		} else if (h >= 20 && h < 25) {      // (3.4a: an emote)
+		} else if (h >= 20 && h < 20 + EMOTES.length) {      // (3.4a/3.5o: an emote)
 			picked = true;
 			CompoundTag t = new CompoundTag(); t.putString("op", "emote"); t.putString("e", EMOTES[h - 20].id());
 			send(t);
