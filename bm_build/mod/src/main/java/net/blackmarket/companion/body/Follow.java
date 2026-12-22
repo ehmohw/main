@@ -89,6 +89,7 @@ public final class Follow {
 	static Objective pid, fmis;
 
 	static void tick(MinecraftServer s) {
+		OneOfEach.tick(s);
 		if (rules.isEmpty()) return;
 		sb = s.getScoreboard();
 		Objective mod = sb.getObjective("bm.mod");
@@ -125,6 +126,25 @@ public final class Follow {
 		}
 	}
 
+	/** (3.5z) e's owner has called another since: this one's an old copy */
+	static boolean stale(Entity e) {
+		var srv = e.level().getServer();
+		if (srv == null) return false;
+		Scoreboard b = srv.getScoreboard();
+		Objective id = b.getObjective("bm.pid");
+		if (id == null) return false;
+		for (Rule f : rules) {
+			if (!e.entityTags().contains(f.tag) || e.getType() != f.type) continue;
+			for (String n : f.nots) if (e.entityTags().contains(n)) return false;
+			Objective tk = b.getObjective(f.tkName);
+			Integer me = OneOfEach.val(b, e, id), ht = tk == null ? null : OneOfEach.val(b, e, tk);
+			if (me == null || ht == null) return false;
+			for (ServerPlayer p : srv.getPlayerList().getPlayers()) if (me.equals(OneOfEach.val(b, p, id))) { Integer ot = OneOfEach.val(b, p, tk); return ot != null && ot >= 0 && ht >= 0 && !ht.equals(ot); }
+			return false;
+		}
+		return false;
+	}
+
 	static void see(ItemStack st, Set<String> into) {
 		if (st.isEmpty()) return;
 		CustomData cd = st.get(DataComponents.CUSTOM_DATA);
@@ -154,8 +174,17 @@ public final class Follow {
 		if (ot == null || ot < 0) { ot = 0; Faces.set(o, f.tk, 0); }
 		Integer ht = Faces.get(e, f.tk);
 		if (ht == null || ht < 0) { ht = ot; Faces.set(e, f.tk, ot); }
-		if (!ht.equals(ot)) { call(f.go, src, o); return; }
-		if (o.level() != lvl || o.distanceToSqr(e) > 96 * 96) { call(f.far, src, o); return; }
+		if (!ht.equals(ot)) {                                              // (3.5z: called again since: an old copy goes without a farewell)
+			if (e instanceof net.minecraft.world.entity.TamableAnimal t) OneOfEach.quietly(lvl, t); else call(f.go, src, o);
+			return;
+		}
+		if (o.level() != lvl || o.distanceToSqr(e) > 96 * 96) {
+			boolean seen = OneOfEach.seen(lvl, e.position());                // (3.5z: nobody there: no send-off left standing for when you come back)
+			var body = seen || !(e instanceof net.minecraft.world.entity.TamableAnimal t) ? List.<net.minecraft.world.entity.Display>of() : OneOfEach.body(lvl, t);
+			call(f.far, src, o);
+			if (!seen && !e.isAlive()) for (var d : body) d.discard();
+			return;
+		}
 		if (o.entityTags().contains("bm.gvp") || carried.computeIfAbsent(o, Follow::pockets).contains(f.item) || o.entityTags().contains(f.pw)) {
 			Faces.set(e, fmis, 0); return;
 		}

@@ -50,7 +50,7 @@ import java.util.*;
 public final class Crew {
 	private Crew() {}
 
-	public record Info(String key, String name, int color, List<String[]> charge) {}
+	public record Info(String key, String name, int color, List<String[]> charge, String tag, String call, String home) {}
 
 	static final Map<String, Info> BY_TAG = new HashMap<>();
 	private static final List<Info> ORDER = new ArrayList<>();
@@ -90,7 +90,7 @@ public final class Crew {
 				try { col = Integer.parseInt(e.get("color").getAsString().replace("#", ""), 16); } catch (Exception x) { col = 0xFFFFFF; }
 				List<String[]> ch = new ArrayList<>();
 				for (JsonElement c : e.getAsJsonArray("charge")) ch.add(new String[]{c.getAsJsonArray().get(0).getAsString(), c.getAsJsonArray().get(1).getAsString()});
-				Info in = new Info(e.get("key").getAsString(), e.get("name").getAsString(), col, ch);
+				Info in = new Info(e.get("key").getAsString(), e.get("name").getAsString(), col, ch, e.get("tag").getAsString().split(",")[0], e.has("call") ? e.get("call").getAsString() : "", e.has("home") ? e.get("home").getAsString() : "");
 				ORDER.add(in);
 				BY_TAG.putIfAbsent(e.get("tag").getAsString().split(",")[0], in);          // (3.5x: the Frog's, Donado's and Pearlman's carry the pack's own extra tests: they were never found)
 			}
@@ -100,6 +100,7 @@ public final class Crew {
 	}
 
 	public static void init() {
+		OneOfEach.init();
 		ServerTickEvents.END_SERVER_TICK.register(s -> { if (s.getTickCount() % 10 == 5) { leash(s); strays(s); joiners(s); hud(s); } });
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents.ENTITY_LOAD.register((e, level) -> {
 			if (DEBUG && e instanceof TamableAnimal && e.entityTags().contains(HELD)) LOG.info("[crew] load {} held={} at {}", e.getUUID(), HOLD.containsKey(e.getUUID()), e.position());

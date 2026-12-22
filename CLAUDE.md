@@ -194,6 +194,12 @@ host by `Bodies.kin` (a shared tag stem, NPC with NPC), so a new display that is
 - `Travelling` (3.5x) - the Neighbor's Travelling Jukebox (item in `phase302.py`; menu, songs and playing in Java, codes 99680-99799).
 - `tools/client.sh` - the real client on a virtual screen (start, click, key, shot), for looking at a mod screen. Compile BOTH halves first:
   `./gradlew classes clientClasses --offline` (`classes` alone is only the server's).
+- `body/Hush` (3.5y) - where nothing spawns: all of the Overworld on a Dread Night, round a Dread Totem, round a Golden Donado. It stops the game's own spawner
+  (`HushSpawnMixin`, `HushCustomMixin`, `HushSpawnerMixin`), so nothing has to be cleared up, and never touches what's already in the world.
+- `Pearlman` (3.5y) - his fight: pebbles that slow, a pitch that distracts, a small cloud when you're on fire. Never any damage (the owner's rule).
+- `body/OneOfEach` (3.5z) - never two of a follower: 2 s before one who's gone home can be called again (`CallFunctionMixin`, on every follower's own `call`
+  function from `phase125.WHO`), brought along when you teleport with Keep up on, and old copies taken out the moment their chunk loads.
+- **New fixes and features go in the mod, not the datapack** (the owner, again, at 3.5z), and the owner does the playtesting.
 - `HeistSize` (3.5w, `body/`) - every size toggle held at companion size in the vault; a new size toggle goes in its `SIZES`.
 - `ChaosBoss` - the Gem of Chaos's fight: every blow is shown before it lands. `#cxfight bm.bm` 1 keeps Stalkers away.
 - **Buttons are the mod's (the owner's rule).** A press goes as the mod's packet to `Ui.press`, which runs the compiled router at once: no

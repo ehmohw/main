@@ -45,6 +45,7 @@
 		"ClickMixin",
 		"PresentLookupMixin",
 		"PresentTagMixin",
+		"CallFunctionMixin",
 		"HushSpawnMixin",
 		"HushCustomMixin",
 		"HushSpawnerMixin"

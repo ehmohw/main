@@ -78,7 +78,7 @@ def main():
     for f in ('ratpack.json', 'bank.json', 'gutter.json'):   # (phase277's Rat Pack entries, phase261's and phase154's banks)
         shutil.copy(f'out_p2/mod_data/{f}', f'mod/gen_main/data/bmcompanion/{f}')
     # (3.2r: the crew - each follower's host tag, for the mod's follower HUD and commands: crew.json, main side)
-    crew = [{'key': w, 'name': r[0], 'color': r[2], 'tag': r[4], 'charge': CHARGE.get(w, [])} for w, r in P125.WHO.items() if len(r) > 4]
+    crew = [{'key': w, 'name': r[0], 'color': r[2], 'tag': r[4], 'call': r[5] if len(r) > 5 else '', 'home': r[6] if len(r) > 6 else '', 'charge': CHARGE.get(w, [])} for w, r in P125.WHO.items() if len(r) > 4]
     crew.append({'key': 'chaos', 'name': 'The Gem of Chaos', 'color': '#d848ff', 'tag': 'bm.cxpet', 'charge': [['bm.cx_ch', '']]})      # (3.5s: the mod's own)
     json.dump({'crew': crew}, open('mod/gen_main/data/bmcompanion/crew.json', 'w'), indent=0)
     print(f'menu data: {len(fo)} follower names ({len({v["key"] for v in fo.values()})} followers), {len(it)} items, {n} heads'
