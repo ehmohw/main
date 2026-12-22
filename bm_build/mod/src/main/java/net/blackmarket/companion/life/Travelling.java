@@ -147,7 +147,7 @@ public final class Travelling {
 		if (m.learned.contains(d) || m.learned.size() >= LAST - SONG) return;
 		m.learned.add(d); Bonds.touch();
 		Life.at(p, "playsound minecraft:block.note_block.chime player @s ~ ~ ~ 0.8 1.4");
-		song(p, d).ifPresent(h -> p.sendSystemMessage(Component.literal("The jukebox has learned ").withColor(0xAAAAAA).append(Component.empty().append(h.value().description()).withColor(0xFFB45A)).append(Component.literal(". (The disc's still yours.)").withColor(0xAAAAAA))));
+		song(p, d).ifPresent(h -> p.sendSystemMessage(Component.literal("The jukebox has learned ").withColor(0xAAAAAA).append(name(h.value(), 0xFFB45A)).append(Component.literal(". (The disc's still yours.)").withColor(0xAAAAAA))));
 	}
 
 	/** (Ui) one of its buttons */
