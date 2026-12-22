@@ -48,6 +48,16 @@ final class Touch {
 			if (target instanceof TamableAnimal f && f.getOwner() == player && f.entityTags().stream().anyMatch(t -> t.startsWith("bm."))) return InteractionResult.FAIL;
 			return InteractionResult.PASS;
 		});
+		// (3.5t, the owner: "there's [no] way to mount KillerWatt if his item has been added to the ratpack" - his Spark and Apophiss's Oath
+		//  are how you climb on, and leap or strike from his back. On your Rat Pack, the Pack in your hand does what they do.)
+		UseEntityCallback.EVENT.register((player, level, hand, target, hit) -> {
+			if (level.isClientSide() || hand != InteractionHand.MAIN_HAND || player.isShiftKeyDown() || !(player instanceof ServerPlayer p) || !"pwheel".equals(ChaosGem.bmId(p.getMainHandItem()))) return InteractionResult.PASS;
+			Entity e = target instanceof Interaction i ? owner(i, p) : target;
+			return e instanceof TamableAnimal f && f.getOwner() == p && rider(p, f) ? InteractionResult.SUCCESS : InteractionResult.PASS;
+		});
+		net.fabricmc.fabric.api.event.player.UseItemCallback.EVENT.register((player, level, hand) ->
+			!level.isClientSide() && hand == InteractionHand.MAIN_HAND && player instanceof ServerPlayer p && player.getVehicle() instanceof TamableAnimal f && f.getOwner() == p
+				&& "pwheel".equals(ChaosGem.bmId(p.getMainHandItem())) && rider(p, f) ? InteractionResult.SUCCESS : InteractionResult.PASS);
 		UseEntityCallback.EVENT.register((player, level, hand, target, hit) -> {
 			if (level.isClientSide() || hand != InteractionHand.MAIN_HAND || !player.isShiftKeyDown() || !(player instanceof ServerPlayer p) || !Roster.ready()) return InteractionResult.PASS;
 			Entity e = target instanceof Interaction i ? owner(i, p) : target;
@@ -93,6 +103,16 @@ final class Touch {
 			gift(st, p, held, what);
 			return InteractionResult.SUCCESS;
 		});
+	}
+
+	/** its own riding item's use, if that's on p's Rat Pack (KillerWatt's Spark: slot 4; Apophiss's Oath: 7) */
+	private static boolean rider(ServerPlayer p, TamableAnimal f) {
+		var s = p.level().getServer();
+		String fn = f.entityTags().contains("bm.kxpet") && ChaosGem.score(s, p, "bm.pw4") == 1 ? "p79/spark"
+			: f.entityTags().contains("bm.appet") && ChaosGem.score(s, p, "bm.pw7") == 1 ? "p131/use" : null;
+		if (fn == null) return false;
+		s.getCommands().performPrefixedCommand(s.createCommandSourceStack().withSuppressedOutput(), "execute as " + p.getStringUUID() + " at @s run function bm:" + fn);
+		return true;
 	}
 
 	/** 3.5t: the follower a click box is for: the one it rides - or, a box that stands by itself (KillerWatt's, Apophiss's: they were

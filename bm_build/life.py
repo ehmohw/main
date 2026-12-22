@@ -266,8 +266,9 @@ def _fidgets(G, R, fids):
                 f'execute as @e[{R.host},tag=bm.lfh,distance=..64] if score @s bm.pid = #me bm.pid run function bm:life/{W}/release', 'kill @s'])
     if 'life/fid_roll' not in G.FUNCS:
         G.wjson('bm/predicate/life/fid_roll.json', {'condition': 'minecraft:random_chance', 'chance': ROLL})
-        G.wjson('bm/predicate/life/still.json', {'condition': 'minecraft:entity_properties', 'entity': 'this',
-                                                'predicate': {'minecraft:flags': {'is_on_ground': True}, 'minecraft:movement': {'horizontal_speed': {'max': 0.3}}}})   # (blocks a second)
+        import fidget
+        G.wjson('bm/predicate/life/still.json', {'condition': 'minecraft:all_of', 'terms': [{'condition': 'minecraft:entity_properties', 'entity': 'this',
+                                                'predicate': {'minecraft:flags': {'is_on_ground': True}, 'minecraft:movement': {'horizontal_speed': {'max': 0.3}}}}, fidget.AWAKE]})   # (blocks a second)
         fn('life/fid_roll', ['# (the older followers\' idle fidgets: life._fidgets)'])
         G.FUNCS['loop/second'].append('function bm:life/fid_roll')
     hover_guard = 'unless score @s bm.eme matches 1.. ' if W == 'emma' else ''

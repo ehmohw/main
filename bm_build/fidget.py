@@ -16,6 +16,8 @@ import phase57_art as EM
 import phase95 as FX
 import rigfol as RF
 
+# (3.5t: not while it sleeps - the Companion's tag, life/Life.lie - nor while it's told to sit)
+AWAKE = {'condition': 'minecraft:inverted', 'term': {'condition': 'minecraft:entity_properties', 'entity': 'this', 'predicate': {'minecraft:nbt': '{Tags:["bm.lfz"]}'}}}
 ROLL = 0.0018                       # (a tick's chance, once settled: about one every 28 s)
 
 
@@ -163,7 +165,7 @@ def hook(G, C, A, SP, psel, pfx, fr):
     if 'bm.fdt' not in G.OBJECTIVES:
         G.FUNCS['load'][-1:-1] = ['scoreboard objectives add bm.fdt dummy', 'scoreboard objectives add bm.fdk dummy']
         G.OBJECTIVES += ['bm.fdt', 'bm.fdk']
-        G.wjson('bm/predicate/fid/roll.json', {'condition': 'minecraft:random_chance', 'chance': ROLL})
+        G.wjson('bm/predicate/fid/roll.json', {'condition': 'minecraft:all_of', 'terms': [{'condition': 'minecraft:random_chance', 'chance': ROLL}, AWAKE]})
         G.wjson('bm/predicate/fid/half.json', {'condition': 'minecraft:random_chance', 'chance': 0.6})
     try:
         faces = set(FX.exprs(W) or ())

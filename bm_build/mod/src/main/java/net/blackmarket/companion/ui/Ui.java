@@ -82,6 +82,7 @@ public final class Ui {
 					}
 					return;
 				}
+				if (press(p, code)) return;
 			} catch (NumberFormatException ignored) {}
 		}
 		ServerScoreboard sb = s.getScoreboard();
@@ -98,6 +99,18 @@ public final class Ui {
 		sa.lock();
 		if ("set".equals(mode)) sa.set(val);
 		else sa.add(val);
+	}
+
+	/**
+	 * 3.5t: A BUTTON IS THE MOD'S. The owner: "No more button presses should be handled by the datapack". The press comes as the mod's
+	 * own packet, and is routed and answered here, at once, by the router compiled into the Companion (p28/act and every menu's
+	 * own under it: body/Ticks) - no /trigger, no trigger score, no waiting for the pack's next tick.
+	 */
+	static boolean press(ServerPlayer p, int code) {
+		Objective act = p.level().getServer().getScoreboard().getObjective("bm.act");
+		if (act == null || code <= 0) return false;
+		p.level().getServer().getScoreboard().getOrCreatePlayerScore(p, act, true).set(code);
+		return net.blackmarket.companion.body.Ticks.program("bm:p28/act", p);
 	}
 
 	/** 3.2r: a partner picked on the Partner Wheel (the mod's radial): that partner's own Partners-page button, run as the page

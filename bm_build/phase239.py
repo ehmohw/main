@@ -60,7 +60,8 @@ class Sovereign(RP.Cfg):
     INTRO = [T('The Bound Sovereign', COL, bold=True), T(' - what is left of the Dread Sovereign, bound by its own chains. ', 'gray'),
              T('Somewhere in it, Aurel is listening.', '#fff4d0', italic=True)]
     BUTTONS = ((6, 'Form: Bound / Armored / Broken / True', 'Its three forms as it stood against you - Armored, Broken, True - as vast as it was, '
-                                                              'or Bound, its own size (yours once you fell the Sovereign a second time)', 'p239/unb/toggle'),)
+                                                              'or Bound, its own size (yours once you fell the Sovereign a second time)', 'p239/unb/toggle'),
+               (7, 'Size: Companion / Full', 'Its unbound form at your side, about two and a half blocks tall - or as vast as it stood against you', 'p239/unb/size'))
     BURST = ['particle minecraft:sculk_soul ~ ~1.4 ~ 0.4 0.8 0.4 0.03 20', 'particle minecraft:dust{color:[0.82,0.1,0.18],scale:1.4} ~ ~1.2 ~ 0.5 0.8 0.5 0 20',
              'particle minecraft:block{block_state:"minecraft:iron_chain"} ~ ~1 ~ 0.4 0.6 0.4 0 16']
     FADE_SOUND = 'playsound minecraft:block.chain.break neutral @a[distance=..20] ~ ~ ~ 1 0.6'
@@ -173,6 +174,7 @@ def generate(G):
 UNB_CYC = {0: (240, [(0, 'idle_a'), (120, 'idle_b')]), 1: (24, [(0, 'walk_0'), (6, 'walk_1'), (12, 'walk_2'), (18, 'walk_3')]),
            2: (None, [(0, 'dormant')]), 3: (None, [(0, 'sweep_up'), (8, 'sweep')]), 4: (None, [(0, 'slam_up'), (10, 'slam')]),
            5: (None, [(0, 'stab')])}
+UNB_SMALL = 1.0                                # (3.5t: the unbound forms at companion size - about 2.6 blocks tall)
 UNB_HIT, UNB_HOST = (3.0, 9.0), 3.0           # (3.0k: Unbound's hitbox - its click box, and its host's scale)
 UNB_OF = [(2, '4'), (2, '6'), (2, '14'), (2, '16..17'), (1, '1..3'), (1, '10'), (3, '7'), (3, '13'), (5, '8'), (4, '12')]
 
@@ -192,9 +194,11 @@ def _unbound(G):
     G.FUNCS['load'][-1:-1] = [f'scoreboard objectives add {o} dummy' for o in ('bm.xvub', 'bm.xvuf', 'bm.xvus')]
     G.OBJECTIVES += ['bm.xvub', 'bm.xvuf', 'bm.xvus']
     names = {pz for _per, frames in UNB_CYC.values() for _t, pz in frames}
-    for i, f in enumerate(UF, 1):
-        SC = P238.SCALE[f]
-        BP = A.BOSS_POSES[f]
+    # (3.5t, the owner: "The Dread Sovereign & Vexis needs a companion size option for their large, unbound forms": each of the three
+    #  again at UNB_SMALL - about two and a half blocks - as #ub 4..6, chosen by bm.xvsz)
+    KEYS = [(i, f, f, P238.SCALE[f]) for i, f in enumerate(UF, 1)] + [(i + 3, f, f + '_s', UNB_SMALL) for i, f in enumerate(UF, 1)]
+    for i, ff, f, SC in KEYS:
+        BP = A.BOSS_POSES[ff]
         rig = [f'summon minecraft:item_display ~ ~ ~ {RFol.part_nbt(A, p, ["bm.xvu", f"bm.xvu_{p}", f"bm.xvuk_{f}", "bm.xvunew"], SC, model=A.model_name(p, BP["idle_a"]), extra=dict(view_range=F(4.0)))}'
                for p in A.PARTS]
         fn(f'p239u/{f}/place', RFol.place(A, SC / 16, usel))
@@ -206,16 +210,18 @@ def _unbound(G):
                                       'particle minecraft:sculk_soul ~ ~5 ~ 2 4 2 0.05 120', 'particle minecraft:large_smoke ~ ~4 ~ 2 3 2 0.05 60',
                                       'playsound minecraft:entity.warden.emerge neutral @a[distance=..32] ~ ~ ~ 1.5 0.5', 'playsound minecraft:block.chain.break neutral @a[distance=..32] ~ ~ ~ 1.5 0.5'])
     G.FUNCS['load'][-1:-1] = [f'scoreboard players set #{n} bm.rng {n}' for n in RFol.periods(UNB_CYC)]
-    fn('p239u/anim', [f'execute if score #ub bm.rng matches {i} run function bm:p239u/{f}/anim' for i, f in enumerate(UF, 1)])
-    fn('p239u/place', [f'execute if score #ub bm.rng matches {i} run function bm:p239u/{f}/place' for i, f in enumerate(UF, 1)])
-    fn('p239u/raise', [f'execute if score #ub bm.rng matches {i} run function bm:p239u/{f}/raise' for i, f in enumerate(UF, 1)])
+    fn('p239u/anim', [f'execute if score #ub bm.rng matches {i} run function bm:p239u/{f}/anim' for i, _ff, f, _sc in KEYS])
+    fn('p239u/place', [f'execute if score #ub bm.rng matches {i} run function bm:p239u/{f}/place' for i, _ff, f, _sc in KEYS])
+    fn('p239u/raise', [f'execute if score #ub bm.rng matches {i} run function bm:p239u/{f}/raise' for i, _ff, f, _sc in KEYS])
     # (a rig of another form than the one chosen: let go, and the chosen one raised)
     fn('p239u/swap', [f'execute if score #ub bm.rng matches {i} if entity @e[type=minecraft:item_display,tag=bm.xvusel,tag=!bm.xvuk_{f}] run kill @e[type=minecraft:item_display,tag=bm.xvusel]'
-                      for i, f in enumerate(UF, 1)])
+                      for i, _ff, f, _sc in KEYS])
     # (as the host, each tick: its owner's choice)
-    G.FUNCS['p239/tick'][-2:-2] = ['scoreboard players set #ub bm.rng 0', 'execute on owner run scoreboard players operation #ub bm.rng = @s bm.xvub',
-                                   'execute if score #ub bm.rng matches 1..3 run function bm:p239u/on',
-                                   'execute unless score #ub bm.rng matches 1..3 if entity @e[type=minecraft:item_display,tag=bm.xvu,distance=..12] run function bm:p239u/off']
+    G.FUNCS['p239/tick'][-2:-2] = ['scoreboard players set #ub bm.rng 0', 'execute on owner run function bm:p239u/key',
+                                   'execute if score #ub bm.rng matches 1..6 run function bm:p239u/on',
+                                   'execute unless score #ub bm.rng matches 1..6 if entity @e[type=minecraft:item_display,tag=bm.xvu,distance=..12] run function bm:p239u/off']
+    fn('p239u/key', ['scoreboard players operation #ub bm.rng = @s bm.xvub',
+                     'execute if score #ub bm.rng matches 1..3 if score @s bm.xvsz matches 1 run scoreboard players add #ub bm.rng 3'])
     fn('p239u/on', ['execute as @e[type=minecraft:item_display,tag=bm.xvu] if score @s bm.pid = #me bm.pid run tag @s add bm.xvusel',
                     'function bm:p239u/swap',
                     'execute unless entity @e[type=minecraft:item_display,tag=bm.xvusel] run function bm:p239u/raise',
@@ -232,7 +238,8 @@ def _unbound(G):
      fn('p239/size_big', ['tag @s add bm.xvbig'] + CS.resize('bm.xvhit', *UNB_HIT, scale=UNB_HOST))
      fn('p239/size_small', ['tag @s remove bm.xvbig'] + CS.resize('bm.xvhit', *Sovereign.HIT, scale=Sovereign.SCALE))
      fn('p239/box_fit', ['execute if entity @s[tag=bm.xvbig] run function bm:p239/size_big'])
-     G.FUNCS['p239u/on'].insert(0, 'execute unless entity @s[tag=bm.xvbig] run function bm:p239/size_big')
+     G.FUNCS['p239u/on'][0:0] = ['execute if score #ub bm.rng matches 1..3 unless entity @s[tag=bm.xvbig] run function bm:p239/size_big',
+                                    'execute if score #ub bm.rng matches 4..6 if entity @s[tag=bm.xvbig] run function bm:p239/size_small']
     fn('p239u/off', ['execute as @e[type=minecraft:item_display,tag=bm.xvu] if score @s bm.pid = #me bm.pid run kill @s',
                      'execute as @e[type=minecraft:item_display,tag=bm.xvsel] run data modify entity @s view_range set value 1.6f',
                      'particle minecraft:sculk_soul ~ ~4 ~ 2 3 2 0.05 60'] + (['function bm:p239/size_small'] if rkflag.ON else []))
@@ -246,4 +253,11 @@ def _unbound(G):
        [f'execute if score @s bm.xvub matches {i} run return run ' + title('@s', 'actionbar', [T('The Bound Sovereign: ', COL, bold=True), T(line, '#ff9a9a')])
         for i, line in ((1, '"...as I was, then." (Armored)'), (2, '"As you broke me." (Broken)'), (3, '"As I truly was." (True)'),
                         (0, '"Bound. As you will." (its chains draw it small again)'))])
+    G.FUNCS['load'][-1:-1] = ['scoreboard objectives add bm.xvsz dummy']
+    G.OBJECTIVES += ['bm.xvsz']
+    fn('p239/unb/size', ['execute unless score @s bm.xvub matches 1..3 run return run ' + title('@s', 'actionbar', [T('The Bound Sovereign: ', COL, bold=True), T('"Bound, I am the size you see. Unbind me first - then choose."', '#ff9a9a')]),
+                         'execute if score @s bm.xvsz matches 1 run return run function bm:p239/unb/vast', 'scoreboard players set @s bm.xvsz 1',
+                         title('@s', 'actionbar', [T('The Bound Sovereign: ', COL, bold=True), T('"Then I will walk at your side, and not over you." (Companion size)', '#ff9a9a')])])
+    fn('p239/unb/vast', ['scoreboard players set @s bm.xvsz 0',
+                         title('@s', 'actionbar', [T('The Bound Sovereign: ', COL, bold=True), T('"Stand back." (Full size)', '#ff9a9a')])])
     G.FUNCS['admin/uninstall'][0:0] = ['kill @e[tag=bm.xvu]']

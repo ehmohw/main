@@ -198,7 +198,8 @@ def _size(f, full):
     import phase242 as P242
     if full: return P242.SCALE[f]
     comp = getattr(VA, 'COMPANION_SCALE', {})
-    return comp.get(f, P242.SCALE[f] * {'warframe': 0.29, 'hivelink': 0.35, 'starfire': 0.32}[f])
+    # (3.5t: 0.7 of that - at a companion's size its forms still stood three and a half blocks tall; about two and a half now)
+    return 0.7 * comp.get(f, P242.SCALE[f] * {'warframe': 0.29, 'hivelink': 0.35, 'starfire': 0.32}[f])
 
 
 def _forms(G):

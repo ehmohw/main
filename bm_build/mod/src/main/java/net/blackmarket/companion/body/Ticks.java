@@ -54,6 +54,16 @@ public final class Ticks {
 	static final int M = 0, C = 1, T = 2, SIT = 3, PL = 4;
 	static final int SB = 0, RESET = 1, OP = 2, TAG = 3, OTAG = 4, FN = 5, RET = 6, RETFN = 7, STAG = 8, SGET = 9, RAW = 10, RAWR = 11, PROG = 12, EACH = 13;
 	static List<Group> groups = List.of();
+	static Map<String, Prog> all = Map.of();
+
+	/** 3.5t: one of the compiled programs, run now as p, at them (a menu's button: ui/Ui.press). False if there's none by that name. */
+	public static boolean program(String id, ServerPlayer p) {
+		Prog g = all.get(id);
+		if (g == null || srv == null) return false;
+		run(g.lines, p, srv.getFunctions().getGameLoopSender().withEntity(p).withLevel((net.minecraft.server.level.ServerLevel) p.level()).withPosition(p.position()).withRotation(p.getRotationVector()));
+		return true;
+	}
+
 	static final ScoreHolder FTR = ScoreHolder.forNameOnly("#ftr");
 
 	static ScoreHolder holder(JsonElement e) {
@@ -144,6 +154,7 @@ public final class Ticks {
 				Map<String, Prog> progs = new HashMap<>();
 				for (var e : root.getAsJsonObject("progs").entrySet()) { Prog p = new Prog(); p.id = e.getKey(); p.pack = fn(s, p.id, "the pack's own"); progs.put(p.id, p); }
 				for (var e : root.getAsJsonObject("progs").entrySet()) progs.get(e.getKey()).lines = compile(s, e.getValue().getAsJsonArray(), progs, e.getKey());
+				all = progs;
 				for (JsonElement el : root.getAsJsonArray("groups")) {
 					JsonObject o = el.getAsJsonObject();
 					Group g = new Group();
