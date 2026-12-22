@@ -36,6 +36,7 @@ public final class Ui {
 			s.execute(() -> {
 				try {
 					String op = msg.tag().getStringOr("op", "");
+					if (Boolean.getBoolean("bmcompanion.debug")) org.slf4j.LoggerFactory.getLogger("bmcompanion").info("[ui] {}", msg.tag());
 					if (op.equals("key_pack")) {      // (3.2j: the Rat Pack's key - what using the Pack does, if it's with you)
 						if (Pack.carries(p)) run(s, p, "", "function bm:p179/w/use");
 						else p.sendOverlayMessage(net.minecraft.network.chat.Component.literal("You need your Rat Pack with you."));
@@ -74,6 +75,7 @@ public final class Ui {
 			try {
 				int code = Integer.parseInt(m.group(3));
 				// 3.5r: p282 "A FULL HOUSE" swap button 7074 = send The Gem of Chaos home, then let p282/act call the pending follower!
+				if (code == 3352) { Dex.open(s, p); return; }                    // (3.5x: the wheel's Gallery: the Follower Dex, in place of the pack's list and its figures)
 				if (net.blackmarket.companion.life.Hearts.action(p, code)) return;
 				if (code == 7074) {
 					net.blackmarket.companion.life.ChaosGem.dismissAllFor(p);

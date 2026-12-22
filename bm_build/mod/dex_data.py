@@ -1,0 +1,35 @@
+"""3.5x: THE FOLLOWER DEX - each follower standing still, for the mod's own 3D gallery (client menu/DexScreen). Their whole models are read from the
+pack's gallery figures (phase220: p220/f/<who>_m, one display a part, all about one point, fitted to 1.4 blocks); the words are
+mod/design/dex.txt's, the hints phase220.HINT's. -> gen/assets/bmcompanion/dex.json"""
+import json, os, re, sys
+sys.path.insert(0, '.')
+FN = 'out_p2/BlackMarket_DP/data/bm/function/p220/f/'
+OUT = 'mod/gen/assets/bmcompanion/dex.json'
+N = lambda s: [round(float(x.rstrip('fd')), 4) for x in s.split(',')]
+HINT_CHAOS = 'Something is drawn on the other side of the page. Bring a Cracked Prism to a Dread Night.'
+
+
+def main():
+    import phase220
+    crew = json.load(open('mod/gen_main/data/bmcompanion/crew.json'))['crew']
+    words = {l.split(' | ')[0]: l.rstrip('\n').split(' | ')[1:] for l in open('mod/design/dex.txt', encoding='utf8') if ' | ' in l and l[0] != '#'}
+    out = []
+    for c in crew:
+        k, parts = c['key'], []
+        if k == 'chaos': parts = [dict(m='bm:cx_figurine', t=[0, 0.7, 0], l=[0, 0, 0, 1], s=[1, 1, 1], r=[0, 0, 0, 1], d='fixed')]
+        else:
+            for l in open(f'{FN}{k}_m.mcfunction'):
+                if not l.startswith('summon minecraft:item_display') or 'transformation:' not in l: continue
+                m = re.search(r'item_model":"([^"]+)"', l)
+                if not m: continue
+                g = lambda n: N(re.search(n + r':\[([^\]]*)\]', l)[1])
+                parts.append(dict(m=m[1], t=g('translation'), l=g('left_rotation'), s=g('scale'), r=g('right_rotation'), d=(re.search(r'item_display:"(\w+)"', l) or [0, 'none'])[1]))
+        assert parts, k
+        out.append(dict(k=k, n=c['name'], c=c['color'], kind=words[k][0], e=words[k][1], h=phase220.HINT.get(k, HINT_CHAOS), p=parts))
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    json.dump(out, open(OUT, 'w', encoding='utf8'), separators=(',', ':'), ensure_ascii=False)
+    print(f'dex: {len(out)} followers, {sum(len(x["p"]) for x in out)} parts, {os.path.getsize(OUT) // 1024} KB')
+
+
+if __name__ == '__main__':
+    main()

@@ -66,6 +66,19 @@ public final class FollowerPreview {
 		return true;
 	}
 
+	/** (3.5x, DexScreen) a model of its own - displays that aren't in the world, all about one point - `tall` blocks filling the box, its middle at `lift` */
+	public static void still(GuiGraphicsExtractor g, List<Entity> model, int x0, int y0, int x1, int y1, float turn, float lift, float tall) {
+		if (model.isEmpty()) return;
+		EntityRenderDispatcher d = Minecraft.getInstance().getEntityRenderDispatcher();
+		List<Part> parts = new ArrayList<>();
+		for (Entity e : model) try { parts.add(new Part(d.extractEntity(e, 1f), 0, 0, 0)); } catch (RuntimeException ignored) {}          // (never a broken menu)
+		if (parts.isEmpty()) return;
+		float scale = Math.min((y1 - y0) / tall, (x1 - x0) / (tall * 0.95f));
+		Quaternionf rot = new Quaternionf().rotateZ((float) Math.PI).rotateX((float) Math.toRadians(-8)).rotateY((float) Math.toRadians(180 + turn));
+		ScreenRectangle sc = new ScreenRectangle(x0, y0, x1 - x0, y1 - y0);
+		((GuiStateAccess) g).bm$state().addPicturesInPictureState(new State(parts, rot, lift, x0, y0, x1, y1, scale, sc, PictureInPictureRenderState.getBounds(x0, y0, x1, y1, sc)));
+	}
+
 	public static final class Renderer extends PictureInPictureRenderer<State> {
 		private final EntityRenderDispatcher dispatcher;
 		public Renderer(EntityRenderDispatcher d) { this.dispatcher = d; }

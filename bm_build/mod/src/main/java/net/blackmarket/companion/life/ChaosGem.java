@@ -369,7 +369,7 @@ public final class ChaosGem {
 	}
 
 	/** earned, on the Rat Pack, or its Reliquary in hand */
-	static boolean owns(ServerPlayer p) {
+	public static boolean owns(ServerPlayer p) {
 		MinecraftServer s = p.level().getServer();
 		return s != null && (score(s, p, "bm.cx_own") >= 1 || onWheel(p) || hasItem(p, "chaos_prism"));
 	}
@@ -574,7 +574,7 @@ public final class ChaosGem {
 				.append(Component.literal("Black Market").withStyle(st -> st.withColor(0xAA00AA).withBold(true)))
 				.append(Component.literal("] ").withStyle(st -> st.withColor(0x555555)))
 				.append(Component.literal("✦ The Gem of Chaos ✦ ").withStyle(st -> st.withColor(COLOR).withBold(true)))
-				.append(Component.literal("stabilizes into the The Fractured Reliquary! Hold it in your offhand with your Rat Pack to add it to your Partner Wheel. (Its Raid Contract is now sold by The Recruiter in the Heist Den.)").withStyle(st -> st.withColor(0xE8D8F8))));
+				.append(Component.literal("stabilizes into The Fractured Reliquary! Hold it in your offhand with your Rat Pack to add it to your Partner Wheel. (Its Raid Contract is now sold by The Recruiter in the Heist Den.)").withStyle(st -> st.withColor(0xE8D8F8))));
 		}
 	}
 

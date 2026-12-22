@@ -62,6 +62,7 @@ _ver = _re.search(r"VERSION2 = 'v([^']+)'", open(root + '/gen_dp.py').read()).gr
 if os.environ.get('BM_NO_MOD') != '1':
     _sp.run([__import__('sys').executable, root + '/mod/menu_data.py'], check=True)    # (3.2i: the mod's menus read the build's data - fresh, before the jar)
     _sp.run([__import__("sys").executable, root + "/mod/shape_data.py"], check=True)    # (3.2j: the custom mobs' body shapes, for their hitboxes)
+    _sp.run([__import__("sys").executable, root + "/mod/dex_data.py"], check=True)    # (3.5x: the Follower Dex's models and words)
     _sp.run([__import__("sys").executable, root + "/mod/wear_data.py"], check=True)    # (3.2j: the 3D wings and tendrils the mod draws on players)
     _sp.run([__import__("sys").executable, root + "/mod/fit_data.py"], check=True)    # (3.2j: how the mod fits the structures to their ground)
     _j25 = '/usr/lib/jvm/java-25-openjdk-amd64'                # (the Fabric toolchain needs Java 25; the container's default is 21)

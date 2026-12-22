@@ -53,6 +53,7 @@ public final class Crew {
 	public record Info(String key, String name, int color, List<String[]> charge) {}
 
 	static final Map<String, Info> BY_TAG = new HashMap<>();
+	private static final List<Info> ORDER = new ArrayList<>();
 	static final double NEAR = 64;
 	static final int FOCUS_T = 20 * 20, RALLY_T = 30 * 20, HOLD_R = 10;
 
@@ -89,7 +90,9 @@ public final class Crew {
 				try { col = Integer.parseInt(e.get("color").getAsString().replace("#", ""), 16); } catch (Exception x) { col = 0xFFFFFF; }
 				List<String[]> ch = new ArrayList<>();
 				for (JsonElement c : e.getAsJsonArray("charge")) ch.add(new String[]{c.getAsJsonArray().get(0).getAsString(), c.getAsJsonArray().get(1).getAsString()});
-				BY_TAG.putIfAbsent(e.get("tag").getAsString(), new Info(e.get("key").getAsString(), e.get("name").getAsString(), col, ch));
+				Info in = new Info(e.get("key").getAsString(), e.get("name").getAsString(), col, ch);
+				ORDER.add(in);
+				BY_TAG.putIfAbsent(e.get("tag").getAsString().split(",")[0], in);          // (3.5x: the Frog's, Donado's and Pearlman's carry the pack's own extra tests: they were never found)
 			}
 		} catch (Exception e) {
 			org.slf4j.LoggerFactory.getLogger("bmcompanion").warn("Black Market: no crew data in the jar - no follower HUD", e);
@@ -103,6 +106,9 @@ public final class Crew {
 			if (e instanceof TamableAnimal && e.entityTags().contains(HELD) && !HOLD.containsKey(e.getUUID())) STRAYS.add(e.getUUID());
 		});
 	}
+
+	/** every follower there is, in the order of the Partner Wheel's register */
+	public static java.util.Collection<Info> everyone() { return ORDER; }
 
 	public static Info info(Entity e) {
 		for (String t : e.entityTags()) { Info i = BY_TAG.get(t); if (i != null) return i; }

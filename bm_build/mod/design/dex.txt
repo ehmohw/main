@@ -1,0 +1,66 @@
+# The Follower Dex: key | kind | entry. (Our own words; who they are and what they're for.)
+emma | Princess of the Underwater Kingdom | She has read everything twice and forgotten none of it. Heals whoever's beside her, and argues with whoever's in front of her. Somewhere under the bow is an axe the size of a door.
+celi | Lunar Elf | She came south for a fight and stayed for the company, and she'll deny the second part. Throws a spear better than most people throw a party.
+zib | Vorn, retired | He was built to follow one voice, and one day he stopped. He's been working out what he likes ever since. So far: hats.
+cecil | Wizard | A thousand years old, hooded, and extremely handsome, according to one source. His staff says very little. He listens to it more than he lets on.
+kw | Storm-alien | It took a thunderstorm to bring him down and a fight to make him stay. If the lamps flicker, he's in a good mood.
+leo | Royal Guard | He stands where the trouble is going to be. Few words, all of them useful. Has never once been late for a watch.
+demo | Fallen prince | He started out handing bread through a window, and it went badly wrong from there. He is trying to find the window again.
+apo | Serpent king | He lost a kingdom, then his temper, then everything else. What's left is large, dry-witted, and very careful with other people's homes.
+tul | Drowned knight | He went into the ice a deserter and came out a pirate. Excellent manners. Mind the drips.
+frog | Frog with a moustache | Works for a Medallion and never says what he did before. The moustache is real. Nobody has had the nerve to check.
+don | Donadian | Found in a cage on a Mothership and has been making up for it ever since. Give him a sword; he knows what to do.
+pearl | Salespenguin | He'll sell you anything but the globe round his neck. Read the fine print. He'd want you to.
+wil | A very old king's grandson | He's been asleep a long time and is catching up on all the walks he missed.
+fishy | Gentleman | A goldfish of great learning in a walking bowl. Curator, tea-drinker, friend to all. Please don't tap the glass.
+dennis | Miner | If there's something under the floor, he already knows. If there isn't, he'll put something there.
+pistachio | Palace ghost | He doesn't remember his own name's story, but he remembers where everything goes. The hat has opinions of its own.
+omega | Ghost king | He ruled well, died badly, and has been thinking it over. Frightening to meet at night. Lovely to have at dinner.
+ashur | Fire sage | She grew up alone on an island and imagined herself some friends, and they turned up. Warm hands. Do not splash.
+chef | Chef | No one near him goes hungry. No one near him holds a knife wrongly, either, not twice.
+neighbor | Musician | He heard your song through the wall and came round to join in. Every room is better for him.
+ava | Queen, and Emma's mother | She lit a lamp each night for people she'd never met. It turns out that some of them were looking for it.
+pearlq | Queen, formerly a sailor | She wears the crown like a borrowed hat and runs the kingdom like a good ship. Will hug you. Will not ask first.
+bloo | Beast of the Wildwood | Horns, wings, a great many teeth, and he checks where he puts his feet in case something small lives there.
+stalker | Hound of the Dread | It used to hunt people who walked at night. Now it walks with one, and everything else hunts somewhere else.
+lantern | Arachno-Lantern | Eight legs and a candle. It was the worst thing in the forest. It just wanted somewhere to sit and glow.
+bender | Dog | A thief, a gentleman and an ambassador. He sleeps folded in half. He's never been wrong about a person.
+bones | Guardian shark | He once fought something ten times his size and won. He'd like you to throw the ball now.
+capshun | Narrator | He says what's happening while it happens, whether or not that helps. Made of paper. Made for stories.
+kettle | The first Buddie | Somebody wished for a friend to play with. This is him. If you can't see him, he's standing sideways.
+rufus | Mercenary | The contract says he fights for coins. The contract doesn't say why he keeps coming back when they run out.
+henry | Cat | The house was his before you lived in it. He's decided you may stay.
+nia | Cat | You'll hear the bell first, then something will fall over, and then there'll be a cat in your lap.
+gem | A piece of the Ethereal Gem | It can make anything that somebody has truly imagined. It mostly makes ducks. It has never said a word, and it's very funny.
+batty | Buddie, reformed villain | He practised his evil laugh for years. It comes out as a squeak. He's kept it.
+eggbert | Buddie, reformed villain | A mastermind in a shell. Every plan has a fatal flaw, and it's usually breakfast.
+count | Buddie, reformed villain | He says he'll drink your blood. He'd honestly rather have juice. He's a stickler for capes.
+dragon | A child's drawing | Kettle drew him with nine teeth and a smile, and so that's how he is. The fire's in crayon.
+eraser | Living eraser | It rubs things out. Monsters, mostly. It's very sorry about your homework.
+cursor | Something off a screen | Point at a thing, and it goes there and clicks. Nobody's found the rest of the computer.
+inkblot | Spilt ink | Everyone who looks at it sees something different. It's flattered every time.
+speech | A caption box | It holds what people meant to say. It'll finish your sentence if you let it.
+lightbringer | Herald | Sent to carry a light to the world. Found the world rather nicer than he'd been told. Has stayed on.
+dryad | Mushroom dryad | Where she walks, things grow. Where she sits, lots of things grow, so do bring a chair you don't need back.
+sovereign | The Bound Sovereign | It was the first light, and then for a very long time it was the dark. It's learning about mornings.
+vexis | Vorn Admiral, unlinked | For an age it was a voice in ten thousand heads. Now there's just the one, and it's rather quiet, and it's rather nice.
+mireling | Small swamp thing | A seedling of something dreadful that nobody told it about. It would like to hold your finger.
+pxcecil | Cecil, 8-bit | All of the wizard in a sixteenth of the space. The knees still hurt. There are two pixels of them.
+pxleo | Leo, 8-bit | He says even less. He has only the one sprite for "concerned", and he uses it a lot.
+pxemma | Emma, 8-bit | Same memory, less storage. She's had to forget the tax laws, and she's never been happier.
+sky | The Sky Buddies | A sun, a moon and a star who came down to see what everybody was looking up from.
+keeper | Keeper of Bonds | Every friendship is a thread, and she has the basket. If somebody crosses your mind for no reason, that was her.
+ratking | King of the Rat Gang | He runs every deal in the Gutter from a very large chair. He's let you call him a friend. That's worth more than coins.
+glitch | An error | It isn't supposed to be here, and neither, it points out, are you. It saves you every five minutes.
+cake | Cake | It's walking about. It's got a candle. It knows what it looks like, and it's asking you to be cool about it.
+sapling | Golden sapling | It grows money, slowly, and only for people it likes. It likes being sung to.
+spawner | A small cage of fire | It used to make monsters. It's gone quiet and cosy, and it makes toast.
+cairn | Waystone | Travellers piled it up, one stone each, to say "this way". It's come to see how you got on.
+knight | Hollow Statue Knight | It stood guard so long that it forgot over what. It's picked you.
+mimic | Mimic | It's a chest. It's not a chest. It IS a chest, but it's got a tongue, and it's delighted to see you.
+ferro | Living lodestone | Things come to it: iron, nails, spoons, small arguments. It finds this very moving.
+rex | Atomic Rex | Sixty feet tall when it feels like it, and a lapdog when it doesn't. The breath is a feature.
+talus | Mossback | It had been asleep under a hill. It was the hill. It'll carry you if you hold on.
+trivyrn | Three-headed wyrm | One head's brave, one's clever, and one thinks it's a duck. They vote.
+gdoodle | Golden Doodle | A goose drawn in chalk by a rat who dreamed of gold. She's what happens when a drawing gets ideas about itself.
+chaos | The other side of the drawing | Something was drawn over the page that Creativity left. It breaks things, puts them back, and they're a little better. It won't discuss it.

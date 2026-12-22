@@ -97,6 +97,7 @@ public class BMCompanionClient implements ClientModInitializer {
 			if (kind.equals("warn")) { net.blackmarket.companion.boss.Warnings.update(t); return; }      // (3.2l: the hard bosses' hazards, drawn)
 			if (kind.equals("rift_preview")) { net.blackmarket.companion.body.RiftPreview.update(t); return; } // (3.5j: Pocket Rift hologram lock)
 			if (kind.equals("tradebank")) { net.blackmarket.companion.menu.TradeBank.update(t); return; }      // (3.2j: the trade screen's bank marks)
+			if (kind.equals("dex")) { if (Boolean.getBoolean("bmcompanion.debug")) org.slf4j.LoggerFactory.getLogger("bmcompanion").info("[ui] dex over {}", sc); ctx.client().gui.setScreen(new net.blackmarket.companion.menu.DexScreen(sc, t)); return; }      // (3.5x: the Follower Dex)
 			if (kind.equals("crew")) { net.blackmarket.companion.menu.CrewHud.update(t); return; }      // (3.2r: your followers, for the HUD)
 			if (sc instanceof net.blackmarket.companion.menu.PartnerWheel pw) {      // (3.2r: the wheel's partners)
 				if (kind.equals("partners")) pw.update(t); else if (kind.equals("close")) pw.noWheel();

@@ -1,0 +1,249 @@
+package net.blackmarket.companion.menu;
+
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import com.mojang.blaze3d.platform.InputConstants;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.input.KeyEvent;
+import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.FloatTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.util.FormattedCharSequence;
+import net.minecraft.util.ProblemReporter;
+import net.minecraft.world.entity.Display;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.level.storage.TagValueInput;
+
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * 3.5x: THE FOLLOWER DEX. Everyone there is, by number: their faces down the left, the one you've picked on the right - their real model, in the
+ * screen itself, turning (drag it round; scroll over it to come closer) - with what they are, what's written about them, and how the two of you
+ * are getting on. Someone you haven't met is a question mark and a hint where to look. Arrows or the wheel go from one to the next.
+ */
+public class DexScreen extends Screen {
+	record One(int no, String key, String name, int col, String kind, String entry, String hint, JsonArray parts) {}
+	private static List<One> all;
+	private final Map<String, CompoundTag> mine = new HashMap<>();
+	private final Map<String, List<Entity>> models = new HashMap<>();
+	private static int at, ids = -7_000_000; private static boolean metOnly;
+	private final Screen prev;
+	private int x0, y0, x1, y1, gx1, scroll; private float turn = 20, zoom = 1; private long last; private boolean dragging;
+	private static final int CELL = 24, COLS = 6;
+
+	public DexScreen(Screen prev, CompoundTag t) {
+		super(Component.literal("Follower Dex"));
+		this.prev = prev;
+		for (Tag x : t.getListOrEmpty("f")) if (x instanceof CompoundTag c) mine.put(c.getStringOr("k", ""), c);
+	}
+
+	private static List<One> all() {
+		if (all != null) return all;
+		List<One> l = new ArrayList<>();
+		try (var in = new InputStreamReader(DexScreen.class.getResourceAsStream("/assets/bmcompanion/dex.json"), StandardCharsets.UTF_8)) {
+			for (var e : JsonParser.parseReader(in).getAsJsonArray()) {
+				JsonObject o = e.getAsJsonObject();
+				l.add(new One(l.size() + 1, o.get("k").getAsString(), o.get("n").getAsString(), Integer.parseInt(o.get("c").getAsString().replace("#", ""), 16), o.get("kind").getAsString(), o.get("e").getAsString(), o.get("h").getAsString(), o.getAsJsonArray("p")));
+			}
+		} catch (Exception e) { org.slf4j.LoggerFactory.getLogger("bmcompanion").warn("the Follower Dex didn't read", e); }
+		return all = l;
+	}
+
+	private boolean met(One o) { CompoundTag c = mine.get(o.key); return c != null && c.getBooleanOr("met", false); }
+	private List<One> shown() { return metOnly ? all().stream().filter(this::met).toList() : all(); }
+	private One now() { List<One> l = shown(); return l.isEmpty() ? null : l.get(Math.clamp(at, 0, l.size() - 1)); }
+
+	@Override public boolean isPauseScreen() { return false; }
+
+	@Override
+	protected void init() {
+		int w = Math.min(width - 12, 440), h = Math.min(height - 12, 260);
+		x0 = (width - w) / 2; y0 = (height - h) / 2; x1 = x0 + w; y1 = y0 + h;
+		gx1 = x0 + 8 + COLS * CELL + 8;
+		keep();
+	}
+
+	private int rows() { return Math.max(1, (y1 - 10 - gridY()) / CELL); }
+	private int gridY() { return y0 + 34; }
+	private void keep() {                                                    // (the one picked stays in sight)
+		int r = Math.max(0, at) / COLS, n = (shown().size() + COLS - 1) / COLS;
+		scroll = Math.clamp(scroll, Math.max(0, r - rows() + 1), r);
+		scroll = Math.clamp(scroll, 0, Math.max(0, n - rows()));
+	}
+
+	private void pick(int i) {
+		int n = shown().size();
+		if (n == 0) return;
+		at = Math.floorMod(i, n); turn = 20; zoom = 1; keep();
+		minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.3f, 0.4f));
+	}
+
+	/** its model, made once: a display a part, never added to the world */
+	private List<Entity> model(One o) {
+		return models.computeIfAbsent(o.key, k -> {
+			List<Entity> out = new ArrayList<>();
+			var mc = Minecraft.getInstance();
+			if (mc.level == null || mc.player == null) return out;
+			for (var e : o.parts) {
+				JsonObject p = e.getAsJsonObject();
+				try {
+					CompoundTag t = new CompoundTag(), tr = new CompoundTag(), it = new CompoundTag(), co = new CompoundTag(), br = new CompoundTag();
+					tr.put("translation", floats(p.getAsJsonArray("t"))); tr.put("left_rotation", floats(p.getAsJsonArray("l"))); tr.put("scale", floats(p.getAsJsonArray("s"))); tr.put("right_rotation", floats(p.getAsJsonArray("r")));
+					co.putString("minecraft:item_model", p.get("m").getAsString());
+					it.putString("id", "minecraft:paper"); it.putInt("count", 1); it.put("components", co);
+					br.putInt("block", 15); br.putInt("sky", 15);
+					t.put("transformation", tr); t.put("item", it); t.put("brightness", br); t.putString("item_display", p.get("d").getAsString());
+					Display.ItemDisplay d = new Display.ItemDisplay(EntityTypes.ITEM_DISPLAY, mc.level);
+					d.setId(ids--);                                    // (never in the world, so it needs a number of its own: none, and the game crashes)
+					d.load(TagValueInput.create(ProblemReporter.DISCARDING, mc.level.registryAccess(), t));
+					d.setPos(mc.player.getX(), mc.player.getY(), mc.player.getZ());
+					d.tick();
+					out.add(d);
+				} catch (RuntimeException ex) { org.slf4j.LoggerFactory.getLogger("bmcompanion").warn("dex: {} {}", o.key, ex.toString()); }
+			}
+			return out;
+		});
+	}
+
+	private static ListTag floats(JsonArray a) { ListTag l = new ListTag(); for (var f : a) l.add(FloatTag.valueOf(f.getAsFloat())); return l; }
+
+	@Override
+	public void extractRenderState(GuiGraphicsExtractor g) {
+		super.extractRenderState(g);
+		int mx = g.mouseX(), my = g.mouseY();
+		Font f = font;
+		One o = now();
+		int col = o == null ? 0xB48CFF : met(o) ? o.col : 0x606068;
+		Pixel.window(g, x0, y0, x1, y1, 0x2A2433, 0x5A4C70, 0x1A1622);
+		// ---- the grid
+		long n = all().stream().filter(this::met).count();
+		g.text(f, Component.literal("FOLLOWER DEX").withStyle(s -> s.withBold(true)), x0 + 10, y0 + 8, 0xFFFFE08A, true);
+		g.text(f, Component.literal(n + " of " + all().size() + " met"), x0 + 10, y0 + 20, 0xFFB8AECB, false);
+		int bx = gx1 - 58;
+		boolean hb = mx >= bx && mx < bx + 50 && my >= y0 + 17 && my < y0 + 30;
+		Pixel.button(g, bx, y0 + 17, 50, 13, metOnly ? 0x7A5AC0 : 0x4A4060, hb, false);
+		String lb = metOnly ? "Met only" : "Everyone";
+		g.text(f, Component.literal(lb), bx + (50 - f.width(lb)) / 2, y0 + 20, 0xFFFFFFFF, false);
+		Pixel.well(g, x0 + 6, gridY() - 2, gx1, gridY() + rows() * CELL + 2, 0x15121B);
+		List<One> l = shown();
+		for (int r = 0; r < rows(); r++) for (int c = 0; c < COLS; c++) {
+			int i = (r + scroll) * COLS + c;
+			if (i >= l.size()) break;
+			One a = l.get(i); int cx = x0 + 9 + c * CELL, cy = gridY() + r * CELL; boolean sel = a == o, hov = mx >= cx && mx < cx + CELL - 2 && my >= cy && my < cy + CELL - 2, m = met(a);
+			Pixel.rect(g, cx, cy, cx + CELL - 2, cy + CELL - 2, sel ? 0xFFFFFFFF : hov ? 0xFFB8AECB : 0xFF000000);
+			Pixel.rect(g, cx + 1, cy + 1, cx + CELL - 3, cy + CELL - 3, m ? Pixel.opaque(Pixel.mul(a.col, 0.45)) : 0xFF25222C);
+			if (m) g.blit(GuiPipeline.TEXTURED, new BmMenus.Who(a.key, a.col).head(), cx + 1, cy + 1, 0, 0, 20, 20, 32, 32, 32, 32);
+			else g.text(f, Component.literal("?"), cx + 8, cy + 7, 0xFF6A6478, false);
+			if (m && mine.get(a.key).getBooleanOr("out", false)) Pixel.rect(g, cx + 17, cy + 2, cx + 20, cy + 5, 0xFF7AFF7A);
+			if (m && mine.get(a.key).getBooleanOr("kin", false)) g.text(f, Component.literal("♥"), cx + 1, cy + 12, 0xFFFF7AB8, true);
+			if (hov) g.setTooltipForNextFrame(f, Component.literal(String.format("#%02d ", a.no) + (m ? cap(a.name) : "???")), mx, my);
+		}
+		int pages = (l.size() + COLS - 1) / COLS;
+		if (pages > rows()) { int th = rows() * CELL, k = Math.max(12, th * rows() / pages), ky = gridY() + (th - k) * scroll / Math.max(1, pages - rows()); Pixel.rect(g, gx1 - 5, ky, gx1 - 2, ky + k, 0xFF7A6A98); }
+		if (o == null) { g.centeredText(f, Component.literal("Nobody yet. They're out there."), (gx1 + x1) / 2, (y0 + y1) / 2, 0xFFB8AECB); return; }
+		// ---- the one picked
+		boolean m = met(o); CompoundTag c = mine.getOrDefault(o.key, new CompoundTag());
+		int rx = gx1 + 6, rw = x1 - 8 - rx, mid = rx + Math.min(150, rw * 11 / 20), top = y0 + 30, mb = y1 - 72;
+		Pixel.rect(g, rx, y0 + 6, x1 - 8, y0 + 27, Pixel.opaque(Pixel.mul(col, 0.6)));
+		Pixel.rect(g, rx, y0 + 6, x1 - 8, y0 + 7, Pixel.opaque(Pixel.lift(col, 0.3)));
+		String no = String.format("#%02d", o.no);
+		g.text(f, Component.literal(no), rx + 5, y0 + 13, 0xFFFFFFFF, true);
+		g.text(f, Component.literal(m ? cap(o.name) : "???").withStyle(s -> s.withBold(true)), rx + 9 + f.width(no), y0 + 13, 0xFFFFFFFF, true);
+		if (m) { String k = o.kind; int kx = x1 - 12 - f.width(k); if (kx > rx + 22 + f.width(no) + f.width(Component.literal(cap(o.name)).withStyle(s -> s.withBold(true)))) g.text(f, Component.literal(k), kx, y0 + 13, 0xFFE8E0F4, false); }
+		Pixel.well(g, rx, top, mid, mb, m ? Pixel.mul(col, 0.22) : 0x15121B);
+		long t = System.currentTimeMillis();
+		if (!dragging && last != 0) turn += Math.min(100, t - last) * 0.02f;
+		last = t;
+		if (m) {
+			Pixel.rect(g, rx + 8, mb - 9, mid - 8, mb - 7, 0x50000000);
+			FollowerPreview.still(g, model(o), rx + 1, top + 1, mid - 1, mb - 1, turn, 0.72f, 1.62f / zoom);
+			if (mx >= rx && mx < mid && my >= top && my < mb && !dragging) { String tip = "drag · scroll"; g.text(f, Component.literal(tip), rx + 5, top + 4, 0x90FFFFFF, false); }
+		} else { var ps = g.pose(); ps.pushMatrix(); ps.translate((rx + mid) / 2f, (top + mb) / 2f - 24); ps.scale(6, 6); g.text(f, Component.literal("?"), -f.width("?") / 2, 0, 0xFF4A4458, false); ps.popMatrix(); }
+		// ---- how you two are
+		int sx = mid + 6, sy = top + 2, sw = x1 - 10 - sx;
+		if (m) {
+			int lv = c.getIntOr("lv", 0), mxl = c.getIntOr("max", 6);
+			sy = stat(g, sx, sy, sw, "Bond", c.getStringOr("bn", ""), 0xFFFF9CC8);
+			for (int i = 0; i < mxl; i++) { int hx = sx + i * Math.min(11, sw / mxl); g.text(f, Component.literal("♥"), hx, sy, i < lv ? 0xFFFF6FA8 : 0xFF4A3F50, false); }
+			sy += 11;
+			Pixel.rect(g, sx, sy, sx + sw, sy + 4, 0xFF000000); Pixel.rect(g, sx + 1, sy + 1, sx + 1 + Math.round((sw - 2) * c.getFloatOr("pr", 0)), sy + 3, lv >= mxl ? 0xFFFFCA38 : 0xFFFF6FA8); sy += 9;
+			int hon = c.getIntOr("hon", 0);
+			sy = stat(g, sx, sy, sw, "Honour", hon == 0 ? "-" : hon >= 3 ? "Champion" : "Rank " + "I".repeat(hon), 0xFFFFD040);
+			if (c.contains("days")) sy = stat(g, sx, sy, sw, "Together", c.getIntOr("days", 1) + (c.getIntOr("days", 1) == 1 ? " day" : " days"), 0xFFFFFFFF);
+			if (c.getIntOr("places", 0) > 0) sy = stat(g, sx, sy, sw, "Places seen", "" + c.getIntOr("places", 0), 0xFFFFFFFF);
+			if (c.getIntOr("wishes", 0) > 0) sy = stat(g, sx, sy, sw, "Wishes", "" + c.getIntOr("wishes", 0), 0xFFFFFFFF);
+			if (c.getIntOr("pets", 0) > 0) sy = stat(g, sx, sy, sw, "Pets", "" + c.getIntOr("pets", 0), 0xFFFFFFFF);
+			if (c.contains("fav")) { g.text(f, Component.literal("Loves"), sx, sy, 0xFF9A90AC, false); sy += 10; g.text(f, Component.translatable(BuiltInRegistries.ITEM.getValue(Identifier.parse(c.getStringOr("fav", "minecraft:apple"))).getDescriptionId()), sx, sy, 0xFFFFE066, false); sy += 11; }
+			if (c.getBooleanOr("out", false) && sy < mb - 10) g.text(f, Component.literal("● With you now"), sx, mb - 9, 0xFF7AFF7A, false);
+		} else {
+			g.text(f, Component.literal("Not met yet"), sx, sy, 0xFFB8AECB, false);
+		}
+		// ---- what's written
+		Pixel.well(g, rx, mb + 4, x1 - 8, y1 - 8, 0x15121B);
+		int ly = mb + 10;
+		for (FormattedCharSequence s : f.split(Component.literal(m ? o.entry : "A hint: " + o.hint), rw - 14)) { if (ly > y1 - 17) break; g.text(f, s, rx + 7, ly, m ? 0xFFEDE6F6 : 0xFFB8AECB, false); ly += 10; }
+	}
+
+	private int stat(GuiGraphicsExtractor g, int x, int y, int w, String k, String v, int col) {
+		g.text(font, Component.literal(k), x, y, 0xFF9A90AC, false);
+		g.text(font, Component.literal(v), x + w - font.width(v), y, col, false);
+		return y + 11;
+	}
+
+	private static String cap(String s) { return s.isEmpty() ? s : Character.toUpperCase(s.charAt(0)) + s.substring(1); }
+
+	private boolean overModel(double mx, double my) { return mx >= gx1 + 6 && my >= y0 + 30 && my < y1 - 72 && mx < x1; }
+
+	@Override
+	public boolean mouseClicked(MouseButtonEvent e, boolean dbl) {
+		double mx = e.x(), my = e.y();
+		if (mx >= gx1 - 58 && mx < gx1 - 8 && my >= y0 + 17 && my < y0 + 30) { One o = now(); metOnly = !metOnly; pick(Math.max(0, shown().indexOf(o))); return true; }
+		int c = (int) ((mx - x0 - 9) / CELL), r = (int) ((my - gridY()) / CELL), i = (r + scroll) * COLS + c;
+		if (mx >= x0 + 9 && c < COLS && my >= gridY() && r < rows() && i < shown().size()) { pick(i); return true; }
+		if (overModel(mx, my)) { dragging = true; return true; }
+		return super.mouseClicked(e, dbl);
+	}
+
+	@Override public boolean mouseDragged(MouseButtonEvent e, double dx, double dy) { if (dragging) { turn += (float) dx * 1.4f; return true; } return super.mouseDragged(e, dx, dy); }
+	@Override public boolean mouseReleased(MouseButtonEvent e) { dragging = false; return super.mouseReleased(e); }
+
+	@Override
+	public boolean mouseScrolled(double mx, double my, double sx, double sy) {
+		if (overModel(mx, my)) { zoom = Math.clamp(zoom + (float) sy * 0.12f, 0.7f, 2.2f); return true; }
+		int n = (shown().size() + COLS - 1) / COLS;
+		scroll = Math.clamp(scroll - (int) Math.signum(sy), 0, Math.max(0, n - rows()));
+		return true;
+	}
+
+	@Override
+	public boolean keyPressed(KeyEvent e) {
+		switch (e.key()) {
+			case InputConstants.KEY_LEFT, InputConstants.KEY_A -> pick(at - 1);
+			case InputConstants.KEY_RIGHT, InputConstants.KEY_D -> pick(at + 1);
+			case InputConstants.KEY_UP, InputConstants.KEY_W -> pick(at - COLS);
+			case InputConstants.KEY_DOWN, InputConstants.KEY_S -> pick(at + COLS);
+			default -> { return super.keyPressed(e); }
+		}
+		return true;
+	}
+
+	@Override public void onClose() { minecraft.gui.setScreen(prev); }
+}

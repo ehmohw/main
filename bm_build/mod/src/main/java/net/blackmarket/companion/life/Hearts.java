@@ -546,7 +546,9 @@ public final class Hearts {
 	/** 99600 + its place in the list opens its page; the rest act on the page that's open */
 	static final int CODE = 99600, YES = 99640, NOT_NOW = 99641, LET_GO = 99642;
 	private static List<String> keys() { return new ArrayList<>(ALL.keySet()); }
-	static int code(String key) { int i = keys().indexOf(key); return i < 0 ? -1 : CODE + i; }
+	/** (Dex) its favourite food, or null */
+	public static String favourite(String key) { H h = ALL.get(key); return h == null || h.fav.isEmpty() ? null : h.fav; }
+	public static int code(String key) { int i = keys().indexOf(key); return i < 0 ? -1 : CODE + i; }
 
 	/** a press of one of these (Ui, and a typed /trigger): true if it was */
 	public static boolean action(ServerPlayer p, int c) {
