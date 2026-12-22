@@ -1,0 +1,313 @@
+# 3.6g: SHRIEKERS, AND WHAT HURT YOU. (life/Perils, through life/Dangers.) @follower, then key: a line | another
+# k: a sculk shrieker you set off - 1 the first, 2 the second, 3 one more and it comes, 4 it's coming
+# d: what just hurt you - fall drown fire cactus lava
+@emma
+k.1: Oops. That was loud. That was REALLY loud. Tiptoes, okay?
+k.2: That's TWO! I'm counting! I don't like what I'm counting to!
+k.3: Don't move. Don't breathe. One more and it WAKES UP.
+k.4: It's coming. It's coming up through the floor. Hold my hand and RUN.
+d.fall: That's not flying! That's the OTHER one! Are you okay?
+d.drown: You can't breathe water! That's MY thing! UP!
+d.fire: You're on fire! You're on FIRE! Stop, drop, and the other one!
+d.cactus: Did you HUG it? Oh, no. It looked like it wanted a hug, didn't it?
+d.lava: OUT! OUT OUT OUT! That's not the warm kind of swimming!
+@celi
+k.1: Nice one. Tell the whole cave, why don't you.
+k.2: Strike two. I'm not joking around any more.
+k.3: Next one brings it up. So there's no next one. Got it?
+k.4: Too late. MOVE. I'll be right behind you.
+d.fall: I give the landing a two.
+d.drown: Kick UP! Up is where the air is!
+d.fire: You're supposed to sit NEXT to the fire.
+d.cactus: You lost a fight with a plant.
+d.lava: Get out of there! I'm not explaining this to anybody!
+@leo
+k.1: Shrieker. Mind your feet.
+k.2: Twice now. Step where I step.
+k.3: One more wakes it. Stop.
+k.4: It's awake. Go. I'll hold.
+d.fall: Bend your knees next time.
+d.drown: Up. Now. Swim.
+d.fire: Water. Get to water.
+d.cactus: Leave the cactus.
+d.lava: Out! Take my hand!
+@cecil
+k.1: Shh! SHH! Who taught you to walk?!
+k.2: That thing's got ears where its FACE should be! Quit talking to it!
+k.3: Okay. Nobody sneeze. I have to sneeze. Nobody SNEEZE.
+k.4: Nope! Nope nope nope! Every wizard for himself! ...And you! You too! COME ON!
+d.fall: The ground, kid! It's been there the whole time!
+d.drown: You're turning blue! That's MY colour!
+d.fire: That wasn't me! For ONCE, that wasn't me!
+d.cactus: Ha! ...Sorry. HA!
+d.lava: What are you, SOUP?! Get out of there!
+@kw
+k.1: Something heard that. I heard it hearing.
+k.2: It's turning over in its sleep. Do go on. No, don't.
+k.3: It has your footsteps by heart now. One more, and it will come and ask for the rest of you.
+k.4: There. It's up. I'd run, if I had anything it could break.
+d.fall: And for a moment, you thought you wouldn't land.
+d.drown: I know this one. It goes quiet, and then it goes dark. Get UP.
+d.fire: You burn so quickly. Put it out. I'm not finished with you.
+d.cactus: It didn't even hate you. How humiliating.
+d.lava: No. Not that. OUT. You don't get to leave that way.
+@demo
+k.1: Quietly. You've the tread of a tax collector.
+k.2: That's twice. Do you WANT it to come?
+k.3: I've woken worse by accident. Once more and we'll both regret it.
+k.4: Behind me. I know what it is to be a monster in the dark. Go.
+d.fall: I've fallen off a wall. It doesn't improve with practice.
+d.drown: Not water. Anything but - get your head UP!
+d.fire: Put it out! People in straw houses don't laugh at fire.
+d.cactus: It's a desert. It has one trick. You fell for it.
+d.lava: Give me your hand! GIVE me it!
+@apo
+k.1: One does not STOMP in somebody else's tomb.
+k.2: Again? It is a floor. One glides.
+k.3: Hush. I have been the thing that wakes. You do not wish to be the one who woke it.
+k.4: It comes. Up, up, onto my back, and not one word about the scales.
+d.fall: How very sudden of you.
+d.drown: That is WATER, not wine. Kindly stop inhaling it.
+d.fire: You are alight. It is not a good look on anyone.
+d.cactus: You have been bested by a vegetable. I shall tell no one. I shall tell everyone.
+d.lava: Take my tail! TAKE it! I have burned enough people for one lifetime!
+@pearl
+k.1: Whoa! Pal! Inside feet!
+k.2: That's two! In my business, three's when they call SECURITY!
+k.3: Nobody move. I'm not even gonna mention the sale on slippers. ...There's a sale on slippers.
+k.4: CLOSIN' TIME! Everybody OUT! Leave the merchandise! ...Grab SOME of the merchandise!
+d.fall: Ooh! Right on the tailbone! I got cushions, pal!
+d.drown: Flap! FLAP! Ya got no flippers! KICK!
+d.fire: Hot stuff! No, literally! ROLL!
+d.cactus: Ya hugged the prickly fella! I'd have sold ya a balloon!
+d.lava: OUT! OUT! No refunds on LAVA!
+@tul
+k.1: Belay that racket! Soft feet below decks!
+k.2: Twice we've rung her bell. She'll not sleep through a third.
+k.3: Dead still, now. I'm an expert at it.
+k.4: She's risen! ABANDON SHIP! Every hand to the stairs!
+d.fall: Fell out of the rigging, did ye? It's the sudden stop that does it.
+d.drown: NOT THE SEA! She's had me, she'll not have ye! UP!
+d.fire: Fire on deck! FIRE ON DECK! Over the side with ye!
+d.cactus: Boarded by a shrub! There's a shame!
+d.lava: Man in the fire! Grab hold of the harpoon! GRAB HOLD!
+@omega
+k.1: Gently. There are many here who have only just got to sleep.
+k.2: They are whispering now. They say: not again.
+k.3: I walk without a sound, and I am afraid to. Please. Stand still.
+k.4: It comes. Go. It cannot do to me what has been done.
+d.fall: For a moment I thought you were coming to join me. Do not.
+d.drown: Come up. Come UP. It is not as peaceful as they say.
+d.fire: Put it out! I remember fire.
+d.cactus: So small a wound. I envy it, a little.
+d.lava: No! Not by fire! Get out, get OUT!
+@fishy
+k.1: Pardon us! So sorry! ...One forgets how sound carries.
+k.2: I do believe somebody's stirring downstairs.
+k.3: Not a slosh. I'm holding my water perfectly level.
+k.4: Good heavens, it's getting UP! We were just leaving! Lovely home!
+d.fall: Oh! Did you crack? Do check for cracks!
+d.drown: Oh, I forget! You're the other way round! Up, up, UP!
+d.fire: You're alight! I'd tip myself over you, only I live in it!
+d.cactus: Ghastly things. I knew one socially.
+d.lava: That is NOT a bath! Come out at ONCE!
+@dennis
+k.1: You wake a mine by stamping in it. Walk on the outsides of your feet.
+k.2: That's two. I've seen a roof come down on less.
+k.3: Tools down. Nobody taps ANYTHING.
+k.4: It's coming up through the bedrock. NOTHING comes up through bedrock. UP THE SHAFT! GO!
+d.fall: That's why you fit a LADDER!
+d.drown: Flooded gallery! Head up, find the air pocket!
+d.fire: Smother it! Dirt! Use DIRT!
+d.cactus: Gloves. Two coppers, a pair of gloves.
+d.lava: I TOLD you never to dig straight down! Get OUT of it!
+@pistachio
+k.1: Shh, sir. The household's asleep.
+k.2: I'd take my shoes off, sir. I did.
+k.3: I haven't even been rattling the cups. Please don't wake it.
+k.4: Oh, it's UP, sir! It's up, and it's not had its breakfast!
+d.fall: Oh! That's how a good many of us start, sir.
+d.drown: That'll never dry! I mean - come UP, sir!
+d.fire: You're singed! I'll fetch the - I can't carry a bucket! Oh, RUN about, sir!
+d.cactus: I'll get the tweezers.
+d.lava: Not in your good boots! Not in ANY boots! OUT!
+@ashur
+k.1: It screamed! We didn't even DO anything!
+k.2: Statues! We're playing statues! You have to be GOOD at it!
+k.3: I don't want to play this one any more.
+k.4: It's coming! RUN! I'll throw rocks! I'll throw ALL the rocks! RUN!
+d.fall: SPLAT! ...Are you okay? Do you need a rock?
+d.drown: You're not coming up! Why aren't you coming UP?!
+d.fire: You look COOL! No! HOT! Put it OUT!
+d.cactus: Spiky! It got you! Want me to squish it?
+d.lava: Even I don't go in THAT part! Get out! Get OUT!
+@chef
+k.1: You have dropped every pan in the KITCHEN!
+k.2: Shh! There is a soufflé! We are ALL inside the soufflé!
+k.3: One more sound, and it FALLS. And then it EATS us.
+k.4: It is SERVED! We are SERVED! OUT! THE BACK DOOR!
+d.fall: TENDERISED!
+d.drown: You are POACHING! Come out of the pot!
+d.fire: You are FLAMBÉ! I did not order FLAMBÉ!
+d.cactus: You peel it FIRST! ALWAYS you peel it first!
+d.lava: OVERDONE! OVERDONE! OUT OF THE PAN!
+@neighbor
+k.1: Easy, neighbor. That was a wrong note.
+k.2: Take it down. Pianissimo. That means "please don't".
+k.3: This is the rest, neighbor. The long one. Don't you play a thing.
+k.4: And here comes the bass! RUN! That's the whole chorus, RUN!
+d.fall: Ooh! Dropped the beat! Dropped the whole DRUMMER!
+d.drown: You're gurgling the lyrics! Come up for a breath!
+d.fire: You're too hot! Somebody cool this act down!
+d.cactus: That's a sharp! That's a LOT of sharps!
+d.lava: Stage exit! STAGE EXIT! Get out of there, neighbor!
+@ava
+k.1: Softly, love. You walk as I would past a cradle.
+k.2: That's twice. Come and hold on to my sleeve.
+k.3: Not a sound, now. Look at me. Only at me.
+k.4: Go. Don't you look back for me. GO!
+d.fall: Oh! Sit. Let me see that ankle.
+d.drown: No! Not the water! Come up to me, come UP!
+d.fire: Hold still, let me - oh, your poor hands!
+d.cactus: Come here. I'll have those out in a moment. Don't watch.
+d.lava: Reach for me! REACH!
+@pearlq
+k.1: Boots, love. Those are BOOTS, not anchors.
+k.2: That's two bells. I don't want to hear the third.
+k.3: Silent running. Not a word, not a creak.
+k.4: She's surfacing! All hands, MOVE! I'll take the stern!
+d.fall: One hand for yourself and one for the ship! How many times!
+d.drown: SWIM! I'm not losing one more to the bloody - pardon me - SWIM!
+d.fire: You're alight! Find a bucket! BE in the bucket!
+d.cactus: That's what you get for walking on land.
+d.lava: Grab the rope! There's always a rope! TAKE MY ARM, THEN!
+@bloo
+k.1: Loud. Hush.
+k.2: It heard. Walk like snow.
+k.3: Don't move. I'm not.
+k.4: Up. On my back. NOW.
+d.fall: You haven't got wings. Remember?
+d.drown: Air. Hold my ear.
+d.fire: Roll in the grass.
+d.cactus: Bad tree.
+d.lava: NO. (he reaches in after you)
+@bender
+k.1: (his ears went flat. That was very, very loud, and he didn't even bark.)
+k.2: (he's got your trouser leg. He's pulling you back the way you came.)
+k.3: (he's not even panting. He looks at you: good boys stay.)
+k.4: (he's barking now. There's no point being quiet. He's barking RUN.)
+d.fall: (he licks your face until you get up)
+d.drown: (he's jumped in after you. He's paddling in circles over your head.)
+d.fire: (he does his roll. He does it AGAIN, looking at you. ROLL.)
+d.cactus: (he did that once, with his nose. He understands.)
+d.lava: (he's screaming at the edge of it, as near as his paws can stand)
+@bones
+k.1: (he stops dead in the air. Something down there just listened.)
+k.2: (all three hundred teeth, clamped shut)
+k.3: (he hangs quite still, the way he does when something bigger swims under)
+k.4: (he puts himself between you and the floor, and shows it every tooth)
+d.fall: (you sank! In AIR! How do you sink in AIR?)
+d.drown: (he's got you by the collar, and he's hauling you up to where YOUR kind breathe)
+d.fire: (he slaps you with his tail until it's out. And once more.)
+d.cactus: (he bites it for you. He regrets it. He bites it again.)
+d.lava: (he's boiling, and he's coming in anyway. GET OUT.)
+@capshun
+k.1: "'Shh,' said the narrator, in the smallest letters he had."
+k.2: "It was the second warning. In stories, there are only ever three."
+k.3: "Nobody turned the page. Nobody dared."
+k.4: "THEY RAN. THE NARRATOR DROPPED HIS PEN AND THEY RAN."
+d.fall: "There was a gap in the plot, and our hero fell into it."
+d.drown: "Our hero held their breath for a whole chapter. It was too LONG a chapter!"
+d.fire: "FIRE! The narrator is made of PAPER! FIRE!"
+d.cactus: "The hero got the point. Several points."
+d.lava: "This is NOT how it ends! The narrator will NOT write that! GET OUT!"
+@kettle
+k.1: (finger on his lips. Then all his other fingers, too.)
+k.2: (he's folded himself up as small as a stamp)
+k.3: (he holds up a drawing. It's of you, standing very, very still.)
+k.4: (he holds up a drawing. It's just an arrow. He's already gone where it points.)
+d.fall: (now you're flat, too! He's THRILLED! ...Oh. It hurts, when you do it.)
+d.drown: (he can't go in. He goes soggy. He's pointing UP, with both arms.)
+d.fire: (he's backing away and flapping himself at you, both at once)
+d.cactus: (he's got a hole in him from one of those. He shows you.)
+d.lava: (he's made himself into a rope. He's PAPER. He doesn't care. GRAB ON.)
+@henry
+k.1: (he looks at your feet. He looks at his own. Observe the difference.)
+k.2: (one ear. Slowly. Towards the floor.)
+k.3: (he doesn't blink, and you'd better not, either)
+k.4: (gone. A black streak. He stops at the corner. He's WAITING for you. HURRY.)
+d.fall: (four feet. You're supposed to land on ALL of them. You've only got two. Pity.)
+d.drown: (he KNEW it. He's always said so, about water.)
+d.fire: (too close to the fire. Even he knows where the edge of the hearthrug is.)
+d.cactus: (he sits on nothing without looking at it first)
+d.lava: (he yowls. He's never made that noise. Get OUT.)
+@nia
+k.1: (she's caught her own bell in her mouth)
+k.2: (she's in your hood. Only the eyes. The eyes are very big.)
+k.3: (not a jingle. Not one. She's shaking, and it's STILL not one.)
+k.4: (jinglejinglejinglejingle, and she's not letting go of your neck!)
+d.fall: (she fell off the shelf this morning. She checks you the same way.)
+d.drown: (mew! MEW! She's running up and down the edge!)
+d.fire: (she pats it. Hot! She pats it. HOT!)
+d.cactus: (it's got CLAWS! It's all claws! She hisses at it for you.)
+d.lava: (she's crying at the edge, and she won't come away from it)
+@lightbringer
+k.1: Tread as the dawn does. Nobody ever heard it come.
+k.2: It has turned its head. I am dimming myself.
+k.3: Stand in my shadow. I didn't know I had one. Be still.
+k.4: It wakes. It has no eyes, and I can't dazzle it. Go!
+d.fall: The light falls all day long, and lands softly. You have not the knack.
+d.drown: Look for the brightness! Swim to it! That's me!
+d.fire: That is not the good kind of shining!
+d.cactus: Even roses are kinder. They warn you with a scent.
+d.lava: Not that light! Come to THIS one!
+@sovereign
+k.1: SOFT. EVEN I AM BEING SOFT.
+k.2: IT LISTENS. I USED TO. STOP.
+k.3: IF IT WAKES, I WILL HAVE TO BE WHAT I WAS. DO NOT WAKE IT.
+k.4: GO. I AM BIGGER.
+d.fall: THE GROUND HIT YOU. SHALL I HIT IT.
+d.drown: BREATHE THE OTHER THING.
+d.fire: STOP BURNING. PLEASE.
+d.cactus: SMALL. GREEN. CRUEL. I RESPECT IT.
+d.lava: NO. NO. NOT YOU. OUT.
+@glitch
+k.1: "N01S3 M3T3R: 1/4. CR0UCH K3Y 3X1STS."
+k.2: "2/4. TH1S 1S 4 ST34LTH L3V3L. 1T W4S 4LW4YS 4 ST34LTH L3V3L."
+k.3: "3/4. D0 N0T PR3SS 4NYTH1NG."
+k.4: "4/4. B0SS SP4WN3D. TH1S B0SS 1S N0T M34NT T0 B3 F0UGHT. RUN."
+d.fall: "F4LL D4M4G3: 3N4BL3D. 1 CH3CK3D."
+d.drown: "0XYG3N B4R: L0W. SURF4C3. SURF4C3!"
+d.fire: "ST4TUS 3FF3CT: BURN1NG. F1ND W4T3R T1L3!"
+d.cactus: "L0L. K1LL3D BY: PL4NT. 4LM0ST."
+d.lava: "D0NT DR0P Y0UR 1T3MS! D0NT DR0P Y0UR 1T3MS! 0UT!"
+@gdoodle
+k.1: (she glares at you. SHE is the loud one here.)
+k.2: (she has put her own beak under her own wing)
+k.3: (there is a honk in her. She's holding it. It's the hardest thing she has ever done.)
+k.4: (HOOOOOOONK! It's coming, there's no use being polite! RUN!)
+d.fall: (you FLAP! You forgot to FLAP! Honestly!)
+d.drown: (you FLOAT! You just FLOAT! How are you so bad at this?!)
+d.fire: (she beats it out with both wings, very hard. Perhaps too hard.)
+d.cactus: (HISS! She'll fight it. She's fought taller.)
+d.lava: (HONK! HONK! HONK! She's got your collar and she's PULLING!)
+@gem
+k.1: shh!! :x
+k.2: :x :x
+k.3: ... . . .  o_o
+k.4: RUN!!! D:  D:  D:
+d.fall: ow!! :(
+d.drown: up!! UP!! D:
+d.fire: hot!! >_< hot!!
+d.cactus: pokey >:(
+d.lava: NO NO NO NO D:
+@keeper
+k.1: Lift your feet, dear. You're plucking every thread in the floor.
+k.2: It's all one web down here, and we've tugged it twice.
+k.3: I can feel it at the other end, holding quite still, holding the line. Don't. Pull.
+k.4: It's let go of the web, and it's coming along it. Take my thread and FOLLOW it out!
+d.fall: I had you! I had the thread, and it ran right through my fingers!
+d.drown: Hold tight! I'm reeling you in!
+d.fire: Your ends are singeing! Pinch them out!
+d.cactus: It's nothing but needles. Not one eye in the lot, so they're no use to anybody.
+d.lava: Thread burns! It'll BURN! Get out before I lose hold of you!

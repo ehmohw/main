@@ -26,7 +26,7 @@ final class Modes {
 
 	static final int LEAVE = 200;
 	private static Map<String, Map<String, List<String>>> SAYS = Map.of();
-	private static final class At { GameType mode; int since, creative = -100000, flew = -100000, air; boolean told; final Set<UUID> saw = new HashSet<>(); int gone = -1; }
+	private static final class At { GameType mode; int since, creative = -100000, flew = -100000, air; boolean told, back; final Set<UUID> saw = new HashSet<>(); int gone = -1; }
 	private static final Map<UUID, At> PLAYERS = new HashMap<>();
 
 	static void init() { SAYS = Words.read("modes.txt"); }
@@ -36,8 +36,17 @@ final class Modes {
 	static String remembers(ServerPlayer p, String key) {
 		Bonds.Memo m = Bonds.peek(p.getUUID(), key);
 		if (m == null || !m.vanished) return null;
-		m.vanished = false; Bonds.touch();
 		return Words.one(SAYS, key, "m");
+	}
+
+	/** ...and it's been said */
+	static void said(ServerPlayer p, String key) { Bonds.of(p.getUUID(), key).vanished = false; Bonds.touch(); }
+
+	/** this one, newly here, has that to say to you (not the body that's still on its way out) */
+	static boolean owes(ServerPlayer p, TamableAnimal f, String key) {
+		Bonds.Memo m = Bonds.peek(p.getUUID(), key);
+		At a = PLAYERS.get(p.getUUID());
+		return m != null && m.vanished && (a == null || !a.saw.contains(f.getUUID()));
 	}
 
 	/** (Life, every tick: a spectator's own loop is skipped elsewhere) */
@@ -46,28 +55,31 @@ final class Modes {
 		for (ServerPlayer p : s.getPlayerList().getPlayers()) {
 			At a = PLAYERS.computeIfAbsent(p.getUUID(), u -> new At());
 			GameType g = p.gameMode.getGameModeForPlayer();
-			if (a.mode == null) { a.mode = g; a.since = Life.now; continue; }                     // (as you joined: nothing's changed)
+			if (a.mode == null) { a.mode = g; a.since = Life.now; a.told = true; continue; }                     // (as you joined: nothing's changed)
 			if (g != a.mode) {
 				GameType was = a.mode;
-				a.mode = g; a.since = Life.now; a.told = false; a.air = 0;
+				a.mode = g; a.since = Life.now; a.told = false; a.air = 0; a.back = g == GameType.SURVIVAL && was == GameType.CREATIVE;
 				if (g == GameType.SPECTATOR) vanish(p, a);
 				else if (was == GameType.SPECTATOR && a.gone >= 0) back(p, a);
 			}
 			if (g == GameType.SPECTATOR) { if (a.gone >= 0) missing(s, p, a); continue; }
+			// (3.6g, the owner: "they don't seem to recognize creative, or going back into survival" - creative was tried once, two seconds after the switch, and lost for good
+			//  if nobody was by just then. Now it's asked till somebody's said it, for two minutes.)
+			if (a.back && Life.now - a.since >= 40) { if (Life.now - a.since > 2400 || one(p, "s", "smile", "nod")) a.back = false; }
 			if (g != GameType.CREATIVE) continue;
 			if (!a.told && Life.now - a.since >= 40) {
-				a.told = true;
-				if (Life.now - a.creative > 12000 && one(p, "c", "smirk", "point")) a.creative = Life.now;
+				if (Life.now - a.creative < 1200 || Life.now - a.since > 2400) a.told = true;
+				else if (one(p, "c", "smirk", "point")) { a.told = true; a.creative = Life.now; }
 			}
 			a.air = p.getAbilities().flying ? a.air + 5 : 0;
-			if (a.air >= 60 && Life.now - a.flew > 18000 && Life.now - a.creative > 300 && one(p, "f", "surprised", "lookup")) a.flew = Life.now;
+			if (a.air >= 25 && Life.now - a.flew > 6000 && Life.now - a.creative > 160 && !Chase.active(p) && one(p, "f", "surprised", "lookup")) a.flew = Life.now;
 		}
 	}
 
 	private static List<TamableAnimal> with(ServerPlayer p, double r) { List<TamableAnimal> l = new ArrayList<>(Crew.mine(p, r)); l.removeIf(f -> f.entityTags().contains("bm.ffpet")); return l; }
 
 	private static boolean one(ServerPlayer p, String k, String face, String move) {
-		List<TamableAnimal> l = with(p, 20);
+		List<TamableAnimal> l = with(p, 24);
 		l.removeIf(f -> { var i = Crew.info(f); return i == null || Words.one(SAYS, i.key(), k) == null || Life.STATES.get(f) != null && Life.STATES.get(f).lying != 0; });
 		if (l.isEmpty()) return false;
 		TamableAnimal f = l.get(ThreadLocalRandom.current().nextInt(l.size()));

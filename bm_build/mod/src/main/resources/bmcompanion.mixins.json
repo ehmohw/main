@@ -48,7 +48,9 @@
 		"CallFunctionMixin",
 		"HushSpawnMixin",
 		"HushCustomMixin",
-		"HushSpawnerMixin"
+		"HushSpawnerMixin",
+		"ShriekMixin",
+		"SensorMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

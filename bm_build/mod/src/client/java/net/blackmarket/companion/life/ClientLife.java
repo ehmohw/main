@@ -98,7 +98,7 @@ public final class ClientLife {
 				String m = t.getStringOr("m", "");
 				if (!m.isEmpty() && !s.carried.isEmpty()) s.carried.set(net.minecraft.core.component.DataComponents.ITEM_MODEL, Identifier.parse(m));
 			}
-			case "say" -> Bubbles.say(t.getIntOr("a", 0), t.getStringOr("k", ""), t.getStringOr("n", ""), t.getIntOr("c", 0xFFFFFF), t.getStringOr("t", ""));
+			case "say" -> Bubbles.say(t.getBooleanOr("q", false), t.getIntOr("a", 0), t.getStringOr("k", ""), t.getStringOr("n", ""), t.getIntOr("c", 0xFFFFFF), t.getStringOr("t", ""));
 			case "saynote" -> Bubbles.note(t.getIntOr("a", 0), t.getStringOr("t", ""), t.getIntOr("c", 0xFFFFFF));
 			default -> { return false; }
 		}

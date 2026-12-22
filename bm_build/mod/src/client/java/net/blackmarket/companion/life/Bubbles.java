@@ -42,7 +42,15 @@ public final class Bubbles {
 	static final long NOTE = 2600;
 
 	/** a line said: in its bubble, in chat, over the hotbar - wherever your setting puts them (LifeSettings.where) */
-	public static void say(int host, String key, String name, int col, String text) {
+	/** (3.6g: those speaking under their breath, in the Deep Dark) */
+	static final java.util.Set<Integer> QUIET = new java.util.HashSet<>();
+
+	public static void say(boolean quiet, int host, String key, String name, int col, String text) {
+		if (quiet) QUIET.add(host); else QUIET.remove(host);
+		say(host, key, name, col, text);
+	}
+
+	private static void say(int host, String key, String name, int col, String text) {
 		if (text.isBlank()) return;
 		String tune = "";
 		if (text.startsWith("♪") && text.indexOf('|') > 0) { tune = text.substring(text.indexOf('|') + 1); text = text.substring(0, text.indexOf('|')); }      // (3.6f: a tune asked for)
@@ -63,7 +71,7 @@ public final class Bubbles {
 	/** a small note at its head ("+7 bond") */
 	public static void note(int host, String text, int col) { NOTES.put(host, new Note(text, col, System.currentTimeMillis())); }
 
-	public static void clear() { LINES.clear(); NOTES.clear(); Hums.clear(); }
+	public static void clear() { LINES.clear(); NOTES.clear(); QUIET.clear(); Hums.clear(); }
 
 	static void blip(Minecraft mc, int host, ClientLife.Who w) {
 		if (mc.level == null || w.voice.isEmpty()) return;
@@ -72,7 +80,7 @@ public final class Bubbles {
 		SoundEvent se = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(w.voice));
 		if (se == null) return;
 		float p = w.pitch * (1 + (ThreadLocalRandom.current().nextFloat() * 2 - 1) * w.wobble);
-		mc.level.playLocalSound(e.getX(), e.getY() + e.getBbHeight(), e.getZ(), se, SoundSource.NEUTRAL, w.each ? 0.32f : 0.6f, p, false);
+		mc.level.playLocalSound(e.getX(), e.getY() + e.getBbHeight(), e.getZ(), se, SoundSource.NEUTRAL, (w.each ? 0.32f : 0.6f) * (QUIET.contains(host) ? 0.3f : 1), p, false);
 	}
 
 	/** the HUD layer: each bubble at its follower's head */
@@ -140,7 +148,7 @@ public final class Bubbles {
 			int bw = 0;
 			for (String r : rows) bw = Math.max(bw, mc.font.width(r));
 			int bh = rows.size() * 10;
-			float sc = (float) Math.max(0.6, Math.min(1, 9 / Math.max(1, dist)));
+			float sc = (float) Math.max(0.6, Math.min(1, 9 / Math.max(1, dist))) * (QUIET.contains(l.host) ? 0.8f : 1);
 			// (its box on the screen; lifted clear of any nearer bubble it would cover)
 			int lift = 0;
 			for (int tries = 0; tries < 6; tries++) {

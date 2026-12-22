@@ -212,6 +212,8 @@ host by `Bodies.kin` (a shared tag stem, NPC with NPC), so a new display that is
 - `Gear` (3.6f) - what they say of armour put on or taken off; vanilla structures are in `Dangers`. Both from `sightsee.txt`. `/bmcompanion hum [tune]` for Emma.
 - A line that's turned down (`Chatter` busy) must be asked again: mark a thing "seen" only once it's been SAID.
 - Commands: literals only. `StringArgumentType` throws in `Commands.argument` here and NO world loads. Always read `tools/mod_server.sh start` for "Done" before packaging.
+- `Perils` (3.6g) - shriekers (`k.1`-`k.4`, by warning level) and what hurt you (`d.*`), in `perils.txt`; whispering in the Deep Dark (`Speech.deliver`, the packet's `q`);
+  followers never set off sculk sensors (`SensorMixin`). `Chase` - Emma's borrowed Wraithfire: `bm.emst` is lent only while `Ticks.tick` runs, so the player's switch never changes.
 - `HeistSize` (3.5w, `body/`) - every size toggle held at companion size in the vault; a new size toggle goes in its `SIZES`.
 - `ChaosBoss` - the Gem of Chaos's fight: every blow is shown before it lands. `#cxfight bm.bm` 1 keeps Stalkers away.
 - **Buttons are the mod's (the owner's rule).** A press goes as the mod's packet to `Ui.press`, which runs the compiled router at once: no

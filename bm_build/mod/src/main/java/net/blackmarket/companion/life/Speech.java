@@ -120,11 +120,14 @@ public final class Speech {
 	static void deliver(Chatter.Line l) {
 		Entity host = l.host();
 		if (host.level().getServer() == null) return;
+		boolean quiet = Perils.hush(host);                                       // (3.6g: the Deep Dark listens)
+		String text = quiet ? Perils.whisper(l.text()) : l.text();
 		CompoundTag t = new CompoundTag();
+		if (quiet) t.putBoolean("q", true);
 		t.putString("screen", "say");
 		t.putInt("a", host.getId());
 		t.putString("k", l.key()); t.putString("n", l.name()); t.putInt("c", l.col());
-		t.putString("t", l.text());
+		t.putString("t", text);
 		if (l.r() != null) Mouths.start(host, l.r(), l.text());
 		boolean ownerTold = false;
 		for (ServerPlayer p : host.level().getServer().getPlayerList().getPlayers()) {
@@ -132,7 +135,7 @@ public final class Speech {
 			if (p.level() != host.level() || l.everyone() && p.distanceTo(host) > HEAR) continue;
 			if (ServerPlayNetworking.canSend(p, BmPayload.ToClient.TYPE)) { ServerPlayNetworking.send(p, new BmPayload.ToClient(t)); if (p == l.to()) ownerTold = true; }
 		}
-		if (l.to() != null && !ownerTold && l.to().distanceTo(host) <= HEAR * 2) l.to().sendSystemMessage(chat(l.name(), l.col(), l.text()));
+		if (l.to() != null && !ownerTold && l.to().distanceTo(host) <= HEAR * 2) l.to().sendSystemMessage(chat(l.name(), l.col(), text));
 	}
 
 	/** 3.5t: a small note under what it's saying ("+7 bond"), not another line over the hotbar */

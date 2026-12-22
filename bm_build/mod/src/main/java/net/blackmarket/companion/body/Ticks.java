@@ -175,7 +175,7 @@ public final class Ticks {
 		ServerLifecycleEvents.SERVER_STARTED.register(Ticks::load);
 		ServerLifecycleEvents.END_DATA_PACK_RELOAD.register((s, rm, ok) -> load(s));
 		ServerLifecycleEvents.SERVER_STOPPED.register(s -> groups = List.of());
-		ServerTickEvents.START_SERVER_TICK.register(Ticks::tick);
+		ServerTickEvents.START_SERVER_TICK.register(s -> { net.blackmarket.companion.life.Chase.before(s); try { tick(s); } finally { net.blackmarket.companion.life.Chase.after(s); } });
 	}
 
 	static Scoreboard sb;

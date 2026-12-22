@@ -170,6 +170,8 @@ public final class Hearts {
 		boolean joined = p.tickCount < 300;
 		for (Life.S st : crew) {
 			Integer was = m.with.put(st.r.key, Life.now);
+			// (3.6g, the owner: "the custom greeting did work. Emma's just didn't" - one called back within a minute isn't greeted for; but one you vanished on has it to say)
+			if (Modes.owes(p, st.f, st.r.key)) { m.greet.putIfAbsent(st.f.getUUID(), Life.now + 30); continue; }
 			if ((was == null || Life.now - was > 1200) && ALL.containsKey(st.r.key) && (!joined || m.greet.isEmpty())) m.greet.put(st.f.getUUID(), Life.now + 30);
 		}
 		if (m.greet.isEmpty()) return;
@@ -178,13 +180,13 @@ public final class Hearts {
 			if (at == null || Life.now < at || st.f.isNoAi() && Life.now - at < 200) continue;            // (once it's arrived)
 			m.greet.remove(st.f.getUUID());
 			Bonds.Memo me = memo(st);
-			if (!me.greeted) { me.greeted = true; Bonds.touch(); if (st.f.tickCount < 400) continue; }      // (the very first time, the pack's own introduction)
+			if (!me.greeted) { me.greeted = true; Bonds.touch(); if (st.f.tickCount < 400 && !Modes.owes(p, st.f, st.r.key)) continue; }      // (the very first time, the pack's own introduction)
 			String s = Modes.remembers(p, st.r.key);                                              // (3.6e: you vanished in front of it)
 			boolean cross = s != null;
 			if (!cross) s = hello(level, p, st);
 			if (s == null) continue;
 			st.lookId = p.getId(); st.lookUntil = Life.now + 60;
-			Life.sayText(st, you(p, s), Chatter.Kind.PACK);
+			if (Life.sayText(st, you(p, s), Chatter.Kind.PACK) && cross) Modes.said(p, st.r.key);
 			if (!Life.busy(st)) Life.gesture(st.f, cross ? "point" : "wave", 24, p.getId());
 			Life.face(st.f, st.r, cross ? "worried" : "happy", cross ? 90 : 50);
 		}

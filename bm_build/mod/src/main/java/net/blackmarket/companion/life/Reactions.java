@@ -49,7 +49,7 @@ final class Reactions {
 
 	static void init() {
 		Sights.init();
-		ServerLivingEntityEvents.AFTER_DAMAGE.register((e, src, dealt, taken, blocked) -> { if (e instanceof ServerPlayer p && taken > 0) hurt(p, taken); });
+		ServerLivingEntityEvents.AFTER_DAMAGE.register((e, src, dealt, taken, blocked) -> { if (e instanceof ServerPlayer p && taken > 0) { if (Perils.hurt(p, src, taken)) Life.player(p).lastHurtSay = Life.now; else hurt(p, taken); } });
 		ServerLivingEntityEvents.AFTER_DEATH.register(Reactions::death);
 		EntitySleepEvents.START_SLEEPING.register((e, pos) -> { if (e instanceof ServerPlayer p) bed(p, pos); });
 		EntitySleepEvents.STOP_SLEEPING.register((e, pos) -> { if (e instanceof ServerPlayer p) wake(p); });

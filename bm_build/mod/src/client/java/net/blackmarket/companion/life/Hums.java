@@ -73,7 +73,7 @@ final class Hums {
 				SoundEvent se = w == null || w.voice.isEmpty() ? null : BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(w.voice));
 				if (se == null) return true;
 				float p = (float) Math.min(2, Math.max(0.5, 1.12 * Math.pow(2, (n[0] - o.mid) / 12.0)));
-				mc.level.playLocalSound(e.getX(), e.getY() + e.getBbHeight(), e.getZ(), se, SoundSource.NEUTRAL, 0.4f, p, false);
+				mc.level.playLocalSound(e.getX(), e.getY() + e.getBbHeight(), e.getZ(), se, SoundSource.NEUTRAL, Bubbles.QUIET.contains(e.getId()) ? 0.12f : 0.4f, p, false);
 			}
 			return o.at >= o.tune.length;
 		});
