@@ -69,7 +69,12 @@ public final class Ui {
 		if ("bm.act".equals(m.group(1)) && "set".equals(m.group(2)) && m.group(3) != null) {
 			try {
 				int code = Integer.parseInt(m.group(3));
-				if (net.blackmarket.companion.life.ChaosGem.handleAction(s, p, code)) return;
+				if (net.blackmarket.companion.life.ChaosGem.handleAction(s, p, code)) {
+					if (code == net.blackmarket.companion.life.ChaosGem.CODE_TOGGLE || code == net.blackmarket.companion.life.ChaosGem.CODE_TAKEBACK) {
+						if (p.entityTags().contains("bm.pwc")) partners(s, p);
+					}
+					return;
+				}
 			} catch (NumberFormatException ignored) {}
 		}
 		ServerScoreboard sb = s.getScoreboard();

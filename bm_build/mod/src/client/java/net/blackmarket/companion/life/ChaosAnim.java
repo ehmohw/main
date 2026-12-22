@@ -1,68 +1,66 @@
 package net.blackmarket.companion.life;
 
 import com.mojang.math.Transformation;
+import net.blackmarket.companion.mixin.ItemDisplayAccess;
 import net.minecraft.client.Minecraft;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.entity.Display;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomData;
 import org.joml.Matrix4f;
 import org.joml.Quaternionf;
 
-import java.util.Set;
-
 /**
- * 3.5k: Silky 60 FPS client-side animator for Follower #65 & Boss — The Gem of Chaos.
- * Animates the 5-part sculpted crystal rig matching The Gem of Creativity's architecture:
- *   1. body   (233-facet brilliant-cut Dread gemstone)
- *   2. face   (flush 32x32 glowing emoticon — shares exact body matrix so zero separation/clipping!)
- *   3. halo   (8 orbiting diamond crystals)
- *   4. wing_r (33 sculpted crystalline feathers, right)
- *   5. wing_l (33 sculpted crystalline feathers, left)
- * Also animates spinning flying attack shards (bm.cxshard) and unstable crystals (bm.cxcrys).
- * Armor Stand statues (bm.cxp_statue) remain completely static.
+ * 3.5l: Guaranteed 60 FPS client-side procedural animator for Follower #65 & Boss — The Gem of Chaos.
+ * Reads synced CustomData {cx: role, st: stateBits} directly from the ItemDisplay's synced ItemStack
+ * (because Minecraft never syncs server entityTags() to the client!).
+ *
+ * Roles:
+ *   1 = body   (Gothic Dread Spire obelisk)
+ *   2 = eye    (Abyssal Slit-Eye — shares exact body matrix so zero separation/clipping)
+ *   3 = crown  (Tilted broken orbiting Dread Crystal Needles)
+ *   4 = wing_r (Crescent-Scythe Crystal Pinions, right)
+ *   5 = wing_l (Crescent-Scythe Crystal Pinions, left)
+ *   6 = shard  (Flying spinning Entropy Fracture crystal dagger projectile)
+ *   7 = crystal (Floating pulsing Unstable Crystal)
+ *   0 / missing = static (e.g. Armor Stand statue — never animated!)
  */
 public final class ChaosAnim {
 	private ChaosAnim() {}
 
 	private static final float D = (float) Math.PI / 180f;
 
-	public static Display.RenderState wrap(Display d, Display.RenderState rs) {
-		if (rs == null) return rs;
-		Set<String> tags = d.entityTags();
+	// State bitmask constants (shared with ChaosGem.java)
+	public static final int ST_SIT       = 1 << 0;
+	public static final int ST_WALK      = 1 << 1;
+	public static final int ST_ATK       = 1 << 2;
+	public static final int ST_HAPPY     = 1 << 3;
+	public static final int ST_DANCE     = 1 << 4;
+	public static final int ST_OVERDRIVE = 1 << 5;
+	public static final int ST_BOSS      = 1 << 6;
 
-		// Flying spinning Entropy Fracture shard projectile
-		if (tags.contains("bm.cxshard")) {
-			var inner = rs.transformation();
-			int seed = d.getId();
+	public static Display.RenderState wrap(Display d, Display.RenderState rs) {
+		if (rs == null || !(d instanceof Display.ItemDisplay id)) return rs;
+		ItemStack st = ((ItemDisplayAccess) id).bm$item();
+		if (st == null || st.isEmpty()) return rs;
+		CustomData cd = st.get(DataComponents.CUSTOM_DATA);
+		if (cd == null) return rs;
+		var tag = cd.copyTag();
+		int role = tag.getIntOr("cx", 0);
+		if (role <= 0) return rs;
+		int state = tag.getIntOr("st", 0);
+		int seed = d.getId();
+
+		var inner = rs.transformation();
+		if (role == 6) {
 			return new Display.RenderState(p -> applyShard(inner.get(p), seed),
 				rs.billboardConstraints(), rs.brightnessOverride(), rs.shadowRadius(), rs.shadowStrength(), rs.glowColorOverride());
 		}
-
-		// Floating Unstable Crystal
-		if (tags.contains("bm.cxcrys")) {
-			var inner = rs.transformation();
-			int seed = d.getId();
+		if (role == 7) {
 			return new Display.RenderState(p -> applyCrystal(inner.get(p), seed),
 				rs.billboardConstraints(), rs.brightnessOverride(), rs.shadowRadius(), rs.shadowStrength(), rs.glowColorOverride());
 		}
-
-		if (!tags.contains("bm.cxp_part") || tags.contains("bm.cxp_statue")) return rs;
-
-		final int role = tags.contains("bm.cxp_body") ? 1
-			: tags.contains("bm.cxp_face") ? 2
-			: tags.contains("bm.cxp_halo") ? 3
-			: tags.contains("bm.cxp_wing_r") ? 4
-			: tags.contains("bm.cxp_wing_l") ? 5 : 0;
-		if (role == 0) return rs;
-
-		final boolean sit = tags.contains("bm.cxp_sit");
-		final boolean walk = tags.contains("bm.cxp_walk");
-		final boolean atk = tags.contains("bm.cxp_atk");
-		final boolean happy = tags.contains("bm.cxp_happy");
-		final boolean dance = tags.contains("bm.cxp_dance");
-		final boolean over = tags.contains("bm.cxp_over");
-		final boolean boss = tags.contains("bm.cxp_boss");
-
-		var inner = rs.transformation();
-		return new Display.RenderState(p -> apply(inner.get(p), role, sit, walk, atk, happy, dance, over, boss),
+		return new Display.RenderState(p -> applyRig(inner.get(p), role, state),
 			rs.billboardConstraints(), rs.brightnessOverride(), rs.shadowRadius(), rs.shadowStrength(), rs.glowColorOverride());
 	}
 
@@ -72,7 +70,7 @@ public final class ChaosAnim {
 		float pt = mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
 		float t = (mc.level.getGameTime() % 100000L) + pt + (seed & 31);
 		Matrix4f m = new Matrix4f()
-			.rotate(new Quaternionf().rotateX(65f * D).rotateY(t * 0.45f).rotateZ(t * 0.32f));
+			.rotate(new Quaternionf().rotateX(75f * D).rotateY(t * 0.55f).rotateZ(t * 0.35f));
 		return new Transformation(m.mul(tr.getMatrix()));
 	}
 
@@ -81,110 +79,114 @@ public final class ChaosAnim {
 		if (mc.level == null) return tr;
 		float pt = mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
 		float t = (mc.level.getGameTime() % 100000L) + pt + (seed & 31);
-		float bob = 0.08f * (float) Math.sin(t * 0.14f);
-		float pulse = 0.85f + 0.08f * (float) Math.sin(t * 0.25f);
-		Matrix4f m = new Matrix4f().translate(0, bob, 0).rotateY(t * 0.10f).scale(pulse, pulse, pulse);
+		float bob = 0.09f * (float) Math.sin(t * 0.14f);
+		float pulse = 0.88f + 0.09f * (float) Math.sin(t * 0.24f);
+		Matrix4f m = new Matrix4f().translate(0f, bob, 0f).rotateY(t * 0.11f).scale(pulse, pulse, pulse);
 		return new Transformation(m.mul(tr.getMatrix()));
 	}
 
-	private static Transformation apply(Transformation tr, int role, boolean sit, boolean walk, boolean atk, boolean happy, boolean dance, boolean over, boolean boss) {
+	private static Transformation applyRig(Transformation tr, int role, int state) {
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.level == null) return tr;
 		float pt = mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
 		float t = (mc.level.getGameTime() % 100000L) + pt;
 
-		// Smooth graceful hover bob (zero abrupt snapping!)
-		float bob;
-		if (sit) {
-			bob = 0.022f * (float) Math.sin(t * 0.065f);
-		} else if (dance) {
-			bob = 0.11f * Math.abs((float) Math.sin(t * 0.24f));
-		} else if (happy) {
-			bob = 0.12f * (float) Math.sin(t * 0.28f) + 0.06f;
-		} else if (atk) {
-			bob = 0.06f * (float) Math.sin(t * 0.35f) + 0.05f;
-		} else {
-			float amp = boss ? 0.14f : (over ? 0.095f : 0.075f);
-			float spd = over ? 0.135f : 0.105f;
-			bob = amp * (float) Math.sin(t * spd);
-		}
+		boolean sit   = (state & ST_SIT) != 0;
+		boolean walk  = (state & ST_WALK) != 0;
+		boolean atk   = (state & ST_ATK) != 0;
+		boolean happy = (state & ST_HAPPY) != 0;
+		boolean dance = (state & ST_DANCE) != 0;
+		boolean over  = (state & ST_OVERDRIVE) != 0;
+		boolean boss  = (state & ST_BOSS) != 0;
 
-		// Smooth tilt, lean, and joyous motion shared between body & face
-		float roll = sit ? 0f
-			: dance ? (11f * D * (float) Math.sin(t * 0.24f))
-			: happy ? (8f * D * (float) Math.sin(t * 0.32f))
-			: (2.8f * D * (float) Math.sin(t * 0.065f));
-		float pitch = sit ? (5f * D)
-			: atk ? (14f * D)
-			: walk ? (11f * D)
-			: (2.5f * D * (float) Math.cos(t * 0.08f));
-		float spinY = happy ? (12f * D * (float) Math.sin(t * 0.35f))
-			: dance ? (14f * D * (float) Math.cos(t * 0.12f)) : 0f;
-		float breathe = over ? (1.0f + 0.025f * (float) Math.sin(t * 0.22f)) : 1.0f;
+		// Distinct sinuous levitation bob
+		float bob;
+		if (sit)        bob = 0.028f * (float) Math.sin(t * 0.06f);
+		else if (dance) bob = 0.14f * Math.abs((float) Math.sin(t * 0.25f));
+		else if (happy) bob = 0.14f * (float) Math.sin(t * 0.28f) + 0.08f;
+		else if (atk)   bob = 0.08f * (float) Math.sin(t * 0.42f) + 0.06f;
+		else            bob = (boss ? 0.18f : over ? 0.12f : 0.095f) * (float) Math.sin(t * (over ? 0.13f : 0.10f));
+
+		// Expressive spire posture (pitch, roll, joyous spin, Overdrive pulse)
+		float pitch = sit   ? (4f * D)
+			: atk   ? (22f * D * (float) Math.sin(t * 0.40f))
+			: walk  ? (17f * D)
+			: dance ? (8f * D * (float) Math.cos(t * 0.25f))
+			: (3.5f * D * (float) Math.cos(t * 0.075f));
+
+		float roll = sit   ? 0f
+			: dance ? (13f * D * (float) Math.sin(t * 0.25f))
+			: happy ? (9f * D * (float) Math.sin(t * 0.30f))
+			: (4.2f * D * (float) Math.sin(t * 0.068f));
+
+		float spinY = happy ? (t * 0.32f)
+			: dance ? (18f * D * (float) Math.sin(t * 0.125f))
+			: 0f;
+
+		float pulse = over ? (1.0f + 0.038f * (float) Math.sin(t * 0.24f)) : 1.0f;
 
 		Matrix4f m = new Matrix4f();
 		switch (role) {
 			case 1, 2 -> {
-				// Body (233 facets) and Face (32x32 emoticon) use the EXACT SAME transform -> zero drift or clipping!
+				// Spire body & Abyssal Eye share exact transform -> eye never drifts or clips!
 				m.translate(0f, bob, 0f)
 					.rotateY(spinY)
 					.rotateX(pitch)
 					.rotateZ(roll)
-					.scale(breathe, breathe, breathe);
+					.scale(pulse, pulse, pulse);
 			}
 			case 3 -> {
-				// 8-diamond orbiting halo crown
-				float hSpd = sit ? 0.022f : atk ? 0.19f : over ? 0.12f : dance ? 0.14f : 0.065f;
-				float hTiltX = sit ? 3f * D : (over ? 11f * D : 7f * D) * (float) Math.sin(t * 0.055f);
-				float hTiltZ = sit ? 0f : (over ? 11f * D : 7f * D) * (float) Math.cos(t * 0.055f);
-				float hY = bob + (sit ? -0.04f : (over ? 0.06f : 0.03f));
-				float hSc = sit ? 0.85f : (over ? 1.08f : 1.0f);
-				m.translate(0f, hY, 0f)
-					.rotateX(hTiltX)
-					.rotateZ(hTiltZ)
-					.rotateY(t * hSpd)
-					.scale(hSc, hSc, hSc);
+				// Broken tilted orbiting Dread Crown of 6 crystal needles
+				float spd = sit ? 0.025f : atk ? 0.24f : over ? 0.14f : walk ? 0.11f : dance ? 0.16f : 0.07f;
+				float tiltX = sit ? (4f * D) : (over ? 26f : 18f) * D;
+				float tiltZ = sit ? 0f : (14f * D) * (float) Math.sin(t * 0.055f);
+				float cSc = sit ? 0.82f : over ? 1.12f : 1.0f;
+				m.translate(0f, bob + (sit ? -0.05f : 0.04f), 0f)
+					.rotateX(tiltX)
+					.rotateZ(tiltZ)
+					.rotateY(-t * spd) // counter-orbiting!
+					.scale(cSc, cSc, cSc);
 			}
 			case 4, 5 -> {
-				// 33-feather sculpted crystalline wings (right=4, left=5) — smooth natural avian-crystal beat!
+				// Crescent-Scythe Crystal Pinions (right=4, left=5)
 				float sign = (role == 4) ? 1f : -1f;
-				float flapDeg, sweepDeg, liftDeg;
+				float flareY, sweepZ, floatY;
 				if (sit) {
-					// Neatly folded back in calm resting stance
-					flapDeg = -28f + 1.8f * (float) Math.sin(t * 0.065f);
-					sweepDeg = -14f;
-					liftDeg = -8f;
+					// Fold inward cleanly around the spire into a protective diamond cocoon!
+					flareY = -44f + 2f * (float) Math.sin(t * 0.06f);
+					sweepZ = -18f;
+					floatY = -0.04f;
 				} else if (atk) {
-					// Dramatic flared Dread wings during shard cast
-					flapDeg = 18f + 14f * (float) Math.sin(t * 0.36f);
-					sweepDeg = 8f;
-					liftDeg = 10f;
+					// Dramatic flared Dread scythe fan on attack!
+					flareY = 26f + 16f * (float) Math.sin(t * 0.40f);
+					sweepZ = 16f;
+					floatY = 0.06f;
 				} else if (dance) {
-					// Bouncy joyful rhythm wing beat
-					flapDeg = 6f + 18f * (float) Math.sin(t * 0.24f);
-					sweepDeg = 4f * (float) Math.cos(t * 0.24f);
-					liftDeg = 6f * (float) Math.sin(t * 0.24f);
+					// Alternating rhythmic wing dip!
+					flareY = 8f + 22f * (float) Math.sin(t * 0.25f + (role == 4 ? 0f : (float) Math.PI));
+					sweepZ = 12f * (float) Math.cos(t * 0.25f);
+					floatY = 0.05f * (float) Math.sin(t * 0.25f);
 				} else if (walk) {
-					// Swept back aerodynamic glide while following
-					flapDeg = -12f + 12f * (float) Math.sin(t * 0.20f);
-					sweepDeg = -10f;
-					liftDeg = 4f * (float) Math.cos(t * 0.20f);
+					// Swept sleekly backward like crystal jet-blades while gliding!
+					flareY = -24f + 10f * (float) Math.sin(t * 0.22f);
+					sweepZ = -8f;
+					floatY = 0.02f * (float) Math.cos(t * 0.22f);
 				} else if (over) {
-					// Majestic energized Overdrive wing beat
-					flapDeg = 6f + 14f * (float) Math.sin(t * 0.16f);
-					sweepDeg = 4f;
-					liftDeg = 5f * (float) Math.cos(t * 0.16f);
+					// Majestic wide energized Overdrive pinions!
+					flareY = 14f + 15f * (float) Math.sin(t * 0.16f);
+					sweepZ = 10f + 6f * (float) Math.cos(t * 0.16f);
+					floatY = 0.04f * (float) Math.sin(t * 0.16f);
 				} else {
-					// Graceful calm hovering wing float
-					flapDeg = -2f + 11f * (float) Math.sin(t * 0.115f);
-					sweepDeg = 0f;
-					liftDeg = 3.5f * (float) Math.cos(t * 0.115f);
+					// Serene rhythmic hovering pinion arc!
+					flareY = 2f + 14f * (float) Math.sin(t * 0.105f);
+					sweepZ = 5f * (float) Math.cos(t * 0.105f);
+					floatY = 0.03f * (float) Math.cos(t * 0.105f);
 				}
-				m.translate(0f, bob, 0f)
+				m.translate(0f, bob + floatY, 0f)
 					.rotateY(spinY)
-					.rotateX(pitch * 0.5f)
-					.rotateZ(roll + sign * liftDeg * D)
-					.rotateY(sign * (-flapDeg + sweepDeg) * D);
+					.rotateX(pitch * 0.45f)
+					.rotateZ(roll + sign * sweepZ * D)
+					.rotateY(sign * flareY * D);
 			}
 			default -> { return tr; }
 		}
