@@ -344,7 +344,7 @@ public final class ChaosGem {
 		for (String name : new String[]{
 			"bm.cx_own", "bm.pw64", "bm.cx_look", "bm.cx_wucos", "bm.cx_aura_own", "bm.cx_aura",
 			"bm.cx_shiny_own", "bm.cx_shiny", "bm.cx_over_force", "bm.cx_raid",
-			"bm.cx_tday", "bm.cx_tcnt", "bm.cx_ch", "bm.cx_quiet"
+			"bm.cx_tday", "bm.cx_tcnt", "bm.cx_ch", "bm.cx_quiet", "bm.cx_call", "bm.cx_swap"
 		}) {
 			if (sb.getObjective(name) == null) {
 				sb.addObjective(name, ObjectiveCriteria.DUMMY, Component.literal(name), ObjectiveCriteria.RenderType.INTEGER, false, null);
@@ -825,11 +825,79 @@ public final class ChaosGem {
 		return null;
 	}
 
+	private static void runAs(MinecraftServer s, ServerPlayer p, String cmd) {
+		var src = s.createCommandSourceStack().withSuppressedOutput()
+			.withPermission(net.minecraft.server.permissions.LevelBasedPermissionSet.OWNER);
+		s.getCommands().performPrefixedCommand(src, "execute as " + p.getStringUUID() + " at @s run " + cmd);
+	}
+
+	private static void grantAdv(MinecraftServer s, ServerPlayer p, String id) {
+		var src = s.createCommandSourceStack().withSuppressedOutput()
+			.withPermission(net.minecraft.server.permissions.LevelBasedPermissionSet.OWNER);
+		s.getCommands().performPrefixedCommand(src, "advancement grant " + p.getScoreboardName() + " only bm:story/" + id);
+	}
+
+	private static boolean hasAdv(MinecraftServer s, ServerPlayer p, String id) {
+		var adv = s.getAdvancements().get(Identifier.fromNamespaceAndPath("bm", "story/" + id));
+		return adv != null && p.getAdvancements().getOrStartProgress(adv).isDone();
+	}
+
+	/** 3.5r: Enforce Overworld 3-follower cap (+ p282 "A FULL HOUSE" swap menu) & Heist Den raid rules (3 solo / 1 per player in party + Raid Contract). */
+	private static boolean checkSummonAllowed(MinecraftServer s, ServerPlayer p) {
+		if (!(p.level() instanceof ServerLevel sl)) return false;
+		// Ensure player has a bm.pid before running datapack counters/menus
+		if (score(s, p, "bm.pid") < 1) runAs(s, p, "function bm:p21/pid");
+
+		boolean inGutter = sl.dimension().identifier().equals(Identifier.fromNamespaceAndPath("bm", "gutter"));
+		if (inGutter) {
+			if (!p.entityTags().contains("bm.gvp")) {
+				p.sendOverlayMessage(Component.literal("The Gem of Chaos won't come here.").withStyle(st -> st.withColor(0xAAAAAA)));
+				return false;
+			}
+			if (score(s, p, "bm.cx_raid") < 1) {
+				p.sendSystemMessage(Component.literal("[").withStyle(st -> st.withColor(0x555555))
+					.append(Component.literal("Heist").withStyle(st -> st.withColor(0xFFCF40).withBold(true)))
+					.append(Component.literal("] ").withStyle(st -> st.withColor(0x555555)))
+					.append(Component.literal("The Gem of Chaos").withStyle(st -> st.withColor(COLOR)))
+					.append(Component.literal(" needs its ").withStyle(st -> st.withColor(0xAAAAAA)))
+					.append(Component.literal("Raid Contract").withStyle(st -> st.withColor(0xFFCF40)))
+					.append(Component.literal(" signed to come into the vault (the Recruiter in the den sells it).").withStyle(st -> st.withColor(0xAAAAAA))));
+				return false;
+			}
+			// Heist Den raid cap: 3 followers solo, 1 follower each in a multiplayer party (exact bm:p98/count rules)
+			runAs(s, p, "scoreboard players operation #me bm.pid = @s bm.pid");
+			runAs(s, p, "function bm:p98/count");
+			int fc = score(s, ScoreHolder.forNameOnly("#fc"), "bm.rng");
+			int lim = score(s, ScoreHolder.forNameOnly("#lim"), "bm.rng");
+			if (lim <= 0) lim = 1;
+			if (fc >= lim) {
+				p.level().playSound(null, p.blockPosition(), SoundEvents.NOTE_BLOCK_BASS.value(), SoundSource.PLAYERS, 0.8f, 0.7f);
+				p.sendOverlayMessage(Component.literal("Your crew is full - one follower each in a party, three when you raid alone. (Turn one OFF in the ledger.)")
+					.withStyle(st -> st.withColor(0xFF9A5A)));
+				return false;
+			}
+			return true;
+		}
+
+		// Overworld / Nether / End: 3-follower cap (Keeper of Bonds excluded by bm:p58/count) + "A FULL HOUSE" swap dialog!
+		runAs(s, p, "function bm:p58/count");
+		int fc = score(s, ScoreHolder.forNameOnly("#fc"), "bm.rng");
+		if (fc >= 3) {
+			p.level().playSound(null, p.blockPosition(), SoundEvents.NOTE_BLOCK_BASS.value(), SoundSource.PLAYERS, 0.8f, 0.7f);
+			p.sendOverlayMessage(Component.literal("You already have 3 followers with you. ").withStyle(st -> st.withColor(0xFF9A5A))
+				.append(Component.literal("Send one home first.").withStyle(st -> st.withColor(0xAAAAAA))));
+			runAs(s, p, "function bm:p282/ask/chaos");
+			return false;
+		}
+		return true;
+	}
+
 	public static void summonPet(ServerPlayer p) {
 		MinecraftServer s = p.level().getServer();
 		if (s == null || !(p.level() instanceof ServerLevel sl)) return;
 		Wolf existing = findOwnPet(p);
 		if (existing != null) { recallPet(p, existing); return; }
+		if (!checkSummonAllowed(s, p)) return;
 		setScore(s, p, "bm.cx_own", 1);
 
 		boolean shinyNow = score(s, p, "bm.cx_shiny") >= 1;
@@ -1149,6 +1217,17 @@ public final class ChaosGem {
 	// ================================================================ SERVER TICK
 	private static void tick(MinecraftServer s) {
 		globalTick++;
+		// 3.5r: Process p282 "A FULL HOUSE" swap callbacks (bm.cx_swap = send Chaos home; bm.cx_call = summon Chaos after swap)
+		for (ServerPlayer p : s.getPlayerList().getPlayers()) {
+			if (score(s, p, "bm.cx_swap") >= 1) {
+				setScore(s, p, "bm.cx_swap", 0);
+				dismissAllFor(p);
+			}
+			if (score(s, p, "bm.cx_call") >= 1) {
+				setScore(s, p, "bm.cx_call", 0);
+				summonPet(p);
+			}
+		}
 		tickBosses(s);
 		tickPets(s);
 		tickShards(s);
@@ -1227,6 +1306,31 @@ public final class ChaosGem {
 			if (ps.happyTimer > 0) ps.happyTimer--;
 
 			if (ps.tick % 20 == 0) {
+				// 3.5r: Enforce Heist Den & Raid follower rules (outside vault / missing Raid Contract / multiplayer 1-follower cap)
+				if (owner.level() instanceof ServerLevel osl && osl.dimension().identifier().equals(Identifier.fromNamespaceAndPath("bm", "gutter"))) {
+					if (!owner.entityTags().contains("bm.gvp") || score(s, owner, "bm.cx_raid") < 1) {
+						discardParts(s, ps.parts); Crew.release(w);
+						for (Entity pass : new ArrayList<>(w.getPassengers())) pass.discard();
+						w.discard(); it.remove();
+						sayChaos(owner, "(the Spire folds away — it waits outside the Heist Den)");
+						continue;
+					}
+					runAs(s, owner, "scoreboard players operation #me bm.pid = @s bm.pid");
+					runAs(s, owner, "function bm:p98/count");
+					int fc = score(s, ScoreHolder.forNameOnly("#fc"), "bm.rng");
+					int lim = score(s, ScoreHolder.forNameOnly("#lim"), "bm.rng");
+					if (lim > 0 && fc > lim) {
+						discardParts(s, ps.parts); Crew.release(w);
+						for (Entity pass : new ArrayList<>(w.getPassengers())) pass.discard();
+						w.discard(); it.remove();
+						owner.sendSystemMessage(Component.literal("[").withStyle(st -> st.withColor(0x555555))
+							.append(Component.literal("Black Market").withStyle(st -> st.withColor(0xAA00AA).withBold(true)))
+							.append(Component.literal("] ").withStyle(st -> st.withColor(0x555555)))
+							.append(Component.literal("A party raids light - one follower each. ").withStyle(st -> st.withColor(0x9AD0FF)))
+							.append(Component.literal("The Gem of Chaos heads home.").withStyle(st -> st.withColor(0xAAAAAA))));
+						continue;
+					}
+				}
 				w.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 1200, 7, false, false, false));
 				w.removeEffect(MobEffects.GLOWING);
 				ensureHitbox(sl, w);
@@ -1475,13 +1579,14 @@ public final class ChaosGem {
 		}
 	}
 
-	// ================================================================ DUOS & SCENES
+	// ================================================================ DUOS, TRIOS & BOND ACHIEVEMENTS
 	private static void checkDuos(MinecraftServer s, ServerLevel sl, Wolf w, PetState ps, ServerPlayer owner) {
-		List<TamableAnimal> allies = sl.getEntitiesOfClass(TamableAnimal.class, w.getBoundingBox().inflate(12),
+		List<TamableAnimal> allies = sl.getEntitiesOfClass(TamableAnimal.class, w.getBoundingBox().inflate(14),
 			e -> e != w && e.isAlive() && e.getOwner() == owner && Followers.isPackFollower(e));
 		if (allies.isEmpty()) return;
 
-		TamableAnimal goc = null, bender = null, capshun = null, henry = null, nia = null;
+		TamableAnimal goc = null, bender = null, capshun = null, henry = null, nia = null,
+			sovereign = null, emma = null, stalker = null, keeper = null;
 		for (TamableAnimal a : allies) {
 			var tg = a.entityTags();
 			if (tg.contains("bm.cgpet")) goc = a;
@@ -1489,37 +1594,153 @@ public final class ChaosGem {
 			else if (tg.contains("bm.mzpet")) capshun = a;
 			else if (tg.contains("bm.hypet")) henry = a;
 			else if (tg.contains("bm.nipet")) nia = a;
+			else if (tg.contains("bm.xvpet")) sovereign = a;
+			else if (tg.contains("bm.emmapet")) emma = a;
+			else if (tg.contains("bm.svpet")) stalker = a;
+			else if (tg.contains("bm.tkpet")) keeper = a;
 		}
+
+		// ---- TRIO BUFFS (checked first!) ----
+		if (goc != null && sovereign != null) {
+			boolean first = !hasAdv(s, owner, "trio_cx_spectrum");
+			if (first || ThreadLocalRandom.current().nextInt(10) == 0) {
+				ps.duoCd = 900;
+				grantAdv(s, owner, "trio_cx_spectrum");
+				grantAdv(s, owner, "pair_cx_gem");
+				grantAdv(s, owner, "pair_cx_sovereign");
+				owner.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 240, 1, true, false, true));
+				owner.addEffect(new MobEffectInstance(MobEffects.SPEED, 240, 1, true, false, true));
+				owner.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 200, 0, true, false, true));
+				owner.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 160, 0, true, false, true));
+				owner.addEffect(new MobEffectInstance(MobEffects.LUCK, 300, 1, true, false, true));
+				sl.sendParticles(DUST_GOLD, sovereign.getX(), sovereign.getY() + 1.4, sovereign.getZ(), 18, 0.5, 0.5, 0.5, 0.04);
+				sl.sendParticles(DUST_MAG, w.getX(), w.getY() + 1.4, w.getZ(), 18, 0.5, 0.5, 0.5, 0.04);
+				sl.sendParticles(ParticleTypes.END_ROD, goc.getX(), goc.getY() + 1.4, goc.getZ(), 18, 0.5, 0.5, 0.5, 0.04);
+				playChaosChime(sl, w.position(), 1.6f);
+				sayDuo(owner, "The Fractured Crown (Trio)", "Creation, Chaos, and the Bound Sovereign align — prismatic flame and dread chains crown your crew!");
+				return;
+			}
+		}
+		if (sovereign != null && stalker != null) {
+			boolean first = !hasAdv(s, owner, "trio_cx_dread");
+			if (first || ThreadLocalRandom.current().nextInt(10) == 0) {
+				ps.duoCd = 900;
+				grantAdv(s, owner, "trio_cx_dread");
+				grantAdv(s, owner, "pair_cx_sovereign");
+				grantAdv(s, owner, "pair_cx_stalker");
+				owner.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 240, 1, true, false, true));
+				owner.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 240, 1, true, false, true));
+				owner.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 360, 0, true, false, false));
+				owner.addEffect(new MobEffectInstance(MobEffects.SPEED, 200, 0, true, false, true));
+				for (LivingEntity foe : sl.getEntitiesOfClass(LivingEntity.class, owner.getBoundingBox().inflate(12), x -> validFoe(x, owner))) {
+					foe.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 140, 1));
+					foe.addEffect(new MobEffectInstance(MobEffects.GLOWING, 140, 0));
+				}
+				sl.sendParticles(DUST_CRIM, w.getX(), w.getY() + 1.3, w.getZ(), 22, 0.6, 0.5, 0.6, 0.05);
+				playChaosChime(sl, w.position(), 0.78f);
+				sayDuo(owner, "The Dread Court (Trio)", "The Gem of Chaos, Bound Sovereign, and Stalker unite — dread chains weaken every foe around you!");
+				return;
+			}
+		}
+
+		// ---- DUO: THE GEM OF CHAOS + THE GEM OF CREATIVITY ----
 		if (goc != null) {
 			List<LivingEntity> foes = sl.getEntitiesOfClass(LivingEntity.class, w.getBoundingBox().inflate(14), x -> validFoe(x, owner));
 			if (foes.size() >= 2 && score(s, w, "bm.cx_ch") >= 60) {
+				grantAdv(s, owner, "pair_cx_gem");
 				triggerPrismaticSingularity(s, sl, w, goc, owner, foes); ps.duoCd = 600; return;
 			}
-			if (foes.isEmpty() && ThreadLocalRandom.current().nextInt(12) == 0 && !SCENES.containsKey(owner.getUUID())) {
-				startCreationCollapseScene(owner, w, goc); ps.duoCd = 1800; return;
+			boolean first = !hasAdv(s, owner, "pair_cx_gem");
+			if (foes.isEmpty() && (first || ThreadLocalRandom.current().nextInt(12) == 0) && !SCENES.containsKey(owner.getUUID())) {
+				grantAdv(s, owner, "pair_cx_gem");
+				owner.addEffect(new MobEffectInstance(MobEffects.HASTE, 240, 0, true, false, true));
+				owner.addEffect(new MobEffectInstance(MobEffects.LUCK, 300, 0, true, false, true));
+				startCreationCollapseScene(owner, w, goc); ps.duoCd = 1200; return;
+			}
+			if (first) {
+				grantAdv(s, owner, "pair_cx_gem");
+				owner.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 200, 0, true, false, true));
+				owner.addEffect(new MobEffectInstance(MobEffects.HASTE, 200, 0, true, false, true));
+				sayDuo(owner, "Creation & Collapse", "The Gems of Creation and Chaos hum in counterpoint — prismatic sparks surge around you!");
+				ps.duoCd = 800; return;
 			}
 		}
-		if (ThreadLocalRandom.current().nextInt(16) != 0) return;
-		if (bender != null) {
+
+		// ---- DUO: THE GEM OF CHAOS + THE BOUND SOVEREIGN (DREAD SOVEREIGN) ----
+		if (sovereign != null && (!hasAdv(s, owner, "pair_cx_sovereign") || ThreadLocalRandom.current().nextInt(10) == 0)) {
+			ps.duoCd = 850;
+			grantAdv(s, owner, "pair_cx_sovereign");
+			owner.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 220, 1, true, false, true));
+			owner.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 200, 0, true, false, true));
+			owner.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 300, 0, true, false, false));
+			setScore(s, w, "bm.cx_ch", Math.min(100, score(s, w, "bm.cx_ch") + 20));
+			for (LivingEntity foe : sl.getEntitiesOfClass(LivingEntity.class, owner.getBoundingBox().inflate(10), x -> validFoe(x, owner))) {
+				foe.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 100, 0));
+				foe.addEffect(new MobEffectInstance(MobEffects.GLOWING, 100, 0));
+			}
+			drawBeam(sl, w.position().add(0, 1.3, 0), sovereign.position().add(0, 1.4, 0), DUST_CRIM, 12);
+			sl.sendParticles(DUST_MAG, sovereign.getX(), sovereign.getY() + 1.3, sovereign.getZ(), 16, 0.5, 0.5, 0.5, 0.03);
+			playChaosChime(sl, w.position(), 0.88f);
+			sayDuo(owner, "Crown of the Dread Sovereign", "The Bound Sovereign's chains lock onto Chaos's obsidian crown — Strength II & Resistance surge through you!");
+			return;
+		}
+
+		// ---- DUO: BENDER / CAPSHUN / HENRY / NIA / EMMA / STALKER / KEEPER ----
+		// Unlock missing bond achievements promptly on the first nearby check; repeat buffs on a relaxed rhythm!
+		if (bender != null && (!hasAdv(s, owner, "pair_cx_bender") || ThreadLocalRandom.current().nextInt(12) == 0)) {
 			ps.duoCd = 900;
+			grantAdv(s, owner, "pair_cx_bender");
 			owner.addEffect(new MobEffectInstance(MobEffects.SPEED, 200, 1, true, false, true));
 			owner.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 200, 0, true, false, true));
 			sl.sendParticles(DUST_GOLD, bender.getX(), bender.getY() + 0.9, bender.getZ(), 12, 0.4, 0.4, 0.4, 0.02);
 			sayDuo(owner, "Good Boy, Bad Omen", "Bender leaps after one of Chaos's orbiting obsidian crown needles — both surge with Speed II & Strength!");
-		} else if (capshun != null) {
+		} else if (capshun != null && (!hasAdv(s, owner, "pair_cx_capshun") || ThreadLocalRandom.current().nextInt(12) == 0)) {
 			ps.duoCd = 900;
+			grantAdv(s, owner, "pair_cx_capshun");
 			owner.addEffect(new MobEffectInstance(MobEffects.LUCK, 300, 1, true, false, true));
 			owner.addEffect(new MobEffectInstance(MobEffects.HASTE, 200, 1, true, false, true));
 			sayDuo(owner, "Unreliable Narrator", "Mr. Capshun's sketch lines warp into violet crystal geometry as Chaos hovers over his shoulder!");
-		} else if (henry != null) {
+		} else if (emma != null && (!hasAdv(s, owner, "pair_cx_emma") || ThreadLocalRandom.current().nextInt(12) == 0)) {
 			ps.duoCd = 900;
+			grantAdv(s, owner, "pair_cx_emma");
+			owner.addEffect(new MobEffectInstance(MobEffects.SPEED, 220, 0, true, false, true));
+			owner.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 300, 0, true, false, true));
+			owner.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 260, 0, true, false, true));
+			setScore(s, w, "bm.cx_ch", Math.min(100, score(s, w, "bm.cx_ch") + 15));
+			setScore(s, emma, "bm.emc", Math.min(100, score(s, emma, "bm.emc") + 15));
+			drawBeam(sl, w.position().add(0, 1.2, 0), emma.position().add(0, 1.2, 0), DUST_CYAN, 10);
+			sl.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, emma.getX(), emma.getY() + 1.2, emma.getZ(), 10, 0.35, 0.4, 0.35, 0.02);
+			sayDuo(owner, "Wraithfire & Rift", "Emma's soul flames entwine with Chaos's violet rift — both charge up while shielding you with Absorption!");
+		} else if (stalker != null && (!hasAdv(s, owner, "pair_cx_stalker") || ThreadLocalRandom.current().nextInt(12) == 0)) {
+			ps.duoCd = 900;
+			grantAdv(s, owner, "pair_cx_stalker");
+			owner.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 360, 0, true, false, false));
+			owner.addEffect(new MobEffectInstance(MobEffects.SPEED, 220, 1, true, false, true));
+			owner.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 200, 0, true, false, true));
+			if (isDreadNight(s)) owner.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 220, 0, true, false, true));
+			sl.sendParticles(DUST_CRIM, stalker.getX(), stalker.getY() + 1.0, stalker.getZ(), 14, 0.4, 0.4, 0.4, 0.03);
+			sayDuo(owner, "Children of the Dread Night", "The Stalker and Chaos move as twin shadows — granting Dread-born Night Vision, Speed II & Strength!");
+		} else if (keeper != null && (!hasAdv(s, owner, "pair_cx_keeper") || ThreadLocalRandom.current().nextInt(12) == 0)) {
+			ps.duoCd = 900;
+			grantAdv(s, owner, "pair_cx_keeper");
+			owner.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 180, 0, true, false, true));
+			owner.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 200, 0, true, false, true));
+			owner.addEffect(new MobEffectInstance(MobEffects.LUCK, 260, 0, true, false, true));
+			w.heal(6f);
+			for (TamableAnimal a : allies) a.heal(4f);
+			drawBeam(sl, w.position().add(0, 1.2, 0), keeper.position().add(0, 1.3, 0), DUST_GOLD, 12);
+			sayDuo(owner, "Mended Fracture", "The Keeper of Bonds threads gold through Chaos's cracks — warming the whole crew with Regeneration!");
+		} else if (henry != null && (!hasAdv(s, owner, "pair_cx_henry") || ThreadLocalRandom.current().nextInt(12) == 0)) {
+			ps.duoCd = 900;
+			grantAdv(s, owner, "pair_cx_henry");
 			owner.addEffect(new MobEffectInstance(MobEffects.SPEED, 200, 1, true, false, true));
-			owner.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 300, 0, true, false, true));
+			owner.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 300, 0, true, false, false));
 			sayDuo(owner, "Nine Lives, Zero Rules", "Henry bats at the floating tips of Chaos's scythe pinions, scattering bright violet sparks!");
-		} else if (nia != null) {
+		} else if (nia != null && (!hasAdv(s, owner, "pair_cx_nia") || ThreadLocalRandom.current().nextInt(12) == 0)) {
 			ps.duoCd = 900;
+			grantAdv(s, owner, "pair_cx_nia");
 			owner.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 160, 1, true, false, true));
-			owner.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 300, 1, true, false, true));
+			owner.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 300, 0, true, false, true));
 			ps.eye = "happy"; ps.eyeTimer = 80; ps.lastSyncedState = -1;
 			sayDuo(owner, "Static & Purr", "Nia settles beside the warm Dread Spire; its slit-eye softens into starlight and radiates a protective ward.");
 		}
