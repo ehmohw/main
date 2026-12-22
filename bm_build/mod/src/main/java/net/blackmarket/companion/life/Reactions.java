@@ -677,6 +677,7 @@ final class Reactions {
 		Life.S t = k instanceof TamableAnimal ta ? Life.STATES.get(ta) : null;
 		if (t == null || !crew.contains(t)) t = Life.pick(crew);
 		Life.say(t, "kill", null, true);
+		Moments.onBossVictory(p, dead, crew);
 	}
 
 	/** you lie down: they settle near you */

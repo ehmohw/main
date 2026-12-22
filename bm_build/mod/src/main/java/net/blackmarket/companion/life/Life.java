@@ -163,6 +163,7 @@ public final class Life {
 				Memory.tick(p, pp, crew);
 				EmmaAxe.tick(p, pp, crew, fight);
 				GearCombos.tick(p, pp, crew, fight);
+				Moments.tick(p, pp, crew, fight);
 			}
 			Scenes.tick(p, pp, crew, fight);                   // (with none of them left near, a scene still ends - and its props go)
 			states(p);
@@ -229,7 +230,7 @@ public final class Life {
 
 	/** stop what it's doing (its gesture too) */
 	static void end(S st) {
-		if (st.act.equals("fetch")) drop(st);
+		if (st.act.equals("fetch") || st.act.equals("playfetch")) drop(st);
 		if (st.scene != null) { Scenes.Run r = st.scene; st.scene = null; r.abort(st.r.key + " stopped (" + (st.act.isEmpty() ? "-" : st.act) + ")"); }
 		boolean held = st.act.equals("seat") || st.act.equals("nap") || st.act.equals("dance") || st.act.equals("bed") || st.act.equals("sitwith");
 		if (st.cushion != null) {                       // (up off its cushion)
