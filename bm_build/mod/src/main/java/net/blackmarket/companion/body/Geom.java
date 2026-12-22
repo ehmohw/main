@@ -54,6 +54,17 @@ public final class Geom {
 			} catch (Exception ex) {
 				org.slf4j.LoggerFactory.getLogger("bmcompanion").warn("Black Market body shapes didn't load: {}", ex.toString());
 			}
+			// 3.5o: Register exact oriented hitboxes for Follower #65 (The Gem of Chaos — Gothic Dread Spire & Boss).
+			// Underscore fallback below automatically covers all looks (_crimson, _void, _gilded, _diamond, _netherite, _overdrive, _shiny) and eyes!
+			float[][] cxBody  = { { -0.34f, -0.56f, -0.34f, 0.34f, 0.62f, 0.34f } };
+			float[][] cxEye   = { { -0.22f, -0.22f, -0.22f, 0.22f, 0.22f, 0.22f } };
+			float[][] cxCrown = { { -0.36f, -0.18f, -0.36f, 0.36f, 0.26f, 0.36f } };
+			float[][] cxWing  = { { -0.48f, -0.42f, -0.14f, 0.48f, 0.42f, 0.14f } };
+			m.put(Identifier.parse("bm:cx_body"),   new float[][][] { cxBody,  cxBody });
+			m.put(Identifier.parse("bm:cx_eye"),    new float[][][] { cxEye,   cxEye });
+			m.put(Identifier.parse("bm:cx_crown"),  new float[][][] { cxCrown, cxCrown });
+			m.put(Identifier.parse("bm:cx_wing_r"), new float[][][] { cxWing,  cxWing });
+			m.put(Identifier.parse("bm:cx_wing_l"), new float[][][] { cxWing,  cxWing });
 			shapes = m;
 		}
 		if (shapes.containsKey(model)) return shapes.get(model);
