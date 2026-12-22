@@ -636,3 +636,10 @@ lightbringer: Then why do you keep standing in mine?
 @any stalker+kw
 stalker: (it comes to him at once, head low, the way they all used to)
 kw: No. Not me. Go to THEM. ...They'll scratch your ears. I'm told it's good.
+@any pearl+kw
+pearl: Heyyy, KillerWatt! Lookin' sharp, pal!
+kw: I have a name older than your species.
+pearl: Yeah? How's it test with audiences?
+kw: I ENDED you once, bird.
+pearl: And here we both are! You owe me for the brandin', by the way.
+kw: ...How much?

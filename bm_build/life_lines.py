@@ -962,10 +962,6 @@ scene('dread_court_rest', ['kw', 'demo', 'apo'], [
     (0, 0, 'look', -1), (2, 0, 'say', 'Something I\'ve wondered. After. When you stop hating somebody. What goes in the space?'), (62, 1, 'look', 0), (64, 1, 'say', 'Nothing, at first.'),
     (96, 2, 'look', 0), (98, 2, 'say', 'It is remarkably draughty.'), (134, 1, 'say', 'Then somebody asks you to carry something. Or hands you a plate.'), (186, 0, 'say', 'And that\'s ENOUGH?'),
     (212, 2, 'say', 'No. But one does so like the plate.')], weight=2)
-scene('named_by_a_penguin', ['pearl', 'kw'], [
-    (0, 0, 'look', 1), (2, 0, 'say', 'Heyyy, KillerWatt! Lookin\' sharp, pal!'), (40, 1, 'look', 0), (42, 1, 'say', 'I have a name older than your species.'), (82, 0, 'say', 'Yeah? How\'s it test with audiences?'),
-    (120, 1, 'g', 'lunge', 12), (122, 1, 'say', 'I ENDED you once, bird.'), (156, 0, 'g', 'laugh', 24), (158, 0, 'say', 'And here we both are! You owe me for the brandin\', by the way.'), (212, 1, 'say', '...How much?'),
-    (238, 0, 'say', 'See? SEE? He\'s learnin\' the business!')], weight=2)
 scene('not_the_bow', ['emma', 'kw'], [
     (0, 0, 'look', 1), (2, 0, 'say', 'You\'re staring at me again.'), (34, 1, 'say', 'You remember everything. Every cruel word, every bad day. It should have made you mine.'), (92, 0, 'say', 'I remember the good ones too, you know. EVERY good one.'),
     (140, 1, 'g', 'tilt', 24), (142, 1, 'say', '...I hadn\'t counted those.'), (176, 0, 'face', 'smirk', 40), (178, 0, 'say', 'Yeah. Rookie mistake.')], weight=1.5)
