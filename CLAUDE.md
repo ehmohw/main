@@ -146,9 +146,17 @@ follower to the every-follower tests (t138 figurines, t146 frames, t156 dolls, t
 
 **Rapid commits; the owner playtests.** Make the change, compile it, commit and push it in small commits, and say plainly what
 hasn't been tried in game. Don't run bot sweeps or film the client unless the owner asks, or a bug can't be found by reading.
-What's never skipped, being cheap: the mod compiles; and before a package goes out, the pack builds from source and the six
-checks report 0. **Never patch a built pack** (`out_p2`, a zip, the installed jar): it isn't in git, and the next build drops
-it. That's how the Gem of Chaos's models, shop listings and advancements, and 400 lines of chatter, went missing (3.5s).
+Full builds and long checks eat the owner's usage, so (their call, after v3.5s):
+- **Mod-only change:** compile, `package.py` with the packs already built, send. No pack build.
+- **Small datapack or art fix:** change the source AND make the same edit in the built pack (`out_p2`), in the same commit's work; run
+  only the checks that touch it; package and send. Look at the built file first: later passes rewrite lines (tag gates, `mod/ft`
+  numbering, the clock compiled into `ticks.json`), so an edit to a loop line has to be made in its compiled form too. If that isn't
+  a small edit, it's a full build.
+- **Full build and all six checks:** for anything big (a follower, a new phase, many files), and now and then to prove source and
+  pack still match. Group such changes so one build serves several.
+- **Never edit only the built pack.** `out_p2`, the zips and the jar aren't in git, and the next build drops the edit. That's how
+  the Gem of Chaos's models, shop listings and advancements, and 500 lines of chatter, went missing from the repo (3.5s).
+- Keep turns lean: no polling a build, no re-reading what's known, short reports.
 
 ## Follower models: the rules that keep them whole
 
