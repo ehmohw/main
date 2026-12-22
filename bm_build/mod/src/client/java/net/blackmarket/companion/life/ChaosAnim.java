@@ -60,7 +60,7 @@ public final class ChaosAnim {
 			return new Display.RenderState(p -> applyCrystal(inner.get(p), seed),
 				rs.billboardConstraints(), rs.brightnessOverride(), rs.shadowRadius(), rs.shadowStrength(), rs.glowColorOverride());
 		}
-		return new Display.RenderState(p -> applyRig(inner.get(p), role, state),
+		return new Display.RenderState(p -> applyRig(inner.get(p), role, state, seed),
 			rs.billboardConstraints(), rs.brightnessOverride(), rs.shadowRadius(), rs.shadowStrength(), rs.glowColorOverride());
 	}
 
@@ -85,12 +85,31 @@ public final class ChaosAnim {
 		return new Transformation(m.mul(tr.getMatrix()));
 	}
 
-	private static Transformation applyRig(Transformation tr, int role, int state) {
+	/** (3.5y) the pose a part is leaving, and when it left: the owner - it sat "waaaay too fast", every part there in one frame */
+	private static final class Ease { int now, from; float at = -1e9f; }
+	private static final java.util.Map<Integer, Ease> EASE = new java.util.HashMap<>();
+
+	private static Transformation applyRig(Transformation tr, int role, int state, int id) {
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.level == null) return tr;
 		float pt = mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
 		float t = (mc.level.getGameTime() % 100000L) + pt;
 
+		if (EASE.size() > 400) EASE.clear();
+		Ease e = EASE.get(id);
+		if (e == null) { e = new Ease(); e.now = e.from = state; EASE.put(id, e); }
+		if (e.now != state) { e.from = e.now; e.now = state; e.at = t; }
+		float over = ((e.from ^ e.now) & ST_SIT) != 0 ? 36f : (e.now & ST_ATK) != 0 ? 4f : 10f, k = (t - e.at) / over;
+		Matrix4f to = pose(role, state, t);
+		if (to == null) return tr;
+		if (k >= 0f && k < 1f) {
+			k = k * k * (3f - 2f * k);
+			to = new Matrix4f(new Transformation(pose(role, e.from, t)).slerp(new Transformation(to), k).getMatrix());
+		}
+		return new Transformation(to.mul(tr.getMatrix()));
+	}
+
+	private static Matrix4f pose(int role, int state, float t) {
 		boolean sit   = (state & ST_SIT) != 0;
 		boolean walk  = (state & ST_WALK) != 0;
 		boolean atk   = (state & ST_ATK) != 0;
@@ -101,7 +120,7 @@ public final class ChaosAnim {
 
 		// Distinct sinuous levitation bob
 		float bob;
-		if (sit)        bob = 0.028f * (float) Math.sin(t * 0.06f);
+		if (sit)        bob = 0.035f * (float) Math.sin(t * 0.032f);
 		else if (dance) bob = 0.14f * Math.abs((float) Math.sin(t * 0.25f));
 		else if (happy) bob = 0.14f * (float) Math.sin(t * 0.28f) + 0.08f;
 		else if (atk)   bob = 0.08f * (float) Math.sin(t * 0.42f) + 0.06f;
@@ -137,7 +156,7 @@ public final class ChaosAnim {
 			}
 			case 3 -> {
 				// Broken tilted orbiting Dread Crown of 6 crystal needles
-				float spd = sit ? 0.025f : atk ? 0.24f : over ? 0.14f : walk ? 0.11f : dance ? 0.16f : 0.07f;
+				float spd = sit ? 0.006f : atk ? 0.24f : over ? 0.14f : walk ? 0.11f : dance ? 0.16f : 0.07f;
 				float tiltX = sit ? (4f * D) : (over ? 26f : 18f) * D;
 				float tiltZ = sit ? 0f : (14f * D) * (float) Math.sin(t * 0.055f);
 				float cSc = sit ? 0.82f : over ? 1.12f : 1.0f;
@@ -153,7 +172,7 @@ public final class ChaosAnim {
 				float flareY, sweepZ, floatY;
 				if (sit) {
 					// Fold inward cleanly around the spire into a protective diamond cocoon!
-					flareY = -44f + 2f * (float) Math.sin(t * 0.06f);
+					flareY = -44f + 2.5f * (float) Math.sin(t * 0.032f);
 					sweepZ = -18f;
 					floatY = -0.04f;
 				} else if (atk) {
@@ -188,8 +207,8 @@ public final class ChaosAnim {
 					.rotateZ(roll + sign * sweepZ * D)
 					.rotateY(sign * flareY * D);
 			}
-			default -> { return tr; }
+			default -> { return null; }
 		}
-		return new Transformation(m.mul(tr.getMatrix()));
+		return m;
 	}
 }

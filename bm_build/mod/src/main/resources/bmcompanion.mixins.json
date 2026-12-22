@@ -44,7 +44,10 @@
 		"SyncBodiesMixin",
 		"ClickMixin",
 		"PresentLookupMixin",
-		"PresentTagMixin"
+		"PresentTagMixin",
+		"HushSpawnMixin",
+		"HushCustomMixin",
+		"HushSpawnerMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

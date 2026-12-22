@@ -143,6 +143,7 @@ public final class ChaosGem {
 	};
 
 	static final class PetState {
+		double height = 1.04;                             // (3.5y: it sinks to its seat, and rises from it, over a second and a half)
 		final UUID owner;
 		final UUID frameId;
 		final Map<String, UUID> parts = new HashMap<>();
@@ -924,7 +925,7 @@ public final class ChaosGem {
 			Entity e = level.getEntity(entry.getKey());
 			if (!(e instanceof Wolf w) || !w.isAlive()) continue;
 			PetState ps = entry.getValue();
-			double yBase = w.isOrderedToSit() ? 0.68 : 1.04;
+			double yBase = ps.height += Math.clamp((w.isOrderedToSit() ? 0.68 : 1.04) - ps.height, -0.011, 0.011);
 
 			float targetYaw = w.getYRot();
 			LivingEntity tgt = w.getTarget();

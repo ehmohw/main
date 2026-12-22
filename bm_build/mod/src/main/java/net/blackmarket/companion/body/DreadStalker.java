@@ -28,6 +28,7 @@ public final class DreadStalker {
 	private DreadStalker() {}
 
 	public static void init() {
+		Hush.init();
 		Present.watch("bm.stalker", "bm.stkpart");
 		// 1. Creative-only kill on punch (Survival remains unkillable via Resistance 10)
 		AttackEntityCallback.EVENT.register((player, level, hand, target, hit) -> {
