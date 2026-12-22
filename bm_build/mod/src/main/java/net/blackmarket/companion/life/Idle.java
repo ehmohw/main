@@ -175,6 +175,7 @@ final class Idle {
 
 	// ================================================================ 3.5p NIGHTTIME BED SLEEPING & SAFE GROUND NAP
 	static boolean isNight(ServerLevel level) {
+		if (!level.dimension().identifier().getPath().equals("overworld")) return false;
 		long t = level.getDefaultClockTime() % 24000L;
 		return t >= 12500L && t < 23500L;
 	}

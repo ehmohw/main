@@ -99,8 +99,8 @@ public final class FollowerAI {
 		g.bm$goals().addGoal(5, new net.blackmarket.companion.life.Life.Stay(f));   // (3.4f: in a scene, on its spot - not back to you mid-line)
 		g.bm$goals().addGoal(6, new FollowOwnerGoal(f, 1.0, 6.0f, 2.5f));
 		g.bm$goals().addGoal(7, new SpaceGoal(f));                // (3.5h: step aside via normal pathfinding if overlapping another follower)
-		g.bm$goals().addGoal(9, new LookAtPlayerGoal(f, Player.class, 8.0f));
-		g.bm$goals().addGoal(10, new RandomLookAroundGoal(f));
+		g.bm$goals().addGoal(9, new CalmFaceOwnerGoal(f));        // (3.5q: keep idle host yaw smoothly aligned with owner instead of spinning randomly 360°)
+		g.bm$goals().addGoal(10, new LookAtPlayerGoal(f, Player.class, 10.0f));
 		f.setSilent(true);
 	}
 
@@ -246,6 +246,38 @@ public final class FollowerAI {
 
 		@Override
 		public void stop() { dest = null; }
+	}
+
+	/** 3.5q: CALM IDLE FACING - replaces vanilla RandomLookAroundGoal so standing followers don't spin randomly 180° away
+	 *  from the datapack's face_you yaw (which caused limbs to twist and clip across the torso when standing idle or within 1.5 blocks). */
+	static final class CalmFaceOwnerGoal extends net.minecraft.world.entity.ai.goal.Goal {
+		final TamableAnimal f;
+		CalmFaceOwnerGoal(TamableAnimal f) { this.f = f; setFlags(java.util.EnumSet.of(Flag.LOOK)); }
+		@Override
+		public boolean canUse() {
+			LivingEntity o = f.getOwner();
+			return o != null && o.isAlive() && o.level() == f.level() && f.getTarget() == null
+				&& !f.isOrderedToSit() && !f.isPassenger() && !f.isNoAi() && !f.entityTags().contains("bm.lfh")
+				&& f.getNavigation().isDone() && f.distanceToSqr(o) <= 10.0 * 10.0;
+		}
+		@Override public boolean canContinueToUse() { return canUse(); }
+		@Override
+		public void tick() {
+			LivingEntity o = f.getOwner();
+			if (o == null) return;
+			double dx = o.getX() - f.getX(), dz = o.getZ() - f.getZ();
+			if (dx * dx + dz * dz < 0.04) return;
+			float target = (float) (Math.toDegrees(Math.atan2(dz, dx)) - 90.0);
+			float cur = f.getYRot();
+			float diff = net.minecraft.util.Mth.wrapDegrees(target - cur);
+			if (Math.abs(diff) > 2.0f) {
+				float next = cur + Math.max(-8.0f, Math.min(8.0f, diff));
+				f.setYRot(next);
+				f.setYBodyRot(next);
+				f.setYHeadRot(next);
+			}
+			f.getLookControl().setLookAt(o, 10.0f, 10.0f);
+		}
 	}
 
 	/** 3.2r: HOLD - at its post: back to it when it's strayed (a fight over), else stand there - never following you */

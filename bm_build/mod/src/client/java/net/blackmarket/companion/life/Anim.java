@@ -193,12 +193,17 @@ public final class Anim {
 		Display root = rootId != null && mc.level.getEntity(rootId) instanceof Display d ? d : null;
 		if (root == null) return false;
 		float yaw = root.getYRot(pt);
-		float dt = m.lastT < 0 ? 0 : Math.max(0, Math.min(0.1f, (t - m.lastT) / 20f));
-		if (t < m.lastT - 1) dt = 0;
+		// (3.5q: Anim.wrap skips frame() while no gesture is active; if >4 ticks elapsed since last frame, reset stale motion
+		//  history so starting an idle gesture never produces fake velocity/yaw spikes or snaps the head from an old body yaw!)
+		boolean stale = !m.init || m.lastT < 0 || (t - m.lastT) > 4f || t < m.lastT - 1f;
+		float dt = stale ? 0 : Math.max(0, Math.min(0.1f, (t - m.lastT) / 20f));
 		m.lastT = t;
 		// how it's moving: its turn rate, its speed forward, landing
-		if (!m.init) { m.init = true; m.yaw = yaw; m.body = yaw; m.px = host.getX(); m.py = host.getY(); m.pz = host.getZ(); }
 		Vec3 hp = host.getPosition(pt);
+		if (stale) {
+			m.init = true; m.yaw = yaw; m.body = yaw; m.px = hp.x; m.py = hp.y; m.pz = hp.z;
+			m.yawRate = 0; m.speed = 0; m.lookYaw = 0; m.lookPitch = 0; m.spr.clear();
+		}
 		float bodyWas = m.body;
 		// (3.4l, the owner: "the new code that allows followers to track the player is resulting in a lot of wonky movements" - 3.4g
 		//  drew the body held at its own yaw, turned back about its feet, while the host turned: any part not yet bent (a part the
@@ -362,20 +367,20 @@ public final class Anim {
 			if (look != null && hid != null && mc.level.getEntity(hid) instanceof Display hd) {
 				Vec3 from = hd.getPosition(pt).add(0, 0.2, 0), to = look.getEyePosition(pt);
 				Vector3f d = new Vector3f((float) (to.x - from.x), (float) (to.y - from.y), (float) (to.z - from.z));
-				// (3.4g, the owner: "follower's heads seem to lag behind their body when they go to sit" - the pack turns a sitting
-				//  follower to face you, and the head, eased from where it was looking relative to the body, swung round after it a
-				//  half second late: carried by the body's turn, it keeps looking where it looked, and only its own look is eased)
+				// (3.5q: clamp head look to a natural ±28° yaw / ±16° pitch — the pack's own idle poses already rotate heads
+				//  up to ±28°, so stacking ±65° twisted heads into shoulders, helmets, and weapons!)
 				Vector3f d0 = new Quaternionf().rotationY(bodyWas * D).transform(new Vector3f(d));
 				new Quaternionf().rotationY(m.body * D).transform(d);
-				m.lookYaw = clamp(m.lookYaw + wrap((float) Math.toDegrees(Math.atan2(d.x, d.z) - Math.atan2(d0.x, d0.z))), -65, 65);
-				ty = clamp((float) Math.toDegrees(Math.atan2(d.x, d.z)), -65, 65);
-				tp = clamp((float) -Math.toDegrees(Math.atan2(d.y, Math.sqrt(d.x * d.x + d.z * d.z))), -30, 30);
-				if (Math.abs(Math.toDegrees(Math.atan2(d.x, d.z))) > 110) { ty = 0; tp = 0; }
+				m.lookYaw = clamp(m.lookYaw + wrap((float) Math.toDegrees(Math.atan2(d.x, d.z) - Math.atan2(d0.x, d0.z))), -28, 28);
+				float rawYaw = (float) Math.toDegrees(Math.atan2(d.x, d.z));
+				ty = Math.abs(rawYaw) > 95 ? 0 : clamp(rawYaw, -28, 28);
+				tp = Math.abs(rawYaw) > 95 ? 0 : clamp((float) -Math.toDegrees(Math.atan2(d.y, Math.sqrt(d.x * d.x + d.z * d.z))), -16, 16);
 			}
 			if (napA > 0.5f) { ty = 0; tp = 0; }
 			m.lookYaw += (ty - m.lookYaw) * Math.min(1, dt * 6);
 			m.lookPitch += (tp - m.lookPitch) * Math.min(1, dt * 6);
-			Quaternionf h = new Quaternionf().rotateY(m.lookYaw * D).rotateX(m.lookPitch * D);
+			// Blend head tracking with the gesture envelope e so it eases smoothly in and back to 0 without snapping!
+			Quaternionf h = new Quaternionf().rotateY(m.lookYaw * e * D).rotateX(m.lookPitch * e * D);
 			switch (g) {
 				case "nod" -> h.rotateX(18 * D * (float) Math.sin(u * Math.PI * 4) * e);
 				case "shake" -> h.rotateY(25 * D * (float) Math.sin(u * Math.PI * 6) * e);
@@ -425,7 +430,7 @@ public final class Anim {
 				default -> {}
 			}
 			if (who.kind.equals("quad") && sitA > 0) q.rotateX(-22 * D * sitA * (1 - napA));
-			if (who.kind.equals("biped") && napA > 0) q.rotateX(10 * D * napA);
+			if (who.kind.equals("biped") && napA > 0 && !sleep) q.rotateX(10 * D * napA);
 			if (!isIdentity(q)) m.rot.put(who.body, q);
 		}
 		// arms (a quad's front legs)

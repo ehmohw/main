@@ -396,7 +396,7 @@ public final class Life {
 	 *  wandering back to you mid-line) */
 	public static final class Stay extends Goal {
 		final TamableAnimal f;
-		public Stay(TamableAnimal f) { this.f = f; setFlags(EnumSet.of(Flag.MOVE)); }
+		public Stay(TamableAnimal f) { this.f = f; setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK)); }
 		@Override public boolean canUse() {
 			S st = STATES.get(f);
 			if (st == null || f.getTarget() != null || f.getOwner() == null || f.distanceToSqr(f.getOwner()) >= 16 * 16) return false;
