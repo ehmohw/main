@@ -1,0 +1,324 @@
+@apo
+hi: You called. I came. Note the order of events; it was not always so. | Good. I was growing eloquent with nobody to hear it. | At your disposal, {you}. Within reason.
+am: The sun again. I ruled for an age and never once thanked it.
+night: The hour when kings used to send for me. I prefer how you ask.
+snow: You have summoned a serpent into SNOW. I shall remember this fondly in a warmer place.
+hot: Ah. Warm stone. You are forgiven for everything.
+ocean: My land went into that water. I put it there. ...Let us stand a moment.
+cherry: Blossom. How frivolous. Do not hurry us along.
+p.market: I once taxed a place like this. I now understand why nobody smiled. | Do count your change. And your fingers.
+p.ship: A thousand soldiers and one opinion. I had that, too. It is dreadfully quiet. | They improve things until nothing is left of them. I recognise the method.
+p.grave: Some of these are here on my account. I shall be brief, and quiet. | No epitaph is ever as long as the apology.
+p.old: They always build the throne too high. One can't hear anything from up there. | I would have hung banners. I was insufferable.
+p.dungeon: Do stay behind the coils. They are there to be stayed behind. | A trap. How nostalgic. I used to commission these.
+p.dread: I harnessed this once. Or so I told everyone. It was holding the other end. | If it offers you anything, {you}, anything at all, you are to laugh.
+p.deep: I know what waits at the bottom of such stairs. I have been it. | You brought me to the one place I was afraid of, and here I am, not afraid. Curious.
+p.nether: At last, a sensible climate. | One might winter here. Were it not for the screaming.
+p.ruin: Every ruin was once somebody's certainty. | I made places look like this. I don't enjoy that I can date it by eye.
+p.odd: I haven't the least idea what this is, and I find that delightful. | Architecture by someone with no advisors. Enviable.
+m.elite: Overdressed. I approve, and shall now ruin it.
+m.champ: A champion! Do let me; I have been so good lately.
+m.blood: Red suits nobody's sky.
+r.place: I found myself describing {place} to my brother. I believe I embellished your part. | {place} has stayed with me. Few things have the nerve.
+r.boss: {boss} fell, and you laughed, and I remember thinking: so that is what winning is for. | You might have run from {boss}. I had a speech ready in case you did.
+r.close: You were very nearly gone that day, and I discovered I have a heart. It was most unpleasant.
+r.storm: That bolt was not mine. I should like it on the record.
+low: I am quite well. I am simply being quiet in a meaningful direction. | Some days the past has very long arms.
+high: I am in excellent spirits. Alert the historians. | I believe I am happy. How does one stop smirking?
+fr: {other}, sit. I shall coil. It's warmer than it looks. | I was wrong about you, {other}. I collect such occasions now. | If I grow pompous, {other}, you have my leave to step on my tail.
+re: You flatter me. Continue. | ...Thank you. I am still learning what to say after that. | Hm. Well put.
+food: golden_apple ; golden_carrot rabbit_stew honey_bottle cooked_rabbit ; sweet_berries dried_kelp cookie melon_slice
+hint: There was an orchard, once, where the apples were gold. I ate them to look important. I miss them because they were good. | One craves a little something gilded. Fruit, ideally.
+picky: You refused that, {other}? I once had a cook exiled for less. ...I sent him an apology. And a cake.
+yuck: {other}, I have swallowed whole goats, and I could not swallow that.
+disc: Ah. My theme. The menacing part is quite good. ...Is the ending always so sad?
+biome: desert jungle badlands
+wish: hot:sand ~ Bask in the desert ~ I have a small, undignified request. Sand. Sun. An hour of lying upon one, beneath the other. ~ A desert, then. Bring water for yourself. I shall bring languor. ~ Ahhh. Say nothing. Nobody say anything at all. ~ I have had triumphs with less in them than that. Thank you.
+wish: place:om_palace ~ Call upon his brother's palace ~ My brother keeps a palace. I have never knocked on its door. I have only ever... arrived. ~ We shall go as guests. I'll practise the word. ~ So. It has a doorbell. All this time, it had a doorbell. ~ I expected to feel shut out. I was the one who shut it. One can open a thing from either side, it seems.
+k: gold_block ~ The Serpent's Pardon ~ strength:hot ~ I have signed ten thousand decrees, and this is the only one I wrote myself. By order of a former king: you are to be happy, wherever I am able to arrange it. - Apophiss ~ I had a speech. It was magnificent. I find I only want to say: here, and thank you.
+home: gold_block campfire magma furnace ~ nod ~ wax_off ~ (he polishes it until he can see himself, and then until he can see you) | Warm stones and a clean floor. I ask so little, these days.
+
+@tul
+hi: Aye, aye. What's the heading? | Captain Tullius, reportin'. Madam. Sir. Whichever we're havin'. | Took me a moment. I were combin' me beard.
+am: Mornin'. Smell o' salt and a clear sky. Or I'm imaginin' it. I do that.
+rain: Bit of weather! Now it feels like home.
+snow: Ahh, a proper frost. Me joints have stopped complainin'.
+ocean: There she is. Hello, love. Miss me?
+hot: I'm drippin'. Don't look. A gentleman doesn't drip.
+nether: Ye've brought an ice pirate to a FURNACE. I admire the nerve.
+village: Hats off, voices down. Folk get funny about pirates.
+p.market: I sold a cannon here once. Not mine. | Mind the fella with the smile. I'm the fella with the smile.
+p.ship: Now THAT'S a ship. No sails, no soul, but look at her size. | Where's the wheel? A ship wants a wheel. How d'ye grip a BUTTON in a storm?
+p.grave: Evenin', all. Don't get up. | The kingdom never dug one for me. I'd have liked a nice view.
+p.old: Fine timbers. Shame about the leak. ...The whole sea bein' the leak. | I deserted a place like this. Walls look different when ye've run from 'em.
+p.dungeon: Blunderbuss first, questions later, tea after. | I'll take the stern. Shout if it goes dark.
+p.dread: That's an ill wind, that. And there's no wind. | I've seen men sign on with somethin' that smelled like this. Good pay. Never seen again.
+p.deep: Deeper than I've ever sunk, and I've SUNK. | If I freeze up down here, give me a kick. That weren't a pun. It were a bit of a pun.
+p.nether: Ship o' mine wouldn't last a minute here. Nor will me eyebrows. | It's drier than a sermon.
+p.ruin: Salvage! ...Respectful salvage. | Somebody abandoned ship. Can't blame 'em.
+p.odd: I've sailed every sea and never once seen that. | I'll have a drink before I have an opinion.
+m.elite: Fancy buckles on that one. I'll be havin' those buckles.
+m.champ: Madam, sir, we are about to be in a FIGHT.
+m.blood: Red moon at night... no. That's not how it goes, is it.
+r.place: Remember {place}? I tell it with more cannons. | I marked {place} on me chart. Little heart next to it. Don't tell Leo.
+r.boss: {boss}! Ha! Went down with all hands. All of 'em ITS hands. | I've fought navies with less in 'em than {boss}.
+r.close: Ye near went under, that day. I've lost a crew before. I'll not do it twice.
+r.storm: That bolt! Took me straight back to the mainmast. Good mast, that. While it lasted.
+low: The cold's inside, some days. It don't thaw. It'll pass. | I'm just listenin' for a ship that's not comin'. Don't mind me.
+high: I could sing! I'm GOING to sing. Ye can't stop a captain on his own deck. | Fair wind, good crew. What more's there?
+fr: {other}, me old mate, ye look like ye need a hat. | I'd have ye on my crew, {other}. Proper contract and everythin'. | If I ever drift off, {other}, sing somethin'. I'll find me way.
+re: Ye're a scoundrel. I mean that kindly. | Aye. Aye, alright. | Well now I've somethin' in me eye. Ice, probably.
+food: cooked_salmon ; cooked_cod bread rabbit_stew dried_kelp ; beetroot beetroot_soup melon_slice
+hint: Three hundred years o' hard tack, and all I ever dreamed of was salmon. Done on the coals. Skin all crisp. | Fish that swims UPSTREAM. That's a fish with character. That's the one I want on me plate.
+picky: Turnin' down good rations, {other}? On MY ship ye'd eat the barrel after.
+yuck: That's purple, {other}. Food's not to be purple. That's a bruise.
+disc: That's my shanty! The slow bit's where I died. Lovely, ain't it?
+biome: frozen_ocean cold_ocean ocean
+wish: biome:frozen_ocean ~ Sail the frozen sea ~ I've a mind to see the ice again. The real ice. Out where she drifts. ~ North by north. Ye'll know it when yer breath turns solid. ~ Hear that creak? That's the sea talkin' in her sleep. ~ I froze out there alone, ye know. Funny. It's not a cold place at all, with company.
+wish: place:tul_ship ~ Go back aboard the old ship ~ Me ship's still out there. She'll be cross with me. Come and stand between us, would ye? ~ Cold water. Blue lanterns. She only shows herself to them that's lookin'. ~ Hello, old girl. Brought somebody to meet ye. Be nice. ~ Every hand I ever lost, I lost off that deck. Tonight I walked off it with a friend. That's one back.
+k: nautilus_shell ~ The Captain's Second-Best Shell ~ breath ~ Hold it to yer ear. That's not the sea, that's me, snorin'. Ye've a berth on any deck I walk, till the ice melts and after. Yr. obt. pirate, T. ~ I'd give ye the ship, but she bites. Have this.
+home: barrel water ice ~ cheer ~ splash ~ (he sings one verse of something, forgets the second, and sings the first again) | Barrel's empty. Who's been at me barrel? ...Oh. Aye. Me.
+
+@omega
+hi: I was already on my way. The dead are punctual. | You have my attention, {you}. It is considerable. | Summoned. Politely, too. That is new.
+am: Daylight. I had forgotten it does this every day.
+night: Ah. My hours. Shall we be ominous?
+rain: It goes straight through me. A strange comfort.
+cave: Good acoustics. ...OOOO. Forgive me.
+village: I shall stand behind something. They were having such a nice day.
+end: Even the dark is tidy here. I could rule this.
+p.market: They haggled with me for my own crown, once. I admired it. | The dead have no pockets. I find this place relaxing.
+p.ship: One will, and ten thousand hands. I was a king, not a leash. | They do not haunt well, machines. There's nobody in to frighten.
+p.grave: These are quiet neighbours. I have asked them to keep an eye on you. | I hold no authority here. They simply make room.
+p.old: I know this silence. It is what is left when servants stop lighting lamps. | A great hall is only a room that is waiting for someone.
+p.dungeon: I shall go through the wall and tell you what I see. ...It was a wall. | Mind the floor. I need not, but you must.
+p.dread: I was warned of this, and I nodded, and I did as I liked. Be better than a king. | It remembers me. I had hoped it wouldn't.
+p.deep: I spent four centuries under dark water. This is only further down. | Speak to me as we go. Voices carry less far than you think, in here, and matter more.
+p.nether: The crowd here is restless. I would not have let them in, either. | Heat. I recall not liking it. How nice, to recall something.
+p.ruin: Someone's palace, to them. | I can almost see who swept this step.
+p.odd: I have reigned, died and returned, and this is still the strangest thing this week. | I should like one of these.
+m.elite: It wears its rank well. Relieve it of both.
+m.champ: Kneel, champion. No? They never do.
+m.blood: The moon should not bleed. I had laws about that.
+r.place: {place} comes back to me more clearly than my own coronation. You were there, for one of them. | I speak of {place} to the ones who can't travel. They ask after you.
+r.boss: {boss} looked past me, at you, and was afraid. I felt rather proud. | A king sends others against such as {boss}. You went yourself.
+r.close: I felt you come near to my side of things, that day. I have never been so glad to see someone leave.
+r.storm: The bolt passed through me. You asked if I was all right. Nobody has asked me that since I died.
+low: I am a little thin today. In the other sense. | Do not mind the cold spot. It's only a mood.
+high: I laughed, earlier. The candles went out. I regret nothing. | The curse is gone, the sun is out, and somebody saved me a chair.
+fr: {other}, I have decided to haunt you. It's an honour. There's a waiting list. | Sit, {other}. I forget how, but I enjoy watching it. | You have the manners of someone well raised, {other}, or well forgiven.
+re: You are kind. I shall allow it. | ...Hm! A joke. I see. Very good. | I'd be glad of that.
+food: golden_apple ; honey_bottle pumpkin_pie cooked_mutton glow_berries ; cookie dried_kelp rotten_flesh mushroom_stew
+hint: I cannot taste much. But gold rings, somehow. Even in an apple. | At my table there was a dish of golden fruit nobody dared touch. I have always wanted to dare.
+picky: To have a tongue, {other}, and refuse it work. The living are extraordinary.
+yuck: I am dead, {other}, and THAT gave me a chill.
+disc: They kept the bells in. I wasn't certain anyone remembered the bells.
+biome: dark_forest swamp deep_dark
+wish: night:sky ~ Walk under the night sky ~ I should like to walk under the open sky at night, with nothing to guard and nobody to frighten. ~ Somewhere clear, then. I'll keep my feet near the ground for you. ~ For four hundred years there was water where those are. ~ I used to be buried beneath a sky I couldn't see. You keep giving me the lid back.
+wish: place:graveyard ~ Pay respects at a graveyard ~ There are people I owe a visit. They will not mind that you come. They rather hope so. ~ A graveyard. Any will do. Word travels, among us. ~ Good evening. ...Yes. This is the one I told you about. ~ They approve of you. I didn't ask them to. The one in the corner says your boots are loud.
+k: soul_lantern ~ The Lamp Never Let Go Out ~ night_vision ~ Pistachio kept one lamp burning for me for four centuries, so I would know the way home. I have found I don't need it. You do rather wander about in the dark. - Omega, Rex ~ A king gives land. I've only a lamp. But it has never once gone out.
+home: soul lantern candle bed ~ bow ~ soul ~ (every flame in the room leans towards him, then straightens up) | I'm not haunting. I'm residing.
+
+@fishy
+hi: Good day, good day! Do excuse the splash. | At your service, {you}! Bowl polished, monocle in. | You called, and I came at a dignified trot!
+am: A very good morning! Is it time for tea? It's always time for tea.
+rain: Marvellous! A top-up!
+hot: One does worry about evaporation.
+snow: If I begin to clink, kindly bring me indoors.
+ocean: Cousins! ...They never write.
+cave: Fascinating strata! Oh, do look at the strata!
+village: What charming people. That one is holding a net. Why is that one holding a net?
+p.market: My word. That's a genuine. And THAT'S a genuine fake. | A curator could weep in here. I shall wait until I'm outside.
+p.ship: Specimens in glass. I know that they mean it scientifically. I still don't care for it, for reasons you may see on my shoulders. | No labels on ANYTHING. Barbarians.
+p.grave: The lettering is exquisite. One does feel rude for reading it. | Let us walk softly. My feet do slap.
+p.old: The history in this room! Nobody lean on the history! | I should like to catalogue every spoon.
+p.dungeon: I shall observe from slightly behind you. For science. | Traps are so rarely in good repair. ...Ah. This one is.
+p.dread: The water in my bowl has gone quite still. It never does that. | I would not put this in the Cabinet. I'd not put it in a locked box in the Cabinet.
+p.deep: One keeps a stiff upper lip. One hasn't got lips, as such, but one keeps it. | If the glass cracks, {you}, do be quick with a bucket.
+p.nether: I'm being POACHED. | I say, at this temperature I believe I qualify as a soup.
+p.ruin: In situ! Oh, how I love those words! | Late period, I should think. Or a very bad early one.
+p.odd: Not one reference work mentions this. I shall have to write one! | How perfectly peculiar. Hold my monocle.
+m.elite: A superior specimen! Superior at a distance!
+m.champ: I say, is one permitted to resign from a fight?
+m.blood: That is not a healthy colour for a moon.
+r.place: I've written up {place} for the Cabinet. You have a footnote. Several, in fact! | Do you recall {place}? I kept a pebble. It's here in the bowl with me.
+r.boss: I still have the notes I took during {boss}. They're mostly the word "help". | You were splendid against {boss}. I was largely upside down.
+r.close: You gave me such a fright that day that I swam in a circle. For an hour.
+r.storm: Do you know, that lightning made my water taste of coins?
+low: I'm perfectly well. The bowl simply feels rather small today. | One does miss the sea, now and then. Silly, really. I was never in it.
+high: What a DAY! I feel positively carbonated! | I could curate the entire WORLD!
+fr: {other}, my dear fellow, would you mind? There's a smudge just there. Where I can't reach. | I should like you in the Cabinet, {other}. As a visitor! As a VISITOR! | {other}, you are in excellent condition for your period.
+re: You are too kind! | Quite so, quite so. | I shall treasure that. In a drawer. With a label.
+food: dried_kelp ; bread cake cookie honey_bottle beetroot ; cod salmon tropical_fish cooked_cod cooked_salmon pufferfish
+hint: Something crisp, something green, something of the sea - and NOT, I beg you, anything that had a face. | I do so enjoy a sheet of kelp with my tea. Dried. Lightly.
+picky: But it's KELP, {other}! It's practically a delicacy! It's practically my AUNT!
+yuck: {other}. That was somebody's nephew.
+biome: ocean river beach
+wish: biome:ocean ~ Meet the relatives ~ This is a trifle embarrassing. I should like to see my relatives. I've never actually met them. ~ The sea, yes. I'll do the talking. I've prepared some remarks. ~ Hello! I'm - oh, they've gone. No, there's one! It LOOKED at me! ~ They didn't say much. But I waved, and one of them did a sort of turn. I think it went very well.
+wish: place:ruins_overworld ~ Explore a buried ruin ~ A proper dig, {you}! Something underground, forgotten, with the dust still on. Would you? ~ Bring a lamp. I'll bring enthusiasm. ~ Untouched. Nobody has stood here since whoever swept it last. ~ I've curated other people's discoveries all my life. That was the first one with my own footprints in it.
+k: spyglass ~ Exhibit One ~ haste:cave ~ ITEM: one spyglass, brass, slightly foxed. PROVENANCE: a grateful fish. SIGNIFICANCE: the curator considers the person who holds this to be the finest thing he ever found. NOT FOR SALE. ~ I've never given away an exhibit before. My hands are quite damp. They are always damp. But more so.
+home: shelf bookshelf chest decorated_pot ~ nod ~ bubble_pop ~ A place for everything, and a small card beside it. | (he dusts the shelf, then his own bowl, then the shelf again)
+
+@dennis
+hi: Oi oi! What are we diggin'? | Dennis reportin'! Wrench, check. Beard, check. | You whistled? I heard gold.
+am: Mornin'! First shift's the best shift.
+cave: NOW you're speakin' my language! Smell that rock!
+night: Day, night, all the same down a hole.
+ocean: Too much wet. Where's the floor?
+snow: Beard's froze solid. Tap it! It goes DONG!
+nether: Gold in the WALLS, {you}! The actual WALLS!
+village: Anyone need a well? I do wells.
+p.market: Hands off the goods, lads, I'm just lookin'! With me hands. | Pearlman's got a scale here that weighs light. I never said nothin'.
+p.ship: Riveted by an artist and wired by an idiot. | Gimme ten minutes and a wrench and this thing's MINE.
+p.grave: Good clean edges on them holes. Respect. | I don't dig here. Every digger's got a line.
+p.old: Load-bearin', that one. That one ain't. ...Don't touch that one. | Feel that floor? There's another floor under it.
+p.dungeon: Tap first, step second. That's how I've still got two feet. | That's a false wall! ...No, it's a real wall. Ow.
+p.dread: The rock's gone wrong. It should ring, and it don't. | You ever hit a seam, and it hits you back? That's this place.
+p.deep: Deepest I've been. And that's me sayin' it. | If the roof goes, you go. I'll hold it. I'm short but I'm wide.
+p.nether: Hot work! Lovely stuff! Get that gold out from behind the angry pigs! | I've had soup warmer than this. Good soup, though.
+p.ruin: Oh, there's a chest in here. I can smell the hinges. | Bad mortar. That's why it's a ruin.
+p.odd: Who drew up the PLANS for this? | I'd live here. I'd need a shelf.
+m.elite: Look at the plate on him! That's good plate! Don't dent it!
+m.champ: Big fella! Aim for the shins! I always do!
+m.blood: Sky's gone like hot iron. Never trust it.
+r.place: Remember {place}? I left me second-best chisel there. | Best bit of {place} was the floor. Best floor I ever stood on.
+r.boss: {boss}! CLANG! Right on the kneecap! That was me! | I tell the lads at Buddie Haven about {boss}. They reckon I made you up.
+r.close: You were proper pale that time. I had me soup out for you and everythin'.
+r.storm: That lightnin' hit so hard me wrench stuck to me hat!
+low: Hit nothin' but gravel today, me. Up here, I mean. In me head. | Bit homesick for a tunnel.
+high: I'm on a rich seam today, {you}! | Could dig to the other side! Could dig to the other side and BACK!
+fr: {other}, you're solid. That's the best thing you can call anybody. | Got you a rock, {other}. It's a good one. Feel the weight. | Halves on whatever's in the next wall, {other}?
+re: Hah! You're alright. | Deal! Spit and shake! ...No? Just shake. | Me beard's blushin'.
+food: mushroom_stew ; bread cooked_beef baked_potato rabbit_stew ; sweet_berries melon_slice dried_kelp cookie
+hint: You know what grows best down a mine? Mushrooms. You know what goes best in a bowl? Same answer. | Give me a stew you can stand a spoon in. Brown one. Or the red one. Or BOTH.
+picky: You don't like STEW, {other}?! Next you'll tell me you don't like FLOORS!
+yuck: Fruit, {other}? Raw? In the open air? Where's the GRAVY?
+biome: cave badlands mountain
+wish: deep:-20 ~ Go deep underground ~ I'm not askin' for much. I just want to go DOWN. Proper down. With somebody. ~ Stairs, ladder, big hole, I ain't fussy. Past where it goes dark. ~ Shhh. Hear it? That's the whole world, sittin' on top of us, not fallin'. ~ Me dad took me down my first shaft. Never took anyone meself, till now.
+wish: bring:raw_gold ~ Show him some raw gold ~ I ain't askin' to keep it! I just want to hold a bit. Raw gold. Straight out the ground. ~ Raw, mind! Not cooked! ~ Ohhh, look at it. Look at it. It don't even know it's gold yet. ~ You can have it back. ...That's the first time I ever said that. Hm! Didn't hurt.
+k: raw_gold ~ The One He Kept ~ haste ~ first nugget i ever dug. never showed nobody. its not worth much its a bit small. your worth more. dennis ~ Don't bite it! Everybody always bites it! ...Go on then. Just a nibble.
+home: stone brick deepslate wall ~ tilt ~ crit ~ (tap. tap tap.) Hollow. ...Hollow! {you}, there's a HOLLOW BIT! | (tap tap) Solid. Solid. Lovely bit of solid.
+
+@pistachio
+hi: Oh! You rang! I do love being rung for. | Good day, {you}! I've brought a spare hat, in case of guests. | Coming, coming! Mind the draught, that's only me.
+am: Good morning! I've aired everything. Including myself.
+night: Shall I light the lamps? I'll light the lamps.
+rain: Oh dear, I do go a little transparent when it's damp.
+snow: I shall need a broom. A much bigger broom.
+cave: Goodness. When did anyone last dust in HERE?
+village: So many chimneys! So many mantelpieces!
+nether: Oh, the SOOT.
+p.market: Everything here is out of place, and yet it's all exactly where someone put it. I feel faint. | I straightened one rug, and a man thanked me with a knife.
+p.ship: Not a speck of dust! ...I don't trust it. | There's nowhere to hang a hat. What sort of people have nowhere to hang a hat?
+p.grave: I have tidied a few leaves away. I hope that's all right. | Good evening, good evening, don't mind me, just passing through. Oh! I made a pun.
+p.old: Oh, it only wants a little love. And a mop. | Somebody polished that rail every morning. You can feel it.
+p.dungeon: I'll carry the lamp! Lamps are my strong suit. | Such a mess! Bones EVERYWHERE!
+p.dread: My hat has gone all small. It does that when it's frightened. | I knew a hat that came too near to this. Please keep close.
+p.deep: I shall hum. Humming helps. It helps ME, at any rate. | Four hundred years I kept a lamp lit in the dark. I can manage one staircase.
+p.nether: The upholstery here is ON FIRE. | My tea has boiled itself.
+p.ruin: Poor old thing. No one said goodbye to it properly. | I'll just stand this vase up. There. Better.
+p.odd: How very eccentric! I must have the name of their decorator. | My hat adores it.
+m.elite: He's very well turned out! What a pity he's trying to kill us!
+m.champ: Oh dear. Oh DEAR. Shall I fetch a bigger broom?
+m.blood: The moon wants rinsing.
+r.place: I still think of {place}. I left it tidier than we found it. | You held the door for me at {place}. I go through doors. You held it anyway.
+r.boss: I threw a teacup at {boss}. I don't believe it noticed. I shall always be proud of it. | When {boss} fell, my hat did a little dance. All on its own.
+r.close: You were so very nearly one of us, that day. I had started to lay out a hat. I've put it away. I'm glad.
+r.storm: That thunder went right through me! Well. Everything does.
+low: I dusted the same shelf three times today. I think I may be a little blue. | It's only that I don't remember, sometimes, and then I remember that I don't.
+high: Everything sparkles! EVERYTHING! | I could serve tea to a hundred!
+fr: {other}, you've a thread loose. There! Good as new. | I put your name on a cup, {other}. It's yours. It lives by the window. | Is it too forward to call us friends, {other}? My hat says no.
+re: Oh! Oh, how lovely. | You'll make me flicker! | My hat is blushing. Can you tell?
+food: cookie ; cake pumpkin_pie bread honey_bottle ; dried_kelp beetroot_soup cooked_rabbit rotten_flesh
+hint: Tea without something to dunk is only hot water with ambitions. | I baked, once, I'm almost sure of it. Something small and round. With chips.
+picky: You don't care for it, {other}? I'll just... put it back on the doily. For later.
+yuck: Oh, {other}. With your FINGERS?
+disc: It has a harpsichord! {you}, I have a HARPSICHORD!
+biome: meadow flower cherry plains
+wish: bring:poppy ~ A flower for the table ~ It's a silly thing. The table's bare. Might you bring me a poppy? One would do. ~ Red ones are the cheeriest. No hurry! I've been waiting four hundred years for a centrepiece. ~ Oh, look at it. It's leaning toward you. ~ I'd dusted that table every day, and it was never once pretty. It only wanted something alive on it.
+wish: camp:fire ~ Tea by the fire ~ Would you take tea with me? Outdoors. By a fire. Like people do. ~ I have the cups! Oh, where are the - I have the cups! ~ One lump or two? I'm afraid it's all imaginary. But it's imagined very well. ~ I have served a great many teas. I don't believe I had ever been asked to sit down for one.
+k: flower_pot ~ A Cup with Your Name On ~ regen:home ~ It's a flower pot. All the cups were taken. But I've written your name on the bottom, in my best hand, and there will always be a place laid for you, wherever I'm keeping house. - P. (and hat) ~ I've polished it. Twice. Do you like it? You can say if you don't. Oh, please like it.
+home: carpet flower_pot chest table painting ~ spin ~ poof ~ There! No, wait. A little to the left. THERE. | (he straightens it. It was straight. It's straighter.)
+
+@ashur
+hi: What? I was napping in a volcano. | You called. This better be flammable. | Hey. Miss me? Course you did.
+am: Sun's up. Only competition I respect.
+night: Dark, huh? Want me to fix that?
+rain: Are you KIDDING me? You called me out in THIS?!
+snow: Nope. Nope. Nope nope nope. ...Fine. But I'm melting a circle.
+ocean: Keep that thing away from me. Yes, the ocean.
+nether: HOME! Well. Holiday home.
+hot: Finally someone set the weather right.
+cave: Four hundred years inside a rock, and you bring me to another rock.
+p.market: One spark and this whole street's a bonfire. I'm just saying. I'm not DOING. | That guy sells fire charges for HOW much? I'm sitting on a fortune.
+p.ship: They stole a STAR? They stole a star and put it in a TANK? Oh, I'm going to break so much stuff. | Metal walls. Metal floor. I give it five minutes before somebody's boots melt.
+p.grave: I'll keep it low. Just enough to see by. | Nobody gets woken up. Not on me.
+p.old: It's got a fireplace the size of a horse, and nobody's LIT it? | Royals. Forty rooms, and not one of 'em warm.
+p.dungeon: I'll light it up, you knock it down. | Torches? Please. I AM the torch.
+p.dread: Fire doesn't like it in here. Look. It's leaning away. | I was alone in the dark for four hundred years. This place can get in LINE.
+p.deep: Stick close. I'm the only light it can't reach in and put out. | Deep, dark and full of itself. I'm gonna burn my name in the floor.
+p.nether: Smell that? Breakfast. | The lava says hi. It's shy.
+p.ruin: Wasn't me. | Look, a fire pit! Somebody had TASTE.
+p.odd: Weird. I like weird. Weird people gave me a birthday once. | Can I burn it? No? Okay. It's kinda cute.
+m.elite: Ooh, shiny armour. You know what metal does? COOKS.
+m.champ: Champion of what, being KINDLING?
+m.blood: Red's MY colour.
+r.place: {place}? Yeah, I remember. I left a scorch mark shaped like a duck. For Kettle. | I had a good time at {place}. Don't look at me like that. I HAVE good times.
+r.boss: {boss} thought it was hot stuff. It was not. I was. | We TORCHED {boss}. I still smell like it. Best perfume I've got.
+r.close: Hey. That day you almost went out? Don't do that. I know what out looks like.
+r.storm: That lightning was showing off, and I respect that, and I hate it.
+low: I'm just burning low. Leave a log on, okay? | I don't like it when it's this quiet. It sounds like rock.
+high: I'm on FIRE today! I mean, always. But TODAY! | Somebody hand me a marshmallow, I'm feeling GENEROUS!
+fr: {other}, your hands are freezing. Gimme. | Anybody messes with {other}, they're toast. Not a figure of speech. | You're one of mine now, {other}. That's it. That's the rule.
+re: Pfft. Softie. | ...Yeah. Okay. Me too. | Don't make me cry, it turns to steam.
+food: baked_potato ; cooked_beef cooked_porkchop cooked_chicken bread ; melon_slice sweet_berries cod salmon dried_kelp
+hint: Anything's good if you bury it in coals. Spuds, though? Spuds are the BEST if you bury 'em in coals. | I want something with a crunchy skin and a hot middle. Same as me, really.
+picky: It's COOKED, {other}! What more do you want from it?
+yuck: That's wet AND cold, {other}. Just drink a puddle. Same thing.
+disc: Turn it UP! This is the part where I EXPLODE!
+biome: badlands desert savanna nether
+wish: nether:lava ~ Watch the lava ~ Okay, don't laugh. I want to go sit by the lava and just... watch it. Like people do with rivers. ~ The Nether, yeah. Bring boots. ~ See how slow it goes? Nobody ever tells lava to hurry up. ~ I used to have to do that by myself and call it fun. It wasn't. This was.
+wish: bring:cookie ~ A cookie for the birthday she missed ~ I missed, like, four hundred birthdays. I'm not SAD about it. But if somebody had a cookie... ~ Any cookie. I'll do the candle. ~ (she lights the tip of her own finger, holds it over the cookie, and shuts her eyes) ...Phew. ~ I wished for the same thing I always do. Except this time I already had it.
+k: blaze_rod ~ The First Candle ~ fire_res ~ When I was a kid I wished on every birthday for somebody to come. The Gem sent Buddies. The road sent you. You were LATE. Keep this lit. - Ash ~ Here! Careful! It's hot. ...It's always gonna be hot. That's how you know I'm around.
+home: campfire furnace fire candle ~ cheer ~ flame ~ Who let it burn down to COALS? | (she leans in and whispers to the fire. It whispers back.)
+
+@chef
+hi: Bonjour, bonjour! Who is hungry? Everyone. Everyone is hungry. | You call, I come! I have left something on the stove. It will wait. It is afraid of me. | Apron, on! Ladle, up! Allons-y!
+am: Breakfast! The most important meal! After lunch! And dinner!
+night: A midnight snack is not a crime. It is a CALLING.
+rain: Soup weather!
+snow: Everything stays fresh here! Marvellous larder!
+ocean: The world's largest pot of stock! Already salted!
+village: Ahh, fresh bread. Third house on the left. Slightly overdone.
+hot: One could fry an egg on this ground. ...Has anyone got an egg?
+p.market: That is NOT saffron, monsieur! I know what that is, and it is not saffron! | The Black Market has everything except a clean spoon.
+p.ship: They eat PASTE. {you}. They have crossed the stars, and they eat PASTE. | I have looked. There is no kitchen. There is a TUBE.
+p.grave: I leave a little bread. One never knows. | Quiet, now. No clattering. Even me.
+p.old: What a kitchen this must have had! Take me to the kitchen! | A banquet hall! I can hear the forks.
+p.dungeon: Rats! Damp! Mould! I've closed restaurants for LESS! | If it charges, I shall tenderise it.
+p.dread: It smells of milk that has turned. Everything in here has TURNED. | I would not serve this place to my enemies.
+p.deep: I have a biscuit in my hat for emergencies. It is not yet time for the biscuit. | Down here, one remembers that a warm meal is a kind of courage.
+p.nether: Too hot! Turn it DOWN! Who is on the FLAMES?! | Gently! Slowly! You will burn the bottom! ...It's all bottom.
+p.ruin: Look, a hearth! Somebody made soup here. Good soup, I think. Look at the scorch. | A cracked bowl. That is the saddest thing in any house.
+p.odd: I'm not sure if it is a building or a dessert. | Bizarre! Unbalanced! And yet... one wants a second helping.
+m.elite: That one has been marinated!
+m.champ: AH! The main course!
+m.blood: The moon is medium rare. I do not approve.
+r.place: I have named a dish for {place}. It is bitter at first, and then you want more. | At {place} you shared your last bread with everyone. I saw. I see everything on a plate.
+r.boss: {boss}! Well done! BOTH meanings! | I hit {boss} with a PAN, {you}! With my GOOD pan!
+r.close: You frightened me so badly that day, I over-salted for a week.
+r.storm: That lightning! BOOM! My soufflé never recovered.
+low: Nothing tastes of anything today. It happens. It passes. | I burnt the toast. ME. Leave me with the toast.
+high: Today everything RISES! | I'm inspired! Someone fetch me butter! And courage! But mostly butter!
+fr: {other}, you're too thin. Everyone's too thin. Sit. | For you, {other}, the corner piece. Do not tell the others about the corner piece. | {other}, taste this. No, TASTE it. Now tell me I'm a genius.
+re: You see? THIS is a person of taste! | Ah, you'll make me weep into the soup. | Oui. Yes. Exactly this.
+food: rabbit_stew ; cake pumpkin_pie bread mushroom_stew cooked_mutton ; beef chicken porkchop mutton rabbit cod salmon potato
+hint: My grandmother's recipe: one rabbit, one carrot, one potato, one mushroom, one bowl, and patience. NEVER raw. | I cook for everyone! Does anyone make a stew for the CHEF? With rabbit? No. It's fine. I say nothing.
+picky: {other}! That was SEASONED! You've broken something in me.
+yuck: RAW?! {other}! PUT IT DOWN! Step away from the meat!
+disc: Ha! It even has the whisk in it! Listen, there! The WHISK!
+biome: plains meadow taiga forest
+wish: camp:fire ~ Cook over an open fire ~ I'm always in kitchens. Take me somewhere with one fire, no walls, and NO orders to fill. ~ Find me the fire, {you}. I will find us the supper. ~ Listen to it. Before pots, before pans, there was only this, and somebody hungry. ~ I've fed kings, you know. None of them ever stayed to sit with the cook.
+wish: bring:pumpkin ~ Pick the perfect pumpkin ~ A quest! A SERIOUS quest! I require a pumpkin. Not any pumpkin. THE pumpkin. ~ You'll know it when you see it. It will look back at you. ~ (knock knock) ...Oh. Oh, that's a B flat. That's PERFECT. ~ Anyone can cook a good pumpkin. To choose one, you have to care about somebody.
+k: cake ~ The Corner Piece ~ saturation:hungry ~ A chef gives away every slice but one. That is the rule. The last is for the cook, alone, standing up, in the dark. I'm tired of eating it alone. Here is the corner piece. - Votre Chef ~ Don't eat it! It's symbolic! ...It's also delicious. Oh, the agony of it. DON'T eat it.
+home: smoker furnace campfire cauldron ~ nod ~ campfire_cosy_smoke ~ (he tastes it, shuts his eyes, and adds one single grain of salt) | Nobody lift that lid! NOBODY LIFT THAT LID!
