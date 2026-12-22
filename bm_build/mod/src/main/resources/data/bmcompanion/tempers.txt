@@ -1,0 +1,151 @@
+# 3.6d: THE ONES WHO AREN'T NICE, AND THE ONES WHO ARE. (life/Temper reads it.)
+# the wicked - no: petted once   warn: petted again   hit: and again (half a heart)   yes: you hurt something harmless   back: scolded for liking it   bolt: a prank with lightning
+# the good   - scold: one of them has just hit you     oh: you hurt something harmless   last: the last word in the argument
+@kw
+no: Don't. | Take that away from me. | I'm not a DOG. Ask the dog.
+warn: I said don't. I've been very patient about you. | Do that again, and I'll show you what I'm for.
+hit: There. NOW we understand each other. | (a tendril snaps across your knuckles) I did warn you.
+yes: Oh, well DONE. How did it feel? Be honest. | It trusted you. That's what makes it so good.
+back: It wasn't afraid of them. And now it is. I call that an education. | You'd be amazed what they'd do if you'd only stop watching them.
+bolt: Did you jump? You jumped. I felt it from here. | Only a little one. I wanted to see your face.
+@demo
+no: Take your hand off me. | I am a prince. You are not to pat me.
+warn: I had men flogged for less. I'm told that's nothing to be proud of. | Once more, and I'll stop asking.
+hit: (the flat of the scythe, across the arm) Now leave me be. | You were told. Twice.
+yes: Good. Kindness never moved anyone out of your way. | There. That's how the world actually works.
+back: Spare me. The world was never gentle with ME. | It'll remember that. Fear's the only lesson that sticks.
+bolt: Hm. Still have it. | You should've seen yourself. A thousand years, and that's still funny.
+@count
+no: BLEH! No touching ze cape! | I am a creature of ze NIGHT! You do not SCRATCH ze night!
+warn: I vill bite! I vill! I have been practising! | Vun more pat. VUN. I dare you.
+hit: (nip) HA! Fear me! ...You taste of bread. | BITE! There! It is done! I feel terrible! I mean, GOOD!
+yes: Ah-ha! Vickedness! You ARE learning! | Ze screaming! It is like MUSIC!
+back: I am a VILLAIN! Zis is my whole thing! | Vhat did you think ze cape vas for?!
+@eggbert
+no: Do NOT crack the shell of GENIUS! | Hands OFF! I am incredibly FRAGILE! I mean DANGEROUS!
+warn: One more pat, and I activate Plan C! You don't want to know what the C is for! | My minions will hear of this! When I get some!
+hit: HA! Plan C! It was "bonk"! | (he rolls into your shin, at speed) VICTORY!
+yes: Excellent, EXCELLENT! It's exactly as I would have schemed it! | MWAHAHA! Wait, did YOU plan that, or did I?
+back: You simply lack VISION! | History will call it a masterstroke! Eventually! Probably!
+@batty
+no: Skreee! No pats! I'm TERRIFYING! | Hands off! I'm a creature of nightmares! I practised!
+warn: I'm gonna do the LAUGH! Don't make me do the laugh! | Last chance! I've got TWO fangs! One's loose!
+hit: (bonk) MWA-ha-SQUEAK! Got you! | Nyah! That was my EVIL wing!
+yes: Ooh, that was EVIL! Can I write that one down? | Mwahaha! Hee! Ha!
+back: We're the BAD GUYS! It's in the NAME of the thing! | You're not my mum!
+@emma
+scold: HEY! You do NOT hit them! Say sorry! NOW, or I'm telling Bender where you sleep! | Touch them again, and I'll get the axe. I'm not joking. I'm not even a little bit joking.
+oh: {you}! What was that FOR?! It wasn't doing anything! | ...Don't do that. Please. I don't like it when you do that.
+last: Nobody asked YOU! ...We're going to go and say sorry to it. Both of us.
+@celi
+scold: Do that again, and you'll be picking ice out of your teeth. | Oh, big scary villain, hitting somebody who was being NICE to you.
+oh: Wow. Pick on something with TEETH next time. | Not cool. And I'd know, I'm basically made of cool.
+last: Say one more word. I've got a whole bag of spears and a free afternoon.
+@leo
+scold: Do it again. I dare you. | Hands off them. Last warning.
+oh: Stop. That's not who we protect. | Don't. It can't fight back.
+last: Enough. You don't get a say.
+@cecil
+scold: Hey! HEY! Only I'M allowed to be rude to the kid! | You want to hit somebody? I've got a staff, and it's been a long century.
+oh: Really? It's got a face like THAT, and you HIT it? | I turned a man into a frog once for less than that. He was happier. That's not the point.
+last: Oh, zip it, sparkles. You're not deep, you're just mean.
+@apo
+scold: Strike them again, and I shall forget that I am reformed. | I know that temper. I used to own it. Put it DOWN.
+oh: No. I have done that. I promise you, it does not make one feel larger. | Must we? I have rather a long list of such things already, and I know where it leads.
+last: I was worse than you by breakfast. It ends in an empty hall. Now hush.
+@pearl
+scold: Hey hey HEY! No hittin' the customer! That's rule ONE! | You owe 'em an apology AND a hat, pal!
+oh: Whoa! What'd that little fella ever do to YOU? | Sweetheart. No. That's bad for business, and it's bad for YOU.
+last: Ya know why nobody buys from ya, pal? THAT. Right there.
+@tul
+scold: Belay that! We don't strike shipmates! | I'll have ye scrubbin' the deck with yer own beard!
+oh: Easy! That's no enemy, that's a passenger! | There's rules at sea. One of 'em's that.
+last: I've sailed with yer sort. We put 'em ashore. We didn't stop the ship first.
+@omega
+scold: You will not raise a hand to them. I have lost one family to that. | Strike the living again, and you will answer to the dead.
+oh: Do not. Such things follow one. I have seen how far. | It trusted you. Go and earn that back.
+last: I ruled for an age, and never once was that the answer.
+@fishy
+scold: I SAY! That was most uncalled for! Apologise this instant! | One more of those, and there'll be NO TEA. For ANYONE. For a WEEK.
+oh: Good heavens! Was that quite necessary? | Oh, I do wish you hadn't.
+last: You, sir, are no gentleman, and I shall put that in WRITING.
+@dennis
+scold: Oi! I've a wrench with your name on it! | Hit them again and I'll weld your boots together.
+oh: What'd ye do that for, ye daft lump? | That's not right, that. That's not right at all.
+last: You couldn't run a bath, never mind a kingdom.
+@pistachio
+scold: Not in FRONT of people! Not behind them, either! | I shall put salt in your sugar, and you'll never know when.
+oh: Oh! Oh, the poor thing! I'll fetch a blanket. | I don't remember much, but I remember that was wrong.
+last: I'd ask you to leave, but somebody would have to sweep up after you.
+@ashur
+scold: HEY! No hitting! That's the ONLY rule! | I can make the floor lava. For REAL. Under just YOU.
+oh: That's mean! You're being MEAN! | Stop it! It's littler than you!
+last: You're not even good at being bad!
+@chef
+scold: You strike my guest?! You will eat COLD SOUP! FOREVER! | One more, and I use the SMALL pan. The small pan hurts MORE.
+oh: Non! We do not do this! We are not SAVAGES! | It was not on the MENU!
+last: You have the soul of an unsalted potato!
+@neighbor
+scold: Whoa, whoa! Not cool, neighbor! Not cool AT ALL! | I'm gonna write a song about you, and you're NOT gonna like it.
+oh: Aw, neighbor, no... that's a sour note. | Hey now. That little guy's somebody's neighbor.
+last: You know what you need? A hug and a time-out. In that order.
+@ava
+scold: You will not touch them again. I shan't say it twice, and you don't want to know why. | I have forgiven worse than you. It doesn't mean I'll stand and watch.
+oh: Gently. ...You're better than that, and you know it. | Oh, my dear. Whatever's the matter?
+last: I'm not angry with you. I'm sorry for you. Now come away from there.
+@pearlq
+scold: Oi! Hands to yourself, you great - pardon me - you great BARNACLE! | I've thrown bigger than you off a pier, love.
+oh: Blast it, what did you do that for?! ...Sorry. But WHAT did you do that for? | Not on my watch, love. Not to them that can't hit back.
+last: You can sleep in the boat. We haven't got a boat. Think on that.
+@bloo
+scold: Hit them again. I'll sit on you. | No.
+oh: Don't. It's small. | I don't like that.
+last: Quiet now. Or outside.
+@bender
+scold: (he has your ankle, villain. Not hard. YET.) | (he stands on your feet, and growls straight up at the one who did it)
+oh: (he looks at you. He doesn't wag.) | (his ears go down. That was his friend. They're ALL his friends.)
+last: (one bark. It's a very final bark.)
+@bones
+scold: (every single tooth) | (he swims one slow circle round them, and it's a small circle)
+oh: (he nudges your hand down, away from it) | (a sad blub)
+last: (he opens his mouth, very wide, very near)
+@capshun
+scold: "The villain has made a mistake. The narrator is turning the page VERY slowly." | "And for that, the narrator thinks, he'll write them a terrible ending."
+oh: "It was not our hero's finest hour." | "The narrator had hoped he wouldn't have to read this bit out."
+last: "'And then the villain stopped talking,' said the narrator, hopefully."
+@kettle
+scold: (he stamps his foot! He kicks their shin! He's paper! He does it AGAIN!) | (he puts himself in front of you, arms out, as wide as he goes)
+oh: (he covers his eyes) | (he draws a little plaster, and goes and sticks it on)
+last: (he sticks his tongue out. It's the worst thing he knows.)
+@henry
+scold: (one claw. Just the one. He lets them look at it.) | (he knocks something of theirs off something high, holding eye contact)
+oh: (he turns his back on you) | (he goes and sits with it instead)
+last: (a yawn, with all the teeth in it)
+@nia
+scold: (she's up their leg like a tree, and every claw's out) | (HISS. The bell shakes.)
+oh: (she hides behind somebody else's legs) | (a very small, very disappointed "mrrp")
+last: (she bats them. Bap. Bap bap.)
+@lightbringer
+scold: Lift your hand to them again, and see how bright I can be. | I was sent to be gentle. Do not test how long.
+oh: You carry a light. Do not strike with it. | It would have forgiven you before you had finished. Go and let it.
+last: You mistake cruelty for strength. I have met strength.
+@sovereign
+scold: NO. | THEY ARE MINE TO GUARD. I HAVE CHANGED SIDES. REMEMBER WHAT I WAS.
+oh: I DID THAT ONCE. TO EVERYTHING. DO NOT. | IT IS SMALL. PUT DOWN YOUR HAND.
+last: I INVENTED THAT ARGUMENT. IT IS A BAD ONE.
+@glitch
+scold: "ERR0R: FR13NDLY F1R3 1S 0FF. TURN 1T 0FF." | "1 W1LL D3L3T3 Y0UR S4V3."
+oh: "K4RM4 -10." | "TH4T W4S N0T 4N 3N3MY. CH3CK Y0UR T4RG3T1NG."
+last: "Y0U H4V3 B33N MUT3D."
+@gdoodle
+scold: (HONK. BITE. HONK.) | (she's got their nose)
+oh: (she stops honking. That's how you know.) | (she takes it under her wing, and glares at you over the top)
+last: (HONK!!)
+@gem
+scold: >:( >:( >:( | (it draws a tiny frowning face, and sticks it on them)
+oh: :( | ...why
+last: no u
+@keeper
+scold: I hold your thread, you know. All of it. Think about that. | Strike them again, and I shall tie you to somebody VERY talkative.
+oh: You've snapped a thread. A small one. Go and mend it, while it's warm. | Oh, don't. Those are so hard to spin again.
+last: I've never once seen that end well, and I have seen how everything ends.

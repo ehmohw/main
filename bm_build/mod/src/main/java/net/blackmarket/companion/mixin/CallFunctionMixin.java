@@ -19,10 +19,16 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class CallFunctionMixin<T extends ExecutionCommandSource<T>> {
 	@Shadow @Final private InstantiatedFunction<T> function;
 	@Shadow @Final private boolean returnParentFrame;
+	@Shadow @Final private net.minecraft.commands.CommandResultCallback resultCallback;
 
 	@Inject(method = "execute(Lnet/minecraft/commands/ExecutionCommandSource;Lnet/minecraft/commands/execution/ExecutionContext;Lnet/minecraft/commands/execution/Frame;)V", at = @At("HEAD"), cancellable = true)
 	private void bm$gate(T source, ExecutionContext<T> context, Frame frame, CallbackInfo ci) {
-		if (!((Object) source instanceof CommandSourceStack c) || c.getEntity() == null || !OneOfEach.gate(this.function.id(), c.getEntity())) return;
+		if (!((Object) source instanceof CommandSourceStack c) || c.getEntity() == null) return;
+		if (c.getEntity() instanceof net.minecraft.server.level.ServerPlayer p && this.function.id().getPath().contains("/has")) {      // (3.6d: the Unbound Crown, gear/Partners)
+			Integer v = net.blackmarket.companion.gear.Partners.whole(this.function.id().getPath(), p);
+			if (v != null) { this.resultCallback.onResult(v == 1, v); ci.cancel(); return; }
+		}
+		if (!OneOfEach.gate(this.function.id(), c.getEntity())) return;
 		if (this.returnParentFrame) { frame.returnFailure(); frame.discard(); }
 		ci.cancel();
 	}

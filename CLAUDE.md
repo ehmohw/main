@@ -203,6 +203,9 @@ host by `Bodies.kin` (a shared tag stem, NPC with NPC), so a new display that is
 - `Dangers` (3.6c) - special nights, the great vanilla monsters, the worst biomes, and heists: every line in `dangers.txt`, all 20 for each main follower.
 - `Hums` (client, 3.6c) - Emma's humming: notes by ear. Matrices on the client are floats: measure from the follower (`Anim.origin`), never from world zero.
 - A new display that's set down (a statue, a doll, a prop) goes in `Bodies.SET_DOWN` if its tag's first two letters are a follower's, or it walks off with them.
+- `Temper` (3.6d) - the wicked followers (`EVIL`: KillerWatt, Democratus, the Count, Eggbert, Batty; Apophiss is redeemed): no petting, half a heart if you insist,
+  bond from kills together, mob drops and your cruelty; the good ones scold them, and argue. Words in `tempers.txt`.
+- `gear/Partners` (3.6d) - each full set has a follower it suits (`duo(...)`), and Apophiss's Unbound Crown is any set's fourth piece. A new set gets a line there.
 - `HeistSize` (3.5w, `body/`) - every size toggle held at companion size in the vault; a new size toggle goes in its `SIZES`.
 - `ChaosBoss` - the Gem of Chaos's fight: every blow is shown before it lands. `#cxfight bm.bm` 1 keeps Stalkers away.
 - **Buttons are the mod's (the owner's rule).** A press goes as the mod's packet to `Ui.press`, which runs the compiled router at once: no

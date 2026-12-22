@@ -96,11 +96,12 @@ public final class Life {
 
 	/** The server stopping (Outlive, from StopMixin - Fabric's SERVER_STOPPING never fires on the 26.4 server): every life
 	 *  animation let go, the bonds saved. */
-	public static void stopping() { Chatter.stopping(); Sights.stopping(); Hearts.stopping(); Travelling.stopping(); Pearlman.stopping(); Dangers.stopping(); for (S st : STATES.values()) { drop(st); if (st.lying != 0) up(st); } HomeLife.stopping(server); Bonds.save(); }
+	public static void stopping() { Chatter.stopping(); Sights.stopping(); Hearts.stopping(); Travelling.stopping(); Pearlman.stopping(); Dangers.stopping(); Temper.stopping(); for (S st : STATES.values()) { drop(st); if (st.lying != 0) up(st); } HomeLife.stopping(server); Bonds.save(); }
 
 	public static void init() {
 		Pearlman.init();
 		Dangers.init();
+		Temper.init();
 		ServerLifecycleEvents.SERVER_STARTED.register(s -> { server = s; Roster.load(s); Bonds.load(s); });
 		ServerLifecycleEvents.END_DATA_PACK_RELOAD.register((s, rm, ok) -> { Roster.load(s); for (ServerPlayer p : s.getPlayerList().getPlayers()) sendRoster(p); });
 		net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.JOIN.register((h, sender, s) -> s.execute(() -> sendRoster(h.getPlayer())));
@@ -176,7 +177,7 @@ public final class Life {
 				Hearts.tick(p, pp, crew, fight);
 			}
 			Sights.night(p);
-			if (now % 20 == 0) { net.blackmarket.companion.body.HeistSize.tick(p); if (p.level() instanceof ServerLevel here && !pp.sleeping) Dangers.tick(here, p, crew, fight); }
+			if (now % 20 == 0) { net.blackmarket.companion.body.HeistSize.tick(p); if (p.level() instanceof ServerLevel here && !pp.sleeping) { Dangers.tick(here, p, crew, fight); Temper.tick(here, p, fight); } }
 			Scenes.tick(p, pp, crew, fight);                   // (with none of them left near, a scene still ends - and its props go)
 			states(p);
 		}

@@ -127,6 +127,8 @@ public final class Kit {
 
 	/** the set worn whole, by its bm_set id - or null */
 	public static String setOf(LivingEntity p) {
+		String under = Partners.joined(p);
+		if (under != null) return under;                              // (3.6d: the Unbound Crown is any set's fourth piece)
 		String s = null;
 		for (EquipmentSlot sl : ARMOR) {
 			String t = bmSet(p.getItemBySlot(sl));
@@ -177,6 +179,7 @@ public final class Kit {
 	static long now() { return SERVER == null ? 0 : SERVER.getTickCount(); }
 
 	public static void init() {
+		Partners.init();
 		ServerTickEvents.END_SERVER_TICK.register(Kit::tick);
 		PlayerBlockBreakEvents.AFTER.register((level, player, pos, state, be) -> {
 			if (player instanceof ServerPlayer p && level instanceof ServerLevel lv) vein(p, lv, pos, state);
@@ -419,6 +422,7 @@ public final class Kit {
 	/** a player hurt: LUCKY BREAK, VOID SKIN, STAR-SHIELD. true: the blow never lands */
 	public static boolean dodge(ServerPlayer p, DamageSource src, float amount) {
 		if (INNER) return false;
+		if (Partners.guard(p, src, amount)) return true;
 		Set_ k = kit(p);
 		if (k == null) return false;
 		Me m = me(p);

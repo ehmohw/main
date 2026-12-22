@@ -120,7 +120,9 @@ public class BMCompanionClient implements ClientModInitializer {
 		net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback.EVENT.register((stack, ctx, flag, lines) -> {
 			String set = net.blackmarket.companion.gear.Kit.bmSet(stack);
 			if (set == null) return;
-			var d = net.blackmarket.companion.gear.Kit.describe(set);
+			var d = new java.util.ArrayList<>(net.blackmarket.companion.gear.Kit.describe(set));
+			d.addAll(net.blackmarket.companion.gear.Partners.describe(set));
+			if (net.blackmarket.companion.gear.Partners.crown(stack)) d.addAll(java.util.List.of("Worn with three pieces of another set, it's", "that set's fourth: it wakes, and the Regalia", "sleeps."));
 			if (d.isEmpty()) return;
 			lines.add(net.minecraft.network.chat.Component.literal("With the companion mod (full set):").withStyle(net.minecraft.ChatFormatting.LIGHT_PURPLE));
 			for (String l : d) if (!l.isEmpty()) lines.add(net.minecraft.network.chat.Component.literal(" " + l).withStyle(net.minecraft.ChatFormatting.LIGHT_PURPLE));

@@ -73,11 +73,11 @@ final class Touch {
 				// 3.5q: Support mineral feeding & themed daily gifts for non-roster pack followers (Mimic, Cairn, Knight, Stalker, Wilfrey, Dryad, etc.)
 				Crew.Info ci = Crew.info(f);
 				if (ci == null) return InteractionResult.PASS;
-				if (held.isEmpty()) { petRest(p, f, ci); return InteractionResult.SUCCESS; }          // (3.5v: every follower can be petted, fed and grown close to)
+				if (held.isEmpty()) { if (!Temper.refuses(p, f)) petRest(p, f, ci); return InteractionResult.SUCCESS; }          // (3.5v: every follower can be petted, fed and grown close to)
 				return tryNonRosterTreatOrGift(p, f, ci, held) || feedRest(p, f, ci, held) ? InteractionResult.SUCCESS : InteractionResult.PASS;
 			}
 			st.owner = p;
-			if (held.isEmpty()) { pet(st, p); return InteractionResult.SUCCESS; }
+			if (held.isEmpty()) { if (!Temper.refuses(p, f)) pet(st, p); return InteractionResult.SUCCESS; }
 			String id = BuiltInRegistries.ITEM.getKey(held.getItem()).toString();
 			// 3.5q: Mineral / Ore feeding for Gem of Creativity (and mineral eaters) — 1x/day via lastFedDay
 			if (MINERAL_FEEDERS.contains(st.r.key) && isMineralOrOre(id)) {
@@ -202,7 +202,7 @@ final class Touch {
 	static final Set<String> FEMALE_FOLLOWERS = Set.of("emma", "celi", "ava", "pearlq", "nia", "gdoodle", "pxemma", "dryad");
 	static final Set<String> UNDEAD_VILLAIN = Set.of(
 		"demo", "apo", "omega", "sovereign", "bones", "ashur",
-		"stalker", "wil", "vexis", "lantern", "mireling", "ratking", "count", "spawner"
+		"stalker", "wil", "vexis", "lantern", "mireling", "ratking", "count", "spawner", "kw", "eggbert", "batty"
 	);
 	static final Set<String> WARRIOR_FOLLOWERS = Set.of(
 		"leo", "tul", "pearl", "celi", "lightbringer", "sovereign", "kw", "bloo", "demo", "omega", "ashur", "cecil",
@@ -353,6 +353,7 @@ final class Touch {
 			case "mobdrop" -> special ? 10 : 7;
 			default -> special ? 10 : 7;
 		};
+		xp = Temper.gift(st.r.key, theme, xp);
 		m.gifts.merge(id, special ? 3 : 1, Integer::sum);
 		if (!st.f.isOrderedToSit() && !st.f.isInSittingPose()) {
 			Life.gesture(st.f, special ? "cheer" : (st.r.animal() ? "wag" : "nod"), special ? 30 : 24, p.getId());
@@ -460,7 +461,7 @@ final class Touch {
 		if (!p.getAbilities().instabuild) held.shrink(1);
 		m.lastGiftDay = day;
 		boolean special = "gem".equals(theme) || RARE_MOB_DROPS.contains(id) || ("pxleo".equals(key) && LEO_FAV_REPAIR.contains(id));
-		int xp = special ? 10 : 7;
+		int xp = Temper.gift(key, theme, special ? 10 : 7);
 		m.gifts.merge(id, special ? 3 : 1, Integer::sum);
 		Life.particles(f, "minecraft:heart", special ? 6 : 4);
 		if (special) Life.particles(f, "minecraft:end_rod", 4);
