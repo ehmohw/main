@@ -268,111 +268,282 @@ final class Touch {
 		Bonds.touch();
 	}
 
-	/** 3.5o: Strictly honors non-verbal followers (gem, bender, bones, henry, nia, gdoodle) and terse voices (kw, bloo, glitch) */
+	/** 3.5p: Unique per-character canon voice for all 30 Life Engine followers (strictly honoring non-verbal & terse voices) */
 	private static String feedReaction(Roster.F r, String foodName, String id, String kind, boolean firstFind) {
-		switch (r.key) {
-			case "gem" -> {
-				return switch (kind) {
-					case "full" -> "(the Gem pats itself contentedly: -_-)";
-					case "dislike" -> "(the Gem backs away from the " + foodName + ": D:)";
-					case "fav" -> "(the Gem sparkles wildly over the " + foodName + ": <3 <3 <3)";
-					case "like" -> "(the Gem chimes happily: :3)";
-					default -> "(the Gem absorbs the " + foodName + ": :))";
-				};
-			}
-			case "bender" -> {
-				return switch (kind) {
-					case "full" -> "(he sniffs the " + foodName + " politely, belly already full, and wags once)";
-					case "dislike" -> "(he sneezes at the " + foodName + " and backs away)";
-					case "fav" -> "(he gobbles the " + foodName + " eagerly — tail going so fast his whole back end wags!)";
-					case "like" -> "(he takes the " + foodName + " gently, tail wagging happily)";
-					default -> "(he munches the " + foodName + " and gives a happy little huff)";
-				};
-			}
-			case "bones" -> {
-				return switch (kind) {
-					case "full" -> "(he nudges your hand softly, already full for today)";
-					case "dislike" -> "(he spits the " + foodName + " away, deeply offended)";
-					case "fav" -> "(CHOMP! The " + foodName + " is gone in one ecstatic bite — happy blubs!)";
-					case "like" -> "(chomp! He bumps your hand happily with his snout)";
-					default -> "(he snaps up the " + foodName + " with a satisfied blub)";
-				};
-			}
-			case "henry" -> {
-				return switch (kind) {
-					case "full" -> "(Henry blinks lazily at the " + foodName + ", already fed today)";
-					case "dislike" -> "(Henry gives the " + foodName + " a look of pure feline betrayal)";
-					case "fav" -> "(Henry purrs so hard he vibrates over the " + foodName + "!)";
-					case "like" -> "(Henry accepts the " + foodName + " graciously with a low mrrp)";
-					default -> "(Henry nibbles the " + foodName + " and washes a paw, pleased)";
-				};
-			}
-			case "nia" -> {
-				return switch (kind) {
-					case "full" -> "(Nia turns her nose up gently — already had her treat today)";
-					case "dislike" -> "(Nia hisses at the " + foodName + " and flicks her tail)";
-					case "fav" -> "(Nia chirps brightly and devours the " + foodName + ", bell jingling!)";
-					case "like" -> "(Nia purrs happily as she eats the " + foodName + ")";
-					default -> "(Nia nibbles the " + foodName + " with a soft mew)";
-				};
-			}
-			case "gdoodle" -> {
-				return switch (kind) {
-					case "full" -> "(she preens her gold leaf calmly — already full for today)";
-					case "dislike" -> "(she HONKS indignantly at the " + foodName + " and flaps away!)";
-					case "fav" -> "(she gobbles the " + foodName + " and lets out a triumphant golden HONK!)";
-					case "like" -> "(she pecks up the " + foodName + " with a pleased little honk)";
-					default -> "(she nibbles the " + foodName + " and ruffles her golden feathers)";
-				};
-			}
-			case "kw" -> {
-				return switch (kind) {
-					case "full" -> "(he hums with low static, already fed)";
-					case "dislike" -> "(sparks hiss angrily as he bats the " + foodName + " away)";
-					case "fav" -> "(he purrs like a transformer, crackling brightly with pleased static)";
-					case "like" -> "(he takes the " + foodName + " with a satisfied rumble of thunder)";
-					default -> "(he crunches the " + foodName + " in a giant claw, humming quietly)";
-				};
-			}
-			case "bloo" -> {
-				return switch (kind) {
-					case "full" -> "(he shakes his horned head gently — already full)";
-					case "dislike" -> "No.";
-					case "fav" -> "...Hrn. Favorite. Good human.";
-					case "like" -> "Hrn. Good.";
-					default -> "(he eats the " + foodName + " quietly and nods once)";
-				};
-			}
-			case "glitch" -> {
-				return switch (kind) {
-					case "full" -> "\"ST0M4CH FULL. TRY T0M0RR0W!\"";
-					case "dislike" -> "\"3RR0R: B4D F00D!\"";
-					case "fav" -> "\"F4V0R1T3 F00D UNL0CK3D!! +XP!!\"";
-					case "like" -> "\"YUM.3X3 L04D3D!\"";
-					default -> "\"1T3M C0NSUM3D: " + foodName.toUpperCase(java.util.Locale.ROOT) + ".\"";
-				};
-			}
-			default -> {}
-		}
-		// Safety net for any other non-verbal follower
-		if (r.animal()) {
-			return switch (kind) {
-				case "full" -> "(already full from earlier today)";
-				case "dislike" -> "(backs away from the " + foodName + ")";
-				case "fav" -> "(loves the " + foodName + "!)";
-				default -> "(happily eats the " + foodName + ")";
+		boolean isFish = id.contains("cod") || id.contains("salmon") || id.contains("fish");
+		return switch (r.key) {
+			// ---- Strictly Non-Verbal Followers ----
+			case "gem" -> switch (kind) {
+				case "full" -> "(the Gem pats itself contentedly: -_-)";
+				case "dislike" -> "(the Gem backs away from the " + foodName + ": D:)";
+				case "fav" -> "(the Gem sparkles wildly over the " + foodName + ": <3 <3 <3)";
+				case "like" -> "(the Gem chimes happily: :3)";
+				default -> "(the Gem absorbs the " + foodName + ": :))";
 			};
-		}
-		return switch (kind) {
-			case "full" -> "I'm still full from earlier today — save that " + foodName + " for tomorrow!";
-			case "dislike" -> "fishy".equals(r.key) && (id.contains("cod") || id.contains("salmon") || id.contains("fish"))
-				? "Good heavens! Are you offering a goldfish FISH?! Put that away at once!"
-				: "Ugh, no thanks — I really dislike " + foodName + "!";
-			case "fav" -> firstFind
-				? "Wait — " + foodName + "?! How did you know that's my absolute favorite?! Thank you!"
-				: "Ooh, " + foodName + "! My absolute favorite — thank you!";
-			case "like" -> "Mmm, " + foodName + "! Really hits the spot — thanks!";
-			default -> "Thanks for the " + foodName + "! Appreciate the meal.";
+			case "bender" -> switch (kind) {
+				case "full" -> "(he sniffs the " + foodName + " politely, belly already full, and wags once)";
+				case "dislike" -> "(he sneezes at the " + foodName + " and backs away)";
+				case "fav" -> "(he gobbles the " + foodName + " eagerly — tail going so fast his whole back end wags!)";
+				case "like" -> "(he takes the " + foodName + " gently, tail wagging happily)";
+				default -> "(he munches the " + foodName + " and gives a happy little huff)";
+			};
+			case "bones" -> switch (kind) {
+				case "full" -> "(he nudges your hand softly, already full for today)";
+				case "dislike" -> "(he spits the " + foodName + " away, deeply offended)";
+				case "fav" -> "(CHOMP! The " + foodName + " is gone in one ecstatic bite — happy blubs!)";
+				case "like" -> "(chomp! He bumps your hand happily with his snout)";
+				default -> "(he snaps up the " + foodName + " with a satisfied blub)";
+			};
+			case "henry" -> switch (kind) {
+				case "full" -> "(Henry blinks lazily at the " + foodName + ", already fed today)";
+				case "dislike" -> "(Henry gives the " + foodName + " a look of pure feline betrayal)";
+				case "fav" -> "(Henry purrs so hard he vibrates over the " + foodName + "!)";
+				case "like" -> "(Henry accepts the " + foodName + " graciously with a low mrrp)";
+				default -> "(Henry nibbles the " + foodName + " and washes a paw, pleased)";
+			};
+			case "nia" -> switch (kind) {
+				case "full" -> "(Nia turns her nose up gently — already had her treat today)";
+				case "dislike" -> "(Nia hisses at the " + foodName + " and flicks her tail)";
+				case "fav" -> "(Nia chirps brightly and devours the " + foodName + ", bell jingling!)";
+				case "like" -> "(Nia purrs happily as she eats the " + foodName + ")";
+				default -> "(Nia nibbles the " + foodName + " with a soft mew)";
+			};
+			case "gdoodle" -> switch (kind) {
+				case "full" -> "(she preens her gold leaf calmly — already full for today)";
+				case "dislike" -> "(she HONKS indignantly at the " + foodName + " and flaps away!)";
+				case "fav" -> "(she gobbles the " + foodName + " and lets out a triumphant golden HONK!)";
+				case "like" -> "(she pecks up the " + foodName + " with a pleased little honk)";
+				default -> "(she nibbles the " + foodName + " and ruffles her golden feathers)";
+			};
+			// ---- Gruff / Terse / Glitch Voices ----
+			case "kw" -> switch (kind) {
+				case "full" -> "(he hums with low static, already fed)";
+				case "dislike" -> "(sparks hiss angrily as he bats the " + foodName + " away)";
+				case "fav" -> "(he purrs like a transformer, crackling brightly with pleased static)";
+				case "like" -> "(he takes the " + foodName + " with a satisfied rumble of thunder)";
+				default -> "(he crunches the " + foodName + " in a giant claw, humming quietly)";
+			};
+			case "bloo" -> switch (kind) {
+				case "full" -> "(he shakes his horned head gently — already full)";
+				case "dislike" -> "No.";
+				case "fav" -> "...Hrn. Favorite. Good human.";
+				case "like" -> "Hrn. Good.";
+				default -> "(he eats the " + foodName + " quietly and nods once)";
+			};
+			case "glitch" -> switch (kind) {
+				case "full" -> "\"ST0M4CH FULL. TRY T0M0RR0W!\"";
+				case "dislike" -> "\"3RR0R: B4D F00D!\"";
+				case "fav" -> "\"F4V0R1T3 F00D UNL0CK3D!! +XP!!\"";
+				case "like" -> "\"YUM.3X3 L04D3D!\"";
+				default -> "\"1T3M C0NSUM3D: " + foodName.toUpperCase(java.util.Locale.ROOT) + ".\"";
+			};
+			// ---- All 21 Verbal Canon Voices ----
+			case "emma" -> switch (kind) {
+				case "full" -> "Hehe, I'm still super full from earlier! Save that " + foodName + " for tomorrow, okay?";
+				case "dislike" -> "Eep — sorry, I just really can't do " + foodName + "! Maybe someone else wants it?";
+				case "fav" -> firstFind
+					? "Wait — " + foodName + "?! Oh my gosh, how did you know that's literally my favorite?! Putting that in my journal!"
+					: "Ooh, " + foodName + "!! You always remember — thank you so much!";
+				case "like" -> "Mmm, " + foodName + "! Okay, that genuinely hit the spot — thank you!";
+				default -> "Aw, thanks for the " + foodName + "! Always nice to grab a quick bite out here.";
+			};
+			case "leo" -> switch (kind) {
+				case "full" -> "Already ate today. Later.";
+				case "dislike" -> "No " + foodName + ". Keep it.";
+				case "fav" -> firstFind ? foodName + ". My favorite. Good memory." : foodName + ". Always welcome. Thank you.";
+				case "like" -> "Good " + foodName + ". Needed that.";
+				default -> "Fuel helps. Thank you.";
+			};
+			case "cecil" -> switch (kind) {
+				case "full" -> "Whoa, easy — I'm still stuffed from earlier! Catch me tomorrow with that " + foodName + ".";
+				case "dislike" -> "Nah, hard pass on " + foodName + ". Do I look like a guy who eats that?";
+				case "fav" -> firstFind
+					? "Whoa, " + foodName + "?! How'd you guess my favorite? Alright, you're officially the best, kid."
+					: "Heck yeah, " + foodName + "! A guy this handsome needs top-shelf snacks.";
+				case "like" -> "Oh, nice — " + foodName + "! Yeah, I can definitely work with that.";
+				default -> "Hey, free " + foodName + "? I'm not turning that down. Thanks, kid.";
+			};
+			case "celi" -> switch (kind) {
+				case "full" -> "Already ate today — what, trying to slow me down? Save the " + foodName + " for tomorrow.";
+				case "dislike" -> "Ugh, " + foodName + "? Seriously? Get that away from me.";
+				case "fav" -> firstFind
+					? "Wait — " + foodName + "? ...Okay, fine, you actually nailed my favorite. Don't let it go to your head."
+					: "Heh, " + foodName + ". Now you're speaking my language.";
+				case "like" -> "Not bad — " + foodName + " works. Needs a pinch of salt, maybe, but I'll take it.";
+				default -> "Sure, hand it over. Not gonna say no to free " + foodName + ".";
+			};
+			case "apo" -> switch (kind) {
+				case "full" -> "I have already dined today, thank you. Do keep the " + foodName + " for the morrow.";
+				case "dislike" -> "I beg your pardon, but I shall not be consuming " + foodName + ".";
+				case "fav" -> firstFind
+					? "Ah — " + foodName + ". Most observant of you to discern my preferred fare. My compliments."
+					: "Splendid. " + foodName + " remains a rare civility in an otherwise uncivilised world.";
+				case "like" -> "Quite agreeable. One does appreciate a proper " + foodName + ".";
+				default -> "Passable sustenance. Thank you kindly.";
+			};
+			case "pearlq" -> switch (kind) {
+				case "full" -> "Easy there, sweetheart, I'm full up to the gunwales! Save that " + foodName + " for tomorrow.";
+				case "dislike" -> "Blimey, no thank you, love — " + foodName + " turns my stomach right upside down!";
+				case "fav" -> firstFind
+					? "Well blow me—pardon my French! " + foodName + "?! You found my favorite, sweetheart!"
+					: "Ooh, " + foodName + "! Bless your heart, nothing warms these old bones quite like it!";
+				case "like" -> "Lovely " + foodName + ", dearie! Hits the spot like a fair breeze.";
+				default -> "Why thank you, love — never say no to honest rations.";
+			};
+			case "tul" -> switch (kind) {
+				case "full" -> "Hold fast, mate — the captain's hold is already full today! Save the " + foodName + " for dawn.";
+				case "dislike" -> "Mercy, no! I'd sooner chew anchor rope than touch " + foodName + "!";
+				case "fav" -> firstFind
+					? "By the seven tides — " + foodName + "?! A finer treasure never crossed my deck! My deepest thanks!"
+					: "Ha! " + foodName + " — fit for a captain's table! You spoil this old sea dog.";
+				case "like" -> "Fine provisions! " + foodName + " keeps a sailor sharp in any squall.";
+				default -> "Much obliged, mate! Honest galley fare keeps the voyage steady.";
+			};
+			case "fishy" -> switch (kind) {
+				case "full" -> "How terribly kind of you, though I am quite full for the day. Perhaps tomorrow!";
+				case "dislike" -> isFish
+					? "Good heavens! Are you offering a goldfish FISH?! Please put that away at once!"
+					: "Oh dear, I must politely decline " + foodName + " — terribly sorry!";
+				case "fav" -> firstFind
+					? "Oh! " + foodName + " — my absolute favorite! How extraordinarily thoughtful of you!"
+					: "Why, " + foodName + " again! You are far too gracious, truly!";
+				case "like" -> "How delightful — " + foodName + "! Might I trouble you for a spot of tea to match?";
+				default -> "Most courteous of you to share " + foodName + ". Thank you ever so much.";
+			};
+			case "omega" -> switch (kind) {
+				case "full" -> "One meal suffices for the day. Reserve the " + foodName + " for another dawn.";
+				case "dislike" -> "Take that " + foodName + " away. I have no stomach for it.";
+				case "fav" -> firstFind
+					? foodName + ". You have uncovered a rare indulgence of mine. I accept with gratitude."
+					: foodName + ". A worthy offering, remembered well.";
+				case "like" -> "Acceptable — even pleasant. My thanks for the " + foodName + ".";
+				default -> "Sustenance accepted. Let us not linger unduly.";
+			};
+			case "pistachio" -> switch (kind) {
+				case "full" -> "Oh, I couldn't manage another bite today! Do keep that " + foodName + " fresh for tomorrow.";
+				case "dislike" -> "Oh, mercy no — I really couldn't eat " + foodName + ". Best tuck that away!";
+				case "fav" -> firstFind
+					? "Oh my goodness — " + foodName + "!! My very favorite treat! You've made my whole afternoon!"
+					: "Splendid! " + foodName + " pairs wonderfully with a fresh pot of tea!";
+				case "like" -> "Why, thank you! " + foodName + " is simply lovely.";
+				default -> "How considerate of you! A tidy little snack is always welcome.";
+			};
+			case "ashur" -> switch (kind) {
+				case "full" -> "Already stoked the furnace today — bring that " + foodName + " back tomorrow.";
+				case "dislike" -> "Blegh — " + foodName + "? Cold and lifeless. No chance.";
+				case "fav" -> firstFind
+					? "Ha! " + foodName + "?! Now THAT has some proper hearth to it! You actually found my favorite!"
+					: "Give me that " + foodName + "! Nothing fuels a flame better!";
+				case "like" -> "Solid " + foodName + ". Could use a little char on the edges, though.";
+				default -> "Good enough to keep the embers stoked. Thanks.";
+			};
+			case "ava" -> switch (kind) {
+				case "full" -> "I'm quite content from earlier today, thank you. Save the " + foodName + " for tomorrow.";
+				case "dislike" -> "Oh, I'm sorry — " + foodName + " really isn't for me.";
+				case "fav" -> firstFind
+					? "Oh... " + foodName + ". You truly know my heart — that's my dearest favorite."
+					: "How sweet of you to bring " + foodName + ". Thank you, truly.";
+				case "like" -> "Mmm, " + foodName + " — so gentle and comforting. Thank you.";
+				default -> "Thank you for sharing " + foodName + " with me. It means a lot.";
+			};
+			case "capshun" -> switch (kind) {
+				case "full" -> "*Already fed in an earlier scene.* Continuity says wait until tomorrow!";
+				case "dislike" -> "*Record scratch.* No. Cut that " + foodName + " from the script immediately.";
+				case "fav" -> firstFind
+					? "*His eyes widen dramatically.* Wait — " + foodName + "?! Narrator's note: that is canonically his favorite!"
+					: "*A spotlight falls on the " + foodName + ".* Peak cuisine. Five stars. No further commentary.";
+				case "like" -> "*He accepts the " + foodName + " with an approving nod.* Solid subplot. Good flavor.";
+				default -> "*He pockets a bite of " + foodName + ".* Adequate mid-episode rations. Thank you.";
+			};
+			case "kettle" -> switch (kind) {
+				case "full" -> "Oof, tummy's already full! Encore tomorrow with that " + foodName + "!";
+				case "dislike" -> "Bleh!! No way, " + foodName + " tastes like soggy socks!";
+				case "fav" -> firstFind
+					? "OOH!! " + foodName + "?! Ta-da!! You guessed my number-one favorite snack!!"
+					: "Yay, " + foodName + "!! Best part of the whole day!";
+				case "like" -> "Ooh, " + foodName + "! Yummy — thank you, thank you!";
+				default -> "Nom nom — thanks for the " + foodName + "!";
+			};
+			case "demo" -> switch (kind) {
+				case "full" -> "Already ate. Don't push it — save the " + foodName + " for tomorrow.";
+				case "dislike" -> foodName + "? What is this, a prank? Get lost with that.";
+				case "fav" -> firstFind
+					? "Heh... " + foodName + "? Didn't figure you'd clock my favorite. Alright, respect."
+					: foodName + ". You actually know how to bribe me.";
+				case "like" -> "Huh. " + foodName + ". Decent taste, for once.";
+				default -> "Sure, I'll take the " + foodName + ". Beats going hungry.";
+			};
+			case "chef" -> switch (kind) {
+				case "full" -> "A good chef paces his appetite! Save that " + foodName + " for tomorrow's tasting.";
+				case "dislike" -> foodName + "?! Sacré bleu, my palate refuses — keep that off my cutting board!";
+				case "fav" -> firstFind
+					? "Magnifique!! " + foodName + " — my all-time favorite dish!! Did you season this yourself?! Bravo!!"
+					: "Ah, " + foodName + "! Pure culinary poetry — my compliments to the kitchen!";
+				case "like" -> "Ooh, lovely " + foodName + "! Good texture, honest flavor — well done!";
+				default -> "Simple " + foodName + ", nothing wrong with that! A pinch of herbs and it'd sing.";
+			};
+			case "dennis" -> switch (kind) {
+				case "full" -> "Inventory's full for today — bring that " + foodName + " back tomorrow.";
+				case "dislike" -> foodName + "? Terrible investment. Keep it in your own pack.";
+				case "fav" -> firstFind
+					? "Well now — " + foodName + "?! Worth its weight in gold, that's my favorite! Pleasure doing business!"
+					: "Hah! " + foodName + " — premium stock! You know how to keep a partner happy.";
+				case "like" -> "Good " + foodName + ". Fair trade, solid value — I'll take it!";
+				default -> "Free " + foodName + "? Never turn down a zero-cost meal.";
+			};
+			case "neighbor" -> switch (kind) {
+				case "full" -> "Already had my fill today, neighbor — save that " + foodName + " for tomorrow's tune!";
+				case "dislike" -> "Oof, " + foodName + " is way off-key for me — better pass on that one!";
+				case "fav" -> firstFind
+					? "Oh, sweet harmony — " + foodName + "?! That hits my absolute favorite note! Thank you, neighbor!"
+					: foodName + "! Like a favorite melody coming right back around!";
+				case "like" -> "Mmm, " + foodName + " — smooth as a good chorus. Much appreciated!";
+				default -> "Why thank you, neighbor — " + foodName + " keeps the rhythm going.";
+			};
+			case "lightbringer" -> switch (kind) {
+				case "full" -> "My vigor is already restored for today. Keep that " + foodName + " until sunrise.";
+				case "dislike" -> "Forgive me, friend, but " + foodName + " casts no welcome light on my table.";
+				case "fav" -> firstFind
+					? "Radiant blessing — " + foodName + " is indeed my dearest favorite. Your kindness shines bright."
+					: foodName + " — warm as dawnlight. My gratitude, friend.";
+				case "like" -> "A generous gift of " + foodName + ". May your path stay bright.";
+				default -> "I accept this " + foodName + " with thanks. Strength for the road ahead.";
+			};
+			case "sovereign" -> switch (kind) {
+				case "full" -> "I have already broken fast this day. Present the " + foodName + " tomorrow.";
+				case "dislike" -> "Remove that " + foodName + " from my sight. Unworthy fare.";
+				case "fav" -> firstFind
+					? foodName + "... A rare favor indeed. You have discovered what pleases a Sovereign."
+					: foodName + ". Tribute well chosen — you have my favor.";
+				case "like" -> "A worthy offering of " + foodName + ". Accepted.";
+				default -> "This " + foodName + " will suffice. You have my thanks.";
+			};
+			case "keeper" -> switch (kind) {
+				case "full" -> "Today's pattern is already full. Bring that " + foodName + " when the loom turns tomorrow.";
+				case "dislike" -> "No, not " + foodName + " — that thread frays the tongue.";
+				case "fav" -> firstFind
+					? "Ah... " + foodName + ". The threads knew you would find my favorite — thank you, weaver."
+					: foodName + " — a golden stitch in a long day. Gratefully received.";
+				case "like" -> "Sweet " + foodName + ". It settles nicely into the pattern.";
+				default -> "Thank you for the " + foodName + ". Every small kindness holds the weave together.";
+			};
+			default -> {
+				if (r.animal()) {
+					yield switch (kind) {
+						case "full" -> "(already full from earlier today)";
+						case "dislike" -> "(backs away from the " + foodName + ")";
+						case "fav" -> "(loves the " + foodName + "!)";
+						default -> "(happily eats the " + foodName + ")";
+					};
+				}
+				yield switch (kind) {
+					case "full" -> "I'm still full from earlier today — save that " + foodName + " for tomorrow!";
+					case "dislike" -> "No thanks — I really dislike " + foodName + ".";
+					case "fav" -> firstFind ? foodName + "?! My favorite — thank you!" : "Ooh, " + foodName + "! My favorite!";
+					case "like" -> "Mmm, " + foodName + "! Thank you!";
+					default -> "Thanks for the " + foodName + "!";
+				};
+			}
 		};
 	}
 

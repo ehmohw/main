@@ -227,9 +227,10 @@ public final class Anim {
 		float el = t - s.gAt, u = s.gTicks > 0 ? Math.min(1, Math.max(0, el / s.gTicks)) : 0;
 		if (!g.isEmpty() && s.gTicks > 0 && el > s.gTicks + 6) { s.g = ""; g = ""; }
 		float e = g.isEmpty() ? 0 : smooth(Math.min(Math.min(1, el / 5f), Math.max(0, (s.gTicks - el) / 6f)));
+		boolean sleep = g.equals("sleep");
 		boolean sit = g.equals("sit") || g.equals("nap");
 		m.sitAmt += ((sit ? 1 : 0) - m.sitAmt) * Math.min(1, dt * 5);
-		m.napAmt += ((g.equals("nap") ? 1 : 0) - m.napAmt) * Math.min(1, dt * 3);
+		m.napAmt += (((g.equals("nap") || sleep) ? 1 : 0) - m.napAmt) * Math.min(1, dt * 3);
 		// (3.4u: told to sit - the pack poses that itself; all the client adds is the wings' and capes' fold, below)
 		boolean seated = host instanceof net.minecraft.world.entity.TamableAnimal ta && ta.isInSittingPose();
 		m.seatAmt += ((seated ? 1 : 0) - m.seatAmt) * Math.min(1, dt * 5);
@@ -265,6 +266,12 @@ public final class Anim {
 			else gt.y -= 0.15f * sitA;
 		}
 		switch (g) {
+			case "sleep" -> {
+				// 3.5p: rigid full-body lie-down on a bed (head toward pillow at -Z, feet toward +Z) or clear flat ground
+				float sl = smooth(Math.min(1, el / 8f)) * smooth(Math.max(0, (s.gTicks - el) / 8f));
+				gq.rotateX(-85 * D * sl);
+				gt.y += 0.15f * sl;
+			}
 			case "hop" -> gt.y += 0.35f * (float) Math.sin(Math.PI * u);
 			case "cheer" -> gt.y += 0.18f * (float) Math.abs(Math.sin(u * Math.PI * 3)) * e;
 			case "spin" -> gq.rotateY((float) (2 * Math.PI) * smooth(u));
@@ -391,7 +398,12 @@ public final class Anim {
 				case "block" -> h.rotateX(10 * D * e);
 				default -> {}
 			}
-			if (napA > 0.001f) h.rotateX(25 * D * napA);
+			if (sleep) {
+				float sl = smooth(Math.min(1, el / 8f)) * smooth(Math.max(0, (s.gTicks - el) / 8f));
+				h.rotateZ(14 * D * sl);
+			} else if (napA > 0.001f) {
+				h.rotateX(25 * D * napA);
+			}
 			m.rot.put(who.head, h);
 		}
 		// the body

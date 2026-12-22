@@ -57,13 +57,15 @@ public final class Life {
 	static final class S {
 		final TamableAnimal f; Roster.F r; ServerPlayer owner;
 		int lastSay = -10000, lookId = -1, lookUntil, flags, sentFlags = -1, sentLook = -2;
-		String act = "";                           // ("", "wander", "seat", "nap", "dance", "bed", "fetch", "scene", "sitwith", "come")
+		String act = "";                           // ("", "wander", "seat", "nap", "bednap", "dance", "bed", "fetch", "scene", "sitwith", "come")
 		int actUntil;
 		Vec3 moveTo; Entity moveToE; double moveDist = 1.2, speed = 0.8; boolean arrived;
 		ItemEntity fetching; ItemStack carried = ItemStack.EMPTY; int carriedAt;
 		Scenes.Run scene;
 		int lastGesture, stage;
 		net.minecraft.world.entity.decoration.Cushion cushion;   // (the cushion its idle seat is on, or headed for)
+		BlockPos bedPos;                                         // (3.5p: the bed HEAD block it's headed to / sleeping on at night)
+		String seatKind = "";                                    // (3.5p: "cushion", "slab", "stair", or "ground" — so lines match!)
 		int sitSince = -1;                                       // (when it was told to sit: a cushion only for a sit that holds)
 		S(TamableAnimal f) { this.f = f; }
 	}
@@ -184,7 +186,7 @@ public final class Life {
 		int fl = 0;
 		if (f.isOrderedToSit() || f.isInSittingPose()) fl |= 1;
 		if (f.isPassenger()) fl |= 2;
-		if (st.act.equals("nap") || st.act.equals("bed") || f.entityTags().contains("bm.cdl")) fl |= 4;
+		if (st.act.equals("nap") || st.act.equals("bednap") || st.act.equals("bed") || f.entityTags().contains("bm.cdl")) fl |= 4;
 		if (f.getTarget() != null) fl |= 8;
 		if (f.isInWater()) fl |= 16;
 		if (f.isNoAi() || f.entityTags().contains("bm.lfh")) fl |= 32;
@@ -232,11 +234,12 @@ public final class Life {
 	static void end(S st) {
 		if (st.act.equals("fetch") || st.act.equals("playfetch")) drop(st);
 		if (st.scene != null) { Scenes.Run r = st.scene; st.scene = null; r.abort(st.r.key + " stopped (" + (st.act.isEmpty() ? "-" : st.act) + ")"); }
-		boolean held = st.act.equals("seat") || st.act.equals("nap") || st.act.equals("dance") || st.act.equals("bed") || st.act.equals("sitwith");
+		boolean held = st.act.equals("seat") || st.act.equals("nap") || st.act.equals("bednap") || st.act.equals("dance") || st.act.equals("bed") || st.act.equals("sitwith");
 		if (st.cushion != null) {                       // (up off its cushion)
 			var cu = st.cushion; st.cushion = null;
 			if (st.stage >= 1 || st.f.getVehicle() == cu) { st.f.setOrderedToSit(false); st.f.setInSittingPose(false); Cushions.off(st.f); }   // (its sit was ours - even if the cushion's gone)
 		}
+		st.bedPos = null; st.seatKind = "";
 		st.act = ""; st.actUntil = 0; st.fetching = null; st.moveTo = null; st.moveToE = null; st.arrived = false;
 		if (held) gesture(st.f, "stop", 0, -1);
 	}
@@ -398,6 +401,7 @@ public final class Life {
 			S st = STATES.get(f);
 			if (st == null || f.getTarget() != null || f.getOwner() == null || f.distanceToSqr(f.getOwner()) >= 16 * 16) return false;
 			if (st.act.equals("pose") && st.moveTo == null) return true;
+			if ((st.act.equals("bednap") || st.act.equals("nap") || st.act.equals("seat")) && st.stage >= 1 && st.moveTo == null) return true;
 			return st.scene != null && st.scene.gathered && !st.scene.done && st.moveTo == null;
 		}
 		@Override public boolean canContinueToUse() { return canUse(); }
@@ -525,9 +529,11 @@ public final class Life {
 					if (cu != null) {
 						begin(st, "sitwith", 0);
 						st.cushion = cu;
+						st.seatKind = "cushion";
 						go(st, cu, 1.5, 0.9);
 					} else {
 						begin(st, "sitwith", 0);
+						st.seatKind = "ground";
 						go(st, p, 1.8, 0.8);
 						gesture(st.f, "sit", 6000, p.getId());
 					}
@@ -538,8 +544,12 @@ public final class Life {
 			Bonds.Memo m = Bonds.of(p.getUUID(), st.r.key);
 			if (now - m.lastFightGain > 1200) { m.lastFightGain = now; Memory.gain(st, 1); }
 		}
-		String moment = switch (e) { case "wave", "come" -> "wave"; case "cheer" -> "cheer"; case "dance" -> "dance"; case "sit" -> "seat"; default -> null; };
-		if (moment != null && talker != null) say(talker, moment, null, true);
+		if ("sit".equals(e) && talker != null) {
+			Idle.saySeat(talker, true);
+		} else {
+			String moment = switch (e) { case "wave", "come" -> "wave"; case "cheer" -> "cheer"; case "dance" -> "dance"; default -> null; };
+			if (moment != null && talker != null) say(talker, moment, null, true);
+		}
 		if (e.equals("dance")) particles(talker.f, "minecraft:note", 6);
 	}
 

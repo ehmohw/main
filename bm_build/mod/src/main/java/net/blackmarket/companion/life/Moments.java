@@ -197,6 +197,11 @@ final class Moments {
 			case "bloo" -> "(sets the " + what + " at your feet. Hrn.)";
 			case "emma" -> "Got it! Hehe, throw it further next time — I bet I can still catch it!";
 			case "celi" -> "Boom, retrieved! What, didn't think I had the speed?";
+			case "ava" -> "Here you go! That was actually rather fun — toss it again?";
+			case "capshun" -> "*He returns the " + what + " with dramatic flair.* A flawless retrieval arc. Throw it again.";
+			case "kettle" -> "Ta-da!! Caught the " + what + " on the first bounce! Again, again!";
+			case "cecil" -> "Boom — snagged it! Easy work for reflexes this sharp.";
+			case "leo" -> "Got the " + what + ".";
 			default -> r.animal()
 				? "(proudly brings the " + what + " right back to your feet)"
 				: "Got the " + what + "! Want to toss it again?";
@@ -229,10 +234,17 @@ final class Moments {
 		}
 		if (verbal.size() < 2 && !(gem != null && verbal.size() >= 1)) return;
 
-		// Pick a themed tale — strictly verbal speakers (and Gem only in its emoticon lullaby!)
-		Life.S emma = findKey(verbal, "emma"), celi = findKey(verbal, "celi"), tul = findKey(verbal, "tul"), chef = findKey(verbal, "chef");
-		if (emma != null && celi != null) { ms.taleKind = 3; ms.taleA = emma.f; ms.taleB = celi.f; }
-		else if (gem != null && !verbal.isEmpty()) { ms.taleKind = 2; ms.taleA = gem.f; ms.taleB = verbal.get(0).f; }
+		// Pick a canon-authentic campfire scene — every speaker strictly matches their personality!
+		Life.S emma = findKey(verbal, "emma"), celi = findKey(verbal, "celi"), leo = findKey(verbal, "leo"),
+			cecil = findKey(verbal, "cecil"), apo = findKey(verbal, "apo"), omega = findKey(verbal, "omega"),
+			tul = findKey(verbal, "tul"), chef = findKey(verbal, "chef");
+		if (emma != null && celi != null && Life.chance(0.5)) { ms.taleKind = 3; ms.taleA = emma.f; ms.taleB = celi.f; }
+		else if (emma != null && leo != null) { ms.taleKind = 5; ms.taleA = emma.f; ms.taleB = leo.f; }
+		else if (leo != null && celi != null) { ms.taleKind = 6; ms.taleA = celi.f; ms.taleB = leo.f; }
+		else if (emma != null && cecil != null) { ms.taleKind = 7; ms.taleA = cecil.f; ms.taleB = emma.f; }
+		else if (apo != null && omega != null) { ms.taleKind = 8; ms.taleA = apo.f; ms.taleB = omega.f; }
+		else if (emma != null && celi != null) { ms.taleKind = 3; ms.taleA = emma.f; ms.taleB = celi.f; }
+		else if (gem != null && !verbal.isEmpty()) { ms.taleKind = 2; ms.taleA = gem.f; ms.taleB = Life.pick(verbal).f; }
 		else if (tul != null && verbal.size() >= 2) { ms.taleKind = 1; ms.taleA = tul.f; ms.taleB = other(verbal, tul).f; }
 		else if (chef != null && verbal.size() >= 2) { ms.taleKind = 4; ms.taleA = chef.f; ms.taleB = other(verbal, chef).f; }
 		else if (verbal.size() >= 2) { ms.taleKind = 0; ms.taleA = verbal.get(0).f; ms.taleB = verbal.get(1).f; }
@@ -247,17 +259,17 @@ final class Moments {
 		a.lookId = b.f.getId(); a.lookUntil = Life.now + 70;
 		b.lookId = a.f.getId(); b.lookUntil = Life.now + 70;
 		switch (ms.taleKind) {
-			case 1 -> { // Tullius Tall Sea Tale
+			case 1 -> { // Tullius Tall Sea Tale + character-voiced reply
 				switch (ms.taleStep) {
 					case 0 -> { Life.sayText(a, "Gather 'round the embers — did I ever tell ye about the sixty-foot squid off Frostbite Reef?"); Life.face(a.f, a.r, "happy", 60); }
-					case 1 -> { Life.sayText(b, "Wait — last week you said it was thirty feet! It gets bigger every campfire!"); Life.face(b.f, b.r, "surprised", 60); if (!Life.busy(b)) Life.gesture(b.f, "laugh", 28, a.f.getId()); }
-					case 2 -> { Life.sayText(a, "Har! A good pirate yarn's supposed to grow in the firelight! Pass the cider!"); Life.face(a.f, a.r, "happy", 70); Life.particles(a.f, "minecraft:flame", 6); finishTale(ms, a, b); return; }
+					case 1 -> { Life.sayText(b, tulliusReply(b.r)); Life.face(b.f, b.r, "surprised", 60); if (!Life.busy(b) && !"leo".equals(b.r.key)) Life.gesture(b.f, "laugh", 28, a.f.getId()); }
+					case 2 -> { Life.sayText(a, "Har! A gentleman pirate's yarn is meant to grow in the firelight! Pass the cider!"); Life.face(a.f, a.r, "happy", 70); Life.particles(a.f, "minecraft:flame", 6); finishTale(ms, a, b); return; }
 				}
 			}
-			case 2 -> { // Gem 8-Bit Campfire Lullaby
+			case 2 -> { // Gem 8-Bit Campfire Lullaby (strictly emoticons only) + character-voiced reply
 				switch (ms.taleStep) {
 					case 0 -> { Life.sayText(a, "^-^"); Life.particles(a.f, "minecraft:note", 6); Life.at(a.f, "playsound minecraft:block.note_block.bit neutral @a[distance=..16] ~ ~ ~ 0.65 1.0"); }
-					case 1 -> { Life.sayText(b, "Whoa... that little tune actually fits the crackling fire so well."); Life.face(b.f, b.r, "happy", 70); Life.at(a.f, "playsound minecraft:block.note_block.bit neutral @a[distance=..16] ~ ~ ~ 0.65 1.26"); }
+					case 1 -> { Life.sayText(b, gemLullabyReply(b.r)); Life.face(b.f, b.r, "happy", 70); Life.at(a.f, "playsound minecraft:block.note_block.bit neutral @a[distance=..16] ~ ~ ~ 0.65 1.26"); }
 					case 2 -> { Life.sayText(a, "<3"); Life.particles(a.f, "minecraft:heart", 5); Life.at(a.f, "playsound minecraft:block.note_block.bit neutral @a[distance=..16] ~ ~ ~ 0.65 1.50"); finishTale(ms, a, b); return; }
 				}
 			}
@@ -265,26 +277,198 @@ final class Moments {
 				switch (ms.taleStep) {
 					case 0 -> { Life.sayText(a, "Okay, the secret to a perfect toasted marshmallow is patience — golden brown, NOT charred!"); Life.face(a.f, a.r, "happy", 60); }
 					case 1 -> { Life.sayText(b, "Uh, Emma? Yours just caught fire like two seconds ago."); Life.face(b.f, b.r, "surprised", 60); Life.particles(a.f, "minecraft:flame", 4); }
-					case 2 -> { Life.sayText(a, "Eep!! ...Okay, crispy on the outside counts as artisan, right?!"); Life.face(a.f, a.r, "blush", 70); if (!Life.busy(b)) Life.gesture(b.f, "laugh", 28, a.f.getId()); finishTale(ms, a, b); return; }
+					case 2 -> { Life.sayText(a, "Oh frik!! ...Okay, crispy on the outside technically counts as artisan, right?!"); Life.face(a.f, a.r, "blush", 70); if (!Life.busy(b)) Life.gesture(b.f, "laugh", 28, a.f.getId()); finishTale(ms, a, b); return; }
 				}
 			}
-			case 4 -> { // Chef Midnight Recipe
+			case 4 -> { // Chef Midnight Recipe + character-voiced reply
 				switch (ms.taleStep) {
-					case 0 -> { Life.sayText(a, "Listen close — real campfire stew starts with garlic hit on hot coals before the broth ever touches the pot!"); Life.face(a.f, a.r, "happy", 60); }
-					case 1 -> { Life.sayText(b, "You're making my stomach growl just talking about it..."); Life.face(b.f, b.r, "happy", 60); }
-					case 2 -> { Life.sayText(a, "Haha! Good food and a bright fire — that's what keeps a crew unstoppable!"); Life.particles(a.f, "minecraft:flame", 6); finishTale(ms, a, b); return; }
+					case 0 -> { Life.sayText(a, "Listen close — real campfire stew starts with garlic kissed by hot coals before the broth ever touches the pot!"); Life.face(a.f, a.r, "happy", 60); }
+					case 1 -> { Life.sayText(b, chefStewReply(b.r)); Life.face(b.f, b.r, "happy", 60); }
+					case 2 -> { Life.sayText(a, "Magnifique! Good food and a bright fire — that's what keeps a crew unstoppable!"); Life.particles(a.f, "minecraft:flame", 6); finishTale(ms, a, b); return; }
 				}
 			}
-			default -> { // Cozy Generic Campfire Tale
+			case 5 -> { // Emma & Leo — Journal by the fire (Leo < 8 words, literal!)
 				switch (ms.taleStep) {
-					case 0 -> { Life.sayText(a, "Crazy how quiet the world feels once you've got a good fire going, huh?"); Life.face(a.f, a.r, "happy", 60); }
-					case 1 -> { Life.sayText(b, "Right? After all the monsters we've fought, nights like this are the best part."); Life.face(b.f, b.r, "happy", 60); }
-					case 2 -> { Life.sayText(a, "Here's to the crew — wouldn't want to travel with anyone else."); Life.particles(a.f, "minecraft:heart", 4); finishTale(ms, a, b); return; }
+					case 0 -> { Life.sayText(a, "Hey Leo, do you ever keep notes on where we camp, or is it all just in your head?"); Life.face(a.f, a.r, "happy", 60); }
+					case 1 -> { Life.sayText(b, "No. You write enough for both."); Life.face(b.f, b.r, "happy", 60); }
+					case 2 -> { Life.sayText(a, "Pfft — okay, fair! And yes, I'm totally writing that quote down on page forty-two!"); Life.face(a.f, a.r, "blush", 70); finishTale(ms, a, b); return; }
+				}
+			}
+			case 6 -> { // Celi & Leo — Relaxing by the fire (Leo < 8 words!)
+				switch (ms.taleStep) {
+					case 0 -> { Life.sayText(a, "Seriously, Leo — do you ever actually sit back and chill by a fire, or is guard duty 24/7?"); Life.face(a.f, a.r, "happy", 60); }
+					case 1 -> { Life.sayText(b, "I am resting right now."); Life.face(b.f, b.r, "happy", 60); }
+					case 2 -> { Life.sayText(a, "Right, sure. Never seen someone relax so intensely in my life."); Life.face(a.f, a.r, "happy", 70); if (!Life.busy(a)) Life.gesture(a.f, "laugh", 26, b.f.getId()); finishTale(ms, a, b); return; }
+				}
+			}
+			case 7 -> { // Cecil & Emma — Cecil's totally-normal campfire boast
+				switch (ms.taleStep) {
+					case 0 -> { Life.sayText(a, "So there I was — totally calm, very handsome, totally normal — staring down three skeletons at once."); Life.face(a.f, a.r, "happy", 60); }
+					case 1 -> { Life.sayText(b, "Wait, Cecil — weren't you hiding behind a spruce tree until they walked past?"); Life.face(b.f, b.r, "happy", 60); }
+					case 2 -> { Life.sayText(a, "Hey, tactical cover! Don't ruin a great campfire story with facts, Emma!"); Life.face(a.f, a.r, "surprised", 70); if (!Life.busy(b)) Life.gesture(b.f, "laugh", 28, a.f.getId()); finishTale(ms, a, b); return; }
+				}
+			}
+			case 8 -> { // Apophiss & Omega — Dignified British fireside reflection
+				switch (ms.taleStep) {
+					case 0 -> { Life.sayText(a, "One must admit, Omega, a modest hearth does lend a certain civility to the wilderness."); Life.face(a.f, a.r, "happy", 60); }
+					case 1 -> { Life.sayText(b, "Indeed, Apophiss. A brief truce against the dark — rare enough to respect."); Life.face(b.f, b.r, "happy", 60); }
+					case 2 -> { Life.sayText(a, "Quite. Do wake me if anything uncouth wanders into the firelight."); Life.face(a.f, a.r, "happy", 70); finishTale(ms, a, b); return; }
+				}
+			}
+			default -> { // Dynamic character-voiced fireside conversation — EVERY follower speaks strictly in character!
+				switch (ms.taleStep) {
+					case 0 -> { Life.sayText(a, campfireOpen(a.r)); Life.face(a.f, a.r, "happy", 60); }
+					case 1 -> { Life.sayText(b, campfireReply(b.r)); Life.face(b.f, b.r, "happy", 60); }
+					case 2 -> { Life.sayText(a, campfireClose(a.r)); Life.particles(a.f, "minecraft:heart", 4); finishTale(ms, a, b); return; }
 				}
 			}
 		}
 		ms.taleStep++;
 		ms.taleNext = Life.now + 66;
+	}
+
+	private static String tulliusReply(Roster.F r) {
+		return switch (r.key) {
+			case "leo" -> "Last week it was thirty feet.";
+			case "celi" -> "Uh-huh. Grew thirty feet since Tuesday, Captain?";
+			case "apo" -> "Curious how your cephalopods double in length after sundown.";
+			case "cecil" -> "Dude, sixty feet?! Okay, you're definitely stretching that one.";
+			case "emma" -> "Wait — last time you said it was thirty feet! Still a super fun story though!";
+			case "fishy" -> "Good heavens, sixty feet! How terribly dramatic — do go on!";
+			case "omega" -> "Your sea monsters grow larger with every telling, Captain.";
+			case "demo" -> "Yeah, sure, sixty feet. And I'm the King of the Nether.";
+			case "pearlq" -> "Oh, hush your tall tales, Tullius — though I do love hearing 'em!";
+			case "capshun" -> "*Fact-check: last episode's squid measured thirty feet.*";
+			case "ashur" -> "Sixty feet? Should've grilled it over a proper fire!";
+			case "bloo" -> "...Big squid. Hrn.";
+			case "glitch" -> "\"S1Z3_0V3RFL0W D3T3CT3D!\"";
+			default -> "Wait — didn't that squid used to be half that size?";
+		};
+	}
+
+	private static String gemLullabyReply(Roster.F r) {
+		return switch (r.key) {
+			case "leo" -> "Good tune. Calms the camp.";
+			case "apo" -> "Remarkably soothing, for an eight-bit jewel.";
+			case "cecil" -> "Whoa, okay, that little chiptune actually hits by the fire.";
+			case "celi" -> "Okay, hate to admit it, but that little tune is kinda cozy.";
+			case "emma" -> "Aww, that melody fits the crackling fire so nicely!";
+			case "fishy" -> "My word, what an exquisite little lullaby! Bravo!";
+			case "omega" -> "A gentle cadence. Even ancient stones know rest.";
+			case "pearlq" -> "Oh, sweet as a harbor lullaby, little Gem.";
+			case "pistachio" -> "Oh, how charming! Just the tune for evening tea.";
+			case "neighbor" -> "Now that's a lovely little harmony right there!";
+			case "capshun" -> "*Lo-fi chiptune plays softly over the campfire scene.*";
+			case "demo" -> "Heh. Alright, shiny rock — not a bad tune.";
+			case "bloo" -> "...Nice sound. Hrn.";
+			case "glitch" -> "\"CH1PTUN3_H4RM0NY.W4V — 10/10!\"";
+			default -> "That little melody fits the crackling fire wonderfully.";
+		};
+	}
+
+	private static String chefStewReply(Roster.F r) {
+		return switch (r.key) {
+			case "leo" -> "Smells good. Save me a bowl.";
+			case "apo" -> "Do ensure the seasoning is balanced, Chef. I have standards.";
+			case "cecil" -> "Aw man, you're making me freakin' starving just talking about it!";
+			case "celi" -> "Less lecturing, more cooking — my stomach's already growling.";
+			case "emma" -> "Ooh, I'm literally writing down your garlic trick right now!";
+			case "fishy" -> "How splendidly aromatic! Might I request a vegetarian portion, please?";
+			case "omega" -> "A warm hearth and a steady pot. Few comforts equal them.";
+			case "ashur" -> "Now you're talking! Hit it with real flame and don't be shy!";
+			case "pearlq" -> "Bless you, Chef, that smells like home on a cold night.";
+			case "capshun" -> "*Everyone's hunger bar visibly trembles.*";
+			case "bloo" -> "Hrn. Hungry.";
+			case "glitch" -> "\"R3C1P3.TXT S4V3D!\"";
+			default -> "You're making my stomach growl just describing it!";
+		};
+	}
+
+	private static String campfireOpen(Roster.F r) {
+		return switch (r.key) {
+			case "emma" -> "Isn't it wild how cozy everything feels once you get a real campfire going?";
+			case "leo" -> "Fire is steady. Perimeter clear.";
+			case "cecil" -> "Man, nothing beats kicking back by a campfire after a crazy day out here.";
+			case "celi" -> "Alright, I'll admit it — sitting by a warm fire beats getting chased by skeletons.";
+			case "apo" -> "A civilized hearth in the wilds. One appreciates a quiet evening.";
+			case "pearlq" -> "Nothing warms the salt out of your bones like a crackling fire under the stars.";
+			case "tul" -> "A bright fire, good company, and dry boots — a sailor asks for little more!";
+			case "fishy" -> "What a wonderfully pleasant evening! The embers do cast such a genteel glow.";
+			case "omega" -> "The night settles deep. Even the vigilant may pause beside the flame.";
+			case "pistachio" -> "Oh, how tidy and warm! All we're missing is a fresh kettle for evening tea.";
+			case "ashur" -> "Hah — now THAT is a proper flame! You can feel the whole camp wake up around it.";
+			case "ava" -> "The firelight looks so peaceful tonight... I'm glad we paused to breathe.";
+			case "capshun" -> "*Cozy campfire interlude begins.* Honestly, we earned a quiet scene.";
+			case "kettle" -> "Ooh, watch the sparks float up — like tiny fireflies dancing!";
+			case "demo" -> "Heh. Quiet fire, no idiots swinging swords at us. Almost feels suspicious.";
+			case "chef" -> "A steady bed of coals like this? Give me a cast-iron skillet and we'd feast!";
+			case "dennis" -> "Good fire, zero upkeep cost, priceless view. Now that's a solid camp.";
+			case "neighbor" -> "Listen to that crackle — the fire's keeping a pretty fine rhythm tonight.";
+			case "lightbringer" -> "Even a small flame pushes back a vast dark. Let us rest in its warmth.";
+			case "sovereign" -> "A modest hearth, yet it holds the night at bay. Well chosen.";
+			case "keeper" -> "Embers rise like loose golden threads into the night sky... lovely, isn't it?";
+			case "bloo" -> "Warm fire. Good.";
+			case "glitch" -> "\"C4MPF1R3_M0D3: C0ZY.3X3\"";
+			default -> "Nice to pause by a warm fire once night falls.";
+		};
+	}
+
+	private static String campfireReply(Roster.F r) {
+		return switch (r.key) {
+			case "emma" -> "Right?! Nights like this are honestly my favorite part of the whole journey.";
+			case "leo" -> "Agreed. Good night for rest.";
+			case "cecil" -> "Yeah, seriously — way better than dodging creepers in the dark, right?";
+			case "celi" -> "Yeah, yeah, don't get all sappy on me — though I'm not leaving this fire.";
+			case "apo" -> "Quite so. A brief respite does wonders for one's composure.";
+			case "pearlq" -> "Too true, love. Best company a body could ask for, right here.";
+			case "tul" -> "Aye! Many a rough sea feels lighter with a crew like ours beside the embers.";
+			case "fishy" -> "Indeed! Sharing such tranquil evenings with fine friends is a true privilege.";
+			case "omega" -> "Well spoken. Strength is forged in battle, yet preserved in quiet hours.";
+			case "pistachio" -> "Quite right! Nothing restores the spirit like good company by the hearth.";
+			case "ashur" -> "Heh — keep the embers fed and the night won't bother us one bit.";
+			case "ava" -> "It really is lovely... knowing everyone's safe and right here together.";
+			case "capshun" -> "*Nods thoughtfully toward the camera.* Peak character bonding moment right here.";
+			case "kettle" -> "Uh-huh! And if we stay super still, maybe we'll see a shooting star!";
+			case "demo" -> "Sure, whatever. Just don't let the fire go out while I'm getting comfortable.";
+			case "chef" -> "Couldn't agree more! Tomorrow morning, breakfast is on me!";
+			case "dennis" -> "Hard to argue with that — good company's rarer than diamonds out here.";
+			case "neighbor" -> "Amen to that — couldn't ask for a sweeter end to the day.";
+			case "lightbringer" -> "Indeed. Peace shared among allies shines brighter than any torch.";
+			case "sovereign" -> "True enough. Even heavy oaths rest lighter beside loyal company.";
+			case "keeper" -> "Mm — moments like this are what bind the whole tapestry together.";
+			case "bloo" -> "...Hrn. Safe here.";
+			case "glitch" -> "\"M0R4L3_B00ST: +100%!!\"";
+			default -> "True enough — nights like this make the long road worth it.";
+		};
+	}
+
+	private static String campfireClose(Roster.F r) {
+		return switch (r.key) {
+			case "emma" -> "Here's to the whole crew — wouldn't trade you guys for anything!";
+			case "leo" -> "I have first watch. Rest.";
+			case "cecil" -> "Anyway, I'm staying right here by the heat. Wake me if loot shows up.";
+			case "celi" -> "Alright, scoot over — you're hogging the warm side of the fire.";
+			case "apo" -> "Splendid. Let us enjoy the stillness while it lasts.";
+			case "pearlq" -> "Sweet dreams to the lot of us when the embers die down, darlings.";
+			case "tul" -> "To fair winds on the morrow, mates!";
+			case "fishy" -> "May the night remain ever so peaceful for us all.";
+			case "omega" -> "Until dawn calls us onward, let the fire keep our counsel.";
+			case "pistachio" -> "Do mind the sparks — and rest well, everyone!";
+			case "ashur" -> "Rest easy. Nothing gets past my fire tonight.";
+			case "ava" -> "Goodnight, everyone — may morning find us rested and bright.";
+			case "capshun" -> "*Fade gently to firelight.* See you all in the morning episode.";
+			case "kettle" -> "Yay for campfire nights! Best crew ever!";
+			case "demo" -> "Yeah, yeah. Good crew. Don't make me say it twice.";
+			case "chef" -> "Rest up, everyone — big day ahead needs a full stomach!";
+			case "dennis" -> "Here's to tomorrow's haul — and a warm fire till sunrise.";
+			case "neighbor" -> "Let the night play us out nice and gentle.";
+			case "lightbringer" -> "May dawn greet us with clear skies and steady hearts.";
+			case "sovereign" -> "Hold the quiet till first light. We ride on at dawn.";
+			case "keeper" -> "Rest well beneath the stars — the weave holds us safe.";
+			case "bloo" -> "Good crew. Hrn.";
+			case "glitch" -> "\"S4V1NG_CH3CKP01NT... D0N3!\"";
+			default -> "Here's to the crew — rest easy till morning.";
+		};
 	}
 
 	private static void finishTale(MState ms, Life.S a, Life.S b) {
@@ -355,11 +539,19 @@ final class Moments {
 					Life.particles(t.f, "minecraft:crit", 8);
 					Life.sayText(t, switch (t.r.key) {
 						case "emma" -> bname + "?! Stay right by me — we're taking it down together!";
-						case "leo" -> bname + " ahead! Formation tight — hold nothing back!";
+						case "leo" -> bname + ". Hold the line.";
 						case "celi" -> "Ooh, " + bname + "! Big target — let's make some waves!";
-						case "apo" -> bname + " dares stand before us? Let its shadow burn away!";
+						case "apo" -> bname + ", really? How tedious. Do stand aside while we dispose of it.";
+						case "cecil" -> "Whoa — " + bname + "?! Alright, time to look heroic. Stay behind me, kid!";
+						case "pearlq" -> "Blast—pardon my French! " + bname + " right ahead — brace yourselves, darlings!";
+						case "fishy" -> "Oh my goodness — " + bname + "! Most irregular! Do be careful!";
+						case "omega" -> bname + " stands before us. End it swiftly.";
 						case "demo" -> bname + "... heh. Finally, a real fight.";
 						case "tul" -> "All hands on deck — " + bname + " dead ahead!!";
+						case "ashur" -> bname + "?! Ha! Let's burn it down to cinders!";
+						case "capshun" -> "*Boss health bar appears.* " + bname + "?! Cue the dramatic soundtrack!";
+						case "bloo" -> "Big foe. Hrn.";
+						case "glitch" -> "\"B0SS_3NC0UNT3R: " + bname.toUpperCase(java.util.Locale.ROOT) + "!!\"";
 						case "gem" -> ">_< !";
 						case "bender" -> "(plants himself in front of you, growling fiercely!)";
 						case "bones" -> "(snaps his jaws and circles between you and the boss!)";
@@ -381,8 +573,18 @@ final class Moments {
 				p.addEffect(new MobEffectInstance(MobEffects.SPEED, 80, 0, true, false, true));
 				Life.sayText(t, switch (t.r.key) {
 					case "emma" -> "Halfway down! You're doing amazing — keep pushing!!";
-					case "leo" -> "Its guard is cracking — halfway there! Press the attack!";
+					case "leo" -> "Guard is cracking. Press in.";
 					case "celi" -> "We've got it on the ropes!! Finish it off!";
+					case "cecil" -> "Halfway done! Told you we were too good for this thing!";
+					case "apo" -> "It falters. Splendid — let us conclude this farce.";
+					case "pearlq" -> "That's the spirit, sweetheart — halfway there! Give it everything!";
+					case "fishy" -> "Splendid progress! Halfway vanquished — do keep up the fine work!";
+					case "omega" -> "Its resolve breaks. Strike true.";
+					case "demo" -> "Heh, half health already? Barely broke a sweat.";
+					case "tul" -> "She's taking on water — halfway sunk! Press the broadside!!";
+					case "capshun" -> "*Phase two begins!* Halfway down — don't drop the controller now!";
+					case "bloo" -> "Halfway. Keep going.";
+					case "glitch" -> "\"HP_50%_R34CH3D!! F1N1SH_1T!!\"";
 					case "gem" -> ":D !";
 					case "bender" -> "(lets out a fierce, encouraging bark!)";
 					case "bones" -> "(snaps his jaws eagerly — halfway through!)";
@@ -436,9 +638,17 @@ final class Moments {
 	private static String sunriseLine(Roster.F r) {
 		return switch (r.key) {
 			case "emma" -> "Look at that sunrise... brand new morning, brand new adventure!";
-			case "leo" -> "Dawn breaks clean. Ready to move.";
-			case "apo" -> "Ah, the first golden rays of dawn. Always my favorite hour.";
-			case "pearlq" -> "What a breathtaking sunrise. Shall we see what wonders today holds?";
+			case "leo" -> "Dawn breaks clean. Ready.";
+			case "cecil" -> "Morning already? Alright, sun's up, looking good — let's roll.";
+			case "celi" -> "Ugh, morning already... okay, fine, the sky actually looks pretty nice.";
+			case "apo" -> "Ah, first light. Civilized hours return at last.";
+			case "pearlq" -> "What a breathtaking sunrise, love! Fair skies ahead of us today.";
+			case "tul" -> "Red sky at morning? No — pure gold! Fair winds today, mate!";
+			case "fishy" -> "Good morning! What a positively radiant sunrise we have today!";
+			case "omega" -> "Dawn breaks upon the horizon. Another day begins.";
+			case "capshun" -> "*Sunrise montage cue.* A fresh episode begins.";
+			case "bloo" -> "Sun up. Hrn.";
+			case "glitch" -> "\"D4Y_CYCL3_R3S3T: G00D_M0RN1NG!\"";
 			case "gem" -> ":)";
 			case "bender" -> "(stretches out long in the morning sunlight, ears perked)";
 			case "bones" -> "(his scales catch the warm pink light of dawn)";
@@ -453,10 +663,18 @@ final class Moments {
 	private static String sunsetLine(Roster.F r) {
 		return switch (r.key) {
 			case "emma" -> "Whoa, look at the colors in the sky... sunsets out here never get old.";
-			case "leo" -> "Dusk settling. Good view. Stay sharp.";
+			case "leo" -> "Dusk settling. Stay sharp.";
+			case "cecil" -> "Whoa, check out that golden lighting — makes me look even better, right?";
 			case "celi" -> "Okay, pause everything for a second... that sunset is actually gorgeous.";
-			case "pearlq" -> "How lovely the twilight paints the horizon. Thank you for sharing this moment.";
+			case "apo" -> "A remarkably tasteful sunset, I must concede.";
+			case "pearlq" -> "How lovely the twilight paints the horizon, sweetheart. Thank you for sharing it.";
+			case "tul" -> "A crimson horizon at dusk — every sailor's finest sight!";
+			case "fishy" -> "Oh, how splendidly the sky glows at twilight! Simply lovely.";
+			case "omega" -> "Day yields to dusk. Watch the shadows lengthen.";
 			case "keeper" -> "Golden hour — when day and night weave together for a fleeting breath.";
+			case "capshun" -> "*Golden hour lighting activates.* Peak cinematography right there.";
+			case "bloo" -> "Sun going down. Hrn.";
+			case "glitch" -> "\"SUNS3T_SH4D3R.3X3: B34UT1FUL!\"";
 			case "gem" -> "._.";
 			case "bender" -> "(sits quietly beside you, watching the sky turn gold)";
 			case "bones" -> "(cruises gently through the warm amber twilight)";
