@@ -174,6 +174,7 @@ public final class Life {
 				Hearts.tick(p, pp, crew, fight);
 			}
 			Sights.night(p);
+			if (now % 20 == 0) net.blackmarket.companion.body.HeistSize.tick(p);
 			Scenes.tick(p, pp, crew, fight);                   // (with none of them left near, a scene still ends - and its props go)
 			states(p);
 		}

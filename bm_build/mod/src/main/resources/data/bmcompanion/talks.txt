@@ -166,3 +166,340 @@ gdoodle: (a small, deeply moved honk)
 neighbor: Hear that? It's got a hum to it! Mmmm-mm-mm!
 bones: (blub. Blub blub.)
 neighbor: HARMONY!
+
+# ==== 3.5w: anywhere. The owner: "please add more interactive duo/trio dialogue for various pairs & trios, even if they don't have a combo.
+# I'd love to see both Gems interacting with more followers." From the Companion Guide, where it has them. (gem: never speaks, only faces;
+# chaos: never speaks at all; pearl: Pearlman)
+# ---- the Gem of Creativity
+@any gem+ashur
+ashur: You remember the first one you ever made me?
+gem: (a flat little shape, drawn in the air: it turns sideways, and it's gone, and it's back) :)
+ashur: Yeah. Yeah, that's him. ...I never said thank you, did I?
+gem: <3
+@any gem+kettle
+kettle: Draw a duck! Draw a BIGGER duck! Draw a duck I can RIDE!
+gem: owo
+kettle: IT'S LOOKING AT ME!
+gem: XD
+@any gem+capshun
+capshun: "And the great and ancient Gem spoke, and it said-"
+gem: :P
+capshun: "-something very profound, which the narrator will now improve."
+@any gem+fishy
+fishy: Might one trouble you for a small hat? For the bowl?
+gem: ^-^ (it's drawn a hat. It's drawn a hat for the hat.)
+fishy: Oh, I say! It's a SET!
+@any gem+apo
+apo: Your companion draws me smiling. I should like it noted that I don't.
+gem: :) (it turns the picture round, and shows him, and waits)
+apo: ...The mouth is wrong.
+gem: (it hasn't changed a line) :)
+apo: It'll do.
+@any gem+dennis
+dennis: Can you draw a gold brick?
+gem: :3
+dennis: This is a DRAWIN' of a gold brick.
+gem: :D
+dennis: Lovely shadin', mind.
+@any gem+omega
+omega: You make only what someone has imagined. I had an orchard, once. I forget the shape of the trees.
+gem: ... (it's drawing, slowly, with its eyes on his face)
+omega: Taller. ...Yes. Like that. How did you know there was a swing?
+gem: :)
+@any gem+demo
+demo: You could feed a city with a wish, and you draw ducks.
+gem: :( (it draws a loaf. It holds it out. It's flat. It's chalk.)
+demo: ...No. No, I see. You can't, can you. You'd have done it already.
+gem: (it leaves the drawing with him anyway)
+@any gem+bender
+gem: (it's drawn a stick)
+bender: (Bender has it. Bender has the drawing. He's gone. He's burying it.)
+gem: D:
+@any gem+sovereign
+sovereign: "I was made of one thought, and it was not a kind one. Does it frighten you, what I am?"
+gem: (it draws him. It draws the chains. It rubs the chains out.) ?
+sovereign: "...Keep that one. I should like to see it again."
+@any gem+keeper
+keeper: "You draw them, and I tie them. We've been doing the same job from two ends."
+gem: :D (it draws a very long line, and gives her the end of it)
+@any gem+glitch
+glitch: "Y0U DR4W 1T. 1 BR34K 1T. T34M?"
+gem: :O (it draws a perfect circle)
+glitch: (it's a perfect square now)
+gem: XD
+@any gem+gdoodle+dennis
+dennis: Hang on. Did YOU draw HER?
+gem: >.>
+gdoodle: (she's an ORIGINAL)
+gem: (it draws a rat with a chalkboard, and a smaller goose) lol
+# ---- the Gem of Chaos
+@any chaos+gem
+gem: :) (it draws a flower)
+chaos: (it takes the flower, turns it the other way out, and hands it back. It's still a flower. It's a much stranger one.)
+gem: :O ...:D
+chaos: (it looks away, very pleased, as if somebody else had done it)
+@any chaos+gem
+chaos: (it's scribbled over the picture)
+gem: :c
+chaos: (it's quite still for a moment. Then, one line at a time, it scribbles the picture back.)
+gem: <3
+@any chaos+gem+emma
+emma: So you're the same Gem? Twice?
+gem: :/ (it wobbles one hand: sort of)
+chaos: (it wobbles one spike, the other way round)
+emma: You're siblings. That's what that is. I've got a cousin exactly like you.
+@any chaos+kettle
+kettle: Can you make me 3D?
+chaos: (it thinks about it. It turns him over. It turns him over again. It gives him a shadow.)
+kettle: I'VE GOT A SHADOW! IT'S FAT! I LOVE HIM!
+@any chaos+capshun
+capshun: "Suddenly, everything went wrong!"
+chaos: (it looks at him. Everything's fine.)
+capshun: "...Suddenly, everything went FINE, which was somehow worse."
+@any chaos+pistachio
+pistachio: I've only just straightened that!
+chaos: (it tilts the picture frame one degree)
+pistachio: Oh! Oh, no, that IS better. How did you do that?
+@any chaos+sovereign
+sovereign: "I know the dark you were drawn over with. It was mine to spill."
+chaos: (it puts one cold point against his chains, and hums until they hum back)
+sovereign: "You are not angry. ...Why is nobody ever angry when I'm ready for it?"
+@any chaos+lightbringer
+lightbringer: You were made good, you know. And then you were made again.
+chaos: (its eye narrows. It splits his light into every colour there is, and lets them fall on the ground.)
+lightbringer: ...Well. I've carried that for an age, and I never once thought to look inside it.
+@any chaos+leo
+leo: Is it safe?
+chaos: (it has gently rearranged his shield, so that the insignia's facing the other way)
+leo: ...No.
+@any chaos+celi
+celi: Don't.
+chaos: (it's doing it. Snow falls UP, all round her, very slowly.)
+celi: ...Okay. You can do that one.
+@any chaos+henry
+henry: (Henry pushes the cup off the table)
+chaos: (the cup falls up)
+henry: (Henry has never respected anybody before. This is what it feels like.)
+@any chaos+dennis
+dennis: Oi! That was a straight tunnel!
+chaos: (it hums, and three stones shuffle over, and there's a seam of gold where they were)
+dennis: ...As you WERE, then!
+@any chaos+glitch+gem
+glitch: "TH3Y S41D N0 BUGS 1N TH3 G4RD3N."
+chaos: (it's put bugs in the garden)
+gem: (it's given them all little hats) :3
+@any chaos+ashur
+ashur: You wanna see something on fire?
+chaos: (it wants to see something that ISN'T on fire. It points at her hair. Her hair goes out. Her hair comes back blue.)
+ashur: HA! Oh, you're STAYING.
+@any chaos+keeper
+keeper: "You've tangled every thread in the basket."
+chaos: (it holds up the tangle. In the middle, where nobody'd have found it, two loose ends have come together.)
+keeper: "Oh. ...Oh, I've been looking for those since spring."
+# ---- everybody else
+@any cecil+demo
+demo: You remind me of someone, hood. It's how you stand in a doorway.
+cecil: Yeah? Good-looking guy?
+demo: Dead.
+cecil: ...Huh. Well. Lotta that going around.
+@any cecil+pearlq
+pearlq: You, me, the roof, and the good bottle. Tonight.
+cecil: You said that last time, and I lost a shoe.
+pearlq: I'll bring TWO bottles, and we'll find it.
+@any leo+celi
+celi: Needs salt.
+leo: You haven't tasted it.
+celi: You cooked it.
+leo: ...There's salt in my pack.
+@any emma+bender
+emma: Fender Bender! Dog defender! Defender of the realm!
+bender: (he's on his back with his legs folded in four places, and he's defending nothing)
+emma: Bendy Boo, you're a DISGRACE. I love you. You're a disgrace.
+@any emma+pearlq
+pearlq: You stand just like your mother when you're about to do something daft.
+emma: What did SHE do when she stood like that?
+pearlq: Something daft! And then it worked, blast her.
+@any apo+ashur
+ashur: You're blocking my sun.
+apo: I was giving you shade. ...I'll move.
+ashur: ...I didn't say move.
+@any apo+kettle
+kettle: Can you be a bridge again?
+apo: I have been a king, a tyrant and a cautionary tale.
+kettle: But can you be a BRIDGE?
+apo: (forty feet of serpent, laid very carefully across the puddle)
+@any bloo+emma
+bloo: You smell like your family.
+emma: Is that... bad?
+bloo: It used to be.
+@any tul+celi
+celi: I've still got it. The shard.
+tul: Is it heavy?
+celi: It's freezing.
+tul: Aye. That's the bit of me I miss least.
+@any tul+pearlq
+tul: Madam, I'd have robbed ye blind, in me day.
+pearlq: Captain, I'd have sunk you before breakfast.
+tul: ...I've never been so happy to be dead.
+@any tul+leo
+tul: Yer guard's low.
+leo: Yours is melting.
+tul: Hah! He made a JOKE! Somebody write it down!
+leo: It wasn't a joke. You're dripping.
+@any omega+pistachio
+pistachio: I've kept the lamps lit, sire.
+omega: We are not at the palace, Pistachio.
+pistachio: I know, sire. I brought one.
+@any omega+pistachio+cecil
+omega: You broke my island, wizard.
+cecil: I FIXED your island!
+pistachio: He did both, sire. I've the laundry to prove it.
+@any ava+leo
+ava: You took a plate to her, once. Seven grapes. The stems off.
+leo: You asked me to.
+ava: I asked you to check on her. The stems were you.
+@any ava+pearlq
+pearlq: I kept every door open. Every night. In case.
+ava: I know. I could see the light from where I was.
+@any ava+bender
+ava: Who's an ambassador? Who's the finest ambassador in the kingdom?
+bender: (he's holding one of her gloves. He's been holding it since breakfast.)
+@any demo+bender
+bender: (Bender looks at Democratus for a long, long time. And then he lies down on his feet.)
+demo: Don't. I'm told you're a judge of character.
+bender: (he's asleep)
+@any chef+emma
+chef: Princess. Put down the onion.
+emma: I'm HELPING!
+chef: The onion is crying. Do you see? YOU have made IT cry.
+@any chef+celi
+celi: Needs salt.
+chef: It needs- (he tastes it) ...Mon dieu. It needs salt. MARRY ME.
+celi: No. Give me the spoon.
+@any neighbor+celi
+neighbor: I know a tune from up north! Goes a little something like-
+celi: That's a Moon Rite song.
+neighbor: You know the words?
+celi: All of them. ...Keep humming. I'm not singing. I'm just standing here.
+@any lightbringer+cecil
+lightbringer: Your staff's very quiet today.
+cecil: It says two words a century. Yesterday it said "Nice hat".
+lightbringer: Did it?
+cecil: No. But I live in hope.
+@any henry+nia+bender
+nia: (Nia's hiding. You can see her tail.)
+henry: (Henry's hiding. You can see Henry.)
+bender: (Bender walks past them both, looking very hard at the sky, like a gentleman)
+@any kettle+nia+gem
+kettle: Hide and seek! Nia's it!
+nia: (Nia's asleep)
+gem: (it's drawn a second Nia. She's awake. She's COUNTING.) :D
+# ---- (rewritten: the owner - the guide is for who they are; "I'd rather not have copy pasted scenes from it")
+@any gem+cecil
+gem: (it's drawn him without the hood. It's just a hood, with a second, smaller hood inside.)
+cecil: Okay, that's not... huh. That's better than I'd have done.
+gem: ;)
+cecil: Don't show people that.
+@any gem+cecil
+cecil: You ever get lonely, stuck in one place for that long?
+gem: (it draws a little crowd, all flat, all waving)
+cecil: Yeah. See, I didn't think of that. I just yelled at the masonry.
+@any gem+bloo
+gem: (it's drawn a very small bird on the end of one of his horns)
+bloo: Does it bite.
+gem: :) (no)
+bloo: ...It can stay.
+@any gem+leo
+leo: Your line's crooked.
+gem: :/ (it draws it again)
+leo: ...First one was better.
+gem: :D
+@any gem+leo+emma
+emma: What's it drawing? Is it a map? Is it treasure?
+gem: >.> (it's holding the picture behind its back)
+leo: It's the three of us.
+emma: You LOOKED?
+leo: It showed me first.
+@any gem+celi+leo
+gem: (it's drawn a snowman with a spear, and a very cross face)
+celi: That's not me.
+leo: It has your eyebrows.
+gem: XD
+@any gem+pearl
+pearl: Listen, I could sell a picture like that for eleven coins.
+gem: :c
+pearl: Easy, easy! I ain't sellin' it! It's goin' on the wall. ...I gotta get a wall.
+@any chaos+cecil
+cecil: I wrote you down in the book of things I understand.
+chaos: (the book's got one page fewer than it had)
+cecil: Yeah. That's about what I figured.
+@any cecil+bloo
+bloo: You snore.
+cecil: I do not snore. I resonate.
+bloo: You resonated the birds out of a tree.
+@any cecil+emma
+emma: How old were you when you learned to read?
+cecil: How old were BOOKS?
+emma: That's not a real answer.
+cecil: That's what the book said.
+@any cecil+pistachio
+pistachio: I found your other glove, sir. It was in the biscuit tin.
+cecil: I was wondering where I'd put the biscuits.
+pistachio: In the glove, sir.
+@any leo+celi
+celi: You took the outside of the path again.
+leo: The edge is on that side.
+celi: I can balance on ICE.
+leo: I know.
+@any leo+capshun
+capshun: "He was a man of few words."
+leo: Yes.
+capshun: "One of them was 'yes'."
+@any leo+pearlq
+pearlq: At ease, love. It's Tuesday.
+leo: Tuesdays are when it happens.
+pearlq: ...What happens on Tuesdays?
+leo: Nothing. So far.
+@any leo+bender
+leo: Bender. Sit.
+bender: (Bender sits. Bender offers a paw. Bender offers the other paw. Bender has run out of paws.)
+leo: ...Good guard.
+@any emma+leo
+emma: I've worked it out! If we walk eleven hours a day, we could see EVERY island by spring!
+leo: You'd stop at the first bookshop.
+emma: ...By summer.
+@any emma+apo
+emma: Do you miss it? Being a king?
+apo: I miss the mornings. I do not miss what I did with the afternoons.
+emma: You can have some of my mornings. I've far too many. They start at six.
+@any emma+celi+leo
+celi: I'll take the high road. Leo, low road. Emma, stay put.
+emma: I'm the QUEEN.
+celi: Fine. Your Majesty: stay put.
+leo: She's already halfway up.
+@any emma+ashur
+emma: I looked it up! There's a word for a friend you owe a fire to!
+ashur: Yeah? What's the word?
+emma: There isn't one. I'm going to have to write it in.
+@any apo+fishy
+fishy: You've a leaf on your crown, Your Majesty. No, the left. MY left.
+apo: No one has told me such a thing in four hundred years.
+fishy: I expect they were all too frightened. There! Very smart.
+@any apo+pearl
+pearl: Whaddaya say, partner? You loom, I sell. Sixty-forty!
+apo: I do not loom.
+pearl: Pal, ya loomin' RIGHT NOW. It's gold!
+@any bloo+kettle
+kettle: Are you a cat or a dragon or a bear?
+bloo: Yes.
+kettle: That's the BEST ONE!
+@any capshun+celi
+capshun: "She was as cold as the winter wind."
+celi: Watch it.
+capshun: "And she had, he noticed, given the flat man her good scarf."
+celi: It didn't fit me. SHUT UP.
+@any capshun+kettle
+kettle: Tell the one about me!
+capshun: "Once upon a time there was a boy so thin that trouble could never find him."
+kettle: And THEN?
+capshun: "And then it was his bedtime." It's a very short story. It's a true one.

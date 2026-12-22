@@ -18,15 +18,15 @@ village: Hello, everybody! ...I still wave at villages. Mum says a princess shou
 p.market: Hold my hand in here. Not because I'm scared! So you don't buy anything cursed. | Pearlman gave me a discount once. I'm still not sure what it cost me.
 p.ship: They had animals in cages, {you}. Can we let them all out before we go? | I keep reading their panels. I think that one says "door". Or "do not".
 p.grave: I always say hello to them. It'd be rude not to. | Somebody planted flowers here. That means somebody still visits.
-p.old: I read about places like this until the pages came loose. It's so different with the wind in it. | Can you imagine it with the lights on?
-p.dungeon: Right. Feet apart, elbow up, breathe. ...I'm not nervous, YOU'RE nervous. | If it gets bad, get behind me. I mean it. I've been practising.
+p.old: I've read four hundred and six pages about places like this, and not one of them mentioned the smell. | Can you imagine it with the lights on?
+p.dungeon: Did you know nine in ten expeditions fail on the first staircase? I made that up. I'm nervous. | If it gets bad, get behind me. I mean it. I've been practising.
 p.dread: This place feels like the week before the dome cracked. | Don't touch the red bits. I don't have a reason. Just don't.
 p.deep: Whatever's down here, we've already got more people who love us than it does. | Keep talking to me, okay? It's better when you're talking.
-p.nether: My hair is NEVER going to recover from this. | It's like standing inside a kettle.
+p.nether: My hair is NEVER going to recover from this. | Page thirty: "bring water". Page thirty-one: "more than that".
 p.ruin: Somebody's kitchen was here! Look, you can see where the pot went. | I want to know everybody's name who lived here.
 p.odd: I don't know what this place is, but I love that it's here. | This is going in my journal under "things Leo won't believe".
 m.elite: That one's bigger than the others. Why is it bigger than the others?!
-m.champ: Okay, that's a CHAMPION. Remember the footwork. Remember the - oh, just MOVE!
+m.champ: Champion! Back foot at forty-five degrees and - oh, frik, just MOVE!
 m.blood: Red moon, red eyes. Stay where I can see you, {you}.
 r.place: Remember {place}? I still think about it when I can't sleep. In a good way! | I wrote down everything about {place}. Four pages. You're in all of them.
 r.boss: We actually beat {boss}. US. I told Aunt Pearl and she had to sit down. | I still can't believe you stood your ground against {boss}.
@@ -88,44 +88,45 @@ k: blue_ice ~ Celi's Cold Shoulder ~ speed:snow ~ Tullius gave me a piece of ice
 home: target hay_block armor_stand ~ lunge ~ crit ~ Bullseye. ...Nobody saw? NOBODY saw?! | Just keeping sharp. This armour stand started it.
 
 @leo
-hi: Here. | I've got your back. | Ready when you are.
-am: Up already? Good. Early start.
-night: I'll take the watch. You lead.
-rain: Rain hides footsteps. Theirs and ours.
-ocean: Good water. Clear to the shelf.
+hi: Here. | I've got your back. | Ready.
+am: Early. Good.
+night: I'll take first watch.
+rain: Rain hides footsteps. Theirs too.
+snow: I know this cold.
+ocean: Clear to the horizon.
 cave: Narrow. Stay behind the shield.
-nether: Armour's going to cook me. Lead on.
-village: Quiet village. Let's keep it that way.
-p.market: Keep your purse in front. | I count nine exits. Four are real.
-p.ship: Tight corridors. Good for a shield. Bad for everything else. | They don't sleep. Neither do we, in here.
-p.grave: Helmet off a moment. ...Right. On. | Somebody stood guard here once. You can tell by the wear on the stone.
-p.old: Good walls. Somebody cared about these walls. | I'd have put the gate two paces left.
-p.dungeon: Slow is smooth. Watch the floor. | I go first. That's not a discussion.
-p.dread: Shield up. I don't like how still it is. | It wants us split up. So we don't.
-p.deep: Whatever happens, I don't move until you do. | I took an oath for places like this.
-p.nether: Drink water. That's an order. ...A request. | Bad footing. Test each step.
-p.ruin: No fresh tracks. We're the first in years. | Roof's sound. That corner isn't.
-p.odd: ...Hm. | I've no drill for this.
-m.elite: Elite. Better armour. Same gaps.
-m.champ: Champion on the field. With me. Don't chase it.
-m.blood: Blood Moon. Back to a wall, {you}.
-r.place: {place}. We did that well. | I drew a map of {place}. In case we go back.
-r.boss: {boss}. I still go over that one. You had the timing right. | You didn't flinch, against {boss}. I noticed.
-r.close: You went down to almost nothing that day. I should've been a step closer. I will be.
-r.storm: That lightning strike. I was wearing forty pounds of metal. I think about that.
-low: Tired. It'll pass. | Give me a minute. Then we go on.
-high: Good day. Good company. | (he's humming. He stops when you look.)
-fr: {other}. You're holding your guard well. | {other}. Sit. I've got the watch. | You did right back there, {other}.
-re: ...Thanks. | Any time. | Hm. Good.
-food: cooked_cod ; bread baked_potato dried_kelp cooked_beef ; chorus_fruit cake cookie glow_berries
-hint: Best meal I ever had was on the wall. Cod, off the coals. Nothing on it. | I don't need much. Fish. Fire. That's a meal.
-picky: It's food, {other}. You eat it.
-yuck: You're eating that, {other}. On purpose.
+nether: Hot. Keep moving.
+village: Quiet village. Keep it quiet.
+p.market: Watch your purse. | Nine exits. Four are real.
+p.ship: Tight corridors. Good for a shield. | They don't sleep. Neither do we.
+p.grave: Helmet off. ...Right. On. | Somebody stood guard here once.
+p.old: Good walls. | Gate's two paces too far right.
+p.dungeon: Slow is smooth. | I go first.
+p.dread: Shield up. Too still. | It wants us split up. No.
+p.deep: Behind me. Both of you. | I don't move until you do.
+p.nether: Drink water. | Bad footing. Test each step.
+p.ruin: No fresh tracks. | Roof's sound. That corner isn't.
+p.odd: ...Hm. | There's no drill for this.
+m.elite: Better armour. Same gaps.
+m.champ: Champion. With me. Don't chase.
+m.blood: Blood Moon. Back to a wall.
+r.place: {place}. We did that well. | I drew a map of {place}.
+r.boss: {boss}. You had the timing. | You didn't flinch, against {boss}.
+r.close: I should've been a step closer.
+r.storm: That lightning. I was wearing metal.
+low: Tired. It'll pass. | Give me a minute.
+high: Good day. | (he's humming. He stops when you look.)
+fr: Good guard, {other}. | {other}. Sleep. I've got the watch. | You did right back there, {other}.
+re: ...Thanks. | Any time. | Hm.
+food: cooked_cod ; bread baked_potato dried_kelp cooked_beef mushroom_stew ; chorus_fruit cake cookie glow_berries
+hint: Cod. Off the coals. Nothing on it. | I don't need much. A fish.
+picky: Someone would have wanted that, {other}.
+yuck: You're eating that. On purpose.
 biome: beach stony ocean
-wish: sunrise:sky ~ See a sunrise from high ground ~ Got a request. High ground, facing east, before the sun's up. ~ Good. We climb in the dark, then. ~ There. That's the only part of a night watch anyone should miss sleep for. ~ I've watched a thousand of those. Alone, mostly. Prefer it this way.
-wish: place:leo_fort ~ Visit the Seawatch ~ There's a fort on the shore. Seawatch. It was my post. I'd like to look in on it. ~ It'll be on the coast. Look for a tower with no light in it. ~ Lamp's out. ...I never let that lamp go out. ~ I left that post when the sea took everything. I thought coming back would be worse.
-k: shield ~ The Seawatch Shield ~ resistance:low ~ I've carried a shield for a crown and for a kingdom. This one's for you. You don't need to be anybody for me to stand in front of you. - Leo ~ I don't have a speech. Here.
-home: door gate ~ lookup ~ none ~ (he checks the door. He checks it again.) | Perimeter's clear. I walked it twice.
+wish: sunrise:sky ~ See a sunrise from high ground ~ High ground. Before sunrise. If you're willing. ~ Good. We climb in the dark. ~ There. That's what the night watch is for. ~ I used to watch those alone. This is better.
+wish: place:leo_fort ~ Visit the Seawatch ~ There's a fort. The Seawatch. My old post. ~ On the coast. A tower. No light. ~ Lamp's out. ...I never let it go out. ~ I thought coming back would be worse.
+k: shield ~ The Seawatch Shield ~ resistance:low ~ I stand in front of people. It's what I'm for. You, I'd stand in front of anyway. - Leo ~ I don't have a speech. Here.
+home: door gate ~ lookup ~ none ~ (he checks the door. He checks it again.) | Clear. Checked twice.
 
 @cecil
 hi: Yeah, yeah, I'm here. Don't make a big thing of it. | You rang, kid? | Poof! ...I like to say "poof". Sells it.

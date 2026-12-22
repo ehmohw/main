@@ -309,6 +309,7 @@ public final class Hearts {
 	/** (Idle: a thought aloud) one of these, if there's one to say: a memory, a friend, a mood, a craving */
 	static boolean thought(ServerPlayer p, List<Life.S> crew) {
 		if (!Chatter.open(p, Chatter.Kind.IDLE)) return false;
+		if (Life.chance(0.45) && talk(p, "any", "any", crew)) return true;                       // (two of them, with something to say to each other)
 		List<Life.S> up = new ArrayList<>();
 		for (Life.S st : crew) if (ALL.containsKey(st.r.key) && st.lying == 0 && st.scene == null) up.add(st);
 		Life.S st = Life.pick(up);
@@ -373,26 +374,44 @@ public final class Hearts {
 	}
 
 	// ------------------------------------------------------------------------------------------------ talks about a place
-	/** two or three of them, somewhere they've something to say to each other about. True: they did */
+	/** two or three of them with something to say to each other: about where they are, or (3.5w, "any") about anything at all. The two Gems and
+	 *  Pearlman too, who have no page of their own here. True: they did */
 	static boolean talk(ServerPlayer p, String group, String at, List<Life.S> crew) {
 		Mine m = mine(p);
-		if (Life.now - m.lastTalk < 2400 || !Chatter.quiet(p)) return false;
-		List<Object[]> fits = new ArrayList<>();
+		if (Life.now - m.lastTalk < 2400 || !Chatter.quiet(p) || !Chatter.open(p, Chatter.Kind.IDLE)) return false;
+		Map<String, TamableAnimal> here = new HashMap<>();
+		for (TamableAnimal f : net.blackmarket.companion.body.Crew.mine(p, 16)) {
+			Life.S st = Life.STATES.get(f);
+			if (st != null && (st.lying != 0 || st.scene != null)) continue;
+			here.putIfAbsent(st != null ? st.r.key : net.blackmarket.companion.body.Crew.info(f).key(), f);
+		}
+		List<Talk> fits = new ArrayList<>();
 		for (Talk t : TALKS) {
-			if (!t.place.equals(group) && !t.place.equals(at)) continue;
-			Long was = m.talked.get(t.place + t.who);
-			if (was != null && was >= day(p) - 1) continue;
-			Map<String, Life.S> cast = new HashMap<>();
-			for (Life.S st : crew) if (t.who.contains(st.r.key) && st.lying == 0 && st.scene == null) cast.put(st.r.key, st);
-			if (cast.size() == t.who.size()) fits.add(new Object[] { t, cast });
+			if (!t.place.equals(group) && !t.place.equals(at) || !here.keySet().containsAll(t.who)) continue;
+			Long was = m.talked.get(t.says.get(0)[1]);
+			if (was == null || was < day(p) - 3) fits.add(t);
 		}
 		if (fits.isEmpty()) return false;
-		Object[] f = fits.get(ThreadLocalRandom.current().nextInt(fits.size()));
-		Talk t = (Talk) f[0]; @SuppressWarnings("unchecked") Map<String, Life.S> cast = (Map<String, Life.S>) f[1];
-		m.lastTalk = Life.now; m.talked.put(t.place + t.who, day(p));
+		Talk t = fits.get(ThreadLocalRandom.current().nextInt(fits.size()));
+		m.lastTalk = Life.now; m.talked.put(t.says.get(0)[1], day(p));
 		int time = 60;
-		for (String[] s : t.says) { Life.sayText(cast.get(s[0]), you(p, s[1]), Chatter.Kind.PACK); time += Chatter.ticks(s[1]); }
-		for (Life.S a : cast.values()) for (Life.S b : cast.values()) if (a != b) { a.lookId = b.f.getId(); a.lookUntil = Life.now + time; }
+		for (String[] s : t.says) {
+			TamableAnimal f = here.get(s[0]);
+			Life.S st = Life.STATES.get(f);
+			String line = you(p, s[1]);
+			if (st != null) Life.sayText(st, line, Chatter.Kind.PACK);
+			else { var i = net.blackmarket.companion.body.Crew.info(f); Speech.say(f, i.key(), i.name(), i.color(), line, p, Chatter.Kind.PACK); }
+			time += Chatter.ticks(s[1]);
+		}
+		TamableAnimal lead = here.get(t.who.get(0));
+		for (String w : t.who) {
+			TamableAnimal f = here.get(w), o = f == lead ? here.get(t.who.get(1)) : lead;
+			Life.S st = Life.STATES.get(f);
+			if (st == null) { f.getLookControl().setLookAt(o, 40, 40); continue; }
+			st.lookId = o.getId(); st.lookUntil = Life.now + time;
+			if (Life.free(st) && f.distanceTo(o) > 3.5) { Life.begin(st, "wander", Math.min(time, 400)); Life.go(st, o, 2.0, 0.65); }
+			for (String x : t.who) if (!x.equals(w) && Life.STATES.get(here.get(x)) instanceof Life.S b && w.compareTo(x) < 0) closer(p, st, b, 4);
+		}
 		return true;
 	}
 

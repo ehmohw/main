@@ -181,6 +181,11 @@ host by `Bodies.kin` (a shared tag stem, NPC with NPC), so a new display that is
   pack's fidgets off it. Night, safe, and you idle for three minutes (`Idle.SLEEP_AFTER`).
 - `Sights` (3.5t) - what they say of the pack's places, dread mobs, close lightning and its bosses. A new structure, dread mob or boss gets its
   lines there (`PLACES`, `DREAD`, `BOSSES`; its tag in `TAGS` / `BOSS_TAGS`), from whoever has a reason to speak. `Memo.places` remembers where you've been.
+- `Hearts` (3.5v) - what's personal to each main follower: `data/bmcompanion/hearts_1..3.txt` (its lines, tastes, wishes, keepsake, habits) and
+  `talks.txt` (what two or three say to each other: `@any`, a kind of place, or one place). New lines go there, in that follower's own voice.
+  **The owner's Companion Guide is for who they are and for lore; never copy its scenes or lines.** Leo: under eight words, never jokes. The Gem of
+  Creativity never speaks (faces only); the Gem of Chaos makes no faces either, only what it does.
+- `HeistSize` (3.5w, `body/`) - every size toggle held at companion size in the vault; a new size toggle goes in its `SIZES`.
 - `ChaosBoss` - the Gem of Chaos's fight: every blow is shown before it lands. `#cxfight bm.bm` 1 keeps Stalkers away.
 - **Buttons are the mod's (the owner's rule).** A press goes as the mod's packet to `Ui.press`, which runs the compiled router at once: no
   `/trigger` in chat, no trigger score. New menus: build them in Java where the system is in Java, else add the button as
