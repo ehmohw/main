@@ -38,6 +38,50 @@ wish: place:om_palace ~ Call upon his brother's palace ~ My brother keeps a pala
 k: gold_block ~ The Serpent's Pardon ~ strength:hot ~ I have signed ten thousand decrees, and this is the only one I wrote myself. By order of a former king: you are to be happy, wherever I am able to arrange it. - Apophiss ~ I had a speech. It was magnificent. I find I only want to say: here, and thank you.
 home: gold_block campfire magma furnace ~ nod ~ wax_off ~ (he polishes it until he can see himself, and then until he can see you) | Warm stones and a clean floor. I ask so little, these days.
 
+@pearl
+hi: Pearlman's here! Who's buyin'? | Ya rang? Say no more. Say a little more, I wanna know what we're doin'. | Heyyy, sweetheart! Doors open, everything must go!
+am: Mornin'! First sale of the day's good luck. That's you. You're the sale.
+night: Night market! Everything looks better in the dark. ESPECIALLY the stock.
+rain: Rain! Beautiful! Nobody haggles when they're wet!
+snow: SNOW! Oh, now ya talkin'! Look at my feet! They're HAPPY!
+hot: Sweetheart. Pal. Look at me. I'm a PENGUIN.
+ocean: Hey, the office! Ya wanna swim? I'm a whole different fella in the water.
+cherry: Pink! Pink's very big this year. I'm gonna bag some of these petals.
+village: Customers! CUSTOMERS! Be cool. Act natural. Lemme do the talkin'.
+cave: Dark, damp, no foot traffic. Who opens a shop down here?
+nether: Everything's on fire and nobody's sellin' water. This is the greatest opportunity of my LIFE.
+end: Floatin' rocks. No gravity on the prices either, I bet.
+p.market: Home sweet home! Don't pay the sign price. NOBODY pays the sign price. | See that fella? Owes me. That fella? I owe HIM. Walk faster.
+p.ship: They got a thousand soldiers and not one gift shop. | I could sell this whole thing for scrap. I'd need a bigger cart.
+p.grave: ...I'll keep it down. Everybody here already paid. | I leave a pebble, when I pass one of these. It's a penguin thing. Don't make it weird.
+p.old: Look at this place! Ya can't BUY old like this. I mean, ya can. I got a guy. | Somebody loved this. Ya can tell. Look at the doorknobs.
+p.dungeon: Great location. Terrible reviews. | If there's a chest, let me talk to it first. Some of 'em bite. That's negotiatin'.
+p.dread: Nope. I know a bad deal when I'm standin' in one. | Ya hear that? Real smooth, ain't it? Nobody that smooth's ever sellin' ya somethin' good.
+p.deep: I ain't scared. I'm just sayin', if I WAS, this is where I'd do it. | Stick close, sweetheart. I'm small, but I'm loud.
+p.nether: I'm meltin'. Is this meltin'? Tell my spoons I loved 'em. | One ice cube. Ten gold. I'd buy it off MYSELF.
+p.ruin: Fixer-upper! | Whoever left here left in a hurry. They forgot the good spoon.
+p.odd: I dunno what it is, but I'll take two. | Now that's a conversation piece. Conversation goes: "What IS that?" "Two coppers."
+m.elite: That one's got the premium package!
+m.champ: Big fella with a big reputation! I'll distract him. You do the... you do your thing.
+m.blood: Red moon. Bad for business. Well. Bad for MOST business.
+r.place: I tell everybody about {place}. In my version there's a gift shop. | We did good at {place}, you and me. Didn't sell a thing. Didn't even mind.
+r.boss: I yelled "go left" at the exact right time against {boss}. I'm just sayin'. Team effort. | {boss} never even heard my openin' offer.
+r.close: Ya scared me that day. I don't scare. I had to go count the spoons twice.
+r.storm: That big bolt? That wasn't me. My gem does, like, a drizzle.
+low: Eh. Even the good carts got a squeaky wheel, pal. I'm fine. | Gimme a minute. I'm thinkin' about somebody who used to laugh at my jokes.
+high: I sold THREE hats today! To the same fella! He's only got one head! | Pal, I feel so good, I almost gave somethin' away.
+fr: {other}, you're good people. I'd give ya ten percent off. Don't tell nobody. | Hey, {other}. Ya ever need anything, ya come to me. I mean it. No price. I hate this feelin'. | {other}, I saved ya one. Don't ask one WHAT, just say thanks.
+re: Aw, knock it off. ...Say it again, slower, I'm gonna put it on the cart. | Ya gettin' soft on me, pal. | That's worth somethin', that is. I dunno what. I'll price it later.
+food: cooked_cod ; cooked_salmon cod salmon bread ; dried_kelp sweet_berries beetroot_soup
+hint: I had a dream about a cod last night. Cooked, golden, bit of a crunch... I ain't askin'. I'm advertisin'. | Ya know what never goes out of style? Fish. Hot fish. Just puttin' that out there.
+picky: Ya don't want it, {other}? That's GOOD merchandise! Gimme it, I'll sell it back to ya tomorrow.
+yuck: {other}. That's SEAWEED. I've sold that as a WIG.
+biome: snowy ice frozen
+wish: biome:snowy ~ Go somewhere snowy ~ Can I ask ya somethin'? Off the clock. I haven't seen real snow in a while. The kind that stays. ~ Anywhere cold, sweetheart. I'll know it by my feet. ~ Ohhh, look at that. Look at it! Nobody's even walked on it yet! ~ I sell the whole world, and I carry a little one in my coat. But this? Can't put a price on this. ...I tried. I got to four hundred.
+wish: village:people ~ Set up shop in a village ~ I got a dream, pal. One village. One honest day's sellin'. You and me and the cart. ~ Any village'll do. Find me one with a bell. Bells mean money. ~ LADIES AND GENTLEMEN! ...Look at 'em. They love us. ~ Sold nothin'! Gave a kid a spoon. Kid laughed so hard he fell over. Best day's trade I've done all year.
+k: emerald ~ Pearlman's First Emerald ~ luck ~ This here's the first one I ever made. Forty years I been sayin' it's not for sale. It ain't. So I can't sell it to ya. So I guess you just gotta have it. - Pearlman ~ Put your hand out. No, don't reach for your purse. This one don't cost nothin'.
+home: chest barrel lantern bell ~ cheer ~ happy_villager ~ (he puts a tiny price tag on the furniture, thinks about it, and takes it off again) | Nice place ya got! I'd list it at double.
+
 @tul
 hi: Aye, aye. What's the heading? | Captain Tullius, reportin'. Madam. Sir. Whichever we're havin'. | Took me a moment. I were combin' me beard.
 am: Mornin'. Smell o' salt and a clear sky. Or I'm imaginin' it. I do that.

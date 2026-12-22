@@ -86,16 +86,13 @@ def generate(G):
           'display': {'icon': {'id': TOTEM, 'components': {'minecraft:item_model': 'bm:pearl_statue'}},
                       'title': T('Gold Standard', 'gold'), 'description': T('Buy every one of Pearlman\'s nine gems from him', 'gray'),
                       'frame': 'challenge', 'show_toast': True, 'announce_to_chat': True, 'hidden': True}})
-    # lost the statue or the card? any trade with him puts it right
+    # lost the card? any trade with him puts it right
     has = lambda iid: [f'execute if items entity @s container.* *[minecraft:custom_data~{{bm:"{iid}"}}] run scoreboard players set #has bm.rng 1',
                        f'execute if items entity @s weapon.offhand *[minecraft:custom_data~{{bm:"{iid}"}}] run scoreboard players set #has bm.rng 1',
                        f'execute if items entity @s enderchest.* *[minecraft:custom_data~{{bm:"{iid}"}}] run scoreboard players set #has bm.rng 1']
     G.FUNCS['p60/pm/traded'].append('execute if entity @s[tag=bm.pmstat] run function bm:p128/reissue')
-    fn('p128/reissue', ['scoreboard players set #has bm.rng 0'] + has('pearl_statue') +
-       ['execute as @e[type=minecraft:interaction,tag=bm.pmst] if score @s bm.pid = @a[tag=bm.pmrq,limit=1] bm.pid run scoreboard players set #has bm.rng 1'] +
-       ['execute if score #has bm.rng matches 0 run ' + give('pearl_statue'),
-        'execute if score #has bm.rng matches 0 run ' + tellraw('@s', [T('Pearlman: ', PEARL, bold=True), T('"Misplaced your statue? I never forget a customer. Here."', 'white')]),
-        'scoreboard players set #has bm.rng 0'] + has('pearl_card') +
+    # (3.6c, the owner: a statue put away in a chest meant a new one with every trade - the free one's once; after it, he sells them: life/Pearlman)
+    fn('p128/reissue', ['scoreboard players set #has bm.rng 0', 'execute if entity @s[tag=bm.pw_pearl] run scoreboard players set #has bm.rng 1'] + has('pearl_card') +
        ['execute as @e[type=minecraft:cat,tag=bm.pmpet] if score @s bm.pid = @a[tag=bm.pmrq,limit=1] bm.pid run scoreboard players set #has bm.rng 1',
         'execute if score #has bm.rng matches 0 run ' + give('pearl_card'),
         'execute if score #has bm.rng matches 0 run ' + tellraw('@s', [T('Pearlman: ', PEARL, bold=True), T('"And another card - do try not to lose this one."', 'white')])])

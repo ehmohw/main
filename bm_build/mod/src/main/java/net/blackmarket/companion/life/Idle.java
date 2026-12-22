@@ -242,6 +242,7 @@ final class Idle {
 			case "celi" -> "Not passing up an actual mattress. Night.";
 			case "pearlq" -> "Oh, bless this soft mattress — my old sea legs thank you, love...";
 			case "tul" -> "A dry bunk on a quiet night! Wake the captain if a squall blows in...";
+			case "pearl" -> "I'll take the bottom bunk. I can't REACH the top bunk.";
 			case "omega" -> "A brief rest upon this bed. The night is still.";
 			case "pistachio" -> "Oh, how wonderfully tidy — I'll just rest my eyes a moment...";
 			case "ashur" -> "Hah, soft enough. Catching a quick wink while the night's quiet.";
@@ -274,6 +275,7 @@ final class Idle {
 			case "apo" -> "Hardly a featherbed, yet the night is peaceful enough for a brief repose.";
 			case "pearlq" -> "Slept on harder decks than this, sweetheart... wake me if you move on.";
 			case "tul" -> "Safe harbor for the night — catching forty winks right here, mate.";
+			case "pearl" -> "Closin' up for the night. Wake me if there's a customer.";
 			case "omega" -> "The perimeter is calm. I shall rest where I stand.";
 			case "pistachio" -> "Everything seems quite safe... just a tiny little catnap right here...";
 			case "ashur" -> "Night's calm. Lying back for a quick snooze — holler if trouble shows.";
@@ -324,6 +326,7 @@ final class Idle {
 			case "apo" -> "A proper cushion at last. How refreshingly civilized.";
 			case "pearlq" -> "Ooh, bless this soft cushion, sweetheart — my knees thank you!";
 			case "tul" -> "Ha! Plush as the captain's own quarters! Fine cushion, mate!";
+			case "pearl" -> "Ohh, now THAT'S a cushion. What'd they charge ya? No, don't tell me. I'll cry.";
 			case "fishy" -> "Oh, what a splendidly plush cushion! Terribly comfortable!";
 			case "omega" -> "A soft cushion. Even I will not decline a moment's comfort.";
 			case "pistachio" -> "Oh, how wonderfully soft this cushion is! Simply delightful!";
@@ -360,6 +363,7 @@ final class Idle {
 			case "apo" -> "A modest slab, though tidy enough to sit upon.";
 			case "pearlq" -> "A sturdy slab's all an old sailor needs to rest her feet, love.";
 			case "tul" -> "A fine ledge to perch on while the tide turns!";
+			case "pearl" -> "Good solid slab! Rustic! I'd say 'rustic'.";
 			case "fishy" -> "A neat little slab — quite tidy for a brief sit!";
 			case "omega" -> "A flat slab suffices for a short pause.";
 			case "pistachio" -> "Oh, a very neat little slab! Just right for resting a moment.";
@@ -396,6 +400,7 @@ final class Idle {
 			case "apo" -> "Very well, I shall take a seat beside you.";
 			case "pearlq" -> "I'll gladly sit a spell right beside you, sweetheart.";
 			case "tul" -> "Dropping anchor right beside ye, mate!";
+			case "pearl" -> "Shove over, sweetheart. My feet are killin' me. They're all the way down there.";
 			case "fishy" -> "How pleasant! I'll gladly sit right here with you.";
 			case "omega" -> "I shall rest here beside you until we move on.";
 			case "pistachio" -> "How lovely — I'll sit right here and keep you company!";

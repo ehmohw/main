@@ -643,3 +643,143 @@ pearl: Yeah? How's it test with audiences?
 kw: I ENDED you once, bird.
 pearl: And here we both are! You owe me for the brandin', by the way.
 kw: ...How much?
+# ---- 3.6c: PEARLMAN, with the people who matter to him, and anybody else who'll stand still
+@any pearl+emma
+pearl: Sweetheart, ya still got that memory? What'd I charge ya for the first hat?
+emma: Nine coppers. You said six. Then you said "plus tax".
+pearl: ...I taught her that. I'm so proud.
+@any pearl+emma
+emma: Do you ever just... give people things?
+pearl: Give? Like, for nothin'?
+emma: You gave that little boy a kite yesterday.
+pearl: That was a LOAN. He'll be payin' it off for years.
+@any pearl+apo
+apo: Why do you persist in speaking to me?
+pearl: 'Cause ya answer, big fella.
+apo: ...So I do. How alarming.
+@any pearl+apo
+pearl: Smile. Go on. Just try it.
+apo: This IS me smiling.
+pearl: Okay. Okay. Maybe with less teeth.
+@any pearl+apo+emma
+pearl: Look at the three of us! Like old times! Who wants pie?
+emma: You haven't GOT any pie.
+apo: I would not say no to pie.
+@any pearl+leo
+leo: What's in the briefcase?
+pearl: Spoons.
+leo: ...All of it?
+pearl: There's a hat for emergencies.
+@any pearl+bender
+pearl: Forty years in the business and my best closer's a dog.
+bender: (extremely smug, for someone with a sausage in his mouth)
+@any pearl+cecil
+cecil: I am not a magician.
+pearl: Sure, sure. Do the one with the rabbit.
+cecil: I will turn YOU into a rabbit.
+pearl: See, now THAT'S an act!
+@any pearl+cecil
+pearl: How old are ya, anyway?
+cecil: A thousand. I look nine hundred.
+pearl: I got a cream for that.
+@any pearl+gem
+pearl: Your little globe friend says hi. Say hi, gem.
+gem: :D
+pearl: I like this one. Never haggles.
+@any pearl+celi
+celi: Is that a real coat?
+pearl: Is that a real spear?
+celi: ...Respect.
+@any pearl+ava
+ava: Emma speaks of you often.
+pearl: All good, I hope?
+ava: She says you're a dreadful swindler and that she misses you when you're gone.
+pearl: That's the nicest thing anybody's ever- hang on, I got somethin' in my eye. It's a price tag.
+@any pearl+pearlq
+pearlq: Did you sell my guard a "sea-proof" candle?
+pearl: Did it get wet?
+pearlq: It's the SEA, love.
+pearl: So he got his money's worth outta findin' out.
+@any pearl+omega
+pearl: King, right? How's business?
+omega: I have been dead for some time.
+pearl: So, slow.
+@any pearl+ashur
+ashur: Your marble makes weather? Can it do SNOWBALLS?
+pearl: It's not a mar- yeah. Yeah, kid, it does snowballs.
+ashur: YES!
+@any pearl+kettle
+pearl: Now ya see him... where'd he go?
+kettle: (ta-da!)
+pearl: Kid's got no overheads. He's got no SIDE.
+@any pearl+capshun
+capshun: "The salesman, sensing weakness, opens the briefcase."
+pearl: Ya makin' it sound shifty!
+capshun: "He opened it shiftily."
+@any pearl+fishy
+fishy: I say, what does one charge for a teaspoon?
+pearl: For you? A cup of tea.
+fishy: My dear fellow, that's hardly a profit!
+pearl: Ya ain't tasted your tea.
+@any pearl+tul
+tul: I'll trade ye a cursed doubloon for the hat.
+pearl: How cursed?
+tul: Middlin'.
+pearl: ...Throw in the shell.
+@any pearl+demo
+demo: You sell to anyone.
+pearl: Anyone with a copper.
+demo: And if they haven't one?
+pearl: Then it's a sample. Don't look at me like that.
+demo: I wasn't. ...I was only thinking I might have liked you, once. Before.
+@any pearl+bloo
+pearl: Big blue! Ya ever think about a scarf?
+bloo: No.
+pearl: It'd bring out the horns.
+bloo: ...What colour.
+@any pearl+dennis
+dennis: Them cogs ye sold me were painted wood.
+pearl: And did they fit?
+dennis: Aye. Beautifully. That's what makes me so ANGRY.
+@any pearl+neighbor
+neighbor: You oughta have a jingle, neighbor!
+pearl: I got a jingle!
+neighbor: Let's hear it!
+pearl: "Buy a hat." ...It's a workin' draft.
+@any pearl+chef
+chef: What is this "sauce" you sold me?
+pearl: What'd ya use it for?
+chef: The SOUP!
+pearl: Oh, that's boot polish. How was it?
+chef: ...They asked for seconds.
+@any pearl+ratking
+ratking: That's my corner you're sellin' on.
+pearl: That's MY corner you're sittin' on.
+ratking: ...Cards?
+pearl: Thought you'd never ask.
+@market pearl+emma
+pearl: Stick with me, sweetheart. Eyes front, hand on the purse, and nobody buys a parrot.
+emma: What's wrong with the parrots?
+pearl: They tell folks what ya paid.
+@market pearl+bender
+pearl: See that sausage stall? No. NO. We talked about this.
+bender: (they had talked about this. He'd been thinking about the sausage at the time.)
+@any pearl+celi
+celi: Race you down that hill.
+pearl: On my BELLY, sweetheart. That's not a race. That's a robbery.
+@ship pearl+leo
+pearl: So if they all think the same thing, I only gotta sell it ONCE?
+leo: Please don't.
+@grave pearl+apo
+pearl: Ya always go quiet in these, big fella.
+apo: I am counting.
+pearl: ...Want company?
+apo: Yes. If there is no charge.
+pearl: Never for this.
+@old pearl+cecil
+pearl: You were AROUND for this? What'd they charge for a door like that?
+cecil: Two goats.
+pearl: TWO? They were robbed!
+@deep pearl+kw
+kw: You aren't afraid. Down HERE. Why is there nothing in you to pull on?
+pearl: I been turned down by everybody alive, pal. What're YOU gonna do?

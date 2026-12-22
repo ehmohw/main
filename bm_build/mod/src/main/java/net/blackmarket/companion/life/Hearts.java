@@ -309,6 +309,12 @@ public final class Hearts {
 	/** (Idle: a thought aloud) one of these, if there's one to say: a memory, a friend, a mood, a craving */
 	static boolean thought(ServerPlayer p, List<Life.S> crew) {
 		if (!Chatter.open(p, Chatter.Kind.IDLE)) return false;
+		if (Life.chance(0.14)) for (Life.S st : crew) if (st.r.key.equals("emma") && st.lying == 0 && st.scene == null && Travelling.playing(p).isEmpty()) {      // (3.6c: Emma, humming to herself)
+			if (!Life.sayText(st, Life.chance(0.5) ? "♪ ~ ♪" : "♪ hm hm hmm ~ ♪", Chatter.Kind.IDLE)) break;
+			if (!Life.busy(st)) Life.gesture(st.f, "dance_sway", 90, -1);
+			Life.particles(st.f, "minecraft:note", 3);
+			return true;
+		}
 		if (Life.chance(0.45) && talk(p, "any", "any", crew)) return true;                       // (two of them, with something to say to each other)
 		List<Life.S> up = new ArrayList<>();
 		for (Life.S st : crew) if (ALL.containsKey(st.r.key) && st.lying == 0 && st.scene == null) up.add(st);

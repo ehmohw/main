@@ -34,6 +34,7 @@ public final class Anim {
 	static final class Motion {
 		float lastT = -1, yaw, yawRate, speed, lookYaw, lookPitch, squashAt = -1000, squashAmt, sitAmt, napAmt, seatAmt;
 		boolean init, wasAir, turning; double px, py, pz, fall;
+		Vec3 org = Vec3.ZERO;                             // (3.6c) this frame's origin: its host's place. See ORG
 		float body;                                       // (3.4g: the yaw its body is shown at - it turns only when it must)
 		final Map<String, float[]> spr = new HashMap<>();   // role -> {sway, swayV, swing, swingV}
 		// this frame
@@ -126,8 +127,12 @@ public final class Anim {
 		} catch (Exception e) { return tr; }
 	}
 
+	/** 3.6c: EVERYTHING HERE IS MEASURED FROM THE FOLLOWER, not from the world's middle. These matrices are floats, and a float a million blocks out
+	 *  only knows places to a 16th of a block: the owner's farmhouse at 999871, 1000398, where every model shook to pieces. */
+	private static Vec3 origin = Vec3.ZERO;
+
 	static Matrix4f base(Display d, float pt) {
-		Vec3 p = d.getPosition(pt);
+		Vec3 p = d.getPosition(pt).subtract(origin);
 		return new Matrix4f().translation((float) p.x, (float) p.y, (float) p.z)
 			.rotate(new Quaternionf().rotationYXZ(-d.getYRot(pt) * D, d.getXRot(pt) * D, 0));
 	}
@@ -151,6 +156,7 @@ public final class Anim {
 		Motion m = s.m;
 		float t = ClientLife.now(pt);
 		if (m.key != t) { if (!frame(mc, b, who, s, m, t, pt)) return null; }
+		origin = m.org;
 		Matrix4f got = m.w.get(partId);
 		if (got != null) return got;
 		// G, then each bone from the root down to this part, each about its own joint
@@ -186,7 +192,7 @@ public final class Anim {
 		for (String l : who.legs) {
 			Integer pid = m.byRole.get(l);
 			if (pid == null || !(mc.level.getEntity(pid) instanceof Display leg) || !RAW.containsKey(pid)) continue;
-			hip += joint(leg, pt).y - (float) feet.y; n++;
+			hip += joint(leg, pt).y - (float) (feet.y - origin.y); n++;
 		}
 		if (n == 0) return 0.38f;
 		hip /= n;
@@ -199,7 +205,7 @@ public final class Anim {
 	static float tall(Minecraft mc, ClientLife.Who who, Motion m, Vec3 feet, float pt, float hover) {
 		Integer pid = who.head == null ? null : m.byRole.get(who.head);
 		if (pid == null || !(mc.level.getEntity(pid) instanceof Display head) || !RAW.containsKey(pid)) return 1.8f;
-		return clamp(joint(head, pt).y - (float) feet.y - hover + 0.5f, 0.6f, 3.2f);
+		return clamp(joint(head, pt).y - (float) (feet.y - origin.y) - hover + 0.5f, 0.6f, 3.2f);
 	}
 
 	/** this frame's G and bone turns for one follower */
@@ -220,6 +226,7 @@ public final class Anim {
 		m.lastT = t;
 		// how it's moving: its turn rate, its speed forward, landing
 		Vec3 hp = host.getPosition(pt);
+		origin = m.org = hp;
 		if (stale) {
 			m.init = true; m.yaw = yaw; m.body = yaw; m.px = hp.x; m.py = hp.y; m.pz = hp.z;
 			m.yawRate = 0; m.speed = 0; m.lookYaw = 0; m.lookPitch = 0; m.spr.clear();
@@ -367,7 +374,7 @@ public final class Anim {
 			case "block" -> gt.z -= 0.05f * e;
 			default -> {}
 		}
-		Vector3f feet = new Vector3f((float) hp.x, (float) hp.y, (float) hp.z);
+		Vector3f feet = new Vector3f();                                  // (its own feet: the origin)
 		if (ANIMLOG) {
 			Vec3 rp = root.getPosition(pt);
 			Vector3f gw0 = new Quaternionf().rotationY(-yaw * D).transform(new Vector3f(gt));

@@ -135,12 +135,50 @@ final class Sights {
 		TAGS.put("bm.revenant", "revenant");
 		add(DREAD, "mire", "sovereign", "\"That is what I leave behind when I lean on a place. I am sorry about it.\"", "chef", "THAT is what happens when nobody cleans the pot.", "*", "Dread Mire. Don't let it get round your feet.", "~", "(backs away from it, lifting each foot in disgust)");
 		add(DREAD, "sentinel", "leo", "A Sentinel. That's a knight's stance. Somebody taught it that.", "sovereign", "\"It guards a door I no longer want shut. Forgive it, if you can. Then break it.\"", "*", "Dread Sentinel. Big, slow, and it only has to be right once.");
+		// (3.6c: Pearlman, everywhere)
+		add(PLACES, "p199_kingdom", "pearl", "Hey, my dock! Best pitch on the whole coast. Five years I worked this dock.");
+		add(PLACES, "leo_fort", "pearl", "Good walls. No sign. Ya gotta have a SIGN, Leo!");
+		add(PLACES, "tul_ship", "pearl", "I could move this whole ship. 'One careful owner. Deceased.'");
+		add(PLACES, "om_palace", "pearl", "Classy joint! Lamps are all lit. Somebody takes care of this place.");
+		add(PLACES, "black_market", "pearl", "AHHH, smell that? That's commerce, sweetheart. And also fish.");
+		add(PLACES, "db_snow", "pearl", "Snow INSIDE? Who do I talk to? I wanna move in!");
+		add(PLACES, "db_witch", "pearl", "Don't buy the soup. I'm serious. I SOLD her that soup.");
+		add(PLACES, "db_shark", "pearl", "That's a lotta teeth for a doorway.");
+		add(PLACES, "p2_brood", "pearl", "Spiders. Eight feet each. Eight SHOES each! ...No, focus, Pearlman.");
+		add(PLACES, "p2_frost", "pearl", "Now this is a tower. Good bones. Great chill.");
+		add(PLACES, "p2_tide", "pearl", "I swim better than I walk, pal. Follow the feet!");
+		add(PLACES, "p2_hex", "pearl", "Everybody's chantin' and nobody's passin' a plate. Amateurs.");
+		add(PLACES, "p2_keep", "pearl", "Kid's grandpa's place, huh? Big. Drafty. I'd stage it with cushions.");
+		add(PLACES, "p2_lucky", "pearl", "Gold on the WALLS! They put it on the WALLS!");
+		add(PLACES, "graveyard", "pearl", "(he takes off his hat, and leaves a small, smooth pebble on the nearest stone)");
+		add(PLACES, "frog_hut", "pearl", "That frog owes me for a moustache comb.");
+		add(PLACES, "crash_site", "pearl", "Salvage rights! I called it! Everybody heard me call it!");
+		add(PLACES, "mothership", "pearl", "They come from the STARS and nobody packed snacks?");
+		add(PLACES, "red_mothership", "pearl", "The red one's extra. Red's always extra.");
+		add(PLACES, "sword_shrine", "pearl", "A sword in a rock. Know what ya charge for that? Per PULL.");
+		add(PLACES, "dim:undercrown", "pearl", "Whole city under a city, and not one of 'em's seen a hat in a thousand years. Pal. PAL.");
+		add(PLACES, "dim:hollow", "pearl", "I don't like the chair. Don't sit in the chair.");
+		add(PLACES, "dim:armada", "pearl", "Ya know what this fleet needs? A penguin. ...No. No, it don't. Let's go home.");
+		add(PLACES, "dim:gutter", "pearl", "My people!");
 		add(DREAD, "knight", "leo", "Dread Knight. Mine.", "tul", "A dead man in good armour. I'll try not to take it personal.", "lightbringer", "There was light in that armour, once.", "*", "Dread Knight. Watch the seams - that's where it's thin.", "~", "(a long, low growl, all the way down)");
 		add(DREAD, "monstrosity", "chef", "Whatever that is, it has been left out of the icebox.", "celi", "That's not a monster, that's ALL of them!", "*", "That's not one thing. That's several things that lost an argument.");
 		add(DREAD, "revenant", "omega", "Risen without a by-your-leave. No manners in the dead these days.", "tul", "Lie down, friend. It's over. ...No? Right, then.", "*", "It's got up again. Things shouldn't get up red like that.");
 
 		for (String[] b : new String[][] { { "bm.kxboss", "kw" }, { "bm.tuboss", "tul" }, { "bm.apboss", "apo" }, { "bm.omboss", "omega" }, { "bm.dmboss", "demo" }, { "bm.salboss", "lantern" }, { "bm.usov", "sovereign" }, { "bm.avx", "vexis" },
 			{ "bm.boss_hollow", "hollow" }, { "bm.boss_hex", "hex" }, { "bm.boss_tide", "tide" }, { "bm.boss_brood", "brood" }, { "bm.boss_frost", "frost" }, { "bm.boss_keep", "keep" }, { "bm.gvboss", "heist" }, { ChaosGem.BOSS_TAG, "chaos" } }) BOSS_TAGS.put(b[0], b[1]);
+		add(DREAD, "knight", "pearl", "Dread Knight! I got a buyer for that armour, so don't dent it!");
+		add(DREAD, "mire", "pearl", "It's MUD! It's angry MUD!");
+		add(DREAD, "monstrosity", "pearl", "Okay! That's a big one! I'm gonna be over HERE, bein' supportive!");
+		add(DREAD, "revenant", "pearl", "Pal, ya already closed! Go lie down!");
+		add(DREAD, "sentinel", "pearl", "Big fella! Eyes on me! Ya in the market for a new head?");
+		add(BOSSES, "apo", "pearl", "Hey, big fella! That's not you! You're the nice one! You like PIE!");
+		add(BOSSES, "tul", "pearl", "Captain! Special offer! STOP SHOOTIN' AT US!");
+		add(BOSSES, "demo", "pearl", "This fella needs a sandwich and a long talk!");
+		add(BOSSES, "omega", "pearl", "Your majesty! Loved the palace! Please don't kill us!");
+		add(BOSSES, "sovereign", "pearl", "I don't do business with that one. Nobody does. Read the... just HIT it!");
+		add(BOSSES, "vexis", "pearl", "Lady, whatever you're sellin', we already got one!");
+		add(BOSSES, "lantern", "pearl", "That's a GOURD! That's a prize-winnin', fire-breathin' GOURD!");
+		add(BOSSES, "chaos", "pearl", "The other one's evil?! There's an EVIL one?!");
 		add(BOSSES, "kw", "emma", "Don't listen to him! Whatever he says to you, DON'T LISTEN!", "demo", "That's my hatred. I'd know it anywhere. Put it down.", "apo", "I made that. Allow me to assist in unmaking it.", "pearl", "Hey, KillerWatt! Still usin' the name, I see!", "leo", "Off the high ground! He strikes from above!", "celi", "Get him wet - wait, no, DON'T get him wet!");
 		add(BOSSES, "tul", "leo", "Tullius. ...It's been a long time. Guard up.", "celi", "Leo's old rival! You two going to talk about it? No? Okay, FIGHTING!", "emma", "He was one of ours, once. Don't hurt him more than you have to.");
 		add(BOSSES, "apo", "ava", "You took my life, serpent. You'll not take another while I stand here.", "omega", "Brother. You look dreadful. Let us get this over with.", "emma", "That's him. That's the one who - stay close. Please.");
@@ -365,6 +403,7 @@ final class Sights {
 		Map.entry("emma", "That was RIGHT there! ...Is my hair standing up? It's standing up."),
 		Map.entry("leo", "Too close. I'm the one wearing the metal. Under the trees - no. Not under the trees."),
 		Map.entry("celi", "One jellyfish, two jellyfish - okay, that was ZERO jellyfish!"),
+		Map.entry("pearl", "WHOA! Okay! That one's above my price range!"),
 		Map.entry("tul", "I've ridden out worse on a wetter deck. Not much worse."),
 		Map.entry("cecil", "That wasn't me! ...This time it really wasn't me!"),
 		Map.entry("ashur", "Show-off."),

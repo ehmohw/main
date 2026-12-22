@@ -57,9 +57,9 @@ public final class Bodies {
 			for (Display d : parts) {
 				float[][] bs = Geom.boxesOf(d);
 				if (bs == null || d.isRemoved()) continue;
-				Matrix4f w = Geom.world(d, d.position(), d.getYRot(), d.getXRot(), DisplayAccess.bm$transformation(d.getEntityData()));
+				Matrix4f w = Geom.world(d, d.position().subtract(from), d.getYRot(), d.getXRot(), DisplayAccess.bm$transformation(d.getEntityData()));
 				for (float[] b : bs) {
-					double t = Geom.clip(w, b, from, to, margin);
+					double t = Geom.clip(w, b, Vec3.ZERO, to.subtract(from), margin);
 					if (t >= 0 && (best < 0 || t < best)) best = t;
 				}
 			}
@@ -72,9 +72,9 @@ public final class Bodies {
 			for (Display d : parts) {
 				float[][] bs = Geom.boxesOf(d);
 				if (bs == null || d.isRemoved()) continue;
-				Matrix4f w = Geom.world(d, d.position(), d.getYRot(), d.getXRot(), DisplayAccess.bm$transformation(d.getEntityData()));
+				Matrix4f w = Geom.world(d, d.position().subtract(from), d.getYRot(), d.getXRot(), DisplayAccess.bm$transformation(d.getEntityData()));
 				for (float[] b : bs) {
-					double t = Geom.clip(w, b, from, to, margin);
+					double t = Geom.clip(w, b, Vec3.ZERO, to.subtract(from), margin);
 					if (t >= 0 && (best < 0 || t < best)) { best = t; hit = d; }
 				}
 			}
@@ -87,8 +87,8 @@ public final class Bodies {
 			for (Display d : parts) {
 				float[][] bs = Geom.boxesOf(d);
 				if (bs == null || d.isRemoved()) continue;
-				Matrix4f w = Geom.world(d, d.position(), d.getYRot(), d.getXRot(), DisplayAccess.bm$transformation(d.getEntityData()));
-				for (float[] b : bs) u = u.minmax(Geom.bounds(w, b));
+				Matrix4f w = Geom.world(d, d.position().subtract(host.position()), d.getYRot(), d.getXRot(), DisplayAccess.bm$transformation(d.getEntityData()));
+				for (float[] b : bs) u = u.minmax(Geom.bounds(w, b).move(host.position()));
 			}
 			return u;
 		}
@@ -146,8 +146,15 @@ public final class Bodies {
 
 	private static final java.util.Set<java.util.UUID> CROWD = new java.util.HashSet<>();      // (the crowd rats already checked)
 
+	/** 3.6c: what stands where it was put, though its tag starts as a follower's does (kin goes by those two letters). The owner: "Pearlman's golden
+	 *  statue follows the player around" (bm.pmstd / bm.pmpet) - and so did any doll near Donado (bm.dolld / bm.donado), and Emma's near Emma. */
+	private static final java.util.Set<String> SET_DOWN = java.util.Set.of("bm.pmstd", "bm.dolld", "bm.emmad", "bm.dstat", "bm.gstat", "bm.knsd", "bm.lepd", "bm.cabprop", "bm.apedestal", "bm.ashow",
+		"bm.don_pen", "bm.don_plate", "bm.frog_hut", "bm.frog_plate", "bm.p29disp", "bm.kttoy", "bm.ezcrumb", "bm.mzanv", "bm.sxmound", "bm.svanc", "bm.omttl", "bm.boomd", "bm.gxcage", "bm.xc_cyan", "bm.xc_green", "bm.xc_red", "bm.xc_violet",
+		"bm.apspit", "bm.apfire", "bm.apglob", "bm.kxboulder", "bm.tuharp", "bm.rwshell", "bm.axfl");
+
 	static boolean skipPart(Display d) {
 		var tags = d.entityTags();
+		for (String t : tags) if (SET_DOWN.contains(t) || t.startsWith("bm.doll_")) return true;
 		return tags.contains("bm.cgbd") || tags.contains("bm.cgbdp") || tags.contains("bm.fxs")
 			|| tags.contains("bm.crowd") || tags.contains("bm.walker") || tags.contains("bm.acrew")
 			|| tags.contains("bm.gvdrat") || tags.contains("bm.vledger_d") || tags.contains("bm.key_display")

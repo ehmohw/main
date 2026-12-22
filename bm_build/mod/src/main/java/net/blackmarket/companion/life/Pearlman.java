@@ -54,6 +54,29 @@ final class Pearlman {
 	private static final String[] THROW = { "That one's on the house!", "Free sample!", "Artisanal! That's an ARTISANAL pebble!" };
 	private static final String[] RAIN = { "Hold still, you're on fire! C'mon, little cloud, c'mon...", "Rain. Rain, rain - there! Weather's extra, normally." };
 
+	static final int PRICE = 48;
+
+	/** 3.6c, the owner: he "should not give his golden statue away every time you trade with him ... unlock as a buyable item in his trades (for a high
+	 *  cost) after the first free one". So: his travelling self sells one a visit, to whoever's earned theirs. */
+	static void init() {
+		net.fabricmc.fabric.api.event.player.UseEntityCallback.EVENT.register((player, level, hand, e, hit) -> {
+			if (level.isClientSide() || !(e instanceof net.minecraft.world.entity.npc.villager.AbstractVillager v) || !v.entityTags().contains("bm.pearl") || v.getTradingPlayer() != null) return net.minecraft.world.InteractionResult.PASS;
+			var offers = v.getOffers();
+			boolean has = false, may = player.entityTags().contains("bm.pmstat");
+			for (var it = offers.iterator(); it.hasNext(); ) if (statue(it.next().getResult())) { if (may) has = true; else it.remove(); }
+			if (may && !has) {
+				ItemStack st = ChaosGem.stock("pearl_statue");
+				if (!st.isEmpty()) offers.add(new net.minecraft.world.item.trading.MerchantOffer(new net.minecraft.world.item.trading.ItemCost(Items.EMERALD_BLOCK, PRICE), st, 1, 0, 0f));
+			}
+			return net.minecraft.world.InteractionResult.PASS;
+		});
+	}
+
+	private static boolean statue(ItemStack st) {
+		var cd = st.get(net.minecraft.core.component.DataComponents.CUSTOM_DATA);
+		return cd != null && cd.copyTag().getStringOr("bm", "").equals("pearl_statue");
+	}
+
 	static void stopping() { for (Stone s : STONES) s.it.discard(); STONES.clear(); SOLD.clear(); HIM.clear(); }
 
 	static void tick(MinecraftServer s) {

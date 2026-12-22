@@ -206,6 +206,28 @@ char('fishy', V(NB + 'xylophone', 1.35, 0.1), loves=['minecraft:spyglass'], like
      spot=['Ah! Our usual haunt.'], days=['{days} days! I\'ve kept notes.'], bond=['{level}! I shall add it to the records.'], portal=['Mind the bowl, mind the bowl!'],
      sun=['(he dozes, bubbles rising slowly)'], seat=['(he settles on the stair, robot knees whirring)'], wave=['Hello hello!'], cheer=['Bravo!'], hello=['Ah! {other}! Splendid!'])
 
+# (3.6c) Pearlman: a hawker, fast and brash, afraid of nothing; "pal", "sweetheart", drops his g's. The globe's the Seasonal Gem, and it isn't for sale
+char('pearl', V(NB + 'cow_bell', 0.95, 0.14), wet='likes', chill='likes', loves=['minecraft:emerald'], likes=['minecraft:gold_ingot', 'minecraft:snowball', 'minecraft:paper', 'minecraft:leather_boots'],
+     hates=['minecraft:rotten_flesh'],
+     thunder=['That one\'s not mine! I only do small weather!', 'Lightnin\'! No charge! Ha! Get it? ...I\'ll workshop it.'],
+     hurt=['HEY! That\'s my best customer!', 'Whoa, whoa! No refunds on that one, pal, I saw ya swing!'],
+     low=['Sweetheart, you look terrible. Sit. SIT. This one\'s free.', 'Don\'t you go out of business on me!'],
+     kill=['SOLD!', 'And stay sold!', 'Next customer!'],
+     rain=['Rain! Umbrellas! Who wants umbrellas? I got one. It\'s mostly umbrella.'], cold=['Now THIS is a climate. Smell that? Nothin\'! Beautiful!'],
+     dance=['(he does a quick two-step, coat flapping, hat in one flipper)', 'Every foot tappin\' is a customer standin\' still!'], bed=['Store\'s closed! Go on, get some sleep. I\'ll watch the till.'],
+     morning=['Rise and shine! Early penguin gets the... I dunno. Fish. The answer\'s always fish.'],
+     pet=['Heyyy, watch the hat! ...Eh, go on. Little to the left.', '(he leans right into it, one foot goin\' like a drum)', 'First one\'s free. Second one\'s also free. I\'m a terrible businessman.', 'Ya got good hands, sweetheart. Ya ever think about sales?'],
+     love=['Emeralds?! For ME? What\'s the catch? ...There\'s no catch. I gotta sit down.'], like=['A {item}! I could get double for this. I ain\'t gonna. But I COULD.'], meh=['A {item}. Sure. Everything\'s worth somethin\' to somebody.'],
+     hate=['Pal. PAL. I sold hair tonic made of pond, and I wouldn\'t touch that.'],
+     fetch=['One slightly used {item}! For you, no mark-up!', 'Found it, dusted it, delivered it. That\'s service.'],
+     idle=['(he polishes the globe on his coat, holds it up to the light, and puts it away very carefully)', 'Slow day. Slow days are when ya count the spoons.', 'Everybody\'s got somethin\' to trade. Most folks just don\'t know what it is.',
+           '(he rehearses a pitch to a fence post. The fence post looks interested.)', 'I been everywhere, ya know. Sold a hat there, too.', 'See that rock? Two coppers. See THAT rock? Antique.', 'It\'s not a marble. I just want that on the record.',
+           '(he counts his spoons. He counts them again. He looks at you.)'],
+     spot=['Ahh, my old pitch! Good foot traffic here.'], days=['{days} days! That makes ya a loyalty customer. There\'s a card. I gotta make the card.'],
+     bond=['{level}! Ya know what I usually charge for that?'], portal=['No toll?! Who\'s runnin\' this thing?'],
+     sun=['(he dozes off with his hat over his beak and one flipper on the briefcase)'], seat=['(he hops up, feet danglin\' a good way off the ground)'], wave=['Hey hey! There\'s my favourite customer!'],
+     cheer=['THAT\'S the stuff! Do it again, louder, there\'s folks at the back!'], hello=['{other}! Pal! Ya look like somebody who needs a hat!', 'Heyyy, {other}! Still got that thing I sold ya? Still works? HUH. Good!'])
+
 char('dennis', V(NB + 'banjo', 0.8, 0.07), chill='fine', loves=['minecraft:gold_ingot', 'minecraft:raw_gold'], likes=['minecraft:diamond', 'minecraft:mushroom_stew', 'minecraft:iron_ingot'],
      hates=['minecraft:dirt'],
      thunder=['Ha! Just like the forge on a good day!'], hurt=['Oi! That\'s my mate!', 'You alright? Need a wrench?'],
@@ -481,7 +503,7 @@ char('keeper', V('minecraft:block.amethyst_block.chime', 1.15, 0.05), chill='fin
      wave=['(she waves a sleeve, and a thread waves with it)'], cheer=['(the motes burst out in a ring of light!)'], hello=['"{other}. Your thread\'s looking bright today."'])
 
 # 3.4e: how big each is (Bender brings each a stick sized to them: a twig for Nia, a log for Bloo)
-SIZE = {'emma': 0.8, 'celi': 0.9, 'leo': 1.1, 'cecil': 0.9, 'kw': 0.6, 'demo': 1.2, 'apo': 1.4, 'tul': 1.1, 'omega': 1.5, 'fishy': 0.9, 'dennis': 0.7,
+SIZE = {'emma': 0.8, 'celi': 0.9, 'leo': 1.1, 'cecil': 0.9, 'kw': 0.6, 'demo': 1.2, 'apo': 1.4, 'tul': 1.1, 'omega': 1.5, 'fishy': 0.9, 'pearl': 0.8, 'dennis': 0.7,
         'pistachio': 0.7, 'ashur': 1.0, 'chef': 1.0, 'neighbor': 1.0, 'ava': 1.0, 'pearlq': 1.0, 'bloo': 1.9, 'bender': 1.0, 'bones': 0.8,
         'capshun': 1.0, 'kettle': 0.6, 'henry': 0.45, 'nia': 0.4, 'lightbringer': 1.3, 'sovereign': 1.6, 'glitch': 0.7, 'gdoodle': 0.9, 'gem': 0.5,
         'keeper': 1.3}
@@ -501,6 +523,7 @@ for _k, (_stick, _iv) in {
     'apo': ('A sceptre. Small. ...I have had worse.', 'I have served kings. This one feeds me. A marked improvement.'),
     'tul': ('Ha. A sword for a mutt. ...Thanks, I suppose.', 'No comment. ...Fine. The pay\'s bad and the company\'s worse. I stay anyway.'),
     'omega': ('A tribute. At last, someone in this realm understands protocol.', 'Write this down: I ALLOW {you} to lead. For now.'),
+    'pearl': ('A stick! Vintage! ...Tell ya what, kid, on the house, we split the profits.', 'Best partner I ever had. Works for sausage. Never asks about the books.'),
     'fishy': ('A splendid specimen! Oak, I believe. It goes in the museum!', 'Splendid! A new exhibit every day! Do put that in the catalogue.'),
     'dennis': ('A stick? Any gold on it? ...No? Still nice.', 'Good digging, better company. And {you} hasn\'t robbed me. Yet.'),
     'pistachio': ('I shall serve it under the cloche. Presentation is everything.', 'Hospitality is a calling. {you} is my most demanding guest.'),
@@ -980,6 +1003,29 @@ scene('the_loud_staff', ['cecil', 'kw'], [
 scene('sugar_for_dread', ['fishy', 'kw'], [
     (0, 0, 'look', 1), (2, 0, 'g', 'bow', 20), (4, 0, 'say', 'Do forgive me. Is it Mr. Watt, or do you prefer Mr. Eldritch?'), (56, 1, 'look', 0), (58, 1, 'say', '...The second one. Nobody\'s ever ASKED.'), (98, 0, 'say', 'Then Mr. Eldritch it is. Do you take tea?'),
     (138, 1, 'say', 'What do you want for it?'), (166, 0, 'say', 'The cup back, dear fellow. Whenever you\'re finished.')], weight=1.5)
+# ---- 3.6c: Pearlman, with everybody
+scene('named_by_a_penguin', ['pearl', 'kw'], [
+    (0, 0, 'look', 1), (2, 0, 'say', 'Big green! Ya got a second to talk about your image?'), (50, 1, 'look', 0), (52, 1, 'say', 'I devour hope.'), (84, 0, 'say', 'See, that\'s the TAGLINE, that\'s great, but the scowl? Lose the scowl.'),
+    (140, 1, 'g', 'lunge', 12), (142, 1, 'say', 'I am going to lose YOU.'), (176, 0, 'g', 'laugh', 24), (178, 0, 'say', 'He\'s a natural!')], weight=1.5)
+scene('hat_for_a_king', ['pearl', 'apo'], [
+    (0, 0, 'look', 1), (2, 0, 'say', 'Big fella! Got a hat in your size.'), (38, 1, 'look', 0), (40, 1, 'say', 'No hat is in my size.'), (74, 0, 'g', 'tilt', 20), (76, 0, 'say', 'It\'s a tent. I put a feather on it.'),
+    (118, 1, 'face', 'smug', 50), (122, 1, 'say', '...What sort of feather?'), (156, 0, 'g', 'hop', 12), (158, 0, 'say', 'There he is!')], weight=1.8)
+scene('partners_in_crime', ['pearl', 'bender'], [
+    (0, 0, 'look', 1), (2, 0, 'say', 'Alright, partner. Same as we practised. Big eyes.'), (46, 1, 'g', 'tilt', 40), (48, 1, 'say', '(big eyes. ENORMOUS eyes.)'), (90, 0, 'say', 'Now the paw.'), (112, 1, 'g', 'playbow', 24),
+    (114, 1, 'say', '(the paw)'), (142, 0, 'g', 'laugh', 24), (144, 0, 'say', 'I\'d buy a cart off this dog. I HAVE a cart!')], weight=1.8)
+scene('useless_thing', ['pearl', 'emma'], [
+    (0, 0, 'look', 1), (2, 1, 'say', 'Pearlman. That lucky shell you sold me.'), (44, 0, 'say', 'Still lucky?'), (66, 1, 'say', 'A gull dropped it on my head.'), (104, 0, 'say', 'And did it kill ya?'), (130, 1, 'say', '...No?'),
+    (152, 0, 'g', 'bow', 20), (154, 0, 'say', 'LUCKY. SHELL.'), (184, 1, 'g', 'laugh', 24)], weight=1.8)
+scene('purple_again', ['pearl', 'cecil'], [
+    (0, 0, 'look', 1), (2, 0, 'say', 'Magician!'), (20, 1, 'say', 'WIZARD.'), (40, 0, 'say', 'I found ya a cloak. It\'s blue.'), (76, 1, 'look', 0), (78, 1, 'say', 'I don\'t want a blue cloak.'), (112, 0, 'say', 'Ya touched it.'), (134, 1, 'say', 'I was checking the stitching.'),
+    (166, 0, 'say', 'Ya touched it TWICE.')], weight=1.6)
+scene('hard_sell', ['pearl', 'leo'], [
+    (0, 0, 'look', 1), (2, 0, 'say', 'Leo! Helmet polish! Helmet STAND! Little helmet for the helmet!'), (58, 1, 'say', 'No.'), (76, 0, 'say', 'Ya didn\'t let me finish.'), (104, 1, 'say', 'You\'d never finish.'), (134, 0, 'g', 'laugh', 24), (136, 0, 'say', 'He\'s FUNNY! Did you know he\'s funny?')], weight=1.5)
+scene('small_weather', ['pearl', 'celi'], [
+    (0, 0, 'look', 1), (2, 1, 'say', 'Your marble does snow? I do snow.'), (38, 0, 'say', 'It\'s not a marble. Watch. C\'mon, little fella...'), (80, 0, 'px', 'snowflake', 14), (84, 0, 'say', 'HA! Flurry!'), (106, 1, 'g', 'laugh', 24), (110, 1, 'say', 'That\'s ADORABLE. Watch this.'),
+    (138, 1, 'px', 'snowflake', 40), (150, 0, 'g', 'shiver', 30), (154, 0, 'say', '...What do ya charge for that?')], weight=1.5)
+scene('two_pearls', ['pearl', 'pearlq'], [
+    (0, 0, 'look', 1), (2, 1, 'say', 'Pearl.'), (20, 0, 'say', 'Pearlman.'), (40, 1, 'say', 'I was named first, love.'), (72, 0, 'say', 'I\'m the one with it on the cart.'), (108, 1, 'g', 'laugh', 24), (110, 1, 'say', 'Fine. What do you want for the "man"?')], weight=1.5)
 scene('light_breaks', ['leo', 'tul', 'lightbringer'], [
     (0, 0, 'look', 1), (0, 1, 'look', 0), (2, 1, 'say', 'Say that again, Leo. I dare you.'), (4, 1, 'face', 'sneer', 40),
     (36, 0, 'say', 'Gladly. You\'re a coward and a - '), (38, 0, 'g', 'point', 30), (40, 1, 'g', 'aim', 120), (42, 0, 'g', 'block', 120),

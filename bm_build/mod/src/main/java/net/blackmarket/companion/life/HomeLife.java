@@ -223,6 +223,7 @@ final class HomeLife {
 			case "chef" -> "Back just in time — I was just tidying up the kitchen!";
 			case "pearlq" -> "Welcome home, love. Do stay and rest a spell.";
 			case "tul" -> "Welcome back to port, mate! Smooth sailing while ye were out.";
+			case "pearl" -> "Welcome back, sweetheart! Nobody bought nothin'. I sold the doormat. ...I'll get ya another doormat.";
 			case "fishy" -> "Oh, welcome home! Might I fetch you a cup of tea after your travels?";
 			case "omega" -> "You have returned. All is quiet here.";
 			case "pistachio" -> "Oh, welcome home! I kept the halls spotless for your return!";

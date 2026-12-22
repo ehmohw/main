@@ -53,13 +53,15 @@ public final class Bubbles {
 		if (mc.player != null && LifeSettings.where == LifeSettings.Where.HOTBAR) mc.player.sendOverlayMessage(ClientLife.chatLine(n, c, text));
 		if (LifeSettings.where == LifeSettings.Where.OFF) return;
 		LINES.put(host, new Line(host, key, n, c, text));
+		// (3.6c: Emma hums - a line that's only notes, or one spoken line in six)
+		if (key.equals("emma") && LifeSettings.blips && mc.level != null && mc.level.getEntity(host) instanceof Entity her && (text.startsWith("♪") || text.length() > 24 && !text.startsWith("(") && ThreadLocalRandom.current().nextInt(6) == 0)) Hums.start(her);
 		if (LifeSettings.blips && w != null && !w.each) blip(mc, host, w);        // (an animal: its call, once)
 	}
 
 	/** a small note at its head ("+7 bond") */
 	public static void note(int host, String text, int col) { NOTES.put(host, new Note(text, col, System.currentTimeMillis())); }
 
-	public static void clear() { LINES.clear(); NOTES.clear(); }
+	public static void clear() { LINES.clear(); NOTES.clear(); Hums.clear(); }
 
 	static void blip(Minecraft mc, int host, ClientLife.Who w) {
 		if (mc.level == null || w.voice.isEmpty()) return;
@@ -74,7 +76,8 @@ public final class Bubbles {
 	/** the HUD layer: each bubble at its follower's head */
 	public static void draw(GuiGraphicsExtractor g) {
 		var mc = Minecraft.getInstance();
-		if (mc.level == null || mc.player == null) { if (mc.level == null) LINES.clear(); return; }
+		if (mc.level == null || mc.player == null) { if (mc.level == null) { LINES.clear(); Hums.clear(); } return; }
+		Hums.play(mc);
 		LifeSettings.read();
 		long now = System.currentTimeMillis();
 		LINES.values().removeIf(l -> now - l.at > l.life() || mc.level.getEntity(l.host) == null);
@@ -216,7 +219,7 @@ public final class Bubbles {
 		int want = (int) Math.min(l.text.length(), (now - l.at) / 1000f * CPS);
 		if (want <= l.typed) return;
 		ClientLife.Who w = ClientLife.ROSTER.get(l.key);
-		boolean voice = LifeSettings.blips && w != null && w.each && !l.text.startsWith("(");
+		boolean voice = LifeSettings.blips && w != null && w.each && !l.text.startsWith("(") && !l.text.startsWith("♪") && !Hums.on(l.host);
 		for (int i = l.typed; i < want; i++) {
 			char ch = l.text.charAt(i);
 			if (voice && Character.isLetterOrDigit(ch) && i % 2 == 0 && now - l.lastBlip > 55) { l.lastBlip = now; blip(mc, l.host, w); }

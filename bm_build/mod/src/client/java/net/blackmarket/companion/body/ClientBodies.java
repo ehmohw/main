@@ -102,9 +102,9 @@ public final class ClientBodies {
 				if (bs == null) continue;
 				var tr = d.renderState() != null ? d.renderState().transformation().get(d.calculateInterpolationProgress(pt))
 					: DisplayAccess.bm$transformation(d.getEntityData());
-				Matrix4f w = Geom.world(d, d.getPosition(pt), d.getYRot(pt), d.getXRot(pt), tr);
+				Matrix4f w = Geom.world(d, d.getPosition(pt).subtract(from), d.getYRot(pt), d.getXRot(pt), tr);
 				for (float[] b : bs) {
-					double t = Geom.clip(w, b, from, to, MARGIN);
+					double t = Geom.clip(w, b, Vec3.ZERO, to.subtract(from), MARGIN);
 					if (t >= 0 && (best < 0 || t < best)) { best = t; bestRef = r; }
 				}
 			}

@@ -394,6 +394,7 @@ final class Moments {
 			case "apo" -> "A civilized hearth in the wilds. One appreciates a quiet evening.";
 			case "pearlq" -> "Nothing warms the salt out of your bones like a crackling fire under the stars.";
 			case "tul" -> "A bright fire, good company, and dry boots — a sailor asks for little more!";
+			case "pearl" -> "Fire's nice! Not TOO close. I'm eighty percent butter.";
 			case "fishy" -> "What a wonderfully pleasant evening! The embers do cast such a genteel glow.";
 			case "omega" -> "The night settles deep. Even the vigilant may pause beside the flame.";
 			case "pistachio" -> "Oh, how tidy and warm! All we're missing is a fresh kettle for evening tea.";
@@ -423,6 +424,7 @@ final class Moments {
 			case "apo" -> "Quite so. A brief respite does wonders for one's composure.";
 			case "pearlq" -> "Too true, love. Best company a body could ask for, right here.";
 			case "tul" -> "Aye! Many a rough sea feels lighter with a crew like ours beside the embers.";
+			case "pearl" -> "I been on the road forty years, pal. Fires are better with folks round 'em.";
 			case "fishy" -> "Indeed! Sharing such tranquil evenings with fine friends is a true privilege.";
 			case "omega" -> "Well spoken. Strength is forged in battle, yet preserved in quiet hours.";
 			case "pistachio" -> "Quite right! Nothing restores the spirit like good company by the hearth.";
@@ -452,6 +454,7 @@ final class Moments {
 			case "apo" -> "Splendid. Let us enjoy the stillness while it lasts.";
 			case "pearlq" -> "Sweet dreams to the lot of us when the embers die down, darlings.";
 			case "tul" -> "To fair winds on the morrow, mates!";
+			case "pearl" -> "To good friends and bad bargains!";
 			case "fishy" -> "May the night remain ever so peaceful for us all.";
 			case "omega" -> "Until dawn calls us onward, let the fire keep our counsel.";
 			case "pistachio" -> "Do mind the sparks — and rest well, everyone!";
@@ -558,6 +561,7 @@ final class Moments {
 						case "omega" -> bname + " stands before us. End it swiftly.";
 						case "demo" -> bname + "... heh. Finally, a real fight.";
 						case "tul" -> "All hands on deck — " + bname + " dead ahead!!";
+						case "pearl" -> bname + "! Hey, ugly! Ya ever think about LIFE INSURANCE?!";
 						case "ashur" -> bname + "?! Ha! Let's burn it down to cinders!";
 						case "capshun" -> "*Boss health bar appears.* " + bname + "?! Cue the dramatic soundtrack!";
 						case "bloo" -> "Big foe. Hrn.";
@@ -592,6 +596,7 @@ final class Moments {
 					case "omega" -> "Its resolve breaks. Strike true.";
 					case "demo" -> "Heh, half health already? Barely broke a sweat.";
 					case "tul" -> "She's taking on water — halfway sunk! Press the broadside!!";
+					case "pearl" -> "He's wobblin'! He's gonna fold! Don't drop the price NOW!";
 					case "capshun" -> "*Phase two begins!* Halfway down — don't drop the controller now!";
 					case "bloo" -> "Halfway. Keep going.";
 					case "glitch" -> "\"HP_50%_R34CH3D!! F1N1SH_1T!!\"";
@@ -654,6 +659,7 @@ final class Moments {
 			case "apo" -> "Ah, first light. Civilized hours return at last.";
 			case "pearlq" -> "What a breathtaking sunrise, love! Fair skies ahead of us today.";
 			case "tul" -> "Red sky at morning? No — pure gold! Fair winds today, mate!";
+			case "pearl" -> "Would ya look at that sunrise! And they're givin' it away!";
 			case "fishy" -> "Good morning! What a positively radiant sunrise we have today!";
 			case "omega" -> "Dawn breaks upon the horizon. Another day begins.";
 			case "capshun" -> "*Sunrise montage cue.* A fresh episode begins.";
@@ -679,6 +685,7 @@ final class Moments {
 			case "apo" -> "A remarkably tasteful sunset, I must concede.";
 			case "pearlq" -> "How lovely the twilight paints the horizon, sweetheart. Thank you for sharing it.";
 			case "tul" -> "A crimson horizon at dusk — every sailor's finest sight!";
+			case "pearl" -> "Every night they put on a show like that. No tickets. Drives me nuts.";
 			case "fishy" -> "Oh, how splendidly the sky glows at twilight! Simply lovely.";
 			case "omega" -> "Day yields to dusk. Watch the shadows lengthen.";
 			case "keeper" -> "Golden hour — when day and night weave together for a fleeting breath.";

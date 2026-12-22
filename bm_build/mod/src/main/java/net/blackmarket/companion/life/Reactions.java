@@ -168,6 +168,7 @@ final class Reactions {
 			case "leo" -> "Creeper! Shield up — move!";
 			case "celi" -> "WHOA, CREEPER!! Move, move, MOVE!";
 			case "tul" -> "Fuse is lit — CREEPER AT YOUR BACK!";
+			case "pearl" -> "Fella behind ya looks like he's about to CLOSE EARLY! MOVE!";
 			case "gem" -> "?!";
 			case "bender" -> "(BARK! BARK! He tugs back frantically at the hissing Creeper!)";
 			case "bones" -> "(snaps his jaws urgently toward the hissing Creeper!)";
@@ -239,6 +240,7 @@ final class Reactions {
 								case "emma" -> "Pfft — hey, maybe someone really needed that soggy old boot!";
 								case "celi" -> "Hahaha, cleaning up the river one piece of junk at a time!";
 								case "tul" -> "Har! Seen better treasure washed up on a sandbar — cast again!";
+								case "pearl" -> "That's a boot. I can sell a boot. I NEED the other boot.";
 								case "gem" -> "lol";
 								case "bender" -> "(sniffs the soggy catch and sneezes politely)";
 								case "bones" -> "(blinks at the soggy catch with an unimpressed blub)";
@@ -281,6 +283,7 @@ final class Reactions {
 			case "emma" -> "Ooh, " + ore + "!! Shiny! Check if there's more in the vein!";
 			case "leo" -> "Good eye — " + ore + ". Solid haul.";
 			case "tul" -> "Arr, " + ore + "! Now THAT'S proper plunder!";
+			case "pearl" -> ore + "! Hoo! Now that sells itself!";
 			case "pearlq" -> "Exquisite! Fresh " + ore + " — what a splendid find!";
 			case "gem" -> ":O !";
 			case "bender" -> "(sniffs the glittering " + ore + " with an approving woof!)";
@@ -342,6 +345,7 @@ final class Reactions {
 			Life.sayText(t, switch (t.r.key) {
 				case "emma" -> "Ooh, snack break! Save me a bite of that " + food + "!";
 				case "celi" -> "Hey, don't hog all the " + food + " — adventure makes me hungry too!";
+				case "pearl" -> "Nice " + food + "! What'd ya pay? ...I coulda got ya that for HALF.";
 				case "pearlq" -> "A delightful little picnic break. Do enjoy your " + food + "!";
 				default -> "Good call grabbing a bite — stay topped up!";
 			}, Chatter.Kind.REACT);
@@ -481,6 +485,7 @@ final class Reactions {
 			case "leo" -> "Fire's steady. I'll take first watch.";
 			case "celi" -> "Okay, even I have to admit — a warm campfire hits different.";
 			case "tul" -> "Cracklin' embers and good company. Now that's a proper camp!";
+			case "pearl" -> "Warm feet, full till. Can't complain. I'll try, gimme a minute.";
 			case "chef" -> "Hold on — if we had skewers I'd be roasting dinner over these coals right now!";
 			case "apo" -> "A humble flame, yet even the sun began as a spark. Rest easy.";
 			case "demo" -> "Warmth in the dark... don't get too comfortable, but enjoy the quiet.";
@@ -581,27 +586,32 @@ final class Reactions {
 				case "celi" -> "No water anywhere down here... let's make this quick, yeah?";
 				case "leo" -> "Nether heat's brutal. Watch for ghasts.";
 				case "tul" -> "My frost's hissin' in this heat! Good thing I pack extra chill!";
+				case "pearl" -> "I'm a PENGUIN! In the NETHER! Who planned this route?!";
 				default -> "Whew, the Nether never gets any cooler. Stay sharp!";
 			};
 			case "end" -> switch (key) {
 				case "emma" -> "All that endless void below... stay right beside me, okay?";
+				case "pearl" -> "No walls, no floor, no RENT. Watch your step, sweetheart.";
 				case "keeper" -> "The End — where loose threads unravel into starlight. Tread lightly.";
 				default -> "Don't look down into the void... and don't stare at the Endermen!";
 			};
 			case "deep_dark" -> switch (key) {
 				case "leo" -> "Deep Dark. Quiet steps.";
+				case "pearl" -> "(whispers, which for him is just talkin') I can do quiet. This is me doin' quiet.";
 				case "emma" -> "(whispers) Sculk everywhere... let's tiptoe, okay?";
 				case "demo" -> "Sculk sensors... breathe quiet, move smart.";
 				default -> "(whispers) Deep Dark... watch the sensors and stay quiet!";
 			};
 			case "cherry_grove" -> switch (key) {
 				case "emma" -> "Cherry blossoms! Oh, I love it here — look at all the pink petals!";
+				case "pearl" -> "Petals by the bagful! 'Genuine royal confetti'. We're rich.";
 				case "pearlq" -> "What a lovely cherry grove — practically made for a stroll.";
 				default -> "Whoa, cherry blossoms everywhere! What a peaceful spot.";
 			};
 			case "pale_garden" -> switch (key) {
 				case "emma" -> "This Pale Garden gives me goosebumps... keep your eyes on the trees.";
 				case "leo" -> "Pale oak. Watch your back.";
+				case "pearl" -> "No colour, no birds, no customers. Three stars.";
 				default -> "Creepy quiet in this Pale Garden... watch the shadows between the trunks.";
 			};
 			default -> "Mushroom islands! At least nothing hostile spawns out here — nice breather.";
@@ -713,6 +723,7 @@ Hearts.remember(p, "close"); for (Life.S c : crew) Hearts.feel(c, -20);
 			case "apo" -> "Solar ward! Rise — your light isn't going out here!";
 			case "demo" -> "Tch... stay standing! I'm not done fighting beside you!";
 			case "tul" -> "Hold the line! Catch your breath — I'll shove 'em back!";
+			case "pearl" -> "Hey! HEY! Pick on somebody my size! ...No, wait. Pick on the serpent!";
 			case "pearlq" -> "Hands off my partner! Take a breath — I have you!";
 			case "bender" -> "(leaps fiercely between you and the danger, barking them back!)";
 			case "bones" -> "(lunges around you in a fierce protective surge!)";

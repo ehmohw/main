@@ -205,7 +205,7 @@ final class Touch {
 		"stalker", "wil", "vexis", "lantern", "mireling", "ratking", "count", "spawner"
 	);
 	static final Set<String> WARRIOR_FOLLOWERS = Set.of(
-		"leo", "tul", "celi", "lightbringer", "sovereign", "kw", "bloo", "demo", "omega", "ashur", "cecil",
+		"leo", "tul", "pearl", "celi", "lightbringer", "sovereign", "kw", "bloo", "demo", "omega", "ashur", "cecil",
 		"pxleo", "knight", "ferro", "zib"
 	);
 
@@ -542,6 +542,7 @@ final class Touch {
 			case "celi" -> "One gift a day, pal — don't go spoiling me. Bring that " + itemName + " tomorrow.";
 			case "apo" -> "You have already presented a gift today. Restraint is a virtue — save it for the morrow.";
 			case "pearlq" -> "Bless your generous heart, sweetheart, you already treated me today! Save it for tomorrow.";
+			case "pearl" -> "One gift a day, sweetheart, or folks'll talk! Gimme it tomorrow!";
 			case "tul" -> "Easy there, mate — already took my share of plunder today! Tomorrow at dawn.";
 			case "fishy" -> "Oh, how terribly generous, though you already gifted me today! Perhaps tomorrow!";
 			case "omega" -> "One tribute per day suffices. Hold that " + itemName + " until dawn.";
@@ -596,6 +597,7 @@ final class Touch {
 				if ("minecraft:leather".equals(id)) yield "Fresh leather. Good for straps. Thanks.";
 				yield "Solid gear upkeep. Much appreciated.";
 			}
+			case "pearl" -> "A " + itemName + "! For me! I ain't even gonna sell it! ...I'm gonna THINK about it, but I ain't gonna.";
 			case "tul" -> "Fine " + itemName + "! Keeps a captain's steel sharp and boots patched — much obliged, mate!";
 			case "celi" -> "Ooh, " + itemName + " — handy for keeping my spear and gear in top shape. Smart move!";
 			case "lightbringer" -> "This " + itemName + " will mend both blade and plate. My gratitude, friend.";
@@ -620,6 +622,7 @@ final class Touch {
 		Map.entry("demo", "minecraft:chorus_fruit"),
 		Map.entry("apo", "minecraft:golden_apple"),
 		Map.entry("tul", "minecraft:cooked_salmon"),
+		Map.entry("pearl", "minecraft:cooked_cod"),
 		Map.entry("omega", "minecraft:golden_apple"),
 		Map.entry("fishy", "minecraft:dried_kelp"),
 		Map.entry("dennis", "minecraft:mushroom_stew"),
@@ -657,6 +660,7 @@ final class Touch {
 		Map.entry("demo", Set.of("minecraft:salmon", "minecraft:cod", "minecraft:cooked_salmon", "minecraft:cooked_cod", "minecraft:cookie")),
 		Map.entry("apo", Set.of("minecraft:sweet_berries", "minecraft:dried_kelp")),
 		Map.entry("tul", Set.of("minecraft:beetroot", "minecraft:beetroot_soup")),
+		Map.entry("pearl", Set.of("minecraft:dried_kelp", "minecraft:sweet_berries", "minecraft:beetroot_soup")),
 		Map.entry("omega", Set.of("minecraft:cookie", "minecraft:dried_kelp")),
 		Map.entry("fishy", Set.of("minecraft:cod", "minecraft:salmon", "minecraft:cooked_cod", "minecraft:cooked_salmon", "minecraft:tropical_fish")),
 		Map.entry("dennis", Set.of("minecraft:dried_kelp", "minecraft:sweet_berries")),
@@ -886,6 +890,15 @@ final class Touch {
 					: "Ooh, " + foodName + "! Bless your heart, nothing warms these old bones quite like it!";
 				case "like" -> "Lovely " + foodName + ", dearie! Hits the spot like a fair breeze.";
 				default -> "Why thank you, love — never say no to honest rations.";
+			};
+			case "pearl" -> switch (kind) {
+				case "full" -> "I'm stuffed, pal. Wrap the " + foodName + ", I'll take it to go. Tomorrow.";
+				case "dislike" -> "Sweetheart, I SELL garbage. I don't eat it.";
+				case "fav" -> firstFind
+					? "Is that... " + foodName + "? For ME? Hot? ...Gimme a second. Nobody move. This is a private moment."
+					: foodName + "! Ohh, ya spoil me! Ya can't BUY service like this! Well, ya can. From me.";
+				case "like" -> "Good " + foodName + "! Fresh! I'd put my name on that!";
+				default -> "Free food's the best food, pal. Thanks.";
 			};
 			case "tul" -> switch (kind) {
 				case "full" -> "Hold fast, mate — the captain's hold is already full today! Save the " + foodName + " for dawn.";

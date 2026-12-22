@@ -45,6 +45,7 @@ public final class OneOfEach {
 	private static long now;
 
 	static void init() {
+		Present.watch("bm.pmstd", "bm.pmst");
 		for (Crew.Info i : Crew.everyone()) { if (!i.call().isEmpty()) CALLS.put(i.call(), i); if (!i.home().isEmpty()) HOMES.put(i.home(), i); }
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents.ENTITY_LOAD.register((e, level) -> {
 			if (e instanceof Display d && Glue.fading(d) || e instanceof TamableAnimal && Crew.info(e) != null) LOADED.add(e);
@@ -117,9 +118,23 @@ public final class OneOfEach {
 	/** is anybody there to see it? */
 	static boolean seen(ServerLevel l, Vec3 at) { for (ServerPlayer p : l.players()) if (p.distanceToSqr(at) < 80 * 80) return true; return false; }
 
+	/** a golden Pearlman that walked off with him before 3.6c, put back on its own spot (its click box never moved) */
+	private static void statues() {
+		List<Entity> spots = new ArrayList<>(Present.watched("bm.pmst")), all = Present.watched("bm.pmstd"), off = new ArrayList<>();
+		for (Entity d : all) if (!spots.removeIf(b -> b.level() == d.level() && b.distanceToSqr(d) < 0.09)) off.add(d);
+		for (Entity d : off) {
+			Entity near = null;
+			for (Entity b : spots) if (b.level() == d.level() && (near == null || b.distanceToSqr(d) < near.distanceToSqr(d))) near = b;
+			if (near == null) continue;
+			spots.remove(near);
+			d.setPos(near.getX(), near.getY(), near.getZ());
+		}
+	}
+
 	/** (Follow, each tick, before its rules) */
 	static void tick(MinecraftServer s) {
 		now = s.getTickCount();
+		if (now % 40 == 7) statues();
 		if (!LOADED.isEmpty()) {
 			List<Entity> in = new ArrayList<>(LOADED); LOADED.clear();
 			for (Entity e : in) {
