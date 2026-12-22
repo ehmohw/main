@@ -173,6 +173,16 @@ host by `Bodies.kin` (a shared tag stem, NPC with NPC), so a new display that is
 
 ## What 3.5 added (the mod, `life/` unless noted)
 
+- `Chatter` (3.5t) - **every line a follower says goes through it**: one speaker at a time, by kind (IDLE, REACT, PACK, ANSWER, SCENE,
+  URGENT). Use `Life.say` / `Life.sayText(st, text, kind)` or `Speech.say`; never `sendSystemMessage` or the hotbar for a line. `Quips`
+  takes the pack's printed lines (`Name: "words"`) off chat and the hotbar and gives them to the follower. `Speech.note` is for "+7 bond".
+- Sleep (3.5t) is a state, `Life.lie` / `st.lying`, not a gesture: nothing sent to a sleeper moves it, and the host's tag `bm.lfz` keeps the
+  pack's fidgets off it. Night, safe, and you idle for three minutes (`Idle.SLEEP_AFTER`).
+- `ChaosBoss` - the Gem of Chaos's fight: every blow is shown before it lands. `#cxfight bm.bm` 1 keeps Stalkers away.
+- **Buttons are the mod's (the owner's rule).** A press goes as the mod's packet to `Ui.press`, which runs the compiled router at once: no
+  `/trigger` in chat, no trigger score. New menus: build them in Java where the system is in Java, else add the button as
+  `BUTTON_CODES.md` says and it's answered the same way.
+
 - `ChaosGem` - follower 65, the Gem of Chaos: the rite, the boss, the follower, its frame, statue, doll and menus, all in Java (its
   models are pack art). Its codes 99650-99679 are answered by the mod (`Ui.trigger`, `QuietTriggerMixin`), never the pack.
 - `Touch` - one meal and one gift per follower each in-game day (`Bonds.Memo.lastFedDay`, `lastGiftDay`). `Idle` - naps, beds, seats.

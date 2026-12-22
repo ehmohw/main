@@ -101,7 +101,7 @@ final class ChaosBoss {
 			Vec3 c = e.position().add(0, 1.2, 0);
 			ChaosGem.discardParts(sl.getServer(), f.images.remove(e.getUUID()));
 			burst(sl, c, ChaosGem.DUST_CYAN, 40, 1.2);
-			sound(sl, c, .GLASS.getBreakSound(), 1.2f, 0.6f);
+			sound(sl, c, named("block.glass.break"), 1.2f, 0.6f);
 			for (ServerPlayer p : near(sl, c, 4)) { hit(p, 8); p.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 1)); }
 			e.discard();
 		});
@@ -268,7 +268,7 @@ final class ChaosBoss {
 					if (k != m.due) continue;
 					sl.sendParticles(ParticleTypes.EXPLOSION, m.at.x, m.at.y + 0.4, m.at.z, 1, 0, 0, 0, 0);
 					burst(sl, m.at.add(0, 0.5, 0), ChaosGem.DUST_MAG, 14, 0.7);
-					sound(sl, m.at, .AMETHYST_CLUSTER.getBreakSound(), 1.3f, 0.6f);
+					sound(sl, m.at, named("block.amethyst_cluster.break"), 1.3f, 0.6f);
 					for (ServerPlayer p : all) if (flat(p.position(), m.at) < 1.9 && Math.abs(p.getY() - m.at.y) < 2.5) hit(p, 12);
 				}
 				if (k > 26 + 3 * 12 + 4) done();
@@ -344,7 +344,7 @@ final class ChaosBoss {
 			if (k % 40 == 0) { throwBolt(sl, h, t, 0); for (UUID id : f.images.keySet()) if (sl.getEntity(id) instanceof Husk x) throwBolt(sl, x, t, 0); }
 			if (found || f.images.isEmpty() || k > 160) {
 				images(sl); f.turn = Math.atan2(h.getZ() - t.getZ(), h.getX() - t.getX());
-				if (found) { h.hurtServer(sl, sl.damageSources().generic(), h.getMaxHealth() * 0.02f); sound(sl, h.position(), .GLASS.getBreakSound(), 1.4f, 1.2f); }
+				if (found) { h.hurtServer(sl, sl.damageSources().generic(), h.getMaxHealth() * 0.02f); sound(sl, h.position(), named("block.glass.break"), 1.4f, 1.2f); }
 				done();
 			}
 		}
@@ -445,7 +445,7 @@ final class ChaosBoss {
 		Vec3 to = h.position().lerp(f.mark.add(0, 2.2 + ThreadLocalRandom.current().nextDouble(0.12) * k / 20, 0), 0.1); h.setPos(to.x, to.y, to.z);
 		f.yaw += k * 0.5f;
 		Vec3 c = h.position().add(0, 1.3, 0);
-		if (k % Math.max(2, 14 - k / 6) == 0) { burst(sl, c, k % 4 == 0 ? ChaosGem.DUST_CYAN : ChaosGem.DUST_CRIM, 18, 0.9); sound(sl, c, .AMETHYST_CLUSTER.getBreakSound(), 1.2f, 0.5f + k * 0.012f); }
+		if (k % Math.max(2, 14 - k / 6) == 0) { burst(sl, c, k % 4 == 0 ? ChaosGem.DUST_CYAN : ChaosGem.DUST_CRIM, 18, 0.9); sound(sl, c, named("block.amethyst_cluster.break"), 1.2f, 0.5f + k * 0.012f); }
 		if (k > 40) for (int i = 0; i < 3; i++) { double a = k * 0.25 + i * 2.1; for (double d = 0.6; d < 8; d += 0.7) dust(sl, ChaosGem.DUST_MAG, c.x + Math.cos(a) * d, c.y + Math.sin(a * 0.7 + i) * d * 0.5, c.z + Math.sin(a) * d, 1, 0); }
 		if (k < 90) return;
 		sl.sendParticles(ParticleTypes.EXPLOSION_EMITTER, c.x, c.y, c.z, 3, 1, 1, 1, 0);
@@ -541,6 +541,7 @@ final class ChaosBoss {
 		return v;
 	}
 
+	private static SoundEvent named(String id) { return net.minecraft.core.registries.BuiltInRegistries.SOUND_EVENT.getValue(net.minecraft.resources.Identifier.withDefaultNamespace(id)); }
 	private static double flat(Vec3 a, Vec3 b) { return Math.hypot(a.x - b.x, a.z - b.z); }
 	private static void dust(ServerLevel sl, DustParticleOptions d, double x, double y, double z, int n, double s) { sl.sendParticles(d, x, y, z, n, s, s, s, 0); }
 	private static void burst(ServerLevel sl, Vec3 c, DustParticleOptions d, int n, double s) { sl.sendParticles(d, c.x, c.y, c.z, n, s, s, s, 0.05); }
