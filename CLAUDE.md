@@ -185,6 +185,15 @@ host by `Bodies.kin` (a shared tag stem, NPC with NPC), so a new display that is
   `talks.txt` (what two or three say to each other: `@any`, a kind of place, or one place). New lines go there, in that follower's own voice.
   **The owner's Companion Guide is for who they are and for lore; never copy its scenes or lines.** Leo: under eight words, never jokes. The Gem of
   Creativity never speaks (faces only); the Gem of Chaos makes no faces either, only what it does.
+- `ui/Dex` + client `DexScreen` (3.5x) - the Follower Dex, the wheel's Gallery button (code 3352): `mod/design/dex.txt` is what's written of each,
+  `mod/dex_data.py` (run by package.py) takes the models from the pack's gallery figures. **The owner's rule: whoever is in the Companion Guide gets
+  only what the guide says of them (in our words); never make up lore. Only followers who aren't in it have entries of our own.**
+- **KillerWatt is the Dread Eldritch** (3.5x): Democratus's hatred, left in his scythe, fed the Dread by Apophiss ("Father") until it woke. Silky and
+  patient, sees what people are ashamed of, can't understand love, dislikes the name Pearlman gave him. Never a simple storm-beast, never "KillerWatt want".
+- Emma's axe takes shape out of the Gem's light in her Ethereal form, and goes when the light does. She never carries or hides it.
+- `Travelling` (3.5x) - the Neighbor's Travelling Jukebox (item in `phase302.py`; menu, songs and playing in Java, codes 99680-99799).
+- `tools/client.sh` - the real client on a virtual screen (start, click, key, shot), for looking at a mod screen. Compile BOTH halves first:
+  `./gradlew classes clientClasses --offline` (`classes` alone is only the server's).
 - `HeistSize` (3.5w, `body/`) - every size toggle held at companion size in the vault; a new size toggle goes in its `SIZES`.
 - `ChaosBoss` - the Gem of Chaos's fight: every blow is shown before it lands. `#cxfight bm.bm` 1 keeps Stalkers away.
 - **Buttons are the mod's (the owner's rule).** A press goes as the mod's packet to `Ui.press`, which runs the compiled router at once: no
