@@ -109,10 +109,13 @@ final class Reactions {
 				for (Life.S st : crew) {
 					if (st.f.distanceTo(p) >= 20) continue;
 					String style = danceStyle(st.r.key);
+					// (3.6e, the owner: "Emma's dancing doesn't seem to work sometimes" - and the rest's: strolling about or perched on a stair, they weren't "free"; and once a nod, a
+					//  look or a line had cut into the dance, it wasn't taken up again for 45 seconds)
+					if (st.act.equals("wander") || st.act.equals("seat") || st.act.equals("come")) Life.end(st);
 					if (Life.free(st)) {
 						Life.begin(st, "dance", 0); Life.gesture(st.f, style, 1200, -1); Life.face(st.f, st.r, "happy", 100);
 						if (first == null) first = st;
-					} else if (st.act.equals("dance") && Life.now - st.lastGesture > 900) {
+					} else if (st.act.equals("dance") && (Life.now - st.lastGesture > 900 || st.gestureEnds > 0 && Life.now >= st.gestureEnds)) {
 						Life.gesture(st.f, style, 1200, -1); Life.face(st.f, st.r, "happy", 100);
 					}
 				}

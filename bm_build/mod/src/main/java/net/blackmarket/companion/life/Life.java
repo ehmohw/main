@@ -63,6 +63,7 @@ public final class Life {
 		ItemEntity fetching; ItemStack carried = ItemStack.EMPTY; int carriedAt;
 		Scenes.Run scene;
 		int lastGesture, stage;
+		int gestureEnds;                           // (3.6e)
 		net.minecraft.world.entity.decoration.Cushion cushion;   // (the cushion its idle seat is on, or headed for)
 		BlockPos bedPos;                                         // (3.5p: the bed HEAD block it's headed to / sleeping on at night)
 		String seatKind = "";                                    // (3.5p: "cushion", "slab", "stair", or "ground" — so lines match!)
@@ -96,12 +97,14 @@ public final class Life {
 
 	/** The server stopping (Outlive, from StopMixin - Fabric's SERVER_STOPPING never fires on the 26.4 server): every life
 	 *  animation let go, the bonds saved. */
-	public static void stopping() { Chatter.stopping(); Sights.stopping(); Hearts.stopping(); Travelling.stopping(); Pearlman.stopping(); Dangers.stopping(); Temper.stopping(); for (S st : STATES.values()) { drop(st); if (st.lying != 0) up(st); } HomeLife.stopping(server); Bonds.save(); }
+	public static void stopping() { Chatter.stopping(); Sights.stopping(); Hearts.stopping(); Travelling.stopping(); Pearlman.stopping(); Dangers.stopping(); Temper.stopping(); Modes.stopping(); Squabbles.stopping(); for (S st : STATES.values()) { drop(st); if (st.lying != 0) up(st); } HomeLife.stopping(server); Bonds.save(); }
 
 	public static void init() {
 		Pearlman.init();
 		Dangers.init();
 		Temper.init();
+		Modes.init();
+		Squabbles.init();
 		ServerLifecycleEvents.SERVER_STARTED.register(s -> { server = s; Roster.load(s); Bonds.load(s); });
 		ServerLifecycleEvents.END_DATA_PACK_RELOAD.register((s, rm, ok) -> { Roster.load(s); for (ServerPlayer p : s.getPlayerList().getPlayers()) sendRoster(p); });
 		net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.JOIN.register((h, sender, s) -> s.execute(() -> sendRoster(h.getPlayer())));
@@ -111,7 +114,7 @@ public final class Life {
 		});
 		ServerTickEvents.END_SERVER_TICK.register(s -> {
 			now = s.getTickCount();
-			if (Roster.ready()) try { Chatter.tick(); Mouths.tick(); Travelling.tick(s); Pearlman.tick(s); } catch (Exception e) { org.slf4j.LoggerFactory.getLogger("bmcompanion").warn("mouths", e); }
+			if (Roster.ready()) try { Chatter.tick(); Mouths.tick(); Travelling.tick(s); Pearlman.tick(s); Modes.tick(s); for (ServerPlayer q : s.getPlayerList().getPlayers()) Squabbles.tick(q); } catch (Exception e) { org.slf4j.LoggerFactory.getLogger("bmcompanion").warn("mouths", e); }
 			if (now % RATE == 0 && Roster.ready()) try { tick(s); } catch (Exception e) { org.slf4j.LoggerFactory.getLogger("bmcompanion").warn("follower life", e); }
 			if (now % 6000 == 0) Bonds.save();
 		});
@@ -253,6 +256,7 @@ public final class Life {
 			if (st.stage >= 1 || st.f.getVehicle() == cu) { st.f.setOrderedToSit(false); st.f.setInSittingPose(false); Cushions.off(st.f); }   // (its sit was ours - even if the cushion's gone)
 		}
 		st.bedPos = null; st.seatKind = "";
+		if (st.act.equals("dance") && st.lying == 0) st.f.removeTag("bm.lfz");      // (3.6e: the pack's own fidgets are held off a dancer, as off a sleeper)
 		st.act = ""; st.actUntil = 0; st.fetching = null; st.moveTo = null; st.moveToE = null; st.arrived = false;
 		if (held) gesture(st.f, "stop", 0, -1);
 	}
@@ -274,7 +278,7 @@ public final class Life {
 		face(st.f, st.r, "sleepy", 10);
 	}
 
-	static void begin(S st, String act, int ticks) { st.stage = 0; st.act = act; st.actUntil = ticks > 0 ? now + ticks : 0; st.arrived = false; }
+	static void begin(S st, String act, int ticks) { if (act.equals("dance")) st.f.addTag("bm.lfz"); st.stage = 0; st.act = act; st.actUntil = ticks > 0 ? now + ticks : 0; st.arrived = false; }
 
 	static void go(S st, Vec3 to, double dist, double speed) { st.moveTo = to; st.moveToE = null; st.moveDist = dist; st.speed = speed; st.arrived = false; }
 
@@ -329,7 +333,10 @@ public final class Life {
 			if (p.level() == host.level() && p.distanceTo(host) < NEAR && ServerPlayNetworking.canSend(p, BmPayload.ToClient.TYPE))
 				ServerPlayNetworking.send(p, new BmPayload.ToClient(t));
 		S st = host instanceof TamableAnimal ta ? STATES.get(ta) : null;
-		if (st != null) st.lastGesture = now;
+		if (st != null) {
+			st.lastGesture = now;
+			st.gestureEnds = g.startsWith("dance") && ticks > 600 ? 0 : now + Math.max(2, ticks) + 6;      // (3.6e: when it's over - a dance it broke into goes on then)
+		}
 	}
 
 	/** what it carries in its mouth or hands, for the client to draw (empty: nothing) */

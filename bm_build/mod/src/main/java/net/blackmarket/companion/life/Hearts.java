@@ -179,12 +179,14 @@ public final class Hearts {
 			m.greet.remove(st.f.getUUID());
 			Bonds.Memo me = memo(st);
 			if (!me.greeted) { me.greeted = true; Bonds.touch(); if (st.f.tickCount < 400) continue; }      // (the very first time, the pack's own introduction)
-			String s = hello(level, p, st);
+			String s = Modes.remembers(p, st.r.key);                                              // (3.6e: you vanished in front of it)
+			boolean cross = s != null;
+			if (!cross) s = hello(level, p, st);
 			if (s == null) continue;
 			st.lookId = p.getId(); st.lookUntil = Life.now + 60;
 			Life.sayText(st, you(p, s), Chatter.Kind.PACK);
-			if (!Life.busy(st)) Life.gesture(st.f, "wave", 24, p.getId());
-			Life.face(st.f, st.r, "happy", 50);
+			if (!Life.busy(st)) Life.gesture(st.f, cross ? "point" : "wave", 24, p.getId());
+			Life.face(st.f, st.r, cross ? "worried" : "happy", cross ? 90 : 50);
 		}
 		if (Life.now % 400 == 0) m.greet.values().removeIf(t -> Life.now - t > 600);
 	}
@@ -315,6 +317,7 @@ public final class Hearts {
 			Life.particles(st.f, "minecraft:note", 3);
 			return true;
 		}
+		if (Life.chance(0.4) && Squabbles.start(p)) return true;
 		if (Life.chance(0.45) && talk(p, "any", "any", crew)) return true;                       // (two of them, with something to say to each other)
 		List<Life.S> up = new ArrayList<>();
 		for (Life.S st : crew) if (ALL.containsKey(st.r.key) && st.lying == 0 && st.scene == null) up.add(st);

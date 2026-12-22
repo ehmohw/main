@@ -1,0 +1,237 @@
+# 3.6e: SMALL DISAGREEMENTS. (life/Squabbles reads it.) @a+b, what they say in turn, then: "+a: line" a, when you take a's side; "-a: line" a, when you don't.
+# You take a side by looking at one of them and crouching. Ignored, it blows over by itself. Nobody's ever really hurt.
+@emma+leo
+emma: Chocolate goes on EVERYTHING.
+leo: Not on fish.
+emma: You've never even TRIED it on fish!
+leo: Neither have you.
++emma: HA! Two against one! Chocolate fish! It's happening!
+-leo: ...I'll eat it. I won't talk about it.
++leo: Thank you.
+-emma: Betrayed! In my own TEAM!
+
+@emma+celi
+celi: Stars are brighter up north. Fact.
+emma: They're the same stars!
+celi: They're CLOSER.
+emma: That's not how stars WORK, I read a book!
++emma: See? Book!
+-celi: Books have never been cold enough to know.
++celi: Told you. Closer.
+-emma: I'm going to go and get the BOOK.
+@emma+cecil
+cecil: A wizard's tower needs no windows.
+emma: It needs LOTS of windows!
+cecil: Then how will people know it's mysterious?
+emma: Because of the WIZARD!
++emma: Windows! With curtains!
+-cecil: Fine. One. ROUND.
++cecil: Vindicated! By somebody with TASTE!
+-emma: You're both going to walk into things.
+@emma+pearl
+pearl: That hat's a steal at nine.
+emma: You sold Leo the same hat for six!
+pearl: Leo didn't LIKE it! You like it! That's worth three!
++emma: Six! And you owe me three!
+-pearl: Ya killin' me, sweetheart. Ya all killin' me.
++pearl: The customer has SPOKEN!
+-emma: You're supposed to be on MY side!
+@emma+apo
+apo: One does not dunk a biscuit.
+emma: One absolutely DOES.
+apo: It becomes mud.
+emma: DELICIOUS mud.
++emma: Dunk! Dunk! Dunk!
+-apo: I shall try it. Once. In private.
++apo: Civilisation endures.
+-emma: You're a snake! Your whole MOUTH'S a dunk!
+@leo+celi
+celi: Spear beats trident.
+leo: No.
+celi: One point. All the push behind it.
+leo: Three points.
++celi: One point! That's the whole POINT!
+-leo: ...That was a pun.
++leo: Three's more than one.
+-celi: I'll show you one point. I'll show you it right now.
+@leo+tul
+tul: A fight's won by nerve, lad.
+leo: By drill.
+tul: By NERVE!
+leo: By turning up.
++tul: Nerve! Ha! Write that down!
+-leo: I'll be here. Early.
++leo: Drill.
+-tul: Oof. Right in the desertion.
+@cecil+pearl
+pearl: It's a WAND! Look, it's got a star on it!
+cecil: That's a stick with a star on it.
+pearl: And what's YOURS?
+cecil: ...A stick with a ROCK on it. It's completely different.
++cecil: THANK you! It's a STAFF!
+-pearl: Fine. It's a back-scratcher. Eight coppers.
++pearl: Same thing! The crowd agrees!
+-cecil: I've never been so insulted, and I went to BOARDING SCHOOL.
+@cecil+demo
+demo: It was your fault I fell off that wall.
+cecil: You were trying to KILL me!
+demo: You could have stepped aside.
+cecil: I DID! That's WHY you fell!
++demo: Noted. For the record.
+-cecil: A thousand years, and he's STILL doing this.
++cecil: Ha! Justice! Only a thousand years late!
+-demo: ...It was a very slippery wall.
+@apo+pearl
+pearl: Everybody likes a jingle!
+apo: I would sooner be set on fire.
+pearl: "He's biiig, he's greeeen..."
+apo: Make it stop. Somebody choose, and make it STOP.
++pearl: "...he's the nicest snake you've ever SEEN!" Everybody!
+-apo: It is in my head now. It is in my head FOREVER.
++apo: Mercy. At last.
+-pearl: Tough room.
+@apo+omega
+omega: You always took the larger room.
+apo: You always gave it to me.
+omega: You always SIGHED until I did.
+apo: ...I had a great many cushions.
++omega: A thousand years late. But I accept the room.
+-apo: Fair. It had a better window, too. I never told you.
++apo: I knew it. The heart wants what it wants, and so do cushions.
+-omega: I shall simply haunt it.
+@kw+demo
+kw: You swung too early. Every time.
+demo: I'll not take notes from my own temper.
+kw: I was THERE. I was in the handle.
++kw: Oh, I like being right with witnesses.
+-demo: Next time I'll throw you.
++demo: Quite.
+-kw: You dropped me in the SEA. I think I've earned an opinion.
+@kw+emma
+kw: Everyone's only kind because they want something.
+emma: I gave a boy a biscuit yesterday. What did I want?
+kw: To feel good about it.
+emma: Well, I DID, and he got a BISCUIT, so who LOST?
++emma: Nobody! Nobody lost! Biscuits!
+-kw: ...I'll find the hole in that. Give me a century.
++kw: At last. A realist.
+-emma: You're not getting a biscuit. NEITHER of you is getting a biscuit.
+@kw+pearl
+pearl: Sparky's a great name!
+kw: You said I could choose the NEXT one.
+pearl: That WAS the next one! Sparky or Wattson!
+kw: I had a name that made cities weep.
++pearl: Sparky it is! Put it on the shirts!
+-kw: I will remember this. I remember everything. SPARKY.
++kw: Thank you. The Eldritch. It has DIGNITY.
+-pearl: Can't fit it on a mug, pal.
+@ashur+kettle
+ashur: The floor's lava, but the RUG'S safe!
+kettle: (he shakes his head! He points! The rug's lava TOO!)
+ashur: It's never the RUG! The rug's an ISLAND!
++ashur: Island! ISLAND! It's the law now!
+-kettle: (he steps off the rug, very slowly, with his arms folded)
++kettle: (LAVA! EVERYTHING'S LAVA! He's thrilled!)
+-ashur: Then where am I meant to STAND?!
+@chef+fishy
+fishy: Milk goes in first.
+chef: It goes in LAST!
+fishy: One can't see how much tea one HAS!
+chef: You can USE YOUR EYES!
++fishy: Order is restored.
+-chef: I will make it your way. I will CRY while I do it.
++chef: VICTOIRE!
+-fishy: I shall drink it. I shan't ENJOY it.
+@chef+dennis
+dennis: Stew's stew. Chuck it all in.
+chef: There is an ORDER!
+dennis: It's all going to the same place!
++dennis: See? Same place!
+-chef: I need to sit down. In the pantry. Alone.
++chef: ONIONS! FIRST! ALWAYS!
+-dennis: Tastes the same down a mine.
+@pearlq+pearl
+pearlq: You can't charge for a sea view.
+pearl: It's a FOLDIN' CHAIR and a sea view!
+pearlq: It's MY sea!
++pearlq: Free chairs! For everyone! By royal decree!
+-pearl: She's nationalisin' me! I'm bein' NATIONALISED!
++pearl: Two coppers! Umbrella's extra!
+-pearlq: Blast it. ...It IS a nice chair.
+@ava+pearlq
+pearlq: She's old enough to sail on her own.
+ava: She is NOT.
+pearlq: You'd wrap her in a blanket till she was forty.
+ava: It's a very good blanket.
++pearlq: Ha! I'll get the rope!
+-ava: She takes the blanket WITH her.
++ava: Thank you. Blanket.
+-pearlq: I was swinging off a mast at NINE, and look at me!
+@neighbor+capshun
+neighbor: Every story needs a song in it!
+capshun: "It did not, thought the narrator, need a song in it."
+neighbor: What about right THERE?
+capshun: "Least of all there."
++neighbor: And a-one, and a-two!
+-capshun: "The narrator put his fingers in his ears. He hasn't got ears. He drew some."
++capshun: "And there was peace."
+-neighbor: (very quietly) ...la la la.
+@henry+nia
+nia: (she's in the sunny spot)
+henry: (that is HIS sunny spot)
+nia: (she's in it, though)
++nia: (she stretches out until she's twice as long, and closes her eyes)
+-henry: (he lies down on top of her)
++henry: (he takes it back one inch at a time, looking the other way)
+-nia: (she sits right at the edge of it, and puts just one paw in)
+@henry+bender
+bender: (he's brought the stick!)
+henry: (he's never seen anything so undignified)
+bender: (the STICK, though!)
++bender: (he does a lap of honour)
+-henry: (he bats the stick into a pond)
++henry: (quite right)
+-bender: (he offers Henry the stick. He's sure it's a misunderstanding.)
+@bloo+ashur
+ashur: Can I ride on your head?
+bloo: No.
+ashur: I'll hold on to the HORNS!
+bloo: No.
++ashur: YES! They said YES! You HAVE to!
+-bloo: ...Mind the ears.
++bloo: Hrn. Good.
+-ashur: What about the TAIL?
+@glitch+dennis
+dennis: Have you tried hitting it?
+glitch: "H4V3 Y0U TR13D TURN1NG 1T 0FF 4ND 0N."
+dennis: That's what hitting it DOES!
++dennis: (clang) There. See?
+-glitch: "...1T W0RK3D. 1 H4T3 TH4T 1T W0RK3D."
++glitch: "R3B00T SUP3R10R1TY C0NF1RM3D."
+-dennis: I'm still going to hit it. After.
+@lightbringer+sovereign
+lightbringer: The dawn is the finest hour.
+sovereign: THE MINUTE BEFORE.
+lightbringer: In the DARK?
+sovereign: YOU KNOW IT IS COMING. THAT IS BETTER.
++sovereign: GOOD. SIT. WE WILL WATCH FOR IT.
+-lightbringer: ...I had never thought to look at it from that side.
++lightbringer: You see? Everyone likes a sunrise.
+-sovereign: I WILL ALLOW IT.
+@pistachio+cecil
+pistachio: That's not how one folds a fitted sheet, sir.
+cecil: It's folded! It's in a BALL! A ball's a kind of fold!
+pistachio: It is not a KIND of fold.
++pistachio: Thank you. I'll do it again. I'll do them all again.
+-cecil: It's going to end up in a ball inside the CUPBOARD anyway!
++cecil: BALL FOLD! It's official!
+-pistachio: I think I felt my heart stop. ...Oh. No. That was before.
+@gem+emma
+emma: It's a duck.
+gem: >:(
+emma: It's got a BEAK.
+gem: (it holds the drawing up again, and points) DRAGON
++gem: :D :D :D DRAGON
+-emma: It's a very brave duck, and I love it.
++emma: Duck! ...It's a REALLY good duck, though.
+-gem: (it draws a tiny flame coming out of the duck) ...:)

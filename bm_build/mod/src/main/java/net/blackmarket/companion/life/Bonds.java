@@ -34,6 +34,7 @@ public final class Bonds {
 		public int pets;
 		public Map<String, Integer> gifts = new HashMap<>();      // item -> how much it liked them all (love 3, like 1)
 		public Map<String, Integer> spots = new HashMap<>();      // "dim|cx|cz" -> minutes spent there together
+		public boolean vanished;               // (3.6e, Modes: it saw you go into spectator, and hasn't had it out with you yet)
 		public boolean greeted, kindred;       // (3.5v, Hearts: its first hello said; its keepsake given)
 		public int mood, wish = -1, wishes;    // (-100..100; the wish you took on; how many it's had)
 		public long wishDay = -1;

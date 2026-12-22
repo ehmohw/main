@@ -206,6 +206,9 @@ host by `Bodies.kin` (a shared tag stem, NPC with NPC), so a new display that is
 - `Temper` (3.6d) - the wicked followers (`EVIL`: KillerWatt, Democratus, the Count, Eggbert, Batty; Apophiss is redeemed): no petting, half a heart if you insist,
   bond from kills together, mob drops and your cruelty; the good ones scold them, and argue. Words in `tempers.txt`.
 - `gear/Partners` (3.6d) - each full set has a follower it suits (`duo(...)`), and Apophiss's Unbound Crown is any set's fourth piece. A new set gets a line there.
+- `Modes` (3.6e) - they notice creative, flying and spectator (panic, ten seconds, home; `Bonds.Memo.vanished` for the next hello). `Squabbles` - two of them
+  disagree; look at one and crouch to back them, never a loss. `Words` reads every line file (`modes.txt`, `squabbles.txt`; `tempers.txt`, `dangers.txt` alike).
+- A gesture sent while one's dancing cuts in and the dance goes on after (`S.gestureEnds`). Long things in a hand: `Anim.HELD`, so they wave with the other.
 - `HeistSize` (3.5w, `body/`) - every size toggle held at companion size in the vault; a new size toggle goes in its `SIZES`.
 - `ChaosBoss` - the Gem of Chaos's fight: every blow is shown before it lands. `#cxfight bm.bm` 1 keeps Stalkers away.
 - **Buttons are the mod's (the owner's rule).** A press goes as the mod's packet to `Ui.press`, which runs the compiled router at once: no

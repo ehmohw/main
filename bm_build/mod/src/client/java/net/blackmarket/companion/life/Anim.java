@@ -47,6 +47,7 @@ public final class Anim {
 
 	static final Map<Integer, Display.RenderState> RAW = new HashMap<>();
 	static final float D = (float) Math.PI / 180f;
+	private static final String[] HELD = { "trident", "scythe", "gun", "ladle", "weapon" };      // (in the right hand)
 	static final java.util.Set<String> FLAT_FACE = java.util.Set.of("gem");   // (its "head" is a face drawn on its body, not a head)
 	static final boolean ANIMLOG = Boolean.getBoolean("bmcompanion.animlog");
 
@@ -553,6 +554,24 @@ public final class Anim {
 			case "slap" -> ar.rotateZ(-110 * D * (float) Math.sin(Math.PI * u)).rotateX(-50 * D * (float) Math.sin(Math.PI * u));
 			case "playbow", "pounce" -> { if (quad) { ar.rotateX(-55 * D * e); al.rotateX(-55 * D * e); } }
 			default -> {}
+		}
+		// (3.6e, the owner: "Leo's trident clips into his body when he waves" - it was the hand that holds it. Whoever carries something long greets, points and
+		//  slaps with the other hand; and where both arms are in it - a cheer, a dance - the one that's holding keeps low.)
+		if (!quad && !g.isEmpty()) {
+			boolean rh = false, lh = m.byRole.containsKey("harpoon");
+			for (String h : HELD) if (m.byRole.containsKey(h)) { rh = true; break; }
+			if (rh || lh) switch (g) {
+				case "wave", "point", "slap", "swat" -> {
+					if (rh && !lh) { al.set(ar.x, -ar.y, -ar.z, ar.w); ar.identity(); }
+					else if (rh) ar.set(new Quaternionf().slerp(ar, 0.35f));
+				}
+				default -> {
+					if (g.equals("cheer") || g.equals("spread") || g.equals("hug") || g.equals("weave") || g.startsWith("dance")) {
+						if (rh) ar.set(new Quaternionf().slerp(ar, 0.22f));
+						if (lh) al.set(new Quaternionf().slerp(al, 0.22f));
+					}
+				}
+			}
 		}
 		if (who.armr != null && !isIdentity(ar)) m.rot.put(who.armr, ar);
 		if (who.arml != null && !isIdentity(al)) m.rot.put(who.arml, al);
