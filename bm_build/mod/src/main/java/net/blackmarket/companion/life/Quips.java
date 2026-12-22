@@ -45,11 +45,33 @@ public final class Quips {
 		return names = m;
 	}
 
+	/** 3.5v, the owner: "Auto-respawn says 'be back in 2 minutes' even when the player has the 45 second respawn unlocked": every faint line
+	 *  names two minutes. With Queen Ava's Tide's Haste (phase201: bm.fret 1, 80 s; 2, 45 s), or in the vault (phase101: 45 s), it's put right on its way out */
+	public static Packet<?> vault(ServerPlayer p, Packet<?> packet) {
+		Component c = packet instanceof ClientboundSystemChatPacket s ? s.content() : packet instanceof ClientboundSetActionBarTextPacket a ? a.text() : null;
+		if (c == null || !p.level().getServer().isSameThread()) return packet;
+		String t = c.getString();
+		if (!t.contains("2 minutes") || !(t.contains("back") || t.contains("return") || t.contains("faint"))) return packet;
+		int haste = ChaosGem.score(p.level().getServer(), p, "bm.fret");
+		String secs = haste >= 2 || p.level().dimension().identifier().getPath().equals("gutter") ? "45 seconds" : haste == 1 ? "80 seconds" : null;
+		if (secs == null) return packet;
+		Component n = swap(c, secs);
+		return packet instanceof ClientboundSystemChatPacket s ? new ClientboundSystemChatPacket(n, s.overlay()) : new ClientboundSetActionBarTextPacket(n);
+	}
+
+	private static net.minecraft.network.chat.MutableComponent swap(Component c, String secs) {
+		var m = c.getContents() instanceof net.minecraft.network.chat.contents.PlainTextContents t ? Component.literal(t.text().replace("2 minutes", secs)) : net.minecraft.network.chat.MutableComponent.create(c.getContents());
+		m.setStyle(c.getStyle());
+		for (Component x : c.getSiblings()) m.append(swap(x, secs));
+		return m;
+	}
+
 	/** (from QuipMixin) true: said by the follower instead, so not sent */
 	public static boolean take(ServerPlayer p, Packet<?> packet) {
 		Component c = packet instanceof ClientboundSystemChatPacket s ? s.content() : packet instanceof ClientboundSetActionBarTextPacket a ? a.text() : null;
 		if (c == null || !Roster.ready() || p.level().getServer() == null || !p.level().getServer().isSameThread()) return false;
 		String t = c.getString();
+		if (t.contains("In the vault your follower is back on their feet")) return true;             // (said already: vault())
 		int i = t.indexOf(": ");
 		if (i < 2 || i > 28 || t.length() < i + 3 || !names().containsKey(t.substring(0, i))) return false;
 		if (!ServerPlayNetworking.canSend(p, BmPayload.ToClient.TYPE)) return false;

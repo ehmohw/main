@@ -198,7 +198,7 @@ public final class CrewHud {
 				boolean maxed = c.blv >= c.bmax;
 				// (3.5v, the owner: "ensure player's know the level bar ... is for bond levels, since they may get confused and think it
 				//  references attack strength": it says Bond, in a heart's pink; Queen Ava's honours, which ARE strength, a gold star)
-				String hon = c.hon >= 15 ? "✦Max " : c.hon > 0 ? "✦" + c.hon + " " : "", lvTxt = hon + "Bond " + c.blv;
+				String hon = c.hon > 0 ? "✦" + "I".repeat(Math.min(3, c.hon)) + " " : "", lvTxt = hon + "Bond " + c.blv;
 				int lvW = Math.round(f.width(lvTxt) * 0.75f);
 				int expW = Math.max(24, bw - lvW - 4);
 				// Minecraft-style segmented EXP bar

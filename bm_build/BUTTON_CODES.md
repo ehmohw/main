@@ -1,4 +1,4 @@
-# Button codes (`/trigger bm.act set N`) - v3.5u
+# Button codes (`/trigger bm.act set N`) - v3.5v
 
 Written by `buttons.py` at the end of every build (`python3 gen_dp.py --phase2`); for any build: `python3 buttons.py <BlackMarket_DP dir> <version>`. Edit only the **Notes** - they are kept as written.
 

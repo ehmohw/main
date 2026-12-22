@@ -19,3 +19,5 @@
 25 the 3D follower gallery as a real mod menu (3D Pokedex)
 26 more duo/trio dialogue for all sorts of pairs, combo or not; BOTH Gems with more followers
 27 owner's message cut off at "Make Ava's" - ask
+28 Ava's honours: 3 honours of ranks 1-3 (now 0-5 each?), shown better on menus; the actual buff percentages UNCHANGED; existing worlds' ranks carried over
+29 auto-respawn says "back in 2 minutes" even with the 45-second respawn unlocked

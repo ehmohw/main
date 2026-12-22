@@ -524,8 +524,8 @@ public class BmDialogScreen extends MultiButtonDialogScreen {
 		if (c.blv() >= 0) {
 			boolean maxed = c.blv() >= c.bmax();
 			if (c.hon() > 0) {                                                       // (Queen Ava's honours: how strong she's made them)
-				String ho = c.hon() >= 15 ? "Champion" : c.hon() + " / 15";
-				g.text(f, Component.literal("✦ Honour"), x, y, 0xFFFFD040, true);
+				String ho = c.hon() >= 3 ? "Rank III: Champion" : "Rank " + "I".repeat(c.hon()) + " of III";
+				g.text(f, Component.literal("✦"), x, y, 0xFFFFD040, true);
 				g.text(f, Component.literal(ho), x + w - f.width(ho), y, 0xFFFFE9A0, true);
 				y += 11;
 			}

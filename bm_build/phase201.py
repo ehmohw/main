@@ -181,7 +181,7 @@ def generate(G):
     B_ = lambda lbl, code, w=200, tip=None: P28.btn(lbl, code, tooltip=tip, width=w)
     lst = P28.multi([T("QUEEN AVA'S HONOURS", AVA_C, bold=True), T('  ·  the Tide Font', 'gray')],
                     [P28.body([T('"Those who stand by my family will be honoured by it. Who comes before me?"', '#bfe8ff', italic=True)], 320),
-                     P28.body([T('Each follower with you can be honoured: Vitality, Bulwark and Might, five ranks each - for good, '
+                     P28.body([T('Each follower with you can be honoured: Vitality, Bulwark and Might together, in three ranks - for good, '
                                  'everywhere you call them, heists too.', 'gray')], 320),
                      P28.body([T("The Tide's Haste ", '#9af0d8', bold=True), T('$(sr)/2', 'white'),
                                T('   every follower you call: a faint rests 80 s, then 45 s', 'dark_gray'),
@@ -192,7 +192,11 @@ def generate(G):
     fn('p201/list_dlg', [f'$dialog show @s {P28.inline(lst)}'])
 
     # ---------------------------------------------------------------- a follower's page: three honours, five ranks
-    pips = {L: '●' * L + '○' * (5 - L) for L in range(6)}
+    # (3.5v, the owner: "Fix the Honors so it's 3 ranks of 1-3 and shows better on menus. the actual buff percentages themselves shouldn't
+    #  change": the five steps underneath are the same - a rank lifts them to 2, 4 and 5 - and the page shows the ranks and what they come to)
+    def got(k, L):
+        r = 0 if L < 2 else 1 if L < 4 else 2 if L < 5 else 3
+        return '●' * r + '○' * (3 - r) + '  ' + ('nothing yet' if L == 0 else {'v': f'+{20 * L}% health', 'b': f'+{3 * L} armour, +{L} toughness', 'm': f'+{15 * L}% damage, special attacks too'}[k])
     def price_txt(w, k, L):
         if L >= 5: return 'at its height'
         t = f'{PEARLS[L]} Royal Pearls' + (f' + {DREAD[L]} Dread Token{"s" if DREAD[L] > 1 else ""}' if DREAD[L] else '')
@@ -204,12 +208,12 @@ def generate(G):
                 (' + any Elemental Gem (Water, Rock or Fire)' if gem else ''))
     page = P28.multi([T("QUEEN AVA'S HONOURS", AVA_C, bold=True), T('  ·  ', 'gray'), '@@RAW:r_nm@@'],
                      [P28.body([T('Honour ', AVA_C, bold=True), T('$(hp)', 'white'), T('   Vitality, Bulwark and Might together', 'dark_gray')], 320)] +
-                     [P28.body([T(s_nm + ' ', s_col, bold=True), T(f'$({k}p)', 'white'), T(f'   {desc}', 'dark_gray')], 320) for k, s_nm, s_col, desc in STATS] +
+                     [P28.body([T(s_nm + ' ', s_col, bold=True), T(f'$({k}p)', 'white')], 320) for k, s_nm, s_col, desc in STATS] +
                      [P28.body([T('Next rank: ', AVA_C), T('$(hc)', 'white')], 320),          # (3.0p: the price here - in the button's label it scrolled)
                       P28.body([T('You have ', 'gray'), T('$(rp)', PEARL_C, bold=True), T(' Royal Pearls and ', 'gray'), T('$(dt)', '#b0102a', bold=True),
                                 T(' Dread Tokens.', 'gray')], 320)],
                      [B_([T('Honour +1', AVA_C, bold=True)], MENU + 11, w=260,
-                         tip=T('$(hc). One Honour, three ranks: each raises Vitality, Bulwark and Might together (II, IV, then V).', 'gray'))] +
+                         tip=T('$(hc). One Honour, three ranks: each raises Vitality, Bulwark and Might together.', 'gray'))] +
                      [B_(T('« Her honours', 'gray'), MENU + 9, w=260)], columns=1)
     fn('p201/page_dlg', [f'$dialog show @s {P28.inline(page)}'])
     fn('p201/page', [f'scoreboard players set @s bm.menu {MENU}', 'function bm:p177/wallet',
@@ -223,7 +227,7 @@ def generate(G):
         for k, *_r in STATS:
             lines += [f'scoreboard players operation #hl bm.rng = @s {obj(w)}', f'scoreboard players operation #hl bm.rng /= #{UNIT[k]} bm.rng' if UNIT[k] > 1 else 'scoreboard players add #hl bm.rng 0',
                       'scoreboard players operation #hl bm.rng %= #10 bm.rng']
-            lines += [f'execute if score #hl bm.rng matches {L} run data modify storage bm:ui hn.{k}p set value "{pips[L]}"' for L in range(6)]
+            lines += [f'execute if score #hl bm.rng matches {L} run data modify storage bm:ui hn.{k}p set value "{got(k, L)}"' for L in range(6)]
             lines += [f'execute if score #hl bm.rng matches {L} run data modify storage bm:ui hn.{k}c set value "{price_txt(w, k, L)}"' for L in range(6)]
         lines += ['scoreboard players set #hr bm.rng 9'] + [l for k, *_r in STATS for l in (
             f'scoreboard players operation #hl bm.rng = @s {obj(w)}', f'scoreboard players operation #hl bm.rng /= #{UNIT[k]} bm.rng' if UNIT[k] > 1 else 'scoreboard players add #hl bm.rng 0',
@@ -277,7 +281,7 @@ def generate(G):
                     f'scoreboard players operation @s {o} = #hk bm.rng', f'function bm:p205/check/{w}',
                     'playsound minecraft:block.beacon.power_select player @s ~ ~ ~ 0.8 1.2', 'particle minecraft:end_rod ~ ~1.2 ~ 0.4 0.6 0.4 0.03 20',
                     tellraw('@s', P + [T(f'Honour {"I II III".split()[r - 1]}', AVA_C, bold=True), T(' for ', 'gray'), T(nm, col, bold=True),
-                                       T(f' - Vitality, Bulwark and Might {"I II III IV V".split()[to - 1]}. Queen Ava touches the Font, and it is done.', 'gray')])]
+                                       T(f': +{20 * to}% health, +{3 * to} armour, +{15 * to}% damage. Queen Ava touches the Font, and it is done.', 'gray')])]
             fn(f'p201/pay/{w}{r}', pay)
 
     # ---------------------------------------------------------------- the Tide's Haste (Swift Return, from Vesper's old Ledger)

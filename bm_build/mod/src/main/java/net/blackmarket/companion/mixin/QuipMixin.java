@@ -18,4 +18,10 @@ public class QuipMixin {
 	private void bm$quip(Packet<?> packet, io.netty.channel.ChannelFutureListener after, CallbackInfo ci) {
 		if ((Object) this instanceof ServerGamePacketListenerImpl g && Quips.take(g.player, packet)) ci.cancel();
 	}
+
+	/** 3.5v: in the vault a follower's back in 45 seconds, and the line that says so has to agree (life/Quips.vault) */
+	@org.spongepowered.asm.mixin.injection.ModifyVariable(method = "send(Lnet/minecraft/network/protocol/Packet;Lio/netty/channel/ChannelFutureListener;)V", at = @At("HEAD"), argsOnly = true)
+	private Packet<?> bm$vault(Packet<?> packet) {
+		return (Object) this instanceof ServerGamePacketListenerImpl g ? Quips.vault(g.player, packet) : packet;
+	}
 }

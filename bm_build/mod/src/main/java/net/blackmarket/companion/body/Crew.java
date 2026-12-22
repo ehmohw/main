@@ -155,8 +155,8 @@ public final class Crew {
 				var memo = net.blackmarket.companion.life.Bonds.peek(p.getUUID(), bkey);
 				{                                                          // (3.5v: every follower has a bond)
 					int pts = memo == null ? 0 : memo.pts;
-					int hn = score(s, p, "bm.hn_" + i.key());                 // (Queen Ava's honours: three ranks of 0-5, one digit each)
-					if (hn != Integer.MIN_VALUE) { int d = Math.floorMod(hn, 1000); t.putInt("hon", d / 100 + d / 10 % 10 + d % 10); }
+					int hn = score(s, p, "bm.hn_" + i.key());                 // (Queen Ava's honour, ranks I-III: underneath, three digits of 0-5 it lifts together, to 2, 4 and 5 - phase201)
+					if (hn != Integer.MIN_VALUE) { int d = Math.floorMod(hn, 1000); int lo = Math.min(d / 100, Math.min(d / 10 % 10, d % 10)); t.putInt("hon", lo >= 5 ? 3 : lo >= 4 ? 2 : lo >= 2 ? 1 : 0); }
 					t.putInt("blv", net.blackmarket.companion.life.Roster.bondLevel(pts));
 					t.putInt("bmax", net.blackmarket.companion.life.Roster.bondMaxLevel());
 					t.putFloat("bpr", net.blackmarket.companion.life.Roster.bondProgress(pts));
