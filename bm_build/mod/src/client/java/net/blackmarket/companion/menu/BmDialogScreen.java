@@ -521,6 +521,24 @@ public class BmDialogScreen extends MultiButtonDialogScreen {
 			Pixel.rect(g, x + 1, y + 1, x + 1 + Math.round((w - 2) * c.ch() / 100f), y + 3, c.ch() >= 100 ? 0xFFFFE070 : Pixel.lift(c.col(), 0.3) | 0xFF000000);
 			y += 7;
 		}
+		if (c.blv() >= 0) {
+			boolean maxed = c.blv() >= c.bmax();
+			String lv = "Bond Lv." + c.blv();
+			String xp = maxed ? "MAX" : (c.bpts() + "/" + c.bnxt());
+			g.text(f, Component.literal(lv), x, y, maxed ? 0xFFFFE066 : 0xFF80FF20, true);
+			g.text(f, Component.literal(xp), x + w - f.width(xp), y, 0xFFD0E8D0, true);
+			y += 10;
+			Pixel.rect(g, x, y, x + w, y + 5, 0xFF0C140C);
+			Pixel.rect(g, x + 1, y + 1, x + w - 1, y + 4, 0xFF1E2D1E);
+			int iw = w - 2;
+			int fw = Math.round(iw * Math.max(0f, Math.min(1f, c.bpr())));
+			if (fw > 0) {
+				Pixel.rect(g, x + 1, y + 1, x + 1 + fw, y + 4, maxed ? 0xFFFFCA38 : 0xFF66E820);
+				Pixel.rect(g, x + 1, y + 1, x + 1 + fw, y + 2, maxed ? 0xFFFFF090 : 0xFFB8FF78);
+			}
+			for (int s = 1; s < 5; s++) Pixel.rect(g, x + 1 + (iw * s) / 5, y + 1, x + 2 + (iw * s) / 5, y + 4, 0x55000000);
+			y += 8;
+		}
 		int st = Math.max(0, Math.min(3, c.st()));
 		g.text(f, Component.literal(CrewHud.STATE[st] + " " + (c.ord() ? "On your order" : STATE_NAME[st])), x, y, c.ord() ? 0xFFFF7A5A : CrewHud.STATE_COL[st], true);
 		y += 10;

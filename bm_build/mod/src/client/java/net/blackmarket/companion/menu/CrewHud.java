@@ -28,7 +28,8 @@ import java.util.Properties;
 public final class CrewHud {
 	private CrewHud() {}
 
-	record F(String key, String name, int col, float hp, float max, int st, int mode, int sp, boolean sg, int ch, boolean ord, BmMenus.Who face, int id) {}
+	record F(String key, String name, int col, float hp, float max, int st, int mode, int sp, boolean sg, int ch, boolean ord, BmMenus.Who face, int id,
+		int blv, int bmax, float bpr, int bpts, int bnxt) {}
 
 	static List<F> crew = List.of();
 	static int focus = -1, rally = -1;
@@ -42,7 +43,8 @@ public final class CrewHud {
 			int col = c.getIntOr("col", 0xFFFFFF);
 			out.add(new F(key, c.getStringOr("name", "?"), col, c.getFloatOr("hp", 0), Math.max(1, c.getFloatOr("max", 1)),
 				c.getIntOr("st", 0), c.getIntOr("mode", 0), c.contains("sp") ? c.getIntOr("sp", 0) : -1, c.getBooleanOr("sg", false),
-				c.contains("ch") ? c.getIntOr("ch", 0) : -1, c.getBooleanOr("ord", false), new BmMenus.Who(key, col), c.getIntOr("id", -1)));
+				c.contains("ch") ? c.getIntOr("ch", 0) : -1, c.getBooleanOr("ord", false), new BmMenus.Who(key, col), c.getIntOr("id", -1),
+				c.contains("blv") ? c.getIntOr("blv", 0) : -1, c.getIntOr("bmax", 6), c.getFloatOr("bpr", 0f), c.getIntOr("bpts", 0), c.getIntOr("bnxt", 30)));
 		}
 		crew = out;
 		focus = t.contains("foc") ? t.getIntOr("foc", 0) : -1;
@@ -118,7 +120,7 @@ public final class CrewHud {
 		render(g, crew, focus, rally, xy[0], xy[1]);
 	}
 
-	static final int ROW_H = 22, W = 118, MARGIN = 4;
+	static final int ROW_H = 29, W = 130, MARGIN = 4;
 
 	static List<String> heads(int focus, int rally) {
 		List<String> heads = new ArrayList<>();
@@ -153,19 +155,22 @@ public final class CrewHud {
 			g.text(f, Component.literal(s), x + 4, y + 2, 0xFFFFE08A, true);
 			y += 13;
 		}
-		Pixel.rect(g, x, y, x + w, y + rows * rowH + 2, 0x70000000);
+		Pixel.rect(g, x, y, x + w, y + rows * rowH + 2, 0x78000000);
 		for (int i = 0; i < rows; i++) {
-			F c = list.get(i);			int ry = y + 1 + i * rowH;
-			// (head)
+			F c = list.get(i);
+			int ry = y + 1 + i * rowH;
+			// (subtle row separator)
+			if (i > 0) Pixel.rect(g, x + 2, ry - 1, x + w - 2, ry, 0x26FFFFFF);
+			// (head — 22x22 framed portrait centered vertically in the 29px row)
 			int hb = c.ord ? 0xFFFF5A3A : c.st == 3 ? 0xFFB0503A : 0xFF000000;
-			Pixel.rect(g, x + 2, ry + 1, x + 22, ry + 21, hb);
-			Pixel.rect(g, x + 3, ry + 2, x + 21, ry + 20, 0xFF3A2A1E);
-			var pose = g.pose(); pose.pushMatrix(); pose.translate(x + 3, ry + 2); pose.scale(18 / 32f, 18 / 32f);
+			Pixel.rect(g, x + 2, ry + 3, x + 24, ry + 25, hb);
+			Pixel.rect(g, x + 3, ry + 4, x + 23, ry + 24, 0xFF3A2A1E);
+			var pose = g.pose(); pose.pushMatrix(); pose.translate(x + 3, ry + 4); pose.scale(20 / 32f, 20 / 32f);
 			g.blit(GuiPipeline.TEXTURED, c.face.head(), 0, 0, 0, 0, 32, 32, 32, 32);
 			pose.popMatrix();
 			// (name, state, mode, special)
-			int tx = x + 25;
-			int nameW = w - 27 - 30;
+			int tx = x + 27;
+			int nameW = w - 29 - 30;
 			g.text(f, Component.literal(f.plainSubstrByWidth(c.name, nameW)), tx, ry + 2, 0xFF000000 | c.col, true);
 			int ix = x + w - 30;
 			g.text(f, Component.literal(STATE[Math.max(0, Math.min(3, c.st))]), ix, ry + 2, c.ord ? 0xFFFF5A3A : STATE_COL[Math.max(0, Math.min(3, c.st))], true);
@@ -175,17 +180,48 @@ public final class CrewHud {
 				else if (c.sp == 0) g.text(f, Component.literal("✦"), ix + 19, ry + 2, 0xFFFFD040, true);
 				else g.text(f, Component.literal("✧"), ix + 19, ry + 2, 0xFF707070, true);
 			}
-			// (health)
-			int bx = tx, bw = w - 27 - 3, by = ry + 12;
+			// (health bar)
+			int bx = tx, bw = w - 27 - 4, by = ry + 12;
 			float k = Math.max(0, Math.min(1, c.hp / c.max));
 			Pixel.rect(g, bx, by, bx + bw, by + 4, 0xFF1A1A1A);
 			int hc = k < 0.3f ? 0xFFE04030 : 0xFF000000 | Pixel.mul(c.col, 0.95);
 			Pixel.rect(g, bx, by, bx + Math.round(bw * k), by + 4, hc);
 			Pixel.rect(g, bx, by, bx + Math.round(bw * k), by + 1, 0xFF000000 | Pixel.lift(c.col, 0.4));
-			// (a charge, under it)
+			// (charge bar, if present — e.g. Emma's Ethereal/Wraithfire meter)
 			if (c.ch >= 0) {
 				Pixel.rect(g, bx, by + 5, bx + bw, by + 7, 0xFF101018);
 				Pixel.rect(g, bx, by + 5, bx + bw * Math.min(100, c.ch) / 100, by + 7, c.ch >= 100 ? 0xFFFFFFFF : 0xFF5AE0FF);
+			}
+			// (bond EXP bar + numerical level under health/charge)
+			if (c.blv >= 0) {
+				int ey = (c.ch >= 0) ? (ry + 21) : (ry + 19);
+				boolean maxed = c.blv >= c.bmax;
+				String lvTxt = "Lv." + c.blv;
+				int lvW = Math.round(f.width(lvTxt) * 0.75f);
+				int expW = Math.max(24, bw - lvW - 4);
+				// Minecraft-style segmented EXP bar
+				Pixel.rect(g, bx, ey, bx + expW, ey + 5, 0xFF0C140C);
+				Pixel.rect(g, bx + 1, ey + 1, bx + expW - 1, ey + 4, 0xFF1E2D1E);
+				int innerW = expW - 2;
+				int fillW = Math.round(innerW * Math.max(0f, Math.min(1f, c.bpr)));
+				int fillCol = maxed ? 0xFFFFCA38 : 0xFF66E820;
+				int hiCol = maxed ? 0xFFFFF090 : 0xFFB8FF78;
+				if (fillW > 0) {
+					Pixel.rect(g, bx + 1, ey + 1, bx + 1 + fillW, ey + 4, fillCol);
+					Pixel.rect(g, bx + 1, ey + 1, bx + 1 + fillW, ey + 2, hiCol);
+				}
+				// Subtle segment ticks (every 20%)
+				for (int s = 1; s < 5; s++) {
+					int sx = bx + 1 + (innerW * s) / 5;
+					Pixel.rect(g, sx, ey + 1, sx + 1, ey + 4, 0x55000000);
+				}
+				// Crisp numerical Bond Level readout beside the bar
+				int lvCol = maxed ? 0xFFFFE066 : 0xFF80FF20;
+				pose.pushMatrix();
+				pose.translate(bx + bw - lvW, ey);
+				pose.scale(0.75f, 0.75f);
+				g.text(f, Component.literal(lvTxt), 0, 0, lvCol, true);
+				pose.popMatrix();
 			}
 		}
 		if (list.size() > rows) g.text(f, Component.literal("+" + (list.size() - rows) + " more"), x + 4, y + rows * rowH + 4, 0xFFB0B0B0, true);

@@ -48,11 +48,15 @@ public class CrewHudEditor extends Screen {
 		if (!CrewHud.crew.isEmpty() && System.currentTimeMillis() - CrewHud.at < 3000) return CrewHud.crew;
 		List<CrewHud.F> out = new ArrayList<>();
 		String[][] sample = {{"Emma", "0", "0"}, {"Leo", "2", "1"}, {"Celi", "1", "0"}};
+		int[] sampleLv = { 4, 2, 6 };
+		float[] samplePr = { 0.65f, 0.40f, 1.0f };
 		for (String[] s : sample) {
 			BmMenus.Who w = BmMenus.follower(s[0]);
 			int col = w != null ? w.color() : 0xCCCCCC;
-			out.add(new CrewHud.F(w != null ? w.key() : "", s[0], col, 15 + out.size() * 4, 20, Integer.parseInt(s[1]), Integer.parseInt(s[2]),
-				out.size() == 0 ? 0 : 12, false, out.size() == 0 ? 60 : -1, false, w != null ? w : new BmMenus.Who("", col), -1));
+			int idx = out.size();
+			out.add(new CrewHud.F(w != null ? w.key() : "", s[0], col, 15 + idx * 4, 20, Integer.parseInt(s[1]), Integer.parseInt(s[2]),
+				idx == 0 ? 0 : 12, false, idx == 0 ? 60 : -1, false, w != null ? w : new BmMenus.Who("", col), -1,
+				sampleLv[idx], 6, samplePr[idx], sampleLv[idx] * 150, (sampleLv[idx] + 1) * 200));
 		}
 		return out;
 	}

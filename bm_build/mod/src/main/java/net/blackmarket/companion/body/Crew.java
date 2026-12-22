@@ -150,6 +150,16 @@ public final class Crew {
 					if (v != Integer.MIN_VALUE) { t.putInt("ch", Math.max(0, Math.min(100, v))); break; }
 				}
 				if (foc != null && f.getTarget() != null && f.getTarget().getUUID().equals(foc.who())) t.putBoolean("ord", true);
+				net.blackmarket.companion.life.Roster.F rf = net.blackmarket.companion.life.Roster.of(f);
+				if (rf != null) {
+					var memo = net.blackmarket.companion.life.Bonds.peek(p.getUUID(), rf.key);
+					int pts = memo == null ? 0 : memo.pts;
+					t.putInt("blv", net.blackmarket.companion.life.Roster.bondLevel(pts));
+					t.putInt("bmax", net.blackmarket.companion.life.Roster.bondMaxLevel());
+					t.putFloat("bpr", net.blackmarket.companion.life.Roster.bondProgress(pts));
+					t.putInt("bpts", pts);
+					t.putInt("bnxt", net.blackmarket.companion.life.Roster.bondNext(pts));
+				}
 				list.add(t);
 			}
 			CompoundTag msg = new CompoundTag();

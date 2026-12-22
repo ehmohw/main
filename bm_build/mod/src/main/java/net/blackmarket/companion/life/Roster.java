@@ -90,6 +90,20 @@ public final class Roster {
 		return l;
 	}
 
+	public static float bondProgress(int pts) {
+		int l = bondLevel(pts);
+		if (l + 1 >= bondAt.length) return 1.0f;
+		int lo = bondAt[l], hi = bondAt[l + 1];
+		return hi <= lo ? 1.0f : Math.max(0f, Math.min(1f, (float) (pts - lo) / (hi - lo)));
+	}
+
+	public static int bondNext(int pts) {
+		int l = bondLevel(pts);
+		return (l + 1 >= bondAt.length) ? bondAt[l] : bondAt[l + 1];
+	}
+
+	public static int bondMaxLevel() { return Math.max(0, bondAt.length - 1); }
+
 	public static void load(MinecraftServer s) {
 		BY_KEY.clear(); BY_HOST.clear(); SCENES.clear(); forClient = "";
 		var res = s.getResourceManager().getResource(Identifier.fromNamespaceAndPath("bm", "life/roster.json"));
