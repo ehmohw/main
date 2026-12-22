@@ -1,0 +1,225 @@
+# 3.6: WHAT EACH OF THEM KEEPS. (life/Rooms.) @follower, then item: Name ~ what's written on it. Cheap things only: it's the name that matters.
+@emma
+book: Best Book, Do Not Bend ~ The corners are folded. All of them.
+feather: Bookmark No. 1 ~ She's lost numbers 2 to 9.
+paper: Map of the Room ~ There's an arrow. It says: ME.
+cookie: Emergency Biscuit ~ It's been an emergency twice today.
+string: Hair Ribbon (Spare) ~ Slightly singed.
+sweet_berries: Berries for a Horse ~ She hasn't got a horse yet.
+@celi
+arrow: Lucky Arrow ~ It missed. That's why it's lucky.
+flint: Something Sharp ~ Label says: MINE.
+leather: Spear Grip, Worn Out ~ Her hand's still in it.
+snowball: Snowball for Leo ~ She's saving it.
+paper: List of People I'd Fight ~ Most of the names are crossed out. One's been added back.
+rabbit_foot: Rabbit's Foot ~ She doesn't believe in luck. Don't touch it.
+@leo
+flint_and_steel: Lamp Lighter ~ Cleaned daily.
+iron_nugget: Spare Buckle ~ Labelled. Of course.
+paper: Watch Rota ~ Every name on it is his.
+string: Mending Thread ~ Blue, to match.
+bread: Emma's Lunch ~ In case she forgets hers.
+stick: Practice Sword ~ Notched all down one side.
+@cecil
+glass_bottle: Potion? ~ The question mark's part of the label.
+glowstone_dust: Pocket Sparkle ~ For exits.
+paper: IOU ~ To himself. He hasn't paid.
+rotten_flesh: Sandwich (Old) ~ How old? He's a wizard, not a historian.
+stick: Backup Staff ~ It's a stick.
+clock: Watch That Runs Backwards ~ It doesn't. He's holding it wrong.
+@kw
+glass_bottle: Somebody's Sigh ~ He won't say whose. He's kept it very carefully.
+lightning_rod: A Souvenir ~ Still warm.
+paper: Things They're Ashamed Of ~ It's blank. He tore the rest out.
+poppy: A Flower. Why? ~ He was given it. He's been looking into it.
+black_dye: A Little Dark ~ For when it gets too cheerful.
+name_tag: "KillerWatt" ~ He didn't choose it. He kept it, though.
+@demo
+bread: Half a Loaf ~ The other half's yours. It always was.
+wheat_seeds: Seed for Spring ~ Counted twice.
+paper: A Speech, Crossed Out ~ What's left says: "Eat first."
+bowl: Bowl, Mended ~ Three times.
+leather: Work Gloves ~ Shaped like his hands.
+charcoal: Pencil ~ For the next speech.
+@apo
+gold_nugget: A Single Gold Coin ~ He remembers the rest of them fondly.
+glass_bottle: Scale Polish (Evening) ~ There's a morning one as well.
+paper: Compliments Received ~ Volume One.
+yellow_dye: Gold Paint ~ Royal touch-ups.
+clock: Clock, For Being Late By ~ An entrance has to be waited for.
+snowball: A Horrid Cold Thing ~ Evidence.
+@pearl
+gold_nugget: First Coin I Ever Made ~ It's chocolate. He knows.
+paper: Receipt ~ For another receipt.
+name_tag: Price Tag ~ "ASK ME."
+cod: Lunch Meeting ~ He's the only one invited.
+glass_bottle: Snake Oil ~ Not Apophiss's. Don't ask.
+ink_sac: Bow Tie Dye ~ Black. It's always black.
+@tul
+spyglass: The Good Glass ~ He hasn't an eye to put to it. He manages.
+stick: Spare Leg ~ Tuesdays.
+paper: Letter, Never Sent ~ The ink ran.
+salmon: Supper ~ It's looking at you.
+bone: ...Don't Ask ~ It's his.
+glass_bottle: Empty Bottle ~ It wasn't when he got it.
+@omega
+candle: A Candle, Never Lit ~ He's saving it for company.
+paper: A Page of Names ~ He says them over, some nights.
+white_tulip: Pressed Flower ~ It hasn't faded. Neither has he.
+glass_bottle: Quiet ~ Hold it up to your ear.
+gold_nugget: A Bit of a Crown ~ The only bit that he liked.
+feather: Quill ~ It writes, if nobody watches.
+@fishy
+glass: Best Monocle ~ It's a bit of the bowl.
+paper: Letter to the Editor ~ Subject: GULLS.
+kelp: Salad ~ Dressed for dinner. As is he.
+gravel: Pebble Collection ~ This is Gerald. And that's Lady Smooth.
+nautilus_shell: Dining Room ~ Seats one.
+glass_bottle: Spare Water ~ Vintage: Tuesday.
+@dennis
+iron_nugget: Bag of Bolts ~ There's one missing. He knows which.
+paper: Blueprints ~ Of a bigger drawer to keep the blueprints in.
+bread: Butty ~ Structurally sound.
+redstone: That Red Stuff ~ Do NOT lick.
+flint: Best Chisel ~ Nobody's to borrow it. Nobody's to ASK.
+gunpowder: Sneezing Powder ~ It isn't sneezing powder.
+@pistachio
+feather: Second-Best Duster ~ The best one's in use.
+candle: Night Candle ~ For anybody who can't sleep.
+paper: Guest List ~ It's only you. It's underlined.
+string: Apron Strings ~ Ironed.
+glass_bottle: Polish ~ Lemon.
+brick: A Loose Brick ~ It looked lonely, so he dusted it.
+@ashur
+cobblestone: My Rock ~ MINE. HANDS OFF. This means YOU.
+charcoal: Drawing Thing ~ It's nearly all gone. The wall isn't.
+paper: Drawing of a Dragon ~ It's got nine legs. That's how you can tell.
+magma_cream: Bouncy Thing ~ Don't throw it at people. (Throw it at people.)
+stick: Sword!!! ~ It killed a hundred monsters. It killed a bush.
+gravel: Volcano Bits ~ Some assembly.
+@chef
+wheat: Secret Ingredient ~ It is wheat. TELL NO ONE.
+bowl: Tasting Bowl ~ Licked clean, professionally.
+paper: RECIPE!!! ~ Step one: SHOUT.
+charcoal: First Soufflé ~ He keeps it to stay humble.
+carrot: Understudy ~ In case the other carrot is sick.
+egg: This One Is a Friend ~ NOT for cooking.
+@neighbor
+stick: Drumstick ~ Its twin's in the piano.
+paper: Half a Song ~ The other half's about you.
+string: Low E ~ It snapped on the best note.
+name_tag: Hello, My Name Is ~ "NEIGHBOR!"
+goat_horn: Doorbell ~ For other people's doors.
+apple: Welcome Basket (1 of 1) ~ He's going round everybody.
+@ava
+candle: One for the Window ~ So you can find your way back.
+string: Knitting ~ It might be a sock. She's hopeful.
+paper: Good Things Today ~ You're on it.
+bread: End of the Loaf ~ She likes the end.
+pink_tulip: From the Path ~ It was going to be trodden on.
+clay_ball: A Little Clay Dog ~ Or a cow. It's got a kind face.
+@pearlq
+paper: Treaty, Unsigned ~ There's a doodle of a ship on it.
+gold_nugget: Doubloon ~ Won fair and square, if you don't look too hard.
+leather: Eyepatch ~ Both eyes work. It's for morale.
+compass: Compass ~ It points away from meetings.
+string: Bit of Rigging ~ From her first ship. She never says which.
+paper: Laws I'd Rather Not ~ It's most of them.
+@bloo
+moss_block: Good Moss ~ Slept on. Broken in.
+sweet_berries: Winter Berries ~ It's summer. You never know.
+feather: Somebody's Feather ~ They'll want it back.
+stick: Teeth Stick ~ Please don't use this stick.
+stone: Warm Stone ~ He's been lying on it for you.
+honeycomb: Sorry, Bees ~ He did say sorry.
+@bender
+stick: The Stick ~ (it's THE stick)
+leather_boots: A Boot ~ (it's not from here)
+leather_boots: Another Boot ~ (it doesn't match. He knows. He LIKES it.)
+bone: Tuesday's Bone ~ (chewed until about Friday)
+rabbit_hide: Flat Friend ~ (it used to squeak)
+clay_ball: Slobbery Ball ~ (it's clay. It didn't use to be.)
+@bones
+bone: A Tooth ~ (his. He's got plenty.)
+cod: Half a Fish ~ (saved for you)
+kelp: Nice Weed ~ (he sleeps with it over his nose)
+prismarine_shard: A Bit of Home ~ (green, when you turn it)
+paper: Soggy Drawing ~ (a big shark and a small you)
+leather: Chewed Strap ~ (from when he was small enough for one)
+@capshun
+paper: The Ending ~ "Do not read this first," wrote the narrator, knowing you would.
+ink_sac: Spare Commas ~ "Handy, plentiful, and, occasionally, needed."
+feather: The Good Quill ~ "It only does endings."
+paper: Deleted Scene ~ "You were in it. You were marvellous."
+book: Blurb ~ "'Gripping!' said the narrator, of himself."
+name_tag: "Main Character" ~ "He was saving this for you."
+@kettle
+paper: My Cousin ~ His name's Paper!
+white_dye: Spare Me ~ In case I rip!
+red_dye: The RED One ~ It's the BEST one!
+slime_ball: A Friend ~ He doesn't talk. He's a GOOD LISTENER.
+cookie: Treasure!!! ~ I took ONE bite! It's STILL treasure!
+stick: Magic Wand ~ Say "ta-da"!
+@henry
+cod: A Fish. His. ~ (he has counted the bones)
+string: Evidence ~ (he wasn't playing with it. He was INVESTIGATING.)
+feather: The One That Got Away ~ (some of it)
+rabbit_hide: Best Cushion ~ (nobody's to sit on it. Nobody's to MENTION it.)
+glass_bottle: Thing for the Edge of the Shelf ~ (any minute now)
+paper: Complaint ~ (a single, inky paw)
+@nia
+string: String! ~ (String! String! STRING!)
+gold_nugget: Old Bell ~ (it doesn't jingle any more. It's retired.)
+feather: Dangly ~ (she's killed it nine times)
+white_dye: Fluff ~ (it's her own)
+cod: Fish for Later ~ (it's later)
+stick: A Whole TREE ~ (she carried it all the way home)
+@lightbringer
+torch: A Small Relation ~ She writes to it.
+sunflower: An Admirer ~ It never looks at anybody else.
+glass_bottle: Four in the Afternoon ~ The good part, with the long shadows.
+yellow_dye: A Bit of June ~ For February.
+paper: Letter to the Moon ~ They only ever meet in passing.
+candle: Someone Else's Turn ~ For when she's tired.
+@sovereign
+poppy: A FLOWER ~ HE HAS NOT CRUSHED IT.
+paper: LIST OF THINGS I HAVE NOT BROKEN ~ IT IS GETTING LONGER.
+iron_nugget: A PIECE OF THE OLD CHAIN ~ TO REMEMBER THAT IT IS OFF.
+string: A FRIENDSHIP BRACELET ~ IT DOES NOT FIT. HE KEEPS IT.
+bowl: TEA THINGS ~ FOR GUESTS. HE IS READY FOR GUESTS.
+candle: SMALL LIGHT ~ HE BLOWS IT OUT VERY, VERY SOFTLY.
+@glitch
+paper: "R34DM3.TXT" ~ "N0B0DY D1D."
+redstone: "SP4R3 P1X3LS" ~ "R3D 0N3S 0NLY."
+ender_pearl: "UND0" ~ "0N3 US3 L3FT."
+name_tag: "NEW 1T3M (2)" ~ "WH4T H4PP3N3D T0 (1)?"
+cookie: "4CC3PT 4LL C00K13S" ~ "H3 D1D."
+paper: "KN0WN 1SSU3S" ~ "M3. 1T'S JUST M3."
+@gdoodle
+gold_nugget: A Wing Feather, Moulted ~ (worth more than you are. Honk.)
+sunflower: Something Nearly as Golden ~ (NEARLY)
+paper: Portrait (Good Side) ~ (they're all the good side)
+bread: Tribute ~ (she doesn't eat bread. There's a bite out of it.)
+glass_bottle: Beak Lacquer ~ (it's what the best geese use)
+feather: Lesser Feather ~ (left by a pigeon. She's keeping it for the trial.)
+@gem
+pink_dye: <3 ~ (a little pot of pink, with a thumbprint in it)
+paper: :D ~ (it's you! It's got your hair JUST right!)
+blue_dye: ^-^ ~ (this one's for skies)
+white_dye: . . . ~ (this one's for snow, and for starting again)
+paper: ? ~ (it's a drawing of a drawing of a drawing)
+amethyst_shard: * ~ (a chip of itself. It wanted you to have some.)
+@keeper
+string: Your Thread ~ It's got a knot in it for every time you came home.
+white_wool: The Unfinished Bit ~ There's always an unfinished bit.
+paper: Pattern ~ It's all of you, seen from above.
+red_dye: The Red That Runs ~ She's told it. It won't listen.
+shears: Shears (Locked Away) ~ For emergencies. There's never been one.
+iron_nugget: Best Needle ~ It's been through a lot. That's the job.
+@vexis
+paper: My Opinions ~ 1. I like toast. 2. I like having a list.
+dandelion: Flower, Chosen Personally ~ Out of nine. It took an hour.
+name_tag: "ME" ~ It just says that.
+stone: A Stone I Liked ~ It has no function. None! None at all!
+cookie: Biscuit, Second Kind ~ The first kind was also nice.
+redstone_torch: Old Uplink ~ Unplugged. Kept unplugged.

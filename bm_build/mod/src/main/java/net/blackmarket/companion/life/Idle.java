@@ -210,7 +210,7 @@ final class Idle {
 		return best;
 	}
 
-	private static void settleOnBed(ServerLevel level, Life.S st, BlockState bs) {
+	static void settleOnBed(ServerLevel level, Life.S st, BlockState bs) {
 		Direction head = bs.getValue(BedBlock.FACING), foot = head.getOpposite();
 		boolean flat = st.r.kind.equals("biped") || st.r.kind.equals("robe");
 		// (3.5t: flat on its back, the body is centred on where it lies (Anim), so it lies on the middle of the whole bed: it was put

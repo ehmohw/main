@@ -74,7 +74,7 @@ public final class Hearts {
 	}
 	record Talk(String place, List<String> who, List<String[]> says) {}
 
-	private static final Map<String, H> ALL = new LinkedHashMap<>();
+	static final Map<String, H> ALL = new LinkedHashMap<>();
 	private static final List<Talk> TALKS = new ArrayList<>();
 	private static final Map<String, String> LAST = new HashMap<>();
 

@@ -226,6 +226,10 @@ host by `Bodies.kin` (a shared tag stem, NPC with NPC), so a new display that is
 - **Family and history are the guide's** (3.6k): grep it before writing "my father", "my husband" (King Emerson) or how somebody came by a thing. Emma's 16, Leo's 17: keep anything done to them innocent.
 - `Outdoors` (3.6l) - the cold, the heat and the beach (each settles to its own thing there), and Bender's boot caper. `Haunts` - blocks each likes to be near. Tastes for both, and extra gifts,
   are one line each in `tastes.txt`; words in `outdoors.txt`.
+- `Rooms` (3.6o) - an item renamed "<Name>'s Room" in an item frame is that follower's room: it lives there while it isn't out with you. The body is the pack's framed one (`p68/spawn_<k>`) owned by a
+  hidden stand (`bm.rma`) carrying your scores; the host has `bm.rmpet` besides `bm.ffpet`, and `HomeLife` leaves it alone. Never saved standing. Words `rooms.txt` (`r.*`), what they keep `belongings.txt`
+  (cheap items only), favourites `tastes.txt`: a new main follower needs all three. World data: `bmcompanion_rooms.json`.
+- `Chase` also carries a friend (3.6n, `carry.txt`); `gear/Treads` - the Tombstride Treads' step; heads tip back for a player overhead (client `Anim.above`: the head's own tracking only shows during a gesture).
 - `HeistSize` (3.5w, `body/`) - every size toggle held at companion size in the vault; a new size toggle goes in its `SIZES`.
 - `ChaosBoss` - the Gem of Chaos's fight: every blow is shown before it lands. `#cxfight bm.bm` 1 keeps Stalkers away.
 - **Buttons are the mod's (the owner's rule).** A press goes as the mod's packet to `Ui.press`, which runs the compiled router at once: no

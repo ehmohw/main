@@ -58,4 +58,12 @@ public final class Dex {
 		t.put("f", l);
 		Ui.send(p, t);
 	}
+
+	/** (life/Rooms) p has met this one */
+	public static boolean met(ServerPlayer p, String k) {
+		var a = p.level().getServer().getAdvancements().get(Identifier.fromNamespaceAndPath("bm", "met/" + MET.getOrDefault(k, k)));
+		if (a != null && p.getAdvancements().getOrStartProgress(a).isDone()) return true;
+		for (var f : Crew.mine(p, 64)) if (Crew.info(f) != null && Crew.info(f).key().equals(k)) return true;
+		return false;
+	}
 }

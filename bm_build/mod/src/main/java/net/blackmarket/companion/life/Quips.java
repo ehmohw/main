@@ -70,6 +70,7 @@ public final class Quips {
 	public static boolean take(ServerPlayer p, Packet<?> packet) {
 		Component c = packet instanceof ClientboundSystemChatPacket s ? s.content() : packet instanceof ClientboundSetActionBarTextPacket a ? a.text() : null;
 		if (c == null || !Roster.ready() || p.level().getServer() == null || !p.level().getServer().isSameThread()) return false;
+		if (Rooms.hush(c)) return true;
 		String t = c.getString();
 		if (t.contains("In the vault your follower is back on their feet")) return true;             // (said already: vault())
 		int i = t.indexOf(": ");

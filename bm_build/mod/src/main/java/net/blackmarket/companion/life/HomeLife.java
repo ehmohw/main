@@ -60,7 +60,7 @@ final class HomeLife {
 		for (ServerPlayer p : s.getPlayerList().getPlayers()) {
 			if (!(p.level() instanceof ServerLevel sl)) continue;
 			List<TamableAnimal> ff = sl.getEntitiesOfClass(TamableAnimal.class, p.getBoundingBox().inflate(32),
-				f -> f.isAlive() && f.entityTags().contains("bm.ffpet") && Followers.isPackFollower(f));
+				f -> f.isAlive() && f.entityTags().contains("bm.ffpet") && !f.entityTags().contains(Rooms.PET) && Followers.isPackFollower(f));
 			for (TamableAnimal f : ff) {
 				if (!seen.add(f.getUUID())) continue;
 				Roster.F r = Roster.of(f);
