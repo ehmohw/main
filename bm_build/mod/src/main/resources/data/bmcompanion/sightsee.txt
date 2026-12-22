@@ -420,24 +420,24 @@ s.endcity: "And at the end of everything, somebody had built stairs."
 s.outpost: "Enter the henchmen. There are always henchmen."
 s.wreck: "This was somebody else's last chapter. They read it quietly."
 @kettle
-g.up: (he draws an arrow pointing at you, and writes WOW)
-g.down: (he makes the so-so hand. It's his only hand shape. He's worked on it.)
-g.first: (he raps on you. Bong! He raps on himself. Fp.)
-g.same: (he's coloured himself in to match!)
-g.bare: (now you're the same! No outside, just you!)
-g.cold: (he's drawing you some armour. QUICKLY. In crayon. On YOU.)
-s.pyramid: (he slides down it! He climbs up! He slides down it!)
-s.jungle: (he pulls all the levers. In every order. Twice.)
-s.monument: (he's folded himself into a boat. He'll go as far as the door.)
-s.mansion: (he's a painting now. He's on the wall. Nobody's noticed!)
-s.stronghold: (he goes under every door before anyone finds a key)
-s.city: (he holds your finger)
-s.trial: (he's wearing the prize)
-s.fortress: (one spark and he's a very short story. He stays close.)
-s.bastion: (he's painted himself GOLD! They love him! They've made him their KING!)
-s.endcity: (he floats! Everything floats! He was BORN for this!)
-s.outpost: (he swaps their flag for a drawing of a cat)
-s.wreck: (he finds the ship's bell. He rings it once, very softly.)
+g.up: You look like a SUPERHERO! Do you have a cape? You should have a cape!
+g.down: The other one was cooler. I'm just saying! This one's okay! The other one was COOLER.
+g.first: Clonk! You go clonk now! Clonk, clonk, clonk!
+g.same: Dress-up! Can I pick the next one?
+g.bare: You're squishy again! Hug! HUG!
+g.cold: Put your clothes back on! The clonky ones! It's DARK!
+s.pyramid: It's a giant SANDCASTLE! I want to slide down it! I'm GOING to slide down it!
+s.jungle: Levers! Levers levers levers! What's THIS one do?
+s.monument: There's a castle in the bath! I can't go in. I'd go to mush. Tell me about it!
+s.mansion: So many BEDS! We could jump on ALL of them!
+s.stronghold: I've been under eleven doors, and I'm still lost! It's GREAT!
+s.city: Are they all asleep? ...I'll be quiet, then.
+s.trial: It gives you PRIZES! It's like a birthday where everybody's trying to get you!
+s.fortress: Hot bridge hot bridge hot bridge! I'm staying in the MIDDLE!
+s.bastion: Piggies in armour! Oink! ...They didn't oink back.
+s.endcity: Everything floats here! It's all kites! It's a whole town of KITES!
+s.outpost: There's somebody in the cage! That's mean! You don't put people in cages, not even in tag!
+s.wreck: It's a broken boat. ...I'm going to fold them a new one.
 @henry
 g.up: (he can see himself in it. He approves enormously.)
 g.down: (he sniffs it, and mimes burying it)
@@ -553,23 +553,23 @@ s.endcity: (at LAST. An altitude worthy of her.)
 s.outpost: (she's got their banner. She's WEARING their banner.)
 s.wreck: (she sits on the mast, very straight, like a figurehead)
 @gem
-g.up: *o* sparkly!!
+g.up: *o* (it draws sparkles on you. You already had sparkles. Now you have more.)
 g.down: :/
-g.first: :D safe!!
-g.same: ooooh :3
-g.bare: hi!!! :)
-g.cold: >_< dark!! hat!! HAT!!
+g.first: :D (it knocks on you, and draws the noise)
+g.same: :3
+g.bare: :) \o
+g.cold: >_< (it draws a hat on you. It draws a second hat on the hat.)
 s.pyramid: ^ ^ ^ :D
-s.jungle: click? click. click!! :D
-s.monument: blub
-s.mansion: big :o
+s.jungle: (it draws a lever. It pulls the lever.) :D
+s.monument: ~~~ o_O ~~~
+s.mansion: :O (it has to draw the house on two pages)
 s.stronghold: (it draws an arrow. It draws another arrow. They point at each other.) :s
 s.city: :x :x :x
-s.trial: PRIZE :D :D
-s.fortress: hot hot hot
-s.bastion: oink? >:( oink :(
-s.endcity: *-* i want to live here
-s.outpost: grr!! >:( let them OUT
+s.trial: :D :D \o/
+s.fortress: >_< ~ ~ ~
+s.bastion: (it draws a pig, smiling) :) ... (it looks at the pigs) :(
+s.endcity: *-* (it draws a little bed in the window)
+s.outpost: >:( (it draws the cage with its door open)
 s.wreck: (it draws a little boat, the right way up) <3
 @keeper
 g.up: Beautifully made. Somebody thought of you with every stitch.

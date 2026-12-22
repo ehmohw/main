@@ -518,7 +518,7 @@ final class Moments {
 	}
 
 	// ================================================================ #5 BOSS BATTLE CRIES & VICTORY SPARKS
-	private static boolean isMajorBoss(LivingEntity e) {
+	static boolean isMajorBoss(LivingEntity e) {
 		if (e == null || !e.isAlive()) return false;
 		if (e.entityTags().contains("bm.npc")) return false;
 		if (Sights.isBoss(e) || e.entityTags().contains("bm.boss") || e.entityTags().contains(ChaosGem.BOSS_TAG)) return true;

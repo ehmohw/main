@@ -157,12 +157,12 @@ g: "And then our hero - where's our hero?" | "The narrator has lost the main cha
 b: "'AND THERE THEY WERE,' shouted the narrator, who had aged several chapters."
 m: "Previously: our hero vanished without explanation, and the narrator had to fill eleven pages with weather."
 @kettle
-c: (he claps! He gives you a crayon. He'd like you to do it with a crayon.) | (he looks up your sleeve)
-f: (he folds himself into a plane, and comes too!) | (he holds on to your shoelace, and off he goes!)
-s: (he hands you back your crayon, very solemnly. You'll have to draw things the slow way.)
-g: (oh! You turned SIDEWAYS! He knows this one! ...He looks sideways. You're not there, either.) | (he looks behind everybody, one at a time)
-b: (TA-DA! He claps until his hands come off)
-m: (he tugs your sleeve. He turns sideways, vanishes, comes back, and points at you: how did YOU do it?)
+c: Whoa! You didn't even have to FIND it! Do me a trampoline! | That's CHEATING! ...Can I cheat too?
+f: You're FLYING! Without being FLAT! How?! | Take me! Take me! I'll be your kite!
+s: Aww. Can you make just ONE more trampoline?
+g: You're really good at hide-and-seek! ...Okay, you win! ...You WIN! You can come out! | I turn sideways, but I come BACK! Why aren't they coming BACK?!
+b: TA-DA! You did a ta-da! That was too LONG a ta-da!
+m: You disappeared! That's MY trick! You have to teach me how you did it for so long. And then never do it again.
 @henry
 c: (a stare. You didn't work for that. He would know. He's never worked for anything.) | (he sits on it. It's his.)
 f: (he watches you go up. That's HIS trick. That's the top of the wardrobe.) | (unimpressed. Very. His head's tipped all the way back, though.)
@@ -206,10 +206,10 @@ g: (HONK? ...HONK?! HONK HONK HONK HONK!) | (she's checking under everybody. She
 b: (she bites you. Then she sits on you. It's love.)
 m: (she's holding your sleeve in her beak. You're not going anywhere.)
 @gem
-c: :O ...same!! | *-*  u can do it 2??
-f: wheeee :D | :D :D up!!
-s: back!! :)  hungry?
-g: ? ... ?? ... ???!! | (it draws you. It holds the drawing up. It looks at the empty space.) ...:(
+c: :O ! | *-* ... (it draws you pulling a cow out of a hat)
+f: :D :D :D | \o/ (it goes up beside you, with a tiny drawn-on cape)
+s: :) (it draws you a sandwich, in case)
+g: ? ... ?? ... ???!! | (it draws you. It holds the drawing up. It looks at the empty space.) :(
 b: :D :D :D <3 <3 <3
 m: (it draws you, and then it draws you with a big question mark) ???
 @keeper

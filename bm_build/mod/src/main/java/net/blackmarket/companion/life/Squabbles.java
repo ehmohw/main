@@ -59,7 +59,7 @@ final class Squabbles {
 	static void tick(ServerPlayer p) {
 		At s = PLAYERS.get(p.getUUID());
 		if (s == null || s.row == null) return;
-		if (!s.a.isAlive() || !s.b.isAlive() || s.a.level() != p.level() || s.a.distanceTo(p) > 24 || s.b.distanceTo(p) > 24 || s.a.getTarget() != null || s.b.getTarget() != null) { s.row = null; return; }
+		if (!s.a.isAlive() || !s.b.isAlive() || s.a.level() != p.level() || s.a.distanceTo(p) > 24 || s.b.distanceTo(p) > 24 || s.a.getTarget() != null || s.b.getTarget() != null || Chatter.hushed(p)) { s.row = null; return; }
 		if (s.step < s.row.says.size() && Life.now >= s.next) {
 			String[] l = s.row.says.get(s.step++);
 			TamableAnimal f = l[0].equals(s.row.a) ? s.a : s.b, o = f == s.a ? s.b : s.a;

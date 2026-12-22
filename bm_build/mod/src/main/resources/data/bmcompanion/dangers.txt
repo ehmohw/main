@@ -459,26 +459,26 @@ h.vault: "The door swings wide. Everyone forgets the plan."
 h.win: "And they got away with it. The narrator is as surprised as anyone."
 h.fail: "The plan had one flaw. It was the plan."
 @kettle
-n.blood: (he turns sideways, so the moon can't see him)
-n.inv: (he waves at the ships! Nobody waves back. He waves BIGGER.)
-n.dread: (he's holding on to your sleeve with one flat little hand)
-n.lucky: (he jumps for one! And that one! AND THAT ONE!)
-v.dragon: (he puts up his fists. They're circles.)
-v.wither: (three heads! He looks at his own one, a bit jealous)
-v.warden: (it can't hear him. He's paper. He tiptoes anyway, because it's a game now.)
-v.elder: (staring contest! He hasn't got eyelids!)
-v.ravager: (olé!)
-v.creaking: (red light! ...Green light! ...RED LIGHT!)
-b.deep: (he draws a tiny smile on the wall, so that it isn't so lonely)
-b.soul: (he pats the sand. There, there.)
-b.basalt: (the floor is lava! He's been training for this!)
-b.pale: (he gets out a crayon)
-b.void: (he drops a paper plane off the edge. It goes, and goes, and goes.)
-h.in: (he slides under the door. Ta-da.)
-h.boss: (he hides behind him! He's flat! It's working!)
-h.vault: (he makes a snow angel in the gold)
-h.win: (he bows! Everybody bows! There's no time to bow!)
-h.fail: (he folds himself into a plane and goes out over everybody's heads)
+n.blood: The moon's gone all red! It looks MAD! ...Is it mad at me?
+n.inv: SPACESHIPS! HI! HI, SPACESHIPS! ...Why aren't they waving?
+n.dread: I don't want to play outside any more. Can we play inside? Can we play inside NOW?
+n.lucky: Shooting stars! I wish for a dog! I wish for ANOTHER dog!
+v.dragon: DRAGON! A REAL one! It's the best thing I've EVER SEEN and I want to go HOME!
+v.wither: It's got THREE heads! That's not fair! I've only got one, and it's THIN!
+v.warden: Shhh! It's the quiet game! I'm SO good at the - shhh!
+v.elder: Staring contest! I can't blink! I haven't got the bits! I'm going to WIN!
+v.ravager: BIG COW! BIG ANGRY COW! Olé! OLÉ!
+v.creaking: Red light, green light! It's RED! Don't blink, it cheats when you blink!
+b.deep: I drew a smiley on the wall. So it's not so lonely.
+b.soul: The sand's got faces! ...They look sad. Hello, sand.
+b.basalt: The floor is LAVA! I've been practising for this my WHOLE LIFE!
+b.pale: Somebody forgot to colour it in! It's okay! I've got crayons!
+b.void: If I made a paper plane, and threw it off, would it EVER stop?
+h.in: Are we allowed in here? ...Ooh. We're NOT, are we!
+h.boss: I'm hiding! I'm sideways! He can't see me! Can he see me?
+h.vault: I'm making a gold angel! Look! LOOK! It's just a line, but it's a GOLD line!
+h.win: We won cops and robbers! We were the ROBBERS!
+h.fail: Run away! Run away! Best game! Worst game! RUN AWAY!
 @henry
 n.blood: (he looks at the red moon with contempt, and then gets under your coat)
 n.inv: (he watches the ships. Something in his face says: birds?)
@@ -614,16 +614,16 @@ v.dragon: :O :O :O
 v.wither: >:(
 v.warden: :x
 v.elder: o_o   O_O
-v.ravager: moo???
+v.ravager: O_o ??? (it draws horns on it. It had horns. Now it has more.)
 v.creaking: -_o
 b.deep: (its light goes very small) :s
 b.soul: :(
-b.basalt: >_< hot
+b.basalt: >_< ~ ~ ~
 b.pale: (it makes one single flower) :)
-b.void: ...hi? ...hi? ...hi?
+b.void: ... ? ... ? ... ?
 h.in: B)
-h.boss: uh oh
-h.vault: $_$ lol
+h.boss: o_O"
+h.vault: $_$
 h.win: \\o/
 h.fail: X_X
 @keeper

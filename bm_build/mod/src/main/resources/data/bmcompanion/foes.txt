@@ -1,0 +1,251 @@
+# 3.6h: WHO YOU'RE FIGHTING. (life/Opinions, through life/Dangers.) @follower, then key: a line | another
+# f: you've gone for a - warden creaking (its heart's the thing to hit) enderman creeper
+# f: seen, or gone for - alien (the Vorn) lucky (a Lucky mob: tougher, and it carries more) prime (a Prime animal: the best meat)
+@emma
+f.warden: Wait, you're seriously going to FIGHT it?! ...Okay! Okay. I'm with you. I hate this!
+f.creaking: You can't hurt it by hitting it! There's a HEART in one of the trees! Find the heart!
+f.enderman: You LOOKED at it, didn't you? Get somewhere low!
+f.creeper: Back! Back back back! It's going to POP!
+f.alien: It's got a RAY GUN! Real aliens, and they're RUDE!
+f.lucky: Ooh, that one's LUCKY! I mean, lucky for US.
+f.prime: Look how fluffy she is! ...You're looking at her like she's lunch.
+@celi
+f.warden: You picked a fight with THAT? Fine. If we die, I'm telling everyone it was you.
+f.creaking: Quit poking the wood! It's got a heart in a tree. Kill the TREE.
+f.enderman: Eyes on its feet. I'll get behind it.
+f.creeper: Hit it and MOVE. Hit it and MOVE!
+f.alien: Little green jerks. I've got a spear for every one of you.
+f.lucky: See the gold name? That one's carrying. Dibs.
+f.prime: Now THAT'S a dinner.
+@leo
+f.warden: You're sure? ...Then I'm in front.
+f.creaking: Not the body. Find its heart.
+f.enderman: Don't meet its eyes.
+f.creeper: Back. Shield up.
+f.alien: Vorn. They shoot. Close the gap.
+f.lucky: Tougher than it looks. Worth it.
+f.prime: Good animal. Make it quick.
+@cecil
+f.warden: You're FIGHTING it?! On PURPOSE?! Okay, new plan: I hide, you regret things!
+f.creaking: You're hitting FURNITURE, kid! The heart's in the TREE!
+f.enderman: Oh great, you made EYE CONTACT. Nobody makes eye contact!
+f.creeper: That's a green one! That's an EXPLODY green one!
+f.alien: Hey! HEY! I've seen one of these before! It had better MANNERS!
+f.lucky: Ooh, that one's stuffed! Like a piñata! A mean piñata!
+f.prime: That is one magnificent sandwich. I mean cow. Animal. Sandwich.
+@kw
+f.warden: Oh, you ARE brave. Or tired. I'll stay close, and find out which.
+f.creaking: It isn't there. It's only what the tree THINKS of you. Go and find what's doing the thinking.
+f.enderman: It can't bear to be seen. I do understand that one.
+f.creeper: So full of it, it bursts. I've known people like that.
+f.alien: They came all that way, and brought nothing new. Greed. How ordinary.
+f.lucky: It thinks fortune loves it. Let's take that away.
+f.prime: Fat, gentle, trusting. It thinks you've come to be kind.
+@demo
+f.warden: Nobody will thank you for this. ...Shift over. Left side's mine.
+f.creaking: Stop beating the puppet. Find the hand.
+f.enderman: Leave it alone and it'll leave you alone. No? Fine. FINE.
+f.creeper: AWAY from it, you fool! AWAY!
+f.alien: Another lot who fancy they own the place. Get in line.
+f.lucky: Some are just born with more. Let's redistribute it.
+f.prime: Do you know how many that'd feed? Don't waste a SCRAP.
+@apo
+f.warden: I see. We are to die HEROICALLY. I had hoped for lunch.
+f.creaking: You are fencing with a coat-stand. Its heart is in the timber.
+f.enderman: It objects to being stared at. I have never understood the complaint.
+f.creeper: It hisses at ME? I shall show it HISSING. From over here.
+f.alien: Conquerors. How embarrassing. One sees oneself so clearly.
+f.lucky: Gilded! It has no business being gilded! Relieve it at once!
+f.prime: Now THAT is an animal of breeding. With thyme, I think.
+@pearl
+f.warden: Pal, PAL! There's no PROFIT in this! There's not even a GIFT SHOP!
+f.creaking: Ya bein' had! That one's the DISPLAY model! The real one's in the tree!
+f.enderman: Don't look the customer in the eye! First rule of sales!
+f.creeper: He's gonna blow! Free samples of SHRAPNEL!
+f.alien: Out-of-towners! No permit! No MANNERS! ...Ya wanna buy a hat?
+f.lucky: Jackpot, kid! That one's a walkin' cash register!
+f.prime: PREMIUM! That's PREMIUM! Ya know what I get for one of THOSE?!
+@tul
+f.warden: Ye're boardin' THAT?! Ha! Mad! MAD! I'm right behind ye!
+f.creaking: Ye're hackin' at the figurehead! Go for the heart of her! In the timbers!
+f.enderman: Long drink o' tar, that one. Mind he don't pop up behind ye.
+f.creeper: Powder keg on legs! BACK!
+f.alien: Sky pirates! And not one of 'em with a proper hat!
+f.lucky: There's plunder on that one! I can smell it, and I've no nose!
+f.prime: Salt that down, and ye'd feed forty hands to Christmas!
+@omega
+f.warden: It is blind, and in pain, and it will not stop. If you must, then quickly.
+f.creaking: You strike at a shadow. I ought to know. Seek the heart that casts it.
+f.enderman: Lower your eyes. It has been lonelier than you have.
+f.creeper: Away! There is nothing in it but an ending!
+f.alien: They took people from their beds. I hear them asking the way home.
+f.lucky: Fortune has marked it. It marked me, once. It is not a kindness.
+f.prime: It has had a good life. It says the grass was sweet. Be gentle.
+@fishy
+f.warden: You can't be SERIOUS! We haven't even been INTRODUCED!
+f.creaking: I don't believe it's at home, old thing! Do try the tree!
+f.enderman: Terribly tall! Terribly shy! Don't stare, it's RUDE!
+f.creeper: It's going to go off! My GLASS! Mind my GLASS!
+f.alien: I say! They've got a tank! Oh. It's a helmet. For a moment I thought - well. Never mind.
+f.lucky: What a sparkling fellow! What a pity he's biting!
+f.prime: What a splendid beast! Best in show! ...Oh, it isn't THAT sort of show, is it.
+@dennis
+f.warden: With a SWORD? At THAT? You don't fight a cave-in! You LEAVE!
+f.creaking: You're chipping the wrong seam! The heart's in the pale wood!
+f.enderman: That one nicks blocks. I had a whole ore face go missing. HAVE at him.
+f.creeper: FIRE IN THE HOLE! It's IN THE HOLE!
+f.alien: Look at the kit on 'em! Clean welds! Shame about the personality!
+f.lucky: Rich vein, that one! Dig in!
+f.prime: Now that's a proper packed lunch.
+@pistachio
+f.warden: I'd really rather you didn't, sir. I've only just got the last lot out of the carpet.
+f.creaking: That's only the dust sheet, sir! Whatever's making it move is in the tree!
+f.enderman: He moves the furniture about. I can never forgive it.
+f.creeper: Outside! Take it OUTSIDE!
+f.alien: They never wipe their feet. They've come all that way, and they never wipe their feet.
+f.lucky: Oh, that's a bright one. That'll want polishing. After.
+f.prime: That's Sunday's, that is. I'll get the good plates.
+@ashur
+f.warden: We're FIGHTING it?! I thought we were HIDING! ...ROCKS! I've got ROCKS!
+f.creaking: It only moves when you don't look! It's CHEATING! Smash the glowy tree bit!
+f.enderman: He's doing the teleport thing! That's not FAIR! I love it!
+f.creeper: Can I hold it? Can I throw it? I'm going to THROW it!
+f.alien: ALIENS! ALIENS! Do you think they'd let me have a go on the SAUCER?!
+f.lucky: That one's SHINY! It's the BOSS one! Get the BOSS one!
+f.prime: It's the BIGGEST cow! Can we keep it? ...Oh. Can we keep SOME of it?
+@chef
+f.warden: You wish to FIGHT the soufflé monster?! With WHAT?! That is a BUTTER KNIFE!
+f.creaking: It is all CRUST! Where is the FILLING?! In the TREE!
+f.enderman: Overcooked! TALL and OVERCOOKED!
+f.creeper: Take it off the HEAT! It is going to BOIL OVER!
+f.alien: What IS that? What does it EAT? Do not TELL me. Hit it!
+f.lucky: A RARE one! I ALWAYS say rare!
+f.prime: Stop. STOP. Look at that MARBLING. I must sit down.
+@neighbor
+f.warden: Whoa, whoa, neighbor! You wanna go up against the BASS section?! Alone?!
+f.creaking: That's just the echo, neighbor! The song's coming from the tree!
+f.enderman: Stage fright, that one! Don't stare!
+f.creeper: Ssss is NOT a good intro! Clear the stage!
+f.alien: Howdy, new neighbors! ...Oh. OH. Bad neighbors! BAD neighbors!
+f.lucky: That's a headliner! Look at the sparkle on 'em!
+f.prime: Now THAT'S a barbecue, neighbor! Everybody's invited!
+@ava
+f.warden: No. Oh, darling, no. ...You're set on it. Then hold my hand till it starts.
+f.creaking: It's only a poor puppet, love. Somebody's heart is hidden in that tree.
+f.enderman: Don't stare, dear. You wouldn't like it.
+f.creeper: Come away! Come AWAY from it!
+f.alien: They take people. In the NIGHT. Don't you let one of them near you.
+f.lucky: That one's had all the luck. I'd like you to have some.
+f.prime: Somebody's looked after that one. Thank it, won't you?
+@pearlq
+f.warden: You're picking a fight with the KRAKEN?! ...Bloody - pardon me. Lovely. Where d'you want me?
+f.creaking: Leave the hull! She's got a heart stowed in the timber! Hole THAT!
+f.enderman: Watch him! He's over the side and up behind you before you can swear!
+f.creeper: FUSE! It's lit! Get CLEAR!
+f.alien: Slavers with a flying ship. Oh, I'm going to ENJOY this.
+f.lucky: She's riding low! That's a full hold, that is! TAKE her!
+f.prime: Fresh meat! REAL fresh! D'you know how long I ate biscuit?!
+@bloo
+f.warden: Bigger than you. Not bigger than me. Stay behind.
+f.creaking: Not that. The tree. The tree's sick.
+f.enderman: Skinny. Don't stare.
+f.creeper: Bad smell. MOVE.
+f.alien: They put animals in cages. (he's gone very quiet)
+f.lucky: It glitters. It still bleeds.
+f.prime: Good fat. Good winter. ...Nice face, though.
+@bender
+f.warden: (he looks at you. He looks at IT. He looks at you again. He's coming, but he wants it known that he looked.)
+f.creaking: (he's bitten its leg clean off, and it hasn't noticed. He's barking at a TREE instead. Listen to him.)
+f.enderman: (he bites where it was. He bites where it was. He bites where it WAS.)
+f.creeper: (his hackles are up, and he's going backwards, fast, and pulling you)
+f.alien: (it smells of nothing. NOTHING smells of nothing. He hates it.)
+f.lucky: (that one's got something in its pockets. He can always tell.)
+f.prime: (he's sitting. He's drooling. He's never been so good in his whole life.)
+@bones
+f.warden: (he rolls his shoulders. He hasn't got shoulders. He's ready, anyway.)
+f.creaking: (splinters. All splinters. No BLOOD in it. There's something beating in that tree, though. He can feel it.)
+f.enderman: (it keeps leaving while he's mid-bite. It's extremely rude.)
+f.creeper: (it hisses. He smiles. It's a race.)
+f.alien: (he's never eaten a green one)
+f.lucky: (shiny! Like a LURE! He knows it's a lure. He doesn't care.)
+f.prime: (his eyes have gone all black. That's how you know it's the good stuff.)
+@capshun
+f.warden: "'I'll fight it,' said our hero. The narrator read that line twice, hoping it would change."
+f.creaking: "Our hero struck again, and again. It would have been quicker, dear reader, to look in the tree."
+f.enderman: "They'd been told not to look. So, naturally."
+f.creeper: "Hiss, it said. The narrator knows a cliffhanger when he hears one. RUN."
+f.alien: "And then, for reasons nobody had set up properly, there were ALIENS."
+f.lucky: "This one had a special name. Things with special names always have treasure."
+f.prime: "It was the finest animal in the kingdom. The narrator would prefer to skip ahead a page."
+@kettle
+f.warden: You're going to FIGHT it?! But it's SO BIG! Okay! I'll hold your coat!
+f.creaking: You can't hurt it! It's pretend! Somebody's got its HEART in a tree! Find it, find it!
+f.enderman: Don't look at it! ...I looked at it. I looked at it a LOT.
+f.creeper: It's hissing! It's going to pop! Pop's a BAD one! RUN!
+f.alien: ALIENS! Can I touch your helmet? ...They SHOT at me! They're not nice aliens!
+f.lucky: That one's got a gold star! It must've been REALLY good!
+f.prime: He's so FLUFFY! He's the fluffiest! What's he - oh. Oh, no. Is he LUNCH?
+@henry
+f.warden: (he gives you the stare he keeps for people who are about to be very silly)
+f.creaking: (he's not looking at it. He's looking at the tree. He's looking at the tree VERY hard.)
+f.enderman: (tall, dark, hates eye contact. Finally, somebody with standards.)
+f.creeper: (they're scared of him. He knows. He takes one slow step. Watch it run.)
+f.alien: (they've come across the stars, and he's not getting up for it)
+f.lucky: (gold suits it. It'd suit him better.)
+f.prime: (he's washed both paws. He'd like his rare, and first.)
+@nia
+f.warden: (she's hissing at it. From inside your shirt.)
+f.creaking: (she's up the tree! She's up the TREE! There's a glowy thing in here! Mrrp! MRRP!)
+f.enderman: (it drops purple balls! It drops BALLS!)
+f.creeper: (MROW! She's puffed up to twice her size, and it's backing off! She did that! HER!)
+f.alien: (it's got a red dot! There's a RED DOT! She can't help it! She's chasing the DOT!)
+f.lucky: (it SPARKLES! Bat! Bat bat!)
+f.prime: (sniff. Sniff sniff. She's under your feet now, and she'll be there till dinner.)
+@lightbringer
+f.warden: I cannot blind what has no eyes. But I can be warm, and I can be beside you.
+f.creaking: You are hitting its shadow. The light in the tree: put THAT out.
+f.enderman: It flees from water and from eyes. I think it has been hurt by both.
+f.creeper: Back! It has mistaken bursting for shining!
+f.alien: They crossed the whole night sky, and learned nothing from a single star.
+f.lucky: How it glitters. That is not the same as light.
+f.prime: Morning has been good to it. Let it be good to you.
+@sovereign
+f.warden: IT IS OLD. IT IS STRONG. ...SO WAS I.
+f.creaking: NOT THE DOLL. THE HEART. THERE IS ALWAYS A HEART. PEOPLE KEEP TELLING ME.
+f.enderman: IT DOES NOT WANT TO BE SEEN. NOR DID I.
+f.creeper: SMALL. ANGRY. BRIEF.
+f.alien: THIS WORLD WAS MINE TO RUIN. NOT YOURS. LEAVE.
+f.lucky: IT HAS MORE THAN IT NEEDS. TAKE SOME.
+f.prime: IT IS ROUND. I LIKE IT. MUST WE.
+@glitch
+f.warden: "3NC0UNT3R N0T 1NT3ND3D. Y0U'R3 D01NG 1T 4NYW4Y. R3SP3CT."
+f.creaking: "D4M4G3: 0. D4M4G3: 0. H1TB0X 1S 1N TH3 TR33. TH3. TR33."
+f.enderman: "1T C4N T3L3P0RT T00?! TH4T'S MY TH1NG!"
+f.creeper: "D3SP4WN 1T! D3SP4WN 1T! T1M3R: 1.5 S3C!"
+f.alien: "F0R31GN C0D3 D3T3CT3D. N0T M1N3. 1 CH3CK3D."
+f.lucky: "R4R3 SP4WN! DR0P T4BL3: JU1CY!"
+f.prime: "Q U 4 L 1 T Y: ★★★★★. F00D V4LU3: Y3S."
+@gdoodle
+f.warden: (HONK?! At THAT?! ...Fine. She's fought a swan. This is only slightly worse.)
+f.creaking: (she's pecked it nine times, and it hasn't so much as flinched. She's going to go and shout at the tree.)
+f.enderman: (she stares it right in the eyes. It looks away first.)
+f.creeper: (she HISSES at it. It hisses back. How DARE it.)
+f.alien: (things in HER sky. Without WINGS. She's never been so offended.)
+f.lucky: (GOLD! It's got a GOLD name! That's HERS!)
+f.prime: (a rival. Best in the yard, is it? She'll be the judge of that.)
+@gem
+f.warden: D: D: D: ... (it draws itself a helmet) D:
+f.creaking: (it draws a tree. It draws a heart in the tree. It draws a BIG arrow.)
+f.enderman: >_< (it draws a pair of dark glasses on you)
+f.creeper: D: !! (it draws a fuse. It draws the fuse getting shorter.)
+f.alien: O_O \o ... >:(
+f.lucky: *-* $_$
+f.prime: :) ... :( ... :|
+@keeper
+f.warden: There's not a thread on it to pull. I'll have to hold on to you, instead. Tightly.
+f.creaking: You're cutting at the puppet, dear. Follow its string back to the tree!
+f.enderman: It slips every stitch! I can't keep hold of it!
+f.creeper: It's coming undone! Get AWAY from it!
+f.alien: They cut people out of their own lives, and leave the ends hanging. Give me those SCISSORS.
+f.lucky: So many golden threads, all snagged on one creature. Let's have them loose.
+f.prime: Somebody brushed that coat every day. You can feel it. Waste nothing.

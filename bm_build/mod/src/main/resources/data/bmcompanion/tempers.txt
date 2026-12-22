@@ -114,9 +114,9 @@ scold: "The villain has made a mistake. The narrator is turning the page VERY sl
 oh: "It was not our hero's finest hour." | "The narrator had hoped he wouldn't have to read this bit out."
 last: "'And then the villain stopped talking,' said the narrator, hopefully."
 @kettle
-scold: (he stamps his foot! He kicks their shin! He's paper! He does it AGAIN!) | (he puts himself in front of you, arms out, as wide as he goes)
-oh: (he covers his eyes) | (he draws a little plaster, and goes and sticks it on)
-last: (he sticks his tongue out. It's the worst thing he knows.)
+scold: Hey! HEY! No HITTING! That's the FIRST rule! | You have to say SORRY! And you have to MEAN it! I'll wait!
+oh: It wasn't even PLAYING! | You hurt it! I'm going to go and draw it a plaster.
+last: You're not invited to my BIRTHDAY!
 @henry
 scold: (one claw. Just the one. He lets them look at it.) | (he knocks something of theirs off something high, holding eye contact)
 oh: (he turns his back on you) | (he goes and sits with it instead)

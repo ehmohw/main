@@ -33,7 +33,7 @@ final class Idle {
 
 	static void tick(ServerPlayer p, Life.P pp, List<Life.S> crew, boolean fight) {
 		ServerLevel level = (ServerLevel) p.level();
-		boolean idle = !fight && Life.now - pp.idleSince > (p.getVehicle() instanceof net.minecraft.world.entity.decoration.Cushion ? 40 : STILL) && !pp.sleeping;   // (sat on a cushion: settled sooner)
+		boolean idle = !fight && !Chatter.hushed(p) && Life.now - pp.idleSince > (p.getVehicle() instanceof net.minecraft.world.entity.decoration.Cushion ? 40 : STILL) && !pp.sleeping;   // (sat on a cushion: settled sooner)
 		boolean night = isNight(level);
 		boolean safe = idle && isSafe(level, p);
 

@@ -458,8 +458,9 @@ final class Scenes {
 		// the scenes on (this player's)
 		for (Run r : new ArrayList<>(RUNS)) {
 			if (r.owner != p) continue;
-			if (fight || pp.sleeping || r.from.distanceToSqr(p.position()) > 64 || p.level() != r.cast[0].f.level())
-				r.abort(fight ? "a fight" : pp.sleeping ? "you slept" : "you moved off");
+			boolean hush = Chatter.hushed(p);
+			if (fight || hush || pp.sleeping || r.from.distanceToSqr(p.position()) > 64 || p.level() != r.cast[0].f.level())
+				r.abort(fight ? "a fight" : hush ? "no time for it" : pp.sleeping ? "you slept" : "you moved off");
 			else r.step();
 		}
 		RUNS.removeIf(r -> r.done);

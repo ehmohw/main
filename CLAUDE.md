@@ -214,6 +214,9 @@ host by `Bodies.kin` (a shared tag stem, NPC with NPC), so a new display that is
 - Commands: literals only. `StringArgumentType` throws in `Commands.argument` here and NO world loads. Always read `tools/mod_server.sh start` for "Done" before packaging.
 - `Perils` (3.6g) - shriekers (`k.1`-`k.4`, by warning level) and what hurt you (`d.*`), in `perils.txt`; whispering in the Deep Dark (`Speech.deliver`, the packet's `q`);
   followers never set off sculk sensors (`SensorMixin`). `Chase` - Emma's borrowed Wraithfire: `bm.emst` is lent only while `Ticks.tick` runs, so the player's switch never changes.
+- `Silent` (3.6h) - **those who never speak**: the animals (their noises only), the Gem of Chaos (actions), the Gem of Creativity (faces, drawings).
+  `Chatter.offer` runs every line through it, so words from anywhere become an action. Write theirs in brackets anyway. **Kettle DOES speak** (the owner): playful, a small child.
+- `Chatter.hushed(p)` (3.6h) - no small talk now (Deep Dark, warden or boss near, a heist, nearly dead, just after a shrieker). Anything casual asks it (or `quiet`). `Opinions` - who you're fighting (`foes.txt`).
 - `HeistSize` (3.5w, `body/`) - every size toggle held at companion size in the vault; a new size toggle goes in its `SIZES`.
 - `ChaosBoss` - the Gem of Chaos's fight: every blow is shown before it lands. `#cxfight bm.bm` 1 keeps Stalkers away.
 - **Buttons are the mod's (the owner's rule).** A press goes as the mod's packet to `Ui.press`, which runs the compiled router at once: no

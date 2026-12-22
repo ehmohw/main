@@ -127,11 +127,11 @@ kw: I had a name that made cities weep.
 -pearl: Can't fit it on a mug, pal.
 @ashur+kettle
 ashur: The floor's lava, but the RUG'S safe!
-kettle: (he shakes his head! He points! The rug's lava TOO!)
+kettle: Nuh-uh! The rug's lava TOO!
 ashur: It's never the RUG! The rug's an ISLAND!
 +ashur: Island! ISLAND! It's the law now!
--kettle: (he steps off the rug, very slowly, with his arms folded)
-+kettle: (LAVA! EVERYTHING'S LAVA! He's thrilled!)
+-kettle: FINE. But I'm telling the rug you said so.
++kettle: YES! LAVA! EVERYTHING'S LAVA!
 -ashur: Then where am I meant to STAND?!
 @chef+fishy
 fishy: Milk goes in first.
@@ -230,8 +230,8 @@ pistachio: It is not a KIND of fold.
 emma: It's a duck.
 gem: >:(
 emma: It's got a BEAK.
-gem: (it holds the drawing up again, and points) DRAGON
-+gem: :D :D :D DRAGON
+gem: (it holds the drawing up again. It adds a sign, with an arrow: DRAGON.)
++gem: :D :D :D
 -emma: It's a very brave duck, and I love it.
 +emma: Duck! ...It's a REALLY good duck, though.
 -gem: (it draws a tiny flame coming out of the duck) ...:)

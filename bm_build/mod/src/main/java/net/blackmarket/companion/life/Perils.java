@@ -23,7 +23,7 @@ import java.util.UUID;
 public final class Perils {
 	private Perils() {}
 
-	private static final class At { final Map<String, Integer> last = new HashMap<>(); int any = -100000; String owed = ""; int till; }
+	private static final class At { final Map<String, Integer> last = new HashMap<>(); int any = -100000, shriek = -100000; String owed = ""; int till; }
 	private static final Map<UUID, At> PLAYERS = new HashMap<>();
 	static void stopping() { PLAYERS.clear(); }
 	private static At at(ServerPlayer p) { return PLAYERS.computeIfAbsent(p.getUUID(), u -> new At()); }
@@ -41,7 +41,7 @@ public final class Perils {
 	public static void shriek(ServerPlayer p, int level) {
 		if (!Roster.ready() || level < 1) return;
 		At a = at(p);
-		a.owed = "k." + Math.min(4, level); a.till = Life.now + 100;
+		a.shriek = Life.now; a.owed = "k." + Math.min(4, level); a.till = Life.now + 100;
 		owed(p, a);
 	}
 
@@ -69,6 +69,9 @@ public final class Perils {
 		a.any = Life.now; a.last.put(k, Life.now);
 		return true;
 	}
+
+	/** a shrieker's gone off in the last minute */
+	static boolean shaken(ServerPlayer p) { At a = PLAYERS.get(p.getUUID()); return a != null && Life.now - a.shriek < 1200; }
 
 	/** somewhere you keep your voice down */
 	static boolean hush(Entity e) { return e.level().getBiome(e.blockPosition()).is(Biomes.DEEP_DARK); }

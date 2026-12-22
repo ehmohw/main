@@ -104,6 +104,7 @@ final class Reactions {
 		// a jukebox playing near: they dance till it stops (preppy followers get signature dance animations!)
 		if (Life.now % 20 == 0) {
 			boolean music = jukebox(level, p.blockPosition(), 16) || !Travelling.playing(p).isEmpty() && Life.now - pp.idleSince > 60;        // (3.5x: the Travelling Jukebox: they dance when you stop, and come along when you go)
+			if (Chatter.hushed(p)) music = false;
 			if (music && !fight) {
 				Life.S first = null;
 				for (Life.S st : crew) {

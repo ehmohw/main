@@ -222,15 +222,15 @@ d.fire: "FIRE! The narrator is made of PAPER! FIRE!"
 d.cactus: "The hero got the point. Several points."
 d.lava: "This is NOT how it ends! The narrator will NOT write that! GET OUT!"
 @kettle
-k.1: (finger on his lips. Then all his other fingers, too.)
-k.2: (he's folded himself up as small as a stamp)
-k.3: (he holds up a drawing. It's of you, standing very, very still.)
-k.4: (he holds up a drawing. It's just an arrow. He's already gone where it points.)
-d.fall: (now you're flat, too! He's THRILLED! ...Oh. It hurts, when you do it.)
-d.drown: (he can't go in. He goes soggy. He's pointing UP, with both arms.)
-d.fire: (he's backing away and flapping himself at you, both at once)
-d.cactus: (he's got a hole in him from one of those. He shows you.)
-d.lava: (he's made himself into a rope. He's PAPER. He doesn't care. GRAB ON.)
+k.1: Oops! It wasn't me! I'm paper! It was YOU!
+k.2: Shhh! Tiptoes! I'm doing tiptoes! You do tiptoes!
+k.3: This is the quietest game ever. I don't like who we're playing with.
+k.4: IT FOUND US! Game's over! RUN! RUN RUN RUN!
+d.fall: You went SPLAT! I do that, and it doesn't hurt! ...Did it hurt?
+d.drown: Come UP! You're not supposed to go soggy, either!
+d.fire: You're on FIRE! Don't come near me! No, wait! I'll help! From HERE!
+d.cactus: It's got PRICKLES! It got me once. Look, you can see through the hole!
+d.lava: That's the floor! THE FLOOR'S LAVA! You LOSE if you touch it! GET OUT!
 @henry
 k.1: (he looks at your feet. He looks at his own. Observe the difference.)
 k.2: (one ear. Slowly. Towards the floor.)
@@ -292,15 +292,15 @@ d.fire: (she beats it out with both wings, very hard. Perhaps too hard.)
 d.cactus: (HISS! She'll fight it. She's fought taller.)
 d.lava: (HONK! HONK! HONK! She's got your collar and she's PULLING!)
 @gem
-k.1: shh!! :x
+k.1: :x (one tiny finger of light, to where its lips would be)
 k.2: :x :x
 k.3: ... . . .  o_o
-k.4: RUN!!! D:  D:  D:
-d.fall: ow!! :(
-d.drown: up!! UP!! D:
-d.fire: hot!! >_< hot!!
-d.cactus: pokey >:(
-d.lava: NO NO NO NO D:
+k.4: D: D: D: (it draws an arrow. It draws ANOTHER arrow. It draws them all the way to the door.)
+d.fall: >_< (it draws a plaster on your knee)
+d.drown: D: ^ ^ ^ ^
+d.fire: D: !! (it draws a bucket. It throws the bucket.)
+d.cactus: >:( (it scribbles the cactus out)
+d.lava: D: D: D: D:
 @keeper
 k.1: Lift your feet, dear. You're plucking every thread in the floor.
 k.2: It's all one web down here, and we've tugged it twice.

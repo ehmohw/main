@@ -29,7 +29,7 @@ public final class Chatter {
 	record Line(Entity host, String key, String name, int col, Roster.F r, String text, ServerPlayer to, boolean everyone, Kind kind, int until) {}
 
 	private static final class Floor {
-		int busy = -1, lastIdle = -100000, lastReact = -100000, scene = -100000;
+		boolean hush; int look = 0, busy = -1, lastIdle = -100000, lastReact = -100000, scene = -100000;
 		final ArrayDeque<Line> next = new ArrayDeque<>();
 	}
 
@@ -41,8 +41,19 @@ public final class Chatter {
 	/** how long a line needs: typed out at 38 letters a second, then read */
 	static int ticks(String text) { return text.length() * 20 / 38 + 26 + text.length() / 2; }
 
+	/** 3.6h, the owner: "please ensure the systems work well together. For example, followers probably wouldn't be having casual conversation in the deep dark":
+	 *  no small talk now. The one place that says so - idle lines, talks, squabbles, scenes, wishes, humming, dancing and dozing off all ask it: in the Deep Dark or
+	 *  with a warden about, on a job, nearly dead, up against a boss, or just after a shrieker. What's said of danger itself goes on as ever. */
+	static boolean hushed(ServerPlayer p) {
+		Floor f = floor(p);
+		if (Life.now < f.look) return f.hush;
+		f.look = Life.now + 20;
+		return f.hush = Perils.hush(p) || Perils.shaken(p) || p.entityTags().contains("bm.gvp") || p.getHealth() <= 6 && p.isAlive()
+			|| p.level() instanceof net.minecraft.server.level.ServerLevel l && !l.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, p.getBoundingBox().inflate(28), Moments::isMajorBoss).isEmpty();
+	}
+
 	/** nobody's talking to p, or about to */
-	static boolean quiet(ServerPlayer p) { Floor f = floor(p); return Life.now >= f.busy && f.next.isEmpty(); }
+	static boolean quiet(ServerPlayer p) { if (hushed(p)) return false; Floor f = floor(p); return Life.now >= f.busy && f.next.isEmpty(); }
 
 	/** would a line of this kind be let through now? (asked before one is picked, so none is used up on nothing) */
 	static boolean open(ServerPlayer p, Kind k) {
@@ -58,6 +69,8 @@ public final class Chatter {
 
 	static boolean offer(Line l) {
 		if (l.text == null || l.text.isBlank() || !l.host.isAlive()) return false;
+		String fit = Silent.fix(l.key, l.text);                                                 // (3.6h: no words from those who haven't any)
+		if (!fit.equals(l.text)) l = new Line(l.host, l.key, l.name, l.col, l.r, fit, l.to, l.everyone, l.kind, l.until);
 		Life.S st = l.host instanceof net.minecraft.world.entity.TamableAnimal t ? Life.STATES.get(t) : null;
 		if (st != null && st.lying != 0 && l.kind != Kind.URGENT) return false;                // (asleep)
 		if (l.to == null) { Speech.deliver(l); return true; }
