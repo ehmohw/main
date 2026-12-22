@@ -1,0 +1,355 @@
+package net.blackmarket.companion.life;
+
+import net.blackmarket.companion.body.Present;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LightningBolt;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.phys.Vec3;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.ThreadLocalRandom;
+
+/**
+ * 3.5t: THEY KNOW WHERE THEY ARE. The owner: "having them react to specific mod structures, dread mobs, nearby lightning bolts, and
+ * mod-specific bosses". Whoever has a reason to speak does: Emma at the kingdom's gate, Tullius on his own deck, Omega in his palace,
+ * the Sovereign when its old hounds come. Others only when nobody closer to it is with you.
+ *   PLACES     walking into one of the pack's structures or realms. The first time together is remembered for good (Memo.places);
+ *              after that it's said again only on another day, now and then, as a place you've been.
+ *   DREAD      the first of its kind you meet in a while: all of them turn to it, hackles up. A Stalker behind you is said at once.
+ *   LIGHTNING  close by. KillerWatt is delighted. Most aren't.
+ *   BOSSES     (Moments asks) their own words for one they know - or were.
+ */
+final class Sights {
+	private Sights() {}
+
+	private static final class Seen { String place = ""; int lastPlace = -100000, lastDread = -100000, lastStalk = -100000; final Map<String, Integer> kinds = new HashMap<>(); }
+	private static final Map<UUID, Seen> SEEN = new HashMap<>();
+	private static final Map<String, Map<String, String>> PLACES = new HashMap<>(), DREAD = new HashMap<>(), BOSSES = new HashMap<>();
+	/** a dread thing's tag -> what it is here */
+	private static final Map<String, String> TAGS = new LinkedHashMap<>();
+	/** a boss's tag -> whose lines (the ones the pack doesn't tag bm.boss, too) */
+	private static final Map<String, String> BOSS_TAGS = new LinkedHashMap<>();
+
+	/** key, line, key, line... ("*": anyone who talks; "~": an animal, or KillerWatt, who doesn't much) */
+	private static void add(Map<String, Map<String, String>> to, String what, String... kv) {
+		Map<String, String> m = to.computeIfAbsent(what, k -> new HashMap<>());
+		for (int i = 0; i < kv.length; i += 2) m.put(kv[i], kv[i + 1]);
+	}
+
+	static {
+		add(PLACES, "p199_kingdom",
+			"emma", "That's the gate. That's my gate. ...Sorry. Give me a second.",
+			"ava", "Home. It has kept its shape, at least. More than I did.",
+			"pearlq", "Oh, look at the state of it. Nobody has dusted in an age.",
+			"leo", "I know every stone of this wall. I stood watch on most of them.",
+			"tul", "They left the lamps out. ...I'll not be sentimental about it.",
+			"celi", "Race you to the fountain! ...What? It's what we always did.",
+			"apo", "I have not been welcome here in a very long time. I shall keep my voice down.",
+			"omega", "So this is what we quarrelled over. It looked larger.",
+			"bones", "(he goes very still, then does a fast, joyful lap of the bubble)",
+			"demo", "Big shiny house. My family would've loved it. That's not a compliment.",
+			"capshun", "\"See? Wasn't always underwater. I TOLD everyone.\"",
+			"*", "A whole castle, down here. And the sea just... holding its breath over it.",
+			"~", "(looks up at the water where the sky should be)");
+		add(PLACES, "leo_fort",
+			"leo", "Seawatch. My post. Somebody's let the lamps go out.",
+			"celi", "Oh no. He's going to give us the tour. Every time, the tour.",
+			"emma", "Leo used to write to us from here. Very short letters.",
+			"tul", "Ha. His tidy little fort. I used to sail past it just to annoy him.",
+			"*", "Somebody kept a good watch from up here, once.");
+		add(PLACES, "tul_ship",
+			"tul", "Mind the third plank. She bites. ...Hello, old girl.",
+			"leo", "His ship. Stay by me on the deck.",
+			"celi", "It's freezing! Who lives on a boat with no fire?",
+			"*", "The lanterns are lit. Who's lighting the lanterns?",
+			"~", "(sniffs the frost on the rail, and takes the paw back quickly)");
+		add(PLACES, "om_palace",
+			"omega", "My palace. You may look at the throne. You may not sit in it.",
+			"pistachio", "The Palace! Oh, the carpets - forgive me, I must straighten something.",
+			"apo", "My brother's house. He always did build tall when he was unhappy.",
+			"ava", "I was a guest here, once. The dinners were dreadful.",
+			"*", "It's a palace for one. That's a lonely lot of rooms.");
+		add(PLACES, "black_market",
+			"cecil", "Keep your hands where people can see them, and your coins where they can't.",
+			"dennis", "Smell that? That's money. Old money. Under the floor.",
+			"bender", "(his nose goes one way, his tail another; he has already stolen something)",
+			"demo", "Finally. Honest crooks.",
+			"leo", "I don't approve of this place. ...The Fence owes me change.",
+			"pearlq", "What a wicked little place. I adore it. Don't tell the court.",
+			"*", "Stay close in here. Everything has a price, and somebody's always reading the tags.");
+		add(PLACES, "db_snow",
+			"pistachio", "My hat. It was only a hat, and it was frightened. ...Do be careful with whatever's under it.",
+			"tul", "This isn't my cold. Mine's honest.",
+			"sovereign", "\"I made a hand here. Out of fear. It was not hard to find.\"",
+			"*", "The Frozen Folly. Even the snow's trying to get out.");
+		add(PLACES, "db_witch",
+			"cecil", "She was my friend. Before. Don't let her tell you it was the books' fault.",
+			"sovereign", "\"She looked at me for so long. I am sorry that I looked back.\"",
+			"*", "The Hexen Hollow. I keep thinking something blinked.");
+		add(PLACES, "db_shark",
+			"demo", "Nope. No. I've been inside that thing. I'll be right behind you. FAR behind you.",
+			"ava", "The Drowned Gate. We built it to keep something in. Mind that, when you open it.",
+			"bones", "(he bares every tooth he has at the dark water)",
+			"sovereign", "\"I woke a jailer here, and gave it a war. It only ever wanted to sleep.\"",
+			"*", "The Drowned Gate. That's a lot of teeth for a door.");
+		add(PLACES, "p2_brood", "chef", "Eggs! ...No. Not those eggs. Put it down.", "*", "The Broodmother's Nest. If something soft touches your neck, it's not me.", "~", "(steps very carefully over every strand)");
+		add(PLACES, "p2_frost", "tul", "A proper chill. Somebody up there has good taste, and good aim.", "ashur", "I'm going to melt this whole tower. Watch me.", "*", "The Frostbound Spire. He'll have seen us by now. Keep moving.");
+		add(PLACES, "p2_tide", "ava", "The Sunken Throne. A tyrant's chair. The sea has had better ideas since.", "emma", "That's not one of ours. We'd never put a throne somewhere this mean.", "fishy", "A throne of the wrong period entirely! ...Do duck.", "*", "The Sunken Throne. Something's still sitting in it.");
+		add(PLACES, "p2_hex", "cecil", "Hexwork. Sloppy, showy hexwork. ...Fine, some of it's quite good.", "lightbringer", "They took the light out of this house. Walk near me.", "*", "The Hexbound Cathedral. Don't read anything out loud.");
+		add(PLACES, "p2_keep", "capshun", "\"Wilfrey's Keep! There's a bone to pick here. That's a joke. There are several bones.\"", "bender", "(BONES. SO many bones. He doesn't know where to begin.)", "*", "Wilfrey's Keep. The guard here never went off duty. Not even after.");
+		add(PLACES, "p2_lucky", "gdoodle", "(she sees the Gilded Roost and stands two inches taller. Finally: taste.)", "dennis", "GOLD! This time it's REALLY gold!", "*", "The Gilded Roost. It feels lucky. That's usually how it gets you.");
+		add(PLACES, "graveyard", "omega", "Good evening, all. ...They never answer. It's restful.", "tul", "Take your hat off, if you've got one. Somebody dug these with care.", "bender", "(he looks at the graves, and at you, and very nobly does not dig)", "nia", "(Nia picks the sunniest headstone, and sits on it)", "*", "Mind the stones. And the ones who are only pretending to be under them.");
+		add(PLACES, "frog_hut", "bones", "(he and the frog look at each other for a long time)", "kettle", "He's got a MOUSTACHE!", "chef", "I do not cook frog. Relax, little sir.", "*", "Is that frog wearing a moustache? ...I'm not going to ask it.");
+		add(PLACES, "crash_site", "glitch", "\"N0T FR0M H3RE. S4ME.\"", "dennis", "Now THAT'S metalwork. Don't touch it. Let me touch it.", "*", "Whatever this was, it came down hard. And something walked away from it.");
+		add(PLACES, "mothership", "glitch", "\"TH3IR C0MPUTER S4YS H3LLO. 1T 1S LY1NG.\"", "leo", "Vorn. They'll all know we're here the moment one does.", "bloo", "Bad metal. No roots in it.", "*", "It hums. The walls hum. Can we not touch the walls?");
+		add(PLACES, "red_mothership", "leo", "A Dreadnought. These don't take prisoners. Neither do we, today.", "omega", "A warship. At last, somebody who dresses for the occasion.", "*", "This one's red. The red ones are never the friendly ones.");
+		add(PLACES, "sword_shrine", "emma", "Somebody loved that sword enough to build it a house.", "leo", "Wipe your boots. A blade's resting here.", "lightbringer", "This place was kept, once. It remembers being kept.", "*", "It's quiet in here. The good kind.");
+		add(PLACES, "p200_colossus_forge", "ashur", "Oh, NOW it's warm. Can we live here?", "dennis", "Look at that anvil. LOOK at it.", "*", "Who builds an anvil that size? ...Who swings the hammer?");
+		add(PLACES, "p200_ember_outpost", "cecil", "A rat with a shop in the Nether. That's not courage, that's rent.", "*", "Walls! Real walls! Let's just stand in here a minute.");
+		add(PLACES, "p200_observatory", "glitch", "\"1T C0UNTS ST4RS. 0NE 1S M1SSING.\"", "apo", "They watched the dark, hoping it would not watch back.", "*", "All this glass, pointed at nothing. I hope it's nothing.");
+		add(PLACES, "p200_void_outpost", "keeper", "\"The threads get thin out here. Hold on to somebody.\"", "*", "Somebody set up shop on the edge of nothing. You've got to respect it.");
+		for (String r : new String[] { "ruins_overworld", "ruins_nether", "ruins_end" })
+			add(PLACES, r, "fishy", "A ruin! Untouched! Well - touched. But politely, I hope.", "dennis", "Shh. Tap the wall. ...Hollow. Heh.", "bender", "(his ears go up: something in here is worth digging for)", "*", "Somebody lived in here. I wonder what they'd make of us.");
+		// the realms
+		add(PLACES, "dim:undercrown",
+			"lightbringer", "There was a herald before me. This is where he went. Please - go gently with what's left.",
+			"sovereign", "\"I know these chains by their names. ...Stay close. I would not like to be left here twice.\"",
+			"leo", "Swords out. This is the bottom of everything.",
+			"emma", "I'm scared. I'm still coming. Both of those.",
+			"*", "It goes down, and down. And it knows we're on the stairs.",
+			"~", "(presses hard against your leg, and doesn't make a sound)");
+		add(PLACES, "dim:hollow", "omega", "A king set to guard a door until he was nothing. I'll not laugh at that one.", "sovereign", "\"He sat above me for so long. I could hear him trying to remember his name.\"", "*", "The Hollow Throne. Somebody's been sitting there far too long.");
+		add(PLACES, "dim:armada", "glitch", "\"1 C4N H34R TH3 H1VE. 1T 1S ALL 0NE V0ICE.\"", "leo", "Their own ground. Eyes everywhere. One pair, by the sound of it.", "celi", "Is that their STAR? They're DRINKING it?", "*", "So this is where they come from. I liked it better when I didn't know.");
+		add(PLACES, "dim:gutter", "cecil", "Ah, the Gutter. I had a bench here once. Better bench than most.", "bender", "(home! Well - near enough. He knows EVERY smell here.)", "pearlq", "I shall need a bath after this. Several.", "*", "Right. In, out, and nobody count anything till we're home.");
+
+		TAGS.put("bm.stalker", "stalker"); TAGS.put("bm.mire", "mire"); TAGS.put("bm.kh_dread", "sentinel"); TAGS.put("bm.udread", "knight"); TAGS.put("bm.monstrosity", "monstrosity");
+		TAGS.put("bm.revenant", "revenant");
+		add(DREAD, "stalker",
+			"sovereign", "\"One of my hounds. It does not know me any more. Good.\"",
+			"leo", "Stalker. Don't run. Face it.",
+			"emma", "Behind us - no, don't look like you're looking!",
+			"demo", "Something's hunting us. I know the feeling. Usually I'm the something.",
+			"*", "We're being followed. Turn round. Slowly.",
+			"~", "(every hair up, staring at one patch of dark)");
+		add(DREAD, "mire", "sovereign", "\"That is what I leave behind when I lean on a place. I am sorry about it.\"", "chef", "THAT is what happens when nobody cleans the pot.", "*", "Dread Mire. Don't let it get round your feet.", "~", "(backs away from it, lifting each foot in disgust)");
+		add(DREAD, "sentinel", "leo", "A Sentinel. That's a knight's stance. Somebody taught it that.", "sovereign", "\"It guards a door I no longer want shut. Forgive it, if you can. Then break it.\"", "*", "Dread Sentinel. Big, slow, and it only has to be right once.");
+		add(DREAD, "knight", "leo", "Dread Knight. Mine.", "tul", "A dead man in good armour. I'll try not to take it personal.", "lightbringer", "There was light in that armour, once.", "*", "Dread Knight. Watch the seams - that's where it's thin.", "~", "(a long, low growl, all the way down)");
+		add(DREAD, "monstrosity", "chef", "Whatever that is, it has been left out of the icebox.", "celi", "That's not a monster, that's ALL of them!", "*", "That's not one thing. That's several things that lost an argument.");
+		add(DREAD, "revenant", "omega", "Risen without a by-your-leave. No manners in the dead these days.", "tul", "Lie down, friend. It's over. ...No? Right, then.", "*", "It's got up again. Things shouldn't get up red like that.");
+
+		for (String[] b : new String[][] { { "bm.kxboss", "kw" }, { "bm.tuboss", "tul" }, { "bm.apboss", "apo" }, { "bm.omboss", "omega" }, { "bm.dmboss", "demo" }, { "bm.salboss", "lantern" }, { "bm.usov", "sovereign" }, { "bm.avx", "vexis" },
+			{ "bm.boss_hollow", "hollow" }, { "bm.boss_hex", "hex" }, { "bm.boss_tide", "tide" }, { "bm.boss_brood", "brood" }, { "bm.boss_frost", "frost" }, { "bm.boss_keep", "keep" }, { "bm.gvboss", "heist" }, { ChaosGem.BOSS_TAG, "chaos" } }) BOSS_TAGS.put(b[0], b[1]);
+		add(BOSSES, "kw", "emma", "He's not angry, he's bored! Bored with LIGHTNING!", "leo", "Off the high ground! He strikes from above!", "celi", "Get him wet - wait, no, DON'T get him wet!");
+		add(BOSSES, "tul", "leo", "Tullius. ...It's been a long time. Guard up.", "celi", "Leo's old rival! You two going to talk about it? No? Okay, FIGHTING!", "emma", "He was one of ours, once. Don't hurt him more than you have to.");
+		add(BOSSES, "apo", "ava", "You took my life, serpent. You'll not take another while I stand here.", "omega", "Brother. You look dreadful. Let us get this over with.", "emma", "That's him. That's the one who - stay close. Please.");
+		add(BOSSES, "omega", "apo", "Brother! Must we? ...Yes. I suppose we must.", "pistachio", "Your Majesty! Oh - oh dear, he isn't listening. Do mind the vases!");
+		add(BOSSES, "demo", "leo", "He fights dirty. Watch the other hand.", "celi", "The scythe guy! Dibs!");
+		add(BOSSES, "lantern", "ashur", "Finally, something ELSE that's on fire.", "henry", "(Henry looks up. And up. It has too many legs. He tells it so.)", "*", "It's walking over the TREES. Get out from under it!");
+		add(BOSSES, "sovereign", "lightbringer", "Aurel. If any of you is still in there - we came. We came as soon as we could.", "emma", "Everyone we love is up there. So we don't lose. That's all.", "leo", "This is what the oath was for.", "apo", "I have been the monster in a room. Trust me: it can be ended.", "keeper", "\"Every thread you've ever tied is holding you up. Lean on them.\"");
+		add(BOSSES, "vexis", "glitch", "\"0NE V0ICE. CUT TH3 L1NK. TH3N 1T 1S ONLY 0NE.\"", "leo", "Break the link. Then it's just a soldier.", "sovereign", "\"It has never once been alone. It is about to be. Be quick.\"");
+		add(BOSSES, "hollow", "omega", "Stand down, sire. You have kept your watch.", "sovereign", "\"He was my lock. He never knew he was the only one who kept me company.\"", "leo", "He held his post till there was nothing left of him. Finish it kindly.");
+		add(BOSSES, "hex", "cecil", "Archmage. Who voted? Nobody voted!", "lightbringer", "Put the light back where you found it.");
+		add(BOSSES, "tide", "ava", "Tyrant. There are queens present. Kneel, or be knelt.", "emma", "You don't get to call that a crown!");
+		add(BOSSES, "brood", "henry", "(Henry has decided the big one is his)", "nia", "(Nia's tail is a bottle brush. She does not back up.)", "chef", "TOO MANY LEGS IN THIS KITCHEN!");
+		add(BOSSES, "frost", "tul", "Good shot, are you? So am I.", "leo", "Marksman, up high. Keep something between you and him.");
+		add(BOSSES, "keep", "bender", "(it's a fight. But it's also BONES. He's having the best day.)", "capshun", "\"Oh, he's got a funny bone. All of them, technically.\"");
+		add(BOSSES, "heist", "cecil", "There's always one who actually works here.", "demo", "You grab the loot. I'll take the big one.", "bender", "(growls round a mouthful of somebody's coins)");
+		add(BOSSES, "chaos", "gem", "D: !!", "sovereign", "\"That is not mine. I would like that noted.\"", "keeper", "\"It's every colour, pulled apart. Mind the ends.\"", "emma", "It's like Creativity's gem, but nobody told it to be nice!");
+	}
+
+	/** the line st has for this (its own, or one anyone could say) */
+	private static String line(Map<String, String> m, Life.S st, boolean own) {
+		if (m == null) return null;
+		String s = m.get(st.r.key);
+		if (s != null || own) return s;
+		if ("gem".equals(st.r.key)) return ":O";
+		return m.get(st.r.animal() || "kw".equals(st.r.key) ? "~" : "*");
+	}
+
+	/** who speaks: one with words of its own, before one with anybody's */
+	private static Life.S speaker(Map<String, String> m, List<Life.S> crew) {
+		List<Life.S> own = new ArrayList<>(), any = new ArrayList<>();
+		for (Life.S st : crew) if (st.lying == 0 && st.scene == null) { if (line(m, st, true) != null) own.add(st); else if (line(m, st, false) != null) any.add(st); }
+		return own.isEmpty() ? Life.pick(any) : Life.pick(own);
+	}
+
+	static void tick(ServerPlayer p, Life.P pp, List<Life.S> all, boolean fight) {
+		if (pp.sleeping || p.isSpectator() || !(p.level() instanceof ServerLevel level)) return;
+		List<Life.S> crew = new ArrayList<>(all);
+		crew.removeIf(st -> st.f.level() != level || st.f.distanceToSqr(p) > 24 * 24);
+		if (crew.isEmpty()) return;
+		Seen s = SEEN.computeIfAbsent(p.getUUID(), u -> new Seen());
+		if (Life.now % 20 == 0) dread(level, p, s, crew);
+		if (Life.now % 40 == 0 && !fight) place(level, p, s, crew);
+	}
+
+	// ------------------------------------------------------------------------------------------------ places
+	private static boolean in(BlockPos b, int x, int y, int z, int x2, int y2, int z2) { return b.getX() >= x && b.getX() < x2 && b.getY() >= y && b.getY() < y2 && b.getZ() >= z && b.getZ() < z2; }
+
+	private static String where(ServerLevel level, BlockPos at) {
+		var id = level.dimension().identifier();
+		if (id.getPath().equals("the_nether") && in(at, 2560, 6, -2560, 2784, 118, -2336)) return "dim:undercrown";          // (p2/undercfg, p2/armadacfg: ORIGIN, SIZE)
+		if (id.getPath().equals("the_end") && in(at, 2560, 150, -3328, 2800, 246, -3088)) return "dim:armada";
+		if (id.getNamespace().equals("bm")) for (String k : PLACES.keySet()) if (k.startsWith("dim:") && id.getPath().contains(k.substring(4))) return k;
+		var sm = level.structureManager();
+		var in = sm.getAllStructuresAt(at);
+		if (in.isEmpty()) return "";
+		var reg = level.registryAccess().lookupOrThrow(Registries.STRUCTURE);
+		for (var st : in.keySet()) {
+			var k = reg.getKey(st);
+			if (k != null && k.getNamespace().equals("bm") && PLACES.containsKey(k.getPath())) {
+				var start = sm.getStructureAt(at, st);
+				if (start != null && !start.getPieces().isEmpty() && start.getBoundingBox().inflatedBy(6).isInside(at)) return k.getPath();
+			}
+		}
+		return "";
+	}
+
+	private static void place(ServerLevel level, ServerPlayer p, Seen s, List<Life.S> crew) {
+		String at = where(level, p.blockPosition());
+		if (at.equals(s.place)) return;
+		if (at.isEmpty()) { if (Life.now - s.lastPlace > 600) s.place = ""; return; }           // (a step outside isn't leaving)
+		Map<String, String> m = PLACES.get(at);
+		long day = level.getServer().overworld().getDefaultClockTime() / 24000L;
+		List<Life.S> fresh = new ArrayList<>(), back = new ArrayList<>();
+		for (Life.S st : crew) {
+			Long was = Bonds.of(p.getUUID(), st.r.key).places.get(at);
+			if (was == null) fresh.add(st); else if (was < day - 1) back.add(st);
+		}
+		Life.S t = speaker(m, fresh);
+		boolean first = t != null;
+		if (!first && !back.isEmpty() && Life.chance(0.5)) t = Life.pick(back);
+		if (t == null) { s.place = at; note(p, crew, at, day); return; }
+		if (!Chatter.open(p, Chatter.Kind.REACT)) return;                                          // (its turn will come: ask again)
+		String say = first ? line(m, t, false) : again(t);
+		if (say == null || !Life.sayText(t, say, Chatter.Kind.REACT)) return;
+		s.place = at; s.lastPlace = Life.now;
+		note(p, crew, at, day);
+		boolean home = first && line(m, t, true) != null;
+		for (Life.S st : crew) if (!Life.busy(st)) { st.lookId = st == t ? p.getId() : t.f.getId(); st.lookUntil = Life.now + 50; if (st != t && Life.chance(0.5)) Life.gesture(st.f, "lookup", 36, -1); }
+		if (first) Life.face(t.f, t.r, "surprised", 50);
+		if (!Life.busy(t)) Life.gesture(t.f, first ? "lookup" : "nod", 36, -1);
+		if (home) Memory.gain(t, 2);                                                               // (you took it somewhere that matters to it)
+	}
+
+	private static void note(ServerPlayer p, List<Life.S> crew, String at, long day) { for (Life.S st : crew) Bonds.of(p.getUUID(), st.r.key).places.put(at, day); }
+
+	private static String again(Life.S st) {
+		if ("gem".equals(st.r.key)) return ":)";
+		if (st.r.animal() || "kw".equals(st.r.key)) return "(knows this place, and goes in first)";
+		String[] l = { "Here again? All right. We know the way this time.", "I remember this place.", "Back again. It hasn't got any friendlier." };
+		return l[ThreadLocalRandom.current().nextInt(l.length)];
+	}
+
+	// ------------------------------------------------------------------------------------------------ dread
+	private static void dread(ServerLevel level, ServerPlayer p, Seen s, List<Life.S> crew) {
+		for (var e : TAGS.entrySet()) {
+			boolean stalk = e.getValue().equals("stalker");
+			double r = stalk ? 20 : 16;
+			Entity near = null;
+			for (Entity x : Present.watched(e.getKey()))
+				if (x.level() == level && x.isAlive() && x.distanceToSqr(p) < r * r && (near == null || x.distanceToSqr(p) < near.distanceToSqr(p))) near = x;
+			if (near == null) continue;
+			if (Life.now - s.kinds.getOrDefault(e.getValue(), -100000) < (stalk ? 1800 : 6000)) { s.kinds.computeIfPresent(e.getValue(), (k, v) -> stalk ? v : Math.max(v, Life.now - 5000)); continue; }
+			if (!stalk && (Life.now - s.lastDread < 500 || !p.hasLineOfSight(near))) continue;
+			Life.S t = speaker(DREAD.get(e.getValue()), crew);
+			if (t == null) continue;
+			Vec3 to = near.position().subtract(p.position()).normalize();
+			boolean behind = p.getLookAngle().dot(to) < 0.2;
+			if (!Life.sayText(t, line(DREAD.get(e.getValue()), t, false), stalk && behind ? Chatter.Kind.URGENT : Chatter.Kind.REACT)) continue;
+			s.kinds.put(e.getValue(), Life.now); s.lastDread = Life.now;
+			for (Life.S st : crew) {
+				if (st.lying != 0) continue;
+				st.lookId = near.getId(); st.lookUntil = Life.now + (stalk ? 120 : 60);
+				Life.face(st.f, st.r, "angry", 60);
+			}
+			if (!Life.busy(t)) Life.gesture(t.f, "flinch", 14, near.getId());
+			return;
+		}
+	}
+
+	// ------------------------------------------------------------------------------------------------ lightning
+	/** a bolt close by. True: it's been answered here */
+	static boolean bolt(ServerPlayer p, List<Life.S> crew, LightningBolt b) {
+		if (b.distanceToSqr(p) > 20 * 20) return false;
+		Map<String, String> m = BOLT;
+		Life.S t = speaker(m, crew);
+		for (Life.S st : crew) {
+			if (st.lying != 0) continue;
+			st.lookId = b.getId(); st.lookUntil = Life.now + 20;
+			if ("kw".equals(st.r.key)) {
+				Life.face(st.f, st.r, "happy", 100);
+				if (!Life.busy(st)) Life.gesture(st.f, "cheer", 40, -1);
+				Life.particles(st.f, "minecraft:electric_spark", 30);
+				Life.at(st.f, "playsound minecraft:block.beacon.power_select neutral @a[distance=..16] ~ ~ ~ 0.7 1.8");
+				continue;
+			}
+			Life.face(st.f, st.r, "surprised", 50);
+			if (Life.busy(st)) continue;
+			Life.gesture(st.f, "flinch", 14, -1);
+			if (st.r.animal() && Life.free(st)) { Life.begin(st, "come", 100); Life.go(st, p, 1.4, 1.1); }     // (to you, quickly)
+		}
+		if (t != null) Life.sayText(t, line(m, t, false), Chatter.Kind.REACT);
+		return true;
+	}
+
+	private static final Map<String, String> BOLT = Map.ofEntries(
+		Map.entry("kw", "YES. AGAIN. KillerWatt say again!"),
+		Map.entry("emma", "That was RIGHT there! ...Is my hair standing up? It's standing up."),
+		Map.entry("leo", "Too close. I'm the one wearing the metal. Under the trees - no. Not under the trees."),
+		Map.entry("celi", "One jellyfish, two jellyfish - okay, that was ZERO jellyfish!"),
+		Map.entry("tul", "I've ridden out worse on a wetter deck. Not much worse."),
+		Map.entry("cecil", "That wasn't me! ...This time it really wasn't me!"),
+		Map.entry("ashur", "Show-off."),
+		Map.entry("omega", "The sky forgets itself. I shall have a word."),
+		Map.entry("fishy", "Good heavens! My water's gone all tingly!"),
+		Map.entry("kettle", "DO IT AGAIN!"),
+		Map.entry("pearlq", "Well! Somebody up there is in a mood."),
+		Map.entry("bloo", "Tree will burn. Tree will grow. Move."),
+		Map.entry("glitch", "\"P0WER SURG3. 1 S4W TOMORR0W.\""),
+		Map.entry("gem", "O_O"),
+		Map.entry("bender", "(he is under you. He is somehow entirely under you.)"),
+		Map.entry("henry", "(Henry is not frightened. Henry simply prefers to stand here now, behind your legs.)"),
+		Map.entry("nia", "(one jingle, and Nia is gone from where she was to where you are)"),
+		Map.entry("gdoodle", "(she honks back at the sky, louder)"),
+		Map.entry("*", "That was close! Are you all right?"),
+		Map.entry("~", "(jumps, and comes to stand against your legs)"));
+
+	// ------------------------------------------------------------------------------------------------ bosses (Moments)
+	static boolean isBoss(LivingEntity e) {
+		var tags = e.entityTags();
+		if (tags.contains("bm.omcalm") || tags.contains("bm.npc")) return false;                  // (Omega, before he's challenged)
+		for (String t : BOSS_TAGS.keySet()) if (tags.contains(t)) return true;
+		return false;
+	}
+
+	private static Map<String, String> words(LivingEntity e) {
+		for (var b : BOSS_TAGS.entrySet()) if (e.entityTags().contains(b.getKey())) return BOSSES.get(b.getValue());
+		return null;
+	}
+
+	/** who has something of its own to say to this one (null: nobody, in particular) */
+	static Life.S knows(LivingEntity boss, List<Life.S> crew) {
+		Map<String, String> m = words(boss);
+		List<Life.S> l = new ArrayList<>();
+		if (m != null) for (Life.S st : crew) if (st.lying == 0 && (m.containsKey(st.r.key) || m.containsKey("*") && !st.r.animal() && !"gem".equals(st.r.key) && !"kw".equals(st.r.key))) l.add(st);
+		List<Life.S> own = new ArrayList<>(l);
+		own.removeIf(st -> !m.containsKey(st.r.key));
+		return own.isEmpty() ? Life.pick(l) : Life.pick(own);
+	}
+
+	static String say(LivingEntity boss, Life.S st) { Map<String, String> m = words(boss); return m == null ? null : line(m, st, false); }
+
+	static void init() { for (String t : TAGS.keySet()) Present.watch(t); }
+
+	static void stopping() { SEEN.clear(); }
+}

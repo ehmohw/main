@@ -515,7 +515,8 @@ final class Moments {
 	// ================================================================ #5 BOSS BATTLE CRIES & VICTORY SPARKS
 	private static boolean isMajorBoss(LivingEntity e) {
 		if (e == null || !e.isAlive()) return false;
-		if (e.entityTags().contains("bm.boss") || e.entityTags().contains(ChaosGem.BOSS_TAG)) return true;
+		if (e.entityTags().contains("bm.npc")) return false;
+		if (Sights.isBoss(e) || e.entityTags().contains("bm.boss") || e.entityTags().contains(ChaosGem.BOSS_TAG)) return true;
 		String id = BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getPath();
 		return id.equals("wither") || id.equals("ender_dragon") || id.equals("warden") || id.equals("elder_guardian");
 	}
@@ -530,14 +531,15 @@ final class Moments {
 			ms.bossHalfSaid = false;
 			if (Life.now - ms.lastBossCry >= 1200) {
 				ms.lastBossCry = Life.now;
-				Life.S t = Life.pick(crew);
+				Life.S known = Sights.knows(boss, crew), t = known != null ? known : Life.pick(crew);
 				if (t != null) {
+					String own = known != null ? Sights.say(boss, t) : null;
 					String bname = boss.getName().getString();
 					t.lookId = boss.getId(); t.lookUntil = Life.now + 60;
 					Life.face(t.f, t.r, "angry", 70);
 					if (!Life.busy(t)) Life.gesture(t.f, "lunge", 20, boss.getId());
 					Life.particles(t.f, "minecraft:crit", 8);
-					Life.sayText(t, switch (t.r.key) {
+					Life.sayText(t, own != null ? own : switch (t.r.key) {
 						case "emma" -> bname + "?! Stay right by me — we're taking it down together!";
 						case "leo" -> bname + ". Hold the line.";
 						case "celi" -> "Ooh, " + bname + "! Big target — let's make some waves!";

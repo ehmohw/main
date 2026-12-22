@@ -48,6 +48,7 @@ final class Reactions {
 	private Reactions() {}
 
 	static void init() {
+		Sights.init();
 		ServerLivingEntityEvents.AFTER_DAMAGE.register((e, src, dealt, taken, blocked) -> { if (e instanceof ServerPlayer p && taken > 0) hurt(p, taken); });
 		ServerLivingEntityEvents.AFTER_DEATH.register(Reactions::death);
 		EntitySleepEvents.START_SLEEPING.register((e, pos) -> { if (e instanceof ServerPlayer p) bed(p, pos); });
@@ -63,7 +64,10 @@ final class Reactions {
 		ServerLevel level = (ServerLevel) p.level();
 		if (pp.sleeping) for (Life.S st : crew) if (st.act.equals("bed") && st.arrived && st.lying == 0) Life.lie(st, 2);
 		// thunder: a bolt within 48
-		if (Life.now - pp.lastThunder > 200 && !level.getEntitiesOfClass(LightningBolt.class, p.getBoundingBox().inflate(48), b -> b.tickCount <= Life.RATE + 1).isEmpty()) {
+		List<LightningBolt> bolts = Life.now - pp.lastThunder > 200 ? level.getEntitiesOfClass(LightningBolt.class, p.getBoundingBox().inflate(48), b -> b.tickCount <= Life.RATE + 1) : List.of();
+		if (!bolts.isEmpty()) bolts.sort(java.util.Comparator.comparingDouble(b -> b.distanceToSqr(p)));
+		if (!bolts.isEmpty() && Sights.bolt(p, crew, bolts.get(0))) pp.lastThunder = Life.now;
+		else if (!bolts.isEmpty()) {
 			pp.lastThunder = Life.now;
 			for (Life.S st : crew) { if (Life.busy(st) && !st.f.isOrderedToSit()) continue; Life.gesture(st.f, "flinch", 14, -1); Life.face(st.f, st.r, "surprised", 40); }
 			Life.S t = Life.pick(crew);
@@ -741,7 +745,7 @@ final class Reactions {
 	/** a big kill (by you or one of them): a cheer, a point */
 	static void death(LivingEntity dead, net.minecraft.world.damagesource.DamageSource src) {
 		if (!Roster.ready() || dead instanceof Player || dead.level().isClientSide()) return;
-		if (dead.getMaxHealth() < 40 && !dead.entityTags().contains("bm.boss")) return;
+		if (dead.getMaxHealth() < 40 && !dead.entityTags().contains("bm.boss") && !Sights.isBoss(dead)) return;
 		Entity k = src.getEntity();
 		ServerPlayer p = k instanceof ServerPlayer sp ? sp : k instanceof TamableAnimal ta && ta.getOwner() instanceof ServerPlayer sp ? sp : null;
 		if (p == null) return;
