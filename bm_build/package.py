@@ -1,5 +1,10 @@
-"""Package dist/ zips deterministically (fixed timestamps), so an unchanged resource pack keeps the same SHA1."""
-import os, zipfile, hashlib, shutil
+"""Package dist/ zips deterministically (fixed timestamps), so an unchanged resource pack keeps the same SHA1.
+
+    python3 package.py          the packs that changed since their zip, then the mod's jar, then the one zip to send
+    python3 package.py --all    zip both packs again, whatever their age
+(3.5t: made quick - the owner: "Gemini was still much faster in packaging and sending". An unchanged pack's zip is kept, the source
+zip nobody was sent is gone (git has it), Gradle works offline, and a build that fails says so at once instead of three times.)"""
+import os, sys, zipfile, hashlib, shutil
 root = os.path.dirname(os.path.abspath(__file__)); dist = root + '/dist'     # (3.3a: its own tree - not always /home/claude/bm_build)
 
 
@@ -28,17 +33,23 @@ for _pk in ('BlackMarket_DP', 'BlackMarket_RP'):
     assert int(open(_st).read()) == _n, f'{_pk}: {_n} files, but the build finished with {open(_st).read()} - rebuild'
 # 2.21: one pack - the full build (dungeons included) is the release
 os.makedirs(dist, exist_ok=True)
+def fresh(pk):
+    """is dist's zip of this pack newer than everything in the pack?"""
+    z = f'{dist}/{pk}.zip'
+    if '--all' in sys.argv or not os.path.exists(z): return False
+    t = os.path.getmtime(z)
+    return not any(os.path.getmtime(os.path.join(b, f)) > t for b, _d, fs in os.walk(f'{root}/out_p2/{pk}') for f in fs)
+
+
+_keep = [f'{pk}.zip' for pk in ('BlackMarket_DP', 'BlackMarket_RP') if fresh(pk)]
 for f in os.listdir(dist):
     _p = os.path.join(dist, f)
-    if not os.path.isdir(_p): os.remove(_p)
+    if not os.path.isdir(_p):
+        if f not in _keep: os.remove(_p)
     elif f.startswith('BlackMarket_'): shutil.rmtree(_p)          # (an earlier send's bundle folder; other folders - music - stay)
-zipdir(root + '/out_p2/BlackMarket_DP', dist + '/BlackMarket_DP.zip', [(root + '/README.md', 'README.md'), (root + '/README_PHASE2.md', 'README_DUNGEONS.md')])
-zipdir(root + '/out_p2/BlackMarket_RP', dist + '/BlackMarket_RP.zip')
-with zipfile.ZipFile(dist + '/BlackMarket_source.zip', 'w') as z:
-    for base, dirs, files in os.walk(root):
-        dirs[:] = sorted(d for d in dirs if d not in ('out', 'out_p2', 'dist', '__pycache__', 'build', 'run', '.gradle', 'node_modules'))     # (3.2h: the mod's build, test server and Gradle cache too)
-        for f in sorted(files):
-            p = os.path.join(base, f); add(z, p, 'bm_build/' + os.path.relpath(p, root))
+if _keep: print('unchanged, kept:', ', '.join(_keep))
+if 'BlackMarket_DP.zip' not in _keep: zipdir(root + '/out_p2/BlackMarket_DP', dist + '/BlackMarket_DP.zip', [(root + '/README.md', 'README.md'), (root + '/README_PHASE2.md', 'README_DUNGEONS.md')])
+if 'BlackMarket_RP.zip' not in _keep: zipdir(root + '/out_p2/BlackMarket_RP', dist + '/BlackMarket_RP.zip')
 open(dist + '/SHA1.txt', 'w').write(f"BlackMarket_RP.zip  {sha(dist + '/BlackMarket_RP.zip')}\n")
 for f in ('README.md', 'README_PHASE2.md'): shutil.copy(f'{root}/{f}', f'{dist}/{f}')
 for _pk in ('BlackMarket_DP', 'BlackMarket_RP'):               # (and the zips hold every file of it)
@@ -55,10 +66,9 @@ if os.environ.get('BM_NO_MOD') != '1':
     _sp.run([__import__("sys").executable, root + "/mod/fit_data.py"], check=True)    # (3.2j: how the mod fits the structures to their ground)
     _j25 = '/usr/lib/jvm/java-25-openjdk-amd64'                # (the Fabric toolchain needs Java 25; the container's default is 21)
     _env = dict(os.environ, JAVA_HOME=_j25 if os.path.isdir(_j25) else os.environ.get('JAVA_HOME', ''))
-    for _try in range(3):                                  # (Maven Central rate-limits this container's proxy now and then: try again)
-        _r = _sp.run(['./gradlew', '--no-daemon', '--max-workers=1', '-q', 'build'], cwd=root + '/mod', env=_env, capture_output=True, text=True)
-        if _r.returncode == 0: break
-        __import__('time').sleep(60)
+    _g = ['./gradlew', '-q', 'build']
+    _r = _sp.run(_g + ['--offline'], cwd=root + '/mod', env=_env, capture_output=True, text=True)
+    if _r.returncode and 'offline' in _r.stdout + _r.stderr: _r = _sp.run(_g, cwd=root + '/mod', env=_env, capture_output=True, text=True)   # (a fresh container: fetch once)
     assert _r.returncode == 0, 'the companion mod did not build:\n' + _r.stdout[-3000:] + _r.stderr[-3000:]
     shutil.copy(f'{root}/mod/build/libs/bmcompanion-{_ver}.jar', f'{dist}/BlackMarket_Companion-{_ver}.jar')
     print(f'BlackMarket_Companion-{_ver}.jar  {os.path.getsize(dist + f"/BlackMarket_Companion-{_ver}.jar") // 1048576} MB')

@@ -147,7 +147,8 @@ follower to the every-follower tests (t138 figurines, t146 frames, t156 dolls, t
 **Rapid commits; the owner playtests.** Make the change, compile it, commit and push it in small commits, and say plainly what
 hasn't been tried in game. Don't run bot sweeps or film the client unless the owner asks, or a bug can't be found by reading.
 Full builds and long checks eat the owner's usage, so (their call, after v3.5s):
-- **Mod-only change:** compile, `package.py` with the packs already built, send. No pack build.
+- **Mod-only change:** compile, `package.py` with the packs already built, send. No pack build. (`package.py` keeps an unchanged pack's zip,
+  so this takes about a minute.) **Send as soon as a batch works; never hold a finished batch back to add more to it.**
 - **Small datapack or art fix:** change the source AND make the same edit in the built pack (`out_p2`), in the same commit's work; run
   only the checks that touch it; package and send. Look at the built file first: later passes rewrite lines (tag gates, `mod/ft`
   numbering, the clock compiled into `ticks.json`), so an edit to a loop line has to be made in its compiled form too. If that isn't
@@ -178,6 +179,8 @@ host by `Bodies.kin` (a shared tag stem, NPC with NPC), so a new display that is
   takes the pack's printed lines (`Name: "words"`) off chat and the hotbar and gives them to the follower. `Speech.note` is for "+7 bond".
 - Sleep (3.5t) is a state, `Life.lie` / `st.lying`, not a gesture: nothing sent to a sleeper moves it, and the host's tag `bm.lfz` keeps the
   pack's fidgets off it. Night, safe, and you idle for three minutes (`Idle.SLEEP_AFTER`).
+- `Sights` (3.5t) - what they say of the pack's places, dread mobs, close lightning and its bosses. A new structure, dread mob or boss gets its
+  lines there (`PLACES`, `DREAD`, `BOSSES`; its tag in `TAGS` / `BOSS_TAGS`), from whoever has a reason to speak. `Memo.places` remembers where you've been.
 - `ChaosBoss` - the Gem of Chaos's fight: every blow is shown before it lands. `#cxfight bm.bm` 1 keeps Stalkers away.
 - **Buttons are the mod's (the owner's rule).** A press goes as the mod's packet to `Ui.press`, which runs the compiled router at once: no
   `/trigger` in chat, no trigger score. New menus: build them in Java where the system is in Java, else add the button as

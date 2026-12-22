@@ -1,4 +1,4 @@
-# Button codes (`/trigger bm.act set N`) - v3.5s
+# Button codes (`/trigger bm.act set N`) - v3.5t
 
 Written by `buttons.py` at the end of every build (`python3 gen_dp.py --phase2`); for any build: `python3 buttons.py <BlackMarket_DP dir> <version>`. Edit only the **Notes** - they are kept as written.
 
@@ -4480,7 +4480,7 @@ In 1-9999, outside every route of `p28/act` and on no button.
 
 ## Revision log
 
-### v3.5s
+### v3.5t
 - **3249** added: Cracked Prism — VESPER'S STOCK BOOK · the Dread Broker
 - **3915** added: The Gem of Chaos — p103/tl/main
 - **4957** added: Size: Companion / Full — The Sovereign's Eye
