@@ -160,11 +160,17 @@ final class Reactions {
 		if (!Life.busy(t)) Life.gesture(t.f, "flinch", 16, c.getId());
 		Life.sayText(t, switch (t.r.key) {
 			case "emma" -> "CREEPER! Watch out — jump back!!";
-			case "leo" -> "Creeper hissing — SHIELDS UP! Back away!";
+			case "leo" -> "Creeper! Shield up — move!";
 			case "celi" -> "WHOA, CREEPER!! Move, move, MOVE!";
 			case "tul" -> "Fuse is lit — CREEPER AT YOUR BACK!";
 			case "gem" -> "?!";
-			default -> "Watch out — Creeper's about to blow!!";
+			case "bender" -> "(BARK! BARK! He tugs back frantically at the hissing Creeper!)";
+			case "bones" -> "(snaps his jaws urgently toward the hissing Creeper!)";
+			case "henry" -> "(Henry puffs up and hisses sharply at the Creeper!)";
+			case "nia" -> "(Nia lets out an alarmed yowl toward the Creeper!)";
+			case "gdoodle" -> "(SHRIEKING GOLDEN HONK at the hissing Creeper!)";
+			case "kw" -> "(violent warning crackle of static!)";
+			default -> t.r.animal() ? "(alerts you urgently to the hissing Creeper!)" : "Watch out — Creeper's about to blow!!";
 		});
 		Life.at(p, "playsound minecraft:block.note_block.pling player @a[distance=..12] ~ ~ ~ 0.9 1.85");
 	}
@@ -211,7 +217,13 @@ final class Reactions {
 								case "chef" -> "Fresh off the line! Hand it over and I'll sear it up!";
 								case "fishy" -> "...Wait. We're not eating that one right in front of me, are we?";
 								case "gem" -> ":D";
-								default -> "Nice reel! Great catch!";
+								case "bender" -> "(tail wagging furiously at the fresh catch!)";
+								case "bones" -> "(snaps eagerly at the fresh fish — happy blubs!)";
+								case "henry" -> "(Henry's eyes go wide as saucers — loud purr!)";
+								case "nia" -> "(Nia chirps excitedly at the fish, bell jingling!)";
+								case "gdoodle" -> "(flaps her golden wings with an excited HONK!)";
+								case "kw" -> "(rumbles approvingly with a bright spark)";
+								default -> t.r.animal() ? "(cheers happily at your catch!)" : "Nice reel! Great catch!";
 							});
 							Life.face(t.f, t.r, "happy", 60);
 							if (!Life.busy(t)) Life.gesture(t.f, "cheer", 26, p.getId());
@@ -222,7 +234,14 @@ final class Reactions {
 								case "emma" -> "Pfft — hey, maybe someone really needed that soggy old boot!";
 								case "celi" -> "Hahaha, cleaning up the river one piece of junk at a time!";
 								case "tul" -> "Har! Seen better treasure washed up on a sandbar — cast again!";
-								default -> "Heh, better luck on the next cast!";
+								case "gem" -> "lol";
+								case "bender" -> "(sniffs the soggy catch and sneezes politely)";
+								case "bones" -> "(blinks at the soggy catch with an unimpressed blub)";
+								case "henry" -> "(Henry gives the junk a deeply unimpressed look)";
+								case "nia" -> "(Nia pokes the soggy catch once, then walks away)";
+								case "gdoodle" -> "(honks in mild golden amusement at the soggy catch)";
+								case "kw" -> "(crackles dryly at the junk)";
+								default -> t.r.animal() ? "(tilts head at the soggy catch)" : "Heh, better luck on the next cast!";
 							});
 							Life.face(t.f, t.r, "happy", 50);
 							if (!Life.busy(t)) Life.gesture(t.f, "laugh", 28, p.getId());
@@ -255,11 +274,17 @@ final class Reactions {
 		Life.particles(t.f, "minecraft:end_rod", 8);
 		Life.sayText(t, switch (t.r.key) {
 			case "emma" -> "Ooh, " + ore + "!! Shiny! Check if there's more in the vein!";
-			case "leo" -> "Good eye — " + ore + "! Solid haul down here.";
+			case "leo" -> "Good eye — " + ore + ". Solid haul.";
 			case "tul" -> "Arr, " + ore + "! Now THAT'S proper plunder!";
 			case "pearlq" -> "Exquisite! Fresh " + ore + " — what a splendid find!";
 			case "gem" -> ":O !";
-			default -> "Whoa, " + ore + "! Nice find!";
+			case "bender" -> "(sniffs the glittering " + ore + " with an approving woof!)";
+			case "bones" -> "(circles the sparkling " + ore + " with happy bubbles!)";
+			case "henry" -> "(Henry bats curiously at a glimmering fleck of " + ore + ")";
+			case "nia" -> "(Nia's eyes gleam brightly at the shiny " + ore + "!)";
+			case "gdoodle" -> "(fluffs her gold feathers and lets out an appreciative HONK at the " + ore + "!)";
+			case "kw" -> "(sparks dance eagerly toward the " + ore + ")";
+			default -> t.r.animal() ? "(eyes the glittering " + ore + " excitedly!)" : "Whoa, " + ore + "! Nice find!";
 		});
 		Memory.gain(t, 1);
 	}
@@ -280,15 +305,31 @@ final class Reactions {
 		if (t == null) t = Life.pick(crew);
 		if (t == null) return;
 		String food = use.getHoverName().getString();
-		boolean dog = "gdoodle".equals(t.r.key) || "bender".equals(t.r.key) || "henry".equals(t.r.key);
-		if (dog) {
-			Life.sayText(t, "*stares intently at your " + food + ", tail wagging at full speed!*");
+		if ("bender".equals(t.r.key)) {
+			Life.sayText(t, "(stares intently at your " + food + ", tail wagging at full speed!)");
 			if (!Life.busy(t)) Life.gesture(t.f, "wag", 36, p.getId());
 			Life.face(t.f, t.r, "happy", 60);
+		} else if ("gdoodle".equals(t.r.key)) {
+			Life.sayText(t, "(eyes your " + food + " hopefully with a soft golden honk!)");
+			if (!Life.busy(t)) Life.gesture(t.f, "hop", 20, p.getId());
+			Life.face(t.f, t.r, "happy", 60);
+		} else if ("henry".equals(t.r.key) || "nia".equals(t.r.key)) {
+			Life.sayText(t, "(" + t.r.name + " stares unblinkingly at your " + food + ", purring hopefully)");
+			Life.face(t.f, t.r, "happy", 60);
+		} else if ("bones".equals(t.r.key)) {
+			Life.sayText(t, "(watches your " + food + " with big, hopeful shark eyes)");
+			Life.face(t.f, t.r, "happy", 60);
+		} else if ("gem".equals(t.r.key)) {
+			Life.sayText(t, "o3o");
+		} else if ("kw".equals(t.r.key)) {
+			Life.sayText(t, "(watches you eat with a low, curious hum of static)");
 		} else if ("chef".equals(t.r.key)) {
 			Life.sayText(t, "Mmm, " + food + "? Decent choice — though give me two minutes with a skillet and I'd make it five-star!");
 			if (!Life.busy(t)) Life.gesture(t.f, "nod", 24, p.getId());
 			Life.face(t.f, t.r, "happy", 60);
+		} else if (t.r.animal()) {
+			Life.sayText(t, "(watches your " + food + " with bright, hopeful eyes)");
+			Life.face(t.f, t.r, "happy", 50);
 		} else {
 			Life.sayText(t, switch (t.r.key) {
 				case "emma" -> "Ooh, snack break! Save me a bite of that " + food + "!";
@@ -407,7 +448,7 @@ final class Reactions {
 		}
 		if (talker != null && Life.now - pp.lastCampfire > 3600) {
 			pp.lastCampfire = Life.now;
-			Life.sayText(talker, campfireLine(talker.r.key));
+			Life.sayText(talker, campfireLine(talker.r));
 			Life.face(talker.f, talker.r, "happy", 100);
 			Life.particles(talker.f, "minecraft:flame", 4);
 		}
@@ -426,20 +467,24 @@ final class Reactions {
 		return best;
 	}
 
-	private static String campfireLine(String key) {
-		return switch (key) {
+	private static String campfireLine(Roster.F r) {
+		return switch (r.key) {
 			case "emma" -> "Nothing beats warming up by a campfire with everyone after a long day.";
-			case "leo" -> "Fire's steady, perimeter's quiet. I'll take first watch while you rest.";
+			case "leo" -> "Fire's steady. I'll take first watch.";
 			case "celi" -> "Okay, even I have to admit — a warm campfire hits different.";
 			case "tul" -> "Cracklin' embers and good company. Now that's a proper camp!";
 			case "chef" -> "Hold on — if we had skewers I'd be roasting dinner over these coals right now!";
 			case "apo" -> "A humble flame, yet even the sun began as a spark. Rest easy.";
 			case "demo" -> "Warmth in the dark... don't get too comfortable, but enjoy the quiet.";
 			case "pearlq" -> "How wonderfully cozy. Let us stay by the firelight a little while longer.";
-			case "gdoodle" -> "*curls up happily beside the crackling campfire, tail thumping!*";
-			case "bender" -> "*flops down warm by the embers with a contented huff!*";
+			case "gdoodle" -> "(tucks her beak under a golden wing beside the crackling campfire)";
+			case "bender" -> "(folds himself in half warm by the embers with a contented huff)";
+			case "henry" -> "(Henry curls tightly near the warm embers, purring softly)";
+			case "nia" -> "(Nia loafs contentedly by the firelight, eyes half-closed)";
+			case "bones" -> "(hovers warmly near the crackling fire with a sleepy blub)";
+			case "kw" -> "(hums quietly beside the embers, sparks softening)";
 			case "gem" -> "^-^";
-			default -> "That campfire feels great — nice to slow down and catch our breath.";
+			default -> r.animal() ? "(settles comfortably beside the warm campfire)" : "That campfire feels great — nice to slow down and catch our breath.";
 		};
 	}
 
@@ -452,7 +497,7 @@ final class Reactions {
 			pp.wasDreadNight = true;
 			Life.S t = Life.pick(crew);
 			if (t != null) {
-				Life.sayText(t, dreadLine(t.r.key));
+				Life.sayText(t, dreadLine(t.r));
 				Life.face(t.f, t.r, "surprised", 80);
 				if (!Life.busy(t)) Life.gesture(t.f, "flinch", 18, -1);
 			}
@@ -476,7 +521,7 @@ final class Reactions {
 			pp.lastBiomeSay = Life.now;
 			Life.S t = Life.pick(crew);
 			if (t != null) {
-				Life.sayText(t, placeLine(t.r.key, place));
+				Life.sayText(t, placeLine(t.r, place));
 				String mood = (place.equals("cherry_grove") || place.equals("mushroom")) ? "happy" : "surprised";
 				Life.face(t.f, t.r, mood, 70);
 				if (!Life.busy(t)) Life.gesture(t.f, mood.equals("happy") ? "hop" : "lookup", 24, -1);
@@ -484,49 +529,71 @@ final class Reactions {
 		}
 	}
 
-	private static String dreadLine(String key) {
-		return switch (key) {
+	private static String dreadLine(Roster.F r) {
+		return switch (r.key) {
 			case "emma" -> "The sky just turned wrong... stay close to me, okay? It's a Dread Night!";
-			case "leo" -> "Dread Night! Blades ready — nobody gets past my shield tonight.";
+			case "leo" -> "Dread Night. Blades ready. Stay close.";
 			case "celi" -> "Ugh, Dread Night chills! Stick together and watch the shadows!";
 			case "apo" -> "A Dread Night falls. Keep my sunlight close — do not let the dark isolate you.";
 			case "demo" -> "Heh... Dread Night. Stay sharp; the things out tonight don't play fair.";
 			case "gem" -> "ToT";
+			case "bender" -> "(ears flatten and a low warning growl rumbles as the Dread Night falls)";
+			case "bones" -> "(circles tightly beside you as the sky turns dark with Dread)";
+			case "henry" -> "(Henry's fur bristles at the unnatural Dread Night sky)";
+			case "nia" -> "(Nia presses close to your leg, hissing softly at the Dread Night)";
+			case "gdoodle" -> "(hisses nervously and spreads her golden wings against the Dread Night)";
+			case "kw" -> "(crackles intensely as Dread fills the night air)";
 			case "keeper" -> "The threads pull taut... a Dread Night has begun. Hold fast to your crew.";
-			default -> "Something's wrong with the night sky... a Dread Night! Stay close!";
+			default -> r.animal() ? "(bristles uneasily as the Dread Night settles in)" : "Something's wrong with the night sky... a Dread Night! Stay close!";
 		};
 	}
 
-	private static String placeLine(String key, String place) {
+	private static String placeLine(Roster.F r, String place) {
+		if (r.animal() || "kw".equals(r.key)) {
+			if ("gem".equals(r.key)) {
+				return switch (place) {
+					case "cherry_grove", "mushroom" -> ":D";
+					case "end" -> ":O ...";
+					default -> ">_<";
+				};
+			}
+			return switch (place) {
+				case "cherry_grove" -> "gdoodle".equals(r.key) ? "(snaps playfully at drifting pink petals with a happy honk!)" : "(watches the falling cherry petals with bright, curious eyes)";
+				case "mushroom" -> "(sniffs the giant mushrooms curiously, relaxed and at ease)";
+				case "nether" -> "(bristles against the blistering Nether heat, staying close to you)";
+				case "end" -> "(peers nervously out over the endless End void, sticking right by you)";
+				case "deep_dark" -> "(goes dead silent in the Deep Dark, stepping softly beside you)";
+				default -> "(glances warily at the pale, shadowy trees)";
+			};
+		}
+		String key = r.key;
 		return switch (place) {
 			case "nether" -> switch (key) {
 				case "emma" -> "Whoa, it's scorching down here! Watch your step around all that lava!";
 				case "celi" -> "No water anywhere down here... let's make this quick, yeah?";
-				case "leo" -> "Nether heat's brutal on armor. Keep your guard up around piglins and ghasts.";
+				case "leo" -> "Nether heat's brutal. Watch for ghasts.";
 				case "tul" -> "My frost's hissin' in this heat! Good thing I pack extra chill!";
 				default -> "Whew, the Nether never gets any cooler. Stay sharp!";
 			};
 			case "end" -> switch (key) {
 				case "emma" -> "All that endless void below... stay right beside me, okay?";
 				case "keeper" -> "The End — where loose threads unravel into starlight. Tread lightly.";
-				case "gem" -> ":O ...";
 				default -> "Don't look down into the void... and don't stare at the Endermen!";
 			};
 			case "deep_dark" -> switch (key) {
-				case "leo" -> "Shh... Deep Dark. Quiet steps — don't wake whatever's listening down here.";
-				case "emma" -> "*whispers* Sculk everywhere... let's tiptoe, okay?";
+				case "leo" -> "Deep Dark. Quiet steps.";
+				case "emma" -> "(whispers) Sculk everywhere... let's tiptoe, okay?";
 				case "demo" -> "Sculk sensors... breathe quiet, move smart.";
-				default -> "*whispers* Deep Dark... watch the sensors and stay quiet!";
+				default -> "(whispers) Deep Dark... watch the sensors and stay quiet!";
 			};
 			case "cherry_grove" -> switch (key) {
 				case "emma" -> "Cherry blossoms! Oh, I love it here — look at all the pink petals!";
 				case "pearlq" -> "What a lovely cherry grove — practically made for a stroll.";
-				case "gdoodle" -> "*snaps happily at drifting cherry petals!*";
 				default -> "Whoa, cherry blossoms everywhere! What a peaceful spot.";
 			};
 			case "pale_garden" -> switch (key) {
 				case "emma" -> "This Pale Garden gives me goosebumps... keep your eyes on the trees.";
-				case "leo" -> "Pale oak and watching eyes. Don't turn your back on a Creaking.";
+				case "leo" -> "Pale oak. Watch your back.";
 				default -> "Creepy quiet in this Pale Garden... watch the shadows between the trunks.";
 			};
 			default -> "Mushroom islands! At least nothing hostile spawns out here — nice breather.";
@@ -548,13 +615,18 @@ final class Reactions {
 		pp.lastCushionBond = Life.now;
 		String line = switch (best.r.key) {
 			case "emma" -> "Sitting right here with you like this... honestly, it's my favorite part of every adventure.";
-			case "leo" -> "You've got my shield for life, you know. Good to just sit and breathe for a minute.";
+			case "leo" -> "My shield is yours. Good to rest.";
 			case "celi" -> "Don't make a big deal out of it, okay? ...I'm really glad you're my partner.";
 			case "pearlq" -> "In all my travels, I have never known finer company than right beside you.";
 			case "apo" -> "Beside you, even the quietest hour shines like noon. Thank you for walking with me.";
-			case "gdoodle" -> "*leans warmly against your side on the cushion with the happiest sigh!*";
+			case "gdoodle" -> "(rests a warm golden wing gently against your shoulder with a soft honk)";
+			case "bender" -> "(folds himself warmly against your side on the cushion with a blissful sigh)";
+			case "henry" -> "(Henry curls up right beside you, purring loud enough to feel)";
+			case "nia" -> "(Nia leans warmly against you, purring softly)";
+			case "bones" -> "(rests his snout gently near your knee with a warm, sleepy blub)";
+			case "kw" -> "(hums beside you like a gentle, steady transformer)";
 			case "gem" -> "<3";
-			default -> "Just sitting here together after everything we've been through... wouldn't trade it for anything.";
+			default -> best.r.animal() ? "(leans warmly beside you on the cushion)" : "Just sitting here together after everything we've been through... wouldn't trade it for anything.";
 		};
 		Life.sayText(best, line);
 		Life.face(best.f, best.r, "love", 120);
@@ -627,13 +699,20 @@ final class Reactions {
 		p.sendOverlayMessage(banner);
 		String line = switch (saver.r.key) {
 			case "emma" -> "Not on my watch! Hang on — I've got you!";
-			case "leo" -> "Get behind my shield! Nobody's taking you down today!";
+			case "leo" -> "Behind my shield. Now.";
 			case "celi" -> "Hey, don't you dare fall! Back off, all of you!";
 			case "apo" -> "Solar ward! Rise — your light isn't going out here!";
 			case "demo" -> "Tch... stay standing! I'm not done fighting beside you!";
 			case "tul" -> "Hold the line! Catch your breath — I'll shove 'em back!";
 			case "pearlq" -> "Hands off my partner! Take a breath — I have you!";
-			default -> "I've got you! Catch your breath — I won't let you fall!";
+			case "bender" -> "(leaps fiercely between you and the danger, barking them back!)";
+			case "bones" -> "(lunges around you in a fierce protective surge!)";
+			case "henry" -> "(Henry darts in front of you with a fierce hiss, driving foes back!)";
+			case "nia" -> "(Nia leaps bravely in front of you, hissing fiercely!)";
+			case "gdoodle" -> "(flares her golden wings wide with a thunderous protective HONK!)";
+			case "kw" -> "(crouches over you like a crackling wall of lightning!)";
+			case "gem" -> "(the Gem flares dazzling bright around you: >_< !)";
+			default -> saver.r.animal() ? "(throws itself fiercely between you and the danger!)" : "I've got you! Catch your breath — I won't let you fall!";
 		};
 		Life.sayText(saver, line);
 		Life.face(saver.f, saver.r, "surprised", 80);

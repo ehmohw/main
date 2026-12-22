@@ -199,7 +199,7 @@ final class Touch {
 		if (m.lastFedDay == day) {
 			Life.face(st.f, st.r, "happy", 40);
 			if (!st.f.isOrderedToSit() && !st.f.isInSittingPose()) Life.gesture(st.f, "nod", 20, p.getId());
-			Life.sayText(st, "I'm still full from earlier today — save that " + foodName + " for tomorrow!");
+			Life.sayText(st, feedReaction(st.r, foodName, id, "full", false));
 			p.sendOverlayMessage(Component.literal("Already fed " + st.r.name + " today (1 meal per in-game day).").withStyle(s -> s.withColor(0xAAAAAA)));
 			return;
 		}
@@ -211,9 +211,7 @@ final class Touch {
 			Life.face(st.f, st.r, "angry", 60);
 			Life.particles(st.f, "minecraft:smoke", 5);
 			Life.at(st.f, "playsound minecraft:entity.villager.no player @a[distance=..12] ~ ~ ~ 0.65 1.1");
-			Life.sayText(st, "fishy".equals(st.r.key) && (id.contains("cod") || id.contains("salmon") || id.contains("fish"))
-				? "HEY!! Are you seriously trying to feed me FISH?! Put that away!"
-				: "Ugh, no thanks — I really dislike " + foodName + "!");
+			Life.sayText(st, feedReaction(st.r, foodName, id, "dislike", false));
 			p.sendOverlayMessage(Component.literal(st.r.name + " dislikes " + foodName + "! (0 Bond XP — try another food)").withStyle(s -> s.withColor(0xFF7060)));
 			return;
 		}
@@ -243,9 +241,7 @@ final class Touch {
 			Life.particles(st.f, "minecraft:heart", 8);
 			Life.particles(st.f, "minecraft:end_rod", 6);
 			Life.at(st.f, "playsound minecraft:entity.player.levelup player @a[distance=..14] ~ ~ ~ 0.55 1.5");
-			Life.sayText(st, firstFind
-				? "WAIT — " + foodName + "?! How did you know that's my absolute FAVORITE food?! Thank you!!"
-				: "Ooh, " + foodName + "! My absolute favorite — you always spoil me!");
+			Life.sayText(st, feedReaction(st.r, foodName, id, "fav", firstFind));
 			p.sendOverlayMessage(Component.literal(firstFind
 				? "✦ FAVORITE FOOD DISCOVERED! " + st.r.name + " loves " + foodName + "! (+" + xp + " Bond XP) ✦"
 				: "✦ Fed " + st.r.name + " their favorite " + foodName + "! (+" + xp + " Bond XP) ✦")
@@ -257,7 +253,7 @@ final class Touch {
 			if (!st.f.isOrderedToSit() && !st.f.isInSittingPose()) Life.gesture(st.f, st.r.animal() ? "wag" : "nod", 24, p.getId());
 			Life.face(st.f, st.r, "happy", 60);
 			Life.particles(st.f, "minecraft:heart", 4);
-			Life.sayText(st, "Mmm, " + foodName + "! Really hits the spot — thanks!");
+			Life.sayText(st, feedReaction(st.r, foodName, id, "like", false));
 			p.sendOverlayMessage(Component.literal(st.r.name + " enjoyed the " + foodName + "! (+7 Bond XP)").withStyle(s -> s.withColor(0x80FF40)));
 			Memory.gain(st, 7);
 		} else {
@@ -265,11 +261,119 @@ final class Touch {
 			if (!st.f.isOrderedToSit() && !st.f.isInSittingPose()) Life.gesture(st.f, "nod", 20, p.getId());
 			Life.face(st.f, st.r, "happy", 50);
 			Life.particles(st.f, "minecraft:happy_villager", 4);
-			Life.sayText(st, "Thanks for the " + foodName + "! Appreciate the meal.");
+			Life.sayText(st, feedReaction(st.r, foodName, id, "ok", false));
 			p.sendOverlayMessage(Component.literal("Fed " + st.r.name + " " + foodName + ". (+4 Bond XP)").withStyle(s -> s.withColor(0x90E890)));
 			Memory.gain(st, 4);
 		}
 		Bonds.touch();
+	}
+
+	/** 3.5o: Strictly honors non-verbal followers (gem, bender, bones, henry, nia, gdoodle) and terse voices (kw, bloo, glitch) */
+	private static String feedReaction(Roster.F r, String foodName, String id, String kind, boolean firstFind) {
+		switch (r.key) {
+			case "gem" -> {
+				return switch (kind) {
+					case "full" -> "(the Gem pats itself contentedly: -_-)";
+					case "dislike" -> "(the Gem backs away from the " + foodName + ": D:)";
+					case "fav" -> "(the Gem sparkles wildly over the " + foodName + ": <3 <3 <3)";
+					case "like" -> "(the Gem chimes happily: :3)";
+					default -> "(the Gem absorbs the " + foodName + ": :))";
+				};
+			}
+			case "bender" -> {
+				return switch (kind) {
+					case "full" -> "(he sniffs the " + foodName + " politely, belly already full, and wags once)";
+					case "dislike" -> "(he sneezes at the " + foodName + " and backs away)";
+					case "fav" -> "(he gobbles the " + foodName + " eagerly — tail going so fast his whole back end wags!)";
+					case "like" -> "(he takes the " + foodName + " gently, tail wagging happily)";
+					default -> "(he munches the " + foodName + " and gives a happy little huff)";
+				};
+			}
+			case "bones" -> {
+				return switch (kind) {
+					case "full" -> "(he nudges your hand softly, already full for today)";
+					case "dislike" -> "(he spits the " + foodName + " away, deeply offended)";
+					case "fav" -> "(CHOMP! The " + foodName + " is gone in one ecstatic bite — happy blubs!)";
+					case "like" -> "(chomp! He bumps your hand happily with his snout)";
+					default -> "(he snaps up the " + foodName + " with a satisfied blub)";
+				};
+			}
+			case "henry" -> {
+				return switch (kind) {
+					case "full" -> "(Henry blinks lazily at the " + foodName + ", already fed today)";
+					case "dislike" -> "(Henry gives the " + foodName + " a look of pure feline betrayal)";
+					case "fav" -> "(Henry purrs so hard he vibrates over the " + foodName + "!)";
+					case "like" -> "(Henry accepts the " + foodName + " graciously with a low mrrp)";
+					default -> "(Henry nibbles the " + foodName + " and washes a paw, pleased)";
+				};
+			}
+			case "nia" -> {
+				return switch (kind) {
+					case "full" -> "(Nia turns her nose up gently — already had her treat today)";
+					case "dislike" -> "(Nia hisses at the " + foodName + " and flicks her tail)";
+					case "fav" -> "(Nia chirps brightly and devours the " + foodName + ", bell jingling!)";
+					case "like" -> "(Nia purrs happily as she eats the " + foodName + ")";
+					default -> "(Nia nibbles the " + foodName + " with a soft mew)";
+				};
+			}
+			case "gdoodle" -> {
+				return switch (kind) {
+					case "full" -> "(she preens her gold leaf calmly — already full for today)";
+					case "dislike" -> "(she HONKS indignantly at the " + foodName + " and flaps away!)";
+					case "fav" -> "(she gobbles the " + foodName + " and lets out a triumphant golden HONK!)";
+					case "like" -> "(she pecks up the " + foodName + " with a pleased little honk)";
+					default -> "(she nibbles the " + foodName + " and ruffles her golden feathers)";
+				};
+			}
+			case "kw" -> {
+				return switch (kind) {
+					case "full" -> "(he hums with low static, already fed)";
+					case "dislike" -> "(sparks hiss angrily as he bats the " + foodName + " away)";
+					case "fav" -> "(he purrs like a transformer, crackling brightly with pleased static)";
+					case "like" -> "(he takes the " + foodName + " with a satisfied rumble of thunder)";
+					default -> "(he crunches the " + foodName + " in a giant claw, humming quietly)";
+				};
+			}
+			case "bloo" -> {
+				return switch (kind) {
+					case "full" -> "(he shakes his horned head gently — already full)";
+					case "dislike" -> "No.";
+					case "fav" -> "...Hrn. Favorite. Good human.";
+					case "like" -> "Hrn. Good.";
+					default -> "(he eats the " + foodName + " quietly and nods once)";
+				};
+			}
+			case "glitch" -> {
+				return switch (kind) {
+					case "full" -> "\"ST0M4CH FULL. TRY T0M0RR0W!\"";
+					case "dislike" -> "\"3RR0R: B4D F00D!\"";
+					case "fav" -> "\"F4V0R1T3 F00D UNL0CK3D!! +XP!!\"";
+					case "like" -> "\"YUM.3X3 L04D3D!\"";
+					default -> "\"1T3M C0NSUM3D: " + foodName.toUpperCase(java.util.Locale.ROOT) + ".\"";
+				};
+			}
+			default -> {}
+		}
+		// Safety net for any other non-verbal follower
+		if (r.animal()) {
+			return switch (kind) {
+				case "full" -> "(already full from earlier today)";
+				case "dislike" -> "(backs away from the " + foodName + ")";
+				case "fav" -> "(loves the " + foodName + "!)";
+				default -> "(happily eats the " + foodName + ")";
+			};
+		}
+		return switch (kind) {
+			case "full" -> "I'm still full from earlier today — save that " + foodName + " for tomorrow!";
+			case "dislike" -> "fishy".equals(r.key) && (id.contains("cod") || id.contains("salmon") || id.contains("fish"))
+				? "Good heavens! Are you offering a goldfish FISH?! Put that away at once!"
+				: "Ugh, no thanks — I really dislike " + foodName + "!";
+			case "fav" -> firstFind
+				? "Wait — " + foodName + "?! How did you know that's my absolute favorite?! Thank you!"
+				: "Ooh, " + foodName + "! My absolute favorite — thank you!";
+			case "like" -> "Mmm, " + foodName + "! Really hits the spot — thanks!";
+			default -> "Thanks for the " + foodName + "! Appreciate the meal.";
+		};
 	}
 
 	static boolean follower(Entity e) {

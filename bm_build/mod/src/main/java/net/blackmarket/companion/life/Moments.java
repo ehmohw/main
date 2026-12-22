@@ -114,7 +114,7 @@ final class Moments {
 				Life.face(st.f, st.r, "happy", 70);
 				Life.gesture(st.f, st.r.animal() ? "wag" : "hop", 26, p.getId());
 				Life.particles(st.f, "minecraft:heart", 5);
-				Life.sayText(st, fetchLine(st.r.key, ret));
+				Life.sayText(st, fetchLine(st.r, ret));
 				if (Life.now - ms.lastFetchBond >= 900) {
 					ms.lastFetchBond = Life.now;
 					Memory.gain(st, 2);
@@ -184,17 +184,22 @@ final class Moments {
 		return Life.pick(cands);
 	}
 
-	private static String fetchLine(String key, ItemStack item) {
+	private static String fetchLine(Roster.F r, ItemStack item) {
 		String what = item.is(Items.SNOWBALL) ? "snowball" : item.is(Items.BONE) ? "bone" : "stick";
-		return switch (key) {
-			case "gdoodle" -> "*drops the " + what + " right at your boots, bouncing excitedly for another throw!*";
-			case "bender" -> "*proudly sets the " + what + " at your feet with a happy tail-thump!*";
-			case "henry" -> "*trots back beaming with the " + what + "! Again, again!*";
-			case "nia" -> "*pounces back with the " + what + " and a playful grin!*";
+		return switch (r.key) {
+			case "gdoodle" -> "(drops the " + what + " from her beak and lets out a proud golden HONK!)";
+			case "bender" -> "(proudly sets the " + what + " at your feet, tail going hard!)";
+			case "henry" -> "(Henry drops the " + what + " at your feet, as if he'd hunted it himself)";
+			case "nia" -> "(Nia trots back with the " + what + ", bell jingling proudly)";
+			case "bones" -> "(drops the " + what + " with proud shark tooth marks and a happy blub)";
+			case "gem" -> "(the Gem floats the " + what + " back to you on a ribbon of light: :D)";
+			case "kw" -> "(holds the " + what + " out in a giant crackling claw)";
+			case "bloo" -> "(sets the " + what + " at your feet. Hrn.)";
 			case "emma" -> "Got it! Hehe, throw it further next time — I bet I can still catch it!";
 			case "celi" -> "Boom, retrieved! What, didn't think I had the speed?";
-			case "bloo" -> "*boings back with the " + what + " stuck lightly to its side!*";
-			default -> "Got the " + what + "! Want to toss it again?";
+			default -> r.animal()
+				? "(proudly brings the " + what + " right back to your feet)"
+				: "Got the " + what + "! Want to toss it again?";
 		};
 	}
 
@@ -215,19 +220,23 @@ final class Moments {
 		BlockPos fire = findLitCampfire(level, p.blockPosition(), 7);
 		if (fire == null) return;
 		Vec3 fc = Vec3.atBottomCenterOf(fire);
-		List<Life.S> near = new ArrayList<>();
+		List<Life.S> verbal = new ArrayList<>();
+		Life.S gem = null;
 		for (Life.S st : crew) {
-			if (st.f.distanceToSqr(fc) <= 7 * 7 && st.scene == null && !st.f.isNoAi()) near.add(st);
+			if (st.f.distanceToSqr(fc) > 7 * 7 || st.scene != null || st.f.isNoAi()) continue;
+			if ("gem".equals(st.r.key)) gem = st;
+			else if (!st.r.animal() && !"kw".equals(st.r.key)) verbal.add(st);
 		}
-		if (near.size() < 2) return;
+		if (verbal.size() < 2 && !(gem != null && verbal.size() >= 1)) return;
 
-		// Pick a themed tale if matching followers are around the fire!
-		Life.S emma = findKey(near, "emma"), celi = findKey(near, "celi"), tul = findKey(near, "tul"), gem = findKey(near, "gem"), chef = findKey(near, "chef");
+		// Pick a themed tale — strictly verbal speakers (and Gem only in its emoticon lullaby!)
+		Life.S emma = findKey(verbal, "emma"), celi = findKey(verbal, "celi"), tul = findKey(verbal, "tul"), chef = findKey(verbal, "chef");
 		if (emma != null && celi != null) { ms.taleKind = 3; ms.taleA = emma.f; ms.taleB = celi.f; }
-		else if (tul != null) { ms.taleKind = 1; ms.taleA = tul.f; ms.taleB = other(near, tul).f; }
-		else if (gem != null) { ms.taleKind = 2; ms.taleA = gem.f; ms.taleB = other(near, gem).f; }
-		else if (chef != null) { ms.taleKind = 4; ms.taleA = chef.f; ms.taleB = other(near, chef).f; }
-		else { ms.taleKind = 0; ms.taleA = near.get(0).f; ms.taleB = near.get(1).f; }
+		else if (gem != null && !verbal.isEmpty()) { ms.taleKind = 2; ms.taleA = gem.f; ms.taleB = verbal.get(0).f; }
+		else if (tul != null && verbal.size() >= 2) { ms.taleKind = 1; ms.taleA = tul.f; ms.taleB = other(verbal, tul).f; }
+		else if (chef != null && verbal.size() >= 2) { ms.taleKind = 4; ms.taleA = chef.f; ms.taleB = other(verbal, chef).f; }
+		else if (verbal.size() >= 2) { ms.taleKind = 0; ms.taleA = verbal.get(0).f; ms.taleB = verbal.get(1).f; }
+		else return;
 		ms.lastTale = Life.now;
 		ms.taleStep = 0;
 		ms.taleNext = Life.now;
@@ -352,7 +361,13 @@ final class Moments {
 						case "demo" -> bname + "... heh. Finally, a real fight.";
 						case "tul" -> "All hands on deck — " + bname + " dead ahead!!";
 						case "gem" -> ">_< !";
-						default -> bname + "!! Stay sharp — we've got your back!";
+						case "bender" -> "(plants himself in front of you, growling fiercely!)";
+						case "bones" -> "(snaps his jaws and circles between you and the boss!)";
+						case "henry" -> "(Henry flattens his ears with a low, fierce growl)";
+						case "nia" -> "(Nia arches her back and hisses fiercely!)";
+						case "gdoodle" -> "(spreads her golden wings wide and HONKS defiantly!)";
+						case "kw" -> "(crackles with violent static — ready to strike)";
+						default -> t.r.animal() ? "(braces fiercely beside you!)" : bname + "!! Stay sharp — we've got your back!";
 					});
 				}
 			}
@@ -369,7 +384,13 @@ final class Moments {
 					case "leo" -> "Its guard is cracking — halfway there! Press the attack!";
 					case "celi" -> "We've got it on the ropes!! Finish it off!";
 					case "gem" -> ":D !";
-					default -> "Halfway there — keep up the pressure!!";
+					case "bender" -> "(lets out a fierce, encouraging bark!)";
+					case "bones" -> "(snaps his jaws eagerly — halfway through!)";
+					case "henry" -> "(Henry lashes his tail, eyes locked on the weakening boss)";
+					case "nia" -> "(Nia chirps fiercely, bell jingling!)";
+					case "gdoodle" -> "(HONKS in fierce encouragement, gold feathers flashing!)";
+					case "kw" -> "(arcs of lightning surge brighter around him)";
+					default -> t.r.animal() ? "(surges forward with renewed energy!)" : "Halfway there — keep up the pressure!!";
 				});
 			}
 		}
@@ -409,29 +430,41 @@ final class Moments {
 		Life.at(t.f, sunrise
 			? "particle minecraft:dust{color:[1.0,0.82,0.45],scale:1.2} ~ ~1.3 ~ 0.5 0.4 0.5 0 8"
 			: "particle minecraft:dust{color:[1.0,0.48,0.32],scale:1.2} ~ ~1.3 ~ 0.5 0.4 0.5 0 8");
-		Life.sayText(t, sunrise ? sunriseLine(t.r.key) : sunsetLine(t.r.key));
+		Life.sayText(t, sunrise ? sunriseLine(t.r) : sunsetLine(t.r));
 	}
 
-	private static String sunriseLine(String key) {
-		return switch (key) {
+	private static String sunriseLine(Roster.F r) {
+		return switch (r.key) {
 			case "emma" -> "Look at that sunrise... brand new morning, brand new adventure!";
-			case "leo" -> "Dawn breaks clean. Good morning — ready for whatever today brings.";
+			case "leo" -> "Dawn breaks clean. Ready to move.";
 			case "apo" -> "Ah, the first golden rays of dawn. Always my favorite hour.";
 			case "pearlq" -> "What a breathtaking sunrise. Shall we see what wonders today holds?";
 			case "gem" -> ":)";
-			default -> "Look at that sunrise... feels good to start a fresh day out here.";
+			case "bender" -> "(stretches out long in the morning sunlight, ears perked)";
+			case "bones" -> "(his scales catch the warm pink light of dawn)";
+			case "henry" -> "(Henry blinks lazily into the sunrise)";
+			case "nia" -> "(Nia stretches toward the morning light with a tiny mew)";
+			case "gdoodle" -> "(her gold leaf catches the first rays of dawn, shimmering)";
+			case "kw" -> "(watches the sky brighten in quiet static)";
+			default -> r.animal() ? "(gazes quietly toward the sunrise)" : "Look at that sunrise... feels good to start a fresh day out here.";
 		};
 	}
 
-	private static String sunsetLine(String key) {
-		return switch (key) {
+	private static String sunsetLine(Roster.F r) {
+		return switch (r.key) {
 			case "emma" -> "Whoa, look at the colors in the sky... sunsets out here never get old.";
-			case "leo" -> "Sun's dipping low. Beautiful view — just keep an eye out once dusk settles.";
+			case "leo" -> "Dusk settling. Good view. Stay sharp.";
 			case "celi" -> "Okay, pause everything for a second... that sunset is actually gorgeous.";
 			case "pearlq" -> "How lovely the twilight paints the horizon. Thank you for sharing this moment.";
 			case "keeper" -> "Golden hour — when day and night weave together for a fleeting breath.";
 			case "gem" -> "._.";
-			default -> "What a sunset... nice to pause and watch the sky turn gold.";
+			case "bender" -> "(sits quietly beside you, watching the sky turn gold)";
+			case "bones" -> "(cruises gently through the warm amber twilight)";
+			case "henry" -> "(Henry curls his tail around his paws in the dusk light)";
+			case "nia" -> "(Nia watches the sunset with calm, glowing eyes)";
+			case "gdoodle" -> "(she settles quietly as her gold feathers gleam in the sunset)";
+			case "kw" -> "(watches the fading light in low, steady silence)";
+			default -> r.animal() ? "(gazes quietly out at the sunset)" : "What a sunset... nice to pause and watch the sky turn gold.";
 		};
 	}
 

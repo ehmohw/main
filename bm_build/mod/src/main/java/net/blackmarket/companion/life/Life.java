@@ -494,14 +494,21 @@ public final class Life {
 			at(p, "playsound minecraft:block.amethyst_block.chime player @a[distance=..16] ~ ~ ~ 0.85 1.65");
 			p.sendOverlayMessage(net.minecraft.network.chat.Component.literal("✦ Group Pose! Strike a pose for 8 seconds! (Press F5!) ✦")
 				.withStyle(st -> st.withColor(0xFF90D8).withBold(true)));
-			S talker = pick(crew);
+			S talker = pick(crew.stream().filter(s -> !s.r.animal() && !"kw".equals(s.r.key)).toList());
+			if (talker == null) talker = pick(crew);
 			if (talker != null) sayText(talker, switch (talker.r.key) {
 				case "emma" -> "Say cheese! Everyone look at the camera!";
-				case "leo" -> "Stand tall, crew — make it a good one!";
+				case "leo" -> "Formation set. Hold still.";
 				case "celi" -> "Alright, alright — hold still, don't blink!";
 				case "pearlq" -> "Marvelous! Strike your finest pose, everyone!";
 				case "gem" -> ":D";
-				default -> "Group photo! Hold that pose!";
+				case "bender" -> "(strikes his noblest Fender Bender pose, ears straight up!)";
+				case "gdoodle" -> "(puffs out her golden feathers with a proud HONK!)";
+				case "henry" -> "(Henry sits tall with immaculate feline poise)";
+				case "nia" -> "(Nia tilts her head cutely, bell gleaming)";
+				case "bones" -> "(flares his fins proudly in mid-air!)";
+				case "kw" -> "(strikes a crackling, imposing pose)";
+				default -> talker.r.animal() ? "(strikes a proud pose beside you!)" : "Group photo! Hold that pose!";
 			});
 			return;
 		}

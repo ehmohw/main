@@ -84,8 +84,8 @@ final class GearCombos {
 		new Kit("kw", "Arc Overload",
 			Set.of("staff_of_sparks", "killerwatt_tendrils"), 0x58E8FF,
 			"minecraft:electric_spark", "0.35,0.92,1.0", "minecraft:entity.lightning_bolt.impact", 1.65f,
-			new String[]{ "MAX VOLTAGE — ARC OVERLOAD!", "ZAP 'EM! TOGETHER!", "CRANK THE AMPS TO ELEVEN!", "HIGH VOLTAGE DELIVERY — NOW!" },
-			new String[]{ "YEAH! Feel that static?! Sneak-use beside me and we'll fry the whole room with Arc Overload!", "Hair's standing on end already! Let's discharge some sparks together!", "Careful, that thing runs hot — sneak-use when you're ready to light 'em up!" }),
+			new String[]{ "(arcs of lightning erupt across his frame!)", "CRUSH. STORM.", "(a deafening crack of thunder!)" },
+			new String[]{ "(sparks jump between his claws as he eyes the static weapon)", "(he purrs like a transformer, drawn to the voltage)" }),
 		new Kit("pearlq", "Radiant Pearl Nova",
 			Set.of("oathblade", "pearl_bell", "royal_pearl", "deep_pearl"), 0xFFE8F4,
 			"minecraft:end_rod", "1.0,0.88,0.95", "minecraft:block.amethyst_block.chime", 1.45f,
@@ -113,9 +113,9 @@ final class GearCombos {
 			new String[]{ "The light answers your hand clearly. Sneak-use beside me to unleash a Dawnbreaker Beam.", "A beacon in dark times — let our rays converge when foes draw near." }),
 		new Kit("bones", "Gravewell Reckoning",
 			Set.of("gravewell_staff", "skin_bone", "sanguine_fang"), 0xD8D0C0,
-			"minecraft:soul_fire_flame", "0.82,0.78,0.72", "minecraft:entity.skeleton.ambient", 0.75f,
-			new String[]{ "Rattle 'em — Gravewell Reckoning!", "Bone-chilling combo — NOW!", "From the crypt — STRIKE!", "No rest for the wicked!" },
-			new String[]{ "Ooh, nice rattle on that relic! Sneak-use with me nearby for a Gravewell Reckoning!", "Got a bone to pick with the monsters? Sneak-use and we'll settle the score!" })
+			"minecraft:soul_fire_flame", "0.82,0.78,0.72", "minecraft:entity.dolphin.ambient", 0.75f,
+			new String[]{ "(CHOMP! He surges forward in a wave of spectral teeth!)", "(a fierce, echoing shark roar vibrates the air!)" },
+			new String[]{ "(the skull on his flank seems to glint eagerly at your weapon)", "(he circles you excitedly, fins flaring)" })
 	);
 
 	static final class Track {

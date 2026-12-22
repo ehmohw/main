@@ -117,7 +117,7 @@ final class HomeLife {
 			Life.gesture(f, "wave", 28, nearPlayer.getId());
 			Life.face(f, r, "happy", 60);
 			Life.particles(f, "minecraft:heart", 2);
-			Speech.say(f, r, welcomeLine(r.key), nearPlayer);
+			Speech.say(f, r, welcomeLine(r), nearPlayer);
 			return;
 		}
 
@@ -210,17 +210,21 @@ final class HomeLife {
 		return null;
 	}
 
-	private static String welcomeLine(String key) {
-		return switch (key) {
+	private static String welcomeLine(Roster.F r) {
+		return switch (r.key) {
 			case "emma" -> "Welcome back home! I kept the place nice and cozy for you!";
-			case "leo" -> "Base is secure and all quiet on the perimeter. Welcome back!";
+			case "leo" -> "Base is secure. Welcome back.";
 			case "celi" -> "Hey, look who finally came home! Need a breather?";
 			case "chef" -> "Back just in time — I was just tidying up the kitchen!";
-			case "pearlq" -> "Welcome home, dear friend. Do stay and rest a spell.";
-			case "gdoodle" -> "*bounds over from across the room, tail wagging furiously!*";
-			case "bender" -> "*trots up to greet you at the door with a happy huff!*";
+			case "pearlq" -> "Welcome home, love. Do stay and rest a spell.";
+			case "gdoodle" -> "(waddles over flapping her golden wings with a happy HONK!)";
+			case "bender" -> "(trots up to greet you at the door, tail wagging hard!)";
+			case "bones" -> "(bumps your hand warmly with his snout and flaps a fin)";
+			case "henry" -> "(Henry trots up with a pleased mrrp)";
+			case "nia" -> "(Nia winds around your ankles purring, bell jingling)";
+			case "kw" -> "(gives a low, welcoming hum of static)";
 			case "gem" -> ":D";
-			default -> "Welcome home! Good to see you back at base.";
+			default -> r.animal() ? "(greets you happily as you arrive home)" : "Welcome home! Good to see you back at base.";
 		};
 	}
 }

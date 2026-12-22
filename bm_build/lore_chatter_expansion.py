@@ -485,7 +485,7 @@ EXTRA_LINES = {
     "bender": {
         "idle": [
             "(folds himself completely in half, somehow making it look dignified)",
-            "Fender Bender, dog defender — at your service, ears at full alert!",
+            "(puffs out his white chest like Fender Bender, dog defender — ears at full alert)",
             "(sniffs your pocket with the utmost aristocratic politeness, just in case)",
             "(remembers trotting through northern snow with Leo and Celi, tail thumping once)",
             "(judges the nearest tree thoroughly and approves of it)",
@@ -513,23 +513,23 @@ EXTRA_LINES = {
     "bones": {
         "idle": [
             "(cruises smoothly beside you, dorsal fin cutting the air with quiet pride)",
-            "Fought the Sawshark in the dark waters to keep the survivors safe. I'd do it again.",
-            "The Grand Gem's light still hums in my scales. Good feeling.",
-            "Emma's grown strong since that wreck. Still my job to watch her back — and yours.",
-            "Deep water, dry land — a guardian shark adapts.",
-            "Something tries to bite my crew, it learns who has the bigger teeth.",
-            "Quiet patrol today. I like quiet patrols.",
-            "Smells like salt on the wind... or maybe that's just Celi complaining about dinner.",
-            "Keep swimming forward, {you}. Never stall in rough water.",
-            "My jaw's itching for a real monster, not just stragglers."
+            "(the skull mark on his flank catches the light as he patrols)",
+            "(snaps his jaws once at nothing in particular, keeping them sharp)",
+            "(drifts close beside you like a watchful guardian shark)",
+            "(flaps a fin lazily and lets out a low, contented blub)",
+            "(circles slowly around your heels, scanning for bigger fish)",
+            "(tilts his snout up toward the sky, scales shimmering with Grand Gem light)",
+            "(bumps your elbow gently with his snout, checking on you)",
+            "(cruises a wide protective figure-eight around the crew)",
+            "(lets out a quiet, steady bubble-hum as he glides along)"
         ],
         "hello": [
-            "{other}. Good to swim alongside you.",
-            "Got your flank covered, {other}."
+            "(flaps a fin warmly toward {other} with a friendly blub)",
+            "(glides past {other} with a protective nod of his snout)"
         ],
         "kill": [
-            "Clean chomp. Next?",
-            "Nobody touches this crew."
+            "(CHOMP! Gives a proud victorious fin-flap!)",
+            "(circles triumphantly with happy bubbles!)"
         ]
     },
     "demo": {
@@ -557,24 +557,22 @@ EXTRA_LINES = {
     },
     "kw": {
         "idle": [
+            "(sparks jump lazily between his knuckles)",
+            "(the air around him smells faintly of ozone and rain)",
+            "(he hums like a distant transformer, watching the clouds)",
+            "Quiet. Too quiet.",
+            "(he flexes a giant crackling claw, bored)",
             "I have time. You don't.",
-            "Every doubt is a crack in the glass. I merely listen for the creak.",
-            "Democratus forged the edge; Apophiss woke it. Neither could hold what they made.",
-            "Resist all you like. Resistance only makes the signal louder.",
-            "The shards repel loose Dread. Never the Dread a heart invites inside.",
-            "Quiet out here. Almost peaceful. ...Almost.",
-            "Static hums beneath the stone. Can you hear it, {you}?",
-            "A penguin named me KillerWatt before he fell. Odd little creature. Memorable.",
-            "Buddie Haven burned bright at the end. Even I admit... that was a spectacle.",
-            "Keep moving, {you}. Idle hands make lovely hosts."
+            "(static ripples through the grass beneath his feet)",
+            "(he stares down a stray pebble until it vibrates)"
         ],
         "hello": [
-            "{other}... how delightfully crowded.",
-            "Ah. {other}. We meet again."
+            "(a low crackle of ozone greets {other})",
+            "(he nods once to {other}, sparks dancing along his shoulders)"
         ],
         "kill": [
-            "Predictable. Fragile.",
-            "Short work. As always."
+            "CRUNCH!",
+            "(arcs of purple-blue lightning crackle triumphantly)"
         ]
     },
     "gem": {
@@ -727,16 +725,19 @@ EXTRA_LINES = {
     },
     "gdoodle": {
         "idle": [
-            "(gleams like a freshly polished gold coin, tail wagging in bright arcs!)",
-            "(does a proud little prance, kicking up faint golden sparkles!)",
-            "(sniffs the breeze for adventure — and maybe a golden carrot!)",
-            "(looks up at you with pure, boundless golden-retriever joy!)",
-            "(spins a quick happy circle just because walking with you is the best!)",
-            "(trots beside you beaming like every single day is a jackpot!)",
-            "(boops your hand gently with a shiny golden nose!)",
-            "(bounces excitedly whenever you switch directions!)"
+            "(she preens her gold leaf — a bright sparkle drifts off her wing)",
+            "(she lets out a dignified golden HONK at the horizon)",
+            "(she waddles proudly beside you, feathers gleaming like fresh coins)",
+            "(she flaps her golden wings once, shaking loose a tiny glitter cloud)",
+            "(she eyes a passing chicken with unmistakable royal superiority)",
+            "(she stretches her long golden neck to inspect the trail ahead)",
+            "(she gives a soft, contented honk and struts right at your heel)",
+            "(she ruffles her gilded feathers, very pleased with herself)"
         ],
-        "kill": ["(barks triumphantly in a shower of golden sparkles!)", "(does happy victory zoomies around you!)"]
+        "kill": [
+            "(HONK!! Wings spread wide in golden triumph!)",
+            "(she struts proudly around the fallen foe, honking victoriously!)"
+        ]
     },
     "keeper": {
         "idle": [
