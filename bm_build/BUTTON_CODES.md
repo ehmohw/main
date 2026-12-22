@@ -4347,6 +4347,8 @@ In 1-9999, outside every route of `p28/act` and on no button.
 ## Notes
 
 <!-- notes -->
+- 3.5v: codes 99600-99642 are "What's on your mind?" (`life/Hearts.action`, the Companion's): 99600+i opens a main follower's page (its place
+  in hearts_*.txt), 99640 takes its wish on, 99641 another time, 99642 lets it go. Never routed by the pack.
 - 3.5s: codes 99650-99679 are the Gem of Chaos's, answered by the Companion (`ChaosGem.handleAction`, through `Ui.trigger` and
   `QuietTriggerMixin`); the pack has no buttons for them, so they aren't in the tables above. Don't use them. The pack's own buttons
   for it (phase301): 3249 the catalyst, 3915 its page at the Tailor's, 7442-7446 its looks, 8439 its aura, 8084 its contract, 7074

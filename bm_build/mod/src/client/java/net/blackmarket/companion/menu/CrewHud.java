@@ -29,7 +29,7 @@ public final class CrewHud {
 	private CrewHud() {}
 
 	record F(String key, String name, int col, float hp, float max, int st, int mode, int sp, boolean sg, int ch, boolean ord, BmMenus.Who face, int id,
-		int blv, int bmax, float bpr, int bpts, int bnxt) {}
+		int blv, int bmax, float bpr, int bpts, int bnxt, int hon) {}
 
 	static List<F> crew = List.of();
 	static int focus = -1, rally = -1;
@@ -44,7 +44,7 @@ public final class CrewHud {
 			out.add(new F(key, c.getStringOr("name", "?"), col, c.getFloatOr("hp", 0), Math.max(1, c.getFloatOr("max", 1)),
 				c.getIntOr("st", 0), c.getIntOr("mode", 0), c.contains("sp") ? c.getIntOr("sp", 0) : -1, c.getBooleanOr("sg", false),
 				c.contains("ch") ? c.getIntOr("ch", 0) : -1, c.getBooleanOr("ord", false), new BmMenus.Who(key, col), c.getIntOr("id", -1),
-				c.contains("blv") ? c.getIntOr("blv", 0) : -1, c.getIntOr("bmax", 6), c.getFloatOr("bpr", 0f), c.getIntOr("bpts", 0), c.getIntOr("bnxt", 30)));
+				c.contains("blv") ? c.getIntOr("blv", 0) : -1, c.getIntOr("bmax", 6), c.getFloatOr("bpr", 0f), c.getIntOr("bpts", 0), c.getIntOr("bnxt", 30), c.getIntOr("hon", 0)));
 		}
 		crew = out;
 		focus = t.contains("foc") ? t.getIntOr("foc", 0) : -1;
@@ -196,7 +196,9 @@ public final class CrewHud {
 			if (c.blv >= 0) {
 				int ey = (c.ch >= 0) ? (ry + 21) : (ry + 19);
 				boolean maxed = c.blv >= c.bmax;
-				String lvTxt = "Lv." + c.blv;
+				// (3.5v, the owner: "ensure player's know the level bar ... is for bond levels, since they may get confused and think it
+				//  references attack strength": it says Bond, in a heart's pink; Queen Ava's honours, which ARE strength, a gold star)
+				String hon = c.hon >= 15 ? "✦Max " : c.hon > 0 ? "✦" + c.hon + " " : "", lvTxt = hon + "Bond " + c.blv;
 				int lvW = Math.round(f.width(lvTxt) * 0.75f);
 				int expW = Math.max(24, bw - lvW - 4);
 				// Minecraft-style segmented EXP bar
@@ -204,8 +206,8 @@ public final class CrewHud {
 				Pixel.rect(g, bx + 1, ey + 1, bx + expW - 1, ey + 4, 0xFF1E2D1E);
 				int innerW = expW - 2;
 				int fillW = Math.round(innerW * Math.max(0f, Math.min(1f, c.bpr)));
-				int fillCol = maxed ? 0xFFFFCA38 : 0xFF66E820;
-				int hiCol = maxed ? 0xFFFFF090 : 0xFFB8FF78;
+				int fillCol = maxed ? 0xFFFFCA38 : 0xFFFF6FA8;
+				int hiCol = maxed ? 0xFFFFF090 : 0xFFFFB0D0;
 				if (fillW > 0) {
 					Pixel.rect(g, bx + 1, ey + 1, bx + 1 + fillW, ey + 4, fillCol);
 					Pixel.rect(g, bx + 1, ey + 1, bx + 1 + fillW, ey + 2, hiCol);
@@ -216,11 +218,12 @@ public final class CrewHud {
 					Pixel.rect(g, sx, ey + 1, sx + 1, ey + 4, 0x55000000);
 				}
 				// Crisp numerical Bond Level readout beside the bar
-				int lvCol = maxed ? 0xFFFFE066 : 0xFF80FF20;
+				int lvCol = maxed ? 0xFFFFE066 : 0xFFFF9CC8;
 				pose.pushMatrix();
 				pose.translate(bx + bw - lvW, ey);
 				pose.scale(0.75f, 0.75f);
-				g.text(f, Component.literal(lvTxt), 0, 0, lvCol, true);
+				if (!hon.isEmpty()) g.text(f, Component.literal(hon), 0, 0, 0xFFFFD040, true);
+				g.text(f, Component.literal(lvTxt.substring(hon.length())), f.width(hon), 0, lvCol, true);
 				pose.popMatrix();
 			}
 		}

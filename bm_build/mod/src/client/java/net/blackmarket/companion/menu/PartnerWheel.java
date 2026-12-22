@@ -61,6 +61,11 @@ public class PartnerWheel extends Screen {
 
 	private boolean emo() { return minecraft != null && minecraft.hasShiftDown(); }
 
+	/** 3.5v: the wheel you came from, while the menu it opened (and the ones past that) is up: Esc goes back to it */
+	static PartnerWheel via; private static int gone;
+	static void back() { PartnerWheel w = via; via = null; PartnerWheel n = new PartnerWheel(w.key); n.kept = true; n.sawRelease = true; Minecraft.getInstance().gui.setScreen(n); }
+	public static void watch(Minecraft mc) { if (via == null) return; gone = mc.gui.screen() instanceof BmDialogScreen || mc.gui.screen() instanceof ClassicScreen ? 0 : gone + 1; if (gone > 30) via = null; }
+
 	private final KeyMapping key;
 	private final int target;                         // (what you were looking at: Attack's mob, -1 none)
 	private final String targetName;
@@ -441,7 +446,7 @@ public class PartnerWheel extends Screen {
 				CompoundTag q = new CompoundTag(); q.putString("op", "pw_list"); send(q);
 				return;
 			}
-			picked = true;
+			picked = true; via = this; gone = 0;
 		} else return;
 		minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
 		onClose();

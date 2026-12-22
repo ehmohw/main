@@ -1,0 +1,27 @@
+{
+ "parent": "bm:story/root",
+ "criteria": {
+  "done": {
+   "trigger": "minecraft:impossible"
+  }
+ },
+ "display": {
+  "icon": {
+   "id": "minecraft:jukebox"
+  },
+  "title": {
+   "text": "One Night Only",
+   "color": "yellow",
+   "italic": false
+  },
+  "description": {
+   "text": "Play the Golden Doodle her own theme. It's a concert now",
+   "color": "gray",
+   "italic": false
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": true
+ }
+}

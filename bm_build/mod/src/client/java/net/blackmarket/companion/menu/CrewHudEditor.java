@@ -56,7 +56,7 @@ public class CrewHudEditor extends Screen {
 			int idx = out.size();
 			out.add(new CrewHud.F(w != null ? w.key() : "", s[0], col, 15 + idx * 4, 20, Integer.parseInt(s[1]), Integer.parseInt(s[2]),
 				idx == 0 ? 0 : 12, false, idx == 0 ? 60 : -1, false, w != null ? w : new BmMenus.Who("", col), -1,
-				sampleLv[idx], 6, samplePr[idx], sampleLv[idx] * 150, (sampleLv[idx] + 1) * 200));
+				sampleLv[idx], 6, samplePr[idx], sampleLv[idx] * 150, (sampleLv[idx] + 1) * 200, 7));
 		}
 		return out;
 	}

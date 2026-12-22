@@ -140,6 +140,7 @@ final class Idle {
 		// a thought aloud
 		int gap = pp.chatter == 2 ? 500 : 1400;
 		if (pp.chatter > 0 && Life.now - pp.lastChatter > gap && Life.chance(0.04)) {
+			if (Life.chance(0.45) && Hearts.thought(p, crew)) { pp.lastChatter = Life.now; return; }
 			Life.S st = Life.pick(crew.stream().filter(s -> !Life.busy(s) && s.scene == null && s.lying == 0).toList());
 			if (st != null && Life.say(st, "idle", null, false)) {
 				pp.lastChatter = Life.now;

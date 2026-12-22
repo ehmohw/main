@@ -1,0 +1,27 @@
+{
+ "parent": "bm:story/root",
+ "criteria": {
+  "done": {
+   "trigger": "minecraft:impossible"
+  }
+ },
+ "display": {
+  "icon": {
+   "id": "minecraft:lantern"
+  },
+  "title": {
+   "text": "What They Wanted",
+   "color": "yellow",
+   "italic": false
+  },
+  "description": {
+   "text": "Ask a follower what's on their mind, and take them there",
+   "color": "gray",
+   "italic": false
+  },
+  "frame": "goal",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ }
+}

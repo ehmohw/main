@@ -1,0 +1,27 @@
+{
+ "parent": "bm:story/root",
+ "criteria": {
+  "done": {
+   "trigger": "minecraft:impossible"
+  }
+ },
+ "display": {
+  "icon": {
+   "id": "minecraft:nether_star"
+  },
+  "title": {
+   "text": "Everyone's Favourite Person",
+   "color": "yellow",
+   "italic": false
+  },
+  "description": {
+   "text": "Be given every main follower's keepsake",
+   "color": "gray",
+   "italic": false
+  },
+  "frame": "challenge",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ }
+}

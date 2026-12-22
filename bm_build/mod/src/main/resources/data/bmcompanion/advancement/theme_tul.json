@@ -1,0 +1,27 @@
+{
+ "parent": "bm:story/root",
+ "criteria": {
+  "done": {
+   "trigger": "minecraft:impossible"
+  }
+ },
+ "display": {
+  "icon": {
+   "id": "minecraft:jukebox"
+  },
+  "title": {
+   "text": "The Slow Bit's Where He Died",
+   "color": "yellow",
+   "italic": false
+  },
+  "description": {
+   "text": "Play Tullius his own shanty",
+   "color": "gray",
+   "italic": false
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": true
+ }
+}

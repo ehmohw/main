@@ -33,6 +33,7 @@ final class HomeLife {
 		int nextAct;
 		int lastGreet = -10000;
 		int napUntil;
+		BlockPos station; int stationAt = -100000, tries;        // (3.5v: its own bit of the house - Hearts.habit)
 	}
 
 	private static final Map<UUID, HomeState> HOMES = new HashMap<>();
@@ -123,6 +124,8 @@ final class HomeLife {
 
 		if (Life.now < hs.nextAct) return;
 		hs.nextAct = Life.now + 120 + ThreadLocalRandom.current().nextInt(140);
+
+		if (Life.chance(0.4) && Hearts.habit(sl, f, r, hs.anchor, nearPlayer, hs)) return;
 
 		double roll = ThreadLocalRandom.current().nextDouble();
 

@@ -48,6 +48,14 @@ public final class ClientBodies {
 		}
 	}
 
+	/** (FollowerPreview, 3.5v) the displays that make up this host's body, riding it or not */
+	public static java.util.List<Entity> partsOf(ClientLevel level, Entity host) {
+		java.util.List<Entity> out = new java.util.ArrayList<>();
+		Ref r = BY_HOST.get(host.getId());
+		if (r != null) for (int i : r.parts) { Entity e = level.getEntity(i); if (e != null) out.add(e); }
+		return out;
+	}
+
 	public static void clear() { BY_HOST.clear(); MEMBERS.clear(); WEAR.clear(); HIDE.clear(); LAST_OFF.clear(); LAST_ANCHOR.clear(); LAST_TURN.clear(); }
 
 	/**

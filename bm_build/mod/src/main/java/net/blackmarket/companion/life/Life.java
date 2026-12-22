@@ -85,6 +85,7 @@ public final class Life {
 		boolean fetch = true; int chatter = 1;    // (the player's own settings: fetching on, chatter 0 quiet / 1 some / 2 lots)
 		final Map<String, Integer> sceneAt = new HashMap<>();
 		long day = -1;
+		Vec3 spot; int spotSince;                  // (3.5v: about where you've been a while)
 	}
 
 	static final Map<TamableAnimal, S> STATES = new WeakHashMap<>();
@@ -95,7 +96,7 @@ public final class Life {
 
 	/** The server stopping (Outlive, from StopMixin - Fabric's SERVER_STOPPING never fires on the 26.4 server): every life
 	 *  animation let go, the bonds saved. */
-	public static void stopping() { Chatter.stopping(); Sights.stopping(); for (S st : STATES.values()) { drop(st); if (st.lying != 0) up(st); } HomeLife.stopping(server); Bonds.save(); }
+	public static void stopping() { Chatter.stopping(); Sights.stopping(); Hearts.stopping(); for (S st : STATES.values()) { drop(st); if (st.lying != 0) up(st); } HomeLife.stopping(server); Bonds.save(); }
 
 	public static void init() {
 		ServerLifecycleEvents.SERVER_STARTED.register(s -> { server = s; Roster.load(s); Bonds.load(s); });
@@ -112,6 +113,7 @@ public final class Life {
 			if (now % 6000 == 0) Bonds.save();
 		});
 		Reactions.init();
+		Hearts.init();
 		Touch.init();
 		EmmaAxe.init();
 		GearCombos.init();
@@ -169,7 +171,9 @@ public final class Life {
 				GearCombos.tick(p, pp, crew, fight);
 				Moments.tick(p, pp, crew, fight);
 				Sights.tick(p, pp, crew, fight);
+				Hearts.tick(p, pp, crew, fight);
 			}
+			Sights.night(p);
 			Scenes.tick(p, pp, crew, fight);                   // (with none of them left near, a scene still ends - and its props go)
 			states(p);
 		}
@@ -377,6 +381,7 @@ public final class Life {
 		active.add(st.r.key);
 		if (st.owner != null) {
 			f.put("you", st.owner.getName().getString());
+			if (Bonds.of(st.owner.getUUID(), st.r.key).lastFedDay == st.f.level().getDefaultClockTime() / 24000L) f.put("fed", "");
 			for (S mate : crew(st.owner)) active.add(mate.r.key);
 			if (ChaosGem.isOut(st.owner)) active.add("chaos");
 		}

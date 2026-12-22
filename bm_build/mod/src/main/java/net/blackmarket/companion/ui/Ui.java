@@ -74,6 +74,7 @@ public final class Ui {
 			try {
 				int code = Integer.parseInt(m.group(3));
 				// 3.5r: p282 "A FULL HOUSE" swap button 7074 = send The Gem of Chaos home, then let p282/act call the pending follower!
+				if (net.blackmarket.companion.life.Hearts.action(p, code)) return;
 				if (code == 7074) {
 					net.blackmarket.companion.life.ChaosGem.dismissAllFor(p);
 				} else if (net.blackmarket.companion.life.ChaosGem.handleAction(s, p, code)) {
@@ -149,6 +150,7 @@ public final class Ui {
 		CompoundTag tmp = s.getCommandStorage().get(net.minecraft.resources.Identifier.fromNamespaceAndPath("bm", "tmp"));
 		net.minecraft.nbt.ListTag acts = tmp.getCompound("pw").flatMap(c -> c.getList("acts")).orElse(new net.minecraft.nbt.ListTag()).copy();
 		net.blackmarket.companion.life.ChaosGem.appendPartnerRow(p, acts);
+		net.blackmarket.companion.life.Hearts.rows(p, acts);
 		CompoundTag t = new CompoundTag();
 		t.putString("screen", "partners");
 		t.put("acts", acts);

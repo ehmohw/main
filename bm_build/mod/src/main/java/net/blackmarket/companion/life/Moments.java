@@ -51,6 +51,7 @@ final class Moments {
 		// #5 Boss Battle Cries
 		UUID bossId;
 		boolean bossHalfSaid;
+		LivingEntity boss; String bossName = ""; float bossFrac = 1; boolean bossMajor;       // (3.5v: the one you're fighting, to know when it's fallen)
 		int lastBossCry = -10000;
 		// #6 Golden Hour
 		long lastSunriseDay = -1;
@@ -522,10 +523,17 @@ final class Moments {
 	}
 
 	private static void tickBossCries(ServerLevel level, ServerPlayer p, MState ms, List<Life.S> crew) {
-		if (crew.isEmpty()) return;
+		if (ms.boss != null) {                                                       // (3.5v: however it goes - a death, or the pack's own staged end)
+			LivingEntity was = ms.boss;
+			if (was.isAlive() && !was.isRemoved()) { ms.bossFrac = was.getHealth() / Math.max(1, was.getMaxHealth()); if (was.distanceToSqr(p) > 96 * 96) ms.boss = null; }
+			else { ms.boss = null; if (ms.bossFrac < 0.3f || was.isDeadOrDying()) { Hearts.beaten(p, ms.bossName, ms.bossMajor); Hearts.beatenRest(p, ms.bossMajor); } }
+		}
+		if (crew.isEmpty() && net.blackmarket.companion.body.Crew.mine(p, 48).isEmpty()) return;
 		List<LivingEntity> bosses = level.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(32), Moments::isMajorBoss);
 		if (bosses.isEmpty()) return;
 		LivingEntity boss = bosses.get(0);
+		if (ms.boss != boss) { ms.boss = boss; ms.bossName = boss.getName().getString(); ms.bossFrac = 1; ms.bossMajor = !boss.entityTags().contains("bm.gvboss"); }
+		if (crew.isEmpty()) return;
 		if (!boss.getUUID().equals(ms.bossId)) {
 			ms.bossId = boss.getUUID();
 			ms.bossHalfSaid = false;

@@ -63,12 +63,13 @@ public final class Quips {
 			if (host == null) return false;
 			while (line.length() > 2 && line.startsWith("\"") && line.endsWith("\"") && line.indexOf('"', 1) == line.length() - 1) line = line.substring(1, line.length() - 1);
 			if (line.isEmpty()) continue;
+			if (host instanceof TamableAnimal g && Hearts.greets(g, Roster.of(g))) continue;          // (3.5v: it says its own hello)
 			Crew.Info info = Crew.info(host);
 			Roster.F r = host instanceof TamableAnimal f ? Roster.of(f) : null;
 			out.add(new Chatter.Line(host, key, info != null ? info.name() : name, info != null ? info.color() : 0xFFFFFF, r, line, p, false, Chatter.Kind.PACK, Chatter.patience(Chatter.Kind.PACK)));
 		}
 		out.forEach(Chatter::offer);
-		return !out.isEmpty();
+		return true;
 	}
 
 	/** "A: ...  B: ..." -> its speakers' parts (a new one starts at a name the pack calls a follower by, after a gap) */

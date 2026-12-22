@@ -294,6 +294,8 @@ final class Reactions {
 		Memory.gain(t, 1);
 	}
 
+	static boolean fedToday(ServerPlayer p, Life.S st) { return Bonds.of(p.getUUID(), st.r.key).lastFedDay == p.level().getDefaultClockTime() / 24000L; }
+
 	/** 3.5o Feature #3: Snack / Picnic Reactions when the player eats food */
 	private static void tickSnack(ServerPlayer p, Life.P pp, List<Life.S> crew, boolean fight) {
 		if (fight || crew.isEmpty() || !p.isUsingItem()) return;
@@ -305,9 +307,10 @@ final class Reactions {
 		// Prefer food-motivated buddies first (dogs & Chef), then anyone else!
 		Life.S t = null;
 		for (Life.S st : crew) {
+			if (fedToday(p, st)) continue;
 			if (st.f.distanceTo(p) <= 12 && ("chef".equals(st.r.key) || "gdoodle".equals(st.r.key) || "bender".equals(st.r.key) || "henry".equals(st.r.key))) { t = st; break; }
 		}
-		if (t == null) t = Life.pick(crew);
+		if (t == null) t = Life.pick(crew.stream().filter(x -> !fedToday(p, x)).toList());          // (3.5v: eaten today: no begging)
 		if (t == null) return;
 		String food = use.getHoverName().getString();
 		if ("bender".equals(t.r.key)) {
@@ -679,6 +682,7 @@ final class Reactions {
 				}
 			}
 			if (Life.now - pp.lastLowSay > 600) {
+Hearts.remember(p, "close"); for (Life.S c : crew) Hearts.feel(c, -20);
 				pp.lastLowSay = Life.now;
 				Life.S t = Life.pick(crew);
 				Life.say(t, "low", null, true);

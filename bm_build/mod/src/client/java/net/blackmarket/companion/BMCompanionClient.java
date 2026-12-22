@@ -131,6 +131,7 @@ public class BMCompanionClient implements ClientModInitializer {
 				net.fabricmc.fabric.api.client.screen.v1.Screens.getWidgets(screen).add(cs.wayBack(sw));
 		});
 		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+			net.blackmarket.companion.menu.PartnerWheel.watch(mc);
 			if (!keysChecked && mc.options != null) {      // (3.3a: the wheel off vanilla's Quick Actions key, once)
 				keysChecked = true;
 				if (wheel.same(mc.options.keyQuickActions)) {

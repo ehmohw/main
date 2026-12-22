@@ -41,7 +41,11 @@ public final class FollowerPreview {
 		EntityRenderDispatcher d = mc.getEntityRenderDispatcher();
 		List<Part> parts = new ArrayList<>();
 		float top = host.getBbHeight(), bot = 0;
-		for (Entity e : host.getIndirectPassengers()) {
+		// (3.5v: a body's parts don't all ride it - Emma's, up and about, none do - and her menu said she wasn't out)
+		java.util.LinkedHashSet<Entity> all = new java.util.LinkedHashSet<>();
+		host.getIndirectPassengers().forEach(all::add);
+		all.addAll(net.blackmarket.companion.body.ClientBodies.partsOf(mc.level, host));
+		for (Entity e : all) {
 			if (!(e instanceof Display)) continue;
 			Vec3 p = e.getPosition(pt).subtract(o);
 			EntityRenderState st = d.extractEntity(e, pt);

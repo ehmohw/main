@@ -496,7 +496,7 @@ public class BmDialogScreen extends MultiButtonDialogScreen {
 		if (!drew) {
 			int s = 48, hx = (m[0] + m[2] - s) / 2, hy = (m[1] + m[3] - s) / 2 - 4;
 			g.blit(GuiPipeline.TEXTURED, titleWho.head(), hx, hy, 0, 0, s, s, 32, 32, 32, 32);
-			String t = "Not out right now";
+			String t = c != null ? "" : "Not out right now";                        // (3.5v: their health's right there: they're out)
 			g.text(f, Component.literal(t), (m[0] + m[2] - f.width(t)) / 2, hy + s + 4, 0xFFB0B0B0, true);
 		} else if (in(m, mx, my) && !dragging) {
 			g.setTooltipForNextFrame(f, Component.literal("Drag to turn them round"), mx, my);
@@ -523,9 +523,15 @@ public class BmDialogScreen extends MultiButtonDialogScreen {
 		}
 		if (c.blv() >= 0) {
 			boolean maxed = c.blv() >= c.bmax();
+			if (c.hon() > 0) {                                                       // (Queen Ava's honours: how strong she's made them)
+				String ho = c.hon() >= 15 ? "Champion" : c.hon() + " / 15";
+				g.text(f, Component.literal("✦ Honour"), x, y, 0xFFFFD040, true);
+				g.text(f, Component.literal(ho), x + w - f.width(ho), y, 0xFFFFE9A0, true);
+				y += 11;
+			}
 			String lv = "Bond Lv." + c.blv();
 			String xp = maxed ? "MAX" : (c.bpts() + "/" + c.bnxt());
-			g.text(f, Component.literal(lv), x, y, maxed ? 0xFFFFE066 : 0xFF80FF20, true);
+			g.text(f, Component.literal(lv), x, y, maxed ? 0xFFFFE066 : 0xFFFF9CC8, true);
 			g.text(f, Component.literal(xp), x + w - f.width(xp), y, 0xFFD0E8D0, true);
 			y += 10;
 			Pixel.rect(g, x, y, x + w, y + 5, 0xFF0C140C);
@@ -533,8 +539,8 @@ public class BmDialogScreen extends MultiButtonDialogScreen {
 			int iw = w - 2;
 			int fw = Math.round(iw * Math.max(0f, Math.min(1f, c.bpr())));
 			if (fw > 0) {
-				Pixel.rect(g, x + 1, y + 1, x + 1 + fw, y + 4, maxed ? 0xFFFFCA38 : 0xFF66E820);
-				Pixel.rect(g, x + 1, y + 1, x + 1 + fw, y + 2, maxed ? 0xFFFFF090 : 0xFFB8FF78);
+				Pixel.rect(g, x + 1, y + 1, x + 1 + fw, y + 4, maxed ? 0xFFFFCA38 : 0xFFFF6FA8);
+				Pixel.rect(g, x + 1, y + 1, x + 1 + fw, y + 2, maxed ? 0xFFFFF090 : 0xFFFFB0D0);
 			}
 			for (int s = 1; s < 5; s++) Pixel.rect(g, x + 1 + (iw * s) / 5, y + 1, x + 2 + (iw * s) / 5, y + 4, 0x55000000);
 			y += 8;
@@ -707,6 +713,9 @@ public class BmDialogScreen extends MultiButtonDialogScreen {
 
 	@Override
 	public boolean keyPressed(KeyEvent e) {
+		// (3.5v, the owner: "If you open a follower's settings menu from the quick access wheel ... pressing ESC takes you [to] the rat pack
+		//  partner page instead of back to the wheel")
+		if (e.key() == InputConstants.KEY_ESCAPE && PartnerWheel.via != null) { PartnerWheel.back(); return true; }
 		if (DEBUG) org.slf4j.LoggerFactory.getLogger("bmcompanion").info("[menu] key {} {} {}", e.key(), e.keycode(), e.input());
 		int k = e.key();
 		if (k >= InputConstants.KEY_1 && k <= InputConstants.KEY_9) {     // (1-9: the first nine buttons, in their order)

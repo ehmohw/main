@@ -32,6 +32,11 @@ public final class Bonds {
 		public int pets;
 		public Map<String, Integer> gifts = new HashMap<>();      // item -> how much it liked them all (love 3, like 1)
 		public Map<String, Integer> spots = new HashMap<>();      // "dim|cx|cz" -> minutes spent there together
+		public boolean greeted, kindred;       // (3.5v, Hearts: its first hello said; its keepsake given)
+		public int mood, wish = -1, wishes;    // (-100..100; the wish you took on; how many it's had)
+		public long wishDay = -1;
+		public Map<String, Long> moments = new HashMap<>();       // "boss:<name>", "close", "storm" -> the day
+		public transient long lastBossGain = -100000;
 		public Map<String, Long> places = new HashMap<>();        // (3.5t) a place of the pack's -> the day you were last there together
 		public String lastSpot;                // (the square you were last in together - "back at your spot" only after time away)
 		public transient long awayFrom;        // (the tick you left it - this run)

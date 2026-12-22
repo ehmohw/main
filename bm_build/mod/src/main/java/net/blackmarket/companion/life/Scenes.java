@@ -65,6 +65,7 @@ final class Scenes {
 			if (done) return;
 			if (DEBUG) org.slf4j.LoggerFactory.getLogger("bmcompanion").info("scene {} stopped: {}", name, why);
 			done = true;
+			if (owner != null) Life.player(owner).nextScene = Math.min(Life.player(owner).nextScene, Life.now + 2400);      // (cut short: another soon, not the whole wait over)
 			cleanup();
 			for (Life.S c : cast) if (c.scene == this) { c.scene = null; Life.end(c); Life.gesture(c.f, "stop", 0, -1); }
 		}
@@ -462,10 +463,13 @@ final class Scenes {
 			else r.step();
 		}
 		RUNS.removeIf(r -> r.done);
-		boolean idle = !fight && Life.now - pp.idleSince > Idle.STILL + 100 && !pp.sleeping;
+		// 3.5v, the owner: "I think we made the scenes with duos/trios a bit *too* rare ... balance it better without making them incredibly
+		//  rare": you needn't stand like a post - pottering about in one place (within 6 blocks, 15 seconds) will do
+		if (pp.spot == null || pp.spot.distanceToSqr(p.position()) > 36) { pp.spot = p.position(); pp.spotSince = Life.now; }
+		boolean idle = !fight && Life.now - pp.spotSince > 300 && !p.isSprinting() && !pp.sleeping;
 		// 3.4e (the owner: "if they happen too often, it doesn't feel special - once every 15-30 minutes"): the next scene comes a
 		// random 15-30 minutes after the last (quiet chatter: 30-60; lots: 7.5-15), and only once you've stood about a while
-		if (pp.nextScene < 0) pp.nextScene = Life.now + gap(pp);
+		if (pp.nextScene < 0) pp.nextScene = Life.now + 3600 + ThreadLocalRandom.current().nextInt(2400);        // (the first: 3 to 5 minutes in)
 		if (!idle || Life.now < pp.nextScene || !Chatter.quiet(p) || !Life.chance(0.08)) return;
 		for (Run r : RUNS) if (r.owner == p) return;
 		start(p, pp, crew);
@@ -484,7 +488,7 @@ final class Scenes {
 			String name = sc.get("name").getAsString(), when = sc.has("when") ? sc.get("when").getAsString() : "idle";
 			if (when.equals("day") && !day || when.equals("cold") && !pp.cold || when.equals("night") && (t < 13000 || t > 23000)) continue;
 			Integer at = pp.sceneAt.get(name);
-			if (at != null && Life.now - at < 12000) continue;
+			if (at != null && Life.now - at < 36000) continue;                          // (3.5v: more often, so not the same one twice in half an hour)
 			if (sc.has("cushions") && !cushionsFit(p, sc)) continue;
 			Life.S[] cast = cast(sc.getAsJsonArray("who"), free);
 			if (cast == null) continue;
@@ -506,7 +510,7 @@ final class Scenes {
 
 	/** 3.4e: ticks till the next scene may start - 15 to 30 minutes (halved on lots of chatter, doubled on quiet) */
 	static int gap(Life.P pp) {
-		int g = 18000 + ThreadLocalRandom.current().nextInt(18001);
+		int g = 8400 + ThreadLocalRandom.current().nextInt(6001);              // (3.5v: 7 to 12 minutes; it was 15 to 30)
 		return pp.chatter == 0 ? g * 2 : pp.chatter == 2 ? g / 2 : g;
 	}
 

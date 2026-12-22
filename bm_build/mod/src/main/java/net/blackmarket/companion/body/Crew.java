@@ -153,8 +153,10 @@ public final class Crew {
 				net.blackmarket.companion.life.Roster.F rf = net.blackmarket.companion.life.Roster.of(f);
 				String bkey = rf != null ? rf.key : i.key();
 				var memo = net.blackmarket.companion.life.Bonds.peek(p.getUUID(), bkey);
-				if (rf != null || (memo != null && memo.pts > 0)) {
+				{                                                          // (3.5v: every follower has a bond)
 					int pts = memo == null ? 0 : memo.pts;
+					int hn = score(s, p, "bm.hn_" + i.key());                 // (Queen Ava's honours: three ranks of 0-5, one digit each)
+					if (hn != Integer.MIN_VALUE) { int d = Math.floorMod(hn, 1000); t.putInt("hon", d / 100 + d / 10 % 10 + d % 10); }
 					t.putInt("blv", net.blackmarket.companion.life.Roster.bondLevel(pts));
 					t.putInt("bmax", net.blackmarket.companion.life.Roster.bondMaxLevel());
 					t.putFloat("bpr", net.blackmarket.companion.life.Roster.bondProgress(pts));

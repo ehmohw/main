@@ -1,0 +1,168 @@
+# 3.5v: what two or three of them say to each other about where they are. "@place who+who": a kind of place (Sights.group), or one place by name
+@market cecil+pearlq
+pearlq: Cecil. That man just called you "Lord Cecil of the Nine Vaults".
+cecil: Yeah, uh. I may have told a guy a thing.
+pearlq: There are NINE VAULTS?
+cecil: There's a shed.
+@market leo+bender
+leo: Bender. Put it back.
+bender: (Bender looks at Leo. Bender looks at the sausage.)
+leo: ...Put half of it back.
+@market emma+demo
+emma: Is it bad that I like it here?
+demo: Your grandfather had this place raided twice a year.
+emma: Then I like it here TWICE as much.
+@market dennis+chef
+dennis: Oi, Chef! Fella here's got truffles!
+chef: Those are not truffles. Those are... Dennis, put your hands in your pockets. Walk away. WALK.
+@ship celi+leo
+celi: So if I throw you at that one, do you think you'd reach?
+leo: No.
+celi: You didn't even look.
+leo: ...Slightly left.
+@ship glitch+capshun
+glitch: "TH3Y H4V3 4 S3LF-D3STRUCT BUTT0N."
+capshun: "Everybody has a self-destruct button. It's called 'saying what could possibly go wrong'."
+glitch: "...1T'S TH3 R3D 0N3."
+@ship emma+celi+leo
+emma: Everyone hold hands so that nobody gets lost.
+celi: I'm not holding hands.
+leo: (he's already holding out a hand)
+celi: ...If anyone says anything, I bite.
+@ship ashur+dennis
+ashur: I could melt that door.
+dennis: I could UNSCREW that door.
+ashur: Race you.
+@grave tul+omega
+tul: Evenin', Your Majesty. Friends o' yours?
+omega: Subjects, some of them. That one owes me a horse.
+tul: Reckon ye can let that one go.
+omega: It was a very good horse.
+@grave henry+nia
+nia: (Nia pats a moth across three graves, and stops at the fourth)
+henry: (Henry sits down beside her. They both look at nothing, for quite a while.)
+@grave ava+emma
+emma: Mum? Is it strange for you, being here?
+ava: A little. I keep wanting to tidy.
+emma: Can we just... not let go of hands till we're out?
+ava: We needn't let go then, either.
+@old pistachio+omega
+pistachio: I'd put a runner down the middle, sire. Red.
+omega: We had red.
+pistachio: And you never liked it, sire. You told me in the second century.
+omega: ...I did, didn't I. Blue, then.
+@p199_kingdom emma+ava+pearlq
+pearlq: Well. Here we all are, then.
+ava: The curtains never did match.
+emma: You're BOTH crying.
+pearlq: It's DUST. I'm a sailor. I'm allergic to indoors.
+@p199_kingdom leo+tul
+tul: Your old post's just up there.
+leo: So's yours.
+tul: I left mine.
+leo: You came back to it. Stand on the left.
+@p199_kingdom apo+ava
+apo: I've no right to stand in this hall.
+ava: No. You haven't.
+ava: ...Stand in it anyway. Somebody has to hold the other end of the lamp.
+@tul_ship tul+leo
+leo: You kept my knife. It's in the mast.
+tul: It's holdin' the mast UP, Leo.
+leo: Keep it, then.
+@om_palace omega+apo
+apo: You've kept a chair at the table for me.
+omega: It's a spare chair.
+apo: It has my name carved in it.
+omega: It's a VERY old spare chair.
+@dungeon celi+emma
+celi: Rule one?
+emma: Don't die.
+celi: Rule two?
+emma: Don't TELL Leo I nearly died.
+celi: That's my girl.
+@dungeon capshun+kettle
+capshun: "And the brave Kettle went first, to-"
+kettle: I'm not going first!
+capshun: "-to the BACK, where all the bravest people start."
+kettle: Oh! Okay!
+@dungeon cecil+fishy
+fishy: I say, Cecil, is that a pressure plate?
+cecil: Nah, that's just a - *click* - yeah, that's a pressure plate.
+fishy: I should like to hold your sleeve, if I may.
+@dungeon demo+leo
+demo: You always go in the front door, knight.
+leo: It's where the door is.
+demo: ...One of these days I'm going to follow you just to see where that gets a man.
+leo: You are following me.
+@dread sovereign+lightbringer
+sovereign: "Does it look the same to you? The place where I turned?"
+lightbringer: I never saw where you turned. I only ever saw where you'd been standing. It was still warm.
+sovereign: "..."
+lightbringer: Come along, Aurel. We've people to look after.
+@dread bender+bloo
+bender: (Bender growls at the dark)
+bloo: (Bloo growls at the dark, lower)
+bender: (Bender looks up at Bloo, extremely impressed)
+@db_shark demo+bones
+demo: Say one word, shark.
+bones: (Bones opens his mouth)
+bones: (Bones shuts it again. He floats between Democratus and the water, and he stays there.)
+demo: ...Fine. FINE. You're all right.
+@db_witch cecil+emma
+emma: Was she nice? Before?
+cecil: She did this thing with a coin. Behind your ear. Every time. I knew how it worked, and it still got me.
+emma: Do you still have the coin?
+cecil: ...Yeah, kid. I still have the coin.
+@db_snow pistachio+kettle
+kettle: Is your hat scared, Pistachio?
+pistachio: A little, I think. So am I.
+kettle: It can come under my hat! I haven't got a hat! It can come under my HAND!
+@deep emma+celi+leo
+leo: Whatever's down there. In front of me, there's nothing but it. Behind me, there's nothing but you two. That's how it goes.
+celi: That's the most you've ever said.
+emma: Leo, I'm going to cry on your armour.
+leo: It's been washed in worse.
+@deep keeper+sovereign
+keeper: "I've had your thread in my hand for nine hundred years, you know. The other end was always down here."
+sovereign: "Why did you not let it go?"
+keeper: "You never did."
+@deep apo+omega
+omega: I warned you of this place.
+apo: You did. At length.
+omega: I ought to have come after you.
+apo: You're here now, you old ghost. Mind the step.
+@deep kettle+ashur
+kettle: Ash? If it's really dark, will you do the finger thing?
+ashur: (a small flame, on the end of one finger)
+kettle: Okay. Okay. I can do it if you do the finger thing.
+ashur: I've got ten of 'em, kid. We're good till morning.
+@nether ashur+tul
+ashur: You're dripping on my floor.
+tul: Madam, I AM your floor in about ten minutes.
+ashur: Pfft. Stand behind me. I'll take the hot side.
+@nether chef+dennis
+chef: At last! A kitchen big enough!
+dennis: There's gold in the splashback!
+chef: DENNIS. Do not mine the splashback.
+@ruin fishy+dennis
+fishy: Gently, Dennis. With the BRUSH.
+dennis: I AM bein' gentle! *CLANG*
+fishy: That was four thousand years old.
+dennis: And now it's two of 'em! Double the history!
+@ruin henry+bender
+bender: (Bender digs)
+henry: (Henry sits in the hole)
+bender: (Bender digs a different hole)
+henry: (Henry sits in the different hole)
+@odd kettle+capshun+glitch
+kettle: What IS it?!
+capshun: "It defied description. So the narrator said it was 'nice' and moved on."
+glitch: "1T'S 4 S1D3QU3ST. 4CC3PT 4CC3PT 4CC3PT"
+@odd gdoodle+gem
+gdoodle: (she turns slowly on the spot, so that the place can admire her)
+gem: (it's drawing her) (it's put in extra sparkles)
+gdoodle: (a small, deeply moved honk)
+@odd neighbor+bones
+neighbor: Hear that? It's got a hum to it! Mmmm-mm-mm!
+bones: (blub. Blub blub.)
+neighbor: HARMONY!

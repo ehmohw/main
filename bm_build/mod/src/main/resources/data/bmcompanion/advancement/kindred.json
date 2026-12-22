@@ -1,0 +1,27 @@
+{
+ "parent": "bm:story/root",
+ "criteria": {
+  "done": {
+   "trigger": "minecraft:impossible"
+  }
+ },
+ "display": {
+  "icon": {
+   "id": "minecraft:heart_of_the_sea"
+  },
+  "title": {
+   "text": "Kindred",
+   "color": "yellow",
+   "italic": false
+  },
+  "description": {
+   "text": "Reach the highest bond with one of the main followers, and be given their keepsake",
+   "color": "gray",
+   "italic": false
+  },
+  "frame": "goal",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ }
+}

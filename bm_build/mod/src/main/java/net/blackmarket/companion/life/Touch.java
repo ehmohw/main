@@ -19,6 +19,7 @@ import net.minecraft.world.item.Items;
 
 import java.util.Map;
 import java.util.Set;
+import java.util.UUID;
 
 /**
  * 3.4a: PETTING AND GIFTS. Sneak + right-click your own roster follower (or its click box):
@@ -71,8 +72,9 @@ final class Touch {
 			if (st == null) {
 				// 3.5q: Support mineral feeding & themed daily gifts for non-roster pack followers (Mimic, Cairn, Knight, Stalker, Wilfrey, Dryad, etc.)
 				Crew.Info ci = Crew.info(f);
-				if (ci == null || held.isEmpty()) return InteractionResult.PASS;
-				return tryNonRosterTreatOrGift(p, f, ci, held) ? InteractionResult.SUCCESS : InteractionResult.PASS;
+				if (ci == null) return InteractionResult.PASS;
+				if (held.isEmpty()) { petRest(p, f, ci); return InteractionResult.SUCCESS; }          // (3.5v: every follower can be petted, fed and grown close to)
+				return tryNonRosterTreatOrGift(p, f, ci, held) || feedRest(p, f, ci, held) ? InteractionResult.SUCCESS : InteractionResult.PASS;
 			}
 			st.owner = p;
 			if (held.isEmpty()) { pet(st, p); return InteractionResult.SUCCESS; }
@@ -143,6 +145,7 @@ final class Touch {
 		Life.particles(st.f, "minecraft:heart", 2);
 		Bonds.Memo m = Bonds.of(p.getUUID(), st.r.key);
 		m.pets++;
+		Hearts.feel(st, 3);
 		if (Life.now - m.lastPetGain > 600) { m.lastPetGain = Life.now; Memory.gain(st, 1); }
 		if (Life.chance(pp.chatter == 0 ? 0.15 : 0.45)) Life.say(st, "pet", null, false);
 	}
@@ -372,6 +375,46 @@ final class Touch {
 	}
 
 	/** 3.5q: Mineral feeding & themed daily gifts for non-roster followers (Mimic, Cairn, Knight, Stalker, Wilfrey, Dryad, 8-Bit Emma/Leo, etc.) */
+	private static final Map<UUID, Integer> PETTED = new java.util.HashMap<>();
+	private static void petRest(ServerPlayer p, TamableAnimal f, Crew.Info ci) {
+		if (Life.now - PETTED.getOrDefault(f.getUUID(), -100) < 10) return;
+		PETTED.put(f.getUUID(), Life.now);
+		Bonds.Memo m = Bonds.of(p.getUUID(), ci.key());
+		m.pets++;
+		f.getLookControl().setLookAt(p, 40, 40);
+		Life.particles(f, "minecraft:heart", 3);
+		Life.at(f, "playsound minecraft:block.amethyst_block.chime player @a[distance=..10] ~ ~ ~ 0.4 1.6");
+		if (Life.now - m.lastPetGain > 600) { m.lastPetGain = Life.now; grow(p, f, ci, 1, false); }
+	}
+
+	/** any food, once a day */
+	private static boolean feedRest(ServerPlayer p, TamableAnimal f, Crew.Info ci, ItemStack held) {
+		if (!held.has(DataComponents.FOOD)) return false;
+		Bonds.Memo m = Bonds.of(p.getUUID(), ci.key());
+		long day = p.level().getDefaultClockTime() / 24000L;
+		String id = BuiltInRegistries.ITEM.getKey(held.getItem()).toString();
+		if (m.lastFedDay == day) { Speech.note(p, f, Component.literal("full for today").withColor(0xAAAAAA)); return true; }
+		if (GROSS_FOODS.contains(id) && !UNDEAD_VILLAIN.contains(ci.key())) { Life.particles(f, "minecraft:smoke", 4); Speech.note(p, f, Component.literal(ci.name() + " won't touch that").withColor(0xFF7060)); return true; }
+		if (!p.getAbilities().instabuild) {
+			held.shrink(1);
+			ItemStack back = id.equals("minecraft:honey_bottle") ? new ItemStack(Items.GLASS_BOTTLE) : id.endsWith("_stew") || id.endsWith("_soup") ? new ItemStack(Items.BOWL) : ItemStack.EMPTY;
+			if (!back.isEmpty() && !p.getInventory().add(back)) Life.give(p, back);
+		}
+		m.lastFedDay = day;
+		f.heal(5);
+		Life.particles(f, "minecraft:heart", 5);
+		Life.at(f, "playsound minecraft:entity.generic.eat player @a[distance=..12] ~ ~ ~ 0.8 1.05");
+		grow(p, f, ci, 7, true);
+		return true;
+	}
+
+	private static void grow(ServerPlayer p, TamableAnimal f, Crew.Info ci, int n, boolean show) {
+		String up = Bonds.gain(p.getUUID(), ci.key(), n);
+		Bonds.touch();
+		if (up != null) { Life.particles(f, "minecraft:totem_of_undying", 10); Speech.note(p, f, Component.literal("bond up: " + up).withColor(0xFFE066)); }
+		else if (show) Speech.note(p, f, Component.literal("+" + n + " bond").withColor(0x80FF40));
+	}
+
 	private static boolean tryNonRosterTreatOrGift(ServerPlayer p, TamableAnimal f, Crew.Info ci, ItemStack held) {
 		String key = ci.key();
 		String id = BuiltInRegistries.ITEM.getKey(held.getItem()).toString();
@@ -655,15 +698,17 @@ final class Touch {
 			return;
 		}
 
-		boolean isFav = id.equals(FAV_FOOD.get(st.r.key)) || st.r.loves.contains(id);
-		boolean isDisliked = !isFav && (GROSS_FOODS.contains(id) || st.r.hates.contains(id) || DISLIKED_FOOD.getOrDefault(st.r.key, Set.of()).contains(id));
+		Hearts.H mine = Hearts.of(st.r.key);                                   // (3.5v: its own tastes, real likes and dislikes - hearts_*.txt)
+		boolean isFav = mine != null ? id.equals(mine.fav) : id.equals(FAV_FOOD.get(st.r.key)) || st.r.loves.contains(id);
+		boolean isDisliked = !isFav && (GROSS_FOODS.contains(id) || (mine != null ? mine.hates.contains(id) : st.r.hates.contains(id) || DISLIKED_FOOD.getOrDefault(st.r.key, Set.of()).contains(id)));
 		if (isDisliked) {
 			if (!st.f.isOrderedToSit() && !st.f.isInSittingPose()) Life.gesture(st.f, "shake", 24, p.getId());
 			Life.face(st.f, st.r, "angry", 60);
 			Life.particles(st.f, "minecraft:smoke", 5);
 			Life.at(st.f, "playsound minecraft:entity.villager.no player @a[distance=..12] ~ ~ ~ 0.65 1.1");
 			Life.sayText(st, feedReaction(st.r, foodName, id, "dislike", false), Chatter.Kind.ANSWER);
-			Speech.note(p, st.f, Component.literal(st.r.name + " dislikes " + foodName + "! (0 Bond XP — try another food)").withStyle(s -> s.withColor(0xFF7060)));
+			Speech.note(p, st.f, Component.literal(st.r.name + " can't stand " + foodName).withStyle(s -> s.withColor(0xFF7060)));
+			Hearts.feel(st, -4); Hearts.table(p, st, id, false);
 			return;
 		}
 
@@ -698,7 +743,7 @@ final class Touch {
 				: "✦ Fed " + st.r.name + " their favorite " + foodName + "! (+" + xp + " Bond XP) ✦")
 				.withStyle(s -> s.withColor(0xFFE066).withBold(true)));
 			Memory.gain(st, xp);
-		} else if (st.r.likes.contains(id)) {
+		} else if (mine != null ? mine.likes.contains(id) : st.r.likes.contains(id)) {
 			st.f.heal(5.0f);
 			m.gifts.merge(id, 1, Integer::sum);
 			if (!st.f.isOrderedToSit() && !st.f.isInSittingPose()) Life.gesture(st.f, st.r.animal() ? "wag" : "nod", 24, p.getId());
@@ -716,6 +761,7 @@ final class Touch {
 			Speech.note(p, st.f, Component.literal("Fed " + st.r.name + " " + foodName + ". (+4 Bond XP)").withStyle(s -> s.withColor(0x90E890)));
 			Memory.gain(st, 4);
 		}
+		Hearts.feel(st, isFav ? 30 : 15); Hearts.table(p, st, id, true);
 		Bonds.touch();
 	}
 

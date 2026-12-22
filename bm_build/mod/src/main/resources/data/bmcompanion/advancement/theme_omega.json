@@ -1,0 +1,27 @@
+{
+ "parent": "bm:story/root",
+ "criteria": {
+  "done": {
+   "trigger": "minecraft:impossible"
+  }
+ },
+ "display": {
+  "icon": {
+   "id": "minecraft:jukebox"
+  },
+  "title": {
+   "text": "They Kept the Bells In",
+   "color": "yellow",
+   "italic": false
+  },
+  "description": {
+   "text": "Play King Omega his own theme",
+   "color": "gray",
+   "italic": false
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": true
+ }
+}

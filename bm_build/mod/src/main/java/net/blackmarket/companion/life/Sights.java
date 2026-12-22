@@ -31,7 +31,7 @@ import java.util.concurrent.ThreadLocalRandom;
 final class Sights {
 	private Sights() {}
 
-	private static final class Seen { String place = ""; int lastPlace = -100000, lastDread = -100000, lastStalk = -100000; final Map<String, Integer> kinds = new HashMap<>(); }
+	private static final class Seen { String place = ""; int lastPlace = -100000, lastDread = -100000, lastStalk = -100000; final Map<String, Integer> kinds = new HashMap<>(); int lastMob = -100000, more; }
 	private static final Map<UUID, Seen> SEEN = new HashMap<>();
 	private static final Map<String, Map<String, String>> PLACES = new HashMap<>(), DREAD = new HashMap<>(), BOSSES = new HashMap<>();
 	/** a dread thing's tag -> what it is here */
@@ -131,15 +131,8 @@ final class Sights {
 		add(PLACES, "dim:armada", "glitch", "\"1 C4N H34R TH3 H1VE. 1T 1S ALL 0NE V0ICE.\"", "leo", "Their own ground. Eyes everywhere. One pair, by the sound of it.", "celi", "Is that their STAR? They're DRINKING it?", "*", "So this is where they come from. I liked it better when I didn't know.");
 		add(PLACES, "dim:gutter", "cecil", "Ah, the Gutter. I had a bench here once. Better bench than most.", "bender", "(home! Well - near enough. He knows EVERY smell here.)", "pearlq", "I shall need a bath after this. Several.", "*", "Right. In, out, and nobody count anything till we're home.");
 
-		TAGS.put("bm.stalker", "stalker"); TAGS.put("bm.mire", "mire"); TAGS.put("bm.kh_dread", "sentinel"); TAGS.put("bm.udread", "knight"); TAGS.put("bm.monstrosity", "monstrosity");
+		TAGS.put("bm.mire", "mire"); TAGS.put("bm.kh_dread", "sentinel"); TAGS.put("bm.udread", "knight"); TAGS.put("bm.monstrosity", "monstrosity");
 		TAGS.put("bm.revenant", "revenant");
-		add(DREAD, "stalker",
-			"sovereign", "\"One of my hounds. It does not know me any more. Good.\"",
-			"leo", "Stalker. Don't run. Face it.",
-			"emma", "Behind us - no, don't look like you're looking!",
-			"demo", "Something's hunting us. I know the feeling. Usually I'm the something.",
-			"*", "We're being followed. Turn round. Slowly.",
-			"~", "(every hair up, staring at one patch of dark)");
 		add(DREAD, "mire", "sovereign", "\"That is what I leave behind when I lean on a place. I am sorry about it.\"", "chef", "THAT is what happens when nobody cleans the pot.", "*", "Dread Mire. Don't let it get round your feet.", "~", "(backs away from it, lifting each foot in disgust)");
 		add(DREAD, "sentinel", "leo", "A Sentinel. That's a knight's stance. Somebody taught it that.", "sovereign", "\"It guards a door I no longer want shut. Forgive it, if you can. Then break it.\"", "*", "Dread Sentinel. Big, slow, and it only has to be right once.");
 		add(DREAD, "knight", "leo", "Dread Knight. Mine.", "tul", "A dead man in good armour. I'll try not to take it personal.", "lightbringer", "There was light in that armour, once.", "*", "Dread Knight. Watch the seams - that's where it's thin.", "~", "(a long, low growl, all the way down)");
@@ -190,12 +183,13 @@ final class Sights {
 		Seen s = SEEN.computeIfAbsent(p.getUUID(), u -> new Seen());
 		if (Life.now % 20 == 0) dread(level, p, s, crew);
 		if (Life.now % 40 == 0 && !fight) place(level, p, s, crew);
+		if (Life.now % 20 == 10) mobs(level, p, s, crew);
 	}
 
 	// ------------------------------------------------------------------------------------------------ places
 	private static boolean in(BlockPos b, int x, int y, int z, int x2, int y2, int z2) { return b.getX() >= x && b.getX() < x2 && b.getY() >= y && b.getY() < y2 && b.getZ() >= z && b.getZ() < z2; }
 
-	private static String where(ServerLevel level, BlockPos at) {
+	static String where(ServerLevel level, BlockPos at) {
 		var id = level.dimension().identifier();
 		if (id.getPath().equals("the_nether") && in(at, 2560, 6, -2560, 2784, 118, -2336)) return "dim:undercrown";          // (p2/undercfg, p2/armadacfg: ORIGIN, SIZE)
 		if (id.getPath().equals("the_end") && in(at, 2560, 150, -3328, 2800, 246, -3088)) return "dim:armada";
@@ -216,7 +210,13 @@ final class Sights {
 
 	private static void place(ServerLevel level, ServerPlayer p, Seen s, List<Life.S> crew) {
 		String at = where(level, p.blockPosition());
-		if (at.equals(s.place)) return;
+		if (at.equals(s.place)) {                                                                  // (3.5v: still here - they talk to each other about it, or another has a word)
+			if (at.isEmpty() || Life.now - s.lastPlace < 500 || s.more <= 0 || !Chatter.quiet(p)) return;
+			if (Life.chance(0.6) && Hearts.talk(p, group(at), at, crew)) { s.more--; s.lastPlace = Life.now + 1200; return; }
+			Life.S t = Life.pick(crew.stream().filter(x -> x.lying == 0 && x.scene == null && Hearts.of(x.r.key) != null).toList());
+			if (t != null && Life.chance(0.25) && Hearts.say(t, "p." + group(at), Chatter.Kind.IDLE)) { s.more--; s.lastPlace = Life.now + 1800; if (!Life.busy(t)) Life.gesture(t.f, "lookup", 36, -1); }
+			return;
+		}
 		if (at.isEmpty()) { if (Life.now - s.lastPlace > 600) s.place = ""; return; }           // (a step outside isn't leaving)
 		Map<String, String> m = PLACES.get(at);
 		long day = level.getServer().overworld().getDefaultClockTime() / 24000L;
@@ -228,17 +228,73 @@ final class Sights {
 		Life.S t = speaker(m, fresh);
 		boolean first = t != null;
 		if (!first && !back.isEmpty() && Life.chance(0.5)) t = Life.pick(back);
-		if (t == null) { s.place = at; note(p, crew, at, day); return; }
+		if (t == null) { s.place = at; s.lastPlace = Life.now; s.more = 3; note(p, crew, at, day); return; }
 		if (!Chatter.open(p, Chatter.Kind.REACT)) return;                                          // (its turn will come: ask again)
-		String say = first ? line(m, t, false) : again(t);
+		String own = line(m, t, true), theirs = Hearts.line(t.r.key, "p." + group(at));
+		String say = first && own != null && (theirs == null || Life.chance(0.7)) ? own : theirs != null && (first || Life.chance(0.7)) ? theirs : first ? line(m, t, false) : again(t);
+		if (say != null) say = say.replace("{you}", p.getName().getString());
 		if (say == null || !Life.sayText(t, say, Chatter.Kind.REACT)) return;
-		s.place = at; s.lastPlace = Life.now;
+		s.place = at; s.lastPlace = Life.now; s.more = 4;
 		note(p, crew, at, day);
 		boolean home = first && line(m, t, true) != null;
 		for (Life.S st : crew) if (!Life.busy(st)) { st.lookId = st == t ? p.getId() : t.f.getId(); st.lookUntil = Life.now + 50; if (st != t && Life.chance(0.5)) Life.gesture(st.f, "lookup", 36, -1); }
 		if (first) Life.face(t.f, t.r, "surprised", 50);
 		if (!Life.busy(t)) Life.gesture(t.f, first ? "lookup" : "nod", 36, -1);
 		if (home) Memory.gain(t, 2);                                                               // (you took it somewhere that matters to it)
+	}
+
+	/** the one line written for this follower and this very place */
+	static String special(String at, String key) { Map<String, String> m = PLACES.get(at); return m == null ? null : m.get(key); }
+
+	/** what kind of place it is (hearts_*.txt: p.<group>) */
+	static String group(String at) {
+		return switch (at) {
+			case "black_market", "dim:gutter" -> "market";
+			case "mothership", "red_mothership", "crash_site", "dim:armada" -> "ship";
+			case "graveyard" -> "grave";
+			case "p199_kingdom", "leo_fort", "tul_ship", "om_palace" -> "old";
+			case "db_snow", "db_witch", "db_shark" -> "dread";
+			case "dim:undercrown", "dim:hollow" -> "deep";
+			case "p200_colossus_forge", "p200_ember_outpost", "ruins_nether" -> "nether";
+			case "ruins_overworld", "ruins_end", "sword_shrine" -> "ruin";
+			case "p2_brood", "p2_frost", "p2_tide", "p2_hex", "p2_keep" -> "dungeon";
+			default -> "odd";
+		};
+	}
+
+	/** 3.5v: Elites, Champions and Blood Moon things, a word now and then: ONE clock for all three (5 minutes), and 10 for each kind */
+	private static final String[][] MOBS = { { "bm.champion", "champ" }, { "bm.elite", "elite" }, { "bm.blood", "blood" } };
+	private static void mobs(ServerLevel level, ServerPlayer p, Seen s, List<Life.S> crew) {
+		if (Life.now - s.lastMob < 6000 || Life.now - s.lastDread < 600) return;
+		for (String[] k : MOBS) {
+			if (Life.now - s.kinds.getOrDefault("m." + k[1], -100000) < 12000) continue;
+			for (Entity x : Present.watched(k[0])) {
+				if (x.level() != level || !x.isAlive() || x.distanceToSqr(p) > 14 * 14 || !p.hasLineOfSight(x)) continue;
+				Life.S t = Life.pick(crew.stream().filter(c -> c.lying == 0 && Hearts.of(c.r.key) != null).toList());
+				if (t == null || !Hearts.say(t, "m." + k[1], Chatter.Kind.REACT)) return;
+				s.lastMob = Life.now; s.kinds.put("m." + k[1], Life.now);
+				t.lookId = x.getId(); t.lookUntil = Life.now + 60;
+				Life.face(t.f, t.r, "angry", 60);
+				return;
+			}
+		}
+	}
+
+	/** Dread Nights: only the Gem of Chaos and the Stalker come out in them - so they're the two with something to do about it */
+	static void night(ServerPlayer p) {
+		if (Life.now % 1200 != 0 || !ChaosGem.isDreadNight(p.level().getServer())) return;
+		for (var f : net.blackmarket.companion.body.Crew.mine(p, 32)) {
+			var i = net.blackmarket.companion.body.Crew.info(f);
+			boolean gem = i.key().equals("chaos");
+			if (!gem && !i.key().equals("stalker") || !Life.chance(0.5)) continue;
+			boolean hunted = !Present.watched("bm.stalker").isEmpty();
+			String[] l = gem ? hunted ? new String[] { "(every needle in its crown turns to point at the same patch of dark)", "(it hums the hunter's own note back at it, slightly wrong. Something out there stops walking.)" }
+				: new String[] { "(it's humming. It's never sounded so well rested.)", "(it has rearranged the dark a little. It's roomier now.)", "(it looks at the moon the way you'd look at somebody wearing your coat)" }
+				: hunted ? new String[] { "(it lifts its head. One of its own is out there. It steps between you.)", "(a low sound, not for you. Somewhere in the dark, something answers, and thinks better of it.)" }
+				: new String[] { "(it stands very still, with its hollow face turned to the red sky. It isn't afraid. It's remembering.)", "(it walks where the dark is thickest, so you needn't)" };
+			Speech.say(f, i.key(), i.name(), i.color(), l[ThreadLocalRandom.current().nextInt(l.length)], p, Chatter.Kind.REACT);
+			return;
+		}
 	}
 
 	private static void note(ServerPlayer p, List<Life.S> crew, String at, long day) { for (Life.S st : crew) Bonds.of(p.getUUID(), st.r.key).places.put(at, day); }
@@ -299,6 +355,7 @@ final class Sights {
 			if (st.r.animal() && Life.free(st)) { Life.begin(st, "come", 100); Life.go(st, p, 1.4, 1.1); }     // (to you, quickly)
 		}
 		if (t != null) Life.sayText(t, line(m, t, false), Chatter.Kind.REACT);
+		Hearts.remember(p, "storm");
 		return true;
 	}
 
@@ -349,7 +406,7 @@ final class Sights {
 
 	static String say(LivingEntity boss, Life.S st) { Map<String, String> m = words(boss); return m == null ? null : line(m, st, false); }
 
-	static void init() { for (String t : TAGS.keySet()) Present.watch(t); }
+	static void init() { for (String t : TAGS.keySet()) Present.watch(t); Present.watch("bm.stalker", "bm.elite", "bm.champion", "bm.blood"); }
 
 	static void stopping() { SEEN.clear(); }
 }
