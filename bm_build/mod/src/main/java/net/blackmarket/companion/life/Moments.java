@@ -247,9 +247,9 @@ final class Moments {
 			}
 			case 2 -> { // Gem 8-Bit Campfire Lullaby
 				switch (ms.taleStep) {
-					case 0 -> { Life.sayText(a, "(( ♪_♪ ))  *soft 8-bit campfire melody drifts into the night sky...*"); Life.particles(a.f, "minecraft:note", 6); Life.at(a.f, "playsound minecraft:block.note_block.bit neutral @a[distance=..16] ~ ~ ~ 0.65 1.0"); }
+					case 0 -> { Life.sayText(a, "^-^"); Life.particles(a.f, "minecraft:note", 6); Life.at(a.f, "playsound minecraft:block.note_block.bit neutral @a[distance=..16] ~ ~ ~ 0.65 1.0"); }
 					case 1 -> { Life.sayText(b, "Whoa... that little tune actually fits the crackling fire so well."); Life.face(b.f, b.r, "happy", 70); Life.at(a.f, "playsound minecraft:block.note_block.bit neutral @a[distance=..16] ~ ~ ~ 0.65 1.26"); }
-					case 2 -> { Life.sayText(a, "(( ^v^ ))  *warm chiptune chord! Cozy levels at 100%!*"); Life.particles(a.f, "minecraft:heart", 5); Life.at(a.f, "playsound minecraft:block.note_block.bit neutral @a[distance=..16] ~ ~ ~ 0.65 1.50"); finishTale(ms, a, b); return; }
+					case 2 -> { Life.sayText(a, "<3"); Life.particles(a.f, "minecraft:heart", 5); Life.at(a.f, "playsound minecraft:block.note_block.bit neutral @a[distance=..16] ~ ~ ~ 0.65 1.50"); finishTale(ms, a, b); return; }
 				}
 			}
 			case 3 -> { // Emma & Celi Marshmallows
@@ -351,7 +351,7 @@ final class Moments {
 						case "apo" -> bname + " dares stand before us? Let its shadow burn away!";
 						case "demo" -> bname + "... heh. Finally, a real fight.";
 						case "tul" -> "All hands on deck — " + bname + " dead ahead!!";
-						case "gem" -> "(( >_< ))  *BOSS MUSIC INTENSIFIES!! LET'S GO!!*";
+						case "gem" -> ">_< !";
 						default -> bname + "!! Stay sharp — we've got your back!";
 					});
 				}
@@ -368,7 +368,7 @@ final class Moments {
 					case "emma" -> "Halfway down! You're doing amazing — keep pushing!!";
 					case "leo" -> "Its guard is cracking — halfway there! Press the attack!";
 					case "celi" -> "We've got it on the ropes!! Finish it off!";
-					case "gem" -> "(( ★_★ ))  *50% HP! PHASE TWO POWER-UP!!*";
+					case "gem" -> ":D !";
 					default -> "Halfway there — keep up the pressure!!";
 				});
 			}
@@ -418,7 +418,7 @@ final class Moments {
 			case "leo" -> "Dawn breaks clean. Good morning — ready for whatever today brings.";
 			case "apo" -> "Ah, the first golden rays of dawn. Always my favorite hour.";
 			case "pearlq" -> "What a breathtaking sunrise. Shall we see what wonders today holds?";
-			case "gem" -> "(( ^_^ ))  *bright morning 8-bit sunrise chime!*";
+			case "gem" -> ":)";
 			default -> "Look at that sunrise... feels good to start a fresh day out here.";
 		};
 	}
@@ -430,7 +430,7 @@ final class Moments {
 			case "celi" -> "Okay, pause everything for a second... that sunset is actually gorgeous.";
 			case "pearlq" -> "How lovely the twilight paints the horizon. Thank you for sharing this moment.";
 			case "keeper" -> "Golden hour — when day and night weave together for a fleeting breath.";
-			case "gem" -> "(( u_u ))  *warm nostalgic sunset synth chords...*";
+			case "gem" -> "._.";
 			default -> "What a sunset... nice to pause and watch the sky turn gold.";
 		};
 	}

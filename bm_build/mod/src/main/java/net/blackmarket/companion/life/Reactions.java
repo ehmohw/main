@@ -163,7 +163,7 @@ final class Reactions {
 			case "leo" -> "Creeper hissing — SHIELDS UP! Back away!";
 			case "celi" -> "WHOA, CREEPER!! Move, move, MOVE!";
 			case "tul" -> "Fuse is lit — CREEPER AT YOUR BACK!";
-			case "gem" -> "(( ! _ ! ))  *ALARM BEEP! CREEPER!!*";
+			case "gem" -> "?!";
 			default -> "Watch out — Creeper's about to blow!!";
 		});
 		Life.at(p, "playsound minecraft:block.note_block.pling player @a[distance=..12] ~ ~ ~ 0.9 1.85");
@@ -210,7 +210,7 @@ final class Reactions {
 								case "celi" -> "Ha! Now THAT'S a proper catch!";
 								case "chef" -> "Fresh off the line! Hand it over and I'll sear it up!";
 								case "fishy" -> "...Wait. We're not eating that one right in front of me, are we?";
-								case "gem" -> "(( ^o^ ))  *victory fishing fanfare!*";
+								case "gem" -> ":D";
 								default -> "Nice reel! Great catch!";
 							});
 							Life.face(t.f, t.r, "happy", 60);
@@ -258,7 +258,7 @@ final class Reactions {
 			case "leo" -> "Good eye — " + ore + "! Solid haul down here.";
 			case "tul" -> "Arr, " + ore + "! Now THAT'S proper plunder!";
 			case "pearlq" -> "Exquisite! Fresh " + ore + " — what a splendid find!";
-			case "gem" -> "(( ★_★ ))  *sparkly 8-bit treasure jingle!!*";
+			case "gem" -> ":O !";
 			default -> "Whoa, " + ore + "! Nice find!";
 		});
 		Memory.gain(t, 1);
@@ -438,7 +438,7 @@ final class Reactions {
 			case "pearlq" -> "How wonderfully cozy. Let us stay by the firelight a little while longer.";
 			case "gdoodle" -> "*curls up happily beside the crackling campfire, tail thumping!*";
 			case "bender" -> "*flops down warm by the embers with a contented huff!*";
-			case "gem" -> "(( ^v^ ))  *cozy campfire chiptune hum!*";
+			case "gem" -> "^-^";
 			default -> "That campfire feels great — nice to slow down and catch our breath.";
 		};
 	}
@@ -491,7 +491,7 @@ final class Reactions {
 			case "celi" -> "Ugh, Dread Night chills! Stick together and watch the shadows!";
 			case "apo" -> "A Dread Night falls. Keep my sunlight close — do not let the dark isolate you.";
 			case "demo" -> "Heh... Dread Night. Stay sharp; the things out tonight don't play fair.";
-			case "gem" -> "(( ;_; ))  *static glitch!*  Too much Dread out here!";
+			case "gem" -> "ToT";
 			case "keeper" -> "The threads pull taut... a Dread Night has begun. Hold fast to your crew.";
 			default -> "Something's wrong with the night sky... a Dread Night! Stay close!";
 		};
@@ -509,7 +509,7 @@ final class Reactions {
 			case "end" -> switch (key) {
 				case "emma" -> "All that endless void below... stay right beside me, okay?";
 				case "keeper" -> "The End — where loose threads unravel into starlight. Tread lightly.";
-				case "gem" -> "(( o_o ))  *floaty void chimes!*";
+				case "gem" -> ":O ...";
 				default -> "Don't look down into the void... and don't stare at the Endermen!";
 			};
 			case "deep_dark" -> switch (key) {
@@ -553,7 +553,7 @@ final class Reactions {
 			case "pearlq" -> "In all my travels, I have never known finer company than right beside you.";
 			case "apo" -> "Beside you, even the quietest hour shines like noon. Thank you for walking with me.";
 			case "gdoodle" -> "*leans warmly against your side on the cushion with the happiest sigh!*";
-			case "gem" -> "(( <3 ))  *warm, gentle golden chiptune lullaby!*";
+			case "gem" -> "<3";
 			default -> "Just sitting here together after everything we've been through... wouldn't trade it for anything.";
 		};
 		Life.sayText(best, line);

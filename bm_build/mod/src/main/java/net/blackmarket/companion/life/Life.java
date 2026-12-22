@@ -500,7 +500,7 @@ public final class Life {
 				case "leo" -> "Stand tall, crew — make it a good one!";
 				case "celi" -> "Alright, alright — hold still, don't blink!";
 				case "pearlq" -> "Marvelous! Strike your finest pose, everyone!";
-				case "gem" -> "(( ^v^ ))  *flashy chiptune camera chime!*";
+				case "gem" -> ":D";
 				default -> "Group photo! Hold that pose!";
 			});
 			return;

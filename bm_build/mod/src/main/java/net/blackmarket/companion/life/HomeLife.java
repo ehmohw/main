@@ -219,7 +219,7 @@ final class HomeLife {
 			case "pearlq" -> "Welcome home, dear friend. Do stay and rest a spell.";
 			case "gdoodle" -> "*bounds over from across the room, tail wagging furiously!*";
 			case "bender" -> "*trots up to greet you at the door with a happy huff!*";
-			case "gem" -> "(( ^_^ ))  *cheerful welcome-home chiptune jingle!*";
+			case "gem" -> ":D";
 			default -> "Welcome home! Good to see you back at base.";
 		};
 	}
