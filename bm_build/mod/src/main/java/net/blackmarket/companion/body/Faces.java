@@ -52,6 +52,9 @@ public final class Faces {
 		EntityType<?> headType; String[] headTags, headNot;
 	}
 	static List<Folk> folk = List.of();
+	private static final java.util.Map<String, String[]> HEADS = new java.util.HashMap<>();
+	/** the tags of the display a follower's face is on, by its key (life/Trance); null: it has no moods */
+	public static String[] head(String k) { return HEADS.get(k); }
 
 	static CommandFunction<CommandSourceStack> fn(MinecraftServer s, String id) {
 		return s.getFunctions().get(Identifier.parse(id)).orElse(null);
@@ -92,6 +95,7 @@ public final class Faces {
 					JsonObject h = o.getAsJsonObject("head");
 					f.headType = BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.parse(h.get("type").getAsString()));
 					f.headTags = h.getAsJsonArray("tags").asList().stream().map(JsonElement::getAsString).toArray(String[]::new);
+					HEADS.put(o.get("k").getAsString(), f.headTags);
 					f.headNot = h.getAsJsonArray("not").asList().stream().map(JsonElement::getAsString).toArray(String[]::new);
 					if (f.greet == null || f.ouch == null || f.startle == null || f.blink == null || f.set == null || (o.get("owner").getAsBoolean() && f.owner == null))
 						throw new IllegalStateException("a face function is missing for " + o.get("k").getAsString());

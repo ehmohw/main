@@ -14,7 +14,7 @@ a.smelt: So we're just hanging out by the oven now. Fine. I'm not complaining. I
 a.anvil: Hit it like it owes you money. | You could've bought a new one for that. ...Yeah. I'd have fixed it, too. | That's got another fifty fights in it. Easy.
 a.enchant: Sure. Put MAGIC in it. What could go wrong? | I like mine plain. Pointy end, other end. But okay, that looks sick. | Did the book just whisper? Tell me that the book didn't just whisper.
 a.trade: He's fleecing you. Look at his EYES. Nobody's that happy about wheat. | Next time let me stand behind you and look disappointed. It knocks ten percent off. | You got what you wanted, he got what he wanted, and I got bored. Everybody wins.
-a.brew: If you drink that and grow a tail, I'm leaving. ...I'm staying, and I'm LAUGHING. | My aunt made one of those. It took the paint off a boat.
+a.brew: If you drink that and grow a tail, I'm leaving. ...I'm staying, and I'm LAUGHING. | Spill it on the boat and it'll take the paint off. Ask me how the boat looks.
 a.farm: Farmer {you}. It's got a ring to it. | Nothing grew where I come from. So. Yeah. Nice carrot.
 @leo
 a.craft: Good work. | Check the joints. ...They're good. | You've got steady hands.
@@ -23,13 +23,13 @@ a.anvil: Look after it. It'll look after you. | Better than new. | I'll do the s
 a.enchant: Don't lean on it. | It hums. Is that all right? | Test it first. On something small.
 a.trade: Fair price. | He was honest. I watched him. | Count it again.
 a.brew: Which one's the healing? Remember that. | Label it.
-a.farm: Good harvest. | My father kept beans.
+a.farm: Good harvest. | Leave some for winter.
 @cecil
 a.craft: Look at that! Three sticks and a rock, and BOOM, civilisation! | You know that I could've conjured one. ...It would've been a goose for the first hour. | See, I would've added a little hat to it. Everything's better with a little hat.
 a.smelt: I got banned from a kiln once. Long story. Short kiln. | It's like a slow, boring fireball. I respect it. | Put a potato in! Nobody's looking! Put a POTATO in!
 a.anvil: OW! My ears! I got SENSITIVE ears! I'm an ARTIST! | Thirty-eight levels?! For a SHOVEL?! What's it DIG, regrets? | Give it a cool name. "Doombringer". "Gary". Either.
 a.enchant: Okay, now THIS is my department. You held the book upside down. It still worked. I'm furious. | Ooh, good one! You got the good one! I ALWAYS get the one with the bees! | See the floaty letters? That's just gossip. Magic books LOVE gossip.
-a.trade: Never take the first offer! Never take the SECOND offer! Take the third, and run! | He's a librarian? With THAT nose? How does he turn the pages? | You haggle like my mother. I'm having flashbacks.
+a.trade: Never take the first offer! Never take the SECOND offer! Take the third, and run! | He's a librarian? With THAT nose? How does he turn the pages? | You haggle like a GOOSE. All hissing. It WORKS, though!
 a.brew: Finally, a CLASSIC! Needs more newt. Everything needs more newt. | Cough medicine, love potion, floor polish. It's all about how long you stir.
 a.farm: Fresh veg! And nobody had to be turned into it! | I grew a pumpkin once. It grew back.
 @kw
@@ -129,12 +129,12 @@ a.trade: That's what being a neighbor's all ABOUT! You had some, he needed some!
 a.brew: Glug, glug, fizz! Nobody move, I'm getting a bassline! | Careful how you mix it, neighbor. Same with people. Same with synths.
 a.farm: Food's ready! Somebody ring something! | You know what goes great with fresh corn? EVERYBODY.
 @ava
-a.craft: You've your tongue out, when you're concentrating. My girl does that. | It's beautifully made. Did you make one for yourself, for once? | I used to sit and sew while the court talked over my head. It's how I heard everything.
+a.craft: You've your tongue out, when you're concentrating. My girl does that. | It's beautifully made. Did you make one for yourself, for once? | There's love in the small bits, look. Where nobody'd see.
 a.smelt: Hold out your hands. There. You were frozen, and you never said. | Something about a fire makes people tell the truth. You needn't. I'm only saying that you could. | I'll mind it. You sit for a minute.
 a.anvil: You could have thrown it out, and you didn't. That's the whole of a good heart, right there. | Not so near your thumb! ...I can't look. Is it still on? | There's always a line where it was broken. I think that it's the prettiest part.
 a.enchant: Oh, that's old magic. Did you thank it? One ought to thank it. | You look worn right through. Whatever you paid for that, go and eat something. | It lit up your whole face. I wish that I'd a painter here.
-a.trade: You asked after his children. Nobody told you to. I was ever so proud. | He's been up since four, that one. You can see it. I'm glad that you didn't argue the last penny. | Marcus would come home from market with half of what I sent him for, and a flower.
-a.brew: My mother had one for every ache. Half of them were only honey, and her sitting with you. | Do blow on it first.
+a.trade: You asked after his children. Nobody told you to. I was ever so proud. | He's been up since four, that one. You can see it. I'm glad that you didn't argue the last penny. | You carried his basket to the cart for him, after. You thought nobody saw.
+a.brew: Half of what's in those is honey, and the other half's somebody sitting with you while you drink it. | Do blow on it first.
 a.farm: Look at you, with dirt on your nose! No, leave it. It suits you. | There's a supper in that, and enough to take next door.
 @pearlq
 a.craft: That's shipshape! I'd trust my weight to that! Shall I? ...It HELD! | I built a raft out of a wardrobe, once. The wardrobe was better. | Bit of spit, bit of rope, bit of swearing. You missed out the swearing. It'll come loose.

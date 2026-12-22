@@ -56,7 +56,7 @@ final class Gear {
 		if (k.what.equals(a.settled.what) || Life.now - a.changed < 60 || fight) return;
 		Look was = a.settled;
 		a.settled = k;
-		if (Life.now - a.said < 600 || crew.isEmpty()) return;
+		if (Life.now - a.said < 600 || crew.isEmpty() || Dress.speaks(p)) return;           // (3.6k: a set or a crown of the pack's has its own words)
 		boolean on = false;                                             // (did anything go ON, or only off?)
 		String[] x = was.what.split(";"), y = k.what.split(";");
 		on = k.pieces >= was.pieces || !k.what.replace("-", "").isEmpty() && k.pieces > 0 && x.length != 0 && !contains(was.what, y);

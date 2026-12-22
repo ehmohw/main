@@ -10,5 +10,6 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 @Mixin(Display.ItemDisplay.class)
 public interface ItemDisplayAccess {
 	@Invoker("getItemStack") ItemStack bm$item();
+	@Invoker("setItemStack") void bm$set(ItemStack it);
 	@Invoker("getItemTransform") ItemDisplayContext bm$mode();
 }

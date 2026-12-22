@@ -1038,6 +1038,8 @@ if __name__ == '__main__':
     s = build(OUTROOT + '/BlackMarket_RP')
     import zfix                               # 2.94k: no two faces of a model fighting over one plane (zfix.py)
     print('zfix:', zfix.apply(OUTROOT + '/BlackMarket_RP'), 'faces brought forward out of z-fighting')
+    import trance_art                         # 3.6k: the spiral eyes, over every face there is
+    trance_art.apply(OUTROOT + '/BlackMarket_RP')
     # 2.98: a recoloured copy of an animated texture (a cosmetic _cN, a shiny) is an animated strip too - it takes its source's .mcmeta
     import glob, re as _re, shutil
     _rp = OUTROOT + '/BlackMarket_RP'

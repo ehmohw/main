@@ -24,7 +24,7 @@ final class Words {
 		Map<String, Map<String, List<String>>> all = new HashMap<>();
 		Map<String, List<String>> who = null;
 		for (String l : lines(file)) {
-			if (l.startsWith("@")) { all.put(l.substring(1).trim(), who = new HashMap<>()); continue; }
+			if (l.startsWith("@")) { who = all.computeIfAbsent(l.substring(1).trim(), k -> new HashMap<>()); continue; }
 			int c = l.indexOf(": ");
 			who.put(l.substring(0, c), List.of(l.substring(c + 2).split(" \\| ")));
 		}

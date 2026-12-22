@@ -51,6 +51,12 @@ final class Touch {
 		});
 		// (3.5t, the owner: "there's [no] way to mount KillerWatt if his item has been added to the ratpack" - his Spark and Apophiss's Oath
 		//  are how you climb on, and leap or strike from his back. On your Rat Pack, the Pack in your hand does what they do.)
+		// (3.6k: the pocket watch, held right up to one of your followers)
+		UseEntityCallback.EVENT.register((player, level, hand, target, hit) -> {
+			if (level.isClientSide() || hand != InteractionHand.MAIN_HAND || !(player instanceof ServerPlayer p) || !"pocket_watch".equals(ChaosGem.bmId(p.getMainHandItem()))) return InteractionResult.PASS;
+			Entity e = target instanceof Interaction i ? owner(i, p) : target;
+			return e instanceof TamableAnimal f && f.getOwner() == p && Trance.held(p, f) ? InteractionResult.SUCCESS : InteractionResult.PASS;
+		});
 		UseEntityCallback.EVENT.register((player, level, hand, target, hit) -> {
 			if (level.isClientSide() || hand != InteractionHand.MAIN_HAND || player.isShiftKeyDown() || !(player instanceof ServerPlayer p) || !"pwheel".equals(ChaosGem.bmId(p.getMainHandItem()))) return InteractionResult.PASS;
 			Entity e = target instanceof Interaction i ? owner(i, p) : target;
@@ -133,6 +139,7 @@ final class Touch {
 	}
 
 	static void pet(Life.S st, ServerPlayer p) {
+		if (Trance.wake(p, st.f)) return;
 		Life.P pp = Life.player(p);
 		if (Life.now - st.lastGesture < 10) return;
 		if (st.scene != null) Life.end(st);

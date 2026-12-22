@@ -28,6 +28,13 @@ public abstract class CallFunctionMixin<T extends ExecutionCommandSource<T>> {
 			Integer v = net.blackmarket.companion.gear.Partners.whole(this.function.id().getPath(), p);
 			if (v != null) { this.resultCallback.onResult(v == 1, v); ci.cancel(); return; }
 		}
+		String fn = this.function.id().getPath();
+		if (fn.equals("p34/watch/use") && c.getEntity() instanceof net.minecraft.server.level.ServerPlayer w && net.blackmarket.companion.life.Trance.watch(w)      // (3.6k: the pocket watch, held up to a follower)
+			|| fn.equals("p34/watch/toggle") && net.blackmarket.companion.life.Trance.spared(c.getEntity())) {
+			if (this.returnParentFrame) { frame.returnFailure(); frame.discard(); }
+			ci.cancel();
+			return;
+		}
 		if (!OneOfEach.gate(this.function.id(), c.getEntity())) return;
 		if (this.returnParentFrame) { frame.returnFailure(); frame.discard(); }
 		ci.cancel();

@@ -341,6 +341,8 @@ def walk_item_model(f, m):
         if set(m) - {'type', 'property', 'on_true', 'on_false'} - extra or 'on_true' not in m or 'on_false' not in m: E(f'{f}: condition keys {set(m)}')
         for k in ('on_true', 'on_false'):
             if k in m: walk_item_model(f, m[k])
+    elif t == 'minecraft:composite':             # (3.6k: a face with its spiral eyes laid over it - trance_art)
+        for x in m['models']: walk_item_model(f, x)
     elif t == 'minecraft:range_dispatch':        # (2.85b: an angelic bow, drawn as vanilla's bow is - by how long it's been pulled)
         if m.get('property') not in ('minecraft:use_duration', 'minecraft:use_cycle', 'minecraft:damage', 'minecraft:count', 'minecraft:cooldown', 'minecraft:crossbow/pull',
                                      'minecraft:custom_model_data'):
