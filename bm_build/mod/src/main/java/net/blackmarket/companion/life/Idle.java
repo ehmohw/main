@@ -28,7 +28,7 @@ import java.util.concurrent.ThreadLocalRandom;
 final class Idle {
 	private Idle() {}
 
-	static final int STILL = 160;
+	static final int STILL = 160, SLEEP_AFTER = 3600;            // (8 s: at ease. 3 minutes, at night: to bed)
 	record SeatSpot(Vec3 pos, String kind) {}
 
 	static void tick(ServerPlayer p, Life.P pp, List<Life.S> crew, boolean fight) {
@@ -56,31 +56,19 @@ final class Idle {
 
 		for (Life.S st : crew) {
 			// the idle things stop when you move on (or when night sleep becomes unsafe / dawn arrives)
-			if (!idle && (st.act.equals("wander") || st.act.equals("seat") || st.act.equals("nap") || st.act.equals("bednap"))) { Life.end(st); continue; }
-			if (st.act.equals("bednap")) {
-				if (!night || !safe || st.bedPos == null) { Life.end(st); continue; }
-				BlockState bs = level.getBlockState(st.bedPos);
-				if (!(bs.getBlock() instanceof BedBlock) || bs.getValue(BedBlock.PART) != BedPart.HEAD || bs.getValue(BedBlock.OCCUPIED)) { Life.end(st); continue; }
-				if (st.stage == 0 && st.arrived) {
-					settleOnBed(level, st, bs);
-					continue;
+			if (!idle && (st.act.equals("wander") || st.act.equals("seat") || st.act.equals("nap") || st.act.equals("bednap") || st.act.equals("sleep"))) { Life.end(st); continue; }
+			if (st.act.equals("bednap") || st.act.equals("sleep")) {
+				boolean bed = st.act.equals("bednap");
+				BlockState bs = bed ? level.getBlockState(st.bedPos) : null;
+				if (!night || !safe || bed && (!(bs.getBlock() instanceof BedBlock) || bs.getValue(BedBlock.PART) != BedPart.HEAD || bs.getValue(BedBlock.OCCUPIED))
+					|| st.laidAt != null && st.f.position().distanceToSqr(st.laidAt) > 1) {
+					if (idle) st.noSleepUntil = Life.now + 1200;          // (woken by something, not by you: up a minute at least)
+					Life.end(st); continue;
 				}
-				if (st.stage >= 1) {
-					if (Life.now % 200 == 0) Life.face(st.f, st.r, "sleepy", 260);
-					if (Life.now % 50 == 0 && Life.chance(0.45)) {
-						Life.at(st.f, "particle minecraft:dust{color:[0.76,0.85,1.0],scale:0.65} ~ ~0.65 ~ 0.18 0.12 0.18 0 2");
-					}
-				}
+				if (st.stage == 0 && st.arrived) settleOnBed(level, st, bs);
+				if (st.lying != 0 && Life.now % 50 == 0 && Life.chance(0.45))
+					Life.at(st.f, "particle minecraft:dust{color:[0.76,0.85,1.0],scale:0.65} ~ ~0.5 ~ 0.18 0.12 0.18 0 2");
 				continue;
-			}
-			if (st.act.equals("nap")) {
-				if (night && !safe) { Life.end(st); continue; }
-				if (st.stage >= 1) {
-					if (Life.now % 200 == 0) Life.face(st.f, st.r, "sleepy", 260);
-					if (night && Life.now % 55 == 0 && Life.chance(0.4)) {
-						Life.at(st.f, "particle minecraft:dust{color:[0.76,0.85,1.0],scale:0.65} ~ ~0.55 ~ 0.18 0.12 0.18 0 2");
-					}
-				}
 			}
 			if (st.act.equals("seat") && st.cushion != null && st.stage >= 1 && st.f.getVehicle() != st.cushion) { Life.end(st); continue; }   // (its cushion gone from under it)
 			if (st.act.equals("seat") && st.cushion != null && st.stage == 0 && (!st.cushion.isAlive() || !st.cushion.getPassengers().isEmpty())) { Life.end(st); continue; }   // (taken first)
@@ -118,24 +106,11 @@ final class Idle {
 		for (Life.S st : crew) {
 			if (!Life.free(st) || st.scene != null) continue;
 			double r = ThreadLocalRandom.current().nextDouble();
-			// 3.5p: Nighttime bed sleeping (for followers who fit on a bed) OR safe idle ground sleep!
-			if (night && safe && !onCushion && Life.now - pp.idleSince > 260) {
-				if (r < 0.05 && fitsOnBed(st)) {
-					BlockPos bed = findFreeBed(level, p.blockPosition(), 8, crew);
-					if (bed != null) {
-						BlockState bs = level.getBlockState(bed);
-						Direction facing = bs.getValue(BedBlock.FACING);
-						Vec3 approach = Vec3.atBottomCenterOf(bed.relative(facing.getOpposite())).add(facing.getStepX() * 0.2, 0.1, facing.getStepZ() * 0.2);
-						Life.begin(st, "bednap", 2600);
-						st.bedPos = bed;
-						Life.go(st, approach, 1.45, 0.72);
-						continue;
-					}
-				}
-				if (r < 0.028 && Life.now - pp.idleSince > 360 && canGroundSleep(st)) {
-					startGroundNightSleep(level, st);
-					continue;
-				}
+			// (3.5t, the owner: "followers should only sleep at night if the player has been idle for several minutes ... they constantly
+			//  repeat that they are going to rest and lay down and then get up again")
+			if (night && safe && Life.now - pp.idleSince > SLEEP_AFTER && Life.now >= st.noSleepUntil && canSleep(st)) {
+				if (r < 0.05) turnIn(level, p, st, crew);               // (one after another, not all at once)
+				continue;                                               // (winding down: nothing else is started)
 			}
 			if ((r < 0.018 || onCushion && r < 0.08) && Cushions.sits(st)) {                 // a cushion, first
 				var cu = Cushions.free(level, p.position(), onCushion ? 8 : 6, crew);
@@ -155,9 +130,8 @@ final class Idle {
 			} else if (r < 0.021 && st.r.naps() && Life.now - pp.idleSince > 1200 && sunny(level, st.f.blockPosition())) {   // a nap in the sun
 				Life.begin(st, "nap", 900);
 				st.stage = 1;
-				Life.gesture(st.f, "nap", 900, -1);
-				Life.face(st.f, st.r, "sleepy", 300);
 				Life.say(st, "sun", null, false);
+				Life.lie(st, 2);
 			} else if (r < 0.0235 && st.r.j.has("moves")) {                            // 3.4e: one of its own idle moves (the Keeper's weaving, its wings)
 				move(st);
 			}
@@ -165,7 +139,7 @@ final class Idle {
 		// a thought aloud
 		int gap = pp.chatter == 2 ? 500 : 1400;
 		if (pp.chatter > 0 && Life.now - pp.lastChatter > gap && Life.chance(0.04)) {
-			Life.S st = Life.pick(crew.stream().filter(s -> !Life.busy(s) && s.scene == null && !s.act.equals("nap") && !s.act.equals("bednap")).toList());
+			Life.S st = Life.pick(crew.stream().filter(s -> !Life.busy(s) && s.scene == null && s.lying == 0).toList());
 			if (st != null && Life.say(st, "idle", null, false)) {
 				pp.lastChatter = Life.now;
 				if (Life.chance(0.5)) Life.gesture(st.f, Life.chance(0.5) ? "tilt" : "nod", 16, -1);
@@ -192,9 +166,28 @@ final class Idle {
 		return st.f.getBbWidth() <= 1.15f && st.f.getBbHeight() <= 2.2f;
 	}
 
-	static boolean canGroundSleep(Life.S st) {
+	static boolean canSleep(Life.S st) {
 		String k = st.r.kind;
 		return !k.equals("float") && !k.equals("fish") && !k.equals("serpent");
+	}
+
+	/** to bed: one near that it fits and nobody has, else down where it stands */
+	private static void turnIn(ServerLevel level, ServerPlayer p, Life.S st, List<Life.S> crew) {
+		BlockPos bed = fitsOnBed(st) ? findFreeBed(level, p.blockPosition(), 10, crew) : null;
+		long night = level.getDefaultClockTime() / 24000L;
+		boolean say = st.owner != null && Bonds.of(p.getUUID(), st.r.key).lastBedSay != night;       // (good night, once a night)
+		if (say) Bonds.of(p.getUUID(), st.r.key).lastBedSay = night;
+		if (say) Life.sayText(st, bed != null ? bedSleepLine(st.r) : groundNightNapLine(st.r), Chatter.Kind.REACT);
+		if (bed != null) {
+			Direction facing = level.getBlockState(bed).getValue(BedBlock.FACING);
+			Life.begin(st, "bednap", 0);
+			st.bedPos = bed;
+			Life.go(st, Vec3.atBottomCenterOf(bed.relative(facing.getOpposite())).add(0, 0.1, 0), 1.6, 0.72);
+		} else {
+			Life.begin(st, "sleep", 0);
+			st.stage = 1;
+			Life.lie(st, (st.r.kind.equals("biped") || st.r.kind.equals("robe")) && roomToLie(level, st) ? 1 : 2);
+		}
 	}
 
 	static BlockPos findFreeBed(ServerLevel level, BlockPos center, int r, List<Life.S> crew) {
@@ -216,47 +209,27 @@ final class Idle {
 	}
 
 	private static void settleOnBed(ServerLevel level, Life.S st, BlockState bs) {
-		Direction facing = bs.getValue(BedBlock.FACING); // FOOT -> HEAD
-		Direction towardFoot = facing.getOpposite();
-		float yaw = towardFoot.toYRot();
-		boolean lieFlat = st.r.kind.equals("biped") || st.r.kind.equals("robe");
-		Vec3 pos;
-		if (lieFlat) {
-			// Feet near the foot end, facing the foot so lying back (-Z) rests head squarely on the pillow!
-			BlockPos foot = st.bedPos.relative(towardFoot);
-			pos = new Vec3(foot.getX() + 0.5 + facing.getStepX() * 0.22, foot.getY() + 0.5625, foot.getZ() + 0.5 + facing.getStepZ() * 0.22);
-		} else {
-			// Pets & birds curl up snugly right on the pillow/mattress!
-			pos = new Vec3(st.bedPos.getX() + 0.5 + towardFoot.getStepX() * 0.28, st.bedPos.getY() + 0.5625, st.bedPos.getZ() + 0.5 + towardFoot.getStepZ() * 0.28);
-		}
-		st.f.getNavigation().stop();
+		Direction head = bs.getValue(BedBlock.FACING), foot = head.getOpposite();
+		boolean flat = st.r.kind.equals("biped") || st.r.kind.equals("robe");
+		// (3.5t: flat on its back, the body is centred on where it lies (Anim), so it lies on the middle of the whole bed: it was put
+		//  by its feet, a guess for every height, and hung off one end. A pet curls up by the pillow.)
+		double k = flat ? 0.5 : 0.25;
+		Vec3 pos = new Vec3(st.bedPos.getX() + 0.5 + foot.getStepX() * k, st.bedPos.getY() + 0.5625, st.bedPos.getZ() + 0.5 + foot.getStepZ() * k);
+		float yaw = foot.toYRot();
 		st.f.teleportTo(pos.x, pos.y, pos.z);
 		st.f.setYRot(yaw); st.f.setYHeadRot(yaw); st.f.setYBodyRot(yaw);
 		st.stage = 1;
-		int dur = Math.max(600, st.actUntil - Life.now);
-		Life.gesture(st.f, lieFlat ? "sleep" : "nap", dur, -1);
-		Life.face(st.f, st.r, "sleepy", 300);
-		if (Life.chance(0.75)) Life.sayText(st, bedSleepLine(st.r));
+		Life.lie(st, flat ? 1 : 2);
 	}
 
-	private static void startGroundNightSleep(ServerLevel level, Life.S st) {
-		st.f.getNavigation().stop();
-		Life.begin(st, "nap", 1800);
-		st.stage = 1;
-		boolean lieFlat = (st.r.kind.equals("biped") || st.r.kind.equals("robe")) && roomBehindToLie(level, st);
-		Life.gesture(st.f, lieFlat ? "sleep" : "nap", 1800, -1);
-		Life.face(st.f, st.r, "sleepy", 300);
-		if (Life.chance(0.65)) Life.sayText(st, groundNightNapLine(st.r));
-	}
-
-	private static boolean roomBehindToLie(ServerLevel level, Life.S st) {
+	/** level floor and no wall, a block each way along its facing */
+	private static boolean roomToLie(ServerLevel level, Life.S st) {
 		double rad = Math.toRadians(st.f.getYRot());
-		// Behind the entity (-forward): forward is (-sin, cos), so behind is (+sin, -cos)
-		double bx = st.f.getX() + Math.sin(rad) * 1.05;
-		double bz = st.f.getZ() - Math.cos(rad) * 1.05;
-		BlockPos bp = BlockPos.containing(bx, st.f.getY() + 0.1, bz);
-		return level.getBlockState(bp).getCollisionShape(level, bp).isEmpty()
-			&& level.getBlockState(bp.below()).isFaceSturdy(level, bp.below(), Direction.UP);
+		for (double d : new double[] { -0.9, 0.9 }) {
+			BlockPos bp = BlockPos.containing(st.f.getX() - Math.sin(rad) * d, st.f.getY() + 0.1, st.f.getZ() + Math.cos(rad) * d);
+			if (!level.getBlockState(bp).getCollisionShape(level, bp).isEmpty() || !level.getBlockState(bp.below()).isFaceSturdy(level, bp.below(), Direction.UP)) return false;
+		}
+		return true;
 	}
 
 	private static String bedSleepLine(Roster.F r) {
@@ -337,7 +310,7 @@ final class Idle {
 			case "slab" -> slabSeatLine(st.r);
 			default -> groundSeatLine(st.r);
 		};
-		Life.sayText(st, line);
+		Life.sayText(st, line, Chatter.Kind.IDLE);
 	}
 
 	private static String cushionSeatLine(Roster.F r) {

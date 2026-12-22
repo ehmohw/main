@@ -166,7 +166,7 @@ final class Scenes {
 					if (rev) { text = Speech.pick(c.r, text.substring(2), fill); if (text != null) text = new StringBuilder(text).reverse().toString(); }
 					else if (text.startsWith("@")) text = Speech.pick(c.r, text.substring(1), fill);
 					else text = Speech.fill(text, fill);
-					if (text != null) Life.sayText(c, text);
+					if (text != null) Life.sayText(c, text, Chatter.Kind.SCENE);
 				}
 				case "face" -> Life.face(c.f, c.r, b.get(3).getAsString(), b.get(4).getAsInt());
 				case "g" -> Life.gesture(c.f, b.get(3).getAsString(), b.get(4).getAsInt(), c.lookId);
@@ -319,7 +319,7 @@ final class Scenes {
 			if (!text.isEmpty()) {
 				Map<String, String> fill = new HashMap<>();
 				fill.put("other", other(a)); fill.put("you", owner.getName().getString()); fill.put("me", c.r.name);
-				Life.sayText(c, Speech.fill(text, fill));
+				Life.sayText(c, Speech.fill(text, fill), Chatter.Kind.SCENE);
 			}
 		}
 
@@ -466,7 +466,7 @@ final class Scenes {
 		// 3.4e (the owner: "if they happen too often, it doesn't feel special - once every 15-30 minutes"): the next scene comes a
 		// random 15-30 minutes after the last (quiet chatter: 30-60; lots: 7.5-15), and only once you've stood about a while
 		if (pp.nextScene < 0) pp.nextScene = Life.now + gap(pp);
-		if (!idle || Life.now < pp.nextScene || !Life.chance(0.08)) return;
+		if (!idle || Life.now < pp.nextScene || !Chatter.quiet(p) || !Life.chance(0.08)) return;
 		for (Run r : RUNS) if (r.owner == p) return;
 		start(p, pp, crew);
 	}

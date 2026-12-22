@@ -114,7 +114,7 @@ final class Moments {
 				Life.face(st.f, st.r, "happy", 70);
 				Life.gesture(st.f, st.r.animal() ? "wag" : "hop", 26, p.getId());
 				Life.particles(st.f, "minecraft:heart", 5);
-				Life.sayText(st, fetchLine(st.r, ret));
+				Life.sayText(st, fetchLine(st.r, ret), Chatter.Kind.ANSWER);
 				if (Life.now - ms.lastFetchBond >= 900) {
 					ms.lastFetchBond = Life.now;
 					Memory.gain(st, 2);
@@ -261,65 +261,65 @@ final class Moments {
 		switch (ms.taleKind) {
 			case 1 -> { // Tullius Tall Sea Tale + character-voiced reply
 				switch (ms.taleStep) {
-					case 0 -> { Life.sayText(a, "Gather 'round the embers — did I ever tell ye about the sixty-foot squid off Frostbite Reef?"); Life.face(a.f, a.r, "happy", 60); }
-					case 1 -> { Life.sayText(b, tulliusReply(b.r)); Life.face(b.f, b.r, "surprised", 60); if (!Life.busy(b) && !"leo".equals(b.r.key)) Life.gesture(b.f, "laugh", 28, a.f.getId()); }
-					case 2 -> { Life.sayText(a, "Har! A gentleman pirate's yarn is meant to grow in the firelight! Pass the cider!"); Life.face(a.f, a.r, "happy", 70); Life.particles(a.f, "minecraft:flame", 6); finishTale(ms, a, b); return; }
+					case 0 -> { Life.sayText(a, "Gather 'round the embers — did I ever tell ye about the sixty-foot squid off Frostbite Reef?", Chatter.Kind.SCENE); Life.face(a.f, a.r, "happy", 60); }
+					case 1 -> { Life.sayText(b, tulliusReply(b.r), Chatter.Kind.SCENE); Life.face(b.f, b.r, "surprised", 60); if (!Life.busy(b) && !"leo".equals(b.r.key)) Life.gesture(b.f, "laugh", 28, a.f.getId()); }
+					case 2 -> { Life.sayText(a, "Har! A gentleman pirate's yarn is meant to grow in the firelight! Pass the cider!", Chatter.Kind.SCENE); Life.face(a.f, a.r, "happy", 70); Life.particles(a.f, "minecraft:flame", 6); finishTale(ms, a, b); return; }
 				}
 			}
 			case 2 -> { // Gem 8-Bit Campfire Lullaby (strictly emoticons only) + character-voiced reply
 				switch (ms.taleStep) {
-					case 0 -> { Life.sayText(a, "^-^"); Life.particles(a.f, "minecraft:note", 6); Life.at(a.f, "playsound minecraft:block.note_block.bit neutral @a[distance=..16] ~ ~ ~ 0.65 1.0"); }
-					case 1 -> { Life.sayText(b, gemLullabyReply(b.r)); Life.face(b.f, b.r, "happy", 70); Life.at(a.f, "playsound minecraft:block.note_block.bit neutral @a[distance=..16] ~ ~ ~ 0.65 1.26"); }
-					case 2 -> { Life.sayText(a, "<3"); Life.particles(a.f, "minecraft:heart", 5); Life.at(a.f, "playsound minecraft:block.note_block.bit neutral @a[distance=..16] ~ ~ ~ 0.65 1.50"); finishTale(ms, a, b); return; }
+					case 0 -> { Life.sayText(a, "^-^", Chatter.Kind.SCENE); Life.particles(a.f, "minecraft:note", 6); Life.at(a.f, "playsound minecraft:block.note_block.bit neutral @a[distance=..16] ~ ~ ~ 0.65 1.0"); }
+					case 1 -> { Life.sayText(b, gemLullabyReply(b.r), Chatter.Kind.SCENE); Life.face(b.f, b.r, "happy", 70); Life.at(a.f, "playsound minecraft:block.note_block.bit neutral @a[distance=..16] ~ ~ ~ 0.65 1.26"); }
+					case 2 -> { Life.sayText(a, "<3", Chatter.Kind.SCENE); Life.particles(a.f, "minecraft:heart", 5); Life.at(a.f, "playsound minecraft:block.note_block.bit neutral @a[distance=..16] ~ ~ ~ 0.65 1.50"); finishTale(ms, a, b); return; }
 				}
 			}
 			case 3 -> { // Emma & Celi Marshmallows
 				switch (ms.taleStep) {
-					case 0 -> { Life.sayText(a, "Okay, the secret to a perfect toasted marshmallow is patience — golden brown, NOT charred!"); Life.face(a.f, a.r, "happy", 60); }
-					case 1 -> { Life.sayText(b, "Uh, Emma? Yours just caught fire like two seconds ago."); Life.face(b.f, b.r, "surprised", 60); Life.particles(a.f, "minecraft:flame", 4); }
-					case 2 -> { Life.sayText(a, "Oh frik!! ...Okay, crispy on the outside technically counts as artisan, right?!"); Life.face(a.f, a.r, "blush", 70); if (!Life.busy(b)) Life.gesture(b.f, "laugh", 28, a.f.getId()); finishTale(ms, a, b); return; }
+					case 0 -> { Life.sayText(a, "Okay, the secret to a perfect toasted marshmallow is patience — golden brown, NOT charred!", Chatter.Kind.SCENE); Life.face(a.f, a.r, "happy", 60); }
+					case 1 -> { Life.sayText(b, "Uh, Emma? Yours just caught fire like two seconds ago.", Chatter.Kind.SCENE); Life.face(b.f, b.r, "surprised", 60); Life.particles(a.f, "minecraft:flame", 4); }
+					case 2 -> { Life.sayText(a, "Oh frik!! ...Okay, crispy on the outside technically counts as artisan, right?!", Chatter.Kind.SCENE); Life.face(a.f, a.r, "blush", 70); if (!Life.busy(b)) Life.gesture(b.f, "laugh", 28, a.f.getId()); finishTale(ms, a, b); return; }
 				}
 			}
 			case 4 -> { // Chef Midnight Recipe + character-voiced reply
 				switch (ms.taleStep) {
-					case 0 -> { Life.sayText(a, "Listen close — real campfire stew starts with garlic kissed by hot coals before the broth ever touches the pot!"); Life.face(a.f, a.r, "happy", 60); }
-					case 1 -> { Life.sayText(b, chefStewReply(b.r)); Life.face(b.f, b.r, "happy", 60); }
-					case 2 -> { Life.sayText(a, "Magnifique! Good food and a bright fire — that's what keeps a crew unstoppable!"); Life.particles(a.f, "minecraft:flame", 6); finishTale(ms, a, b); return; }
+					case 0 -> { Life.sayText(a, "Listen close — real campfire stew starts with garlic kissed by hot coals before the broth ever touches the pot!", Chatter.Kind.SCENE); Life.face(a.f, a.r, "happy", 60); }
+					case 1 -> { Life.sayText(b, chefStewReply(b.r), Chatter.Kind.SCENE); Life.face(b.f, b.r, "happy", 60); }
+					case 2 -> { Life.sayText(a, "Magnifique! Good food and a bright fire — that's what keeps a crew unstoppable!", Chatter.Kind.SCENE); Life.particles(a.f, "minecraft:flame", 6); finishTale(ms, a, b); return; }
 				}
 			}
 			case 5 -> { // Emma & Leo — Journal by the fire (Leo < 8 words, literal!)
 				switch (ms.taleStep) {
-					case 0 -> { Life.sayText(a, "Hey Leo, do you ever keep notes on where we camp, or is it all just in your head?"); Life.face(a.f, a.r, "happy", 60); }
-					case 1 -> { Life.sayText(b, "No. You write enough for both."); Life.face(b.f, b.r, "happy", 60); }
-					case 2 -> { Life.sayText(a, "Pfft — okay, fair! And yes, I'm totally writing that quote down on page forty-two!"); Life.face(a.f, a.r, "blush", 70); finishTale(ms, a, b); return; }
+					case 0 -> { Life.sayText(a, "Hey Leo, do you ever keep notes on where we camp, or is it all just in your head?", Chatter.Kind.SCENE); Life.face(a.f, a.r, "happy", 60); }
+					case 1 -> { Life.sayText(b, "No. You write enough for both.", Chatter.Kind.SCENE); Life.face(b.f, b.r, "happy", 60); }
+					case 2 -> { Life.sayText(a, "Pfft — okay, fair! And yes, I'm totally writing that quote down on page forty-two!", Chatter.Kind.SCENE); Life.face(a.f, a.r, "blush", 70); finishTale(ms, a, b); return; }
 				}
 			}
 			case 6 -> { // Celi & Leo — Relaxing by the fire (Leo < 8 words!)
 				switch (ms.taleStep) {
-					case 0 -> { Life.sayText(a, "Seriously, Leo — do you ever actually sit back and chill by a fire, or is guard duty 24/7?"); Life.face(a.f, a.r, "happy", 60); }
-					case 1 -> { Life.sayText(b, "I am resting right now."); Life.face(b.f, b.r, "happy", 60); }
-					case 2 -> { Life.sayText(a, "Right, sure. Never seen someone relax so intensely in my life."); Life.face(a.f, a.r, "happy", 70); if (!Life.busy(a)) Life.gesture(a.f, "laugh", 26, b.f.getId()); finishTale(ms, a, b); return; }
+					case 0 -> { Life.sayText(a, "Seriously, Leo — do you ever actually sit back and chill by a fire, or is guard duty 24/7?", Chatter.Kind.SCENE); Life.face(a.f, a.r, "happy", 60); }
+					case 1 -> { Life.sayText(b, "I am resting right now.", Chatter.Kind.SCENE); Life.face(b.f, b.r, "happy", 60); }
+					case 2 -> { Life.sayText(a, "Right, sure. Never seen someone relax so intensely in my life.", Chatter.Kind.SCENE); Life.face(a.f, a.r, "happy", 70); if (!Life.busy(a)) Life.gesture(a.f, "laugh", 26, b.f.getId()); finishTale(ms, a, b); return; }
 				}
 			}
 			case 7 -> { // Cecil & Emma — Cecil's totally-normal campfire boast
 				switch (ms.taleStep) {
-					case 0 -> { Life.sayText(a, "So there I was — totally calm, very handsome, totally normal — staring down three skeletons at once."); Life.face(a.f, a.r, "happy", 60); }
-					case 1 -> { Life.sayText(b, "Wait, Cecil — weren't you hiding behind a spruce tree until they walked past?"); Life.face(b.f, b.r, "happy", 60); }
-					case 2 -> { Life.sayText(a, "Hey, tactical cover! Don't ruin a great campfire story with facts, Emma!"); Life.face(a.f, a.r, "surprised", 70); if (!Life.busy(b)) Life.gesture(b.f, "laugh", 28, a.f.getId()); finishTale(ms, a, b); return; }
+					case 0 -> { Life.sayText(a, "So there I was — totally calm, very handsome, totally normal — staring down three skeletons at once.", Chatter.Kind.SCENE); Life.face(a.f, a.r, "happy", 60); }
+					case 1 -> { Life.sayText(b, "Wait, Cecil — weren't you hiding behind a spruce tree until they walked past?", Chatter.Kind.SCENE); Life.face(b.f, b.r, "happy", 60); }
+					case 2 -> { Life.sayText(a, "Hey, tactical cover! Don't ruin a great campfire story with facts, Emma!", Chatter.Kind.SCENE); Life.face(a.f, a.r, "surprised", 70); if (!Life.busy(b)) Life.gesture(b.f, "laugh", 28, a.f.getId()); finishTale(ms, a, b); return; }
 				}
 			}
 			case 8 -> { // Apophiss & Omega — Dignified British fireside reflection
 				switch (ms.taleStep) {
-					case 0 -> { Life.sayText(a, "One must admit, Omega, a modest hearth does lend a certain civility to the wilderness."); Life.face(a.f, a.r, "happy", 60); }
-					case 1 -> { Life.sayText(b, "Indeed, Apophiss. A brief truce against the dark — rare enough to respect."); Life.face(b.f, b.r, "happy", 60); }
-					case 2 -> { Life.sayText(a, "Quite. Do wake me if anything uncouth wanders into the firelight."); Life.face(a.f, a.r, "happy", 70); finishTale(ms, a, b); return; }
+					case 0 -> { Life.sayText(a, "One must admit, Omega, a modest hearth does lend a certain civility to the wilderness.", Chatter.Kind.SCENE); Life.face(a.f, a.r, "happy", 60); }
+					case 1 -> { Life.sayText(b, "Indeed, Apophiss. A brief truce against the dark — rare enough to respect.", Chatter.Kind.SCENE); Life.face(b.f, b.r, "happy", 60); }
+					case 2 -> { Life.sayText(a, "Quite. Do wake me if anything uncouth wanders into the firelight.", Chatter.Kind.SCENE); Life.face(a.f, a.r, "happy", 70); finishTale(ms, a, b); return; }
 				}
 			}
 			default -> { // Dynamic character-voiced fireside conversation — EVERY follower speaks strictly in character!
 				switch (ms.taleStep) {
-					case 0 -> { Life.sayText(a, campfireOpen(a.r)); Life.face(a.f, a.r, "happy", 60); }
-					case 1 -> { Life.sayText(b, campfireReply(b.r)); Life.face(b.f, b.r, "happy", 60); }
-					case 2 -> { Life.sayText(a, campfireClose(a.r)); Life.particles(a.f, "minecraft:heart", 4); finishTale(ms, a, b); return; }
+					case 0 -> { Life.sayText(a, campfireOpen(a.r), Chatter.Kind.SCENE); Life.face(a.f, a.r, "happy", 60); }
+					case 1 -> { Life.sayText(b, campfireReply(b.r), Chatter.Kind.SCENE); Life.face(b.f, b.r, "happy", 60); }
+					case 2 -> { Life.sayText(a, campfireClose(a.r), Chatter.Kind.SCENE); Life.particles(a.f, "minecraft:heart", 4); finishTale(ms, a, b); return; }
 				}
 			}
 		}
@@ -560,7 +560,7 @@ final class Moments {
 						case "gdoodle" -> "(spreads her golden wings wide and HONKS defiantly!)";
 						case "kw" -> "(crackles with violent static — ready to strike)";
 						default -> t.r.animal() ? "(braces fiercely beside you!)" : bname + "!! Stay sharp — we've got your back!";
-					});
+					}, Chatter.Kind.REACT);
 				}
 			}
 		} else if (!ms.bossHalfSaid && boss.getHealth() <= boss.getMaxHealth() * 0.5f && boss.getHealth() > 0) {
@@ -593,7 +593,7 @@ final class Moments {
 					case "gdoodle" -> "(HONKS in fierce encouragement, gold feathers flashing!)";
 					case "kw" -> "(arcs of lightning surge brighter around him)";
 					default -> t.r.animal() ? "(surges forward with renewed energy!)" : "Halfway there — keep up the pressure!!";
-				});
+				}, Chatter.Kind.REACT);
 			}
 		}
 	}
@@ -632,7 +632,7 @@ final class Moments {
 		Life.at(t.f, sunrise
 			? "particle minecraft:dust{color:[1.0,0.82,0.45],scale:1.2} ~ ~1.3 ~ 0.5 0.4 0.5 0 8"
 			: "particle minecraft:dust{color:[1.0,0.48,0.32],scale:1.2} ~ ~1.3 ~ 0.5 0.4 0.5 0 8");
-		Life.sayText(t, sunrise ? sunriseLine(t.r) : sunsetLine(t.r));
+		Life.sayText(t, sunrise ? sunriseLine(t.r) : sunsetLine(t.r), Chatter.Kind.IDLE);
 	}
 
 	private static String sunriseLine(Roster.F r) {

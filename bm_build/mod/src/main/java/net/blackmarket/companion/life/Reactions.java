@@ -61,6 +61,7 @@ final class Reactions {
 
 	static void tick(ServerPlayer p, Life.P pp, List<Life.S> crew, boolean fight) {
 		ServerLevel level = (ServerLevel) p.level();
+		if (pp.sleeping) for (Life.S st : crew) if (st.act.equals("bed") && st.arrived && st.lying == 0) Life.lie(st, 2);
 		// thunder: a bolt within 48
 		if (Life.now - pp.lastThunder > 200 && !level.getEntitiesOfClass(LightningBolt.class, p.getBoundingBox().inflate(48), b -> b.tickCount <= Life.RATE + 1).isEmpty()) {
 			pp.lastThunder = Life.now;
@@ -171,7 +172,7 @@ final class Reactions {
 			case "gdoodle" -> "(SHRIEKING GOLDEN HONK at the hissing Creeper!)";
 			case "kw" -> "(violent warning crackle of static!)";
 			default -> t.r.animal() ? "(alerts you urgently to the hissing Creeper!)" : "Watch out — Creeper's about to blow!!";
-		});
+		}, Chatter.Kind.URGENT);
 		Life.at(p, "playsound minecraft:block.note_block.pling player @a[distance=..12] ~ ~ ~ 0.9 1.85");
 	}
 
@@ -224,7 +225,7 @@ final class Reactions {
 								case "gdoodle" -> "(flaps her golden wings with an excited HONK!)";
 								case "kw" -> "(rumbles approvingly with a bright spark)";
 								default -> t.r.animal() ? "(cheers happily at your catch!)" : "Nice reel! Great catch!";
-							});
+							}, Chatter.Kind.REACT);
 							Life.face(t.f, t.r, "happy", 60);
 							if (!Life.busy(t)) Life.gesture(t.f, "cheer", 26, p.getId());
 							Life.particles(t.f, "minecraft:happy_villager", 5);
@@ -242,7 +243,7 @@ final class Reactions {
 								case "gdoodle" -> "(honks in mild golden amusement at the soggy catch)";
 								case "kw" -> "(crackles dryly at the junk)";
 								default -> t.r.animal() ? "(tilts head at the soggy catch)" : "Heh, better luck on the next cast!";
-							});
+							}, Chatter.Kind.REACT);
 							Life.face(t.f, t.r, "happy", 50);
 							if (!Life.busy(t)) Life.gesture(t.f, "laugh", 28, p.getId());
 						}
@@ -285,7 +286,7 @@ final class Reactions {
 			case "gdoodle" -> "(fluffs her gold feathers and lets out an appreciative HONK at the " + ore + "!)";
 			case "kw" -> "(sparks dance eagerly toward the " + ore + ")";
 			default -> t.r.animal() ? "(eyes the glittering " + ore + " excitedly!)" : "Whoa, " + ore + "! Nice find!";
-		});
+		}, Chatter.Kind.REACT);
 		Memory.gain(t, 1);
 	}
 
@@ -306,29 +307,29 @@ final class Reactions {
 		if (t == null) return;
 		String food = use.getHoverName().getString();
 		if ("bender".equals(t.r.key)) {
-			Life.sayText(t, "(stares intently at your " + food + ", tail wagging at full speed!)");
+			Life.sayText(t, "(stares intently at your " + food + ", tail wagging at full speed!)", Chatter.Kind.REACT);
 			if (!Life.busy(t)) Life.gesture(t.f, "wag", 36, p.getId());
 			Life.face(t.f, t.r, "happy", 60);
 		} else if ("gdoodle".equals(t.r.key)) {
-			Life.sayText(t, "(eyes your " + food + " hopefully with a soft golden honk!)");
+			Life.sayText(t, "(eyes your " + food + " hopefully with a soft golden honk!)", Chatter.Kind.REACT);
 			if (!Life.busy(t)) Life.gesture(t.f, "hop", 20, p.getId());
 			Life.face(t.f, t.r, "happy", 60);
 		} else if ("henry".equals(t.r.key) || "nia".equals(t.r.key)) {
-			Life.sayText(t, "(" + t.r.name + " stares unblinkingly at your " + food + ", purring hopefully)");
+			Life.sayText(t, "(" + t.r.name + " stares unblinkingly at your " + food + ", purring hopefully)", Chatter.Kind.REACT);
 			Life.face(t.f, t.r, "happy", 60);
 		} else if ("bones".equals(t.r.key)) {
-			Life.sayText(t, "(watches your " + food + " with big, hopeful shark eyes)");
+			Life.sayText(t, "(watches your " + food + " with big, hopeful shark eyes)", Chatter.Kind.REACT);
 			Life.face(t.f, t.r, "happy", 60);
 		} else if ("gem".equals(t.r.key)) {
-			Life.sayText(t, "o3o");
+			Life.sayText(t, "o3o", Chatter.Kind.REACT);
 		} else if ("kw".equals(t.r.key)) {
-			Life.sayText(t, "(watches you eat with a low, curious hum of static)");
+			Life.sayText(t, "(watches you eat with a low, curious hum of static)", Chatter.Kind.REACT);
 		} else if ("chef".equals(t.r.key)) {
-			Life.sayText(t, "Mmm, " + food + "? Decent choice — though give me two minutes with a skillet and I'd make it five-star!");
+			Life.sayText(t, "Mmm, " + food + "? Decent choice — though give me two minutes with a skillet and I'd make it five-star!", Chatter.Kind.REACT);
 			if (!Life.busy(t)) Life.gesture(t.f, "nod", 24, p.getId());
 			Life.face(t.f, t.r, "happy", 60);
 		} else if (t.r.animal()) {
-			Life.sayText(t, "(watches your " + food + " with bright, hopeful eyes)");
+			Life.sayText(t, "(watches your " + food + " with bright, hopeful eyes)", Chatter.Kind.REACT);
 			Life.face(t.f, t.r, "happy", 50);
 		} else {
 			Life.sayText(t, switch (t.r.key) {
@@ -336,7 +337,7 @@ final class Reactions {
 				case "celi" -> "Hey, don't hog all the " + food + " — adventure makes me hungry too!";
 				case "pearlq" -> "A delightful little picnic break. Do enjoy your " + food + "!";
 				default -> "Good call grabbing a bite — stay topped up!";
-			});
+			}, Chatter.Kind.REACT);
 			Life.face(t.f, t.r, "happy", 50);
 		}
 	}
@@ -355,7 +356,7 @@ final class Reactions {
 					default -> new ItemStack(Items.PUMPKIN_PIE, 1);
 				};
 				if (!p.getInventory().add(snack)) Life.give(p, snack);
-				Life.sayText(st, "Your stomach's growling louder than a Ravager! Here — fresh off my stove, eat up!");
+				Life.sayText(st, "Your stomach's growling louder than a Ravager! Here — fresh off my stove, eat up!", Chatter.Kind.REACT);
 				Life.face(st.f, st.r, "happy", 70);
 				if (!Life.busy(st)) Life.gesture(st.f, "cheer", 26, p.getId());
 				Life.particles(st.f, "minecraft:flame", 6);
@@ -369,7 +370,7 @@ final class Reactions {
 					pp.lastLightQuirk = Life.now;
 					Life.sayText(st, "apo".equals(st.r.key)
 						? "Pitch dark down here... stay close to my golden glow, friend."
-						: "Let my light guide your steps through the dark.");
+						: "Let my light guide your steps through the dark.", Chatter.Kind.IDLE);
 					Life.face(st.f, st.r, "happy", 60);
 				}
 			}
@@ -378,7 +379,7 @@ final class Reactions {
 				BlockPos found = findTreasureNearby(level, p.blockPosition(), 6);
 				if (found != null) {
 					pp.lastTreasureQuirk = Life.now;
-					Life.sayText(st, "Ooh! My nose is twitching — there's loot or something shiny right nearby!");
+					Life.sayText(st, "Ooh! My nose is twitching — there's loot or something shiny right nearby!", Chatter.Kind.REACT);
 					Life.face(st.f, st.r, "happy", 70);
 					if (!Life.busy(st)) Life.gesture(st.f, "hop", 20, p.getId());
 					Life.at(st.f, String.format(java.util.Locale.ROOT, "particle minecraft:happy_villager %d.5 %d.7 %d.5 0.3 0.3 0.3 0.02 8", found.getX(), found.getY(), found.getZ()));
@@ -448,7 +449,7 @@ final class Reactions {
 		}
 		if (talker != null && Life.now - pp.lastCampfire > 3600) {
 			pp.lastCampfire = Life.now;
-			Life.sayText(talker, campfireLine(talker.r));
+			Life.sayText(talker, campfireLine(talker.r), Chatter.Kind.IDLE);
 			Life.face(talker.f, talker.r, "happy", 100);
 			Life.particles(talker.f, "minecraft:flame", 4);
 		}
@@ -497,7 +498,7 @@ final class Reactions {
 			pp.wasDreadNight = true;
 			Life.S t = Life.pick(crew);
 			if (t != null) {
-				Life.sayText(t, dreadLine(t.r));
+				Life.sayText(t, dreadLine(t.r), Chatter.Kind.REACT);
 				Life.face(t.f, t.r, "surprised", 80);
 				if (!Life.busy(t)) Life.gesture(t.f, "flinch", 18, -1);
 			}
@@ -521,7 +522,7 @@ final class Reactions {
 			pp.lastBiomeSay = Life.now;
 			Life.S t = Life.pick(crew);
 			if (t != null) {
-				Life.sayText(t, placeLine(t.r, place));
+				Life.sayText(t, placeLine(t.r, place), Chatter.Kind.IDLE);
 				String mood = (place.equals("cherry_grove") || place.equals("mushroom")) ? "happy" : "surprised";
 				Life.face(t.f, t.r, mood, 70);
 				if (!Life.busy(t)) Life.gesture(t.f, mood.equals("happy") ? "hop" : "lookup", 24, -1);
@@ -628,7 +629,7 @@ final class Reactions {
 			case "gem" -> "<3";
 			default -> best.r.animal() ? "(leans warmly beside you on the cushion)" : "Just sitting here together after everything we've been through... wouldn't trade it for anything.";
 		};
-		Life.sayText(best, line);
+		Life.sayText(best, line, Chatter.Kind.IDLE);
 		Life.face(best.f, best.r, "love", 120);
 		best.lookId = p.getId(); best.lookUntil = Life.now + 100;
 		Life.particles(best.f, "minecraft:heart", 6);
@@ -714,7 +715,7 @@ final class Reactions {
 			case "gem" -> "(the Gem flares dazzling bright around you: >_< !)";
 			default -> saver.r.animal() ? "(throws itself fiercely between you and the danger!)" : "I've got you! Catch your breath — I won't let you fall!";
 		};
-		Life.sayText(saver, line);
+		Life.sayText(saver, line, Chatter.Kind.URGENT);
 		Life.face(saver.f, saver.r, "surprised", 80);
 		if (!Life.busy(saver)) Life.gesture(saver.f, "cheer", 30, p.getId());
 		saver.lookId = p.getId(); saver.lookUntil = Life.now + 60;
@@ -771,11 +772,9 @@ final class Reactions {
 			Life.end(st);
 			Life.begin(st, "bed", 0);
 			Life.go(st, Vec3.atBottomCenterOf(pos), 2.2, 0.7);
-			Life.gesture(st.f, st.r.naps() ? "nap" : "sit", 24000, -1);
-			Life.face(st.f, st.r, "sleepy", 200);
 			if (talker == null) talker = st;
 		}
-		if (talker != null) Life.say(talker, "bed", null, true);
+		if (talker != null) Life.say(talker, "bed", null, true);           // (each lies down as it gets there: tick)
 	}
 
 	/** you get up: good morning (if it is morning) */

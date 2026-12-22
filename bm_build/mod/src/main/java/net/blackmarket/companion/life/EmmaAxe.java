@@ -192,7 +192,7 @@ final class EmmaAxe {
 		emma.lookId = p.getId(); emma.lookUntil = Life.now + 80;
 		switch (as.sceneStep) {
 			case 0 -> {
-				Life.sayText(emma, "Wait — is that MY Crescent?! You're actually fighting with it!");
+				Life.sayText(emma, "Wait — is that MY Crescent?! You're actually fighting with it!", Chatter.Kind.SCENE);
 				Life.face(emma.f, emma.r, "surprised", 60);
 				if (canMove) Life.gesture(emma.f, "hop", 18, p.getId());
 				Life.particles(emma.f, "minecraft:cherry_leaves", 12);
@@ -200,7 +200,7 @@ final class EmmaAxe {
 				as.sceneStep = 1; as.sceneNext = Life.now + 56;
 			}
 			case 1 -> {
-				Life.sayText(emma, "Lift your wrist a tiny bit on the upswing — like THIS!");
+				Life.sayText(emma, "Lift your wrist a tiny bit on the upswing — like THIS!", Chatter.Kind.SCENE);
 				Life.face(emma.f, emma.r, "happy", 60);
 				if (canMove) Life.gesture(emma.f, "dance_twirl", 48, p.getId());
 				Life.at(emma.f, "particle minecraft:dust{color:[1.0,0.52,0.9],scale:1.3} ~ ~1.3 ~ 0.6 0.4 0.6 0 18");
@@ -209,14 +209,14 @@ final class EmmaAxe {
 				as.sceneStep = 2; as.sceneNext = Life.now + 56;
 			}
 			case 2 -> {
-				Life.sayText(emma, "Whoa... okay, you actually make it look way cooler than I expected!");
+				Life.sayText(emma, "Whoa... okay, you actually make it look way cooler than I expected!", Chatter.Kind.SCENE);
 				Life.face(emma.f, emma.r, "blush", 70);
 				if (canMove) Life.gesture(emma.f, "lean", 40, p.getId());
 				Life.particles(emma.f, "minecraft:heart", 4);
 				as.sceneStep = 3; as.sceneNext = Life.now + 56;
 			}
 			case 3 -> {
-				Life.sayText(emma, "Hey — sneak + right-click with the Crescent in a fight and I'll strike right with you! Twin Crescents!");
+				Life.sayText(emma, "Hey — sneak + right-click with the Crescent in a fight and I'll strike right with you! Twin Crescents!", Chatter.Kind.SCENE);
 				Life.face(emma.f, emma.r, "happy", 80);
 				if (canMove) Life.gesture(emma.f, "cheer", 40, p.getId());
 				Life.particles(emma.f, "minecraft:cherry_leaves", 18);
@@ -245,7 +245,7 @@ final class EmmaAxe {
 
 		// Emma battle shout + pose + tether beam between player and Emma
 		String line = DUO_LINES[ThreadLocalRandom.current().nextInt(DUO_LINES.length)];
-		Life.sayText(emma, line);
+		Life.sayText(emma, line, Chatter.Kind.ANSWER);
 		Life.face(emma.f, emma.r, "happy", 50);
 		if (!Life.busy(emma)) Life.gesture(emma.f, "cheer", 24, p.getId());
 

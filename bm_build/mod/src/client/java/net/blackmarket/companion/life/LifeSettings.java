@@ -15,9 +15,8 @@ import java.util.Properties;
  * 3.4a: FOLLOWER LIFE'S SETTINGS, on this computer (config/bmcompanion.properties, beside the crew HUD's). The owner: "the
  * speech blips could get annoying, and so could the chat bubbles. Allow them to be turned on and off individually." So each is
  * its own switch:
- *   life.bubbles   on|off   speech bubbles over their heads
+ *   life.where     bubbles|chat|hotbar|both|off   where what they say is shown (3.5t: one setting for all of it, the pack's lines too)
  *   life.blips     on|off   their voice blips as a line types out
- *   life.chat      auto|always|never   their lines in chat too (auto: only when bubbles are off)
  *   life.chatter   0|1|2    how much they talk on their own (quiet, some, lots) - the server's, sent on joining and on change
  *   life.fetch     on|off   they bring you what drops out of your reach - the server's too
  *   life.motion    on|off   their own movement (looking at things, springs, breathing, gestures)
@@ -25,8 +24,14 @@ import java.util.Properties;
 public final class LifeSettings {
 	private LifeSettings() {}
 
-	public static boolean bubbles = true, blips = true, fetch = true, motion = true;
-	public static String chat = "auto";
+	public enum Where {
+		BUBBLES("Speech bubbles", true, false), CHAT("Chat", false, true), HOTBAR("Above the hotbar", false, false), BOTH("Bubbles and chat", true, true), OFF("Nowhere", false, false);
+		public final String label; public final boolean bubbles, chat;
+		Where(String l, boolean b, boolean c) { label = l; bubbles = b; chat = c; }
+	}
+
+	public static Where where = Where.BUBBLES;
+	public static boolean blips = true, fetch = true, motion = true;
 	public static int chatter = 1;
 	private static boolean read;
 
@@ -42,23 +47,24 @@ public final class LifeSettings {
 		if (read) return;
 		read = true;
 		Properties p = load();
-		bubbles = !"off".equalsIgnoreCase(p.getProperty("life.bubbles", "on").trim());
+		// (before 3.5t: two switches, life.bubbles and life.chat)
+		boolean b = !"off".equalsIgnoreCase(p.getProperty("life.bubbles", "on").trim());
+		String c = p.getProperty("life.chat", "auto").trim();
+		where = b ? (c.equalsIgnoreCase("always") ? Where.BOTH : Where.BUBBLES) : (c.equalsIgnoreCase("never") ? Where.OFF : Where.CHAT);
+		try { where = Where.valueOf(p.getProperty("life.where", where.name()).trim().toUpperCase(java.util.Locale.ROOT)); } catch (IllegalArgumentException ignored) {}
 		blips = !"off".equalsIgnoreCase(p.getProperty("life.blips", "on").trim());
 		fetch = !"off".equalsIgnoreCase(p.getProperty("life.fetch", "on").trim());
 		motion = !"off".equalsIgnoreCase(p.getProperty("life.motion", "on").trim());
-		chat = p.getProperty("life.chat", "auto").trim().toLowerCase(java.util.Locale.ROOT);
-		if (!chat.equals("always") && !chat.equals("never")) chat = "auto";
 		try { chatter = Math.max(0, Math.min(2, Integer.parseInt(p.getProperty("life.chatter", "1").trim()))); } catch (Exception e) { chatter = 1; }
 	}
 
 	public static void save() {
 		try {
 			Properties p = load();
-			p.setProperty("life.bubbles", bubbles ? "on" : "off");
+			p.setProperty("life.where", where.name().toLowerCase(java.util.Locale.ROOT)); p.remove("life.bubbles"); p.remove("life.chat");
 			p.setProperty("life.blips", blips ? "on" : "off");
 			p.setProperty("life.fetch", fetch ? "on" : "off");
 			p.setProperty("life.motion", motion ? "on" : "off");
-			p.setProperty("life.chat", chat);
 			p.setProperty("life.chatter", Integer.toString(chatter));
 			Files.createDirectories(cfg().getParent());
 			try (Writer w = Files.newBufferedWriter(cfg())) { p.store(w, "Black Market companion"); }
@@ -77,6 +83,4 @@ public final class LifeSettings {
 		ClientPlayNetworking.send(new BmPayload.ToServer(t));
 	}
 
-	/** do lines go in chat? */
-	public static boolean inChat() { read(); return chat.equals("always") || (chat.equals("auto") && !bubbles); }
 }

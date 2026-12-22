@@ -29,26 +29,37 @@ public final class Bubbles {
 	private Bubbles() {}
 
 	static final class Line {
-		final int host; final String key, text; final long at; int typed; long lastBlip;
-		Line(int host, String key, String text) { this.host = host; this.key = key; this.text = text; this.at = System.currentTimeMillis(); }
+		final int host, col; final String key, name, text; final long at; int typed; long lastBlip;
+		Line(int host, String key, String name, int col, String text) { this.host = host; this.key = key; this.name = name; this.col = col; this.text = text; this.at = System.currentTimeMillis(); }
 		long life() { return (long) (text.length() / CPS * 1000) + 2600 + text.length() * 40L; }
 	}
 
 	static final float CPS = 38;
 	static final Map<Integer, Line> LINES = new HashMap<>();
 
-	public static void say(int host, String key, String text) {
+	record Note(String text, int col, long at) {}
+	static final Map<Integer, Note> NOTES = new HashMap<>();
+	static final long NOTE = 2600;
+
+	/** a line said: in its bubble, in chat, over the hotbar - wherever your setting puts them (LifeSettings.where) */
+	public static void say(int host, String key, String name, int col, String text) {
 		if (text.isBlank()) return;
 		LifeSettings.read();
 		var mc = Minecraft.getInstance();
 		ClientLife.Who w = ClientLife.ROSTER.get(key);
-		if (LifeSettings.inChat() && mc.player != null) mc.player.sendSystemMessage(ClientLife.chatLine(w, key, text));
-		Line l = new Line(host, key, text);
-		LINES.put(host, l);
+		String n = !name.isEmpty() ? name : w != null ? w.name : key;
+		int c = w != null ? w.col : col;
+		if (mc.player != null && LifeSettings.where.chat) mc.player.sendSystemMessage(ClientLife.chatLine(n, c, text));
+		if (mc.player != null && LifeSettings.where == LifeSettings.Where.HOTBAR) mc.player.sendOverlayMessage(ClientLife.chatLine(n, c, text));
+		if (LifeSettings.where == LifeSettings.Where.OFF) return;
+		LINES.put(host, new Line(host, key, n, c, text));
 		if (LifeSettings.blips && w != null && !w.each) blip(mc, host, w);        // (an animal: its call, once)
 	}
 
-	public static void clear() { LINES.clear(); }
+	/** a small note at its head ("+7 bond") */
+	public static void note(int host, String text, int col) { NOTES.put(host, new Note(text, col, System.currentTimeMillis())); }
+
+	public static void clear() { LINES.clear(); NOTES.clear(); }
 
 	static void blip(Minecraft mc, int host, ClientLife.Who w) {
 		if (mc.level == null || w.voice.isEmpty()) return;
@@ -91,7 +102,8 @@ public final class Bubbles {
 			g.item(en.getValue().carried, -8, -8);
 			g.pose().popMatrix();
 		}
-		if (!LifeSettings.bubbles) {          // (blips alone, with no bubble: they still type, unseen)
+		notes(g, mc, eye, now, pt);
+		if (!LifeSettings.where.bubbles) {          // (blips alone, with no bubble: they still type, unseen)
 			for (Line l : LINES.values()) type(mc, l, now);
 			return;
 		}
@@ -117,8 +129,7 @@ public final class Bubbles {
 		List<int[]> placed = new java.util.ArrayList<>();
 		for (Object[] o : todo) {
 			Line l = (Line) o[0]; int[] xy = (int[]) o[1]; double dist = (double) o[2]; float alpha = (float) o[3];
-			ClientLife.Who w = ClientLife.ROSTER.get(l.key);
-			int col = w != null ? w.col : 0xFFFFFF;
+			int col = l.col;
 			boolean doing = l.text.startsWith("(");
 			List<String> rows = wrap(mc, l.text, 150);
 			int bw = 0;
@@ -143,7 +154,7 @@ public final class Bubbles {
 			g.fill(x0, y0, x1, y1, a | 0x14121C);
 			g.outline(x0, y0, x1 - x0, y1 - y0, ab | (col & 0xFFFFFF));
 			if (lift == 0) for (int i = 0; i < 4; i++) g.fill(-3 + i, y1 + i, 4 - i, y1 + i + 1, ab | (col & 0xFFFFFF));   // (the tail, toward its head)
-			String name = w != null ? w.name : l.key;       // (its name, small, on the edge)
+			String name = l.name;                           // (its name, small, on the edge)
 			g.pose().pushMatrix();
 			g.pose().translate(x0 + 4, y0 - 4);
 			g.pose().scale(0.6f, 0.6f);
@@ -160,6 +171,29 @@ public final class Bubbles {
 				g.text(mc.font, Component.literal(part).withStyle(st -> st.withItalic(doing)), -bw / 2, y, ab | (doing ? 0xB8B8C0 : 0xF4F4F4), false);
 				y += 10;
 			}
+			g.pose().popMatrix();
+		}
+	}
+
+	/** the notes, each just under where its follower's bubble goes, drifting up as it fades */
+	private static void notes(GuiGraphicsExtractor g, Minecraft mc, Vec3 eye, long now, float pt) {
+		NOTES.values().removeIf(n -> now - n.at > NOTE);
+		for (var en : NOTES.entrySet()) {
+			Entity h = mc.level.getEntity(en.getKey());
+			if (h == null) continue;
+			Note n = en.getValue();
+			Vec3 at = top(mc, en.getKey(), h, pt);
+			double dist = eye.distanceTo(at);
+			int[] xy = dist > 20 ? null : screen(mc, g, eye, at);
+			if (xy == null) continue;
+			float u = (now - n.at) / (float) NOTE, sc = (float) Math.max(0.5, Math.min(0.8, 7 / Math.max(1, dist)));
+			int a = (int) (255 * Math.min(1, (1 - u) * 4)) << 24;
+			if ((a >>> 24) < 8) continue;
+			g.pose().pushMatrix();
+			g.pose().translate(xy[0], xy[1] + 2 - 6 * u);
+			g.pose().scale(sc, sc);
+			int w = mc.font.width(n.text);
+			g.text(mc.font, n.text, -w / 2, 0, a | (n.col & 0xFFFFFF), true);
 			g.pose().popMatrix();
 		}
 	}

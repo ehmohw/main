@@ -100,28 +100,53 @@ public final class Speech {
 		return t;
 	}
 
-	/** host says text (to everyone near; the owner in chat if they haven't the mod) */
-	public static void say(Entity host, Roster.F r, String text, ServerPlayer owner) {
-		if (text == null || text.isBlank() || host.level().getServer() == null) return;
+	/** host says text, in its turn (Chatter); false if it isn't the moment */
+	public static boolean say(Entity host, Roster.F r, String text, ServerPlayer owner, Chatter.Kind kind) {
+		if (text == null || host.level().getServer() == null) return false;
+		return Chatter.offer(new Chatter.Line(host, r.key, r.name, r.col, r, text, owner, true, kind, Chatter.patience(kind)));
+	}
+
+	/** a follower with no life of its own yet (not on the roster) says text */
+	public static boolean say(Entity host, String key, String name, int col, String text, ServerPlayer owner, Chatter.Kind kind) {
+		return Chatter.offer(new Chatter.Line(host, key, name, col, null, text, owner, true, kind, Chatter.patience(kind)));
+	}
+
+	/** its turn: to everyone near (or, a line of the pack's, to the one it was for); the owner in chat if they haven't the mod */
+	static void deliver(Chatter.Line l) {
+		Entity host = l.host();
+		if (host.level().getServer() == null) return;
 		CompoundTag t = new CompoundTag();
 		t.putString("screen", "say");
 		t.putInt("a", host.getId());
-		t.putString("k", r.key);
-		t.putString("t", text);
-		Mouths.start(host, r, text);
+		t.putString("k", l.key()); t.putString("n", l.name()); t.putInt("c", l.col());
+		t.putString("t", l.text());
+		if (l.r() != null) Mouths.start(host, l.r(), l.text());
 		boolean ownerTold = false;
 		for (ServerPlayer p : host.level().getServer().getPlayerList().getPlayers()) {
-			if (p.level() != host.level() || p.distanceTo(host) > HEAR) continue;
-			if (ServerPlayNetworking.canSend(p, BmPayload.ToClient.TYPE)) { ServerPlayNetworking.send(p, new BmPayload.ToClient(t)); if (p == owner) ownerTold = true; }
+			if (!l.everyone() && p != l.to()) continue;
+			if (p.level() != host.level() || l.everyone() && p.distanceTo(host) > HEAR) continue;
+			if (ServerPlayNetworking.canSend(p, BmPayload.ToClient.TYPE)) { ServerPlayNetworking.send(p, new BmPayload.ToClient(t)); if (p == l.to()) ownerTold = true; }
 		}
-		if (owner != null && !ownerTold && owner.distanceTo(host) <= HEAR * 2) owner.sendSystemMessage(chat(r, text));
+		if (l.to() != null && !ownerTold && l.to().distanceTo(host) <= HEAR * 2) l.to().sendSystemMessage(chat(l.name(), l.col(), l.text()));
+	}
+
+	/** 3.5t: a small note under what it's saying ("+7 bond"), not another line over the hotbar */
+	public static void note(ServerPlayer p, Entity host, Component text) {
+		if (!ServerPlayNetworking.canSend(p, BmPayload.ToClient.TYPE)) { p.sendOverlayMessage(text); return; }
+		CompoundTag t = new CompoundTag();
+		t.putString("screen", "saynote");
+		t.putInt("a", host.getId());
+		t.putString("t", text.getString());
+		var col = text.getStyle().getColor();
+		t.putInt("c", col == null ? 0xFFFFFF : col.getValue());
+		ServerPlayNetworking.send(p, new BmPayload.ToClient(t));
 	}
 
 	/** the line as the pack writes its quips: Name: "line" (a doing, in brackets, as it is) */
-	public static Component chat(Roster.F r, String text) {
+	public static Component chat(String who, int col, String text) {
 		boolean act = text.startsWith("(") || text.startsWith("[") || text.startsWith("\"");
-		var name = Component.literal(r.name + (act && text.startsWith("(") ? " " : ": ")).withStyle(Style.EMPTY.withColor(TextColor.fromRgb(r.col)).withBold(true));
-		var line = Component.literal(act ? text : "\"" + text + "\"").withStyle(Style.EMPTY.withColor(TextColor.fromRgb(lighter(r.col))));
+		var name = Component.literal(who + (act && text.startsWith("(") ? " " : ": ")).withStyle(Style.EMPTY.withColor(TextColor.fromRgb(col)).withBold(true));
+		var line = Component.literal(act ? text : "\"" + text + "\"").withStyle(Style.EMPTY.withColor(TextColor.fromRgb(lighter(col))));
 		return Component.empty().append(name).append(line);
 	}
 

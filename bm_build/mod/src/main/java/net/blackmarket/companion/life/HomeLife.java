@@ -117,7 +117,7 @@ final class HomeLife {
 			Life.gesture(f, "wave", 28, nearPlayer.getId());
 			Life.face(f, r, "happy", 60);
 			Life.particles(f, "minecraft:heart", 2);
-			Speech.say(f, r, welcomeLine(r), nearPlayer);
+			Speech.say(f, r, welcomeLine(r), nearPlayer, Chatter.Kind.REACT);
 			return;
 		}
 

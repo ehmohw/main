@@ -50,7 +50,7 @@ final class Touch {
 		});
 		UseEntityCallback.EVENT.register((player, level, hand, target, hit) -> {
 			if (level.isClientSide() || hand != InteractionHand.MAIN_HAND || !player.isShiftKeyDown() || !(player instanceof ServerPlayer p) || !Roster.ready()) return InteractionResult.PASS;
-			Entity e = target instanceof Interaction && target.getVehicle() != null ? target.getVehicle() : target;
+			Entity e = target instanceof Interaction i ? owner(i, p) : target;
 			if (!(e instanceof TamableAnimal f) || f.getOwner() != p) return InteractionResult.PASS;
 			// ChaosGem handles its own Sneak+Right-Click (wardrobe/mineral feed/pet)
 			if (f.entityTags().contains(ChaosGem.HOST_TAG)) return InteractionResult.PASS;
@@ -93,6 +93,21 @@ final class Touch {
 			gift(st, p, held, what);
 			return InteractionResult.SUCCESS;
 		});
+	}
+
+	/** 3.5t: the follower a click box is for: the one it rides - or, a box that stands by itself (KillerWatt's, Apophiss's: they were
+	 *  never found, so sneak + right-click went to the pack, which sat them or said how to ride), p's nearest of that kind. */
+	private static final Map<String, String> BOXES = Map.of("bm.kxhit", "bm.kxpet", "bm.aphit", "bm.appet");
+	private static Entity owner(Interaction box, ServerPlayer p) {
+		if (box.getVehicle() != null) return box.getVehicle();
+		for (var b : BOXES.entrySet()) {
+			if (!box.entityTags().contains(b.getKey())) continue;
+			Entity best = null;
+			for (TamableAnimal f : p.level().getEntitiesOfClass(TamableAnimal.class, box.getBoundingBox().inflate(4), f -> f.getOwner() == p && f.entityTags().contains(b.getValue())))
+				if (best == null || f.distanceToSqr(box) < best.distanceToSqr(box)) best = f;
+			if (best != null) return best;
+		}
+		return box;
 	}
 
 	static void pet(Life.S st, ServerPlayer p) {
@@ -139,8 +154,8 @@ final class Touch {
 		if (m.lastGiftDay == day) {
 			Life.face(st.f, st.r, "happy", 40);
 			if (!st.f.isOrderedToSit() && !st.f.isInSittingPose()) Life.gesture(st.f, "nod", 20, p.getId());
-			Life.sayText(st, alreadyGiftedLine(st.r, name));
-			p.sendOverlayMessage(Component.literal("Already gifted " + st.r.name + " today (1 gift per in-game day).").withStyle(s -> s.withColor(0xAAAAAA)));
+			Life.sayText(st, alreadyGiftedLine(st.r, name), Chatter.Kind.ANSWER);
+			Speech.note(p, st.f, Component.literal("one gift a day").withStyle(s -> s.withColor(0xAAAAAA)));
 			return;
 		}
 		Life.say(st, what, Map.of("item", name), true);
@@ -155,7 +170,7 @@ final class Touch {
 		int xp = what.equals("love") ? 10 : what.equals("like") ? 6 : 3;
 		if (score > 0) m.gifts.merge(id, score, Integer::sum);
 		Memory.gain(st, xp);
-		p.sendOverlayMessage(Component.literal("✦ Gifted " + st.r.name + " " + name + "! (+" + xp + " Bond XP) ✦").withStyle(s -> s.withColor(0x90E890)));
+		Speech.note(p, st.f, Component.literal("+" + xp + " bond").withStyle(s -> s.withColor(0x90E890)));
 		Bonds.touch();
 	}
 
@@ -261,8 +276,8 @@ final class Touch {
 		st.lookId = p.getId(); st.lookUntil = Life.now + 60;
 		if (m.lastFedDay == day) {
 			Life.face(st.f, st.r, "happy", 40);
-			Life.sayText(st, "(the Gem hums contentedly, already full of minerals today: -_-)");
-			p.sendOverlayMessage(Component.literal("Already fed " + st.r.name + " today (1 meal per in-game day).").withStyle(s -> s.withColor(0xAAAAAA)));
+			Life.sayText(st, "(the Gem hums contentedly, already full of minerals today: -_-)", Chatter.Kind.ANSWER);
+			Speech.note(p, st.f, Component.literal("one meal a day").withStyle(s -> s.withColor(0xAAAAAA)));
 			return;
 		}
 		if (!p.getAbilities().instabuild) held.shrink(1);
@@ -278,8 +293,8 @@ final class Touch {
 		Life.at(st.f, "playsound minecraft:block.amethyst_block.chime player @a[distance=..14] ~ ~ ~ 0.85 " + (precious ? "1.45" : "1.15"));
 		Life.sayText(st, precious
 			? "(the Gem absorbs the " + itemName + " with a dazzling prismatic chime: :D <3)"
-			: "(the Gem crunches the " + itemName + " into bright sparkles: :))");
-		p.sendOverlayMessage(Component.literal("✦ Fed " + st.r.name + " " + itemName + "! (+" + xp + " Bond XP) ✦")
+			: "(the Gem crunches the " + itemName + " into bright sparkles: :))", Chatter.Kind.ANSWER);
+		Speech.note(p, st.f, Component.literal("+" + xp + " bond")
 			.withStyle(s -> s.withColor(precious ? 0xFFE066 : 0x80FF40).withBold(precious)));
 		Memory.gain(st, xp);
 		Bonds.touch();
@@ -296,8 +311,8 @@ final class Touch {
 		if (m.lastGiftDay == day) {
 			Life.face(st.f, st.r, "happy", 40);
 			if (!st.f.isOrderedToSit() && !st.f.isInSittingPose()) Life.gesture(st.f, "nod", 20, p.getId());
-			Life.sayText(st, alreadyGiftedLine(st.r, itemName));
-			p.sendOverlayMessage(Component.literal("Already gifted " + st.r.name + " today (1 gift per in-game day).").withStyle(s -> s.withColor(0xAAAAAA)));
+			Life.sayText(st, alreadyGiftedLine(st.r, itemName), Chatter.Kind.ANSWER);
+			Speech.note(p, st.f, Component.literal("one gift a day").withStyle(s -> s.withColor(0xAAAAAA)));
 			return;
 		}
 		if (!p.getAbilities().instabuild) held.shrink(1);
@@ -329,8 +344,8 @@ final class Touch {
 			default -> "minecraft:entity.player.levelup";
 		};
 		Life.at(st.f, "playsound " + snd + " player @a[distance=..14] ~ ~ ~ 0.55 " + ("warrior".equals(theme) ? "1.35" : "1.25"));
-		Life.sayText(st, themedGiftLine(st.r, itemName, id, theme));
-		p.sendOverlayMessage(Component.literal("✦ Gifted " + st.r.name + " " + itemName + "! (+" + xp + " Bond XP) ✦")
+		Life.sayText(st, themedGiftLine(st.r, itemName, id, theme), Chatter.Kind.ANSWER);
+		Speech.note(p, st.f, Component.literal("+" + xp + " bond")
 			.withStyle(s -> s.withColor(special ? 0xFFE066 : 0x80FF40).withBold(special)));
 		Memory.gain(st, xp);
 		Bonds.touch();
@@ -347,8 +362,8 @@ final class Touch {
 		// 1. Mineral / Ore Feeding (The Mimic, The Cairn, Ferro, Talus) — 1x/day via lastFedDay
 		if (MINERAL_FEEDERS.contains(key) && isMineralOrOre(id)) {
 			if (m.lastFedDay == day) {
-				p.sendSystemMessage(nonRosterChat(ci, nonRosterFullMineral(key)));
-				p.sendOverlayMessage(Component.literal("Already fed " + ci.name() + " minerals today (1 meal per in-game day).").withStyle(s -> s.withColor(0xAAAAAA)));
+				Speech.say(f, ci.key(), ci.name(), ci.color(), nonRosterFullMineral(key), p, Chatter.Kind.ANSWER);
+				Speech.note(p, f, Component.literal("one meal a day").withStyle(s -> s.withColor(0xAAAAAA)));
 				return true;
 			}
 			if (!p.getAbilities().instabuild) held.shrink(1);
@@ -361,12 +376,12 @@ final class Touch {
 			if (precious) Life.particles(f, "minecraft:end_rod", 5);
 			String snd = "mimic".equals(key) ? "minecraft:block.chest.close" : "minecraft:block.amethyst_block.chime";
 			Life.at(f, "playsound " + snd + " player @a[distance=..14] ~ ~ ~ 0.8 " + (precious ? "1.35" : "1.05"));
-			p.sendSystemMessage(nonRosterChat(ci, nonRosterMineralLine(key, itemName, precious)));
+			Speech.say(f, ci.key(), ci.name(), ci.color(), nonRosterMineralLine(key, itemName, precious), p, Chatter.Kind.ANSWER);
 			String lvUp = Bonds.gain(p.getUUID(), key, xp);
 			Bonds.touch();
-			p.sendOverlayMessage(Component.literal(lvUp != null
-				? "✦ Bond Up! " + ci.name() + " is now " + lvUp + "! (+" + xp + " Bond XP) ✦"
-				: "✦ Fed " + ci.name() + " " + itemName + "! (+" + xp + " Bond XP) ✦")
+			Speech.note(p, f, Component.literal(lvUp != null
+				? "bond up: " + lvUp
+				: "+" + xp + " bond")
 				.withStyle(s -> s.withColor(precious ? 0xFFE066 : 0x80FF40).withBold(precious || lvUp != null)));
 			return true;
 		}
@@ -375,8 +390,8 @@ final class Touch {
 		String theme = matchTheme(key, held, id);
 		if (theme == null) return false;
 		if (m.lastGiftDay == day) {
-			p.sendSystemMessage(nonRosterChat(ci, nonRosterAlreadyGifted(key)));
-			p.sendOverlayMessage(Component.literal("Already gifted " + ci.name() + " today (1 gift per in-game day).").withStyle(s -> s.withColor(0xAAAAAA)));
+			Speech.say(f, ci.key(), ci.name(), ci.color(), nonRosterAlreadyGifted(key), p, Chatter.Kind.ANSWER);
+			Speech.note(p, f, Component.literal("one gift a day").withStyle(s -> s.withColor(0xAAAAAA)));
 			return true;
 		}
 		if (!p.getAbilities().instabuild) held.shrink(1);
@@ -387,20 +402,14 @@ final class Touch {
 		Life.particles(f, "minecraft:heart", special ? 6 : 4);
 		if (special) Life.particles(f, "minecraft:end_rod", 4);
 		Life.at(f, "playsound minecraft:entity.experience_orb.pickup player @a[distance=..14] ~ ~ ~ 0.65 1.3");
-		p.sendSystemMessage(nonRosterChat(ci, nonRosterGiftLine(key, ci.name(), itemName, theme)));
+		Speech.say(f, ci.key(), ci.name(), ci.color(), nonRosterGiftLine(key, ci.name(), itemName, theme), p, Chatter.Kind.ANSWER);
 		String lvUp = Bonds.gain(p.getUUID(), key, xp);
 		Bonds.touch();
-		p.sendOverlayMessage(Component.literal(lvUp != null
-			? "✦ Bond Up! " + ci.name() + " is now " + lvUp + "! (+" + xp + " Bond XP) ✦"
-			: "✦ Gifted " + ci.name() + " " + itemName + "! (+" + xp + " Bond XP) ✦")
+		Speech.note(p, f, Component.literal(lvUp != null
+			? "bond up: " + lvUp
+			: "+" + xp + " bond")
 			.withStyle(s -> s.withColor(special ? 0xFFE066 : 0x80FF40).withBold(special || lvUp != null)));
 		return true;
-	}
-
-	private static Component nonRosterChat(Crew.Info ci, String line) {
-		boolean doing = line.startsWith("(");
-		return Component.literal(ci.name() + ": ").withStyle(s -> s.withColor(ci.color()).withBold(true))
-			.append(Component.literal(doing ? line : "\"" + line + "\"").withStyle(s -> s.withColor(0xE8E8E8).withBold(false).withItalic(doing)));
 	}
 
 	private static String nonRosterMineralLine(String key, String itemName, boolean precious) {
@@ -621,8 +630,8 @@ final class Touch {
 		if (m.lastFedDay == day) {
 			Life.face(st.f, st.r, "happy", 40);
 			if (!st.f.isOrderedToSit() && !st.f.isInSittingPose()) Life.gesture(st.f, "nod", 20, p.getId());
-			Life.sayText(st, feedReaction(st.r, foodName, id, "full", false));
-			p.sendOverlayMessage(Component.literal("Already fed " + st.r.name + " today (1 meal per in-game day).").withStyle(s -> s.withColor(0xAAAAAA)));
+			Life.sayText(st, feedReaction(st.r, foodName, id, "full", false), Chatter.Kind.ANSWER);
+			Speech.note(p, st.f, Component.literal("one meal a day").withStyle(s -> s.withColor(0xAAAAAA)));
 			return;
 		}
 
@@ -633,8 +642,8 @@ final class Touch {
 			Life.face(st.f, st.r, "angry", 60);
 			Life.particles(st.f, "minecraft:smoke", 5);
 			Life.at(st.f, "playsound minecraft:entity.villager.no player @a[distance=..12] ~ ~ ~ 0.65 1.1");
-			Life.sayText(st, feedReaction(st.r, foodName, id, "dislike", false));
-			p.sendOverlayMessage(Component.literal(st.r.name + " dislikes " + foodName + "! (0 Bond XP — try another food)").withStyle(s -> s.withColor(0xFF7060)));
+			Life.sayText(st, feedReaction(st.r, foodName, id, "dislike", false), Chatter.Kind.ANSWER);
+			Speech.note(p, st.f, Component.literal(st.r.name + " dislikes " + foodName + "! (0 Bond XP — try another food)").withStyle(s -> s.withColor(0xFF7060)));
 			return;
 		}
 
@@ -663,8 +672,8 @@ final class Touch {
 			Life.particles(st.f, "minecraft:heart", 8);
 			Life.particles(st.f, "minecraft:end_rod", 6);
 			Life.at(st.f, "playsound minecraft:entity.player.levelup player @a[distance=..14] ~ ~ ~ 0.55 1.5");
-			Life.sayText(st, feedReaction(st.r, foodName, id, "fav", firstFind));
-			p.sendOverlayMessage(Component.literal(firstFind
+			Life.sayText(st, feedReaction(st.r, foodName, id, "fav", firstFind), Chatter.Kind.ANSWER);
+			Speech.note(p, st.f, Component.literal(firstFind
 				? "✦ FAVORITE FOOD DISCOVERED! " + st.r.name + " loves " + foodName + "! (+" + xp + " Bond XP) ✦"
 				: "✦ Fed " + st.r.name + " their favorite " + foodName + "! (+" + xp + " Bond XP) ✦")
 				.withStyle(s -> s.withColor(0xFFE066).withBold(true)));
@@ -675,16 +684,16 @@ final class Touch {
 			if (!st.f.isOrderedToSit() && !st.f.isInSittingPose()) Life.gesture(st.f, st.r.animal() ? "wag" : "nod", 24, p.getId());
 			Life.face(st.f, st.r, "happy", 60);
 			Life.particles(st.f, "minecraft:heart", 4);
-			Life.sayText(st, feedReaction(st.r, foodName, id, "like", false));
-			p.sendOverlayMessage(Component.literal(st.r.name + " enjoyed the " + foodName + "! (+7 Bond XP)").withStyle(s -> s.withColor(0x80FF40)));
+			Life.sayText(st, feedReaction(st.r, foodName, id, "like", false), Chatter.Kind.ANSWER);
+			Speech.note(p, st.f, Component.literal(st.r.name + " enjoyed the " + foodName + "! (+7 Bond XP)").withStyle(s -> s.withColor(0x80FF40)));
 			Memory.gain(st, 7);
 		} else {
 			st.f.heal(4.0f);
 			if (!st.f.isOrderedToSit() && !st.f.isInSittingPose()) Life.gesture(st.f, "nod", 20, p.getId());
 			Life.face(st.f, st.r, "happy", 50);
 			Life.particles(st.f, "minecraft:happy_villager", 4);
-			Life.sayText(st, feedReaction(st.r, foodName, id, "ok", false));
-			p.sendOverlayMessage(Component.literal("Fed " + st.r.name + " " + foodName + ". (+4 Bond XP)").withStyle(s -> s.withColor(0x90E890)));
+			Life.sayText(st, feedReaction(st.r, foodName, id, "ok", false), Chatter.Kind.ANSWER);
+			Speech.note(p, st.f, Component.literal("Fed " + st.r.name + " " + foodName + ". (+4 Bond XP)").withStyle(s -> s.withColor(0x90E890)));
 			Memory.gain(st, 4);
 		}
 		Bonds.touch();

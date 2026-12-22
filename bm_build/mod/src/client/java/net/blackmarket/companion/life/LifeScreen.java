@@ -21,17 +21,14 @@ public class LifeScreen extends Screen {
 	@Override
 	protected void init() {
 		LifeSettings.read();
-		int cx = width / 2, y = height / 2 - 70;
-		row(cx, y, () -> "Speech bubbles: " + on(LifeSettings.bubbles), () -> LifeSettings.bubbles = !LifeSettings.bubbles,
-			"A follower's lines in a bubble over its head.");
+		int cx = width / 2, y = height / 2 - 58;
+		row(cx, y, () -> "What they say: " + LifeSettings.where.label, () -> LifeSettings.where = LifeSettings.Where.values()[(LifeSettings.where.ordinal() + 1) % LifeSettings.Where.values().length],
+			"Where every follower's lines are shown: in a bubble over its head, in chat, above the hotbar, bubbles and chat, or nowhere.");
 		row(cx, y += 24, () -> "Voice blips: " + on(LifeSettings.blips), () -> LifeSettings.blips = !LifeSettings.blips,
 			"Their voices as a line types out: a blip a letter (a talker), a call once (an animal).");
-		row(cx, y += 24, () -> "Lines in chat: " + switch (LifeSettings.chat) { case "always" -> "Always"; case "never" -> "Never"; default -> "When bubbles are off"; },
-			() -> LifeSettings.chat = switch (LifeSettings.chat) { case "auto" -> "always"; case "always" -> "never"; default -> "auto"; },
-			"Their lines in chat as well (Always), only when bubbles are off, or never.");
 		row(cx, y += 24, () -> "Chatter: " + switch (LifeSettings.chatter) { case 0 -> "Quiet"; case 2 -> "Lots"; default -> "Some"; },
 			() -> LifeSettings.chatter = (LifeSettings.chatter + 1) % 3,
-			"How much they talk on their own, and how often they play out little scenes together (some: one every 15-30 minutes; quiet: half as often; lots: twice). Quiet still answers you.");
+			"How much they talk on their own: never (Quiet), now and then, or often - and how often they play out little scenes together. They take turns, and always answer you.");
 		row(cx, y += 24, () -> "Fetching: " + on(LifeSettings.fetch), () -> LifeSettings.fetch = !LifeSettings.fetch,
 			"They bring you what drops out of your reach (never what you throw away).");
 		row(cx, y += 24, () -> "Their movement: " + on(LifeSettings.motion), () -> LifeSettings.motion = !LifeSettings.motion,

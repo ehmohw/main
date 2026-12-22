@@ -1,0 +1,112 @@
+package net.blackmarket.companion.life;
+
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
+
+import java.util.ArrayDeque;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.UUID;
+
+/**
+ * 3.5t: ONE CONVERSATION AT A TIME. The owner: "there are so many lines now ... they aren't randomly talking over one another, or
+ * randomly triggered to stop mid-sentence and react to something else". Every line a follower says goes through here - the mod's
+ * own, the scenes', the ones the pack prints (Quips) - and is let through, made to wait its turn, or dropped:
+ *   IDLE     small talk. Only into silence, and only so often in all (your Chatter setting), however many are out.
+ *   REACT    something just happened (rain, an ore, a kill). Waits a few seconds for its turn, or is dropped: old news isn't said.
+ *   PACK     a line the datapack prints. Its conversations come a line at a time, so these queue in order and none is lost.
+ *   ANSWER   you did something to them (fed, petted, waved). Always heard, next.
+ *   SCENE    a scene's own line, already timed: said at once, and small talk and reactions hold their tongues till it's over.
+ *   URGENT   a creeper behind you. Said at once.
+ * A line on its way is never cut off: the next waits until there's been time to read it. Asleep, only URGENT is said.
+ */
+public final class Chatter {
+	private Chatter() {}
+
+	public enum Kind { IDLE, REACT, PACK, ANSWER, SCENE, URGENT }
+
+	record Line(Entity host, String key, String name, int col, Roster.F r, String text, ServerPlayer to, boolean everyone, Kind kind, int until) {}
+
+	private static final class Floor {
+		int busy = -1, lastIdle = -100000, lastReact = -100000, scene = -100000;
+		final ArrayDeque<Line> next = new ArrayDeque<>();
+	}
+
+	private static final Map<UUID, Floor> FLOORS = new HashMap<>();
+	private static final int[] IDLE_GAP = { Integer.MAX_VALUE, 900, 300 }, REACT_GAP = { 600, 200, 80 };      // (quiet, some, lots)
+
+	private static Floor floor(ServerPlayer p) { return FLOORS.computeIfAbsent(p.getUUID(), u -> new Floor()); }
+
+	/** how long a line needs: typed out at 38 letters a second, then read */
+	static int ticks(String text) { return text.length() * 20 / 38 + 26 + text.length() / 2; }
+
+	/** nobody's talking to p, or about to */
+	static boolean quiet(ServerPlayer p) { Floor f = floor(p); return Life.now >= f.busy && f.next.isEmpty(); }
+
+	/** would a line of this kind be let through now? (asked before one is picked, so none is used up on nothing) */
+	static boolean open(ServerPlayer p, Kind k) {
+		if (p == null) return true;
+		Floor f = floor(p);
+		int talk = Life.player(p).chatter;
+		return switch (k) {
+			case IDLE -> talk > 0 && quiet(p) && Life.now - f.scene > 100 && Life.now - f.lastIdle >= IDLE_GAP[talk];
+			case REACT -> Life.now - f.scene > 100 && Life.now - f.lastReact >= REACT_GAP[talk] && f.next.isEmpty() && f.busy - Life.now < 60;
+			default -> true;
+		};
+	}
+
+	static boolean offer(Line l) {
+		if (l.text == null || l.text.isBlank() || !l.host.isAlive()) return false;
+		Life.S st = l.host instanceof net.minecraft.world.entity.TamableAnimal t ? Life.STATES.get(t) : null;
+		if (st != null && st.lying != 0 && l.kind != Kind.URGENT) return false;                // (asleep)
+		if (l.to == null) { Speech.deliver(l); return true; }
+		if (!open(l.to, l.kind)) return false;
+		Floor f = floor(l.to);
+		if (l.kind == Kind.IDLE) f.lastIdle = Life.now;
+		if (l.kind == Kind.REACT) f.lastReact = Life.now;
+		if (l.kind == Kind.SCENE) { f.scene = Life.now + ticks(l.text); f.next.removeIf(x -> x.kind == Kind.IDLE || x.kind == Kind.REACT); }
+		if (l.kind == Kind.SCENE || l.kind == Kind.URGENT || Life.now >= f.busy && f.next.isEmpty()) { speak(f, l); return true; }
+		if (l.kind == Kind.ANSWER) {            // (your latest word gets the answer; next, ahead of the pack's)
+			f.next.removeIf(x -> x.kind == Kind.ANSWER || x.kind == Kind.REACT);
+			f.next.addFirst(l);
+		} else {
+			if (f.next.size() >= 8) f.next.pollFirst();
+			f.next.addLast(l);
+		}
+		return true;
+	}
+
+	private static void speak(Floor f, Line l) {
+		f.busy = Math.max(f.busy, Life.now + ticks(l.text));
+		Speech.deliver(l);
+	}
+
+	static void tick() {
+		for (Iterator<Floor> it = FLOORS.values().iterator(); it.hasNext();) {
+			Floor f = it.next();
+			while (!f.next.isEmpty() && Life.now >= f.busy) {
+				Line l = f.next.pollFirst();
+				if (Life.now > l.until || !l.host.isAlive() || l.host.isRemoved() || l.to.isRemoved() || l.host.level() != l.to.level()) continue;
+				speak(f, l);
+			}
+			if (f.next.isEmpty() && Life.now - f.busy > 24000) it.remove();
+		}
+	}
+
+	/** how long a line of this kind is worth waiting to say */
+	static int patience(Kind k) { return Life.now + switch (k) { case REACT -> 80; case ANSWER -> 160; case PACK -> 400; default -> 0; }; }
+
+	/** a line's kind, by the moment it's for (the roster's own lines) */
+	static Kind of(String moment, boolean must) {
+		return switch (moment) {
+			case "idle", "sun", "seat", "hello" -> Kind.IDLE;
+			case "low" -> Kind.URGENT;
+			case "pet", "love", "like", "meh", "hate", "wave", "cheer", "bond" -> Kind.ANSWER;
+			case "rain", "cold", "thunder", "kill", "hurt", "dance", "fetch", "spot", "days" -> Kind.REACT;
+			default -> must ? Kind.ANSWER : Kind.REACT;
+		};
+	}
+
+	public static void stopping() { FLOORS.clear(); }
+}

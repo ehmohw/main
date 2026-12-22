@@ -77,7 +77,10 @@ public final class Arrivals {
 		while (it.hasNext()) { var en = it.next(); if (which.test(en.getKey())) { go.add(en.getKey()); it.remove(); } }
 		releasing = true;
 		try {
-			for (Entity e : go) if (!e.isRemoved() && e.level() instanceof ServerLevel l) l.getChunkSource().addEntity(e);
+			for (Entity e : go) if (!e.isRemoved() && e.level() instanceof ServerLevel l) {
+				if (e instanceof TamableAnimal && Followers.isPackFollower(e)) e.setInvisible(true);      // (3.5t: before it's first sent, not a tick after)
+				l.getChunkSource().addEntity(e);
+			}
 		} finally { releasing = false; }
 	}
 

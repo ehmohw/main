@@ -59,6 +59,6 @@ final class Memory {
 		Life.face(st.f, st.r, "happy", 60);
 		Life.gesture(st.f, "cheer", 30, st.owner.getId());
 		Life.particles(st.f, "minecraft:heart", 5);
-		st.owner.sendOverlayMessage(net.minecraft.network.chat.Component.literal(st.r.name + " and you: " + lvl).withColor(st.r.col));
+		Speech.note(st.owner, st.f, net.minecraft.network.chat.Component.literal("bond up: " + lvl).withColor(st.r.col));
 	}
 }

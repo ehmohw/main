@@ -66,6 +66,8 @@ public final class Life {
 		net.minecraft.world.entity.decoration.Cushion cushion;   // (the cushion its idle seat is on, or headed for)
 		BlockPos bedPos;                                         // (3.5p: the bed HEAD block it's headed to / sleeping on at night)
 		String seatKind = "";                                    // (3.5p: "cushion", "slab", "stair", or "ground" — so lines match!)
+		int lying;                                               // (3.5t: 0 up, 1 flat on its back, 2 curled or dozing where it sits - a state, not a gesture)
+		Vec3 laidAt; int noSleepUntil;
 		int sitSince = -1;                                       // (when it was told to sit: a cushion only for a sit that holds)
 		S(TamableAnimal f) { this.f = f; }
 	}
@@ -93,7 +95,7 @@ public final class Life {
 
 	/** The server stopping (Outlive, from StopMixin - Fabric's SERVER_STOPPING never fires on the 26.4 server): every life
 	 *  animation let go, the bonds saved. */
-	public static void stopping() { for (S st : STATES.values()) drop(st); HomeLife.stopping(server); Bonds.save(); }
+	public static void stopping() { Chatter.stopping(); for (S st : STATES.values()) { drop(st); if (st.lying != 0) up(st); } HomeLife.stopping(server); Bonds.save(); }
 
 	public static void init() {
 		ServerLifecycleEvents.SERVER_STARTED.register(s -> { server = s; Roster.load(s); Bonds.load(s); });
@@ -105,7 +107,7 @@ public final class Life {
 		});
 		ServerTickEvents.END_SERVER_TICK.register(s -> {
 			now = s.getTickCount();
-			if (Roster.ready()) try { Mouths.tick(); } catch (Exception e) { org.slf4j.LoggerFactory.getLogger("bmcompanion").warn("mouths", e); }
+			if (Roster.ready()) try { Chatter.tick(); Mouths.tick(); } catch (Exception e) { org.slf4j.LoggerFactory.getLogger("bmcompanion").warn("mouths", e); }
 			if (now % RATE == 0 && Roster.ready()) try { tick(s); } catch (Exception e) { org.slf4j.LoggerFactory.getLogger("bmcompanion").warn("follower life", e); }
 			if (now % 6000 == 0) Bonds.save();
 		});
@@ -186,11 +188,12 @@ public final class Life {
 		int fl = 0;
 		if (f.isOrderedToSit() || f.isInSittingPose()) fl |= 1;
 		if (f.isPassenger()) fl |= 2;
-		if (st.act.equals("nap") || st.act.equals("bednap") || st.act.equals("bed") || f.entityTags().contains("bm.cdl")) fl |= 4;
+		if (st.lying != 0 || st.act.equals("bed") || f.entityTags().contains("bm.cdl")) fl |= 4;
 		if (f.getTarget() != null) fl |= 8;
 		if (f.isInWater()) fl |= 16;
 		if (f.isNoAi() || f.entityTags().contains("bm.lfh")) fl |= 32;
 		if (hovering(f)) fl |= 64;
+		if (st.lying != 0) fl |= st.lying == 1 ? 128 : 256;
 		boolean sittingNow = (fl & 1) != 0;
 		if (sittingNow && (st.flags & 1) == 0 && !Cushions.seated(st)) {
 			// (3.5j: cancel any leftover standalone gesture like Touch.pet's "lean" the instant a follower sits!)
@@ -234,6 +237,7 @@ public final class Life {
 	static void end(S st) {
 		if (st.act.equals("fetch") || st.act.equals("playfetch")) drop(st);
 		if (st.scene != null) { Scenes.Run r = st.scene; st.scene = null; r.abort(st.r.key + " stopped (" + (st.act.isEmpty() ? "-" : st.act) + ")"); }
+		if (st.lying != 0) up(st);
 		boolean held = st.act.equals("seat") || st.act.equals("nap") || st.act.equals("bednap") || st.act.equals("dance") || st.act.equals("bed") || st.act.equals("sitwith");
 		if (st.cushion != null) {                       // (up off its cushion)
 			var cu = st.cushion; st.cushion = null;
@@ -242,6 +246,23 @@ public final class Life {
 		st.bedPos = null; st.seatKind = "";
 		st.act = ""; st.actUntil = 0; st.fetching = null; st.moveTo = null; st.moveToE = null; st.arrived = false;
 		if (held) gesture(st.f, "stop", 0, -1);
+	}
+
+	/** 3.5t: LYING DOWN IS A STATE. It was a gesture like a nod, so the next nod, look or fidget - the pack's own idle moves among
+	 *  them - stood the sleeper straight up on the bed. While st.lying is set the client holds it down whatever else it's told
+	 *  (flags 128 / 256), no gesture or mood is sent, and the pack's fidgets pass it by (the tag bm.lfz: predicates life/still, fid/roll). */
+	static void lie(S st, int how) {
+		gesture(st.f, "stop", 0, -1);
+		st.lying = how; st.laidAt = st.f.position();
+		st.moveTo = null; st.moveToE = null; st.f.getNavigation().stop();
+		st.f.addTag("bm.lfz");
+		face(st.f, st.r, "sleepy", 24000);
+	}
+
+	static void up(S st) {
+		st.lying = 0; st.laidAt = null;
+		st.f.removeTag("bm.lfz");
+		face(st.f, st.r, "sleepy", 10);
 	}
 
 	static void begin(S st, String act, int ticks) { st.stage = 0; st.act = act; st.actUntil = ticks > 0 ? now + ticks : 0; st.arrived = false; }
@@ -291,6 +312,7 @@ public final class Life {
 	/** a move the follower makes on its own bones (the client's Anim): wave, nod, cheer, sit, nap ... ("stop": back to normal) */
 	public static void gesture(Entity host, String g, int ticks, int other) {
 		if (host.level().getServer() == null) return;
+		if (host instanceof TamableAnimal sl && STATES.get(sl) instanceof S z && z.lying != 0 && !g.startsWith("hide:") && !g.startsWith("show:")) return;      // (asleep)
 		CompoundTag t = new CompoundTag();
 		t.putString("screen", "lifeg");
 		t.putInt("a", host.getId()); t.putString("g", g); t.putInt("t", ticks); t.putInt("o", other);
@@ -326,6 +348,7 @@ public final class Life {
 		"love", new String[] { "blush", "happy", "wink" });
 	public static void face(Entity host, Roster.F r, String mood, int ticks) {
 		if (r.exprs.isEmpty() || host.level().getServer() == null) return;
+		if (!mood.equals("sleepy") && host instanceof TamableAnimal sl && STATES.get(sl) instanceof S z && z.lying != 0) return;
 		int idx = -1;
 		for (String m : MOODS.getOrDefault(mood, new String[] { mood })) { idx = r.exprs.indexOf(m); if (idx >= 0) break; }
 		if (idx < 0) return;
@@ -344,9 +367,10 @@ public final class Life {
 		at(st.f, String.format(java.util.Locale.ROOT, "playsound minecraft:block.note_block.bit neutral @a[distance=..18] ~ ~ ~ 0.7 %.2f", p));
 	}
 
-	/** a line of its own, for a moment (none if it has said something in the last few seconds, unless it must) */
+	/** a line of its own, for a moment - if it's the moment for one (Chatter) */
 	static boolean say(S st, String moment, Map<String, String> fill, boolean must) {
-		if (!must && now - st.lastSay < 80) return false;
+		Chatter.Kind kind = Chatter.of(moment, must);
+		if (!must && now - st.lastSay < 80 || !Chatter.open(st.owner, kind)) return false;
 		Map<String, String> f = new HashMap<>();
 		java.util.Set<String> active = new java.util.HashSet<>();
 		active.add(st.r.key);
@@ -357,17 +381,14 @@ public final class Life {
 		}
 		if (fill != null) f.putAll(fill);
 		String line = Speech.pick(st.r, moment, f, active);
-		if (line == null) return false;
-		st.lastSay = now;
-		Speech.say(st.f, st.r, line, st.owner);
-		gemChirp(st);
-		return true;
+		return line != null && sayText(st, line, kind);
 	}
 
-	static void sayText(S st, String text) {
+	static boolean sayText(S st, String text, Chatter.Kind kind) {
+		if (!Speech.say(st.f, st.r, text, st.owner, kind)) return false;
 		st.lastSay = now;
-		Speech.say(st.f, st.r, text, st.owner);
 		gemChirp(st);
+		return true;
 	}
 
 	/** a command at the follower (particles, sounds), as the server, quietly */
@@ -407,7 +428,7 @@ public final class Life {
 			S st = STATES.get(f);
 			if (st == null || f.getTarget() != null || f.getOwner() == null || f.distanceToSqr(f.getOwner()) >= 16 * 16) return false;
 			if (st.act.equals("pose") && st.moveTo == null) return true;
-			if ((st.act.equals("bednap") || st.act.equals("nap") || st.act.equals("seat")) && st.stage >= 1 && st.moveTo == null) return true;
+			if (st.lying != 0 || st.act.equals("seat") && st.stage >= 1 && st.moveTo == null) return true;
 			return st.scene != null && st.scene.gathered && !st.scene.done && st.moveTo == null;
 		}
 		@Override public boolean canContinueToUse() { return canUse(); }
@@ -519,7 +540,7 @@ public final class Life {
 				case "bones" -> "(flares his fins proudly in mid-air!)";
 				case "kw" -> "(strikes a crackling, imposing pose)";
 				default -> talker.r.animal() ? "(strikes a proud pose beside you!)" : "Group photo! Hold that pose!";
-			});
+			}, Chatter.Kind.ANSWER);
 			return;
 		}
 		S talker = pick(crew);

@@ -48,12 +48,17 @@ public final class ClientLife {
 		String role(int part) { for (int i = 0; i < parts.length; i++) if (parts[i] == part) return i < roles.length ? roles[i] : ""; return null; }
 	}
 
+	static final int LYING = 128 | 256;             // (life/Life.lie: flat on its back, or curled up)
+
 	/** a follower's live state on this client */
 	public static final class State {
 		public int flags, look = -1;
 		public String g = ""; public float gAt; public int gTicks, gOther = -1;
 		public ItemStack carried = ItemStack.EMPTY;
 		public final java.util.Map<String, Float> hide = new java.util.HashMap<>();   // (3.4b: a part gone a while - "*" all of it - till when)
+		/** 3.5t: a sleeper's parts, as they were when it had settled: the pack goes on posing it (its breathing, a hop) and none of it shows */
+		final Map<Integer, com.mojang.math.Transformation> rest = new HashMap<>();
+		boolean lying() { return (flags & LYING) != 0 || !rest.isEmpty() && (g.equals("sleep") || g.equals("nap")); }
 		final Anim.Motion m = new Anim.Motion();
 	}
 
@@ -70,7 +75,11 @@ public final class ClientLife {
 			case "life" -> {
 				for (Tag x : t.getListOrEmpty("f")) if (x instanceof CompoundTag c) {
 					State s = state(c.getIntOr("a", 0));
+					int was = s.flags & LYING;
 					s.flags = c.getIntOr("s", 0); s.look = c.getIntOr("l", -1);
+					int lie = s.flags & LYING;
+					if (lie != 0 && was == 0) { s.g = (lie & 128) != 0 ? "sleep" : "nap"; s.gAt = now(0); s.gTicks = 1 << 24; s.gOther = -1; s.rest.clear(); }
+					else if (lie == 0 && was != 0) s.gTicks = (int) (now(0) - s.gAt) + 8;       // (up: eased over 8 ticks)
 				}
 			}
 			case "lifeg" -> {
@@ -78,6 +87,7 @@ public final class ClientLife {
 				String g = t.getStringOr("g", "");
 				if (g.startsWith("hide:")) { s.hide.put(g.substring(5), now(0) + Math.max(20, t.getIntOr("t", 0))); return true; }
 				if (g.startsWith("show:")) { if (g.equals("show:*")) s.hide.remove("*"); s.hide.remove(g.substring(5)); return true; }
+				if ((s.flags & LYING) != 0) return true;                                    // (asleep: nothing moves it but waking)
 				s.g = g; s.gTicks = t.getIntOr("t", 0); s.gOther = t.getIntOr("o", -1); s.gAt = now(0);
 				if (s.g.equals("stop")) s.g = "";
 			}
@@ -88,7 +98,8 @@ public final class ClientLife {
 				String m = t.getStringOr("m", "");
 				if (!m.isEmpty() && !s.carried.isEmpty()) s.carried.set(net.minecraft.core.component.DataComponents.ITEM_MODEL, Identifier.parse(m));
 			}
-			case "say" -> Bubbles.say(t.getIntOr("a", 0), t.getStringOr("k", ""), t.getStringOr("t", ""));
+			case "say" -> Bubbles.say(t.getIntOr("a", 0), t.getStringOr("k", ""), t.getStringOr("n", ""), t.getIntOr("c", 0xFFFFFF), t.getStringOr("t", ""));
+			case "saynote" -> Bubbles.note(t.getIntOr("a", 0), t.getStringOr("t", ""), t.getIntOr("c", 0xFFFFFF));
 			default -> { return false; }
 		}
 		return true;
@@ -149,9 +160,7 @@ public final class ClientLife {
 	static Who who(Body b) { return b == null ? null : ROSTER.get(b.key); }
 
 	/** a line, in chat (the pack's way: Name: "line") */
-	static Component chatLine(Who w, String key, String text) {
-		String name = w != null ? w.name : key;
-		int col = w != null ? w.col : 0xFFFFFF;
+	static Component chatLine(String name, int col, String text) {
 		boolean doing = text.startsWith("(") || text.startsWith("[") || text.startsWith("\"");
 		return Component.literal(name + ": ").withStyle(s -> s.withColor(col).withBold(true))
 			.append(Component.literal(doing ? text : "\"" + text + "\"").withStyle(s -> s.withColor(0xE8E8E8).withBold(false).withItalic(doing)));

@@ -63,7 +63,8 @@ public final class Anim {
 		}
 		LifeSettings.read();
 		if (!LifeSettings.motion) return rs;
-		if (s != null && (s.flags & 32) != 0) return rs;      // (the pack's own moment: it poses them itself)
+		boolean lying = s != null && s.lying();
+		if (s != null && !lying && (s.flags & 32) != 0) return rs;      // (the pack's own moment: it poses them itself)
 		// (3.4v, the owner: "look what happens to Emma's model after performing an idle animation ... it was so clean prior to
 		//  porting to the mod" / "look what happened when I sat her down" / "it's actually the worst it's ever been now". The pack
 		//  poses every follower itself, every few ticks - idle, walk, hover, sit. Bent on top of that by the client's own life
@@ -72,6 +73,7 @@ public final class Anim {
 		//  only while it plays something of its own (a gesture or a duo/trio scene: lifeg), never while the pack has it sitting;
 		//  the rest of the time it is drawn exactly as the pack posed it, as before the mod.)
 		if (s == null || s.g.isEmpty()) return rs;
+		if (lying) return lie(d, d.getId(), host, s, rs);
 		// (3.5r: hovering Wraithfire/Ethereal Emma may dance/wave/cheer/nap/sleep cleanly — only skip standalone "sit"!)
 		if ((s.flags & 64) != 0 && s.g.equals("sit")) return rs;
 		// (3.5j: if the follower is sitting — either via server flag or client pose — wipe any lingering pet/lean gesture immediately!)
@@ -92,6 +94,17 @@ public final class Anim {
 		int id = d.getId();
 		return new Display.RenderState(p -> bend(d, id, host, inner.get(p)), rs.billboardConstraints(), rs.brightnessOverride(),
 			rs.shadowRadius(), rs.shadowStrength(), rs.glowColorOverride());
+	}
+
+	/** 3.5t: asleep - its parts held as they were once it had settled, then laid down as one body */
+	private static Display.RenderState lie(Display d, int id, int host, ClientLife.State s, Display.RenderState rs) {
+		if (!(Minecraft.getInstance().level.getEntity(host) instanceof net.minecraft.world.entity.LivingEntity le && le.isAlive())) return rs;
+		var inner = rs.transformation();
+		return new Display.RenderState(p -> {
+			Transformation tr = s.rest.get(id);
+			if (tr == null) { tr = inner.get(p); if (ClientLife.now(0) - s.gAt > 14) s.rest.put(id, tr); }
+			return bend(d, id, host, tr);
+		}, rs.billboardConstraints(), rs.brightnessOverride(), rs.shadowRadius(), rs.shadowStrength(), rs.glowColorOverride());
 	}
 
 	static boolean hidden(ClientLife.State s, int host, int part) {
@@ -182,6 +195,13 @@ public final class Anim {
 		return Math.min(hip, 1.0f) * 0.86f;
 	}
 
+	/** how tall it stands, feet to crown (hover: how far off the ground its form floats) */
+	static float tall(Minecraft mc, ClientLife.Who who, Motion m, Vec3 feet, float pt, float hover) {
+		Integer pid = who.head == null ? null : m.byRole.get(who.head);
+		if (pid == null || !(mc.level.getEntity(pid) instanceof Display head) || !RAW.containsKey(pid)) return 1.8f;
+		return clamp(joint(head, pt).y - (float) feet.y - hover + 0.5f, 0.6f, 3.2f);
+	}
+
 	/** this frame's G and bone turns for one follower */
 	static boolean frame(Minecraft mc, ClientLife.Body b, ClientLife.Who who, ClientLife.State s, Motion m, float t, float pt) {
 		Entity host = mc.level.getEntity(b.host);
@@ -230,7 +250,8 @@ public final class Anim {
 		// the gesture, and its envelope
 		String g = s.g;
 		float el = t - s.gAt, u = s.gTicks > 0 ? Math.min(1, Math.max(0, el / s.gTicks)) : 0;
-		if (!g.isEmpty() && s.gTicks > 0 && el > s.gTicks + 6) { s.g = ""; g = ""; }
+		if (!g.isEmpty() && s.gTicks > 0 && el > s.gTicks + 6) { s.g = ""; g = ""; s.rest.clear(); }
+		if (el < 0 && (s.flags & ClientLife.LYING) != 0) s.gAt = t - 40;      // (the clock here wraps, every 100,000 ticks)
 		float e = g.isEmpty() ? 0 : smooth(Math.min(Math.min(1, el / 5f), Math.max(0, (s.gTicks - el) / 6f)));
 		boolean sleep = g.equals("sleep");
 		float sl = sleep ? smooth(Math.min(1, el / 8f)) * smooth(Math.max(0, (s.gTicks - el) / 8f)) : 0f;
@@ -276,8 +297,10 @@ public final class Anim {
 		switch (g) {
 			case "sleep" -> {
 				// 3.5p-3.5r: rigid full-body lie-down on a bed (head toward pillow at -Z, feet toward +Z) or clear flat ground
-				gq.rotateX(-85 * D * sl);
-				gt.y += 0.15f * sl;
+				// (3.5t: laid by its middle, so whatever its height it lies centred on its host - on the middle of the bed)
+				gq.rotateX(-87 * D * sl);
+				gt.y += 0.2f * sl;
+				gt.z += tall(mc, who, m, hp, pt, (s.flags & 64) != 0 ? 1f : 0f) * 0.5f * sl;
 			}
 			case "hop" -> gt.y += 0.35f * (float) Math.sin(Math.PI * u);
 			case "cheer" -> gt.y += 0.18f * (float) Math.abs(Math.sin(u * Math.PI * 3)) * e;

@@ -202,7 +202,7 @@ final class GearCombos {
 			fol.lookId = p.getId(); fol.lookUntil = Life.now + 100;
 			if (!Life.busy(fol)) Life.gesture(fol.f, "cheer", 28, p.getId());
 			Life.face(fol.f, fol.r, "happy", 80);
-			Life.sayText(fol, line);
+			Life.sayText(fol, line, Chatter.Kind.IDLE);
 			Life.particles(fol.f, kit.particle, 8);
 		}
 	}
@@ -240,7 +240,7 @@ final class GearCombos {
 		fol.lookId = p.getId(); fol.lookUntil = Life.now + 50;
 		if (!Life.busy(fol)) Life.gesture(fol.f, "lunge", 18, p.getId());
 		Life.face(fol.f, fol.r, "happy", 50);
-		Life.sayText(fol, line);
+		Life.sayText(fol, line, Chatter.Kind.ANSWER);
 		Memory.gain(fol, 2);
 
 		// Hit foes in strike zone + signature secondary effect per follower!
