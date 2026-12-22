@@ -26,7 +26,7 @@ removed** (with the ported features missing):
   every line gated on the mod's absence (`if score #present bm.mod matches 0`, `unless score #<system> bm.mod matches 1`), the
   place functions' own placing lines, and the functions only those lines called. Cases the mod hands to the pack's function on
   purpose (a pair or gift it doesn't model) are calls, not fallbacks, and stay.
-- Test ported systems on the modded server, as a player. Since 3.4s the plain server runs no clock (the Companion runs it), so
+- When a ported system is tested, test it on the modded server, as a player. Since 3.4s the plain server runs no clock (the Companion runs it), so
   its tests only show what still works without the mod (items, menus, places), and the bare-vanilla checks.
 - **And the world must still open with BOTH removed** (a later Minecraft the pack and the mod never caught up with). Vanilla
   already keeps items (dropping only a pack enchantment, song or pattern) and turns pack paintings vanilla. What the pack and
@@ -139,10 +139,44 @@ Every follower ships with all of these, built alongside it (never "later"):
 follower by its position, so a new follower goes on the END of those lists (anything not listed is appended for you). Inserting
 one mid-list renumbers everyone after it in every existing world (2.98b's repair, `REPAIR` in phase179, fixed one such shift).
 
-`tools/bots/t163.js` (Fishy) walks the whole list as a regular player; copy it for the next follower. Also add the new
+`tools/bots/t163.js` (Fishy) walks the whole list as a regular player, for when a sweep is asked for. Also add the new
 follower to the every-follower tests (t138 figurines, t146 frames, t156 dolls, the `KINDS` lists in t145 and t158).
 
-## Testing (the owner's rule)
+## Working rhythm (the owner's rule since 3.5s)
+
+**Rapid commits; the owner playtests.** Make the change, compile it, commit and push it in small commits, and say plainly what
+hasn't been tried in game. Don't run bot sweeps or film the client unless the owner asks, or a bug can't be found by reading.
+What's never skipped, being cheap: the mod compiles; and before a package goes out, the pack builds from source and the six
+checks report 0. **Never patch a built pack** (`out_p2`, a zip, the installed jar): it isn't in git, and the next build drops
+it. That's how the Gem of Chaos's models, shop listings and advancements, and 400 lines of chatter, went missing (3.5s).
+
+## Follower models: the rules that keep them whole
+
+Follower models came apart for weeks (3.4u - 3.5c). There were two causes, and each has one rule. Break neither:
+1. **Server: every part moves in the same tick as its host, before the game sends movement.** `SyncBodiesMixin` runs
+   `Glue.beforeSend(level)` right before `ChunkMap.sendEntityChanges()`: part placing (`Places.run`), `glue`, the Gem of
+   Chaos, regalia. Anything new that positions a display on a body goes in there. Never at `END_SERVER_TICK`: that is after the
+   send, so the part goes out a tick behind its host.
+2. **Client: a display's own position is not where the server put it.** `ClientBodies.glue` writes the drawn place into the
+   entity each tick, so reading `d.position()` back feeds its own output in and the part drifts. The server's place is
+   `getPositionCodec().getBase()`: every movement packet sets it and nothing else does.
+Also: a riding host gets no position packets, so its body is anchored to its root vehicle on both sides; and a part belongs to a
+host by `Bodies.kin` (a shared tag stem, NPC with NPC), so a new display that isn't a body part goes in `Bodies.skipPart`.
+
+## What 3.5 added (the mod, `life/` unless noted)
+
+- `ChaosGem` - follower 65, the Gem of Chaos: the rite, the boss, the follower, its frame, statue, doll and menus, all in Java (its
+  models are pack art). Its codes 99650-99679 are answered by the mod (`Ui.trigger`, `QuietTriggerMixin`), never the pack.
+- `Touch` - one meal and one gift per follower each in-game day (`Bonds.Memo.lastFedDay`, `lastGiftDay`). `Idle` - naps, beds, seats.
+- `Moments` - fetch, campfire tales, rain shelter, boss cries. `Reactions` - fishing, ores, snacks, creepers, biomes, campfires.
+- `HomeLife` - framed followers live round their frame. `GearCombos`, `EmmaAxe` - a follower's own weapon used beside them.
+- `Foes` - who a player's or follower's extra blow may hit, whether a glow is allowed, and bonus damage that really adds up. Use it
+  for every new combo; don't write another `validFoe`.
+- `body/RiftConfirm` (client `RiftPreview`) - the Pocket Rift shows where it opens and asks twice.
+- `body/Present.watch(tag)` / `watched(tag)` - the loaded entities with a tag. Use it, never a walk over `getAllEntities()` each second.
+- `lore_chatter_expansion.py` - extra lines and scenes, merged into the roster by `phase299`.
+
+## Testing (when the owner asks for it)
 
 Never rely on just running functions. Playtest as a regular, non-operator player:
 - press the dialog buttons the client actually received (send that button's own command);
