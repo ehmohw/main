@@ -271,6 +271,7 @@ if PHASE2:
     import p2  # registers Phase 2 items on import
     R135.setup()  # 2.78: the weapons hung by sneak + drop (some are Phase 2 items)
     import phase281 as R281   # 3.1v: The Fifty - a monument to every follower of the Compass (its item, before the Rat Pack lists items)
+    import phase302 as R302   # 3.5x: the Neighbor's Travelling Jukebox (its item, before the Rat Pack lists items)
     import phase277 as R277   # 3.1: the Rat Pack (after every item is registered: it renames the wheel, lists what goes on it)
     import phase278 as R278   # 3.1: collector accounts - the Stone Collector and the Wood Box; the Jar and the Magnet reworked (after phase174)
     import phase301 as R301   # 3.5s: the Gem of Chaos's doll (before the shops copy the dolls)
@@ -278,7 +279,7 @@ if PHASE2:
     R297.lore()
 
 OUT = None
-VERSION2 = 'v3.5w'                               # (the phase-2 version: the load message, pack.mcmeta, BUTTON_CODES.md)
+VERSION2 = 'v3.5x'                               # (the phase-2 version: the load message, pack.mcmeta, BUTTON_CODES.md)
 FUNCS = {}
 
 
@@ -1614,6 +1615,7 @@ def build(out_dir):
     if PHASE2: print('3.0j: handbook, settings -', R260.generate(sys.modules[__name__]))      # (after the chatter switch: it takes its place on the follower menus)
     if PHASE2: print('3.0k: the menus tidied -', __import__('phase261').generate(sys.modules[__name__]))      # (after phase260: it pages and words its menus too)
     if PHASE2: print('3.1: the guide -', __import__('phase276').generate(sys.modules[__name__]))      # (after phase260/261: its button joins the Handbook's front page)
+    if PHASE2: R302.generate(sys.modules[__name__])      # (before the Rat Pack: it calls the jukebox's use)
     if PHASE2: print('3.1: the Rat Pack -', R277.generate(sys.modules[__name__]))
     if PHASE2: print('3.1: collector accounts -', R278.generate(sys.modules[__name__]))      # (after the Rat Pack: its Collectors page and auto-pack)      # (after the guide and every check of an item it holds; before the finalizers)
     if PHASE2: print('3.3a: life moments for the older followers - %d adopted' % __import__('life_old').adopt(sys.modules[__name__]))      # (before compsize: it twins their full-size moments too)

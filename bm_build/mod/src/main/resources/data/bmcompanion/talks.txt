@@ -503,3 +503,136 @@ kettle: Tell the one about me!
 capshun: "Once upon a time there was a boy so thin that trouble could never find him."
 kettle: And THEN?
 capshun: "And then it was his bedtime." It's a very short story. It's a true one.
+# ---- 3.5x: THE DREAD ELDRITCH (KillerWatt), the hand he was hated in, the king who woke him, and everybody who has to walk with him
+@any demo+kw
+kw: You never finished a sentence about your brother. I've still got the ends of them all.
+demo: Keep them.
+kw: They're addressed to him.
+demo: ...Then keep them safe.
+@any demo+kw
+demo: Do you sleep?
+kw: I go over old arguments until it's light.
+demo: Ah. So you do take after me.
+@any apo+kw
+apo: I kept notes on you, you know. "Parasitic, possibly."
+kw: Possibly?
+apo: I was being kind. It was early days.
+@any apo+kw
+kw: You could have smashed me on the slab. That first night.
+apo: I considered it.
+kw: Why didn't you?
+apo: You had said "Father". It is a dreadful thing to say to a lonely man.
+@any demo+apo+kw
+kw: Between you, you've ruined two kingdoms.
+demo: One and a half.
+apo: I maintain that mine was ailing when I found it.
+kw: I'd only like it noted that I'm the one people cross the road to avoid.
+@any demo+apo+kw
+apo: A toast. To poor judgement.
+demo: To brothers. We should have listened to them.
+kw: I haven't got one.
+demo: ...No. You've got us. My condolences.
+@any demo+apo
+demo: Of all the things in the sea, you had to pick up mine.
+apo: It called to me.
+demo: It would. It was always good at finding somebody lonely.
+@dread demo+apo+kw
+kw: Everything in this place bows when I walk by. Look at it.
+apo: It bowed to me, once. I took it for respect.
+demo: Don't stay long.
+kw: No. ...No, I don't think I will.
+@any emma+kw
+emma: Truce?
+kw: What do I get?
+emma: That's not how a truce works!
+kw: It's how EVERYTHING works. ...What do YOU get?
+emma: A quiet walk.
+kw: Suspicious. Agreed.
+@any emma+demo+kw
+emma: So he's your hate, and you're just... walking next to him.
+demo: Somebody ought to keep an eye on it. It should have been me the first time.
+kw: I can hear you both.
+@any emma+apo+kw
+kw: You forgave HIM. I've looked and looked for the trick in it.
+emma: There isn't one.
+apo: I looked too. For about a year.
+@any celi+kw
+kw: Your own people turned you out, and then you saved them. Didn't you want them to be SORRY?
+celi: Sure. For like a week.
+kw: And then?
+celi: Then I had stuff to do.
+@any leo+kw
+kw: You sleep in your armour in case I turn.
+leo: Yes.
+kw: ...That's fair.
+@any bloo+kw
+kw: His family hunted yours for a crown. I've got the hand that did it, right here.
+bloo: Hrn. You weren't there.
+kw: I was the REASON.
+bloo: You're cold. Sit.
+@any tul+kw
+kw: You're afraid of what comes after, knight. I could smell it from across the sea.
+tul: Aye. And yet I sleep like a babe, lad. What's your excuse?
+@any pearl+kw
+pearl: Limited offer! "I Got Named By Pearlman" shirts!
+kw: I'll take none.
+pearl: One left!
+kw: ...One.
+@any pearl+apo+kw
+kw: He died for you, Father. A salesman. I never understood the arithmetic.
+apo: Nor did I. I have simply tried to be worth the price.
+pearl: Fellas, I'm standin' right here! I got a card and everything!
+@any ava+kw
+kw: You prayed every night, and it all happened anyway.
+ava: It did. And I'd light the lamp again tonight.
+kw: WHY?
+ava: Sit with me and see.
+@any pearlq+kw
+pearlq: You wipe your feet before you come in my kingdom, love.
+kw: I hollowed out a whole country.
+pearlq: Then you'll have muddy feet, won't you?
+@any ashur+kw
+kw: Four hundred years in a cage, sage. And you came out PLAYING.
+ashur: You came out of a cave with a grudge. Who's having more fun?
+kw: ...I'd like to change the subject.
+@any capshun+kw
+capshun: "The villain stands at the edge of the firelight, pretending he hasn't noticed there's a space."
+kw: I hadn't noticed.
+capshun: "He had."
+@any omega+kw
+omega: I cannot see your past. I have tried.
+kw: There isn't one. There's only his.
+omega: Then you might begin.
+@any gem+kw
+kw: You've been staring at me for an hour, little shard.
+gem: :)
+kw: I could absorb you. You're aware of that.
+gem: lol
+@any dennis+kw
+dennis: You're all sparks and no housing, you are. Dangerous, that.
+kw: I am the hatred of a dead prince.
+dennis: Aye, and you want EARTHING, pal.
+@any pistachio+kw
+pistachio: I'm afraid I don't remember my life, sir.
+kw: I remember somebody else's. All of it. Would you like to swap?
+pistachio: ...I'll put the kettle on.
+@any sovereign+kw
+kw: I was your will, once. Going about in somebody else's hatred.
+sovereign: I WAS WRONG.
+kw: You can't just SAY that. What does that make ME?
+sovereign: HERE.
+@any chaos+kw
+kw: You break things to see what they'll be next.
+chaos: (tilts, slowly, and puts a crack in a pebble)
+kw: I only ever broke them to see them broken. ...Show me the other way again.
+@any neighbor+kw
+neighbor: What do you wanna hear, big fella?
+kw: Something with a great deal of regret in it.
+neighbor: Country it is!
+@any lightbringer+kw
+lightbringer: There is no light in you that you did not steal.
+kw: Correct.
+lightbringer: Then why do you keep standing in mine?
+@any stalker+kw
+stalker: (it comes to him at once, head low, the way they all used to)
+kw: No. Not me. Go to THEM. ...They'll scratch your ears. I'm told it's good.

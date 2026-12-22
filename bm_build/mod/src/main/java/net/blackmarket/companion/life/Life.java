@@ -96,7 +96,7 @@ public final class Life {
 
 	/** The server stopping (Outlive, from StopMixin - Fabric's SERVER_STOPPING never fires on the 26.4 server): every life
 	 *  animation let go, the bonds saved. */
-	public static void stopping() { Chatter.stopping(); Sights.stopping(); Hearts.stopping(); for (S st : STATES.values()) { drop(st); if (st.lying != 0) up(st); } HomeLife.stopping(server); Bonds.save(); }
+	public static void stopping() { Chatter.stopping(); Sights.stopping(); Hearts.stopping(); Travelling.stopping(); for (S st : STATES.values()) { drop(st); if (st.lying != 0) up(st); } HomeLife.stopping(server); Bonds.save(); }
 
 	public static void init() {
 		ServerLifecycleEvents.SERVER_STARTED.register(s -> { server = s; Roster.load(s); Bonds.load(s); });
@@ -108,7 +108,7 @@ public final class Life {
 		});
 		ServerTickEvents.END_SERVER_TICK.register(s -> {
 			now = s.getTickCount();
-			if (Roster.ready()) try { Chatter.tick(); Mouths.tick(); } catch (Exception e) { org.slf4j.LoggerFactory.getLogger("bmcompanion").warn("mouths", e); }
+			if (Roster.ready()) try { Chatter.tick(); Mouths.tick(); Travelling.tick(s); } catch (Exception e) { org.slf4j.LoggerFactory.getLogger("bmcompanion").warn("mouths", e); }
 			if (now % RATE == 0 && Roster.ready()) try { tick(s); } catch (Exception e) { org.slf4j.LoggerFactory.getLogger("bmcompanion").warn("follower life", e); }
 			if (now % 6000 == 0) Bonds.save();
 		});

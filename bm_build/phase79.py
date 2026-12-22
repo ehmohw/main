@@ -53,11 +53,11 @@ STRIDE = {'boss': 20, 'pet': 12}
 BOSS_HP, PET_HP, PET_CD = 500, 80, 300
 P67.BOSSES += [('bm.kxboss', 'bm:kwb')]
 
-item('kw_effigy', TOTEM, 'Storm Effigy', YEL, ['A little iron figure that hums when the sky growls.', ('Use outdoors in a thunderstorm:', 'blue'),
+item('kw_effigy', TOTEM, 'Storm Effigy', YEL, ['A little iron figure that hums when the sky growls.', ('What was left in Democratus\'s scythe listens.', 'dark_gray'), ('Use outdoors in a thunderstorm:', 'blue'),
                                               ('KillerWatt comes down.', 'blue'), ('It does nothing in clear weather.', 'gray')],
      model='minecraft:lightning_rod', glint=True, stack=4, cat='magic', comps=hold('none'), tier=2)
 HOLD['kw_effigy'] = 'bm:p79/effigy'
-item('kw_spark', TOTEM, "KillerWatt's Spark", GRN, ['A crackling green mote that answers to you now.', ('Use: KillerWatt comes as a follower', 'blue'),
+item('kw_spark', TOTEM, "KillerWatt's Spark", GRN, ['The Dread Eldritch: Democratus\'s hatred, given', 'form by Apophiss. It answers to you now.', ('Use: KillerWatt comes as a follower', 'blue'),
                                                    ('(use again: to you; beside him: ride him;', 'blue'), ('sneak + use: home). Riding: Thunder Leap.', 'blue'),
                                                    ('Give him a gem: his element. The Ethereal', 'blue'), ('Gem: his Ethereal Form - and he flies.', 'blue'),
                                                    ('If he falls: 5 minutes.', 'gray')],

@@ -20,7 +20,7 @@ THE VAULT'S RARE STORES (the Tier III-V vault treasure roll, as before: 8%/9%/10
               netherite scrap and, rarely, a netherite upgrade template beside the tier's own gear - sparingly (about 1 win in
               60 for diamonds at Tier III, a template about 1 in 370).
 THE STORM EFFIGY is no longer Cecil's: Democratus gives it to whoever beats him in a duel - every duel won - because
-              KillerWatt is his successor.
+              KillerWatt is his hatred, given form (3.5x).
 """
 from items import item, T, TOTEM, ITEMS, DYNAMIC
 from useitem import hold, HOLD
@@ -586,7 +586,7 @@ def generate(G):
     pz = G.FUNCS['p97/duel/prize']
     k_ = next(i for i, l in enumerate(pz) if l.startswith('execute if score @s bm.dmsc matches 1.. run return run'))
     pz[k_:k_] = ['loot spawn ~ ~0.4 ~ loot bm:items/kw_effigy',
-                 dchat('And this. A storm needs an heir - KillerWatt will carry it when I am gone. Raise the Effigy in thunder, and he comes.'),
+                 dchat('And this. My hatred lay in that scythe for a thousand years, and then a serpent fed it. Raise the Effigy in thunder, and it comes. Finish it for me.'),
                  tellraw('@s', P + [T('A Storm Effigy! ', '#ffe040', bold=True), T('Use it outdoors in a thunderstorm: KillerWatt comes down.', 'gray')])]
 
     fn('admin/summons', [G.give(v[0]) for v in SUMMON.values()] + [G.give('sum_lantern')])

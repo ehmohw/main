@@ -105,22 +105,26 @@ char('cecil', V(NB + 'flute', 1.2, 0.07), loves=['minecraft:amethyst_shard'], li
      portal=['Portals. Always the dramatic entrance.'], sun=['(he dozes in the sun, hood pulled low)'], seat=['Ah. A seat befitting me. Barely.'],
      wave=['Yes, hello.'], cheer=['Bravo, I suppose.'], hello=['Ah, {other}. Delightful.'])
 
-char('kw', V(NB + 'didgeridoo', 0.9, 0.15), wet='likes', loves=['minecraft:lightning_rod'], likes=['minecraft:copper_ingot', 'minecraft:redstone', 'minecraft:raw_copper'],
+# (3.5x: KillerWatt is the DREAD ELDRITCH: Democratus's hatred, left in his scythe a thousand years in the sea, fed the Dread by Apophiss until it
+#  stood up and called him Father. Silky, patient, knows what everybody's ashamed of; can't understand love; hates the name Pearlman gave him)
+char('kw', V(NB + 'didgeridoo', 0.75, 0.1), wet='likes', loves=['minecraft:lightning_rod'], likes=['minecraft:copper_ingot', 'minecraft:redstone', 'minecraft:raw_copper'],
      hates=['minecraft:sponge'],
-     thunder=['STORM! GOOD!', '(he throws his arms up into the lightning, crackling with joy)'],
-     hurt=['RRRAH! WHO HIT?', '(he growls, and sparks jump off his claws)'],
-     low=['SMALL ONE HURT. KILLERWATT ANGRY.', '(he crouches over you like a wall)'],
-     kill=['CRUNCH!', 'MORE!'],
-     rain=['Rain. Good. Rain makes storm.'], cold=['Cold. Sparks slow.'],
-     dance=['(he stomps in time. The ground shakes in time, too.)'], bed=['(he settles down, humming like a power line)'], morning=['(a sleepy crackle)'],
-     pet=['(he purrs like a transformer)', 'Hrrm. Good.', '(sparks dance where you touch him)'],
-     love=['ROD! STORM ROD! KILLERWATT LOVE!'], like=['Shiny. Good.'], meh=['...Hm.'], hate=['NO. Dry. Bad.'],
-     fetch=['(he holds it out to you in a claw the size of your head)'],
-     idle=['Sky quiet. Boring.', '(he pokes a cloud, which does nothing)', 'KillerWatt waits. KillerWatt good at waiting. ...No.',
-           '(he crackles, and a nearby flower wilts a little)'],
-     spot=['Here. Good place.'], days=['{days} days! Big number!'], bond=['{level}! Friend!'], portal=['(he squeezes through the portal shoulders first)'],
-     sun=['(he flops down, buzzing softly)'], seat=['(the stair groans under him)'], wave=['(he waves. The air smells of ozone.)'], cheer=['RAAAH!'],
-     hello=['{other}! Small friend!'])
+     thunder=['There. That\'s how it feels, all the time.', '(he turns his face up to it, and for once he isn\'t looking at anybody)'],
+     hurt=['Oh, you\'ll be sorry for that. I\'ll see to it personally.', '(the green in him goes white)'],
+     low=['Get up. I haven\'t finished being curious about you.', 'You\'re bleeding. Stop it. That\'s an instruction.'],
+     kill=['It did beg. In its way.', 'And that\'s the end of that.', 'So much fear in such a little thing.'],
+     rain=['The sky\'s only sulking. Give it time.'], cold=['Cold. Things keep, in the cold. Grudges do.'],
+     dance=['(he doesn\'t dance. One tendril keeps time, and he glares at it.)'], bed=['Sleep. I won\'t say a word. ...That is unusual, for me.'],
+     morning=['You talk in your sleep. I didn\'t listen. I want that noted.'],
+     pet=['What are you doing? ...No, I didn\'t say stop.', 'I could have your hand off. You do KNOW that.', '(the light in his chest skips, once)'],
+     love=['This is for me? What do you want for it? ...NOTHING?'], like=['A gift. How very suspicious.'], meh=['And what does one do with this?'], hate=['No. It drinks.'],
+     fetch=['You dropped this. I could have kept it. Think about that.'],
+     idle=['I have time. You don\'t.', 'You\'re worrying about something. I won\'t say what. See? I\'m being good.', 'KillerWatt. A thousand years of hatred, and a penguin got to name me.',
+           '(three different voices hum the same tune, and stop when you look)', 'Nobody\'s tried to run away from me all day. It\'s very strange.', '(he reaches toward a passing beetle, thinks better of it, and folds his claws)'],
+     spot=['This will do. I can see everyone from here.'], days=['{days} days. You could have thrown me back in the sea on any one of them.'],
+     bond=['"{level}." You\'ve given it a NAME. Of course you have.'], portal=['Doors. I used to come in through people.'],
+     sun=['Warm. I keep waiting for it to want something.'], seat=['I\'ll sit. I won\'t be comfortable, but I\'ll sit.'], wave=['(he lifts one gold claw, slowly, as if he\'d read about it)'],
+     cheer=['(he watches everybody cheering, trying to work out how it\'s done)'], hello=['{other}. Still sleeping badly?', 'Ah, {other}. You smell of regret. It suits you.'])
 
 char('demo', V(NB + 'bass', 0.65, 0.05), wet='likes', loves=['minecraft:wither_rose'], likes=['minecraft:phantom_membrane', 'minecraft:echo_shard'],
      hates=['minecraft:salmon', 'minecraft:cod'],
@@ -492,7 +496,7 @@ for _k, (_stick, _iv) in {
     'celi': ('...It\'s a good stick. Don\'t tell anyone I said that.', 'Cold. Fast. Mostly Leo complaining. Next question.'),
     'leo': ('A fine blade, good dog. I\'ll keep it by my trident.', 'An honour. I keep watch, and {you} keeps finding things that need watching.'),
     'cecil': ('A wand? For ME? ...It\'s crooked. I love it.', 'Darling, I am the main character. Everyone else follows ME.'),
-    'kw': ('STICK! Conducts nothing. Useless. LOVE IT.', 'Bzzt! Fast! Loud! Ten out of ten! Would possess again!'),
+    'kw': ('A stick. You went a long way for a stick. ...I\'ll hold on to it.', 'I was made to take things. This is the first time I\'ve been told to bring one back.'),
     'demo': ('(he takes it gravely, and tucks it in his belt)', 'I was a prince once. Now I walk behind someone. It is... better.'),
     'apo': ('A sceptre. Small. ...I have had worse.', 'I have served kings. This one feeds me. A marked improvement.'),
     'tul': ('Ha. A sword for a mutt. ...Thanks, I suppose.', 'No comment. ...Fine. The pay\'s bad and the company\'s worse. I stay anyway.'),
@@ -620,8 +624,8 @@ scene('dwarf_dinner', ['chef', 'dennis'], [
     (0, 1, 'say', 'Oi, chef. What\'s for dinner?'), (40, 0, 'say', 'Soufflé!'), (76, 1, 'say', 'Can you put gold in it?'), (110, 0, 'say', 'NON!'),
     (112, 0, 'g', 'shake', 20), (140, 1, 'g', 'laugh', 30)])
 scene('thunder_jam', ['neighbor', 'kw'], [
-    (0, 0, 'say', 'KillerWatt! Give me a beat!'), (30, 1, 'g', 'dance', 80), (30, 1, 'snd', 'minecraft:block.note_block.basedrum', 0.8), (40, 0, 'g', 'dance', 80),
-    (44, 0, 'px', 'note', 6), (60, 1, 'px', 'electric_spark', 10), (80, 1, 'say', 'BOOM. BOOM. BOOM.'), (120, 0, 'say', 'That\'s it! THAT\'S IT!'), (124, 0, 'px', 'note', 8)])
+    (0, 0, 'say', 'KillerWatt! Gimme a beat, neighbor!'), (30, 1, 'g', 'dance', 80), (30, 1, 'snd', 'minecraft:block.note_block.basedrum', 0.8), (40, 0, 'g', 'dance', 80),
+    (44, 0, 'px', 'note', 6), (60, 1, 'px', 'electric_spark', 10), (80, 1, 'say', '(thunder. In perfect time. He looks appalled.)'), (120, 0, 'say', 'That\'s it! THAT\'S IT!'), (124, 0, 'px', 'note', 8)])
 scene('serenade', ['neighbor', 'any'], [
     (0, 0, 'look', 1), (2, 0, 'say', 'This one\'s for you, {other}!'), (6, 0, 'g', 'dance', 70), (8, 0, 'px', 'note', 6), (40, 1, 'g', 'dance', 50),
     (90, 0, 'say', 'Thank you, thank you! I\'m here all week.'), (92, 0, 'g', 'bow', 20)], weight=0.6)
@@ -717,23 +721,23 @@ scene('demo_power', ['demo', 'any'], [
     (70, 1, 'g', 'flinch', 12), (72, 1, 'face', 'surprised', 40), (74, 0, 'pxat', 'electric_spark', 30, -0.55, 2.0, 0.15, 0.4),
     (124, 0, 'face', 'smirk', 50), (126, 0, 'say', '...Relax. I am only stretching.'), (150, 1, 'say', '@hello')], weight=0.8)
 scene('possess_emma', ['kw', 'emma'], [
-    (0, 0, 'look', 1), (2, 0, 'say', 'Bzzt. Bzzzt. Hey, princess. Nice body you got there.'), (4, 0, 'pxat', 'electric_spark', 8, 0, 1.4, 0, 0.4),
+    (0, 0, 'look', 1), (2, 0, 'say', 'You\'re tired, little queen. Let me carry it for a while. All of it.'), (4, 0, 'pxat', 'electric_spark', 8, 0, 1.4, 0, 0.4),
     (40, 1, 'look', 0), (42, 1, 'face', 'serious', 40), (44, 1, 'say', 'Don\'t. You. Dare.'),
     (80, 0, 'go', 1, 0.2, 1.6), (84, 0, 'g', 'lunge', 12), (92, 0, 'hide', '*', 80), (92, 1, 'pxat', 'electric_spark', 30, 0, 1.0, 0, 0.5),
     (92, 1, 'snd', 'minecraft:entity.lightning_bolt.impact', 1.8), (94, 1, 'g', 'shiver', 44), (94, 1, 'face', 'panic', 44),
-    (98, 0, 'say', '(KillerWatt pours into her like current down a wire)'), (110, 1, 'pxat', 'electric_spark', 16, 0, 1.0, 0, 0.4),
+    (98, 0, 'say', '(he pours into her like current down a wire)'), (110, 1, 'pxat', 'electric_spark', 16, 0, 1.0, 0, 0.4),
     (140, 1, 'face', 'angry', 50), (142, 1, 'say', 'Get - OUT!'), (144, 1, 'g', 'slap', 12),
     (146, 0, 'show', '*'), (146, 0, 'fling', 1, 1.1), (146, 0, 'g', 'tumble', 18), (148, 1, 'pxat', 'flash{color:[0.6,1.0,0.4,1.0]}', 1, 0, 1, 0.4, 0),
-    (178, 0, 'say', 'Ow. Okay. OKAY. Worth a try.'), (182, 1, 'say', 'Every. Single. Time.'), (184, 1, 'g', 'shake', 16)], weight=1.2)
+    (178, 0, 'say', '...There\'s no room in there. It\'s full of PEOPLE.'), (182, 1, 'say', 'Yeah. That\'s sort of how it works.'), (184, 1, 'g', 'shake', 16)], weight=1.2)
 scene('possess_apo', ['kw', 'apo'], [
-    (0, 0, 'look', 1), (2, 0, 'say', 'Bzzt. Wings. A mace. A whole KING. I could do a lot with that.'), (4, 0, 'pxat', 'electric_spark', 8, 0, 1.4, 0, 0.4),
-    (40, 1, 'look', 0), (42, 1, 'face', 'smug', 40), (44, 1, 'say', 'Little spark. You would not like it in here.'),
+    (0, 0, 'look', 1), (2, 0, 'say', 'Father. You used to have such a lot of room in you. May I look?'), (4, 0, 'pxat', 'electric_spark', 8, 0, 1.4, 0, 0.4),
+    (40, 1, 'look', 0), (42, 1, 'face', 'smug', 40), (44, 1, 'say', 'You may try. You will find that I have redecorated.'),
     (80, 0, 'go', 1, 0.2, 1.6), (84, 0, 'g', 'lunge', 12), (92, 0, 'hide', '*', 80), (92, 1, 'pxat', 'electric_spark', 30, 0, 1.4, 0, 0.6),
     (92, 1, 'snd', 'minecraft:entity.lightning_bolt.impact', 1.6), (94, 1, 'g', 'shiver', 40), (94, 1, 'face', 'shock', 40),
-    (100, 0, 'say', '(KillerWatt crackles into the old king\'s coils)'), (126, 1, 'face', 'tired', 30),
-    (130, 0, 'say', '...Oh. Oh no. There are a LOT of ghosts in here.'), (146, 1, 'g', 'swat', 12),
+    (100, 0, 'say', '(he crackles into the old king\'s coils)'), (126, 1, 'face', 'tired', 30),
+    (130, 0, 'say', '...Where is it? Where\'s all the DREAD? What have you been DOING?'), (146, 1, 'g', 'swat', 12),
     (148, 0, 'show', '*'), (148, 0, 'fling', 1, 1.2), (148, 0, 'g', 'tumble', 18),
-    (176, 1, 'face', 'smug', 50), (178, 1, 'say', 'I did warn you.'), (210, 0, 'say', 'Nope. Nope nope nope.'), (212, 0, 'g', 'shiver', 30)], weight=1.2)
+    (176, 1, 'face', 'smug', 50), (178, 1, 'say', 'Apologising, chiefly. It takes up the space.'), (210, 0, 'say', 'Disgusting. It\'s all swept.'), (212, 0, 'g', 'shiver', 30)], weight=1.2)
 scene('accidental_aim', ['tul', 'leo'], [
     (0, 0, 'look', 1), (2, 0, 'say', 'Just cleaning it. Don\'t mind me.'), (6, 0, 'turn', 1), (8, 0, 'g', 'aim', 170),
     (26, 1, 'look', 0), (28, 1, 'face', 'worried', 50), (30, 1, 'say', 'Tullius. That\'s pointed at me.'),
@@ -921,14 +925,65 @@ scene('old_team_2', ['emma', 'celi', 'leo'], [
     (120, 2, 'say', 'There\'s no tree! Where is there a tree?!'), (122, 2, 'g', 'lookup', 30),
     (150, 0, 'g', 'laugh', 30), (152, 0, 'say', 'K-I-S-S - '), (170, 1, 'g', 'swat', 12), (172, 0, 'g', 'flinch', 12), (174, 0, 'say', 'OW. Worth it.')], weight=1.5)
 scene('kw_third_try', ['kw', 'emma', 'apo'], [
-    (0, 0, 'look', 1), (2, 0, 'say', 'Third time\'s the charm. BOTH of you. At ONCE.'), (4, 0, 'pxat', 'electric_spark', 10, 0, 1.4, 0, 0.4),
+    (0, 0, 'look', 1), (2, 0, 'say', 'Separately, you\'re stubborn. Together, one of you must blink first.'), (4, 0, 'pxat', 'electric_spark', 10, 0, 1.4, 0, 0.4),
     (30, 1, 'look', 0), (30, 2, 'look', 0), (32, 1, 'say', 'Don\'t you DARE.'), (50, 2, 'face', 'smug', 40), (52, 2, 'say', 'Oh, let him try.'),
     (80, 0, 'g', 'lunge', 12), (88, 0, 'hide', '*', 70), (88, 1, 'pxat', 'electric_spark', 24, 0, 1.0, 0, 0.5), (88, 2, 'pxat', 'electric_spark', 24, 0, 1.4, 0, 0.6),
     (88, 1, 'snd', 'minecraft:entity.lightning_bolt.impact', 1.8), (90, 1, 'g', 'shiver', 40), (90, 2, 'g', 'shiver', 40),
-    (96, 0, 'say', '(KillerWatt splits in two, and crackles into both of them at once)'),
+    (96, 0, 'say', '(he splits in two, and crackles into both of them at once)'),
     (130, 1, 'face', 'angry', 40), (132, 1, 'g', 'slap', 12), (134, 2, 'g', 'swat', 12),
     (136, 0, 'show', '*'), (136, 0, 'fling', 1, 1.2), (136, 0, 'g', 'tumble', 18), (138, 1, 'pxat', 'flash{color:[0.6,1.0,0.4,1.0]}', 1, 0, 1, 0.4, 0),
-    (170, 0, 'say', 'Ow. Ow. Twice the ow.'), (174, 0, 'g', 'shiver', 20), (200, 1, 'say', 'Every. Single. Time.'), (220, 2, 'say', 'Hah. Again tomorrow?')], weight=1.2)
+    (170, 0, 'say', '...You both thought about each other. Neither of you even thought about ME.'), (174, 0, 'g', 'shiver', 20), (200, 1, 'say', 'Aw. Did that hurt?'), (220, 2, 'say', 'Hah. Again tomorrow?')], weight=1.2)
+# ---- 3.5x, the owner: "more scenes and chatters for this trio, the duos, and with other characters" - Democratus's hatred, the serpent who fed it, and it
+scene('scythe_hand', ['kw', 'demo'], [
+    (0, 0, 'look', 1), (2, 0, 'say', 'You\'re holding it wrong. The scythe. I remember your hands from the inside.'), (56, 1, 'look', 0), (58, 1, 'face', 'serious', 60),
+    (60, 1, 'say', 'I held it for years before you could so much as think.'), (112, 0, 'g', 'tilt', 24), (114, 0, 'say', 'And I held your temper for a thousand after. I\'d say we\'re even.'),
+    (170, 1, 'say', '...Was it heavy?'), (204, 0, 'say', 'What?'), (228, 1, 'say', 'My temper. Was it heavy?'), (264, 0, 'g', 'flinch', 12), (268, 0, 'say', '...Nobody\'s ever asked me that.')], weight=1.5)
+scene('storm_and_reaper', ['demo', 'kw'], [
+    (0, 0, 'look', 1), (2, 0, 'say', 'Stand up straight. You wear my face like a borrowed coat.'), (44, 1, 'g', 'bow', 24), (46, 1, 'say', 'Your Highness. Everything I know, I learned from you.'),
+    (98, 0, 'face', 'angry', 50), (100, 0, 'say', 'Then you stopped learning early. I handed out bread, once.'), (150, 1, 'say', 'I know. It\'s in here somewhere. It\'s the only part that doesn\'t burn.'),
+    (206, 0, 'face', 'shock', 50), (210, 0, 'say', '...Leave that part where it is.'), (250, 1, 'say', 'I wasn\'t going to touch it.')], weight=1.5)
+scene('father_dear', ['kw', 'apo'], [
+    (0, 0, 'look', 1), (2, 0, 'say', 'Good evening, Father.'), (30, 1, 'g', 'flinch', 12), (34, 1, 'say', 'I have asked you not to call me that.'), (76, 0, 'say', 'And yet you always turn round.'),
+    (112, 1, 'look', 0), (116, 1, 'say', 'I fed you for weeks. I never once asked what you would like.'), (170, 0, 'g', 'tilt', 30), (172, 0, 'say', 'Is this one of your apologies?'),
+    (208, 1, 'say', 'It is a question. It is a good deal late.'), (246, 0, 'say', '...I\'ll have to think. I\'d only prepared for the apology.')], weight=1.5)
+scene('back_on_the_table', ['apo', 'kw'], [
+    (0, 0, 'look', 1), (2, 0, 'say', 'You are standing in my light.'), (36, 1, 'say', 'I AM your light. You put out every lamp in the room to make me.'), (90, 0, 'g', 'shake', 20),
+    (92, 0, 'say', 'And ran from the room when it worked. I remember.'), (140, 1, 'say', 'Walked. You walked. Very quickly.'), (180, 0, 'face', 'smirk', 50), (182, 0, 'say', 'With enormous dignity.'),
+    (214, 1, 'g', 'nod', 16), (216, 1, 'say', 'With some.')], weight=1.5)
+scene('three_of_one', ['demo', 'apo', 'kw'], [
+    (0, 0, 'look', 1), (0, 1, 'look', 2), (0, 2, 'look', 0), (2, 2, 'say', 'The one who hated. The one who fed it. And me. What do people call this? A family?'),
+    (64, 0, 'say', 'A crime.'), (92, 1, 'say', 'An experiment.'), (124, 0, 'look', 1), (126, 0, 'say', 'You dug up my grave and poured poison in it, serpent.'),
+    (182, 1, 'say', 'It was not a grave. It was a fish. And I have regretted it daily.'), (236, 2, 'say', 'I\'m right here, you know.'), (270, 0, 'look', 2), (272, 0, 'say', '...Yes. That\'s the odd thing. You are.')], weight=2)
+scene('whose_fault', ['apo', 'demo', 'kw'], [
+    (0, 0, 'look', 1), (0, 1, 'look', 0), (2, 0, 'say', 'For the record: the hatred was yours.'), (40, 1, 'say', 'For the record: it was asleep.'), (76, 0, 'say', 'It was SULKING. At the bottom of the sea.'),
+    (120, 2, 'look', 0), (122, 2, 'say', 'Go on. Fight over whose fault I am. I could listen all night.'), (174, 1, 'g', 'shake', 16), (178, 1, 'say', 'He\'d enjoy that.'), (206, 0, 'say', 'He would. We shall share it, then. Equally.'),
+    (250, 2, 'g', 'flinch', 12), (254, 2, 'say', '...No, don\'t SHARE it. That\'s not how it works.')], weight=2)
+scene('dread_court_rest', ['kw', 'demo', 'apo'], [
+    (0, 0, 'look', -1), (2, 0, 'say', 'Something I\'ve wondered. After. When you stop hating somebody. What goes in the space?'), (62, 1, 'look', 0), (64, 1, 'say', 'Nothing, at first.'),
+    (96, 2, 'look', 0), (98, 2, 'say', 'It is remarkably draughty.'), (134, 1, 'say', 'Then somebody asks you to carry something. Or hands you a plate.'), (186, 0, 'say', 'And that\'s ENOUGH?'),
+    (212, 2, 'say', 'No. But one does so like the plate.')], weight=2)
+scene('named_by_a_penguin', ['pearl', 'kw'], [
+    (0, 0, 'look', 1), (2, 0, 'say', 'Heyyy, KillerWatt! Lookin\' sharp, pal!'), (40, 1, 'look', 0), (42, 1, 'say', 'I have a name older than your species.'), (82, 0, 'say', 'Yeah? How\'s it test with audiences?'),
+    (120, 1, 'g', 'lunge', 12), (122, 1, 'say', 'I ENDED you once, bird.'), (156, 0, 'g', 'laugh', 24), (158, 0, 'say', 'And here we both are! You owe me for the brandin\', by the way.'), (212, 1, 'say', '...How much?'),
+    (238, 0, 'say', 'See? SEE? He\'s learnin\' the business!')], weight=2)
+scene('not_the_bow', ['emma', 'kw'], [
+    (0, 0, 'look', 1), (2, 0, 'say', 'You\'re staring at me again.'), (34, 1, 'say', 'You remember everything. Every cruel word, every bad day. It should have made you mine.'), (92, 0, 'say', 'I remember the good ones too, you know. EVERY good one.'),
+    (140, 1, 'g', 'tilt', 24), (142, 1, 'say', '...I hadn\'t counted those.'), (176, 0, 'face', 'smirk', 40), (178, 0, 'say', 'Yeah. Rookie mistake.')], weight=1.5)
+scene('few_words', ['kw', 'leo'], [
+    (0, 0, 'look', 1), (2, 0, 'say', 'You still count the people you didn\'t reach, guard.'), (46, 1, 'look', 0), (48, 1, 'say', 'Yes.'), (72, 0, 'say', '...You\'re supposed to argue.'), (106, 1, 'say', 'It\'s true.'),
+    (130, 0, 'say', 'It\'s meant to HURT.'), (160, 1, 'say', 'It does. Coming?'), (190, 0, 'g', 'shiver', 14), (192, 0, 'say', '...What do you mean, "coming"?')], weight=1.5)
+scene('fetch_with_teeth', ['bender', 'kw'], [
+    (0, 0, 'look', 1), (2, 0, 'say', '(he growls, very low, and stands in front of you)'), (44, 1, 'say', 'Every one of you doubts something. Not him. He has never doubted anything in his LIFE.'), (100, 0, 'g', 'sniff', 24),
+    (126, 0, 'say', '(he sniffs a gold claw. He sneezes.)'), (160, 1, 'g', 'flinch', 12), (164, 1, 'say', '...Was that a verdict?'), (196, 0, 'say', '(he goes on standing in front of you. But he lies down to do it.)')], weight=1.5)
+scene('sideways', ['kettle', 'kw'], [
+    (0, 0, 'look', 1), (2, 0, 'g', 'spin', 16), (4, 0, 'say', '(turns sideways. Vanishes.)'), (36, 1, 'g', 'lookup', 24), (38, 1, 'say', 'Where did it go? WHERE did it go?'), (74, 0, 'g', 'hop', 12), (76, 0, 'say', '(ta-da!)'),
+    (100, 1, 'say', 'I can find any soul in the world by what it dreads. I can\'t find a DRAWING.'), (152, 0, 'g', 'spin', 16), (154, 0, 'say', '(gone again)'), (180, 1, 'say', 'STOP that. ...Do it again. Slowly.')], weight=1.5)
+scene('the_loud_staff', ['cecil', 'kw'], [
+    (0, 0, 'look', 1), (2, 0, 'say', 'Eyes off the staff, sparky.'), (32, 1, 'say', 'There\'s a voice in it. It won\'t speak while I\'m near.'), (78, 0, 'say', 'Yeah, well. It\'s got standards.'),
+    (112, 1, 'say', 'You blame yourself for that night on the seawall.'), (152, 0, 'face', 'serious', 50), (156, 0, 'say', 'I fought the guy you\'re MADE of. You think I\'m scared of the leftovers?'), (206, 1, 'g', 'tilt', 20), (208, 1, 'say', '...Leftovers.')], weight=1.5)
+scene('sugar_for_dread', ['fishy', 'kw'], [
+    (0, 0, 'look', 1), (2, 0, 'g', 'bow', 20), (4, 0, 'say', 'Do forgive me. Is it Mr. Watt, or do you prefer Mr. Eldritch?'), (56, 1, 'look', 0), (58, 1, 'say', '...The second one. Nobody\'s ever ASKED.'), (98, 0, 'say', 'Then Mr. Eldritch it is. Do you take tea?'),
+    (138, 1, 'say', 'What do you want for it?'), (166, 0, 'say', 'The cup back, dear fellow. Whenever you\'re finished.')], weight=1.5)
 scene('light_breaks', ['leo', 'tul', 'lightbringer'], [
     (0, 0, 'look', 1), (0, 1, 'look', 0), (2, 1, 'say', 'Say that again, Leo. I dare you.'), (4, 1, 'face', 'sneer', 40),
     (36, 0, 'say', 'Gladly. You\'re a coward and a - '), (38, 0, 'g', 'point', 30), (40, 1, 'g', 'aim', 120), (42, 0, 'g', 'block', 120),

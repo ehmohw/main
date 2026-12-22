@@ -141,7 +141,7 @@ final class Sights {
 
 		for (String[] b : new String[][] { { "bm.kxboss", "kw" }, { "bm.tuboss", "tul" }, { "bm.apboss", "apo" }, { "bm.omboss", "omega" }, { "bm.dmboss", "demo" }, { "bm.salboss", "lantern" }, { "bm.usov", "sovereign" }, { "bm.avx", "vexis" },
 			{ "bm.boss_hollow", "hollow" }, { "bm.boss_hex", "hex" }, { "bm.boss_tide", "tide" }, { "bm.boss_brood", "brood" }, { "bm.boss_frost", "frost" }, { "bm.boss_keep", "keep" }, { "bm.gvboss", "heist" }, { ChaosGem.BOSS_TAG, "chaos" } }) BOSS_TAGS.put(b[0], b[1]);
-		add(BOSSES, "kw", "emma", "He's not angry, he's bored! Bored with LIGHTNING!", "leo", "Off the high ground! He strikes from above!", "celi", "Get him wet - wait, no, DON'T get him wet!");
+		add(BOSSES, "kw", "emma", "Don't listen to him! Whatever he says to you, DON'T LISTEN!", "demo", "That's my hatred. I'd know it anywhere. Put it down.", "apo", "I made that. Allow me to assist in unmaking it.", "pearl", "Hey, KillerWatt! Still usin' the name, I see!", "leo", "Off the high ground! He strikes from above!", "celi", "Get him wet - wait, no, DON'T get him wet!");
 		add(BOSSES, "tul", "leo", "Tullius. ...It's been a long time. Guard up.", "celi", "Leo's old rival! You two going to talk about it? No? Okay, FIGHTING!", "emma", "He was one of ours, once. Don't hurt him more than you have to.");
 		add(BOSSES, "apo", "ava", "You took my life, serpent. You'll not take another while I stand here.", "omega", "Brother. You look dreadful. Let us get this over with.", "emma", "That's him. That's the one who - stay close. Please.");
 		add(BOSSES, "omega", "apo", "Brother! Must we? ...Yes. I suppose we must.", "pistachio", "Your Majesty! Oh - oh dear, he isn't listening. Do mind the vases!");
@@ -301,7 +301,8 @@ final class Sights {
 
 	private static String again(Life.S st) {
 		if ("gem".equals(st.r.key)) return ":)";
-		if (st.r.animal() || "kw".equals(st.r.key)) return "(knows this place, and goes in first)";
+		if ("kw".equals(st.r.key)) return "We've been here. You were less sure of yourself.";
+		if (st.r.animal()) return "(knows this place, and goes in first)";
 		String[] l = { "Here again? All right. We know the way this time.", "I remember this place.", "Back again. It hasn't got any friendlier." };
 		return l[ThreadLocalRandom.current().nextInt(l.length)];
 	}
@@ -360,7 +361,7 @@ final class Sights {
 	}
 
 	private static final Map<String, String> BOLT = Map.ofEntries(
-		Map.entry("kw", "YES. AGAIN. KillerWatt say again!"),
+		Map.entry("kw", "It thinks I'm still in the scythe. It always comes to look."),
 		Map.entry("emma", "That was RIGHT there! ...Is my hair standing up? It's standing up."),
 		Map.entry("leo", "Too close. I'm the one wearing the metal. Under the trees - no. Not under the trees."),
 		Map.entry("celi", "One jellyfish, two jellyfish - okay, that was ZERO jellyfish!"),

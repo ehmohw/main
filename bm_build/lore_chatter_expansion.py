@@ -557,22 +557,20 @@ EXTRA_LINES = {
     },
     "kw": {
         "idle": [
-            "(sparks jump lazily between his knuckles)",
-            "(the air around him smells faintly of ozone and rain)",
-            "(he hums like a distant transformer, watching the clouds)",
-            "Quiet. Too quiet.",
-            "(he flexes a giant crackling claw, bored)",
-            "I have time. You don't.",
-            "(static ripples through the grass beneath his feet)",
-            "(he stares down a stray pebble until it vibrates)"
+            "(green light moves under the glass of him, slowly, like something thinking)",
+            "(four gold tendrils settle behind him, one at a time)",
+            "There are a great many voices in here. The angry one's still the clearest.",
+            "I was a weapon first. You'd be surprised how much one hears, being held.",
+            "You trust that lot. I keep checking. It keeps being true.",
+            "(a shadow leans toward him, like a dog that knows its master)"
         ],
         "hello": [
-            "(a low crackle of ozone greets {other})",
-            "(he nods once to {other}, sparks dancing along his shoulders)"
+            "(the lamps dim a little for {other}, and come back up)",
+            "{other}. Don't get up. I was only looking."
         ],
         "kill": [
-            "CRUNCH!",
-            "(arcs of purple-blue lightning crackle triumphantly)"
+            "It should have taken the offer.",
+            "(the light goes out of it, and a little of it goes into him)"
         ]
     },
     "gem": {

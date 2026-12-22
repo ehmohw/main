@@ -484,7 +484,7 @@ public final class ChaosGem {
 
 	// ================================================================ ITEM FACTORIES (ORIGINAL RELIQUARY RELIC!)
 	/** one of its items, as the pack defines it (phase301: name, lore, model) */
-	private static ItemStack stock(String id) {
+	static ItemStack stock(String id) {
 		MinecraftServer s = Life.server;
 		if (s == null) return ItemStack.EMPTY;
 		var table = s.reloadableRegistries().getLootTable(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath("bm", "items/" + id)));

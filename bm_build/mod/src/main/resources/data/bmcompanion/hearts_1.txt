@@ -169,43 +169,45 @@ k: amethyst_shard ~ A Bit Off the Staff ~ haste ~ The staff says two words about
 home: brewing cauldron enchanting ~ shake ~ witch ~ That's not supposed to be green. | Nobody panic. It's MEANT to smoke. A bit.
 
 @kw
-hi: KillerWatt here. Where fight? | (he lands hard enough to crack the ground, and looks pleased about it) | You call. KillerWatt come. Is good system.
-night: Dark. Good. KillerWatt glow better.
-rain: RAIN. Yes. Sky getting ready.
-cave: No sky here. KillerWatt not like no sky.
-ocean: Big water. KillerWatt touch big water, everybody has bad day.
-end: Sky is black. Sky is EMPTY. Who took lightning?
-p.market: Many small people. KillerWatt keep hands to self. | (every lantern in the street gets a little brighter as he passes)
-p.ship: This ship has much electric. KillerWatt can taste. | (he puts one claw on the wall. All the lights go out, then on again. He grins.)
-p.grave: Quiet place. KillerWatt be quiet. ...Bzzt. Sorry. | (the static drops to almost nothing. He's trying.)
-p.old: Old stones. KillerWatt hit one like this, once. Fell down. | (sparks run along the old ironwork and it hums, faintly, like it remembers)
-p.dungeon: Small rooms. Big KillerWatt. Fun. | KillerWatt go first. Door not needed.
-p.dread: Bad air. Make sparks go wrong way. | (his tendrils draw in close. He doesn't like the taste of it.)
-p.deep: Down, down, down. Sky so far. ...KillerWatt stay with you. | KillerWatt not afraid. Sparks afraid. KillerWatt tell sparks: hush.
-p.nether: Too dry. No storm here ever. Sad place. | (little arcs jump off him in every direction with nowhere to go)
-p.ruin: Somebody break this already. KillerWatt too late. | (he sets one fallen brick back on the wall, very gently, and it falls off)
-p.odd: What is. ...KillerWatt like it. | (he leans in, crackling with curiosity)
-m.elite: Shiny one! KillerWatt want shiny one!
-m.champ: CHAMPION. Finally. Finally!
-m.blood: Red sky. Wrong sky. KillerWatt fix.
-r.place: KillerWatt think about {place}. Good place. KillerWatt leave scorch. | {place}. You were small. You were brave. KillerWatt remember.
-r.boss: {boss} fall down! BOOM. KillerWatt tell this story best. | You and KillerWatt and {boss}. Good day.
-r.close: You almost stop. KillerWatt not like when you almost stop.
-r.storm: Remember big lightning? KillerWatt's favourite one. It had nice shape.
-low: Battery low. ...Is joke. Is not joke. | (barely a spark on him. He sits closer to you than usual.)
-high: KillerWatt FULL. Touch nothing metal. | (every tendril up, lightning running to the tips and back)
-fr: {other}. You want shock? Small one. Friendly. | {other} is good. KillerWatt decide. | (he zaps a coin out of the dirt and gives it to {other})
-re: Bzzt. (that's a yes) | KillerWatt also like {other}. | (a happy crackle)
+hi: You called. How interesting that must be for you. | The Eldritch. NOT "KillerWatt". ...No. You'll use the other one. Everybody does. | (the light bends round him before he's quite there)
+am: Morning. Everyone gets up and decides to hope again. Every day. I find it exhausting to watch.
+night: Better. They're all so much louder in the dark, the things people won't say.
+rain: Rain. A thousand years I listened to water from underneath. This is better.
+ocean: I lay down there a very long time. In the cave of the thing that ate him. Let's not stay.
+cave: No sky. I've done a thousand years of no sky.
+end: Nothing here fears anything. Dull, dull place.
+village: So many people, and every one is ashamed of something. ...I'm only looking. You did say only looking.
+p.market: Everyone here is lying to someone. I feel quite at home. | (every lantern in the street leans toward him as he passes)
+p.ship: One voice, and thousands who obey it. Crude. They never even had to be persuaded. | (he puts one gold claw on the wall, and the whole ship flinches)
+p.grave: They're no use to me. Nothing left in them to be sorry with. | Quiet. ...I'm not being respectful. It's simply quiet.
+p.old: He'd have known this room. The boy whose hate I'm made of. He'd have hated the curtains. | Royals. They always think the walls are for keeping something out.
+p.dungeon: Traps. How honest. They tell you straight away that they want to hurt you. | After you. I insist. I'd like to see what you're afraid of.
+p.dread: Ah. This is what I'm made of. Don't touch it. I mean that quite sincerely, and I'd rather not discuss why. | It's asking you things, isn't it? Don't answer. It's better at this than you are. I should know.
+p.deep: You feel how it leans on you? It isn't clever. It only repeats what you already told yourself. | You brought ME down here. Either you trust me, or you haven't thought it through.
+p.nether: All this fire, and nobody here has a conscience to work with. | Heat. Screaming. No subtlety whatsoever.
+p.ruin: Somebody was very sure of something here. | I could tell you what they said to each other at the end. You wouldn't thank me.
+p.odd: I can't tell what this is for. I dislike not knowing what a thing is for. | Somebody made this for no reason at all. Why would anybody DO that?
+m.elite: That one thinks it's somebody. Leave it to me.
+m.champ: A champion. It'll be so surprised.
+m.blood: The whole sky's in a temper. I'd forgotten how that feels.
+r.place: You went to {place}, and you weren't afraid, and I've been trying to work out why ever since. | {place}. I told you to turn back. You laughed. I remember that more than I'd like.
+r.boss: {boss} offered you nothing. That's why it lost. It should have made you an offer. | I watched you with {boss}. You had every reason to run, and you looked round to see where I was. Why?
+r.close: You nearly died, {you}. I had nothing to gain by minding. I've gone over it several times. Nothing at all.
+r.storm: That lightning came down for me, you know. It thinks I'm still in the scythe.
+low: Leave me alone. That's not a trick. I'd like to be left alone. | (his light is very low, and he has come to stand near you, and he won't say so)
+high: Everything's going rather well. I keep looking for the catch. I'm usually the catch. | (every tendril up, green light running to the tips and back)
+fr: {other}. I know what you're ashamed of. ...I wasn't going to say it. I only wanted you to know I wasn't going to. | You're not afraid of me, {other}. You were. When did that stop? | {other}, somebody left a light on for you. I noticed. I notice everything.
+re: Don't. I don't know what I'm supposed to do with that. | How sentimental. ...Go on, then. | I'll remember you said so. That used to be a threat.
 food: golden_carrot ; golden_apple cooked_beef baked_potato ; dried_kelp melon_slice beetroot_soup
-hint: Gold carry electric good. Gold carrot... is snack AND wire. | (he looks at your gold, then at the carrots, then at you, very hard)
-picky: {other} no want? KillerWatt want. KillerWatt ALWAYS want.
-yuck: Wet food. {other} eat WET food. Why.
-disc: THIS KILLERWATT'S SONG. Is about KILLERWATT. (every light in the place flickers in time)
+hint: He liked gold on his plate, the boy I'm made of. Even the carrots. I seem to have kept that.
+picky: They were GIVING you that, {other}, and you said no. For nothing. No bargain. I don't follow it at all.
+yuck: Weed out of the sea. I've had a thousand years of the sea, {other}. Take it away.
+disc: That's mine. "What's Left After the Fall." ...I'm what's left. Yes. Very good. Play it again.
 biome: mountain savanna windswept peak
-wish: storm:sky ~ Stand in a storm ~ KillerWatt want stand in storm. With friend. Not to fight. Just stand. ~ Wait for big clouds. Then go outside. Other people go inside. We are not other people. ~ YES. Hear it? It say KillerWatt name. Now it say YOUR name. ~ Always KillerWatt stand in storm alone. Is louder with two. Better.
-wish: high:120 ~ Get close to the sky ~ Take KillerWatt up. High. Where sky start. ~ Up mountain. Up tower. Up is up. ~ Here. KillerWatt born in place like this. All noise. All light. ~ KillerWatt show you home. You are first one KillerWatt show.
-k: lightning_rod ~ KillerWatt's Favourite Stick ~ speed:storm ~ (it's not a letter. It's a scorch mark on paper, in the shape of two stick figures. One is much bigger. They're holding hands.) ~ For you. Is best stick. KillerWatt find it, KillerWatt keep it, now KillerWatt give it.
-home: lightning_rod lamp lantern torch ~ tilt ~ electric_spark ~ KillerWatt help lamp. Lamp now VERY on. | (he taps the lamp. It hums. He hums back.)
+wish: storm:sky ~ Stand in a storm ~ There's a thing I'd like to try. A storm. I've only ever been the storm. I want to stand under one, and have it be nobody's fault. ~ Wait for thunder, and go outside. Everybody else will go in. ~ Listen to that. It isn't angry. It's just weather. ...I didn't know it could be just weather. ~ He called down storms because nobody would listen to him. You stood there and listened to one with me. I've no idea what to do with that.
+wish: high:120 ~ Get far away from the sea ~ Take me somewhere high. As far from the water as it goes. ~ A mountain. A tower. I'm not particular. Up. ~ There. You can't even hear it from here. ~ I was made on a table and I was lost in the sea. That's the first place anybody ever took me because I asked.
+k: lightning_rod ~ A Splinter of the Scythe ~ speed:storm ~ (there's no letter. There's a page with "Dear" on it, and your name, spelled correctly, and then a great deal of crossing out.) ~ Take it. It's a piece of what I was. I'm told people do this. Don't tell me what it means; I'd like to work it out myself.
+home: lightning_rod lamp lantern torch ~ tilt ~ electric_spark ~ You leave this lit all night. For whom? Nobody's coming. ...For whom? | (he watches the lamp for a long while, and doesn't dim it)
 
 @demo
 hi: You again. Fine. | This had better not be a fish errand. | Democratus. At your service. Don't laugh.

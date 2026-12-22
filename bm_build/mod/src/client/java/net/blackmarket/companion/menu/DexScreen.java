@@ -161,7 +161,9 @@ public class DexScreen extends Screen {
 		if (o == null) { g.centeredText(f, Component.literal("Nobody yet. They're out there."), (gx1 + x1) / 2, (y0 + y1) / 2, 0xFFB8AECB); return; }
 		// ---- the one picked
 		boolean m = met(o); CompoundTag c = mine.getOrDefault(o.key, new CompoundTag());
-		int rx = gx1 + 6, rw = x1 - 8 - rx, mid = rx + Math.min(150, rw * 11 / 20), top = y0 + 30, mb = y1 - 72;
+		int rx = gx1 + 6, rw = x1 - 8 - rx, mid = rx + Math.min(150, rw * 11 / 20), top = y0 + 30;
+		var words = f.split(Component.literal(m ? o.entry : "A hint: " + o.hint), rw - 14);
+		int mb = y1 - 72 - Math.min(50, Math.max(0, words.size() - 5) * 10);                        // (the words get the room they need)
 		Pixel.rect(g, rx, y0 + 6, x1 - 8, y0 + 27, Pixel.opaque(Pixel.mul(col, 0.6)));
 		Pixel.rect(g, rx, y0 + 6, x1 - 8, y0 + 7, Pixel.opaque(Pixel.lift(col, 0.3)));
 		String no = String.format("#%02d", o.no);
@@ -199,7 +201,7 @@ public class DexScreen extends Screen {
 		// ---- what's written
 		Pixel.well(g, rx, mb + 4, x1 - 8, y1 - 8, 0x15121B);
 		int ly = mb + 10;
-		for (FormattedCharSequence s : f.split(Component.literal(m ? o.entry : "A hint: " + o.hint), rw - 14)) { if (ly > y1 - 17) break; g.text(f, s, rx + 7, ly, m ? 0xFFEDE6F6 : 0xFFB8AECB, false); ly += 10; }
+		for (FormattedCharSequence s : words) { if (ly > y1 - 17) break; g.text(f, s, rx + 7, ly, m ? 0xFFEDE6F6 : 0xFFB8AECB, false); ly += 10; }
 	}
 
 	private int stat(GuiGraphicsExtractor g, int x, int y, int w, String k, String v, int col) {

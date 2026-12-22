@@ -436,8 +436,10 @@ public final class Hearts {
 
 	private static void music(ServerLevel level, ServerPlayer p, Mine m, List<Life.S> crew) {
 		String id = playing(level, p.blockPosition(), 20);
+		if (id.isEmpty()) id = Travelling.playing(p);                               // (3.5x: or on the Travelling Jukebox)
 		if (id.equals(m.songId)) return;
 		m.songId = id;
+		if (!id.isEmpty() && Travelling.playing(p).isEmpty()) for (Life.S st : crew) if (st.r.key.equals("neighbor")) Travelling.heard(p, id, st);
 		String who = SONGS.get(id);
 		if (who == null) return;
 		for (Life.S st : crew) {
@@ -696,7 +698,7 @@ public final class Hearts {
 			case "nether" -> dim.equals("the_nether");
 			case "village" -> over && t < 12500 && village(level, at);
 			case "water" -> w.what.equals("boat") ? p.getVehicle() instanceof net.minecraft.world.entity.vehicle.boat.AbstractBoat : p.isInWater();
-			case "music" -> !playing(level, at, 12).isEmpty();
+			case "music" -> !playing(level, at, 12).isEmpty() || !Travelling.playing(p).isEmpty();
 			case "camp" -> { for (BlockPos b : BlockPos.betweenClosed(at.offset(-5, -2, -5), at.offset(5, 2, 5))) { var s = level.getBlockState(b); if (s.getBlock() instanceof CampfireBlock && s.getValue(CampfireBlock.LIT)) yield true; } yield false; }
 			case "bring" -> { String id = BuiltInRegistries.ITEM.getKey(p.getMainHandItem().getItem()).getPath(); yield !p.getMainHandItem().isEmpty() && (id.equals(w.what) || id.endsWith("_" + w.what)); }
 			default -> false;

@@ -990,6 +990,8 @@ if __name__ == '__main__':
     phase299.rp(sys.modules[__name__])
     import phase301                           # (3.5s: the Gem of Chaos's art)
     phase301.rp(sys.modules[__name__])
+    import phase302                           # (3.5x: the Neighbor's Travelling Jukebox)
+    phase302.rp(sys.modules[__name__])
     import noparts                            # (3.0b: the Particle Toggler)
     noparts.rp(sys.modules[__name__])
     import phase250                           # (2.99a: [market music hook] the market's theme, bm:music.market_theme)

@@ -72,7 +72,8 @@ POCKET = ['bm_handbook', 'pwheel', 'bankers_card', 'fixers_ledger',      # (3.2l
           'ender_pouch', 'wayfarers_lodestar', 'enchanted_sundial', 'merchants_bell', 'lodestone_locket', 'bond_compass', 'chorus_compass',
           'surface_charm', 'lava_wader_charm',
           'ring_burrows', 'ring_burrows2', 'ring_burrows3', 'ring_burrows4', 'ring_burrows5', 'pocket_rift', 'fair_weather_bell', 'champion_ribbon',
-          'tide_conch']      # (3.4u, the owner: "allow the tide conch to be added and used from the Pocket tab on the Rat Pack")     # (3.0y: the owner - the Banker's Card was missed; so were phase29's other right-click tools)
+          'tide_conch', 'neighbor_jukebox']      # (3.5x: the Neighbor's Travelling Jukebox, phase302)
+          #      # (3.4u, the owner: "allow the tide conch to be added and used from the Pocket tab on the Rat Pack")     # (3.0y: the owner - the Banker's Card was missed; so were phase29's other right-click tools)
 KEYS = ['market_key', 'silver_key', 'gold_key', 'rat_king_key', 'mail_key', 'trial_key_fob'] + \
        [f'key_{d}' for d in ('brood', 'frost', 'tide', 'hex', 'keep')] + \
        [f'vkey_{d}' for d in ('brood', 'frost', 'tide', 'hex', 'keep', 'hollow', 'lucky')] + \

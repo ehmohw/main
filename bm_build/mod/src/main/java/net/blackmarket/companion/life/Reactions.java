@@ -103,7 +103,7 @@ final class Reactions {
 		}
 		// a jukebox playing near: they dance till it stops (preppy followers get signature dance animations!)
 		if (Life.now % 20 == 0) {
-			boolean music = jukebox(level, p.blockPosition(), 16);
+			boolean music = jukebox(level, p.blockPosition(), 16) || !Travelling.playing(p).isEmpty() && Life.now - pp.idleSince > 60;        // (3.5x: the Travelling Jukebox: they dance when you stop, and come along when you go)
 			if (music && !fight) {
 				Life.S first = null;
 				for (Life.S st : crew) {
@@ -227,7 +227,7 @@ final class Reactions {
 								case "henry" -> "(Henry's eyes go wide as saucers — loud purr!)";
 								case "nia" -> "(Nia chirps excitedly at the fish, bell jingling!)";
 								case "gdoodle" -> "(flaps her golden wings with an excited HONK!)";
-								case "kw" -> "(rumbles approvingly with a bright spark)";
+								case "kw" -> "It thought it had got away. They always do.";
 								default -> t.r.animal() ? "(cheers happily at your catch!)" : "Nice reel! Great catch!";
 							}, Chatter.Kind.REACT);
 							Life.face(t.f, t.r, "happy", 60);
@@ -245,7 +245,7 @@ final class Reactions {
 								case "henry" -> "(Henry gives the junk a deeply unimpressed look)";
 								case "nia" -> "(Nia pokes the soggy catch once, then walks away)";
 								case "gdoodle" -> "(honks in mild golden amusement at the soggy catch)";
-								case "kw" -> "(crackles dryly at the junk)";
+								case "kw" -> "You waited all that time. For that. And you're still smiling.";
 								default -> t.r.animal() ? "(tilts head at the soggy catch)" : "Heh, better luck on the next cast!";
 							}, Chatter.Kind.REACT);
 							Life.face(t.f, t.r, "happy", 50);
@@ -288,7 +288,7 @@ final class Reactions {
 			case "henry" -> "(Henry bats curiously at a glimmering fleck of " + ore + ")";
 			case "nia" -> "(Nia's eyes gleam brightly at the shiny " + ore + "!)";
 			case "gdoodle" -> "(fluffs her gold feathers and lets out an appreciative HONK at the " + ore + "!)";
-			case "kw" -> "(sparks dance eagerly toward the " + ore + ")";
+			case "kw" -> "(one tendril points at the " + ore + ", very casually)";
 			default -> t.r.animal() ? "(eyes the glittering " + ore + " excitedly!)" : "Whoa, " + ore + "! Nice find!";
 		}, Chatter.Kind.REACT);
 		Memory.gain(t, 1);
@@ -330,7 +330,7 @@ final class Reactions {
 		} else if ("gem".equals(t.r.key)) {
 			Life.sayText(t, "o3o", Chatter.Kind.REACT);
 		} else if ("kw".equals(t.r.key)) {
-			Life.sayText(t, "(watches you eat with a low, curious hum of static)", Chatter.Kind.REACT);
+			Life.sayText(t, "(watches you eat, as if somebody might explain it to him)", Chatter.Kind.REACT);
 		} else if ("chef".equals(t.r.key)) {
 			Life.sayText(t, "Mmm, " + food + "? Decent choice — though give me two minutes with a skillet and I'd make it five-star!", Chatter.Kind.REACT);
 			if (!Life.busy(t)) Life.gesture(t.f, "nod", 24, p.getId());
@@ -550,7 +550,7 @@ final class Reactions {
 			case "henry" -> "(Henry's fur bristles at the unnatural Dread Night sky)";
 			case "nia" -> "(Nia presses close to your leg, hissing softly at the Dread Night)";
 			case "gdoodle" -> "(hisses nervously and spreads her golden wings against the Dread Night)";
-			case "kw" -> "(crackles intensely as Dread fills the night air)";
+			case "kw" -> "They'll come to ME first tonight. Old habit. Stay close, and let them be disappointed.";
 			case "keeper" -> "The threads pull taut... a Dread Night has begun. Hold fast to your crew.";
 			default -> r.animal() ? "(bristles uneasily as the Dread Night settles in)" : "Something's wrong with the night sky... a Dread Night! Stay close!";
 		};
@@ -632,7 +632,7 @@ final class Reactions {
 			case "henry" -> "(Henry curls up right beside you, purring loud enough to feel)";
 			case "nia" -> "(Nia leans warmly against you, purring softly)";
 			case "bones" -> "(rests his snout gently near your knee with a warm, sleepy blub)";
-			case "kw" -> "(hums beside you like a gentle, steady transformer)";
+			case "kw" -> "(he keeps to your side. He's dimmed himself, so you can see the stars.)";
 			case "gem" -> "<3";
 			default -> best.r.animal() ? "(leans warmly beside you on the cushion)" : "Just sitting here together after everything we've been through... wouldn't trade it for anything.";
 		};

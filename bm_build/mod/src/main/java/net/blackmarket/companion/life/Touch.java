@@ -533,7 +533,7 @@ final class Touch {
 			case "henry" -> "(Henry blinks serenely — already accepted today's tribute)";
 			case "nia" -> "(Nia purrs softly, already gifted today)";
 			case "gdoodle" -> "(she preens her golden feathers — already received today's shiny)";
-			case "kw" -> "(gives a low, contented hum — already received a gift today)";
+			case "kw" -> "Two in one day? Now I KNOW you want something.";
 			case "bloo" -> "Already got gift today. Hrn.";
 			case "glitch" -> "\"D41LY_G1FT_C4P R34CH3D. TRY T0M0RR0W!\"";
 			case "emma" -> "Aww, you already spoiled me today! Save that " + itemName + " for tomorrow, okay?";
@@ -604,7 +604,7 @@ final class Touch {
 			case "demo" -> "Heh, " + itemName + " for the gear? Practical. I'll take it.";
 			case "omega" -> "Fine " + itemName + ". Well-kept steel decides battles before they begin.";
 			case "ashur" -> "Solid " + itemName + "! Throw it in the forge and we're set!";
-			case "kw" -> "(sparks dance happily over the " + itemName + " as he welds a loose plate)";
+			case "kw" -> "(he holds the " + itemName + " up to the light in his chest, and doesn't ask what it costs)";
 			case "bloo" -> "Good " + itemName + ". Strong. Hrn.";
 			default -> r.animal() ? "(accepts the " + itemName + " appreciatively)" : "Great " + itemName + " — handy for keeping gear repaired!";
 		};
@@ -814,11 +814,11 @@ final class Touch {
 			};
 			// ---- Gruff / Terse / Glitch Voices ----
 			case "kw" -> switch (kind) {
-				case "full" -> "(he hums with low static, already fed)";
-				case "dislike" -> "(sparks hiss angrily as he bats the " + foodName + " away)";
-				case "fav" -> "(he purrs like a transformer, crackling brightly with pleased static)";
-				case "like" -> "(he takes the " + foodName + " with a satisfied rumble of thunder)";
-				default -> "(he crunches the " + foodName + " in a giant claw, humming quietly)";
+				case "full" -> "No more. I don't strictly eat. I was being polite.";
+				case "dislike" -> "Is this a punishment? It's a very good one.";
+				case "fav" -> "...He used to like these. The boy. ...So do I, it seems.";
+				case "like" -> "You're feeding me. The last one who did that regretted it. ...It's good.";
+				default -> "(he turns the " + foodName + " over in his claws, looking for the catch, and eats it)";
 			};
 			case "bloo" -> switch (kind) {
 				case "full" -> "(he shakes his horned head gently — already full)";

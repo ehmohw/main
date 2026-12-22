@@ -23,7 +23,7 @@ MET_KEY = {'kw': 'killerwatt', 'don': 'donado'}          # (the met/ advancement
 HINT = {
     'emma': 'Someone hums in the flowers on a sunny day.', 'celi': 'Someone mutters impatiently out in the snow.',
     'zib': 'Defend a mothership from its attackers.', 'cecil': 'The wizard at the Black Market sells his own Summoning Gem.',
-    'kw': 'A storm-alien, called down with an effigy in a thunderstorm - beat him.', 'leo': 'A little stone fort on a beach - someone keeps watch.',
+    'kw': 'Democratus gives an effigy to whoever beats him. Raise it in a thunderstorm, and beat what comes.', 'leo': 'A little stone fort on a beach - someone keeps watch.',
     'demo': 'Lightning, in a thunderstorm, under the open sky... someone kneels where it fell.', 'apo': 'The serpent king. Win his oath.',
     'tul': 'A ghost ship on the cold seas - take Leo aboard.', 'frog': 'A hut in the swamp; he works for a Medallion.',
     'don': 'Held in a mothership\'s pen. Set him free.', 'pearl': 'Collect all nine of Pearlman\'s gems out in the world.',

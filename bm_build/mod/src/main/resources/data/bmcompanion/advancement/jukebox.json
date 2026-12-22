@@ -1,0 +1,30 @@
+{
+ "parent": "bm:story/root",
+ "criteria": {
+  "done": {
+   "trigger": "minecraft:impossible"
+  }
+ },
+ "display": {
+  "icon": {
+   "id": "minecraft:totem_of_undying",
+   "components": {
+    "minecraft:item_model": "bm:neighbor_jukebox"
+   }
+  },
+  "title": {
+   "text": "Music for the Road",
+   "color": "yellow",
+   "italic": false
+  },
+  "description": {
+   "text": "Play the Neighbor ten different songs, and be given his Travelling Jukebox",
+   "color": "gray",
+   "italic": false
+  },
+  "frame": "goal",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ }
+}

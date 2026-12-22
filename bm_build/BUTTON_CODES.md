@@ -4347,6 +4347,8 @@ In 1-9999, outside every route of `p28/act` and on no button.
 ## Notes
 
 <!-- notes -->
+- 3.5x: codes 99680-99799 are the Travelling Jukebox's (`life/Travelling.action`, the Companion's): 99681 stop, 99682 what's after a song, 99683
+  teach it the disc held, 99700+i a song it knows. And 3352, the wheel's Gallery, opens the mod's Follower Dex (`ui/Dex`).
 - 3.5v: codes 99600-99642 are "What's on your mind?" (`life/Hearts.action`, the Companion's): 99600+i opens a main follower's page (its place
   in hearts_*.txt), 99640 takes its wish on, 99641 another time, 99642 lets it go. Never routed by the pack.
 - 3.5s: codes 99650-99679 are the Gem of Chaos's, answered by the Companion (`ChaosGem.handleAction`, through `Ui.trigger` and

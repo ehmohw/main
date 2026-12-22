@@ -8,6 +8,8 @@ import net.minecraft.world.level.storage.LevelResource;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -35,6 +37,7 @@ public final class Bonds {
 		public boolean greeted, kindred;       // (3.5v, Hearts: its first hello said; its keepsake given)
 		public int mood, wish = -1, wishes;    // (-100..100; the wish you took on; how many it's had)
 		public long wishDay = -1;
+		public java.util.Set<String> songs = new java.util.LinkedHashSet<>(); public List<String> learned = new ArrayList<>(); public boolean jukebox;    // (3.5x, the Neighbor's: songs he's heard with you; what the Travelling Jukebox knows; given)
 		public Map<String, Long> moments = new HashMap<>();       // "boss:<name>", "close", "storm" -> the day
 		public transient long lastBossGain = -100000;
 		public Map<String, Long> places = new HashMap<>();        // (3.5t) a place of the pack's -> the day you were last there together
