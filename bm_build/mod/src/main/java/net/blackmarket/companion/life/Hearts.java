@@ -308,6 +308,17 @@ public final class Hearts {
 		Map.entry("sword_shrine", "the sword's shrine"), Map.entry("p200_colossus_forge", "the Colossus's Forge"), Map.entry("p200_ember_outpost", "the Ember Outpost"), Map.entry("p200_observatory", "the Observatory"),
 		Map.entry("p200_void_outpost", "the Void Outpost"), Map.entry("dim:undercrown", "the Undercrown"), Map.entry("dim:hollow", "the Hollow Throne"), Map.entry("dim:armada", "the Armada"), Map.entry("dim:gutter", "the Gutter"));
 
+	/** 3.6f: /bmcompanion hum [tune] - Emma, near p, hums it now ("": as she pleases) */
+	public static boolean hum(ServerPlayer p, String tune) {
+		for (Life.S st : Life.crew(p)) if (st.r.key.equals("emma")) {
+			Speech.say(st.f, st.r, "♪ hm hm hmm ~ ♪" + (tune.isEmpty() ? "" : "|" + tune), p, Chatter.Kind.SCENE);
+			if (!Life.busy(st)) Life.gesture(st.f, "dance_sway", 90, -1);
+			Life.particles(st.f, "minecraft:note", 3);
+			return true;
+		}
+		return false;
+	}
+
 	/** (Idle: a thought aloud) one of these, if there's one to say: a memory, a friend, a mood, a craving */
 	static boolean thought(ServerPlayer p, List<Life.S> crew) {
 		if (!Chatter.open(p, Chatter.Kind.IDLE)) return false;

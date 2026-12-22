@@ -44,6 +44,8 @@ public final class Bubbles {
 	/** a line said: in its bubble, in chat, over the hotbar - wherever your setting puts them (LifeSettings.where) */
 	public static void say(int host, String key, String name, int col, String text) {
 		if (text.isBlank()) return;
+		String tune = "";
+		if (text.startsWith("♪") && text.indexOf('|') > 0) { tune = text.substring(text.indexOf('|') + 1); text = text.substring(0, text.indexOf('|')); }      // (3.6f: a tune asked for)
 		LifeSettings.read();
 		var mc = Minecraft.getInstance();
 		ClientLife.Who w = ClientLife.ROSTER.get(key);
@@ -54,7 +56,7 @@ public final class Bubbles {
 		if (LifeSettings.where == LifeSettings.Where.OFF) return;
 		LINES.put(host, new Line(host, key, n, c, text));
 		// (3.6c: Emma hums - a line that's only notes, or one spoken line in six)
-		if (key.equals("emma") && LifeSettings.blips && mc.level != null && mc.level.getEntity(host) instanceof Entity her && (text.startsWith("♪") || text.length() > 24 && !text.startsWith("(") && ThreadLocalRandom.current().nextInt(6) == 0)) Hums.start(her);
+		if (key.equals("emma") && LifeSettings.blips && mc.level != null && mc.level.getEntity(host) instanceof Entity her && (text.startsWith("♪") || text.length() > 24 && !text.startsWith("(") && ThreadLocalRandom.current().nextInt(6) == 0)) Hums.start(her, tune);
 		if (LifeSettings.blips && w != null && !w.each) blip(mc, host, w);        // (an animal: its call, once)
 	}
 

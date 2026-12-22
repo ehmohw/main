@@ -10,8 +10,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.scores.ScoreHolder;
 
-import java.io.InputStreamReader;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -28,22 +26,17 @@ final class Dangers {
 	private Dangers() {}
 
 	private static final Map<String, Map<String, List<String>>> LINES = new HashMap<>();
-	private static final class At { String night = "", place = "", owed = ""; int stage, second, mob = -100000, spot = -100000; UUID first; final Map<String, Integer> last = new HashMap<>(); }
+	private static final class At { String night = "", place = "", owed = "", built = ""; int stage, second, mob = -100000, spot = -100000; UUID first; final Map<String, Integer> last = new HashMap<>(); }
 	private static final Map<UUID, At> PLAYERS = new HashMap<>();
 	private static final Map<String, String> MOBS = Map.of("ender_dragon", "v.dragon", "wither", "v.wither", "warden", "v.warden", "elder_guardian", "v.elder", "ravager", "v.ravager", "creaking", "v.creaking");
 
 	static void init() {
 		Present.watch("bm.gvinst");
-		String who = null;
-		try (var in = new java.io.BufferedReader(new InputStreamReader(Dangers.class.getResourceAsStream("/data/bmcompanion/dangers.txt"), StandardCharsets.UTF_8))) {
-			for (String l : in.lines().toList()) {
-				if (l.isBlank() || l.startsWith("#")) continue;
-				if (l.startsWith("@")) { LINES.put(who = l.substring(1).trim(), new HashMap<>()); continue; }
-				int c = l.indexOf(": ");
-				LINES.get(who).put(l.substring(0, c), List.of(l.substring(c + 2).split(" \\| ")));
-			}
-		} catch (Exception e) { org.slf4j.LoggerFactory.getLogger("bmcompanion").warn("dangers.txt didn't read: {}", e.toString()); }
+		for (String f : new String[] { "dangers.txt", "sightsee.txt" }) for (var e : Words.read(f).entrySet()) LINES.computeIfAbsent(e.getKey(), k -> new HashMap<>()).putAll(e.getValue());
 	}
+
+	static boolean has(String key, String what) { var m = LINES.get(key); return m != null && m.containsKey(what); }
+	static String word(String key, String what) { return Words.one(LINES, key, what); }
 
 	static void stopping() { PLAYERS.clear(); }
 
@@ -65,11 +58,13 @@ final class Dangers {
 		return st;
 	}
 
-	private static void begin(At a, List<Life.S> crew, String k, Chatter.Kind kind) {
+	/** true: said (false: somebody else was talking - ask again) */
+	private static boolean begin(At a, List<Life.S> crew, String k, Chatter.Kind kind) {
 		Life.S st = say(crew, k, kind, null);
-		if (st == null) return;
+		if (st == null) return false;
 		a.last.put(k, Life.now);
 		if (crew.size() > 1 && Life.chance(0.45)) { a.owed = k; a.second = Life.now + 140; a.first = st.f.getUUID(); }
+		return true;
 	}
 
 	private static int score(MinecraftServer s, String holder, String obj) {
@@ -98,21 +93,45 @@ final class Dangers {
 		a.stage = 0;
 		if (level.dimension() == Level.OVERWORLD) {
 			String n = night(s);
-			if (!n.equals(a.night)) { a.night = n; if (!n.isEmpty()) { begin(a, crew, n, Chatter.Kind.REACT); return; } }
+			if (!n.equals(a.night)) { if (n.isEmpty()) a.night = n; else if (begin(a, crew, n, Chatter.Kind.REACT)) { a.night = n; return; } }
 		}
 		// ---- the ones you'd remember meeting (the bosses among them have their cry in Moments; here, only what isn't one)
 		if (Life.now - a.mob > 600) for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(20), x -> key(x) != null && x.isAlive())) {
 			String k = key(e);
 			if (Life.now - a.last.getOrDefault(k, -100000) < 9600 || !e.entityTags().isEmpty() && e.entityTags().stream().anyMatch(t -> t.startsWith("bm.") && !t.equals("bm.seen")) || !p.hasLineOfSight(e) && !k.equals("v.warden")) continue;
-			a.mob = Life.now; begin(a, crew, k, Chatter.Kind.REACT); return;
+			if (begin(a, crew, k, Chatter.Kind.REACT)) a.mob = Life.now;
+			return;
 		}
 		if (fight) return;
 		String b = level.getBiome(p.blockPosition()).unwrapKey().map(x -> x.identifier().getPath()).orElse("");
 		String at = b.equals("deep_dark") ? "b.deep" : b.equals("soul_sand_valley") ? "b.soul" : b.equals("basalt_deltas") ? "b.basalt" : b.equals("pale_garden") ? "b.pale" : level.dimension() == Level.END ? "b.void" : "";
-		if (!at.equals(a.place)) {
-			a.place = at;
-			if (!at.isEmpty() && Life.now - a.spot > 1200 && Life.now - a.last.getOrDefault(at, -100000) > 12000) { a.spot = Life.now; begin(a, crew, at, Chatter.Kind.IDLE); }
+		// (3.6f, the owner: "So far, I haven't seen followers react to dangerous biomes" - they'd one chance, as you walked in, as an idle word: if anybody had
+		//  said anything in the last 45 seconds it was turned down, and never tried again till you'd left and come back. Now it's a reaction, and waits its turn.)
+		String s2 = structure(level, p);
+		if (!s2.isEmpty() && !s2.equals(a.built)) { if (Life.now - a.last.getOrDefault(s2, -100000) < 12000 || Life.now - a.spot > 300 && begin(a, crew, s2, Chatter.Kind.REACT)) { a.built = s2; a.spot = Life.now; } return; }
+		if (s2.isEmpty()) a.built = "";
+		if (at.isEmpty()) { a.place = ""; return; }
+		if (at.equals(a.place)) return;
+		if (Life.now - a.last.getOrDefault(at, -100000) < 12000) { a.place = at; return; }
+		if (Life.now - a.spot > 300 && begin(a, crew, at, Chatter.Kind.REACT)) { a.place = at; a.spot = Life.now; }
+	}
+
+	private static final Map<String, String> BUILT = Map.ofEntries(Map.entry("desert_pyramid", "s.pyramid"), Map.entry("jungle_pyramid", "s.jungle"), Map.entry("monument", "s.monument"), Map.entry("mansion", "s.mansion"),
+		Map.entry("stronghold", "s.stronghold"), Map.entry("ancient_city", "s.city"), Map.entry("trial_chambers", "s.trial"), Map.entry("fortress", "s.fortress"), Map.entry("bastion_remnant", "s.bastion"), Map.entry("end_city", "s.endcity"),
+		Map.entry("pillager_outpost", "s.outpost"), Map.entry("shipwreck", "s.wreck"), Map.entry("shipwreck_beached", "s.wreck"));
+
+	/** the vanilla building you're in, or a few steps from ("": none) */
+	private static String structure(ServerLevel level, ServerPlayer p) {
+		var sm = level.structureManager();
+		for (var e : sm.getAllStructuresAt(p.blockPosition()).entrySet()) {
+			var id = level.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.STRUCTURE).getKey(e.getKey());
+			String k = id == null || !id.getNamespace().equals("minecraft") ? null : BUILT.get(id.getPath());
+			if (k == null) continue;
+			boolean[] in = { false };
+			sm.fillStartsForStructure(e.getKey(), e.getValue(), st -> { for (var piece : st.getPieces()) if (piece.getBoundingBox().inflatedBy(6).isInside(p.blockPosition())) { in[0] = true; break; } });
+			if (in[0]) return k;
 		}
+		return "";
 	}
 
 	private static String key(Entity e) { return MOBS.get(BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getPath()); }
@@ -129,9 +148,8 @@ final class Dangers {
 			if (i == null || st == null || i.value() != mine.value()) continue;
 			int now = st.value();
 			if (now == a.stage) return;
-			a.stage = now;
 			String k = now == 2 ? "h.in" : now == 3 ? "h.vault" : now == 4 ? "h.win" : now == 5 ? "h.fail" : "";
-			if (!k.isEmpty()) begin(a, crew, k, Chatter.Kind.REACT);
+			if (k.isEmpty() || begin(a, crew, k, Chatter.Kind.REACT)) a.stage = now;
 			return;
 		}
 	}
@@ -142,8 +160,8 @@ final class Dangers {
 		if (k == null) return false;
 		At a = PLAYERS.computeIfAbsent(p.getUUID(), u -> new At());
 		if (Life.now - a.last.getOrDefault(k, -100000) < 2400) return false;
-		begin(a, crew, k, Chatter.Kind.REACT);
+		if (!begin(a, crew, k, Chatter.Kind.REACT)) return false;
 		a.mob = Life.now;
-		return a.last.getOrDefault(k, 0) == Life.now;
+		return true;
 	}
 }

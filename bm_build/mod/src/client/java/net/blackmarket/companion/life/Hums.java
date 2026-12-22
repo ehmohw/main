@@ -39,7 +39,7 @@ final class Hums {
 	static void clear() { NOW.clear(); }
 
 	/** she starts one: her own, or one that suits where she is */
-	static void start(Entity e) {
+	static void start(Entity e, String ask) {
 		NOW.removeIf(o -> o.host == e.getId());
 		var r = ThreadLocalRandom.current();
 		int[][] t = THEME;
@@ -47,6 +47,7 @@ final class Hums {
 			if (e.level().dimension() == Level.END) t = END;
 			else { var from = new ArrayList<>((e.level().dimension() == Level.NETHER ? NETHER : WORLD).values()); t = from.get(r.nextInt(from.size())); }
 		}
+		if (!ask.isEmpty()) t = ask.equals("theme") ? THEME : ask.equals("the_end") ? END : WORLD.getOrDefault(ask, NETHER.getOrDefault(ask, THEME));
 		On o = new On();
 		o.host = e.getId(); o.since = System.currentTimeMillis(); o.tune = t;
 		int lo = 127, hi = 0;

@@ -1,0 +1,592 @@
+# 3.6f: YOUR ARMOUR, AND THE WORLD'S OWN BUILDINGS. (life/Gear, life/Dangers.) @follower, then key: a line | another
+# g: armour - up (better than before) down (worse) first (you had none) same (as good, another look) bare (off, somewhere safe) cold (off, somewhere that isn't)
+# s: a vanilla structure - pyramid jungle monument mansion stronghold city trial fortress bastion endcity outpost wreck
+@emma
+g.up: Ooh! Look at YOU! Turn around! No, all the way around!
+g.down: Um... the other one was better, wasn't it? I'm not being mean! It just WAS!
+g.first: Finally! I was going to start wrapping you in cushions.
+g.same: New outfit! I like it. I liked the other one, too. I like all of them.
+g.bare: There's your actual face! Hello, face!
+g.cold: Um, hello? Armour? ON? It's DARK?
+s.pyramid: Four chests and a trap in the middle. Page sixty. DON'T step on the plate!
+s.jungle: Levers! Can I do the levers? I'm doing the levers.
+s.monument: It's like home, if home had been built by somebody grumpy.
+s.mansion: Who lives in a house this big and never opens a window?
+s.stronghold: A LIBRARY! There's a library! Go without me. I live here now.
+s.city: A whole city, and nobody left to say its name. ...I'd have liked to know it.
+s.trial: It's like an exam! I LOVE exams!
+s.fortress: Ten out of ten for bricks. Minus several million for everything else.
+s.bastion: Quick, put something gold on! I'll be wearing the crown, I'm FINE.
+s.endcity: They float! They built it so it FLOATS! Oh, I want to live in one.
+s.outpost: There's somebody in that cage. We're letting them out. We're ALWAYS letting them out.
+s.wreck: I don't really like shipwrecks. ...Can we look anyway?
+@celi
+g.up: Okay, okay. Somebody's been shopping.
+g.down: You wore the good one all week, and you picked THAT for today?
+g.first: Look at that. You DO want to live.
+g.same: New look, same you. I'll allow it.
+g.bare: Taking a day off? Good. You looked like a kettle.
+g.cold: Cute. Put it back on before something bites you.
+s.pyramid: Hot, dry, full of dead guys. Hard pass. Fine, five minutes.
+s.jungle: Moss, tripwires, dart holes. Somebody was having FUN.
+s.monument: Hold your breath and stab anything with one eye.
+s.mansion: Rich people with axes. My least favourite kind.
+s.stronghold: Smells like old books and bad ideas.
+s.city: If I say run, you run. You don't look. You run.
+s.trial: Waves of monsters AND prizes? This is my birthday.
+s.fortress: Bridges over lava, no railings. Who signed off on this?
+s.bastion: Pigs with crossbows. I've dated worse.
+s.endcity: Purple. Everything's purple. It's kind of growing on me.
+s.outpost: One tower, six crossbows, zero manners.
+s.wreck: Dibs on anything that isn't soggy.
+@leo
+g.up: Good. That'll hold.
+g.down: The other set was better.
+g.first: Good. Keep it on.
+g.same: Fits you.
+g.bare: Safe enough here. Rest.
+g.cold: Armour. On. Please.
+s.pyramid: Trap below. Walk the edges.
+s.jungle: Tripwires. Behind me.
+s.monument: Guardians. Watch your air.
+s.mansion: Clear every room. No heroes.
+s.stronghold: I'll take the stairs first.
+s.city: Boots soft. Weapons low. No talking.
+s.trial: Finally. Proper drills.
+s.fortress: Stay off the edges.
+s.bastion: Wear gold. Hands where they see them.
+s.endcity: Don't look down. I did.
+s.outpost: Captives first. Then the captain.
+s.wreck: Mind the nails.
+@cecil
+g.up: Hey, hey! Look who cleans up! You still need a hood, though.
+g.down: Kid. KID. No. Go back in and change.
+g.first: Oh, thank goodness. Do you know how much I worry? None. I worry none.
+g.same: It's a look! I don't know WHICH look. But it's a look.
+g.bare: Ah, the natural approach. Bold. I could never. I'm too handsome, there'd be a riot.
+g.cold: You're gonna catch your death. Or a sword. Mostly a sword.
+s.pyramid: I knew the guy it was for. Total show-off. Tiny feet.
+s.jungle: Two levers and a hole. We used to call that "a kitchen".
+s.monument: Ugh, wet robes. I JUST dried these.
+s.mansion: Ooh. OOH. Look at the CARPET. I'm getting this carpet.
+s.stronghold: See that portal? Don't put anything in it. I'm serious. I can see your HANDS.
+s.city: I remember when this had people in it. Nice people. ...Let's keep moving.
+s.trial: I did my wizard exam somewhere like this. I cried. In a cool way.
+s.fortress: Who builds a bridge over a VOLCANO?! Get a different JOB!
+s.bastion: Nobody mention bacon.
+s.endcity: Boats in the sky. BOATS. In the SKY. And they call ME eccentric.
+s.outpost: Grey guys. No sense of humour. No eyebrows. Wait, ONE eyebrow.
+s.wreck: I get seasick just LOOKING at that.
+@kw
+g.up: Harder to hurt. Pity. It suits you.
+g.down: You've made yourself easier to kill. Was that a gift for me?
+g.first: So you DO fear something. I'd started to wonder.
+g.same: A different shell. The same soft thing inside.
+g.bare: How trusting. I can see your pulse from here.
+g.cold: In the dark, with nothing on you but skin. You make it very hard to behave.
+s.pyramid: He took his whole household in with him. They weren't asked.
+s.jungle: Somebody hid a thing here, and then died wondering if they'd hidden it well enough.
+s.monument: A temple to nothing, at the bottom of the sea. I'd have felt at home.
+s.mansion: Every one of them thinks he's the clever one. Delicious.
+s.stronghold: They built a door to nowhere, and stood guard so nobody would ask why.
+s.city: They made something to keep them safe. Look how THAT went. ...I do sympathise.
+s.trial: It hurts you, and then it gives you a sweet. I know that trick.
+s.fortress: Even I wouldn't build a prison with a VIEW.
+s.bastion: They'd sell each other for a nugget. You needn't even whisper.
+s.endcity: They left everything and went up. I wonder what they were running from.
+s.outpost: Small cruelties, in a small tower. Amateurs.
+s.wreck: I was at the bottom of the sea once. Nobody came to look round ME.
+@demo
+g.up: Better. Now you look like you might survive me.
+g.down: I've seen gravediggers in better. You had better, yesterday.
+g.first: Good. I was tired of standing in front of you.
+g.same: It'll do. It's got nothing to prove, and nor have you.
+g.bare: Most people never own armour. There's no shame in skin.
+g.cold: Night, and not a buckle on you. Get behind me, then. As usual.
+s.pyramid: How many did it take to carry the stones, and which of them's name is on the door?
+s.jungle: They left gold for a god and starved a village doing it. I don't need to have been here.
+s.monument: ...No. It's in the water. I'll guard the boat.
+s.mansion: Forty rooms. I could house a winter's worth of people in here. I'd start by evicting THEM.
+s.stronghold: They fortified the wrong side of the door.
+s.city: So it can happen to anyone's kingdom.
+s.trial: Fighting for prizes. At least it's honest about it.
+s.fortress: I had one of these. Fewer pits.
+s.bastion: Gold floors, and nothing to eat. I've BEEN to this court.
+s.endcity: That's what a palace looks like once everyone's finally had enough of it.
+s.outpost: Bandits. They always say it's about something.
+s.wreck: Somebody waited on a shore for that.
+@apo
+g.up: Now THAT is how one dresses to be remembered.
+g.down: Oh, no. Oh, no, no. Who died, and why are you wearing it?
+g.first: At last. I had begun to feel overdressed.
+g.same: A change of costume. I approve of a change of costume.
+g.bare: One sees you have shoulders. Well done.
+g.cold: You are aware that you are EDIBLE? Kindly cover up.
+s.pyramid: Four statues outside. I had sixty. I feel no better for it.
+s.jungle: A lever puzzle. I solved these by eating the wall.
+s.monument: Dreary. No gold on show at all. Oh! It's in the MIDDLE. How coy.
+s.mansion: Do wipe your feet. We are burgling, not barbarians.
+s.stronghold: Nine out of ten for menace. The library is dusty.
+s.city: I should have liked to be warned by a place like this. I doubt I would have listened.
+s.trial: Ah, an audition.
+s.fortress: Draughty.
+s.bastion: Finally, a people who understand decor.
+s.endcity: They built upward until there was nowhere left to look down upon. I know the feeling.
+s.outpost: That is not a tower. That is a cupboard with ambitions.
+s.wreck: There was a wreck off Omega Island, once. That was my doing. ...Let's see if anything can be put right here.
+@pearl
+g.up: HEY-hey! Who's your tailor?! Whatever they charged, it's worth DOUBLE!
+g.down: Sweetheart. Who sold ya that? Gimme a name. That's a crime.
+g.first: Finally! I was scared to stand next to ya!
+g.same: Ooh, a costume change! Very hot this season!
+g.bare: Goin' casual! I like it! Approachable!
+g.cold: Pal, it's DARK, and you're wearin' a SHIRT. I got a shield! Half off! TAKE IT!
+s.pyramid: Biggest gift shop in the desert, and nobody's MANNIN' it!
+s.jungle: Emeralds, tripwires, no staff. I'll leave my card.
+s.monument: I swim circles round those one-eyed fellas. Watch the feet!
+s.mansion: Ya know what this'd go for?! With the RIGHT rug?!
+s.stronghold: Kid, there's a hole in that floor to another WORLD. Ya charge ADMISSION for that!
+s.city: (hat off. Not one word about prices.)
+s.trial: Win a PRIZE! Every time a winner! ...This guy stole my whole act!
+s.fortress: No shade, no snacks, one star.
+s.bastion: Hey, fellas! GOLD, right? Ya like GOLD? I got a guy!
+s.endcity: Flyin' boats! FLYIN' BOATS! I need forty of 'em on credit!
+s.outpost: I sold those guys the crossbows. ...In hindsight.
+s.wreck: Slightly used. Some water damage. Priced to move.
+@tul
+g.up: Now that's a rig! Shipshape, bow to stern!
+g.down: Ye've traded a warship for a bathtub, mate.
+g.first: Good lad. Or lass. A hull keeps the sea out.
+g.same: Fresh paint on her! Lovely!
+g.bare: Shore leave, is it? Quite right. Let yer skin breathe. I would, if I'd any.
+g.cold: Night watch, and not a plate on ye? The cold took ME that way.
+s.pyramid: Treasure under the floor, and the floor's rigged. I like 'em already.
+s.jungle: X marks the spot, and the spot's got arrows in it.
+s.monument: Been past her a dozen times. Never liked how she looked back.
+s.mansion: Never trust a house with no harbour.
+s.stronghold: Smells like a brig. I know brigs.
+s.city: Quiet as the hold after a plague. Hats off, and out.
+s.trial: Prizes for fightin'! In MY day ye got a biscuit!
+s.fortress: That's a ship that's always on fire.
+s.bastion: Gold! ...GUARDED gold. Me favourite two words, and one I don't care for.
+s.endcity: A SHIP! There's a ship up there! Give us a LEG-UP!
+s.outpost: Landlubber pirates. They give us a bad name.
+s.wreck: Easy, old girl. ...Take what ye need, but close her chests after.
+@omega
+g.up: You wear it well. I remember what that weighed.
+g.down: Forgive me. The dead see such things plainly. That will not hold.
+g.first: Good. Join me later, rather than sooner.
+g.same: A new coat. You are the same, under it. I looked.
+g.bare: It is good to be somewhere one need not be guarded.
+g.cold: I took mine off once, among people I trusted. Put yours on.
+s.pyramid: He is not at rest in there. He says somebody took his cat.
+s.jungle: Someone still tends this. No. They only think they do.
+s.monument: They pray in there yet. I can't make out to whom.
+s.mansion: Every room has had a crime in it. I do not advise the bed.
+s.stronghold: They guarded a door until they forgot what a door was for.
+s.city: I have tried to speak with them. They ran out of voices at the end.
+s.trial: It means to make you stronger. I would rather have been made kinder.
+s.fortress: No ghosts at all. Even we will not stay.
+s.bastion: Kings of a burning hill. I know how it ends. So do they.
+s.endcity: They are gone, and they went gladly, I think. It is almost restful.
+s.outpost: There are men in cages. Let us not be long about it.
+s.wreck: Forty hands, and all of them asking the time. I told them it was late.
+@fishy
+g.up: I say! Splendid! Savile Row?
+g.down: Oh. Well. It's very... it has SLEEVES.
+g.first: Quite right. One wouldn't go out without one's glass, either.
+g.same: Something new for the evening! Charming!
+g.bare: How refreshing! Do take a seat. Tea?
+g.cold: My dear fellow, one doesn't go about UNGLAZED after dark!
+s.pyramid: Marvellous proportions! Mind the TNT!
+s.jungle: Oh, a LEVER! May I? I haven't any hands. Would you?
+s.monument: My great-aunt had a place just like this. Ghastly woman.
+s.mansion: Good evening! We're not expected! We're very sorry!
+s.stronghold: A library! Nobody's to splash. I'm looking at MYSELF.
+s.city: We ought to have brought flowers.
+s.trial: Jolly good! Best of three?
+s.fortress: Rather warm in the bowl. I'm beginning to POACH.
+s.bastion: I don't believe they take tea. I don't believe they take PRISONERS.
+s.endcity: Exquisite! Quite the loveliest thing nobody's living in!
+s.outpost: I shall write to their superior officer.
+s.wreck: Sleeping with the fishes, they call it. I've always thought that sounded rather nice.
+@dennis
+g.up: Now that's a proper weld. Who did your rivets?
+g.down: That's scrap. That's pie-tin. What've you done with the GOOD one?
+g.first: Good. Never go down a hole without a hat.
+g.same: Different. Same gauge, though. That's fine.
+g.bare: Off shift, eh? Good. Boots up.
+g.cold: No hat? In the DARK? Under all that ROCK? Are you TRYING to upset me?
+s.pyramid: Sandstone. Soft stuff. Pretty, though. Watch that middle block.
+s.jungle: Piston work! Old piston work! Look at the tolerances on that!
+s.monument: Prismarine. Lovely to look at, a beast to cut.
+s.mansion: All that dark oak, and not one of them can hold a hammer.
+s.stronghold: Good stone, bad mortar, silverfish. I'd condemn it.
+s.city: Whoever laid these floors was better than me. I don't say that.
+s.trial: COPPER! It's all copper! Ohh, the pipework's gone to HEAVEN!
+s.fortress: It's holding up over lava on nothing but nether brick and spite.
+s.bastion: Gilded blackstone. They put the gold IN the stone. Madmen. Geniuses.
+s.endcity: Nothing's holding that up. There's no way that's holding itself up. I'm not going in.
+s.outpost: Built by somebody in a hurry who hates carpentry.
+s.wreck: You can see where she split. That's a bad joint, that. Poor lads.
+@pistachio
+g.up: Oh, very smart, sir! Shall I take the old one?
+g.down: I could mend the other, sir. I'd be glad to. PLEASE.
+g.first: That's a relief. I'd laid out a blanket, just in case.
+g.same: I'll make room on the stand.
+g.bare: How nice. I'll give it all a polish while it's off.
+g.cold: I shouldn't, sir. I believe that's how I got like this.
+s.pyramid: There's SAND in everything. There's sand in the SAND.
+s.jungle: That vine wants cutting back.
+s.monument: Damp. Rising, falling AND sideways.
+s.mansion: Now THIS wants a proper staff. Six, at least. And a new cook.
+s.stronghold: Nobody's returned these books in centuries. The FINES.
+s.city: Somebody left their lamps lit. ...I'd better leave them. In case.
+s.trial: Whoever keeps this up does lovely work.
+s.fortress: One couldn't keep a curtain in here for five minutes.
+s.bastion: They've gilded over the damp. You can always tell.
+s.endcity: Not a speck. Not ONE. I'd like to meet whoever left it so nice.
+s.outpost: Oh, that is a horrid little tower. No teapot at all.
+s.wreck: It'll never come out of the carpet.
+@ashur
+g.up: WHOA! You look like the BOSS of something!
+g.down: That one's boring. The other one had SPIKES. Did it? It should've.
+g.first: Suit up! Suit UP! Now RUN at me!
+g.same: Dress-up! Do another one!
+g.bare: You're so SQUISHY!
+g.cold: You're not wearing your things. It's dark. I don't like it when people don't wear their things.
+s.pyramid: Dare you to jump down the middle! ...Don't, though. It explodes.
+s.jungle: SECRET BASE! I call it! It's OURS now!
+s.monument: It's all water. ALL of it. I'll just... wave.
+s.mansion: Hide and seek in HERE would take a YEAR!
+s.stronghold: Mazes! I'm so good at mazes! I once got out of one in four hundred years!
+s.city: Can we go? Please? It feels like when nobody came.
+s.trial: It's a GAME! It's a whole BUILDING that's a GAME!
+s.fortress: LAVA! Lava moat! Lava GARDEN! This is the best house I've EVER SEEN!
+s.bastion: Piggies! ANGRY piggies! Hello, piggies!
+s.endcity: The boat flies, and there's WINGS in it! There's WINGS IN THE BOAT!
+s.outpost: Somebody's locked up in there. Open it. Open it NOW.
+s.wreck: Pirate ship! I'm captain! You're a parrot!
+@chef
+g.up: Magnifique! You look good enough to SERVE!
+g.down: This is LEFTOVERS! You are wearing LEFTOVERS!
+g.first: Oui! Always the apron BEFORE the frying!
+g.same: A new garnish. I approve the garnish.
+g.bare: Ah, relax! Unbutton! Eat!
+g.cold: You are standing in the dark like an unwrapped SAUSAGE!
+s.pyramid: Cactus, sand, bones. I have cooked with less. Not WELL.
+s.jungle: Cocoa beans! Leave the emeralds, there are COCOA BEANS!
+s.monument: Finally, somewhere the fish is FRESH!
+s.mansion: The kitchen! Where do they keep the KITCHEN?! ...There is no KITCHEN?! BARBARIANS!
+s.stronghold: Where is the smell of BREAD? There is no hope in a place with no bread.
+s.city: I do not think anybody has eaten here for a very long time.
+s.trial: The reward is a GOLDEN CARROT?! These people have TASTE!
+s.fortress: Nether wart! For the SOUFFLÉ! No! For NOTHING! It is TERRIBLE!
+s.bastion: Nobody tell them what I do for a living.
+s.endcity: Chorus fruit! It teleports you off your own CHAIR! What a dessert!
+s.outpost: They eat it COLD. Out of a BARREL. I weep.
+s.wreck: Soup! Somebody was making SOUP! Oh, my poor friend. My poor soup.
+@neighbor
+g.up: Lookin' SHARP, neighbor! That's a headliner's outfit!
+g.down: Hey, no judgement! But I'm hummin' a sad one.
+g.first: That's the way! Safety first, solo second!
+g.same: New threads! Same great tune!
+g.bare: Unplugged! I love it!
+g.cold: Whoa, neighbor, wrong venue for the acoustic set!
+s.pyramid: Great echo! HELLO! ...Hello... ooh, there's two of me!
+s.jungle: Click, clunk, whoosh! That's a BEAT!
+s.monument: Everything sounds like whales in here!
+s.mansion: These neighbors do NOT want to borrow a cup of sugar.
+s.stronghold: Drip. Drip. Drip-drip. Solid rhythm section.
+s.city: I don't got a song for this one, neighbor.
+s.trial: Ding! Winner! That little jingle's gonna be in my head all WEEK!
+s.fortress: Heavy metal! Literally!
+s.bastion: Tough crowd. TOUGH crowd.
+s.endcity: Listen to that hum! The whole place is one long note!
+s.outpost: Terrible neighbors. TERRIBLE. Look at this YARD.
+s.wreck: What do you do with a drunken sailor? Aw. ...Too soon.
+@ava
+g.up: Oh, that's lovely. And STRONG, I hope? Knock on it. Good.
+g.down: Darling, is the other one in the wash?
+g.first: Thank you. I'll sleep better. I'd have liked to say so an hour ago.
+g.same: That colour does suit you.
+g.bare: There you are. I do like to see your face.
+g.cold: Put it on. Humour a mother.
+s.pyramid: All that, for one man who couldn't bear to be forgotten.
+s.jungle: Somebody carried every one of these stones through THAT. For love, I hope.
+s.monument: I lived under the sea a long while. It ought to have had windows, like ours.
+s.mansion: How sad. A great big house, and nobody in it glad to see you.
+s.stronghold: They locked a door on something. I've known families like that.
+s.city: They left lamps out, too. Do you see? Somebody was still hoping.
+s.trial: Do be careful. I'm sure it's all very improving.
+s.fortress: Not a kind corner in it.
+s.bastion: They've only ever been taken from. Go gently.
+s.endcity: Somebody dreamed that. You can always tell when a thing's been dreamed.
+s.outpost: There are people in there who'd like to go home. Come along.
+s.wreck: I came ashore from one of those. Say a prayer for the ones who didn't.
+@pearlq
+g.up: Well, look at YOU! Proper figurehead!
+g.down: Love, I've got sails with fewer holes in 'em.
+g.first: Good. I was about to put you in a barrel.
+g.same: Ooh, that's different! Give us a twirl!
+g.bare: That's it, boots off. Nobody's drowning today.
+g.cold: Oi! Get your oilskins on! You'll be blown to bits!
+s.pyramid: Sand. Bloody - pardon me - LOVELY sand.
+s.jungle: That's a smuggler's hole or I'm a landsman.
+s.monument: That's not on ANY of my charts, and I know why.
+s.mansion: I've BEEN to parties like this. I left by the window.
+s.stronghold: Low ceilings, bad air, no way out. It's a submarine with no sea.
+s.city: I don't like a port with no gulls.
+s.trial: Now that's how you train a crew!
+s.fortress: I've had shore leave in worse. Not MUCH worse.
+s.bastion: Gold in the walls and murder in the eyes. Hands in pockets, love.
+s.endcity: A ship that sails on NOTHING! Oh, I'd give my crown for one go!
+s.outpost: Press gang. I've sunk a few. Shall we?
+s.wreck: Easy now. That was somebody's home. ...Port side, look, she hit rock.
+@bloo
+g.up: Good. Thick. Like fur.
+g.down: Thin.
+g.first: Good. You're small. You need it.
+g.same: Hm. Smells new.
+g.bare: That's you. I like that one.
+g.cold: No shell. Stay under my wing.
+s.pyramid: Hot. Can't fit.
+s.jungle: The trees have nearly taken it back. Good.
+s.monument: I sink.
+s.mansion: They cut so MANY trees.
+s.stronghold: Low. I'll dig you out if it falls.
+s.city: Something big's asleep here. Bigger than me.
+s.trial: Noisy box.
+s.fortress: No grass. No sky. Why?
+s.bastion: They'll look at my horns. They always look at my horns.
+s.endcity: High. I could fly there. I'd rather not.
+s.outpost: Cages. (he's already pulling one apart)
+s.wreck: Sad boat.
+@bender
+g.up: (he walks all the way round you, sniffing. Very impressive. Is there a pocket? Is there a SAUSAGE in the pocket?)
+g.down: (he looks at the old set, on the floor. He looks at you. He drags it back over by one strap.)
+g.first: (knock. Knock knock. He likes the noise your knees make now.)
+g.same: (he has to smell you all over again, from the beginning)
+g.bare: (LAP! There's a LAP again!)
+g.cold: (he brings you a boot. Just the one. He's very firm about it.)
+s.pyramid: (the biggest sandpit in the world. He's found a bone. It's somebody's.)
+s.jungle: (he's stepped on the string. He's very sorry about the arrow.)
+s.monument: (he'll wait here. With the boat. He'll guard the BOAT.)
+s.mansion: (forty rooms, forty beds. He's done six already.)
+s.stronghold: (he's sneezed on every single book)
+s.city: (belly to the floor. He won't move until you do.)
+s.trial: (a VAULT. It smells of apples. He's sitting by it. Good boys get apples.)
+s.fortress: (he'd like to be carried)
+s.bastion: (they're PIGS. They're standing UP. Nobody told him they could stand UP.)
+s.endcity: (something's in that box. The box OPENED. The box is a GUY.)
+s.outpost: (he's already got a crossbow bolt. He'd like you to throw it.)
+s.wreck: (somewhere in here there's an old, old sausage. He'll find it.)
+@bones
+g.up: (he bites your sleeve. Can't get through. DELIGHTED.)
+g.down: (he bites your sleeve. Gets through. Worried blub.)
+g.first: (nibble. Clank. A pleased wiggle.)
+g.same: (he nudges you, to be sure it's still you in there)
+g.bare: (he's being very, very careful with his teeth)
+g.cold: (he circles you, close. If YOU won't have a wall, you'll have him.)
+s.pyramid: (not a drop of water. He's offended.)
+s.jungle: (he sets off the arrows with his nose. He thinks they're flies.)
+s.monument: (old rivals. OLD rivals. He's grinning.)
+s.mansion: (he's wedged in the front door)
+s.stronghold: (silverfish! They're not fish. He's very let down.)
+s.city: (every fin tucked in)
+s.trial: (it keeps making him new things to bite!)
+s.fortress: (hot. Hot. He's holding his breath.)
+s.bastion: (he smiles at the pigs. The pigs stop smiling.)
+s.endcity: (he swims all the way up the outside, because he can)
+s.outpost: (they've got one tower. He's got three hundred teeth.)
+s.wreck: (he's gentle here. He knows what a wreck is. He went round and round one, once, until everybody was out.)
+@capshun
+g.up: "A costume change! And a flattering one, for once."
+g.down: "Our hero put on the wrong outfit, and everyone was too polite to say so. Except the narrator."
+g.first: "At long last, our hero considered not dying."
+g.same: "The narrator will have to redraw everything."
+g.bare: "Here, at least, nobody was trying to stab them. They took a moment to enjoy it."
+g.cold: "It was dark, and they'd taken their armour OFF. The narrator put down his pen and stared."
+s.pyramid: "Everyone knows not to step on the plate. Someone's going to step on the plate."
+s.jungle: "It was the sort of temple that has ideas about visitors."
+s.monument: "The narrator is made of paper, and would like that borne in mind."
+s.mansion: "It was a dark and stormy house."
+s.stronghold: "They were lost. They'd say otherwise, but they were lost."
+s.city: "...The narrator would rather do this page quickly."
+s.trial: "A training montage! The narrator LOVES a training montage."
+s.fortress: "Every villain's lair needs a bridge. This one is nothing BUT."
+s.bastion: "'Act natural,' said our hero, to a room full of armed pigs."
+s.endcity: "And at the end of everything, somebody had built stairs."
+s.outpost: "Enter the henchmen. There are always henchmen."
+s.wreck: "This was somebody else's last chapter. They read it quietly."
+@kettle
+g.up: (he draws an arrow pointing at you, and writes WOW)
+g.down: (he makes the so-so hand. It's his only hand shape. He's worked on it.)
+g.first: (he raps on you. Bong! He raps on himself. Fp.)
+g.same: (he's coloured himself in to match!)
+g.bare: (now you're the same! No outside, just you!)
+g.cold: (he's drawing you some armour. QUICKLY. In crayon. On YOU.)
+s.pyramid: (he slides down it! He climbs up! He slides down it!)
+s.jungle: (he pulls all the levers. In every order. Twice.)
+s.monument: (he's folded himself into a boat. He'll go as far as the door.)
+s.mansion: (he's a painting now. He's on the wall. Nobody's noticed!)
+s.stronghold: (he goes under every door before anyone finds a key)
+s.city: (he holds your finger)
+s.trial: (he's wearing the prize)
+s.fortress: (one spark and he's a very short story. He stays close.)
+s.bastion: (he's painted himself GOLD! They love him! They've made him their KING!)
+s.endcity: (he floats! Everything floats! He was BORN for this!)
+s.outpost: (he swaps their flag for a drawing of a cat)
+s.wreck: (he finds the ship's bell. He rings it once, very softly.)
+@henry
+g.up: (he can see himself in it. He approves enormously.)
+g.down: (he sniffs it, and mimes burying it)
+g.first: (you're cold and hard now. He'll be sitting on somebody else.)
+g.same: (he'll need to put hair on this one as well, then)
+g.bare: (warm again. ACCEPTABLE. Hold still.)
+g.cold: (he looks at the dark. He looks at you. He looks at your armour, on the ground. He sighs, through his nose.)
+s.pyramid: (they WORSHIPPED cats here. Finally. FINALLY.)
+s.jungle: (he walks along the tripwire, on top of it, and nothing happens)
+s.monument: (absolutely not)
+s.mansion: (it has a hundred sunny windowsills. He's moving in.)
+s.stronghold: (something's rustling in the walls. He sits, and faces the wall, and will not be hurried.)
+s.city: (he doesn't put a single foot wrong. For once, he isn't showing off.)
+s.trial: (he's on top of the vault. It can't open until he's finished sitting.)
+s.fortress: (warm floors! WARM floors! Shame about everything else.)
+s.bastion: (a pig bows to him. He was expecting it.)
+s.endcity: (the highest shelf in the universe)
+s.outpost: (he's knocked their drinks off the wall. All of them.)
+s.wreck: (rats. OLD rats. He'll be a moment.)
+@nia
+g.up: (shiny! She bats at the shiny! The shiny's got a CAT in it!)
+g.down: (mrrp? She looks behind you for the good one.)
+g.first: (tink! Tink tink! It rings! You ring NOW! Like HER!)
+g.same: (she's got to rub on every single piece again)
+g.bare: (soft! You're soft again! She's making biscuits on you.)
+g.cold: (she's under your chin, and all her claws are out, pointing at the dark)
+s.pyramid: (she digs. She digs. She DIGS. She looks up, and it's only sand on her nose.)
+s.jungle: (string! There's STRING! ...Oh. That's what the string was for.)
+s.monument: (one paw. Shake. No.)
+s.mansion: (RUGS! She skids the whole length of the hall!)
+s.stronghold: (little silver bugs! She's got one! She's got ONE! It bit her!)
+s.city: (she's holding her bell between her teeth)
+s.trial: (it spins! It lights up! It SPINS!)
+s.fortress: (she hops from shadow to shadow)
+s.bastion: (gold! Rolling! She chases a nugget all the way under a piglin.)
+s.endcity: (she's stuck. She's very high up. She'd like you to come and get her.)
+s.outpost: (she's freed the allay. They're best friends now.)
+s.wreck: (it smells of FISH. It's the best place she's ever been.)
+@lightbringer
+g.up: Now you are dressed for the morning.
+g.down: The light sees no difference. A sword might.
+g.first: Good. Courage does not mind a breastplate.
+g.same: Every colour in it is a kind of light.
+g.bare: Rest, then. No armour's needed in good company.
+g.cold: The dark is close, and you have set down your shield. Stand by me.
+s.pyramid: He filled it with gold, and forgot to leave a window.
+s.jungle: The sun gets in through the leaves, still. It would not be told.
+s.monument: So far down. And yet the lamps in it still burn. Good.
+s.mansion: They have drawn every curtain. That tells you all you need.
+s.stronghold: I can hear a door humming. Let it hum.
+s.city: Soul fire. It burns, and gives no comfort. I will walk ahead.
+s.trial: A lamp at every turn. Someone wished you to succeed.
+s.fortress: Fire everywhere, and nobody warm.
+s.bastion: They love gold because it shines. It is not a bad beginning.
+s.endcity: Beautiful, and nobody left to be dazzled by it. Let us be dazzled.
+s.outpost: There is someone in the dark in there. We shan't leave them in it.
+s.wreck: Somebody should have been keeping a lamp lit.
+@sovereign
+g.up: STRONG. GOOD.
+g.down: NO. THE OTHER.
+g.first: YES. KEEP. THE WORLD IS SHARP. I MADE SOME OF IT SHARP.
+g.same: DIFFERENT. STILL YOU.
+g.bare: SOFT. SMALL. BRAVE.
+g.cold: IT IS DARK. I KNOW WHAT IS IN THE DARK. PUT IT ON.
+s.pyramid: HE THOUGHT HE COULD KEEP IT.
+s.jungle: IT IS LOSING TO THE LEAVES. I AM GLAD.
+s.monument: NOT MINE. I WOULD HAVE MADE IT TALLER.
+s.mansion: CRUEL PEOPLE. GOOD STAIRS.
+s.stronghold: A DOOR. DO NOT.
+s.city: THEY CALLED FOR HELP. SOMETHING ANSWERED. IT WAS NOT ME. I REMEMBER BEING GLAD IT WAS NOT ME.
+s.trial: IT HITS YOU SO YOU WILL LEARN. HM. IT ALSO GIVES CAKE. BETTER THAN MY WAY.
+s.fortress: I HAD FORTY OF THESE.
+s.bastion: LITTLE KINGS.
+s.endcity: SILENCE. BUT A KIND ONE.
+s.outpost: CAGES. NO. (it bends one open with a thumb)
+s.wreck: I HEARD THAT ONE GO DOWN. I DID NOTHING. I HEAR IT STILL.
+@glitch
+g.up: "1T3M L3V3L +++! N3W SK1N UNL0CK3D!"
+g.down: "W4RN1NG: Y0U H4V3 3QU1PP3D TH3 W0RS3 1T3M. UND0?"
+g.first: "D3F3NS3: N0 L0NG3R Z3R0. C0NGR4TUL4T10NS."
+g.same: "C0SM3T1C UPD4T3 4PPL13D."
+g.bare: "D3F4ULT SK1N! CL4SS1C!"
+g.cold: "0 4RM0R. L1GHT L3V3L: L0W. TH1S 1S H0W SP33DRUNS 3ND."
+s.pyramid: "H1DD3N R00M D3T3CT3D. 4LS0 4 B0MB."
+s.jungle: "PUZZL3 D1FF1CULTY: B4BY."
+s.monument: "W4T3R L3V3L. 1 H4T3 W4T3R L3V3LS."
+s.mansion: "R4ND0MLY G3N3R4T3D. Y0U C4N T3LL."
+s.stronghold: "F1NAL D00R L0C4T3D. S4V3 F1RST. S4V3 TW1C3."
+s.city: "4UD10 0FF. 4UD10 0FF. 4UD10 0FF."
+s.trial: "W4V3 1 0F ???. 1NS3RT K3Y."
+s.fortress: "L4V4 T3XTUR3 B3NCHM4RK."
+s.bastion: "R3PUT4T10N W1TH P1GL1NS: N3UTR4L. PL34S3 D0N'T T0UCH 4NYTH1NG."
+s.endcity: "P0ST-G4M3 4R34! W1NGS 4H34D!"
+s.outpost: "M1N1B0SS W34RS 4 FL4G. S1LLY."
+s.wreck: "TH1S 1S 4 W0RLD-BU1LD1NG D3T41L. 1T M4D3 M3 S4D."
+@gdoodle
+g.up: (she preens one of YOUR feathers. You haven't got feathers. She's found one anyway.)
+g.down: (hiss.)
+g.first: (HONK! She pecks it. Tink. She nods.)
+g.same: (she checks it for gold. She checks AGAIN.)
+g.bare: (featherless. Poor thing. She fluffs up beside you.)
+g.cold: (she puts you under the wing. It isn't a suggestion.)
+s.pyramid: (four gold - GOLD! There's GOLD in the FLOOR!)
+s.jungle: (she honks at a statue until it backs down)
+s.monument: (there's a whole room of gold in there. Under WATER. She's a GOOSE. This is her MOMENT.)
+s.mansion: (she's chased three butlers. They weren't butlers. They had axes.)
+s.stronghold: (her honk comes back from six corridors. An ARMY of her!)
+s.city: (she has decided, for the first time ever, on tiptoe)
+s.trial: (HONK for a prize)
+s.fortress: (she bites a blaze)
+s.bastion: (they're guarding GOLD. They look at her. They kneel.)
+s.endcity: (at LAST. An altitude worthy of her.)
+s.outpost: (she's got their banner. She's WEARING their banner.)
+s.wreck: (she sits on the mast, very straight, like a figurehead)
+@gem
+g.up: *o* sparkly!!
+g.down: :/
+g.first: :D safe!!
+g.same: ooooh :3
+g.bare: hi!!! :)
+g.cold: >_< dark!! hat!! HAT!!
+s.pyramid: ^ ^ ^ :D
+s.jungle: click? click. click!! :D
+s.monument: blub
+s.mansion: big :o
+s.stronghold: (it draws an arrow. It draws another arrow. They point at each other.) :s
+s.city: :x :x :x
+s.trial: PRIZE :D :D
+s.fortress: hot hot hot
+s.bastion: oink? >:( oink :(
+s.endcity: *-* i want to live here
+s.outpost: grr!! >:( let them OUT
+s.wreck: (it draws a little boat, the right way up) <3
+@keeper
+g.up: Beautifully made. Somebody thought of you with every stitch.
+g.down: That one's coming apart at the seams, dear. I should know.
+g.first: Good. I can tie a thread to that.
+g.same: A new pattern! Let me see how it's done.
+g.bare: Nice to see all your threads for once. They were getting tangled in the buckles.
+g.cold: Anything could snip you, like that. Put it on.
+s.pyramid: He tied every thread he had to himself. And then he was gone, and they all fell slack.
+s.jungle: Vines are only threads that nobody's taught.
+s.monument: They are all bound to one old eye. They've quite forgotten it isn't love.
+s.mansion: Not one thread between any of them. A whole house of loose ends.
+s.stronghold: Every corridor doubles back. Take hold of this, and don't let go.
+s.city: So many threads. All cut on the same night.
+s.trial: It pulls you tight, to see if you'll hold. You will.
+s.fortress: I can't keep a thread whole in here for a minute.
+s.bastion: Theirs all run to gold. Gold never once pulled back.
+s.endcity: They let go of everything, very gently, one at a time. I've never seen it done so well.
+s.outpost: There's somebody's father in that cage. His thread goes all the way over that hill.
+s.wreck: These still go to the shore. Nobody ever told them they could let go.

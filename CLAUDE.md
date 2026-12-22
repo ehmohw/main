@@ -209,6 +209,8 @@ host by `Bodies.kin` (a shared tag stem, NPC with NPC), so a new display that is
 - `Modes` (3.6e) - they notice creative, flying and spectator (panic, ten seconds, home; `Bonds.Memo.vanished` for the next hello). `Squabbles` - two of them
   disagree; look at one and crouch to back them, never a loss. `Words` reads every line file (`modes.txt`, `squabbles.txt`; `tempers.txt`, `dangers.txt` alike).
 - A gesture sent while one's dancing cuts in and the dance goes on after (`S.gestureEnds`). Long things in a hand: `Anim.HELD`, so they wave with the other.
+- `Gear` (3.6f) - what they say of armour put on or taken off; vanilla structures are in `Dangers`. Both from `sightsee.txt`. `/bmcompanion hum [tune]` for Emma.
+- A line that's turned down (`Chatter` busy) must be asked again: mark a thing "seen" only once it's been SAID.
 - `HeistSize` (3.5w, `body/`) - every size toggle held at companion size in the vault; a new size toggle goes in its `SIZES`.
 - `ChaosBoss` - the Gem of Chaos's fight: every blow is shown before it lands. `#cxfight bm.bm` 1 keeps Stalkers away.
 - **Buttons are the mod's (the owner's rule).** A press goes as the mod's packet to `Ui.press`, which runs the compiled router at once: no
