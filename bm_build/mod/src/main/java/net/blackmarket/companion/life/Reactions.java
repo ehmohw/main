@@ -90,17 +90,7 @@ final class Reactions {
 		boolean cold = p.getTicksFrozen() > 0 || p.isInPowderSnow
 			|| (level.getBiome(p.blockPosition()).value().coldEnoughToSnow(p.blockPosition(), level.getSeaLevel()) && level.canSeeSky(p.blockPosition().above()));
 		pp.cold = cold;
-		if (cold && !fight && Life.now - pp.lastColdSay > 6000) {
-			List<Life.S> mind = new ArrayList<>();
-			for (Life.S st : crew) if (!st.r.chill().equals("fine")) mind.add(st);
-			Life.S t = Life.pick(mind);
-			if (t != null && Life.say(t, "cold", null, false)) {
-				pp.lastColdSay = Life.now;
-				boolean likes = t.r.chill().equals("likes");
-				Life.gesture(t.f, likes ? "hop" : "shiver", likes ? 20 : 60, -1);
-				if (!likes) Life.particles(t.f, "minecraft:snowflake", 6);
-			}
-		}
+		// (3.6l: how each of them takes the cold, and the heat: Outdoors)
 		// a jukebox playing near: they dance till it stops (preppy followers get signature dance animations!)
 		if (Life.now % 20 == 0) {
 			boolean music = jukebox(level, p.blockPosition(), 16) || !Travelling.playing(p).isEmpty() && Life.now - pp.idleSince > 60;        // (3.5x: the Travelling Jukebox: they dance when you stop, and come along when you go)

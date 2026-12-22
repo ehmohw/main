@@ -163,6 +163,7 @@ final class Touch {
 		if (r.loves.contains(id)) return "love";
 		if (r.likes.contains(id)) return "like";
 		if (r.hates.contains(id)) return "hate";
+		if (Tastes.gift(r.key, id)) return "like";                                    // (3.6l: what it likes to have about it)
 		if (it.has(DataComponents.FOOD) || it.is(ItemTags.BEE_FOOD)) return "meh";
 		return null;
 	}

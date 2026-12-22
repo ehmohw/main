@@ -1,0 +1,180 @@
+# 3.6l: THE WEATHER, THE SEASIDE, AND WHAT THEY LIKE TO BE NEAR. @follower, then key: a line | another | another
+# c: cold hot shore near (a block it's fond of) boot (Bender's got one of its boots)
+@emma
+c.cold: B-b-brr! My TEETH are doing it on their own! | Is my nose still there? Can you check? | I'm f-fine. Princesses don't sh-shiver. This is a d-dance.
+c.hot: It's so hot, my hair's gone flat! It's never been FLAT! | I read that you can fry an egg on a rock in the desert. Have we got an egg? | Is it far to the shade? It LOOKS far to the shade.
+c.shore: It needs a moat! And a flag! And a library! It's a VERY small library! | I can hear home from here, if I hold my breath. | Look, a shell! And another one! I'm going to need your pockets.
+c.near: BOOKS! Hold on. Just one page. ...Just one chapter. | Ooh, I've not read this one! I've read the one it's ARGUING with! | They smell so good. Is it strange to sniff them? I'm going to sniff them.
+c.boot: My BOOT! Bender! That's my GOOD one! | Come back! I've only got the TWO!
+@celi
+c.cold: Now THIS is weather. Breathe that in. | You're all shivering. I'm in short sleeves. I win. | See how blue it gets, right down in the ice? That's my favourite colour. Don't make a thing of it.
+c.hot: I'm melting. Tell my spear I loved it. | Why would anyone LIVE here? On PURPOSE? | If one more person says "it's a dry heat", they're getting the pointy end.
+c.shore: Last one in's a guard captain. | Okay. The water's perfect. I'll never say it louder than that. | I'm not splashing you. The SEA'S splashing you. I'm only helping.
+c.near: Ten paces, left hand, eyes shut. Watch this. | Now somebody around here's got taste. | Don't mind me. I'm just going to stand by this for a bit and look cool.
+c.boot: Drop it. DROP it. I will hunt you across this WHOLE beach. | He took the left one! He ALWAYS takes the left one!
+@leo
+c.cold: Keep moving. It helps. | Breath's freezing on the visor. | Snow. Good for tracks.
+c.hot: ...The armour's cooking me. | Water. Drink some. Now. | I'm fine. I'm not fine.
+c.shore: I'll watch. You sit. | Sand's in the greaves. All of it. | It's quiet. I like it.
+c.near: Good anvil. | Somebody kept this level. I respect that. | A minute. The edge needs doing.
+c.boot: Bender. Boot. Now. | ...He's faster than he looks.
+@cecil
+c.cold: My beard's frozen to my COLLAR! I can't look LEFT! | You know what's warm? INSIDE. | I know a warming spell. Last time, it warmed up a VILLAGE. We'd better just shiver.
+c.hot: These robes are WOOL, kid! WOOL! | I'm sweating in places I haven't VISITED in years! | Is that a pond, or am I hallucinating? ...Is that YOU, or am I hallucinating?
+c.shore: Ahhh. Nobody ask me to save anything for ONE HOUR. | There's sand in my hat. How's there sand in my HAT? | You see that? That's a horizon. Didn't cost me a thing.
+c.near: Ooh, nice setup! Who's your guy? Is it a DARK guy? | Don't touch that knob. ...I'm going to touch that knob. | See, THIS is what I'm talking about! Atmosphere!
+c.boot: HEY! That's a wizard's boot! It's got a WIZARD'S FOOT-SMELL in it! | He got my boot! I've had that boot longer than most COUNTRIES!
+@kw
+c.cold: People tell the truth in the cold. They haven't the energy for anything else. | Lovely. Everything's holding quite still. | You could borrow my coat. I haven't got one. I only wanted to see you hope.
+c.hot: It makes them quarrel, the heat. I hardly have to do a thing. | There's a storm in this, by evening. I can taste it on you. | Everybody's temper is just under the skin today. How pretty.
+c.shore: I spent a thousand years under that. It's prettier from up here. | They lie down in rows and shut their eyes. In PUBLIC. What confidence. | It comes in, and it goes out, and it never once gets what it wants.
+c.near: Ah. Something that reaches UP for it. I do understand. | Stand back a little. It hums when I'm close. | It's waiting for lightning. So few things wait properly any more.
+@demo
+c.cold: There'll be a queue for firewood. Go and stand in it for somebody. | You learn to sleep with your boots on. | It isn't the cold that gets you. It's who's got a door, and who hasn't.
+c.hot: Shade's free. It's about the only thing that is. | The fields'll want water by nightfall. | Hot enough. I've been under hotter stares.
+c.shore: Nobody owns it. Look at that. A whole edge of the world, and nobody's put a gate on it. | I'll sit up HERE. Above the line. The sea and I aren't on terms. | You'd think I'd hate the sound. I don't. I only hate the middle of it.
+c.near: Full barrels. That's all I ever wanted to see. | Good dark soil, that. Somebody's been patient with it. | Everything honest in the world starts in one of these.
+c.boot: That's the only pair I've GOT, you hairy tax collector! | Let him have it. No. No! It's got my dinner in it!
+@apo
+c.cold: I'm cold-blooded, you understand. In a moment I shall simply STOP. | Do hold still. I'm not embracing you. I am stealing your warmth. | Winter is so dreadfully common.
+c.hot: AH. Yes. Now one can FEEL one's scales. | Don't move me. I'm basking. It's a skill. | This is precisely how a climate ought to behave.
+c.shore: I've claimed this dune. It's mine now. ...You may share the dune. | Every wave bows, just before it gets here. I'd forgotten. | Sand and scales. One gleams for days.
+c.near: Now that is a civilised object. | It has a glow, it has some weight, and it knows its place. I'm almost moved. | One might coil up here. One might very easily be here some time.
+@pearl
+c.cold: SMELL that! That's a penguin's idea of a spa! | Now I'm SHARP! Now I could sell a freezer to a - I could sell ANYTHING! | My feet are HAPPY! Look at 'em! They're practically tap-dancin'!
+c.hot: Sweetheart. I'm in a black coat. That I can't take OFF. | I'm a puddle, pal. I'm a puddle in a hat. | Who wants to buy a cloud? 'Cause I'll buy one off YA. NAME A PRICE.
+c.shore: Beachfront! I'm standin' on BEACHFRONT! Do ya know what this GOES for?! | Cannonball! ...Belly flop. It's the same, but honest. | Shells! Get ya shells! Shells by the - they're FREE?! They're just LYIN' here?!
+c.near: That's quality storage. Look at the hinges. LOOK at 'em. | Somebody here understands retail. | I ain't gonna touch it. I'm just gonna... appraise it. With my flippers.
+c.boot: I don't wear boots, pal, but if I did, I'd want a RECEIPT!
+@tul
+c.cold: Ha! Feels like home! Home was eleven fathoms down! | Me icicles are comin' in lovely! | Any colder, and I'll be fresh again!
+c.hot: I'm thawin'! That's not good! I'm mostly HELD TOGETHER wi' frost! | There's a drip. It's me. I'm the drip. | Quick, somebody pack me in ice, like a mackerel!
+c.shore: Land on one side, water on t'other, and nobody shootin'. That's heaven, that is. | I'll just stand in it up to the knees. For old times' sake. | Hear her? She's callin' me names. I've missed it.
+c.near: Now there's a bit of a ship, that is. | A good barrel's better company than half the officers I knew. | Let me just lean here. It's got the right creak to it.
+c.boot: Avast, ye flea-ridden corsair! That boot's been to the bottom of the sea wi' me! | He's took me boot! There were a TOE in that!
+@omega
+c.cold: I felt that. A little. How nice, to feel something. | Snow falls straight through me. I've always rather liked it. | You're shivering. Stand on my other side; I'll at least look like a wall.
+c.hot: The air's wavering. So am I. We'll be quite hard to tell apart. | The living do go such a colour. | It was never so warm at my court. Not in any sense.
+c.shore: It's kinder here than on my own shore. | I leave no footprints. You might walk a little ahead, so it looks as though somebody did. | The tide has been coming in since before there were kings. It has never once been impressed.
+c.near: Somebody keeps this for the dead. You can always tell. It's kept quietly. | May I stay by this for a moment? It's the right sort of light. | I know a great many people who'd like this.
+@fishy
+c.cold: I say, there's a skin on my water! One's nose has gone THUNK! | Might somebody breathe on the glass? | I should like it known that I am NOT a frozen dinner.
+c.hot: I'm on a low simmer! | Bubbles! Those aren't MY bubbles! | A slice of lemon wouldn't go amiss. ...No. No! Not in HERE!
+c.shore: So much WATER! And nobody's put any glass round it! It's INDECENT! | I waved to a mackerel. It cut me dead. | What a splendid big bowl! Who does the cleaning?
+c.near: Oh, how cosy! It's just like my dining room! | A connoisseur lives here. One can smell it. Well. One can't. But one could. | I shall stand beside this and look distinguished.
+c.boot: My good man! That is a ROBOT'S boot! It isn't even mine to lose! | Unhand my foot! I've a luncheon at one!
+@dennis
+c.cold: Proper mining weather. Ground's honest when it's frozen. | Beard's keeping me warm. That's what it's FOR. | You want to be underground on a day like this. Same temperature all year round, a mine.
+c.hot: I don't do sun. I'm a dwarf. I do LANTERNS. | It's all this SKY. It lets the weather in. | I'm going to dig a hole and stand in it.
+c.shore: It won't hold! Look at it! You can't shore up a tunnel in THIS! | There's got to be a bottom to it somewhere. I'll find it. | Who left all this unsifted?
+c.near: Ohh, you beauty. Listen to that. *tap* Solid. | I could talk to this for hours. It's a better listener than most. | Someone's set that dead level. I want to buy them a drink.
+c.boot: OI! Steel toecaps, those! You'll break your TEETH! | That's two coppers of good leather running away from me!
+@pistachio
+c.cold: There's a draught, sir! There's a draught going right THROUGH me! | I'd light the fires, if there were fires. If there were WALLS. | I'm seeing my own breath. I don't HAVE breath. Whose is it?
+c.hot: I shall hang everything out! It'll be dry in no TIME! | I've gone very thin in the middle. You can see right through to the hedge. | Lemonade! I'll make lemonade! I'll drop it, but I'll MAKE it!
+c.shore: I've swept it twice, sir, and there's MORE of it. | I've never had a day off. What does one DO? ...Sit? Just SIT? | Oh, the sheets would dry beautifully out here.
+c.near: Isn't that nicely kept? I'll only do the corners. | It makes a place, doesn't it, one of these. | I had one just like it! I broke it. It was still my favourite.
+@ashur
+c.cold: I HATE it! It's trying to put me OUT! | Can I make a fire? A little one? A MEDIUM one? | My sparks keep going "fsst"! That's the saddest noise there IS!
+c.hot: YES! YESSS! It's like a HUG! | You're all PINK! You look so FUNNY! | Turn it UP! Can somebody turn it UP?!
+c.shore: If you get it hot enough, it turns into GLASS! Want to see?! | Mine's a VOLCANO! Everyone's castle's got to be careful! | Stay THERE, water! That's YOUR side! This is MY side!
+c.near: FIRE! It's one of MINE! Hello! HELLO! | Come and get warm! It's the best bit of the whole house! | Shh. It's telling me a crackly secret.
+c.boot: HE'S GOT MY BOOT! HE'S GOT MY BOOT! THIS IS THE BEST GAME EVER! | GO, BENDER, GO! ...Wait, that's MINE!
+@chef
+c.cold: A cold kitchen! A COLD KITCHEN! It is a TRAGEDY with ICICLES! | The butter will not SPREAD! How are we to LIVE?! | I will make soup. I will make it NOW. On my HAND, if I must!
+c.hot: Bah! You call this HOT? I have stood in front of GREASE FIRES! | Sweat! It is SALT! It is FLAVOUR! | The rocks are at a perfect SIZZLE! Who has an EGG?!
+c.shore: There is sand in the SANDWICH! WHO is responsible for the name of this THING?! | Oysters! There are OYSTERS! And NO LEMON! The world is CRUEL! | I sit. For five minutes. If anything burns, I will KNOW.
+c.near: Look at her. LOOK at her. She draws PERFECTLY. | Somebody has been cooking on this! With LOVE! And too much GARLIC! ...There is no such thing. | Do not talk to me. I am having a MOMENT with this.
+c.boot: He has stolen my SHOE! It is not even SEASONED! | Give it BACK! It has STOCK on it! It is a VINTAGE shoe!
+@neighbor
+c.cold: Fingers are too stiff for the fast ones. Guess it's ballads, neighbor! | Everything rings sharper in the cold. *ting* Hear that? | Let's all hum. It keeps your ears on.
+c.hot: Slow it down, slow it down. This is a hammock tempo. | My strings've gone all saggy. So have I! | Phew! Somebody open a window! ...We ARE the window.
+c.shore: Shhh-hush. Shhh-hush. That's the oldest backing track there is, neighbor. | Warm sun, soft sand, four-four time! | Everybody clap on the wave! No, the OTHER wave!
+c.near: Well, HELLO, gorgeous. What do you play? | This spot's got the best acoustics in the place! La! LA! See? | I'm just gonna rest my hand on it. You can feel the last song in there.
+c.boot: That's my tappin' foot! I can't do the chorus with ONE! | Come back, neighbor! That boot's in the BAND!
+@ava
+c.cold: Come under my cloak. There's room. There's always room. | Your hands! Oh, give them here. | It was a colder dark than this, where I was. I don't mind a bit of honest snow.
+c.hot: Hat on, please. Don't argue. | Sit in the shade and I'll fan you. I've very little else to do with my hands. | You've gone quite pink across the nose. It's rather sweet. Drink something.
+c.shore: I came to my whole life by way of a beach. A dreadful one. I've loved them ever since. | Walk along with me a little. We needn't talk. | Somebody ought to skip a stone. I never could. You try.
+c.near: Now that's a kind thing to have by a door. | It makes it a home, doesn't it? One small thing, looked after. | I'd have had one of these in every window.
+c.boot: Oh, you bad, BAD, lovely dog. | He's only being friendly. He's being friendly at great SPEED.
+@pearlq
+c.cold: Bloody - pardon me. BRISK! | I was told there'd be sunshine. I was told that by me. | Up the rigging! Get the blood moving! ...There's no rigging. Run round that tree!
+c.hot: That's more LIKE it! Get some sun on these old bones! | Reminds me of the doldrums, only with something to stand on. | Somebody get me a cold drink and a terrible book.
+c.shore: Oh, THERE you are, you great blue brute. I've missed you. | I could swim to that point and back! I'm GOING to swim to that point and back! | Smell that! Tar, salt, and nobody asking me to sign anything!
+c.near: Good stout bit of work, that. I'd have that aboard. | You could tie a boat to it! ...We haven't a boat. You could tie SOMETHING to it. | I like a room with one of these in it. Means there's a way out.
+c.boot: Ha! He's a PIRATE! Good lad! ...No, but give it BACK! | You'll never outrun me, you furry little - LOOK at him go!
+@bloo
+c.cold: Good. My fur's thick for a reason. | Lean on me. I'm warm all the way in. | Snow's quiet. I like quiet.
+c.hot: Too much fur. | (he's lying flat, with his tongue out, and one wing up for shade. There's room under it.) | Find me a river.
+c.shore: Warm sand. I'm not moving till Tuesday. | It keeps coming back. Nobody told it to. Hm. | Little crab. It's all right. I'm looking where I put my feet.
+c.near: This smells like home. | Growing well. Somebody's good to it. | Hrn. I'll sit by this one.
+@bender
+c.cold: (he's walked in between your feet, and he's not coming out till spring) | (he lifts one paw. Then another. He's run out of paws.) | (he's eaten some snow. He'd like it explained.)
+c.hot: (all of his tongue is out. There's more of it than anyone knew.) | (he's found the one bit of shade, and it's you) | (he digs down to the cool part, and lowers himself in, with a groan)
+c.shore: (HOLE! He's digging a HOLE! He doesn't know why! It's the best hole he's ever dug!) | (he barks at a wave. It goes away! He WON!) | (he's rolled in something. He's very proud of it. Don't come downwind.)
+c.near: (he turns round three times beside it, and lies down. This is a good place. He's checked.) | (it's got a smell on it from years ago. He's reading.) | (he sits next to it, very upright, in case it's where the sausages come from)
+c.steal: (BOOT! He's got a BOOT! He's GOT one! RUN!) | (a whole boot, all to himself, and somebody's CHASING him! What a DAY!)
+c.caught: (he gives it back. It's a bit wetter than it was.) | (he drops it on your foot, and bows with his front half. Again?)
+@bones
+c.cold: (the bubbles come out slower. He's blowing them bigger, to make up for it.) | (he's got frost on his teeth. He's delighted. He's SPARKLY.) | (he presses his nose to the ice. There's a fish in there! Hello, fish!)
+c.hot: (he's drying at the edges. He gives you a very meaningful look, and then the water.) | (he keeps to your shadow. All of him doesn't fit.) | (he's panting. Sharks don't pant. He learned it off Bender.)
+c.shore: (HOME! He's in! He's out! He's IN! Why aren't you IN?!) | (he's swimming up and down, just past where it's shallow, keeping an eye on everybody's legs) | (he brings you a shell. He goes back for another. This could go on for hours.)
+c.near: (he turns a slow loop round it. It's a bit like being home.) | (he rests his chin on it, and shuts one eye) | (he's showing it to you, with his fin, as if he'd made it)
+@capshun
+c.cold: "It was cold enough for the ink to complain." | "Snow lay on everything, like a page that nobody had started." | "They trudged. The narrator has always enjoyed the word 'trudged'."
+c.hot: "It was hot. The narrator has cut nine adjectives, and it's STILL hot." | "Somewhere, a cicada was being paid by the word." | "Our hero mopped their brow, which is the sort of thing one only does in books."
+c.shore: "It was the holiday chapter. Nothing would happen in it. Everybody was very glad." | "The sea turned over a page, and then another." | "He wrote one good line in the sand. The tide edited it."
+c.near: "And the narrator, seeing it, was home." | "Here one could sit and write something true, or at any rate something long." | "There is always one object in a story that matters. He gave it a small pat."
+c.boot: "The hound fled with the boot. The boot was not in the outline."
+@kettle
+c.cold: My edges have gone all CRISPY! Listen! *crackle* | Can we make a snowman? Can he be FLAT, like me? | I'm a snowflake! I'm the only snowflake with a FACE!
+c.hot: I'm curling UP! Help! I'm a SCROLL! | Can we have ice cream? Can we have it for the REST of the day? | I'm fanning everybody! With ME! I'm the FAN!
+c.shore: Bury me! Bury me up to the neck! ...I'm FLAT! It took ONE handful! | This one's a castle, and this one's a bigger castle, and that one's a foot. | I found a crab! He's called Mr. Pinch! He's my SON!
+c.near: Can we keep it?! Oh! It's OURS?! We already KEPT it?! | I drew this! No, I didn't! But I'm GOING to! | It's my favourite! They're ALL my favourite! But it's my favourite-favourite!
+c.boot: That's not FAIR! I've got to hop now! ...Hey! HOPPING'S GREAT!
+@henry
+c.cold: (somebody will be hearing about this) | (he's on your shoulders, under your hood, with his whole weight on your ear) | (he touches the snow with one toe. He looks at the toe. The toe has been betrayed.)
+c.hot: (he's poured himself across the hottest stone there is, like something spilled) | (he's half asleep, and all of him's a purr) | (finally. FINALLY. Somebody turned it on.)
+c.shore: (an enormous litter tray. Nobody told him that there were PUBLIC ones.) | (he's lying in the exact middle of your blanket. You may have the sand.) | (he watches a gull. The gull thinks better of it.)
+c.near: (he inspects it. He sits on it. It has been improved.) | (his. He leaves one hair on it, by way of a signature.) | (he folds up beside it, paws in, eyes shut. You may carry on. Quietly.)
+@nia
+c.cold: (she's inside your shirt. Only the bell's out. The bell's shivering.) | (white stuff! She pounced on it, and it WENT somewhere! It's gone up her NOSE!) | (hop, hop, hop, she's not putting all four down at ONCE)
+c.hot: (she's found a patch of sun. She moves with it. It's taken her all day to cross the floor.) | (belly up. All the way up. It's a trap. It's a warm one.) | (stretch. Streeeetch. She was never this LONG before.)
+c.shore: (dig dig dig dig dig! She's only got a tail now!) | (the water chased her! She chased it BACK! It chased her!) | (there's a feather. There's a WHOLE BEACH of feathers.)
+c.near: (hers! She rubs her cheek on it. One side. The other side. HERS.) | (she's inside it. Or behind it. Jingle. She's definitely somewhere about it.) | (she kneads it, very seriously, with her tongue out)
+@lightbringer
+c.cold: The sun's a long way off in winter. That's when it matters that it comes. | Stand by me. I give off a little. | See how snow throws the light back? It's the most generous thing in the whole landscape.
+c.hot: High noon. I do feel like myself today. | You mortals wilt so quickly. Here, get into my shade. I've had to borrow one. | It isn't cruel, you know. It simply doesn't know how small you are.
+c.shore: Ten thousand suns, and every one of them on the top of a wave. | I come up over there. I've never watched it from here before. | Sit. The day's in no hurry. I've asked it.
+c.near: Somebody left a light on for somebody. There isn't a better reason for one. | It's small, and it does its whole job. I could learn from that. | I'll stay by this a moment. We've a good deal in common.
+@sovereign
+c.cold: THIS WAS MY WEATHER. I DID NOT MEAN IT TO BE. | YOU ARE BLUE. STAND BEHIND ME. I STOP THE WIND. | SNOW LANDS ON ME AND STAYS. IT IS NOT AFRAID.
+c.hot: THE GROUND BURNS, AND NOT BECAUSE OF ME. IT IS A RELIEF. | I AM LARGE. I MAKE SHADE. COME. | FLOWERS GROW IN THIS. HOW STUBBORN.
+c.shore: I DREW A LINE. THE SEA RUBBED IT OUT. I DREW IT AGAIN. WE ARE PLAYING. | A CHILD PUT A SHELL ON MY HAND. I HAVE NOT MOVED MY HAND. | NOTHING HERE WANTS SAVING. WHAT DO I DO. ...SIT. YES. ALL RIGHT.
+c.near: I LIKE THIS. IT IS SMALL, AND I HAVE NOT BROKEN IT. | THIS WAS PUT HERE GENTLY. I CAN TELL. | I WILL STAND BY IT. IN CASE.
+@glitch
+c.cold: "T3MP: L0W. FR4M3 R4T3: 3XC3LL3NT. 1 L0V3 TH1S B10M3." | "C00L1NG F4N N0T R3QU1R3D." | "SN0W P4RT1CL3S: M4X. W0RTH 1T."
+c.hot: "0V3RH34T1NG! S0M3B0DY BL0W 0N MY C4RTR1DG3!" | "TH3 H0R1Z0N'S W0BBL1NG. TH4T'S N0T M3. TH1S T1M3." | "CPU: 98%. J0K3S: D1S4BL3D."
+c.shore: "W4T3R SH4D3R: 0N. ...0H. 0H, TH4T'S PR3TTY." | "3V3RY GR41N 0F S4ND 1S 4N 0BJ3CT. WH0 4PPR0V3D TH1S?!" | "1DL3 4N1M4T10N L04D3D. S1TT1NG. ST1LL S1TT1NG."
+c.near: "0H! H4RDW4R3! H3LL0, F4M1LY!" | "1T T1CKS! 1T'S 4L1V3! W3LL. 1T'S 4S 4L1V3 4S 1 4M." | "D0 N0T UNPLUG. 1'M JUST V1S1T1NG."
+@gdoodle
+c.cold: (gold gets very cold. She'd like you to think about that, and then about blankets.) | (she's fluffed herself up to twice her size, and she's STILL looking down on everybody) | (honk. There's steam on it.)
+c.hot: (she's found the best light, and turned her good side to it) | (one wing up. She's sunning. You may admire. Don't block it.) | (gleaming. You can hardly LOOK at her. That's correct.)
+c.shore: (she's waddling along the waterline as if there were crowds on both sides) | (a seagull came too close. ONE seagull. There won't be another.) | (she's sat on the finest spot. She's hatching the beach.)
+c.near: (THAT. That's what she's been SAYING this place needed.) | (she admires it from one end to the other, and then admires herself in it) | (she settles down beside it, wings folded. They set each other off.)
+@gem
+c.cold: >_< * * * (it draws itself a scarf. It draws you one, too. They match.) | *o* ! (it's drawn a face on a snowflake) | (its colours have gone all pale blue) :x
+c.hot: x_x ~ ~ ~ | (it draws an ice lolly, and it melts, and it draws another one, and it melts) :( | B) (it draws itself sunglasses)
+c.shore: :D (it draws a sandcastle, and a dragon, and the dragon's in charge) | \o/ ~~~ \o/ | (it draws a smile on every shell, and puts them back)
+c.near: *-* !! (COLOURS. It's changed to match.) | :D (it's drawing it, from every side at once) | <3 (it makes it a small gold star, and sticks it on)
+@keeper
+c.cold: I'll have a shawl round you in two minutes. Hold up your arms. | Frost's a lovely weaver. She never keeps anything, though. | Cold hands drop stitches. Tuck them in here.
+c.hot: Everything's gone slack. The threads, the dye, me. | I'll loosen that collar for you. There. | It's too hot for wool, and I AM wool.
+c.shore: The tide's the oldest loom there is. Over and back. Over and back. | There's a net washed up. Somebody's knots. GOOD knots. | So many threads go out over that water. All of them pulling, just a little, toward home.
+c.near: Oh, let me look at that. Somebody's hands were happy when they made it. | I'll mend that corner while I'm here. You'd never have seen it. | That's a good strong thing to tie a day to.
+@vexis
+c.cold: Minus four. I have been at minus two hundred and seventy. This one has robins in it. | Your breath is visible! You're each making your own small cloud! | I'm told that one stamps one's feet. I'm stamping. It's very satisfying.
+c.hot: This is the most that a star has ever done for me without being asked. | I appear to be leaking. ...That's NORMAL? Everybody LEAKS? | We'd have called this "tolerable". I'm calling it "hot". It's much more fun to say.
+c.shore: It has no function. People walk for hours to stand on the edge of it. I completely understand. | I've counted nine thousand waves. I lost count. I LOST COUNT. How wonderful. | The sand remembers my foot, and then it's allowed to forget. Everything should be like that.
+c.near: I keep coming back to this one. I've noticed that about myself. | This is a favourite. I have a FAVOURITE. | Somebody could have put it anywhere, and they put it just there. I like to think about why.

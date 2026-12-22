@@ -1,0 +1,33 @@
+# 3.6l: WHAT EACH OF THEM LIKES. (life/Outdoors, life/Haunts.) who | the cold | the heat | what it does at the beach | blocks it's drawn to (part of the id) | gifts it's glad of, besides its others
+emma | hate | fine | castle | bookshelf lectern flower_pot azalea | book writable_book bookshelf ink_sac feather map
+celi | like | hate | splash | target snow blue_ice packed_ice campfire | arrow spectral_arrow snowball blue_ice string
+leo | fine | hate | guard | smithing_table anvil grindstone shield armor_stand | iron_ingot flint armor_stand smithing_table anvil
+cecil | hate | hate | sit | enchanting_table brewing_stand cauldron jukebox | glowstone_dust glass_bottle blaze_powder amethyst_shard
+kw | like | fine | guard | lightning_rod copper_bulb sculk daylight_detector | lightning_rod copper_ingot echo_shard
+demo | hate | fine | sit | composter farmland hay_block barrel bell | bread wheat hay_block iron_hoe wheat_seeds
+apo | hate | like | nap | gold_block magma chiseled lava_cauldron emerald_block | gold_ingot gold_block clock golden_apple emerald
+tul | like | hate | splash | barrel ice water_cauldron bell ladder | compass spyglass oak_boat rabbit_foot map
+omega | fine | fine | stroll | soul_lantern soul_campfire candle bookshelf chiseled_quartz | candle soul_lantern white_tulip book
+fishy | hate | hate | splash | water_cauldron sea_lantern coral chiseled_bookshelf decorated_pot | sea_lantern kelp nautilus_shell paper glass
+dennis | like | hate | dig | blast_furnace anvil deepslate rail tnt piston raw_iron_block | iron_pickaxe raw_iron tnt redstone rail
+pistachio | hate | fine | sit | candle carpet painting chest cake bed | feather candle cake white_carpet flower_pot
+ashur | hate | like | castle | campfire magma lava furnace fire | coal blaze_rod magma_cream flint_and_steel firework_rocket
+chef | hate | like | sit | smoker furnace campfire cake barrel melon | carrot potato egg wheat bowl kelp
+neighbor | hate | fine | dance | jukebox note_block bell | note_block music_disc_cat music_disc_blocks jukebox goat_horn
+ava | fine | fine | stroll | lantern candle bed flower loom stained_glass | candle lantern pink_tulip white_wool bread
+pearlq | hate | like | splash | barrel ladder bell trapdoor composter chain | spyglass compass lead oak_boat
+bloo | like | hate | nap | leaves moss log flowering sapling berry | sweet_berries moss_block oak_sapling honeycomb glow_berries
+bender | hate | hate | dig | barrel smoker bed campfire | bone stick leather rabbit_hide
+bones | fine | hate | splash | water_cauldron conduit coral kelp sea_pickle | cod prismarine_shard kelp heart_of_the_sea
+capshun | fine | fine | sit | lectern bookshelf crafting_table cartography painting | ink_sac paper writable_book feather painting
+kettle | hate | fine | castle | carpet wool slime_block cake painting | paper white_dye slime_ball cake cookie
+henry | hate | like | nap | furnace carpet chest smoker cushion | cod string rabbit_hide white_carpet
+nia | hate | like | dig | flower_pot carpet scaffolding bed string wool | string cod feather bell
+lightbringer | fine | like | stroll | lantern beacon glowstone candle sea_lantern shroomlight | torch glowstone_dust sunflower candle
+sovereign | fine | fine | guard | iron_chain lantern obsidian beacon flower_pot | poppy lantern candle dandelion
+glitch | like | hate | stroll | redstone observer repeater crafter command target | redstone repeater comparator observer
+gdoodle | hate | like | sit | gold_block bell raw_gold water_cauldron | gold_nugget gold_ingot sunflower bell
+gem | fine | fine | castle | painting glazed_terracotta wool amethyst stained_glass | pink_dye blue_dye yellow_dye painting amethyst_shard
+pearl | like | hate | splash | chest barrel lantern emerald_block ender_chest | gold_nugget emerald cod leather_helmet
+keeper | hate | fine | stroll | loom wool cobweb carpet bed | string white_wool red_wool lead
+vexis | fine | fine | stroll | cartography flower_pot bell glass bookshelf | map compass dandelion spyglass cookie
