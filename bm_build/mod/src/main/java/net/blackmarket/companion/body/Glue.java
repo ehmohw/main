@@ -93,7 +93,7 @@ public final class Glue {
 			});
 			if (am.moved.lengthSqr() >= 1e-8) {
 				for (Display d : b.parts) {
-					if (d.isRemoved() || d.level() != level || fading(d) || d.entityTags().contains("bm.npc")) continue;
+					if (d.isRemoved() || d.level() != level || d.isPassenger() || fading(d) || d.entityTags().contains("bm.npc")) continue;
 					Vec3 now = d.position();
 					if (now.distanceToSqr(am.from) > 32 * 32) continue;
 					if (am.jumped && now.distanceToSqr(am.hn) < now.distanceToSqr(am.from)) continue;   // (already set down with it: an arrival)

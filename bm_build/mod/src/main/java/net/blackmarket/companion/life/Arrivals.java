@@ -100,7 +100,8 @@ public final class Arrivals {
 		for (String t : f.entityTags()) if (t.startsWith("bm.lfw_")) w = t.substring(7);
 		if (w == null) return;                                         // (not marked by the pack's arrive: leave it be)
 		f.removeTag("bm.lfw_" + w);
-		List<Display> parts = level.getEntitiesOfClass(Display.class, f.getBoundingBox().inflate(4), d -> d.entityTags().contains("bm.lfn"));
+		// (3.5m: include non-Display rigged bodies like Wilfrey's WitherSkeleton bm.wil_body carrying bm.lfn!)
+		List<Entity> parts = level.getEntities(f, f.getBoundingBox().inflate(4), d -> d.entityTags().contains("bm.lfn"));
 		Roster.F who = Roster.of(f);
 		ServerPlayer p = f.getOwner() instanceof ServerPlayer o && o.level() == level ? o : null;
 		Vec3 spot = null;
@@ -111,13 +112,17 @@ public final class Arrivals {
 			Vec3 by = spot.subtract(f.position());
 			f.snapTo(spot.x, spot.y, spot.z, face, 0);
 			f.setYHeadRot(face); f.setYBodyRot(face);
-			for (Display d : parts) { Vec3 to = d.position().add(by); d.snapTo(to.x, to.y, to.z, d.getYRot(), d.getXRot()); }
+			for (Entity d : parts) {
+				if (d.isPassenger()) continue;
+				Vec3 to = d.position().add(by);
+				d.snapTo(to.x, to.y, to.z, d instanceof Display ? d.getYRot() : face, d instanceof Display ? d.getXRot() : 0);
+			}
 		}
 		f.getNavigation().stop();
 		// (kept from players until the entrance's first tick has placed them: the moment's anchor counts from -1, placing at 0)
 		int at = s.getTickCount() + 1;
 		if (HELD.containsKey(f)) HELD.put(f, at);                       // (only what's still held: sending one twice would throw)
-		for (Display d : parts) if (HELD.containsKey(d)) HELD.put(d, at);
+		for (Entity d : parts) if (HELD.containsKey(d)) HELD.put(d, at);
 		f.addTag("bm.lfnowalk");
 		var src = s.createCommandSourceStack().withSuppressedOutput();
 		s.getCommands().performPrefixedCommand(src, "execute as " + f.getStringUUID() + " at @s rotated " + face + " 0 run function bm:life/" + w + "/arrive");

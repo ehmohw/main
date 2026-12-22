@@ -150,7 +150,7 @@ public final class ClientBodies {
 			if (hostGoal.equals(Vec3.ZERO) && anchor.position().lengthSqr() > 1) hostGoal = anchor.position();
 			Vec3 hostNow = anchor.position(), hostOld = new Vec3(anchor.xo, anchor.yo, anchor.zo);
 			for (int pid : r.parts) {
-				if (!(level.getEntity(pid) instanceof Display d) || d.isRemoved()) continue;
+				if (!(level.getEntity(pid) instanceof Display d) || d.isRemoved() || d.isPassenger()) continue;
 				// (3.5c: use the authoritative server position from packetPositionCodec, never corrupted by setPosRaw
 				//  or rotation-only packets reading a stale interpolated position on sit/stand/hover transitions.)
 				Vec3 goal = d.getPositionCodec().getBase();
