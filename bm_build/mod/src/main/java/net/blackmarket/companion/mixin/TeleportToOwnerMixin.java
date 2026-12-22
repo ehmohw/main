@@ -25,6 +25,7 @@ public abstract class TeleportToOwnerMixin {
 		if (!Followers.isPackFollower(self)) return;
 		if (net.blackmarket.companion.body.Crew.post(self) != null) { cir.setReturnValue(false); return; }   // (3.2r: holding its post)
 		if (net.blackmarket.companion.body.Crew.stray(self)) { cir.setReturnValue(false); return; }      // (3.2s: a marked stray waits for the twin check)
+		if (net.blackmarket.companion.life.Chase.carried(self)) { cir.setReturnValue(false); return; }      // (3.6n: in Emma's arms)
 		LivingEntity owner = self.getOwner();
 		if (owner == null) return;
 		double d2 = self.distanceToSqr(owner);

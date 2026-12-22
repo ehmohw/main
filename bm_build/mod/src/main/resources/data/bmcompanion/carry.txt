@@ -1,0 +1,91 @@
+# 3.6n: EMMA CARRIES SOMEBODY AFTER YOU. (life/Chase, through life/Dangers.) up: being carried by her. left: she couldn't take you both, and said sorry.
+@emma
+y.take: Hold on to me, {other}! No, tighter! No, not my HAIR! | Up we go, {other}! Don't look down! I'm going to look down! | Got you, {other}! You're heavier than you look! You look LOVELY!
+y.sorry: Sorry, {other}! I've only got two arms! I'll come back for you! | Oh no, {other}, I'm so sorry! I'd take you too, but I'd DROP you! | {other}! I'm SORRY! You're next time! You're DEFINITELY next time!
+@celi
+y.up: If you drop me, Emma, I'm haunting you. | Faster! We're losing them! | This is so undignified. Don't stop.
+y.left: Oh, sure. I'll WALK. | Go! Go, I'm fine! I'm a RUNNER!
+@leo
+y.up: Don't let go. | I'm fine. My eyes are shut. | Mind the tree.
+y.left: Go. I'll catch up. | It's all right, Em. Fly.
+@cecil
+y.up: I've got a STAFF for this! Nobody ever ASKS! | Whoa, whoa, WHOA! Is that my HOUSE?! | Wheee! I mean, careful! I mean, WHEEE!
+y.left: A thousand years old, and I'm left at the BUS STOP! | It's FINE, kiddo! I'll take the STAIRS!
+@kw
+y.left: You're sorry. You really are. How disarming. | Go on, little flame. I know how to wait.
+@demo
+y.up: Put me down! ...No! Not NOW! | I've never been above anything in my life. I don't care for it.
+y.left: Somebody's always left on the dock, lass. I don't mind it's me. | Go on with you. I've got legs.
+@apo
+y.left: You could not have lifted me, child. But I'm touched that you looked. | Abandoned! In a FIELD! I shall slither. I shall slither BEAUTIFULLY.
+@pearl
+y.up: I'm a PENGUIN! This ain't NATURAL! | Lookit me! First class! Do we get a little bag of nuts?
+y.left: No hard feelin's, toots! Send a cab! | Forty years I been waitin' to fly! I can wait another ten minutes!
+@tul
+y.up: Man overboard! UPWARDS! | Me leg! Me leg's comin' off! Never mind, it's strapped!
+y.left: Fair winds, lass! I'll hold the shore! | Left on the beach again! Story o' me death!
+@omega
+y.up: I weigh nothing at all, child. Hold on as though I did. | It's been a very long time since anybody carried me.
+y.left: Go. I am never far. | You needn't be sorry. You looked back. Hardly anyone does.
+@fishy
+y.up: I'm SLOPPING! Emma, dear, I'm SLOPPING! | A flying fish! At last, I'm a CLICHÉ!
+y.left: Quite all right! I'd only have spilled! | Bon voyage! I shall wave until I can't see you, which is about four feet!
+@dennis
+y.up: This isn't rated for passengers. | I'm a GROUND dwarf. It's in the NAME of the thing.
+y.left: Right you are. I'll take the low road. I'll dig one. | No bother. I don't trust owt that hasn't got rivets.
+@pistachio
+y.up: Oh! I can float by myself, miss! But I shan't say so! This is much nicer! | I'm holding on to my hat, and my hat's holding on to ME!
+y.left: Don't you fret, miss! I'll be along directly! I'll bring everyone's coats! | You go on, dear. Somebody ought to mind the bags.
+@ashur
+y.up: FASTER! FLY AT THE CLOUD! FLY AT IT! | I'm a DRAGON! We're BOTH dragons!
+y.left: NO FAIR! I wanted to be a DRAGON! | I'll throw a rock, and then I'll run to it! And then AGAIN!
+@chef
+y.up: I am not LUGGAGE! I am a CHEF! | The SOUP is still ON! TURN AROUND! No! CATCH them! No! THE SOUP!
+y.left: GO! I will bring LUNCH! | You leave the CHEF?! Who will FEED you up there?!
+@neighbor
+y.up: Woo! High note! HIGH NOTE! | I'm your air guitar, neighbor!
+y.left: No worries, neighbor! I'll play you out! | That's all right! It's a good walking song, this one!
+@ava
+y.up: I'm not looking, I'm not looking... oh. Oh, it's lovely. | You're so strong, sweetheart. Don't swerve.
+y.left: Off you go, love, don't leave them waiting. I'll be along. | Don't be sorry! Be CAREFUL!
+@pearlq
+y.up: The CROW'S NEST never went this high! HA! | Higher, girl! I can see my HOUSE! It's got a FLAG on it!
+y.left: Marooned! By my own CREW! I'm so PROUD! | Go on, love! A queen's got feet, whatever they tell you!
+@bloo
+y.left: Too big. I know. Go on. | I'll run. I like running.
+@bender
+y.up: (he's flying! His legs are running! His legs haven't been told!) | (ears back. Tongue out. This is the best car window that he's ever had.)
+y.left: (he sits. He watches her get smaller. He gets up, and he starts running.) | (one woof. It means: I'm coming. Leave the gate open.)
+@bones
+y.left: (he can swim up there by himself! He'd only like to have been ASKED.) | (he nudges her off the ground with his nose. Go on, small one.)
+@capshun
+y.up: "The narrator hadn't expected to be in this scene. The narrator was, in fact, SCREAMING." | "From up here, one could see the whole plot."
+y.left: "'I'm sorry!' she cried. He waved. He'd catch up in the next paragraph." | "Meanwhile, back on the ground..."
+@kettle
+y.up: I'm a KITE! I was ALWAYS a kite! | Don't let go! Or DO! I'd float! It'd be GREAT!
+y.left: Okay! I'll wait for a big WIND! | Come back for me! I'll count to a HUNDRED! What's after eleven?
+@henry
+y.up: (all four paws out. Every claw in. In EMMA.) | (he's decided that he isn't here. This is happening to another cat.)
+y.left: (he watches her go. He sits. They'll come back. They always come back. He's got the tin.) | (left behind? He was never coming.)
+@nia
+y.up: (jinglejinglejingleJINGLEJINGLE!) | (she's trying to catch a BIRD! She's NEARLY got a BIRD!)
+y.left: (mew! ...Mew? She's galloping! She's coming! Jingle jingle jingle!) | (she's climbed the nearest tree, to be closer)
+@lightbringer
+y.left: I'll meet you up there, child. I'm there already. | Never be sorry for how much you can carry.
+@sovereign
+y.left: DO NOT BE SORRY. I AM TOO MUCH TO CARRY. I HAVE BEEN TOLD. | GO. I WILL WALK UNDER YOU. IF YOU FALL, I AM THERE.
+@glitch
+y.up: "FLY M0D3! 1 D1DN'T 3V3N TYP3 1T!" | "R3ND3R D1ST4NC3: 4LL 0F 1T!"
+y.left: "N0 PR0BL3M! 1'LL N0CL1P!" | "P4SS3NG3R L1M1T R34CH3D. 1T'S 0K! 1'M 1N TH3 QU3U3!"
+@gdoodle
+y.up: (SHE has WINGS. She's perfectly able to... oh. Oh, very well. Mind the plumage.) | (honk, she says, from a great height, to everybody)
+y.left: (she's turned her back. She's looking over her shoulder. She's STILL got her back turned.) | (honk. She'd have been on the LEFT anyway. It's not her good side.)
+@gem
+y.up: \o/ !! :D !! (it's leaving a rainbow behind the pair of them) | o_o ... *o* !
+y.left: \o ... (it draws two little wings on its own back) :) | <3 (it draws her a cape)
+@keeper
+y.up: Mind the thread, dear, I've still got it tied to the gate! | Oh, isn't it all neat from up here! Like a sampler!
+y.left: Off you go. I've got hold of the other end of you. | No harm done, dear. I'll follow the string.
+@vexis
+y.up: I calculated this. I calculated it WRONG. This is BETTER! | I have piloted a ship. This is much closer to flying.
+y.left: You apologised to me. I'm going to stand here for a moment, and be a person that somebody apologised to. | Acknowledged! I mean: that's all right!

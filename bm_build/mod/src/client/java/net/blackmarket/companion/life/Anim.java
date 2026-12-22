@@ -32,7 +32,7 @@ public final class Anim {
 
 	/** one follower's motion, kept between frames */
 	static final class Motion {
-		float lastT = -1, yaw, yawRate, speed, lookYaw, lookPitch, squashAt = -1000, squashAmt, sitAmt, napAmt, seatAmt;
+		float lastT = -1, yaw, yawRate, speed, lookYaw, lookPitch, lookUp, squashAt = -1000, squashAmt, sitAmt, napAmt, seatAmt;
 		boolean init, wasAir, turning; double px, py, pz, fall;
 		Vec3 org = Vec3.ZERO;                             // (3.6c) this frame's origin: its host's place. See ORG
 		float body;                                       // (3.4g: the yaw its body is shown at - it turns only when it must)
@@ -230,7 +230,7 @@ public final class Anim {
 		origin = m.org = hp;
 		if (stale) {
 			m.init = true; m.yaw = yaw; m.body = yaw; m.px = hp.x; m.py = hp.y; m.pz = hp.z;
-			m.yawRate = 0; m.speed = 0; m.lookYaw = 0; m.lookPitch = 0; m.spr.clear();
+			m.yawRate = 0; m.speed = 0; m.lookYaw = 0; m.lookPitch = 0; m.lookUp = 0; m.spr.clear();
 		}
 		float bodyWas = m.body;
 		// (3.4l, the owner: "the new code that allows followers to track the player is resulting in a lot of wonky movements" - 3.4g
@@ -415,7 +415,12 @@ public final class Anim {
 			m.lookYaw += (ty - m.lookYaw) * Math.min(1, dt * 6);
 			m.lookPitch += (tp - m.lookPitch) * Math.min(1, dt * 6);
 			// Blend head tracking with the gesture envelope e so it eases smoothly in and back to 0 without snapping!
-			Quaternionf h = new Quaternionf().rotateY(m.lookYaw * e * D).rotateX(m.lookPitch * e * D);
+			// (3.6n, the owner: "look up at you if you're flying or on a block above them": the tracking above only shows during a gesture, so this
+			//  has an ease of its own)
+			float up = napA > 0.5f || (s.flags & (ClientLife.LYING | 4)) != 0 ? 0 : above(mc, who, m, host, hid, pt);
+			m.lookUp += (up - m.lookUp) * Math.min(1, dt * 4);
+			if (m.lookUp < 0.05f) m.lookUp = 0;
+			Quaternionf h = new Quaternionf().rotateY(m.lookYaw * e * D).rotateX((m.lookPitch * e * (m.lookUp > 1 ? 0 : 1) - m.lookUp) * D);
 			switch (g) {
 				case "nod" -> h.rotateX(18 * D * (float) Math.sin(u * Math.PI * 4) * e);
 				case "shake" -> h.rotateY(25 * D * (float) Math.sin(u * Math.PI * 6) * e);
@@ -664,6 +669,21 @@ public final class Anim {
 
 	static boolean isIdentity(Quaternionf q) { return Math.abs(q.w) > 0.99999f; }
 	static float smooth(float x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }
+	/** how far back the head goes (degrees) to see whoever it's with: they're flying, or up on something, and not behind it */
+	private static float above(Minecraft mc, ClientLife.Who who, Motion m, Entity host, Integer hid, float pt) {
+		Entity you = host instanceof net.minecraft.world.entity.TamableAnimal ta && ta.getOwner() instanceof net.minecraft.world.entity.player.Player o ? o
+			: mc.player != null && mc.player.distanceTo(host) < 12 ? mc.player : null;
+		if (you == null || you.isSpectator() || you.getVehicle() == host || hid == null || you.getY() < host.getY() + 0.8 || !(mc.level.getEntity(hid) instanceof Display hd)) return 0;
+		Vec3 d = you.getEyePosition(pt).subtract(hd.getPosition(pt).add(0, 0.2, 0));
+		double flat = Math.sqrt(d.x * d.x + d.z * d.z);
+		if (d.y < 0.5 || d.length() > 40) return 0;
+		if (flat > 1.5) {
+			Vector3f l = new Quaternionf().rotationY(m.body * D).transform(new Vector3f((float) d.x, 0, (float) d.z));
+			if (Math.abs(Math.toDegrees(Math.atan2(l.x, l.z))) > 80) return 0;
+		}
+		return clamp((float) Math.toDegrees(Math.atan2(d.y, flat)), 0, who.kind.equals("biped") || who.kind.equals("robe") ? 48 : 34);
+	}
+
 	static float clamp(float v, float lo, float hi) { return Math.max(lo, Math.min(hi, v)); }
 	static float wrap(float a) { a %= 360; if (a > 180) a -= 360; if (a < -180) a += 360; return a; }
 }

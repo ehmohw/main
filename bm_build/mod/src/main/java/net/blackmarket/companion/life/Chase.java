@@ -22,14 +22,14 @@ import java.util.concurrent.ThreadLocalRandom;
 public final class Chase {
 	private Chase() {}
 
-	private static final class On { TamableAnimal f; int since, landing = -1; boolean caught; Integer was; boolean lent; }
+	private static final class On { TamableAnimal f; int since, landing = -1; boolean caught; Integer was; boolean lent; TamableAnimal with, left; boolean held; int pickBy, leftAt; }
 	private static final Map<UUID, On> ON = new HashMap<>();
 	private static final Map<UUID, Integer> LAST = new HashMap<>(), AWAY = new HashMap<>();
 	private static final List<String> GO = List.of("Hey! HEY! Wait for ME!", "No FAIR! ...Okay. You asked for it. WINGS!", "You're not leaving me down here with the CHICKENS!", "Oh, it's a RACE now? It's a RACE!");
 	private static final List<String> GOT = List.of("Caught you! Did you see me? Did you SEE me?", "HA! Slowpoke!", "Oh, wow. You can see EVERYTHING from up here.");
 
 	static boolean active(ServerPlayer p) { return ON.containsKey(p.getUUID()); }
-	static void stopping() { for (On o : ON.values()) if (o.f != null) o.f.setNoGravity(false); ON.clear(); LAST.clear(); AWAY.clear(); }
+	static void stopping() { for (On o : ON.values()) { if (o.f != null) o.f.setNoGravity(false); down(o); } ON.clear(); LAST.clear(); AWAY.clear(); }
 
 	private static Integer get(MinecraftServer s, ScoreHolder h, String obj) {
 		var o = s.getScoreboard().getObjective(obj);
@@ -67,11 +67,11 @@ public final class Chase {
 
 	/** (Life, every tick) */
 	static void tick(MinecraftServer s) {
-		ON.entrySet().removeIf(e -> { if (s.getPlayerList().getPlayer(e.getKey()) != null) return false; e.getValue().f.setNoGravity(false); return true; });
+		ON.entrySet().removeIf(e -> { if (s.getPlayerList().getPlayer(e.getKey()) != null) return false; e.getValue().f.setNoGravity(false); down(e.getValue()); return true; });
 		for (ServerPlayer p : s.getPlayerList().getPlayers()) {
 			On o = ON.get(p.getUUID());
 			if (o == null) { if (Life.now % 5 == 0) start(s, p); continue; }
-			if (!fly(s, p, o)) { ON.remove(p.getUUID()); LAST.put(p.getUUID(), Life.now); }
+			if (!fly(s, p, o)) { down(o); ON.remove(p.getUUID()); LAST.put(p.getUUID(), Life.now); }
 		}
 	}
 
@@ -93,13 +93,103 @@ public final class Chase {
 			On o = new On();
 			o.f = f; o.since = Life.now;
 			ON.put(p.getUUID(), o);
+			who(p, o);
 			Words.say(p, f, GO.get(ThreadLocalRandom.current().nextInt(GO.size())), Chatter.Kind.URGENT, "surprised", "");
 			return;
 		}
 	}
 
+	// ------------------------------------------------------------------------------------------------ somebody in her arms (3.6n)
+	/** too big for her, or at home in the air already */
+	private static final java.util.Set<String> NOT = java.util.Set.of("emma", "apo", "sovereign", "bloo", "bones", "kw", "lightbringer", "chaos");
+
+	public static boolean carried(net.minecraft.world.entity.Entity e) { for (On o : ON.values()) if (o.held && o.with == e) return true; return false; }
+
+	/** who she'll take: the nearest she can lift; and, of any others, who hears that she's sorry */
+	private static void who(ServerPlayer p, On o) {
+		var near = new java.util.ArrayList<Life.S>();
+		for (Life.S st : Life.crew(p)) if (st.f != o.f && st.f.distanceTo(o.f) < 14 && !Life.busy(st) && st.lying == 0 && st.f.getTarget() == null && !st.f.entityTags().contains(Trance.TAG)) near.add(st);
+		near.sort(java.util.Comparator.comparingDouble(a -> a.f.distanceToSqr(o.f)));
+		for (Life.S st : near) if (!NOT.contains(st.r.key)) { o.with = st.f; break; }
+		if (o.with == null) return;
+		for (Life.S st : near) if (st.f != o.with) { o.left = st.f; break; }
+	}
+
+	/** down to them first, then up: true while she's still on her way there */
+	private static boolean fetch(ServerPlayer p, On o) {
+		TamableAnimal f = o.f, w = o.with;
+		Life.S st = Life.STATES.get(w);
+		if (o.pickBy == 0) o.pickBy = Life.now + 70;
+		if (st == null || !w.isAlive() || w.level() != f.level() || Life.busy(st) || w.getTarget() != null || Life.now > o.pickBy) { o.with = null; o.left = null; return false; }
+		w.getNavigation().stop();
+		Vec3 to = w.position().subtract(f.position());
+		double d = to.length();
+		if (d > 1.3) {
+			f.setNoGravity(true);
+			f.setDeltaMovement(to.scale(Math.min(0.8, d * 0.25) / d));
+			float yaw = (float) Math.toDegrees(Math.atan2(-to.x, to.z));
+			f.setYRot(yaw); f.setYBodyRot(yaw); f.setYHeadRot(yaw);
+			return true;
+		}
+		if (!st.act.isEmpty() || st.scene != null) Life.end(st);
+		o.held = true;
+		Life.begin(st, "carried", 0);
+		Life.particles(w, "minecraft:poof", 6);
+		Words.say(p, f, fill("emma", "y.take", w), Chatter.Kind.URGENT, "happy", "");
+		if (o.left != null) o.leftAt = Life.now + 70;
+		return false;
+	}
+
+	private static String fill(String key, String what, TamableAnimal other) {
+		String l = Dangers.word(key, what);
+		var i = Crew.info(other);
+		return l == null || i == null ? l : l.replace("{other}", i.name());
+	}
+
+	/** each tick: they're where her arms will be at the next one (both are moved by it, so they stay together on every screen) */
+	private static void hold(ServerPlayer p, On o) {
+		TamableAnimal f = o.f, w = o.with;
+		Life.S st = Life.STATES.get(w);
+		if (st == null || !w.isAlive() || w.level() != f.level() || w.isOrderedToSit() || w.isPassenger()) { down(o); return; }
+		if (!st.act.equals("carried")) Life.begin(st, "carried", 0);
+		Vec3 ahead = Vec3.directionFromRotation(0, f.getYRot()).scale(0.45 + f.getBbWidth() / 2), at = f.position().add(f.getDeltaMovement()).add(ahead.x, o.landing >= 0 ? 0.05 : -0.15, ahead.z);
+		w.getNavigation().stop();
+		w.setNoGravity(true); w.resetFallDistance(); w.setDeltaMovement(Vec3.ZERO);
+		w.setPos(at.x, at.y, at.z);
+		w.setYRot(f.getYRot()); w.setYBodyRot(f.getYRot()); w.setYHeadRot(f.getYRot());
+		if (Life.now % 40 == 0) Life.gesture(f, "hug", 46, w.getId());
+		if (o.left == null) { if (o.leftAt == 0) { o.leftAt = Life.now + 80; } else if (o.leftAt > 0 && Life.now >= o.leftAt && Words.say(p, w, Dangers.word(st.r.key, "y.up"), Chatter.Kind.ANSWER, "surprised", "")) o.leftAt = -1; return; }
+		// (3.6n: "She apologizes to whomever she leaves behind if there's 3 followers active", and they've something to say to that)
+		if (Life.now < o.leftAt) return;
+		if (Words.say(p, f, fill("emma", "y.sorry", o.left), Chatter.Kind.ANSWER, "sad", "")) {
+			TamableAnimal l = o.left;
+			var i = Crew.info(l);
+			o.left = null; o.leftAt = Life.now + 200;
+			Life.gesture(l, "wave", 40, f.getId());
+			if (i != null) Words.say(p, l, Dangers.word(i.key(), "y.left"), Chatter.Kind.ANSWER, "", "");
+		}
+	}
+
+	/** set down (or let go of, wherever they are: gently) */
+	private static void down(On o) {
+		TamableAnimal w = o.with;
+		if (w == null || !o.held) return;
+		o.held = false; o.with = null;
+		w.setNoGravity(false); w.resetFallDistance();
+		w.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.SLOW_FALLING, 200, 0, false, false));
+		Life.S st = Life.STATES.get(w);
+		if (st != null && st.act.equals("carried")) Life.end(st);
+		if (o.f != null && o.f.isAlive()) Life.gesture(o.f, "stop", 0, -1);
+	}
+
 	/** false: it's over */
 	private static boolean fly(MinecraftServer s, ServerPlayer p, On o) {
+		boolean on = fly1(s, p, o);
+		if (on && o.held) hold(p, o);
+		return on;
+	}
+
+	private static boolean fly1(MinecraftServer s, ServerPlayer p, On o) {
 		TamableAnimal f = o.f;
 		Integer eth = get(s, f, "bm.eme");
 		boolean up = eth != null && eth > 0;
@@ -122,6 +212,7 @@ public final class Chase {
 		}
 		if (d > 60) { f.teleportTo(p.getX() + back.x * 3, p.getY(), p.getZ() + back.z * 3); return true; }      // (hopelessly behind)
 		f.getNavigation().stop();
+		if (o.with != null && !o.held && fetch(p, o)) return true;
 		if (o.landing >= 0 && p.onGround() && d < 6) { f.setNoGravity(false); f.setDeltaMovement(to.x * 0.08, Math.max(-0.35, f.getDeltaMovement().y), to.z * 0.08); return true; }
 		f.setNoGravity(true);
 		f.setDeltaMovement(d < 0.4 ? Vec3.ZERO : to.scale(Math.min(1.7, d * 0.16) / d));

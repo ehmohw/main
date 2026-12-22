@@ -121,6 +121,7 @@ public final class Life {
 		ServerTickEvents.END_SERVER_TICK.register(s -> {
 			now = s.getTickCount();
 			if (Roster.ready()) try { Chatter.tick(); Mouths.tick(); Travelling.tick(s); Pearlman.tick(s); Modes.tick(s); Chase.tick(s); Trance.tick(s); for (ServerPlayer q : s.getPlayerList().getPlayers()) Squabbles.tick(q); } catch (Exception e) { org.slf4j.LoggerFactory.getLogger("bmcompanion").warn("mouths", e); }
+			if (now % 10 == 0) for (ServerPlayer q : s.getPlayerList().getPlayers()) net.blackmarket.companion.gear.Treads.tick(q);
 			if (now % RATE == 0 && Roster.ready()) try { tick(s); } catch (Exception e) { org.slf4j.LoggerFactory.getLogger("bmcompanion").warn("follower life", e); }
 			if (now % 6000 == 0) Bonds.save();
 		});
@@ -221,11 +222,22 @@ public final class Life {
 		st.flags = fl;
 		if (f.getTarget() != null) { st.lookId = f.getTarget().getId(); st.lookUntil = now + 20; }
 		else if (st.lookUntil < now) st.lookId = -1;
+		if (!fight && st.act.isEmpty() && st.scene == null && st.moveTo == null && !busy(st) && (st.lookId < 0 || st.lookId == p.getId()) && f.getTarget() == null) faceUp(f, p);
 		Cushions.order(st, crew);
 		if (!st.act.isEmpty() && (fight || (st.scene != null ? held(st) && st.cushion == null : busy(st) && !Cushions.seated(st)) || (st.actUntil > 0 && now > st.actUntil))) {
 			if (st.scene != null) { Scenes.Run r = st.scene; st.scene = null; r.abort(st.r.key + (fight ? ": a fight" : busy(st) ? ": busy (sit " + f.isOrderedToSit() + ", ride " + f.isPassenger() + ", noai " + f.isNoAi() + ", post " + (Crew.post(f) != null) + ", cdl " + f.entityTags().contains("bm.cdl") + ")" : ": out of time")); }
 			end(st);
 		}
+	}
+
+	/** 3.6n: you're overhead (flying, or up on something): it turns round to where you are, and its head goes back (the client's Anim.above) */
+	private static void faceUp(TamableAnimal f, ServerPlayer p) {
+		double dx = p.getX() - f.getX(), dz = p.getZ() - f.getZ();
+		if (p.isSpectator() || p.getY() < f.getY() + 0.8 || dx * dx + dz * dz < 1.5 * 1.5 || f.distanceTo(p) > 40 || !f.getNavigation().isDone()) return;
+		float off = net.minecraft.util.Mth.wrapDegrees((float) Math.toDegrees(Math.atan2(-dx, dz)) - f.getYRot());
+		if (Math.abs(off) < 30) return;
+		float y = f.getYRot() + Math.clamp(off, -18, 18);
+		f.setYRot(y); f.setYBodyRot(y); f.setYHeadRot(y);
 	}
 
 	/** it can't do anything of its own now: sitting by your order, riding, held at a post, in the pack's own moment */
