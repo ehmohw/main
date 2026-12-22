@@ -11,7 +11,8 @@ import java.util.List;
 /**
  * 3.5w: IN A HEIST, EVERYONE FITS THROUGH THE DOOR. The owner: "For heists - ensure large follower's are locked to companion mode (and
  * make sure it doesn't affect the player's selection in the overworld)". Each size toggle is a score of yours that your follower reads
- * every tick (compsize.sync); while you're in the vault it's held at the companion's size, and your own choice waits in a tag on you
+ * every tick (compsize.sync); while you're on a job in the vault (bm.gvp: not the Lounge or the
+ * Locker Hall, which are down there too) it's held at the companion's size, and your own choice waits in a tag on you
  * (vanilla, saved with you: a crash or a log-off inside loses nothing) and is put back the moment you're out.
  */
 public final class HeistSize {
@@ -25,7 +26,7 @@ public final class HeistSize {
 	private static final String IN = "bm.hsz";
 
 	public static void tick(ServerPlayer p) {
-		boolean in = p.level().dimension().identifier().toString().equals("bm:gutter"), was = p.entityTags().contains(IN);
+		boolean in = p.level().dimension().identifier().toString().equals("bm:gutter") && p.entityTags().contains("bm.gvp"), was = p.entityTags().contains(IN);
 		if (!in && !was) return;
 		MinecraftServer s = p.level().getServer();
 		if (!in) {
