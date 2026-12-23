@@ -393,6 +393,7 @@ public final class Rooms {
 	static void gone(Live l, TamableAnimal host) {
 		if (l.host == host) {
 			if (l.cushion != null) { l.cushion = null; Cushions.off(host); }
+			RoomShoes.leave(l, host, false, false);   // [feet]
 			RoomLife.stopped(l);
 			l.task = ""; l.at = null; l.host = null; l.visiting = null; l.retry = Life.now + 60;
 			if (l.anchor != null) { if (l.anchor.level().getServer() != null) l.anchor.level().getServer().getScoreboard().resetAllPlayerScores(l.anchor); l.anchor.discard(); l.anchor = null; }
@@ -402,6 +403,7 @@ public final class Rooms {
 
 	/** (Handover) its host gone, its parts left standing for the moment */
 	static void undress(Live l) {
+		RoomShoes.leave(l, l.host, false, true);   // [feet]
 		stop(l);
 		if (l.host != null) l.host.discard();
 		if (l.anchor != null) { if (l.anchor.level().getServer() != null) l.anchor.level().getServer().getScoreboard().resetAllPlayerScores(l.anchor); l.anchor.discard(); }
@@ -410,6 +412,7 @@ public final class Rooms {
 
 	private static void away(Live l) {
 		if (Handover.holds(l)) return;
+		RoomShoes.leave(l, l.host, true, false);   // [feet]
 		stop(l);
 		if (l.host != null && l.host.isAlive()) { hushUntil = Life.now + 5; Life.at(l.host, "execute at @s run function bm:p68/drop"); }
 		if (l.anchor != null) { if (l.anchor.level().getServer() != null) l.anchor.level().getServer().getScoreboard().resetAllPlayerScores(l.anchor); l.anchor.discard(); }
@@ -506,6 +509,7 @@ public final class Rooms {
 			else for (String k : DECOR) if (id.contains(k)) { decor.add(id); break; }
 			if (st.hasBlockEntity() && s.boxes.size() < 24) {
 				var be = lv.getBlockEntity(p);
+				if (RoomShoes.rack(lv, p, r)) continue;   // [feet]
 				if (be instanceof ShelfBlockEntity || be instanceof RandomizableContainerBlockEntity x && x.getLootTable() == null && x.getContainerSize() >= 27) s.boxes.add(p);
 			}
 		}
@@ -627,6 +631,7 @@ public final class Rooms {
 		if (st == null) { if (Life.now >= l.nextAct && f.getNavigation().isDone()) { l.nextAct = Life.now + 100 + rnd(160); wander(l, null); } tether(l, null); return; }
 		if (RoomLife.live(lv, l, st, near, close)) return;
 		if (doing(lv, l, st, near, close)) return;
+		if (RoomShoes.live(lv, l, st, near)) return;   // [feet]
 		if (Life.free(st) && st.moveTo == null && writes(lv, l, st)) return;
 		if (tether(l, st) || Life.now < l.nextAct || !Life.free(st) || st.moveTo != null) return;
 		choose(lv, l, st, near, close);
@@ -1172,6 +1177,7 @@ public final class Rooms {
 	private static boolean doing(ServerLevel lv, Live l, Life.S st, ServerPlayer near, boolean close) {
 		if (l.task.isEmpty()) return false;
 		TamableAnimal f = l.host;
+		if (RoomShoes.doing(lv, l, st, near, close)) return true;   // [feet]
 		if (l.task.startsWith("ac:")) return RoomLife.doing(lv, l, st, near, close);
 		if (l.task.equals("sleep")) {
 			BlockState b = lv.getBlockState(l.at);
@@ -1500,6 +1506,7 @@ public final class Rooms {
 			if (++n % 5 == 0) { b.add(row); row = Component.literal(""); }
 		}
 		b.add(row);
+		RoomShoes.page(b, lv, r, s, l, i);   // [feet]
 		b.add(Component.literal("Things " + i.name() + " loves: ").withColor(0xAAAAAA).append(Component.literal(Math.min(6, s.favs) + " of 6").withColor(s.favs >= 6 ? 0x8AE08A : 0xFFFFFF))
 			.append(Component.literal("      Decoration: ").withColor(0xAAAAAA)).append(Component.literal(Math.min(9, s.decor) + " of 9").withColor(s.decor >= 9 ? 0x8AE08A : 0xFFFFFF)));
 		List<String> w = wants(l);

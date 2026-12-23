@@ -1,0 +1,181 @@
+package net.blackmarket.companion.life;
+
+import com.mojang.math.Transformation;
+import net.blackmarket.companion.body.Bodies;
+import net.blackmarket.companion.mixin.DisplayAccess;
+import net.blackmarket.companion.mixin.ItemDisplayAccess;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Display;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.TamableAnimal;
+import net.minecraft.world.entity.decoration.Cushion;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.Vec3;
+import org.joml.Quaternionf;
+import org.joml.Vector3f;
+
+import java.util.HashMap;
+import java.util.IdentityHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+/**
+ * A SKIRT SITS DOWN TOO. The owner: "Ensure characters with longer skirts/gowns have their clothes adjust accordingly as they sit. Ava and Celi look a bit weird due to that." A skirt's drawn on the body, stiff as a bell: it went
+ * through the floor, and tipped up behind when they leaned. While one of them's sitting (a move of the mod's: ShoePose; or told to sit, where the pack poses it) its body wears a model with no skirt, and the skirt is three
+ * things of its own (seat_art.py): a pool of it on the ground round them, and what's over each leg, turning as the leg does. They're only in the world while it sits, and what's left by a crash is put right (Barefoot.right).
+ * (Ava told to sit is as she was: the pack has her gown pool already.)
+ */
+public final class Seat {
+	private Seat() {}
+
+	private static final class Sit { Display.ItemDisplay body; String model = ""; final Props.Prop[] cloth = new Props.Prop[3]; String hid = ""; }
+	private static final Map<TamableAnimal, Sit> SAT = new IdentityHashMap<>();
+	private static final String[] CLOTH = { "pool_", "lapr_", "lapl_" };
+
+	static void stopping() { for (var e : Map.copyOf(SAT).entrySet()) up(e.getKey(), e.getValue()); SAT.clear(); }
+
+	// ------------------------------------------------------------------------------------------------ moves (Life.gesture)
+	/** the move that's to be sent instead of g (null: none, now): nothing while it's busy with its shoes; and sitting down, ShoePose's way of it, with the skirt seen to - and not till it's got where it's going */
+	static String gesture(Entity host, String g, int ticks) {
+		if (RoomShoes.disabled() || g.startsWith("shoes/") || g.equals("stop") || g.startsWith("hide:") || g.startsWith("show:")) return g;
+		if (Barefoot.posed(host)) return null;
+		if (!g.equals("sit") && !g.equals("nap") || !(host instanceof TamableAnimal f) || !(Roster.of(f) instanceof Roster.F r) || ShoePose.of(r.key, false) == null || Life.hovering(f)) return g;
+		Display.ItemDisplay leg = part(f, "legr");
+		if (r.key.equals("keeper") ? !Barefoot.off(f) : leg == null) return g;
+		Life.S st = Life.state(f);
+		if (st != null && st.moveTo != null) { st.later = g; st.laterFor = ticks; return null; }
+		return ShoePose.name(g, Barefoot.rig(r.key, leg == null ? "" : plain(leg)));
+	}
+	/** (it's on its way) */
+	static void sent(Life.S st, String g, int ticks) {
+		if (st == null) return;
+		if (g.startsWith("shoes/")) { st.sat = g; st.satAt = Life.now; st.satEnds = Life.now + ticks - 5; }
+		else if (g.equals("stop")) st.satEnds = Math.min(st.satEnds, Life.now + 4);
+		else if (!g.startsWith("hide:") && !g.startsWith("show:")) st.sat = "";
+	}
+	/** a part out of sight, or back (the skirt's own bell, a spear) */
+	static void show(Entity host, String part, boolean on) {
+		var t = new net.minecraft.nbt.CompoundTag();
+		t.putString("screen", "lifeg"); t.putInt("a", host.getId()); t.putString("g", (on ? "show:" : "hide:") + part); t.putInt("t", on ? 0 : 24000); t.putInt("o", -1);
+		for (var p : ((ServerLevel) host.level()).players())
+			if (p.distanceTo(host) < Life.NEAR && net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.canSend(p, net.blackmarket.companion.net.BmPayload.ToClient.TYPE))
+				net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(p, new net.blackmarket.companion.net.BmPayload.ToClient(t));
+	}
+
+	// ------------------------------------------------------------------------------------------------ a part's other models
+	private static final Set<String> OTHER = Set.of("waist", "unshod", "polish");
+	private static final Map<String, Boolean> HAS = new HashMap<>();
+	/** (they're in the pack in this very jar, or they're not) */
+	static boolean has(String model) { return HAS.computeIfAbsent(model, m -> Seat.class.getResource("/resourcepacks/blackmarket/assets/bm/items/" + m + ".json") != null); }
+
+	/** the part's own model, whatever it's changed for just now */
+	static String plain(Display.ItemDisplay d) {
+		Identifier id = ((ItemDisplayAccess) d).bm$item().get(DataComponents.ITEM_MODEL);
+		if (id == null || !id.getNamespace().equals("bm")) return "";
+		String p = id.getPath(); int u = p.indexOf('_');
+		return u > 0 && OTHER.contains(p.substring(0, u)) ? p.substring(u + 1) : p;
+	}
+	static boolean changed(Display.ItemDisplay d) { Identifier id = ((ItemDisplayAccess) d).bm$item().get(DataComponents.ITEM_MODEL); return id != null && !plain(d).isEmpty() && !plain(d).equals(id.getPath()); }
+
+	/** the same thing (its form, its colors) in another model */
+	static ItemStack as(Display.ItemDisplay d, String model) {
+		ItemStack it = ((ItemDisplayAccess) d).bm$item().copy();
+		it.set(DataComponents.ITEM_MODEL, Identifier.fromNamespaceAndPath("bm", model));
+		return it;
+	}
+	static void wear(Display.ItemDisplay d, String model) {
+		Identifier id = ((ItemDisplayAccess) d).bm$item().get(DataComponents.ITEM_MODEL);
+		if (id == null || !id.getPath().equals(model)) ((ItemDisplayAccess) d).bm$set(as(d, model));
+	}
+	static Display.ItemDisplay part(TamableAnimal f, String role) {
+		var b = Bodies.of(f); Roster.F r = Roster.of(f);
+		if (b != null && r != null) for (Display d : b.parts) if (d instanceof Display.ItemDisplay i && !d.isRemoved() && role.equals(Roster.role(r, d))) return i;
+		return null;
+	}
+
+	// ------------------------------------------------------------------------------------------------ each tick, once every part's in its place (body/Glue)
+	public static void place(ServerLevel level) {
+		if (RoomShoes.disabled()) return;
+		int now = level.getServer().getTickCount();
+		for (var e : List.copyOf(SAT.entrySet())) if (e.getKey().isRemoved() || !e.getKey().isAlive()) { SAT.remove(e.getKey()); up(e.getKey(), e.getValue()); }
+		for (Life.S st : Life.STATES.values()) {
+			TamableAnimal f = st.f;
+			if (f.level() != level || f.isRemoved() || ShoePose.of(st.r.key, false) == null) continue;
+			Sit s = SAT.get(f);
+			boolean pack = (st.r.key.equals("celi") || st.r.key.equals("pearlq")) && f.isInSittingPose() && st.lying == 0 && (!f.isPassenger() || f.getVehicle() instanceof Cushion);
+			ShoePose.Pose p = st.sat.isEmpty() || now > st.satEnds || pack ? null : ShoePose.read(st.sat, st.r.key, now - st.satAt, (level.getGameTime() % 100000L));
+			if (!pack && (p == null || p.fold < 0.3f)) { if (s != null) { SAT.remove(f); up(f, s); } continue; }
+			Display.ItemDisplay body = s != null && !s.body.isRemoved() ? s.body : part(f, "body");
+			if (body == null) continue;
+			String m = plain(body);
+			if (m.isEmpty() || !has("waist_" + m)) { if (s != null) { SAT.remove(f); up(f, s); } continue; }                    // (trousers)
+			if (s == null) { s = new Sit(); s.body = body; SAT.put(f, s); }
+			wear(body, "waist_" + m);                                                                 // (every tick: the pack may have dressed it afresh)
+			Display.ItemDisplay[] legs = { part(f, "legr"), part(f, "legl") };
+			if (p == null && (legs[0] == null || legs[1] == null)) continue;
+			ShoePose.Rig r = Barefoot.rig(st.r.key, legs[0] == null ? "" : plain(legs[0]));
+			float yaw = body.getYRot();
+			for (int i = 0; i < 3; i++) {
+				Vec3 at; Quaternionf q = new Quaternionf(); float size = r.k() * 16;
+				if (p != null) {
+					at = i == 0 ? f.position() : f.position().add(turned(p.hip[i - 1], yaw));
+					if (i > 0) q.set(p.to.get(i == 1 ? "legr" : "legl"));
+				} else {                                                                                // (as the pack has it: over its legs, wherever it's put them)
+					Display.ItemDisplay by = i == 0 ? body : legs[i - 1];
+					Transformation t = DisplayAccess.bm$transformation(by.getEntityData());
+					at = by.position().add(turned(new Vector3f(t.translation()), by.getYRot()));
+					if (i == 0) at = at.add(0, ShoePose.down(r) - r.waist() * r.k(), 0); else q.set(t.leftRotation());
+				}
+				Props.Prop c = s.cloth[i];
+				if (c == null || c.done || c.e == null || c.e.isRemoved()) {
+					c = s.cloth[i] = prop(level, at, yaw, as(body, CLOTH[i] + m));
+					if (c == null) continue;
+					turn(c.e, q, size, 0);
+				} else {
+					if (!s.model.equals(m)) c.e.getSlot(0).set(as(body, CLOTH[i] + m));
+					c.e.snapTo(at, yaw, 0);
+					turn(c.e, q, size, 2);
+				}
+			}
+			s.model = m;
+			String away = st.r.key.equals("ava") || st.r.key.equals("keeper") ? "skirt" : st.r.key.equals("celi") && p != null ? "spear" : "";      // (the bell of Ava's gown, and the Keeper's; Celi's spear, put down for a minute: it's the body's, and it would swing about with it)
+			if (!away.equals(s.hid)) { if (!s.hid.isEmpty()) show(f, s.hid, true); if (!away.isEmpty()) show(f, away, false); s.hid = away; }
+		}
+	}
+
+	private static void up(TamableAnimal f, Sit s) {
+		for (Props.Prop c : s.cloth) if (c != null) c.discard();
+		if (s.body != null && !s.body.isRemoved()) { String m = plain(s.body); if (!m.isEmpty()) wear(s.body, m); }
+		if (!s.hid.isEmpty() && !f.isRemoved()) show(f, s.hid, true);
+	}
+	static boolean sat(TamableAnimal f) { return SAT.containsKey(f); }
+
+	// ------------------------------------------------------------------------------------------------ things set down in the world
+	/** from a body's own frame (x to its left, y up, z ahead) into the world's */
+	static Vec3 turned(Vector3f v, float yaw) {
+		double a = Math.toRadians(yaw), s = Math.sin(a), c = Math.cos(a);
+		return new Vec3(c * v.x - s * v.z, v.y, s * v.x + c * v.z);
+	}
+
+	static Props.Prop prop(ServerLevel level, Vec3 at, float yaw, ItemStack it) {
+		Props.Prop p = new Props.Prop();
+		p.from = at;
+		p.e = Props.spawn(level, at, "teleport_duration:1,item_display:\"fixed\"");
+		if (p.e == null) return null;
+		p.e.snapTo(at, yaw, 0);
+		p.e.getSlot(0).set(it);
+		Props.ALL.add(p);
+		return p;
+	}
+
+	/** (an entity only tips a quarter turn: a shoe goes further than that, so it's the shape that's turned) */
+	static void turn(Display.ItemDisplay d, Quaternionf q, float size, int over) {
+		Transformation t = new Transformation(new Vector3f(), new Quaternionf(q), new Vector3f(size), new Quaternionf()), was = DisplayAccess.bm$transformation(d.getEntityData());
+		if (new Quaternionf(was.leftRotation()).difference(q, new Quaternionf()).angle() < 0.003f && Math.abs(was.scale().x() - size) < 1e-4f) return;
+		DisplayAccess a = (DisplayAccess) d;
+		a.bm$setInterpolation(over); a.bm$setInterpolationDelay(0); a.bm$setTransformation(t);
+	}
+}

@@ -87,6 +87,7 @@ public final class ClientLife {
 				String g = t.getStringOr("g", "");
 				if (g.startsWith("hide:")) { s.hide.put(g.substring(5), now(0) + Math.max(20, t.getIntOr("t", 0))); return true; }
 				if (g.startsWith("show:")) { if (g.equals("show:*")) s.hide.remove("*"); s.hide.remove(g.substring(5)); return true; }
+				if (g.equals("stop") && s.g.startsWith("shoes/")) { s.gTicks = Math.min(s.gTicks, (int) (now(0) - s.gAt) + 9); return true; }      // (up off the ground, not there one moment and standing the next)   // [feet]
 				if ((s.flags & LYING) != 0) return true;                                    // (asleep: nothing moves it but waking)
 				s.g = g; s.gTicks = t.getIntOr("t", 0); s.gOther = t.getIntOr("o", -1); s.gAt = now(0);
 				if (s.g.equals("stop")) s.g = "";
@@ -116,6 +117,7 @@ public final class ClientLife {
 				w.key = e.getKey(); w.name = f.get("name").getAsString(); w.kind = f.get("kind").getAsString(); w.col = f.get("col").getAsInt();
 				if (f.has("parent")) for (var p : f.getAsJsonObject("parent").entrySet()) if (!p.getValue().isJsonNull()) w.parent.put(p.getKey(), p.getValue().getAsString());
 				JsonObject b = f.getAsJsonObject("bones");
+				if (w.key.equals("keeper")) { w.parent.put("footr", "skirt"); w.parent.put("footl", "skirt"); }          // (Barefoot: the feet she has now and then)   // [feet]
 				w.head = str(b, "head"); w.body = str(b, "body"); w.armr = str(b, "armr"); w.arml = str(b, "arml");
 				set(b, "legs", w.legs); set(b, "front", w.front); set(b, "back", w.back); set(b, "tail", w.tail);
 				if (f.has("springs")) for (JsonElement s : f.getAsJsonArray("springs")) {

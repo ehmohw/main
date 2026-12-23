@@ -69,6 +69,8 @@ public final class Life {
 		String seatKind = "";                                    // (3.5p: "cushion", "slab", "stair", or "ground" — so lines match!)
 		int lying;                                               // (3.5t: 0 up, 1 flat on its back, 2 curled or dozing where it sits - a state, not a gesture)
 		Vec3 laidAt; float laidYaw; int noSleepUntil;
+		String sat = ""; int satAt, satEnds;                     // (a sitting move of ShoePose's, and since when: Seat has its skirt follow it)   // [feet]
+		String later = ""; int laterFor;                         // (told to sit while it's still walking over: once it's there)   // [feet]
 		int sitSince = -1;                                       // (when it was told to sit: a cushion only for a sit that holds)
 		S(TamableAnimal f) { this.f = f; }
 	}
@@ -97,9 +99,10 @@ public final class Life {
 
 	/** The server stopping (Outlive, from StopMixin - Fabric's SERVER_STOPPING never fires on the 26.4 server): every life
 	 *  animation let go, the bonds saved. */
-	public static void stopping() { Forms.stopping(); Blasts.stopping(); Handover.stopping(); Away.stopping(); Bits.stopping(); Heard.save(); Chatter.stopping(); Sights.stopping(); Hearts.stopping(); Travelling.stopping(); Pearlman.stopping(); Dangers.stopping(); Gear.stopping(); Perils.stopping(); Opinions.stopping(); Homecoming.stopping(); Doubles.stopping(); Wardrobe.stopping(); Doings.stopping(); Dress.stopping(); Outdoors.stopping(); Haunts.stopping(); Trance.stopping(); Chase.stopping(); Temper.stopping(); Modes.stopping(); Squabbles.stopping(); for (S st : STATES.values()) { drop(st); if (st.lying != 0) up(st); } HomeLife.stopping(server); Bonds.save(); }
+	public static void stopping() { Barefoot.stopping(); Forms.stopping(); Blasts.stopping(); Handover.stopping(); Away.stopping(); Bits.stopping(); Heard.save(); Chatter.stopping(); Sights.stopping(); Hearts.stopping(); Travelling.stopping(); Pearlman.stopping(); Dangers.stopping(); Gear.stopping(); Perils.stopping(); Opinions.stopping(); Homecoming.stopping(); Doubles.stopping(); Wardrobe.stopping(); Doings.stopping(); Dress.stopping(); Outdoors.stopping(); Haunts.stopping(); Trance.stopping(); Chase.stopping(); Temper.stopping(); Modes.stopping(); Squabbles.stopping(); for (S st : STATES.values()) { drop(st); if (st.lying != 0) up(st); } HomeLife.stopping(server); Bonds.save(); }   // [feet]
 
 	public static void init() {
+		Barefoot.clicks();   // [feet]
 		Pearlman.init();
 		Dangers.init();
 		Temper.init();
@@ -133,6 +136,7 @@ public final class Life {
 		Touch.init();
 		EmmaAxe.init();
 		GearCombos.init();
+		Barefoot.init();   // [feet]
 	}
 
 	/** the client's half of the roster (bodies, bones, voices) */
@@ -224,6 +228,7 @@ public final class Life {
 			gesture(f, "stop", 0, -1);
 		}
 		st.flags = fl;
+		if (!st.later.isEmpty() && st.moveTo == null) { String g = st.later; st.later = ""; if (!st.act.isEmpty()) gesture(f, g, st.laterFor, -1); }   // [feet]
 		if (f.getTarget() != null) { st.lookId = f.getTarget().getId(); st.lookUntil = now + 20; }
 		else if (st.lookUntil < now) st.lookId = -1;
 		if (!fight && st.act.isEmpty() && st.scene == null && st.moveTo == null && !busy(st) && (st.lookId < 0 || st.lookId == p.getId()) && f.getTarget() == null) faceUp(f, p);
@@ -273,12 +278,12 @@ public final class Life {
 		if (st.act.equals("fetch") || st.act.equals("playfetch")) drop(st);
 		if (st.scene != null) { Scenes.Run r = st.scene; st.scene = null; r.abort(st.r.key + " stopped (" + (st.act.isEmpty() ? "-" : st.act) + ")"); }
 		if (st.lying != 0) up(st);
-		boolean held = st.act.equals("seat") || st.act.equals("nap") || st.act.equals("bednap") || st.act.equals("dance") || st.act.equals("bed") || st.act.equals("sitwith") || st.act.equals("shore") || st.act.equals("haunt");
+		boolean held = st.act.equals("seat") || st.act.equals("nap") || st.act.equals("bednap") || st.act.equals("dance") || st.act.equals("bed") || st.act.equals("sitwith") || st.act.equals("shore") || st.act.equals("haunt") || st.act.equals("shoes");   // [feet]
 		if (st.cushion != null) {                       // (up off its cushion)
 			var cu = st.cushion; st.cushion = null;
 			if (st.stage >= 1 || st.f.getVehicle() == cu) { st.f.setOrderedToSit(false); st.f.setInSittingPose(false); Cushions.off(st.f); }   // (its sit was ours - even if the cushion's gone)
 		}
-		st.bedPos = null; st.seatKind = "";
+		st.bedPos = null; st.seatKind = ""; st.later = "";   // [feet]
 		if (st.act.equals("dance") && st.lying == 0) st.f.removeTag("bm.lfz");      // (3.6e: the pack's own fidgets are held off a dancer, as off a sleeper)
 		st.act = ""; st.actUntil = 0; st.fetching = null; st.moveTo = null; st.moveToE = null; st.arrived = false;
 		if (held) gesture(st.f, "stop", 0, -1);
@@ -298,6 +303,7 @@ public final class Life {
 
 	/** 3.7f (body/Glue, before a tick's movement is sent): a sleeper brushed against slid as much as a block off its bed, and stayed there. It stays where it lay down */
 	public static void holdSleepers() {
+		Barefoot.hold();   // [feet]
 		for (S st : STATES.values()) {
 			if (st.lying == 0 || st.laidAt == null || st.f.isRemoved() || st.f.isPassenger()) continue;
 			if (now % 20 == 0) face(st.f, st.r, "asleep", 24000);             // (their own "good night" opened their eyes again)
@@ -391,6 +397,8 @@ public final class Life {
 	public static void gesture(Entity host, String g, int ticks, int other) {
 		if (host.level().getServer() == null) return;
 		if (host instanceof TamableAnimal sl && STATES.get(sl) instanceof S z && z.lying != 0 && !g.startsWith("hide:") && !g.startsWith("show:")) return;      // (asleep)
+		g = Seat.gesture(host, g, ticks);   // [feet]
+		if (g == null) return;   // [feet]
 		CompoundTag t = new CompoundTag();
 		t.putString("screen", "lifeg");
 		t.putInt("a", host.getId()); t.putString("g", g); t.putInt("t", ticks); t.putInt("o", other);
@@ -398,6 +406,7 @@ public final class Life {
 			if (p.level() == host.level() && p.distanceTo(host) < NEAR && ServerPlayNetworking.canSend(p, BmPayload.ToClient.TYPE))
 				ServerPlayNetworking.send(p, new BmPayload.ToClient(t));
 		S st = host instanceof TamableAnimal ta ? STATES.get(ta) : null;
+		Seat.sent(st, g, ticks);   // [feet]
 		if (st != null) {
 			st.lastGesture = now;
 			st.gestureEnds = g.startsWith("dance") && ticks > 600 ? 0 : now + Math.max(2, ticks) + 6;      // (3.6e: when it's over - a dance it broke into goes on then)
@@ -513,7 +522,7 @@ public final class Life {
 		@Override public boolean canUse() {
 			S st = STATES.get(f);
 			if (st == null || f.getTarget() != null || f.getOwner() == null || f.distanceToSqr(f.getOwner()) >= 16 * 16) return false;
-			if (st.act.equals("pose") && st.moveTo == null) return true;
+			if (st.act.equals("pose") && st.moveTo == null || Barefoot.posed(f)) return true;   // [feet]
 			if (st.lying != 0 || st.act.equals("seat") && st.stage >= 1 && st.moveTo == null) return true;
 			return st.scene != null && st.scene.gathered && !st.scene.done && st.moveTo == null;
 		}

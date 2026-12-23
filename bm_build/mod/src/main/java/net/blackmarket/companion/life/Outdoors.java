@@ -24,6 +24,7 @@ import java.util.concurrent.ThreadLocalRandom;
  *   CLIMATE  one says how it feels, and somebody who feels the other way answers; after that they only show it, now and then: a shiver, a drip, a skip.
  *   SHORE    stay about one spot on a beach by day, and each settles to its own idea of an afternoon: a castle, a paddle, a snooze, a stroll, a watch kept.
  *   CAPER    Bender, and one boot; its owner after him, round and round you. Get in his way, or let him tire.
+ * Emma, Celi, Ava and Pearl have their shoes off first (Barefoot), and it's one of those that Bender's after, if there's a pair lying about.
  * How each feels is tastes.txt, the words are outdoors.txt.
  */
 final class Outdoors {
@@ -33,7 +34,7 @@ final class Outdoors {
 		String climate = ""; int said = -100000, second = -1; UUID first; final Map<String, Integer> last = new HashMap<>();
 		boolean shore; int shoreSince, words, nextWord;
 		final List<Props.Prop> castle = new ArrayList<>(); int castleGoes = -1;
-		Life.S dog, owner; int stage, since, turn, capered = -100000; double angle;
+		Life.S dog, owner; Barefoot.Pair pair; int stage, since, turn, capered = -100000; double angle;   // [feet]
 	}
 	private static final Map<UUID, At> PLAYERS = new HashMap<>();
 	static void stopping() { for (At a : PLAYERS.values()) for (Props.Prop c : a.castle) c.discard(); PLAYERS.clear(); }
@@ -111,6 +112,7 @@ final class Outdoors {
 		boolean on = !fight && !pp.sleeping && pp.spot != null && Life.now - pp.spotSince > 160 && !level.isRaining() && !level.isDarkOutside() && !Chatter.hushed(p)
 			&& level.dimension() == Level.OVERWORLD && beach(level, p.blockPosition()) && !level.getBiome(p.blockPosition()).value().coldEnoughToSnow(p.blockPosition(), level.getSeaLevel());
 		if (!on) {
+			Barefoot.leaving(p, crew, fight);   // [feet]
 			if (a.shore) { a.shore = false; for (Life.S st : crew) if (st.act.equals("shore")) Life.end(st); if (!a.castle.isEmpty()) a.castleGoes = Life.now + 1200; }
 			return;
 		}
@@ -120,9 +122,10 @@ final class Outdoors {
 			Tastes.Taste t = Tastes.of(st.r.key);
 			if (t == null) continue;
 			String how = t.shore();
+			if (Barefoot.busy(st.f)) continue;   // [feet]
 			if (!st.act.equals("shore")) {
 				if (!Life.free(st) || Life.now - a.shoreSince < 40 || rng.nextInt(4) != 0) continue;
-				Vec3 to = how.equals("splash") || how.equals("stroll") ? edge(level, p.position()) : sand(level, p.position(), crew);
+				Vec3 to = !Barefoot.wants(st) && (how.equals("splash") || how.equals("stroll")) ? edge(level, p.position()) : sand(level, p.position(), crew);   // [feet]
 				if (to == null) continue;
 				Life.begin(st, "shore", 0);
 				Life.go(st, to, 0.5, 0.65);
@@ -130,6 +133,7 @@ final class Outdoors {
 			}
 			if (st.f.distanceTo(p) > 16) { Life.end(st); continue; }
 			if (!st.arrived) { if (++st.stage > 400) Life.end(st); continue; }
+			if (st.stage < 1000 && Barefoot.wants(st)) { toSea(level, st); if (Barefoot.beach(level, p, st)) continue; }   // [feet]
 			if (st.stage < 1000) { st.stage = 1000; if (!how.equals("splash") && !how.equals("stroll")) toSea(level, st); settle(level, p, a, st, how); continue; }
 			st.stage++;
 			int k = st.stage - 1000;
@@ -152,6 +156,11 @@ final class Outdoors {
 		if (a.words < 5 && Life.now >= a.nextWord && Chatter.open(p, Chatter.Kind.REACT)) {
 			Life.S st = one(p, crew, s -> s.act.equals("shore") && s.stage >= 1000);
 			if (st != null && Words.say(p, st.f, Dangers.word(st.r.key, "c.shore"), Chatter.Kind.REACT, "happy", "")) { a.words++; a.nextWord = Life.now + 500 + rng.nextInt(600); if (a.words == 1) Hearts.feel(st, 6); }
+		}   // [feet]
+		if (a.dog == null && Life.now - a.capered > 6000 && rng.nextInt(12) == 0 && Barefoot.lying(p, crew) instanceof Barefoot.Pair shoes && one(p, crew, s -> s.r.key.equals("bender") && !Life.busy(s)) instanceof Life.S dog) {   // [feet]
+			Life.end(dog);   // [feet]
+			a.dog = dog; a.owner = shoes.st; a.pair = shoes; a.stage = 0; a.since = Life.now; a.capered = Life.now;   // [feet]
+			Life.begin(dog, "caper", 0); Life.go(dog, shoes.at, 0.9, 1.1);                          // (round the side, as if he were only passing)   // [feet]
 		}
 		if (a.dog == null && Life.now - a.shoreSince > 600 && Life.now - a.capered > 18000 && rng.nextInt(30) == 0) caper(p, a, crew);
 	}
@@ -223,10 +232,10 @@ final class Outdoors {
 	private static void caper(ServerPlayer p, At a, List<Life.S> crew) {
 		Life.S dog = one(p, crew, s -> s.r.key.equals("bender") && !Life.busy(s));
 		if (dog == null) return;
-		Life.S who = one(p, crew, s -> s != dog && !Life.busy(s) && Dangers.has(s.r.key, "c.boot") && s.f.distanceTo(dog.f) < 14);
+		Life.S who = one(p, crew, s -> s != dog && !Life.busy(s) && !Barefoot.off(s.f) && Dangers.has(s.r.key, "c.boot") && s.f.distanceTo(dog.f) < 14);   // [feet]
 		if (who == null) return;
 		Life.end(dog); Life.end(who);
-		a.dog = dog; a.owner = who; a.stage = 0; a.since = Life.now; a.capered = Life.now;
+		a.dog = dog; a.owner = who; a.pair = null; a.stage = 0; a.since = Life.now; a.capered = Life.now;   // [feet]
 		Life.begin(dog, "caper", 0); Life.begin(who, "caper", 0);
 		Life.go(dog, who.f, 1.3, 1.15);
 	}
@@ -236,18 +245,22 @@ final class Outdoors {
 		At a = PLAYERS.get(p.getUUID());
 		if (a == null || a.dog == null) return;
 		Life.S d = a.dog, w = a.owner;
-		if (fight || !d.f.isAlive() || !w.f.isAlive() || !d.act.equals("caper") || !w.act.equals("caper") || d.f.level() != p.level() || d.f.distanceTo(p) > 30) { over(a); return; }
+		if (fight || !d.f.isAlive() || !w.f.isAlive() || !d.act.equals("caper") || !(a.pair != null && a.stage == 0) && !w.act.equals("caper") || a.pair != null && !Barefoot.still(a.pair) || d.f.level() != p.level() || d.f.distanceTo(p) > 30) { over(a); return; }   // [feet]
 		int t = Life.now - a.since;
 		switch (a.stage) {
 			case 0 -> {
-				if (d.f.distanceTo(w.f) > 1.9 && t < 100) return;
+				if (a.pair != null ? d.f.position().distanceTo(a.pair.at) > 1.3 && t < 120 : d.f.distanceTo(w.f) > 1.9 && t < 100) return;   // [feet]
+				if (a.pair != null) {   // [feet]
+					if (Life.busy(w)) { over(a); return; }   // [feet]
+					Barefoot.grab(a.pair, d.f); Life.end(w); Life.begin(w, "caper", 0);   // [feet]
+				}   // [feet]
 				a.stage = 1; a.since = Life.now; a.turn = 0; a.angle = Math.atan2(d.f.getZ() - p.getZ(), d.f.getX() - p.getX());
-				Life.carry(d.f, new ItemStack(Items.LEATHER_BOOTS));
+				if (a.pair == null) Life.carry(d.f, new ItemStack(Items.LEATHER_BOOTS));   // [feet]
 				Life.at(d.f, "playsound minecraft:item.armor.equip_leather neutral @a[distance=..16] ~ ~ ~ 1 1.3");
 				Life.particles(d.f, "minecraft:poof", 5);
 				Life.gesture(w.f, "hop", 16, -1);
-				Words.say(p, w.f, Dangers.word(w.r.key, "c.boot"), Chatter.Kind.ANSWER, "surprised", "");
-				Words.say(p, d.f, Dangers.word("bender", "c.steal"), Chatter.Kind.PACK, "happy", "");
+				Words.say(p, w.f, a.pair != null ? Barefoot.word(w.r.key, "sh.steal") : Dangers.word(w.r.key, "c.boot"), Chatter.Kind.ANSWER, "surprised", "");   // [feet]
+				Words.say(p, d.f, a.pair != null ? Barefoot.word("bender", "sh.got") : Dangers.word("bender", "c.steal"), Chatter.Kind.PACK, "happy", "");   // [feet]
 			}
 			case 1 -> {
 				boolean you = t > 40 && d.f.distanceTo(p) < 1.7;
@@ -273,12 +286,14 @@ final class Outdoors {
 				Life.at(w.f, "playsound minecraft:item.armor.equip_leather neutral @a[distance=..16] ~ ~ ~ 1 0.9");
 				Words.say(p, d.f, Dangers.word("bender", "c.caught"), Chatter.Kind.ANSWER, "happy", "wag");
 				Life.face(w.f, w.r, "happy", 60);
+				if (a.pair != null) { Barefoot.Pair b = a.pair; a.pair = null; over(a); Barefoot.back(b); Words.say(p, w.f, Barefoot.word(w.r.key, "sh.back"), Chatter.Kind.PACK, "happy", ""); return; }   // [feet]
 				over(a);
 			}
 		}
 	}
 
 	private static void over(At a) {
+		if (a.pair != null) { Barefoot.dropped(a.pair); a.pair = null; }   // [feet]
 		for (Life.S s : new Life.S[] { a.dog, a.owner }) if (s != null && s.act.equals("caper")) Life.end(s);
 		if (a.dog != null && a.dog.f.isAlive()) Life.carry(a.dog.f, ItemStack.EMPTY);
 		a.dog = a.owner = null;

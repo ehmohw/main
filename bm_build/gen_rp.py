@@ -1042,6 +1042,8 @@ if __name__ == '__main__':
     trance_art.apply(OUTROOT + '/BlackMarket_RP')
     import bare_art                           # 3.7f: Cecil's arms without the staff, to sleep in
     bare_art.apply(OUTROOT + '/BlackMarket_RP')
+    import shoes_art, seat_art                # shoes that come off (and the feet in them, nails and all), and skirts that sit down   # [feet]
+    shoes_art.apply(OUTROOT + '/BlackMarket_RP'); seat_art.apply(OUTROOT + '/BlackMarket_RP')   # [feet]
     # 2.98: a recoloured copy of an animated texture (a cosmetic _cN, a shiny) is an animated strip too - it takes its source's .mcmeta
     import glob, re as _re, shutil
     _rp = OUTROOT + '/BlackMarket_RP'

@@ -1,0 +1,51 @@
+# SHOES OFF (life/Barefoot). @follower, then key: a line | another | another
+# sh: off (down on the beach, and off they come) sun (lying about in it) on (time to go) steal (Bender's got one) back (got it back) rack (onto the rack, at home) nails ({color}: just painted) bare (polish off)
+# sh.colors: what they'd paint their toenails, by name, and the color: name #rrggbb
+@emma
+sh.off: Shoes OFF! It's the LAW! It's sand law! | Socks in the shoes, shoes in a line. There! They look like they're waiting for a bus! | I've been wanting to do this since the first bit of sand!
+sh.sun: The sand's all warm on top, and cold when you dig! It's like a pudding! | Mmm. I'm not asleep. I'm reading the inside of my eyelids. | If I keep really still, I'm part of the beach.
+sh.on: Wait, wait! Shoes! I can't go home with only FEET! | There's half a beach in this one. I'm keeping it.
+sh.steal: My SHOE! Bender, no! It's got my SOCK in it! | That's not a stick! It's got a BUCKLE on it! Come BACK!
+sh.back: You're a very bad boy, and you're very fast, and I'm very proud of you. | Got it! It's soggy! It's fine! It's MINE!
+sh.rack: One, two. Side by side. They've got their own SHELF! | I put them away! By MYSELF! Did you see?
+sh.nails: Look! {color}! I only got a LITTLE bit on the floor! | It's {color}! I did all ten! Nobody walk near me, I'm DRYING! | {color}, this time! Aunt Pearl says I've got a steady hand!
+sh.bare: All gone! Now I can pick a new one! | I got bored of it. That's allowed. It's toenails.
+sh.colors: bubblegum pink #ff6fb5 | sky blue #58b7f5 | sunshine yellow #ffd23c | storybook purple #9a5be0
+@celi
+sh.off: Boots off. Say one word about it. | Ugh. Half the beach was already in there. | These took a whole winter to break in. They're standing up straight, or nobody sits.
+sh.sun: Five minutes. If I look peaceful, it's a trick of the light. | Don't tell Leo I took a day off. He'll want one. | The sun and I have an agreement. It stays up there.
+sh.on: Up. Boots. Go. I wasn't comfortable anyway. | Lace, lace, lace. This is why I never take them OFF.
+sh.steal: BENDER. That's a BOOT. That's MY boot. RUN. | He's got it by the LACES. He's going to pay for every lace.
+sh.back: Good chase. I'm still furious. Good chase, though. | There's a tooth mark. ...It looks kind of cool. Shut up.
+sh.rack: They get their own shelf. They've earned it. | Nobody touches the boots. That's the rule of the house.
+sh.nails: {color}. No, you can't have a turn. | It's {color}. I had some left over. It's not a THING. | So what if it's {color}? I still kick just as hard.
+sh.bare: Took it off. It chipped. Everything chips if you kick enough things. | Back to plain. I was over it.
+sh.colors: midnight blue #2b3a9e | frost silver #cfe6f2 | black #23232c | northern-lights green #3fd6a0
+@ava
+sh.off: There. Heels together, toes to the sea. Very proper. Very nearly. | I'd forgotten how this feels. The sand lets you in. | Nobody's looking. And if they are, they may take theirs off too.
+sh.sun: Just listen to it. In, and out. | I used to dream of a warm day. It's better than I dreamed it. | You sit too, love. The world can hold itself up a minute.
+sh.on: Come along, slippers. We're wanted. | One moment, love. A queen may run, but not on shells.
+sh.steal: Oh! Oh, you rascal, that's silk! | Bring it back, darling! I've only the one foot to chase you on!
+sh.back: Thank you, sir. A bit damp. Never mind. | He gave it up so nicely in the end. Did you see?
+sh.rack: A place to put your shoes. That's how you know you're home. | There. Now I shan't be going anywhere in a hurry.
+sh.nails: {color}. I haven't done this since I was a girl. | Do you like it? It's {color}. Nobody'll ever see it, under all this. I'll know. | {color}. Emma chose it. Well, she pointed very hard.
+sh.bare: I've taken it off. It was lovely, and now I'd like to look forward to the next. | Plain again. That's nice, too.
+sh.colors: rose #dd6480 | mother-of-pearl #f3e4ea | lavender #b79be6 | sea-glass #7fd0c4
+@pearlq
+sh.off: Off! OFF, you leather prisons! | Barefoot on a beach! That's how I ran a whole SHIP! | There they go! Moored side by side! Nobody untie them!
+sh.sun: Ahhh. If anybody wants a queen, I've sunk. | This is the job I APPLIED for! | Wake me when the tide's at my knees. Not before.
+sh.on: All ashore that's going ashore! Where's my other - THERE it is! | Shoes! Civilization! What a rotten swap!
+sh.steal: THIEF! Oh, what lovely FORM! GIVE it here! | He's boarded me! He's made off with the PLUNDER!
+sh.back: Ha! Recaptured! I'd have you in my crew, you hairy scoundrel! | There's drool in it. I've worn worse. I've worn worse to a CORONATION.
+sh.rack: Stowed! Everything shipshape! ...Don't look under the bed. | Shoes on the rack, feet on the deck! Now it's a CABIN!
+sh.nails: {color}! The Council would FAINT! Shall we show them? | {color}, all ten! I only sneezed the once! | What d'you think? {color}! It's what all the best smugglers are wearing!
+sh.bare: Scrubbed the decks! Clean toes! Fresh start! | It's off. I got it on the CAT. Don't ask which cat.
+sh.colors: pirate red #d0202e | doubloon gold #e9b52e | sea green #1fa58c | royal purple #7a35c8
+@bender
+sh.got: (a SHOE! Just LYING there! With NOBODY in it! It's the best day of his LIFE!) | (he's picked the left one. It's the one that smells more like somebody.) | (he took it very gently. Then he RAN.)
+@keeper
+sh.off: I'll let the hem out a little, and see what's under there. Oh! Feet! I'd forgotten I kept those. | There. I don't put them down for just anybody, you know. | The sand wants to hold on to you a bit. I've always liked that about it.
+sh.sun: Hush now. Even a loom rests. | I can feel every thread from here, and not one of them's pulling. | If I doze off, dear, don't let anybody wind me.
+sh.nails: {color}. I matched it to a thread I'm fond of. I shan't say whose. | It's {color}, dear. Ten small stitches, and none of them dropped. | There. {color}. I'd have done yours too, if you'd sat still.
+sh.bare: I've unpicked it. I'll start another in the morning. | Back to plain thread. It shows up the next color so nicely.
+sh.colors: heart-thread pink #ff8ad8 | spun gold #e8b648 | twilight violet #9a7be0 | sea-glass green #6fd0a8
