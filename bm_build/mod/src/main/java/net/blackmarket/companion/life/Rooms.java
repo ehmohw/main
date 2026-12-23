@@ -84,7 +84,7 @@ public final class Rooms {
 
 	// ------------------------------------------------------------------------------------------------ what's kept with the world
 	static final class Room { String dim, owner, ownerName, key; int x, y, z; transient int outSince, backSince; }
-	static final class Home { final Map<String, String> pets = new LinkedHashMap<>(); boolean caged; long askDay = -10; long box, callDay = -1; int calls; String seenId; int best; long visitDay = -1; boolean moved; Map<String, Long> taken = new HashMap<>(); Set<String> put = new HashSet<>(), shown = new HashSet<>(), kinds = new HashSet<>(), feared = new HashSet<>(), noted = new HashSet<>(), talked = new HashSet<>(); List<String> news = new ArrayList<>(), wants = new ArrayList<>(); long noteDay = -1, treatDay = -1; String treat, seen; }
+	static final class Home { long sickDay = -1, nextSick = -1, stayDay = -1, doorDay = -10; final Map<String, String> pets = new LinkedHashMap<>(); boolean caged; long askDay = -10; long box, callDay = -1; int calls; String seenId; int best; long visitDay = -1; boolean moved; Map<String, Long> taken = new HashMap<>(); Set<String> put = new HashSet<>(), shown = new HashSet<>(), kinds = new HashSet<>(), feared = new HashSet<>(), noted = new HashSet<>(), talked = new HashSet<>(); List<String> news = new ArrayList<>(), wants = new ArrayList<>(); long noteDay = -1, treatDay = -1; String treat, seen; }
 	static final class Data { Map<String, Room> rooms = new HashMap<>(); Map<String, Home> homes = new HashMap<>(); }
 	private static Data data = new Data();
 	private static Path file;
@@ -103,11 +103,13 @@ public final class Rooms {
 	static final class Scan {
 		boolean closed, bed, light; int tall, score, decor, favs, seats, gifts, frames; final Map<String, String> loved = new LinkedHashMap<>(), around = new HashMap<>(); final List<Pic> pics = new ArrayList<>(); final Set<String> comforts = new HashSet<>();
 		final List<BlockPos> lecterns = new ArrayList<>(); final List<ArmorStand> racks = new ArrayList<>(); final List<ItemFrame> hung = new ArrayList<>(); final List<Pic> love = new ArrayList<>(), fear = new ArrayList<>();
-		final List<BlockPos> jukes = new ArrayList<>(); final List<RoomLife.Perch> perches = new ArrayList<>(); BlockPos cross, window; final Set<BlockPos> cells = new HashSet<>(); final List<BlockPos> stands = new ArrayList<>(), boxes = new ArrayList<>(), beds = new ArrayList<>(), liked = new ArrayList<>();
+		final Map<String, Integer> many = new HashMap<>(); final List<BlockPos> jukes = new ArrayList<>(); final List<RoomLife.Perch> perches = new ArrayList<>(); BlockPos cross, window; final Set<BlockPos> cells = new HashSet<>(); final List<BlockPos> stands = new ArrayList<>(), boxes = new ArrayList<>(), beds = new ArrayList<>(), liked = new ArrayList<>();
 		final List<ItemFrame> empty = new ArrayList<>();
 	}
 	static final class Live {
 		final Map<String, Integer> away = new HashMap<>(); final Set<String> met = new HashSet<>();      // (Pets)
+		final Map<String, RoomDays.Lost> broken = new HashMap<>(); String sorry, glad; int sorryAt = -100000, gladAt = -100000, sadAt = -100000;
+		boolean knocked, door, slept, rained; int doorAt = -1, barged = -100000, sneeze, moan; long bedDay = -1; UUID with; String how = "";      // (RoomDays)
 		net.minecraft.world.entity.Mob pet; RoomLife.Perch perch; Props.Prop prop; String lastAct = "", heard = ""; long prayed = -1, fought = -1; int acUntil, acStep, heardAt = -100000, bothered = -100000, nextParty, nextCall; boolean sat, quiet, snoop, took; int snoops; // (RoomLife)
 		int astray, awake;                                                  // (woken: no bed till then)
 		Crew.Info info() { return Rooms.info(r.key); }
@@ -123,7 +125,7 @@ public final class Rooms {
 	static boolean hush(Component c) { if (Life.now > hushUntil) return false; String t = c.getString(); return t.contains("frame") || t.contains("goes home") || t.contains("heads home") || t.contains("won't come out"); }
 
 	public static void init() {
-		Pets.init();
+		Pets.init(); RoomDays.init();
 		Present.watch(ANCHOR, PET);
 		Bunks.init();
 		String who = null;
@@ -176,7 +178,7 @@ public final class Rooms {
 
 	/** (Outlive, before the pack's own stop): nobody's saved standing in a room */
 	public static void stopping(MinecraftServer s) {
-		RoomLife.stopping(); Pets.stopping();
+		RoomLife.stopping(); Pets.stopping(); RoomDays.stopping();
 		for (Live l : LIVE.values()) away(l);
 		LIVE.clear();
 		save();
@@ -287,7 +289,7 @@ public final class Rooms {
 			away(l); LIVE.remove(id); data.rooms.remove(id); dirty = true; return;
 		}
 		l.miss = 0;
-		if (l.scan == null || Life.now - l.scanAt >= 100) { l.scan = scan(lv, f, r); l.scanAt = Life.now; news(l); if (l.anchor != null) size(s, l, l.anchor); }
+		if (l.scan == null || Life.now - l.scanAt >= 100) { Scan had = l.scan; l.scan = scan(lv, f, r); if (had != null) RoomDays.compare(l, had, near); l.scanAt = Life.now; news(l); if (l.anchor != null) size(s, l, l.anchor); }
 		// (carried off - a boat, a portal, a push: put away, and home again in a moment)
 		if (l.host != null && (l.host.level() != lv || l.host.distanceToSqr(Vec3.atCenterOf(b)) > 56 * 56)) { away(l); l.retry = Life.now + 40; return; }
 		if (out(s, r)) { if (l.host != null) away(l); l.retry = Life.now + 60; return; }
@@ -498,7 +500,7 @@ public final class Rooms {
 			comfort(s, id, st);
 			RoomLife.scan(lv, s, p, st);
 			if (st.getBlock() instanceof LecternBlock) s.lecterns.add(p);
-			if (likes(r.key, st, id)) { s.loved.putIfAbsent(id, nice(id)); if (s.liked.size() < 32) s.liked.add(p); }
+			if (likes(r.key, st, id)) { s.many.merge(id, 1, Integer::sum); s.loved.putIfAbsent(id, nice(id)); if (s.liked.size() < 32) s.liked.add(p); }
 			else if (st.is(BlockTags.FLOWERS)) decor.add(id);
 			else for (String k : DECOR) if (id.contains(k)) { decor.add(id); break; }
 			if (st.hasBlockEntity() && s.boxes.size() < 24) {
@@ -567,7 +569,7 @@ public final class Rooms {
 		else if (id.contains("bookshelf") || id.equals("lectern")) s.comforts.add("books");
 	}
 
-	private static boolean likes(String key, BlockState st, String id) {
+	static boolean likes(String key, BlockState st, String id) {
 		if (Tastes.likes(key, st)) return true;
 		Taste t = LIKES.get(key);
 		if (t != null) for (String b : t.blocks) if (("_" + id + "_").contains("_" + b + "_")) return true;
@@ -617,6 +619,7 @@ public final class Rooms {
 		if (trance) return;
 		if (dread && st != null) { night(lv, l, st, own != null ? own : near); return; }
 		if (own != null && st != null && home(l, st, own)) return;
+		if (own != null && st != null && RoomDays.enter(lv, l, st, own)) return;
 		if (own != null) welcome(l, st, own);
 		if (st != null && Life.free(st) && Bunks.tick(lv, l, st, own != null ? own : near, LIVE.values())) return;
 		belongings(lv, l, st, near);
@@ -765,14 +768,14 @@ public final class Rooms {
 		if (Words.say(p, f, line, Chatter.Kind.REACT, "", "")) l.nextHint = Life.now + 2400 + rnd(1600);
 	}
 
-	private static void bond(Live l, Life.S st, ServerPlayer p, int n) {
+	static void bond(Live l, Life.S st, ServerPlayer p, int n) {
 		if (st != null) { st.owner = p; Memory.gain(st, n); } else Bonds.gain(p.getUUID(), l.r.key, n);
 		Speech.note(p, l.host, Component.literal((n > 0 ? "+" : "") + n + " bond").withColor(n > 0 ? 0xFF9AC8 : 0xC08080));
 	}
 
 	private static final Map<String, String> NICE = Map.ofEntries(Map.entry("bed", "a bed"), Map.entry("carpet", "a carpet"), Map.entry("wool", "some wool"), Map.entry("flower", "some flowers"),
 		Map.entry("coral", "some coral"), Map.entry("leaves", "some leaves"), Map.entry("log", "a good log"), Map.entry("sapling", "a sapling"), Map.entry("berry", "a berry bush"), Map.entry("moss", "some moss"),
-		Map.entry("azalea", "an azalea"), Map.entry("stained_glass", "some coloured glass"), Map.entry("glazed_terracotta", "some glazed terracotta"), Map.entry("amethyst", "some amethyst"), Map.entry("shelf", "a shelf"),
+		Map.entry("azalea", "an azalea"), Map.entry("stained_glass", "some colored glass"), Map.entry("glazed_terracotta", "some glazed terracotta"), Map.entry("amethyst", "some amethyst"), Map.entry("shelf", "a shelf"),
 		Map.entry("snow", "some snow"), Map.entry("ice", "a bit of ice"), Map.entry("blue_ice", "some blue ice"), Map.entry("packed_ice", "some packed ice"), Map.entry("hay_block", "a hay bale"), Map.entry("gold_block", "a block of gold"),
 		Map.entry("emerald_block", "a block of emerald"), Map.entry("raw_gold", "a block of raw gold"), Map.entry("raw_iron_block", "a block of raw iron"), Map.entry("deepslate", "some deepslate"), Map.entry("obsidian", "some obsidian"),
 		Map.entry("glowstone", "some glowstone"), Map.entry("tnt", "some TNT"), Map.entry("rail", "a bit of rail"), Map.entry("scaffolding", "some scaffolding"), Map.entry("kelp", "some kelp"), Map.entry("sea_pickle", "a sea pickle"),
@@ -786,7 +789,7 @@ public final class Rooms {
 		"netherrack", "bars", "gold", "iron", "dust", "bread", "string", "leather", "wheat", "potatoes", "dye", "cream", "tnt", "water", "beef", "hide", "powder", "berries", "deepslate", "amethyst", "seeds", "shears", "oak", "tuff", "mud", "terracotta", "concrete", "chain", "ladder");
 
 	/** "purple_carpet" -> "a purple carpet" */
-	private static String nice(String id) {
+	static String nice(String id) {
 		if (NICE.containsKey(id)) return NICE.get(id);
 		String w = id.replace('_', ' '), last = id.substring(id.lastIndexOf('_') + 1);
 		if (id.startsWith("music_disc")) return "a music disc";
@@ -1243,7 +1246,7 @@ public final class Rooms {
 			for (BlockPos b : l.scan.stands) { double d = Math.abs(Math.sqrt(b.distToCenterSqr(l.pic.at)) - 2.2); if (d < bd) { bd = d; by = b; } }
 			if (by != null) { task(l, st, "art", null, Vec3.atBottomCenterOf(by), 200); return; }
 		}
-		if (!night(lv) && Life.now >= l.nextCall && Life.chance(0.05) && callOn(lv, l, st)) return;
+		if (!night(lv) && !RoomDays.sick(l, lv) && Life.now >= l.nextCall && Life.chance(0.05) && callOn(lv, l, st)) return;
 		if (RoomLife.choose(lv, l, st, near, close)) return;
 		int r = rnd(100);
 		if (r < 40 && !l.scan.liked.isEmpty()) {
@@ -1487,6 +1490,7 @@ public final class Rooms {
 		}
 		if (!s.fear.isEmpty()) b.add(Component.literal(i.name() + " doesn't like the look of " + String.join(" or ", s.fear.stream().map(Pic::name).distinct().toList()) + ".").withColor(0xE09060));
 		b.add(Component.literal("Call in once a day: +" + (1 + 2 * t) + " bond. Each time the room gets better than it's ever been, more again.").withColor(0x808080));
+		if (RoomDays.sick(l, lv)) b.add(Component.literal(i.name() + " is under the weather today. A bowl of soup would help.").withColor(0xE0C080));
 		for (String x : Pets.page(l)) b.add(Component.literal(x).withColor(0x9AD0FF));
 		if (!l.h.taken.isEmpty()) b.add(Component.literal("Something of theirs is missing.").withColor(0xC08080));
 		var common = new CommonDialogData(Component.literal(i.name() + "'s Room").withColor(i.color()), Optional.empty(), true, false, DialogAction.CLOSE,
@@ -1498,6 +1502,7 @@ public final class Rooms {
 		boolean home = l.host != null && l.host.isAlive();
 		if (home) a.add(Hearts.btn(Component.literal("Come with me").withColor(0x7AFF7A), i.name() + " comes along with you, from right here.", CODE, 200));
 		else a.add(Hearts.btn(Component.literal("Call them back").withColor(0x7AFF7A), i.name() + " heads home to this room.", CODE + 1, 200));
+		if (home && l.visiting == null) a.add(Hearts.btn(Component.literal("Stay a while").withColor(0x9AD0FF), "A story, a snack, or just sitting together.", CODE + 4, 200));
 		if (home) a.add(Hearts.btn(Component.literal("Bring them to the frame").withColor(0xFFE08A), "Stuck somewhere, or out visiting? " + i.name() + " is put right here.", CODE + 2, 200));
 		a.add(Hearts.btn(Component.literal("Change their look").withColor(0xFF9AC8), i.name() + "'s wardrobe. What you choose is worn at home too.", CODE + 3, 200));
 		p.openDialog(Holder.direct(new net.minecraft.server.dialog.MultiActionDialog(common, a, Optional.of(new ActionButton(new CommonButtonData(Component.literal("Close"), 150), Optional.empty())), 1)));
@@ -1529,6 +1534,8 @@ public final class Rooms {
 				bring(l); l.host.teleportTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5); l.nextAct = Life.now + 100;
 				Life.S st = Life.STATES.get(l.host); if (st != null) { st.lookId = p.getId(); st.lookUntil = Life.now + 100; }
 			} }
+			case 4 -> { if (l != null && l.host != null) RoomDays.ask(p, l); }
+			case 5, 6, 7 -> { if (l != null) RoomDays.stay(p, l, c - CODE - 5); }
 			case 3 -> s.getCommands().performPrefixedCommand(src, "execute as " + p.getStringUUID() + " at @s run function bm:p119/plain/" + i.key());
 			default -> {}
 		}

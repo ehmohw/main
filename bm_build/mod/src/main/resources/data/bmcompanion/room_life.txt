@@ -102,7 +102,7 @@ ac.read: A diary. Not mine. | They always write "nobody must ever know." And the
 ac.tea: I hold it. It's warm. I'm told that's what it's for. | Look at it steam. All that fuss, and then it's cold.
 ac.fit: You push the floor away, and it comes back every time. Devoted thing. | I don't need to. I like how the boards worry.
 ac.dance: You may watch. I know what you'll say about it later, in the dark, to yourself. | The storm's in there somewhere. I'm only letting it stretch.
-ac.loaf: I'm listening to the walls. You'd be amazed what they've been told. | Lie down. No? You think that I'd mind. I'd only look.
+ac.loaf: I'm listening to the walls. You'd be amazed what they've been told. | I'm being nothing at all. You should try it. It's ever so restful, being nobody.
 ac.train: One doesn't sharpen a tendril. One reminds it. | They're restless tonight. Hush. Not that one. That one's a friend.
 ac.fart: ...And NOW you know something about me. How does it feel? | You could tell them. Nobody would believe you. That's the beauty of it.
 jk.play: This one's got a scream in it, if you wait. | Somebody was so unhappy when they made this. You can dance to it.

@@ -98,6 +98,7 @@ public final class RoomLife {
 		String[] own = BENT.getOrDefault(l.r.key, "read snack loaf").split(" ");
 		String a = Life.chance(0.7) ? own[rnd(own.length)] : ALL[rnd(ALL.length)];
 		if (a.equals(l.lastAct)) a = ALL[rnd(ALL.length)];
+		if (RoomDays.sick(l, lv) && (a.equals("fit") || a.equals("dance") || a.equals("train"))) a = "loaf";
 		l.lastAct = a;
 		return start(lv, l, st, a);
 	}
@@ -114,6 +115,7 @@ public final class RoomLife {
 			boolean did = switch (a) {
 				case "stop" -> true;
 				case "visit" -> { l.h.calls = 0; yield Life.chance(0.3) && Rooms.callOn(lv, l, st); }
+				case "sick" -> { l.h.sickDay = Rooms.day(lv); l.moan = l.sneeze = 0; yield true; }
 				case "snoop" -> { l.h.calls = 0; Live to = null; for (Live o : Rooms.LIVE.values()) if (o.host == null) to = o; yield to != null && Rooms.callOn(lv, l, st, null, to); }
 				case "pet" -> { l.pet = Pets.one(lv, l); yield l.pet != null && go(l, st, "pet", null, nearest(l, l.pet.blockPosition(), 1.3), 160); }
 				case "party" -> { l.nextParty = 0; force = true; gather(lv, l); force = false; yield PARTIES.containsKey(l.id); }
@@ -152,6 +154,9 @@ public final class RoomLife {
 		return true;
 	}
 
+	static void toWindow(Live l, Life.S st) { go(l, st, "rain", l.scan.window, nearest(l, l.scan.window, 1.2), 160); }
+	static void stay(Live l, Life.S st, Vec3 to) { go(l, st, "stay", null, to, 160); st.moveDist = 1.3; }
+
 	private static Vec3 nearest(Live l, BlockPos b, double off) {
 		BlockPos best = null; double bd = 1e9;
 		for (BlockPos s : l.scan.stands) { double d = Math.abs(Math.sqrt(s.distSqr(new BlockPos(b.getX(), s.getY(), b.getZ()))) - off) + Math.abs(s.getY() - b.getY()) * 0.3; if (d < bd) { bd = d; best = s; } }
@@ -168,6 +173,7 @@ public final class RoomLife {
 		String a = l.task.substring(3);
 		if (l.acUntil == 0) {
 			boolean by = l.perch != null && Math.hypot(f.getX() - l.perch.at.x, f.getZ() - l.perch.at.z) < 1 && Math.abs(f.getY() - l.perch.at.y) < 1.2;
+			if (a.equals("stay") && f.level().getPlayerByUUID(l.with) instanceof ServerPlayer w && w.distanceTo(f) < 2.4) by = true;
 			if (!st.arrived && !by && Life.now < l.taskUntil) return true;
 			st.moveTo = null; st.moveToE = null; f.getNavigation().stop();
 			int t = begin(lv, l, st, near, close, a);
@@ -217,6 +223,13 @@ public final class RoomLife {
 				if (n != null && line != null && close && Life.chance(0.6) && Chatter.quiet(near)) Words.say(near, f, line.replace("{name}", n), Chatter.Kind.ANSWER, "", "");
 				return 100;
 			}
+			case "stay" -> {
+				if (!sat) floor(l, st);
+				int t = RoomDays.begin(lv, l, st);
+				if (t > 0 && l.how.equals("st.snack")) hold(l, "minecraft:" + Away.FOOD.getOrDefault(l.r.key, "bread"), t, "sip", true);
+				return t;
+			}
+			case "rain" -> { if (l.at != null) face(f, Vec3.atCenterOf(l.at)); say(l, near, close, "dy.rain", 1); return 160; }
 			case "disc" -> { return play(lv, l, st, near, close) ? 60 : 0; }
 			case "undisc" -> { eject(lv, l, l.at); Life.gesture(f, "scribble", 24, -1); return 40; }
 			case "floor" -> { Life.lie(st, biped(st) ? 1 : 2); say(l, near, close, "bd.floor", 0.8); return 24000; }
@@ -239,7 +252,8 @@ public final class RoomLife {
 			case "train" -> { if (k % 2 == 1) { Life.at(f, "playsound minecraft:block.grindstone.use neutral @a[distance=..10] ~ ~ ~ 0.18 1.5"); Life.at(f, "execute rotated as @s positioned ^ ^0.8 ^0.5 run particle minecraft:crit ~ ~ ~ 0.1 0.1 0.1 0.1 3"); } if (k == 5 && !Life.busy(st)) Life.gesture(f, "lunge", 16, -1); }
 			case "fart" -> { if (k == 1) { boolean here = near.distanceTo(f) < 11; if (here) { st.lookId = near.getId(); st.lookUntil = Life.now + 80; f.getLookControl().setLookAt(near, 40, 40); say(l, near, true, "ac.fart", 1); } } }
 			case "shelf" -> { if (k == 2) arrange(lv, l); }
-			case "pray" -> { if (l.at != null) face(f, Vec3.atCenterOf(l.at)); }
+			case "pray", "rain" -> { if (l.at != null) face(f, Vec3.atCenterOf(l.at)); }
+			case "stay" -> { if (!RoomDays.during(lv, l, st)) l.acUntil = Life.now; }
 			case "floor" -> { if (!Rooms.night(lv) || Life.now < l.awake || st.lying == 0) l.acUntil = Life.now; }
 			default -> {}
 		}
@@ -549,7 +563,7 @@ public final class RoomLife {
 		for (Live l : Rooms.LIVE.values()) {
 			if (l.host == null || !l.host.isAlive() || l.host.level() != lv || !host.scan.cells.contains(l.host.blockPosition()) && !host.scan.cells.contains(l.host.blockPosition().above())) continue;
 			Life.S st = Life.STATES.get(l.host);
-			if (st == null || st.lying != 0 || l.visiting != null && !l.arrived || !Dangers.has(l.r.key, "gp.tale") || party(l) != null || l.task.equals("sleep")) continue;
+			if (st == null || st.lying != 0 || RoomDays.sick(l, lv) || l.task.equals("ac:stay") || l.visiting != null && !l.arrived || !Dangers.has(l.r.key, "gp.tale") || party(l) != null || l.task.equals("sleep")) continue;
 			if (l.visiting != null && Life.now - l.visitAt < 760) continue;                          // (they say their hellos first)
 			in.add(l);
 		}
@@ -633,6 +647,7 @@ public final class RoomLife {
 			if (line == null || t == null || Words.say(near, l.host, Rooms.with(line, "{thing}", t), Chatter.Kind.ANSWER, "happy", "cheer")) { l.h.seenId = null; Rooms.dirty = true; }
 		}
 		if (Life.now % 100 < 20) chest(lv, l);                                                    // (which one's its own)
+		if (l.visiting == null && RoomDays.live(lv, l, st, near, close)) return false;
 		if (l.visiting == null && Pets.live(lv, l, st, near, close)) return false;
 		if (l.visiting == null) music(lv, l, st, near, close);
 		return false;
