@@ -59,6 +59,7 @@ public final class ClientLife {
 		/** 3.5t: a sleeper's parts, as they were when it had settled: the pack goes on posing it (its breathing, a hop) and none of it shows */
 		final Map<Integer, com.mojang.math.Transformation> rest = new HashMap<>();
 		boolean lying() { return (flags & LYING) != 0 || !rest.isEmpty() && (g.equals("sleep") || g.equals("nap")); }
+		boolean waking;
 		final Anim.Motion m = new Anim.Motion();
 	}
 
@@ -78,8 +79,8 @@ public final class ClientLife {
 					int was = s.flags & LYING;
 					s.flags = c.getIntOr("s", 0); s.look = c.getIntOr("l", -1);
 					int lie = s.flags & LYING;
-					if (lie != 0 && was == 0) { s.g = (lie & 128) != 0 ? "sleep" : "nap"; s.gAt = now(0); s.gTicks = 1 << 24; s.gOther = -1; s.rest.clear(); }
-					else if (lie == 0 && was != 0) s.gTicks = (int) (now(0) - s.gAt) + 8;       // (up: eased over 8 ticks)
+					if (lie != 0 && was == 0) { s.g = (lie & 128) != 0 ? "sleep" : "nap"; s.gAt = now(0) - ((s.flags & 512) != 0 ? 40 : 0); s.gTicks = 1 << 24; s.gOther = -1; s.rest.clear(); s.waking = false; }      // (512: it was asleep before you ever saw it)
+					else if (lie == 0 && was != 0) { s.waking = (was & 128) != 0 && s.g.equals("sleep"); s.gTicks = (int) (now(0) - s.gAt) + (s.waking ? Anim.WAKE : 10); }       // (up: sat up, a stretch, and to its feet)
 				}
 			}
 			case "lifeg" -> {

@@ -25,7 +25,7 @@ public final class Handover {
 	private Handover() {}
 
 	static final double NEAR = 16;
-	private record Come(ServerPlayer p, String key, Rooms.Live l, TamableAnimal host, Vec3 at, float yaw, int tick) {}
+	private record Come(ServerPlayer p, String key, Rooms.Live l, TamableAnimal host, Vec3 at, float yaw, int tick, int lying) {}
 	static final class Stay { Rooms.Live l; Vec3 at; float yaw; int tick; List<Entity> old = new ArrayList<>(); TamableAnimal now; }
 	private record Gone(int at, Runnable go) {}
 	private static final List<Come> COMING = new ArrayList<>();
@@ -47,7 +47,7 @@ public final class Handover {
 		Rooms.Live l = Rooms.resident(p, key);
 		if (l == null) return;
 		COMING.removeIf(c -> c.p == p && c.key.equals(key));
-		COMING.add(new Come(p, key, l, l.host, l.host.position(), l.host.yBodyRot, Life.now));
+		COMING.add(new Come(p, key, l, l.host, l.host.position(), l.host.yBodyRot, Life.now, Life.STATES.get(l.host) instanceof Life.S st ? st.lying : 0));
 		quiet = Life.now + 1;
 	}
 
@@ -59,7 +59,15 @@ public final class Handover {
 		for (Come c : COMING) {
 			if (c.p != p || !c.key.equals(i.key()) || Life.now - c.tick > 3 || c.host.level() != level) continue;
 			put(level, f, c.at, c.yaw);
-			int at = level.getServer().getTickCount() + 1;
+			// (asleep: the one that comes is asleep too, in the same bed, till everybody's been told so; and then it wakes)
+			Life.S st = c.lying == 0 ? null : Life.state(f);
+			int at = level.getServer().getTickCount() + (st == null ? 1 : 8);
+			if (st != null) {
+				st.already = Life.now + 34; Life.tell = Life.now + 12; net.blackmarket.companion.body.Bodies.soon(); LATER.add(new Gone(Life.now + 3, net.blackmarket.companion.body.Bodies::soon));
+				f.setYRot(c.yaw); f.setYBodyRot(c.yaw);
+				Life.lie(st, c.lying);
+				LATER.add(new Gone(Life.now + 20, () -> { if (f.isAlive() && st.lying != 0) { Life.end(st); st.noSleepUntil = Life.now + 2400; RoomDays.woken(p, f, st.r.key); } }));
+			}
 			Arrivals.show(f, at);
 			for (Entity d : body(level, f)) Arrivals.show(d, at);
 			LATER.add(new Gone(at, () -> { COMING.remove(c); Rooms.gone(c.l, c.host); }));
@@ -126,7 +134,7 @@ public final class Handover {
 
 	/** (Arrivals, at the end of its tick, once what's due has been shown) */
 	static void tick() {
-		COMING.removeIf(c -> Life.now - c.tick > 6);
+		COMING.removeIf(c -> Life.now - c.tick > (c.lying != 0 ? 16 : 6));
 		for (var it = List.copyOf(LATER).iterator(); it.hasNext();) { Gone g = it.next(); if (Life.now >= g.at || Life.now < g.at - 100) { LATER.remove(g); g.go.run(); } }
 	}
 }

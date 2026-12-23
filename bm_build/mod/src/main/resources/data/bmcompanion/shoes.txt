@@ -1,6 +1,7 @@
 # [feet] SHOES OFF (life/Barefoot, RoomShoes, Towels). @follower, then key: a line | another | another
 # sh: off (down on the beach, and off they come) sun (lying about in it) on (time to go) steal (Bender's got one) back (got it back) rack (onto the rack, at home) nails ({color}: just painted) bare (polish off)
 #     guest (called on somebody, and left theirs on the rack, or by the door) towel (picked a carpet on the sand to lie on) shade (one with a banner by it)
+#     cold (bare feet on a cold floor) wade (paddling, and a wave comes)
 # sh.likes: the carpets it likes best, favorite first
 # sh.colors: what they'd paint their toenails, by name, and the color: name #rrggbb
 @emma
@@ -17,6 +18,8 @@ sh.guest: I took them off at the door! That's MANNERS! I've got SOME! | My shoes
 sh.towel: This one! This one's MINE! I'm calling it! | A towel! It's like a bed, but the whole OUTSIDE is the bedroom! | Everybody get a towel next to me! No, NEXT to me!
 sh.shade: It's got its own little ROOF! It's a towel HOUSE! | I'm in the shade, and my feet are in the sun. I've got BOTH!
 sh.likes: pink | yellow | magenta
+sh.cold: COLD FLOOR! COLD COLD COLD! | Eep! The floor bit my toes!
+sh.wade: It's trying to CATCH me! It got one toe! | Hee! Come back here, ocean! I wasn't done!
 @celi
 sh.off: Boots off. Say one word about it. | Ugh. Half the beach was already in there. | These took a whole winter to break in. They're standing up straight, or nobody sits.
 sh.sun: Five minutes. If I look peaceful, it's a trick of the light. | Don't tell Leo I took a day off. He'll want one. | The sun and I have an agreement. It stays up there.
@@ -31,6 +34,8 @@ sh.guest: Boots by the door. I'm a guest, not an animal. | Off they come. If any
 sh.towel: Mine. Go find your own. | Fine. It beats sand in everything I own. | I've slept on ice shelves. I think I can manage a towel.
 sh.shade: Shade. Finally, somebody around here with SENSE. | This spot's taken. It was taken before I got here. | Oh, that's better. If anybody moves that banner, I'll move THEM.
 sh.likes: light_blue | blue | black
+sh.cold: Huh. Cold. Finally, something in this house I LIKE. | It's just a floor. ...Fine, I'm moving, but only because I want to.
+sh.wade: Is that all you've got, ocean? | Okay. Okay, that one was cold even for ME.
 @ava
 sh.off: There. Heels together, toes to the sea. Very proper. Almost. | I'd forgotten how this feels. The sand lets you in. | Nobody's looking. And if they are, they may take theirs off too.
 sh.sun: Just listen to it. In, and out. | I used to dream of a warm day. It's better than I dreamed it. | You sit too, sweetie. The world can hold itself up a minute.
@@ -45,6 +50,8 @@ sh.guest: I've left my slippers at the door, sweetie. I'd hate to tread the tide
 sh.towel: How thoughtful. Somebody's laid this out for me. | Oh, this will do beautifully. Come, there's room beside me. | I've had thrones less comfortable than this, darling.
 sh.shade: A bit of shade, and the sea to look at. I won't ask for another thing. | How lovely. It's like sitting under a sail.
 sh.likes: cyan | white | purple
+sh.cold: Oh! That floor's like January. | Ooh, my goodness. Somebody ought to buy a rug.
+sh.wade: It still knows me. Listen to it. | Oh! That one had some reach!
 @pearlq
 sh.off: Off! OFF, you leather prisons! | Barefoot on a beach! That's how I ran a whole SHIP! | There they go! Moored side by side! Nobody untie them!
 sh.sun: Ahhh. If anybody wants a queen, I've sunk. | This is the job I APPLIED for! | Wake me when the tide's at my knees. Not before.
@@ -59,6 +66,8 @@ sh.guest: Shoes off, permission to come aboard! | I've docked them by yours! Min
 sh.towel: I claim this towel! There! It's a COUNTRY now! | Land ho! Soft, square, and nobody's name on it! | Scooch over, all of you! Your Aunt Pearl's coming in to land!
 sh.shade: A flag of my OWN! I've been promoted! | Shade! Somebody fetch me a drink with a FRUIT on it!
 sh.likes: red | yellow | orange
+sh.cold: YOW! Who put WINTER in the floor?! | Abandon ship! To the RUG!
+sh.wade: You'll have to do better than THAT, you old puddle! | HA! It got my hem! It's MISSED me!
 @bender
 sh.got: (a SHOE! Just LYING there! With NOBODY in it! It's the best day of his LIFE!) | (he's picked the left one. It's the one that smells more like somebody.) | (he took it very gently. Then he RAN.)
 @keeper
@@ -70,3 +79,5 @@ sh.colors: heart-thread pink #ff8ad8 | spun gold #e8b648 | twilight violet #9a7b
 sh.towel: Oh, somebody's weaving! It's good, tight work. I'd be proud of it. | I'll sit here, dear. It'd be rude not to, with all those threads holding hands.
 sh.shade: A bit of cloth overhead and a bit beneath. That's all a house is, you know. | How kind. The sun does fade one so.
 sh.likes: magenta | purple | pink
+sh.cold: Oh! That's a floor that never had a blanket. | Brr! I should knit this house some socks.
+sh.wade: It comes and it goes, and it never drops a stitch. | Ooh! It tickles!

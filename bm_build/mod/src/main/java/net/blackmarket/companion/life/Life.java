@@ -64,6 +64,7 @@ public final class Life {
 		Scenes.Run scene;
 		int lastGesture, stage;
 		int gestureEnds;                           // (3.6e)
+		int rising, risen, already;                // (waking: sat up, stretched and off the bed by then; it's lying there already, as it's first seen)
 		int exert;                                 // (jumping jacks, push-ups: till then, nothing smaller cuts in)
 		net.minecraft.world.entity.decoration.Cushion cushion;   // (the cushion its idle seat is on, or headed for)
 		BlockPos bedPos;                                         // (3.5p: the bed HEAD block it's headed to / sleeping on at night)
@@ -103,6 +104,7 @@ public final class Life {
 	public static void stopping() {
 		Barefoot.stopping();   // [feet]
 		Seat.stopping();   // [skirts]
+		Dreams.stopping(); Pranks.stopping();
 		Forms.stopping(); Blasts.stopping(); Handover.stopping(); Away.stopping(); Bits.stopping(); Heard.save(); Chatter.stopping(); Sights.stopping(); Hearts.stopping(); Travelling.stopping(); Pearlman.stopping(); Dangers.stopping(); Gear.stopping(); Perils.stopping(); Opinions.stopping(); Homecoming.stopping(); Doubles.stopping(); Wardrobe.stopping(); Doings.stopping(); Dress.stopping(); Outdoors.stopping(); Haunts.stopping(); Trance.stopping(); Chase.stopping(); Temper.stopping(); Modes.stopping(); Squabbles.stopping(); for (S st : STATES.values()) { drop(st); if (st.lying != 0) up(st); } HomeLife.stopping(server); Bonds.save(); }
 
 	public static void init() {
@@ -141,7 +143,9 @@ public final class Life {
 		EmmaAxe.init();
 		GearCombos.init();
 		Barefoot.init();   // [feet]
-		ServerTickEvents.END_SERVER_TICK.register(sv -> { if (Roster.ready() && now % 20 == 13) try { Headroom.tick(); Outdoors.tide(sv); } catch (Exception x) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: headroom", x); } });
+		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STARTED.register(Pranks::load);
+		net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(sv -> { if (Roster.ready()) Pranks.run(); });
+		ServerTickEvents.END_SERVER_TICK.register(sv -> { if (Roster.ready() && now % 20 == 13) try { Headroom.tick(); Outdoors.tide(sv); Dreams.tick(); Pranks.tick(sv); } catch (Exception x) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: headroom", x); } });
 	}
 
 	/** the client's half of the roster (bodies, bones, voices) */
@@ -227,6 +231,7 @@ public final class Life {
 		if (f.isNoAi() || f.entityTags().contains("bm.lfh")) fl |= 32;
 		if (hovering(f)) fl |= 64;
 		if (st.lying != 0) fl |= st.lying == 1 ? 128 : 256;
+		if (now < st.already) fl |= 512;
 		boolean sittingNow = (fl & 1) != 0;
 		if (sittingNow && (st.flags & 1) == 0 && !Cushions.seated(st)) {
 			// (3.5j: cancel any leftover standalone gesture like Touch.pet's "lean" the instant a follower sits!)
@@ -276,6 +281,8 @@ public final class Life {
 			|| f.entityTags().contains("bm.lfh");
 	}
 
+	/** (/bmcompanion prank) */
+	public static int prank(ServerPlayer p, String kind) { return kind.equals("even") ? Pranks.due(p) : Pranks.now(p, kind) ? 1 : 0; }
 	/** (body/FollowerAI) it isn't stuck: it's sat down with its legs out, or is where a moment of its own has it */
 	public static boolean settled(TamableAnimal f) {
 		S st = STATES.get(f);
@@ -283,7 +290,7 @@ public final class Life {
 		if (Barefoot.posed(f)) return true;   // [feet]
 		return !st.sat.isEmpty() && now < st.satEnds || st.lying != 0 || st.moveTo == null && (st.act.equals("shore") || st.act.equals("haunt") || st.act.equals("dance"));
 	}
-	static boolean free(S st) { return st.act.isEmpty() && !st.f.entityTags().contains(Trance.TAG) && !busy(st) && st.f.getTarget() == null; }
+	static boolean free(S st) { return now >= st.rising && st.act.isEmpty() && !st.f.entityTags().contains(Trance.TAG) && !busy(st) && st.f.getTarget() == null; }
 
 	/** stop what it's doing (its gesture too) */
 	static void end(S st) {
@@ -311,6 +318,7 @@ public final class Life {
 		st.f.addTag("bm.lfz");
 		bare(st, true);
 		face(st.f, st.r, "asleep", 24000);                                       // (3.7f: eyes shut, not half shut)
+		tell = Math.max(tell, now + 2);                                          // (and down it goes, not in half a second)
 	}
 
 	private static void loosen(S st) {
@@ -319,7 +327,7 @@ public final class Life {
 		if (Barefoot.posed(st.f)) return;   // [feet]
 		st.f.removeTag("bm.lfz");
 	}
-	static final java.util.Set<String> WORKOUT = java.util.Set.of("jacks", "pushup"), SMALL = java.util.Set.of("nod", "shake", "tilt", "wave", "hop", "spin", "cheer", "laugh", "flinch", "point", "shrug", "stretch", "yawn", "scratch", "lookup", "headdown", "clap", "wiggle", "lean", "twirl", "scribble", "sniff", "shiver");
+	static final java.util.Set<String> WORKOUT = java.util.Set.of("jacks", "pushup", "zombie"), SMALL = java.util.Set.of("nod", "shake", "tilt", "wave", "hop", "spin", "cheer", "laugh", "flinch", "point", "shrug", "stretch", "yawn", "scratch", "lookup", "headdown", "clap", "wiggle", "lean", "twirl", "scribble", "sniff", "shiver");
 
 	/** 3.7f (body/Glue, before a tick's movement is sent): a sleeper brushed against slid as much as a block off its bed, and stayed there. It stays where it lay down */
 	public static void holdSleepers() {
@@ -338,7 +346,7 @@ public final class Life {
 	public static void straighten(net.minecraft.server.level.ServerLevel l, TamableAnimal f, List<? extends Entity> parts) {
 		S st = STATES.get(f);
 		if (st == null) return;
-		Float want = st.lying != 0 ? (Float) st.laidYaw : !st.sat.isEmpty() && now < st.satEnds ? (Float) st.satYaw : null;      // (nor does one who's sitting turn round on the spot, skirt and all, as you walk about)
+		Float want = st.lying != 0 || now < st.rising ? (Float) st.laidYaw : !st.sat.isEmpty() && now < st.satEnds ? (Float) st.satYaw : null;      // (nor does one who's sitting turn round on the spot, skirt and all, as you walk about)
 		if (Barefoot.facing(f) instanceof Float y) want = y;   // [feet]
 		if (want == null) return;
 		Float off = null;
@@ -367,7 +375,12 @@ public final class Life {
 		}
 	}
 
+	/** how long it takes to get out of bed (Anim.WAKE is the same) */
+	static final int RISE = 52;
 	static void up(S st) {
+		// (the owner: "if I summon a sleeping follower in their room, they shouldn't snap up. There should be a proper wake up animation played": the client has it sit up, stretch, and get to its feet; nothing hurries it, but a fight)
+		st.rising = st.lying == 1 && st.f.getTarget() == null ? now + RISE : 0;
+		tell = Math.max(tell, now + 2);
 		st.lying = 0; st.laidAt = null; bare(st, false);
 		st.f.removeTag("bm.lfz");
 		face(st.f, st.r, "sleepy", 10);
@@ -397,8 +410,10 @@ public final class Life {
 
 	/** the flags and look targets of the roster followers near p, when they've changed */
 	static final Map<UUID, String> SENT = new HashMap<>();
+	/** (till then, every tick: somebody's just turned up asleep) */
+	static int tell = -1;
 	static void states(ServerPlayer p) {
-		if (!ServerPlayNetworking.canSend(p, BmPayload.ToClient.TYPE) || now % 10 != 0) return;
+		if (!ServerPlayNetworking.canSend(p, BmPayload.ToClient.TYPE) || now % 10 != 0 && now > tell) return;
 		ListTag l = new ListTag();
 		StringBuilder key = new StringBuilder();
 		for (S st : STATES.values()) {
@@ -420,7 +435,7 @@ public final class Life {
 	/** a move the follower makes on its own bones (the client's Anim): wave, nod, cheer, sit, nap ... ("stop": back to normal) */
 	public static void gesture(Entity host, String g, int ticks, int other) {
 		if (host.level().getServer() == null) return;
-		if (host instanceof TamableAnimal sl && STATES.get(sl) instanceof S z && z.lying != 0 && !g.startsWith("hide:") && !g.startsWith("show:")) return;      // (asleep)
+		if (host instanceof TamableAnimal sl && STATES.get(sl) instanceof S z && (z.lying != 0 || now < z.rising) && !g.startsWith("hide:") && !g.startsWith("show:")) return;      // (asleep, or only just up)
 		// (the owner: "A follower doing exercise seems to interrupt themselves with idle animations at times": a nod, a wave, a hop; and the pack's own fidgets, which the tag keeps off it)
 		if (host instanceof TamableAnimal w && STATES.get(w) instanceof S x) {
 			if (WORKOUT.contains(g)) { x.exert = now + ticks; w.addTag("bm.lfz"); }
@@ -555,7 +570,7 @@ public final class Life {
 			if (st == null || f.getTarget() != null || f.getOwner() == null || f.distanceToSqr(f.getOwner()) >= 16 * 16) return false;
 			if (st.act.equals("pose") && st.moveTo == null) return true;
 			if (Barefoot.posed(f)) return true;   // [feet]
-			if (st.lying != 0 || st.act.equals("seat") && st.stage >= 1 && st.moveTo == null) return true;
+			if (st.lying != 0 || now < st.rising || st.act.equals("seat") && st.stage >= 1 && st.moveTo == null) return true;
 			return st.scene != null && st.scene.gathered && !st.scene.done && st.moveTo == null;
 		}
 		@Override public boolean canContinueToUse() { return canUse(); }
@@ -569,7 +584,7 @@ public final class Life {
 		S st() { return STATES.get(f); }
 		@Override public boolean canUse() {
 			S st = st();
-			return st != null && st.moveTo != null && !busy(st) && f.getTarget() == null && f.getOwner() != null && f.distanceToSqr(f.getOwner()) < 24 * 24;
+			return st != null && st.moveTo != null && now >= st.rising && !busy(st) && f.getTarget() == null && f.getOwner() != null && f.distanceToSqr(f.getOwner()) < 24 * 24;
 		}
 		@Override public boolean canContinueToUse() { return canUse(); }
 		@Override public void tick() {

@@ -476,6 +476,13 @@ public final class Hearts {
 		if (id.equals(m.songId)) return;
 		m.songId = id;
 		if (!id.isEmpty() && Travelling.playing(p).isEmpty()) for (Life.S st : crew) if (st.r.key.equals("neighbor")) Travelling.heard(p, id, st);
+		// (one of theirs that they can't stand)
+		if (!id.isEmpty()) for (Life.S st : crew) if (st.lying == 0 && RoomLife.ear(st.r.key, id) < 0 && st.f.distanceTo(p) < 16) {
+			boolean stern = Modes.stern(st.f);
+			if (!Life.busy(st)) Life.gesture(st.f, "shake", 34, -1);
+			Life.face(st.f, st.r, stern ? "angry" : "worried", 160);
+			RoomDays.owe(p, st.f, st.r.key, "jk.hate", stern ? "angry" : "worried");
+		}
 		String who = SONGS.get(id);
 		if (who == null) return;
 		for (Life.S st : crew) {

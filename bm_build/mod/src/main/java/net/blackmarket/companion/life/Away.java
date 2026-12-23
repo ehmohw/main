@@ -26,7 +26,7 @@ final class Away {
 		float yaw, pitch; Vec3 pos = Vec3.ZERO; int since = 0, next = 0, done = 0; boolean owl; UUID who; String last = "";
 		Life.S st; String act = ""; int until;                                               // (on its way over)
 	}
-	private static final class Fly { Display.ItemDisplay e; Vec3 from; ServerPlayer to; int t0, dur; String item; }
+	private static final class Fly { Display.ItemDisplay e; Vec3 from; net.minecraft.world.entity.LivingEntity to; int t0, dur; String item; }
 	private static final Map<UUID, At> PLAYERS = new HashMap<>();
 	private static final List<Fly> FLYING = new ArrayList<>();
 	static void stopping() { PLAYERS.clear(); for (Fly f : FLYING) if (f.e != null) f.e.discard(); FLYING.clear(); }
@@ -110,7 +110,9 @@ final class Away {
 	}
 
 	/** something light, in an arc, onto your chest: a picture of it, and a puff where it lands. It doesn't touch you */
-	static void toss(Life.S st, ServerPlayer p, String item) {
+	/** (Pranks) at another of them */
+	static void snowball(Life.S st, net.minecraft.world.entity.LivingEntity at) { toss(st, at, "snowball"); }
+	static void toss(Life.S st, net.minecraft.world.entity.LivingEntity p, String item) {
 		if (!(st.f.level() instanceof ServerLevel l) || p.level() != l) return;
 		Fly f = new Fly();
 		f.from = st.f.position().add(0, st.f.getBbHeight() * 0.8 + 0.2, 0); f.to = p; f.item = item; f.t0 = Life.now + 5; f.dur = 8 + (int) Math.min(10, st.f.distanceTo(p));

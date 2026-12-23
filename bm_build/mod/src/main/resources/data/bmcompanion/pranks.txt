@@ -1,0 +1,374 @@
+# PRANKS (life/Pranks), and a record taken off (life/RoomLife). @follower, then key: a line | another. {other}: the other one in it
+# pr.eek: somebody's jumped out at it    pr.frame: it's found its picture hung upside down    pr.back: told there's something on its back, and there isn't    pr.hey: telling {other} there's something on its back (only those who'd do it)    pr.copy: it's caught {other} walking just like it    pr.snow: a snowball, from nobody
+# pr.did: it was its prank    pr.fake: what it writes in {other}'s book, as if it were {other}    pr.cross: what it writes under that, in its own book    pr.pay: it's got its own back
+# jk.off: you've turned off the record it put on
+@emma
+pr.hey: Um. Don't move, {other}. There's something on your back.
+pr.eek: EEEEEE! ...Again! Do it AGAIN! | WAAH! {other}! I almost bopped you with my AXE!
+pr.frame: Wait. Is it upside down, or am I? | Somebody flipped it! I'm going to flip THEM! Gently!
+pr.back: Where?! Is it a bug?! Is it a NICE bug?! ...There's nothing there, is there. | Get it off get it off get it... HEY!
+pr.copy: Do I REALLY swing my arms that much? ...I DO! That's so funny! | {other}'s being me! I want to be {other}!
+pr.snow: SNOWBALL! Who did that?! I'm not even mad! I'm IMPRESSED! | It went down my BACK! Bender, was that you?!
+pr.did: Hee hee hee! Got you! GOT you! | That was ME! I did it! I've been planning it for a whole MINUTE!
+pr.fake: Dear diary, I am {other}, and I think Emma is the funniest person in the world. The end. | Today I, {other}, danced in my socks and nobody saw. (EMMA SAW.)
+pr.cross: This wasn't me! This was an IMPOSTOR! ...The drawing's pretty good though. | I know this handwriting, and it is VERY sneaky handwriting!
+pr.pay: That's for the last one, {other}! Now we're EVEN! Hug? | Revenge! REVENGE! Okay, I'm done, that felt weird.
+jk.off: Hey! That was the good part! ALL of it was the good part! | Oh. I was... I was dancing to that.
+@celi
+pr.hey: Hey, {other}. What's that on your back?
+pr.eek: GAH! I will END you, {other}! ...Good one. | Do that again and you'll be wearing this spear.
+pr.frame: Okay. Who wants to die. | Upside down. Hilarious. I'm laughing on the INSIDE.
+pr.back: What? Where? ...I hate you so much. | If there's really something there, and you're laughing...
+pr.copy: I do NOT walk like that. ...Do I walk like that? | Stop it, {other}. You don't have the hips for it.
+pr.snow: Oh, it's ON. Whoever that was. It's so on. | Snow? You threw SNOW at ME? That's like throwing water at a fish.
+pr.did: Ha! Your FACE. Oh, that's going to keep me warm for a week. | What? Me? I've been standing here. Being cool.
+pr.fake: Dear diary, Celi is right about everything. Signed, {other}, who is wrong about everything. | I, {other}, cried at a cloud today.
+pr.cross: Cute. I'll remember this. I remember everything. | Whoever wrote this has terrible handwriting and a short future.
+pr.pay: Remember last time, {other}? Yeah. So do I. | That's one each. Want to go for best of three?
+jk.off: Excuse me. I was LISTENING to that. | Touch my music again and lose the hand.
+@leo
+pr.hey: {other}. Your back.
+pr.eek: I heard you. | Footsteps, {other}. Lighter next time.
+pr.frame: Hm. Upside down. Better, maybe. | Somebody's bored.
+pr.back: No, there isn't. | ...Nothing there. Good try.
+pr.copy: Shoulders back, {other}. | You're out of step.
+pr.snow: Hm. Good arm. | Cold.
+pr.did: That was me. | Boo.
+pr.fake: Today I, {other}, checked the doors. (I didn't.) | I am {other}. I talk a lot.
+pr.cross: Not mine. | Spelled "shield" wrong.
+pr.pay: Even. | I waited, {other}.
+jk.off: I liked that one. | Oh. All right.
+@cecil
+pr.hey: Uh oh! {other}! On your back! Is that supposed to have LEGS?!
+pr.eek: AAAAH! I turned my hat into a SANDWICH! Look what you did! | WAAH! Don't sneak up on a guy with a WAND!
+pr.frame: Did I do that? I didn't do that. DID I do that?! | It's upside down! Or gravity's off again!
+pr.back: Is it the goose?! TELL me it's not the goose! | I can't see it! It must be an INVISIBLE thing! ...Oh. Ohhh.
+pr.copy: Hey, that guy looks just like me! Handsome fella! | Quit it, {other}! There's only room for one wizard who trips like that!
+pr.snow: It's snowing! Only on ME! I KNEW I'd get that spell right! | Who threw that?! Come out! I'll turn you into a... into a something!
+pr.did: Ta-daaa! And for my next trick, RUNNING AWAY! | That wasn't magic, folks! That was TALENT!
+pr.fake: I'm {other} and I think wizards are the BEST! Especially the short ones! | Dear diary, today I, {other}, got turned blue and I LIKED it!
+pr.cross: Somebody's been in my book! And they spelled "abracadabra" RIGHT! That's how I know! | I didn't write this! I don't think! I had soup that day!
+pr.pay: HA! Payback, {other}! It's like magic, but MEANER! | We're even! Unless you were gonna do another one! Then I'm TWO ahead!
+jk.off: Aw, come on, kid! I was just gettin' to my solo! | Hey! I had a whole ROUTINE goin'!
+@kw
+pr.hey: Don't turn around, {other}.
+pr.eek: You startled me. Do you know how long it's been? I may keep this one. | Ah. So that's what I do to people.
+pr.frame: Somebody turned it over, to see what I'd hidden behind it. Nothing. They'll wonder. | Upside down. I've seen the world that way. It isn't so different.
+pr.back: There's always something at my back. It's usually me. | You're lying. It's a warm little lie. Thank you.
+pr.copy: You wear me badly, {other}. Take me off, before it sticks. | Careful. That's how I started, too.
+pr.snow: Cold. A child's sort of cruelty. I'd forgotten that there was one. | Somebody's laughing behind their hand. I can hear the shape of it.
+pr.did: It was only a small fright. I put it right back when I was done. | There. You laughed, afterward. That part's new to me.
+pr.fake: I am {other}, and I sleep perfectly well, and there's nothing under the bed. I asked it. | Tonight I, {other}, left the door open an inch. I can't think why.
+pr.cross: A forged page. How touching, to be worth forging. | This one isn't mine. Mine don't rhyme.
+pr.pay: I'm patient, {other}. I waited until you'd forgotten. | Now we've each frightened the other. I believe that's called being friends.
+jk.off: I was using that. | And the quiet comes back in. You might've warned me.
+@demo
+pr.eek: I'd my hand on the blade, you lunatic! | Three wars I lived through, and it'll be a joke that kills me!
+pr.frame: Who's been at my wall? Speak up! I'll find out anyway. | Upside down. In my day that was a declaration of war.
+pr.back: Where? WHERE? ...You'll pay for that, and with interest. | A knife? Is it a knife? It's usually a knife.
+pr.copy: Mock my limp, would you, {other}? I'll GIVE you a limp. | That's how I walk, is it? No wonder they ran.
+pr.snow: AMBUSH! ...It's snow. I'm not getting up off the floor yet. | Whoever threw that, I respect you, and I'll bury you.
+pr.did: Ha! Haha! I'd forgotten. It's better than winning. | Got you. Don't look so sour. Nobody bled.
+pr.fake: I, {other}, owe Democratus forty gold and an apology. | Dear diary, that Democratus is a fine figure of a man.
+pr.cross: LIES. Good ones. But lies. | Forged. I'd know. I've hanged for less than this.
+pr.pay: I never forget a debt, {other}. Consider it settled. | That's for before. I've been carrying it about like a stone in my boot.
+jk.off: I was enjoying that. I don't enjoy much. | Put. It. Back.
+@apo
+pr.hey: {other}. Do not be alarmed. Something has settled on you.
+pr.eek: I did not scream. That was an incantation. | HOW DARE... my HEART, {other}. It is three thousand years old.
+pr.frame: Someone has inverted my art. It is now art about ME. | I leave for ONE moment.
+pr.back: Remove it. REMOVE it. ...There is nothing. There was never anything. I see. | If it is a spider, I shall need a moment, and a chair.
+pr.copy: That is NOT how I glide. | Remarkable. You have captured everything but the dignity, {other}.
+pr.snow: I have been STRUCK. By WEATHER. | You will find that I have a long memory, and a longer tail.
+pr.did: Behold! My wickedness returns! ...In a small way. On weekends. | It was I. It is always I. I even practiced the laugh.
+pr.fake: I, {other}, have never coiled gracefully, and I lie awake over it. | Dear diary, how I envy Apophiss his vowels.
+pr.cross: A forgery. The penmanship is barbaric. I shall have it framed. | I did not write this. I would have used a semicolon.
+pr.pay: Vengeance, {other}. Served, as is traditional, at tea. | I had it in my calendar. Under "V."
+jk.off: One does not silence a serpent's aria. | I was CONDUCTING.
+@pearl
+pr.hey: Hey, {other}! Ya got somethin' on your back! Is it for sale?!
+pr.eek: TAKE THE WALLET! TAKE THE... oh, it's YOU! | YEESH! That's ten years off my warranty!
+pr.frame: Upside down! That's fifty percent off, automatically! | Hey! Who flipped the merchandise?!
+pr.back: Is it a price tag?! Did somebody TAG me?! | Get it off! Wait, is it worth anything?
+pr.copy: Hey, that's MY waddle! I got a patent pendin' on that waddle! | You owe me royalties, {other}!
+pr.snow: FREE SNOW! ...I mean, OW! | Who's throwin' product?! That's inventory!
+pr.did: No refunds! NO REFUNDS! | Gotcha! That one's on the house!
+pr.fake: Dear diary, I, {other}, would like to buy everything Pearlman's got. At full price. | I'm {other} and I tip GREAT.
+pr.cross: Counterfeit! I know counterfeit! I SELL counterfeit! | Not mine! I'd have charged for it!
+pr.pay: Paid in full, {other}! Here's your receipt! | Interest! That's what THAT was! Compounded!
+jk.off: Hey! I paid for the whole song! Well, YOU did! | That was the shop music! Sales are gonna TANK!
+@tul
+pr.hey: Avast, {other}! There be somethin' on yer back!
+pr.eek: ARRGH! Ye scared the life back INTO me! | By the brine! I nearly left me bones behind!
+pr.frame: She's capsized! Right her, lads! | Upside down, is it? So were me last ship.
+pr.back: Is it a gull? It's always a gull. | There's nothin' on me back but me BACK, ye rascal!
+pr.copy: That's a fine rollin' gait, {other}! Did ye earn it, or steal it? | Two captains! That's one too many!
+pr.snow: FIRED UPON! Return the... with WHAT? | Ha! That's gone right through me ribs!
+pr.did: Har har HAR! I've still got it! I've not got much, but I've got THAT! | 'Twas I! Fair winds, I'm off!
+pr.fake: I, {other}, be scared o' rowboats. | Dear log, Tulvir's the handsomest ghost I ever did see. Signed, {other}.
+pr.cross: Pirates've been at me log! OTHER pirates! | That's not me hand. I've only the one, and it's not that.
+pr.pay: A broadside for a broadside, {other}! | Dead men tell no tales, but they do hold a grudge!
+jk.off: I were sailin' on that tune! | Ye've dropped me anchor mid-verse!
+@omega
+pr.eek: ...You have frightened a ghost. You may put that on your headstone. | Oh. For a moment I felt my heart. Thank you.
+pr.frame: Someone has turned it to face the ones below. They will be pleased. | It hangs as I see it, sometimes.
+pr.back: There are many things at my back. They all have names. | I felt nothing. I seldom do. It was kind of you to pretend.
+pr.copy: You walk as I do, {other}. Not so soon, please. | Behind me? That is my place, usually.
+pr.snow: Snow. It does not melt on me. I will keep it for you. | A little cold thing, thrown with love. I have had worse flowers.
+pr.did: Boo. I believe that is the word. | That was humor. I have been studying it.
+pr.fake: I am {other}, and I will live for a very, very long time. | Tonight I, {other}, said hello to the graveyard. It was only polite.
+pr.cross: Another hand was here. It was a warm one. | I did not write this. But I will keep it, as I keep everything.
+pr.pay: The dead are patient, {other}. | It is balanced now. I like things to be balanced.
+jk.off: It was so nearly finished. It is always so nearly finished. | Silence again. I know it well. I had hoped for a change.
+@fishy
+pr.eek: GLUB! I say! I've swallowed my GRAVEL! | Goodness! I went twice round the castle!
+pr.frame: Is it upside down? I'm never certain which way I am! | What a jape! What a WHEEZE!
+pr.back: My back? Which bit's that? | I've turned round nine times and I've forgotten what I'm looking for!
+pr.copy: Oh, bravo! That's me to the fin, {other}! | Do I really bob like that? How dashing!
+pr.snow: Frozen water! From ABOVE! What will they think of next? | I say! Good shot, whoever you are!
+pr.did: Tee hee! It was I! In the parlor! With the BUBBLES! | Did you see? I was TERRIBLY frightening!
+pr.fake: I'm {other}, and I wish I'd a tank of my own. | Dear diary, one simply can't have too many goldfish. Yours, {other}.
+pr.cross: This isn't mine! It's DRY! | An impostor! In my memoirs! How thrilling!
+pr.pay: Aha! I remembered! I NEVER remember! Take THAT, {other}! | We're quits, old bean! Shake fins?
+jk.off: Oh! And I'd just got my fins in time! | I say, that was rather a good bit.
+@dennis
+pr.eek: YE EEJIT! I'd a hammer in me hand! | Me heart! It's gone clean off its hinges!
+pr.frame: That's not level! That's not level at ALL! | Upside down! I'll have to do the whole WALL again!
+pr.back: Is it a ladder? Have I left a ladder on? | There's nothin' there, ye chancer!
+pr.copy: That's not how I walk! That's how I walk on a FRIDAY! | Good man, {other}! Now carry a plank while ye're at it!
+pr.snow: Right! Who's slingin' wet cement?! | Hard hats! HARD HATS!
+pr.did: Ha! Had ye! Hook, line and scaffoldin'! | 'Twas me! Bill's in the post!
+pr.fake: I'm {other} and I measured it ONCE. | Dear diary, I'd be lost without that Dennis. Signed, {other}.
+pr.cross: Shoddy forgery. No foundations. | That wasn't me. Mine has gravy on it.
+pr.pay: That's yer snag list done, {other}! | Even Steven! Mind yer step!
+jk.off: I was hammerin' to that! Now I've lost me count! | Ah, here! It was only gettin' goin'!
+@pistachio
+pr.eek: Oh! OH! I've flung the teacups! | Goodness! I've gone quite see-through!
+pr.frame: Upside down! And with GUESTS about! | I dusted it only this morning! Was it me? Did I dust it over?
+pr.back: Is it lint?! Oh, don't say it's LINT! | I can't have something on my back, {sir}! I'm on DUTY!
+pr.copy: Why, {other}, what excellent posture! | Am I that hurried? I shall hurry more slowly.
+pr.snow: Oh dear! I'll fetch a mop! I'll fetch a small shovel! | Struck! In the waistcoat!
+pr.did: It was I. I'm so sorry. I'm not very sorry. | Boo, if you'll pardon the expression.
+pr.fake: I, {other}, promise to use a coaster from now on. | Dear diary, the toast was perfect. It always is. Yours, {other}.
+pr.cross: This isn't my hand! Mine's ironed! | Somebody has written in my book, and they didn't wipe their feet.
+pr.pay: I put salt in your sugar, {other}. In a manner of speaking. | There. We're even, and tea's at four.
+jk.off: Oh! Was it too loud? I am sorry! It was only that I'd got to the nice bit. | Very good, {sir}. I'll hum it.
+@ashur
+pr.hey: {other}! There's a BIG thing on your back! With EYES!
+pr.eek: RAAAAR! ...Oh! I burped FIRE! Sorry! | You scared me and now the rug's a bit on fire!
+pr.frame: It's upside down! I'll stand on my HEAD! | Who did that?! I'll STOMP them! Stomp!
+pr.back: Is it a TAIL?! Did I grow a TAIL?! | Get it get it get it! ...You TRICKED me!
+pr.copy: You have to stomp HARDER, {other}! Like THIS! | You're me! Then I'm YOU! What do you like to eat?!
+pr.snow: It MELTED! I WIN! | Hey! Ha! Do another one! I'll catch it in my MOUTH!
+pr.did: I did it! I was SO quiet! Did you hear how quiet?! | Got you got you got you!
+pr.fake: I am {other} and I wish I was a volcano. | Dear diary, Ashur is SO BIG. From {other}.
+pr.cross: I didn't write this! There's no burn marks! | Somebody ELSE did this page! It's very GOOD! Hey!
+pr.pay: That's for before! RAWR! Okay, friends again! | I remembered ALL DAY, {other}!
+jk.off: NOOO! That was my STOMPING song! | I wasn't DONE! ...Can it come back?
+@chef
+pr.eek: The EGGS! I have dropped the... I have CAUGHT the eggs! | You scare a man with a KNIFE?!
+pr.frame: It is upside down! Like a CAKE! I did not ORDER a cake! | WHO has flipped my picture? I only flip PANCAKES!
+pr.back: Is it FLOUR? It is always flour. | A SPOON? There is a spoon on me? ...There is NO spoon.
+pr.copy: More stomach, {other}! You must lead with the STOMACH! | You walk like me, now you must COOK like me! Impossible!
+pr.snow: Too COLD! Who serves this COLD?! | Sorbet! In my FACE!
+pr.did: HA! You have been SERVED! | A joke! With a pinch of SALT!
+pr.fake: I, {other}, ate the last meatball. I am sorry. I am NOT sorry. | Dear diary, Chef's soup made me weep. From {other}.
+pr.cross: This is not my recipe! There is no BUTTER in it! | Forgery! OVERCOOKED!
+pr.pay: Revenge is a dish, {other}, and I am a CHEF! | That was the dessert! For LAST time!
+jk.off: I STIR to that! Now the sauce does not know what to do! | You turn off the music, you turn off the FLAVOR!
+@neighbor
+pr.hey: Don't panic, {other}, but you've got a passenger.
+pr.eek: Whoa! You scratched my whole record! | Easy, {other}! You'll skip a man's heart like that!
+pr.frame: Somebody flipped it to the B-side. | Upside down. Huh. Kinda got a groove to it.
+pr.back: Somethin' on my back? Just the weight of the world, neighbor. ...Oh, you got me. | Is it a bee? Be cool. Is it a bee?
+pr.copy: You got the strut, {other}, but you ain't got the swing. | Now that's what I call a cover version.
+pr.snow: Cold open. I like it. | Whoever threw that's got rhythm.
+pr.did: Gotcha, neighbor. No hard feelin's. | That one goes out to you.
+pr.fake: I'm {other}, and I can't clap on the beat. | Dear diary, that Neighbor sure is smooth. Yours, {other}.
+pr.cross: Somebody's been samplin' my work. | Ain't my handwritin'. Mine leans back more.
+pr.pay: That's the encore, {other}. | What goes around comes around. Thirty-three times a minute.
+jk.off: Aw, neighbor. You never lift the needle mid-song. | Man. That was just about to get good.
+@ava
+pr.eek: OH! Oh, {other}, my nerves! ...Oh, that WAS funny. | Goodness! I nearly called on the Lord in the kitchen!
+pr.frame: Well, now it looks like the ceiling's having a party. | Somebody's been playing. Good. This house needs some playing.
+pr.back: Is it a leaf? Get it, honey, would you? ...Oh, you stinker. | I've had children climb my back for years. I'd never notice.
+pr.copy: Is that me? I look so busy! | Chin up, {other}. A queen's got to look where she's going.
+pr.snow: Oh! Who? No, don't tell me. Just run. | I raised a girl with a throwing arm. You'd better hope I missed.
+pr.did: It was me! I haven't done that since I was nine! | Oh, your face! I'm sorry, honey. I'm not sorry at all.
+pr.fake: I'm {other}, and I'm going to write my mother. | Dear diary, today I, {other}, ate all my vegetables.
+pr.cross: Somebody wrote in here. I think I'll leave it. It made me laugh. | Not mine, but it's sweet. I fixed one comma.
+pr.pay: I waited two whole days for that, {other}. I almost burst. | There. Even. Now come have some soup.
+jk.off: Oh, I was fond of that one. It's all right, honey. | I'd just gotten to humming.
+@pearlq
+pr.hey: Don't look now, {other}! There's something on your BACK!
+pr.eek: MUTINY! ...Ha! HA! Oh, you're HIRED! | I'll have your HEAD! ...No, I want your NERVE!
+pr.frame: Upside down! That's the distress signal! Who's in DISTRESS?! | Somebody's been aboard! I like their STYLE!
+pr.back: Is it a TREATY?! Did they pin a treaty on me?! | There's nothing there! Oh, that's a CLASSIC! I taught that one!
+pr.copy: Bigger, {other}! I take up the whole HALL when I walk! | Is that me? I'm MAGNIFICENT!
+pr.snow: BROADSIDE! Return fire! RETURN FIRE! | Direct hit! Somebody promote that sneak!
+pr.did: HA! Thirty years a queen, and I've still GOT it! | It was me! It's ALWAYS me! Tell the Council it was a ghost!
+pr.fake: I, {other}, hereby leave all my treasure to Pearl. | Dear diary, Pearl's my favorite. Don't tell Ava. Signed, {other}.
+pr.cross: A FORGERY! I've never been so proud! | I know a fake when I see one! I've MADE enough of 'em!
+pr.pay: Never cross a smuggler, {other}! We keep BOOKS! | That's one for one! Truce? ...I've got my fingers crossed!
+jk.off: I was mid-JIG! You don't stop a jig! That's how knees GO! | Belay that! That was MY tune!
+@bloo
+pr.eek: HRAH! ...Oh. You. Brave. | Don't. I almost sat on you.
+pr.frame: Bear's upside down. Bear doesn't mind. | Huh. Sky's at the bottom.
+pr.back: Is it snow? Usually snow. | Can't reach. Never could. Is it still there?
+pr.copy: Slower, {other}. | You need more bear.
+pr.snow: Nice. | Snow's home. Thanks.
+pr.did: Hrn hrn hrn. | That was me. I tiptoed.
+pr.fake: I'm {other}. I like Bloo. | Slept today. I'm {other}, not a bear.
+pr.cross: Too many words. Not me. | Somebody's pawprint. Small one.
+pr.pay: Bears remember. | Even now. Come sit.
+jk.off: Hrn. Was sleeping to that. | Too quiet now.
+@bender
+pr.hey: (he's staring at {other}'s back. He's growling at it, a little.)
+pr.eek: (he's jumped so high that he's come down on somebody else) | (WOOF! ...oh! It's a FRIEND! It's the best kind of scary!)
+pr.frame: (he's tilted his head. The picture's still upside down. He's tilted it the other way.) | (he's barking at the wall. The wall knows what it did.)
+pr.back: (he's going round and round. There IS something back there. It's a TAIL.) | (he'll get it this time. He'll get it. He's so close.)
+pr.copy: (somebody else is on four legs! He's thrilled! He's showing {other} how to sniff!) | (two of him! He's bowing! PLAY!)
+pr.snow: (he ate it. Was there more? Is there more?) | (IT WASN'T HIM! This one time, it really wasn't him!)
+pr.did: (tail. TAIL. He did a thing, and it was so good.) | (he's grinning. He's got no idea how anybody could suspect him.)
+pr.fake: (there's a muddy pawprint, and {other}'s name, spelled with a K) | (it's a drawing of {other}, giving a dog a ham)
+pr.cross: (he's sniffed this page. It isn't his. It's now his.) | (he's licked the wrong page till it's gone see-through)
+pr.pay: (he's stolen {other}'s sock. It's justice. It's a very wet justice.) | (one for one! He's keeping score! He can count to one!)
+jk.off: (he was singing. AROOO. ...arooo?) | (his ears have gone down. Then his tail. Then all of him.)
+@bones
+pr.eek: (he's under the rug. It's a small rug. He's a large shark.) | (duuun-dun-AAAAH)
+pr.frame: (it's a sea with the sky in it now. He likes it. He's worried that he likes it.) | (he swims upside down to look at it properly)
+pr.back: (is it a FIN? ...It's his fin. It's always been there. He's so relieved.) | (he's spun round till he's dizzy, and he's bumped his nose)
+pr.copy: ({other}'s circling. HE circles. Is this a friend?) | (he does the "duuun." {other} does the "dun." It's beautiful.)
+pr.snow: (it's in his gills. It's very refreshing. He's still going to hide.) | (he blinks. There's a snowball on his nose. He's balancing it.)
+pr.did: (he said "boo" in a tiny voice, and then he apologized) | (he did it! He was SCARY! On PURPOSE! He needs to sit down.)
+pr.fake: (a drawing of {other}, hugging a shark. It's labeled "true.") | ({other}'s name, and a heart, and some teeth marks)
+pr.cross: (this isn't his. It's got no waves on it. He's added some waves.) | (somebody drew him with SMALL teeth. He's kept it.)
+pr.pay: (he waited all day behind the curtain. His tail was showing. {other} pretended.) | (snap! A soft one. They're even.)
+jk.off: (he sinks a little) | (but the scary part was just about to turn into the nice part)
+@capshun
+pr.hey: "'{other},' he said, 'there's something on your back.'"
+pr.eek: "'AAH!' cried the narrator, who had not been told about this scene." | "It was, he'd later admit, an excellent entrance."
+pr.frame: "The picture hung upside down. A lesser author would've made it mean something." | "Somebody had turned the setting on its head. Literally. He sighed."
+pr.back: "'There's something on your back,' said {other}. It was, of course, the plot." | "He turned. There was nothing. There had never been anything. It was a very modern story."
+pr.copy: "Behind him came {other}, plagiarizing." | "He'd been quoted without credit. In the legs."
+pr.snow: "The snowball arrived without foreshadowing." | "It was a cold open."
+pr.did: "Reader, it was him." | "The narrator had been unreliable all along."
+pr.fake: "I, {other}, find the narrator's work moving, and not at all too long." | "Dear diary: I'm {other}, a minor character. For now."
+pr.cross: "[This page was written by another hand. The author wishes he'd thought of it.]" | "He knew at once that it wasn't his. It got to the point."
+pr.pay: "And so the subplot was resolved." | "Chekhov's prank, he called it. It had been on the wall since chapter one."
+jk.off: "The music stopped. The narrator had been using it as weather." | "And just like that, the scene had no score."
+@kettle
+pr.hey: {other}! {other}! There's a THING on you!
+pr.eek: EEEEEEEEEE! That's my whistle! You made me WHISTLE! | AAAH! Hee hee! AAAH! Hee hee!
+pr.frame: It fell UP! | Who did that! Was it ME? I don't remember!
+pr.back: Is it my HANDLE? That's supposed to be there! | I can't turn around! I'm ROUND! Everywhere's around!
+pr.copy: You're a kettle too! We're KETTLES! | Toot like this, {other}! TOOT!
+pr.snow: Psssssss! It turned into STEAM! | Do it again! I'll make you a CLOUD!
+pr.did: Hee hee hee HEE! I'm a sneaky kettle! | I hid behind a SPOON!
+pr.fake: hi i am {other} and i love kettels | dear dairy. i am {other}. TOOT.
+pr.cross: I didn't do this one! It's got all its letters! | Somebody drew in my book! I drew on their drawing!
+pr.pay: I got you BACK! It took me SO many sleeps! | Now we're the same amount of tricked!
+jk.off: Awww! I was doing my wiggle! | Noooo! Who turned off the happy?!
+@henry
+pr.eek: (he hasn't moved. His tail's the size of a pillow, but he hasn't moved.) | (he's looked at {other}, very slowly. He's writing it down somewhere.)
+pr.frame: (it's upside down. He's decided that he did it.) | (he's sat in front of it, facing away)
+pr.back: (he knows what's on his back. It's fur. It's magnificent.) | (he's looked. He'll deny that he looked.)
+pr.copy: ({other} is doing the walk. {other} hasn't the ankles for it.) | (he stops. {other} stops. He sits. He can do this all day.)
+pr.snow: (there's snow on him. Somebody's going to lose a shoe.) | (he shakes one paw. Then he looks at everybody, one at a time.)
+pr.did: (he's washing. He's been washing the whole time. Prove otherwise.) | (the smallest, smuggest blink)
+pr.fake: (it says that {other} will be serving dinner at four. And at five.) | (it's a contract. {other} seems to have signed it.)
+pr.cross: (he's put one claw through the page, neatly, corner to corner) | (forged. There's no hair on it.)
+pr.pay: (he waited. He's very good at it. {other}'s cup is on the floor.) | (that's settled. For NOW.)
+jk.off: (he wasn't listening to it. He was, however, asleep on the sound.) | (he's staring at you. The song had eleven seconds left. He knows.)
+@nia
+pr.hey: (she's staring at a spot just behind {other}, with huge eyes)
+pr.eek: (POOF! She's a ball! She's a round, round ball!) | (she's on the ceiling. How's she on the ceiling?)
+pr.frame: (she's hung upside down by her toes to look at it. Oh! It's a FISH!) | (mew? She's patted it. It swings! It SWINGS!)
+pr.back: (round and round and round and she's caught it! It's hers! OW! It's HERS!) | (she's flopped over to check. She's forgotten why. She's asleep.)
+pr.copy: (she's stopped. She's looked back. {other}'s so BIG at being small.) | (now she's sneaking up on {other}, who's sneaking up on her)
+pr.snow: (tiny sneeze. Tiny, tiny sneeze.) | (it MOVED! She's killed it! It's water!)
+pr.did: (she was in the box! The whole time! In the BOX!) | (wiggle, wiggle, POUNCE! She's so proud!)
+pr.fake: (some scribbles, and {other}'s name, and a drawing of a very large fish: "for Nia") | (it's all paw. But it's signed "{other}.")
+pr.cross: (this page smells of somebody else. She's rolled on it.) | (she's shredded the edge. It's better now.)
+pr.pay: (she's bitten {other}'s shoelace. That's what you GET.) | (one pounce for one pounce. It's the law.)
+jk.off: (mew? She's looking inside the box for the birds) | (her ears drop. She was only just getting the hang of the dance.)
+@lightbringer
+pr.eek: Oh! I went off! Did you see? I flashed the whole room! | You've frightened the daylight out of me. Give me a second. ...There.
+pr.frame: Upside down. That's what the sunrise looks like to the other side of the world. | How nice. Somebody's given it a new morning.
+pr.back: Is it my shadow? I've never had one! ...Oh. I got my hopes up. | Behind me? It's all just yesterday, back there.
+pr.copy: You're glowing a little, {other}. It suits you. | I'm usually the one who's followed. Sunflowers, mostly.
+pr.snow: And it's gone. Sorry. They never last, around me. | That was a brave little snowball.
+pr.did: Boo. I came up when you weren't looking. | That was me. I couldn't hide it. I can't hide anything. I'm very bright.
+pr.fake: I'm {other}, and from now on I'm getting up at dawn. | Dear diary, I, {other}, said good morning to the sun, and it was nice about it.
+pr.cross: Somebody else has written here. It reads a bit like dusk. | Not mine. But it's warm, so it can stay.
+pr.pay: I always come around again, {other}. | There, now it's noon between us. No shadows.
+jk.off: Oh. It got a bit darker in here. | I was rising to that.
+@sovereign
+pr.eek: I DID NOT FLINCH. THE FLOOR MOVED. | WHO DARES! ...{other} DARES! WELL DONE!
+pr.frame: MY PICTURE IS UPSIDE DOWN. I WILL TURN THE HOUSE. | A PRANK! I HAVE READ ABOUT THESE!
+pr.back: IS IT A CHAIN? ...IT IS NOTHING. IT IS NOTHING! THAT WAS A GOOD NOTHING. | SHOW ME WHERE. NO. LOWER. THERE IS NOTHING. I SEE.
+pr.copy: DO I SHAKE THE CUPS WHEN I WALK? I WILL WALK SOFTER. | {other} IS ME NOW. GOOD LUCK, {other}.
+pr.snow: I HAVE BEEN HIT BY A VERY SMALL WINTER. | AGAIN! THROW ANOTHER! NOBODY HAS EVER THROWN ONE AT ME BEFORE!
+pr.did: IT WAS I. WAS IT FUNNY? I COULD NOT TELL FROM THE SCREAMING. | I SAID "BOO." I SAID IT AS QUIETLY AS I CAN.
+pr.fake: I AM {other} AND I AM WRITING IN SMALL LETTERS, AS I ALWAYS DO. | DEAR DIARY, THE SOVEREIGN IS A GOOD LISTENER. SIGNED, {other}.
+pr.cross: THIS IS NOT MINE. IT IS TOO QUIET. | A FAKE! I AM FAMOUS ENOUGH TO FAKE!
+pr.pay: VENGEANCE! ...A SMALL ONE. ARE YOU ALL RIGHT, {other}? | WE ARE EQUALS NOW. I LIKE THAT WORD.
+jk.off: I WAS SWAYING. DID YOU SEE ME SWAY? I WAS SWAYING. | BRING IT BACK. PLEASE. I AM LEARNING "PLEASE."
+@glitch
+pr.hey: "{other}: 1 UNKN0WN 0BJ3CT 0N B4CK."
+pr.eek: "JUMPSC4R3.W4V H4S ST0PP3D R3SP0ND1NG!" | "4H! 1 DR0PP3D 4LL MY P1X3LS!"
+pr.frame: "T3XTUR3 FL1PP3D. TH4T'S N0T 3V3N M3 TH1S T1M3!" | "Y-4X1S: 1NV3RT3D. V1B3S: 4LS0 1NV3RT3D."
+pr.back: "1S 1T 4 BUG? 1S 1T A BUG 0N 4 BUG?" | "R0T4T1NG... R0T4T1NG... N0TH1NG F0UND. N1C3."
+pr.copy: "{other}.3X3 1S 4 C0PY. K33P B0TH F1L3S? Y/N" | "L4G! W41T, N0. TH4T'S JUST {other}."
+pr.snow: "SN0W.P4RT1CL3 C0LL1S10N 0N! WH0 TURN3D 0N C0LL1S10N?!" | "-1 HP. W0RTH 1T."
+pr.did: "PR4NK.3X3 C0MPL3T3D SUCC3SSFULLY. >:)" | "1T W4S M3. 1T'S 4LW4YS M3. 1 4M TH3 BUG."
+pr.fake: "1 4M {other}. 1 TYP3 N0RM4LLY. B33P." | "D34R D14RY, 1 4M {other} 4ND 1 L0V3 GL1TCH3S."
+pr.cross: "UN4UTH0R1Z3D 3D1T D3T3CT3D. K33P1NG 1T. L0L." | "TH1S P4G3 H4S 0 3RR0RS. SUSP1C10US."
+pr.pay: "R3V3NG3 D0WNL04D3D, {other}." | "SC0R3: 1-1. R3M4TCH?"
+jk.off: "4UD10 DR1V3R L0ST! 1 W4S D4NC1NG!" | "WHY D1D TH3 W0RLD MUT3?"
+@gdoodle
+pr.hey: (HONK! She's pointing a wing at {other}'s back.)
+pr.eek: (HOOOONK! Everybody in the next village has heard) | (she's gone straight up. There's one feather left, coming down.)
+pr.frame: (she's hung her head upside down, and now it's right, and everything ELSE is wrong) | (HISS. She's going to find out who. She's going to find out who's ANKLES.)
+pr.back: (it's a wing! It's TWO wings! Has she always had these?!) | (she's turned round so fast that she's honked at herself)
+pr.copy: (waddle, waddle. {other}: waddle, waddle. She's got a GANG now.) | (she's stopped dead. {other}'s walked into her. HONK. Tactics.)
+pr.snow: (she's bitten the snow. She's bitten the air where it came from.) | (she's put it in the pond. It's the pond's now.)
+pr.did: (honk honk honk! That's what it sounds like when a goose laughs) | (she's strutting. She's done a crime, and it was GREAT.)
+pr.fake: (it says "{other} owes goose 1 bread." It's stamped. With a foot.) | (webbed prints, and "I am {other}, I am NOT a goose")
+pr.cross: (she's bitten out the middle of this page. It wasn't hers.) | (HONK, over the top of it, very large)
+pr.pay: (she's followed {other} for two days. She's bitten the hat. It's OVER.) | (honk. That's a receipt.)
+jk.off: (she was MARCHING to that! She's still marching! At YOU!) | (honk? ...honk? She's trying to do the rest of it herself.)
+@gem
+pr.hey: !!! (an arrow, pointing at {other}'s back)
+pr.eek: O_O !!! (it's hidden behind a drawing of a bush) | D: ... XD
+pr.frame: (it's turned upside down, to match) ^o^ | ?_? (it's drawn a little arrow: "UP")
+pr.back: o.o ... o.o ... (it's drawn a sign on its own back: "HI") | (it's spinning! It likes it! It's forgotten why!) @_@
+pr.copy: (it draws {other} drawing it drawing {other}) *_* | :D :D (twins!)
+pr.snow: >_< ... *(sparkle)* | (it's drawn a snowman round the snowball)
+pr.did: >:3 | (it's drawn itself with a tiny halo. The halo's falling off.)
+pr.fake: (a portrait of {other}, with a mustache, signed "{other}," with the R backward) | (it's a picture of {other} riding a duck) :3
+pr.cross: (it's put a frame round it, and a price tag) | (it's colored over this one, but you can still see it)
+pr.pay: >:) ... ^_^ (it's drawn two stick figures, shaking hands) | (one mustache for one mustache)
+jk.off: T_T (it's drawn the rest of the song. It goes off the edge of the page.) | (the little notes that it was drawing all fall down)
+@keeper
+pr.eek: Oh! You've made me drop forty stitches, {other}! Look at them GO! | Gracious! I've tied myself to the chair!
+pr.frame: Somebody's hung it by the wrong end. It happens to all of us. | Well, now the wool runs up. That's new.
+pr.back: Is it a loose end? It's always a loose end. | I felt that coming, dear, you tugged on the thread. ...I looked anyway.
+pr.copy: You're following me a bit closely, {other}. I like it. Stay on that thread. | Is that how I float? It's a wonder I get anywhere.
+pr.snow: Snow! That's just water, knitted. | Oh, somebody's feeling playful! I can feel it all down the line!
+pr.did: It was me, dear. I pulled your thread. Just a little one. | Even the first of us needs a giggle now and then.
+pr.fake: I'm {other}, and I'll wear the scarf she made me, even in summer. | Dear diary, I'm {other}, and I'm loved, and I forget it on Tuesdays.
+pr.cross: That's not my hand. That's a much younger one. | A dropped stitch, in somebody else's color. I'll leave it in.
+pr.pay: There. That's that one tied off, {other}. | One over, one under. That's how it's done.
+jk.off: Oh. I was knitting in time to that. Now I've got one long sleeve. | You've cut it short, dear. I felt it go.
+@vexis
+pr.eek: CONTACT! ...Negative. It is {other}. It is only {other}. I am laughing. Is this laughing? | I have been ambushed. I should be upset. I am checking.
+pr.frame: The picture has been inverted. No demands were left. I find that charming. | Sabotage. Minor. Affectionate.
+pr.back: Describe it. Size. Markings. ...There was nothing. You looked at me with a straight face. Impressive. | I have turned three hundred and sixty degrees. My back remains behind me.
+pr.copy: You are out of uniform to be me, {other}. | Is that how I walk? As though somebody were watching? I will work on that.
+pr.snow: Incoming. Too late. I report one casualty. It is my hat. | A projectile made of weather. No one was hurt. Is that the POINT?
+pr.did: I have committed a prank. I would like to do another. | That was me. I had no orders to. I simply wanted to.
+pr.fake: I am {other}. I have two hats, and I love them equally. | Personal log of {other}: Vexis is becoming funny.
+pr.cross: This entry is false. It has been retained for morale. | An unauthorized author. They dot their letters with hearts. I am not displeased.
+pr.pay: Retaliation complete, {other}. Shall we get lunch? | I planned that for thirty-one hours. It took four seconds. It was worth it.
+jk.off: I was not finished with that. I am permitted to not be finished. | You have stopped it. I had started to tap one foot. I had only just noticed.

@@ -116,9 +116,11 @@ public final class RoomLife {
 			if (st == null || l.host.level() != lv || l.host.position().distanceTo(at) > 7 && !a.equals("visit") || l.scan == null) continue;
 			Party p = party(l); if (p != null) over(p);
 			if (l.visiting != null) { l.visitAt = -100000; continue; }
-			Rooms.stop(l);
+			if (!Set.of("mumble", "nightmare", "sleepwalk").contains(a)) Rooms.stop(l);
 			boolean did = switch (a) {
 				case "stop" -> true;
+				case "mumble", "nightmare", "sleepwalk" -> Dreams.now(lv, l, st, a);
+				case "write" -> { l.h.noteDay = -1; yield true; }
 				case "visit" -> { l.h.calls = 0; yield Life.chance(0.3) && Rooms.callOn(lv, l, st); }
 				case "sick" -> { l.h.sickDay = Rooms.day(lv); l.moan = l.sneeze = 0; yield true; }
 				case "snoop" -> { l.h.calls = 0; Live to = null; for (Live o : Rooms.LIVE.values()) if (o.host == null) to = o; yield to != null && Rooms.callOn(lv, l, st, null, to); }
@@ -385,23 +387,69 @@ public final class RoomLife {
 		ItemStack it = c.getItem(d.slot).copyWithCount(1);
 		c.removeItem(d.slot, 1); c.setChanged();
 		j.setTheItem(it);
-		DISCS.put(l.at.asLong(), d.box);
+		DISCS.put(l.at.asLong(), new On(d.box, l.id, true));
 		face(l.host, Vec3.atCenterOf(l.at));
 		Life.gesture(l.host, "scribble", 24, -1);
 		say(l, near, close, "jk.play", 0.7);
 		return true;
 	}
-	private static final Map<Long, BlockPos> DISCS = new HashMap<>();                              // (one of them put it on: from that chest)
+	/** a record one of them put on: from that chest, by whom, and whether it was still playing a second ago */
+	private record On(BlockPos box, String by, boolean playing) {}
+	private static final Map<Long, On> DISCS = new HashMap<>();
+	/** how many records have a place to go back to in there */
+	static int owed(BlockPos box) { int n = 0; for (On d : DISCS.values()) if (d.box.equals(box)) n++; return n; }
 
-	/** out it comes, and back in its chest (or onto the floor, if there's no room) */
-	private static void eject(ServerLevel lv, Live l, BlockPos b) {
-		if (b == null || !(lv.getBlockEntity(b) instanceof JukeboxBlockEntity j) || j.getTheItem().isEmpty()) return;
-		BlockPos from = DISCS.remove(b.asLong());
-		List<BlockPos> to = new ArrayList<>(); if (from != null) to.add(from); to.addAll(l.scan.boxes);
-		for (BlockPos q : to) if (lv.getBlockEntity(q) instanceof RandomizableContainerBlockEntity c && c.getLootTable() == null) for (int i = 0; i < c.getContainerSize(); i++) if (c.getItem(i).isEmpty()) {
-			ItemStack it = j.getTheItem().copy(); j.setTheItem(ItemStack.EMPTY); c.setItem(i, it); c.setChanged(); return;
+	/** out it comes, and back in its chest: that one first, then its own, then any in the room, then a shelf. The owner: "if their chest is full, it just drops on the ground. They should always prioritize putting the disc back into their chest":
+	 *  with nowhere for it, it stays where it is till there is (never on the floor) */
+	private static boolean eject(ServerLevel lv, Live l, BlockPos b) {
+		if (b == null || !(lv.getBlockEntity(b) instanceof JukeboxBlockEntity j) || j.getTheItem().isEmpty()) return false;
+		On from = DISCS.get(b.asLong());
+		List<BlockPos> to = new ArrayList<>(); if (from != null) to.add(from.box);
+		if (chest(lv, l) instanceof BlockPos own) to.add(own);
+		for (BlockPos q : l.scan.boxes) if (lv.getBlockEntity(q) instanceof RandomizableContainerBlockEntity) to.add(q);
+		for (BlockPos q : l.scan.boxes) if (lv.getBlockEntity(q) instanceof ShelfBlockEntity) to.add(q);
+		for (BlockPos q : to) if (lv.getBlockEntity(q) instanceof Container c && !(c instanceof RandomizableContainerBlockEntity x && x.getLootTable() != null)) for (int i = 0; i < c.getContainerSize(); i++) if (c.getItem(i).isEmpty()) {
+			ItemStack it = j.getTheItem().copy(); j.setTheItem(ItemStack.EMPTY); c.setItem(i, it); c.setChanged();
+			if (c instanceof ShelfBlockEntity) lv.sendBlockUpdated(q, lv.getBlockState(q), lv.getBlockState(q), 3);
+			DISCS.remove(b.asLong());
+			return true;
 		}
-		j.popOutTheItem();
+		NOWHERE.put(b.asLong(), Life.now + 300);
+		return false;
+	}
+	private static final Map<Long, Integer> NOWHERE = new HashMap<>();
+
+	/** the owner: "make it so that they can get sad, mad, or irritated if you turn their jukebox off after they start it (only if they themselves started it...)": its record's gone from there, in the middle, and it wasn't one of them that took it */
+	private static void cutOff(ServerLevel lv, Live l, Life.S st, BlockPos b, ServerPlayer near) {
+		On d = DISCS.get(b.asLong());
+		if (d == null || !d.by.equals(l.id)) return;
+		boolean there = lv.getBlockEntity(b) instanceof JukeboxBlockEntity j && !j.getTheItem().isEmpty(), on = there && ((JukeboxBlockEntity) lv.getBlockEntity(b)).getSongPlayer().isPlaying();
+		if (there) { if (on != d.playing) DISCS.put(b.asLong(), new On(d.box, d.by, on)); return; }
+		DISCS.remove(b.asLong());
+		if (!d.playing || st.lying != 0 || near.distanceToSqr(Vec3.atCenterOf(b)) > 10 * 10) return;
+		boolean mad = Modes.stern(l.host) || Set.of("celi", "henry", "gdoodle", "chef", "dennis", "apo").contains(l.r.key), sad = Set.of("emma", "kettle", "bender", "bones", "nia", "pistachio", "ava", "sovereign", "gem", "ashur", "omega", "fishy").contains(l.r.key);
+		if (l.task.startsWith("ac:")) Rooms.stop(l);
+		Life.gesture(l.host, sad ? "headdown" : "shake", 40, near.getId());
+		Life.face(l.host, st.r, mad ? "angry" : sad ? "sad" : "worried", 160);
+		st.lookId = near.getId(); st.lookUntil = Life.now + 120;
+		RoomDays.owe(near, l.host, l.r.key, "jk.off", mad ? "angry" : sad ? "sad" : "worried");
+	}
+
+	/** (Rooms.live, each second, whatever it's at, in company or not) its record's been switched off; or there's one on that it can't stand. It doesn't wait till it's nothing else on to say so */
+	static void ears(ServerLevel lv, Live l, Life.S st, ServerPlayer near) {
+		for (BlockPos b : l.scan.jukes) {
+			cutOff(lv, l, st, b, near);
+			if (st.lying != 0 || Life.now < st.rising || l.visiting != null || st.act.equals("prank") || !(lv.getBlockEntity(b) instanceof JukeboxBlockEntity j) || j.getTheItem().isEmpty() || !j.getSongPlayer().isPlaying()) continue;
+			String s = song(j.getTheItem());
+			if (s.equals(l.heard) || ear(l.r.key, s) >= 0) continue;
+			if (l.task.startsWith("ac:")) Rooms.stop(l);
+			l.heard = s; l.heardAt = Life.now;
+			boolean stern = Modes.stern(l.host);
+			Life.gesture(l.host, "shake", 34, -1); Life.face(l.host, st.r, stern ? "angry" : "worried", 160);
+			Life.particles(l.host, stern ? "minecraft:angry_villager" : "minecraft:smoke", 3);
+			RoomDays.owe(near, l.host, l.r.key, "jk.hate", stern ? "angry" : "worried");
+			return;
+		}
 	}
 
 	/** (each second) what's playing in here, and what it thinks of that */
@@ -409,7 +457,8 @@ public final class RoomLife {
 		for (BlockPos b : l.scan.jukes) {
 			if (!(lv.getBlockEntity(b) instanceof JukeboxBlockEntity j) || j.getTheItem().isEmpty()) continue;
 			boolean on = j.getSongPlayer().isPlaying();
-			if (!on) { if (DISCS.containsKey(b.asLong()) && ready(l, st)) { go(l, st, "undisc", b, nearest(l, b, 1.2), 200); return; } continue; }
+			boolean room = Life.now >= NOWHERE.getOrDefault(b.asLong(), 0);
+			if (!on) { if (room && DISCS.containsKey(b.asLong()) && ready(l, st)) { go(l, st, "undisc", b, nearest(l, b, 1.2), 200); return; } continue; }
 			String s = song(j.getTheItem());
 			int e = ear(l.r.key, s);
 			if (e == 0 || st.lying != 0) return;
@@ -419,7 +468,7 @@ public final class RoomLife {
 			boolean first = !s.equals(l.heard);
 			l.heard = s; l.heardAt = Life.now;
 			if (e > 0) { go(l, st, "dance", null, null, 0); l.quiet = true; if (first) say(l, near, close, "jk.love", 1); }
-			else if (first) { Life.gesture(l.host, "shake", 24, -1); Life.face(l.host, st.r, Modes.stern(l.host) ? "angry" : "worried", 100); say(l, near, close, "jk.hate", 1); }
+			else if (!room) { Life.gesture(l.host, "headdown", 40, -1); say(l, near, close, "jk.hate", 0.5); }      // (and nowhere to put it)
 			else go(l, st, "undisc", b, nearest(l, b, 1.2), 200);                                  // (it's stood that for long enough)
 			return;
 		}

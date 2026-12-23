@@ -84,7 +84,7 @@ public final class Rooms {
 
 	// ------------------------------------------------------------------------------------------------ what's kept with the world
 	static final class Room { String dim, owner, ownerName, key; int x, y, z; transient int outSince, backSince; }
-	static final class Home { int hobbyDays, hobbyStage; long hobbyReal = -1, wallDay = -1, overDay = -10; long sickDay = -1, nextSick = -1, stayDay = -1, doorDay = -10; final Map<String, String> pets = new LinkedHashMap<>(); boolean caged; long askDay = -10; long box, callDay = -1; int calls; String seenId; int best; long visitDay = -1; boolean moved; Map<String, Long> taken = new HashMap<>(); Set<String> put = new HashSet<>(), shown = new HashSet<>(), kinds = new HashSet<>(), feared = new HashSet<>(), noted = new HashSet<>(), talked = new HashSet<>(); List<String> news = new ArrayList<>(), wants = new ArrayList<>(); long noteDay = -1, treatDay = -1; String treat, seen; }
+	static final class Home { List<Diary.Page> book = new ArrayList<>(); long giftBox; int giftSlot = -1; String giftId = ""; int hobbyDays, hobbyStage; long hobbyReal = -1, wallDay = -1, overDay = -10; long sickDay = -1, nextSick = -1, stayDay = -1, doorDay = -10; final Map<String, String> pets = new LinkedHashMap<>(); boolean caged; long askDay = -10; long box, callDay = -1; int calls; String seenId; int best; long visitDay = -1; boolean moved; Map<String, Long> taken = new HashMap<>(); Set<String> put = new HashSet<>(), shown = new HashSet<>(), kinds = new HashSet<>(), feared = new HashSet<>(), noted = new HashSet<>(), talked = new HashSet<>(); List<String> news = new ArrayList<>(), wants = new ArrayList<>(); long noteDay = -1, treatDay = -1; String treat, seen; }
 	static final class Data { Map<String, Room> rooms = new HashMap<>(); Map<String, Home> homes = new HashMap<>(); }
 	private static Data data = new Data();
 	private static Path file;
@@ -611,7 +611,7 @@ public final class Rooms {
 		Life.S st = Life.state(f);
 		if (st != null) {
 			st.owner = own != null ? own : near;
-			st.flags = (f.isInSittingPose() ? 1 : 0) | (f.isPassenger() ? 2 : 0) | (st.lying != 0 ? 4 | (st.lying == 1 ? 128 : 256) : 0) | (f.isNoAi() ? 32 : 0);
+			st.flags = (f.isInSittingPose() ? 1 : 0) | (f.isPassenger() ? 2 : 0) | (st.lying != 0 ? 4 | (st.lying == 1 ? 128 : 256) | (Life.now < st.already ? 512 : 0) : 0) | (f.isNoAi() ? 32 : 0);
 			if (st.lookUntil < Life.now) st.lookId = -1;
 		}
 		// (on its way home: Trips)
@@ -634,6 +634,7 @@ public final class Rooms {
 		boolean close = near.distanceTo(f) < 14, trance = f.entityTags().contains(Trance.TAG);
 		boolean dread = dread(s, lv);
 		if (dread && l.visiting != null) l.visitAt = -100000;                                      // (home, now)
+		if (!dread && st != null && !trance && !l.scan.jukes.isEmpty()) RoomLife.ears(lv, l, st, own != null ? own : near);
 		if (!dread && RoomLife.party(l) != null) return;                                           // (a few of them together: RoomLife has them)
 		if (l.visiting != null) { visit(lv, l, st, near, close); return; }
 		if (trance) return;
@@ -683,7 +684,8 @@ public final class Rooms {
 	/** (Touch) p's clicked on a sleeper: theirs to wake, if it's out with them, or if it's its own room they're in */
 	static boolean wake(ServerPlayer p, TamableAnimal f) {
 		Life.S st = Life.STATES.get(f);
-		if (st == null || st.lying == 0 || f.getOwner() != p && !f.entityTags().contains(PET)) return false;
+		if (st == null || st.lying == 0 && !Dreams.walks(f) || f.getOwner() != p && !f.entityTags().contains(PET)) return false;
+		if (st.lying == 0) Life.gesture(f, "stop", 0, -1);
 		for (Live l : LIVE.values()) if (l.host == f) { stop(l); l.awake = Life.now + 2400; l.nextAct = Life.now + 200; }                 // (up for a couple of minutes, now)
 		if (st.lying != 0) Life.end(st);
 		st.noSleepUntil = Life.now + 2400;
@@ -962,12 +964,13 @@ public final class Rooms {
 		if (st == null || st.lying == 0) stock(lv, l, b);
 	}
 
+	private static int free(Container c) { int n = 0; for (int k = 0; k < c.getContainerSize(); k++) if (c.getItem(k).isEmpty()) n++; return n; }
 	private static void stock(ServerLevel lv, Live l, BlockPos b) {
 		if (!(lv.getBlockEntity(b) instanceof Container c) || c instanceof RandomizableContainerBlockEntity x && x.getLootTable() != null) return;
 		List<Integer> left = new ArrayList<>(), slots = new ArrayList<>();
 		for (int i = 0; i < THINGS.get(l.r.key).size(); i++) if (THINGS.get(l.r.key).get(i).kind == 'b' && !l.h.put.contains(String.valueOf(i)) && !l.h.taken.containsKey(String.valueOf(i))) left.add(i);
 		for (int k = 0; k < c.getContainerSize(); k++) if (c.getItem(k).isEmpty()) slots.add(k);
-		if (left.isEmpty() || slots.isEmpty()) return;
+		if (left.isEmpty() || slots.size() <= 1 + RoomLife.owed(b)) return;                              // (there is always a place left, and one for every record that is out: they go back in the chest)
 		int i = left.get(rnd(left.size()));
 		c.setItem(slots.get(rnd(slots.size())), thing(l, i));
 		c.setChanged();
@@ -983,6 +986,8 @@ public final class Rooms {
 		if (t == null || l.scan.score < 40 || !l.h.moved || l.h.visitDay < 0 || l.h.treatDay >= 0 && (day < l.h.treatDay + (l.scan.score >= 80 ? 1 : 2) || l.h.visitDay <= l.h.treatDay)) return;
 		List<BlockPos> boxes = l.scan.boxes.stream().filter(b -> lv.getBlockEntity(b) instanceof RandomizableContainerBlockEntity).toList();
 		if (boxes.isEmpty()) return;
+		// (the owner: "only let 1 gift to the player max sit in their storage at a time, to stop clutter")
+		if (l.h.giftSlot >= 0 && lv.getBlockEntity(BlockPos.of(l.h.giftBox)) instanceof Container g && l.h.giftSlot < g.getContainerSize() && BuiltInRegistries.ITEM.getKey(g.getItem(l.h.giftSlot).getItem()).toString().equals(l.h.giftId)) return;
 		String[] of = t[l.scan.score >= 60 && Life.chance(0.45) ? 1 : 0], w = of[rnd(of.length)].split("\\*");
 		int n = 1 + rnd(Integer.parseInt(w[1]));
 		BlockPos b = RoomLife.chest(lv, l);
@@ -990,10 +995,13 @@ public final class Rooms {
 		if (!(lv.getBlockEntity(b) instanceof Container c)) return;
 		int slot = -1;
 		for (int k = 0; k < c.getContainerSize() && slot < 0; k++) if (c.getItem(k).isEmpty()) slot = k;
-		if (slot < 0) return;
+		if (slot < 0 || free(c) <= 1 + RoomLife.owed(b)) return;
+		List<ItemStack> had = new ArrayList<>(); for (int k = 0; k < c.getContainerSize(); k++) had.add(c.getItem(k).copy());
 		if (w[0].startsWith("bm:")) for (int k = 0; k < n; k++) Life.at(l.host, "loot insert " + b.getX() + " " + b.getY() + " " + b.getZ() + " loot bm:items/" + w[0].substring(3));
 		else BuiltInRegistries.ITEM.getOptional(Identifier.withDefaultNamespace(w[0])).ifPresent(i -> { for (int k = 0; k < c.getContainerSize(); k++) if (c.getItem(k).isEmpty()) { c.setItem(k, new ItemStack(i, n)); break; } });
 		c.setChanged();
+		l.h.giftSlot = -1;
+		for (int k = 0; k < c.getContainerSize() && l.h.giftSlot < 0; k++) if (!ItemStack.matches(had.get(k), c.getItem(k))) { l.h.giftSlot = k; l.h.giftBox = b.asLong(); l.h.giftId = BuiltInRegistries.ITEM.getKey(c.getItem(k).getItem()).toString(); }
 		l.h.treatDay = day; dirty = true;
 		l.h.treat = w[0].equals("bm:token") ? n == 1 ? "a Black Market token" : "some Black Market tokens" : n == 1 ? nice(w[0]) : plural(w[0]);
 	}
@@ -1026,7 +1034,7 @@ public final class Rooms {
 	/** its own book on a lectern with none (never in place of yours): a new one each day, or when there's something to say thank you for */
 	private static boolean writes(ServerLevel lv, Live l, Life.S st) {
 		if (l.scan.lecterns.isEmpty() || !l.h.moved || !Dangers.has(l.r.key, "n.open") || Life.now % 100 >= 20) return false;
-		long day = lv.getServer().overworld().getDefaultClockTime() / 24000L;
+		long day = lv.getServer().overworld().getDefaultClockTime() / 12000L;
 		boolean fresh = !l.h.noted.containsAll(notable(l).keySet());
 		for (BlockPos b : l.scan.lecterns) {
 			if (!(lv.getBlockEntity(b) instanceof LecternBlockEntity e)) continue;
@@ -1039,7 +1047,7 @@ public final class Rooms {
 		}
 		return false;
 	}
-	private static boolean mine(Live l, ItemStack on) { String m = marked(on); return m != null && m.startsWith(l.r.key + ":note:"); }
+	static boolean mine(Live l, ItemStack on) { String m = marked(on); return m != null && m.startsWith(l.r.key + ":note:"); }
 
 	private static void write(ServerLevel lv, Live l, ServerPlayer near) {
 		if (!(lv.getBlockEntity(l.at) instanceof LecternBlockEntity e) || !e.getBook().isEmpty() && !mine(l, e.getBook())) return;
@@ -1047,32 +1055,31 @@ public final class Rooms {
 		String k = l.r.key, you = l.r.ownerName;
 		ServerPlayer mine = owner(lv.getServer(), l.r);
 		int who = mine == null ? 0 : Life.player(mine).pron;                                     // (3.7i: he, she or they)
-		List<Component> pages = new ArrayList<>();
-		pages.add(sheet(in, who, with(Dangers.word(k, "n.open"), "{you}", you)));
 		List<String> fresh = new ArrayList<>();
 		for (var x : notable(l).entrySet()) if (l.h.noted.add(x.getKey())) fresh.add(x.getValue());
 		Collections.shuffle(fresh);
-		for (int i = 0; i < Math.min(2, fresh.size()); i++) pages.add(sheet(in, who, with(Dangers.word(k, "n.thanks"), "{thing}", the(fresh.get(i)))));
-		if (!l.h.wants.isEmpty() && (fresh.isEmpty() || Life.chance(0.6))) pages.add(sheet(in, who, with(Dangers.word(k, "n.wish"), "{thing}", l.h.wants.get(rnd(l.h.wants.size())))));
-		String egg = Dangers.word(k, "n.egg");
-		pages.add(sheet(in, who, egg));
-		if (fresh.isEmpty()) { String more = Dangers.word(k, "n.egg"); if (!more.equals(egg)) pages.add(sheet(in, who, more)); }
+		if (l.h.book == null) l.h.book = new ArrayList<>();
+		Diary.write(l, fresh, you, who);
+		l.h.noteDay = lv.getServer().overworld().getDefaultClockTime() / 12000L;
+		put(lv, l, l.at, who);
+	}
+	/** its book, as it is now, on that lectern */
+	static void put(ServerLevel lv, Live l, BlockPos at, int who) {
+		if (!(lv.getBlockEntity(at) instanceof LecternBlockEntity e)) return;
+		Crew.Info in = info(l.r.key);
+		String k = l.r.key;
+		List<Component> pages = Diary.bind(l, who);
 		ItemStack book = new ItemStack(Items.WRITTEN_BOOK);
 		book.set(DataComponents.WRITTEN_BOOK_CONTENT, new net.minecraft.world.item.component.WrittenBookContent(net.minecraft.server.network.Filterable.passThrough("Notes from " + in.name()), in.name(), 0,
 			pages.stream().map(net.minecraft.server.network.Filterable::passThrough).toList(), true));
 		CompoundTag c = new CompoundTag(); c.putString("bmb", k + ":note:" + l.r.owner.substring(0, 8));
 		CustomData.set(DataComponents.CUSTOM_DATA, book, c);
 		e.setBook(book);
-		BlockState b = lv.getBlockState(l.at);
-		if (!b.getValue(LecternBlock.HAS_BOOK)) LecternBlock.resetBookState(l.host, lv, l.at, b, true);
+		BlockState b = lv.getBlockState(at);
+		if (!b.getValue(LecternBlock.HAS_BOOK)) LecternBlock.resetBookState(l.host, lv, at, b, true);
 		e.setChanged();
-		l.h.noteDay = lv.getServer().overworld().getDefaultClockTime() / 24000L; dirty = true;
-		Life.at(l.host, "playsound minecraft:item.book.put neutral @a[distance=..12] ~ ~ ~ 0.8 1");
-	}
-	private static Component sheet(Crew.Info in, int who, String s) {
-		s = Kin.fix(in.key(), Pron.fill(s, who));
-		int c = in.color(), dark = ((c >> 16 & 255) * 55 / 100) << 16 | ((c >> 8 & 255) * 55 / 100) << 8 | (c & 255) * 55 / 100;       // (its own color, dark enough to read on a page)
-		return Component.literal(s == null ? "" : s).withStyle(x -> x.withColor(0x202020)).append(Component.literal("\n\n~ " + in.name()).withStyle(x -> x.withColor(dark).withItalic(true)));
+		dirty = true;
+		if (l.host != null) Life.at(l.host, "playsound minecraft:item.book.put neutral @a[distance=..12] ~ ~ ~ 0.8 1");
 	}
 
 	private static final Map<UUID, Integer> TALK = new HashMap<>();
@@ -1193,11 +1200,14 @@ public final class Rooms {
 		if (l.task.isEmpty()) return false;
 		TamableAnimal f = l.host;
 		if (RoomShoes.doing(lv, l, st, near, close)) return true;   // [feet]
+		if (l.task.equals("dm:walk")) { Dreams.walking(lv, l, st, near, close); return true; }
 		if (l.task.startsWith("ac:")) return RoomLife.doing(lv, l, st, near, close);
 		if (l.task.equals("sleep")) {
 			BlockState b = lv.getBlockState(l.at);
 			if (!night(lv) || !(b.getBlock() instanceof BedBlock) || b.getValue(BedBlock.OCCUPIED) || st.lying != 0 && st.laidAt != null && f.position().distanceToSqr(st.laidAt) > 1) { stop(l); return true; }
-			if (st.lying == 0 && (st.arrived || Life.now > l.taskUntil)) { l.ownBed = l.at; st.bedPos = l.at; Idle.settleOnBed(lv, st, b); }
+			// (the owner: "Followers spin wildly on their beds before going to bed": with no floor beside it, it made for a spot inside the mattress, and went round and round on top of it for ten seconds. At the bed is near enough)
+			boolean at = Math.hypot(f.getX() - l.at.getX() - 0.5, f.getZ() - l.at.getZ() - 0.5) < 1.7 && Math.abs(f.getY() - l.at.getY()) < 1.2;
+			if (st.lying == 0 && (st.arrived || at && f.blockPosition().distManhattan(l.at) <= 2 || Life.now > l.taskUntil)) { l.ownBed = l.at; st.bedPos = l.at; Idle.settleOnBed(lv, st, b); }
 			return true;
 		}
 		if (l.task.equals("seat")) {

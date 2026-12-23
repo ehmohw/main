@@ -137,6 +137,7 @@ final class Outdoors {
 			if (t == null) continue;
 			String how = t.shore();
 			if (Barefoot.busy(st.f)) continue;   // [feet]
+			if (st.act.equals("shore") && Barefoot.wading(level, p, st, () -> edge(level, p.position()))) continue;   // [feet]
 			if (!st.act.equals("shore")) {
 				if (!Life.free(st) || Life.now - a.shoreSince < 40 || rng.nextInt(4) != 0) continue;
 				Vec3 to = !Barefoot.wants(st) && (how.equals("splash") || how.equals("stroll")) ? edge(level, p.position()) : sand(level, p.position(), crew);   // [feet] was: Vec3 to = how.equals("splash") || how.equals("stroll") ? edge(level, p.position()) : sand(level, p.position(), crew);

@@ -64,7 +64,7 @@ final class RoomShoes {
 	private static final class Coat { int color; String name = ""; float yaw; boolean begun; }
 	private static final class Feet {
 		boolean quick; int nextShoes, nextNails, lookAt = -1000; Coat coat; List<BlockPos> racks = List.of(); final Map<BlockPos, Integer> cannot = new HashMap<>();      // (cannot: a shelf it couldn't get to, till when)
-		int guest, until; BlockPos rack; int slot; Vec3 spot; float yaw;                                  // (calling on somebody: 1 on its way to leave them, 2 taking them off, 3 done, 4 kept on, 5 going back for them)
+		int guest, until, nextCold; BlockPos rack; int slot; Vec3 spot; float yaw;                                  // (calling on somebody: 1 on its way to leave them, 2 taking them off, 3 done, 4 kept on, 5 going back for them)
 	}
 	private static final Map<Rooms.Live, Feet> AT = new WeakHashMap<>();
 	private static Feet of(Rooms.Live l) { return AT.computeIfAbsent(l, x -> new Feet()); }
@@ -127,6 +127,7 @@ final class RoomShoes {
 					else { Barefoot.notNow(f); st.moveTo = null; Rooms.stop(l); }
 				}
 			}
+			case "ft:rug" -> { if (st.moveTo == null || Life.now > l.taskUntil) { Life.face(f, st.r, "happy", 60); Rooms.stop(l); } }
 			default -> {
 				if (x.coat != null && x.coat.begun) {
 					Coat c = x.coat; x.coat = null;
@@ -235,6 +236,7 @@ final class RoomShoes {
 		if (x.guest != 0) { x.guest = 0; if (Barefoot.off(f) && Barefoot.wearer(l.r.key) && !l.scan.cells.contains(BlockPos.containing(Barefoot.seatOf(f)))) Barefoot.leave(f, true); }      // (fetched home without them)
 		if (Barefoot.off(f)) {
 			x.quick = false;
+			if (cold(lv, l, st, x, near)) return true;
 			if (st.lying != 0 || Rooms.night(lv)) return false;
 			if (Barefoot.tires(f)) { to(l, st, "ft:on", null, Barefoot.seatOf(f)); return true; }
 			if (x.nextNails == 0) x.nextNails = Life.now + 1200 + Rooms.rnd(2400);
@@ -256,6 +258,27 @@ final class RoomShoes {
 			return true;
 		}
 		x.nextShoes = Life.now + 200;
+		return false;
+	}
+
+	/** the owner's: "cold floors". Stone, tile, metal or ice under bare feet, and there's a hop, a word, and off to the nearest rug (Celi doesn't mind; it's only the one of them that goes for the rug there is) */
+	private static boolean cold(ServerLevel lv, Rooms.Live l, Life.S st, Feet x, ServerPlayer near) {
+		if (Life.now < x.nextCold || !st.f.onGround() || st.f.isPassenger() || near.distanceTo(st.f) > 16) return false;
+		BlockPos on = st.f.blockPosition();
+		if (!lv.getBlockState(on).isAir() || !chilly(lv.getBlockState(on.below()))) return false;
+		if (Rooms.rnd(5) != 0) return false;
+		x.nextCold = Life.now + 2400 + Rooms.rnd(2400);
+		BlockPos rug = null; double bd = 1e9;
+		for (BlockPos c : l.scan.cells) if (lv.getBlockState(c).is(net.minecraft.tags.BlockTags.WOOL_CARPETS) && c.distSqr(on) < bd && lv.getBlockState(c.above()).getCollisionShape(lv, c.above()).isEmpty()) { bd = c.distSqr(on); rug = c; }
+		Life.gesture(st.f, "hop", 16, -1); Life.face(st.f, st.r, l.r.key.equals("celi") ? "smile" : "surprised", 80);
+		RoomDays.owe(near, st.f, l.r.key, null, "", Barefoot.word(l.r.key, "sh.cold"));
+		if (rug != null) { Life.begin(st, "room", 0); l.task = "ft:rug"; l.at = null; l.taskUntil = Life.now + 160; Life.go(st, Vec3.atBottomCenterOf(rug).add(0, 0.0625, 0), 0.5, 1.0); }
+		return rug != null;
+	}
+	private static boolean chilly(net.minecraft.world.level.block.state.BlockState s) {
+		if (s.is(net.minecraft.tags.BlockTags.ICE) || s.is(net.minecraft.tags.BlockTags.SNOW) || s.is(net.minecraft.tags.BlockTags.BASE_STONE_OVERWORLD) || s.is(net.minecraft.tags.BlockTags.STONE_BRICKS)) return true;
+		String id = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(s.getBlock()).getPath();
+		for (String k : new String[] { "stone", "brick", "tile", "deepslate", "quartz", "polished", "calcite", "tuff", "concrete", "glazed", "iron", "copper", "marble", "basalt", "prismarine", "obsidian" }) if (id.contains(k)) return !id.contains("red") && !id.contains("glow");
 		return false;
 	}
 

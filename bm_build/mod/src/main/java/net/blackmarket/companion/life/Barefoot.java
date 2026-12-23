@@ -50,6 +50,7 @@ public final class Barefoot {
 		final float[] low = new float[2];                                                // (how much lower the ground is, where each of them stands: off the edge of a towel)
 		Pair(Life.S st, SitPose.Rig r, String who, boolean indoors, boolean shelf, boolean left) { this.st = st; f = st.f; this.r = r; this.who = who; this.indoors = indoors; this.shelf = shelf; this.left = left; never = !wearer(st.r.key); }
 		final Props.Prop[] feet = new Props.Prop[2];                                     // (the Keeper's, only there while they're to be seen)
+		int wade, waded;                                                                 // (paddling: how many bits of the water's edge it's still got to walk along; when it was last splashed)
 		int wig, wigEnds; boolean toes1, toes2;
 	}
 	private static final Map<TamableAnimal, Pair> PAIRS = new java.util.LinkedHashMap<>();
@@ -213,6 +214,31 @@ public final class Barefoot {
 		var c = level.getBlockState(b).getCollisionShape(level, b);
 		return (c.isEmpty() || c.max(Direction.Axis.Y) < 0.13) && level.getFluidState(b).isEmpty() && level.getBlockState(b.below()).isFaceSturdy(level, b.below(), Direction.UP);
 	}
+
+	/** the owner's: "wading". It's had its lie-down, and it's off along the edge of the water, barefoot, till a wave comes. (Outdoors.shore, each second) true while it's at it. to: the next bit of the edge */
+	static boolean wading(ServerLevel level, ServerPlayer p, Life.S st, java.util.function.Supplier<Vec3> to) {
+		Pair a = PAIRS.get(st.f);
+		if (a == null || a.wade <= 0 || a.now != At.OFF || a.indoors) return false;
+		if (a.waded > 0 && Life.now - a.waded < 60) return true;                                     // (getting its breath back)
+		if (st.moveTo != null && !st.arrived) {
+			// (a wave: up its shins, and it's back up the sand)
+			if (Life.now - a.waded > 200 && ThreadLocalRandom.current().nextInt(7) == 0 && wet(level, st.f.blockPosition())) {
+				a.waded = Life.now; a.wade--;
+				st.moveTo = null; st.f.getNavigation().stop();
+				Life.at(st.f, "playsound minecraft:entity.generic.splash neutral @a[distance=..16] ~ ~ ~ 0.35 0.8");
+				Life.at(st.f, "particle minecraft:splash ~ ~0.1 ~ 0.6 0.05 0.6 0.1 40");
+				Life.gesture(st.f, "hop", 18, -1); Life.face(st.f, st.r, "surprised", 70);
+				RoomDays.owe(p, st.f, st.r.key, null, "", word(st.r.key, "sh.wade"));
+			}
+			return true;
+		}
+		if (--a.wade <= 0) { st.stage = 1; NEXT.put(st.f, Life.now + 2400); return false; }
+		Vec3 v = to.get();
+		if (v == null) { a.wade = 0; return false; }
+		Life.go(st, v, 0.6, 0.42); st.stage = Math.min(st.stage, 900);
+		return true;
+	}
+	private static boolean wet(ServerLevel level, BlockPos b) { for (Direction d : Direction.Plane.HORIZONTAL) for (int y = 0; y >= -1; y--) if (level.getFluidState(b.relative(d).above(y)).is(net.minecraft.tags.FluidTags.WATER)) return true; return level.getFluidState(b).is(net.minecraft.tags.FluidTags.WATER); }
 
 	/** no more beach: back for them, if there's time for it */
 	static void leaving(ServerPlayer p, List<Life.S> crew, boolean fight) {
@@ -536,7 +562,7 @@ public final class Barefoot {
 				if (held || !a.st.act.equals("shore")) { a.now = At.OFF; loose(a); if (a.st.act.equals("shore")) Life.gesture(a.f, "stop", 0, -1); return; }
 				if (t % 100 == 40 && a.st.owner != null && t < a.until - 60 && Life.chance(0.4)) Words.say(a.st.owner, a.f, word(a.st.r.key, "sh.sun"), Chatter.Kind.REACT, "happy", "");
 				if (t % 240 == 10) Life.face(a.f, a.st.r, Life.chance(0.6) ? "blink" : "happy", 110);                       // (eyes shut, face up)
-				if (t >= a.until) { a.now = At.OFF; loose(a); Life.gesture(a.f, "stop", 0, -1); }
+				if (t >= a.until) { a.now = At.OFF; a.wade = 5 + ThreadLocalRandom.current().nextInt(5); loose(a); Life.gesture(a.f, "stop", 0, -1); }
 			}
 			case OFF -> {
 				if (a.nails >= 0) { if (held) { a.nails = -1; tidy(a); loose(a); a.color[0] = a.color[1] = RoomShoes.polish(a.who, a.st.r.key); dress(a); Life.gesture(a.f, "stop", 0, -1); } else nails(a, level); return; }

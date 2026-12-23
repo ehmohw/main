@@ -51,15 +51,17 @@ final class RoomDays {
 
 	// ================================================================ your being in its bed
 	/** something it's got to say, and will, as soon as it can be heard (it used to be lost, if anybody else was talking) */
-	private static final class Owed { ServerPlayer p; net.minecraft.world.entity.TamableAnimal f; String key, what, mood; int until; }
+	private static final class Owed { ServerPlayer p; net.minecraft.world.entity.TamableAnimal f; String key, what, mood, text; int until; }
 	private static final List<Owed> OWED = new ArrayList<>();
 	private static final Map<UUID, Integer> WOKEN = new HashMap<>();
-	private static void owe(ServerPlayer p, net.minecraft.world.entity.TamableAnimal f, String key, String what, String mood) {
+	static void owe(ServerPlayer p, net.minecraft.world.entity.TamableAnimal f, String key, String what, String mood) { owe(p, f, key, what, mood, null); }
+	/** (text: that very line, not one of its own of that kind) */
+	static void owe(ServerPlayer p, net.minecraft.world.entity.TamableAnimal f, String key, String what, String mood, String text) {
 		OWED.removeIf(o -> o.f == f);
-		Owed o = new Owed(); o.p = p; o.f = f; o.key = key; o.what = what; o.mood = mood; o.until = Life.now + 300;
+		Owed o = new Owed(); o.text = text; o.p = p; o.f = f; o.key = key; o.what = what; o.mood = mood; o.until = Life.now + 300;
 		if (!said(o)) OWED.add(o);
 	}
-	private static boolean said(Owed o) { return Words.say(o.p, o.f, Dangers.word(o.key, o.what), Chatter.Kind.ANSWER, o.mood, ""); }
+	private static boolean said(Owed o) { return Words.say(o.p, o.f, o.text != null ? o.text : Dangers.word(o.key, o.what), Chatter.Kind.ANSWER, o.mood, ""); }
 	/** (Rooms.tick, each second) */
 	static void owed() { OWED.removeIf(o -> Life.now > o.until || !o.f.isAlive() || o.f.isRemoved() || o.p.isRemoved() || said(o)); }
 

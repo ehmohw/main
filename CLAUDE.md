@@ -321,7 +321,7 @@ host by `Bodies.kin` (a shared tag stem, NPC with NPC), so a new display that is
   flag it only says what it would do), then compile, package, send. It takes out the files, every line tagged `[feet]` (one tagged `[feet] was: X` goes back to X), these notes, and the models in a built pack. **What's tagged `[skirts]` stays** (the owner:
   "Leave the seated skirts in"). A world's `data/bmcompanion_feet.json` is left behind, unread, and does no harm. Taking it out of the history as well means a force-push: ask first.
 - [feet], how it's made: `ShoePose` is every movement of a shoe, read by both halves; `Barefoot` is when and why; `RoomShoes` the rack, guests, nails and gold; `Towels`. **`/bmcompanion lounge off|on`** (admins) switches it off, kept with the world. A new
-  hook into another file is one added line, tagged `[feet]`, or a changed one tagged `[feet] was: <the old line>`: the script puts it right by that. Checks: `BM_PORT=25566 BM_RCON=25576 node shoes_check.js beach|room|keeper|switch|towel|guest`.
+  hook into another file is one added line, tagged `[feet]`, or a changed one tagged `[feet] was: <the old line>`: the script puts it right by that. Checks: `BM_PORT=25566 BM_RCON=25576 node shoes_check.js beach|room|keeper|switch|towel|guest|wade|cold`.
 - `SitPose` + `Seat` ([skirts]) - sitting with its legs out, and a skirt that sits down too: the body wears one without a skirt, and a pool and two laps are parts of its own, bent by the client with the legs they're over (never moved from the
   server: it's never quite where the leg is). A seated one keeps the way it's facing (`Life.straighten`), and small moves don't get it up (`Seat.keeps`).
 - **A spot to stand on exactly: `Life.go(st, at, 0, speed)`** holds it there till you've looked, and check `Barefoot.there`-fashion by its real position, never by `st.arrived` alone: with the walk over it's drawn off after its owner (or its stand), and
@@ -330,6 +330,13 @@ host by `Bodies.kin` (a shared tag stem, NPC with NPC), so a new display that is
 - `RoomDays.presence` - who's walked into which room, and when (one memory for each player AND room). `beds.txt` (`bd.*`) - you in its bed. `RoomDays.owe` - something it must say, asked again till it's heard. A new main follower needs its `bd.*` lines.
 - The pack dresses a framed or resident body from a stand tagged `bm.ffa`, and clears such stands away by itself: `Rooms.in` lends its stand the tag only while the body's made.
 - Client `ClientLife.now` runs evenly by real time (the server corrects the client's clock once a second, and every move jumped with it). Use it for anything animated.
+- `Pranks` (`pranks.txt`: `pr.*`) - on each other, at home or when you're standing about: `frame` (a picture upside down), `page` (in somebody's book), `boo`, `back`, `copy`, `snow`. Whoever it was done to gets their own back a day or two later (`Grudge`,
+  `bmcompanion_pranks.json`), and that settles it. **Nothing of a player's is touched but to turn a picture, which is turned back; never a bond lost.** `/bmcompanion prank <kind>|even` (operators).
+- `Dreams` (`dreams.txt`: `dm.*`) - mumbling, nightmares (rare), sleepwalking (`dm:walk`, gesture `zombie`). `/bmcompanion athome mumble|nightmare|sleepwalk`. Getting out of bed takes `Life.RISE` ticks (client `Anim.WAKE`): sat up, a stretch, up; nothing but
+  a fight hurries it. A sleeper that's called is asleep in its new body first (`Handover.take`, flag 512).
+- `Diary` (`diary.txt`: `di.*`) - the book on its lectern is kept (`Home.book`), written in twice a day, and its old pages gone back to. A record goes back in the chest it came from, or stays in the jukebox: never on the floor. One present for you in the chest at a time.
+  A new main follower needs its lines in `beds`, `dreams`, `diary` and `pranks.txt`.
+- An arrival is never "at the block's bottom middle" for a bed (its top's 0.56 up: they went round and round on it): ask how near it is, sideways.
 - **WHO SPEAKS HOW (the owner): everybody's American**, Emma, Ava and Pearl above all: "cookie", "Mom", "honey", never "biscuit", "Mum", "love", "shan't", "budge up", "I've a". British only: Pistachio and Fishy; Dennis and Tulvir have their own ways of
   talking. `python3 accents.py` puts right what it knows how to and lists what's left; run it after writing lines.
 - `crescent_axe.py` - Emma's axe, one shape for hers and yours, measured off the icon; the icon and the one in your hand face as vanilla's axes do.

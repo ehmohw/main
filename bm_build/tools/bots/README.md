@@ -902,5 +902,7 @@ and function calls. The ones known to be stale (wholly or in part) are marked.
 | `headroom_check.js` | nobody through a gap only a cat would fit; and Emma told to sit is on the ground (mod life/Headroom, Seat) - **the modded server only**. |
 | `trip_check.js` | calling on somebody a floor up: by the stairs, on foot; and never vanishing while you're looking (mod life/Trips) - **the modded server only**. |
 | `knock_check.js` | "you didn't knock" only as you come in, and once (mod life/RoomDays.presence) - **the modded server only**. |
+| `prank_check.js` | `out`: boo, back, copy, snow, and getting even; `home`: a picture, the book on the lectern, records (mod life/Pranks, Diary, RoomLife) - **the modded server only**. |
+| `skirt_check.js` | Emma's never without her skirt, sitting, standing or dancing (mod life/Seat) - **the modded server only**. |
 | `bed_check.js` | you in a follower's bed: by day, evening, small hours, and having woken it (mod life/RoomDays.bed) - **the modded server only**. |
 | `looks_check.js` | an outfit chosen while they're at home shows on them (mod life/Rooms.looks) - **the modded server only**. |
