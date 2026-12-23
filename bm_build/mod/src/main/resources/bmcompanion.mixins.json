@@ -6,6 +6,7 @@
 		"TeleportToOwnerMixin",
 		"ItemTargetAccess",
 		"VaultKeyMixin",
+		"StoreMixin",
 		"ChunkMapAccess",
 		"ContextSlimAccess",
 		"ArgumentSlimAccess",

@@ -1,0 +1,132 @@
+package net.blackmarket.companion.body;
+
+import net.blackmarket.companion.BMCompanion;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.FunctionInstantiationException;
+import net.minecraft.commands.functions.CommandFunction;
+import net.minecraft.commands.functions.CommandParser;
+import net.minecraft.commands.functions.InstantiatedFunction;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.Identifier;
+
+import java.io.ByteArrayInputStream;
+import java.io.DataInputStream;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.zip.Inflater;
+
+/**
+ * 3.7b: THE PACK'S FUNCTIONS ARE THE MOD'S. The owner: "I want this done so we can save memory and retire the datapack". All 79,000 of them (close on a million commands) were in the datapack, and the game
+ * reads and keeps every one from the start: most of them a building's blocks, placed once in a world's life. They're out of the pack now and in the mod's jar, packed small (functions.bin: package.py's
+ * modstore.py writes it); the game is handed one light object for each, and a function is only read when it's first run. One that hasn't run for ten minutes is let go again.
+ * To the game, and to everything that calls one, they're functions like any other: `function bm:..`, tags, advancements, schedules.
+ */
+public final class Store {
+	private Store() {}
+
+	private static final int KEEP = 20 * 60 * 10;
+	private static byte[][] blocks;                      // (deflated, some 256 KB of text in each)
+	private static int[] sizes;
+	private static String[] names;
+	private static int[] where, from, len;               // (each function: its block, and its place in it)
+	private static int now;
+	private static final Map<Integer, byte[]> OPEN = new LinkedHashMap<>(8, 0.75f, true) {
+		@Override protected boolean removeEldestEntry(Map.Entry<Integer, byte[]> e) { return size() > 6; }
+	};
+
+	private static synchronized boolean open() {
+		if (names != null) return names.length > 0;
+		try (var in = Store.class.getResourceAsStream("/functions.bin")) {
+			if (in == null) { names = new String[0]; return false; }
+			var d = new DataInputStream(new java.io.BufferedInputStream(in, 1 << 16));
+			int nb = d.readInt();
+			blocks = new byte[nb][]; sizes = new int[nb];
+			for (int i = 0; i < nb; i++) { sizes[i] = d.readInt(); blocks[i] = new byte[d.readInt()]; d.readFully(blocks[i]); }
+			byte[] idx = new byte[d.readInt()], z = new byte[d.readInt()];
+			d.readFully(z);
+			inflate(z, idx);
+			var x = new DataInputStream(new ByteArrayInputStream(idx));
+			int n = x.readInt();
+			String[] ns = new String[n]; where = new int[n]; from = new int[n]; len = new int[n];
+			for (int i = 0; i < n; i++) { ns[i] = x.readUTF(); where[i] = x.readInt(); from[i] = x.readInt(); len[i] = x.readInt(); }
+			names = ns;
+		} catch (IOException e) { throw new RuntimeException("Black Market: the mod's functions didn't read", e); }
+		return true;
+	}
+
+	private static void inflate(byte[] z, byte[] out) {
+		Inflater f = new Inflater();
+		try {
+			f.setInput(z);
+			int at = 0;
+			while (at < out.length) { int k = f.inflate(out, at, out.length - at); if (k <= 0) throw new RuntimeException("Black Market: functions.bin is damaged"); at += k; }
+		} catch (java.util.zip.DataFormatException e) { throw new RuntimeException(e); }
+		finally { f.end(); }
+	}
+
+	private static synchronized List<String> lines(int i) {
+		byte[] b = OPEN.computeIfAbsent(where[i], k -> { byte[] o = new byte[sizes[k]]; inflate(blocks[k], o); return o; });
+		return new String(b, from[i], len[i], StandardCharsets.UTF_8).lines().toList();
+	}
+
+	/** (from StoreMixin, each time the game loads its functions) the pack's, and the mod's over them */
+	public static Map<Identifier, CommandFunction<CommandSourceStack>> with(Map<Identifier, CommandFunction<CommandSourceStack>> pack, CommandParser.Provider<CommandSourceStack> parser) {
+		if (!open()) return pack;
+		Map<Identifier, CommandFunction<CommandSourceStack>> all = new HashMap<>((names.length + pack.size()) * 4 / 3 + 1);
+		all.putAll(pack);
+		List<Lazy> mine = new ArrayList<>(names.length);
+		for (int i = 0; i < names.length; i++) { Lazy l = new Lazy(Identifier.fromNamespaceAndPath("bm", names[i]), i, parser); mine.add(l); all.put(l.id, l); }
+		synchronized (Store.class) { current = mine; }
+		BMCompanion.LOG.info("Black Market: {} functions kept by the Companion ({} from datapacks)", names.length, pack.size());
+		if (Boolean.getBoolean("bmcompanion.parseall")) {                         // (a check: does every one of them read?)
+			int[] bad = { 0 };
+			mine.parallelStream().forEach(l -> { try { l.read(); l.whole = null; } catch (RuntimeException e) { synchronized (bad) { bad[0]++; } BMCompanion.LOG.error("{}: {}", l.id, e.getMessage()); } });
+			BMCompanion.LOG.info("Black Market: every function read, {} of them bad", bad[0]);
+		}
+		return all;
+	}
+
+	private static List<Lazy> current = List.of();
+
+	public static void init() {
+		ServerTickEvents.END_SERVER_TICK.register(s -> {
+			now = s.getTickCount();
+			if (now % 1200 != 611) return;
+			int kept = 0;
+			for (Lazy l : current) if (l.whole != null) { if (now - l.used > KEEP) l.whole = null; else kept++; }
+			held = kept;
+		});
+	}
+	public static int held;
+
+	static final class Lazy implements CommandFunction<CommandSourceStack> {
+		final Identifier id; final int i; final CommandParser.Provider<CommandSourceStack> parser;
+		volatile CommandFunction<CommandSourceStack> whole;
+		int used;
+
+		Lazy(Identifier id, int i, CommandParser.Provider<CommandSourceStack> parser) { this.id = id; this.i = i; this.parser = parser; }
+
+		CommandFunction<CommandSourceStack> read() {
+			CommandFunction<CommandSourceStack> w = whole;
+			if (w == null) whole = w = CommandFunction.fromLines(id, parser, lines(i));
+			return w;
+		}
+
+		@Override public Identifier id() { return id; }
+
+		@Override public InstantiatedFunction<CommandSourceStack> instantiate(CompoundTag args) throws FunctionInstantiationException {
+			used = now;
+			try { return read().instantiate(args); }
+			catch (IllegalArgumentException e) {                                     // (one that doesn't parse: the game would have left it out at the start, and said so)
+				BMCompanion.LOG.error("Black Market: {} didn't read: {}", id, e.getMessage());
+				throw new FunctionInstantiationException(net.minecraft.network.chat.Component.literal(id + " didn't read"));
+			}
+		}
+	}
+}

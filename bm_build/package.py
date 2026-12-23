@@ -15,9 +15,15 @@ def add(z, path, arc):
     z.writestr(zi, open(path, 'rb').read())
 
 
+# (3.7b) the functions aren't in the datapack: the mod keeps them (modstore.py, body/Store)
+OURS = 'data/bm/function'
+def kept(b, src): r = os.path.relpath(b, src).replace(os.sep, '/'); return r == OURS or r.startswith(OURS + '/')
+
+
 def zipdir(src, dst, extra=()):
     with zipfile.ZipFile(dst, 'w') as z:
         for base, dirs, files in sorted(os.walk(src)):
+            if kept(base, src): continue
             dirs.sort()
             for f in sorted(files):
                 p = os.path.join(base, f); add(z, p, os.path.relpath(p, src))
@@ -66,13 +72,14 @@ if 'BlackMarket_RP.zip' not in _keep: zipdir(root + '/out_p2/BlackMarket_RP', di
 open(dist + '/SHA1.txt', 'w').write(f"BlackMarket_RP.zip  {sha(dist + '/BlackMarket_RP.zip')}\n")
 for f in ('README.md', 'README_PHASE2.md'): shutil.copy(f'{root}/{f}', f'{dist}/{f}')
 for _pk in ('BlackMarket_DP', 'BlackMarket_RP'):               # (and the zips hold every file of it)
-    _n = sum(len(fs) for _b, _d, fs in os.walk(f'{root}/out_p2/{_pk}'))
+    _n = sum(len(fs) for _b, _d, fs in os.walk(f'{root}/out_p2/{_pk}') if not kept(_b, f'{root}/out_p2/{_pk}'))
     _z = len([i for i in zipfile.ZipFile(f'{dist}/{_pk}.zip').infolist() if not i.filename.startswith('README')])
     assert _z == _n, f'{_pk}.zip holds {_z} files, the build {_n}'
 # (3.2h) THE COMPANION MOD: one jar carrying the two zips just written (mod/build.gradle reads them from dist), named for the version
 import re as _re, subprocess as _sp
 _ver = _re.search(r"VERSION2 = 'v([^']+)'", open(root + '/gen_dp.py').read()).group(1)
 if os.environ.get('BM_NO_MOD') != '1':
+    print('functions.bin: %d functions, %d bytes' % __import__('modstore').write(root + '/out_p2/BlackMarket_DP', root + '/mod/gen_main/functions.bin'))      # (3.7b)
     _sp.run([__import__('sys').executable, root + '/mod/menu_data.py'], check=True)    # (3.2i: the mod's menus read the build's data - fresh, before the jar)
     _sp.run([__import__("sys").executable, root + "/mod/shape_data.py"], check=True)    # (3.2j: the custom mobs' body shapes, for their hitboxes)
     _sp.run([__import__("sys").executable, root + "/mod/dex_data.py"], check=True)    # (3.5x: the Follower Dex's models and words)
