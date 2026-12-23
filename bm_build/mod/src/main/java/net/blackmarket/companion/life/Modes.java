@@ -86,6 +86,11 @@ final class Modes {
 		return Words.say(p, f, Words.one(SAYS, Crew.info(f).key(), k), Chatter.Kind.ANSWER, face, move);
 	}
 
+	/** 3.7e, the owner: "Some of the more intimidating followers (like Tullius, KillerWatt, Democratus, etc) shudder and cry when the player goes into spectator. I want them to react, still. But not appear
+	 *  frightened. Frustrated or annoyed would work better." */
+	private static final java.util.Set<String> STERN = java.util.Set.of("tul", "kw", "demo", "apo", "omega", "sovereign", "vexis", "celi", "leo", "count", "eggbert", "batty", "knight", "stalker", "ratking");
+	private static boolean stern(TamableAnimal f) { var i = Crew.info(f); return i != null && STERN.contains(i.key()); }
+
 	private static void vanish(ServerPlayer p, At a) {
 		a.saw.clear(); a.gone = -1;
 		for (TamableAnimal f : with(p, 24)) {
@@ -93,8 +98,8 @@ final class Modes {
 			var i = Crew.info(f);
 			if (i != null && Words.one(SAYS, i.key(), "m") != null) { Bonds.of(p.getUUID(), i.key()).vanished = true; Bonds.touch(); }
 			Life.S st = Life.STATES.get(f);
-			if (st != null) { if (!st.act.isEmpty() || st.scene != null) Life.end(st); Life.face(f, st.r, "shock", 200); if (!Life.busy(st)) Life.gesture(f, "flinch", 14, -1); }
-			Life.particles(f, "minecraft:splash", 6);
+			if (st != null) { if (!st.act.isEmpty() || st.scene != null) Life.end(st); Life.face(f, st.r, stern(f) ? "angry" : "shock", 200); if (!Life.busy(st)) Life.gesture(f, stern(f) ? "lookup" : "flinch", stern(f) ? 24 : 14, -1); }
+			if (stern(f)) Life.particles(f, "minecraft:angry_villager", 1); else Life.particles(f, "minecraft:splash", 6);
 		}
 		if (a.saw.isEmpty()) return;
 		a.gone = Life.now;
@@ -120,6 +125,15 @@ final class Modes {
 			return;
 		}
 		if (t % 20 == 0) for (TamableAnimal f : l) {                                              // (this way, that way, up, down)
+			if (stern(f)) {                                                                       // (a look round, a glare, a finger pointed at where you'd better be)
+				if (t % 40 != 0) continue;
+				float look = r.nextFloat(-70, 70);
+				if (!f.isOrderedToSit() && !f.isPassenger()) { f.setYRot(f.getYRot() + look); f.setYHeadRot(f.getYRot()); f.setYBodyRot(f.getYRot()); }
+				Life.S me = Life.STATES.get(f);
+				if (me != null && !Life.busy(me)) { me.lookId = -1; Life.gesture(f, switch (r.nextInt(3)) { case 0 -> "lookup"; case 1 -> "shake"; default -> "point"; }, 24, -1); Life.face(f, me.r, "angry", 80); }
+				if (r.nextInt(3) == 0) Life.particles(f, "minecraft:angry_villager", 1);
+				continue;
+			}
 			float turn = r.nextFloat(-150, 150);
 			if (!f.isOrderedToSit() && !f.isPassenger()) { f.setYRot(f.getYRot() + turn); f.setYHeadRot(f.getYRot()); f.setYBodyRot(f.getYRot()); }
 			Life.S st = Life.STATES.get(f);

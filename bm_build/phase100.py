@@ -29,7 +29,7 @@ BANTER = {
     'storm': [('Democratus', 'A wizard, a beast and a reaper. The storm keeps strange company.', 'Cecil', 'Old man? We\'re the same age. I just aged better.'),
               ('KillerWatt', '*thunder rolls in his chest*', 'Democratus', 'Quiet. You are not me. You are only what I left behind.'),
               ('Cecil', 'If either of you steals my kill again...', 'Democratus', 'Then be faster, little exile.')],
-    'guard': [('Leo', 'A princess, a guard and... whatever Celi is.', 'Celi', 'The one who actually gets things done.'),
+    'guard': [('Leo', 'A princess, a guard, and the best shot I know.', 'Celi', '...That was nearly a compliment. Do it again.'),
               ('Emma', 'My two favorite grumps!', 'Celi', 'I am NOT a grump. Leo is the grump.'),
               ('Celi', 'Why do I have to guard the princess?', 'Leo', 'Because she likes you. Heaven knows why.')],
     'odd': [('Emma', "Cecil, walk on my other side. I don't want him behind me.", 'Cecil', 'Hehe... sensible. I\'d hex him myself if someone weren\'t holding his leash.'),

@@ -124,6 +124,12 @@ public final class ClientBodies {
 	}
 
 	public static void tick(ClientLevel level) {
+		if (SPIN) for (Entity e : level.entitiesForRendering()) if (e instanceof Display.ItemDisplay d && String.valueOf(((net.blackmarket.companion.mixin.ItemDisplayAccess) d).bm$item().get(net.minecraft.core.component.DataComponents.ITEM_MODEL)).contains("rat3d")) {
+			float[] w = SPUN.computeIfAbsent(d.getId(), k -> new float[] { d.getYRot(), 0 });
+			float turn = net.minecraft.util.Mth.wrapDegrees(d.getYRot() - w[0]); w[0] = d.getYRot();
+			boolean glued = BY_HOST.values().stream().anyMatch(r -> { for (int i : r.parts) if (i == d.getId()) return true; return false; });
+			if (Math.abs(turn) > 1) org.slf4j.LoggerFactory.getLogger("bmcompanion").info("SPIN {} t{} yaw {} turn {} old {} active {} target {} glued {} td {}", d.getId(), d.tickCount, d.getYRot(), turn, d.yRotO, d.getInterpolation().hasActiveInterpolation(), d.getInterpolation().hasActiveInterpolation() ? d.getInterpolation().target().yRot() : 0, glued, d.getPosRotInterpolationDuration());
+		}
 		try { glue(level); } finally { wear(level); }
 	}
 
@@ -138,6 +144,8 @@ public final class ClientBodies {
 	static final Map<Integer, Vec3> LAST_OFF = new HashMap<>();
 	static final Map<Integer, Integer> LAST_ANCHOR = new HashMap<>();
 	static final Map<Integer, float[]> LAST_TURN = new HashMap<>();
+	private static final boolean SPIN = Boolean.getBoolean("bmcompanion.spin");
+	private static final Map<Integer, float[]> SPUN = new HashMap<>();
 	static void glue(ClientLevel level) {
 		Map<Integer, Vec3> seen = new HashMap<>();
 		Map<Integer, Integer> anchors = new HashMap<>();
@@ -177,12 +185,17 @@ public final class ClientBodies {
 				//  teleport time, so for two ticks every part stood at its new joint still turned the old way - head, arms and
 				//  hair apart. Its turn is glued the same way: the turn the server last sent, eased over the one tick from the
 				//  one before, with the place.)
+				// (3.7e, the owner: "a lot of the trader rat NPCs ... spin wildly when the player is nearby". Since 26.4 the game's own easing, finding a display turned since its last step, turns its goal as far
+				//  again: set here each tick, the two chased each other round, -600, -900, -1600 degrees. So the easing's let go of once its goal is taken; and one that's a whole body by itself (a rat: no joints
+				//  to keep together) and turns slowly on purpose is left to turn.)
+				if (r.parts.length <= 2 && d.getPosRotInterpolationDuration() > 3) { turns.put(pid, new float[] { d.getYRot(), d.getXRot() }); continue; }
 				if (d.getInterpolation().hasActiveInterpolation()) {
 					float yaw = d.getInterpolation().target().yRot(), pitch = d.getInterpolation().target().xRot();
 					float[] last = LAST_TURN.getOrDefault(pid, new float[] { d.getYRot(), d.getXRot() });
 					d.setYRot(yaw); d.setXRot(pitch);
 					d.yRotO = yaw - net.minecraft.util.Mth.wrapDegrees(yaw - last[0]); d.xRotO = last[1];
 					turns.put(pid, new float[] { yaw, pitch });
+					d.getInterpolation().cancel();
 				} else turns.put(pid, new float[] { d.getYRot(), d.getXRot() });
 			}
 		}

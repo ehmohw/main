@@ -929,3 +929,50 @@ gem: \o/
 capshun: "And 'we', said the creature, and then stopped, and said: 'I'."
 vexis: Could you read that bit again?
 capshun: "...'I', it said." The narrator will read it as often as it likes.
+@any leo+celi
+leo: You're limping.
+celi: Am not.
+leo: Left side. Since the last fight.
+celi: ...You've been watching my left side since the last fight?
+leo: ...Someone should.
+@any celi+leo
+celi: You always stand on my left. Why d'you always stand on my left?
+leo: Your bow arm needs the room.
+celi: And that's the only reason.
+leo: ...It's the first one.
+@any celi+leo
+celi: What? Have I got something on my face?
+leo: No.
+celi: You were staring.
+leo: I was keeping watch.
+celi: On ME?
+leo: ...It's a good post.
+@any celi+leo
+celi: Were you just humming?
+leo: I don't hum.
+celi: That's my song. You were humming MY song.
+leo: ...It stays with me.
+@any leo+celi
+leo: Eat something.
+celi: YOU eat something.
+leo: I will if you do.
+celi: ...Fine. Sit down, then. Not over there. Here.
+@any celi+leo
+celi: If you keel over out here, I'm not carrying you.
+leo: You'd carry me.
+celi: ...I'd DRAG you.
+leo: Thank you.
+@any emma+celi+leo
+emma: Are you two holding HANDS?!
+celi: We're checking for frostbite.
+leo: ...Yes.
+emma: You're a LUNAR ELF! You don't GET frostbite!
+@any cecil+leo+celi
+cecil: So, uh. Are you two...?
+celi: No.
+leo: No.
+cecil: I was gonna say "hungry."
+@any vexis+leo+celi
+vexis: Your pulses rise when you stand together. Is one of you unwell?
+celi: NOBODY'S pulse is doing ANYTHING.
+leo: ...We're fine. Thank you.

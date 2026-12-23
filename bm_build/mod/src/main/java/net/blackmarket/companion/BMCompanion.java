@@ -65,6 +65,7 @@ public class BMCompanion implements ModInitializer {
 		net.blackmarket.companion.body.Vaults.init();      // (3.6y: a vault that won't open says why)
 		net.blackmarket.companion.body.Spoils.init();      // (3.6x: Apophiss's crown reaches whoever won it)
 		net.blackmarket.companion.body.Store.init();       // (3.7b: the pack's functions are the mod's, read when they're first run)
+		net.blackmarket.companion.body.Storms.init();      // (3.7e: no void storm with anyone aboard the Armada)
 		net.blackmarket.companion.body.Truce.init();       // (3.6u: a player who dies is let off)
 		net.blackmarket.companion.body.Mine.init();        // (3.6u: your own follower, when somebody else has the same one out - before every other click)
 		net.blackmarket.companion.body.Crew.init();        // (3.2r: your crew - the HUD's feed, your orders)

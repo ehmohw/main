@@ -13,7 +13,7 @@ m: You vanished. Right in front of me. I remember EXACTLY where you were standin
 c: Oh, so we're just... making things appear now? Must be nice. | Cheater. I respect it. But cheater.
 f: Okay, show-off. | I spent six years learning to climb. SIX.
 s: Back to doing it the hard way? Good. It's the only way that counts.
-g: Uh. Leo? Anybody? Did they just... pop? | Not funny. Not FUNNY. Come out!
+g: Oh, very funny. Ha. Ha. Where are you? | I'm not looking for you. I'm walking around. ANGRILY.
 b: I wasn't worried. That's not worry. My eyes do that.
 m: So. Last time, you turned into thin air mid-sentence. We talking about that, or no?
 @leo
@@ -34,21 +34,21 @@ m: A thousand years of magic, and I STILL can't work out how you did that vanish
 c: You simply will it, and there it is. ...And you've been walking around with ME, pretending to be small? | No effort. No price. I don't trust it.
 f: Up you go. No wings, no wind, no bargain. What ARE you? | Everyone falls, sooner or later. I'll wait.
 s: There. You can be hurt again. I'd missed that about you.
-g: I can't feel you. I can always feel you. WHERE ARE YOU? | Come back. That's not a - come BACK.
+g: Hiding. From me. How very tiresome. | Come out. I am being patient, and I don't enjoy it.
 b: ...I hadn't noticed you'd gone. Don't look at me.
 m: You stopped existing, the other day. I've been trying to do it ever since. How?
 @demo
 c: Bread out of the air. Do you know what I'd have GIVEN for that? | So you could've done that the whole time.
 f: Naturally. | Do try not to look down on us. Any further.
 s: Back down here with the rest of us. Mind the prices.
-g: ...Where. Where did they go? WHO TOOK THEM? | They were standing there. I was looking RIGHT at them.
+g: Where did- ...Typical. No notice. No apology. | My time costs more than this. Come OUT.
 b: Hmph. You're back. Good. Shut up.
 m: People have left me before. They usually use the door.
 @apo
 c: Ah. So we are simply INVENTING gold today. I ruined a kingdom for less. | How unsporting. Do me a throne.
 f: One is reminded that one's own wings took EFFORT. | You are above me. I find I don't like it.
 s: Mortal once more. It is humbling. One gets used to it, I am told.
-g: I turned my head. For a MOMENT. Where are they? | No. No, no. I have lost people before. Not like this.
+g: Vanishing in the middle of an audience. The MANNERS of it. | I do not look for people. People look for ME.
 b: You are never to do that again. I had begun to compose a eulogy. It was very good.
 m: You dissolved. Before my eyes. I have not mentioned it, because I was hoping I had dreamt it.
 @pearl
@@ -62,15 +62,15 @@ m: You did a disappearin' act on me. No ticket, no nothin'. I coulda sold SEATS.
 c: There's a word for treasure ye didn't dig up. It's "suspicious". | Conjured rations! They'd have hanged ye for a witch. After dinner.
 f: MAN OVERBOARD! ...Man over-- man UP-board! | I've seen gulls with less cheek.
 s: Back to honest plunder! That's me crew!
-g: Man lost! MAN LOST! All hands, look lively! | They were on the DECK! They were right on the DECK!
+g: Who gave ye leave to go ashore?! 'Twasn't ME! | Skulkin' off on MY watch? Show yerself, ye bilge-dodger!
 b: Back from the deep! Give us yer hand, let me see it's solid.
 m: Ye went out like a lamp, last time. I've only seen ghosts do that. Ye're not a ghost, are ye? No judgement.
 @omega
 c: You make things from nothing. I had thought only One could do that. | Take care. I have seen what comes of having whatever one wants.
 f: Even the dead do not do it so easily. | You rise. How odd, to be the one left standing on the ground.
 s: You can be lost again. Please, take care of it.
-g: They have not died. I would KNOW. Then where...? | I am the ghost here! It is I who vanishes!
-b: You are here. You are warm. Good. Forgive me, I had to check.
+g: You are not dead. I would know. So this is merely rude. | I am the one who vanishes. Find your own trick.
+b: You are here. Good. Next time, say so before you go.
 m: You faded, before my eyes, and it was not death. I have thought about it a good deal.
 @fishy
 c: I say, is that quite cricket? | Splendid trick! Could you do a teapot?
@@ -188,7 +188,7 @@ m: You stepped out of the world. I have only ever seen that done in one directio
 c: YOU MAKE THINGS. I ONLY EVER UNMADE THEM. SHOW ME. | HOW.
 f: YOU ARE UP. | COME DOWN. I WILL CATCH.
 s: YOU CAN BREAK AGAIN. I WILL STAND CLOSER.
-g: WHERE. | WHERE ARE THEY. WHERE ARE THEY. WHERE ARE THEY.
+g: I DID NOT DISMISS YOU. | RETURN. I DO NOT ENJOY LOOKING FOR THINGS.
 b: THERE. THERE. STAY THERE.
 m: YOU STOPPED. I THOUGHT I HAD DONE IT.
 @glitch
@@ -222,7 +222,7 @@ m: Your thread went slack, that day, with you right in front of me. I've tied it
 @vexis
 c: You made that from nothing. No star was harmed? ...You must show me how. | Unlimited resources. Please be careful. I had those.
 f: You have no engine. I have looked for the engine. | Come and see! No - I cannot. You go. Tell me what the clouds are like from one person high.
-g: {you}? Your signal has - you never had a signal. How do I FIND you, if there is no signal? | This is what it was like. When the link was cut. Please. Say one word.
-b: There. One voice. Yours. Do not go silent on me again; I have had enough silence to know the kinds.
+g: You have left your post without clearance. I did not grant clearance. | This is poor discipline. I am noting the time.
+b: There you are. The absence has been logged. ...Do not repeat it.
 s: You can be harmed again. I will stand a little nearer.
 m: You went silent, once, in front of me. I listened for you for a long time. I would like you to know that somebody did.

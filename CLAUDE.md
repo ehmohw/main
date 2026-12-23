@@ -273,6 +273,14 @@ host by `Bodies.kin` (a shared tag stem, NPC with NPC), so a new display that is
 - **Every model's code runs in Java** (3.7c): `body/Rig` reads a function's lines as it's first run (`Store.parse`) and does the poses, placing, models, part tags and kills by owner itself, 185,000 lines, ~14x faster; what it
   doesn't know stays the game's. Displays are found by tag in `Rig.BY` (kept by `Present`). After changing Rig: `BM_JAVA="-Dbmcompanion.rigtest=1" tools/mod_server.sh start` does every line both ways and compares
   ("RIGTEST ... (0 differ)"); `-Dbmcompanion.norig=true` hands all of it back to the game, for an A/B. A part summoned by its own mob is that mob's from then on (`Bodies.born`, `SummonMixin`).
+- **A display told only to "start" plays its last movement over** (3.7e). The start of an easing goes ONLY with a change of shape: `Rig` does so, and `DisplayReadMixin` sees to it for every `data` command (a talking head's
+  mouth restarted its last movement every few ticks and hung behind the body). Compare shapes by `Rig.same` (move, size and turns each), never `Transformation.equals`: that's the finished matrix, and at size 0 every turn is
+  equal, so hidden parts lost their turns. A bot sees it: `entity_metadata` with key 8 and none of 11-14 is a replay (want 0). `-Dbmcompanion.riglive=true` does each line both ways on live followers.
+- **Client: never set a display's turn while the game is easing it** (3.7e): since 26.4 the easing moves its own goal by whatever the display was turned, and the two run away (rats spinning at -1600 degrees). `ClientBodies.glue`
+  takes the goal, then `getInterpolation().cancel()`; a one-part body that turns slowly (a rat) is left to turn. `BM_CJAVA="-Dbmcompanion.spin=true" tools/client.sh start` logs every rat's turn.
+- `Temper.harmless` (3.7e, the owner's rule): people, pets (tame, or named), golems and the gentle wild ones. **Never livestock, nor its young.** The good ones don't join in on those (`Temper.wont`), whatever the battle mode.
+- `Modes.STERN` (3.7e): the intimidating ones are annoyed, never frightened, when you vanish. `body/Storms`: no void storm with anyone aboard the Armada. `Touch.fine`: golden carrot +25, golden apple +40, enchanted +100 bond.
+- Leo and Celi (3.7e, the owner; the guide has them courting by the Epilogue): a budding, shy interest, hinted at now and then. Small and innocent; Leo as plain as ever.
 - `HeistSize` (3.5w, `body/`) - every size toggle held at companion size in the vault; a new size toggle goes in its `SIZES`.
 - `ChaosBoss` - the Gem of Chaos's fight: every blow is shown before it lands. `#cxfight bm.bm` 1 keeps Stalkers away.
 - **Buttons are the mod's (the owner's rule).** A press goes as the mod's packet to `Ui.press`, which runs the compiled router at once: no

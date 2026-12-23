@@ -43,12 +43,46 @@ final class RigTest {
 		});
 	}
 
+	private static boolean line0;          // (the time an easing takes: only compared where something moved)
+	// ------------------------------------------------------------ -Dbmcompanion.riglive=true: every model line as it's really run, on whoever it's really run on, done by the game first, put back, and done by Rig
+	static final boolean LIVE = Boolean.getBoolean("bmcompanion.riglive");
+	private static final Map<String, CommandFunction<CommandSourceStack>> READ = new java.util.HashMap<>();
+	private static int liveRan, liveBad; private static boolean inside;
+	record Was(com.mojang.math.Transformation t, int over, int from, int tp, Vec3 at, float yaw, float pitch, ItemStack item, List<String> tags) {}
+	private static Was take(Display d) { var a = (DisplayAccess) d; return new Was(DisplayAccess.bm$transformation(d.getEntityData()), a.bm$interpolation(), d.getTransformationInterpolationDelay(), d.getPosRotInterpolationDuration(), d.position(), d.getYRot(), d.getXRot(), d instanceof Display.ItemDisplay i ? ((ItemDisplayAccess) i).bm$item().copy() : null, List.copyOf(d.entityTags())); }
+	private static void put(Display d, Was w) {
+		var a = (DisplayAccess) d; a.bm$setTransformation(w.t); a.bm$setInterpolation(w.over); a.bm$setInterpolationDelay(w.from); d.setPosRotInterpolationDuration(w.tp);
+		if (!d.position().equals(w.at) || d.getYRot() != w.yaw || d.getXRot() != w.pitch) { d.teleportTo((ServerLevel) d.level(), w.at.x, w.at.y, w.at.z, java.util.Set.of(), w.yaw, w.pitch, true); d.setYRot(w.yaw); d.setXRot(w.pitch); }
+		if (w.item != null && !ItemStack.matches(w.item, ((ItemDisplayAccess) d).bm$item())) ((ItemDisplayAccess) d).bm$set(w.item);
+		for (String t : List.copyOf(d.entityTags())) if (!w.tags.contains(t)) d.removeTag(t);
+		for (String t : w.tags) d.addTag(t);
+	}
+	static void live(Rig.Act act, String line, CommandSourceStack src) {
+		Matcher q = SEL.matcher(line); Rig.Sel s = q.find() ? Rig.sel(q.group(1)) : null;
+		if (inside || s == null || !(src.getLevel() instanceof ServerLevel)) { act.run(src); return; }
+		List<Display> ds = new ArrayList<>(new Rig.Sel(s.type(), s.tags(), s.not(), -1, false, Integer.MAX_VALUE).find(src));
+		if (ds.isEmpty()) { act.run(src); return; }
+		inside = true;
+		try {
+			List<Was> was = ds.stream().map(RigTest::take).toList();
+			var f = READ.computeIfAbsent(line, k -> CommandFunction.fromLines(Identifier.parse("bm:zz"), Store.reader, List.of(k)));
+			ServerFunctionManager.execute(f, src.withSuppressedOutput());
+			line0 = true; List<String> x = ds.stream().map(RigTest::state).toList();
+			for (int i = 0; i < ds.size(); i++) put(ds.get(i), was.get(i));
+			act.run(src);
+			liveRan++;
+			for (int i = 0; i < ds.size(); i++) { String y = state(ds.get(i)); if (!x.get(i).equals(y) && liveBad++ < 25) BMCompanion.LOG.info("RIGLIVE differs: {}\n      game {}\n      ours {}", line, x.get(i), y); }
+			if (liveRan % 5000 == 0) BMCompanion.LOG.info("RIGLIVE {} lines run on live followers, {} differ", liveRan, liveBad);
+		} catch (RuntimeException e) { BMCompanion.LOG.error("RIGLIVE", e); }
+		finally { inside = false; line0 = false; }
+	}
+
 	private static String state(Display d) {
 		var t = DisplayAccess.bm$transformation(d.getEntityData()); var a = (DisplayAccess) d;
 		var l = t.leftRotation(); var r = t.rightRotation();
 		float w = ((d.getYRot() % 360) + 360) % 360; if (w > 359.95f) w = 0;
 		return String.format("%.3f %.3f %.3f|%.3f %.3f %.3f %.3f|%.3f %.3f %.3f|%.3f %.3f %.3f %.3f|%d %d %d|%.3f %.3f %.3f|%.1f %.1f|%s|%s", t.translation().x(), t.translation().y(), t.translation().z(), l.x(), l.y(), l.z(), l.w(),
-			t.scale().x(), t.scale().y(), t.scale().z(), r.x(), r.y(), r.z(), r.w(), a.bm$interpolation(), d.getTransformationInterpolationDelay(), d.getPosRotInterpolationDuration(), d.getX(), d.getY(), d.getZ(), w, d.getXRot(),
+			t.scale().x(), t.scale().y(), t.scale().z(), r.x(), r.y(), r.z(), r.w(), line0 ? 0 : a.bm$interpolation(), 0, d.getPosRotInterpolationDuration(), d.getX(), d.getY(), d.getZ(), w, d.getXRot(),
 			d instanceof Display.ItemDisplay i ? ((ItemDisplayAccess) i).bm$item() + " " + ((ItemDisplayAccess) i).bm$item().getComponentsPatch() : "", new java.util.TreeSet<>(d.entityTags())).replace("-0.000", "0.000").replace("-0.0", "0.0");
 	}
 
@@ -69,7 +103,8 @@ final class RigTest {
 			List<String> tags = new ArrayList<>();
 			for (String p : sel.split(",")) if (p.startsWith("tag=") && !p.startsWith("tag=!")) tags.add(p.substring(4));
 			float yaw = rnd.nextFloat() * 360 - 180, pitch = rnd.nextFloat() * 60 - 30, y0 = rnd.nextFloat() * 360 - 180;
-			Vector3f mv = new Vector3f(rnd.nextFloat(), rnd.nextFloat(), rnd.nextFloat()), sz = new Vector3f(1 + rnd.nextFloat(), 1, 1); Quaternionf rot = new Quaternionf().rotateXYZ(rnd.nextFloat(), rnd.nextFloat(), 0);
+			Vector3f mv = new Vector3f(rnd.nextFloat(), rnd.nextFloat(), rnd.nextFloat()), sz = rnd.nextInt(3) == 0 ? new Vector3f() : new Vector3f(1 + rnd.nextFloat(), 1, 1);          // (3.7e: one in three starts hidden, at size nothing)
+			 Quaternionf rot = new Quaternionf().rotateXYZ(rnd.nextFloat(), rnd.nextFloat(), 0);
 			m.setYRot(yaw); m.setXRot(pitch);
 			Runnable start = () -> {
 				for (String t : List.copyOf(d.entityTags())) d.removeTag(t);

@@ -29,6 +29,9 @@ public abstract class CallFunctionMixin<T extends ExecutionCommandSource<T>> {
 			if (v != null) { this.resultCallback.onResult(v == 1, v); ci.cancel(); return; }
 		}
 		String fn = this.function.id().getPath();
+		if (fn.equals("fm/mark") && c.getEntity() instanceof net.minecraft.world.entity.LivingEntity hit && hit.level() instanceof net.minecraft.server.level.ServerLevel lv) {          // (3.7e: an innocent you hit)
+			for (var q : lv.players()) if (q.entityTags().contains("bm.fmme") && net.blackmarket.companion.life.Temper.sparedMark(hit, q)) { ci.cancel(); return; }
+		}
 		if (fn.equals("p34/watch/use") && c.getEntity() instanceof net.minecraft.server.level.ServerPlayer w && net.blackmarket.companion.life.Trance.watch(w)      // (3.6k: the pocket watch, held up to a follower)
 			|| fn.equals("p34/watch/toggle") && net.blackmarket.companion.life.Trance.spared(c.getEntity())) {
 			if (this.returnParentFrame) { frame.returnFailure(); frame.discard(); }

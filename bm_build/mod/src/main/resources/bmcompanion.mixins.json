@@ -9,6 +9,7 @@
 		"StoreMixin",
 		"SummonMixin",
 		"DatapacksMixin",
+		"DisplayReadMixin",
 		"ChunkMapAccess",
 		"ContextSlimAccess",
 		"ArgumentSlimAccess",

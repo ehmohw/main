@@ -110,6 +110,7 @@ public final class FollowerAI {
 		// (3.2r) your order first: the one you set them on, whatever the mode; holding, only what comes near its post
 		LivingEntity ord = f.isOrderedToSit() ? null : Crew.ordered(p);
 		if (ord != null && ok(f, p, ord)) { if (t != ord) f.setTarget(ord); return; }
+		if (t != null && net.blackmarket.companion.life.Temper.wont(f, p, t)) f.setTarget(t = null);          // (3.7e: an innocent, whom it would tell you off for hitting)
 		net.minecraft.world.phys.Vec3 post = Crew.post(f);
 		if (post != null) {
 			if (t != null && (t.position().distanceToSqr(post) > Crew.HOLD_R * Crew.HOLD_R || !ok(f, p, t))) f.setTarget(t = null);
@@ -131,7 +132,7 @@ public final class FollowerAI {
 		LivingEntity next = null;
 		LivingEntity by = p.getLastHurtByMob();
 		if (by != null && p.tickCount - p.getLastHurtByMobTimestamp() < HUNT && ok(f, p, by)) next = by;
-		if (next == null && mode == 1) next = recentHit(p);
+		if (next == null && mode == 1) { next = recentHit(p); if (next != null && net.blackmarket.companion.life.Temper.wont(f, p, next)) next = null; }
 		if (next == null && mode == 0) {
 			double best = NEAR * NEAR;
 			for (LivingEntity e : p.level().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(NEAR), e -> e.getType().builtInRegistryHolder().is(HOSTILE))) {

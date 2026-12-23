@@ -6,7 +6,7 @@ case "$1" in
   start)
     pgrep -x Xvfb >/dev/null || { setsid nohup Xvfb :77 -screen 0 1280x720x24 -ac +extension GLX +render -noreset >/dev/null 2>&1 < /dev/null & sleep 2; }
     mkdir -p $BM/mod/run_client; cd $BM/mod/run_client
-    SDL_VIDEO_FORCE_EGL=1 SDL_VIDEO_X11_FORCE_EGL=1 LIBGL_ALWAYS_SOFTWARE=1 setsid nohup /usr/lib/jvm/java-25-openjdk-amd64/bin/java -Xmx3g -Dbmcompanion.debug=true -Dfabric.dli.config=$BM/mod/.gradle/loom-cache/launch.cfg \
+    SDL_VIDEO_FORCE_EGL=1 SDL_VIDEO_X11_FORCE_EGL=1 LIBGL_ALWAYS_SOFTWARE=1 setsid nohup /usr/lib/jvm/java-25-openjdk-amd64/bin/java -Xmx3g $BM_CJAVA -Dbmcompanion.debug=true -Dfabric.dli.config=$BM/mod/.gradle/loom-cache/launch.cfg \
       -Dfabric.dli.env=client -Dfabric.dli.main=net.fabricmc.loader.impl.launch.knot.KnotClient @$BM/mod/build/loom-cache/argFiles/runClient --sun-misc-unsafe-memory-access=allow --enable-native-access=ALL-UNNAMED \
       net.fabricmc.devlaunchinjector.Main --username ${2:-TestRat} --quickPlayMultiplayer 127.0.0.1:25566 --width 1280 --height 720 > client.log 2>&1 < /dev/null &
     ;;

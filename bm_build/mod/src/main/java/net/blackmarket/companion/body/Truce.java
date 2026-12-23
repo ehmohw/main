@@ -37,7 +37,7 @@ public final class Truce {
 			for (ServerPlayer p : s.getPlayerList().getPlayers()) for (TamableAnimal f : p.level().getEntitiesOfClass(TamableAnimal.class, p.getBoundingBox().inflate(48), x -> Mine.ours(x) && !Followers.isPackFollower(x) && x.getOwner() == p)) {
 				if (f.getTarget() == null) continue;
 				var m = o == null ? null : s.getScoreboard().getPlayerScoreInfo(p, o);
-				if (m != null && m.value() == 2 || f.getTarget() instanceof Player t && with(t)) { f.setTarget(null); if (f instanceof net.minecraft.world.entity.NeutralMob n) n.stopBeingAngry(); f.getNavigation().stop(); }
+				if (m != null && m.value() == 2 || f.getTarget() instanceof Player t && with(t) || net.blackmarket.companion.life.Temper.wont(f, p, f.getTarget())) { f.setTarget(null); if (f instanceof net.minecraft.world.entity.NeutralMob n) n.stopBeingAngry(); f.getNavigation().stop(); }
 			}
 		});
 	}

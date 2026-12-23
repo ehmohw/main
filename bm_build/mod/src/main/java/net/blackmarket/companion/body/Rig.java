@@ -128,7 +128,7 @@ public final class Rig {
 				return src -> { for (Display d : s.find(src)) {
 					var a = (ItemDisplayAccess) d; ItemStack it = a.bm$item();
 					if (it.isEmpty() || model.equals(it.get(DataComponents.ITEM_MODEL))) continue;
-					it = it.copy(); it.set(DataComponents.ITEM_MODEL, model); a.bm$set(it); ((DisplayAccess) d).bm$setInterpolationDelay(0);
+					it = it.copy(); it.set(DataComponents.ITEM_MODEL, model); a.bm$set(it);          // (3.7e: and nothing else: the game sent the start again with it, and the part's last movement was played over)
 				} };
 			}
 			if ((m = OWN.matcher(rest)).matches()) {
@@ -184,6 +184,15 @@ public final class Rig {
 		d.teleportTo(l, p.x, p.y, p.z, Set.of(), d.getYRot() + Mth.wrapDegrees(yaw - d.getYRot()), Math.clamp(d.getXRot() + Mth.wrapDegrees(pitch - d.getXRot()), -90f, 90f), true);
 	}
 
+	/** the same move, size and turns, each for itself (a hair's breadth allowed: a display written out and read back is a rounding off) */
+	public static boolean same(Transformation a, Transformation b) {
+		return near(a.translation().x(), b.translation().x()) && near(a.translation().y(), b.translation().y()) && near(a.translation().z(), b.translation().z())
+			&& near(a.scale().x(), b.scale().x()) && near(a.scale().y(), b.scale().y()) && near(a.scale().z(), b.scale().z()) && turn(a.leftRotation(), b.leftRotation()) && turn(a.rightRotation(), b.rightRotation());
+	}
+	private static boolean near(float x, float y) { return Math.abs(x - y) < 1e-5f; }
+	private static boolean turn(org.joml.Quaternionfc p, org.joml.Quaternionfc q) { return near(p.x(), q.x()) && near(p.y(), q.y()) && near(p.z(), q.z()) && near(p.w(), q.w()); }
+
+
 	private static float[] floats(Tag t, int n) {
 		if (!(t instanceof ListTag l) || l.size() != n) return null;
 		float[] f = new float[n];
@@ -221,7 +230,9 @@ public final class Rig {
 			if (sh) {
 				Transformation was = DisplayAccess.bm$transformation(d.getEntityData());
 				Transformation now = new Transformation(mv != null ? mv : was.translation(), lf != null ? lf : was.leftRotation(), sz != null ? sz : was.scale(), rt != null ? rt : was.rightRotation());
-				if (!now.equals(was)) { a.bm$setTransformation(now); any = true; }
+				// (3.7e: by what it's made of, not `equals`, which compares the finished shape: at size nothing every turn is the same shape, so a hidden part never got the turn it was given, came back
+				//  at an old angle, and - the start sent, the turn not - played its last movement again and again: the Gem of Creativity's ring as it sat)
+				if (!same(now, was)) { a.bm$setTransformation(now); any = true; }
 			}
 			if (item != null) {
 				var i = (ItemDisplayAccess) d; var ops = d.registryAccess().createSerializationContext(NbtOps.INSTANCE);
@@ -230,10 +241,10 @@ public final class Rig {
 				if (!will.equals(had)) { i.bm$set(ItemStack.CODEC.parse(ops, will).result().orElse(ItemStack.EMPTY)); any = true; }
 			}
 			if (tp != Integer.MIN_VALUE && d.getPosRotInterpolationDuration() != tp) { d.setPosRotInterpolationDuration(Math.clamp(tp, 0, 59)); any = true; }
-			if (over != Integer.MIN_VALUE && over != a.bm$interpolation()) { a.bm$setInterpolation(over); any = true; }
-			// (the game writes a display out and reads it back, and the start isn't among what it writes: so it's set anew each time, 0 unless the line says, and sent - which is what sets a client's easing going)
-			if (from != Integer.MIN_VALUE) a.bm$setInterpolationDelay(from);
-			else if (any) a.bm$setInterpolationDelay(0);
+			// (the start is what sets a client's easing going: sent with a change, and with nothing changed not sent, nor the time it takes - or the client plays the last movement over)
+			if (!any) continue;
+			if (over != Integer.MIN_VALUE && over != a.bm$interpolation()) a.bm$setInterpolation(over);
+			a.bm$setInterpolationDelay(from != Integer.MIN_VALUE ? from : 0);
 		} };
 	}
 
@@ -244,6 +255,7 @@ public final class Rig {
 		@Override public void execute(CommandSourceStack src, ExecutionContext<CommandSourceStack> ctx, Frame frame) {
 			ctx.incrementCost();
 			ran++;
+			if (RigTest.LIVE) { RigTest.live(act, line, src); return; }
 			try { act.run(src); }
 			catch (RuntimeException e) { if (told++ < 20) BMCompanion.LOG.warn("Black Market: a model's line went wrong: {}", line.length() > 200 ? line.substring(0, 200) : line, e); }
 		}

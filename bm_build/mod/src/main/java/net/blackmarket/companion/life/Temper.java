@@ -144,16 +144,35 @@ public final class Temper {
 	}
 
 	// ------------------------------------------------------------------------------------------------------------------- hurting the harmless
-	private static final Set<String> KIND = Set.of("villager", "wandering_trader", "cat", "wolf", "horse", "donkey", "mule", "llama", "trader_llama", "camel", "parrot", "fox", "panda", "dolphin", "axolotl", "turtle", "allay",
-		"snow_golem", "copper_golem", "iron_golem", "happy_ghast", "ocelot", "bee", "frog", "armadillo", "sniffer", "nautilus", "goat", "polar_bear");
+	private static final Set<String> KIND = Set.of("villager", "wandering_trader", "cat", "wolf", "horse", "donkey", "mule", "trader_llama", "camel", "parrot", "fox", "panda", "dolphin", "axolotl", "turtle", "allay",
+		"snow_golem", "copper_golem", "iron_golem", "happy_ghast", "ocelot", "bee", "frog", "armadillo", "sniffer", "nautilus", "polar_bear");
 
-	/** something nobody ought to hit: people, pets, the gentle ones and anything's young - not dinner, and nothing that's going for you */
+	/**
+	 * something nobody ought to hit: people, pets, golems and the gentle ones - nothing that's going for you. (3.7e, the owner: "I don't want the good followers to nag you for killing livestock. Just animals and
+	 * mobs that serve no purpose to kill (villagers, pets, Iron Golems, etc)": so not cows, pigs, sheep, chickens, rabbits, goats, llamas... nor their young - unless it's somebody's: tame, or with a name.)
+	 */
 	private static boolean harmless(LivingEntity e, ServerPlayer p) {
 		if (e instanceof ServerPlayer || e instanceof Enemy || Followers.isPackFollower(e) || e.isInvisible() || e instanceof Mob m && m.getTarget() == p) return false;
 		if (e instanceof net.minecraft.world.entity.NeutralMob n && n.isAngry()) return false;
 		for (String t : e.entityTags()) if (t.equals("bm.boss") || t.equals("bm.elite") || t.equals("bm.champion") || t.equals("bm.blood")) return false;
-		return KIND.contains(BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getPath()) || e.isBaby();
+		return KIND.contains(BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getPath()) || pet(e);
 	}
+
+	private static boolean pet(LivingEntity e) {
+		if (e instanceof net.minecraft.world.entity.TamableAnimal t && t.isTame() || e instanceof net.minecraft.world.entity.animal.equine.AbstractHorse h && h.isTamed()) return true;
+		return e instanceof net.minecraft.world.entity.animal.Animal && e.hasCustomName() && e.entityTags().stream().noneMatch(t -> t.startsWith("bm."));
+	}
+
+	/**
+	 * 3.7e, the owner: "certain followers would reprimand you for attacking certain innocent mobs - however, if they are in neutral mode, they will attack those same passive mobs if you do". The ones who'd
+	 * tell you off (all but the wicked) don't join in. (An order to attack is still an order.)
+	 */
+	public static boolean wont(TamableAnimal f, ServerPlayer p, LivingEntity e) {
+		var i = Crew.info(f);
+		return (i == null || !evil(i.key())) && harmless(e, p);
+	}
+	/** is anyone wicked with p, who'd join in? (else the pack's own mark on what p hit, which a signature blow goes by, isn't put on an innocent) */
+	public static boolean sparedMark(LivingEntity e, ServerPlayer p) { return harmless(e, p) && near(p, true).isEmpty(); }
 
 	private static void harmed(ServerPlayer p, LivingEntity e) {
 		Me m = me(p);

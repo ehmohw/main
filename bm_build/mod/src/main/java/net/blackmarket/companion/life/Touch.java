@@ -413,7 +413,7 @@ final class Touch {
 		f.heal(5);
 		Life.particles(f, "minecraft:heart", 5);
 		Life.at(f, "playsound minecraft:entity.generic.eat player @a[distance=..12] ~ ~ ~ 0.8 1.05");
-		grow(p, f, ci, 7, true);
+		grow(p, f, ci, 7 + fine(id), true);
 		return true;
 	}
 
@@ -655,6 +655,11 @@ final class Touch {
 		Map.entry("keeper", "minecraft:honey_bottle")
 	);
 
+	/** 3.7e, the owner: "High quality foods (like golden apples, carrots, and enchanted golden apples) should boost bond much higher, with enchanted golden apples giving the highest bond boost": over what the meal is worth anyway */
+	private static int fine(String id) {
+		return switch (id) { case "minecraft:enchanted_golden_apple" -> 100; case "minecraft:golden_apple" -> 40; case "minecraft:golden_carrot" -> 25; default -> 0; };
+	}
+
 	private static final Set<String> GROSS_FOODS = Set.of(
 		"minecraft:rotten_flesh", "minecraft:spider_eye", "minecraft:poisonous_potato", "minecraft:pufferfish"
 	);
@@ -742,7 +747,7 @@ final class Touch {
 			st.f.heal(8.0f);
 			boolean firstFind = !m.foundFavFood;
 			m.foundFavFood = true;
-			int xp = firstFind ? 20 : 12;
+			int xp = (firstFind ? 20 : 12) + fine(id);
 			m.gifts.merge(id, 3, Integer::sum);
 			if (!st.f.isOrderedToSit() && !st.f.isInSittingPose()) Life.gesture(st.f, "cheer", 34, p.getId());
 			Life.face(st.f, st.r, "love", 90);
@@ -762,16 +767,17 @@ final class Touch {
 			Life.face(st.f, st.r, "happy", 60);
 			Life.particles(st.f, "minecraft:heart", 4);
 			Life.sayText(st, feedReaction(st.r, foodName, id, "like", false), Chatter.Kind.ANSWER);
-			Speech.note(p, st.f, Component.literal(st.r.name + " enjoyed the " + foodName + "! (+7 Bond XP)").withStyle(s -> s.withColor(0x80FF40)));
-			Memory.gain(st, 7);
+			Speech.note(p, st.f, Component.literal(st.r.name + " enjoyed the " + foodName + "! (+" + (7 + fine(id)) + " Bond XP)").withStyle(s -> s.withColor(0x80FF40)));
+			Memory.gain(st, 7 + fine(id));
 		} else {
 			st.f.heal(4.0f);
 			if (!st.f.isOrderedToSit() && !st.f.isInSittingPose()) Life.gesture(st.f, "nod", 20, p.getId());
 			Life.face(st.f, st.r, "happy", 50);
 			Life.particles(st.f, "minecraft:happy_villager", 4);
 			Life.sayText(st, feedReaction(st.r, foodName, id, "ok", false), Chatter.Kind.ANSWER);
-			Speech.note(p, st.f, Component.literal("Fed " + st.r.name + " " + foodName + ". (+4 Bond XP)").withStyle(s -> s.withColor(0x90E890)));
-			Memory.gain(st, 4);
+			Speech.note(p, st.f, Component.literal("Fed " + st.r.name + " " + foodName + ". (+" + (4 + fine(id)) + " Bond XP)").withStyle(s -> s.withColor(0x90E890)));
+			if (fine(id) > 0) Life.particles(st.f, "minecraft:heart", 6);
+			Memory.gain(st, 4 + fine(id));
 		}
 		Hearts.feel(st, isFav ? 30 : 15); Hearts.table(p, st, id, true);
 		Bonds.touch();
