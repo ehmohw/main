@@ -55,6 +55,7 @@ final class Dreams {
 		Life.at(st.f, "playsound minecraft:block.wool.hit neutral @a[distance=..14] ~ ~ ~ 1 0.7");
 		st.lookId = p.getId(); st.lookUntil = Life.now + 160;
 		RoomDays.owe(p, st.f, st.r.key, "dm.mare", "worried");
+		Ties.badNight(st);
 	}
 
 	private static Rooms.Live of(Life.S st) { for (Rooms.Live l : Rooms.LIVE.values()) if (l.host == st.f) return l; return null; }

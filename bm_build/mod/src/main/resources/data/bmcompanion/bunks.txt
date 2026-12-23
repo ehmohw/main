@@ -114,7 +114,7 @@ l.like: Nice an' murky! Just like home, only drier! | One lantern, swingin'. Tha
 l.not: Too bright! I'll dry OUT! | It's like bein' at the top o' the mast in here! Draw the curtain!
 @omega
 b.good: {other} says good night to the empty chair. I'm never in that one. I haven't the heart to say. | It's pleasant to haunt somebody who likes it.
-b.bad: {other} walked through me without so much as a "pardon". | I've asked {other} to leave the window open. They say that there's a draught. I AM the draught.
+b.bad: {other} walked through me without so much as a "pardon". | I've asked {other} to leave the window open. They say that there's a draft. I AM the draft.
 b.claim: I should like {thing} to be mine. I've so little that would notice. | I have been standing beside {thing} for some days. I believe that we've come to an arrangement.
 b.cramped: I'm in the wardrobe. Not because I'm hiding. There was a space. | I take up no room at all, and still, somehow, I'm in the way.
 b.company: You can't imagine how loud an empty palace is. | I had a whole palace of rooms, and slept badly in every one. Here there's one, and somebody's in it.

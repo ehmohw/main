@@ -112,6 +112,7 @@ public final class Rooms {
 		boolean homing, force, over; long overAsked = -1; ItemFrame look;                      // (staying the night; Hobbies)
 		BlockPos ownBed; boolean knocked, door, slept, rained; int bedAt = -100000, triedAt = -100000, doorAt = -1, barged = -100000, sneeze, moan; long bedDay = -1; UUID with; String how = "";      // (RoomDays)
 		net.minecraft.world.entity.Mob pet; RoomLife.Perch perch; Props.Prop prop; String lastAct = "", heard = ""; long prayed = -1, fought = -1; int acUntil, acStep, heardAt = -100000, bothered = -100000, nextParty, nextCall; boolean sat, quiet, snoop, took; int snoops; // (RoomLife)
+		int dishes;                                       // (Town: eaten off since the last washing up)
 		int astray, awake;                                                  // (woken: no bed till then)
 		Crew.Info info() { return Rooms.info(r.key); }
 		String id; Room r; Home h; TamableAnimal host; ArmorStand anchor; Scan scan;
@@ -650,6 +651,7 @@ public final class Rooms {
 		if (RoomShoes.live(lv, l, st, near)) return;   // [feet]
 		if (Life.free(st) && st.moveTo == null && writes(lv, l, st)) return;
 		if (tether(l, st) || Life.now < l.nextAct || !Life.free(st) || st.moveTo != null) return;
+		if (Town.ready(l)) return;
 		choose(lv, l, st, near, close);
 	}
 
@@ -1204,7 +1206,7 @@ public final class Rooms {
 		if (l.task.startsWith("ac:")) return RoomLife.doing(lv, l, st, near, close);
 		if (l.task.equals("sleep")) {
 			BlockState b = lv.getBlockState(l.at);
-			if (!night(lv) || !(b.getBlock() instanceof BedBlock) || b.getValue(BedBlock.OCCUPIED) || st.lying != 0 && st.laidAt != null && f.position().distanceToSqr(st.laidAt) > 1) { stop(l); return true; }
+			if (!Town.abed(lv, l) || !(b.getBlock() instanceof BedBlock) || b.getValue(BedBlock.OCCUPIED) || st.lying != 0 && st.laidAt != null && f.position().distanceToSqr(st.laidAt) > 1) { stop(l); return true; }
 			// (the owner: "Followers spin wildly on their beds before going to bed": with no floor beside it, it made for a spot inside the mattress, and went round and round on top of it for ten seconds. At the bed is near enough)
 			boolean at = Math.hypot(f.getX() - l.at.getX() - 0.5, f.getZ() - l.at.getZ() - 0.5) < 1.7 && Math.abs(f.getY() - l.at.getY()) < 1.2;
 			if (st.lying == 0 && (st.arrived || at && f.blockPosition().distManhattan(l.at) <= 2 || Life.now > l.taskUntil)) { l.ownBed = l.at; st.bedPos = l.at; Idle.settleOnBed(lv, st, b); }
@@ -1256,7 +1258,7 @@ public final class Rooms {
 		l.nextAct = Life.now + 140 + rnd(220);
 		String kind = st.r.kind;
 		boolean legs = !Set.of("float", "fish", "serpent", "table").contains(kind) && !l.r.key.equals("gem");
-		if (night(lv) && legs && Life.now >= l.awake && !l.scan.beds.isEmpty()) {
+		if (Town.abed(lv, l) && legs && Life.now >= l.awake && !l.scan.beds.isEmpty()) {
 			for (BlockPos b : l.scan.beds) {
 				boolean used = lv.getBlockState(b).getValue(BedBlock.OCCUPIED);
 				for (Live o : LIVE.values()) used |= o != l && o.task.equals("sleep") && b.equals(o.at);
@@ -1281,7 +1283,7 @@ public final class Rooms {
 			for (BlockPos b : l.scan.stands) { double d = Math.abs(Math.sqrt(b.distToCenterSqr(l.pic.at)) - 2.2); if (d < bd) { bd = d; by = b; } }
 			if (by != null) { task(l, st, "art", null, Vec3.atBottomCenterOf(by), 200); return; }
 		}
-		if (!night(lv) && !RoomDays.sick(l, lv) && Life.now >= l.nextCall && Life.chance(evening(lv) ? 0.12 : 0.05) && callOn(lv, l, st)) return;
+		if (!night(lv) && !RoomDays.sick(l, lv) && Life.now >= l.nextCall && Life.chance((evening(lv) ? 0.12 : 0.05) * (Ties.low(UUID.fromString(l.r.owner), l.r.key) ? 0.3 : 1)) && callOn(lv, l, st)) return;
 		if (RoomLife.choose(lv, l, st, near, close)) return;
 		int r = rnd(100);
 		if (r < 40 && !l.scan.liked.isEmpty()) {
@@ -1340,7 +1342,7 @@ public final class Rooms {
 
 	/** (with: the one it goes along with; to: where they've settled on) */
 	static boolean callOn(ServerLevel lv, Live l, Life.S st, Live with, Live to3) {
-		if (!mayCall(lv, l)) return false;
+		if (!Town.asking && !mayCall(lv, l)) return false;
 		List<Live> can = new ArrayList<>();
 		for (Live o : LIVE.values()) {
 			if (o == l || o == with || o.visiting != null || o.scan == null || o.scan.stands.isEmpty() || o.r.key.equals(l.r.key) || !o.r.dim.equals(l.r.dim) || o.scan.stands.get(0).distSqr(l.host.blockPosition()) > 40 * 40) continue;
@@ -1349,12 +1351,13 @@ public final class Rooms {
 			if (o.host != null ? o.host.level() != lv || Life.STATES.get(o.host) == null || Life.STATES.get(o.host).lying != 0 : !out(lv.getServer(), o.r) || !Dangers.has(l.r.key, "sn.in")) continue;
 			boolean busy = false;
 			for (Live x : LIVE.values()) busy |= x != with && o.id.equals(x.visiting);
-			if (!busy) can.add(o);
+			if (!busy || Town.asking) can.add(o);
 		}
 		if (can.isEmpty() || to3 != null && !can.contains(to3)) return false;
 		if (RoomShoes.first(l, st)) return false;   // [feet]
-		Live o = to3 != null ? to3 : can.get(rnd(can.size()));
-		l.h.calls++; dirty = true; l.nextCall = Life.now + 5000 + rnd(4000); l.snoop = o.host == null; l.took = false; l.snoops = 0;
+		Live o = to3 != null ? to3 : Ties.choose(l, can);
+		if (o == null) return false;                                                             // (there's only somebody it isn't speaking to)
+		if (!Town.asking) l.h.calls++; dirty = true; l.nextCall = Life.now + 5000 + rnd(4000); l.snoop = o.host == null; l.took = false; l.snoops = 0;
 		l.visiting = o.id; l.visitAt = Life.now; l.arrived = false; l.answered = false; l.remark = 0; l.about = null;
 		Life.begin(st, "room", 0);
 		Vec3 to = spot(o);
@@ -1405,6 +1408,7 @@ public final class Rooms {
 			if (in == 0) { l.visitAt = Life.now; return; }                                         // (on the way, however long that takes)
 			if (in < 0) { l.visiting = null; l.h.calls = Math.max(0, l.h.calls - 1); Life.end(st); l.homing = true; return; }      // (no way there, or not without being seen to vanish: another time)
 			l.arrived = true; l.visitAt = Life.now - 300;
+			if (Life.STATES.get(o.host) instanceof Life.S hs) Ties.closer(UUID.fromString(l.r.owner), st, hs, 6);
 			st.moveTo = null;
 			f.getLookControl().setLookAt(o.host, 40, 40);
 			Life.gesture(f, "wave", 30, o.host.getId());
@@ -1548,6 +1552,7 @@ public final class Rooms {
 		b.add(Component.literal("Call in once a day: +" + (1 + 2 * t) + " bond. Each time the room gets better than it's ever been, more again.").withColor(0x808080));
 		if (RoomDays.sick(l, lv)) b.add(Component.literal(i.name() + " is under the weather today. A bowl of soup would help.").withColor(0xE0C080));
 		if (Hobbies.page(l) != null) b.add(Component.literal(Hobbies.page(l)).withColor(0xB8E0A0));
+		if (Town.page(l) != null) b.add(Component.literal(Town.page(l)).withColor(0xE8C8F0));
 		for (String x : Pets.page(l)) b.add(Component.literal(x).withColor(0x9AD0FF));
 		if (!l.h.taken.isEmpty()) b.add(Component.literal("Something of theirs is missing.").withColor(0xC08080));
 		var common = new CommonDialogData(Component.literal(i.name() + "'s Room").withColor(i.color()), Optional.empty(), true, false, DialogAction.CLOSE,

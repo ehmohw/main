@@ -104,7 +104,7 @@ public final class Life {
 	public static void stopping() {
 		Barefoot.stopping();   // [feet]
 		Seat.stopping();   // [skirts]
-		Dreams.stopping(); Pranks.stopping();
+		Dreams.stopping(); Pranks.stopping(); Town.stopping();
 		Forms.stopping(); Blasts.stopping(); Handover.stopping(); Away.stopping(); Bits.stopping(); Heard.save(); Chatter.stopping(); Sights.stopping(); Hearts.stopping(); Travelling.stopping(); Pearlman.stopping(); Dangers.stopping(); Gear.stopping(); Perils.stopping(); Opinions.stopping(); Homecoming.stopping(); Doubles.stopping(); Wardrobe.stopping(); Doings.stopping(); Dress.stopping(); Outdoors.stopping(); Haunts.stopping(); Trance.stopping(); Chase.stopping(); Temper.stopping(); Modes.stopping(); Squabbles.stopping(); for (S st : STATES.values()) { drop(st); if (st.lying != 0) up(st); } HomeLife.stopping(server); Bonds.save(); }
 
 	public static void init() {
@@ -144,7 +144,9 @@ public final class Life {
 		GearCombos.init();
 		Barefoot.init();   // [feet]
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STARTED.register(Pranks::load);
-		net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(sv -> { if (Roster.ready()) Pranks.run(); });
+		net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(sv -> { if (Roster.ready()) { Pranks.run(); try { Duo.run(); for (ServerPlayer q : sv.getPlayerList().getPlayers()) March.run(q); } catch (Exception x) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: the household", x); } } });
+		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STARTED.register(Town::load);
+		ServerTickEvents.END_SERVER_TICK.register(sv -> { if (Roster.ready() && now % 20 == 7) try { Town.tick(sv); } catch (Exception x) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: the household", x); } });
 		ServerTickEvents.END_SERVER_TICK.register(sv -> { if (Roster.ready() && now % 20 == 13) try { Headroom.tick(); Outdoors.tide(sv); Dreams.tick(); Pranks.tick(sv); } catch (Exception x) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: headroom", x); } });
 	}
 
@@ -201,6 +203,7 @@ public final class Life {
 				Moments.tick(p, pp, crew, fight);
 				Sights.tick(p, pp, crew, fight);
 				Hearts.tick(p, pp, crew, fight);
+				if (now % 10 == 0) Team.tick(p, crew, fight);
 			}
 			Outdoors.run(p, fight);
 			Sights.night(p);
@@ -281,6 +284,9 @@ public final class Life {
 			|| f.entityTags().contains("bm.lfh");
 	}
 
+	/** (/bmcompanion town) */
+	public static String town(ServerPlayer p, String what) { return what.equals("after") ? "after: " + Team.now(p) : Town.now(p, what); }
+	public static final List<String> TOWN = Town.THINGS;
 	/** (/bmcompanion prank) */
 	public static int prank(ServerPlayer p, String kind) { return kind.equals("even") ? Pranks.due(p) : Pranks.now(p, kind) ? 1 : 0; }
 	/** (body/FollowerAI) it isn't stuck: it's sat down with its legs out, or is where a moment of its own has it */
@@ -288,7 +294,7 @@ public final class Life {
 		S st = STATES.get(f);
 		if (st == null) return false;
 		if (Barefoot.posed(f)) return true;   // [feet]
-		return !st.sat.isEmpty() && now < st.satEnds || st.lying != 0 || st.moveTo == null && (st.act.equals("shore") || st.act.equals("haunt") || st.act.equals("dance"));
+		return !st.sat.isEmpty() && now < st.satEnds || st.lying != 0 || st.moveTo == null && (st.act.equals("shore") || st.act.equals("drift") || st.act.equals("duo") || st.act.equals("haunt") || st.act.equals("dance"));
 	}
 	static boolean free(S st) { return now >= st.rising && st.act.isEmpty() && !st.f.entityTags().contains(Trance.TAG) && !busy(st) && st.f.getTarget() == null; }
 

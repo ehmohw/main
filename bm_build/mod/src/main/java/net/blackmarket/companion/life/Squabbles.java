@@ -75,7 +75,7 @@ final class Squabbles {
 			TamableAnimal f = looking(p, s.a, s.b);
 			if (f != null) { side(p, s, f); return; }
 		}
-		if (s.till > 0 && Life.now > s.till) s.row = null;                                             // (nobody asked you, really)
+		if (s.till > 0 && Life.now > s.till) { Ties.sour(p.getUUID(), s.row.a, s.row.b, 11); s.row = null; }                                             // (nobody asked you, really)
 	}
 
 	private static void side(ServerPlayer p, At s, TamableAnimal f) {
@@ -87,7 +87,7 @@ final class Squabbles {
 		face(f, p); face(o, p);
 		Words.say(p, f, r.end.get("+" + win), Chatter.Kind.PACK, "happy", "cheer");
 		Words.say(p, o, r.end.get("-" + lose), Chatter.Kind.PACK, "roll", "shake");
-		Bonds.gain(p.getUUID(), win, 3); Bonds.touch();
+		Bonds.gain(p.getUUID(), win, 3); Bonds.touch(); Ties.sour(p.getUUID(), win, lose, 7);
 		Speech.note(p, f, Component.literal("+3 bond").withColor(0x90E890));
 		Life.particles(f, "minecraft:happy_villager", 6);
 	}

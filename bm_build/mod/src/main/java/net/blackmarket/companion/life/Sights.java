@@ -343,7 +343,8 @@ final class Sights {
 		}
 	}
 
-	private static void note(ServerPlayer p, List<Life.S> crew, String at, long day) { for (Life.S st : crew) Bonds.of(p.getUUID(), st.r.key).places.put(at, day); }
+	private static void note(ServerPlayer p, List<Life.S> crew, String at, long day) { if (Hearts.NAMES.containsKey(at) && crew.stream().anyMatch(s -> !Bonds.of(p.getUUID(), s.r.key).places.containsKey(at))) News.add(p.getUUID(), "place", at, "", crew.stream().map(s -> s.r.key).toList());
+		for (Life.S st : crew) Bonds.of(p.getUUID(), st.r.key).places.put(at, day); }
 
 	private static String again(Life.S st) {
 		if ("gem".equals(st.r.key)) return ":)";

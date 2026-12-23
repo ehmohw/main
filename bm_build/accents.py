@@ -20,7 +20,7 @@ SAYS = [  # (the family: from, to)
     ("I've only the one foot", "I've only got the one foot"), ("properly visiting", "really visiting"), ("Shall we show them", "Should we show them"), ("Shall we STEAL", "Should we STEAL"), ("Shall we?", "Should we?"), ("the lot of you!", "all of you!"), ("You've the other one", "You've got the other one"), ("Proper figurehead", "A real figurehead"),
     ("Anybody in? ...", "Anybody home? ..."), ("like PUDDINGS", "like PANCAKES"), ("Can I have a go after", "Can I have a turn after"), ("I'd just got it warm", "I just got it warm"), ("I've {thing} of my own", "I've got {thing} of my own"), ("royal sceptre", "royal scepter"), ("Very proper. Very nearly", "Very proper. Almost")]
 CALLS = {'ava': ['honey', 'sweetheart', 'honey', 'sweetie'], 'pearlq': ['kid', 'hon', 'kiddo', 'hon'], 'emma': ['silly']}
-LEFT = re.compile(r"\b(biscuits?|mum|shan't|needn't|mustn't|I'd a|I've a|you've a|ever so|budge|poorly|cheeky|daft|rubbish|cross with|plaster|nightie|skiving|proper|lads?|whilst|trousers|telly|dreadful(ly)?|fancy a|nor me|have a go|bloke|queue|holiday)\b", re.I)
+LEFT = re.compile(r"\b(draughts?|biscuits?|mum|shan't|needn't|mustn't|I'd a|I've a|you've a|ever so|budge|poorly|cheeky|daft|rubbish|cross with|plaster|nightie|skiving|proper|lads?|whilst|trousers|telly|dreadful(ly)?|fancy a|nor me|have a go|bloke|queue|holiday)\b", re.I)
 
 
 def fix(who, t):

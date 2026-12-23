@@ -257,8 +257,10 @@ public final class Hearts {
 
 	// ------------------------------------------------------------------------------------------------ friends
 	static final int FRIENDS = 60, CLOSE = 260;
-	private static String pair(String a, String b) { return a.compareTo(b) < 0 ? "&" + a + "+" + b : "&" + b + "+" + a; }
-	static int friends(ServerPlayer p, String a, String b) { Bonds.Memo m = Bonds.peek(p.getUUID(), pair(a, b)); return (m == null ? 0 : m.pts) + (old(a, b) ? FRIENDS : 0); }
+	static boolean known(String key) { return ALL.containsKey(key); }
+	static String pair(String a, String b) { return a.compareTo(b) < 0 ? "&" + a + "+" + b : "&" + b + "+" + a; }
+	static int friends(ServerPlayer p, String a, String b) { return friends(p.getUUID(), a, b); }
+	static int friends(UUID p, String a, String b) { Bonds.Memo m = Bonds.peek(p, pair(a, b)); return (m == null ? 0 : m.pts) + (old(a, b) ? FRIENDS : 0); }
 
 	/** they knew each other before you came (a scene of their own in the roster) */
 	private static boolean old(String a, String b) {
@@ -311,8 +313,10 @@ public final class Hearts {
 		Life.particles(f, "minecraft:heart", 3);
 		o.lookId = by.getId(); o.lookUntil = Life.now + 60;
 		if (Foes.caught(by, p) && o.f.getTarget() == null && ChaosGem.score(p.level().getServer(), o.f, "bm.fmode") != 2) o.f.setTarget(by);
-		closer(p, st, o, 2);
+		closer(p, st, o, 2); Team.covered(p, st, o);
 	}
+	/** (Town: as.hint) it's something to ask for, and you haven't been told */
+	static boolean wants(ServerPlayer p, String key) { H h = ALL.get(key); Bonds.Memo m = Bonds.peek(p.getUUID(), key); return h != null && !h.wishes.isEmpty() && m != null && m.wish < 0 && (m.wishDay < 0 || m.wishDay <= day(p) - 3) && asked(p) == null; }
 
 	// ------------------------------------------------------------------------------------------------ what's on its mind, aloud
 	static final Map<String, String> NAMES = Map.ofEntries(Map.entry("p199_kingdom", "the Underwater Kingdom"), Map.entry("leo_fort", "the Seawatch"), Map.entry("tul_ship", "Tullius's ship"), Map.entry("om_palace", "Omega's palace"),
@@ -342,6 +346,7 @@ public final class Hearts {
 			Life.particles(st.f, "minecraft:note", 3);
 			return true;
 		}
+		if (Life.chance(0.4) && Town.thought(p, crew)) return true;                                 // (what's on its mind today: a bad night, a row, a birthday)
 		if (Life.chance(0.4) && Squabbles.start(p)) return true;
 		if (Life.chance(0.45) && talk(p, "any", "any", crew)) return true;                       // (two of them, with something to say to each other)
 		List<Life.S> up = new ArrayList<>();
@@ -356,7 +361,7 @@ public final class Hearts {
 			for (var e : me.places.entrySet()) if (e.getValue() < today && NAMES.containsKey(e.getKey())) mem.add(new String[] { "r.place", "place", NAMES.get(e.getKey()) });
 			for (var e : me.moments.entrySet()) if (e.getValue() < today) {
 				if (e.getKey().startsWith("boss:")) for (int i = 0; i < 2; i++) mem.add(new String[] { "r.boss", "boss", e.getKey().substring(5) });
-				else mem.add(new String[] { "r." + e.getKey(), "", "" });
+				else if (!e.getKey().startsWith("wish:")) mem.add(new String[] { "r." + e.getKey(), "", "" });      // (those are Town.thought's: as.mem)
 			}
 			if (!mem.isEmpty()) { String[] k = mem.get(ThreadLocalRandom.current().nextInt(mem.size())); st.lookId = p.getId(); st.lookUntil = Life.now + 80; return say(st, k[0], Chatter.Kind.IDLE, k[1], k[2]); }
 		}
@@ -376,13 +381,16 @@ public final class Hearts {
 		else if (mo >= 45) { Life.face(st.f, st.r, "happy", 160); if (!Life.busy(st)) Life.gesture(st.f, Life.chance(0.5) ? "hop" : "spin", 20, -1); Life.particles(st.f, "minecraft:note", 2); }
 	}
 
-	static void remember(ServerPlayer p, String what) { for (Life.S st : Life.crew(p)) if (st.f.distanceTo(p) < 40) { memo(st).moments.merge(what, day(p), (a, b) -> b); if (memo(st).moments.size() > 60) memo(st).moments.remove(memo(st).moments.entrySet().stream().min(Map.Entry.comparingByValue()).get().getKey()); } Bonds.touch(); }
+	static void remember(ServerPlayer p, String what) { if (what.equals("close")) News.add(p.getUUID(), "close", "", "", Life.crew(p).stream().filter(s -> s.f.distanceTo(p) < 40).map(s -> s.r.key).toList());
+		for (Life.S st : Life.crew(p)) if (st.f.distanceTo(p) < 40) { memo(st).moments.merge(what, day(p), (a, b) -> b); if (memo(st).moments.size() > 60) memo(st).moments.remove(memo(st).moments.entrySet().stream().min(Map.Entry.comparingByValue()).get().getKey()); } Bonds.touch(); }
 
 	/** a boss beaten with them there: the owner: "Defeating bosses with followers should grant large bond XP boosts" */
 	static void beaten(ServerPlayer p, String name, boolean major) {
 		List<Life.S> crew = Life.crew(p);
 		crew.removeIf(st -> st.f.distanceTo(p) > 48);
 		remember(p, "boss:" + name);
+		News.add(p.getUUID(), "boss", name, "", crew.stream().map(s -> s.r.key).toList());
+		for (Life.S st : crew) Ties.feel(p.getUUID(), st.r.key, "buzz", the(name), major ? 18000 : 9000);
 		for (Life.S st : crew) {
 			Bonds.Memo m = memo(st);
 			if (Life.now - m.lastBossGain < 2400) continue;
@@ -590,7 +598,7 @@ public final class Hearts {
 	// ------------------------------------------------------------------------------------------------ what's on your mind?
 	/** 99600 + its place in the list opens its page; the rest act on the page that's open */
 	static final int CODE = 99600, YES = 99640, NOT_NOW = 99641, LET_GO = 99642;
-	private static List<String> keys() { return new ArrayList<>(ALL.keySet()); }
+	static List<String> keys() { return new ArrayList<>(ALL.keySet()); }
 	/** (Dex) its favourite food, or null */
 	public static String favourite(String key) { H h = ALL.get(key); return h == null || h.fav.isEmpty() ? null : h.fav; }
 	public static int code(String key) { int i = keys().indexOf(key); return i < 0 ? -1 : CODE + i; }
@@ -652,6 +660,9 @@ public final class Hearts {
 		MutableComponent s = t("Feeling ", 0xAAAAAA).append(t(mood, me.mood <= -30 ? 0x8AB0FF : me.mood >= 45 ? 0xFFE066 : 0xFFFFFF)).append(t(".  Bond: ", 0xAAAAAA)).append(t(Roster.bondName(me.pts), 0x7AFF7A));
 		if (me.met >= 0) s.append(t("  -  " + Math.max(1, today - me.met + 1) + " days together", 0xAAAAAA));
 		body.add(s);
+		if (Ties.why(p.getUUID(), key) != null) { String y = Ties.why(p.getUUID(), key); body.add(t(Character.toUpperCase(y.charAt(0)) + y.substring(1) + ".", 0xE8DCC8)); }
+		if (Ties.cross(p.getUUID(), key) != null) body.add(t("Not speaking to " + Ties.name(Ties.cross(p.getUUID(), key)) + " just now. It'll pass.", 0xE09060));
+		if (Town.birthday(key) >= 0) body.add(t("Birthday: ", 0xAAAAAA).append(t(Town.birthday(key) == 0 ? "today!" : "in " + Town.birthday(key) + (Town.birthday(key) == 1 ? " day" : " days") + ".", Town.birthday(key) == 0 ? 0xFFE066 : 0xFFFFFF)));
 		if (bf != null) body.add(t("Closest to ", 0xAAAAAA).append(t(Roster.get(bf) == null ? bf : Roster.get(bf).name, 0xFFB0D8)).append(t(n >= CLOSE ? " (close friends)." : ".", 0xAAAAAA)));
 		body.add(me.foundFavFood ? t("Favourite food: ", 0xAAAAAA).append(Component.translatable(BuiltInRegistries.ITEM.getValue(Identifier.parse(h.fav)).getDescriptionId()).withColor(0xFFE066)) : t("Favourite food: you haven't found it yet. Listen for hints.", 0xAAAAAA));
 		b.add(btn(t("Another time", 0xAAAAAA), "", NOT_NOW, 150));
@@ -711,6 +722,7 @@ public final class Hearts {
 		m.wishFor = 0;
 		if (!Life.sayText(st, you(p, w.there), Chatter.Kind.ANSWER)) return;
 		Life.sayText(st, you(p, w.after), Chatter.Kind.PACK);
+		News.add(p.getUUID(), "wish", st.r.key, "", crew.stream().map(s -> s.r.key).toList());
 		me.wish = -1; me.wishes++; me.wishDay = day(p); me.moments.put("wish:" + w.label, day(p));
 		if (!Life.busy(st)) { Life.end(st); Life.gesture(st.f, "lookup", 90, -1); }
 		st.lookId = p.getId(); st.lookUntil = Life.now + 260;

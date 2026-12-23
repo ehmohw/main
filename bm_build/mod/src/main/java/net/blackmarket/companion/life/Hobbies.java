@@ -81,6 +81,8 @@ final class Hobbies {
 		if (own != null && lv.getBlockEntity(own) instanceof Container c) for (int i = 0; i < c.getContainerSize(); i++) if (c.getItem(i).isEmpty()) { c.setItem(i, it); c.setChanged(); return true; }
 		return false;
 	}
+	/** (Town) something two of them made, put up in l's room */
+	static boolean keep(ServerLevel lv, Live l, Item look, String name, String what, String lore) { boolean y = put(lv, l, paper(l, look, name, mark(l, what), lore), true); if (y) l.scanAt = -1000; return y; }
 	private static boolean space(ServerLevel lv, Live l) {
 		for (ItemFrame f : l.scan.empty) if (f.isAlive() && f.getItem().isEmpty()) return true;
 		for (BlockPos b : l.scan.boxes) if (lv.getBlockEntity(b) instanceof ShelfBlockEntity x) for (ItemStack i : x.getItems()) if (i.isEmpty()) return true;

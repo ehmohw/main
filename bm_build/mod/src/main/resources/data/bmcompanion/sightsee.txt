@@ -83,7 +83,7 @@ g.down: You've made yourself easier to kill. Was that a gift for me? | You took 
 g.first: So you DO fear something. I'd started to wonder. | There. A wall round it at last. I'll have to knock. | Don't you feel safer? People so love to feel it.
 g.same: A different shell. The same soft thing inside. | You keep on changing the outside. It's sweet that you think that's where I look. | New. Hm. It doesn't smell of fear yet. Give it a day.
 g.bare: How trusting. I can see your pulse from here. | You've put your teeth away. In front of ME. | So that's all there is, under there. It's quite enough.
-g.cold: In the dark, with nothing on you but skin. You make it very hard to behave. | You could be snuffed out by a draught. Come closer to somebody dangerous. | I've been the thing in the dark. It's delighted with you.
+g.cold: In the dark, with nothing on you but skin. You make it very hard to behave. | You could be snuffed out by a draft. Come closer to somebody dangerous. | I've been the thing in the dark. It's delighted with you.
 s.pyramid: He took his whole household in with him. They weren't asked.
 s.jungle: Somebody hid a thing here, and then died wondering if they'd hidden it well enough.
 s.monument: A temple to nothing, at the bottom of the sea. I'd have felt at home.
@@ -129,7 +129,7 @@ s.mansion: Do wipe your feet. We are burgling, not barbarians.
 s.stronghold: Nine out of ten for menace. The library is dusty.
 s.city: I should have liked to be warned by a place like this. I doubt I would have listened.
 s.trial: Ah, an audition.
-s.fortress: Draughty.
+s.fortress: Drafty.
 s.bastion: Finally, a people who understand decor.
 s.endcity: They built upward until there was nowhere left to look down upon. I know the feeling.
 s.outpost: That is not a tower. That is a cupboard with ambitions.
@@ -155,7 +155,7 @@ s.outpost: I sold those guys the crossbows. ...In hindsight.
 s.wreck: Slightly used. Some water damage. Priced to move.
 @tul
 g.up: Now that's a rig! Shipshape, bow to stern! | New hull! New HULL! She'll take a broadside now! | Copper-bottomed! That's what ye are! COPPER-BOTTOMED!
-g.down: Ye've traded a warship for a bathtub, mate. | That's more hole than hull, mate. | I've worn nets wi' less of a draught.
+g.down: Ye've traded a warship for a bathtub, mate. | That's more hole than hull, mate. | I've worn nets wi' less of a draft.
 g.first: {~Good lad. Or lass./Good lad./Good lass.} A hull keeps the sea out. | Rigged at last! Now ye can lean into the weather! | That'll turn a blade! Won't turn a kraken. Nothin' turns a kraken.
 g.same: Fresh paint on her! Lovely! | Change o' sails! Keeps the moths guessin'! | Ye've more coats than an admiral!
 g.bare: Shore leave, is it? Quite right. Let yer skin breathe. I would, if I'd any. | Down to yer shirt, like an honest deckhand! | That's freedom, that is! That's a free man's elbows!
@@ -174,7 +174,7 @@ s.outpost: Landlubber pirates. They give us a bad name.
 s.wreck: Easy, old girl. ...Take what ye need, but close her chests after.
 @omega
 g.up: You wear it well. I remember what that weighed. | That will hold. I've seen what holds, and what doesn't. I've the scar, look. | Whoever made it was thinking of someone. It shows.
-g.down: Forgive me. The dead see such things plainly. That will not hold. | Do you feel a draught? I do. I'm a draught myself, and I can feel it. | I should sleep better if you wore the other. I don't sleep. You see how strongly I feel it.
+g.down: Forgive me. The dead see such things plainly. That will not hold. | Do you feel a draft? I do. I'm a draft myself, and I can feel it. | I should sleep better if you wore the other. I don't sleep. You see how strongly I feel it.
 g.first: Good. Join me later, rather than sooner. | Thank you. It is so tiresome, watching the living walk about unwrapped. | I had mine on, for what it's worth. But I wasn't looking at him. Keep looking.
 g.same: A new coat. You are the same, under it. I looked. | Yesterday's, today's. How nice, to still be changing. | It hangs well. I've worn the same thing for a very long time.
 g.bare: It is good to be somewhere one need not be guarded. | You look as people looked at my table, when the evening had gone well. | Lay it down. I'll sit by it. Nobody steals from a chair with me in it.

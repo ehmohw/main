@@ -84,7 +84,7 @@ public class BMCompanion implements ModInitializer {
 			ctx.getSource().sendSuccess(() -> Component.literal("Black Market Companion v" + PackInstaller.version() + ", " + net.blackmarket.companion.body.Store.size() + " functions."
 				+ (found.isEmpty() ? " No datapack: it's all in the mod." : " An old datapack is still in this world and goes over the mod's: " + String.join(", ", found) + ". Take it out and restart.")), false);
 			return 1;
-		}).then(hums()).then(athome()).then(prank())
+		}).then(hums()).then(athome()).then(prank()).then(town())
 		.then(Commands.literal("aim").executes(ctx -> {
 			// (3.2l: the hard boss's part under your crosshair, and what a blow there counts for - its weak points)
 			var p = ctx.getSource().getPlayerOrException();
@@ -163,7 +163,7 @@ public class BMCompanion implements ModInitializer {
 	/** (3.7l, an operator's: every resident near you does this, now - to look at) */
 	private static com.mojang.brigadier.builder.LiteralArgumentBuilder<net.minecraft.commands.CommandSourceStack> athome() {
 		var h = Commands.literal("athome").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)));
-		for (String t : List.of("snack", "read", "tea", "fit", "jacks", "pushup", "dance", "loaf", "train", "fart", "pray", "shelf", "disc", "floor", "visit", "snoop", "sick", "pet", "game", "hobby", "wall", "memory", "over", "party", "mumble", "nightmare", "sleepwalk", "write", "stop")) h.then(Commands.literal(t).executes(ctx -> {
+		for (String t : List.of("snack", "read", "tea", "fit", "jacks", "pushup", "dance", "loaf", "train", "fart", "pray", "shelf", "disc", "wash", "floor", "visit", "snoop", "sick", "pet", "game", "hobby", "wall", "memory", "over", "party", "mumble", "nightmare", "sleepwalk", "write", "stop")) h.then(Commands.literal(t).executes(ctx -> {
 			int n = net.blackmarket.companion.life.RoomLife.now(ctx.getSource().getLevel(), ctx.getSource().getPosition(), t);
 			ctx.getSource().sendSuccess(() -> Component.literal(n + " of them: " + t), false);
 			return n;
@@ -178,6 +178,18 @@ public class BMCompanion implements ModInitializer {
 			int n = net.blackmarket.companion.life.Life.prank(ctx.getSource().getPlayerOrException(), t);
 			ctx.getSource().sendSuccess(() -> Component.literal(t + ": " + n), false);
 			return n;
+		}));
+		return h;
+	}
+
+	/** (operators) what the household gets up to, now, among those by you; "status": how they all are */
+	private static com.mojang.brigadier.builder.LiteralArgumentBuilder<net.minecraft.commands.CommandSourceStack> town() {
+		var h = Commands.literal("town").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)));
+		List<String> all = new java.util.ArrayList<>(net.blackmarket.companion.life.Life.TOWN); all.add("after");
+		for (String t : all) h.then(Commands.literal(t).executes(ctx -> {
+			String r = net.blackmarket.companion.life.Life.town(ctx.getSource().getPlayerOrException(), t);
+			ctx.getSource().sendSuccess(() -> Component.literal(r), false);
+			return r.endsWith("not just now") ? 0 : 1;
 		}));
 		return h;
 	}

@@ -79,7 +79,7 @@ ava: Oh! They're... very lively. Do they need feeding?
 nia: (STRINGS! FOUR BIG STRINGS! SHE'S GOT ONE! IT'S GOT HER!)
 =scythe
 demo: ...You've got it upside down. No. Keep it. I don't want it back. | It's a farmer's tool. And I put gold claws on it. That ought to have told me something.
-kw: Home sweet home. I lived in the blade. There was a draught.
+kw: Home sweet home. I lived in the blade. There was a draft.
 cecil: He swung that at ME! Right there! That's MY dent!
 omega: It has reaped a great many. They'd like it to cut hay for a while.
 =trident

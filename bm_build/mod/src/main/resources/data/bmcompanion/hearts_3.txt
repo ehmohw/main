@@ -92,7 +92,7 @@ snow: It's a dry cold. That's what they say. It's a LIE.
 p.market: Now THIS is my kind of court. Everyone's lying and nobody's bowing. | I ran cargo through a cellar like this. Before the crown. Not a word to Emma.
 p.ship: No keel, no canvas, no manners. I'd sink it. | I've boarded worse. Follow my lead: we shout, and we take the wheel.
 p.grave: I read every name. Somebody ought to. | I had a stone cut for Emma, once. I had it broken up myself. With a HAMMER.
-p.old: I spent years in a big empty place like this, keeping the doors open. For one girl. She came. | Dust, draughts and dead kings. Home sweet home.
+p.old: I spent years in a big empty place like this, keeping the doors open. For one girl. She came. | Dust, drafts and dead kings. Home sweet home.
 p.dungeon: Right, you lot, stay behind the old woman. | If anyone asks, a queen does NOT kick doors in. *crash* Well. This one was open.
 p.dread: I've smelled plague ships that smelled kinder. | Keep moving. It's like fog. It only gets you if you stop.
 p.deep: Blast - pardon me. Blast. BLAST. I'm not pardoning that one. It's horrid down here. | I'm scared stiff, hon, and I'm coming anyway. That's all it ever is.

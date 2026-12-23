@@ -55,7 +55,7 @@ o.want: That room'd be the better for {thing}. No rush. The world's got bigger h
 r.treat: There's {thing} in the chest. Take it, and eat. Or whatever you do with it. | I put by {thing} for you. It'd only sit.
 @apo
 n.open: To my dearest {you}, from one who needs no introduction, and will now give one. | Read this slowly. There are flourishes.
-n.thanks: For {thing}: I am MOVED. I have written "moved" in gold. It cost more than {thing} did. | You brought me {thing}. I have forgiven you the draught.
+n.thanks: For {thing}: I am MOVED. I have written "moved" in gold. It cost more than {thing} did. | You brought me {thing}. I have forgiven you the draft.
 n.wish: It is beneath me to hint. {thing}. That was a decree. | One lies awake. One thinks of {thing}. One sighs, until somebody asks.
 n.egg: Today I practised not being vain. I was MAGNIFICENT at it. | Poem: "O mirror." It is finished. It needs nothing else. | I counted my scales. I stopped at "exquisite". | If the ink has run, I was weeping. If it has not, I was weeping TASTEFULLY.
 o.room: I do hope that the mirror isn't lonely. | I have left strict instructions with my cushions. | They will be talking of that chamber for centuries. I shall see to it. I shall BE there.

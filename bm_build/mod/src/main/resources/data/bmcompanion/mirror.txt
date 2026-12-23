@@ -40,7 +40,7 @@ t.frame: It has my shape, and nothing behind it. Is that what they'd have prefer
 t.two: Two {other}s. Twice the shame. Generous.
 o.new: {outfit}. You're dressing me. I ought to mind. ...Is it meant to be this comfortable?
 o.again: This, again. I was rather hoping so. Don't repeat that.
-o.off: Myself once more. There's a draught.
+o.off: Myself once more. There's a draft.
 @demo
 t.meet: One of me was a mistake. Two's a policy. | Did you go back for him, too? ...Good.
 t.re: Don't. Whatever you're about to say. I've already thought it. | You look tired. I'm not being kind, I've just got a mirror.

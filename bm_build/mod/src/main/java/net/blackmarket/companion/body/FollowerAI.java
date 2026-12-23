@@ -97,8 +97,9 @@ public final class FollowerAI {
 		g.bm$goals().addGoal(5, new HoldGoal(f));                 // (3.2r: Hold - its post, before following you)
 		g.bm$goals().addGoal(5, new net.blackmarket.companion.life.Life.Walk(f));   // (3.4a: where its own life takes it - a seat, a fetch, a scene)
 		g.bm$goals().addGoal(5, new net.blackmarket.companion.life.Life.Stay(f));   // (3.4f: in a scene, on its spot - not back to you mid-line)
-		g.bm$goals().addGoal(6, new FollowOwnerGoal(f, 1.0, 6.0f, 2.5f));
-		g.bm$goals().addGoal(7, new SpaceGoal(f));                // (3.5h: step aside via normal pathfinding if overlapping another follower)
+		g.bm$goals().addGoal(6, new net.blackmarket.companion.life.March.Go(f));    // (its own place beside you, on the road)
+		g.bm$goals().addGoal(7, new FollowOwnerGoal(f, 1.0, 6.0f, 2.5f));
+		g.bm$goals().addGoal(8, new SpaceGoal(f));                // (3.5h: step aside via normal pathfinding if overlapping another follower)
 		g.bm$goals().addGoal(9, new CalmFaceOwnerGoal(f));        // (3.5q: keep idle host yaw smoothly aligned with owner instead of spinning randomly 360°)
 		g.bm$goals().addGoal(10, new LookAtPlayerGoal(f, Player.class, 10.0f));
 		f.setSilent(true);
@@ -179,6 +180,7 @@ public final class FollowerAI {
 		return walkable(level, f, tx, owner.getY(), tz);
 	}
 
+	public static net.minecraft.world.phys.Vec3 stand(ServerLevel level, TamableAnimal f, double x, double y, double z) { return walkable(level, f, x, y, z); }
 	static net.minecraft.world.phys.Vec3 walkable(ServerLevel level, TamableAnimal f, double x, double baseY, double z) {
 		for (int dy = 2; dy >= -3; dy--) {
 			net.minecraft.core.BlockPos at = net.minecraft.core.BlockPos.containing(x, baseY + dy, z);

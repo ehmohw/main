@@ -35,7 +35,7 @@ final class Pranks {
 	private static Path file; private static boolean dirty;
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
-	private static final class Act { String kind; ServerPlayer p; Life.S a, b; int stage, at = Life.now, since = Life.now, steps; boolean pay, home; Rooms.Live la, lb; ItemFrame frame; BlockPos book; }
+	private static final class Act { String kind; ServerPlayer p; Life.S a, b; int stage, at = Life.now, since = Life.now, steps; boolean held, pay, home; Rooms.Live la, lb; ItemFrame frame; BlockPos book; }
 	private static final Map<UUID, Act> ON = new HashMap<>();
 	private static final Map<UUID, Integer> NEXT = new HashMap<>();
 	/** a picture that's been turned: what it was, whose it is, and who did it */
@@ -141,6 +141,7 @@ final class Pranks {
 			case "copy" -> { if (b.r.kind.equals("fish")) return false; take(a); take(b); Life.go(a, behind(b, 1.5), 0.5, 0.6); }
 			default -> { double d = a.f.distanceTo(b.f); if (d < 2.4 || d > 13 || !a.f.hasLineOfSight(b.f)) return false; take(a); take(b); }
 		}
+		if ((kind.equals("frame") || kind.equals("page")) && la != null && la.visiting == null) { Vec3 to = a.moveTo; Life.begin(a, "prank", 0); a.moveTo = to; x.held = true; }      // (its mind's made up: nothing else now)
 		ON.put(p.getUUID(), x);
 		return true;
 	}
@@ -160,13 +161,15 @@ final class Pranks {
 			Act x = e.getValue();
 			boolean quiet = x.kind.equals("frame") || x.kind.equals("page");
 			boolean off = !x.a.f.isAlive() || !x.b.f.isAlive() || x.a.f.isRemoved() || x.b.f.isRemoved() || x.a.f.level() != x.b.f.level() || x.a.f.getTarget() != null || x.b.f.getTarget() != null || x.p.isRemoved() || x.a.lying != 0 || Life.now - x.since > 700
-				|| !quiet && (!x.a.act.equals("prank") || !x.b.act.equals("prank")) || !x.home && x.a.f.distanceTo(x.p) > 24;
-			if (off) { ON.remove(e.getKey()); if (!quiet) { over(x.a); over(x.b); } continue; }
+				|| x.held && !x.a.act.equals("prank") || !quiet && (!x.a.act.equals("prank") || !x.b.act.equals("prank")) || !x.home && x.a.f.distanceTo(x.p) > 24;
+			if (off) { ON.remove(e.getKey()); if (x.held) over(x.a); if (!quiet) { over(x.a); over(x.b); } continue; }
 			int t = Life.now - x.at;
-			try { if (step(x, t)) { ON.remove(e.getKey()); if (!quiet) { over(x.a); over(x.b); } } }
+			try { if (step(x, t)) { ON.remove(e.getKey()); if (x.held) over(x.a); if (!quiet) { over(x.a); over(x.b); } } }
 			catch (Exception z) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: a prank", z); ON.remove(e.getKey()); over(x.a); over(x.b); }
 		}
 	}
+	/** it's up to something, or it's about to have something done to it */
+	static boolean in(Life.S st) { for (Act x : ON.values()) if (x.a == st || x.b == st) return true; return false; }
 	private static void over(Life.S st) { if (st.act.equals("prank")) Life.end(st); }
 	private static void next(Act x) { x.stage++; x.at = Life.now; }
 	private static void look(Life.S st, net.minecraft.world.entity.Entity at, int t) { st.lookId = at.getId(); st.lookUntil = Life.now + t; }
@@ -259,6 +262,8 @@ final class Pranks {
 		RoomDays.owe(x.p, x.a.f, x.a.r.key, null, "happy", line(x.a, x.pay ? "pr.pay" : "pr.did", x.b));
 		Life.face(x.a.f, x.a.r, "happy", 100);
 		if (!x.pay) grudge(x);
+		java.util.UUID o = x.p.getUUID();                                                       // (friends laugh about it. Somebody you hardly know's another matter)
+		if (x.pay || Hearts.friends(o, x.a.r.key, x.b.r.key) >= Hearts.FRIENDS) Ties.closer(o, x.a, x.b, 3); else Ties.sour(o, x.a.r.key, x.b.r.key, 8);
 	}
 	private static void grudge(Act x) { grudge(x.p.getUUID().toString(), x.b.r.key, x.a.r.key, day((ServerLevel) x.a.f.level())); }
 	private static void grudge(String owner, String of, String on, long day) {

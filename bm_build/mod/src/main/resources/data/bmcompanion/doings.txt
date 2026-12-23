@@ -78,7 +78,7 @@ a.smelt: I can't feel it. Would you tell me about it? The warmth. | The fire kno
 a.anvil: To be broken, and to be wanted enough to be mended. It's a fortunate blade. | That sound carries a long way. They've stopped to listen, on the other side. | It remembers every battle, you know. It would like you to know that it isn't angry.
 a.enchant: You have given it a little life. Be careful when you put it down. | I heard a page turn that you didn't touch. It's all right. She's only reading. | The dead are fond of that sort of light. We gather. I hope that it isn't crowded.
 a.trade: He looked straight at me and wished me a good evening. I shall think of it for a year. | You gave him a little more than he asked for. I saw. I was a king, and I never once thought of it. | His grandmother's behind him. She says that he's a good boy, and he should eat.
-a.brew: It smells of the sickroom. Somebody held my hand there. I was too proud to say so. | A healing draught. A hundred years too late for me, and just in time for someone.
+a.brew: It smells of the sickroom. Somebody held my hand there. I was too proud to say so. | A healing draft. A hundred years too late for me, and just in time for someone.
 a.farm: Every year it comes up again. I find that I'm not even jealous. | The field's been worked for eight hundred years. They're pleased with your rows.
 @fishy
 a.craft: Splendid! What IS it? ...Splendid! | Oh, you clever old thing! I couldn't draw a straight line! I haven't any arms! Well. I've borrowed arms. | Might one commission a small castle? Two turrets. Nothing showy.

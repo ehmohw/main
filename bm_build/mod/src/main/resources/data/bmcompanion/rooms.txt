@@ -49,7 +49,7 @@ r.better: Ooh, FANCY! Look at us! We've got DECOR! | That's going to look great 
 r.top: I'm never leaving. You're going to have to bury me under this rug. | You know what this is? This is WIZARDLY. That's the highest one.
 r.bed: A thousand years old, and I'm on the FLOOR! | I tried conjuring one. It walked off.
 r.light: My staff's getting tired of being the lamp! | I just had a long talk with a coat. I thought that it was Leo.
-r.open: There's a draught up my robe, kid! There's no WALL! | Mystery needs a DOOR! You can't be mysterious in a FIELD!
+r.open: There's a draft up my robe, kid! There's no WALL! | Mystery needs a DOOR! You can't be mysterious in a FIELD!
 r.fav: It's one little {thing} away from being a proper lair! | I'm not picky. I just want {thing}. And silence. And lunch.
 r.decor: Where's the PIZZAZZ? | You could be anybody, in here! I'm not anybody! I'm CECIL!
 r.visit: Love what you've done with the place, {other}! Are you keeping that? Can I HAVE it? | Nobody told me {other} had a RUG!
@@ -235,7 +235,7 @@ r.open: The night comes right in and stands there. | Somebody'll catch cold. Not
 r.fav: Do you know what I'd love? {thing}. No, it's silly. ...I would, though. | It wants {thing}. I can see just where.
 r.decor: It's a bit like a room that's waiting for somebody. | A few flowers, that's all. Or a terrible painting. I love a terrible painting.
 r.visit: You've made this so nice, {other}. Have you eaten? | I'll just sit with you a minute, {other}. You go on with what you're doing.
-r.host: {other}! Come in out of that draught! | There's always a chair for you, {other}. I mean it.
+r.host: {other}! Come in out of that draft! | There's always a chair for you, {other}. I mean it.
 r.steal: You could have asked, sweetie. I'd have wrapped it. | It isn't the {item}. It's that you didn't say. | Oh. ...No, no. I'm sure that you needed it.
 r.back: I never doubted you. Well. I did for a minute. Come here.
 @pearlq
@@ -329,7 +329,7 @@ r.better: (he ignores it for a whole hour. Now he's asleep in it.) | (he's pushe
 r.top: (he surveys it, from the highest point. All of it. His. He purrs, once, and denies it.) | (he's never been seen looking for something to complain about, and not finding it)
 r.bed: (he's sleeping on your pillow, in your room, on your face. He can stop at any time. Get him a BED.) | (a hard floor. He's lying on it as rudely as he can.)
 r.light: (HE can see. He's watching you walk into things. It's a sort of theatre.) | (he'd like a lamp. For the warm. The light's your affair.)
-r.open: (anybody might come in. He looks at the gap. He looks at you.) | (a draught has touched his whiskers. He's filing a complaint.)
+r.open: (anybody might come in. He looks at the gap. He looks at you.) | (a draft has touched his whiskers. He's filing a complaint.)
 r.fav: (he sits where {thing} ought to be. He'll sit there until there's {thing} to sit on.) | (a very long stare, and the word "{thing}", somehow, without any sound)
 r.decor: (there's nothing here to knock over. How is he supposed to LIVE?) | (it's rather plain. So's a plinth. He'll permit it to be about HIM.)
 r.visit: (he didn't knock. He was in {other}'s room when {other} got there.) | (he's in {other}'s chair. {other} can stand.)
@@ -587,7 +587,7 @@ r.stand: My {piece}'s having its OWN party! On a STAND!
 @henry
 r.new: (he's walked past {thing} four times without looking at it. He's delighted.) | (it's {thing}. He'll take it from here. You may go.)
 r.love: (he's been staring at {painting} since noon. It moved. He's the only one who knows.) | ({painting} has his full approval. That's one ear, slightly forward.)
-r.scare: (his tail's the size of a broom. It's nothing to do with {painting}. It's a draught.) | (he's hissed at {painting}. Then he washed, as if somebody else had done it.)
+r.scare: (his tail's the size of a broom. It's nothing to do with {painting}. It's a draft.) | (he's hissed at {painting}. Then he washed, as if somebody else had done it.)
 r.frame: (he's laid a feather below the bare wall. He won't be explaining it.) | (there's a piece of string that wants to be on record)
 @nia
 r.new: (jingle! JINGLE! {thing}! She's IN it! She's ON it! She's UNDER it!) | (she's brought you a feather. It's a trade. You gave her {thing}.)

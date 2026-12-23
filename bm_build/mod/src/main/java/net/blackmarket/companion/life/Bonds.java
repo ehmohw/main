@@ -39,6 +39,7 @@ public final class Bonds {
 		public boolean greeted, kindred;       // (3.5v, Hearts: its first hello said; its keepsake given)
 		public int mood, wish = -1, wishes;    // (-100..100; the wish you took on; how many it's had)
 		public long wishDay = -1;
+		public String feel = "", about = ""; public long feelTill, since = -1, cheered = -1;      // (Ties: a mood with a reason, till when; a pair's: the day they fell out; the day somebody last cheered it up)
 		public java.util.Set<String> songs = new java.util.LinkedHashSet<>(); public List<String> learned = new ArrayList<>(); public boolean jukebox;    // (3.5x, the Neighbor's: songs he's heard with you; what the Travelling Jukebox knows; given)
 		public Map<String, Long> moments = new HashMap<>();       // "boss:<name>", "close", "storm" -> the day
 		public transient long lastBossGain = -100000;
@@ -91,6 +92,7 @@ public final class Bonds {
 	}
 
 	public static void touch() { dirty = true; }
+	static Map<String, Memo> all(UUID player) { return data.getOrDefault(player.toString(), Map.of()); }
 
 	/** add points; the new level's name if this crossed into one, else null */
 	public static String gain(UUID player, String key, int n) {

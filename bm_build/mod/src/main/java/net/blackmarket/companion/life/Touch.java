@@ -207,7 +207,7 @@ final class Touch {
 			default -> { if (!st.f.isOrderedToSit() && !st.f.isInSittingPose()) Life.gesture(st.f, "tilt", 20, p.getId()); Life.face(st.f, st.r, "happy", 30); }
 		}
 		if (!p.getAbilities().instabuild) held.shrink(1);
-		m.lastGiftDay = day;
+		m.lastGiftDay = day; Town.present(p, st);
 		int score = what.equals("love") ? 3 : what.equals("like") ? 1 : 0;
 		int xp = what.equals("love") ? 10 : what.equals("like") ? 6 : 3;
 		if (score > 0) m.gifts.merge(id, score, Integer::sum);
@@ -358,7 +358,7 @@ final class Touch {
 			return;
 		}
 		if (!p.getAbilities().instabuild) held.shrink(1);
-		m.lastGiftDay = day;
+		m.lastGiftDay = day; Town.present(p, st);
 
 		boolean special = switch (theme) {
 			case "gem" -> true;
