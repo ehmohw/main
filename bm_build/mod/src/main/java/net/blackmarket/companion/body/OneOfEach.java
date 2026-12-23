@@ -62,6 +62,7 @@ public final class OneOfEach {
 			if (id.endsWith("host") && id.startsWith("life/") && id.contains("/home") && e instanceof TamableAnimal f) {
 				Crew.Info i = Crew.info(f);
 				var o = f.getOwnerReference();
+				if (net.blackmarket.companion.life.Handover.stays(f)) return true;                        // (3.7j: at home already)
 				if (i != null && o != null) LEFT.put(key(o.getUUID(), i), now);
 			}
 			return false;
@@ -79,6 +80,7 @@ public final class OneOfEach {
 			return true;
 		}
 		for (ServerLevel l : p.level().getServer().getAllLevels()) if (l == p.level()) sweep(l, p.position(), 96, p, i);
+		net.blackmarket.companion.life.Handover.called(p, i.key());
 		return false;
 	}
 
@@ -104,6 +106,9 @@ public final class OneOfEach {
 		Integer me = pid(f);
 		return l.getEntitiesOfClass(Display.class, f.getBoundingBox().inflate(6), d -> !d.isPassenger() && stem(d, i.tag()) && !Bodies.skipPart(d) && (pid(d) == null ? d.distanceTo(f) < 2.5 : pid(d).equals(me)));
 	}
+
+	public static List<Display> parts(ServerLevel l, TamableAnimal f) { return body(l, f); }
+	public static void remove(ServerLevel l, TamableAnimal f) { quietly(l, f); }
 
 	static List<Display> body(ServerLevel l, TamableAnimal f) { Crew.Info i = Crew.info(f); return i == null ? List.of() : body(l, f, i); }
 

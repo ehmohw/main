@@ -104,7 +104,10 @@ public final class Arrivals {
 				for (TamableAnimal f : level.getEntitiesOfClass(TamableAnimal.class, p.getBoundingBox().inflate(24), e -> e.entityTags().contains("bm.lfwalk")))
 					if (!news.contains(f)) news.add(f);
 			for (TamableAnimal f : news) arrive(s, level, f);
+			// (3.7j: those with no entrance of their own, the same)
+			for (ServerPlayer p : level.players()) for (TamableAnimal f : net.blackmarket.companion.body.Crew.mine(p, 24)) if (f.tickCount < 3 && HELD.containsKey(f) && HELD.get(f) < 0) Handover.take(level, f);
 		}
+		Handover.tick();
 		release(e -> HELD.get(e) < 0);                               // (new parts no arrival took: shown as they are)
 	}
 
@@ -114,6 +117,7 @@ public final class Arrivals {
 		for (String t : f.entityTags()) if (t.startsWith("bm.lfw_")) w = t.substring(7);
 		if (w == null) return;                                         // (not marked by the pack's arrive: leave it be)
 		f.removeTag("bm.lfw_" + w);
+		if (Handover.take(level, f)) { stand(level, f); return; }
 		// (3.5m: include non-Display rigged bodies like Wilfrey's WitherSkeleton bm.wil_body carrying bm.lfn!)
 		List<Entity> parts = level.getEntities(f, f.getBoundingBox().inflate(4), d -> d.entityTags().contains("bm.lfn"));
 		Roster.F who = Roster.of(f);
@@ -141,6 +145,16 @@ public final class Arrivals {
 		var src = s.createCommandSourceStack().withSuppressedOutput();
 		s.getCommands().performPrefixedCommand(src, "execute as " + f.getStringUUID() + " at @s rotated " + face + " 0 run function bm:life/" + w + "/arrive");
 		if (DEBUG) org.slf4j.LoggerFactory.getLogger("bmcompanion").info("arrive: {} - its entrance{}", w, spot == null ? " where the pack put it" : String.format(" %.1f blocks out", spot.distanceTo(p.position())));
+	}
+
+	/** (Handover) shown at that tick, not before */
+	static void show(Entity e, int at) { if (HELD.containsKey(e)) HELD.put(e, at); }
+
+	/** no entrance: its parts are its own from the start */
+	private static void stand(ServerLevel level, TamableAnimal f) {
+		int at = level.getServer().getTickCount() + 1;
+		show(f, at);
+		for (Entity d : level.getEntities(f, f.getBoundingBox().inflate(4), d -> d.entityTags().contains("bm.lfn"))) { d.removeTag("bm.lfn"); show(d, at); }
 	}
 
 	/** is v a good place for f to arrive: in front of p (within 60 degrees of where p looks), 2-9 blocks off, standing on solid

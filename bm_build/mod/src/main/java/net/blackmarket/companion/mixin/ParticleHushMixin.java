@@ -20,6 +20,6 @@ import java.util.Collection;
 public abstract class ParticleHushMixin {
 	@Inject(method = "sendParticles", at = @At("HEAD"), cancellable = true)
 	private static void bm$atHome(CommandSourceStack src, ParticleOptions what, Vec3 at, Vec3 spread, float speed, int count, boolean force, Collection<ServerPlayer> to, CallbackInfoReturnable<Integer> cir) {
-		if (!Life.speaking && Rooms.resting(src.getEntity(), src.getLevel(), at)) cir.setReturnValue(0);
+		if (net.blackmarket.companion.life.Handover.hushed() || !Life.speaking && Rooms.resting(src.getEntity(), src.getLevel(), at)) cir.setReturnValue(0);
 	}
 }

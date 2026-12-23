@@ -208,6 +208,12 @@ public final class Rooms {
 	static void tick(MinecraftServer s) {
 		if (Life.now % 5 == 0) for (Live l : LIVE.values()) if (l.host != null && out(s, l.r)) away(l);
 		if (Life.now % 40 == 7) for (ServerPlayer p : s.getPlayerList().getPlayers()) if (p.level() instanceof ServerLevel lv) find(s, lv, p);
+		for (Handover.Stay h : List.copyOf(Handover.STAYING)) if (h.now == null && Life.now > h.tick) {              // (3.7j: sent home, and home already)
+			try {
+				if (h.l.host == null && level(s, h.l.r) instanceof ServerLevel lv && lv.getEntity(UUID.fromString(h.l.id)) instanceof ItemFrame f && Life.now - h.tick < 5 && !out(s, h.l.r)) { in(s, lv, h.l, f, h.at); Handover.settled(h, h.l.host); }
+				else if (Life.now - h.tick >= 5) Handover.settled(h, null);
+			} catch (Exception x) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: {} staying home", h.l.r.key, x); Handover.settled(h, null); }
+		}
 		if (Life.now % 20 != 3) return;
 		strays();
 		for (var e : List.copyOf(data.rooms.entrySet())) {
@@ -288,12 +294,13 @@ public final class Rooms {
 	}
 
 	// ------------------------------------------------------------------------------------------------ in and out
-	private static void in(MinecraftServer s, ServerLevel lv, Live l, ItemFrame f) {
+	private static void in(MinecraftServer s, ServerLevel lv, Live l, ItemFrame f) { in(s, lv, l, f, null); }
+	private static void in(MinecraftServer s, ServerLevel lv, Live l, ItemFrame f, Vec3 stay) {
 		if (l.scan.stands.isEmpty()) return;
 		BlockPos at = l.scan.stands.get(0);
 		for (BlockPos b : l.scan.stands) if (b.distSqr(f.blockPosition()) < at.distSqr(f.blockPosition())) at = b;
 		UUID u = UUID.randomUUID();
-		Vec3 v = Vec3.atBottomCenterOf(at);
+		Vec3 v = stay != null ? stay : Vec3.atBottomCenterOf(at);
 		String ints = (int) (u.getMostSignificantBits() >> 32) + "," + (int) u.getMostSignificantBits() + "," + (int) (u.getLeastSignificantBits() >> 32) + "," + (int) u.getLeastSignificantBits();
 		Life.at(f, String.format(Locale.ROOT, "summon minecraft:armor_stand %.2f %.2f %.2f {UUID:[I;%s],Rotation:[%.1ff,0f],Tags:[\"%s\"],Marker:1b,Invisible:1b,NoGravity:1b,Invulnerable:1b,Silent:1b}",
 			v.x, v.y, v.z, ints, f.getDirection().getAxis().isHorizontal() ? f.getDirection().toYRot() : 0f, ANCHOR));
@@ -325,7 +332,7 @@ public final class Rooms {
 		l.host.addTag(PET);
 		Life.at(l.host, "data merge entity @s {Invulnerable:1b}");
 		l.host.setHealth(l.host.getMaxHealth());
-		if (!l.scan.cells.contains(l.host.blockPosition())) l.host.teleportTo(v.x, v.y, v.z);
+		if (stay == null && !l.scan.cells.contains(l.host.blockPosition())) l.host.teleportTo(v.x, v.y, v.z);
 		l.nextAct = Life.now + 60; l.task = ""; l.visiting = null; l.outside = 0;
 	}
 
@@ -350,7 +357,35 @@ public final class Rooms {
 		}
 	}
 
+	/** (Handover) the one of p's that's at home, right by p */
+	static Live resident(ServerPlayer p, String key) {
+		for (Live l : LIVE.values()) if (l.host != null && l.host.isAlive() && l.r.key.equals(key) && l.r.owner.equals(p.getUUID().toString()) && l.host.level() == p.level() && l.host.distanceTo(p) < Handover.NEAR
+			&& !l.host.entityTags().contains(Trance.TAG)) return l;
+		return null;
+	}
+
+	/** (Handover) its room, if it's standing in it or right by it, and nobody's in */
+	static Live homeOf(UUID owner, String key, ServerLevel lv, Vec3 at) {
+		for (Live l : LIVE.values()) {
+			if (l.host != null || l.scan == null || l.scan.stands.isEmpty() || !l.r.key.equals(key) || !l.r.owner.equals(owner.toString()) || !l.r.dim.equals(lv.dimension().identifier().toString())) continue;
+			BlockPos b = BlockPos.containing(at.x, at.y + 0.1, at.z);
+			if (l.scan.cells.contains(b) || l.scan.cells.contains(b.above()) || at.distanceTo(new Vec3(l.r.x + 0.5, l.r.y, l.r.z + 0.5)) < 10) return l;
+		}
+		return null;
+	}
+
+	/** (Handover) it's gone with you: its body at home is taken out, and nothing's made of it */
+	static void gone(Live l, TamableAnimal host) {
+		if (l.host == host) {
+			if (l.cushion != null) { l.cushion = null; Cushions.off(host); }
+			l.task = ""; l.at = null; l.host = null; l.visiting = null; l.retry = Life.now + 60;
+			if (l.anchor != null) { if (l.anchor.level().getServer() != null) l.anchor.level().getServer().getScoreboard().resetAllPlayerScores(l.anchor); l.anchor.discard(); l.anchor = null; }
+		}
+		if (!host.isRemoved() && host.level() instanceof ServerLevel lv) net.blackmarket.companion.body.OneOfEach.remove(lv, host);
+	}
+
 	private static void away(Live l) {
+		if (Handover.holds(l)) return;
 		stop(l);
 		if (l.host != null && l.host.isAlive()) { hushUntil = Life.now + 5; Life.at(l.host, "execute at @s run function bm:p68/drop"); }
 		if (l.anchor != null) { if (l.anchor.level().getServer() != null) l.anchor.level().getServer().getScoreboard().resetAllPlayerScores(l.anchor); l.anchor.discard(); }

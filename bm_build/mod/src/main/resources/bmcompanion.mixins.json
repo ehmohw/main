@@ -5,6 +5,7 @@
 	"mixins": [
 		"TeleportToOwnerMixin",
 		"BlastMixin",
+		"PlaySoundHushMixin",
 		"ParticleHushMixin",
 		"BeaconAccess",
 		"ThrownMixin",
