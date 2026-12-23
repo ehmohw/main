@@ -55,6 +55,9 @@ public final class Chatter {
 	/** nobody's talking to p, or about to - whatever the place (quiet: and it's a place for small talk) */
 	static boolean still(ServerPlayer p) { Floor f = floor(p); return Life.now >= f.busy && f.next.isEmpty(); }
 
+	/** no answer's waiting its turn (another would take its place) */
+	static boolean clear(ServerPlayer p) { for (Line l : floor(p).next) if (l.kind == Kind.ANSWER) return false; return true; }
+
 	/** nobody's talking to p, or about to, and it's no bad moment */
 	static boolean quiet(ServerPlayer p) { if (hushed(p)) return false; Floor f = floor(p); return Life.now >= f.busy && f.next.isEmpty(); }
 
@@ -63,6 +66,7 @@ public final class Chatter {
 		if (p == null) return true;
 		Floor f = floor(p);
 		int talk = Life.player(p).chatter;
+		if ((k == Kind.IDLE || k == Kind.REACT) && (Pranks.on(p) || RoomDays.owing(p))) return false;            // (somebody's about to say something better)
 		return switch (k) {
 			case IDLE -> talk > 0 && quiet(p) && Life.now - f.scene > 100 && Life.now - f.lastIdle >= IDLE_GAP[talk];
 			case REACT -> Life.now - f.scene > 100 && Life.now - f.lastReact >= REACT_GAP[talk] && f.next.isEmpty() && f.busy - Life.now < 60;
@@ -91,6 +95,7 @@ public final class Chatter {
 		if (l.kind == Kind.SCENE) { f.scene = Life.now + ticks(l.text); f.next.removeIf(x -> x.kind == Kind.IDLE || x.kind == Kind.REACT); }
 		if (l.kind == Kind.SCENE || l.kind == Kind.URGENT || Life.now >= f.busy && f.next.isEmpty()) { speak(f, l); return true; }
 		if (l.kind == Kind.ANSWER) {            // (your latest word gets the answer; next, ahead of the pack's)
+			if (Boolean.getBoolean("bmcompanion.debug")) for (Line x : f.next) if (x.kind == Kind.ANSWER) net.blackmarket.companion.BMCompanion.LOG.info("PUSHED OUT {}: {} (by {}: {})", x.key, x.text, l.key, l.text);
 			f.next.removeIf(x -> x.kind == Kind.ANSWER || x.kind == Kind.REACT);
 			f.next.addFirst(l);
 		} else {
@@ -113,6 +118,7 @@ public final class Chatter {
 				Line l = f.next.pollFirst();
 				// (the owner: "Emma kept talking even after going to sleep": what was waiting its turn when she dropped off)
 				if (l.kind != Kind.URGENT && l.host instanceof net.minecraft.world.entity.TamableAnimal t && Life.STATES.get(t) instanceof Life.S z && z.lying != 0) continue;
+				if (Life.now > l.until && l.kind == Kind.ANSWER && Boolean.getBoolean("bmcompanion.debug")) net.blackmarket.companion.BMCompanion.LOG.info("TOO LATE {}: {}", l.key, l.text);
 				if (Life.now > l.until || !l.host.isAlive() || l.host.isRemoved() || l.to.isRemoved() || l.host.level() != l.to.level()) continue;
 				speak(f, l);
 			}

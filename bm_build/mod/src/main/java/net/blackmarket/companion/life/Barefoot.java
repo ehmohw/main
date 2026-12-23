@@ -416,7 +416,14 @@ public final class Barefoot {
 	private static void nails(Pair a, ServerLevel level) {
 		int t = Life.now - a.nails;
 		SitPose.Pose p = SitPose.read(ShoePose.name("nails", a.r), a.st.r.key, t, level.getGameTime() % 100000L);
-		if (a.brush != null && a.brush.e != null) a.brush.e.snapTo(a.f.position().add(Seat.turned(new Vector3f(p.hand[0]).add(0, -0.04f, 0.05f), a.faces)), a.faces, 0);
+		// (the owner: "when playing the nail polish animation, the brush misses their toes": it hung at a slant wherever her hand was. It's laid from the hand to the nail now, bristles first)
+		if (a.brush != null && a.brush.e != null) {
+			float size = a.coat == 0 ? 0.1f : 0.3f;
+			Vector3f way = new Vector3f(), tip = ShoePose.brush(a.r, p, t, way);
+			if (a.coat != 0) tip.sub(new Vector3f(way).mul(0.47f * size));                           // (an item's drawn about its middle)
+			a.brush.e.snapTo(a.f.position().add(Seat.turned(tip, a.faces)), a.faces, 0);
+			Seat.turn(a.brush.e, a.coat == 0 ? new Quaternionf() : new Quaternionf().rotationTo(new Vector3f(0.74f, 0.67f, 0), way), size, 1);
+		}
 		if (t == 14 || t == 66) Life.at(a.f, a.coat == 0 ? "playsound minecraft:block.wool.hit neutral @a[distance=..10] ~ ~ ~ 0.4 1.5" : "playsound minecraft:item.bottle.empty neutral @a[distance=..10] ~ ~ ~ 0.35 1.7");
 		if ((t > 24 && t < 56 || t > 76 && t < 108) && t % 8 == 0) Life.at(a.f, "playsound minecraft:item.brush.brushing.generic neutral @a[distance=..8] ~ ~ ~ 0.16 1.7");
 		for (int n = 0; n < 2; n++) if (t == ShoePose.COAT[n]) { a.color[n] = a.coat; dress(a, n == 0 ? "legr" : "legl", n); }
@@ -424,7 +431,7 @@ public final class Barefoot {
 		if (t < ShoePose.DRY) return;
 		a.nails = -1;
 		tidy(a);
-		if (!a.st.act.equals("dance") && a.st.lying == 0) a.f.removeTag("bm.lfz");
+		if (!Life.minds(a.st.act) && a.st.lying == 0) a.f.removeTag("bm.lfz");
 		Life.gesture(a.f, "stop", 0, -1);
 	}
 	private static void tidy(Pair a) { for (Props.Prop x : new Props.Prop[] { a.brush, a.pot }) if (x != null) x.discard(); a.brush = a.pot = null; }

@@ -53,8 +53,9 @@ final class Away {
 		int t = Life.now - a.since;
 		if (!a.act.isEmpty()) { over(p, a); return; }
 		if (Life.now < a.next || Life.player(p).chatter == 0 || !Chatter.quiet(p)) return;
+		if (Pranks.on(p) || RoomDays.owing(p)) { a.next = Life.now + 200; return; }                                        // (its punch line was talked over, and never said)
 		List<Life.S> can = new ArrayList<>();
-		for (TamableAnimal f : Crew.mine(p, 14)) { Life.S st = Life.STATES.get(f); if (st != null && st.lying == 0 && st.scene == null && Dangers.has(st.r.key, "aw.1")) can.add(st); }
+		for (TamableAnimal f : Crew.mine(p, 14)) { Life.S st = Life.STATES.get(f); if (st != null && st.lying == 0 && st.scene == null && !Duo.in(st) && !Zoomies.in(st) && Dangers.has(st.r.key, "aw.1")) can.add(st); }
 		if (can.isEmpty()) { a.next = Life.now + 200; return; }
 		var r = ThreadLocalRandom.current();
 		// (some of them stay up with you, the nights you're gone)

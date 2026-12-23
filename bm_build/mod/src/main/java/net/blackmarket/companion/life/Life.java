@@ -58,7 +58,7 @@ public final class Life {
 		final TamableAnimal f; Roster.F r; ServerPlayer owner;
 		int lastSay = -10000, lookId = -1, lookUntil, flags, sentFlags = -1, sentLook = -2;
 		String act = "";                           // ("", "wander", "seat", "nap", "bednap", "dance", "bed", "fetch", "scene", "sitwith", "come")
-		int actUntil;
+		int actUntil; int begun;
 		Vec3 moveTo; Entity moveToE; double moveDist = 1.2, speed = 0.8; boolean arrived;
 		ItemEntity fetching; ItemStack carried = ItemStack.EMPTY; int carriedAt;
 		Scenes.Run scene;
@@ -70,9 +70,10 @@ public final class Life {
 		BlockPos bedPos;                                         // (3.5p: the bed HEAD block it's headed to / sleeping on at night)
 		String seatKind = "";                                    // (3.5p: "cushion", "slab", "stair", or "ground" — so lines match!)
 		int lying;                                               // (3.5t: 0 up, 1 flat on its back, 2 curled or dozing where it sits - a state, not a gesture)
-		Vec3 laidAt; float laidYaw; int noSleepUntil;
+		Vec3 laidAt, riseAt; float laidYaw; int noSleepUntil;
 		String sat = ""; int satAt, satEnds; float satYaw;                     // (a sitting move of SitPose's, and since when: Seat has its skirt follow it)   // [skirts]
 		String later = ""; int laterFor;                         // (told to sit while it's still walking over: once it's there)   // [skirts]
+		float seatYaw; boolean edge;                                            // (its seat's got an edge its legs hang over)
 		int sitSince = -1;                                       // (when it was told to sit: a cushion only for a sit that holds)
 		S(TamableAnimal f) { this.f = f; }
 	}
@@ -144,9 +145,9 @@ public final class Life {
 		GearCombos.init();
 		Barefoot.init();   // [feet]
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STARTED.register(Pranks::load);
-		net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(sv -> { if (Roster.ready()) { Pranks.run(); try { Duo.run(); for (ServerPlayer q : sv.getPlayerList().getPlayers()) March.run(q); } catch (Exception x) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: the household", x); } } });
+		net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(sv -> { if (Roster.ready()) { Pranks.run(); try { Duo.run(); Zoomies.run(); Lounge.run(); Care.run(); for (ServerPlayer q : sv.getPlayerList().getPlayers()) March.run(q); } catch (Exception x) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: the household", x); } } });
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STARTED.register(Town::load);
-		ServerTickEvents.END_SERVER_TICK.register(sv -> { if (Roster.ready() && now % 20 == 7) try { Town.tick(sv); } catch (Exception x) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: the household", x); } });
+		ServerTickEvents.END_SERVER_TICK.register(sv -> { if (Roster.ready() && now % 20 == 7) try { Town.tick(sv); Quiet.tick(sv); for (ServerPlayer q : sv.getPlayerList().getPlayers()) Zoomies.tick(q); } catch (Exception x) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: the household", x); } });
 		ServerTickEvents.END_SERVER_TICK.register(sv -> { if (Roster.ready() && now % 20 == 13) try { Headroom.tick(); Outdoors.tide(sv); Dreams.tick(); Pranks.tick(sv); } catch (Exception x) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: headroom", x); } });
 	}
 
@@ -235,6 +236,7 @@ public final class Life {
 		if (hovering(f)) fl |= 64;
 		if (st.lying != 0) fl |= st.lying == 1 ? 128 : 256;
 		if (now < st.already) fl |= 512;
+		if (st.edge && st.act.equals("seat") && st.stage >= 1) fl |= 1024;                           // (its legs are over the edge of something: Lounge)
 		boolean sittingNow = (fl & 1) != 0;
 		if (sittingNow && (st.flags & 1) == 0 && !Cushions.seated(st)) {
 			// (3.5j: cancel any leftover standalone gesture like Touch.pet's "lean" the instant a follower sits!)
@@ -294,12 +296,13 @@ public final class Life {
 		S st = STATES.get(f);
 		if (st == null) return false;
 		if (Barefoot.posed(f)) return true;   // [feet]
-		return !st.sat.isEmpty() && now < st.satEnds || st.lying != 0 || st.moveTo == null && (st.act.equals("shore") || st.act.equals("drift") || st.act.equals("duo") || st.act.equals("haunt") || st.act.equals("dance"));
+		return !st.sat.isEmpty() && now < st.satEnds || st.lying != 0 || st.moveTo == null && (st.act.equals("shore") || st.act.equals("drift") || st.act.equals("duo") || st.act.equals("zoom") || st.act.equals("lounge") || st.act.equals("haunt") || st.act.equals("dance"));
 	}
 	static boolean free(S st) { return now >= st.rising && st.act.isEmpty() && !st.f.entityTags().contains(Trance.TAG) && !busy(st) && st.f.getTarget() == null; }
 
 	/** stop what it's doing (its gesture too) */
 	static void end(S st) {
+		if (st.act.equals("prank") && Boolean.getBoolean("bmcompanion.debug") && Pranks.in(st)) net.blackmarket.companion.BMCompanion.LOG.info("PRANK CUT {} (sit {}, ride {}, post {}, tags {}) by {}", st.r.key, st.f.isOrderedToSit(), st.f.isPassenger(), Crew.post(st.f) != null, st.f.entityTags(), StackWalker.getInstance().walk(w -> w.skip(1).limit(4).map(x -> x.getFileName().replace(".java", "") + ":" + x.getLineNumber()).toList()));
 		if (st.act.equals("fetch") || st.act.equals("playfetch")) drop(st);
 		if (st.scene != null) { Scenes.Run r = st.scene; st.scene = null; r.abort(st.r.key + " stopped (" + (st.act.isEmpty() ? "-" : st.act) + ")"); }
 		if (st.lying != 0) up(st);
@@ -309,7 +312,7 @@ public final class Life {
 			if (st.stage >= 1 || st.f.getVehicle() == cu) { st.f.setOrderedToSit(false); st.f.setInSittingPose(false); Cushions.off(st.f); }   // (its sit was ours - even if the cushion's gone)
 		}
 		st.bedPos = null; st.seatKind = ""; st.later = "";   // [skirts]
-		if (st.act.equals("dance") && st.lying == 0) st.f.removeTag("bm.lfz");      // (3.6e: the pack's own fidgets are held off a dancer, as off a sleeper)
+		if (minds(st.act) && st.lying == 0 && now >= st.exert && !st.f.entityTags().contains(Trance.TAG)) st.f.removeTag("bm.lfz");      // (3.6e: the pack's own fidgets are held off a dancer, as off a sleeper)
 		st.act = ""; st.actUntil = 0; st.fetching = null; st.moveTo = null; st.moveToE = null; st.arrived = false;
 		if (held) gesture(st.f, "stop", 0, -1);
 	}
@@ -333,13 +336,17 @@ public final class Life {
 		if (Barefoot.posed(st.f)) return;   // [feet]
 		st.f.removeTag("bm.lfz");
 	}
-	static final java.util.Set<String> WORKOUT = java.util.Set.of("jacks", "pushup", "zombie"), SMALL = java.util.Set.of("nod", "shake", "tilt", "wave", "hop", "spin", "cheer", "laugh", "flinch", "point", "shrug", "stretch", "yawn", "scratch", "lookup", "headdown", "clap", "wiggle", "lean", "twirl", "scribble", "sniff", "shiver");
+	static final java.util.Set<String> WORKOUT = java.util.Set.of("jacks", "pushup", "zombie", "naruto", "star"), POSE = java.util.Set.of("read", "sip", "pray"), SMALL = java.util.Set.of("nod", "shake", "tilt", "wave", "hop", "spin", "cheer", "laugh", "flinch", "point", "shrug", "stretch", "yawn", "scratch", "lookup", "headdown", "clap", "wiggle", "lean", "twirl", "scribble", "sniff", "shiver");
 
 	/** 3.7f (body/Glue, before a tick's movement is sent): a sleeper brushed against slid as much as a block off its bed, and stayed there. It stays where it lay down */
 	public static void holdSleepers() {
 		Barefoot.hold();   // [feet]
 		for (S st : STATES.values()) {
 			if (st.exert > 0 && now >= st.exert) loosen(st);
+			// (the owner: "Right-clicking a sleeping follower on a bed just has them slide off whilst they sleep still, instead of keeping them on the bed until they wake up and move": let go of as soon as it was woken, it was pushed off by whoever stood by. Till it's on its feet, it stays)
+			if (st.lying == 0 && now < st.rising && st.riseAt != null && !st.f.isRemoved() && !st.f.isPassenger() && st.f.position().distanceToSqr(st.riseAt) < 4) {
+				st.f.setPos(st.riseAt.x, Math.max(st.f.getY(), st.riseAt.y), st.riseAt.z); st.f.setDeltaMovement(0, Math.min(0, st.f.getDeltaMovement().y), 0); st.f.setYRot(st.laidYaw); st.f.setYBodyRot(st.laidYaw); st.f.setYHeadRot(st.laidYaw);
+			}
 			if (st.lying == 0 || st.laidAt == null || st.f.isRemoved() || st.f.isPassenger()) continue;
 			if (now % 20 == 0) face(st.f, st.r, "asleep", 24000);             // (their own "good night" opened their eyes again)
 			double x = st.f.getX() - st.laidAt.x, z = st.f.getZ() - st.laidAt.z, d = x * x + z * z;
@@ -387,12 +394,15 @@ public final class Life {
 		// (the owner: "if I summon a sleeping follower in their room, they shouldn't snap up. There should be a proper wake up animation played": the client has it sit up, stretch, and get to its feet; nothing hurries it, but a fight)
 		st.rising = st.lying == 1 && st.f.getTarget() == null ? now + RISE : 0;
 		tell = Math.max(tell, now + 2);
+		st.riseAt = st.laidAt;
 		st.lying = 0; st.laidAt = null; bare(st, false);
 		st.f.removeTag("bm.lfz");
 		face(st.f, st.r, "sleepy", 10);
 	}
 
-	static void begin(S st, String act, int ticks) { if (act.equals("dance")) st.f.addTag("bm.lfz"); st.stage = 0; st.act = act; st.actUntil = ticks > 0 ? now + ticks : 0; st.arrived = false; }
+	/** it's in the middle of that: the pack's own fidgets (NoAI, and tagged bm.lfh: "busy", which ended whatever it was at) pass it by. At home ("room") it's often at nothing, and what it does there sees to it itself */
+	static boolean minds(String act) { return !act.isEmpty() && !act.equals("room"); }
+	static void begin(S st, String act, int ticks) { if (Boolean.getBoolean("bmcompanion.debug")) net.blackmarket.companion.BMCompanion.LOG.info("ACT {} {} {} (was {})", st.r.key, act, ticks, st.act); if (minds(act)) st.f.addTag("bm.lfz"); st.stage = 0; st.act = act; st.begun = now; st.actUntil = ticks > 0 ? now + ticks : 0; st.arrived = false; }
 
 	static void go(S st, Vec3 to, double dist, double speed) { st.moveTo = to; st.moveToE = null; st.moveDist = dist; st.speed = speed; st.arrived = false; }
 
@@ -444,7 +454,8 @@ public final class Life {
 		if (host instanceof TamableAnimal sl && STATES.get(sl) instanceof S z && (z.lying != 0 || now < z.rising) && !g.startsWith("hide:") && !g.startsWith("show:")) return;      // (asleep, or only just up)
 		// (the owner: "A follower doing exercise seems to interrupt themselves with idle animations at times": a nod, a wave, a hop; and the pack's own fidgets, which the tag keeps off it)
 		if (host instanceof TamableAnimal w && STATES.get(w) instanceof S x) {
-			if (WORKOUT.contains(g)) { x.exert = now + ticks; w.addTag("bm.lfz"); }
+			// (and, the owner: "ensure activities ... actually play out and don't get randomly interrupted": a book, a cup, a dance at home)
+			if (WORKOUT.contains(g) || ticks >= 100 && x.act.equals("room") && (POSE.contains(g) || g.startsWith("dance"))) { x.exert = now + ticks; w.addTag("bm.lfz"); }
 			else if (g.equals("stop")) x.exert = Math.min(x.exert, now);
 			else if (now < x.exert && !SitPose.is(g) && !g.startsWith("hide:") && !g.startsWith("show:")) { if (!SMALL.contains(g)) x.exert = now; else return; }
 		}
@@ -576,6 +587,7 @@ public final class Life {
 			if (st == null || f.getTarget() != null || f.getOwner() == null || f.distanceToSqr(f.getOwner()) >= 16 * 16) return false;
 			if (st.act.equals("pose") && st.moveTo == null) return true;
 			if (Barefoot.posed(f)) return true;   // [feet]
+			if (getting(st)) return true;
 			if (st.lying != 0 || now < st.rising || st.act.equals("seat") && st.stage >= 1 && st.moveTo == null) return true;
 			return st.scene != null && st.scene.gathered && !st.scene.done && st.moveTo == null;
 		}
@@ -584,13 +596,21 @@ public final class Life {
 		@Override public void tick() { if (!f.getNavigation().isDone()) f.getNavigation().stop(); }
 	}
 
+	/** the owner: "fix Emma's wonky movement after putting up her shoes. She slides across the room backwards?": still getting up off the floor, and facing as she sat, she'd already set off. Up first, and then away */
+	static boolean getting(S st) {
+		if (st.sat.isEmpty() || now >= st.satEnds + 2) return false;                              // [skirts]
+		if (Barefoot.posed(st.f)) return true;   // [feet]
+		if (st.moveTo != null && st.satEnds - now > SitPose.UP) gesture(st.f, "stop", 0, -1);   // [skirts]
+		return st.satEnds - now <= SitPose.UP;                                                    // [skirts]
+	}
+
 	public static final class Walk extends Goal {
 		final TamableAnimal f;
 		public Walk(TamableAnimal f) { this.f = f; setFlags(EnumSet.of(Flag.MOVE)); }
 		S st() { return STATES.get(f); }
 		@Override public boolean canUse() {
 			S st = st();
-			return st != null && st.moveTo != null && now >= st.rising && !busy(st) && f.getTarget() == null && f.getOwner() != null && f.distanceToSqr(f.getOwner()) < 24 * 24;
+			return st != null && st.moveTo != null && now >= st.rising && !getting(st) && !busy(st) && f.getTarget() == null && f.getOwner() != null && f.distanceToSqr(f.getOwner()) < 24 * 24;
 		}
 		@Override public boolean canContinueToUse() { return canUse(); }
 		@Override public void tick() {

@@ -69,7 +69,7 @@ public final class RoomLife {
 			// (a slab among slabs is a floor; one by itself's a seat)
 			int same = 0; Direction out = null;
 			for (Direction d : Direction.Plane.HORIZONTAL) { BlockState n = lv.getBlockState(p.relative(d)); if (n.getBlock() instanceof SlabBlock) same++; else if (n.getCollisionShape(lv, p.relative(d)).isEmpty() && out == null) out = d; }
-			if (same < 3 && out != null) s.perches.add(new Perch(p, new Vec3(p.getX() + 0.5, p.getY() + 0.5, p.getZ() + 0.5), out.toYRot()));
+			if (same < 3 && out != null) s.perches.add(new Perch(p, new Vec3(p.getX() + 0.5 + out.getStepX() * 0.26, p.getY() + 0.5, p.getZ() + 0.5 + out.getStepZ() * 0.26), out.toYRot()));      // (near the edge, its legs over it)
 		}
 	}
 
@@ -82,29 +82,41 @@ public final class RoomLife {
 		Map.entry("keeper", "tea train read"), Map.entry("vexis", "read tea train fit"));
 	private static final String[] ALL = { "snack", "read", "tea", "fit", "dance", "loaf", "train" };
 
+	/** there's washing up to be done in here, whoever's it is */
+	private static boolean dirty(Live l) {
+		if (l.dishes > 0) return true;
+		for (Live o : Rooms.LIVE.values()) if (o != l && o.dishes > 1 && o.host != null && l.scan.cells.contains(o.host.blockPosition())) return true;
+		return false;
+	}
 	/** (Rooms.choose, once it's awake and not off to bed) true: it's found something */
 	static boolean choose(ServerLevel lv, Live l, Life.S st, ServerPlayer near, boolean close) {
 		if (!Dangers.has(l.r.key, "ac.snack")) return false;
+		if (Zoomies.home(lv, l, st, near)) return true;
+		if (dirty(l) && Life.chance(0.45) && Town.wash(lv, l)) return true;                              // (before anything else: with so much else to do, they stood about in the sink for days)
+		String care = Care.choose(lv, l, st);
+		if (care != null) { Care.did(lv, l, care); return care(l, st, care); }
 		long day = Rooms.day(lv);
 		if (Rooms.night(lv) && Dangers.has(l.r.key, "pr") && l.prayed != day && Life.chance(0.5)) {
 			BlockPos b = l.scan.cross != null ? l.scan.cross : l.scan.window != null && Life.chance(0.6) ? l.scan.window : !l.scan.beds.isEmpty() ? l.scan.beds.get(0) : l.scan.window;
 			if (b != null) { l.prayed = day; return go(l, st, "pray", b, nearest(l, b, l.scan.cross == b ? 2.4 : 1.4), 200); }
 		}
 		String own2 = Hobbies.choose(lv, l);
-		if (own2 != null) {
+		if (Life.chance(0.16) && Habits.may(l, "ac:care cook") && Care.may(l, st, "cook") && care(l, st, "cook")) return true;
+		if (own2 != null && (own2.equals("piece") || Habits.may(l, "ac:" + own2))) {
 			if (own2.equals("memory")) { l.look = Hobbies.hung(l); return go(l, st, "memory", null, Hobbies.before(l, l.look), 200); }
 			return go(l, st, own2, null, Rooms.spot(l), 160);
 		}
-		if (l.dishes > 0 && Life.chance(0.12 * Math.min(4, l.dishes)) && Town.wash(lv, l)) return true;
-		if (!l.scan.jukes.isEmpty() && Life.chance(0.22) && disc(lv, l, st)) return true;
-		if (!l.h.pets.isEmpty() && Life.chance(0.16) && Pets.one(lv, l) instanceof net.minecraft.world.entity.Mob m) { l.pet = m; return go(l, st, "pet", null, nearest(l, m.blockPosition(), 1.3), 160); }
-		if (Life.chance(0.08)) for (BlockPos b : l.scan.boxes) if (lv.getBlockEntity(b) instanceof ShelfBlockEntity x && !x.isEmpty()) return go(l, st, "shelf", b, nearest(l, b, 1.3), 160);
-		if (Life.chance(0.035) && (!close || !sees(near, l.host))) return go(l, st, "fart", null, null, 0);
+		if (!l.scan.jukes.isEmpty() && Life.chance(0.22) && Habits.may(l, "ac:disc") && disc(lv, l, st)) return true;
+		if (!l.h.pets.isEmpty() && Life.chance(0.16) && Habits.may(l, "ac:pet") && Pets.one(lv, l) instanceof net.minecraft.world.entity.Mob m) { l.pet = m; return go(l, st, "pet", null, nearest(l, m.blockPosition(), 1.3), 160); }
+		if (Life.chance(0.08) && Habits.may(l, "ac:shelf")) for (BlockPos b : l.scan.boxes) if (lv.getBlockEntity(b) instanceof ShelfBlockEntity x && !x.isEmpty()) return go(l, st, "shelf", b, nearest(l, b, 1.3), 160);
+		if (Life.chance(0.035) && Habits.may(l, "ac:fart") && (!close || !sees(near, l.host))) return go(l, st, "fart", null, null, 0);
 		if (!Life.chance(0.62)) return false;
 		String[] own = BENT.getOrDefault(l.r.key, "read snack loaf").split(" ");
-		String mood = Ties.suits(l), a = mood != null ? mood : Life.chance(0.7) ? own[rnd(own.length)] : ALL[rnd(ALL.length)];
-		if (a.equals(l.lastAct)) a = ALL[rnd(ALL.length)];
-		if (RoomDays.sick(l, lv) && (a.equals("fit") || a.equals("dance") || a.equals("train"))) a = "loaf";
+		List<String> can = new ArrayList<>(List.of(ALL)); for (int i = 0; i < 2; i++) can.addAll(List.of(own));
+		if (RoomDays.sick(l, lv) || Quiet.why(l).equals("ill")) can.removeIf(x -> x.equals("fit") || x.equals("dance") || x.equals("train"));
+		if (!Quiet.why(l).isEmpty()) can.removeIf(x -> x.equals("dance"));
+		String mood = Ties.suits(l), a = mood != null && can.contains(mood) ? mood : Habits.pick(l, can, "ac:");
+		if (a == null) return false;                                                             // (it's done all of that just lately)
 		l.lastAct = a;
 		return start(lv, l, st, a);
 	}
@@ -122,7 +134,7 @@ public final class RoomLife {
 				case "stop" -> true;
 				case "mumble", "nightmare", "sleepwalk" -> Dreams.now(lv, l, st, a);
 				case "write" -> { l.h.noteDay = -1; yield true; }
-				case "visit" -> { l.h.calls = 0; yield Life.chance(0.3) && Rooms.callOn(lv, l, st); }
+				case "visit" -> { l.h.calls = 0; Habits.forget(UUID.fromString(l.r.owner), l.r.key, "visit["); yield Life.chance(0.3) && Rooms.callOn(lv, l, st); }
 				case "sick" -> { l.h.sickDay = Rooms.day(lv); l.moan = l.sneeze = 0; yield true; }
 				case "snoop" -> { l.h.calls = 0; Live to = null; for (Live o : Rooms.LIVE.values()) if (o.host == null) to = o; yield to != null && Rooms.callOn(lv, l, st, null, to); }
 				case "pet" -> { l.pet = Pets.one(lv, l); yield l.pet != null && go(l, st, "pet", null, nearest(l, l.pet.blockPosition(), 1.3), 160); }
@@ -130,10 +142,11 @@ public final class RoomLife {
 				case "hobby" -> { l.h.moved = true; if (l.h.hobbyStage < 3) l.h.hobbyDays = new int[] { 2, 5, 10 }[l.h.hobbyStage]; yield go(l, st, l.h.hobbyStage < 3 ? "piece" : "hobby", null, null, 0); }
 				case "wall" -> { l.h.wallDay = -1; yield go(l, st, "wall", null, null, 0); }
 				case "memory" -> { l.look = Hobbies.hung(l); yield l.look != null && go(l, st, "memory", null, Hobbies.before(l, l.look), 200); }
-				case "over" -> { l.h.calls = 0; l.force = true; yield Rooms.callOn(lv, l, st); }
+				case "over" -> { l.h.calls = 0; Habits.forget(UUID.fromString(l.r.owner), l.r.key, "visit["); l.force = true; yield Rooms.callOn(lv, l, st); }
 				case "party" -> { l.nextParty = 0; force = true; gather(lv, l); force = false; yield PARTIES.containsKey(l.id); }
 				case "disc" -> disc(lv, l, st);
 				case "wash" -> Town.wash(lv, l);
+				case "hair", "blush", "lotion", "cream", "teeth", "clean", "lift" -> Care.may(l, st, a) && care(l, st, a);
 				case "pray" -> { BlockPos b = l.scan.cross != null ? l.scan.cross : l.scan.window != null ? l.scan.window : l.scan.beds.isEmpty() ? null : l.scan.beds.get(0); yield b != null && go(l, st, "pray", b, nearest(l, b, 1.4), 200); }
 				case "shelf" -> { BlockPos b = l.scan.boxes.stream().filter(x -> lv.getBlockEntity(x) instanceof ShelfBlockEntity).findFirst().orElse(null); yield b != null && go(l, st, "shelf", b, nearest(l, b, 1.3), 160); }
 				case "floor", "fart", "jacks", "pushup" -> go(l, st, a, null, null, 0);
@@ -145,8 +158,27 @@ public final class RoomLife {
 	}
 	private static boolean force;
 
+	/** (Care) over to somewhere there's room, and at it */
+	static boolean care(Live l, Life.S st, String what) {
+		BlockPos c = !(l.host.level() instanceof ServerLevel lv) ? null : what.equals("clean") ? Town.sink(lv, l) : what.equals("cook") ? Town.stove(lv, l) : null;
+		if (what.equals("clean") || what.equals("cook")) return c != null && Town.free(l, c) && go(l, st, "care " + what, c, by(l, c), 240);
+		return go(l, st, "care " + what, null, Rooms.spot(l), 200);
+	}
+	private static final Map<Live, Lounge.Spot> SPOTS = new java.util.WeakHashMap<>();
+	/** on its back with its feet up on something, or on its front with a book */
+	static boolean lounge(ServerLevel lv, Live l, Life.S st, boolean book) {
+		if (l.scan == null || l.visiting != null || party(l) != null) return false;
+		Lounge.Spot s = book ? Lounge.prone(lv, st, l.scan.stands) : Lounge.up(lv, st, l.scan.stands);
+		if (s == null) return false;
+		SPOTS.put(l, s); l.perch = null; l.cushion = null;
+		if (book) Habits.did(l, "ac:read");
+		return go(l, st, book ? "prone" : "lounge", null, s.at(), 200);
+	}
+
 	private static boolean start(ServerLevel lv, Live l, Life.S st, String a) {
 		l.perch = null; l.cushion = null;
+		if (a.equals("loaf") && Life.chance(0.55) && Habits.may(l, "ac:lounge") && lounge(lv, l, st, false)) return true;
+		if (a.equals("read") && Life.chance(0.45) && Habits.may(l, "ac:prone") && Lounge.reads(st) && lounge(lv, l, st, true)) return true;
 		if (Set.of("read", "tea", "snack", "loaf").contains(a) && Life.chance(0.75)) {
 			TamableAnimal f = l.host;
 			if (!Set.of("float", "fish", "serpent", "table").contains(st.r.kind)) {
@@ -213,14 +245,26 @@ public final class RoomLife {
 
 	private static int begin(ServerLevel lv, Live l, Life.S st, ServerPlayer near, boolean close, String a) {
 		TamableAnimal f = l.host;
+		if (a.startsWith("care ")) {
+			boolean wet = a.equals("care clean") || a.equals("care cook");                              // (at something)
+			if (wet && (l.at == null || (a.equals("care cook") ? Town.stove(lv, l) : Town.sink(lv, l)) == null)) return 0;
+			if (wet && f.position().distanceTo(Vec3.atCenterOf(l.at)) > 2.6) return 0;                            // (it couldn't get to it)
+			int n = Care.begin(st, a.substring(5), wet ? l.at : null);
+			if (n > 0) say(l, near, close, a.equals("care cream") ? "sh.cream" : "sc." + a.substring(5), 0.6);   // [feet] was: 			if (n > 0) say(l, near, close, "sc." + a.substring(5), 0.6);
+			return n;
+		}
 		boolean sat = sit(l, st);
 		switch (a) {
 			case "snack" -> { hold(l, "minecraft:" + Away.FOOD.getOrDefault(l.r.key, "bread"), 180, "sip", sat); if (biped(st)) Life.gesture(f, "sip", 172, -1); say(l, near, close, "ac.snack", 0.55); return 180; }
 			case "read" -> { hold(l, l.r.key.equals("celi") || l.r.key.equals("emma") ? "minecraft:enchanted_book" : "minecraft:book", 420, "", sat); if (biped(st)) Life.gesture(f, "read", 412, -1); say(l, near, close, "ac.read", 0.55); return 420; }
 			case "tea" -> { hold(l, "minecraft:flower_pot", 300, "sip", sat); if (biped(st)) Life.gesture(f, "sip", 292, -1); say(l, near, close, "ac.tea", 0.55); return 300; }
-			case "fit", "jacks", "pushup" -> { Life.gesture(f, biped(st) ? !a.equals("fit") ? a : Life.chance(0.5) ? "jacks" : "pushup" : st.r.animal() ? "playbow" : "hop", biped(st) ? 200 : 40, -1); say(l, near, close, "ac.fit", 0.6); return 200; }
+			case "fit", "jacks", "pushup" -> {
+				if (a.equals("fit") && Life.chance(0.55) && Care.may(l, st, "lift")) { int n = Care.begin(st, "lift", null); if (n > 0) { say(l, near, close, "sc.lift", 0.7); return n; } }
+				 Life.gesture(f, biped(st) ? !a.equals("fit") ? a : Life.chance(0.5) ? "jacks" : "pushup" : st.r.animal() ? "playbow" : "hop", biped(st) ? 200 : 40, -1); say(l, near, close, "ac.fit", 0.6); return 200; }
 			case "dance" -> { Life.gesture(f, Reactions.danceStyle(l.r.key), 170, -1); Life.face(f, st.r, "happy", 170); if (!l.quiet) say(l, near, close, "ac.dance", 0.6); l.quiet = false; return 170; }
 			case "loaf" -> { if (!sat) floor(l, st); Life.face(f, st.r, "sleepy", 300); say(l, near, close, "ac.loaf", 0.5); return 360; }
+			case "lounge" -> { if (!Lounge.begin(st, SPOTS.get(l), 620)) return 0; Life.face(f, st.r, "happy", 300); say(l, near, close, "ac.loaf", 0.5); return 600; }
+			case "prone" -> { if (!Lounge.begin(st, SPOTS.get(l), 620)) return 0; if (l.prop != null && !l.prop.done) l.prop.discard(); l.prop = Lounge.book(st, 610); say(l, near, close, "ac.read", 0.55); return 600; }
 			case "train" -> { Life.gesture(f, "scribble", 40, -1); say(l, near, close, "ac.train", 0.55); return 180; }
 			case "fart" -> {
 				Life.at(f, "playsound minecraft:block.slime_block.fall neutral @a[distance=..14] ~ ~ ~ 0.8 0.5");
@@ -254,7 +298,7 @@ public final class RoomLife {
 				return t;
 			}
 			case "rain" -> { if (l.at != null) face(f, Vec3.atCenterOf(l.at)); say(l, near, close, "dy.rain", 1); return 160; }
-			case "wash" -> { if (l.at == null || Town.sink(lv, l) == null) return 0; plant(l, st); face(f, Vec3.atCenterOf(l.at)); hold(l, "minecraft:bowl", 290, "", false); Life.gesture(f, "scribble", 60, -1); say(l, near, close, "ry.wash", 0.8); return 300; }
+			case "wash" -> { if (l.at == null || Town.sink(lv, l) == null) return 0; plant(l, st); face(f, Vec3.atCenterOf(l.at)); hold(l, "minecraft:bowl", 290, "", false); Life.gesture(f, "scribble", 60, -1); if (close) RoomDays.owe(near, f, l.r.key, "ry.wash", ""); return 300; }
 			case "cook" -> { if (l.at != null) { plant(l, st); face(f, Vec3.atCenterOf(l.at)); } hold(l, Town.dish(l.r.key), 230, "", false); Life.gesture(f, "scribble", 60, -1); return 240; }
 			case "hobby" -> { hold(l, Hobbies.look(l), 300, "", sat); Life.gesture(f, "scribble", 60, -1); say(l, near, close, "hb.do", 0.7); return 300; }
 			case "piece" -> { return Hobbies.finish(lv, l, near, close) ? 80 : 0; }
@@ -273,10 +317,10 @@ public final class RoomLife {
 		// (a wave or a nod came in the middle of it: back to how it was holding itself)
 		String pose = !biped(st) ? null : switch (a) { case "read" -> "read"; case "tea", "snack" -> "sip"; case "pray" -> "pray"; default -> null; };
 		if (pose != null && Life.now >= st.gestureEnds && l.acUntil - Life.now > 30 && (l.prop == null || (Life.now - l.prop.t0) % 60 == 0)) Life.gesture(f, pose, l.acUntil - Life.now - 8, -1);
-		if ((k == 1 || k == 3) && l.prop != null && !l.prop.done) l.prop.off = hands(l);          // (sat down since)
+		if (!Lounge.on(st) && (k == 1 || k == 3) && l.prop != null && !l.prop.done) l.prop.off = hands(l);          // (sat down since)
 		switch (a) {
 			case "snack" -> { if (k % 2 == 0) { Life.at(f, "playsound minecraft:entity.generic.eat neutral @a[distance=..10] ~ ~ ~ 0.35 1.1"); Life.at(f, "particle minecraft:item{item:\"minecraft:" + Away.FOOD.getOrDefault(l.r.key, "bread") + "\"} ~ ~" + String.format(java.util.Locale.ROOT, "%.2f", f.getBbHeight() * 0.7) + " ~ 0.1 0.05 0.1 0.02 3"); } }
-			case "read" -> { if (k % 5 == 3) Life.at(f, "playsound minecraft:item.book.page_turn neutral @a[distance=..10] ~ ~ ~ 0.5 1.0"); }
+			case "read", "prone" -> { if (k % 5 == 3) Life.at(f, "playsound minecraft:item.book.page_turn neutral @a[distance=..10] ~ ~ ~ 0.5 1.0"); }
 			case "tea" -> { if (k % 3 == 1) Life.at(f, "playsound minecraft:entity.generic.drink neutral @a[distance=..8] ~ ~ ~ 0.25 1.3"); }
 			case "fit" -> { if (!biped(st) && k % 2 == 0) Life.gesture(f, st.r.animal() ? "playbow" : "hop", 36, -1); if (k == 8) Life.at(f, "particle minecraft:splash ~ ~1 ~ 0.2 0.1 0.2 0 4"); }
 			case "train" -> { if (k % 2 == 1) { Life.at(f, "playsound minecraft:block.grindstone.use neutral @a[distance=..10] ~ ~ ~ 0.18 1.5"); Life.at(f, "execute rotated as @s positioned ^ ^0.8 ^0.5 run particle minecraft:crit ~ ~ ~ 0.1 0.1 0.1 0.1 3"); } if (k == 5 && !Life.busy(st)) Life.gesture(f, "lunge", 16, -1); }
@@ -296,7 +340,7 @@ public final class RoomLife {
 	private static void end(ServerLevel lv, Live l, Life.S st, String a) { if (a.equals("cook") && Life.now >= l.acUntil) Town.cooked(lv, l); if (a.equals("wash")) Town.washed(l); if (a.equals("snack") || a.equals("tea")) l.dishes++; unsit(l); if (st.lying != 0) Life.end(st); Life.gesture(l.host, "stop", 0, -1); }
 
 	/** (Rooms.stop) whatever stopped it: up, and nothing left in its hand */
-	static void stopped(Live l) { unsit(l); if (l.prop != null) { if (!l.prop.done) l.prop.discard(); l.prop = null; } l.acUntil = 0; }
+	static void stopped(Live l) { if (l.host != null && Life.STATES.get(l.host) instanceof Life.S lo) { Lounge.end(lo); Care.end(lo); } unsit(l); if (l.prop != null) { if (!l.prop.done) l.prop.discard(); l.prop = null; } l.acUntil = 0; }
 
 	static void hold(Live l, String item, int ticks, String motion, boolean sat) {
 		if (l.prop != null && !l.prop.done) l.prop.discard();
@@ -476,11 +520,12 @@ public final class RoomLife {
 			String s = song(j.getTheItem());
 			int e = ear(l.r.key, s);
 			if (e == 0 || st.lying != 0) return;
-			if (e < 0 && l.task.startsWith("ac:") && !l.task.endsWith("disc") && l.acUntil != 0 && (!s.equals(l.heard) || Life.now - l.heardAt >= 260)) Rooms.stop(l);      // (it can't read through that)
+			if (e < 0 && l.task.startsWith("ac:") && !l.task.endsWith("disc") && l.acUntil != 0 && !s.equals(l.heard)) Rooms.stop(l);      // (it can't read through that)
 			if (!ready(l, st)) return;
 			if (s.equals(l.heard) && Life.now - l.heardAt < (e > 0 ? 700 : 260)) return;
 			boolean first = !s.equals(l.heard);
 			l.heard = s; l.heardAt = Life.now;
+			if (e > 0 && !first && !Habits.may(l, "ac:dance")) return;                              // (it can't dance to all of it)
 			if (e > 0) { go(l, st, "dance", null, null, 0); l.quiet = true; if (first) say(l, near, close, "jk.love", 1); }
 			else if (!room) { Life.gesture(l.host, "headdown", 40, -1); say(l, near, close, "jk.hate", 0.5); }      // (and nowhere to put it)
 			else go(l, st, "undisc", b, nearest(l, b, 1.2), 200);                                  // (it's stood that for long enough)
@@ -646,7 +691,8 @@ public final class RoomLife {
 			if (l.host == null || !l.host.isAlive() || l.host.level() != lv || !host.scan.cells.contains(l.host.blockPosition()) && !host.scan.cells.contains(l.host.blockPosition().above())) continue;
 			Life.S st = Life.STATES.get(l.host);
 			if (st == null || st.lying != 0 || RoomDays.sick(l, lv) || l.task.equals("ac:stay") || l.task.equals("ac:cook") || l.task.equals("ac:wash") || Town.expecting(l) || l.visiting != null && !l.arrived || !Dangers.has(l.r.key, "gp.tale") || party(l) != null || l.task.equals("sleep")) continue;
-			if (Duo.in(st) || Pranks.in(st)) continue;
+			if (Duo.in(st) || Pranks.in(st) || Zoomies.in(st) || !Quiet.why(l).isEmpty()) continue;
+			if (!force && !Set.of("", "stroll", "liked", "seat").contains(l.task)) continue;            // (in the middle of something: it's let finish)
 			if (l.visiting != null && Life.now - l.visitAt < 760) continue;                          // (they say their hellos first)
 			in.add(l);
 		}
@@ -656,7 +702,10 @@ public final class RoomLife {
 		for (int i = in.size() - 1; i > 0; i--) for (int j = 0; j < i; j++) if (in.get(i) != host && Ties.out(who, in.get(i).r.key, in.get(j).r.key)) { in.remove(i); break; }
 		if (in.size() < 2) return;
 		if (!force && !Life.chance(in.stream().anyMatch(l -> l.visiting != null) ? 0.5 : 0.02)) return;
-		Party p = new Party(); p.host = host; p.kind = game || Life.chance(Rooms.evening(lv) || Rooms.night(lv) ? 0.18 : 0.04) ? "game" : KINDS[rnd(KINDS.length)]; p.until = Life.now + 700 + rnd(500); p.next = Life.now + 60;
+		Party p = new Party(); p.host = host; p.kind = game || Habits.may(host, "game") && Life.chance(Rooms.evening(lv) || Rooms.night(lv) ? 0.18 : 0.04) ? "game" : Habits.pick(host, List.of(KINDS), "");
+		if (p.kind == null) { if (!force) return; p.kind = KINDS[rnd(KINDS.length)]; }
+		Habits.did(host, p.kind);
+		 p.until = Life.now + 700 + rnd(500); p.next = Life.now + 60;
 		p.who.addAll(in.subList(0, Math.min(5, in.size())));
 		sit(p, host);
 	}
@@ -664,6 +713,7 @@ public final class RoomLife {
 	/** (Town) those who were asked are here: a meal, a day's work on something, a birthday, game night */
 	static boolean meet(ServerLevel lv, Live host, String kind, Live star, Town.Project pr) {
 		if (PARTIES.containsKey(host.id)) return false;
+		if (kind.equals("game")) Habits.did(host, kind);
 		Party p = new Party(); p.host = host; p.kind = kind; p.star = star; p.pr = pr; p.until = Life.now + (kind.equals("game") ? 1300 : 900); p.next = Life.now + 80;
 		for (Live l : Rooms.LIVE.values()) {
 			if (l.host == null || !l.host.isAlive() || l.host.level() != lv || !host.scan.cells.contains(l.host.blockPosition()) && !host.scan.cells.contains(l.host.blockPosition().above()) || !(Life.STATES.get(l.host) instanceof Life.S st) || st.lying != 0 || party(l) != null || l.visiting != null && !l.arrived || !Duo.able(st) && l.visiting == null) continue;
@@ -693,6 +743,7 @@ public final class RoomLife {
 
 	private static void run(MinecraftServer s, ServerLevel lv, Party p) {
 		p.who.removeIf(l -> l.host == null || !l.host.isAlive() || Life.STATES.get(l.host) == null || Life.STATES.get(l.host).lying != 0);
+		for (Live l : p.who) if (l.visiting != null) l.visitAt = Math.max(l.visitAt, Life.now - 1000);      // (nobody gets up and goes in the middle of it)
 		if (p.until - Life.now > 200 && Rooms.night(lv) && lv.getServer().overworld().getDefaultClockTime() % 24000L > 14800) p.until = Life.now + 200;      // (it's late)
 		if (p.who.size() < 2 || Life.now > p.until || p.host.host == null || Rooms.dread(s, lv)) { over(p); return; }
 		ServerPlayer near = null;

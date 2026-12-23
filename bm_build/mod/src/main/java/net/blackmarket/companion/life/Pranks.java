@@ -85,7 +85,7 @@ final class Pranks {
 		Map<Rooms.Live, Life.S> in = new LinkedHashMap<>();
 		for (Rooms.Live l : Rooms.LIVE.values()) {
 			Life.S st = l.host == null ? null : Life.STATES.get(l.host);
-			if (st == null || !l.r.owner.equals(me) || l.host.level() != lv || l.host.distanceTo(p) > 40 || st.lying != 0 || Life.now < st.rising || RoomDays.sick(l, lv) || Rooms.dread(lv.getServer(), lv) || RoomLife.party(l) != null || l.homing || !l.h.moved) continue;
+			if (st == null || !l.r.owner.equals(me) || l.host.level() != lv || l.host.distanceTo(p) > 40 || st.lying != 0 || Life.now < st.rising || RoomDays.sick(l, lv) || Rooms.dread(lv.getServer(), lv) || RoomLife.party(l) != null || l.homing || !l.h.moved || Quiet.on(l) || Zoomies.in(st)) continue;
 			in.put(l, st);
 		}
 		// ---- somebody that's owed one, first
@@ -107,16 +107,18 @@ final class Pranks {
 			if ((guest || share && la.task.isEmpty()) && x.getValue().moveTo == null) { can.add(new Object[] { "frame", x.getValue(), y.getValue(), la, lb, true }); can.add(new Object[] { "page", x.getValue(), y.getValue(), la, lb, true }); }
 			if (idle(la, x.getValue()) && idle(lb, y.getValue()) && la.host.distanceTo(lb.host) < 9) for (String k : LIVE) can.add(new Object[] { k, x.getValue(), y.getValue(), la, lb, true });
 		}
+		if (!now) can.removeIf(o -> !Habits.may(p.getUUID(), ((Life.S) o[1]).r.key, "prank") || !Habits.may(p.getUUID(), ((Life.S) o[1]).r.key, "prank[" + o[0] + "]"));
 		can.removeIf(o -> want != null && !want.equals(o[0]) || !now && !WILL.containsKey(((Life.S) o[1]).r.key));
 		Collections.shuffle(can);
 		if (!now) can.sort(Comparator.comparingDouble(o -> -WILL.get(((Life.S) o[1]).r.key) * Math.random()));
-		for (Object[] o : can) if (start(p, lv, (String) o[0], (Life.S) o[1], (Life.S) o[2], (Rooms.Live) o[3], (Rooms.Live) o[4], (boolean) o[5], false)) return true;
+		for (Object[] o : can) if (start(p, lv, (String) o[0], (Life.S) o[1], (Life.S) o[2], (Rooms.Live) o[3], (Rooms.Live) o[4], (boolean) o[5], false)) { String who = ((Life.S) o[1]).r.key; Habits.did(p.getUUID(), who, "prank"); Habits.did(p.getUUID(), who, "prank[" + o[0] + "]"); return true; }
 		return false;
 	}
-	/** nothing on that can't wait: they've generally wandered off to something small, with you standing about */
+	/** nothing on that can't wait: they've generally wandered off to something small, with you standing about. (One that's sat down has a while of it first. But they sit as long as you stand about, so if that never
+	 *  counted, nobody'd ever be pranked, nor anybody get even) */
 	private static boolean about(Life.S st) {
 		if (Life.free(st)) return st.lying == 0;
-		return Set.of("wander", "haunt", "seat").contains(st.act) && st.lying == 0 && Life.now >= st.rising && !Life.busy(st) && st.f.getTarget() == null && !st.f.isPassenger() && !st.f.entityTags().contains(Trance.TAG);
+		return (st.act.equals("wander") || Life.now - st.begun > 400 && Set.of("haunt", "seat").contains(st.act)) && st.lying == 0 && Life.now >= st.rising && !Life.busy(st) && st.f.getTarget() == null && !st.f.isPassenger() && !st.f.entityTags().contains(Trance.TAG);
 	}
 	private static void take(Life.S st) { if (!st.act.isEmpty()) Life.end(st); Life.begin(st, "prank", 0); st.moveTo = null; st.moveToE = null; }
 	private static boolean idle(Rooms.Live l, Life.S st) { return l.visiting == null && l.task.isEmpty() && Life.free(st) && st.moveTo == null; }
@@ -162,12 +164,14 @@ final class Pranks {
 			boolean quiet = x.kind.equals("frame") || x.kind.equals("page");
 			boolean off = !x.a.f.isAlive() || !x.b.f.isAlive() || x.a.f.isRemoved() || x.b.f.isRemoved() || x.a.f.level() != x.b.f.level() || x.a.f.getTarget() != null || x.b.f.getTarget() != null || x.p.isRemoved() || x.a.lying != 0 || Life.now - x.since > 700
 				|| x.held && !x.a.act.equals("prank") || !quiet && (!x.a.act.equals("prank") || !x.b.act.equals("prank")) || !x.home && x.a.f.distanceTo(x.p) > 24;
-			if (off) { ON.remove(e.getKey()); if (x.held) over(x.a); if (!quiet) { over(x.a); over(x.b); } continue; }
+			if (off) { if (Boolean.getBoolean("bmcompanion.debug")) net.blackmarket.companion.BMCompanion.LOG.info("PRANK OFF {} {}/{} at {}: {} / {}", x.kind, x.a.r.key, x.b.r.key, Life.now - x.since, x.a.act, x.b.act); ON.remove(e.getKey()); if (x.held) over(x.a); if (!quiet) { over(x.a); over(x.b); } continue; }
 			int t = Life.now - x.at;
 			try { if (step(x, t)) { ON.remove(e.getKey()); if (x.held) over(x.a); if (!quiet) { over(x.a); over(x.b); } } }
 			catch (Exception z) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: a prank", z); ON.remove(e.getKey()); over(x.a); over(x.b); }
 		}
 	}
+	/** there's one on, about this player */
+	static boolean on(ServerPlayer p) { return ON.containsKey(p.getUUID()); }
 	/** it's up to something, or it's about to have something done to it */
 	static boolean in(Life.S st) { for (Act x : ON.values()) if (x.a == st || x.b == st) return true; return false; }
 	private static void over(Life.S st) { if (st.act.equals("prank")) Life.end(st); }

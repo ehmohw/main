@@ -90,7 +90,16 @@ public final class Anim {
 		boolean sitting = (s.flags & 1) != 0 || (Minecraft.getInstance().level != null
 			&& Minecraft.getInstance().level.getEntity(host) instanceof net.minecraft.world.entity.TamableAnimal ta
 			&& (ta.isInSittingPose() || ta.isOrderedToSit()));
-		if (sitting) { s.g = ""; return rs; }
+		if (sitting) {
+			s.g = "";
+			// (sat on the edge of something, as the pack has it: only its legs swing, each about its own hip)
+			if ((s.flags & 1024) != 0 && ClientLife.BODIES.get(host) instanceof ClientLife.Body kb && kb.role(d.getId()) instanceof String kr && (kr.equals("legr") || kr.equals("legl") || kr.equals("lapr") || kr.equals("lapl")) && ClientLife.who(kb) != null && ClientLife.who(kb).kind.equals("biped")) {
+				var in2 = rs.transformation(); float a = kick(ClientLife.now(Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false)), kb.key, kr.endsWith("r") ? 0 : 1);
+				return new Display.RenderState(p -> { Transformation tr = in2.get(p); return new Transformation(new Vector3f(tr.translation()), new Quaternionf().rotateX(a * D).mul(new Quaternionf(tr.leftRotation())), new Vector3f(tr.scale()), new Quaternionf(tr.rightRotation())); },
+					rs.billboardConstraints(), rs.brightnessOverride(), rs.shadowRadius(), rs.shadowStrength(), rs.glowColorOverride());
+			}
+			return rs;
+		}
 		// (3.4g, the owner: "armor stand followers shouldn't move at all - they're essentially statues for display only" - a
 		//  host with no AI (a follower on a stand, or the pack posing them) is drawn exactly as posed: no breathing, looking
 		//  or swaying of its own)
@@ -106,7 +115,7 @@ public final class Anim {
 			rs.shadowRadius(), rs.shadowStrength(), rs.glowColorOverride());
 	}
 
-	private static final java.util.Set<String> WORKOUT = java.util.Set.of("pushup", "jacks", "zombie");
+	private static final java.util.Set<String> WORKOUT = java.util.Set.of("pushup", "jacks", "zombie", "naruto", "star");
 	/** put away by a sleeper: what's in their hands, and what only makes sense on their feet */
 	private static final java.util.Set<String> STOWED = java.util.Set.of("spear", "trident", "scythe", "harpoon", "gun", "wrench", "ladle", "baton", "tool", "staff", "weapon", "mace", "axe", "firer", "firel", "pool");
 	/** 3.7f: how each lies, on its back: 0 hands folded on its middle, 1 arms straight at its sides, 2 all over the place, 3 one hand on its middle */
@@ -161,7 +170,7 @@ public final class Anim {
 	}
 
 	/** the moves that put an arm where it's going whatever the pack had it at, elbow and all */
-	private static final java.util.Set<String> STRAIGHT = java.util.Set.of("jacks", "pushup", "zombie", "cheer", "spread", "wave", "point", "pray", "read", "sip");
+	private static final java.util.Set<String> STRAIGHT = java.util.Set.of("jacks", "pushup", "zombie", "naruto", "star", "cheer", "spread", "wave", "point", "pray", "read", "sip");
 
 	/**
 	 * 3.7l, the owner: "Ava's arms look bent oddly for her jumping jacks or when she raises them in the air". A move turns the upper arm on top of the pack's pose, and hers has the hands folded before her: the
@@ -426,7 +435,8 @@ public final class Anim {
 		float wk = wakes ? clamp(el - (s.gTicks - WAKE), 0, WAKE) : 0, sit0 = smooth(clamp((wk - 5) / 14f, 0, 1)), stretch = wk < 17 || wk > 39 ? 0 : (float) Math.sin(Math.PI * (wk - 17) / 22f), stand = smooth(clamp((wk - 37) / 13f, 0, 1));
 		float sl = !sleep ? 0f : wakes ? 1 - stand : smooth(Math.min(1, el / 8f)) * smooth(Math.max(0, (s.gTicks - el) / 8f));
 		// (SITTING, and shoes: a whole body's pose, joint by joint, from SitPose: the server's moving the skirt by the same)   // [skirts]
-		SitPose.Pose sp = SitPose.is(g) ? SitPose.read(g, who.key, el, t) : null;   // [skirts]
+		SitPose.Pose sp = SitPose.is(g) ? SitPose.read(g, who.key, el, t, measured(mc, who, m, hp, yaw, pt)) : null;   // [skirts]
+		if (sp != null && (sp.bend[0] != 0 || sp.bend[1] != 0)) { SitPose.Rig br = SitPose.rigOf(g, who.key); if (br == null) br = measured(mc, who, m, hp, yaw, pt); if (br != null) SitPose.knees(sp, br, m.byRole.containsKey("shinr")); }
 		float spw = sp == null ? 0 : SitPose.ease(el, s.gTicks - el);   // [skirts]
 		boolean sit = g.equals("sit") || g.equals("nap");
 		m.sitAmt += ((sit ? 1 : 0) - m.sitAmt) * Math.min(1, dt * 5);
@@ -492,6 +502,8 @@ public final class Anim {
 				gt.y += 0.04f * e; gt.z -= push.shoulder * 0.5f * e;
 			}
 			case "pray" -> gq.rotateX(5 * D * e);
+			// zoomies: bent forward, arms out behind; and, up off a bed, a star
+			case "naruto" -> { gq.rotateX(20 * D * e); gt.y += 0.05f * (float) Math.abs(Math.sin(t * 0.8)) * e; }
 			case "cheer" -> gt.y += 0.18f * (float) Math.abs(Math.sin(u * Math.PI * 3)) * e;
 			case "spin" -> gq.rotateY((float) (2 * Math.PI) * smooth(u));
 			case "dance" -> { gq.rotateZ(8 * D * (float) Math.sin(t * 0.4) * e); gt.y += 0.07f * (float) Math.abs(Math.sin(t * 0.4)) * e; }
@@ -550,7 +562,7 @@ public final class Anim {
 			// 3.4b
 			case "playbow" -> { gq.rotateX(14 * D * e); gt.y -= 0.06f * e; if (who.tail.isEmpty()) gq.rotateY(5 * D * (float) Math.sin(t * 1.2) * e); }
 			case "pounce" -> { float k = (float) Math.sin(Math.PI * u); gt.z += 0.7f * k; gt.y += 0.4f * k; gq.rotateX(-12 * D * k); }
-			case "tumble" -> { gq.rotateX(-(float) (2 * Math.PI) * smooth(u)); }
+			case "tumble" -> { float mid = tall(mc, who, m, hp, pt, 0) * 0.45f; gq.rotateX(-(float) (2 * Math.PI) * smooth(u)); gt.add(new Vector3f(0, mid, 0)).sub(gq.transform(new Vector3f(0, mid, 0))); }      // (over about its middle: about its feet, it went head first through whatever it stood on)
 			case "throw" -> { float k = u < 0.55f ? -smooth(u / 0.55f) : (u < 0.75f ? -1 + 2 * smooth((u - 0.55f) / 0.2f) : 1 - smooth((u - 0.75f) / 0.25f)); gq.rotateX(10 * D * k); }
 			case "fist" -> { gt.x += 0.012f * (float) Math.sin(t * 7) * e; gt.y += 0.04f * e; }
 			case "block" -> gt.z -= 0.05f * e;
@@ -615,6 +627,8 @@ public final class Anim {
 				case "read" -> h.rotateX(20 * D * e).rotateY(7 * D * (float) Math.sin(el * 0.09f) * e);
 				case "sip" -> h.rotateX((8 - 20 * lift(el)) * D * e);
 				case "pushup" -> h.rotateX((-52 + 16 * (push == null ? 0 : push.deep)) * D * e);
+				case "naruto" -> h.rotateX(-15 * D * e);
+				case "star" -> h.rotateX(-10 * D * (float) Math.sin(Math.PI * u));
 				case "zombie" -> h.rotateX(14 * D * e).rotateZ(9 * D * (float) Math.sin(t * 0.07f) * e);
 				case "dance" -> h.rotateZ(10 * D * (float) Math.sin(t * 0.4) * e);
 				case "dance_twirl" -> h.rotateZ(16 * D * (float) Math.sin(t * 0.55) * e).rotateX((-8 + 10 * (float) Math.abs(Math.sin(t * 0.55))) * D * e);
@@ -756,6 +770,8 @@ public final class Anim {
 					(i == 0 ? ar : al).slerp(new Quaternionf().rotationTo(new Vector3f(0, -1, 0), d.normalize()), e);
 				}
 			}
+			case "naruto" -> { float k = 4 * (float) Math.sin(t * 1.1f); ar.rotateX((66 + k) * D * e).rotateZ(-9 * D * e); al.rotateX((66 - k) * D * e).rotateZ(9 * D * e); }
+			case "star" -> { float k = (float) Math.sin(Math.PI * u); ar.rotateZ(-135 * D * k); al.rotateZ(135 * D * k); }
 			case "zombie" -> { float k = 5 * (float) Math.sin(t * 0.13f); ar.rotateX((-86 + k) * D * e).rotateY(4 * D * e); al.rotateX((-86 - k) * D * e).rotateY(-4 * D * e); }
 			case "pray" -> { ar.rotateX(-82 * D * e).rotateZ(26 * D * e); al.rotateX(-82 * D * e).rotateZ(-26 * D * e); }
 			case "read" -> { ar.rotateX(-58 * D * e).rotateZ(16 * D * e); al.rotateX(-58 * D * e).rotateZ(-16 * D * e); }
@@ -810,6 +826,10 @@ public final class Anim {
 		if (who.kind.equals("biped") && e > 0.001f && g.equals("jacks")) {
 			float k = 20 * Math.abs((float) Math.sin(el * JACK));
 			for (String l : who.legs) m.rot.merge(l, new Quaternionf().rotateZ((l.endsWith("r") ? -k : k) * D * e), (a, c) -> a.mul(c));
+		}
+		if (who.kind.equals("biped") && g.equals("star")) {
+			float k = 24 * (float) Math.sin(Math.PI * u);
+			for (String l : who.legs) m.rot.merge(l, new Quaternionf().rotateZ((l.endsWith("r") ? -k : k) * D), (a, c) -> a.mul(c));
 		}
 		// (3.4u, the owner: "having ethereal emma sit messes up her wings" - wings and capes hang from the shoulders nearly to
 		// the ground, so seated (told to sit, or a sit gesture) their tips went under it: they fan back behind instead)
@@ -869,8 +889,33 @@ public final class Anim {
 			if (who.head != null) m.rot.merge(who.head, new Quaternionf().rotateX((16 * sit0 * (1 - stretch) * (1 - stand) - 22 * stretch) * D).rotateZ(6 * D * stretch), (a, c) -> new Quaternionf(a).mul(c));
 		}
 		if (sp != null) pose(mc, who, m, pt, yaw, sp, spw);   // [skirts]
+		if ((s.flags & 1024) != 0 && who.kind.equals("biped") && (sitA > 0.5f || sp != null && g.startsWith("sits/sit"))) for (String[] l : new String[][] { { "legr", "lapr" }, { "legl", "lapl" } }) for (String q : l)      // (its legs swing over the edge)
+			if (m.byRole.containsKey(q)) m.rot.put(q, new Quaternionf().rotateX(kick(t, who.key, q.endsWith("r") ? 0 : 1) * smooth((el - 14) / 20f) * D).mul(m.rot.getOrDefault(q, new Quaternionf())));
 		return true;
 	}   // [skirts]
+
+	/** how far down a leg's swung (degrees), sat on the edge of something: for a while it kicks, one and then the other, and for a while it doesn't */
+	private static float kick(float t, String key, int i) {
+		float c = t + Math.abs(key.hashCode() % 997), on = smooth(0.45f + 1.2f * (float) Math.sin(c * 0.014f));
+		return on * (7 + 17 * (float) Math.sin(c * 0.21f + i * Math.PI));
+	}
+	private static final Map<String, SitPose.Rig> RIGS = new HashMap<>();
+	/** a body that SitPose hasn't the measure of: its joints as they stand, in blocks (null: it has, or there's no telling) */
+	private static SitPose.Rig measured(Minecraft mc, ClientLife.Who who, Motion m, Vec3 feet, float yaw, float pt) {
+		if (SitPose.of(who.key, false) != null || who.armr == null || who.body == null || !who.kind.equals("biped")) return null;
+		SitPose.Rig r = RIGS.get(who.key);
+		if (r != null) return r;
+		Vector3f hip = local(mc, m, "legr", feet, yaw, pt), sh = local(mc, m, who.armr, feet, yaw, pt), mid = local(mc, m, who.body, feet, yaw, pt), el = local(mc, m, "forer", feet, yaw, pt);
+		if (hip == null || sh == null || mid == null || hip.y < 0.2f || sh.y <= hip.y) return null;
+		float waist = Math.min(mid.y, hip.y + 0.15f), palm = hip.y * 0.95f, sx = Math.abs(sh.x);
+		RIGS.put(who.key, r = new SitPose.Rig(1, Math.max(0.05f, Math.abs(hip.x)), hip.y, waist, sx, sh.y, sx, el == null ? (sh.y + palm) / 2 : el.y, sx, palm, el != null, 0, 0, 0, 0, 0, false));
+		return r;
+	}
+	private static Vector3f local(Minecraft mc, Motion m, String role, Vec3 feet, float yaw, float pt) {
+		Integer id = m.byRole.get(role);
+		if (id == null || !RAW.containsKey(id) || !(mc.level.getEntity(id) instanceof Display d)) return null;
+		return new Quaternionf().rotationY(yaw * D).transform(joint(d, pt).sub((float) (feet.x - origin.x), (float) (feet.y - origin.y), (float) (feet.z - origin.z)));
+	}
 
 	/** every joint of SitPose's to where it says, whatever the pack has it at just now (settle's way: what it hangs from is undone, then its own) */
 	private static void pose(Minecraft mc, ClientLife.Who who, Motion m, float pt, float yaw, SitPose.Pose p, float w) {   // [skirts]

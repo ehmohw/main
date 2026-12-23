@@ -29,10 +29,10 @@ final class Duo {
 
 	/** has it a moment? At home: with nothing on, or on a visit and there. Out with you: standing about, or at something that can wait */
 	static boolean able(Life.S st) {
-		if (st == null || !st.f.isAlive() || st.f.isRemoved() || st.lying != 0 || st.scene != null || Life.now < st.rising || st.f.getTarget() != null || st.f.isPassenger() || st.f.isNoAi() || st.f.entityTags().contains(Trance.TAG) || in(st) || Pranks.in(st)) return false;
+		if (st == null || !st.f.isAlive() || st.f.isRemoved() || st.lying != 0 || st.scene != null || Life.now < st.rising || st.f.getTarget() != null || st.f.isPassenger() || st.f.isNoAi() || st.f.entityTags().contains(Trance.TAG) || in(st) || Pranks.in(st) || Zoomies.in(st)) return false;
 		Rooms.Live l = live(st);
 		if (l != null) return !l.homing && l.task.isEmpty() && (st.moveTo == null || l.visiting != null) && RoomLife.party(l) == null && (l.visiting == null ? Life.free(st) : l.arrived && !l.over);
-		return Life.free(st) || Set.of("wander", "haunt", "seat").contains(st.act) && !Life.busy(st);
+		return Life.free(st) || st.act.equals("wander") && !Life.busy(st) || sat(st);
 	}
 
 	/** one and two are the words themselves (null: none); end, once it's been done */
@@ -44,7 +44,10 @@ final class Duo {
 		ON.add(x);
 		return true;
 	}
+	/** comfortable where it is: it talks from there */
+	private static boolean sat(Life.S st) { return st.act.equals("seat") && st.stage >= 1 && st.cushion == null && st.moveTo == null; }
 	private static boolean take(Life.S st) {
+		if (sat(st)) return false;
 		Rooms.Live l = live(st);
 		if (l != null && l.visiting != null) return false;                                        // (it's a guest, and stays one)
 		if (!st.act.isEmpty()) Life.end(st);
@@ -53,6 +56,7 @@ final class Duo {
 	}
 	private static void done(Act x) { ON.remove(x); if (DEBUG) net.blackmarket.companion.BMCompanion.LOG.info("DUO {} ({}) {} ({}) stage {} after {}, {} apart", x.a.r.key, x.a.act, x.b.r.key, x.b.act, x.stage, Life.now - x.since, x.a.f.distanceTo(x.b.f)); if (x.mineA && x.a.act.equals("duo")) Life.end(x.a); if (x.mineB && x.b.act.equals("duo")) Life.end(x.b); }
 	private static void turn(Life.S st, Life.S to) {
+		if (sat(st)) { st.lookId = to.f.getId(); st.lookUntil = Life.now + 120; return; }
 		Vec3 d = to.f.position().subtract(st.f.position()); float y = (float) Math.toDegrees(Math.atan2(-d.x, d.z));
 		st.f.setYRot(y); st.f.setYBodyRot(y); st.f.setYHeadRot(y); st.lookId = to.f.getId(); st.lookUntil = Life.now + 120;
 	}
@@ -63,12 +67,16 @@ final class Duo {
 	}
 
 	/** (Life, every tick) */
+	/** (out with you) you've walked off, and it's still stood there, or on its way to somebody for a word: it was twenty blocks behind */
+	private static boolean left(Life.S st) {
+		return live(st) == null && st.f.getOwner() instanceof net.minecraft.server.level.ServerPlayer p && p.level() == st.f.level() && Life.now - Life.player(p).idleSince < 10 && st.f.distanceTo(p) > 7;
+	}
 	static void run() {
 		if (!LATER.isEmpty()) for (Later l : List.copyOf(LATER)) if (Life.now >= l.at) { LATER.remove(l); try { l.r.run(); } catch (Exception e) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: later", e); } }
 		for (Act x : List.copyOf(ON)) {
 			Life.S a = x.a, b = x.b;
 			if (!a.f.isAlive() || !b.f.isAlive() || a.f.isRemoved() || b.f.isRemoved() || a.f.level() != b.f.level() || !(a.f.level() instanceof ServerLevel) || a.f.getTarget() != null || b.f.getTarget() != null || a.lying != 0 || b.lying != 0
-				|| x.mineA && !a.act.equals("duo") || x.mineB && !b.act.equals("duo") || Life.now - x.since > 700) { done(x); continue; }
+				|| x.mineA && !a.act.equals("duo") || x.mineB && !b.act.equals("duo") || Life.now - x.since > 700 || left(a) || left(b)) { done(x); continue; }
 			if (x.stage == 0) {
 				if (x.mineA && a.f.distanceTo(b.f) > 2.6 && Life.now - x.at < 160) continue;
 				if (a.f.distanceTo(b.f) > 7) { done(x); continue; }                               // (couldn't get there)

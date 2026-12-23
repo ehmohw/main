@@ -126,7 +126,7 @@ public final class Trance {
 	private static void clear(TamableAnimal f, T t) {
 		f.removeTag(TAG);
 		Life.S st = Life.STATES.get(f);
-		if (st == null || st.lying == 0 && !st.act.equals("dance")) f.removeTag("bm.lfz");
+		if (st == null || st.lying == 0 && !Life.minds(st.act)) f.removeTag("bm.lfz");
 		if (t != null) for (Display.ItemDisplay d : t.heads) if (d.isAlive()) face(d, false);
 	}
 

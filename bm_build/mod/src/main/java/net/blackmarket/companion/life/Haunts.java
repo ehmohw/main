@@ -56,17 +56,18 @@ final class Haunts {
 		BlockPos c = st.f.blockPosition(), best = null; double bd = 1e9;
 		for (BlockPos b : BlockPos.betweenClosed(c.offset(-7, -1, -7), c.offset(7, 2, 7))) {
 			double d = b.distSqr(c) + rng.nextInt(20);
-			if (d < bd && Tastes.likes(st.r.key, level.getBlockState(b)) && b.distSqr(p.blockPosition()) < 13 * 13) { bd = d; best = b.immutable(); }
+			if (d < bd && Tastes.likes(st.r.key, level.getBlockState(b)) && Habits.may(st, thing(level, b)) && b.distSqr(p.blockPosition()) < 13 * 13) { bd = d; best = b.immutable(); }
 		}
 		if (best == null) return;
 		Vec3 to = beside(level, best, st.f.position());
 		if (to == null) return;
 		NEXT.get(st)[0] = Life.now + 6000 + rng.nextInt(4000);
-		AT.put(st, best);
+		AT.put(st, best); Habits.did(st, thing(level, best));                                     // (one of each kind a day)
 		Life.begin(st, "haunt", 260);
 		Life.go(st, to, 0.5, 0.65);
 	}
 
+	private static String thing(ServerLevel level, BlockPos b) { return "haunt[" + net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(level.getBlockState(b).getBlock()).getPath() + "]"; }
 	/** a place to stand by it: the nearest open side */
 	static Vec3 beside(ServerLevel level, BlockPos b, Vec3 from) {
 		Vec3 best = null; double bd = 1e9;

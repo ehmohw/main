@@ -163,7 +163,7 @@ public class BMCompanion implements ModInitializer {
 	/** (3.7l, an operator's: every resident near you does this, now - to look at) */
 	private static com.mojang.brigadier.builder.LiteralArgumentBuilder<net.minecraft.commands.CommandSourceStack> athome() {
 		var h = Commands.literal("athome").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)));
-		for (String t : List.of("snack", "read", "tea", "fit", "jacks", "pushup", "dance", "loaf", "train", "fart", "pray", "shelf", "disc", "wash", "floor", "visit", "snoop", "sick", "pet", "game", "hobby", "wall", "memory", "over", "party", "mumble", "nightmare", "sleepwalk", "write", "stop")) h.then(Commands.literal(t).executes(ctx -> {
+		for (String t : List.of("snack", "read", "tea", "fit", "jacks", "pushup", "dance", "loaf", "train", "fart", "pray", "shelf", "disc", "wash", "hair", "blush", "lotion", "cream", "teeth", "clean", "lift", "floor", "visit", "snoop", "sick", "pet", "game", "hobby", "wall", "memory", "over", "party", "mumble", "nightmare", "sleepwalk", "write", "stop")) h.then(Commands.literal(t).executes(ctx -> {
 			int n = net.blackmarket.companion.life.RoomLife.now(ctx.getSource().getLevel(), ctx.getSource().getPosition(), t);
 			ctx.getSource().sendSuccess(() -> Component.literal(n + " of them: " + t), false);
 			return n;

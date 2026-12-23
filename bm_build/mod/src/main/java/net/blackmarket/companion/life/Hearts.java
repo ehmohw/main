@@ -378,7 +378,7 @@ public final class Hearts {
 		if (st == null || st.lying != 0 || st.scene != null) return;
 		int mo = memo(st).mood;
 		if (mo <= -30) { Life.face(st.f, st.r, "sad", 160); if (!Life.busy(st)) Life.gesture(st.f, "lean", 60, -1); }
-		else if (mo >= 45) { Life.face(st.f, st.r, "happy", 160); if (!Life.busy(st)) Life.gesture(st.f, Life.chance(0.5) ? "hop" : "spin", 20, -1); Life.particles(st.f, "minecraft:note", 2); }
+		else if (mo >= 45 && Habits.may(st, "glad")) { Habits.did(st, "glad"); Life.face(st.f, st.r, "happy", 160); if (!Life.busy(st)) Life.gesture(st.f, Life.chance(0.5) ? "hop" : "spin", 20, -1); Life.particles(st.f, "minecraft:note", 2); }
 	}
 
 	static void remember(ServerPlayer p, String what) { if (what.equals("close")) News.add(p.getUUID(), "close", "", "", Life.crew(p).stream().filter(s -> s.f.distanceTo(p) < 40).map(s -> s.r.key).toList());

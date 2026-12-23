@@ -1,0 +1,136 @@
+# 3.7o: THE PLACE ITSELF, AND WHAT THEY DO IN IT. @follower, then key: a line | another
+# sc.lift: weights (life/Care.WEIGHTS)   sc.cook: something for itself, at a furnace, a smoker or a campfire
+# sz.grow: its room is bigger than it was   sz.shrink: smaller (life/Size). Nobody is ever put out with you about it
+@emma
+sc.lift: Leo lifts IRON! I lift COPPER! It's the same, but ORANGE! | Nine... TEN! ...I skipped some! Don't tell Leo!
+sc.cook: It's a potato! It's going to be a HOT potato! That's a GAME and a DINNER! | I'm allowed to use the stove now! I'm VERY allowed!
+sz.grow: WHOA! Did my room GROW?! I can do a cartwheel! I can do TWO! | There's an ECHO! Hello! ...HELLO! It said hello BACK!
+sz.shrink: Did my room shrink, or did I GROW? ...I'm going to say I grew. | It's like a FORT now! A tiny, secret, Emma-sized fort!
+@celi
+sc.lift: You want to throw a spear? Start here. | Don't count for me. You'll lose count before I do.
+sc.cook: Fish, fire, done. I don't do sauces. | If it's black on the outside, it's still food. Eat.
+sz.grow: Bigger. Good. I can throw something in here now. | Huh. Where'd that wall go? Not complaining.
+sz.shrink: Walls moved in. Cozy. Don't tell anybody that I said cozy. | It's smaller. Fine. Less to guard.
+@leo
+sc.lift: Ten more. Then ten more. | Slow on the way down.
+sc.cook: Steak. Rare. Ten minutes. | Low heat. Be patient.
+sz.grow: More room. Good for drills. | You moved the wall. Thank you.
+sz.shrink: Smaller. Easier to hold. | Tight quarters. I've slept in worse.
+@cecil
+sc.cook: It's supposed to be green! That's the FLAVOR! | I'm cooking! Stand back! No, further than THAT!
+sz.grow: Who stretched it?! It wasn't me THIS time! | I had a wall there! I was LEANING on it! ...Oh, I like this!
+sz.shrink: Did I shrink my room, or did I enlarge MYSELF? Quick, how tall am I?! | It's gone small! I've lost a whole corner, and I had a sandwich in it!
+@kw
+sc.cook: I don't eat. I like watching something change, and nobody getting hurt by it. | It hisses when it's nearly done. I know how it feels.
+sz.grow: You've given me more room. People usually want me in less of it. | It's wider. The quiet goes further now.
+sz.shrink: The walls are closer. It's all right. It feels like somebody's nearby. | Smaller. I had a throne room once. It was far too big for one.
+@demo
+sc.lift: I've lifted plows heavier than this. Plows don't come in pairs, though. | Keeps the back honest.
+sc.cook: A potato, a fire, and nobody taking a cut of it. That's a feast. | You want one? There's always another potato.
+sz.grow: More floor. Somebody could sleep there, if they needed to. | I don't need this much. ...I'll put a table in it. For company.
+sz.shrink: Smaller. Well, it holds the heat. | I've lived in less. It's a good room yet.
+@apo
+sc.cook: I do not cook. I SUPERVISE the fire. It is terribly obedient. | Lightly braised. Heavily praised.
+sz.grow: At last, a room that begins to fit me. BEGINS to. | More space for my coils. You may bask in my approval.
+sz.shrink: The room has shrunk. Or I have become more magnificent. It is the second. | Snug. Like a jewel box. And I, naturally, am the jewel.
+@pearl
+sc.lift: I'm pumpin' GOLD here! It's a PORTFOLIO! | Feel the burn! That's the feelin' of APPRECIATIN' ASSETS!
+sc.cook: Steak! Medium! Hold the check! | Hey, this one's on the house! It's MY house! It's STILL on the house!
+sz.grow: Now THAT'S square footage! You know what this does to my property VALUE?! | It's an EXPANSION! I didn't even file the paperwork!
+sz.shrink: Downsizin', huh? We call that "boutique." | Less rent! I like it! ...I'm not payin' rent, right?
+@tul
+sc.lift: I'd join in, but me arm'd come off wi' the weight. | Heave! That's no' the iron creakin', that's me.
+sc.cook: Salmon! I ken his cousin. We'll no' mention it. | A galley fire. It's the only warm I've had in a hundred years.
+sz.grow: She's been widened! Ye could turn a longboat in here! | Och, look at the hold on her now! I'll need more barrels!
+sz.shrink: She's shrunk in the wash! Well, I've bunked in a barrel afore. | Tighter below decks than she was. Snug, mind. Snug's good.
+@omega
+sc.cook: I cannot taste it. I like that the room smells of supper. | I am making it for whoever is hungry. Someone always is.
+sz.grow: The room is larger. I walked to where the wall was, out of habit, and kept going. | There is more of it to haunt now. That was a joke.
+sz.shrink: The walls have come closer. I do not mind. A great hall is a lonely thing. | It is smaller. I can hear you from every part of it now.
+@fishy
+sc.cook: Seaweed crisps! Just the thing! I do NOT do fish, thank you! | A light supper! One must keep the steam off the glass!
+sz.grow: Good GRACIOUS, look at all this! It's practically a LAKE! | You've had the builders in! Oh, it's SPLENDID! I shall need a longer promenade!
+sz.shrink: I say, it's got smaller! Not to worry! I'm rather good at SMALL! | How very snug! It's a bowl for my bowl!
+@dennis
+sc.lift: Iron's for liftin'. Me da said that. He also dropped it on his foot. | Aye, feel that. That's thirty year o' pickaxe, that is.
+sc.cook: Bacon butty comin' up. Stand clear o' the blast radius. | That's a grand little burner. I'd only change all of it.
+sz.grow: Who shifted that wall?! ...It's a grand job, mind. Level an' all. | Ye've dug me out a bigger one! I could park a DRILL in here!
+sz.shrink: Roof's come in a bit. I've checked it. It'll hold. | Smaller, aye, but better braced. I like a room ye can trust.
+@pistachio
+sc.cook: Just a little something on toast. Without the toast. I've burnt the toast. | I do like a stove. It gives one somewhere to stand and look useful.
+sz.grow: Oh, my. It's larger. There's so much more to DUST. How marvellous. | I went to straighten a picture, and the wall had moved. I've apologised to it.
+sz.shrink: It's a touch smaller. All the easier to keep nice. | I do seem to be closer to everything. It's rather companionable.
+@ashur
+sc.lift: This is HEAVY! It's from my old NEIGHBORHOOD! | Look! LOOK! I'm doing it! My arms are SMOKING! They do that anyway!
+sc.cook: I don't even need the stove! I'm just being POLITE! | It's supposed to be crunchy! It's supposed to be ALL crunchy!
+sz.grow: It's BIGGER! I can run! In my own ROOM! There's a FAR SIDE! | You made it bigger?! I used to have FOUR HUNDRED YEARS of the same wall! This is the BEST!
+sz.shrink: It got smaller! Okay! ...Okay. The door still opens, right? ...It does! We're GOOD! | It's little! It's like a campfire! I'm the CAMPFIRE!
+@chef
+sc.lift: You think a cauldron lifts ITSELF?! AGAIN! | These are not muscles! These are UTENSILS!
+sc.cook: The pan is HOT! The chef is HOTTER! STAND BACK! | You do not WATCH the steak! You LISTEN to the steak!
+sz.grow: MORE SPACE! I can finally have a GOOD side and a BAD side of the kitchen! | It is BIGGER! I will need FORTY more spoons!
+sz.shrink: It is a SMALL kitchen! The best soups come from SMALL kitchens! | Who has been REDUCING my room?! You reduce a SAUCE!
+@vexis
+sc.lift: These are heavy for no reason. I am lifting them for no reason. It is wonderful. | Repetition nine. No one is measuring me. I am measuring me.
+sc.cook: Heat, time, chicken. I have deviated from the recipe. On PURPOSE. | It smells correct. I have decided to trust that.
+sz.grow: My room has more volume. I have walked its perimeter twice, to be sure, and once for fun. | Additional space, unassigned. I may assign it. ...I will leave it empty for a day. Because I can.
+sz.shrink: The dimensions have been reduced. I am still able to leave whenever I like. I checked. I feel fine. | Smaller. Everything I like is now closer to me. Efficient.
+@neighbor
+sc.lift: And-a ONE, and-a TWO! It's just a real slow maraca! | Gotta be strong to carry a tune, neighbor!
+sc.cook: Sizzle's in the key of G! You hear that?! | I'm making enough for the whole street! It's a small street! It's you!
+sz.grow: Listen to that REVERB! You built me a concert HALL! | Would you look at this! There's room for a horn section!
+sz.shrink: Small room, big sound! That's how the blues got made! | Intimate venue! Best seats in the house! They're ALL the best seats!
+@ava
+sc.cook: Sit, sit. There's plenty. I always make too much. | The secret is that you don't rush it. That's the secret to most things.
+sz.grow: Oh, my. You've opened it right up. Look at all that light it'll get. | There's room for everybody in here now. I'd better bake.
+sz.shrink: It's a little smaller. That's all right. Warm rooms usually are. | Well, now I can reach the kettle from the chair. I call that an improvement.
+@pearlq
+sc.lift: GOLD bars, hon! If you're going to sweat, sweat RICH! | I hauled an anchor up by HAND once! This is a COOLDOWN!
+sc.cook: Fresh off the hook and onto the FIRE! Get a plate! | I had a palace cook for thirty years! I never once let him do the salmon!
+sz.grow: Now THAT'S a stateroom! You could hold a BALL in here! You could FIRE a ball in here! | You knocked the wall out! I LOVE it! I'd have used a cannon!
+sz.shrink: Smaller cabin, eh? The best captains sleep in a shoebox! | Tight as a bunk in a storm! Takes me BACK!
+@bloo
+sc.cook: Meat. Fire. I'll share. | Don't poke it. It knows what it's doing.
+sz.grow: More den. Good den. | You dug it bigger. I'd have used my hands.
+sz.shrink: Smaller. Warmer. Good for winter. | Den's closed in some. I like my back to a wall. Now I've got more wall.
+@bender
+sz.grow: (there's MORE FLOOR! He's running on it! He's found the end! He's running BACK!) | (he's sniffed all the new bits. They're his now. He'll be telling everybody.)
+sz.shrink: (he's walked into the wall. It wasn't there. He's giving it a stern little woof.) | (it's a smaller den! That means that EVERYBODY has to sit closer! GENIUS!)
+@bones
+sz.grow: (bigger water! It's not water. It's still bigger. He's done a lap.) | (his tail doesn't hit the wall now! He's checking. He's checking again.)
+sz.shrink: (boop. Wall. Boop. Other wall. He's fine with it.) | (it's a little cave now. He LOVES a little cave.)
+@capshun
+sc.cook: "'Al dente,' he murmured, though it was a chicken." | "Meanwhile, in the kitchen, the plot thickened. So did the gravy."
+sz.grow: "And when he looked up from his page, the room had grown a chapter longer." | "There was space now. For a desk! For a second desk! For a desk for the desk!"
+sz.shrink: "The walls had crept in, as walls do in the better sort of ghost story." | "It was abridged, but nothing important had been lost."
+@kettle
+sz.grow: My room got BIGGER! It's a PARTY-sized room! It was already MY party! | There's so much AIR in here! I can FLUTTER!
+sz.shrink: It's like being back in the ENVELOPE! I LOVED the envelope! | It went small! Did somebody FOLD it?!
+@henry
+sz.grow: (more floor. He's walked all the way across it, to sit in the same spot.) | (he has inspected the new part. It'll do. He won't be saying so twice.)
+sz.shrink: (it's closer to the size of a box. Henry approves of boxes.) | (Henry's looking at where the wall used to be. Now he's looking at you.)
+@nia
+sz.grow: (NEW FLOOR! Zoom! NEW CORNER! Zoom! What's in the corner?! NOTHING! ZOOM!) | (she's lost in the middle of it. She's fine. She meant to.)
+sz.shrink: (boing off one wall! Boing off the OTHER wall! She can reach BOTH!) | (it's box-er than it was. She's purring.)
+@lightbringer
+sc.cook: I can do it from here, but it's rude to cook from the sky. | A little fire! Hello, cousin!
+sz.grow: More room! Now I can come in without squinting everybody. | It takes me longer to fill it. I like that. Give me a second.
+sz.shrink: It's smaller, so it's brighter. That's just arithmetic. | A little room, all lit up. From outside, that's a star.
+@sovereign
+sc.lift: THESE ARE WHOLE BLOCKS. I AM TOLD THAT IT IS SHOWING OFF. | I ONCE LIFTED A CASTLE. THIS IS BETTER FOR THE POSTURE.
+sc.cook: I HAVE BURNED MANY THINGS. THIS IS THE FIRST THAT SMELLED NICE. | THE CHICKEN IS READY. I WAITED FOR IT. I DID NOT USED TO WAIT.
+sz.grow: YOU MADE IT LARGER. FOR ME. I TOOK A WHOLE WORLD ONCE, AND IT WAS NOT AS NICE AS THIS. | I CAN STAND UP STRAIGHT. I DID NOT LIKE TO MENTION IT.
+sz.shrink: IT IS SMALLER. I WILL TAKE UP LESS OF IT. | THE WALLS ARE NEAR. I AM BEING CAREFUL OF THEM.
+@glitch
+sz.grow: "R00M.S1Z3 1NCR34S3D. L04D1NG M0R3 FL00R." | "M4P 3XP4NS10N P4CK 1NST4LL3D. FR33 DLC!"
+sz.shrink: "R00M.Z1P" | "C0MPR3SS10N C0MPL3T3. N0 D4T4 L0ST. PR0B4BLY."
+@gdoodle
+sz.grow: (a GRAND room, at last, for a GRAND goose. She's strutting it. The long way.) | (honk. HONK. It echoes. She'll be doing that all night.)
+sz.shrink: (she's measured it in wingspans. It's come up short. You're getting the look.) | (it's a jewelry box now. She's settled in the middle of it, like jewelry.)
+@gem
+sz.grow: :O (it's drawn an arrow, and it goes on, and on, and ON) | \o/ (it's coloring in the new bit already)
+sz.shrink: (it's drawn itself with its arms out, touching both walls) :D | >.< (squish) ...:3
+@keeper
+sc.cook: A stew's a kind of weaving, dear. You just can't see the threads. | Hands off till it's cooled. That goes for sovereigns as well.
+sz.grow: You've let the seams out! There's room for everybody at the table now. | A bigger room wants a bigger rug, dear. I'd better start.
+sz.shrink: It's been taken in a little. That's all right. It fits closer. | Snug, dear. You can pass the scissors without getting up.

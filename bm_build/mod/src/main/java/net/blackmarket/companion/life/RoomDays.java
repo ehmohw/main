@@ -58,12 +58,20 @@ final class RoomDays {
 	/** (text: that very line, not one of its own of that kind) */
 	static void owe(ServerPlayer p, net.minecraft.world.entity.TamableAnimal f, String key, String what, String mood, String text) {
 		OWED.removeIf(o -> o.f == f);
-		Owed o = new Owed(); o.text = text; o.p = p; o.f = f; o.key = key; o.what = what; o.mood = mood; o.until = Life.now + 300;
-		if (!said(o)) OWED.add(o);
+		Owed o = new Owed(); o.text = text; o.p = p; o.f = f; o.key = key; o.what = what; o.mood = mood; o.until = Life.now + (text == null ? 300 : 500);
+		boolean now = said(o);
+		if (text != null && Boolean.getBoolean("bmcompanion.debug")) net.blackmarket.companion.BMCompanion.LOG.info("OWE {} said {}: {}", key, now, text);
+		if (!now) OWED.add(o);
 	}
-	private static boolean said(Owed o) { return Words.say(o.p, o.f, o.text != null ? o.text : Dangers.word(o.key, o.what), Chatter.Kind.ANSWER, o.mood, ""); }
+	/** (a prank's own line goes to the front of the queue, but never in place of another that's waiting there: the gloat pushed the yelp out) */
+	private static boolean said(Owed o) { return (o.text == null || Chatter.clear(o.p)) && Words.say(o.p, o.f, o.text != null ? o.text : Dangers.word(o.key, o.what), Chatter.Kind.ANSWER, o.mood, ""); }
+	/** somebody's still waiting to get a word in */
+	static boolean owing(ServerPlayer p) { for (Owed o : OWED) if (o.p == p) return true; return false; }
 	/** (Rooms.tick, each second) */
-	static void owed() { OWED.removeIf(o -> Life.now > o.until || !o.f.isAlive() || o.f.isRemoved() || o.p.isRemoved() || said(o)); }
+	static void owed() {
+		if (Boolean.getBoolean("bmcompanion.debug")) for (Owed o : OWED) if (o.text != null) net.blackmarket.companion.BMCompanion.LOG.info("OWED {} left {} clear {} still {}: {}", o.key, o.until - Life.now, Chatter.clear(o.p), Chatter.still(o.p), o.text);
+		OWED.removeIf(o -> Life.now > o.until || !o.f.isAlive() || o.f.isRemoved() || o.p.isRemoved() || said(o));
+	}
 
 	/** (Rooms.wake) the owner: "Waking them in general will result in a comment" */
 	static void woken(ServerPlayer p, net.minecraft.world.entity.TamableAnimal f, String key) { WOKEN.put(f.getUUID(), Life.now); owe(p, f, key, "hm.wake", "sleepy"); }
@@ -167,6 +175,7 @@ final class RoomDays {
 	static boolean enter(ServerLevel lv, Live l, Life.S st, ServerPlayer p) {
 		Here h = HERE.get(p.getUUID() + "|" + l.id);
 		if (h == null || !h.in || h.asked || !h.home || Life.now - h.since > 60) return false;
+		if (Quiet.on(l)) { h.asked = Quiet.welcome(l, st, p); return h.asked; }                   // (the owner: "nor do followers get upset if the player visits when they're on DND")
 		h.asked = true;
 		Knock k = KNOCKS.get(p.getUUID());
 		boolean knocked = k != null && k.room.equals(l.id) && Life.now - k.at < 800;

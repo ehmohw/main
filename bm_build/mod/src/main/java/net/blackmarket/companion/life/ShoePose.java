@@ -92,13 +92,45 @@ public final class ShoePose {
 		float waist = r.waist() * r.k() - drop, dab = 0.022f * (float) Math.sin(clock * 0.5), up = 0.012f * (float) Math.sin(clock * 0.9);
 		Vector3f right = new Vector3f(-0.30f, Math.max(0.10f, 0.80f - drop), 0.14f), left = new Vector3f(right).mul(-1, 1, 1);
 		for (int i = 0; i < 2; i++) {
-			right.lerp(new Vector3f(p.foot[i]).add(-0.05f + dab, 0.15f + up, -0.02f), on[i]);              // (the brush, dabbing)
-			left.lerp(new Vector3f(p.foot[i]).add(0.04f, 0.0f, -0.10f), on[i]);                           // (and the other hand, keeping it still)
+			right.lerp(toe(r, p, i, t).add(-0.03f + dab * 0.4f, 0.11f + up, -0.15f), on[i]);              // (her nails face her, with her foot up: the brush comes at them from this side)
+			left.lerp(new Vector3f(p.hip[i]).lerp(p.foot[i], 0.86f).add(i == 0 ? 0.02f : 0.06f, 0.05f, -0.03f), on[i]);      // (and the other hand at her ankle, keeping it still)
 		}
 		right.lerp(new Vector3f(-0.38f, 0.04f, -0.30f), show); left.lerp(new Vector3f(0.38f, 0.04f, -0.30f), show);
 		arm(p, r, 0, right, body, waist); arm(p, r, 1, left, body, waist);
 		p.to.put("head", new Quaternionf().rotateY(turn * D).rotateZ(9 * show * (float) Math.sin(clock * 0.09) * D).rotateX((lean * 0.6f + 16 * both + 24 * show) * D));
 		return p;
+	}
+
+	/** sat down with its legs out, and a little lotion for its heels: one foot drawn up, and then the other */
+	static Pose cream(Rig r, float t, float clock) {
+		Pose p = new Pose(); float down = down(r), drop = key(t, 0, 0, 12, down);
+		float[] on = { key(t, 40, 0, 52, 1, 132, 1, 142, 0), key(t, 144, 0, 156, 1, 236, 1, 246, 0) }; float both = on[0] + on[1], lean = 25 * both + key(t, 0, 0, 8, 6), rub = (float) Math.sin(clock * 0.2);
+		p.shift.set(0, -drop, 0); p.fold = drop / down;
+		Quaternionf body = new Quaternionf().rotateX(lean * D);
+		p.to.put("body", body); p.to.put("chest", body); p.to.put("skirt", new Quaternionf());
+		for (int i = 0; i < 2; i++) p.leg[i] = key(t, 0, 0, 12, -83) - 22 * on[i];
+		legs(p, r, drop, 0, 0);
+		float waist = r.waist() * r.k() - drop;
+		Vector3f right = new Vector3f(-0.06f, waist + 0.16f, 0.30f), left = new Vector3f(0.06f, waist + 0.22f, 0.30f);
+		for (int i = 0; i < 2; i++) { right.lerp(new Vector3f(p.foot[i]).add(-0.08f, 0.04f + 0.05f * rub, -0.02f), on[i]); left.lerp(new Vector3f(p.foot[i]).add(0.08f, 0.04f - 0.05f * rub, -0.02f), on[i]); }
+		arm(p, r, 0, right, body, waist); arm(p, r, 1, left, body, waist);
+		p.to.put("head", new Quaternionf().rotateX((lean * 0.6f + 14 * both + 6) * D));
+		return p;
+	}
+
+	/** the nail that's being done, t ticks in: from the big toe out, a stroke or two for each */
+	static Vector3f toe(Rig r, Pose p, int i, float t) {
+		float n = Math.max(0, Math.min(4.99f, (t - (i == 0 ? 24 : 76)) / 6.4f)), at = (float) Math.floor(n), in = i == 0 ? 1 : -1;
+		float x = in * (0.72f - 0.36f * at), z = 2.80f - 0.10f * at + 0.10f * (float) Math.sin(n * Math.PI * 4);
+		return new Vector3f(x * r.k(), 0.62f * r.k(), z * r.k()).rotate(p.to.get(i == 0 ? "legr" : "legl")).add(p.foot[i]);
+	}
+	/** the tip of the brush, and (into) which way it points: on the nail, or, between feet, ahead of the hand it's in */
+	public static Vector3f brush(Rig r, Pose p, float t, Vector3f way) {
+		float a = key(t, 14, 0, 24, 1, 56, 1, 64, 0), b = key(t, 66, 0, 76, 1, 108, 1, 116, 0);
+		Vector3f tip = new Vector3f(p.hand[0]).add(0.02f, -0.06f, 0.18f);
+		if (a > 0) tip.lerp(toe(r, p, 0, t), a); else if (b > 0) tip.lerp(toe(r, p, 1, t), b);
+		way.set(tip).sub(p.hand[0]); if (way.length() < 0.02f) way.set(0, -0.3f, 1); way.normalize();
+		return tip;
 	}
 
 	/** where a shoe is, t ticks in (n: 0 the first off, its right); null while it's on the foot */
@@ -148,6 +180,7 @@ public final class ShoePose {
 		Rig r = w.length < 5 ? null : of(key, w[4].equals("gown"));
 		if (r == null) return null;
 		if (w[1].equals("nails")) return nails(r, el, clock);
+		if (w[1].equals("cream")) return cream(r, el, clock);
 		if (w[1].equals("rest")) { Pose p = at(r, false, TIMES.end + 2 + el, clock); p.fold = smooth(el / 14); return p; }      // (nothing to take off: straight down)
 		Pose p = at(r, w[2].equals("shelf"), w[1].equals("on") ? Math.max(0, times(r).end - el * BACK) : el, clock);
 		return w[3].equals("l") ? SitPose.mirror(p) : p;

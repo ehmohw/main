@@ -116,7 +116,7 @@ final class News {
 			}
 		}
 		if (!now && !Life.chance(0.08)) return;
-		List<Life.S> all = Ties.about(p, 20); all.removeIf(s -> !Duo.able(s));
+		List<Life.S> all = Ties.about(p, 20); all.removeIf(s -> !Duo.able(s) || !Quiet.why(Duo.live(s)).isEmpty());
 		for (Life.S a : all) for (Life.S b : all) if (a != b && a.f.distanceTo(b.f) < 9 && !Ties.out(id, a.r.key, b.r.key) && between(id, a.r.key, b.r.key) != null && (Chatter.quiet(p) || p.distanceTo(a.f) > 16) && tell(p, a, b)) return;
 	}
 

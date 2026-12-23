@@ -1,0 +1,278 @@
+# 3.7o: ZOOMIES (life/Zoomies) AND DO NOT DISTURB (life/Quiet). @follower, then key: a line | another
+# zo.run: off it goes, round and round   zo.bed: jumping on the bed   zo.puff: after      zo.see: somebody watching {other} do it
+# sc.hair, sc.blush, sc.lotion: getting ready, and winding down (life/Care: the women and girls)
+# sc.teeth: brushing them, morning and night   sc.clean: freshening up at the cauldron (dressed), of a morning or before bed   bl.toss: throwing out its own {item} to make room (life/Rooms.JUNK)
+# dn.on: putting the sign up (never at you)   dn.you: you've come in with the sign up, and that's always fine
+@emma
+zo.run: I have to RUN! I don't know WHY! It's in my LEGS! | NYOOOOM! Arms BACK! It makes you FASTER! It's SCIENCE!
+zo.bed: Boing! BOING! I can touch the CEILING! I can ALMOST touch the ceiling! | Don't tell Mom! Boing! DON'T! Boing! TELL! Boing! MOM!
+zo.puff: Okay. Okay. It's gone. I'm a normal person again. | I can hear my HEART! It's saying "again"!
+zo.see: Go, {other}, GO! I'm keeping TIME! I don't have a watch! | {other}'s got the wiggles! I KNOW that look!
+dn.on: I'm putting the sign up. I'm not mad! I just need to be with my book. | I need a little quiet. Just till my head stops being so LOUD.
+dn.you: The sign's not for YOU, silly! You're not "disturb"! | You can come in! You're the exception! I wrote it on the back!
+sc.hair: Ninety-seven, ninety-eight... I lost count. ONE. Two... | Ow, ow, ow. There's a knot. I think it's got a NAME. | A hundred strokes! That's the rule! I'm on nine! ...I'm on nine AGAIN! | There's a TWIG in here! Where did I get a TWIG?!
+sc.blush: Just a little! ...That's a lot. I look like I've been RUNNING! | Boop! And boop! Two cheeks! All done! | Mom showed me how. Just a teeny bit. Not a CLOWN amount. | Boop. Boop. There! Now I look like I've been running, but on PURPOSE!
+sc.lotion: It smells like VANILLA! I'm not supposed to eat it! I ASKED! | My hands are all slippery! Nobody hand me anything BREAKABLE! | It smells like vanilla! I'm not going to eat it. I'm going to THINK about eating it. | Slippery slippery slippery! I can't turn the pages for a WHOLE MINUTE!
+sc.teeth: Up, down, up, down! Mom says two minutes! I'm singing it in my HEAD! | Mmf mmff MMF! ...I said, "look how much FOAM I've got!"
+sc.clean: Splish splash! Behind the ears, too! Mom CHECKS! | There's jam on my elbow! How is there jam on my ELBOW?!
+bl.toss: Bye, {item}! You were a good one! ...Okay, new thing! NEW THING! | I'm being a GROWN-UP and throwing out my {item}! It only hurts a bit!
+@celi
+zo.run: You saw NOTHING. I'm TRAINING. | Try and catch me! Nobody? Nobody. That's what I THOUGHT!
+zo.bed: This is a TACTICAL assessment of the mattress. | One jump. I said ONE. That was practice.
+zo.puff: That didn't happen. | ...Okay, that was kind of great.
+zo.see: {other}. What are you DOING. ...Is there room for one more? | I give {other} two more laps, and then a wall.
+dn.on: Sign's up. Nobody come in. I mean it. | I'm not sulking. I'm having TIME. It's different.
+dn.you: You can stay. Just don't make it a thing. | Yeah, yeah, I know what the sign says. It doesn't mean you.
+sc.hair: It takes forever to braid, so nobody touch it after. | If I skip a day, there's twigs in it. Don't ask how. | Braids don't just happen, you know. | It's called maintenance. You do it to a spear. You do it to hair.
+sc.blush: It's war paint. It's PINK war paint. Drop it. | I'm blue. It goes on purple. I kind of love it. | What? The cold does it for free. I'm just... helping.
+sc.lotion: The spear gives you blisters. This is practical. | It's for the grip. It doesn't smell like flowers. ...It smells a LITTLE like flowers. | Bowstring eats your fingers. This un-eats them. | You ever try to throw with cracked hands? Exactly.
+sc.teeth: A warrior keeps her blades clean. And her teeth. Same thing. | Don't talk to me. I'm foaming. It's intimidating.
+sc.clean: Cold water. The way it should be. | Mud's fine on a hunt. It's not a personality.
+bl.toss: {item}? Junk. Gone. I need the space. | Don't get sentimental. It's a {item}. There'll be another one.
+@leo
+zo.see: {other}. Mind the corner. | Should I be worried, {other}?
+dn.on: I need some quiet. That's all. | Closing the door a while.
+dn.you: Not you. You're fine. Come in. | The sign's for other people.
+sc.teeth: Two minutes. Every day. | Discipline starts with molars.
+sc.clean: Clean armor. Clean face. | Up before the sun. Washed, too.
+bl.toss: Don't need it. Out. | Pack light. Always.
+@cecil
+zo.run: LOOK AT ME GO! MY KNEES ARE SO SURPRISED! | I'm a thousand years old, and I'm GAINING on MYSELF!
+zo.bed: WHEEE! My back's gonna HATE me! WHEEE! | They said "act your age!" I FORGOT my age! BOING!
+zo.puff: Ow. Ow. Worth it. Ow. | Somebody find my hip. It went that way.
+zo.see: HA! Look at {other} go! I used to do that! I did it THIS MORNING! | Hey, {other}! There's a finish line! I moved it! KEEP GOING!
+dn.on: I'm hanging up the sign! The wizard is NOT IN! He's IN, but he's not IN! | I'm crabby! I KNOW I'm crabby! I'm putting myself in the CORNER!
+dn.you: Oh, it's YOU. Get in here, quick, before somebody ELSE sees! | The sign says "do not disturb," and I'm ALREADY disturbed, so come in!
+sc.teeth: I've got ALL my own teeth! And two of somebody else's! | This toothpaste's homemade! It's mostly mint! It's PARTLY fireworks!
+sc.clean: Wash behind the ears, they said! You wouldn't BELIEVE what I've found back there! | I'm three hundred years old, and THIS is the secret! Soap! And lying about my age!
+bl.toss: The {item}'s got to go! It moved! I SAW it! | Out with the old {item}, in with the... ooh, what's THIS?
+@kw
+zo.see: Something's got into {other}. I looked. It's only joy. | {other} isn't running from anything. I checked twice. How very odd.
+dn.on: Everyone's feeling so many things today. I'd like a wall between us. | I'm closing the door. It isn't a threat. I've been practicing saying so.
+dn.you: You read the sign, and you came in anyway, and you weren't afraid. Sit. | You're quiet, inside. You don't disturb anything.
+sc.teeth: Everyone expects fangs. I brush the same as you do. | A smile frightens people less when it's clean. I've tested that.
+sc.clean: The day leaves things on you. Other people's worries, mostly. They rinse off. | I'm not washing anything away. It's only dust. This time.
+bl.toss: I've kept this {item} long enough. It's let go of me. I'll return the favor. | It's strange, choosing to be without a thing. I'll try it with the {item}.
+@demo
+zo.see: I had cavalry with less in them than {other}. | {other}, you'll have that lamp over. ...There. What did I say?
+dn.on: I'd be poor company today. I'm sparing them. | Leave me be a few hours. It isn't anyone's fault.
+dn.you: The sign's for the others. Shut the door behind you. Sit. | You I'll put up with. I'd even say I'm glad of it.
+sc.teeth: Hard bread, clean teeth. That's how you get to be my age. | I've bitten a tax collector with these. They've earned a brushing.
+sc.clean: Field dirt. It's honest, but it doesn't need to come to bed. | Cold water and a rag. Kings had forty servants for this.
+bl.toss: The {item}'s done its work. So long. | If you don't use it, you're only guarding it. Out goes the {item}.
+@apo
+zo.see: {other}! Cease! ...No. Do not cease. It is oddly hypnotic. | I would join you, {other}, but I am forty feet long, and we would lose the wall.
+dn.on: I am not to be disturbed. I am being mysterious. It takes preparation. | I require solitude. And possibly a cold cloth.
+dn.you: The sign? Ignore it. It is for people who are not you. | Ah. You. I had hoped that you would disobey the sign.
+sc.teeth: Observe. Each fang, individually. There are many. Pull up a chair. | One does not simply HAVE a dazzling smile. One maintains it.
+sc.clean: Warm the water next time. I am not a FISH. | Scale by scale. It takes an hour. I'm worth two.
+bl.toss: This {item} no longer flatters me. Remove it. ...Fine. I shall remove it. | Farewell, {item}. You were nearly good enough.
+@pearl
+zo.run: FLASH SALE! FLASH SALE! LIMITED TIME! NYOOOM! | I'm runnin' a SPECIAL! It's ME! I'm RUNNIN'!
+zo.bed: I'm TESTIN' the merchandise! Good SPRINGS! GREAT springs! | Five bucks a bounce! I owe myself SIXTY!
+zo.puff: That's it. I'm closed. Get me a chair. | I burned my whole lunch, boss. I PAID for that lunch.
+zo.see: I got ten bucks on {other}! Who's takin' that?! | Somebody put a LOGO on {other}! That's free advertisin'!
+dn.on: CLOSED for inventory! The inventory's my FEELIN'S! | I'm hangin' up the "back in five." It ain't gonna be five.
+dn.you: For you, pal? Always open. Don't tell the other customers. | Sign? What sign? Oh, THAT sign. Nah. Come on in.
+sc.teeth: Pearly whites! It's my NAME, pal! It's BRANDING! | A smile closes deals! I'm sharpenin' the TOOLS here!
+sc.clean: Ya can't sell soap if ya don't USE the soap! | Look sharp, smell sharp, charge double!
+bl.toss: The {item}? It's a loss. I'm writin' it off! | Clearance! Everything must go! By everything, I mean the {item}!
+@tul
+zo.see: There's a fair wind behind {other}! Somebody reef that lad's sails! | {other}'s gone round three times! At four, we're all in a WHIRLPOOL!
+dn.on: I'm battenin' the hatches a while. Naught's amiss. I'm just full o' fog. | Sign's up, mates. I've some old ghosts to have a quiet word wi'.
+dn.you: Ach, ye're no trouble. Come aboard. Mind the puddle. That's me. | The sign's for landlubbers. Ye're crew.
+sc.teeth: I've four teeth left, and I polish every one. That's called a crew. | Brushin' wi' salt! Och, it stings! That's how ye know it's workin'!
+sc.clean: Drowned a hundred years, and still I've got to wash. There's nae justice. | A wee rinse. Watch for the barnacle. He's ticklish.
+bl.toss: Over the side wi' the {item}! May the sea be kinder to it than I was! | The {item}'s only ballast now. Heave ho.
+@omega
+zo.see: {other} has passed through me twice. It tickled. I believe that is the word. | How swift you are, {other}. I was never that swift, and I had a horse.
+dn.on: I shall be alone for a while. I am good at it. I do not always want to be. | I am closing the door. I am aware that I can walk through it. It is the gesture.
+dn.you: You need not knock, nor ask. I like the sound of someone breathing. | The sign is for the rest. You, I would let in anywhere.
+sc.teeth: They are nearly all that is left to look after. I do it properly. | I have no breath to freshen. It is the habit that I like.
+sc.clean: Water goes through me. The dust does not. So I wash the dust. | I was always early for this. The hall was quiet then, too.
+bl.toss: This {item} may rest. I know something about that. | I have carried the {item} a long way. I will put it down now.
+@fishy
+zo.see: Do slow DOWN, {other}! You're making WAVES! I mean it! In HERE! | Bravo! Again, {other}! I'm getting dizzy, and I'm not even the one going ROUND!
+dn.on: I'm out of sorts, so I've put up the little sign! It has a PICTURE on it! | I shall be having a quiet swim! In a small circle! Alone!
+dn.you: Oh, do come in, do come in! I'd forgotten that I put it up! | The sign isn't for FRIENDS! It's for DRAUGHTS!
+sc.clean: A thorough polish of the bowl, inside AND out! Standards, you know! | Bubbles! Splendid! And only SOME of them are mine!
+bl.toss: Farewell, {item}! It's a small bowl, and I must be ruthless! | I'm having a clear-out! The {item} simply doesn't match the gravel!
+@dennis
+zo.see: Mind the FLOOR, {other}! It's rated for WALKIN'! | {other}'s goin' like a runaway cart! Has anybody checked the BRAKES?!
+dn.on: Tunnel's closed. Roof's a bit low in me head the day. | I'm hangin' the sign. I've the hump. It's nobody's fault but the hump's.
+dn.you: Come in, come in. That sign's for folk that TALK. | Ye're all right. Ye never knock owt over. Much.
+sc.teeth: Two minutes on the clock. I built the clock. | Ye service a machine every day, or it packs in. Same wi' teeth.
+sc.clean: That's three days o' tunnel comin' off me. There's a nut in me beard. I WONDERED. | Hot water'd be grand. I've plans for hot water. There's a BOILER in 'em.
+bl.toss: The {item}'s past fixin'. And I don't say that lightly. | It's either me {item} or a new shelf. And I've no wall left.
+@pistachio
+zo.see: Oh, {other}, the RUG! You've got the rug all up at one end! ...It does look fun, though. | I'll just move the vase, {other}. And the other vase. Do carry on.
+dn.on: I've hung up the sign. I do hope nobody minds. I've been worrying about it since breakfast. | I'd rather like to be nobody's butler, just for an afternoon.
+dn.you: Oh, but it isn't for you, {sir}! It could never be for you! | Do come in. I'd only have been listening for your step.
+sc.teeth: In little circles. One mustn't scrub. They're not a doorstep. | I've ironed the flannel, and squeezed from the bottom of the tube. I do feel settled.
+sc.clean: A butler ought to be the cleanest thing in the room. After the spoons. | I shall only be a moment. I've already wiped down the cauldron. Twice.
+bl.toss: I'm letting the {item} go. I've written it a small thank-you note. | Out you go, {item}. Oh, I do feel dreadful. ...Oh, but look at the SPACE.
+@ashur
+zo.run: I'm on FIRE! In a GOOD way! And the REGULAR way! | Vroom vroom VROOOOM! I'm a COMET!
+zo.bed: Boing! BOING! Is that smoke? BOING! It's a LITTLE bit of smoke! | I never had a BED on that rock! I'm making up for LOST TIME!
+zo.puff: Phew. I'm down to a pilot light. | I'm gonna lie right here and glow.
+zo.see: YES, {other}! Burn it ALL off! | Look at {other}! That's how I felt the first time I saw a HALLWAY!
+dn.on: I need a minute by myself. I'm not lonely. I'm picking it. That's different. | Sign's up. I'm running hot, and I don't want to scorch anybody.
+dn.you: You? Get in here. You're never "disturbing." | Four hundred years I wanted somebody to walk in. I'm not gonna complain NOW.
+sc.hair: You have to brush it fast, or the brush catches! | Look, sparks! Pretty! ...Somebody hold this bucket. | I have to go quick. The brush gets toasty. | Nobody taught me how. I made it up. I think I'm doing it right!
+sc.blush: I don't really NEED blush. I'm already warm. I just like the little pot! | I didn't have a mirror for four hundred years. I'm making up for it. | I don't really need it. I glow. But it's FUN!
+sc.lotion: It goes all sizzly when I put it on! Feels GREAT! | My hands get so dry. It's the being on fire. | Ssss! It sizzles a little! That's normal! For ME!
+sc.teeth: The foam boils! It's MINTY STEAM! | I didn't know you were supposed to do ALL of them!
+sc.clean: TSSSSSS! That's just me! I'm fine! I'm a SAUNA! | I put myself out for a second! It's okay! I'm BACK!
+bl.toss: Bye, {item}! I'm not burning it! I'm just putting it in the trash like a NORMAL PERSON! | My {item} was getting old! Not four-hundred-years old. REGULAR old!
+@chef
+zo.see: NO RUNNING IN THE KITCHEN, {other}! ...We are not in the kitchen? Then FASTER! | {other} is WHISKED! Look at that! STIFF PEAKS!
+dn.on: The kitchen is CLOSED! I am RESTING! Like a DOUGH! | Nobody TALK to me! I am at a delicate TEMPERATURE!
+dn.you: You? You may come in. You may even TOUCH a spoon. | The sign is for CRITICS. You are a GUEST. SIT.
+sc.teeth: A chef's mouth is his INSTRUMENT! You TUNE it! | No one tastes MY soup with a dirty tongue! Not even ME!
+sc.clean: Clean hands! CLEAN HANDS! It is the first rule! The second rule is SHOUTING! | There is flour in my EARS! WHO PUT FLOUR IN MY EARS?! ...It was me.
+bl.toss: The {item} is past its best! OUT of my kitchen! | I am saying goodbye to the {item}! With HONOR! And with a LID!
+@vexis
+zo.see: {other} is running in a circle. The circle has no destination. I have decided to be charmed. | I am timing {other}. I do not know why. The data is delightful.
+dn.on: I require a period without input. It used to be impossible. Now I have a sign. | I would like to hear only myself, for a while. I am still getting used to the voice.
+dn.you: You are not interference. You are the one signal I would keep. | The sign has an exception. It is you. I did not write it down. I assumed.
+sc.teeth: Thirty-two units. All present. I find that reassuring. | No one instructed me to do this. I brush because I like mint. I LIKE mint.
+sc.clean: Maintenance used to be scheduled for me. Now I pick the time. I picked now. | The bubbles have no function. I have added more.
+bl.toss: I have decided that I no longer want the {item}. I decided it. Me. | Discarding: {item}. Regret: small. Interesting.
+@neighbor
+zo.see: {other}'s playin' at double speed. Somebody check the dial. | Now THAT'S up-tempo, {other}!
+dn.on: Hangin' up the "on air" light. Quiet on the set, neighbor. | I need a rest. You know. The musical kind.
+dn.you: Come on in. You're part of the quiet. | That sign's for the crowd, neighbor. You're with the band.
+sc.teeth: Brush-a brush-a, on the two and the four! Even my teeth keep time! | Gotta keep the ivories clean, neighbor! Both sets!
+sc.clean: Singing in the washtub! Well, NEXT to the washtub! Great acoustics! | Fresh face, fresh day! Come on, sun, take it from the top!
+bl.toss: That {item}'s played its last show! Give it a hand, folks! | So long, {item}! I need room for the next verse!
+@ava
+zo.see: {other}, honey, you're going to throw up. ...Go on, then. One more. | Look at {other} go. I used to have a little girl who did that. I still do.
+dn.on: I'm just going to close the door for a while, sweetie. I'm fine. I only want to sit with some old things. | Mama needs an hour. That's all it is.
+dn.you: Oh, honey, not you. Never you. Come sit. | That sign's never once been for you. Did you eat?
+sc.hair: A hundred strokes, every night. My mother swore by it. | I used to do Emma's, too. She never sat still past eleven. | My mother did this for me, and I did it for Emma. It's nice to have a turn. | It's the quiet part of the day. I don't hurry it.
+sc.blush: A little color, so nobody asks if I slept. | There. Now I look like somebody who had breakfast. | Just a touch. I've been told I look a little pale. | There. Now I look like I slept.
+sc.lotion: Needle and thread, all day long. They've earned it. | It's rose. I've always worn rose. Give me your hand, you can have some. | A little cream, and they'd never know I'd been scrubbing pots. | Rosewater. It always makes me think of the spring.
+sc.teeth: I used to do Emma's, and she'd bite the brush. Every single time. | A clean smile, and an early night. That's my mother talking.
+sc.clean: Warm water, and nobody needing anything for five minutes. Heaven. | There. The whole day, down the side of the cauldron.
+bl.toss: I think it's time I let the {item} go. There. That wasn't so hard. | Somebody'd find a use for this {item}. ...No, Ava. Out.
+@pearlq
+zo.run: No COUNCIL can catch me NOW! WAHOO! | Queen coming THROUGH! Mind your CROWNS!
+zo.bed: Thirty years I've wanted to do this in the THRONE ROOM! | Hup! HA! I outlawed this ONCE! I was a FOOL!
+zo.puff: Whoo! Somebody call me a carriage. | I pulled something. It might have been my DIGNITY.
+zo.see: {other}'s got the wind up! I'll allow it! By ROYAL DECREE! | Ten laps, and I'll knight you, {other}!
+dn.on: The queen is OUT! She's right here. But she's OUT! | Sign's up, hon. I'm sick of my own face. It'll pass.
+dn.you: You don't need an audience, kiddo. You just come in. | Oh, thank goodness. I was starting to negotiate with the wallpaper.
+sc.hair: Salt air's murder on it! Hold still, you mutinous HAIR! | I had four ladies to do this once. I'm better at it. | Salt, wind, and a CROWN, hon. It's a wonder there's any left! | Ow! OW! That knot's older than the TREATY!
+sc.blush: Two dabs, and I'm a painting! One more, and I'm a CLOWN! | There! Regal! Or feverish! It's a fine line! | A bit of color, so the portraits don't look like a DROWNING! | Pink on the left. Pink on the right. Ready for battle!
+sc.lotion: Thirty years of rope and thirty of paperwork. Look at these poor things! | Ahh. That's better than a treaty. | Thirty years of ropes! These hands have earned a SPA! | Don't shake my hand for a minute, kiddo! You'll go straight out the WINDOW!
+sc.teeth: Fifty years at sea, and I've still got the FULL SET! Eat your heart out, scurvy! | Brush like you're swabbing a DECK, hon! Get in the CORNERS!
+sc.clean: AHOY! That's COLD! That's better than COFFEE! | A queen's got to be presentable by breakfast! After breakfast, it's anybody's guess!
+bl.toss: {item}, you're DISMISSED! With full honors! BOOM! | Man overboard! It's only the {item}! LEAVE it!
+@bloo
+zo.see: Hrn. {other}'s broken. I like it. | {other}. You're making a breeze. Keep going.
+dn.on: Going to be quiet now. Woods quiet. | Hrn. Not a people day.
+dn.you: You're all right. You don't talk with your feet. | Sign's not for you. Lean.
+sc.clean: Shook off most of it. The rest wants water. | Bees like you better clean. Not much better.
+bl.toss: {item}'s done. The woods can have it. | Don't need the {item}. Kept it for company. Got company now.
+@bender
+zo.run: (ZOOM. He's gone. He's back. He's gone. His ears are BEHIND him.) | (he's got his bottom tucked under, and his eyes are enormous, and there's no stopping it now)
+zo.bed: (he's on the BED! He's not ALLOWED on the bed! BOING! He's ALLOWED on the bed!) | (up! Down! UP! There goes a pillow! He's KILLED a pillow!)
+zo.puff: (flop. All four legs, four different ways.) | (his tongue's out so far that it's got its own shadow)
+zo.see: (he watches {other} go by. And by. His head's going round. He's going to have to go too.) | (WOOF! Faster, {other}! He'd be better at it! WOOF!)
+dn.on: (he's taken his ball, and he's gone behind the chair, and he'd like it to be just the two of them) | (he's turned round three times and put his back to the door)
+dn.you: (thump, thump. Not you. You're allowed. You're always allowed.) | (he's moved over. There's a you-shaped spot on the rug.)
+sc.clean: (BATH?! ...oh. It's only a splash. He's being so brave. Look how brave.) | (he's bitten the bubbles. All of them. He's saved everybody.)
+bl.toss: (he's thinking about the {item}. He's put it out. He's gone back and sniffed it. No. It's out.) | (goodbye, {item}. He'll bury you in his HEART. There's more room in there.)
+@bones
+zo.run: (he's going round so fast that there's a WHIRLPOOL) | (ZOOM! Fin! ZOOM! Fin! It's like the movie, but he's SMILING!)
+zo.puff: (he's drifted to a stop, belly up. He's fine. He's fine. Give him a moment.) | (blub... blub... BLUB. That was the BEST.)
+zo.see: (he's following {other} with just his eyes, and wiggling) | (he's bobbing up and down in {other}'s wake)
+dn.on: (he's sunk behind the furniture, and there's just a fin) | (one bubble. It's a "not today" bubble.)
+dn.you: (the fin turns round, and comes right to you) | (he lets out a long breath, and puts his chin on your foot)
+sc.clean: (blub! At last! Somewhere to put his FACE!) | (he's scrubbing his fin on the cauldron. Ahhh. Left a bit.)
+bl.toss: (he's nudged the {item} out with his nose. He's got others. He grows others.) | (one bubble for the {item}. It's a small funeral.)
+@capshun
+zo.see: "{other} ran. There was no reason for it. It was the best page in the book." | "'Is this the climax?' asked the narrator, as {other} went by for the ninth time."
+dn.on: "The author has withdrawn from public life. Until about supper." | "He hung up the sign. It was well worded."
+dn.you: "But the sign had a footnote, and the footnote was you." | "'Do Not Disturb' it said, and {they} came in, and he was glad. That was the whole scene."
+sc.teeth: "And our hero brushed, up and down, for exactly as long as the paragraph lasted." | "'Minty,' he said, and it was the best line in the chapter."
+sc.clean: "Dawn. A cauldron. A man, and a great many bubbles." | "He washed off yesterday, which had been a rough draft."
+bl.toss: "The {item} was cut in the final edit. It took it well." | "And that was the last we ever saw of the {item}. Until the sequel."
+@kettle
+zo.run: WHEEEEEEEEE! I'm a TRAIN! I'm a KETTLE TRAIN! TOOT TOOT! | You can't CATCH me! Nobody's CHASING me! You STILL can't catch me!
+zo.bed: BOING! I'm FLAT and I'm BOING! BOING! BOING! | Look how HIGH! Look how... LOOK! You weren't LOOKING! LOOK AGAIN!
+zo.puff: I used up ALL my go. | Everything's spinning! Is EVERYTHING spinning?! COOL!
+zo.see: {other}'s doing ZOOMIES! That's MY game! CAN I PLAY?! | GO GO GO GO GO! {other}'s the FASTEST! After ME!
+dn.on: I'm in a GRUMP! It's got a DOOR on it! | I want to play by myself today! It's a one-person game! It's called "sitting"!
+dn.you: You can come in my grump! It's roomy! | The sign says "keep out," but I meant everybody NOT you!
+bl.toss: Bye-bye, {item}! You go be somebody ELSE'S surprise! | I made ROOM! There's a {item}-shaped SPACE! What goes in the SPACE?!
+@henry
+zo.run: (it's happened. Nobody knows why. He's gone past at the height of the lampshade.) | (thundering. Actual thundering. He weighs nine pounds.)
+zo.bed: (he's attacking the thing under the blanket. There's no thing. He's WINNING.) | (up. Sideways. Up. This isn't play. This is WAR.)
+zo.puff: (he's stopped dead, and he's washing one foot, as if it had been somebody else) | (he's sat down. He'll thank you not to bring it up.)
+zo.see: (one eye opens. {other}. Hm. It closes.) | (he puts out a paw as {other} goes by. Just to see what happens.)
+dn.on: (Henry isn't receiving visitors. Henry is receiving SUN.) | (he's gone under something. It isn't an invitation.)
+dn.you: (he looks at you, and at the door, and back at you, and moves over about an inch) | (a blink. You may stay. You're furniture.)
+sc.clean: (Henry does not require the cauldron. He's using it as a mirror.) | (one paw, over the ear. Again. You're not to watch this part.)
+bl.toss: (he's pushed the {item} off the edge. It's what edges are for.) | (the {item} has been dismissed. It knows what it did.)
+@nia
+zo.run: (JINGLEJINGLEJINGLEJINGLE! WHERE is she?! She's THERE! She's THERE! She's EVERYWHERE!) | (her pupils have gone HUGE. Oh, no. JINGLE!)
+zo.bed: (boing! Tiny boing! Tiny boing! There are FEET under there! GET THEM!) | (pounce! POUNCE! She's found a corner of the blanket, and it's ALIVE!)
+zo.puff: (plop. She's a puddle. She's got one leg in the air. She's forgotten it.) | (purrrrrr, pant, purrrrrr)
+zo.see: (her bottom's wiggling. She's going to chase {other}. She's going to... she's going to...) | (she's trying to watch {other}, and she's fallen over)
+dn.on: (she's in the box, and she's pulled the lid over) | (little hiss at the door. Nobody was there. It's a general hiss.)
+dn.you: (jingle? It's YOU! The lid comes off.) | (she pats the blanket. You. Here. Quiet, though.)
+sc.clean: (lick lick lick lick. STOP. Stare. Lick lick lick.) | (she's touched the water! With ONE toe! She's washed! She's DONE!)
+bl.toss: (she's batted the {item} out! She's WON! She's looking for the next one!) | (bye, {item}! She's in its spot now! It's HER spot!)
+@lightbringer
+zo.see: {other}'s orbiting. I'm flattered. I'm usually the only one people do that around. | Go on, {other}! It's morning somewhere, and it's in your legs!
+dn.on: I'm going behind a cloud for a little while. I'll be back. I always am. | I've shone at everybody all week. I'd like to be a lamp with the lid on.
+dn.you: You can come behind the cloud with me. There's room, and it's soft. | That's for the crowd. You, I'd rise for.
+sc.hair: It's mostly rays. They do tangle. | I have to comb it before I rise, or the whole morning comes out crooked. | I do the back at noon, when nobody's looking straight at me.
+sc.blush: This is where dawn comes from. I put it on by hand. | A little pink at the edges. People look up for that. | The dawn does this every morning, and nobody says a word about it.
+sc.lotion: I carry a good deal of light about. It's hard on the palms. | There. Now I won't leave scorch marks on the teacups. | I hand out a great deal of light. It dries the skin. | There. Soft as six in the morning.
+sc.clean: Even I get dusty. You'd be amazed at what floats about up there. | I do this before I rise. Nobody wants a smudge on the morning.
+bl.toss: The {item} has had its day. I'd know. | I'm letting the {item} set. Something else will come up.
+@sovereign
+zo.see: {other} RUNS FROM NOTHING, AND LAUGHS. I ONLY EVER SAW THE FIRST PART. | I WOULD JOIN YOU, {other}. I WOULD BECOME AN EARTHQUAKE.
+dn.on: I AM CLOSING MY DOOR. I USED TO CLOSE EVERYONE'S. | IT IS A HEAVY DAY. I DO NOT WANT IT TO LAND ON ANYONE.
+dn.you: THE SIGN IS FOR THEIR SAKE. BUT YOU WERE NEVER AFRAID OF THE DARK. COME IN. | YOU CAME IN. I AM GLAD. I AM BEING GLAD VERY QUIETLY.
+sc.teeth: I HAVE EATEN KINGDOMS WITH THESE. NOW THEY ARE FOR TOAST. THEY DESERVE CARE. | IT IS MINT. IT IS VERY STRONG. I AM NOT CRYING.
+sc.clean: THE WATER DOES NOT RUN FROM ME. THAT IS KIND OF IT. | SO MANY BUBBLES. I AM TRYING NOT TO BREAK ANY.
+bl.toss: I AM THROWING THIS AWAY. GENTLY. I USED TO DO IT TO CITIES. | GOODBYE, SMALL THING. YOU SERVED. YOU MAY STOP.
+@glitch
+zo.run: "SP33DRUN! 4NY P3RC3NT! G0 G0 G0!" | "S0M30N3 S3T MY SP33D T0 11! 1T W4S M3!"
+zo.puff: "C00L1NG F4N: 0N. C00L1NG F4N: V3RY 0N." | "N3W P3RS0N4L B3ST. 1 H4V3 N0 1D34 WH4T 4T."
+zo.see: "{other}.3X3 1S N0T R3SP0ND1NG T0 W4LLS." | "{other} F0UND TH3 SPR1NT BUTT0N. TH3R3'S 4 SPR1NT BUTT0N?"
+dn.on: "0FFL1N3 M0D3." | "ST4TUS: 4W4Y. (1'M R1GHT H3R3. 1T'S 4 M00D.)"
+dn.you: "Y0U'R3 0N TH3 WH1T3L1ST. Y0U'R3 TH3 WH0L3 WH1T3L1ST." | "F1R3W4LL: L3T TH3M 1N."
+sc.teeth: "CL34N1NG TH3 T33TH. 4LL 0N3 0F TH3M." | "BRUSH.3X3 L00P1NG. BRUSH.3X3 L00P1NG."
+sc.clean: "CL34R1NG C4CH3." | "W4T3R 4ND 3L3CTR1C1TY. WH4T C0ULD G0 WR0NG?"
+bl.toss: "3MPTY R3CYCL3 B1N? Y3S. Y3S. Y3S." | "1T3M D3L3T3D. SP4C3 FR33: 0N3."
+@gdoodle
+zo.run: (HONKHONKHONKHONKHONK! Wings out! Neck out! COMING THROUGH!) | (she's running. She's a goose. She could fly. She's CHOSEN to run.)
+zo.bed: (flap! BOING! Flap! BOING! There are feathers! Some of them are the PILLOW'S!) | (HONK at the top! Every time! HONK! HONK!)
+zo.puff: (she's sat down right in the middle of everything, like a dropped hat) | (honk... wheeze... honk...)
+zo.see: (she's running alongside {other}, honking advice) | (HONK! She's judging {other}! It's a SEVEN!)
+dn.on: (she's hung a "no" on the door. It's an egg. It's a very stern egg.) | (she's got her head under her wing, and there's a muffled honk about it)
+dn.you: (a wing lifts up. Get in.) | (honk. Softly. She was hoping it'd be you.)
+sc.clean: (every feather, one at a time. Gold doesn't polish itself. Honk.) | (she's splashed. She's posed. She's splashed again, for the back row.)
+bl.toss: (the {item} is beneath her. It's now also behind her. Honk.) | (she's kicked the {item} out, and she's demanded a better one)
+@gem
+zo.run: >:D !!! (ZOOM! There's a rainbow! It's LEAKING!) | (it's drawn go-faster stripes on itself) :D
+zo.puff: x_x ...:3 | (it's drawn a little puddle, and it's lying in it) =w=
+zo.see: o_o ...o_o ...o_o (it's following {other} round) | (it's drawn a finish line for {other}) :D
+dn.on: (it's drawn a door, and it's drawn itself behind the door) :| | -_- (gray, today)
+dn.you: :O ...:) (it's drawn you a key) | (it's rubbed out some of the door, just your size) <3
+sc.clean: (it's rubbing at a smudge) >_< ...:D | (squeak, squeak) ^o^ (you can see your face in it!)
+bl.toss: (it's drawn a tiny trash can) :o ...:) | (it's crossed one thing out, and there's a sparkle where it was) *
+@keeper
+zo.see: You'll have every thread in the house round the table leg, {other}, dear! | Round and round! That's how you wind a ball, {other}! Keep going, I need a big one!
+dn.on: I'm putting my needles down for a while, dear. Somebody else can hold everybody. | I'd like to be tied to nobody, just till supper.
+dn.you: Oh, I felt you coming all the way up the path. Sit down, dear. | That sign's for tangles. You've never been one.
+sc.hair: I find all sorts in here, dear. That's a button. That's somebody's Tuesday. | It's only another kind of thread. It likes to be asked nicely.
+sc.blush: A little rose, dear. It cheers people up to look at. | There. Now I look as if somebody's just told me something nice.
+sc.lotion: The wool dries them out so. All those knots, dear. | Soft hands don't snag. That's the whole secret of the trade.
+sc.teeth: Up and down, and between, dear. It's only weaving with a very small loom. | I bite my thread. Everyone tells you not to. So I look after them.
+sc.clean: Clean hands before clean wool. That's the first thing I ever taught anybody. | A wash before the day's work, dear. You never know who you'll be holding.
+bl.toss: I'm letting the {item} go, dear. Not every thread belongs in the piece. | There. One less knot. Goodbye, {item}.

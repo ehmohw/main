@@ -33,7 +33,7 @@ final class Town {
 	private Town() {}
 
 	static final class Project { String a, b, what; int step; long day = -1; }
-	static final class House { List<News.Item> news = new ArrayList<>(); List<Project> projects = new ArrayList<>(); Map<String, Long> did = new HashMap<>(); long day = -1; }
+	static final class House { List<News.Item> news = new ArrayList<>(); List<Project> projects = new ArrayList<>(); Map<String, Long> did = new HashMap<>(); long day = -1; Map<String, Integer> habits = new HashMap<>(); long habitDay = -1, habitAt; }
 	private static final class Data { Map<String, House> houses = new HashMap<>(); }
 	private static Data data = new Data();
 	private static Path file; private static boolean dirty;
@@ -50,7 +50,7 @@ final class Town {
 		if (!dirty || file == null) return;
 		try { Files.createDirectories(file.getParent()); Files.writeString(file, GSON.toJson(data)); dirty = false; } catch (Exception e) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: the household didn't save: {}", e.toString()); }
 	}
-	static void stopping() { ASKED.clear(); News.stopping(); Duo.stopping(); Team.stopping(); March.stopping(); save(); }
+	static void stopping() { ASKED.clear(); News.stopping(); Habits.stopping(); Size.stopping(); Quiet.stopping(); Zoomies.stopping(); Lounge.stopping(); Care.stopping(); Duo.stopping(); Team.stopping(); March.stopping(); save(); }
 
 	// ------------------------------------------------------------------------------------------------ up with the lark, or not
 	private static final Set<String> LARKS = Set.of("leo", "dennis", "pistachio", "chef", "ava", "lightbringer", "vexis", "capshun", "bender", "gdoodle"), OWLS = Set.of("cecil", "pearlq", "celi", "kw", "nia", "neighbor", "glitch", "henry", "tul", "apo", "keeper", "demo");
@@ -83,18 +83,19 @@ final class Town {
 	/** (Rooms.callOn) they've been asked: it isn't one of the day's two visits, and there's room for more than one */
 	static boolean asking;
 
-	private static String last = "";
+	static String last = "";
 	/** it's having people round, or it's been asked somewhere */
 	static boolean expecting(Rooms.Live l) { for (Asked a : ASKED) if (a.host == l || a.who.contains(l)) return true; return false; }
 	/** (Rooms.live) there's somebody here for something, and it's about to start: nothing new now */
-	static boolean ready(Rooms.Live l) { for (Asked a : ASKED) if (a.here && (a.host == l || a.who.contains(l) && l.visiting == null && inside(l, a.host)) && (a.who.stream().allMatch(o -> inside(o, a.host)) || Life.now - a.since > 1300)) return true; return false; }
+	static boolean ready(Rooms.Live l) { for (Asked a : ASKED) if (a.here && (a.host == l || a.who.contains(l) && l.visiting == null && inside(l, a.host)) && (a.who.stream().anyMatch(o -> inside(o, a.host)))) return true; return false; }
 	/** one of these get-togethers of its own */
 	static boolean busy(String kind) { return Set.of("meal", "project", "bday").contains(kind); }
 	private static boolean idle(Rooms.Live l) { return l.host != null && l.host.isAlive() && l.scan != null && !l.scan.stands.isEmpty() && l.visiting == null && Life.STATES.get(l.host) instanceof Life.S st && Duo.able(st); }
 	/** it could come, once it's finished what it's at */
-	private static boolean could(Rooms.Live l) { return l.host != null && l.host.isAlive() && l.scan != null && !l.scan.stands.isEmpty() && l.visiting == null && !l.homing && !l.task.startsWith("ft:") && !Set.of("sleep", "dread", "dm:walk", "ac:stay", "ac:cook", "ac:floor").contains(l.task) && RoomLife.party(l) == null && Life.STATES.get(l.host) instanceof Life.S st && st.lying == 0 && Life.now >= st.rising && !l.host.entityTags().contains(Trance.TAG); }
+	private static boolean could(Rooms.Live l) { return l.host != null && l.host.isAlive() && l.scan != null && !l.scan.stands.isEmpty() && l.visiting == null && !l.homing && Quiet.why(l).isEmpty() && !(Life.STATES.get(l.host) instanceof Life.S z && Zoomies.in(z)) && !l.task.startsWith("ft:") && !Set.of("sleep", "dread", "dm:walk", "ac:stay", "ac:cook", "ac:floor").contains(l.task) && RoomLife.party(l) == null && Life.STATES.get(l.host) instanceof Life.S st && st.lying == 0 && Life.now >= st.rising && !l.host.entityTags().contains(Trance.TAG); }
 	private static boolean near(Rooms.Live a, Rooms.Live b) { return a.r.dim.equals(b.r.dim) && b.scan.stands.get(0).distSqr(a.host.blockPosition()) < 40 * 40; }
 	private static boolean ask(ServerLevel lv, Rooms.Live host, String kind, int most, Rooms.Live only, Project pr) {
+		if (Quiet.on(host)) return false;
 		for (Asked x : ASKED) if (x.host == host || only != null && x.who.contains(only)) return false;
 		UUID p = UUID.fromString(host.r.owner);
 		Asked a = new Asked(); a.host = host; a.kind = kind; a.star = host; a.pr = pr;
@@ -123,9 +124,9 @@ final class Town {
 			a.here = in > 0;
 			if (in == 0 || in < a.who.size() && t < 1400) continue;
 			boolean busy = false;                                                                 // (those who live there finish up)
-			for (Rooms.Live o : a.who) if (o.visiting == null && inside(o, a.host) && !o.task.isEmpty()) { if (o.task.startsWith("ac:") && could(o)) Rooms.stop(o); busy = true; }
+			for (Rooms.Live o : a.who) if (o.visiting == null && inside(o, a.host) && !o.task.isEmpty()) { if (t > 2400 && o.task.startsWith("ac:") && could(o)) Rooms.stop(o); busy = true; }
 			if (busy) continue;
-			if (Life.STATES.get(a.host.host) instanceof Life.S hs && !Duo.able(hs)) { if (a.host.task.startsWith("ac:") && !a.host.task.equals("ac:cook")) Rooms.stop(a.host); continue; }
+			if (Life.STATES.get(a.host.host) instanceof Life.S hs && !Duo.able(hs)) { if (t > 2400 && a.host.task.startsWith("ac:") && !a.host.task.equals("ac:cook")) Rooms.stop(a.host); continue; }      // (whatever they're at, they finish it)
 			if (RoomLife.meet(lv, a.host, a.kind, a.star, a.pr)) ASKED.remove(a);
 		}
 	}
@@ -133,14 +134,14 @@ final class Town {
 	// ------------------------------------------------------------------------------------------------ somebody's cooking
 	private static final Map<String, String> COOKS = Map.of("ava", "minecraft:pumpkin_pie", "chef", "minecraft:rabbit_stew", "celi", "minecraft:cooked_salmon");
 	static String dish(String key) { return COOKS.getOrDefault(key, "minecraft:bread"); }
-	private static BlockPos stove(ServerLevel lv, Rooms.Live l) {
+	static BlockPos stove(ServerLevel lv, Rooms.Live l) {
 		for (BlockPos c : l.scan.cells) for (Direction d : Direction.values()) { BlockPos b = c.relative(d); String id = BuiltInRegistries.BLOCK.getKey(lv.getBlockState(b).getBlock()).getPath(); if (id.equals("furnace") || id.equals("smoker") || id.endsWith("campfire")) return b; }
 		return null;
 	}
 	private static boolean cook(ServerLevel lv, Rooms.Live l) {
-		if (!COOKS.containsKey(l.r.key) || !idle(l) || !(Life.STATES.get(l.host) instanceof Life.S st)) return false;
+		if (!COOKS.containsKey(l.r.key) || !idle(l) || Quiet.on(l) || !(Life.STATES.get(l.host) instanceof Life.S st)) return false;
 		BlockPos b = stove(lv, l);
-		return b != null && RoomLife.cook(l, st, b);
+		return b != null && free(l, b) && RoomLife.cook(l, st, b);
 	}
 	// ---- and somebody has to do the dishes (the owner: "Followers can wash dishes at home if they have a cauldron full of water")
 	/** a cauldron in its room with water in it, up to the brim */
@@ -148,7 +149,14 @@ final class Town {
 		for (BlockPos c : l.scan.cells) for (Direction d : Direction.values()) { BlockPos b = c.relative(d); var s = lv.getBlockState(b); if (s.is(net.minecraft.world.level.block.Blocks.WATER_CAULDRON) && s.getValue(net.minecraft.world.level.block.LayeredCauldronBlock.LEVEL) == 3) return b; }
 		return null;
 	}
-	static boolean wash(ServerLevel lv, Rooms.Live l) { BlockPos b = idle(l) ? sink(lv, l) : null; return b != null && Life.STATES.get(l.host) instanceof Life.S st && RoomLife.wash(l, st, b); }
+	/** nobody else is at it (one at a time: two got in each other's way, and both gave it up) */
+	static boolean free(Rooms.Live l, BlockPos b) {
+		for (Rooms.Live o : Rooms.LIVE.values()) if (o != l && (o.task.equals("ac:wash") || o.task.equals("ac:care clean") || o.task.equals("ac:care cook") || o.task.equals("ac:cook")) && b.equals(o.at)) return false;
+		return true;
+	}
+	static boolean wash(ServerLevel lv, Rooms.Live l) {
+		BlockPos b = idle(l) ? sink(lv, l) : null;
+		return b != null && free(l, b) && Life.STATES.get(l.host) instanceof Life.S st && RoomLife.wash(l, st, b); }
 	/** (RoomLife) that's them all done, whoever's they were */
 	static void washed(Rooms.Live l) { for (Rooms.Live o : Rooms.LIVE.values()) if (o == l || o.host != null && o.scan != null && o.scan.cells.contains(l.host.blockPosition())) o.dishes = 0; }
 	/** (RoomLife.over) after a meal: not the cook, if there's anybody else who lives in here; and a guest stays to dry */
@@ -211,6 +219,7 @@ final class Town {
 	/** (the frame's page) */
 	static String page(Rooms.Live l) {
 		UUID p = UUID.fromString(l.r.owner); Project x = project(p, l.r.key); int d = birthday(l.r.key);
+		if (Quiet.page(l) != null) return Quiet.page(l) + (x == null ? "" : " Making a " + x.what + " with " + Ties.name(x.a.equals(l.r.key) ? x.b : x.a) + ".");
 		String s = d == 0 ? "It's their birthday today!" : d > 0 && d < 8 ? "Birthday in " + d + (d == 1 ? " day." : " days.") : "", o = Ties.cross(p, l.r.key), w = Ties.why(p, l.r.key);
 		if (x != null) s = (s + " Making a " + x.what + " with " + Ties.name(x.a.equals(l.r.key) ? x.b : x.a) + ".").trim();
 		if (o != null) s = (s + " Not speaking to " + Ties.name(o) + ".").trim();
@@ -304,12 +313,13 @@ final class Town {
 	private static boolean say(ServerPlayer p, Life.S st, String s, String face) { st.lookId = p.getId(); st.lookUntil = Life.now + 80; return s != null && Words.say(p, st.f, s, Chatter.Kind.IDLE, face, ""); }
 
 	// ------------------------------------------------------------------------------------------------ /bmcompanion town
-	static final List<String> THINGS = List.of("status", "wash", "fallout", "makeup", "cheer", "news", "hear", "cook", "project", "birthday", "eve", "gamenight", "tired", "buzz", "ask");
+	static final List<String> THINGS = List.of("status", "nails", "zoom", "bounce", "feetup", "tummy", "hair", "blush", "lotion", "cream", "teeth", "clean", "lift", "grill", "size", "trash", "quiet", "wash", "fallout", "makeup", "cheer", "news", "hear", "cook", "project", "birthday", "eve", "gamenight", "tired", "buzz", "ask");
 	static String now(ServerPlayer p, String what) {
 		UUID id = p.getUUID(); House h = of(id); ServerLevel lv = (ServerLevel) p.level(); long day = Ties.today();
 		List<Life.S> all = Ties.about(p, 16); all.removeIf(s -> !Hearts.known(s.r.key));
 		List<Rooms.Live> home = new ArrayList<>(); for (Life.S st : all) if (Duo.live(st) != null) home.add(Duo.live(st));
-		if (!what.equals("status")) for (Rooms.Live l : home) RoomLife.breakUp(l);
+		if (what.equals("zoom") || what.equals("bounce")) return what + ": " + Zoomies.now(p, what.equals("bounce") ? "bed" : "");
+		if (!what.equals("status") && !what.equals("quiet")) for (Rooms.Live l : home) RoomLife.breakUp(l);
 		if (!what.equals("status")) for (Rooms.Live l : home) if (!l.task.isEmpty() && !l.task.equals("sleep") && RoomLife.party(l) == null) Rooms.stop(l);      // (they put down whatever they're at)
 		Life.S a0 = all.isEmpty() ? null : all.get(0), b0 = null; double bd = 1e9;
 		for (Life.S x : all) for (Life.S z : all) if (x != z && x.f.distanceTo(z.f) < bd && (what.equals("fallout") || Duo.able(x) && Duo.able(z))) { bd = x.f.distanceTo(z.f); a0 = x; b0 = z; }
@@ -323,6 +333,13 @@ final class Town {
 			case "news" -> { if (a == null) yield false; h.news.removeIf(i -> i.kind.equals("boss") && i.x.equals("Warden")); News.add(id, "boss", "Warden", "", Set.of(a.r.key)); boolean y = false; for (Life.S z : all) if (!y && z != a) y = News.tell(p, a, z); yield y; }
 			case "hear" -> { News.stopping(); News.tick(p, true); yield true; }
 			case "cook" -> { boolean y = false; for (Rooms.Live l : home) y |= cook(lv, l); yield y; }
+			case "quiet" -> { for (Rooms.Live l : home) Quiet.put(l, "alone", 6000); yield !home.isEmpty(); }
+			case "feetup", "tummy" -> { boolean y = false; for (Life.S x : all) { Rooms.Live l = Duo.live(x); if (l != null) y |= RoomLife.lounge(lv, l, x, what.equals("tummy")); else if (Duo.able(x)) y |= Lounge.out(lv, x, p); } yield y; }
+			case "trash" -> { boolean y = false; for (Rooms.Live l : home) if (!y) y = Rooms.trash(lv, l); yield y; }
+			case "size" -> { boolean y = false; for (Rooms.Live l : home) y |= Size.now(lv, l); yield y; }
+			case "grill" -> { boolean y = false; for (Rooms.Live l : home) if (!y && Life.STATES.get(l.host) instanceof Life.S x && Duo.able(x) && Care.may(l, x, "cook")) y = RoomLife.care(l, x, "cook"); yield y; }
+			case "hair", "blush", "lotion", "cream", "teeth", "clean", "lift" -> { boolean y = false; for (Rooms.Live l : home) if (Life.STATES.get(l.host) instanceof Life.S x && Duo.able(x) && Care.may(l, x, what)) y |= RoomLife.care(l, x, what); yield y; }
+			case "nails" -> { boolean y = false; for (Rooms.Live l : home) y |= RoomShoes.soon(l); yield y; }   // [feet]
 			case "wash" -> { boolean y = false; for (Rooms.Live l : home) if (!y) y = wash(lv, l); yield y; }
 			case "project" -> { Project x = null; for (Rooms.Live l : home) if (project(id, l.r.key) != null) x = project(id, l.r.key); if (x == null) x = begin(id, home); if (x == null) yield false; Rooms.Live u = at(id, x.a), v = at(id, x.b); yield u != null && v != null && ask(lv, u, "project", 1, v, x); }
 			case "birthday" -> { boolean y = false; for (Rooms.Live l : home) if (!y) y = ask(lv, l, "bday", 5, null, null); if (!y && b != null) y = wish(p, a, b); yield y; }

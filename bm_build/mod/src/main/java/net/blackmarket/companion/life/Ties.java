@@ -71,7 +71,7 @@ final class Ties {
 		UUID p = UUID.fromString(l.r.owner);
 		String f = feels(p, l.r.key);
 		String[] can = f.equals("tired") ? new String[] { "loaf", "loaf", "tea" } : f.equals("buzz") ? new String[] { "dance", "dance", "snack", "fit" } : low(p, l.r.key) ? new String[] { "read", "tea", "loaf" } : null;
-		return can == null || !Life.chance(0.7) ? null : can[Rooms.rnd(can.length)];
+		return can == null || !Life.chance(0.7) ? null : Habits.pick(l, List.of(can), "ac:");
 	}
 
 	/** (Rooms.callOn) which of them it'll call on: a friend sooner than a stranger, a friend who's low soonest of all, and nobody it isn't speaking to */
@@ -80,7 +80,7 @@ final class Ties {
 		double all = 0; double[] w = new double[can.size()];
 		for (int i = 0; i < w.length; i++) {
 			String o = can.get(i).r.key;
-			if (out(p, l.r.key, o)) continue;
+			if (out(p, l.r.key, o) || !Habits.may(l, "visit[" + o + "]")) continue;                      // (nor the same one twice in a day)
 			all += w[i] = 20 + Math.min(300, Math.max(0, fond(p, l.r.key, o))) * (low(p, o) ? 2 : 1);
 		}
 		if (all <= 0) return null;

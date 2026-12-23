@@ -224,6 +224,8 @@ final class RoomShoes {
 		return true;
 	}
 
+	/** (/bmcompanion town nails) */
+	static boolean soon(Rooms.Live l) { if (l.host == null || !Barefoot.off(l.host)) return false; of(l).nextNails = 1; l.nextAct = 0; return true; }
 	/** (Rooms.live) true if it's off to see to its feet: shoes on the rack as soon as it's home; now and then its nails; and once in a while, shoes on again for a bit. In between it goes about barefoot */
 	static boolean live(ServerLevel lv, Rooms.Live l, Life.S st, ServerPlayer near) {
 		if (disabled() || !Barefoot.goes(l.r.key)) return false;

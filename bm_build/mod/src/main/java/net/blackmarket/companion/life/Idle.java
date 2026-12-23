@@ -29,7 +29,7 @@ final class Idle {
 	private Idle() {}
 
 	static final int STILL = 160, SLEEP_AFTER = Integer.getInteger("bmcompanion.sleepafter", 3600);            // (8 s: at ease. 3 minutes, at night: to bed)
-	record SeatSpot(Vec3 pos, String kind) {}
+	record SeatSpot(Vec3 pos, String kind, float yaw) {}
 
 	static void tick(ServerPlayer p, Life.P pp, List<Life.S> crew, boolean fight) {
 		ServerLevel level = (ServerLevel) p.level();
@@ -56,7 +56,9 @@ final class Idle {
 
 		for (Life.S st : crew) {
 			// the idle things stop when you move on (or when night sleep becomes unsafe / dawn arrives)
-			if (!idle && (st.act.equals("wander") || st.act.equals("seat") || st.act.equals("nap") || st.act.equals("bednap") || st.act.equals("sleep"))) { Life.end(st); continue; }
+			// (a step or two about the place isn't moving on: whatever it's at, it goes on with)
+			boolean gone = !idle && (fight || p.isSprinting() || st.f.distanceTo(p) > 7);
+			if (gone && (st.act.equals("wander") || st.act.equals("seat") || st.act.equals("nap")) || !idle && (st.act.equals("bednap") || st.act.equals("sleep"))) { Life.end(st); continue; }
 			if (st.act.equals("bednap") || st.act.equals("sleep")) {
 				boolean bed = st.act.equals("bednap");
 				BlockState bs = bed ? level.getBlockState(st.bedPos) : null;
@@ -82,7 +84,9 @@ final class Idle {
 			if (st.act.equals("seat") && st.arrived && st.stage == 0 && Cushions.sitter(level, st.f.position(), st.f) != null) { Life.end(st); continue; }   // (3.5u: someone sat there first)
 			if (st.act.equals("seat") && st.arrived && st.stage == 0) {
 				st.stage = 1;
+				if (st.edge) { st.f.setYRot(st.seatYaw); st.f.setYBodyRot(st.seatYaw); st.f.setYHeadRot(st.seatYaw); }      // (looking out over it)
 				Life.gesture(st.f, "sit", 6000, -1);
+				if (st.edge) st.satYaw = st.seatYaw;
 				if (Life.chance(0.5)) saySeat(st, false);
 			}
 			if (st.act.equals("sitwith") && st.cushion != null && st.stage >= 1 && st.f.getVehicle() != st.cushion) { Life.end(st); continue; }
@@ -95,7 +99,8 @@ final class Idle {
 			}
 			if (st.act.equals("sitwith") && st.arrived && st.stage == 0) st.stage = 1;
 			if (st.act.equals("sitwith") && p.position().distanceToSqr(pp.lastPos) > 0.01 && Life.now - pp.idleSince < 5) Life.end(st);
-			if (st.act.equals("campfire") && (!idle || fight)) { Life.end(st); continue; }
+			if (st.act.equals("lounge")) { Lounge.think(st, gone); continue; }
+			if (st.act.equals("campfire") && (gone || fight)) { Life.end(st); continue; }
 			if (st.act.equals("fish") && (!pp.wasFishing || fight)) { Life.end(st); continue; }
 			if (st.act.equals("shelter") && (!level.isRaining() || fight)) { Life.end(st); continue; }
 			if (st.act.equals("come") && st.arrived) { Life.end(st); Life.gesture(st.f, "hop", 12, p.getId()); }
@@ -113,28 +118,31 @@ final class Idle {
 				if (r < 0.05) turnIn(level, p, st, crew);               // (one after another, not all at once)
 				continue;                                               // (winding down: nothing else is started)
 			}
-			if ((r < 0.018 || onCushion && r < 0.08) && Cushions.sits(st)) {                 // a cushion, first
+			if ((r < 0.018 || onCushion && r < 0.08) && Cushions.sits(st) && (onCushion || Habits.may(st, "sit"))) {                 // a cushion, first
 				var cu = Cushions.free(level, p.position(), onCushion ? 8 : 6, crew);
-				if (cu != null) { Life.begin(st, "seat", onCushion ? 0 : 1200); st.cushion = cu; st.seatKind = "cushion"; Life.go(st, cu, 1.5, 0.7); continue; }   // (a cushion isn't walked into: it's mounted from beside it)
+				if (cu != null) { Habits.did(st, "sit"); Life.begin(st, "seat", onCushion ? 0 : 1200); st.cushion = cu; st.seatKind = "cushion"; Life.go(st, cu, 1.5, 0.7); continue; }   // (a cushion isn't walked into: it's mounted from beside it)
 			}
 			if (onCushion) continue;
 			if (r < 0.012) {                                                         // a wander
 				Vec3 to = near(level, p.position(), 2.5, 5);
-				if (to != null) { Life.begin(st, "wander", 200); Life.go(st, to, 0.8, 0.6); }
+				if (to != null && Habits.may(st, "wander")) { Habits.did(st, "wander"); Life.begin(st, "wander", 200); Life.go(st, to, 0.8, 0.6); }
 			} else if (r < 0.018 && !st.r.kind.equals("float") && !st.r.kind.equals("fish") && !st.r.kind.equals("serpent")) {   // a seat
 				SeatSpot spot = seat(level, p.blockPosition(), 6);
-				if (spot != null && !taken(crew, spot.pos()) && Cushions.sitter(level, spot.pos(), st.f) == null) {
-					Life.begin(st, "seat", 1200);
-					st.seatKind = spot.kind();
+				if (spot != null && !taken(crew, spot.pos()) && Cushions.sitter(level, spot.pos(), st.f) == null && Habits.may(st, "sit")) {
+					Habits.did(st, "sit"); Life.begin(st, "seat", 1200);
+					st.seatKind = spot.kind().equals("ledge") ? "ground" : spot.kind(); st.edge = !Float.isNaN(spot.yaw()); st.seatYaw = spot.yaw();
 					Life.go(st, spot.pos(), 0.5, 0.7);
 				}
-			} else if (r < 0.021 && st.r.naps() && Life.now - pp.idleSince > 1200 && sunny(level, st.f.blockPosition())) {   // a nap in the sun
+			} else if (r < 0.0225 && r >= 0.0205 && Habits.may(st, "lounge") && Lounge.out(level, st, p)) {   // on its back, its feet up; or its front, with a book
+				Habits.did(st, "lounge");
+			} else if (r < 0.021 && st.r.naps() && Life.now - pp.idleSince > 1200 && sunny(level, st.f.blockPosition()) && Habits.may(st, "nap")) {   // a nap in the sun
+				Habits.did(st, "nap");
 				Life.begin(st, "nap", 900);
 				st.stage = 1;
 				Life.say(st, "sun", null, false);
 				Life.lie(st, 2);
 			} else if (r < 0.0235 && st.r.j.has("moves")) {                            // 3.4e: one of its own idle moves (the Keeper's weaving, its wings)
-				move(st);
+				if (Habits.may(st, "moves")) { Habits.did(st, "moves"); move(st); }
 			}
 		}
 		// a thought aloud
@@ -470,11 +478,20 @@ final class Idle {
 			BlockState s = level.getBlockState(b);
 			boolean isSlab = s.getBlock() instanceof SlabBlock && s.getValue(SlabBlock.TYPE) == SlabType.BOTTOM;
 			boolean isStair = s.getBlock() instanceof StairBlock && s.getValue(StairBlock.HALF) == Half.BOTTOM;
-			if ((!isSlab && !isStair) || !level.getBlockState(b.above()).getCollisionShape(level, b.above()).isEmpty()) continue;
-			double d = b.distSqr(c);
+			// (or up on a block that stands by itself, with its legs over the side)
+			boolean isLedge = !isSlab && !isStair && b.getY() == c.getY() && s.isCollisionShapeFullBlock(level, b) && !s.hasBlockEntity() && s.isFaceSturdy(level, b, net.minecraft.core.Direction.UP);
+			if ((!isSlab && !isStair && !isLedge) || !level.getBlockState(b.above()).getCollisionShape(level, b.above()).isEmpty()) continue;
+			double d = b.distSqr(c) + (isLedge ? 12 : 0);
 			if (d < 4 || d > bd) continue;
+			net.minecraft.core.Direction out = null; double od = 1e9;                                 // (the side it'd face: open, and toward you if there's a choice)
+			for (net.minecraft.core.Direction q : net.minecraft.core.Direction.Plane.HORIZONTAL) {
+				if (isStair && q != s.getValue(StairBlock.FACING).getOpposite() || !level.getBlockState(b.relative(q)).getCollisionShape(level, b.relative(q)).isEmpty() || !level.getBlockState(b.relative(q).above()).getCollisionShape(level, b.relative(q).above()).isEmpty()) continue;
+				double w = b.relative(q).distSqr(c); if (w < od) { od = w; out = q; }
+			}
+			if (isLedge && (out == null || !level.getBlockState(b.above(2)).getCollisionShape(level, b.above(2)).isEmpty())) continue;
 			bd = d;
-			best = new SeatSpot(new Vec3(b.getX() + 0.5, b.getY() + 0.5, b.getZ() + 0.5), isSlab ? "slab" : "stair");
+			double f = out == null ? 0 : isStair ? 0.2 : 0.26;
+			best = new SeatSpot(new Vec3(b.getX() + 0.5 + (out == null ? 0 : out.getStepX() * f), b.getY() + (isLedge ? 1 : 0.5), b.getZ() + 0.5 + (out == null ? 0 : out.getStepZ() * f)), isSlab ? "slab" : isStair ? "stair" : "ledge", out == null ? Float.NaN : out.toYRot());
 		}
 		return best;
 	}
