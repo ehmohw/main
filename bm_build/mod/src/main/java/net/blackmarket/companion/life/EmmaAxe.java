@@ -56,7 +56,7 @@ final class EmmaAxe {
 		int lastSpark = -20000;
 		int lastDuoBond = -20000;
 		int axeUsedAt = -20000;
-		int heldTicks = 0;
+		int lastTwirl = -100000; boolean putAway = true; int heldTicks = 0;
 		// Active special scene
 		int sceneStep = -1;
 		int sceneNext = 0;
@@ -158,7 +158,22 @@ final class EmmaAxe {
 		if (!fight && holding && (recentlyFoughtWithAxe || firstDraw) && Life.now - as.lastScene >= 12000) {
 			beginScene(p, emma, as);
 		}
+		// (3.7h, the owner: "Emma no longer does her cute, excited twirl dance when you hold her axe in front of her": it was only in the scene, once a session, or once in ten minutes after a fight. Now, whenever you
+		//  bring it out near her: again after a minute, if you've put it away since)
+		if (!holding) as.putAway = true;
+		else if (!fight && as.sceneStep < 0 && as.putAway && as.heldTicks >= 24 && Life.now - as.lastTwirl > 1200 && !Life.busy(emma) && emma.lying == 0) {
+			as.putAway = false; as.lastTwirl = Life.now;
+			emma.lookId = p.getId(); emma.lookUntil = Life.now + 80;
+			Life.face(emma.f, emma.r, "happy", 80);
+			Life.gesture(emma.f, "dance_twirl", 56, p.getId());
+			Life.particles(emma.f, "minecraft:cherry_leaves", 14);
+			Life.at(emma.f, "playsound minecraft:block.amethyst_block.chime player @a[distance=..18] ~ ~ ~ 0.8 1.5");
+			Life.sayText(emma, Heard.pick("emma", TWIRL), Chatter.Kind.ANSWER);
+		}
 	}
+
+	private static final List<String> TWIRL = List.of("You've got MY axe! Do the spin! I'll do it too! Ready?", "It looks so SPARKLY on you! Twirl it! Like this!", "Ooh, ooh, hold it up! Higher! ...PERFECT!",
+		"We MATCH! We match we match we match!", "That's my favorite axe, with my favorite person on the end of it!", "Spin with me! Mind the sharp bit!", "Eee! Is it going to be a sparkly sort of day?");
 
 	static String forceScene(ServerPlayer p) {
 		Life.S emma = findEmma(Life.crew(p), p, 24);

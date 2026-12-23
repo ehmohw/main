@@ -118,7 +118,7 @@ final class HomeLife {
 			Life.gesture(f, "wave", 28, nearPlayer.getId());
 			Life.face(f, r, "happy", 60);
 			Life.particles(f, "minecraft:heart", 2);
-			Speech.say(f, r, welcomeLine(r), nearPlayer, Chatter.Kind.REACT);
+			Speech.say(f, r, java.util.Objects.requireNonNullElse(Dangers.word(r.key, "hm.back"), "Welcome home!"), nearPlayer, Chatter.Kind.ANSWER);              // (3.7h: three each, in their own words)
 			return;
 		}
 
@@ -213,41 +213,4 @@ final class HomeLife {
 		return null;
 	}
 
-	private static String welcomeLine(Roster.F r) {
-		return switch (r.key) {
-			case "emma" -> "Welcome back home! I kept the place nice and cozy for you!";
-			case "leo" -> "Base is secure. Welcome back.";
-			case "cecil" -> "Hey, you're back! Held the fort down — looked great doing it, too.";
-			case "celi" -> "Hey, look who finally came home! Need a breather?";
-			case "apo" -> "Ah, you return. Everything remains impeccably in order, naturally.";
-			case "chef" -> "Back just in time — I was just tidying up the kitchen!";
-			case "pearlq" -> "Welcome home, love. Do stay and rest a spell.";
-			case "tul" -> "Welcome back to port, mate! Smooth sailing while ye were out.";
-			case "pearl" -> "Welcome back, sweetheart! Nobody bought nothin'. I sold the doormat. ...I'll get ya another doormat.";
-			case "vexis" -> "You went out, and you came back. I kept a list of what I did. I looked out of the window. That is the list.";
-			case "fishy" -> "Oh, welcome home! Might I fetch you a cup of tea after your travels?";
-			case "omega" -> "You have returned. All is quiet here.";
-			case "pistachio" -> "Oh, welcome home! I kept the halls spotless for your return!";
-			case "ashur" -> "Back already? Hearth's warm — pull up a seat.";
-			case "ava" -> "Welcome home... it's always brighter when you walk back through the door.";
-			case "capshun" -> "*Welcome-home montage begins.* Good to have the protagonist back at base.";
-			case "kettle" -> "Ta-da!! Welcome home! Did you bring back shiny things?!";
-			case "demo" -> "Oh, look who survived. Base is still standing — you're welcome.";
-			case "dennis" -> "Welcome back! Vault's safe and sound — not a single coin out of place.";
-			case "neighbor" -> "Well hello there, neighbor! Always a bright note seeing you walk in!";
-			case "lightbringer" -> "Welcome home, friend. May these walls bring you rest.";
-			case "sovereign" -> "Welcome back to your hall. The watch held.";
-			case "keeper" -> "Home again — the threads always guide you back to the hearth.";
-			case "bloo" -> "Back. Good. Hrn.";
-			case "glitch" -> "\"H0M3_B4S3: W3LC0M3_B4CK!!\"";
-			case "gdoodle" -> "(waddles over flapping her golden wings with a happy HONK!)";
-			case "bender" -> "(trots up to greet you at the door, tail wagging hard!)";
-			case "bones" -> "(bumps your hand warmly with his snout and flaps a fin)";
-			case "henry" -> "(Henry trots up with a pleased mrrp)";
-			case "nia" -> "(Nia winds around your ankles purring, bell jingling)";
-			case "kw" -> "(gives a low, welcoming hum of static)";
-			case "gem" -> ":D";
-			default -> r.animal() ? "(greets you happily as you arrive home)" : "Welcome home! Good to see you back at base.";
-		};
-	}
 }

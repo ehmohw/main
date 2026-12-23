@@ -565,8 +565,10 @@ def generate(G):
         # (2.94w) fainted is not lost: while they're still recovering (their item's cooldown), the faint's own comeback brings them
         cdo = re.search(r'@s (bm\.[a-z0-9]+cd) matches 1\.\.', ' '.join(G.FUNCS[try_]))
         fn(f'p179/k/lost{i}', [f'scoreboard players reset @s bm.pwo{i}'] +
-           ([f'execute if score @s {cdo.group(1)} matches 1.. run return 0'] if cdo else []) + [f'tag @s add bm.pwk_{w}',
-                               tellraw('@s', PRE + [T(f'{cap(nm)} got lost', col), T(' - back at your side once you\'re on solid ground or in water.', 'gray')])])
+           ([f'execute if score @s {cdo.group(1)} matches 1.. run return 0'] if cdo else []) + [f'tag @s add bm.pwk_{w}'])
+        # (3.7h, the owner: "The 'got lost' message should only show up if keep up is off, with the 'back at your side' portion truncated": body/Keep runs this one for a player without it)
+        fn(f'p179/k/gone{i}', [f'scoreboard players reset @s bm.pwo{i}'] + ([f'execute if score @s {cdo.group(1)} matches 1.. run return 0'] if cdo else []) +
+           [tellraw('@s', PRE + [T(f'{cap(nm)} got lost.', col)])])
     assert kept >= len(PW) - 1, kept
     load[-1:-1] = [f'scoreboard objectives add {o} dummy' for o in objs_k]
     G.OBJECTIVES += objs_k

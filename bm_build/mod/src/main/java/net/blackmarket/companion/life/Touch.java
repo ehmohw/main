@@ -57,6 +57,17 @@ final class Touch {
 			Entity e = target instanceof Interaction i ? owner(i, p) : target;
 			return e instanceof TamableAnimal f && f.getOwner() == p && Trance.held(p, f) ? InteractionResult.SUCCESS : InteractionResult.PASS;
 		});
+		// (3.7h, the owner: "Right-clicking an unactive follower as they sleep on a bed in their room should wake them up": yours, and one that's out with you, the same)
+		UseEntityCallback.EVENT.register((player, level, hand, target, hit) -> {
+			if (level.isClientSide() || !(player instanceof ServerPlayer p)) return InteractionResult.PASS;
+			TamableAnimal f = target instanceof TamableAnimal t ? t : null; double bd = 9;
+			if (f == null || !(Life.STATES.get(f) instanceof Life.S z) || z.lying == 0) {
+				f = null;                                                                       // (its click box, or a part of the bed's own click)
+				if (target instanceof Interaction) for (Life.S o : Life.STATES.values()) if (o.lying != 0 && o.f.level() == level && o.f.distanceToSqr(target) < bd && o.f.isAlive()) { bd = o.f.distanceToSqr(target); f = o.f; }
+			}
+			if (f == null) return InteractionResult.PASS;
+			return hand == InteractionHand.MAIN_HAND && Rooms.wake(p, f) || hand != InteractionHand.MAIN_HAND ? InteractionResult.SUCCESS : InteractionResult.PASS;
+		});
 		UseEntityCallback.EVENT.register((player, level, hand, target, hit) -> {
 			if (level.isClientSide() || hand != InteractionHand.MAIN_HAND || player.isShiftKeyDown() || !(player instanceof ServerPlayer p) || !"pwheel".equals(ChaosGem.bmId(p.getMainHandItem()))) return InteractionResult.PASS;
 			Entity e = target instanceof Interaction i ? owner(i, p) : target;

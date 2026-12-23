@@ -5,6 +5,9 @@
 	"mixins": [
 		"TeleportToOwnerMixin",
 		"BlastMixin",
+		"ParticleHushMixin",
+		"BeaconAccess",
+		"ThrownMixin",
 		"ItemTargetAccess",
 		"VaultKeyMixin",
 		"StoreMixin",

@@ -42,7 +42,7 @@ public final class Keep {
 
 	static final class Unr { EntityType<?> type; String[] tags, nots; boolean pid; CommandFunction<CommandSourceStack> fn; }
 	static final class Kind { EntityType<?> type; String tag; int r; CommandFunction<CommandSourceStack> fn; }
-	static final class Slot { EntityType<?> type; String tag, obj; CommandFunction<CommandSourceStack> lost; }
+	static final class Slot { EntityType<?> type; String tag, obj; CommandFunction<CommandSourceStack> lost, gone; }
 	static final class Back { String tag, cd; int min; CommandFunction<CommandSourceStack> fn; }
 	static List<Unr> unr = List.of();
 	static List<Kind> salve = List.of(), blood = List.of();
@@ -82,7 +82,7 @@ public final class Keep {
 					}
 				for (JsonElement el : root.getAsJsonArray("wheel")) {
 					JsonObject o = el.getAsJsonObject(); Slot x = new Slot();
-					x.type = type(o); x.tag = o.get("tag").getAsString(); x.obj = o.get("obj").getAsString(); x.lost = need(s, o.get("lost").getAsString());
+					x.type = type(o); x.tag = o.get("tag").getAsString(); x.obj = o.get("obj").getAsString(); x.lost = need(s, o.get("lost").getAsString()); x.gone = need(s, o.get("lost").getAsString().replace("/lost", "/gone"));
 					wh.add(x);
 				}
 				for (JsonElement el : root.getAsJsonArray("back")) {
@@ -183,19 +183,22 @@ public final class Keep {
 	}
 
 	static void wheel(CommandSourceStack base) {
-		Entity[] keepers = of(keepTag);
-		if (keepers.length == 0) return;
+		// (3.7h: everybody, not only those with Keep up on: with it, a lost one's brought back and nothing's said; without it, you're told it got lost)
+		var keepers = base.getServer().getPlayerList().getPlayers();
+		if (keepers.isEmpty()) return;
 		for (Slot w : wheel) {
 			Objective o = sb.getObjective(w.obj);
 			if (o == null) continue;
 			Set<Integer> out = new HashSet<>();
 			if (pid != null) for (Entity e : of(w.tag)) if (e.isAlive() && e.getType() == w.type) { Integer p = Faces.get(e, pid); if (p != null) out.add(p); }
-			for (Entity e : keepers) {
-				if (!(e instanceof ServerPlayer pl) || !pl.isAlive()) continue;
+			for (ServerPlayer pl : keepers) {
+				if (!pl.isAlive()) continue;
+				boolean keep = pl.entityTags().contains(keepTag);
 				Integer me = pid == null ? null : Faces.get(pl, pid), v = Faces.get(pl, o);
+				if (!keep && pl.tickCount < 200) { if (v != null && v >= 0) sb.resetSinglePlayerScore(pl, o); continue; }          // (just joined: they went home when you left)
 				if (me != null && out.contains(me) && !(v != null && v <= -1)) { v = 5; }
 				if (v != null && v >= 1) { v = v - 1; Faces.set(pl, o, v); }
-				if (v != null && v == 0) ServerFunctionManager.execute(w.lost, base.withEntity(pl).withLevel(pl.level()));
+				if (v != null && v == 0) ServerFunctionManager.execute(keep ? w.lost : w.gone, base.withEntity(pl).withLevel(pl.level()));
 			}
 		}
 	}

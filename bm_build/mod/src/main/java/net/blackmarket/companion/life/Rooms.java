@@ -83,7 +83,7 @@ public final class Rooms {
 	private static final Pattern SIGN = Pattern.compile("(?i)^\\s*(.+?)\\s+room\\s*$");
 
 	// ------------------------------------------------------------------------------------------------ what's kept with the world
-	static final class Room { String dim, owner, ownerName, key; int x, y, z; }
+	static final class Room { String dim, owner, ownerName, key; int x, y, z; transient int outSince, backSince; }
 	static final class Home { int best; long visitDay = -1; boolean moved; Map<String, Long> taken = new HashMap<>(); Set<String> put = new HashSet<>(), shown = new HashSet<>(), kinds = new HashSet<>(), feared = new HashSet<>(), noted = new HashSet<>(), talked = new HashSet<>(); List<String> news = new ArrayList<>(), wants = new ArrayList<>(); long noteDay = -1, treatDay = -1; String treat, seen; }
 	static final class Data { Map<String, Room> rooms = new HashMap<>(); Map<String, Home> homes = new HashMap<>(); }
 	private static Data data = new Data();
@@ -107,6 +107,7 @@ public final class Rooms {
 		final List<ItemFrame> empty = new ArrayList<>();
 	}
 	static final class Live {
+		int awake;                                                  // (woken: no bed till then)
 		Crew.Info info() { return Rooms.info(r.key); }
 		String id; Room r; Home h; TamableAnimal host; ArmorStand anchor; Scan scan;
 		int scanAt = -1000, retry, nextAct, nextStock, nextHint, nextDread, nextChat, lastIn = -100000, outside, changed, seenScore = -1, miss, taskUntil;
@@ -210,6 +211,10 @@ public final class Rooms {
 		if (Life.now % 20 != 3) return;
 		strays();
 		for (var e : List.copyOf(data.rooms.entrySet())) {
+			Room rm = e.getValue();                                                               // (3.7h: is its owner right away from here?)
+			ServerPlayer o = owner(s, rm);
+			if (o == null || !o.level().dimension().identifier().toString().equals(rm.dim) || o.distanceToSqr(rm.x, rm.y, rm.z) > 100 * 100) { if (rm.outSince == 0) rm.outSince = Math.max(1, Life.now); rm.backSince = 0; }
+			else if (rm.outSince != 0 && rm.backSince == 0) rm.backSince = Life.now;
 			try { room(s, e.getKey(), e.getValue()); }
 			catch (Exception x) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: {}'s room", e.getValue().key, x); LIVE.remove(e.getKey()); }
 		}
@@ -522,6 +527,7 @@ public final class Rooms {
 		if (l.visiting != null) { visit(lv, l, st, near, close); return; }
 		if (trance) return;
 		if (dread && st != null) { night(lv, l, st, own != null ? own : near); return; }
+		if (own != null && st != null && home(l, st, own)) return;
 		if (own != null) welcome(l, st, own);
 		if (st != null && Life.free(st) && Bunks.tick(lv, l, st, own != null ? own : near, LIVE.values())) return;
 		belongings(lv, l, st, near);
@@ -560,6 +566,40 @@ public final class Rooms {
 	}
 
 	/** you've come in; you've done it up; what's wanting */
+	/** (Touch) p's clicked on a sleeper: theirs to wake, if it's out with them, or if it's its own room they're in */
+	static boolean wake(ServerPlayer p, TamableAnimal f) {
+		Life.S st = Life.STATES.get(f);
+		if (st == null || st.lying == 0 || f.getOwner() != p && !f.entityTags().contains(PET)) return false;
+		for (Live l : LIVE.values()) if (l.host == f) { stop(l); l.awake = Life.now + 2400; l.nextAct = Life.now + 200; }                 // (up for a couple of minutes, now)
+		if (st.lying != 0) Life.end(st);
+		st.noSleepUntil = Life.now + 2400;
+		st.lookId = p.getId(); st.lookUntil = Life.now + 120;
+		Words.say(p, f, Dangers.word(st.r.key, "hm.wake"), Chatter.Kind.ANSWER, "sleepy", "");
+		return true;
+	}
+
+	/** is this the pack's sparkle on somebody at home in their room? (run as it, or as anyone right where it is) */
+	public static boolean resting(net.minecraft.world.entity.Entity by, ServerLevel lv, Vec3 at) {
+		if (by != null && by.entityTags().contains(PET)) return true;
+		if (by instanceof ServerPlayer || LIVE.isEmpty()) return false;
+		for (Live l : LIVE.values()) if (l.host != null && l.host.level() == lv && Math.abs(l.host.getX() - at.x) < 1.5 && Math.abs(l.host.getZ() - at.z) < 1.5 && Math.abs(l.host.getY() + 1.2 - at.y) < 2.6) return true;
+		return false;
+	}
+
+	/** 3.7h, the owner: "Frame followers will welcome you back you come home. Followers living in a room should do the same if they don't already": you've been right away from here (100 blocks, another world, or out of the
+	 *  game) for a minute or more, and now you're back: it comes to the door and calls out, wherever you've come in */
+	private static boolean home(Live l, Life.S st, ServerPlayer p) {
+		double d = p.distanceTo(l.host);
+		if (d > 20 || l.r.outSince == 0 || l.r.backSince == 0) return false;
+		if (Life.now - l.r.backSince > 2400) { l.r.outSince = l.r.backSince = 0; return false; }                      // (home a while: it's no news now)
+		if (l.r.backSince - l.r.outSince < 1200) { l.r.outSince = l.r.backSince = 0; return false; }
+		if (st.lying != 0 || !Words.say(p, l.host, Dangers.word(l.r.key, "hm.back"), Chatter.Kind.ANSWER, "happy", l.host.isInSittingPose() ? "" : "wave")) return false;
+		l.r.outSince = l.r.backSince = 0; l.lastIn = Life.now;
+		st.lookId = p.getId(); st.lookUntil = Life.now + 120;
+		Life.particles(l.host, "minecraft:heart", 3);
+		return true;
+	}
+
 	private static void welcome(Live l, Life.S st, ServerPlayer p) {
 		TamableAnimal f = l.host;
 		boolean in = l.scan.cells.contains(p.blockPosition()) || l.scan.cells.contains(p.blockPosition().above());
@@ -1081,7 +1121,7 @@ public final class Rooms {
 		l.nextAct = Life.now + 140 + rnd(220);
 		String kind = st.r.kind;
 		boolean legs = !Set.of("float", "fish", "serpent", "table").contains(kind) && !l.r.key.equals("gem");
-		if (night(lv) && legs && !l.scan.beds.isEmpty()) {
+		if (night(lv) && legs && Life.now >= l.awake && !l.scan.beds.isEmpty()) {
 			for (BlockPos b : l.scan.beds) {
 				boolean used = lv.getBlockState(b).getValue(BedBlock.OCCUPIED);
 				for (Live o : LIVE.values()) used |= o != l && o.task.equals("sleep") && b.equals(o.at);
