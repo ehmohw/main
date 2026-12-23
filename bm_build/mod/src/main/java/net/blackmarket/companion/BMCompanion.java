@@ -72,6 +72,7 @@ public class BMCompanion implements ModInitializer {
 		net.blackmarket.companion.life.Arrivals.init();    // (3.4m: a called follower walks in from a few strides off)
 		Outlive.init();                                     // (3.4m: followers out go home as the server stops - outlive.py)
 		Park.init();                                        // (3.4m: nobody is saved inside the pack's worlds - Park)
+		net.blackmarket.companion.body.Waves.init();       // (3.6v: never more than two ravagers in a Hollow Throne wave)
 		net.blackmarket.companion.body.Truce.init();       // (3.6u: a player who dies is let off)
 		net.blackmarket.companion.body.Mine.init();        // (3.6u: your own follower, when somebody else has the same one out - before every other click)
 		net.blackmarket.companion.body.Crew.init();        // (3.2r: your crew - the HUD's feed, your orders)

@@ -55,7 +55,7 @@ public final class Mine {
 	}
 
 	/** (Donado's and Wilfrey's tags are only their names, so Followers doesn't count them - and must not: they carry, they don't fight) */
-	private static boolean ours(TamableAnimal f) { return Followers.isPackFollower(f) || f.entityTags().contains("bm.donado") || f.entityTags().contains("bm.wilfrey"); }
+	static boolean ours(TamableAnimal f) { return Followers.isPackFollower(f) || f.entityTags().contains("bm.donado") || f.entityTags().contains("bm.wilfrey"); }
 	private static String kind(TamableAnimal f) {
 		for (String t : f.entityTags()) if (t.equals("bm.donado") || t.equals("bm.wilfrey") || t.startsWith("bm.") && t.endsWith("pet") && !t.equals("bm.ffpet")) return t;
 		return null;
