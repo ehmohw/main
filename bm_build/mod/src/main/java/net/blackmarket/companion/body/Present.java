@@ -61,7 +61,7 @@ public final class Present {
 	public static void init() {
 		ServerLifecycleEvents.SERVER_STARTED.register(Present::load);
 		ServerLifecycleEvents.END_DATA_PACK_RELOAD.register((s, rm, ok) -> load(s));
-		ServerLifecycleEvents.SERVER_STOPPED.register(s -> { byTag = new HashMap<>(); own.values().forEach(Set::clear); server = null; obj = null; });
+		ServerLifecycleEvents.SERVER_STOPPED.register(s -> { byTag = new HashMap<>(); own.values().forEach(Set::clear); Rig.clear(); server = null; obj = null; });
 		ServerTickEvents.START_SERVER_TICK.register(Present::tick);
 	}
 
@@ -96,6 +96,7 @@ public final class Present {
 
 	public static void added(Entity e) {
 		Dropped.added(e);                                // (3.4p: the item entities, for the lines that wait for one on the ground)
+		if (e instanceof net.minecraft.world.entity.Display d && !e.level().isClientSide()) Rig.added(d);      // (3.7c: the models' parts, by tag)
 		Unseen.added(e);                                 // (3.4p: and mobs not yet seen, for the new-mob rolls)
 		if (e.level().isClientSide()) return;
 		for (String t : e.entityTags()) { var mine = own.get(t); if (mine != null) mine.add(e); }
@@ -105,12 +106,14 @@ public final class Present {
 
 	public static void removed(Entity e) {
 		Dropped.removed(e);
+		if (e instanceof net.minecraft.world.entity.Display d && !e.level().isClientSide()) Rig.removed(d);
 		if (!e.level().isClientSide()) for (String t : e.entityTags()) { var mine = own.get(t); if (mine != null) mine.remove(e); }
 		if (!server(e)) return;
 		for (String t : e.entityTags()) { var set = byTag.get(t); if (set != null) set.remove(e); }
 	}
 
 	public static void tagged(Entity e, String t) {
+		if (e instanceof net.minecraft.world.entity.Display d && !e.level().isClientSide()) Rig.tagged(d, t);
 		var mine = own.get(t);
 		if (mine != null && !e.level().isClientSide()) mine.add(e);
 		if (!server(e)) return;
@@ -122,6 +125,7 @@ public final class Present {
 
 	public static void untagged(Entity e, String t) {
 		Unseen.untagged(e, t);
+		if (e instanceof net.minecraft.world.entity.Display d && !e.level().isClientSide()) Rig.untagged(d, t);
 		var mine = own.get(t);
 		if (mine != null) mine.remove(e);
 		if (!server(e)) return;

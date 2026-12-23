@@ -270,7 +270,10 @@ host by `Bodies.kin` (a shared tag stem, NPC with NPC), so a new display that is
 - **The pack's functions are the mod's** (3.7b): `modstore.py` (run by `package.py`) packs `out_p2`'s functions into `functions.bin` in the jar (9 MB) and they're left OUT of the datapack's zip; `body/Store` + `StoreMixin`
   hand the game one light object each, read when first run and let go after ten minutes. Idle memory 1.65 GB -> 0.28 GB. After editing a function in `out_p2`, run `python3 modstore.py` before the dev server (it reads the
   mod's copy, and the mod's wins over a datapack's). A line that doesn't parse only shows when it's run: check them all with `-Dbmcompanion.parseall=true` ("every function read, 0 of them bad").
-  **Retiring the datapack, in the owner's words "do them all": 1. functions (done) 2. model code run in Java (parts, poses, scenes) 3. everything left in the zip into the jar, and no zip.**
+  **Retiring the datapack, in the owner's words "do them all": 1. functions (done) 2. model code run in Java (done) 3. everything left in the zip into the jar, and no zip.**
+- **Every model's code runs in Java** (3.7c): `body/Rig` reads a function's lines as it's first run (`Store.parse`) and does the poses, placing, models, part tags and kills by owner itself, 185,000 lines, ~14x faster; what it
+  doesn't know stays the game's. Displays are found by tag in `Rig.BY` (kept by `Present`). After changing Rig: `BM_JAVA="-Dbmcompanion.rigtest=1" tools/mod_server.sh start` does every line both ways and compares
+  ("RIGTEST ... (0 differ)"); `-Dbmcompanion.norig=true` hands all of it back to the game, for an A/B. A part summoned by its own mob is that mob's from then on (`Bodies.born`, `SummonMixin`).
 - `HeistSize` (3.5w, `body/`) - every size toggle held at companion size in the vault; a new size toggle goes in its `SIZES`.
 - `ChaosBoss` - the Gem of Chaos's fight: every blow is shown before it lands. `#cxfight bm.bm` 1 keeps Stalkers away.
 - **Buttons are the mod's (the owner's rule).** A press goes as the mod's packet to `Ui.press`, which runs the compiled router at once: no

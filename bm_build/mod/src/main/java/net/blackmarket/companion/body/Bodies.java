@@ -182,9 +182,15 @@ public final class Bodies {
 		return false;
 	}
 
+	/** 3.7c: whose each part is, from the moment its own mob made it (SummonMixin). Two of a kind side by side can't take each other's; and a part whose own mob is here is never another's. */
+	private static final Map<Integer, Integer> BORN = new HashMap<>();
+	public static void born(Display d, Mob m) { if (kin(d, m) && !skipPart(d)) BORN.put(d.getId(), m.getId()); }
+
 	/** 3.6t (two players' Leos side by side: one left with the other's arms and head): a follower's part carries its owner's number (bm.pid), as the follower does. If
 	 *  they differ, it's another's, however near it is. (Only followers: a boss's or a shopkeeper's parts needn't be numbered alike.) */
 	private static boolean others(net.minecraft.world.scores.Scoreboard sb, net.minecraft.world.scores.Objective pid, Display d, Mob host) {
+		Integer own = BORN.get(d.getId());
+		if (own != null && own != host.getId() && host.level().getEntity(own) instanceof Mob o && o.isAlive()) return true;
 		// (3.7a: Admiral Vexis and its three decoys, all bm.vx..: each one's parts are its own)
 		for (String t : d.entityTags()) {
 			if (t.equals("bm.avx_part")) return !host.entityTags().contains("bm.avx");
@@ -200,6 +206,7 @@ public final class Bodies {
 		var sb = s.getScoreboard();
 		var pid = sb.getObjective("bm.pid");
 		Map<Integer, Integer> sticky = new HashMap<>();
+		if (s.getTickCount() % 1200 < 10) BORN.keySet().removeIf(i -> { for (ServerLevel l : s.getAllLevels()) if (l.getEntity(i) != null) return false; return true; });
 		for (ServerLevel level : s.getAllLevels()) {
 			Map<Integer, Body> hosts = new HashMap<>(), members = new HashMap<>();
 			List<Display> parts = new ArrayList<>(), loose = new ArrayList<>();

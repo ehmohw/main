@@ -7,7 +7,7 @@ case "$1" in
     pgrep -f KnotServer >/dev/null && { echo "already running"; exit 0; }
     cd $BM/mod/run && rm -f world/session.lock
     : > srv.log
-    nohup /usr/lib/jvm/java-25-openjdk-amd64/bin/java -Xmx4g -Dbmcompanion.debug=true -Dfabric.dli.config=$BM/mod/.gradle/loom-cache/launch.cfg \
+    nohup /usr/lib/jvm/java-25-openjdk-amd64/bin/java -Xmx4g $BM_JAVA -Dbmcompanion.debug=true -Dfabric.dli.config=$BM/mod/.gradle/loom-cache/launch.cfg \
       -Dfabric.dli.env=server -Dfabric.dli.main=net.fabricmc.loader.impl.launch.knot.KnotServer @$BM/mod/build/loom-cache/argFiles/runServer \
       --sun-misc-unsafe-memory-access=allow --enable-native-access=ALL-UNNAMED -Dfile.encoding=UTF-8 net.fabricmc.devlaunchinjector.Main nogui \
       < /dev/null > srv.log 2>&1 &

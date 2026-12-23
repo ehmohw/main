@@ -78,6 +78,7 @@ public final class Store {
 	/** (from StoreMixin, each time the game loads its functions) the pack's, and the mod's over them */
 	public static Map<Identifier, CommandFunction<CommandSourceStack>> with(Map<Identifier, CommandFunction<CommandSourceStack>> pack, CommandParser.Provider<CommandSourceStack> parser) {
 		if (!open()) return pack;
+		reader = parser;
 		Map<Identifier, CommandFunction<CommandSourceStack>> all = new HashMap<>((names.length + pack.size()) * 4 / 3 + 1);
 		all.putAll(pack);
 		List<Lazy> mine = new ArrayList<>(names.length);
@@ -94,7 +95,10 @@ public final class Store {
 
 	private static List<Lazy> current = List.of();
 
+	static CommandParser.Provider<CommandSourceStack> reader;
+
 	public static void init() {
+		RigTest.init();
 		ServerTickEvents.END_SERVER_TICK.register(s -> {
 			now = s.getTickCount();
 			if (now % 1200 != 611) return;
@@ -105,6 +109,29 @@ public final class Store {
 	}
 	public static int held;
 
+	/** (3.7c) a function's lines: the models' done by the mod (Rig), the rest as the game reads them. One with a macro line, or a line carried over, is the game's whole */
+	static CommandFunction<CommandSourceStack> parse(Identifier id, CommandParser.Provider<CommandSourceStack> parser, List<String> ls) {
+		if (NORIG) return CommandFunction.fromLines(id, parser, ls);
+		List<net.minecraft.commands.execution.UnboundEntryAction<CommandSourceStack>> es = new ArrayList<>(ls.size());
+		boolean ours = false;
+		for (String l : ls) if (l.startsWith("$") || l.endsWith("\\")) return CommandFunction.fromLines(id, parser, ls);
+		try (CommandParser<CommandSourceStack> p = parser.create(id)) {
+			for (String l : ls) {
+				var e = Rig.entry(l.trim());
+				if (e != null) { es.add(e); ours = true; continue; }
+				if (!ours && es.isEmpty() && ls.size() == 1) return CommandFunction.fromLines(id, parser, ls);
+				try { es.add(CommandFunction.parseCommand(p, new com.mojang.brigadier.StringReader(l.trim()))); }
+				catch (com.mojang.brigadier.exceptions.CommandSyntaxException x) { throw new IllegalArgumentException(x.getMessage()); }
+			}
+		}
+		return new net.minecraft.commands.functions.PlainTextFunction<>(id, List.copyOf(es));
+	}
+	private static final boolean NORIG = Boolean.getBoolean("bmcompanion.norig");      // (an A/B: every line the game's)
+
+	/** (RigTest: every function's lines) */
+	static int count() { return open() ? names.length : 0; }
+	static List<String> text(int i) { return lines(i); }
+
 	static final class Lazy implements CommandFunction<CommandSourceStack> {
 		final Identifier id; final int i; final CommandParser.Provider<CommandSourceStack> parser;
 		volatile CommandFunction<CommandSourceStack> whole;
@@ -114,7 +141,7 @@ public final class Store {
 
 		CommandFunction<CommandSourceStack> read() {
 			CommandFunction<CommandSourceStack> w = whole;
-			if (w == null) whole = w = CommandFunction.fromLines(id, parser, lines(i));
+			if (w == null) whole = w = parse(id, parser, lines(i));
 			return w;
 		}
 
