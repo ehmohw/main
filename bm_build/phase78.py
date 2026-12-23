@@ -142,17 +142,7 @@ def generate(G):
                                f'execute unless predicate bm:p20/sneaking run scoreboard players set @s bm.cosz {k}', 'function bm:p78/zib_now',
                                'execute unless predicate bm:p20/sneaking run ' + say(f'"The {nm}! Trooper Zib, reporting in style!"', '#3ad8c8')])
 
-    # ================================================================== hidden ones: into the vault's rare tables
-    hidden = ['cos_ribbon_6', 'cos_dress_5', 'cos_celi_4', 'cos_zib_3']
-    for tb, w in (('shiny', 2), ('ratking', 0), ('secret', 1), ('champion', 1)):
-        pth = G.path('data', 'bm', 'loot_table', 'p76', f'{tb}.json')
-        if not os.path.exists(pth): continue
-        lt = json.load(open(pth))
-        if tb == 'ratking':
-            lt['pools'].append({'rolls': 1, 'entries': [dict(G.loot_entry(i), weight=1) for i in hidden]})
-        else:
-            lt['pools'][0]['entries'] += [dict(G.loot_entry(i), weight=w) for i in hidden]
-        G.wjson(f'bm/loot_table/p76/{tb}.json', lt)
+    # (3.7k, the owner: "some cosmetic items can be won from the heist loot barrels still, which shouldn't happen since they're all purchased with coins": the four that hid in the vault's rare tables are the Tailor's alone)
     fn('admin/cosmetics', [give(f'cos_ribbon_{k}') for k in RIBBONS] + [give(f'cos_dress_{k}') for k in DRESSES] + [give(f'cos_celi_{k}') for k in CELI] +
        [give(f'cos_zib_{k}') for k in ZIB])
 

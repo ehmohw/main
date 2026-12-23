@@ -846,21 +846,36 @@ style('trivyrn',
          rig(34, 0.6, 7.0, -20, 0, 'in', 3.0), cmd(18, snd('entity.ender_dragon.flap', 0.8, 1.0)), cmd(26, snd('entity.ender_dragon.flap', 0.8, 1.0), rain('minecraft:small_flame', 3.0, 0.6, 6)),
          rig(35, 0.0, 7.0, ease='step')), 35))
 
-# ---- The Golden Doodle: a gilded, sparkly, goofy goose. Waddles in honking and puffs up proud; flops over dramatically, feet in the
-#      air, in a burst of golden feathers; HONK - lays a golden egg - and waddles off, very pleased with herself.
+# ---- The Golden Doodle: a gilded, sparkly, goofy goose. Runs in flapping, trips over her own feet, goes right round and lands on her tail; flops over dramatically, feet in the
+#      air, in a burst of golden feathers; HONK - and off she tears, all over the place.
 GD = '#ffd040'
 HONK = snd('entity.goat.screaming.ambient', 0.5, 1.8)
 style('gdoodle',
-      (M(rig(0, 1.0, 0, 0, 0, dz=-4.0), cycle(0, 22, ['walk_0', 'walk_1', 'walk_2', 'walk_3'], 3), wobble(0, 22, 3, 10, 1.0, 0.0, -4.0, 0.0),
-         cmd(4, HONK), rig(24, 1.0, 0, 0, 0, 'io', 0.0), pose(24, 'alert'), cmd(24, HONK, burst('minecraft:wax_on', 1.6, 8, 0.06)),
-         pose(32, 'proud'), face(32, 'happy'), cmd(32, puff(dust(GD, 1.0), 1.2, 0.5, 10), snd('entity.chicken.ambient', 0.6, 0.7)), pose(42, 'idle_a'), rig(44, 1.0)), 44),
+      # (3.7k, the owner: "I'd rather she run in goofily and do a roll tripping over herself before landing on her tail end and getting back up. Then waddling out wildly in a goofy manner")
+      (M(rig(0, 1.0, 0, 0, 0, dz=-7.0), cycle(0, 20, ['run_0', 'run_1'], 2), wobble(0, 20, 4, 13, 1.0, 0.0, -7.0, -2.4),
+         cmd(2, HONK), cmd(12, HONK), cmd(6, puff(dust(GD, 1.0), 0.2, 0.3, 5)), cmd(14, puff(dust(GD, 1.0), 0.2, 0.3, 5)),
+         # over her own feet, and right round
+         pose(20, 'hurt'), cmd(20, snd('entity.chicken.hurt', 1.0, 0.6), snd('entity.goat.screaming.long_jump', 0.6, 1.8)),
+         rig(21, 1.0, 0.1, 25, 0, 'in', -2.1), rig(24, 1.0, 0.6, 100, 0, 'lin', -1.5), rig(28, 1.0, 1.15, 190, 0, 'lin', -0.8), rig(32, 1.0, 0.55, 285, 0, 'lin', -0.3),
+         cmd(26, burst('minecraft:wax_on', 0.8, 8, 0.08), puff(dust(GD, 1.2), 0.8, 0.5, 10)),
+         # bump: on her tail
+         pose(33, 'sit_a'), rig(35, 1.0, 0.0, 338, 0, 'in', 0.0), cmd(35, snd('entity.generic.small_fall', 1.0, 0.7), snd('entity.chicken.hurt', 0.8, 1.1), puff('minecraft:poof', 0.1, 0.35, 8, 0.02)),
+         rig(37, 1.0, 0.18, 350, 0, 'out', 0.0), rig(39, 1.0, 0.0, 356, 0, 'in', 0.0), rig(40, 1.0, 0.0, 0, 0, 'step', 0.0),
+         pose(41, 'sit_b'), face(41, 'hurt'), wobble(41, 53, 3, 7), cmd(42, ring('minecraft:crit', 1.5, 0.4, 6)), cmd(47, ring('minecraft:crit', 1.5, 0.4, 6, 0.5)),
+         # nobody saw that
+         rig(54, 1.0), pose(54, 'alert'), rig(57, 1.0, 0.45, 0, 0, 'out'), rig(60, 1.0, 0.0, 0, 0, 'in'), cmd(55, HONK), pose(61, 'proud'), face(61, 'happy'),
+         cmd(61, puff(dust(GD, 1.0), 1.2, 0.5, 10), snd('entity.chicken.ambient', 0.6, 0.7)), pose(72, 'idle_a'), rig(74, 1.0)), 74),
       (M(rig(0, 1.0), pose(0, 'hurt'), cmd(0, snd('entity.chicken.hurt', 0.9, 0.6)), pose(6, 'alert'), cmd(8, HONK),
          rig(18, 1.0, 0.4, -40, 0, 'out'), rig(26, 1.0, 0.0, -170, 0, 'in'), cmd(26, snd('entity.chicken.death', 0.8, 0.7), puff('minecraft:white_ash', 0.5, 0.5, 20, 0.02), burst(dust(GD, 1.0), 0.4, 12, 0.15, 0.2)),
          rig(40, 1.0, 0.0, -170), rig(50, 0.0, 0.0, -170, ease='in'), cmd(48, puff('minecraft:wax_on', 0.4, 0.4, 8, 0.02))), 50),
-      (M(rig(0, 1.0), pose(0, 'proud'), say(0, 'HONK. (she waddles off home, very pleased with herself)'), cmd(0, HONK),
-         pose(8, 'k_lay'), cmd(12, snd('entity.chicken.egg', 1.0, 0.8), puff(GOLD, 0.2, 0.1, 4, 0.03), puff('minecraft:wax_on', 0.3, 0.2, 6, 0)),
-         rig(16, 1.0, 0, 0, 180, 'io'), cycle(18, 40, ['walk_0', 'walk_1', 'walk_2', 'walk_3'], 3), wobble(18, 40, 3, 10, 1.0, 0.0, 0.0, 4.5, base=180),
-         cmd(30, HONK), rig(42, 1.0, 0, 0, 180, 'lin', 4.5), rig(43, 0.0, 0, 0, 180, 'step', 4.5)), 43))
+      (M(rig(0, 1.0), pose(0, 'alert'), pose(3, 'proud'), say(0, "(HONK! She's got somewhere to BE!)"), cmd(3, HONK),
+         # round she goes, too far, and back
+         rig(5, 1.0), pose(6, 'run_0'), rig(10, 1.0, 0.25, 0, 235, 'out'), rig(13, 1.0, 0.0, 0, 150, 'io'), rig(15, 1.0, 0.0, 0, 180, 'io'),
+         cycle(15, 45, ['run_0', 'run_1'], 2), wobble(15, 30, 3, 15, 1.0, 0.0, 0.0, 3.0, base=180),
+         cmd(18, HONK), cmd(24, puff(dust(GD, 1.0), 0.2, 0.3, 5)),
+         rig(32, 1.0, 0.5, 14, 180, 'out', 3.5), rig(35, 1.0, 0.0, 0, 180, 'in', 4.1), cmd(32, HONK, snd('entity.chicken.hurt', 0.7, 1.2)),
+         wobble(35, 47, 3, 11, 1.0, 0.0, 4.1, 7.2, base=180), cmd(42, HONK), cmd(46, puff(dust(GD, 1.2), 0.6, 0.4, 12), burst('minecraft:wax_on', 0.6, 8, 0.08)),
+         rig(48, 1.0, 0, 0, 180, 'lin', 7.4), rig(49, 0.0, 0, 0, 180, 'step', 7.4)), 49))
 
 
 # =================================================================================================== THE OLDER FOLLOWERS (3.3a)

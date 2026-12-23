@@ -91,7 +91,7 @@ class Doodle(RP.Cfg):
     QUIPS = ['(HONK.)', '(she waddles beside you, very proud of herself)', '(she preens her gold leaf - a sparkle falls off it)',
              '(she pecks at your boot, then looks innocent)', '(she honks at a passing chicken. "A chicken with ambitions," you think.)',
              '(she flips a gold coin with her beak, catches it, and looks smug)']
-    HELLO = ('(the Golden Doodle waddles back to you, honking)', '(a golden egg cracks open - HONK - and out waddles the Golden Doodle)',
+    HELLO = ('(the Golden Doodle waddles back to you, honking)', '(HONK! Here she comes! Here she - oh. She meant to do that.)',
              '(she honks goodbye, tucks herself into a golden egg, and is gone)')
     SIT = ('(she gets up, shakes out her feathers, and honks)', '(she plops down, big feet sticking out in front, toes up)')
     FAINT = '(a small, sad honk)'

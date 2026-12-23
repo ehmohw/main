@@ -296,6 +296,11 @@ host by `Bodies.kin` (a shared tag stem, NPC with NPC), so a new display that is
   (capitals as needed), or `{~for they/for he/for she}`. `Chatter.offer` fills them; anything written elsewhere (a room's notes) must call `Pron.fill`. American spelling throughout.
 - `Handover` (3.7j) - called while it's at home within 16 blocks of you, or sent home in (or within 10 blocks of) its own room: one body's changed for the other between two ticks, in the same spot, with no entrance, puff or
   sound (`PlaySoundHushMixin`, `ParticleHushMixin`). `OneOfEach.gate` starts both ways; `Arrivals` and `Rooms` finish them. In a check, `clear` the bot first: with full pockets the summon item isn't there and they go home.
+- Rooms (3.7k): one that isn't sealed is only what can be reached from its frame under the same roof (`Rooms.reach`), never a box through its walls. Ten seconds out of it and a resident's put back (`bring`); five, for a visitor
+  out of its host's. A spectator keeps them there (`unseen`: nobody talks to one). The frame's page has buttons (codes 99800-99809, `Rooms.action`): come with me, call back, bring to the frame, change their look (`looks` re-dresses the
+  resident through `Handover.again`). `Kin` - Emma says Mom and Aunt Pearl, whatever a line was made from.
+- An entrance or exit is `life_styles.py`; to change one without a full pack: `BM_OUT=<scratch> python3 gen_dp.py --phase2` (about 9 minutes), copy `life/<who>` and `cs/life/<who>`, add the new files to `out_p2/BlackMarket_DP.done`'s count.
+- The Golden Doodle is a rare, one-of-a-kind goose and a goofball (the owner), not a drawing. Followers keep the shoes they're wearing on.
 - `HeistSize` (3.5w, `body/`) - every size toggle held at companion size in the vault; a new size toggle goes in its `SIZES`.
 - `ChaosBoss` - the Gem of Chaos's fight: every blow is shown before it lands. `#cxfight bm.bm` 1 keeps Stalkers away.
 - **Buttons are the mod's (the owner's rule).** A press goes as the mod's packet to `Ui.press`, which runs the compiled router at once: no

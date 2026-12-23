@@ -613,7 +613,7 @@ public final class Hearts {
 	private static String asked(ServerPlayer p) { for (String k : ALL.keySet()) { Bonds.Memo o = Bonds.peek(p.getUUID(), k); if (o != null && o.wish >= 0) return k; } return null; }
 
 	private static MutableComponent t(String s, int col) { return Component.literal(s).withStyle(x -> x.withColor(col).withItalic(false)); }
-	private static ActionButton btn(Component l, String tip, int code, int w) {
+	static ActionButton btn(Component l, String tip, int code, int w) {
 		return new ActionButton(new CommonButtonData(l, tip.isEmpty() ? Optional.empty() : Optional.of(t(tip, 0xAAAAAA)), w), Optional.of(new StaticAction(new ClickEvent.RunCommand("/trigger bm.act set " + code))));
 	}
 

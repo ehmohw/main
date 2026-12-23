@@ -32,6 +32,9 @@ def main():
                 if not m: continue
                 g = lambda n: N(re.search(n + r':\[([^\]]*)\]', l)[1])
                 parts.append(dict(m=m[1], t=g('translation'), l=g('left_rotation'), s=g('scale'), r=g('right_rotation'), d=(re.search(r'item_display:"(\w+)"', l) or [0, 'none'])[1]))
+        if k == 'gem':                                   # (3.7k, the owner: "The Gem of Creativity needs its art skin model displayed in the gallery": it's what it wears by default)
+            for x in parts:
+                assert os.path.exists(f"out_p2/BlackMarket_RP/assets/bm/items/{x['m'][3:]}_a.json"), x['m']; x['m'] += '_a'
         assert parts, k
         out.append(dict(k=k, n=c['name'], c=c['color'], kind=words[k][0], e=words[k][1], h=phase220.HINT.get(k, HINT_CHAOS), p=parts))
     outfits()

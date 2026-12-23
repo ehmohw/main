@@ -84,6 +84,18 @@ public final class Handover {
 		return true;
 	}
 
+	/** (Rooms) the one at home, made again where it stands (it's been dressed differently) */
+	static void again(Rooms.Live l) {
+		if (!(l.host.level() instanceof ServerLevel level)) return;
+		Stay s = new Stay();
+		s.l = l; s.at = l.host.position(); s.yaw = l.host.yBodyRot; s.tick = Life.now;
+		s.old.addAll(body(level, l.host));
+		for (Entity d : s.old) d.addTag("bm.lfp");
+		quiet = Life.now + 2;
+		Rooms.undress(l);
+		STAYING.add(s);
+	}
+
 	/** (Rooms) the resident's out: into its place */
 	static void settled(Stay s, TamableAnimal now) {
 		s.now = now;

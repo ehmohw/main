@@ -45,7 +45,7 @@ final class Words {
 	/** f says it (to p), with a face and a move if its body has them */
 	static boolean say(ServerPlayer p, TamableAnimal f, String s, Chatter.Kind k, String face, String move) {
 		var i = s == null || !f.isAlive() ? null : Crew.info(f);
-		if (i == null) return false;
+		if (i == null || Rooms.unseen) return false;                                             // (3.7k: at home, and only a spectator about)
 		s = s.replace("{you}", p.getGameProfile().name());
 		Life.S st = Life.STATES.get(f);
 		if (st == null ? !Speech.say(f, i.key(), i.name(), i.color(), s, p, k) : !Life.sayText(st, s, k)) return false;

@@ -107,7 +107,7 @@ public final class Rooms {
 		final List<ItemFrame> empty = new ArrayList<>();
 	}
 	static final class Live {
-		int awake;                                                  // (woken: no bed till then)
+		int astray, awake;                                                  // (woken: no bed till then)
 		Crew.Info info() { return Rooms.info(r.key); }
 		String id; Room r; Home h; TamableAnimal host; ArmorStand anchor; Scan scan;
 		int scanAt = -1000, retry, nextAct, nextStock, nextHint, nextDread, nextChat, lastIn = -100000, outside, changed, seenScore = -1, miss, taskUntil;
@@ -224,6 +224,7 @@ public final class Rooms {
 			try { room(s, e.getKey(), e.getValue()); }
 			catch (Exception x) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: {}'s room", e.getValue().key, x); LIVE.remove(e.getKey()); }
 		}
+		if (Life.now % 40 == 3) for (Live l : List.copyOf(LIVE.values())) looks(s, l);
 		if (Life.now % 6000 == 3) save();
 	}
 
@@ -271,7 +272,8 @@ public final class Rooms {
 		Live l = LIVE.get(id);
 		if (lv == null || !lv.isPositionEntityTicking(b)) { if (l != null) { away(l); LIVE.remove(id); } return; }
 		ServerPlayer near = null;
-		for (ServerPlayer p : lv.players()) if (!p.isSpectator() && p.distanceToSqr(Vec3.atCenterOf(b)) < 48 * 48 && (near == null || p.distanceToSqr(Vec3.atCenterOf(b)) < near.distanceToSqr(Vec3.atCenterOf(b)))) near = p;
+		// (3.7k, the owner: "Followers in their rooms vanish if I go into spectator. I don't feel that is necessary": a spectator's somebody too - only, nobody talks to one)
+		for (boolean all : new boolean[] { false, true }) if (near == null) for (ServerPlayer p : lv.players()) if (p.isSpectator() == all && p.distanceToSqr(Vec3.atCenterOf(b)) < 48 * 48 && (near == null || p.distanceToSqr(Vec3.atCenterOf(b)) < near.distanceToSqr(Vec3.atCenterOf(b)))) near = p;
 		if (near == null) { if (l != null) { away(l); LIVE.remove(id); } return; }
 		if (l == null) { l = new Live(); l.id = id; l.r = r; l.h = home(r); l.nextStock = Life.now + 100; l.nextHint = Life.now + 600; l.retry = Life.now + 30; LIVE.put(id, l); }
 		if (!(lv.getEntity(UUID.fromString(id)) instanceof ItemFrame f) || !r.key.equals(who(f.getItem()))) {
@@ -290,8 +292,11 @@ public final class Rooms {
 			in(s, lv, l, f);
 			if (l.host == null) return;
 		}
-		live(s, lv, l, near);
+		unseen = near.isSpectator();
+		try { live(s, lv, l, near); } finally { unseen = false; }
 	}
+	/** (Words) nobody to hear it */
+	static boolean unseen;
 
 	// ------------------------------------------------------------------------------------------------ in and out
 	private static void in(MinecraftServer s, ServerLevel lv, Live l, ItemFrame f) { in(s, lv, l, f, null); }
@@ -384,6 +389,14 @@ public final class Rooms {
 		if (!host.isRemoved() && host.level() instanceof ServerLevel lv) net.blackmarket.companion.body.OneOfEach.remove(lv, host);
 	}
 
+	/** (Handover) its host gone, its parts left standing for the moment */
+	static void undress(Live l) {
+		stop(l);
+		if (l.host != null) l.host.discard();
+		if (l.anchor != null) { if (l.anchor.level().getServer() != null) l.anchor.level().getServer().getScoreboard().resetAllPlayerScores(l.anchor); l.anchor.discard(); }
+		l.host = null; l.anchor = null; l.visiting = null;
+	}
+
 	private static void away(Live l) {
 		if (Handover.holds(l)) return;
 		stop(l);
@@ -433,13 +446,37 @@ public final class Rooms {
 		"chain", "glazed", "leaves", "sapling", "cake", "lectern", "loom", "cartography", "anvil", "enchanting", "brewing", "cauldron", "note_block", "amethyst", "coral", "sea_pickle", "shelf", "wool",
 		"quartz", "vine", "moss", "azalea", "globe", "target", "smithing", "grindstone", "lightning_rod", "copper_bulb", "end_rod", "beacon", "dragon_egg", "tinted", "sculk", "froglight", "curtain", "statue" };
 
+	/** is there anything over it? */
+	private static boolean roof(ServerLevel lv, BlockPos b) {
+		for (int y = 1; y <= 12; y++) if (!lv.getBlockState(b.above(y)).getCollisionShape(lv, b.above(y)).isEmpty()) return true;
+		return false;
+	}
+
+	private static Set<BlockPos> reach(ServerLevel lv, BlockPos from, boolean roofed) {
+		Set<BlockPos> in = new HashSet<>();
+		ArrayDeque<BlockPos> q = new ArrayDeque<>(); q.add(from); in.add(from);
+		int r = roofed ? 9 : 5;
+		while (!q.isEmpty() && in.size() < 1600) {
+			BlockPos c = q.poll();
+			for (Direction d : Direction.values()) {
+				BlockPos n = c.relative(d);
+				if (in.contains(n) || !lv.isLoaded(n) || Math.abs(n.getX() - from.getX()) > r || Math.abs(n.getZ() - from.getZ()) > r || Math.abs(n.getY() - from.getY()) > 5 || wall(lv, n, lv.getBlockState(n)) || roofed && !roof(lv, n)) continue;
+				in.add(n); q.add(n);
+			}
+		}
+		return in;
+	}
+
 	static Scan scan(ServerLevel lv, ItemFrame f, Room r) {
 		Scan s = new Scan();
 		BlockPos b = f.blockPosition();
 		Set<BlockPos> in = flood(lv, b);
-		if (in == null) in = flood(lv, b.relative(f.getDirection().getOpposite(), 2));            // (hung outside, by the door)
+		boolean roofed = roof(lv, b);
+		if (in == null && !roofed) in = flood(lv, b.relative(f.getDirection().getOpposite(), 2));            // (hung outside, by the door)
 		s.closed = in != null;
-		if (in == null) for (BlockPos p : BlockPos.betweenClosed(b.offset(-5, -3, -5), b.offset(5, 2, 5))) if (!wall(lv, p, lv.getBlockState(p))) s.cells.add(p.immutable());
+		// (3.7k, the owner: "Ava somehow got stuck outside of her room despite the frame being inside": with a gap anywhere, the room was a box round the frame, straight through its walls, and the ground outside counted
+		//  as home. Now it's what can be reached from the frame without going through a wall, or out from under the roof)
+		if (in == null) s.cells.addAll(reach(lv, b, roofed));
 		if (in != null) s.cells.addAll(in);
 		Set<BlockPos> seen = new HashSet<>(s.cells);
 		for (BlockPos c : s.cells) for (Direction d : Direction.values()) seen.add(c.relative(d));
@@ -556,6 +593,13 @@ public final class Rooms {
 			st.flags = (f.isInSittingPose() ? 1 : 0) | (f.isPassenger() ? 2 : 0) | (st.lying != 0 ? 4 | (st.lying == 1 ? 128 : 256) : 0) | (f.isNoAi() ? 32 : 0);
 			if (st.lookUntil < Life.now) st.lookId = -1;
 		}
+		// (3.7k: whatever it was at, ten seconds out of its room and it's home again)
+		BlockPos on = f.blockPosition();
+		Live host = l.visiting == null ? null : LIVE.get(l.visiting);                              // (the owner: "make sure visiting followers also don't teleport outside of the room they're visiting")
+		Scan where = l.visiting == null ? l.scan : host != null && l.arrived ? host.scan : null;
+		if (where == null || where.stands.isEmpty() || where.cells.contains(on) || where.cells.contains(on.above())) l.astray = 0;
+		else if (host != null) { if (++l.astray >= 5) { Vec3 to = spot(host); f.teleportTo(to.x, to.y, to.z); if (l.anchor != null) l.anchor.setPos(to.x, to.y, to.z); l.astray = 0; if (st != null) { st.moveTo = null; st.moveToE = null; } } }
+		else if (++l.astray >= 10) { bring(l); return; }
 		boolean close = near.distanceTo(f) < 14, trance = f.entityTags().contains(Trance.TAG);
 		boolean dread = dread(s, lv);
 		if (dread && l.visiting != null) l.visitAt = -100000;                                      // (home, now)
@@ -990,7 +1034,7 @@ public final class Rooms {
 		Life.at(l.host, "playsound minecraft:item.book.put neutral @a[distance=..12] ~ ~ ~ 0.8 1");
 	}
 	private static Component sheet(Crew.Info in, int who, String s) {
-		s = Pron.fill(s, who);
+		s = Kin.fix(in.key(), Pron.fill(s, who));
 		int c = in.color(), dark = ((c >> 16 & 255) * 55 / 100) << 16 | ((c >> 8 & 255) * 55 / 100) << 8 | (c & 255) * 55 / 100;       // (its own color, dark enough to read on a page)
 		return Component.literal(s == null ? "" : s).withStyle(x -> x.withColor(0x202020)).append(Component.literal("\n\n~ " + in.name()).withStyle(x -> x.withColor(dark).withItalic(true)));
 	}
@@ -1209,6 +1253,14 @@ public final class Rooms {
 		if (st != null) task(l, st, "stroll", null, to, 160); else l.host.getNavigation().moveTo(to.x, to.y, to.z, 0.65);
 	}
 
+	/** into the middle of its room, now */
+	private static void bring(Live l) {
+		stop(l);
+		Vec3 to = spot(l);
+		if (l.host.isPassenger()) l.host.stopRiding();
+		l.host.teleportTo(to.x, to.y, to.z); l.outside = l.astray = 0; l.visiting = null;
+	}
+
 	/** out of its room and not on a visit: home again */
 	private static boolean tether(Live l, Life.S st) {
 		BlockPos b = l.host.blockPosition();
@@ -1281,6 +1333,23 @@ public final class Rooms {
 		if (t % 200 < 20) { f.getLookControl().setLookAt(o.host, 40, 40); Life.gesture(f, new String[] { "nod", "laugh", "tilt" }[rnd(3)], 30, o.host.getId()); }
 	}
 
+	/** has it one of those itself? (3.7k, the owner: "Emma just expressed jealousy over Ava's flower pot, stating she didn't have... But she does!": hers had another flower in it, so it was another thing. A pot of one
+	 *  flower's as good as a pot of another) */
+	private static boolean has(Scan s, String id) {
+		if (s.around.containsKey(id) || s.loved.containsKey(id)) return true;
+		String k = sort(id);
+		for (String o : s.around.keySet()) if (sort(o).equals(k)) return true;
+		for (String o : s.loved.keySet()) if (sort(o).equals(k)) return true;
+		return false;
+	}
+
+	/** what sort of thing it is, whatever its wood, color or flower */
+	private static String sort(String id) {
+		for (String k : new String[] { "potted", "flower_pot", "carpet", "banner", "candle", "lantern", "bookshelf", "stained_glass", "campfire", "cushion", "armor_stand", "shelf", "leaves", "coral", "wool", "froglight", "head", "skull", "bed" })
+			if (id.contains(k)) return k.equals("flower_pot") ? "potted" : k.equals("skull") ? "head" : k;
+		return id;
+	}
+
 	/** (the owner: "They may even be jealous of something they have, or dislike a piece of decor (politely worded unless it's a villain)") */
 	private static boolean remark(Live l, Live o, ServerPlayer near, boolean close) {
 		if (!close || Chatter.hushed(near) || l.scan == null || Life.chance(0.25)) return false;
@@ -1292,7 +1361,7 @@ public final class Rooms {
 			boolean likes = false;
 			List<String> fond = new ArrayList<>(); if (Tastes.of(key) != null) fond.addAll(Tastes.of(key).blocks()); if (t != null) { fond.addAll(t.blocks); fond.addAll(t.items); }
 			for (String x : fond) likes |= b.contains("_" + x + "_");
-			if (likes && !l.scan.around.containsKey(e.getKey())) envy.add(e.getValue());
+			if (likes && !has(l.scan, e.getKey())) envy.add(e.getValue());
 			else if (!likes && !e.getKey().startsWith("painting")) not.add(e.getValue());
 		}
 		if (t != null) for (Pic x : o.scan.pics) { if (t.loves.contains(x.id) && l.scan.love.stream().noneMatch(y -> y.id.equals(x.id))) envy.add(x.name); if (t.fears.contains(x.id)) { not.clear(); not.add(x.name); break; } }
@@ -1343,7 +1412,62 @@ public final class Rooms {
 		if (!l.h.taken.isEmpty()) b.add(Component.literal("Something of theirs is missing.").withColor(0xC08080));
 		var common = new CommonDialogData(Component.literal(i.name() + "'s Room").withColor(i.color()), Optional.empty(), true, false, DialogAction.CLOSE,
 			b.stream().<DialogBody>map(c -> new PlainMessage(c, 320)).toList(), List.of());
-		p.openDialog(Holder.direct(new NoticeDialog(common, new ActionButton(new CommonButtonData(Component.literal("Close"), 150), Optional.empty()))));
+		// (3.7k, the owner: "The menu that pulls up when you right click a room frame should allow you to call them back or change their look")
+		if (!r.owner.equals(p.getUUID().toString())) { p.openDialog(Holder.direct(new NoticeDialog(common, new ActionButton(new CommonButtonData(Component.literal("Close"), 150), Optional.empty())))); return; }
+		PAGE.put(p.getUUID(), id);
+		List<ActionButton> a = new ArrayList<>();
+		boolean home = l.host != null && l.host.isAlive();
+		if (home) a.add(Hearts.btn(Component.literal("Come with me").withColor(0x7AFF7A), i.name() + " comes along with you, from right here.", CODE, 200));
+		else a.add(Hearts.btn(Component.literal("Call them back").withColor(0x7AFF7A), i.name() + " heads home to this room.", CODE + 1, 200));
+		if (home) a.add(Hearts.btn(Component.literal("Bring them to the frame").withColor(0xFFE08A), "Stuck somewhere, or out visiting? " + i.name() + " is put right here.", CODE + 2, 200));
+		a.add(Hearts.btn(Component.literal("Change their look").withColor(0xFF9AC8), i.name() + "'s wardrobe. What you choose is worn at home too.", CODE + 3, 200));
+		p.openDialog(Holder.direct(new net.minecraft.server.dialog.MultiActionDialog(common, a, Optional.of(new ActionButton(new CommonButtonData(Component.literal("Close"), 150), Optional.empty())), 1)));
+	}
+
+	static final int CODE = 99800;
+	private static final Map<UUID, String> PAGE = new HashMap<>();
+
+	/** a button of the page: true if it was one */
+	public static boolean action(ServerPlayer p, int c) {
+		if (c < CODE || c > CODE + 9) return false;
+		String id = PAGE.get(p.getUUID());
+		Room r = id == null ? null : data.rooms.get(id);
+		if (r == null || !r.owner.equals(p.getUUID().toString()) || !(p.level() instanceof ServerLevel lv)) return true;
+		Live l = LIVE.get(id);
+		Crew.Info i = info(r.key);
+		MinecraftServer s = lv.getServer();
+		var src = s.createCommandSourceStack().withSuppressedOutput();
+		switch (c - CODE) {
+			case 0 -> { if (l != null && l.visiting != null) bring(l); s.getCommands().performPrefixedCommand(src, "execute as " + p.getStringUUID() + " at @s run function bm:" + i.call()); }
+			case 1 -> {
+				if (out(s, r)) for (String q : new String[] { "scoreboard players operation #me bm.pid = @s bm.pid", "function bm:" + i.home() }) s.getCommands().performPrefixedCommand(src, "execute as " + p.getStringUUID() + " at @s run " + q);
+				else p.sendOverlayMessage(Component.literal(i.name() + " is on the way.").withColor(i.color()));
+				if (l != null) l.retry = Math.min(l.retry, Life.now + 30);
+			}
+			case 2 -> { if (l != null && l.host != null && l.scan != null && !l.scan.stands.isEmpty()) {
+				BlockPos b = new BlockPos(r.x, r.y, r.z), at = l.scan.stands.get(0);
+				for (BlockPos q : l.scan.stands) if (q.distSqr(b) < at.distSqr(b)) at = q;
+				bring(l); l.host.teleportTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5); l.nextAct = Life.now + 100;
+				Life.S st = Life.STATES.get(l.host); if (st != null) { st.lookId = p.getId(); st.lookUntil = Life.now + 100; }
+			} }
+			case 3 -> s.getCommands().performPrefixedCommand(src, "execute as " + p.getStringUUID() + " at @s run function bm:p119/plain/" + i.key());
+			default -> {}
+		}
+		return true;
+	}
+
+	/** what you've dressed it in since it came out: changed for the same one in that (Handover), where it stands */
+	private static void looks(MinecraftServer s, Live l) {
+		if (l.anchor == null || l.host == null || l.scan == null || Handover.holds(l)) return;
+		var sb = s.getScoreboard();
+		for (String o : Wardrobe.scores(l.r.key)) {
+			var ob = sb.getObjective(o);
+			if (ob == null) continue;
+			var his = sb.getPlayerScoreInfo(ScoreHolder.forNameOnly(l.r.ownerName), ob); var its = sb.getPlayerScoreInfo(l.anchor, ob);
+			if ((his == null ? 0 : his.value()) == (its == null ? 0 : its.value())) continue;
+			Handover.again(l);
+			return;
+		}
 	}
 
 	private static net.minecraft.network.chat.MutableComponent tick(boolean on, String what) { return Component.literal((on ? "✔ " : "✘ ") + what).withColor(on ? 0x8AE08A : 0x909090); }

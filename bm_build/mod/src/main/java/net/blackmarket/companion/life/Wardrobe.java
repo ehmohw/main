@@ -31,6 +31,9 @@ final class Wardrobe {
 		}
 	}
 
+	/** the scores that dress it */
+	static List<String> scores(String key) { return GROUPS.getOrDefault(key, List.of()).stream().map(Group::obj).toList(); }
+
 	private static int score(ServerPlayer p, String obj) {
 		var sb = p.level().getServer().getScoreboard();
 		var o = sb.getObjective(obj);
