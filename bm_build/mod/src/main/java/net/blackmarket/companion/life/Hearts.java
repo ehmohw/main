@@ -315,7 +315,7 @@ public final class Hearts {
 	}
 
 	// ------------------------------------------------------------------------------------------------ what's on its mind, aloud
-	private static final Map<String, String> NAMES = Map.ofEntries(Map.entry("p199_kingdom", "the Underwater Kingdom"), Map.entry("leo_fort", "the Seawatch"), Map.entry("tul_ship", "Tullius's ship"), Map.entry("om_palace", "Omega's palace"),
+	static final Map<String, String> NAMES = Map.ofEntries(Map.entry("p199_kingdom", "the Underwater Kingdom"), Map.entry("leo_fort", "the Seawatch"), Map.entry("tul_ship", "Tullius's ship"), Map.entry("om_palace", "Omega's palace"),
 		Map.entry("black_market", "the Black Market"), Map.entry("db_snow", "the Frozen Folly"), Map.entry("db_witch", "the Hexen Hollow"), Map.entry("db_shark", "the Drowned Gate"), Map.entry("p2_brood", "the Broodmother's Nest"),
 		Map.entry("p2_frost", "the Frostbound Spire"), Map.entry("p2_tide", "the Sunken Throne"), Map.entry("p2_hex", "the Hexbound Cathedral"), Map.entry("p2_keep", "Wilfrey's Keep"), Map.entry("p2_lucky", "the Gilded Roost"),
 		Map.entry("graveyard", "that old graveyard"), Map.entry("frog_hut", "the frog's hut"), Map.entry("crash_site", "the crash site"), Map.entry("mothership", "the Mothership"), Map.entry("red_mothership", "the Dreadnought"),

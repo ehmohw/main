@@ -1,0 +1,290 @@
+# 3.7o: WHAT GROWS (life/Hobbies). hb: the hobby, then its three pieces (what it looks like = what it's called)    hb.do: at it    hb.done: {piece} is done    gm.play: cards    gm.win: it's won    so.over: staying the night
+# wl.hang: a memory of you, put up ({what}: "the day we beat the Warden", "that storm")    wl.look: looking at one
+@emma
+hb: writing her own book | writable_book=Chapter One, by Emma | book=Emma's Book, Half of It | enchanted_book=The Whole Entire Book, by Emma
+hb.do: I'm on the part with the dragon! How do you spell "eviscerate"? | Don't read it yet! It's not READY! ...You can read ONE line.
+hb.done: It's DONE! It's {piece}! You're in it! You're in it a LOT! | Look, look, look! {piece}! I didn't skip ANY of it!
+gm.play: Got any threes? ...You HAVE got threes! Your eyes did a thing! | I'm going to win, and I'm going to be SO nice about it!
+gm.win: I WON! I won, I won! ...Good game, everybody! I WON! | That's THREE in a row! I'm a card SHARK! ...Sorry, Bones!
+so.over: SLEEPOVER! I brought a pillow! I brought THREE books! Nobody's sleeping! | Can I stay?! I'll sleep on the FLOOR! I'll sleep on the CEILING!
+wl.hang: I put up {what}! So that I can look at it when you're not here! | Look what's on the wall! It's {what}! I did the tape by MYSELF!
+wl.look: Remember {what}? I remember ALL of it! I remember the SMELL! | That's {what}. That's my favorite one. They're all my favorite one.
+@celi
+hb: carving arrows | stick=A Shaft, Sort of Straight | feather=A Fletching, Better | arrow=An Arrow, Perfect
+hb.do: If the grain fights you, you've already lost. This one's fighting me. | It's just whittling. It's not a "hobby." ...Okay, it's a hobby.
+hb.done: There. {piece}. Don't touch the edge. | {piece}. I'd shoot that. I'm not going to. It's too good.
+gm.play: I don't bluff. I just don't tell you things. | You're holding them wrong. Now I know what you've got.
+gm.win: Read 'em and weep. Leo, stop smiling, it's embarrassing. | That's the game. Don't cry on the cards.
+so.over: I'm staying. It's cold out. I like cold. ...Shut up, I'm staying. | Roads are bad. I'm staying. The roads are fine. I'm staying.
+wl.hang: I hung something up. {what}. It was only going to get lost, otherwise. | That's {what}, up there. Don't make a face about it.
+wl.look: Yeah, that's {what}. So I kept it. So what. | I look at {what}, sometimes. When it's too quiet.
+@leo
+hb: mending an old shield | iron_nugget=A Straightened Rivet | iron_ingot=A Mended Rim | shield=An Old Shield, Mended
+hb.do: One rivet at a time. | It'll hold. Not yet. Soon.
+hb.done: {piece}. Good work. Slow work. | Done. {piece}. Feels solid.
+gm.play: I'll take one card. | Your turn. No hurry.
+gm.win: Oh. I won. | I won. Good game.
+so.over: I'll stay. I'll take the door side. | Late to walk home. I'll stay.
+wl.hang: I put up {what}. By the light. | Found a nail. Hung up {what}.
+wl.look: I think about {what}. Often. | {what}. We did all right.
+@cecil
+hb: brewing the perfect potion | glass_bottle=A Bottle of Probably Water | potion=A Potion That Hums | honey_bottle=The Perfect Potion (Smells of Toast)
+hb.do: A pinch of this, a pinch of... what IS this? ...TWO pinches! | Stand back! No, further! ...No, that's YESTERDAY'S spot!
+hb.done: I DID it! {piece}! It hasn't exploded even ONCE since lunch! | Behold! {piece}! Nobody drink it! ...Somebody drink it!
+gm.play: I've got ELEVEN cards! Is that good?! How many are we supposed to have?! | Is this your card?! ...We're not doing that game? ...IS it, though?!
+gm.win: I WIN! ...What are we PLAYING?! | HA! In your FACE! ...Whose face is that?! It's a NICE face!
+so.over: SLUMBER PARTY! I sleepwalk! And sleep-CAST! It's FINE! | I'm stayin'! I brought my OWN pillow! It's a CHICKEN!
+wl.hang: I framed {what}! I'd have framed the REAL one, but it wouldn't hold still! | See that?! {what}! I hung it up with a SPELL! And a nail! It's the NAIL that's doing it!
+wl.look: Hey! That's {what}! I was AWESOME! You were also there! | {what}! I still smell a bit like it!
+@kw
+hb: keeping a jar of whispers | glass_bottle=An Empty Jar, Listening | ink_sac=A Whisper, Kept | echo_shard=A Whole Jar of Whispers
+hb.do: Shh. This one's shy. It's about a birthday that somebody forgot. | I don't take them, now. I only write down the ones that people leave lying about.
+hb.done: There. {piece}. Don't open it near your mother. | {piece}. It hums, if you hold it. It's nobody's shame any longer. I don't know what it is, now.
+gm.play: You've a queen, and you're worried about her. Go on. Play. | I'm told that it's rude to feel what everybody's holding. I'm being very rude.
+gm.win: I've won. And I felt every one of you mind. Thank you. | You let me win. No? You hoped that I would. That's worse. How sweet.
+so.over: I'll stay till morning. I won't sleep. Don't let it trouble you. ...It's troubling you. | May I stay? I'll only listen to the house. Houses forgive so slowly.
+wl.hang: I've put up {what}. I wanted to know what it's like, to keep something that doesn't hurt. | There's {what}, on my wall. I keep expecting it to accuse me of something.
+wl.look: {what}. I take it down, and look for the sting in it. There isn't one. | You were happy, in {what}. I was standing there. I may have caught it.
+@demo
+hb: growing barley in a pot | wheat_seeds=A Pinch of Barley Seed | wheat=A Handful of Barley | bread=A Loaf From One Pot
+hb.do: You don't grow it. You stand about, and it grows, and you take the credit. | Best soil I've ever had, and it's in a flowerpot.
+hb.done: {piece}. And not a lord in the land's getting a crumb of it. | That's {piece}. I'd have been hanged for that, once. Taxes.
+gm.play: I'll see that, and I'll raise you a turnip. | I never cheat. I just don't mention things.
+gm.win: That's how it's done. Pay up. In biscuits. | I'll take that pot. And I'll have the pot it came in.
+so.over: I'll sleep here. I've had worse floors. I've had worse ROOFS. | It's a long road, and there's a fire here. I'm no fool.
+wl.hang: Hung up {what}. Never had a wall before. Seemed a waste, not using it. | That's {what}. First thing I ever hung that wasn't a coat.
+wl.look: {what}. I was there, and I wasn't even running. | I don't keep much. I kept {what}.
+@apo
+hb: painting a self-portrait | black_dye=A Study in Black | painting=Apophiss, Unfinished | glow_item_frame=Apophiss, Smiling Slightly
+hb.do: The eyes are too kind. I have painted them three times. They keep coming out kind. | Hold the candle higher. No. THAT is my bad side. ...It is new. I never used to have only one.
+hb.done: It is finished. {piece}. You may be moved. | {piece}. I had thought that I should look more terrible.
+gm.play: In my day, one simply took the cards. | I shall play... this. Observe your despair.
+gm.win: Victory. How I had missed it. ...It was closer than I let on. | I accept your surrender. Rise. ...That was a joke. I am getting better at them.
+so.over: I shall remain until morning. I require six pillows, and no conversation before ten. | The night is foul, and my slippers are here. I shall impose.
+wl.hang: I have hung {what} where I shall see it upon waking. Say nothing. | I have given {what} the good wall. The mirror has been moved.
+wl.look: {what}. I had a gallery of conquests, once. This is the only wall that I have ever liked. | One forgets a great many victories. One does not forget {what}.
+@pearl
+hb: designin' the perfect flyer | paper=A Flyer (First Draft) | map=A Flyer (With PICTURES) | globe_banner_pattern=THE Flyer
+hb.do: Bigger letters! BIGGER! ...Now there's no room for the PRICE! | How many exclamation points is too many?! TRICK QUESTION!
+hb.done: Feast your EYES! {piece}! I'd buy it TWICE! | {piece}, boss! It's so good that I tried to sell it to MYSELF!
+gm.play: I'll trade ya two sevens for that ace! And a KAZOO! | House rules! It's MY house rules! They're HERE somewhere!
+gm.win: JACKPOT! Drinks are on... Dennis! | Winner winner! I'll take that in CASH! ...Biscuits! I'll take it in BISCUITS!
+so.over: I'm stayin' over! What's the nightly RATE?! ...FREE?! I'll take a WEEK! | I'm bookin' the FLOOR! Prime location! Close to the BISCUITS!
+wl.hang: Put up {what}! NOT FOR SALE! ...I had to write that down, so I'd remember! | New item on DISPLAY! {what}! One of a kind! LOOK, don't touch!
+wl.look: See that? {what}! Fella offered me TEN for it! I threw him OUT! I was the fella! | {what}! You can't put a price on that! I TRIED!
+@tul
+hb: a ship in a bottle | glass_bottle=A Bottle, Emptied Honestly | oak_planks=A Very Small Keel | oak_boat=A Ship in a Bottle
+hb.do: Steady... steady... WHO SNEEZED?! ...It was me. | Ye put the ship in flat, and pull the string, and up she stands! I've sunk four.
+hb.done: She FLOATS! {piece}! Well, she would, if there were any sea in there! | {piece}! And there's a wee captain on her! Guess who!
+gm.play: I'll bet me left boot! Me left boot's FULL O' WATER! | Deal 'em, ye barnacle! And I'll be watchin' yer SLEEVES!
+gm.win: Har HAR! Hand over the biscuits! | The sea provides! And so do ye, ye terrible card players!
+so.over: I'll drop anchor here tonight! I snore in sea shanties! | Tide's out! Can't leave till it turns! That's the LAW!
+wl.hang: Nailed up {what}! Every ship's got to have its colors! | Up goes {what}! Like a flag! Salute it!
+wl.look: {what}! I tell that one to the crabs! | There she is. {what}. If I'd still a heart, it'd be knockin'.
+@omega
+hb: writing a letter | paper=A Letter, Begun | writable_book=A Letter, With Too Many Pages | flower_banner_pattern=A Letter, Finished
+hb.do: "To whoever has my chair." It is a good beginning. I have been on it a while. | I had forgotten what my own hand looked like. It is a little like seeing an old friend.
+hb.done: {piece}. I do not know who it is for. Perhaps you would keep it. | It is done. {piece}. I feel lighter. I had not thought that I could.
+gm.play: I shall play the king. ...It is the only one I recognize. | Forgive me. I can see straight through your cards. It is not cheating. It is only my eyes.
+gm.win: I have won something. It has been such a very long time. | I seem to have the crown again. It is paper. I like this one better.
+so.over: I will stay the night. I will be very quiet. If you hear weeping, it is the drains. | I should like to stay. My own halls are so very good at echoing.
+wl.hang: I have put up {what}. The living hang pictures of the dead. I thought that I might do it the other way about. | I asked somebody with hands to hang {what}. I supervised.
+wl.look: {what}. That was a good day. I had thought that I was finished with those. | I pass {what} every night. I stop there.
+@fishy
+hb: arranging a tiny garden | kelp=One Very Good Weed | sea_pickle=A Weed, and a Lamp | sea_lantern=A Tiny Garden, With Lighting
+hb.do: Left a bit! Left a bit! ...I haven't got HANDS! Who's MOVING it?! | It's got a path! It doesn't GO anywhere! It's in a TANK!
+hb.done: Tah-DAH! {piece}! There's a BENCH! | {piece}! I shall swim past it, and look IMPRESSED!
+gm.play: Go fish?! ...WHO said that?! | I'm holding my cards INSIDE the tank! They're RUNNING!
+gm.win: I've WON! I've WON! I've... what did we bet?! NOT the CASTLE?! | I'm the CHAMPION! Hold me ALOFT! ...NOT that aloft!
+so.over: May I stay? I'm no trouble! Only don't put me on a SHELF! Or near a RADIATOR! | Might I be put by the bookshelf tonight? It's so SAFE, near books!
+wl.hang: I've had {what} put up where I can see it! And through the glass it's ENORMOUS! | {what}, up on the wall! Slightly to the left of my best side!
+wl.look: Oh, {what}! I was terrified! I was MAGNIFICENT! I was terrified! | I swim up to {what} every morning, and say "Good show!"
+@dennis
+hb: a wee model tunnel | stick=A Wee Pit Prop | rail=A Wee Bit o' Track | minecart=A Wee Model Tunnel
+hb.do: It's one-to-fifty. Me thumb's in the way. Me thumb's a LANDSLIDE. | Every prop's load-bearin'! It's holdin' up a TEACUP!
+hb.done: {piece}! And ye could stand on it! Don't. But ye COULD! | There's {piece}! Took me hammer AND me tweezers!
+gm.play: I'll play that one THERE. It's structural. | Who built this deck?! It's not SQUARE!
+gm.win: HA! Solid foundations! | Ye've been UNDERMINED! Get it?! ...UNDERMINED!
+so.over: I'll kip here! I've checked the floor! I've checked it TWICE! It's a GRAND floor! | Too dark to be walkin'! There's HOLES out there! I DUG 'em!
+wl.hang: {what}, up on the wall! Four nails! It's not goin' ANYWHERE! | That's {what}, that is. I've put a batten behind it. And a batten behind THAT.
+wl.look: {what}! We'd no business gettin' through that! PROPER work! | That's {what}. If this room falls down, that bit'll still be standin'.
+@pistachio
+hb: folding napkins into birds | paper=A Napkin, Folded Once | feather=A Napkin, Nearly a Bird | egg=A Napkin Swan (There's Another Inside)
+hb.do: And then the wing goes under, and... oh, it's a boat. It's a very nice boat. | It's only napkins. I like to think that somebody might notice.
+hb.done: {piece}! Oh, I'm afraid that I'm rather proud. | I finished {piece}. I shan't use it at dinner. I couldn't bear for it to be unfolded.
+gm.play: Oh, you go first. No, you. Is that my turn gone? How lovely. | I've a very good hand. I shouldn't have said that, should I?
+gm.win: Oh dear. I seem to have won. I'm so sorry. Would you like it? | I've won again? I did try not to.
+so.over: If it's no trouble, I'll stay. I've brought my own sheets. And yours. I've ironed yours. | It's far too late for you to see me home. I'll sleep right here, and I shan't make a crease.
+wl.hang: I've put up {what}. It's straight. I've measured it from both ends. | I've given {what} the nice frame. I'd been saving it for something.
+wl.look: I dust {what} last. So that I can stop and look at it. | That's {what}. I was so frightened. And I'd go again tomorrow, if you asked.
+@ashur
+hb: a rock collection | flint=My Best Rock | raw_iron=My OTHER Best Rock | magma_block=My Rock That's a Bit on Fire
+hb.do: This one's called Rock! And this one's called Other Rock! | I licked them ALL! That's how you tell!
+hb.done: LOOK! {piece}! I found it! With my FACE! | It's {piece}! It's the BEST one! They're ALL the best one!
+gm.play: I've got a RED one! RED'S the best one! I WIN! ...What do you mean, TURNS? | Oops. That card's a bit... crispy.
+gm.win: I'M THE CHAMPION! RAAAAR! ...Sorry about the table! | I WON! I'm gonna eat the CARDS! ...I'm NOT gonna eat the cards!
+so.over: I'm staying! I'm staying the WHOLE NIGHT! I've never been awake for the WHOLE... zzz. | Is it night?! Is it STILL night?! Can I stay till it's NOT night?!
+wl.hang: I stuck {what} on the wall! It's in my HOARD now! My wall hoard! | I did it! I put up {what}! I only burned ONE corner!
+wl.look: That's {what}! That's ME, there! I'm the one being BRAVE! | {what}! Let's do it AGAIN! Can we do it NOW?!
+@chef
+hb: perfecting a sauce | red_dye=The Sauce (Too Loud) | beetroot_soup=The Sauce (Nearly) | honey_bottle=THE SAUCE
+hb.do: More SALT! ...LESS salt! HOW do you take OUT salt?! | It wants something. It will not TELL me what! We are not SPEAKING!
+hb.done: It is DONE! {piece}! Bring a SPOON! Bring a CHAIR! You will want to SIT! | {piece}! I have WEPT into it! That was the thing that it WANTED!
+gm.play: I play the KING! With a side of the SEVEN! | These cards are STALE!
+gm.win: I am VICTORIOUS! There will be CAKE! There would have been cake ANYWAY! | I have COOKED you! All of you! WELL DONE!
+so.over: I will sleep HERE! In the morning, I will make EGGS! You have no CHOICE! | I stay! WHO will watch the PORRIDGE?! It is a NERVOUS porridge!
+wl.hang: {what} is on the WALL! It is above the STOVE! It is the place of HONOR! | I hang {what} beside the LADLES! There is no higher PLACE!
+wl.look: {what}! I was so HUNGRY! And so PROUD! It is the same FEELING! | I look at {what}, and I stir. It makes the soup BETTER.
+@neighbor
+hb: writing a new tune | paper=Four Good Bars | note_block=A Tune With No Ending | music_disc_wait=The Whole Song
+hb.do: Dum da dum... no. Dum da DAH. There you are. | It's got a middle, neighbor. It's just looking for its way home.
+hb.done: Hot off the press, neighbor! {piece}! | That's {piece}. There's a bit in the bridge that's you.
+gm.play: I'll hum if I'm bluffing. Mm-hmm-hmm. ...Forget I said that. | Hit me. Oh, wrong game. Nice beat, though.
+gm.win: And the crowd goes wild! That's a wrap! | That's the high score, folks! Tip your dealer!
+so.over: Mind if I crash here, neighbor? I'll keep it down to a low hum. | Late show's over. Mind if I stay for the early one?
+wl.hang: Hung {what} up, right next to the speakers. | That's {what}, up with the gold records. It's the only gold one.
+wl.look: {what}. Now that was a live show. | Every time I pass {what}, I get the same eight bars in my head.
+@ava
+hb: stitching a quilt | pink_dye=One Square of a Quilt | pink_wool=Half a Quilt | pink_carpet=A Quilt, With Everybody In It
+hb.do: That square's Emma's. It's got jam on it. I sewed round the jam. | It's only scraps, love. That's the whole idea of a quilt.
+hb.done: There! {piece}! Come and be underneath it. | That's {piece}. I'll let you find which bit's you.
+gm.play: I shouldn't tell you, love, but you've your cards the wrong way round. | Is it my go? I was just looking at everybody.
+gm.win: Oh! Did I? How funny. Biscuits all round, then. | I'm so sorry, everybody. I used to play with Emma. One learns to be ruthless.
+so.over: I'll stop the night, if you'll have me. I've left them soup, and a note, and another note. | It's too dark for me to go rattling about. I'll curl up here, and be no bother.
+wl.hang: I've put up {what}. It wanted to be somewhere that I'd pass it. | That's {what}, by the window. I'll dust round it, and I'll have a little cry, and that'll be that.
+wl.look: That's {what}. I tell it to the kettle most mornings. | I was so worried, all through {what}. And so proud. It's usually both.
+@pearlq
+hb: drawing a map of nowhere | paper=A Coastline I Made Up | map=An Island I Made Up | filled_map=A Map of Nowhere, With a Bar
+hb.do: Here be monsters. Here be a VERY nice beach. Here be NO COUNCIL. | If I put a reef there, nobody can visit without ringing first.
+hb.done: Ha! {piece}! I'm Queen of that, as well! | {piece}! It's the only place I've ever ruled where nothing needs signing!
+gm.play: I'll raise you a frigate! ...Fine, a biscuit! | Did you know that I once lost a harbor at this? I got it back. DOUBLE or NOTHING!
+gm.win: And THAT'S why nobody plays the navy! HAH! | I rule the waves! I rule the TABLE! Somebody write that down!
+so.over: I'm staying! If anybody asks, I'm on a diplomatic mission! In my SOCKS! | The palace is miles off, and it's FULL of people who want things. Budge up!
+wl.hang: {what}, on the wall, where a portrait of some admiral ought to be! | I've had {what} hung. I told the Council that it was a naval chart.
+wl.look: Look at {what}! No treaty ever gave me a face like THAT! | {what}. If they ever make me sit for a statue, I want it to be of that.
+@bloo
+hb: stacking stones | gravel=Two Stones, Stacked | cobblestone=Five Stones, Stacked | mossy_cobblestone=Nine Stones, Not Falling
+hb.do: This one. ...No. This one. | It falls down. I put it back up. It's nice, that.
+hb.done: Hrn. {piece}. Don't breathe. | {piece}. Quiet, isn't it? It's a very quiet thing.
+gm.play: I've got cards. They're small. | My turn? Hrn. That one. It's got a bear on. ...It hasn't. It should.
+gm.win: I won. I'll be asleep. | I had all the good ones. I sat on them.
+so.over: Staying. Already lying down. | I sat down. That's it for tonight.
+wl.hang: Put {what} up. Low. So I can see it lying down. | {what}'s up. I leaned on the wall till it stuck.
+wl.look: {what}. Good. | I like {what}. It's got you in it.
+@bender
+hb: (he's digging the Hole) | stick=(a stick, from the Hole) | bone=(an OLD bone, from the Hole) | leather=(somebody's BOOT, from the Hole)
+hb.do: (dig dig dig dig dig. There's a bit of floor missing. He's going to put it back.) | (he's looked into it. He's looked at you. It's coming along.)
+hb.done: (LOOK! {piece}! It was in there ALL ALONG!) | (he's laid {piece} on your foot. It's taken him days. It's yours, if you want it. He'd rather that you didn't.)
+gm.play: (he's got a card. He's chewed it. It's a good card.) | (he's put his paw on the ace. He's no idea. He's wagging. Everybody knows.)
+gm.win: (WOOF! He WON! He doesn't know WHAT! He's doing LAPS!) | (he's got ALL the cards! They're in his MOUTH! That's the RULES, isn't it?!)
+so.over: (he's staying! He's brought his blanket, dragged his blanket, lost his blanket, FOUND his blanket!) | (he's lain down across the door. NOBODY'S going home. It's a SLEEPOVER.)
+wl.hang: (he's jumped up, and nosed it straight. It's {what}. There's a bit of a wet mark on it.) | (he's carried {what} over, ever so gently, and he's whining at the wall till somebody helps)
+wl.look: (he's sitting in front of {what}, tail going. He knows EXACTLY what that is.) | (sniff. {what}. Wag. Sniff. Wag wag.)
+@bones
+hb: (he's collecting lost boots) | leather=(one boot) | string=(one boot, and its laces) | bucket=(a whole boot. With some sea still in it.)
+hb.do: (he's sorting them by size. He's sorting them by CHEW.) | (nudge. That one goes there. No. THERE. Snap.)
+hb.done: (ta-dah, goes the fin! It's {piece}!) | (he's swum you all round it, very slowly. {piece}. There's nobody in it. He checked.)
+gm.play: (go fish, somebody said. Everybody's looked at him. He's grinning.) | (he's bitten the corner off his card. So that he'll know it again.)
+gm.win: (SNAP! He's got the whole pot! He's got the POT! Somebody take the pot off him.) | (he's slapped down five fins. It isn't a hand. Nobody's told him.)
+so.over: (he's drifting about by the ceiling, in his nightcap. He's not going home tonight.) | (he's parked himself over the bed, belly down, like a very toothy cloud)
+wl.hang: (he's stuck it up with something from the seabed. {what}. It's never coming off.) | (nudge. Nudge. It's straight. {what}. He's floated back to look.)
+wl.look: (he goes round and round under {what}, looking up) | (one fin on {what}. One fin on you.)
+@capshun
+hb: writing the great novel | paper=The Opening Line | writable_book=Everything But the Ending | written_book=The Great Novel
+hb.do: "He crossed out a word. He put it back. It was, he felt, a good morning's work." | "'What rhymes with "defenestrate"?' he asked the room. The room had nothing."
+hb.done: "And there it was: {piece}. He held it a moment before he let anybody see that his eyes were wet." | "{piece} was finished. He immediately thought of a better one."
+gm.play: "He held four aces, and the narration did him no favors by saying so." | "'I fold,' said the narrator, who had been told that it was more dramatic."
+gm.win: "He won! It was a twist. He'd rather hoped for one." | "Reader, he won."
+so.over: "He stayed the night. The best chapters are the ones where nobody goes home." | "It was late, and the road was long, and he'd rather hoped that somebody would say so."
+wl.hang: "He hung it on the wall: {what}. A frontispiece." | "{what}, framed. It's what one does with a good chapter."
+wl.look: "He stopped, as he always did, before {what}." | "{what}. It had been the turning point. One never knows, at the time."
+@kettle
+hb: collecting buttons | gold_nugget=Button Number One | iron_nugget=A Button That Matches | amethyst_shard=The BEST Button
+hb.do: One, two, three, button, five, button, SEVEN! | This one's got FOUR holes! FOUR! It's a FANCY one!
+hb.done: I GOT it! I got {piece}! It's SO SHINY! | Look! {piece}! You can hold it! With BOTH hands! Over a PILLOW!
+gm.play: I've got a KING! ...Oh. I wasn't meant to say. ...I haven't got a king! | Is it snap? SNAP! ...Is it NOW?
+gm.win: I won?! I WON! Can we give EVERYBODY a prize?! | Did I WIN?! I only wanted to be LAST, so it'd go on LONGER!
+so.over: I'm sleeping OVER! I brought my TOOTHBRUSH! I haven't got TEETH! | Can I stay?! PLEASE?! I'll sing EVERYBODY to sleep! I only know ONE song!
+wl.hang: I put up {what}! I needed a LADDER! I needed a ladder on a CHAIR! | That's {what} on MY wall! It was too high! So I made the wall LOWER! ...I stood on Dennis!
+wl.look: That's {what}! That one's MINE! And yours! It's OURS! | I say night-night to {what}, every night!
+@henry
+hb: (he's watching one particular fly) | string=(the fly's favorite bit of string) | feather=(where the fly was) | spider_eye=(he isn't saying what happened to the fly)
+hb.do: (he hasn't moved in an hour. Neither has the fly. It's a duel.) | (his tail's flicking. Tick. Tick. Tick.)
+hb.done: (he's put {piece} on the floor, where you'd see it. He's looking the other way.) | ({piece}. It's a trophy. You may admire it. That's long enough.)
+gm.play: (he's lying on the cards. Nobody can play. He's winning.) | (he's looked at your hand, and yawned)
+gm.win: (he won. He was always going to have won.) | (he's put one paw on the pile. It's his. The pile, the table, and the evening.)
+so.over: (he's in somebody else's bed. He's been in it since noon. That's a sleepover, isn't it?) | (it's raining, or it's late, or he just doesn't care to move. It's his house until breakfast.)
+wl.hang: (it's up. {what}. Nobody saw him do it. He'll say it was always there.) | (he's knocked everything off the wall but {what}. That's how he hangs things.)
+wl.look: (he's sitting beneath {what}, with his back to it, as if it had happened to be behind him) | (one long, slow blink, at {what})
+@nia
+hb: (she's hiding string, all over the house) | string=(one bit of string, hidden) | white_wool=(a LOT of string, hidden) | red_wool=(the BIG ball. She's got the BIG ball.)
+hb.do: (under the rug! No, behind the clock! No, in your SHOE!) | (she's forgotten where she put it. She's having the BEST time.)
+hb.done: (she FOUND it! {piece}! She'd hidden it from HERSELF!) | (she's rolled {piece} all the way over to you. Push it! PUSH it!)
+gm.play: (she's batted the ace under the sofa! And the king! And the QUEEN!) | (she's in the box that the cards came in)
+gm.win: (mew?! Everybody's cheering! She's cheering, too! She's under a chair!) | (she's jumped on the pile! They've gone EVERYWHERE! She's won by a MILE!)
+so.over: (she's staying! She's between everybody! She's on everybody! She's the blanket!) | (there's a lump in the blanket. The lump's purring. The lump isn't going home.)
+wl.hang: (she ran up the wall with it! {what}! It's a bit crooked! It's got teeth marks! It's PERFECT!) | (she's hanging off the frame by one claw! It's {what}! It's up! So is SHE!)
+wl.look: (she's reaching up, and up, and pat, pat, pat, at {what}) | (mrrp! {what}! She's looked at you, and at it, and at you!)
+@lightbringer
+hb: growing one sunflower | wheat_seeds=A Seed, and a Promise | oak_sapling=Two Leaves, Looking Up | sunflower=One Sunflower
+hb.do: I mustn't stand too close. The last one grew through the ceiling. | It turns to look at me. Every time. I do get embarrassed.
+hb.done: Oh, come and see! It's {piece}! | {piece}! I've grown a million fields of them. I've never grown just ONE.
+gm.play: I can't hide a good hand. I glow. ...I'm glowing, aren't I? | Everybody, shut your eyes while I look at my cards! They light up!
+gm.win: I won! ...It's rather bright in here. Sorry! That's me! | Oh! I've won! Everybody's shadow just jumped!
+so.over: I'll stay! ...Oh. It's going to be a bit light. I'll go under the blanket. | I'm not up till five. I may as well be not up HERE.
+wl.hang: I've put {what} where the first light falls. I'll see to that part myself. | {what} is on the wall, and I've sent it its own little sunbeam.
+wl.look: {what}. I keep it warm. | It wasn't even sunny, for {what}. I've never minded less.
+@sovereign
+hb: LEARNING TO KNIT | iron_bars=TWO NEEDLES, BENT | gray_wool=A KNOT. A VERY GOOD KNOT. | gray_carpet=A SCARF FOR A SMALL PERSON
+hb.do: THE NEEDLES ARE VERY SMALL. I AM VERY CALM. | I DROPPED A STITCH. IT WENT THROUGH THE FLOOR.
+hb.done: I MADE {piece}. ME. WITH THESE. | BEHOLD {piece}. I USED TO SAY "BEHOLD" ABOUT WORSE THINGS.
+gm.play: I HAVE A SEVEN. IS IT A SECRET. ...OH. | I WILL PLACE THIS CARD. GENTLY. ...I WILL REPLACE THE TABLE.
+gm.win: I HAVE WON, AND NOBODY IS HURT. I DID NOT KNOW THAT YOU COULD DO BOTH. | I WIN. I WILL NOT RULE ANYTHING BECAUSE OF IT. I WILL HAVE A BISCUIT.
+so.over: I AM ASKED TO STAY. I. I WILL STAY VERY STILL ALL NIGHT, SO THAT THEY ASK AGAIN. | IT IS DARK OUTSIDE. I AM TOLD THAT IS A REASON TO STAY. I DID NOT TELL THEM WHO I AM.
+wl.hang: I HAVE HUNG {what}. THE WALL IS SMALL, SO I CHOSE THE BEST ONE. | I ASKED THE WALL IF IT WOULD HOLD {what}. IT IS HOLDING IT. GOOD WALL.
+wl.look: {what}. I WAS ON THE GOOD SIDE. I CHECKED. | I STAND BEFORE {what}. PEOPLE USED TO STAND BEFORE ME. THIS IS BETTER.
+@glitch
+hb: finding every secret | redstone=S3CR3T 1/3 | repeater=S3CR3T 2/3 | compass=S3CR3T 3/3
+hb.do: "W4LL-HUGG1NG. 1T'S 4N 4RT." | "TH3R3'S 4LW4YS 4 F4LS3 W4LL. 1T'S N3V3R TH3 0N3 Y0U TH1NK."
+hb.done: "{piece}! D4 D4 D4 D44444!" | "4CH13V3M3NT UNL0CK3D: {piece}!"
+gm.play: "1 S4V3D B3F0R3 TH1S H4ND. JUST S4Y1NG." | "C4RD G4M3 1NS1D3 4 G4M3. TH3 B3ST K1ND 0F S1D3 QU3ST."
+gm.win: "V1CT0RY SCR33N! PR3SS X T0 G3T CH33RS!" | "SP33DRUN! N3W R3C0RD!"
+so.over: "C0-0P SL33P M0D3 3N4BL3D! TW0 B4RS 0F ZZZ!" | "4UT0S4V3 P01NT: Y0UR FL00R."
+wl.hang: "SCR33NSH0T S4V3D: {what}." | "1M4G3 M0UNT3D: {what}. R3S0LUT10N: P3RF3CT."
+wl.look: "R3PL4Y: {what}. R3PL4Y. R3PL4Y." | "F4V0R1T3 L3V3L: {what}."
+@gdoodle
+hb: (she's rehearsing the Honk) | feather=(a first rehearsal. There were feathers.) | goat_horn=(a dress rehearsal) | golden_carrot=(the PRIZE, for the Honk. She judged it.)
+hb.do: (honk. HONK. hoNK. No. From the top.) | (she's got a little stage. It's a box. It's a BIG stage.)
+hb.done: (she's presenting {piece}! She's bowing! She's STILL bowing!) | ({piece}! Hold for applause. HOLD. ...HONK!)
+gm.play: (she's sat on the deck. She says it's hatching.) | (HONK! She's played a leaf. She says that it's a good card.)
+gm.win: (she won! She LOST! She's celebrating ANYWAY! HONK HONK HONK!) | (somebody else won. She's taken their medal. She's wearing it. HONK.)
+so.over: (she's packed a bag. It's all bread. She's staying till the bread's gone.) | (she's nesting. In a hat. It isn't her hat.)
+wl.hang: (it's up! {what}! It's upside down! So was SHE, when she did it!) | (there's been a ceremony! There's been a ribbon! {what}'s up, and there's cake!)
+wl.look: (she's standing before {what}, one foot up, neck out, exactly as she stood on the day) | (HONK, at {what}. It's a salute.)
+@gem
+hb: (it's painting the whole sky, one bit at a time) | light_blue_dye=(a very small bit of sky) | blue_dye=(half a sky, with a bird) | light_blue_banner=(THE SKY)
+hb.do: :) ...:) ...(it's doing the clouds) | >_< !! (it's gone over the line. ...:D It's a bird now!)
+hb.done: \o/ TA-DAAA (it's holding up {piece}) | *o* !!! (there's a tiny you in the corner of {piece}, waving)
+gm.play: o_o ...:3 (it's drawn itself a better card) | ._. ...:O !! (it's a TERRIBLE liar)
+gm.win: \(^o^)/ (it's drawn a trophy. It's drawn EVERYBODY a trophy.) | :O !!! (it's drawn the last card. It's drawn FIREWORKS.)
+so.over: ^_^ zz (it's drawn two moons. One for each of them.) | \o_ (it's drawn a tent. In the middle of the room.)
+wl.hang: :D (it's painted {what}. The paint's still wet!) | *_* (it's hung {what}, and it's drawn a frame round the frame)
+wl.look: ^^ (it's looking at {what}. It's looking at you. It's drawn a line between.) | *_* (it's added another star to {what})
+@keeper
+hb: knitting something enormous | white_wool=The First Row | yellow_wool=The First Hundred Rows | yellow_carpet=Something Enormous (Mind the Sleeves)
+hb.do: Knit one, purl two, knit one, purl... no, dear, I don't know what it is either. | It's got five sleeves so far. Somebody'll turn up.
+hb.done: Cast off! {piece}! | There we are, dear. {piece}. I'll know who it's for when they walk in.
+gm.play: I've tied all of yours together, dear. You'll have to play the lot. | Old maid? I beg your pardon! ...Oh, the GAME.
+gm.win: Well, look at that! It all came together at the last row! | That's what comes of holding on to your ends, dears!
+so.over: I'll stop the night, dear. I've brought my wool. It's outside. It wouldn't fit. | Oh, it's a long way home, and I've only this ball left. I'll stop here.
+wl.hang: I've pinned up {what}. With a good strong thread. | There's {what}, dear, on its own little hook. I've tied the other end to me.
+wl.look: {what}. That's where your thread went twice round mine. | I give {what} a little tug, now and then. It holds.
+@vexis
+hb: having a hobby | clock=A Schedule for Having a Hobby | flower_pot=A Hobby (It Is a Plant) | dandelion=A Hobby, In Bloom
+hb.do: I am having a hobby. I have allotted it an hour. I have gone over by two. | It serves no function. I water it. It is the best part of my day.
+hb.done: Progress. {piece}. I would like to show it to everyone in order of rank. ...In any order. | {piece}. I did that. Nobody told me to.
+gm.play: You are bluffing. ...I am told that I am not to announce it. | I have calculated the odds. I will ignore them. That is called "fun."
+gm.win: I have won. I will now be gracious. I looked it up. | I won by eleven points. I am told that nobody was counting. I was counting.
+so.over: I have been invited to stay. I accept. I accepted before the end of the sentence. | I am off duty, it is dark, and you have a floor. I have run the numbers.
+wl.hang: I have mounted {what}. In the fleet, walls were blank. I used to wonder what was missing. | I have affixed {what} at eye level. At YOUR eye level. I will bend.
+wl.look: {what}. I have reviewed it forty-one times. It holds up. | When I doubt my defection, I look at {what}. I do not doubt it for long.

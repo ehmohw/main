@@ -313,6 +313,8 @@ host by `Bodies.kin` (a shared tag stem, NPC with NPC), so a new display that is
   from your bed (`RestMixin`). A tamed animal is its owner's to name. A new main follower needs its lines there.
 - `RoomDays` (3.7n, `days.txt`) - mornings, bedtimes, rain, a cold now and then (soup cures it: +10), knocking (a punch on the door; in creative the first punch is only a knock) or barging in, "Stay a while" on the frame's page (codes 99804-99807,
   +4 once a day), and something it liked broken or put back (`dc.*`). **None of the knocking or redecorating ever counts against you (the owner's rule).** A new main follower needs its lines there.
+- `Hobbies` (3.7o, `hobbies.txt`) - a hobby each, a step further on real days you call in (2, 5, 10), its pieces going up in the room; a wall about you (`memories`: bosses, storms, trips, from `Bonds.Memo`), hung in empty frames or on
+  shelves; cards of an evening (`Party` "game"); and sleepovers (`Live.over`: a visit that runs into the night). A new main follower needs `hb` (the hobby, then `look=name` three times) and the other keys.
 - `HeistSize` (3.5w, `body/`) - every size toggle held at companion size in the vault; a new size toggle goes in its `SIZES`.
 - `ChaosBoss` - the Gem of Chaos's fight: every blow is shown before it lands. `#cxfight bm.bm` 1 keeps Stalkers away.
 - **Buttons are the mod's (the owner's rule).** A press goes as the mod's packet to `Ui.press`, which runs the compiled router at once: no

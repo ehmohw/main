@@ -84,7 +84,7 @@ public final class Rooms {
 
 	// ------------------------------------------------------------------------------------------------ what's kept with the world
 	static final class Room { String dim, owner, ownerName, key; int x, y, z; transient int outSince, backSince; }
-	static final class Home { long sickDay = -1, nextSick = -1, stayDay = -1, doorDay = -10; final Map<String, String> pets = new LinkedHashMap<>(); boolean caged; long askDay = -10; long box, callDay = -1; int calls; String seenId; int best; long visitDay = -1; boolean moved; Map<String, Long> taken = new HashMap<>(); Set<String> put = new HashSet<>(), shown = new HashSet<>(), kinds = new HashSet<>(), feared = new HashSet<>(), noted = new HashSet<>(), talked = new HashSet<>(); List<String> news = new ArrayList<>(), wants = new ArrayList<>(); long noteDay = -1, treatDay = -1; String treat, seen; }
+	static final class Home { int hobbyDays, hobbyStage; long hobbyReal = -1, wallDay = -1, overDay = -10; long sickDay = -1, nextSick = -1, stayDay = -1, doorDay = -10; final Map<String, String> pets = new LinkedHashMap<>(); boolean caged; long askDay = -10; long box, callDay = -1; int calls; String seenId; int best; long visitDay = -1; boolean moved; Map<String, Long> taken = new HashMap<>(); Set<String> put = new HashSet<>(), shown = new HashSet<>(), kinds = new HashSet<>(), feared = new HashSet<>(), noted = new HashSet<>(), talked = new HashSet<>(); List<String> news = new ArrayList<>(), wants = new ArrayList<>(); long noteDay = -1, treatDay = -1; String treat, seen; }
 	static final class Data { Map<String, Room> rooms = new HashMap<>(); Map<String, Home> homes = new HashMap<>(); }
 	private static Data data = new Data();
 	private static Path file;
@@ -109,6 +109,7 @@ public final class Rooms {
 	static final class Live {
 		final Map<String, Integer> away = new HashMap<>(); final Set<String> met = new HashSet<>();      // (Pets)
 		final Map<String, RoomDays.Lost> broken = new HashMap<>(); String sorry, glad; int sorryAt = -100000, gladAt = -100000, sadAt = -100000;
+		boolean force, over; long overAsked = -1; ItemFrame look;                      // (staying the night; Hobbies)
 		boolean knocked, door, slept, rained; int doorAt = -1, barged = -100000, sneeze, moan; long bedDay = -1; UUID with; String how = "";      // (RoomDays)
 		net.minecraft.world.entity.Mob pet; RoomLife.Perch perch; Props.Prop prop; String lastAct = "", heard = ""; long prayed = -1, fought = -1; int acUntil, acStep, heardAt = -100000, bothered = -100000, nextParty, nextCall; boolean sat, quiet, snoop, took; int snoops; // (RoomLife)
 		int astray, awake;                                                  // (woken: no bed till then)
@@ -866,7 +867,7 @@ public final class Rooms {
 		return it;
 	}
 
-	private static ItemStack keepsake(net.minecraft.world.item.Item like) {
+	static ItemStack keepsake(net.minecraft.world.item.Item like) {
 		ItemStack it = new ItemStack(Items.PAPER);
 		Identifier look = new ItemStack(like).get(DataComponents.ITEM_MODEL);
 		if (look != null) it.set(DataComponents.ITEM_MODEL, look);
@@ -1164,6 +1165,9 @@ public final class Rooms {
 
 	static boolean night(ServerLevel lv) { long t = lv.getServer().overworld().getDefaultClockTime() % 24000L; return t >= 12800 && t < 23300; }
 
+	/** the end of the afternoon: when somebody might drop in and stay */
+	static boolean evening(ServerLevel lv) { long t = lv.getServer().overworld().getDefaultClockTime() % 24000L; return t >= 11000 && t < 12800; }
+
 	/** true while it's about something */
 	private static boolean doing(ServerLevel lv, Live l, Life.S st, ServerPlayer near, boolean close) {
 		if (l.task.isEmpty()) return false;
@@ -1246,7 +1250,7 @@ public final class Rooms {
 			for (BlockPos b : l.scan.stands) { double d = Math.abs(Math.sqrt(b.distToCenterSqr(l.pic.at)) - 2.2); if (d < bd) { bd = d; by = b; } }
 			if (by != null) { task(l, st, "art", null, Vec3.atBottomCenterOf(by), 200); return; }
 		}
-		if (!night(lv) && !RoomDays.sick(l, lv) && Life.now >= l.nextCall && Life.chance(0.05) && callOn(lv, l, st)) return;
+		if (!night(lv) && !RoomDays.sick(l, lv) && Life.now >= l.nextCall && Life.chance(evening(lv) ? 0.12 : 0.05) && callOn(lv, l, st)) return;
 		if (RoomLife.choose(lv, l, st, near, close)) return;
 		int r = rnd(100);
 		if (r < 40 && !l.scan.liked.isEmpty()) {
@@ -1330,6 +1334,23 @@ public final class Rooms {
 		TamableAnimal f = l.host;
 		int t = Life.now - l.visitAt;
 		if (l.snoop && o != null && o.host == null && st != null && t < 1500) { snoop(lv, l, o, st, near, close, t); return; }
+		// (3.7o: a visit that's run into the night may turn into a sleepover)
+		if (l.arrived && night(lv) && !l.over && l.overAsked != day(lv) && o != null && o.host != null && st != null && l.visitAt > 0) {
+			l.overAsked = day(lv);
+			if ((l.force || Life.chance(0.55) && l.h.overDay + 3 < day(lv)) && Dangers.has(l.r.key, "so.over")) {
+				l.force = false; l.over = true; l.h.overDay = day(lv); dirty = true;
+				if (close && !Chatter.hushed(near)) Words.say(near, f, Dangers.word(l.r.key, "so.over"), Chatter.Kind.PACK, "happy", "cheer");
+			}
+		}
+		if (l.over) {
+			if (st == null || o == null || o.host == null || !night(lv) || l.visitAt < 0 && t > 50000) { l.over = false; if (st != null && st.lying != 0) Life.end(st); l.visitAt = Life.now - 1501; t = 1501; }
+			else {
+				long clock = lv.getServer().overworld().getDefaultClockTime() % 24000L;
+				if (st.lying == 0 && Life.now >= l.awake && (clock > 15000 || clock > 13800 && o.task.equals("sleep"))) { st.moveTo = null; f.getNavigation().stop(); Life.lie(st, Set.of("biped", "robe").contains(st.r.kind) ? 1 : 2); }
+				else if (st.lying == 0 && t % 200 < 20) { f.getLookControl().setLookAt(o.host, 40, 40); Life.gesture(f, new String[] { "nod", "laugh", "tilt" }[rnd(3)], 30, o.host.getId()); }
+				return;
+			}
+		}
 		// (the owner: "Two followers visiting and chatting may decide to visit a third follower together")
 		if (st != null && o != null && o.host != null && l.arrived && t > 1500 && !night(lv) && o.visiting == null && Life.STATES.get(o.host) instanceof Life.S os && Life.free(os) && o.task.isEmpty() && Life.chance(0.4)) {
 			l.h.calls = Math.max(0, l.h.calls - 1);                                                // (it's all the one outing)
@@ -1491,6 +1512,7 @@ public final class Rooms {
 		if (!s.fear.isEmpty()) b.add(Component.literal(i.name() + " doesn't like the look of " + String.join(" or ", s.fear.stream().map(Pic::name).distinct().toList()) + ".").withColor(0xE09060));
 		b.add(Component.literal("Call in once a day: +" + (1 + 2 * t) + " bond. Each time the room gets better than it's ever been, more again.").withColor(0x808080));
 		if (RoomDays.sick(l, lv)) b.add(Component.literal(i.name() + " is under the weather today. A bowl of soup would help.").withColor(0xE0C080));
+		if (Hobbies.page(l) != null) b.add(Component.literal(Hobbies.page(l)).withColor(0xB8E0A0));
 		for (String x : Pets.page(l)) b.add(Component.literal(x).withColor(0x9AD0FF));
 		if (!l.h.taken.isEmpty()) b.add(Component.literal("Something of theirs is missing.").withColor(0xC08080));
 		var common = new CommonDialogData(Component.literal(i.name() + "'s Room").withColor(i.color()), Optional.empty(), true, false, DialogAction.CLOSE,

@@ -6,10 +6,10 @@ dy.morn: Morning! I've been up for AGES! I've been up since NOW! | I dreamed tha
 dy.bed: One more chapter. One more PAGE. One more... okay. Goodnight! | Goodnight, {you}! Goodnight, axe! Goodnight, everybody in the book!
 dy.rain: It's RAINING! That's READING weather! That's the BEST weather! | Can we go and jump in it? After this page? And then jump in it AGAIN?
 sk.ill: I'm fide. I'm totally fide. ACHOO! ...I'm a little bit not fide. | Everything's wobbly, and my nose is a tap. Will you read to me?
-sk.soup: Soup! You made me SOUP! ...I feel better already! I feel better, and I haven't even had any!
+sk.soup: Soup! You made me SOUP! ...I feel better already! I feel better, and I haven't even had any! | It's got ALPHABET in it! Look, I've found an E! That's ME!
 st.story: Okay! So! There's this girl, and she finds a door in a tree, and EVERYBODY says don't open it. So she knocks. That's ALL she had to do! Nobody'd ever knocked! | Once there was a very small dragon who was scared of the dark, so he lit a candle. With his NOSE. And then he wasn't, and also he was in trouble.
-st.snack: Halves! No, you have the big half! No, YOU! ...Okay, I'll have the big half.
-st.quiet: This is nice. We don't even have to talk! I'm not talking. I'm being so quiet. ...Hee hee.
+st.snack: Halves! No, you have the big half! No, YOU! ...Okay, I'll have the big half. | I saved you the one with the most icing. I only licked the plate.
+st.quiet: This is nice. We don't even have to talk! I'm not talking. I'm being so quiet. ...Hee hee. | Shh. Listen. That's the sound of nothing being wrong.
 kn.who: Who is it?! Is it YOU? Come in, come in! | You KNOCKED! Nobody ever knocks! It's like I live in a real HOUSE!
 kn.barge: Eep! You have to KNOCK! I could've been doing ANYTHING! I was doing a voice! | There's a DOOR! It goes knock knock! ...Hi, though! Hi!
 kn.nodoor: Could I have a door? A real one? I've got secrets! I've got at least TWO!
@@ -20,10 +20,10 @@ dy.morn: Don't. Not till I've had water. ...Morning. | Up already. Somebody has 
 dy.bed: I'm going to bed. If anything attacks us, tell it I'm asleep. | Night. Don't stay up. ...I mean it.
 dy.rain: Rain. Should've been snow. Still. It'll do. | I like it, when it's loud on the roof. You can't hear anybody TALK.
 sk.ill: I'm not sick. I'm sitting down. In a blanket. By choice. ACHOO. | If you tell Leo that I sneezed, I'll deny it.
-sk.soup: You made that? For me? ...It's too hot. It's fine. It's good. Thanks.
+sk.soup: You made that? For me? ...It's too hot. It's fine. It's good. Thanks. | Who told you? ...Leo told you. ...It's good soup.
 st.story: Two hunters go out. One talks. One comes back with dinner. That's it. That's the story. The moral's "shut up." | There was a wolf on the ridge, one winter. It watched me. I watched it. We both had better things to do. I think about that wolf a lot.
-st.snack: Here. I was saving it. No, take it, before I change my mind.
-st.quiet: ...You can stay. You're doing it right.
+st.snack: Here. I was saving it. No, take it, before I change my mind. | Eat. You look like a twig.
+st.quiet: ...You can stay. You're doing it right. | Don't talk. ...No, stay. Just don't talk.
 kn.who: Yeah. It's open. | You knocked. Huh. Okay. You can come in.
 kn.barge: DOOR! It's got a HANDLE and EVERYTHING! | Do you want an arrow? Because THAT'S how you get an arrow.
 kn.nodoor: You know what this room's missing? A door. A thick one.
@@ -34,10 +34,10 @@ dy.morn: Morning. All quiet out there. | You're up. Good. I made tea.
 dy.bed: Checked the doors. Goodnight. | Goodnight. Wake me, if you need.
 dy.rain: Rain. The roof's holding. | Good night to be indoors.
 sk.ill: It's nothing. Just a cough. | I can stand. ...I'll sit.
-sk.soup: You didn't have to. ...Thank you.
+sk.soup: You didn't have to. ...Thank you. | That helps. More than you know.
 st.story: A man kept a gate. Nobody came. Good. | There was a bridge. We held it. Home.
-st.snack: Half's yours. Bigger half.
-st.quiet: This is enough.
+st.snack: Half's yours. Bigger half. | Bread's fresh. Sit.
+st.quiet: This is enough. | Good company. Good and quiet.
 kn.who: It's open. Come in. | Good knock. Come in.
 kn.barge: Knock, please. I nearly threw something. | Next time, knock. It's all right.
 dc.broke: Oh. I liked that one. | Looks bare there now. It's all right.
@@ -47,10 +47,10 @@ dy.morn: MORNING! Is it? What DAY is it?! What YEAR is it?! Don't tell me! | I s
 dy.bed: Goodnight! If I float, just poke me back down! | I'm shutting my eyes! Nobody touch anything! ESPECIALLY me! In my sleep! I'm dangerous!
 dy.rain: Did I do that? The rain? ...I'm gonna say yes! | Bucket's out! Free water! It's not free SOUP, but it COULD be!
 sk.ill: Every time I sneeze, a frog comes out. ACHOO! ...See? That one's Gary. | I think I caught something. It's a cold. I thought it'd be BIGGER.
-sk.soup: SOUP! It's a POTION! It's a potion made out of DINNER! I'm CURED!
+sk.soup: SOUP! It's a POTION! It's a potion made out of DINNER! I'm CURED! | Whoa! It went all the way to my TOES! I've still GOT toes!
 st.story: Okay so there's this wizard, right? Handsome. And he says the wrong word, and his beard goes to the MOON. The whole beard! And he goes, "Eh." And he grew ANOTHER one! The end! It's based on somebody! | Once upon a time, there was a door that only opened if you were nice to it. And nobody could get in for a HUNDRED years. And then a guy tripped, and he said "Sorry, door." BOOM. Open. True story! Probably!
-st.snack: Cookie? It's from my sleeve! It's a CLEAN sleeve! It's the clean ONE!
-st.quiet: Shhh. We're bein' quiet. ...This is hard! Is it hard for you?!
+st.snack: Cookie? It's from my sleeve! It's a CLEAN sleeve! It's the clean ONE! | I made it with MAGIC! ...And an oven! It was MOSTLY the oven!
+st.quiet: Shhh. We're bein' quiet. ...This is hard! Is it hard for you?! | Nothin's on fire! You notice that?! It's kinda NICE!
 kn.who: WHO GOES THERE?! ...Oh, it's you! Say the password! It's "cheese"! | It's OPEN! The door is, too!
 kn.barge: AAAH! I turned the kettle into a GOOSE! See what you made me DO?! | Whoa! I thought you were the LAW! ...What? Nothing! HI!
 dc.broke: HEY! That was holding up my THOUGHTS! | Aw, not {thing}! We were just getting to KNOW each other!
@@ -60,10 +60,10 @@ dy.morn: You slept. I watched the walls for you. They didn't do anything. | Morn
 dy.bed: I'm going to lie still, and be nothing for a while. It's the best part. | Goodnight. Mind what you dream. I'm only next door to it.
 dy.rain: Listen. It sounds as if everybody were whispering at once. They aren't, tonight. It's only water. | Oh, let it come down. It washes nothing off. It's a comfort to hear it try.
 sk.ill: I've a chill. How absurd. I hadn't known there was enough of me to catch one. | Don't come close. I feel thin, today. I feel like a voice in a pipe.
-sk.soup: You carried it all this way, and you didn't spill. Why? No, truly. Why? ...It's warm.
+sk.soup: You carried it all this way, and you didn't spill. Why? No, truly. Why? ...It's warm. | It hasn't got anything in it but soup. No pity at all. I looked.
 st.story: There was a man who buried his shame under the floor, and laid a carpet. Every guest admired the carpet. He never slept again. ...That one isn't about you. You can breathe out. | Two people told one another the truth, all in one night. I went hungry. I stood outside, and I listened. I didn't understand a word. I've been trying to, ever since.
-st.snack: Eat. I'll have the crumbs. I like what's left when somebody's been happy.
-st.quiet: You're not hiding anything, just now. It's very quiet in there. I like it.
+st.snack: Eat. I'll have the crumbs. I like what's left when somebody's been happy. | Share it with me. I can't taste it. I can taste that you wanted to.
+st.quiet: You're not hiding anything, just now. It's very quiet in there. I like it. | Stay just like that. You've gone all soft at the edges.
 kn.who: You knock. As though I couldn't feel you, standing there, deciding to. Come in. | Come in. You were always going to.
 kn.barge: You came straight in. Nothing to hide at all. How I envy you. | Barged in. Now I'm the one who feels seen. How peculiar.
 dc.broke: Oh. I'd grown used to {thing}. I didn't know that I could. | You broke it, and you looked at me to see. Yes. I felt it. A very small one.
@@ -73,10 +73,10 @@ dy.morn: Dawn. I've been up two hours. Fields don't care how you slept. | Mornin
 dy.bed: I'm for bed. I sleep light. Don't go creeping. | A roof, a bed, and nobody hammering at the door. I'll not get used to it.
 dy.rain: That's good for the barley. Whoever's barley it is. | Rain on the roof's a fine thing, when there IS a roof.
 sk.ill: I've worked through worse. ...I've sat down through this. | It's a cough. Lords get "ailments." I've a cough.
-sk.soup: You'd bring it to me on a tray, would you? ...No, don't take it back. Nobody ever has, that's all.
+sk.soup: You'd bring it to me on a tray, would you? ...No, don't take it back. Nobody ever has, that's all. | It's hot, and it's free. I don't know what to do with my face.
 st.story: A lord once asked a farmer the price of bread. Farmer says, "Depends. Are you buying it, or taking it?" That's the whole tale. It's a short one. It was a short lord. | There was a man who hated so long that he forgot what for. So somebody handed him a spade. He'd dug half a field before he noticed that he'd stopped.
-st.snack: Heel of the loaf. That's the best bit. I don't offer it to just anybody.
-st.quiet: Sit. You don't owe me a word. I like that in a person.
+st.snack: Heel of the loaf. That's the best bit. I don't offer it to just anybody. | Cheese. Don't ask where it's from. ...The shop. I PAID. Don't tell anybody.
+st.quiet: Sit. You don't owe me a word. I like that in a person. | No bells. No boots on the stair. That's all I ever wanted.
 kn.who: Who's asking? ...Ah. Come on, then. | A knock. That's manners, that is. In you come.
 kn.barge: The last ones who came in without knocking had a warrant. | I'd half a hand on the scythe. KNOCK.
 kn.nodoor: I'd be glad of a door. I've had my fill of people walking in.
@@ -87,10 +87,10 @@ dy.morn: One wakes. One finds that one is still oneself. One makes tea. | Good m
 dy.bed: I retire. Nobody is to need me until nine. | Goodnight. I shall lie awake regretting things, in alphabetical order. I am up to "M."
 dy.rain: Rain. At last, weather with a sense of occasion. | I ought to be standing at a window, in this. ...I am standing at a window. Good.
 sk.ill: I am dying. ...I am told that it is a cold. | A sneeze. In front of PEOPLE. Leave me, and send my apologies to everybody.
-sk.soup: You brought it yourself? In a bowl? I have had banquets that meant less. Do not repeat that.
+sk.soup: You brought it yourself? In a bowl? I have had banquets that meant less. Do not repeat that. | It wants salt. It wants nothing. I am a liar. It is the best soup that I have ever had.
 st.story: A tyrant was once offered a flower. He had it examined for poison. It was only a flower. He kept it for years, looking for the poison. ...I still have it, somewhere. | There was a very proud man, who was sorry, and could not find the word for it. So he began to hold doors. He holds a great many doors, these days.
-st.snack: I shall share. Mark the date. I am told that one simply... breaks it in half?
-st.quiet: Remain. I am not lonely. I merely happen to be better with somebody there.
+st.snack: I shall share. Mark the date. I am told that one simply... breaks it in half? | A tart. I made it. It leans. We shall speak of it no further.
+st.quiet: Remain. I am not lonely. I merely happen to be better with somebody there. | How restful it is, to be feared by nobody.
 kn.who: Enter. | A knock! Civilization endures. You may come in.
 kn.barge: One is ANNOUNCED. One does not merely OCCUR. | I was practicing an expression. You will forget it.
 kn.nodoor: I note the absence of a door. I had an iron one, forty feet high. I would settle for oak.
@@ -101,10 +101,10 @@ dy.morn: MORNIN', boss! The early bird gets the worm! I'm sellin' WORMS! | Rise 
 dy.bed: Closin' up! Everything must go! To BED! | Night, boss! Count some sheep! I'll give ya a price on 'em!
 dy.rain: Rain! UMBRELLAS! I got UMBRELLAS! ...I sold my umbrella. I'm WET. | You hear that? That's the sound of a hundred people needin' HATS!
 sk.ill: I got the sniffles, boss. I'm marked DOWN. | Everything's half off today. Mostly me.
-sk.soup: Soup? On the HOUSE? ...That's the nicest deal anybody ever cut me.
+sk.soup: Soup? On the HOUSE? ...That's the nicest deal anybody ever cut me. | That's PREMIUM soup! I could move a THOUSAND of these! ...I ain't sharin' it!
 st.story: So there's this penguin, right? Great lookin' penguin. He sells a guy a map. Guy says, "Where's it go?" Penguin says, "That's the DELUXE map." Guy comes back a week later, RICH. Penguin never even LOOKED at it! | Fella walks in, wants to buy my smile. I says, "It ain't for sale." FIRST TIME I EVER SAID THAT! I had to go lie DOWN!
-st.snack: Split it with ya! Sixty-forty! ...Fine! Fifty-fifty! You're KILLIN' me!
-st.quiet: No sales pitch. Swear. ...I'm just sittin' here. ...It's killin' me, boss, but it's nice.
+st.snack: Split it with ya! Sixty-forty! ...Fine! Fifty-fifty! You're KILLIN' me! | Free sample! You're gonna want the BOX! ...Nah, it's just for you.
+st.quiet: No sales pitch. Swear. ...I'm just sittin' here. ...It's killin' me, boss, but it's nice. | Know what I'm sellin' right now? Nothin'. FEELS weird.
 kn.who: We're OPEN! We're ALWAYS open! | A CUSTOMER! ...Oh, it's you! Even BETTER!
 kn.barge: Walk-ins WELCOME! | HEY! You scared the PRICES off me!
 dc.broke: HEY! That was my BEST PIECE! That was the CENTER of the DISPLAY! | Whoa, whoa, whoa! Did we SELL that?! What'd we GET?!
@@ -114,10 +114,10 @@ dy.morn: Eight bells! Up, ye... I'm the only one here. Morning! | Slept like the
 dy.bed: Drop anchor. That's me done. | Goodnight! If the room starts to roll, that's only me snorin'!
 dy.rain: Ahh! That's more like it! I was dryin' OUT! | Rain on a roof! It's the sea, comin' to visit!
 sk.ill: I've a cold. I'm a DROWNED man, and I've got a COLD! | Me nose is runnin' faster than me ship ever did.
-sk.soup: Broth! A proper hot broth! I'd weep, if ye could tell the difference!
+sk.soup: Broth! A proper hot broth! I'd weep, if ye could tell the difference! | Ahh. That's warmed me right down to the plank.
 st.story: There was a lighthouse, and a keeper, and never a ship. He lit it every night, regardless. And one night, one came in, out of a storm. "How'd ye know we were out here?" says they. "I didn't," says he. | A crew found an island with everything on it. Gold, fruit, singin'. They all stayed. All but the cook. He'd left a pot on. He's the only one who ever told of it.
-st.snack: Hardtack and jam! Tap it first. If it moves, it's extra.
-st.quiet: Calm water. Ye don't get much of it. Sit in it a while.
+st.snack: Hardtack and jam! Tap it first. If it moves, it's extra. | A bit o' salt cod! It's older than ye are! It's PERFECT!
+st.quiet: Calm water. Ye don't get much of it. Sit in it a while. | Flat calm. A man could hear his own barnacles.
 kn.who: Permission granted! Come aboard! | Knock like a sailor! Come in like one, too!
 kn.barge: BOARDERS! ...Oh, it's only ye! | Ye'd have been keelhauled for that, once! Come in, come in!
 dc.broke: Overboard with it, is it? ...I'd a soft spot for that. | Ye've scuttled {thing}! Give me a moment. I've me hat off.
@@ -127,10 +127,10 @@ dy.morn: Morning. I did not sleep. I watched it come. It was worth it. | The sun
 dy.bed: I shall go and lie where a bed is. It is mostly for the look of the thing. | Goodnight. I will be here. I am always here.
 dy.rain: It is raining. I remember what that felt like. Cold, and then your collar. | The rain does not know that I'm here. We are alike in that.
 sk.ill: I am a little faint. More than usual, I mean. You can see the wallpaper. | I believe that I have a chill. Everyone else says that I AM one.
-sk.soup: I cannot drink it. But put it there, where I can feel that it's warm. ...Yes. That's better.
+sk.soup: I cannot drink it. But put it there, where I can feel that it's warm. ...Yes. That's better. | I can almost taste it. There was a kitchen, once... no. It is gone. But it was kind.
 st.story: A king had a chair that nobody else might sit in. When he died, they left it empty, for respect. In the end, a child climbed up in it, to eat an apple. The king was very glad. He had been hoping that somebody would. | A man stood a hundred years at a window, waiting for somebody. She had been standing at the next window, doing the same. One night, they both turned their heads.
-st.snack: Please, eat. I shall watch. ...That sounded less strange in my head.
-st.quiet: Thank you for not filling it. Most people fill it.
+st.snack: Please, eat. I shall watch. ...That sounded less strange in my head. | Have the last one. I have been looking at it for an hour. It is all I can do with it.
+st.quiet: Thank you for not filling it. Most people fill it. | I had forgotten that silence could have two people in it.
 kn.who: You knock. For a ghost. How kind. | Come in. The door and I have stopped speaking, but do come in.
 kn.barge: Do not apologize. I have never once used a door. | Oh! ...You startled me. That is meant to go the other way.
 dc.broke: It has gone. Things do. I had only hoped that this one might stay a little. | I shall go on seeing {thing} there. I am good at that.
@@ -140,10 +140,10 @@ dy.morn: Good morning! I slept with my eyes open! I ALWAYS do! It's EXHAUSTING! 
 dy.bed: Goodnight! Do put a cloth over me! Not a WARM cloth! | I'm off to the bottom! Of the TANK! Don't be alarmed!
 dy.rain: It's coming down in BUCKETS! I love buckets! In MODERATION! | The whole WORLD'S a tank today! How NICE for everybody!
 sk.ill: I'm not myself! I'm floating a bit SIDEWAYS! Is that bad?! That's BAD, isn't it?! | I've a temperature! It's the same as the ROOM'S! Is THAT right?!
-sk.soup: Soup! ...It's not FISH soup?! ...It ISN'T! Oh, you DEAR friend! Pour it in! No! Don't pour it in!
+sk.soup: Soup! ...It's not FISH soup?! ...It ISN'T! Oh, you DEAR friend! Pour it in! No! Don't pour it in! | Oh, it's WARM! It's gone all round me! It's like a HUG with CARROTS in!
 st.story: There was a fish who wanted to see the sky. So he JUMPED! And he SAW it! And then he had a very, very long think about it, all the way DOWN! He's still telling people! | A snail and a goldfish had a RACE! And the goldfish forgot! And the snail WON! And the goldfish was so PLEASED for him! He'd no idea that he'd been in it!
-st.snack: Kelp! Have a nibble! Mind the end with the... no, that's just MORE kelp!
-st.quiet: We needn't say a thing! ...Glub. ...Sorry. That one got out.
+st.snack: Kelp! Have a nibble! Mind the end with the... no, that's just MORE kelp! | A little seaweed biscuit! It's a bit damp! It's ENTIRELY damp!
+st.quiet: We needn't say a thing! ...Glub. ...Sorry. That one got out. | One can hear the bubbles! That one was mine!
 kn.who: Who's THERE?! Are you a CAT?! | A knock! Not a TAP! Oh, thank you! Come in!
 kn.barge: EEK! ...Oh! It's a FRIEND! I went right behind the CASTLE! | You made WAVES! Actual WAVES!
 dc.broke: Oh! {thing}! It was there, and then it was NOT there! That's my whole FEAR! | I'd positioned myself to LOOK at that!
@@ -153,10 +153,10 @@ dy.morn: Mornin'! Been up since four! Moved a wall! | Up ye get! There's dayligh
 dy.bed: Tools down. Lamp out. Night! | That's the shift. I'll be asleep before me hat's off.
 dy.rain: Checked every joint in that roof. Let it try. | Rain! Good day for indoors work! ...EVERY day's a good day for indoors work!
 sk.ill: I'm off me nails, today. | Got a cold. Dropped a hammer. Didn't even SHOUT at it.
-sk.soup: Proper soup! Ye could stand a spoon up in that! ...That's the finest thing I've ever heard meself say.
+sk.soup: Proper soup! Ye could stand a spoon up in that! ...That's the finest thing I've ever heard meself say. | By heck. That'd put the mortar back in anybody.
 st.story: Lad builds a bridge. Another lad says, "It'll never hold." Forty years, it holds. And who crosses it every mornin'? The other lad. Never said sorry. Fixed the handrail, though. | There was this door that squeaked. Drove everybody up the wall. So one night, robbers come, and SQUEAK! Whole house awake! I've never oiled a hinge since!
-st.snack: Pie! Structural pie! Ye take that corner, I'll take this'n. Keep it BALANCED!
-st.quiet: Aye. That'll do.
+st.snack: Pie! Structural pie! Ye take that corner, I'll take this'n. Keep it BALANCED! | Sandwich! There's a brick of cheese in there! I used the LEVEL!
+st.quiet: Aye. That'll do. | Hear that? That's a well-built room, that is. Not a creak.
 kn.who: That's a good solid knock! That's a good solid DOOR! Come in! | It's not locked! It's just TIGHT! Shove it!
 kn.barge: Mind the FLOOR! It's WET! ...It's not wet. It MIGHT have been! | Ye'll have that door off its hinges! ...I'll do ye a better one!
 dc.broke: That was SOUND, that was! Nowt WRONG with it! | Ye could've ASKED! I'd have took it down PROPER! In ORDER!
@@ -166,10 +166,10 @@ dy.morn: Good morning! I've warmed your cup. I've warmed all of the cups. | Oh, 
 dy.bed: Goodnight. There's water by the bed, and a candle, and another candle, in case of the first one. | I'll just see that everybody's tucked in. Then me. Then I'll check again.
 dy.rain: I've the washing in! I got it in with a minute to spare! It's the happiest I've been all week! | It's a day for blankets. I've eleven.
 sk.ill: I'm so sorry. I seem to have a sniffle. I've put myself in the corner, so as not to be a bother. | Please don't fuss. ...You could fuss a little.
-sk.soup: For ME? But I'm the one who... oh. Oh, dear. I'm not crying. It's the steam.
+sk.soup: For ME? But I'm the one who... oh. Oh, dear. I'm not crying. It's the steam. | You've even brought a napkin. Oh, somebody's taught you beautifully.
 st.story: There was a teacup with a chip in it, and it was always put at the back. And one day there were too many guests, and out it came. And a gentleman said, "I'd like this one. It fits my thumb." It's kept at the front, now. | A little lamp was left lit in a window every night, for somebody who was late. They were ever so late. But they said that it was the first thing they saw.
-st.snack: I made two of everything. I always do. It's never gone to waste, now.
-st.quiet: I'll just sit, then, shall I? I've never quite learned how. ...Like this?
+st.snack: I made two of everything. I always do. It's never gone to waste, now. | Do have the corner piece. Everybody wants the corner piece, and nobody ever says.
+st.quiet: I'll just sit, then, shall I? I've never quite learned how. ...Like this? | I counted, just now, and there was nothing that needed doing. I counted twice.
 kn.who: Oh! A caller! One moment, I'll only just... come in, come in! | You needn't knock, for me! But how lovely that you did!
 kn.barge: Oh! I'd my apron off! | Goodness! I've dropped a stitch, and a spoon! It's quite all right!
 dc.broke: Oh! I'd only just dusted that. ...I'll dust where it was. | Was it something I said to it? No, no, you do as you like, it's quite all right. I'll be in the pantry.
@@ -179,10 +179,10 @@ dy.morn: I'M AWAKE! ARE YOU AWAKE?! YOU ARE NOW! | I sneezed in the night. There
 dy.bed: I'm not tired! I'm not... I'm just... resting my... zzz. | Goodnight! Leave the light on! ...I can BE the light! Never mind!
 dy.rain: I hate RAIN! It goes "tss" on me! | Can we make a fort?! A DRY fort?! With NO rain in it?!
 sk.ill: My fire's gone funny. It's just... smoke. Pff. See? Pff. | I sneezed, and it was COLD! COLD! What if it STAYS cold?!
-sk.soup: It's HOT! It's GOOD! It's... FWOOSH! I'm BACK! I'm BACK, I'm BACK!
+sk.soup: It's HOT! It's GOOD! It's... FWOOSH! I'm BACK! I'm BACK, I'm BACK! | It's got BITS in it! I love BITS! My nose is SMOKING again!
 st.story: There was a DRAGON! And he was the BIGGEST! And he ate a MOUNTAIN! And he had a tummy ache! And his friend sat with him! And then he was okay! The END! | Once upon a time, somebody found an egg. And they kept it warm. And they didn't know what it was! And it was ME! That's my FAVORITE one! Is it true?! I hope that it's true!
-st.snack: I toasted it! ...I toasted it a LOT! You can have the not-black bit!
-st.quiet: Am I being quiet?! I'm being quiet! ...Can I be quiet on your LAP?
+st.snack: I toasted it! ...I toasted it a LOT! You can have the not-black bit! | It's a marshmallow! It WAS a marshmallow!
+st.quiet: Am I being quiet?! I'm being quiet! ...Can I be quiet on your LAP? | I can hear your tummy! It's talking to MY tummy!
 kn.who: COME IN! COME IN COME IN COME IN! | WHO IS IT?! ...I KNEW it! I SMELLED you!
 kn.barge: RAAAR! ...Oh! It's YOU! Did I scare you?! You scared ME! | AAAH! I set fire to the... it's OUT! It's out!
 dc.broke: NOOO! Not {thing}! That was in my HOARD! | You BROKE it! ...Can I have the bits?
@@ -192,10 +192,10 @@ dy.morn: GOOD MORNING! I have made FOUR breakfasts! CHOOSE! | The dough is UP! I
 dy.bed: The oven is OFF! I checked! I will check AGAIN! Goodnight! | I go to BED! I will dream of GRAVY!
 dy.rain: Rain! It is STEW weather! The SKY wants stew! | It rains! GOOD! The ONIONS are happy, so I am happy!
 sk.ill: I cannot TASTE! I cannot SMELL! I have put SUGAR in the CHOWDER! | Do not come near! I am... ACHOO! ...That was NOT pepper.
-sk.soup: You have made... SOUP? For ME? ...It has a LUMP in it. ...It is PERFECT. I am not CRYING. It is ONION.
+sk.soup: You have made... SOUP? For ME? ...It has a LUMP in it. ...It is PERFECT. I am not CRYING. It is ONION. | Who taught you THIS?! ...ME?! I taught you THIS?! ...I am VERY GOOD!
 st.story: A man had a recipe, and he would give it to NOBODY! And he got OLD! And one day, he made it, and it was WRONG! And only the little neighbor girl knew, for she had been WATCHING through the WINDOW! And she FIXED it! SHARE your recipes! | There were two cooks! ENEMIES! For twenty years! And there came a WINTER, and one had only salt, and one had only potatoes! ...They are MARRIED now!
-st.snack: TASTE this! And THIS! And this one is HOT! ...I SAID that it was HOT!
-st.quiet: SHHH! It is RISING! We wait! ...This is nice. This WAITING.
+st.snack: TASTE this! And THIS! And this one is HOT! ...I SAID that it was HOT! | One BITE! It has NINE things in it! I will tell you AFTER!
+st.quiet: SHHH! It is RISING! We wait! ...This is nice. This WAITING. | You hear it? It SIMMERS. Say nothing to it. It is SHY.
 kn.who: COME IN! Wipe your FEET! | Who KNOCKS?! You are LATE! For what?! For LUNCH!
 kn.barge: The SOUFFLÉ! You have SLAMMED the... it is DOWN! It is DOWN! ...We will call it a PANCAKE! | OUT of my... oh! It is YOU! SIT!
 dc.broke: You take {thing} from my KITCHEN?! It is ALL my kitchen! | It was the GARNISH! Of the ROOM! Now it is only a PLATE!
@@ -205,10 +205,10 @@ dy.morn: Goooood morning, neighbor! You're listening to the sunrise! | Up with t
 dy.bed: And that's our show for tonight. | Goodnight, neighbor. I'll fade out slow.
 dy.rain: Hear that? Brushes on a snare. All night long. | Now that's what I call a rhythm section.
 sk.ill: Got a little static today, neighbor. *khhh* Pardon me. | My needle's stuck. My needle's stuck. My needle's...
-sk.soup: Well, now. That's hitting all the right notes. Thank you, neighbor.
+sk.soup: Well, now. That's hitting all the right notes. Thank you, neighbor. | Mmm. That's got soul in it.
 st.story: There was a fella who only knew one song. Played it at weddings, played it at funerals, played it at the bus stop. When he was gone, turned out that the whole town could hum it. They still do. | Two fiddlers on two hills. One'd play, one'd answer. Never met. Fella asked if they'd like to. "What for?" says one. "We talk every day."
-st.snack: Slice of pie, slice of pie. Now that's a duet.
-st.quiet: Sometimes it's the rests that make the tune.
+st.snack: Slice of pie, slice of pie. Now that's a duet. | Little something from the green room, neighbor.
+st.quiet: Sometimes it's the rests that make the tune. | Dead air, they call it. I never did see why.
 kn.who: Knock knock! ...I love that number. Come on in! | It's open, neighbor! It's always open!
 kn.barge: Well, hey there, neighbor! You're right on cue! | Whoa! Scratched the record! ...Eh, it sounds better that way.
 dc.broke: Aw. That one was carrying the harmony. | Little hole in the tune there, neighbor. I'll hum around it.
@@ -218,10 +218,10 @@ dy.morn: Good morning, sleepyhead. There's porridge. There's always porridge. | 
 dy.bed: Goodnight, love. God bless. Not too late, now. | I'll leave the landing candle lit. I always do.
 dy.rain: Coats by the fire, boots by the door, and nobody's to say "it's only drizzle." | I do love it when it rains, and everybody's home.
 sk.ill: It's only a sniffle. I haven't time for more than a sniffle. ...I'll sit down for a minute. | Don't tell Emma. She'll want to read me the medical encyclopedia. All of it.
-sk.soup: You've made me soup. I'm always the one with the ladle. ...I don't quite know what to do with my hands. Thank you, love.
+sk.soup: You've made me soup. I'm always the one with the ladle. ...I don't quite know what to do with my hands. Thank you, love. | It's my own recipe. You've been watching. Oh, love.
 st.story: There was a mother duck who counted her ducklings every night. One, two, three, four, five. And one night there were six. So she moved over, and never said a word about it. | A girl planted a button, because she wanted a coat. Nothing came up, of course. But her granny had been watching. And one morning, there on the fence... well. She's still got it.
-st.snack: Eat up. I've had mine. ...I have. I had the crust.
-st.quiet: Come and lean. That's it. You needn't be anything, in here.
+st.snack: Eat up. I've had mine. ...I have. I had the crust. | Here, love. I cut it into triangles. It tastes better in triangles.
+st.quiet: Come and lean. That's it. You needn't be anything, in here. | You used to be so worried when you came in here. Did you know that you've stopped?
 kn.who: Come in, love, it's on the latch! | You've lovely manners. Come in out of the cold.
 kn.barge: Oh! You gave me a turn! I thought that I'd left something on! | I was just having a little sit. You've caught me. Come in, love.
 dc.broke: Oh! I was fond of that. ...Never mind me, love. It's only a thing. | You go ahead and change it round. I'll just say goodbye to {thing}.
@@ -231,10 +231,10 @@ dy.morn: Is it over? Is it still morning? Tell them that I'm at sea. | Coffee. T
 dy.bed: Goodnight! If the Council comes, I've died! Tragically! In a HAT! | To bunk! We sail at noon! ...One. We sail at one.
 dy.rain: Now we're talking! All it wants is a wave, and somebody screaming! | Rain on the deck! ...Roof. I said roof.
 sk.ill: I'm dying, darling. Send the fleet home. Send me the biscuits. | I sneezed my hat off. It went out the window. Let it go. It's free now.
-sk.soup: You BEAUTY! Is there rum in it? ...There could be rum in it. ...I LOVE it. Come here.
+sk.soup: You BEAUTY! Is there rum in it? ...There could be rum in it. ...I LOVE it. Come here. | That'd raise the dead! Get Tullius a bowl!
 st.story: A queen goes missing the day before a very dull treaty. They search the whole sea. They find her in a fishing boat, with four strangers, a fiddle, and no fish. "I was negotiating," she says. ...The treaty went BEAUTIFULLY, by the way. They came out on the boat. | An admiral says to a cabin boy, "What would you do?" And the boy says, "Go round, ma'am." Nobody'd thought of round! NINE captains, and nobody'd thought of ROUND!
-st.snack: Ship's biscuit! And by biscuit, I mean cake! I'm QUEEN!
-st.quiet: Hm. No bells. No scrolls. Just this. ...Don't tell anybody that I can do it.
+st.snack: Ship's biscuit! And by biscuit, I mean cake! I'm QUEEN! | Stolen from the captain's table! I AM the captain! It still tastes better stolen!
+st.quiet: Hm. No bells. No scrolls. Just this. ...Don't tell anybody that I can do it. | I ran away to sea to find this. It was in a room with you. How ANNOYING.
 kn.who: Is that a scroll? Have you got a SCROLL? ...No? Then COME IN! | Who goes there? Friend, foe, or Council? Two out of three may enter!
 kn.barge: I'll have your... oh, it's you! I was UNDER the desk! For REASONS! | No knock! No warning! THAT'S how you take a ship! Well DONE!
 dc.broke: Man overboard! ...Decor overboard! | I LOVED that! It was the only thing in here that never asked me to sign anything!
@@ -244,10 +244,10 @@ dy.morn: Hrn. Light. No. ...Fine. | Slept. Will sleep again. This is the bit bet
 dy.bed: Bed. Good. It's my favorite place. | Night. Lean on me, if you're cold.
 dy.rain: Wet out there. Dry in here. That's all I ever wanted. | Rain makes me heavy. I'll stay put.
 sk.ill: I sneezed. The table moved. Sorry, table. | Bones ache. Nose hurts. Want my cave.
-sk.soup: Bucket of it. Good. You know me. ...Warm, all the way down.
+sk.soup: Bucket of it. Good. You know me. ...Warm, all the way down. | Nose works again. I can smell you're worried. Don't be.
 st.story: Big one. Lived alone. Liked it. Then a little one came, and sat. Didn't say anything. Next day, sat again. ...Big one doesn't live alone now. That's a good one. I like that one. | A bear slept all winter. Woke up, and there were flowers on him. Somebody'd put them. He never found out who. He goes to sleep early, now. In case.
-st.snack: Meat. That end's yours. It's the good end. Don't say thanks.
-st.quiet: Hrn. ...Yes.
+st.snack: Meat. That end's yours. It's the good end. Don't say thanks. | Honeycomb. Mind the bee.
+st.quiet: Hrn. ...Yes. | Hrn. Good. Do this again tomorrow.
 kn.who: Mm. Push hard. I'm leaning on it. | You can come in. You're not loud.
 kn.barge: Hrn?! ...You. Good. I'd have sat on anybody else. | I was asleep. I'm still asleep. Come in.
 dc.broke: Hrn. That was mine to look at. ...It's all right. | Gone. I'd leaned on that.
@@ -257,10 +257,10 @@ dy.morn: (he's licked your whole face. It's MORNING! It's the BEST one YET!) | (
 dy.bed: (round, and round, and round, and FLOP.) | (one last look at you. Tail: thump. Thump. ...thump.)
 dy.rain: (he's been out in it. He's come back to tell you. He's shaking. You've been told.) | (it's raining, and there might be THUNDER, so he's under the bed. All but the back half.)
 sk.ill: (his nose is warm. His tail did one thump. It meant to do two.) | (he's brought you his blanket. He'd like you to put it on him.)
-sk.soup: (slurp slurp slurp. ...THUMP THUMP THUMP THUMP. He's better! He's got a carrot on his head! He's BETTER!)
+sk.soup: (slurp slurp slurp. ...THUMP THUMP THUMP THUMP. He's better! He's got a carrot on his head! He's BETTER!) | (he's licked the bowl right across the room. He's followed it. He's BETTER!)
 st.story: (he tells it with his whole body. There's a squirrel. There's a tree. There's a very long bit, where he looks up the tree. It has no ending. He's still looking.) | (once, there was a stick. Oh, it was a GOOD stick. He's had to stop. He's gone all sniffly.)
-st.snack: (he's put half a biscuit on your knee. It's wet. It's the greatest honor that he has.)
-st.quiet: (his chin's on your foot. He's sighed. That's everything, that sigh.)
+st.snack: (he's put half a biscuit on your knee. It's wet. It's the greatest honor that he has.) | (he's sharing his bone. You can hold the other end. That's what sharing IS.)
+st.quiet: (his chin's on your foot. He's sighed. That's everything, that sigh.) | (his ear's on your knee. Every so often, the ear checks that you're still there.)
 kn.who: (WOOF! WOOF WOOF! Somebody's at the DOOR! It's somebody! Oh, it's YOU! He's told everybody!) | (he heard a knock! He's barking at the wrong wall!)
 kn.barge: (he didn't hear you come in! He's MORTIFIED! He's barking NOW! Better late than never!) | (it's YOU! You came RIGHT IN! He'd do the same! He'd do it FASTER!)
 dc.broke: (he's looking at the empty place. He's looking at you. He's looking at the empty place.) | (a very small whine. Then he's licked your hand, in case it was an accident.)
@@ -270,10 +270,10 @@ dy.morn: (yaaaawn. So many teeth. Good morning.) | (he's done a lap of the ceili
 dy.bed: (sharks don't stop, they say. He's put on a little nightcap. He's stopped.) | (he sinks, slowly, till his belly's on the rug)
 dy.rain: (his mouth's open, at the window. He's tasting all of it.) | (it's coming down so hard that he's gone out for a swim. In the AIR.)
 sk.ill: (one sad bubble. His fin's gone over to one side.) | (ACHOO! Everything that wasn't nailed down is in the other corner.)
-sk.soup: (gulp. Bowl and all. ...He's put the bowl back. He's nudged you. The fin's up!)
+sk.soup: (gulp. Bowl and all. ...He's put the bowl back. He's nudged you. The fin's up!) | (SNAP! In one! And there's a belch, and all the curtains move. He's MUCH better.)
 st.story: (duuun-dun. Duuun-dun. Dun-dun-dun-dun... and then he gives you a flower. He's got a wonderful sense of timing.) | (it's about a very big fish, that everybody was scared of, and one day somebody waved. He's acted out the wave. He's done it four times. It's his favorite part.)
-st.snack: (half a cod. He's bitten it exactly in half. He measured.)
-st.quiet: (he's stopped swimming. He only stops for you.)
+st.snack: (half a cod. He's bitten it exactly in half. He measured.) | (he's offering you a shrimp. He's holding it by the very end, so that you needn't go near the teeth.)
+st.quiet: (he's stopped swimming. He only stops for you.) | (he's hanging quite still, in a bit of sun. There's one bubble. It's a contented one.)
 kn.who: (a grin, round the edge of the door. Then all the rest of him.) | (snap! That's "come in." So's most things.)
 kn.barge: (duuun-dun... oh! It's you! He's hidden the flower behind his fin. It's not finished.) | (he's stuck in the curtain. You saw nothing.)
 dc.broke: (his fin's gone flat. He's put a pebble where it was.) | (snap! ...No. Not cross. Just surprised, and then a bit sad.)
@@ -283,10 +283,10 @@ dy.morn: "The sun rose, as it will at the start of a chapter." | "He woke, stret
 dy.bed: "And there, for tonight, we shall leave them." | "He put in a bookmark, and blew out the candle."
 dy.rain: "Outside, it rained. It nearly always does, when something's about to happen." | "The rain fell in long lines, like handwriting."
 sk.ill: "He had a cold, and he described it to anybody who'd listen." | "'It is only a cough,' he said, in the voice of somebody who'd be dead by chapter nine."
-sk.soup: "It was only soup. But he'd remember it long after he'd forgotten the plot."
+sk.soup: "It was only soup. But he'd remember it long after he'd forgotten the plot." | "It was the soup that turned the tale. He'd been meaning to have a recovery scene."
 st.story: "There was once a story that nobody would finish. It went from hand to hand, always short of an ending. And at last somebody wrote, 'And then they all went home.' It was the best line in it." | "A knight rode out to slay a dragon, and found it reading. 'What chapter are you on?' he asked. They were neither of them any use to anybody after that."
-st.snack: "They shared a biscuit. It was a small thing. He gave it a page to itself."
-st.quiet: "Nothing happened, and it went on happening, and nobody minded in the least."
+st.snack: "They shared a biscuit. It was a small thing. He gave it a page to itself." | "They split a scone, and with it, the silence."
+st.quiet: "Nothing happened, and it went on happening, and nobody minded in the least." | "Here the narrator put down his pen. Some pages ought to be left white."
 kn.who: "There came a knock. He'd always loved a knock. It's a chapter opening all by itself." | "'Enter!' he cried, a shade too eagerly."
 kn.barge: "The door flew open. He'd have foreshadowed it, given half a chance." | "He hid the page. It was too late. The hero had seen a rhyme."
 kn.nodoor: "What the scene wanted was a door. One can't make an entrance through a gap."
@@ -297,10 +297,10 @@ dy.morn: MORNING! I'm all WARM already! I started without you! | I had a dream! 
 dy.bed: Night night! Night night, moon! Night night, spoon! Hee hee! | Will you check under the bed? ...And under ME?
 dy.rain: Plip plop plip plop! It's playing on the ROOF! | Is the sky pouring itself?! It's doing it ALL WRONG!
 sk.ill: My lid feels funny. | I'm all lukewarm. I don't LIKE lukewarm.
-sk.soup: Soup goes in ME?! ...Ooh. Ooh, it's all the way UP! I'm BUBBLING! I'm BETTER!
+sk.soup: Soup goes in ME?! ...Ooh. Ooh, it's all the way UP! I'm BUBBLING! I'm BETTER! | Now I'm a SOUP kettle! I've got a JOB!
 st.story: Once upon a time there was a cup, and it was EMPTY! And it was sad! And then somebody came, and they went glug glug glug! And it was FULL! The end! It's TRUE! I was THERE! | There was a little cloud, and all the big clouds went BOOM! And the little one went "bim." And a flower said, "I like bim." The END!
-st.snack: You can have the one with the most jam! ...I licked it! But only on ONE side!
-st.quiet: Are we playing statues? I'm SO good at statues! ...I moved! Start AGAIN!
+st.snack: You can have the one with the most jam! ...I licked it! But only on ONE side! | I made it! It's a jam sandwich! I forgot the BREAD!
+st.quiet: Are we playing statues? I'm SO good at statues! ...I moved! Start AGAIN! | Can you hear me being warm? I'm doing it for YOU.
 kn.who: Who is it? ...DON'T tell me! Is it a BEAR? | Somebody knocked! On MY door! I've got a DOOR!
 kn.barge: BOO! No, wait, YOU boo! You came in! Do it AGAIN! | EEEEP! ...That was my whistle! I did my WHISTLE!
 dc.broke: Where'd it GO? Is it hiding? ...Is it hiding GOOD? | That was my friend! I hadn't told it yet!
@@ -310,10 +310,10 @@ dy.morn: (it's not morning until he says so. He hasn't said so.) | (he's sitting
 dy.bed: (he's in the middle of the bed. It was somebody's.) | (he's asleep. He was asleep already. It's very much the same as before.)
 dy.rain: (one paw went out. It came back. He's looked at you. Fix it.) | (he's on the windowsill, watching everybody else get wet. It's the best thing on.)
 sk.ill: (a very small sneeze. He's furious. Nobody saw it. NOBODY saw it.) | (he hasn't knocked a single thing off a single shelf. Something's wrong.)
-sk.soup: (he's looked at it. He's looked at you. He waited until your back was turned, and now it's gone. He's washing. He's well again.)
+sk.soup: (he's looked at it. He's looked at you. He waited until your back was turned, and now it's gone. He's washing. He's well again.) | (he took one lick, looked thunderstruck, and has now sat down in front of it with great dignity)
 st.story: (he shuts his eyes. One ear turns. The mouse, he means. The BIG one. He opens his eyes. That's all you're getting.) | (there was a warm stone, and he lay on it, all of one day. It's the finest story ever told.)
-st.snack: (he pushed the fish over to you. An inch. With one claw. Then he looked at the wall.)
-st.quiet: (his back's to you. He's purring. If you mention it, he'll stop.)
+st.snack: (he pushed the fish over to you. An inch. With one claw. Then he looked at the wall.) | (he's left you the tail. He never leaves the tail.)
+st.quiet: (his back's to you. He's purring. If you mention it, he'll stop.) | (one ear's on you. The rest of him's a long way off.)
 kn.who: (he heard you. He heard you at the gate. You may come in.) | (scritch, on the inside of the door. He's knocked back.)
 kn.barge: (one eye. In future.) | (he was mid-wash. He's stopped, with a leg in the air. He's never going to forgive you. ...There. He's forgiven you.)
 dc.broke: (a long look at the empty place. A longer look at you. He's sat down in it.) | (his tail went once. Just the end of it.)
@@ -323,10 +323,10 @@ dy.morn: (mew! Mew mew mew mew! It's MORNING! She's run across everybody!) | (sh
 dy.bed: (she's in a circle. There's a paw over her nose. The paw twitches.) | (knead, knead, knead, on your arm, and then she's just gone, all at once)
 dy.rain: (she's chasing the drops, down the inside of the window. She hasn't caught one. She's getting CLOSE.) | (she doesn't like the rumbly bit. She's up your sleeve.)
 sk.ill: (tchoo. ...tchoo. ...tchoo. They're very little. They keep knocking her over.) | (she's all fluffed up and small. She'd like to be carried.)
-sk.soup: (lap lap lap lap. Her whole face was in it! She's sneezed soup! She's done a ZOOM!)
+sk.soup: (lap lap lap lap. Her whole face was in it! She's sneezed soup! She's done a ZOOM!) | (one lick. Two. Achoo! ...Three! She's got a noodle on her ear! She's WELL!)
 st.story: (there was a leaf. She's being the leaf. Now she's being her. Now she's got it! Now she hasn't!) | (mrrp, mrrp, prrrr. It's about you. You can tell, for she's got her paw on you, all the way through.)
-st.snack: (she's brought you a bit of string. It's a snack. It's a snack for the HEART.)
-st.quiet: (prrrrrrrrrr. You can't move now. That's the law.)
+st.snack: (she's brought you a bit of string. It's a snack. It's a snack for the HEART.) | (she's given you half of her fish stick. The half that she'd dropped.)
+st.quiet: (prrrrrrrrrr. You can't move now. That's the law.) | (she's fallen asleep mid-stretch, with one paw on your hand)
 kn.who: (mew? MEW! There's a paw, under the door, going round and round!) | (she jumped for the handle! She's hanging off it! It's open!)
 kn.barge: (POOF! She's twice the size! ...It's you. She's small again. She's embarrassed.) | (straight up the curtain! ...Oh. Mew. Could you get her down?)
 dc.broke: (mew? She's patting the empty place. She's looked behind it. Mew?) | (she'd a napping spot by that. She's turned round and round where it was.)
@@ -336,10 +336,10 @@ dy.morn: Good morning! I went and did it myself, today! Did you see? The pink bi
 dy.bed: I never know what to do with the dark. I'll just close my eyes, and make my own. | Goodnight. I'll be back. I always am. It's rather the point of me.
 dy.rain: Behind all that, it's a perfectly lovely day. It always is. I've checked. | Shall I? I could. ...No. The flowers asked first.
 sk.ill: I'm a little dim, today. Have you noticed? It's gone gray out. I'm so sorry about that. | I had a shiver. ME. Somewhere, there's a very confused rooster.
-sk.soup: You made something warm, for the sun. Nobody ever... oh, look! The clouds have gone!
+sk.soup: You made something warm, for the sun. Nobody ever... oh, look! The clouds have gone! | That's gone straight to my middle. Can you feel it? The whole street's warmer.
 st.story: The moon once asked the sun, "What are they like, the ones who are awake?" And the sun said, "Busy. What are yours like?" "Honest," said the moon. They've been trying to swap ever since. | There was a seed who was afraid of the dark, and it was planted in the dark. And it thought, "Well, that's that." And it grew TOWARD something. It didn't know what. I did. I was waving.
-st.snack: Toast? I hardly had to do anything. I only looked at it.
-st.quiet: You close your eyes. I'll stay just the right amount of warm.
+st.snack: Toast? I hardly had to do anything. I only looked at it. | I ripened this one myself. It took me about a second. Mind, it's warm.
+st.quiet: You close your eyes. I'll stay just the right amount of warm. | Look at that. We're sitting in the afternoon.
 kn.who: Come in! It's bright, mind your eyes! | A knock! I usually just come in at the window!
 kn.barge: Oh! Good morning! ...It is morning. I've just decided. | You needn't knock for me. I've never knocked in my life. I just arrive, and people wake up.
 dc.broke: Oh. It used to catch the light just there. ...Well. Now the wall does. | I'll miss {thing}. I'd got the angle just right.
@@ -349,10 +349,10 @@ dy.morn: MORNING. I LET IT COME. I USED TO STOP IT. | YOU ARE AWAKE. NOTHING CAM
 dy.bed: I WILL SLEEP. IT IS NEW. I LIKE THE BLANKET. IT COVERS ONE FOOT. | GOODNIGHT. THE DARK IS ONLY THE DARK NOW. I TOLD IT TO BE.
 dy.rain: IT RAINS ON EVERYONE. EVEN ME. I FIND THAT FRIENDLY. | THE ROOF IS VERY SMALL, AND IT IS HOLDING UP THE WHOLE SKY. I ADMIRE IT.
 sk.ill: I AM UNWELL. THE CEILING HAS A CRACK IN IT. THAT WAS THE SNEEZE. | I DO NOT GET ILL. ...I AM LYING DOWN. PLEASE DO NOT BE FRIGHTENED. I AM. A LITTLE.
-sk.soup: YOU CAME CLOSE. WITH A SPOON. ...THANK YOU. I WILL BE VERY CAREFUL WITH THE SPOON.
+sk.soup: YOU CAME CLOSE. WITH A SPOON. ...THANK YOU. I WILL BE VERY CAREFUL WITH THE SPOON. | IT IS WARM INSIDE ME. THERE HAS NOT BEEN ANYTHING WARM INSIDE ME. PLEASE SAY WHAT IT WAS. SOUP. SOUP.
 st.story: THERE WAS A DARK THING, AND EVERYONE RAN. SO IT CHASED THEM. IT THOUGHT THAT WAS THE GAME. ONE DAY SOMEONE STOOD STILL, AND SAID, "WHAT DO YOU WANT?" IT DID NOT KNOW. IT IS STILL FINDING OUT. IT LIKES TOAST. | A FLOWER GREW IN A PLACE WHERE THERE WAS NO LIGHT. I ASKED IT HOW. IT SAID NOTHING. IT IS A FLOWER. BUT I SAT WITH IT, AND THEN THERE WERE TWO OF US DOING IT.
-st.snack: THIS IS A COOKIE. I WAS TOLD TO BREAK IT IN HALF. IT IS DUST. PLEASE ENJOY YOUR HALF OF THE DUST.
-st.quiet: YOU ARE NOT AFRAID, AND I AM NOT DOING ANYTHING. THIS IS THE BEST DAY.
+st.snack: THIS IS A COOKIE. I WAS TOLD TO BREAK IT IN HALF. IT IS DUST. PLEASE ENJOY YOUR HALF OF THE DUST. | I HELD THIS APPLE FOR YOU ALL DAY. IT IS STILL AN APPLE. I AM VERY PROUD.
+st.quiet: YOU ARE NOT AFRAID, AND I AM NOT DOING ANYTHING. THIS IS THE BEST DAY. | I USED TO MAKE SILENCE. I DID NOT KNOW THAT YOU COULD SHARE IT.
 kn.who: YOU MAY ENTER. ...I MEAN COME IN. PLEASE. | A KNOCK. SOMEONE WANTS TO COME IN, AND IS ASKING ME. COME IN. COME IN.
 kn.barge: YOU WALKED STRAIGHT IN. NO ONE EVER HAS. DO IT AGAIN TOMORROW. | I WAS WATERING THE PLANT. YOU SAW NOTHING TERRIBLE.
 dc.broke: IT BROKE. IT WAS NOT ME. I WANT THAT KNOWN. ...I LIKED IT. | YOU MAY CHANGE THE ROOM. I AM NOT ANGRY. I AM A LITTLE SAD, AND IT IS VERY LARGE.
@@ -362,10 +362,10 @@ dy.morn: "PR3SS 4NY K3Y T0 ST4RT D4Y." | "R3L04D C0MPL3T3! G00D M0RN1NG, PL4Y3R 
 dy.bed: "S4V1NG... D0 N0T TURN 0FF TH3 GL1TCH." | "SL33P M0D3. ZZZ. Z_Z. Z."
 dy.rain: "W34TH3R 3FF3CT: R41N. FR4M3 R4T3: L0W3R. M00D: H1GH3R." | "TH3 SKY 1S B31NG R3ND3R3D V3RT1C4LLY."
 sk.ill: "1'V3 G0T 4 V1RUS. ...TH4T'S N0T 4 J0K3. 1T'S 4 L1TTL3 B1T 4 J0K3." | "HP 3/99. PL34S3 1NS3RT S0UP."
-sk.soup: "S0UP C0NSUM3D. +96 HP. ST4TUS: L0V3D."
+sk.soup: "S0UP C0NSUM3D. +96 HP. ST4TUS: L0V3D." | "4NT1V1RUS 1NST4LL3D! 1T'S CH1CK3N FL4V0R!"
 st.story: "0NC3, TH3R3 W4S 4N NPC WH0 S41D 0N3 L1N3 F0R3V3R. 4ND 4 PL4Y3R C4M3 B4CK 3V3RY D4Y T0 H34R 1T. 4ND 0N3 D4Y, 1T S41D TW0." | "4 L3V3L N0B0DY F0UND W41T3D B3H1ND 4 W4LL. 1T H4D 4 TR33 1N 1T. S0M30N3 TR1PP3D, 4ND F3LL THR0UGH. TH3Y ST4Y3D 4LL D4Y."
-st.snack: "SH4R3 1T3M? Y3S / Y3S. ...1 R3M0V3D TH3 0TH3R 0PT10N."
-st.quiet: "1DL3 4N1M4T10N. TW0 PL4Y3RS. N0 T1M3R."
+st.snack: "SH4R3 1T3M? Y3S / Y3S. ...1 R3M0V3D TH3 0TH3R 0PT10N." | "SPL1T 1T3M ST4CK: 1 / 1."
+st.quiet: "1DL3 4N1M4T10N. TW0 PL4Y3RS. N0 T1M3R." | "N0 1NPUT D3T3CT3D. N0N3 N33D3D."
 kn.who: "K3Y 4CC3PT3D! TH3 D00R W4S N3V3R L0CK3D!" | "D00RB3LL.W4V! C0M3 1N!"
 kn.barge: "N0CL1P D3T3CT3D! ...R3SP3CT." | "Y0U SK1PP3D TH3 CUTSC3N3!"
 dc.broke: "3RR0R: M1SS1NG 4SS3T. 1 L1K3D TH4T 4SS3T." | "...UND0? CTRL+Z? PL34S3?"
@@ -375,10 +375,10 @@ dy.morn: (HONK! HONK! HONK! It isn't an alarm. It's an ANNOUNCEMENT. She's awake
 dy.bed: (head under the wing. Wrong wing. Other wing. ...No, the first one.) | (honk. That was a very little one. She's asleep on her feet. She's fallen over. She's still asleep.)
 dy.rain: (she's OUTSIDE! She's in a PUDDLE! She's the QUEEN of the puddle!) | (lovely weather for ducks, somebody said. She's had words with them.)
 sk.ill: (h... honk. ...It came out sideways.) | (she's all puffed up on a cushion, with a leaf on her head. She's told everybody. TWICE.)
-sk.soup: (there was a bowl of soup. She's sat in it. ...She's never felt better!)
+sk.soup: (there was a bowl of soup. She's sat in it. ...She's never felt better!) | (she's drunk it! She's blown a bubble! It's honked! She's CURED!)
 st.story: (it's an epic! There's a goose. There's another goose. There's a pond, and it's not big enough! HONK! And then it IS big enough! They'd only to move over!) | (she's telling you about the time she flew. She's flapping. She's off the ground! ...She was on a box. She's fallen off the box. It's a true story.)
-st.snack: (she's given you a whole grape! ...She's taken it back. She's given you HALF.)
-st.quiet: (she's got her neck across your lap. There's been no honking for a full minute. It's a record.)
+st.snack: (she's given you a whole grape! ...She's taken it back. She's given you HALF.) | (she's broken a bun in two. She's given you a good long look at both halves. ...She's eaten them.)
+st.quiet: (she's got her neck across your lap. There's been no honking for a full minute. It's a record.) | (she's asleep, with her head in your pocket)
 kn.who: (HONK? HONK. HOOOONK! That's "who is it", "oh, it's you", and "well, come IN, then!") | (she's knocking back. With her head.)
 kn.barge: (flap flap flap HISS flap... oh. She's smoothed herself down. She knew that it was you.) | (she was singing. In front of the mirror. She's going to have to move house.)
 dc.broke: (HONK?! WHO did THAT?! ...You did that. She's turned her back. She's peeking.) | (she's lying where it was, with one wing over her eyes. She's checked that you're watching.)
@@ -388,10 +388,10 @@ dy.morn: \(^o^)/ (it's drawn a sun, with your face on it) | -_- ...o_- ...o_o ..
 dy.bed: -_- zzZ (it's drawn a moon over its own table) | ^^ /~ (a tiny drawing of you, tucked in)
 dy.rain: ( ' ' ' ) :D (it's drawing every drop) | ^_^ ...(it's drawn umbrellas on everybody)
 sk.ill: @_@ ...:( (its crayon's gone all squiggly) | x_x (it's drawn itself, with a thermometer, and a very sad cat)
-sk.soup: *o* !!! (it's drawn the soup. It's drawn the soup with a halo.) :D
+sk.soup: *o* !!! (it's drawn the soup. It's drawn the soup with a halo.) :D | :D !! (its lines have all gone straight again! It's drawn a chicken, and thanked it!)
 st.story: (it draws a door, and a key, and a long, long road. The key's been in the hero's shoe all along. :O) | (a snail. A mountain. The snail's going up it. The sun goes down, and up, and down. ...The snail's at the top! \o/ There's a tiny flag.)
-st.snack: :9 (it's drawn a cake. It's cut the drawing in two. The bigger piece is yours.)
-st.quiet: ^^ ...^^ ...(it isn't drawing anything. It's just looking at you.)
+st.snack: :9 (it's drawn a cake. It's cut the drawing in two. The bigger piece is yours.) | ^o^ (two straws, drawn, in one very big drink)
+st.quiet: ^^ ...^^ ...(it isn't drawing anything. It's just looking at you.) | :) (it's moved over a bit, so that there's room on the table for your elbow)
 kn.who: o_o ? ...:D !! (it's drawn a little door, and it's opening it) | ^_^ / (a sign: WELCOME, with a flower for the O)
 kn.barge: O_O !! (it's scribbled a towel over the picture) | D: ...:P (it's drawn you, coming in, with your hair sticking up)
 dc.broke: ;_; (it's drawn {thing}, with a little cloud over it) | O_O ...:( (it's drawn a dotted line, where it was)
@@ -401,10 +401,10 @@ dy.morn: Good morning, dear! I've been up knitting the day! It's come out a bit 
 dy.bed: One more row. ...One more row. ...Goodnight, dear. | I'll just tie off the day. There. It won't unravel before morning.
 dy.rain: Look at it! Miles of thread, and nobody holding the other end! | It's a day for wool. I say that every day. But listen to it!
 sk.ill: I've dropped a stitch, dear, somewhere in the chest. I've gone all tangly. | Achoo! ...Oh, now look. That's three Tuesdays undone.
-sk.soup: Oh, you good child. That's gone right down to the last little thread.
+sk.soup: Oh, you good child. That's gone right down to the last little thread. | That's darned me right up, that has!
 st.story: Two strangers each found one end of a string. So they followed it, winding it up as they went. It took them years. And they met in the middle, with two great balls of wool, and nothing whatever to say. They knitted. It was the loveliest scarf. | There was a hole in a sock, and nobody mended it, and a mouse moved in. And then they couldn't mend it, could they? So they bought new socks. It's a very lucky mouse. I made the curtains.
-st.snack: I've a toffee in here somewhere. ...There! It's only got a little fluff on it.
-st.quiet: Hold this wool, dear. ...That's all. That's the whole of it. Isn't it nice?
+st.snack: I've a toffee in here somewhere. ...There! It's only got a little fluff on it. | Shortbread! It's a bit woolly. I had it in with the wool.
+st.quiet: Hold this wool, dear. ...That's all. That's the whole of it. Isn't it nice? | Two on a thread. That's how all of it starts.
 kn.who: Come in, dear! I've had the kettle on since you thought of it! | I felt that, right along the thread! Come in!
 kn.barge: Oh! I've gone and purled! ...Never mind, dear. | Mind the wool! ...Mind the OTHER wool!
 dc.broke: Oh! That's left a loose end. I'll tuck it in, dear, never you mind. | I'd run a thread to {thing}. It's all slack now.
@@ -414,10 +414,10 @@ dy.morn: I woke without an alarm. I waited for one. There wasn't one. It was won
 dy.bed: I am going off duty. There is no duty. I am going off it anyway. | Goodnight. I have set no watch. ...I have set a small watch.
 dy.rain: Water is falling from the sky, for free, on everyone alike. In the fleet, that would have required a form. | I stood in it for an hour. I had no reason. It was the best part.
 sk.ill: I report a malfunction. It is in my nose. | I am operating at forty percent. I would like to be told that this is allowed.
-sk.soup: You noticed. You brought me something. I was not scheduled for this. ...I am at a hundred and ten percent.
+sk.soup: You noticed. You brought me something. I was not scheduled for this. ...I am at a hundred and ten percent. | My sensors are clear. Also my eyes are doing something. It is not a malfunction. I checked.
 st.story: A soldier was given an order, and said, "Why?" Nobody had ever said it before. It took them a week to find somebody who knew the answer. There wasn't one. He went home. It was me. I am the soldier. I have ruined the ending. | A ship was built to go to one place, and return. It saw a comet, and went after that instead. They call it lost. I have read its log. It was the happiest ship in the fleet.
-st.snack: I have divided it into two equal portions. ...I have now made yours larger. Deliberately.
-st.quiet: No orders. No reports. Only adjacent. I like "adjacent."
+st.snack: I have divided it into two equal portions. ...I have now made yours larger. Deliberately. | This is a doughnut. It has no tactical center. I find that delightful.
+st.quiet: No orders. No reports. Only adjacent. I like "adjacent." | Status: seated. Threats: none. Company: excellent.
 kn.who: Enter. That is not an order. It is an invitation. I have been practicing the difference. | Someone asked permission to come in. To MY room. Granted. Granted, granted.
 kn.barge: I had my hands on my weapon. I apologize. I had my hands on a biscuit. | You did not request entry. ...I find that friends do not. I have updated my notes.
 dc.broke: That was removed. I am permitted to be sad about it. I am using the permission. | {thing} has been decommissioned. I will not appeal. ...I am appealing, quietly.
