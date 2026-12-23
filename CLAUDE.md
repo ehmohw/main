@@ -301,6 +301,13 @@ host by `Bodies.kin` (a shared tag stem, NPC with NPC), so a new display that is
   resident through `Handover.again`). `Kin` - Emma says Mom and Aunt Pearl, whatever a line was made from.
 - An entrance or exit is `life_styles.py`; to change one without a full pack: `BM_OUT=<scratch> python3 gen_dp.py --phase2` (about 9 minutes), copy `life/<who>` and `cs/life/<who>`, add the new files to `out_p2/BlackMarket_DP.done`'s count.
 - The Golden Doodle is a rare, one-of-a-kind goose and a goofball (the owner), not a drawing. Followers keep the shoes they're wearing on.
+- `RoomLife` (3.7l, `room_life.txt`) - a resident's own day: `ac:` tasks (snack, read, tea, fit, dance, loaf, train, fart, pray, shelf, disc, floor), seats on cushions, single slabs and stairs (`Scan.perches`), records (`EARS`: loves ; can't
+  stand), one chest each (`Home.box`: what's put in it while it's open is noticed on closing; records aren't), one bed between two (`noBed`), and get-togethers (`Party`). What's held is a picture (`Props`), at `hands()`: the head part's
+  own place, never the host's height. One or two visits a day each (`mayCall`); somebody out: `Rooms.snoop`, and the wicked `pinch` one of that follower's own worthless bits, never anything of a player's. A new main follower needs every key
+  there, a line in `BENT` and `EARS`. To see one at it: `/bmcompanion athome <thing>` (operators; every resident within 7 blocks).
+- For a check among rooms: `$S/prod/world` copied to `mod/run/world_rooms`, `level-name` in `mod/run/server.properties` (32 rooms at y 151, nine blocks apart). Client moves for a new gesture go in `Anim` (whole body, head, arms, legs).
+- An arm a move raises (3.7l, client `Anim.elbows`, `STRAIGHT`): a body with forearms has the pack's bent elbow undone first, or it sticks out sideways in the air (Ava's jumping jacks). A new move of the arms goes in `STRAIGHT`, with its elbow.
+  Held things (`Props.held`) are moved by their scene, or else by `Props.loose()` each tick.
 - `HeistSize` (3.5w, `body/`) - every size toggle held at companion size in the vault; a new size toggle goes in its `SIZES`.
 - `ChaosBoss` - the Gem of Chaos's fight: every blow is shown before it lands. `#cxfight bm.bm` 1 keeps Stalkers away.
 - **Buttons are the mod's (the owner's rule).** A press goes as the mod's packet to `Ui.press`, which runs the compiled router at once: no

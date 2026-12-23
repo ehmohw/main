@@ -31,7 +31,7 @@ final class Away {
 	private static final List<Fly> FLYING = new ArrayList<>();
 	static void stopping() { PLAYERS.clear(); for (Fly f : FLYING) if (f.e != null) f.e.discard(); FLYING.clear(); }
 
-	private static final Map<String, String> FOOD = Map.ofEntries(Map.entry("emma", "bread"), Map.entry("celi", "cooked_cod"), Map.entry("leo", "bread"), Map.entry("cecil", "cookie"), Map.entry("demo", "bread"), Map.entry("pearl", "bread"),
+	static final Map<String, String> FOOD = Map.ofEntries(Map.entry("emma", "bread"), Map.entry("celi", "cooked_cod"), Map.entry("leo", "bread"), Map.entry("cecil", "cookie"), Map.entry("demo", "bread"), Map.entry("pearl", "bread"),
 		Map.entry("tul", "cookie"), Map.entry("fishy", "dried_kelp"), Map.entry("dennis", "pumpkin_pie"), Map.entry("pistachio", "cookie"), Map.entry("ashur", "bread"), Map.entry("chef", "rabbit_stew"), Map.entry("neighbor", "pumpkin_pie"),
 		Map.entry("ava", "apple"), Map.entry("pearlq", "mushroom_stew"), Map.entry("bloo", "beef"), Map.entry("bender", "bone"), Map.entry("bones", "cod"), Map.entry("capshun", "cookie"), Map.entry("kettle", "cookie"),
 		Map.entry("henry", "cod"), Map.entry("nia", "feather"), Map.entry("glitch", "bread"), Map.entry("gdoodle", "wheat_seeds"), Map.entry("gem", "cake"), Map.entry("keeper", "bread"), Map.entry("vexis", "bread"));

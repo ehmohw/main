@@ -84,7 +84,7 @@ public class BMCompanion implements ModInitializer {
 			ctx.getSource().sendSuccess(() -> Component.literal("Black Market Companion v" + PackInstaller.version() + ", " + net.blackmarket.companion.body.Store.size() + " functions."
 				+ (found.isEmpty() ? " No datapack: it's all in the mod." : " An old datapack is still in this world and goes over the mod's: " + String.join(", ", found) + ". Take it out and restart.")), false);
 			return 1;
-		}).then(hums())
+		}).then(hums()).then(athome())
 		.then(Commands.literal("aim").executes(ctx -> {
 			// (3.2l: the hard boss's part under your crosshair, and what a blow there counts for - its weak points)
 			var p = ctx.getSource().getPlayerOrException();
@@ -157,6 +157,17 @@ public class BMCompanion implements ModInitializer {
 	private static com.mojang.brigadier.builder.LiteralArgumentBuilder<net.minecraft.commands.CommandSourceStack> hums() {
 		var h = Commands.literal("hum").executes(ctx -> hum(ctx.getSource(), ""));
 		for (String t : List.of("theme", "living_mice", "sweden", "wet_hands", "minecraft", "warmth", "so_below", "the_end")) h.then(Commands.literal(t).executes(ctx -> hum(ctx.getSource(), t)));
+		return h;
+	}
+
+	/** (3.7l, an operator's: every resident near you does this, now - to look at) */
+	private static com.mojang.brigadier.builder.LiteralArgumentBuilder<net.minecraft.commands.CommandSourceStack> athome() {
+		var h = Commands.literal("athome").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)));
+		for (String t : List.of("snack", "read", "tea", "fit", "jacks", "pushup", "dance", "loaf", "train", "fart", "pray", "shelf", "disc", "floor", "visit", "snoop", "party", "stop")) h.then(Commands.literal(t).executes(ctx -> {
+			int n = net.blackmarket.companion.life.RoomLife.now(ctx.getSource().getLevel(), ctx.getSource().getPosition(), t);
+			ctx.getSource().sendSuccess(() -> Component.literal(n + " of them: " + t), false);
+			return n;
+		}));
 		return h;
 	}
 

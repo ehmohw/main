@@ -31,7 +31,7 @@ final class Props {
 		String part = "";                              // (a toss: the thrower's part it is, hidden while it's away)
 		Vec3 from, to, dir;
 		int t0, dur;
-		boolean landed, done;
+		boolean landed, done, scene;                    // (scene: a scene moves it. Anything else held, loose() does)
 		String sketch;                                  // (a sketch: its kind; and who it's for)
 		Entity aud;
 		String cur = "";
@@ -135,6 +135,7 @@ final class Props {
 			double u = Math.min(1, el / 24.0);
 			here = here.add(0, 2.4 * 4 * u * (1 - u), 0);
 		}
+		if (p.motion.equals("sip")) here = here.add(0, 0.22 * lift(el), 0);          // (3.7l: up to its mouth, and down. Anim's "sip" keeps the same time)
 		if (p.was != null && Life.now - p.gaveAt < 10) {               // (handed on: across from the last one)
 			double u = (Life.now - p.gaveAt) / 10.0;
 			Vec3 from = p.was.position().add(0, p.was.getBbHeight() * 0.6, 0);
@@ -142,6 +143,8 @@ final class Props {
 		}
 		return here;
 	}
+
+	static double lift(int el) { double k = (el % 60) / 60.0; return k < 0.55 ? 0 : Math.sin(Math.PI * (k - 0.55) / 0.45); }
 
 	/** onto someone else (or you) */
 	static void give(Prop p, Entity to, Vec3 off) {
@@ -174,6 +177,9 @@ final class Props {
 		it.set(DataComponents.ITEM_MODEL, Identifier.fromNamespaceAndPath("bm", "life_sk_" + f));
 		p.e.getSlot(0).set(it);
 	}
+
+	/** 3.7l: what's held outside a scene (a cup, a book, the food they tempt you with) was put there and never moved again, nor taken away when its time was up */
+	static void loose() { for (Prop p : List.copyOf(ALL)) if (p.holder != null && !p.scene && !p.done) tick(p); }
 
 	/** each tick: the flight and landing, or the sketch's path */
 	static void tick(Prop p) {

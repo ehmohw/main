@@ -84,11 +84,11 @@ public final class Rooms {
 
 	// ------------------------------------------------------------------------------------------------ what's kept with the world
 	static final class Room { String dim, owner, ownerName, key; int x, y, z; transient int outSince, backSince; }
-	static final class Home { int best; long visitDay = -1; boolean moved; Map<String, Long> taken = new HashMap<>(); Set<String> put = new HashSet<>(), shown = new HashSet<>(), kinds = new HashSet<>(), feared = new HashSet<>(), noted = new HashSet<>(), talked = new HashSet<>(); List<String> news = new ArrayList<>(), wants = new ArrayList<>(); long noteDay = -1, treatDay = -1; String treat, seen; }
+	static final class Home { long box, callDay = -1; int calls; String seenId; int best; long visitDay = -1; boolean moved; Map<String, Long> taken = new HashMap<>(); Set<String> put = new HashSet<>(), shown = new HashSet<>(), kinds = new HashSet<>(), feared = new HashSet<>(), noted = new HashSet<>(), talked = new HashSet<>(); List<String> news = new ArrayList<>(), wants = new ArrayList<>(); long noteDay = -1, treatDay = -1; String treat, seen; }
 	static final class Data { Map<String, Room> rooms = new HashMap<>(); Map<String, Home> homes = new HashMap<>(); }
 	private static Data data = new Data();
 	private static Path file;
-	private static boolean dirty;
+	static boolean dirty;
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
 	/** kind: b in a chest, w on an armor stand, s in a frame (furnish_own.txt) */
@@ -103,10 +103,11 @@ public final class Rooms {
 	static final class Scan {
 		boolean closed, bed, light; int tall, score, decor, favs, seats, gifts, frames; final Map<String, String> loved = new LinkedHashMap<>(), around = new HashMap<>(); final List<Pic> pics = new ArrayList<>(); final Set<String> comforts = new HashSet<>();
 		final List<BlockPos> lecterns = new ArrayList<>(); final List<ArmorStand> racks = new ArrayList<>(); final List<ItemFrame> hung = new ArrayList<>(); final List<Pic> love = new ArrayList<>(), fear = new ArrayList<>();
-		final Set<BlockPos> cells = new HashSet<>(); final List<BlockPos> stands = new ArrayList<>(), boxes = new ArrayList<>(), beds = new ArrayList<>(), liked = new ArrayList<>();
+		final List<BlockPos> jukes = new ArrayList<>(); final List<RoomLife.Perch> perches = new ArrayList<>(); BlockPos cross, window; final Set<BlockPos> cells = new HashSet<>(); final List<BlockPos> stands = new ArrayList<>(), boxes = new ArrayList<>(), beds = new ArrayList<>(), liked = new ArrayList<>();
 		final List<ItemFrame> empty = new ArrayList<>();
 	}
 	static final class Live {
+		RoomLife.Perch perch; Props.Prop prop; String lastAct = "", heard = ""; long prayed = -1, fought = -1; int acUntil, acStep, heardAt = -100000, bothered = -100000, nextParty, nextCall; boolean sat, quiet, snoop, took; int snoops; // (RoomLife)
 		int astray, awake;                                                  // (woken: no bed till then)
 		Crew.Info info() { return Rooms.info(r.key); }
 		String id; Room r; Home h; TamableAnimal host; ArmorStand anchor; Scan scan;
@@ -114,7 +115,7 @@ public final class Rooms {
 		String task = ""; BlockPos at; Cushion cushion;
 		String visiting; int visitAt; boolean arrived, answered; int remark; String about; Pic pic; ArmorStand rack; final Map<String, Integer> gone = new HashMap<>();
 	}
-	private static final Map<String, Live> LIVE = new HashMap<>();
+	static final Map<String, Live> LIVE = new HashMap<>();
 	private static final Map<UUID, Integer> STRAY = new HashMap<>(), TOLD = new HashMap<>();
 	/** (Quips) the pack's own notes about a framed follower aren't about this */
 	private static int hushUntil = -1;
@@ -173,6 +174,7 @@ public final class Rooms {
 
 	/** (Outlive, before the pack's own stop): nobody's saved standing in a room */
 	public static void stopping(MinecraftServer s) {
+		RoomLife.stopping();
 		for (Live l : LIVE.values()) away(l);
 		LIVE.clear();
 		save();
@@ -180,7 +182,7 @@ public final class Rooms {
 
 	private static Home home(Room r) { return data.homes.computeIfAbsent(r.owner + "|" + r.key, k -> new Home()); }
 	private static ServerPlayer owner(MinecraftServer s, Room r) { return s.getPlayerList().getPlayer(UUID.fromString(r.owner)); }
-	private static Crew.Info info(String key) { for (Crew.Info i : Crew.everyone()) if (i.key().equals(key)) return i; return null; }
+	static Crew.Info info(String key) { for (Crew.Info i : Crew.everyone()) if (i.key().equals(key)) return i; return null; }
 	private static ServerLevel level(MinecraftServer s, Room r) { for (ServerLevel l : s.getAllLevels()) if (l.dimension().identifier().toString().equals(r.dim)) return l; return null; }
 	static int tier(int score) { int t = 0; for (int i = 0; i < TIER_AT.length; i++) if (score >= TIER_AT[i]) t = i; return t; }
 
@@ -206,6 +208,7 @@ public final class Rooms {
 
 	// ------------------------------------------------------------------------------------------------ every tick (Life)
 	static void tick(MinecraftServer s) {
+		RoomLife.tick(s);
 		if (Life.now % 5 == 0) for (Live l : LIVE.values()) if (l.host != null && out(s, l.r)) away(l);
 		if (Life.now % 40 == 7) for (ServerPlayer p : s.getPlayerList().getPlayers()) if (p.level() instanceof ServerLevel lv) find(s, lv, p);
 		for (Handover.Stay h : List.copyOf(Handover.STAYING)) if (h.now == null && Life.now > h.tick) {              // (3.7j: sent home, and home already)
@@ -341,6 +344,7 @@ public final class Rooms {
 		l.nextAct = Life.now + 60; l.task = ""; l.visiting = null; l.outside = 0;
 	}
 
+	static long day(ServerLevel lv) { return lv.getServer().overworld().getDefaultClockTime() / 24000L; }
 	static boolean dread(MinecraftServer s, ServerLevel lv) {
 		var o = s.getScoreboard().getObjective("bm.bm");
 		var i = o == null ? null : s.getScoreboard().getPlayerScoreInfo(ScoreHolder.forNameOnly("#dnight"), o);
@@ -383,6 +387,7 @@ public final class Rooms {
 	static void gone(Live l, TamableAnimal host) {
 		if (l.host == host) {
 			if (l.cushion != null) { l.cushion = null; Cushions.off(host); }
+			RoomLife.stopped(l);
 			l.task = ""; l.at = null; l.host = null; l.visiting = null; l.retry = Life.now + 60;
 			if (l.anchor != null) { if (l.anchor.level().getServer() != null) l.anchor.level().getServer().getScoreboard().resetAllPlayerScores(l.anchor); l.anchor.discard(); l.anchor = null; }
 		}
@@ -488,6 +493,7 @@ public final class Rooms {
 			if (st.getLightEmission() >= 7) s.light = true;
 			if (st.getBlock() instanceof BedBlock && st.getValue(BedBlock.PART) == BedPart.HEAD) { s.bed = true; s.beds.add(p); }
 			comfort(s, id, st);
+			RoomLife.scan(lv, s, p, st);
 			if (st.getBlock() instanceof LecternBlock) s.lecterns.add(p);
 			if (likes(r.key, st, id)) { s.loved.putIfAbsent(id, nice(id)); if (s.liked.size() < 32) s.liked.add(p); }
 			else if (st.is(BlockTags.FLOWERS)) decor.add(id);
@@ -603,6 +609,7 @@ public final class Rooms {
 		boolean close = near.distanceTo(f) < 14, trance = f.entityTags().contains(Trance.TAG);
 		boolean dread = dread(s, lv);
 		if (dread && l.visiting != null) l.visitAt = -100000;                                      // (home, now)
+		if (!dread && RoomLife.party(l) != null) return;                                           // (a few of them together: RoomLife has them)
 		if (l.visiting != null) { visit(lv, l, st, near, close); return; }
 		if (trance) return;
 		if (dread && st != null) { night(lv, l, st, own != null ? own : near); return; }
@@ -611,13 +618,14 @@ public final class Rooms {
 		if (st != null && Life.free(st) && Bunks.tick(lv, l, st, own != null ? own : near, LIVE.values())) return;
 		belongings(lv, l, st, near);
 		if (st == null) { if (Life.now >= l.nextAct && f.getNavigation().isDone()) { l.nextAct = Life.now + 100 + rnd(160); wander(l, null); } tether(l, null); return; }
+		if (RoomLife.live(lv, l, st, near, close)) return;
 		if (doing(lv, l, st, near, close)) return;
 		if (Life.free(st) && st.moveTo == null && writes(lv, l, st)) return;
 		if (tether(l, st) || Life.now < l.nextAct || !Life.free(st) || st.moveTo != null) return;
 		choose(lv, l, st, near, close);
 	}
 
-	private static int rnd(int n) { return ThreadLocalRandom.current().nextInt(n); }
+	static int rnd(int n) { return ThreadLocalRandom.current().nextInt(n); }
 
 	private static final Set<String> SCARED = Set.of("pearl", "fishy", "pistachio", "kettle", "ashur", "capshun", "glitch", "nia", "bender", "gem", "bones", "vexis", "gdoodle", "chef");
 	/** a Dread Night: it stays in. The nervous get into a corner; the rest stand where they can see the door. Come in, and they'll tell you to stay safe. */
@@ -835,7 +843,7 @@ public final class Rooms {
 
 	// ------------------------------------------------------------------------------------------------ its belongings
 	private static String mark(Live l, int i) { return l.r.key + ":" + i + ":" + l.r.owner.substring(0, 8); }
-	private static String marked(ItemStack st) { if (st.isEmpty()) return null; CustomData c = st.get(DataComponents.CUSTOM_DATA); return c == null ? null : c.copyTag().getStringOr("bmb", null); }
+	static String marked(ItemStack st) { if (st.isEmpty()) return null; CustomData c = st.get(DataComponents.CUSTOM_DATA); return c == null ? null : c.copyTag().getStringOr("bmb", null); }
 
 	/** 3.6q, the owner: nothing they put out is worth stealing. It's a piece of paper that looks like the thing: not to be eaten, used or crafted with */
 	private static ItemStack costume(Live l, Thing t) {
@@ -922,7 +930,7 @@ public final class Rooms {
 		if (l.h.taken.entrySet().removeIf(e -> day - (e.getValue() >= 0 ? e.getValue() : -e.getValue() - 1) >= 7)) dirty = true;      // (a week on, it finds another)
 		if (l.scan.boxes.isEmpty() || Life.now < l.nextStock || l.h.put.stream().filter(n -> all.size() > Integer.parseInt(n) && all.get(Integer.parseInt(n)).kind == 'b').count() >= Math.min(9, 2 + l.scan.score / 12) || !l.task.isEmpty()) return;
 		l.nextStock = Life.now + 260 + rnd(300);
-		BlockPos b = l.scan.boxes.get(rnd(l.scan.boxes.size()));
+		BlockPos b = RoomLife.box(lv, l);
 		if (st != null && Life.free(st) && near.distanceTo(l.host) < 24) { Vec3 to = Haunts.beside(lv, b, l.host.position()); if (to != null) { task(l, st, "stock", b, to, 160); return; } }
 		if (st == null || st.lying == 0) stock(lv, l, b);
 	}
@@ -950,7 +958,8 @@ public final class Rooms {
 		if (boxes.isEmpty()) return;
 		String[] of = t[l.scan.score >= 60 && Life.chance(0.45) ? 1 : 0], w = of[rnd(of.length)].split("\\*");
 		int n = 1 + rnd(Integer.parseInt(w[1]));
-		BlockPos b = boxes.get(rnd(boxes.size()));
+		BlockPos b = RoomLife.chest(lv, l);
+		if (b == null) b = boxes.get(rnd(boxes.size()));
 		if (!(lv.getBlockEntity(b) instanceof Container c)) return;
 		int slot = -1;
 		for (int k = 0; k < c.getContainerSize() && slot < 0; k++) if (c.getItem(k).isEmpty()) slot = k;
@@ -1131,27 +1140,29 @@ public final class Rooms {
 	private static boolean shown(Live l, String g) { l.h.shown.add(g); dirty = true; l.scanAt = -1000; Life.particles(l.host, "minecraft:happy_villager", 5); return true; }
 
 	// ------------------------------------------------------------------------------------------------ its day
-	private static void task(Live l, Life.S st, String what, BlockPos at, Vec3 to, int ticks) {
+	static void task(Live l, Life.S st, String what, BlockPos at, Vec3 to, int ticks) {
 		l.task = what; l.at = at; l.taskUntil = Life.now + ticks;
 		Life.begin(st, "room", 0);
 		if (to != null) Life.go(st, to, 0.5, 0.65);
 	}
 
-	private static void stop(Live l) {
+	static void stop(Live l) {
 		if (l.task.isEmpty()) return;
 		l.task = ""; l.at = null; l.nextAct = Life.now + 60 + rnd(160);
+		RoomLife.stopped(l);
 		if (l.host == null) return;
 		if (l.cushion != null) { l.cushion = null; l.host.setOrderedToSit(false); l.host.setInSittingPose(false); Cushions.off(l.host); }
 		Life.S st = Life.STATES.get(l.host);
 		if (st != null) Life.end(st);
 	}
 
-	private static boolean night(ServerLevel lv) { long t = lv.getServer().overworld().getDefaultClockTime() % 24000L; return t >= 12800 && t < 23300; }
+	static boolean night(ServerLevel lv) { long t = lv.getServer().overworld().getDefaultClockTime() % 24000L; return t >= 12800 && t < 23300; }
 
 	/** true while it's about something */
 	private static boolean doing(ServerLevel lv, Live l, Life.S st, ServerPlayer near, boolean close) {
 		if (l.task.isEmpty()) return false;
 		TamableAnimal f = l.host;
+		if (l.task.startsWith("ac:")) return RoomLife.doing(lv, l, st, near, close);
 		if (l.task.equals("sleep")) {
 			BlockState b = lv.getBlockState(l.at);
 			if (!night(lv) || !(b.getBlock() instanceof BedBlock) || b.getValue(BedBlock.OCCUPIED) || st.lying != 0 && st.laidAt != null && f.position().distanceToSqr(st.laidAt) > 1) { stop(l); return true; }
@@ -1168,9 +1179,10 @@ public final class Rooms {
 		if (l.at != null) f.getLookControl().setLookAt(Vec3.atCenterOf(l.at));
 		switch (l.task) {
 			case "stock" -> {
+				RoomLife.lid(lv, l.at, true);
 				stock(lv, l, l.at);
+				RoomLife.borrowed(lv, l, near);
 				Life.gesture(f, "scribble", 30, -1);
-				Life.at(f, "playsound minecraft:block." + (lv.getBlockState(l.at).getBlock() instanceof net.minecraft.world.level.block.BarrelBlock ? "barrel" : "chest") + ".close neutral @a[distance=..12] ~ ~ ~ 0.4 1.1");
 			}
 			case "write" -> { if (l.at != null) write(lv, l, near); Life.gesture(f, "scribble", 50, -1); }
 			case "dress" -> { if (dress(l, st, near, close)) Life.gesture(f, "nod", 24, -1); }
@@ -1212,6 +1224,7 @@ public final class Rooms {
 				task(l, st, "sleep", b, to == null ? Vec3.atBottomCenterOf(b) : to, 200);
 				return;
 			}
+			if (RoomLife.noBed(lv, l, st, near, close)) return;                                     // (and only the one bed)
 		}
 		if (own(l, 'w') && Life.chance(0.7)) for (ArmorStand a : l.scan.racks) if (a.isAlive() && piece(l, a) >= 0) {
 			l.rack = a;
@@ -1227,7 +1240,8 @@ public final class Rooms {
 			for (BlockPos b : l.scan.stands) { double d = Math.abs(Math.sqrt(b.distToCenterSqr(l.pic.at)) - 2.2); if (d < bd) { bd = d; by = b; } }
 			if (by != null) { task(l, st, "art", null, Vec3.atBottomCenterOf(by), 200); return; }
 		}
-		if (!night(lv) && Life.chance(0.18) && callOn(lv, l, st)) return;
+		if (!night(lv) && Life.now >= l.nextCall && Life.chance(0.05) && callOn(lv, l, st)) return;
+		if (RoomLife.choose(lv, l, st, near, close)) return;
 		int r = rnd(100);
 		if (r < 40 && !l.scan.liked.isEmpty()) {
 			BlockPos b = l.scan.liked.get(rnd(l.scan.liked.size()));
@@ -1246,7 +1260,7 @@ public final class Rooms {
 		wander(l, st);
 	}
 
-	private static Vec3 spot(Live l) { return l.scan.stands.isEmpty() ? l.host.position() : Vec3.atBottomCenterOf(l.scan.stands.get(rnd(l.scan.stands.size()))); }
+	static Vec3 spot(Live l) { return l.scan.stands.isEmpty() ? l.host.position() : Vec3.atBottomCenterOf(l.scan.stands.get(rnd(l.scan.stands.size()))); }
 
 	private static void wander(Live l, Life.S st) {
 		Vec3 to = spot(l);
@@ -1254,7 +1268,7 @@ public final class Rooms {
 	}
 
 	/** into the middle of its room, now */
-	private static void bring(Live l) {
+	static void bring(Live l) {
 		stop(l);
 		Vec3 to = spot(l);
 		if (l.host.isPassenger()) l.host.stopRiding();
@@ -1272,17 +1286,31 @@ public final class Rooms {
 	}
 
 	// ------------------------------------------------------------------------------------------------ calling on each other
-	private static boolean callOn(ServerLevel lv, Live l, Life.S st) {
+	/** (the owner: "Limit followers to visiting others to about 1-2 times a day so they're not constantly vanishing all over the place") one day it's one, another two */
+	private static boolean mayCall(ServerLevel lv, Live l) {
+		long d = day(lv);
+		if (l.h.callDay != d) { l.h.callDay = d; l.h.calls = 0; dirty = true; }
+		return l.h.calls < 1 + (int) Math.floorMod(d * 7 + l.r.key.hashCode(), 2L);
+	}
+
+	static boolean callOn(ServerLevel lv, Live l, Life.S st) { return callOn(lv, l, st, null, null); }
+
+	/** (with: the one it goes along with; to: where they've settled on) */
+	static boolean callOn(ServerLevel lv, Live l, Life.S st, Live with, Live to3) {
+		if (!mayCall(lv, l)) return false;
 		List<Live> can = new ArrayList<>();
 		for (Live o : LIVE.values()) {
-			if (o == l || o.host == null || o.visiting != null || o.scan == null || o.scan.stands.isEmpty() || o.host.level() != lv || o.host.distanceTo(l.host) > 40 || o.r.key.equals(l.r.key) || Life.STATES.get(o.host) == null) continue;
-			if (Life.STATES.get(o.host).lying != 0 || o.scan.cells.contains(l.host.blockPosition())) continue;       // (asleep; or they share it)
+			if (o == l || o == with || o.visiting != null || o.scan == null || o.scan.stands.isEmpty() || o.r.key.equals(l.r.key) || !o.r.dim.equals(l.r.dim) || o.scan.stands.get(0).distSqr(l.host.blockPosition()) > 40 * 40) continue;
+			if (o.scan.cells.contains(l.host.blockPosition())) continue;                               // (they share it)
+			// (nobody in: "they may sneakily snoop around or admire the room before politely leaving")
+			if (o.host != null ? o.host.level() != lv || Life.STATES.get(o.host) == null || Life.STATES.get(o.host).lying != 0 : !out(lv.getServer(), o.r) || !Dangers.has(l.r.key, "sn.in")) continue;
 			boolean busy = false;
-			for (Live x : LIVE.values()) busy |= o.id.equals(x.visiting);
+			for (Live x : LIVE.values()) busy |= x != with && o.id.equals(x.visiting);
 			if (!busy) can.add(o);
 		}
-		if (can.isEmpty()) return false;
-		Live o = can.get(rnd(can.size()));
+		if (can.isEmpty() || to3 != null && !can.contains(to3)) return false;
+		Live o = to3 != null ? to3 : can.get(rnd(can.size()));
+		l.h.calls++; dirty = true; l.nextCall = Life.now + 5000 + rnd(4000); l.snoop = o.host == null; l.took = false; l.snoops = 0;
 		l.visiting = o.id; l.visitAt = Life.now; l.arrived = false; l.answered = false; l.remark = 0; l.about = null;
 		Life.begin(st, "room", 0);
 		Vec3 to = spot(o);
@@ -1295,7 +1323,15 @@ public final class Rooms {
 		Live o = LIVE.get(l.visiting);
 		TamableAnimal f = l.host;
 		int t = Life.now - l.visitAt;
+		if (l.snoop && o != null && o.host == null && st != null && t < 1500) { snoop(lv, l, o, st, near, close, t); return; }
+		// (the owner: "Two followers visiting and chatting may decide to visit a third follower together")
+		if (st != null && o != null && o.host != null && l.arrived && t > 1500 && !night(lv) && o.visiting == null && Life.STATES.get(o.host) instanceof Life.S os && Life.free(os) && o.task.isEmpty() && Life.chance(0.4)) {
+			l.h.calls = Math.max(0, l.h.calls - 1);                                                // (it's all the one outing)
+			if (callOn(lv, l, st, o, null)) { Live third = LIVE.get(l.visiting); if (third == null || !callOn(lv, o, os, l, third)) o.nextCall = Life.now + 2000; return; }
+			l.h.calls++;
+		}
 		if (st == null || o == null || o.host == null || t > 1500) {
+			RoomLife.stopped(l);
 			Vec3 to = spot(l);
 			l.visiting = null; l.outside = 0;
 			if (l.anchor != null) l.anchor.setPos(to.x, to.y, to.z);
@@ -1333,9 +1369,42 @@ public final class Rooms {
 		if (t % 200 < 20) { f.getLookControl().setLookAt(o.host, 40, 40); Life.gesture(f, new String[] { "nod", "laugh", "tilt" }[rnd(3)], 30, o.host.getId()); }
 	}
 
+	/** in somebody's room, and they're out: a look round, and off. (The wicked: "they may try to take something..." - one of that follower's own bits and pieces, never anything of yours) */
+	private static void snoop(ServerLevel lv, Live l, Live o, Life.S st, ServerPlayer near, boolean close, int t) {
+		TamableAnimal f = l.host;
+		if (!st.act.equals("room")) Life.begin(st, "room", 0);
+		String name = info(o.r.key).name();
+		if (!l.arrived) {
+			boolean in = o.scan.cells.contains(f.blockPosition());
+			if (!in && t < 280) return;
+			if (!in) { Vec3 to = spot(o); f.teleportTo(to.x, to.y, to.z); Life.particles(f, "minecraft:poof", 5); }
+			l.arrived = true; l.visitAt = Life.now - 300; st.moveTo = null;
+			if (close && !Chatter.hushed(near)) Words.say(near, f, with(Objects.requireNonNullElse(Dangers.word(l.r.key, "sn.in"), ""), "{other}", name), Chatter.Kind.PACK, "", "tilt");
+			return;
+		}
+		if (l.snoops < 4) {
+			if (st.moveTo != null && !st.arrived && t < 420 + l.snoops * 160) return;
+			if (l.at != null) { f.getLookControl().setLookAt(Vec3.atCenterOf(l.at)); Life.gesture(f, Life.chance(0.5) ? "sniff" : "tilt", 36, -1); l.at = null; st.moveTo = null; return; }
+			if (t < 360 + l.snoops * 160) return;
+			l.snoops++;
+			List<BlockPos> look = new ArrayList<>(o.scan.boxes); look.addAll(o.scan.liked);
+			if (look.isEmpty()) { Life.go(st, spot(o), 0.5, 0.55); return; }
+			BlockPos b = look.get(rnd(look.size()));
+			Vec3 to = Haunts.beside(lv, b, f.position());
+			l.at = b; Life.go(st, to != null && o.scan.cells.contains(BlockPos.containing(to)) ? to : spot(o), 0.5, 0.55);
+			return;
+		}
+		if (!l.took) {
+			l.took = true; l.at = null;
+			if (RoomLife.WICKED.contains(l.r.key) && Life.chance(0.6)) RoomLife.pinch(lv, l, o);
+			if (close && !Chatter.hushed(near)) Words.say(near, f, with(Objects.requireNonNullElse(Dangers.word(l.r.key, "sn.out"), ""), "{other}", name), Chatter.Kind.PACK, "", "");
+			l.visitAt = Life.now - 1380;                                                              // (and off, in a moment)
+		}
+	}
+
 	/** has it one of those itself? (3.7k, the owner: "Emma just expressed jealousy over Ava's flower pot, stating she didn't have... But she does!": hers had another flower in it, so it was another thing. A pot of one
 	 *  flower's as good as a pot of another) */
-	private static boolean has(Scan s, String id) {
+	static boolean has(Scan s, String id) {
 		if (s.around.containsKey(id) || s.loved.containsKey(id)) return true;
 		String k = sort(id);
 		for (String o : s.around.keySet()) if (sort(o).equals(k)) return true;
@@ -1355,23 +1424,29 @@ public final class Rooms {
 		if (!close || Chatter.hushed(near) || l.scan == null || Life.chance(0.25)) return false;
 		String key = l.r.key, what;
 		Taste t = LIKES.get(key);
-		List<String> envy = new ArrayList<>(), not = new ArrayList<>();
+		List<String> envy = new ArrayList<>(), not = new ArrayList<>(), same = new ArrayList<>();
 		for (var e : o.scan.around.entrySet()) {
 			String b = "_" + e.getKey() + "_";
 			boolean likes = false;
 			List<String> fond = new ArrayList<>(); if (Tastes.of(key) != null) fond.addAll(Tastes.of(key).blocks()); if (t != null) { fond.addAll(t.blocks); fond.addAll(t.items); }
 			for (String x : fond) likes |= b.contains("_" + x + "_");
 			if (likes && !has(l.scan, e.getKey())) envy.add(e.getValue());
+			else if (likes) same.add(e.getValue());
 			else if (!likes && !e.getKey().startsWith("painting")) not.add(e.getValue());
 		}
 		if (t != null) for (Pic x : o.scan.pics) { if (t.loves.contains(x.id) && l.scan.love.stream().noneMatch(y -> y.id.equals(x.id))) envy.add(x.name); if (t.fears.contains(x.id)) { not.clear(); not.add(x.name); break; } }
+		// (3.7l: they've one just like it at home)
+		if (!same.isEmpty() && Life.chance(envy.isEmpty() ? 0.6 : 0.3) && Dangers.has(key, "v.same")) {
+			Words.say(near, l.host, with(with(Dangers.word(key, "v.same"), "{thing}", same.get(rnd(same.size()))), "{other}", info(o.r.key).name()), Chatter.Kind.PACK, "happy", "nod");
+			return false;
+		}
 		boolean wants = !envy.isEmpty() && (not.isEmpty() || Life.chance(0.6));
 		List<String> of = wants ? envy : not;
 		if (of.isEmpty()) return false;
 		l.about = of.get(rnd(of.size()));
 		what = with(with(Objects.requireNonNullElse(Dangers.word(key, wants ? "v.envy" : "v.dislike"), ""), "{thing}", wants ? l.about : the(l.about)), "{other}", info(o.r.key).name());
 		if (!Words.say(near, l.host, what, Chatter.Kind.PACK, wants ? "surprised" : "", wants ? "tilt" : "shake")) return false;
-		if (wants) { l.h.wants.remove(l.about); l.h.wants.add(0, l.about); l.h.seen = l.about; dirty = true; }                 // (and it'll be wanting one of those)
+		if (wants) { l.h.wants.remove(l.about); l.h.wants.add(0, l.about); l.h.seen = l.about; l.h.seenId = null; for (var e : o.scan.around.entrySet()) if (e.getValue().equals(l.about)) l.h.seenId = e.getKey(); dirty = true; }                 // (and it'll be wanting one of those)
 		return true;
 	}
 

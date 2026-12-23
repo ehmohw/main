@@ -1,0 +1,639 @@
+package net.blackmarket.companion.life;
+
+import net.blackmarket.companion.life.Rooms.Live;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.Container;
+import net.minecraft.world.entity.TamableAnimal;
+import net.minecraft.world.entity.decoration.Cushion;
+import net.minecraft.world.inventory.ChestMenu;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.BarrelBlock;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.ChestBlock;
+import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.entity.JukeboxBlockEntity;
+import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
+import net.minecraft.world.level.block.entity.ShelfBlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.Half;
+import net.minecraft.world.level.block.state.properties.SlabType;
+import net.minecraft.world.phys.Vec3;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+
+/**
+ * 3.7l: AT HOME. The owner: "Followers in rooms need more ways to talk, funny things to do, and activities they can partake in (such as loafing around, snacking, reading, sharpening weapons, letting out a fart when they
+ * think no one is looking (lol), jumping jacks, push ups, dancing randomly)" / "If you give them a jukebox & some discs, they can play them. And they have favorites and dislikes" / "Followers may be seen visibly holding an
+ * item if they're eating, reading, or having tea. Emma or Ava may pray at night by a window or bed, or by a golden cross if it's placed" / "If only one bed is available in a shared room, the followers may squabble over it.
+ * Or, one may just fall asleep on the floor" / "Ensure the followers can actually sit on cushions, slabs, and stairs placed in their room. Any way they can visually open a chest" / "they can interact with shelves" /
+ * "Follower's should prefer to have their own storage containers, and will get bothered by someone (even the player) trying to store their own items in it" / "Limit followers to visiting others to about 1-2 times a
+ * day" / "they may sneakily snoop around or admire the room before politely leaving (unless they're a villain!)" / "Followers together may gossip, eat, have tea, book club, dance parties, exercise together, or tell stories".
+ * Rooms does the rest of a resident's day and asks here first. Lines: room_life.txt. What's held is only a picture of the thing (Props).
+ */
+public final class RoomLife {
+	private RoomLife() {}
+
+	record Perch(BlockPos b, Vec3 at, float yaw) {}
+	static final Set<String> WICKED = Set.of("kw", "demo", "count", "eggbert", "batty");
+	private static int rnd(int n) { return Rooms.rnd(n); }
+	private static boolean biped(Life.S st) { return st.r.kind.equals("biped") || st.r.kind.equals("robe"); }
+
+	// ================================================================ the room, seen for this
+	/** (Rooms.scan) slabs and stairs to sit on, jukeboxes, a golden cross */
+	static void scan(ServerLevel lv, Rooms.Scan s, BlockPos p, BlockState st) {
+		if (st.is(Blocks.JUKEBOX)) s.jukes.add(p);
+		else if (st.is(Blocks.GOLD_BLOCK) && lv.getBlockState(p.above()).is(Blocks.GOLD_BLOCK) && lv.getBlockState(p.below()).is(Blocks.GOLD_BLOCK)
+			&& (lv.getBlockState(p.east()).is(Blocks.GOLD_BLOCK) && lv.getBlockState(p.west()).is(Blocks.GOLD_BLOCK) || lv.getBlockState(p.north()).is(Blocks.GOLD_BLOCK) && lv.getBlockState(p.south()).is(Blocks.GOLD_BLOCK))) s.cross = p;
+		if (st.getBlock() instanceof net.minecraft.world.level.block.IronBarsBlock && !st.is(Blocks.IRON_BARS) || BuiltInRegistries.BLOCK.getKey(st.getBlock()).getPath().endsWith("glass")) s.window = p;
+		boolean slab = st.getBlock() instanceof SlabBlock && st.getValue(SlabBlock.TYPE) == SlabType.BOTTOM, stair = st.getBlock() instanceof StairBlock && st.getValue(StairBlock.HALF) == Half.BOTTOM;
+		if (!slab && !stair || !s.cells.contains(p.above()) || !lv.getBlockState(p.above()).getCollisionShape(lv, p.above()).isEmpty() || s.perches.size() > 40) return;
+		if (stair) {
+			Direction out = st.getValue(StairBlock.FACING).getOpposite();
+			if (lv.getBlockState(p.relative(out)).isCollisionShapeFullBlock(lv, p.relative(out))) return;                     // (nowhere for its knees)
+			s.perches.add(new Perch(p, new Vec3(p.getX() + 0.5 + out.getStepX() * 0.2, p.getY() + 0.5, p.getZ() + 0.5 + out.getStepZ() * 0.2), out.toYRot()));
+		} else {
+			// (a slab among slabs is a floor; one by itself's a seat)
+			int same = 0; Direction out = null;
+			for (Direction d : Direction.Plane.HORIZONTAL) { BlockState n = lv.getBlockState(p.relative(d)); if (n.getBlock() instanceof SlabBlock) same++; else if (n.getCollisionShape(lv, p.relative(d)).isEmpty() && out == null) out = d; }
+			if (same < 3 && out != null) s.perches.add(new Perch(p, new Vec3(p.getX() + 0.5, p.getY() + 0.5, p.getZ() + 0.5), out.toYRot()));
+		}
+	}
+
+	// ================================================================ what to do next
+	private static final Map<String, String> BENT = Map.ofEntries(Map.entry("emma", "read read snack dance"), Map.entry("celi", "train fit read"), Map.entry("leo", "train train fit read"), Map.entry("cecil", "snack snack read dance tea"), Map.entry("kw", "read loaf train"),
+		Map.entry("demo", "train snack read tea"), Map.entry("apo", "tea tea read loaf"), Map.entry("pearl", "snack dance fit"), Map.entry("tul", "train snack dance tea"), Map.entry("omega", "read loaf dance"), Map.entry("fishy", "tea read loaf"), Map.entry("dennis", "snack train tea fit"),
+		Map.entry("pistachio", "tea tea train read"), Map.entry("ashur", "snack dance fit fit"), Map.entry("chef", "snack snack train tea"), Map.entry("neighbor", "dance dance tea read"), Map.entry("ava", "tea tea read snack"), Map.entry("pearlq", "snack tea dance train"),
+		Map.entry("bloo", "loaf loaf loaf snack"), Map.entry("bender", "snack loaf dance fit"), Map.entry("bones", "snack fit loaf"), Map.entry("capshun", "read read read tea"), Map.entry("kettle", "tea tea dance snack"), Map.entry("henry", "loaf loaf loaf snack train"),
+		Map.entry("nia", "dance train snack loaf"), Map.entry("lightbringer", "tea read loaf dance"), Map.entry("sovereign", "read tea fit"), Map.entry("glitch", "dance loaf snack"), Map.entry("gdoodle", "dance dance snack loaf"), Map.entry("gem", "train train dance read"),
+		Map.entry("keeper", "tea train read"), Map.entry("vexis", "read tea train fit"));
+	private static final String[] ALL = { "snack", "read", "tea", "fit", "dance", "loaf", "train" };
+
+	/** (Rooms.choose, once it's awake and not off to bed) true: it's found something */
+	static boolean choose(ServerLevel lv, Live l, Life.S st, ServerPlayer near, boolean close) {
+		if (!Dangers.has(l.r.key, "ac.snack")) return false;
+		long day = Rooms.day(lv);
+		if (Rooms.night(lv) && Dangers.has(l.r.key, "pr") && l.prayed != day && Life.chance(0.5)) {
+			BlockPos b = l.scan.cross != null ? l.scan.cross : l.scan.window != null && Life.chance(0.6) ? l.scan.window : !l.scan.beds.isEmpty() ? l.scan.beds.get(0) : l.scan.window;
+			if (b != null) { l.prayed = day; return go(l, st, "pray", b, nearest(l, b, l.scan.cross == b ? 2.4 : 1.4), 200); }
+		}
+		if (!l.scan.jukes.isEmpty() && Life.chance(0.22) && disc(lv, l, st)) return true;
+		if (Life.chance(0.08)) for (BlockPos b : l.scan.boxes) if (lv.getBlockEntity(b) instanceof ShelfBlockEntity x && !x.isEmpty()) return go(l, st, "shelf", b, nearest(l, b, 1.3), 160);
+		if (Life.chance(0.035) && (!close || !sees(near, l.host))) return go(l, st, "fart", null, null, 0);
+		if (!Life.chance(0.62)) return false;
+		String[] own = BENT.getOrDefault(l.r.key, "read snack loaf").split(" ");
+		String a = Life.chance(0.7) ? own[rnd(own.length)] : ALL[rnd(ALL.length)];
+		if (a.equals(l.lastAct)) a = ALL[rnd(ALL.length)];
+		l.lastAct = a;
+		return start(lv, l, st, a);
+	}
+
+	/** (/bmcompanion athome) */
+	public static int now(ServerLevel lv, Vec3 at, String a) {
+		int n = 0;
+		for (Live l : List.copyOf(Rooms.LIVE.values())) {
+			Life.S st = l.host == null ? null : Life.STATES.get(l.host);
+			if (st == null || l.host.level() != lv || l.host.position().distanceTo(at) > 7 && !a.equals("visit") || l.scan == null) continue;
+			Party p = party(l); if (p != null) over(p);
+			if (l.visiting != null) { l.visitAt = -100000; continue; }
+			Rooms.stop(l);
+			boolean did = switch (a) {
+				case "stop" -> true;
+				case "visit" -> { l.h.calls = 0; yield Life.chance(0.3) && Rooms.callOn(lv, l, st); }
+				case "snoop" -> { l.h.calls = 0; Live to = null; for (Live o : Rooms.LIVE.values()) if (o.host == null) to = o; yield to != null && Rooms.callOn(lv, l, st, null, to); }
+				case "party" -> { l.nextParty = 0; force = true; gather(lv, l); force = false; yield PARTIES.containsKey(l.id); }
+				case "disc" -> disc(lv, l, st);
+				case "pray" -> { BlockPos b = l.scan.cross != null ? l.scan.cross : l.scan.window != null ? l.scan.window : l.scan.beds.isEmpty() ? null : l.scan.beds.get(0); yield b != null && go(l, st, "pray", b, nearest(l, b, 1.4), 200); }
+				case "shelf" -> { BlockPos b = l.scan.boxes.stream().filter(x -> lv.getBlockEntity(x) instanceof ShelfBlockEntity).findFirst().orElse(null); yield b != null && go(l, st, "shelf", b, nearest(l, b, 1.3), 160); }
+				case "floor", "fart", "jacks", "pushup" -> go(l, st, a, null, null, 0);
+				default -> start(lv, l, st, a);
+			};
+			if (did) n++;
+		}
+		return n;
+	}
+	private static boolean force;
+
+	private static boolean start(ServerLevel lv, Live l, Life.S st, String a) {
+		l.perch = null; l.cushion = null;
+		if (Set.of("read", "tea", "snack", "loaf").contains(a) && Life.chance(0.75)) {
+			TamableAnimal f = l.host;
+			if (!Set.of("float", "fish", "serpent", "table").contains(st.r.kind)) {
+				for (Cushion c : lv.getEntitiesOfClass(Cushion.class, f.getBoundingBox().inflate(14, 4, 14), x -> x.isAlive() && x.getPassengers().isEmpty())) if (l.scan.cells.contains(c.blockPosition())) { l.cushion = c; return go(l, st, a, null, c.position(), 200); }
+				List<Perch> free = new ArrayList<>(l.scan.perches);
+				free.removeIf(p -> taken(l, p));
+				if (!free.isEmpty()) { l.perch = free.get(rnd(free.size())); return go(l, st, a, null, l.perch.at, 200); }
+			}
+		}
+		return go(l, st, a, null, Life.chance(0.5) ? Rooms.spot(l) : null, 160);
+	}
+
+	private static boolean taken(Live l, Perch p) { for (Live o : Rooms.LIVE.values()) if (o != l && (p.equals(o.perch) || o.host != null && o.host.position().distanceToSqr(p.at) < 0.7)) return true; return false; }
+
+	private static boolean go(Live l, Life.S st, String what, BlockPos at, Vec3 to, int ticks) {
+		Rooms.task(l, st, "ac:" + what, at, to, ticks);
+		if (to == null) st.arrived = true;
+		l.acUntil = 0; l.acStep = 0;
+		return true;
+	}
+
+	private static Vec3 nearest(Live l, BlockPos b, double off) {
+		BlockPos best = null; double bd = 1e9;
+		for (BlockPos s : l.scan.stands) { double d = Math.abs(Math.sqrt(s.distSqr(new BlockPos(b.getX(), s.getY(), b.getZ()))) - off) + Math.abs(s.getY() - b.getY()) * 0.3; if (d < bd) { bd = d; best = s; } }
+		return best == null ? null : Vec3.atBottomCenterOf(best);
+	}
+
+	/** is it in front of p, more or less? */
+	private static boolean sees(ServerPlayer p, TamableAnimal f) { Vec3 d = f.position().subtract(p.position()); return d.length() < 24 && d.normalize().dot(p.getLookAngle()) > 0.35; }
+
+	// ================================================================ doing it
+	/** (Rooms.doing) an "ac:" task: true while it's at it */
+	static boolean doing(ServerLevel lv, Live l, Life.S st, ServerPlayer near, boolean close) {
+		TamableAnimal f = l.host;
+		String a = l.task.substring(3);
+		if (l.acUntil == 0) {
+			boolean by = l.perch != null && Math.hypot(f.getX() - l.perch.at.x, f.getZ() - l.perch.at.z) < 1 && Math.abs(f.getY() - l.perch.at.y) < 1.2;
+			if (!st.arrived && !by && Life.now < l.taskUntil) return true;
+			st.moveTo = null; st.moveToE = null; f.getNavigation().stop();
+			int t = begin(lv, l, st, near, close, a);
+			if (t <= 0) { Rooms.stop(l); return true; }
+			l.acUntil = Life.now + t; l.acStep = 0; st.actUntil = 0;
+			return true;
+		}
+		if (Life.now >= l.acUntil || f.hurtTime > 0) { end(lv, l, st, a); Rooms.stop(l); return true; }
+		l.acStep++;
+		during(lv, l, st, near, close, a);
+		return true;
+	}
+
+	private static int begin(ServerLevel lv, Live l, Life.S st, ServerPlayer near, boolean close, String a) {
+		TamableAnimal f = l.host;
+		boolean sat = sit(l, st);
+		switch (a) {
+			case "snack" -> { hold(l, "minecraft:" + Away.FOOD.getOrDefault(l.r.key, "bread"), 180, "sip", sat); if (biped(st)) Life.gesture(f, "sip", 172, -1); say(l, near, close, "ac.snack", 0.55); return 180; }
+			case "read" -> { hold(l, l.r.key.equals("celi") || l.r.key.equals("emma") ? "minecraft:enchanted_book" : "minecraft:book", 420, "", sat); if (biped(st)) Life.gesture(f, "read", 412, -1); say(l, near, close, "ac.read", 0.55); return 420; }
+			case "tea" -> { hold(l, "minecraft:flower_pot", 300, "sip", sat); if (biped(st)) Life.gesture(f, "sip", 292, -1); say(l, near, close, "ac.tea", 0.55); return 300; }
+			case "fit", "jacks", "pushup" -> { Life.gesture(f, biped(st) ? !a.equals("fit") ? a : Life.chance(0.5) ? "jacks" : "pushup" : st.r.animal() ? "playbow" : "hop", biped(st) ? 200 : 40, -1); say(l, near, close, "ac.fit", 0.6); return 200; }
+			case "dance" -> { Life.gesture(f, Reactions.danceStyle(l.r.key), 170, -1); Life.face(f, st.r, "happy", 170); if (!l.quiet) say(l, near, close, "ac.dance", 0.6); l.quiet = false; return 170; }
+			case "loaf" -> { if (!sat) floor(l, st); Life.face(f, st.r, "sleepy", 300); say(l, near, close, "ac.loaf", 0.5); return 360; }
+			case "train" -> { Life.gesture(f, "scribble", 40, -1); say(l, near, close, "ac.train", 0.55); return 180; }
+			case "fart" -> {
+				Life.at(f, "playsound minecraft:block.slime_block.fall neutral @a[distance=..14] ~ ~ ~ 0.8 0.5");
+				Life.at(f, "playsound minecraft:entity.llama.spit neutral @a[distance=..14] ~ ~ ~ 0.35 0.5");
+				Life.at(f, "execute rotated as @s positioned ^ ^0.45 ^-0.35 run particle minecraft:dust{color:[0.62,0.72,0.3],scale:0.9} ~ ~ ~ 0.1 0.08 0.1 0 5");
+				Life.face(f, st.r, "surprised", 60);
+				if (!Life.busy(st)) Life.gesture(f, "flinch", 12, -1);
+				return 60;
+			}
+			case "pray" -> {
+				if (l.at != null) face(f, Vec3.atCenterOf(l.at));
+				if (biped(st)) Life.gesture(f, "pray", 232, -1);
+				Life.face(f, st.r, "asleep", 230);
+				say(l, near, close, "pr", 0.9);
+				return 240;
+			}
+			case "shelf" -> { face(f, Vec3.atCenterOf(l.at)); Life.gesture(f, "tilt", 40, -1); Life.face(f, st.r, "happy", 100); say(l, near, close, "sh.ad", 0.6); return 80; }
+			case "disc" -> { return play(lv, l, st, near, close) ? 60 : 0; }
+			case "undisc" -> { eject(lv, l, l.at); Life.gesture(f, "scribble", 24, -1); return 40; }
+			case "floor" -> { Life.lie(st, biped(st) ? 1 : 2); say(l, near, close, "bd.floor", 0.8); return 24000; }
+			default -> { return 0; }
+		}
+	}
+
+	private static void during(ServerLevel lv, Live l, Life.S st, ServerPlayer near, boolean close, String a) {
+		TamableAnimal f = l.host;
+		int k = l.acStep;                                                                         // (seconds in)
+		// (a wave or a nod came in the middle of it: back to how it was holding itself)
+		String pose = !biped(st) ? null : switch (a) { case "read" -> "read"; case "tea", "snack" -> "sip"; case "pray" -> "pray"; default -> null; };
+		if (pose != null && Life.now >= st.gestureEnds && l.acUntil - Life.now > 30 && (l.prop == null || (Life.now - l.prop.t0) % 60 == 0)) Life.gesture(f, pose, l.acUntil - Life.now - 8, -1);
+		if ((k == 1 || k == 3) && l.prop != null && !l.prop.done) l.prop.off = hands(l);          // (sat down since)
+		switch (a) {
+			case "snack" -> { if (k % 2 == 0) { Life.at(f, "playsound minecraft:entity.generic.eat neutral @a[distance=..10] ~ ~ ~ 0.35 1.1"); Life.at(f, "particle minecraft:item{item:\"minecraft:" + Away.FOOD.getOrDefault(l.r.key, "bread") + "\"} ~ ~" + String.format(java.util.Locale.ROOT, "%.2f", f.getBbHeight() * 0.7) + " ~ 0.1 0.05 0.1 0.02 3"); } }
+			case "read" -> { if (k % 5 == 3) Life.at(f, "playsound minecraft:item.book.page_turn neutral @a[distance=..10] ~ ~ ~ 0.5 1.0"); }
+			case "tea" -> { if (k % 3 == 1) Life.at(f, "playsound minecraft:entity.generic.drink neutral @a[distance=..8] ~ ~ ~ 0.25 1.3"); }
+			case "fit" -> { if (!biped(st) && k % 2 == 0) Life.gesture(f, st.r.animal() ? "playbow" : "hop", 36, -1); if (k == 8) Life.at(f, "particle minecraft:splash ~ ~1 ~ 0.2 0.1 0.2 0 4"); }
+			case "train" -> { if (k % 2 == 1) { Life.at(f, "playsound minecraft:block.grindstone.use neutral @a[distance=..10] ~ ~ ~ 0.18 1.5"); Life.at(f, "execute rotated as @s positioned ^ ^0.8 ^0.5 run particle minecraft:crit ~ ~ ~ 0.1 0.1 0.1 0.1 3"); } if (k == 5 && !Life.busy(st)) Life.gesture(f, "lunge", 16, -1); }
+			case "fart" -> { if (k == 1) { boolean here = near.distanceTo(f) < 11; if (here) { st.lookId = near.getId(); st.lookUntil = Life.now + 80; f.getLookControl().setLookAt(near, 40, 40); say(l, near, true, "ac.fart", 1); } } }
+			case "shelf" -> { if (k == 2) arrange(lv, l); }
+			case "pray" -> { if (l.at != null) face(f, Vec3.atCenterOf(l.at)); }
+			case "floor" -> { if (!Rooms.night(lv) || Life.now < l.awake || st.lying == 0) l.acUntil = Life.now; }
+			default -> {}
+		}
+	}
+
+	private static void end(ServerLevel lv, Live l, Life.S st, String a) { unsit(l); if (st.lying != 0) Life.end(st); Life.gesture(l.host, "stop", 0, -1); }
+
+	/** (Rooms.stop) whatever stopped it: up, and nothing left in its hand */
+	static void stopped(Live l) { unsit(l); if (l.prop != null) { if (!l.prop.done) l.prop.discard(); l.prop = null; } l.acUntil = 0; }
+
+	private static void hold(Live l, String item, int ticks, String motion, boolean sat) {
+		if (l.prop != null && !l.prop.done) l.prop.discard();
+		l.prop = Props.held(l.host, item, ticks, motion, hands(l), 0.34);
+	}
+
+	/** where its hands (or its mouth) are now. The host's a wolf or a rabbit: its height says nothing of the model's. The head part's own place does: a biped's hands are a little below it, an animal's mouth just past it */
+	private static Vec3 hands(Live l) {
+		Life.S st = Life.STATES.get(l.host);
+		net.minecraft.world.entity.Display head = null;
+		String role = st == null || !(st.r.j.get("bones") instanceof com.google.gson.JsonObject b) || !b.has("head") || b.get("head").isJsonNull() ? "head" : b.get("head").getAsString();
+		if (st != null) for (var d : l.host.level().getEntitiesOfClass(net.minecraft.world.entity.Display.class, l.host.getBoundingBox().inflate(2, 3, 2), x -> x.entityTags().contains(st.r.pre + role)))
+			if (head == null || d.distanceToSqr(l.host) < head.distanceToSqr(l.host)) head = d;
+		double y = l.host.getBbHeight() * 0.9, z = 0;
+		if (head != null) {
+			var t = net.blackmarket.companion.mixin.DisplayAccess.bm$transformation(head.getEntityData());
+			y = head.getY() + t.translation().y() - l.host.getY();
+			z = Math.hypot(head.getX() - l.host.getX(), head.getZ() - l.host.getZ()) + Math.max(0, t.translation().z());
+		}
+		return st != null && biped(st) ? new Vec3(-0.04, y - 0.3, 0.4) : new Vec3(0, y, z + 0.38);
+	}
+
+
+
+	static boolean say(Live l, ServerPlayer near, boolean close, String k, double chance) {
+		return close && Life.chance(chance) && Chatter.quiet(near) && Words.say(near, l.host, Dangers.word(l.r.key, k), Chatter.Kind.ANSWER, "", "");
+	}
+
+	private static void face(TamableAnimal f, Vec3 at) {
+		float yaw = (float) (Math.toDegrees(Math.atan2(at.z - f.getZ(), at.x - f.getX())) - 90);
+		f.setYRot(yaw); f.setYHeadRot(yaw); f.setYBodyRot(yaw);
+	}
+
+	// ================================================================ seats
+	/** onto the cushion or the step it came to */
+	private static boolean sit(Live l, Life.S st) {
+		TamableAnimal f = l.host;
+		if (l.cushion != null) { if (f.distanceTo(l.cushion) < 2.4 && Cushions.mount(f, l.cushion)) return true; l.cushion = null; return false; }
+		if (l.perch == null || f.position().distanceTo(l.perch.at) > 2.6 || taken(l, l.perch)) { l.perch = null; return false; }
+		f.teleportTo(l.perch.at.x, l.perch.at.y, l.perch.at.z);
+		f.setYRot(l.perch.yaw); f.setYHeadRot(l.perch.yaw); f.setYBodyRot(l.perch.yaw);
+		f.setOrderedToSit(true); f.setInSittingPose(true); l.sat = true;
+		return true;
+	}
+
+	/** down on the floor, where it is */
+	private static void floor(Live l, Life.S st) { l.host.setOrderedToSit(true); l.host.setInSittingPose(true); l.sat = true; }
+
+	private static void unsit(Live l) {
+		if (l.host == null) return;
+		if (l.sat) { l.sat = false; l.host.setOrderedToSit(false); l.host.setInSittingPose(false); }
+		l.perch = null;
+	}
+
+	// ================================================================ the jukebox
+	/** what each thinks of a record: loves ; can't stand (the songs' ids; anything else, it doesn't mind). Everybody loves their own */
+	private static final Map<String, String[]> EARS = new HashMap<>();
+	static {
+		for (String s : ("emma: bm:emma cat mellohi creator_music_box lava_chicken ; 13 11 5 ward bm:dread bm:dread2 bm:blood_moon|celi: otherside precipice blocks ; mall 11|leo: strad wait relic ; 11 13 bm:pxapo|cecil: bm:medley chirp pigstep lava_chicken ; 5 bm:hollow|"
+			+ "kw: bm:killerwatt 13 11 bm:blood_moon ; cat chirp lava_chicken|demo: bm:democratus stal far ; creator_music_box bm:apophiss|apo: bm:apophiss mellohi stal ; pigstep lava_chicken chirp|pearl: bm:market chirp mall ; 13 11|tul: bm:tullius far wait ; 11 ward|"
+			+ "omega: bm:omega relic far strad ; pigstep bm:invasion|fishy: mellohi mall cat ; ward 5 bm:invasion|dennis: blocks pigstep bm:big_score ; mellohi 13|pistachio: mellohi creator_music_box bm:omega ; 13 11 5 bm:hollow|ashur: pigstep lava_chicken chirp ; 5 relic|"
+			+ "chef: lava_chicken chirp stal ; 11 bm:pxapo|neighbor: bm:medley stal wait otherside ; 11 5|ava: relic cat bm:emma creator_music_box ; 13 ward bm:dread|pearlq: bm:tullius otherside precipice ; creator_music_box 5|bloo: far wait ; chirp bm:invasion|"
+			+ "bender: cat bm:gdoodle blocks ; 11 13 ward|bones: bm:tullius strad 13 ; creator_music_box|capshun: otherside creator strad ; 11|kettle: chirp cat creator_music_box ; 13 11 5 bm:hollow bm:dread|henry: mellohi far ; pigstep bm:gdoodle bm:invasion|"
+			+ "nia: cat chirp ; 13 ward bm:dread2|lightbringer: bm:aurel cat creator ; 13 5 bm:hollow bm:blood_moon|sovereign: bm:sovereign cat creator_music_box ; bm:dread 11 bm:blood_moon|glitch: bm:pxapo otherside pigstep ; 11|gdoodle: bm:gdoodle lava_chicken bm:lucky ; mellohi 5|"
+			+ "gem: creator otherside cat ; 13 bm:hollow|keeper: far creator_music_box wait ; pigstep 13|vexis: bm:vexis relic creator otherside ; ward bm:invasion").split("\\|")) { int c = s.indexOf(": "); EARS.put(s.substring(0, c), s.substring(c + 2).split(" ; ")); }
+	}
+
+	/** 1 loves it, -1 can't stand it, 0 doesn't mind */
+	static int ear(String key, String song) {
+		String[] e = EARS.get(key);
+		if (e == null || song.isEmpty()) return 0;
+		String s = song.startsWith("minecraft:") ? song.substring(10) : song;
+		for (String x : e[0].split(" ")) if (x.equals(s)) return 1;
+		for (String x : e[1].split(" ")) if (x.equals(s)) return -1;
+		return 0;
+	}
+
+	static String song(ItemStack st) {
+		var p = st.get(DataComponents.JUKEBOX_PLAYABLE);
+		return p == null ? "" : p.song().unwrapKey().map(k -> k.identifier().toString()).orElse("");
+	}
+
+	private record Disc(BlockPos box, int slot, int ear) {}
+
+	/** a record it'd like, from the chests in here */
+	private static Disc pick(ServerLevel lv, Live l) {
+		List<Disc> all = new ArrayList<>();
+		for (BlockPos b : l.scan.boxes) if (lv.getBlockEntity(b) instanceof Container c) for (int i = 0; i < c.getContainerSize(); i++) { String s = song(c.getItem(i)); if (!s.isEmpty()) { int e = ear(l.r.key, s); if (e >= 0) all.add(new Disc(b, i, e)); } }
+		if (all.isEmpty()) return null;
+		List<Disc> best = all.stream().filter(d -> d.ear > 0).toList();
+		return !best.isEmpty() && Life.chance(0.7) ? best.get(rnd(best.size())) : all.get(rnd(all.size()));
+	}
+
+	private static boolean disc(ServerLevel lv, Live l, Life.S st) {
+		for (BlockPos b : l.scan.jukes) if (lv.getBlockEntity(b) instanceof JukeboxBlockEntity j && j.getTheItem().isEmpty() && pick(lv, l) != null) return go(l, st, "disc", b, nearest(l, b, 1.2), 200);
+		return false;
+	}
+
+	private static boolean play(ServerLevel lv, Live l, Life.S st, ServerPlayer near, boolean close) {
+		Disc d = pick(lv, l);
+		if (d == null || !(lv.getBlockEntity(l.at) instanceof JukeboxBlockEntity j) || !j.getTheItem().isEmpty() || !(lv.getBlockEntity(d.box) instanceof Container c)) return false;
+		ItemStack it = c.getItem(d.slot).copyWithCount(1);
+		c.removeItem(d.slot, 1); c.setChanged();
+		j.setTheItem(it);
+		DISCS.put(l.at.asLong(), d.box);
+		face(l.host, Vec3.atCenterOf(l.at));
+		Life.gesture(l.host, "scribble", 24, -1);
+		say(l, near, close, "jk.play", 0.7);
+		return true;
+	}
+	private static final Map<Long, BlockPos> DISCS = new HashMap<>();                              // (one of them put it on: from that chest)
+
+	/** out it comes, and back in its chest (or onto the floor, if there's no room) */
+	private static void eject(ServerLevel lv, Live l, BlockPos b) {
+		if (b == null || !(lv.getBlockEntity(b) instanceof JukeboxBlockEntity j) || j.getTheItem().isEmpty()) return;
+		BlockPos from = DISCS.remove(b.asLong());
+		List<BlockPos> to = new ArrayList<>(); if (from != null) to.add(from); to.addAll(l.scan.boxes);
+		for (BlockPos q : to) if (lv.getBlockEntity(q) instanceof RandomizableContainerBlockEntity c && c.getLootTable() == null) for (int i = 0; i < c.getContainerSize(); i++) if (c.getItem(i).isEmpty()) {
+			ItemStack it = j.getTheItem().copy(); j.setTheItem(ItemStack.EMPTY); c.setItem(i, it); c.setChanged(); return;
+		}
+		j.popOutTheItem();
+	}
+
+	/** (each second) what's playing in here, and what it thinks of that */
+	private static void music(ServerLevel lv, Live l, Life.S st, ServerPlayer near, boolean close) {
+		for (BlockPos b : l.scan.jukes) {
+			if (!(lv.getBlockEntity(b) instanceof JukeboxBlockEntity j) || j.getTheItem().isEmpty()) continue;
+			boolean on = j.getSongPlayer().isPlaying();
+			if (!on) { if (DISCS.containsKey(b.asLong()) && ready(l, st)) { go(l, st, "undisc", b, nearest(l, b, 1.2), 200); return; } continue; }
+			String s = song(j.getTheItem());
+			int e = ear(l.r.key, s);
+			if (e == 0 || st.lying != 0) return;
+			if (e < 0 && l.task.startsWith("ac:") && !l.task.endsWith("disc") && l.acUntil != 0 && (!s.equals(l.heard) || Life.now - l.heardAt >= 260)) Rooms.stop(l);      // (it can't read through that)
+			if (!ready(l, st)) return;
+			if (s.equals(l.heard) && Life.now - l.heardAt < (e > 0 ? 700 : 260)) return;
+			boolean first = !s.equals(l.heard);
+			l.heard = s; l.heardAt = Life.now;
+			if (e > 0) { go(l, st, "dance", null, null, 0); l.quiet = true; if (first) say(l, near, close, "jk.love", 1); }
+			else if (first) { Life.gesture(l.host, "shake", 24, -1); Life.face(l.host, st.r, Modes.stern(l.host) ? "angry" : "worried", 100); say(l, near, close, "jk.hate", 1); }
+			else go(l, st, "undisc", b, nearest(l, b, 1.2), 200);                                  // (it's stood that for long enough)
+			return;
+		}
+	}
+
+	private static boolean ready(Live l, Life.S st) { return l.task.isEmpty() && l.visiting == null && Life.free(st) && st.moveTo == null && party(l) == null; }
+
+	// ================================================================ chests and shelves
+	/** its own chest: the one it had, else one nobody in here has */
+	static BlockPos chest(ServerLevel lv, Live l) {
+		List<BlockPos> can = new ArrayList<>();
+		for (BlockPos b : l.scan.boxes) if (lv.getBlockEntity(b) instanceof RandomizableContainerBlockEntity c && c.getLootTable() == null) can.add(b);
+		if (l.h.box != 0 && can.contains(BlockPos.of(l.h.box))) return BlockPos.of(l.h.box);
+		for (Live o : Rooms.LIVE.values()) if (o != l && o.h != null && o.h.box != 0) can.remove(BlockPos.of(o.h.box));
+		if (can.isEmpty()) return null;
+		l.h.box = can.get(0).asLong(); Rooms.dirty = true;
+		return can.get(0);
+	}
+
+	/** where it puts its things: its own chest, or now and then a shelf */
+	static BlockPos box(ServerLevel lv, Live l) {
+		List<BlockPos> shelves = new ArrayList<>();
+		for (BlockPos b : l.scan.boxes) if (lv.getBlockEntity(b) instanceof ShelfBlockEntity x && x.getItems().stream().anyMatch(ItemStack::isEmpty)) shelves.add(b);
+		BlockPos own = chest(lv, l);
+		if (!shelves.isEmpty() && (own == null || Life.chance(0.4))) return shelves.get(rnd(shelves.size()));
+		return own != null ? own : l.scan.boxes.get(rnd(l.scan.boxes.size()));
+	}
+
+	/** (Rooms, "stock") it had no chest of its own, and that one's somebody's */
+	static void borrowed(ServerLevel lv, Live l, ServerPlayer near) {
+		if (l.at == null || l.h.box == l.at.asLong()) return;
+		for (Live o : Rooms.LIVE.values()) {
+			if (o == l || o.host == null || o.h.box != l.at.asLong() || o.host.distanceTo(near) > 14 || Life.now - o.bothered < 2400 || !Chatter.quiet(near)) continue;
+			Life.S st = Life.STATES.get(o.host);
+			if (st == null || st.lying != 0) continue;
+			o.bothered = Life.now;
+			st.lookId = l.host.getId(); st.lookUntil = Life.now + 100;
+			Words.say(near, o.host, Dangers.word(o.r.key, "bx.mine"), Chatter.Kind.PACK, "serious", "point");
+		}
+	}
+
+	/** (Rooms.snoop) one of o's own things out of its chests, and off with it. They're worth nothing; it finds another in a week, like anything of its that's gone */
+	static void pinch(ServerLevel lv, Live l, Live o) {
+		for (BlockPos b : o.scan.boxes) if (lv.getBlockEntity(b) instanceof Container c) for (int i = 0; i < c.getContainerSize(); i++) {
+			String m = Rooms.marked(c.getItem(i));
+			String[] p = m == null ? new String[0] : m.split(":");
+			if (p.length != 3 || !p[0].equals(o.r.key) || !p[1].matches("\\d+") || !o.h.put.contains(p[1])) continue;
+			ItemStack it = c.getItem(i).copy();
+			c.setItem(i, ItemStack.EMPTY); c.setChanged();
+			lid(lv, b, true);
+			o.h.put.remove(p[1]); o.h.taken.put(p[1], -Rooms.day(lv) - 1); Rooms.dirty = true;
+			hold(l, "minecraft:paper", 200, "", false);
+			if (l.prop != null && l.prop.e != null) { l.prop.item = it; l.prop.e.getSlot(0).set(it.copy()); }
+			return;
+		}
+	}
+
+	private static final Map<BlockPos, Integer> LIDS = new HashMap<>();
+	private static ServerLevel lidsIn;
+	/** the owner: "Any way they can visually open a chest when they're putting items in it?" */
+	static void lid(ServerLevel lv, BlockPos b, boolean open) {
+		BlockState s = lv.getBlockState(b);
+		if (s.getBlock() instanceof ChestBlock) lv.blockEvent(b, s.getBlock(), 1, open ? 1 : 0);
+		else if (s.getBlock() instanceof BarrelBlock) lv.setBlock(b, s.setValue(BarrelBlock.OPEN, open), 3);
+		else return;
+		String k = s.getBlock() instanceof BarrelBlock ? "barrel" : "chest";
+		lv.playSound(null, b, net.minecraft.sounds.SoundEvent.createVariableRangeEvent(net.minecraft.resources.Identifier.withDefaultNamespace("block." + k + (open ? ".open" : ".close"))), net.minecraft.sounds.SoundSource.BLOCKS, 0.4f, 1.1f);
+		if (open) { LIDS.put(b, Life.now + 26); lidsIn = lv; } else LIDS.remove(b);
+	}
+
+	/** two of its own things on a shelf, changed about */
+	private static void arrange(ServerLevel lv, Live l) {
+		if (l.at == null || !(lv.getBlockEntity(l.at) instanceof ShelfBlockEntity x)) return;
+		List<Integer> mine = new ArrayList<>();
+		for (int i = 0; i < x.getContainerSize(); i++) if (x.getItem(i).isEmpty() || Rooms.marked(x.getItem(i)) != null) mine.add(i);
+		if (mine.size() < 2) return;
+		Collections.shuffle(mine);
+		ItemStack a = x.getItem(mine.get(0)).copy(), b = x.getItem(mine.get(1)).copy();
+		if (a.isEmpty() && b.isEmpty()) return;
+		x.setItem(mine.get(0), b); x.setItem(mine.get(1), a); x.setChanged();
+		lv.sendBlockUpdated(l.at, lv.getBlockState(l.at), lv.getBlockState(l.at), 3);
+		Life.at(l.host, "playsound minecraft:block.wood.place neutral @a[distance=..10] ~ ~ ~ 0.4 1.4");
+	}
+
+	// ---------------------------------------------------------------- somebody's put something in it
+	private static final class Look { Object menu; Live l; Map<String, Integer> was; }
+	private static final Map<UUID, Look> LOOKS = new HashMap<>();
+
+	private static Map<String, Integer> count(Container c) {
+		Map<String, Integer> m = new HashMap<>();
+		for (int i = 0; i < c.getContainerSize(); i++) { ItemStack s = c.getItem(i); if (!s.isEmpty() && Rooms.marked(s) == null) m.merge(BuiltInRegistries.ITEM.getKey(s.getItem()) + "/" + s.getHoverName().getString(), s.getCount(), Integer::sum); }
+		return m;
+	}
+
+	private static void lids(ServerPlayer p) {
+		Look k = LOOKS.get(p.getUUID());
+		if (k != null && p.containerMenu == k.menu) return;
+		if (k != null) {
+			LOOKS.remove(p.getUUID());
+			Live l = k.l;
+			BlockPos b = l.h.box == 0 ? null : BlockPos.of(l.h.box);
+			if (b == null || l.host == null || !l.host.isAlive() || l.host.level() != p.level() || !(p.level().getBlockEntity(b) instanceof Container c)) return;
+			boolean more = false;
+			for (var e : count(c).entrySet()) more |= e.getValue() > k.was.getOrDefault(e.getKey(), 0) && !(l.scan != null && !l.scan.jukes.isEmpty() && e.getKey().contains("music_disc"));     // (a record for the jukebox is a present)
+			Life.S st = Life.STATES.get(l.host);
+			if (!more || st == null || st.lying != 0 || l.visiting != null || p.distanceTo(l.host) > 14 || Life.now - l.bothered < 600) return;
+			st.lookId = p.getId(); st.lookUntil = Life.now + 100;
+			l.host.getLookControl().setLookAt(p, 40, 40);
+			if (Words.say(p, l.host, Dangers.word(l.r.key, "bx.mine"), Chatter.Kind.ANSWER, "serious", l.host.isInSittingPose() ? "" : "shake")) l.bothered = Life.now;
+			return;
+		}
+		if (!(p.containerMenu instanceof ChestMenu m)) return;
+		for (Live l : Rooms.LIVE.values()) {
+			if (l.h == null || l.h.box == 0 || l.host == null || l.host.level() != p.level()) continue;
+			if (!(p.level().getBlockEntity(BlockPos.of(l.h.box)) instanceof Container c)) continue;
+			if (m.getContainer() != c && !(m.getContainer() instanceof net.minecraft.world.CompoundContainer d && d.contains(c))) continue;
+			Look n = new Look(); n.menu = m; n.l = l; n.was = count(c); LOOKS.put(p.getUUID(), n);
+			return;
+		}
+	}
+
+	// ================================================================ one bed
+	/** (Rooms.choose) it's night, there's a bed, and somebody's got it: they have it out, or it sleeps on the floor. True: that's settled */
+	static boolean noBed(ServerLevel lv, Live l, Life.S st, ServerPlayer near, boolean close) {
+		if (!Dangers.has(l.r.key, "bd.floor") || l.scan.stands.isEmpty()) return false;
+		long day = Rooms.day(lv);
+		Live o = null;
+		for (Live x : Rooms.LIVE.values()) if (x != l && x.host != null && x.task.equals("sleep") && l.scan.beds.contains(x.at) && x.visiting == null) o = x;
+		Life.S os = o == null ? null : Life.STATES.get(o.host);
+		if (o != null && os != null && l.fought != day) {
+			l.fought = o.fought = day;
+			if (close && !Chatter.hushed(near) && Life.chance(0.75) && Dangers.has(o.r.key, "bd.fight")) {
+				if (os.lying != 0) Life.end(os);
+				st.lookId = o.host.getId(); os.lookId = l.host.getId(); st.lookUntil = os.lookUntil = Life.now + 200;
+				face(l.host, o.host.position()); face(o.host, l.host.position());
+				Words.say(near, l.host, Dangers.word(l.r.key, "bd.fight"), Chatter.Kind.PACK, "serious", "point");
+				Words.say(near, o.host, Dangers.word(o.r.key, "bd.fight"), Chatter.Kind.PACK, "serious", "shake");
+				BlockPos bed = o.at;
+				boolean won = Life.chance(0.5);
+				if (won) { Rooms.stop(o); o.nextAct = Life.now + 220; Rooms.task(l, st, "sleep", bed, Haunts.beside(lv, bed, l.host.position()), 300); return true; }
+				l.nextAct = Life.now + 200;
+				return true;
+			}
+		}
+		return go(l, st, "floor", null, Rooms.spot(l), 200);
+	}
+
+	// ================================================================ together
+	static final class Party { Live host; List<Live> who = new ArrayList<>(); String kind; int until, next, step; final Set<UUID> hello = new HashSet<>(); }
+	private static final Map<String, Party> PARTIES = new HashMap<>();
+	private static final String[] KINDS = { "gossip", "gossip", "tale", "tale", "tea", "tea", "eat", "books", "dance", "fit" };
+
+	static Party party(Live l) { for (Party p : PARTIES.values()) if (p.who.contains(l)) return p; return null; }
+
+	/** those together in host's room, if there's two or more of them with nothing on */
+	private static void gather(ServerLevel lv, Live host) {
+		if (PARTIES.containsKey(host.id) || Life.now < host.nextParty || host.scan == null || host.scan.stands.size() < 4) return;
+		List<Live> in = new ArrayList<>();
+		for (Live l : Rooms.LIVE.values()) {
+			if (l.host == null || !l.host.isAlive() || l.host.level() != lv || !host.scan.cells.contains(l.host.blockPosition()) && !host.scan.cells.contains(l.host.blockPosition().above())) continue;
+			Life.S st = Life.STATES.get(l.host);
+			if (st == null || st.lying != 0 || l.visiting != null && !l.arrived || !Dangers.has(l.r.key, "gp.tale") || party(l) != null || l.task.equals("sleep")) continue;
+			if (l.visiting != null && Life.now - l.visitAt < 760) continue;                          // (they say their hellos first)
+			in.add(l);
+		}
+		if (in.size() < 2 || !in.contains(host)) return;
+		if (!force && !Life.chance(in.stream().anyMatch(l -> l.visiting != null) ? 0.5 : 0.02)) return;
+		Party p = new Party(); p.host = host; p.kind = KINDS[rnd(KINDS.length)]; p.until = Life.now + 700 + rnd(500); p.next = Life.now + 60;
+		p.who.addAll(in.subList(0, Math.min(5, in.size())));
+		PARTIES.put(host.id, p); host.nextParty = p.until + 6000 + rnd(6000);
+		Vec3 mid = Rooms.spot(host);
+		for (int i = 0; i < p.who.size(); i++) {
+			Live l = p.who.get(i); Life.S st = Life.STATES.get(l.host);
+			Rooms.stop(l); Life.begin(st, "room", 0);
+			double a = Math.PI * 2 * i / p.who.size();
+			Life.go(st, mid.add(Math.cos(a) * 1.3, 0, Math.sin(a) * 1.3), 0.6, 0.65);
+			if (l.visiting != null) l.visitAt = Life.now - 760;                                      // (nobody leaves in the middle)
+		}
+	}
+
+	private static void run(MinecraftServer s, ServerLevel lv, Party p) {
+		p.who.removeIf(l -> l.host == null || !l.host.isAlive() || Life.STATES.get(l.host) == null || Life.STATES.get(l.host).lying != 0);
+		if (p.who.size() < 2 || Life.now > p.until || p.host.host == null || Rooms.dread(s, lv)) { over(p); return; }
+		ServerPlayer near = null;
+		for (ServerPlayer q : lv.players()) if (!q.isSpectator() && q.distanceTo(p.host.host) < 14 && (near == null || q.distanceTo(p.host.host) < near.distanceTo(p.host.host))) near = q;
+		// (the owner: "Groups of followers will be excited to see the player stop by. Villainous players may not be so thrilled...")
+		if (near != null && !Chatter.hushed(near) && p.host.scan.cells.contains(near.blockPosition()) && p.hello.add(near.getUUID())) {
+			Live who = p.who.get(rnd(p.who.size()));
+			for (Live l : p.who) { Life.S st = Life.STATES.get(l.host); st.lookId = near.getId(); st.lookUntil = Life.now + 80; boolean bad = WICKED.contains(l.r.key); if (!Life.busy(st)) Life.gesture(l.host, bad ? "shake" : l == who ? "cheer" : "wave", 30, near.getId()); Life.face(l.host, st.r, bad ? "serious" : "happy", 80); }
+			Words.say(near, who.host, Dangers.word(who.r.key, "gp.hello"), Chatter.Kind.ANSWER, "", "");
+			p.next = Life.now + 120;
+			return;
+		}
+		if (Life.now < p.next) return;
+		p.next = Life.now + 140 + rnd(80);
+		Live who = p.who.get(p.step % p.who.size()), other = p.who.get((p.step + 1) % p.who.size());
+		p.step++;
+		boolean heard = near != null && Chatter.quiet(near);
+		for (Live l : p.who) {
+			Life.S st = Life.STATES.get(l.host);
+			Live at = l == who ? other : who;
+			st.moveTo = null; l.host.getNavigation().stop();
+			st.lookId = at.host.getId(); st.lookUntil = Life.now + 200; face(l.host, at.host.position());
+			if (l.prop != null && !l.prop.done) continue;
+			switch (p.kind) {
+				case "tea" -> { hold(l, "minecraft:flower_pot", 400, "sip", false); if (biped(st)) Life.gesture(l.host, "sip", 380, -1); }
+				case "eat" -> { hold(l, "minecraft:" + Away.FOOD.getOrDefault(l.r.key, "bread"), 400, "sip", false); if (biped(st)) Life.gesture(l.host, "sip", 380, -1); }
+				case "books" -> { hold(l, "minecraft:book", 400, "", false); if (biped(st)) Life.gesture(l.host, "read", 380, -1); }
+				case "dance" -> Life.gesture(l.host, Reactions.danceStyle(l.r.key), 190, -1);
+				case "fit" -> Life.gesture(l.host, biped(st) ? "jacks" : st.r.animal() ? "playbow" : "hop", biped(st) ? 180 : 40, -1);
+				default -> { if (l != who && !Life.busy(st)) Life.gesture(l.host, new String[] { "laugh", "nod", "tilt" }[rnd(3)], 30, who.host.getId()); }
+			}
+		}
+		if (!heard) return;
+		String k = switch (p.kind) { case "gossip" -> "gp.gos"; case "tale" -> "gp.tale"; case "tea" -> Life.chance(0.5) ? "gp.gos" : "ac.tea"; case "eat" -> Life.chance(0.5) ? "gp.tale" : "ac.snack"; case "books" -> "ac.read"; case "dance" -> "jk.love"; default -> "ac.fit"; };
+		String line = Dangers.word(who.r.key, k);
+		if (line == null) return;
+		if (line.contains("{who}")) { String w = absent(p); if (w == null) return; line = Pron.fill(line.replace("{who}", w), Pron.of(keyOf(w))); }
+		Words.say(near, who.host, line, Chatter.Kind.PACK, "", "");
+	}
+
+	private static String keyOf(String name) { for (var i : net.blackmarket.companion.body.Crew.everyone()) if (i.name().equals(name)) return i.key(); return ""; }
+
+	/** somebody who isn't there to hear it */
+	private static String absent(Party p) {
+		List<String> can = new ArrayList<>();
+		for (Roster.F f : Roster.all()) if (p.who.stream().noneMatch(l -> l.r.key.equals(f.key)) && !f.key.equals("gem")) can.add(f.name);
+		return can.isEmpty() ? null : can.get(rnd(can.size()));
+	}
+
+	private static void over(Party p) {
+		PARTIES.remove(p.host.id);
+		for (Live l : p.who) { if (l.prop != null) { if (!l.prop.done) l.prop.discard(); l.prop = null; } if (l.host != null && Life.STATES.get(l.host) != null) { Life.gesture(l.host, "stop", 0, -1); Life.end(Life.STATES.get(l.host)); l.nextAct = Life.now + 100 + rnd(100); } }
+	}
+
+	// ================================================================ each second, and between
+	/** (Rooms.live) the things that come to it, rather than it to them: true, it's busy with that */
+	static boolean live(ServerLevel lv, Live l, Life.S st, ServerPlayer near, boolean close) {
+		if (party(l) != null) return true;
+		if (st == null) return false;
+		if (l.h.seenId != null && l.scan != null && Rooms.has(l.scan, l.h.seenId) && close && st.lying == 0 && Chatter.quiet(near)) {
+			String line = Dangers.word(l.r.key, "v.got"), t = l.h.seen;
+			if (line == null || t == null || Words.say(near, l.host, Rooms.with(line, "{thing}", t), Chatter.Kind.ANSWER, "happy", "cheer")) { l.h.seenId = null; Rooms.dirty = true; }
+		}
+		if (Life.now % 100 < 20) chest(lv, l);                                                    // (which one's its own)
+		if (l.visiting == null) music(lv, l, st, near, close);
+		return false;
+	}
+
+	/** (Rooms.tick) */
+	static void tick(MinecraftServer s) {
+		if (Life.now % 4 == 0) for (ServerPlayer p : s.getPlayerList().getPlayers()) try { lids(p); } catch (Exception x) { LOOKS.remove(p.getUUID()); }
+		if (!LIDS.isEmpty()) for (var e : List.copyOf(LIDS.entrySet())) if (Life.now >= e.getValue()) { if (lidsIn != null && lidsIn.isLoaded(e.getKey())) lid(lidsIn, e.getKey(), false); LIDS.remove(e.getKey()); }
+		if (Life.now % 20 != 9) return;
+		for (Live l : List.copyOf(Rooms.LIVE.values())) if (l.host != null && l.host.level() instanceof ServerLevel lv && !Rooms.dread(s, lv) && !(Rooms.night(lv) && lv.getServer().overworld().getDefaultClockTime() % 24000L > 16000)) gather(lv, l);
+		for (Party p : List.copyOf(PARTIES.values())) { if (p.host.host == null || !(p.host.host.level() instanceof ServerLevel lv)) over(p); else run(s, lv, p); }
+	}
+
+	static void stopping() { PARTIES.clear(); LOOKS.clear(); DISCS.clear(); if (lidsIn != null) for (BlockPos b : List.copyOf(LIDS.keySet())) lid(lidsIn, b, false); LIDS.clear(); lidsIn = null; }
+}

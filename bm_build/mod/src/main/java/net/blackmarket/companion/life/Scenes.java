@@ -102,7 +102,7 @@ final class Scenes {
 				if (gathered) start++;
 				return;
 			}
-			for (Props.Prop p : props) Props.tick(p);
+			for (Props.Prop p : props) { p.scene = true; Props.tick(p); }
 			if (!gathered) {
 				Life.S lead = cast[0];
 				if (marks == null) marks = marks();
