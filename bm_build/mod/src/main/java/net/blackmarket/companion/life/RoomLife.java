@@ -91,6 +91,7 @@ public final class RoomLife {
 			if (b != null) { l.prayed = day; return go(l, st, "pray", b, nearest(l, b, l.scan.cross == b ? 2.4 : 1.4), 200); }
 		}
 		if (!l.scan.jukes.isEmpty() && Life.chance(0.22) && disc(lv, l, st)) return true;
+		if (!l.h.pets.isEmpty() && Life.chance(0.16) && Pets.one(lv, l) instanceof net.minecraft.world.entity.Mob m) { l.pet = m; return go(l, st, "pet", null, nearest(l, m.blockPosition(), 1.3), 160); }
 		if (Life.chance(0.08)) for (BlockPos b : l.scan.boxes) if (lv.getBlockEntity(b) instanceof ShelfBlockEntity x && !x.isEmpty()) return go(l, st, "shelf", b, nearest(l, b, 1.3), 160);
 		if (Life.chance(0.035) && (!close || !sees(near, l.host))) return go(l, st, "fart", null, null, 0);
 		if (!Life.chance(0.62)) return false;
@@ -114,6 +115,7 @@ public final class RoomLife {
 				case "stop" -> true;
 				case "visit" -> { l.h.calls = 0; yield Life.chance(0.3) && Rooms.callOn(lv, l, st); }
 				case "snoop" -> { l.h.calls = 0; Live to = null; for (Live o : Rooms.LIVE.values()) if (o.host == null) to = o; yield to != null && Rooms.callOn(lv, l, st, null, to); }
+				case "pet" -> { l.pet = Pets.one(lv, l); yield l.pet != null && go(l, st, "pet", null, nearest(l, l.pet.blockPosition(), 1.3), 160); }
 				case "party" -> { l.nextParty = 0; force = true; gather(lv, l); force = false; yield PARTIES.containsKey(l.id); }
 				case "disc" -> disc(lv, l, st);
 				case "pray" -> { BlockPos b = l.scan.cross != null ? l.scan.cross : l.scan.window != null ? l.scan.window : l.scan.beds.isEmpty() ? null : l.scan.beds.get(0); yield b != null && go(l, st, "pray", b, nearest(l, b, 1.4), 200); }
@@ -206,6 +208,15 @@ public final class RoomLife {
 				return 240;
 			}
 			case "shelf" -> { face(f, Vec3.atCenterOf(l.at)); Life.gesture(f, "tilt", 40, -1); Life.face(f, st.r, "happy", 100); say(l, near, close, "sh.ad", 0.6); return 80; }
+			case "pet" -> {
+				if (l.pet == null || !l.pet.isAlive() || l.pet.distanceTo(f) > 5) return 0;
+				face(f, l.pet.position()); st.lookId = l.pet.getId(); st.lookUntil = Life.now + 100;
+				Life.gesture(f, biped(st) ? "scribble" : "sniff", 50, l.pet.getId()); Life.face(f, st.r, "happy", 100);
+				if (!(l.pet instanceof net.minecraft.world.entity.monster.Enemy)) Life.particles(l.pet, "minecraft:heart", 2);
+				String n = l.h.pets.get(l.pet.getUUID().toString()), line = Dangers.word(l.r.key, "pt.day");
+				if (n != null && line != null && close && Life.chance(0.6) && Chatter.quiet(near)) Words.say(near, f, line.replace("{name}", n), Chatter.Kind.ANSWER, "", "");
+				return 100;
+			}
 			case "disc" -> { return play(lv, l, st, near, close) ? 60 : 0; }
 			case "undisc" -> { eject(lv, l, l.at); Life.gesture(f, "scribble", 24, -1); return 40; }
 			case "floor" -> { Life.lie(st, biped(st) ? 1 : 2); say(l, near, close, "bd.floor", 0.8); return 24000; }
@@ -622,6 +633,7 @@ public final class RoomLife {
 			if (line == null || t == null || Words.say(near, l.host, Rooms.with(line, "{thing}", t), Chatter.Kind.ANSWER, "happy", "cheer")) { l.h.seenId = null; Rooms.dirty = true; }
 		}
 		if (Life.now % 100 < 20) chest(lv, l);                                                    // (which one's its own)
+		if (l.visiting == null && Pets.live(lv, l, st, near, close)) return false;
 		if (l.visiting == null) music(lv, l, st, near, close);
 		return false;
 	}
@@ -630,6 +642,7 @@ public final class RoomLife {
 	static void tick(MinecraftServer s) {
 		if (Life.now % 4 == 0) for (ServerPlayer p : s.getPlayerList().getPlayers()) try { lids(p); } catch (Exception x) { LOOKS.remove(p.getUUID()); }
 		if (!LIDS.isEmpty()) for (var e : List.copyOf(LIDS.entrySet())) if (Life.now >= e.getValue()) { if (lidsIn != null && lidsIn.isLoaded(e.getKey())) lid(lidsIn, e.getKey(), false); LIDS.remove(e.getKey()); }
+		if (Life.now % 10 == 4) Pets.escort(s);
 		if (Life.now % 20 != 9) return;
 		for (Live l : List.copyOf(Rooms.LIVE.values())) if (l.host != null && l.host.level() instanceof ServerLevel lv && !Rooms.dread(s, lv) && !(Rooms.night(lv) && lv.getServer().overworld().getDefaultClockTime() % 24000L > 16000)) gather(lv, l);
 		for (Party p : List.copyOf(PARTIES.values())) { if (p.host.host == null || !(p.host.host.level() instanceof ServerLevel lv)) over(p); else run(s, lv, p); }

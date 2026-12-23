@@ -308,6 +308,9 @@ host by `Bodies.kin` (a shared tag stem, NPC with NPC), so a new display that is
 - For a check among rooms: `$S/prod/world` copied to `mod/run/world_rooms`, `level-name` in `mod/run/server.properties` (32 rooms at y 151, nine blocks apart). Client moves for a new gesture go in `Anim` (whole body, head, arms, legs).
 - An arm a move raises (3.7l, client `Anim.elbows`, `STRAIGHT`): a body with forearms has the pack's bent elbow undone first, or it sticks out sideways in the air (Ava's jumping jacks). A new move of the arms goes in `STRAIGHT`, with its elbow.
   Held things (`Props.held`) are moved by their scene, or else by `Props.loose()` each tick.
+- `Pets` (3.7m, `pets.txt`) - creatures living in a room: met, then named by those with `pt.names` (a real name tag, no despawning), with a moment now and then (`ac:pet`) and grief. Fourteen ask for a caged monster (`WANTS`, on the frame's page).
+  A monster that's been asked for is let be by every follower on its way (boat, minecart, lead) and in that room (`escort`: tags `bm.wanted` + `bm.named`), unless you hit it; a kept one (`bm.kept`) goes for nobody (`PetMixin`) and doesn't keep you
+  from your bed (`RestMixin`). A tamed animal is its owner's to name. A new main follower needs its lines there.
 - `HeistSize` (3.5w, `body/`) - every size toggle held at companion size in the vault; a new size toggle goes in its `SIZES`.
 - `ChaosBoss` - the Gem of Chaos's fight: every blow is shown before it lands. `#cxfight bm.bm` 1 keeps Stalkers away.
 - **Buttons are the mod's (the owner's rule).** A press goes as the mod's packet to `Ui.press`, which runs the compiled router at once: no

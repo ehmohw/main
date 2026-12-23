@@ -1,0 +1,225 @@
+# 3.7m: LIVE THINGS IN THEIR ROOMS (life/Pets). pt.new: there's {pet} in here    pt.name: naming it    pt.names: what it might be called    pt.day: a moment with {name}    pt.gone: it's died
+# pt.ask: would like {pet}, in a cage    pt.loose: here, and not in one    pt.cage: got one
+@emma
+pt.new: There's {pet} in my room! There's {pet} in MY ROOM! Is it staying? PLEASE say it's staying! | Oh! Hello! You're {pet}! I read about you! You're better than the picture!
+pt.name: I'm calling you {name}! That's your name now! It's a really GOOD one! | Everybody, this is {name}! {name}, this is everybody!
+pt.names: Biscuit | Professor Wiggles | Marigold | Buttons | Sir Nibbles | Clover | Peach | Admiral Fluff
+pt.day: I told {name} a secret. {name} won't tell. | Look! {name} looked at me! With the LOOKING eyes!
+pt.gone: {name}'s gone. I looked everywhere, and then I remembered. ...Can you stay for a bit?
+@celi
+pt.new: Why is there {pet} in here? ...I didn't say take it out. | {pet}. Great. Now I've got a roommate.
+pt.name: Fine. {name}. That's its name. Stop smiling at me. | It looks like a {name}. Don't make it weird.
+pt.names: Flint | Bramble | Trouble | Sleet | Pinecone | Grouch | Arrow
+pt.day: {name} doesn't talk. Best friend I've ever had. | I'm not petting {name}. My hand's resting there.
+pt.gone: {name}'s dead. ...Don't. Just leave it. Thanks.
+pt.ask: I want {pet}. In a cage. For target pr- for company. | Get me {pet}. Bars, glass, I don't care. It'd make the place feel like the ice.
+pt.loose: You brought {pet}! ...You brought {pet} with NO CAGE. | Bars! Glass! ANYTHING! I've only got one good pair of boots!
+pt.cage: There. {name}. Look at that face. It hates everything. I love it.
+@leo
+pt.new: There's {pet} here. ...Hello. | {pet}. It can stay.
+pt.name: I named it {name}. | This is {name}. Good name.
+pt.names: Bean | Copper | Dot | Barley | Button | Moss
+pt.day: {name}'s eating well. | I check on {name} at night.
+pt.gone: {name} died. I dug the place myself. | I miss {name}.
+@cecil
+pt.new: WHOA! There's {pet} in here! Did I do that?! | Hey! {pet}! Were you a person this morning?! Blink ONCE for yes!
+pt.name: You look like a {name}! I had an uncle called {name}! No, I didn't! | I name thee {name}! By the POWER of... pointing!
+pt.names: Kevin | Kaboom | Gravy | The Great Steve | Wobbles | Not Leo | Kevin The Second
+pt.day: {name} blinked. I think that's a spell. I'm writing it down! | I taught {name} a trick! It's called "sitting there"!
+pt.gone: {name}'s gone, and there's no spell for it. I looked. I looked TWICE.
+pt.ask: Hey, hey, get me {pet}! In a BOX! It's for SCIENCE! | You know what this room needs? {pet}! Behind GLASS! THICK glass!
+pt.loose: YOU GOT ONE! ...Where's the box?! WHERE'S THE BOX?! | Nobody sneeze! Nobody BLINK! Get some GLASS round it!
+pt.cage: I'm calling it {name}! Hi, {name}! It hissed! It knows its NAME!
+@kw
+pt.new: Oh, {pet}. How it trembles. No, don't take it away. I'll be ever so gentle. | {pet}. It isn't ashamed of a single thing. How restful.
+pt.name: I'll call it {name}. Everything ought to be called something, before it's forgotten.
+pt.names: Whisper | Regret | Hush | Little Sorrow | Vesper | Mourning
+pt.day: {name} isn't afraid of me. I keep waiting. It's rather nice. | I've told {name} what you're all hiding. It wasn't shocked.
+pt.gone: {name} has stopped. Nobody told me it would feel like that. What's it called, that feeling?
+pt.ask: Bring me {pet}, would you? Behind bars. I so want something that can look back at me. | I'd like {pet}. Caged, for your sake. Not for mine.
+pt.loose: Oh, you've brought it. And nothing between us. How intimate. Do put up some bars, before it embarrasses itself. | {pet}, and loose. I don't mind. You might.
+pt.cage: {name}. There. We'll sit in the dark, the two of us, and be no trouble.
+@demo
+pt.new: That's {pet}. Whose? Nobody's? Then it's mine. | {pet}, is it? It'll want feeding. I know what it's like, wanting feeding.
+pt.name: {name}. It's short, and it cost nothing. | You answer to {name}, now. You eat before I do.
+pt.names: Turnip | Ha'penny | Tuppence | Barrow | Crumb | Reeve
+pt.day: {name} had the crust. Don't you tell anybody. | {name}'s never lied to me. That puts it ahead of the magistrates.
+pt.gone: {name} went in the night. Full belly, warm straw. There's many a man had worse.
+@apo
+pt.new: There appears to be {pet} in my chambers. It has not bowed. I respect that. | {pet}. How rustic. It may remain, on probation.
+pt.name: I name it {name}. It has the profile for it. | Rise, {name}. ...Or remain lying there. As you prefer.
+pt.names: Lord Pemberton | Ozymandias | Duchess | Balthazar | Contessa | Little Marius
+pt.day: {name} and I dined in silence. The finest company I have had in an age. | {name} has seen me without the cape. We do not discuss it.
+pt.gone: {name} is no more. I commanded armies, and I could not keep one small thing.
+pt.ask: One would like {pet}. Behind something sturdy. For ambience. | Every great house has {pet} in the corner. Behind bars, naturally. See to it.
+pt.loose: You have brought {pet}. It is not, I note, behind anything. | Splendid. Now, a cage. I should prefer to keep these curtains.
+pt.cage: I shall call it {name}. It smolders. We have that in common.
+@pearl
+pt.new: Hey, hey, HEY! {pet}! You know what that GOES for?! ...Not that I'm SELLIN'! | Who ordered {pet}?! ...Me? Did I?! I got GREAT taste!
+pt.name: I'm callin' it {name}! We'll put {name} on the SIGN! | {name}! That's a name you can put on a BOX!
+pt.names: Two-for-One | Nickel | Lefty | Bargain | Vinnie | Coupon | Big Sal
+pt.day: {name}'s employee of the month! Outta ONE! | I offered {name} a cut! It just LOOKED at me! Tough negotiator!
+pt.gone: {name}'s gone, boss. Shop's closed today. ...Yeah. CLOSED closed.
+@tul
+pt.new: Ahoy! There's {pet} aboard! | {pet}! Every ship wants a mascot! This room's a ship! I've decided!
+pt.name: I name this... whatever ye are... {name}! | {name}! Ye've the look of a bosun! Better breath!
+pt.names: Barnacle | Old Peg | Bosun | Scurvy Pete | Grog | Mizzen
+pt.day: I told {name} about the wave. Second time today. Still a good listener. | {name}'s on watch. {name}'s ASLEEP on watch. We've all done it.
+pt.gone: {name}'s gone over the side. We'll have the bell tonight. Eight times.
+pt.ask: D'ye know who I miss? The lads. Fetch me {pet}, would ye? In a wee cage. | {pet}'d make it feel like home. Put it behind bars, mind. We always were.
+pt.loose: There's the lad! Now get some bars round him, before he remembers he's cross! | He's aboard! He's LOOSE! That's how it started the LAST time!
+pt.cage: Look at him! All bones! That's {name}! He's the spit o' {name}!
+@omega
+pt.new: {pet}. It looked straight at me. Most of the living do not. | There is something warm in here. ...{pet}. Welcome.
+pt.name: I shall call you {name}. It is a long while since anyone let me name something.
+pt.names: Alaric | Winter | Rowan | Old Friend | Merrow | Ever
+pt.day: {name} sleeps where my feet would be. | I cannot stroke {name}. I hold my hand near. It seems to do.
+pt.gone: {name} passed this way. I waited at the door, in case. They seldom stop.
+@fishy
+pt.new: Oh! {pet}! Is it - does it - does it EAT anybody?! | I say! {pet}! A NEIGHBOR! One we can wave at!
+pt.name: How do you do! You're {name}! I'm Fishy! Isn't this going WELL! | {name}! It suits your... your sides!
+pt.names: Percy | Gillian | Bubbles | Mildred | Sir Damp | Pemberly
+pt.day: {name} looked at my tank for a WHOLE minute! In a NICE way! I think! | I do feel safer, with {name} here! And also less safe! It's EVEN!
+pt.gone: Dear {name}. I've put a pebble at the front of the tank. It's my best one.
+@dennis
+pt.new: 'Ere! There's {pet} in me room! Is it load-bearin'? | {pet}! Can it hold a lamp? No? It can WATCH, then!
+pt.name: I'm callin' ye {name}! Solid name! Good FOUNDATIONS! | {name}! After me second-best pick!
+pt.names: Rivet | Gaffer | Nugget | Sprocket | Clinker | Wedge
+pt.day: {name}'s the only one round here who don't touch me spanners. | Built {name} a wee step. {name} walked round it. EVERYONE'S a critic.
+pt.gone: We lost {name}. I've put a brace up. It don't need one. I just... wanted to hold somethin' up.
+pt.ask: Ye want to know who digs right? {pet}! Get me one! In GLASS! It'll go through anythin' else! | Fetch us {pet}! I want to see how it does the corners!
+pt.loose: It's HERE! Get the glass up! GLASS! Not the WOOD, it'll be in the WALLS! | Lovely! Now BOX it! I've only just done that floor!
+pt.cage: {name}! Look at that technique! STRAIGHT through! That's a CRAFTSMAN!
+@pistachio
+pt.new: Oh! We've a guest! It's {pet}! And I haven't aired anything! | {pet}! Oh, bless you, you've a bit of straw on you. May I?
+pt.name: Would you mind very much being called {name}? No? Oh, thank you.
+pt.names: Dumpling | Thimble | Miss Lavender | Crumpet | Dear Heart | Pudding
+pt.day: I've put a second cushion out, for {name}. And a third, in case. | {name} had breakfast before I did. That's how it ought to be.
+pt.gone: I still put {name}'s dish out this morning. I didn't like to bring it back in.
+@ashur
+pt.new: There's {pet}! There's {pet}! Can I keep it?! I'll be SO careful! I'll sneeze the OTHER way! | IT LOOKED AT ME! Are you {pet}?! I'm a DRAGON!
+pt.name: Your name's {name}! Because I SAID so! Because you're MY one! | {name}! {name}! {name}! It's fun to SAY!
+pt.names: Fang | Rawr | Sparky | Mister Ember | Snacks | Fluffy The Terrible
+pt.day: I showed {name} my rock! {name} LOVED it! | {name}'s in my hoard now! {name}'s the BEST thing in it!
+pt.gone: Where'd {name} go? ...Oh. ...I'm keeping its spot warm.
+pt.ask: Can I have {pet}?! PLEASE?! In a cage?! It BOUNCES! And it's on FIRE! It's like ME but ROUND! | I want {pet}! I'll feed it! I'll walk it! I'll BOUNCE it!
+pt.loose: It's HERE! It's HERE! It's... coming at me! Is that PLAYING?! | YAY! Quick, put the walls on it!
+pt.cage: HI, {name}! We're the SAME TEMPERATURE!
+@chef
+pt.new: There is {pet} in my ROOM! It is not for the POT! I have DECIDED! | {pet}! You are THIN! Who has been feeding you?! NOBODY! I will FIX this!
+pt.name: You are {name}! I name you for the FINEST thing I ever cooked! | {name}! You will have your own BOWL!
+pt.names: Soufflé | Ravioli | Paprika | Little Dumpling | Bouillon | Nutmeg
+pt.day: {name} has had SECONDS! At last, somebody with MANNERS! | {name} sniffed the soup and WALKED AWAY! ...It did need salt.
+pt.gone: {name} is gone. I cooked for two. I do not know how to cook for ONE.
+@neighbor
+pt.new: Well, hi there, neighbor! And you'd be... {pet}! | Got ourselves {pet}! Now it's a duet!
+pt.name: Ladies and gentlemen, on the rug tonight: {name}! | You look like a {name} to me. It's got rhythm.
+pt.names: Tempo | Doc Riff | Mellow | Treble | Two-Step | Dusty
+pt.day: {name} tapped a foot. I saw it. In TIME. | I played {name} the slow one. {name} got it.
+pt.gone: {name}'s set is over, neighbor. I'm leaving the record off tonight.
+@ava
+pt.new: Oh, hello, love! It's {pet}! Has anybody fed you? | Look who's come to stay. {pet}! Emma's going to be beside herself.
+pt.name: I think you're a {name}. Aren't you? Yes, you are. | We'll call you {name}, and nobody's to shout.
+pt.names: Honey | Rosie | Petal | Little Love | Poppet | Hazel
+pt.day: {name}'s had a cuddle and a biscuit. That's most of what anybody needs. | I sing to {name} in the evenings. Only the easy ones.
+pt.gone: Our {name}'s gone, love. Come here. It's all right to be sad about a small thing. It isn't a small thing.
+@pearlq
+pt.new: Now THAT'S more like it! {pet}! Finally, somebody sensible to talk to! | {pet} on the lower deck! Give it a hat!
+pt.name: {name}! That's a name for a ship! You'll have to do till I've got one spare! | I hereby commission you {name}, First Mate! Try to look surprised!
+pt.names: Stormy | Commodore | Rum Baba | Saucebox | Mutiny | Dreadful
+pt.day: {name} and I held Council. Three motions, all biscuits. All PASSED. | I asked {name} about the treaty. {name} yawned. That's MY view!
+pt.gone: {name}'s gone ahead of the fleet. Glasses up. ...Give me a minute, would you?
+@bloo
+pt.new: {pet}. Small. Warm. I'll be careful. | There's {pet} on my foot. I'll not move, then.
+pt.name: Hrn. {name}. That's a good short one.
+pt.names: Burr | Tuft | Snowmelt | Nub | Pine | Small One
+pt.day: {name} slept in my fur. I didn't move all night. | {name}'s warm. I like {name}.
+pt.gone: {name} doesn't wake up. I sat with it. Till morning.
+@bender
+pt.new: (sniff. Sniff sniff. It's {pet}! It's a FRIEND! He's bowed so low that he's fallen over!) | (he's found {pet}! He's brought it his ball! He's put the ball ON it!)
+pt.day: (he's lying nose to nose with {name}. Neither of them is winning.) | (he licked {name}. {name}'s all wet. He's so proud.)
+pt.gone: (he's looked in all the places. He's lying in {name}'s spot, with his chin on the floor.)
+@bones
+pt.new: (a fin, going round {pet}. Slowly. ...And then all the teeth, and a wiggle. FRIEND.) | (he's looking at {pet}. {pet}'s looking at him. Nobody's blinked. He hasn't got eyelids, really.)
+pt.day: (he's brought {name} half a fish. It's the good half.) | (round and round {name}, keeping everything else off)
+pt.gone: (his fin's down. He's swimming circles round nothing.)
+pt.ask: (he's drawn it on the floor, with his nose, in seawater. It's got arms. It's in a box. It's {pet}! He'd like {pet}!) | (snap snap, blub, two fins up, and a groan. That's {pet}. He wants one. Behind GLASS, he's not silly.)
+pt.loose: (teeth! It's HERE! He's pointing at it. He's pointing at the glass. He's pointing at it again.) | (snap! He's herding it into the corner, very gently. Somebody bring a tank.)
+pt.names: Blub | Gurgle | Soggy | Old Drip
+pt.cage: (nose against the glass! A shipmate! He's calling it {name}! It went "blub"!)
+@capshun
+pt.new: "And there, against all expectation, was {pet}." | "Enter {pet}. The narrator hadn't planned on it. The best ones are never planned."
+pt.name: "'I shall call you {name},' he said, and it was so." | "Its name was {name}. It had been {name} all along; nobody had written it down."
+pt.names: Footnote | Chapter | Ampersand | Quill | Epilogue | Mrs. Semicolon
+pt.day: "He read {name} the good chapter. {name} was a harsh critic, but fair." | "{name} did nothing at all. It was riveting."
+pt.gone: "And that was the end of {name}'s chapter. He left the next page blank for a while."
+pt.ask: "What this room lacked was an antagonist. {pet}, perhaps. Suitably caged." | "'Every story wants {pet} in the corner,' he hinted, to no one in particular, looking straight at you."
+pt.loose: "It had arrived. It had not, regrettably, been shut in." | "'A cage,' he said, a little higher than he'd meant to. 'We did discuss a cage.'"
+pt.cage: "{name} cackled. The narrator took it as a good review."
+@kettle
+pt.new: There's {pet}! It's LITTLE! I'm little TOO! | HELLO! Hello hello hello! Are you {pet}?! I'm a KETTLE!
+pt.name: Your name's {name}! I thought of it all by MYSELF! | I've been SAVING that name! It was for a spoon! You can HAVE it!
+pt.names: Gerald | Spoon | Mister Bun | Toast | Gerald Two | Jam
+pt.day: Me and {name} played hide and seek! {name} never came to find me! {name}'s SO good at it! | I gave {name} my button! Only to HOLD!
+pt.gone: {name} won't get up. I made it a tea. ...It's gone cold. I made it another one.
+pt.ask: Can we have {pet}? It goes BOING! It could live in a glass box, and we could go boing TOGETHER! | I'd like {pet}, please! A green one! In a window!
+pt.loose: It's HERE! It's bouncing on EVERYTHING! It's bouncing on ME! | Can it have its window now? It's got my spoon!
+pt.cage: BOING! I'm calling it {name}! BOING, {name}! It did it BACK!
+@henry
+pt.new: (one eye. {pet}. The eye closes. It may stay.) | (he's looked {pet} up and down. He's moved his tail away from it. Politely.)
+pt.day: (he and {name} are ignoring one another. It's the deepest friendship in the house.) | (he let {name} have the second-warmest spot.)
+pt.gone: (he's left the second-warmest spot empty. He hasn't looked at it. He hasn't stopped not looking at it.)
+@nia
+pt.new: (mrrp?! {pet}! WIGGLE! She's hidden! She's peeking! She's hidden AGAIN!) | (she's batted it, very softly, with no claws. It's {pet}! It's REAL!)
+pt.day: (she brought {name} a string. She'd like it back now.) | (she and {name} are in a heap. You can't tell which bits are which.)
+pt.gone: (she's crying at the door, very quietly. She thinks {name}'s only outside.)
+@lightbringer
+pt.new: Oh, look at you! {pet}! And with such light in it! | {pet}. I've risen over a great many. It's lovely to meet just one.
+pt.name: I'll call you {name}. Say it slowly. It's the color of early morning. | Good morning, {name}. That's the first thing I've ever said to you. I'll say it every day.
+pt.names: Dawn | Saffron | Glimmer | Dandelion | Amber | First Light
+pt.day: {name}'s found the sunny patch. I moved it a little closer. | {name} yawned, and I yawned. The sun ought not to yawn. Did it get dark?
+pt.gone: {name}'s light's gone out. I've looked at the place for a while. It's still a bit warm.
+@sovereign
+pt.new: THERE IS {pet} HERE. IT IS VERY SMALL. NOBODY MOVE. | {pet}. IT CAME NEAR ME. BY ITSELF. DID YOU SEE.
+pt.name: I NAME IT {name}. I HAVE NEVER NAMED A THING. I USED TO TAKE NAMES AWAY.
+pt.names: PEBBLE | KIND ONE | DAISY | LITTLE | WARM | FRIEND
+pt.day: {name} SLEPT IN MY SHADOW. IT WAS NOT AFRAID OF THE DARK. IT WAS ONLY SHADE. | I FED {name}. WITH TWO FINGERS. IT TOOK AN HOUR.
+pt.gone: {name} HAS ENDED. I ENDED THINGS, ONCE. I DID NOT KNOW THAT IT WAS LIKE THIS.
+pt.ask: I WOULD LIKE {pet}. PLEASE CAGE IT GENTLY. IT WAS SOMEONE, ONCE. SO WAS I. | EVERYONE RUNS FROM {pet}. BRING ME ONE. IT WILL NOT BE RUN FROM HERE.
+pt.loose: YOU BROUGHT IT. IT IS LOOSE. I WILL STAND IN FRONT OF YOU UNTIL THERE ARE BARS. | HELLO. DO NOT BE AFRAID. ...I MEANT THE PLAYER. AND YOU.
+pt.cage: HELLO, {name}. YOU GROAN. I GROANED, FOR AN AGE. IT PASSES.
+@glitch
+pt.new: "N3W 3NT1TY L04D3D: {pet}! 1T'S S0 W3LL 4N1M4T3D!" | "{pet} H4S J01N3D TH3 P4RTY!"
+pt.name: "R3N4M3 F1L3: {name}. S4V3? Y3S. Y3S. Y3S."
+pt.names: P1X3L | B0NUS | T1L3 | 1UP | L4GG7 | N0T 4 BUG
+pt.day: "{name}: 4FF3CT10N +1." | "P4TT1NG {name}. C0LL1S10N: S0FT."
+pt.gone: "{name} N0T F0UND. R3L04D1NG. ...{name} N0T F0UND."
+pt.ask: "S1D3 QU3ST: BR1NG {pet}. MUST B3 C4G3D. 1T CL1PS." | "{pet}! 1T T3L3P0RTS B4DLY! L1K3 M3! C4N W3 G3T 0N3?"
+pt.loose: "QU3ST 1T3M R3C31V3D! W4RN1NG: C0NT41N3R M1SS1NG!" | "1T'S CL1PP1NG 4R0UND! G3T TH3 GL4SS!"
+pt.cage: "{name}: C0NT41N3D. {name}: 4D0R3D."
+@gdoodle
+pt.new: (HONK?! {pet}?! In HER room?! ...It's looking at her. It's IMPRESSED. It can stay.) | (she's walked round {pet} twice, and sat on it. It's fine. It's hers now.)
+pt.day: (she's teaching {name} to march. {name}'s out of step. HONK. {name}'s STILL out of step.) | (she's tucked {name} under one wing. {name} hadn't asked.)
+pt.gone: (no honk. She's standing where {name} used to. She's put a feather down.)
+@gem
+pt.new: O_O !!! (it's drawn {pet}, and a heart, and an arrow, and ANOTHER heart) | :D ? (it's drawing {pet}. {pet} moved. It's drawing it AGAIN.)
+pt.day: ^_^ (it's drawn {name} wearing a crown) | :3 (today's portrait of {name}. It's the forty-first.)
+pt.gone: :( ...(it's drawn {name}, with wings, and colored in the whole sky)
+@keeper
+pt.new: Oh, look, it's {pet}! And you've brought your own thread with you! | {pet}! There's a bond starting already. I can see it from here. It's yellow.
+pt.name: There, that's tied. You're {name}. It won't come undone.
+pt.names: Bobbin | Selvedge | Tassel | Skein | Little Knot | Darning
+pt.day: {name}'s been in my wool. I've had to unwind {name}. Twice. | I've knitted {name} a coat. It's the wrong number of legs. {name}'s very good about it.
+pt.gone: {name}'s thread has come to its end. I don't cut them, you know. I only wind them up, and keep them.
+pt.ask: I'd dearly love {pet}, dear. In a nice little cage. It's so rare to talk shop. | Could you find me {pet}? Behind glass? I've a question about corners.
+pt.loose: Oh, she's a beauty! Now pop something round her, dear, before she's up in the rafters. | Quick, quick, a bit of glass! I've nothing against her, but I've only the one ceiling!
+pt.cage: Look at that tension! Eight needles, and never drops a stitch! I'm calling her {name}!
+@vexis
+pt.new: There is {pet} in my quarters. Nobody issued it. It simply came. | {pet}. It has no rank. I find that I am saluting it anyway.
+pt.name: I am permitted to name it. I permitted myself. It is {name}. | Designation: {name}. No number. Just {name}.
+pt.names: Seven | Liberty | Marzipan | Second Chance | Buttercup | Tuesday
+pt.day: {name} does nothing useful. I would defend {name} with a fleet. | I read {name} the evening report. There was nothing in it. We were both content.
+pt.gone: {name} is lost. In the fleet, we did not record small losses. I have recorded this one.
+pt.ask: I would like {pet}. Behind bars, for now. I also once served something that did not deserve it. | Request: {pet}, contained. I wish to tell it that one may resign.
+pt.loose: You brought it. Thank you. It is armed. Please contain it. | It is here. It does not know yet that it is safe. A cage, for now, and then we will talk.
+pt.cage: This is {name}. It is still loyal to them. I was, as well. I will leave the light on.

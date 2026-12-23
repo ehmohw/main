@@ -84,7 +84,7 @@ public final class Rooms {
 
 	// ------------------------------------------------------------------------------------------------ what's kept with the world
 	static final class Room { String dim, owner, ownerName, key; int x, y, z; transient int outSince, backSince; }
-	static final class Home { long box, callDay = -1; int calls; String seenId; int best; long visitDay = -1; boolean moved; Map<String, Long> taken = new HashMap<>(); Set<String> put = new HashSet<>(), shown = new HashSet<>(), kinds = new HashSet<>(), feared = new HashSet<>(), noted = new HashSet<>(), talked = new HashSet<>(); List<String> news = new ArrayList<>(), wants = new ArrayList<>(); long noteDay = -1, treatDay = -1; String treat, seen; }
+	static final class Home { final Map<String, String> pets = new LinkedHashMap<>(); boolean caged; long askDay = -10; long box, callDay = -1; int calls; String seenId; int best; long visitDay = -1; boolean moved; Map<String, Long> taken = new HashMap<>(); Set<String> put = new HashSet<>(), shown = new HashSet<>(), kinds = new HashSet<>(), feared = new HashSet<>(), noted = new HashSet<>(), talked = new HashSet<>(); List<String> news = new ArrayList<>(), wants = new ArrayList<>(); long noteDay = -1, treatDay = -1; String treat, seen; }
 	static final class Data { Map<String, Room> rooms = new HashMap<>(); Map<String, Home> homes = new HashMap<>(); }
 	private static Data data = new Data();
 	private static Path file;
@@ -107,7 +107,8 @@ public final class Rooms {
 		final List<ItemFrame> empty = new ArrayList<>();
 	}
 	static final class Live {
-		RoomLife.Perch perch; Props.Prop prop; String lastAct = "", heard = ""; long prayed = -1, fought = -1; int acUntil, acStep, heardAt = -100000, bothered = -100000, nextParty, nextCall; boolean sat, quiet, snoop, took; int snoops; // (RoomLife)
+		final Map<String, Integer> away = new HashMap<>(); final Set<String> met = new HashSet<>();      // (Pets)
+		net.minecraft.world.entity.Mob pet; RoomLife.Perch perch; Props.Prop prop; String lastAct = "", heard = ""; long prayed = -1, fought = -1; int acUntil, acStep, heardAt = -100000, bothered = -100000, nextParty, nextCall; boolean sat, quiet, snoop, took; int snoops; // (RoomLife)
 		int astray, awake;                                                  // (woken: no bed till then)
 		Crew.Info info() { return Rooms.info(r.key); }
 		String id; Room r; Home h; TamableAnimal host; ArmorStand anchor; Scan scan;
@@ -122,6 +123,7 @@ public final class Rooms {
 	static boolean hush(Component c) { if (Life.now > hushUntil) return false; String t = c.getString(); return t.contains("frame") || t.contains("goes home") || t.contains("heads home") || t.contains("won't come out"); }
 
 	public static void init() {
+		Pets.init();
 		Present.watch(ANCHOR, PET);
 		Bunks.init();
 		String who = null;
@@ -174,7 +176,7 @@ public final class Rooms {
 
 	/** (Outlive, before the pack's own stop): nobody's saved standing in a room */
 	public static void stopping(MinecraftServer s) {
-		RoomLife.stopping();
+		RoomLife.stopping(); Pets.stopping();
 		for (Live l : LIVE.values()) away(l);
 		LIVE.clear();
 		save();
@@ -184,6 +186,7 @@ public final class Rooms {
 	private static ServerPlayer owner(MinecraftServer s, Room r) { return s.getPlayerList().getPlayer(UUID.fromString(r.owner)); }
 	static Crew.Info info(String key) { for (Crew.Info i : Crew.everyone()) if (i.key().equals(key)) return i; return null; }
 	private static ServerLevel level(MinecraftServer s, Room r) { for (ServerLevel l : s.getAllLevels()) if (l.dimension().identifier().toString().equals(r.dim)) return l; return null; }
+	static java.util.Collection<Room> rooms() { return data.rooms.values(); }
 	static int tier(int score) { int t = 0; for (int i = 0; i < TIER_AT.length; i++) if (score >= TIER_AT[i]) t = i; return t; }
 
 	/** "Emma's Room" -> emma */
@@ -821,7 +824,7 @@ public final class Rooms {
 	}
 
 	/** a name put into a line, with a capital where a sentence starts, and all in capitals for one who talks in them */
-	private static final Pattern ARTICLE = Pattern.compile("^(a|an|some|the) "), NONE = Pattern.compile("(?i)\\b(a|an|the|that|this|your|my|its|no|one|good|proper|unusual|whole) $");
+	private static final Pattern ARTICLE = Pattern.compile("^(a|an|some|the) "), NONE = Pattern.compile("(?i)\\b(a|an|the|that|this|your|my|its|no|one|good|proper|unusual|whole|little|big|nice|lovely|own|new|spare|single) $");
 	/** one that's there already: "a lectern" -> "the lectern" (a painting's name stays as it is) */
 	static String the(String t) { return t == null ? null : t.replaceFirst("^(a|an|some) ", "the "); }
 
@@ -1484,6 +1487,7 @@ public final class Rooms {
 		}
 		if (!s.fear.isEmpty()) b.add(Component.literal(i.name() + " doesn't like the look of " + String.join(" or ", s.fear.stream().map(Pic::name).distinct().toList()) + ".").withColor(0xE09060));
 		b.add(Component.literal("Call in once a day: +" + (1 + 2 * t) + " bond. Each time the room gets better than it's ever been, more again.").withColor(0x808080));
+		for (String x : Pets.page(l)) b.add(Component.literal(x).withColor(0x9AD0FF));
 		if (!l.h.taken.isEmpty()) b.add(Component.literal("Something of theirs is missing.").withColor(0xC08080));
 		var common = new CommonDialogData(Component.literal(i.name() + "'s Room").withColor(i.color()), Optional.empty(), true, false, DialogAction.CLOSE,
 			b.stream().<DialogBody>map(c -> new PlainMessage(c, 320)).toList(), List.of());

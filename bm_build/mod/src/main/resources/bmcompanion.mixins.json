@@ -6,6 +6,8 @@
 		"TeleportToOwnerMixin",
 		"BlastMixin",
 		"PlaySoundHushMixin",
+		"PetMixin",
+		"RestMixin",
 		"ParticleHushMixin",
 		"BeaconAccess",
 		"ThrownMixin",

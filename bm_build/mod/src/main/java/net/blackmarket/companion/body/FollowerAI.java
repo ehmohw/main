@@ -307,7 +307,7 @@ public final class FollowerAI {
 		if (e == null || !e.isAlive() || e == p || e == f || e.isInvulnerable()) return false;
 		if (e instanceof Player q && (q.isCreative() || q.isSpectator() || Truce.with(q))) return false;
 		if (Followers.isPackFollower(e)) return false;
-		for (String t : e.entityTags()) if (t.equals("bm.npc") || t.equals("bm.ffpet")) return false;
+		for (String t : e.entityTags()) if (t.equals("bm.npc") || t.equals("bm.ffpet") || t.equals("bm.kept") || t.equals("bm.wanted")) return false;
 		return true;
 	}
 }
