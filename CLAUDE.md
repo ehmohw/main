@@ -248,6 +248,10 @@ host by `Bodies.kin` (a shared tag stem, NPC with NPC), so a new display that is
 - A name put into a line goes through `Rooms.with` (capital at a sentence's start) and a boss's through `Hearts.the` ("the Warden", but "Apophiss").
 - The wheel and the Partners page read the pack's buttons in order (Call / Send home, Menu, Take back): any button added between them must be skipped in BOTH `PartnerWheel.update` and `PartnersScreen`.
 - In a bot check, give the bot the follower's own item first: without it the follower goes home within 2 s.
+- `body/Mine` (3.6u) - two players with the same follower: a click on the other's, with your own of that kind right there, is a click on yours; and a follower's `bm.pid` is put right if it isn't its owner's.
+  Donado and Wilfrey are `bm.donado` / `bm.wilfrey`, not `..pet`: `Followers.isPackFollower` leaves them out on purpose (they'd be given the fighting AI).
+- `body/Truce` (3.6u) - a player who dies is let off by every follower until they hurt a player or a follower again. A battle mode is the PLAYER's `bm.fmode` (`fm/push` copies it to the followers each second): set on
+  a follower alone it lasts a second. In a check, never `kill` a follower to clear it away: it's then on its fainting timer and can't be called.
 - `HeistSize` (3.5w, `body/`) - every size toggle held at companion size in the vault; a new size toggle goes in its `SIZES`.
 - `ChaosBoss` - the Gem of Chaos's fight: every blow is shown before it lands. `#cxfight bm.bm` 1 keeps Stalkers away.
 - **Buttons are the mod's (the owner's rule).** A press goes as the mod's packet to `Ui.press`, which runs the compiled router at once: no

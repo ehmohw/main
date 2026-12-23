@@ -124,7 +124,9 @@ public final class FollowerAI {
 		}
 		if (mode == 2 || f.isOrderedToSit()) { if (t != null) f.setTarget(null); return; }
 		if (t != null && ok(f, p, t) && t.distanceToSqr(p) < 32 * 32) {
-			if (mode == 0 || t == p.getLastHurtByMob() || t == recentHit(p)) return;
+			// (3.6u: a player's never hunted for good: only while it's fresh, whatever the mode)
+			boolean fresh = t == recentHit(p) || t == p.getLastHurtByMob() && (!(t instanceof Player) || p.tickCount - p.getLastHurtByMobTimestamp() < HUNT);
+			if (mode == 0 && !(t instanceof Player) || fresh) return;
 		}
 		LivingEntity next = null;
 		LivingEntity by = p.getLastHurtByMob();
@@ -302,7 +304,7 @@ public final class FollowerAI {
 	/** a foe it may go for: alive, not its owner, not one of the pack's own followers, not an invisible host or a framed figure */
 	static boolean ok(TamableAnimal f, ServerPlayer p, LivingEntity e) {
 		if (e == null || !e.isAlive() || e == p || e == f || e.isInvulnerable()) return false;
-		if (e instanceof Player q && (q.isCreative() || q.isSpectator())) return false;
+		if (e instanceof Player q && (q.isCreative() || q.isSpectator() || Truce.with(q))) return false;
 		if (Followers.isPackFollower(e)) return false;
 		for (String t : e.entityTags()) if (t.equals("bm.npc") || t.equals("bm.ffpet")) return false;
 		return true;

@@ -244,6 +244,7 @@ public final class Crew {
 				Objective obj = s.getScoreboard().getObjective("bm.fmode");
 				if (obj == null) return;
 				int n = 0;
+				s.getScoreboard().getOrCreatePlayerScore(p, obj).set(m);           // (3.6u: yours too - the pack puts your own on every follower each second (fm/push), so the wheel's lasted one)
 				for (TamableAnimal f : fs) {
 					s.getScoreboard().getOrCreatePlayerScore(f, obj).set(m);
 					if (m == 2 && f.getTarget() != null) f.setTarget(null);
