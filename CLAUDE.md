@@ -255,6 +255,8 @@ host by `Bodies.kin` (a shared tag stem, NPC with NPC), so a new display that is
 - `body/Waves` (3.6v) - never more than two ravagers in the Hollow Throne's waves (rooms 1 and 5: seven spawn points, three mobs each). `Truce` also looks after Donado and Wilfrey, who fight as plain wolves.
 - **Never move a player in the JOIN event** (3.6w): it comes before the game has put them in their world, so they end up in both (Overworld mobs seen in the Throne, "UUID of added entity already exists" in the log).
   Wait for the next tick's start, as `Park` does. The dev server needs up to 60 s to start: `timeout 60`, or the limit itself kills it.
+- `body/Spoils` (3.6x) - Apophiss's crown and the rest of his win reach whoever won: sure for a winner without `bm.apcrgot` (the pack's own rule is the first win ever, `bm.apk` 1, then 15 in 100; resetting `bm.conq`
+  doesn't reset it), off the floor after ten seconds, and given if they left the den before it landed. In a check, rcon cuts a long `data get ... Inventory`: ask `execute if items entity` instead.
 - `HeistSize` (3.5w, `body/`) - every size toggle held at companion size in the vault; a new size toggle goes in its `SIZES`.
 - `ChaosBoss` - the Gem of Chaos's fight: every blow is shown before it lands. `#cxfight bm.bm` 1 keeps Stalkers away.
 - **Buttons are the mod's (the owner's rule).** A press goes as the mod's packet to `Ui.press`, which runs the compiled router at once: no
