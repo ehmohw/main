@@ -236,6 +236,12 @@ host by `Bodies.kin` (a shared tag stem, NPC with NPC), so a new display that is
   A slot that already carries its article goes through `Rooms.with`, which drops it after "that", "your"...; `the()` for a thing that's there already. To test a Dread Night: `bm:admin/dread_night` at night, never the score alone.
 - `Bunks` (3.6s) - two signs in one room: who gets on (`bunk_talks.txt`: `+` / `-` / `~`, else how close you've brought them), what they claim, and how each likes the light (`DIM`; talk only, never the rating). To
   hear a room's talk quickly in a check: `gamerule advance_time false`, then `tick rate 80`.
+- `body/Slim` (3.6t) - the pack's 970,000 commands in memory: 2.6 GB idle before, 1.65 GB now (a host with 3 GB or less ran out of memory). Each function's command, as it loads, shares its node list with every other of
+  its shape and lets go of its places in the line and its parse session. The node list must stay whole: Fabric reads its first entry on every run. `p237/lake` alone is 262,000 of the commands.
+- To try the shipped jar as a host runs it: Fabric's server launcher class with the libraries, `mods/` holding the jar and fabric-api, no `fabric.development`. **Always count "Failed to execute" in its log**, not only
+  "Done". (`tools/mod_server.sh` looks for that launcher's name in the process list: never have it in the text of the command that calls the script.)
+- A follower's part goes to a body only if its `bm.pid` agrees (`Bodies.others`): two players' Leos side by side swapped limbs. Somebody met in the world (a `bm.??enc` interaction) speaks for themselves, never through
+  your follower of the same name (`Quips.met`, `npc`). Another player's follower never writes in your chat (`Bubbles.say`).
 - `Chase` also carries a friend (3.6n, `carry.txt`); `gear/Treads` - the Tombstride Treads' step; heads tip back for a player overhead (client `Anim.above`: the head's own tracking only shows during a gesture).
 - `Forms` (3.6p) - Ethereal and Wraithfire: taking one, wearing it, seeing another in one, pair talks (`forms.txt`, `form_talks.txt`), and going to look at a gem, the Ethereal Gem or a Wraithfire Heart that's
   set down (`bm.gh_<el>`, `bm.eshr_hit`, `bm.wfh`). A new main follower needs its `x.*` and `z.*` lines; one that takes the forms, `e.*` / `w.*` / `y.*` too and its score in `Forms.of`.

@@ -181,7 +181,18 @@ public final class Bodies {
 		return false;
 	}
 
+	/** 3.6t (two players' Leos side by side: one left with the other's arms and head): a follower's part carries its owner's number (bm.pid), as the follower does. If
+	 *  they differ, it's another's, however near it is. (Only followers: a boss's or a shopkeeper's parts needn't be numbered alike.) */
+	private static boolean others(net.minecraft.world.scores.Scoreboard sb, net.minecraft.world.scores.Objective pid, Display d, Mob host) {
+		if (pid == null || !net.blackmarket.companion.Followers.isPackFollower(host)) return false;
+		var a = sb.getPlayerScoreInfo(d, pid);
+		var b = sb.getPlayerScoreInfo(host, pid);
+		return a != null && b != null && a.value() > 0 && b.value() > 0 && a.value() != b.value();
+	}
+
 	static void refresh(MinecraftServer s) {
+		var sb = s.getScoreboard();
+		var pid = sb.getObjective("bm.pid");
 		Map<Integer, Integer> sticky = new HashMap<>();
 		for (ServerLevel level : s.getAllLevels()) {
 			Map<Integer, Body> hosts = new HashMap<>(), members = new HashMap<>();
@@ -214,13 +225,13 @@ public final class Bodies {
 				for (Display d : parts) {
 					Body owner = null;
 					Integer was = PART_HOST.get(d.getId());
-					if (was != null && hosts.containsKey(was) && d.distanceTo(hosts.get(was).host) <= reach(hosts.get(was).host) + 2) owner = hosts.get(was);
+					if (was != null && hosts.containsKey(was) && d.distanceTo(hosts.get(was).host) <= reach(hosts.get(was).host) + 2 && !others(sb, pid, d, (Mob) hosts.get(was).host)) owner = hosts.get(was);
 					else {
 						double best = Double.MAX_VALUE;
 						for (Body b : hosts.values()) {
 							if (d.entityTags().contains("bm.npc") != b.host.entityTags().contains("bm.npc")) continue;
 							double dist = d.distanceTo(b.host);
-							if (dist <= reach(b.host) && dist < best && kin(d, b.host)) { best = dist; owner = b; }
+							if (dist <= reach(b.host) && dist < best && kin(d, b.host) && !others(sb, pid, d, (Mob) b.host)) { best = dist; owner = b; }
 						}
 					}
 					if (owner == null) continue;
@@ -245,7 +256,7 @@ public final class Bodies {
 				for (Display d : loose) {
 					Body owner = null;
 					Integer was = PART_HOST.get(d.getId());
-					if (was != null && hosts.containsKey(was) && d.distanceTo(hosts.get(was).host) <= reach(hosts.get(was).host) + 2) owner = hosts.get(was);
+					if (was != null && hosts.containsKey(was) && d.distanceTo(hosts.get(was).host) <= reach(hosts.get(was).host) + 2 && !others(sb, pid, d, (Mob) hosts.get(was).host)) owner = hosts.get(was);
 					else {
 						double best = Double.MAX_VALUE;
 						for (Body b : hosts.values()) {
@@ -254,7 +265,7 @@ public final class Bodies {
 							if (dist > reach(b.host) || dist >= best) continue;
 							boolean mine = false;
 							for (String t : d.entityTags()) { int u = t.indexOf('_'); if (u > 3 && pres.get(b).contains(t.substring(0, u + 1))) { mine = true; break; } }
-							if (mine) { best = dist; owner = b; }
+							if (mine && !others(sb, pid, d, (Mob) b.host)) { best = dist; owner = b; }
 						}
 					}
 					if (owner == null) continue;

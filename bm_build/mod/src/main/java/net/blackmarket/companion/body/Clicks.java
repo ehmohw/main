@@ -75,8 +75,11 @@ public final class Clicks {
 				if (f == null) continue;
 				if (base == null) base = s.getFunctions().getGameLoopSender();
 				CommandSourceStack src = base.withEntity(i).withLevel(lvl).withPosition(i.position()).withRotation(i.getRotationVector());
+				// (3.6t: somebody met in the world - Leo in his fort - answers for himself, not through your own Leo: life/Quips)
+				net.blackmarket.companion.life.Quips.met = i.getVehicle() == null;
 				try { ServerFunctionManager.execute(f, src); answered++; }
 				catch (Exception e) { net.blackmarket.companion.BMCompanion.LOG.warn("a click on {} failed", t, e); }
+				finally { net.blackmarket.companion.life.Quips.met = false; }
 				if (i.isRemoved()) break;
 			}
 		}

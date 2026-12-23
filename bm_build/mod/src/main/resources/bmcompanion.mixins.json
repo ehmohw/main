@@ -4,6 +4,10 @@
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
 		"TeleportToOwnerMixin",
+		"ContextSlimAccess",
+		"ArgumentSlimAccess",
+		"ChainSlimAccess",
+		"SlimFunctionMixin",
 		"FollowOwnerGoalMixin",
 		"QuietDialogMixin",
 		"QuietTriggerMixin",

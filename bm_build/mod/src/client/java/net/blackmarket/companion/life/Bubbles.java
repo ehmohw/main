@@ -59,8 +59,12 @@ public final class Bubbles {
 		ClientLife.Who w = ClientLife.ROSTER.get(key);
 		String n = !name.isEmpty() ? name : w != null ? w.name : key;
 		int c = w != null ? w.col : col;
-		if (mc.player != null && LifeSettings.where.chat) mc.player.sendSystemMessage(ClientLife.chatLine(n, c, text));
-		if (mc.player != null && LifeSettings.where == LifeSettings.Where.HOTBAR) mc.player.sendOverlayMessage(ClientLife.chatLine(n, c, text));
+		// (3.6t, the owner: "I also get chat messages for another player sending a follower home": somebody else's follower has its bubble, over its head, and
+		//  never your chat or your hotbar)
+		boolean yours = mc.level == null || !(mc.level.getEntity(host) instanceof net.minecraft.world.entity.TamableAnimal f) || f.getOwnerReference() == null || mc.player == null
+			|| f.getOwnerReference().getUUID().equals(mc.player.getUUID()) || !(f.getOwner() instanceof net.minecraft.world.entity.player.Player);
+		if (mc.player != null && yours && LifeSettings.where.chat) mc.player.sendSystemMessage(ClientLife.chatLine(n, c, text));
+		if (mc.player != null && yours && LifeSettings.where == LifeSettings.Where.HOTBAR) mc.player.sendOverlayMessage(ClientLife.chatLine(n, c, text));
 		if (LifeSettings.where == LifeSettings.Where.OFF) return;
 		LINES.put(host, new Line(host, key, n, c, text));
 		// (3.6c: Emma hums - a line that's only notes, or one spoken line in six)

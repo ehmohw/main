@@ -82,7 +82,7 @@ public final class Quips {
 		for (String part : parts(t)) {
 			int k = part.indexOf(": ");
 			String name = part.substring(0, k), key = names().get(name), line = part.substring(k + 2).trim();
-			LivingEntity host = host(p, key);
+			LivingEntity host = met || npc(p, key) ? null : host(p, key);
 			if (host == null) return false;
 			while (line.length() > 2 && line.startsWith("\"") && line.endsWith("\"") && line.indexOf('"', 1) == line.length() - 1) line = line.substring(1, line.length() - 1);
 			if (line.isEmpty()) continue;
@@ -111,6 +111,19 @@ public final class Quips {
 		}
 		out.add(t.substring(from).trim());
 		return out;
+	}
+
+	/** 3.6t (body/Clicks): the one who's being answered is met in the world, not a follower */
+	public static boolean met;
+
+	/** the one you meet in the world is right here (its interaction: bm.leenc for bm.leopet), and lines in that name are as likely theirs: they stay in chat, as they do
+	 *  with no follower out */
+	private static boolean npc(ServerPlayer p, String key) {
+		for (Crew.Info i : Crew.everyone()) if (i.key().equals(key) && i.tag().length() > 5) {
+			String t = i.tag().substring(0, 5) + "enc";
+			return !p.level().getEntitiesOfClass(net.minecraft.world.entity.Interaction.class, p.getBoundingBox().inflate(24), e -> e.getVehicle() == null && e.entityTags().contains(t)).isEmpty();
+		}
+		return false;
 	}
 
 	/** that follower near p: p's own first */

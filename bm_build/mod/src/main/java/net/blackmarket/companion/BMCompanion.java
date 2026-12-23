@@ -47,6 +47,7 @@ public class BMCompanion implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		ServerTickEvents.START_SERVER_TICK.register(BMCompanion::markPresent);
+		net.blackmarket.companion.body.Slim.init();        // (3.6t: the datapack takes a gigabyte less memory)
 		net.blackmarket.companion.body.Clicks.init();      // (3.4n: clicks on the pack's interactions answered as they happen - modclick.py)
 		net.blackmarket.companion.body.Present.init();     // (3.4n: loop lines skipped while none of their entities is loaded - modtags.py)
 		net.blackmarket.companion.body.Carried.init();     // (3.4n: loop lines skipped while nobody carries their item - moditems.py)
