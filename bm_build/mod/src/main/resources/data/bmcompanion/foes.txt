@@ -131,7 +131,7 @@ f.lucky: That's a headliner! Look at the sparkle on 'em! | He's got sequins! Wat
 f.prime: Now THAT'S a barbecue, neighbor! Everybody's invited! | Fire up the grill, call up the street! | That's a prize-winner! Get her a ribbon! ...And a bun.
 @ava
 f.warden: No. Oh, darling, no. ...You're set on it. Then hold my hand till it starts. | If you go, I go. That isn't a threat. It's just how it is. | It's only frightened, poor thing. That's no reason to let it near you.
-f.creaking: It's only a poor puppet, love. Somebody's heart is hidden in that tree. | Leave it be, love; it can't even feel you. There's something in the tree that can. | It's a scarecrow, that's all. Somebody else is doing the scaring.
+f.creaking: It's only a poor puppet, sweetie. Somebody's heart is hidden in that tree. | Leave it be, sweetie; it can't even feel you. There's something in the tree that can. | It's a scarecrow, that's all. Somebody else is doing the scaring.
 f.enderman: Don't stare, dear. You wouldn't like it. | You've embarrassed it! Look, it doesn't know where to put its arms. | Give it some room, dear, and look at its feet.
 f.creeper: Come away! Come AWAY from it! | Not one step nearer! NOT ONE! | Behind me. BEHIND me!
 f.alien: They take people. In the NIGHT. Don't you let one of them near you. | Somewhere there's a mother stood at an empty bed, because of them. | They don't even look at your face when they do it.
@@ -144,7 +144,7 @@ f.enderman: Watch him! He's over the side and up behind you before you can swear
 f.creeper: FUSE! It's lit! Get CLEAR! | She's going to blow the magazine! CLEAR THE DECK! | I hate a quiet one with a fuse.
 f.alien: Slavers with a flying ship. Oh, I'm going to ENJOY this. | They took people off a village like it was CARGO. Right. RIGHT. | That's not a ship, it's a colander. Give me ONE good cannon.
 f.lucky: She's riding low! That's a full hold, that is! TAKE her! | There's a prize ship! Up her stern, and mind the guns! | Somebody up there likes that one. Somebody down here doesn't!
-f.prime: Fresh meat! REAL fresh! D'you know how long I ate biscuit?! | Oh, you gorgeous great pudding of a thing. | I'd have fought a mutiny over that. I'd have LED one.
+f.prime: Fresh meat! REAL fresh! D'you know how long I ate hardtack?! | Oh, you gorgeous great marshmallow of a thing. | I'd have fought a mutiny over that. I'd have LED one.
 @bloo
 f.warden: Bigger than you. Not bigger than me. Stay behind. | Loud heart. Sad heart. Still going to bite it. | Go behind. I'm wide.
 f.creaking: Not that. The tree. The tree's sick. | No blood in it. Leave it. Sniff the trees. | There. That one. It's got a heart like an animal's.

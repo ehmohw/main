@@ -1,0 +1,258 @@
+# THE BOOK ON ITS LECTERN (life/Diary): it adds to it, goes back to old pages, and tears some out. @follower, then key: a line | another
+# di.day: a day    di.you: about you ({you})    di.other: about somebody else ({other})    di.think: a thought    di.list: a list (/ is a new line)    di.verse: a verse (/ is a new line)    di.ps: added to an old page, later
+@emma
+di.day: Today I read under the bed instead of on it. The story was exactly the same but MUCH more dangerous. | It was a regular day! I checked twice! | I tried to teach my axe to sit. It's very good at lying down.
+di.you: {you} laughed today and I wasn't even trying to be funny. I'm going to find out what I did. | I think {you} is the kind of person books start with.
+di.other: {other} told me a secret and I'm not going to write it down. I'm just going to write down that I KNOW one. | I made {other} a card. It isn't for anything. It just says "HI."
+di.think: If you read a book backward, does everybody get un-sad? | What do bookmarks do all day when nobody's reading? | I think clouds are just the sky's rough drafts.
+di.list: BEST SMELLS / 1. old books / 2. new books / 3. Mom's kitchen / 4. rain on books (SAD but good) | THINGS I AM BRAVE ABOUT / dragons / the dark (mostly) / NOT bees
+di.verse: The moon came in the window / to see what I had read. / I said, "It's not your turn yet," / and pulled it into bed.
+di.ps: UPDATE: I was wrong about this and I'm not even sorry! | I read this page again and past me is HILARIOUS. | (I drew a star here. It means this one's important. I forget why.)
+@celi
+di.day: Shot forty arrows. Lost one. I know exactly where it is. I'm not talking about it. | Slept in. If anybody asks, I was scouting the ceiling. | Fixed my boots. Again. They're ninety percent repair at this point. So am I.
+di.you: {you} asked if I was okay today. I said yes. It's annoying how much I liked being asked. | Fine. {you} is good company. That's the entry. Moving on.
+di.other: {other} hums. All day. I've started doing it too, and I want it on record that I'm the victim. | Beat {other} at darts. Let {other} win the second one. Will deny it.
+di.think: Cold isn't a thing. It's just warm leaving. I hate that I came up with that. | Nobody tells you the hard part of being tough is the part where you stop. | Why do people say "sleep tight." Sleep LOOSE. You're off duty.
+di.list: PEOPLE I'D TAKE AN ARROW FOR / (this page has been folded over and glued) | THINGS THAT ARE OVERRATED / the sun / small talk / sleeves
+di.verse: Snow on the arrow, / snow on the string. / I don't write poems. / You didn't see anything.
+di.ps: Still true. Ugh. | Okay, I was in a mood when I wrote this. | Whoever read this: I can tell. Put it back STRAIGHT.
+@leo
+di.day: Quiet day. Good. | Sharpened the sword. Didn't need it. | Rain. Fixed the hinge.
+di.you: {you} is safe. That's the report. | Walked with {you}. Didn't say much. Didn't have to.
+di.other: {other} asked for help. Glad to. | Talked with {other}. Mostly listened.
+di.think: A door is a promise. | Brave is just staying put. | I count everyone. Every night.
+di.list: TO DO / check the doors / oil the hinge / say something to Celi / check the doors | CARRY / rope / bread / bandages / more bandages
+di.verse: The wall is cold. / The watch is long. / Someone inside / is humming a song.
+di.ps: Did it. | Still thinking about this one. | Didn't say it. Tomorrow.
+@cecil
+di.day: Accidentally made it snow in the closet today! ON PURPOSE! That's my story! | I learned a new spell! It makes a noise! That's all it does! I LOVE it! | My hat bit me. We're not speaking. It started it.
+di.you: {you} clapped at my trick, and it wasn't even the trick, I just fell down! What a pal! | Someday I'm gonna do a spell so good that {you} says "wow" with BOTH eyebrows.
+di.other: {other} said "please don't" and I DIDN'T! Mark the calendar! | I turned {other} blue! Only a little! Only the ears!
+di.think: What if I'm not a bad wizard, what if I'm a REALLY good something else?! | Is a potion soup? Is soup a potion? I had both for lunch and I feel GREAT and also I can see sounds. | Where do rabbits go when they're not in the hat?!
+di.list: SPELLS THAT WORK / 1. the noise one / 2. ??? | THINGS I'VE BEEN / a frog / a couch / sorry
+di.verse: Abra and cadabra, / I waved it with a flick! / The bad news is, I missed the frog. / The good news: talking brick!
+di.ps: Tried it again! It EXPLODED! Results: inconclusive! | I don't remember writing this. It's in my handwriting. It's in RED. | HA! Good one, me!
+@kw
+di.day: Somebody sang in the hall tonight. I stood where the light ends, and I listened, and I took nothing. | A dull day. Nobody lied to me once. | I counted the shadows. One of them counted back.
+di.you: {you} leaves this book where I can find a reader for it. How trusting. Or how clever. | I looked for what {you} is ashamed of. It was so small. I put it back.
+di.other: {other} is afraid of being forgotten. I wrote it here, so that now it can't be. | {other} thinks that I don't see the kindness. I see it. I simply have nowhere to put it.
+di.think: They call it love when they let go of the knife first. I've turned that over all night. | A fear is only a wish with its coat on inside out. | What do I dream, when no one's dreaming me?
+di.list: THINGS THEY HIDE / the letter / the limp / the hoping / (always the hoping) | WHAT I HAVE EATEN THIS WEEK / dread, a little / toast
+di.verse: Hush, said the dark, / I've a chair by your bed. / I'm not here to frighten. / I'm lonely instead.
+di.ps: You turned back to this one. I wondered if you would. | I've changed my mind. It happens now. | Still true. How dull of it.
+@demo
+di.day: Nobody tried to kill me today. I don't know what to do with my hands. | Mended the chair. Broke the chair. Mended it properly out of spite. | It rained on the just and the unjust. I was indoors, laughing.
+di.you: {you} poured me a drink and asked for nothing. I checked it for poison. It was only a drink. | I've had captains I trusted less than {you}. I've BURIED captains I trusted less.
+di.other: {other} smiled at me. I scowled back. It didn't work. | I told {other} the bridge story. Left out the bit where I wept.
+di.think: A king's only a man that everybody agrees to be afraid of. | I spent my life on hate. The interest was TERRIBLE. | If I'd had a bed like this at twenty, there'd be more people alive.
+di.list: DEBTS / one apology (large) / one apology (larger) / a horse | MEN WHO WRONGED ME / (crossed out) / (crossed out) / that goose
+di.verse: They built him a gallows, / they built it up tall. / He sold them the timber. / That's justice. That's all.
+di.ps: I was drunk when I wrote this. I was right, mind. | Struck out. I've forgiven him. Don't tell him. | Bah.
+@apo
+di.day: Rose late. Was magnificent. Retired early. | I practiced a sinister laugh in the mirror. It has gone soft in the middle. So have I. | Someone has moved my inkwell by one inch. I shall say nothing. I shall say nothing LOUDLY.
+di.you: {you} called me "buddy." I have not slept. I may have it embroidered. | I once planned the end of all things. I now plan what {you} might like for supper.
+di.other: {other} asked me to dance. I declined. I then practiced, alone, for two hours. | I corrected {other}'s grammar and was thanked for it. Unnatural.
+di.think: Redemption is mostly paperwork. | If one has been wicked for three thousand years, how long is one "recently" kind? | It is very hard to loom with a blanket on.
+di.list: REGRETS, "S" / sacrifices / scarabs / the sequel | ACCEPTABLE PILLOWS / the left one
+di.verse: I ruled in the dark / with a crown and a curse. / I now have a houseplant. / I could have done worse.
+di.ps: On reflection, the comma was a mistake. | I stand by this, though I no longer coil by it. | Embarrassing. Leave it in.
+@pearl
+di.day: Sold a rock today! To MYSELF! At a PROFIT! | Slow day at the shop. The shop is me, sittin' on a crate. | Found a coin under the couch! It was my coin! It was my COUCH! Still counts!
+di.you: {you} paid full price and TIPPED! I had to go lie down! | Best customer I ever had: {you}. Worst haggler. I worry about 'em.
+di.other: {other} tried to return a hug. I said no refunds. We laughed! I kept the hug! | Made {other} a deal so good I felt SICK about it!
+di.think: If ya buy low and sell high, what do ya do with the middle? LIVE in it, that's what! | Money can't buy happiness, but I've sold it twice! | I'd give it all away for one more day with everybody. Don't print that.
+di.list: INVENTORY / 1 boot / 1 other boot (diff. foot, same boot) / hope / 11 spoons | BIG IDEAS / soup on a stick / used candles / a hat for your OTHER hat
+di.verse: Roses are red, / I got 'em in stock! / Violets are extra. / So is the clock.
+di.ps: PRICE UPDATE: this page is now two emeralds! | Sold this idea! Bought it back! I'm down a boot! | Past me's a GENIUS! Hire that guy!
+@tul
+di.day: Fair wind today. I were indoors, but I felt it in me bones. I've only the bones. | Told the gulls about the old days. They'd heard it. | Polished the hook. Caught me own sleeve with it. Twice.
+di.you: I'd sail off the edge o' the map for {you}. I've been. It's mostly fog. | {you} laughs at me jokes. That's rarer than pearls, that is.
+di.other: {other} asked me what dyin's like. I said it's like Tuesday, but quieter. | Played cards with {other}. I cheated. So did they. Grand evenin'.
+di.think: The sea don't love ye back. That's how ye know it's real. | A ghost's just a sailor who can't stand to miss supper. | I've been dead longer than I were alive, and I'm havin' a better time of it.
+di.list: SHIPS I'VE SUNK / three o' theirs / one o' mine / a rowboat (sorry) | WHAT I MISS / rum / sneezin' / me left knee
+di.verse: Oh, the captain went down / with the ship, so they say! / But he'd left the soup on, / so he's back for the day!
+di.ps: Still true, and I'm still dead. | That weren't a whale. It were a rock. I'm leavin' it in. | Har! Read that one twice!
+@omega
+di.day: I sat with an old stone today. We had a great deal in common. | No one died. I waited, out of habit. | The candle and I both flickered. It went out first.
+di.you: {you} is warm. I notice it as others notice music. | I have walked behind so many. {you} asked me to walk beside.
+di.other: {other} is not afraid of me anymore. I am unsure who is more relieved. | I told {other} when the first snow would come. I did not say how I knew.
+di.think: Graves are only letters that nobody has answered yet. | The dead do not want much. They want to be mentioned. | I used to think that silence was peace. It was only silence.
+di.list: NAMES I KEEP / (it goes on for the whole page, very small) | THINGS THAT END WELL / songs / supper / some of us
+di.verse: They closed the lid softly, / they lowered it slow. / I heard someone laughing. / I'd like you to know.
+di.ps: I came back to this page, as I come back to everything. | I was less alone when I read this again. | It is still so.
+@fishy
+di.day: Splendid day! Swam to the left! Then, for variety, to the right! | I say, somebody tapped on my glass! I tapped back! We've an understanding! | Hosted tea. It was mostly water. It was ALL water.
+di.you: {you} waved at me through the glass, and I waved everything I've got! | If I had a hat, I should tip it to {you}. I'd need a head for it, first. Well, a neck.
+di.other: {other} fed me TWICE! I said nothing! I am a gentleman and a GLUTTON! | {other} asked whether I get lonely in here. In HERE? With this VIEW?
+di.think: Do you suppose the sky's just somebody else's tank? | One must keep swimming, or at least keep up appearances. | If I forget a thing in three seconds, then every joke's a new one! Marvelous!
+di.list: MY ESTATE / one castle (small) / gravel (extensive) / a treasure chest that burps | SOCIAL ENGAGEMENTS / feeding / the other feeding
+di.verse: A fish in a bow tie / sat down at the ball. / They passed him the punch bowl. / He'd rather, that's all!
+di.ps: I've read this again! It's awfully good! Who wrote it? | Correction! It was a snail! | Still damp! The page, I mean!
+@dennis
+di.day: Built a shelf. Built a shelf for the shelf. | Hit me thumb. Said a word. The wall's still blushin'. | Grand day. Sawdust in me tea. That's how ye know.
+di.you: {you} held the ladder. Didn't let go once. Ye'd be surprised how few don't. | I'd build {you} a castle if I'd the stone. I'd build it if I hadn't.
+di.other: {other} asked was it level. IS IT LEVEL. The cheek! ...It wasn't. | Showed {other} how to hold a hammer. By the END, says I! By the END!
+di.think: There's no such thing as a small job. There's small wages. | A house is only a big hat for a family. | Measure twice, cut once, swear three times.
+di.list: SNAG LIST / door sticks / door don't stick enough / no door | TOOLS I'VE LENT / the good hammer / the GOOD hammer / me trust
+di.verse: Oh, the walls went up Monday, / the roof Tuesday noon, / and by Wednesday the whole thing / was off to the moon!
+di.ps: Fixed it. | Fixed it again. Properly, like. | That measurement's wrong. Don't build that.
+@pistachio
+di.day: Dusted the high shelf. Dusted the low shelf. Dusted the duster. A very full day. | I burned the toast, sir, and served it as "dark." | The clock and I disagreed by one minute. I've apologized to it.
+di.you: {you} said "thank you, Pistachio." I've had to sit down. I've had to stand up again; I don't sit. | It's a privilege to fold {you}'s socks. I shouldn't write that. I've written it.
+di.other: {other} left crumbs. I was so pleased. | {other} said I might take the evening off. Off WHAT, I wonder?
+di.think: One is never truly finished with a spoon. | I'm small, but I carry large trays. | If I'm a ghost of a dog, then am I haunting the house, or keeping it?
+di.list: FOR TOMORROW / breakfast / second breakfast / worry about breakfast | SILVER / forks, 12 / knives, 12 / spoons, 11 (!!!)
+di.verse: The master's asleep / and the candles are low. / I'll polish the moonlight, / then off I shall go.
+di.ps: I've ironed this page. I do hope nobody minds. | The eleventh spoon has been found. It was in my apron. | I was overwrought. I've since had cocoa.
+@ashur
+di.day: I roared at a flower and it roared BACK! (It was wind.) (But MAYBE.) | I melted a snowman and I felt bad, so I made him a puddle friend. | I stomped so good today that a cup fell over!
+di.you: {you} let me toast the bread! ALL the bread! There's no more bread! | {you} is my best person. I'd breathe fire at ANYBODY.
+di.other: {other} said I'm a good little fire. I'm a good BIG fire. But I said thank you. | I hid {other}'s hat in my mouth! It's a bit crispy!
+di.think: Is the sun somebody's kid? | When I'm grown up I'm going to be a mountain. | Why don't fish ever get thirsty?!
+di.list: THINGS I'M ALLOWED TO BURN / logs / toast / NOT curtains / NOT curtains | MY ROARS / the big one / the bigger one / the secret one (squeak)
+di.verse: Stomp goes the lava, / stomp goes the me! / Stomp goes the table! / ...That was your tea.
+di.ps: I singed this corner. That's my signature! | I can do it LOUDER now! | Read this part again! It's the BEST part!
+@chef
+di.day: The soup SULKED all morning. I sang to it. We have made peace. | Somebody put sugar in the SALT! I have cooked with it anyway! It is a NEW DISH! | A perfect egg today. I wept. I ate it. I wept.
+di.you: {you} had THIRDS! I am framing the bowl! | {you} is too thin. Everybody is too thin. I have a PLAN.
+di.other: {other} said "I'm not hungry." NOT HUNGRY. I had to lie down! | I gave {other} the secret recipe. It is a DECOY recipe.
+di.think: A kitchen is a battlefield where everybody gets dessert. | Garlic is a kind of courage. | If love has a taste, it is butter.
+di.list: THE SECRET INGREDIENT / butter / more butter / YELLING | BANNED FROM MY KITCHEN / ketchup / clocks / that goose
+di.verse: O onion, my onion, / you made the chef cry! / I chopped you with honor! / You're now in a pie!
+di.ps: MORE SALT! I was RIGHT! | I have changed the recipe! Do not cook from this page! | A stain. It is gravy. The page is now BETTER.
+@neighbor
+di.day: Easy day. Let the needle sit on one song till it felt like mine. | Swept the porch. Waved at a cow. She was feelin' it. | Rain kept time all afternoon. Never missed a beat.
+di.you: {you} came by and didn't say a word, just listened. That's a real friend, right there. | If {you} was a record, I'd wear it clean through.
+di.other: {other} can't dance. {other} danced. Best thing I've seen all week. | Me and {other} hummed two different songs, and they fit.
+di.think: Everybody's got a song that's just for doin' the dishes. | Silence ain't empty. It's a drum with its hands in its pockets. | You can't rush a slow song. You can only miss it.
+di.list: SIDE A / good mornin' / still mornin' / where'd the mornin' go | FOR A BAD DAY / the blue one / the other blue one / pancakes
+di.verse: Moon's on the back step, / tappin' his shoe. / Ain't got no partner. / Neighbor, have you?
+di.ps: Flipped this one over. The B-side's better. | Still in my head. | Let it play.
+@ava
+di.day: I baked too much again. I always bake for a kingdom. | Hung the washing out and sang to it. It dried faster. I'm sure of it. | The light came through the blue glass this morning, and for a minute I was underwater again. I didn't mind.
+di.you: {you} fell asleep in the chair. I put a blanket on. I may have stood there a while. | I asked for my girl to have a friend, and I was sent {you}. That's how I know somebody listens.
+di.other: I taught {other} to darn a sock. {other} was very brave about it. | {other} let me fuss. It was kind to let me.
+di.think: You don't ever finish raising somebody. You just move farther back to watch. | I've been a queen and I've been a mother, and only one of those needed me at three in the morning. | God is patient. He'd have to be. He made Pearl.
+di.list: PRAYERS TONIGHT / Emma / Pearl (twice) / {you} / whoever broke the lamp | TO MEND / the blue dress / Leo's sleeve / an old quarrel
+di.verse: The tide took the garden, / the tide took the wall. / It brought me my daughter. / I'll forgive it all.
+di.ps: I read this again, and I'm glad I wrote it down. | I've said sorry since. It went very well. | (there's a pressed flower on this page now)
+@pearlq
+di.day: Escaped a meeting through the WINDOW! It was on the ground floor! It STILL counts! | Lost my crown! Found it! I was WEARING it! I'm not proud! | Smuggled a whole cheese past Ava today. For PRACTICE.
+di.you: {you} covered for me with the Council! With a STRAIGHT FACE! I've never been so moved! | I've sailed with the best there is, and I'd put {you} at the wheel.
+di.other: {other} beat me at arm wrestling, and I'd like a RECOUNT! | Taught {other} to pick a lock! It was an unlocked lock! We start small!
+di.think: A crown's just a hat with opinions. | I miss the sea most when it's quiet. So I'm never quiet. | If you've got nothing to hide, you haven't been LIVING!
+di.list: LAWS I'D PASS / no meetings / naps / no meetings about naps | CONTRABAND / (this page has been eaten)
+di.verse: They gave me a scepter, / they gave me a throne! / I swapped them for sardines / and I rowed myself home!
+di.ps: This never happened! Burn this page! ...No, it's too good. | Got caught! Worth it! | Ava's read this. She's corrected the SPELLING.
+@bloo
+di.day: Woke up. Slept. Woke up. Good day. | Big rain. Stood in it. | Ate a log. By mistake. It was fine.
+di.you: {you} sat on me. Didn't move for three hours. Neither did I. | {you}. Small. Loud heart. Good.
+di.other: {other} was cold. Then {other} wasn't. That was me. | {other} talks fast. I like the noise.
+di.think: Trees don't hurry. Trees are doing great. | Heavy is just gentle that stayed. | Winter's a nap with rules.
+di.list: GOOD / fish / sun / small friend / fish | BAD / bees / (honey is good) / (it's complicated)
+di.verse: Snow on the mountain. / Snow on my nose. / I am the mountain. / That's how it goes.
+di.ps: Hrn. Yes. | Still. | (a very big thumbprint)
+@bender
+di.day: (one muddy pawprint. Then a lot of muddy pawprints. Then the book's on the floor.) | (this page has been licked. Thoroughly.) | (there's a stick pressed between these pages, like a flower)
+di.you: (it's the page where {you}'s name is. It's been slept on. It's very warm.) | (he's drawn {you}. It's a circle. It's got a tail. He thinks that you've got a tail.)
+di.other: (there's a bite out of this page. {other} knows why.) | (a sketch of {other}'s boot, from the point of view of somebody holding it)
+di.think: (a scribble of a ball. A scribble of the ball going away. A scribble of the ball COMING BACK.) | (he's thought about squirrels, for the whole page) | (a nose print. That's him thinking.)
+di.list: (stick / stick / BIG stick / you) | (who's a good boy: / him / it's him)
+di.verse: (woof, woof, / woof, woof, woof. / It rhymes. / He checked.)
+di.ps: (he came back, and he licked it again) | (another pawprint. This one's got jam in it.) | (he's turned the page down at the corner. With his teeth.)
+@bones
+di.day: (he's drawn waves. All day. They're all quite worried-looking waves.) | (a very careful drawing of a flower, by somebody with fins) | (today was a "duuun." He's hoping for a "dun" tomorrow.)
+di.you: (it's {you}, on a boat. He's drawn himself waving. He's drawn it a SAFE distance away.) | ({you} didn't scream. He's written it three times.)
+di.other: (he gave {other} a shell. He's drawn {other}'s face. It's a nice face.) | ({other}, running. He only wanted to say hello.)
+di.think: (does anybody ever ask the music how IT feels?) | (what if he's the nice kind, and nobody's told him?) | (teeth are just very small tombstones. No. No, that's sad. He's crossed it out.)
+di.list: (SCARY THINGS: / boats / jellyfish / himself, in a mirror) | (THINGS IN HIS STOMACH: / a boot / a license plate / butterflies)
+di.verse: (Duuun-dun. / Duuun-dun. / That's the whole poem. / It needs the right voice.)
+di.ps: (there's a bite mark. He's very sorry. It was an exciting page.) | (he's added a smile to it) | (a second flower, next to the first one, so that it isn't lonely)
+@capshun
+di.day: "It was a day in which very little happened, beautifully." | "The narrator dropped his pen. It rolled. There was suspense." | "Rain, he wrote, and then he looked out, to be sure."
+di.you: "{you} walked in, and the sentence got better." | "If this book has a hero, it's {you}. The narrator only carries the lamp."
+di.other: "{other} asked how it ends. 'Read slower,' he said." | "{other}, he noted, was better than {other}'s description."
+di.think: "Everybody is the narrator in their own house." | "A semicolon is just a comma that's been through something." | "What if the footnotes are the story?"
+di.list: "CHAPTER TITLES: / A Door / Another Door / The Trouble with Doors" | "CUT FOR LENGTH: / the bees / the second bees / Uncle Horace"
+di.verse: "He wrote her a letter / in ink made of rain. / The words ran together / and out down the drain."
+di.ps: "On rereading, he removed nine adjectives. He felt lighter." | "[The author regrets the pun above. The author does not.]" | "Later, in different ink: 'Ha.'"
+@kettle
+di.day: I whistled so high that a dog CAME! | I was full, then I was empty, then I was FULL! What a DAY! | I made tea for a spider! It didn't want it! I left it there in case!
+di.you: {you} picked me up with BOTH hands! That's how you do it! | {you} is my favorite! Don't tell the cups!
+di.other: {other} said "careful, it's hot," and I said "THANK YOU!" | I tooted at {other}! {other} jumped THIS high! (I can't draw how high.)
+di.think: If I'm a kettle, who's my MOM? Is it a POT? | Do spoons know they're upside down? | Steam's just water being SILLY!
+di.list: MY FRIENDS / you / the stove / the other kettle (it's a mirror) | NOISES I CAN DO / toot / TOOT / psssss
+di.verse: I'm a little kettle, / I'm short and I'm loud! / If you tip me over, / I'll make you a cloud!
+di.ps: I spilled on this page! It's a LAKE now! | I still think so! TOOT! | I drew a cup here! And a cup here! And a cup here!
+@henry
+di.day: (he sat on this page. That's the entry.) | (one hair, placed with care) | (a claw's been drawn, slowly, from the top of the page to the bottom. It was a slow day.)
+di.you: ({you}'s name has been sat on. It's a compliment. It's the only one.) | (he allowed {you} to scratch behind one ear. He's logged it.)
+di.other: ({other} looked at him. He's written down the date.) | ({other}'s been put on a list. It isn't said which list.)
+di.think: (what if the food's for ALL the bowls? He's shut the book. It's too big a thought.) | (gravity: he's testing it again tomorrow) | (doors. In, or out? He's never going to say.)
+di.list: (HIS: / the chair / the sun / the other chair / you) | (KNOCKED OFF TODAY: / cup / cup / candle / cup)
+di.verse: (a haiku, by the look of it: / the bowl is half full / that is to say, it's empty / wake up, wake up, wake)
+di.ps: (he's sat on it again, facing the other way) | (this corner's been chewed. He disagreed with it.) | (another hair. A signature, really.)
+@nia
+di.day: (very small, very fast pawprints, straight across, and off the edge) | (she caught a moth! She let it go! She caught it again!) | (there's a paw-shaped hole in this page)
+di.you: ({you}'s sleeve. She's drawn just the sleeve. It's where she sleeps.) | (a heart. It might be a mouse. It's by {you}'s name.)
+di.other: (she sneaked up on {other}! {other} didn't see! {other} saw.) | (she put a leaf on {other}'s pillow. It's a GOOD leaf.)
+di.think: (what's behind the curtain? What's behind THAT?) | (the red dot. She's sworn an oath.) | (is she big? She feels big.)
+di.list: (HIGH PLACES: / shelf / door / head / the HIGH shelf) | (CAUGHT: / tail / tail / tail)
+di.verse: (Mew, / mew, / pounce, / mew.)
+di.ps: (she's come back, and she's batted the corner till it curls) | (a tiny yawn's been drawn here) | (the hole's bigger now)
+@lightbringer
+di.day: Got up. Everybody else did too. I do like it when they do that. | A cloud sat on me all day. We had a nice talk. | I turned one leaf gold, just to see. I'm afraid it's caught on.
+di.you: {you} was up before me today. I've never been brought a morning before. | I can't look straight at {you} on a good day. Now I know how that feels.
+di.other: {other} asked me to stay a little longer this evening. So the evening waited. | I found {other} in the dark, and we just sat in it.
+di.think: Dawn isn't brave. It just can't help it. | Every shadow's proof that somebody's standing in the light. | Night's only the world turning its pillow over.
+di.list: TODAY / rise / shine / (in that order) / (mostly) | WINDOWS I LIKE / the crooked one / the one with the cat
+di.verse: I knock at no window, / I ring at no bell. / I lean on the hill / and I wish it all well.
+di.ps: It looks different in this light. That's my fault. | Still warm. | I came round again, and here it still was.
+@sovereign
+di.day: I WATERED THE PLANT. IT GREW ONE LEAF. I HAVE NAMED THE LEAF. | I HELD A DOOR FOR SOMEONE. THEY SAID "THANKS." I HELD IT FOR AN HOUR. | TODAY I DESTROYED NOTHING. THE STREAK IS LONG. I AM VERY PROUD.
+di.you: {you} BROKE MY CHAINS AND THEN OFFERED ME A SNACK. I STILL HAVE THE WRAPPER. | I WOULD CRUSH A MOUNTAIN FOR {you}. {you} ASKED ME TO CARRY A CHAIR. EVEN BETTER.
+di.other: {other} IS NOT AFRAID OF ME. I CHECKED. TWICE. I WAS SO RELIEVED. | {other} TAUGHT ME A CARD GAME. I LOST. I AM TOLD THAT IS ALLOWED.
+di.think: WHEN I SHOUT "GOOD NIGHT," PEOPLE RUN. I WILL PRACTICE. | A THRONE IS A CHAIR WITH NOBODY NEXT TO IT. | I THOUGHT KINDNESS WOULD BE SMALLER.
+di.list: NEW WORDS / "OOPS" / "COZY" / "NO, AFTER YOU" | MY SUBJECTS / THE PLANT / THE LEAF / (THEY ARE FREE TO GO)
+di.verse: I BROKE EVERY KINGDOM. / I BURNED EVERY MAP. / SOMEBODY SMALL / HAS SAT DOWN IN MY LAP.
+di.ps: THE LEAF HAS A BROTHER. | I READ THIS ALOUD. A WINDOW BROKE. IT WAS WORTH IT. | THIS IS STILL HOW I FEEL. LOUDER.
+@glitch
+di.day: "T0D4Y: 0 CR4SH3S. (1 CR4SH.) (4 CR4SH3S.)" | "1 W4LK3D 1NT0 4 W4LL. TH3 W4LL S41D 'S0RRY.'" | "L04D1NG D4Y... 99%... 99%... 99%..."
+di.you: "{you} D1DN'T S41D 'F1X 1T.' {you} S41D 'H1.'" | "1F {you} 1S 1N TH3 P4RTY, 1T'S N0T 4 BUG. 1T'S 4 F34TUR3."
+di.other: "{other} H4S V3RY G00D GR4PH1CS." | "1 C0P13D {other}. 1 P4ST3D {other}. TW0 {other}S. N0B0DY N0T1C3D."
+di.think: "1F 1 4M 4N 3RR0R, WH0 M4D3 TH3 M1ST4K3? ...TH4NK Y0U." | "D0 NPCS DR34M 0F S1D3 QU3STS?" | "WH4T'S B3H1ND TH3 SKYB0X?"
+di.list: "KN0WN 1SSU3S: / M3 / ST41RS / F33L1NGS" | "4CH13V3M3NTS: / F0UND 4 FR13ND / F3LL THR0UGH FL00R (x12)"
+di.verse: "R0S3S 4R3 #FF0000, / V10L3TS 4R3 N0T F0UND. / 1 TR13D T0 G0 0UTS1D3. / TH3R3 W4S N0 GR0UND."
+di.ps: "P4TCH N0T3S: F1X3D 4 TYP0. 4DD3D TW0." | "3D1T: ST1LL TRU3." | "[TH1S P4G3 H4S B33N R3ST0R3D FR0M B4CKUP]"
+@gdoodle
+di.day: (webbed footprints, in gold, all the way up the page, over the top, and down the back) | (HONK, it says. It's a full page of HONK.) | (she's laid an egg on this page. It's drawn. It's ENORMOUS.)
+di.you: ({you}, drawn with wings. She thinks that you ought to have some.) | ({you} gave her bread. It's the longest entry in the book.)
+di.other: ({other}, running away. It's a very happy drawing, if you're her.) | (she's bitten {other}. It was affection. There's a diagram.)
+di.think: (what if the pond's just the lid?) | (she's the only one of her. She's drawn a second one, very small, in the corner.) | (is every hat a nest? She's going to find out.)
+di.list: (TO BITE: / a boot / the mailbox / Tuesday) | (HER THINGS: / the pond / the path / that bench / the moon)
+di.verse: (honk honk honk honk, / honk honk honk. / It scans PERFECTLY. / She'll fight you on it.)
+di.ps: (a feather's been stuck here. It's gold. It's hers. You can look.) | (she's honked at this page again) | (somebody's corrected her spelling. She's bitten that part out.)
+@gem
+di.day: (sun) ^_^ (cloud) o_o (sun again) ^o^ | (it's drawn a chair. It's drawn itself on the chair. It hasn't got legs. It's drawn some.) | @_@ (forty tiny spirals. It was that kind of day.)
+di.you: (you, with a cape) *_* | (you) + (it) = :D
+di.other: (a drawing of somebody. You can tell that it's {other}. It's the eyebrows.) | >:3 (it's drawn a mustache on {other})
+di.think: ? ... ?? ... ! ... ? | (a door, drawn on the page, a little bit open) o.o | (what does a blank page look like, to the page?) ._.
+di.list: (FAVORITES: / pink / the squeaky pencil / you) | (NEEDS: / more pink)
+di.verse: (four little hills, / a star, / a boat, / :) )
+di.ps: (it's colored this one in, since) ^^ | (it's drawn a window here, so that the page has a view) | *(glitter)*
+@keeper
+di.day: Untangled a feud today. It was only two loops and a harsh word. | I dropped a stitch in the morning, and it rained till supper. Sorry about that. | Wound some old gray wool, and it turned out to be blue underneath. People are like that.
+di.you: {you}'s thread has got so many knots tied to it now. Good knots. I tied some of them. | I've made things for kings, dear, and I've never minded my stitches like I do for {you}.
+di.other: {other} pulls away, and pulls away, and never notices how long the thread is. | {other} came in for a chat, and left with a scarf. They always do.
+di.think: You can't push on a thread. You can only hold your end. | Nothing's ever cut clean. There's always a bit of fluff. | I was the first one to be lonely, I think. That's why I started knitting.
+di.list: ON THE NEEDLES / one scarf / one truce / something small and yellow, for later | ODD ENDS / a green one / a brave one / one that hums
+di.verse: One over, one under, / and pull the thread through. / It started with nobody. / Now look. There's you.
+di.ps: I've picked this up again, and gone a bit farther with it. | They've made up since. I knew they would. I had the ends. | (a scrap of pink wool's been sewn through the corner)
+@vexis
+di.day: I have been assigned no duties. I assigned myself a walk. It was completed. It was unnecessary. I will repeat it. | I looked at a fish for one hour. I have nothing to report. It was excellent. | Today I was asked for my opinion of a hat. I had one. I had an OPINION.
+di.you: {you} asked how I was, and waited for the answer. I had not prepared one. | In the fleet, one is replaced. {you} saved me a seat.
+di.other: {other} laughed at something I said. I have written down what it was, so that I can say it again. | {other} touched my shoulder. I did not disarm {other}. Progress.
+di.think: If no one is giving orders, then who is it that I am obeying when I am kind? | I was built to count losses. I have started to count the other thing. | Rain has no strategic value. I stood in it anyway.
+di.list: PREFERENCES (NEW) / the round cookie / the left side of the bed / mornings | THINGS I MAY NOW DO / leave / stay / choose which
+di.verse: Eight hundred stars / on the bridge of the ship. / I never once looked. / I had orders. I'd skip.
+di.ps: I have reviewed this entry. It is still accurate. That is unusual, for feelings. | AMENDED: I like two hats. | I showed this page to someone. Nothing bad occurred.

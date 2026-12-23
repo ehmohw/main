@@ -109,8 +109,8 @@ public final class Rooms {
 	static final class Live {
 		final Map<String, Integer> away = new HashMap<>(); final Set<String> met = new HashSet<>();      // (Pets)
 		final Map<String, RoomDays.Lost> broken = new HashMap<>(); String sorry, glad; int sorryAt = -100000, gladAt = -100000, sadAt = -100000;
-		boolean force, over; long overAsked = -1; ItemFrame look;                      // (staying the night; Hobbies)
-		boolean knocked, door, slept, rained; int doorAt = -1, barged = -100000, sneeze, moan; long bedDay = -1; UUID with; String how = "";      // (RoomDays)
+		boolean homing, force, over; long overAsked = -1; ItemFrame look;                      // (staying the night; Hobbies)
+		BlockPos ownBed; boolean knocked, door, slept, rained; int bedAt = -100000, triedAt = -100000, doorAt = -1, barged = -100000, sneeze, moan; long bedDay = -1; UUID with; String how = "";      // (RoomDays)
 		net.minecraft.world.entity.Mob pet; RoomLife.Perch perch; Props.Prop prop; String lastAct = "", heard = ""; long prayed = -1, fought = -1; int acUntil, acStep, heardAt = -100000, bothered = -100000, nextParty, nextCall; boolean sat, quiet, snoop, took; int snoops; // (RoomLife)
 		int astray, awake;                                                  // (woken: no bed till then)
 		Crew.Info info() { return Rooms.info(r.key); }
@@ -186,7 +186,7 @@ public final class Rooms {
 	}
 
 	private static Home home(Room r) { return data.homes.computeIfAbsent(r.owner + "|" + r.key, k -> new Home()); }
-	private static ServerPlayer owner(MinecraftServer s, Room r) { return s.getPlayerList().getPlayer(UUID.fromString(r.owner)); }
+	static ServerPlayer owner(MinecraftServer s, Room r) { return s.getPlayerList().getPlayer(UUID.fromString(r.owner)); }
 	static Crew.Info info(String key) { for (Crew.Info i : Crew.everyone()) if (i.key().equals(key)) return i; return null; }
 	private static ServerLevel level(MinecraftServer s, Room r) { for (ServerLevel l : s.getAllLevels()) if (l.dimension().identifier().toString().equals(r.dim)) return l; return null; }
 	static java.util.Collection<Room> rooms() { return data.rooms.values(); }
@@ -224,6 +224,8 @@ public final class Rooms {
 			} catch (Exception x) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: {} staying home", h.l.r.key, x); Handover.settled(h, null); }
 		}
 		if (Life.now % 20 != 3) return;
+		RoomDays.presence(s);
+		RoomDays.owed();
 		strays();
 		for (var e : List.copyOf(data.rooms.entrySet())) {
 			Room rm = e.getValue();                                                               // (3.7h: is its owner right away from here?)
@@ -333,8 +335,11 @@ public final class Rooms {
 		boolean dread = dread(s, lv);
 		size(s, l, a);
 		if (dread) Life.at(a, "scoreboard players set #dnight bm.bm 0");
+		// (the owner: "Changing a follower's look from the Room UI doesn't change how they actually look in their room": the pack dresses a framed one from its stand's scores, and finds the stand by this tag. Only while it's
+		//  made: a stand that keeps the tag is taken for a frame's, and cleared away)
+		a.addTag("bm.ffa");
 		try { Life.at(a, "execute at @s run function bm:p68/spawn_" + l.r.key); }
-		finally { if (dread) Life.at(a, "scoreboard players set #dnight bm.bm 1"); }
+		finally { a.removeTag("bm.ffa"); if (dread) Life.at(a, "scoreboard players set #dnight bm.bm 1"); }
 		var pid = sb.getObjective("bm.pid");
 		var mine = pid == null ? null : sb.getPlayerScoreInfo(a, pid);
 		if (mine != null) for (TamableAnimal t : lv.getEntitiesOfClass(TamableAnimal.class, a.getBoundingBox().inflate(10), x -> x.entityTags().contains("bm.ffpet"))) {
@@ -407,7 +412,7 @@ public final class Rooms {
 		stop(l);
 		if (l.host != null) l.host.discard();
 		if (l.anchor != null) { if (l.anchor.level().getServer() != null) l.anchor.level().getServer().getScoreboard().resetAllPlayerScores(l.anchor); l.anchor.discard(); }
-		l.host = null; l.anchor = null; l.visiting = null;
+		l.host = null; l.anchor = null; l.visiting = null; l.homing = false; Trips.forget(l);
 	}
 
 	private static void away(Live l) {
@@ -416,7 +421,7 @@ public final class Rooms {
 		stop(l);
 		if (l.host != null && l.host.isAlive()) { hushUntil = Life.now + 5; Life.at(l.host, "execute at @s run function bm:p68/drop"); }
 		if (l.anchor != null) { if (l.anchor.level().getServer() != null) l.anchor.level().getServer().getScoreboard().resetAllPlayerScores(l.anchor); l.anchor.discard(); }
-		l.host = null; l.anchor = null; l.visiting = null;
+		l.host = null; l.anchor = null; l.visiting = null; l.homing = false; Trips.forget(l);
 	}
 
 	/** one that's been left standing somehow (a crash, a chunk that went first) */
@@ -609,6 +614,16 @@ public final class Rooms {
 			st.flags = (f.isInSittingPose() ? 1 : 0) | (f.isPassenger() ? 2 : 0) | (st.lying != 0 ? 4 | (st.lying == 1 ? 128 : 256) : 0) | (f.isNoAi() ? 32 : 0);
 			if (st.lookUntil < Life.now) st.lookId = -1;
 		}
+		// (on its way home: Trips)
+		if (l.homing && (st == null || l.visiting != null || f.entityTags().contains(Trance.TAG))) { l.homing = false; Trips.forget(l); }
+		if (l.homing) {
+			if (st.lying != 0) Life.end(st);
+			if (!l.task.isEmpty()) stop(l);
+			if (!st.act.equals("room")) Life.begin(st, "room", 0);
+			l.astray = 0;
+			if (l.scan.stands.isEmpty() || Trips.on(lv, l, st, l.scan, true) != 0) { l.homing = false; Life.end(st); l.nextAct = Life.now + 60; }
+			return;
+		}
 		// (3.7k: whatever it was at, ten seconds out of its room and it's home again)
 		BlockPos on = f.blockPosition();
 		Live host = l.visiting == null ? null : LIVE.get(l.visiting);                              // (the owner: "make sure visiting followers also don't teleport outside of the room they're visiting")
@@ -673,7 +688,7 @@ public final class Rooms {
 		if (st.lying != 0) Life.end(st);
 		st.noSleepUntil = Life.now + 2400;
 		st.lookId = p.getId(); st.lookUntil = Life.now + 120;
-		Words.say(p, f, Dangers.word(st.r.key, "hm.wake"), Chatter.Kind.ANSWER, "sleepy", "");
+		RoomDays.woken(p, f, st.r.key);
 		return true;
 	}
 
@@ -1182,7 +1197,7 @@ public final class Rooms {
 		if (l.task.equals("sleep")) {
 			BlockState b = lv.getBlockState(l.at);
 			if (!night(lv) || !(b.getBlock() instanceof BedBlock) || b.getValue(BedBlock.OCCUPIED) || st.lying != 0 && st.laidAt != null && f.position().distanceToSqr(st.laidAt) > 1) { stop(l); return true; }
-			if (st.lying == 0 && (st.arrived || Life.now > l.taskUntil)) { st.bedPos = l.at; Idle.settleOnBed(lv, st, b); }
+			if (st.lying == 0 && (st.arrived || Life.now > l.taskUntil)) { l.ownBed = l.at; st.bedPos = l.at; Idle.settleOnBed(lv, st, b); }
 			return true;
 		}
 		if (l.task.equals("seat")) {
@@ -1288,7 +1303,8 @@ public final class Rooms {
 		stop(l);
 		Vec3 to = spot(l);
 		if (l.host.isPassenger()) l.host.stopRiding();
-		l.host.teleportTo(to.x, to.y, to.z); l.outside = l.astray = 0; l.visiting = null;
+		l.host.teleportTo(to.x, to.y, to.z); l.outside = l.astray = 0; l.visiting = null; l.homing = false; Trips.forget(l);
+		if (l.anchor != null) l.anchor.setPos(to.x, to.y, to.z);
 	}
 
 	/** out of its room and not on a visit: home again */
@@ -1296,7 +1312,8 @@ public final class Rooms {
 		BlockPos b = l.host.blockPosition();
 		if (l.scan.stands.isEmpty() || l.scan.cells.contains(b) || l.scan.cells.contains(b.above())) { l.outside = 0; return false; }
 		Vec3 to = spot(l);
-		if (++l.outside > 8 || l.host.distanceToSqr(to) > 32 * 32) { l.host.teleportTo(to.x, to.y, to.z); l.outside = 0; return true; }
+		if (st != null && ++l.outside > 3) { l.homing = true; l.outside = 0; return true; }
+		if (st == null && ++l.outside > 8) { l.host.teleportTo(to.x, to.y, to.z); l.outside = 0; return true; }
 		if (st != null) { if (st.act.isEmpty() && st.moveTo == null) Life.go(st, to, 0.5, 0.8); } else l.host.getNavigation().moveTo(to.x, to.y, to.z, 0.8);
 		return true;
 	}
@@ -1325,13 +1342,13 @@ public final class Rooms {
 			if (!busy) can.add(o);
 		}
 		if (can.isEmpty() || to3 != null && !can.contains(to3)) return false;
+		if (RoomShoes.first(l, st)) return false;   // [feet]
 		Live o = to3 != null ? to3 : can.get(rnd(can.size()));
 		l.h.calls++; dirty = true; l.nextCall = Life.now + 5000 + rnd(4000); l.snoop = o.host == null; l.took = false; l.snoops = 0;
 		l.visiting = o.id; l.visitAt = Life.now; l.arrived = false; l.answered = false; l.remark = 0; l.about = null;
 		Life.begin(st, "room", 0);
 		Vec3 to = spot(o);
-		if (l.anchor != null) l.anchor.setPos(to.x, to.y, to.z);                                      // (it keeps near its stand)
-		Life.go(st, to, 0.5, 0.75);
+		Trips.forget(l); l.homing = false;
 		return true;
 	}
 
@@ -1363,19 +1380,20 @@ public final class Rooms {
 			if (callOn(lv, l, st, o, null)) { Live third = LIVE.get(l.visiting); if (third == null || !callOn(lv, o, os, l, third)) o.nextCall = Life.now + 2000; return; }
 			l.h.calls++;
 		}
+		if (RoomShoes.leaves(l, st, st != null && (o == null || o.host == null || t > 1500))) return;   // [feet]
 		if (st == null || o == null || o.host == null || t > 1500) {
 			RoomLife.stopped(l);
 			Vec3 to = spot(l);
+			Trips.forget(l);
 			l.visiting = null; l.outside = 0;
-			if (l.anchor != null) l.anchor.setPos(to.x, to.y, to.z);
-			if (st != null) { Life.end(st); Life.go(st, to, 0.5, 0.75); }
+			if (st != null) { Life.end(st); l.homing = true; } else if (l.anchor != null) l.anchor.setPos(to.x, to.y, to.z);
 			return;
 		}
 		if (!st.act.equals("room")) Life.begin(st, "room", 0);
 		if (!l.arrived) {
-			boolean in = o.scan.cells.contains(f.blockPosition());
-			if (!in && t < 280) return;
-			if (!in) { Vec3 to = spot(o); f.teleportTo(to.x, to.y, to.z); Life.particles(f, "minecraft:poof", 5); }       // (no way round on foot)
+			int in = Trips.on(lv, l, st, o.scan, false);
+			if (in == 0) { l.visitAt = Life.now; return; }                                         // (on the way, however long that takes)
+			if (in < 0) { l.visiting = null; l.h.calls = Math.max(0, l.h.calls - 1); Life.end(st); l.homing = true; return; }      // (no way there, or not without being seen to vanish: another time)
 			l.arrived = true; l.visitAt = Life.now - 300;
 			st.moveTo = null;
 			f.getLookControl().setLookAt(o.host, 40, 40);
@@ -1383,6 +1401,7 @@ public final class Rooms {
 			if (close && !Chatter.hushed(near)) Words.say(near, f, with(Objects.requireNonNullElse(Dangers.word(l.r.key, "r.visit"), ""), "{other}", info(o.r.key).name()), Chatter.Kind.PACK, "happy", "");
 			return;
 		}
+		if (RoomShoes.guest(lv, l, o, st, near, close)) return;   // [feet]
 		Life.S h = Life.STATES.get(o.host);
 		if (!l.answered && t > 380) {
 			l.answered = true;
@@ -1408,9 +1427,9 @@ public final class Rooms {
 		if (!st.act.equals("room")) Life.begin(st, "room", 0);
 		String name = info(o.r.key).name();
 		if (!l.arrived) {
-			boolean in = o.scan.cells.contains(f.blockPosition());
-			if (!in && t < 280) return;
-			if (!in) { Vec3 to = spot(o); f.teleportTo(to.x, to.y, to.z); Life.particles(f, "minecraft:poof", 5); }
+			int in = Trips.on(lv, l, st, o.scan, false);
+			if (in == 0) { l.visitAt = Life.now; return; }
+			if (in < 0) { l.visiting = null; l.h.calls = Math.max(0, l.h.calls - 1); Life.end(st); l.homing = true; return; }
 			l.arrived = true; l.visitAt = Life.now - 300; st.moveTo = null;
 			if (close && !Chatter.hushed(near)) Words.say(near, f, with(Objects.requireNonNullElse(Dangers.word(l.r.key, "sn.in"), ""), "{other}", name), Chatter.Kind.PACK, "", "tilt");
 			return;
@@ -1506,7 +1525,6 @@ public final class Rooms {
 			if (++n % 5 == 0) { b.add(row); row = Component.literal(""); }
 		}
 		b.add(row);
-		RoomShoes.page(b, lv, r, s, l, i);   // [feet]
 		b.add(Component.literal("Things " + i.name() + " loves: ").withColor(0xAAAAAA).append(Component.literal(Math.min(6, s.favs) + " of 6").withColor(s.favs >= 6 ? 0x8AE08A : 0xFFFFFF))
 			.append(Component.literal("      Decoration: ").withColor(0xAAAAAA)).append(Component.literal(Math.min(9, s.decor) + " of 9").withColor(s.decor >= 9 ? 0x8AE08A : 0xFFFFFF)));
 		List<String> w = wants(l);

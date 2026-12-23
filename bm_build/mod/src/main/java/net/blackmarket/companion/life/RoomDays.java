@@ -23,6 +23,7 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.phys.Vec3;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -42,12 +43,61 @@ final class RoomDays {
 	private static final Set<String> SOUP = Set.of("mushroom_stew", "rabbit_stew", "beetroot_soup", "suspicious_stew", "honey_bottle", "milk_bucket");
 	private record Knock(String room, int at) {}
 	private static final Map<UUID, Knock> KNOCKS = new HashMap<>();
-	private static final Map<UUID, String> INSIDE = new HashMap<>();
-	private static final Map<UUID, Integer> LEFT = new HashMap<>();
+	/** somebody and a room of theirs: are they in it, since when, when they were last seen in it before that, and where they stood a second ago (asked: it's had its chance to mind) */
+	private static final class Here { boolean in, asked, home; int since = -100000, last = -100000; BlockPos was; }
+	private static final Map<String, Here> HERE = new HashMap<>();
 
-	static void stopping() { KNOCKS.clear(); INSIDE.clear(); LEFT.clear(); }
+	static void stopping() { KNOCKS.clear(); HERE.clear(); OWED.clear(); WOKEN.clear(); }
+
+	// ================================================================ your being in its bed
+	/** something it's got to say, and will, as soon as it can be heard (it used to be lost, if anybody else was talking) */
+	private static final class Owed { ServerPlayer p; net.minecraft.world.entity.TamableAnimal f; String key, what, mood; int until; }
+	private static final List<Owed> OWED = new ArrayList<>();
+	private static final Map<UUID, Integer> WOKEN = new HashMap<>();
+	private static void owe(ServerPlayer p, net.minecraft.world.entity.TamableAnimal f, String key, String what, String mood) {
+		OWED.removeIf(o -> o.f == f);
+		Owed o = new Owed(); o.p = p; o.f = f; o.key = key; o.what = what; o.mood = mood; o.until = Life.now + 300;
+		if (!said(o)) OWED.add(o);
+	}
+	private static boolean said(Owed o) { return Words.say(o.p, o.f, Dangers.word(o.key, o.what), Chatter.Kind.ANSWER, o.mood, ""); }
+	/** (Rooms.tick, each second) */
+	static void owed() { OWED.removeIf(o -> Life.now > o.until || !o.f.isAlive() || o.f.isRemoved() || o.p.isRemoved() || said(o)); }
+
+	/** (Rooms.wake) the owner: "Waking them in general will result in a comment" */
+	static void woken(ServerPlayer p, net.minecraft.world.entity.TamableAnimal f, String key) { WOKEN.put(f.getUUID(), Life.now); owe(p, f, key, "hm.wake", "sleepy"); }
+
+	/** the owner: "Using a follower's bed while in their room may result in a cute, frustrated, or snarky comment depending on the time of night or their personality, or if you woke them first" (beds.txt). day: you only tried it */
+	private static void bed(ServerLevel lv, ServerPlayer p, BlockPos head, boolean day) {
+		Live whose = null; boolean mine = false;
+		for (Live l : Rooms.LIVE.values()) {                                                          // (two of them to a room: whoever's asleep in it, or was the last to be; or either)
+			if (l.scan == null || l.host == null || l.host.level() != lv || l.visiting != null && !l.over || !l.scan.beds.contains(head) || !Dangers.has(l.r.key, "bd.eve")) continue;
+			boolean its = l.task.equals("sleep") && head.equals(l.at) || head.equals(l.ownBed);
+			if (whose == null || its && !mine) { whose = l; mine = its; }
+		}
+		if (whose == null) return;
+		Life.S st = Life.STATES.get(whose.host);
+		if (st == null || st.f.entityTags().contains(Trance.TAG)) return;
+		boolean in = st.lying != 0 && head.equals(whose.at), woke = !day && (in || Life.now - WOKEN.getOrDefault(whose.host.getUUID(), -100000) < 1200);
+		if (st.lying != 0 && !in) return;                                                             // (fast asleep, in the other one)
+		if (day ? Life.now - whose.triedAt < 1200 : Life.now - whose.bedAt < 100) return;
+		if (day) whose.triedAt = Life.now; else whose.bedAt = Life.now;
+		if (in) { Rooms.stop(whose); Life.end(st); whose.awake = Life.now + 2400; whose.nextAct = Life.now + 200; st.noSleepUntil = Life.now + 2400; }
+		st.lookId = p.getId(); st.lookUntil = Life.now + 160;
+		long clock = lv.getServer().overworld().getDefaultClockTime() % 24000L;
+		boolean stern = Temper.EVIL.contains(whose.r.key);
+		owe(p, whose.host, whose.r.key, day ? "bd.day" : woke ? "bd.woke" : clock >= 17000 && clock < 23500 ? "bd.late" : "bd.eve", woke ? stern ? "angry" : "surprised" : day ? "smile" : "sleepy");
+	}
 
 	static void init() {
+		net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents.START_SLEEPING.register((e, pos) -> { if (e instanceof ServerPlayer p && p.level() instanceof ServerLevel lv) try { bed(lv, p, pos, false); } catch (Exception x) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: whose bed", x); } });
+		net.fabricmc.fabric.api.event.player.UseBlockCallback.EVENT.register((player, level, hand, hit) -> {
+			if (!level.isClientSide() && hand == InteractionHand.MAIN_HAND && player instanceof ServerPlayer p && level instanceof ServerLevel lv && lv.getBlockState(hit.getBlockPos()).getBlock() instanceof net.minecraft.world.level.block.BedBlock && !(p.isShiftKeyDown() && !p.getMainHandItem().isEmpty()) && !lv.isDarkOutside()) try {
+				var b = lv.getBlockState(hit.getBlockPos());
+				BlockPos head = b.getValue(net.minecraft.world.level.block.BedBlock.PART) == net.minecraft.world.level.block.state.properties.BedPart.HEAD ? hit.getBlockPos() : hit.getBlockPos().relative(b.getValue(net.minecraft.world.level.block.BedBlock.FACING));
+				bed(lv, p, head, true);
+			} catch (Exception x) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: whose bed", x); }
+			return InteractionResult.PASS;
+		});
 		net.fabricmc.fabric.api.event.player.AttackBlockCallback.EVENT.register((player, level, hand, pos, dir) -> {
 			if (!level.isClientSide() && player instanceof ServerPlayer p && level instanceof ServerLevel lv && lv.getBlockState(pos).getBlock() instanceof DoorBlock) try { if (knock(lv, p, pos) && p.isCreative()) return InteractionResult.SUCCESS; } catch (Exception e) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: a knock", e); }
 			return InteractionResult.PASS;
@@ -93,17 +143,32 @@ final class RoomDays {
 		return l.door;
 	}
 
-	/** (Rooms.live, before the hellos) true: it's had its say */
+	/**
+	 * (Rooms.tick, each second, before anybody does anything) who's walked into which room. The owner: "a follower in their room can accuse you of not knocking when you've already been in their room for a bit": it was only looked at once they'd
+	 * nothing else on (a visit, a get-together, their way home), so they noticed you late; and one room was kept for each player, so two who shared one had you coming in every second.
+	 */
+	static void presence(net.minecraft.server.MinecraftServer s) {
+		for (Live l : Rooms.LIVE.values()) {
+			if (l.scan == null || l.r == null) continue;
+			ServerPlayer p = Rooms.owner(s, l.r);
+			if (p == null) continue;
+			Here h = HERE.computeIfAbsent(p.getUUID() + "|" + l.id, k -> new Here());
+			boolean in = p.level().dimension().identifier().toString().equals(l.r.dim) && in(l, p);
+			// (walked in: they stood outside of it a second ago. Not if the room's grown round them, or they've only just been seen at all)
+			if (in && !h.in) { h.since = h.was != null && !l.scan.cells.contains(h.was) && !l.scan.cells.contains(h.was.above()) && Life.now - h.last > 400 ? Life.now : -100000; h.asked = false; h.home = l.host != null && l.visiting == null; }
+			if (in) h.last = Life.now;
+			h.in = in; h.was = p.blockPosition();
+		}
+	}
+
+	/** (Rooms.live, before the hellos) true: it's had its say. Only as you come in, or never */
 	static boolean enter(ServerLevel lv, Live l, Life.S st, ServerPlayer p) {
-		boolean in = in(l, p);
-		String was = INSIDE.get(p.getUUID());
-		if (!in) { if (l.id.equals(was)) { INSIDE.remove(p.getUUID()); LEFT.put(p.getUUID(), Life.now); } return false; }
-		if (l.id.equals(was)) return false;
-		INSIDE.put(p.getUUID(), l.id);
-		boolean back = Life.now - LEFT.getOrDefault(p.getUUID(), -100000) < 400;
+		Here h = HERE.get(p.getUUID() + "|" + l.id);
+		if (h == null || !h.in || h.asked || !h.home || Life.now - h.since > 60) return false;
+		h.asked = true;
 		Knock k = KNOCKS.get(p.getUUID());
 		boolean knocked = k != null && k.room.equals(l.id) && Life.now - k.at < 800;
-		if (back || knocked || !l.h.moved || st.lying != 0 || l.visiting != null || !Dangers.has(l.r.key, "kn.barge") || Life.now - l.barged < 2400) return false;
+		if (knocked || !l.h.moved || st.lying != 0 || l.visiting != null || !Dangers.has(l.r.key, "kn.barge") || Life.now - l.barged < 2400) return false;
 		if (door(lv, l)) {
 			if (!Life.chance(0.45) || !Words.say(p, l.host, Dangers.word(l.r.key, "kn.barge"), Chatter.Kind.ANSWER, "surprised", l.host.isInSittingPose() ? "" : "flinch")) return false;
 		} else if (!Dangers.has(l.r.key, "kn.nodoor") || l.h.doorDay + 4 > Rooms.day(lv) || !Life.chance(0.3) || !Words.say(p, l.host, Dangers.word(l.r.key, "kn.nodoor"), Chatter.Kind.ANSWER, "", "")) return false;

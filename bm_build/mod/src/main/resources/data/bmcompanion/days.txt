@@ -215,27 +215,27 @@ dc.broke: Aw. That one was carrying the harmony. | Little hole in the tune there
 dc.back: And there's the reprise! | That's it. That's the chord I was missing.
 @ava
 dy.morn: Good morning, sleepyhead. There's porridge. There's always porridge. | Come here, you've got a pillow crease. ...There. Lovely.
-dy.bed: Goodnight, love. God bless. Not too late, now. | I'll leave the landing candle lit. I always do.
+dy.bed: Goodnight, honey. God bless. Not too late, now. | I'll leave the landing candle lit. I always do.
 dy.rain: Coats by the fire, boots by the door, and nobody's to say "it's only drizzle." | I do love it when it rains, and everybody's home.
 sk.ill: It's only a sniffle. I haven't time for more than a sniffle. ...I'll sit down for a minute. | Don't tell Emma. She'll want to read me the medical encyclopedia. All of it.
-sk.soup: You've made me soup. I'm always the one with the ladle. ...I don't quite know what to do with my hands. Thank you, love. | It's my own recipe. You've been watching. Oh, love.
+sk.soup: You've made me soup. I'm always the one with the ladle. ...I don't really know what to do with my hands. Thank you, honey. | It's my own recipe. You've been watching. Oh, sweetie.
 st.story: There was a mother duck who counted her ducklings every night. One, two, three, four, five. And one night there were six. So she moved over, and never said a word about it. | A girl planted a button, because she wanted a coat. Nothing came up, of course. But her granny had been watching. And one morning, there on the fence... well. She's still got it.
-st.snack: Eat up. I've had mine. ...I have. I had the crust. | Here, love. I cut it into triangles. It tastes better in triangles.
-st.quiet: Come and lean. That's it. You needn't be anything, in here. | You used to be so worried when you came in here. Did you know that you've stopped?
-kn.who: Come in, love, it's on the latch! | You've lovely manners. Come in out of the cold.
-kn.barge: Oh! You gave me a turn! I thought that I'd left something on! | I was just having a little sit. You've caught me. Come in, love.
-dc.broke: Oh! I was fond of that. ...Never mind me, love. It's only a thing. | You go ahead and change it round. I'll just say goodbye to {thing}.
+st.snack: Eat up. I've had mine. ...I have. I had the crust. | Here, sweetheart. I cut it into triangles. It tastes better in triangles.
+st.quiet: Come and lean. That's it. You don't have to be anything, in here. | You used to be so worried when you came in here. Did you know that you've stopped?
+kn.who: Come in, honey, it's open! | You've lovely manners. Come in out of the cold.
+kn.barge: Oh! You gave me a scare! I thought that I'd left something on! | I was just sitting down for a minute. You've caught me. Come in, sweetie.
+dc.broke: Oh! I was fond of that. ...Never mind me, honey. It's only a thing. | You go ahead and change it round. I'll just say goodbye to {thing}.
 dc.back: Oh, you've put it back! You are kind. I'd been walking round the space. | There. I feel as though somebody's come home.
 @pearlq
 dy.morn: Is it over? Is it still morning? Tell them that I'm at sea. | Coffee. Then talking. In THAT order.
 dy.bed: Goodnight! If the Council comes, I've died! Tragically! In a HAT! | To bunk! We sail at noon! ...One. We sail at one.
 dy.rain: Now we're talking! All it wants is a wave, and somebody screaming! | Rain on the deck! ...Roof. I said roof.
-sk.ill: I'm dying, darling. Send the fleet home. Send me the biscuits. | I sneezed my hat off. It went out the window. Let it go. It's free now.
+sk.ill: I'm dying, darling. Send the fleet home. Send me the cookies. | I sneezed my hat off. It went out the window. Let it go. It's free now.
 sk.soup: You BEAUTY! Is there rum in it? ...There could be rum in it. ...I LOVE it. Come here. | That'd raise the dead! Get Tullius a bowl!
 st.story: A queen goes missing the day before a very dull treaty. They search the whole sea. They find her in a fishing boat, with four strangers, a fiddle, and no fish. "I was negotiating," she says. ...The treaty went BEAUTIFULLY, by the way. They came out on the boat. | An admiral says to a cabin boy, "What would you do?" And the boy says, "Go round, ma'am." Nobody'd thought of round! NINE captains, and nobody'd thought of ROUND!
 st.snack: Ship's biscuit! And by biscuit, I mean cake! I'm QUEEN! | Stolen from the captain's table! I AM the captain! It still tastes better stolen!
 st.quiet: Hm. No bells. No scrolls. Just this. ...Don't tell anybody that I can do it. | I ran away to sea to find this. It was in a room with you. How ANNOYING.
-kn.who: Is that a scroll? Have you got a SCROLL? ...No? Then COME IN! | Who goes there? Friend, foe, or Council? Two out of three may enter!
+kn.who: Is that a scroll? Do you have a SCROLL? ...No? Then COME IN! | Who goes there? Friend, foe, or Council? Two out of three may enter!
 kn.barge: I'll have your... oh, it's you! I was UNDER the desk! For REASONS! | No knock! No warning! THAT'S how you take a ship! Well DONE!
 dc.broke: Man overboard! ...Decor overboard! | I LOVED that! It was the only thing in here that never asked me to sign anything!
 dc.back: You've fished it out! Medals! Medals for everybody! | It's back! I'd have declared war, only I couldn't think on whom!
@@ -259,7 +259,7 @@ dy.rain: (he's been out in it. He's come back to tell you. He's shaking. You've 
 sk.ill: (his nose is warm. His tail did one thump. It meant to do two.) | (he's brought you his blanket. He'd like you to put it on him.)
 sk.soup: (slurp slurp slurp. ...THUMP THUMP THUMP THUMP. He's better! He's got a carrot on his head! He's BETTER!) | (he's licked the bowl right across the room. He's followed it. He's BETTER!)
 st.story: (he tells it with his whole body. There's a squirrel. There's a tree. There's a very long bit, where he looks up the tree. It has no ending. He's still looking.) | (once, there was a stick. Oh, it was a GOOD stick. He's had to stop. He's gone all sniffly.)
-st.snack: (he's put half a biscuit on your knee. It's wet. It's the greatest honor that he has.) | (he's sharing his bone. You can hold the other end. That's what sharing IS.)
+st.snack: (he's put half a cookie on your knee. It's wet. It's the greatest honor that he has.) | (he's sharing his bone. You can hold the other end. That's what sharing IS.)
 st.quiet: (his chin's on your foot. He's sighed. That's everything, that sigh.) | (his ear's on your knee. Every so often, the ear checks that you're still there.)
 kn.who: (WOOF! WOOF WOOF! Somebody's at the DOOR! It's somebody! Oh, it's YOU! He's told everybody!) | (he heard a knock! He's barking at the wrong wall!)
 kn.barge: (he didn't hear you come in! He's MORTIFIED! He's barking NOW! Better late than never!) | (it's YOU! You came RIGHT IN! He'd do the same! He'd do it FASTER!)
@@ -285,7 +285,7 @@ dy.rain: "Outside, it rained. It nearly always does, when something's about to h
 sk.ill: "He had a cold, and he described it to anybody who'd listen." | "'It is only a cough,' he said, in the voice of somebody who'd be dead by chapter nine."
 sk.soup: "It was only soup. But he'd remember it long after he'd forgotten the plot." | "It was the soup that turned the tale. He'd been meaning to have a recovery scene."
 st.story: "There was once a story that nobody would finish. It went from hand to hand, always short of an ending. And at last somebody wrote, 'And then they all went home.' It was the best line in it." | "A knight rode out to slay a dragon, and found it reading. 'What chapter are you on?' he asked. They were neither of them any use to anybody after that."
-st.snack: "They shared a biscuit. It was a small thing. He gave it a page to itself." | "They split a scone, and with it, the silence."
+st.snack: "They shared a cookie. It was a small thing. He gave it a page to itself." | "They split a scone, and with it, the silence."
 st.quiet: "Nothing happened, and it went on happening, and nobody minded in the least." | "Here the narrator put down his pen. Some pages ought to be left white."
 kn.who: "There came a knock. He'd always loved a knock. It's a chapter opening all by itself." | "'Enter!' he cried, a shade too eagerly."
 kn.barge: "The door flew open. He'd have foreshadowed it, given half a chance." | "He hid the page. It was too late. The hero had seen a rhyme."
@@ -419,6 +419,6 @@ st.story: A soldier was given an order, and said, "Why?" Nobody had ever said it
 st.snack: I have divided it into two equal portions. ...I have now made yours larger. Deliberately. | This is a doughnut. It has no tactical center. I find that delightful.
 st.quiet: No orders. No reports. Only adjacent. I like "adjacent." | Status: seated. Threats: none. Company: excellent.
 kn.who: Enter. That is not an order. It is an invitation. I have been practicing the difference. | Someone asked permission to come in. To MY room. Granted. Granted, granted.
-kn.barge: I had my hands on my weapon. I apologize. I had my hands on a biscuit. | You did not request entry. ...I find that friends do not. I have updated my notes.
+kn.barge: I had my hands on my weapon. I apologize. I had my hands on a cookie. | You did not request entry. ...I find that friends do not. I have updated my notes.
 dc.broke: That was removed. I am permitted to be sad about it. I am using the permission. | {thing} has been decommissioned. I will not appeal. ...I am appealing, quietly.
 dc.back: It has been reinstated. In the fleet, that never happened. I am going to stand near it for a while. | You put it back. I had not filed a request. You simply knew.

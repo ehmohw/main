@@ -27,14 +27,14 @@ import java.util.WeakHashMap;
 import java.util.concurrent.ThreadLocalRandom;
 
 /**
- * SHOES OFF. The owner: "Emma, Celi, Ava, & Pearl will remove their footwear if they're on a beach, setting their shoes neatly beside them so they can relax in the sun ... Bender can steal the shoes if he's an active follower"; "setting a shelf
+ * [feet] SHOES OFF. The owner: "Emma, Celi, Ava, & Pearl will remove their footwear if they're on a beach, setting their shoes neatly beside them so they can relax in the sun ... Bender can steal the shoes if he's an active follower"; "setting a shelf
  * block on the wall by the floor can create a shoe rack for followers to remove and place their shoes while in their room"; and "actually leave their shoes on the rack and walk around (unless they decide to put them back on, or unless the
  * player calls them to be active)". And their toenails, painted: "persistent until they change it next, or remove it" (RoomShoes keeps the color). And: "if you gift them gold, only while they're barefoot, they will gain anklets and a toe ring (only visible when barefoot, but
  * persistent)", and shears take it off, "with no consequences".
  *   THE BEACH  (Outdoors.shore) down on the sand, off with them, and a while in the sun; then whatever they do at the seaside, barefoot. Moving on, or the weather turns: back for them. In a hurry, they're simply on again.
  *   THE RACK   (Rooms) a shelf at floor level. Three pairs to a shelf, each where the shelf has nothing of yours.
  *   THE KEEPER OF BONDS has no shoes, nor any feet as a rule: "Model feet that are only seen when she rests on a beach or has a shoe rack in her room". They're hung on her skirt, and gone again with the beach, or the rack.
- *   And barefoot, sitting, they cross their ankles (ShoePose.cross) and wiggle their toes (toes).
+ *   And barefoot, sitting, they cross their ankles (SitPose.cross) and wiggle their toes (toes).
  *   A pair is two models of its own in the world (never saved, never an item: there's nothing to take), and the legs wear models with bare feet (shoes_art.py). The movement's ShoePose's; the skirt's, Seat's.
  */
 public final class Barefoot {
@@ -42,12 +42,13 @@ public final class Barefoot {
 
 	private enum At { TAKING, SUN, OFF, FETCHING, PUTTING }
 	static final class Pair {
-		final Life.S st; final TamableAnimal f; final ShoePose.Rig r; final String who; final boolean shelf, left, never;                  // (never: there aren't any shoes)
+		final Life.S st; final TamableAnimal f; final SitPose.Rig r; final String who; final boolean indoors, shelf, left, never;         // (indoors: at home, or in somebody else's; shelf: on a rack; never: there aren't any shoes)
 		Vec3 at; float yaw; At now = At.TAKING; int since = Life.now, until, wear = -1; BlockPos rack; int slot;
 		final Props.Prop[] shoe = new Props.Prop[2]; final int[] color = new int[2]; final boolean[] off = new boolean[2]; String legs = "";
 		int taken = -1; Entity by; boolean home;                                          // (the one that's been run off with, and whose mouth, or hands, it's in; and that it's on its way back)
 		int nails = -1, coat; float faces; Props.Prop brush, pot;
-		Pair(Life.S st, ShoePose.Rig r, String who, boolean shelf, boolean left) { this.st = st; f = st.f; this.r = r; this.who = who; this.shelf = shelf; this.left = left; never = !wearer(st.r.key); }
+		final float[] low = new float[2];                                                // (how much lower the ground is, where each of them stands: off the edge of a towel)
+		Pair(Life.S st, SitPose.Rig r, String who, boolean indoors, boolean shelf, boolean left) { this.st = st; f = st.f; this.r = r; this.who = who; this.indoors = indoors; this.shelf = shelf; this.left = left; never = !wearer(st.r.key); }
 		final Props.Prop[] feet = new Props.Prop[2];                                     // (the Keeper's, only there while they're to be seen)
 		int wig, wigEnds; boolean toes1, toes2;
 	}
@@ -77,15 +78,15 @@ public final class Barefoot {
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(s -> { if (Roster.ready()) tick(); if (Life.now % 6000 == 7) RoomShoes.save(); });
 	}
 
-	static void stopping() { for (Pair p : List.copyOf(PAIRS.values())) on(p, false); PAIRS.clear(); NEXT.clear(); Seat.stopping(); RoomShoes.save(); }
+	static void stopping() { for (Pair p : List.copyOf(PAIRS.values())) on(p, false); PAIRS.clear(); NEXT.clear(); Towels.stopping(); RoomShoes.save(); }
 
 	// ------------------------------------------------------------------------------------------------ who, and in what
-	static ShoePose.Rig rig(String key, String leg) { return ShoePose.of(key, leg.startsWith("pq_legr_r") || leg.startsWith("pq_legl_r")); }
+	static SitPose.Rig rig(String key, String leg) { return SitPose.rig(key, leg); }
 
 	// ------------------------------------------------------------------------------------------------ the switch
 	/**
 	 * /bmcompanion lounge off|on (the owner: "an admin-only command that doesnt mention feet or barefoot that can entirely disable this portion of the mod (immediately putting all shoes back onto followers permanently unless
-	 * re-enabled), cleaning up leftover shoe models, preventing the animations from occuring"). Kept with the world. Colors and gold are remembered for when it's on again.
+	 * re-enabled), cleaning up leftover shoe models, preventing the animations from occuring"). Kept with the world. Colors and gold are remembered for when it's on again. (Skirts go on sitting down: they're nothing to do with it)
 	 */
 	public static com.mojang.brigadier.builder.LiteralArgumentBuilder<net.minecraft.commands.CommandSourceStack> command() {
 		var c = net.minecraft.commands.Commands.literal("lounge").requires(net.minecraft.commands.Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_ADMIN)))
@@ -100,13 +101,11 @@ public final class Barefoot {
 		return c;
 	}
 
-	/** everything as it was: shoes on, skirts up, and nothing of ours left standing anywhere that's loaded */
+	/** everything as it was: shoes on, and nothing of ours left standing anywhere that's loaded */
 	private static int clear(net.minecraft.server.MinecraftServer s) {
 		int n = PAIRS.size();
 		for (Pair a : List.copyOf(PAIRS.values())) on(a, false);
 		PAIRS.clear(); NEXT.clear();
-		for (Life.S st : Life.STATES.values()) { st.later = ""; if (!st.sat.isEmpty() && Life.now < st.satEnds) Life.gesture(st.f, "stop", 0, -1); st.sat = ""; }
-		Seat.stopping();
 		right();
 		List<Entity> left = new ArrayList<>();
 		for (ServerLevel l : s.getAllLevels()) for (Entity e : l.getAllEntities()) if (e instanceof Display.ItemDisplay d && e.entityTags().contains("bm.lifeprop") && ours(d)) left.add(e);
@@ -116,7 +115,7 @@ public final class Barefoot {
 	private static boolean ours(Display.ItemDisplay d) {
 		var id = ((net.blackmarket.companion.mixin.ItemDisplayAccess) d).bm$item().get(DataComponents.ITEM_MODEL);
 		if (id == null || !id.getNamespace().equals("bm")) return false;
-		for (String p : new String[] { "shoe_", "pool_", "lapr_", "lapl_", "unshod_", "polish_" }) if (id.getPath().startsWith(p)) return true;
+		for (String p : new String[] { "shoe_", "unshod_", "polish_" }) if (id.getPath().startsWith(p)) return true;
 		return false;
 	}
 
@@ -140,7 +139,8 @@ public final class Barefoot {
 	static boolean beach(ServerLevel level, ServerPlayer p, Life.S st) {
 		if (!wearer(st.r.key)) {                                                                  // (nothing to take off: down, and feet out)
 			Pair a = never(st, p.getUUID().toString(), false);
-			a.now = At.SUN; a.until = 800 + ThreadLocalRandom.current().nextInt(700);
+			if (Towels.at(st.f) instanceof Towels.Towel t) { a.at = t.at(); a.yaw = t.yaw(); }
+			a.now = At.SUN; a.until = lounges(st);
 			st.f.addTag("bm.lfz"); st.moveTo = null; st.moveToE = null; st.f.getNavigation().stop();
 			Life.gesture(st.f, ShoePose.name("rest", a.r), a.until, -1);
 			Words.say(p, st.f, word(st.r.key, "sh.off"), Chatter.Kind.REACT, "happy", "");
@@ -148,34 +148,77 @@ public final class Barefoot {
 		}
 		Display.ItemDisplay leg = Seat.part(st.f, "legr");
 		if (leg == null) return false;
-		ShoePose.Rig r = rig(st.r.key, Seat.plain(leg));
-		Vec3 at = st.f.position(); float yaw = st.f.getYRot();
-		boolean first = ThreadLocalRandom.current().nextBoolean();
-		for (boolean left : new boolean[] { first, !first }) {
+		SitPose.Rig r = rig(st.r.key, Seat.plain(leg));
+		Towels.Towel on = Towels.at(st.f);
+		Vec3 at = on != null ? on.at() : st.f.position(); float yaw = on != null ? on.yaw() : st.f.getYRot();
+		int side = side(level, r, at, yaw);
+		if (side < 0) { NEXT.put(st.f, Life.now + 300); return false; }
+		Pair a = start(st, r, p.getUUID().toString(), false, false, side == 1, at, yaw);
+		low(a, level);
+		a.until = ShoePose.TIMES.end + lounges(st);
+		Life.gesture(st.f, ShoePose.name(false, false, a.left, r), a.until, -1);
+		String w = on == null ? null : on.shade() ? word(st.r.key, "sh.shade") : null;
+		if (on != null && w == null) w = word(st.r.key, "sh.towel");
+		Words.say(p, st.f, w != null ? w : word(st.r.key, "sh.off"), Chatter.Kind.REACT, "happy", "");
+		return true;
+	}
+
+	/** (RoomShoes) a guest's, by the door: off, and set down on the floor beside it */
+	static boolean floor(ServerLevel level, Life.S st, String who, Vec3 at, float yaw) {
+		Display.ItemDisplay leg = Seat.part(st.f, "legr");
+		if (leg == null || !can(st) || off(st.f) || !there(st.f, at)) return false;
+		SitPose.Rig r = rig(st.r.key, Seat.plain(leg));
+		int side = side(level, r, at, yaw);
+		if (side < 0) return false;
+		Pair a = start(st, r, who, true, false, side == 1, at, yaw);
+		low(a, level);
+		a.wear = Integer.MAX_VALUE;
+		Life.gesture(st.f, ShoePose.name(false, false, a.left, r), ShoePose.TIMES.end + 12, -1);
+		return true;
+	}
+
+	/** which side of it there's room for a pair: 0 its right, 1 its left, -1 neither */
+	static int side(ServerLevel level, SitPose.Rig r, Vec3 at, float yaw) {
+		int first = ThreadLocalRandom.current().nextInt(2);
+		for (int s : new int[] { first, 1 - first }) {
 			boolean ok = true;
-			for (int n = 0; n < 2; n++) ok &= clear(level, at.add(Seat.turned(side(ShoePose.rest(r, false, n, true), left).at(), yaw)));
-			for (Pair o : PAIRS.values()) if (!o.shelf && o.at.distanceToSqr(at) < 1.6 * 1.6) ok = false;
-			if (!ok) continue;
-			Pair a = start(st, r, p.getUUID().toString(), false, left, at, yaw);
-			a.until = ShoePose.TIMES.end + 700 + ThreadLocalRandom.current().nextInt(700);
-			Life.gesture(st.f, ShoePose.name(false, false, left, r), a.until, -1);
-			Words.say(p, st.f, word(st.r.key, "sh.off"), Chatter.Kind.REACT, "happy", "");
-			return true;
+			for (int n = 0; n < 2 && ok; n++) {
+				Vec3 v = at.add(Seat.turned(side(ShoePose.rest(r, false, n, true), s == 1).at(), yaw));
+				ok = clear(level, v);
+				for (Pair o : PAIRS.values()) {
+					if (o.never || o.f.level() != level) continue;
+					if (o.now != At.OFF && o.at.distanceToSqr(v) < 0.55 * 0.55) ok = false;                    // (somebody's sitting there)
+					for (Props.Prop q : o.shoe) if (q != null && q.e != null && !q.e.isRemoved() && q.e.position().distanceToSqr(v) < 0.34 * 0.34) ok = false;
+				}
+			}
+			if (ok) return s;
 		}
-		NEXT.put(st.f, Life.now + 300);
-		return false;
+		return -1;
+	}
+	private static void low(Pair a, ServerLevel level) {
+		for (int n = 0; n < 2; n++) {
+			Vec3 v = a.at.add(Seat.turned(side(ShoePose.rest(a.r, false, n, true), a.left).at(), a.yaw));
+			a.low[n] = (float) (top(level, v) - a.at.y);
+		}
+	}
+	/** how high the ground is there: a carpet's an inch of it */
+	private static double top(ServerLevel level, Vec3 v) {
+		BlockPos b = BlockPos.containing(v.x, v.y + 0.05, v.z);
+		var c = level.getBlockState(b).getCollisionShape(level, b);
+		return b.getY() + (c.isEmpty() ? 0 : c.max(Direction.Axis.Y));
 	}
 
 	private static boolean clear(ServerLevel level, Vec3 v) {
 		BlockPos b = BlockPos.containing(v.x, v.y + 0.05, v.z);
-		return level.getBlockState(b).getCollisionShape(level, b).isEmpty() && level.getFluidState(b).isEmpty() && level.getBlockState(b.below()).isFaceSturdy(level, b.below(), Direction.UP);
+		var c = level.getBlockState(b).getCollisionShape(level, b);
+		return (c.isEmpty() || c.max(Direction.Axis.Y) < 0.13) && level.getFluidState(b).isEmpty() && level.getBlockState(b.below()).isFaceSturdy(level, b.below(), Direction.UP);
 	}
 
 	/** no more beach: back for them, if there's time for it */
 	static void leaving(ServerPlayer p, List<Life.S> crew, boolean fight) {
 		for (Life.S st : crew) {
 			Pair a = PAIRS.get(st.f);
-			if (a == null || a.shelf || a.now == At.FETCHING || a.now == At.PUTTING) continue;
+			if (a == null || a.indoors || a.now == At.FETCHING || a.now == At.PUTTING) continue;
 			if (a.never || fight || a.now == At.TAKING || p.position().distanceTo(a.at) > 14) { on(a, true); continue; }
 			if (a.taken >= 0 || Life.busy(st)) continue;
 			fetch(a);
@@ -185,17 +228,16 @@ public final class Barefoot {
 
 	/** over to them, and on again */
 	private static void fetch(Pair a) {
-		if (!a.shelf) Life.end(a.st);
-		if (!a.shelf) Life.begin(a.st, "shoes", 0);
+		if (!a.indoors) { Life.end(a.st); Life.begin(a.st, "shoes", 0); }
 		a.now = At.FETCHING; a.since = Life.now;
-		Life.go(a.st, a.at, 0.4, a.shelf ? 0.65 : 0.95);
+		Life.go(a.st, a.at, 0, a.indoors ? 0.65 : 0.95);
 	}
 
 	// ------------------------------------------------------------------------------------------------ Bender
 	/** a pair of p's lying about on the sand, that nobody's got hold of */
 	static Pair lying(ServerPlayer p, List<Life.S> crew) {
 		List<Pair> l = new ArrayList<>();
-		for (Life.S st : crew) { Pair a = PAIRS.get(st.f); if (a != null && !a.shelf && a.taken < 0 && (a.now == At.SUN && Life.now - a.since > ShoePose.TIMES.end + 100 || a.now == At.OFF) && a.shoe[0] != null && a.shoe[1] != null) l.add(a); }
+		for (Life.S st : crew) { Pair a = PAIRS.get(st.f); if (a != null && !a.indoors && a.taken < 0 && (a.now == At.SUN && Life.now - a.since > ShoePose.TIMES.end + 100 || a.now == At.OFF) && a.shoe[0] != null && a.shoe[1] != null) l.add(a); }
 		return l.isEmpty() ? null : l.get(ThreadLocalRandom.current().nextInt(l.size()));
 	}
 	static boolean still(Pair a) { return PAIRS.get(a.f) == a; }
@@ -226,7 +268,7 @@ public final class Barefoot {
 	}
 	/** (the Keeper) her feet out: down on the beach, or as long as there's a rack in her room */
 	static Pair never(Life.S st, String who, boolean room) {
-		Pair a = new Pair(st, ShoePose.of(st.r.key, false), who, room, false);
+		Pair a = new Pair(st, SitPose.of(st.r.key, false), who, room, room, false);
 		a.at = st.f.position(); a.yaw = st.f.getYRot(); a.now = At.OFF; a.wear = Integer.MAX_VALUE; a.off[0] = a.off[1] = true; a.color[0] = a.color[1] = RoomShoes.polish(who, st.r.key);
 		PAIRS.put(st.f, a);
 		return a;
@@ -235,6 +277,8 @@ public final class Barefoot {
 	/** (body/Glue, once her skirt's where it's to be) and they go where it goes: the same place, the same turn, the same easing */
 	public static void feet(ServerLevel level) {
 		for (Pair a : PAIRS.values()) {
+			// (every tick: the pack dresses its legs afresh each second, and for a twentieth of one there it was in its boots again. The owner: "a bit of flashing")
+			if (!a.never && a.f.level() == level && !a.f.isRemoved()) dress(a);
 			if (!a.never || a.f.level() != level || a.f.isRemoved()) continue;
 			Display.ItemDisplay skirt = Seat.part(a.f, "skirt");
 			if (skirt == null) continue;
@@ -287,12 +331,12 @@ public final class Barefoot {
 	/** off, and onto the rack (now: they're there already - nobody was looking) */
 	static boolean rack(ServerLevel level, Life.S st, String who, BlockPos b, int slot, boolean now) {
 		Display.ItemDisplay leg = Seat.part(st.f, "legr");
-		if (leg == null || !can(st) || off(st.f)) return false;
-		ShoePose.Rig r = rig(st.r.key, Seat.plain(leg));
+		if (leg == null || !can(st) || off(st.f) || !now && !there(st.f, by(level, b, slot))) return false;      // (the owner: "She should actually walk them over to the shelf or only do the animation by it")
+		SitPose.Rig r = rig(st.r.key, Seat.plain(leg));
 		Direction wall = level.getBlockState(b).getValue(ShelfBlock.FACING).getOpposite(), right = wall.getCounterClockWise(), other = wall.getClockWise();
 		BlockPos front = b.relative(wall.getOpposite());
 		boolean left = !open(level, front.relative(right)) && open(level, front.relative(other));
-		Pair a = start(st, r, who, true, left, by(level, b, slot), (left ? other : right).toYRot());
+		Pair a = start(st, r, who, true, true, left, by(level, b, slot), (left ? other : right).toYRot());
 		a.rack = b; a.slot = slot;
 		if (now) {
 			for (int n = 0; n < 2; n++) { bare(a, n); stand(a, n, 1); }
@@ -304,9 +348,19 @@ public final class Barefoot {
 	private static boolean open(ServerLevel level, BlockPos b) { return level.getBlockState(b).getCollisionShape(level, b).isEmpty(); }
 
 	/** (Rooms) it's had enough of bare feet */
-	static boolean tires(TamableAnimal f) { Pair a = PAIRS.get(f); return a != null && a.shelf && a.now == At.OFF && a.nails < 0 && Life.now >= a.wear; }
+	static boolean tires(TamableAnimal f) { Pair a = PAIRS.get(f); return a != null && a.indoors && a.now == At.OFF && a.nails < 0 && Life.now >= a.wear; }
 	static Vec3 seatOf(TamableAnimal f) { Pair a = PAIRS.get(f); return a == null ? null : a.at; }
-	static void wearAgain(TamableAnimal f) { Pair a = PAIRS.get(f); if (a != null && a.now == At.OFF) putOn(a); }
+	static void wearAgain(TamableAnimal f) { Pair a = PAIRS.get(f); if (a != null && a.now == At.OFF && there(f, a.at)) putOn(a); }
+	/** is it really there? (That it's arrived somewhere isn't enough: it may have been sent somewhere else on the way) */
+	static boolean there(TamableAnimal f, Vec3 at) { double x = f.getX() - at.x, z = f.getZ() - at.z; return x * x + z * z < 0.45 * 0.45 && Math.abs(f.getY() - at.y) < 0.7; }
+	/** how long for: two to five minutes, and then it's off to whatever it does at the seaside. Those who'd only sit there anyway, sit there */
+	private static int lounges(Life.S st) { var t = Tastes.of(st.r.key); return t != null && java.util.Set.of("sit", "nap", "guard").contains(t.shore()) ? 1000000 : 2400 + ThreadLocalRandom.current().nextInt(3600); }
+	/** which way it's sitting (null: it isn't) */
+	static Float facing(TamableAnimal f) { Pair a = PAIRS.get(f); return a == null || !posed(f) ? null : (Float) (a.nails >= 0 ? a.faces : a.yaw); }
+	/** its shoes are on its left (Seat: so the spear goes on the other side) */
+	static boolean onLeft(TamableAnimal f) { Pair a = PAIRS.get(f); return a != null && !a.never && a.left; }
+	/** (it couldn't get to them: later) */
+	static void notNow(TamableAnimal f) { Pair a = PAIRS.get(f); if (a != null) a.wear = Life.now + 2400; }
 
 	/** (Rooms) it's off out, or away: they're on its feet, or gone with it */
 	static void leave(TamableAnimal f, boolean dressed) {
@@ -335,7 +389,7 @@ public final class Barefoot {
 
 	private static void nails(Pair a, ServerLevel level) {
 		int t = Life.now - a.nails;
-		ShoePose.Pose p = ShoePose.read(ShoePose.name("nails", a.r), a.st.r.key, t, level.getGameTime() % 100000L);
+		SitPose.Pose p = SitPose.read(ShoePose.name("nails", a.r), a.st.r.key, t, level.getGameTime() % 100000L);
 		if (a.brush != null && a.brush.e != null) a.brush.e.snapTo(a.f.position().add(Seat.turned(new Vector3f(p.hand[0]).add(0, -0.04f, 0.05f), a.faces)), a.faces, 0);
 		if (t == 14 || t == 66) Life.at(a.f, a.coat == 0 ? "playsound minecraft:block.wool.hit neutral @a[distance=..10] ~ ~ ~ 0.4 1.5" : "playsound minecraft:item.bottle.empty neutral @a[distance=..10] ~ ~ ~ 0.35 1.7");
 		if ((t > 24 && t < 56 || t > 76 && t < 108) && t % 8 == 0) Life.at(a.f, "playsound minecraft:item.brush.brushing.generic neutral @a[distance=..8] ~ ~ ~ 0.16 1.7");
@@ -378,8 +432,8 @@ public final class Barefoot {
 	}
 
 	// ------------------------------------------------------------------------------------------------ the shoes themselves
-	private static Pair start(Life.S st, ShoePose.Rig r, String who, boolean shelf, boolean left, Vec3 at, float yaw) {
-		Pair a = new Pair(st, r, who, shelf, left);
+	private static Pair start(Life.S st, SitPose.Rig r, String who, boolean indoors, boolean shelf, boolean left, Vec3 at, float yaw) {
+		Pair a = new Pair(st, r, who, indoors, shelf, left);
 		a.at = at; a.yaw = yaw; a.color[0] = a.color[1] = RoomShoes.polish(who, st.r.key);
 		PAIRS.put(st.f, a);
 		st.f.addTag("bm.lfz"); st.moveTo = null; st.moveToE = null; st.f.getNavigation().stop();
@@ -408,10 +462,11 @@ public final class Barefoot {
 	private static void bare(Pair a, int n) { a.off[n] = true; dress(a, role(a, n), role(a, n).equals("legr") ? 0 : 1); }
 	private static void shod(Pair a, int n) { a.off[n] = false; dress(a, role(a, n), role(a, n).equals("legr") ? 0 : 1); if (a.shoe[n] != null) a.shoe[n].discard(); a.shoe[n] = null; }
 
-	private static void put(Pair a, int n, ShoePose.Shoe s, int over) {
+	/** (low: 0 while it's in the hand, 1 once it's on the ground) */
+	private static void put(Pair a, int n, ShoePose.Shoe s, int over, float low) {
 		if (s == null || !(a.f.level() instanceof ServerLevel level)) return;
 		s = side(s, a.left);
-		Vec3 at = a.at.add(Seat.turned(s.at(), a.yaw)); float yaw = a.yaw - s.turn();
+		Vec3 at = a.at.add(Seat.turned(s.at(), a.yaw)).add(0, a.low[n] * Math.max(0, Math.min(1, low)), 0); float yaw = a.yaw - s.turn();
 		Props.Prop p = a.shoe[n];
 		boolean fresh = p == null || p.done || p.e == null || p.e.isRemoved();
 		if (fresh) {
@@ -423,7 +478,7 @@ public final class Barefoot {
 		} else p.e.snapTo(at, yaw, 0);
 		Seat.turn(p.e, new Quaternionf().rotateX((float) Math.toRadians(s.tip())), a.r.k() * 16 * s.size(), over);
 	}
-	private static void stand(Pair a, int n, int over) { put(a, n, ShoePose.rest(a.r, a.shelf, n, true), over); }
+	private static void stand(Pair a, int n, int over) { put(a, n, ShoePose.rest(a.r, a.shelf, n, true), over, 1); }
 
 	private static void clearProps(Pair a) { for (Props.Prop s : a.shoe) if (s != null) s.discard(); for (Props.Prop s : a.feet) if (s != null) s.discard(); tidy(a); }
 
@@ -464,18 +519,18 @@ public final class Barefoot {
 		boolean held = a.f.getTarget() != null || Life.busy(a.st);
 		switch (a.now) {
 			case TAKING -> {
-				if (held || !a.st.act.equals(a.shelf ? "room" : "shore")) { on(a, true); return; }
+				if (held || !a.st.act.equals(a.indoors ? "room" : "shore")) { on(a, true); return; }
 				for (int n = 0; n < 2; n++) {
 					if (t == w.pop[n] - 9 || t == w.pop[n] - 4) Life.at(a.f, "playsound minecraft:item.armor.equip_leather neutral @a[distance=..12] ~ ~ ~ 0.35 " + (t == w.pop[n] - 9 ? "1.5" : "1.7"));      // (tug. Tug...)
 					if (t == w.pop[n]) { bare(a, n); Life.at(a.f, "playsound minecraft:entity.chicken.egg neutral @a[distance=..14] ~ ~ ~ 0.6 " + (n == 0 ? "1.35" : "1.55")); Life.at(a.f, "playsound minecraft:item.armor.equip_leather neutral @a[distance=..12] ~ ~ ~ 0.5 1.2"); }
-					if (t >= w.pop[n] && t <= w.set[n]) put(a, n, ShoePose.shoe(a.r, a.shelf, n, t), 2);
+					if (t >= w.pop[n] && t <= w.set[n]) put(a, n, ShoePose.shoe(a.r, a.shelf, n, t), 2, (t - w.set[n] + 6) / 6f);
 					if (t == w.set[n]) thud(a);
 				}
 				if (t == w.pat) { stand(a, 0, 3); stand(a, 1, 3); Life.at(a.f, "playsound minecraft:block.wool.hit neutral @a[distance=..10] ~ ~ ~ 0.4 1.5"); }
 				if (t < w.end) return;
-				a.now = a.shelf ? At.OFF : At.SUN;
+				a.now = a.indoors ? At.OFF : At.SUN;
 				Life.face(a.f, a.st.r, "happy", 200);
-				if (a.shelf) { a.f.removeTag("bm.lfz"); Life.gesture(a.f, "stop", 0, -1); }
+				if (a.indoors) { a.f.removeTag("bm.lfz"); Life.gesture(a.f, "stop", 0, -1); }
 			}
 			case SUN -> {
 				if (held || !a.st.act.equals("shore")) { a.now = At.OFF; loose(a); if (a.st.act.equals("shore")) Life.gesture(a.f, "stop", 0, -1); return; }
@@ -488,16 +543,16 @@ public final class Barefoot {
 				if (a.taken >= 0) { carried(a, level, t); return; }
 			}
 			case FETCHING -> {
-				if (held || !a.shelf && !a.st.act.equals("shoes") || t > 200) { on(a, true); return; }
-				if (a.st.arrived) putOn(a);
+				if (held || !a.indoors && !a.st.act.equals("shoes") || t > 200) { on(a, true); return; }
+				if (there(a.f, a.at)) putOn(a); else if (a.st.moveTo == null) Life.go(a.st, a.at, 0, 0.8);
 			}
 			case PUTTING -> {
-				if (held || !a.st.act.equals(a.shelf ? "room" : "shoes")) { on(a, true); return; }
+				if (held || !a.st.act.equals(a.indoors ? "room" : "shoes")) { on(a, true); return; }
 				float back = w.end - t * ShoePose.BACK;
 				for (int n = 0; n < 2; n++) {
 					if (!a.off[n]) continue;
 					ShoePose.Shoe s = ShoePose.shoe(a.r, a.shelf, n, back);
-					if (s != null) { if (back < w.pat) put(a, n, s, 2); }
+					if (s != null) { if (back < w.pat) put(a, n, s, 2, (back - w.set[n] + 6) / 6f); }
 					else { shod(a, n); Life.at(a.f, "playsound minecraft:item.armor.equip_leather neutral @a[distance=..14] ~ ~ ~ 0.7 " + (n == 0 ? "1.25" : "1.1")); }
 				}
 				if (t >= ShoePose.backTicks(a.r)) { on(a, false); NEXT.put(a.f, Life.now + 3600); return; }
@@ -516,8 +571,9 @@ public final class Barefoot {
 			dress(a);
 		}
 		if (!a.never && a.now == At.OFF && a.taken < 0) for (int n = 0; n < 2; n++) if (a.off[n] && (a.shoe[n] == null || a.shoe[n].e == null || a.shoe[n].e.isRemoved())) stand(a, n, 0);
-		if (a.never && a.shelf) return;                                                           // (Rooms sees to it)
+		if (a.never && a.indoors) return;                                                           // (Rooms sees to it)
 		if (a.shelf) { if (!(level.getBlockEntity(a.rack) instanceof ShelfBlockEntity s) || !s.getItem(a.slot).isEmpty()) on(a, true); return; }
+		if (a.indoors) { if (a.f.level() == level && a.at.distanceToSqr(a.f.position()) > 48 * 48) on(a, true); return; }
 		ServerPlayer o = a.st.owner;
 		if (o == null || o.isRemoved() || o.level() != level || o.position().distanceTo(a.at) > 24 || a.f.position().distanceTo(a.at) > 24) on(a, true);
 	}
@@ -559,12 +615,11 @@ public final class Barefoot {
 		}
 	}
 
-	/** left with bare feet, or no skirt, by a server that went down in the middle: put right */
+	/** left with bare feet by a server that went down in the middle: put right */
 	private static void right() {
 		for (Life.S st : Life.STATES.values()) {
-			if (st.f.isRemoved() || ShoePose.of(st.r.key, false) == null) continue;
+			if (st.f.isRemoved() || SitPose.of(st.r.key, false) == null) continue;
 			if (!off(st.f)) for (String l : new String[] { "legr", "legl" }) { Display.ItemDisplay d = Seat.part(st.f, l); if (d != null && Seat.changed(d)) Seat.wear(d, Seat.plain(d)); }
-			if (!Seat.sat(st.f)) { Display.ItemDisplay d = Seat.part(st.f, "body"); if (d != null && Seat.changed(d)) Seat.wear(d, Seat.plain(d)); }
 		}
 	}
 }

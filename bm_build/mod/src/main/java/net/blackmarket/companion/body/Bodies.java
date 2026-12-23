@@ -100,8 +100,12 @@ public final class Bodies {
 	private static final Map<UUID, String> SENT = new HashMap<>();
 	private static final double SCAN = 48, SEND = 64;
 
+	private static boolean soon;
+	/** (a part that's only just been put on something: everybody's told this tick, not in half a second) */
+	public static void soon() { soon = true; }
+
 	public static void init() {
-		ServerTickEvents.END_SERVER_TICK.register(s -> { if (s.getTickCount() % 10 == 0) refresh(s); });
+		ServerTickEvents.END_SERVER_TICK.register(s -> { if (soon || s.getTickCount() % 10 == 0) { soon = false; refresh(s); } });
 		// (a player who joins - or comes back - has none of the bodies yet: send them all afresh)
 		net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.JOIN.register((h, sender, s) -> SENT.remove(h.getPlayer().getUUID()));
 		net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.DISCONNECT.register((h, s) -> SENT.remove(h.getPlayer().getUUID()));

@@ -41,7 +41,7 @@ omega: Take that off for a moment. No - no. It's only you. For a moment, you wer
 emma: It's very pointy. Are you being the villain today? Can I be the OTHER villain?
 demo: Armor like that never gets made for keeping anyone safe. Mind you prove me wrong.
 leo: I know that crest. Be careful.
-ava: I know those colors. ...No, no. You couldn't have known, love. Only give me a moment before I look again.
+ava: I know those colors. ...No, no. You couldn't have known, sweetie. Only give me a moment before I look again.
 pearlq: Bloody - no. I'm not saying pardon. Not for that one.
 =fakecrown
 apo: That is only the shadow of a crown. I lent it to a hollow little king, and he took it for the real one. They always do. | It's a costume, I'm afraid. Mine. A cheap trick, and rather a good one.
@@ -95,7 +95,7 @@ ava: My girl's got one like that. Go on, then. Show me what you can do with it, 
 tul: She kicks to port! PORT! The OTHER port! | That's me old girl! She's only ever blown up on me the twice!
 pearl: Whoa, whoa! Point that at somebody who ain't got merchandise!
 pistachio: Outside with that, sir, please! I've only just done the ceiling!
-pearlq: Oh, now you're talking! Budge over, I'll show you how to aim it!
+pearlq: Oh, now you're talking! Scoot over, I'll show you how to aim it!
 =harpoon
 bones: (he's looking at the harpoon. He's looking at you. He's backing away, very slowly, still smiling.)
 tul: Line's coiled left over right! Don't stand in the loop! Ask me how I know!

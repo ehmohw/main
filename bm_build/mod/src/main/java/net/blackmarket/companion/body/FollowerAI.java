@@ -144,11 +144,12 @@ public final class FollowerAI {
 		if (next != t) f.setTarget(next);
 	}
 
-	/** 3.2r: STUCK - following you, but it hasn't got anywhere for 4 s: a fresh path; for 8 s: it comes to you (a safe spot by you) */
+	/** (the owner: "Emma can suddenly jerk up if she's lounging at the beach": sitting still, seven blocks off, she was "stuck", and was fetched. Life.settled: not her)
+	 *  3.2r: STUCK - following you, but it hasn't got anywhere for 4 s: a fresh path; for 8 s: it comes to you (a safe spot by you) */
 	record Last(net.minecraft.world.phys.Vec3 at, int since) {}
 	static final java.util.Map<TamableAnimal, Last> LAST = new WeakHashMap<>();
 	static void unstick(TamableAnimal f, ServerPlayer p) {
-		if (f.isOrderedToSit() || Crew.post(f) != null || Crew.stray(f) || f.getTarget() != null || f.isPassenger() || f.distanceToSqr(p) < 6 * 6 || f.level() != p.level()) { LAST.remove(f); return; }
+		if (f.isOrderedToSit() || Crew.post(f) != null || Crew.stray(f) || f.getTarget() != null || f.isPassenger() || f.distanceToSqr(p) < 6 * 6 || f.distanceToSqr(p) < 20 * 20 && net.blackmarket.companion.life.Life.settled(f) || f.level() != p.level()) { LAST.remove(f); return; }
 		Last l = LAST.get(f);
 		if (l == null || l.at().distanceToSqr(f.position()) > 1.0) { LAST.put(f, new Last(f.position(), f.tickCount)); return; }
 		int idle = f.tickCount - l.since();

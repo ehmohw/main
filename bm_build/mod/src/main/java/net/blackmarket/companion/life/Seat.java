@@ -23,37 +23,45 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * A SKIRT SITS DOWN TOO. The owner: "Ensure characters with longer skirts/gowns have their clothes adjust accordingly as they sit. Ava and Celi look a bit weird due to that." A skirt's drawn on the body, stiff as a bell: it went
- * through the floor, and tipped up behind when they leaned. While one of them's sitting (a move of the mod's: ShoePose; or told to sit, where the pack poses it) its body wears a model with no skirt, and the skirt is three
- * things of its own (seat_art.py): a pool of it on the ground round them, and what's over each leg, turning as the leg does. They're only in the world while it sits, and what's left by a crash is put right (Barefoot.right).
+ * [skirts] A SKIRT SITS DOWN TOO. The owner: "Ensure characters with longer skirts/gowns have their clothes adjust accordingly as they sit. Ava and Celi look a bit weird due to that." A skirt's drawn on the body, stiff as a bell: it went
+ * through the floor, and tipped up behind when they leaned. While one of them's sitting (a move of the mod's: SitPose; or told to sit, where the pack poses it) its body wears a model with no skirt, and the skirt is three
+ * things of its own (seat_art.py): a pool of it on the ground round them, and what's over each leg, turning as the leg does. They're only in the world while it sits, and what's left by a crash is put right (right).
  * (Ava told to sit is as she was: the pack has her gown pool already.)
  */
 public final class Seat {
 	private Seat() {}
 
-	private static final class Sit { Display.ItemDisplay body; String model = ""; final Props.Prop[] cloth = new Props.Prop[3]; String hid = ""; }
+	private static final class Sit { Display.ItemDisplay body; String model = ""; final Props.Prop[] cloth = new Props.Prop[3]; String hid = ""; int since; Props.Prop laid; }
 	private static final Map<TamableAnimal, Sit> SAT = new IdentityHashMap<>();
 	private static final String[] CLOTH = { "pool_", "lapr_", "lapl_" };
 
 	static void stopping() { for (var e : Map.copyOf(SAT).entrySet()) up(e.getKey(), e.getValue()); SAT.clear(); }
 
 	// ------------------------------------------------------------------------------------------------ moves (Life.gesture)
-	/** the move that's to be sent instead of g (null: none, now): nothing while it's busy with its shoes; and sitting down, ShoePose's way of it, with the skirt seen to - and not till it's got where it's going */
+	/** the move that's to be sent instead of g (null: none, now): sitting down's SitPose's way of it, with the skirt seen to - and not till it's got where it's going */
 	static String gesture(Entity host, String g, int ticks) {
-		if (RoomShoes.disabled() || g.startsWith("shoes/") || g.equals("stop") || g.startsWith("hide:") || g.startsWith("show:")) return g;
-		if (Barefoot.posed(host)) return null;
-		if (!g.equals("sit") && !g.equals("nap") || !(host instanceof TamableAnimal f) || !(Roster.of(f) instanceof Roster.F r) || ShoePose.of(r.key, false) == null || Life.hovering(f)) return g;
+		if (g.equals("stop") && Barefoot.posed(host)) return null;   // [feet]
+		if (SitPose.is(g) || g.equals("stop") || g.startsWith("hide:") || g.startsWith("show:")) return g;
+		if (Barefoot.posed(host)) return null;   // [feet]
+		if (!g.equals("sit") && !g.equals("nap") || !(host instanceof TamableAnimal f) || !(Roster.of(f) instanceof Roster.F r) || SitPose.of(r.key, false) == null || Life.hovering(f)) return g;
 		Display.ItemDisplay leg = part(f, "legr");
-		if (r.key.equals("keeper") ? !Barefoot.off(f) : leg == null) return g;
+		boolean can = leg != null;
+		can |= r.key.equals("keeper") && Barefoot.off(f);   // [feet]
+		if (!can) return g;
 		Life.S st = Life.state(f);
 		if (st != null && st.moveTo != null) { st.later = g; st.laterFor = ticks; return null; }
-		return ShoePose.name(g, Barefoot.rig(r.key, leg == null ? "" : plain(leg)));
+		return SitPose.name(g, SitPose.rig(r.key, leg == null ? "" : plain(leg)));
+	}
+	/** sitting down with its legs out, it stays so: a nod or a wave isn't worth getting up for (the owner: "Emma can suddenly jerk up if she's lounging at the beach, interrupting it with a different action or animation") */
+	static boolean keeps(Entity host, String g) {
+		if (!(host instanceof TamableAnimal f) || !(Life.STATES.get(f) instanceof Life.S st) || st.sat.isEmpty() || Life.now >= st.satEnds - SitPose.UP || st.moveTo != null) return false;
+		return Life.SMALL.contains(g);
 	}
 	/** (it's on its way) */
 	static void sent(Life.S st, String g, int ticks) {
 		if (st == null) return;
-		if (g.startsWith("shoes/")) { st.sat = g; st.satAt = Life.now; st.satEnds = Life.now + ticks - 5; }
-		else if (g.equals("stop")) st.satEnds = Math.min(st.satEnds, Life.now + 4);
+		if (SitPose.is(g)) { Display.ItemDisplay b = part(st.f, "body"); st.satYaw = b != null ? b.getYRot() : st.f.getYRot(); st.sat = g; st.satAt = Life.now; st.satEnds = Life.now + ticks; }
+		else if (g.equals("stop")) st.satEnds = Math.min(st.satEnds, Life.now + SitPose.UP);
 		else if (!g.startsWith("hide:") && !g.startsWith("show:")) st.sat = "";
 	}
 	/** a part out of sight, or back (the skirt's own bell, a spear) */
@@ -98,58 +106,108 @@ public final class Seat {
 
 	// ------------------------------------------------------------------------------------------------ each tick, once every part's in its place (body/Glue)
 	public static void place(ServerLevel level) {
-		if (RoomShoes.disabled()) return;
-		int now = level.getServer().getTickCount();
+		int now = Life.now;
 		for (var e : List.copyOf(SAT.entrySet())) if (e.getKey().isRemoved() || !e.getKey().isAlive()) { SAT.remove(e.getKey()); up(e.getKey(), e.getValue()); }
 		for (Life.S st : Life.STATES.values()) {
 			TamableAnimal f = st.f;
-			if (f.level() != level || f.isRemoved() || ShoePose.of(st.r.key, false) == null) continue;
+			if (f.level() != level || f.isRemoved() || SitPose.of(st.r.key, false) == null) continue;
 			Sit s = SAT.get(f);
-			boolean pack = (st.r.key.equals("celi") || st.r.key.equals("pearlq")) && f.isInSittingPose() && st.lying == 0 && (!f.isPassenger() || f.getVehicle() instanceof Cushion);
-			ShoePose.Pose p = st.sat.isEmpty() || now > st.satEnds || pack ? null : ShoePose.read(st.sat, st.r.key, now - st.satAt, (level.getGameTime() % 100000L));
-			if (!pack && (p == null || p.fold < 0.3f)) { if (s != null) { SAT.remove(f); up(f, s); } continue; }
-			Display.ItemDisplay body = s != null && !s.body.isRemoved() ? s.body : part(f, "body");
+			boolean pack = Set.of("emma", "celi", "pearlq").contains(st.r.key) && f.isInSittingPose() && st.lying == 0 && !Life.hovering(f) && (!f.isPassenger() || f.getVehicle() instanceof Cushion);
+			SitPose.Pose p = st.sat.isEmpty() || now >= st.satEnds || pack ? null : SitPose.read(st.sat, st.r.key, now - st.satAt, (level.getGameTime() % 100000L));
+			// (how far down it is: as far as the body's got, for whoever's watching. The skirt used to be on the floor while the rest of her was still on the way)
+			float w = p == null ? 0 : SitPose.ease(now - st.satAt, st.satEnds - now);
+			if (pack) { if (s == null) { s = new Sit(); s.since = now; SAT.put(f, s); } w = Math.min(1, (now - s.since) / 15f); }
+			boolean down0 = !pack && p != null && p.fold * w >= 0.3f;                                   // (far enough down for the one skirt to be changed for the other)
+			if (!pack && (p == null || !down0 && now - st.satAt > 20)) { if (s != null) { SAT.remove(f); up(f, s); } continue; }
+			Display.ItemDisplay body = s != null && s.body != null && !s.body.isRemoved() ? s.body : part(f, "body");
 			if (body == null) continue;
+			if (pack && st.r.key.equals("emma") && !f.isPassenger()) ground(level, f, body, w);
 			String m = plain(body);
-			if (m.isEmpty() || !has("waist_" + m)) { if (s != null) { SAT.remove(f); up(f, s); } continue; }                    // (trousers)
-			if (s == null) { s = new Sit(); s.body = body; SAT.put(f, s); }
-			wear(body, "waist_" + m);                                                                 // (every tick: the pack may have dressed it afresh)
+			if (m.isEmpty() || !has("waist_" + m)) { if (s != null && s.body != null) { SAT.remove(f); up(f, s); } continue; }     // (trousers)
+			if (s == null) { s = new Sit(); s.since = now; SAT.put(f, s); }
+			s.body = body;
+			if (pack && w < 0.3f) continue;
+			if (pack || down0) wear(body, "waist_" + m);                                              // (every tick: the pack may have dressed it afresh)
 			Display.ItemDisplay[] legs = { part(f, "legr"), part(f, "legl") };
 			if (p == null && (legs[0] == null || legs[1] == null)) continue;
-			ShoePose.Rig r = Barefoot.rig(st.r.key, legs[0] == null ? "" : plain(legs[0]));
-			float yaw = body.getYRot();
+			SitPose.Rig r = SitPose.rig(st.r.key, legs[0] == null ? "" : plain(legs[0]));
+			float yaw = body.getYRot(), down = SitPose.down(r);
 			for (int i = 0; i < 3; i++) {
 				Vec3 at; Quaternionf q = new Quaternionf(); float size = r.k() * 16;
-				if (p != null) {
-					at = i == 0 ? f.position() : f.position().add(turned(p.hip[i - 1], yaw));
-					if (i > 0) q.set(p.to.get(i == 1 ? "legr" : "legl"));
+				if (p != null) {                                                                        // (where it hangs, standing: whoever's watching bends it with the legs it's over, in the same frame. Moved from here, it was never quite where they were)
+					at = i == 0 ? f.position().add(0, down, 0) : f.position().add(turned(new Vector3f((i == 1 ? -1 : 1) * r.hipX() * r.k(), r.hipY() * r.k(), 0), yaw));
+					if (!down0) size = 0;                                                               // (there already, but not to be seen: the client has to have heard of it first)
 				} else {                                                                                // (as the pack has it: over its legs, wherever it's put them)
 					Display.ItemDisplay by = i == 0 ? body : legs[i - 1];
 					Transformation t = DisplayAccess.bm$transformation(by.getEntityData());
-					at = by.position().add(turned(new Vector3f(t.translation()), by.getYRot()));
-					if (i == 0) at = at.add(0, ShoePose.down(r) - r.waist() * r.k(), 0); else q.set(t.leftRotation());
+					at = by.position().add(turned(new Vector3f(t.translation()).mul(w), by.getYRot()));
+					if (i == 0) at = at.add(0, down - r.waist() * r.k(), 0); else q.slerp(new Quaternionf(t.leftRotation()), w);
 				}
 				Props.Prop c = s.cloth[i];
 				if (c == null || c.done || c.e == null || c.e.isRemoved()) {
 					c = s.cloth[i] = prop(level, at, yaw, as(body, CLOTH[i] + m));
 					if (c == null) continue;
+					c.e.addTag(st.r.pre + CLOTH[i].replace("_", ""));                                    // (one of its own parts, for now)
+					net.blackmarket.companion.body.Bodies.soon();
 					turn(c.e, q, size, 0);
 				} else {
 					if (!s.model.equals(m)) c.e.getSlot(0).set(as(body, CLOTH[i] + m));
 					c.e.snapTo(at, yaw, 0);
-					turn(c.e, q, size, 2);
+					turn(c.e, q, size, p != null ? 0 : 2);
 				}
 			}
 			s.model = m;
-			String away = st.r.key.equals("ava") || st.r.key.equals("keeper") ? "skirt" : st.r.key.equals("celi") && p != null ? "spear" : "";      // (the bell of Ava's gown, and the Keeper's; Celi's spear, put down for a minute: it's the body's, and it would swing about with it)
-			if (!away.equals(s.hid)) { if (!s.hid.isEmpty()) show(f, s.hid, true); if (!away.isEmpty()) show(f, away, false); s.hid = away; }
+			String away = st.r.key.equals("ava") || st.r.key.equals("keeper") ? "skirt" : st.r.key.equals("celi") && p != null ? "spear" : "";      // (the bell of Ava's gown, and the Keeper's; Celi's spear, put down for a minute: it's the body's, and it would swing about with her)
+			if (p != null && !down0) continue;
+			if (!away.equals(s.hid)) {
+				if (!s.hid.isEmpty()) show(f, s.hid, true);
+				if (!away.isEmpty()) show(f, away, false);
+				if (away.equals("spear")) lay(level, f, s, yaw); else if (s.laid != null) { s.laid.discard(); s.laid = null; }
+				s.hid = away;
+			}
 		}
+		if (now % 20 == 11) right();
+	}
+
+	/** (Emma told to sit: the pack's sit is a stool's height off the floor. All of her comes down by the same, as she does on a cushion) */
+	private static void ground(ServerLevel level, TamableAnimal f, Display.ItemDisplay body, float w) {
+		SitPose.Rig r = SitPose.EMMA;
+		float t = DisplayAccess.bm$transformation(body.getEntityData()).translation().y();
+		double high = r.waist() * r.k(), want = f.getY() + high + (high - SitPose.down(r) - t - high) * w, dy = want - body.getY();
+		if (Math.abs(dy) < 0.004 || Math.abs(dy) > 0.6) return;
+		for (Entity d : net.blackmarket.companion.body.OneOfEach.parts(level, f)) if (d instanceof Display && !d.isRemoved() && !d.isPassenger()) d.setPos(d.getX(), d.getY() + dy, d.getZ());
+	}
+
+	/** Celi's spear, on the ground at her side, where she can get at it (or simply out of the way, if there's something there) */
+	private static void lay(ServerLevel level, TamableAnimal f, Sit s, float yaw) {
+		Display.ItemDisplay d = part(f, "spear");
+		if (d == null) return;
+		int side = 1;
+		if (Barefoot.onLeft(f)) side = -1;   // [feet]
+		Vec3 at = f.position().add(turned(new Vector3f(side * 0.66f, 0.05f, -0.1f), yaw));
+		for (float z : new float[] { -0.1f, 0.6f, 1.1f }) {
+			var b = net.minecraft.core.BlockPos.containing(f.position().add(turned(new Vector3f(side * 0.66f, 0.1f, z), yaw)));
+			var c = level.getBlockState(b).getCollisionShape(level, b);
+			if (!c.isEmpty() && c.max(net.minecraft.core.Direction.Axis.Y) > 0.13) return;
+		}
+		s.laid = prop(level, at, yaw, ((ItemDisplayAccess) d).bm$item().copy());
+		if (s.laid != null) turn(s.laid.e, new Quaternionf().rotateY((float) Math.toRadians(side * 4)).rotateX((float) Math.PI / 2), SitPose.CELI.k() * 16, 0);
 	}
 
 	private static void up(TamableAnimal f, Sit s) {
 		for (Props.Prop c : s.cloth) if (c != null) c.discard();
+		if (s.laid != null) s.laid.discard();
 		if (s.body != null && !s.body.isRemoved()) { String m = plain(s.body); if (!m.isEmpty()) wear(s.body, m); }
 		if (!s.hid.isEmpty() && !f.isRemoved()) show(f, s.hid, true);
+	}
+
+	/** left with no skirt by a server that went down in the middle: put right */
+	private static void right() {
+		for (Life.S st : Life.STATES.values()) {
+			if (st.f.isRemoved() || SitPose.of(st.r.key, false) == null || SAT.containsKey(st.f)) continue;
+			Display.ItemDisplay d = part(st.f, "body");
+			if (d != null && changed(d)) wear(d, plain(d));
+		}
 	}
 	static boolean sat(TamableAnimal f) { return SAT.containsKey(f); }
 

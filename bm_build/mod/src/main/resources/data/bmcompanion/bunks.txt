@@ -74,7 +74,7 @@ l.like: *-* ! (every color's awake!) | \o/ (it's making rainbows on the ceiling,
 l.not: :( ? (it can't tell the green from the blue) | . _ . (it's drawn a sun, and stuck it on the window)
 @bender
 b.good: ({other}'s bed is his bed! His bed is ALSO his bed!) | (he and {other} have fallen asleep in a heap. Nobody knows whose leg that is.)
-b.bad: ({other} said "get off". He's got off. He's got back on.) | (he's looking at {other}, and he's looking at the last biscuit, and there's a very low sort of hum)
+b.bad: ({other} said "get off". He's got off. He's got back on.) | (he's looking at {other}, and he's looking at the last cookie, and there's a very low sort of hum)
 b.claim: ({thing}. He's put his chin on it. That's the law.) | (he's buried {thing} under the rug. It's a very big lump. He's sitting beside it, whistling.)
 b.cramped: (he turned round three times to lie down, and he took everybody WITH him) | (there's no room on the bed. There's him, on the bed. That's why.)
 b.company: (alone? He looks behind him. He doesn't know that word.) | (he can only sleep if he's touching somebody. A toe'll do.)
@@ -170,12 +170,12 @@ l.like: Lights up! We're ON! | It's as bright as a brass band in here!
 l.not: It's a little low, for a stage! | Can I get a spotlight? Or a window? I'll take a window!
 @ava
 b.good: {other}'s no trouble. We have our tea, and we put the world to bed. | It's lovely to have {other} here. I lay two cups out without thinking.
-b.bad: {other} and I have had words. They were very quiet ones. Those are the worst. | I'm not cross with {other}. I've just tidied AT them.
+b.bad: {other} and I have had words. They were very quiet ones. Those are the worst. | I'm not mad at {other}. I just cleaned up AT them.
 b.claim: I've got a bit attached to {thing}, if nobody minds. | {thing} can be mine, can't it? I never call dibs. I'm calling it now.
 b.cramped: We're a bit on top of each other. I've been in worse heaps. | If everybody breathes in, I can get to the kettle.
 b.company: I couldn't sleep in a room by myself. I'd keep getting up to check on nobody. | A house wants to be a bit too full.
 l.like: Look at the light in here. It's like four o'clock all day. | I do like to be able to see everybody's faces.
-l.not: It's gloomy, love. You'll ruin your eyes. I'll ruin mine, looking at you. | Let's have the curtain open. There. Oh, it's nighttime. Well. Another lamp.
+l.not: It's gloomy, honey. You'll ruin your eyes. I'll ruin mine, looking at you. | Let's have the curtain open. There. Oh, it's nighttime. Well. Another lamp.
 @pearlq
 b.good: {other} covers for me when the Council writes! "She's DEAD," they say! What a FRIEND! | Best shipmate I ever bunked with, {other}! Never once called me "Majesty"!
 b.bad: {other} FOLDED my charts! I'll never find the COAST! It's got a crease through it! | You're on my side of the ship, {other}! It's ALL my side!

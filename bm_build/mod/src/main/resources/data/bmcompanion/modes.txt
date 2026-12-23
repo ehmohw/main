@@ -127,7 +127,7 @@ f: Down from the rigging! There IS no rigging! GET DOWN! | I've had nightmares l
 s: Sea legs back on? Good. Hold on to something.
 g: Overboard! Somebody's - there's no WATER! Where's the bloody - pardon me - WHERE {ARE} {THEY}?! | I've only just stopped losing people! {you}! Sing out!
 b: Right. Come here. You're getting a hug, and then you're getting a telling-off.
-m: You went and vanished on me. I don't take that well, love. I've had practice, and I still don't.
+m: You went and vanished on me. I don't take that well, kiddo. I've had practice, and I still don't.
 @bloo
 c: Hm. That came from nowhere. | Easy for you.
 f: I've got wings. You haven't. | Down. You'll fall.

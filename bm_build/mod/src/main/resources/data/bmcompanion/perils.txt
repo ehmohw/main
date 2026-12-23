@@ -6,7 +6,7 @@ k.1: Oops. That was loud. That was REALLY loud. Tiptoes, okay?
 k.2: That's TWO! I'm counting! I don't like what I'm counting to!
 k.3: Don't move. Don't breathe. One more and it WAKES UP.
 k.4: It's coming. It's coming up through the floor. Hold my hand and RUN.
-d.fall: That's not flying! That's the OTHER one! Are you okay? | Did you count the steps? There were more steps than you counted. | I've got a plaster! It's got a duck on it!
+d.fall: That's not flying! That's the OTHER one! Are you okay? | Did you count the steps? There were more steps than you counted. | I've got a Band-Aid! It's got a duck on it!
 d.drown: You can't breathe water! That's MY thing! UP! | Bubbles are LEAVING you! You need those! | Swim to my hand! This one! THIS one!
 d.fire: You're on fire! You're on FIRE! Stop, drop, and the other one! | Your SLEEVE! Your OTHER sleeve! ALL your sleeves! | Water! I've got water! I've got - I've DRUNK the water!
 d.cactus: Did you HUG it? Oh, no. It looked like it wanted a hug, didn't it? | That's in the book, you know. Page nine. "Don't." | Hold still. I'll get them out. There's only... thirty.
@@ -162,7 +162,7 @@ d.fire: You're too hot! Somebody cool this act down! | That solo's TOO hot! Dunk
 d.cactus: That's a sharp! That's a LOT of sharps! | Ouch! Bad audience! | That fella's all high notes!
 d.lava: Stage exit! STAGE EXIT! Get out of there, neighbor! | Off the stage! OFF THE STAGE! It's not THERE any more! | Don't you go out on that one! That's a TERRIBLE last song!
 @ava
-k.1: Softly, love. You walk as I would past a cradle.
+k.1: Softly, honey. You walk as I would past a cradle.
 k.2: That's twice. Come and hold on to my sleeve.
 k.3: Not a sound, now. Look at me. Only at me.
 k.4: Go. Don't you look back for me. GO!
@@ -172,7 +172,7 @@ d.fire: Hold still, let me - oh, your poor hands! | Down, down, DOWN! That's it,
 d.cactus: Come here. I'll have those out in a moment. Don't watch. | Hold my other hand, and squeeze when it stings. | You were looking at the sunset, weren't you? ...I knew it.
 d.lava: Reach for me! REACH! | I'm not losing another! Do you HEAR me?! Take my HAND! | Look at me, only at me, and CLIMB!
 @pearlq
-k.1: Boots, love. Those are BOOTS, not anchors.
+k.1: Boots, hon. Those are BOOTS, not anchors.
 k.2: That's two bells. I don't want to hear the third.
 k.3: Silent running. Not a word, not a creak.
 k.4: She's surfacing! All hands, MOVE! I'll take the stern!

@@ -19,6 +19,13 @@ public abstract class TeleportToOwnerMixin {
 	private static final double FAR_SQ = 32.0 * 32.0;
 	private static final double VANILLA_SQ = 12.0 * 12.0;
 
+	/** (life/Headroom: nor is it put down in a gap it doesn't fit) */
+	@Inject(method = "canTeleportTo", at = @At("RETURN"), cancellable = true)
+	private void bmcompanion$head(net.minecraft.core.BlockPos b, CallbackInfoReturnable<Boolean> cir) {
+		TamableAnimal self = (TamableAnimal) (Object) this;
+		if (cir.getReturnValue() && net.blackmarket.companion.life.Headroom.low(self.level(), b.getX(), b.getY(), b.getZ(), net.blackmarket.companion.life.Headroom.of(self))) cir.setReturnValue(false);
+	}
+
 	@Inject(method = "shouldTryTeleportToOwner", at = @At("HEAD"), cancellable = true)
 	private void bmcompanion$runFirst(CallbackInfoReturnable<Boolean> cir) {
 		TamableAnimal self = (TamableAnimal) (Object) this;

@@ -3,7 +3,7 @@
 @emma
 pt.new: There's {pet} in my room! There's {pet} in MY ROOM! Is it staying? PLEASE say it's staying! | Oh! Hello! You're {pet}! I read about you! You're better than the picture!
 pt.name: I'm calling you {name}! That's your name now! It's a really GOOD one! | Everybody, this is {name}! {name}, this is everybody!
-pt.names: Biscuit | Professor Wiggles | Marigold | Buttons | Sir Nibbles | Clover | Peach | Admiral Fluff
+pt.names: Cookie | Professor Wiggles | Marigold | Buttons | Sir Nibbles | Clover | Peach | Admiral Fluff
 pt.day: I told {name} a secret. {name} won't tell. | Look! {name} looked at me! With the LOOKING eyes!
 pt.gone: {name}'s gone. I looked everywhere, and then I remembered. ...Can you stay for a bit?
 @celi
@@ -118,16 +118,16 @@ pt.names: Tempo | Doc Riff | Mellow | Treble | Two-Step | Dusty
 pt.day: {name} tapped a foot. I saw it. In TIME. | I played {name} the slow one. {name} got it.
 pt.gone: {name}'s set is over, neighbor. I'm leaving the record off tonight.
 @ava
-pt.new: Oh, hello, love! It's {pet}! Has anybody fed you? | Look who's come to stay. {pet}! Emma's going to be beside herself.
+pt.new: Oh, hello, sweetheart! It's {pet}! Has anybody fed you? | Look who's come to stay. {pet}! Emma's going to be beside herself.
 pt.name: I think you're a {name}. Aren't you? Yes, you are. | We'll call you {name}, and nobody's to shout.
 pt.names: Honey | Rosie | Petal | Little Love | Poppet | Hazel
-pt.day: {name}'s had a cuddle and a biscuit. That's most of what anybody needs. | I sing to {name} in the evenings. Only the easy ones.
-pt.gone: Our {name}'s gone, love. Come here. It's all right to be sad about a small thing. It isn't a small thing.
+pt.day: {name}'s had a cuddle and a cookie. That's most of what anybody needs. | I sing to {name} in the evenings. Only the easy ones.
+pt.gone: Our {name}'s gone, honey. Come here. It's all right to be sad about a small thing. It isn't a small thing.
 @pearlq
 pt.new: Now THAT'S more like it! {pet}! Finally, somebody sensible to talk to! | {pet} on the lower deck! Give it a hat!
 pt.name: {name}! That's a name for a ship! You'll have to do till I've got one spare! | I hereby commission you {name}, First Mate! Try to look surprised!
 pt.names: Stormy | Commodore | Rum Baba | Saucebox | Mutiny | Dreadful
-pt.day: {name} and I held Council. Three motions, all biscuits. All PASSED. | I asked {name} about the treaty. {name} yawned. That's MY view!
+pt.day: {name} and I held Council. Three motions, all cookies. All PASSED. | I asked {name} about the treaty. {name} yawned. That's MY view!
 pt.gone: {name}'s gone ahead of the fleet. Glasses up. ...Give me a minute, would you?
 @bloo
 pt.new: {pet}. Small. Warm. I'll be careful. | There's {pet} on my foot. I'll not move, then.

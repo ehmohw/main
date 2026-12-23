@@ -139,7 +139,7 @@ bx.mine: That box is the first I've ever had a lock for. Hands out. | You leave 
 sh.ad: Mine. All of it. Look at it, sitting there, being mine. | I like to see things out in the light, where nobody can hide them.
 sn.in: Not in? Shame. {other} leaves a lot lying about, for somebody with neighbors. | I'm only looking. I've only ever been looking. Ask anyone.
 sn.out: Call it a tax. | They'll not miss it. The ones with shelves never do.
-gp.hello: Sit down, if you're sitting. We were talking about you. Nothing you'd sue for. | Oh. It's the management. Hide the good biscuits.
+gp.hello: Sit down, if you're sitting. We were talking about you. Nothing you'd sue for. | Oh. It's the management. Hide the good cookies.
 gp.tale: They built a gallows for me, once. Terrible workmanship. I told them so, on the way past. | {you} could have walked off with the lot. Didn't. I've been thinking about that ever since.
 gp.gos: {who} has never been hungry. You can tell by how they leave the crusts. | I'd trust {who} with my back. Not with my dinner.
 @apo
@@ -163,7 +163,7 @@ sh.ad: Exquisite. And the shelf is quite good, too. | I rearranged it. It is now
 sn.in: Nobody. I shall be a guest in the abstract. | One mustn't pry. One may, however, happen to be facing the drawers.
 sn.out: I touched nothing. I once took whole countries. It was an effort. | I have left a card. It says that I was charming.
 gp.hello: {you}. Do join us. We had run out of people to improve. | At last, an audience. Somebody fetch the good chair.
-gp.tale: I shall tell the one in which I am wrong. There are several volumes. | {you} once offered me a biscuit in the middle of a siege. I have never recovered.
+gp.tale: I shall tell the one in which I am wrong. There are several volumes. | {you} once offered me a cookie in the middle of a siege. I have never recovered.
 gp.gos: {who}'s waistcoat was, I am told, a dare. | I hold {who} in the highest regard. From a distance. With the window open.
 @pearl
 ac.snack: Lunch break! Five minutes! I'm off the CLOCK! | It's expired. Everything I eat's expired. It's how I keep the PRICES down!
@@ -375,7 +375,7 @@ gp.gos: {who} dances in the kitchen. You didn't get that from me. | Word on the 
 @ava
 ac.snack: Just a little something. Have you eaten? You haven't, have you? | I made far too much. I always make it for five.
 ac.read: It's the one I used to read to Emma. I'm only checking that it still ends well. | One more chapter. I say that every night.
-ac.tea: Sit down, love. There's a cup poured for you already. | Chamomile. It's mostly for holding.
+ac.tea: Sit down, sweetie. There's a cup poured for you already. | Chamomile. It's mostly for holding.
 ac.fit: Don't look, don't look! I'm doing it all wrong! | I used to be able to touch my toes. We're still on speaking terms.
 ac.dance: Oh! You startled me. ...Well? Are you going to ask me? | I used to know this one by heart. I'm only seeing if my feet do.
 ac.loaf: I'm putting my feet up. I've been told that I'm allowed. | Nobody needs anything? Truly? ...How strange. How nice.
@@ -384,14 +384,14 @@ ac.fart: Oh! ...The queen did nothing of the sort. | Well! I'm only human. More 
 jk.play: Something soft, I think. | I've put on an old one. Do you mind?
 jk.love: Oh, this one. Oh, dear. Has anybody got a handkerchief? | I know somebody who hums this. Badly.
 jk.hate: Not that one, please. It sounds like being on your own. | Goodness. Is it in pain?
-bd.fight: You have it, love. No, you. No, I INSIST. No, I'll be CROSS! | Budge up, then. There's room, if nobody minds an elbow.
+bd.fight: You have it, sweetheart. No, you. No, I INSIST. No, I'll get MAD! | Scooch over, then. There's room, if nobody minds an elbow.
 bd.floor: I'm perfectly comfortable. I've got my cloak. Go to SLEEP. | I like to be near the door. In case anybody calls.
 pr: Keep them all safe. And if you can't manage all of them, tell me, and I'll do it. | Thank you for giving me my girl back. I say it every night. I'm not going to stop.
 v.same: You've {thing}, just like mine! Isn't it nice, when somebody sees what you see? | Oh, we've matched! We ought to have tea about it.
-v.got: I've {thing} of my own now, love. You needn't feel badly about yours.
-bx.mine: Oh, not in there, love. That's where I keep Emma's drawings. | I've put your things on the side, folded. That one's just for me.
+v.got: I've got {thing} of my own now, honey. You don't have to feel badly about yours.
+bx.mine: Oh, not in there, sweetie. That's where I keep Emma's drawings. | I've put your things on the side, folded. That one's just for me.
 sh.ad: There. That's a bit of everyone I'm fond of. | I move them about so that nobody feels left out.
-sn.in: Only me, love! ...Not in? I'll just open a window. | I shan't stay. I'll only straighten this one cushion.
+sn.in: Only me, honey! ...Nobody home? I'll just open a window. | I won't stay. I'll only straighten this one cushion.
 sn.out: I've left something in a dish. It only wants warming. | What a dear little room. I hope {other}'s eating.
 gp.hello: There you are! Come and get warm. We were just saying that it wasn't the same without you. | Oh, good, that's everybody. I do like it when it's everybody.
 gp.tale: Emma once argued bedtime under three separate statutes. She was right about two of them. | {you} brought my girl home safe. I tell that one to anybody who'll stand still.
@@ -401,7 +401,7 @@ ac.snack: Pickled herring! Straight from the jar! Don't tell the Council! | Chee
 ac.read: The minutes of the Council. It's a comedy. | It's about a pirate queen! It's very FAR-fetched! ...It's about me.
 ac.tea: Tea with a splash. The splash is rum. It's mostly splash. | Builder's strength! You could caulk a hull with it!
 ac.fit: Fifteen more, and then a cake. It's a system. | Captain's orders! I'm the captain! I HATE me!
-ac.dance: In or out, love! It's a reel! It needs four! | Ha! Caught at it! Come here, I'll show you the bit with the kicking!
+ac.dance: In or out, kiddo! It's a reel! It needs four! | Ha! Caught at it! Come here, I'll show you the bit with the kicking!
 ac.loaf: Sloth! Pure sloth! It's GLORIOUS! | If the Council asks, I'm drowning in paperwork. I'm lying on it.
 ac.train: Cutlass wants a lick of the stone. So does my sister's cooking. | Shhhk. Shhhk. Best lullaby in the world.
 ac.fart: HA! That one rattled the PORTHOLES! | Royal decree: that never happened.
@@ -412,10 +412,10 @@ bd.fight: I'm the QUEEN! I'm also the AUNT! I outrank you TWICE! | Arm-wrestle y
 bd.floor: Floor's flat and it isn't MOVING! That's a luxury berth! | I'll take the rug. I've slept on coils of rope. And on duty.
 v.same: Same {thing} as mine! Did you loot yours, too? | Snap! That's a good omen, that is. Or a bad one. Drink?
 v.got: Got my own {thing}! I'd have had yours, but I like you.
-bx.mine: Who's been in the ship's stores?! I'll have the lot of you scrubbing decks! | That chest's private, love! It's got my COUNCIL excuses in it!
+bx.mine: Who's been in the ship's stores?! I'll have all of you scrubbing decks! | That chest's private, kiddo! It's got my COUNCIL excuses in it!
 sh.ad: That one's from the war. That one's from the wedding. That one's from the war AT the wedding. | Chock it, or it'll go over at the first big wave. ...Habit.
 sn.in: Shore party! ...Nobody? Then I'm in charge. | {other}? Your captain's aboard! Oh, well. I'll test the armchair.
-sn.out: I finished the biscuits. It was a kindness. They were getting lonely. | Off I go. If anybody asks, I was at Council. If the COUNCIL asks, I was here.
+sn.out: I finished the cookies. It was a kindness. They were getting lonely. | Off I go. If anybody asks, I was at Council. If the COUNCIL asks, I was here.
 gp.hello: {you}! Get in here! We've started without you, and we're losing! | Permission to come aboard GRANTED! Somebody pour!
 gp.tale: Nine ships. NINE. And I had a rowing boat, and a cold. | {you} jumped first. I'd only said "somebody should." Best crew I ever had.
 gp.gos: {who} asked me for advice! ME! I've sent flowers to their family. | Don't you breathe a word, but {who} cheats at cards. BADLY. It's adorable.
@@ -464,7 +464,7 @@ sn.in: (sniff sniff sniff. {other} was here. {other} had CHEESE here.) | (he's g
 sn.out: (he's left a sock. It wasn't his sock. It wasn't {other}'s, either.) | (he wipes his feet on the way out. He's always been a bit back to front.)
 gp.hello: (it's EVERYBODY! And now it's YOU! He doesn't know who to lick FIRST!) | (WOOF! He's saved you a place! It's him! Sit on him!)
 gp.tale: (he acts it out. He's you. Now he's the monster. Now he's a good boy. It's a very moving part.) | (AROOO, he says, and then, much quieter: aroo. It was that sort of adventure.)
-gp.gos: (he knows who's been in the biscuits. He looks at {who}. He looks away. He's no snitch.) | (he's put his paw over his nose. He KNOWS something about {who}.)
+gp.gos: (he knows who's been in the cookies. He looks at {who}. He looks away. He's no snitch.) | (he's put his paw over his nose. He KNOWS something about {who}.)
 @bones
 ac.snack: (gulp. He never chews. What are all those teeth FOR?) | (it was a fish. He knew its cousin.)
 ac.read: (he's bitten out the good bits, and he's keeping them) | (he's reading the picture of the seal. Slowly.)
@@ -512,7 +512,7 @@ gp.hello: "And who should come in, just then, but the hero of the whole thing!" 
 gp.tale: "'It was a dark and stormy night,' he began, and everybody groaned, and leaned in." | "He told the one about {you}. He told it slightly taller than it was."
 gp.gos: "It was said, though not by the narrator, that {who} had cried at the ending." | "{who} was hiding something. The narrator had read ahead."
 @kettle
-ac.snack: I'm eating a biscuit! It's going to be a SOGGY biscuit! I'm full of WATER! | One for me! And one for the floor! Oops!
+ac.snack: I'm eating a cookie! It's going to be a SOGGY cookie! I'm full of WATER! | One for me! And one for the floor! Oops!
 ac.read: I'm reading! I'm reading the BLUE bit! | This is the one with the bear! He's SAD! ...I need a minute.
 ac.tea: It's MY tea! I made it! Out of ME! | Do you want to hold my handle? You can hold my HANDLE!
 ac.fit: One! Slosh! Two! Slosh! Three! ...Has anyone got a cloth? | I'm getting STRONG! I'm going to be a CAULDRON!
@@ -530,7 +530,7 @@ v.got: I've got one! I've got one! I've got one! ...I've got one!
 bx.mine: That's my TREASURE box! There's a button in there! It's my BEST button! | You can put it in if you say the password! ...I forgot the password!
 sh.ad: That's a pebble, and that's a spoon, and that's a DIFFERENT pebble! | I put them in a row! Biggest to nicest!
 sn.in: Hello! It's ME! ...Hello? ...It's still me! | I'll be SO careful! I'm holding my own HANDS!
-sn.out: I left a biscuit on the pillow! It's a SURPRISE! | I dripped! Sorry! Bye!
+sn.out: I left a cookie on the pillow! It's a SURPRISE! | I dripped! Sorry! Bye!
 gp.hello: YAAAAY! It's {you}! Now we can play the game with FIVE! ...How many are we? | I SAVED you a seat! I sat in it, so it's WARM!
 gp.tale: Once upon a time, there was a kettle, and it was ME! The end! ...Do you want it again? | {you} let me hold the MAP! I held it the whole WAY! It was upside DOWN!
 gp.gos: I know a SECRET about {who}! I'm not allowed to say it's about the CAKE! | {who} let me have the last one! Don't TELL them I told you they're NICE!

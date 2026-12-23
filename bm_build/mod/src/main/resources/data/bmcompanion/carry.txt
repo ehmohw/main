@@ -47,10 +47,10 @@ y.up: Woo! High note! HIGH NOTE! | I'm your air guitar, neighbor!
 y.left: No worries, neighbor! I'll play you out! | That's all right! It's a good walking song, this one!
 @ava
 y.up: I'm not looking, I'm not looking... oh. Oh, it's lovely. | You're so strong, sweetheart. Don't swerve.
-y.left: Off you go, love, don't leave them waiting. I'll be along. | Don't be sorry! Be CAREFUL!
+y.left: Off you go, sweetie, don't leave them waiting. I'll be along. | Don't be sorry! Be CAREFUL!
 @pearlq
 y.up: The CROW'S NEST never went this high! HA! | Higher, girl! I can see my HOUSE! It's got a FLAG on it!
-y.left: Marooned! By my own CREW! I'm so PROUD! | Go on, love! A queen's got feet, whatever they tell you!
+y.left: Marooned! By my own CREW! I'm so PROUD! | Go on, hon! A queen's got feet, whatever they tell you!
 @bloo
 y.left: Too big. I know. Go on. | I'll run. I like running.
 @bender

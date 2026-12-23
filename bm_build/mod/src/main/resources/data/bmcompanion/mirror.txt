@@ -140,7 +140,7 @@ o.off: There. That's only me, then.
 @pearlq
 t.meet: Bloody - pardon me. Bloody - PARDON us! | Right. Which of us is captain? ...Both. Fine. You take the port side.
 t.re: Race you up the rigging! | I'd know that hat anywhere! I STOLE that hat!
-t.frame: That's me, stuck indoors. I've had NIGHTMARES like this. | She looks proper royal. I never look like that. It must be the not moving.
+t.frame: That's me, stuck indoors. I've had NIGHTMARES like this. | She looks downright royal. I never look like that. It must be the not moving.
 t.two: Two {other}s! That's a crew, near enough!
 o.new: {outfit}! Oh, I could start a WAR in this! Or stop one! Depends on the shoes!
 o.again: Lucky, this one. I've only been shot at in it twice.

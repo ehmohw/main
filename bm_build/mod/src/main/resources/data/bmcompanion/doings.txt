@@ -2,9 +2,9 @@
 # a: craft smelt anvil enchant trade brew farm (a ripe crop brought in)
 @emma
 a.craft: You made that! With your HANDS! Can I hold it? I'll be careful. I'll be MOSTLY careful. | I tried to make a shelf once. It's a ramp now. | Is there any left over? I like the leftover bits. I've got a jar.
-a.smelt: Ooh, warm hands! Budge up! | It goes in all grumpy and it comes out SHINY. I wish that worked on people. | You're supposed to wait till it's cool. ...I know that NOW.
+a.smelt: Ooh, warm hands! Scooch over! | It goes in all grumpy and it comes out SHINY. I wish that worked on people. | You're supposed to wait till it's cool. ...I know that NOW.
 a.anvil: Clang! Do another one! That's the best noise in the whole world! | See? It wasn't broken. It was only tired. | Did you give it a name? You HAVE to give it a name. It's been so brave.
-a.enchant: The letters are all wiggly! I can read some of it! It says... "soup"? | It's GLOWING! It didn't glow before! What did you SAY to it?! | Did that cost you anything? You look a bit pale. Sit down. Have a biscuit.
+a.enchant: The letters are all wiggly! I can read some of it! It says... "soup"? | It's GLOWING! It didn't glow before! What did you SAY to it?! | Did that cost you anything? You look a bit pale. Sit down. Have a cookie.
 a.trade: You said please AND thank you. I'm so proud of you. | He did the "hmm" noise! That means he likes you! | You gave him ALL those? For ONE of those? ...I'm not saying anything. My face is saying it.
 a.brew: Don't smell it! I smelled one! I was purple till TUESDAY! | It's bubbling the color of a frog. Is it meant to be the color of a frog?
 a.farm: Look at the SIZE of it! You grew that! Out of DIRT! | Can I do the next one? I like the bit where it goes pop.
@@ -130,20 +130,20 @@ a.brew: Glug, glug, fizz! Nobody move, I'm getting a bassline! | Careful how you
 a.farm: Food's ready! Somebody ring something! | You know what goes great with fresh corn? EVERYBODY.
 @ava
 a.craft: You've your tongue out, when you're concentrating. My girl does that. | It's beautifully made. Did you make one for yourself, for once? | There's love in the small bits, look. Where nobody'd see.
-a.smelt: Hold out your hands. There. You were frozen, and you never said. | Something about a fire makes people tell the truth. You needn't. I'm only saying that you could. | I'll mind it. You sit for a minute.
+a.smelt: Hold out your hands. There. You were frozen, and you never said. | Something about a fire makes people tell the truth. You don't have to. I'm only saying that you could. | I'll mind it. You sit for a minute.
 a.anvil: You could have thrown it out, and you didn't. That's the whole of a good heart, right there. | Not so near your thumb! ...I can't look. Is it still on? | There's always a line where it was broken. I think that it's the prettiest part.
-a.enchant: Oh, that's old magic. Did you thank it? One ought to thank it. | You look worn right through. Whatever you paid for that, go and eat something. | It lit up your whole face. I wish that I'd a painter here.
-a.trade: You asked after his children. Nobody told you to. I was ever so proud. | He's been up since four, that one. You can see it. I'm glad that you didn't argue the last penny. | You carried his basket to the cart for him, after. You thought nobody saw.
+a.enchant: Oh, that's old magic. Did you thank it? One ought to thank it. | You look worn right through. Whatever you paid for that, go and eat something. | It lit up your whole face. I wish I had a painter here.
+a.trade: You asked after his children. Nobody told you to. I was so proud. | He's been up since four, that one. You can see it. I'm glad that you didn't argue the last penny. | You carried his basket to the cart for him, after. You thought nobody saw.
 a.brew: Half of what's in those is honey, and the other half's somebody sitting with you while you drink it. | Do blow on it first.
 a.farm: Look at you, with dirt on your nose! No, leave it. It suits you. | There's a supper in that, and enough to take next door.
 @pearlq
-a.craft: That's shipshape! I'd trust my weight to that! Shall I? ...It HELD! | I built a raft out of a wardrobe, once. The wardrobe was better. | Bit of spit, bit of rope, bit of swearing. You missed out the swearing. It'll come loose.
+a.craft: That's shipshape! I'd trust my weight to that! Should I? ...It HELD! | I built a raft out of a wardrobe, once. The wardrobe was better. | Bit of spit, bit of rope, bit of swearing. You missed out the swearing. It'll come loose.
 a.smelt: Oh, that's bliss. My bones have been wet since I was nine. | Cannon foundry smelled like that. I got thrown out for touching. I'd touched EVERYTHING. | You keep it fed and I'll keep the drinks coming. That's how you run an engine room.
 a.anvil: Bloody - pardon me - what a RACKET! Do it again! | She's got some miles left in her. So've I. | You know what I like about you? You don't give up on a thing just because it's got a hole in it.
-a.enchant: What's it say? "Mending"? Ha! I could do with that tattooed on. | Ooh, it's prickling my hair! I LIKE it! | I'd a compass that glowed like that. It didn't point north. It pointed at trouble. Best compass I ever had.
-a.trade: You were ROBBED, love! ...No, hang on. Let me see it. Ooh. No. No, THEY were robbed. Walk. Walk FAST. | He bowed! To ME! I told him to get up, he'd put his back out. | I'd trade with that one again. He spat on his hand first. That's MANNERS, where I've been.
+a.enchant: What's it say? "Mending"? Ha! I could do with that tattooed on. | Ooh, it's prickling my hair! I LIKE it! | I had a compass that glowed like that. It didn't point north. It pointed at trouble. Best compass I ever had.
+a.trade: You were ROBBED, kiddo! ...No, hang on. Let me see it. Ooh. No. No, THEY were robbed. Walk. Walk FAST. | He bowed! To ME! I told him to get up, he'd put his back out. | I'd trade with that one again. He spat on his hand first. That's MANNERS, where I've been.
 a.brew: That's not rum. I've checked. Twice. | I had one of those off a one-eyed doctor. I could see in the dark for a week. So could HE.
-a.farm: Real veg! Out of the real GROUND! D'you know what I'd have given for a radish, off the Cape? | I'm rubbish at gardens. Everything stays where you put it.
+a.farm: Real veg! Out of the real GROUND! D'you know what I'd have given for a radish, off the Cape? | I'm terrible at gardens. Everything stays where you put it.
 @bloo
 a.craft: Small fingers. Clever. | I made a hole, once. It was a good hole. | It smells of tree. Thank the tree.
 a.smelt: Warm rock. Good. | Too close. My fur's curling. | Red like a sunset in a box. Hm.

@@ -4,8 +4,8 @@
 c.cold: B-b-brr! My TEETH are doing it on their own! | Is my nose still there? Can you check? | I'm f-fine. Princesses don't sh-shiver. This is a d-dance.
 c.hot: It's so hot, my hair's gone flat! It's never been FLAT! | I read that you can fry an egg on a rock in the desert. Have we got an egg? | Is it far to the shade? It LOOKS far to the shade.
 c.shore: It needs a moat! And a flag! And a library! It's a VERY small library! | I can hear home from here, if I hold my breath. | Look, a shell! And another one! I'm going to need your pockets.
-c.near: BOOKS! Hold on. Just one page. ...Just one chapter. | Ooh, I've not read this one! I've read the one it's ARGUING with! | They smell so good. Is it strange to sniff them? I'm going to sniff them.
-c.boot: My BOOT! Bender! That's my GOOD one! | Come back! I've only got the TWO!
+c.near: BOOKS! Hold on. Just one page. ...Just one chapter. | Ooh, I haven't read this one! I've read the one it's ARGUING with! | They smell so good. Is it strange to sniff them? I'm going to sniff them.
+c.boot: My BOOT! Bender! That's my GOOD one! | Come back! I only have TWO!
 @celi
 c.cold: Now THIS is weather. Breathe that in. | You're all shivering. I'm in short sleeves. I win. | See how blue it gets, right down in the ice? That's my favorite color. Don't make a thing of it.
 c.hot: I'm melting. Tell my spear I loved it. | Why would anyone LIVE here? On PURPOSE? | If one more person says "it's a dry heat", they're getting the pointy end.
@@ -94,16 +94,16 @@ c.near: Well, HELLO, gorgeous. What do you play? | This spot's got the best acou
 c.boot: That's my tappin' foot! I can't do the chorus with ONE! | Come back, neighbor! That boot's in the BAND!
 @ava
 c.cold: Come under my cloak. There's room. There's always room. | Your hands! Oh, give them here. | It was a colder dark than this, where I was. I don't mind a bit of honest snow.
-c.hot: Hat on, please. Don't argue. | Sit in the shade and I'll fan you. I've very little else to do with my hands. | You've gone quite pink across the nose. It's rather sweet. Drink something.
-c.shore: I came to my whole life by way of a beach. A dreadful one. I've loved them ever since. | Walk along with me a little. We needn't talk. | Somebody ought to skip a stone. I never could. You try.
+c.hot: Hat on, please. Don't argue. | Sit in the shade and I'll fan you. I've very little else to do with my hands. | You're all pink across the nose. It's kind of sweet. Drink something.
+c.shore: I came to my whole life by way of a beach. A terrible one. I've loved them ever since. | Walk along with me a little. We don't have to talk. | Somebody ought to skip a stone. I never could. You try.
 c.near: Now that's a kind thing to have by a door. | It makes it a home, doesn't it? One small thing, looked after. | I'd have had one of these in every window.
 c.boot: Oh, you bad, BAD, lovely dog. | He's only being friendly. He's being friendly at great SPEED.
 @pearlq
 c.cold: Bloody - pardon me. BRISK! | I was told there'd be sunshine. I was told that by me. | Up the rigging! Get the blood moving! ...There's no rigging. Run round that tree!
 c.hot: That's more LIKE it! Get some sun on these old bones! | Reminds me of the doldrums, only with something to stand on. | Somebody get me a cold drink and a terrible book.
 c.shore: Oh, THERE you are, you great blue brute. I've missed you. | I could swim to that point and back! I'm GOING to swim to that point and back! | Smell that! Tar, salt, and nobody asking me to sign anything!
-c.near: Good stout bit of work, that. I'd have that aboard. | You could tie a boat to it! ...We haven't a boat. You could tie SOMETHING to it. | I like a room with one of these in it. Means there's a way out.
-c.boot: Ha! He's a PIRATE! Good lad! ...No, but give it BACK! | You'll never outrun me, you furry little - LOOK at him go!
+c.near: Good stout bit of work, that. I'd have that aboard. | You could tie a boat to it! ...We don't have a boat. You could tie SOMETHING to it. | I like a room with one of these in it. Means there's a way out.
+c.boot: Ha! He's a PIRATE! Good boy! ...No, but give it BACK! | You'll never outrun me, you furry little - LOOK at him go!
 @bloo
 c.cold: Good. My fur's thick for a reason. | Lean on me. I'm warm all the way in. | Snow's quiet. I like quiet.
 c.hot: Too much fur. | (he's lying flat, with his tongue out, and one wing up for shade. There's room under it.) | Find me a river.

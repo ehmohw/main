@@ -64,13 +64,14 @@ public final class Life {
 		Scenes.Run scene;
 		int lastGesture, stage;
 		int gestureEnds;                           // (3.6e)
+		int exert;                                 // (jumping jacks, push-ups: till then, nothing smaller cuts in)
 		net.minecraft.world.entity.decoration.Cushion cushion;   // (the cushion its idle seat is on, or headed for)
 		BlockPos bedPos;                                         // (3.5p: the bed HEAD block it's headed to / sleeping on at night)
 		String seatKind = "";                                    // (3.5p: "cushion", "slab", "stair", or "ground" — so lines match!)
 		int lying;                                               // (3.5t: 0 up, 1 flat on its back, 2 curled or dozing where it sits - a state, not a gesture)
 		Vec3 laidAt; float laidYaw; int noSleepUntil;
-		String sat = ""; int satAt, satEnds;                     // (a sitting move of ShoePose's, and since when: Seat has its skirt follow it)   // [feet]
-		String later = ""; int laterFor;                         // (told to sit while it's still walking over: once it's there)   // [feet]
+		String sat = ""; int satAt, satEnds; float satYaw;                     // (a sitting move of SitPose's, and since when: Seat has its skirt follow it)   // [skirts]
+		String later = ""; int laterFor;                         // (told to sit while it's still walking over: once it's there)   // [skirts]
 		int sitSince = -1;                                       // (when it was told to sit: a cushion only for a sit that holds)
 		S(TamableAnimal f) { this.f = f; }
 	}
@@ -99,7 +100,10 @@ public final class Life {
 
 	/** The server stopping (Outlive, from StopMixin - Fabric's SERVER_STOPPING never fires on the 26.4 server): every life
 	 *  animation let go, the bonds saved. */
-	public static void stopping() { Barefoot.stopping(); Forms.stopping(); Blasts.stopping(); Handover.stopping(); Away.stopping(); Bits.stopping(); Heard.save(); Chatter.stopping(); Sights.stopping(); Hearts.stopping(); Travelling.stopping(); Pearlman.stopping(); Dangers.stopping(); Gear.stopping(); Perils.stopping(); Opinions.stopping(); Homecoming.stopping(); Doubles.stopping(); Wardrobe.stopping(); Doings.stopping(); Dress.stopping(); Outdoors.stopping(); Haunts.stopping(); Trance.stopping(); Chase.stopping(); Temper.stopping(); Modes.stopping(); Squabbles.stopping(); for (S st : STATES.values()) { drop(st); if (st.lying != 0) up(st); } HomeLife.stopping(server); Bonds.save(); }   // [feet]
+	public static void stopping() {
+		Barefoot.stopping();   // [feet]
+		Seat.stopping();   // [skirts]
+		Forms.stopping(); Blasts.stopping(); Handover.stopping(); Away.stopping(); Bits.stopping(); Heard.save(); Chatter.stopping(); Sights.stopping(); Hearts.stopping(); Travelling.stopping(); Pearlman.stopping(); Dangers.stopping(); Gear.stopping(); Perils.stopping(); Opinions.stopping(); Homecoming.stopping(); Doubles.stopping(); Wardrobe.stopping(); Doings.stopping(); Dress.stopping(); Outdoors.stopping(); Haunts.stopping(); Trance.stopping(); Chase.stopping(); Temper.stopping(); Modes.stopping(); Squabbles.stopping(); for (S st : STATES.values()) { drop(st); if (st.lying != 0) up(st); } HomeLife.stopping(server); Bonds.save(); }
 
 	public static void init() {
 		Barefoot.clicks();   // [feet]
@@ -137,6 +141,7 @@ public final class Life {
 		EmmaAxe.init();
 		GearCombos.init();
 		Barefoot.init();   // [feet]
+		ServerTickEvents.END_SERVER_TICK.register(sv -> { if (Roster.ready() && now % 20 == 13) try { Headroom.tick(); Outdoors.tide(sv); } catch (Exception x) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: headroom", x); } });
 	}
 
 	/** the client's half of the roster (bodies, bones, voices) */
@@ -228,7 +233,7 @@ public final class Life {
 			gesture(f, "stop", 0, -1);
 		}
 		st.flags = fl;
-		if (!st.later.isEmpty() && st.moveTo == null) { String g = st.later; st.later = ""; if (!st.act.isEmpty()) gesture(f, g, st.laterFor, -1); }   // [feet]
+		if (!st.later.isEmpty() && st.moveTo == null) { String g = st.later; st.later = ""; if (!st.act.isEmpty()) gesture(f, g, st.laterFor, -1); }   // [skirts]
 		if (f.getTarget() != null) { st.lookId = f.getTarget().getId(); st.lookUntil = now + 20; }
 		else if (st.lookUntil < now) st.lookId = -1;
 		if (!fight && st.act.isEmpty() && st.scene == null && st.moveTo == null && !busy(st) && (st.lookId < 0 || st.lookId == p.getId()) && f.getTarget() == null) faceUp(f, p);
@@ -271,6 +276,13 @@ public final class Life {
 			|| f.entityTags().contains("bm.lfh");
 	}
 
+	/** (body/FollowerAI) it isn't stuck: it's sat down with its legs out, or is where a moment of its own has it */
+	public static boolean settled(TamableAnimal f) {
+		S st = STATES.get(f);
+		if (st == null) return false;
+		if (Barefoot.posed(f)) return true;   // [feet]
+		return !st.sat.isEmpty() && now < st.satEnds || st.lying != 0 || st.moveTo == null && (st.act.equals("shore") || st.act.equals("haunt") || st.act.equals("dance"));
+	}
 	static boolean free(S st) { return st.act.isEmpty() && !st.f.entityTags().contains(Trance.TAG) && !busy(st) && st.f.getTarget() == null; }
 
 	/** stop what it's doing (its gesture too) */
@@ -278,12 +290,12 @@ public final class Life {
 		if (st.act.equals("fetch") || st.act.equals("playfetch")) drop(st);
 		if (st.scene != null) { Scenes.Run r = st.scene; st.scene = null; r.abort(st.r.key + " stopped (" + (st.act.isEmpty() ? "-" : st.act) + ")"); }
 		if (st.lying != 0) up(st);
-		boolean held = st.act.equals("seat") || st.act.equals("nap") || st.act.equals("bednap") || st.act.equals("dance") || st.act.equals("bed") || st.act.equals("sitwith") || st.act.equals("shore") || st.act.equals("haunt") || st.act.equals("shoes");   // [feet]
+		boolean held = st.act.equals("seat") || st.act.equals("nap") || st.act.equals("bednap") || st.act.equals("dance") || st.act.equals("bed") || st.act.equals("sitwith") || st.act.equals("shore") || st.act.equals("haunt") || st.act.equals("shoes");   // [feet] was: boolean held = st.act.equals("seat") || st.act.equals("nap") || st.act.equals("bednap") || st.act.equals("dance") || st.act.equals("bed") || st.act.equals("sitwith") || st.act.equals("shore") || st.act.equals("haunt");
 		if (st.cushion != null) {                       // (up off its cushion)
 			var cu = st.cushion; st.cushion = null;
 			if (st.stage >= 1 || st.f.getVehicle() == cu) { st.f.setOrderedToSit(false); st.f.setInSittingPose(false); Cushions.off(st.f); }   // (its sit was ours - even if the cushion's gone)
 		}
-		st.bedPos = null; st.seatKind = ""; st.later = "";   // [feet]
+		st.bedPos = null; st.seatKind = ""; st.later = "";   // [skirts]
 		if (st.act.equals("dance") && st.lying == 0) st.f.removeTag("bm.lfz");      // (3.6e: the pack's own fidgets are held off a dancer, as off a sleeper)
 		st.act = ""; st.actUntil = 0; st.fetching = null; st.moveTo = null; st.moveToE = null; st.arrived = false;
 		if (held) gesture(st.f, "stop", 0, -1);
@@ -301,10 +313,19 @@ public final class Life {
 		face(st.f, st.r, "asleep", 24000);                                       // (3.7f: eyes shut, not half shut)
 	}
 
+	private static void loosen(S st) {
+		st.exert = 0;
+		if (st.lying != 0 || st.act.equals("dance") || st.f.entityTags().contains(Trance.TAG)) return;
+		if (Barefoot.posed(st.f)) return;   // [feet]
+		st.f.removeTag("bm.lfz");
+	}
+	static final java.util.Set<String> WORKOUT = java.util.Set.of("jacks", "pushup"), SMALL = java.util.Set.of("nod", "shake", "tilt", "wave", "hop", "spin", "cheer", "laugh", "flinch", "point", "shrug", "stretch", "yawn", "scratch", "lookup", "headdown", "clap", "wiggle", "lean", "twirl", "scribble", "sniff", "shiver");
+
 	/** 3.7f (body/Glue, before a tick's movement is sent): a sleeper brushed against slid as much as a block off its bed, and stayed there. It stays where it lay down */
 	public static void holdSleepers() {
 		Barefoot.hold();   // [feet]
 		for (S st : STATES.values()) {
+			if (st.exert > 0 && now >= st.exert) loosen(st);
 			if (st.lying == 0 || st.laidAt == null || st.f.isRemoved() || st.f.isPassenger()) continue;
 			if (now % 20 == 0) face(st.f, st.r, "asleep", 24000);             // (their own "good night" opened their eyes again)
 			double x = st.f.getX() - st.laidAt.x, z = st.f.getZ() - st.laidAt.z, d = x * x + z * z;
@@ -316,9 +337,12 @@ public final class Life {
 	/** (body/Glue, once a body's parts are where the pack wants them) a sleeper lies the way it lay down: the pack goes on turning it to its owner, right across the bed */
 	public static void straighten(net.minecraft.server.level.ServerLevel l, TamableAnimal f, List<? extends Entity> parts) {
 		S st = STATES.get(f);
-		if (st == null || st.lying == 0) return;
+		if (st == null) return;
+		Float want = st.lying != 0 ? (Float) st.laidYaw : !st.sat.isEmpty() && now < st.satEnds ? (Float) st.satYaw : null;      // (nor does one who's sitting turn round on the spot, skirt and all, as you walk about)
+		if (Barefoot.facing(f) instanceof Float y) want = y;   // [feet]
+		if (want == null) return;
 		Float off = null;
-		for (Entity e : parts) if ("body".equals(Roster.role(st.r, e)) && !e.isRemoved()) { off = net.minecraft.util.Mth.wrapDegrees(st.laidYaw - e.getYRot()); break; }
+		for (Entity e : parts) if ("body".equals(Roster.role(st.r, e)) && !e.isRemoved()) { off = net.minecraft.util.Mth.wrapDegrees(want - e.getYRot()); break; }
 		if (off == null || Math.abs(off) < 0.5f) return;
 		double a = Math.toRadians(off), cos = Math.cos(a), sin = Math.sin(a), hx = f.getX(), hz = f.getZ();
 		for (Entity e : parts) {
@@ -397,8 +421,15 @@ public final class Life {
 	public static void gesture(Entity host, String g, int ticks, int other) {
 		if (host.level().getServer() == null) return;
 		if (host instanceof TamableAnimal sl && STATES.get(sl) instanceof S z && z.lying != 0 && !g.startsWith("hide:") && !g.startsWith("show:")) return;      // (asleep)
-		g = Seat.gesture(host, g, ticks);   // [feet]
-		if (g == null) return;   // [feet]
+		// (the owner: "A follower doing exercise seems to interrupt themselves with idle animations at times": a nod, a wave, a hop; and the pack's own fidgets, which the tag keeps off it)
+		if (host instanceof TamableAnimal w && STATES.get(w) instanceof S x) {
+			if (WORKOUT.contains(g)) { x.exert = now + ticks; w.addTag("bm.lfz"); }
+			else if (g.equals("stop")) x.exert = Math.min(x.exert, now);
+			else if (now < x.exert && !SitPose.is(g) && !g.startsWith("hide:") && !g.startsWith("show:")) { if (!SMALL.contains(g)) x.exert = now; else return; }
+		}
+		if (Seat.keeps(host, g)) return;   // [skirts]
+		g = Seat.gesture(host, g, ticks);   // [skirts]
+		if (g == null) return;   // [skirts]
 		CompoundTag t = new CompoundTag();
 		t.putString("screen", "lifeg");
 		t.putInt("a", host.getId()); t.putString("g", g); t.putInt("t", ticks); t.putInt("o", other);
@@ -406,7 +437,7 @@ public final class Life {
 			if (p.level() == host.level() && p.distanceTo(host) < NEAR && ServerPlayNetworking.canSend(p, BmPayload.ToClient.TYPE))
 				ServerPlayNetworking.send(p, new BmPayload.ToClient(t));
 		S st = host instanceof TamableAnimal ta ? STATES.get(ta) : null;
-		Seat.sent(st, g, ticks);   // [feet]
+		Seat.sent(st, g, ticks);   // [skirts]
 		if (st != null) {
 			st.lastGesture = now;
 			st.gestureEnds = g.startsWith("dance") && ticks > 600 ? 0 : now + Math.max(2, ticks) + 6;      // (3.6e: when it's over - a dance it broke into goes on then)
@@ -522,7 +553,8 @@ public final class Life {
 		@Override public boolean canUse() {
 			S st = STATES.get(f);
 			if (st == null || f.getTarget() != null || f.getOwner() == null || f.distanceToSqr(f.getOwner()) >= 16 * 16) return false;
-			if (st.act.equals("pose") && st.moveTo == null || Barefoot.posed(f)) return true;   // [feet]
+			if (st.act.equals("pose") && st.moveTo == null) return true;
+			if (Barefoot.posed(f)) return true;   // [feet]
 			if (st.lying != 0 || st.act.equals("seat") && st.stage >= 1 && st.moveTo == null) return true;
 			return st.scene != null && st.scene.gathered && !st.scene.done && st.moveTo == null;
 		}
@@ -554,9 +586,12 @@ public final class Life {
 				return;
 			}
 			double fx = f.getX() - st.moveTo.x, fz = f.getZ() - st.moveTo.z;
-			if (st.moveDist < 0.6 && fx * fx + fz * fz < 2.2 * 2.2 && Math.abs(f.getY() - st.moveTo.y) < 1.1) {   // (3.4f: a spot to stand on exactly -
+			if (st.moveDist < 0.6 && fx * fx + fz * fz < 2.2 * 2.2 && Math.abs(f.getY() - st.moveTo.y) < 1.1 && Headroom.way(f, st.moveTo)) {   // (3.4f: a spot to stand on exactly -
 				f.getNavigation().stop();                                                                          //  the last steps straight there; a
-				f.getMoveControl().setWantedPosition(st.moveTo.x, st.moveTo.y, st.moveTo.z, st.speed);             //  path calls the block "reached" a block early)
+				// (a spot it's to hold: gently, the last of the way, and still once it's there - it ran on past, and hopped up on the shelf)
+				double off = fx * fx + fz * fz;
+				if (st.moveDist == 0 && off < 0.15 * 0.15) { f.setDeltaMovement(0, f.getDeltaMovement().y, 0); f.getMoveControl().setWait(); return; }
+				f.getMoveControl().setWantedPosition(st.moveTo.x, st.moveTo.y, st.moveTo.z, st.moveDist == 0 && off < 0.8 ? 0.35 : st.speed);             //  path calls the block "reached" a block early)
 				return;
 			}
 			if (f.tickCount % 10 == 0 || f.getNavigation().isDone()) f.getNavigation().moveTo(st.moveTo.x, st.moveTo.y, st.moveTo.z, st.speed);

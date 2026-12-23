@@ -6,7 +6,7 @@
 # bc.off: a beacon that isn't lit    bc.on: one that is, whatever it's doing    bc.speed haste resist jump strength regen: and what it gives
 @emma
 hm.wake: Mmf... five more pages... | Wha? I'm up! I'm up! What did we miss?
-hm.back: You're HOME! You're home you're home you're HOME! | I saved you a biscuit! I saved you HALF a biscuit! | Did you bring me anything? You brought YOU! That counts!
+hm.back: You're HOME! You're home you're home you're HOME! | I saved you a cookie! I saved you HALF a cookie! | Did you bring me anything? You brought YOU! That counts!
 aw.1: Are you thinking? You've got your thinking face on. | Hello-o? Is this a staring contest? I'm VERY good at those. | You've been standing there for AGES. Is it a game? Can I play?
 aw.2: You're scaring me a bit now. Blink. Just once. | I'm going to count to a hundred. If you haven't moved, I'm getting Leo.
 aw.poke: Poke. ...Poke poke. | Boop! ...Nothing? Not even for a BOOP?
@@ -348,20 +348,20 @@ bc.jump: That's the HIGH note! We FOUND it!
 bc.strength: Turn it up! I just turned EVERYTHING up!
 bc.regen: Oh, that's a soft one. That's a lullaby, that is.
 @ava
-hm.wake: What is it, love? Bad dream? Come and sit by me. | Oh! Is somebody ill? No? Then budge up, and tell me about it.
+hm.wake: What is it, honey? Bad dream? Come and sit by me. | Oh! Is somebody sick? No? Then scooch over, and tell me about it.
 hm.back: There you are. I was only just looking out of the window. All right, I'd been looking for an hour. | Home safe. That's all I ever want. | Come in, come in, you're cold right through.
-aw.1: You're a long way off, aren't you? It's all right. I'll wait. | Penny for them, love. | Your tea's going cold, and so are you.
-aw.2: I waited a long time for somebody, once. I'm not doing it again. Come back, please. | Just squeeze my hand. You needn't say anything.
+aw.1: You're a long way off, aren't you? It's all right. I'll wait. | Penny for your thoughts, honey. | Your tea's going cold, and so are you.
+aw.2: I waited a long time for somebody, once. I'm not doing it again. Come back, please. | Just squeeze my hand. You don't have to say anything.
 aw.poke: *tucks your hair back* There. ...Still no? | Only checking your forehead. No fever. That's something.
 aw.food: Try and eat a little. Just the corner. | I've cut it into small pieces. I don't mind if you laugh.
-aw.back: Oh! There you are. Don't mind me, I've something in my eye. | You were ever so far away. Was it nice there?
-th.snow: Oh! Down the BACK! Oh, you're DREADFUL! | I'll have you know, I was very good at this, at eight.
+aw.back: Oh! There you are. Don't mind me, I've something in my eye. | You were so far away. Was it nice there?
+th.snow: Oh! Down the BACK! Oh, you're TERRIBLE! | I'll have you know, I was very good at this, at eight.
 th.egg: Not the good dress! | Well! I hope you feel better for that.
-th.ice: That could have somebody's EYE out! | Careful, love! That one's all edges!
+th.ice: That could have somebody's EYE out! | Careful, sweetheart! That one's all edges!
 go.web: Hold still, it's in your lashes. | Somebody lived here, and was very busy, and moved away. It's a bit sad.
 go.sand: Oh, you poor things. Hush now. We're only passing. | Don't tread so hard. I think they can feel it.
 bc.off: It's waiting for somebody. I know the look. | What a lot of steps, for a lamp that isn't lit.
-bc.on: You could find your way home by that, from ever so far.
+bc.on: You could find your way home by that, from so far.
 bc.speed: I haven't run like this since I was a girl!
 bc.haste: I've mended everything. I've mended things that weren't torn.
 bc.resist: Good. Now stand in it, and STAY in it.
@@ -369,14 +369,14 @@ bc.jump: Oh! Oh, my! Do that again!
 bc.strength: I'll carry the bags. No, I'll carry YOU.
 bc.regen: Sit here a while. Let it do its work. Let ME fuss.
 @pearlq
-hm.wake: Man overboard?! Where?! ...Oh. Hello, love. | That was a lovely calm sea I was on.
-hm.back: Home from sea! Give us a look at you! | Kick your boots off, love. You're ashore. | There's my sailor! What's the news from out there?
-aw.1: You've dropped anchor, love. | Lost at sea, and you're standing right in front of me! | Not a breath of wind in you. What is it?
+hm.wake: Man overboard?! Where?! ...Oh. Hello, hon. | That was a lovely calm sea I was on.
+hm.back: Home from sea! Give us a look at you! | Kick your boots off, hon. You're ashore. | There's my sailor! What's the news from out there?
+aw.1: You've dropped anchor, hon. | Lost at sea, and you're standing right in front of me! | Not a breath of wind in you. What is it?
 aw.2: I'm sending out a boat for you. It's me. I'm the boat. | Signal if you're in trouble. Any flag will do.
 aw.poke: Knock on the hull. *thump* Anybody below? | I'm poking you with an oar. A SMALL oar.
 aw.food: Chowder! It's got the lot in it! I didn't look! | Here's an orange. Eat it. That's an order. It's always scurvy.
 aw.back: Ship ahoy! She's under way! | There's my crew! I'd nearly marked you down as cargo!
-th.snow: Oh, it's a sea battle you want, is it? | Hit amidships! Cheeky!
+th.snow: Oh, it's a sea battle you want, is it? | Hit amidships! Rude! I LOVE it!
 th.egg: I've had worse thrown at me by gulls! And by worse, I mean gulls! | Egg on the captain! That's never washing out of the braid!
 th.ice: Iceberg! Dead ahead! ...Dead ON the head! | That's a cannonball with manners!
 go.web: I've been in bigger nets than this. As the CATCH. | Nobody's swabbed in here for YEARS!
@@ -459,7 +459,7 @@ hm.back: "And so our hero came home, to general applause from the furniture." | 
 aw.1: "Nothing happened," the narrator wrote, for the ninth page running. | "Our hero stood there. And stood there. The narrator sharpened his pencil." | "Was this symbolism? The narrator hoped that it was symbolism."
 aw.2: "The narrator put down his pen. He wasn't supposed to talk to {them}. 'Are you all right?' he said." | "It is the narrator's job to know what {they're} thinking. He didn't. It frightened him."
 aw.poke: "Here a small finger entered the story, and poked our hero in the arm." | "The narrator turned {them} over, to see if there was anything on the back."
-aw.food: "And lo! A biscuit appeared, exactly where a hero might see it." | "The narrator had been saving that jam tart for the ending. He held it out."
+aw.food: "And lo! A cookie appeared, exactly where a hero might see it." | "The narrator had been saving that jam tart for the ending. He held it out."
 aw.throw: "A ball of paper struck our hero lightly on the nose. History does not record who threw it." | "The narrator crumpled up chapter six, and put it to use."
 aw.back: "And then, just when all seemed lost, our hero MOVED!" | "The plot, with a creak, resumed."
 th.snow: "The narrator was hit by weather." | "It was a white page, thrown very hard."
@@ -481,7 +481,7 @@ hm.back: You're home! I'll put ME on! | I waited, and I waited, and I only cried
 aw.1: Hi. Hi! HI! Are you ignoring me? | Did your wind-up run down? Where's your KEY? | I'm being a statue TOO! Look! ...You're not looking.
 aw.2: Did I do something wrong? I'm sorry. I don't know what it was. I'm sorry anyway. | I'll be really, really quiet, and then you'll feel better, and then you'll move. ...Okay. Starting NOW.
 aw.poke: Boop! You're supposed to say boop BACK! | I'm knocking! Let me IN!
-aw.food: Have some TEA! It's in ME! | You can have my biscuit. It's got one bite in it. That's MY bite.
+aw.food: Have some TEA! It's in ME! | You can have my cookie. It's got one bite in it. That's MY bite.
 aw.throw: Sugar lump! ...Two lumps! ...How many do you TAKE?! | It's a teabag! SPLAT! Hee hee!
 aw.back: YAAAAY! You're ON again! | I fixed you! I was QUIET, and I FIXED you!
 th.snow: TSSSS! I made a CLOUD! | It's in my SPOUT! Brrrr! Hee hee!

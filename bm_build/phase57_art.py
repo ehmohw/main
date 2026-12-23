@@ -510,17 +510,8 @@ def models():
                _el((cx - 1.5, 20.6, -1.5), (cx + 1.5, 23.0, 1.5), 'ee_steel', pv), _el((cx - 1.2, 22.6, -1.2), (cx + 1.2, 23.6, 1.2), 'ee_magenta', pv),
                _el((cx - 1.6, 20.2, -1.6), (cx + 1.6, 20.7, 1.6), 'ee_steel_lt', pv)]
         if sx > 0:      # (2.49) her right fist grips the crescent axe: the shaft runs through the fist and forward, the crescent hangs
-            g = 13.7     # beneath its head (so it leads a downward chop); nothing passes through her arm
-            sh = lambda y0, y1, z0, z1, t, w=0.4: _el((cx - w, y0, z0), (cx + w, y1, z1), t, pv)   # (design -z is her front: it points forward in game)
-            els += [sh(g - 0.4, g + 0.4, -20.0, 4.0, 'ee_shaft'),
-                    sh(g - 0.6, g + 0.6, 4.0, 5.2, 'ee_steel', 0.6), sh(g - 0.25, g + 0.25, 5.2, 7.0, 'ee_steel_lt', 0.25),        # butt cap + spike
-                    sh(g - 0.55, g + 0.55, -12.6, -11.4, 'ee_steel_dk', 0.55),                                                  # collar
-                    sh(g - 0.8, g + 0.8, -9.2, -7.9, 'em2_pink', 0.7), sh(g - 0.9, g + 0.9, -8.9, -8.2, 'ee_magenta', 0.9),     # ribbon wrap
-                    sh(g - 0.3, g + 0.3, -23.2, -20.0, 'ee_steel_lt', 0.3),                                                    # spear tip
-                    # the crescent: widening downward from the shaft, a bright edge, horns curling at each end
-                    sh(g - 2.4, g - 0.4, -19.6, -14.8, 'ee_blade', 0.3), sh(g - 4.4, g - 2.4, -20.6, -13.8, 'ee_blade', 0.3),
-                    sh(g - 6.4, g - 4.4, -21.4, -13.0, 'ee_blade', 0.3), sh(g - 7.5, g - 6.4, -21.8, -12.6, 'ee_steel_lt', 0.22),
-                    sh(g - 7.5, g - 5.0, -22.8, -21.6, 'ee_steel_lt', 0.2), sh(g - 7.5, g - 5.0, -12.8, -11.6, 'ee_steel_lt', 0.2)]
+            import crescent_axe     # beneath its head (so it leads a downward chop); nothing passes through her arm. (The shape's in crescent_axe.py: yours is the same)
+            els += crescent_axe.hers(cx, _el, pv)
         else:           # her open left hand: a thumb out
             els += [_el((cx + 0.6, 13.4, -0.6), (cx + 1.5, 14.6, 0.2), 'ee_glove', pv)]
         return els

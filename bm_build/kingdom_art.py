@@ -71,7 +71,8 @@ def aegis_sprite():
 
 
 def crescent_sprite():
-    return ImageOps.mirror(_fit(REF('emma_axe.png'), 64))      # (3.5: handle at the lower left, blade up right, as every held tool is drawn)
+    import crescent_axe
+    return crescent_axe.icon(ImageOps.mirror(_fit(REF('emma_axe.png'), 64)))      # (handle at the lower left, the blade up and to the left of it, as vanilla's axes are)
 
 
 def insignia_sprite(size=64):
@@ -331,31 +332,5 @@ if __name__ == '__main__':
 #  up (+y, the head at the top), the crescent out to one side in the item's plane (x), the axe's thickness through it (z);
 #  her grip - the shaft where her fist closes on it - at the model's middle (8, 8, 8), which the hand holds
 def crescent_3d(R2):
-    import json
-    arm = json.load(open(R2.p('assets', 'bm', 'models', 'item', 'ee_armr.json')))
-    els = arm['elements']
-    fist = next(e for e in els if any(f['texture'] == '#ee_glove' for f in e['faces'].values()))
-    shaft = next(e for e in els if any(f['texture'] == '#ee_shaft' for f in e['faces'].values()))
-    gx = (shaft['from'][0] + shaft['to'][0]) / 2; gy = (shaft['from'][1] + shaft['to'][1]) / 2
-    gz = (fist['from'][2] + fist['to'][2]) / 2
-    # old -> new: x' = 8 + (y - gy), y' = 8 - (z - gz), z' = 8 + (x - gx); each face goes with its normal
-    FACE = {'up': 'east', 'down': 'west', 'north': 'up', 'south': 'down', 'east': 'south', 'west': 'north'}
-    out = []
-    for e in els[els.index(shaft):]:          # (the axe: from the shaft on, as phase57_art's arm() adds it - before it, her arm)
-        a, b = e['from'], e['to']
-        f = [8 + (a[1] - gy), 8 - (b[2] - gz), 8 + (a[0] - gx)]
-        t = [8 + (b[1] - gy), 8 - (a[2] - gz), 8 + (b[0] - gx)]
-        out.append({'from': [round(v, 3) for v in f], 'to': [round(v, 3) for v in t],
-                    'faces': {FACE[k]: v for k, v in e['faces'].items()}})
-    used = {f['texture'][1:] for e in out for f in e['faces'].values()}
-    tex = {k: v for k, v in arm['textures'].items() if k in used}
-    tex['particle'] = arm['textures'].get('ee_steel', next(iter(tex.values())))
-    return {'textures': tex, 'elements': out, 'display': {
-        # (held as she holds it: from the fist forward, the crescent hanging beneath the head)
-        'thirdperson_righthand': {'rotation': [0, -90, 0], 'translation': [0, 0, 0], 'scale': [0.8, 0.8, 0.8]},
-        'thirdperson_lefthand': {'rotation': [0, 90, 0], 'translation': [0, 0, 0], 'scale': [0.8, 0.8, 0.8]},
-        'firstperson_righthand': {'rotation': [0, -90, 10], 'translation': [2, 1, 0], 'scale': [0.6, 0.6, 0.6]},
-        'firstperson_lefthand': {'rotation': [0, 90, -10], 'translation': [2, 1, 0], 'scale': [0.6, 0.6, 0.6]},
-        'ground': {'rotation': [0, 0, 0], 'translation': [0, -2, 0], 'scale': [0.4, 0.4, 0.4]},
-        'fixed': {'rotation': [0, 0, -45], 'translation': [-1.6, -4.0, 0], 'scale': [0.5, 0.5, 0.5]},
-        'head': {'rotation': [0, 0, 0], 'translation': [0, 0, 0], 'scale': [0.6, 0.6, 0.6]}}}
+    import json, crescent_axe
+    return crescent_axe.item(json.load(open(R2.p('assets', 'bm', 'models', 'item', 'ee_armr.json')))['textures'])

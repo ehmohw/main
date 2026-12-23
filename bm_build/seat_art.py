@@ -1,4 +1,4 @@
-"""A SKIRT, SEATED. (The owner: "Ensure characters with longer skirts/gowns have their clothes adjust accordingly as they sit. Ava and Celi look a bit weird due to that".) A skirt was part of the body, stiff as a bell:
+"""[skirts] A SKIRT, SEATED. (The owner: "Ensure characters with longer skirts/gowns have their clothes adjust accordingly as they sit. Ava and Celi look a bit weird due to that".) A skirt was part of the body, stiff as a bell:
 sat down, it went through the floor, and leaning tipped it up behind. So each body with a skirt, in every color it comes in, gets four more items, and the mod changes one for the others while it's sitting (life/Seat):
     bm:waist_<body>           the body without its skirt
     bm:pool_<body>            the skirt round it on the ground: tiers spreading from the waist, further behind than in front. Its middle's the ground under the body
@@ -7,7 +7,8 @@ A body with no skirt (Emma in trousers) gets none, and is left as it is.
 apply(root) is run by gen_rp at the end of its build; on its own (python3 seat_art.py) it does the same to the pack already built, and says so in its stamp."""
 import copy, glob, json, math, os
 from rigkit import el
-from shoes_art import _plain
+
+def _plain(k): return k[:-2] if k.endswith('_g') else k                       # (Ava's ghost wears the same, in glass)
 
 TWINS = ('waist_', 'pool_', 'lapr_', 'lapl_')
 WAIST = {'em': 11.0, 'emkw': 11.0, 'ce': 13.0, 'av': 13.0, 'pq': 13.0, 'kb': 11.6}

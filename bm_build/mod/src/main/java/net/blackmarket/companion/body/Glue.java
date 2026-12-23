@@ -70,7 +70,7 @@ public final class Glue {
 		Places.run(level);
 		glue(level);
 		for (Bodies.Body b : Bodies.all()) if (b.host.level() == level && b.host instanceof net.minecraft.world.entity.TamableAnimal f) net.blackmarket.companion.life.Life.straighten(level, f, b.parts);
-		net.blackmarket.companion.life.Seat.place(level);   // [feet]
+		net.blackmarket.companion.life.Seat.place(level);   // [skirts]
 		net.blackmarket.companion.life.Barefoot.feet(level);   // [feet]
 		net.blackmarket.companion.life.ChaosGem.syncParts(level);
 		Honours.afterBones(level);

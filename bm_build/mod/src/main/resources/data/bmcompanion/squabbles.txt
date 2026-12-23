@@ -37,7 +37,7 @@ pearl: Leo didn't LIKE it! You like it! That's worth three!
 +pearl: The customer has SPOKEN!
 -emma: You're supposed to be on MY side!
 @emma+apo
-apo: One does not dunk a biscuit.
+apo: One does not dunk a cookie.
 emma: One absolutely DOES.
 apo: It becomes mud.
 emma: DELICIOUS mud.
@@ -109,13 +109,13 @@ kw: I was THERE. I was in the handle.
 -kw: You dropped me in the SEA. I think I've earned an opinion.
 @kw+emma
 kw: Everyone's only kind because they want something.
-emma: I gave a boy a biscuit yesterday. What did I want?
+emma: I gave a boy a cookie yesterday. What did I want?
 kw: To feel good about it.
-emma: Well, I DID, and he got a BISCUIT, so who LOST?
-+emma: Nobody! Nobody lost! Biscuits!
+emma: Well, I DID, and he got a COOKIE, so who LOST?
++emma: Nobody! Nobody lost! Cookies!
 -kw: ...I'll find the hole in that. Give me a century.
 +kw: At last. A realist.
--emma: You're not getting a biscuit. NEITHER of you is getting a biscuit.
+-emma: You're not getting a cookie. NEITHER of you is getting a cookie.
 @kw+pearl
 pearl: Sparky's a great name!
 kw: You said I could choose the NEXT one.

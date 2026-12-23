@@ -50,7 +50,7 @@ hb: growing barley in a pot | wheat_seeds=A Pinch of Barley Seed | wheat=A Handf
 hb.do: You don't grow it. You stand about, and it grows, and you take the credit. | Best soil I've ever had, and it's in a flowerpot.
 hb.done: {piece}. And not a lord in the land's getting a crumb of it. | That's {piece}. I'd have been hanged for that, once. Taxes.
 gm.play: I'll see that, and I'll raise you a turnip. | I never cheat. I just don't mention things.
-gm.win: That's how it's done. Pay up. In biscuits. | I'll take that pot. And I'll have the pot it came in.
+gm.win: That's how it's done. Pay up. In cookies. | I'll take that pot. And I'll have the pot it came in.
 so.over: I'll sleep here. I've had worse floors. I've had worse ROOFS. | It's a long road, and there's a fire here. I'm no fool.
 wl.hang: Hung up {what}. Never had a wall before. Seemed a waste, not using it. | That's {what}. First thing I ever hung that wasn't a coat.
 wl.look: {what}. I was there, and I wasn't even running. | I don't keep much. I kept {what}.
@@ -68,8 +68,8 @@ hb: designin' the perfect flyer | paper=A Flyer (First Draft) | map=A Flyer (Wit
 hb.do: Bigger letters! BIGGER! ...Now there's no room for the PRICE! | How many exclamation points is too many?! TRICK QUESTION!
 hb.done: Feast your EYES! {piece}! I'd buy it TWICE! | {piece}, boss! It's so good that I tried to sell it to MYSELF!
 gm.play: I'll trade ya two sevens for that ace! And a KAZOO! | House rules! It's MY house rules! They're HERE somewhere!
-gm.win: JACKPOT! Drinks are on... Dennis! | Winner winner! I'll take that in CASH! ...Biscuits! I'll take it in BISCUITS!
-so.over: I'm stayin' over! What's the nightly RATE?! ...FREE?! I'll take a WEEK! | I'm bookin' the FLOOR! Prime location! Close to the BISCUITS!
+gm.win: JACKPOT! Drinks are on... Dennis! | Winner winner! I'll take that in CASH! ...Cookies! I'll take it in COOKIES!
+so.over: I'm stayin' over! What's the nightly RATE?! ...FREE?! I'll take a WEEK! | I'm bookin' the FLOOR! Prime location! Close to the COOKIES!
 wl.hang: Put up {what}! NOT FOR SALE! ...I had to write that down, so I'd remember! | New item on DISPLAY! {what}! One of a kind! LOOK, don't touch!
 wl.look: See that? {what}! Fella offered me TEN for it! I threw him OUT! I was the fella! | {what}! You can't put a price on that! I TRIED!
 @tul
@@ -146,10 +146,10 @@ wl.hang: Hung {what} up, right next to the speakers. | That's {what}, up with th
 wl.look: {what}. Now that was a live show. | Every time I pass {what}, I get the same eight bars in my head.
 @ava
 hb: stitching a quilt | pink_dye=One Square of a Quilt | pink_wool=Half a Quilt | pink_carpet=A Quilt, With Everybody In It
-hb.do: That square's Emma's. It's got jam on it. I sewed round the jam. | It's only scraps, love. That's the whole idea of a quilt.
+hb.do: That square's Emma's. It's got jam on it. I sewed round the jam. | It's only scraps, sweetie. That's the whole idea of a quilt.
 hb.done: There! {piece}! Come and be underneath it. | That's {piece}. I'll let you find which bit's you.
-gm.play: I shouldn't tell you, love, but you've your cards the wrong way round. | Is it my go? I was just looking at everybody.
-gm.win: Oh! Did I? How funny. Biscuits all round, then. | I'm so sorry, everybody. I used to play with Emma. One learns to be ruthless.
+gm.play: I shouldn't tell you, sweetie, but you've got your cards the wrong way round. | Is it my go? I was just looking at everybody.
+gm.win: Oh! Did I? How funny. Cookies for everybody, then. | I'm so sorry, everybody. I used to play with Emma. One learns to be ruthless.
 so.over: I'll stop the night, if you'll have me. I've left them soup, and a note, and another note. | It's too dark for me to go rattling about. I'll curl up here, and be no bother.
 wl.hang: I've put up {what}. It wanted to be somewhere that I'd pass it. | That's {what}, by the window. I'll dust round it, and I'll have a little cry, and that'll be that.
 wl.look: That's {what}. I tell it to the kettle most mornings. | I was so worried, all through {what}. And so proud. It's usually both.
@@ -157,9 +157,9 @@ wl.look: That's {what}. I tell it to the kettle most mornings. | I was so worrie
 hb: drawing a map of nowhere | paper=A Coastline I Made Up | map=An Island I Made Up | filled_map=A Map of Nowhere, With a Bar
 hb.do: Here be monsters. Here be a VERY nice beach. Here be NO COUNCIL. | If I put a reef there, nobody can visit without ringing first.
 hb.done: Ha! {piece}! I'm Queen of that, as well! | {piece}! It's the only place I've ever ruled where nothing needs signing!
-gm.play: I'll raise you a frigate! ...Fine, a biscuit! | Did you know that I once lost a harbor at this? I got it back. DOUBLE or NOTHING!
+gm.play: I'll raise you a frigate! ...Fine, a cookie! | Did you know that I once lost a harbor at this? I got it back. DOUBLE or NOTHING!
 gm.win: And THAT'S why nobody plays the navy! HAH! | I rule the waves! I rule the TABLE! Somebody write that down!
-so.over: I'm staying! If anybody asks, I'm on a diplomatic mission! In my SOCKS! | The palace is miles off, and it's FULL of people who want things. Budge up!
+so.over: I'm staying! If anybody asks, I'm on a diplomatic mission! In my SOCKS! | The palace is miles off, and it's FULL of people who want things. Scooch over!
 wl.hang: {what}, on the wall, where a portrait of some admiral ought to be! | I've had {what} hung. I told the Council that it was a naval chart.
 wl.look: Look at {what}! No treaty ever gave me a face like THAT! | {what}. If they ever make me sit for a statue, I want it to be of that.
 @bloo
@@ -239,7 +239,7 @@ hb: LEARNING TO KNIT | iron_bars=TWO NEEDLES, BENT | gray_wool=A KNOT. A VERY GO
 hb.do: THE NEEDLES ARE VERY SMALL. I AM VERY CALM. | I DROPPED A STITCH. IT WENT THROUGH THE FLOOR.
 hb.done: I MADE {piece}. ME. WITH THESE. | BEHOLD {piece}. I USED TO SAY "BEHOLD" ABOUT WORSE THINGS.
 gm.play: I HAVE A SEVEN. IS IT A SECRET. ...OH. | I WILL PLACE THIS CARD. GENTLY. ...I WILL REPLACE THE TABLE.
-gm.win: I HAVE WON, AND NOBODY IS HURT. I DID NOT KNOW THAT YOU COULD DO BOTH. | I WIN. I WILL NOT RULE ANYTHING BECAUSE OF IT. I WILL HAVE A BISCUIT.
+gm.win: I HAVE WON, AND NOBODY IS HURT. I DID NOT KNOW THAT YOU COULD DO BOTH. | I WIN. I WILL NOT RULE ANYTHING BECAUSE OF IT. I WILL HAVE A COOKIE.
 so.over: I AM ASKED TO STAY. I. I WILL STAY VERY STILL ALL NIGHT, SO THAT THEY ASK AGAIN. | IT IS DARK OUTSIDE. I AM TOLD THAT IS A REASON TO STAY. I DID NOT TELL THEM WHO I AM.
 wl.hang: I HAVE HUNG {what}. THE WALL IS SMALL, SO I CHOSE THE BEST ONE. | I ASKED THE WALL IF IT WOULD HOLD {what}. IT IS HOLDING IT. GOOD WALL.
 wl.look: {what}. I WAS ON THE GOOD SIDE. I CHECKED. | I STAND BEFORE {what}. PEOPLE USED TO STAND BEFORE ME. THIS IS BETTER.

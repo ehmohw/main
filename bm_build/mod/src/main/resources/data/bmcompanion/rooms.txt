@@ -10,9 +10,9 @@ r.light: I got to the good chapter, and then I couldn't SEE the good chapter. | 
 r.open: There's a bit missing! It's the bit that's meant to be a WALL! | A sheep walked through. I didn't mind. The sheep minded.
 r.fav: You know what'd be amazing in here? {thing}. I'm not hinting. I'm telling. | I drew a plan! It's got {thing} in it! I put arrows!
 r.decor: It needs something cheerful on that wall! I'm cheerful, but I can't stand there all DAY! | It echoes a bit. Hello! ...hello. See?
-r.visit: Oh, {other}, it's LOVELY in here! Where do you keep the biscuits? | Is that where you SLEEP, {other}? Can I try it? I've already tried it.
+r.visit: Oh, {other}, it's LOVELY in here! Where do you keep the cookies? | Is that where you SLEEP, {other}? Can I try it? I've already tried it.
 r.host: {other}! You came! Sit anywhere! Not there! ANYWHERE else! | Want the tour? This is the room! That's the tour!
-r.steal: Um. That's my {item}. Were you... borrowing it? | I saw that. I'm not cross. I'm only doing the face. | Are you putting my {item} somewhere SAFER? Say yes.
+r.steal: Um. That's my {item}. Were you... borrowing it? | I saw that. I'm not mad. I'm only doing the face. | Are you putting my {item} somewhere SAFER? Say yes.
 r.back: You brought it back! I knew you would! I only cried a BIT!
 @celi
 r.move: Four walls and a door I can slam? Sold. | Finally. Somewhere to throw spears where nobody says "careful".
@@ -233,22 +233,22 @@ r.bed: I'd like somewhere to turn the covers back. | A bed makes it a room, and 
 r.light: I'd light the way for you, if I'd something to light. | A dark window's a sad thing to come home to.
 r.open: The night comes right in and stands there. | Somebody'll catch cold. Not me. Somebody.
 r.fav: Do you know what I'd love? {thing}. No, it's silly. ...I would, though. | It wants {thing}. I can see just where.
-r.decor: It's a bit like a room that's waiting for somebody. | A few flowers, that's all. Or a dreadful painting. I love a dreadful painting.
+r.decor: It's a bit like a room that's waiting for somebody. | A few flowers, that's all. Or a terrible painting. I love a terrible painting.
 r.visit: You've made this so nice, {other}. Have you eaten? | I'll just sit with you a minute, {other}. You go on with what you're doing.
 r.host: {other}! Come in out of that draught! | There's always a chair for you, {other}. I mean it.
-r.steal: You could have asked, love. I'd have wrapped it. | It isn't the {item}. It's that you didn't say. | Oh. ...No, no. I'm sure that you needed it.
+r.steal: You could have asked, sweetie. I'd have wrapped it. | It isn't the {item}. It's that you didn't say. | Oh. ...No, no. I'm sure that you needed it.
 r.back: I never doubted you. Well. I did for a minute. Come here.
 @pearlq
 r.move: My own cabin! With my own rotten little DOOR! I could KISS it! | No council! No petitions! Nobody knocking with a SCROLL! You can knock.
 r.home: Ahoy! Shut the door, quick, before a duke gets in! | I've got my feet up, and I'm not putting them down for ANYBODY! ...Hello! | You're the only one who comes in here without wanting a signature.
-r.better: Oh, that's got some SWAGGER to it! | You've an eye, love! I'd have you fit out a flagship!
+r.better: Oh, that's got some SWAGGER to it! | You've got an eye, hon! I'd have you fit out a flagship!
 r.top: They gave me a palace, and I climbed out of its windows. I'd climb INTO this. | That's it. That's the whole voyage. I've LANDED.
 r.bed: I'm in a hammock made of my own cloak! | I'm too old for floors! I'm not OLD! I'm too old for FLOORS!
 r.light: I've cracked my shin on something, and I've used up all my good words! | Give us a lantern! I can't read my chart! It's a menu! I can't read my MENU!
 r.open: There's no wall! They can see me being LAZY! | It's bracing! It's TOO bracing!
 r.fav: What it needs is {thing}! I'd steal it, but I'm told that I'm respectable. | {thing}! In THAT corner! Trust a sailor!
 r.decor: It looks like a cell for somebody very polite. | Where's the TAT? A cabin needs TAT!
-r.visit: Nice berth, {other}! Which way's the fire exit? Force of habit. | Budge up, {other}, I'm hiding from a treaty.
+r.visit: Nice berth, {other}! Which way's the fire exit? Force of habit. | Scooch over, {other}, I'm hiding from a treaty.
 r.host: {other}! In! IN! Were you followed? | Drink, {other}? It's juice. It's DISAPPOINTINGLY juice.
 r.steal: Oi! I know a pirate when I see one! I see one in the MIRROR! Give it BACK! | My {item}! I stole that fair and SQUARE! | Bold! I'm almost proud! I'm also FURIOUS!
 r.back: Ha! Honor among thieves. Good.
@@ -445,7 +445,7 @@ r.open: One side's exposed to vacuum. To weather. To WEATHER. I panicked slightl
 r.fav: I've made a list of what I want. It has one entry. {thing}. I'm very proud of the list. | I saw {thing}, once, and I thought: "that's for me." Is it?
 r.decor: It's very efficient. I've come to dislike "efficient". | On the ship, every wall was the same. This wall's the same as those. Could it NOT be?
 r.visit: May I come in, {other}? You could say no! ...You didn't! | You've put your things where YOU like them, {other}. I'm taking notes.
-r.host: {other}! A guest! I've read about guests! | Would you care for a biscuit, {other}? There are TWO kinds. You may have an OPINION.
+r.host: {other}! A guest! I've read about guests! | Would you care for a cookie, {other}? There are TWO kinds. You may have an OPINION.
 r.steal: I had seven possessions. There are now six. | We used to take things, and call it "collection". I know what it's called now. | That was my {item}. MINE. I'd only just learned the word.
 r.back: You returned it. Voluntarily. I'm going to think about that for days.
 # 3.6q: new (you put in something it loves: {thing}) love / scare (a painting: {painting}) frame (it'd like somewhere to hang things) stand (its {piece} goes on the armor stand)
@@ -453,7 +453,7 @@ r.back: You returned it. Voluntarily. I'm going to think about that for days.
 r.new: You got me {thing}! You REMEMBERED! I'm going to look at it ALL DAY! | {thing}! In MY room! Everybody come and SEE!
 r.love: I make up stories about {painting}. Today it's got a dragon in it. | Goodnight, {painting}. I say that every night. It's only polite.
 r.scare: Could {painting} go somewhere else? It watches me read. | I turned {painting} round, but then the BACK was looking at me.
-r.frame: If there was an empty frame, I could put up my biscuit! It's a very IMPORTANT biscuit! | I've got something to show off, and nowhere to show it! It's AGONY!
+r.frame: If there was an empty frame, I could put up my cookie! It's a very IMPORTANT cookie! | I've got something to show off, and nowhere to show it! It's AGONY!
 r.stand: My {piece}'s got a stand! It looks like somebody invisible came to stay!
 @celi
 r.new: You got {thing}? For here? ...Shut up. I'm not smiling. | Okay, {thing} makes the whole room. Don't move it. EVER.
@@ -548,14 +548,14 @@ r.stand: Ladies and gentlemen, on the stand: my {piece}!
 @ava
 r.new: You found me {thing}. Oh, you do listen, don't you? | {thing}! I'll have to keep finding reasons to walk past it.
 r.love: I look at {painting}, and I feel that somebody's just about to come in. | I've grown so fond of {painting}. It's like a window on a nice day.
-r.scare: I've put a tea towel over {painting}. Just at night, love. | I'm sure that {painting}'s very clever. I'd sooner it was clever in the hall.
-r.frame: I don't suppose there's a frame going spare? I've a loaf that I want to keep for ever. | A wall's for people's things. I've a flower that I'd like up.
+r.scare: I've put a dish towel over {painting}. Just at night, honey. | I'm sure that {painting}'s very clever. I'd sooner it was clever in the hall.
+r.frame: I don't suppose there's a frame to spare? I've got a loaf I want to keep forever. | A wall's for people's things. I've got a flower I'd like to hang up.
 r.stand: I've hung my {piece} up on the stand. It looks as though it's off to do the beans.
 @pearlq
 r.new: {thing}! Where'd you nab it? BOUGHT it? With MONEY? How exotic! | Ha! {thing}! You'll make a captain's cabin of this yet!
 r.love: {painting}! THAT'S what I see when I shut my eyes in council! | I'd trade two treaties for {painting}. I've only got two treaties.
 r.scare: {painting} looks like every man who ever told me to sit up straight. | I threw a dagger at {painting}. Then I threw another one, to be sure.
-r.frame: Nail us up a frame! I've a doubloon with a STORY! | What's a cabin without a bit of stolen treasure on the wall? HONEST treasure! Honest!
+r.frame: Nail us up a frame! I've got a doubloon with a STORY! | What's a cabin without a bit of stolen treasure on the wall? HONEST treasure! Honest!
 r.stand: There's my {piece}, on the stand! It's got more bearing than half my navy!
 @bloo
 r.new: You brought {thing}. Hrn. My tail's going. | {thing}. The den smells right now.
@@ -636,7 +636,7 @@ r.frame: Could there be a frame? I've kept something. I'd like people to ask me 
 r.stand: My {piece}'s on the stand! It's got its arms open! It looks pleased to see me!
 # 3.6r: dread (at home, on a Dread Night) chat (at home with you in the room). here (out with you, and you've come by its room)
 @emma
-r.dread: Shut the door, quick! Are you hurt? Is everything still ON you? | I'm not scared. I'm holding this pillow because it's COLD. You be careful out there! | You don't have to go back out! We've got biscuits! We could just LIVE here!
+r.dread: Shut the door, quick! Are you hurt? Is everything still ON you? | I'm not scared. I'm holding this pillow because it's COLD. You be careful out there! | You don't have to go back out! We've got cookies! We could just LIVE here!
 r.chat: If you had a room in a book, which book would it be? I've got a list. It's four pages. | I tried to walk from here to the door without touching the floor. The floor won. | Stay a bit! I'll read you the good part. They're ALL the good part!
 o.here: That's MINE! That's my room! Everybody look, that's where I LIVE! | Ooh, can we go in? Just for a second! I want to say hello to my pillow!
 @celi
@@ -702,7 +702,7 @@ o.here: Hey! That's my place! I'm my own NEIGHBOR! | Let me just holler hello in
 @ava
 r.dread: Come here. Let me look at you. All right. All right. You're in one piece. | I've bolted it. There's cocoa. You're not to be brave until morning. | I know that you'll go. I only want you to go carefully. Look back at the window. I'll be in it.
 r.chat: Just sit. You don't have to tell me anything. You can, though. | I've dropped a stitch, and I've decided that it's a feature. | It's nicer in here with two. Even the lamp thinks so.
-o.here: There's my window! I left the lamp in it. See how far you can see it? | Shall we look in? I only want to see that it's all still there.
+o.here: There's my window! I left the lamp in it. See how far you can see it? | Should we peek in? I only want to see that it's all still there.
 @pearlq
 r.dread: Boarded up! Nobody in or out! Except you! In! IN! | I've faced down a fleet, and I'm not ashamed to say I've put the wardrobe against the door. | If you're set on going out there, I can't stop you. I can YELL at you. COME BACK IN ONE PIECE!
 r.chat: What's the gossip? Is there a duke in it? I hope that he fell in something! | I've been lying down for an hour, professionally. | Teach you a card trick? Pick a card. That's the wrong card. Have another go.
@@ -829,7 +829,7 @@ v.envy: Oh, neighbor, {thing}? That's the solo I've been waiting for! And it's i
 v.dislike: Everything in here's in tune, {other}! {thing}'s... jazz. | I could learn to love {thing}. I'm learning. It's slow.
 v.reply: Come on over any time! It plays better with two! | Not everybody's song, neighbor! That's all right!
 @ava
-v.envy: Oh, {other}, look at {thing}. I've wanted one of those for ever such a long time. I'm so glad that it's you who's got it. | I'll have to stop coming here. I go home and look at where I haven't got {thing}.
+v.envy: Oh, {other}, look at {thing}. I've wanted one of those for such a long time. I'm so glad that it's you who's got it. | I'll have to stop coming here. I go home and look at where I haven't got {thing}.
 v.dislike: It's lovely, {other}. {thing}'s very... there, isn't it? | I expect that {thing} grows on you. Like ivy.
 v.reply: You come and share it. That's what it's for. | Do you not? Oh, I'm fond of it. It looked as though nobody else would be.
 @pearlq

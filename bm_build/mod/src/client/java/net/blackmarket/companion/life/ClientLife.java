@@ -87,7 +87,7 @@ public final class ClientLife {
 				String g = t.getStringOr("g", "");
 				if (g.startsWith("hide:")) { s.hide.put(g.substring(5), now(0) + Math.max(20, t.getIntOr("t", 0))); return true; }
 				if (g.startsWith("show:")) { if (g.equals("show:*")) s.hide.remove("*"); s.hide.remove(g.substring(5)); return true; }
-				if (g.equals("stop") && s.g.startsWith("shoes/")) { s.gTicks = Math.min(s.gTicks, (int) (now(0) - s.gAt) + 9); return true; }      // (up off the ground, not there one moment and standing the next)   // [feet]
+				if (g.equals("stop") && SitPose.is(s.g)) { s.gTicks = Math.min(s.gTicks, (int) (now(0) - s.gAt) + net.blackmarket.companion.life.SitPose.UP); return true; }      // (up off the ground, not there one moment and standing the next)   // [skirts]
 				if ((s.flags & LYING) != 0) return true;                                    // (asleep: nothing moves it but waking)
 				s.g = g; s.gTicks = t.getIntOr("t", 0); s.gOther = t.getIntOr("o", -1); s.gAt = now(0);
 				if (s.g.equals("stop")) s.g = "";
@@ -153,10 +153,23 @@ public final class ClientLife {
 
 	public static void clear() { BODIES.clear(); PART.clear(); STATES.clear(); Bubbles.clear(); }
 
-	/** game time, in ticks with the fraction */
+	private static double smooth = Double.NaN; private static float rawWas; private static long nanos;
+	/**
+	 * game time, in ticks with the fraction, running evenly. The owner: "there's a bit of flashing and jitteriness": the server puts the client's clock right once a second, and with a busy server that's three or four ticks at a go, so every
+	 * move there is jumped with it. This one goes by real time, and is only leaned on to agree. (pt 0: asked from a tick, not a frame: as of the last frame)
+	 */
 	static float now(float pt) {
 		var mc = Minecraft.getInstance();
-		return mc.level == null ? 0 : (mc.level.getGameTime() % 100000L) + pt;
+		if (mc.level == null) { smooth = Double.NaN; return 0; }
+		float raw = (mc.level.getGameTime() % 100000L) + pt;
+		if (Double.isNaN(smooth)) { smooth = rawWas = raw; nanos = System.nanoTime(); return raw; }
+		if (pt == 0 || raw == rawWas) return Math.abs(raw - smooth) > 12 ? raw : (float) smooth;
+		long at = System.nanoTime();
+		double gone = Math.min(4, (at - nanos) / 1e6 / Math.max(1, mc.level.tickRateManager().millisecondsPerTick()));
+		nanos = at; rawWas = raw;
+		double off = raw - (smooth + gone);
+		smooth = Math.abs(off) > 12 ? raw : smooth + gone * (1 + Math.max(-0.35, Math.min(0.35, off * 0.06)));
+		return (float) smooth;
 	}
 
 	static Who who(Body b) { return b == null ? null : ROSTER.get(b.key); }

@@ -1,0 +1,162 @@
+# You, in a follower's own bed, in its room (life/RoomDays.bed). @follower, then key: a line | another
+# bd.day: you've tried it in the daytime    bd.eve: you've got into it of an evening    bd.late: in the small hours    bd.woke: you woke it up, and THEN took its bed
+@emma
+bd.day: It's not even DARK! You can't go to bed, you'll miss the rest of today! | You can sit on it! No BOUNCING! ...Okay, one bounce.
+bd.eve: That's MY bed! ...You can have it. But the rabbit stays, he was there first. | We could go top-to-tail! Like sardines! But with pillows!
+bd.late: Did you have a bad dream? You can have my side. It's the good side. | Shhh. I'll be guard. I'm a very good guar... *yawn*
+bd.woke: You woke me UP! And now you're in my WARM PATCH! That's STEALING! | I was IN that! I was in the best BIT!
+@celi
+bd.day: It's the middle of the day. Get up. | Boots. Off. The blanket.
+bd.eve: Oh, sure. Make yourself at home. In my home. In my BED. | Fine. But if you drool, I'm burning the pillow.
+bd.late: ...You look awful. Fine. Sleep. I'll take the floor, I like the floor. | One night. And I was never nice about it.
+bd.woke: You got me up, so that YOU could lie down. Wow. | I'm going to remember this when you want something shot.
+@leo
+bd.day: Tired already? Sleep, then. | It's early. But all right.
+bd.eve: Take it. I've slept on worse. | It's yours. I'll have the chair.
+bd.late: You should've come in sooner. Sleep. | Rest. I'll watch the door.
+bd.woke: You could have asked. I'd have moved. | ...That was warm.
+@cecil
+bd.day: Wait, wait! Check under the pillow first! I leave WANDS in there! | A nap?! In the DAY?! That's genius! That's the best spell there is!
+bd.eve: Oh! Sure! If the bed starts to float, that's normal! Lean LEFT! | You can have it! It only turned into a boat that ONE time!
+bd.late: Can't sleep either, huh? Me neither! I ate a mushroom! | Shhh! The mattress is asleep! I'm serious! I enchanted it by ACCIDENT!
+bd.woke: Did I get up? Did I get THROWN OUT? Did I turn MYSELF into a couch?! | Kid! I was having a dream where I was GOOD at this!
+@kw
+bd.day: In broad daylight. You must be so tired of holding yourself up. | Lie there, if you like. I'll be the thing that you don't look at.
+bd.eve: My bed. You are either very brave, or you've stopped asking yourself which. | Do get comfortable. I left you a dream in it.
+bd.late: Nobody lies down in my bed at this hour because they're happy. | Hush. I'll not tell anybody what you say in your sleep.
+bd.woke: You turned me out of it, to have it yourself. I'm almost proud. | You wanted what was mine. There. Doesn't that feel like something?
+@demo
+bd.day: Abed at this hour? I've known kings lazier. I've known them briefly. | Get up. There's daylight, and I don't trust it to last.
+bd.eve: That's my bed, and there's a knife under it. Mind which side you drop your arm. | Take it, then. I sleep better with a wall at my back.
+bd.late: You come creeping in here at this hour, and it's only for a BED? | Lie down before you fall down. I never said so.
+bd.woke: I have killed people for less. I was not even tired, then. | You woke me, and you robbed me. In that order. The nerve!
+@apo
+bd.day: One does not recline before noon. One certainly does not recline in MINE. | I have only just had that made. By me. It was exhausting.
+bd.eve: I see. And where, precisely, is one expected to coil? | You may borrow it. The left pillow is not to be spoken to.
+bd.late: At this hour, I find that I have no pride left. Move over. | I was awake in any case. I was up to "R." For "regret." And now for "roommate."
+bd.woke: You woke me. You evicted me. I should like it noted that I was NEARLY happy. | Centuries of dark sorcery, and I am undone by somebody who wanted a lie-down.
+@pearl
+bd.day: Test it OUT! Bounce on it! Ten percent off, if ya get up in the next minute! | That's the FLOOR MODEL, pal!
+bd.eve: One night, one emerald! ...Aw, for you? HALF an emerald! | Comfy, right?! Ya can't GET that kinda lump anymore!
+bd.late: We got a late check-in! Welcome to the Hotel Pearlman! | Breakfast's at eight! It's whatever's in my pocket!
+bd.woke: Did you just REPO me?! Outta my own BED?! | I got kicked outta my own INVENTORY!
+@tul
+bd.day: Turnin' in while the sun's up? Ye've a captain's heart! | That's a bunk for a dead man! Ye'll find it a mite cold!
+bd.eve: Ye're flyin' yer colors on MY bunk, are ye? Bold! I like it! | Mind the sand in it! It's older than ye are!
+bd.late: Graveyard watch, is it? I've stood it for two hundred years. Sleep. I've got the wheel. | Shhh now. If ye hear the sea, that's only me hummin'.
+bd.woke: MUTINY! In me own BUNK! | Ye turfed out a DEAD man! There's supposed to be a curse for that!
+@omega
+bd.day: It is noon, and you have chosen a dead thing's bed. We should talk about it. | You will find it unslept in. I only ever lie there and count.
+bd.eve: Use it. It has been waiting for somebody who needs one. | Forgive the cold. I leave it wherever I have been.
+bd.late: This is the hour that I know best. It is kinder with somebody breathing in it. | Sleep. I will be the only thing in the dark, and I am fond of you.
+bd.woke: You have raised me, and then taken my resting place. Necromancers have had better manners. | I was at peace. It was very brief. Please, enjoy it.
+@fishy
+bd.day: Ooh! Is it nap time? I nap in the DAY! I nap in the NIGHT! I'm a FISH! | Careful! It might be damp! I've been IN it!
+bd.eve: You can have it! I've got a whole TANK! Mind the puddle! | I say! A guest! Shall I bubble you a lullaby?
+bd.late: Shhh! We're both floating! You're doing yours lying down! | Couldn't you sleep? Try going round in a circle! It works for ME!
+bd.woke: I was drifting! I was DRIFTING! And now I'm just WET! | Oh! Swapsies? You didn't SAY swapsies!
+@dennis
+bd.day: There's WORK to do! That bed's not on the clock! | Ye're lyin' on me blueprints! Lift yer bum!
+bd.eve: I built that bed MESELF! It'll hold ye! It'd hold a HORSE! | Go on, then. But if ye find a biscuit in there, it's MINE.
+bd.late: Still up?! Ye daft thing! Get under there! | Night shift, eh? I'll keep the hammerin' down. ...To a tap.
+bd.woke: I was JUST off! Ye've nicked me shift AND me bed! | Up ye get, Dennis! Out ye go, Dennis! What a country!
+@pistachio
+bd.day: A daytime lie-down, {sir}! Very wise! I'll draw the curtains. I'll draw them again, properly! | Oh! You've beaten me to the hospital corners!
+bd.eve: My bed? Oh, but it's only a small one! Let me warm it! Let me iron it! | You're most welcome to it. I polish things at night, in any case.
+bd.late: Oh, you poor thing. I'll fetch warm milk. I'll fetch it quietly. *CLANG* ...Quite quietly. | You should have rung, {sir}! I'd have carried you!
+bd.woke: Of course, {sir}. I was only asleep in it. I'll do that in the cupboard. | Have I overslept? Have I been REPLACED?!
+@ashur
+bd.day: Are we having a SLEEPOVER?! It's DAYTIME! That's even BETTER! | I pre-warmed it! Is it too hot? Is it ON FIRE?!
+bd.eve: Can I tell you a story? It's got a volcano! It's ALL volcano! | You're in my bed! Hee! Scoot! No? Okay! I'll be the lamp!
+bd.late: I'm not scared of the dark. The dark's scared of ME. Do you want me to glow? | Shhh. I'm being a tiny fire. For you.
+bd.woke: Heyyy! I was DREAMING! I was BIG in it! | You stole my spot! It was toasty! I TOASTED it!
+@chef
+bd.day: NOBODY sleeps before LUNCH! | You lie down like a DUMPLING! In the DAY! Shall I add SAUCE?!
+bd.eve: You have eaten?! You do not sleep in Chef's bed with an EMPTY STOMACH! | Fine! REST! Like DOUGH! In the morning, you will be BIGGER!
+bd.late: You are up for a midnight SNACK! No? You are up for a midnight BED?! It is not on the MENU! | Shhh. The bread is rising. You also. Slowly.
+bd.woke: You take Chef out, and you put YOURSELF in?! I am not an OVEN! | I was dreaming of a perfect egg! It was SO CLOSE!
+@neighbor
+bd.day: Afternoon nap? Smooth. I'll put something slow on for you. | Now that's a daytime classic, neighbor. The old lie-down.
+bd.eve: Looks like somebody's requested my bed. Goes out to you. | Make yourself comfy. I do my best work off the record anyway.
+bd.late: And for anybody still awake out there, this one's quiet. | It's just you, me and the crickets now. Rest easy, neighbor.
+bd.woke: Whoa. You lifted the needle, and then you swiped the turntable. | That was a rough transition, neighbor. We'll work on it.
+@ava
+bd.day: Are you feeling sick, sweetheart? Let me feel your forehead. | A little rest never hurt anybody. I'll shut the curtains.
+bd.eve: Of course you may. Let me find you the good blanket. | You've taken the queen's bed, you know. Very sassy. I approve.
+bd.late: Oh, honey. It's so late. In you get. I'll sit with you until you're off. | Whatever it is, it'll be smaller in the morning. It nearly always is.
+bd.woke: Up I get, and in you go! I see. I raised one just like you. | I just got it warm, too. No, no. Stay there, sweetie. It suits you.
+@pearlq
+bd.day: Playing hooky! At THIS hour! I taught you NOTHING, and you learned it PERFECTLY! | If the Council asks, that's ME in there! Snore like a QUEEN!
+bd.eve: Permission to board my bunk! Granted! ...You were already IN it! | Mind the lump! That's treasure! Or it's Tuesday's sandwich!
+bd.late: Can't sleep? Me neither! Should we STEAL something? ...No? Next time! | The small hours! Best time for smuggling! And for a cuddle!
+bd.woke: Marooned! Out of my OWN BED! I'll have you walk the RUG! | I've been deposed before, but never in my NIGHTGOWN!
+@bloo
+bd.day: Day bed. Yes. You understand things. | Big bed. Room for you. Room for lunch.
+bd.eve: You're in the dip. It's my dip. ...It's a good dip. | Hrn. Small thing. Big bed. Stay.
+bd.late: Late. Cold. Get in properly. | I don't mind. I'll be the wall.
+bd.woke: ...You moved ME. Nobody moves me. How. | Hrn. Bed was full. Bed was full of ME.
+@bender
+bd.day: (is it bedtime?! It's BEDTIME! It's the MIDDLE OF THE DAY AND IT'S BEDTIME!) | (he's got up there too. He's brought a stick. It's wet.)
+bd.eve: (that's his bed. It's YOUR bed. Everything's yours. Can he be on your legs?) | (he's circled you three times, and now he's a hat)
+bd.late: (he's put his chin on you. It's very quiet. Thump. Thump.) | (he's heard a noise. He's heard a leaf. It's fine. He's told the leaf.)
+bd.woke: (you got him up! To give him the FLOOR! He LOVES the floor!) | (he was in there. He'd only just finished digging it. ...He's not cross. He can't find where he keeps it.)
+@bones
+bd.day: (he taps the clock with a fin. He taps it again.) | (he's drawn a little sign: "RESERVED (shark)")
+bd.eve: (he's tucked you in up to the chin, and he's tucked the flower in beside you) | (he goes round and round the bed, very slowly. It's meant to be soothing. It isn't.)
+bd.late: (a fin goes past the end of the bed. It goes back the other way. He's on guard.) | (duuun-dun... he's only looking for his slipper)
+bd.woke: (he's floating exactly where he was, but higher, and offended) | (snap. That was a very small snap. He wants you to know that he COULD.)
+@capshun
+bd.day: "The hero lay down at noon. The plot, politely, waited." | "It was not a dramatic bed. He'd hoped that nobody would look closely."
+bd.eve: "That night, the narrator slept in a chair. It was better for the story." | "And so the hero took the bed, and the narrator took notes."
+bd.late: "It was the hour when nothing happens. The narrator found that he liked it." | "'Go to sleep,' he said, 'or I'll have to describe the ceiling.'"
+bd.woke: "First they took his dream. Then they took his pillow. It was a tragedy in two acts." | "The narrator, now upright, reconsidered who the villain was."
+@kettle
+bd.day: NAP TIME! I'm not tired! YOU'RE tired! Hee hee! | You're in my bed and it's DAY! That's BACKWARDS! Do it AGAIN!
+bd.eve: You're too BIG! Your feet come out! I can see your TOES! | Can I get in too? I'll be warm! I'm ALWAYS warm!
+bd.late: Did you hear a monster? I heard a monster. It might've been my tummy. | Shhh! We're being SO quiet! ...toot.
+bd.woke: Hey! I was a sleepy kettle! Now I'm a FLOOR kettle! | No fair! You have to say PLEASE before you wake somebody up and take their bed!
+@henry
+bd.day: (that's his sunbeam. It's on his bed. You're on his sunbeam.) | (he looks at you. He looks at the bed. He's adding it up.)
+bd.eve: (he's sitting on your chest. It was his bed first, and it's his bed now.) | (you may have the edge. He's shown you the edge.)
+bd.late: (he's walked across your face to look out of the window. There's nothing out there. He's walked back.) | (3 in the morning. He's remembered something. He's off. He's back. It's your fault.)
+bd.woke: (you've woken him, and you've MOVED him. There's a word for you. It's a cat word.) | (he's washing the exact place where you touched him)
+@nia
+bd.day: (POUNCE! Your feet moved! Under the blanket! They're MICE!) | (she's in the pillowcase. How long has she been in the pillowcase?)
+bd.eve: (she's curled up in the crook of your knees. That's that. You can't move now.) | (purr. purr. purr. It's coming from under the covers.)
+bd.late: (she's sat by your head, watching you breathe. She's helping.) | (a very small mew. She only wanted to know if you were awake. You are now.)
+bd.woke: (mrrp?! She was THERE! And now YOU'RE there! She's checking under you, for herself.) | (she's got back in. She's got back in ON you.)
+@lightbringer
+bd.day: Lying down, with all this light about? Ah. You've had a long one. Go on, I'll dim it. | I'll hold the day back for you a little. Nobody will mind. I am the day.
+bd.eve: By all means. I only lie there and wait for morning, as you might wait for a friend. | Shall I leave a light on? It's no trouble. It's only me.
+bd.late: It's a long way from either end of the night, this. Sleep. I'll come and get you. | Nobody should be up this late alone. I'd know. I'm usually alone at the other end of it.
+bd.woke: You raised the sun, and then you went to bed. I believe that's the wrong way about. | I came up early for you, and you're lying down! I'm trying not to take it personally.
+@sovereign
+bd.day: IT IS DAY. THAT IS THE NIGHT FURNITURE. EXPLAIN. | YOU FIT ENTIRELY ON IT. SHOW-OFF.
+bd.eve: THAT IS MY THRONE FOR LYING DOWN. ...YOU MAY LIE DOWN. | YOU HAVE CONQUERED MY BED. I DID NOT PUT UP A FIGHT. I LIKE YOU.
+bd.late: THIS WAS THE HOUR WHEN I USED TO DO TERRIBLE THINGS. NOW I FETCH BLANKETS. HERE. | SLEEP. IF ANYTHING COMES, I WILL BE LOUD AT IT.
+bd.woke: YOU ROUSED THE SOVEREIGN. YOU TOOK HIS PILLOW. YOU ARE VERY SMALL AND VERY BRAVE. | I WAS WARM. I HAD ONLY JUST LEARNED WARM.
+@glitch
+bd.day: "3RR0R: B3D 1S N0T AV41L4BL3 1N TH1S C0L0R 0F SKY." | "D4YT1M3 SL33P? CH34T C0D3 D3T3CT3D."
+bd.eve: "PL4Y3R 2 H4S T4K3N TH3 B3D. PL4Y3R 1 W1LL N0W CL1P 1NT0 TH3 FL00R." | "S4V3 P01NT 0CCUP13D. 1T'S 0K. 1 L1K3 PL4Y3R 2."
+bd.late: "C0ND1T10N: V3RY T1R3D. PL34S3 1NS3RT P1LL0W." | "SHHH... L0W V0LUM3 M0D3. shhh."
+bd.woke: "F0RC3 QU1T?! 1N MY 0WN B3D?!" | "Y0U R3B00T3D M3 T0 ST34L MY SL0T. RUD3. ...N1C3 M0V3."
+@gdoodle
+bd.day: (she's honked the sun. She's honked you. One of you is in the wrong place.) | (that's where she keeps her feathers. Some of them are still on her.)
+bd.eve: (she's settled herself down on top of you, all the way round. You're an egg now.) | (one honk, for goodnight. One more, because the first one was so good.)
+bd.late: (honk? ...honk. That was a whisper.) | (she's asleep on one leg, beside you. Now she's asleep on you.)
+bd.woke: (HISSSS. She's going to bite the blanket. She's bitten the blanket. She feels better.) | (she's standing exactly where you'll put your feet down in the morning. She can wait.)
+@gem
+bd.day: (sun) ^o^ ... (bed) ?_? | >_> (it's drawn an arrow. It points at the door, and at the sun)
+bd.eve: ^_^ (it's drawn a pair of slippers by the bed, next to yours) | :3 (a tiny "Zz," with a tinier crown on it)
+bd.late: -_- (it's turned its glow down, for you) | (moon) (you) ^^ (it's drawn a fence round you both, with sheep going over it)
+bd.woke: >:o !! (it's drawn itself, on the floor, with a little rain cloud) | ;_; ... :P
+@keeper
+bd.day: Forty winks, dear? Have fifty. I'll not count. | Mind, there's a needle in that somewhere. I've been meaning to find it.
+bd.eve: You've got my bed, and you've got my quilt. That's the one that I made while I thought about you. | In you get. I do my best knots when it's quiet.
+bd.late: You're frayed right down to the end, aren't you? Sleep, dear. I'll catch the loose bits. | I hear every thread at this hour. Yours has only just stopped tugging. There.
+bd.woke: Well! I've been picked out, and wound up somewhere else! | You've pulled me out of it like a bad stitch! Go on, then. I'd have done it for less.
+@vexis
+bd.day: This bed is on a night schedule. ...I made a schedule. I will amend it. | You are horizontal at midday. Are you damaged? I can call somebody. I can be somebody.
+bd.eve: You have occupied my quarters without a shot. I would have surrendered, had you asked. | Take it. On the ship I slept standing up. I still know how.
+bd.late: You are up past the third watch. I am, as well. I had hoped that it wasn't only me. | Sleep. I will count the stars. None of them are ours to fight, now.
+bd.woke: You woke the officer, and took the bunk. In the fleet, that is called a promotion. | I was asleep. I was GOOD at it, finally.

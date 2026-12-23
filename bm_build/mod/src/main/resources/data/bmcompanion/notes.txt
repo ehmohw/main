@@ -2,10 +2,10 @@
 @emma
 n.open: Dear {you}, I am writing this with my GOOD pen. I hope that you're well. I'm well! That's all the news. | Dear {you}! If you're reading this, you found my note! If you're not reading this, never mind!
 n.thanks: Thank you for {thing}!!! (I used three of those, and I meant all three.) | P.S. {thing}!!! P.P.S. {thing} AGAIN!!!
-n.wish: I'm not asking for {thing}. I'm only writing down the words "{thing}" and leaving them where you'll see them. | Things I'd like: world peace. More pudding. {thing}. (Not in that order.)
-n.egg: SECRET: the loose floorboard isn't loose. I just like saying that it is. | I tried to write a book of my own. It's called "The Girl Who Wrote a Book". It stops there. | Page two hundred and eleven. You know the one. No? Go and read it. I'll wait. | I've hidden a biscuit in this room. I've also forgotten where. Let's both look!
+n.wish: I'm not asking for {thing}. I'm only writing down the words "{thing}" and leaving them where you'll see them. | Things I'd like: world peace. More dessert. {thing}. (Not in that order.)
+n.egg: SECRET: the loose floorboard isn't loose. I just like saying that it is. | I tried to write a book of my own. It's called "The Girl Who Wrote a Book". It stops there. | Page two hundred and eleven. You know the one. No? Go and read it. I'll wait. | I've hidden a cookie in this room. I've also forgotten where. Let's both look!
 o.room: I left a book open at home! I hope that it isn't reading on without me! | I miss my room! I don't miss it MORE than you! I miss it ALSO! | Do you think my room gets lonely? I told the lamp to keep an eye on it.
-o.thanks: I never said a proper thank you for {thing}! THANK YOU! That was it! That was the proper one! | I told everybody about {thing}! EVERYBODY! I told a SHEEP!
+o.thanks: I never said a real thank you for {thing}! THANK YOU! That was it! That was the real one! | I told everybody about {thing}! EVERYBODY! I told a SHEEP!
 o.want: You know what'd look nice in my room? {thing}. I'm only thinking out loud. LOUDLY. | If we happened to find {thing}, on the way, I know a very good home for it!
 r.treat: I put {thing} in the chest for you! It's a surprise! ...Oh. | Look in the chest! There's {thing}! I didn't eat ANY of it!
 @celi
@@ -21,7 +21,7 @@ r.treat: I had spare {thing}. It's in the chest. Take it before I change my mind
 n.open: {you}. All quiet here. | Day watch. Nothing to report.
 n.thanks: Thank you for {thing}. | {thing}. Noted. Grateful.
 n.wish: If there's {thing} going, I'd use it. | Short one thing. {thing}.
-n.egg: Emma wrote on this page. It says "BOO". | Counted the floorboards. Forty-one. | Rain. Good for sleeping. Didn't sleep. | Somebody's biscuit is under the stand.
+n.egg: Emma wrote on this page. It says "BOO". | Counted the floorboards. Forty-one. | Rain. Good for sleeping. Didn't sleep. | Somebody's cookie is under the stand.
 o.room: I left the lamp trimmed. | It's quiet, back there. I like it. | I sleep, in that room.
 o.thanks: That was kind. {thing}, I mean. | I think of {thing}. It's a good thing.
 o.want: I could use {thing}. Back there. | One thing for the room: {thing}.
@@ -146,19 +146,19 @@ r.treat: There's a little welcome basket in the chest! It's {thing}! There's no 
 @ava
 n.open: Dear {you}, there's tea in the pot, if you're quick, and a chair, if you're not. | My dear {you}. Nothing's wrong. I only wanted to write to somebody.
 n.thanks: Thank you for {thing}. I shall be boring people about it for weeks. | I found {thing} when I came in, and I had to put my bag down.
-n.wish: I saw a room in a picture, once, with {thing} in it, and I've never quite got over it. | You're not to go to any trouble. {thing}. But you're not to go to any trouble.
+n.wish: I saw a room in a picture, once, with {thing} in it, and I've never really gotten over it. | You're not to go to any trouble. {thing}. But you're not to go to any trouble.
 n.egg: Good things today: 1. Rain on the glass. 2. You. 3. The end of the loaf. | I've made a clay dog. Everybody says "what a lovely cow". | If you can't sleep, nor can I. Come down, and we'll have cocoa. | Somebody's left a very small boot in my flowerpot. I've planted it.
 o.room: I left the window open a crack, so the room can breathe. | It's lovely to have a chair that's got used to me. | I think about that little room, and my shoulders come down.
 o.thanks: I meant to say about {thing}. It makes me smile when I'm not even looking at it. | You gave me {thing}, and you'd gone before I could make a fuss. So, I'm making it now.
 o.want: I did think that {thing} would be cozy in there. Only if we pass one. | Don't tell anyone, but I've been saving a spot for {thing}.
-r.treat: I've put {thing} in the chest for you, love. Don't go without. | There's {thing} in the chest. You looked as though you could do with it.
+r.treat: I've put {thing} in the chest for you, honey. Don't go without. | There's {thing} in the chest. You looked as though you could do with it.
 @pearlq
 n.open: AHOY, {you}! By order of the Queen: read this, then eat it! | Captain's log! That's ME! I'm the captain! This is the LOG!
 n.thanks: {thing}! I've pardoned three pirates to celebrate! They were all me! | For {thing}, you're hereby knighted. Kneel. Get up. Lovely. That's done.
 n.wish: By royal decree, I want {thing}! It's not a real decree. I've run out of the good wax. | Plunder wanted: {thing}! No questions asked! I'd LIKE to be asked some! They're good stories!
 n.egg: If the Council calls: I've died. If they call again: I've died WORSE. | X marks the spot. I've drawn it on the ceiling. Best of luck. | How to look as if you're reading a treaty: hold this up, and say "hmm". | I've scratched a tally on the bedpost. It's meetings I've got out of.
 o.room: I climbed out of my own window last night, for old times' sake. Then I climbed back in! | If a duke's hiding in my room, he's had it! | I've anchored worse ships in better weather, but I've never had a better BUNK!
-o.thanks: Did I ever thank you for {thing}? Not properly! I was too busy GLOATING! | {thing}! It's the best haul I ever had without anybody shouting!
+o.thanks: Did I ever thank you for {thing}? Not really! I was too busy GLOATING! | {thing}! It's the best haul I ever had without anybody shouting!
 o.want: Eyes peeled for {thing}, crew! That's an ORDER! It's a small one! | I'd trade a small island for {thing}. I've got a small island. It's mostly gulls.
 r.treat: There's {thing} in the chest! Your cut! Fair shares! | I hid {thing} in the chest for you! Don't make me draw you a map!
 @bloo

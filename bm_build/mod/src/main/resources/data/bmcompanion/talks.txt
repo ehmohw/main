@@ -42,10 +42,10 @@ omega: It was a very good horse.
 nia: (Nia pats a moth across three graves, and stops at the fourth)
 henry: (Henry sits down beside her. They both look at nothing, for quite a while.)
 @grave ava+emma
-emma: Mum? Is it strange for you, being here?
+emma: Mom? Is it strange for you, being here?
 ava: A little. I keep wanting to tidy.
 emma: Can we just... not let go of hands till we're out?
-ava: We needn't let go then, either.
+ava: We don't have to let go then, either.
 @old pistachio+omega
 pistachio: I'd put a runner down the middle, sire. Red.
 omega: We had red.
@@ -316,9 +316,9 @@ emma: Fender Bender! Dog defender! Defender of the realm!
 bender: (he's on his back with his legs folded in four places, and he's defending nothing)
 emma: Bendy Boo, you're a DISGRACE. I love you. You're a disgrace.
 @any emma+pearlq
-pearlq: You stand just like your mother when you're about to do something daft.
+pearlq: You stand just like your mother when you're about to do something crazy.
 emma: What did SHE do when she stood like that?
-pearlq: Something daft! And then it worked, blast her.
+pearlq: Something crazy! And then it worked, blast her.
 @any apo+ashur
 ashur: You're blocking my sun.
 apo: I was giving you shade. ...I'll move.
@@ -444,7 +444,7 @@ emma: That's not a real answer.
 cecil: That's what the book said.
 @any cecil+pistachio
 pistachio: I found your other glove, sir. It was in the biscuit tin.
-cecil: I was wondering where I'd put the biscuits.
+cecil: I was wondering where I'd put the cookies.
 pistachio: In the glove, sir.
 @any leo+celi
 celi: You took the outside of the path again.
@@ -456,7 +456,7 @@ capshun: "He was a man of few words."
 leo: Yes.
 capshun: "One of them was 'yes'."
 @any leo+pearlq
-pearlq: At ease, love. It's Tuesday.
+pearlq: At ease, kid. It's Tuesday.
 leo: Tuesdays are when it happens.
 pearlq: ...What happens on Tuesdays?
 leo: Nothing. So far.
@@ -588,7 +588,7 @@ ava: It did. And I'd light the lamp again tonight.
 kw: WHY?
 ava: Sit with me and see.
 @any pearlq+kw
-pearlq: You wipe your feet before you come in my kingdom, love.
+pearlq: You wipe your feet before you come in my kingdom, kid.
 kw: I hollowed out a whole country.
 pearlq: Then you'll have muddy feet, won't you?
 @any ashur+kw
@@ -693,12 +693,12 @@ celi: ...Respect.
 @any pearl+ava
 ava: Emma speaks of you often.
 pearl: All good, I hope?
-ava: She says you're a dreadful swindler and that she misses you when you're gone.
+ava: She says you're a terrible swindler and that she misses you when you're gone.
 pearl: That's the nicest thing anybody's ever- hang on, I got somethin' in my eye. It's a price tag.
 @any pearl+pearlq
 pearlq: Did you sell my guard a "sea-proof" candle?
 pearl: Did it get wet?
-pearlq: It's the SEA, love.
+pearlq: It's the SEA, kiddo.
 pearl: So he got his money's worth outta findin' out.
 @any pearl+omega
 pearl: King, right? How's business?
@@ -885,7 +885,7 @@ vexis: ...We mapped nine hundred worlds, and nobody put that on a chart.
 @any vexis+pearlq
 pearlq: They took my crew off me, when I came home. "For their own good."
 vexis: Whose good was it?
-pearlq: Not theirs, love. Not theirs.
+pearlq: Not theirs, hon. Not theirs.
 vexis: I have said "for their own good" more than anybody alive. I'm never going to say it again.
 @any vexis+fishy
 fishy: And is it quite comfortable, being only the one of you?
@@ -894,7 +894,7 @@ fishy: I find that a small castle helps. And some gravel.
 @any vexis+ava
 ava: Do you miss them?
 vexis: They were never company. They were only... never not there.
-ava: That's a sort of lonely too, love. It's the worst sort.
+ava: That's a sort of lonely too, honey. It's the worst sort.
 vexis: I didn't know there was a word for it. I thought it was the ship.
 @any vexis+pistachio
 pistachio: I was all on my own in the house for a hundred years.

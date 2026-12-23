@@ -50,9 +50,9 @@ village: I like to see the lamps come on, one by one.
 snow: You're not wearing a scarf. I notice these things.
 p.market: I was told never to come to places like this. It's half the reason I like it. | Someone's mother is worried about every person in this street.
 p.ship: They took those creatures from somebody. Somewhere a gate's been left open, and someone's still calling. | So many hands, and not one of them held.
-p.grave: I was in one of these a while. You mustn't be sad. It was only quiet. | I'll just say good evening to the little ones.
+p.grave: I was in one of these a while. Don't be sad. It was only quiet. | I'll just say good evening to the little ones.
 p.old: I know how a house sounds when it's been left. It listens for the door. | We hung lanterns at every window. So nobody would ever be lost in the fog again.
-p.dungeon: I'm not the one who should be afraid in here. | Mind your head, love. And your heart. In that order.
+p.dungeon: I'm not the one who should be afraid in here. | Watch your head, sweetie. And your heart. In that order.
 p.dread: I know what this wants. It wanted my husband's crown. It won't have so much as a button of yours. | Come away from the wall, dear one.
 p.deep: The deep and I have an understanding. Stay in my light. | I've been to the very bottom, and I came back up. So will you.
 p.nether: Oh, drink something, please. For my sake. | No sea, no sky. I don't think much of it.
@@ -70,18 +70,18 @@ high: I feel I could light every beacon on the coast! | Oh, I'm silly with happi
 fr: {other}, come here, you've got a button undone. | You've grown, {other}. I don't mean taller. | Tell me something good that happened today, {other}. Anything.
 re: Bless you. | That's my heart, that is. | Hush, you'll have me crying.
 food: honey_bottle ; bread cookie cake cooked_cod sweet_berries ; beef porkchop mutton rotten_flesh spider_eye
-hint: When Emma was poorly I'd give her a spoon of honey. And one for me. And one more for me. | Something golden and slow. In a jar. I'd forgive a great deal for that.
+hint: When Emma was sick I'd give her a spoon of honey. And one for me. And one more for me. | Something golden and slow. In a jar. I'd forgive a great deal for that.
 picky: One bite, {other}. For me. ...No? Then we'll find you something you do like.
 yuck: Goodness, {other}. It's still... looking at you.
 disc: They remembered the lullaby. I used to hum that part. {you}, I used to HUM that part.
 biome: ocean beach river
 wish: bring:lantern ~ Light a lantern together ~ I lit a lamp every evening, for ships. Would you bring me a lantern? I'd like to light one, once, for you. ~ Any lantern, dear one. ~ There. Now, wherever you are, that one's yours. ~ I prayed for a light in the fog, once, and we were saved. I've been trying to be one ever since. I think you are, too.
-wish: place:p199_kingdom ~ See the kingdom again ~ I should like to see my kingdom. I left it badly. I'd like to leave it well. ~ In the deep ocean, under its dome. I'll know it by the ache. ~ There's the window. There's where I stood. ~ I said goodbye to it properly this time. Thank you for standing by me while I did.
+wish: place:p199_kingdom ~ See the kingdom again ~ I'd love to see my kingdom. I left it badly. I'd like to leave it well. ~ In the deep ocean, under its dome. I'll know it by the ache. ~ There's the window. There's where I stood. ~ I said goodbye to it the right way this time. Thank you for standing by me while I did.
 k: sea_lantern ~ The Evening Lamp ~ regen:low ~ I lit one of these each night for everyone I couldn't reach. Then you came, and I could reach you. Take it. Come home by it. With all my love, Ava. ~ I had two daughters' worth of love, and one daughter. So there was always some left over. This is that.
 home: lantern candle bed window ~ nod ~ glow ~ There. Now anyone who's lost can see us. | (she hums, straightens a blanket, and hums some more)
 
 @pearlq
-hi: Ahoy - I mean, good day! | You sent for me, love? About time, that throne's hard on the backside. | Pearl, reporting! Don't you dare curtsey.
+hi: Ahoy - I mean, good day! | You sent for me, kid? About time, that throne's hard on the backside. | Pearl, reporting! Don't you dare curtsey.
 am: Up with the tide! Best habit I ever kept.
 night: Night watch. I could do this in my sleep. I HAVE done this in my sleep.
 rain: Reef the sails! ...Habit.
@@ -95,7 +95,7 @@ p.grave: I read every name. Somebody ought to. | I had a stone cut for Emma, onc
 p.old: I spent years in a big empty place like this, keeping the doors open. For one girl. She came. | Dust, draughts and dead kings. Home sweet home.
 p.dungeon: Right, you lot, stay behind the old woman. | If anyone asks, a queen does NOT kick doors in. *crash* Well. This one was open.
 p.dread: I've smelled plague ships that smelled kinder. | Keep moving. It's like fog. It only gets you if you stop.
-p.deep: Blast - pardon me. Blast. BLAST. I'm not pardoning that one. It's horrid down here. | I'm frightened stiff, love, and I'm coming anyway. That's all it ever is.
+p.deep: Blast - pardon me. Blast. BLAST. I'm not pardoning that one. It's horrid down here. | I'm scared stiff, hon, and I'm coming anyway. That's all it ever is.
 p.nether: I've had worse shore leave. Once. | My crown's too hot to wear! What a pity! Oh dear! Off it comes!
 p.ruin: Good bones. A bit of tar and we'd have it afloat. | They left in a hurry. Look, the table's still set.
 p.odd: Well, that's a story I'll be embellishing. | If I had one of these I'd live in it and never answer a letter again.
@@ -104,20 +104,20 @@ m.champ: Come on then, you great barnacle!
 m.blood: Red sky at night, somebody's delight. Not mine.
 r.place: I tell the court about {place}. The dull ones faint. | {place}! I haven't had that much fun since I was somebody nobody'd heard of.
 r.boss: {boss}! I used a WORD, against {boss}, that they had to strike from the royal record! | You stood up to {boss} like you'd been born on a pitching deck.
-r.close: I thought I'd lost you that day. I've done my losing, love. I've had my share. Don't you dare.
+r.close: I thought I'd lost you that day. I've done my losing, kiddo. I've had my share. Don't you dare.
 r.storm: That lightning nearly had my topsail! I mean my hat.
 low: I'm all right. Just a bit becalmed. | I keep a brave face in a drawer. It's getting a lot of use.
 high: Wind's up, sun's out, and nobody's asked me to sign anything! | I feel like swinging off something! Is there a rope?
 fr: {other}, my darling, you're worth ten of anyone at court. | If you ever need to hide from your duties, {other}, I know all the good cupboards. | You're family, {other}. I've decided. It's a decree. I get to do those.
-re: Oh, you daft thing. Come here. | Blast it, there go my eyes. | Well, now I can't be cross with you all day.
+re: Oh, you silly thing. Come here. | Blast it, there go my eyes. | Well, now I can't stay mad at you all day.
 food: honey_bottle ; cake cooked_salmon bread cooked_cod ; dried_kelp beetroot rotten_flesh cookie
 hint: Between us? I hide a honey jar behind the throne. It's the only thing keeping the monarchy going. | Ship's biscuit put me off anything dry for LIFE. Give me something that drips.
 picky: Darling {other}, I once ate my own BOOT.
 yuck: Is it meant to crunch like that, {other}? No. No, it isn't. Oh dear.
 biome: ocean beach
-wish: water:boat ~ Go out on a boat ~ Get me on the water. I don't mean a visit. I mean a BOAT. Just an hour. Please. I'm begging, and I'm a queen, so it's embarrassing for both of us. ~ Any old tub, love. You row, I'll shout. ~ HA! Feel that! That's what I gave up for a chair! ~ I love that girl more than the sea, and I'd choose the chair again. But oh, thank you for the hour.
-wish: high:110 ~ Find a long view ~ I want a horizon, love. A proper one. Somewhere high enough to see the edge of things. ~ Up we go, then! Last one there's a landlubber! ~ There. Look how much of it there is. ~ I used to stand like that and look for ships. Then I stood like that and looked for Emma. That's the first time I've stood like that and just looked.
-k: compass ~ Pearl's Lodestar ~ dolphin:water ~ It doesn't point north. It never has. I bought it off a liar in the Black Market. But it's been in my pocket through every good thing that ever happened to me, and now it's in yours. All my love, blast it, Pearl. ~ Hold out your hand. No, the other one. That's sweaty. There. That's my luck, that is, so mind it.
+wish: water:boat ~ Go out on a boat ~ Get me on the water. I don't mean a visit. I mean a BOAT. Just an hour. Please. I'm begging, and I'm a queen, so it's embarrassing for both of us. ~ Any old tub, hon. You row, I'll shout. ~ HA! Feel that! That's what I gave up for a chair! ~ I love that girl more than the sea, and I'd choose the chair again. But oh, thank you for the hour.
+wish: high:110 ~ Find a long view ~ I want a horizon, hon. A real one. Somewhere high enough to see the edge of things. ~ Up we go, then! Last one there's a landlubber! ~ There. Look how much of it there is. ~ I used to stand like that and look for ships. Then I stood like that and looked for Emma. That's the first time I've stood like that and just looked.
+k: compass ~ Pearl's Lodestar ~ dolphin:water ~ It doesn't point north. It never has. I bought it off a liar in the Black Market. But it's been in my pocket through every good thing that ever happened to me, and now it's in yours. All my love, blast it, Pearl. ~ Hold out your hand. No, the other one. That's sweaty. There. That's my luck, right there, so take care of it.
 home: chest barrel bed door ~ lookup ~ none ~ (she opens the window. She opens ALL the windows.) | Doors stay open in my house. Somebody might come home.
 
 @bloo

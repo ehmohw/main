@@ -2,10 +2,8 @@ package net.blackmarket.companion.life;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-import net.blackmarket.companion.body.Crew;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -21,8 +19,8 @@ import java.nio.file.Path;
 import java.util.*;
 
 /**
- * BAREFOOT AT HOME (Barefoot's other half). A shelf down on the floor is a shoe rack: shoes go on it as soon as somebody's in, and stay there while they walk about, till they feel like them again or you call. Now and then
- * they do their toenails, with whatever they fancy. What's on their nails, and the gold you've given them, is kept in a file of its own (bmcompanion_feet.json), so that nothing else in the world's any the wiser.
+ * [feet] BAREFOOT AT HOME (Barefoot's other half). A shelf down on the floor is a shoe rack: shoes go on it as soon as somebody's in, and stay there while they walk about, till they feel like them again or you call. Now and then
+ * they do their toenails, with whatever they fancy. Somebody who calls on somebody else leaves theirs on the host's rack, or by the door, and puts them on again to go. What's on their nails, and the gold you've given them, is kept in a file of its own (bmcompanion_feet.json), so that nothing else in the world's any the wiser.
  */
 final class RoomShoes {
 	private RoomShoes() {}
@@ -64,7 +62,10 @@ final class RoomShoes {
 
 	// ------------------------------------------------------------------------------------------------ the rack
 	private static final class Coat { int color; String name = ""; float yaw; boolean begun; }
-	private static final class Feet { boolean quick; int nextShoes, nextNails, lookAt = -1000; Coat coat; List<BlockPos> racks = List.of(); }
+	private static final class Feet {
+		boolean quick; int nextShoes, nextNails, lookAt = -1000; Coat coat; List<BlockPos> racks = List.of(); final Map<BlockPos, Integer> cannot = new HashMap<>();      // (cannot: a shelf it couldn't get to, till when)
+		int guest, until; BlockPos rack; int slot; Vec3 spot; float yaw;                                  // (calling on somebody: 1 on its way to leave them, 2 taking them off, 3 done, 4 kept on, 5 going back for them)
+	}
 	private static final Map<Rooms.Live, Feet> AT = new WeakHashMap<>();
 	private static Feet of(Rooms.Live l) { return AT.computeIfAbsent(l, x -> new Feet()); }
 
@@ -95,7 +96,7 @@ final class RoomShoes {
 	static void leave(Rooms.Live l, TamableAnimal host, boolean dressed, boolean again) {
 		boolean off = host != null && Barefoot.off(host);
 		Barefoot.leave(host, dressed);
-		Feet x = of(l); x.quick = again && off; x.coat = null;
+		Feet x = of(l); x.quick = again && off; x.coat = null; x.guest = 0;
 	}
 
 	// ------------------------------------------------------------------------------------------------ its day
@@ -111,14 +112,20 @@ final class RoomShoes {
 					if (close) Words.say(near, f, Barefoot.word(l.r.key, "sh.rack"), Chatter.Kind.REACT, "happy", "");
 					x.nextNails = Math.max(x.nextNails, Life.now + 600); Rooms.stop(l); return true;
 				}
-				if (!st.arrived && Life.now < l.taskUntil) return true;
-				int k = st.arrived && l.at != null ? Barefoot.free(lv, l.at) : -1;
-				if (k < 0 || !Barefoot.rack(lv, st, l.r.owner, l.at, k, false)) { x.nextShoes = Life.now + 600; Rooms.stop(l); }
+				int k = l.at == null ? -1 : Barefoot.free(lv, l.at);
+				Vec3 to = k < 0 ? null : Barefoot.stand(lv, l.at, k);
+				if (to != null && walking(l, st, to)) return true;
+				if (to == null || !Barefoot.rack(lv, st, l.r.owner, l.at, k, false)) {                // (no way to it, or it's full: on they stay, and another shelf next time)
+					if (l.at != null) x.cannot.put(l.at, Life.now + 6000);
+					x.nextShoes = Life.now + 300; st.moveTo = null; Rooms.stop(l);
+				}
 			}
 			case "ft:on" -> {                                                                     // (and on again: it felt like it)
 				if (!Barefoot.off(f)) { x.nextShoes = Life.now + 4000 + Rooms.rnd(5000); Rooms.stop(l); }
-				else if (st.arrived) Barefoot.wearAgain(f);
-				else if (Life.now > l.taskUntil) Rooms.stop(l);
+				else if (!walking(l, st, Barefoot.seatOf(f))) {
+					if (Barefoot.there(f, Barefoot.seatOf(f))) Barefoot.wearAgain(f);
+					else { Barefoot.notNow(f); st.moveTo = null; Rooms.stop(l); }
+				}
 			}
 			default -> {
 				if (x.coat != null && x.coat.begun) {
@@ -136,6 +143,86 @@ final class RoomShoes {
 		return true;
 	}
 
+	private static void to(Rooms.Live l, Life.S st, String what, BlockPos at, Vec3 to) { Rooms.task(l, st, what, at, null, 300); Life.go(st, to, 0, 0.65); }
+	/** still on its way there? (Something else may have sent it off somewhere, or stopped it: on it goes) */
+	private static boolean walking(Rooms.Live l, Life.S st, Vec3 to) {
+		if (Barefoot.there(st.f, to)) { st.moveTo = null; return false; }                             // (go's distance is 0: it holds the spot till it's looked at. Let go of, it's off after its stand)
+		if (Life.now >= l.taskUntil) return false;
+		if (st.moveTo == null || st.moveTo.distanceToSqr(to) > 0.01) Life.go(st, to, 0, 0.65);
+		return true;
+	}
+
+	// ------------------------------------------------------------------------------------------------ calling on somebody
+	/** (Rooms.callOn) it's barefoot: shoes on, before it goes anywhere. (True: not yet, then) */
+	static boolean first(Rooms.Live l, Life.S st) {
+		if (!Barefoot.off(l.host) || !Barefoot.wearer(l.r.key)) return false;
+		if (l.visiting == null && l.task.isEmpty() && !Barefoot.posed(l.host)) { to(l, st, "ft:on", null, Barefoot.seatOf(l.host)); l.nextCall = Life.now + 400; }
+		return true;
+	}
+
+	/** (Rooms.visit, once it's said hello) shoes off at the door: on the host's rack, if there's room on it; or else on the floor by the door. True while it's at it */
+	static boolean guest(ServerLevel lv, Rooms.Live l, Rooms.Live o, Life.S st, ServerPlayer near, boolean close) {
+		Feet x = of(l); TamableAnimal f = l.host;
+		if (disabled() || !Barefoot.wearer(l.r.key) || x.guest > 2 || st.lying != 0) return false;
+		if (Barefoot.posed(f)) return true;
+		switch (x.guest) {
+			case 0 -> {
+				x.guest = 4; x.rack = null;
+				if (Barefoot.off(f) || !Barefoot.can(st)) return false;
+				for (BlockPos b : racks(lv, o.scan)) if (Barefoot.free(lv, b) >= 0) { x.rack = b; x.slot = Barefoot.free(lv, b); x.spot = Barefoot.stand(lv, b, x.slot); break; }
+				if (x.rack == null && !door(lv, o, x)) return false;
+				x.guest = 1; x.until = Life.now + 260;
+				Life.go(st, x.spot, 0, 0.65);
+			}
+			case 1 -> {
+				if (!Barefoot.there(f, x.spot)) {
+					if (Life.now > x.until) { x.guest = 4; st.moveTo = null; return false; }
+					if (st.moveTo == null || st.moveTo.distanceToSqr(x.spot) > 0.01) Life.go(st, x.spot, 0, 0.65);
+					return true;
+				}
+				x.guest = (x.rack != null ? Barefoot.free(lv, x.rack) == x.slot && Barefoot.rack(lv, st, l.r.owner, x.rack, x.slot, false) : Barefoot.floor(lv, st, l.r.owner, x.spot, x.yaw)) ? 2 : 4;
+			}
+			default -> {
+				x.guest = Barefoot.off(f) ? 3 : 4;
+				if (x.guest == 3 && close) Words.say(near, f, Barefoot.word(l.r.key, "sh.guest"), Chatter.Kind.REACT, "happy", "");
+			}
+		}
+		return x.guest < 3;
+	}
+	/** by the door, and out of the way of it */
+	private static boolean door(ServerLevel lv, Rooms.Live o, Feet x) {
+		Set<BlockPos> doors = new HashSet<>();
+		for (BlockPos c : o.scan.cells) for (BlockPos q : new BlockPos[] { c, c.north(), c.south(), c.east(), c.west() }) if (lv.getBlockState(q).getBlock() instanceof net.minecraft.world.level.block.DoorBlock) doors.add(q);
+		double best = 1e9; boolean any = false;
+		for (BlockPos c : o.scan.stands) {
+			double d = 1e9;
+			for (BlockPos q : doors) if (q.getY() == c.getY()) d = Math.min(d, Math.sqrt(q.distSqr(c)));
+			if (d < 1.3 || d > 4.3 || d >= best) continue;
+			for (Direction way : Direction.Plane.HORIZONTAL) {
+				if (!o.scan.stands.contains(c.relative(way))) continue;
+				boolean at = false;
+				for (BlockPos q : doors) at |= q.distSqr(c.relative(way.getClockWise())) < 1.1 || q.distSqr(c.relative(way.getCounterClockWise())) < 1.1;       // (not where they'd be trodden on)
+				if (at || Barefoot.side(lv, SitPose.of("celi", false), Vec3.atBottomCenterOf(c), way.toYRot()) < 0) continue;
+				best = d; any = true; x.spot = Vec3.atBottomCenterOf(c); x.yaw = way.toYRot(); break;
+			}
+		}
+		return any;
+	}
+
+	/** (Rooms.visit) time to go (go): over to its shoes, and on with them, first. True: not gone yet */
+	static boolean leaves(Rooms.Live l, Life.S st, boolean go) {
+		Feet x = of(l); TamableAnimal f = l.host;
+		if (!go || st == null || f == null) return false;
+		if (!Barefoot.off(f) || !Barefoot.wearer(l.r.key)) { if (Barefoot.posed(f)) return true; x.guest = 0; return false; }
+		if (Barefoot.posed(f)) return true;
+		Vec3 at = Barefoot.seatOf(f);
+		if (x.guest != 5) { x.guest = 5; x.until = Life.now + 260; if (st.lying != 0) Life.end(st); Life.begin(st, "room", 0); Life.go(st, at, 0, 0.7); return true; }
+		if (Barefoot.there(f, at)) { Barefoot.wearAgain(f); return true; }
+		if (Life.now > x.until || f.distanceToSqr(at) > 30 * 30) { Barefoot.leave(f, true); x.guest = 0; return false; }
+		if (st.moveTo == null) Life.go(st, at, 0, 0.7);
+		return true;
+	}
+
 	/** (Rooms.live) true if it's off to see to its feet: shoes on the rack as soon as it's home; now and then its nails; and once in a while, shoes on again for a bit. In between it goes about barefoot */
 	static boolean live(ServerLevel lv, Rooms.Live l, Life.S st, ServerPlayer near) {
 		if (disabled() || !Barefoot.goes(l.r.key)) return false;
@@ -145,10 +232,11 @@ final class RoomShoes {
 			else if (!Barefoot.off(f) && Barefoot.can(st)) Barefoot.never(st, l.r.owner, true);
 		}
 		if (l.visiting != null || !Life.free(st) || st.moveTo != null || !l.task.isEmpty()) return false;
+		if (x.guest != 0) { x.guest = 0; if (Barefoot.off(f) && Barefoot.wearer(l.r.key) && !l.scan.cells.contains(BlockPos.containing(Barefoot.seatOf(f)))) Barefoot.leave(f, true); }      // (fetched home without them)
 		if (Barefoot.off(f)) {
 			x.quick = false;
 			if (st.lying != 0 || Rooms.night(lv)) return false;
-			if (Barefoot.tires(f)) { Rooms.task(l, st, "ft:on", null, Barefoot.seatOf(f), 200); return true; }
+			if (Barefoot.tires(f)) { to(l, st, "ft:on", null, Barefoot.seatOf(f)); return true; }
 			if (x.nextNails == 0) x.nextNails = Life.now + 1200 + Rooms.rnd(2400);
 			if (Life.now < x.nextNails || Life.now < l.nextAct || near.distanceTo(f) > 20) return false;
 			Coat c = coat(l);
@@ -161,9 +249,10 @@ final class RoomShoes {
 		if (!Barefoot.wearer(l.r.key) || Life.now < x.nextShoes || racks(lv, l).isEmpty() || !Barefoot.can(st)) return false;
 		for (BlockPos b : racks(lv, l)) {
 			int k = Barefoot.free(lv, b);
-			if (k < 0) continue;
-			if (x.quick || st.lying != 0 || near.distanceTo(f) > 18) { x.quick = false; if (!Barefoot.rack(lv, st, l.r.owner, b, k, true)) x.nextShoes = Life.now + 100; return false; }
-			Rooms.task(l, st, "ft:off", b, Barefoot.stand(lv, b, k), 200);
+			if (k < 0 || Life.now < x.cannot.getOrDefault(b, 0)) continue;
+			if (x.quick || near.distanceTo(f) > 28) { x.quick = false; if (!Barefoot.rack(lv, st, l.r.owner, b, k, true)) x.nextShoes = Life.now + 100; return false; }      // (the same one, in other clothes; or nobody near enough to see)
+			if (st.lying != 0) return false;
+			to(l, st, "ft:off", b, Barefoot.stand(lv, b, k));
 			return true;
 		}
 		x.nextShoes = Life.now + 200;
@@ -188,15 +277,5 @@ final class RoomShoes {
 		Collections.shuffle(s);
 		for (BlockPos b : s) for (Direction d : Direction.Plane.HORIZONTAL) if (l.scan.stands.contains(b.relative(d)) && l.scan.stands.contains(b.relative(d.getClockWise()))) { c.yaw = d.toYRot(); return Vec3.atBottomCenterOf(b); }
 		return null;
-	}
-
-	/** (Rooms.page) a line on the frame's page (it's worth no points: it's only nice to have) */
-	static void page(List<Component> b, ServerLevel lv, Rooms.Room r, Rooms.Scan s, Rooms.Live l, Crew.Info i) {
-		if (disabled() || !Barefoot.goes(r.key)) return;
-		int on = polish(r.owner, r.key);
-		boolean none = racks(lv, s).isEmpty(), off = l.host != null && Barefoot.off(l.host);
-		String w = !Barefoot.wearer(r.key) ? none ? "With a shoe rack (a shelf against the wall, down on the floor), " + i.name() + " goes barefoot." : i.name() + " is barefoot."
-			: none && !off ? "A shelf against the wall, down on the floor, makes a shoe rack." : off ? "Shoes on the rack." : "There's a shoe rack.";
-		b.add(Component.literal(w).withColor(0xAAAAAA).append(on == 0 ? Component.literal("") : Component.literal("   Toenails: ").withColor(0xAAAAAA).append(Component.literal("\u25A0").withColor(on))));
 	}
 }

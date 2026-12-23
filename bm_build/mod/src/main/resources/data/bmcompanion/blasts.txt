@@ -4,7 +4,7 @@
 bl.tnt: It's fizzing! WHY is it fizzing?! RUN! | That's the red kind! The red kind goes BANG! | Ears! Cover your ears! And your eyebrows!
 bl.boom: WHAT?! I can't hear you! WHAT?! | That was the loudest thing I have EVER liked. | It rained dirt! I've got dirt in my TEETH!
 bl.creep: It just... popped. Is it bad that I feel a bit sorry for it? | Now there's a hole! There wasn't a hole! | It hugged the floor, and the floor LOST.
-bl.hurt: You flew! NOT the good way! Let me look at you! | Your hair's gone all sideways! Are you okay? Count my fingers! | I've got plasters! How many arms have you got? Good! That's all of them!
+bl.hurt: You flew! NOT the good way! Let me look at you! | Your hair's gone all sideways! Are you okay? Count my fingers! | I've got Band-Aids! How many arms do you have? Good! That's all of them!
 @celi
 bl.tnt: Lit fuse. Not a drill. MOVE! | Who lit that? WHO LIT THAT? | Nope. Nope nope nope. Back up!
 bl.boom: Subtle. | Bet they heard that on the moon. I'd know. | Snow comes down when you do that at home. All of it.
@@ -81,15 +81,15 @@ bl.boom: And THAT'S what we call a drop! | Whoo! Somebody turn down the bass! | 
 bl.creep: One hit wonder, folks. | Never even got to hear his B-side. | He came in too hot, and he burned out early.
 bl.hurt: You're out of tune, neighbor! Sit down! Let's get you back in key! | Stay with me! Don't you fade out on me! | That's feedback in your ears. It'll pass. Hum along with me.
 @ava
-bl.tnt: Oh, no. No, no. Come here to me. Come HERE. | That's burning down! Leave it, leave it, just come away! | Hands over your ears, love. Quick now.
+bl.tnt: Oh, no. No, no. Come here to me. Come HERE. | That's burning down! Leave it, leave it, just come away! | Hands over your ears, honey. Quick now.
 bl.boom: Is everybody here? Let me count. Let me count again. | Oh, my poor heart. It's all right. It's done now. | The birds will take an hour to forgive that.
 bl.creep: Poor angry thing. Nobody ever sat with it. | Mind the edge, it's still crumbling. | I always hope they'll change their minds.
 bl.hurt: Oh, sweetheart. Oh, come here. Let me see. | You're all right. You're all right. I'm saying it for me. | Your ears will ring a while. Just watch my face.
 @pearlq
-bl.tnt: Lit powder! Every hand to the FAR rail! | That's not a galley fire, love! THAT'S A FUSE! | Abandon this bit of ground! ABANDON IT!
+bl.tnt: Lit powder! Every hand to the FAR rail! | That's not a galley fire, hon! THAT'S A FUSE! | Abandon this bit of ground! ABANDON IT!
 bl.boom: Blow me down! ...It very nearly did! | She'd have needed a new hull, after that one. | Sound off! Who's still aboard? ...That's everybody. Good.
 bl.creep: Sneaky little mine! Never even flew a flag! | That's one I'd have shoved off with a boathook. | He'd no business in our waters.
-bl.hurt: Man down! Lie STILL, love, or I'll sit on you! | Look at the horizon. There. That's how you stop it all tilting. | You've sprung a leak. I'll have you patched before the tide turns.
+bl.hurt: Man down! Lie STILL, kiddo, or I'll sit on you! | Look at the horizon. There. That's how you stop it all tilting. | You've sprung a leak. I'll have you patched before the tide turns.
 @bloo
 bl.tnt: Hisses. Bad. Go. | I'll carry you. We're leaving. | Smells like the bad mountain.
 bl.boom: Hrn. Too loud. | My ears are flat. They'll stay flat. | The ground jumped. I didn't like it.
@@ -114,7 +114,7 @@ bl.hurt: "The hero got up. PLEASE. The hero got UP." | "{They} {were} a little b
 bl.tnt: It's whistling! I whistle too! Mine means TEA! What does THAT mean?! | Hot! Hot hot hot! That's TOO hot, and I'm a KETTLE! | Is it a party popper? Is it? It's getting very quick!
 bl.boom: My lid came off! MY LID CAME OFF! | I didn't do it! I was over HERE! | Can we do it again, but QUIETER?
 bl.creep: He was all steam and no spout! You've got to let it OUT! | He only wanted to be friends! He was just really BAD at it! | Bye, green man! ...Oh. Where'd he go?
-bl.hurt: You're all smoky! I'll get you a blanket! And a biscuit! | Don't cry! I'M not crying! That's steam! | I'll kiss it better! Ow. You're hotter than ME!
+bl.hurt: You're all smoky! I'll get you a blanket! And a cookie! | Don't cry! I'M not crying! That's steam! | I'll kiss it better! Ow. You're hotter than ME!
 @henry
 bl.tnt: (he's left. He was here, and he's left. That's your warning.) | (his tail's as thick as a broom, and it's pointing at the fuse) | (he gives it one look. He gives you one look. Walk.)
 bl.boom: (every hair he owns is standing up. It takes a while. There's a lot.) | (he washes one paw, very fast, as if nothing happened) | (you've woken him. He'll be bringing this up again.)

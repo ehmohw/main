@@ -14,7 +14,7 @@ rain: It's RAINING! You called me out in the rain! You're the best.
 ocean: The sea! Oh, I missed that smell. Can we stay a while?
 cave: Dark, damp, no windows... honestly it feels a bit like home.
 cherry: Pink! Everything's pink! You picked this spot for me, right? Say you did.
-village: Hello, everybody! ...I still wave at villages. Mum says a princess should.
+village: Hello, everybody! ...I still wave at villages. Mom says a princess should.
 p.market: Hold my hand in here. Not because I'm scared! So you don't buy anything cursed. | Pearlman gave me a discount once. I'm still not sure what it cost me.
 p.ship: They had animals in cages, {you}. Can we let them all out before we go? | I keep reading their panels. I think that one says "door". Or "do not".
 p.grave: I always say hello to them. It'd be rude not to. | Somebody planted flowers here. That means somebody still visits.
@@ -37,7 +37,7 @@ high: I could dance! I might dance. I'm dancing in my head. | You know what? Tod
 fr: {other}, sit by me! I saved you the good side. | {other}, promise you'd tell me if something was wrong? | I made you something, {other}. It's a drawing. It's not a very good drawing.
 re: Hehe! You always know what to say. | Deal. Pinky swear. | You're my favorite. Don't tell the others!
 food: pumpkin_pie ; cookie sweet_berries cake honey_bottle apple ; mushroom_stew suspicious_stew dried_kelp beetroot_soup
-hint: Do you smell that? No? I keep imagining pumpkin and pastry. Together. In a pie. | Autumn's the best season, and it's entirely because of one dessert.
+hint: Do you smell that? No? I keep imagining pumpkin and pastry. Together. In a pie. | Fall's the best season, and it's entirely because of one dessert.
 picky: More for me, then! Honestly, {other}, live a little.
 yuck: {other}, how do you stand the taste of that? It's grey. Food shouldn't be GREY.
 disc: That's MY song! {you}, you're playing my song! Dance with me, dance with me!

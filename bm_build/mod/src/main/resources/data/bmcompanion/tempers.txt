@@ -32,7 +32,7 @@ no: Skreee! No pats! I'm TERRIFYING! | Hands off! I'm a creature of nightmares! 
 warn: I'm gonna do the LAUGH! Don't make me do the laugh! | Last chance! I've got TWO fangs! One's loose!
 hit: (bonk) MWA-ha-SQUEAK! Got you! | Nyah! That was my EVIL wing!
 yes: Ooh, that was EVIL! Can I write that one down? | Mwahaha! Hee! Ha!
-back: We're the BAD GUYS! It's in the NAME of the thing! | You're not my mum!
+back: We're the BAD GUYS! It's in the NAME of the thing! | You're not my mom!
 @emma
 scold: HEY! You do NOT hit them! Say sorry! NOW, or I'm telling Bender where you sleep! | Touch them again, and I'll get the axe. I'm not joking. I'm not even a little bit joking.
 oh: {you}! What was that FOR?! It wasn't doing anything! | ...Don't do that. Please. I don't like it when you do that.
@@ -90,12 +90,12 @@ scold: Whoa, whoa! Not cool, neighbor! Not cool AT ALL! | I'm gonna write a song
 oh: Aw, neighbor, no... that's a sour note. | Hey now. That little guy's somebody's neighbor.
 last: You know what you need? A hug and a time-out. In that order.
 @ava
-scold: You will not touch them again. I shan't say it twice, and you don't want to know why. | I have forgiven worse than you. It doesn't mean I'll stand and watch.
+scold: You will not touch them again. I won't say it twice, and you don't want to know why. | I have forgiven worse than you. It doesn't mean I'll stand and watch.
 oh: Gently. ...You're better than that, and you know it. | Oh, my dear. Whatever's the matter?
 last: I'm not angry with you. I'm sorry for you. Now come away from there.
 @pearlq
-scold: Oi! Hands to yourself, you great - pardon me - you great BARNACLE! | I've thrown bigger than you off a pier, love.
-oh: Blast it, what did you do that for?! ...Sorry. But WHAT did you do that for? | Not on my watch, love. Not to them that can't hit back.
+scold: Oi! Hands to yourself, you great - pardon me - you great BARNACLE! | I've thrown bigger than you off a pier, kiddo.
+oh: Blast it, what did you do that for?! ...Sorry. But WHAT did you do that for? | Not on my watch, kid. Not to them that can't hit back.
 last: You can sleep in the boat. We haven't got a boat. Think on that.
 @bloo
 scold: Hit them again. I'll sit on you. | No.

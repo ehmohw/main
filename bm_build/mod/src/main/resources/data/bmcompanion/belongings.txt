@@ -3,7 +3,7 @@
 book: Best Book, Do Not Bend ~ The corners are folded. All of them.
 feather: Bookmark No. 1 ~ She's lost numbers 2 to 9.
 paper: Map of the Room ~ There's an arrow. It says: ME.
-cookie: Emergency Biscuit ~ It's been an emergency twice today.
+cookie: Emergency Cookie ~ It's been an emergency twice today.
 string: Hair Ribbon (Spare) ~ Slightly singed.
 sweet_berries: Berries for a Horse ~ She hasn't got a horse yet.
 @celi
@@ -221,5 +221,5 @@ paper: My Opinions ~ 1. I like toast. 2. I like having a list.
 dandelion: Flower, Chosen Personally ~ Out of nine. It took an hour.
 name_tag: "ME" ~ It just says that.
 stone: A Stone I Liked ~ It has no function. None! None at all!
-cookie: Biscuit, Second Kind ~ The first kind was also nice.
+cookie: Cookie, Second Kind ~ The first kind was also nice.
 redstone_torch: Old Uplink ~ Unplugged. Kept unplugged.

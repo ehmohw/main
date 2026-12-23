@@ -2,16 +2,16 @@
 # w: off (it shook it off) see (somebody else, at one who's gone under: {other})   - and for the four who can: under (going) deep (gone) woke (petted awake)
 @emma
 w.off: Whoa. The room went round. Do it AGAIN! | Tick... tock... tick - HEY! I was about to say something, and now it's gone!
-w.under: It's so... shiny... round and... round and... biscuit...
+w.under: It's so... shiny... round and... round and... cookie...
 w.deep: Tick... tock... chocolate clock... | I am a small teapot... I am a very GOOD small teapot... | Seven times eight is... duck... | (she's counting sheep, out loud. She's giving them all names. She's on Gerald.) | The bees have voted... it's Tuesday now...
 w.woke: Hm? What? I wasn't asleep! Why's my mouth say "Gerald"? | Oh! Hello! I had the BEST dream! There was a teapot! It was ME!
-w.see: {other}? Hello? Anybody in? ...{Their} eyes are going round like PUDDINGS!
+w.see: {other}? Hello? Anybody home? ...{Their} eyes are going round like PANCAKES!
 @ava
 w.off: Oh! How odd. I lost a moment. I do hope that it wasn't a good one. | Is it that late? ...No. No, it's only a watch. Goodness.
 w.under: What a pretty old thing... swinging so... so nicely...
 w.deep: And a pound of butter... and candles... and somebody fetch the ducks in... | (she's humming a lullaby, a little too slowly, to nobody) | The soup is very proud of you, dear... | Mind the third stair... it's a Wednesday... | (she curtseys to a tree. She waits. She seems to think it's bowed.)
 w.woke: Oh! Your hand's warm. ...Why have I a list? "Ducks, butter, ducks"? | I've been wool-gathering, haven't I? How long? You might have put a blanket round me.
-w.see: Oh, {other}, love, come back. Somebody pat {them}, gently. It's only a watch.
+w.see: Oh, {other}, honey, come back. Somebody pat {them}, gently. It's only a watch.
 @celi
 w.off: Nice try. | Did you just WATCH me? With a WATCH? I'll throw it in the sea.
 w.under: Pff. As if that would ever... work on... huh...
@@ -109,7 +109,7 @@ w.see: {other}'s thread has gone quite slack. {They're} still tied on. Give {the
 w.off: Do not. ...Please. I have been told what to think. Once was enough. | A pendulum, a rhythm, and a voice. We used less. I would like it put away.
 w.see: {other} has gone quiet in there. I know that quiet. Wake {them} up. NOW, please. ...Thank you.
 @emma
-x.gear: Ooh, what's THAT? It's got a glow! Things with a glow are always good! Mostly! | That didn't come from a normal shop. Can I have a go after?
+x.gear: Ooh, what's THAT? It's got a glow! Things with a glow are always good! Mostly! | That didn't come from a normal shop. Can I have a turn after?
 @celi
 x.gear: Where'd you even GET that? ...No, don't tell me. I'll get jealous. | That's not regular gear. That's TROUBLE gear. I like it.
 @leo

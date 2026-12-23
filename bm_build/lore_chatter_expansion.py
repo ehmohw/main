@@ -16,7 +16,7 @@ EXTRA_LINES = {
             "Leo says I overthink my footwork, which is unfair, because I've only revised my stance six—okay, seven times.",
             "I didn't cheat at the council table last week. I governed. There is a clear difference.",
             "Celi says my bow elbow drops a quarter inch when I'm tired. How does she even spot a quarter inch?!",
-            "Mum used to light the beacons in the fog every evening so nobody else would wreck the way she did.",
+            "Mom used to light the beacons in the fog every evening so nobody else would wreck the way she did.",
             "Frik, I forgot to write down the exact coordinates of that meadow—wait, no, I remember them. Never mind!",
             "The Ethereal form is power, not skill. Leo made me write that down until it stuck.",
             "Bringing the kingdom back up to the sun was terrifying. Best decision we ever made, though.",
@@ -170,14 +170,14 @@ EXTRA_LINES = {
             "Give me a deck under my boots and salt wind in my face over a throne room any day.",
             "Oh, blast—pardon my French! Still trying to tidy up my sailor tongue for court.",
             "Kept those palace doors open for years while I thought my Emma was gone. Never regretted it once.",
-            "Same as anything, love. Gently, and like you mean it.",
+            "Same as anything, hon. Gently, and like you mean it.",
             "Ava always had more patience than me. I'm still working on the whole forgiveness business, honestly.",
             "That serpent king tests every ounce of my manners, I'll tell you that much.",
             "Emma's grown into a finer queen than she even realizes. Don't tell her I teared up saying it.",
             "Both. It'll do both. Worth it — that's always been my rule at sea.",
             "A good knot and a straight word will get you through most storms, {you}.",
             "Bender used to sleep right across my boots while I read shipping ledgers. Good dog.",
-            "You look after yourself out here, love. Eat properly and watch the tide.",
+            "You look after yourself out here, kid. Eat properly and watch the tide.",
             "Regent's work is all ink and ledgers until someone needs a steady hand on the wheel.",
             "When the fog rolls in, I still think of the day Emerson hauled Ava and me out of the surf.",
             "Damn—drat! See? I caught myself that time. Progress!",
@@ -185,7 +185,7 @@ EXTRA_LINES = {
         ],
         "hello": [
             "Ahoy, {other}! Good to have another steady hand along.",
-            "There you are, {other}! Stick close, love."
+            "There you are, {other}! Stick close, hon."
         ],
         "pet": [
             "Aww, you're a sweetheart, {you}.",
@@ -193,7 +193,7 @@ EXTRA_LINES = {
         ],
         "kill": [
             "Ha! That'll teach 'em to pick a fight with sailors!",
-            "Cleanly done, love! Nobody's sinking this crew."
+            "Cleanly done, hon! Nobody's sinking this crew."
         ]
     },
     "apo": {
@@ -905,7 +905,7 @@ EXTRA_SCENES = [
         [0, 0, "look", 1], [0, 1, "look", 0],
         [2, 1, "say", "You eating enough out here, Emma? You look thin. Oh, blast—don't roll your eyes at your aunt!"],
         [52, 0, "say", "Aunt Pearl, Chef literally chases me with roasted potatoes! I'm fine!"],
-        [98, 1, "g", "laugh", 24], [100, 1, "say", "Good man. Proud of you, love. Your mum would be beaming."],
+        [98, 1, "g", "laugh", 24], [100, 1, "say", "Good man. Proud of you, love. Your mom would be beaming."],
         [142, 0, "face", "happy", 60], [144, 0, "px", "heart", 3], [146, 0, "say", "Thanks, Aunt Pearl. Couldn't do any of it without you."]
     ]),
     _scene("leo_bender_north", ["leo", "bender"], [

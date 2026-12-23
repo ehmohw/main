@@ -17,7 +17,7 @@ b.soul: The sand's got faces. I'm going to be very polite to the sand.
 b.basalt: It's snowing! ...It's snowing ASH. I take it back.
 b.pale: Somebody's forgotten to color this in.
 b.void: No sea, no floor, no anything. Hold my hand? For YOUR sake.
-h.in: Mum's a queen, I'm in line for a throne, and I'm robbing a bank. Best night EVER.
+h.in: Mom's a queen, I'm in line for a throne, and I'm robbing a bank. Best night EVER.
 h.boss: There's a guardian. There's ALWAYS a guardian. I'll go left!
 h.vault: It opened! It OPENED! Don't touch the - okay, touch ALL of it!
 h.win: We did it! I'm going to have to confess this to Aunt Pearl. She's going to want a cut.
@@ -349,14 +349,14 @@ b.basalt: One step, and then the next. That's all anything ever is.
 b.pale: Something was grieved here, and never comforted.
 b.void: Even this was made by Someone. I find that helps.
 h.in: I am a QUEEN. I can't believe I'm - which way is the door?
-h.boss: Good evening. We'd so much rather not fight you.
+h.boss: Good evening. We really don't want to fight you.
 h.vault: Only what we came for, please. ...And perhaps that little one.
 h.win: Nobody tell my sister. She'd be unbearable about it.
 h.fail: Leave all of it. I want every one of you out before the gold.
 @pearlq
 n.blood: Red sky at night - no. NO. Every sailor inside, that's an order.
 n.inv: Blast! Strange sails, and I've no guns up there!
-n.dread: Doors barred, love. I keep 'em open every night but this one.
+n.dread: Doors barred, hon. I keep 'em open every night but this one.
 n.lucky: Ooh, look at that! Best thing I've seen since I came ashore.
 v.dragon: That's a big old gull and no mistake.
 v.wither: Oh, you ugly - pardon me - you ugly BLIGHTER.
@@ -365,15 +365,15 @@ v.elder: I've sailed over one of those for twenty years. Never once felt welcome
 v.ravager: Hold fast! Let her go by! NOW hit her!
 v.creaking: I've had deckhands like that. Only work when you're looking.
 b.deep: I've sounded some depths in my time. Never one that sounded back.
-b.soul: Rest easy, lads. Somebody ought to say it.
+b.soul: Rest easy, boys. Somebody ought to say it.
 b.basalt: Feels like a deck with a fire under it. Don't dawdle.
 b.pale: Dead calm. I hate a dead calm.
 b.void: Not a drop of sea in any direction. How does anybody LIVE here?
-h.in: If anyone asks, love, I was at a council meeting.
+h.in: If anyone asks, kid, I was at a council meeting.
 h.boss: Right. Sleeves up.
 h.vault: That'll fix the harbour wall AND the roof! ...I mean. Oh, how wicked of us.
 h.win: Hah! Haven't had a night like that since I had a ship!
-h.fail: All hands, away! I'll not lose one of you over a bit of gold!
+h.fail: All hands, away! I'm not losing one of you over a bit of gold!
 @bloo
 n.blood: Red. Stay near me.
 n.inv: Loud. I don't like loud.

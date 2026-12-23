@@ -307,11 +307,11 @@ s.outpost: Terrible neighbors. TERRIBLE. Look at this YARD.
 s.wreck: What do you do with a drunken sailor? Aw. ...Too soon.
 @ava
 g.up: Oh, that's lovely. And STRONG, I hope? Knock on it. Good. | Oh, that IS good work. Come here, there's a strap twisted. There. | I can breathe out now. I'd been holding it since the last one.
-g.down: Darling, is the other one in the wash? | You've the other one at home, haven't you, love? Doing nothing? | It's very... light. I'll walk on this side of you.
+g.down: Darling, is the other one in the wash? | You've got the other one at home, haven't you, sweetie? Doing nothing? | It's very... light. I'll walk on this side of you.
 g.first: Thank you. I'll sleep better. I'd have liked to say so an hour ago. | Thank you for that. You've no idea. | Now turn round. Let me see that it does up at the back.
 g.same: That color does suit you. | You've made an effort! And it's only a Wednesday! | It brings your eyes out. The metal sort of... frames them.
 g.bare: There you are. I do like to see your face. | There, now. You could be anybody's child, sat there like that. | Put it by the door, where you'll not trip on it.
-g.cold: Put it on. Humour a mother. | No. Put it back on. I'm not asking. | It only takes once, love. I'd know.
+g.cold: Put it on. Humour a mother. | No. Put it back on. I'm not asking. | It only takes once, honey. I'd know.
 s.pyramid: All that, for one man who couldn't bear to be forgotten.
 s.jungle: Somebody carried every one of these stones through THAT. For love, I hope.
 s.monument: I lived under the sea a long while. It ought to have had windows, like ours.
@@ -325,8 +325,8 @@ s.endcity: Somebody dreamed that. You can always tell when a thing's been dreame
 s.outpost: There are people in there who'd like to go home. Come along.
 s.wreck: I came ashore from one of those. Say a prayer for the ones who didn't.
 @pearlq
-g.up: Well, look at YOU! Proper figurehead! | Now there's a hull I'd put my name to! | You'll sink like an anchor in that. Worth it!
-g.down: Love, I've got sails with fewer holes in 'em. | Did you lose at cards? You can tell me if you lost at cards. | That's what I wear to PAINT in, love.
+g.up: Well, look at YOU! A real figurehead! | Now there's a hull I'd put my name to! | You'll sink like an anchor in that. Worth it!
+g.down: Love, I've got sails with fewer holes in 'em. | Did you lose at cards? You can tell me if you lost at cards. | That's what I wear to PAINT in, kiddo.
 g.first: Good. I was about to put you in a barrel. | About time! I've seen jellyfish better defended! | Good and tight? Jump up and down. Ha! You SOUND like a galley!
 g.same: Ooh, that's different! Give us a twirl! | Ooh, she's got a new coat of paint! | I've one hat for each mood. It's the same mood. I've just got a lot of hats.
 g.bare: That's it, boots off. Nobody's drowning today. | That's it, let the wind at you. | Now you look like somebody who's off watch.
@@ -339,9 +339,9 @@ s.stronghold: Low ceilings, bad air, no way out. It's a submarine with no sea.
 s.city: I don't like a port with no gulls.
 s.trial: Now that's how you train a crew!
 s.fortress: I've had shore leave in worse. Not MUCH worse.
-s.bastion: Gold in the walls and murder in the eyes. Hands in pockets, love.
+s.bastion: Gold in the walls and murder in the eyes. Hands in pockets, kiddo.
 s.endcity: A ship that sails on NOTHING! Oh, I'd give my crown for one go!
-s.outpost: Press gang. I've sunk a few. Shall we?
+s.outpost: Press gang. I've sunk a few. Should we?
 s.wreck: Easy now. That was somebody's home. ...Port side, look, she hit rock.
 @bloo
 g.up: Good. Thick. Like fur. | Harder shell. Good. | You could roll down a hill in that. Safe.

@@ -109,6 +109,8 @@ public final class Chatter {
 			Floor f = it.next();
 			while (!f.next.isEmpty() && Life.now >= f.busy) {
 				Line l = f.next.pollFirst();
+				// (the owner: "Emma kept talking even after going to sleep": what was waiting its turn when she dropped off)
+				if (l.kind != Kind.URGENT && l.host instanceof net.minecraft.world.entity.TamableAnimal t && Life.STATES.get(t) instanceof Life.S z && z.lying != 0) continue;
 				if (Life.now > l.until || !l.host.isAlive() || l.host.isRemoved() || l.to.isRemoved() || l.host.level() != l.to.level()) continue;
 				speak(f, l);
 			}

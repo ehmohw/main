@@ -341,7 +341,7 @@ p.grave: I leave a little bread. One never knows. | Quiet, now. No clattering. E
 p.old: What a kitchen this must have had! Take me to the kitchen! | A banquet hall! I can hear the forks.
 p.dungeon: Rats! Damp! Mould! I've closed restaurants for LESS! | If it charges, I shall tenderise it.
 p.dread: It smells of milk that has turned. Everything in here has TURNED. | I would not serve this place to my enemies.
-p.deep: I have a biscuit in my hat for emergencies. It is not yet time for the biscuit. | Down here, one remembers that a warm meal is a kind of courage.
+p.deep: I have a cookie in my hat for emergencies. It is not yet time for the cookie. | Down here, one remembers that a warm meal is a kind of courage.
 p.nether: Too hot! Turn it DOWN! Who is on the FLAMES?! | Gently! Slowly! You will burn the bottom! ...It's all bottom.
 p.ruin: Look, a hearth! Somebody made soup here. Good soup, I think. Look at the scorch. | A cracked bowl. That is the saddest thing in any house.
 p.odd: I'm not sure if it is a building or a dessert. | Bizarre! Unbalanced! And yet... one wants a second helping.
@@ -397,7 +397,7 @@ r.boss: {boss} fell. I have been on that side of it. You were kinder than you ne
 r.close: You nearly stopped. If you had, there would have been one fewer voice. I had not understood, before, how much one is.
 r.storm: The sky made a mistake, very loudly, and then it was over. I should like to do it like that.
 low: It is quiet in here today. Not the good quiet. | I counted the worlds again. I should not count them.
-high: I chose a biscuit. There were two kinds. I CHOSE. | I made a joke to a cow. It was not a good joke. It was mine.
+high: I chose a cookie. There were two kinds. I CHOSE. | I made a joke to a cow. It was not a good joke. It was mine.
 fr: {other}, what are you thinking? No - do not tell me. I like that I do not know. | {other}, you walk on my left. I have noticed that I leave room for you. | {other}, if you were a planet, I would have turned the fleet round.
 re: I will keep that. I have a place for things people say to me. It used to be full of orders. | Thank you. I did not know that could be said to one person. | ...That is kind. I am checking whether it is an order. It is not.
 food: golden_carrot ; glow_berries cookie apple bread ; rotten_flesh spider_eye dried_kelp

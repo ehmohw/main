@@ -212,7 +212,7 @@ z.wf: Oh, it's a heart. Oh, somebody bring it in, it's cold out. | I'll just sta
 z.gem: A {gem}. The children used to bring me stones like that. Less shiny. I kept them all. | That would look pretty on the sill.
 @pearlq
 x.eth: {other}! You look like TREASURE! Nobody move! I'm EXPERIENCED! | Would you look at {other}! I've had crowns that did less!
-x.wf: {other}'s lit the ghost lamps! I've seen a whole crew jump overboard at less! | That's a proper haunted look, {other}! Can I borrow it for a council meeting?
+x.wf: {other}'s lit the ghost lamps! I've seen a whole crew jump overboard at less! | That's a real haunted look, {other}! Can I borrow it for a council meeting?
 z.eth: And we just LEAVE it there, do we? Growing up's a terrible thing. | I could have that in my coat in two seconds. I WON'T! I'm only saying! TWO!
 z.wf: That's no lamp. That's somebody. Hats off, you lot. | A cold little beacon. It'll bring somebody home.
 z.gem: A {gem}! Mine! ...I mean, ours! I mean, YOURS! It's a hard habit to break! | I once swapped a boat for a {gem} like that. I still had the boat, after. Don't ask.

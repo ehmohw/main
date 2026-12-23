@@ -41,7 +41,7 @@ public final class Anim {
 		float key = -1;
 		Matrix4f g = new Matrix4f();
 		final Map<String, Quaternionf> rot = new HashMap<>();
-		final Map<String, Vector3f> slip = new HashMap<>();   // (a joint that's gone somewhere of its own: ShoePose)   // [feet]
+		final Map<String, Vector3f> slip = new HashMap<>();   // (a joint that's gone somewhere of its own: SitPose)   // [skirts]
 		final Map<Integer, Matrix4f> w = new HashMap<>();
 		final Map<String, Integer> byRole = new HashMap<>();
 	}
@@ -282,7 +282,7 @@ public final class Anim {
 		boolean biped = who.kind.equals("biped");
 		for (String r = role; r != null && !r.isEmpty() && chain.size() < 12; r = who.parent.get(r)) {
 			chain.add(r);
-			if (biped && who.legs.contains(r) || r.startsWith("foot") && m.slip.containsKey(r)) break;        // (a biped's legs stay planted when its body bows)   // [feet]
+			if (biped && who.legs.contains(r) || r.startsWith("foot") && m.slip.containsKey(r)) break;        // (a biped's legs stay planted when its body bows)   // [feet] was: if (biped && who.legs.contains(r)) break;        // (a biped's legs stay planted when its body bows)
 		}
 		Matrix4f w = new Matrix4f(m.g);
 		Entity host = mc.level.getEntity(hostId);
@@ -295,8 +295,8 @@ public final class Anim {
 			if (pid == null || !(mc.level.getEntity(pid) instanceof Display bone)) continue;
 			Vector3f j = joint(bone, pt);
 			Quaternionf qw = new Quaternionf(ry).mul(q).mul(ryi);
-			Vector3f sl = m.slip.get(chain.get(i));   // [feet]
-			if (sl != null) w.translate(ry.transform(new Vector3f(sl)));   // [feet]
+			Vector3f sl = m.slip.get(chain.get(i));   // [skirts]
+			if (sl != null) w.translate(ry.transform(new Vector3f(sl)));   // [skirts]
 			w.mul(new Matrix4f().translation(j).rotate(qw).translate(-j.x, -j.y, -j.z));
 		}
 		m.w.put(partId, w);
@@ -335,7 +335,7 @@ public final class Anim {
 	static boolean frame(Minecraft mc, ClientLife.Body b, ClientLife.Who who, ClientLife.State s, Motion m, float t, float pt) {
 		Entity host = mc.level.getEntity(b.host);
 		if (host == null) return false;
-		m.key = t; m.w.clear(); m.rot.clear(); m.slip.clear(); m.byRole.clear();   // [feet]
+		m.key = t; m.w.clear(); m.rot.clear(); m.slip.clear(); m.byRole.clear();   // [skirts]
 		for (int i = 0; i < b.parts.length; i++) if (i < b.roles.length && !b.roles[i].isEmpty()) m.byRole.put(b.roles[i], b.parts[i]);
 		Integer rootId = who.body != null ? m.byRole.get(who.body) : null;
 		if (rootId == null && b.parts.length > 0) rootId = b.parts[0];
@@ -385,9 +385,9 @@ public final class Anim {
 		float e = g.isEmpty() ? 0 : smooth(Math.min(Math.min(1, el / 5f), Math.max(0, (s.gTicks - el) / 6f)));
 		boolean sleep = g.equals("sleep");
 		float sl = sleep ? smooth(Math.min(1, el / 8f)) * smooth(Math.max(0, (s.gTicks - el) / 8f)) : 0f;
-		// (SHOES: a whole body's pose, joint by joint, from ShoePose: the server's carrying the shoe, and the skirt, by the same)   // [feet]
-		ShoePose.Pose sp = g.startsWith("shoes/") ? ShoePose.read(g, who.key, el, t) : null;   // [feet]
-		float spw = sp == null ? 0 : smooth(Math.min(1, el / 6f)) * smooth(Math.min(1, (s.gTicks - el) / 9f));   // [feet]
+		// (SITTING, and shoes: a whole body's pose, joint by joint, from SitPose: the server's moving the skirt by the same)   // [skirts]
+		SitPose.Pose sp = SitPose.is(g) ? SitPose.read(g, who.key, el, t) : null;   // [skirts]
+		float spw = sp == null ? 0 : SitPose.ease(el, s.gTicks - el);   // [skirts]
 		boolean sit = g.equals("sit") || g.equals("nap");
 		m.sitAmt += ((sit ? 1 : 0) - m.sitAmt) * Math.min(1, dt * 5);
 		m.napAmt += (((g.equals("nap") || sleep) ? 1 : 0) - m.napAmt) * Math.min(1, dt * 3);
@@ -504,7 +504,7 @@ public final class Anim {
 			case "block" -> gt.z -= 0.05f * e;
 			default -> {}
 		}
-		if (sp != null) gt.y += sp.shift.y * spw;   // [feet]
+		if (sp != null) gt.y += sp.shift.y * spw;   // [skirts]
 		Vector3f feet = new Vector3f();                                  // (its own feet: the origin)
 		if (ANIMLOG) {
 			Vec3 rp = root.getPosition(pt);
@@ -748,16 +748,16 @@ public final class Anim {
 		}
 		// (3.4u, the owner: "having ethereal emma sit messes up her wings" - wings and capes hang from the shoulders nearly to
 		// the ground, so seated (told to sit, or a sit gesture) their tips went under it: they fan back behind instead)
-		float fold = Math.max(Math.max(sitA, smooth(m.seatAmt)), sp == null ? 0 : sp.fold * spw);   // [feet]
+		float fold = Math.max(Math.max(sitA, smooth(m.seatAmt)), sp == null ? 0 : sp.fold * spw);   // [skirts]
 		if (who.kind.equals("biped") && fold > 0.001f && who.body != null) for (var pe : who.parent.entrySet())
 			if ((pe.getKey().contains("wing") || pe.getKey().contains("cape")) && who.body.equals(pe.getValue()))
 				m.rot.merge(pe.getKey(), new Quaternionf().rotateX(FOLD * D * fold), (a, c) -> a.mul(c));
 		// springs: tails, capes, hair, wings, fins (a tail wags on "wag")
-		for (var spr : who.springs.entrySet()) {   // [feet]
-			float[] st = m.spr.computeIfAbsent(spr.getKey(), k -> new float[4]);   // [feet]
-			float w0 = spr.getValue()[0], z = Math.max(0.1f, spr.getValue()[1] / 100f);   // [feet]
+		for (var spr : who.springs.entrySet()) {   // [skirts]
+			float[] st = m.spr.computeIfAbsent(spr.getKey(), k -> new float[4]);   // [skirts]
+			float w0 = spr.getValue()[0], z = Math.max(0.1f, spr.getValue()[1] / 100f);   // [skirts]
 			float swayT = clamp(-m.yawRate * 0.04f, -15, 15), swingT = clamp(-m.speed * 4f, -18, 12);   // (3.4g: a third as hard - they flung)
-			if (g.equals("wag") && who.tail.contains(spr.getKey())) swayT += 35 * (float) Math.sin(t * 1.4) * e;   // [feet]
+			if (g.equals("wag") && who.tail.contains(spr.getKey())) swayT += 35 * (float) Math.sin(t * 1.4) * e;   // [skirts]
 			if (g.equals("dance")) swayT += 15 * (float) Math.sin(t * 0.4) * e;
 			if (g.equals("dance_twirl") || g.equals("dance_pop")) swayT += 26 * (float) Math.sin(t * 0.55) * e;
 			if (g.equals("dance_waltz")) swayT += 20 * (float) Math.sin(t * 0.32) * e;
@@ -773,7 +773,7 @@ public final class Anim {
 			}
 			st[0] = clamp(st[0], -25, 25); st[2] = clamp(st[2], -25, 25);
 			Quaternionf q = new Quaternionf().rotateY(st[0] * D).rotateX(st[2] * D);
-			m.rot.merge(spr.getKey(), q, (a, c) -> a.mul(c));   // [feet]
+			m.rot.merge(spr.getKey(), q, (a, c) -> a.mul(c));   // [skirts]
 		}
 		// 3.4e: the Keeper of Bonds - always a little alive: its two rings of motes tipping and settling (out of step with each
 		// other), its six wings breathing open and shut in a slow ripple from the top pair down, the loom at its heart swaying;
@@ -798,29 +798,31 @@ public final class Anim {
 		// tails with no spring of their own still wag
 		if (g.equals("wag")) for (String tl : who.tail) if (!who.springs.containsKey(tl)) m.rot.merge(tl, new Quaternionf().rotateY(35 * D * (float) Math.sin(t * 1.4) * e), (a, c) -> a.mul(c));
 		if (sleep && (who.kind.equals("biped") || who.kind.equals("robe"))) settle(mc, who, s, m, pt, yaw, sl);
-		if (sp != null) pose(mc, who, m, pt, yaw, sp, spw);   // [feet]
+		if (sp != null) pose(mc, who, m, pt, yaw, sp, spw);   // [skirts]
 		return true;
-	}   // [feet]
+	}   // [skirts]
 
-	/** every joint of ShoePose's to where it says, whatever the pack has it at just now (settle's way: what it hangs from is undone, then its own) */
-	private static void pose(Minecraft mc, ClientLife.Who who, Motion m, float pt, float yaw, ShoePose.Pose p, float w) {   // [feet]
-		Map<String, Quaternionf> was = new HashMap<>();   // [feet]
-		for (String role : p.to.keySet()) {   // [feet]
-			Integer id = m.byRole.get(role);   // [feet]
-			Display.RenderState rs = id == null ? null : RAW.get(id);   // [feet]
-			if (rs == null || !(mc.level.getEntity(id) instanceof Display d)) continue;   // [feet]
-			was.put(role, new Quaternionf().rotationYXZ(-wrap(d.getYRot(pt) - yaw) * D, d.getXRot(pt) * D, 0).mul(new Quaternionf(rs.transformation().get(d.calculateInterpolationProgress(pt)).leftRotation())));   // [feet]
-		}   // [feet]
-		for (String role : was.keySet()) {   // [feet]
-			String up = who.legs.contains(role) || role.startsWith("foot") ? null : who.parent.get(role);   // [feet]
-			while (up != null && !up.isEmpty() && !was.containsKey(up)) up = who.parent.get(up);   // [feet]
-			Quaternionf q = new Quaternionf();   // [feet]
-			if (up != null && was.containsKey(up)) q.set(was.get(up)).mul(new Quaternionf(p.to.get(up)).conjugate());   // [feet]
-			q.mul(p.to.get(role)).mul(new Quaternionf(was.get(role)).conjugate());   // [feet]
-			m.rot.put(role, new Quaternionf().slerp(q, w));   // [feet]
-		}   // [feet]
-		String foot = who.key.equals("keeper") ? "foot" : "leg";   // [feet]
-		m.slip.put(foot + "r", new Vector3f(p.slip[0]).mul(w)); m.slip.put(foot + "l", new Vector3f(p.slip[1]).mul(w));   // [feet]
+	/** every joint of SitPose's to where it says, whatever the pack has it at just now (settle's way: what it hangs from is undone, then its own) */
+	private static void pose(Minecraft mc, ClientLife.Who who, Motion m, float pt, float yaw, SitPose.Pose p, float w) {   // [skirts]
+		Map<String, Quaternionf> was = new HashMap<>();   // [skirts]
+		for (String role : p.to.keySet()) {   // [skirts]
+			Integer id = m.byRole.get(role);   // [skirts]
+			Display.RenderState rs = id == null ? null : RAW.get(id);   // [skirts]
+			if (rs == null || !(mc.level.getEntity(id) instanceof Display d)) continue;   // [skirts]
+			was.put(role, new Quaternionf().rotationYXZ(-wrap(d.getYRot(pt) - yaw) * D, d.getXRot(pt) * D, 0).mul(new Quaternionf(rs.transformation().get(d.calculateInterpolationProgress(pt)).leftRotation())));   // [skirts]
+		}   // [skirts]
+		for (String role : was.keySet()) {   // [skirts]
+			String up = who.legs.contains(role) ? null : who.parent.get(role);   // [skirts]
+			if (role.startsWith("foot")) up = null;   // [feet]
+			while (up != null && !up.isEmpty() && !was.containsKey(up)) up = who.parent.get(up);   // [skirts]
+			Quaternionf q = new Quaternionf();   // [skirts]
+			if (up != null && was.containsKey(up)) q.set(was.get(up)).mul(new Quaternionf(p.to.get(up)).conjugate());   // [skirts]
+			q.mul(p.to.get(role)).mul(new Quaternionf(was.get(role)).conjugate());   // [skirts]
+			m.rot.put(role, new Quaternionf().slerp(q, w));   // [skirts]
+		}   // [skirts]
+		String foot = "leg";   // [skirts]
+		if (who.key.equals("keeper")) foot = "foot";   // [feet]
+		m.slip.put(foot + "r", new Vector3f(p.slip[0]).mul(w)); m.slip.put(foot + "l", new Vector3f(p.slip[1]).mul(w));   // [skirts]
 	}
 
 	/** how far the model trails its body this frame (the host's lag minus the root part's), or null */

@@ -1,6 +1,6 @@
 # 3.6q: what each hangs up of its own. wear: onto an armor stand (item, or item#color). show: into an empty frame. Cheap things only. (Name ~ note)
 @emma
-wear leather_chestplate#ff8ad8: Adventuring Coat ~ There's a biscuit in every pocket.
+wear leather_chestplate#ff8ad8: Adventuring Coat ~ There's a cookie in every pocket.
 wear leather_helmet#ffd0f0: Rain Hat ~ She likes the noise that it makes.
 show cookie: First Prize ~ She awarded it. She also won it.
 show book: Page Two Hundred and Eleven ~ It's a very good page.

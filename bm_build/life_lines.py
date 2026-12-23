@@ -37,7 +37,7 @@ char('emma', V(NB + 'bell', 1.45, 0.12), wet='likes', loves=['minecraft:heart_of
      thunder=['Eep! ...I wasn\'t scared. That was a battle cry.', 'The sky\'s grumpy today!'],
      hurt=['Hey! Nobody hits {you} but me! ...Wait, that came out wrong.', 'Are you okay? Say you\'re okay!'],
      low=['{you}, you\'re hurt - stay behind me, please!', 'Don\'t you dare faint on me!'],
-     kill=['We did it! Did you see that? We DID it!', 'Mum is going to hear ALL about this!'],
+     kill=['We did it! Did you see that? We DID it!', 'Mom is going to hear ALL about this!'],
      rain=['Rain! It\'s like being home, only upside down.', '(she holds her hands out to catch the drops)'],
      cold=['Brr! The kingdom was never this cold.', 'My fingers are turning into icicles!'],
      dance=['Ooh, I love this one!', '(she twirls - and twirls - and twirls)'],
@@ -517,7 +517,7 @@ char('vexis', V(NB + 'bit', 1.05, 0.05), wet='likes', chill='fine', loves=['mine
      love=['For me? For - which one of - oh. There is only the one. Thank you.'], like=['{item}. I have chosen to like it.'], meh=['{item}. It is adequate. I am told that you can say that, and nobody is shot.'],
      hate=['No, thank you. ...Did you hear that? I said NO, and nothing happened. Marvellous.'], fetch=['I have retrieved {item}. Nobody retrieved it FOR me. I bent down.'],
      idle=['(it is watching an ant. It has been watching the same ant for some time.)', 'I had a thought just now, and nobody else had it. I looked round to check.', 'There are eleven kinds of silence. This is the ninth. It is a nice one.',
-           '(it writes its name in the dirt with one finger. Once. It looks at it.)', 'What do you do, when nobody is telling you what to do? ...All of it? At ONCE?', 'I ate a biscuit. Then I wanted another. The first one did not explain the second one.',
+           '(it writes its name in the dirt with one finger. Once. It looks at it.)', 'What do you do, when nobody is telling you what to do? ...All of it? At ONCE?', 'I ate a cookie. Then I wanted another. The first one did not explain the second one.',
            '(it says "I", very quietly, to hear how it sounds)', 'I used to know where everyone was. Now I have to look up. I see much more this way.', 'Is that one a weed? Who decides? ...Then I say that it is a flower.'],
      spot=['We have stood here before. I remember it with only my own memory.'], days=['{days} days. I had a fleet for an age, and I could not tell you one day of it. I can tell you all of these.'],
      bond=['{level}. That is a link. But nobody is at the other end pulling it. I like this kind.'], portal=['A crossing. I will keep hold of your sleeve. It is not for navigation.'],
@@ -536,7 +536,7 @@ MOVES = {'keeper': [('weave', 70, 'end_rod', 6, 'idle', 1.3), ('spread', 60, 'wa
 # 3.4e: the everyone-partners' extras - each one's answer when Bender brings them a stick ('stick'), and when Mr. Capshun
 # interviews them ('interview')
 for _k, (_stick, _iv) in {
-    'emma': ('A stick! A royal sceptre! I knight thee Sir Bender!', 'It\'s the best! Every day\'s an adventure. Can I say hi to Mum?'),
+    'emma': ('A stick! A royal scepter! I knight thee Sir Bender!', 'It\'s the best! Every day\'s an adventure. Can I say hi to Mom?'),
     'celi': ('...It\'s a good stick. Don\'t tell anyone I said that.', 'Cold. Fast. Mostly Leo complaining. Next question.'),
     'leo': ('A fine blade, good dog. I\'ll keep it by my trident.', 'An honour. I keep watch, and {you} keeps finding things that need watching.'),
     'cecil': ('A wand? For ME? ...It\'s crooked. I love it.', 'Darling, I am the main character. Everyone else follows ME.'),
@@ -603,7 +603,7 @@ def scene(name, who, beats, when='idle', weight=1.0, cushions=None, cmax=None):
 scene('mother_and_daughter', ['ava', 'emma'], [
     (0, 0, 'look', 1), (0, 1, 'look', 0), (2, 0, 'say', 'Emma. Come here, let me look at you.'), (40, 1, 'say', 'Muuum. Everyone\'s watching.'),
     (44, 1, 'face', 'happy', 40), (70, 0, 'g', 'hug', 50), (70, 1, 'g', 'hug', 50), (72, 0, 'px', 'heart', 4), (110, 0, 'say', 'You\'ve grown so tall.'),
-    (150, 1, 'say', 'I\'ve grown EXACTLY as tall. ...Thanks, Mum.'), (152, 1, 'g', 'hop', 12)])
+    (150, 1, 'say', 'I\'ve grown EXACTLY as tall. ...Thanks, Mom.'), (152, 1, 'g', 'hop', 12)])
 scene('sisters', ['pearlq', 'ava'], [
     (0, 0, 'look', 1), (0, 1, 'look', 0), (2, 0, 'say', 'Ava! You\'re slouching. Queens don\'t slouch.'), (44, 1, 'say', 'I\'m a ghost, Pearl. I float.'),
     (86, 0, 'say', 'Then float with some STYLE.'), (88, 0, 'g', 'spin', 20), (120, 1, 'g', 'laugh', 30), (122, 1, 'say', 'You haven\'t changed a bit.'),
@@ -613,7 +613,7 @@ scene('twirl_lesson', ['pearlq', 'emma'], [
     (46, 1, 'g', 'spin', 20), (68, 1, 'g', 'spin', 20), (92, 1, 'g', 'flinch', 12), (94, 1, 'say', 'Whoa - dizzy - '), (120, 0, 'g', 'laugh', 30),
     (122, 0, 'say', 'Perfect! You get that from me.')])
 scene('royal_family', ['ava', 'pearlq', 'emma'], [
-    (0, 0, 'look', 2), (0, 1, 'look', 2), (0, 2, 'look', 0), (2, 2, 'say', 'Mum! Aunt Pearl! Group hug!'), (6, 2, 'g', 'hop', 12),
+    (0, 0, 'look', 2), (0, 1, 'look', 2), (0, 2, 'look', 0), (2, 2, 'say', 'Mom! Aunt Pearl! Group hug!'), (6, 2, 'g', 'hop', 12),
     (40, 0, 'g', 'hug', 50), (40, 1, 'g', 'hug', 50), (40, 2, 'g', 'hug', 50), (42, 2, 'px', 'heart', 6), (96, 1, 'say', 'The kingdom\'s finest, together again.'),
     (140, 0, 'say', 'One day it will rise, little one. And you\'ll be there.'), (180, 2, 'say', 'WE\'LL be there.'), (182, 2, 'g', 'cheer', 20)], weight=2)
 scene('shark_and_princess', ['bones', 'emma'], [
@@ -755,7 +755,7 @@ scene('sketch_butterfly', ['gem', 'emma'], [
     (34, 0, 'sketch', 'butterfly', 130, 1), (58, 1, 'face', 'happy', 60), (60, 1, 'say', 'A butterfly! Look - it likes me!'), (64, 1, 'g', 'wave', 30),
     (104, 1, 'g', 'spin', 22), (150, 1, 'say', 'Can I keep it? ...Oh. It\'s gone.'), (152, 1, 'face', 'sad', 30),
     (172, 0, 'sketch', 'crown', 90, 1), (174, 0, 'say', '(the Gem draws a little crown over her head: ^-^)'),
-    (196, 1, 'face', 'happy', 50), (198, 1, 'say', 'A crown! Mum would LOVE this.'), (202, 1, 'g', 'cheer', 20)], weight=1.3)
+    (196, 1, 'face', 'happy', 50), (198, 1, 'say', 'A crown! Mom would LOVE this.'), (202, 1, 'g', 'cheer', 20)], weight=1.3)
 scene('demo_power', ['demo', 'any'], [
     (0, 1, 'look', 0), (2, 0, 'say', '(Democratus goes very still)'), (20, 0, 'face', 'serious', 110), (22, 0, 'g', 'fist', 96),
     (26, 0, 'pxat', 'dust{color:[0.72,0.42,1.0],scale:0.6}', 6, 0.1, 1.62, 0.28, 0.02), (28, 0, 'snd', 'minecraft:block.beacon.power_select', 1.7),
