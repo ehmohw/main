@@ -150,7 +150,8 @@ public final class Bodies {
 	 *  statue follows the player around" (bm.pmstd / bm.pmpet) - and so did any doll near Donado (bm.dolld / bm.donado), and Emma's near Emma. */
 	private static final java.util.Set<String> SET_DOWN = java.util.Set.of("bm.pmstd", "bm.dolld", "bm.emmad", "bm.dstat", "bm.gstat", "bm.knsd", "bm.lepd", "bm.cabprop", "bm.apedestal", "bm.ashow",
 		"bm.don_pen", "bm.don_plate", "bm.frog_hut", "bm.frog_plate", "bm.p29disp", "bm.kttoy", "bm.ezcrumb", "bm.mzanv", "bm.sxmound", "bm.svanc", "bm.omttl", "bm.boomd", "bm.gxcage", "bm.xc_cyan", "bm.xc_green", "bm.xc_red", "bm.xc_violet",
-		"bm.apspit", "bm.apfire", "bm.apglob", "bm.kxboulder", "bm.tuharp", "bm.rwshell", "bm.axfl");
+		"bm.apspit", "bm.apfire", "bm.apglob", "bm.kxboulder", "bm.tuharp", "bm.rwshell", "bm.axfl",
+		"bm.vxw", "bm.vxpy");          // (3.7a, the owner: "vexis is teleporting the broken mech with him in phase 2": the warframe's wreck and the pylons, by Vexis's own bm.vx.. tags)
 
 	static boolean skipPart(Display d) {
 		var tags = d.entityTags();
@@ -184,6 +185,11 @@ public final class Bodies {
 	/** 3.6t (two players' Leos side by side: one left with the other's arms and head): a follower's part carries its owner's number (bm.pid), as the follower does. If
 	 *  they differ, it's another's, however near it is. (Only followers: a boss's or a shopkeeper's parts needn't be numbered alike.) */
 	private static boolean others(net.minecraft.world.scores.Scoreboard sb, net.minecraft.world.scores.Objective pid, Display d, Mob host) {
+		// (3.7a: Admiral Vexis and its three decoys, all bm.vx..: each one's parts are its own)
+		for (String t : d.entityTags()) {
+			if (t.equals("bm.avx_part")) return !host.entityTags().contains("bm.avx");
+			if (t.length() == 7 && t.startsWith("bm.vxc")) return !host.entityTags().contains("bm.vxcl" + t.charAt(6));
+		}
 		if (pid == null || !net.blackmarket.companion.Followers.isPackFollower(host)) return false;
 		var a = sb.getPlayerScoreInfo(d, pid);
 		var b = sb.getPlayerScoreInfo(host, pid);
