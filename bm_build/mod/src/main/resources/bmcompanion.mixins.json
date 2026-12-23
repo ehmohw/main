@@ -8,6 +8,7 @@
 		"VaultKeyMixin",
 		"StoreMixin",
 		"SummonMixin",
+		"DatapacksMixin",
 		"ChunkMapAccess",
 		"ContextSlimAccess",
 		"ArgumentSlimAccess",

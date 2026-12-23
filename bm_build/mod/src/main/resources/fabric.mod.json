@@ -3,13 +3,10 @@
 	"id": "bmcompanion",
 	"version": "${version}",
 	"name": "Black Market Companion",
-	"description": "The Black Market datapack and resource pack in one jar. The world keeps its own copy of the datapack, so removing the mod never touches your world.",
+	"description": "The Black Market: its people, places, items and all their looks, in one mod. No datapack and no resource pack to install.",
 	"license": "All-Rights-Reserved",
 	"environment": "*",
 	"entrypoints": {
-		"preLaunch": [
-			"net.blackmarket.companion.EarlyInstall"
-		],
 		"main": [
 			"net.blackmarket.companion.BMCompanion"
 		],

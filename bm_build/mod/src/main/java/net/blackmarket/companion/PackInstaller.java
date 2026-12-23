@@ -1,36 +1,30 @@
 package net.blackmarket.companion;
 
+import net.fabricmc.loader.api.FabricLoader;
+
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.*;
+import java.nio.file.DirectoryStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
 
 /**
- * Keeps the world's own copy of the Black Market datapack current.
- *
- * World preservation is the whole point: the pack the world runs lives in the world's own datapacks folder, never only
- * inside this jar, so removing the mod leaves the world exactly as a plain datapack install would.
- *  - No Black Market pack in the folder: the bundled one is written as BlackMarket_DP.zip.
- *  - An older one (whatever its file name): it is replaced in place, under the same name, so it stays enabled.
- *  - The same version or a newer one (say, a zip the owner dropped in by hand): left alone.
+ * 3.7d: THERE IS NO DATAPACK ANY MORE. The owner's end state: "the Companion alone". Everything that was in it is in this jar (its functions: body/Store; the rest: data/bm and data/minecraft, which the game
+ * reads from a mod as it does from a datapack), so nothing is put in a world's datapacks folder. A world from before still has the pack there, and a world's own packs go over a mod's: an old one would
+ * quietly undo every change since. So as a world's packs are first looked for (DatapacksMixin: before any of it is read, on a server and in singleplayer), a Black Market pack in the folder is moved out of
+ * it, to the world's own blackmarket_retired folder. Never deleted.
  */
 public final class PackInstaller {
-	public static final String BUNDLED = "/bundled/BlackMarket_DP.zip";
-	public static final String DEFAULT_NAME = "BlackMarket_DP.zip";
-	private static final Pattern VERSION = Pattern.compile("v(\\d+)\\.(\\d+)([a-z]*)");
-
-	public enum Result { INSTALLED, UPDATED, CURRENT, NEWER_KEPT, NO_BUNDLE, FAILED }
-
-	public record Outcome(Result result, String file, String bundled, String found) {}
-
 	private PackInstaller() {}
+	private static final Pattern VERSION = Pattern.compile("v(\\d+)\\.(\\d+)([a-z]*)");
+	static final String AWAY = "blackmarket_retired";
 
 	/** The pack's version (e.g. "3.2g") from its pack.mcmeta description, or null. */
 	public static String versionOf(String mcmeta) {
@@ -39,32 +33,9 @@ public final class PackInstaller {
 		return m.find() ? m.group(1) + "." + m.group(2) + m.group(3) : null;
 	}
 
-	/** -1, 0, 1 as a is older, the same as, or newer than b ("3.2g" vs "3.10a": numbers compare as numbers). */
-	public static int compare(String a, String b) {
-		Matcher x = VERSION.matcher("v" + a), y = VERSION.matcher("v" + b);
-		if (!x.find() || !y.find()) return 0;
-		for (int i = 1; i <= 2; i++) {
-			int c = Integer.compare(Integer.parseInt(x.group(i)), Integer.parseInt(y.group(i)));
-			if (c != 0) return c;
-		}
-		String la = x.group(3), lb = y.group(3);
-		int c = Integer.compare(la.length(), lb.length());
-		return c != 0 ? c : Integer.signum(la.compareTo(lb));
-	}
-
-	public static String bundledVersion() {
-		try (InputStream in = PackInstaller.class.getResourceAsStream(BUNDLED)) {
-			if (in == null) return null;
-			Path tmp = Files.createTempFile("bm_bundled", ".zip");
-			try {
-				Files.copy(in, tmp, StandardCopyOption.REPLACE_EXISTING);
-				return versionOf(mcmetaOf(tmp));
-			} finally {
-				Files.deleteIfExists(tmp);
-			}
-		} catch (IOException e) {
-			return null;
-		}
+	/** this jar's */
+	public static String version() {
+		return FabricLoader.getInstance().getModContainer("bmcompanion").map(m -> m.getMetadata().getVersion().getFriendlyString()).orElse("?");
 	}
 
 	static String mcmetaOf(Path pack) {
@@ -77,68 +48,35 @@ public final class PackInstaller {
 			try (ZipFile z = new ZipFile(pack.toFile())) {
 				ZipEntry e = z.getEntry("pack.mcmeta");
 				if (e == null) return null;
-				try (InputStream in = z.getInputStream(e)) {
-					return new String(in.readAllBytes(), StandardCharsets.UTF_8);
-				}
+				try (InputStream in = z.getInputStream(e)) { return new String(in.readAllBytes(), StandardCharsets.UTF_8); }
 			}
-		} catch (IOException e) {
-			return null;
-		}
+		} catch (IOException e) { return null; }
 	}
 
-	/** Every Black Market pack in the folder, with its version. */
+	/** Every Black Market pack in the folder. */
 	public static List<Path> findPacks(Path datapacks) {
 		List<Path> out = new ArrayList<>();
 		if (!Files.isDirectory(datapacks)) return out;
 		try (DirectoryStream<Path> ds = Files.newDirectoryStream(datapacks)) {
 			for (Path p : ds) if (versionOf(mcmetaOf(p)) != null) out.add(p);
-		} catch (IOException ignored) {
-		}
+		} catch (IOException ignored) {}
 		return out;
 	}
 
-	public static Outcome ensure(Path datapacks) {
-		String bundled = bundledVersion();
-		if (bundled == null) return new Outcome(Result.NO_BUNDLE, null, null, null);
-		Optional<Path> newest = Optional.empty();
-		String newestV = null;
+	/** (from DatapacksMixin) */
+	public static void retire(Path datapacks) {
 		for (Path p : findPacks(datapacks)) {
 			String v = versionOf(mcmetaOf(p));
-			if (newestV == null || compare(v, newestV) > 0) { newest = Optional.of(p); newestV = v; }
-		}
-		try {
-			if (newest.isEmpty()) {
-				write(datapacks.resolve(DEFAULT_NAME));
-				return new Outcome(Result.INSTALLED, DEFAULT_NAME, bundled, null);
+			try {
+				Path away = datapacks.toAbsolutePath().normalize().getParent().resolve(AWAY);
+				Files.createDirectories(away);
+				Path to = away.resolve(p.getFileName().toString());
+				for (int i = 2; Files.exists(to); i++) to = away.resolve(i + "_" + p.getFileName());
+				Files.move(p, to);
+				BMCompanion.LOG.info("Black Market: this world's old datapack (v{}) isn't needed any more: moved to {}/{}", v, AWAY, to.getFileName());
+			} catch (IOException e) {
+				BMCompanion.LOG.error("Black Market: an old datapack (v{}) is in this world and couldn't be moved out: {}. It goes over the mod's own data: please take {} out of the datapacks folder", v, e.toString(), p.getFileName());
 			}
-			Path p = newest.get();
-			int c = compare(bundled, newestV);
-			if (c == 0) return new Outcome(Result.CURRENT, p.getFileName().toString(), bundled, newestV);
-			if (c < 0) return new Outcome(Result.NEWER_KEPT, p.getFileName().toString(), bundled, newestV);
-			if (Files.isDirectory(p)) {
-				// an unzipped folder: leave it be and add the zip beside it would load both, so update only zips
-				return new Outcome(Result.NEWER_KEPT, p.getFileName().toString(), bundled, newestV);
-			}
-			write(p);
-			return new Outcome(Result.UPDATED, p.getFileName().toString(), bundled, newestV);
-		} catch (IOException e) {
-			BMCompanion.LOG.error("Black Market: couldn't write the datapack into {}", datapacks, e);
-			return new Outcome(Result.FAILED, null, bundled, newestV);
-		}
-	}
-
-	/** Written beside the target first, then moved over it, so a crash never leaves half a pack behind. */
-	private static void write(Path target) throws IOException {
-		Files.createDirectories(target.getParent());
-		Path tmp = target.resolveSibling(target.getFileName() + ".bm-tmp");
-		try (InputStream in = PackInstaller.class.getResourceAsStream(BUNDLED)) {
-			if (in == null) throw new IOException("bundled pack missing from the jar");
-			Files.copy(in, tmp, StandardCopyOption.REPLACE_EXISTING);
-		}
-		try {
-			Files.move(tmp, target, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
-		} catch (AtomicMoveNotSupportedException e) {
-			Files.move(tmp, target, StandardCopyOption.REPLACE_EXISTING);
 		}
 	}
 }

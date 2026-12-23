@@ -7,12 +7,14 @@ Everything lives in `bm_build/`.
 - **Checks** (from `bm_build/`, with `BM_OUT=$PWD/out_p2`): `check262.py`, `check_logic.py`, `check262_nbt.py`, `check262_assets.py`, `check_trades.py`, `check_xref.py`, `check_sizes.py` (size toggles). Each must report 0 errors and 0 dead functions.
 - **Deploy** to the test server: `tools/dev.sh --no-build`. New registry entries (a damage type, a dimension, worldgen) need `--restart`:
   a plain reload fails on them and leaves the old pack running.
-- **Package:** `python3 package.py`, which writes `dist/BlackMarket_DP.zip` and `dist/BlackMarket_RP.zip`.
+- **Package:** `python3 package.py`, which writes the jar and the one zip to send (`dist/BlackMarket_<version>.zip`).
 - **Sending a package (the owner's rule):** ONE zip (`dist/BlackMarket_<version>.zip`) holding just the Companion jar, never the bare jar. The jar
-  installs the datapack and carries the resource pack, so those aren't sent separately (3.5u).
-- **The end state (the owner's goal):** the Companion alone. Once the datapack is entirely redundant it is removed, from the
-  package and from the jar (`PackInstaller`'s bundled copy), and only the mod is required. Until then the DP zip stays in the
-  package and the jar keeps installing the pack.
+  is the whole pack: its data, its functions and its resource pack (3.7d).
+- **THERE IS NO DATAPACK ANY MORE (3.7d, the owner's goal: "the Companion alone").** The jar holds everything: functions in `functions.bin` (`body/Store`), the rest as the mod's own `data/bm` and `data/minecraft`, which the
+  game reads as it does a datapack's. Nothing is put in a world. A pack left in a world from before 3.7d would go over the mod's, so `PackInstaller.retire` (`DatapacksMixin`, as a world's packs are first looked for) moves it to
+  the world's `blackmarket_retired` folder. `gen_dp.py` still BUILDS `out_p2/BlackMarket_DP` (the source of both), and `dist/BlackMarket_DP.zip` is only a step on the way into the jar. The jar is zip64 (over 65,535 files).
+  In the dev server the data comes from `dist/BlackMarket_DP.zip`: run `package.py` after editing anything in `out_p2` but a function (for a function, `modstore.py`).
+  Still written as commands inside the mod, and to be Java one system at a time: menus, bosses' minds, dungeons, quests, shops. New work is Java.
 
 ## The Companion mod: retiring the datapack (the owner's rule)
 
@@ -257,8 +259,6 @@ host by `Bodies.kin` (a shared tag stem, NPC with NPC), so a new display that is
   Wait for the next tick's start, as `Park` does. The dev server needs up to 60 s to start: `timeout 60`, or the limit itself kills it.
 - `body/Spoils` (3.6x) - Apophiss's crown and the rest of his win reach whoever won: sure for a winner without `bm.apcrgot` (the pack's own rule is the first win ever, `bm.apk` 1, then 15 in 100; resetting `bm.conq`
   doesn't reset it), off the floor after ten seconds, and given if they left the den before it landed. In a check, rcon cuts a long `data get ... Inventory`: ask `execute if items entity` instead.
-- **A pack edit only reaches a world if the pack's own version goes up** (3.6z): `PackInstaller` leaves a world's pack alone unless the jar's is newer. `package.py` now stamps `VERSION2` on a pack that changed; so bump
-  `VERSION2` before packaging any pack edit, and in a check make sure the world has the new pack (`unzip -p world/datapacks/BlackMarket_DP.zip pack.mcmeta`).
 - **The server's "exited unexpectedly with code 0" was `life/Arrivals`** (3.6z): `ChunkMap.addEntity` throws "Entity is already tracked!" for one it's already showing, and an exception in a tick ends the server. Ask
   `ChunkMapAccess.bm$tracked()` first; whatever the mod does in a tick that the game may refuse goes in a try. Look in `crash-reports/` when a server stops, whatever its exit code.
 - **Never heal a mob with Instant Health** (3.6z): it harms the undead. `p241/tough` killed every guardian, husk and skeleton aboard the Armada. Set `Health` from `max_health`; on a boss with `bm.carm`, `cine/unarm` first.
@@ -270,7 +270,6 @@ host by `Bodies.kin` (a shared tag stem, NPC with NPC), so a new display that is
 - **The pack's functions are the mod's** (3.7b): `modstore.py` (run by `package.py`) packs `out_p2`'s functions into `functions.bin` in the jar (9 MB) and they're left OUT of the datapack's zip; `body/Store` + `StoreMixin`
   hand the game one light object each, read when first run and let go after ten minutes. Idle memory 1.65 GB -> 0.28 GB. After editing a function in `out_p2`, run `python3 modstore.py` before the dev server (it reads the
   mod's copy, and the mod's wins over a datapack's). A line that doesn't parse only shows when it's run: check them all with `-Dbmcompanion.parseall=true` ("every function read, 0 of them bad").
-  **Retiring the datapack, in the owner's words "do them all": 1. functions (done) 2. model code run in Java (done) 3. everything left in the zip into the jar, and no zip.**
 - **Every model's code runs in Java** (3.7c): `body/Rig` reads a function's lines as it's first run (`Store.parse`) and does the poses, placing, models, part tags and kills by owner itself, 185,000 lines, ~14x faster; what it
   doesn't know stays the game's. Displays are found by tag in `Rig.BY` (kept by `Present`). After changing Rig: `BM_JAVA="-Dbmcompanion.rigtest=1" tools/mod_server.sh start` does every line both ways and compares
   ("RIGTEST ... (0 differ)"); `-Dbmcompanion.norig=true` hands all of it back to the game, for an A/B. A part summoned by its own mob is that mob's from then on (`Bodies.born`, `SummonMixin`).

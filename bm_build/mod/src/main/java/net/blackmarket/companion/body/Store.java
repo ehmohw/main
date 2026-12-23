@@ -128,6 +128,8 @@ public final class Store {
 	}
 	private static final boolean NORIG = Boolean.getBoolean("bmcompanion.norig");      // (an A/B: every line the game's)
 
+	public static int size() { return count(); }
+
 	/** (RigTest: every function's lines) */
 	static int count() { return open() ? names.length : 0; }
 	static List<String> text(int i) { return lines(i); }

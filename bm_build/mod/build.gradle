@@ -44,12 +44,14 @@ processResources {
 	inputs.property "version", packVersion
 	inputs.file dpZip
 	inputs.file rpZip
-	from(dpZip) { into 'bundled' }
+	from(zipTree(dpZip)) { include 'data/**' }          // (3.7d: the game reads a mod's data as a datapack's - nothing is put in the world)
 	from(zipTree(rpZip)) { into 'resourcepacks/blackmarket' }
 	filesMatching("fabric.mod.json") {
 		expand "version": packVersion
 	}
 }
+
+jar { zip64 = true }          // (3.7d: with the datapack's files in it, more than 65,535 of them)
 
 tasks.withType(JavaCompile).configureEach {
 	it.options.release = 25
