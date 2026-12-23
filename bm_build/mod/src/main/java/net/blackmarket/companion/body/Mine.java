@@ -35,7 +35,7 @@ public final class Mine {
 			if (f == null) return InteractionResult.PASS;
 			if (f.getOwner() == p) { number(p, f); return InteractionResult.PASS; }
 			TamableAnimal mine = here(p, f);
-			if (mine == null) return InteractionResult.PASS;
+			if (mine == null) { net.blackmarket.companion.life.Quips.clicked(p, f); return InteractionResult.PASS; }       // (3.6y: theirs answers you itself)
 			number(p, mine);
 			Entity to = box(p, mine);
 			again = true;

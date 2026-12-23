@@ -68,6 +68,7 @@ public final class Quips {
 
 	/** (from QuipMixin) true: said by the follower instead, so not sent */
 	public static boolean take(ServerPlayer p, Packet<?> packet) {
+		if (raw) return false;
 		Component c = packet instanceof ClientboundSystemChatPacket s ? s.content() : packet instanceof ClientboundSetActionBarTextPacket a ? a.text() : null;
 		if (c == null || !Roster.ready() || p.level().getServer() == null || !p.level().getServer().isSameThread()) return false;
 		if (Rooms.hush(c)) return true;
@@ -79,11 +80,16 @@ public final class Quips {
 		// 3.5u: one message can be a whole exchange (Emma: "Hi Cecil!"  Cecil: "Hehehe...") - each says its own part, in order. If any of
 		// them isn't here, it stays where it was
 		List<Chatter.Line> out = new ArrayList<>();
-		for (String part : parts(t)) {
+		List<String> said = parts(t);
+		// (3.6y: none of them's yours, nor the one you've just clicked: whose words they are is only known once the tick's over - see HELD)
+		if (!met && said.stream().map(x -> names().get(x.substring(0, x.indexOf(": ")))).noneMatch(k -> own(p, k) != null || asked(p, k) != null)
+				&& said.stream().map(x -> names().get(x.substring(0, x.indexOf(": ")))).allMatch(k -> !npc(p, k) && host(p, k) != null)) { HELD.add(new Held(p, packet, t)); return true; }
+		for (String part : said) {
 			int k = part.indexOf(": ");
 			String name = part.substring(0, k), key = names().get(name), line = part.substring(k + 2).trim();
 			LivingEntity host = met || npc(p, key) ? null : host(p, key);
 			if (host == null) return false;
+			if (host instanceof TamableAnimal g && g.getOwner() == p) SPOKEN.computeIfAbsent(t, x -> new HashMap<>()).putIfAbsent(key, g);
 			while (line.length() > 2 && line.startsWith("\"") && line.endsWith("\"") && line.indexOf('"', 1) == line.length() - 1) line = line.substring(1, line.length() - 1);
 			if (line.isEmpty()) continue;
 			if (host instanceof TamableAnimal g && Hearts.greets(g, Roster.of(g))) continue;          // (3.5v: it says its own hello)
@@ -126,9 +132,53 @@ public final class Quips {
 		return false;
 	}
 
-	/** that follower near p: p's own first */
+	/**
+	 * 3.6y, the owner: "My friend's Emma said bye when I sent mine home." A line for you alone - her goodbye, "I'm still resting" - comes when yours isn't there (or not any more), and was given to the nearest of
+	 * that name, somebody else's. So one that nobody of yours can say waits for the end of the tick: if another player was sent the very same words, and theirs said them, it was theirs you heard, and theirs says
+	 * them to you too; if not, it was yours, and it's shown as the pack sent it.
+	 */
+	private record Held(ServerPlayer p, Packet<?> packet, String text) {}
+	private static final List<Held> HELD = new ArrayList<>();
+	private static final Map<String, Map<String, LivingEntity>> SPOKEN = new HashMap<>();
+	private static boolean raw;
+
+	/** the one p has just clicked, whoever's it is: it answers for itself (body/Mine) */
+	private record Asked(TamableAnimal who, int at) {}
+	private static final Map<java.util.UUID, Asked> ASKED = new HashMap<>();
+	public static void clicked(ServerPlayer p, TamableAnimal f) { ASKED.put(p.getUUID(), new Asked(f, p.level().getServer().getTickCount())); }
+	private static LivingEntity asked(ServerPlayer p, String key) {
+		Asked a = ASKED.get(p.getUUID());
+		if (a == null || p.level().getServer().getTickCount() - a.at > 3 || !a.who.isAlive()) return null;
+		Crew.Info i = Crew.info(a.who);
+		return i != null && i.key().equals(key) ? a.who : null;
+	}
+
+	private static LivingEntity own(ServerPlayer p, String key) { return host(p, key) instanceof TamableAnimal f && f.getOwner() == p ? f : null; }
+
+	static void tick() {
+		if (HELD.isEmpty()) { SPOKEN.clear(); return; }
+		List<Held> now = new ArrayList<>(HELD); HELD.clear();
+		for (Held h : now) {
+			if (h.p.hasDisconnected()) continue;
+			var by = SPOKEN.get(h.text);
+			boolean theirs = by != null && parts(h.text).stream().allMatch(x -> { var w = by.get(names().get(x.substring(0, x.indexOf(": ")))); return w != null && w.isAlive() && w.level() == h.p.level() && w.distanceTo(h.p) <= 40; });
+			if (!theirs) { raw = true; try { h.p.connection.send(h.packet); } finally { raw = false; } continue; }
+			for (String part : parts(h.text)) {
+				int k = part.indexOf(": ");
+				String key = names().get(part.substring(0, k)), line = part.substring(k + 2).trim();
+				LivingEntity w = by.get(key);
+				while (line.length() > 2 && line.startsWith("\"") && line.endsWith("\"") && line.indexOf('"', 1) == line.length() - 1) line = line.substring(1, line.length() - 1);
+				Crew.Info info = Crew.info(w);
+				if (!line.isEmpty()) Chatter.offer(new Chatter.Line(w, key, info != null ? info.name() : part.substring(0, k), info != null ? info.color() : 0xFFFFFF, w instanceof TamableAnimal f ? Roster.of(f) : null, line, h.p, false, Chatter.Kind.PACK, Chatter.patience(Chatter.Kind.PACK)));
+			}
+		}
+		SPOKEN.clear();
+	}
+
+	/** that follower near p: the one p's just clicked, then p's own */
 	private static LivingEntity host(ServerPlayer p, String key) {
-		LivingEntity best = null; double bd = 1e9;
+		LivingEntity best = asked(p, key); double bd = 1e9;
+		if (best != null) return best;
 		for (TamableAnimal f : p.level().getEntitiesOfClass(TamableAnimal.class, p.getBoundingBox().inflate(40), Followers::isPackFollower)) {
 			Crew.Info i = Crew.info(f);
 			if (i == null || !i.key().equals(key) || !f.isAlive()) continue;

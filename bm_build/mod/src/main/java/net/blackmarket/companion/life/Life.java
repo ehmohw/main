@@ -129,6 +129,7 @@ public final class Life {
 		});
 		Reactions.init();
 		Hearts.init();
+		net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(s -> Quips.tick());       // (3.6y: whose words they were)
 		Touch.init();
 		EmmaAxe.init();
 		GearCombos.init();

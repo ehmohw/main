@@ -15,4 +15,7 @@ public class ArrivalHoldMixin {
 	private void bm$hold(Entity e, CallbackInfo ci) {
 		if (Arrivals.hold(e)) ci.cancel();
 	}
+
+	@Inject(method = "removeEntity", at = @At("HEAD"))
+	private void bm$letGo(Entity e, CallbackInfo ci) { Arrivals.letGo(e); }
 }

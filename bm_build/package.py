@@ -41,6 +41,19 @@ def fresh(pk):
     return not any(os.path.getmtime(os.path.join(b, f)) > t for b, _d, fs in os.walk(f'{root}/out_p2/{pk}') for f in fs)
 
 
+# (3.6z) A PACK THAT CHANGED CARRIES THIS VERSION. The jar puts its pack in a world only over an older one (PackInstaller), and only a full build wrote the number: a small fix made in the built pack
+# went out still called v3.6c, and every world kept the pack it had.
+if not fresh('BlackMarket_DP'):
+    import re as _r0
+    _v0 = _r0.search(r"VERSION2 = '(v[^']+)'", open(root + '/gen_dp.py').read()).group(1)
+    for _f in ('pack.mcmeta', 'data/bm/function/load.mcfunction'):
+        _q = f'{root}/out_p2/BlackMarket_DP/{_f}'; _s0 = open(_q, encoding='utf-8').read()
+        _s1 = _r0.sub(r'\bv\d\.\d+[a-z]*(?= \(Java)', _v0, _s0) if _f == 'pack.mcmeta' else _s0.replace(_old, _v0)
+        if _f == 'pack.mcmeta': _old = _r0.search(r'v\d\.\d+[a-z]*(?= \(Java)', _s0).group(0); assert _v0 in _s1
+        if _s1 != _s0: open(_q, 'w', encoding='utf-8').write(_s1)
+    print('the pack says', _v0)
+
+
 _keep = [f'{pk}.zip' for pk in ('BlackMarket_DP', 'BlackMarket_RP') if fresh(pk)]
 for f in os.listdir(dist):
     _p = os.path.join(dist, f)

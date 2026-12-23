@@ -5,6 +5,8 @@
 	"mixins": [
 		"TeleportToOwnerMixin",
 		"ItemTargetAccess",
+		"VaultKeyMixin",
+		"ChunkMapAccess",
 		"ContextSlimAccess",
 		"ArgumentSlimAccess",
 		"ChainSlimAccess",

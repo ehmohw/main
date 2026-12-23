@@ -71,6 +71,14 @@ public final class Arrivals {
 		return false;
 	}
 
+	private static int told;
+	private static void said(String what, Entity e, RuntimeException x) {
+		if (told++ < 20) net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: {} {} {}", e.getType().getDescriptionId(), e.entityTags(), what, x);
+	}
+
+	/** (from ArrivalHoldMixin: the game lets go of it - gone, or out of anyone's sight - before it was ever shown) */
+	public static void letGo(Entity e) { if (!releasing) HELD.remove(e); }
+
 	static void release(java.util.function.Predicate<Entity> which) {
 		var it = HELD.entrySet().iterator();
 		List<Entity> go = new ArrayList<>();
@@ -79,7 +87,10 @@ public final class Arrivals {
 		try {
 			for (Entity e : go) if (!e.isRemoved() && e.level() instanceof ServerLevel l) {
 				if (e instanceof TamableAnimal && Followers.isPackFollower(e)) e.setInvisible(true);      // (3.5t: before it's first sent, not a tick after)
-				l.getChunkSource().addEntity(e);
+				// (3.6z: the owner's server "exited unexpectedly with code 0": the game had begun showing this one already, and says so with an exception that ends the server. Asked first now; and nothing
+				//  that goes wrong with showing one is worth the server)
+				if (((net.blackmarket.companion.mixin.ChunkMapAccess) l.getChunkSource().chunkMap).bm$tracked().containsKey(e.getId())) { said("was shown already", e, null); continue; }
+				try { l.getChunkSource().addEntity(e); } catch (RuntimeException x) { said("couldn't be shown", e, x); }
 			}
 		} finally { releasing = false; }
 	}

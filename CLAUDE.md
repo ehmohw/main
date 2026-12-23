@@ -257,6 +257,14 @@ host by `Bodies.kin` (a shared tag stem, NPC with NPC), so a new display that is
   Wait for the next tick's start, as `Park` does. The dev server needs up to 60 s to start: `timeout 60`, or the limit itself kills it.
 - `body/Spoils` (3.6x) - Apophiss's crown and the rest of his win reach whoever won: sure for a winner without `bm.apcrgot` (the pack's own rule is the first win ever, `bm.apk` 1, then 15 in 100; resetting `bm.conq`
   doesn't reset it), off the floor after ten seconds, and given if they left the den before it landed. In a check, rcon cuts a long `data get ... Inventory`: ask `execute if items entity` instead.
+- **A pack edit only reaches a world if the pack's own version goes up** (3.6z): `PackInstaller` leaves a world's pack alone unless the jar's is newer. `package.py` now stamps `VERSION2` on a pack that changed; so bump
+  `VERSION2` before packaging any pack edit, and in a check make sure the world has the new pack (`unzip -p world/datapacks/BlackMarket_DP.zip pack.mcmeta`).
+- **The server's "exited unexpectedly with code 0" was `life/Arrivals`** (3.6z): `ChunkMap.addEntity` throws "Entity is already tracked!" for one it's already showing, and an exception in a tick ends the server. Ask
+  `ChunkMapAccess.bm$tracked()` first; whatever the mod does in a tick that the game may refuse goes in a try. Look in `crash-reports/` when a server stops, whatever its exit code.
+- **Never heal a mob with Instant Health** (3.6z): it harms the undead. `p241/tough` killed every guardian, husk and skeleton aboard the Armada. Set `Health` from `max_health`; on a boss with `bm.carm`, `cine/unarm` first.
+- `Quips` (3.6z) - a pack line that none of your own followers can say waits for the tick's end (`HELD`): said by another player's follower only if they were sent the same words, else shown as the pack sent it.
+- `body/Vaults` + `VaultKeyMixin` (3.6z) - a vault takes one of the pack's keys by its id, whatever version stamp or Rat Pack mark it carries, and says why it won't open. Vaults open once per player; the Armada's relics too
+  (tags `bm.arel_squad`, `_kennel`, `_mainframe`, `_garden`).
 - `HeistSize` (3.5w, `body/`) - every size toggle held at companion size in the vault; a new size toggle goes in its `SIZES`.
 - `ChaosBoss` - the Gem of Chaos's fight: every blow is shown before it lands. `#cxfight bm.bm` 1 keeps Stalkers away.
 - **Buttons are the mod's (the owner's rule).** A press goes as the mod's packet to `Ui.press`, which runs the compiled router at once: no

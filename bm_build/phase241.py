@@ -412,6 +412,8 @@ def generate(G):
     # (3.2n) the owner: "the vorn in the armada are generally way too easy" - the Armada's own Vorn (its waves, its guards, the
     #  reactors' reinforcements) are tougher than the invasions' ones: twice the health, harder blows, armour, a step quicker.
     fn('p241/tough', ['tag @s add bm.atough',
+                      # (3.6y: a boss's death scene has set some of its health aside (cine/arm): let go first, or that's doubled too - it's taken up again within the second)
+                      'execute if entity @s[tag=bm.carm] run function bm:cine/unarm',
                       'attribute @s minecraft:max_health modifier add bm:armada_hp 1.0 add_multiplied_base',
                       'attribute @s minecraft:attack_damage modifier add bm:armada_dmg 0.6 add_multiplied_base',
                       'attribute @s minecraft:armor modifier add bm:armada_armor 6 add_value',
@@ -419,7 +421,8 @@ def generate(G):
                       'attribute @s minecraft:movement_speed modifier add bm:armada_speed 0.12 add_multiplied_base',
                       'attribute @s minecraft:knockback_resistance modifier add bm:armada_kb 0.4 add_value',
                       'attribute @s minecraft:follow_range modifier add bm:armada_follow 16 add_value',
-                      'effect give @s minecraft:instant_health 1 10 true'])
+                      # (3.6y: was Instant Health, which HARMS the undead: every guardian, husk and skeleton aboard fell dead as it was toughened)
+                      'execute store result entity @s Health float 1 run attribute @s minecraft:max_health get'])
     second.append(f'execute in {END} as @e[type=#bm:hostile,tag=!bm.atough,{BOX}] if entity @s[tag=bm.vorn] run function bm:p241/tough')
     second.append(f'execute in {END} as @e[type=#bm:hostile,tag=!bm.atough,tag=bm.avorn,{BOX}] run function bm:p241/tough')
 
