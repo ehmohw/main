@@ -253,6 +253,8 @@ host by `Bodies.kin` (a shared tag stem, NPC with NPC), so a new display that is
 - `body/Truce` (3.6u) - a player who dies is let off by every follower until they hurt a player or a follower again. A battle mode is the PLAYER's `bm.fmode` (`fm/push` copies it to the followers each second): set on
   a follower alone it lasts a second. In a check, never `kill` a follower to clear it away: it's then on its fainting timer and can't be called.
 - `body/Waves` (3.6v) - never more than two ravagers in the Hollow Throne's waves (rooms 1 and 5: seven spawn points, three mobs each). `Truce` also looks after Donado and Wilfrey, who fight as plain wolves.
+- **Never move a player in the JOIN event** (3.6w): it comes before the game has put them in their world, so they end up in both (Overworld mobs seen in the Throne, "UUID of added entity already exists" in the log).
+  Wait for the next tick's start, as `Park` does. The dev server needs up to 60 s to start: `timeout 60`, or the limit itself kills it.
 - `HeistSize` (3.5w, `body/`) - every size toggle held at companion size in the vault; a new size toggle goes in its `SIZES`.
 - `ChaosBoss` - the Gem of Chaos's fight: every blow is shown before it lands. `#cxfight bm.bm` 1 keeps Stalkers away.
 - **Buttons are the mod's (the owner's rule).** A press goes as the mod's packet to `Ui.press`, which runs the compiled router at once: no
