@@ -1,0 +1,33 @@
+# 3.6r: WHAT EACH LEAVES YOU IN ITS CHEST, now and then (life/Rooms.treat): real things, and yours to take. who | everyday (item*most) | from a better room (60 and up)
+emma | cookie*4 book*2 sweet_berries*6 feather*4 paper*6 | golden_apple*1 lapis_lazuli*6 bm:token*1
+celi | arrow*12 string*4 snowball*8 leather*3 | spectral_arrow*6 iron_ingot*3 bm:token*1
+leo | iron_ingot*2 torch*8 bread*4 cooked_cod*4 | iron_ingot*5 shield*1 lantern*2
+cecil | glowstone_dust*6 redstone*6 glass_bottle*4 rotten_flesh*1 | experience_bottle*4 amethyst_shard*6 ender_pearl*1 bm:token*1
+kw | copper_ingot*4 redstone*6 candle*3 | echo_shard*1 quartz*8 bm:token*1
+demo | bread*5 wheat*8 potato*6 wheat_seeds*10 | hay_block*3 golden_carrot*3 iron_ingot*3
+apo | gold_nugget*9 glass_bottle*2 yellow_dye*4 | gold_ingot*3 emerald*2 bm:token*1
+pearl | gold_nugget*6 cod*4 paper*3 | bm:token*2 emerald*3 gold_ingot*2
+tul | cooked_salmon*4 string*4 prismarine_shard*4 | nautilus_shell*1 gold_nugget*9 bm:token*1
+omega | candle*3 bone_meal*6 book*1 | gold_ingot*2 soul_lantern*2 quartz*8
+fishy | kelp*8 clay_ball*8 lily_pad*3 | prismarine_crystals*4 nautilus_shell*1 sea_lantern*1
+dennis | raw_iron*4 raw_copper*6 coal*8 cobblestone*32 | iron_ingot*6 gunpowder*6
+pistachio | cookie*4 candle*3 feather*4 paper*4 | cake*1 lantern*2 bm:token*1
+ashur | coal*8 charcoal*6 cobblestone*16 gunpowder*3 | firework_rocket*8 blaze_powder*3 magma_cream*3
+chef | baked_potato*5 cooked_chicken*4 bread*4 pumpkin_pie*2 | golden_carrot*4 cooked_beef*6 cake*1
+neighbor | cookie*4 apple*3 honey_bottle*1 | golden_apple*1 note_block*2 bm:token*1
+ava | bread*4 pink_tulip*2 candle*3 white_wool*4 | golden_apple*1 lantern*2 honey_bottle*2
+pearlq | gold_nugget*9 cooked_cod*4 lead*1 | gold_ingot*3 emerald*3 bm:token*1
+bloo | sweet_berries*8 leather*3 bone_meal*6 moss_block*4 | honeycomb*4 glow_berries*8 amethyst_shard*4
+bender | bone*4 stick*8 leather*2 | bm:token*1 iron_nugget*9 cooked_beef*3
+bones | cod*4 kelp*6 bone*3 | prismarine_shard*8 sea_lantern*2 nautilus_shell*1
+capshun | paper*6 ink_sac*3 feather*3 | writable_book*1 book*3 bm:token*1
+kettle | cookie*3 paper*5 red_dye*3 slime_ball*2 | firework_rocket*6 cake*1 slime_ball*5
+henry | cod*3 string*4 rabbit_hide*2 | cooked_salmon*4 phantom_membrane*1 bm:token*1
+nia | string*5 feather*4 cod*3 | rabbit_foot*1 gold_nugget*6 phantom_membrane*1
+lightbringer | torch*12 glowstone_dust*4 sunflower*2 | glowstone*4 gold_ingot*2 lantern*2
+sovereign | iron_nugget*9 candle*2 poppy*3 | iron_ingot*4 obsidian*3 bm:token*1
+glitch | redstone*8 cookie*4 stone_button*3 | ender_pearl*1 repeater*2 bm:token*1
+gdoodle | gold_nugget*7 egg*3 feather*3 | gold_ingot*3 golden_carrot*3 bm:token*1
+gem | pink_dye*4 blue_dye*4 yellow_dye*4 paper*4 | amethyst_shard*8 painting*2 lapis_lazuli*8
+keeper | string*6 white_wool*4 red_dye*3 | lead*2 name_tag*1 bm:token*1
+vexis | cookie*2 dandelion*3 redstone*6 stone*8 | iron_ingot*4 quartz*8 bm:token*1

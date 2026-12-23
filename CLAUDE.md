@@ -231,6 +231,9 @@ host by `Bodies.kin` (a shared tag stem, NPC with NPC), so a new display that is
   (cheap items only), favourites `tastes.txt`: a new main follower needs all three. World data: `bmcompanion_rooms.json`.
 - Rooms (3.6q): `furnish.txt` (blocks, framed things, paintings loved and feared), `furnish_own.txt` (what each hangs on an armor stand or in a frame), comforts everyone likes in `Rooms.COMFORTS`. **Nothing a
   follower puts out may be worth stealing (the owner's rule):** keepsakes are named paper with the thing's `item_model`, stand pieces have no armor, enchanting or repair. A thing is known by its number: append, never insert.
+- Rooms (3.6r): their notes on a lectern and their talk of the room when out (`notes.txt`: `n.*`, `o.*`), presents in the chest that are real and yours (`treats.txt`), showpieces (`furnish_own2.txt`; armor is leather under any
+  look), Dread Nights at home (`r.dread`; `#dnight` is set aside only while the body is made), neighbors' envy and criticism (`v.*`). Size switches are forced to companion size on the stand unless the room is a hall.
+  A slot that already carries its article goes through `Rooms.with`, which drops it after "that", "your"...; `the()` for a thing that's there already. To test a Dread Night: `bm:admin/dread_night` at night, never the score alone.
 - `Chase` also carries a friend (3.6n, `carry.txt`); `gear/Treads` - the Tombstride Treads' step; heads tip back for a player overhead (client `Anim.above`: the head's own tracking only shows during a gesture).
 - `Forms` (3.6p) - Ethereal and Wraithfire: taking one, wearing it, seeing another in one, pair talks (`forms.txt`, `form_talks.txt`), and going to look at a gem, the Ethereal Gem or a Wraithfire Heart that's
   set down (`bm.gh_<el>`, `bm.eshr_hit`, `bm.wfh`). A new main follower needs its `x.*` and `z.*` lines; one that takes the forms, `e.*` / `w.*` / `y.*` too and its score in `Forms.of`.

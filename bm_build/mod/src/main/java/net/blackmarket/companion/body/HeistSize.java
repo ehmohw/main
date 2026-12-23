@@ -23,6 +23,8 @@ public final class HeistSize {
 	private static final List<Size> SIZES = List.of(new Size("bm.apcs", 1, "bm.appet"), new Size("bm.omcs", 1, "bm.ompet"), new Size("bm.rwcs", 1, "bm.rwpet"), new Size("bm.hxcs", 1, "bm.hxpet"),
 		new Size("bm.gucs", 1, "bm.gqpet"), new Size("bm.lhcs", 1, "bm.lhpet"), new Size("bm.xvsz", 1, "bm.xvpet"), new Size("bm.xbsz", 0, "bm.xbpet"),
 		new Size("bm.rqcs", 0, "bm.rypet"), new Size("bm.ttcs", 0, "bm.tlpet"), new Size("bm.tvcs", 0, "bm.twpet"));
+	/** 3.6r (life/Rooms): each size switch, and the value that means companion size */
+	public static java.util.Map<String, Integer> small() { java.util.Map<String, Integer> m = new java.util.HashMap<>(); for (Size z : SIZES) m.put(z.obj, z.small); return m; }
 	private static final String IN = "bm.hsz";
 
 	public static void tick(ServerPlayer p) {

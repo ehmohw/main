@@ -43,6 +43,8 @@ import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.FenceBlock;
 import net.minecraft.world.level.block.FenceGateBlock;
 import net.minecraft.world.level.block.IronBarsBlock;
+import net.minecraft.world.level.block.LecternBlock;
+import net.minecraft.world.level.block.entity.LecternBlockEntity;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.TrapDoorBlock;
@@ -82,7 +84,7 @@ public final class Rooms {
 
 	// ------------------------------------------------------------------------------------------------ what's kept with the world
 	static final class Room { String dim, owner, ownerName, key; int x, y, z; }
-	static final class Home { int best; long visitDay = -1; boolean moved; Map<String, Long> taken = new HashMap<>(); Set<String> put = new HashSet<>(), shown = new HashSet<>(), kinds = new HashSet<>(), feared = new HashSet<>(); }
+	static final class Home { int best; long visitDay = -1; boolean moved; Map<String, Long> taken = new HashMap<>(); Set<String> put = new HashSet<>(), shown = new HashSet<>(), kinds = new HashSet<>(), feared = new HashSet<>(), noted = new HashSet<>(), talked = new HashSet<>(); List<String> news = new ArrayList<>(), wants = new ArrayList<>(); long noteDay = -1, treatDay = -1; String treat, seen; }
 	static final class Data { Map<String, Room> rooms = new HashMap<>(); Map<String, Home> homes = new HashMap<>(); }
 	private static Data data = new Data();
 	private static Path file;
@@ -90,24 +92,25 @@ public final class Rooms {
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
 	/** kind: b in a chest, w on an armor stand, s in a frame (furnish_own.txt) */
-	record Thing(net.minecraft.world.item.Item item, String name, String note, char kind, int dye) {}
+	record Thing(net.minecraft.world.item.Item item, String name, String note, char kind, int dye, String trim) {}
 	record Taste(List<String> blocks, Set<String> items, Set<String> loves, Set<String> fears) {}
+	private static final Map<String, String[][]> TREATS = new HashMap<>();
 	private static final Map<String, Taste> LIKES = new HashMap<>();
 	record Pic(String id, String name, Vec3 at) {}
 	private static final Map<String, List<Thing>> THINGS = new HashMap<>();
 
 	// ------------------------------------------------------------------------------------------------ and what isn't
 	static final class Scan {
-		boolean closed, bed, light; int score, decor, favs, seats, gifts, frames; final Map<String, String> loved = new LinkedHashMap<>(); final Set<String> comforts = new HashSet<>();
-		final List<ArmorStand> racks = new ArrayList<>(); final List<ItemFrame> hung = new ArrayList<>(); final List<Pic> love = new ArrayList<>(), fear = new ArrayList<>();
+		boolean closed, bed, light; int tall, score, decor, favs, seats, gifts, frames; final Map<String, String> loved = new LinkedHashMap<>(), around = new HashMap<>(); final List<Pic> pics = new ArrayList<>(); final Set<String> comforts = new HashSet<>();
+		final List<BlockPos> lecterns = new ArrayList<>(); final List<ArmorStand> racks = new ArrayList<>(); final List<ItemFrame> hung = new ArrayList<>(); final List<Pic> love = new ArrayList<>(), fear = new ArrayList<>();
 		final Set<BlockPos> cells = new HashSet<>(); final List<BlockPos> stands = new ArrayList<>(), boxes = new ArrayList<>(), beds = new ArrayList<>(), liked = new ArrayList<>();
 		final List<ItemFrame> empty = new ArrayList<>();
 	}
 	static final class Live {
 		String id; Room r; Home h; TamableAnimal host; ArmorStand anchor; Scan scan;
-		int scanAt = -1000, retry, nextAct, nextStock, nextHint, lastIn = -100000, outside, changed, seenScore = -1, miss, taskUntil;
+		int scanAt = -1000, retry, nextAct, nextStock, nextHint, nextDread, nextChat, lastIn = -100000, outside, changed, seenScore = -1, miss, taskUntil;
 		String task = ""; BlockPos at; Cushion cushion;
-		String visiting; int visitAt; boolean arrived, answered; Pic pic; ArmorStand rack; final Map<String, Integer> gone = new HashMap<>();
+		String visiting; int visitAt; boolean arrived, answered; int remark; String about; Pic pic; ArmorStand rack; final Map<String, Integer> gone = new HashMap<>();
 	}
 	private static final Map<String, Live> LIVE = new HashMap<>();
 	private static final Map<UUID, Integer> STRAY = new HashMap<>(), TOLD = new HashMap<>();
@@ -122,15 +125,18 @@ public final class Rooms {
 			if (l.startsWith("@")) { who = l.substring(1).trim(); THINGS.put(who, new ArrayList<>()); continue; }
 			int c = l.indexOf(": "), t = l.indexOf(" ~ ");
 			var item = BuiltInRegistries.ITEM.getOptional(Identifier.withDefaultNamespace(l.substring(0, c)));
-			if (item.isPresent()) THINGS.get(who).add(new Thing(item.get(), l.substring(c + 2, t), l.substring(t + 3), 'b', -1));
+			if (item.isPresent()) THINGS.get(who).add(new Thing(item.get(), l.substring(c + 2, t), l.substring(t + 3), 'b', -1, null));
 		}
-		for (String l : Words.lines("furnish_own.txt")) {                                            // (after its belongings: a thing is known by its number)
+		// (after its belongings, the second file after the first: a thing is known by its number)
+		Pattern own = Pattern.compile("(wear|show|keep) (\\w+)(?:#(\\w+))?(?:\\+(\\w+/\\w+))?: (.+?) ~ (.+)");
+		for (String file : new String[] { "furnish_own.txt", "furnish_own2.txt" }) for (String l : Words.lines(file)) {
 			if (l.startsWith("@")) { who = l.substring(1).trim(); continue; }
-			int c = l.indexOf(": "), t = l.indexOf(" ~ "), h = l.indexOf('#');
-			String id = l.substring(5, h > 0 && h < c ? h : c);
-			var item = BuiltInRegistries.ITEM.getOptional(Identifier.withDefaultNamespace(id));
-			if (item.isPresent()) THINGS.get(who).add(new Thing(item.get(), l.substring(c + 2, t), l.substring(t + 3), l.startsWith("wear") ? 'w' : 's', h > 0 && h < c ? Integer.parseInt(l.substring(h + 1, c), 16) : -1));
+			Matcher m = own.matcher(l);
+			var item = m.matches() ? BuiltInRegistries.ITEM.getOptional(Identifier.withDefaultNamespace(m.group(2))) : Optional.<net.minecraft.world.item.Item>empty();
+			if (item.isPresent()) THINGS.get(who).add(new Thing(item.get(), m.group(5), m.group(6), switch (m.group(1)) { case "wear" -> 'w'; case "show" -> 's'; default -> 'b'; }, m.group(3) == null ? -1 : Integer.parseInt(m.group(3), 16), m.group(4)));
+			else net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: {}: {}", file, l);
 		}
+		for (String l : Words.lines("treats.txt")) { String[] w = l.split(" \\| "); TREATS.put(w[0].trim(), new String[][] { w[1].trim().split(" "), w[2].trim().split(" ") }); }
 		for (String l : Words.lines("furnish.txt")) {
 			String[] w = l.split(" \\| ");
 			LIKES.put(w[0].trim(), new Taste(List.of(w[1].trim().split(" ")), Set.of(w[2].trim().split(" ")), Set.of(w[3].trim().split(" ")), Set.of(w[4].trim().split(" "))));
@@ -146,7 +152,7 @@ public final class Rooms {
 
 	static void load(MinecraftServer s) {
 		file = s.getWorldPath(LevelResource.ROOT).resolve("data").resolve("bmcompanion_rooms.json");
-		data = new Data(); LIVE.clear(); STRAY.clear(); TOLD.clear(); hushUntil = -1; dirty = false;
+		data = new Data(); LIVE.clear(); TALK.clear(); BY.clear(); STRAY.clear(); TOLD.clear(); hushUntil = -1; dirty = false;
 		try { if (Files.exists(file)) { Data d = GSON.fromJson(Files.readString(file), Data.class); if (d != null && d.rooms != null && d.homes != null) data = d; } }
 		catch (Exception e) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: followers' rooms didn't load: {}", e.toString()); }
 	}
@@ -260,7 +266,9 @@ public final class Rooms {
 			away(l); LIVE.remove(id); data.rooms.remove(id); dirty = true; return;
 		}
 		l.miss = 0;
-		if (l.scan == null || Life.now - l.scanAt >= 100) { l.scan = scan(lv, f, r); l.scanAt = Life.now; }
+		if (l.scan == null || Life.now - l.scanAt >= 100) { l.scan = scan(lv, f, r); l.scanAt = Life.now; news(l); if (l.anchor != null) size(s, l, l.anchor); }
+		// (carried off - a boat, a portal, a push: put away, and home again in a moment)
+		if (l.host != null && (l.host.level() != lv || l.host.distanceToSqr(Vec3.atCenterOf(b)) > 56 * 56)) { away(l); l.retry = Life.now + 40; return; }
 		if (out(s, r)) { if (l.host != null) away(l); l.retry = Life.now + 60; return; }
 		if (l.host == null || !l.host.isAlive()) {
 			if (l.host != null) { away(l); l.retry = Life.now + 200; }
@@ -293,7 +301,12 @@ public final class Rooms {
 		hushUntil = Life.now + 5;
 		Life.at(a, "function bm:p21/pid");
 		Life.at(a, "scoreboard players operation #ff bm.pid = @s bm.pid");
-		Life.at(a, "execute at @s run function bm:p68/spawn_" + l.r.key);
+		// (the owner: "non-active followers with assigned rooms should still be out on dread nights": they won't be CALLED on one, but they're home already)
+		boolean dread = dread(s, lv);
+		size(s, l, a);
+		if (dread) Life.at(a, "scoreboard players set #dnight bm.bm 0");
+		try { Life.at(a, "execute at @s run function bm:p68/spawn_" + l.r.key); }
+		finally { if (dread) Life.at(a, "scoreboard players set #dnight bm.bm 1"); }
 		var pid = sb.getObjective("bm.pid");
 		var mine = pid == null ? null : sb.getPlayerScoreInfo(a, pid);
 		if (mine != null) for (TamableAnimal t : lv.getEntitiesOfClass(TamableAnimal.class, a.getBoundingBox().inflate(10), x -> x.entityTags().contains("bm.ffpet"))) {
@@ -307,6 +320,27 @@ public final class Rooms {
 		l.host.setHealth(l.host.getMaxHealth());
 		if (!l.scan.cells.contains(l.host.blockPosition())) l.host.teleportTo(v.x, v.y, v.z);
 		l.nextAct = Life.now + 60; l.task = ""; l.visiting = null; l.outside = 0;
+	}
+
+	static boolean dread(MinecraftServer s, ServerLevel lv) {
+		var o = s.getScoreboard().getObjective("bm.bm");
+		var i = o == null ? null : s.getScoreboard().getPlayerScoreInfo(ScoreHolder.forNameOnly("#dnight"), o);
+		return i != null && i.value() == 1 && lv.dimension() == net.minecraft.world.level.Level.OVERWORLD;
+	}
+
+	/** (the owner: "Ensure large followers like Apophiss don't go into full size mode (unless the room fits them)") Companion size at home; its full size only if that's
+	 *  what you've chosen for it, and it's a hall: seven blocks clear, and the floor to go with it. (The pack reads its owner's switch all the time: here, the stand's.) */
+	private static void size(MinecraftServer s, Live l, ArmorStand a) {
+		boolean hall = l.scan.closed && l.scan.tall >= 7 && l.scan.stands.size() >= 80;
+		var sb = s.getScoreboard();
+		for (var z : net.blackmarket.companion.body.HeistSize.small().entrySet()) {
+			var o = sb.getObjective(z.getKey());
+			if (o == null) continue;
+			var his = sb.getPlayerScoreInfo(ScoreHolder.forNameOnly(l.r.ownerName), o);
+			int want = hall && his != null ? his.value() : z.getValue();
+			var now = sb.getPlayerScoreInfo(a, o);
+			if (now == null || now.value() != want) sb.getOrCreatePlayerScore(a, o).set(want);
+		}
 	}
 
 	private static void away(Live l) {
@@ -375,6 +409,7 @@ public final class Rooms {
 			if (st.getLightEmission() >= 7) s.light = true;
 			if (st.getBlock() instanceof BedBlock && st.getValue(BedBlock.PART) == BedPart.HEAD) { s.bed = true; s.beds.add(p); }
 			comfort(s, id, st);
+			if (st.getBlock() instanceof LecternBlock) s.lecterns.add(p);
 			if (likes(r.key, st, id)) { s.loved.putIfAbsent(id, nice(id)); if (s.liked.size() < 32) s.liked.add(p); }
 			else if (st.is(BlockTags.FLOWERS)) decor.add(id);
 			else for (String k : DECOR) if (id.contains(k)) { decor.add(id); break; }
@@ -385,6 +420,7 @@ public final class Rooms {
 		}
 		for (BlockPos c : s.cells) if (lv.getBlockState(c).getCollisionShape(lv, c).isEmpty() && lv.getFluidState(c).isEmpty() && lv.getBlockState(c.above()).getCollisionShape(lv, c.above()).isEmpty()
 			&& lv.getBlockState(c.below()).isFaceSturdy(lv, c.below(), Direction.UP)) s.stands.add(c);
+		for (BlockPos c : s.stands) { int h = 1; while (h < 12 && s.cells.contains(c.above(h))) h++; s.tall = Math.max(s.tall, h); }
 		AABB box = null;
 		for (BlockPos c : s.cells) box = box == null ? new AABB(c) : box.minmax(new AABB(c));
 		int hung = 0;
@@ -397,6 +433,7 @@ public final class Rooms {
 				var v = p.getVariant();
 				String id = v.unwrapKey().map(k -> k.identifier().getPath()).orElse("");
 				Pic pic = new Pic(id, v.value().title().map(Component::getString).orElse("that picture"), p.position());
+				s.pics.add(pic);
 				if (taste != null && taste.loves.contains(id)) { s.love.add(pic); s.loved.putIfAbsent("painting:" + id, pic.name); }
 				if (taste != null && taste.fears.contains(id)) s.fear.add(pic);
 			}
@@ -413,6 +450,13 @@ public final class Rooms {
 			s.seats = lv.getEntitiesOfClass(Cushion.class, box, c -> true).size();
 		}
 		for (BlockPos p : s.boxes) if (lv.getBlockEntity(p) instanceof ShelfBlockEntity x) for (ItemStack i : x.getItems()) if (!i.isEmpty()) shown(s, i, r);
+		// (things that aren't blocks: Leo's armor stands, a painting for the Gem, Henry's cushion)
+		List<String> fond = new ArrayList<>(); if (Tastes.of(r.key) != null) fond.addAll(Tastes.of(r.key).blocks()); if (taste != null) fond.addAll(taste.blocks);
+		if (fond.contains("armor_stand") && !s.racks.isEmpty()) s.loved.put("armor_stand", "an armor stand");
+		if (fond.contains("painting") && s.comforts.contains("picture")) s.loved.put("painting", "a painting");
+		if (fond.contains("cushion") && s.seats > 0) s.loved.put("cushion", "a cushion");
+		for (String d : decor) s.around.put(d, nice(d));
+		s.around.putAll(s.loved);
 		s.decor = decor.size() + hung;
 		s.favs = s.loved.size();
 		int fav = taste == null ? Math.min(24, Math.max(0, s.decor - 6) * 6) : Math.min(24, s.favs * 4);
@@ -471,17 +515,46 @@ public final class Rooms {
 			if (st.lookUntil < Life.now) st.lookId = -1;
 		}
 		boolean close = near.distanceTo(f) < 14, trance = f.entityTags().contains(Trance.TAG);
+		boolean dread = dread(s, lv);
+		if (dread && l.visiting != null) l.visitAt = -100000;                                      // (home, now)
 		if (l.visiting != null) { visit(lv, l, st, near, close); return; }
 		if (trance) return;
+		if (dread && st != null) { night(lv, l, st, own != null ? own : near); return; }
 		if (own != null) welcome(l, st, own);
 		belongings(lv, l, st, near);
 		if (st == null) { if (Life.now >= l.nextAct && f.getNavigation().isDone()) { l.nextAct = Life.now + 100 + rnd(160); wander(l, null); } tether(l, null); return; }
 		if (doing(lv, l, st, near, close)) return;
+		if (Life.free(st) && st.moveTo == null && writes(lv, l, st)) return;
 		if (tether(l, st) || Life.now < l.nextAct || !Life.free(st) || st.moveTo != null) return;
 		choose(lv, l, st, near, close);
 	}
 
 	private static int rnd(int n) { return ThreadLocalRandom.current().nextInt(n); }
+
+	private static final Set<String> SCARED = Set.of("pearl", "fishy", "pistachio", "kettle", "ashur", "capshun", "glitch", "nia", "bender", "gem", "bones", "vexis", "gdoodle", "chef");
+	/** a Dread Night: it stays in. The nervous get into a corner; the rest stand where they can see the door. Come in, and they'll tell you to stay safe. */
+	private static void night(ServerLevel lv, Live l, Life.S st, ServerPlayer p) {
+		TamableAnimal f = l.host;
+		boolean scared = SCARED.contains(l.r.key);
+		if (st.lying != 0 || !l.task.isEmpty() && !l.task.equals("dread")) stop(l);
+		if (l.task.isEmpty() && Life.free(st) && st.moveTo == null && !l.scan.stands.isEmpty() && Life.now >= l.nextAct) {
+			BlockPos at = l.scan.stands.get(0); double best = -1e9;
+			BlockPos door = new BlockPos(l.r.x, l.r.y, l.r.z);
+			for (BlockPos b : l.scan.stands) {
+				int walls = 0; for (Direction d : Direction.Plane.HORIZONTAL) if (!l.scan.cells.contains(b.relative(d))) walls++;
+				double v = scared ? walls * 6 + Math.sqrt(b.distSqr(door)) : -Math.abs(Math.sqrt(b.distSqr(door)) - 2.5);
+				if (v > best) { best = v; at = b; }
+			}
+			task(l, st, "dread", null, Vec3.atBottomCenterOf(at), 0);
+		}
+		if (Life.now % 80 < 20) {
+			Life.face(f, st.r, scared ? "surprised" : "angry", 120);
+			if (scared) Life.gesture(f, Life.chance(0.6) ? "flinch" : "lean", 40, -1);
+		}
+		boolean in = l.scan.cells.contains(p.blockPosition()) || l.scan.cells.contains(p.blockPosition().above());
+		if (p.distanceTo(f) < 16) { st.lookId = p.getId(); st.lookUntil = Life.now + 40; f.getLookControl().setLookAt(p, 30, 30); }
+		if (in && Life.now >= l.nextDread && Words.say(p, f, Dangers.word(l.r.key, "r.dread"), l.nextDread == 0 || Life.now - l.nextDread > 1200 ? Chatter.Kind.ANSWER : Chatter.Kind.REACT, "", "")) l.nextDread = Life.now + 700 + rnd(500);
+	}
 
 	/** you've come in; you've done it up; what's wanting */
 	private static void welcome(Live l, Life.S st, ServerPlayer p) {
@@ -492,7 +565,7 @@ public final class Rooms {
 		boolean lines = st != null;
 		int score = l.scan.score;
 		if (l.seenScore != score) { l.seenScore = score; l.changed = Life.now; }
-		boolean fresh = Life.now - l.lastIn > 1200;
+		boolean fresh = Life.now - l.lastIn > 500;
 		l.lastIn = Life.now;
 		if (st != null && st.lying != 0) return;                                                    // (let it sleep)
 		if (lines && l.h.moved) {
@@ -530,7 +603,19 @@ public final class Rooms {
 			return;
 		}
 		if (!lines) return;
+		if (l.h.treat != null) {
+			if (Words.say(p, f, with(Objects.requireNonNullElse(Dangers.word(key, "r.treat"), ""), "{thing}", l.h.treat), Chatter.Kind.ANSWER, "happy", "nod")) { l.h.treat = null; dirty = true; }
+			return;
+		}
 		if (fresh) { Words.say(p, f, Dangers.word(key, "r.home"), Chatter.Kind.REACT, "happy", "wave"); return; }
+		// (the owner: "Ensure these followers still greet and chatter with the player when they're in their room")
+		if (l.nextChat == 0) l.nextChat = Life.now + 300 + rnd(300);
+		if (Life.now >= l.nextChat && Chatter.quiet(p)) {
+			String chat = Life.chance(0.3) ? null : Dangers.word(key, "r.chat");
+			st.lookId = p.getId(); st.lookUntil = Life.now + 100;
+			if (chat == null ? Life.say(st, "idle", null, false) : Words.say(p, f, chat, Chatter.Kind.IDLE, "happy", "")) { l.nextChat = Life.now + 700 + rnd(900); return; }
+			l.nextChat = Life.now + 100;
+		}
 		if (Life.now < l.nextHint || !Chatter.quiet(p)) return;
 		List<String> want = new ArrayList<>();
 		if (!l.scan.closed) want.add("r.open");
@@ -561,7 +646,7 @@ public final class Rooms {
 		Map.entry("water_cauldron", "a cauldron of water"), Map.entry("lava_cauldron", "a cauldron of lava"), Map.entry("magma", "a magma block"), Map.entry("sculk", "a bit of sculk"), Map.entry("chiseled_quartz", "some carved quartz"),
 		Map.entry("tripwire", "a tripwire hook"), Map.entry("potted", "a potted plant"), Map.entry("gold", "a block of gold"), Map.entry("netherite_boots", "some boots"), Map.entry("brown_carpet", "a brown carpet"), Map.entry("vine", "a few vines"), Map.entry("clock", "a clock"), Map.entry("cartography", "a cartography table"), Map.entry("repeater", "a repeater"), Map.entry("redstone", "some redstone"), Map.entry("flowering", "a flowering azalea"), Map.entry("chain", "a length of chain"),
 		Map.entry("iron_chain", "a length of chain"), Map.entry("trapdoor", "a trapdoor"), Map.entry("enchanting_table", "an enchanting table"), Map.entry("anvil", "an anvil"), Map.entry("observer", "an observer"), Map.entry("shroomlight", "a shroomlight"));
-	private static final Set<String> SKIP = Set.of("chiseled", "command", "fire", "lava", "shield", "string", "armor_stand", "painting", "cushion", "farmland");
+	private static final Set<String> SKIP = Set.of("chiseled", "command", "fire", "lava", "shield", "string", "farmland");
 
 	/** words you'd say "some" to, not "a" */
 	private static final Set<String> SOME = Set.of("wool", "glass", "planks", "bricks", "stone", "ice", "moss", "leaves", "petals", "sand", "quartz", "copper", "prismarine", "kelp", "sponge", "vine", "mushroom", "roots", "coral", "obsidian", "blackstone",
@@ -600,18 +685,28 @@ public final class Rooms {
 	private static boolean own(Live l, char kind) { return next(l, kind) >= 0; }
 	private static int next(Live l, char kind) {
 		List<Thing> a = THINGS.get(l.r.key);
-		if (a != null) for (int i = 0; i < a.size(); i++) if (a.get(i).kind == kind && !l.h.put.contains(String.valueOf(i)) && !l.h.taken.containsKey(String.valueOf(i))) return i;
-		return -1;
+		List<Integer> can = new ArrayList<>();
+		if (a != null) for (int i = 0; i < a.size(); i++) if (a.get(i).kind == kind && !l.h.put.contains(String.valueOf(i)) && !l.h.taken.containsKey(String.valueOf(i))) can.add(i);
+		return can.isEmpty() ? -1 : can.get(rnd(can.size()));
 	}
 
 	/** a name put into a line, with a capital where a sentence starts, and all in capitals for one who talks in them */
+	private static final Pattern ARTICLE = Pattern.compile("^(a|an|some|the) "), NONE = Pattern.compile("(?i)\\b(a|an|the|that|this|your|my|its|no|one|good|proper|unusual|whole) $");
+	/** one that's there already: "a lectern" -> "the lectern" (a painting's name stays as it is) */
+	private static String the(String t) { return t == null ? null : t.replaceFirst("^(a|an|some) ", "the "); }
+
 	static String with(String line, String slot, String t) {
+		if (line == null) return null;
 		StringBuilder b = new StringBuilder(line);
-		boolean loud = line.replace(slot, "").chars().noneMatch(Character::isLowerCase) && line.length() > slot.length() + 8;
+		boolean loud = line.replace(slot, "").chars().noneMatch(Character::isLowerCase) && line.replace(slot, "").chars().filter(Character::isUpperCase).count() >= 14;
 		for (int i; (i = b.indexOf(slot)) >= 0; ) {
 			String before = b.substring(0, i).replaceAll("[\\s\"'(]+$", "");
+			// ("that a lectern" -> "that lectern"; but "is that a lectern?")
+			String t0 = t;
+			if (ARTICLE.matcher(t).find() && NONE.matcher(b.substring(0, i)).find() && !b.substring(0, i).toLowerCase(Locale.ROOT).endsWith("is that ")) t = ARTICLE.matcher(t).replaceFirst("");
 			boolean start = before.isEmpty() || ".!?:".indexOf(before.charAt(before.length() - 1)) >= 0;
 			b.replace(i, i + slot.length(), loud ? t.toUpperCase(Locale.ROOT) : start ? Character.toUpperCase(t.charAt(0)) + t.substring(1) : t);
+			t = t0;
 		}
 		return b.toString();
 	}
@@ -621,11 +716,27 @@ public final class Rooms {
 	private static String marked(ItemStack st) { if (st.isEmpty()) return null; CustomData c = st.get(DataComponents.CUSTOM_DATA); return c == null ? null : c.copyTag().getStringOr("bmb", null); }
 
 	/** 3.6q, the owner: nothing they put out is worth stealing. It's a piece of paper that looks like the thing: not to be eaten, used or crafted with */
+	private static ItemStack costume(Live l, Thing t) {
+		ItemStack like = new ItemStack(t.item);
+		var e = like.get(DataComponents.EQUIPPABLE);
+		ItemStack it = new ItemStack(e == null ? Items.LEATHER_CHESTPLATE : switch (e.slot()) { case HEAD -> Items.LEATHER_HELMET; case LEGS -> Items.LEATHER_LEGGINGS; case FEET -> Items.LEATHER_BOOTS; default -> Items.LEATHER_CHESTPLATE; });
+		if (e != null) { it.set(DataComponents.EQUIPPABLE, e); it.set(DataComponents.ITEM_MODEL, like.get(DataComponents.ITEM_MODEL)); }
+		if (t.trim != null && l.host != null) {
+			var reg = l.host.level().registryAccess();
+			var m = reg.lookupOrThrow(net.minecraft.core.registries.Registries.TRIM_MATERIAL).get(Identifier.withDefaultNamespace(t.trim.split("/")[0]));
+			var p = reg.lookupOrThrow(net.minecraft.core.registries.Registries.TRIM_PATTERN).get(Identifier.withDefaultNamespace(t.trim.split("/")[1]));
+			if (m.isPresent() && p.isPresent()) it.set(DataComponents.TRIM, new net.minecraft.world.item.equipment.trim.ArmorTrim(m.get(), p.get()));
+		}
+		return it;
+	}
+
 	private static ItemStack keepsake(net.minecraft.world.item.Item like) {
 		ItemStack it = new ItemStack(Items.PAPER);
 		Identifier look = new ItemStack(like).get(DataComponents.ITEM_MODEL);
 		if (look != null) it.set(DataComponents.ITEM_MODEL, look);
 		it.set(DataComponents.MAX_STACK_SIZE, 1);
+		Boolean glint = new ItemStack(like).get(DataComponents.ENCHANTMENT_GLINT_OVERRIDE);
+		if (glint != null) it.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, glint);
 		return it;
 	}
 	/** (one from before that was the real thing) */
@@ -638,17 +749,13 @@ public final class Rooms {
 
 	private static ItemStack thing(Live l, int i) {
 		Thing t = THINGS.get(l.r.key).get(i);
-		ItemStack it = t.kind == 'w' ? new ItemStack(t.item) : keepsake(t.item);
-		if (t.kind == 'w') {                                                                    // (the owner: nothing OP to steal early on - a costume: no armor, no enchanting, no mending it)
-			it.set(DataComponents.ATTRIBUTE_MODIFIERS, net.minecraft.world.item.component.ItemAttributeModifiers.EMPTY);
-			it.remove(DataComponents.ENCHANTABLE); it.remove(DataComponents.REPAIRABLE);
-		}
+		ItemStack it = t.kind == 'w' ? costume(l, t) : keepsake(t.item);
 		if (t.dye >= 0) it.set(DataComponents.DYED_COLOR, new net.minecraft.world.item.component.DyedItemColor(t.dye));
 		CompoundTag c = new CompoundTag(); c.putString("bmb", mark(l, i));
 		CustomData.set(DataComponents.CUSTOM_DATA, it, c);
 		Crew.Info in = info(l.r.key);
 		it.set(DataComponents.CUSTOM_NAME, Component.literal(t.name).withStyle(s -> s.withColor(in.color()).withItalic(false)));
-		it.set(DataComponents.LORE, new ItemLore(List.of(Component.literal(t.note).withStyle(s -> s.withColor(0xAAAAAA).withItalic(true)), Component.literal("Belongs to " + in.name() + (t.kind == 'w' ? ". For show: it won't protect you." : "")).withStyle(s -> s.withColor(0x707070).withItalic(false)))));
+		it.set(DataComponents.LORE, new ItemLore(List.of(Component.literal(t.note).withStyle(s -> s.withColor(0xAAAAAA).withItalic(true)), Component.literal("Belongs to " + in.name() + (t.kind == 'w' ? ". Only leather, whatever it looks like." : "")).withStyle(s -> s.withColor(0x707070).withItalic(false)))));
 		return it;
 	}
 
@@ -689,8 +796,9 @@ public final class Rooms {
 			if (you) { bond(l, st, thief, -2); if (st != null) Hearts.feel(st, -12); }
 			return;
 		}
+		treat(lv, l, near);
 		if (l.h.taken.entrySet().removeIf(e -> day - (e.getValue() >= 0 ? e.getValue() : -e.getValue() - 1) >= 7)) dirty = true;      // (a week on, it finds another)
-		if (l.scan.boxes.isEmpty() || Life.now < l.nextStock || l.h.put.stream().filter(n -> all.size() > Integer.parseInt(n) && all.get(Integer.parseInt(n)).kind == 'b').count() >= Math.min(6, 2 + l.scan.score / 20) || !l.task.isEmpty()) return;
+		if (l.scan.boxes.isEmpty() || Life.now < l.nextStock || l.h.put.stream().filter(n -> all.size() > Integer.parseInt(n) && all.get(Integer.parseInt(n)).kind == 'b').count() >= Math.min(9, 2 + l.scan.score / 12) || !l.task.isEmpty()) return;
 		l.nextStock = Life.now + 260 + rnd(300);
 		BlockPos b = l.scan.boxes.get(rnd(l.scan.boxes.size()));
 		if (st != null && Life.free(st) && near.distanceTo(l.host) < 24) { Vec3 to = Haunts.beside(lv, b, l.host.position()); if (to != null) { task(l, st, "stock", b, to, 160); return; } }
@@ -708,6 +816,142 @@ public final class Rooms {
 		c.setChanged();
 		if (c instanceof ShelfBlockEntity) lv.sendBlockUpdated(b, lv.getBlockState(b), lv.getBlockState(b), 3);
 		l.h.put.add(String.valueOf(i)); dirty = true;
+	}
+
+	/** (the owner: "No harm in letting the followers store some items that are useful to the player (such as the occasional BM token or ingot)") A present in the
+	 *  chest, real and yours to take: every other day (each day, from a splendid room), if you've called in since the last. */
+	private static void treat(ServerLevel lv, Live l, ServerPlayer near) {
+		String[][] t = TREATS.get(l.r.key);
+		long day = lv.getServer().overworld().getDefaultClockTime() / 24000L;
+		if (t == null || l.scan.score < 40 || !l.h.moved || l.h.visitDay < 0 || l.h.treatDay >= 0 && (day < l.h.treatDay + (l.scan.score >= 80 ? 1 : 2) || l.h.visitDay <= l.h.treatDay)) return;
+		List<BlockPos> boxes = l.scan.boxes.stream().filter(b -> lv.getBlockEntity(b) instanceof RandomizableContainerBlockEntity).toList();
+		if (boxes.isEmpty()) return;
+		String[] of = t[l.scan.score >= 60 && Life.chance(0.45) ? 1 : 0], w = of[rnd(of.length)].split("\\*");
+		int n = 1 + rnd(Integer.parseInt(w[1]));
+		BlockPos b = boxes.get(rnd(boxes.size()));
+		if (!(lv.getBlockEntity(b) instanceof Container c)) return;
+		int slot = -1;
+		for (int k = 0; k < c.getContainerSize() && slot < 0; k++) if (c.getItem(k).isEmpty()) slot = k;
+		if (slot < 0) return;
+		if (w[0].startsWith("bm:")) for (int k = 0; k < n; k++) Life.at(l.host, "loot insert " + b.getX() + " " + b.getY() + " " + b.getZ() + " loot bm:items/" + w[0].substring(3));
+		else BuiltInRegistries.ITEM.getOptional(Identifier.withDefaultNamespace(w[0])).ifPresent(i -> { for (int k = 0; k < c.getContainerSize(); k++) if (c.getItem(k).isEmpty()) { c.setItem(k, new ItemStack(i, n)); break; } });
+		c.setChanged();
+		l.h.treatDay = day; dirty = true;
+		l.h.treat = w[0].equals("bm:token") ? n == 1 ? "a Black Market token" : "some Black Market tokens" : n == 1 ? nice(w[0]) : plural(w[0]);
+	}
+	private static final Set<String> MASS = Set.of("coal", "charcoal", "cod", "salmon", "redstone", "gunpowder", "chicken", "meal", "lazuli", "glowstone", "cobblestone", "crystals", "flesh");
+	private static String plural(String id) {
+		String w = id.replace('_', ' '), last = id.substring(id.lastIndexOf('_') + 1);
+		return "some " + (SOME.contains(last) || MASS.contains(last) ? w : last.equals("berry") ? w.substring(0, w.length() - 1) + "ies" : last.endsWith("ch") || last.endsWith("s") || last.endsWith("potato") ? w + "es" : w + "s");
+	}
+
+	// ------------------------------------------------------------------------------------------------ what's new, and what it writes and says about it
+	/** what's worth a word: what it loves, and the comforts */
+	private static Map<String, String> notable(Live l) {
+		Map<String, String> m = new LinkedHashMap<>(l.scan.loved);
+		for (String c : l.scan.comforts) if (!c.equals("frame") && !c.equals("picture") && !c.equals("books")) m.put("c:" + c, COMFORTS.get(c));
+		if (l.scan.bed) m.put("c:bed", "a bed");
+		m.keySet().removeIf(k -> k.startsWith("painting:"));
+		return m;
+	}
+	private static void news(Live l) {
+		if (!l.h.moved) return;
+		for (var e : notable(l).entrySet()) if (l.h.talked.add(e.getKey())) { dirty = true; if (!l.h.news.contains(e.getValue())) l.h.news.add(e.getValue()); }
+		while (l.h.news.size() > 6) l.h.news.remove(rnd(l.h.news.size()));
+		List<String> w = l.scan.favs < 6 ? wants(l) : new ArrayList<>();
+		w.addAll(comfortsWanted(l));
+		Collections.shuffle(w);
+		if (l.h.seen != null) { if (notable(l).containsValue(l.h.seen)) l.h.seen = null; else { w.remove(l.h.seen); w.add(0, l.h.seen); } }       // (what it saw at a neighbor's comes first)
+		l.h.wants = new ArrayList<>(w.subList(0, Math.min(6, w.size())));
+	}
+
+	/** its own book on a lectern with none (never in place of yours): a new one each day, or when there's something to say thank you for */
+	private static boolean writes(ServerLevel lv, Live l, Life.S st) {
+		if (l.scan.lecterns.isEmpty() || !l.h.moved || !Dangers.has(l.r.key, "n.open") || Life.now % 100 >= 20) return false;
+		long day = lv.getServer().overworld().getDefaultClockTime() / 24000L;
+		boolean fresh = !l.h.noted.containsAll(notable(l).keySet());
+		for (BlockPos b : l.scan.lecterns) {
+			if (!(lv.getBlockEntity(b) instanceof LecternBlockEntity e)) continue;
+			ItemStack on = e.getBook();
+			boolean ours = mine(l, on);
+			if (!on.isEmpty() && !ours || ours && day == l.h.noteDay && !fresh || on.isEmpty() && lv.getBlockState(b).getValue(LecternBlock.HAS_BOOK)) continue;
+			Vec3 to = Haunts.beside(lv, b, l.host.position());
+			task(l, st, "write", b, to == null ? spot(l) : to, 160);
+			return true;
+		}
+		return false;
+	}
+	private static boolean mine(Live l, ItemStack on) { String m = marked(on); return m != null && m.startsWith(l.r.key + ":note:"); }
+
+	private static void write(ServerLevel lv, Live l, ServerPlayer near) {
+		if (!(lv.getBlockEntity(l.at) instanceof LecternBlockEntity e) || !e.getBook().isEmpty() && !mine(l, e.getBook())) return;
+		Crew.Info in = info(l.r.key);
+		String k = l.r.key, you = l.r.ownerName;
+		List<Component> pages = new ArrayList<>();
+		pages.add(sheet(in, with(Dangers.word(k, "n.open"), "{you}", you)));
+		List<String> fresh = new ArrayList<>();
+		for (var x : notable(l).entrySet()) if (l.h.noted.add(x.getKey())) fresh.add(x.getValue());
+		Collections.shuffle(fresh);
+		for (int i = 0; i < Math.min(2, fresh.size()); i++) pages.add(sheet(in, with(Dangers.word(k, "n.thanks"), "{thing}", the(fresh.get(i)))));
+		if (!l.h.wants.isEmpty() && (fresh.isEmpty() || Life.chance(0.6))) pages.add(sheet(in, with(Dangers.word(k, "n.wish"), "{thing}", l.h.wants.get(rnd(l.h.wants.size())))));
+		String egg = Dangers.word(k, "n.egg");
+		pages.add(sheet(in, egg));
+		if (fresh.isEmpty()) { String more = Dangers.word(k, "n.egg"); if (!more.equals(egg)) pages.add(sheet(in, more)); }
+		ItemStack book = new ItemStack(Items.WRITTEN_BOOK);
+		book.set(DataComponents.WRITTEN_BOOK_CONTENT, new net.minecraft.world.item.component.WrittenBookContent(net.minecraft.server.network.Filterable.passThrough("Notes from " + in.name()), in.name(), 0,
+			pages.stream().map(net.minecraft.server.network.Filterable::passThrough).toList(), true));
+		CompoundTag c = new CompoundTag(); c.putString("bmb", k + ":note:" + l.r.owner.substring(0, 8));
+		CustomData.set(DataComponents.CUSTOM_DATA, book, c);
+		e.setBook(book);
+		BlockState b = lv.getBlockState(l.at);
+		if (!b.getValue(LecternBlock.HAS_BOOK)) LecternBlock.resetBookState(l.host, lv, l.at, b, true);
+		e.setChanged();
+		l.h.noteDay = lv.getServer().overworld().getDefaultClockTime() / 24000L; dirty = true;
+		Life.at(l.host, "playsound minecraft:item.book.put neutral @a[distance=..12] ~ ~ ~ 0.8 1");
+	}
+	private static Component sheet(Crew.Info in, String s) {
+		int c = in.color(), dark = ((c >> 16 & 255) * 55 / 100) << 16 | ((c >> 8 & 255) * 55 / 100) << 8 | (c & 255) * 55 / 100;       // (its own color, dark enough to read on a page)
+		return Component.literal(s == null ? "" : s).withStyle(x -> x.withColor(0x202020)).append(Component.literal("\n\n~ " + in.name()).withStyle(x -> x.withColor(dark).withItalic(true)));
+	}
+
+	private static final Map<UUID, Integer> TALK = new HashMap<>();
+	private static final Map<String, Integer> BY = new HashMap<>();
+	/** (Life, once a second) out with you, one of them on its room: thank you for something, something it would like, or only that it's thinking of it */
+	static void abroad(ServerPlayer p, List<Life.S> crew, boolean fight) {
+		if (!fight && !crew.isEmpty() && Life.now % 40 < 20 && !Chatter.hushed(p)) for (var e : data.rooms.entrySet()) {              // (you've brought it by its own room)
+			Room r = e.getValue();
+			if (!r.owner.equals(p.getUUID().toString()) || p.distanceToSqr(r.x + 0.5, r.y, r.z + 0.5) > 11 * 11 || !r.dim.equals(p.level().dimension().identifier().toString()) || !home(r).moved) continue;
+			if (Life.now - BY.getOrDefault(e.getKey(), -100000) < 7200) continue;
+			for (Life.S st : crew) if (st.r.key.equals(r.key) && st.lying == 0 && st.scene == null && st.f.distanceTo(p) < 14) {
+				st.f.getLookControl().setLookAt(r.x + 0.5, r.y, r.z + 0.5);
+				if (Words.say(p, st.f, Dangers.word(r.key, "o.here"), Chatter.Kind.REACT, "happy", "cheer")) { BY.put(e.getKey(), Life.now); TALK.put(p.getUUID(), Life.now + 260 + rnd(200)); }      // (and more to say about it, in a moment)
+				return;
+			}
+		}
+		int at = TALK.computeIfAbsent(p.getUUID(), u -> Life.now + 1200 + rnd(1800));
+		if (fight || Life.now < at || crew.isEmpty() || !Chatter.quiet(p)) return;
+		List<Life.S> can = new ArrayList<>();
+		Map<Life.S, Home> of = new HashMap<>();
+		String me = p.getUUID().toString();
+		for (Life.S st : crew) {
+			if (st.lying != 0 || st.scene != null || st.f.distanceTo(p) > 16) continue;
+			for (Room r : data.rooms.values()) if (r.key.equals(st.r.key) && r.owner.equals(me)) { Home h = home(r); if (h.moved) { can.add(st); of.put(st, h); } }
+		}
+		if (can.isEmpty()) { TALK.put(p.getUUID(), Life.now + 600); return; }
+		Life.S st = null;
+		for (Life.S x : can) if (!of.get(x).news.isEmpty() && (st == null || Life.chance(0.5))) st = x;      // (somebody with a thank-you still to say)
+		if (st == null) st = Life.pick(can);
+		Home h = of.get(st);
+		double q = ThreadLocalRandom.current().nextDouble();
+		String line;
+		int said = -1;
+		if (!h.news.isEmpty() && q < 0.75) { said = rnd(h.news.size()); line = with(Objects.requireNonNullElse(Dangers.word(st.r.key, "o.thanks"), ""), "{thing}", the(h.news.get(said))); }
+		else if (!h.wants.isEmpty() && q < 0.88) line = with(Objects.requireNonNullElse(Dangers.word(st.r.key, "o.want"), ""), "{thing}", h.wants.get(rnd(h.wants.size())));
+		else line = Dangers.word(st.r.key, "o.room");
+		st.lookId = p.getId(); st.lookUntil = Life.now + 100;
+		if (!Words.say(p, st.f, line, Chatter.Kind.IDLE, "happy", "")) return;
+		if (said >= 0) { h.news.remove(said); dirty = true; }
+		TALK.put(p.getUUID(), Life.now + 4800 + rnd(4800));                                          // (every four to eight minutes, between all of them)
 	}
 
 	/** what you've given it goes up where it can be seen: in a frame with nothing in it, or on a shelf */
@@ -738,14 +982,21 @@ public final class Rooms {
 	/** a piece of its own onto an armor stand with room for it (never one you've dressed yourself) */
 	private static boolean dress(Live l, Life.S st, ServerPlayer near, boolean close) {
 		ArmorStand a = l.rack;
-		int i = next(l, 'w');
-		if (i < 0 || a == null || !a.isAlive() || !free(l, a, i)) return false;
+		int i = a == null || !a.isAlive() ? -1 : piece(l, a);
+		if (i < 0) return false;
 		ItemStack it = thing(l, i);
 		a.setItemSlot(slot(it), it);
 		l.h.put.add(String.valueOf(i)); dirty = true;
 		Life.at(l.host, "playsound minecraft:item.armor.equip_leather neutral @a[distance=..14] ~ ~ ~ 0.8 1");
-		if (close && next(l, 'w') < 0) Words.say(near, l.host, with(Objects.requireNonNullElse(Dangers.word(l.r.key, "r.stand"), ""), "{piece}", THINGS.get(l.r.key).get(i).name), Chatter.Kind.REACT, "happy", "");
+		if (close && Life.chance(0.6)) Words.say(near, l.host, with(Objects.requireNonNullElse(Dangers.word(l.r.key, "r.stand"), ""), "{piece}", THINGS.get(l.r.key).get(i).name), Chatter.Kind.REACT, "happy", "");
 		return true;
+	}
+	/** a piece it hasn't put out yet that would go on that stand (-1: none) */
+	private static int piece(Live l, ArmorStand a) {
+		List<Integer> can = new ArrayList<>();
+		List<Thing> t = THINGS.get(l.r.key);
+		for (int i = 0; i < t.size(); i++) if (t.get(i).kind == 'w' && !l.h.put.contains(String.valueOf(i)) && !l.h.taken.containsKey(String.valueOf(i)) && free(l, a, i)) can.add(i);
+		return can.isEmpty() ? -1 : can.get(rnd(can.size()));
 	}
 	private static EquipmentSlot slot(ItemStack it) { var e = it.get(DataComponents.EQUIPPABLE); return e == null ? EquipmentSlot.CHEST : e.slot(); }
 	private static boolean free(Live l, ArmorStand a, int i) {
@@ -796,6 +1047,7 @@ public final class Rooms {
 				Life.gesture(f, "scribble", 30, -1);
 				Life.at(f, "playsound minecraft:block." + (lv.getBlockState(l.at).getBlock() instanceof net.minecraft.world.level.block.BarrelBlock ? "barrel" : "chest") + ".close neutral @a[distance=..12] ~ ~ ~ 0.4 1.1");
 			}
+			case "write" -> { if (l.at != null) write(lv, l, near); Life.gesture(f, "scribble", 50, -1); }
 			case "dress" -> { if (dress(l, st, near, close)) Life.gesture(f, "nod", 24, -1); }
 			case "art" -> {
 				if (l.pic == null) break;
@@ -836,14 +1088,13 @@ public final class Rooms {
 				return;
 			}
 		}
-		if ((l.h.shown.size() < 40 || own(l, 's')) && (!l.scan.empty.isEmpty() || l.scan.boxes.stream().anyMatch(b -> lv.getBlockEntity(b) instanceof ShelfBlockEntity)) && Life.chance(0.4)) { task(l, st, "show", null, spot(l), 160); return; }
-		int w = next(l, 'w');
-		if (w >= 0 && Life.chance(0.5)) for (ArmorStand a : l.scan.racks) if (a.isAlive() && free(l, a, w)) {
+		if (own(l, 'w') && Life.chance(0.7)) for (ArmorStand a : l.scan.racks) if (a.isAlive() && piece(l, a) >= 0) {
 			l.rack = a;
 			Vec3 to = Haunts.beside(lv, a.blockPosition(), f.position());
 			task(l, st, "dress", null, to == null ? spot(l) : to, 160);
 			return;
 		}
+		if ((l.h.shown.size() < 40 || own(l, 's')) && (!l.scan.empty.isEmpty() || l.scan.boxes.stream().anyMatch(b -> lv.getBlockEntity(b) instanceof ShelfBlockEntity)) && Life.chance(0.4)) { task(l, st, "show", null, spot(l), 160); return; }
 		if (Life.chance(0.14) && l.scan.love.size() + l.scan.fear.size() > 0) {
 			List<Pic> all = new ArrayList<>(l.scan.love); all.addAll(l.scan.fear);
 			l.pic = all.get(rnd(all.size()));
@@ -851,7 +1102,7 @@ public final class Rooms {
 			for (BlockPos b : l.scan.stands) { double d = Math.abs(Math.sqrt(b.distToCenterSqr(l.pic.at)) - 2.2); if (d < bd) { bd = d; by = b; } }
 			if (by != null) { task(l, st, "art", null, Vec3.atBottomCenterOf(by), 200); return; }
 		}
-		if (!night(lv) && Life.chance(0.12) && callOn(lv, l, st)) return;
+		if (!night(lv) && Life.chance(0.18) && callOn(lv, l, st)) return;
 		int r = rnd(100);
 		if (r < 40 && !l.scan.liked.isEmpty()) {
 			BlockPos b = l.scan.liked.get(rnd(l.scan.liked.size()));
@@ -891,7 +1142,7 @@ public final class Rooms {
 	private static boolean callOn(ServerLevel lv, Live l, Life.S st) {
 		List<Live> can = new ArrayList<>();
 		for (Live o : LIVE.values()) {
-			if (o == l || o.host == null || o.visiting != null || o.scan == null || o.scan.stands.isEmpty() || o.host.level() != lv || o.host.distanceTo(l.host) > 40 || !o.r.owner.equals(l.r.owner) || Life.STATES.get(o.host) == null) continue;
+			if (o == l || o.host == null || o.visiting != null || o.scan == null || o.scan.stands.isEmpty() || o.host.level() != lv || o.host.distanceTo(l.host) > 40 || o.r.key.equals(l.r.key) || Life.STATES.get(o.host) == null) continue;
 			if (Life.STATES.get(o.host).lying != 0 || o.scan.cells.contains(l.host.blockPosition())) continue;       // (asleep; or they share it)
 			boolean busy = false;
 			for (Live x : LIVE.values()) busy |= o.id.equals(x.visiting);
@@ -899,7 +1150,7 @@ public final class Rooms {
 		}
 		if (can.isEmpty()) return false;
 		Live o = can.get(rnd(can.size()));
-		l.visiting = o.id; l.visitAt = Life.now; l.arrived = false; l.answered = false;
+		l.visiting = o.id; l.visitAt = Life.now; l.arrived = false; l.answered = false; l.remark = 0; l.about = null;
 		Life.begin(st, "room", 0);
 		Vec3 to = spot(o);
 		if (l.anchor != null) l.anchor.setPos(to.x, to.y, to.z);                                      // (it keeps near its stand)
@@ -940,7 +1191,38 @@ public final class Rooms {
 			}
 			return;
 		}
+		if (l.remark == 0 && t > 560) { l.remark = remark(l, o, near, close) ? 1 : 3; return; }
+		if (l.remark == 1 && t > 700) {
+			l.remark = 3;
+			if (h != null && h.lying == 0 && near.distanceTo(o.host) < 14 && !Chatter.hushed(near) && l.about != null) Words.say(near, o.host, with(with(Objects.requireNonNullElse(Dangers.word(o.r.key, "v.reply"), ""), "{thing}", the(l.about)), "{other}", info(l.r.key).name()), Chatter.Kind.PACK, "", "tilt");
+			return;
+		}
 		if (t % 200 < 20) { f.getLookControl().setLookAt(o.host, 40, 40); Life.gesture(f, new String[] { "nod", "laugh", "tilt" }[rnd(3)], 30, o.host.getId()); }
+	}
+
+	/** (the owner: "They may even be jealous of something they have, or dislike a piece of decor (politely worded unless it's a villain)") */
+	private static boolean remark(Live l, Live o, ServerPlayer near, boolean close) {
+		if (!close || Chatter.hushed(near) || l.scan == null || Life.chance(0.25)) return false;
+		String key = l.r.key, what;
+		Taste t = LIKES.get(key);
+		List<String> envy = new ArrayList<>(), not = new ArrayList<>();
+		for (var e : o.scan.around.entrySet()) {
+			String b = "_" + e.getKey() + "_";
+			boolean likes = false;
+			List<String> fond = new ArrayList<>(); if (Tastes.of(key) != null) fond.addAll(Tastes.of(key).blocks()); if (t != null) { fond.addAll(t.blocks); fond.addAll(t.items); }
+			for (String x : fond) likes |= b.contains("_" + x + "_");
+			if (likes && !l.scan.around.containsKey(e.getKey())) envy.add(e.getValue());
+			else if (!likes && !e.getKey().startsWith("painting")) not.add(e.getValue());
+		}
+		if (t != null) for (Pic x : o.scan.pics) { if (t.loves.contains(x.id) && l.scan.love.stream().noneMatch(y -> y.id.equals(x.id))) envy.add(x.name); if (t.fears.contains(x.id)) { not.clear(); not.add(x.name); break; } }
+		boolean wants = !envy.isEmpty() && (not.isEmpty() || Life.chance(0.6));
+		List<String> of = wants ? envy : not;
+		if (of.isEmpty()) return false;
+		l.about = of.get(rnd(of.size()));
+		what = with(with(Objects.requireNonNullElse(Dangers.word(key, wants ? "v.envy" : "v.dislike"), ""), "{thing}", wants ? l.about : the(l.about)), "{other}", info(o.r.key).name());
+		if (!Words.say(near, l.host, what, Chatter.Kind.PACK, wants ? "surprised" : "", wants ? "tilt" : "shake")) return false;
+		if (wants) { l.h.wants.remove(l.about); l.h.wants.add(0, l.about); l.h.seen = l.about; dirty = true; }                 // (and it'll be wanting one of those)
+		return true;
 	}
 
 	// ------------------------------------------------------------------------------------------------ the frame, clicked

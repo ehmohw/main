@@ -1,0 +1,124 @@
+# 3.6r: THE SHOWPIECES (after furnish_own.txt: a thing is known by its number, so new ones go in a new file, or at the very end). All of it only LOOKS like what it is: keepsakes are paper, armor is leather.
+# wear item+trim_material/trim_pattern, show (in a frame), keep (in a chest)
+@emma
+wear diamond_chestplate+gold/wild: Hero Coat (Pretend) ~ It's leather. Don't tell the dragon.
+show nether_star: A Wish, Not Used Yet ~ She's still choosing.
+keep enchanted_golden_apple: Too Pretty to Eat ~ She's named it Gerald. No, a different Gerald.
+@celi
+wear diamond_helmet+quartz/tide: Ice Helm ~ It's leather, dyed by somebody with opinions.
+show trident: The One I Didn't Throw ~ It was close.
+keep diamond: Bet I Won Off Leo ~ He says that he let her.
+@leo
+wear netherite_chestplate+copper/coast: Best Plate ~ Leather. Convincing leather.
+show netherite_sword: Never Drawn ~ He's proud of that.
+keep totem_of_undying: Just in Case ~ It's for Emma.
+@cecil
+wear golden_helmet+amethyst/eye: Crown of Unlimited Power ~ The limit's about lunchtime.
+show nether_star: Captured Star (Do Not Feed) ~ It's a lamp. He's fed it.
+keep dragon_egg: Egg?! ~ He's been sitting on it for a week. Just in case.
+@kw
+wear netherite_chestplate+redstone/silence: What They Expected ~ It's leather. So are most frightening things.
+show echo_shard: The Last Thing Somebody Said ~ It was "thank you".
+keep recovery_compass: A Way Back ~ He's never used it. He likes that it's there.
+@demo
+wear iron_chestplate+copper/host: Everyman's Plate ~ Anyone can wear it. That's the point.
+show emerald: A Fair Wage ~ Framed, because he'd never seen one.
+keep bell: Freedom Bell (Small) ~ Ting.
+@apo
+wear netherite_helmet+gold/snout: Helm of Tremendous Importance ~ It's leather, darling. The importance is real.
+show diamond: My Second-Best Feature ~ The first is all of me.
+show netherite_ingot: Paperweight ~ It's made of paper. He's very proud of the joke.
+keep emerald_block: The Rainy Day ~ He hates rain.
+@pearl
+wear diamond_chestplate+gold/rib: Genuine Diamond Vest ~ GENUINE! (Not genuine.)
+show nether_star: NOT FOR SALE ~ Okay, how much ya got?
+keep netherite_ingot: Display Model ~ Ya can't buy it. Ya can LOOK at it. That's a nickel.
+@tul
+wear netherite_leggings+copper/tide: Sea Legs ~ He's only the one to put in 'em.
+show heart_of_the_sea: She Still Beats ~ Not a day goes by.
+keep conduit: Me Night Light ~ It hums him to sleep. If he slept.
+@omega
+wear netherite_chestplate+quartz/ward: Armor of the Old Hall ~ It weighs nothing. Nor does he.
+show clock: Stopped ~ He knows at what time. He doesn't mind it now.
+keep nether_star: One From the Ceiling ~ The great hall had a painted sky. This one fell.
+@fishy
+wear golden_chestplate+diamond/shaper: Ceremonial Plate ~ For dinner. On a plate. Do you SEE?
+show heart_of_the_sea: The Crown Jewel of the Cabinet ~ Insured for ONE THOUSAND FLAKES.
+keep trident: Pickle Fork ~ For very large pickles.
+@dennis
+wear netherite_helmet+iron/dune: Really Hard Hat ~ It's leather. Don't drop owt on him.
+show heavy_core: It Won't Come Off ~ He's stopped trying. He respects it.
+keep netherite_pickaxe: Too Good to Use ~ He takes it out on Sundays and has a look.
+@pistachio
+wear diamond_helmet+quartz/spire: Guest Helmet ~ For guests who'd like a helmet. Nobody's asked yet.
+show beacon: The Big Lamp ~ He's afraid of the switch.
+keep emerald: Found Under the Rug ~ He's waiting for somebody to come and ask.
+@ashur
+wear netherite_chestplate+redstone/flow: LAVA ARMOR ~ IT'S HOT!!! (IT'S LEATHER!!!)
+show dragon_head: MY DRAGON ~ HE'S ONLY SLEEPING!!!
+keep nether_star: EXPLODY STAR ~ DON'T TOUCH!!! OKAY, TOUCH!!!
+@chef
+wear iron_chestplate+gold/raiser: Battle Apron ~ There was a LOBSTER. We do not discuss the lobster.
+show enchanted_golden_apple: The Forbidden Dessert ~ One bite, and you RETIRE!
+keep netherite_sword: Bread Knife ~ It is VERY crusty bread!
+@neighbor
+wear golden_chestplate+lapis/bolt: Sequins ~ It catches the light on the "and".
+show music_disc_pigstep: The One Song I Can't Play ~ He's getting there.
+keep goat_horn: Emergency Solo ~ Break glass. Toot.
+@ava
+wear diamond_chestplate+emerald/wild: The Brave Coat ~ She puts it on to ask for things.
+show totem_of_undying: Somebody Looked After Me ~ So she looks after it.
+keep emerald: For a Rainy Day ~ It rained. She lent it to a neighbor.
+@pearlq
+wear netherite_chestplate+gold/coast: Admiral's Plate ~ Won at cards. It's leather. So were the cards.
+show emerald: The Governor's Emerald ~ He thinks that he's got it. BLESS him.
+keep diamond: One That Rolled ~ It rolled into her coat. Twice.
+@bloo
+show nether_star: Fell Out of the Sky ~ It landed near him. He thinks that it was lost.
+keep emerald: Green Stone ~ It looked cold.
+@bender
+show netherite_ingot: Heavy Bone ~ (he can't pick it up. He's framed the effort.)
+keep diamond: Shiny Ball ~ (it won't bounce. He hasn't told it.)
+@bones
+show heart_of_the_sea: The Bluest Thing ~ (he found it. He'd give it to you. He's giving it to you. He wants it back.)
+keep trident: Toothpick ~ (it's a bit small)
+@capshun
+wear golden_chestplate+amethyst/shaper: Costume for the Finale ~ "He'd be underdressed without it. He'd be underdressed WITH it."
+show nether_star: "And Then a Star Fell" ~ "He's never found the right chapter for it."
+keep dragon_egg: The Sequel ~ "It hasn't hatched yet. Neither has the plot."
+@kettle
+wear diamond_chestplate+lapis/dune: KNIGHT KETTLE ~ I'm made of PAPER, and my ARMOR'S made of COW!
+show firework_star: A Bang That Hasn't Happened ~ Sssh! It's THINKING!
+keep dragon_egg: BIG EGG ~ It's too big for breakfast! I ASKED!
+@henry
+show diamond: A Stone. It's His ~ (it was on the edge of something. Now it's his.)
+keep totem_of_undying: Life Number Seven ~ (he keeps the spares in here)
+@nia
+show amethyst_cluster: It Goes TING ~ (ting. Ting. Ting ting ting. TING.)
+keep emerald: Green Eye ~ (it's the same as hers! She's staring at it! It's WINNING!)
+@lightbringer
+show nether_star: My Little Cousin ~ It works nights.
+keep golden_apple: Noon ~ She pressed it, like a flower.
+@sovereign
+wear netherite_helmet+gold/silence: THE NEW HELM ~ IT IS LEATHER. IT IS SOFT. IT WAS HIS IDEA.
+show diamond: IT IS CALLED A DIAMOND ~ HE COULD HAVE CRUSHED IT. HE SAID "HELLO".
+keep nether_star: ONE I PUT BACK ~ THERE ARE OTHERS. HE IS WORKING THROUGH THEM.
+@glitch
+wear netherite_chestplate+amethyst/bolt: "G0D M0D3 (D3M0)" ~ "4CTU4L D3F3NC3: C0W."
+show barrier: "TH3 F0RB1DD3N 1T3M" ~ "Y0U C4N'T H4V3 1T. H3 C4N'T, 31TH3R."
+keep nether_star: "DUP3D (X0)" ~ "1T D1DN'T W0RK. P4P3R."
+@gdoodle
+wear diamond_chestplate+gold/spire: State Plumage ~ (leather. She doesn't know. NOBODY'S TO TELL HER.)
+show gold_block: A Small Donation ~ (she gave it to herself. She was very gracious about it.)
+keep enchanted_golden_apple: Lunch ~ (she only eats what matches)
+@gem
+show nether_star: *-* ~ (it asked it to stay still, and it did)
+keep prismarine_crystals: ^o^ ~ (it's the sparkly bit out of a puddle)
+@keeper
+wear golden_chestplate+redstone/wayfinder: The Tapestry ~ You're on the left sleeve, dear.
+show nether_star: Where All the Threads Meet ~ She made this one up. It's a good one, though.
+keep diamond: Thimble ~ It's a very small thimble.
+@vexis
+wear iron_chestplate+emerald/flow: Armor, Decorative ~ Protection: minimal. Delight: considerable.
+show end_crystal: It Spins ~ That's all that it does! It just SPINS!
+keep emerald: A Color I Prefer ~ Out of all of the colors. It checked them ALL.

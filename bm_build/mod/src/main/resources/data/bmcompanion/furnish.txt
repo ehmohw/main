@@ -1,7 +1,7 @@
 # 3.6q: WHAT EACH WOULD PUT IN A ROOM, over and above tastes.txt. (life/Rooms) who | blocks (part of the id) | things it would love to see in a frame or on a shelf | paintings it loves | paintings that give it the creeps
-emma | pink_wool cartography cake cherry_leaves pink_petals decorated_pot spruce_trapdoor | book cookie compass spyglass pink_tulip golden_apple | sunflowers bouquet wanderer changing prairie_ride | burning_skull skeleton wither
+emma | potted bookshelf pink_wool cartography cake cherry_leaves pink_petals decorated_pot spruce_trapdoor | book cookie compass spyglass pink_tulip golden_apple | sunflowers bouquet wanderer changing prairie_ride | burning_skull skeleton wither
 celi | light_blue_carpet lantern blue_stained_glass snow iron_bars amethyst | spectral_arrow trident snowball crossbow blue_ice | graham sea lowmist finding tides | humble donkey_kong pigscene
-leo | blue_banner white_banner lantern stone_bricks blast_furnace barrel | iron_sword shield trident compass bread | wanderer sea sunset match | pointer orb
+leo | armor_stand anvil smithing_table grindstone blue_banner white_banner lantern stone_bricks blast_furnace barrel | iron_sword shield trident compass bread | wanderer sea sunset match | pointer orb
 cecil | purple_carpet candle bookshelf amethyst crying_obsidian purple_banner magma | ender_eye potion clock enchanted_book blaze_powder | void orb passage endboss | humble rat_prof
 kw | black_candle crying_obsidian tinted_glass soul_lantern black_carpet | echo_shard amethyst_shard lightning_rod spyglass black_dye | void burning_skull skull_and_roses stage passage | sunflowers bouquet
 demo | spruce_planks crafting_table lantern furnace wheat potatoes brown_carpet | bread iron_hoe bowl wheat book | humble prairie_ride backyard sunset graham | bust baroque

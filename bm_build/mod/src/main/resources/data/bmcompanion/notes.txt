@@ -1,0 +1,289 @@
+# 3.6r: NOTES AND ROOM TALK. (life/RoomTalk, through life/Dangers.) In the book on its lectern: n.open, n.thanks {thing}, n.wish {thing}, n.egg. Out with you: o.room, o.thanks {thing}, o.want {thing}. r.treat: {thing} left in the chest for you.
+@emma
+n.open: Dear {you}, I am writing this with my GOOD pen. I hope that you're well. I'm well! That's all the news. | Dear {you}! If you're reading this, you found my note! If you're not reading this, never mind!
+n.thanks: Thank you for {thing}!!! (I used three of those, and I meant all three.) | P.S. {thing}!!! P.P.S. {thing} AGAIN!!!
+n.wish: I'm not asking for {thing}. I'm only writing down the words "{thing}" and leaving them where you'll see them. | Things I'd like: world peace. More pudding. {thing}. (Not in that order.)
+n.egg: SECRET: the loose floorboard isn't loose. I just like saying that it is. | I tried to write a book of my own. It's called "The Girl Who Wrote a Book". It stops there. | Page two hundred and eleven. You know the one. No? Go and read it. I'll wait. | I've hidden a biscuit in this room. I've also forgotten where. Let's both look!
+o.room: I left a book open at home! I hope that it isn't reading on without me! | I miss my room! I don't miss it MORE than you! I miss it ALSO! | Do you think my room gets lonely? I told the lamp to keep an eye on it.
+o.thanks: I never said a proper thank you for {thing}! THANK YOU! That was it! That was the proper one! | I told everybody about {thing}! EVERYBODY! I told a SHEEP!
+o.want: You know what'd look nice in my room? {thing}. I'm only thinking out loud. LOUDLY. | If we happened to find {thing}, on the way, I know a very good home for it!
+r.treat: I put {thing} in the chest for you! It's a surprise! ...Oh. | Look in the chest! There's {thing}! I didn't eat ANY of it!
+@celi
+n.open: {you}. If you're reading my notes, you'd better be you. | Hey. I don't do letters. This isn't one.
+n.thanks: Okay, fine, it's in writing: thanks for {thing}. Burn this. | {thing}. You didn't have to. I noticed. That's all.
+n.wish: Not a wish list. If it was, it'd say {thing}. | I drew a gap on the wall in chalk. That's where {thing} goes.
+n.egg: Spears thrown indoors this week: 14. Holes: 13. Don't look for the other one. | To whoever keeps borrowing my hairbrush: I can SEE the dog hair. | Leo smiled today. I've dated this page, in case nobody believes me. | If found, return this book to Celi. If you've read it, run.
+o.room: I sleep better in there than I've slept anywhere. Don't make it weird. | There's a dent in my wall that looks like Leo. I did it on purpose. | It's nice having a door to slam. I haven't even slammed it yet. I'm saving it.
+o.thanks: {thing} was a good call. I'd have picked the same. | So, I use {thing} every day. Just so you know. Moving on.
+o.want: My room's got a {thing}-shaped hole in it. Just saying. | I'd arm-wrestle somebody for {thing}. Is there somebody?
+r.treat: I had spare {thing}. It's in the chest. Take it before I change my mind. | {thing}. In the chest. It's not a present, it's a tactical decision.
+@leo
+n.open: {you}. All quiet here. | Day watch. Nothing to report.
+n.thanks: Thank you for {thing}. | {thing}. Noted. Grateful.
+n.wish: If there's {thing} going, I'd use it. | Short one thing. {thing}.
+n.egg: Emma wrote on this page. It says "BOO". | Counted the floorboards. Forty-one. | Rain. Good for sleeping. Didn't sleep. | Somebody's biscuit is under the stand.
+o.room: I left the lamp trimmed. | It's quiet, back there. I like it. | I sleep, in that room.
+o.thanks: That was kind. {thing}, I mean. | I think of {thing}. It's a good thing.
+o.want: I could use {thing}. Back there. | One thing for the room: {thing}.
+r.treat: Left you {thing}. In the chest. | {thing}'s in the chest. For the road.
+@cecil
+n.open: Dear {you}! Or whoever! If you're a burglar, the good stuff's under the bed! | To whom it may concern! Everything's fine! It should've stopped smoking by now!
+n.thanks: {thing}! What a present! I've only set fire to it ONCE! | Thanks for {thing}, kiddo! It goes great with the scorch marks!
+n.wish: Shopping list: newt (happy). Glitter. {thing}. | I had a dream about {thing}! There was also a goose in it, and it was my accountant!
+n.egg: Recipe for invisible ink: it's written just below this line. | DO NOT read the next page out loud. ...There isn't a next page. Somebody must've read it out loud. | If a small me climbs out of the cauldron, just give him a snack. | I've been in this chair for a thousand years. It's a really comfy chair.
+o.room: I think that I left the cauldron on! It's fine! The cauldron's got HOBBIES! | Greatest room I ever had, and I once lived in a CLOUD! It was damp! | Does my room smell like purple to you? Good! It's SUPPOSED to!
+o.thanks: Hey, {thing}'s working out great! I talk to it! It hasn't left yet! | Thanks for {thing}, by the way! I'd have magicked one up, but mine come out with LEGS!
+o.want: Know what that room needs? {thing}! And a moat! Let's start with {thing}! | I'd do a pretty serious spell for {thing}, kid. I'd put SHOES on.
+r.treat: Check the chest! There's {thing}! Probably! It was there when I closed it! | I left you {thing}! No curse! I checked for a curse! TWICE!
+@kw
+n.open: {you}. You opened the book. I wondered how long you'd be able to stand near it. | I've left the page mostly empty. I'm told that's called honesty.
+n.thanks: You gave me {thing}. I looked for the hook in it. There wasn't one. I'm still turning it over. | {thing}. I've thanked no one before, in writing. Be gentle with this page.
+n.wish: I'd not presume to want {thing}. I'll only mention that I've been thinking of it since Tuesday. | There's a place on the wall where the dark's a little thin. {thing} would do it good.
+n.egg: You read other people's books when they're out. So do I. We'll say no more about it. | I listened at the wall last night. The wall was listening back. We nodded. | Three people have walked past this door today, and slowed down. None of them knocked. I'd have said come in. | I wrote down what you're afraid of. Then I ate the page. You're welcome.
+o.room: I left a candle burning in that room, for nobody. It's a strange thing to look forward to. | I used to live in the backs of people's minds. This has shelves. | It's odd, having somewhere to have come from.
+o.thanks: I haven't said so, but I think about {thing}. When it's quiet. When it would once have been something worse. | {thing}. You gave it, and you haven't brought it up since. I find that almost unbearable.
+o.want: I pass that empty corner, and I think: {thing}. Isn't that domestic? | I could frighten somebody into giving me {thing}. I'd sooner ask you.
+r.treat: There's {thing} in the chest. It's a gift. I practised the word. | I left you {thing}. No, there's no catch. I looked as well.
+@demo
+n.open: {you}. There's bread under the cloth. Read this after. | To whoever picks this up: sit down first. You look tired.
+n.thanks: I'll put it plain: {thing} was good of you. | Thank you for {thing}. I've not had many things given to me. I remember them all.
+n.wish: If you've {thing} to spare. ONLY if it's to spare. | I'd not say no to {thing}. I'd say "are you sure?", and then I'd not say no.
+n.egg: Speech, draft nine: "Friends." That's as far as I got. It might be enough. | A beetle's moved in under the stove. He pays his way. | You can judge a house by what's left on the plate for whoever's late. There's a plate. It's yours. | I've mended the chair. Now it's the table that wobbles. Such is politics.
+o.room: I keep thinking somebody'll want that room back off me. | I put the fire out before we left. I always go back and check. | A man with a door of his own thinks better of everyone else's.
+o.thanks: I never thanked you right for {thing}. So, thank you. Right. | {thing}'s holding up well. So am I, come to that.
+o.want: That room'd be the better for {thing}. No rush. The world's got bigger holes in it. | I saw {thing} in a window, once. I walked round the block to see it again.
+r.treat: There's {thing} in the chest. Take it, and eat. Or whatever you do with it. | I put by {thing} for you. It'd only sit.
+@apo
+n.open: To my dearest {you}, from one who needs no introduction, and will now give one. | Read this slowly. There are flourishes.
+n.thanks: For {thing}: I am MOVED. I have written "moved" in gold. It cost more than {thing} did. | You brought me {thing}. I have forgiven you the draught.
+n.wish: It is beneath me to hint. {thing}. That was a decree. | One lies awake. One thinks of {thing}. One sighs, until somebody asks.
+n.egg: Today I practised not being vain. I was MAGNIFICENT at it. | Poem: "O mirror." It is finished. It needs nothing else. | I counted my scales. I stopped at "exquisite". | If the ink has run, I was weeping. If it has not, I was weeping TASTEFULLY.
+o.room: I do hope that the mirror isn't lonely. | I have left strict instructions with my cushions. | They will be talking of that chamber for centuries. I shall see to it. I shall BE there.
+o.thanks: I have not said ENOUGH about {thing}. Nor shall I, today. But I have begun. | {thing}! It catches the light just as I do! We've agreed to take turns!
+o.want: The chamber lacks {thing}. I bear it. Look at me. BEARING it. | Were {thing} to appear in my room, I should be surprised for a full minute. I've rehearsed.
+r.treat: I have left {thing} in the chest. Largesse! It's an old habit, and I do it beautifully. | There is {thing} for you, in the coffer. Do look grateful. Oh, that's very good.
+@pearl
+n.open: Dear valued customer {you}! | {you}! Pal! If ya readin' this, ya already owe me a nickel! I'm KIDDIN'! It's a dime!
+n.thanks: Re: {thing}. RECEIVED WITH THANKS. Signed, stamped, and I got a little misty. | Ya gave me {thing}, for NOTHIN'! That's terrible business! I love ya for it!
+n.wish: WANTED: {thing}. Will trade: advice. | Inventory: one briefcase, one hat, no {thing}. See the problem?
+n.egg: TODAY'S SPECIAL: the same thing as yesterday, with a sign on it! | Notes for the memoirs. Chapter one: "I Sold a Guy His Own Boat." | Complaints box: it's the window. Throw 'em out of it. | If ya find a fish behind the desk, that's payroll.
+o.room: Ya think anybody's browsin' in my room right now? Without a SALESMAN?! | I put a "back in five minutes" sign on my door. I been puttin' that sign up for forty years. | Best location I ever had! One wall from the kitchen!
+o.thanks: I been meanin' to say! {thing}! Gorgeous! Ya got an eye, kid! | Ya know what {thing} does for foot traffic? Me neither! But I FEEL good!
+o.want: I could move {thing} in there TODAY, if somebody was to, ya know, HAVE one. | A little bird told me ya might come across {thing}. I'm the bird.
+r.treat: I left somethin' in the chest for ya! {thing}! On the house! Don't tell the house! | {thing}, in the chest! That's a loyalty bonus! There's one member! It's YOU!
+@tul
+n.open: Ship's log. The ship's a bedroom. Weather: indoors. | To {you}, or whoever finds this in a bottle. I put it on a table instead. Less swimmin'.
+n.thanks: Taken aboard this day: {thing}. All hands wept. It's just the one hand. | For {thing}, I'm in yer debt. I'd say till me dyin' day, but that ship's sailed.
+n.wish: Stores wanted: tar, twine, {thing}. | A drowned man asks for little. {thing}, say.
+n.egg: Me leg's been missin' since Tuesday. If it walks past, say nothin'. | How to tie a bowline: first, have eyes. | Heard a knock below. It's a bedroom. There IS no below. | Drip count: four hundred an' six. I've mopped. It's five hundred now.
+o.room: I hope somebody's bailin' out me room! It's only me that leaks! | I slept on land, last night. In a BED. Me crew'd never let me live it down. If I'd... never mind. | She's a grand little cabin. She don't even list.
+o.thanks: {thing}'s been a comfort, in the long watches. | I thought o' {thing} today, and I near enough whistled. I've the wrong sort o' face for it.
+o.want: What that cabin wants is {thing}, lashed down proper. | If ye spy {thing} on the horizon, give me a shout!
+r.treat: There's {thing} in me sea chest for ye! It's only a BIT damp! | I've put {thing} by for ye. It came up with the tide. I AM the tide.
+@omega
+n.open: To {you}, who comes when nobody has to. | I've written very lightly. If the page looks empty, hold it to a candle.
+n.thanks: For {thing}: thank you. I had thought that people had stopped bringing me things. | You left {thing} here, among the living things. I pretend that I'm one of them.
+n.wish: It's foolish, to want {thing}, when one can't hold it. I want it anyway. | A king may ask for anything. I should like to ask for {thing}, as a friend.
+n.egg: Somebody walked over my grave this morning. I waved. | I tried to turn the page. It took an afternoon. It was worth it. | There are two chairs here. I sit in the one that I'm not in. | The cat sees me. We've never discussed it.
+o.room: I've a room to go back to. I say it to myself, now and then. | I left the door open, though I've no use for doors. It's for the look of it. | It's warmer there than any hall I ever ruled from.
+o.thanks: {thing} is still there each morning. I check. I'm not used to things that stay. | I've wanted to say it aloud: {thing} made me very happy.
+o.want: Might we look out for {thing}? I'd be so glad to see it by the window. | I've imagined {thing} in that room so often that I bump into it. I don't bump into things.
+r.treat: I've left {thing} for you, in the chest. The living need such things. | Take {thing}, from the chest. I had it moved there. It took me a day.
+@fishy
+n.open: My DEAR {you}! I write to you by candlelight, through glass, under water! | Sir or Madam! Or dear friend! It IS you! How wonderful!
+n.thanks: {thing}! I've had it moved four times, and admired it from all of them! | On the matter of {thing}: you are a jewel. You are the jewel in the jewel box.
+n.wish: The Cabinet lacks {thing}! The Cabinet is INCONSOLABLE! | I was in the middle of a very fine sentence, and all that I could think of was {thing}.
+n.egg: To the gull on the sill: I KNOW what you are. | Today's temperature: tepid. Tomorrow's: tepid. I live an even sort of life. | My robot legs went for a walk without me. They came back with mud on. They won't say. | Item 41 in the Cabinet: this very note. Item 42: the pen. Item 43: my relief.
+o.room: I do hope that nobody's tapping on things in there! | I left Lady Smooth in charge of the room. She's a pebble. She's very firm. | One's own four walls, INSIDE of one's own round one! What luxury!
+o.thanks: I must speak of {thing}! I've been bursting! One mustn't burst, in a bowl! | {thing} is the toast of the Cabinet! I made the toast! It went soggy!
+o.want: The room WHISPERS to me. It whispers "{thing}". | Should {thing} cross our path, do let it be wrapped!
+r.treat: I've placed {thing} in the chest for you! With my compliments! And a little water! | There's {thing} for you, dear friend! Do sniff it! It's hardly fishy at all!
+@dennis
+n.open: {you}. Job sheet. Everything's done. Put the kettle on. | Right. This is a note. I've put it on a stand, so it's level.
+n.thanks: {thing}: installed. Lovely bit of work. Yours, not mine. | Ta for {thing}. I'd have said so, but I had a nail in my mouth.
+n.wish: Parts needed: one {thing}. No hurry. By Thursday. | It's a sound room. It'd be a better one with {thing} in it.
+n.egg: Found a screw on the floor. Nothing's come loose. I haven't slept. | Whoever's been using my chisel to butter toast: I'm not angry. I'm TIRED. | Measured the room again. Still the same. Good. | Joke: a dwarf walks into a bar. He'd have cleared it, if it was built to code.
+o.room: I've left a glue-up in the clamps. Don't let me forget. | That's a proper room. You could drop it off a cliff. I'd not. But you COULD. | I keep thinking about that door hinge. It's fine. It's TOO fine.
+o.thanks: I'll say this about {thing}. It's square. | {thing}'s bedded in nicely. Like it was always there.
+o.want: You want to get {thing} in there. I'll bring the brackets. | I could knock up {thing}, if I'd nowt on. I've always got summat on.
+r.treat: There's {thing} in the chest. Surplus. | I've left you {thing}. Don't say I never give you owt.
+@pistachio
+n.open: Good evening, {you}, sir. I hope that this finds you warm. | Oh! You're reading it! I've tidied the letters. They were all leaning.
+n.thanks: About {thing}, sir. I've cried on it a little. I dried it straight away. | Thank you ever so much for {thing}. I dust it last, so that I've got it to look forward to.
+n.wish: I wouldn't dream of asking for {thing}. I did dream of it, though. Last night. | If {thing} was ever going spare... No. No, somebody else might need it. ...But if nobody did.
+n.egg: To do: dust. Dust the duster. Dust the page. (Done!) | I've left a mint on your pillow. I haven't got your pillow. It's on MY pillow. Do come and get it. | I said "boo" today, and I apologised for an hour. | Seventeen spoons this morning. EIGHTEEN tonight. I don't like to ask.
+o.room: I do hope I turned down my own bed. I've never had to remember that before! | I left a light on in my room, in case the room gets scared. | It's MY dust in there, sir! My very OWN dust!
+o.thanks: I still can't believe it about {thing}! I look at it, and I go a bit more solid! | I told the brooms about {thing}. They were ever so pleased for me.
+o.want: I did just wonder, sir, about {thing}. I'm only wondering it out loud a LITTLE. | I've dusted the space where {thing} might go. In case.
+r.treat: I've popped {thing} in the chest for you, sir! On a doily! | There's a little something in the chest! It's {thing}! I ironed it! I shouldn't have ironed it!
+@ashur
+n.open: HI {you}!!! I WROTE THIS MYSELF!!! | KEEP OUT!!! (NOT YOU!!! YOU CAN KEEP IN!!!)
+n.thanks: {thing} IS THE BEST THING!!! I DREW IT!!! THAT'S IT THERE!!! IT'S THE BLOB!!! | THANK YOU FOR {thing}!!! I SAID IT LOUD, SO THAT YOU'D HEAR IT IN THE BOOK!!!
+n.wish: I WANT {thing}!!! PLEASE!!! I WROTE PLEASE!!! IT'S GOT AN E ON THE END!!! | IF I HAD {thing}, I'D ONLY BURN IT A BIT!!!
+n.egg: HOW TO MAKE A VOLCANO: 1. GET A HILL. 2. SHOUT. | THIS PAGE IS A TRAP!!! YOU'RE IN IT!!! HA HA!!! | I BIT THE CORNER OF THIS BOOK!!! IT TASTES OF BOOK!!! | LIST OF ROCKS: 1. ROCK. 2. OTHER ROCK. 3. THE BIG ONE. 4. ROCK.
+o.room: I bet my room misses me SO much! I bet it's CRYING! | I've got a ROOM! Have YOU got a room? You gave me MINE! | I hid something in my room, and I can't tell you what! It's a ROCK!
+o.thanks: {thing} is SO COOL! I forgot to say! I was too busy looking at it! | I slept NEXT to {thing}! It didn't even snore!
+o.want: Can we get {thing}?! For my ROOM?! I'll carry it! I'll carry it with my HEAD! | I'd swap a rock for {thing}! Not the BEST rock! A REALLY good one!
+r.treat: I put {thing} in the chest for you! I only burned it a BIT! | THERE'S A PRESENT IN THE CHEST! It's {thing}! I couldn't WAIT, so I TOLD you!
+@chef
+n.open: {you}! READ this! And WIPE your hands FIRST! | NOTE! From the CHEF! It is IMPORTANT! It is about LUNCH!
+n.thanks: {thing}! I have looked at it, and I did NOT shout! That is my THANK YOU! | For {thing}: one PIE, owed. ONE! It will be ENORMOUS!
+n.wish: MISSING: {thing}! I cannot WORK like this! I am not WORKING! I still cannot! | A pinch of salt! A knob of butter! A {thing}! No, a WHOLE {thing}!
+n.egg: Whoever ate the pastry lid: I have counted your TEETH. | TODAY'S SOUP: yesterday's soup! It has had time to THINK! | How to boil an egg: be BRAVE. | The big spoon and I are not SPEAKING.
+o.room: Something is BURNING! At HOME! I can FEEL it! It is my HEART! It misses the STOVE! | In my room, everything is where I THREW it! | I sleep beside the oven! She is WARM! She does not TALK!
+o.thanks: {thing}! It is SEASONED now! It has my FINGERPRINTS! | I did not say thank you for {thing}! I was CHEWING!
+o.want: If you see {thing}, GRAB it! Do not SQUEEZE it! | My room is a soup without {thing}! It is WATER!
+r.treat: There is {thing} in the chest! EAT! Or do not eat, if it is not FOOD! CHECK! | I have left {thing}! You are THIN! It will HELP!
+@neighbor
+n.open: Hey-ho, neighbor {you}! This note's in the key of C! | Knock knock! It's a note! It couldn't reach the door!
+n.thanks: {thing}! That's going in the second verse! | You brought me {thing}! That's what I call a good neighbor! That's what I call ME! But today it's YOU!
+n.wish: This tune's got a rest in it, right where {thing} should go. | If anybody asks what I want for my birthday: {thing}. If nobody asks: it's {thing}.
+n.egg: Verse one: la la la. Verse two: still working on verse one. | Somebody next door snores in 3/4 time. I've joined in. | I waved at the mirror, and he waved BACK! What a neighborhood! | This book's an instrument, if you slap it. Go on. Two and four.
+o.room: I wonder if the piano's playing without me. It does that. | My room's got the best echo-cho-cho. | I went to borrow a cup of sugar from next door, and it turned out next door's a WALL!
+o.thanks: You know what I hum when I'm looking at {thing}? A thank-you song. It's this one. Hmm-hmmm. | {thing} really ties the band together!
+o.want: Keep an ear out for {thing}, would you? I hear it'd look great by the window! | Oh, I'd write a whole ALBUM about {thing}!
+r.treat: There's a little welcome basket in the chest! It's {thing}! There's no basket! | I left {thing} for you, neighbor! Pass it on, or don't!
+@ava
+n.open: Dear {you}, there's tea in the pot, if you're quick, and a chair, if you're not. | My dear {you}. Nothing's wrong. I only wanted to write to somebody.
+n.thanks: Thank you for {thing}. I shall be boring people about it for weeks. | I found {thing} when I came in, and I had to put my bag down.
+n.wish: I saw a room in a picture, once, with {thing} in it, and I've never quite got over it. | You're not to go to any trouble. {thing}. But you're not to go to any trouble.
+n.egg: Good things today: 1. Rain on the glass. 2. You. 3. The end of the loaf. | I've made a clay dog. Everybody says "what a lovely cow". | If you can't sleep, nor can I. Come down, and we'll have cocoa. | Somebody's left a very small boot in my flowerpot. I've planted it.
+o.room: I left the window open a crack, so the room can breathe. | It's lovely to have a chair that's got used to me. | I think about that little room, and my shoulders come down.
+o.thanks: I meant to say about {thing}. It makes me smile when I'm not even looking at it. | You gave me {thing}, and you'd gone before I could make a fuss. So, I'm making it now.
+o.want: I did think that {thing} would be cosy in there. Only if we pass one. | Don't tell anyone, but I've been saving a spot for {thing}.
+r.treat: I've put {thing} in the chest for you, love. Don't go without. | There's {thing} in the chest. You looked as though you could do with it.
+@pearlq
+n.open: AHOY, {you}! By order of the Queen: read this, then eat it! | Captain's log! That's ME! I'm the captain! This is the LOG!
+n.thanks: {thing}! I've pardoned three pirates to celebrate! They were all me! | For {thing}, you're hereby knighted. Kneel. Get up. Lovely. That's done.
+n.wish: By royal decree, I want {thing}! It's not a real decree. I've run out of the good wax. | Plunder wanted: {thing}! No questions asked! I'd LIKE to be asked some! They're good stories!
+n.egg: If the Council calls: I've died. If they call again: I've died WORSE. | X marks the spot. I've drawn it on the ceiling. Best of luck. | How to look as if you're reading a treaty: hold this up, and say "hmm". | I've scratched a tally on the bedpost. It's meetings I've got out of.
+o.room: I climbed out of my own window last night, for old times' sake. Then I climbed back in! | If a duke's hiding in my room, he's had it! | I've anchored worse ships in better weather, but I've never had a better BUNK!
+o.thanks: Did I ever thank you for {thing}? Not properly! I was too busy GLOATING! | {thing}! It's the best haul I ever had without anybody shouting!
+o.want: Eyes peeled for {thing}, crew! That's an ORDER! It's a small one! | I'd trade a small island for {thing}. I've got a small island. It's mostly gulls.
+r.treat: There's {thing} in the chest! Your cut! Fair shares! | I hid {thing} in the chest for you! Don't make me draw you a map!
+@bloo
+n.open: {you}. Pen's small. Claw's big. Sorry. | This is a note. I held the page down with my chin.
+n.thanks: {thing} is good. Thank you. | I lay next to {thing}. It's the best place now.
+n.wish: I'd like {thing}. I'd be careful with it. I'm careful with most things. | One more thing would make it a proper den. {thing}.
+n.egg: A mouse lives in my left horn. His name's Greg. | Snowed. Good. | Big paw print here. That's mine. Yours goes in the middle. See? | I tried to whisper to the birds. It blew them over.
+o.room: I hope that Greg's looking after the den. | It smells of all of us, in there. | Didn't have a door, before. I like the going-in part.
+o.thanks: {thing}. I think about it when I'm going to sleep. | Never had anybody bring me things. {thing}. Hrn.
+o.want: I saw {thing}, once. I didn't know that you could have one inside. | {thing} would be nice. By the soft bit.
+r.treat: Left you {thing}. In the box. It didn't get squashed much. | {thing}. For you. I got it from outside.
+@bender
+n.open: (a muddy paw print. Then another. Then a whole muddy DOG, by the look of it.) | (somebody's drawn a bone. Somebody's then licked the bone.)
+n.thanks: (a paw print next to a drawing of {thing}, and a great many tail marks) | (the page is all chewed at one corner. In the middle, very neatly: a small sketch of {thing}, with a heart)
+n.wish: (a drawing of {thing}. An arrow. A drawing of himself, sitting up VERY straight.) | (scribble. Scribble. That's either {thing}, or it's a squirrel. He'd take either.)
+n.egg: (it's a map. There are thirty-one Xs on it. They're all bones.) | (a list of everyone who's said "good boy". It's the longest page in the book.) | (somebody's traced round a boot, and written nothing at all, and that's a confession) | (nose print. Nose print. Nose print. He was reading.)
+o.room: (he stops, and looks the way that home is, and wags at it, in case it's watching) | (he's got a sock with him. It's from his room. He's brought his room WITH him.) | (he's just remembered that he's got a BED. He's telling everybody.)
+o.thanks: (he does the little dance that means {thing}. It's got a spin in it.) | (he's leaned on your leg, all of a sudden. That's for {thing}.)
+o.want: (he's brought you a stick. He's put it down in the shape of {thing}. Nearly.) | (his nose goes up. {thing}! He can smell one! Or he can smell the IDEA of one!)
+r.treat: (he's looking at you, and at the chest, and at you, and at the CHEST. It's {thing}. He can't keep secrets.) | (he's dug {thing} up, washed it, and put it in the chest for you. He licked it. That was the wash.)
+@bones
+n.open: (the page is wavy, and it smells of the sea. There's a fin print, right across it.) | (a drawing of a big shark, and a little you, holding what's either a hand or a fish)
+n.thanks: (he's drawn {thing}, with a shark round it. The shark's got its eyes shut. It's smiling.) | (three hundred tiny tooth marks, in the shape of {thing})
+n.wish: (an empty circle, with bubbles coming out. Beside it, very small: {thing}.) | (a shark, looking at {thing} through a window. He's drawn the shark a bit sadder than he needed to.)
+n.egg: (a picture of the room, from the ceiling. He sees it like that.) | (a very big shape, and "BOO". It's got a bow on.) | (a wet patch, shaped like a yawn) | (somebody's pressed a bit of seaweed. It's got its own little name label.)
+o.room: (he turns a slow circle, facing home. He's thinking about his corner.) | (a happy string of bubbles. He's remembered that it's got a DOOR.) | (he keeps trying to swim back to check on it, and then he remembers that he's with YOU)
+o.thanks: (bump. That one was for {thing}.) | (he hums. You can feel it in your boots. It's his {thing} hum.)
+o.want: (he's drawn {thing} in the sand, with his tail, and he's looking at you sideways) | (he's carrying a pebble about, very carefully, to show how carefully he'd look after {thing})
+r.treat: (he noses you towards the chest. Bump. Bump. There's {thing} in there. BUMP.) | (he's brought {thing} up from somewhere deep, and only bitten it a little)
+@capshun
+n.open: "Dear reader," it began, and it meant you, {you}. | "The hero opened the book, and found that it was already about them."
+n.thanks: "It wasn't till chapter four that {thing} arrived. The narrator re-wrote the first three, to look forward to it." | "Thank you, wrote the narrator, for {thing}. He used the good ink. He underlined it once, because twice would be showing off."
+n.wish: "The room had everything, except, notably, conspicuously, almost PAINFULLY, {thing}." | "Foreshadowing: {thing}."
+n.egg: "You turned the page. (He'd known that you would.)" | "At this very moment, the narrator is standing behind you. No, he isn't. You looked, though." | "Errata: for 'terror', read 'terrier'. This applies to the whole of the Bender chapter." | "This sentence is only here to hold up the next one." "Thank you," said the next one.
+o.room: "Back in his room, the lamp was still lit, and the sentence was still waiting." | "Every traveller has a room behind them somewhere. He'd only lately got his." | "He'd left the book open, face down. He winced, a mile away."
+o.thanks: "He hadn't mentioned {thing} lately. He'd been saving it for a quiet paragraph. This one." | "And {thing}! He'd quite forgotten to be grateful out loud."
+o.want: "Little did our hero know that {thing} was exactly what the next chapter required." | "'I wonder,' said nobody in particular, 'whether we'll see {thing} on this road.'"
+r.treat: "In the chest, had you but looked, lay {thing}." | "He'd left {thing} for you. He's telling you now, since you don't seem to be reading ahead."
+@kettle
+n.open: HI {you}! I'm writing on PAPER! PAPER's writing on PAPER! | This note is by ME! I drew a line, so you know where it STARTS!
+n.thanks: Thank you for {thing}! I did you a sticker! It's a drawing of a sticker! | {thing}! {thing}! {thing}! That's three thank-yous!
+n.wish: Dear {you}, please may I have {thing}? Tick yes: [ ] or tick YES: [ ] | I would like {thing}, and a pony, and to be a KITE! {thing} first!
+n.egg: Fold this page, and it's a HAT! Don't! It's a BOOK! | Joke! What's flat and says hello? ME! HELLO! | I tried to post myself to you! I hadn't got a STAMP! | I drew you! You've got nine fingers, 'cos I ran out of PAGE!
+o.room: My room's so good that I dreamed about it, and I was IN it! | I shut my door so that the room couldn't follow us! | I bet that my hats are having a PARTY!
+o.thanks: I like {thing} SO much that I told it! It was SHY! | Every night I say goodnight to {thing}! It's on my LIST!
+o.want: Can we find {thing}? I'll look on THIS side, and you look on THAT side! | If I had {thing}, I'd never want ANYTHING again! Till LUNCH!
+r.treat: I put a PRESENT in the chest! It's {thing}! I tried to wrap it in ME! | Guess what's in the chest! I'll give you a clue! It's {thing}!
+@henry
+n.open: (one paw print, in ink, exactly on the line where the date should go) | (he's walked across the page. He's then sat on the page. It's been approved.)
+n.thanks: (a paw print beside {thing}. It's been stamped. It's official.) | (there's a hair on the page. It's from his best side. That's what you're getting, for {thing}.)
+n.wish: (he's circled {thing}, in a catalogue that nobody ever ordered) | (three scratches, and a picture of {thing}. He's not asking. It's an invoice.)
+n.egg: (a very detailed chart of the sunbeams in this room, by the hour) | (a list, headed with a picture of a mouse. Everything on it's been crossed out.) | (the ink's been knocked over. The shape it's made is a cat. That can't be an accident.) | (at the bottom, very small, a drawing of Nia, asleep. There's a claw mark through it, so that nobody'll think he drew it.)
+o.room: (he looks back, just once. He's counting the hours that his cushion's been cooling.) | (he's thinking of his windowsill. You can tell. It's the ears.) | (nobody'd better be in his spot)
+o.thanks: (he rubs his chin on your boot, for {thing}. Then he sneezes, so that it won't count.) | (he brings up {thing}, by looking at you kindly for almost a second)
+o.want: (he's sat down in the road. He'll get up when there's talk of {thing}.) | (he gives you the look that means {thing}. There's a different one for fish. They're very close.)
+r.treat: (he's left {thing} in the chest. It wasn't for you. You may have it. It was for you.) | (one paw on the chest lid. {thing}. He's never been so generous, and he'd like it noted.)
+@nia
+n.open: (tiny paw prints, all over, going EVERYWHERE, and then off the edge) | (the page has a hole in it, and an eye looking through)
+n.thanks: (she's sat on {thing} and signed the page, with her whole self) | (a jingle, drawn as a squiggle. It means {thing}. It means yes.)
+n.wish: (she's batted the pen about till it's drawn {thing}. That took all DAY.) | (a trail of paw prints. It goes to an empty corner. It stops. There ought to be {thing}.)
+n.egg: (there's a real, actual moth in here. It's been kept. It's flat now.) | (a map of the high places. There's a crown on the wardrobe.) | (somebody's put string between the pages. All the pages. ALL the string.) | (a picture of Henry. She's drawn him with a mouse on his head. He hasn't seen it.)
+o.room: (mew? She looks up the road, and down the road. Which way's her curtain?) | (she's carrying her wool mouse. It wanted to come. The rest of them are minding the room.) | (jingle! She's remembered the windowsill! Jinglejingle!)
+o.thanks: (she's purring at nothing. It's {thing}. She's just thought of it.) | (headbutt! For {thing}! HEADBUTT!)
+o.want: (she's climbed your back, to look for {thing}) | (she's caught a leaf, and she's treating it as if it was {thing})
+r.treat: (she's IN the chest. She's sitting on {thing}. It's for you! She'll get off! In a minute!) | (she's dragged {thing} all the way to the chest by herself! It's bigger than she is!)
+@lightbringer
+n.open: Good morning, {you}. I've written this at every hour, so it should be good whenever you find it. | I had a spare ray, and I thought of you.
+n.thanks: {thing} throws the prettiest shadow. I'd never noticed that I could make those. | For {thing}: I've stayed out a little late, tonight, and that's your doing.
+n.wish: It's all sky, my life. I'd so like {thing}. | There's a dusty beam, by the wall, with nothing in it. {thing} would stand there very well.
+n.egg: If this page is warm, you've only just missed me. | A cloud asked me to move today. The NERVE. | Four in the afternoon is the best of me. Don't tell noon. | I tried to see the dark. It was gone by the time I looked. It always is.
+o.room: I keep a lamp on in there, for the days that I'm not up to it. | How strange, to go down behind a hill, and think: "I've a bed." | My little window faces me. It's like waving to oneself.
+o.thanks: I shone on {thing} this morning before I did the mountains. | You gave me {thing}, and I never said how it lit ME.
+o.want: If there's {thing} on this road, I'm sure to spot it. I spot everything. | I've a wall that I light every day for nothing. {thing} would give me a reason.
+r.treat: I've left {thing} in the chest. It's a dark place, a chest. I had to do something. | There's {thing} for you, my dear. For when I'm not about.
+@sovereign
+n.open: {you}. I WROTE THIS WITH A VERY SMALL PEN. I BROKE FOUR. | HELLO. THIS IS A NOTE. IT IS NOT A THREAT. I HAVE CHECKED IT.
+n.thanks: THANK YOU FOR {thing}. I DID NOT TAKE IT. YOU GAVE IT. THOSE ARE VERY DIFFERENT. | {thing} IS HERE. IT IS WHOLE. I LOOK AFTER IT EVERY HOUR.
+n.wish: IS IT ALL RIGHT TO WANT {thing}. I WILL WAIT FOR THE ANSWER. I AM GOOD AT WAITING. | I DREW A SQUARE WHERE {thing} COULD BE. THEN I APOLOGISED TO THE FLOOR.
+n.egg: TODAY A CHILD WAVED AT ME. I HAVE WRITTEN DOWN THE TIME. | A JOKE. WHY DID THE CHICKEN CROSS THE ROAD. I LET IT. | THE BIRD HAS NESTED ON MY SHOULDER. I HAVE NOT MOVED SINCE MONDAY. | I LEARNED A NEW WORD. IT IS "COSY".
+o.room: THERE IS A LAMP ON, WHERE I LIVE. I LIVE SOMEWHERE. | I SHUT THE DOOR WITH ONE FINGER. IT IS STILL A DOOR. | WHEN IT IS LOUD, I THINK OF MY ROOM.
+o.thanks: I THOUGHT OF {thing}. I MADE THE FACE. THE GOOD ONE. | NOBODY BROUGHT ME ANYTHING, FOR AN AGE. THEN {thing}.
+o.want: IF {thing} IS FOR SALE. I HAVE SIX COINS. I EARNED THEM. | I SAW {thing}, AND I DID NOT TAKE IT. I ONLY LOOKED. I AM TELLING YOU THAT I LOOKED.
+r.treat: THERE IS {thing} IN THE CHEST. IT IS FOR YOU. I CARRIED IT WITH BOTH HANDS. | I LEFT {thing}. IT IS A GIFT. I AM GETTING BETTER AT THEM.
+@glitch
+n.open: "H3LL0 {you}! Y0U H4V3 (1) N3W M3SS4G3!" | "R34DM3.TXT! Y0U'R3 R34D1NG M3! 1T F1N4LLY H4PP3N3D!"
+n.thanks: "4CH13V3M3NT UNL0CK3D: S0M30N3 G4V3 M3 {thing}!" | "TH4NKS F0R {thing}! 1'V3 S3T 1T T0 N3V3R D3SP4WN!"
+n.wish: "F34TUR3 R3QU3ST: {thing}. PR10R1TY: H1GH. PL34S3." | "R00M.CFG: {thing} = F4LS3. C4N W3 F1X TH4T?"
+n.egg: "UP UP D0WN D0WN L3FT R1GHT L3FT R1GHT B 4. N0TH1NG? 0H. W0RTH 4 TRY." | "TH1S P4G3 1NT3NT10N4LLY L3FT 8L4NK." | "1F Y0U C4N R34D TH1S, Y0U'V3 B33N H3R3 T00 L0NG. S4M3." | "K3RN3L P4N1C! ...N0, W41T, 1T W4S 4 M0TH."
+o.room: "1 L3FT MY R00M RUNN1NG 1N TH3 B4CKGR0UND." | "H0M3 1S WH3R3 TH3 S4V3 P01NT 1S!" | "P1NG1NG MY R00M... 1T S41D H1!"
+o.thanks: "R3M1ND3R: S4Y TH4NKS F0R {thing}. TH4NKS F0R {thing}! R3M1ND3R CL34R3D!" | "{thing} 1S ST1LL TH3 B3ST P4TCH Y0U 3V3R SH1PP3D!"
+o.want: "S1D3 QU3ST: F1ND {thing}! R3W4RD: M3, H4PPY!" | "W4YP01NT S3T: {thing}! ...W3 D0N'T H4V3 4 M4P. 0K."
+r.treat: "L00T CH3ST R3F1LL3D: {thing}! 1T'S Y0URS!" | "1 DR0PP3D {thing} 1N TH3 CH3ST. 0N PURP0S3, TH1S T1M3!"
+@gdoodle
+n.open: (a golden footprint, dead centre. It's to be framed, she imagines.) | (HONK, in very fine handwriting. She had somebody in to do it.)
+n.thanks: (a sketch of {thing}. Above it, a crown. She's ennobled {thing}. She hasn't ennobled you.) | (there's one gold barb from one gold feather, for {thing}. You'll never need to work again. You will. But think of the HONOUR.)
+n.wish: (a drawing of herself, in profile. Beside it, a blank. The blank says {thing}.) | (honk, underlined, and a picture of {thing}, and a very small picture of you, running to get it)
+n.egg: (a register of who's bowed. You're down for "sort of".) | (a portrait of the left side. Overleaf, the right. She couldn't choose. Who could?) | (a sworn statement about the pigeon) | (somebody's drawn a moustache on her portrait. There's a reward.)
+o.room: (she sighs, in the direction of her cushions. They'll have gone flat without her.) | (honk. This road hasn't been swept. HER floor's been swept.) | (she's walking behind you exactly as if you were leading her home)
+o.thanks: (she lets you walk beside her, for one minute. That's for {thing}.) | (she mentions {thing}, by preening. It's in the third stroke. You'd have to know.)
+o.want: (she's stopped at a very ordinary bit of road, to be looked at, until somebody finds {thing}) | (honk? It was almost a question. It was almost {thing}.)
+r.treat: (she's moulted some generosity. {thing}. It's in the chest. You may weep.) | (HONK! The chest! {thing}! Hurry up! It's losing value!)
+@gem
+n.open: \o/ ! (the page has a sun in the corner, and the sun's got your face) | :D (it's drawn a door. Knock on it. Go on.)
+n.thanks: <3 (it's {thing}! It's done all the shiny bits in white!) | :') (it's drawn you, giving it {thing}. You're very tall in it.)
+n.wish: *-* ? (a whole page of {thing}, in every colour that it's got) | (it's {thing}, in dots. You've got to join them up.) :) ?
+n.egg: (a maze! The way out's in the middle! There's a cake there!) :D | o_o ... O_O ... o_o (if you flick the corners, it blinks) | (it's drawn this page, on this page, with this page on it) @_@ | (one tiny ant. It's got a name badge. It just says "ant".) ^-^
+o.room: (it draws its room, in the air, and waves at it) \o | u_u <3 (it's thinking about its wall. It's got room for one more picture. It's always got room for one more.) | (it's drawn a little key, and put it in its pocket. It's drawn the pocket.)
+o.thanks: <3 <3 (it's drawn {thing} on the back of your hand, so that you'll know) | ^-^ (it glows {thing}-colour, just for a second)
+o.want: (it holds up {thing}, on a card, to everybody that you pass) :) ? | *-* ... (it's put a tiny flag on the map. It says {thing}.)
+r.treat: :D ! (it draws a chest, and it draws {thing}, and it draws an arrow, and it draws YOU) | \o/ (it's put {thing} in the chest! It's coloured in the chest, as well!)
+@keeper
+n.open: Dear {you}, I tied this page in with a bit of blue. It's your colour today. | I'd sooner have told you this in person, dear, but the wool won't hold itself.
+n.thanks: {thing} came with a lovely long thread on it. I've wound it up, and I'm keeping it. | You'll have felt a tug, at about teatime. That was me, being pleased with {thing}.
+n.wish: I've left a loop open, dear. It's the right size for {thing}. | If you should find {thing} on the end of a string, give it a pull. It might be mine.
+n.egg: Knit one. Purl one. Let one go. That's the hard stitch. | If your left ear itched on Tuesday, I dropped you for a moment. Sorry, dear. | Two people who've never met are going to, on Thursday. I'm no use at secrets. | Pull the ribbon in this book, and a sheep somewhere looks up.
+o.room: I've left the basket by the chair. It'll have rolled about. They do, when I'm out. | There's a thread from here right back to my door. We couldn't get lost if we tried. | I've been so busy tying folk to home that I'd not noticed I'd got one.
+o.thanks: I can feel {thing} from here. It hums, dear. | I haven't said enough about {thing}. I've been knitting it, instead.
+o.want: Your thread keeps on brushing against {thing}. I think that we're getting warm. | I shan't say what I'd like. It rhymes with... no, I can't think of a thing that rhymes with {thing}.
+r.treat: There's {thing} in the chest, dear, on the end of a bit of red. | I've put {thing} by for you. I felt that you'd be needing it.
+@vexis
+n.open: Hello, {you}. This is a personal note. It's my first. I've used the word "personal" on purpose. | To {you}, from me. "Me" is my favourite word in this sentence. "You" is close.
+n.thanks: You gave me {thing}. I've read that one should say thank you once. I've said it eleven times, to the wall. | {thing}! I drew a graph of how happy it makes me. I had to add more paper at the top.
+n.wish: I think that I'd like {thing}. I've been thinking so for four days. It hasn't gone away. | Request, unofficial: {thing}. Reason: none! I just WANT it!
+n.egg: I named the spider. It's called Spider. I'm new at this. | Today I did nothing, for one entire hour. I was VERY good at it. | I had a toast with jam, and a toast without jam. I have a preference. I HAVE A PREFERENCE. | If you hear humming from this room at night: that isn't a signal. I just like humming.
+o.room: I've left my room exactly as I like it. I know how I like it! | I miss my room. "Miss" is such an inefficient feeling. I'm keeping it. | It has a lock, and I've got the key, and I hardly ever lock it. That's what it's FOR.
+o.thanks: I'm still happy about {thing}. I thought that it'd have worn off. It HASN'T. | When you gave me {thing}, I said "acknowledged". I meant "thank you". I'm practising.
+o.want: We could look for {thing}! It isn't a mission! It's just LOOKING! | I've noticed that I walk slower near anything that looks like {thing}.
+r.treat: I've left you {thing}, in the chest. It's what people do! I'm people! | There's {thing} in the chest. I thought about what you'd like for nine minutes. It was a lovely nine minutes.

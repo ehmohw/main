@@ -634,3 +634,261 @@ r.love: I looked at {painting} for an hour. It didn't do anything. It was a WOND
 r.scare: {painting} reminds me of a briefing. | I don't care for {painting}. ...I'm allowed not to! Isn't that marvellous?!
 r.frame: Could there be a frame? I've kept something. I'd like people to ask me why. | On the ship, nobody was permitted a picture. I'd like to be excessively permitted.
 r.stand: My {piece}'s on the stand! It's got its arms open! It looks pleased to see me!
+# 3.6r: dread (at home, on a Dread Night) chat (at home with you in the room). here (out with you, and you've come by its room)
+@emma
+r.dread: Shut the door, quick! Are you hurt? Is everything still ON you? | I'm not scared. I'm holding this pillow because it's COLD. You be careful out there! | You don't have to go back out! We've got biscuits! We could just LIVE here!
+r.chat: If you had a room in a book, which book would it be? I've got a list. It's four pages. | I tried to walk from here to the door without touching the floor. The floor won. | Stay a bit! I'll read you the good part. They're ALL the good part!
+o.here: That's MINE! That's my room! Everybody look, that's where I LIVE! | Ooh, can we go in? Just for a second! I want to say hello to my pillow!
+@celi
+r.dread: Get in here. What are you doing out in THAT? | I've got the spear by the door. Nothing's coming in. You're not going out. | If you die out there, I'm keeping your stuff. ...Don't die out there.
+r.chat: You can sit. I'm not going to talk about feelings. | I moved the bed an inch. It's better. Don't ask me why. | Want to see how many I can stick in the ceiling? It's nine.
+o.here: That's my door. The one with the dent. | Hang on. I just want to see if anybody's touched my stuff.
+@leo
+r.dread: Inside. Stay till morning. | I'm on the door. Rest. | If you go, go armed. Come back.
+r.chat: Quiet night. Good. | You can sleep here. I'll watch. | I tidied. It took a minute.
+o.here: That's my room. Lamp's lit. | My place. Want to rest?
+@cecil
+r.dread: Dread Night! Everybody under the BLANKET! It's a magic blanket! It's a REGULAR blanket! | You look like you've seen a ghost! Did you? What'd it WANT? | Take it easy out there, kid! I'd hate to have to break in a new one!
+r.chat: You ever stare at a candle so long that it stares back? We're on first-name terms. | Nice, huh? No quests, no kings, no goats. I miss the goats. | Pull up a chair! Not that one! That one BITES!
+o.here: Hey! There's my place! Don't look at the smoke! It's FRIENDLY smoke! | Ooh, let's pop in! I left a sandwich! In the spring!
+@kw
+r.dread: That's the thing that raised me, out there tonight. Stay on this side of the door. | Can you hear it calling? No. Good. It's me that it wants. I'm not at home to it. | Go carefully. It'll show you what you love best, and it'll be wearing it.
+r.chat: Sit, if you like. I shan't ask you anything. You'd be surprised at what people tell me when I don't ask. | It's so quiet in here that I can hear myself being different. | I've been practising being good company. How would you say it's going?
+o.here: That's my window. I left the light on. It still startles me. | We're passing my door. I had a door to pass, once I'd stopped being a rumour.
+@demo
+r.dread: Come in off the road. There's room for whoever's out there, as well. | It's a bad one. Bar the door, and I'll warm the bread. | If you must go, take the lamp. And knock when you're back, whatever the hour.
+r.chat: There's a stool there for you. I've started thinking of it as yours. | It's a fine thing, an evening with nobody shouting in it. | I was going to write a speech. I made soup.
+o.here: That's my door, there. It's not locked. It never is. | I'd ask you in, but we've the road to do. ...Five minutes. For soup.
+@apo
+r.dread: I am not trembling! I am SHIMMERING! Close the door! | Stay by me. I'm large, and warm, and I would be extremely upset. | You are NOT going out in that. Look at your hair. Look at the SKY. Neither is fit.
+r.chat: Ah, an evening in! Shall we talk about me, or shall you just listen? | I am resting my better side. They are both my better side. I'm resting. | Sit. No, a little to the left. There. Now the room's balanced.
+o.here: BEHOLD! My residence! You may slow down! | We cannot simply pass my chamber! It'll be hurt! I should be!
+@pearl
+r.dread: We're CLOSED! We're closed! Oh, it's YOU! Get IN here! | I ain't comin' out from under this desk till sunup! There's room for two! There's room for ONE! Squeeze! | Ya goin' back OUT there?! At least take a hat! It won't help! It'll look NICE!
+r.chat: Slow day. One customer. Best one I got, though. | Ya want the tour again? It's the same tour. I added a joke. | I been thinkin' of a slogan. "Pearlman's: It's A Room."
+o.here: Lookit! Lookit! Prime location! And who's the owner? This GUY! | Hey, lemme just check nobody's shopliftin' in there!
+@tul
+r.dread: There's somethin' walkin' the deck out there, an' it's not one o' mine! Get below! | Batten down! I've died the once, an' I didn't care for it! | Ye'll be wantin' to stay ashore tonight. I'll keep ye company. I don't sleep.
+r.chat: Did I tell ye about the storm? I'll tell ye about the storm. | It don't half creak at night. That's me. I creak. | Put yer feet up! I've only the one, but I'll join ye!
+o.here: There she sits! Me own cabin! High an' dry! More's the wonder! | Pipe us aboard! It's me berth!
+@omega
+r.dread: I shall stand at the door. Nothing that walks tonight can do me any harm. Sit behind me. | You're shaking. It's all right. I'd lend you my cloak, if it were there. | The night's gone wrong. I've seen it do that. Morning always turns up, rather embarrassed.
+r.chat: Do go on talking. I like the way that it fills the corners. | I've been listening to the clock. We're both in no hurry. | You needn't entertain me. I've been bored by experts. This is lovely.
+o.here: That's mine. How very strange, to point at something, and say so. | I can see my window from here. I look as if I'm in.
+@fishy
+r.dread: The water's gone COLD! The water's gone cold, and I'm IN it! Hold my hand! Hold ANY of my hands! | Don't open the curtain! I looked! It looked BACK! | You will be careful, my dear? I should be quite unable to look for you! I'd evaporate!
+r.chat: And how was your day? Mine went round and round! | One finds that the light's best at three. One is at one's most orange. | Do admire something! It needn't be me! It MIGHT be me!
+o.here: My residence! Do wave! I'm not in, I'm here, but it's polite! | Might we call in? I should like to be missed, and then turn up!
+@dennis
+r.dread: That door's four inches thick. I'll say no more. | Stop in tonight. There's nowt out there that won't keep till morning. | Don't you go out there without a lid on. I've a spare lid.
+r.chat: I've been listening to that beam. It's saying nothing. That's what you want from a beam. | There's a brew on. It's more of a paste. | I sat down for a minute, and it's Thursday.
+o.here: That's mine. See the lintel? Go on. Look at that lintel. | I'll just give that door a push. ...Aye. Still a door.
+@pistachio
+r.dread: Oh, do come in, sir! I'm frightened of ghosts, on a night like this! I KNOW, sir! | I've lit every candle that we've got. I'm hiding behind the smallest one. | If you're going back out, sir, please wear a scarf. And please come back. And please wear a scarf.
+r.chat: I was just talking to the kettle. It's a very good listener. It does go off, though. | Would you like the chair nearer to the fire, sir? Or the fire nearer to the chair? | It's so nice when there's somebody here to be quiet with.
+o.here: Oh! That's my door, sir! I'd know that polish anywhere! | I shan't be a moment! I only want to turn the sign to "Out"!
+@ashur
+r.dread: I'm NOT scared! I'm in the bed 'cos it's a FORT! Get IN the FORT! | It's all dark out there, and it's the BAD dark! Stay HERE! I'll make a light! | If a monster gets you, I'll BITE it! But don't let one! Okay? OKAY?!
+r.chat: Watch me jump off the bed! Watch! WATCH! You blinked! AGAIN! | Do you know what my volcano's called? BOOM! That's its NAME! | I drew you on the wall! You've got a CAPE!
+o.here: THAT'S MY ROOM! THAT ONE! RACE YOU! | We can't go PAST it! My rock's in there!
+@chef
+r.dread: IN! IN! The night has gone OFF! I can SMELL it! | Nobody goes out hungry on a night like this! Nobody goes out AT ALL! | I have a PAN! Let it COME! ...Is it coming? Do NOT tell me if it is coming!
+r.chat: SIT! Taste! Not that one! That is for the WALL! | I am inventing a sauce. It has BEATEN me twice. | You have a face like a flat soufflé! Tell the CHEF!
+o.here: My ROOM! Quickly, we must check on the BREAD! She is ALONE! | You smell that?! That is HOME! ...It is a bit BURNT!
+@neighbor
+r.dread: Hey, neighbor. Come on in. Let's keep the music low tonight. | That's a real sour chord out there. You sit by me, and we'll hum till it's over. | You going back out in that? Then take a tune with you. It helps. It helped me.
+r.chat: Listen to how quiet it is! You could put a WHOLE song in there! | Grab a jar lid! We've got a band! | What's your favorite sound? Mine's somebody knocking.
+o.here: Hey! That's my place! I'm my own NEIGHBOR! | Let me just holler hello in the window! HELLO! ...Nobody home! 'Cause I'm HERE!
+@ava
+r.dread: Come here. Let me look at you. All right. All right. You're in one piece. | I've bolted it. There's cocoa. You're not to be brave until morning. | I know that you'll go. I only want you to go carefully. Look back at the window. I'll be in it.
+r.chat: Just sit. You don't have to tell me anything. You can, though. | I've dropped a stitch, and I've decided that it's a feature. | It's nicer in here with two. Even the lamp thinks so.
+o.here: There's my window! I left the lamp in it. See how far you can see it? | Shall we look in? I only want to see that it's all still there.
+@pearlq
+r.dread: Boarded up! Nobody in or out! Except you! In! IN! | I've faced down a fleet, and I'm not ashamed to say I've put the wardrobe against the door. | If you're set on going out there, I can't stop you. I can YELL at you. COME BACK IN ONE PIECE!
+r.chat: What's the gossip? Is there a duke in it? I hope that he fell in something! | I've been lying down for an hour, professionally. | Teach you a card trick? Pick a card. That's the wrong card. Have another go.
+o.here: Land ho! That's MY port! | That's my hideout! Forget you saw it! Come in, though!
+@bloo
+r.dread: Come here. Under the wing. All of you. | I can hear it going past. It won't stop here. I'm big. | Bad night. Bad smell. Stay in the den, cub.
+r.chat: Hrn. Good, being in. | Greg came out today. He said hello. | You can lean on me. I don't mind. I like it.
+o.here: Den's there. That one's mine. | Smells like us. Can we stop?
+@bender
+r.dread: (he's under the bed. All of him that fits. There's a good deal of him that doesn't.) | (he's growling at the door, from behind you. He's ever so brave, from behind you.) | (he's got your sleeve in his teeth. You're not going back out. He's decided.)
+r.chat: (he's brought you the ball. He's brought you the other ball. He's brought you his BOWL.) | (belly. There it is. It's been here all day, waiting.) | (he yawns, and he turns round three times, and he sits on your foot)
+o.here: (HIS DOOR! He'd know it anywhere! He's pulling you in by the coat!) | (he's run in, and he's run out, and he's run in. It's all still there! He'll tell you what's in it! It's BEDS!)
+@bones
+r.dread: (he's wedged behind the wardrobe. He's a very large shark, and it's a very small wardrobe.) | (he puts himself between you and the window, shaking, and he doesn't move) | (one small bubble. Don't go. That's what it says. Don't go.)
+r.chat: (he's hanging about by the ceiling, pretending that he only happened to be there) | (he's showing you his tooth again. It's a good tooth. You can say so again.) | (he rolls over, slowly, to be scratched where he can't reach. That's everywhere. He's got FINS.)
+o.here: (he's swum straight through his own window, to look out at you from it) | (bubble! Bubble! It's his! He bumps the door open, very proud!)
+@capshun
+r.dread: "It was, he had to admit, a dark and stormy night. He'd have preferred to be making it up." | "'Stay,' said the narrator, and forgot, for once, to do the voice." | "He couldn't see how the chapter ended. He'd never liked it when he couldn't see how the chapter ended. Be careful."
+r.chat: "The conversation turned to nothing at all, and was the better for it." | "He'd been told never to begin a scene with the weather. It was, however, quite nice out." | "Our hero sat down. The narrator, off duty, put his pen behind his ear."
+o.here: "And there, on the left, stood the narrator's own room, looking exactly as he'd written it." | "They might have walked on by. The narrator coughed. They didn't."
+@kettle
+r.dread: I folded myself up REALLY small! I'm in the CUPBOARD! Come and be small with ME! | The wind's saying things! I don't like the things! | If you go out, I'm going to wave till my arm falls off! And then I'll wave the ARM! Come BACK!
+r.chat: Let's play hide and seek! I'm behind the curtain! I mean, GUESS where I am! | I counted all my toys! There's MORE than there's numbers! | Do you want to hear my song? It's one word! It's "TA-DA"!
+o.here: That's my HOUSE! It's got my DOOR on it! | Can I show you my room? You've SEEN my room? Can I show you AGAIN?
+@henry
+r.dread: (every hair on him is standing up. He's washing, very calmly, on top of it.) | (he's on the highest shelf. He's watching the door. He hasn't blinked since dusk.) | (he's sat on your boots. You'll need those, to go out. What a pity.)
+r.chat: (he's decided to be in the room with you. Not WITH you. In the room.) | (he tells you about his day, by looking at the wall) | (a paw on your knee. It's gone. You must've imagined it.)
+o.here: (he stops at his own door, and looks at you, until you're a doorman) | (tail up. He's shown nobody anything. He's only walking a bit quicker.)
+@nia
+r.dread: (she's INSIDE your shirt. She's all claws, and all of them are shaking.) | (jingle jingle jingle jingle. She isn't moving. It's only that she can't stop trembling.) | (mew. Very small. She's brought you her best mouse, for you to hold, so that you won't be frightened.)
+r.chat: (she's fallen off the curtain. She MEANT it.) | (jingle! Did you see that? There was a SPECK! She GOT it!) | (she's kneading your lap, to get it ready. It takes ages. It's never ready.)
+o.here: (jingle! HER windowsill! She's up on it! She's looking at you through the glass, and she's LAUGHING!) | (she's squeezed in under the door. There's a paw. It's waving at you to follow.)
+@lightbringer
+r.dread: They've put me out, up there, till morning. So I'll be a lamp, down here, for you. | It's never so dark that I'm not on my way. Remember that, if you must go out in it. | Come close to me. That thing can't abide me. It's quite mutual.
+r.chat: I do like an evening off. | Tell me about the parts of the day that I miss. What's it like, at two in the morning? | I've warmed that chair for you. I warm all of them. But I warmed that one on purpose.
+o.here: There's my window. Look at it shine. I'm not even IN! | That's where I go when I've gone down.
+@sovereign
+r.dread: I USED TO BE WHAT CAME ON NIGHTS LIKE THIS. IT WILL NOT COME IN HERE. I AM HERE. | DO NOT GO OUT. I KNOW WHAT IT WANTS. I KNOW HOW IT ASKS. | IF YOU MUST GO. LOOK FOR THE LAMP. I WILL HOLD IT UP HIGH. I AM TALL.
+r.chat: I MADE THE CHAIR FACE THE WINDOW. THEN I THOUGHT ABOUT IT. THEN I MADE IT FACE YOU. | IS THIS A CONVERSATION. I THINK THAT IT IS GOING WELL. | I DUSTED. I DID NOT ERASE. THERE IS A DIFFERENCE. I AM PROUD OF IT.
+o.here: THAT ONE IS MINE. THE SMALL DOOR. I DUCK. | I LIVE THERE. PEOPLE WALK PAST IT, AND NOTHING HAPPENS TO THEM.
+@glitch
+r.dread: "3RR0R: N1GHT.3X3 1S C0RRUPT3D! D0N'T 0P3N 1T! ST4Y 1N TH3 S4F3 F0LD3R!" | "1'M N0T L4GG1NG. 1'M SH4K1NG." | "S4V3 Y0UR G4M3! S4V3 1T TW1C3! TH3N C0M3 B4CK!"
+r.chat: "1DL3 4N1M4T10N 3NG4G3D! ...TH1S 1S JUST M3 S1TT1NG." | "1 F0UND 4 S3CR3T R00M B3H1ND MY B3D! 1T W4S TH3 0TH3R S1D3 0F TH3 W4LL." | "D0 Y0U 3V3R JUST... L0AD, 4ND N0T D0 4NYTH1NG? 1T'S N1C3."
+o.here: "CH3CKP01NT! 1T'S MY R00M! W3 SH0ULD S4V3!" | "Y0U 4R3 N0W 3NT3R1NG: H0M3. P0PUL4T10N: M3."
+@gdoodle
+r.dread: (she's under a cushion. There's a great deal of golden goose sticking out. Nobody's to MENTION it.) | (honk, she whispers. She's never whispered before. Stay in.) | (she's put one wing over you. It's for HER warmth. Don't move until it's light.)
+r.chat: (she's having a quiet day. You may sit in it.) | (honk. It's a long story. You were in it, very briefly, holding a door.) | (she's arranging herself. It could take an hour. It's worth staying for.)
+o.here: (she stops. She waits. SOMEBODY ought to be announcing her.) | (honk! The residence! Wipe your feet, just to walk PAST it!)
+@gem
+r.dread: D: ... (it's drawn a very thick wall. It's drawn another wall behind that one.) | >_< (it's turned itself down as low as it'll go. There's just one small glow, and it's for you.) | (it draws you, and a door, and a big X on the door) :(
+r.chat: :) (it slides you a crayon. It's the good one.) | ^-^ (it's drawing you while you sit there. Don't move! ...You moved. Now you've got three arms.) | *-* ? (it holds up two pictures. You've got to say which is best. They're both of you.)
+o.here: \o/ !!! (it draws an arrow, over the door, in the air) | :D (it's knocked on its own door. It's gone round, and answered it.)
+@keeper
+r.dread: Give me your hand. There. I've tied you to the bedpost. In the nice way. You'll find your way back. | Somebody's cutting threads tonight. Stay in, where I can hold on to yours. | Go if you must, dear. I'll feel it if you so much as stumble. I'll pull.
+r.chat: Hold this end. Lovely. Now, tell me everything. | You've a new thread on you since last time! Who's that, then? | I don't knit FOR anything, dear. I knit so that my hands can listen.
+o.here: That's my door! I've a thread on the handle. I could've found it with my eyes shut. | We're ever so near home. I can feel it winding in.
+@vexis
+r.dread: Threat level: I don't want you to go. That's not one of the levels. I've added it. | I am experiencing fear! I've identified it! I don't like it as much as I liked toast! | Please stay inside. That's a request. I've never cared so much about the answer to one.
+r.chat: I've nothing to report! Isn't it glorious?! | Do you like the left side of the window, or the right side? I'm collecting opinions. | We can sit and not talk. I've read that friends do that. We're DOING it!
+o.here: That's my door! Of all of the doors, that's the one that's MINE! | My room! I'd like to go in, for no reason! I've got no reason AT ALL!
+# 3.6r: calling on a neighbor: envy ({other} has {thing}, and it hasn't) dislike ({thing}, in {other}'s room: polite, unless it's a villain) reply (what {other} says back about their {thing})
+@emma
+v.envy: You've got {thing}! I haven't got {thing}! I'm happy for you! I'm SO happy for you! ...Can I touch it? | {other}, if you ever get bored of {thing}, I live JUST over there!
+v.dislike: Ooh, {thing}! That's a very... BOLD design choice, {other}! | I like everything in here! Except {thing}. But I like it for YOU!
+v.reply: You can come and look at it whenever you like! We'll make a TIMETABLE! | Oh! Well, I think that it's got a lovely FACE!
+@celi
+v.envy: Where'd you get {thing}? No reason. ...WHERE, {other}? | Okay, that's annoying. I wanted {thing}. I wanted it FIRST.
+v.dislike: No offense, {other}, but {thing}'s kind of a lot. | I'm not saying lose {thing}. I'm saying that I wouldn't fight you if you did.
+v.reply: Get your own. ...Fine. You can visit it. | I know. I keep it because it annoys people.
+@leo
+v.envy: Good {thing}, {other}. Wish I had one. | I'd like {thing}. Don't tell anyone.
+v.dislike: {thing}'s not for me, {other}. | Bold, that. {thing}.
+v.reply: Come and use it. Any time. | Fair enough. I like it.
+@cecil
+v.envy: {thing}?! You've had {thing} all this TIME, {other}?! And I've been living like a HERMIT?! | Trade you, {other}! {thing}, for a frog! He used to be a DUKE!
+v.dislike: Ooh. {thing}. Did you lose a bet, {other}? | It's a great room, {other}! I'd just turn {thing} into a newt!
+v.reply: Hands off! It's calibrated! It isn't! I like SAYING that! | Everybody's a critic! I've been insulted by DRAGONS, kid!
+@kw
+v.envy: You've {thing}. I looked at it a moment too long, didn't I? | How well {thing} suits you, {other}. I'd hate to want it. I do hate it.
+v.dislike: {thing}. I see. You wanted people to think that you'd taste, {other}. It's all right. They'll be kind about it. | I've lived in nightmares better furnished. It's {thing}, chiefly. {thing} is doing most of the harm.
+v.reply: You don't care for it. And yet you keep looking. | Say what you like of it. It's heard worse. It was with me.
+@demo
+v.envy: {thing}! And I've bare boards! I'm not bitter. I'm making a NOTE. | There's folk'd be glad of {thing}, {other}. I'm folk.
+v.dislike: What's {thing} FOR? Who's it feeding? Get shot of it. | {thing}! That's what's wrong with this world, {other}, and you've put it next to the window!
+v.reply: I built it, I bought it, or I earned it. Mind your own hearth. | You're free to hate it. That's the whole of what I fought for.
+@apo
+v.envy: {thing}! In THIS room? With THIS light? It is WASTED on you, {other}! I say so with love! | I feel quite faint. {other} has {thing}, and I have NOT. Somebody fan me.
+v.dislike: How courageous, {other}! {thing}! I should never have dared! | It is a charming room, and {thing} is also in it.
+v.reply: I bear your envy with grace. I have had practice. | One does not explain {thing}. One stands beside it, looking magnificent.
+@pearl
+v.envy: {other}! Buddy! What do ya want for {thing}? Name a number! LOWER! | I'm lookin' at {thing}, and I'm seein' my OWN wall, and my own wall's CRYIN'!
+v.dislike: {thing}, huh? I coulda got ya out of that. I know a guy. | Hey, {other}, no judgement! {thing} must've been on SALE!
+v.reply: It's part of the brand, sweetheart! | It ain't for everybody! That's what makes it EXCLUSIVE!
+@tul
+v.envy: Shiver me, {other}, ye've {thing}! I've been dreamin' o' that since I was dry! | A fine berth, an' {thing} besides! There's some get all the wind!
+v.dislike: I'll say nowt against {thing}. I'll say it's a shame about the tide, an' leave the window open. | Is {thing} meant to look like that, {other}? Aye? Aye. Well. Grand.
+v.reply: She's seen worse seas than yer opinion! | Ye can borrow it! Mind, it'll come back damp!
+@omega
+v.envy: You have {thing}. I believe that this is envy. How warm it is. I'd forgotten. | Might I stand by your {thing} a while, {other}? I've none of my own.
+v.dislike: I am sure that {thing} was made with love, {other}. I'm sure that somebody loved it. | It's a gentle room. {thing} is the only thing in it that startled me. And I'm the ghost.
+v.reply: Come and see it any evening. It would be glad of you, and so should I. | It isn't handsome. It stayed, though.
+@fishy
+v.envy: {other}! {thing}! I'm green! I'm an ORANGE fish, and I'm GREEN! | The Cabinet has no {thing}! I've searched! I must go home and lie down! I'll float down!
+v.dislike: What an... UNUSUAL {thing}! I shall describe it to all my friends! | One adores the room, {other}! One simply doesn't look to the LEFT!
+v.reply: Do admire it! You may even breathe on it! | Dear heart, taste is so very personal! Yours, for example!
+@dennis
+v.envy: That's a proper {thing}, that. I've nowt like it. Nowt. | I'm not jealous. I'm measuring {thing}, so I can go home and be jealous ACCURATELY.
+v.dislike: Who put {thing} there? On purpose? | It's a sound room, {other}. I'd just have words with whoever did {thing}.
+v.reply: It's level. That's all I ask of owt. | Well, it's not your knee that'll be hitting it.
+@pistachio
+v.envy: Oh, {other}, you've got {thing}! I'm not envious! I've just gone a bit greener than usual! | Could I dust {thing}, {other}? Just once? I'd be ever so quick. I'd be ever so SLOW.
+v.dislike: I'm sure that {thing} has a lovely personality. | What a lot of dust {thing} must gather! I mean that kindly! I'd be there all DAY!
+v.reply: You're welcome to come and sit with it! I'll do sandwiches! | Oh! I did wonder! I'll put a cloth over it, when you come!
+@ashur
+v.envy: YOU'VE GOT {thing}?! THAT'S NOT FAIR! THAT'S SO COOL! IT'S NOT FAIR THAT IT'S SO COOL! | Can I have {thing}? Can I have a GO of it? Can I LOOK at it? I'm looking at it!
+v.dislike: I don't like {thing}. It's got a boring face. SORRY. But it HAS. | Your room's good, but {thing} is POO! ...Sorry! It's a LITTLE bit poo!
+v.reply: IT'S THE BEST ONE! YOU'RE JUST JEALOUS! ...Do you want to hold it? | You can play with it! But I've got to be the MONSTER!
+@chef
+v.envy: {thing}! I would give my LEFT PAN! {other}, you do not even COOK! | You have {thing}, and you keep it in a BEDROOM?! It is like a truffle in a SOCK!
+v.dislike: The room is well SEASONED! {thing} is the HAIR in it! | {other}, I say this as a friend: {thing} is OVERDONE!
+v.reply: You do not like it?! SPIT IT OUT, then! Oh! You did! With WORDS! | Take a second helping! LOOK at it again!
+@neighbor
+v.envy: Oh, neighbor, {thing}? That's the solo I've been waiting for! And it's in YOUR band! | You ever want {thing} to have a sleepover, my door's open!
+v.dislike: Everything in here's in tune, {other}! {thing}'s... jazz. | I could learn to love {thing}. I'm learning. It's slow.
+v.reply: Come on over any time! It plays better with two! | Not everybody's song, neighbor! That's all right!
+@ava
+v.envy: Oh, {other}, look at {thing}. I've wanted one of those for ever such a long time. I'm so glad that it's you who's got it. | I'll have to stop coming here. I go home and look at where I haven't got {thing}.
+v.dislike: It's lovely, {other}. {thing}'s very... there, isn't it? | I expect that {thing} grows on you. Like ivy.
+v.reply: You come and share it. That's what it's for. | Do you not? Oh, I'm fond of it. It looked as though nobody else would be.
+@pearlq
+v.envy: {other}! You jammy thing! {thing}! I'll fight you for it! I'll fight you FAIRLY! I'll fight you ALMOST fairly! | I'm only going to stand near {thing}. With my coat open. It's WARM in here.
+v.dislike: I've seen things like {thing} at the bottom of the sea, {other}. They looked happy there. | It's a cracking room! {thing} looks as though it's here to read me a petition!
+v.reply: Ha! Get your own! Do as I did, and find one that isn't nailed down! | You've no eye! I'd lend you mine, but the patch is only for show!
+@bloo
+v.envy: You've got {thing}. Hrn. I'd like that. I'll just lie next to yours. | Good {thing}, {other}. My den's jealous. I'm not. My den is.
+v.dislike: That {thing} smells of nobody. | Don't mind me, {other}. I'll sit facing away from {thing}.
+v.reply: You can share it. There's plenty of me to lean on, as well. | I like it. It's quiet.
+@bender
+v.envy: (he's found {thing}. He's looking at {other}. He's looking at {thing}. He's lying down on it. It's HIS now. Is it? It's NOT?) | (his ears have gone down. {other}'s got {thing}. He's only got nine of everything ELSE.)
+v.dislike: (sniff. Sniff. He's walked all the way round {thing}, and he's sneezed on it) | (he's barked at {thing}, once, and now he's embarrassed)
+v.reply: (WAG! Come and SEE it! Come and see it AGAIN!) | (he puts it in his mouth, in case you change your mind and want it)
+@bones
+v.envy: (a long, wistful bubble. {thing}. {other}'s so lucky.) | (he's circling {thing}, humming. He's asking whether it'd like to come home with him.)
+v.dislike: (he gives {thing} a very wide berth, and pretends that he was going that way) | (he smiles at {thing}. All three hundred of them. It doesn't reach his eyes.)
+v.reply: (he's moved over, so that {other} can see it better) | (he pats it with a fin. He loves it. He loves you, too. He'd like everybody to get along.)
+@capshun
+v.envy: "He looked at {thing}. He looked at {other}. A subplot began." | "It was only {thing}. He'd have it in his own chapter by Friday, if there was any justice in the prose."
+v.dislike: "Of {thing}, the kindest thing to be said was that it was at the end of a paragraph." | "The narrator had notes on {thing}. The narrator, being a guest, put them away."
+v.reply: "'Every room needs a little conflict,' he replied." | "He took it well. He took it, in fact, straight into the next draft."
+@kettle
+v.envy: {other}! You've got {thing}! I'm going to be SO GOOD, and then I'll get one TOO! | Can we swap rooms? Just till I'm OLD?
+v.dislike: {thing} looks grumpy! Did somebody forget its BIRTHDAY? | I don't like {thing}! But it might be nice INSIDE! Things are!
+v.reply: It's SHY! You've got to say hello to it FIRST! | You can have a go! Then ME! Then YOU! Then ME!
+@henry
+v.envy: (he's asleep on {thing}. He's been asleep on it since before {other} got here. He sees no reason to discuss it.) | (he's looked at {thing}. He's looked at {other}. It's an outrage, and he'll be writing to somebody.)
+v.dislike: (he's sat with his back to {thing}. It's a review.) | (one paw. {thing}. He'd be doing {other} a favor. It's so near the edge.)
+v.reply: (a slow blink. It means: get out of my room. Nicely.) | (he's moved it, by one inch, so that it's further away from {other})
+@nia
+v.envy: (jingle?! {other}'s got {thing}! She's in it! She's living here NOW!) | (mew! She's dragging {thing} to the door! It's not moving! She's STILL dragging it!)
+v.dislike: (hisss! At {thing}! Then she looks at {other}, very sweetly, as if it was the wind) | (she's covering {thing} up, with one paw, the way that she does with... well. You know.)
+v.reply: (POUNCE! It's fine! She likes it! You're allowed to be WRONG!) | (she's rolled over next to it. It's got BELLY rights.)
+@lightbringer
+v.envy: Oh, {other}, how {thing} would shine at mine! I've ALL that morning, and nothing to spend it on! | I shall come by at dawn, and look at your {thing} through the window. You won't mind?
+v.dislike: I've lit a great many things, {other}. I did hesitate, at {thing}. | Everything looks well in a kind light. I'm giving {thing} ALL the light I've got.
+v.reply: You should see it at ten past four! | Not everything has to shine back.
+@sovereign
+v.envy: YOU HAVE {thing}. I WANT IT. I AM NOT TAKING IT. PLEASE NOTICE THAT I AM NOT TAKING IT. | {other}. MAY I LOOK AT {thing}. FROM HERE. WITH MY HANDS BEHIND ME.
+v.dislike: I HAVE AN OPINION OF {thing}. THE LAST TIME THAT I HAD ONE, THERE WAS A CRATER. SO. IT IS NICE. | {thing} IS NOT WHAT I WOULD CHOOSE. YOU CHOSE IT. SO I LIKE THAT IT IS HERE.
+v.reply: THANK YOU FOR TELLING ME. NOBODY USED TO TELL ME. | YOU MAY HOLD IT. I HOLD IT WITH TWO FINGERS.
+@glitch
+v.envy: "{other} H4S {thing}! 1 H4V3 '{thing} (M1SS1NG)'!" | "CTRL+C! CTRL+C {thing}! ...WHY D03SN'T L1F3 H4V3 CTRL+C?!"
+v.dislike: "1S {thing} 4 PL4C3H0LD3R?" | "N0 BUGS 1N TH1S R00M, {other}! 0N3 QU3ST10N4BL3 F34TUR3! 1T'S {thing}!"
+v.reply: "1T'S N0T 4 BUG! 1T'S MY F4V0R1T3 F34TUR3!" | "TH4NK Y0U F0R Y0UR F33DB4CK! F1L3D UND3R: T0D0!"
+@gdoodle
+v.envy: (she's seen {thing}. She's gone rigid. {other}. Has. {thing}. And SHE. Has. NOT.) | (honk. It'd look better at hers. Everything would. She's prepared to accept it as a tribute.)
+v.dislike: (honk! ...She's been told to be gracious. {thing} is certainly an OBJECT.) | (she's averted her eyes from {thing}, with great kindness, and quite a lot of neck)
+v.reply: (it's gold. Or it's near something gold. The conversation's over.) | (she fluffs up to twice her size, and stands in front of it)
+@gem
+v.envy: *o* ... :( ... :) (it draws {thing}, and takes the drawing home) | O_O ! (it's drawn {other}, with {thing}. It's drawn itself, with an empty circle.)
+v.dislike: :/ (it adds a small flower to {thing}. It's a bit better.) | (it holds a drawing of a curtain up in front of {thing}. It checks to see if {other} minds.) ^-^;
+v.reply: ^-^ <3 (it draws one for you, as well) | :P !
+@keeper
+v.envy: You've {thing}, {other}! Mine's only half finished! I haven't started it. | There's a little green thread between me and your {thing}. I'll snip it, dear. In a minute.
+v.dislike: {thing}'s very cheerful, isn't it, dear? It's a dropped stitch, but a CHEERFUL one. | I'd not unpick a thing in here, {other}. Well. I'd unpick {thing}.
+v.reply: You come and sit by it, whenever you like. I'll put your thread on the arm of the chair. | It's got somebody's thumbprints in it, dear. That's why I keep it.
+@vexis
+v.envy: {other} has {thing}! I'm feeling envy! I've only read about it! It's DREADFUL! What a day! | I'd like {thing}. I'm not requisitioning it. I'm only standing here, not requisitioning it.
+v.dislike: I don't care for {thing}, {other}! We can disagree! And nobody's going to be recalibrated! | I've an opinion of {thing}. It's low. I respect yours. That's how it works! Isn't it wonderful?!
+v.reply: You don't have to like it. That's my favorite part. | I picked it! Me! It might be ugly! I PICKED it!
