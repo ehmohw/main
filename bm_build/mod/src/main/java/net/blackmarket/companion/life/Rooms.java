@@ -930,16 +930,18 @@ public final class Rooms {
 		if (!(lv.getBlockEntity(l.at) instanceof LecternBlockEntity e) || !e.getBook().isEmpty() && !mine(l, e.getBook())) return;
 		Crew.Info in = info(l.r.key);
 		String k = l.r.key, you = l.r.ownerName;
+		ServerPlayer mine = owner(lv.getServer(), l.r);
+		int who = mine == null ? 0 : Life.player(mine).pron;                                     // (3.7i: he, she or they)
 		List<Component> pages = new ArrayList<>();
-		pages.add(sheet(in, with(Dangers.word(k, "n.open"), "{you}", you)));
+		pages.add(sheet(in, who, with(Dangers.word(k, "n.open"), "{you}", you)));
 		List<String> fresh = new ArrayList<>();
 		for (var x : notable(l).entrySet()) if (l.h.noted.add(x.getKey())) fresh.add(x.getValue());
 		Collections.shuffle(fresh);
-		for (int i = 0; i < Math.min(2, fresh.size()); i++) pages.add(sheet(in, with(Dangers.word(k, "n.thanks"), "{thing}", the(fresh.get(i)))));
-		if (!l.h.wants.isEmpty() && (fresh.isEmpty() || Life.chance(0.6))) pages.add(sheet(in, with(Dangers.word(k, "n.wish"), "{thing}", l.h.wants.get(rnd(l.h.wants.size())))));
+		for (int i = 0; i < Math.min(2, fresh.size()); i++) pages.add(sheet(in, who, with(Dangers.word(k, "n.thanks"), "{thing}", the(fresh.get(i)))));
+		if (!l.h.wants.isEmpty() && (fresh.isEmpty() || Life.chance(0.6))) pages.add(sheet(in, who, with(Dangers.word(k, "n.wish"), "{thing}", l.h.wants.get(rnd(l.h.wants.size())))));
 		String egg = Dangers.word(k, "n.egg");
-		pages.add(sheet(in, egg));
-		if (fresh.isEmpty()) { String more = Dangers.word(k, "n.egg"); if (!more.equals(egg)) pages.add(sheet(in, more)); }
+		pages.add(sheet(in, who, egg));
+		if (fresh.isEmpty()) { String more = Dangers.word(k, "n.egg"); if (!more.equals(egg)) pages.add(sheet(in, who, more)); }
 		ItemStack book = new ItemStack(Items.WRITTEN_BOOK);
 		book.set(DataComponents.WRITTEN_BOOK_CONTENT, new net.minecraft.world.item.component.WrittenBookContent(net.minecraft.server.network.Filterable.passThrough("Notes from " + in.name()), in.name(), 0,
 			pages.stream().map(net.minecraft.server.network.Filterable::passThrough).toList(), true));
@@ -952,7 +954,8 @@ public final class Rooms {
 		l.h.noteDay = lv.getServer().overworld().getDefaultClockTime() / 24000L; dirty = true;
 		Life.at(l.host, "playsound minecraft:item.book.put neutral @a[distance=..12] ~ ~ ~ 0.8 1");
 	}
-	private static Component sheet(Crew.Info in, String s) {
+	private static Component sheet(Crew.Info in, int who, String s) {
+		s = Pron.fill(s, who);
 		int c = in.color(), dark = ((c >> 16 & 255) * 55 / 100) << 16 | ((c >> 8 & 255) * 55 / 100) << 8 | (c & 255) * 55 / 100;       // (its own color, dark enough to read on a page)
 		return Component.literal(s == null ? "" : s).withStyle(x -> x.withColor(0x202020)).append(Component.literal("\n\n~ " + in.name()).withStyle(x -> x.withColor(dark).withItalic(true)));
 	}
@@ -1280,7 +1283,7 @@ public final class Rooms {
 		int t = tier(s.score);
 		b.add(Component.literal(TIER[t]).withColor(0xFFE08A).append(Component.literal("   " + s.score + " / 100").withColor(0xFFFFFF)));
 		b.add(Component.literal("■".repeat(s.score / 5)).withColor(i.color()).append(Component.literal("■".repeat(20 - s.score / 5)).withColor(0x404040)));
-		b.add(Component.literal(l.host != null ? l.visiting != null ? i.name() + " is out calling on a neighbour." : i.name() + " is at home." : out(lv.getServer(), r) ? i.name() + " is out with " + r.ownerName + "." : i.name() + " will be along in a moment.").withColor(0xAAAAAA));
+		b.add(Component.literal(l.host != null ? l.visiting != null ? i.name() + " is out calling on a neighbor." : i.name() + " is at home." : out(lv.getServer(), r) ? i.name() + " is out with " + r.ownerName + "." : i.name() + " will be along in a moment.").withColor(0xAAAAAA));
 		b.add(tick(s.closed, "Walls, a roof and a door").append("   ").append(tick(s.light, "Light")).append("   ").append(tick(s.bed, "A bed")));
 		b.add(tick(!s.boxes.isEmpty(), "Somewhere to keep things").append("   ").append(tick(s.seats > 0, "A cushion")).append("   ").append(tick(s.gifts > 0, "A present on show")));
 		var row = Component.literal("");

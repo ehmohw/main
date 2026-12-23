@@ -6,7 +6,7 @@
 c: Um. {you}. Where did you get all those blocks? That's CHEATING. ...Can I have some? | You just made that out of NOTHING! I'm telling Leo!
 f: How are you DOING that?! You haven't got wings! I've GOT wings, and it's still hard! | Come down! ...No, take ME up!
 s: Aww, no more magic blocks? ...Okay. It's better when you find them, anyway. | Oh! You're normal again! Do you feel shorter?
-g: {you}? {you}?! This isn't funny! WHERE DID THEY GO?! | They were RIGHT THERE! I was LOOKING at them!
+g: {you}? {you}?! This isn't funny! WHERE DID {THEY} GO?! | {They} {were} RIGHT THERE! I was LOOKING at them!
 b: THERE you are! Don't you EVER do that again! ...How did you do that? Do it again. NO. Don't.
 m: You vanished. Right in front of me. I remember EXACTLY where you were standing. Explain. Now.
 @celi
@@ -20,7 +20,7 @@ m: So. Last time, you turned into thin air mid-sentence. We talking about that, 
 c: That's... not a fair fight. | Where'd that come from?
 f: Get down. Please. | You're flying. All right.
 s: Good. Now it's fair.
-g: {you}? Report. ...REPORT! | They're gone. Spread out. FIND them.
+g: {you}? Report. ...REPORT! | {They're} gone. Spread out. FIND {them}.
 b: Don't do that. ...Don't do that again.
 m: You disappeared on my watch. It won't happen twice.
 @cecil
@@ -74,23 +74,23 @@ b: You are here. Good. Next time, say so before you go.
 m: You faded, before my eyes, and it was not death. I have thought about it a good deal.
 @fishy
 c: I say, is that quite cricket? | Splendid trick! Could you do a teapot?
-f: Good heavens! Unaided! Do mind the chandelier! ...There isn't a chandelier. | Marvellous! What does one feed them? The wings? There are no wings?
+f: Good heavens! Unaided! Do mind the chandelier! ...There isn't a chandelier. | Marvelous! What does one feed them? The wings? There are no wings?
 s: Back in the bowl with the rest of us! Jolly good!
-g: Oh! Oh dear! Oh dear, oh DEAR! They've EVAPORATED! | Nobody move! They may be very SMALL!
+g: Oh! Oh dear! Oh dear, oh DEAR! {They've} EVAPORATED! | Nobody move! {They} may be very SMALL!
 b: My dear friend! I had already written to the newspapers!
 m: I've added it to the Cabinet, you know. An empty case. "The time my friend was not there."
 @dennis
 c: That's not mined. I can tell. That's never seen a pick. | Forty years with a pickaxe. FORTY. And you just...
 f: There's no hoist. Where's the HOIST? | That's not engineering, that's just rude.
 s: Right. Pick up a pick. Let's EARN some.
-g: Cave-in? Was it a cave-in?! Start digging! Everybody DIG! | They've gone through the floor! There's no HOLE!
+g: Cave-in? Was it a cave-in?! Start digging! Everybody DIG! | {They've} gone through the floor! There's no HOLE!
 b: There you are! I've dug up half the field looking for you!
 m: You owe me an explanation. And a shovel. I wore mine out.
 @pistachio
 c: Oh! It's just THERE, isn't it. I'll have to dust that. | I didn't see it delivered.
-f: I do float a bit, sir, but I've an excuse. | Mind the cobwebs up there. Do let me know if there are cobwebs.
-s: Oh, good. I'll put the plasters back where you can reach them, sir.
-g: They've faded! That's what I did! That's what happens BEFORE - oh no. Oh NO. | I'll put the lamps on. They'll find their way back, if I put the lamps on.
+f: I do float a bit, {sir}, but I've an excuse. | Mind the cobwebs up there. Do let me know if there are cobwebs.
+s: Oh, good. I'll put the plasters back where you can reach them, {sir}.
+g: {They've} faded! That's what I did! That's what happens BEFORE - oh no. Oh NO. | I'll put the lamps on. {They'll} find {their} way back, if I put the lamps on.
 b: Oh, you're not dead! That's a relief. It's an awful lot of paperwork.
 m: I kept a lamp lit for you. In case it happened again.
 @ashur
@@ -112,20 +112,20 @@ c: Whoa, neighbor! You skipped the whole verse and went right to the big finish!
 f: Look at you go! That's a high note! | Take it to the bridge! OVER the bridge!
 s: Back to live and unrehearsed! That's where the good stuff is, neighbor!
 g: Uh, neighbor? You dropped out right in the middle of the song! | Hey! HEY! Anybody got eyes on the lead singer?!
-b: And they're BACK for the encore! Man, don't scare the band like that!
+b: And {they're} BACK for the encore! Man, don't scare the band like that!
 m: You did the quietest exit I ever saw. I wrote a song about it. It's mostly rests.
 @ava
 c: What it must be, to have everything you think of. Do be careful what you think. | You might leave a little for the rest of us to find.
 f: Not so high, darling, please. | I shall just watch from here, with my hands over my eyes.
 s: You feel things again. Come in out of the wind, then.
-g: No. No, no, not again. {you}? {you}! | Lord, they were just here. They were right beside me.
+g: No. No, no, not again. {you}? {you}! | Lord, {they} {were} just here. {They} {were} right beside me.
 b: Oh, thank God. Let me look at you. Don't you ever.
 m: I lit a lamp for you, that night. I didn't know what else to do. Where did you go?
 @pearlq
 c: Oi, that's not sailing, that's CHEATING. | Where was all that when I was paying for the harbour wall?!
 f: Down from the rigging! There IS no rigging! GET DOWN! | I've had nightmares like this.
 s: Sea legs back on? Good. Hold on to something.
-g: Overboard! Somebody's - there's no WATER! Where's the bloody - pardon me - WHERE ARE THEY?! | I've only just stopped losing people! {you}! Sing out!
+g: Overboard! Somebody's - there's no WATER! Where's the bloody - pardon me - WHERE {ARE} {THEY}?! | I've only just stopped losing people! {you}! Sing out!
 b: Right. Come here. You're getting a hug, and then you're getting a telling-off.
 m: You went and vanished on me. I don't take that well, love. I've had practice, and I still don't.
 @bloo
@@ -151,16 +151,16 @@ b: (he headbutts you so hard with relief that you both fall over)
 m: (he swims through the place where you're standing, very slowly, to make sure you stay solid)
 @capshun
 c: "And then our hero simply HAD one. The narrator suspects foul play." | "The narrator would like it noted that this was not in the script."
-f: "Our hero can fly now. Nobody told the narrator." | "They rise. The narrator tilts his head back until it folds."
+f: "Our hero can fly now. Nobody told the narrator." | "{~They rise/He rises/She rises}. The narrator tilts his head back until it folds."
 s: "And with that, there were stakes again. The narrator picked his pen back up."
 g: "And then our hero - where's our hero?" | "The narrator has lost the main character. The narrator has LOST the MAIN CHARACTER."
-b: "'AND THERE THEY WERE,' shouted the narrator, who had aged several chapters."
+b: "'AND THERE {THEY} {WERE},' shouted the narrator, who had aged several chapters."
 m: "Previously: our hero vanished without explanation, and the narrator had to fill eleven pages with weather."
 @kettle
 c: Whoa! You didn't even have to FIND it! Do me a trampoline! | That's CHEATING! ...Can I cheat too?
 f: You're FLYING! Without being FLAT! How?! | Take me! Take me! I'll be your kite!
 s: Aww. Can you make just ONE more trampoline?
-g: You're really good at hide-and-seek! ...Okay, you win! ...You WIN! You can come out! | I turn sideways, but I come BACK! Why aren't they coming BACK?!
+g: You're really good at hide-and-seek! ...Okay, you win! ...You WIN! You can come out! | I turn sideways, but I come BACK! Why {~aren't they/isn't he/isn't she} coming BACK?!
 b: TA-DA! You did a ta-da! That was too LONG a ta-da!
 m: You disappeared! That's MY trick! You have to teach me how you did it for so long. And then never do it again.
 @henry
@@ -181,7 +181,7 @@ m: (she bats your face. Solid. She bats it again. Still solid. Good.)
 c: That is a borrowed power. Use it as if it had an owner. | From nothing, a thing. Mind that it's a kind thing.
 f: So. You knew the way up all along. | It suits you.
 s: The day is only worth something because it ends. Welcome back to it.
-g: They were in the light, and then the light was all there was. {you}? | I do not lose people. I do NOT lose people!
+g: {They} {were} in the light, and then the light was all there was. {you}? | I do not lose people. I do NOT lose people!
 b: You are found. You are FOUND. Forgive me, I am rather bright just now.
 m: You stepped out of the world. I have only ever seen that done in one direction.
 @sovereign

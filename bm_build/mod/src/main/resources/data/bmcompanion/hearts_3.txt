@@ -248,7 +248,7 @@ am: "It was morning, as it so often is at the start of things."
 night: "It was a dark and - no. No, I'm better than that. It was NIGHT."
 rain: "The rain came down. Our narrator got soggy. Literally. I'm paper."
 snow: "The world was a blank page. FINALLY."
-cave: "They went into the cave. Nobody has ever gone into a cave for a good reason."
+cave: "{They} went into the cave. Nobody has ever gone into a cave for a good reason."
 ocean: "The sea! A metaphor! For something! I'll get back to you."
 village: "A humble village, full of side characters with rich inner lives."
 end: "THE END. ...Oh, it's just the name of the place."
@@ -271,8 +271,8 @@ r.close: "There was a page where you didn't get up. I tore it out. I ATE it. It'
 r.storm: "Lightning struck, dramatically, exactly as I said 'dramatically'. Best day of my career."
 low: "The narrator had nothing to say today." ... "He sat by his friend, though." | "It's a slow chapter. They can't all be the good ones. That's how you know the good ones."
 high: "I've got SO many adjectives today! Resplendent! Splendiferous! BIG!" | "Our hero looked terrific! And ALSO the hero's hat! And ALSO the narrator!"
-fr: "And {other}, who was braver than {other} knew, pretended not to hear this." | "I wrote you a better entrance, {other}. Go out and come in again." | "If this were a book, {other} would be everyone's favourite. It's not even close."
-re: "(they said, warmly)" | "He blushed. Paper does that. It goes a bit pink at the edges." | "I'm keeping that line."
+fr: "And {other}, who was braver than {other} knew, pretended not to hear this." | "I wrote you a better entrance, {other}. Go out and come in again." | "If this were a book, {other} would be everyone's favorite. It's not even close."
+re: "({they} said, warmly)" | "He blushed. Paper does that. It goes a bit pink at the edges." | "I'm keeping that line."
 food: bread ; cookie apple cake pumpkin_pie ; beetroot_soup mushroom_stew honey_bottle dried_kelp
 hint: "What does a paper man eat? Something DRY, one hopes. Baked. Possibly in slices." | "Foreshadowing: a loaf." (he winks)
 picky: "{other} refused the meal. The reader GASPED."
@@ -281,7 +281,7 @@ disc: "My theme! There's a bit where the flute trips over. That's ME! I'm the fl
 biome: plains flower cherry snow
 wish: bring:writable_book ~ A fresh notebook ~ "The narrator had a problem. He'd run out of pages. If ONLY somebody had a book and quill." (he looks at you) (he keeps looking) ~ "And so the quest for stationery began!" ~ "Oh, it's BLANK. It's so BLANK. Smell it!" ~ "On page one he wrote their name. He'd meant to write a title. He looked at it, and left it."
 wish: sunset:sky ~ Ride off into the sunset ~ "I've narrated a hundred sunsets and never sat through one. I'm always writing. Could we... just watch it?" ~ "Somewhere with a good west. I'll leave the pencil." ~ "..." ~ "I didn't describe it. I'm not going to. It's ours."
-k: feather ~ The Pencil's Better Half ~ luck ~ "THE END, he wrote. Then he looked up, and saw who was still sitting there, and crossed it out." ~ "I'm going to say this one without the quotation marks. ...You're my favourite story. Okay. Putting them back on."
+k: feather ~ The Pencil's Better Half ~ luck ~ "THE END, he wrote. Then he looked up, and saw who was still sitting there, and crossed it out." ~ "I'm going to say this one without the quotation marks. ...You're my favorite story. Okay. Putting them back on."
 home: lectern bookshelf crafting desk ~ scribble ~ enchant ~ "(scribble scribble) No. (scribble) NO. (scribble) ...Oh, that's good." | "Meanwhile, at home, absolutely nothing happened, and it was lovely."
 
 @kettle
@@ -353,7 +353,7 @@ r.close: (Henry's slept on your chest every night since then. He isn't sentiment
 r.storm: (Henry wasn't frightened of that thunder. Henry LIKES the space behind the stove.)
 low: (Henry's facing the wall) | (Henry's under something. You can see the tail. Leave the tail.)
 high: (it's three in the morning in Henry's heart, and he's RUNNING) | (Henry's purring so hard he's moving sideways)
-fr: (Henry's washing {other}'s ear. {other} didn't ask. {other}'s ear was a disgrace.) | (Henry's brought {other} a moth. It's nearly dead. That's the nice kind.) | (Henry sits with his back to {other}, which is the highest honour there is)
+fr: (Henry's washing {other}'s ear. {other} didn't ask. {other}'s ear was a disgrace.) | (Henry's brought {other} a moth. It's nearly dead. That's the nice kind.) | (Henry sits with his back to {other}, which is the highest honor there is)
 re: (a slow blink) | (prrp) | (one headbutt, medium)
 food: cod ; cooked_cod salmon cooked_salmon tropical_fish cooked_chicken ; beetroot sweet_berries bread melon_slice
 hint: (Henry looks at the river. He looks at the bucket. He looks at you. Henry's doing sums.) | (Henry's sitting in the empty barrel. It used to have cod in it. He remembers.)
@@ -420,7 +420,7 @@ end: Even here. Look: one star. Even here.
 p.market: I judge no one here. Hunger makes merchants of us all. | A lamp in every stall. They'd laugh if I called it holy.
 p.ship: Ten thousand hearts, and only one was ever asked. | They drank a star. It's still singing, a little. Can you hear?
 p.grave: They aren't here, you know. This is only where we come to say so. | Each of these was somebody's whole morning.
-p.old: The stones were raised by hands that wouldn't see the roof. That's faith. | Light came through that window once, in seven colours.
+p.old: The stones were raised by hands that wouldn't see the roof. That's faith. | Light came through that window once, in seven colors.
 p.dungeon: Fear nothing that hides. It hides because it's afraid of you. | I'll go before you. It's rather the job.
 p.dread: He was my elder, the one who began this. I still can't hate him. | It isn't stronger than the light. It's only louder.
 p.deep: I was told not to come. I was told he couldn't be reached. I've never been good at being told that. | If I go dim, don't be afraid. I'm only saving it for when you need it.
@@ -460,7 +460,7 @@ cave: "This is how far down people think is deep."
 village: "They've left a light on. ...For anyone?"
 nether: "The door to my prison is a little way below us. I could find it blind."
 p.market: "Dread Tokens. That's my face on them. ...It isn't a good likeness." | "They trade in what I shed. I'd be offended, if I had any right."
-p.ship: "One voice in every head. I tried that. It's lonelier than one voice in none." | "They wear obedience like armour. I wore armour like that."
+p.ship: "One voice in every head. I tried that. It's lonelier than one voice in none." | "They wear obedience like armor. I wore armor like that."
 p.grave: "I ought to know their names. I sent most of them." | "I'll wait at the gate. It doesn't feel like somewhere I should be forgiven."
 p.old: "Thrones. I've sat in one for an age. The arms wear out first." | "Somebody loved this place, and lost it. I'm learning to look at that."
 p.dungeon: "Let me go first. What lives here was afraid of me before it was afraid of you." | "I built rooms like this inside myself. There's a way out. There always was."
@@ -544,10 +544,10 @@ ocean: (geese swim. She PROCESSES, upon the water.)
 cave: (HONK! ...onk ...onk. Finally, a duet worthy of her.)
 village: (the chickens have formed a line. She's receiving them.)
 p.market: (somebody's trying to guess what she'd fetch by weight. She's trying to guess how he'd look without his hat.) | (she's found a mirror at one of the stalls. You may go on without her.)
-p.ship: (she honks at the Vorn's great machine. The machine honks back. It's WRONG, and she tells it so.) | (such GREEN lighting. On HER colouring.)
+p.ship: (she honks at the Vorn's great machine. The machine honks back. It's WRONG, and she tells it so.) | (such GREEN lighting. On HER coloring.)
 p.grave: (one feather of real gold, laid on the plainest stone. She looks around. Nobody saw. You didn't see.) | (she walks, for once, without a sound)
 p.old: (at LAST. Somewhere with a sense of occasion.) | (she tries the throne. She tries the other throne. She'd like both.)
-p.dungeon: (she sends you in first. It isn't fear. It's precedence.) | (a skeleton rattles. She HISSES. It apologises.)
+p.dungeon: (she sends you in first. It isn't fear. It's precedence.) | (a skeleton rattles. She HISSES. It apologizes.)
 p.dread: (her feathers go flat, and she's half the size, and she's looking at you) | (she spreads one wing across you. It's only gold leaf. It's still a wing.)
 p.deep: (a very quiet honk. It means: together, then.) | (she's shining as hard as she can)
 p.nether: (LAVA is the wrong gold. It's trying too hard.) | (the piglins have stopped fighting. They're staring at her. One's taken off his hat.)
@@ -588,16 +588,16 @@ village: (it's given all the villagers little hats. They don't know.) :3
 p.market: $_$ ? | (it draws a price tag on you. It says "NO") >:(
 p.ship: (it's drawn smiles on all the screens) :) :) :) :) | (it holds up a sign: "TOO MUCH GREY")
 p.grave: (it draws a flower on every stone. It doesn't leave any out.) | u_u
-p.old: (it holds a drawing up against the wall: how it used to look. It fits exactly.) | (it's colouring in the bit that's missing)
+p.old: (it holds a drawing up against the wall: how it used to look. It fits exactly.) | (it's coloring in the bit that's missing)
 p.dungeon: O_O (it draws an arrow: YOU FIRST) | (it draws a light switch on the wall. It clicks it. Nothing.) :(
-p.dread: (its colours have gone very pale) | (it tries to draw something, and it comes out wrong, and it holds on to you)
+p.dread: (its colors have gone very pale) | (it tries to draw something, and it comes out wrong, and it holds on to you)
 p.deep: (it draws you. Then it draws itself, next to you. Then it draws a line round both.) | (it's only one small light) (it's still on) >:|
 p.nether: (it draws a snowman. The snowman looks worried.) | x_x
 p.ruin: (it draws a family at the table) (it leaves them there) :') | (it's mended one tile)
 p.odd: !!!!!!! | (it holds up ten out of ten)
 m.elite: D:
 m.champ: (it's drawn a moustache on it. That'll help.) >:3
-m.blood: (it's trying to colour the moon back in)
+m.blood: (it's trying to color the moon back in)
 r.place: (it draws {place}. You're in it. You're a bit taller than you really are.) :) | (it turns over a page: it's kept the leaf from {place})
 r.boss: (stick figure: {boss}. X for eyes. Stick figure: you. Muscles!) \o/ | (it re-enacts {boss} with two pebbles. The small pebble wins.)
 r.close: (a drawing of you, lying down) (it's rubbed out so hard there's a hole in the paper)
@@ -611,7 +611,7 @@ hint: (it draws a semicircle. Red. Green edge. Little black dots. It licks the d
 picky: (it holds up {other}'s plate, and points at itself) o3o ?
 yuck: (it's drawn {other}'s dinner. In the drawing it has flies.) :S
 biome: flower cherry meadow mushroom
-wish: biome:flower ~ More colours, please ~ (it shows you its paints. The pink's all gone. So's the yellow.) :( ? ~ (flowers! Lots! Any that you find!) :D ~ (it isn't taking any. It's just looking, really hard, so that it'll remember) ~ (it's drawn the whole field. You're the only thing in it that isn't a flower. You're in the middle.)
+wish: biome:flower ~ More colors, please ~ (it shows you its paints. The pink's all gone. So's the yellow.) :( ? ~ (flowers! Lots! Any that you find!) :D ~ (it isn't taking any. It's just looking, really hard, so that it'll remember) ~ (it's drawn the whole field. You're the only thing in it that isn't a flower. You're in the middle.)
 wish: bring:pink_dye ~ A pot of pink ~ (it's drawn you a shopping list. It has one thing on it. It's a pink splodge.) ~ (it's drawn a clock) (no, it's crossed that out: take as long as you like) ~ :O (pink) :O (PINK) ~ (it only used a tiny bit. It drew a heart, and gave you the rest back.)
 k: emerald ~ The First Drawing ~ haste ~ (it's the very first thing it ever drew. It's two dots and a line. It's a smile. It didn't have anybody to show it to, then.) ~ (it closes your fingers over it, one at a time) :) (then a real one, that it doesn't draw: just light)
 home: painting flower_pot loom wool ~ scribble ~ glow ~ (it's drawn on the wall) (it draws a rug over it) (the rug's worse) | (it's drawn a cat on the windowsill, and the real cats are being very polite to it)
@@ -645,7 +645,7 @@ r.close: "Yours went slack, that day. I held it in my teeth. Don't ask me to do 
 r.storm: "The lightning jumped from thread to thread. For a heartbeat I saw everyone who loves you, lit up. There were so many."
 low: "My hands are tired. It's only that so many people are lonely today." | "I dropped a stitch. It'll be all right. I just need to find whose."
 high: "Such a pattern today! I keep stopping to look!" | "Everyone's holding on to everyone! My loom's HUMMING!"
-fr: "{other}, you two were tied long before you met. I remember doing it. I was pleased." | "Hold still, {other}. You've come a little undone. There." | "I shouldn't have favourites, {other}. So don't tell the others."
+fr: "{other}, you two were tied long before you met. I remember doing it. I was pleased." | "Hold still, {other}. You've come a little undone. There." | "I shouldn't have favorites, {other}. So don't tell the others."
 re: "I felt that all the way up my arm." | "Oh, that's gone straight in the weave." | "There. That one'll never fray."
 food: honey_bottle ; bread cookie sweet_berries pumpkin_pie ; dried_kelp chorus_fruit spider_eye rotten_flesh
 hint: "The bees understand it. Everyone does a little, and it comes out gold. I'm very fond of what they make." | "Something to sweeten the thread, dear. It comes in a bottle, and it's slow."

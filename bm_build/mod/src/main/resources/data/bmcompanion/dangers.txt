@@ -15,7 +15,7 @@ v.creaking: Don't blink. If you've got to blink, tell me, and I'll do the not-bl
 b.deep: I lived at the bottom of the sea, and it was never THIS quiet.
 b.soul: The sand's got faces. I'm going to be very polite to the sand.
 b.basalt: It's snowing! ...It's snowing ASH. I take it back.
-b.pale: Somebody's forgotten to colour this in.
+b.pale: Somebody's forgotten to color this in.
 b.void: No sea, no floor, no anything. Hold my hand? For YOUR sake.
 h.in: Mum's a queen, I'm in line for a throne, and I'm robbing a bank. Best night EVER.
 h.boss: There's a guardian. There's ALWAYS a guardian. I'll go left!
@@ -29,7 +29,7 @@ n.dread: I don't like a night that watches me. I'm the one who does the watching
 n.lucky: Even the sky's in a good mood. Weird. Take it.
 v.dragon: Big wings, bad temper. I call the head.
 v.wither: It explodes when it wakes up? Relatable.
-v.warden: Nobody breathe. I MEAN it. Leo. Your ARMOUR.
+v.warden: Nobody breathe. I MEAN it. Leo. Your ARMOR.
 v.elder: Fish with one eye and a grudge. Stick it from the side.
 v.ravager: Let it charge. Then don't be there.
 v.creaking: Stare at it. I've won every staring contest I ever had.
@@ -78,7 +78,7 @@ v.creaking: It only moves when you're not looking. Like my ex-landlord.
 b.deep: Something down here is listening, and it doesn't care how handsome I am.
 b.soul: These were people. Watch where you put your feet.
 b.basalt: My knees are a thousand years old, and this whole place is STAIRS.
-b.pale: I've seen ghosts with more colour. I've had TEA with ghosts with more colour.
+b.pale: I've seen ghosts with more color. I've had TEA with ghosts with more color.
 b.void: Nothing in every direction. It's like court.
 h.in: Relax. I've broken out of better places than this. Breaking IN's the same thing backwards.
 h.boss: Big one! Big one! Somebody shorter than me get in front!
@@ -138,7 +138,7 @@ v.warden: (he lays his whole length still, coil upon coil, and does not so much 
 v.elder: It stares. I stare. Let us see who was raised better.
 v.ravager: One does not CHARGE at a king, madam.
 v.creaking: An assassin that stops when observed. My court was full of them.
-b.deep: I built halls like this so that people would feel small in them. It works. I apologise.
+b.deep: I built halls like this so that people would feel small in them. It works. I apologize.
 b.soul: Tread lightly. I may know some of them.
 b.basalt: At last, a floor with some warmth. Do ignore the screaming mountain.
 b.pale: My land looked so, near the end. White, and quiet, and waiting. Let us not linger.
@@ -166,7 +166,7 @@ b.pale: I seen fog with more goin' on.
 b.void: If I drop a spoon off that, do I ever hear it land? ...Don't tell me.
 @tul
 n.blood: Red moon on the water. Lash everythin' down.
-n.inv: Ships! In the SKY! And they're flyin' no colours! PIRATES!
+n.inv: Ships! In the SKY! And they're flyin' no colors! PIRATES!
 n.dread: Somethin's walkin' out there that don't leave prints in the frost. Keep yer lamp lit.
 n.lucky: A star for every man the sea took. Hats off, ye heathens.
 v.dragon: I've a harpoon for whales. She'll do.
@@ -251,7 +251,7 @@ h.fail: She's coming down! Everybody OUT!
 @pistachio
 n.blood: I'd better light the good lamps. All of them, I think.
 n.inv: Guests? At THIS hour? And they've not wiped their - their - are those legs?
-n.dread: I shan't dust outdoors tonight, sir.
+n.dread: I shan't dust outdoors tonight, {sir}.
 n.lucky: One of them's landed in the gutter. I'll fetch a pan.
 v.dragon: Oh, she'll have the curtains down.
 v.wither: That's going to leave a mark on EVERYTHING.
@@ -265,7 +265,7 @@ b.basalt: Ash. On ash. On ASH.
 b.pale: It's as if somebody's put a dust sheet over the whole wood.
 b.void: Well. It's tidy.
 h.in: We'll put it all back afterwards, won't we? ...Won't we?
-h.boss: Excuse me, sir, we've an appointment.
+h.boss: Excuse me, {sir}, we've an appointment.
 h.vault: It could do with a polish. May I? While we're here?
 h.win: I straightened the pictures on the way out.
 h.fail: Oh, they'll think it was me that left it like this!
@@ -446,17 +446,17 @@ v.dragon: "She's three hundred feet of fury. Our hero has a pointy stick."
 v.wither: "It has three heads, and has made up all three minds."
 v.warden: "           "
 v.elder: "It glares. It has been practising."
-v.ravager: "They do not, in fact, have time to discuss it."
+v.ravager: "{~They do/He does/She does} not, in fact, have time to discuss it."
 v.creaking: "The tree did not move. The tree did not move. The tree is closer."
 b.deep: "Chapter nine. The one you read with the light on."
 b.soul: "The narrator takes off his hat. He hasn't got a hat. He does it anyway."
-b.basalt: "The ground tries to kill them. The ceiling, not to be outdone, joins in."
+b.basalt: "The ground tries to kill {them}. The ceiling, not to be outdone, joins in."
 b.pale: "It's as though the artist ran out of paint. The narrator finds this personally upsetting."
 b.void: "And beyond the edge of the page: nothing. He's always wondered."
-h.in: "'We'll be in and out in ten minutes,' they said, in chapter one."
+h.in: "'We'll be in and out in ten minutes,' {they} said, in chapter one."
 h.boss: "Enter, stage left, a very large problem."
 h.vault: "The door swings wide. Everyone forgets the plan."
-h.win: "And they got away with it. The narrator is as surprised as anyone."
+h.win: "And {they} got away with it. The narrator is as surprised as anyone."
 h.fail: "The plan had one flaw. It was the plan."
 @kettle
 n.blood: The moon's gone all red! It looks MAD! ...Is it mad at me?
@@ -472,7 +472,7 @@ v.creaking: Red light, green light! It's RED! Don't blink, it cheats when you bl
 b.deep: I drew a smiley on the wall. So it's not so lonely.
 b.soul: The sand's got faces! ...They look sad. Hello, sand.
 b.basalt: The floor is LAVA! I've been practising for this my WHOLE LIFE!
-b.pale: Somebody forgot to colour it in! It's okay! I've got crayons!
+b.pale: Somebody forgot to color it in! It's okay! I've got crayons!
 b.void: If I made a paper plane, and threw it off, would it EVER stop?
 h.in: Are we allowed in here? ...Ooh. We're NOT, are we!
 h.boss: I'm hiding! I'm sideways! He can't see me! Can he see me?
@@ -598,7 +598,7 @@ v.creaking: (she nests in it)
 b.deep: (one tiny, tiny honk)
 b.soul: (she lowers her neck, and walks through without a sound)
 b.basalt: (indignant slapping of hot feet)
-b.pale: (she drops one gold feather. It's the only colour for a mile.)
+b.pale: (she drops one gold feather. It's the only color for a mile.)
 b.void: (HOOOONK. No echo. She's never been so insulted.)
 h.in: (she goes in through the front. She doesn't know any other way.)
 h.boss: (HONK HONK HONK HONK HONK)
@@ -648,7 +648,7 @@ h.vault: You looked at each other before you looked at the gold. I saw that.
 h.win: Tighter than when you went in. That's what I came for.
 h.fail: Never mind the treasure! Count heads! COUNT HEADS!
 @vexis
-n.blood: The moon has turned the colour of a warship. Stay close.
+n.blood: The moon has turned the color of a warship. Stay close.
 n.inv: They are here. Those are my ships. Stand behind me. They still remember my face, a little.
 n.dread: Something is out there that has never once been told no. I know how to say it. I learned it from you.
 n.lucky: They are falling, and people are WISHING on them? On rocks? ...May I have one?
@@ -661,7 +661,7 @@ v.creaking: A puppet. Look for the hand. There is always somebody at the other e
 b.deep: It is listening for us. I will be as quiet as one person.
 b.soul: There are voices in the sand, and none of them agree. Good. Good for them.
 b.basalt: A burnt world. I did not do this one. I checked.
-b.pale: There is no colour here. We would have called it finished.
+b.pale: There is no color here. We would have called it finished.
 b.void: Out there is where I fell from. It looks smaller than it did.
 h.in: I have planned eleven thousand invasions. This one has a coat check.
 h.boss: He is in charge. He looks exhausted. I can recommend stopping.

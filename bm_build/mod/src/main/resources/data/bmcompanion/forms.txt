@@ -10,12 +10,12 @@ y.mix: You're the other one, {other}! Quick, stand next to me, we'll look like a
 x.eth: You're SPARKLING, {other}! Turn round! Do it again! | That light likes you, {other}. I can tell. It's fussy.
 x.wf: {other}, you're on FIRE! On purpose! That's the best kind! | Can I warm my hands on you, {other}? ...Oh. It's cold. Never mind!
 z.eth: Careful with it! ...Sorry. It's only that it's been dropped before. | It's singing. Can you hear it? It does that when it's near me.
-z.wf: That's a heart. You can see it going. Hello, heart. | It's the saddest colour of fire. Somebody should sit with it.
+z.wf: That's a heart. You can see it going. Hello, heart. | It's the saddest color of fire. Somebody should sit with it.
 z.gem: A {gem}! Oh, it's a piece of the big one! Hello, little piece! | Can I hold the {gem}? With both hands! Both hands and no running!
 @celi
 e.on: Okay. WOW. Okay. Is my hair doing it too? | If anybody calls me "sparkly", I'm throwing something.
 e.be: I feel like the moon looks. | I can see right through my own hand. Weird. Cool. Weird.
-w.on: Fire. On ME. I hate fire. ...I don't hate THIS. | Blue flames. Fine. That's my colour. I'll allow it.
+w.on: Fire. On ME. I hate fire. ...I don't hate THIS. | Blue flames. Fine. That's my color. I'll allow it.
 w.be: It's the first fire I've ever met that isn't rude about it. | I left footprints, and they're all burning. This is the best day.
 y.same: You're wearing my look, {other}. You're wearing it WELL. Ugh. | Okay, {other}. Two of us. Nobody stands a chance.
 y.mix: You do light, I'll do fire, {other}. Meet in the middle. | We look like an argument, {other}. A really good-looking one.
@@ -97,13 +97,13 @@ z.eth: Ya just gonna LEAVE that there?! Where's the GLASS? Where's the GUARD? Wh
 z.wf: What's that, a heart? Whose? Do they know it's gone? | I dunno, pal. Ya can't put a sticker on that.
 z.gem: {gem}! Good condition! One careless owner! | I could get ya four times what ya paid for that {gem}! What'd ya pay? ...I could get ya TWICE!
 @gem
-e.on: :O ... *-* ! ! ! (it's come home to itself) | \o/ (every colour that it's got, all at once)
+e.on: :O ... *-* ! ! ! (it's come home to itself) | \o/ (every color that it's got, all at once)
 e.be: ^-^ ~ ~ ~ (it draws a big stone, and a small stone, and a line between them) | *u* (it hums. The grass has gone pink.)
 w.on: o_o ! brrr >_< | O_O (it draws itself in blue. It checks. It IS blue.)
 w.be: ~ ~ :) ~ ~ (it's drawing in smoke) | u_u (it's lit a very small candle off its own ear)
 y.same: \o/ \o/ (it draws {other} and itself, in the same crayon) | :D = :D (that one's {other})
 y.mix: (it draws half a circle for {other}, and half for itself. It fits.) :) | o_o + O_O = \o/
-x.eth: *o* !! (it draws {other} with a great big shine) | <3 (it holds up a colour next to {other}, to check. It's a match.)
+x.eth: *o* !! (it draws {other} with a great big shine) | <3 (it holds up a color next to {other}, to check. It's a match.)
 x.wf: O_O (it draws {other} a bucket of water. It thinks. It crosses out the bucket.) | :o ~ ~ ~ (it warms its hands at {other}, and gets them cold)
 z.eth: :') <3 (it goes right up close, and leans on it) | (it draws a big one and a little one, and writes nothing, and hugs the drawing) <3
 z.wf: :( ... (it draws it a friend) | u_u <3 (it sits down next to it, and glows in time)
@@ -113,7 +113,7 @@ e.on: (he's made of LIGHT! He's trying to catch his own TAIL! It's a RAINBOW!) |
 e.be: (he's found that there's a spot on the wall, and it goes wherever HE goes) | (his nose glows. He keeps going cross-eyed, to look at it.)
 w.on: (sneeze! Blue! He's sneezed BLUE!) | (he's on fire. He's looking at you. Is that all right? Is he allowed?)
 w.be: (every stick that he brings back is lit) | (he's lying on his back in it, and it's going everywhere, and he's never been so happy)
-y.same: (he and {other} are the same colour! They're the same DOG! He's going to tell everyone!) | (sniff. {other} smells of sky, too.)
+y.same: (he and {other} are the same color! They're the same DOG! He's going to tell everyone!) | (sniff. {other} smells of sky, too.)
 y.mix: (he runs round and round {other} till it's all one swirl) | (he's bright, and {other}'s bright, and they're different, and that's a GAME)
 x.eth: (woof! {other}'s gone all SHINY! He's licking {other}, to see if it comes off!) | (he's brought {other} a ball. It's very important that shiny people still play ball.)
 x.wf: (he barks at the fire. The fire is {other}. He stops barking. He wags at the fire.) | (he's lying across {other}'s feet, to put them out)
@@ -150,7 +150,7 @@ e.be: I could mend anything, by this. Bring me something torn. | You've a very b
 w.on: Ah. These are the ones that got cut. Hello, my loves. | It's cold on the fingers. You don't stop knitting for that.
 w.be: Every flame's a stitch that somebody dropped. I'm picking them up. | They don't burn the wool. They know better.
 y.same: We're off the same bobbin today, {other}! | Hold still, {other}, you've a bright bit that's joined on to MY bright bit.
-y.mix: Warp and weft, {other}. You go across, and I'll go down. | Two colours, {other}! NOW we can have a pattern!
+y.mix: Warp and weft, {other}. You go across, and I'll go down. | Two colors, {other}! NOW we can have a pattern!
 x.eth: I can see all your knots, {other}. They're beautiful knots. | Don't fidget, {other}, you're shedding light on my good shawl.
 x.wf: You've some old threads burning there, {other}. Would you like to tell me whose? | Come and sit, {other}. I'll hold the ends while it burns down.
 z.eth: Every thread that I've ever tied leads back to that. | It was in pieces for so long. Look at the joins! You can hardly tell!
@@ -173,7 +173,7 @@ x.eth: {other}! You're REFRACTING! I ought to know, I'm behind GLASS! | Divine, 
 x.wf: {other}! You're ALIGHT! I've got WATER! I'm IN the water! We can work something out! | Blue is so slimming on a flame, {other}!
 z.eth: Is that the REAL one? In the FLESH? In the MINERAL? I feel quite faint! | One removes one's hat. ...One would lose one's lid. One NODS.
 z.wf: Good heavens, it's BEATING! Is it a pet? May I call it Percival? | How very melancholy! I shall read to it on Thursdays!
-z.gem: A {gem}! For the CABINET! Between Gerald and Lady Smooth! | Exquisite! It's the exact colour of my third-favourite pebble!
+z.gem: A {gem}! For the CABINET! Between Gerald and Lady Smooth! | Exquisite! It's the exact color of my third-favorite pebble!
 @dennis
 x.eth: You're a hazard, {other}. There's glare. ...It's good glare. | By 'eck, {other}. You could light a shaft with that.
 x.wf: Who's left {other} on? | That's not a naked flame, is it, {other}? There's REGULATIONS.
@@ -260,12 +260,12 @@ z.wf: "H34RTB34T... 0N3 P1NG 4 S3C0ND. ST1LL 0NL1N3." | "1'LL ST4Y C0NN3CT3D. 1N
 z.gem: "L00T: {gem}! R4R1TY: PURPL3! 1 L0V3 PURPL3!" | "1S TH3 {gem} ST4CK4BL3? C4N 1 S1T 0N 1T?"
 @gdoodle
 x.eth: (she looks at {other}. She looks at herself. She turns up her own shine, just slightly.) | (honk. It's not GOLD, {other}. But it's trying.)
-x.wf: (a dreadful colour. It does something for {other}. She'll never say so.) | (she's fanning {other} with one wing. It's to put {other} out. It's making it worse.)
+x.wf: (a dreadful color. It does something for {other}. She'll never say so.) | (she's fanning {other} with one wing. It's to put {other} out. It's making it worse.)
 z.eth: (she bows. All the way down. Nobody's ever seen the back of her neck before.) | (honk, very quietly. It's the only thing here that she'd let go in front.)
 z.wf: (she's plucked one of her own feathers, and laid it down there, and dared you to mention it) | (she's told it to stand up straight. Then she stood next to it.)
 z.gem: (is the {gem} for HER? It's for HER. It's not gold. She'll take it under advisement.) | (she's sat on it. It'll hatch.)
 @vexis
-x.eth: Nine spectra, {other}, and you're in all of them! I didn't know that a person COULD be! | {other}! That isn't efficient at ALL! It's going EVERYWHERE! It's marvellous!
+x.eth: Nine spectra, {other}, and you're in all of them! I didn't know that a person COULD be! | {other}! That isn't efficient at ALL! It's going EVERYWHERE! It's marvelous!
 x.wf: {other}, that fire has no fuel! I've checked! It simply WANTS to! | My sensors say that you're cold, {other}. The rest of me says to come and stand here.
 z.eth: We'd have wanted that, once. To USE. I'm just... standing next to it. On a Tuesday. | It isn't sending orders. It's just on. I didn't know that a thing so large could just be ON.
 z.wf: It's a heart, and it's on its own, and it's STILL GOING. I understand that extremely well. | I've logged it as "friend". There wasn't a box for that. I made a box.

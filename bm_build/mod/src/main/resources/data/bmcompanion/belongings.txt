@@ -150,7 +150,7 @@ leather: Chewed Strap ~ (from when he was small enough for one)
 paper: The Ending ~ "Do not read this first," wrote the narrator, knowing you would.
 ink_sac: Spare Commas ~ "Handy, plentiful, and, occasionally, needed."
 feather: The Good Quill ~ "It only does endings."
-paper: Deleted Scene ~ "You were in it. You were marvellous."
+paper: Deleted Scene ~ "You were in it. You were marvelous."
 book: Blurb ~ "'Gripping!' said the narrator, of himself."
 name_tag: "Main Character" ~ "He was saving this for you."
 @kettle

@@ -429,7 +429,7 @@ EXTRA_LINES = {
     },
     "capshun": {
         "idle": [
-            "And so the hero paused in the middle of nowhere, for reasons known only to themselves.",
+            "And so the hero paused in the middle of nowhere, for reasons known only to {themselves}.",
             "And the monster is afraid of a drawing. Which, frankly, says more about the monster.",
             "Narrating a quiet walk is harder than it looks. 'They walked. Then they walked some more.' Riveting.",
             "Once, a lonely child on an island narrated her days aloud. Somehow, here I am, still holding the pencil.",

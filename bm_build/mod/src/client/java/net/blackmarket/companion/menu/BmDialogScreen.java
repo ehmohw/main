@@ -144,6 +144,11 @@ public class BmDialogScreen extends MultiButtonDialogScreen {
 			f.run = () -> { net.blackmarket.companion.life.LifeSettings.fetch = !net.blackmarket.companion.life.LifeSettings.fetch;
 				net.blackmarket.companion.life.LifeSettings.save(); lab.run(); };
 			btns.add(f);
+			Btn who = new Btn(null, Kind.BUTTON, -1);    // (3.7i: how they speak of you)
+			who.text = Component.literal(net.blackmarket.companion.life.LifeSettings.calls());
+			who.tip = Component.literal("How your followers speak of you: they, he or she. Yours alone.");
+			who.run = () -> { net.blackmarket.companion.life.LifeSettings.pron = (net.blackmarket.companion.life.LifeSettings.pron + 1) % 3; net.blackmarket.companion.life.LifeSettings.save(); who.text = Component.literal(net.blackmarket.companion.life.LifeSettings.calls()); };
+			btns.add(who);
 		}
 		theme = Theme.of(name + " " + titleSub.getString(), btns);
 		if (theme.icon != null) titleItem = BmMenus.itemNamed(theme.icon);

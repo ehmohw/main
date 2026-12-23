@@ -154,7 +154,7 @@ bc.strength: I was strong, once. I was not very good at it.
 bc.regen: How odd. It does not seem to mind who it heals.
 @pearl
 hm.wake: We're CLOSED! ...Oh, it's you! We're OPEN! | Huh? Wha? Sold! To the pillow!
-hm.back: There they are! Welcome home! Nobody bought nothin'! | Hey hey hey! Back from the big city! | Ya missed a real rush in here! It was a moth!
+hm.back: There {they} {are}! Welcome home! Nobody bought nothin'! | Hey hey hey! Back from the big city! | Ya missed a real rush in here! It was a moth!
 aw.1: Buddy! Pal! Ya blockin' the merchandise! | Hello? Earth to CUSTOMER! | Take ya time! No pressure! The sale ends in FIVE SECONDS!
 aw.2: Hey, uh. Ya okay? No sales pitch. I'm just askin'. | I'm gonna level with ya, pal. It ain't fun talkin' to nobody. And I talk to nobody a LOT.
 aw.poke: Ding ding! Service! | Poke's free! Second poke's a dollar!
@@ -242,11 +242,11 @@ bc.regen: There's a scratch on my left pane that's simply GONE!
 hm.wake: WHO turned the sun on?! | I was dreamin' of gold! And ye're NOT gold!
 hm.back: There ye are! Boots OFF! I've just swept! ...I haven't swept. BOOTS OFF! | Back in one piece! Did ye find any ore? Did ye LICK it? | Shift's over! Kettle's on!
 aw.1: Tea break, is it? Nobody TOLD me! | Ye've stopped. Is it the roof? IS IT THE ROOF? | Are ye workin', or are ye decoratin'?
-aw.2: Is it the bad air? Where's the canary? WHERE'S THE CANARY? | Lad? Lass? Whoever ye are? Ye're worryin' me beard.
+aw.2: Is it the bad air? Where's the canary? WHERE'S THE CANARY? | {~Lad? Lass? Whoever ye are?/Lad? LAD?/Lass? LASS?} Ye're worryin' me beard.
 aw.poke: Tap tap. Sounds hollow. | I've given ye a wee tap with the handle. The HANDLE. Ye're welcome.
 aw.food: Pasty! It's hot! It WAS hot! It was hot an HOUR ago! | Tea. Three sugars. Ye're gettin' it whether ye're in there or not.
 aw.throw: Pebble! ...Second pebble! I've a whole mountain of these! | Mind yer head! ...Ye didn't mind it.
-aw.back: Shift's not over! Good of ye to JOIN us! | Ah, he's up! She's up! THEY'RE UP!
+aw.back: Shift's not over! Good of ye to JOIN us! | Ah, {they're} up! {THEY'RE} UP!
 th.snow: That's snow! Up a dwarf's NOSE! | Ye throw like a surface-dweller!
 th.egg: In me BEARD! That'll be there till SPRING! | That's a waste of a good fry-up!
 th.ice: Now ye're throwin' ROCKS! Now we're TALKIN'! | Grand bit of ice, that. Good grain.
@@ -261,26 +261,26 @@ bc.jump: Feet. Ground. TOGETHER. That's how I like 'em!
 bc.strength: I'll carry the MOUNTAIN home! It'll be QUICKER!
 bc.regen: Me back's straightened out! I'm a whole INCH taller!
 @pistachio
-hm.wake: I'm late with the breakfast! ...It's dark, sir. Is it dark? | Oh! Did you ring, sir? I'll get my slippers.
-hm.back: Welcome home, sir! Shall I take your coat, your hat, and your pickaxe? | I'd just put the lamp in the window, sir. And there you are. | You've been gone four hours and a bit, sir. I wasn't counting. The clock was.
-aw.1: Shall I dust round you, sir? | I've asked twice about the tea, sir. I'll put you down as "yes." | You look like you did when I found you by the clock. You weren't by a clock. Were you? Was I?
-aw.2: Forgive me, sir, but I've seen a good many people stop. They generally wanted a blanket. | I'll just stand here with you. If that's all right. It's what I'd have liked.
-aw.poke: Ahem. ...AHEM. ...*tap* | Pardon the finger, sir. It's quite clean.
-aw.food: I've brought a tray, sir. There's a biscuit on it that thinks the world of you. | Soup, sir? It's gone cold twice. I've warmed it three times.
-aw.back: There we are, sir! I'd almost sent for somebody! I'm the one they'd have sent! | Welcome back, sir. You've a cobweb on you. That was quick.
-th.snow: Oh! I'll fetch a towel, sir. For ME, sir. | Shall I add "snow, indoors" to the list?
-th.egg: That'll want cold water. NOT hot. Hot sets it. | I'd planned to poach that one, sir.
-th.ice: I'll put that back in the bucket, sir, shall I? | Oh dear. That rattled the good china. The good china's in my HEAD, sir.
-go.web: I ONLY JUST DID THIS CORNER! | I'm terribly ashamed of this, sir. I'll get the long duster.
-go.sand: They're asking for the housekeeper, sir. I don't know what to TELL them. | One simply can't get this up with a brush.
-bc.off: The pilot light's gone out, sir. | It only wants a polish. And a pyramid.
+hm.wake: I'm late with the breakfast! ...It's dark, {sir}. Is it dark? | Oh! Did you ring, {sir}? I'll get my slippers.
+hm.back: Welcome home, {sir}! Shall I take your coat, your hat, and your pickaxe? | I'd just put the lamp in the window, {sir}. And there you are. | You've been gone four hours and a bit, {sir}. I wasn't counting. The clock was.
+aw.1: Shall I dust round you, {sir}? | I've asked twice about the tea, {sir}. I'll put you down as "yes." | You look like you did when I found you by the clock. You weren't by a clock. Were you? Was I?
+aw.2: Forgive me, {sir}, but I've seen a good many people stop. They generally wanted a blanket. | I'll just stand here with you. If that's all right. It's what I'd have liked.
+aw.poke: Ahem. ...AHEM. ...*tap* | Pardon the finger, {sir}. It's quite clean.
+aw.food: I've brought a tray, {sir}. There's a biscuit on it that thinks the world of you. | Soup, {sir}? It's gone cold twice. I've warmed it three times.
+aw.back: There we are, {sir}! I'd almost sent for somebody! I'm the one they'd have sent! | Welcome back, {sir}. You've a cobweb on you. That was quick.
+th.snow: Oh! I'll fetch a towel, {sir}. For ME, {sir}. | Shall I add "snow, indoors" to the list?
+th.egg: That'll want cold water. NOT hot. Hot sets it. | I'd planned to poach that one, {sir}.
+th.ice: I'll put that back in the bucket, {sir}, shall I? | Oh dear. That rattled the good china. The good china's in my HEAD, {sir}.
+go.web: I ONLY JUST DID THIS CORNER! | I'm terribly ashamed of this, {sir}. I'll get the long duster.
+go.sand: They're asking for the housekeeper, {sir}. I don't know what to TELL them. | One simply can't get this up with a brush.
+bc.off: The pilot light's gone out, {sir}. | It only wants a polish. And a pyramid.
 bc.on: Goodness. However does one change the bulb?
-bc.speed: I've done the hall, sir! AND the stairs! AND the hall!
-bc.haste: Forty plates, sir! In a MINUTE! I'm quite giddy!
-bc.resist: I dropped a tray on my foot, sir, and it was the TRAY that apologized!
+bc.speed: I've done the hall, {sir}! AND the stairs! AND the hall!
+bc.haste: Forty plates, {sir}! In a MINUTE! I'm quite giddy!
+bc.resist: I dropped a tray on my foot, {sir}, and it was the TRAY that apologized!
 bc.jump: I can reach the TOP SHELF!
-bc.strength: I've moved the piano, sir. I didn't mean to. I leaned on it.
-bc.regen: I've stopped creaking, sir. How will you know I'm coming?
+bc.strength: I've moved the piano, {sir}. I didn't mean to. I leaned on it.
+bc.regen: I've stopped creaking, {sir}. How will you know I'm coming?
 @ashur
 hm.wake: Is it morning? Is it? Can we PLAY? | *yawn* ...Sorry! That was a bit of fire! Is your sleeve all right?
 hm.back: You're BACK! Pick me up! Pick me UP! | I was good! I was good for NEARLY all of it! | I heard your feet! I KNEW they were your feet!
@@ -457,15 +457,15 @@ bc.regen: (three new teeth! He's showing you! He's showing EVERYONE!)
 hm.wake: "The narrator was woken in the middle of a sente-" | "'Hm? Was I snoring? Strike that from the record,' said the narrator."
 hm.back: "And so our hero came home, to general applause from the furniture." | "The door opened. It was the best sentence of the day." | "Chapter's end! Slippers!"
 aw.1: "Nothing happened," the narrator wrote, for the ninth page running. | "Our hero stood there. And stood there. The narrator sharpened his pencil." | "Was this symbolism? The narrator hoped that it was symbolism."
-aw.2: "The narrator put down his pen. He wasn't supposed to talk to them. 'Are you all right?' he said." | "It is the narrator's job to know what they're thinking. He didn't. It frightened him."
-aw.poke: "Here a small finger entered the story, and poked our hero in the arm." | "The narrator turned them over, to see if there was anything on the back."
+aw.2: "The narrator put down his pen. He wasn't supposed to talk to {them}. 'Are you all right?' he said." | "It is the narrator's job to know what {they're} thinking. He didn't. It frightened him."
+aw.poke: "Here a small finger entered the story, and poked our hero in the arm." | "The narrator turned {them} over, to see if there was anything on the back."
 aw.food: "And lo! A biscuit appeared, exactly where a hero might see it." | "The narrator had been saving that jam tart for the ending. He held it out."
 aw.throw: "A ball of paper struck our hero lightly on the nose. History does not record who threw it." | "The narrator crumpled up chapter six, and put it to use."
 aw.back: "And then, just when all seemed lost, our hero MOVED!" | "The plot, with a creak, resumed."
 th.snow: "The narrator was hit by weather." | "It was a white page, thrown very hard."
 th.egg: "The yolk was on him." | "The narrator wished it known that this was his only waistcoat."
 th.ice: "A cold, hard fact struck the narrator between the eyes." | "He saw stars, and made a note of how many."
-go.web: "They had walked into a tangled plot." | "The narrator was, for the moment, bound. Hardback."
+go.web: "{They} had walked into a tangled plot." | "The narrator was, for the moment, bound. Hardback."
 go.sand: "The ground had a good many footnotes, and all of them were weeping." | "The pace, at this point, began to drag."
 bc.off: "It was a lamp of great promise, and no follow-through." | "A setting, awaiting its scene."
 bc.on: "A line of light was drawn beneath the sky, as if to say: IMPORTANT."

@@ -55,7 +55,7 @@ f.creaking: You are fencing with a coat-stand. Its heart is in the timber. | You
 f.enderman: It objects to being stared at. I have never understood the complaint. | Such posture. Such dreadful manners. | It vanished! In the middle of being INSULTED!
 f.creeper: It hisses at ME? I shall show it HISSING. From over here. | That hiss is an AMATEUR'S hiss! There's no diaphragm in it! | Stand behind me. No, further. No, FURTHER.
 f.alien: Conquerors. How embarrassing. One sees oneself so clearly. | They conquer worlds, and wear THAT? | No throne room, no banners, no SPEECHES. It isn't even tyranny. It's ADMINISTRATION.
-f.lucky: Gilded! It has no business being gilded! Relieve it at once! | It's glittering at me. I won't be out-glittered. | Fortune's favourite. She has always had such vulgar taste.
+f.lucky: Gilded! It has no business being gilded! Relieve it at once! | It's glittering at me. I won't be out-glittered. | Fortune's favorite. She has always had such vulgar taste.
 f.prime: Now THAT is an animal of breeding. With thyme, I think. | Look at the shoulder on that. LOOK at it. | I shall need a bib, a fork, and some privacy.
 @pearl
 f.warden: Pal, PAL! There's no PROFIT in this! There's not even a GIFT SHOP! | That guy don't want a hat. I asked. I asked REAL quiet. | I got life insurance. Ya wanna see the brochure? Ya wanna see it FAST?
@@ -85,9 +85,9 @@ f.prime: It has had a good life. It says the grass was sweet. Be gentle. | She s
 f.warden: You can't be SERIOUS! We haven't even been INTRODUCED! | I can feel him through the GLASS! Boom! Boom! I'm all ripples! | I'd challenge him to a duel, but I don't believe he READS!
 f.creaking: I don't believe it's at home, old thing! Do try the tree! | You're very good at it! I'm just not certain that it's NOTICED! | There's a little orange light in that tree! I thought that it was a lamp! Is it NOT a lamp?!
 f.enderman: Terribly tall! Terribly shy! Don't stare, it's RUDE! | He popped! He popped, and he's popped UP again! | Such a tall fellow! He must be murder to buy trousers for!
-f.creeper: It's going to go off! My GLASS! Mind my GLASS! | I don't care for his tone! I don't care for his COLOUR! | He's fizzing! GENTLEMEN DON'T FIZZ!
+f.creeper: It's going to go off! My GLASS! Mind my GLASS! | I don't care for his tone! I don't care for his COLOR! | He's fizzing! GENTLEMEN DON'T FIZZ!
 f.alien: I say! They've got a tank! Oh. It's a helmet. For a moment I thought - well. Never mind. | They might at least have written AHEAD! | I tried "how do you do?". They tried to VAPORISE me.
-f.lucky: What a sparkling fellow! What a pity he's biting! | He's positively JEWELLED! Do mind his cufflinks! | A gentleman of means! A shame about the biting!
+f.lucky: What a sparkling fellow! What a pity he's biting! | He's positively JEWELED! Do mind his cufflinks! | A gentleman of means! A shame about the biting!
 f.prime: What a splendid beast! Best in show! ...Oh, it isn't THAT sort of show, is it. | Best of breed! I'd give her a rosette! I'd PIN it, if I'd thumbs! | She curtsied! I'm SURE that she curtsied! Must we?!
 @dennis
 f.warden: With a SWORD? At THAT? You don't fight a cave-in! You LEAVE! | That's not a monster, it's SUBSIDENCE! | If you're set on it, bring TNT. If you're not set on it, bring TNT anyway.
@@ -98,11 +98,11 @@ f.alien: Look at the kit on 'em! Clean welds! Shame about the personality! | Lov
 f.lucky: Rich vein, that one! Dig in! | That's a seam of gold with a bad attitude! | Mind how you break it. You don't want to chip the good bits.
 f.prime: Now that's a proper packed lunch. | That'd do the whole night shift. With gravy. | Good solid animal. Built like a proper table.
 @pistachio
-f.warden: I'd really rather you didn't, sir. I've only just got the last lot out of the carpet. | There's a very large gentleman, sir, and he hasn't got an appointment! | I think that I'll wait inside the wall.
-f.creaking: That's only the dust sheet, sir! Whatever's making it move is in the tree! | You might dust that all day, sir, it's no use till you've seen to the heart of it. | It's the old houses that do that, sir. It's never the door that's creaking.
+f.warden: I'd really rather you didn't, {sir}. I've only just got the last lot out of the carpet. | There's a very large gentleman, {sir}, and he hasn't got an appointment! | I think that I'll wait inside the wall.
+f.creaking: That's only the dust sheet, {sir}! Whatever's making it move is in the tree! | You might dust that all day, {sir}, it's no use till you've seen to the heart of it. | It's the old houses that do that, {sir}. It's never the door that's creaking.
 f.enderman: He moves the furniture about. I can never forgive it. | He's moved the garden AGAIN! | Oh, he's popped into the pantry! Somebody count the spoons!
 f.creeper: Outside! Take it OUTSIDE! | Shoo! SHOO! We've only just had the windows done! | That's going to leave such a mess, and it'll be ME that does it!
-f.alien: They never wipe their feet. They've come all that way, and they never wipe their feet. | They've left a round mark on the lawn, sir. It'll never come out. | No hats, no cards, and it's gone nine o'clock!
+f.alien: They never wipe their feet. They've come all that way, and they never wipe their feet. | They've left a round mark on the lawn, {sir}. It'll never come out. | No hats, no cards, and it's gone nine o'clock!
 f.lucky: Oh, that's a bright one. That'll want polishing. After. | He's very sparkly! Do try not to get any of it on the curtains! | I shall want a little brush, for afterwards.
 f.prime: That's Sunday's, that is. I'll get the good plates. | Cook would've cried. Happy tears. She'd have salted it with them. | I'll polish the BIG platter.
 @ashur
@@ -172,7 +172,7 @@ f.prime: (his eyes have gone all black. That's how you know it's the good stuff.
 @capshun
 f.warden: "'I'll fight it,' said our hero. The narrator read that line twice, hoping it would change." | "In the depths, something listened. It was about to hear a great deal." | "The narrator would describe it, but he's closed his eyes."
 f.creaking: "Our hero struck again, and again. It would have been quicker, dear reader, to look in the tree." | "It was a metaphor. You can't stab a metaphor. (You CAN stab its heart. It's in the tree.)" | "The real villain was elsewhere. It usually is, by chapter six."
-f.enderman: "They'd been told not to look. So, naturally." | "It was here, and then it was three lines further down." | "It couldn't bear to be described. The narrator, tactfully, stopped at 'tall'."
+f.enderman: "{They'd} been told not to look. So, naturally." | "It was here, and then it was three lines further down." | "It couldn't bear to be described. The narrator, tactfully, stopped at 'tall'."
 f.creeper: "Hiss, it said. The narrator knows a cliffhanger when he hears one. RUN." | "Suspense is when the reader knows, and the hero doesn't. RUN, YOU GOOSE." | "Its dialogue was limited, but its delivery was explosive."
 f.alien: "And then, for reasons nobody had set up properly, there were ALIENS." | "The genre had changed without any warning." | "They came in peace, said nobody."
 f.lucky: "This one had a special name. Things with special names always have treasure." | "Its name was in gold. That's either very good or very bad, and frequently it's both." | "The narrator doesn't believe in luck. He believes in foreshadowing."
@@ -215,7 +215,7 @@ f.creaking: NOT THE DOLL. THE HEART. THERE IS ALWAYS A HEART. PEOPLE KEEP TELLIN
 f.enderman: IT DOES NOT WANT TO BE SEEN. NOR DID I. | IT STOLE A FLOWER. IT IS HOLDING IT VERY CAREFULLY. ...LET IT GO. | DO NOT LOOK AT IT. PEOPLE USED TO LOOK AT ME.
 f.creeper: SMALL. ANGRY. BRIEF. | STAND BEHIND ME. IT WILL ONLY DUST ME. | IT HAS ONE IDEA. I HAD ONE IDEA. IT WAS ALSO A BAD ONE.
 f.alien: THIS WORLD WAS MINE TO RUIN. NOT YOURS. LEAVE. | THEY SAY "WE". I SAID "I", AND MEANT EVERYBODY. IT IS THE SAME DISEASE. | THERE ARE CAGES ON THAT SHIP. I DO NOT LIKE CAGES NOW.
-f.lucky: IT HAS MORE THAN IT NEEDS. TAKE SOME. | IT HAS TAKEN MORE THAN ITS SHARE. I RECOGNISE THE POSTURE. | HIT IT WHERE IT SHINES.
+f.lucky: IT HAS MORE THAN IT NEEDS. TAKE SOME. | IT HAS TAKEN MORE THAN ITS SHARE. I RECOGNIZE THE POSTURE. | HIT IT WHERE IT SHINES.
 f.prime: IT IS ROUND. I LIKE IT. MUST WE. | IT LICKED MY HAND. IT DID NOT KNOW. ...I WILL WAIT OVER THERE. | THIS IS NOT CRUEL. THIS IS SUPPER. I AM STILL LEARNING WHICH IS WHICH.
 @glitch
 f.warden: "3NC0UNT3R N0T 1NT3ND3D. Y0U'R3 D01NG 1T 4NYW4Y. R3SP3CT." | "1T'S GOT N0 3Y3 T3XTUR3! TH3Y F0RG0T TH3 3Y3S!" | "R3C0MM3ND3D L3V3L: N0."

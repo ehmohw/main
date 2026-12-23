@@ -231,7 +231,7 @@ char('pearl', V(NB + 'cow_bell', 0.95, 0.14), wet='likes', chill='likes', loves=
 char('dennis', V(NB + 'banjo', 0.8, 0.07), chill='fine', loves=['minecraft:gold_ingot', 'minecraft:raw_gold'], likes=['minecraft:diamond', 'minecraft:mushroom_stew', 'minecraft:iron_ingot'],
      hates=['minecraft:dirt'],
      thunder=['Ha! Just like the forge on a good day!'], hurt=['Oi! That\'s my mate!', 'You alright? Need a wrench?'],
-     low=['Back off, lad, I\'ll handle this!', 'Stay down, I\'ve got the beard for this.'],
+     low=['Back off, {~lad/lad/lass}, I\'ll handle this!', 'Stay down, I\'ve got the beard for this.'],
      kill=['That\'s what a wrench is for!', 'Another one for the pile!'],
      rain=['Rain in the beard. Lovely.'], cold=['Cold? I\'m a dwarf. We sleep on glaciers.'],
      dance=['(he stomps a heavy dwarvish jig)'], bed=['Night. Wake me if you find gold.'], morning=['Morning! I dreamt of gold. As usual.'],

@@ -2,7 +2,7 @@
 # t: meet (another player's one of it) re (what that one says back) frame (one of it standing at a frame) two (two of somebody ELSE: {other})
 # o: new (an outfit never worn before: {outfit}) again (one it's worn) off (back in its own)
 @emma
-t.meet: You're ME! What's your favourite pie? ...That's MY favourite pie! | Oh wow. Is that what my hair does at the back?!
+t.meet: You're ME! What's your favorite pie? ...That's MY favorite pie! | Oh wow. Is that what my hair does at the back?!
 t.re: Quick! What am I thinking? ...YES! I KNEW it! | Do you also have a Leo? Is he also like that?
 t.frame: Um. {you}? Why's there a ME on the wall? Hello? Me? ...She's not answering. I ALWAYS answer. | Is that what I look like when I'm not talking? I've never seen it before.
 t.two: TWO {other}s?! Can we keep both?
@@ -52,7 +52,7 @@ o.off: Back to rags. They're honest rags.
 @apo
 t.meet: At LAST. An equal. | How tall you are. How well you carry it. We must never be seen together, nobody would look at anything else.
 t.re: After you. No, no. After ME. | I was about to compliment you. I see that you were about to as well.
-t.frame: A likeness! In my honour! ...I might have been asked about the lighting. | He is not saying anything. That cannot possibly be me.
+t.frame: A likeness! In my honor! ...I might have been asked about the lighting. | He is not saying anything. That cannot possibly be me.
 t.two: A second {other}. How repetitive.
 o.new: {outfit}. Oh. OH. Hold up a mirror. Hold up SEVERAL.
 o.again: Ah, my old friend. It has missed me.
@@ -87,7 +87,7 @@ t.re: Shall we bow? ...We're bowing. We're slopping. Do let's stop! | Charmed! C
 t.frame: That fellow's very still. Has anyone changed his water? | One had hoped for an oil painting, but how flattering!
 t.two: A pair of {other}s! Like candlesticks!
 o.new: {outfit}! One feels positively AMBASSADORIAL!
-o.again: An old favourite! It brings out my orange.
+o.again: An old favorite! It brings out my orange.
 o.off: Back to one's own bowl! Bliss!
 @dennis
 t.meet: Which shift are you? | That's my pick. ...That's YOUR pick. Same nick in it and everything.
@@ -98,7 +98,7 @@ o.new: {outfit}. It's CLEAN. What am I meant to do in something CLEAN?
 o.again: This one's worn in just right.
 o.off: That's better. That's got proper dirt on it.
 @pistachio
-t.meet: Oh! I've a ghost! I mean, I'm - oh, you know what I mean, sir, you're ME! | Do you dust the top of the wardrobes, or only the bits people see? ...Oh, thank goodness. Both.
+t.meet: Oh! I've a ghost! I mean, I'm - oh, you know what I mean, {sir}, you're ME! | Do you dust the top of the wardrobes, or only the bits people see? ...Oh, thank goodness. Both.
 t.re: After you with the feather duster. | I like what you've done with the sheet.
 t.frame: I've left one of me out! I'm so sorry, I'll put me away directly! | He's gathering dust. I'll just - may I? It's only me.
 t.two: Two {other}s for dinner! I'll lay another place.
@@ -174,7 +174,7 @@ t.meet: "'Good evening,' said the narrator. 'Good evening,' narrated the narrato
 t.re: "The other one was the unreliable narrator." | "'He's wrong,' they both said."
 t.frame: "And there, on the wall, was the author photo." | "He had stopped mid-sentence. The narrator felt a chill, and quickly finished this one."
 t.two: "A twist! There were TWO {other}s! The narrator had not planned for that."
-o.new: "And in the next illustration, the narrator was wearing {outfit}. Nobody explained it. He looked marvellous."
+o.new: "And in the next illustration, the narrator was wearing {outfit}. Nobody explained it. He looked marvelous."
 o.again: "He wore it in an earlier chapter, to great acclaim."
 o.off: "Plain black and white. The classics never date."
 @kettle
@@ -182,7 +182,7 @@ t.meet: You're ME! You're ME! Turn sideways! ...WE'RE BOTH GONE! | Are you flat 
 t.re: TA-DA! ...Hey! I was going to do ta-da! | I'm it! No, YOU'RE it! We're BOTH it! Who's RUNNING?!
 t.frame: I'm a PICTURE! I mean, I was ALREADY a picture, but now I'm in a FRAME! | Psst! Hey, me! Blink if you're playing statues! ...I'm SO good at it!
 t.two: Two {other}s! No fair! I want two of EVERYBODY!
-o.new: {outfit}! I'm all COLOURED IN! Look at the back! Did they do the back?!
+o.new: {outfit}! I'm all COLORED IN! Look at the back! Did they do the back?!
 o.again: This one's my fast one! It makes me fast!
 o.off: Back to plain paper! You can draw on me again!
 @henry
@@ -205,7 +205,7 @@ o.off: (wriggle, wriggle, POP. Free!)
 t.meet: Two dawns, in one sky. The shadows won't know which way to fall. | I had wondered what it was like, to have me walk into a room. It's quite bright, isn't it?
 t.re: Shine on, sister. I shall take the other half. | Do you doubt, too? ...Oh, good. I thought that it was only me.
 t.frame: A lamp that nobody has lit. Give me a moment with her. | She stands so quietly. I'd forgotten that light can do that.
-t.two: {other}, and {other} again. The light has a favourite, it seems.
+t.two: {other}, and {other} again. The light has a favorite, it seems.
 o.new: {outfit}. I'd thought that light went with everything. Now I am certain.
 o.again: I wore this into the dark once. It did very well.
 o.off: Only the light I was given. It's enough.
@@ -240,18 +240,18 @@ t.frame: ? (it draws a little speech bubble next to it, and waits) ... :( | (it 
 t.two: O_O O_O (it draws two of them, holding hands)
 o.new: *o* *o* *o* (it draws sparkles all round itself)
 o.again: ^-^
-o.off: :) (it colours itself back in)
+o.off: :) (it colors itself back in)
 @keeper
 t.meet: Oh! You've my basket! Then who's been holding - oh, there are TWO ends! | I've often wondered who ties mine. It's you, isn't it?
 t.re: And you tie mine. Well. That explains the knots. | Hold this end a moment, dear. There. Now we'll never lose each other.
 t.frame: There's a thread from me to me. It hums, just a little. | She's only resting. Every spool has to stop turning some time.
 t.two: Two {other}s, on the one thread. Now, how did I do that?
 o.new: {outfit}. Oh, feel that weave. Somebody had time, and love, and very good light.
-o.again: I've mended this one twice. That's how you know that it's a favourite.
+o.again: I've mended this one twice. That's how you know that it's a favorite.
 o.off: My own old robe. I know where every stitch of it came from.
 @vexis
-t.meet: Another Vexis. ...What are you thinking? You don't know what I'm thinking, either? Oh, THANK you. | We are - no. I am, and YOU are. Two. That's two separate people. How marvellous.
-t.re: I'm one, too! | I have decided to like the colour yellow. Which did you choose? ...GREEN? How could you possibly - oh, this is WONDERFUL.
+t.meet: Another Vexis. ...What are you thinking? You don't know what I'm thinking, either? Oh, THANK you. | We are - no. I am, and YOU are. Two. That's two separate people. How marvelous.
+t.re: I'm one, too! | I have decided to like the color yellow. Which did you choose? ...GREEN? How could you possibly - oh, this is WONDERFUL.
 t.frame: It has my face. It isn't linked to me. I tried. ...I'm glad. I hope that it's happy. | Hello. You needn't stand to attention. Nobody's going to give an order.
 t.two: Two {other}s, and they're not even connected. They just happen to be alike. I'll need to sit down.
 o.new: {outfit}. I've never been given a thing that wasn't issued. ...Is it all right if I keep looking at it?

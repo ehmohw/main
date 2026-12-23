@@ -73,7 +73,8 @@ public final class Chatter {
 	static boolean offer(Line l) {
 		if (l.text == null || l.text.isBlank() || !l.host.isAlive()) return false;
 		if (Trance.mute(l.host)) return false;                                                    // (3.6k: under the watch, it's only nonsense)
-		String fit = Silent.fix(l.key, l.text);                                                 // (3.6h: no words from those who haven't any)
+		String fit = Silent.fix(l.key, Pron.fill(l.text, l.to == null ? 0 : Life.player(l.to).pron));           // (3.7i: he, she or they, as you've said)
+                                                 // (3.6h: no words from those who haven't any)
 		if (!fit.equals(l.text)) l = new Line(l.host, l.key, l.name, l.col, l.r, fit, l.to, l.everyone, l.kind, l.until);
 		Life.S st = l.host instanceof net.minecraft.world.entity.TamableAnimal t ? Life.STATES.get(t) : null;
 		if (st != null && st.lying != 0 && l.kind != Kind.URGENT) return false;                // (asleep)

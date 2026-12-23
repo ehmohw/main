@@ -1,5 +1,5 @@
-# 3.6f: YOUR ARMOUR, AND THE WORLD'S OWN BUILDINGS. (life/Gear, life/Dangers.) @follower, then key: a line | another
-# g: armour - up (better than before) down (worse) first (you had none) same (as good, another look) bare (off, somewhere safe) cold (off, somewhere that isn't)
+# 3.6f: YOUR ARMOR, AND THE WORLD'S OWN BUILDINGS. (life/Gear, life/Dangers.) @follower, then key: a line | another
+# g: armor - up (better than before) down (worse) first (you had none) same (as good, another look) bare (off, somewhere safe) cold (off, somewhere that isn't)
 # s: a vanilla structure - pyramid jungle monument mansion stronghold city trial fortress bastion endcity outpost wreck
 @emma
 g.up: Ooh! Look at YOU! Turn around! No, all the way around! | That's got SHOULDERS! You've got twice as many shoulders! | Ooh, knock on it! It goes DONG! The old one only went tunk!
@@ -7,7 +7,7 @@ g.down: Um... the other one was better, wasn't it? I'm not being mean! It just W
 g.first: Finally! I was going to start wrapping you in cushions. | Look at you! All buckled up! I did mine up wrong for a YEAR. | Now you match Leo! Sort of! From far away!
 g.same: New outfit! I like it. I liked the other one, too. I like all of them. | Swapsies! I do that with ribbons. | Ooh, is it a Tuesday outfit?
 g.bare: There's your actual face! Hello, face! | Comfy? You LOOK comfy. I'm going to sit nearer. | You've got a freckle there! I never knew about that one!
-g.cold: Um, hello? Armour? ON? It's DARK? | It's creepy out here, and you're in your SLEEVES! | Leo's going to do his face. He's going to do his FACE at you.
+g.cold: Um, hello? Armor? ON? It's DARK? | It's creepy out here, and you're in your SLEEVES! | Leo's going to do his face. He's going to do his FACE at you.
 s.pyramid: Four chests and a trap in the middle. Page sixty. DON'T step on the plate!
 s.jungle: Levers! Can I do the levers? I'm doing the levers.
 s.monument: It's like home, if home had been built by somebody grumpy.
@@ -24,13 +24,13 @@ s.wreck: I don't really like shipwrecks. ...Can we look anyway?
 g.up: Okay, okay. Somebody's been shopping. | There it is. Now you look like you're with ME. | That'll stop an arrow. Not from me. From other people.
 g.down: You wore the good one all week, and you picked THAT for today? | What happened to the good one? Did you EAT it? | Okay, so we're doing "easy target" today.
 g.first: Look at that. You DO want to live. | Took you long enough. I was running out of ways to say it nicely. I had one way. I didn't use it. | You clank. You'll get used to it. I won't.
-g.same: New look, same you. I'll allow it. | Same thing, new colour. Sure. I do it with boots. | You changed. I noticed. That's all you're getting.
+g.same: New look, same you. I'll allow it. | Same thing, new color. Sure. I do it with boots. | You changed. I noticed. That's all you're getting.
 g.bare: Taking a day off? Good. You looked like a kettle. | Huh. You're shorter than I thought. | Good call. Nobody's trying to kill us for a whole five minutes.
 g.cold: Cute. Put it back on before something bites you. | That's how people end up in songs. Sad ones. | I'm not carrying you home. ...I'm carrying you home, aren't I.
 s.pyramid: Hot, dry, full of dead guys. Hard pass. Fine, five minutes.
 s.jungle: Moss, tripwires, dart holes. Somebody was having FUN.
 s.monument: Hold your breath and stab anything with one eye.
-s.mansion: Rich people with axes. My least favourite kind.
+s.mansion: Rich people with axes. My least favorite kind.
 s.stronghold: Smells like old books and bad ideas.
 s.city: If I say run, you run. You don't look. You run.
 s.trial: Waves of monsters AND prizes? This is my birthday.
@@ -45,7 +45,7 @@ g.down: The other set was better. | Wear the other one tomorrow. | That won't st
 g.first: Good. Keep it on. | Finally. | Now stand like it's yours.
 g.same: Fits you. | Good. Rotate them. | Clean, too.
 g.bare: Safe enough here. Rest. | Set it where you can reach it. | It's all right. I've still got mine.
-g.cold: Armour. On. Please. | Not here. Not at night. | Behind me, then.
+g.cold: Armor. On. Please. | Not here. Not at night. | Behind me, then.
 s.pyramid: Trap below. Walk the edges.
 s.jungle: Tripwires. Behind me.
 s.monument: Guardians. Watch your air.
@@ -62,7 +62,7 @@ s.wreck: Mind the nails.
 g.up: Hey, hey! Look who cleans up! You still need a hood, though. | Whoa! Who's THIS guy? I'd surrender to this guy! | Okay, that's sharp. I'd say so more often, but you'd get insufferable. That's MY job.
 g.down: Kid. KID. No. Go back in and change. | I've seen scarecrows with more coverage! | What'd you do, lose a bet? With a MOTH?
 g.first: Oh, thank goodness. Do you know how much I worry? None. I worry none. | Good! Now if something hits you, it's THEIR hand that hurts! | See? You can TELL me when you're scared. We'll call it "fashion".
-g.same: It's a look! I don't know WHICH look. But it's a look. | A fresh look! I also own one robe. In six colours. | You get dressed more often than I've had hot dinners.
+g.same: It's a look! I don't know WHICH look. But it's a look. | A fresh look! I also own one robe. In six colors. | You get dressed more often than I've had hot dinners.
 g.bare: Ah, the natural approach. Bold. I could never. I'm too handsome, there'd be a riot. | There he is! There SHE is! There's... whoever that IS under there! | Going natural, huh? I tried it once. There were complaints.
 g.cold: You're gonna catch your death. Or a sword. Mostly a sword. | Do you WANT to be a skeleton? Because that's the APPLICATION PROCESS! | I'm not saying we're doomed. I'm saying that I'm standing behind YOU.
 s.pyramid: I knew the guy it was for. Total show-off. Tiny feet.
@@ -101,7 +101,7 @@ g.up: Better. Now you look like you might survive me. | That's dear. That's a wi
 g.down: I've seen gravediggers in better. You had better, yesterday. | You've traded down. I know what that looks like. Is it money? You'd say, if it was money? | That's a uniform for people they don't expect back.
 g.first: Good. I was tired of standing in front of you. | The poor go without. You needn't. Buckle it. | There. Now I can stop counting your ribs.
 g.same: It'll do. It's got nothing to prove, and nor have you. | Two suits. There's men with no shirt. ...It does look well, mind. | Same stuff, different badge. It usually is.
-g.bare: Most people never own armour. There's no shame in skin. | You look like anybody. That's no insult. It's the best thing that I know how to say. | Air it out. It'll smell less like a war.
+g.bare: Most people never own armor. There's no shame in skin. | You look like anybody. That's no insult. It's the best thing that I know how to say. | Air it out. It'll smell less like a war.
 g.cold: Night, and not a buckle on you. Get behind me, then. As usual. | The rich die in their beds. The rest of us die of THAT. Put it on. | You've a shirt on, and the night's got knives.
 s.pyramid: How many did it take to carry the stones, and which of them's name is on the door?
 s.jungle: They left gold for a god and starved a village doing it. I don't need to have been here.
@@ -140,7 +140,7 @@ g.down: Sweetheart. Who sold ya that? Gimme a name. That's a crime. | Ya got a r
 g.first: Finally! I was scared to stand next to ya! | Look who invested in themselves! | That's it! That's the look! That's "don't haggle with me"!
 g.same: Ooh, a costume change! Very hot this season! | Diversify your wardrobe. That's just sound business. | Ooh! Reversible?
 g.bare: Goin' casual! I like it! Approachable! | Hey, no packagin'! Eco-friendly! | Ya clean up nice! Ya clean DOWN nice!
-g.cold: Pal, it's DARK, and you're wearin' a SHIRT. I got a shield! Half off! TAKE IT! | It's a rough neighbourhood, and ya walkin' around with ya wallet out! The wallet's YOU! | I ain't runnin' a charity, but TAKE MY SCARF! It's a loan! It's a FREE loan!
+g.cold: Pal, it's DARK, and you're wearin' a SHIRT. I got a shield! Half off! TAKE IT! | It's a rough neighborhood, and ya walkin' around with ya wallet out! The wallet's YOU! | I ain't runnin' a charity, but TAKE MY SCARF! It's a loan! It's a FREE loan!
 s.pyramid: Biggest gift shop in the desert, and nobody's MANNIN' it!
 s.jungle: Emeralds, tripwires, no staff. I'll leave my card.
 s.monument: I swim circles round those one-eyed fellas. Watch the feet!
@@ -156,7 +156,7 @@ s.wreck: Slightly used. Some water damage. Priced to move.
 @tul
 g.up: Now that's a rig! Shipshape, bow to stern! | New hull! New HULL! She'll take a broadside now! | Copper-bottomed! That's what ye are! COPPER-BOTTOMED!
 g.down: Ye've traded a warship for a bathtub, mate. | That's more hole than hull, mate. | I've worn nets wi' less of a draught.
-g.first: Good lad. Or lass. A hull keeps the sea out. | Rigged at last! Now ye can lean into the weather! | That'll turn a blade! Won't turn a kraken. Nothin' turns a kraken.
+g.first: {~Good lad. Or lass./Good lad./Good lass.} A hull keeps the sea out. | Rigged at last! Now ye can lean into the weather! | That'll turn a blade! Won't turn a kraken. Nothin' turns a kraken.
 g.same: Fresh paint on her! Lovely! | Change o' sails! Keeps the moths guessin'! | Ye've more coats than an admiral!
 g.bare: Shore leave, is it? Quite right. Let yer skin breathe. I would, if I'd any. | Down to yer shirt, like an honest deckhand! | That's freedom, that is! That's a free man's elbows!
 g.cold: Night watch, and not a plate on ye? The cold took ME that way. | Night's thick as tar, and ye've got yer BUTTONS out! | That's how ye end up like me! All bone, and nobody to scratch it!
@@ -168,7 +168,7 @@ s.stronghold: Smells like a brig. I know brigs.
 s.city: Quiet as the hold after a plague. Hats off, and out.
 s.trial: Prizes for fightin'! In MY day ye got a biscuit!
 s.fortress: That's a ship that's always on fire.
-s.bastion: Gold! ...GUARDED gold. Me favourite two words, and one I don't care for.
+s.bastion: Gold! ...GUARDED gold. Me favorite two words, and one I don't care for.
 s.endcity: A SHIP! There's a ship up there! Give us a LEG-UP!
 s.outpost: Landlubber pirates. They give us a bad name.
 s.wreck: Easy, old girl. ...Take what ye need, but close her chests after.
@@ -194,11 +194,11 @@ s.wreck: Forty hands, and all of them asking the time. I told them it was late.
 @fishy
 g.up: I say! Splendid! Savile Row? | My word! One wants to SALUTE you! With what, I don't know! | Magnificent! You look like a very expensive TEAPOT!
 g.down: Oh. Well. It's very... it has SLEEVES. | Is it a costume party? Ought I to have come as something? | It has a certain... thrift.
-g.first: Quite right. One wouldn't go out without one's glass, either. | Armour! Splendid! We're BOTH in a container now! | At last! I've been so worried about your cracking!
+g.first: Quite right. One wouldn't go out without one's glass, either. | Armor! Splendid! We're BOTH in a container now! | At last! I've been so worried about your cracking!
 g.same: Something new for the evening! Charming! | Oh, a change! I change my gravel on Sundays! | Two outfits! You'll be wanting a valet!
 g.bare: How refreshing! Do take a seat. Tea? | You've come out of your bowl! How daring! Doesn't it feel big? | So that's you, au naturel! Charming! I shan't look. I haven't eyelids. I shall THINK about not looking.
 g.cold: My dear fellow, one doesn't go about UNGLAZED after dark! | One does NOT go out unglazed! Not after DARK! | I heard a noise! I heard it from inside a BOWL! Put something ON!
-s.pyramid: Marvellous proportions! Mind the TNT!
+s.pyramid: Marvelous proportions! Mind the TNT!
 s.jungle: Oh, a LEVER! May I? I haven't any hands. Would you?
 s.monument: My great-aunt had a place just like this. Ghastly woman.
 s.mansion: Good evening! We're not expected! We're very sorry!
@@ -230,12 +230,12 @@ s.endcity: Nothing's holding that up. There's no way that's holding itself up. I
 s.outpost: Built by somebody in a hurry who hates carpentry.
 s.wreck: You can see where she split. That's a bad joint, that. Poor lads.
 @pistachio
-g.up: Oh, very smart, sir! Shall I take the old one? | Oh, that'll take a lovely shine! I'll get my good cloth! | You do look smart, sir. I feel that I ought to announce you.
-g.down: I could mend the other, sir. I'd be glad to. PLEASE. | I could let it out at the shoulders! And in at the holes! | It's only that the other one was all PRESSED, sir.
+g.up: Oh, very smart, {sir}! Shall I take the old one? | Oh, that'll take a lovely shine! I'll get my good cloth! | You do look smart, {sir}. I feel that I ought to announce you.
+g.down: I could mend the other, {sir}. I'd be glad to. PLEASE. | I could let it out at the shoulders! And in at the holes! | It's only that the other one was all PRESSED, {sir}.
 g.first: That's a relief. I'd laid out a blanket, just in case. | Oh, thank goodness. I'd been following you about with a tea tray, just in case. | Shall I do up the back? I can't do up the back. I'll SUPERVISE the back.
-g.same: I'll make room on the stand. | Lovely, sir! I'll put that one through the wash. | One on, one drying. That's how it ought to be.
-g.bare: How nice. I'll give it all a polish while it's off. | That's right, sir, get comfortable. I'll hang everything up. I'll hang it up in a MINUTE. | You'll be wanting your slippers.
-g.cold: I shouldn't, sir. I believe that's how I got like this. | I went out without mine, sir, just the once. | There's things about! I should know, I nearly bumped into myself!
+g.same: I'll make room on the stand. | Lovely, {sir}! I'll put that one through the wash. | One on, one drying. That's how it ought to be.
+g.bare: How nice. I'll give it all a polish while it's off. | That's right, {sir}, get comfortable. I'll hang everything up. I'll hang it up in a MINUTE. | You'll be wanting your slippers.
+g.cold: I shouldn't, {sir}. I believe that's how I got like this. | I went out without mine, {sir}, just the once. | There's things about! I should know, I nearly bumped into myself!
 s.pyramid: There's SAND in everything. There's sand in the SAND.
 s.jungle: That vine wants cutting back.
 s.monument: Damp. Rising, falling AND sideways.
@@ -249,7 +249,7 @@ s.endcity: Not a speck. Not ONE. I'd like to meet whoever left it so nice.
 s.outpost: Oh, that is a horrid little tower. No teapot at all.
 s.wreck: It'll never come out of the carpet.
 @ashur
-g.up: WHOA! You look like the BOSS of something! | You look like you could walk through a WALL! DO it! Walk through a WALL! | That's the armour you get at the END! Is it the END?!
+g.up: WHOA! You look like the BOSS of something! | You look like you could walk through a WALL! DO it! Walk through a WALL! | That's the armor you get at the END! Is it the END?!
 g.down: That one's boring. The other one had SPIKES. Did it? It should've. | Booooo! Put the cool one on! | That one makes you look like a postman!
 g.first: Suit up! Suit UP! Now RUN at me! | Now I can throw REAL rocks! | CLANG! You're a BELL! CLANG CLANG CLANG!
 g.same: Dress-up! Do another one! | Do a spin! Now do it with SOUND EFFECTS! | Can I pick the next one? I pick FIRE.
@@ -309,7 +309,7 @@ s.wreck: What do you do with a drunken sailor? Aw. ...Too soon.
 g.up: Oh, that's lovely. And STRONG, I hope? Knock on it. Good. | Oh, that IS good work. Come here, there's a strap twisted. There. | I can breathe out now. I'd been holding it since the last one.
 g.down: Darling, is the other one in the wash? | You've the other one at home, haven't you, love? Doing nothing? | It's very... light. I'll walk on this side of you.
 g.first: Thank you. I'll sleep better. I'd have liked to say so an hour ago. | Thank you for that. You've no idea. | Now turn round. Let me see that it does up at the back.
-g.same: That colour does suit you. | You've made an effort! And it's only a Wednesday! | It brings your eyes out. The metal sort of... frames them.
+g.same: That color does suit you. | You've made an effort! And it's only a Wednesday! | It brings your eyes out. The metal sort of... frames them.
 g.bare: There you are. I do like to see your face. | There, now. You could be anybody's child, sat there like that. | Put it by the door, where you'll not trip on it.
 g.cold: Put it on. Humour a mother. | No. Put it back on. I'm not asking. | It only takes once, love. I'd know.
 s.pyramid: All that, for one man who couldn't bear to be forgotten.
@@ -330,7 +330,7 @@ g.down: Love, I've got sails with fewer holes in 'em. | Did you lose at cards? Y
 g.first: Good. I was about to put you in a barrel. | About time! I've seen jellyfish better defended! | Good and tight? Jump up and down. Ha! You SOUND like a galley!
 g.same: Ooh, that's different! Give us a twirl! | Ooh, she's got a new coat of paint! | I've one hat for each mood. It's the same mood. I've just got a lot of hats.
 g.bare: That's it, boots off. Nobody's drowning today. | That's it, let the wind at you. | Now you look like somebody who's off watch.
-g.cold: Oi! Get your oilskins on! You'll be blown to bits! | Not a stitch of armour, and the lamps are out! What would your mother say?! I'll tell you what I'D say, but I'm trying to cut down. | Get below or get dressed!
+g.cold: Oi! Get your oilskins on! You'll be blown to bits! | Not a stitch of armor, and the lamps are out! What would your mother say?! I'll tell you what I'D say, but I'm trying to cut down. | Get below or get dressed!
 s.pyramid: Sand. Bloody - pardon me - LOVELY sand.
 s.jungle: That's a smuggler's hole or I'm a landsman.
 s.monument: That's not on ANY of my charts, and I know why.
@@ -385,7 +385,7 @@ s.wreck: (somewhere in here there's an old, old sausage. He'll find it.)
 g.up: (he bites your sleeve. Can't get through. DELIGHTED.) | (he can't leave a mark on it! He's tried it everywhere! What a TREAT!) | (he polishes one shoulder with his cheek. He can see his teeth in it. All of them.)
 g.down: (he bites your sleeve. Gets through. Worried blub.) | (he puts one tooth through it by accident. He looks at the hole. He looks at you. Sorry.) | (he swims round you twice as close as usual)
 g.first: (nibble. Clank. A pleased wiggle.) | (clonk. He's bumped his nose. He's pleased about it.) | (now you've scales! He KNEW you'd grow some!)
-g.same: (he nudges you, to be sure it's still you in there) | (a slow inspection, nose to tail. You haven't a tail. He'll keep hoping.) | (he liked the colour of the other one. It was more... tuna.)
+g.same: (he nudges you, to be sure it's still you in there) | (a slow inspection, nose to tail. You haven't a tail. He'll keep hoping.) | (he liked the color of the other one. It was more... tuna.)
 g.bare: (he's being very, very careful with his teeth) | (he's holding your hand in his mouth. He isn't biting. He's just holding it.) | (so little! So warm! He'll have to be SO careful!)
 g.cold: (he circles you, close. If YOU won't have a wall, you'll have him.) | (he's swimming figures of eight round your legs, watching outward) | (he doesn't like how the dark's looking at you)
 s.pyramid: (not a drop of water. He's offended.)
@@ -401,31 +401,31 @@ s.endcity: (he swims all the way up the outside, because he can)
 s.outpost: (they've got one tower. He's got three hundred teeth.)
 s.wreck: (he's gentle here. He knows what a wreck is. He went round and round one, once, until everybody was out.)
 @capshun
-g.up: "A costume change! And a flattering one, for once." | "It was the sort of upgrade that usually costs a training montage." | "They stood a little taller. It may have been the boots."
+g.up: "A costume change! And a flattering one, for once." | "It was the sort of upgrade that usually costs a training montage." | "{They} stood a little taller. It may have been the boots."
 g.down: "Our hero put on the wrong outfit, and everyone was too polite to say so. Except the narrator." | "It was a flashback outfit. Nobody had asked for a flashback." | "The narrator turned back a page, to check. No. There'd been a better one."
 g.first: "At long last, our hero considered not dying." | "'You'll want this,' said the plot, and handed it over." | "It buckled on the third try, which the narrator has left out."
-g.same: "The narrator will have to redraw everything." | "A new look, for the new chapter. The narrator approves. It keeps the illustrator honest." | "Nothing had changed but the colour, and somehow, it was a different scene."
-g.bare: "Here, at least, nobody was trying to stab them. They took a moment to enjoy it." | "With a sigh, the hero took off the armour, and became a person." | "It's in scenes like these that one learns what the story's about."
-g.cold: "It was dark, and they'd taken their armour OFF. The narrator put down his pen and stared." | "The narrator would like to lodge an objection. In capitals. IT WAS DARK." | "Had they read ANY books? This is how the second act begins!"
+g.same: "The narrator will have to redraw everything." | "A new look, for the new chapter. The narrator approves. It keeps the illustrator honest." | "Nothing had changed but the color, and somehow, it was a different scene."
+g.bare: "Here, at least, nobody was trying to stab {them}. {They} took a moment to enjoy it." | "With a sigh, the hero took off the armor, and became a person." | "It's in scenes like these that one learns what the story's about."
+g.cold: "It was dark, and {they'd} taken {their} armor OFF. The narrator put down his pen and stared." | "The narrator would like to lodge an objection. In capitals. IT WAS DARK." | "Had {they} read ANY books? This is how the second act begins!"
 s.pyramid: "Everyone knows not to step on the plate. Someone's going to step on the plate."
 s.jungle: "It was the sort of temple that has ideas about visitors."
 s.monument: "The narrator is made of paper, and would like that borne in mind."
 s.mansion: "It was a dark and stormy house."
-s.stronghold: "They were lost. They'd say otherwise, but they were lost."
+s.stronghold: "{They} {were} lost. {They'd} say otherwise, but {they} {were} lost."
 s.city: "...The narrator would rather do this page quickly."
 s.trial: "A training montage! The narrator LOVES a training montage."
 s.fortress: "Every villain's lair needs a bridge. This one is nothing BUT."
 s.bastion: "'Act natural,' said our hero, to a room full of armed pigs."
 s.endcity: "And at the end of everything, somebody had built stairs."
 s.outpost: "Enter the henchmen. There are always henchmen."
-s.wreck: "This was somebody else's last chapter. They read it quietly."
+s.wreck: "This was somebody else's last chapter. {They} read it quietly."
 @kettle
 g.up: You look like a SUPERHERO! Do you have a cape? You should have a cape! | You've gone UP a LEVEL! You're a level... HUNDRED! | Can you still do a cartwheel in it? Bet you can't! Bet you CAN!
 g.down: The other one was cooler. I'm just saying! This one's okay! The other one was COOLER. | Is that your dressing-up one? It's a bit... cardboardy. I LIKE cardboardy! | The other one was your BEST one! You don't wear your second-best to an ADVENTURE!
 g.first: Clonk! You go clonk now! Clonk, clonk, clonk! | Now you've got an OUTSIDE! I want an outside! | Knock knock! Who's there? CLONK!
 g.same: Dress-up! Can I pick the next one? | I like it! I liked the other one! I like them BOTH! Wear them BOTH! | Ta-da! You did a costume change! That's nearly as good as MY ta-da!
 g.bare: You're squishy again! Hug! HUG! | There you are! You were INSIDE! | You're all bendy again! Let's do ROLY-POLIES!
-g.cold: Put your clothes back on! The clonky ones! It's DARK! | It's the bit of the story where you're meant to have your armour ON! | I'm holding your hand. It's not because I'm scared. It's because YOU should be!
+g.cold: Put your clothes back on! The clonky ones! It's DARK! | It's the bit of the story where you're meant to have your armor ON! | I'm holding your hand. It's not because I'm scared. It's because YOU should be!
 s.pyramid: It's a giant SANDCASTLE! I want to slide down it! I'm GOING to slide down it!
 s.jungle: Levers! Levers levers levers! What's THIS one do?
 s.monument: There's a castle in the bath! I can't go in. I'd go to mush. Tell me about it!
@@ -434,7 +434,7 @@ s.stronghold: I've been under eleven doors, and I'm still lost! It's GREAT!
 s.city: Are they all asleep? ...I'll be quiet, then.
 s.trial: It gives you PRIZES! It's like a birthday where everybody's trying to get you!
 s.fortress: Hot bridge hot bridge hot bridge! I'm staying in the MIDDLE!
-s.bastion: Piggies in armour! Oink! ...They didn't oink back.
+s.bastion: Piggies in armor! Oink! ...They didn't oink back.
 s.endcity: Everything floats here! It's all kites! It's a whole town of KITES!
 s.outpost: There's somebody in the cage! That's mean! You don't put people in cages, not even in tag!
 s.wreck: It's a broken boat. ...I'm going to fold them a new one.
@@ -443,8 +443,8 @@ g.up: (he can see himself in it. He approves enormously.) | (he examines the wor
 g.down: (he sniffs it, and mimes burying it) | (his whole face goes slightly to one side) | (he's coughed up a hairball in it. Consider that a review.)
 g.first: (you're cold and hard now. He'll be sitting on somebody else.) | (he's found that you're no longer comfortable. He'll be writing to somebody.) | (tap, with one claw. A nice, clear note. He taps it again at three in the morning.)
 g.same: (he'll need to put hair on this one as well, then) | (he looks for as long as it deserves. He's finished.) | (it'll show the hair better. Good.)
-g.bare: (warm again. ACCEPTABLE. Hold still.) | (at last. He's been waiting on the arm of the chair since noon.) | (there's a warm hollow where the armour was. He's in it.)
-g.cold: (he looks at the dark. He looks at you. He looks at your armour, on the ground. He sighs, through his nose.) | (he doesn't go out without his whiskers. He merely mentions it.) | (he's sitting with his back against you, and he's facing outward. It's not affection. It's TACTICS.)
+g.bare: (warm again. ACCEPTABLE. Hold still.) | (at last. He's been waiting on the arm of the chair since noon.) | (there's a warm hollow where the armor was. He's in it.)
+g.cold: (he looks at the dark. He looks at you. He looks at your armor, on the ground. He sighs, through his nose.) | (he doesn't go out without his whiskers. He merely mentions it.) | (he's sitting with his back against you, and he's facing outward. It's not affection. It's TACTICS.)
 s.pyramid: (they WORSHIPPED cats here. Finally. FINALLY.)
 s.jungle: (he walks along the tripwire, on top of it, and nothing happens)
 s.monument: (absolutely not)
@@ -480,8 +480,8 @@ s.wreck: (it smells of FISH. It's the best place she's ever been.)
 g.up: Now you are dressed for the morning. | It throws the light back better than the last one did. I'm rather taken with it. | Now the morning has something to do when it lands on you.
 g.down: The light sees no difference. A sword might. | There's no shame in it. I only wish that there were more OF it. | It's a tired sort of metal. It would like to be let off.
 g.first: Good. Courage does not mind a breastplate. | Good. Even a candle has a lantern round it. | You've put a wall round something worth keeping.
-g.same: Every colour in it is a kind of light. | The sun never wears the same sky twice, either. | It's a different gleam. I shall have to learn it.
-g.bare: Rest, then. No armour's needed in good company. | So there's a glow of your own, under it all. I'd suspected. | Let it lie in the sun with you. Metal likes that, too.
+g.same: Every color in it is a kind of light. | The sun never wears the same sky twice, either. | It's a different gleam. I shall have to learn it.
+g.bare: Rest, then. No armor's needed in good company. | So there's a glow of your own, under it all. I'd suspected. | Let it lie in the sun with you. Metal likes that, too.
 g.cold: The dark is close, and you have set down your shield. Stand by me. | I can't be everywhere that's dark. Help me a little. | There are eyes at the edge of my light, and they're all on you.
 s.pyramid: He filled it with gold, and forgot to leave a window.
 s.jungle: The sun gets in through the leaves, still. It would not be told.
@@ -499,7 +499,7 @@ s.wreck: Somebody should have been keeping a lamp lit.
 g.up: STRONG. GOOD. | THICKER. I APPROVE OF THICK. | IT WILL STOP MOST THINGS. I WILL STOP THE REST.
 g.down: NO. THE OTHER. | I COULD BEND THAT. I COULD BEND IT BY LOOKING. | YOU HAD BETTER. I SAW IT. WHERE IS IT. I WILL FETCH IT.
 g.first: YES. KEEP. THE WORLD IS SHARP. I MADE SOME OF IT SHARP. | NOW YOU ARE HARDER TO LOSE. | GOOD. I WAS HOLDING MY BREATH. I DO NOT NEED BREATH. I WAS HOLDING IT ANYWAY.
-g.same: DIFFERENT. STILL YOU. | YOU CHANGED THE COLOUR. I AM ALWAYS THIS COLOUR. IT IS NICE TO SEE ONE CHANGE. | IT HAS A FLOWER ON THE BUCKLE. I SAW.
+g.same: DIFFERENT. STILL YOU. | YOU CHANGED THE COLOR. I AM ALWAYS THIS COLOR. IT IS NICE TO SEE ONE CHANGE. | IT HAS A FLOWER ON THE BUCKLE. I SAW.
 g.bare: SOFT. SMALL. BRAVE. | YOU TOOK IT OFF BESIDE ME. NOBODY EVER DID THAT. | I WILL SIT STILL. YOU ARE VERY BREAKABLE, AND I AM VERY LARGE.
 g.cold: IT IS DARK. I KNOW WHAT IS IN THE DARK. PUT IT ON. | I WAS WHAT YOU SHOULD BE AFRAID OF. I KNOW WHERE IT STANDS. IT IS STANDING THERE. | PLEASE. I HAVE LEARNED THAT WORD. PLEASE.
 s.pyramid: HE THOUGHT HE COULD KEEP IT.
@@ -554,11 +554,11 @@ s.outpost: (she's got their banner. She's WEARING their banner.)
 s.wreck: (she sits on the mast, very straight, like a figurehead)
 @gem
 g.up: *o* (it draws sparkles on you. You already had sparkles. Now you have more.) | :O :O (it draws you ten feet tall) | \o/ (it knocks on you, and draws the bong)
-g.down: :/ | (it colours in the dents) :s | ... :) (it draws a nicer one on top. It doesn't quite line up.)
+g.down: :/ | (it colors in the dents) :s | ... :) (it draws a nicer one on top. It doesn't quite line up.)
 g.first: :D (it knocks on you, and draws the noise) | *o* (it draws a tiny knight, and an arrow, and you) | B) (it's drawn itself a helmet, to match)
 g.same: :3 | o_o ... o_O ... :D | (it holds up two drawings: before, and after. It's put hearts round both.)
 g.bare: :) \o | ^-^ (it draws a sofa behind you) | :3 (it's drawn all your insides. They're mostly hearts, and one sandwich.)
-g.cold: >_< (it draws a hat on you. It draws a second hat on the hat.) | D: (it draws eyes in the dark. It draws MORE eyes.) | >_< (it's drawing armour ON you, as fast as it can)
+g.cold: >_< (it draws a hat on you. It draws a second hat on the hat.) | D: (it draws eyes in the dark. It draws MORE eyes.) | >_< (it's drawing armor ON you, as fast as it can)
 s.pyramid: ^ ^ ^ :D
 s.jungle: (it draws a lever. It pulls the lever.) :D
 s.monument: ~~~ o_O ~~~
@@ -594,7 +594,7 @@ s.wreck: These still go to the shore. Nobody ever told them they could let go.
 g.up: A better hull. Good. There is only one of you in there. | Superior shielding. And it has a crest on it. We never thought of a crest. | I have run eleven simulations. You live in ten. You used to live in seven.
 g.down: I have calculated it twice. The other one was better. I am sorry. I am trying to be tactful. | This has a gap in it. I would've flown a whole squadron through that gap. | You chose it for its looks? ...I'm trying to find that alarming. I find it charming.
 g.first: At last. I had been worrying. It is a new thing, worrying. It is very loud. | You have a hull! Now please don't act as though you have a fleet. | Good. I've grown used to there being a "you".
-g.same: You have changed your outside, for no reason. I would like to try that. | Two of a thing, and one's a favourite. I know about favourites now. | Not better. Not worse. Just TODAY'S. What a luxurious idea.
+g.same: You have changed your outside, for no reason. I would like to try that. | Two of a thing, and one's a favorite. I know about favorites now. | Not better. Not worse. Just TODAY'S. What a luxurious idea.
 g.bare: So that is the shape of you. I thought that you might be a machine. | You're mostly water, and you walk about as if you weren't. | I took my warframe off, once. It took me a good while to stop feeling cold. Are you warm enough?
 g.cold: You have taken off your plating, in the dark, with things in it. Explain this to me. Quickly. | Seventeen hostile shapes, and you're in cotton. SEVENTEEN. | This is how we used to find people. Please don't be easy to find.
 s.pyramid: So much stone, so that one person would be remembered. I used to think it was a waste.

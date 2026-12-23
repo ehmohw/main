@@ -71,12 +71,13 @@ public final class Trance {
 		return best;
 	}
 
-	private static boolean say(ServerPlayer p, TamableAnimal f, String k, Chatter.Kind kind, String other) {
+	private static boolean say(ServerPlayer p, TamableAnimal f, String k, Chatter.Kind kind, String other) { return say(p, f, k, kind, other, 0); }
+	private static boolean say(ServerPlayer p, TamableAnimal f, String k, Chatter.Kind kind, String other, int by) {
 		var i = Crew.info(f);
 		String s = i == null ? null : Dangers.word(i.key(), k);
 		if (s == null) return false;
 		mine = true;
-		try { return Words.say(p, f, other == null ? s : s.replace("{other}", other), kind, "", ""); } finally { mine = false; }
+		try { return Words.say(p, f, other == null ? s : Pron.fill(s.replace("{other}", other), by), kind, "", ""); } finally { mine = false; }
 	}
 
 	private static void swing(ServerPlayer p, TamableAnimal f) {
@@ -167,7 +168,7 @@ public final class Trance {
 			who.getLookControl().setLookAt(f, 40, 40);
 			Life.S st = Life.STATES.get(who);
 			if (st != null) { st.lookId = f.getId(); st.lookUntil = Life.now + 80; }
-			say(p, who, "w.see", Chatter.Kind.ANSWER, (String) o[4]);
+			say(p, who, "w.see", Chatter.Kind.ANSWER, (String) o[4], Crew.info(f) == null ? 0 : Pron.of(Crew.info(f).key()));
 		}
 		// (one that was under when the world was last left)
 		if (Life.now % 40 == 0) for (var e : Life.STATES.entrySet()) if (e.getKey().entityTags().contains(TAG) && !ON.containsKey(e.getKey())) {

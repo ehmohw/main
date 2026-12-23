@@ -1,4 +1,4 @@
-# 3.6q: what each hangs up of its own. wear: onto an armor stand (item, or item#colour). show: into an empty frame. Cheap things only. (Name ~ note)
+# 3.6q: what each hangs up of its own. wear: onto an armor stand (item, or item#color). show: into an empty frame. Cheap things only. (Name ~ note)
 @emma
 wear leather_chestplate#ff8ad8: Adventuring Coat ~ There's a biscuit in every pocket.
 wear leather_helmet#ffd0f0: Rain Hat ~ She likes the noise that it makes.
@@ -100,7 +100,7 @@ show feather: The Quill in Question ~ "It knows what it did."
 @kettle
 wear leather_helmet#fafafa: Party Hat ~ It's the SAME party! It never STOPPED!
 show paper: Me When I Was Little ~ I was a smaller piece of paper!
-show red_dye: The Best Colour, Framed ~ So nobody uses it ALL!
+show red_dye: The Best Color, Framed ~ So nobody uses it ALL!
 @henry
 show string: Exhibit One ~ (the ball it came from is still at large)
 show feather: Unfinished Business ~ (it's coming back. He's waiting.)

@@ -5,19 +5,19 @@ w.off: Whoa. The room went round. Do it AGAIN! | Tick... tock... tick - HEY! I w
 w.under: It's so... shiny... round and... round and... biscuit...
 w.deep: Tick... tock... chocolate clock... | I am a small teapot... I am a very GOOD small teapot... | Seven times eight is... duck... | (she's counting sheep, out loud. She's giving them all names. She's on Gerald.) | The bees have voted... it's Tuesday now...
 w.woke: Hm? What? I wasn't asleep! Why's my mouth say "Gerald"? | Oh! Hello! I had the BEST dream! There was a teapot! It was ME!
-w.see: {other}? Hello? Anybody in? ...Their eyes are going round like PUDDINGS!
+w.see: {other}? Hello? Anybody in? ...{Their} eyes are going round like PUDDINGS!
 @ava
 w.off: Oh! How odd. I lost a moment. I do hope that it wasn't a good one. | Is it that late? ...No. No, it's only a watch. Goodness.
 w.under: What a pretty old thing... swinging so... so nicely...
 w.deep: And a pound of butter... and candles... and somebody fetch the ducks in... | (she's humming a lullaby, a little too slowly, to nobody) | The soup is very proud of you, dear... | Mind the third stair... it's a Wednesday... | (she curtseys to a tree. She waits. She seems to think it's bowed.)
 w.woke: Oh! Your hand's warm. ...Why have I a list? "Ducks, butter, ducks"? | I've been wool-gathering, haven't I? How long? You might have put a blanket round me.
-w.see: Oh, {other}, love, come back. Somebody pat them, gently. It's only a watch.
+w.see: Oh, {other}, love, come back. Somebody pat {them}, gently. It's only a watch.
 @celi
 w.off: Nice try. | Did you just WATCH me? With a WATCH? I'll throw it in the sea.
 w.under: Pff. As if that would ever... work on... huh...
 w.deep: You're all... so NICE... I like your shoes... | I have never been angry in my life... what a lovely fish... | (she's smiling. At everybody. It's deeply unsettling.) | Leo has very good elbows... somebody should tell him... | Everyone gets a turn on the spear... form a line...
 w.woke: What. WHAT. Why's everyone looking at me like that. What did I SAY? | If anybody tells anybody what I said about elbows, I will END them.
-w.see: Ha! {other}'s gone! Look at that! ...Okay, it's creepy now. Pet them or something.
+w.see: Ha! {other}'s gone! Look at that! ...Okay, it's creepy now. Pet {them} or something.
 @pearlq
 w.off: Bloody - pardon me. For a second there, the deck was moving. | Took a pocket watch off a hypnotist in Tortuga once. Never worked on me then, either.
 w.under: Ooh, she swings like a lamp on a... on a slow... slow sea...
@@ -26,16 +26,16 @@ w.woke: Hah! What? Who's got the wheel? ...Did I say "crumpets"? You didn't hear
 w.see: {other}'s gone glassy! I've seen that on a long watch! Quick, a pat on the head brings 'em round!
 @leo
 w.off: ...No. | Put that away.
-w.see: {other}? Wake up. | They're not hurt. Just gone.
+w.see: {other}? Wake up. | {They're} not hurt. Just gone.
 @cecil
 w.off: You're trying to hypnotise a WIZARD? With RETAIL? | I was... I was a chicken. For ONE second. Don't tell anybody.
-w.see: Ooh, {other}'s under! Quick, ask them where they hid my socks! | See, that's why I never look at jewellery.
+w.see: Ooh, {other}'s under! Quick, ask {them} where {they} hid my socks! | See, that's why I never look at jewellery.
 @kw
 w.off: You'd put MY eyes in a spin? I invented that. | How rude. It very nearly worked.
-w.see: So easy. No whispering, no grudges. A WATCH. I've wasted a thousand years. | {other}'s head is quite empty in there. It's rather peaceful. Do wake them.
+w.see: So easy. No whispering, no grudges. A WATCH. I've wasted a thousand years. | {other}'s head is quite empty in there. It's rather peaceful. Do wake {them}.
 @demo
 w.off: I've no time for that. I've no time. That's what it's for, isn't it? Hm. | Get it out of my face. It's got a nice tick, though.
-w.see: Look at {other}. That's how a crowd goes, when somebody shouts the right word. Wake them UP.
+w.see: Look at {other}. That's how a crowd goes, when somebody shouts the right word. Wake {them} UP.
 @apo
 w.off: I am a SERPENT. We do the hypnotising. | One's eyes simply went for a little walk. They have returned.
 w.see: How restful {other} looks! Do me next. No. No, do NOT do me next.
@@ -47,16 +47,16 @@ w.off: Belay that! Ye'll have me walkin' into the sea! AGAIN! | Me eyes went rou
 w.see: {other}'s in the doldrums! Not a breath of wind behind the eyes!
 @omega
 w.off: Time holds no power over me. ...It did make me a little dizzy. | I had that feeling once before. It ended in a funeral.
-w.see: {other} has wandered a short way off. I can see them from here. They're happy. Do call them back.
+w.see: {other} has wandered a short way off. I can see {them} from here. {They're} happy. Do call {them} back.
 @fishy
 w.off: Round and round! I've just BEEN round and round! That's all I ever DO! | I say, did the bowl spin, or did I?
 w.see: I believe {other} has popped out! Shall we leave a card?
 @dennis
 w.off: Escapement's worn. It's losing four seconds an hour. ...What were you trying to do? | Nice movement, that. Swiss?
-w.see: {other}'s stopped. Have you tried winding them?
+w.see: {other}'s stopped. Have you tried winding {them}?
 @pistachio
-w.off: Oh! I came over all faint, sir. Fainter. | Is that the time? I've the dusting!
-w.see: Poor {other}. I'll dust round them. | Shall I turn down a bed, sir? They've gone off standing up.
+w.off: Oh! I came over all faint, {sir}. Fainter. | Is that the time? I've the dusting!
+w.see: Poor {other}. I'll dust round {them}. | Shall I turn down a bed, {sir}? {They've} gone off standing up.
 @ashur
 w.off: Wheeeee! AGAIN! | I got DIZZY! It's like rolling down a hill, but for FREE!
 w.see: Can we draw on {other}'s face? Just a LITTLE moustache?
@@ -68,7 +68,7 @@ w.off: Steady tempo on that thing! Sixty on the nose! Oop. Nearly nodded off to 
 w.see: {other}'s stuck in the intro! Somebody nudge the needle!
 @bloo
 w.off: Hrn. Shiny. ...No. | I blinked slow. That's all.
-w.see: {other}'s not in there. Pat them. Soft.
+w.see: {other}'s not in there. Pat {them}. Soft.
 @bender
 w.off: (his eyes go round. His head goes round. The rest of him goes round. He falls over. He'd like another go.) | (left. Right. Left. Right. It's a BALL. Is it a ball? Throw it!)
 w.see: (he puts a paw on {other}'s foot, and looks up at you: fix this one, please)
@@ -80,19 +80,19 @@ w.off: "The narrator's eyes grew heavy, and he- no, he didn't. He'd have had to 
 w.see: "{other} had left the scene without leaving the scene."
 @kettle
 w.off: My eyes went on a ROUNDABOUT! | Tick tock, I'm a clock! ...No, I'm not! I'm KETTLE!
-w.see: {other}'s playing statues! {other}'s REALLY good! ...{other}? You can stop now. | Their eyes are lollipops!
+w.see: {other}'s playing statues! {other}'s REALLY good! ...{other}? You can stop now. | {Their} eyes are lollipops!
 @henry
 w.off: (the pupils go round. Once. He bats the watch out of the air, and sits on it.) | (HE'S the one who stares. Let's be clear.)
 w.see: (he sits down in front of {other} and stares into the spirals. He wins.)
 @nia
 w.off: (left right left right left right POUNCE) | (her eyes are still going round, and she's already chasing them)
-w.see: (she's climbed up {other} and put one paw on their nose. Boop? ...Boop?)
+w.see: (she's climbed up {other} and put one paw on {their} nose. Boop? ...Boop?)
 @lightbringer
 w.off: It caught the light. For a moment, I forgot that I was the light. | I've watched every minute there ever was. That's just a small one.
-w.see: {other} is dreaming with their eyes open. It's not an unhappy dream. Only, do bring them home.
+w.see: {other} is dreaming with {their} eyes open. It's not an unhappy dream. Only, do bring {them} home.
 @sovereign
 w.off: NO ONE TELLS ME TO SLEEP. ...I WAS A LITTLE SLEEPY. | I KNOW THAT TRICK. MINE HAD NO WATCH.
-w.see: {other} IS NOT DRIVING {other}. I DID THAT TO PEOPLE. WAKE THEM. WAKE THEM NOW, PLEASE.
+w.see: {other} IS NOT DRIVING {other}. I DID THAT TO PEOPLE. WAKE {THEM}. WAKE {THEM} NOW, PLEASE.
 @glitch
 w.off: "SP1NN1NG WH33L 0F D34TH! ...R3S0LV3D." | "L04D1NG... L04D1NG... JUST K1DD1NG. 1'M F1N3."
 w.see: "{other} 1S N0T R3SP0ND1NG. W41T, 0R P3T TH3 PR0GR4M?"
@@ -104,10 +104,10 @@ w.off: @_@ ... :D ! | (it draws the watch, and the watch it drew starts to swing
 w.see: ? ? ? (it draws two little spirals, and points at {other}, and looks at you) :(
 @keeper
 w.off: My bobbins all went round at once! Look at this tangle! | I felt it tug. I've a very good grip, though.
-w.see: {other}'s thread has gone quite slack. They're still tied on. Give them a pat, and it'll pull tight.
+w.see: {other}'s thread has gone quite slack. {They're} still tied on. Give {them} a pat, and it'll pull tight.
 @vexis
 w.off: Do not. ...Please. I have been told what to think. Once was enough. | A pendulum, a rhythm, and a voice. We used less. I would like it put away.
-w.see: {other} has gone quiet in there. I know that quiet. Wake them up. NOW, please. ...Thank you.
+w.see: {other} has gone quiet in there. I know that quiet. Wake {them} up. NOW, please. ...Thank you.
 @emma
 x.gear: Ooh, what's THAT? It's got a glow! Things with a glow are always good! Mostly! | That didn't come from a normal shop. Can I have a go after?
 @celi
@@ -133,7 +133,7 @@ x.gear: Good gracious, how DISTINGUISHED! | One hardly dares to splash!
 @dennis
 x.gear: Who made that? I want to shake their hand. And check their welds. | You don't see work like that any more. You didn't see it THEN.
 @pistachio
-x.gear: Oh, that wants its own cupboard, sir! With a little light! | I shall need the GOOD polish.
+x.gear: Oh, that wants its own cupboard, {sir}! With a little light! | I shall need the GOOD polish.
 @ashur
 x.gear: THAT'S the best thing you've EVER had! Do something with it! NOW! | Trade you! I've got a rock!
 @chef
@@ -151,7 +151,7 @@ x.gear: (new smell! NEW SMELL! It smells of a place he's never been!) | (he's ci
 @bones
 x.gear: (he bites it. It bites back, a bit. Respect.) | (it glitters all the way down. His eyes have gone round.)
 @capshun
-x.gear: "It was the sort of object that has a chapter of its own." | "Page forty: in which our hero acquires something that they'll be told not to touch."
+x.gear: "It was the sort of object that has a chapter of its own." | "Page forty: in which our hero acquires something that {they'll} be told not to touch."
 @kettle
 x.gear: Is it a SECRET one? It looks like a SECRET one! | WOW! Can I draw it? Hold still! ...No, don't hold still, do something COOL!
 @henry

@@ -88,4 +88,4 @@ y.up: Mind the thread, dear, I've still got it tied to the gate! | Oh, isn't it 
 y.left: Off you go. I've got hold of the other end of you. | No harm done, dear. I'll follow the string.
 @vexis
 y.up: I calculated this. I calculated it WRONG. This is BETTER! | I have piloted a ship. This is much closer to flying.
-y.left: You apologised to me. I'm going to stand here for a moment, and be a person that somebody apologised to. | Acknowledged! I mean: that's all right!
+y.left: You apologized to me. I'm going to stand here for a moment, and be a person that somebody apologized to. | Acknowledged! I mean: that's all right!

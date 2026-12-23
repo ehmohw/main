@@ -21,8 +21,10 @@ public class LifeScreen extends Screen {
 	@Override
 	protected void init() {
 		LifeSettings.read();
-		int cx = width / 2, y = height / 2 - 58;
-		row(cx, y, () -> "What they say: " + LifeSettings.where.label, () -> LifeSettings.where = LifeSettings.Where.values()[(LifeSettings.where.ordinal() + 1) % LifeSettings.Where.values().length],
+		int cx = width / 2, y = height / 2 - 70;
+		row(cx, y, () -> LifeSettings.calls(), () -> LifeSettings.pron = (LifeSettings.pron + 1) % 3,
+			"How your followers speak of you.");
+		row(cx, y += 24, () -> "What they say: " + LifeSettings.where.label, () -> LifeSettings.where = LifeSettings.Where.values()[(LifeSettings.where.ordinal() + 1) % LifeSettings.Where.values().length],
 			"Where every follower's lines are shown: in a bubble over its head, in chat, above the hotbar, bubbles and chat, or nowhere.");
 		row(cx, y += 24, () -> "Voice blips: " + on(LifeSettings.blips), () -> LifeSettings.blips = !LifeSettings.blips,
 			"Their voices as a line types out: a blip a letter (a talker), a call once (an animal).");
@@ -48,8 +50,8 @@ public class LifeScreen extends Screen {
 	@Override
 	public void extractRenderState(GuiGraphicsExtractor g) {
 		super.extractRenderState(g);
-		g.centeredText(font, Component.literal("FOLLOWER LIFE").withStyle(s -> s.withBold(true)), width / 2, height / 2 - 100, 0xFFFFE08A);
-		g.centeredText(font, Component.literal("A mod setting, on this computer"), width / 2, height / 2 - 87, 0xFFB0B0B0);
+		g.centeredText(font, Component.literal("FOLLOWER LIFE").withStyle(s -> s.withBold(true)), width / 2, height / 2 - 112, 0xFFFFE08A);
+		g.centeredText(font, Component.literal("A mod setting, on this computer"), width / 2, height / 2 - 99, 0xFFB0B0B0);
 	}
 
 	@Override public void onClose() { this.minecraft.gui.setScreen(prev); }

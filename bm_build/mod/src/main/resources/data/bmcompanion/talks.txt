@@ -120,7 +120,7 @@ kettle: It can come under my hat! I haven't got a hat! It can come under my HAND
 @deep emma+celi+leo
 leo: Whatever's down there. In front of me, there's nothing but it. Behind me, there's nothing but you two. That's how it goes.
 celi: That's the most you've ever said.
-emma: Leo, I'm going to cry on your armour.
+emma: Leo, I'm going to cry on your armor.
 leo: It's been washed in worse.
 @deep keeper+sovereign
 keeper: "I've had your thread in my hand for nine hundred years, you know. The other end was always down here."
@@ -266,7 +266,7 @@ chaos: (it puts one cold point against his chains, and hums until they hum back)
 sovereign: "You are not angry. ...Why is nobody ever angry when I'm ready for it?"
 @any chaos+lightbringer
 lightbringer: You were made good, you know. And then you were made again.
-chaos: (its eye narrows. It splits his light into every colour there is, and lets them fall on the ground.)
+chaos: (its eye narrows. It splits his light into every color there is, and lets them fall on the ground.)
 lightbringer: ...Well. I've carried that for an age, and I never once thought to look inside it.
 @any chaos+leo
 leo: Is it safe?
@@ -562,7 +562,7 @@ celi: Sure. For like a week.
 kw: And then?
 celi: Then I had stuff to do.
 @any leo+kw
-kw: You sleep in your armour in case I turn.
+kw: You sleep in your armor in case I turn.
 leo: Yes.
 kw: ...That's fair.
 @any bloo+kw
@@ -736,7 +736,7 @@ demo: I wasn't. ...I was only thinking I might have liked you, once. Before.
 pearl: Big blue! Ya ever think about a scarf?
 bloo: No.
 pearl: It'd bring out the horns.
-bloo: ...What colour.
+bloo: ...What color.
 @any pearl+dennis
 dennis: Them cogs ye sold me were painted wood.
 pearl: And did they fit?
@@ -900,9 +900,9 @@ vexis: I didn't know there was a word for it. I thought it was the ship.
 pistachio: I was all on my own in the house for a hundred years.
 vexis: I was ten thousand people for nearly as long.
 pistachio: Which is worse, would you say?
-vexis: I think that we should have been neighbours.
+vexis: I think that we should have been neighbors.
 @any vexis+ashur
-ashur: What's your favourite colour?
+ashur: What's your favorite color?
 vexis: I haven't got one.
 ashur: Everybody's got one! PICK!
 vexis: ...That yellow. The one in the flower. Not the others, just THAT flower.

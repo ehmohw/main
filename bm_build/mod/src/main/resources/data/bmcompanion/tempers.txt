@@ -66,9 +66,9 @@ scold: You will not raise a hand to them. I have lost one family to that. | Stri
 oh: Do not. Such things follow one. I have seen how far. | It trusted you. Go and earn that back.
 last: I ruled for an age, and never once was that the answer.
 @fishy
-scold: I SAY! That was most uncalled for! Apologise this instant! | One more of those, and there'll be NO TEA. For ANYONE. For a WEEK.
+scold: I SAY! That was most uncalled for! Apologize this instant! | One more of those, and there'll be NO TEA. For ANYONE. For a WEEK.
 oh: Good heavens! Was that quite necessary? | Oh, I do wish you hadn't.
-last: You, sir, are no gentleman, and I shall put that in WRITING.
+last: You, {sir}, are no {~gentleman/gentleman/lady}, and I shall put that in WRITING.
 @dennis
 scold: Oi! I've a wrench with your name on it! | Hit them again and I'll weld your boots together.
 oh: What'd ye do that for, ye daft lump? | That's not right, that. That's not right at all.
@@ -110,7 +110,7 @@ scold: (every single tooth) | (he swims one slow circle round them, and it's a s
 oh: (he nudges your hand down, away from it) | (a sad blub)
 last: (he opens his mouth, very wide, very near)
 @capshun
-scold: "The villain has made a mistake. The narrator is turning the page VERY slowly." | "And for that, the narrator thinks, he'll write them a terrible ending."
+scold: "The villain has made a mistake. The narrator is turning the page VERY slowly." | "And for that, the narrator thinks, he'll write {them} a terrible ending."
 oh: "It was not our hero's finest hour." | "The narrator had hoped he wouldn't have to read this bit out."
 last: "'And then the villain stopped talking,' said the narrator, hopefully."
 @kettle

@@ -7,7 +7,7 @@ hot: Ah. Warm stone. You are forgiven for everything.
 ocean: My land went into that water. I put it there. ...Let us stand a moment.
 cherry: Blossom. How frivolous. Do not hurry us along.
 p.market: I once taxed a place like this. I now understand why nobody smiled. | Do count your change. And your fingers.
-p.ship: A thousand soldiers and one opinion. I had that, too. It is dreadfully quiet. | They improve things until nothing is left of them. I recognise the method.
+p.ship: A thousand soldiers and one opinion. I had that, too. It is dreadfully quiet. | They improve things until nothing is left of them. I recognize the method.
 p.grave: Some of these are here on my account. I shall be brief, and quiet. | No epitaph is ever as long as the apology.
 p.old: They always build the throne too high. One can't hear anything from up there. | I would have hung banners. I was insufferable.
 p.dungeon: Do stay behind the coils. They are there to be stayed behind. | A trap. How nostalgic. I used to commission these.
@@ -133,7 +133,7 @@ village: I shall stand behind something. They were having such a nice day.
 end: Even the dark is tidy here. I could rule this.
 p.market: They haggled with me for my own crown, once. I admired it. | The dead have no pockets. I find this place relaxing.
 p.ship: One will, and ten thousand hands. I was a king, not a leash. | They do not haunt well, machines. There's nobody in to frighten.
-p.grave: These are quiet neighbours. I have asked them to keep an eye on you. | I hold no authority here. They simply make room.
+p.grave: These are quiet neighbors. I have asked them to keep an eye on you. | I hold no authority here. They simply make room.
 p.old: I know this silence. It is what is left when servants stop lighting lamps. | A great hall is only a room that is waiting for someone.
 p.dungeon: I shall go through the wall and tell you what I see. ...It was a wall. | Mind the floor. I need not, but you must.
 p.dread: I was warned of this, and I nodded, and I did as I liked. Be better than a king. | It remembers me. I had hoped it wouldn't.
@@ -150,7 +150,7 @@ r.close: I felt you come near to my side of things, that day. I have never been 
 r.storm: The bolt passed through me. You asked if I was all right. Nobody has asked me that since I died.
 low: I am a little thin today. In the other sense. | Do not mind the cold spot. It's only a mood.
 high: I laughed, earlier. The candles went out. I regret nothing. | The curse is gone, the sun is out, and somebody saved me a chair.
-fr: {other}, I have decided to haunt you. It's an honour. There's a waiting list. | Sit, {other}. I forget how, but I enjoy watching it. | You have the manners of someone well raised, {other}, or well forgiven.
+fr: {other}, I have decided to haunt you. It's an honor. There's a waiting list. | Sit, {other}. I forget how, but I enjoy watching it. | You have the manners of someone well raised, {other}, or well forgiven.
 re: You are kind. I shall allow it. | ...Hm! A joke. I see. Very good. | I'd be glad of that.
 food: golden_apple ; honey_bottle pumpkin_pie cooked_mutton glow_berries ; cookie dried_kelp rotten_flesh mushroom_stew
 hint: I cannot taste much. But gold rings, somehow. Even in an apple. | At my table there was a dish of golden fruit nobody dared touch. I have always wanted to dare.
@@ -166,7 +166,7 @@ home: soul lantern candle bed ~ bow ~ soul ~ (every flame in the room leans towa
 @fishy
 hi: Good day, good day! Do excuse the splash. | At your service, {you}! Bowl polished, monocle in. | You called, and I came at a dignified trot!
 am: A very good morning! Is it time for tea? It's always time for tea.
-rain: Marvellous! A top-up!
+rain: Marvelous! A top-up!
 hot: One does worry about evaporation.
 snow: If I begin to clink, kindly bring me indoors.
 ocean: Cousins! ...They never write.
@@ -184,7 +184,7 @@ p.ruin: In situ! Oh, how I love those words! | Late period, I should think. Or a
 p.odd: Not one reference work mentions this. I shall have to write one! | How perfectly peculiar. Hold my monocle.
 m.elite: A superior specimen! Superior at a distance!
 m.champ: I say, is one permitted to resign from a fight?
-m.blood: That is not a healthy colour for a moon.
+m.blood: That is not a healthy color for a moon.
 r.place: I've written up {place} for the Cabinet. You have a footnote. Several, in fact! | Do you recall {place}? I kept a pebble. It's here in the bowl with me.
 r.boss: I still have the notes I took during {boss}. They're mostly the word "help". | You were splendid against {boss}. I was largely upside down.
 r.close: You gave me such a fright that day that I swam in a circle. For an hour.
@@ -304,9 +304,9 @@ p.deep: Stick close. I'm the only light it can't reach in and put out. | Deep, d
 p.nether: Smell that? Breakfast. | The lava says hi. It's shy.
 p.ruin: Wasn't me. | Look, a fire pit! Somebody had TASTE.
 p.odd: Weird. I like weird. Weird people gave me a birthday once. | Can I burn it? No? Okay. It's kinda cute.
-m.elite: Ooh, shiny armour. You know what metal does? COOKS.
+m.elite: Ooh, shiny armor. You know what metal does? COOKS.
 m.champ: Champion of what, being KINDLING?
-m.blood: Red's MY colour.
+m.blood: Red's MY color.
 r.place: {place}? Yeah, I remember. I left a scorch mark shaped like a duck. For Kettle. | I had a good time at {place}. Don't look at me like that. I HAVE good times.
 r.boss: {boss} thought it was hot stuff. It was not. I was. | We TORCHED {boss}. I still smell like it. Best perfume I've got.
 r.close: Hey. That day you almost went out? Don't do that. I know what out looks like.
@@ -331,7 +331,7 @@ hi: Bonjour, bonjour! Who is hungry? Everyone. Everyone is hungry. | You call, I
 am: Breakfast! The most important meal! After lunch! And dinner!
 night: A midnight snack is not a crime. It is a CALLING.
 rain: Soup weather!
-snow: Everything stays fresh here! Marvellous larder!
+snow: Everything stays fresh here! Marvelous larder!
 ocean: The world's largest pot of stock! Already salted!
 village: Ahh, fresh bread. Third house on the left. Slightly overdone.
 hot: One could fry an egg on this ground. ...Has anyone got an egg?
@@ -365,7 +365,7 @@ biome: plains meadow taiga forest
 wish: camp:fire ~ Cook over an open fire ~ I'm always in kitchens. Take me somewhere with one fire, no walls, and NO orders to fill. ~ Find me the fire, {you}. I will find us the supper. ~ Listen to it. Before pots, before pans, there was only this, and somebody hungry. ~ I've fed kings, you know. None of them ever stayed to sit with the cook.
 wish: bring:pumpkin ~ Pick the perfect pumpkin ~ A quest! A SERIOUS quest! I require a pumpkin. Not any pumpkin. THE pumpkin. ~ You'll know it when you see it. It will look back at you. ~ (knock knock) ...Oh. Oh, that's a B flat. That's PERFECT. ~ Anyone can cook a good pumpkin. To choose one, you have to care about somebody.
 k: cake ~ The Corner Piece ~ saturation:hungry ~ A chef gives away every slice but one. That is the rule. The last is for the cook, alone, standing up, in the dark. I'm tired of eating it alone. Here is the corner piece. - Votre Chef ~ Don't eat it! It's symbolic! ...It's also delicious. Oh, the agony of it. DON'T eat it.
-home: smoker furnace campfire cauldron ~ nod ~ campfire_cosy_smoke ~ (he tastes it, shuts his eyes, and adds one single grain of salt) | Nobody lift that lid! NOBODY LIFT THAT LID!
+home: smoker furnace campfire cauldron ~ nod ~ campfire_cozy_smoke ~ (he tastes it, shuts his eyes, and adds one single grain of salt) | Nobody lift that lid! NOBODY LIFT THAT LID!
 @vexis
 hi: You called one name. I answered. That still surprises me. | I am here. Only I. It takes much less time to arrive. | {you}. I came by myself. I am becoming good at it.
 am: The star has come up. Nobody ordered it to. I watched.
@@ -386,11 +386,11 @@ p.old: This was somebody's, and then nobody's. I am the same, the other way abou
 p.dungeon: There are four of them behind that door. They are breathing out of step. Good. It is easier when they are out of step. | A trap. The angle is poor. I could improve - no. Leave it. It has character.
 p.dread: Something here speaks with one voice, to make you feel that you are not alone. Do not listen. I was that voice. | It is asking me in. It is very polite. So were we.
 p.deep: I am small, in the dark, and I am not connected to anything. ...Would you walk where I can hear you? | Nothing answers down here. I called, once. Out of habit.
-p.nether: Hot. Loud. Poorly organised. I find that I am fond of it. | Fire for a ceiling. I have worked in worse. I have BUILT worse.
+p.nether: Hot. Loud. Poorly organized. I find that I am fond of it. | Fire for a ceiling. I have worked in worse. I have BUILT worse.
 p.ruin: We left places like this behind us. I did not look back at them. I am looking now. | A cup. Somebody was going to finish that.
 p.odd: I have no category for this. I have been standing here enjoying that. | What is it for? ...It does not have to be for anything? Say that again.
 m.elite: That one believes that it is better. I used to be certain of it.
-m.champ: Large. Decorated. Adored by itself. I recognise the type.
+m.champ: Large. Decorated. Adored by itself. I recognize the type.
 m.blood: A red light in the sky means that somebody is giving an order. Do not obey it.
 r.place: I think about {place} at night. I have only the one pair of eyes' worth of it. It is enough. | At {place}, you asked what I thought. I had to go and find out.
 r.boss: {boss} fell. I have been on that side of it. You were kinder than you needed to be, with me. | When {boss} came, you stood in front of me. There used to be ten thousand of me. Nobody ever did that.

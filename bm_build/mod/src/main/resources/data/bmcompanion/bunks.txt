@@ -4,7 +4,7 @@
 b.good: {other} and I have a whispering system! It's whispering! | We stayed up till MIDNIGHT, {other} and me! It was nearly midnight! It was nine!
 b.bad: {other} folded my BOOKMARK! It isn't a page! It's the thing that ISN'T a page! | I'm not speaking to {other}. {other}! I'm not SPEAKING to you! Did you HEAR?
 b.claim: I'm having {thing}! I said it first! I said it in my HEAD, first! | {thing}'s mine, but anybody can borrow it! With a FORM!
-b.cramped: I turned over, and I was in somebody else's DREAM! | It's cosy! It's VERY cosy! Whose elbow is this?
+b.cramped: I turned over, and I was in somebody else's DREAM! | It's cozy! It's VERY cozy! Whose elbow is this?
 b.company: I'd never want a room all by myself. Who'd I say goodnight to? | It's nice, hearing somebody else be asleep.
 l.like: It's just the right brightness for reading in here! I tested it on six books! | Look at the sun coming in! It's come to see ME!
 l.not: It's a bit gloomy, isn't it? I read a whole page of my own SLEEVE! | Could it be a bit brighter? I like seeing what I'm about to trip over!
@@ -69,8 +69,8 @@ b.good: \o/ {other}! (it's drawn the both of them under one blanket) | :) ... :)
 b.bad: >:( (it's drawn a line down the middle. It's drawn {other} on the wrong side of it.) | :( ... (somebody's sat on its crayons. It's drawn who. It's {other}.)
 b.claim: <3 ! (it's drawn its face on {thing}, very small, in the corner) | :D ... (it hugs {thing}. It draws a hug round the hug.)
 b.cramped: [:|] (it's drawn itself in a very small box) | @_@ (somebody's foot's in its paints)
-b.company: :) :) :) (it draws lots of little beds, all in a row) | (it's drawn a room with one bed in it. It's coloured it blue. It's turned the page.)
-l.like: *-* ! (every colour's awake!) | \o/ (it's making rainbows on the ceiling, out of the lamp)
+b.company: :) :) :) (it draws lots of little beds, all in a row) | (it's drawn a room with one bed in it. It's colored it blue. It's turned the page.)
+l.like: *-* ! (every color's awake!) | \o/ (it's making rainbows on the ceiling, out of the lamp)
 l.not: :( ? (it can't tell the green from the blue) | . _ . (it's drawn a sun, and stuck it on the window)
 @bender
 b.good: ({other}'s bed is his bed! His bed is ALSO his bed!) | (he and {other} have fallen asleep in a heap. Nobody knows whose leg that is.)
@@ -140,10 +140,10 @@ l.not: It's like being stood in a window. | Too much light, that. You'll fade th
 b.good: {other} says "good morning" to me! To ME! Every DAY! | I've got a bed next to {other}'s, and I turn them both down! It takes me ALL evening!
 b.bad: I don't like to say, but {other} puts the lid back on CROOKED. | I'm not cross with {other}, sir. I'm just dusting quite HARD.
 b.claim: I did rather hope that {thing} might be mine. I've been dusting it as if it was. | I've put a doily under {thing}. That's as near as I can get to saying it.
-b.cramped: I keep on going through people, sir. I do apologize every time. | There isn't a corner left to be in the corner of!
+b.cramped: I keep on going through people, {sir}. I do apologize every time. | There isn't a corner left to be in the corner of!
 b.company: Oh, I couldn't have a room all to myself. I'd frighten the life out of me. | It's ever so nice, having somebody to tiptoe past.
-l.like: It's lovely and bright, sir! There's nowhere for anything to be behind! | Every lamp's lit! I've been round them twice!
-l.not: It's a bit dark, isn't it, sir? You don't suppose that it's haunted? By somebody ELSE? | I don't like to go near that corner. I've SEEN what comes out of corners. It was me, but STILL.
+l.like: It's lovely and bright, {sir}! There's nowhere for anything to be behind! | Every lamp's lit! I've been round them twice!
+l.not: It's a bit dark, isn't it, {sir}? You don't suppose that it's haunted? By somebody ELSE? | I don't like to go near that corner. I've SEEN what comes out of corners. It was me, but STILL.
 @ashur
 b.good: ME AND {other} MADE A FORT OUT OF ALL THE BLANKETS! ALL OF THEM! | {other} let me have the TOP HALF of the bed! It's the BEST half!
 b.bad: {other} says I KICK! I DON'T kick! I'm FIGHTING! In my SLEEP! | {other} won't let me have a fire on my SIDE! It's MY side!

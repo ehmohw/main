@@ -83,7 +83,7 @@ public final class Life {
 		boolean wasRaining, wasLow, sleeping, jukebox, cold, wasFishing;
 		String lastPlace = "";
 		final java.util.Set<Integer> seen = new java.util.HashSet<>();
-		boolean fetch = true; int chatter = 1;    // (the player's own settings: fetching on, chatter 0 quiet / 1 some / 2 lots)
+		boolean fetch = true; int chatter = 1, pron = 0;    // (the player's own settings: fetching on, chatter 0 quiet / 1 some / 2 lots)
 		final Map<String, Integer> sceneAt = new HashMap<>();
 		long day = -1;
 		Vec3 spot; int spotSince;                  // (3.5v: about where you've been a while)
@@ -561,6 +561,7 @@ public final class Life {
 		P pp = player(p);
 		pp.fetch = t.getIntOr("fetch", 1) != 0;
 		pp.chatter = Math.max(0, Math.min(2, t.getIntOr("chatter", 1)));
+		pp.pron = Math.max(0, Math.min(2, t.getIntOr("pron", 0)));
 	}
 
 	/** the emote ring: you wave, cheer, dance, sit or call - they answer */

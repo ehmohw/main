@@ -6,7 +6,7 @@ a.smelt: Ooh, warm hands! Budge up! | It goes in all grumpy and it comes out SHI
 a.anvil: Clang! Do another one! That's the best noise in the whole world! | See? It wasn't broken. It was only tired. | Did you give it a name? You HAVE to give it a name. It's been so brave.
 a.enchant: The letters are all wiggly! I can read some of it! It says... "soup"? | It's GLOWING! It didn't glow before! What did you SAY to it?! | Did that cost you anything? You look a bit pale. Sit down. Have a biscuit.
 a.trade: You said please AND thank you. I'm so proud of you. | He did the "hmm" noise! That means he likes you! | You gave him ALL those? For ONE of those? ...I'm not saying anything. My face is saying it.
-a.brew: Don't smell it! I smelled one! I was purple till TUESDAY! | It's bubbling the colour of a frog. Is it meant to be the colour of a frog?
+a.brew: Don't smell it! I smelled one! I was purple till TUESDAY! | It's bubbling the color of a frog. Is it meant to be the color of a frog?
 a.farm: Look at the SIZE of it! You grew that! Out of DIRT! | Can I do the next one? I like the bit where it goes pop.
 @celi
 a.craft: Not bad. The balance is off. ...Give it here. There. Now it's not bad. | You built that quicker than I'd have thought. Don't let it go to your head. | Where I'm from, you'd carve your mark on it. So nobody can say they made it.
@@ -18,7 +18,7 @@ a.brew: If you drink that and grow a tail, I'm leaving. ...I'm staying, and I'm 
 a.farm: Farmer {you}. It's got a ring to it. | Nothing grew where I come from. So. Yeah. Nice carrot.
 @leo
 a.craft: Good work. | Check the joints. ...They're good. | You've got steady hands.
-a.smelt: Mind the sparks. | I'll watch the fire. | Reminds me of the armoury.
+a.smelt: Mind the sparks. | I'll watch the fire. | Reminds me of the armory.
 a.anvil: Look after it. It'll look after you. | Better than new. | I'll do the straps.
 a.enchant: Don't lean on it. | It hums. Is that all right? | Test it first. On something small.
 a.trade: Fair price. | He was honest. I watched him. | Count it again.
@@ -86,8 +86,8 @@ a.smelt: I'll just stand over here, if it's all the same. One's bowl does steam.
 a.anvil: Every time you hit it, I ripple! | Bravo! Good as new! Do you do glass? I only ask. One worries. | What a rousing noise! It's like a very small, very cross cathedral!
 a.enchant: How it twinkles! Is it safe? Is it safe for FISH? | The book's written in squiggles! Oh, I see. So's my handwriting. | You've lost a bit of your sparkle, and IT'S gained some. I call that generous.
 a.trade: "Hrmm," he said! I said "Hrmm" back! I believe that we've made a friend for life! | What beautiful manners he has! He never once mentioned that I'm a goldfish! | You drive a hard bargain! I'd have given him my hat, and thanked him!
-a.brew: Isn't it a pretty colour! What's it - no, no, I shan't have any. I'd have to LIVE in it. | One puts it in water? I'm IN water. Kindly aim elsewhere.
-a.farm: A carrot! A great orange BRUTE of a carrot! We match! | Marvellous thing, soil. I've only a spoonful, and it's decorative.
+a.brew: Isn't it a pretty color! What's it - no, no, I shan't have any. I'd have to LIVE in it. | One puts it in water? I'm IN water. Kindly aim elsewhere.
+a.farm: A carrot! A great orange BRUTE of a carrot! We match! | Marvelous thing, soil. I've only a spoonful, and it's decorative.
 @dennis
 a.craft: Let's see. Pull it. Twist it. Drop it. ...Aye. That'll do. | You've gone with the grain. There's grown men who don't go with the grain. | I'd have used one more bolt. I'd ALWAYS have used one more bolt.
 a.smelt: That's the good end of the job, that is. Dug it cold, pour it hot. | Your flame's a touch yellow. Open the flue. There she goes. | I could watch that all shift. I HAVE watched that all shift.
@@ -97,13 +97,13 @@ a.trade: He's a mason! Did you see his hands? You can trust hands like that. | E
 a.brew: Goggles! Where are your GOGGLES?! | Reminds me of what comes through the wall when you've gone too far left.
 a.farm: Same as mining. You go in after something, and you try not to bruise it. | That's good soil. I could tunnel in that with a spoon.
 @pistachio
-a.craft: Oh, well done, sir! Shall I find somewhere to put it? | How clever! I'd only have made a mess. I'd have ENJOYED clearing it up, mind you. | There's sawdust. No, no, leave it! It's been a very quiet week.
-a.smelt: I'll do the ashes after. I do a lovely ash. | I used to light all eleven fires before anyone was up. I'd stand by the last one for just a minute. | Your sleeves, sir. YOUR SLEEVES.
+a.craft: Oh, well done, {sir}! Shall I find somewhere to put it? | How clever! I'd only have made a mess. I'd have ENJOYED clearing it up, mind you. | There's sawdust. No, no, leave it! It's been a very quiet week.
+a.smelt: I'll do the ashes after. I do a lovely ash. | I used to light all eleven fires before anyone was up. I'd stand by the last one for just a minute. | Your sleeves, {sir}. YOUR SLEEVES.
 a.anvil: Oh! Oh, my nerves! I do beg your pardon! I've gone right through the wall! | There. It only wanted a bit of attention. Don't we all? | I'll buff out the last of it. You'd never know. I'D know.
-a.enchant: Is it haunted now, sir? Would it like some company? | I dusted that bookcase in the wrong order once, and the kettle spoke French. | It's got a nice soft light to it. I shan't need my candle.
-a.trade: He's got a BUTTON off! I offered to sew it. He ran away. | You should've let me carry that, sir. I'd have dropped it. But you should have LET me. | Such a tidy little stall. I've told him so. I think that he's fainted.
-a.brew: Mind the good tablecloth! | Cook used to have a cordial that colour. We don't talk about that Christmas.
-a.farm: Straight from the garden! I'll get the big pan down. I can't lift it. I'll POINT at the big pan. | I'll wash it, sir. I'll wash it twice. There was a worm. We had a chat.
+a.enchant: Is it haunted now, {sir}? Would it like some company? | I dusted that bookcase in the wrong order once, and the kettle spoke French. | It's got a nice soft light to it. I shan't need my candle.
+a.trade: He's got a BUTTON off! I offered to sew it. He ran away. | You should've let me carry that, {sir}. I'd have dropped it. But you should have LET me. | Such a tidy little stall. I've told him so. I think that he's fainted.
+a.brew: Mind the good tablecloth! | Cook used to have a cordial that color. We don't talk about that Christmas.
+a.farm: Straight from the garden! I'll get the big pan down. I can't lift it. I'll POINT at the big pan. | I'll wash it, {sir}. I'll wash it twice. There was a worm. We had a chat.
 @ashur
 a.craft: What is it?! Is it a TRAP?! Tell me it's a trap! | Make ANOTHER one! Make a hundred! Let's stack them! | I helped! I looked at it really hard the whole time!
 a.smelt: MY turn! I can do it with my HANDS! Hold it up! No? ...Aww. | It's gone all RUNNY! That's what I'm like on the inside! | You NEED a box for that? For FIRE?
@@ -156,7 +156,7 @@ a.farm: You left some for the birds. Good. | Pull, shake, eat. I like this one.
 a.craft: (he's sat on your plans. He was keeping them warm.) | (is that stick part of it? Is that stick NOT part of it? He's holding the stick. He'd like a ruling.) | (he sniffs the finished thing, all over, and gives it one lick. Approved.)
 a.smelt: (he's lying in front of the furnace with all four feet in the air. You'll have to go round.) | (the drip in there smells like nothing. He was SURE that it would be a chop.) | (he watches the little arrow fill up. He's been watching the little arrow for an hour.)
 a.anvil: (CLANG. He barks. CLANG. He barks. He thinks that you're having a conversation. You're winning.) | (he's under the bed. There isn't a bed. He's found something bed-shaped.) | (he brings you his squeaky duck. It's broken. He puts it on the anvil. He sits back.)
-a.enchant: (the letters are floating! He's snapping at them! He's EATEN one! He burps, and it's a different colour!) | (all his fur's standing up on one side. Just the one.) | (he growls at the book. The book rustles. He apologises to the book.)
+a.enchant: (the letters are floating! He's snapping at them! He's EATEN one! He burps, and it's a different color!) | (all his fur's standing up on one side. Just the one.) | (he growls at the book. The book rustles. He apologizes to the book.)
 a.trade: (while you were talking, somebody's bread went missing. He's looking at the sky. He's looking at the sky very hard.) | (the man scratched his ear! You can give that man WHATEVER HE WANTS!) | (he thought that YOU were being traded. He's had hold of your coat the whole time.)
 a.brew: (one sniff. He's sneezed. He's sneezed himself over backwards.) | (it's a drink. It's a drink, and you haven't dropped ANY of it.)
 a.farm: (he's dug the next row for you! And the row after that! And the path! And the fence!) | (a carrot. He carries it so carefully. He's not going to eat it. He's going to be SEEN with it.)
@@ -169,13 +169,13 @@ a.trade: (he smiled at the shopkeeper. The shopkeeper's given you a discount. Th
 a.brew: (that's a cloudy one. He doesn't trust a cloudy one.) | (bubbles! He's chasing the bubbles!)
 a.farm: (what IS this? It doesn't run away. It doesn't do ANYTHING. You just walk up and BITE it?!) | (he's swimming up and down the rows like a very large bee)
 @capshun
-a.craft: "And lo, from four planks, a table. Every hero needs somewhere to put their elbows." | "It took our hero three tries. The narrator will say one." | "'I meant it to look like that,' our hero said. The narrator wrote it down without comment."
-a.smelt: "They waited. Not every page can be a sword fight." | "Ore went in. Time passed. The narrator sharpened a pencil." | "The furnace glowed like a dragon with nothing to prove."
-a.anvil: "CLANG, went the anvil. The narrator loves an anvil. It writes its own sound effects." | "It was the same sword that had been with them since chapter two. They could no more replace it than replace the title." | "The cracks were gone. Mostly. The narrator likes a bit of 'mostly'."
-a.enchant: "The runes rose off the page. The narrator tried it with his own pages. Nothing. Not so much as a comma." | "What it gained, nobody could pronounce. But it was plainly in italics now." | "It cost them dearly, in the way that only numbers can."
+a.craft: "And lo, from four planks, a table. Our hero needed somewhere to put {their} elbows." | "It took our hero three tries. The narrator will say one." | "'I meant it to look like that,' our hero said. The narrator wrote it down without comment."
+a.smelt: "{They} waited. Not every page can be a sword fight." | "Ore went in. Time passed. The narrator sharpened a pencil." | "The furnace glowed like a dragon with nothing to prove."
+a.anvil: "CLANG, went the anvil. The narrator loves an anvil. It writes its own sound effects." | "It was the same sword that had been with {them} since chapter two. {They} could no more replace it than replace the title." | "The cracks were gone. Mostly. The narrator likes a bit of 'mostly'."
+a.enchant: "The runes rose off the page. The narrator tried it with his own pages. Nothing. Not so much as a comma." | "What it gained, nobody could pronounce. But it was plainly in italics now." | "It cost {them} dearly, in the way that only numbers can."
 a.trade: "They struck a bargain. Both sides believed that they had won. It was the best sort of ending." | "'Hrmm,' said the villager, at some length. The narrator has cut most of it." | "The merchant had one line, and he delivered it beautifully."
 a.brew: "Something fizzed. In a mystery, that would be the clue." | "The label said DRINK ME. No, it didn't. The narrator got carried away."
-a.farm: "And they had carrots happily ever after." | "Chapter nine: The Beetroot. It was a quiet chapter. The narrator needed one."
+a.farm: "And {they} had carrots happily ever after." | "Chapter nine: The Beetroot. It was a quiet chapter. The narrator needed one."
 @kettle
 a.craft: Did you use GLUE? Can I peel it off your fingers? | You made it the RIGHT way up! I made a chair once. It was only a picture of a chair. I still fell off it. | What does it do? No, don't tell me! Is it... a HAT?! Everything's a hat if you're brave!
 a.smelt: I've got to stand on the "don't get burned" line. I drew it myself. I drew it really far away. | Is it done yet? Is it done yet? ...Is it done YET? | It's like a tummy! You feed it, and it goes rumble, and then something comes out! ...I'm going to stop there.
@@ -210,7 +210,7 @@ a.brew: Hold it up to me. ...Ah. Clear all the way through. That's a kind one. |
 a.farm: All that I did was to come up each morning. You did the rest. | Look, they've kept some of the gold.
 @sovereign
 a.craft: SMALL PARTS. THEN ONE THING. I ONLY EVER WENT THE OTHER WAY. | MAY I HOLD IT. ...I HELD IT. IT DID NOT BREAK. DID YOU SEE. | YOU MADE IT ON PURPOSE. SO IT IS WANTED.
-a.smelt: A FIRE THAT STAYS IN ITS BOX. TEACH ME THAT. | I REMEMBER CITIES THAT COLOUR. THIS IS BETTER. THIS IS SPOONS. | WARM. I AM ALLOWED TO BE NEAR IT. GOOD.
+a.smelt: A FIRE THAT STAYS IN ITS BOX. TEACH ME THAT. | I REMEMBER CITIES THAT COLOR. THIS IS BETTER. THIS IS SPOONS. | WARM. I AM ALLOWED TO BE NEAR IT. GOOD.
 a.anvil: YOU HIT IT AND IT IS NOT AFRAID. IT KNOWS YOU. | I COULD DO THAT WITH ONE FINGER. I WILL NOT. YOU ARE ENJOYING IT. | BROKEN IS NOT FINISHED. I SAY THIS TO MYSELF.
 a.enchant: THE BOOK KNEW MY NAME. I ASKED IT NOT TO SAY IT. | A LITTLE DARK, KEPT ON A SHORT LEAD. YES. THAT IS HOW. | YOU PAID WITH YOURSELF. YOU HAVE PLENTY LEFT. I CHECKED.
 a.trade: HE SHOOK. HE SOLD YOU THE BREAD ANYWAY. HE IS BRAVER THAN KNIGHTS. | I USED TO CALL IT TRIBUTE. THIS IS NICER. EVERYBODY GOES HOME. | I BOUGHT A FLOWER. I SAID PLEASE. HE SAID "NO CHARGE". WHAT DOES IT MEAN.
@@ -238,7 +238,7 @@ a.smelt: ~ ~ ~ :) (it's drawn a marshmallow on a stick) | o_o ... o_o ... o_o ..
 a.anvil: >_< ! ... >_< ! ... :D | (it draws the noise. It's big, and yellow, and it's got points all round.) | (it draws a bandage on the handle, and gives it a pat) <3
 a.enchant: *-* *-* *-* | (it tries to copy the floating letters, and draws a snake, a chair and a fried egg) ... :) | :O (it's got the same glow as you have. It puts itself next to it, to compare.)
 a.trade: :) \o (it waves to the man) ... (he waved!) :D :D :D | (it draws him a bigger smile. He's wearing it.) | $_$ ? ... ^-^
-a.brew: o_O ... (it draws a straw. It thinks again. It rubs out the straw.) | (it colours the bottle in, a much nicer colour) :3
+a.brew: o_O ... (it draws a straw. It thinks again. It rubs out the straw.) | (it colors the bottle in, a much nicer color) :3
 a.farm: \o/ \o/ (it draws every carrot a hat) | :D (it draws the sun, and gives it a thumbs up)
 @keeper
 a.craft: Every made thing's a knot, dear. That's a good tight one. | You bit your lip and pulled it snug. I do that. We all do that. | It'll be passed on, that. I can see the thread going out ahead of it. A long way.

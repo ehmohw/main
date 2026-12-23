@@ -2,7 +2,7 @@
 # hi: called - any time; am night rain snow hot ocean cave nether end cherry village: called then / there
 # p.*: a kind of place: market ship grave old dungeon dread deep nether ruin odd     m.*: elite champ blood
 # r.*: remembering: place boss close storm     low / high: moods     fr / re: to a friend, and a friend's answer
-# food: favourite ; likes ; dislikes     hint: (what it would like)  picky: (someone turned down what it likes)  yuck: (someone ate what it can't stand)
+# food: favorite ; likes ; dislikes     hint: (what it would like)  picky: (someone turned down what it likes)  yuck: (someone ate what it can't stand)
 # disc: its own music, if it has some     biome: where it's happiest
 # wish: kind:what ~ button ~ asks ~ sets off ~ there ~ after     k: item ~ keepsake's name ~ effect:when ~ letter ~ says     home: blocks ~ move ~ particle ~ says
 
@@ -35,7 +35,7 @@ r.storm: That lightning, remember? My hair stood up for two days!
 low: I'm fine! ...I'm a bit not fine. Can we sit down for a minute? | It's been a lot lately, hasn't it?
 high: I could dance! I might dance. I'm dancing in my head. | You know what? Today's a good day. I'm deciding it.
 fr: {other}, sit by me! I saved you the good side. | {other}, promise you'd tell me if something was wrong? | I made you something, {other}. It's a drawing. It's not a very good drawing.
-re: Hehe! You always know what to say. | Deal. Pinky swear. | You're my favourite. Don't tell the others!
+re: Hehe! You always know what to say. | Deal. Pinky swear. | You're my favorite. Don't tell the others!
 food: pumpkin_pie ; cookie sweet_berries cake honey_bottle apple ; mushroom_stew suspicious_stew dried_kelp beetroot_soup
 hint: Do you smell that? No? I keep imagining pumpkin and pastry. Together. In a pie. | Autumn's the best season, and it's entirely because of one dessert.
 picky: More for me, then! Honestly, {other}, live a little.
@@ -85,7 +85,7 @@ biome: snow frozen ice
 wish: biome:snow ~ Go somewhere cold ~ It's warm. It's always warm. Take me somewhere with actual snow. ~ Now you're talking. North. Follow your nose till it stops working. ~ There it is. Hear that? Nothing. Nobody. Perfect. ~ I lived up here on my own a long time. Thought I liked it. ...This was better.
 wish: night:sky ~ Watch the stars ~ This is stupid. Do you want to look at stars or something? It's a stupid idea. ~ Fine. Somewhere open. At night, obviously. ~ That bright one's always over the ice. I used to talk to it. ~ If you tell Leo I went soft over a star, they'll never find your boots.
 k: blue_ice ~ Celi's Cold Shoulder ~ speed:snow ~ Tullius gave me a piece of ice once, because he trusted me with it. So. You know. Don't let it melt. - C. ~ Here. Take it before I change my mind. It means - oh, you KNOW what it means.
-home: target hay_block armor_stand ~ lunge ~ crit ~ Bullseye. ...Nobody saw? NOBODY saw?! | Just keeping sharp. This armour stand started it.
+home: target hay_block armor_stand ~ lunge ~ crit ~ Bullseye. ...Nobody saw? NOBODY saw?! | Just keeping sharp. This armor stand started it.
 
 @leo
 hi: Here. | I've got your back. | Ready.
@@ -107,7 +107,7 @@ p.deep: Behind me. Both of you. | I don't move until you do.
 p.nether: Drink water. | Bad footing. Test each step.
 p.ruin: No fresh tracks. | Roof's sound. That corner isn't.
 p.odd: ...Hm. | There's no drill for this.
-m.elite: Better armour. Same gaps.
+m.elite: Better armor. Same gaps.
 m.champ: Champion. With me. Don't chase.
 m.blood: Blood Moon. Back to a wall.
 r.place: {place}. We did that well. | I drew a map of {place}.
@@ -228,7 +228,7 @@ p.ruin: Nobody comes back for places like this. Nobody important. | Somebody was
 p.odd: I have no opinion on this. ...It's charming. Say nothing. | Someone had time on their hands. Lucky them.
 m.elite: Dressed up for it. How flattering.
 m.champ: A champion. I've buried better.
-m.blood: The moon's the colour of the year I'd rather forget.
+m.blood: The moon's the color of the year I'd rather forget.
 r.place: I've been thinking about {place}. You asked what I thought, and then you listened. Odd habit, that. | {place}. I didn't hate it.
 r.boss: {boss} looked at you and saw an easy mark. So did I, the first time. | We were rather good, against {boss}.
 r.close: You nearly died, that day. I found I minded. Annoying.

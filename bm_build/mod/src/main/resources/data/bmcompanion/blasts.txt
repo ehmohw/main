@@ -61,10 +61,10 @@ bl.boom: Now THAT'S a day's diggin' in one go! | Ye could have used a shovel! I'
 bl.creep: Dug a hole, and never shored it up! AMATEUR! | That's no way to open a seam! | He's left it all ragged at the edges. Look at that. Disgraceful.
 bl.hurt: Where's yer HAT?! Ye never wear a HAT! | Sit on that rock. Not THAT rock. That's gold. | Ye've all yer fingers? Grand. Then ye can still dig.
 @pistachio
-bl.tnt: Sir! It's hissing, and it isn't the kettle! | Oh dear. Oh dear, oh dear. Shall I take your coat, or shall we RUN? | I'd recommend elsewhere, sir! Anywhere elsewhere!
-bl.boom: I shall never get that out of the carpets. | Is that the doorbell? ...No. No, it's all of the doors. | I've come over all of a rattle, sir.
-bl.creep: He didn't even wipe his feet. He hasn't any now. | I'd only just swept there. | I'm afraid your guest has left, sir. In several directions.
-bl.hurt: You're smudged, sir! And that's not all smudge! Sit, sit! | I'll fetch the good bandages! The ones with the lace! | There, there. The room will stop spinning. It did for me. Eventually.
+bl.tnt: {Sir}! It's hissing, and it isn't the kettle! | Oh dear. Oh dear, oh dear. Shall I take your coat, or shall we RUN? | I'd recommend elsewhere, {sir}! Anywhere elsewhere!
+bl.boom: I shall never get that out of the carpets. | Is that the doorbell? ...No. No, it's all of the doors. | I've come over all of a rattle, {sir}.
+bl.creep: He didn't even wipe his feet. He hasn't any now. | I'd only just swept there. | I'm afraid your guest has left, {sir}. In several directions.
+bl.hurt: You're smudged, {sir}! And that's not all smudge! Sit, sit! | I'll fetch the good bandages! The ones with the lace! | There, there. The room will stop spinning. It did for me. Eventually.
 @ashur
 bl.tnt: Ooh, a sparkler! ...That's a BIG sparkler! | I want to hold it! No? Why are we RUNNING? | It's counting down! I can count too! ...I don't like counting!
 bl.boom: AGAIN! AGAIN AGAIN AGAIN! | I could do it bigger. I COULD. | Did you see the bit where it went EVERYWHERE?
@@ -109,7 +109,7 @@ bl.hurt: (he nudges you up toward the air, over and over) | (he won't bite you. 
 bl.tnt: "The fuse was short, and so was this chapter." | "Our hero, it is hoped, was reading ahead." | "And here the narrator took several steps to the rear."
 bl.boom: "BOOM, wrote the narrator, and underlined it." | "Several paragraphs were lost in the blast." | "It was, the critics agreed, a bit much."
 bl.creep: "It had come a long way to make one point." | "Enter a creeper. Exit a creeper. Exit also the scenery." | "A minor character, determined to leave an impression."
-bl.hurt: "The hero got up. PLEASE. The hero got UP." | "They were a little burnt round the edges, as all the best books are." | "The narrator blotted at them, gently, with his own sleeve."
+bl.hurt: "The hero got up. PLEASE. The hero got UP." | "{They} {were} a little burnt round the edges, as all the best books are." | "The narrator blotted at {them}, gently, with his own sleeve."
 @kettle
 bl.tnt: It's whistling! I whistle too! Mine means TEA! What does THAT mean?! | Hot! Hot hot hot! That's TOO hot, and I'm a KETTLE! | Is it a party popper? Is it? It's getting very quick!
 bl.boom: My lid came off! MY LID CAME OFF! | I didn't do it! I was over HERE! | Can we do it again, but QUIETER?

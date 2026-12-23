@@ -292,6 +292,8 @@ host by `Bodies.kin` (a shared tag stem, NPC with NPC), so a new display that is
   `bc.*`) - snowballs, eggs and ice balls thrown at them, cobweb, soul sand, beacons (unlit, lit, and each effect). `hm.back` / `hm.wake` - welcome home (framed ones, and rooms: `Rooms.home`), woken with a click (`Rooms.wake`).
 - Rooms make no ambient particles (3.7h, the owner): `ParticleHushMixin` stops the pack's `particle` lines round a resident; the mod's own moments go through `Life.at`, which lets them by.
 - "X got lost" (3.7h) is only said with Keep up off (`p179/k/gone<i>`); with it on they're brought back and nothing's said.
+- `Pron` (3.7i) - how they speak of YOU: they (default), he or she, chosen on Your Settings. **A line that speaks of the player in the third person says so with slots**: `{they}` `{them}` `{their}` `{they're}` `{are}` `{were}` `{sir}`...
+  (capitals as needed), or `{~for they/for he/for she}`. `Chatter.offer` fills them; anything written elsewhere (a room's notes) must call `Pron.fill`. American spelling throughout.
 - `HeistSize` (3.5w, `body/`) - every size toggle held at companion size in the vault; a new size toggle goes in its `SIZES`.
 - `ChaosBoss` - the Gem of Chaos's fight: every blow is shown before it lands. `#cxfight bm.bm` 1 keeps Stalkers away.
 - **Buttons are the mod's (the owner's rule).** A press goes as the mod's packet to `Ui.press`, which runs the compiled router at once: no
