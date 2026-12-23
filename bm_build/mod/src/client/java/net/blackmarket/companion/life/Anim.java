@@ -66,6 +66,8 @@ public final class Anim {
 		LifeSettings.read();
 		if (!LifeSettings.motion) return rs;
 		boolean lying = s != null && s.lying();
+		// (3.7g: a body that's posed here from the ground up, whatever the pack's at - but for a gesture or a scene, bent below as ever)
+		if (!lying && (s == null || s.g.isEmpty()) && ClientLife.BODIES.get(host) instanceof ClientLife.Body gb && Gait.WHO.contains(gb.key) && !gb.role(d.getId()).isEmpty()) return Gait.wrap(d, host, rs);
 		if (s != null && !lying && (s.flags & 32) != 0) return rs;      // (the pack's own moment: it poses them itself)
 		// (3.4v, the owner: "look what happens to Emma's model after performing an idle animation ... it was so clean prior to
 		//  porting to the mod" / "look what happened when I sat her down" / "it's actually the worst it's ever been now". The pack

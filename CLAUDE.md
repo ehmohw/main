@@ -286,6 +286,8 @@ host by `Bodies.kin` (a shared tag stem, NPC with NPC), so a new display that is
 - `Blasts` (3.7f, `blasts.txt`: `bl.tnt`, `bl.boom`, `bl.creep`, `bl.hurt`) - lit TNT, blasts, creepers. A new main follower needs its lines there.
 - Sleeping (3.7f): client `Anim.settle` undoes the pose a follower had, joint by joint, then lays it down (`BEDSIDE`: which way each lies); `STOWED` roles (weapons) go; a weapon drawn on an arm gets a bare arm (`bare_art.py`).
   Server: `Life.holdSleepers` / `straighten` keep it where, and the way, it lay down. `-Dbmcompanion.sleepafter=100` sends them to bed in 5 seconds, for a look.
+- Client `Gait` (3.7g; KillerWatt only so far, `WHO`) - a body posed every frame: the stride counted by the ground covered, a run, and the pack's own fight poses reached on springs (torso first, arms, then tendrils). Every joint
+  is placed from the torso as it's turned, so it can't come apart. `BM_CJAVA="-Dbmcompanion.gait=true"` logs each frame. Another biped can join by its key, if its arms and head hang from "body".
 - `HeistSize` (3.5w, `body/`) - every size toggle held at companion size in the vault; a new size toggle goes in its `SIZES`.
 - `ChaosBoss` - the Gem of Chaos's fight: every blow is shown before it lands. `#cxfight bm.bm` 1 keeps Stalkers away.
 - **Buttons are the mod's (the owner's rule).** A press goes as the mod's packet to `Ui.press`, which runs the compiled router at once: no
