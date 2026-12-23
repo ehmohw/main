@@ -1,0 +1,37 @@
+# 3.6s: two who share a room. +a b (they're good together) or -a b (they argue) or ~a b (neither), then who: line | who: line
++emma leo | emma: Leo? Leo. Are you asleep? | leo: Yes. | emma: Okay. Night, Leo. | leo: Night, Em.
++emma cecil | emma: Tell me the one with the goat! | cecil: You've HEARD the one with the goat! | emma: Do the VOICE! | cecil: ...Okay, so, there's this GOAT.
++emma celi | celi: You're on my pillow. | emma: It's a better pillow! | celi: I know that it's a better pillow. That's why it's MINE. | emma: We could SHARE it! | celi: ...Move over.
+-emma apo | apo: Who has been READING until this hour? I require nine hours! I am NOT naturally this lovely! | emma: One more chapter! | apo: You said that THREE chapters ago! ...What happens in it?
+-celi cecil | celi: Why's my bed purple? | cecil: It's a GIFT! | celi: Why's it BREATHING?
++leo tul | tul: Ye've a fine way wi' a knot, lad. | leo: You showed me. | tul: Did I? Aye. I must've been good.
++leo dennis | dennis: That bunk's an eighth out. | leo: I'll hold it. You hammer. | dennis: Good lad.
+-leo cecil | leo: Something's smoking. | cecil: It's supposed to! | leo: It's my blanket. | cecil: It's supposed to be NEXT to your blanket!
+-cecil dennis | dennis: Who's put a tower on my shelf? | cecil: It's a very SMALL tower! | dennis: Has it got a permit?
+-cecil demo | demo: You've had the lamp all week. | cecil: I'm OLD! I need it to find my GLASSES! | demo: You don't wear glasses. | cecil: Well, no WONDER!
++cecil pearl | pearl: I'll give ya two buttons for the hat. | cecil: Three, and I'll throw in the bird! | pearl: What bird? | cecil: Exactly! He's VERY good!
+-apo pearl | pearl: I'm sellin' tickets. "See the Serpent Sleep." | apo: You are NOT! ...How many have you sold? | pearl: Nine. | apo: Move the lamp a little to the left.
+-kw emma | kw: You talk in your sleep. | emma: What did I say? | kw: You said my name. You weren't frightened. I sat up half the night over it.
+-kw demo | kw: You've your back to the wall again. | demo: Aye. And I'll keep it there. | kw: I only wondered if you were cold.
++kw sovereign | sovereign: YOU ARE AWAKE. | kw: I'm always awake. | sovereign: SO AM I. SHALL WE BE AWAKE TOGETHER. | kw: ...I'd like that. How absurd.
++omega pistachio | pistachio: I've turned your bed down, sir! | omega: I don't use it, my dear fellow. | pistachio: No, sir. But it's nice to be expected.
++ava pearlq | ava: You've got crumbs in the bed. | pearlq: They're PLUNDERED crumbs! | ava: Shift over, then. And pass me one.
++ava emma | ava: Teeth? | emma: Done! | ava: Really? | emma: ...I'll be right back!
+-chef fishy | fishy: He's LOOKING at me again! | chef: I am looking at the BOWL! It is a good BOWL! | fishy: He's got LEMON!
+-chef dennis | chef: You have FIXED my oven! | dennis: Aye. | chef: It was not BROKEN! It was TEMPERAMENTAL! Like ME!
++ashur kettle | ashur: Let's build a VOLCANO! | kettle: Let's build TWO! | ashur: Let's never go to BED! | kettle: YAY! ...I'm sleepy.
+-ashur kettle | kettle: Your side's too HOT! | ashur: Your side's too FLAT!
++henry nia | henry: (he moves over. One inch.) | nia: (she takes the inch. She takes the other eleven.) | henry: (he sighs. He puts his chin on her head.)
+-henry bender | bender: (sniff? Friend? FRIEND?) | henry: (one paw, on the nose. It isn't hard. It's only a full stop.) | bender: (FRIEND!)
+-capshun neighbor | neighbor: Da da DUM! | capshun: "'Please,' the narrator begged, 'not over the DIALOGUE.'" | neighbor: Da da... dum?
++capshun kettle | kettle: Do I die in the story? | capshun: "He never would, the narrator said at once, and wrote it down, so that it'd be true."
+-gdoodle bloo | gdoodle: (honk! That's a WING in her face!) | bloo: Sorry. That's my small one.
+-gdoodle nia | nia: (jingle? FEATHER!) | gdoodle: (HONK! It's ATTACHED!)
+-glitch dennis | glitch: "1'V3 CL1PP3D THR0UGH TH3 B3D 4G41N!" | dennis: It's a solid BED! I MADE that bed! You can't go through a solid BED!
++glitch vexis | vexis: Are you all right? You've stopped. | glitch: "JUST BUFF3R1NG!" | vexis: Take your time! I'll buffer as well!
++lightbringer sovereign | sovereign: YOU ARE VERY BRIGHT. AT FIVE. IN THE MORNING. | lightbringer: I can turn round, my dear. | sovereign: NO. STAY. I LIKE TO KNOW THAT IT CAME BACK.
++keeper vexis | vexis: Why is there wool on my ankle? | keeper: So that you'll know you're somebody's, dear. | vexis: ...May I keep it on?
++tul bones | tul: Mind the teeth, lad, I've only the one good leg! | bones: (he's tucked the leg in for him, very gently, and kissed it goodnight. It's a bit chewed.)
++gem kettle | gem: :D (it's drawn on him) | kettle: I'm a PICTURE! I'm a picture of ME!
+~dennis pistachio | pistachio: Would you mind if I dusted your hammer? | dennis: I'd mind if you didn't put it back. | pistachio: I'd NEVER! | dennis: ...Go on, then. It's never been dusted. It might like it.
+~neighbor ava | neighbor: Mind if I hum? | ava: I'd mind if you stopped, love.

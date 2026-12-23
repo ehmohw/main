@@ -107,6 +107,7 @@ public final class Rooms {
 		final List<ItemFrame> empty = new ArrayList<>();
 	}
 	static final class Live {
+		Crew.Info info() { return Rooms.info(r.key); }
 		String id; Room r; Home h; TamableAnimal host; ArmorStand anchor; Scan scan;
 		int scanAt = -1000, retry, nextAct, nextStock, nextHint, nextDread, nextChat, lastIn = -100000, outside, changed, seenScore = -1, miss, taskUntil;
 		String task = ""; BlockPos at; Cushion cushion;
@@ -120,6 +121,7 @@ public final class Rooms {
 
 	public static void init() {
 		Present.watch(ANCHOR, PET);
+		Bunks.init();
 		String who = null;
 		for (String l : Words.lines("belongings.txt")) {
 			if (l.startsWith("@")) { who = l.substring(1).trim(); THINGS.put(who, new ArrayList<>()); continue; }
@@ -152,7 +154,7 @@ public final class Rooms {
 
 	static void load(MinecraftServer s) {
 		file = s.getWorldPath(LevelResource.ROOT).resolve("data").resolve("bmcompanion_rooms.json");
-		data = new Data(); LIVE.clear(); TALK.clear(); BY.clear(); STRAY.clear(); TOLD.clear(); hushUntil = -1; dirty = false;
+		data = new Data(); LIVE.clear(); TALK.clear(); BY.clear(); Bunks.clear(); STRAY.clear(); TOLD.clear(); hushUntil = -1; dirty = false;
 		try { if (Files.exists(file)) { Data d = GSON.fromJson(Files.readString(file), Data.class); if (d != null && d.rooms != null && d.homes != null) data = d; } }
 		catch (Exception e) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: followers' rooms didn't load: {}", e.toString()); }
 	}
@@ -521,6 +523,7 @@ public final class Rooms {
 		if (trance) return;
 		if (dread && st != null) { night(lv, l, st, own != null ? own : near); return; }
 		if (own != null) welcome(l, st, own);
+		if (st != null && Life.free(st) && Bunks.tick(lv, l, st, own != null ? own : near, LIVE.values())) return;
 		belongings(lv, l, st, near);
 		if (st == null) { if (Life.now >= l.nextAct && f.getNavigation().isDone()) { l.nextAct = Life.now + 100 + rnd(160); wander(l, null); } tether(l, null); return; }
 		if (doing(lv, l, st, near, close)) return;
@@ -620,7 +623,7 @@ public final class Rooms {
 		List<String> want = new ArrayList<>();
 		if (!l.scan.closed) want.add("r.open");
 		if (!l.scan.bed) want.add("r.bed");
-		if (!l.scan.light) want.add("r.light");
+		if (!l.scan.light && !Bunks.dim(key)) want.add("r.light");
 		if (l.scan.favs < 6 || l.scan.comforts.size() < 6) want.add("r.fav");
 		if (l.scan.decor < 9) want.add("r.decor");
 		if (l.scan.empty.isEmpty() && l.scan.frames < 4 && own(l, 's')) want.add("r.frame");
@@ -693,7 +696,7 @@ public final class Rooms {
 	/** a name put into a line, with a capital where a sentence starts, and all in capitals for one who talks in them */
 	private static final Pattern ARTICLE = Pattern.compile("^(a|an|some|the) "), NONE = Pattern.compile("(?i)\\b(a|an|the|that|this|your|my|its|no|one|good|proper|unusual|whole) $");
 	/** one that's there already: "a lectern" -> "the lectern" (a painting's name stays as it is) */
-	private static String the(String t) { return t == null ? null : t.replaceFirst("^(a|an|some) ", "the "); }
+	static String the(String t) { return t == null ? null : t.replaceFirst("^(a|an|some) ", "the "); }
 
 	static String with(String line, String slot, String t) {
 		if (line == null) return null;

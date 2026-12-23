@@ -1,0 +1,258 @@
+# 3.6s: SHARING A ROOM, AND THE LIGHT IN IT. (life/Bunks, through life/Dangers.) b.good / b.bad ({other}, whom it shares with) b.claim ({thing} is its own) b.cramped b.company (it'd never want to bunk alone; or it would)
+# l.like / l.not: the light's how it likes it, or it isn't (who likes it dim: Bunks.DIM)
+@emma
+b.good: {other} and I have a whispering system! It's whispering! | We stayed up till MIDNIGHT, {other} and me! It was nearly midnight! It was nine!
+b.bad: {other} folded my BOOKMARK! It isn't a page! It's the thing that ISN'T a page! | I'm not speaking to {other}. {other}! I'm not SPEAKING to you! Did you HEAR?
+b.claim: I'm having {thing}! I said it first! I said it in my HEAD, first! | {thing}'s mine, but anybody can borrow it! With a FORM!
+b.cramped: I turned over, and I was in somebody else's DREAM! | It's cosy! It's VERY cosy! Whose elbow is this?
+b.company: I'd never want a room all by myself. Who'd I say goodnight to? | It's nice, hearing somebody else be asleep.
+l.like: It's just the right brightness for reading in here! I tested it on six books! | Look at the sun coming in! It's come to see ME!
+l.not: It's a bit gloomy, isn't it? I read a whole page of my own SLEEVE! | Could it be a bit brighter? I like seeing what I'm about to trip over!
+@celi
+b.good: {other}'s all right. Doesn't snore. Doesn't ask me how I FEEL. | If I've got to have a roommate, I'm glad that it's {other}. Repeat that, and you're dead.
+b.bad: {other} moved my spear. My SPEAR. | There's a line down the middle of this room, {other}. You're standing on it.
+b.claim: {thing}? Mine. We're not discussing it. | I licked {thing}. That's how it works.
+b.cramped: I can't throw ANYTHING in here without hitting a person. | There isn't room in here to be annoyed properly.
+b.company: I'd say that I'd rather be alone. I tried it, once. It was really quiet. | Somebody breathing over there's not the worst.
+l.like: Moonlight. Good. That's all a room needs. | Dim's better. Nobody can see if I'm smiling.
+l.not: Who turned the sun on? Kill it. | It's bright in here. I look FRIENDLY.
+@leo
+b.good: {other} takes the late watch. Good. | We get on, {other} and me.
+b.bad: {other}'s boots. In the middle. Again. | We've talked about it, {other}. Twice.
+b.claim: {thing}'s mine. I'll share. | I'd like to keep {thing}. By my bunk.
+b.cramped: It's tight. I've had tighter. | No room to swing anything.
+b.company: I sleep better with somebody there. | Alone's all right. This is better.
+l.like: Good light. I can see the door. | One lamp's enough.
+l.not: Too many shadows. | I can't see who's coming.
+@cecil
+b.good: {other}'s a GREAT roommate! They've only called the fire brigade ONCE! | {other} and me? Two old socks in a drawer! And ONE of them's magic!
+b.bad: {other} THREW OUT my mold! That was a CULTURE! It had OPERA! | I turned {other}'s pillow into a toad, and SUDDENLY I'm the bad guy!
+b.claim: Dibs on {thing}! It's a legal term! It's from the Latin! | {thing}'s mine! It told me so! We're very close!
+b.cramped: I sneezed, and it hit EVERYBODY! | I've lived in a TEAPOT with more legroom!
+b.company: Four hundred years on my own, kid. I'll take the snoring. | You know what's better than peace and quiet? NOT THAT!
+l.like: Candles, corners, a bit of glow! THAT'S wizard lighting! | It's just dark enough to look like I know what I'm doing!
+l.not: It's so BRIGHT! You can see all the DUST! Some of that dust's my FRIEND! | How'm I supposed to loom in THIS?
+@kw
+b.good: {other} sleeps with their back to me. You've no idea what that means, to something like me. | I've grown used to {other}. I listen for the footsteps. I used to listen for other reasons.
+b.bad: {other} hums. I know forty ways to make a person stop humming. I've gone and stood outside. | You leave your things about, {other}. Your socks. Your secrets.
+b.claim: {thing} is mine. I've said so quite softly. I shan't need to say it again. | I'd like it understood about {thing}. Good. I can see that it's understood.
+b.cramped: So many hearts, in so small a room. It's like trying to sleep in an orchestra. | You're all very close to me. You might at least be a little afraid.
+b.company: I was shut up alone in the dark for a very long time. I don't mind the snoring. | Leave the door ajar. I like to know that somebody's there. I shan't say why.
+l.like: How restful. One can hardly see what one is. | A little dark's a courtesy. It lets people keep their faces to themselves.
+l.not: It's terribly bright. I feel overheard. | All of these lamps. Is somebody afraid of something? ...Ah. Well. I'm flattered.
+@demo
+b.good: {other}'s good company. Puts the bread back where they found it. | We've split it all down the middle, {other} and me. Nobody had to be told.
+b.bad: {other}'s had the good blanket nine nights. NINE. I've a ledger. | You don't own the window, {other}! NOBODY owns the window!
+b.claim: {thing}'s everybody's. I'm just the one that's looking after it. On my side. | I'll have {thing}. I've gone without long enough.
+b.cramped: I've slept nine to a room. The trick's to all turn over at once. | There's folk with halls, and here's us, sharing an elbow.
+b.company: A house with one in it's only a roof. | I had a cell to myself, once, inside my own head. I'd sooner this.
+l.like: That's a good honest light. You can see who you're talking to. | A lit window's the best thing a street can have.
+l.not: Too dark. That's how you keep people from reading. | I've spent long enough in the dark. Somebody light something.
+@apo
+b.good: {other} admires me in the mornings. It's a small service. It's everything. | {other} and I are most compatible! I talk, and there we are!
+b.bad: {other} has SAT on my TAIL! And didn't NOTICE! | I cannot be expected to coil under these conditions! {other} has a SHELF there!
+b.claim: {thing} is naturally mine. Look at us together. It would be cruel to separate us. | I've draped myself upon {thing}. I believe that's binding.
+b.cramped: I am folded in SEVEN! I am a NAPKIN! | One of my ends has not seen the other since Tuesday!
+b.company: Sleep ALONE? With nobody to see how beautifully I do it? | I'd be wasted on an empty room. So would anybody. But chiefly I.
+l.like: Ah, LIGHT! I was becoming a rumor. | Look how I gleam! I'd leave the lamps on all night! I'd leave them on ALL DAY!
+l.not: It is DIM in here! I'm half WASTED! | Were it any darker, I should be merely handsome.
+@pearl
+b.good: {other}'s a dream tenant! Pays on time! Pays in COMPANY! | Me and {other}, we got an understandin'! I snore, and it's understood!
+b.bad: {other} put a coat on my display! That's a STOREFRONT, pal! | I drew a property line! {other} WALKED on it! That's trespassin', in SOCKS!
+b.claim: {thing}? Mine. I got paperwork. I'm writin' the paperwork. | I'm callin' {thing}! It's called "callin' it"! It's how BUSINESS works!
+b.cramped: We're at capacity! I'm standin' in my own INVENTORY! | I got more room in my BRIEFCASE! I checked! I was IN it!
+b.company: Forty years, it was me an' the cart. The cart ain't much of a talker. | A fella gets used to sayin' g'night to his hat. This is better.
+l.like: Bright! Bright's good! The customer can see the GOODS! | Now THAT'S window lightin'!
+l.not: Who died? Turn a lamp on! | I sold a guy a chair in light like this. It was a COW.
+@gem
+b.good: \o/ {other}! (it's drawn the both of them under one blanket) | :) ... :) (it's left a tiny goodnight drawing on {other}'s pillow)
+b.bad: >:( (it's drawn a line down the middle. It's drawn {other} on the wrong side of it.) | :( ... (somebody's sat on its crayons. It's drawn who. It's {other}.)
+b.claim: <3 ! (it's drawn its face on {thing}, very small, in the corner) | :D ... (it hugs {thing}. It draws a hug round the hug.)
+b.cramped: [:|] (it's drawn itself in a very small box) | @_@ (somebody's foot's in its paints)
+b.company: :) :) :) (it draws lots of little beds, all in a row) | (it's drawn a room with one bed in it. It's coloured it blue. It's turned the page.)
+l.like: *-* ! (every colour's awake!) | \o/ (it's making rainbows on the ceiling, out of the lamp)
+l.not: :( ? (it can't tell the green from the blue) | . _ . (it's drawn a sun, and stuck it on the window)
+@bender
+b.good: ({other}'s bed is his bed! His bed is ALSO his bed!) | (he and {other} have fallen asleep in a heap. Nobody knows whose leg that is.)
+b.bad: ({other} said "get off". He's got off. He's got back on.) | (he's looking at {other}, and he's looking at the last biscuit, and there's a very low sort of hum)
+b.claim: ({thing}. He's put his chin on it. That's the law.) | (he's buried {thing} under the rug. It's a very big lump. He's sitting beside it, whistling.)
+b.cramped: (he turned round three times to lie down, and he took everybody WITH him) | (there's no room on the bed. There's him, on the bed. That's why.)
+b.company: (alone? He looks behind him. He doesn't know that word.) | (he can only sleep if he's touching somebody. A toe'll do.)
+l.like: (there's a patch of sun on the floor. There's a dog on the patch of sun.) | (it's bright! He can see the DOOR! And the BOWL! And YOU!)
+l.not: (he's barked at the coat stand again) | (it's dark, so he's sitting on your foot, so that he knows where you are)
+@capshun
+b.good: "{other} finished his sentence, and he found that he didn't mind." | "It was a comfortable sort of quiet, the sort that takes two."
+b.bad: "'You're narrating again,' said {other}. 'Am I?' said the narrator, narrating." | "{other} had moved the bookmark. It was, he noted, the first act of WAR."
+b.claim: "And {thing}, as was made clear quite early on, belonged to the narrator." | "He laid one hand upon {thing}, in the manner of an author signing his name."
+b.cramped: "There were too many characters in the scene, and not nearly enough floor." | "He tried to step back, dramatically. He stepped on somebody."
+b.company: "A narrator, alone in a room, is only a man talking to himself." | "He'd always written better with somebody else's breathing in the margin."
+l.like: "The lamplight fell across the page, as if it had been told to." | "It was the perfect gloom: enough to read by, and just enough to be read TO in."
+l.not: "The light was all wrong. It gave away the ending." | "Atmosphere, he thought sadly, was so hard to keep in."
+@sovereign
+b.good: {other} FELL ASLEEP FIRST. NEAR ME. I DID NOT MOVE ALL NIGHT. | I HAVE A ROOMMATE. IT IS {other}. I SAY IT TO MYSELF. ROOMMATE.
+b.bad: {other} TOOK MY SIDE. I USED TO TAKE CONTINENTS. I SEE HOW IT FELT. | WE DISAGREED, {other} AND I. I WENT AND HELD A CUSHION UNTIL I WAS BETTER.
+b.claim: I WOULD LIKE {thing} TO BE MINE. IF THAT IS A THING THAT CAN JUST BE SAID. | {thing}. MINE. SORRY. OURS. ...MINE?
+b.cramped: I AM TAKING UP TOO MUCH. I HAVE TRIED TO BE NARROWER. | MY SHOULDERS ARE IN TWO PEOPLE'S BEDS.
+b.company: I WAS ALONE FOR AN AGE. IT WAS NOT THE REWARD THAT I THOUGHT. | THE SNORING MEANS THAT THEY ARE ALL RIGHT. I LISTEN TO ALL OF IT.
+l.like: LEAVE THEM LIT. ALL OF THEM. I LIKE TO SEE THAT EVERYBODY IS STILL HERE. | IT IS BRIGHT. I HAVE A SHADOW. IT IS ONLY A SHADOW NOW.
+l.not: IT IS TOO DARK. IT IS LIKE BEING LOOKED FOR. | I KNOW THIS KIND OF DARK. I MADE IT. PLEASE. A LAMP.
+@keeper
+b.good: {other}'s thread and mine have got into a proper plait. | We don't say much, {other} and I. We hold each other's wool.
+b.bad: There's a knot between me and {other}. A small one. I'll have it out by supper. | {other} used my good scissors on PAPER. I felt it in my TEETH.
+b.claim: I've tied a bit of red to {thing}. So that it knows whose it is. | {thing}'s been leaning towards me all week, dear.
+b.cramped: I can't cast on without knitting somebody in. | Everyone's threads are in a heap. It's a lovely heap.
+b.company: One thread on its own's just a bit of string, dear. | I'd be no use in a room by myself. Who'd I be keeping?
+l.like: That's a good soft light for close work. | Lamp here, basket there. Everything's where my hands think it is.
+l.not: I can't tell the red from the brown, dear, in this. I've made a very odd sock. | It's hard on old eyes. Is there another candle?
+@tul
+b.good: {other}'s a grand bunkmate! Never once complained o' the puddle! | We'd have made a fine crew, {other} an' me! One good leg each! I'm roundin' up!
+b.bad: {other} MOPPED me! In me SLEEP! | That's MY hammock, {other}! It's a BED! It's a hammock in SPIRIT!
+b.claim: I'm claimin' {thing}, in the name o' the sea! | {thing}'s salvage! An' I'm the one that salvaged it! It was on a shelf!
+b.cramped: We're packed in like salt cod! An' I SMELL like it! | There's a leg in me face! Is it mine? Check it for wood!
+b.company: I had the whole sea bed to meself. Never slept a wink. | Below decks, ye could hear forty men snorin'. I'd give me other leg to hear it again.
+l.like: Nice an' murky! Just like home, only drier! | One lantern, swingin'. That's all a sailor wants.
+l.not: Too bright! I'll dry OUT! | It's like bein' at the top o' the mast in here! Draw the curtain!
+@omega
+b.good: {other} says good night to the empty chair. I'm never in that one. I haven't the heart to say. | It's pleasant to haunt somebody who likes it.
+b.bad: {other} walked through me without so much as a "pardon". | I've asked {other} to leave the window open. They say that there's a draught. I AM the draught.
+b.claim: I should like {thing} to be mine. I've so little that would notice. | I have been standing beside {thing} for some days. I believe that we've come to an arrangement.
+b.cramped: I'm in the wardrobe. Not because I'm hiding. There was a space. | I take up no room at all, and still, somehow, I'm in the way.
+b.company: You can't imagine how loud an empty palace is. | I had a whole palace of rooms, and slept badly in every one. Here there's one, and somebody's in it.
+l.like: This is a kind dimness. One can hardly tell which of us is dead. | Leave the one candle. I like the way that it leans, when I pass.
+l.not: In a bright room, I'm not there at all. | Might we draw the curtain, a little? I'm fading, and it's only noon.
+@fishy
+b.good: {other} and I take turns at being fascinating! It's nearly {other}'s turn! | One has never had a roommate who changed one's WATER! What a TREASURE!
+b.bad: {other} has put a HAT on my bowl! I thought that it was NIGHT! I slept till THURSDAY! | {other} SNORES! The surface goes all RIPPLY!
+b.claim: {thing} is entered in the Cabinet! Under "M", for MINE! | I've put a very small label upon {thing}! It says "Fishy's"! It ran!
+b.cramped: I've been JOGGLED! I've been joggled ALL DAY! | It's as if we were ALL in the bowl!
+b.company: A bowl's a solitary sort of address. I do so like a neighbor. | Whom would I tell my dreams to? They're all about water! They're MARVELOUS!
+l.like: What light! I'm throwing ORANGE on the CEILING! | One sparkles! One simply can't HELP it!
+l.not: It's like the bottom of the pond in here! And I KNEW someone who lived at the bottom of the pond! | Do light a lamp! I've been making conversation with a mop!
+@dennis
+b.good: {other}'s no bother. Hands you the right spanner. | We built that shelf together, me and {other}. It's not coming down. Neither are we.
+b.bad: {other} said "it's only a small gap". There's no such THING as a small gap! | Somebody's used my level as a rolling pin. {other}. SOMEBODY.
+b.claim: That's my {thing}. I've put a bolt through it. | I've signed {thing}. Underneath. You'll have to lift it.
+b.cramped: You couldn't swing a hammer in here. I've tried. Sorry about your lamp. | Room for two, this. There's a formula.
+b.company: Down a shaft, you never go alone. I've kept to that. | It's daft, but I like a snore. It means that the roof's still up.
+l.like: Bit of lamplight, bit of shadow. That's just like a good seam. | You don't want it too bright. You start seeing what you've not finished.
+l.not: It's like being stood in a window. | Too much light, that. You'll fade the bricks.
+@pistachio
+b.good: {other} says "good morning" to me! To ME! Every DAY! | I've got a bed next to {other}'s, and I turn them both down! It takes me ALL evening!
+b.bad: I don't like to say, but {other} puts the lid back on CROOKED. | I'm not cross with {other}, sir. I'm just dusting quite HARD.
+b.claim: I did rather hope that {thing} might be mine. I've been dusting it as if it was. | I've put a doily under {thing}. That's as near as I can get to saying it.
+b.cramped: I keep on going through people, sir. I do apologize every time. | There isn't a corner left to be in the corner of!
+b.company: Oh, I couldn't have a room all to myself. I'd frighten the life out of me. | It's ever so nice, having somebody to tiptoe past.
+l.like: It's lovely and bright, sir! There's nowhere for anything to be behind! | Every lamp's lit! I've been round them twice!
+l.not: It's a bit dark, isn't it, sir? You don't suppose that it's haunted? By somebody ELSE? | I don't like to go near that corner. I've SEEN what comes out of corners. It was me, but STILL.
+@ashur
+b.good: ME AND {other} MADE A FORT OUT OF ALL THE BLANKETS! ALL OF THEM! | {other} let me have the TOP HALF of the bed! It's the BEST half!
+b.bad: {other} says I KICK! I DON'T kick! I'm FIGHTING! In my SLEEP! | {other} won't let me have a fire on my SIDE! It's MY side!
+b.claim: {thing}'s MINE! I bagsied it! I bagsied it YESTERDAY! | Nobody touch {thing}! It's got my germs on now!
+b.cramped: I can't do a CARTWHEEL! | There's too many PEOPLE! I'm a PEOPLE! Everyone ELSE get out!
+b.company: I don't want my own room! What if something comes, and I'm the ONLY one there?! | It's like a sleepover, but it's EVERY night, and NOBODY goes home!
+l.like: It's all bright and hot-looking! It's like being INSIDE a fire! | I can see EVERYTHING! I can see the TOP of the wardrobe! What's UP there?!
+l.not: It's too dark! I don't LIKE it! I'm not SCARED! I just don't LIKE it! Hold my HAND! | I'm going to light my finger. I'm not SUPPOSED to, but I'm going to.
+@chef
+b.good: {other} washes UP! I have made a SPEECH about it! | We eat, we sleep, we eat! {other} and I are a RECIPE!
+b.bad: {other} put KETCHUP on it! In my ROOM! I had to go and stand in the GARDEN! | Who has eaten the CORNER of this? {other}! I see the CRUMBS! You are WEARING them!
+b.claim: {thing} is MINE! I have put a LID on it! | NOBODY touches {thing}! I am letting it REST!
+b.cramped: It is too many CHEFS! There is ONE chef! It is STILL too many! | We are SARDINES! And not the GOOD ones!
+b.company: To cook for ONE? BAH! That is not a meal, that is a SYMPTOM! | I shout better when somebody is LISTENING!
+l.like: THIS is light! I can see if you have washed your HANDS! | Bright, like a good KITCHEN! Nothing can hide! Not even the MOLD!
+l.not: So dark! Is this SOUP, or a HAT? | I cannot work by CANDLE! That is for RESTAURANTS!
+@neighbor
+b.good: {other} and I harmonize! On the SNORES! | Best roommate I ever had, {other}! We're a duet with a kettle!
+b.bad: {other} asked me to "keep it down". Keep WHAT down? The JOY? | {other} claps on the ONE, neighbor. On the ONE. I've got to LIVE with that.
+b.claim: {thing}'s part of the act! It's with ME! | I wrote a song about {thing}, so it's mine! That's how songs work!
+b.cramped: There's no room for the trombone! There's hardly any room for the TROM! | It's standing room only, folks!
+b.company: One's a solo. I've done solos. I'd rather have a band. | Best sound in the world: somebody else's door.
+l.like: Lights up! We're ON! | It's as bright as a brass band in here!
+l.not: It's a little low, for a stage! | Can I get a spotlight? Or a window? I'll take a window!
+@ava
+b.good: {other}'s no trouble. We have our tea, and we put the world to bed. | It's lovely to have {other} here. I lay two cups out without thinking.
+b.bad: {other} and I have had words. They were very quiet ones. Those are the worst. | I'm not cross with {other}. I've just tidied AT them.
+b.claim: I've got a bit attached to {thing}, if nobody minds. | {thing} can be mine, can't it? I never call dibs. I'm calling it now.
+b.cramped: We're a bit on top of each other. I've been in worse heaps. | If everybody breathes in, I can get to the kettle.
+b.company: I couldn't sleep in a room by myself. I'd keep getting up to check on nobody. | A house wants to be a bit too full.
+l.like: Look at the light in here. It's like four o'clock all day. | I do like to be able to see everybody's faces.
+l.not: It's gloomy, love. You'll ruin your eyes. I'll ruin mine, looking at you. | Let's have the curtain open. There. Oh, it's nighttime. Well. Another lamp.
+@pearlq
+b.good: {other} covers for me when the Council writes! "She's DEAD," they say! What a FRIEND! | Best shipmate I ever bunked with, {other}! Never once called me "Majesty"!
+b.bad: {other} FOLDED my charts! I'll never find the COAST! It's got a crease through it! | You're on my side of the ship, {other}! It's ALL my side!
+b.claim: I hereby seize {thing}! There! It's seized! | {thing}'s mine by right of conquest! I conquered it with my COAT!
+b.cramped: I've been in BRIGS with more elbow room! They were nicer about it, as well! | Somebody's snoring in my EAR! It's in a different KEY to mine!
+b.company: A royal bedchamber's forty feet across, and there's nobody in it to throw a pillow at. | Never bunk alone! Who'd hold the ladder?
+l.like: Lamps low, curtains drawn, and nobody knows we're in! PERFECT! | It's got a nice smuggler's gloom to it!
+l.not: Douse some of those lights! We'll be SEEN! | It's as bright as a coronation! I'm coming out in a RASH!
+@bloo
+b.good: {other} sleeps on my arm. It's gone numb. I'm not moving it. | {other}'s good. {other}'s warm. Hrn.
+b.bad: {other} pulled my ear. It was an accident. That's three accidents. | I'm not grumpy with {other}. I'm hibernating AT them.
+b.claim: That's mine. {thing}. I'll growl if I have to. I'd rather not. | I've put {thing} in my bit. The soft bit.
+b.cramped: Sorry. That's my tail. That's my tail as well. | I'm most of the room. I know.
+b.company: Don't like a den with one in it. It stays cold. | Everybody in. That's how you do winter.
+l.like: Nice and dark. Like under snow. | Dim's good. You can hear better.
+l.not: Bright. My eyes are for snow at night. | I've put my wing over my face. It's all right.
+@bones
+b.good: (he sleeps in a circle, with {other} in the middle) | (he and {other} have got a wave. It's one bubble, and a wiggle.)
+b.bad: ({other} said his breath smelled of fish. He's gone behind the curtain. He's a SHARK.) | (he's turned his back on {other}. It takes him nearly a minute. It's a long back.)
+b.claim: (he's got {thing} in his mouth. He's only HOLDING it. It's held.) | (there's a tiny tooth mark on {thing}. That's his signature.)
+b.cramped: (his nose is at the window, and his tail's in the hall) | (he tried to turn round. He's now wearing the lamp.)
+b.company: (sharks are supposed to be on their own. He's never seen why.) | (he counts everybody, before he shuts his eyes)
+l.like: (blue and dim, with one light a long way up. That's just how the sea does it.) | (he drifts about in the half-dark, humming)
+l.not: (he squints. It's all top, this room. It's got no DEEP in it.) | (he's hung his bit of weed over the lamp)
+@kettle
+b.good: Me and {other} have got a SECRET HANDSHAKE! It's a handshake! That's the secret! | {other} let me sleep in their POCKET!
+b.bad: {other} used me as a COASTER! | {other} said I rustle! I DON'T rustle! ...Okay, I'll rustle QUIETER!
+b.claim: {thing}'s MY toy! I'll share it! After FOREVER! | I put a sticker on {thing}! That means it's MINE and it's PRETTY!
+b.cramped: Somebody sat on me! I'm a PLEAT! | I don't mind it being squashed! I'm ALREADY flat!
+b.company: I don't want my OWN room! I want EVERYBODY'S room! | If I wake up, and it's dark, I go "psst", and somebody says "go to sleep, Kettle"! It's the BEST!
+l.like: It's so bright that I can see THROUGH me! | Yay, sunny! It's like being a WINDOW!
+l.not: It's dark! Is it bedtime? It's NOT, is it? Say it's NOT! | I can't see my OTHER side!
+@henry
+b.good: (he's permitted {other} to be in the room for eleven days. There's talk of a twelfth.) | (he's sleeping on {other}'s clean washing. There's no higher compliment.)
+b.bad: ({other} moved him. MOVED him. With HANDS.) | (he's sitting on {other}'s chair, looking at {other}, and slowly, slowly, putting out the claws)
+b.claim: ({thing}. He's shed on it. The matter's closed.) | (he's asleep on {thing}, and he can hear you thinking about it)
+b.cramped: (there are three of you in here. He'd counted on none.) | (somebody trod near his tail. NEAR it.)
+b.company: (he'd prefer to be alone. He'd prefer it in the same room as you.) | (he came in, at three in the morning, and lay down on the warmest person. It doesn't mean anything.)
+l.like: (one lamp. One cushion. Everything else can be a rumor.) | (his eyes are two enormous circles. He looks almost kind.)
+l.not: (it's far too bright. His pupils are two very thin complaints.) | (he's gone under the bed until somebody sees sense about the lamps)
+@nia
+b.good: (she's in {other}'s sleeve! She LIVES there! She's moved IN!) | (she's washed {other}. All of {other}. It took till lunch.)
+b.bad: (swipe! {other} looked at her tail! SHE'S the one that chases it!) | (she's knocked {other}'s cup off. She's looking at {other}. There's another cup.)
+b.claim: ({thing}! Hers! She's rolled on it, and she's rolled on it BACKWARDS!) | (she's put her mouse on {thing}. That's a flag.)
+b.cramped: (she's on the curtain rail. It's the only bit without FEET on it.) | (jingle! Squash! Jingle! She LIKES a pile! She's on top of it!)
+b.company: (mew? She goes from bed to bed, till she finds the one that's breathing) | (alone's BORING. There's nobody's toes!)
+l.like: (there's a sunbeam! With BITS in it! She's going to get them ALL!) | (it's so bright! She's got a SHADOW! It's COPYING her!)
+l.not: (she's all eyes. She's nothing BUT eyes. Jingle.) | (she can't find the string! It's dark, and the string's out there, on its OWN!)
+@lightbringer
+b.good: {other} asked me to stay up a little later. Nobody ever has. They always want me to go down. | I wake {other} gently. I do one eyelid, and then I do the other.
+b.bad: {other} has put up a second curtain. I try not to take it personally. | {other} says that I'm "a bit much, before breakfast". I AM breakfast.
+b.claim: I shine on {thing} longer than on anything else. I suppose that makes it mine. | {thing} turns towards me. I'm sure of it.
+b.cramped: There isn't room to rise! I've come up through somebody's hat! | It's warm in here, isn't it? That's me. I'm sorry. That's me.
+b.company: There's only one of me, in the whole of the sky. You've no idea how nice this is. | I should hate to set in an empty room.
+l.like: Oh, this is lovely! I hardly need to do a thing! | Every corner lit! It's like a room full of cousins!
+l.not: Who's shut me out? I was only knocking. | There are shadows in here that don't even belong to anybody. I'll have a word.
+@glitch
+b.good: "R00MM4T3 C0MP4T1B1L1TY W1TH {other}: 99%! TH3 L4ST 1% 1S B1SCU1TS!" | "C0-0P M0D3! {other} 4ND M3! N0 FR13NDLY F1R3!"
+b.bad: "{other} K1CK3D M3 FR0M TH3 S3RV3R! 4ND TH3 B3D!" | "M3RG3 C0NFL1CT: M3, {other}, 0N3 P1LL0W."
+b.claim: "{thing}: 0WN3R = M3. R34D-0NLY!" | "1'V3 L0CK3D {thing} W1TH 4 P4SSW0RD! 1'V3 F0RG0TT3N TH3 P4SSW0RD!"
+b.cramped: "S3RV3R FULL! 3V3N TH3 FL00R'S F1L3D UP!" | "C0LL1S10N D3T3CT3D! C0LL1S10N D3T3CT3D! S0RRY! S0RRY!"
+b.company: "S1NGL3-PL4Y3R'S 0K. MULT1PL4Y3R'S B3TT3R." | "1F 1 CR4SH 4T N1GHT, 1 W4NT S0M30N3 TH3R3 T0 PR3SS TH3 BUTT0N."
+l.like: "D4RK M0D3: 0N! 4HHH." | "L0W L1GHT, H1GH FPS!"
+l.not: "L1GHT M0D3?! MY 3Y3S! MY 3Y3S 4R3 0N3 P1X3L 34CH!" | "BR1GHTN3SS: 100%. C0MF0RT: 4%."
+@gdoodle
+b.good: ({other} may use the lesser cushion. It's a tremendous step.) | (she's groomed {other}. Without being asked. It's not to get about.)
+b.bad: (HONK! {other} BREATHED on the good side!) | (she's told {other}, in one look, that there's a perfectly nice shed)
+b.claim: ({thing} has been annexed. There'll be a small ceremony.) | (she's sitting beside {thing}, with one wing round it, the way that one does with property)
+b.cramped: (she can't extend a WING! She can hardly extend an OPINION!) | (somebody's knee is in the presence. Honk.)
+b.company: (what's the use of an entrance, with nobody there to look up?) | (she'd have a room of her own. She'd be so magnificent in it that she'd cry.)
+l.like: (AH. Now it's bouncing off her properly. Nobody's to touch those lamps.) | (she's turning, slowly, so that the whole room gets a go)
+l.not: (she's GOLD, and it's DARK, and somebody's going to PAY) | (honk? Is anybody there? Is anybody LOOKING?)
+@vexis
+b.good: I have a roommate! {other}! I've never had anybody not ordered to be near me! | {other} and I disagree about the window! We've agreed to! It's going so WELL!
+b.bad: {other} says that I "hover". I was STANDING. I stand very near to people. I'm told that's hovering. | {other} and I had an argument! I LOST it! I've never been allowed to lose one!
+b.claim: {thing} is mine. I said it out loud, and nothing terrible happened! | I'd like {thing} to be on my side. I've a SIDE!
+b.cramped: On the ship, we were stacked. This is better. People say sorry. | Personal space: eleven inches. I'm FOND of my eleven inches.
+b.company: I had a whole fleet in my head, and I was so lonely. Here there's one of you, and I'm not. | I like to hear somebody else in the room, NOT saying what I'm thinking.
+l.like: There's sun on the floor! Nobody scheduled it! | It's bright. I can see that everybody's different. I like to check.
+l.not: The ship was always dark. I'd like it not to be the ship. | Could we have a lamp? A yellow one? I've strong feelings about yellow.
