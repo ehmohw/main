@@ -157,7 +157,7 @@ final class Reactions {
 		t.lookId = c.getId(); t.lookUntil = Life.now + 40;
 		Life.face(t.f, t.r, "surprised", 50);
 		if (!Life.busy(t)) Life.gesture(t.f, "flinch", 16, c.getId());
-		Life.sayText(t, switch (t.r.key) {
+		String warn = switch (t.r.key) {
 			case "emma" -> "CREEPER! Watch out — jump back!!";
 			case "leo" -> "Creeper! Shield up — move!";
 			case "celi" -> "WHOA, CREEPER!! Move, move, MOVE!";
@@ -171,7 +171,11 @@ final class Reactions {
 			case "gdoodle" -> "(SHRIEKING GOLDEN HONK at the hissing Creeper!)";
 			case "kw" -> "(violent warning crackle of static!)";
 			default -> t.r.animal() ? "(alerts you urgently to the hissing Creeper!)" : "Watch out — Creeper's about to blow!!";
-		}, Chatter.Kind.URGENT);
+		};
+		// (3.7f: not the same shout every time)
+		List<String> shouts = new java.util.ArrayList<>(List.of(warn));
+		if (Dangers.LINES.get(t.r.key) instanceof java.util.Map<String, List<String>> own && own.get("f.creeper") instanceof List<String> more) shouts.addAll(more);
+		Life.sayText(t, Heard.pick(t.r.key, shouts), Chatter.Kind.URGENT);
 		Life.at(p, "playsound minecraft:block.note_block.pling player @a[distance=..12] ~ ~ ~ 0.9 1.85");
 	}
 

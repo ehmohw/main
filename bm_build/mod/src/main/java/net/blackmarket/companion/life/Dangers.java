@@ -25,14 +25,14 @@ import java.util.concurrent.ThreadLocalRandom;
 final class Dangers {
 	private Dangers() {}
 
-	private static final Map<String, Map<String, List<String>>> LINES = new HashMap<>();
+	static final Map<String, Map<String, List<String>>> LINES = new HashMap<>();
 	private static final class At { String night = "", place = "", owed = "", built = ""; int stage, second, mob = -100000, spot = -100000; UUID first; final Map<String, Integer> last = new HashMap<>(); }
 	private static final Map<UUID, At> PLAYERS = new HashMap<>();
 	private static final Map<String, String> MOBS = Map.of("ender_dragon", "v.dragon", "wither", "v.wither", "warden", "v.warden", "elder_guardian", "v.elder", "ravager", "v.ravager", "creaking", "v.creaking");
 
 	static void init() {
 		Present.watch("bm.gvinst");
-		for (String f : new String[] { "dangers.txt", "sightsee.txt", "perils.txt", "foes.txt", "mirror.txt", "doings.txt", "trance.txt", "outdoors.txt", "carry.txt", "rooms.txt", "forms.txt", "notes.txt", "bunks.txt" }) for (var e : Words.read(f).entrySet()) LINES.computeIfAbsent(e.getKey(), k -> new HashMap<>()).putAll(e.getValue());
+		for (String f : new String[] { "dangers.txt", "sightsee.txt", "perils.txt", "foes.txt", "mirror.txt", "doings.txt", "trance.txt", "outdoors.txt", "carry.txt", "rooms.txt", "forms.txt", "notes.txt", "bunks.txt", "blasts.txt" }) for (var e : Words.read(f).entrySet()) LINES.computeIfAbsent(e.getKey(), k -> new HashMap<>()).putAll(e.getValue());
 	}
 
 	static boolean has(String key, String what) { var m = LINES.get(key); return m != null && m.containsKey(what); }
@@ -43,7 +43,7 @@ final class Dangers {
 	private static String line(Life.S st, String k) {
 		var m = LINES.get(st.r.key);
 		var l = m == null ? null : m.get(k);
-		return l == null ? null : l.get(ThreadLocalRandom.current().nextInt(l.size()));
+		return l == null ? null : Heard.pick(st.r.key, l);
 	}
 
 	/** one of them says theirs (not the one who's said it already) */

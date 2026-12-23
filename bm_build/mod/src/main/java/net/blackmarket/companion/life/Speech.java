@@ -89,11 +89,7 @@ public final class Speech {
 		pool = pool.stream().filter(s -> !s.equals("Needs salt.") && !s.startsWith("Needs salt. ")).toList();        // (3.5v: Celi's, out of nowhere; it's in her food talk now)
 		if (fill != null && fill.containsKey("fed")) pool = pool.stream().filter(s -> !HUNGRY.matcher(s).find()).toList();
 		if (pool.isEmpty()) return null;
-		String last = LAST.get(r.key + "/" + moment);
-		String t = pool.get(ThreadLocalRandom.current().nextInt(pool.size()));
-		if (pool.size() > 1 && t.equals(last)) t = pool.get((pool.indexOf(t) + 1) % pool.size());
-		LAST.put(r.key + "/" + moment, t);
-		return fill(t, fill);
+		return fill(Heard.pick(r.key, pool), fill);
 	}
 
 	/** 3.5v, the owner: "Followers can sometimes ask for food even after they'd been fed for the day" */

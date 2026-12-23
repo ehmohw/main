@@ -281,6 +281,11 @@ host by `Bodies.kin` (a shared tag stem, NPC with NPC), so a new display that is
 - `Temper.harmless` (3.7e, the owner's rule): people, pets (tame, or named), golems and the gentle wild ones. **Never livestock, nor its young.** The good ones don't join in on those (`Temper.wont`), whatever the battle mode.
 - `Modes.STERN` (3.7e): the intimidating ones are annoyed, never frightened, when you vanish. `body/Storms`: no void storm with anyone aboard the Armada. `Touch.fine`: golden carrot +25, golden apple +40, enchanted +100 bond.
 - Leo and Celi (3.7e, the owner; the guide has them courting by the Epilogue): a budding, shy interest, hinted at now and then. Small and innocent; Leo as plain as ever.
+- `Heard` (3.7f) - what every follower has said lately, by the real clock, kept with the world. **Pick a line with `Heard.pick(key, list)`**, never by `nextInt`: fresh ones first, else those said longest ago. `Chatter` turns
+  small talk away for an hour, reactions for 12 minutes, after they're heard (`resting`); answers, warnings and scenes never. Small talk goes round: whoever had the last of it waits twice as long.
+- `Blasts` (3.7f, `blasts.txt`: `bl.tnt`, `bl.boom`, `bl.creep`, `bl.hurt`) - lit TNT, blasts, creepers. A new main follower needs its lines there.
+- Sleeping (3.7f): client `Anim.settle` undoes the pose a follower had, joint by joint, then lays it down (`BEDSIDE`: which way each lies); `STOWED` roles (weapons) go; a weapon drawn on an arm gets a bare arm (`bare_art.py`).
+  Server: `Life.holdSleepers` / `straighten` keep it where, and the way, it lay down. `-Dbmcompanion.sleepafter=100` sends them to bed in 5 seconds, for a look.
 - `HeistSize` (3.5w, `body/`) - every size toggle held at companion size in the vault; a new size toggle goes in its `SIZES`.
 - `ChaosBoss` - the Gem of Chaos's fight: every blow is shown before it lands. `#cxfight bm.bm` 1 keeps Stalkers away.
 - **Buttons are the mod's (the owner's rule).** A press goes as the mod's packet to `Ui.press`, which runs the compiled router at once: no

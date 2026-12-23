@@ -97,6 +97,8 @@ public final class Quips {
 			Roster.F r = host instanceof TamableAnimal f ? Roster.of(f) : null;
 			out.add(new Chatter.Line(host, key, info != null ? info.name() : name, info != null ? info.color() : 0xFFFFFF, r, line, p, false, Chatter.Kind.PACK, Chatter.patience(Chatter.Kind.PACK)));
 		}
+		// (3.7f: the pack's idle remarks, heard a few minutes ago, let go by - not if you've just pressed or clicked something, and may be waiting for the answer)
+		if (!out.isEmpty() && !net.blackmarket.companion.ui.Ui.justPressed(p) && asked(p, out.get(0).key()) == null && Heard.ago(out.get(0).key(), out.get(0).text()) < 15) return true;
 		out.forEach(Chatter::offer);
 		return true;
 	}

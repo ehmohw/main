@@ -29,7 +29,7 @@ public final class Chatter {
 	record Line(Entity host, String key, String name, int col, Roster.F r, String text, ServerPlayer to, boolean everyone, Kind kind, int until) {}
 
 	private static final class Floor {
-		boolean hush; int look = 0, busy = -1, lastIdle = -100000, lastReact = -100000, scene = -100000;
+		boolean hush; String lastWho = ""; int look = 0, busy = -1, lastIdle = -100000, lastReact = -100000, scene = -100000;
 		final ArrayDeque<Line> next = new ArrayDeque<>();
 	}
 
@@ -78,8 +78,11 @@ public final class Chatter {
 		Life.S st = l.host instanceof net.minecraft.world.entity.TamableAnimal t ? Life.STATES.get(t) : null;
 		if (st != null && st.lying != 0 && l.kind != Kind.URGENT) return false;                // (asleep)
 		if (l.to == null) { Speech.deliver(l); return true; }
-		if (!open(l.to, l.kind)) return false;
+		if (!open(l.to, l.kind) || Heard.resting(l.key, l.text, l.kind)) return false;
 		Floor f = floor(l.to);
+		// (3.7f: small talk goes round: whoever had the last of it waits twice as long, when there's anybody else to speak)
+		if (l.kind == Kind.IDLE && l.key.equals(f.lastWho) && Life.now - f.lastIdle < 2 * Math.min(IDLE_GAP[Life.player(l.to).chatter], 100000) && net.blackmarket.companion.body.Crew.mine(l.to, 16).size() > 1) return false;
+		if (l.kind == Kind.IDLE) f.lastWho = l.key;
 		if (l.kind == Kind.IDLE) f.lastIdle = Life.now;
 		if (l.kind == Kind.REACT) f.lastReact = Life.now;
 		if (l.kind == Kind.SCENE) { f.scene = Life.now + ticks(l.text); f.next.removeIf(x -> x.kind == Kind.IDLE || x.kind == Kind.REACT); }
@@ -96,6 +99,7 @@ public final class Chatter {
 
 	private static void speak(Floor f, Line l) {
 		f.busy = Math.max(f.busy, Life.now + ticks(l.text));
+		Heard.note(l.key, l.text);
 		Speech.deliver(l);
 	}
 

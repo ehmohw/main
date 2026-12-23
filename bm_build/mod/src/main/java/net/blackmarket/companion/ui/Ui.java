@@ -109,7 +109,12 @@ public final class Ui {
 	 * own packet, and is routed and answered here, at once, by the router compiled into the Companion (p28/act and every menu's
 	 * own under it: body/Ticks) - no /trigger, no trigger score, no waiting for the pack's next tick.
 	 */
+	private static final java.util.Map<java.util.UUID, Integer> PRESSED = new java.util.HashMap<>();
+	/** in the last five seconds? (life/Quips: what's said now may be the answer) */
+	public static boolean justPressed(ServerPlayer p) { Integer t = PRESSED.get(p.getUUID()); return t != null && Math.abs(p.level().getServer().getTickCount() - t) < 100; }
+
 	static boolean press(ServerPlayer p, int code) {
+		PRESSED.put(p.getUUID(), p.level().getServer().getTickCount());
 		Objective act = p.level().getServer().getScoreboard().getObjective("bm.act");
 		if (act == null || code <= 0) return false;
 		p.level().getServer().getScoreboard().getOrCreatePlayerScore(p, act, true).set(code);

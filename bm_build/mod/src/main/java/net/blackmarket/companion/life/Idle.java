@@ -28,7 +28,7 @@ import java.util.concurrent.ThreadLocalRandom;
 final class Idle {
 	private Idle() {}
 
-	static final int STILL = 160, SLEEP_AFTER = 3600;            // (8 s: at ease. 3 minutes, at night: to bed)
+	static final int STILL = 160, SLEEP_AFTER = Integer.getInteger("bmcompanion.sleepafter", 3600);            // (8 s: at ease. 3 minutes, at night: to bed)
 	record SeatSpot(Vec3 pos, String kind) {}
 
 	static void tick(ServerPlayer p, Life.P pp, List<Life.S> crew, boolean fight) {

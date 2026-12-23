@@ -68,7 +68,7 @@ public final class Life {
 		BlockPos bedPos;                                         // (3.5p: the bed HEAD block it's headed to / sleeping on at night)
 		String seatKind = "";                                    // (3.5p: "cushion", "slab", "stair", or "ground" — so lines match!)
 		int lying;                                               // (3.5t: 0 up, 1 flat on its back, 2 curled or dozing where it sits - a state, not a gesture)
-		Vec3 laidAt; int noSleepUntil;
+		Vec3 laidAt; float laidYaw; int noSleepUntil;
 		int sitSince = -1;                                       // (when it was told to sit: a cushion only for a sit that holds)
 		S(TamableAnimal f) { this.f = f; }
 	}
@@ -97,7 +97,7 @@ public final class Life {
 
 	/** The server stopping (Outlive, from StopMixin - Fabric's SERVER_STOPPING never fires on the 26.4 server): every life
 	 *  animation let go, the bonds saved. */
-	public static void stopping() { Forms.stopping(); Chatter.stopping(); Sights.stopping(); Hearts.stopping(); Travelling.stopping(); Pearlman.stopping(); Dangers.stopping(); Gear.stopping(); Perils.stopping(); Opinions.stopping(); Homecoming.stopping(); Doubles.stopping(); Wardrobe.stopping(); Doings.stopping(); Dress.stopping(); Outdoors.stopping(); Haunts.stopping(); Trance.stopping(); Chase.stopping(); Temper.stopping(); Modes.stopping(); Squabbles.stopping(); for (S st : STATES.values()) { drop(st); if (st.lying != 0) up(st); } HomeLife.stopping(server); Bonds.save(); }
+	public static void stopping() { Forms.stopping(); Blasts.stopping(); Heard.save(); Chatter.stopping(); Sights.stopping(); Hearts.stopping(); Travelling.stopping(); Pearlman.stopping(); Dangers.stopping(); Gear.stopping(); Perils.stopping(); Opinions.stopping(); Homecoming.stopping(); Doubles.stopping(); Wardrobe.stopping(); Doings.stopping(); Dress.stopping(); Outdoors.stopping(); Haunts.stopping(); Trance.stopping(); Chase.stopping(); Temper.stopping(); Modes.stopping(); Squabbles.stopping(); for (S st : STATES.values()) { drop(st); if (st.lying != 0) up(st); } HomeLife.stopping(server); Bonds.save(); }
 
 	public static void init() {
 		Pearlman.init();
@@ -113,7 +113,7 @@ public final class Life {
 		Tastes.init();
 		Rooms.init();
 		Forms.init();
-		ServerLifecycleEvents.SERVER_STARTED.register(s -> { server = s; Roster.load(s); Bonds.load(s); Rooms.load(s); });
+		ServerLifecycleEvents.SERVER_STARTED.register(s -> { server = s; Roster.load(s); Bonds.load(s); Heard.load(s); Rooms.load(s); });
 		ServerLifecycleEvents.END_DATA_PACK_RELOAD.register((s, rm, ok) -> { Roster.load(s); for (ServerPlayer p : s.getPlayerList().getPlayers()) sendRoster(p); });
 		net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.JOIN.register((h, sender, s) -> s.execute(() -> sendRoster(h.getPlayer())));
 		// (a client whose channel registers after it joined gets it then)
@@ -125,7 +125,7 @@ public final class Life {
 			if (Roster.ready()) try { Chatter.tick(); Mouths.tick(); Travelling.tick(s); Pearlman.tick(s); Modes.tick(s); Chase.tick(s); Trance.tick(s); Rooms.tick(s); for (ServerPlayer q : s.getPlayerList().getPlayers()) Squabbles.tick(q); } catch (Exception e) { org.slf4j.LoggerFactory.getLogger("bmcompanion").warn("mouths", e); }
 			if (now % 10 == 0) for (ServerPlayer q : s.getPlayerList().getPlayers()) net.blackmarket.companion.gear.Treads.tick(q);
 			if (now % RATE == 0 && Roster.ready()) try { tick(s); } catch (Exception e) { org.slf4j.LoggerFactory.getLogger("bmcompanion").warn("follower life", e); }
-			if (now % 6000 == 0) Bonds.save();
+			if (now % 6000 == 0) { Bonds.save(); Heard.save(); }
 		});
 		Reactions.init();
 		Hearts.init();
@@ -191,6 +191,7 @@ public final class Life {
 			}
 			Outdoors.run(p, fight);
 			Sights.night(p);
+			if (now % 10 == 0) Blasts.tick(p);
 			if (now % 20 == 0) { net.blackmarket.companion.body.HeistSize.tick(p); if (p.level() instanceof ServerLevel here && !pp.sleeping) { Dangers.tick(here, p, crew, fight); Dress.tick(p, crew, fight); Outdoors.tick(here, p, pp, crew, fight); Haunts.tick(here, p, pp, crew, fight); Forms.tick(here, p, crew, fight); Rooms.abroad(p, crew, fight); Gear.tick(here, p, crew, fight); Perils.tick(p); Opinions.tick(here, p, fight); Homecoming.tick(here, p, crew, fight); Doubles.tick(here, p, crew, fight); Wardrobe.tick(p, crew, fight); Doings.tick(p, crew, fight); Temper.tick(here, p, fight); } }
 			Scenes.tick(p, pp, crew, fight);                   // (with none of them left near, a scene still ends - and its props go)
 			states(p);
@@ -288,14 +289,56 @@ public final class Life {
 	 *  (flags 128 / 256), no gesture or mood is sent, and the pack's fidgets pass it by (the tag bm.lfz: predicates life/still, fid/roll). */
 	static void lie(S st, int how) {
 		gesture(st.f, "stop", 0, -1);
-		st.lying = how; st.laidAt = st.f.position();
+		st.lying = how; st.laidAt = st.f.position(); st.laidYaw = st.f.getYRot();
 		st.moveTo = null; st.moveToE = null; st.f.getNavigation().stop();
 		st.f.addTag("bm.lfz");
-		face(st.f, st.r, "sleepy", 24000);
+		bare(st, true);
+		face(st.f, st.r, "asleep", 24000);                                       // (3.7f: eyes shut, not half shut)
+	}
+
+	/** 3.7f (body/Glue, before a tick's movement is sent): a sleeper brushed against slid as much as a block off its bed, and stayed there. It stays where it lay down */
+	public static void holdSleepers() {
+		for (S st : STATES.values()) {
+			if (st.lying == 0 || st.laidAt == null || st.f.isRemoved() || st.f.isPassenger()) continue;
+			if (now % 20 == 0) face(st.f, st.r, "asleep", 24000);             // (their own "good night" opened their eyes again)
+			double x = st.f.getX() - st.laidAt.x, z = st.f.getZ() - st.laidAt.z, d = x * x + z * z;
+			if (d > 1e-6 && d < 1) st.f.setPos(st.laidAt.x, st.f.getY(), st.laidAt.z);
+			if (d < 1) { st.f.setDeltaMovement(0, Math.min(0, st.f.getDeltaMovement().y), 0); st.f.setYRot(st.laidYaw); st.f.setYBodyRot(st.laidYaw); st.f.setYHeadRot(st.laidYaw); }
+		}
+	}
+
+	/** (body/Glue, once a body's parts are where the pack wants them) a sleeper lies the way it lay down: the pack goes on turning it to its owner, right across the bed */
+	public static void straighten(net.minecraft.server.level.ServerLevel l, TamableAnimal f, List<? extends Entity> parts) {
+		S st = STATES.get(f);
+		if (st == null || st.lying == 0) return;
+		Float off = null;
+		for (Entity e : parts) if ("body".equals(Roster.role(st.r, e)) && !e.isRemoved()) { off = net.minecraft.util.Mth.wrapDegrees(st.laidYaw - e.getYRot()); break; }
+		if (off == null || Math.abs(off) < 0.5f) return;
+		double a = Math.toRadians(off), cos = Math.cos(a), sin = Math.sin(a), hx = f.getX(), hz = f.getZ();
+		for (Entity e : parts) {
+			if (e.isRemoved() || e.level() != l || e.isPassenger()) continue;
+			double x = e.getX() - hx, z = e.getZ() - hz;
+			e.teleportTo(l, hx + cos * x - sin * z, e.getY(), hz + sin * x + cos * z, java.util.Set.of(), e.getYRot() + off, e.getXRot(), true);
+		}
+	}
+
+	/** (Cecil's staff is drawn on the arm: asleep, it wears an arm without one - bare_art.py) */
+	private static void bare(S st, boolean on) {
+		if (!st.r.key.equals("cecil")) return;
+		var b = net.blackmarket.companion.body.Bodies.of(st.f);
+		if (b == null) return;
+		for (var d : b.parts) if ("arm".equals(Roster.role(st.r, d)) && d instanceof net.minecraft.world.entity.Display.ItemDisplay i) {
+			var acc = (net.blackmarket.companion.mixin.ItemDisplayAccess) i;
+			ItemStack it = acc.bm$item().copy();
+			var id = it.get(net.minecraft.core.component.DataComponents.ITEM_MODEL);
+			if (id == null || id.getPath().startsWith("bare_") == on || !id.getPath().contains("cec2_arm")) continue;
+			it.set(net.minecraft.core.component.DataComponents.ITEM_MODEL, id.withPath(on ? "bare_" + id.getPath() : id.getPath().substring(5)));
+			acc.bm$set(it);
+		}
 	}
 
 	static void up(S st) {
-		st.lying = 0; st.laidAt = null;
+		st.lying = 0; st.laidAt = null; bare(st, false);
 		st.f.removeTag("bm.lfz");
 		face(st.f, st.r, "sleepy", 10);
 	}
@@ -376,17 +419,18 @@ public final class Life {
 	}
 
 	/** one of the pack's faces, by mood (its nearest expression), for ticks */
-	static final Map<String, String[]> MOODS = Map.of(
+	static final Map<String, String[]> MOODS = new HashMap<>(Map.of(
 		"happy", new String[] { "happy", "grin", "smile", "wink", "proud" },
 		"surprised", new String[] { "surprised", "alert", "tsk", "shock" },
 		"sad", new String[] { "sad", "hurt" },
 		"sleepy", new String[] { "sleepy", "tired", "blink" },
 		"angry", new String[] { "angry", "serious", "huff", "hiss" },
 		"blush", new String[] { "blush", "happy", "wink" },
-		"love", new String[] { "blush", "happy", "wink" });
+		"love", new String[] { "blush", "happy", "wink" }, "asleep", new String[] { "blink", "sleepy" }));
+	static { MOODS.put("panic", new String[] { "panic", "shock", "surprised", "alert", "worried" }); MOODS.put("shock", new String[] { "shock", "surprised", "alert" }); MOODS.put("worried", new String[] { "worried", "sad", "hurt" }); }
 	public static void face(Entity host, Roster.F r, String mood, int ticks) {
 		if (r.exprs.isEmpty() || host.level().getServer() == null) return;
-		if (!mood.equals("sleepy") && host instanceof TamableAnimal sl && STATES.get(sl) instanceof S z && z.lying != 0) return;
+		if (!mood.equals("sleepy") && !mood.equals("asleep") && host instanceof TamableAnimal sl && STATES.get(sl) instanceof S z && z.lying != 0) return;
 		int idx = -1;
 		for (String m : MOODS.getOrDefault(mood, new String[] { mood })) { idx = r.exprs.indexOf(m); if (idx >= 0) break; }
 		if (idx < 0) return;

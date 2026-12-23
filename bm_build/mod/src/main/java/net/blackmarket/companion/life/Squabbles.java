@@ -48,7 +48,8 @@ final class Squabbles {
 		List<Row> can = new ArrayList<>();
 		for (Row r : ROWS) if (here.containsKey(r.a) && here.containsKey(r.b) && here.get(r.a).distanceTo(here.get(r.b)) < 14 && s.had.getOrDefault(r, -9L) < day - 2) can.add(r);
 		if (can.isEmpty()) return false;
-		s.row = can.get(ThreadLocalRandom.current().nextInt(can.size()));
+		java.util.Collections.shuffle(can);
+		s.row = java.util.Collections.min(can, java.util.Comparator.comparingLong(r -> s.had.getOrDefault(r, -9L)));
 		s.a = here.get(s.row.a); s.b = here.get(s.row.b); s.step = 0; s.next = Life.now; s.till = 0; s.down = p.isShiftKeyDown();
 		s.last = Life.now + 14400 + ThreadLocalRandom.current().nextInt(9600);                       // (a quarter of an hour's peace, at least)
 		s.had.put(s.row, day);

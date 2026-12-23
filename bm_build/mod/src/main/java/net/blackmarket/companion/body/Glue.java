@@ -66,8 +66,10 @@ public final class Glue {
 
 	/** 3.5i: invoked from SyncBodiesMixin right before ChunkMap.sendEntityChanges() so all parts go out in sync */
 	public static void beforeSend(ServerLevel level) {
+		net.blackmarket.companion.life.Life.holdSleepers();
 		Places.run(level);
 		glue(level);
+		for (Bodies.Body b : Bodies.all()) if (b.host.level() == level && b.host instanceof net.minecraft.world.entity.TamableAnimal f) net.blackmarket.companion.life.Life.straighten(level, f, b.parts);
 		net.blackmarket.companion.life.ChaosGem.syncParts(level);
 		Honours.afterBones(level);
 	}

@@ -98,10 +98,71 @@ public final class Anim {
 			rs.shadowRadius(), rs.shadowStrength(), rs.glowColorOverride());
 	}
 
+	/** put away by a sleeper: what's in their hands, and what only makes sense on their feet */
+	private static final java.util.Set<String> STOWED = java.util.Set.of("spear", "trident", "scythe", "harpoon", "gun", "wrench", "ladle", "baton", "tool", "staff", "weapon", "mace", "axe", "firer", "firel", "pool");
+	/** 3.7f: how each lies, on its back: 0 hands folded on its middle, 1 arms straight at its sides, 2 all over the place, 3 one hand on its middle */
+	private static final Map<String, Integer> BEDSIDE = Map.ofEntries(Map.entry("leo", 1), Map.entry("vexis", 1), Map.entry("sovereign", 1), Map.entry("demo", 1), Map.entry("lightbringer", 1), Map.entry("cecil", 2),
+		Map.entry("tul", 2), Map.entry("dennis", 2), Map.entry("ashur", 2), Map.entry("kettle", 2), Map.entry("neighbor", 2), Map.entry("pearl", 2), Map.entry("celi", 3), Map.entry("chef", 3), Map.entry("pearlq", 3), Map.entry("bloo", 3));
+
+	/**
+	 * 3.7f, the owner: "may need proper sleeping animations, lol. Celi looks weird. Leo looked weird, too." A sleeper was tipped over as it had been standing: a hand on its hip, leaning, whatever the pack's pose was
+	 * at that moment. Now every joint is first put straight (the pose it had is undone, from the root out), then laid as it sleeps.
+	 */
+	private static void settle(Minecraft mc, ClientLife.Who who, ClientLife.State s, Motion m, float pt, float yaw, float sl) {
+		int how = BEDSIDE.getOrDefault(who.key, 0);
+		float side = (who.key.hashCode() & 1) == 0 ? 1 : -1;
+		Map<String, Quaternionf> was = new HashMap<>(), to = new HashMap<>();
+		for (var e : m.byRole.entrySet()) {
+			Display.RenderState rs = RAW.get(e.getValue());
+			if (rs == null || !(mc.level.getEntity(e.getValue()) instanceof Display d)) continue;
+			String role = e.getKey();
+			if (!(role.equals(who.body) || role.equals("chest") || role.equals(who.head) || role.equals(who.armr) || role.equals(who.arml) || role.equals("forer") || role.equals("forel") || who.legs.contains(role)
+				|| role.startsWith("shin") || role.startsWith("foot") || role.equals("skirt"))) continue;
+			Transformation tr = s.rest.get(e.getValue());
+			if (tr == null) tr = rs.transformation().get(d.calculateInterpolationProgress(pt));
+			was.put(role, new Quaternionf().rotationYXZ(-wrap(d.getYRot(pt) - yaw) * D, d.getXRot(pt) * D, 0).mul(new Quaternionf(tr.leftRotation())));
+			boolean fore = m.byRole.containsKey(role.endsWith("r") || role.equals(who.armr) ? "forer" : "forel");
+			boolean right = role.endsWith("r") || role.equals(who.armr);
+			float in = right ? 1 : -1;                                          // (its right side's inward is this way)
+			Quaternionf q = new Quaternionf();
+			if (role.equals(who.head)) q.rotateY((how == 1 ? 6 : how == 2 ? 30 : 18) * side * D).rotateX(5 * D);
+			else if (role.equals(who.armr) || role.equals(who.arml)) {
+				boolean on = how == 0 || how == 3 && in == side;
+				if (how == 2) q.rotateZ(-(in == side ? 62 : 38) * in * D);
+				else if (!on) q.rotateZ(-7 * in * D);
+				else if (fore) q.rotateZ(-10 * in * D).rotateX(-6 * D);
+				else q.rotateZ(26 * in * D).rotateX(-30 * D);
+			} else if (role.equals("forer") || role.equals("forel")) {
+				boolean on = how == 0 || how == 3 && in == side;
+				if (how == 2) q.rotateZ(-(in == side ? 105 : 50) * in * D);
+				else if (!on) q.rotateZ(-7 * in * D);
+				else q.rotateZ(62 * in * D).rotateX(-26 * D);
+			} else if (role.startsWith("leg") || role.startsWith("shin") || role.startsWith("foot")) q.rotateZ(-(how == 2 ? (in == side ? 15 : 5) : 2) * in * D);
+			to.put(role, q);
+		}
+		for (String role : was.keySet()) {
+			// (the turn that takes it there, about its own joint, once everything it hangs from has turned: undo what they did, then its own)
+			String up = who.legs.contains(role) ? null : who.parent.get(role);
+			while (up != null && !up.isEmpty() && !was.containsKey(up)) up = who.parent.get(up);
+			Quaternionf q = new Quaternionf();
+			if (up != null && was.containsKey(up)) q.set(was.get(up)).mul(new Quaternionf(to.get(up)).conjugate());
+			q.mul(to.get(role)).mul(new Quaternionf(was.get(role)).conjugate());
+			m.rot.put(role, new Quaternionf().slerp(q, sl));
+		}
+	}
+
 	/** 3.5t: asleep - its parts held as they were once it had settled, then laid down as one body */
 	private static Display.RenderState lie(Display d, int id, int host, ClientLife.State s, Display.RenderState rs) {
 		if (!(Minecraft.getInstance().level.getEntity(host) instanceof net.minecraft.world.entity.LivingEntity le && le.isAlive())) return rs;
 		var inner = rs.transformation();
+		// (3.7f, the owner: "ensure characters with weapons put them away whilst sleeping")
+		ClientLife.Body b = ClientLife.BODIES.get(host);
+		String role = b == null ? null : b.role(id);
+		if (role != null && STOWED.contains(role)) {
+			float away = 1 - smooth(clamp((ClientLife.now(0) - s.gAt) / 6f, 0, 1));
+			return new Display.RenderState(p -> new Transformation(new Matrix4f(inner.get(p).getMatrix()).scale(Math.max(0.0001f, away))), rs.billboardConstraints(), rs.brightnessOverride(),
+				rs.shadowRadius(), rs.shadowStrength(), rs.glowColorOverride());
+		}
 		return new Display.RenderState(p -> {
 			Transformation tr = s.rest.get(id);
 			if (tr == null) { tr = inner.get(p); if (ClientLife.now(0) - s.gAt > 14) s.rest.put(id, tr); }
@@ -138,11 +199,15 @@ public final class Anim {
 			.rotate(new Quaternionf().rotationYXZ(-d.getYRot(pt) * D, d.getXRot(pt) * D, 0));
 	}
 
+	private static Map<Integer, Transformation> REST = Map.of();
+
 	/** where part's bone (its joint) is in the world this frame */
 	static Vector3f joint(Display d, float pt) {
 		Display.RenderState rs = RAW.get(d.getId());
 		Vector3f t = new Vector3f();
-		if (rs != null) t.set(rs.transformation().get(d.calculateInterpolationProgress(pt)).translation());
+		Transformation still = REST.get(d.getId());                                             // (a sleeper's joints are where it settled, whatever the pack goes on doing)
+		if (still != null) t.set(still.translation());
+		else if (rs != null) t.set(rs.transformation().get(d.calculateInterpolationProgress(pt)).translation());
 		return base(d, pt).transformPosition(t);
 	}
 
@@ -156,6 +221,7 @@ public final class Anim {
 		ClientLife.State s = ClientLife.state(hostId);
 		Motion m = s.m;
 		float t = ClientLife.now(pt);
+		REST = s.lying() ? s.rest : Map.of();
 		if (m.key != t) { if (!frame(mc, b, who, s, m, t, pt)) return null; }
 		origin = m.org;
 		Matrix4f got = m.w.get(partId);
@@ -276,7 +342,7 @@ public final class Anim {
 		// G: the whole body about its feet
 		Vector3f gt = new Vector3f();                         // (local: x left, y up, z forward)
 		Quaternionf gq = new Quaternionf();
-		float sy = 1, sxz = 1;
+		float sy = 1, sxz = 1, deep = 1;
 		if (!held) {
 			// breathing (deeper asleep) and a float's bob
 			float br = napA > 0.5f ? 0.03f : 0.008f, period = napA > 0.5f ? 90 : 60;
@@ -306,8 +372,8 @@ public final class Anim {
 			case "sleep" -> {
 				// 3.5p-3.5r: rigid full-body lie-down on a bed (head toward pillow at -Z, feet toward +Z) or clear flat ground
 				// (3.5t: laid by its middle, so whatever its height it lies centred on its host - on the middle of the bed)
-				gq.rotateX(-87 * D * sl);
-				gt.y += 0.2f * sl;
+				gq.identity().rotateX(-90 * D * sl);
+				gt.y += 0.17f * sl; sy = 1; deep = 1 + 0.045f * (float) Math.sin(t * 2 * Math.PI / 90) * sl;             // (its chest, up and down)
 				gt.z += tall(mc, who, m, hp, pt, (s.flags & 64) != 0 ? 1f : 0f) * 0.5f * sl;
 			}
 			case "hop" -> gt.y += 0.35f * (float) Math.sin(Math.PI * u);
@@ -385,7 +451,7 @@ public final class Anim {
 		Quaternionf ry = new Quaternionf().rotationY(-yaw * D);
 		Vector3f gw = ry.transform(new Vector3f(gt));
 		m.g = new Matrix4f().translation(feet).translate(gw).rotate(new Quaternionf(ry).mul(gq).mul(new Quaternionf(ry).conjugate()))
-			.rotate(ry).scale(sxz, sy, sxz).rotate(new Quaternionf(ry).conjugate())
+			.rotate(ry).scale(sxz, sy, sxz * deep).rotate(new Quaternionf(ry).conjugate())
 			.translate(0, -hoverDrop, 0)
 			.translate(-feet.x, -feet.y, -feet.z);
 		float hold = wrap(m.body - yaw);                      // (3.4g: shown at its body's yaw, not the host's)
@@ -652,6 +718,7 @@ public final class Anim {
 		}
 		// tails with no spring of their own still wag
 		if (g.equals("wag")) for (String tl : who.tail) if (!who.springs.containsKey(tl)) m.rot.merge(tl, new Quaternionf().rotateY(35 * D * (float) Math.sin(t * 1.4) * e), (a, c) -> a.mul(c));
+		if (sleep && (who.kind.equals("biped") || who.kind.equals("robe"))) settle(mc, who, s, m, pt, yaw, sl);
 		return true;
 	}
 

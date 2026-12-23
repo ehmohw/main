@@ -89,7 +89,7 @@ final class Modes {
 	/** 3.7e, the owner: "Some of the more intimidating followers (like Tullius, KillerWatt, Democratus, etc) shudder and cry when the player goes into spectator. I want them to react, still. But not appear
 	 *  frightened. Frustrated or annoyed would work better." */
 	private static final java.util.Set<String> STERN = java.util.Set.of("tul", "kw", "demo", "apo", "omega", "sovereign", "vexis", "celi", "leo", "count", "eggbert", "batty", "knight", "stalker", "ratking");
-	private static boolean stern(TamableAnimal f) { var i = Crew.info(f); return i != null && STERN.contains(i.key()); }
+	static boolean stern(TamableAnimal f) { var i = Crew.info(f); return i != null && STERN.contains(i.key()); }
 
 	private static void vanish(ServerPlayer p, At a) {
 		a.saw.clear(); a.gone = -1;

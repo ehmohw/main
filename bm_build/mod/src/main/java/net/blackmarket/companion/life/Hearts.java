@@ -121,9 +121,7 @@ public final class Hearts {
 		H h = ALL.get(key);
 		List<String> l = h == null ? null : h.lines.get(what);
 		if (l == null) return null;
-		String s = l.get(ThreadLocalRandom.current().nextInt(l.size()));
-		if (l.size() > 1 && s.equals(LAST.get(key + what))) s = l.get((l.indexOf(s) + 1) % l.size());
-		LAST.put(key + what, s);
+		String s = Heard.pick(key, l);
 		for (int i = 0; i + 1 < fill.length; i += 2) {
 			String slot = "{" + fill[i] + "}", v = fill[i + 1];
 			if (fill[i].equals("boss")) { String bare = the(v).replaceFirst("^the ", ""); s = s.replace("the " + slot, "the " + bare).replace("good " + slot, "good " + bare); v = the(v); }
@@ -428,7 +426,9 @@ public final class Hearts {
 			if (was == null || was < day(p) - 3) fits.add(t);
 		}
 		if (fits.isEmpty()) return false;
-		Talk t = fits.get(ThreadLocalRandom.current().nextInt(fits.size()));
+		// (3.7f: one they've never had, or had longest ago)
+		java.util.Collections.shuffle(fits);
+		Talk t = java.util.Collections.max(fits, java.util.Comparator.comparingInt(x -> Heard.ago(x.says.get(0)[0], x.says.get(0)[1])));
 		m.lastTalk = Life.now; m.talked.put(t.says.get(0)[1], day(p));
 		int time = 60;
 		for (String[] s : t.says) {

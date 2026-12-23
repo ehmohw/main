@@ -1040,6 +1040,8 @@ if __name__ == '__main__':
     print('zfix:', zfix.apply(OUTROOT + '/BlackMarket_RP'), 'faces brought forward out of z-fighting')
     import trance_art                         # 3.6k: the spiral eyes, over every face there is
     trance_art.apply(OUTROOT + '/BlackMarket_RP')
+    import bare_art                           # 3.7f: Cecil's arms without the staff, to sleep in
+    bare_art.apply(OUTROOT + '/BlackMarket_RP')
     # 2.98: a recoloured copy of an animated texture (a cosmetic _cN, a shiny) is an animated strip too - it takes its source's .mcmeta
     import glob, re as _re, shutil
     _rp = OUTROOT + '/BlackMarket_RP'

@@ -1,0 +1,162 @@
+# 3.7f: BLASTS. (life/Blasts, read with Dangers'.) @follower, then key: a line | another
+# bl.tnt: there's lit TNT near    bl.boom: it's gone off    bl.creep: a creeper has    bl.hurt: and it got you
+@emma
+bl.tnt: It's fizzing! WHY is it fizzing?! RUN! | That's the red kind! The red kind goes BANG! | Ears! Cover your ears! And your eyebrows!
+bl.boom: WHAT?! I can't hear you! WHAT?! | That was the loudest thing I have EVER liked. | It rained dirt! I've got dirt in my TEETH!
+bl.creep: It just... popped. Is it bad that I feel a bit sorry for it? | Now there's a hole! There wasn't a hole! | It hugged the floor, and the floor LOST.
+bl.hurt: You flew! NOT the good way! Let me look at you! | Your hair's gone all sideways! Are you okay? Count my fingers! | I've got plasters! How many arms have you got? Good! That's all of them!
+@celi
+bl.tnt: Lit fuse. Not a drill. MOVE! | Who lit that? WHO LIT THAT? | Nope. Nope nope nope. Back up!
+bl.boom: Subtle. | Bet they heard that on the moon. I'd know. | Snow comes down when you do that at home. All of it.
+bl.creep: Rude. | And that's why you shoot them from over THERE. | Whole life, one trick.
+bl.hurt: Hey! HEY! Eyes open! ...Okay. Okay, good. | You're smoking. Actual smoke. Sit down before you fall down. | Don't you scare me like that. I'll be mad about it for a WEEK.
+@leo
+bl.tnt: Fuse. Fall back. | Lit. Behind me. Now. | Down! Heads down!
+bl.boom: Clear. Anyone hurt? | Watch for falling stone. | Loud. Everyone will have heard that.
+bl.creep: Should have caught that one. | Check your footing. New hole. | Gone. Look for a second.
+bl.hurt: Can you hear me? Nod. | Stay down. I've got you. | My shield was too slow. Sorry.
+@cecil
+bl.tnt: Uh, that's lit. That's LIT! Why are we STANDING here?! | Oh no. Oh no no no. I know that sound! I've MADE that sound! | Kid! Fuse! Legs! USE them!
+bl.boom: Okay! In MY defense, that one wasn't me! | My ears are ringing in B flat! | And THAT is why I'm not allowed in the west wing!
+bl.creep: That's not magic! That's just a bad attitude! | It committed. You gotta give it that. | I had a spell for that! It takes ten minutes!
+bl.hurt: You okay?! How many Cecils do you see? If it's more than one, you're WELCOME! | Hang on, hang on! I've got a potion! ...It's soup! Drink the soup! | Your eyebrows'll grow back! Trust me! I'm an expert!
+@kw
+bl.tnt: Listen to it. It's whispering how long you have. | A little fuse, with such a lot to say. Come away from it. | It wants company at the end. Don't be it.
+bl.boom: Ah. The honest part. | All that patience, and it's over so quickly. | Even the ground flinched. I felt it.
+bl.creep: It hated itself so much that it needed you to see. | It crept all that way to be heard once. | How lonely. How very well done.
+bl.hurt: That one touched you. I dislike that. | You smell of powder. Hold still, and let me look. | You're shaking. I can taste it. Lean on me, and say nothing about it.
+@demo
+bl.tnt: Fuse! Away from it! AWAY! | I've stood too near one of those. Once. MOVE. | Whoever lit that had better be running.
+bl.boom: That's how a wall comes down. I've seen it done for less. | The rich never hear that sound. They only pay for it. | My ears won't forgive you.
+bl.creep: It had nothing to lose. Those are the ones to watch. | A short life, and it spent it on you. | I'd have reaped that, if it had held STILL.
+bl.hurt: On your feet. No? Then on MINE. Up. | You're bleeding. Hold this to it. That's an ORDER. | Nobody blows up what's mine to look after.
+@apo
+bl.tnt: Something is hissing, and for once it isn't me. | I should step back. I AM stepping back. Do keep up. | Fireworks? Without a program? How tasteless.
+bl.boom: The timing was poor. The volume was adequate. | There is GRIT in my collar. | I used to have people to do that at a distance.
+bl.creep: No introduction. No parting word. Simply everywhere. | A one-act play. Mercifully brief. | It has redecorated the landscape. Badly.
+bl.hurt: You are singed. I shan't have it. Sit. | Look at me. Good. Still in there, I see. | I did not come all this way to watch you be exploded.
+@pearl
+bl.tnt: That's a fire sale I ain't stayin' for! | Somebody lit the clearance rack! SCRAM! | Five seconds left on this offer, folks! RUN!
+bl.boom: EVERYTHING MUST GO! And it WENT! | Now THAT'S what I call floor space! | Free demolition! I usually charge for that!
+bl.creep: He couldn't take rejection! I seen it before! | That's a guy who never closed a sale! | Walked in, blew up, left a mess! Like my cousin!
+bl.hurt: Hey, hey, hey! Ya still got both your ears! I counted! | On the house, pal! Bandages! On the HOUSE! | Ya got dents, but ya still got value!
+@tul
+bl.tnt: Powder's lit! HIT THE DECK! | That fuse is shorter than me temper! AWAY! | Over the side with it! Or over the side with US!
+bl.boom: Har! That'll wake the fishes! | Smells like a Tuesday aboard me ship! | Reload! ...Oh. Habit.
+bl.creep: Fireship! They sent a FIRESHIP! | Blew himself to splinters, he did. No discipline. | Went down with all hands! He'd NO hands!
+bl.hurt: Ye're holed! Where? Show me! We'll plug it! | Still afloat? Good. Then ye're fine. Sit down. | I've sailed with worse holes in me. Lean here, matey.
+@omega
+bl.tnt: That fuse leads where I live. Do not follow it. | Away! You have a great deal left to do! | I know the sound of a clock running out.
+bl.boom: Every bird has gone quiet. Let them come back first. | It passed right through me. It tickled. I had forgotten tickling. | In my day, one shouted. It was nearly as loud.
+bl.creep: It did not cross over. There was not enough of it. | What a waste of a morning's walking. | It went without a word to anyone. I don't care for that.
+bl.hurt: Stay on THIS side of it. Do you hear me? | You flickered. Do not flicker. Leave that to me. | Breathe, child. I would do it for you, if I could.
+@fishy
+bl.tnt: Oh, I say! Not near the GLASS! | It's fizzing! Only I'M allowed to fizz! | Mind the tank! Mind the TANK! MIND THE TANK!
+bl.boom: I've gone all RIPPLY! | Tidal wave! In HERE! A small one! But STILL! | Has it cracked? Look at the back. LOOK AT THE BACK!
+bl.creep: Such dreadful manners! And no RSVP! | It simply went off! Like a kipper in July! | I ducked. I've nowhere to duck. I ducked anyway.
+bl.hurt: Dear friend! You're all over soot! Dab, don't rub! | You're leaking! I know leaking! Do sit down! | Speak to me! One blub for yes!
+@dennis
+bl.tnt: FIRE IN THE HOLE! That means RUN, ye eejit! | Ye never stand admirin' it! LEG IT! | That's a short fuse, that. I'd not have cut it that short.
+bl.boom: Now THAT'S a day's diggin' in one go! | Ye could have used a shovel! I've got a shovel RIGHT HERE! | Check the roof! ALWAYS check the roof!
+bl.creep: Dug a hole, and never shored it up! AMATEUR! | That's no way to open a seam! | He's left it all ragged at the edges. Look at that. Disgraceful.
+bl.hurt: Where's yer HAT?! Ye never wear a HAT! | Sit on that rock. Not THAT rock. That's gold. | Ye've all yer fingers? Grand. Then ye can still dig.
+@pistachio
+bl.tnt: Sir! It's hissing, and it isn't the kettle! | Oh dear. Oh dear, oh dear. Shall I take your coat, or shall we RUN? | I'd recommend elsewhere, sir! Anywhere elsewhere!
+bl.boom: I shall never get that out of the carpets. | Is that the doorbell? ...No. No, it's all of the doors. | I've come over all of a rattle, sir.
+bl.creep: He didn't even wipe his feet. He hasn't any now. | I'd only just swept there. | I'm afraid your guest has left, sir. In several directions.
+bl.hurt: You're smudged, sir! And that's not all smudge! Sit, sit! | I'll fetch the good bandages! The ones with the lace! | There, there. The room will stop spinning. It did for me. Eventually.
+@ashur
+bl.tnt: Ooh, a sparkler! ...That's a BIG sparkler! | I want to hold it! No? Why are we RUNNING? | It's counting down! I can count too! ...I don't like counting!
+bl.boom: AGAIN! AGAIN AGAIN AGAIN! | I could do it bigger. I COULD. | Did you see the bit where it went EVERYWHERE?
+bl.creep: He's a firework that walked over HERE! | He should have breathed IN first. That's how I do it. | Is he coming back? He was funny. He was scary. He was both.
+bl.hurt: You went all black and crinkly! Are you done?! Are you DONE?! | I'll blow on it! ...That's fire. I'll NOT blow on it! | Don't break! You're my favorite one!
+@chef
+bl.tnt: Who has left something ON THE STOVE?! | That is NOT a candle! That is NOT FOR THE CAKE! | OUT! Everybody OUT of my kitchen! We are OUTSIDE! STILL OUT!
+bl.boom: OVERDONE! | My SOUFFLÉ! I was not making one! It has FALLEN ANYWAY! | You do not cook with THAT! You do not cook with that TWICE!
+bl.creep: He was OVERPROOFED! | He did not REST before serving! And NOW look! | Bitter. Green. All gas. I send it BACK!
+bl.hurt: You are CRISPY! I like CRISPY! NOT ON YOU! | Butter! Put BUTTER on it! No! NOT butter! That is for TOAST! | Sit! SOUP! It fixes EVERYTHING! It fixes THIS!
+@neighbor
+bl.tnt: That's a real short intro, neighbor! Clear the stage! | I hear a hiss on the line, and it ain't the speakers! | Ten-second countdown, and nobody's got ten seconds!
+bl.boom: And THAT'S what we call a drop! | Whoo! Somebody turn down the bass! | That one's goin' straight to number one! With a bullet!
+bl.creep: One hit wonder, folks. | Never even got to hear his B-side. | He came in too hot, and he burned out early.
+bl.hurt: You're out of tune, neighbor! Sit down! Let's get you back in key! | Stay with me! Don't you fade out on me! | That's feedback in your ears. It'll pass. Hum along with me.
+@ava
+bl.tnt: Oh, no. No, no. Come here to me. Come HERE. | That's burning down! Leave it, leave it, just come away! | Hands over your ears, love. Quick now.
+bl.boom: Is everybody here? Let me count. Let me count again. | Oh, my poor heart. It's all right. It's done now. | The birds will take an hour to forgive that.
+bl.creep: Poor angry thing. Nobody ever sat with it. | Mind the edge, it's still crumbling. | I always hope they'll change their minds.
+bl.hurt: Oh, sweetheart. Oh, come here. Let me see. | You're all right. You're all right. I'm saying it for me. | Your ears will ring a while. Just watch my face.
+@pearlq
+bl.tnt: Lit powder! Every hand to the FAR rail! | That's not a galley fire, love! THAT'S A FUSE! | Abandon this bit of ground! ABANDON IT!
+bl.boom: Blow me down! ...It very nearly did! | She'd have needed a new hull, after that one. | Sound off! Who's still aboard? ...That's everybody. Good.
+bl.creep: Sneaky little mine! Never even flew a flag! | That's one I'd have shoved off with a boathook. | He'd no business in our waters.
+bl.hurt: Man down! Lie STILL, love, or I'll sit on you! | Look at the horizon. There. That's how you stop it all tilting. | You've sprung a leak. I'll have you patched before the tide turns.
+@bloo
+bl.tnt: Hisses. Bad. Go. | I'll carry you. We're leaving. | Smells like the bad mountain.
+bl.boom: Hrn. Too loud. | My ears are flat. They'll stay flat. | The ground jumped. I didn't like it.
+bl.creep: Small. Loud. Stupid. | I sat on one, once. It was quieter. | That was grass I liked.
+bl.hurt: You're hot. Hold still. I'm cold. | Get on my back. No arguing. | You're not broken. I sniffed.
+@bender
+bl.tnt: (BARK BARK BARK! He's got your sleeve! He's PULLING!) | (he looks at the fizzing thing. He looks at you. He's already forty feet away, looking at you.) | (he does NOT want to fetch that one)
+bl.boom: (he's under something. Nobody knows what. It's shaking.) | (his ears go flat, and he leans his whole self on your leg) | (AROOOOO! He's telling the bang off!)
+bl.creep: (he growls at the hole, for as long as it takes) | (he sniffs the edge of it. Sneeze. He's done with it.) | (he KNEW about that one. He'd been SAYING.)
+bl.hurt: (lick. Lick lick lick. You taste of matches.) | (he lies down right across your feet, so that you can't go near it again) | (he whines till you put your hand on his head. There. Both of you feel better.)
+@bones
+bl.tnt: (he's swimming backwards. He's never done that before.) | (snap snap SNAP! He's herding you off like a shoal!) | (bubbles! Red bubbles? He doesn't trust bubbles that go UP a string.)
+bl.boom: (he's gone belly-up. ...No, he's only being dramatic.) | (he felt that in every one of his teeth, and he's got a great many) | (all his fins are pointing the same way. That way. AWAY.)
+bl.creep: (he'd been about to bite that. He's gone off the idea.) | (he swims one slow circle round the hole. Not a crumb left.) | (it burst like a pufferfish. He misses pufferfish.)
+bl.hurt: (he nudges you up toward the air, over and over) | (he won't bite you. You're smoked. He's thinking about it. No.) | (he shows all of his teeth to the hole, on your behalf)
+@capshun
+bl.tnt: "The fuse was short, and so was this chapter." | "Our hero, it is hoped, was reading ahead." | "And here the narrator took several steps to the rear."
+bl.boom: "BOOM, wrote the narrator, and underlined it." | "Several paragraphs were lost in the blast." | "It was, the critics agreed, a bit much."
+bl.creep: "It had come a long way to make one point." | "Enter a creeper. Exit a creeper. Exit also the scenery." | "A minor character, determined to leave an impression."
+bl.hurt: "The hero got up. PLEASE. The hero got UP." | "They were a little burnt round the edges, as all the best books are." | "The narrator blotted at them, gently, with his own sleeve."
+@kettle
+bl.tnt: It's whistling! I whistle too! Mine means TEA! What does THAT mean?! | Hot! Hot hot hot! That's TOO hot, and I'm a KETTLE! | Is it a party popper? Is it? It's getting very quick!
+bl.boom: My lid came off! MY LID CAME OFF! | I didn't do it! I was over HERE! | Can we do it again, but QUIETER?
+bl.creep: He was all steam and no spout! You've got to let it OUT! | He only wanted to be friends! He was just really BAD at it! | Bye, green man! ...Oh. Where'd he go?
+bl.hurt: You're all smoky! I'll get you a blanket! And a biscuit! | Don't cry! I'M not crying! That's steam! | I'll kiss it better! Ow. You're hotter than ME!
+@henry
+bl.tnt: (he's left. He was here, and he's left. That's your warning.) | (his tail's as thick as a broom, and it's pointing at the fuse) | (he gives it one look. He gives you one look. Walk.)
+bl.boom: (every hair he owns is standing up. It takes a while. There's a lot.) | (he washes one paw, very fast, as if nothing happened) | (you've woken him. He'll be bringing this up again.)
+bl.creep: (they're supposed to be afraid of him. He stares at the hole. It KNEW he was here.) | (he hissed. It hissed back. Then it did THAT. No class.) | (he sits at the edge and looks in. No fish. Typical.)
+bl.hurt: (he sits on your chest. You're not to get up till he says.) | (one slow blink. From him, that's a week of flowers.) | (he smells the burn on you, and doesn't leave)
+@nia
+bl.tnt: (she wants to bat the sparkly string! She wants to bat it SO much!) | (MRRP! Up your leg! Up your back! She's on your HEAD!) | (it's hissing at her! She hisses back! It's NOT STOPPING!)
+bl.boom: (she's in your bag. All of her. Except the tail.) | (POOF! She's twice as big! She's a whole DANDELION!) | (one ear up. One ear down. Is it over?)
+bl.creep: (she'd have scared it off! She was GOING to! She was just having a stretch!) | (she pats a bit of the hole to see if it does it again) | (she looks behind you, in case there's another one. There's always another one.)
+bl.hurt: (she licks the soot off your chin, one very small bit at a time) | (mew? Mew? MEW? ...Oh, there you are.) | (she's kneading your arm. It's how you make people soft again.)
+@lightbringer
+bl.tnt: A spark in a hurry. Stand clear of it! | That little flame has been lied to. Come away! | It'll be bright, and it'll be brief, and you won't be near it!
+bl.boom: All that noise, and hardly any light. | See how the dust hangs gold in it? There. Something, at least. | The sun does that all day long, and never raises its voice.
+bl.creep: It had a light in it, and nobody had shown it how to carry one. | It burned the wrong way: inward, and then all at once. | Look up, not in. There's nothing down there to see.
+bl.hurt: Look to me! Follow the light! There you are. | It'll be white for a moment, and then the colors come back. Wait for them. | I turned away for a breath. For one breath!
+@sovereign
+bl.tnt: IT IS COUNTING. GET BEHIND ME. | I WILL STAND ON IT. | SMALL FIRE. LARGE INTENTIONS.
+bl.boom: LOUD. I USED TO BE LOUDER. | THE HOLE IS SMALLER THAN MINE WERE. | NOBODY BLINKED. GOOD. I BLINKED.
+bl.creep: IT ENDED ITSELF TO REACH YOU. I UNDERSTOOD THAT, ONCE. | IT DID NOT ASK MY PERMISSION. | GREEN. ANGRY. BRIEF.
+bl.hurt: WHO DID THIS. ...IT IS ALREADY GONE. UNFAIR. | YOU ARE STILL HERE. SAY SO. SAY IT AGAIN. | NEXT TIME I WILL BE THE WALL.
+@glitch
+bl.tnt: "T1M3R D3T3CT3D! T1M3R D3T3CT3D! G0 G0 G0!" | "3NT1TY: PR1M3D. 4DV1C3: B3 3LS3WH3R3." | "FUS3 = 80. FUS3 = 60. WHY 4R3 Y0U ST1LL H3R3?"
+bl.boom: "L4G SP1K3. S0RRY. TH4T 0N3 W4SN'T M3." | "BL0CKS D3L3T3D: M4NY. UND0: N0T F0UND." | "P4RT1CL3S: 4LL 0F TH3M."
+bl.creep: "CR33P3R.3X3 H4S ST0PP3D W0RK1NG." | "H3 0NLY H4D 0N3 FUNCT10N. H3 C4LL3D 1T." | "UNH4NDL3D 3XC3PT10N: H1M."
+bl.hurt: "H34RTS: M1SS1NG. WH0 T00K TH3M? G1V3 TH3M B4CK." | "R3B00T1NG FR13ND... PL34S3 W41T... PL34S3." | "KN0CKB4CK 4PPL13D. FR13ND ST1LL 1N B0UNDS. PH3W."
+@gdoodle
+bl.tnt: (HONK! HONK HONK HONK! That's four honks! Four is RUN!) | (she's picked up every golden thing she owns, and she's LEAVING) | (she fluffs up to twice her size at the fizzing thing. It doesn't care. She's shocked.)
+bl.boom: (feathers. Just feathers, coming down slowly. She's fine. She's FURIOUS.) | (HONK?! ...Honk? ...She can't hear her own honk. HONK!) | (she turns round three times, sits, and refuses to discuss it)
+bl.creep: (it got dirt on her GOLD. She's going to need a minute.) | (she honks into the hole. It honks back. Rude.) | (she chased off a king, once. That thing didn't even let her START.)
+bl.hurt: (she puts one wing over you. It's warm under there. It smells of pennies.) | (she pecks the soot off you. Ow. Lovingly. Ow.) | (she honks for a doctor. There's no doctor. She honks LOUDER.)
+@gem
+bl.tnt: D: D: D: | :O !! (it draws an arrow. It's pointing AWAY.) | @_@ (it draws a clock with hardly any clock left)
+bl.boom: O_O | x_x ...:) | (it draws the bang, with rays coming off it. It's quite pleased with the rays.)
+bl.creep: :O ...:( | (it draws a green face, and then rubs it out) | >_< (it fills the hole in, on paper)
+bl.hurt: D: !! (it draws a heart, and holds it against you) | :( (it's drawn you with all your arms and legs on, to be sure) | T_T ... :)
+@keeper
+bl.tnt: That's a thread that wants burning! Let GO of it! | Somebody's lit the loose end! Run, run! | I can't snip it in time! My scissors are in the basket!
+bl.boom: Oh, look at that! Years of stitches, gone! | What a tear! You'd never hide a seam in THAT. | Shake yourself off. There's sky in your hair.
+bl.creep: All knot, that one. Pulled too tight for too long. | It unraveled all at once. They do, if nobody minds them. | I'd have found it an end to hold, if it had waited.
+bl.hurt: You're frayed! Sit, sit, let me catch it before it runs! | I felt the thread jump! I thought... never mind what I thought. | A few stitches. You'll have a nice neat scar to show people.
+@vexis
+bl.tnt: Ignition. You have four seconds. Use them. | Step away. I would be displeased to lose you to chemistry. | It is primitive. It will work perfectly well. MOVE.
+bl.boom: Crude. Effective. We used to call that a greeting. | The echo came back nine times. It is a big world, for such a small one. | Debris is still falling. Hold my arm. That is a suggestion.
+bl.creep: No crew, no commander, one order. I have known ships like it. | It had no return course plotted. | A living weapon that nobody ever told to stop.
+bl.hurt: Damage report. ...I am asking how you FEEL. | You were inside the blast radius. I was not. That is the wrong way round. | Your hands are shaking. So are mine. We shall say it was the ground.
