@@ -78,7 +78,7 @@ def toes(cx, h, pv, u, nail=None, y=0.0, light=0):
         if far: n.append(((a + m * 1.5, y + up - 0.11, z - 0.05 - far), (b - m * 1.5, y + up + 0.04, z - 0.05)))
         for lo, hi in n:
             out.append(el(lo, hi, 'nail', pv, uv=full, faces=('up', 'north', 'east', 'west', 'down'), rot=rot, light=light))
-            for f in out[-1]['faces'].values(): f['tintindex'] = 0
+            for f in out[-1]['faces'].values(): f['tintindex'] = i % 2                    # (every other toe has a color of its own: the same one, unless it's two-tone)
     return out
 
 
@@ -126,7 +126,7 @@ def _bands(cx, h, right, pv, y=0.0):
     return els
 
 
-def _tint(c): return [{'type': 'minecraft:custom_model_data', 'index': 0, 'default': c}]
+def _tint(c): return [{'type': 'minecraft:custom_model_data', 'index': i, 'default': c} for i in (0, 1)]
 PLAIN = {'ce': 0xDDEAF3, 'kb': 0xFFF1DC}                                        # (a nail with nothing on it. Everybody else's: 0xF3DCCB)
 
 

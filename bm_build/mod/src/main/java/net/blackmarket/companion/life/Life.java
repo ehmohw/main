@@ -73,7 +73,7 @@ public final class Life {
 		Vec3 laidAt, riseAt; float laidYaw; int noSleepUntil;
 		float holdYaw, holdNow; int holdTill; double nest = Double.NaN;       // (nest: curled up on something that high)
 		//                               // (busy with something: the way it's turned, till then)
-		String sat = ""; int satAt, satEnds, heldAt; float satYaw;                     // (a sitting move of SitPose's, and since when: Seat has its skirt follow it)   // [skirts]
+		String sat = ""; int satAt, satEnds, heldAt; float satYaw; Vec3 root;                     // (a sitting move of SitPose's, and since when: Seat has its skirt follow it)   // [skirts]
 		String later = ""; int laterFor;                         // (told to sit while it's still walking over: once it's there)   // [skirts]
 		float seatYaw; boolean edge;                                            // (its seat's got an edge its legs hang over)
 		int sitSince = -1;                                       // (when it was told to sit: a cushion only for a sit that holds)
@@ -106,7 +106,7 @@ public final class Life {
 	 *  animation let go, the bonds saved. */
 	public static void stopping() {
 		Barefoot.stopping();   // [feet]
-		Fiddle.stopping();
+		Fiddle.stopping(); Brew.stopping(); Match.stopping();
 		Seat.stopping();   // [skirts]
 		Dreams.stopping(); Pranks.stopping(); Town.stopping();
 		Forms.stopping(); Blasts.stopping(); Handover.stopping(); Away.stopping(); Bits.stopping(); Heard.save(); Chatter.stopping(); Sights.stopping(); Hearts.stopping(); Travelling.stopping(); Pearlman.stopping(); Dangers.stopping(); Gear.stopping(); Perils.stopping(); Opinions.stopping(); Homecoming.stopping(); Doubles.stopping(); Wardrobe.stopping(); Doings.stopping(); Dress.stopping(); Outdoors.stopping(); Haunts.stopping(); Trance.stopping(); Chase.stopping(); Temper.stopping(); Modes.stopping(); Squabbles.stopping(); for (S st : STATES.values()) { drop(st); if (st.lying != 0) up(st); } HomeLife.stopping(server); Bonds.save(); }
@@ -150,7 +150,7 @@ public final class Life {
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STARTED.register(Pranks::load);
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(sv -> { if (Roster.ready()) { Pranks.run(); try { Duo.run(); Zoomies.run(); Lounge.run(); Care.run(); for (ServerPlayer q : sv.getPlayerList().getPlayers()) March.run(q); } catch (Exception x) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: the household", x); } } });
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STARTED.register(Town::load);
-		ServerTickEvents.END_SERVER_TICK.register(sv -> { if (Roster.ready() && now % 20 == 7) try { Town.tick(sv); Quiet.tick(sv); for (ServerPlayer q : sv.getPlayerList().getPlayers()) Zoomies.tick(q); } catch (Exception x) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: the household", x); } });
+		ServerTickEvents.END_SERVER_TICK.register(sv -> { if (Roster.ready() && now % 20 == 7) try { Town.tick(sv); Quiet.tick(sv); Brew.tick(sv); Match.tick(sv); for (ServerPlayer q : sv.getPlayerList().getPlayers()) Zoomies.tick(q); } catch (Exception x) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: the household", x); } });
 		ServerTickEvents.END_SERVER_TICK.register(sv -> { if (Roster.ready() && now % 20 == 13) try { Headroom.tick(); Outdoors.tide(sv); Dreams.tick(); Pranks.tick(sv); } catch (Exception x) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: headroom", x); } });
 	}
 
@@ -295,6 +295,8 @@ public final class Life {
 	/** (/bmcompanion prank) */
 	public static int prank(ServerPlayer p, String kind) { return kind.equals("even") ? Pranks.due(p) : Pranks.now(p, kind) ? 1 : 0; }
 	/** (body/FollowerAI) it isn't stuck: it's sat down with its legs out, or is where a moment of its own has it */
+	/** (FollowOwnerGoalMixin) */
+	public static boolean still(TamableAnimal f) { S st = STATES.get(f); return st != null && st.lying != 0; }
 	public static boolean settled(TamableAnimal f) {
 		S st = STATES.get(f);
 		if (st == null) return false;
@@ -345,6 +347,7 @@ public final class Life {
 	public static void holdSleepers() {
 		Barefoot.hold();   // [feet]
 		Care.hold(); Lounge.still();
+		for (S st : STATES.values()) pin(st);
 		for (S st : STATES.values()) {
 			if (steady(st)) { if (st.f.level().getServer() != null && st.heldAt != now) { st.heldAt = now; float d = net.minecraft.util.Mth.wrapDegrees(st.holdYaw - st.holdNow); st.holdNow += Math.max(-16, Math.min(16, d)); } st.f.setYRot(st.holdNow); st.f.setYBodyRot(st.holdNow); st.f.setYHeadRot(st.holdNow); }
 			if (st.exert > 0 && now >= st.exert) loosen(st);
@@ -357,7 +360,8 @@ public final class Life {
 			double x = st.f.getX() - st.laidAt.x, z = st.f.getZ() - st.laidAt.z, d = x * x + z * z;
 			if (!Double.isNaN(st.nest) && d < 1) st.f.setPos(st.laidAt.x, st.nest, st.laidAt.z);
 			else if (d > 1e-6 && d < 1) st.f.setPos(st.laidAt.x, st.f.getY(), st.laidAt.z);
-			if (d < 1) { st.f.setDeltaMovement(0, Math.min(0, st.f.getDeltaMovement().y), 0); st.f.setYRot(st.laidYaw); st.f.setYBodyRot(st.laidYaw); st.f.setYHeadRot(st.laidYaw); }
+			if (d >= 1 && d < 2.5 * 2.5) st.f.setPos(st.laidAt.x, st.f.getY(), st.laidAt.z);
+			if (d < 2.5 * 2.5) { st.f.setDeltaMovement(0, Math.min(0, st.f.getDeltaMovement().y), 0); st.f.setYRot(st.laidYaw); st.f.setYBodyRot(st.laidYaw); st.f.setYHeadRot(st.laidYaw); }
 		}
 	}
 
@@ -370,6 +374,25 @@ public final class Life {
 		st.holdYaw = yaw; st.holdTill = now + ticks;
 	}
 	static void letGo(S st) { st.holdTill = 0; }
+	/** asleep, sat down, holding a pose or busy with something: it's not going anywhere, whatever wants it to */
+	static boolean rooted(S st) { return !st.f.isRemoved() && !st.f.isPassenger() && st.f.getTarget() == null && (st.lying != 0 || !st.sat.isEmpty() && now < st.satEnds - SitPose.UP || Care.on(st) || Lounge.on(st) || steady(st) && st.moveTo == null); }
+	/**
+	 * The owner: "I've seen followers gliding around whilst sleeping and doing other things, often sliding without even walking". Whatever it was (following a stand nobody sees, a shove from somebody going by, a push from the pack), it all came to this: something moved a body that wasn't
+	 * walking. So it's put back, before anybody's told it moved. Only a jump of more than a couple of blocks is meant (it's been fetched, or put somewhere)
+	 */
+	private static void pin(S st) {
+		if (!rooted(st)) { st.root = null; return; }
+		Vec3 at = st.lying != 0 && st.laidAt != null ? st.laidAt : Care.spot(st) != null ? Care.spot(st) : st.root, is = st.f.position();
+		if (at == null || at.distanceToSqr(is) > 2.5 * 2.5) { st.root = is; return; }
+		st.root = at;
+		double dx = at.x - is.x, dz = at.z - is.z, d = Math.sqrt(dx * dx + dz * dz);
+		if (d < 1e-4) return;
+		// (Care's last couple of inches are its own: hold)
+		if (Care.spot(st) != null && st.lying == 0) return;
+		st.f.setPos(at.x, st.f.getY(), at.z);
+		if (!st.f.getNavigation().isDone()) st.f.getNavigation().stop();
+		st.f.setDeltaMovement(0, Math.min(0, st.f.getDeltaMovement().y), 0);
+	}
 	static boolean steady(S st) { return now < st.holdTill && st.lying == 0 && !st.f.isPassenger() && !st.f.isRemoved() && st.f.getTarget() == null; }
 
 	/** (body/Glue, once a body's parts are where the pack wants them) a sleeper lies the way it lay down: the pack goes on turning it to its owner, right across the bed */
@@ -628,6 +651,8 @@ public final class Life {
 		private Vec3 mark; private int looks, aside, side = 1;
 		public Walk(TamableAnimal f) { this.f = f; setFlags(EnumSet.of(Flag.MOVE)); }
 		S st() { return STATES.get(f); }
+		/** (every other tick, as goals go, its last steps were a step and a stop) */
+		@Override public boolean requiresUpdateEveryTick() { return true; }
 		@Override public boolean canUse() {
 			S st = st();
 			return st != null && st.moveTo != null && now >= st.rising && !getting(st) && !busy(st) && f.getTarget() == null && f.getOwner() != null && f.distanceToSqr(f.getOwner()) < 24 * 24;
@@ -636,6 +661,7 @@ public final class Life {
 		@Override public void tick() {
 			S st = st();
 			if (st == null || st.moveTo == null) return;
+			if (steady(st) && st.moveDist > 0) letGo(st);                                         // (off somewhere: it faces where it's going)
 			if (st.moveToE != null) {
 				if (!st.moveToE.isAlive() || st.moveToE.isRemoved()) { st.moveTo = null; st.moveToE = null; return; }
 				st.moveTo = st.moveToE.position();
@@ -648,20 +674,26 @@ public final class Life {
 			}
 			double fx = f.getX() - st.moveTo.x, fz = f.getZ() - st.moveTo.z;
 			// (whoever's standing in its way, you or one of them, pushes back just as hard as it walks: a path knows nothing of people, and it stood there treading the floor till it gave up, and did the dishes from where it was. So it goes round)
-			if (++looks >= 7) { if (mark != null && f.position().distanceToSqr(mark) < 0.2 * 0.2 && fx * fx + fz * fz > 0.7 * 0.7) { side = -side; aside = 7; } mark = f.position(); looks = 0; }
+			if (++looks >= 14) { if (mark != null && f.position().distanceToSqr(mark) < 0.2 * 0.2 && fx * fx + fz * fz > 0.7 * 0.7) { side = -side; aside = 14; } mark = f.position(); looks = 0; }
 			if (aside > 0) {
 				aside--;
 				var pa = f.getNavigation().getPath(); Vec3 to = pa != null && !pa.isDone() ? Vec3.atBottomCenterOf(pa.getNextNodePos()) : st.moveTo, way = to.subtract(f.position()).multiply(1, 0, 1);
 				if (way.lengthSqr() < 0.04) way = st.moveTo.subtract(f.position()).multiply(1, 0, 1);
 				way = way.normalize(); Vec3 by = new Vec3(-way.z * side, 0, way.x * side);
 				if (!f.level().noBlockCollision(f, f.getBoundingBox().move(by.scale(0.5)))) { side = -side; by = by.scale(-1); }
-				if (f.level().noBlockCollision(f, f.getBoundingBox().move(by.scale(0.3)))) f.setDeltaMovement(f.getDeltaMovement().add(by.scale(0.17)));
+				if (f.level().noBlockCollision(f, f.getBoundingBox().move(by.scale(0.3)))) f.setDeltaMovement(f.getDeltaMovement().add(by.scale(0.085)));
 			}
 			if (st.moveDist < 0.6 && fx * fx + fz * fz < 2.2 * 2.2 && Math.abs(f.getY() - st.moveTo.y) < 1.1 && Headroom.way(f, st.moveTo)) {   // (3.4f: a spot to stand on exactly -
 				f.getNavigation().stop();                                                                          //  the last steps straight there; a
 				// (a spot it's to hold: gently, the last of the way, and still once it's there - it ran on past, and hopped up on the shelf)
 				double off = fx * fx + fz * fz;
 				if (st.moveDist == 0 && off < 0.15 * 0.15) { f.setDeltaMovement(0, f.getDeltaMovement().y, 0); f.getMoveControl().setWait(); return; }
+				// (it's behind it, or off to one side: round first, and then the step. It went there sideways, turning as it went)
+				float want = (float) Math.toDegrees(Math.atan2(fx, -fz)), by = net.minecraft.util.Mth.wrapDegrees(want - f.yBodyRot);
+				if (off > 0.1 * 0.1 && Math.abs(by) > 40 && f.onGround()) {
+					float y = f.yBodyRot + Math.clamp(by, -26f, 26f); f.setYRot(y); f.setYBodyRot(y); f.setYHeadRot(y);
+					f.getMoveControl().setWait(); f.setDeltaMovement(0, f.getDeltaMovement().y, 0); return;
+				}
 				f.getMoveControl().setWantedPosition(st.moveTo.x, st.moveTo.y, st.moveTo.z, st.moveDist == 0 && off < 0.8 ? 0.35 : st.speed);             //  path calls the block "reached" a block early)
 				return;
 			}

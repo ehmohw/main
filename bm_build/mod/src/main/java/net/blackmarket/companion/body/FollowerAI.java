@@ -205,6 +205,7 @@ public final class FollowerAI {
 
 		@Override
 		public boolean canUse() {
+			if (net.blackmarket.companion.life.Life.settled(f)) return false;             // (at something: it isn't to be shuffled off it)
 			if (cooldown > 0) { cooldown--; return false; }
 			if (!(f.level() instanceof ServerLevel level)) return false;
 			if (!f.isAlive() || f.isOrderedToSit() || f.isInSittingPose() || f.isPassenger() || f.isNoAi()
@@ -261,6 +262,7 @@ public final class FollowerAI {
 		CalmFaceOwnerGoal(TamableAnimal f) { this.f = f; setFlags(java.util.EnumSet.of(Flag.LOOK)); }
 		@Override
 		public boolean canUse() {
+			if (f.entityTags().contains("bm.rmpet")) return false;                       // (at home that's its stand)
 			LivingEntity o = f.getOwner();
 			return o != null && o.isAlive() && o.level() == f.level() && f.getTarget() == null
 				&& !f.isOrderedToSit() && !f.isPassenger() && !f.isNoAi() && !f.entityTags().contains("bm.lfh")

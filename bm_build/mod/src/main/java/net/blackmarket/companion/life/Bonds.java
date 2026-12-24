@@ -37,6 +37,7 @@ public final class Bonds {
 		public java.util.Set<String> worn = new java.util.HashSet<>(); public Map<String, Integer> beats = new HashMap<>();      // (3.6i: Wardrobe's, what it has worn; Homecoming's, how far it's got)
 		public boolean vanished;               // (3.6e, Modes: it saw you go into spectator, and hasn't had it out with you yet)
 		public boolean greeted, kindred;       // (3.5v, Hearts: its first hello said; its keepsake given)
+		public boolean matching, matched;      // (3.7o, Match: its piece is on you; it's said so)
 		public int mood, wish = -1, wishes;    // (-100..100; the wish you took on; how many it's had)
 		public long wishDay = -1;
 		public String feel = "", about = ""; public long feelTill, since = -1, cheered = -1;      // (Ties: a mood with a reason, till when; a pair's: the day they fell out; the day somebody last cheered it up)

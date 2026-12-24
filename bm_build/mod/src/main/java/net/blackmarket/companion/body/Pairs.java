@@ -173,7 +173,7 @@ public final class Pairs {
 	/** the pack's strike check would get past its holds: counts the cooldown down here, as its first line does */
 	static boolean strikeReady(Strike t, Entity e, ServerLevel lvl) {
 		Integer cd = Faces.get(e, prcd);
-		if (cd != null && cd >= 1) { Faces.set(e, prcd, cd - 1); return false; }
+		if (cd != null && cd >= 1) { Faces.set(e, prcd, Math.max(0, cd - (cd % 2 == 0 && net.blackmarket.companion.life.Hearts.spirits(e) ? 2 : 1))); return false; }       // (in high spirits: ready sooner)
 		for (Hold h : t.holds) {
 			Objective o = sb.getObjective(h.obj);
 			boolean m = o != null && matches(Faces.get(e, o), h);

@@ -115,7 +115,8 @@ public final class Rooms {
 		net.minecraft.world.entity.Mob pet; RoomLife.Perch perch; Props.Prop prop; String lastAct = "", heard = ""; long prayed = -1, fought = -1; int acUntil, acStep, heardAt = -100000, bothered = -100000, nextParty, nextCall; boolean sat, quiet, snoop, took, quit; int snoops; // (RoomLife)
 		boolean toss;                                    // (stock: something old goes, and something new comes)
 		Vec3 nest;                                        // (Nests: what it's asleep on, if that isn't a bed)
-		int tries, noSink;                                // (RoomLife.short_: how often it's tried to get to what it's doing; and no more of that till then)
+		int brewAt;                                       // (Brew: another cup, by then)
+		int tries, noSink, nearAt;                                // (RoomLife.short_: how often it's tried to get to what it's doing; and no more of that till then)
 		int dishes;                                       // (Town: eaten off since the last washing up)
 		int astray, awake;                                                  // (woken: no bed till then)
 		Crew.Info info() { return Rooms.info(r.key); }
@@ -386,6 +387,9 @@ public final class Rooms {
 
 	/** (Touch) is it one of p's, at home? */
 	static boolean yours(ServerPlayer p, Entity f) { for (Live l : LIVE.values()) if (l.host == f) return l.r.owner.equals(p.getUUID().toString()); return false; }
+
+	/** (Match) how a resident is with whoever it lives with */
+	static Bonds.Memo memo(Entity f) { for (Live l : LIVE.values()) if (l.host == f) return Bonds.peek(UUID.fromString(l.r.owner), l.r.key); return null; }
 
 	/** (Handover) the one of p's that's at home, right by p */
 	static Live resident(ServerPlayer p, String key) {

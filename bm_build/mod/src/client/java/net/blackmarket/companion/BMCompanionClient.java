@@ -91,6 +91,7 @@ public class BMCompanionClient implements ClientModInitializer {
 		ClientPlayNetworking.registerGlobalReceiver(BmPayload.ToClient.TYPE, (msg, ctx) -> ctx.client().execute(() -> {
 			var t = msg.tag();
 			String kind = t.getStringOr("screen", "");
+			if (kind.equals("match")) { net.blackmarket.companion.wear.MatchLayer.update(t); return; }
 			var sc = ctx.client().gui.screen();
 			if (kind.equals("bodies")) { net.blackmarket.companion.body.ClientBodies.update(t); net.blackmarket.companion.life.ClientLife.bodies(t); return; }
 			if (net.blackmarket.companion.life.ClientLife.handle(kind, t)) return;      // (3.4a: follower life - their states, gestures, lines)      // (3.2j: custom mobs' bodies, for your crosshair)
@@ -113,8 +114,10 @@ public class BMCompanionClient implements ClientModInitializer {
 		}));
 		// 3.2j: the 3D wings and KillerWatt's tendrils, drawn as part of the player (WearLayer)
 		net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback.EVENT.register((type, renderer, helper, ctx) -> {
-			if (renderer instanceof net.minecraft.client.renderer.entity.player.AvatarRenderer<?> ar)
+			if (renderer instanceof net.minecraft.client.renderer.entity.player.AvatarRenderer<?> ar) {
+				helper.register(new net.blackmarket.companion.wear.MatchLayer((net.minecraft.client.renderer.entity.RenderLayerParent<net.minecraft.client.renderer.entity.state.AvatarRenderState, net.minecraft.client.model.player.PlayerModel>) (Object) ar));
 				helper.register(new net.blackmarket.companion.wear.WearLayer((net.minecraft.client.renderer.entity.RenderLayerParent<net.minecraft.client.renderer.entity.state.AvatarRenderState, net.minecraft.client.model.player.PlayerModel>) (Object) ar));
+			}
 		});
 		// (3.2l: an armour set's piece names the trick the whole set does with the mod - gear/Kit)
 		net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback.EVENT.register((stack, ctx, flag, lines) -> {

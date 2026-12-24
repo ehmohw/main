@@ -396,6 +396,7 @@ public final class Barefoot {
 	}
 
 	// ------------------------------------------------------------------------------------------------ nails
+	static void redress(TamableAnimal f) { Pair a = PAIRS.get(f); if (a != null && a.now == At.OFF) dress(a); }
 	/** a coat of polish (0: off with what's on), sitting where it is; its shoes are off already */
 	static boolean nails(TamableAnimal f, int color, float yaw) {
 		Pair a = PAIRS.get(f);
@@ -504,7 +505,7 @@ public final class Barefoot {
 		String want = (c == 0 ? "unshod_" : "polish_") + m;
 		ItemStack it = Seat.as(d, want);
 		var was = it.getOrDefault(DataComponents.CUSTOM_MODEL_DATA, net.minecraft.world.item.component.CustomModelData.EMPTY);
-		it.set(DataComponents.CUSTOM_MODEL_DATA, new net.minecraft.world.item.component.CustomModelData(floats(was.floats(), a.len[foot], a.wigAt, a.wigTicks), List.of(RoomShoes.gold(a.who, a.st.r.key)), was.strings(), c == 0 ? List.of() : List.of(c)));
+		it.set(DataComponents.CUSTOM_MODEL_DATA, new net.minecraft.world.item.component.CustomModelData(floats(was.floats(), a.len[foot], a.wigAt, a.wigTicks), List.of(RoomShoes.gold(a.who, a.st.r.key)), was.strings(), c == 0 ? List.of() : List.of(c, RoomShoes.second(a.who, a.st.r.key, c))));
 		var acc = (net.blackmarket.companion.mixin.ItemDisplayAccess) d;
 		if (!ItemStack.isSameItemSameComponents(acc.bm$item(), it)) acc.bm$set(it);
 	}

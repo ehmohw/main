@@ -83,11 +83,11 @@ public final class ShoePose {
 		float down = down(r), drop = key(t, 0, 0, 12, down);
 		float[] on = { key(t, 14, 0, 24, 1, 56, 1, 64, 0), key(t, 66, 0, 76, 1, 108, 1, 116, 0) };
 		float both = on[0] + on[1], show = key(t, 116, 0, 126, 1);
-		float lean = 25 * both - 9 * show + key(t, 0, 0, 8, 5), turn = -5 * on[0] + 9 * on[1];
+		float lean = 17 * both - 9 * show + key(t, 0, 0, 8, 5), turn = -5 * on[0] + 9 * on[1];
 		p.shift.set(0, -drop, 0); p.fold = drop / down;
 		Quaternionf body = new Quaternionf().rotateY(turn * D).rotateX(lean * D);
 		p.to.put("body", body); p.to.put("chest", body); p.to.put("skirt", new Quaternionf());
-		for (int i = 0; i < 2; i++) p.leg[i] = key(t, 0, 0, 12, -83) - 24 * on[i] - show * (6 + 5 * (float) Math.sin(clock * 0.22 + i * 2.4));
+		for (int i = 0; i < 2; i++) p.leg[i] = key(t, 0, 0, 12, -83) - 33 * on[i] - show * (6 + 5 * (float) Math.sin(clock * 0.22 + i * 2.4));
 		legs(p, r, drop, 0, 0);
 		float waist = r.waist() * r.k() - drop, dab = 0.022f * (float) Math.sin(clock * 0.5), up = 0.012f * (float) Math.sin(clock * 0.9);
 		Vector3f right = new Vector3f(-0.30f, Math.max(0.10f, 0.80f - drop), 0.14f), left = new Vector3f(right).mul(-1, 1, 1);
@@ -97,24 +97,24 @@ public final class ShoePose {
 		}
 		right.lerp(new Vector3f(-0.38f, 0.04f, -0.30f), show); left.lerp(new Vector3f(0.38f, 0.04f, -0.30f), show);
 		arm(p, r, 0, right, body, waist); arm(p, r, 1, left, body, waist);
-		p.to.put("head", new Quaternionf().rotateY(turn * D).rotateZ(9 * show * (float) Math.sin(clock * 0.09) * D).rotateX((lean * 0.6f + 16 * both + 24 * show) * D));
+		p.to.put("head", new Quaternionf().rotateY(turn * D).rotateZ(9 * show * (float) Math.sin(clock * 0.09) * D).rotateX((lean * 0.35f + 5 * both + 24 * show) * D));
 		return p;
 	}
 
 	/** sat down with its legs out, and a little lotion for its heels: one foot drawn up, and then the other */
 	static Pose cream(Rig r, float t, float clock) {
 		Pose p = new Pose(); float down = down(r), drop = key(t, 0, 0, 12, down);
-		float[] on = { key(t, 40, 0, 52, 1, 132, 1, 142, 0), key(t, 144, 0, 156, 1, 236, 1, 246, 0) }; float both = on[0] + on[1], lean = 25 * both + key(t, 0, 0, 8, 6), rub = (float) Math.sin(clock * 0.2);
+		float[] on = { key(t, 40, 0, 52, 1, 132, 1, 142, 0), key(t, 144, 0, 156, 1, 236, 1, 246, 0) }; float both = on[0] + on[1], lean = 17 * both + key(t, 0, 0, 8, 6), rub = (float) Math.sin(clock * 0.2);
 		p.shift.set(0, -drop, 0); p.fold = drop / down;
 		Quaternionf body = new Quaternionf().rotateX(lean * D);
 		p.to.put("body", body); p.to.put("chest", body); p.to.put("skirt", new Quaternionf());
-		for (int i = 0; i < 2; i++) p.leg[i] = key(t, 0, 0, 12, -83) - 22 * on[i];
+		for (int i = 0; i < 2; i++) p.leg[i] = key(t, 0, 0, 12, -83) - 32 * on[i];
 		legs(p, r, drop, 0, 0);
 		float waist = r.waist() * r.k() - drop;
 		Vector3f right = new Vector3f(-0.06f, waist + 0.16f, 0.30f), left = new Vector3f(0.06f, waist + 0.22f, 0.30f);
 		for (int i = 0; i < 2; i++) { right.lerp(new Vector3f(p.foot[i]).add(-0.08f, 0.04f + 0.05f * rub, -0.02f), on[i]); left.lerp(new Vector3f(p.foot[i]).add(0.08f, 0.04f - 0.05f * rub, -0.02f), on[i]); }
 		arm(p, r, 0, right, body, waist); arm(p, r, 1, left, body, waist);
-		p.to.put("head", new Quaternionf().rotateX((lean * 0.6f + 14 * both + 6) * D));
+		p.to.put("head", new Quaternionf().rotateX((lean * 0.35f + 5 * both + 5) * D));
 		return p;
 	}
 

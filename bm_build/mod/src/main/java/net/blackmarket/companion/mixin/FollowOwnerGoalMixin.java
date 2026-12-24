@@ -44,4 +44,8 @@ public abstract class FollowOwnerGoalMixin {
 		double k = d > 6.0 ? 1.0 + Math.min(0.8, (d - 6.0) / 10.0) : 1.0;
 		navigation.setSpeedModifier(speedModifier * k);
 	}
+
+	/** At home its owner's a stand nobody sees (life/Rooms), and following it was most of the gliding about: whatever they were at held them to it, and this walked them back to the stand, a tick of each. (The room has its own tether) */
+	@Inject(method = { "canUse", "canContinueToUse" }, at = @At("HEAD"), cancellable = true)
+	private void bmcompanion$home(org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<Boolean> cir) { if (tamable.entityTags().contains("bm.rmpet") || net.blackmarket.companion.life.Life.still(tamable)) cir.setReturnValue(false); }
 }

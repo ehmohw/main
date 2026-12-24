@@ -106,6 +106,7 @@ public final class Pack {
 			if (e.kind.equals("worn")) c.putBoolean("on", has(p, "bm.rqw_" + e.iid));
 			list.add(c);
 		}
+		net.blackmarket.companion.life.Match.entries(p, list);                    // (3.7o: what your Kindred have given you to wear)
 		t.put("entries", list);
 		ListTag cats = new ListTag(); CATS.forEach(c -> cats.add(StringTag.valueOf(c))); t.put("cats", cats);
 		ListTag pk = new ListTag(); PACKABLE.forEach(c -> pk.add(StringTag.valueOf(c))); t.put("packable", pk);
@@ -119,6 +120,7 @@ public final class Pack {
 		switch (op) {
 			case "rp_open" -> {}
 			case "rp_use" -> {
+				if (net.blackmarket.companion.life.Match.toggle(p, ask.getStringOr("iid", ""))) break;
 				Entry e = BY.get(ask.getStringOr("iid", ""));
 				if (e != null && count(s, p, e) > 0) Ui.run(s, p, e.iid.equals("pwheel") ? "" : "THE RAT PACK", "tag @s remove bm.rqtb", "function bm:p277/e/" + e.iid);      // (3.2n: the wheel opens its Partners page - not held back as the Pack's own)
 			}

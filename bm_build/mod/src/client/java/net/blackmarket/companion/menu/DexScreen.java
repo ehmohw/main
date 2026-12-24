@@ -148,7 +148,8 @@ public class DexScreen extends Screen {
 			int i = (r + scroll) * COLS + c;
 			if (i >= l.size()) break;
 			One a = l.get(i); int cx = x0 + 9 + c * CELL, cy = gridY() + r * CELL; boolean sel = a == o, hov = mx >= cx && mx < cx + CELL - 2 && my >= cy && my < cy + CELL - 2, m = met(a);
-			Pixel.rect(g, cx, cy, cx + CELL - 2, cy + CELL - 2, sel ? 0xFFFFFFFF : hov ? 0xFFB8AECB : 0xFF000000);
+			boolean kin = m && mine.get(a.key).getBooleanOr("kin", false);                                  // (3.7o: Kindred: in a gold frame)
+			Pixel.rect(g, cx, cy, cx + CELL - 2, cy + CELL - 2, sel ? 0xFFFFFFFF : hov ? 0xFFB8AECB : kin ? 0xFFFFCA38 : 0xFF000000);
 			Pixel.rect(g, cx + 1, cy + 1, cx + CELL - 3, cy + CELL - 3, m ? Pixel.opaque(Pixel.mul(a.col, 0.45)) : 0xFF25222C);
 			if (m) g.blit(GuiPipeline.TEXTURED, new BmMenus.Who(a.key, a.col).head(), cx + 1, cy + 1, 0, 0, 20, 20, 32, 32, 32, 32);
 			else g.text(f, Component.literal("?"), cx + 8, cy + 7, 0xFF6A6478, false);
@@ -171,6 +172,11 @@ public class DexScreen extends Screen {
 		g.text(f, Component.literal(m ? cap(o.name) : "???").withStyle(s -> s.withBold(true)), rx + 9 + f.width(no), y0 + 13, 0xFFFFFFFF, true);
 		if (m) { String k = o.kind; int kx = x1 - 12 - f.width(k); if (kx > rx + 22 + f.width(no) + f.width(Component.literal(cap(o.name)).withStyle(s -> s.withBold(true)))) g.text(f, Component.literal(k), kx, y0 + 13, 0xFFE8E0F4, false); }
 		Pixel.well(g, rx, top, mid, mb, m ? Pixel.mul(col, 0.22) : 0x15121B);
+		if (m && c.getBooleanOr("kin", false)) {
+			int a0 = 0xFFFFCA38, a1 = 0xFF9A6A18, a2 = 0xFFFFF0B0;
+			for (int i = 0; i < 2; i++) { int q = i == 0 ? a0 : a1; Pixel.rect(g, rx + i, top + i, mid - i, top + i + 1, q); Pixel.rect(g, rx + i, mb - i - 1, mid - i, mb - i, q); Pixel.rect(g, rx + i, top + i, rx + i + 1, mb - i, q); Pixel.rect(g, mid - i - 1, top + i, mid - i, mb - i, q); }
+			for (int[] q : new int[][] { { rx, top }, { mid - 5, top }, { rx, mb - 5 }, { mid - 5, mb - 5 } }) { Pixel.rect(g, q[0], q[1], q[0] + 5, q[1] + 5, a1); Pixel.rect(g, q[0] + 1, q[1] + 1, q[0] + 4, q[1] + 4, a0); Pixel.rect(g, q[0] + 2, q[1] + 2, q[0] + 3, q[1] + 3, a2); }
+		}
 		long t = System.currentTimeMillis();
 		if (!dragging && last != 0) turn += Math.min(100, t - last) * 0.02f;
 		last = t;

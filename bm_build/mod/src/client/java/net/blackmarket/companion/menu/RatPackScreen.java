@@ -46,16 +46,21 @@ public class RatPackScreen extends MultiButtonDialogScreen {
 	static final List<Tab> TABS = List.of(
 		new Tab("pocket", "Pocket", -1), new Tab("keys", "Keyring", -1), new Tab("charms", "Charms", -1), new Tab("maps", "Maps", -1),
 		new Tab("mounts", "Mounts", -1), new Tab("rpow", "Powers", -1), new Tab("rpas", "Passives", -1), new Tab("rmat", "Materials", -1),
-		new Tab("rarm", "Arms", -1), new Tab("bags", "Bags", 8667), new Tab("cols", "Collectors", 8668),
+		new Tab("rarm", "Arms", -1), new Tab("match", "Matching", -1), new Tab("bags", "Bags", 8667), new Tab("cols", "Collectors", 8668),
 		new Tab("settings", "Settings", 8669));
 
 	/** what each part of the Pack is for (the line above its slots) */
-	static final Map<String, String> HINT = Map.of(
-		"pocket", "Things you use", "keys", "Keys count as carried",
-		"charms", "Charms work while on", "maps", "Sealed treasure maps",
-		"mounts", "Mounts you can call", "rpow", "Powers you use",
-		"rpas", "Passives work on the Pack", "rmat", "Materials, kept safe",
-		"rarm", "Arms, kept as they were");
+	static final Map<String, String> HINT = Map.ofEntries(
+		Map.entry("pocket", "Things you use"),
+		Map.entry("keys", "Keys count as carried"),
+		Map.entry("charms", "Charms work while on"),
+		Map.entry("maps", "Sealed treasure maps"),
+		Map.entry("mounts", "Mounts you can call"),
+		Map.entry("rpow", "Powers you use"),
+		Map.entry("rpas", "Passives work on the Pack"),
+		Map.entry("rmat", "Materials, kept safe"),
+		Map.entry("rarm", "Arms, kept as they were"),
+		Map.entry("match", "Worn over your armor"));
 
 	/** the main button's word for a part's things */
 	static final Map<String, String> VERB = Map.of("pocket", "Use", "maps", "Break the seal", "mounts", "Call it", "rpow", "Use");
@@ -239,7 +244,7 @@ public class RatPackScreen extends MultiButtonDialogScreen {
 				() -> { click(); takeBack(t); });
 		}
 		if (sh.isEmpty() && loaded) {
-			String e = query.isEmpty() ? "Nothing here yet - click something in your inventory below to put it on." : "Nothing on the Pack is called that.";
+			String e = query.isEmpty() && tab.equals("match") ? "Become Kindred with a follower, and they'll give you something of theirs to wear." : query.isEmpty() ? "Nothing here yet - click something in your inventory below to put it on." : "Nothing on the Pack is called that.";
 			var ls = f.split(Component.literal(e), cols * 18 - 16);
 			Pixel.rect(g, gridX + 2, gridY + 2, gridX + cols * 18 - 2, gridY + 8 + ls.size() * 10, 0xE0241710);
 			for (int li = 0; li < ls.size(); li++) g.text(f, ls.get(li), gridX + 6, gridY + 5 + li * 10, 0xFFF0E0C0, true);
@@ -317,7 +322,7 @@ public class RatPackScreen extends MultiButtonDialogScreen {
 				for (var l : f.split(Component.literal("It works just by being on the Pack."), bw)) { g.text(f, l, kx + 5, by + 4, 0xFFB8A890, false); by += 9; }
 				by = kb - 42;
 			}
-			if (!t.iid.equals("bm_handbook")) {
+			if (!t.iid.equals("bm_handbook") && !t.cat.equals("match")) {
 				int b2 = by + 21;
 				boolean hov = in(mx, my, kx + 5, b2, bw, 16);
 				Pixel.button(g, kx + 5, b2, bw, 16, 0x8A6A50, hov, false);
@@ -362,6 +367,7 @@ public class RatPackScreen extends MultiButtonDialogScreen {
 
 	private void takeBack(Thing t) {
 		if (t.iid.equals("bm_handbook")) { flash("The handbook stays on the Pack."); return; }
+		if (t.cat.equals("match")) { if (Boolean.TRUE.equals(t.on)) primary(t); else flash("It stays on the Pack: it's from a friend."); return; }
 		ask("rp_take", x -> x.putString("iid", t.iid));
 	}
 

@@ -50,6 +50,7 @@ final class Care {
 		if (EARLY.contains(l.r.key) == w.equals("am") && !done(lv, l, "clean", w) && may(l, st, "clean")) k.add("clean");
 		if (HER.contains(l.r.key) && can(st)) { k.add("hair"); k.add("lotion"); if (w.equals("am")) k.add("blush"); }
 		if (can(st) && feet(l, st)) k.add("cream");   // [feet]
+		if (can(st) && feet(l, st) && RoomShoes.bold(l.r.owner, l.r.key)) { k.add("cream"); k.add("cream"); }   // [feet]
 		k.removeIf(x -> done(lv, l, x, w));
 		return k.isEmpty() ? null : k.get(Rooms.rnd(k.size()));
 	}
@@ -127,6 +128,7 @@ final class Care {
 		ON.put(st, o);
 		return o;
 	}
+	private static void lay(Life.S st, Props.Prop x, Vector3f at, Quaternionf q, float size, float yaw) { if (x == null || x.e == null) return; x.e.snapTo(st.f.position().add(Seat.turned(at, yaw)), yaw, 0); Seat.turn(x.e, q, size, 1); }
 	static float toward(Vec3 from, Vec3 to) { return (float) Math.toDegrees(Math.atan2(-(to.x - from.x), to.z - from.z)); }
 	private static Props.Prop item(Life.S st, On o, String id) { Props.Prop x = Seat.prop((ServerLevel) st.f.level(), st.f.position().add(0, 0.6, 0), o.yaw, Props.stack(id)); if (x != null) Seat.turn(x.e, new Quaternionf(), 0.001f, 0); return x; }
 
@@ -147,7 +149,18 @@ final class Care {
 		if (what.equals("darts")) o.right = item(st, o, "minecraft:arrow");
 		return true;
 	}
+	/** (RoomLife) a cup, a bite, a book, a dish, or something it's working on: in its hands, and going where they go. The owner: "followers dont hold their tea cups correctly" (it hung in the air about where a hand might be). False: it's no hands for it, or it's sat in some way of the pack's own */
+	static boolean holds(Life.S st, String what, String thing, float yaw, int ticks) {
+		if (st.f.isPassenger() || st.f.isInSittingPose()) return false;
+		On o = pose(st, what, st.f.position(), yaw, ticks);
+		if (o == null) return false;
+		if (what.equals("dish")) o.left = item(st, o, thing); else if (what.equals("craft")) o.left = item(st, o, thing); else o.right = item(st, o, thing);
+		return true;
+	}
+	static float facing(Life.S st) { var b = Seat.part(st.f, "body"); return b != null ? b.getYRot() : st.f.yBodyRot; }
 	static boolean on(Life.S st) { return ON.containsKey(st); }
+	/** where it's stood for it (null: it isn't at anything) */
+	static Vec3 spot(Life.S st) { On o = ON.get(st); return o == null ? null : o.spot; }
 	static boolean playing(Life.S st) { On o = ON.get(st); return o != null && o.what.equals("cards"); }
 
 	/**
@@ -220,6 +233,11 @@ final class Care {
 				case "clean" -> { }
 				case "cards" -> deal(st, o, p);
 				case "darts" -> dart(st, o, p, t);
+				case "cup" -> { float u = SitPose.up(t); lay(st, o.right, new Vector3f(p.hand[0]).add(0.05f, 0.07f, 0.05f), new Quaternionf().rotateX(-0.45f * u), 0.24f, o.yaw); if (t % SitPose.SIP == 62) Life.at(st.f, "playsound minecraft:entity.generic.drink neutral @a[distance=..8] ~ ~ ~ 0.25 1.3"); if (t % 24 == 3 && u < 0.2f) { Vec3 v = st.f.position().add(Seat.turned(new Vector3f(p.hand[0]).add(0.05f, 0.2f, 0.05f), o.yaw)); Life.at(st.f, String.format(java.util.Locale.ROOT, "particle minecraft:white_smoke %.2f %.2f %.2f 0.02 0.03 0.02 0.002 1", v.x, v.y, v.z)); } }
+				case "bite" -> lay(st, o.right, new Vector3f(p.hand[0]).add(0.03f, 0.06f, 0.06f), new Quaternionf(), 0.24f, o.yaw);
+				case "book" -> lay(st, o.right, new Vector3f(p.hand[1]).add(-0.12f, 0.08f, 0.05f), new Quaternionf().rotateX(0.75f), 0.34f, o.yaw);
+				case "dish" -> lay(st, o.left, new Vector3f(p.hand[1]).add(-0.05f, 0.05f, 0.05f), new Quaternionf().rotateX(0.9f), 0.26f, o.yaw);
+				case "craft" -> lay(st, o.left, new Vector3f(p.hand[1]).add(-0.04f, 0.06f, 0.05f), new Quaternionf().rotateY(0.25f * (float) Math.sin(t * 0.05)).rotateX(0.35f), 0.26f, o.yaw);
 				case "paint" -> {
 					put(st, o, o.left, new Vector3f(p.hand[1]).add(0, 0.05f, 0.04f), null, 0.2f, false);
 					Vector3f h = p.hand[0]; boolean dips = h.z < 0.40f;
@@ -252,7 +270,7 @@ final class Care {
 				}
 				case "teeth" -> { { Vector3f m = new Vector3f(0, o.r.shY() * o.r.k() + 0.16f, 0.27f).sub(p.hand[0]); boolean at = t < 178 && m.length() > 0.02f; put(st, o, o.right, new Vector3f(p.hand[0]), at ? m.normalize() : new Vector3f(0.2f, 0.95f, 0.2f).normalize(), 0.2f, true); } put(st, o, o.left, new Vector3f(p.hand[1]).add(0, 0.05f, 0.04f), null, 0.17f, false); }
 				case "hair" -> { int i = p.hold; Vector3f h = p.hand[i]; float over = SitPose.pass(t); put(st, o, o.right, h, new Vector3f(i == 0 ? 0.5f : -0.5f, 0.75f, 0.1f).lerp(new Vector3f(0, 0.95f, 0.25f), over).normalize(), 0.26f, true); if (over == 0 && (t < 160 ? t - 10 : t - 188) % 46 == 4) Life.at(st.f, "playsound minecraft:item.brush.brushing.generic neutral @a[distance=..8] ~ ~ ~ 0.14 1.5"); }
-				case "blush" -> { put(st, o, o.right, p.hand[0], null, 0.075f, false); put(st, o, o.left, new Vector3f(p.hand[1]).add(0, 0.05f, 0.04f), null, 0.16f, false); if (t == 40 || t == 120) Life.face(st.f, st.r, "blush", 120); }
+				case "blush" -> { int i = p.hold; put(st, o, o.right, new Vector3f(p.hand[i]).add(i == 0 ? 0.05f : -0.05f, 0.03f, 0.03f), null, 0.075f, false); put(st, o, o.left, new Vector3f(p.hand[1 - i]).add(0, 0.05f, 0.04f), null, 0.16f, false); if (t == 40 || t == 120) Life.face(st.f, st.r, "blush", 120); }
 				default -> { if (t == 34 && o.left != null) { o.left.discard(); o.left = null; } put(st, o, o.left, new Vector3f(p.hand[1]).add(0, 0.07f, 0.05f), null, 0.2f, false); }
 			}
 		}

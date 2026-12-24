@@ -1,0 +1,153 @@
+# 3.7o: AT THE BREWING STAND (life/Brew). @follower, then key: a line | another
+# cf.brew: making coffee   cf.sip: drinking it   cf.offer: a cup for you   cf.jitter: one too many (only those who overdo it)   cf.crash: and down it goes
+# al.brew: at its potions (the ones who know how)   al.done: and it's worked   al.try: having a go (the ones who don't)   al.boom: and it's gone up in its face (no harm done)
+@emma
+cf.brew: Four scoops! Is that a lot? It doesn't SAY it's a lot! | I'm making the good kind! The kind with SPARKLES in it! It's sugar!
+cf.sip: I like it with so much milk that it's basically a cloud. | Mmm! It tastes like staying up late!
+cf.offer: I made one for you, too! It's got a heart on it! ...It had a heart on it!
+cf.jitter: IjustreorganizedallmybooksandthenIdiditAGAIN! | I can hear COLORS! Can YOU hear colors?! Purple's so LOUD! | My hands are doing a DANCE! I didn't ASK them to!
+cf.crash: ...Everything's so heavy. My HAIR's heavy. | I'm just going to rest my eyes for one... tiny...
+al.try: Okay! Step one: stir. Step two is smudged. I'll GUESS step two! | Cecil does it like this! With the elbow! Watch the elbow!
+al.boom: ...I think I know what step two was. | *cough* I'm okay! My eyebrows are okay! Are my eyebrows okay?!
+@celi
+cf.brew: Black. No sugar. Don't even look at the sugar. | It's not a potion. It's better. It works.
+cf.sip: Don't talk to me till I can see the bottom of this. | Hot. Bitter. We get along.
+cf.offer: Here. I made too much. That's the only reason.
+al.try: How hard can it be? CECIL does it. | Throw it in, stir it, look mysterious. Done.
+al.boom: Nobody saw that. NOBODY saw that. | Great. Now I smell like Cecil.
+@leo
+cf.brew: Night watch. This helps. | Two scoops. Level.
+cf.sip: Good. Strong. | Quiet morning. I'll take it.
+cf.offer: Made you one. Careful, it's hot.
+al.try: I followed the instructions. | Never done this. We'll see.
+al.boom: Noted. | I'll stick to coffee.
+@cecil
+cf.brew: Coffee! The ONE potion that never argues back! | A pinch of beans, a pinch of moonlight, and a pinch of... that's a BEETLE! It's fine!
+cf.sip: AHH! I can feel my BEARD waking up! | Third cup! Or fifth! I'm a WIZARD, I don't COUNT!
+cf.offer: Drink this! Don't ask what's in it! It's coffee! PROBABLY!
+cf.jitter: I've had SEVEN ideas! They're all the SAME idea! | The walls are WAVING at me! It'd be rude not to WAVE! | I can see THROUGH TIME! It's mostly LAUNDRY!
+cf.crash: The wizard is... closed... | Tell them I died heroically. Tell them it wasn't the coffee.
+al.brew: Double, double, toil and... what's the next bit? BUBBLE! Obviously BUBBLE! | Don't breathe on it! It's SHY!
+al.done: HA! PERFECT! It's either invisibility or SOUP! | I DID it! And nothing's on fire! Check behind me!
+@kw
+cf.brew: It keeps people awake, wondering. I approve of it entirely.
+cf.sip: Warm. Bitter. Rather like a secret. | I don't sleep. I simply like the company.
+cf.offer: You looked tired. I notice these things.
+al.brew: Something for the nerves. Not mine. | It wants to be afraid of me. Hush. Turn blue.
+al.done: There. It's stopped trembling. | Quiet, now, and quite harmless. I'm as surprised as you are.
+@demo
+cf.brew: We used roasted barley, in the bad years. This is better. | Smells like a morning with nothing owed.
+cf.sip: That'll get a man to the far field and back. | Hot drink, still morning. I'd have traded the crown for it.
+cf.offer: There's enough for two. There's always meant to be enough for two.
+al.brew: A tonic, for tired soil. It does for tired men, as well. | The palace taught me poisons. I'm teaching myself the other thing.
+al.done: That's a good one. That'll mend something. | Clear as a brook. My brother would've laughed.
+@apo
+cf.brew: One grinds the beans oneself. One does not discuss it. | This is beneath me. It also smells extraordinary.
+cf.sip: Adequate. I shall have another. | I am, at present, almost approachable.
+cf.offer: Take it. I had a spare. I do not make spares by accident.
+al.brew: My people's oldest draught. It takes patience, and a tail to stir with. | Not a word. The third minute is delicate.
+al.done: Flawless. Naturally. | It would have cured a kingdom, once. Today it may cure a headache.
+@pearl
+cf.brew: Coffee! Two bits a cup! Three if ya want the CUP! | I'm brewin' LIQUID PROFIT over here!
+cf.sip: That hits the spot! And the spot next to it! | Fourth one's free! 'Cause I'm the one drinkin' it!
+cf.offer: On the house! Don't get used to it! It's a very small house!
+cf.jitter: BUY! SELL! BUY! What're we sellin'?! WHO CARES! | I just opened THREE businesses! In my HEAD! They're all doin' GREAT! | I ain't blinked since breakfast! Blinkin's for QUITTERS!
+cf.crash: The market's... the market's crashin'... | I'm closed. Put a sign on me.
+al.try: Bottle it, label it, triple the price! What's hard about THAT?! | Step right up for Pearlman's Miracle... whatever this turns into!
+al.boom: SOLD! ...No, wait. BROKE! | That's comin' out of my OWN pocket!
+@tul
+cf.brew: Ship's coffee. Ye could stand a spoon in it. Ye could stand a MAN in it. | It runs straight through me these days, but I do like the makin'.
+cf.sip: Ahh. I cannae taste a drop. Bonnie, though. | It's the warm I'm after. I dinnae get much o' that.
+cf.offer: Here, lad or lass or what ye will. It'll float a horseshoe.
+@omega
+cf.brew: I remember the smell. I make it for the smell. | The cup will not stay in my hand. I have learned to be patient with cups.
+cf.sip: It is warm. I had forgotten that warm has a shape. | I cannot drink it. I can sit beside it.
+cf.offer: This is for you. I had only the wanting of it.
+al.brew: My physicians taught me this. I was a poor student. I have had a long time to practice. | One leaf. One breath. One leaf. It cannot be hurried.
+al.done: It is finished. It is even the right color. | There. A small good thing, made by a dead king.
+@fishy
+cf.brew: Coffee! At arm's length! If a drop gets in the BOWL, I shan't sleep for a WEEK!
+cf.sip: I'm merely holding it, for the warmth on the glass! | Splendid! I take mine by the aroma!
+cf.offer: For you! White, two sugars, no scales!
+al.try: Observe! Science! From a safe distance! In an UNSAFE suit! | One merely decants the... I say, should it be doing that?
+al.boom: I've gone MURKY! Somebody change my WATER! | A minor setback! I can't see a THING!
+@dennis
+cf.brew: Miner's brew. Ye boil it till it fights back. | If it doesnae melt the spoon, it's no' ready.
+cf.sip: That'd wake a pit pony. | Och, that's put hair on me beard.
+cf.offer: Get that down ye. Chew, if ye have to.
+@pistachio
+cf.brew: Eleven beans, sir. Twelve is showy. | I do like to have it ready before anybody knows they want it.
+cf.sip: I oughtn't. I'm on duty. ...One sip. | It goes straight through me, and rather spoils the rug.
+cf.offer: Your coffee. I've warmed the cup. I'd have warmed the chair, but I'm a ghost.
+@ashur
+cf.brew: I don't need the stand! I just HOLD it! Look, it's BOILING! | Extra hot! No, HOTTER! No, that's a PUDDLE!
+cf.sip: WOOO! It's like drinking ME! | It's SO good! I'm having another one! I'm having ANOTHER one!
+cf.offer: Here! Blow on it! Blow on it a LOT!
+cf.jitter: I'm VIBRATING! Is it me?! Is it the FLOOR?! | I could run to the NETHER! And BACK! I just DID! In my MIND! | My hair's sparking! It always sparks! It's sparking MORE!
+cf.crash: ...I'm all embers. | Pilot light's on. That's all that's on.
+al.try: You just add fire till it's a potion! That's how EVERYTHING works! | It says "gently heat." I don't know what those words mean TOGETHER!
+al.boom: THAT was on PURPOSE! ...It wasn't! But it was GREAT! | AGAIN! Do it AGAIN!
+@chef
+cf.brew: SILENCE! The beans are SPEAKING! | You do not MAKE coffee! You PERSUADE it!
+cf.sip: YES! Now I can YELL PROPERLY! | More! MORE! The soup can WAIT!
+cf.offer: DRINK! It is PERFECT! If you add sugar, I will CRY!
+cf.jitter: I have chopped NINE onions! We have no RECIPE! There is only ONION! | WHY IS EVERYBODY SO SLOW?! | My MUSTACHE is SHAKING! I do not HAVE a mustache!
+cf.crash: The kitchen... is closed... FOREVER... | Turn me over in ten minutes. Or I will stick.
+@neighbor
+cf.brew: Little drip, little drop. That's a shuffle, neighbor. | Got to let it bloom. Same as a good intro.
+cf.sip: Smooth. That's a B-flat kind of coffee. | One for the road. The road's right here.
+cf.offer: Saved you a cup, neighbor. First one's always free.
+cf.jitter: And-a-one-two-three-FOUR-five-six-SEVEN, who changed the TEMPO?! | I just wrote an album. It's four seconds long. It's all CYMBAL.
+cf.crash: And... fade... out... | That's the encore, neighbor. I've got nothing left in the drums.
+al.try: Bit of this, bit of that. Improvising's how you find the melody. | I'll just riff on it.
+al.boom: Whoa. Big finish. | That was the drum solo, I guess.
+@ava
+cf.brew: Emerson used to make it for me. He always burned it. I miss it burned. | There's nothing like the smell of it with the windows open.
+cf.sip: Oh, that's lovely. I'm going to sit right here and finish it warm, for once. | A whole cup, and nobody needing me. Shh.
+cf.offer: I made you a cup, sweetheart. Sit down with me a minute.
+al.try: The royal physician made it look so easy. A little swirl, and... hm. | It's only like baking, honey. I'm good at baking.
+al.boom: Oh! ...Well. It isn't like baking. | Not a word to your aunt Pearl. Not one word.
+@pearlq
+cf.brew: Captain's blend! It's illegal in FOUR harbors! | Stronger! STRONGER! I want it to salute BACK!
+cf.sip: HA! That'll put wind in your SAILS! | Pour another! I've got a kingdom to run! Pour TWO!
+cf.offer: Drink up, sailor! Captain's ORDERS!
+cf.jitter: Hoist EVERYTHING! Lower EVERYTHING! Who's STEERING?! | I've signed forty decrees! They're all about SEAGULLS! | I could row to the MOON! Somebody hold my CROWN!
+cf.crash: Man... overboard... | Drop the anchor, hon. Drop it on me. I don't care.
+al.try: I've SMUGGLED potions! How different can MAKING one be?! | Rum first! The rest is DETAILS!
+al.boom: FIRE IN THE HOLD! ...That WAS the hold! | HA! I haven't been launched like that since the NAVY!
+@bloo
+cf.brew: Hot bean water. Smells like dirt. Good dirt. | Slow. Let it sit. Like mud.
+cf.sip: Hrn. Bitter bark. Nice. | Small cup. One gulp.
+cf.offer: Here. Warm. For small hands.
+@capshun
+cf.brew: "The coffee dripped. So did the plot." | "He could not begin the chapter without it. He could not begin it with it, either."
+cf.sip: "He sipped. It was the best sentence he'd had all day." | "Black, like the ink. Hot, like the reviews."
+cf.offer: "He passed the reader a cup. It was a generous gesture, and he noted it down."
+@kettle
+cf.brew: It's NOT coffee! It's HOT CHOCOLATE! With ELEVEN marshmallows! | I'm a KETTLE and I'm using a KETTLE! That's SO FUNNY!
+cf.sip: There's a marshmallow on my NOSE! | It's warm all the way to my TOES!
+cf.offer: I made you one! I ate the marshmallows! But I made you ONE!
+cf.jitter: SUGAR SUGAR SUGAR SUGAR! | I can run up the WALL! Watch! ...I can run up to NEAR the wall!
+cf.crash: I'm not sleepy. YOU'RE slee... | Five more min... min... marshmallows...
+al.try: I'm a SCIENTIST! I put in glitter! And a SOCK! | Mix mix mix mix MIX!
+al.boom: BOOOOM! That's the BEST SCIENCE! | My face is BLACK! I'm a RACCOON!
+@lightbringer
+cf.brew: I'm usually what wakes people up. It's nice to have help. | A little warmth, and a little waiting. That's a sunrise.
+cf.sip: Oh, that's a good dawn, that is. | It has a little sun in it, if you hold it to the light.
+cf.offer: Good morning. This is to go with it.
+@sovereign
+cf.brew: I HAVE GROUND THE BEANS. I HAVE ALSO GROUND THE GRINDER. | THE CUP IS VERY SMALL. I AM NOT AFRAID OF IT.
+cf.sip: IT IS HOT. I LIKE THAT IT IS HOT. | I HELD IT, AND I DID NOT BREAK IT. THIS IS A GOOD DAY.
+cf.offer: THIS ONE IS FOR YOU. I CARRIED IT WITH BOTH HANDS.
+@vexis
+cf.brew: Function: wakefulness. Method: beans. I have eleven opinions about it already.
+cf.sip: I did not need this. I wanted it. The difference is still new. | Temperature: ideal. Company: also ideal.
+cf.offer: I prepared two. One would have been efficient. I prepared two.
+al.brew: I was issued stimulants, once. I am making something kinder. | Forty drops. Not because I was told to. Because it is forty.
+al.done: Result: stable. Purpose: to help somebody sleep. | It worked. No one is going to use it on anyone. I find that I am smiling.
+@keeper
+cf.brew: A warm cup's the start of every good yarn, dear. | Let it steep. You can't rush a knot, or a pot.
+cf.sip: There. That's gone right down to my needles. | One for me, and one for whoever drops by.
+cf.offer: Sit with me, dear. I've poured you one already.
+al.brew: A little heartsease, a little thread. It's for mending. | You stir it toward yourself. That's how it knows to come home.
+al.done: That'll hold somebody together till morning. | There, now. It smells like being forgiven.

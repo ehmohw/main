@@ -530,7 +530,8 @@ public final class Hearts {
 				if (all) award(p, "kindred_all");
 				return;
 			}
-			if (me.kindred && st.f.distanceTo(p) < 32 && when(level, p, h.gift.when)) effect(p, h.gift.effect);
+			if (me.kindred && st.f.distanceTo(p) < 32 && (when(level, p, h.gift.when) || spirits(me))) effect(p, h.gift.effect, spirits(me));
+			if (me.kindred && spirits(me) && !fight && Life.now % 200 < 20 && st.lying == 0) Life.at(st.f, "particle minecraft:wax_on ~ ~0.9 ~ 0.3 0.4 0.3 0 2");
 		}
 	}
 
@@ -552,15 +553,24 @@ public final class Hearts {
 		};
 	}
 
-	private static void effect(ServerPlayer p, String e) {
+	/**
+	 * IN HIGH SPIRITS (the owner chose it): somebody Kindred who's happy too. What its keepsake does for you it does whatever the weather or the hour, and a level stronger; and its duo moves are ready half as soon again (body/Pairs). It goes when the mood does, and it's never the worse for being low
+	 */
+	static final int HIGH = 45;
+	static boolean spirits(Bonds.Memo m) { return m != null && m.kindred && m.mood >= HIGH; }
+	public static boolean spirits(net.minecraft.world.entity.Entity f) { return f instanceof net.minecraft.world.entity.TamableAnimal t && Life.STATES.get(t) instanceof Life.S st && st.owner != null && spirits(Bonds.peek(st.owner.getUUID(), st.r.key)); }
+
+	private static void effect(ServerPlayer p, String e, boolean high) {
 		if (e.equals("saturation")) { if (Life.now % 200 == 0) p.getFoodData().eat(1, 0.5f); return; }
 		Holder<MobEffect> h = switch (e) {
 			case "speed" -> MobEffects.SPEED; case "resistance" -> MobEffects.RESISTANCE; case "haste" -> MobEffects.HASTE; case "strength" -> MobEffects.STRENGTH; case "breath" -> MobEffects.WATER_BREATHING;
 			case "night_vision" -> MobEffects.NIGHT_VISION; case "regen", "glowless_regen" -> MobEffects.REGENERATION; case "fire_res" -> MobEffects.FIRE_RESISTANCE; case "jump_boost" -> MobEffects.JUMP_BOOST;
 			case "dolphin" -> MobEffects.DOLPHINS_GRACE; case "slow_fall" -> MobEffects.SLOW_FALLING; default -> MobEffects.LUCK;
 		};
+		// (a level more only where a level is anything: two of night vision is one)
+		int amp = high && (h == MobEffects.SPEED || h == MobEffects.HASTE || h == MobEffects.STRENGTH || h == MobEffects.REGENERATION || h == MobEffects.JUMP_BOOST || h == MobEffects.RESISTANCE || h == MobEffects.LUCK) ? 1 : 0;
 		var has = p.getEffect(h);
-		if (has == null || has.getAmplifier() == 0 && has.getDuration() < (h == MobEffects.NIGHT_VISION ? 260 : 60)) p.addEffect(new MobEffectInstance(h, h == MobEffects.NIGHT_VISION ? 400 : 120, 0, true, false, true));
+		if (has == null || has.getAmplifier() < amp || has.getAmplifier() == amp && has.getDuration() < (h == MobEffects.NIGHT_VISION ? 260 : 60)) p.addEffect(new MobEffectInstance(h, h == MobEffects.NIGHT_VISION ? 400 : 120, amp, true, false, true));
 	}
 
 	/** paper, wearing the thing's look: it can't be placed, eaten or used up by mistake */

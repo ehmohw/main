@@ -556,6 +556,7 @@ public final class Anim {
 			case "flinch" -> { gt.z -= 0.16f * e; gq.rotateX(-6 * D * e); }
 			case "shiver" -> { gt.x += 0.025f * (float) Math.sin(t * 9) * e; gt.z += 0.02f * (float) Math.sin(t * 11) * e; }
 			case "hug" -> gt.z += 0.15f * e;
+			case "kin" -> { if (who.armr == null) gt.y += 0.10f * (float) Math.abs(Math.sin(u * Math.PI * 2)) * e; }
 			case "lunge" -> gt.z += 0.45f * (float) Math.sin(Math.PI * u);
 			case "laugh" -> gt.y += 0.03f * (float) Math.abs(Math.sin(t * 1.6)) * e;
 			case "wag" -> { if (who.tail.isEmpty()) gq.rotateY(7 * D * (float) Math.sin(t * 1.0) * e); }
@@ -616,6 +617,7 @@ public final class Anim {
 			if (m.lookUp < 0.05f) m.lookUp = 0;
 			Quaternionf h = new Quaternionf().rotateY(m.lookYaw * e * D).rotateX((m.lookPitch * e * (m.lookUp > 1 ? 0 : 1) - m.lookUp) * D);
 			switch (g) {
+				case "kin" -> h.rotateX(12 * D * (1 - smooth((u - 0.42f) / 0.16f)) * e).rotateZ(9 * D * e);
 				case "nod" -> h.rotateX(18 * D * (float) Math.sin(u * Math.PI * 4) * e);
 				case "shake" -> h.rotateY(25 * D * (float) Math.sin(u * Math.PI * 6) * e);
 				case "tilt", "lean" -> h.rotateZ(16 * D * e);
@@ -656,6 +658,7 @@ public final class Anim {
 			Quaternionf q = new Quaternionf();
 			switch (g) {
 				case "bow" -> q.rotateX(35 * D * e);
+				case "kin" -> q.rotateX(7 * D * e);
 				case "laugh" -> q.rotateX(-8 * D * e);
 				case "hug" -> q.rotateX(8 * D * e);
 				case "lean" -> q.rotateZ(12 * D * e);
@@ -744,6 +747,7 @@ public final class Anim {
 					al.rotateZ((68 - 30 * k) * D * e).rotateY(18 * k * D * e);
 				}
 			}
+			case "kin" -> { float k = smooth((u - 0.42f) / 0.16f); if (quad) ar.rotateX((-20 - 45 * k) * D * e); else ar.rotateX((-62 - 8 * k) * D * e).rotateY((48 - 62 * k) * D * e); }       // (a hand to its heart, and held out to you: a Kindred follower's own)
 			case "hug" -> { ar.rotateX(-75 * D * e); al.rotateX(-75 * D * e); }
 			case "point" -> ar.rotateX(-90 * D * e);
 			case "swat" -> ar.rotateX(-100 * D * (float) Math.sin(Math.PI * u));

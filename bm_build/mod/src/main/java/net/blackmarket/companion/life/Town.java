@@ -319,7 +319,7 @@ final class Town {
 	private static boolean say(ServerPlayer p, Life.S st, String s, String face) { st.lookId = p.getId(); st.lookUntil = Life.now + 80; return s != null && Words.say(p, st.f, s, Chatter.Kind.IDLE, face, ""); }
 
 	// ------------------------------------------------------------------------------------------------ /bmcompanion town
-	static final List<String> THINGS = List.of("status", "nails", "zoom", "bounce", "feetup", "tummy", "hair", "blush", "lotion", "cream", "trim", "grow", "teeth", "clean", "loo", "paint", "darts", "spar", "lift", "grill", "size", "trash", "quiet", "wash", "fallout", "makeup", "cheer", "news", "hear", "cook", "project", "birthday", "eve", "gamenight", "tired", "buzz", "ask");
+	static final List<String> THINGS = List.of("status", "kin", "kindred", "nails", "bold", "zoom", "bounce", "feetup", "tummy", "hair", "blush", "lotion", "cream", "trim", "grow", "teeth", "clean", "loo", "paint", "darts", "spar", "lift", "grill", "size", "trash", "quiet", "wash", "fallout", "makeup", "cheer", "news", "hear", "cook", "project", "birthday", "eve", "gamenight", "tired", "buzz", "ask");
 	static String now(ServerPlayer p, String what) {
 		UUID id = p.getUUID(); House h = of(id); ServerLevel lv = (ServerLevel) p.level(); long day = Ties.today();
 		List<Life.S> all = Ties.about(p, 16); all.removeIf(s -> !Hearts.known(s.r.key));
@@ -347,6 +347,9 @@ final class Town {
 			case "grill" -> { boolean y = false; for (Rooms.Live l : home) if (!y && Life.STATES.get(l.host) instanceof Life.S x && Duo.able(x) && Care.may(l, x, "cook")) y = RoomLife.care(l, x, "cook"); yield y; }
 			case "hair", "blush", "lotion", "cream", "teeth", "clean", "loo", "lift" -> { boolean y = false; for (Rooms.Live l : home) if (Life.STATES.get(l.host) instanceof Life.S x && Duo.able(x) && Care.may(l, x, what)) y |= RoomLife.care(l, x, what); yield y; }
 			case "nails" -> { boolean y = false; for (Rooms.Live l : home) y |= RoomShoes.soon(l); yield y; }   // [feet]
+			case "kindred" -> { boolean y = false; for (Rooms.Live l : home) { Bonds.Memo m = Bonds.of(id, l.r.key); m.kindred = true; m.mood = 60; y = true; } for (Life.S x : all) if (x.owner == p) { Bonds.Memo m = Bonds.of(id, x.r.key); m.kindred = true; m.mood = 60; y = true; } yield y; }      // (an operator's: whoever's here is Kindred, and happy)
+			case "kin" -> { boolean y = false; for (Life.S x : all) if (Life.free(x)) { Match.kin(x, p); y = true; } yield y; }
+			case "bold" -> { boolean y = false; for (Rooms.Live l : home) y |= RoomShoes.ages(l); yield y; }   // [feet]
 			case "trim", "grow" -> { boolean y = false; for (Rooms.Live l : home) y |= what.equals("trim") ? RoomShoes.trims(l) : RoomShoes.longer(l); yield y; }   // [feet]
 			case "wash" -> { boolean y = false; for (Rooms.Live l : home) if (!y) y = wash(lv, l); yield y; }
 			case "project" -> { Project x = null; for (Rooms.Live l : home) if (project(id, l.r.key) != null) x = project(id, l.r.key); if (x == null) x = begin(id, home); if (x == null) yield false; Rooms.Live u = at(id, x.a), v = at(id, x.b); yield u != null && v != null && ask(lv, u, "project", 1, v, x); }
