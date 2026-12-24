@@ -437,7 +437,7 @@ public final class Anim {
 		// (SITTING, and shoes: a whole body's pose, joint by joint, from SitPose: the server's moving the skirt by the same)   // [skirts]
 		SitPose.Pose sp = SitPose.is(g) ? SitPose.read(g, who.key, el, t, measured(mc, who, m, hp, yaw, pt)) : null;   // [skirts]
 		if (sp != null && (sp.bend[0] != 0 || sp.bend[1] != 0)) { SitPose.Rig br = SitPose.rigOf(g, who.key); if (br == null) br = measured(mc, who, m, hp, yaw, pt); if (br != null) SitPose.knees(sp, br, m.byRole.containsKey("shinr")); }
-		float spw = sp == null ? 0 : SitPose.ease(el, s.gTicks - el);   // [skirts]
+		float spw = sp == null ? 0 : SitPose.ease(g, el, s.gTicks - el);   // [skirts]
 		boolean sit = g.equals("sit") || g.equals("nap");
 		m.sitAmt += ((sit ? 1 : 0) - m.sitAmt) * Math.min(1, dt * 5);
 		m.napAmt += (((g.equals("nap") || sleep) ? 1 : 0) - m.napAmt) * Math.min(1, dt * 3);

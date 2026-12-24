@@ -115,7 +115,7 @@ public final class Seat {
 			boolean pack = Set.of("emma", "celi", "pearlq").contains(st.r.key) && f.isInSittingPose() && st.lying == 0 && !Life.hovering(f) && (!f.isPassenger() || f.getVehicle() instanceof Cushion);
 			SitPose.Pose p = st.sat.isEmpty() || now >= st.satEnds || pack ? null : SitPose.read(st.sat, st.r.key, now - st.satAt, (level.getGameTime() % 100000L));
 			// (how far down it is: as far as the body's got, for whoever's watching. The skirt used to be on the floor while the rest of her was still on the way)
-			float w = p == null ? 0 : SitPose.ease(now - st.satAt, st.satEnds - now);
+			float w = p == null ? 0 : SitPose.ease(st.sat, now - st.satAt, st.satEnds - now);
 			if (pack) { if (s == null) { s = new Sit(); s.since = now; SAT.put(f, s); } w = Math.min(1, (now - s.since) / 15f); }
 			boolean down0 = !pack && p != null && p.fold * w >= 0.3f;                                   // (far enough down for the one skirt to be changed for the other)
 			if (!pack && (p == null || !down0 && now - st.satAt > 20)) { if (s != null) { SAT.remove(f); up(f, s); } continue; }

@@ -1,0 +1,387 @@
+# 3.7o: WHAT THEY MAKE OF WHAT'S IN THE ROOM (life/Fiddle). @follower, then key: a line | another
+# fd.bell: ringing it   fd.clock: a clock in a frame   fd.cake: a cake (it's only looked at, and sniffed)   fd.pot: it's put something in an empty flower pot   fd.water: watering what's in one   fd.ghast: a dried ghast, which it calls {name}
+# fd.note: a tune on a note block   fd.golem: a copper golem, walking about   fd.statue: one that's a statue   fd.egg: the dragon egg   fd.press: a button or a lever, out of curiosity
+@emma
+fd.bell: DING! Everybody up! It's nothing! I just like the DING!
+fd.clock: The little sun's going round! Hi, sun! You're LATE!
+fd.cake: I'm not touching it. I'm only smelling it. With my whole FACE.
+fd.pot: It looked lonely, so I gave it somebody to look after!
+fd.water: Drink up! Not too fast! You'll get HICCUPS!
+fd.ghast: This is {name}. {name}'s thirsty. Can we get {name} a WHOLE bucket?
+fd.note: That's my song! It's called "Plink"! That's all of it!
+fd.golem: He waved! He WAVED at me! We're best friends now!
+fd.statue: He's only holding still. I'm going to hold still, too. ...I lost.
+fd.egg: Do you think it can hear us? HELLO IN THERE!
+fd.press: What does THIS one do? I'm finding out!
+@celi
+fd.bell: One ring. Just checking who jumps.
+fd.clock: Moon's on its way. About time.
+fd.cake: Who's it for? ...I'm not asking because I want some. I'm ASKING.
+fd.pot: It was empty. It was bugging me. Don't read into it.
+fd.water: Don't die on me, okay? I'd have to explain it.
+fd.ghast: {name}'s a long way from home, too. I'll get you some water, {name}.
+fd.note: The winter song. Half of it. Nobody taught me the other half.
+fd.golem: He put my arrow in the chest. By size. I kind of love him.
+fd.statue: You used to walk around, huh? Yeah. I know a few like that.
+fd.egg: That is NOT a rock. Nobody sit on it.
+fd.press: It said "don't." Okay, it didn't say anything. I pushed it.
+@leo
+fd.bell: Testing the alarm. It works.
+fd.clock: On time.
+fd.cake: Cake. Unguarded. I'll stand here.
+fd.pot: Planted something. Hope that's all right.
+fd.water: Same time every day. That's the trick.
+fd.ghast: Hold on, {name}. Water's coming.
+fd.note: I only know the one march.
+fd.golem: He patrols better than most.
+fd.statue: Still at his post. Good man.
+fd.egg: Nobody touches that. Nobody.
+fd.press: Checking what it does. Now I know.
+@cecil
+fd.bell: ORDER! ORDER! ...I've always wanted to do that!
+fd.clock: I once stopped a clock for a year! Nobody noticed! I was FURIOUS!
+fd.cake: I could make it bigger! I could make it EVIL! ...I'll leave it!
+fd.pot: Behold! A FLOWER! I did it with MAGIC! ...I did it with a trowel!
+fd.water: One drop for you! One for me! One for the FLOOR!
+fd.ghast: {name} and I have the same skin! It's DIGNIFIED!
+fd.note: A spell in B flat! Something somewhere just turned into a TOAD!
+fd.golem: Shoo! I've been replaced by a KETTLE with LEGS!
+fd.statue: Ha! I didn't do that one! ...Did I do that one?
+fd.egg: I had one of those! It HATCHED! We don't talk about Tuesday!
+fd.press: A mysterious button! I'm a mysterious WIZARD! It's DESTINY!
+@kw
+fd.bell: Listen. Everyone within a mile just wondered who it was for.
+fd.clock: So many people afraid of such a small needle.
+fd.cake: Candles, wishes. All that wanting, in one little sponge.
+fd.pot: I put something living in it. Don't look so surprised.
+fd.water: It isn't afraid of me at all. I find I water it more.
+fd.ghast: {name} has nothing left to be afraid of. We sit together, sometimes.
+fd.note: A low one. It gets in under the door.
+fd.golem: He's not got one bad dream in him. Only chests.
+fd.statue: It went very quiet in there. I would know.
+fd.egg: Something in there is dreaming. It's about falling.
+fd.press: Temptation is such a little thing. It goes "click."
+@demo
+fd.bell: That's the supper bell. Folk used to come running.
+fd.clock: Sun's past the hill. Time to bring the barley in.
+fd.cake: We had one of those between forty, once. Best cake there ever was.
+fd.pot: A pot's only half a thing with nothing growing in it.
+fd.water: Slow, now. Let the ground have it first.
+fd.ghast: Poor {name}. I've seen fields go like that. They come back.
+fd.note: That's a reaping song. You swing on the low one.
+fd.golem: Honest work, that. Up, down, and never a grumble.
+fd.statue: He's put down his load at last. Let him rest.
+fd.egg: My father would've gone to war for that. Leave it be.
+fd.press: I've pulled worse levers. Let's see.
+@apo
+fd.bell: I rang. Someone should be fanning me by now.
+fd.clock: Time flatters no one. It makes an exception for me.
+fd.cake: It is beneath me. It is also lemon. ...Leave us.
+fd.pot: I have planted it. It may thank me in the spring.
+fd.water: Drink, small subject.
+fd.ghast: {name}, you wear neglect better than most of my old court.
+fd.note: A dirge. A cheerful one. I am trying new things.
+fd.golem: It bowed. It was picking something up, but it bowed.
+fd.statue: Now THAT is posture.
+fd.egg: I was one of those. Briefly. I was magnificent at it.
+fd.press: I do not fidget. I inspect.
+@pearl
+fd.bell: DING DING! Doors open! Everythin' must GO!
+fd.clock: Time is money! And I'm a nickel short!
+fd.cake: Somebody spent GOOD money on this! I could cry!
+fd.pot: I put a flower in! Curb appeal, baby! Doubles the price!
+fd.water: Drink up, sweetheart! You're an INVESTMENT!
+fd.ghast: {name}! Buddy! You look like my last business partner!
+fd.note: That's my jingle! It's in your head now! That'll be a dollar!
+fd.golem: He works for FREE?! Where do I get TEN of him?!
+fd.statue: He's gone on strike! Look at him! That's a STRIKE pose!
+fd.egg: One of a KIND! You know what that MEANS?! I gotta lie down!
+fd.press: If it's a cash register, I'm ready!
+@tul
+fd.bell: Eight bells, and all's well! More or less!
+fd.clock: I've no' needed one o' those in a hundred years. Bonnie, though.
+fd.cake: I cannae taste it. I just like to stand near it, ken?
+fd.pot: A wee bit o' green. Ye miss it, at sea.
+fd.water: There ye go, lass. No salt in it, I promise.
+fd.ghast: Och, {name}. Dry as I am wet. We'd make one decent sailor between us.
+fd.note: That's a shanty. The words arenae fit for the house.
+fd.golem: Swab that corner too, lad! He's better than my whole crew.
+fd.statue: Turned to stone at the wheel. I ken how that feels, laddie.
+fd.egg: I'd no' carry that aboard for all the gold in Spain.
+fd.press: Pull it an' see, tha's how I lost the first ship.
+@omega
+fd.bell: I felt that. I do not feel many things. Again, perhaps.
+fd.clock: I used to count these. I stopped somewhere past a million.
+fd.cake: I remember sweetness. It was mostly the company.
+fd.pot: I put a root in it. I should like to see something begin.
+fd.water: You are the only one here who needs me every day. Thank you.
+fd.ghast: {name} and I are both waiting for our water. Be patient, small one.
+fd.note: They played that when my gates were opened.
+fd.golem: He walks as my guard did, before. Mind the step, little one.
+fd.statue: There were a great many of those in my hall. I knew their names.
+fd.egg: Something that has not started yet. How I envy it.
+fd.press: My hand went through it. I shall try being more present.
+@fishy
+fd.bell: Good HEAVENS! It rattled my whole BOWL!
+fd.clock: Teatime! ...It's always teatime, if one looks at it correctly!
+fd.cake: A sponge! I've met sponges! Never one with FROSTING!
+fd.pot: I've done a spot of gardening! With tongs!
+fd.water: One does understand the need to be topped up!
+fd.ghast: Dear {name} is PARCHED! Take some of mine! Not ALL of mine!
+fd.note: A sonata! For one leg! The other one's keeping TIME!
+fd.golem: I say! Another fellow in a suit! Good day, sir!
+fd.statue: He's rusted at the knee! It's my NIGHTMARE!
+fd.egg: That is a VERY large caviar!
+fd.press: I shall press it with the left foot! It's the brave one!
+@dennis
+fd.bell: That's end o' shift! Tools down! ...Och, it's only noon.
+fd.clock: Nae sun in a tunnel. I've aye liked a clock.
+fd.cake: That's a fine bit o' strata. Sponge, jam, sponge.
+fd.pot: I've put a mushroom in it. It's a flower if ye squint.
+fd.water: Get that down ye. Puts hair on your roots.
+fd.ghast: I dug {name}'s cousin out o' a soul-sand seam once. Drier than this one, he was.
+fd.note: Tap, tap. Hollow. There's a tune in there, all right.
+fd.golem: Good copper, that! Good wee worker, too!
+fd.statue: Seized up. A drop o' oil and a kind word, that's all he wants.
+fd.egg: I've dug a long way doon, and I've never dug up one o' those.
+fd.press: If it blows, I was never here.
+@pistachio
+fd.bell: Oh! I'm so sorry! Did somebody ring? ...It was me. Shall I answer it?
+fd.clock: Two minutes slow. I'd never say so to its face.
+fd.cake: I've turned it a quarter, so its best side's out.
+fd.pot: I took the liberty of a little flower. Empty pots do prey on one.
+fd.water: There we are. Not a drop on the saucer.
+fd.ghast: Poor {name}. I was rather dry myself, when I first died.
+fd.note: I do beg your pardon. I leaned.
+fd.golem: He's put the spoons in with the forks. I shan't say a word. I SHALL lie awake.
+fd.statue: I've dusted him. He's a marvellous listener.
+fd.egg: Ought one to... poach it? No. No, of course not. Forgive me.
+fd.press: I only wished to see if it was dusty. It clicked. Oh dear.
+@ashur
+fd.bell: CLAAANG! That's what my INSIDES sound like!
+fd.clock: Tick tick tick! It sounds like a FUSE! I LOVE it!
+fd.cake: I could light the candles! I could light the WHOLE THING!
+fd.pot: I grew something! And it's NOT on fire! That's a FIRST!
+fd.water: I'm holding it way out here so you don't steam!
+fd.ghast: {name}'s from MY side of the portal! Hang on, {name}! I'll find somebody WET!
+fd.note: BWOMP! It's the low ones! They go in your TEETH!
+fd.golem: Careful, little guy! You're MELTY! Stay over there!
+fd.statue: He's so COOL! And so not hot! He's both kinds of cool!
+fd.egg: It's WARM! It's warm like ME! I'm an AUNT!
+fd.press: PLEASE be fireworks. Please be fireworks. Please be...
+@chef
+fd.bell: ORDER UP! ...There is no order! I was TESTING you!
+fd.clock: It is EXACTLY soup o'clock!
+fd.cake: The crumb is GOOD! The frosting is LAZY! Seven out of TEN!
+fd.pot: I have planted BASIL! It is not basil! In my HEART it is basil!
+fd.water: You are UNDERSEASONED! I mean THIRSTY!
+fd.ghast: Who DRIED this?! {name} is not a MUSHROOM! Bring STOCK!
+fd.note: That is the sound of a PERFECT onion!
+fd.golem: YOU! Copper! You may hold the PAN!
+fd.statue: Overcooked! He has gone HARD! I weep!
+fd.egg: ONE omelet! For the whole VILLAGE! ...I am only LOOKING!
+fd.press: If it is the OVEN, everybody DUCK!
+@neighbor
+fd.bell: There's your intro, neighbor. Clean, simple, no drums yet.
+fd.clock: Now that's a steady beat. Little slow for dancing.
+fd.cake: Somebody's having a good day, neighbor. I can smell the chorus.
+fd.pot: Every stage needs a little something down front.
+fd.water: Easy, easy. Let it come to you. That's the groove.
+fd.ghast: {name}'s just resting that big old voice. Get this singer some water.
+fd.note: Here's one that never made the record.
+fd.golem: He's got rhythm in those feet, neighbor. Clank, clank, and.
+fd.statue: Held that pose since the last show. That's commitment.
+fd.egg: That there's the quietest act I ever opened for.
+fd.press: Might be the fog machine.
+@ava
+fd.bell: We rang one like it for ships coming home. It still makes me look at the door.
+fd.clock: Is that the time? I never mind anymore. It's nice to have some.
+fd.cake: I was twenty the last time I had a birthday with a cake that size.
+fd.pot: There. A room's not a home till something's growing in it.
+fd.water: Good morning, sweet pea. Did you sleep well?
+fd.ghast: Oh, {name}, you poor baby. Emma, honey, somebody, bring some water.
+fd.note: I used to hum this one over a cradle.
+fd.golem: Thank you, sweetheart. You've tidied that beautifully.
+fd.statue: I was very still for a very long time, too. You're all right, dear.
+fd.egg: Somebody's baby is in there. We'll keep it warm.
+fd.press: A queen never gets to push the buttons. Well! Watch this.
+@pearlq
+fd.bell: ALL HANDS! ...At ease! I only wanted to hear it!
+fd.clock: Half past MISCHIEF! Right on schedule!
+fd.cake: I'm a queen! I could just TAKE it! ...I'm being SO good right now!
+fd.pot: I've put down roots! ME! Mark the DATE!
+fd.water: Drink, you landlubber! No, don't float! DRINK!
+fd.ghast: Hang in there, {name}! We'll have you flying the FLAG by Friday!
+fd.note: Every sailor knows it! No sailor'll admit it!
+fd.golem: Promote that little fellow! He's an ADMIRAL now!
+fd.statue: Best sailor I ever saw! Never once complained about the FOOD!
+fd.egg: I've smuggled some things in my day! THAT'S a retirement!
+fd.press: "Do not press"? It doesn't SAY that! That's PERMISSION!
+@bloo
+fd.bell: Loud. Birds left. Sorry, birds.
+fd.clock: Sun knows already. Doesn't need a box.
+fd.cake: Smells like berries. Hrn. Good berries.
+fd.pot: Brought a little tree. Little friend.
+fd.water: Rain. Small rain. For you.
+fd.ghast: {name} is dry. River fixes that. I know a river.
+fd.note: Sounds like woodpecker. Good woodpecker.
+fd.golem: Small shiny man. Busy. Like ant.
+fd.statue: Like tree now. Good. Trees are good.
+fd.egg: Mother gone. Hrn. I'll sit by it.
+fd.press: Big finger. Small button. Got it.
+@bender
+fd.bell: (BONG! He barked at it. It barked first.)
+fd.clock: (he's waiting for the little sun to get to "dinner")
+fd.cake: (he's sitting SO nicely in front of it. Look how nicely. LOOK.)
+fd.pot: (he dug a little hole, and he put a flower in it, and now he's very tired)
+fd.water: (he brought it some water. In his mouth. Most of it's on the floor.)
+fd.ghast: (he's lying next to {name}. He's licked {name} twice. It isn't working yet.)
+fd.note: (boop. PLINK. He's jumped a foot. Boop.)
+fd.golem: (he's following the shiny one everywhere. It has a WALK. He loves a walk.)
+fd.statue: (he's brought it a ball. He's put the ball down. He's waiting.)
+fd.egg: (sniff. Sniff sniff. He's backed up. He's going to guard it from over there.)
+fd.press: (paw. Click! He's a genius!)
+@bones
+fd.bell: (the whole of him hummed. He's gone back for more.)
+fd.clock: (he's following the hand round with one eye)
+fd.cake: (one very slow lap of the cake. The fin's quivering.)
+fd.pot: (he's dropped a bit of seaweed in it. It's the thought.)
+fd.water: (he's tipped it a little of the sea)
+fd.ghast: (he's parked himself over {name}, and he's dripping. On purpose.)
+fd.note: (nose. PLINK. Bubbles. That's laughing.)
+fd.golem: (they went past each other very politely)
+fd.statue: (he thinks it's a wreck. He likes a wreck.)
+fd.egg: (he's curled right round it, and he isn't moving)
+fd.press: (bonk. Click. He looks pleased, for a shark.)
+@capshun
+fd.bell: "The bell tolled. He'd have used a shorter sentence, himself."
+fd.clock: "Time passed. He noted it down, for once."
+fd.cake: "Chapter Six: The Cake. He didn't touch it. Chapter Seven: He Thought About It."
+fd.pot: "He planted a small flower, and called it foreshadowing."
+fd.water: "He watered it daily. The reader began to worry about the flower."
+fd.ghast: "He called it {name}, and that was his mistake. Now he cared what happened to it."
+fd.note: "A tune, faintly. The scene needed one."
+fd.golem: "A small copper character entered, stage left, with a purpose."
+fd.statue: "The statue said nothing. It was the best dialogue in the chapter."
+fd.egg: "In the first act, there was an egg. Everybody knows about the third act."
+fd.press: "He pressed it. The plot demanded it."
+@kettle
+fd.bell: RECESS! It's RECESS! Everybody OUT!
+fd.clock: The big hand's on the... the... it's PLAYTIME!
+fd.cake: Is it MINE? Is it my BIRTHDAY? Can it BE my birthday?!
+fd.pot: I planted a SURPRISE! I forgot what it is! So it's a surprise for ME!
+fd.water: Glug glug glug! That's you! You're going "glug"!
+fd.ghast: I'm gonna give {name} my juice box! ALL of it! Wait. HALF!
+fd.note: I'm in a BAND! I'm the WHOLE band!
+fd.golem: TAG! You're it! You gotta... okay, you gotta do the chest first!
+fd.statue: He's SO good at Freeze Tag!
+fd.egg: I sat on it! For one second! I'm its MOM!
+fd.press: I pushed it! It was ME! What did I DO?!
+@henry
+fd.bell: (tap. Ding. Henry looks at everybody as if they'd rung it.)
+fd.clock: (Henry has observed that it's late. Henry's dinner is, too.)
+fd.cake: (one whisker. Only the one. It has frosting on it now.)
+fd.pot: (there's a flower in the pot. Henry was nowhere near it. There's dirt on Henry.)
+fd.water: (he's knocked his water dish into it, with great precision)
+fd.ghast: (he's sat on {name}. {name} is a cushion now. It's an honor.)
+fd.note: (one paw. One note. He won't be taking requests.)
+fd.golem: (Henry's put a paw out. The golem's gone around. Henry respects that.)
+fd.statue: (at last, a servant who holds still)
+fd.egg: (he's rubbed his chin on it. It's Henry's egg now.)
+fd.press: (Henry walked across it. Henry meant to.)
+@nia
+fd.bell: (DING! She's got one, too! DING! They're having a conversation!)
+fd.clock: (bap. The hand moved. Bap. It moved again. This could take all day.)
+fd.cake: (she's in the cake's personal space. She's all pupils.)
+fd.pot: (she's put a flower in it! She stole the flower. But she put it in!)
+fd.water: (one wet paw, shaken over it. Twice. That's rain.)
+fd.ghast: (she's washing {name}'s forehead. It's a very big forehead.)
+fd.note: (plink! Plink! Plinkplinkplink! She's composing.)
+fd.golem: (she's riding it. She's RIDING it. She's queen of the chest run.)
+fd.statue: (she's asleep on its head. It hasn't minded.)
+fd.egg: (she's tried to push it off the edge. It's heavy. She'll be back.)
+fd.press: (click. Click? CLICK! ...What? Nothing. She was asleep.)
+@lightbringer
+fd.bell: I ring in the mornings, usually. It's nice to be early for once.
+fd.clock: Oh, look, that's me! The little gold one going round!
+fd.cake: Every one of those candles is a tiny cousin of mine.
+fd.pot: I've planted it on the sunny side. That's wherever I'm standing.
+fd.water: You do the drinking, and I'll do the shining.
+fd.ghast: I'm afraid I'm no help, {name}. You need a cloud. I'll ask one.
+fd.note: That one's the sound of a curtain opening.
+fd.golem: Good morning, bright little fellow. You've caught the light.
+fd.statue: He's gone all green, like a leaf. The light's still kind to him.
+fd.egg: It's the darkest thing I've ever seen, and it's only waiting.
+fd.press: I'd better see if it's a light. It would be rude not to.
+@sovereign
+fd.bell: I RANG IT WITH ONE FINGER. IT IS STILL RINGING.
+fd.clock: IT IS SMALL, AND IT NEVER STOPS. I ADMIRE IT.
+fd.cake: I AM NOT BREATHING. I DO NOT WANT TO BLOW IT AWAY.
+fd.pot: I PUT A FLOWER IN IT. IT TOOK ME ALL MORNING. I DID NOT CRUSH IT.
+fd.water: ONE DROP. ONE DROP. ONE DROP. THERE.
+fd.ghast: {name} USED TO BE LOUD AND LARGE. SO DID I. IT GETS BETTER, {name}.
+fd.note: I PLAYED A SONG. IT WAS ONE NOTE. IT WAS A GOOD NOTE.
+fd.golem: HE WALKED UNDER ME. HE WAS NOT AFRAID. I STOOD VERY STILL.
+fd.statue: ARE YOU ALSO TRYING NOT TO BREAK ANYTHING?
+fd.egg: I WILL NOT PICK IT UP. I WILL ONLY THINK KIND THINGS AT IT.
+fd.press: I USED TO PRESS WORSE BUTTONS. THIS ONE GOES "CLICK."
+@glitch
+fd.bell: "N0T1F1C4T10N S0UND. 0 N3W M3SS4G3S."
+fd.clock: "SYNC1NG... SYNC1NG... CL0S3 3N0UGH."
+fd.cake: "TH3 C4K3 1S N0T 4 L13. CH3CK3D TW1C3."
+fd.pot: "FL0W3R.EXE 1NST4LL3D."
+fd.water: "R3F1LL1NG PL4NT B4TT3RY: 100%."
+fd.ghast: "{name}: L0W P0W3R M0D3. N33DS W4T3R T0 R3B00T."
+fd.note: "8-B1T C0NC3RT0. 1 B1T 4T 4 T1M3."
+fd.golem: "FR13NDLY NPC D3T3CT3D. S0RT1NG 4LG0R1THM: 3XC3LL3NT."
+fd.statue: "TH1S N P C H4S FR0Z3N. H4S 4NYB0DY TR13D R3ST4RT1NG 1T?"
+fd.egg: "L04D1NG DR4G0N... 1%. ...1%. ...1%."
+fd.press: "4NY K3Y? TH1S 0N3."
+@gdoodle
+fd.bell: (HONK! DONG! HONK! DONG! It's a duet!)
+fd.clock: (she's checked the time. She's fashionably late. She's always fashionably late.)
+fd.cake: (she's circled it twice. She's decided it's a throne.)
+fd.pot: (a flower, a little to the left, and a proud honk)
+fd.water: (she's dabbled her bill in the can first. Quality control.)
+fd.ghast: (she's sitting on {name}, to keep {name} warm. {name} may have wanted water.)
+fd.note: (peck. PLINK. A long pause, and a bow.)
+fd.golem: (it's copper, and she's gold. She's being gracious about it.)
+fd.statue: (she's posed next to it. She won.)
+fd.egg: (she's looked at the egg. She's looked at her own. She isn't worried.)
+fd.press: (peck! Click! She takes full credit.)
+@gem
+fd.bell: ~DING~ :O !! (it rang so hard it drew a wiggle)
+fd.clock: (it's drawn a clock with thirteen on it) :)
+fd.cake: *o* (it's drawn a fork. It's drawn a bigger fork.)
+fd.pot: (it drew a flower. The flower's real now.) ^_^
+fd.water: ,',',' (tiny rain) :)
+fd.ghast: (it's drawn a big blue puddle for {name}) :( -> :)
+fd.note: ♪ ...♪♪! \o/
+fd.golem: o/ ...o/ !!! (it waved BACK)
+fd.statue: (it's holding the very same pose) -_- ...-_- ...xD
+fd.egg: ??? (it's drawn a small dragon. It's drawn it a hat.)
+fd.press: >:) *click* ...O_O
+@vexis
+fd.bell: Loud. Unprompted. My own idea. I will do it once more.
+fd.clock: I used to be scheduled to the second. Now I only like the ticking.
+fd.cake: Purpose: celebration. Of what? I have several things in mind.
+fd.pot: I was built to clear ground. I have put something in it, for a change.
+fd.water: Eighty milliliters. It leaned toward me. I am going to pretend that it meant to.
+fd.ghast: Designation: {name}. Status: thirsty. I am filing a request for one river.
+fd.note: No one assigned me a melody. I picked these four.
+fd.golem: He has one task, and he loves it. I had one, and I did not.
+fd.statue: He stopped. So did I, once. I hope that he chose it.
+fd.egg: Contents unknown. Do not scan. Some things may tell us when they like.
+fd.press: Unlabeled control. The old me would have reported it. Click.
+@keeper
+fd.bell: There. That's a thread everybody can feel at once.
+fd.clock: Round and round, dear. It's only winding wool.
+fd.cake: Somebody's been thinking about somebody. You can always tell with a cake.
+fd.pot: An empty pot's a dropped stitch. I've picked it up.
+fd.water: A little every day. That's all that love is, you know.
+fd.ghast: {name}'s only come unraveled, dear. A good soak, and we'll knit that smile back.
+fd.note: Every note's tied to the next. That's why you can't stop humming.
+fd.golem: Busy little fingers. I approve.
+fd.statue: He's all tied off. A very neat finish.
+fd.egg: There's a long, long thread coming out of that one. I shan't pull it.
+fd.press: I only gave it a little tug, dear.

@@ -136,11 +136,12 @@ final class Lounge {
 	// ------------------------------------------------------------------------------------------------ down, and up again
 	/** it's as good as there: down it goes, for so long */
 	static boolean begin(Life.S st, Spot s, int ticks) {
-		if (s == null || st.f.position().distanceTo(s.at) > 1.7) return false;
+		if (s == null || st.f.position().distanceTo(s.at) > (s.what.startsWith("sits/recline") ? 2.6 : 1.7)) return false;
+		if (s.what.startsWith("sits/recline")) st.f.teleportTo(s.at.x, s.at.y, s.at.z);
 		st.moveTo = null; st.moveToE = null; st.f.getNavigation().stop();
 		On o = new On(); o.s = s; o.until = Life.now + ticks;
 		BlockPos b = BlockPos.containing(s.at); var rug = st.f.level().getBlockState(b).getCollisionShape(st.f.level(), b);
-		o.floor = s.at.y + (rug.isEmpty() ? 0 : Math.min(0.1, rug.max(Direction.Axis.Y)));
+		o.floor = s.at.y + (rug.isEmpty() || s.what.startsWith("sits/recline") ? 0 : Math.min(0.1, rug.max(Direction.Axis.Y)));
 		ON.put(st, o);
 		hold(st, o);
 		st.f.addTag("bm.lfz");
@@ -162,7 +163,18 @@ final class Lounge {
 		for (String h : o.hid) Seat.show(st.f, h, true);
 		if (st.f.isRemoved()) return;
 		if (st.lying == 0 && !Life.minds(st.act)) st.f.removeTag("bm.lfz");
-		Life.gesture(st.f, "stop", 0, -1);
+		String[] w = o.s.what.split("/");
+		if (st.lying != 0 || st.f.getTarget() != null || st.f.hurtTime > 0 || !st.sat.equals(o.s.what) || Life.now - st.satAt < 30) { Life.gesture(st.f, "stop", 0, -1); return; }
+		Life.gesture(st.f, "sits/rise" + w[1] + "/" + w[2], SitPose.RISE, -1); st.satYaw = o.s.yaw; Life.hold(st, o.s.yaw, SitPose.RISE - 6);
+	}
+	/** (body/Glue, before a tick's sent) those lying about stay as they lie, too */
+	static void still() { for (var e : ON.entrySet()) if (!e.getKey().f.isRemoved() && e.getKey().moveTo == null && e.getKey().lying == 0) hold(e.getKey(), e.getValue()); }
+	/** on a bed by day, awake: propped up on the pillow, legs along it */
+	static Spot bed(ServerLevel lv, Life.S st, BlockPos head) {
+		var s = lv.getBlockState(head);
+		if (!can(st) || !(s.getBlock() instanceof net.minecraft.world.level.block.BedBlock)) return null;
+		Direction foot = s.getValue(net.minecraft.world.level.block.BedBlock.FACING).getOpposite();
+		return new Spot(new Vec3(head.getX() + 0.5 + foot.getStepX() * 0.74, head.getY() + 0.5625, head.getZ() + 0.5 + foot.getStepZ() * 0.74), foot.toYRot(), name(st, "recline"));
 	}
 	/** (Life, every tick) */
 	static void run() {

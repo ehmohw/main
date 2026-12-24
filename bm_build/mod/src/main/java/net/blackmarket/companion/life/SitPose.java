@@ -110,21 +110,45 @@ public final class SitPose {
 		return cm >= 90 ? len * (float) Math.cos(a) + 0.12f : (float) (len * Math.cos(a) + THICK * Math.sin(a) - Math.min(0.12, OVER / Math.tan(a)));
 	}
 
-	/** on its back, hands behind its head, feet up on something */
+	/** on its back, propped on its hands behind its head, feet up on something (cm: how high; under 0: nothing, and its legs lie along a bed). The owner: "just hard to see cause she's a bit sunken into the ground": it lay flat, and a head's a good deal deeper than a back */
+	private static final float BACK = -64;
+	private static float lift(Rig r, int cm) { return cm < 0 ? 1 : raise(r.hipY * r.k, cm); }
 	static Pose up(Rig r, int cm, float t, float clock) {
 		Pose p = new Pose();
-		float len = r.hipY * r.k, a = raise(len, cm), drop = key(t, 0, 0, 14, down(r)), on = smooth((t - 22) / 18f), breath = (float) Math.sin(clock * 0.06), lean = key(t, 0, 0, 8, -14, 24, -85) + breath * 0.8f;
+		float a = lift(r, cm), drop = key(t, 0, 0, 14, down(r)), on = smooth((t - 22) / 18f), breath = (float) Math.sin(clock * 0.06), lean = key(t, 0, 0, 8, -14, 24, BACK) + breath * 0.8f * on;
 		for (int i = 0; i < 2; i++) p.leg[i] = key(t, 0, 0, 13, -80, 26, -(90 + a)) - on * 3.5f * Math.max(0, (float) Math.sin(clock * 0.08 + i * Math.PI));
 		p.shift.set(0, -drop, 0); p.fold = drop / down(r);
 		Quaternionf body = new Quaternionf().rotateX(lean * D);
 		p.to.put("body", body); p.to.put("chest", body); p.to.put("skirt", new Quaternionf());
 		float[] x = crossed(p, r, clock, on);
 		legs(p, r, drop, x[0] + x[1] * on * 3, x[0] + x[1] * on * 3);
-		float waist = r.waist * r.k - drop, back = (r.shY - r.waist) * r.k;
-		Vector3f right = new Vector3f(-0.36f, Math.max(0.05f, waist + 0.1f), -0.1f), left = new Vector3f(right).mul(-1, 1, 1), head = new Vector3f(0.15f, waist + 0.05f, -back - 0.26f);
+		float waist = r.waist * r.k - drop;
+		Vector3f right = new Vector3f(-0.36f, Math.max(0.05f, waist + 0.1f), -0.1f), left = new Vector3f(right).mul(-1, 1, 1), head = behind(r, waist);
 		go(right, new Vector3f(head).mul(-1, 1, 1), t, 16, 30); go(left, head, t, 16, 30);
 		arm(p, r, 0, right, body, waist); arm(p, r, 1, left, body, waist);
-		p.to.put("head", new Quaternionf().rotateX((lean + key(t, 0, 0, 24, 20)) * D).rotateY(on * 16 * (float) Math.sin(clock * 0.021) * D));
+		p.to.put("head", new Quaternionf().rotateX((lean + key(t, 0, 0, 24, 14)) * D).rotateY(on * 14 * (float) Math.sin(clock * 0.021) * D));
+		return p;
+	}
+	/** under the back of its head, on the floor (its left) */
+	private static Vector3f behind(Rig r, float waist) { float back = (r.shY - r.waist) * r.k, z = back * (float) Math.sin(BACK * D), y = waist + back * (float) Math.cos(BACK * D); return new Vector3f(0.13f, Math.max(0.05f, y - 0.16f), z - 0.24f); }
+
+	/** up off its back, or its front (from: up<cm>, recline or prone, just as it lay): it sits up first, feet down, hands to the floor; and then it stands. The owner: "Her legs also bends unnaturally into her as she stands up": they were turned straight from the wall to the ground, through her */
+	public static final int RISE = 46;
+	static Pose rise(Rig r, String from, float t, float clock) {
+		Pose p = new Pose(); boolean prone = from.equals("prone"); float full = down(r), low = prone ? full - r.k * 1.1f : full;
+		float a = prone ? 0 : lift(r, from.startsWith("up") ? Integer.parseInt(from.substring(2)) : -1);
+		float lean = prone ? key(t, 0, 74, 14, 36, 24, 28, 38, 0) : key(t, 0, BACK, 15, 12, 24, 26, 38, 0), drop = prone ? key(t, 0, low, 12, low * 0.86f, 38, 0) : key(t, 0, low, 17, low, 38, 0);
+		for (int i = 0; i < 2; i++) p.leg[i] = prone ? key(t, 0, 92, 14, 62, 24, i == 0 ? 20 : 48, 38, 0) : key(t, 0, -(90 + a), 13, -84, 18, -82, 28, i == 0 ? -58 : -36, 38, 0);
+		p.shift.set(0, -drop, 0); p.fold = prone ? 0 : drop / full;
+		Quaternionf body = new Quaternionf().rotateX(lean * D);
+		p.to.put("body", body); p.to.put("chest", body); p.to.put("skirt", prone ? new Quaternionf().rotateX(key(t, 0, 84, 14, 50, 38, 0) * D) : new Quaternionf());
+		legs(p, r, drop, 2, 2);
+		float waist = r.waist * r.k - drop, back = (r.shY - r.waist) * r.k;
+		Vector3f right = prone ? new Vector3f(-0.13f, 0.06f, back * (float) Math.sin(74 * D) + 0.2f) : behind(r, waist).mul(-1, 1, 1), side = new Vector3f(-0.34f, 0.05f, prone ? 0.42f : -0.12f), hang = new Vector3f(-r.shX * r.k - 0.03f, r.palmY * r.k, 0.02f);
+		go(right, side, t, 3, 14); go(right, hang, t, 26, 38);
+		Vector3f left = new Vector3f(right).mul(-1, 1, 1);
+		arm(p, r, 0, right, body, waist); arm(p, r, 1, left, body, waist);
+		p.to.put("head", new Quaternionf().rotateX((lean * 0.5f + (prone ? key(t, 0, -23, 14, 0) : key(t, 0, -18, 14, 4, 38, 0))) * D));
 		return p;
 	}
 
@@ -142,7 +166,7 @@ public final class SitPose {
 		for (int i = 0; i < 2; i++) {
 			int s = i == 0 ? -1 : 1; float at = i == 0 ? t - 10 : t - 188, c = at < 0 || i == 0 && t > 148 ? 0 : at % 46, down = c < 28 ? smooth(c / 28) : 1 - smooth((c - 28) / 18), out = c < 28 ? 0 : (float) Math.sin(Math.PI * (c - 28) / 18);
 			float busy = i == 0 ? key(t, 0, 0, 10, 1, 148, 1, 162, 0) : key(t, 174, 0, 188, 1);
-			Vector3f rest = new Vector3f(-s * -0.10f, waist + 0.10f, 0.26f), hand = new Vector3f(s * (0.33f + 0.12f * out), sh + 0.40f - 0.46f * down, -0.02f - 0.05f * down), meet = new Vector3f(s * 0.05f, waist + 0.52f * (sh - waist), 0.36f);
+			Vector3f rest = new Vector3f(-s * -0.10f, waist + 0.10f, 0.26f), hand = new Vector3f(s * (0.33f + 0.07f * out), sh + 0.40f - 0.46f * down, -0.02f - 0.05f * down), meet = new Vector3f(s * 0.05f, waist + 0.52f * (sh - waist), 0.36f);
 			arm(p, r, i, rest.lerp(hand, busy).lerp(meet, pass), body, waist);
 		}
 		p.to.put("head", new Quaternionf().rotateZ(-way * 10 * (1 - pass) * D).rotateY(-way * (10 + 3 * (float) Math.sin(clock * 0.03)) * (1 - pass) * D).rotateX((4 + 12 * pass) * D));
@@ -240,8 +264,8 @@ public final class SitPose {
 	/** on its front, up on its elbows, over a book: its feet up in the air behind it, kicking, one and then the other; and down flat for a bit, now and then */
 	static Pose prone(Rig r, float t, float clock) {
 		Pose p = new Pose();
-		float drop = key(t, 0, 0, 14, down(r)), on = smooth((t - 22) / 18f), breath = (float) Math.sin(clock * 0.06), lean = key(t, 0, 0, 10, 26, 22, 74) + breath * 0.8f, air = on * smooth(0.95f + 1.5f * (float) Math.sin(clock * 0.0125));
-		for (int i = 0; i < 2; i++) { p.leg[i] = key(t, 0, 0, 12, 40, 22, 89); p.bend[i] = on * 4 + air * (66 + 24 * (float) Math.sin(clock * 0.15 + i * Math.PI)); }
+		float drop = key(t, 0, 0, 14, down(r) - r.k * 1.1f), on = smooth((t - 22) / 18f), breath = (float) Math.sin(clock * 0.06), lean = key(t, 0, 0, 10, 26, 22, 74) + breath * 0.8f, air = on * smooth(0.95f + 1.5f * (float) Math.sin(clock * 0.0125));
+		for (int i = 0; i < 2; i++) { p.leg[i] = key(t, 0, 0, 12, 40, 22, 92); p.bend[i] = on * 4 + air * (66 + 24 * (float) Math.sin(clock * 0.15 + i * Math.PI)); }
 		p.shift.set(0, -drop, 0);                                                                // (fold's left at 0: face down, the skirt it stands up in lies along its legs. The one it sits down in stayed behind on the floor)
 		Quaternionf body = new Quaternionf().rotateX(lean * D);
 		p.to.put("body", body); p.to.put("chest", body); p.to.put("skirt", new Quaternionf().rotateX(key(t, 0, 0, 10, 26, 22, 84) * D));
@@ -369,6 +393,8 @@ public final class SitPose {
 		Rig r = w.length < 3 ? null : of(key, w[2].equals("gown"));
 		if (r == null) r = own;
 		if (r == null) return null;
+		if (w[1].startsWith("rise")) return rise(r, w[1].substring(4), el, clock);
+		if (w[1].equals("recline")) return up(r, -1, el, clock);
 		if (w[1].startsWith("up")) return up(r, Integer.parseInt(w[1].substring(2)), el, clock);
 		if (w[1].equals("prone")) return prone(r, el, clock);
 		if (w[1].equals("hair")) return hair(r, el, clock);
@@ -388,6 +414,7 @@ public final class SitPose {
 	}
 
 	/** how much of a move is showing, el ticks in, with so many to go: eased in, and out (the client and the server alike) */
+	public static float ease(String g, float el, float left) { return g.startsWith("sits/rise") ? smooth(Math.min(1, left / UP)) : ease(el, left); }      // (getting up starts from how it lay)
 	public static float ease(float el, float left) { return smooth(Math.min(1, el / 6f)) * smooth(Math.min(1, left / UP)); }
 	/** how long it takes to get up */
 	public static final int UP = 16;

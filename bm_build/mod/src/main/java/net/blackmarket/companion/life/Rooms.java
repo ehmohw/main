@@ -84,7 +84,7 @@ public final class Rooms {
 
 	// ------------------------------------------------------------------------------------------------ what's kept with the world
 	static final class Room { String dim, owner, ownerName, key; int x, y, z; transient int outSince, backSince; }
-	static final class Home { Size.Was size; String quiet = ""; long quietTill, quietDay = -1; boolean quietYou; List<Diary.Page> book = new ArrayList<>(); long giftBox; int giftSlot = -1; String giftId = ""; int hobbyDays, hobbyStage; long hobbyReal = -1, wallDay = -1, overDay = -10; long sickDay = -1, nextSick = -1, stayDay = -1, doorDay = -10; final Map<String, String> pets = new LinkedHashMap<>(); boolean caged; long askDay = -10; long box, callDay = -1; int calls; String seenId; int best; long visitDay = -1; boolean moved; Map<String, Long> taken = new HashMap<>(); Set<String> put = new HashSet<>(), shown = new HashSet<>(), kinds = new HashSet<>(), feared = new HashSet<>(), noted = new HashSet<>(), talked = new HashSet<>(); List<String> news = new ArrayList<>(), wants = new ArrayList<>(); long noteDay = -1, treatDay = -1; String treat, seen; }
+	static final class Home { Size.Was size; String quiet = ""; long quietTill, quietDay = -1; boolean quietYou, handsOff; List<Diary.Page> book = new ArrayList<>(); long giftBox; int giftSlot = -1; String giftId = ""; int hobbyDays, hobbyStage; long hobbyReal = -1, wallDay = -1, overDay = -10; long sickDay = -1, nextSick = -1, stayDay = -1, doorDay = -10; final Map<String, String> pets = new LinkedHashMap<>(); boolean caged; long askDay = -10; long box, callDay = -1; int calls; String seenId; int best; long visitDay = -1; boolean moved; Map<String, Long> taken = new HashMap<>(); Set<String> put = new HashSet<>(), shown = new HashSet<>(), kinds = new HashSet<>(), feared = new HashSet<>(), noted = new HashSet<>(), talked = new HashSet<>(); List<String> news = new ArrayList<>(), wants = new ArrayList<>(); long noteDay = -1, treatDay = -1; String treat, seen; }
 	static final class Data { Map<String, Room> rooms = new HashMap<>(); Map<String, Home> homes = new HashMap<>(); }
 	private static Data data = new Data();
 	private static Path file;
@@ -114,6 +114,7 @@ public final class Rooms {
 		BlockPos ownBed; boolean knocked, door, slept, rained; int bedAt = -100000, triedAt = -100000, doorAt = -1, barged = -100000, sneeze, moan; long bedDay = -1; UUID with; String how = "";      // (RoomDays)
 		net.minecraft.world.entity.Mob pet; RoomLife.Perch perch; Props.Prop prop; String lastAct = "", heard = ""; long prayed = -1, fought = -1; int acUntil, acStep, heardAt = -100000, bothered = -100000, nextParty, nextCall; boolean sat, quiet, snoop, took, quit; int snoops; // (RoomLife)
 		boolean toss;                                    // (stock: something old goes, and something new comes)
+		Vec3 nest;                                        // (Nests: what it's asleep on, if that isn't a bed)
 		int tries, noSink;                                // (RoomLife.short_: how often it's tried to get to what it's doing; and no more of that till then)
 		int dishes;                                       // (Town: eaten off since the last washing up)
 		int astray, awake;                                                  // (woken: no bed till then)
@@ -197,6 +198,8 @@ public final class Rooms {
 	static int tier(int score) { int t = 0; for (int i = 0; i < TIER_AT.length; i++) if (score >= TIER_AT[i]) t = i; return t; }
 
 	/** "Emma's Room" -> emma */
+	/** (the pack's own name for its framed body: Donado's "don" to the crew, and "donado" there. He "won't settle down in a room", it said) */
+	private static String body(String key) { return key.equals("don") ? "donado" : key; }
 	static String who(ItemStack st) {
 		Component n = st.get(DataComponents.CUSTOM_NAME);
 		if (n == null) return null;
@@ -254,7 +257,7 @@ public final class Rooms {
 			for (ServerPlayer q : lv.players()) if (!q.isSpectator() && q.distanceToSqr(f) < near.distanceToSqr(f)) near = q;
 			if (near.distanceTo(f) > 8) continue;
 			String no = null, name = info(key).name();
-			if (key.equals("chaos") || s.getFunctions().get(Identifier.fromNamespaceAndPath("bm", "p68/spawn_" + key)).isEmpty()) no = name + " won't settle down in a room.";
+			if (key.equals("chaos") || s.getFunctions().get(Identifier.fromNamespaceAndPath("bm", "p68/spawn_" + body(key))).isEmpty()) no = name + " won't settle down in a room.";
 			else if (!Dex.met(near, key)) no = "You haven't met " + name + " yet.";
 			else for (var e : data.rooms.entrySet()) if (!e.getKey().equals(id) && e.getValue().key.equals(key) && e.getValue().owner.equals(near.getUUID().toString()))
 				no = name + " has a room already, at " + e.getValue().x + " " + e.getValue().y + " " + e.getValue().z + ".";
@@ -342,7 +345,7 @@ public final class Rooms {
 		// (the owner: "Changing a follower's look from the Room UI doesn't change how they actually look in their room": the pack dresses a framed one from its stand's scores, and finds the stand by this tag. Only while it's
 		//  made: a stand that keeps the tag is taken for a frame's, and cleared away)
 		a.addTag("bm.ffa");
-		try { Life.at(a, "execute at @s run function bm:p68/spawn_" + l.r.key); }
+		try { Life.at(a, "execute at @s run function bm:p68/spawn_" + body(l.r.key)); }
 		finally { a.removeTag("bm.ffa"); if (dread) Life.at(a, "scoreboard players set #dnight bm.bm 1"); }
 		var pid = sb.getObjective("bm.pid");
 		var mine = pid == null ? null : sb.getPlayerScoreInfo(a, pid);
@@ -653,6 +656,7 @@ public final class Rooms {
 		if (own != null) welcome(l, st, own);
 		if (st != null && Life.free(st) && Bunks.tick(lv, l, st, own != null ? own : near, LIVE.values())) return;
 		belongings(lv, l, st, near);
+		if (st == null && Nests.curl(lv, l)) return;
 		if (st == null) { if (Life.now >= l.nextAct && f.getNavigation().isDone()) { l.nextAct = Life.now + 100 + rnd(160); wander(l, null); } tether(l, null); return; }
 		if (RoomLife.live(lv, l, st, near, close)) return;
 		if (doing(lv, l, st, near, close)) return;
@@ -1273,10 +1277,10 @@ public final class Rooms {
 	static void stop(Live l) {
 		if (l.task.isEmpty()) return;
 		if (DEBUG && l.task.startsWith("ac:") && l.acUntil - Life.now > 20) net.blackmarket.companion.BMCompanion.LOG.info("CUT {} {} with {} to go, by {}", l.r.key, l.task, l.acUntil - Life.now, java.util.Arrays.stream(new Throwable().getStackTrace()).skip(1).limit(3).map(x -> x.getFileName().replace(".java", "") + ":" + x.getLineNumber()).toList());
-		if (l.task.equals("sleep") && l.at != null && l.host != null && Life.STATES.get(l.host) instanceof Life.S up && up.lying != 0) {      // (up, and then down off the bed: it stood about on it till it had thought of something to do)
+		if ((l.task.equals("sleep") || l.task.equals("ac:nap")) && l.at != null && l.host != null && Life.STATES.get(l.host) instanceof Life.S up && (up.lying != 0 || l.task.equals("ac:nap"))) {      // (up, and then down off the bed: it stood about on it till it had thought of something to do)
 			offBed(l, up, l.at, Life.RISE + 3, 8);
 		}
-		l.task = ""; l.at = null; l.nextAct = Life.now + 60 + rnd(160);
+		l.task = ""; l.at = null; l.nest = null; l.nextAct = Life.now + 60 + rnd(160);
 		RoomLife.stopped(l);
 		if (l.host == null) return;
 		if (l.cushion != null) { l.cushion = null; l.host.setOrderedToSit(false); l.host.setInSittingPose(false); Cushions.off(l.host); }
@@ -1298,10 +1302,10 @@ public final class Rooms {
 		if (l.task.startsWith("ac:")) return RoomLife.doing(lv, l, st, near, close);
 		if (l.task.equals("sleep")) {
 			BlockState b = lv.getBlockState(l.at);
-			if (!Town.abed(lv, l) || !(b.getBlock() instanceof BedBlock) || b.getValue(BedBlock.OCCUPIED) || st.lying != 0 && st.laidAt != null && f.position().distanceToSqr(st.laidAt) > 1) { stop(l); return true; }
+			if (!Town.abed(lv, l) || (l.nest != null ? !Nests.there(lv, l) : !(b.getBlock() instanceof BedBlock) || b.getValue(BedBlock.OCCUPIED)) || st.lying != 0 && st.laidAt != null && f.position().distanceToSqr(st.laidAt) > 1) { stop(l); return true; }
 			// (the owner: "Followers spin wildly on their beds before going to bed": with no floor beside it, it made for a spot inside the mattress, and went round and round on top of it for ten seconds. At the bed is near enough)
 			boolean at = Math.hypot(f.getX() - l.at.getX() - 0.5, f.getZ() - l.at.getZ() - 0.5) < 1.7 && Math.abs(f.getY() - l.at.getY()) < 1.2;
-			if (st.lying == 0 && (st.arrived || at && f.blockPosition().distManhattan(l.at) <= 2 || Life.now > l.taskUntil)) { l.ownBed = l.at; st.bedPos = l.at; Idle.settleOnBed(lv, st, b); }
+			if (st.lying == 0 && (st.arrived || at && f.blockPosition().distManhattan(l.at) <= 2 || Life.now > l.taskUntil)) { if (l.nest != null) Nests.settle(l, st); else { l.ownBed = l.at; st.bedPos = l.at; Idle.settleOnBed(lv, st, b); } }
 			return true;
 		}
 		if (l.task.equals("seat")) {
@@ -1352,6 +1356,7 @@ public final class Rooms {
 		l.nextAct = Life.now + 140 + rnd(220);
 		String kind = st.r.kind;
 		boolean legs = !Set.of("float", "fish", "serpent", "table").contains(kind) && !l.r.key.equals("gem");
+		if (Town.abed(lv, l) && Life.now >= l.awake && Nests.toBed(lv, l, st, "sleep")) return;
 		if (Town.abed(lv, l) && legs && Life.now >= l.awake && !l.scan.beds.isEmpty()) {
 			for (BlockPos b : l.scan.beds) {
 				boolean used = lv.getBlockState(b).getValue(BedBlock.OCCUPIED);
@@ -1667,6 +1672,7 @@ public final class Rooms {
 		if (home && l.visiting == null) a.add(Hearts.btn(Component.literal("Stay a while").withColor(0x9AD0FF), "A story, a snack, or just sitting together.", CODE + 4, 200));
 		if (home) a.add(Hearts.btn(Component.literal("Bring them to the frame").withColor(0xFFE08A), "Stuck somewhere, or out visiting? " + i.name() + " is put right here.", CODE + 2, 200));
 		if (l.h != null) a.add(Hearts.btn(Component.literal(sign ? "Take down \"Do Not Disturb\"" : "Do Not Disturb").withColor(sign ? 0xFFE3B0 : 0xD0A8A8), sign ? "Visitors are welcome again." : "No other follower calls here, and " + i.name() + " doesn't go calling. You can come in whenever you like.", CODE + 8, 200));
+		if (l.h != null) a.add(Hearts.btn(Component.literal(l.h.handsOff ? "Buttons and levers: hands off" : "Buttons and levers: they may").withColor(l.h.handsOff ? 0xD0A8A8 : 0xB8E0A0), l.h.handsOff ? i.name() + " leaves the buttons and levers in here alone. Press to let them." : "Now and then " + i.name() + " presses a button or pulls a lever in here, out of curiosity. Press to stop that.", CODE + 9, 200));
 		a.add(Hearts.btn(Component.literal("Change their look").withColor(0xFF9AC8), i.name() + "'s wardrobe. What you choose is worn at home too.", CODE + 3, 200));
 		p.openDialog(Holder.direct(new net.minecraft.server.dialog.MultiActionDialog(common, a, Optional.of(new ActionButton(new CommonButtonData(Component.literal("Close"), 150), Optional.empty())), 1)));
 	}
@@ -1698,6 +1704,7 @@ public final class Rooms {
 				Life.S st = Life.STATES.get(l.host); if (st != null) { st.lookId = p.getId(); st.lookUntil = Life.now + 100; }
 			} }
 			case 8 -> { if (l != null) { Quiet.press(p, l); page(p, id, r); } }
+			case 9 -> { if (l != null && l.h != null) { l.h.handsOff = !l.h.handsOff; dirty = true; page(p, id, r); } }
 			case 4 -> { if (l != null && l.host != null) RoomDays.ask(p, l); }
 			case 5, 6, 7 -> { if (l != null) RoomDays.stay(p, l, c - CODE - 5); }
 			case 3 -> s.getCommands().performPrefixedCommand(src, "execute as " + p.getStringUUID() + " at @s run function bm:p119/plain/" + i.key());

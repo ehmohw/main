@@ -71,7 +71,8 @@ public final class Life {
 		String seatKind = "";                                    // (3.5p: "cushion", "slab", "stair", or "ground" — so lines match!)
 		int lying;                                               // (3.5t: 0 up, 1 flat on its back, 2 curled or dozing where it sits - a state, not a gesture)
 		Vec3 laidAt, riseAt; float laidYaw; int noSleepUntil;
-		float holdYaw, holdNow; int holdTill;                                // (busy with something: the way it's turned, till then)
+		float holdYaw, holdNow; int holdTill; double nest = Double.NaN;       // (nest: curled up on something that high)
+		//                               // (busy with something: the way it's turned, till then)
 		String sat = ""; int satAt, satEnds, heldAt; float satYaw;                     // (a sitting move of SitPose's, and since when: Seat has its skirt follow it)   // [skirts]
 		String later = ""; int laterFor;                         // (told to sit while it's still walking over: once it's there)   // [skirts]
 		float seatYaw; boolean edge;                                            // (its seat's got an edge its legs hang over)
@@ -105,6 +106,7 @@ public final class Life {
 	 *  animation let go, the bonds saved. */
 	public static void stopping() {
 		Barefoot.stopping();   // [feet]
+		Fiddle.stopping();
 		Seat.stopping();   // [skirts]
 		Dreams.stopping(); Pranks.stopping(); Town.stopping();
 		Forms.stopping(); Blasts.stopping(); Handover.stopping(); Away.stopping(); Bits.stopping(); Heard.save(); Chatter.stopping(); Sights.stopping(); Hearts.stopping(); Travelling.stopping(); Pearlman.stopping(); Dangers.stopping(); Gear.stopping(); Perils.stopping(); Opinions.stopping(); Homecoming.stopping(); Doubles.stopping(); Wardrobe.stopping(); Doings.stopping(); Dress.stopping(); Outdoors.stopping(); Haunts.stopping(); Trance.stopping(); Chase.stopping(); Temper.stopping(); Modes.stopping(); Squabbles.stopping(); for (S st : STATES.values()) { drop(st); if (st.lying != 0) up(st); } HomeLife.stopping(server); Bonds.save(); }
@@ -342,7 +344,7 @@ public final class Life {
 	/** 3.7f (body/Glue, before a tick's movement is sent): a sleeper brushed against slid as much as a block off its bed, and stayed there. It stays where it lay down */
 	public static void holdSleepers() {
 		Barefoot.hold();   // [feet]
-		Care.hold();
+		Care.hold(); Lounge.still();
 		for (S st : STATES.values()) {
 			if (steady(st)) { if (st.f.level().getServer() != null && st.heldAt != now) { st.heldAt = now; float d = net.minecraft.util.Mth.wrapDegrees(st.holdYaw - st.holdNow); st.holdNow += Math.max(-16, Math.min(16, d)); } st.f.setYRot(st.holdNow); st.f.setYBodyRot(st.holdNow); st.f.setYHeadRot(st.holdNow); }
 			if (st.exert > 0 && now >= st.exert) loosen(st);
@@ -353,7 +355,8 @@ public final class Life {
 			if (st.lying == 0 || st.laidAt == null || st.f.isRemoved() || st.f.isPassenger()) continue;
 			if (now % 20 == 0) face(st.f, st.r, "asleep", 24000);             // (their own "good night" opened their eyes again)
 			double x = st.f.getX() - st.laidAt.x, z = st.f.getZ() - st.laidAt.z, d = x * x + z * z;
-			if (d > 1e-6 && d < 1) st.f.setPos(st.laidAt.x, st.f.getY(), st.laidAt.z);
+			if (!Double.isNaN(st.nest) && d < 1) st.f.setPos(st.laidAt.x, st.nest, st.laidAt.z);
+			else if (d > 1e-6 && d < 1) st.f.setPos(st.laidAt.x, st.f.getY(), st.laidAt.z);
 			if (d < 1) { st.f.setDeltaMovement(0, Math.min(0, st.f.getDeltaMovement().y), 0); st.f.setYRot(st.laidYaw); st.f.setYBodyRot(st.laidYaw); st.f.setYHeadRot(st.laidYaw); }
 		}
 	}
@@ -409,7 +412,7 @@ public final class Life {
 		st.rising = st.lying == 1 && st.f.getTarget() == null ? now + RISE : 0;
 		tell = Math.max(tell, now + 2);
 		st.riseAt = st.laidAt;
-		st.lying = 0; st.laidAt = null; bare(st, false);
+		st.lying = 0; st.laidAt = null; st.nest = Double.NaN; bare(st, false);
 		st.f.removeTag("bm.lfz");
 		face(st.f, st.r, "sleepy", 10);
 	}
@@ -614,12 +617,15 @@ public final class Life {
 	static boolean getting(S st) {
 		if (st.sat.isEmpty() || now >= st.satEnds + 2) return false;                              // [skirts]
 		if (Barefoot.posed(st.f)) return true;   // [feet]
+		if (st.sat.startsWith("sits/rise")) return now < st.satEnds - 6;
 		if (st.moveTo != null && st.satEnds - now > SitPose.UP) gesture(st.f, "stop", 0, -1);   // [skirts]
 		return st.satEnds - now <= SitPose.UP;                                                    // [skirts]
 	}
 
 	public static final class Walk extends Goal {
 		final TamableAnimal f;
+		/** somebody in the way: how far it's come lately (looked at every so often), and which way round it's going, for how much longer */
+		private Vec3 mark; private int looks, aside, side = 1;
 		public Walk(TamableAnimal f) { this.f = f; setFlags(EnumSet.of(Flag.MOVE)); }
 		S st() { return STATES.get(f); }
 		@Override public boolean canUse() {
@@ -641,6 +647,16 @@ public final class Life {
 				return;
 			}
 			double fx = f.getX() - st.moveTo.x, fz = f.getZ() - st.moveTo.z;
+			// (whoever's standing in its way, you or one of them, pushes back just as hard as it walks: a path knows nothing of people, and it stood there treading the floor till it gave up, and did the dishes from where it was. So it goes round)
+			if (++looks >= 7) { if (mark != null && f.position().distanceToSqr(mark) < 0.2 * 0.2 && fx * fx + fz * fz > 0.7 * 0.7) { side = -side; aside = 7; } mark = f.position(); looks = 0; }
+			if (aside > 0) {
+				aside--;
+				var pa = f.getNavigation().getPath(); Vec3 to = pa != null && !pa.isDone() ? Vec3.atBottomCenterOf(pa.getNextNodePos()) : st.moveTo, way = to.subtract(f.position()).multiply(1, 0, 1);
+				if (way.lengthSqr() < 0.04) way = st.moveTo.subtract(f.position()).multiply(1, 0, 1);
+				way = way.normalize(); Vec3 by = new Vec3(-way.z * side, 0, way.x * side);
+				if (!f.level().noBlockCollision(f, f.getBoundingBox().move(by.scale(0.5)))) { side = -side; by = by.scale(-1); }
+				if (f.level().noBlockCollision(f, f.getBoundingBox().move(by.scale(0.3)))) f.setDeltaMovement(f.getDeltaMovement().add(by.scale(0.17)));
+			}
 			if (st.moveDist < 0.6 && fx * fx + fz * fz < 2.2 * 2.2 && Math.abs(f.getY() - st.moveTo.y) < 1.1 && Headroom.way(f, st.moveTo)) {   // (3.4f: a spot to stand on exactly -
 				f.getNavigation().stop();                                                                          //  the last steps straight there; a
 				// (a spot it's to hold: gently, the last of the way, and still once it's there - it ran on past, and hopped up on the shelf)
