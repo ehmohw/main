@@ -74,7 +74,7 @@ public final class Seat {
 	}
 
 	// ------------------------------------------------------------------------------------------------ a part's other models
-	private static final Set<String> OTHER = Set.of("waist", "unshod", "polish", "sandal", "flip", "slipper", "sock", "stripe", "fuzzy", "long", "casual", "casualw");   // [feet] was: private static final Set<String> OTHER = Set.of("waist", "unshod", "polish");
+	private static final Set<String> OTHER = Set.of("waist", "unshod", "polish", "sandal", "flip", "slipper", "sock", "stripe", "fuzzy", "long", "casual", "casualw", "relax", "relaxw");   // [feet] was: private static final Set<String> OTHER = Set.of("waist", "unshod", "polish", "relax", "relaxw");
 	private static final Map<String, Boolean> HAS = new HashMap<>();
 	/** (they're in the pack in this very jar, or they're not) */
 	static boolean has(String model) { return HAS.computeIfAbsent(model, m -> Seat.class.getResource("/resourcepacks/blackmarket/assets/bm/items/" + m + ".json") != null); }
@@ -96,6 +96,7 @@ public final class Seat {
 	}
 	static void wear(Display.ItemDisplay d, String model) {
 		model = Footwear.map(d, model);   // [feet]
+		model = HomeWear.map(d, model);
 		Identifier id = ((ItemDisplayAccess) d).bm$item().get(DataComponents.ITEM_MODEL);
 		if (id == null || !id.getPath().equals(model)) ((ItemDisplayAccess) d).bm$set(as(d, model));
 	}

@@ -26,7 +26,7 @@ final class RoomShoes {
 	private RoomShoes() {}
 
 	// ------------------------------------------------------------------------------------------------ kept with the world
-	static final class Data { Set<String> open = new HashSet<>(), up = new HashSet<>(), inside = new HashSet<>(); Map<String, String> worn = new HashMap<>(); Map<String, Footwear.Pair> socks = new HashMap<>(); Map<String, Long> ran = new HashMap<>(); Map<String, Integer> polish = new HashMap<>(); Set<String> gold = new HashSet<>(); Map<String, Nails> nails = new HashMap<>(); Map<String, Integer> second = new HashMap<>(); Map<String, Used> used = new HashMap<>(); boolean off; }
+	static final class Data { Set<String> open = new HashSet<>(), up = new HashSet<>(), inside = new HashSet<>(); Map<String, String> worn = new HashMap<>(); Map<String, Footwear.Pair> socks = new HashMap<>(); Map<String, Long> ran = new HashMap<>(), out = new HashMap<>(); Map<String, Integer> tread = new HashMap<>(), serial = new HashMap<>(); Map<String, String> leg = new HashMap<>(); Map<String, Integer> polish = new HashMap<>(); Set<String> gold = new HashSet<>(); Map<String, Nails> nails = new HashMap<>(); Map<String, Integer> second = new HashMap<>(); Map<String, Used> used = new HashMap<>(); boolean off; }
 	/** how many days it's gone about barefoot at home, and the last of them; and whether it's been and got its own gold */
 	private static final class Used { int days; long last = -1; boolean own; }
 	/** cut: when they were last cut, by the world's time; held: how long they are while there are shears in its room, where they grow no longer (-1: there aren't any); said: the length it's had something to say about */
@@ -41,7 +41,7 @@ final class RoomShoes {
 	static void load(MinecraftServer s) {
 		file = s.getWorldPath(LevelResource.ROOT).resolve("data").resolve("bmcompanion_feet.json");
 		data = new Data(); dirty = false; AT.clear(); server = s;
-		try { if (Files.exists(file)) { Data d = GSON.fromJson(Files.readString(file), Data.class); if (d != null && d.polish != null && d.gold != null && d.nails != null) data = d; if (data.second == null) data.second = new HashMap<>(); if (data.used == null) data.used = new HashMap<>(); if (data.open == null || data.up == null || data.inside == null || data.worn == null) { data.open = new HashSet<>(); data.up = new HashSet<>(); data.inside = new HashSet<>(); data.worn = new HashMap<>(); } if (data.socks == null) data.socks = new HashMap<>(); if (data.ran == null) data.ran = new HashMap<>(); } }
+		try { if (Files.exists(file)) { Data d = GSON.fromJson(Files.readString(file), Data.class); if (d != null && d.polish != null && d.gold != null && d.nails != null) data = d; if (data.second == null) data.second = new HashMap<>(); if (data.used == null) data.used = new HashMap<>(); if (data.open == null || data.up == null || data.inside == null || data.worn == null) { data.open = new HashSet<>(); data.up = new HashSet<>(); data.inside = new HashSet<>(); data.worn = new HashMap<>(); } if (data.socks == null) data.socks = new HashMap<>(); if (data.ran == null) data.ran = new HashMap<>(); if (data.out == null || data.tread == null || data.serial == null || data.leg == null) { data.out = new HashMap<>(); data.tread = new HashMap<>(); data.serial = new HashMap<>(); data.leg = new HashMap<>(); } } }
 		catch (Exception e) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: followers' nails didn't load: {}", e.toString()); }
 	}
 	static void save() {
@@ -143,6 +143,7 @@ final class RoomShoes {
 		x.lookAt = Life.now;
 		return x.racks = racks(lv, l.scan);
 	}
+	static List<BlockPos> shelves(ServerLevel lv, Rooms.Live l) { return racks(lv, l.scan); }
 	private static List<BlockPos> racks(ServerLevel lv, Rooms.Scan s) {
 		List<BlockPos> all = new ArrayList<>();
 		for (BlockPos c : s.cells) if (lv.getBlockState(c).getBlock() instanceof ShelfBlock && low(lv, c) && s.stands.contains(c.relative(lv.getBlockState(c).getValue(ShelfBlock.FACING)))
@@ -224,6 +225,7 @@ final class RoomShoes {
 	/** (Rooms.callOn) it's barefoot: shoes on, before it goes anywhere. (True: not yet, then) */
 	static boolean first(Rooms.Live l, Life.S st) {
 		if (!Barefoot.off(l.host) || !Barefoot.wearer(l.r.key)) return false;
+		Footwear.visiting(l);
 		if (l.visiting == null && l.task.isEmpty() && !Barefoot.posed(l.host) && l.host.level() instanceof ServerLevel lv && lv.getServer().getPlayerList().getPlayer(java.util.UUID.fromString(l.r.owner)) instanceof ServerPlayer p && p.level() == lv && !Footwear.ready(lv, l, st, p)) { l.nextCall = Life.now + 300; return true; }
 		if (l.visiting == null && l.task.isEmpty() && !Barefoot.posed(l.host)) { to(l, st, "ft:on", null, Barefoot.seatOf(l.host)); l.nextCall = Life.now + 400; }
 		return true;

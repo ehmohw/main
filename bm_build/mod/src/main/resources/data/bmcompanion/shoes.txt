@@ -8,6 +8,10 @@
 # sh.bold: the same, once it's been at it for days (RoomShoes.BOLD): brighter, softer, or two of them turn about: name #rrggbb #rrggbb   sh.show: come and see   sh.own: it's got itself some gold (RoomShoes.OWN)
 # sh.colors: what they'd paint their toenails, by name, and the color: name #rrggbb
 @emma
+sh.shoes: You're giving me back my SHOES! They've got my FOOT on them! Did I do that? | Ooh, look, five toes! I counted! That's ALL of them!
+sh.clean: All clean! You can't even tell I've got FEET! | Scrub, scrub, done! I only got a LITTLE wet! Mostly my front!
+sh.new: You know my other ones went missing? I got NEW ones! They SQUEAK! | New pair! The old ones are on an adventure without me!
+sh.old: My old ones! I got new ones already! But these can be my SPARE ones! | Oh! There they are! I thought they'd gone to live at sea!
 sh.chase: BENDER! That's MINE! That was on my FOOT! | He's got my sock! He's got my SOCK! GET HIM!
 sh.won: Oof! ...I WIN! I'm on the floor and I WIN! | Ha! Got it! ...It's all WET. Why is it always all wet?
 sh.open: LEATHER! For ME?! I can have sandals! And flip-flops! And SLIPPERS! I need more DAYS! | You brought shoe stuff! Real shoe stuff! I'm gonna be so QUIET in the slippers! You won't hear me EVER!
@@ -38,6 +42,10 @@ sh.likes: pink | yellow | magenta
 sh.cold: COLD FLOOR! COLD COLD COLD! | Eep! The floor bit my toes!
 sh.wade: It's trying to CATCH me! It got one toe! | Hee! Come back here, ocean! I wasn't done!
 @celi
+sh.shoes: You carried those around? In your bag? With your lunch? | Yeah, they're due a wash. Thanks.
+sh.clean: Good as new. Better. New ones pinch. | Clean. Till tomorrow, anyway.
+sh.new: Couldn't find my pair. Made another. | New pair. If you see the old ones, I don't want to know where.
+sh.old: Oh. Those. I've got new ones now. | You had them. Of course you had them.
 sh.chase: Hey! HEY! Drop it! That's got a week of walking in it! | You do NOT want that, dog. Trust me!
 sh.won: Ow. Worth it. | Nobody saw that. I landed on my feet. Got it?
 sh.open: Good leather. I can do something with this. | You noticed the boots were the only pair. Thanks.
@@ -68,6 +76,10 @@ sh.likes: light_blue | blue | black
 sh.cold: Huh. Cold. Finally, something in this house I LIKE. | It's just a floor. ...Fine, I'm moving, but only because I want to.
 sh.wade: Is that all you've got, ocean? | Okay. Okay, that one was cold even for ME.
 @ava
+sh.shoes: Goodness, is that my foot? What a clear impression I've made! | You brought me my shoes! I feel like somebody in a story.
+sh.clean: There. Fit for a queen. Or for a rug. | A little soap and they're good as the day I got them.
+sh.new: I had to send for another pair, honey. I can't think where the others went. | New ones! The last pair must've walked off without me.
+sh.old: Oh, honey, I've replaced those! But it was sweet of you to look after them. | So that's where they were. I'd given them up for lost.
 sh.chase: Bender! Oh, you wicked thing! Come back here! | Not the good ones! Bender! Honey, NO!
 sh.won: Oof! ...Well! I haven't sat down that fast since my coronation! | Ha! Victory! ...Would somebody help the queen up?
 sh.open: Oh, how thoughtful! A queen owns forty pairs of shoes and not one she can sit down in. | Leather! I'll have a soft pair made up, and a silly pair. Don't tell anyone which I like more.
@@ -99,6 +111,10 @@ sh.likes: cyan | white | purple
 sh.cold: Oh! That floor's like January. | Ooh, my goodness. Somebody ought to buy a rug.
 sh.wade: It still knows me. Listen to it. | Oh! That one had some reach!
 @pearlq
+sh.shoes: My deck shoes! Look at the state of 'em! That's a working foot, that is! | Aha! Evidence! Five toes, last seen heading for the kitchen!
+sh.clean: Swabbed! You could eat off 'em! Please don't! | Shipshape! Not a toe to be seen!
+sh.new: The old pair's lost at sea! I've commissioned another! | New pair! She sails at dawn! They squeak at dawn, too!
+sh.old: Survivors! After all this time! I'd already held the funeral! | Well, blow me down! I've got a new pair! You keep the memories!
 sh.chase: THIEF! Man overboard! DOG overboard! AFTER him! | That's royal footwear, you barnacle! Get BACK here!
 sh.won: WHOOP! ...Down with the ship! But I SAVED the SOCK! | Ha HA! Bottoms up! Mine, that is!
 sh.open: Fresh leather! You could've sold that, and you gave it to my FEET! | Now that's a gift! I'll have deck sandals by supper and slippers by bedtime!

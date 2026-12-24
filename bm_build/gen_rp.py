@@ -1047,6 +1047,7 @@ if __name__ == '__main__':
     import casual_art; casual_art.apply(OUTROOT + '/BlackMarket_RP')   # Ava's clothes for the house   # [feet]
     import cups_art; cups_art.apply(OUTROOT + '/BlackMarket_RP')     # what they drink out of
     import match_art; match_art.apply(OUTROOT + '/BlackMarket_RP')   # what your Kindred give you to wear
+    import relax_art; relax_art.apply(OUTROOT + '/BlackMarket_RP')         # Celi and Leo, at home
     import homelife_art; homelife_art.apply(OUTROOT + '/BlackMarket_RP')   # a tree, a broom, presents, and what they go as
     import cards_art; cards_art.apply(OUTROOT + '/BlackMarket_RP')   # a hand of cards for game night
     # 2.98: a recoloured copy of an animated texture (a cosmetic _cN, a shiny) is an animated strip too - it takes its source's .mcmeta

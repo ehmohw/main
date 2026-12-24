@@ -19,7 +19,7 @@ POSES = [i / 8 for i in range(-8, 9)]; LONG = (0, 0.35)              # (and how 
 MODELS = ['foot_'] + [f'toes{k}_' for k in range(len(POSES))] + [f'nails{g}_{k}_' for g in range(len(LONG)) for k in range(len(POSES))] + ['shoe_']
 # (sandals and flip-flops: life/Footwear. The foot stands a sole's height up; a flip-flop's sole hangs from the toe, further and further, and the client says how far: life/Flops)
 FLAP, HANG, UP = 10, list(range(0, 25, 2)), 0.38
-PLAINS = len(MODELS); MODELS = MODELS + ['sfoot_', 'snails0_', 'snails1_', 'sandal_', 'strap_'] + [f'sole{k}_' for k in range(len(HANG))] + ['sandaloff_', 'flipoff_', 'bleg_', 'sock_', 'stripe_', 'fuzzy_', 'slipper_', 'slipperoff_', 'long_', 'shoeonly_'] + [f'{f}grime{k}_' for f in ('', 'f') for k in (1, 2, 3)]
+PLAINS = len(MODELS); MODELS = MODELS + ['sfoot_', 'snails0_', 'snails1_', 'sandal_', 'strap_'] + [f'sole{k}_' for k in range(len(HANG))] + ['sandaloff_', 'flipoff_', 'bleg_', 'sock_', 'stripe_', 'fuzzy_', 'slipper_', 'slipperoff_', 'long_', 'shoeonly_'] + [f'{f}grime{k}_' for f in ('', 'f') for k in (1, 2, 3)] + ['tread1_', 'tread2_', 'tread3_']
 # (each one's own: sandal's sole, its straps; flip-flop's sole, its strap)
 PAIRS = {'em': ('#8a5a34', '#ff8ac0', '#58b7f5', '#ffd23c'), 'ce': ('#6e4a30', '#b8d8ec', '#2f6fb0', '#f2f6fa'), 'av': ('#b08a5e', '#e8c33a', '#f2ead8', '#2ac0c0'), 'pq': ('#7a4a2c', '#ff7a5a', '#ff9ad0', '#ffffff')}
 PAIRS['emkw'] = PAIRS['em']
@@ -110,7 +110,7 @@ def _split(root, who, right, j):
     if 'bare' in s: keep.append(el((cx - h, low, -h), (cx + h, s['bare'], h), 'sk', pv, shift=(0.2, 0.6)))
     if s.get('roll'): keep.append(el((cx - h - 0.28, s['bare'] - 0.9, -h - 0.28), (cx + h + 0.28, s['bare'] + 0.15, h + 0.28), s['roll'], pv, shift=(0.5, 0.2)))
     more = _open(who, cx, h, pv, hy, keep, right, s['bare'] - 0.5 if (s.get('sock') or s.get('long')) and not s.get('roll') else 0)
-    dirt = _grime(cx, h, pv)
+    dirt = _grime(cx, h, pv) + _tread(cx, h, pv, hy)
     keep += foot(cx, h, pv)
     # the shoe, on its own: what's in it, and down onto its sole at the model's middle
     empty = [copy.deepcopy(e) for e in shoe if not s.get('sock') or s['sock'] not in _tex(e)] + ([] if ghost else [el((cx - h * 0.78, s['top'] - 0.4, -h * 0.72), (cx + h * 0.78, s['top'] + 0.05, h * 0.82), 'in', pv)])
@@ -119,7 +119,7 @@ def _split(root, who, right, j):
     up = hy
     for e in shoe + empty:
         for v in [e['from'], e['to']] + ([e['rotation']['origin']] if 'rotation' in e else []): v[1] = round(v[1] + up, 4)
-    return [_out(j, tx, keep, {'sk': skin})] + [_out(j, tx, toes(cx, h, pv, u), {'sk': skin}) for u in POSES] + [_out(j, tx, toes(cx, h, pv, u, g), {'nail': NAIL}) for g in range(len(LONG)) for u in POSES] + [_out(j, tx, shoe, {'in': INSIDE})] + [_out(j, tx, e, {'sk': skin, 'nail': NAIL, **{f'fw{n}': f'bm:block/shoe_{who}_{n}' for n in range(4)}, 'in': INSIDE, 'knit': 'bm:block/shoe_knit_0', 'fuzz': 'bm:block/shoe_fuzz_0', **{f'gr{n}': f'bm:block/shoe_grime_{n}' for n in (1, 2, 3)}}) for e in more + [empty] + dirt]
+    return [_out(j, tx, keep, {'sk': skin})] + [_out(j, tx, toes(cx, h, pv, u), {'sk': skin}) for u in POSES] + [_out(j, tx, toes(cx, h, pv, u, g), {'nail': NAIL}) for g in range(len(LONG)) for u in POSES] + [_out(j, tx, shoe, {'in': INSIDE})] + [_out(j, tx, e, {'sk': skin, 'nail': NAIL, **{f'fw{n}': f'bm:block/shoe_{who}_{n}' for n in range(4)}, 'in': INSIDE, 'knit': 'bm:block/shoe_knit_0', 'fuzz': 'bm:block/shoe_fuzz_0', **{f'gr{n}': f'bm:block/shoe_grime_{n}' for n in (1, 2, 3)}, **{f'tr{n}': f'bm:block/shoe_tread_{n}' for n in (1, 2, 3)}}) for e in more + [empty] + dirt]
 
 
 def _open(who, cx, h, pv, hy, leg, right, long=0):
@@ -160,6 +160,19 @@ def _open(who, cx, h, pv, hy, leg, right, long=0):
 
 
 def _dirty(mud): return {'type': 'minecraft:range_dispatch', 'property': 'minecraft:custom_model_data', 'index': GRIME, 'entries': [{'threshold': g + 0.5, 'model': m} for g, m in enumerate(mud)], 'fallback': {'type': 'minecraft:empty'}}
+
+
+def _tread(cx, h, pv, hy):
+    """where a foot's been, pressed into the sole of a sandal: the heel, the edge, the ball, and then five toes. Fainter, or plainer"""
+    inner = -1 if cx > 0 else 1; out = []
+    for n in (1, 2, 3):
+        y = UP + 0.004 * n; g = lambda a, z: el((min(a[0], z[0]), y, a[1]), (max(a[0], z[0]), y + 0.02, z[1]), f'tr{n}', pv, uv={f: [0, 0, 16, 16] for f in ('up', 'north', 'south', 'east', 'west')}, faces=('up',))
+        e = [g((cx - h * 0.62, -0.05), (cx + h * 0.62, h * 0.95)), g((cx - inner * h * 0.72, -1.1), (cx - inner * h * 0.12, -0.05)), g((cx - h * 0.84, -2.0), (cx + h * 0.84, -1.1))]
+        if n > 1: e += [g((cx + inner * h * (0.8 - 0.36 * i), -2.62 + 0.09 * i), (cx + inner * h * (0.8 - 0.36 * i - (0.32 if i == 0 else 0.22)), -2.1)) for i in range(5)]
+        for q in e:
+            for v in (q['from'], q['to']): v[1] = round(v[1] + hy, 4)
+        out.append(e)
+    return out
 
 
 def _grime(cx, h, pv):
@@ -207,7 +220,7 @@ def _worn(A, name, d, leg, gold):
     for n in ('sock_', 'stripe_', 'fuzzy_', 'long_'): json.dump(dict(d, model={'type': 'minecraft:composite', 'models': [at('bleg_'), at(n, two), _dirty([at(f"{'f' if n == 'fuzzy_' else ''}grime{g}_") for g in (1, 2, 3)])]}), open(A + f'items/{n}{name}.json', 'w'), separators=(',', ':'))
     own = [{'type': 'minecraft:constant', 'value': c} for c in {'em': (0xFFB0D8, 0xFFFFFF), 'ce': (0xA8CCE8, 0xFFFFFF), 'av': (0x3A6EA0, 0xF6EBD6), 'pq': (0xFF9A8A, 0xFFF4E8)}.get(name[:2], (0xFFB0D8, 0xFFFFFF))]
     json.dump(dict(d, model={'type': 'minecraft:composite', 'models': bare + [at('slipper_', own)]}), open(A + f'items/slipper_{name}.json', 'w'), separators=(',', ':')); json.dump(dict(d, model=at('slipperoff_', own)), open(A + f'items/slipperoff_{name}.json', 'w'), separators=(',', ':'))
-    for n in ('sandaloff_', 'flipoff_', 'shoeonly_'): json.dump(dict(d, model=at(n)), open(A + f'items/{n}{name}.json', 'w'), separators=(',', ':'))
+    for n in ('sandaloff_', 'flipoff_', 'shoeonly_'): json.dump(dict(d, model=at(n) if n == 'shoeonly_' else {'type': 'minecraft:composite', 'models': [at(n), _dirty([at(f'tread{g}_') for g in (1, 2, 3)])]}), open(A + f'items/{n}{name}.json', 'w'), separators=(',', ':'))
 
 
 def _leather(c, seed, line):
@@ -280,11 +293,13 @@ def apply(root):
     A = root + '/assets/bm/'; n = 0; none = []; same = {}
     for b, _, fs in os.walk(A + 'models'):                                      # (what an older one of these made)
         for f in fs:
-            if re.fullmatch(r'(toes|nails|snails|sole|sfoot|sandal|strap|sandaloff|flipoff|bleg|sock|long|shoeonly|f?grime|stripe|fuzzy|slipper|slipperoff)[\d_]*_.*_leg[rl].*', f): os.remove(os.path.join(b, f))
+            if re.fullmatch(r'(toes|nails|snails|sole|sfoot|sandal|strap|sandaloff|flipoff|bleg|sock|long|shoeonly|f?grime|tread|stripe|fuzzy|slipper|slipperoff)[\d_]*_.*_leg[rl].*', f): os.remove(os.path.join(b, f))
     os.makedirs(A + 'textures/block', exist_ok=True); _inside().save(A + 'textures/block/shoe_inside.png'); _nail().save(A + 'textures/block/toenail.png')
     im = Image.open(A + 'textures/block/ee_face.png').convert('RGBA'); c = im.getpixel((im.width // 2, int(im.height * .75))); rnd = random.Random(9); sk = Image.new('RGBA', (16, 16)); [sk.putpixel((x, y), tuple(max(0, min(255, q + rnd.randint(-4, 3))) for q in c[:3]) + (255,)) for y in range(16) for x in range(16)]; sk.save(A + 'textures/block/shoe_eeskin_0.png')
     for n, (many, a) in enumerate(((0.32, 70), (0.6, 130), (0.86, 190)), 1):   # (dust, dirt, and a disgrace)
         rnd = random.Random(60 + n); im = Image.new('RGBA', (16, 16), (0, 0, 0, 0)); [im.putpixel((x, y), (92 + rnd.randint(-14, 14), 78 + rnd.randint(-12, 10), 58 + rnd.randint(-10, 8), a + rnd.randint(-30, 30))) for y in range(16) for x in range(16) if rnd.random() < many]; im.save(A + f'textures/block/shoe_grime_{n}.png')
+    for n, a in ((1, 70), (2, 120), (3, 175)):
+        rnd = random.Random(70 + n); im = Image.new('RGBA', (16, 16)); [im.putpixel((x, y), (58 + rnd.randint(-8, 8), 40 + rnd.randint(-6, 6), 28 + rnd.randint(-5, 5), max(0, a + rnd.randint(-28, 20) - (30 if x in (0, 15) or y in (0, 15) else 0)))) for y in range(16) for x in range(16)]; im.save(A + f'textures/block/shoe_tread_{n}.png')
     for n, v in (('knit', 14), ('fuzz', 34)):                                   # (white, to be colored in)
         rnd = random.Random(v); im = Image.new('RGBA', (16, 16)); [im.putpixel((x, y), (g := 246 - (rnd.randint(0, v) if n == 'fuzz' else (v if x % 3 == 0 else 0) + (6 if y % 2 else 0)), g, g, 255)) for y in range(16) for x in range(16)]; im.save(A + f'textures/block/shoe_{n}_0.png')
     for who, cs in PAIRS.items():

@@ -83,7 +83,7 @@ public final class Barefoot {
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(s -> { if (Roster.ready()) tick(); if (Life.now % 6000 == 7) RoomShoes.save(); });
 	}
 
-	static void stopping() { for (Pair p : List.copyOf(PAIRS.values())) on(p, false); PAIRS.clear(); NEXT.clear(); SockRun.stopping(); Towels.stopping(); RoomShoes.save(); }
+	static void stopping() { for (Pair p : List.copyOf(PAIRS.values())) on(p, false); PAIRS.clear(); NEXT.clear(); SockRun.stopping(); Rack.stopping(); Towels.stopping(); RoomShoes.save(); }
 
 	// ------------------------------------------------------------------------------------------------ who, and in what
 	static SitPose.Rig rig(String key, String leg) { return SitPose.rig(key, leg); }
@@ -290,7 +290,7 @@ public final class Barefoot {
 	static int free(ServerLevel level, BlockPos b) {
 		if (!(level.getBlockEntity(b) instanceof ShelfBlockEntity s)) return -1;
 		for (int k = 0; k < 3; k++) {
-			boolean ok = s.getItem(k).isEmpty();
+			boolean ok = s.getItem(k).isEmpty() && !Rack.at(level, b, k);
 			for (Pair a : PAIRS.values()) if (b.equals(a.rack) && a.slot == k && a.f.level() == level) ok = false;
 			if (ok) return k;
 		}
@@ -356,6 +356,22 @@ public final class Barefoot {
 		double x = (slot - 1) * 0.3125, z = -0.24 + ShoePose.SHELF;
 		return new Vec3(b.getX() + 0.5 + l.getStepX() * x + d.getStepX() * z, b.getY(), b.getZ() + 0.5 + l.getStepZ() * x + d.getStepZ() * z);
 	}
+	/** nothing there: nothing of the player's, no pair of anybody's */
+	static boolean empty(ServerLevel level, BlockPos b, int k) {
+		if (!(level.getBlockEntity(b) instanceof ShelfBlockEntity s) || !s.getItem(k).isEmpty() || Rack.at(level, b, k)) return false;
+		for (Pair a : PAIRS.values()) if (b.equals(a.rack) && a.slot == k && a.f.level() == level) return false;
+		return true;
+	}
+	static Pair pair(TamableAnimal f) { return PAIRS.get(f); }
+	/** a pair on the shelf, just as one that's been taken off would stand there */
+	static void display(ServerLevel level, SitPose.Rig r, BlockPos b, int slot, String leg, java.util.function.IntFunction<ItemStack> it, Props.Prop[] to) {
+		Direction right = level.getBlockState(b).getValue(ShelfBlock.FACING).getOpposite().getCounterClockWise(); float yaw = right.toYRot();
+		for (int n = 0; n < 2; n++) {
+			ShoePose.Shoe s = ShoePose.rest(r, true, n, true); Props.Prop p = to[n] = Seat.prop(level, by(level, b, slot).add(Seat.turned(s.at(), yaw)), yaw - s.turn(), it.apply(n));
+			if (p != null) { p.landed = true; Seat.turn(p.e, new Quaternionf().rotateX((float) Math.toRadians(s.tip())), r.k() * 16 * s.size(), 0); }
+		}
+	}
+	static Vec3 middle(ServerLevel level, BlockPos b, int slot) { Direction d = level.getBlockState(b).getValue(ShelfBlock.FACING); Vec3 v = by(level, b, slot); return v.add(-d.getStepX() * ShoePose.SHELF, 0.25, -d.getStepZ() * ShoePose.SHELF); }
 	static Vec3 stand(ServerLevel level, BlockPos b, int slot) { return by(level, b, slot); }
 
 	/** off, and onto the rack (now: they're there already - nobody was looking) */

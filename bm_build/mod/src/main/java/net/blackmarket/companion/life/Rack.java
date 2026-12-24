@@ -1,0 +1,153 @@
+package net.blackmarket.companion.life;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.Interaction;
+import net.minecraft.world.entity.TamableAnimal;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomModelData;
+import net.minecraft.world.phys.Vec3;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+/**
+ * [feet] WHAT'S ON THE RACK. The owner: "ensure sandals and flip flops appear on the shoe rack once unlocked. Followers will choose one of the 3 pairs to wear when visiting someone. Sole imprints can be seen forming on the sandals/flip flops after
+ * being used. They too can be cleaned, as the socks can. Players can take them off of the shelf and hand them to the follower to clean and reset. (This can be done at the cauldron, same for dirty socks). The shoes must always end up back on the rack.
+ * If something happens to interrupt it (like getting summoned or someone visiting) the shoes will pop back on the rack. If they stay in the player's inventory for too long, the follower will 'get a new pair'."
+ *   Every pair that isn't on its feet stands here: its own shoes, sandals, flip-flops, and slippers if there's still room (one place is always kept for the pair it has on). The pair it's just taken off is Barefoot's own to show.
+ */
+final class Rack {
+	private Rack() {}
+	static final String BOX = "bm.hrack";
+	private static final String[] ORDER = { "", "sandal", "flip", "slipper" };
+	private static final Map<String, String> CALLED = Map.of("sandal", "Sandals", "flip", "Flip-Flops", "slipper", "Slippers");
+	/** how long somebody can keep them, and how much walking shows: in ticks, and in seconds on its feet */
+	private static final long KEPT = 24000; private static final int[] TREAD = { 120, 420, 1000 };
+	private static final class Stood { String kind, leg; int mud; BlockPos rack; int slot; final Props.Prop[] shoe = new Props.Prop[2]; Interaction box; }
+	private static final Map<Rooms.Live, List<Stood>> UP = new HashMap<>();
+	/** in the wash (id|kind): whose */
+	private static final Map<String, Rooms.Live> WASH = new HashMap<>();
+	static void stopping() { for (List<Stood> l : UP.values()) l.forEach(Rack::gone); UP.clear(); WASH.clear(); }
+
+	private static String id(Rooms.Live l) { return l.r.owner + "|" + l.r.key; }
+	private static void gone(Stood s) { for (Props.Prop p : s.shoe) if (p != null) p.discard(); if (s.box != null) s.box.discard(); }
+	/** (Barefoot.free) one of these is there */
+	static boolean at(ServerLevel lv, BlockPos b, int slot) { for (var e : UP.entrySet()) for (Stood s : e.getValue()) if (s.shoe[0] != null && s.slot == slot && s.rack.equals(b) && s.shoe[0].e != null && s.shoe[0].e.level() == lv) return true; return false; }
+
+	static int mud(String id, String kind) { int n = RoomShoes.data.tread.getOrDefault(id + "|" + kind, 0), g = 0; while (g < TREAD.length && n > TREAD[g]) g++; return kind.equals("slipper") || kind.isEmpty() ? 0 : g; }
+	static boolean away(String id, String kind) { return RoomShoes.data.out.containsKey(id + "|" + kind) || WASH.containsKey(id + "|" + kind); }
+	static ItemStack dirt(ItemStack it, int mud) { Float[] f = new Float[12]; java.util.Arrays.fill(f, 0f); f[11] = (float) mud; it.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(List.of(f), List.of(), List.of(), List.of())); return it; }
+	private static ItemStack model(String kind, String leg, int mud) { return dirt(Props.stack("bm:" + (kind.isEmpty() ? Seat.has("shoeonly_" + leg) ? "shoeonly_" : "shoe_" : kind + "off_") + leg), mud); }
+
+	/** (Footwear.racks: every other second) */
+	static void keep(ServerLevel lv, Rooms.Live l, boolean up) {
+		String id = id(l); List<Stood> have = UP.computeIfAbsent(l, k -> new ArrayList<>());
+		if (l.host != null && Seat.part(l.host, "legr") instanceof net.minecraft.world.entity.Display.ItemDisplay d) { String m = Seat.plain(d); if (Seat.has("sandaloff_" + m) && !m.equals(RoomShoes.data.leg.put(id, m))) RoomShoes.dirty = true; }
+		String leg = RoomShoes.data.leg.get(id);
+		if (!up || leg == null || RoomShoes.disabled() || !RoomShoes.data.open.contains(id)) { have.forEach(Rack::gone); UP.remove(l); return; }
+		String now = Footwear.kind(l.r.owner, l.r.key), right = leg.replace("_legl", "_legr"); Barefoot.Pair pair = l.host == null ? null : Barefoot.pair(l.host); boolean off = pair != null && pair.rack != null;
+		Set<String> want = new HashSet<>(List.of(ORDER)); want.removeIf(k -> k.equals(now) || away(id, k));
+		have.removeIf(s -> {
+			boolean cur = s.kind.equals(now);
+			boolean ok = cur ? off && s.box != null && !s.box.isRemoved() && s.rack.equals(pair.rack) && s.slot == pair.slot && s.shoe[0] == null : want.contains(s.kind) && s.leg.equals(right) && s.mud == mud(id, s.kind) && s.shoe[0] != null && s.shoe[0].e != null && !s.shoe[0].e.isRemoved() && s.box != null && !s.box.isRemoved()
+				&& RoomShoes.low(lv, s.rack) && ((net.minecraft.world.level.block.entity.ShelfBlockEntity) lv.getBlockEntity(s.rack)).getItem(s.slot).isEmpty() && !(off && s.rack.equals(pair.rack) && s.slot == pair.slot);
+			if (!ok) gone(s); return !ok;
+		});
+		if (off && !now.isEmpty() && have.stream().noneMatch(s -> s.kind.equals(now)) && !Barefoot.posed(l.host)) { Stood s = new Stood(); s.kind = now; s.leg = right; s.rack = pair.rack; s.slot = pair.slot; box(lv, s); have.add(s); }      // (the pair Barefoot's showing: only something to click on)
+		// (a place kept for everybody who has some on)
+		int keep = 0; for (Rooms.Live o : Rooms.LIVE.values()) if (o.scan != null && Barefoot.wearer(o.r.key) && o.r.dim.equals(l.r.dim) && !l.scan.stands.isEmpty() && o.scan.cells.contains(l.scan.stands.get(0)) && !(o.host != null && Barefoot.pair(o.host) != null)) keep++;
+		for (String k : ORDER) {
+			if (!want.contains(k) || have.stream().anyMatch(s -> s.kind.equals(k))) continue;
+			int free = 0; BlockPos at = null; int slot = -1;
+			for (BlockPos b : RoomShoes.shelves(lv, l)) for (int i = 0; i < 3; i++) if (Barefoot.empty(lv, b, i)) { free++; if (at == null) { at = b; slot = i; } }
+			if (at == null || free <= keep) break;
+			Stood s = new Stood(); s.kind = k; s.leg = right; s.mud = mud(id, k); s.rack = at; s.slot = slot;
+			Barefoot.display(lv, SitPose.rig(l.r.key, right), at, slot, right, j -> model(k, j == 0 ? right : right.replace("_legr", "_legl"), s.mud), s.shoe);
+			if (s.shoe[0] == null) continue;
+			if (!k.isEmpty()) box(lv, s); else { s.box = null; }
+			if (s.box == null) box(lv, s);
+			have.add(s);
+		}
+	}
+	private static void box(ServerLevel lv, Stood s) {
+		Vec3 v = Barefoot.middle(lv, s.rack, s.slot);
+		s.box = net.minecraft.world.entity.EntityTypes.INTERACTION.create(lv, net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);
+		if (s.box != null) { s.box.addTag(BOX); s.box.setPos(v.x, v.y, v.z); s.box.setWidth(0.3f); s.box.setHeight(0.4f); lv.addFreshEntity(s.box); }
+	}
+	/** (Footwear.racks) the ones that are walked about in; the ones that are out too long; and any that are left over */
+	static void tick() {
+		UP.entrySet().removeIf(e -> { if (Rooms.LIVE.get(e.getKey().id) == e.getKey()) return false; e.getValue().forEach(Rack::gone); return true; });
+		for (Entity e : List.copyOf(net.blackmarket.companion.body.Present.watched(BOX))) if (UP.values().stream().noneMatch(l -> l.stream().anyMatch(s -> s.box == e))) e.discard();
+		for (Life.S st : Life.STATES.values()) {
+			if (!Barefoot.wearer(st.r.key) || st.f.isRemoved() || Barefoot.off(st.f)) continue;
+			String who = Footwear.who(st), k = who == null ? "" : Footwear.kind(who, st.r.key);
+			if (k.isEmpty() || k.equals("slipper")) continue;
+			Vec3 was = WALKED.put(st.f, st.f.position());
+			if (was != null && was.distanceTo(st.f.position()) > 0.8) { RoomShoes.data.tread.merge(who + "|" + st.r.key + "|" + k, 2, Integer::sum); RoomShoes.dirty = true; }
+		}
+		// (the wash is over, or something came up: either way they're clean, and back they go)
+		WASH.entrySet().removeIf(e -> { Rooms.Live l = e.getValue(); if (Rooms.LIVE.get(l.id) == l && l.host != null && l.task.equals("ft:tidy")) return false; clean(e.getKey()); return true; });
+		for (var e : List.copyOf(RoomShoes.data.out.entrySet())) if (RoomShoes.time() - e.getValue() > KEPT || RoomShoes.time() < e.getValue()) {
+			RoomShoes.data.out.remove(e.getKey()); RoomShoes.data.serial.merge(e.getKey(), 1, Integer::sum); clean(e.getKey());
+			for (Rooms.Live l : Rooms.LIVE.values()) if (l.host != null && e.getKey().startsWith(id(l) + "|") && Life.server.getPlayerList().getPlayer(java.util.UUID.fromString(l.r.owner)) instanceof ServerPlayer p && p.level() == l.host.level() && p.distanceTo(l.host) < 14) RoomDays.owe(p, l.host, l.r.key, null, "", Barefoot.word(l.r.key, "sh.new"));
+		}
+	}
+	private static final Map<TamableAnimal, Vec3> WALKED = new java.util.WeakHashMap<>();
+	static void clean(String full) { RoomShoes.data.tread.remove(full); RoomShoes.dirty = true; }
+
+	// ================================================================ off the shelf, and back
+	static InteractionResult pick(ServerPlayer p, Entity e) {
+		for (var x : UP.entrySet()) for (Stood s : List.copyOf(x.getValue())) if (s.box == e) {
+			Rooms.Live l = x.getKey(); String id = id(l), name = l.info().name();
+			if (s.kind.isEmpty()) { p.sendOverlayMessage(Component.literal(name + "'s own shoes. They stay where they are.").withColor(0xC8B090)); return InteractionResult.SUCCESS; }
+			if (!l.r.owner.equals(p.getUUID().toString())) { p.sendOverlayMessage(Component.literal(name + "'s " + CALLED.get(s.kind).toLowerCase() + ".").withColor(0xC8B090)); return InteractionResult.SUCCESS; }
+			if (l.host != null && Barefoot.posed(l.host)) return InteractionResult.SUCCESS;
+			ItemStack it = item(l, s.kind, s.leg, mud(id, s.kind)); RoomShoes.data.out.put(id + "|" + s.kind, RoomShoes.time()); RoomShoes.dirty = true;
+			gone(s); x.getValue().remove(s);
+			if (s.kind.equals(Footwear.kind(l.r.owner, l.r.key))) { Footwear.choose(id, false); if (l.host != null) Barefoot.reshoe(l.host); }      // (it'll have to wear something else, then)
+			Decor.give(p, it); p.sendOverlayMessage(it.getHoverName().copy().withColor(0xFFE08A)); Life.at(p, "playsound minecraft:item.armor.equip_leather neutral @a[distance=..10] ~ ~ ~ 0.6 1.4");
+			return InteractionResult.SUCCESS;
+		}
+		return InteractionResult.SUCCESS;
+	}
+	private static ItemStack item(Rooms.Live l, String kind, String leg, int mud) {
+		ItemStack it = model(kind, leg, mud); String name = l.info().name();
+		it.set(DataComponents.ITEM_NAME, Component.literal(name + "'s " + new String[] { "", "Worn ", "Well-Worn ", "Grubby " }[mud] + CALLED.get(kind)));
+		it.set(DataComponents.LORE, new net.minecraft.world.item.component.ItemLore(List.of(Component.literal(mud == 0 ? "Clean as anything." : new String[] { "", "You can just see where a heel goes.", "Five toes and a heel, plain as day.", "You could pick these feet out of a line-up." }[mud]).withColor(0xB0A090),
+			Component.literal("Right-click " + name + " to hand them back" + (mud > 0 ? ", for a wash." : ".")).withColor(0x9AD0FF), Component.literal("Keep them too long, and there'll be a new pair.").withColor(0x808080))));
+		var t = new net.minecraft.nbt.CompoundTag(); t.putString("bmshoe", kind); t.putString("key", l.r.key); t.putString("owner", l.r.owner); t.putInt("no", RoomShoes.data.serial.getOrDefault(id(l) + "|" + kind, 0)); t.putInt("mud", mud);
+		net.minecraft.world.item.component.CustomData.set(DataComponents.CUSTOM_DATA, it, t); return it;
+	}
+	/** (Footwear.handed) */
+	static boolean handed(ServerPlayer p, Life.S st, ItemStack held, net.minecraft.nbt.CompoundTag t) {
+		String kind = t.getStringOr("bmshoe", ""), key = t.getStringOr("key", ""), full = t.getStringOr("owner", "") + "|" + key + "|" + kind; TamableAnimal f = st.f;
+		if (!st.r.key.equals(key) || !t.getStringOr("owner", "").equals(Footwear.who(st))) { p.sendOverlayMessage(Component.literal("Those aren't " + st.r.name + "'s.").withColor(0xC8B090)); return true; }
+		boolean old = t.getIntOr("no", 0) != RoomShoes.data.serial.getOrDefault(full, 0) || !RoomShoes.data.out.containsKey(full); int mud = mud(t.getStringOr("owner", "") + "|" + key, kind); ItemStack one = held.copyWithCount(1); held.shrink(1);
+		Life.at(f, "playsound minecraft:entity.item.pickup neutral @a[distance=..10] ~ ~ ~ 0.5 1.2"); if (!Life.busy(st) && st.lying == 0) Life.gesture(f, "nod", 20, p.getId()); Life.face(f, st.r, "happy", 100);
+		Words.say(p, f, Barefoot.word(key, old ? "sh.old" : "sh.shoes"), Chatter.Kind.ANSWER, "", "");
+		if (old) return true;
+		RoomShoes.data.out.remove(full); RoomShoes.dirty = true;
+		for (Rooms.Live l : Rooms.LIVE.values()) if (l.host == f && l.scan != null && mud > 0 && l.task.isEmpty() && l.visiting == null && Life.free(st) && f.level() instanceof ServerLevel lv && Footwear.washing(lv, l, st, one, true)) { WASH.put(full, l); return true; }
+		clean(full);                                                                                 // (nowhere to do it, or it's busy: a wipe, and there they are)
+		return true;
+	}
+	/** (Footwear.live) it's noticed for itself: true if it's off to the cauldron with a pair */
+	static boolean sees(ServerLevel lv, Rooms.Live l, Life.S st) {
+		String id = id(l), leg = RoomShoes.data.leg.get(id);
+		if (leg == null || !RoomShoes.data.open.contains(id) || !Habits.may(l, "shoewash")) return false;
+		for (String k : new String[] { "sandal", "flip" }) if (mud(id, k) > 1 && !away(id, k) && UP.getOrDefault(l, List.of()).stream().anyMatch(s -> s.kind.equals(k)) && Life.chance(0.02) && Footwear.washing(lv, l, st, item(l, k, leg.replace("_legl", "_legr"), mud(id, k)), true)) { Habits.did(l, "shoewash"); WASH.put(id + "|" + k, l); return true; }
+		return false;
+	}
+	/** (/bmcompanion town tread) a good long walk in them */
+	static boolean walked(Rooms.Live l) { boolean y = false; for (String k : new String[] { "sandal", "flip" }) if (RoomShoes.data.open.contains(id(l))) { RoomShoes.data.tread.merge(id(l) + "|" + k, 400, Integer::sum); y = true; } return y; }
+}

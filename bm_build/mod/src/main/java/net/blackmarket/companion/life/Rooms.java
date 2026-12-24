@@ -533,6 +533,7 @@ public final class Rooms {
 			if (st.hasBlockEntity() && s.boxes.size() < 24) {
 				var be = lv.getBlockEntity(p);
 				if (RoomShoes.rack(lv, p, r)) continue;   // [feet]
+				if (HomeWear.kept(p)) continue;
 				if (be instanceof ShelfBlockEntity || be instanceof RandomizableContainerBlockEntity x && x.getLootTable() == null && x.getContainerSize() >= 27) s.boxes.add(p);
 			}
 		}
@@ -668,6 +669,7 @@ public final class Rooms {
 		if (RoomLife.live(lv, l, st, near, close)) return;
 		if (doing(lv, l, st, near, close)) return;
 		if (RoomShoes.live(lv, l, st, near)) return;   // [feet]
+		if (HomeWear.live(lv, l, st, near)) return;
 		if (Life.free(st) && st.moveTo == null && writes(lv, l, st)) return;
 		if (tether(l, st) || Life.now < l.nextAct || !Life.free(st) || st.moveTo != null) return;
 		if (Town.ready(l)) return;
@@ -1255,6 +1257,7 @@ public final class Rooms {
 	}
 	/** a piece it hasn't put out yet that would go on that stand (-1: none) */
 	private static int piece(Live l, ArmorStand a) {
+		if (HomeWear.kept(a)) return -1;
 		List<Integer> can = new ArrayList<>();
 		List<Thing> t = THINGS.get(l.r.key);
 		for (int i = 0; i < t.size(); i++) if (t.get(i).kind == 'w' && !l.h.put.contains(String.valueOf(i)) && !l.h.taken.containsKey(String.valueOf(i)) && free(l, a, i)) can.add(i);
@@ -1262,6 +1265,7 @@ public final class Rooms {
 	}
 	private static EquipmentSlot slot(ItemStack it) { var e = it.get(DataComponents.EQUIPPABLE); return e == null ? EquipmentSlot.CHEST : e.slot(); }
 	private static boolean free(Live l, ArmorStand a, int i) {
+		if (HomeWear.kept(a)) return false;
 		for (EquipmentSlot e : EquipmentSlot.values()) { ItemStack on = a.getItemBySlot(e); String m = marked(on); if (!on.isEmpty() && (m == null || !m.startsWith(l.r.key + ":"))) return false; }
 		return a.getItemBySlot(slot(new ItemStack(THINGS.get(l.r.key).get(i).item))).isEmpty();
 	}
@@ -1311,6 +1315,7 @@ public final class Rooms {
 		if (l.task.isEmpty()) return false;
 		TamableAnimal f = l.host;
 		if (RoomShoes.doing(lv, l, st, near, close)) return true;   // [feet]
+		if (HomeWear.doing(lv, l, st, near, close)) return true;
 		if (l.task.equals("dm:walk")) { Dreams.walking(lv, l, st, near, close); return true; }
 		if (l.task.startsWith("ac:")) return RoomLife.doing(lv, l, st, near, close);
 		if (l.task.equals("sleep")) {
