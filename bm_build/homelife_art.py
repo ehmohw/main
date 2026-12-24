@@ -112,7 +112,11 @@ def lights(season, long):
 def basket(): return [box((3, 0, 3), (13, 1, 13), 'n'), box((3, 1, 3), (13, 5, 4), 's'), box((3, 1, 12), (13, 5, 13), 's'), box((3, 1, 4), (4, 5, 12), 's'), box((12, 1, 4), (13, 5, 12), 's'), box((4, 1, 4), (12, 3.6, 12), 'h'), box((7.4, 4, 2.7), (8.6, 12, 3.7), 'n'), box((7.4, 4, 12.3), (8.6, 12, 13.3), 'n'), box((7.4, 11.4, 3), (8.6, 12.5, 13), 'n'), box((6.6, 11, 7), (9.4, 13.4, 9), 'r')] + [b for x, z, k in ((5.6, 6, 'y'), (9.6, 5.8, 'b'), (6.4, 10, 'r'), (10.4, 9.8, 'w')) for b in (box((x - 1.1, 3.4, z - 1.1), (x + 1.1, 6, z + 1.1), k), box((x - .7, 6, z - .7), (x + .7, 6.6, z + .7), k))]
 
 
-def models(): return {'home_basket': basket(), 'home_tree': tree(), 'home_wreath': wreath(), 'home_present_0': present('r', 'y'), 'home_present_1': present('b', 'w'), 'home_present_2': present('h', 'r'), 'home_broom': broom(), 'home_witch': witch(), 'home_santa': santa(), 'home_ghost': ghost()}
+def pillow(): return [box((1, 3.4, 5.6), (15, 12.6, 10.4), 'w'), box((2, 2.6, 6.2), (14, 13.4, 9.8), 'w'), box((2.4, 4.6, 4.9), (13.6, 11.4, 11.1), 'w'), box((0.4, 2.8, 7.2), (2, 4.4, 8.8), 'e'), box((14, 2.8, 7.2), (15.6, 4.4, 8.8), 'e'), box((0.4, 11.6, 7.2), (2, 13.2, 8.8), 'e'), box((14, 11.6, 7.2), (15.6, 13.2, 8.8), 'e')]
+def candle(): return [mid(9, 2.8, 3.6, 'q'), mid(6, 2.6, 3, 'q'), mid(3.6, 3.6, 10, 'w'), box((9.6, 6, 7), (10.4, 9.2, 8.2), 'w'), mid(.6, 10, 11.2, 'd'), mid(1.5, 11, 13, 'o'), mid(.8, 12.6, 14.2, 'y')]
+
+
+def models(): return {'home_pillow': pillow(), 'home_candle': candle(), 'home_basket': basket(), 'home_tree': tree(), 'home_wreath': wreath(), 'home_present_0': present('r', 'y'), 'home_present_1': present('b', 'w'), 'home_present_2': present('h', 'r'), 'home_broom': broom(), 'home_witch': witch(), 'home_santa': santa(), 'home_ghost': ghost()}
 
 
 def apply(root):

@@ -107,7 +107,7 @@ final class Welcome {
 	static void did(Rooms.Live l, String what) { if (l.h != null && !what.isEmpty()) { l.h.lately = what; Rooms.dirty = true; } }
 	static String called(String kind) {
 		return switch (kind) { case "gossip" -> "a good long gossip"; case "tale" -> "story time"; case "tea" -> "a tea party"; case "eat", "meal" -> "a big supper"; case "books" -> "the book club"; case "dance" -> "a dance party"; case "fit" -> "everybody doing jumping jacks"; case "game" -> "a card game";
-			case "bday" -> "a birthday party"; case "band" -> "band practice"; case "gifts" -> "the presents"; case "newyear" -> "the countdown"; case "recall" -> "some old stories"; case "trick" -> "the trick-or-treaters"; default -> ""; };
+			case "bday" -> "a birthday party"; case "band" -> "band practice"; case "pillow" -> "a pillow fight"; case "ghost" -> "ghost stories"; case "gifts" -> "the presents"; case "newyear" -> "the countdown"; case "recall" -> "some old stories"; case "trick" -> "the trick-or-treaters"; default -> ""; };
 	}
 
 	/** (Town, every other second) the day's turned; it's nearly time; or it's gone by */

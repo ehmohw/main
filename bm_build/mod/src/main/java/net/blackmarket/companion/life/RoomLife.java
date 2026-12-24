@@ -140,6 +140,7 @@ public final class RoomLife {
 			if (!Set.of("mumble", "nightmare", "sleepwalk").contains(a)) Rooms.stop(l);
 			boolean did = switch (a) {
 				case "stop" -> true;
+				case "treat", "belly", "sit", "fetch", "down", "roll", "dead" -> Tricks.choose(lv, List.copyOf(Rooms.LIVE.values()).stream().filter(x -> x.host != null && x.scan != null).toList(), a);
 				case "mumble", "nightmare", "sleepwalk" -> Dreams.now(lv, l, st, a);
 				case "write" -> { l.h.noteDay = -1; yield true; }
 				case "visit" -> { l.h.calls = 0; Habits.forget(UUID.fromString(l.r.owner), l.r.key, "visit["); yield Life.chance(0.3) && Rooms.callOn(lv, l, st); }
@@ -811,13 +812,14 @@ public final class RoomLife {
 
 	/** those together in host's room, if there's two or more of them with nothing on */
 	private static void gather(ServerLevel lv, Live host) {
-		if (PARTIES.containsKey(host.id) || Life.now < host.nextParty || host.scan == null || host.scan.stands.size() < 4) return;
+		boolean over = Rooms.LIVE.values().stream().anyMatch(l -> l.over && host.id.equals(l.visiting)) && Habits.may(host, "pillow");      // (somebody's staying the night)
+		if (PARTIES.containsKey(host.id) || Life.now < host.nextParty && !over || host.scan == null || host.scan.stands.size() < 4) return;
 		List<Live> in = new ArrayList<>();
 		for (Live l : Rooms.LIVE.values()) {
 			if (l.host == null || !l.host.isAlive() || l.host.level() != lv || !host.scan.cells.contains(l.host.blockPosition()) && !host.scan.cells.contains(l.host.blockPosition().above())) continue;
 			Life.S st = Life.STATES.get(l.host);
 			if (st == null || st.lying != 0 || RoomDays.sick(l, lv) || l.task.equals("ac:stay") || l.task.equals("ac:cook") || l.task.equals("ac:wash") || Town.expecting(l) || l.visiting != null && !l.arrived || !Dangers.has(l.r.key, "gp.tale") || party(l) != null || l.task.equals("sleep")) continue;
-			if (Duo.in(st) || Pranks.in(st) || Zoomies.in(st) || !Quiet.why(l).isEmpty()) continue;
+			if (Duo.in(st) || Tricks.in(st) || Pranks.in(st) || Zoomies.in(st) || !Quiet.why(l).isEmpty()) continue;
 			if (!force && !Set.of("", "stroll", "liked", "seat").contains(l.task)) continue;            // (in the middle of something: it's let finish)
 			if (l.visiting != null && Life.now - l.visitAt < 760) continue;                          // (they say their hellos first)
 			in.add(l);
@@ -827,6 +829,9 @@ public final class RoomLife {
 		in.removeIf(l -> l != host && Ties.out(who, l.r.key, host.r.key));                          // (two who aren't speaking don't sit down together)
 		for (int i = in.size() - 1; i > 0; i--) for (int j = 0; j < i; j++) if (in.get(i) != host && Ties.out(who, in.get(i).r.key, in.get(j).r.key)) { in.remove(i); break; }
 		if (in.size() < 2) return;
+		if (over && !force && Life.chance(0.6)) {
+			Party q = new Party(); q.host = host; q.kind = "pillow"; Habits.did(host, "pillow"); q.until = Life.now + 760; q.next = Life.now + 60; q.who.addAll(in.subList(0, Math.min(5, in.size()))); if (!q.who.contains(host)) q.who.set(0, host); sit(q, host); return;
+		}
 		if (!force && !Life.chance(in.stream().anyMatch(l -> l.visiting != null) ? 0.5 : 0.02)) return;
 		// (3.7p, "remember when": you're sat down with them, and somebody starts)
 		ServerPlayer own = lv.getServer().getPlayerList().getPlayer(who); long clock = lv.getServer().overworld().getDefaultClockTime() % 24000L;
@@ -852,7 +857,7 @@ public final class RoomLife {
 	static boolean meet(ServerLevel lv, Live host, String kind, Live star, Town.Project pr) {
 		if (PARTIES.containsKey(host.id)) return false;
 		if (kind.equals("game")) Habits.did(host, kind);
-		Party p = new Party(); p.host = host; p.kind = kind; p.star = star; p.pr = pr; p.until = Life.now + (kind.equals("game") ? 1300 : kind.equals("gifts") ? 1700 : kind.equals("newyear") ? 2400 : 900); if (kind.equals("trick")) p.step = 1;      // (whoever's at the door speaks first)
+		Party p = new Party(); p.host = host; p.kind = kind; p.star = star; p.pr = pr; p.until = Life.now + (kind.equals("game") ? 1300 : kind.equals("gifts") ? 1700 : kind.equals("newyear") ? 2400 : kind.equals("ghost") ? 1900 : kind.equals("pillow") ? 760 : 900); if (kind.equals("trick")) p.step = 1;      // (whoever's at the door speaks first)
 		 p.next = Life.now + 80;
 		for (Live l : Rooms.LIVE.values()) {
 			if (l.host == null || !l.host.isAlive() || l.host.level() != lv || !host.scan.cells.contains(l.host.blockPosition()) && !host.scan.cells.contains(l.host.blockPosition().above()) || !(Life.STATES.get(l.host) instanceof Life.S st) || st.lying != 0 || party(l) != null || l.visiting != null && !l.arrived || !Duo.able(st) && l.visiting == null) continue;
@@ -860,7 +865,7 @@ public final class RoomLife {
 			if (l == host) p.who.add(0, l); else p.who.add(l);
 		}
 		if (p.who.size() < 2 || !p.who.contains(host)) return false;
-		if (pr == null && !Set.of("band", "trick", "newyear").contains(kind)) p.gap = Town.missing(host, p.who);
+		if (pr == null && !Set.of("band", "trick", "newyear", "ghost", "pillow").contains(kind)) p.gap = Town.missing(host, p.who);
 		sit(p, host);
 		for (Live l : p.who) if (l.visiting != null) { l.visitAt = Life.now - 300; l.answered = true; l.remark = 3; }
 		return true;
@@ -883,7 +888,7 @@ public final class RoomLife {
 	private static void run(MinecraftServer s, ServerLevel lv, Party p) {
 		p.who.removeIf(l -> l.host == null || !l.host.isAlive() || Life.STATES.get(l.host) == null || Life.STATES.get(l.host).lying != 0);
 		for (Live l : p.who) if (l.visiting != null) l.visitAt = Math.max(l.visitAt, Life.now - 1000);      // (nobody gets up and goes in the middle of it)
-		if (!p.kind.equals("newyear") && !p.kind.equals("recall") && p.until - Life.now > 200 && Rooms.night(lv) && lv.getServer().overworld().getDefaultClockTime() % 24000L > 14800) p.until = Life.now + 200;      // (it's late)
+		if (!p.kind.equals("newyear") && !p.kind.equals("recall") && !p.kind.equals("ghost") && p.until - Life.now > 200 && Rooms.night(lv) && lv.getServer().overworld().getDefaultClockTime() % 24000L > 14800) p.until = Life.now + 200;      // (it's late)
 		if (p.who.size() < 2 || Life.now > p.until || p.host.host == null || Rooms.dread(s, lv)) { over(p); return; }
 		ServerPlayer near = null;
 		for (ServerPlayer q : lv.players()) if (!q.isSpectator() && q.distanceTo(p.host.host) < 14 && (near == null || q.distanceTo(p.host.host) < near.distanceTo(p.host.host))) near = q;
@@ -897,6 +902,8 @@ public final class RoomLife {
 		}
 		if (p.kind.equals("newyear") && !Holidays.countdown(lv, p, near)) { over(p); return; }
 		if (p.kind.equals("newyear") && (p.won || p.step >= 100)) return;
+		if (p.kind.equals("pillow")) { if (!Nights.pillow(lv, p, near)) over(p); return; }
+		if (p.kind.equals("ghost")) { if (!Nights.ghost(lv, p, near)) over(p); return; }
 		if (Life.now < p.next) return;
 		if (p.kind.equals("band")) { p.next = Life.now; if (!Band.run(lv, p, near)) over(p); return; }
 		if (p.kind.equals("game") && !p.won && p.step > 2 && p.until - Life.now < 300) {                 // (and the winner is)
@@ -990,6 +997,7 @@ public final class RoomLife {
 		if (p.pr != null && p.step > 2 && p.host.host != null && p.host.host.level() instanceof ServerLevel lv) Town.worked(lv, p.host, p.who, p.pr);
 		if (p.kind.equals("meal") && p.star != null && p.star.host != null && p.star.host.level() instanceof ServerLevel lv) Town.eaten(lv, p.star, p.who);
 		if (p.kind.equals("bday") && p.star != null) Ties.feel(own, p.star.r.key, "buzz", "their birthday", 9000);
+		if (p.kind.equals("ghost")) { for (Live l : p.who) unsit(l); Nights.after(p); }
 		if (p.step > 0 || p.kind.equals("band")) for (Live l : p.who) Welcome.did(l, Welcome.called(p.kind));
 		if (p.kind.equals("recall") && p.step > 2) for (Live l : p.who) if (l.host != null && Life.STATES.get(l.host) instanceof Life.S st) { Life.particles(l.host, "minecraft:heart", 2); Hearts.feel(st, 4); }
 		for (Live l : p.who) { if (l.prop != null) { if (!l.prop.done) l.prop.discard(); l.prop = null; } if (l.host != null && Life.STATES.get(l.host) != null) { Life.letGo(Life.STATES.get(l.host)); Care.end(Life.STATES.get(l.host)); Life.gesture(l.host, "stop", 0, -1); Life.end(Life.STATES.get(l.host)); l.nextAct = Life.now + 100 + rnd(100); } }

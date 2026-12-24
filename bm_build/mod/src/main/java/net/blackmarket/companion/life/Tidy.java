@@ -49,6 +49,16 @@ final class Tidy {
 		if (lv.getNearestPlayer(l.host, 14) instanceof ServerPlayer p && (asked || Habits.may(l, "ty.do"))) { if (RoomLife.say(l, p, true, "ty.do", asked ? 1 : 0.6)) Habits.did(l, "ty.do"); }
 	}
 
+	/** (Nights) what a pillow fight leaves behind */
+	static void feathers(ServerLevel lv, Rooms.Live l, Vec3 mid) {
+		for (int i = 0; i < 6; i++) {
+			double a = Rooms.rnd(360) * Math.PI / 180, d = 0.4 + Rooms.rnd(160) / 100.0; Vec3 at = mid.add(Math.cos(a) * d, 0, Math.sin(a) * d); BlockPos b = BlockPos.containing(at.add(0, 0.05, 0));
+			if (l.scan == null || !l.scan.stands.contains(b)) continue;
+			Bit x = new Bit(); x.by = l.r.key; x.at = new Vec3(at.x, b.getY() + 0.02 + i * 0.004, at.z); x.p = Seat.prop(lv, x.at, Rooms.rnd(360), Props.stack("minecraft:feather"));
+			if (x.p == null) continue;
+			x.p.landed = true; Seat.turn(x.p.e, new Quaternionf().rotateX((float) Math.PI / 2), 0.26f, 0); BITS.add(x);
+		}
+	}
 	/** (RoomLife.choose) over to the mess, or, with none, a sweep for the good of it */
 	static boolean go(ServerLevel lv, Rooms.Live l, Life.S st, boolean asked) {
 		if (!neat(l.r.key) || l.scan.stands.isEmpty()) return false;

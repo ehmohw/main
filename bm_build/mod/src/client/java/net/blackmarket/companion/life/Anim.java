@@ -564,6 +564,10 @@ public final class Anim {
 			case "playbow" -> { gq.rotateX(14 * D * e); gt.y -= 0.06f * e; if (who.tail.isEmpty()) gq.rotateY(5 * D * (float) Math.sin(t * 1.2) * e); }
 			case "pounce" -> { float k = (float) Math.sin(Math.PI * u); gt.z += 0.7f * k; gt.y += 0.4f * k; gq.rotateX(-12 * D * k); }
 			case "tumble" -> { float mid = tall(mc, who, m, hp, pt, 0) * 0.45f; gq.rotateX(-(float) (2 * Math.PI) * smooth(u)); gt.add(new Vector3f(0, mid, 0)).sub(gq.transform(new Vector3f(0, mid, 0))); }      // (over about its middle: about its feet, it went head first through whatever it stood on)
+			// 3.7r (the pets' tricks): right over, about its middle; over on its back, wriggling; and over on its side, stone dead
+			case "roll" -> { float mid = tall(mc, who, m, hp, pt, 0) * 0.42f; gq.rotateZ((float) (2 * Math.PI) * smooth(u)); gt.add(new Vector3f(0, mid, 0)).sub(gq.transform(new Vector3f(0, mid, 0))); }
+			case "belly" -> { float mid = tall(mc, who, m, hp, pt, 0) * 0.40f; gq.rotateZ((float) (Math.PI * smooth(e)) + 9 * D * (float) Math.sin(t * 0.7) * e); gt.add(new Vector3f(0, mid, 0)).sub(gq.transform(new Vector3f(0, mid, 0))); }
+			case "dead" -> { float mid = tall(mc, who, m, hp, pt, 0) * 0.40f; gq.rotateZ((float) (Math.PI / 2 * smooth(e))); gt.add(new Vector3f(0, mid * (1 - 0.45f * e), 0)).sub(gq.transform(new Vector3f(0, mid, 0))); }
 			case "throw" -> { float k = u < 0.55f ? -smooth(u / 0.55f) : (u < 0.75f ? -1 + 2 * smooth((u - 0.55f) / 0.2f) : 1 - smooth((u - 0.75f) / 0.25f)); gq.rotateX(10 * D * k); }
 			case "fist" -> { gt.x += 0.012f * (float) Math.sin(t * 7) * e; gt.y += 0.04f * e; }
 			case "block" -> gt.z -= 0.05f * e;

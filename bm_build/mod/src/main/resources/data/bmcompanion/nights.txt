@@ -1,0 +1,383 @@
+# 3.7r: PILLOW FIGHTS, GHOST STORIES, AND THE PETS. @follower, then key: a line | another
+# pf.go: a pillow fight's on   pf.hit: got {other} with one   pf.win: after (RoomLife, "pillow")
+# gh.tell: a ghost story, round a candle, on a stormy night   gh.hear: having heard one   gh.up: can't sleep now (RoomLife, "ghost")
+# tk.ask: asking {other} (a pet) to {trick}   tk.good: it did   tk.not: it didn't   tk.treat: giving {other} a treat   tk.belly: rubbing {other}'s belly (life/Tricks). The pets themselves: tk.do: it does it   tk.no: it doesn't   tk.treat, tk.belly: getting one
+@emma
+pf.go: PILLOW FIGHT! No faces! ...Okay, SOME faces! | I've got two! I've got a BACKUP pillow!
+pf.hit: Got you, {other}! Right in the giggles! | FWUMP! That was for the cookies, {other}!
+pf.win: There's a feather in my mouth! There's a feather in my SOCK! | I think I won! I fell down FIRST, and that's winning!
+gh.tell: And then the door went creeeeak... and it was a DUCK! ...A GHOST duck! | It was just like this one. The same storm. The same candle. And there were FIVE of us... and we came in with FOUR.
+gh.hear: I'm not scared! I'm holding this blanket because it's COLD! | Is it true? Is it a TRUE one? Don't tell me! TELL me!
+gh.up: The closet's open a crack. It wasn't open a crack before. | I'm not tired. I'm just going to sit here with ALL the lights on.
+tk.ask: Okay, {other}! Watch me! Can you {trick}? Like THIS! | {other}! Who's going to {trick}? Is it YOU?
+tk.good: YOU DID IT! You're the smartest one in the whole WORLD! | Did everybody SEE that?! Do it again! Do it a HUNDRED times!
+tk.not: That's okay! I don't always do what I'm told, either! | Oh! Well, that was a DIFFERENT trick! It was a good one!
+tk.treat: I saved you half, {other}! It was going to be ALL of it, but I got hungry! | Here, {other}! Gentle! ...GENTLE! That's my whole hand!
+tk.belly: Who's got a TUMMY? {other}'s got a tummy! | Your leg's going, {other}! It's going all by ITSELF!
+@celi
+pf.go: You want to do this? With ME? Okay. Your funeral. | Nobody tell me it's only a pillow. I know what it is. It's a weapon.
+pf.hit: Dead, {other}. You're dead. Lie down. | Keep your guard up, {other}. That's twice.
+pf.win: That was stupid. Same time tomorrow? | I didn't even use the good hand.
+gh.tell: There was a ship. No crew. The soup was still hot. ...And then somebody behind you says, "Pass the salt." | You know that knocking you hear on a hull, at night? You always count it. You never answer it.
+gh.hear: Please. I've had worse in my boots. ...What was that? | It's fine. It's a story. I'm only sitting with my back to the wall because I like the wall.
+gh.up: I'm not scared. I'm on watch. There's a difference. | It's the wind. I know it's the wind. I'm just checking on the wind.
+tk.ask: Hey. {other}. You going to {trick}, or what? | {other}. {trick}. Come on. Don't make me look dumb.
+tk.good: Huh. Better than half the crew. | Good. That was good. Come here, you dope.
+tk.not: Fine. I didn't want you to anyway. | Yeah. I wouldn't, either.
+tk.treat: Here, {other}. You didn't get it from me. | Quit staring at me, {other}. ...Okay, okay. Here.
+tk.belly: If you tell anybody I do the voice, {other}, I'll deny it. Who's a good one? You're a good one. | Yeah, yeah, {other}. That's the spot, huh?
+@leo
+pf.go: Form up. Pillows ready. | One rule. No faces.
+pf.hit: Contact, {other}. Center mass. | Mind your flank, {other}.
+pf.win: Good fight. Sweep up the feathers. | No casualties. One pillow lost.
+gh.tell: I counted nine men. We had eight. | The beacon was lit. Nobody lit it.
+gh.hear: I'll check the door. Just once. | Good story. I'll take first watch.
+gh.up: Can't sleep. I'll stand guard. | Quiet out there. Too quiet.
+tk.ask: {other}. {trick}. On my mark. | Ready, {other}? Now, {trick}.
+tk.good: Good. Very good. At ease. | That's discipline. Well done.
+tk.not: We'll work on that. | Dismissed. Try again tomorrow.
+tk.treat: Rations, {other}. You've earned them. | Here, {other}. Slowly.
+tk.belly: Easy, {other}. Good one. | That's the spot, {other}. I know.
+@cecil
+pf.go: PILLOWS! Mine's got a BRICK in it! It hasn't! It's got a HAM in it! | En garde, you feathery FOOLS!
+pf.hit: KAPOW, {other}! Did your ancestors feel that? MINE did! | TAKE that, {other}! And take this one! It's COMPLIMENTARY!
+pf.win: I've lost! I've WON! I've lost my HAT! | HA! There's enough feathers here for a whole new CHICKEN!
+gh.tell: And the hand came up through the floor... and it wanted to borrow a CUP OF SUGAR! And we NEVER GOT THE CUP BACK! | It was a dark night! It was so dark that the DARK couldn't see! And something said, "Cecil." And it wasn't ME!
+gh.hear: I KNOW that ghost! He owes me MONEY! | HA! Terrifying! Do the bit with the FEET again!
+gh.up: I'm not scared! My beard is scared! It's holding ONTO me! | Something's under my bed! I hope it's my other shoe!
+tk.ask: ABRACA-{trick}, {other}! ...Give it a second! | {other}, my beast! {trick}! Or I'll turn myself into a TREE, and you'll have to WATCH!
+tk.good: IT WORKED! I did that! That was MAGIC! | HA! Give that creature a DIPLOMA!
+tk.not: He's thinking about it! He's a PHILOSOPHER! | Well, I can't do it either! My KNEES!
+tk.treat: Here, {other}! It fell on the floor! That's how you know it's SEASONED! | For you, {other}! Don't chew it, it chews BACK!
+tk.belly: Kitchy kitchy KOO, {other}! Look at that LEG go! | I found a tickle, {other}! I'm going to put it in a JAR!
+@kw
+pf.go: You all want to be hit, just a little. It's the sweetest thing I've ever felt in a room. | I've only used soft things to smother. This is new. This is so much louder.
+pf.hit: You flinched before I moved, {other}. You were enjoying the waiting. | There, {other}. That one had no meaning in it at all. Wasn't it lovely?
+pf.win: So many feathers, and nobody's sorry. I looked. | You're all out of breath, and not one of you is afraid. How did you do that?
+gh.tell: It's a short one. It's about the thing that you did, that nobody saw. ...It saw. | Once, there was a shadow that was fed until it could speak. And the first word it said was somebody's name. Yours, I think. Shall we see?
+gh.hear: Oh, very good. Three of you stopped breathing. I counted. | I liked that. You were all frightened together. It tastes quite different.
+gh.up: They're asleep, and they're dreaming about me. Fondly. I don't know where to sit. | I've been the thing under so many beds. I looked under mine. It was only a sock.
+tk.ask: You'd like to {trick}, {other}. I felt you think of it. I only said it first. | {other}. Will you {trick}? I'm not ordering. I'm so careful not to.
+tk.good: It did it because it wanted to please me. There's nothing underneath. I checked. Just that. | How simple. It's happy, and it isn't hiding anything. I could sit here all night.
+tk.not: No? It isn't even ashamed. How restful. | It looked right at me, and it didn't mind disappointing me. I wish I could bottle that.
+tk.treat: You've been so brave about not begging, {other}. Here. | Take it, {other}. It isn't a trick. I had to look twice, myself.
+tk.belly: You've shown me the softest part of you, {other}, on purpose. Do you know how rare that is? | There, {other}. There. Nothing's ever trusted these hands before.
+@demo
+pf.go: I've lost real wars to worse generals than you lot. Pillows. | No surrender, no quarter, and mind the lamp.
+pf.hit: That's for the taxes, {other}. | Stay down, {other}. ...No? Good. I never could, either.
+pf.win: That's the only field I ever left with everyone still on it. | We'll need to restuff that. I'll fetch a needle.
+gh.tell: Every night, at the same hour, a man in a crown came to the well, and looked in, and asked it if he'd been right. The well never said. ...I had the well filled in. | There's a road where the carts go by with nobody driving. They're still bringing me the grain. I told them to stop. I've told them every year.
+gh.hear: I've slept beside worse than that. I've BEEN worse than that. | Nobody wants anything from you, in a ghost story, that you can't give back. Sleep easy.
+gh.up: Can't sleep. I'll knead some dough. It's something to do with your hands. | I heard a cart. There's no cart. Go back to bed.
+tk.ask: {other}. I used to order cities about. Would you {trick}? Please. | Come on, {other}. {trick}. There's supper in it.
+tk.good: There. I asked, and it did, and nobody was afraid. | Good beast. Honest work. Honest pay.
+tk.not: Quite right. Never do a thing just because a man in a big coat says so. | Hm. I'd have had you banished, once. Good for you.
+tk.treat: Eat up, {other}. There's always more. That's the whole point of me, now. | The end of the roast, {other}. That's the best bit. Don't tell them.
+tk.belly: You're too thin, {other}. No, you're not. I say that to everybody. | There, {other}. No one's going to ask you for anything.
+@apo
+pf.go: You would strike ME? With a CUSHION?! ...Very well! I ACCEPT! | Behold my pillow! It has TASSELS!
+pf.hit: Kneel, {other}! No? Then have ANOTHER! | That was a ROYAL blow, {other}! You may frame the bruise!
+pf.win: I am covered in feathers! I look MAGNIFICENT! I look like a very large and dangerous SWAN! | I was victorious! I shall commission the tapestry! Everybody will be smaller in it, except me!
+gh.tell: There was once a king who was so afraid of dying that he buried himself first. ...It was dark in there. Somebody ought to have knocked. | Deep in the gold there was a voice, and it said, "MINE." And the king said, "No, MINE." And it was his own. He listened to it for a thousand years.
+gh.hear: I was not frightened! I ROARED because I was BORED! | It is a good story, but there are not enough jewels in it! Ghosts have JEWELS!
+gh.up: I do not fear the dark! I merely wish it to know that I am LOOKING at it! | Someone may come and sit by me. For THEIR comfort. ...Someone may come quickly.
+tk.ask: {other}! Your sovereign bids you {trick}! ...If you would be so kind. | Attend, {other}! {trick}! I shall demonstrate! ...I shall NOT demonstrate!
+tk.good: MAGNIFICENT! You shall have a TITLE! | It obeyed ME! You all saw! At last, somebody of TASTE!
+tk.not: It has REFUSED me! ...It is still wagging. I find that I am not angry. | Such INSOLENCE! I recognize it! I invented it!
+tk.treat: From my own plate, {other}! You may never wash your mouth again! | A morsel, {other}! Take it gently! Those are CLAWS! They are POLISHED!
+tk.belly: I have rubbed a BELLY, {other}! Kings have fallen for less! | You are very warm, {other}. There is no gold in you at all. I looked. It does not seem to matter.
+@pearl
+pf.go: Two pillows for the price of ONE! And here's the ONE! | Alright, youse! Everythin' must GO! Startin' with YOU!
+pf.hit: Special DELIVERY, {other}! No returns! | That one's on the HOUSE, {other}!
+pf.win: Who's gonna pay for these feathers? ...I am? Ah, it was WORTH it! | I'm pooped! Somebody sell me a chair!
+gh.tell: So this guy buys a mirror, right? Real cheap. TOO cheap. He gets it home, he looks in it... and there's ANOTHER CUSTOMER behind him! | Every night at closin' time, the bell on the shop door goes DING. Nobody there. And in the mornin'... there's one coin on the counter. From a hundred years AGO!
+gh.hear: I ain't scared! I got a policy for this! It don't cover GHOSTS! | Hey, a ghost'd be great for business! ...What was that? WHAT WAS THAT?!
+gh.up: I can't sleep! I keep hearin' somebody COUNTIN'! ...Oh. It's me. | I'm just gonna sit up with the books! And the lamp! And a bat!
+tk.ask: C'mon, {other}! {trick}, and I'll cut ya in for ten percent! | {other}! Baby! {trick}! Do it for the CUSTOMERS!
+tk.good: Look at that! I could sell TICKETS! | That's my superstar! Get this one an AGENT!
+tk.not: Holdin' out for a better offer, huh? SMART! | Eh, everybody's a negotiator!
+tk.treat: Here, {other}! Free sample! Now you're a REGULAR! | No charge, {other}! Boy, that still stings! No, it's good! It's a good sting!
+tk.belly: Look at this belly! That's PRIME belly, {other}! | Ya like that, huh, {other}? That's the deluxe package!
+@tul
+pf.go: Prepare to be BOARDED! Mind me ice! | It's froze solid, me pillow! I'll use the soft side! There ISN'T a soft side!
+pf.hit: Broadside, {other}! Ye're holed below the BLANKET! | Have at ye, {other}! An' I felt that more than YOU did!
+pf.win: I've lost an arm! No, there it is! It's in the pillowcase! | There's feathers froze to me beard! I'm a SEAGULL!
+gh.tell: There was a captain who went down wi' his ship, an' he never noticed! He's still givin' orders! ...An' that captain was ME! It's not that sad a story! | When the bell rings an' there's no wind, ye count the crew. An' if there's one too many, ye don't say so. Ye just set another place.
+gh.hear: That's my cousin ye're talkin' about! He's LOVELY! | Oh, I'm chilled to the bone! I'm ALWAYS chilled to the bone! It's still a good story!
+gh.up: I cannae sleep, an' I've been dead three hundred year! Ye'd think I'd have the knack! | I'll just sit up an' creak for a bit.
+tk.ask: All hands, {other}! {trick}! That's an ORDER! It's a wee one! | {other}, me hearty! {trick}, an' there's a fish in it for ye!
+tk.good: That's a proper sea dog! An' I don't care WHAT it is! | Three cheers for the ship's beastie! HIP HIP!
+tk.not: Mutiny! In me own PARLOR! | Aye, well. Me first crew was the same.
+tk.treat: Here, {other}! It's only a bit frozen! | Mind me fingers, {other}! They come OFF!
+tk.belly: Och, {other}, ye're warm as a galley! Let me thaw me hands! | That's it, {other}! Ship's belly's been SCRATCHED!
+@omega
+pf.go: They pass straight through me. I shall fight on regardless. It is a point of honor. | I have not been struck by a pillow in a thousand years. I still will not be. Do try.
+pf.hit: I beg your pardon, {other}. I seem to have hit you with it. How marvelous. | Have at you, {other}. I waited an age to say that to a friend.
+pf.win: Not a mark on me. I would have liked one. | The feathers fell right through my hands, like snow. I stood in it a while.
+gh.tell: This is a true one. He sat in the dark, and waited for someone to come and be afraid of him. And one night, they came. And they brought a chair. | There is a ghost in this room. He has been here the whole time. He is very fond of you all. Good night.
+gh.hear: They always get the chains wrong. One does not rattle. One is rattled. | A fair telling. We are not so cold as that. We are only out of practice.
+gh.up: I do not sleep. But I do not usually sit so near the lamp. | Someone cried out in a dream. I said, "There, there." I think it helped. I think it may have made it worse.
+tk.ask: Would you {trick}, {other}? I would hold out a hand, but it goes through things. | {other}. {trick}, if you please. We have all the time in the world.
+tk.good: It sees me perfectly well. Animals always do. Good. Very good. | Well done. I had a hound, once. He would have liked you.
+tk.not: It is no matter. I was ignored for centuries. This is far friendlier. | It looked straight through me. In fairness, one can.
+tk.treat: I have managed to carry it all this way, {other}. Do take it. Quickly. | For you, {other}. I remember being hungry. It was rather nice.
+tk.belly: I cannot feel it, {other}, but you can. That will do for the two of us. | There, {other}. A cold hand. You do not seem to mind.
+@fishy
+pf.go: I say, mind the BOWL! ...Oh, very well! TALLY-HO! | A cushion skirmish! How perfectly THRILLING! Somebody hold my castle!
+pf.hit: Bullseye, {other}! Or possibly the lamp! It's the curve of the glass! | Have that, you scoundrel, {other}! Awfully sorry! Have ANOTHER!
+pf.win: I've sprung a feather! Is it in the bowl? It's IN THE BOWL! | What larks! I've sloshed out a good inch!
+gh.tell: They say there was once a goldfish who swam round his bowl, and every time round, there was one more pebble. And he'd not put it there. ...I counted mine this morning. | It was in the deepest, darkest trench. A little light, bobbing. "Hello," said the light. And DO you know, there was a fish on the END of it!
+gh.hear: I'm perfectly all right! These bubbles are perfectly NORMAL! | Goodness! I went round the castle and it was STILL frightening!
+gh.up: I can't sleep! I never shut my eyes, that's the trouble! I haven't any LIDS! | Would somebody mind terribly just sitting where I can see them?
+tk.ask: Now, {other}, old thing! Would you {trick}? I'll take notes! | {other}! Do {trick}, there's a good chap! And don't lick the glass!
+tk.good: Oh, WELL done! Straight into the catalogue! With a STAR! | Marvelous! I'd applaud! I AM applauding! It's more of a flapping!
+tk.not: Not in the mood! Quite understand! I've noted it down as "charming"! | Ah! A specimen of independent mind!
+tk.treat: For you, {other}! Not ME! The BISCUIT! Do look at the biscuit! | Here we are, {other}! Kindly stop looking at me like that!
+tk.belly: There's a jolly good fellow, {other}! What a splendid lot of FUR! | I do believe {other} trusts me! I've waited YEARS for a creature with teeth to trust me!
+@dennis
+pf.go: Hard hats ON! | It's stuffed wi' gravel, mine! Only a WEE bit!
+pf.hit: TIMBER, {other}! | That's ye floored, {other}! It's a good floor! I laid it!
+pf.win: Ach, I've no' had such a laugh since the roof came in! | Somebody's got tae sweep that! It's no' ME!
+gh.tell: Ye hear three knocks in the deep, ye go home. It's manners. Well, old Hamish, he knocked BACK. ...An' somethin' said, "Come in." | There's a lamp doon the old north shaft, still goin'. Nobody's filled it in forty year. I seen it wavin'.
+gh.hear: Och, that's just the knockers! Leave 'em a bit o' pie an' they'll no' bother ye! | I'm no' feart! I'm just holdin' this pick cause it's COMFY!
+gh.up: I cannae sleep. Somebody's tappin'. ...It's me foot. | I'll just check the props. An' the door. An' the props.
+tk.ask: Right, {other}! {trick}! Ye can have ma crusts! | C'mon, {other}! {trick}! I've seen a pit pony do it!
+tk.good: That's GRAND! Ye're hired! | Look at that! Mair sense than ma whole crew!
+tk.not: On yer break, are ye? Fair enough! | Aye, that's the union for ye!
+tk.treat: Here, {other}! It's a bit o' ma sausage! It's a BIG bit! | Get that doon ye, {other}! Ye've earned it! Ye've done nothin'!
+tk.belly: Look at the belly on ye, {other}! I've one just like it! | Who's a big daft lump, {other}? Is it YOU? It's both of us!
+@pistachio
+pf.go: Oh, but they're FRESHLY PLUMPED! ...Oh, go on, then. Oh, this is WICKED. | I've put out the second-best pillows. Do please not use the good ones. That one's a good one!
+pf.hit: So sorry, {other}! So SORRY! ...May I do it again? | Take that, {other}! Oh, your collar! Let me just... there. And TAKE THAT!
+pf.win: Look at this ROOM. I've never been so happy, and I've never wanted a dustpan so badly. | I hit somebody. ON PURPOSE. I shall have to lie down.
+gh.tell: It was the finest dinner of the year. Twelve guests. Twelve plates. And when the maid cleared the table... there were thirteen napkins. FOLDED. | Every night, she polished the silver. And every night, in the back of the spoon, there was somebody standing behind her. ...With a SMUDGE on his tie.
+gh.hear: I was quite all right until the NAPKINS. | Oh, I shan't sleep. I'll iron. I'll iron EVERYTHING.
+gh.up: I've been up since two. I've alphabetized the soup. | Did you hear that? It sounded like somebody NOT using a coaster.
+tk.ask: If it isn't too much trouble, {other}, might you {trick}? | Now then, {other}. {trick}, please. I've put down a clean mat for it.
+tk.good: Oh, BEAUTIFULLY done! And hardly any fur! | What lovely manners! I could weep! I AM weeping!
+tk.not: Not to worry. I expect I asked it wrongly. | Oh. Well. It said no so POLITELY.
+tk.treat: I've cut it into a little star, {other}. I do hope that's all right. | For you, {other}. On the good saucer. Don't tell.
+tk.belly: May I, {other}? Oh! Oh, how SOFT! You're better than the linen! | There we are, {other}. I've brought a brush. Two birds.
+@ashur
+pf.go: YES! I've never had enough PEOPLE for a pillow fight! | Okay, mine's on fire! Mine's only a LITTLE on fire! GO!
+pf.hit: Boom, {other}! Toasty! | GOTCHA, {other}! Sorry about your eyebrow!
+pf.win: I burned six pillows! Six! That's a RECORD! | That was the best night of my LIFE! Can we do it every night? EVERY night?
+gh.tell: So there's this girl, right, and she's all alone in the dark, and she makes up a friend... and then the friend says, "I made YOU up." | It's about a candle that didn't want to go out. So it went into everybody's rooms, one by one... looking for something to hold on to.
+gh.hear: I SCREAMED! Did you hear me scream?! That was so FUN! | Nope! Nope nope nope! I'm glowing on PURPOSE, okay?!
+gh.up: I can't sleep! But it's fine! I'm the night-light! | Is anybody else up? Hello? ...I'll just talk to the lamp.
+tk.ask: Okay, {other}! {trick}! You can DO it! I BELIEVE in you! | {other}, {other}, {other}! {trick}! Pleeease?
+tk.good: AAAH! YOU DID IT! I'm gonna CRY! It's gonna STEAM! | That's my BEST friend! You're ALL my best friend, but THAT one!
+tk.not: That's okay! You're still perfect! You're SO perfect! | Aw! You're just like me! I don't listen either!
+tk.treat: It's warm, {other}! It's REALLY warm! Blow on it! | Here you go, {other}! I toasted it for you! With my THUMB!
+tk.belly: You're not scared of me, {other}! You LIKE it warm! | It's like a heating pad, right, {other}?! I'm a whole heating PAD!
+@chef
+pf.go: TO ARMS! Like you are beating an EGG! | Mine is stuffed with BREAD! It is STALE! Prepare yourselves!
+pf.hit: TENDERIZED, {other}! | FOLD him in! FOLD! Take THAT, {other}!
+pf.win: It is SNOWING! It is like FLOUR! I have never been so PROUD! | Nobody eats the FEATHERS! ...I tried one. It wants SALT.
+gh.tell: He lifted the lid... and the pot was EMPTY! And from INSIDE of him, a little voice said... "Needs more GARLIC!" | In the kitchen of my grandmother, the spoon stirs at midnight, by ITSELF! And we do NOT stop it! Because the soup is VERY GOOD!
+gh.hear: A ghost who does not EAT?! That is the horror! THAT! | AAAH! ...I dropped the biscotti! NOW it is a tragedy!
+gh.up: I cannot sleep! I am making a SOUP about it! | Something is in the PANTRY! I heard it CHEW!
+tk.ask: {other}! {trick}! And I give you the END of the SAUSAGE! | LOOK at me, {other}! {trick}! With PASSION!
+tk.good: BRAVO! BRAVISSIMO! Somebody bring this one a STEAK! | PERFECT! Crispy! GOLDEN! I mean the TRICK!
+tk.not: You REFUSE?! ...You have FIRE! I respect it! | He is on STRIKE! In MY kitchen!
+tk.treat: For you, {other}! No salt! It HURT me, but no salt! | EAT, {other}! You are WASTING away! You are the size of a HORSE!
+tk.belly: This is a well-fed BELLY, {other}! I did this! ME! | I knead you like DOUGH, {other}! You will RISE!
+@vexis
+pf.go: The objective is unclear. The enemy is my friends. The weapon is soft. I have never been so ready. | Shields are down. By choice.
+pf.hit: Direct hit, {other}. Damage: none. Morale: improved. | I calculated your dodge, {other}. I did not calculate your laugh.
+pf.win: Total losses: nine pillows. Total regrets: zero. That ratio was never available to me before. | We destroyed everything, and then everyone hugged. I should like to amend several of my reports.
+gh.tell: The ship was silent. All ten thousand of us breathed in at once. And I understood that one of the breaths was mine. ...That is the frightening part. It is also the good part. | We received a signal from a dead moon. It repeated a single word. We decoded it in nine years. The word was "behind."
+gh.hear: I have scanned the room twice. There is no ghost. I will scan it again. | Fascinating. My heart rate is up, and I requested another one.
+gh.up: I am awake. I am reviewing the ghost's tactics. They are sound. | It is dark, and I am alone with my thoughts. There used to be ten thousand. I miss the noise a little. Only tonight.
+tk.ask: {other}. Request: {trick}. You are free to decline. I insist upon that. | {other}, would you {trick}? This is not a command. I have given those up.
+tk.good: You did it, and I did not make you. I will be thinking about that all day. | Outstanding. I have no medal. Please accept this hand, on your head.
+tk.not: You declined. Good. Never let anyone take that from you. | Refusal noted, and admired.
+tk.treat: Rations, {other}. They are better than ours were. Ours were beige. | I have brought you a snack, {other}. I tasted it first. I am sorry. I tasted most of it.
+tk.belly: You have exposed your weakest point, {other}, and I am patting it. The fleet would not understand. | This serves no purpose, {other}. We will continue.
+@neighbor
+pf.go: Let's drop the beat, neighbors. And the pillows. | Pillow jam! On the one! And a-SWING!
+pf.hit: That's the backbeat, {other}! | Right on the snare, {other}!
+pf.win: Now THAT was a set. Feathers for an encore. | Whole house shakin'. That's how you know it's a hit.
+gh.tell: They say you play this record at midnight, neighbor, and you'll hear one extra voice in the chorus. ...I've got every record there is. That voice is on all of 'em. | There was a fella played one last note, and nobody clapped. So he's still holdin' it. ...Hush. Hear that hum?
+gh.hear: Ooh, that's a good one. That's in a minor key. | Gave me chills, neighbor. In a nice, slow four-four.
+gh.up: Can't sleep, neighbor. Got a tune stuck. I don't know who's singin' it. | I'll just keep the radio on low.
+tk.ask: Hit it, {other}! {trick}, on the downbeat! | {other}, my friend! {trick}! And a-one, and a-two...
+tk.good: Give 'em a hand, neighbors! What a performer! | That's a natural! Perfect timin'!
+tk.not: Eh, artists. You can't rush 'em. | That's jazz, neighbor. You do what you feel.
+tk.treat: A little somethin' for the star of the show, {other}. | Here, {other}. Musicians get fed. That's the rule.
+tk.belly: Listen to that tail, {other}! That's a drum solo! | Yeah, {other}. That's the groove spot.
+@ava
+pf.go: Oh, I was never ALLOWED! Move over, everybody! | I raised a child, honey. I have an arm like a catapult.
+pf.hit: Oh! {other}! Sweetie! Are you okay? ...Good. Heads up! | That's for tracking in mud, {other}, honey. I love you.
+pf.win: Look at us. Look at this mess. Nobody pick it up till morning. | My hair! Oh, who cares! Who CARES!
+gh.tell: There was a room at the end of the east hall, and every morning, the bed in it was made. Nobody made it. Nobody'd slept there in a hundred years. ...And one morning, it was still warm. | She sat at her window every night, waiting for someone to come and ask her how she was. And they say, if you ask... she tells you. All night. Every single thing.
+gh.hear: Come here, everybody. Scoot in. It's just a story. ...Scoot in closer, though. | Oh, I don't like the one with the footsteps. I lived in a palace. There were always footsteps.
+gh.up: I came to check on everybody. That's all. I'll just sit here till I'm done checking. | I'm fine, honey. I'm making warm milk. Do you want warm milk? I'm making a lot of it.
+tk.ask: Can you {trick} for me, {other}? Can you, sweetie? | {other}, honey, {trick}. There's something in my pocket for you.
+tk.good: Oh, look at YOU! What a good, good baby! | That's it! Oh, I could just squeeze you!
+tk.not: That's all right, sweetheart. You don't have to perform for anybody. | Not today? Okay. I've had those days.
+tk.treat: Just one, {other}. ...Okay, two. Don't look at me with those eyes. Three. | Here you go, {other}, honey. I saved you the crust.
+tk.belly: There's that belly! There it is! I missed it, {other}! | You just lie there and get loved on, {other}. That's your whole job.
+@pearlq
+pf.go: By the power vested in this PILLOW! | Thirty years of state dinners, and I wanted to do THIS at every single one!
+pf.hit: Off with your HAT, {other}! | That's a royal wallop, {other}! It's an HONOR!
+pf.win: I pulled something! I don't care! I'd pull it AGAIN! | Whew! I'm too old for this! Who's up for round two?
+gh.tell: So there's this throne, right? And whoever sits in it hears whispering. "Sign here... sign here... sign here..." And it NEVER STOPS! ...That one's true, kid. | The old queen's portrait. Its eyes follow you. And one night, I'm sneaking down for a snack... and its HAND'S in the COOKIE JAR!
+gh.hear: YEOW! You got me! You got me good! Do another! | Pff! You want scary? Try a budget meeting! ...Leave the lamp on, though.
+gh.up: I'm not up 'cause I'm scared! I'm up 'cause of the DIP! I'm up 'cause of the dip AND I'm scared! | Hey, you up? Good! Me too! No reason!
+tk.ask: Hey, {other}! {trick}! Royal decree! I'll sign it later! | C'mon, {other}! {trick}! Show 'em how it's done, pal!
+tk.good: THAT'S what I'm talking about! You're my new prime minister! | Atta kid! You beat every general I ever had!
+tk.not: Ha! Told the Queen no! I LIKE this one! | Aw, you're off the clock! Me too!
+tk.treat: Here, {other}! It's got dip on it! EVERYTHING'S got dip on it! | Under the table, {other}! Quick! That's how I did it at the palace!
+tk.belly: Who's the boss, {other}? YOU'RE the boss! Look at that leg! | C'mere, you big rug! Gimme that belly, {other}!
+@bloo
+pf.go: Pillow. Little. I'll be gentle. | I'll be the mountain. Hit me.
+pf.hit: Sorry, {other}. Was that too much? You're over there now. | Bap, {other}.
+pf.win: I popped it. I popped all of them. Hrn. Pretty, though. | That was fun. Nobody ran away.
+gh.tell: There was a thing in a cave. Big. Everyone was scared of it. It was scared, too. ...That's the end. It got better after. | Footprints. In snow. They go to the middle of the field. And they stop. ...And you look up.
+gh.hear: I don't like it. Sit by me. | Hrn. Poor ghost. Nobody asked if it was cold.
+gh.up: I'm big. But the dark's bigger. | Can't sleep. I'll be the wall. By the door.
+tk.ask: {other}. {trick}? I'll do it, too. | Hey, {other}. Can you {trick}? Slow. No hurry.
+tk.good: Good. Good little one. | You did it. I saw. I'm proud.
+tk.not: That's okay. I don't do tricks, either. | Hrn. Just sit with me, then.
+tk.treat: Here, {other}. Half. I licked the other half. | For you, {other}. Berries. The squished ones are the best.
+tk.belly: Soft, {other}. We match. | One finger. Just one. There, {other}.
+@capshun
+pf.go: "It was a quiet evening. That's how you know that somebody was about to be hit with a pillow." | "'To the cushions!' he cried, and history was made, and also a mess."
+pf.hit: "It struck {other} squarely in the plot." | "{other} never saw it coming. Neither did the lamp."
+pf.win: "When the feathers settled, nobody could say who'd won. The narrator could. It was the narrator." | "They lay on the floor, and laughed, and the chapter forgot to end."
+gh.tell: "He turned the last page. It said, 'He turned the last page.' He looked up. Somebody was reading over his shoulder." | "There was a story that nobody ever finished. The ones who tried were in it now. ...It began, 'There was a candle, and a storm.'"
+gh.hear: "The narrator wasn't frightened. The narrator had merely chosen to stand on a chair." | "It was the sort of tale that comes home with you, and asks where it's sleeping."
+gh.up: "He couldn't sleep. The house creaked in complete sentences." | "Three in the morning. He read the page again. It had changed."
+tk.ask: "'{trick},' he said. {other} considered his motivation." | "There came a moment when {other} had to {trick}, or not. He held the page."
+tk.good: "And reader, it did." | "It was a small trick. It got a standing ovation. He was already standing."
+tk.not: "It did not. The author respects a character who makes their own choices." | "It walked off, in the middle of the scene. What a scene."
+tk.treat: "Chapter ten: The Snack. {other} gave it five stars, and ate the page." | "He offered {other} the last bite. This is what's called 'character development.'"
+tk.belly: "{other} rolled over. It was the turning point." | "He'd come to write. He was there for an hour, rubbing {other}'s belly. No notes."
+@kettle
+pf.go: PILLOW FIGHT PILLOW FIGHT PILLOW FIGHT! | I'm FLAT! You can't hit me from the SIDE! HA HA!
+pf.hit: I GOT you, {other}! I got you with my WHOLE BODY! | BONK! Tag! You're a PILLOW, {other}!
+pf.win: AGAIN! AGAIN! I'm not even... huff... I'm not even... puff... AGAIN! | I ate a feather! It TICKLES!
+gh.tell: Once there was a GHOST! And it said BOO! The end! ...And then it said it AGAIN! | There was a monster, and it was THIS big, and it was in THIS room, and it was wearing YOUR face!
+gh.hear: I'm going to sleep in YOUR bed! And YOURS! I'm going to sleep in ALL the beds! | That wasn't scary! That wasn't... can somebody hold my hand?
+gh.up: There's a shadow on the wall and it's EXACTLY MY SHAPE! | I'm not up! I'm SLEEPWALKING! ...Can I have some water?
+tk.ask: {other}! {trick}! I'll do it WITH you! Look! LOOK! | Pleeeease {trick}, {other}! Pretty please with a STICK on top!
+tk.good: IT DID IT! IT DID IT! It's a GENIUS! | Now teach ME one! Teach me THAT one!
+tk.not: Aw! That's okay! I'll do it! WATCH ME! | It says NO! I can speak it! It said "no, thank you"!
+tk.treat: I licked it first, to check! It's GOOD, {other}! | This is my LAST one, {other}! You can have it! 'Cause I LOVE you!
+tk.belly: TUMMY TUMMY TUMMY! {other}'s got SO MUCH tummy! | I'm riding your belly, {other}! It goes up and DOWN!
+@lightbringer
+pf.go: Oh, how lovely! They look just like CLOUDS! | I've been hit by clouds before! They never let me hit BACK!
+pf.hit: Sunrise, {other}! | There, {other}! Right between the eyes! That's where I usually get people!
+pf.win: It's snowing! And I'm HERE for it! I'm never here for it! | I've gone quite dim! What a splendid way to run out!
+gh.tell: There's a place that I've never seen. I shine right at it, and it isn't there. And then I go down... and it comes out. ...You've all met it. It's the night. | One morning, I came up, and everybody in the village had two shadows. One was mine. I never found out who was making the other one.
+gh.hear: So THAT'S what goes on after I leave! | It's all right, everybody. I happen to know that there's a morning.
+gh.up: I can't sleep! I never have trouble going down! It's all those FOOTSTEPS! | I'll just glow a little, till it's time. Does anyone mind?
+tk.ask: Will you {trick}, {other}? In this nice patch? I've warmed it up! | {other}, dear! {trick}, and I'll shine on you all afternoon!
+tk.good: Oh, bravo! You're BRILLIANT! And I know brilliant! | Beautiful! I'm beaming! I can't stop! I never can!
+tk.not: Never mind! We'll try it tomorrow! There's always one! I bring it! | Just a sunbathe, then? Quite right!
+tk.treat: It's been on the windowsill, {other}. It's sun-dried! By ME! | Here, {other}. A little bit of noon.
+tk.belly: Turn over, {other}, that's it! Now you'll be done on both sides! | They all find me, sooner or later. There, {other}. Warm?
+@sovereign
+pf.go: I WILL HOLD THE PILLOW. I WILL SWING IT AT ONE PERCENT. | YOU ARE ALL ATTACKING ME AT ONCE. AND LAUGHING. I DO NOT WISH IT TO END.
+pf.hit: {other}. WHERE DID YOU GO? OH. I WILL GET THE LADDER. | BOOP, {other}. THAT WAS THE BOOP.
+pf.win: THERE IS NO WALL THERE NOW. BUT THERE WERE NO TEARS, EITHER. | I LOST. NINE OF YOU CLIMBED ON ME. IT WAS WONDERFUL.
+gh.tell: ONCE THERE WAS A DARK, AND IT ATE EVERYTHING. THEN IT WAS ALONE WITH ITSELF. ...THAT IS THE STORY. HOLD MY HAND. | THE LAST STAR WENT OUT. AND IN THE DARK, SOMETHING SAID, "HELLO?" IT WAS VERY SMALL. IT WAS NOT AFRAID OF ME. IT SHOULD HAVE BEEN.
+gh.hear: I HID UNDER THE TABLE. THE TABLE IS ON MY HEAD. I AM STILL HIDING. | THE GHOST ONLY WANTED TO COME IN. I KNOW HOW IT IS.
+gh.up: I AM AFRAID OF THE DARK. I USED TO BE IT. | I WILL SIT IN THE HALL. NOTHING WILL GET PAST ME. NOBODY WILL GET TO THE BATHROOM, EITHER.
+tk.ask: PLEASE {trick}, {other}. I AM ASKING IN MY SMALLEST VOICE. | {other}. WILL YOU {trick}? I WILL LIE DOWN ALSO, SO THAT I AM NOT TALL.
+tk.good: IT LISTENED. IT WAS NOT AFRAID, AND IT LISTENED. | GOOD. GOOD. GOOD. I AM SORRY ABOUT THE WINDOW. GOOD.
+tk.not: IT SAID NO TO ME. IT IS SO BRAVE. | THAT IS ALL RIGHT, LITTLE ONE. I WILL JUST LOOK AT YOU.
+tk.treat: I HAVE BROUGHT YOU A CRUMB, {other}. IT IS A HAM. IT LOOKED SMALL TO ME. | EAT, {other}. I USED TO EAT SUNS. THIS IS BETTER. SHARING IS BETTER.
+tk.belly: ONE FINGER, {other}. VERY SLOWLY. YOU ARE SO SOFT THAT I COULD WEEP. STAND CLEAR. | {other} ROLLED OVER FOR ME. FOR ME. DID EVERYONE SEE?
+@glitch
+pf.go: "PVP 3N4BL3D! FR13NDLY F1R3: 3XTR4 FR13NDLY!" | "3QU1PP1NG: P1LL0W. D4M4G3: Z3R0. STYL3: M4X1MUM."
+pf.hit: "CR1T1C4L H1T, {other}! F0R N0 D4M4G3!" | "C0MB0 X3, {other}! C0MB0 X4! 1 C4N'T L3T G0 0F TH3 BUTT0N!"
+pf.win: "M4TCH 0V3R! R3SULTS: 3V3RYB0DY! W41T, L3T M3 S0RT TH4T. ST1LL 3V3RYB0DY." | "P4RT1CL3 L1M1T R34CH3D! TH3R3'S T00 M4NY F34TH3RS! K33P G01NG!"
+gh.tell: "TH3R3'S 4 R00M 0N TH3 M4P W1TH N0 D00R. 1 F0UND TH3 D00R. 1T W4S B3H1ND M3. 1T W4SN'T TH3R3 WH3N 1 C4M3 1N." | "TH3 G4M3 W4S TURN3D 0FF. TH3 SCR33N W4S BL4CK. 4ND 1N TH3 C0RN3R, V3RY SM4LL, 1T ST1LL S41D: 'PL4Y3R TW0 H4S J01N3D.'"
+gh.hear: "SC4R3 D3T3CT3D! DR0PP1NG FR4M3S! DR0PP1NG TH3 P0PC0RN!" | "1T'S JUST 4 JUMP SC4R3. 1T'S JUST 4 JUMP SC4R3. WHY'S 1T L04D1NG 4N0TH3R 0N3?"
+gh.up: "SL33P M0D3 F41L3D. R34S0N: CL0S3T." | "1T'S 3:33. 1T'S B33N 3:33 F0R 4N H0UR."
+tk.ask: "C0MM4ND: {trick}. T4RG3T: {other}. PL34S3?" | "{other}, PR3SS X T0 {trick}! 1'LL PR3SS 1T F0R Y0U!"
+tk.good: "SUCC3SS! D1NG! D1NG D1NG D1NG!" | "N3W P3T SK1LL UNL0CK3D! 1 D1DN'T 3V3N CH34T!"
+tk.not: "3RR0R 403: H3 D03SN'T F33L L1K3 1T." | "1NPUT 1GN0R3D. H0N3STLY? M00D."
+tk.treat: "1T3M US3D! {other} 1S V3RY H4PPY! TH3R3'S 4 H34RT! 1 C4N S33 1T!" | "TR4D3 0FF3R, {other}: 1 G1V3 Y0U TH1S. Y0U G3T TH1S. TH4T'S TH3 WH0L3 TR4D3."
+tk.belly: "M4SH1NG TH3 B3LLY BUTT0N, {other}! G3T 1T? G3T 1T?" | "{other}'S L3G 1S STUCK 1N 4 L00P! N0B0DY F1X 1T!"
+@keeper
+pf.go: I stuffed those myself, dears. They're ready for it. They've been hoping. | In my day, we used the sheep. Pillows are much kinder.
+pf.hit: There you are, {other}, dear. I saw that one coming, and I still enjoyed it. | Mind your thread, {other}! Oh, too late! Got you!
+pf.win: Now, nobody throw those feathers away. That's a quilt, that is. | Oh, my poor old arms. Oh, that was worth every ache.
+gh.tell: There was a thread that went nowhere. I followed it, dears. Down the stair, and under the hill. And something at the other end... gave a little tug. | One night, I counted the threads of everyone asleep in the house. And there was one that wasn't tied to anybody. ...It was still warm.
+gh.hear: You've all pulled in so close together. Look at that. THAT'S what a ghost story's for. | Oh, I knew her, dear. She wasn't a bit like that. She only wanted her shawl back.
+gh.up: I'll just sit up and knit, dear. Somebody's thread's all a-tremble. ...Oh. It's mine. | Go back to sleep, dears. I'm watching. I'm always watching. Oh, that didn't come out right.
+tk.ask: Now, {other}, dear. Would you {trick}, for an old woman? | {other}, my lamb. {trick}. I've a feeling you're about to.
+tk.good: There! I felt that thread go tight, from its heart to mine. | What a good soul. You can always tell. It's in the weave.
+tk.not: It has its own pattern, dear. You mustn't pull. | No? Then come and lie on my feet. That's a trick, too.
+tk.treat: I knew you'd be by, {other}, dear. I'd put it in my pocket on Tuesday. | Slowly, {other}. There. That's how a knot gets tied, you know. One treat at a time.
+tk.belly: Oh, what lovely wool, {other}! I'm only LOOKING! | There, {other}, dear. All your little worries, combed right out.
+@gem
+pf.go: \o/ (it's painted targets on EVERYBODY!) | >:D (its pillow's got a face on it! The face is angry! It's so cute!)
+pf.hit: (SPLAT! It's left a pillow-shaped rainbow on {other}!) :D | *<:P (it got {other}! It's drawing stars round {other}'s head!)
+pf.win: (it's painted all of the feathers different colors, in the AIR!) \o/ | x_x ... :D (it's lying in the feathers, making an angel)
+gh.tell: (it draws a house. It draws a window in it. It draws two eyes in the window. It didn't mean to draw the eyes.) O_O | (it paints a door on the wall, very slowly... and then the handle TURNS) >:)
+gh.hear: D: !!! (it's gone completely white! It didn't know it could DO that!) | (it's drawn a nice hat on the ghost, so it's not scary) :)
+gh.up: o_o (it's painted a sun on the ceiling. It's going to stay under that.) | (it's drawn a guard dog. And another one. There are eleven.) >:|
+tk.ask: (it holds up a drawing of {other}, about to {trick}! There's a big arrow!) :D | ^_^ (it acts it out for {other}: {trick}! It's a terrible actor!)
+tk.good: \o/ (GOLD STAR! It's painted it right on the forehead!) | <3 <3 <3 (it's doing a portrait! With a CROWN!)
+tk.not: ^_^; (it tries again, with a bigger arrow) | (it's drawn it doing the trick anyway) :P
+tk.treat: (it draws {other} a snack. Then it remembers, and gives {other} a real one) :D | <3 (for {other}! It's been painted! Only a bit!)
+tk.belly: :D :D :D (tickle, tickle! {other}'s belly's five colors now!) | ^o^ ({other}'s so FLUFFY! It's dipped its brush in the fluff!)
+@bender
+pf.go: (PILLOWS! He's got one! He's killed it! He's got ANOTHER one!) | (he's in the MIDDLE! He doesn't know whose side he's on! He's on EVERYONE'S!)
+pf.hit: (he's sat on {other}. That's how a dog does it.) | (WOOF! He's got {other}'s pillow! {other} can't have it back! CHASE HIM!)
+pf.win: (he's all feathers. He sneezes. He's a dog again.) | (thump thump thump! He won! There was a squeak in one!)
+gh.tell: (he stares at the corner. There's nothing in the corner. He growls at it, very low. He won't stop.) | (he's gone to the door. He's sniffed under it. He's come back, and he's sat behind you.)
+gh.hear: (he's under the blanket. His tail isn't.) | (AROOOOO! He's told that ghost to get off his LAWN!)
+gh.up: (he's got up on the bed. He's not allowed. It's an emergency.) | (one ear's up. It's been up for an hour.)
+tk.do: (he did it! He did it before {other} even finished! He's shaking with how good he is!) | (THUMP! That's it! That's the trick! Was that it? He'll do it again!)
+tk.no: (he was GOING to, but there's a FLY!) | (he's forgotten which one that is. He gives a paw. It's a very sincere paw.)
+tk.treat: (gulp. It's gone. Was there a treat? He'd like to see the treat.) | (he takes it from {other} so, so gently, and then he runs three laps with it)
+tk.belly: (kick, kick, kick goes the leg. He isn't doing that. That's just happening to him.) | (he's melted. He's all over the floor. Nobody move. Nobody EVER move.)
+@bones
+pf.go: (he's got a pillow in his jaws. It looks like a cookie in there.) | (he's rearing up! He's ENORMOUS! He's got a very small cushion!)
+pf.hit: (his tail did that. He's so sorry, {other}. His tail isn't.) | (he's dropped a whole mattress on {other}. He thought that was the game.)
+pf.win: (he's floating in it. He thinks it's foam.) | (he shakes. It snows. He shakes AGAIN.)
+gh.tell: (he hums, one note, very low. The candle bends. Something, a long way down, hums it back.) | (he shows you, with a boot. It walks across the floor. There's nobody in it. There's a tail in it. It's his.)
+gh.hear: (he's put his head in your lap. It's nine feet of head. He'd like the light on.) | (he's so scared that he's dripping. More than usual.)
+gh.up: (he's lying across everybody's doors, all at once) | (a very big sigh in the dark. It smells like cod.)
+tk.do: (he does it. The floor does it, too.) | (WHUMP! He's done it for {other}! He's looking round to see if {other} saw!)
+tk.no: (he tilts his whole head. Water runs out. He didn't quite catch that.) | (he's brought {other} a boot instead)
+tk.treat: (he holds it on the end of his tongue till {other} says he may) | (one tiny treat, one huge careful mouth. {other} still has all ten fingers.)
+tk.belly: (it takes {other} five minutes to get from one end to the other) | (he's rolled over, and he's knocked down a shelf, and he hasn't noticed, he's so happy)
+@henry
+pf.go: (Henry was asleep on that pillow. Somebody's going to be sorry.) | (he's gone very flat. His back end's wiggling. It's war.)
+pf.hit: (four paws, {other}'s face, gone. Nobody saw. {other} saw.) | (he waited till {other} was winning)
+pf.win: (he's sat on the last pillow. It's over. He's won.) | (he's washing. There was never a fight. He's always been this calm.)
+gh.tell: (he's looking just past your shoulder. He follows it, slowly, across the room.) | (he sits in the dark doorway. Only the eyes. He doesn't blink. That's the whole story.)
+gh.hear: (his tail's a bottle brush. He'd like it known that he's bored.) | (he's seen that ghost. It's fine. It feeds him.)
+gh.up: (he's galloping. It's 3 a.m. It's got nothing to do with the ghost.) | (he's on your chest, staring at the closet)
+tk.do: (he does it. Once. Slowly. So that {other} will never know if it was on purpose.) | (very well. That was for {other}. There won't be another till spring.)
+tk.no: (he looks at {other}. He looks at the wall. The wall's more interesting.) | (he washes one leg at {other}. It's an answer.)
+tk.treat: (he sniffs it. He walks away. He comes back when {other}'s not looking, and it's gone.) | (accepted. {other} may go.)
+tk.belly: (it's a trap. It's a beautiful, fluffy trap. {other} fell for it.) | (he allows it. One. Two. Three. That's ALL, {other}.)
+@nia
+pf.go: (JINGLE! She's INSIDE one! She's inside a PILLOW! You'll never find her!) | (wiggle wiggle wiggle wiggle. She's picked who. It's you.)
+pf.hit: (POUNCE! She's got {other}'s sleeve! She's got {other}'s OTHER sleeve!) | (jingle! Bap bap bap! {other}'s been bapped!)
+pf.win: (SO MANY FEATHERS! This is what heaven is! She's asleep in heaven!) | (there's a lump in the pillowcase. The lump purrs.)
+gh.tell: (jingle. ...Jingle. She's right here. She hasn't moved. ...So who's jingling?) | (she's batting at something in the air. There's nothing there. She's playing with it. It's playing BACK.)
+gh.hear: (she's in your collar. All of her.) | (hiss! Her tiny fur's all up! She's TWO inches bigger!)
+gh.up: (jingle, jingle, jingle, up and down the hall, all night) | (she's put her feather on your face. Are you awake? Are you awake now?)
+tk.do: (JINGLE! She did it! She did it upside down! It still counts!) | (she did it for {other}! And then she did four other things, very fast!)
+tk.no: (she'd LIKE to, but {other}'s shoelace MOVED) | (she's gone. She's behind the curtain. {other} can see her feet.)
+tk.treat: (TREAT! She's thrown it up in the air! She's lost it! She's SO happy!) | (nibble, nibble, jingle. She's left {other} the crumbs. That's love.)
+tk.belly: (she's grabbed {other}'s whole hand with all four feet, and she's PURRING) | (roll! Other side! Roll! Now that side again, {other}!)
+@gdoodle
+pf.go: (HONK! Whose feathers are THESE?! ...She's going to need a moment.) | (she's got a pillow. She's got a helmet. It's a saucepan. HONK!)
+pf.hit: (she's bitten {other}'s pillow, and she isn't letting go, and she's being swung round) | (WHAP! That's a wing, {other}! That's ILLEGAL! She's PROUD!)
+pf.win: (you can't tell which feathers are hers. She can. She's counting.) | (she's lying in the wreckage with one foot up. HONK. Victory.)
+gh.tell: (she blows out the candle. It's black. It's quiet. ...Something, very near your ear, breathes in. HOOOONK!) | (she waddles past the window. Then she waddles past the OTHER window. She's sitting next to you.)
+gh.hear: (she's fainted. She's peeking. She's fainted again.) | (HONK?! She's got her head under her wing! If she can't see it, it can't see her!)
+gh.up: (she's put a string of bells across the door, and tripped on it four times) | (honk? ...Honk? She's just checking that everybody's here.)
+tk.do: (she does it, with a drumroll, and a bow, and she holds for applause) | (HONK! Nailed it! {other} may now do one for HER!)
+tk.no: (she does a completely different trick. It's falling off a chair.) | (she stares at {other} for a long time, and then, very slowly, sits on the treats)
+tk.treat: (she's eaten it, and the bag, and she's looking at {other}'s buttons) | (HONK! Bread! {other}'s her favorite! {other}'s ALWAYS been her favorite!)
+tk.belly: (she's flat on her back, feet up, honking gently. It's a very round belly.) | ({other} found the spot. The foot goes round and round, like a little oar.)

@@ -29,7 +29,7 @@ final class Duo {
 
 	/** has it a moment? At home: with nothing on, or on a visit and there. Out with you: standing about, or at something that can wait */
 	static boolean able(Life.S st) {
-		if (st == null || !st.f.isAlive() || st.f.isRemoved() || st.lying != 0 || st.scene != null || Life.now < st.rising || st.f.getTarget() != null || st.f.isPassenger() || st.f.isNoAi() || st.f.entityTags().contains(Trance.TAG) || in(st) || Pranks.in(st) || Zoomies.in(st)) return false;
+		if (st == null || !st.f.isAlive() || st.f.isRemoved() || st.lying != 0 || st.scene != null || Life.now < st.rising || st.f.getTarget() != null || st.f.isPassenger() || st.f.isNoAi() || st.f.entityTags().contains(Trance.TAG) || in(st) || Tricks.in(st) || Pranks.in(st) || Zoomies.in(st)) return false;
 		Rooms.Live l = live(st);
 		if (l != null) return !l.homing && l.task.isEmpty() && (st.moveTo == null || l.visiting != null) && RoomLife.party(l) == null && (l.visiting == null ? Life.free(st) : l.arrived && !l.over);
 		return Life.free(st) || st.act.equals("wander") && !Life.busy(st) || sat(st);

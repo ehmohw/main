@@ -292,6 +292,17 @@ public final class SitPose {
 		return p;
 	}
 
+	/** (3.7r) a pillow in both hands: back by its right shoulder, and round, and home again */
+	static Pose swing(Rig r, float t, float clock) {
+		float c = clock % 46, back = key(c, 4, 0, 16, 1, 21, 1, 27, 0), hit = key(c, 21, 0, 27, 1, 32, 1, 44, 0); Pose p = stand(r, 3 - 6 * back + 14 * hit); float waist = r.waist * r.k, tall = (r.shY - r.waist) * r.k, sh = waist + tall;
+		Quaternionf body = p.to.get("body");
+		Vector3f h = new Vector3f(-0.08f, waist + 0.40f * tall, 0.38f).lerp(new Vector3f(-0.34f, sh - 0.12f, 0.24f), back).lerp(new Vector3f(0.10f, waist + 0.46f * tall, 0.50f), hit);
+		arm(p, r, 0, h, body, waist);
+		arm(p, r, 1, new Vector3f(p.hand[0]).add(0.17f, -0.02f, 0.02f), body, waist);
+		p.to.put("head", new Quaternionf().rotateY((-10 * back + 8 * hit) * D).rotateX((2 + 7 * hit) * D));
+		p.hold = hit > 0.5f ? 1 : 0;
+		return p;
+	}
 	/** at a canvas: a brush going over it, and back to the colors in its other hand now and then. (Below its chin, all of it: a straight arm any higher goes through its cheek) */
 	static Pose paint(Rig r, float t, float clock) {
 		float c = clock % 116, dip = key(c, 82, 0, 94, 1, 102, 1, 114, 0), a = (float) Math.sin(clock * 0.13), b = (float) Math.sin(clock * 0.047), back = key(clock % 348, 300, 0, 312, 1, 336, 1, 348, 0);
@@ -494,6 +505,7 @@ public final class SitPose {
 		if (w[1].equals("book")) return book(r, el, clock);
 		if (w[1].equals("dish")) return dish(r, el, clock);
 		if (w[1].equals("craft")) return craft(r, el, clock);
+		if (w[1].equals("swing")) return swing(r, el, clock);
 		if (w[1].equals("sweep")) return sweep(r, el, clock);
 		if (w[1].equals("glass")) return glass(r, el, clock);
 		if (w[1].equals("jam")) return jam(r, el, clock);
