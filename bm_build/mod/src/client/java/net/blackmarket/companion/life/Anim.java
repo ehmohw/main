@@ -77,7 +77,7 @@ public final class Anim {
 		//  off, her head under her torso seated - worst once 3.4u let the client see all her parts. Now the client bends a body
 		//  only while it plays something of its own (a gesture or a duo/trio scene: lifeg), never while the pack has it sitting;
 		//  the rest of the time it is drawn exactly as the pack posed it, as before the mod.)
-		if (s == null || s.g.isEmpty()) return rs;
+		if (s == null || s.g.isEmpty()) return Steps.wrap(d, host, rs);                       // (but for its legs, when it's going along without them)
 		// (whatever it carries is put down for its exercises)
 		if (!lying && WORKOUT.contains(s.g) && ClientLife.BODIES.get(host) instanceof ClientLife.Body wb && wb.role(d.getId()) instanceof String wr && STOWED.contains(wr) && !wr.equals("pool")) {
 			var in1 = rs.transformation();
@@ -816,6 +816,10 @@ public final class Anim {
 				for (String l : who.back) m.rot.merge(l, new Quaternionf().rotateX(-70 * D * sitA), (a, c) -> a.mul(c));
 				if (napA > 0) for (String l : who.front) m.rot.merge(l, new Quaternionf().rotateX(-70 * D * napA), (a, c) -> a.mul(c));
 			}
+		}
+		if (legged && sp == null && sitA < 0.01f && !sleep && !g.equals("pushup")) for (String l : (who.kind.equals("quad") ? java.util.stream.Stream.concat(who.front.stream(), who.back.stream()).toList() : List.copyOf(who.legs))) {      // (walking in its sleep, say: Steps)
+			float a = Steps.angle(host.getId(), l);
+			if (a != 0) m.rot.merge(l, new Quaternionf().rotateX(a * D), (x, c) -> x.mul(c));
 		}
 		// lively footwork / prance steps during signature dances
 		if (legged && e > 0.001f && (g.equals("dance_twirl") || g.equals("dance_pop") || g.equals("dance_zoom") || g.equals("dance_march"))) {

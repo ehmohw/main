@@ -1,11 +1,11 @@
-// [feet] Barefoot, RoomShoes and Seat on the modded server: node shoes_check.js beach|room|keeper|switch|towel|guest|wade|cold|cream|grow
+// [feet] Barefoot, RoomShoes and Seat on the modded server: node shoes_check.js beach|room|keeper|switch|towel|guest|wade|cold|cream|grow|bold
 const { bot, rcon, sleep } = require('./lib_resp');
 const WHAT = process.argv[2];
 const ME = process.env.BM_BOT || 'TestRat';
 (async () => { const R = await rcon(); const run = c => R.run(c); let bad = 0;
   const ok = (n, p, d = '') => { if (!p) bad++; console.log((p ? 'PASS ' : 'FAIL ') + n + (d ? '  -- ' + d : '')); };
   const wait = async (ms, fn, step = 120) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { const v = await fn(); if (v) return v; await sleep(step); } return await fn(); };
-  const X = WHAT === 'beach' ? 3000 : WHAT === 'keeper' ? 7000 : WHAT === 'switch' ? 9000 : WHAT === 'towel' ? 11000 : WHAT === 'guest' ? 15000 : WHAT === 'wade' ? 31000 : WHAT === 'cold' ? 33000 : WHAT === 'cream' ? 35000 : WHAT === 'grow' ? 39000 : 5000, Y = -60, Z = 3000, near = `x=${X},y=${Y},z=${Z},distance=..40`;
+  const X = WHAT === 'beach' ? 3000 : WHAT === 'keeper' ? 7000 : WHAT === 'switch' ? 9000 : WHAT === 'towel' ? 11000 : WHAT === 'guest' ? 15000 : WHAT === 'wade' ? 31000 : WHAT === 'cold' ? 33000 : WHAT === 'cream' ? 35000 : WHAT === 'grow' ? 39000 : WHAT === 'bold' ? 43000 : 5000, Y = -60, Z = 3000, near = `x=${X},y=${Y},z=${Z},distance=..40`;
   const model = async t => ((await run(`execute positioned ${X} ${Y} ${Z} run data get entity @e[type=item_display,tag=bm.${t},limit=1,sort=nearest,distance=..60] item.components."minecraft:item_model"`)).match(/"bm:([^"]+)"/) || [])[1] || '';
   const cmd = async t => (await run(`execute positioned ${X} ${Y} ${Z} run data get entity @e[type=item_display,tag=bm.${t},limit=1,sort=nearest,distance=..60] item.components."minecraft:custom_model_data"`)).replace(/^.*data: /, '');
   const props = async () => { const out = []; const n = +((await run(`execute positioned ${X} ${Y} ${Z} if entity @e[type=item_display,tag=bm.lifeprop,distance=..60]`)).match(/count: (\d+)/i) || [0, 0])[1];
@@ -85,6 +85,15 @@ const ME = process.env.BM_BOT || 'TestRat';
     await run(`setblock ${C} chest[facing=west]{Items:[{Slot:0b,id:"minecraft:shears",count:1}]}`); ok('shears in a chest: cut short', await wait(45000, async () => await len() === 0, 300), String(await len()));
     ok('the shears are still there', /shears/.test(await run(`data get block ${C} Items`))); await sleep(4000); ok('and there they stay short', await len() === 0); await run(`setblock ${C} air`); await sleep(5000);
     await town('grow', 5); ok('no shears: long again', await wait(4000, async () => await len() === 1), String(await len()));
+  } else if (WHAT === 'bold') {
+    // Ava, after days of it: something new on her nails, gold of her own, and over to show you
+    const txt = require('fs').readFileSync(require('path').join(__dirname, '../../mod/src/main/resources/data/bmcompanion/shoes.txt'), 'utf8').split('\n@ava\n')[1].split('\n@')[0], W = k => txt.match(new RegExp('^sh\\.' + k + ': (.*)$', 'm'))[1].split(' | ').map(l => l.slice(-18)), said = k => [...A.chats, ...A.bars].find(c => W(k).some(l => String(c).includes(l)));
+    const all = async () => run(`execute positioned ${X} ${Y} ${Z} as @e[type=item_display,distance=..14] run data get entity @s item.components."minecraft:custom_model_data"`), two = m => [...String(m).matchAll(/colors: \[(?:I; )?(-?\d+), (-?\d+)\]/g)].map(q => [+q[1], +q[2]]), town = k => run(`execute as ${ME} at @s run bmcompanion town ${k}`);
+    await run(`tp ${ME} ${X} ${Y + 9} ${Z}`); await run(`execute positioned ${X} ${Y} ${Z} run kill @e[type=item_frame,distance=..30]`); await sleep(2500); await run(`fill ${X - 5} ${Y - 1} ${Z - 5} ${X + 5} ${Y + 4} ${Z + 5} oak_planks hollow`); await run(`fill ${X - 4} ${Y} ${Z - 4} ${X + 4} ${Y + 3} ${Z + 4} air`); await run(`setblock ${X} ${Y + 3} ${Z} lantern[hanging=true]`); await run(`setblock ${X - 4} ${Y} ${Z} oak_shelf[facing=east]`);
+    await run(`advancement grant ${ME} only bm:met/ava`); await run(`summon item_frame ${X} ${Y + 1} ${Z - 4} {Facing:3b,Item:{id:"minecraft:paper",count:1,components:{"minecraft:custom_name":"Queen Ava's Room"}}}`); await run('tick rate 80'); await run(`tp ${ME} ${X} ${Y} ${Z} 0 0`);
+    ok('barefoot at home', await wait(40000, async () => /floats: \[/.test(await all()) && /unshod|polish/.test(await run(`execute positioned ${X} ${Y} ${Z} as @e[type=item_display,distance=..14] run data get entity @s item.components."minecraft:item_model"`)), 400)); ok('days of it', /yes/.test(await town('bold')));
+    ok('gold of her own', await wait(20000, async () => /flags: \[(B; )?1b?|flags: \[true/.test(await all()), 300)); ok('and says so', await wait(9000, async () => said('own')), said('own'));
+    let c = [], show = null; for (let i = 0; i < 6 && !show; i++) { A.chats.length = A.bars.length = 0; await town('nails'); show = await wait(16000, async () => said('show'), 200); c = two(await all()); } ok('new colors, and over to show you', show, show || JSON.stringify(c)); ok('on every other toe, or all of them', c.length >= 1, JSON.stringify(c));
   } else if (WHAT === 'cream') {
     const txt = require('fs').readFileSync(require('path').join(__dirname, '../../mod/src/main/resources/data/bmcompanion/shoes.txt'), 'utf8'), W = [['emma', 'Emma', 'ep_'], ['celi', 'Celi', 'cp6_']];
     await run(`tp ${ME} ${X} ${Y + 9} ${Z}`); await run(`execute positioned ${X} ${Y} ${Z} run kill @e[type=item_frame,distance=..30]`); await sleep(2500);

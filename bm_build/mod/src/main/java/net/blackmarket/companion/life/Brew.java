@@ -79,8 +79,8 @@ final class Brew {
 				if (!Care.holds(st, "cup", "bm:coffee_mug", Care.facing(st), CUP)) Life.at(st.f, "playsound minecraft:entity.generic.drink neutral @a[distance=..8] ~ ~ ~ 0.3 1.2");
 				c.cups = Life.now - c.last > 3600 ? 1 : c.cups + 1; c.last = Life.now;
 				boolean mine = near != null && close && l.r.owner.equals(near.getUUID().toString()) && near.distanceTo(st.f) < 5 && Habits.may(l, "cf.offer") && Dangers.has(l.r.key, "cf.offer");
-				if (mine && Chatter.quiet(near) && Words.say(near, st.f, Dangers.word(l.r.key, "cf.offer"), Chatter.Kind.ANSWER, "happy", "")) {
-					Habits.did(l, "cf.offer");
+				if (mine) {
+					Habits.did(l, "cf.offer"); RoomDays.owe(near, st.f, l.r.key, null, "happy", Dangers.word(l.r.key, "cf.offer"));
 					Life.at(near, "loot give @s loot bm:items/coffee");
 				} else say(l, near, close, "cf.sip", 0.7);
 			}

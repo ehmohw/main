@@ -60,7 +60,7 @@ public class RatPackScreen extends MultiButtonDialogScreen {
 		Map.entry("rpas", "Passives work on the Pack"),
 		Map.entry("rmat", "Materials, kept safe"),
 		Map.entry("rarm", "Arms, kept as they were"),
-		Map.entry("match", "Worn over your armor"));
+		Map.entry("match", "Over any armor"));
 
 	/** the main button's word for a part's things */
 	static final Map<String, String> VERB = Map.of("pocket", "Use", "maps", "Break the seal", "mounts", "Call it", "rpow", "Use");

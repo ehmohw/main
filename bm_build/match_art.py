@@ -2,7 +2,7 @@
 Drawn on the player's own head, back, neck by the mod (client wear/MatchLayer; server life/Match), never in an armor slot. Each is a few boxes, in the pixels of the part it's worn on:
   x to the wearer's right, y up, z toward its back (its face is -z). The head is x -4..4, y 0..8, z -4..4; the body is x -4..4, y -12..0, z -2..2, its neck at 0.
 apply(root) is run by gen_rp; on its own (python3 match_art.py) it puts them in the pack already built. The list of who has what, and where it's worn, goes to mod_data/match.json."""
-import json, os
+import json, math, os
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -40,7 +40,7 @@ def horns(k, tip, out, up): return both(lambda s: [B((s * 3.8, 5.6, -1), (s * (3
 
 # key: (name, where, the boxes)
 SETS = {
-    'emma': ('Big Bow', 'head', both(lambda s: [B((s * 1.0, 7.8, .2), (s * 4.6, 11.4, 2.0), 'pink'), B((s * 1.6, 8.6, .0), (s * 3.8, 10.6, .3), 'rose')]) + [B((-1.1, 8.0, -.1), (1.1, 11.0, 2.3), 'rose')]),
+    'emma': ('Big Bow', 'head', both(lambda s: [B((s * .6, 8.2, .3), (s * 5.2, 11.4, 1.9), 'pink', ('z', s * 16, (s * .6, 9.4, 0))), B((s * 1.6, 9.0, .0), (s * 4.2, 10.6, .4), 'rose', ('z', s * 16, (s * .6, 9.4, 0))), B((s * .5, 7.4, .6), (s * 2.2, 8.8, 1.6), 'rose', ('z', -s * 24, (s * .6, 8.6, 0)))]) + [B((-.9, 8.4, -.2), (.9, 10.4, 2.3), 'rose')]),
     'celi': ('Reef Fins', 'head', both(lambda s: [B((s * 4.0, 2.6, -.6), (s * 5.0, 6.0, .8), 'sea'), B((s * 4.8, 3.0, .2), (s * 7.6, 3.7, .6), 'cyan', ('z', s * 8, (s * 4.8, 3.3, 0))), B((s * 4.8, 4.2, .2), (s * 8.4, 4.9, .6), 'cyan', ('z', s * 20, (s * 4.8, 4.5, 0))), B((s * 4.8, 5.4, .2), (s * 7.6, 6.1, .6), 'cyan', ('z', s * 34, (s * 4.8, 5.7, 0)))])),
     'leo': ("Guard's Plume", 'head', band(5.6, 7.2, 'steel') + [B((-.9, 7.2, -4.6), (.9, 8.8, 4.6), 'iron'), B((-.7, 8.8, -4.2), (.7, 11.0, 5.0), 'blue'), B((-.7, 6.6, 4.6), (.7, 10.2, 6.0), 'blue')]),
     'cecil': ('Crooked Hat', 'head', [B((-6.2, 7.4, -6.2), (6.2, 8.2, 6.2), 'purp'), B((-3.8, 8.2, -3.8), (3.8, 11.0, 3.8), 'dusk'), B((-3.95, 8.2, -3.95), (3.95, 9.2, 3.95), 'gold'), B((-2.7, 10.8, -2.4), (2.7, 13.4, 2.8), 'purp', ('z', -10, (0, 10.8, 0))), B((-1.4, 13.0, -1.0), (1.8, 15.4, 1.9), 'dusk', ('z', -24, (0, 13, 0))), B((-.9, 8.5, -4.2), (.9, 10.3, -3.8), 'bolt')]),
@@ -75,10 +75,22 @@ SETS = {
 }
 
 
+def icon(e, turn):
+    """how it's shown in a slot: turned a little, in the middle of it, and as big as fits"""
+    rx, ry = (math.radians(t) for t in turn); pts = []
+    for b in e:
+        for x in (b['from'][0], b['to'][0]):
+            for y in (b['from'][1], b['to'][1]):
+                for z in (b['from'][2], b['to'][2]):
+                    x0, y0, z0 = x - 8, y - 8, z - 8; x1, z1 = x0 * math.cos(ry) + z0 * math.sin(ry), -x0 * math.sin(ry) + z0 * math.cos(ry); pts.append((x1, y0 * math.cos(rx) - z1 * math.sin(rx)))
+    lo, hi = [min(p[i] for p in pts) for i in (0, 1)], [max(p[i] for p in pts) for i in (0, 1)]; k = min(3.0, 14.4 / max(hi[0] - lo[0], hi[1] - lo[1]))
+    return [turn[0], turn[1], 0], [round(-k * (lo[i] + hi[i]) / 2, 3) for i in (0, 1)] + [0], round(k, 3)
+
+
 def apply(root):
     A = root + '/assets/bm/'; sheet().save(A + 'textures/block/match.png')
     for k, (_n, place, e) in SETS.items():
-        gui = {'head': ([22, 28, 0], [0, -4.6, 0], .78), 'neck': ([14, 24, 0], [0, 3.6, 0], .95), 'back': ([14, 210, 0], [0, 6, 0], .95)}[place]
+        gui = icon(e, (14, 206) if place == 'back' else (20, 28))
         json.dump({'textures': {'c': 'bm:block/match', 'particle': 'bm:block/match'}, 'display': {'gui': {'rotation': gui[0], 'translation': gui[1], 'scale': [gui[2]] * 3}}, 'elements': e}, open(A + f'models/item/match_{k}.json', 'w'), separators=(',', ':'))
         json.dump({'model': {'type': 'minecraft:model', 'model': f'bm:item/match_{k}'}}, open(A + f'items/match_{k}.json', 'w'), separators=(',', ':'))
     print(f'match_art: {len(SETS)} pieces')
