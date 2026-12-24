@@ -24,6 +24,7 @@ final class Tidy {
 	private static final List<Bit> BITS = new ArrayList<>();
 	static void stopping() { for (Bit b : BITS) b.p.discard(); BITS.clear(); }
 
+	private static final boolean DEBUG = Boolean.getBoolean("bmcompanion.debug");
 	static boolean neat(String key) { return NEAT.contains(key); }
 	private static List<Bit> in(Rooms.Live l) { List<Bit> o = new ArrayList<>(); for (Bit b : BITS) if (b.p.e != null && b.p.e.level() == l.host.level() && l.scan.cells.contains(BlockPos.containing(b.at))) o.add(b); return o; }
 
@@ -43,6 +44,7 @@ final class Tidy {
 			x.p.landed = true; Seat.turn(x.p.e, cup ? new Quaternionf() : new Quaternionf().rotateX((float) Math.PI / 2), cup ? 0.26f : 0.34f, 0);
 			BITS.add(x);
 		}
+		if (DEBUG) net.blackmarket.companion.BMCompanion.LOG.info("TIDY {} drops {} x{}: {} in here, {} in all", l.r.key, item, n, in(l).size(), BITS.size());
 		if (lv.getNearestPlayer(l.host, 14) instanceof ServerPlayer p && (asked || Habits.may(l, "ty.do"))) { if (RoomLife.say(l, p, true, "ty.do", asked ? 1 : 0.6)) Habits.did(l, "ty.do"); }
 	}
 
@@ -75,6 +77,7 @@ final class Tidy {
 			Life.at(l.host, "execute rotated as @s positioned ^ ^0.08 ^0.75 run particle minecraft:dust{color:[0.72,0.68,0.6],scale:0.7} ~ ~ ~ 0.25 0.03 0.25 0 5");
 		}
 		if (!Care.on(st) && k % 3 == 0) Life.gesture(l.host, "scribble", 60, -1);
+		if (DEBUG && k == 5) for (Bit b : in(l)) net.blackmarket.companion.BMCompanion.LOG.info("TIDY {}: one of {}'s, {} off", l.r.key, b.by, b.at.distanceTo(l.host.position()));
 		if (k == 5) for (Bit b : in(l)) if (b.at.distanceTo(l.host.position()) < 2.1) {
 			Life.at(b.p.e, "particle minecraft:poof ~ ~0.1 ~ 0.1 0.05 0.1 0.01 4"); Life.at(b.p.e, "playsound minecraft:block.composter.fill neutral @a[distance=..10] ~ ~ ~ 0.5 1.4");
 			b.p.discard(); BITS.remove(b); BY.put(l, b.by);
@@ -86,6 +89,7 @@ final class Tidy {
 	static void done(ServerLevel lv, Rooms.Live l, Life.S st) {
 		Life.particles(l.host, "minecraft:happy_villager", 3);
 		String by = BY.remove(l);
+		if (DEBUG) net.blackmarket.companion.BMCompanion.LOG.info("TIDY {} done, whose: {}, left: {}", l.r.key, by, in(l).size());
 		if (by == null || by.equals(l.r.key)) { if (!in(l).isEmpty()) l.nextAct = Life.now + 30; return; }
 		find(lv, l, st, by, 9);
 	}
@@ -96,9 +100,10 @@ final class Tidy {
 			for (Rooms.Live o : Rooms.LIVE.values()) if (o != l && o.host != null && o.r.key.equals(by) && o.r.owner.equals(l.r.owner) && o.host.distanceTo(l.host) < 14 && l.scan.cells.contains(o.host.blockPosition())) {
 				ServerPlayer p = lv.getServer().getPlayerList().getPlayer(UUID.fromString(l.r.owner));
 				if ((p == null || Chatter.quiet(p)) && word(lv, l, o)) return;
-				if (tries > 0) find(lv, l, st, by, tries - 1);
-				return;
+				break;
 			}
+			if (DEBUG) net.blackmarket.companion.BMCompanion.LOG.info("TIDY {} waits for a word with {}, {}", l.r.key, by, tries);
+			if (tries > 0) find(lv, l, st, by, tries - 1);
 		});
 	}
 	static boolean word(ServerLevel lv, Rooms.Live l, Rooms.Live o) {
@@ -115,7 +120,7 @@ final class Tidy {
 		for (Bit b : List.copyOf(BITS)) {
 			boolean gone = b.p.done || b.p.e == null || b.p.e.isRemoved();
 			if (!gone && Life.now - b.since > 14000 && b.p.e.level() instanceof ServerLevel lv && Trips.unseen(lv, b.at)) { b.p.discard(); gone = true; }
-			if (gone) BITS.remove(b);
+			if (gone) { BITS.remove(b); if (DEBUG) net.blackmarket.companion.BMCompanion.LOG.info("TIDY: one of {}'s is gone, after {}", b.by, Life.now - b.since); }
 		}
 	}
 }

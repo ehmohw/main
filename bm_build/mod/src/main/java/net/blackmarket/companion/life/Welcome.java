@@ -42,7 +42,7 @@ final class Welcome {
 				boolean y; Town.asking = true; try { y = Rooms.callOn(lv, o, st, null, l); } finally { Town.asking = false; }
 				if (!y) continue;
 				BRING.put(o, l.id); next = Life.now + 500 + Rooms.rnd(700); Town.last = ", " + o.r.key + " to " + l.r.key + "'s";
-				RoomLife.hold(o, look(gift(o)), 1200, "", false);
+				Duo.later(1, () -> { if (o.host != null) RoomLife.hold(o, look(gift(o)), 1200, "", false); });
 				return true;
 			}
 		}

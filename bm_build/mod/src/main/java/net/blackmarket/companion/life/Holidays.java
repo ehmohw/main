@@ -217,8 +217,8 @@ final class Holidays {
 		if (what == null || !Words.say(p, l.host, Dangers.word(l.r.key, "hd.you"), Chatter.Kind.ANSWER, "happy", "")) return false;
 		once(h, "xyou:" + l.r.key, year());
 		st.lookId = p.getId(); st.lookUntil = Life.now + 160;
-		if (!Care.holds(st, "dish", "bm:home_present_" + Rooms.rnd(3), Care.toward(l.host.position(), p.position()), 70)) RoomLife.hold(l, "bm:home_present_" + Rooms.rnd(3), 70, "", false);
 		Life.begin(st, "room", 80);
+		Duo.later(1, () -> { if (l.host == st.f && !p.isRemoved() && !Care.holds(st, "dish", "bm:home_present_" + Rooms.rnd(3), Care.toward(l.host.position(), p.position()), 70)) RoomLife.hold(l, "bm:home_present_" + Rooms.rnd(3), 70, "", false); });
 		Duo.later(70, () -> {
 			if (p.isRemoved()) return;
 			for (int i = 0, n = 1 + Rooms.rnd(Integer.parseInt(what[1])); i < n; i++) {

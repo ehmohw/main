@@ -334,8 +334,9 @@ final class Town {
 		UUID id = p.getUUID(); House h = of(id); ServerLevel lv = (ServerLevel) p.level(); long day = Ties.today();
 		List<Life.S> all = Ties.about(p, 16); all.removeIf(s -> !Hearts.known(s.r.key));
 		List<Rooms.Live> home = new ArrayList<>(); for (Life.S st : all) if (Duo.live(st) != null) home.add(Duo.live(st));
+		home.sort(Comparator.comparingDouble(l -> (l.scan != null && l.scan.cells.contains(p.blockPosition()) ? 0 : 1000) + l.host.distanceTo(p)));      // (those whose room you're standing in, first)
 		if (what.equals("zoom") || what.equals("bounce")) return what + ": " + Zoomies.now(p, what.equals("bounce") ? "bed" : "");
-		if (!what.equals("status") && !what.equals("quiet")) for (Rooms.Live l : home) RoomLife.breakUp(l);
+		if (!what.equals("status") && !what.equals("quiet")) { ASKED.removeIf(a -> !a.here); for (Rooms.Live l : home) RoomLife.breakUp(l); }
 		if (!what.equals("status")) for (Rooms.Live l : home) if (!l.task.isEmpty() && !l.task.equals("sleep") && RoomLife.party(l) == null) Rooms.stop(l);      // (they put down whatever they're at)
 		Life.S a0 = all.isEmpty() ? null : all.get(0), b0 = null; double bd = 1e9;
 		for (Life.S x : all) for (Life.S z : all) if (x != z && x.f.distanceTo(z.f) < bd && (what.equals("fallout") || Duo.able(x) && Duo.able(z))) { bd = x.f.distanceTo(z.f); a0 = x; b0 = z; }
@@ -354,11 +355,11 @@ final class Town {
 			case "monster" -> { boolean y = false; for (Rooms.Live l : home) if (Life.STATES.get(l.host) instanceof Life.S x && Duo.able(x)) y |= Outlook.mob(lv, l, x); yield y; }
 			case "stars" -> { boolean y = Outlook.stars(p, lv, home, true); if (y) once(h, "stars", day); yield y; }
 			case "sweep" -> { boolean y = false; for (Rooms.Live l : home) if (Life.STATES.get(l.host) instanceof Life.S x && Duo.able(x)) { Habits.forget(id, l.r.key, "ty."); y |= Tidy.go(lv, l, x, true); } yield y; }
-			case "mess" -> { boolean y = false; for (Rooms.Live l : home) if (Life.STATES.get(l.host) instanceof Life.S x && !Tidy.neat(l.r.key)) { Tidy.drop(lv, l, x, List.of("snack", "read", "tea", "hobby").get(Rooms.rnd(4)), true); y = true; } yield y; }
+			case "mess" -> { boolean y = false; for (Rooms.Live l : home) if (Life.STATES.get(l.host) instanceof Life.S x && !Tidy.neat(l.r.key)) { Duo.later(1, () -> { if (l.host == x.f) Tidy.drop(lv, l, x, List.of("snack", "read", "tea", "hobby").get(Rooms.rnd(4)), true); }); y = true; }   /* (a thing can't be summoned from inside a command: it's only there once that's over) */ yield y; }
 			case "warm" -> { for (Rooms.Live l : home) { l.h.warmDay = day; l.h.warmBy.clear(); l.h.moved = true; } Collections.shuffle(home); yield Welcome.warm(lv, home, true); }
 			case "usual" -> { boolean y = false; for (Rooms.Live l : home) if (Life.STATES.get(l.host) instanceof Life.S x && Duo.able(x)) { java.util.Arrays.fill(l.h.hours, 0); l.h.hours[(int) (lv.getServer().overworld().getDefaultClockTime() % 24000L / 3000)] = 9; y |= Welcome.expect(lv, l, x); } yield y; }
 			case "missed" -> { for (Rooms.Live l : home) { l.h.missed = true; l.h.metDay = day; l.h.setDay = day; } yield !home.isEmpty(); }
-			case "recall" -> { boolean y = false; for (Rooms.Live l : home) if (!y) y = RoomLife.recall(lv, l); yield y; }
+			case "recall" -> { boolean y = false; for (Rooms.Live l : home) if (!y && l.scan != null && l.scan.cells.contains(p.blockPosition())) y = RoomLife.recall(lv, l); yield y; }
 			case "fallout" -> b != null && Ties.sour(id, a.r.key, b.r.key, 120);
 			case "makeup" -> { boolean y = false; for (Life.S x : all) for (Life.S z : all) if (!y && x != z && Ties.out(id, x.r.key, z.r.key)) y = Ties.sorry(p, x, z); yield y; }
 			case "cheer" -> { if (b == null) yield false; Bonds.of(id, b.r.key).mood = -50; Bonds.of(id, b.r.key).cheered = -1; yield Ties.cheer(p, a, b); }

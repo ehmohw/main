@@ -843,6 +843,7 @@ public final class RoomLife {
 	}
 
 	private static boolean recall;
+	private static final boolean DEBUG = Boolean.getBoolean("bmcompanion.debug");
 	/** what it could bring up, of an evening (not the day you met: nobody else was there to say it wasn't so) */
 	private static List<Hobbies.Memory> shared(Live l) { List<Hobbies.Memory> o = Hobbies.memories(l); o.removeIf(m -> m.id().equals("met")); return o; }
 
@@ -850,7 +851,8 @@ public final class RoomLife {
 	static boolean meet(ServerLevel lv, Live host, String kind, Live star, Town.Project pr) {
 		if (PARTIES.containsKey(host.id)) return false;
 		if (kind.equals("game")) Habits.did(host, kind);
-		Party p = new Party(); p.host = host; p.kind = kind; p.star = star; p.pr = pr; p.until = Life.now + (kind.equals("game") ? 1300 : kind.equals("gifts") ? 1700 : kind.equals("newyear") ? 2400 : kind.equals("trick") ? 560 : 900); p.next = Life.now + 80;
+		Party p = new Party(); p.host = host; p.kind = kind; p.star = star; p.pr = pr; p.until = Life.now + (kind.equals("game") ? 1300 : kind.equals("gifts") ? 1700 : kind.equals("newyear") ? 2400 : 900); if (kind.equals("trick")) p.step = 1;      // (whoever's at the door speaks first)
+		 p.next = Life.now + 80;
 		for (Live l : Rooms.LIVE.values()) {
 			if (l.host == null || !l.host.isAlive() || l.host.level() != lv || !host.scan.cells.contains(l.host.blockPosition()) && !host.scan.cells.contains(l.host.blockPosition().above()) || !(Life.STATES.get(l.host) instanceof Life.S st) || st.lying != 0 || party(l) != null || l.visiting != null && !l.arrived || !Duo.able(st) && l.visiting == null) continue;
 			if (pr != null && !l.r.key.equals(pr.a) && !l.r.key.equals(pr.b) || l != host && Ties.out(UUID.fromString(host.r.owner), l.r.key, host.r.key) || p.who.size() >= 6) continue;
@@ -917,6 +919,7 @@ public final class RoomLife {
 			UUID o = UUID.fromString(p.host.r.owner); Live l = java.util.Collections.max(p.who, java.util.Comparator.comparingInt(x -> Ties.fond(o, x.r.key, p.gap)));
 			if (Words.say(near, l.host, Ties.word(l.r.key, "tr.chair", p.gap), Chatter.Kind.PACK, "happy", "")) { p.kept = true; l.host.getLookControl().setLookAt(p.gapAt); return; }
 		}
+		if (DEBUG) net.blackmarket.companion.BMCompanion.LOG.info("PARTY {} at {}'s, step {}, {} there, heard by {}, quiet {}", p.kind, p.host.r.key, p.step, p.who.size(), near == null ? "nobody" : near.getScoreboardName(), near != null && Chatter.quiet(near));
 		Live who = p.who.get(p.step % p.who.size()), other = p.who.get((p.step + 1) % p.who.size());
 		p.step++;
 		boolean heard = near != null && Chatter.quiet(near);
@@ -942,6 +945,8 @@ public final class RoomLife {
 				default -> { if (l != who && !Life.busy(st)) Life.gesture(l.host, new String[] { "laugh", "nod", "tilt" }[rnd(3)], 30, who.host.getId()); }
 			}
 		}
+		// (a story has a first half and a second: neither's lost because somebody else was talking)
+		if (!heard && near != null && (p.kind.equals("recall") || p.kind.equals("trick")) && p.until - Life.now > 200) { p.step--; p.next = Life.now + 30; return; }
 		if (!heard) return;
 		String k = switch (p.kind) { case "gossip" -> "gp.gos"; case "tale" -> "gp.tale"; case "game" -> p.won ? "gp.gos" : "gm.play"; case "tea" -> Life.chance(0.5) ? "gp.gos" : "ac.tea"; case "eat" -> Life.chance(0.5) ? "gp.tale" : "ac.snack"; case "books" -> "ac.read"; case "dance" -> "jk.love"; default -> "ac.fit"; };
 		if (k.equals("gp.gos") && !p.kind.equals("game") && News.party(near, p.who, who, other)) return;

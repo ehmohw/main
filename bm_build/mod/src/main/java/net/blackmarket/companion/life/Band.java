@@ -73,7 +73,7 @@ final class Band {
 				if (w == null) continue;
 				if (!Care.holds(st, "jam", w.item, yaw, s.end - Life.now)) { RoomLife.hold(l, w.item, s.end - Life.now, "", false); Life.hold(st, yaw, s.end - Life.now); }
 			}
-			if (near != null && Chatter.quiet(near)) { Rooms.Live w = p.who.get(Rooms.rnd(p.who.size())); Words.say(near, w.host, Dangers.word(w.r.key, "bn.play"), Chatter.Kind.PACK, "happy", ""); }
+			if (near != null) { Rooms.Live w = p.who.get(Rooms.rnd(p.who.size())); RoomDays.owe(near, w.host, w.r.key, "bn.play", ""); }
 			return true;
 		}
 		if (Life.now < s.end) { for (Rooms.Live l : p.who) if (Life.STATES.get(l.host) instanceof Life.S st && !Care.on(st) && (Life.now / 20 + l.r.key.hashCode()) % 3 == 0) Life.gesture(l.host, "nod", 24, -1); return true; }
