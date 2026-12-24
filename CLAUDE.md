@@ -113,6 +113,11 @@ glowing host shows as a wolf, husk or rabbit outline around the model. `noglow.p
 effect and `Glowing:1b` off invisible entities (`bm:p44/invis`), and a sweep in loop/second puts out glows from outside.
 To outline a custom mob on purpose, glow its display entities (`on passengers`), never the host.
 
+## Ages: Emma is twenty-one, Celi is twenty-two (the owner, Dec 2026)
+
+Both are grown women, and so are the rest of the `GROWN` set (`life/Care.java`). Never write a line, a note or a doll's
+blurb that gives either of them a younger age, and don't have anyone call them a child.
+
 ## New followers: the owner's checklist
 
 Every follower ships with all of these, built alongside it (never "later"):
