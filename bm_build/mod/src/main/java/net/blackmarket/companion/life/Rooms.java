@@ -389,6 +389,7 @@ public final class Rooms {
 	/** (Touch) is it one of p's, at home? */
 	static boolean yours(ServerPlayer p, Entity f) { for (Live l : LIVE.values()) if (l.host == f) return l.r.owner.equals(p.getUUID().toString()); return false; }
 
+	static boolean lives(String owner, String key) { return data.rooms.values().stream().anyMatch(r -> r.owner.equals(owner) && r.key.equals(key)); }   // [feet]
 	/** (Match) how a resident is with whoever it lives with */
 	static Bonds.Memo memo(Entity f) { for (Live l : LIVE.values()) if (l.host == f) return Bonds.peek(UUID.fromString(l.r.owner), l.r.key); return null; }
 
@@ -1533,6 +1534,7 @@ public final class Rooms {
 		}
 		if (l.quit) return;                                                                      // (saying goodbye: Quiet.farewell)
 		if (RoomShoes.guest(lv, l, o, st, near, close)) return;   // [feet]
+		if (Life.now % 40 < 20) Footwear.noticed(l, o, near);   // [feet]
 		Life.S h = Life.STATES.get(o.host);
 		if (!l.answered && t > 380) {
 			l.answered = true;
@@ -1688,6 +1690,7 @@ public final class Rooms {
 		if (l.h != null) a.add(Hearts.btn(Component.literal(sign ? "Take down \"Do Not Disturb\"" : "Do Not Disturb").withColor(sign ? 0xFFE3B0 : 0xD0A8A8), sign ? "Visitors are welcome again." : "No other follower calls here, and " + i.name() + " doesn't go calling. You can come in whenever you like.", CODE + 8, 200));
 		if (l.h != null) a.add(Hearts.btn(Component.literal(l.h.handsOff ? "Buttons and levers: hands off" : "Buttons and levers: they may").withColor(l.h.handsOff ? 0xD0A8A8 : 0xB8E0A0), l.h.handsOff ? i.name() + " leaves the buttons and levers in here alone. Press to let them." : "Now and then " + i.name() + " presses a button or pulls a lever in here, out of curiosity. Press to stop that.", CODE + 9, 200));
 		if (home) a.add(Hearts.btn(Component.literal("Decorations").withColor(0xFFE08A), "Christmas, Halloween, Easter, or whatever the calendar says; and what's up and what isn't.", CODE + 10, 200));
+		if (r.key.equals("ava") && Footwear.casual(r.owner, l.host)) a.add(Hearts.btn(Component.literal("Day clothes: " + (Footwear.out(r.owner) ? "out with you, too" : "only at home")).withColor(0xF4E6CC), "The dress and cardigan Ava changes into at home. She can keep them on when she comes along, or be in her gown.", CODE + 21, 200));   // [feet]
 		a.add(Hearts.btn(Component.literal("Change their look").withColor(0xFF9AC8), i.name() + "'s wardrobe. What you choose is worn at home too.", CODE + 3, 200));
 		p.openDialog(Holder.direct(new net.minecraft.server.dialog.MultiActionDialog(common, a, Optional.of(new ActionButton(new CommonButtonData(Component.literal("Close"), 150), Optional.empty())), 1)));
 	}
@@ -1697,7 +1700,7 @@ public final class Rooms {
 
 	/** a button of the page: true if it was one */
 	public static boolean action(ServerPlayer p, int c) {
-		if (c < CODE || c > CODE + 20) return false;
+		if (c < CODE || c > CODE + 24) return false;
 		String id = PAGE.get(p.getUUID());
 		Room r = id == null ? null : data.rooms.get(id);
 		if (r == null || !r.owner.equals(p.getUUID().toString()) || !(p.level() instanceof ServerLevel lv)) return true;
@@ -1719,6 +1722,7 @@ public final class Rooms {
 				Life.S st = Life.STATES.get(l.host); if (st != null) { st.lookId = p.getId(); st.lookUntil = Life.now + 100; }
 			} }
 			case 8 -> { if (l != null) { Quiet.press(p, l); page(p, id, r); } }
+			case 21 -> { if (l != null && r.key.equals("ava")) { Footwear.out(r.owner, !Footwear.out(r.owner)); page(p, id, r); } }   // [feet]
 			case 9 -> { if (l != null && l.h != null) { l.h.handsOff = !l.h.handsOff; dirty = true; page(p, id, r); } }
 			case 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20 -> { if (l != null && l.h != null && l.scan != null) Holidays.press(p, lv, l, c - CODE - 10); }
 			case 4 -> { if (l != null && l.host != null) RoomDays.ask(p, l); }

@@ -21,6 +21,7 @@ public class ToesMixin {
 
 	@Inject(method = "get", at = @At("HEAD"), cancellable = true)
 	private void bm$toes(ItemStack it, ClientLevel level, ItemOwner owner, int seed, CallbackInfoReturnable<Float> cir) {
+		if (index == ShoePose.FLAP) { cir.setReturnValue(net.blackmarket.companion.life.Flops.at(seed)); return; }
 		if (index != ShoePose.TOES || level == null) return;
 		var d = it.get(DataComponents.CUSTOM_MODEL_DATA);
 		if (d == null || d.floats().size() <= ShoePose.TICKS || d.floats().get(ShoePose.TICKS) <= 0) return;

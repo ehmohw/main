@@ -27,7 +27,7 @@ import java.util.Map;
  * 3.7q: DECORATIONS OF YOUR OWN. The owner: "shift + left click lets you pick it up and keep it. the follower will place a new one down. this is how you can collect the items to decorate with yourself."
  * Each is a piece of paper that looks like the thing (worth nothing, and nothing new to the game). Right-click the ground with it (a string of lights: a wall) and it's there, for good: a display and a box to punch, both the game's own, kept with the world. Punch it, and it's back in your pocket.
  */
-final class Decor {
+public final class Decor {
 	private Decor() {}
 
 	static final String PUT = "bm.hput";
@@ -114,6 +114,8 @@ final class Decor {
 		Life.at(p, "playsound minecraft:entity.item.pickup neutral @s ~ ~ ~ 0.5 1.2");
 	}
 
+	public static com.mojang.brigadier.builder.LiteralArgumentBuilder<net.minecraft.commands.CommandSourceStack> command() {
+	}
 	static void init() {
 		net.blackmarket.companion.body.Present.watch(DOOR);
 		net.fabricmc.fabric.api.event.player.UseEntityCallback.EVENT.register((player, level, hand, e, hit) -> {

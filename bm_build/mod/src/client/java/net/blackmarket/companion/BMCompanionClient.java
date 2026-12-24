@@ -138,6 +138,7 @@ public class BMCompanionClient implements ClientModInitializer {
 		});
 		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
 			net.blackmarket.companion.menu.PartnerWheel.watch(mc);
+			if (!mc.isPaused()) net.blackmarket.companion.life.Flops.tick(mc);   // [feet]
 			if (!keysChecked && mc.options != null) {      // (3.3a: the wheel off vanilla's Quick Actions key, once)
 				keysChecked = true;
 				if (wheel.same(mc.options.keyQuickActions)) {

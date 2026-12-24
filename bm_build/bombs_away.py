@@ -10,7 +10,7 @@ It takes the whole of the [feet] update out of the mod: its files, every line ta
 import glob, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); REALLY = '--really' in sys.argv
 SRC = HERE + '/mod/src/main/'
-FILES = [SRC + 'java/net/blackmarket/companion/life/' + n + '.java' for n in ('Barefoot', 'RoomShoes', 'ShoePose', 'Towels')] + [SRC + 'resources/data/bmcompanion/shoes.txt', HERE + '/shoes_art.py', HERE + '/tools/bots/shoes_check.js', HERE + '/mod/src/client/java/net/blackmarket/companion/mixin/client/ToesMixin.java']
+FILES = [SRC + 'java/net/blackmarket/companion/life/' + n + '.java' for n in ('Barefoot', 'RoomShoes', 'ShoePose', 'Towels', 'Footwear')] + [SRC + 'resources/data/bmcompanion/shoes.txt', HERE + '/shoes_art.py', HERE + '/casual_art.py', SRC.replace('/main/', '/client/') + 'java/net/blackmarket/companion/life/Flops.java', HERE + '/tools/bots/shoes_check.js', HERE + '/mod/src/client/java/net/blackmarket/companion/mixin/client/ToesMixin.java']
 TAG = re.compile(r'\s*(?://|#)\s*\[feet\](?: was: (.*))?\s*$')
 
 def lines(p):
@@ -47,7 +47,7 @@ save(ROOT + '/CLAUDE.md', *notes(ROOT + '/CLAUDE.md'))
 rp = HERE + '/out_p2/BlackMarket_RP'
 if os.path.isdir(rp):
     A = rp + '/assets/bm/'; gone = []
-    for d, pat in ((A + 'items/', r'(unshod_|polish_|shoe_).*_leg[rl].*'), (A + 'models/', r'(unshod_|polish_|shoe_|foot_|toes[\d_]*_|nails[\d_]*_|gold_).*_leg[rl].*'), (A + 'textures/', r'(shoe_inside|toenail)\..*')):
+    for d, pat in ((A + 'items/', r'(unshod_|polish_|shoe_|sandal_|sandaloff_|flip_|flipoff_|slipper_|slipperoff_|sock_|long_|shoeonly_|stripe_|fuzzy_).*_leg[rl].*|casual[wprl]?_av_.*|(sock|stripe|fuzzy|long)down_legr.*'), (A + 'models/', r'(unshod_|polish_|shoe_|foot_|toes[\d_]*_|nails[\d_]*_|gold_|sfoot_|snails[01]_|sole\d+_|strap_|sandal_|sandaloff_|flipoff_|bleg_|long_|shoeonly_|sock_|stripe_|fuzzy_|slipper_|slipperoff_).*_leg[rl].*|casual[wprl]?_av_.*|(sock|stripe|fuzzy|long)down_legr.*'), (A + 'textures/', r'(shoe_inside|toenail|shoe_\w+_\d|casual_knit)\..*')):
         for b, _, fs in os.walk(d): gone += [os.path.join(b, f) for f in fs if re.fullmatch(pat, f)]
     print(f'{len(gone):4}  models and textures in the built pack')
     if REALLY:

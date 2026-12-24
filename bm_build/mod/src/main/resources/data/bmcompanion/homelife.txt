@@ -22,6 +22,7 @@ sg.look: I've named that one. And that one. I'm going to run out of names. | If 
 sg.pair: Pick one, {other}. That one's yours now. I'll look after it when you're asleep. | {other}? Do you think there's somebody up there with a roof, looking at US?
 ty.do: I'll get it later! I'm in the MIDDLE of something! | Those aren't crumbs! That's a trail! So I can find my way BACK!
 ty.say: Sorry, {other}! I was going to! I had it on a LIST! The list's under the crumbs! | It's not a mess, {other}, it's a PROJECT!
+sk.see: {other}! Your socks are LOOSE! Do you want me to CATCH them?! | Ooh, are we leaving socks out, {other}? I didn't know we were allowed! I've got SO many!
 hw.gift: cookie=some cookies I only ate two of
 hw.in: Welcome to your ROOM, {other}! I brought {gift}! Can I see the closet? Can I see EVERYTHING? | {other}! It's so NICE in here! I made you {gift}! Well, Mom helped!
 hw.ta: {other}, you didn't have to! But I'm so glad you DID! Sit anywhere! Sit EVERYWHERE! | My first present in my own room! {other}, you're in HISTORY!
@@ -49,6 +50,7 @@ sg.pair: You're all right, {other}. You know how to shut up and look at a thing.
 sg.two: You're in my light, Leo. ...I didn't say move. | It's cold up here. I'm not saying anything, Leo. I'm just saying it's cold.
 ty.do: It's not a mess. It's where I put things. | I'll get to it. When I feel like it.
 ty.say: Oh, relax, {other}. It's one plate. I've slept on worse. | Fine, {other}. FINE. I'll get it. After I sit down.
+sk.see: Nice socks, {other}. Do they live there? | I nearly died on those, {other}. Killed by a sock. Imagine the song.
 hw.gift: cod=a fish (gutted already, you're welcome)
 hw.in: So this is it, {other}? Not bad. Here, I brought {gift}. | {other}. I brought {gift}. It's what you bring. I looked it up.
 hw.ta: You brought me something, {other}? ...Huh. Thanks. Put it where I can see it. | Okay, {other}. That's decent of you. You can sit on the good end.
@@ -76,6 +78,7 @@ sg.pair: Good company, {other}. No need to talk. | Take my cloak, {other}. It's 
 sg.two: Warm enough? There's room under the cloak. | I like this post. Good company, Celi.
 ty.do: Swept. Squared away. | A clean floor saves boots.
 ty.say: {other}. Your crumbs. Your broom. | Let's keep it ship-shape, {other}.
+sk.see: Socks, {other}. On the floor. | {other}. Man down. Two, actually.
 hw.gift: torch=a good torch
 hw.in: Welcome, {other}. I brought {gift}. | Solid walls, {other}. Here. Take {gift}.
 hw.ta: Thanks, {other}. Come in. Sit. | You didn't have to, {other}. Thank you.
@@ -102,6 +105,7 @@ sg.look: See that one? Moved in with a cousin of mine! Terrible gambler! | I use
 sg.pair: {other}, my friend, make a wish! I'll make one too! I've made the same one for forty years, it's a SANDWICH! | Do you hear them, {other}? They hum! ...That might be my hip.
 ty.do: That's not a mess! That's an EXPERIMENT! Nobody BREATHE on it! | I'll clean it up by magic! ...Now there's TWO of them!
 ty.say: {other}, that crumb's got a NAME! His name's Gerald! | Clean it?! {other}, if I clean it, I'll never know where anything IS!
+sk.see: A pair of socks, {other}, and nobody in 'em! Did somebody get RAPTURED? | Don't move, {other}! Two of 'em! By the rug! ...Oh. They're yours.
 hw.gift: glass_bottle=a bottle of something (don't open it)
 hw.in: {other}! What a hovel! I LOVE it! Here, have {gift}! | A new lair, {other}! I've brought {gift}! It'll go lovely by a window! A CLOSED one!
 hw.ta: A GIFT! {other}, come in, come in! Mind the floor! It minds YOU! | {other}! You shouldn't have! No, REALLY, last time it bit me!
@@ -128,6 +132,7 @@ sg.look: All that dark, and it isn't afraid of anything. I find it restful. | Pe
 sg.pair: You can wish out loud, {other}. I heard it anyway. It's a good one. | I like a silence that has you in it, {other}. It isn't as deep, but it's warmer.
 ty.do: Dust is only what's left when everyone stops looking. I look. | It's not the dirt I'm after. There was an old quarrel in that corner.
 ty.say: You were ashamed of it for a moment, {other}, and then you hid it with your foot. The left one. | You left this, {other}. I don't mind. But you do, a little, now.
+sk.see: You heard me at the door, {other}, and you thought of the socks. And you decided I was worth neither. | They're still warm, {other}. How trusting.
 hw.gift: candle=a candle that's never been blown out in anger
 hw.in: What a fresh little room, {other}. Nothing's been regretted in it yet. I've brought {gift}. | {other}. I've been in every corner already, and there's nothing there. You'll sleep well. Here, {gift}.
 hw.ta: You were nervous all the way here, {other}, and you came anyway. That's the real gift. I'll keep the other one, too. | For me? {other}, how reckless. Come in. Nothing will get you. I've spoken to it.
@@ -154,6 +159,7 @@ sg.look: Nobody ever managed to tax those. I looked into it. | I planted by that
 sg.pair: I was going to have my face put up there, {other}. There were drawings. Laugh, go on. | Sit, {other}. It's the one roof that covers everybody.
 ty.do: You sweep toward the door. Any fool who's been poor could tell you that. | A clean floor. No servants. Imagine.
 ty.say: Bread, {other}? On the FLOOR? There were years I'd have fought a man for that. | I'm not cross, {other}. Here's the broom. It's a good teacher.
+sk.see: I've stepped over worse in better houses, {other}. | You left in a hurry, {other}. Or your socks did.
 hw.gift: bread=a loaf, still warm
 hw.in: Bread for a new house, {other}, so it never goes without. Here's {gift}. | It's a good room, {other}. You could winter in it. I brought {gift}.
 hw.ta: You carried that all the way here, {other}? Sit down. Sit. I'll cut you a slice of something. | They used to bring me tribute, {other}. This is the first one I've wanted.
@@ -180,6 +186,7 @@ sg.look: I was told, as a child, that each of them was watching me. I waved for 
 sg.pair: They are very far away, {other}, and you are here. I should once have preferred it the other way about. | That one is mine, {other}. ...You may have the one beside it. There. We are neighbors.
 ty.do: I am SWEEPING. With my own CLAWS. I expect that there will be a statue. | The floor must shine! How else shall I see myself in it?
 ty.say: {other}! There is a CRUMB! In MY sight! It has a FRIEND! | I forgive you, {other}. I forgive you LOUDLY, so that you will remember it.
+sk.see: {other}! Your FOOTWEAR has FALLEN! Shall I hold a funeral?! | I come as a GUEST, {other}, and I am greeted by SOCKS! ...They are quite nice socks.
 hw.gift: gold_nugget=a portrait of me (small, in gold)
 hw.in: A charming cupboard, {other}! Oh, this is all of it? CHARMING! I bring {gift}! | I have come to bless your chamber, {other}! It lacks only one thing! Behold: {gift}!
 hw.ta: An offering! {other}, rise! You were not kneeling? Then sit! I shall fetch the good cushion! | You brought me a gift, {other}, and you want nothing for it. I have checked twice. How extraordinary.
@@ -206,6 +213,7 @@ sg.look: Whoever's runnin' that place, their overhead is OUTTA THIS WORLD. | I t
 sg.pair: Ya know, {other}, back when I was doin' crooked deals, I never looked up. Too busy lookin' behind me. | Take your pick, {other}! They're all half off! ...I'm kiddin'. They're ours. All of 'em.
 ty.do: It's not junk! It's INVENTORY! | I'll sweep it up! Right after I appraise it!
 ty.say: Whaddaya mean, trash, {other}? That's VINTAGE! | Okay, okay, {other}! I'll move the merchandise! Sheesh!
+sk.see: Hey, {other}, ya givin' those socks away? I know a guy with cold feet! | Whoa, floor socks! {other}, that's a limited display! I'd charge admission!
 hw.gift: gold_nugget=a lucky nugget (it's real, I bit it)
 hw.in: {other}! Nice place! What are they stickin' ya for in rent? Here, I got ya {gift}! | Mazel tov on the room, {other}! {gift}, no strings! I cut 'em off myself!
 hw.ta: {other}! Ya brought me somethin'! Come in, siddown, you're family now! That's the RATE! | A gift! {other}! I'm puttin' it in the window! NOT with a price on! In the WINDOW!
@@ -232,6 +240,7 @@ sg.look: Same ones I steered by. They never told on me, either. | That's the Wid
 sg.pair: I looked up at these through forty fathom, {other}. They're better wi' somebody. An' dry. | Lie back, {other}. Feel her roll? No? That's just me, then.
 ty.do: That's not a mess! That's BALLAST! | I'll swab it at the next watch! What d'ye mean, there's no next watch?
 ty.say: Ye've an eye like a bosun, {other}! He'd no other eye either! | Aye, aye, {other}! I'll see to it! Once me hands thaw!
+sk.see: Ye've two wee eels on yer deck, {other}! ...Ah. Hosiery. | Somebody's walked right out o' their socks, {other}! That'll be the wind!
 hw.gift: salmon=a frozen salmon (it's always frozen, I'm the one holdin' it)
 hw.in: Fair winds to yer new berth, {other}! I've brought {gift}! | Permission to come aboard, {other}? She's a tight wee ship! Here's {gift}, for the galley!
 hw.ta: {other}! Ye brought cargo! Come below, come below! Mind the ice! That's me! | A gift for me cabin! {other}, ye'll be first in the lifeboat!
@@ -258,6 +267,7 @@ sg.look: They are the only ones who remember me as a young man. | Some of those 
 sg.pair: When you have gone in, {other}, I shall stay a little, and tell them about you. | It is kind of you to sit up with an old shade, {other}. The view is better with a heartbeat beside it.
 ty.do: Dust and I are old colleagues. It is time that one of us moved on. | I do not leave footprints. I tidy away everybody else's.
 ty.say: {other}. I was buried with fewer things than are on this floor. | It is only a crumb, {other}. But it has unfinished business.
+sk.see: {other}. Something has been shed here. I know the feeling. | The socks lie as they fell, {other}. I will not disturb them.
 hw.gift: soul_lantern=a lantern that never goes out
 hw.in: May you be long in it, {other}, and never have to haunt it. I bring {gift}. | A new room, {other}. No one has died here. I checked. Please, take {gift}.
 hw.ta: You have brought something to a dead man's door, {other}, and it is not flowers. Come in. | {other}, how kind. I shall put it where the moon can see it.
@@ -284,6 +294,7 @@ sg.look: Do you know, I thought those were bubbles? They're taking simply ages. 
 sg.pair: It's just the same as home, {other}. Dark, and very big, and one's awfully glad of company. | I've catalogued forty, {other}! Would you be a dear, and hold the pencil?
 ty.do: One keeps a clean bowl, and the rest follows! | A place for everything, and everything in its LITTLE LABELED JAR!
 ty.say: {other}, old thing, there appears to be a SANDWICH on the carpet. Or some of one. | I don't like to make a fuss, {other}! But one of us can't pick things up, and it's ME!
+sk.see: I say, {other}! I do believe your socks have made a break for it! | I shan't mention the socks, {other}. Oh, BOTHER. I've mentioned them.
 hw.gift: nautilus_shell=a shell (first edition)
 hw.in: What a handsome habitat, {other}! I've brought {gift}! | Congratulations, {other}! Oh, what lovely dry walls! Do have {gift}!
 hw.ta: {other}! For my collection! Come in, come in! Don't tap on the glass! | How terribly thoughtful, {other}! Shall we have tea? I'll have mine as I am!
@@ -310,6 +321,7 @@ sg.look: Now THAT's a seam! Ye'd need some ladder, though! | Look at that! Diamo
 sg.pair: Down the pit, {other}, ye'd look up the shaft, an' ye'd get ONE. One star. This is just greedy. | Budge in, {other}. I've a flask, an' half a pie. That's the stars sorted.
 ty.do: That's no' dirt! That's TOPSOIL! | I'll shift it wi' a shovel! It'll be fine! It's no' as if it's load-bearin'!
 ty.say: It's only a wee bit o' gravel, {other}! It's good for the DRAINAGE! | Ach, awa' wi' ye, {other}! Ye should see me OTHER room!
+sk.see: Ach, {other}, yer socks have come up! Did ye plant them that deep? | I'd no' leave those there, {other}. They'll take ROOT.
 hw.gift: brick=a good brick
 hw.in: Right, {other}! Let's see these walls! ...Aye. Aye, they'll do! Here's {gift}! | A new hoose, {other}! I've brought {gift}! For luck! An' for holdin' the door!
 hw.ta: {other}! Ye great soft lump! Come in, mind the step! I built that step! | That's kind o' ye, {other}! I'll put up a SHELF for it! I'll put up TWO!
@@ -336,6 +348,7 @@ sg.look: Somebody's dusted. | They look scattered, but I don't think they are. I
 sg.pair: I've brought a blanket, {other}, and a second blanket for the first one to sit on. | I don't always know what I'm for, {other}. But I don't seem to mind, up here.
 ty.do: Hush. This is my favorite part of the day. | There's always one more crumb. It's what keeps me going.
 ty.say: Please don't get up, {other}. I'm happy to. I'm only sighing because I enjoy it. | {other}? This was under the rug. ...It had been there long enough to have a FAMILY.
+sk.see: I couldn't help noticing the socks, {other}. I've been trying not to notice them for some time. | {other}, would you like those folded? I ask only because I'm going to.
 hw.gift: feather=a feather duster (my second best)
 hw.in: What a lovely room, {other}. I've brought {gift}. I'm not implying anything. | I hope you'll be very happy here, {other}. Here's {gift}. Might I just do that one shelf? No? Of course.
 hw.ta: For my room? My OWN room? {other}, I shall need to sit down. I never sit down. | Oh, do come in, {other}! I've been hoping for a guest! I've a plate for it, and everything!
@@ -362,6 +375,7 @@ sg.look: They're all on FIRE, you know. Every one. And everybody thinks they're 
 sg.pair: You don't need a blanket, {other}. You've got ME. Scoot in. Not THAT close. Okay, that close. | I used to make friends up out of the stars, {other}. I don't have to, now. I still say hi, though.
 ty.do: It's just ash! Ash is, like, CLEAN dirt! | Oops! I'll get it! ...Okay, now there's a scorch mark. I'll put a rug on it!
 ty.say: I could just burn it, {other}! ...No? That's always no. Okay. | Sorry, {other}! Sorry! I leave a trail! I'm basically a comet!
+sk.see: Uh, {other}? Your socks are kind of near me. I'd move those. Cloth and I have a history. | Ha! You drop them right where you're standing too, {other}? I thought it was just me!
 hw.gift: magma_cream=a hand warmer (it's a bit much)
 hw.in: You've got a ROOM, {other}! I brought you {gift}! Where's it okay for me to stand?! | Happy new house, {other}! {gift}! I made it! Out of ME, sort of!
 hw.ta: You came to see my ROOM?! {other}, sit! That one's not flammable! That one isn't, either! | Oh my gosh, a present! For my own actual ROOM! {other}, you're the BEST!
@@ -388,6 +402,7 @@ sg.look: Somebody has spilled the SUGAR! | That one is my grandmother. She is wa
 sg.pair: {other}! I brought CHEESE! One does not look at the sky without CHEESE! | In the kitchen, {other}, there is no window. I did not know that they were so MANY.
 ty.do: A dirty floor makes a dirty SAUCE! | Out! OUT, little crumb! This is no place for you!
 ty.say: WHO dropped a crust?! {other}! I FED you that! With LOVE! | {other}! This is a FLOOR! It is not a PLATE! I have MANY plates!
+sk.see: {other}! Socks! In the same room as FOOD! My heart! My HEART! | I looked down, {other}, and I thought: ah, dumplings! And then I was SAD!
 hw.gift: pumpkin_pie=a pie (my grandmother's)
 hw.in: Where is the KITCHEN, {other}?! There is no kitchen?! Take {gift}! QUICKLY! | {other}! A new home must smell of BUTTER! I bring {gift}!
 hw.ta: {other}! You come with a GIFT! Then you leave with a SOUP! That is the LAW! | COME IN! SIT! Why are you not EATING?! ...Oh! For ME?!
@@ -414,6 +429,7 @@ sg.look: I was up there once, looking down. I had no idea what I was looking at.
 sg.pair: From there, {other}, you cannot see any of you. I think that is what was wrong with us. | You asked if I miss it, {other}. You did not ask. I hoped that you would. No. I do not.
 ty.do: One tile at a time. No casualties. | I commanded a fleet. Now I command a broom. The broom listens.
 ty.say: {other}. I have found debris. I have mapped it. All of the trails lead to you. | This is not a reprimand, {other}. I do not do those now. It is a very meaningful look.
+sk.see: {other}. Two textile objects, unattended. I have classified them as harmless. Provisionally. | I left nothing on a floor for nine hundred years, {other}. I find I envy the socks.
 hw.gift: dandelion=a dandelion (I grew it)
 hw.in: {other}. You have been assigned quarters. No. You CHOSE them. That is better. I bring {gift}. | I am told that one brings something, {other}. I bring {gift}. It is alive. Please do not salute it.
 hw.ta: You came to my quarters unarmed, {other}, with a present. Come in. I am having an emotion. | Thank you, {other}. I have never had a shelf that needed something on it.
@@ -440,6 +456,7 @@ sg.look: Whole lotta sheet music up there. Nobody's played it all the way throug
 sg.pair: Just you, me, and the late show, {other}. | Hum somethin', {other}. I'll take the low part. We'll see who's up there.
 ty.do: That's not clutter, neighbor. That's a record collection that's lyin' down. | I'll pick it up on the next chorus.
 ty.say: You're a little sharp, {other}. I'm a little flat. That's harmony. | My bad, {other}! I'll take it from the top! With a dustpan!
+sk.see: Left sock, right sock. Off beat, {other}, but I like where it landed. | You dropped the bass, {other}. And also your socks.
 hw.gift: music_disc_cat=a record for the first night
 hw.in: Every new place needs a first song, {other}. Here's {gift}. | Hey there, {other}! Great acoustics! I brought {gift}. Go on, clap once. Hear that?
 hw.ta: {other}! Come on in, neighbor! That's what the word's FOR! | Now that's music to my ears, {other}. Pull up a crate.
@@ -466,6 +483,7 @@ sg.look: When I was queen, I'd sneak out to the kitchen roof for this. Cook knew
 sg.pair: Lean on me, {other}, honey. That's what the shoulder's for. | You don't have to have a wish ready, {other}. You can just look.
 ty.do: I like a broom. You can see where you've been. | Fifteen years, somebody else swept. I'd watch, and think, "I bet that's nice."
 ty.say: {other}, honey? I love you. Get a plate. | I'm not mad, {other}. I'm just going to stand here, sweeping, and hum. Loudly.
+sk.see: {other}, honey, your socks are lying there looking lonely. | I raised a daughter, {other}. I can find a sock on a floor with my eyes shut.
 hw.gift: pink_tulip=a tulip from my windowsill
 hw.in: Oh, {other}, it's just darling. Here, {gift}. Put it where you'll see it first thing. | Your own front door, {other}! I'm so proud of you. I brought {gift}, and I'm going to try not to rearrange anything.
 hw.ta: {other}, honey, you brought me something! Come in, sit, take off your boots, stay for supper. | That's going right where the portrait used to go, {other}. I never did like the portrait.
@@ -492,6 +510,7 @@ sg.look: I had a big dumb crown with those on it. It gave me a headache. This do
 sg.pair: You ever just want to yell at 'em, {other}? HEY! ...See? Feels great. You go. | I'd come up here with my sister, {other}, when we were kids. We'd spit off the edge. Don't tell her I told you.
 ty.do: I'll get it, I'll get it! After the dip! | That's not a mess! It's a royal COLLECTION!
 ty.say: Hey, {other}, I ran a whole COUNTRY! It was ALSO messy! | You're right, {other}. You're right! Gimme the broom! ...Which end's the floor end?
+sk.see: Two socks adrift off the starboard rug, {other}! No survivors! | I love it, {other}! A room where a sock can just BE a sock!
 hw.gift: bowl=my famous dip (keep the bowl)
 hw.in: {other}! Look at this joint! I christen it with {gift}! | Congrats, {other}, hon! I brought {gift}! Don't ask what's in it! It's a state secret!
 hw.ta: {other}! Get in here! You're my first official visitor! There's no form! I ATE the form! | For me? {other}, that's going on the mantel! I'll get a MANTEL!
@@ -518,6 +537,7 @@ sg.look: I had these. In the cave. There was a hole. I had four. | So many. Don'
 sg.pair: Lean on me, {other}. I'm the wall. | I used to look by myself, {other}. It was the same stars. It's not the same.
 ty.do: I shed. It's what I do. | Leaves. They come in with me. They like me.
 ty.say: Sorry, {other}. Big feet. | I'll eat it, {other}. Then it's gone.
+sk.see: Socks, {other}. Not mine. Mine are bigger. | Your feet fell off, {other}. ...Oh. Just socks.
 hw.gift: sweet_berries=some berries (I didn't eat them)
 hw.in: Nice cave, {other}. I brought {gift}. | {other}. Your own place. Good roof. Here. {gift}.
 hw.ta: You came all the way, {other}. For me. Sit in the fur. | Hrn. A present. {other}, stay a while. There's room. I'll move.
@@ -544,6 +564,7 @@ sg.look: (somebody threw ALL of the balls) | (he howls at one, very softly. He t
 sg.pair: (he's put his chin on {other}'s foot. There. Now nobody has to go anywhere.) | (he looks at {other}. He looks at the sky. He looks at {other}. Yeah. {other}'s better.)
 ty.do: (he's shaken himself. It's on the ceiling.) | (he's buried it. In the rug. Nobody'll ever know.)
 ty.say: (his ears go flat. He looks at {other}. He looks at the crumbs. He eats the crumbs. FIXED!) | (it wasn't him. {other} can't prove it. It's on his nose.)
+sk.see: (SOCK. On the FLOOR. He looks at {other}. He looks at the sock. He is being SO good right now.) | (he sniffs one. He sniffs the other one. Yep. Those are {other}'s.)
 hw.gift: bone=his second-best bone
 hw.in: (he runs round {other}'s whole room, sniffs every single corner, and puts down {gift}) | (NEW ROOM! NEW SMELLS! He's brought {other} {gift}! He'd like it back later!)
 hw.ta: ({other}'s at his DOOR! With a THING! He's jumped so high that he's in the light!) | (he's put it in his bed. {other} can come in his bed, too. That's how good it is.)
@@ -570,6 +591,7 @@ sg.look: (he opens his mouth, in case one falls) | (little lights, all down in t
 sg.pair: (he's curled right round {other}, like a harbor) | (he sings to them. He looks at {other}. One of them might've sung back.)
 ty.do: (a fish head. He was saving it. Under YOUR chair.) | (drip. Drip. He's left a puddle in the shape of him.)
 ty.say: (he's picked it all up in his mouth, and he's put it down again next to {other}. There. All in one place.) | (he makes himself very small. He's nine feet long. {other} can still see him.)
+sk.see: (he lies down with his chin on {other}'s socks. He's guarding them now.) | (he noses one sock over to the other one, so it won't be lonely, and looks at {other}.)
 hw.gift: cod=a fish with a ribbon on
 hw.in: (he can't get all of himself into {other}'s room. The front half's brought {gift}.) | (he lays down {gift}, and he looks round at {other}'s walls, and he sighs, happily, and a picture falls off)
 hw.ta: (for HIM?! He's so careful! He's taken it from {other} with just his LIPS!) | (he's made room for {other} on the floor. He's most of the floor.)
@@ -596,6 +618,7 @@ sg.look: "There were too many to describe, so he described one. It was small. It
 sg.pair: "He and {other} said nothing for a whole page. It was the best page in the book." | "'What do you suppose it's about?' {other} didn't ask. 'Us, I think,' he didn't answer."
 ty.do: "He swept. It was a montage." | "Every loose end, he thought, was somebody's crumb."
 ty.say: "'The evidence, {other},' he said, 'is on the carpet. And on your chin.'" | "It was {other} who'd done it. In the parlor. With the muffin."
+sk.see: "'You've left a clue, {other},' he said. 'Two of them. Both woolen.'" | "The socks said nothing. {other} said even less."
 hw.gift: book=a guest book (I've signed it)
 hw.in: "Chapter one,' he announced, and gave {other} {gift}. 'You'll want to write this down.'" | "It was a room with character. It was {other}'s. The narrator came in with {gift}, and stayed for the plot."
 hw.ta: "'A visitor!' he cried. Until then, the scene had been mostly furniture. 'Come in, {other}!'" | "{other} had brought a gift. It would turn out to be important later."
@@ -622,6 +645,7 @@ sg.look: I'm going to touch one! ...I need a BOX to stand on! | Twinkle, twinkle
 sg.pair: {other}, if I fell UP, would you hold my string? | I'm not scared of the dark, {other}! I'm holding your hand because YOU might be!
 ty.do: I didn't do it! It was like that when I DID it! | I'm building a NEST! No touching!
 ty.say: I DID clean it, {other}! I put it in a CIRCLE! | It's not trash, {other}! It's my FRIENDS!
+sk.see: {other}, your socks are taking a NAP! Shhh! | Can I wear them on my HANDS, {other}? Please? I'd be a PUPPET!
 hw.gift: paper=a drawing of your house (it's got legs)
 hw.in: You've got a DOOR, {other}! I came IN it! I brought {gift}! | HI, {other}! Is this where you KEEP yourself?! I made you {gift}!
 hw.ta: You came to play at MY house! {other}! You have to see my FLOOR! | A PRESENT! It isn't even my BIRTHDAY! Is it?! {other}, IS IT?!
@@ -648,6 +672,7 @@ sg.look: (he's looking at something up there. It isn't a star. He won't say what
 sg.pair: (he's on {other}'s lap. {other} can't get up now. It's a legal matter.) | (he's sat with his back to {other}. It's touching, though. The back.)
 ty.do: (there was a cup on the edge. He's fixed that.) | (hair. On everything black. He was very thorough.)
 ty.say: (he looks {other} in the eye, and pushes off another one) | (he starts to wash. {other}'s still talking? He'll be washing for a while.)
+sk.see: (he sits down on {other}'s socks. All of him. They're his now.) | (he looks at the socks, and he looks at {other}, and he looks away. Embarrassing.)
 hw.gift: string=a string (he's finished with it)
 hw.in: (he walks into {other}'s room, sits on the best chair, and puts down {gift}. It's his chair now.) | (Henry inspects {other}'s room. It passes. Barely. He leaves {gift}.)
 hw.ta: (he smells {other}'s present, and then {other}, and then he falls over sideways. {other} may stay.) | (he's turned round three times, and he's sat down on what {other} brought. High praise.)
@@ -674,6 +699,7 @@ sg.look: (wiggle, wiggle, POUNCE. She missed. They're further than they look.) |
 sg.pair: (she's fallen asleep on {other}. The bell only rings when {other} breathes.) | (she looks where {other}'s looking. Then she looks at {other}'s hand. The hand's more fun.)
 ty.do: (the feathers were INSIDE the pillow. Now they're outside. She freed them.) | (she's unrolled it. All of it. It goes down the stairs.)
 ty.say: (she lies down on top of the mess, and looks up at {other}, very sweet) | (jingle? What mess, {other}? Jingle.)
+sk.see: (she's got one paw down {other}'s sock. She's not sure how to get it out. She's fine.) | (jingle! She pounces on a sock. Good news, {other}: it's dead.)
 hw.gift: feather=a feather (THE feather)
 hw.in: (jingle! She's under {other}'s bed already! She's brought {gift}! She'll come out for it in a minute!) | (she's tried all of {other}'s shelves, and she fits on every one! Here's {gift}!)
 hw.ta: (she's got a VISITOR! She shows {other} her box! She shows {other} her OTHER box!) | (she's so proud. She's walking round {other} and round {other}, and round {other}. Jingle.)
@@ -700,6 +726,7 @@ sg.look: All my cousins! We only ever wave. It's such a long way. | From out the
 sg.pair: That's the shy one, {other}. And that one snores. | I'm always asleep for this part, {other}. Thank you for waking me.
 ty.do: You can't hide dust from me. I come in sideways, at five o'clock. | There! Now it shines! Now I shine! It's a whole thing!
 ty.say: I can see that, {other}. I can see it from ninety-three million miles. | Shall we do it together, {other}? I'll light. You sweep.
+sk.see: There are two small shadows on your floor, {other}. They're shaped like feet. | You were in a hurry to be comfortable, {other}. I think that's lovely.
 hw.gift: sunflower=a sunflower (it's looking at me)
 hw.in: Which way does it face, {other}? EAST? Oh, you'll see me FIRST! I brought {gift}! | A happy new home, {other}! I'll look in every morning! Here's {gift}!
 hw.ta: Oh, {other}, how bright of you! Come in, come in, there's no need for a lamp! | I'll put it on the sill, {other}, and I'll shine right on it. Every day. I promise.
@@ -726,6 +753,7 @@ sg.look: I PUT OUT SO MANY. THESE ONES STAYED. I SAY SORRY TO THEM, EVERY NIGHT.
 sg.pair: SIT IN MY HAND, {other}. YOU WILL SEE BETTER. | I WAS UP THERE, {other}, AND IT WAS COLD, AND THERE WAS NOBODY. THERE IS YOU HERE.
 ty.do: I AM SWEEPING. THE BROOM IS VERY SMALL. I AM BEING VERY BRAVE FOR IT. | BEGONE, CRUMB. ...IT WENT. I HAVE STILL GOT IT.
 ty.say: {other}. I SAT ON YOUR MUFFIN. WE HAVE BOTH LOST SOMETHING. | I DO NOT MIND THE MESS, {other}. BUT IT STICKS TO ME, AND THEN I AM THE MESS.
+sk.see: {other}. I HAVE STEPPED ON A SOCK. IT IS PART OF ME NOW. | YOUR SOCKS ARE EMPTY, {other}. DO YOU NEED HELP FINDING THE REST OF YOU?
 hw.gift: poppy=a flower (I did not crush it)
 hw.in: IT IS A VERY GOOD HOUSE, {other}. I AM OUTSIDE OF MOST OF IT. HERE IS {gift}. | I CAME IN SIDEWAYS, {other}. I BRING {gift}. MAY NOTHING EVER DEVOUR THIS HOUSE. I PROMISE.
 hw.ta: YOU CAME TO MY DOOR ON PURPOSE, {other}. PEOPLE USED TO PUT UP WALLS. | A GIFT FOR MY ROOM. I HAVE A ROOM. {other}, LOOK, I HAVE A ROOM.
@@ -752,6 +780,7 @@ sg.look: "S0 M4NY P1X3LS. N0B0DY TURN3D 4NY 0F TH3M 0FF." | "0N3 0F TH0S3 1S 4 D
 sg.pair: "TW0 PL4Y3RS, {other}. C0UCH C0-0P. SKY 3D1T10N." | "S4V3 H3R3, {other}. 1N C4S3 W3 W4NT T0 C0M3 B4CK."
 ty.do: "TH4T'S N0T 4 M3SS. TH4T'S MY D3SKT0P." | "1'LL PUT 1T 1N TH3 R3CYCL3 B1N. TH3R3'S N0 R3CYCL3 B1N. 1'LL PUT 1T B3H1ND TH3 CH41R."
 ty.say: "R3QU3ST D3N13D, {other}. R34S0N: 1T'S C0MFY." | "S0RRY, {other}! 1 DR0PP3D S0M3 FR4M3S! 4ND 4 S4NDW1CH!"
+sk.see: {other}, TW0 1T3MS H4V3 F4LL3N 0UT 0F Y0UR 1NV3NT0RY. P1CK UP? Y SL4SH N. | S0CK N0T F0UND. 0H W41T, {other}. S0CK F0UND. S0CK F0UND TW1C3.
 hw.gift: redstone_torch=a night light (it blinks sometimes)
 hw.in: "N3W M4P, {other}! 1 BR0UGHT {gift}! 1 H4V3N'T F0UND 4NY H0L3S 1N TH3 FL00R Y3T!" | "W3LC0M3 T0 Y0UR SP4WN P01NT, {other}! H3R3'S {gift}!"
 hw.ta: "4 GU3ST! {other}, Y0U H4V3 FULL P3RM1SS10NS! S1T 0N 4NYTH1NG!" | "L00T! FR0M {other}! 1'M N0T S3LL1NG 1T! 1T'S 4 K33PS4K3! 1T'S G0T 4 PURPL3 N4M3!"
@@ -778,6 +807,7 @@ sg.look: (HONK, very quietly, for her. ...Something up there twinkled. She's tol
 sg.pair: (she's tucked {other} under one wing. It's hot in there. It smells of bread.) | (she points one out to {other} with her foot. That's Gary.)
 ty.do: (feathers. They're GOLD feathers. That isn't mess, that's TREASURE.) | (she's had a bath in the flour. It's an artistic choice.)
 ty.say: (she stares at {other}, and slowly, slowly, knocks over the dustpan) | (HONK! {other} missed a bit! She's standing on it!)
+sk.see: (HONK. She picks up one of {other}'s socks, and walks around with it like it's a trophy.) | (she's sitting on the socks. She's trying to hatch them. {other} should give her some space.)
 hw.gift: egg=an egg (don't ask)
 hw.in: (she walks in as if it's hers, and gives {other} {gift}, and gets in the bath) | (HONK! {other}'s got a ROOM! She's bitten the doorframe, for luck! Here's {gift}!)
 hw.ta: (she's shown {other} the pond. It's a bowl. She's very proud of the pond.) | (HONK! A visitor! Bearing GIFTS! She lies down on {other}'s feet, so {other} can't leave!)
@@ -804,6 +834,7 @@ sg.look: (it's joined up all the dots. It's a duck.) :) | (it touches the sky wi
 sg.pair: (it's drawn {other} and itself, very small, on a very big roof) <3 | (it points: that one's {other}, and that one's it, and it draws a line between them) ^_^
 ty.do: ^_^; (it's splashed. It's splashed EVERYWHERE. It's kind of pretty?) | (there's a footprint. It hasn't got feet. It was so inspired that it painted one.) :D
 ty.say: ;_; (it tries to wipe it up for {other}, and now it's a rainbow) | (it's drawn a little broom, for {other}. That's helping!) :D
+sk.see: o_o (it's drawn an arrow pointing at the socks, for {other}. And another one. And a bigger one.) | (it's drawn little faces on the air above {other}'s socks. They look sleepy.) ^_^
 hw.gift: pink_dye=a small pot of pink
 hw.in: (it's painted a window on {other}'s wall! With a view! And here's {gift}!) \o/ | :D (hi, {other}! It gives {other} {gift}, and draws a smile on the door)
 hw.ta: *o* (a present! From {other}! It's framed it! It's framed {other}, too!) | (it's painted {other}'s name on the best chair) <3
@@ -830,6 +861,7 @@ sg.look: Knots, dear. Every one's a knot, and somebody tied it. | I did a blanke
 sg.pair: There's a thread from you to that one, {other}, dear. No, don't look for it. It's shy. | Sit close, {other}. When you're as old as I am, you'll want to have sat close.
 ty.do: You'd be surprised what gets swept up, dear. I've found three wishes and a button. | A tidy floor, and a tangled basket. That's how I like it.
 ty.say: {other}, dear, you've left a trail. I could follow it to your cradle. | Never mind, {other}. I've been picking up after people since there were people.
+sk.see: {other}, dear, those two belong together. Don't leave them so far apart. | I see you've let go of something, {other}. It's only socks, but it's a start.
 hw.gift: white_wool=a blanket (there's a stitch for each of us)
 hw.in: A blessing on your threshold, {other}, dear. I've brought {gift}. | I've tied a red thread round your doorknob, {other}. Leave it be. And here's {gift}.
 hw.ta: Come in, {other}, dear. I had the kettle on. I had two cups out. I always know. | You've brought me something, {other}! Now there's a thread from my door to yours. It won't come undone.

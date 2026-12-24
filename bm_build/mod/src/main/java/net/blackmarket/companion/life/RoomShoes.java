@@ -26,21 +26,22 @@ final class RoomShoes {
 	private RoomShoes() {}
 
 	// ------------------------------------------------------------------------------------------------ kept with the world
-	private static final class Data { Map<String, Integer> polish = new HashMap<>(); Set<String> gold = new HashSet<>(); Map<String, Nails> nails = new HashMap<>(); Map<String, Integer> second = new HashMap<>(); Map<String, Used> used = new HashMap<>(); boolean off; }
+	static final class Data { Set<String> open = new HashSet<>(), up = new HashSet<>(), inside = new HashSet<>(); Map<String, String> worn = new HashMap<>(); Map<String, Integer> polish = new HashMap<>(); Set<String> gold = new HashSet<>(); Map<String, Nails> nails = new HashMap<>(); Map<String, Integer> second = new HashMap<>(); Map<String, Used> used = new HashMap<>(); boolean off; }
 	/** how many days it's gone about barefoot at home, and the last of them; and whether it's been and got its own gold */
 	private static final class Used { int days; long last = -1; boolean own; }
 	/** cut: when they were last cut, by the world's time; held: how long they are while there are shears in its room, where they grow no longer (-1: there aren't any); said: the length it's had something to say about */
 	private static final class Nails { long cut; int held = -1, said; }
-	private static Data data = new Data();
+	/** (open: whose rack's had its leather; up: whose rack is up; worn: the pair it's in; inside: whose Ava keeps her day clothes for the house. All Footwear's) */
+	static Data data = new Data();
 	private static Path file;
 	private static MinecraftServer server;
-	private static boolean dirty;
+	static boolean dirty;
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
 	static void load(MinecraftServer s) {
 		file = s.getWorldPath(LevelResource.ROOT).resolve("data").resolve("bmcompanion_feet.json");
 		data = new Data(); dirty = false; AT.clear(); server = s;
-		try { if (Files.exists(file)) { Data d = GSON.fromJson(Files.readString(file), Data.class); if (d != null && d.polish != null && d.gold != null && d.nails != null) data = d; if (data.second == null) data.second = new HashMap<>(); if (data.used == null) data.used = new HashMap<>(); } }
+		try { if (Files.exists(file)) { Data d = GSON.fromJson(Files.readString(file), Data.class); if (d != null && d.polish != null && d.gold != null && d.nails != null) data = d; if (data.second == null) data.second = new HashMap<>(); if (data.used == null) data.used = new HashMap<>(); if (data.open == null || data.up == null || data.inside == null || data.worn == null) { data.open = new HashSet<>(); data.up = new HashSet<>(); data.inside = new HashSet<>(); data.worn = new HashMap<>(); } } }
 		catch (Exception e) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: followers' nails didn't load: {}", e.toString()); }
 	}
 	static void save() {
@@ -66,7 +67,7 @@ final class RoomShoes {
 	 */
 	static final int BOLD = 4, OWN = 7;
 	static boolean bold(String owner, String key) { Used u = data.used.get(owner + "|" + key); return u != null && u.days >= BOLD && !Barefoot.words(key, "sh.bold").isEmpty(); }
-	private static void used(ServerLevel lv, Rooms.Live l) {
+	static void used(ServerLevel lv, Rooms.Live l) {
 		if (Barefoot.words(l.r.key, "sh.bold").isEmpty()) return;
 		Used u = data.used.computeIfAbsent(l.r.owner + "|" + l.r.key, k -> new Used()); long d = lv.getServer().overworld().getDefaultClockTime() / 24000L;
 		if (u.last != d) { u.last = d; u.days++; dirty = true; }
@@ -126,7 +127,7 @@ final class RoomShoes {
 	private static final Map<Rooms.Live, Feet> AT = new WeakHashMap<>();
 	private static Feet of(Rooms.Live l) { return AT.computeIfAbsent(l, x -> new Feet()); }
 
-	private static boolean low(ServerLevel lv, BlockPos b) { return lv.getBlockEntity(b) instanceof ShelfBlockEntity && lv.getBlockState(b.below()).isFaceSturdy(lv, b.below(), Direction.UP); }
+	static boolean low(ServerLevel lv, BlockPos b) { return lv.getBlockEntity(b) instanceof ShelfBlockEntity && lv.getBlockState(b.below()).isFaceSturdy(lv, b.below(), Direction.UP); }
 
 	/** (Rooms.scan) is this shelf for shoes, and not for ornaments? It's down on the floor with nothing on it, and somebody who goes barefoot lives here */
 	static boolean rack(ServerLevel lv, BlockPos b, Rooms.Room r) {
@@ -163,10 +164,11 @@ final class RoomShoes {
 		if (disabled()) { Rooms.stop(l); return true; }
 		TamableAnimal f = l.host; Feet x = of(l);
 		if (Barefoot.posed(f)) return true;
+		if (l.task.equals("ft:socks") || l.task.equals("ft:tidy")) { Footwear.doing(lv, l, st, near, close); return true; }
 		switch (l.task) {
 			case "ft:off" -> {                                                                    // (off, and onto the rack)
 				if (Barefoot.off(f)) {
-					used(lv, l);
+					used(lv, l); Footwear.loose(l);
 					if (close) Words.say(near, f, Barefoot.word(l.r.key, "sh.rack"), Chatter.Kind.REACT, "happy", "");
 					x.nextNails = Math.max(x.nextNails, Life.now + 600); Rooms.stop(l); return true;
 				}
@@ -222,6 +224,7 @@ final class RoomShoes {
 	/** (Rooms.callOn) it's barefoot: shoes on, before it goes anywhere. (True: not yet, then) */
 	static boolean first(Rooms.Live l, Life.S st) {
 		if (!Barefoot.off(l.host) || !Barefoot.wearer(l.r.key)) return false;
+		if (l.visiting == null && l.task.isEmpty() && !Barefoot.posed(l.host) && l.host.level() instanceof ServerLevel lv && lv.getServer().getPlayerList().getPlayer(java.util.UUID.fromString(l.r.owner)) instanceof ServerPlayer p && p.level() == lv && !Footwear.ready(lv, l, st, p)) { l.nextCall = Life.now + 300; return true; }
 		if (l.visiting == null && l.task.isEmpty() && !Barefoot.posed(l.host)) { to(l, st, "ft:on", null, Barefoot.seatOf(l.host)); l.nextCall = Life.now + 400; }
 		return true;
 	}
@@ -304,9 +307,12 @@ final class RoomShoes {
 		if (x.guest != 0) { x.guest = 0; if (Barefoot.off(f) && Barefoot.wearer(l.r.key) && !l.scan.cells.contains(BlockPos.containing(Barefoot.seatOf(f)))) Barefoot.leave(f, true); }      // (fetched home without them)
 		if (Barefoot.off(f)) {
 			x.quick = false;
-			if (cold(lv, l, st, x, near)) return true;
+			if (Barefoot.bare(f) && cold(lv, l, st, x, near)) return true;
 			if (st.lying != 0 || Rooms.night(lv)) return false;
+			if (Barefoot.tires(f) && !Footwear.ready(lv, l, st, near)) return !l.task.isEmpty();
 			if (Barefoot.tires(f)) { to(l, st, "ft:on", null, Barefoot.seatOf(f)); return true; }
+			if (Footwear.live(lv, l, st, near)) return true;
+			if (!l.r.key.equals("keeper") && !Barefoot.bare(f)) return false;                          // (nothing to be done to toes in socks)
 			if (x.show && near.distanceTo(f) < 14 && l.scan.cells.contains(near.blockPosition())) {
 				x.show = false; Vec3 way = f.position().subtract(near.position()); double d = Math.max(0.1, way.horizontalDistance());
 				Rooms.task(l, st, "ft:show", null, near.position().add(way.x / d * 1.8, 0, way.z / d * 1.8), 160); return true;
@@ -354,7 +360,7 @@ final class RoomShoes {
 		BlockPos rug = null; double bd = 1e9;
 		for (BlockPos c : l.scan.cells) if (lv.getBlockState(c).is(net.minecraft.tags.BlockTags.WOOL_CARPETS) && c.distSqr(on) < bd && lv.getBlockState(c.above()).getCollisionShape(lv, c.above()).isEmpty()) { bd = c.distSqr(on); rug = c; }
 		Life.gesture(st.f, "hop", 16, -1); Life.face(st.f, st.r, l.r.key.equals("celi") ? "smile" : "surprised", 80);
-		RoomDays.owe(near, st.f, l.r.key, null, "", Barefoot.word(l.r.key, "sh.cold"));
+		RoomDays.owe(near, st.f, l.r.key, null, "", Barefoot.word(l.r.key, "sh.cold")); if (Barefoot.wearer(l.r.key) && !l.r.key.equals("celi")) Footwear.chilled(l);
 		if (rug != null) { Life.begin(st, "room", 0); l.task = "ft:rug"; l.at = null; l.taskUntil = Life.now + 160; Life.go(st, Vec3.atBottomCenterOf(rug).add(0, 0.0625, 0), 0.5, 1.0); }
 		return rug != null;
 	}
@@ -382,6 +388,7 @@ final class RoomShoes {
 		return c;
 	}
 	/** somewhere to sit with its legs out */
+	static Vec3 room(Rooms.Live l, float[] yaw) { Coat c = new Coat(); Vec3 v = room(l, c); yaw[0] = c.yaw; return v; }
 	private static Vec3 room(Rooms.Live l, Coat c) {
 		List<BlockPos> s = new ArrayList<>(l.scan.stands);
 		Collections.shuffle(s);
