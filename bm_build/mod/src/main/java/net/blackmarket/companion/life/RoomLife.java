@@ -110,6 +110,7 @@ public final class RoomLife {
 		if (!l.h.pets.isEmpty() && Life.chance(0.16) && Habits.may(l, "ac:pet") && Pets.one(lv, l) instanceof net.minecraft.world.entity.Mob m) { l.pet = m; return go(l, st, "pet", null, nearest(l, m.blockPosition(), 1.3), 160); }
 		if (Life.chance(0.08) && Habits.may(l, "ac:shelf")) for (BlockPos b : l.scan.boxes) if (lv.getBlockEntity(b) instanceof ShelfBlockEntity x && !x.isEmpty()) return go(l, st, "shelf", b, nearest(l, b, 1.3), 160);
 		if (Life.chance(0.035) && Habits.may(l, "ac:fart") && (!close || !sees(near, l.host))) return go(l, st, "fart", null, null, 0);
+		if (!RoomDays.sick(l, lv)) for (String x : new String[] { "paint", "darts", "spar" }) if (Life.chance(0.13) && Habits.may(l, "ac:" + x) && practice(lv, l, st, x)) return true;
 		if (!Life.chance(0.62)) return false;
 		String[] own = BENT.getOrDefault(l.r.key, "read snack loaf").split(" ");
 		List<String> can = new ArrayList<>(List.of(ALL)); for (int i = 0; i < 2; i++) can.addAll(List.of(own));
@@ -146,6 +147,7 @@ public final class RoomLife {
 				case "party" -> { l.nextParty = 0; force = true; gather(lv, l); force = false; yield PARTIES.containsKey(l.id); }
 				case "disc" -> disc(lv, l, st);
 				case "wash" -> Town.wash(lv, l);
+				case "paint", "darts", "spar" -> practice(lv, l, st, a);
 				case "hair", "blush", "lotion", "cream", "teeth", "clean", "loo", "lift" -> Care.may(l, st, a) && care(l, st, a);
 				case "pray" -> { BlockPos b = l.scan.cross != null ? l.scan.cross : l.scan.window != null ? l.scan.window : l.scan.beds.isEmpty() ? null : l.scan.beds.get(0); yield b != null && go(l, st, "pray", b, nearest(l, b, 1.4), 200); }
 				case "shelf" -> { BlockPos b = l.scan.boxes.stream().filter(x -> lv.getBlockEntity(x) instanceof ShelfBlockEntity).findFirst().orElse(null); yield b != null && go(l, st, "shelf", b, nearest(l, b, 1.3), 160); }
@@ -158,9 +160,14 @@ public final class RoomLife {
 	}
 	private static boolean force;
 
+	/** (Practice) over to a banner, a target or an armor stand, if there's one */
+	static boolean practice(ServerLevel lv, Live l, Life.S st, String what) { Practice.Plan p = l.scan == null || st.lying != 0 ? null : Practice.find(lv, l, st, what); return p != null && go(l, st, what, p.at(), p.stand(), 240); }
+
 	/** (Care) over to somewhere there's room, and at it */
 	static boolean care(Live l, Life.S st, String what) {
 		BlockPos c = !(l.host.level() instanceof ServerLevel lv) ? null : what.equals("clean") ? Town.sink(lv, l) : what.equals("loo") ? Town.loo(lv, l) : what.equals("cook") ? Town.stove(lv, l) : null;
+		if (what.equals("teeth")) c = l.host.level() instanceof ServerLevel w && Life.now >= l.noSink ? Town.sink(w, l) : null;      // (at the sink, if there's one; anywhere, with a cup, if there isn't)
+		if (what.equals("teeth") && c != null && Town.free(l, c)) return go(l, st, "care teeth", c, by(l, c), 240);
 		if (what.equals("clean") || what.equals("loo") || what.equals("cook")) return c != null && Town.free(l, c) && go(l, st, "care " + what, c, by(l, c), 240);
 		return go(l, st, "care " + what, null, Rooms.spot(l), 200);
 	}
@@ -196,7 +203,31 @@ public final class RoomLife {
 	/** (Town) over to the sink */
 	static boolean wash(Live l, Life.S st, BlockPos b) { return go(l, st, "wash", b, by(l, b), 200); }
 	/** right in front of it, on the side it's come from (never across the top of it) */
-	private static Vec3 by(Live l, BlockPos b) { Vec3 v = Haunts.beside((ServerLevel) l.host.level(), b, l.host.position()); return v != null && l.scan.cells.contains(BlockPos.containing(v)) ? v : nearest(l, b, 1.0); }
+	private static Vec3 by(Live l, BlockPos b) { return side(l, b, 0); }
+	/** (n: the first choice, the next, ...) the sides of it there's room at: the ones it can walk to first, and of those the nearest. (null: there's no more of them) */
+	private static Vec3 side(Live l, BlockPos b, int n) {
+		record Side(Vec3 at, boolean way, double far) {}
+		List<Side> all = new ArrayList<>();
+		for (net.minecraft.core.Direction d : net.minecraft.core.Direction.Plane.HORIZONTAL) for (int dy = 0; dy >= -1; dy--) {
+			BlockPos q = b.relative(d).above(dy);
+			if (!l.scan.stands.contains(q)) continue;
+			var path = l.host.getNavigation().createPath(q, 0);
+			all.add(new Side(Vec3.atBottomCenterOf(q), l.host.blockPosition().equals(q) || path != null && path.canReach(), l.host.position().distanceToSqr(Vec3.atBottomCenterOf(q))));
+		}
+		all.sort(java.util.Comparator.comparing((Side s) -> !s.way).thenComparingDouble(Side::far));
+		return n < all.size() ? all.get(n).at : null;
+	}
+	/** what's done AT something: the sink, the stove. The owner: "follower is doing dishes quite a ways away from the cauldron" (it hadn't got there in time, and did them where it was) */
+	private static final Set<String> THERE = Set.of("wash", "cook", "care clean", "care loo", "care cook", "care teeth");
+	/** not there: round to another side of it, twice; or it isn't done at all, and not tried again for a while. True: not yet */
+	private static boolean short_(Live l, Life.S st, String a) {
+		if (!THERE.contains(a) || l.at == null || Math.hypot(l.host.getX() - l.at.getX() - 0.5, l.host.getZ() - l.at.getZ() - 0.5) < 1.6 && Math.abs(l.host.getY() - l.at.getY()) < 1.6) return false;
+		Vec3 to = l.tries < 2 ? side(l, l.at, l.tries) : null;
+		if (l.tries++ < 2 && to == null) to = side(l, l.at, 0);
+		if (to == null) { l.noSink = Life.now + 3000; Rooms.stop(l); return true; }
+		l.taskUntil = Life.now + 200; Life.go(st, to, 0.35, 0.7);
+		return true;
+	}
 	/** ...and there it stays (with the walk over, it'd be drawn off after its stand) */
 	private static void plant(Live l, Life.S st) { Vec3 v = by(l, l.at); if (v != null && Math.hypot(v.x - l.host.getX(), v.z - l.host.getZ()) < 1.6) Life.go(st, v, 0, 0.5); }
 	/** (Town) over to the stove */
@@ -204,7 +235,7 @@ public final class RoomLife {
 	private static boolean go(Live l, Life.S st, String what, BlockPos at, Vec3 to, int ticks) {
 		Rooms.task(l, st, "ac:" + what, at, to, ticks);
 		if (to == null) st.arrived = true;
-		l.acUntil = 0; l.acStep = 0;
+		l.acUntil = 0; l.acStep = 0; l.tries = 0;
 		return true;
 	}
 
@@ -231,10 +262,16 @@ public final class RoomLife {
 			// (stopped a hair short of the very spot: that's there)
 			if (st.moveTo != null && f.getNavigation().isDone() && Math.hypot(f.getX() - st.moveTo.x, f.getZ() - st.moveTo.z) < 1.1 && Math.abs(f.getY() - st.moveTo.y) < 1.2) by = true;
 			if (!st.arrived && !by && Life.now < l.taskUntil) return true;
+			if (short_(l, st, a)) return true;
 			st.moveTo = null; st.moveToE = null; f.getNavigation().stop();
 			int t = begin(lv, l, st, near, close, a);
 			if (t <= 0) { Rooms.stop(l); return true; }
 			l.acUntil = Life.now + t; l.acStep = 0; st.actUntil = 0;
+			if (STILL.contains(a) && !l.sat && !Lounge.on(st)) {
+				Vec3 to = a.equals("memory") && l.look != null ? l.look.position() : l.at != null ? Vec3.atCenterOf(l.at) : null;
+				var b = Seat.part(f, "body");
+				Life.hold(st, to != null ? Care.toward(f.position(), to) : b != null ? b.getYRot() : f.yBodyRot, t);
+			}
 			return true;
 		}
 		if (Life.now >= l.acUntil || f.hurtTime > 0) { end(lv, l, st, a); Rooms.stop(l); return true; }
@@ -243,11 +280,15 @@ public final class RoomLife {
 		return true;
 	}
 
+	/** what's done standing still, turned to it (or whichever way it was) */
+	private static final Set<String> STILL = Set.of("snack", "read", "tea", "fit", "jacks", "pushup", "train", "pray", "shelf", "rain", "wash", "cook", "hobby", "wall", "memory", "disc", "undisc", "spar");
+
 	private static int begin(ServerLevel lv, Live l, Life.S st, ServerPlayer near, boolean close, String a) {
 		TamableAnimal f = l.host;
 		if (a.startsWith("care ")) {
 			boolean wet = a.equals("care clean") || a.equals("care loo") || a.equals("care cook");                              // (at something)
-			if (wet && (l.at == null || (a.equals("care cook") ? Town.stove(lv, l) : a.equals("care loo") ? Town.loo(lv, l) : Town.sink(lv, l)) == null)) return 0;
+			if (a.equals("care teeth") && l.at != null) wet = true;
+			else if (wet && (l.at == null || (a.equals("care cook") ? Town.stove(lv, l) : a.equals("care loo") ? Town.loo(lv, l) : Town.sink(lv, l)) == null)) return 0;
 			if (wet && f.position().distanceTo(Vec3.atCenterOf(l.at)) > 2.6) return 0;                            // (it couldn't get to it)
 			int n = Care.begin(st, a.substring(5), wet ? l.at : null);
 			if (a.equals("care loo")) return n;                                                                   // (nothing said: what they say of a wash is about soap and faces)
@@ -303,6 +344,13 @@ public final class RoomLife {
 			case "wash" -> { if (l.at == null || Town.sink(lv, l) == null) return 0; plant(l, st); face(f, Vec3.atCenterOf(l.at)); hold(l, "minecraft:bowl", 290, "", false); Life.gesture(f, "scribble", 60, -1); if (close) RoomDays.owe(near, f, l.r.key, "ry.wash", ""); return 300; }
 			case "cook" -> { if (l.at != null) { plant(l, st); face(f, Vec3.atCenterOf(l.at)); } hold(l, Town.dish(l.r.key), 230, "", false); Life.gesture(f, "scribble", 60, -1); return 240; }
 			case "hobby" -> { hold(l, Hobbies.look(l), 300, "", sat); Life.gesture(f, "scribble", 60, -1); say(l, near, close, "hb.do", 0.7); return 300; }
+			case "paint", "darts", "spar" -> {
+				Practice.Plan p = Practice.PLANS.get(l); int t = a.equals("paint") ? 460 : a.equals("darts") ? 6 * net.blackmarket.companion.life.SitPose.THROW + 20 : 4 * net.blackmarket.companion.life.SitPose.BOUT;
+				if (p == null || p.stand().distanceTo(f.position()) > 1.7 || p.foe() != null && !p.foe().isAlive()) return 0;
+				if (!Care.practice(st, a, p, t) && !a.equals("spar")) return 0;                      // (no arms: it goes for it its own way. during)
+				say(l, near, close, a.equals("paint") ? "pn.do" : a.equals("darts") ? "tg.do" : "sp.do", 0.75);
+				return t;
+			}
 			case "piece" -> { return Hobbies.finish(lv, l, near, close) ? 80 : 0; }
 			case "wall" -> { if (!Hobbies.hang(lv, l, near, close)) return 0; Life.gesture(f, "point", 30, -1); Life.at(f, "playsound minecraft:entity.item_frame.add_item neutral @a[distance=..12] ~ ~ ~ 0.8 1"); return 80; }
 			case "memory" -> { if (l.look == null || !l.look.isAlive()) return 0; face(f, l.look.position()); f.getLookControl().setLookAt(l.look); Life.gesture(f, "tilt", 40, -1); Life.face(f, st.r, "happy", 120); Hobbies.remember(lv, l, l.look, near, close); return 120; }
@@ -332,6 +380,8 @@ public final class RoomLife {
 			case "cook" -> { if (l.at != null) { face(f, Vec3.atCenterOf(l.at)); if (k % 2 == 0) Life.at(f, String.format(java.util.Locale.ROOT, "particle minecraft:campfire_cosy_smoke %.2f %.2f %.2f 0.1 0.05 0.1 0.004 1", l.at.getX() + 0.5, l.at.getY() + 1.1, l.at.getZ() + 0.5)); } if (k % 3 == 0) Life.gesture(f, "scribble", 60, -1); if (k % 4 == 1) Life.at(f, "playsound minecraft:block.smoker.smoke neutral @a[distance=..12] ~ ~ ~ 0.7 1"); }
 			case "memory" -> { if (l.look != null) face(f, l.look.position()); }
 			case "shelf" -> { if (k == 2) arrange(lv, l); }
+			case "paint", "darts" -> { if (!Care.on(st)) l.acUntil = Life.now; }
+			case "spar" -> { if (!Care.on(st) && Practice.PLANS.get(l) instanceof Practice.Plan p && p.foe() != null) { if (!p.foe().isAlive()) l.acUntil = Life.now; else if (k % 2 == 1) { Life.gesture(f, st.r.kind.equals("biped") ? "slap" : "lunge", 16, -1); Duo.later(7, () -> Practice.strike(st, p.foe(), k % 6 == 5)); } } }
 			case "pray", "rain" -> { if (l.at != null) face(f, Vec3.atCenterOf(l.at)); }
 			case "stay" -> { if (!RoomDays.during(lv, l, st)) l.acUntil = Life.now; }
 			case "floor" -> { if (!Town.abed(lv, l) || Life.now < l.awake || st.lying == 0) l.acUntil = Life.now; }
@@ -342,7 +392,7 @@ public final class RoomLife {
 	private static void end(ServerLevel lv, Live l, Life.S st, String a) { if (a.equals("cook") && Life.now >= l.acUntil) Town.cooked(lv, l); if (a.equals("wash")) Town.washed(l); if (a.equals("snack") || a.equals("tea")) l.dishes++; unsit(l); if (st.lying != 0) Life.end(st); Life.gesture(l.host, "stop", 0, -1); }
 
 	/** (Rooms.stop) whatever stopped it: up, and nothing left in its hand */
-	static void stopped(Live l) { if (l.host != null && Life.STATES.get(l.host) instanceof Life.S lo) { Lounge.end(lo); Care.end(lo); } unsit(l); if (l.prop != null) { if (!l.prop.done) l.prop.discard(); l.prop = null; } l.acUntil = 0; }
+	static void stopped(Live l) { if (l.host != null && Life.STATES.get(l.host) instanceof Life.S lo) { Lounge.end(lo); Care.end(lo); Life.letGo(lo); } unsit(l); if (l.prop != null) { if (!l.prop.done) l.prop.discard(); l.prop = null; } l.acUntil = 0; }
 
 	static void hold(Live l, String item, int ticks, String motion, boolean sat) {
 		if (l.prop != null && !l.prop.done) l.prop.discard();
@@ -679,7 +729,7 @@ public final class RoomLife {
 
 	// ================================================================ together
 	private static boolean game;
-	static final class Party { Live star; Town.Project pr; String gap; boolean kept; Props.Prop seat; Vec3 gapAt; boolean won; Live host; List<Live> who = new ArrayList<>(); String kind; int until, next, step; final Set<UUID> hello = new HashSet<>(); }
+	static final class Party { Live star; Town.Project pr; String gap; boolean kept; Props.Prop seat; Vec3 gapAt, mid; boolean won; Live host; List<Live> who = new ArrayList<>(); String kind; int until, next, step; final Set<UUID> hello = new HashSet<>(); }
 	private static final Map<String, Party> PARTIES = new HashMap<>();
 	private static final String[] KINDS = { "gossip", "gossip", "tale", "tale", "tea", "tea", "eat", "books", "dance", "fit" };
 
@@ -732,7 +782,7 @@ public final class RoomLife {
 	/** round in a ring - with a place left, if there's somebody missing */
 	private static void sit(Party p, Live host) {
 		PARTIES.put(host.id, p); host.nextParty = p.until + 6000 + rnd(6000);
-		Vec3 mid = Rooms.spot(host);
+		Vec3 mid = p.mid = Rooms.spot(host);
 		for (int i = 0; i < p.who.size(); i++) {
 			Live l = p.who.get(i); Life.S st = Life.STATES.get(l.host);
 			Rooms.stop(l); Life.begin(st, "room", 0);
@@ -762,7 +812,7 @@ public final class RoomLife {
 		if (p.kind.equals("game") && !p.won && p.step > 2 && p.until - Life.now < 300) {                 // (and the winner is)
 			p.won = true; p.next = Life.now + 200;
 			Live w = p.who.get(rnd(p.who.size()));
-			for (Live l : p.who) { Life.S st = Life.STATES.get(l.host); if (l.prop != null) { if (!l.prop.done) l.prop.discard(); l.prop = null; } Life.gesture(l.host, l == w ? "cheer" : Life.chance(0.7) ? "laugh" : "shake", 50, w.host.getId()); Life.face(l.host, st.r, "happy", 80); }
+			for (Live l : p.who) { Life.S st = Life.STATES.get(l.host); if (l.prop != null) { if (!l.prop.done) l.prop.discard(); l.prop = null; } if (Care.playing(st)) Care.end(st); Life.gesture(l.host, l == w ? "cheer" : Life.chance(0.7) ? "laugh" : "shake", 50, w.host.getId()); Life.face(l.host, st.r, "happy", 80); }
 			if (near != null && Chatter.quiet(near)) Words.say(near, w.host, Dangers.word(w.r.key, "gm.win"), Chatter.Kind.PACK, "", "");
 			return;
 		}
@@ -780,13 +830,15 @@ public final class RoomLife {
 			Life.S st = Life.STATES.get(l.host);
 			Live at = l == who ? other : who;
 			st.moveTo = null; l.host.getNavigation().stop();
+			if (Care.playing(st)) continue;                                                          // (it's got its cards, and it's turned to the table)
 			st.lookId = at.host.getId(); st.lookUntil = Life.now + 200; face(l.host, at.host.position());
+			if (!p.kind.equals("dance")) Life.hold(st, Care.toward(l.host.position(), at.host.position()), 240);
 			if (l.prop != null && !l.prop.done) continue;
 			switch (p.kind) {
 				case "tea" -> { hold(l, "minecraft:flower_pot", 400, "sip", false); if (biped(st)) Life.gesture(l.host, "sip", 380, -1); }
 				case "eat" -> { hold(l, "minecraft:" + Away.FOOD.getOrDefault(l.r.key, "bread"), 400, "sip", false); if (biped(st)) Life.gesture(l.host, "sip", 380, -1); }
 				case "books" -> { hold(l, "minecraft:book", 400, "", false); if (biped(st)) Life.gesture(l.host, "read", 380, -1); }
-				case "game" -> { if (!p.won) { hold(l, "minecraft:paper", 400, "", false); if (biped(st)) Life.gesture(l.host, "read", 380, -1); } }
+				case "game" -> { if (!p.won && (p.mid == null || !Care.cards(st, p.mid, p.until - Life.now - 200))) { hold(l, "minecraft:paper", 400, "", false); if (biped(st)) Life.gesture(l.host, "read", 380, -1); } }
 				case "meal" -> { hold(l, Town.dish(p.star.r.key), 400, "sip", false); if (biped(st)) Life.gesture(l.host, "sip", 380, -1); }
 				case "project" -> { if (l == who) hold(l, Town.look(p.pr), 260, "", false); Life.gesture(l.host, l == who ? "scribble" : "point", 60, at.host.getId()); }
 				case "bday" -> { if (l == p.star) hold(l, "minecraft:cake", 900, "", false); else Life.gesture(l.host, Life.chance(0.5) ? "cheer" : "hop", 30, p.star.host.getId()); Life.face(l.host, st.r, "happy", 160); if (l == p.star && p.step == 1) Life.particles(l.host, "minecraft:firework", 6); }
@@ -819,6 +871,7 @@ public final class RoomLife {
 	}
 
 	/** (/bmcompanion town) */
+	static void finish(Live l) { Party p = party(l); if (p != null) over(p); }
 	static void breakUp(Live l) { Party p = party(l); if (p != null && !Town.busy(p.kind)) over(p); }
 	private static void over(Party p) {
 		PARTIES.remove(p.host.id);
@@ -828,7 +881,7 @@ public final class RoomLife {
 		if (p.pr != null && p.step > 2 && p.host.host != null && p.host.host.level() instanceof ServerLevel lv) Town.worked(lv, p.host, p.who, p.pr);
 		if (p.kind.equals("meal") && p.star != null && p.star.host != null && p.star.host.level() instanceof ServerLevel lv) Town.eaten(lv, p.star, p.who);
 		if (p.kind.equals("bday") && p.star != null) Ties.feel(own, p.star.r.key, "buzz", "their birthday", 9000);
-		for (Live l : p.who) { if (l.prop != null) { if (!l.prop.done) l.prop.discard(); l.prop = null; } if (l.host != null && Life.STATES.get(l.host) != null) { Life.gesture(l.host, "stop", 0, -1); Life.end(Life.STATES.get(l.host)); l.nextAct = Life.now + 100 + rnd(100); } }
+		for (Live l : p.who) { if (l.prop != null) { if (!l.prop.done) l.prop.discard(); l.prop = null; } if (l.host != null && Life.STATES.get(l.host) != null) { Life.letGo(Life.STATES.get(l.host)); Life.gesture(l.host, "stop", 0, -1); Life.end(Life.STATES.get(l.host)); l.nextAct = Life.now + 100 + rnd(100); } }
 	}
 
 	// ================================================================ each second, and between

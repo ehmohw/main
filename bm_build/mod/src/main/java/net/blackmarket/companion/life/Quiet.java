@@ -62,10 +62,33 @@ final class Quiet {
 		if (l.host != null) Life.at(l.host, "playsound minecraft:entity.item_frame." + (why(l).isEmpty() ? "remove_item" : "add_item") + " neutral @a[distance=..14] ~ ~ ~ 0.8 1");
 	}
 
-	/** the sign's up: whoever's calling goes home, and if it's out calling itself, so does it */
+	/** the sign's up: whoever's calling says goodbye and goes home, and if it's out calling itself, so does it (the owner: "Setting a followers room to DND should make current visitors say farewell and leave") */
 	private static void shut(Rooms.Live l) {
-		if (l.visiting != null) l.visitAt = Math.min(l.visitAt, Life.now - 1501);
-		for (Rooms.Live o : Rooms.LIVE.values()) if (l.id.equals(o.visiting)) o.visitAt = Math.min(o.visitAt, Life.now - 1501);
+		int i = 0;
+		if (l.visiting != null) farewell(l, i++);
+		for (Rooms.Live o : List.copyOf(Rooms.LIVE.values())) if (o != l && o.visiting != null && Rooms.LIVE.get(o.visiting) instanceof Rooms.Live h && (h == l || on(h))) farewell(o, i++);
+	}
+	/** one after another: a wave, a word, and its shoes, and off. (Still on its way over: it turns round) */
+	private static void farewell(Rooms.Live o, int i) {
+		if (o.quit) return;
+		Life.S st = o.host == null ? null : Life.STATES.get(o.host);
+		if (st == null) { o.visitAt = Life.now - 1501; return; }
+		RoomLife.finish(o);
+		if (!o.task.isEmpty()) Rooms.stop(o);
+		if (!o.arrived) { RoomLife.stopped(o); Trips.forget(o); o.visiting = null; o.outside = 0; st.moveTo = null; Life.end(st); o.homing = true; return; }
+		boolean slept = st.lying != 0; o.over = false;
+		if (slept) Life.end(st);
+		Life.begin(st, "room", 0);
+		int wait = 20 + i * 80 + (slept ? Life.RISE + 6 : 0);
+		o.quit = true; o.visitAt = Life.now - 1500 + wait + 50;
+		Duo.later(wait, () -> {
+			if (o.host == null || o.visiting == null || !o.quit) return;
+			Rooms.Live h = Rooms.LIVE.get(o.visiting);
+			if (h != null && h.host != null) { Life.hold(st, Care.toward(o.host.position(), h.host.position()), 50); st.lookId = h.host.getId(); st.lookUntil = Life.now + 60; }
+			Life.gesture(o.host, "wave", 34, h == null || h.host == null ? -1 : h.host.getId());
+			String line = Dangers.word(o.r.key, "dn.bye");
+			if (line != null && h != null && o.host.level() instanceof ServerLevel lv && lv.getNearestPlayer(o.host, 16) instanceof ServerPlayer p && !Chatter.hushed(p)) RoomDays.owe(p, o.host, o.r.key, null, "", Rooms.with(line, "{other}", Ties.name(h.r.key)));
+		});
 	}
 	/** (/bmcompanion athome quiet) */
 	static boolean put(Rooms.Live l, String why, int ticks) {

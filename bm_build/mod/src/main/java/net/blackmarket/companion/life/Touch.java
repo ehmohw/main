@@ -79,7 +79,7 @@ final class Touch {
 		UseEntityCallback.EVENT.register((player, level, hand, target, hit) -> {
 			if (level.isClientSide() || hand != InteractionHand.MAIN_HAND || !player.isShiftKeyDown() || !(player instanceof ServerPlayer p) || !Roster.ready()) return InteractionResult.PASS;
 			Entity e = target instanceof Interaction i ? owner(i, p) : target;
-			if (!(e instanceof TamableAnimal f) || f.getOwner() != p) return InteractionResult.PASS;
+			if (!(e instanceof TamableAnimal f) || f.getOwner() != p && !Rooms.yours(p, f)) return InteractionResult.PASS;      // (at home it's its stand's, and yours all the same)
 			// ChaosGem handles its own Sneak+Right-Click (wardrobe/mineral feed/pet)
 			if (f.entityTags().contains(ChaosGem.HOST_TAG)) return InteractionResult.PASS;
 			Life.S st = Life.state(f);
@@ -149,6 +149,9 @@ final class Touch {
 		return box;
 	}
 
+	/** sitting, or with its hands full of something (a brush, a hand of cards): it's pleased, and it doesn't drop everything */
+	private static boolean still(Life.S st) { return st.f.isOrderedToSit() || st.f.isInSittingPose() || Care.on(st) || Lounge.on(st) || !st.sat.isEmpty() && Life.now < st.satEnds; }
+
 	static void pet(Life.S st, ServerPlayer p) {
 		if (Trance.wake(p, st.f)) return;
 		Life.P pp = Life.player(p);
@@ -156,7 +159,7 @@ final class Touch {
 		if (st.scene != null) Life.end(st);
 		st.lookId = p.getId(); st.lookUntil = Life.now + 60;
 		// (3.5j: don't bend a sitting follower's body with "lean"/"wag" — keeps seated poses 100% clean)
-		if (!st.f.isOrderedToSit() && !st.f.isInSittingPose()) {
+		if (!still(st)) {
 			Life.gesture(st.f, st.r.animal() ? "wag" : "lean", 40, p.getId());
 		}
 		Life.face(st.f, st.r, "blush", 50);
@@ -189,22 +192,22 @@ final class Touch {
 		st.lookId = p.getId(); st.lookUntil = Life.now + 60;
 		if ("hate".equals(what)) {
 			Life.say(st, what, Map.of("item", name), true);
-			if (!st.f.isOrderedToSit() && !st.f.isInSittingPose()) Life.gesture(st.f, "shake", 24, p.getId());
+			if (!still(st)) Life.gesture(st.f, "shake", 24, p.getId());
 			Life.face(st.f, st.r, "angry", 60);
 			return;
 		}
 		if (m.lastGiftDay == day) {
 			Life.face(st.f, st.r, "happy", 40);
-			if (!st.f.isOrderedToSit() && !st.f.isInSittingPose()) Life.gesture(st.f, "nod", 20, p.getId());
+			if (!still(st)) Life.gesture(st.f, "nod", 20, p.getId());
 			Life.sayText(st, alreadyGiftedLine(st.r, name), Chatter.Kind.ANSWER);
 			Speech.note(p, st.f, Component.literal("one gift a day").withStyle(s -> s.withColor(0xAAAAAA)));
 			return;
 		}
 		Life.say(st, what, Map.of("item", name), true);
 		switch (what) {
-			case "love" -> { if (!st.f.isOrderedToSit() && !st.f.isInSittingPose()) Life.gesture(st.f, "cheer", 30, p.getId()); Life.face(st.f, st.r, "love", 80); Life.particles(st.f, "minecraft:heart", 7); }
-			case "like" -> { if (!st.f.isOrderedToSit() && !st.f.isInSittingPose()) Life.gesture(st.f, st.r.animal() ? "wag" : "nod", 24, p.getId()); Life.face(st.f, st.r, "happy", 60); Life.particles(st.f, "minecraft:heart", 3); }
-			default -> { if (!st.f.isOrderedToSit() && !st.f.isInSittingPose()) Life.gesture(st.f, "tilt", 20, p.getId()); Life.face(st.f, st.r, "happy", 30); }
+			case "love" -> { if (!still(st)) Life.gesture(st.f, "cheer", 30, p.getId()); Life.face(st.f, st.r, "love", 80); Life.particles(st.f, "minecraft:heart", 7); }
+			case "like" -> { if (!still(st)) Life.gesture(st.f, st.r.animal() ? "wag" : "nod", 24, p.getId()); Life.face(st.f, st.r, "happy", 60); Life.particles(st.f, "minecraft:heart", 3); }
+			default -> { if (!still(st)) Life.gesture(st.f, "tilt", 20, p.getId()); Life.face(st.f, st.r, "happy", 30); }
 		}
 		if (!p.getAbilities().instabuild) held.shrink(1);
 		m.lastGiftDay = day; Town.present(p, st);
@@ -329,7 +332,7 @@ final class Touch {
 		st.f.heal(precious ? 8.0f : 5.0f);
 		m.gifts.merge(id, precious ? 3 : 1, Integer::sum);
 		Life.face(st.f, st.r, precious ? "love" : "happy", 80);
-		if (!st.f.isOrderedToSit() && !st.f.isInSittingPose()) Life.gesture(st.f, precious ? "cheer" : "hop", 28, p.getId());
+		if (!still(st)) Life.gesture(st.f, precious ? "cheer" : "hop", 28, p.getId());
 		Life.particles(st.f, precious ? "minecraft:heart" : "minecraft:happy_villager", precious ? 7 : 5);
 		if (precious) Life.particles(st.f, "minecraft:end_rod", 6);
 		Life.at(st.f, "playsound minecraft:block.amethyst_block.chime player @a[distance=..14] ~ ~ ~ 0.85 " + (precious ? "1.45" : "1.15"));
@@ -352,7 +355,7 @@ final class Touch {
 		st.lookId = p.getId(); st.lookUntil = Life.now + 60;
 		if (m.lastGiftDay == day) {
 			Life.face(st.f, st.r, "happy", 40);
-			if (!st.f.isOrderedToSit() && !st.f.isInSittingPose()) Life.gesture(st.f, "nod", 20, p.getId());
+			if (!still(st)) Life.gesture(st.f, "nod", 20, p.getId());
 			Life.sayText(st, alreadyGiftedLine(st.r, itemName), Chatter.Kind.ANSWER);
 			Speech.note(p, st.f, Component.literal("one gift a day").withStyle(s -> s.withColor(0xAAAAAA)));
 			return;
@@ -374,7 +377,7 @@ final class Touch {
 		};
 		xp = Temper.gift(st.r.key, theme, xp);
 		m.gifts.merge(id, special ? 3 : 1, Integer::sum);
-		if (!st.f.isOrderedToSit() && !st.f.isInSittingPose()) {
+		if (!still(st)) {
 			Life.gesture(st.f, special ? "cheer" : (st.r.animal() ? "wag" : "nod"), special ? 30 : 24, p.getId());
 		}
 		Life.face(st.f, st.r, special ? "love" : "happy", special ? 85 : 65);
@@ -720,7 +723,7 @@ final class Touch {
 
 		if (m.lastFedDay == day) {
 			Life.face(st.f, st.r, "happy", 40);
-			if (!st.f.isOrderedToSit() && !st.f.isInSittingPose()) Life.gesture(st.f, "nod", 20, p.getId());
+			if (!still(st)) Life.gesture(st.f, "nod", 20, p.getId());
 			Life.sayText(st, feedReaction(st.r, foodName, id, "full", false), Chatter.Kind.ANSWER);
 			Speech.note(p, st.f, Component.literal("one meal a day").withStyle(s -> s.withColor(0xAAAAAA)));
 			return;
@@ -730,7 +733,7 @@ final class Touch {
 		boolean isFav = mine != null ? id.equals(mine.fav) : id.equals(FAV_FOOD.get(st.r.key)) || st.r.loves.contains(id);
 		boolean isDisliked = !isFav && (GROSS_FOODS.contains(id) || (mine != null ? mine.hates.contains(id) : st.r.hates.contains(id) || DISLIKED_FOOD.getOrDefault(st.r.key, Set.of()).contains(id)));
 		if (isDisliked) {
-			if (!st.f.isOrderedToSit() && !st.f.isInSittingPose()) Life.gesture(st.f, "shake", 24, p.getId());
+			if (!still(st)) Life.gesture(st.f, "shake", 24, p.getId());
 			Life.face(st.f, st.r, "angry", 60);
 			Life.particles(st.f, "minecraft:smoke", 5);
 			Life.at(st.f, "playsound minecraft:entity.villager.no player @a[distance=..12] ~ ~ ~ 0.65 1.1");
@@ -760,7 +763,7 @@ final class Touch {
 			m.foundFavFood = true;
 			int xp = (firstFind ? 20 : 12) + fine(id);
 			m.gifts.merge(id, 3, Integer::sum);
-			if (!st.f.isOrderedToSit() && !st.f.isInSittingPose()) Life.gesture(st.f, "cheer", 34, p.getId());
+			if (!still(st)) Life.gesture(st.f, "cheer", 34, p.getId());
 			Life.face(st.f, st.r, "love", 90);
 			Life.particles(st.f, "minecraft:heart", 8);
 			Life.particles(st.f, "minecraft:end_rod", 6);
@@ -774,7 +777,7 @@ final class Touch {
 		} else if (mine != null ? mine.likes.contains(id) : st.r.likes.contains(id)) {
 			st.f.heal(5.0f);
 			m.gifts.merge(id, 1, Integer::sum);
-			if (!st.f.isOrderedToSit() && !st.f.isInSittingPose()) Life.gesture(st.f, st.r.animal() ? "wag" : "nod", 24, p.getId());
+			if (!still(st)) Life.gesture(st.f, st.r.animal() ? "wag" : "nod", 24, p.getId());
 			Life.face(st.f, st.r, "happy", 60);
 			Life.particles(st.f, "minecraft:heart", 4);
 			Life.sayText(st, feedReaction(st.r, foodName, id, "like", false), Chatter.Kind.ANSWER);
@@ -782,7 +785,7 @@ final class Touch {
 			Memory.gain(st, 7 + fine(id));
 		} else {
 			st.f.heal(4.0f);
-			if (!st.f.isOrderedToSit() && !st.f.isInSittingPose()) Life.gesture(st.f, "nod", 20, p.getId());
+			if (!still(st)) Life.gesture(st.f, "nod", 20, p.getId());
 			Life.face(st.f, st.r, "happy", 50);
 			Life.particles(st.f, "minecraft:happy_villager", 4);
 			Life.sayText(st, feedReaction(st.r, foodName, id, "ok", false), Chatter.Kind.ANSWER);

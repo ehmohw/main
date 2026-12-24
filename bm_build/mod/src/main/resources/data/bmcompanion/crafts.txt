@@ -1,0 +1,162 @@
+# 3.7o: PAINTING, TARGETS, SPARRING (life/Practice), AND SEEN OUT (life/Quiet). @follower, then key: a line | another
+# pn.do: painting at a banner   tg.do: throwing at a target block   tg.hit: right in the middle of it   sp.do: having a go at an armor stand
+# dn.bye: calling on {other}, whose sign's just gone up: goodbye, and off (nobody minds)
+@emma
+pn.do: It's a dragon! That's the fire, and that's the OTHER fire! | Don't look yet! ...Okay, look! ...Okay, it's not done!
+tg.do: I'm aiming for the MIDDLE! I'm telling it I'm aiming for the EDGE! | Watch, watch, watch! You're not watching!
+tg.hit: RIGHT in the middle! Did you SEE that?! | Bullseye! I'm writing that DOWN!
+sp.do: Have at you, you... you COAT rack! | He's very brave. He never blinks.
+dn.bye: Oh! The sign's up! Bye, {other}! I'll come back when it's DOWN! | Okay! Quiet time! Bye, {other}! ...That was me being quiet!
+@celi
+pn.do: It's the ice at home. If you say it's pretty, I'm done. | Blue. More blue. It's not a mood, it's a LANDSCAPE.
+tg.do: Stand back. No, further. I don't miss, but you might move. | Leo says it's all in the wrist. Leo's wrong.
+tg.hit: Dead center. Obviously. | And THAT is why nobody plays me for money.
+sp.do: Too slow. Too stiff. You remind me of the elders. | Come on. Hit me back. ...Yeah. Thought so.
+dn.bye: Sign's up. Say no more, {other}. I'm gone. | Finally, somebody with boundaries. Later, {other}.
+@leo
+pn.do: It's the sea. I think it's the sea. | Straight lines. I like the straight lines.
+tg.do: Breathe out. Then throw. | Steady hand. That's all it is.
+tg.hit: Center. Good. | That'll do.
+sp.do: Guard up. Step. Strike. Again. | He holds his ground. I respect that.
+dn.bye: Understood. Rest well, {other}. | I'll go. Good night, {other}.
+@cecil
+sp.do: Take THAT! And THAT! ...My elbow! He got my ELBOW! | I've beaten him nine times! He's RATTLED!
+dn.bye: Thrown OUT! Me! I was leaving ANYWAY, {other}! | Goodbye, {other}! I'm taking my conversation WITH me!
+@kw
+pn.do: I've painted what the room's afraid of. It's mostly moths. | So many colors for one little storm.
+tg.do: The middle knows I'm looking at it. | I only have to want it. Then I have to throw it. A pity.
+tg.hit: There. It didn't even struggle. | Right through the heart of it. Straw, thankfully.
+sp.do: He has no fear in him at all. It's rather restful. | Nothing in there to whisper to. Only wood.
+dn.bye: You'd like a wall between us. I do know the feeling, {other}. Goodbye. | I'll take my weather elsewhere, {other}.
+@demo
+pn.do: Barley, at sundown. You had to be there. I nearly wasn't. | My brother could paint. I'm only remembering how he held the brush.
+tg.do: We threw for bread, as lads. You learned quick. | One for the crown. One for the taxes.
+tg.hit: There's supper. | Still got it, by the look of that.
+sp.do: Nothing personal, friend. You've got the look of a tax man. | Feet first, then the arm. Any farmhand knows that.
+dn.bye: I know that sign. I've hung it myself. Mind yourself, {other}. | I'll be off, {other}. No need to get up.
+@apo
+sp.do: You fence like furniture. | I have fought gods. You, sir, are a hat stand. En garde.
+dn.bye: I am being dismissed. How novel. Farewell, {other}. | I shall withdraw, {other}. Magnificently.
+@pearl
+pn.do: That's gonna be worth somethin' someday! I'm signin' it TWICE! | It's a portrait! Of a dollar!
+tg.do: Step right up! Three throws for a coin! I'm payin' MYSELF! | Watch the hand, folks! Not THAT hand!
+tg.hit: BULLSEYE! And the house pays... aw, I'M the house! | Right on the money! My favorite spot!
+sp.do: Pay up, ya splinter! Pay UP! | He don't talk! I like that in a customer!
+dn.bye: Closed for business, huh? I can take a hint, {other}! For FREE! | I'm goin', {other}, I'm goin'! No refunds!
+@tul
+pn.do: 'Tis the old ship. She'd more holes in her than that, mind. | A wee bit o' green for the deep. A wee bit more.
+tg.do: We did this wi' knives, once, on the gun deck. Stand clear o' the cat. | One eye shut. Tha's easy, I've only the one that works.
+tg.hit: Straight in the timbers! | Ha! No' bad, for a dead man!
+sp.do: Have at ye, ye landlocked scarecrow! | He'll no' yield. I've known worse shipmates.
+dn.bye: I'll cast off, then. Fair winds to ye, {other}. | Hatches down, is it? I ken the feelin', {other}. Goodnight.
+@omega
+sp.do: I struck him. My hand went through. We will call it a draw. | He stands as my guard used to. I am being gentle.
+dn.bye: I shall leave by the door, {other}, for manners. | I know what a closed door is for. Be well, {other}.
+@fishy
+pn.do: It's a self-portrait! I've captured the BOWL perfectly! | One must suffer for one's art! I've got paint in my WATER!
+tg.do: Allow for the refraction! Everything's a little to the LEFT! | The arms are throwing! I'm merely ADVISING!
+tg.hit: A palpable HIT! Did you see? I nearly sloshed! | Splendid shot, if I may say so of myself!
+sp.do: Have at thee, sir! Mind the GLASS! | Parry! Riposte! Slosh!
+dn.bye: Say no more, {other}! I shall scuttle! | Quite right, {other}! A gentleman knows when to drain!
+@dennis
+pn.do: It's a tunnel. Aye, it's all black. It's a TUNNEL. | There's a wee lamp in the corner, there. That's me.
+tg.do: Swung a pick for ninety years. This is only a wee pick wi' feathers. | Hold me ale. I've no ale. Hold where it'd be.
+tg.hit: HA! Right down the shaft! | There's gold in that!
+sp.do: Come on, ye lanky plank! | I'm goin' for the knees. I'm ALWAYS goin' for the knees.
+dn.bye: Right ye are, {other}. I'll see meself up the ladder. | Roof's low the day, eh? Mind your head, {other}. I'm away.
+@pistachio
+sp.do: Terribly sorry! Ever so sorry! One more, if you don't mind! | I went through him, sir. I do hope he didn't notice.
+dn.bye: Of course, {other}. I was only just thinking of drifting off. | I'll let myself out, {other}. Through the wall, so as not to disturb the door.
+@ashur
+pn.do: I have to go FAST! The corner's smoking! | It's a sunset! I'm using a LOT of orange!
+tg.do: Three... two... LIGHT it! ...I mean THROW it! | I'm not allowed to use the fire ones. I ASKED.
+tg.hit: BOOM! No boom! But BOOM! | Middle! MIDDLE! I'm on FIRE! ...More than usual!
+sp.do: Come ON! I've got all DAY! I've got all the HEAT! | I'm pulling my punches! He's made of KINDLING!
+dn.bye: Got it! Cooling off somewhere else! See you, {other}! | No hard feelings, {other}! I know what "too hot" looks like!
+@chef
+pn.do: It needs SALT! ...It needs RED! Same thing! | A still life! With SOUP! The soup is not still!
+tg.do: This is how I chop the ONION! From ACROSS the KITCHEN! | Do not breathe! The dough can HEAR you!
+tg.hit: PERFECT! Straight in the YOLK! | It is DONE! In the CENTER! As it should ALWAYS be!
+sp.do: You are OVERCOOKED! You are STIFF! | WHO taught you to stand like that?! A BREADSTICK?!
+dn.bye: You throw ME out?! ...No, no, it is good! REST, {other}! Like a DOUGH! | The kitchen is closed! I UNDERSTAND, {other}! I go!
+@neighbor
+pn.do: Little bit of blue, neighbor. Little bit of rhythm. | I paint what I hear. This one's a bass line.
+tg.do: And a-one, and a-two, and a... | It's all timing, neighbor. Same as a drum fill.
+tg.hit: And THAT is the downbeat! | Oh, the crowd goes WILD!
+sp.do: Float like a hi-hat. Sting like a snare. | He's got no rhythm, but he keeps great time.
+dn.bye: I hear you, {other}. Fade out. Goodnight, neighbor. | That's my cue, {other}. Catch you on the B-side.
+@ava
+pn.do: It's the view from the old balcony. I had to guess at the clouds. | I'm not very good, honey. I'm just very happy.
+tg.do: Don't tell Emma I'm doing this in the house. | A queen has to have a hobby, sweetie. This one's quieter than war.
+tg.hit: Oh! Oh my goodness, I got it! | Well! I've still got a little sailor in me.
+sp.do: Elbow in, chin down. My mother would have a fit. | I'm so sorry, dear. Once more.
+dn.bye: Of course, honey. You rest, {other}. I'll shut the door quietly. | Say no more, {other}. I'll see you when you're ready, sweetheart.
+@pearlq
+pn.do: It's a STORM! It's ME in a storm! It's me WINNING in a storm! | The Council wanted a portrait! They're getting a SHARK!
+tg.do: Loser scrubs the DECK! ...I'm only playing me! I can't LOSE! | Stand back, hon! I learned this in a very bad bar!
+tg.hit: HA! Right in the KRAKEN! | Read it and WEEP! Drinks are on the wall!
+sp.do: You call that a stance?! I've seen better on a MAST! | Surrender, you scoundrel! No? GOOD!
+dn.bye: Heard loud and clear, {other}! Abandoning ship! | Sign's up! All hands off! Love you, {other}! BYE!
+@bloo
+pn.do: Tree. Other tree. Good trees. | Used fingers. Better.
+tg.do: Rock is better. This is fine. | Hrn. Small. Pointy. Throw.
+tg.hit: Hrn. Got it. | Middle. Good.
+sp.do: Wood man. No bark. Sad. | Easy. Don't break him. Easy.
+dn.bye: Quiet day. I know. Bye, {other}. | Hrn. I go. Woods are quiet, too.
+@bender
+sp.do: (GRRR! He's got a hat stand cornered! He's got it by the LEG!) | (he's barked at it. It hasn't moved. He's WON.)
+dn.bye: (one lick for {other}, and he's off, with his tail going) | (he knows that sign. That sign means "walk." It doesn't, but he's going.)
+@bones
+sp.do: (bonk. He's nosed it. Bonk.) | (he circles it twice, very slowly. It doesn't float. Suspicious.)
+dn.bye: (a bubble for {other}. It's a goodbye bubble.) | (one slow turn round the room, and there goes the fin)
+@capshun
+pn.do: "He painted what he knew. It was mostly margins." | "The critics would call it bold. The critics weren't invited."
+tg.do: "He took aim. History held its breath." | "The dart was sharp. So was the prose."
+tg.hit: "The center. As he had written it." | "And there it landed, like a perfect last line."
+sp.do: "His opponent said nothing. It was a devastating reply." | "Round one went to the author. He was keeping score."
+dn.bye: "And so the guest took his leave of {other}, quietly, mid-sentence." | "Exit the author, stage door. Good night, {other}."
+@kettle
+pn.do: It's a CIRCLE! It's got a FACE! It's YOU! | I ran out of banner! Can I do the WALL?
+tg.do: I'm gonna throw it SO hard! It's gonna land on TUESDAY! | Eyes CLOSED! That's how the PROS do it! I think!
+tg.hit: I HIT IT! I hit it with my EYES! And my ARM! | DING DING DING!
+sp.do: Pew! Pow! KETTLE POWER! | He's IT! No, I'M it! No, HE'S it!
+dn.bye: Awww! Okay! Bye, {other}! Bye, room! Bye, DOOR! | Is it nap time? It's nap time! BYE, {other}!
+@henry
+sp.do: (one paw. The stand did not fall over. Henry has decided that it did.) | (bap. Bap. A pause, for the crowd. Bap.)
+dn.bye: (Henry was leaving. Henry wishes it known that he was already leaving.) | (a slow blink for {other}, and he's strolled out as if he'd built the place)
+@nia
+sp.do: (bapbapbapbapbap!) | (she's up it. She's on its head. She lives there now.)
+dn.bye: (she's gone. There's a warm spot. That's all that {other} gets.) | (mrrp. That's "bye." It's also "whatever.")
+@lightbringer
+pn.do: I've left the corner white. That's where the morning goes. | It's hard to paint a shadow when you never see one.
+tg.do: I'm trying not to light it up first. It feels like cheating. | A straight line is the only thing that light ever does. Let's see.
+tg.hit: Straight and true. | Oh! There. Like the first ray through a window.
+sp.do: I'm not angry with you. I only want to be ready. | Stand firm, friend. You're doing very well.
+dn.bye: Rest behind your cloud, {other}. I'll be back with the sun. | I'll take the light with me, {other}, so you can sleep.
+@sovereign
+pn.do: THE BRUSH IS VERY SMALL. I AM BEING VERY CAREFUL. | IT IS A FLOWER. I STEPPED ON ONE, ONCE. THIS IS FOR IT.
+tg.do: I WILL THROW IT GENTLY. PLEASE STAND BEHIND ME. | THE WALL IS NOT MY ENEMY. ONLY THE DOT.
+tg.hit: THE DOT IS MINE. | I DID NOT BREAK THE HOUSE. AND I HIT IT.
+sp.do: I AM ONLY TAPPING HIM. | HE IS SMALL, AND HE DOES NOT RUN. I LIKE HIM.
+dn.bye: I WILL GO SOFTLY, {other}. | IT IS GOOD TO CLOSE A DOOR FOR YOURSELF. GOODBYE, {other}.
+@glitch
+sp.do: "H1T D3T3CT3D. H1T D3T3CT3D. H1T D3T3CT3D." | "0PP0N3NT 1S N0T R3SP0ND1NG. S4M3."
+dn.bye: "L0GG1NG 0FF. BY3, {other}." | "C0NN3CT10N CL0S3D P0L1T3LY."
+@gdoodle
+sp.do: (HONK! A peck! Another peck! She's undefeated!) | (she's spread both wings at it. It's terrified. You can tell, because it's so still.)
+dn.bye: (one honk for {other}. It's a low one. It's practically a whisper.) | (she's bowed to {other}, and she's waddled out backwards, like royalty)
+@gem
+sp.do: >:O !! (it's drawn a very small sword) | (bonk) ...o_o (it's drawn the stand a bandage)
+dn.bye: (it waves) :) / (it's drawn {other} a pillow) | (it's drawn a little door, and gone out of it) o/
+@vexis
+pn.do: Nobody told me what to paint. I have been looking at it for some time. I like this part. | This color was not in my instructions. I am using a great deal of it.
+tg.do: Distance, four blocks. Wind, none. Reason: fun. That is a new field. | I used to be told where to aim. I am choosing the red part.
+tg.hit: Confirmed. Center. I would like to do it again. | A hit. No orders were involved.
+sp.do: He does not follow orders, either. We have that in common. | Form four. I kept that one. I threw the others out.
+dn.bye: You want to hear only yourself. I understand that completely, {other}. Goodbye. | I will withdraw, {other}. It is not a retreat. It is a courtesy.
+@keeper
+pn.do: It's all thread, dear, even paint. You only lay it down wetter. | There. A bit of everybody's color in it.
+tg.do: It's only a very quick stitch, dear. | In one side, and mind the middle.
+tg.hit: Right through the eye of the needle. | There, now. That's a stitch that'll hold.
+sp.do: Come here, dear, you've a loose peg. | I'd never. ...Well, just the one little poke.
+dn.bye: I'll slip my knot, then, {other}. Sleep well, dear. | I'll leave you a loose end to find me by, {other}.

@@ -1,5 +1,5 @@
 // What they do with what's in their room (mod life/Care, Size, Rooms.JUNK): teeth, a wash at the cauldron, weights, cooking at a furnace and a campfire, throwing something of their own out; and noticing the room's bigger or smaller (furniture along a wall doesn't count).
-// The modded server only. BM_PORT, BM_RCON, BM_BOT; [care,loo,trash,size]
+// The modded server only. BM_PORT, BM_RCON, BM_BOT; [care,loo,cards,trash,size]
 const { bot, rcon, sleep } = require('./lib_resp'); const fs = require('fs'), path = require('path');
 (async () => {
   const N = process.env.BM_BOT || 'HomeRat', only = process.argv[2] ? process.argv[2].split(',') : null, want = k => !only || only.includes(k), X = 37000, Y = -60, Z = 3000, near = `execute positioned ${X} ${Y} ${Z} run `, me = `execute as ${N} at @s run `;
@@ -27,6 +27,13 @@ const { bot, rcon, sleep } = require('./lib_resp'); const fs = require('fs'), pa
       let r = '', g = false; for (let i = 0; i < 4 && !g; i++) { r = await town('loo'); for (let k = 0; k < 40 && !g; k++) { g = await at(); await sleep(150); } } ok(`${n}, with a lid: somebody goes`, g, r); await sleep(9000); ok('and is done with it', !(await at()));
     }
     await run(`setblock ${X + 4} ${Y + 1} ${Z + 4} air`); await sleep(5000); const r = await town('loo', 3); ok('no lid, no toilet', !/: yes/.test(r), r); await run(`setblock ${C} water_cauldron[level=3]`);
+  }
+  if (want('cards')) {
+    // (a hand of cards each: a fan of three and one to play, held in front, and all of it under the chin)
+    await sleep(3000); const at = `execute positioned ${X} ${Y} ${Z} run `, sel = 'type=item_display,tag=bm.lifeprop,distance=..14', n = async () => +((await run(`${at}execute if entity @e[${sel},nbt={item:{id:"minecraft:paper"}}]`)).match(/count: (\d+)/i) || [0, 0])[1];
+    let r = '', k = 0; for (let i = 0; i < 4 && k !== 8; i++) { r = await run(me + 'bmcompanion athome game'); for (let j = 0; j < 50 && k !== 8; j++) { await sleep(200); k = await n(); } } await sleep(1500); k = await n(); ok('four cards each', k === 8, `${k}; ${r}`);
+    const high = []; for (let j = 0; j < 12; j++) { for (const y of (await run(`${at}execute as @e[${sel},nbt={item:{id:"minecraft:paper"}}] run data get entity @s Pos[1]`)).matchAll(/data: (-?[\d.]+)d/g)) high.push(+y[1] - Y); await sleep(250); }
+    ok('held between the waist and the chin', high.length > 40 && Math.min(...high) > 0.4 && Math.max(...high) < 1.25, `${high.length} looks, ${Math.min(...high).toFixed(2)} to ${Math.max(...high).toFixed(2)}`);
   }
   if (want('trash')) {
     const L = `${X - 5} ${Y} ${Z + 3}`, box = async () => { const o = { mine: [], stone: 0, raw: [] }; for (let k = 0; k < 27; k++) { const s = await run(`data get block ${L} Items[{Slot:${k}b}]`); const m = s.match(/bmb: "(\w+:\d+)/); if (m) { o.mine.push(m[1]); o.raw.push(s); } else if (/cobblestone/.test(s)) o.stone++; } return o; };

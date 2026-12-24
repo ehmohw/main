@@ -905,7 +905,8 @@ and function calls. The ones known to be stale (wholly or in part) are marked.
 | `prank_check.js` | `out`: boo, back, copy, snow, and getting even; `home`: a picture, the book on the lectern, records (mod life/Pranks, Diary, RoomLife) - **the modded server only**. |
 | `town_check.js` | `home [ties,news,meal,project,party]`: rows and making up, news, cooking and the dishes, projects, birthdays; `road [march,stop,fight,eve]`: walking with you, "can we stop?", "behind you!" (mod life/Ties, News, Town, March, Team) - **the modded server only**. |
 | `rest_check.js` | `[wake,zoom,bed,lounge,quiet]`: woken where it lies, zoomies, lounging, Do Not Disturb (mod life/Zoomies, Lounge, Quiet) - **the modded server only**. |
-| `home_check.js` | `[care,loo,trash,size]`: teeth, a wash, weights, cooking, the toilet (a lid on a cauldron), throwing something of theirs out, and the room bigger or smaller (mod life/Care, Size) - **the modded server only**. |
+| `craft_check.js` | `[still,craft,touch,dnd]`: turned one way while they work, painting, darts, sparring, petting and feeding at home, visitors seen out by Do Not Disturb (mod life/Care, Practice, Quiet) - **the modded server only**. |
+| `home_check.js` | `[care,loo,cards,trash,size]`: teeth, a wash, weights, cooking, a hand of cards, the toilet (a lid on a cauldron), throwing something of theirs out, and the room bigger or smaller (mod life/Care, Size) - **the modded server only**. |
 | `skirt_check.js` | Emma's never without her skirt, sitting, standing or dancing (mod life/Seat) - **the modded server only**. |
 | `bed_check.js` | you in a follower's bed: by day, evening, small hours, and having woken it (mod life/RoomDays.bed) - **the modded server only**. |
 | `looks_check.js` | an outfit chosen while they're at home shows on them (mod life/Rooms.looks) - **the modded server only**. |

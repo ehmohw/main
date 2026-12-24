@@ -17,12 +17,12 @@ final class Habits {
 	private Habits() {}
 
 	private static final Map<String, Integer> DAILY = Map.ofEntries(
-		Map.entry("stock", 4), Map.entry("toss", 1), Map.entry("ac:care cook", 2), Map.entry("ac:shelf", 1), Map.entry("ac:memory", 1), Map.entry("ac:wall", 1), Map.entry("ac:hobby", 2), Map.entry("ac:pray", 1), Map.entry("ac:fart", 1), Map.entry("ac:pet", 3), Map.entry("dress", 1), Map.entry("art", 2),
+		Map.entry("stock", 4), Map.entry("toss", 1), Map.entry("ac:care cook", 2), Map.entry("ac:shelf", 1), Map.entry("ac:memory", 1), Map.entry("ac:wall", 1), Map.entry("ac:hobby", 2), Map.entry("ac:pray", 1), Map.entry("ac:fart", 1), Map.entry("ac:pet", 3), Map.entry("ac:paint", 2), Map.entry("ac:darts", 3), Map.entry("ac:spar", 2), Map.entry("dress", 1), Map.entry("art", 2),
 		Map.entry("gossip", 2), Map.entry("tale", 2), Map.entry("tea", 2), Map.entry("eat", 2), Map.entry("books", 1), Map.entry("dance", 1), Map.entry("fit", 1), Map.entry("game", 1),
 		Map.entry("nap", 1), Map.entry("lounge", 3), Map.entry("glad", 3), Map.entry("prank", 2), Map.entry("zoom", 1), Map.entry("bounce", 1), Map.entry("night dash", 1));
 	/** ticks before it'd do the same again (a minute's 1200) */
 	private static final Map<String, Integer> REST = Map.ofEntries(
-		Map.entry("ac:read", 3000), Map.entry("ac:care cook", 6000), Map.entry("ac:snack", 4000), Map.entry("ac:tea", 4000), Map.entry("ac:loaf", 3000), Map.entry("ac:fit", 4000), Map.entry("ac:train", 3600), Map.entry("ac:dance", 4000), Map.entry("ac:disc", 3600), Map.entry("ac:hobby", 5000), Map.entry("ac:pet", 4000),
+		Map.entry("ac:read", 3000), Map.entry("ac:care cook", 6000), Map.entry("ac:snack", 4000), Map.entry("ac:tea", 4000), Map.entry("ac:loaf", 3000), Map.entry("ac:fit", 4000), Map.entry("ac:train", 3600), Map.entry("ac:dance", 4000), Map.entry("ac:disc", 3600), Map.entry("ac:hobby", 5000), Map.entry("ac:pet", 4000), Map.entry("ac:paint", 5000), Map.entry("ac:darts", 4000), Map.entry("ac:spar", 4000),
 		Map.entry("stock", 1500), Map.entry("seat", 2000), Map.entry("liked", 1400), Map.entry("greet", 1600), Map.entry("moves", 1600), Map.entry("glad", 4000), Map.entry("prank", 6000), Map.entry("art", 5000), Map.entry("sit", 2000), Map.entry("lounge", 4000), Map.entry("ac:lounge", 4000), Map.entry("ac:prone", 4000), Map.entry("wander", 500));
 	private static final Map<String, Integer> LAST = new HashMap<>();                        // (owner|follower|thing -> the tick; this run's)
 

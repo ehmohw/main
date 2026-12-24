@@ -71,7 +71,8 @@ public final class Life {
 		String seatKind = "";                                    // (3.5p: "cushion", "slab", "stair", or "ground" — so lines match!)
 		int lying;                                               // (3.5t: 0 up, 1 flat on its back, 2 curled or dozing where it sits - a state, not a gesture)
 		Vec3 laidAt, riseAt; float laidYaw; int noSleepUntil;
-		String sat = ""; int satAt, satEnds; float satYaw;                     // (a sitting move of SitPose's, and since when: Seat has its skirt follow it)   // [skirts]
+		float holdYaw, holdNow; int holdTill;                                // (busy with something: the way it's turned, till then)
+		String sat = ""; int satAt, satEnds, heldAt; float satYaw;                     // (a sitting move of SitPose's, and since when: Seat has its skirt follow it)   // [skirts]
 		String later = ""; int laterFor;                         // (told to sit while it's still walking over: once it's there)   // [skirts]
 		float seatYaw; boolean edge;                                            // (its seat's got an edge its legs hang over)
 		int sitSince = -1;                                       // (when it was told to sit: a cushion only for a sit that holds)
@@ -341,7 +342,9 @@ public final class Life {
 	/** 3.7f (body/Glue, before a tick's movement is sent): a sleeper brushed against slid as much as a block off its bed, and stayed there. It stays where it lay down */
 	public static void holdSleepers() {
 		Barefoot.hold();   // [feet]
+		Care.hold();
 		for (S st : STATES.values()) {
+			if (steady(st)) { if (st.f.level().getServer() != null && st.heldAt != now) { st.heldAt = now; float d = net.minecraft.util.Mth.wrapDegrees(st.holdYaw - st.holdNow); st.holdNow += Math.max(-16, Math.min(16, d)); } st.f.setYRot(st.holdNow); st.f.setYBodyRot(st.holdNow); st.f.setYHeadRot(st.holdNow); }
 			if (st.exert > 0 && now >= st.exert) loosen(st);
 			// (the owner: "Right-clicking a sleeping follower on a bed just has them slide off whilst they sleep still, instead of keeping them on the bed until they wake up and move": let go of as soon as it was woken, it was pushed off by whoever stood by. Till it's on its feet, it stays)
 			if (st.lying == 0 && now < st.rising && st.riseAt != null && !st.f.isRemoved() && !st.f.isPassenger() && st.f.position().distanceToSqr(st.riseAt) < 4) {
@@ -355,11 +358,22 @@ public final class Life {
 		}
 	}
 
+	/**
+	 * The owner: "I'm noticing followers often rotate a lot whilst performing tasks such as doing dishes... instead of staying focused. Maybe cause they're trying to face me?" They were: the pack turns whoever's standing about to its owner, or its stand, and what they were at turned
+	 * them back, once a second. Busy with something, it's turned to that, and nothing else turns it (nor its head to you: the flag 4). It comes round to it over a few ticks
+	 */
+	static void hold(S st, float yaw, int ticks) {
+		if (!steady(st)) { var b = Seat.part(st.f, "body"); st.holdNow = b != null ? b.getYRot() : st.f.yBodyRot; }
+		st.holdYaw = yaw; st.holdTill = now + ticks;
+	}
+	static void letGo(S st) { st.holdTill = 0; }
+	static boolean steady(S st) { return now < st.holdTill && st.lying == 0 && !st.f.isPassenger() && !st.f.isRemoved() && st.f.getTarget() == null; }
+
 	/** (body/Glue, once a body's parts are where the pack wants them) a sleeper lies the way it lay down: the pack goes on turning it to its owner, right across the bed */
 	public static void straighten(net.minecraft.server.level.ServerLevel l, TamableAnimal f, List<? extends Entity> parts) {
 		S st = STATES.get(f);
 		if (st == null) return;
-		Float want = st.lying != 0 || now < st.rising ? (Float) st.laidYaw : !st.sat.isEmpty() && now < st.satEnds ? (Float) st.satYaw : null;      // (nor does one who's sitting turn round on the spot, skirt and all, as you walk about)
+		Float want = st.lying != 0 || now < st.rising ? (Float) st.laidYaw : !st.sat.isEmpty() && now < st.satEnds ? (Float) st.satYaw : steady(st) ? (Float) st.holdNow : null;      // (nor does one who's sitting turn round on the spot, skirt and all, as you walk about)
 		if (Barefoot.facing(f) instanceof Float y) want = y;   // [feet]
 		if (want == null) return;
 		Float off = null;

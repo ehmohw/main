@@ -1044,6 +1044,7 @@ if __name__ == '__main__':
     bare_art.apply(OUTROOT + '/BlackMarket_RP')
     import shoes_art; shoes_art.apply(OUTROOT + '/BlackMarket_RP')   # shoes that come off, and the feet in them, nails and all   # [feet]
     import seat_art; seat_art.apply(OUTROOT + '/BlackMarket_RP')     # skirts that sit down   # [skirts]
+    import cards_art; cards_art.apply(OUTROOT + '/BlackMarket_RP')   # a hand of cards for game night
     # 2.98: a recoloured copy of an animated texture (a cosmetic _cN, a shiny) is an animated strip too - it takes its source's .mcmeta
     import glob, re as _re, shutil
     _rp = OUTROOT + '/BlackMarket_RP'

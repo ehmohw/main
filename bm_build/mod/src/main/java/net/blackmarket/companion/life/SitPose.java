@@ -134,18 +134,23 @@ public final class SitPose {
 		p.to.put("body", body); p.to.put("chest", body);
 		return p;
 	}
-	/** brushing its hair: down one side, from the crown, and over and over; and then the other */
+	/** brushing its hair: down one side, from the crown, over and over; then both hands meet in front, the brush goes across from the one to the other (the owner: "smoothly passing it to the next hand"), and down the other side */
 	static Pose hair(Rig r, float t, float clock) {
-		boolean other = t > 170; float at = (other ? t - 170 : t) - 10, c = at < 0 ? 0 : at % 46, down = at < 0 ? 0 : c < 28 ? smooth(c / 28) : 1 - smooth((c - 28) / 18), out = c < 28 ? 0 : (float) Math.sin(Math.PI * (c - 28) / 18);
-		Pose p = stand(r, 2); float waist = r.waist * r.k, sh = r.shY * r.k;
+		float pass = pass(t), way = key(t, 150, -1, 188, 1);                                      // (way: which side it's on, -1 its right)
+		Pose p = stand(r, 2 + 3 * pass); float waist = r.waist * r.k, sh = r.shY * r.k;
 		Quaternionf body = p.to.get("body");
-		Vector3f hand = new Vector3f(-0.33f - 0.12f * out, sh + 0.40f - 0.46f * down, -0.02f - 0.05f * down), rest = new Vector3f(0.10f, waist + 0.10f, 0.26f);
-		arm(p, r, 0, hand, body, waist); arm(p, r, 1, rest, body, waist);
-		p.to.put("head", new Quaternionf().rotateZ((9 + 3 * down) * D).rotateY((10 + 3 * (float) Math.sin(clock * 0.03)) * D).rotateX(4 * D));
-		if (!other) return p;
-		p = mirror(p); p.hold = 1;
+		for (int i = 0; i < 2; i++) {
+			int s = i == 0 ? -1 : 1; float at = i == 0 ? t - 10 : t - 188, c = at < 0 || i == 0 && t > 148 ? 0 : at % 46, down = c < 28 ? smooth(c / 28) : 1 - smooth((c - 28) / 18), out = c < 28 ? 0 : (float) Math.sin(Math.PI * (c - 28) / 18);
+			float busy = i == 0 ? key(t, 0, 0, 10, 1, 148, 1, 162, 0) : key(t, 174, 0, 188, 1);
+			Vector3f rest = new Vector3f(-s * -0.10f, waist + 0.10f, 0.26f), hand = new Vector3f(s * (0.33f + 0.12f * out), sh + 0.40f - 0.46f * down, -0.02f - 0.05f * down), meet = new Vector3f(s * 0.05f, waist + 0.52f * (sh - waist), 0.36f);
+			arm(p, r, i, rest.lerp(hand, busy).lerp(meet, pass), body, waist);
+		}
+		p.to.put("head", new Quaternionf().rotateZ(-way * 10 * (1 - pass) * D).rotateY(-way * (10 + 3 * (float) Math.sin(clock * 0.03)) * (1 - pass) * D).rotateX((4 + 12 * pass) * D));
+		p.hold = t < 169 ? 0 : 1;
 		return p;
 	}
+	/** how near its hands are to each other, with the brush going across (Care lays the brush by it) */
+	public static float pass(float t) { return key(t, 148, 0, 164, 1, 174, 1, 188, 0); }
 	/** a bit of color: a pot of it in one hand, dabbed on one cheek and then the other */
 	static Pose blush(Rig r, float t, float clock) {
 		Pose p = stand(r, 3); float waist = r.waist * r.k, sh = r.shY * r.k, side = key(t, 118, -1, 134, 1), dip = Math.max(key(t, 0, 1, 26, 1, 40, 0), key(t, 104, 0, 116, 1, 124, 1, 136, 0)), show = key(t, 212, 0, 226, 1);
@@ -164,6 +169,57 @@ public final class SitPose {
 		right.lerp(new Vector3f(-0.05f, waist + 0.14f, 0.32f), pour); left.lerp(new Vector3f(0.08f, waist + 0.32f, 0.32f), pour);
 		arm(p, r, 0, right, body, waist); arm(p, r, 1, left, body, waist);
 		p.to.put("head", new Quaternionf().rotateX(17 * D).rotateZ(3 * over * D));
+		return p;
+	}
+
+	/** a hand of cards (RoomLife's parties): the fan of them in its left hand, held at its chest and well under its chin; the other takes one, lays it down in the middle, and goes back for a while. (hold: there's one in its right hand) */
+	static Pose cards(Rig r, float t, float clock) {
+		float c = clock % 150, take = key(c, 0, 0, 14, 1, 24, 1, 36, 0), lay = key(c, 24, 0, 40, 1, 48, 1, 64, 0), look = key(c, 64, 0, 80, 1, 134, 1, 150, 0);
+		Pose p = stand(r, 3 + 6 * lay); float waist = r.waist * r.k, tall = (r.shY - r.waist) * r.k, breath = 0.006f * (float) Math.sin(clock * 0.07);
+		Quaternionf body = p.to.get("body");
+		Vector3f fan = new Vector3f(0.10f, waist + 0.46f * tall + breath, 0.38f), right = new Vector3f(-0.20f, waist + 0.24f * tall + breath, 0.30f);
+		arm(p, r, 1, fan, body, waist);
+		right.lerp(new Vector3f(p.hand[1]).add(-0.09f, 0.06f, 0.03f), take).lerp(new Vector3f(-0.10f, waist + 0.10f * tall, 0.46f), lay);
+		arm(p, r, 0, right, body, waist);
+		p.to.put("head", new Quaternionf().rotateY((-4 * (1 - look) + look * 15 * (float) Math.sin(clock * 0.045)) * D).rotateX((11 - 9 * look) * D));
+		p.hold = c > 18 && c < 46 ? 1 : 0;
+		return p;
+	}
+
+	/** at a canvas: a brush going over it, and back to the colors in its other hand now and then. (Below its chin, all of it: a straight arm any higher goes through its cheek) */
+	static Pose paint(Rig r, float t, float clock) {
+		float c = clock % 116, dip = key(c, 82, 0, 94, 1, 102, 1, 114, 0), a = (float) Math.sin(clock * 0.13), b = (float) Math.sin(clock * 0.047), back = key(clock % 348, 300, 0, 312, 1, 336, 1, 348, 0);
+		Pose p = stand(r, 2 - 5 * back); float waist = r.waist * r.k, tall = (r.shY - r.waist) * r.k, sh = waist + tall;
+		Quaternionf body = p.to.get("body");
+		Vector3f pot = new Vector3f(0.20f, waist + 0.34f * tall, 0.32f), hand = new Vector3f(-0.15f + 0.15f * b, sh - 0.42f * tall + 0.16f * tall * a, 0.46f);
+		arm(p, r, 1, pot, body, waist);
+		arm(p, r, 0, hand.lerp(new Vector3f(p.hand[1]).add(-0.08f, 0.12f, 0.02f), dip), body, waist);
+		p.to.put("head", new Quaternionf().rotateY((5 * b * (1 - dip) - 12 * dip) * D).rotateX((5 + 9 * dip - 5 * back) * D).rotateZ(9 * back * D));
+		return p;
+	}
+	/** a dart: up beside its head, held there a moment, and away. (hold: it's in its hand) */
+	public static final int THROW = 72, AWAY = 29;
+	static Pose darts(Rig r, float t, float clock) {
+		float c = t % THROW, wind = key(c, 6, 0, 18, 1, 26, 1, 30, 0), snap = key(c, 26, 0, 31, 1, 42, 1, 56, 0);
+		Pose p = stand(r, 2 - 4 * wind + 9 * snap); float waist = r.waist * r.k, tall = (r.shY - r.waist) * r.k, sh = waist + tall;
+		Quaternionf body = p.to.get("body");
+		arm(p, r, 0, new Vector3f(-0.24f, waist + 0.36f * tall, 0.26f).lerp(new Vector3f(-0.46f, sh + 0.10f, -0.10f), wind).lerp(new Vector3f(-0.17f, sh - 0.10f, 0.50f), snap), body, waist);
+		arm(p, r, 1, new Vector3f(0.30f, waist + 0.10f * tall, 0.10f).lerp(new Vector3f(0.16f, sh - 0.30f * tall, 0.42f), wind), body, waist);
+		p.to.put("head", new Quaternionf().rotateX((2 + 2 * wind) * D).rotateZ(4 * wind * D));
+		p.hold = c > 4 && c < AWAY ? 1 : 0;
+		return p;
+	}
+	/** having a go at an armor stand: guard up, a left, a right, and one from the shoulder */
+	public static final int BOUT = 84; public static final int[] BLOWS = { 17, 37, 67 };
+	static Pose spar(Rig r, float t, float clock) {
+		float c = t % BOUT, one = key(c, 10, 0, 17, 1, 20, 1, 28, 0), two = key(c, 30, 0, 37, 1, 40, 1, 48, 0), wind = key(c, 50, 0, 59, 1, 61, 1, 66, 0), big = key(c, 61, 0, 67, 1, 71, 1, 82, 0), bob = (float) Math.sin(clock * 0.22);
+		Pose p = stand(r, 5 + 5 * Math.max(one, two) - 5 * wind + 11 * big); float waist = r.waist * r.k, tall = (r.shY - r.waist) * r.k, sh = waist + tall;
+		Quaternionf body = new Quaternionf().rotateY((-12 * one + 12 * two + 16 * wind - 16 * big) * -D).mul(p.to.get("body")); p.to.put("body", body); p.to.put("chest", body);
+		Vector3f right = new Vector3f(-0.20f, sh - 0.34f * tall + 0.012f * bob, 0.34f), left = new Vector3f(0.18f, sh - 0.40f * tall - 0.012f * bob, 0.36f);
+		right.lerp(new Vector3f(-0.06f, sh - 0.22f * tall, 0.56f), two).lerp(new Vector3f(-0.48f, sh + 0.02f, -0.12f), wind).lerp(new Vector3f(0.02f, sh - 0.52f * tall, 0.52f), big);
+		left.lerp(new Vector3f(0.06f, sh - 0.22f * tall, 0.56f), one);
+		arm(p, r, 0, right, body, waist); arm(p, r, 1, left, body, waist);
+		p.to.put("head", new Quaternionf().rotateX(5 * D));
 		return p;
 	}
 
@@ -321,6 +377,10 @@ public final class SitPose {
 		if (w[1].equals("teeth")) return teeth(r, el, clock);
 		if (w[1].equals("clean")) return clean(r, el, clock);
 		if (w[1].equals("lift")) return lift(r, el, clock);
+		if (w[1].equals("cards")) return cards(r, el, clock);
+		if (w[1].equals("paint")) return paint(r, el, clock);
+		if (w[1].equals("darts")) return darts(r, el, clock);
+		if (w[1].equals("spar")) return spar(r, el, clock);
 		if (w[1].equals("cook") || w[1].equals("grill")) return cook(r, el, clock, w[1].equals("grill"));
 		Pose p = sit(r, w[1].equals("nap"), el, clock);
 		if (key.equals("keeper")) ShoePose.keeper(p, clock);   // [feet]

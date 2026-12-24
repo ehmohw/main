@@ -112,8 +112,9 @@ public final class Rooms {
 		final Map<String, RoomDays.Lost> broken = new HashMap<>(); String sorry, glad; int sorryAt = -100000, gladAt = -100000, sadAt = -100000;
 		boolean homing, force, over; long overAsked = -1; ItemFrame look;                      // (staying the night; Hobbies)
 		BlockPos ownBed; boolean knocked, door, slept, rained; int bedAt = -100000, triedAt = -100000, doorAt = -1, barged = -100000, sneeze, moan; long bedDay = -1; UUID with; String how = "";      // (RoomDays)
-		net.minecraft.world.entity.Mob pet; RoomLife.Perch perch; Props.Prop prop; String lastAct = "", heard = ""; long prayed = -1, fought = -1; int acUntil, acStep, heardAt = -100000, bothered = -100000, nextParty, nextCall; boolean sat, quiet, snoop, took; int snoops; // (RoomLife)
+		net.minecraft.world.entity.Mob pet; RoomLife.Perch perch; Props.Prop prop; String lastAct = "", heard = ""; long prayed = -1, fought = -1; int acUntil, acStep, heardAt = -100000, bothered = -100000, nextParty, nextCall; boolean sat, quiet, snoop, took, quit; int snoops; // (RoomLife)
 		boolean toss;                                    // (stock: something old goes, and something new comes)
+		int tries, noSink;                                // (RoomLife.short_: how often it's tried to get to what it's doing; and no more of that till then)
 		int dishes;                                       // (Town: eaten off since the last washing up)
 		int astray, awake;                                                  // (woken: no bed till then)
 		Crew.Info info() { return Rooms.info(r.key); }
@@ -380,6 +381,9 @@ public final class Rooms {
 		}
 	}
 
+	/** (Touch) is it one of p's, at home? */
+	static boolean yours(ServerPlayer p, Entity f) { for (Live l : LIVE.values()) if (l.host == f) return l.r.owner.equals(p.getUUID().toString()); return false; }
+
 	/** (Handover) the one of p's that's at home, right by p */
 	static Live resident(ServerPlayer p, String key) {
 		for (Live l : LIVE.values()) if (l.host != null && l.host.isAlive() && l.r.key.equals(key) && l.r.owner.equals(p.getUUID().toString()) && l.host.level() == p.level() && l.host.distanceTo(p) < Handover.NEAR
@@ -616,7 +620,7 @@ public final class Rooms {
 		Life.S st = Life.state(f);
 		if (st != null) {
 			st.owner = own != null ? own : near;
-			st.flags = (f.isInSittingPose() ? 1 : 0) | (f.isPassenger() ? 2 : 0) | (st.lying != 0 ? 4 | (st.lying == 1 ? 128 : 256) | (Life.now < st.already ? 512 : 0) : 0) | (l.sat && l.perch != null ? 1024 : 0) | (f.isNoAi() ? 32 : 0);
+			st.flags = (f.isInSittingPose() ? 1 : 0) | (f.isPassenger() ? 2 : 0) | (st.lying != 0 ? 4 | (st.lying == 1 ? 128 : 256) | (Life.now < st.already ? 512 : 0) : 0) | (l.sat && l.perch != null ? 1024 : 0) | (f.isNoAi() ? 32 : 0) | (Life.steady(st) || Care.on(st) ? 4 : 0);
 			if (st.lookUntil < Life.now) st.lookId = -1;
 		}
 		// (on its way home: Trips)
@@ -1434,6 +1438,7 @@ public final class Rooms {
 	/** (with: the one it goes along with; to: where they've settled on) */
 	static boolean callOn(ServerLevel lv, Live l, Life.S st, Live with, Live to3) {
 		if (!Town.asking && !mayCall(lv, l)) return false;
+		if (!Town.asking) for (Live x : LIVE.values()) if (x != with && l.id.equals(x.visiting)) return false;      // (the owner: "Leo left to visit another follower whilst Emma was visiting him": not with company, or somebody on the way)
 		if (!Quiet.why(l).isEmpty()) return false;                                               // (it wants to be left alone, and it leaves the rest alone)
 		List<Live> can = new ArrayList<>();
 		for (Live o : LIVE.values()) {
@@ -1464,7 +1469,7 @@ public final class Rooms {
 		int t = Life.now - l.visitAt;
 		if (l.snoop && o != null && o.host == null && st != null && t < 1500) { snoop(lv, l, o, st, near, close, t); return; }
 		// (3.7o: a visit that's run into the night may turn into a sleepover)
-		if (l.arrived && night(lv) && !l.over && l.overAsked != day(lv) && o != null && o.host != null && st != null && l.visitAt > 0) {
+		if (l.arrived && !l.quit && night(lv) && !l.over && l.overAsked != day(lv) && o != null && o.host != null && st != null && l.visitAt > 0) {
 			l.overAsked = day(lv);
 			if ((l.force || Life.chance(0.55) && l.h.overDay + 3 < day(lv)) && Dangers.has(l.r.key, "so.over")) {
 				l.force = false; l.over = true; l.h.overDay = day(lv); dirty = true;
@@ -1481,7 +1486,7 @@ public final class Rooms {
 			}
 		}
 		// (the owner: "Two followers visiting and chatting may decide to visit a third follower together")
-		if (st != null && o != null && o.host != null && l.arrived && t > 1500 && !night(lv) && o.visiting == null && Life.STATES.get(o.host) instanceof Life.S os && Life.free(os) && o.task.isEmpty() && Life.chance(0.4)) {
+		if (st != null && !l.quit && o != null && o.host != null && l.arrived && t > 1500 && !night(lv) && o.visiting == null && Life.STATES.get(o.host) instanceof Life.S os && Life.free(os) && o.task.isEmpty() && Life.chance(0.4)) {
 			l.h.calls = Math.max(0, l.h.calls - 1);                                                // (it's all the one outing)
 			if (callOn(lv, l, st, o, null)) { Live third = LIVE.get(l.visiting); if (third == null || !callOn(lv, o, os, l, third)) o.nextCall = Life.now + 2000; return; }
 			l.h.calls++;
@@ -1491,7 +1496,7 @@ public final class Rooms {
 			RoomLife.stopped(l);
 			Vec3 to = spot(l);
 			Trips.forget(l);
-			l.visiting = null; l.outside = 0;
+			l.visiting = null; l.outside = 0; l.quit = false;
 			if (st != null) { Life.end(st); l.homing = true; } else if (l.anchor != null) l.anchor.setPos(to.x, to.y, to.z);
 			return;
 		}
@@ -1508,6 +1513,7 @@ public final class Rooms {
 			if (close && !Chatter.hushed(near)) Words.say(near, f, with(Objects.requireNonNullElse(Dangers.word(l.r.key, "r.visit"), ""), "{other}", info(o.r.key).name()), Chatter.Kind.PACK, "happy", "");
 			return;
 		}
+		if (l.quit) return;                                                                      // (saying goodbye: Quiet.farewell)
 		if (RoomShoes.guest(lv, l, o, st, near, close)) return;   // [feet]
 		Life.S h = Life.STATES.get(o.host);
 		if (!l.answered && t > 380) {

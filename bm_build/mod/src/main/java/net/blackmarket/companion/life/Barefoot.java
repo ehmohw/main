@@ -43,7 +43,7 @@ public final class Barefoot {
 	private enum At { TAKING, SUN, OFF, FETCHING, PUTTING }
 	static final class Pair {
 		final Life.S st; final TamableAnimal f; final SitPose.Rig r; final String who; final boolean indoors, shelf, left, never;         // (indoors: at home, or in somebody else's; shelf: on a rack; never: there aren't any shoes)
-		Vec3 at; float yaw; At now = At.TAKING; int since = Life.now, until, wear = -1; BlockPos rack; int slot;
+		Vec3 at, sits; float yaw; At now = At.TAKING; int since = Life.now, until, wear = -1; BlockPos rack; int slot;
 		final Props.Prop[] shoe = new Props.Prop[2]; final int[] color = new int[2]; final boolean[] off = new boolean[2]; String legs = "";
 		int taken = -1; Entity by; boolean home;                                          // (the one that's been run off with, and whose mouth, or hands, it's in; and that it's on its way back)
 		int nails = -1, coat; float faces; Props.Prop brush, pot;
@@ -400,7 +400,7 @@ public final class Barefoot {
 	static boolean nails(TamableAnimal f, int color, float yaw) {
 		Pair a = PAIRS.get(f);
 		if (a == null || a.now != At.OFF || a.nails >= 0 || !(f.level() instanceof ServerLevel level)) return false;
-		a.nails = Life.now; a.coat = color; a.faces = yaw;
+		a.nails = Life.now; a.sits = f.position(); a.coat = color; a.faces = yaw;
 		f.addTag("bm.lfz");
 		Life.gesture(f, ShoePose.name("nails", a.r), ShoePose.DRY + 10, -1);
 		ItemStack pot = new ItemStack(color == 0 ? Items.GLASS_BOTTLE : Items.POTION);
@@ -415,7 +415,7 @@ public final class Barefoot {
 	static boolean trim(TamableAnimal f, float yaw) {
 		Pair a = PAIRS.get(f);
 		if (a == null || a.now != At.OFF || a.nails >= 0 || !(f.level() instanceof ServerLevel level)) return false;
-		a.nails = Life.now; a.trim = true; a.faces = yaw;
+		a.nails = Life.now; a.sits = f.position(); a.trim = true; a.faces = yaw;
 		f.addTag("bm.lfz");
 		Life.gesture(f, ShoePose.name("nails", a.r), ShoePose.DRY + 10, -1);
 		a.brush = Seat.prop(level, f.position().add(0, 0.5, 0), yaw, new ItemStack(Items.SHEARS));
@@ -663,8 +663,9 @@ public final class Barefoot {
 		for (Pair a : PAIRS.values()) {
 			if (!posed(a.f) || a.f.isRemoved() || a.f.isPassenger()) continue;
 			TamableAnimal f = a.f;
-			if (a.nails < 0) {
-				double x = a.at.x - f.getX(), z = a.at.z - f.getZ(), d = x * x + z * z;
+			Vec3 at = a.nails >= 0 ? a.sits : a.at;
+			if (at != null) {
+				double x = at.x - f.getX(), z = at.z - f.getZ(), d = x * x + z * z;
 				if (d > 1e-6 && d < 4) { double k = Math.min(1, 0.09 / Math.sqrt(d)); f.setPos(f.getX() + x * k, f.getY(), f.getZ() + z * k); }
 			}
 			f.setDeltaMovement(0, Math.min(0, f.getDeltaMovement().y), 0);
