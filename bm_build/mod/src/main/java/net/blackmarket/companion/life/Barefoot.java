@@ -51,7 +51,8 @@ public final class Barefoot {
 		Pair(Life.S st, SitPose.Rig r, String who, boolean indoors, boolean shelf, boolean left) { this.st = st; f = st.f; this.r = r; this.who = who; this.indoors = indoors; this.shelf = shelf; this.left = left; never = !wearer(st.r.key); }
 		final Props.Prop[] feet = new Props.Prop[2];                                     // (the Keeper's, only there while they're to be seen)
 		int wade, waded;                                                                 // (paddling: how many bits of the water's edge it's still got to walk along; when it was last splashed)
-		int wig, wigEnds; boolean toes1, toes2;
+		int wig, wigEnds, wigTicks; long wigAt;                                           // (toes: when next, till when, and for how long; and since when, by the world's time)
+		final int[] len = new int[2]; boolean trim;                                      // (how long its nails have grown; and that it's shears in its hand, and not a brush)
 	}
 	private static final Map<TamableAnimal, Pair> PAIRS = new java.util.LinkedHashMap<>();
 	private static final java.util.Set<String> SHOES = java.util.Set.of("emma", "celi", "ava", "pearlq");
@@ -295,7 +296,7 @@ public final class Barefoot {
 	/** (the Keeper) her feet out: down on the beach, or as long as there's a rack in her room */
 	static Pair never(Life.S st, String who, boolean room) {
 		Pair a = new Pair(st, SitPose.of(st.r.key, false), who, room, room, false);
-		a.at = st.f.position(); a.yaw = st.f.getYRot(); a.now = At.OFF; a.wear = Integer.MAX_VALUE; a.off[0] = a.off[1] = true; a.color[0] = a.color[1] = RoomShoes.polish(who, st.r.key);
+		a.at = st.f.position(); a.yaw = st.f.getYRot(); a.now = At.OFF; a.wear = Integer.MAX_VALUE; a.off[0] = a.off[1] = true; a.color[0] = a.color[1] = RoomShoes.polish(who, st.r.key); grown(a);
 		PAIRS.put(st.f, a);
 		return a;
 	}
@@ -336,15 +337,14 @@ public final class Barefoot {
 		if (a.wig == 0) a.wig = Life.now + 60 + ThreadLocalRandom.current().nextInt(160);
 		if (rests && Life.now >= a.wig && Life.now >= a.wigEnds) {
 			boolean sits = a.now == At.SUN || Seat.sat(a.f) || a.f.isPassenger() || a.never || a.nails >= 0;
-			a.wigEnds = Life.now + 16 * (1 + ThreadLocalRandom.current().nextInt(3));
+			go(a, 1 + ThreadLocalRandom.current().nextInt(3));
 			a.wig = a.wigEnds + (sits ? 90 : 500) + ThreadLocalRandom.current().nextInt(sits ? 200 : 900);
 		}
-		if (a.nails >= 0 && Life.now - a.nails > 118 && Life.now >= a.wigEnds) a.wigEnds = Life.now + 32;                        // (drying)
-		int k = rests && Life.now < a.wigEnds ? (Life.now >> 2) & 3 : 1;
-		boolean t1 = k == 0, t2 = k == 2;
-		if (t1 == a.toes1 && t2 == a.toes2) return;
-		a.toes1 = t1; a.toes2 = t2; dress(a);
+		if (a.nails >= 0 && Life.now - a.nails > 118 && !a.trim && Life.now >= a.wigEnds) go(a, 2);                        // (drying)
+		if (a.wigTicks > 0 && (!rests || Life.now >= a.wigEnds)) { a.wigTicks = 0; dress(a); }
 	}
+	/** so many times over. (How they are at any moment is the client's to say: ShoePose.toes) */
+	private static void go(Pair a, int times) { a.wigTicks = ShoePose.WIGGLE * times; a.wigEnds = Life.now + a.wigTicks; a.wigAt = a.f.level().getGameTime() % 100000L; dress(a); }
 
 	/** where it sits to reach a place on a shelf: the shelf on its right (or its left) */
 	private static Vec3 by(ServerLevel level, BlockPos b, int slot) {
@@ -411,6 +411,17 @@ public final class Barefoot {
 		if (a.brush != null) Seat.turn(a.brush.e, color == 0 ? new Quaternionf() : new Quaternionf().rotateX((float) Math.toRadians(70)).rotateZ((float) Math.toRadians(-45)), color == 0 ? 0.1f : 0.3f, 0);
 		return true;
 	}
+	/** its nails cut short again, with the shears you left it: sat as it is for a coat of polish */
+	static boolean trim(TamableAnimal f, float yaw) {
+		Pair a = PAIRS.get(f);
+		if (a == null || a.now != At.OFF || a.nails >= 0 || !(f.level() instanceof ServerLevel level)) return false;
+		a.nails = Life.now; a.trim = true; a.faces = yaw;
+		f.addTag("bm.lfz");
+		Life.gesture(f, ShoePose.name("nails", a.r), ShoePose.DRY + 10, -1);
+		a.brush = Seat.prop(level, f.position().add(0, 0.5, 0), yaw, new ItemStack(Items.SHEARS));
+		if (a.brush != null) Seat.turn(a.brush.e, new Quaternionf().rotateX((float) Math.toRadians(70)).rotateZ((float) Math.toRadians(-45)), 0.26f, 0);
+		return true;
+	}
 	static boolean painting(TamableAnimal f) { Pair a = PAIRS.get(f); return a != null && a.nails >= 0; }
 
 	private static void nails(Pair a, ServerLevel level) {
@@ -418,15 +429,20 @@ public final class Barefoot {
 		SitPose.Pose p = SitPose.read(ShoePose.name("nails", a.r), a.st.r.key, t, level.getGameTime() % 100000L);
 		// (the owner: "when playing the nail polish animation, the brush misses their toes": it hung at a slant wherever her hand was. It's laid from the hand to the nail now, bristles first)
 		if (a.brush != null && a.brush.e != null) {
-			float size = a.coat == 0 ? 0.1f : 0.3f;
+			boolean wool = a.coat == 0 && !a.trim; float size = a.trim ? 0.26f : wool ? 0.1f : 0.3f;
 			Vector3f way = new Vector3f(), tip = ShoePose.brush(a.r, p, t, way);
-			if (a.coat != 0) tip.sub(new Vector3f(way).mul(0.47f * size));                           // (an item's drawn about its middle)
+			if (!wool) tip.sub(new Vector3f(way).mul(0.47f * size));                           // (an item's drawn about its middle)
 			a.brush.e.snapTo(a.f.position().add(Seat.turned(tip, a.faces)), a.faces, 0);
-			Seat.turn(a.brush.e, a.coat == 0 ? new Quaternionf() : new Quaternionf().rotationTo(new Vector3f(0.74f, 0.67f, 0), way), size, 1);
+			Seat.turn(a.brush.e, wool ? new Quaternionf() : new Quaternionf().rotationTo(new Vector3f(0.74f, 0.67f, 0), way), size, 1);
 		}
+		if (a.trim) {
+			if ((t > 24 && t < 56 || t > 76 && t < 108) && t % 6 == 0) Life.at(a.f, "playsound minecraft:entity.sheep.shear neutral @a[distance=..8] ~ ~ ~ 0.16 1.9");      // (a snip for each)
+			for (int n = 0; n < 2; n++) if (t == ShoePose.COAT[n]) { a.len[n] = 0; dress(a, n == 0 ? "legr" : "legl", n); }
+		} else {
 		if (t == 14 || t == 66) Life.at(a.f, a.coat == 0 ? "playsound minecraft:block.wool.hit neutral @a[distance=..10] ~ ~ ~ 0.4 1.5" : "playsound minecraft:item.bottle.empty neutral @a[distance=..10] ~ ~ ~ 0.35 1.7");
 		if ((t > 24 && t < 56 || t > 76 && t < 108) && t % 8 == 0) Life.at(a.f, "playsound minecraft:item.brush.brushing.generic neutral @a[distance=..8] ~ ~ ~ 0.16 1.7");
 		for (int n = 0; n < 2; n++) if (t == ShoePose.COAT[n]) { a.color[n] = a.coat; dress(a, n == 0 ? "legr" : "legl", n); }
+		}
 		if (t == 118) Life.face(a.f, a.st.r, "happy", 80);
 		if (t < ShoePose.DRY) return;
 		a.nails = -1;
@@ -434,7 +450,7 @@ public final class Barefoot {
 		if (!Life.minds(a.st.act) && a.st.lying == 0) a.f.removeTag("bm.lfz");
 		Life.gesture(a.f, "stop", 0, -1);
 	}
-	private static void tidy(Pair a) { for (Props.Prop x : new Props.Prop[] { a.brush, a.pot }) if (x != null) x.discard(); a.brush = a.pot = null; }
+	private static void tidy(Pair a) { for (Props.Prop x : new Props.Prop[] { a.brush, a.pot }) if (x != null) x.discard(); a.brush = a.pot = null; a.trim = false; }
 
 	// ------------------------------------------------------------------------------------------------ gold
 	/** p's clicked on somebody of theirs who's barefoot, with gold (crouched, as any present's given) or shears in hand: true if that was what it was for */
@@ -467,7 +483,7 @@ public final class Barefoot {
 	// ------------------------------------------------------------------------------------------------ the shoes themselves
 	private static Pair start(Life.S st, SitPose.Rig r, String who, boolean indoors, boolean shelf, boolean left, Vec3 at, float yaw) {
 		Pair a = new Pair(st, r, who, indoors, shelf, left);
-		a.at = at; a.yaw = yaw; a.color[0] = a.color[1] = RoomShoes.polish(who, st.r.key);
+		a.at = at; a.yaw = yaw; a.color[0] = a.color[1] = RoomShoes.polish(who, st.r.key); grown(a);
 		PAIRS.put(st.f, a);
 		st.f.addTag("bm.lfz"); st.moveTo = null; st.moveToE = null; st.f.getNavigation().stop();
 		return a;
@@ -484,13 +500,21 @@ public final class Barefoot {
 		int n = role.equals(role(a, 0)) ? 0 : 1;
 		if (!a.off[n]) { Seat.wear(d, m); return; }
 		int c = a.color[foot];
+		// (its floats, ours after whatever the pack has there: how long its nails are, and when its toes began to go, and for how long)
 		String want = (c == 0 ? "unshod_" : "polish_") + m;
 		ItemStack it = Seat.as(d, want);
 		var was = it.getOrDefault(DataComponents.CUSTOM_MODEL_DATA, net.minecraft.world.item.component.CustomModelData.EMPTY);
-		it.set(DataComponents.CUSTOM_MODEL_DATA, new net.minecraft.world.item.component.CustomModelData(was.floats(), List.of(RoomShoes.gold(a.who, a.st.r.key), a.toes1, a.toes2), was.strings(), c == 0 ? List.of() : List.of(c)));
+		it.set(DataComponents.CUSTOM_MODEL_DATA, new net.minecraft.world.item.component.CustomModelData(floats(was.floats(), a.len[foot], a.wigAt, a.wigTicks), List.of(RoomShoes.gold(a.who, a.st.r.key)), was.strings(), c == 0 ? List.of() : List.of(c)));
 		var acc = (net.blackmarket.companion.mixin.ItemDisplayAccess) d;
 		if (!ItemStack.isSameItemSameComponents(acc.bm$item(), it)) acc.bm$set(it);
 	}
+	private static List<Float> floats(List<Float> was, int len, long at, int ticks) {
+		Float[] f = new Float[ShoePose.TICKS + 1];
+		for (int i = 0; i < f.length; i++) f[i] = i < ShoePose.LENGTH && i < was.size() ? was.get(i) : 0f;
+		f[ShoePose.LENGTH] = (float) len; f[ShoePose.BEGAN] = ticks > 0 ? (float) at : 0f; f[ShoePose.TICKS] = (float) ticks;
+		return List.of(f);
+	}
+	private static void grown(Pair a) { a.len[0] = a.len[1] = RoomShoes.length(a.who, a.st.r.key); }
 	private static void dress(Pair a) { dress(a, "legr", 0); dress(a, "legl", 1); }
 	private static void bare(Pair a, int n) { a.off[n] = true; dress(a, role(a, n), role(a, n).equals("legr") ? 0 : 1); }
 	private static void shod(Pair a, int n) { a.off[n] = false; dress(a, role(a, n), role(a, n).equals("legr") ? 0 : 1); if (a.shoe[n] != null) a.shoe[n].discard(); a.shoe[n] = null; }
@@ -572,7 +596,7 @@ public final class Barefoot {
 				if (t >= a.until) { a.now = At.OFF; a.wade = 5 + ThreadLocalRandom.current().nextInt(5); loose(a); Life.gesture(a.f, "stop", 0, -1); }
 			}
 			case OFF -> {
-				if (a.nails >= 0) { if (held) { a.nails = -1; tidy(a); loose(a); a.color[0] = a.color[1] = RoomShoes.polish(a.who, a.st.r.key); dress(a); Life.gesture(a.f, "stop", 0, -1); } else nails(a, level); return; }
+				if (a.nails >= 0) { if (held) { a.nails = -1; tidy(a); loose(a); a.color[0] = a.color[1] = RoomShoes.polish(a.who, a.st.r.key); grown(a); dress(a); Life.gesture(a.f, "stop", 0, -1); } else nails(a, level); return; }
 				if (a.taken >= 0) { carried(a, level, t); return; }
 			}
 			case FETCHING -> {
@@ -592,6 +616,7 @@ public final class Barefoot {
 			}
 		}
 		if (Life.now % 20 != 0) return;
+		if (a.nails < 0) grown(a);
 		// ---- once a second: is it all as it was? (dressed in something else, the shelf gone or filled, you gone off without them)
 		Display.ItemDisplay l = leg(a, "legr");
 		if (l != null) {

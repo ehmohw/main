@@ -15,14 +15,14 @@ import java.util.UUID;
 /**
  * GETTING READY, AND WINDING DOWN. The owner: "Add self-care routines for female followers (applying blush, lotioning their hands or feet (only if bare), brushing their hair). These can happen in the morning or at night (except for applying blush, which is only in the
  * morning)." At home, by their own clock (Town.abed: a late riser's morning is late): each of them once in a morning and once in an evening, and not all of them every day. The poses are SitPose's (sits/hair, blush, lotion), and what's in their hands follows them, as the nail
- * brush does. Hands for everybody; feet only for Ava, Queen Pearl and the Keeper, and only if they're bare already (Barefoot). Words: zoomies.txt (sc.*).
+ * brush does. Hands for everybody; feet only for Ava, Queen Pearl, the Keeper, Emma and Celi, and only if they're bare already (Barefoot). Words: zoomies.txt (sc.*).
  */
 final class Care {
 	private Care() {}
 
 	static final Set<String> HER = Set.of("emma", "celi", "ava", "pearlq", "ashur", "keeper", "lightbringer");
-	private static final Set<String> GROWN = Set.of("ava", "pearlq", "keeper");   // [feet]
-	static final Map<String, Integer> LONG = Map.of("hair", 330, "blush", 250, "lotion", 200, "cream", 260, "teeth", 262, "clean", 330, "lift", 326, "cook", 300);
+	private static final Set<String> GROWN = Set.of("ava", "pearlq", "keeper", "emma", "celi");   // [feet]
+	static final Map<String, Integer> LONG = Map.of("hair", 330, "blush", 250, "lotion", 200, "cream", 260, "teeth", 262, "clean", 330, "loo", 330, "lift", 326, "cook", 300);
 	/** who lifts weights, and what (the owner: "they could shoulder press iron ingots, for example") */
 	static final Map<String, String> WEIGHTS = Map.ofEntries(Map.entry("leo", "iron_ingot"), Map.entry("celi", "iron_ingot"), Map.entry("dennis", "iron_ingot"), Map.entry("demo", "copper_ingot"), Map.entry("pearlq", "gold_ingot"), Map.entry("ashur", "netherite_ingot"), Map.entry("chef", "iron_ingot"), Map.entry("vexis", "netherite_ingot"), Map.entry("emma", "copper_ingot"), Map.entry("neighbor", "gold_ingot"), Map.entry("sovereign", "iron_block"), Map.entry("tul", "iron_ingot"), Map.entry("pearl", "gold_ingot"));
 	/** what each of them makes: raw, and done. (Out of nowhere: nothing of yours) */
@@ -46,6 +46,7 @@ final class Care {
 		if (w == null || st.lying != 0 || !Life.chance(0.45)) return null;
 		java.util.List<String> k = new java.util.ArrayList<>();
 		if (may(l, st, "teeth") && !done(lv, l, "teeth", w) && Life.chance(0.6)) return "teeth";                     // (twice a day)
+		if (may(l, st, "loo") && !done(lv, l, "loo", w) && Life.chance(0.6)) return "loo";                           // (and so's that)
 		if (EARLY.contains(l.r.key) == w.equals("am") && !done(lv, l, "clean", w) && may(l, st, "clean")) k.add("clean");
 		if (HER.contains(l.r.key) && can(st)) { k.add("hair"); k.add("lotion"); if (w.equals("am")) k.add("blush"); }
 		if (can(st) && feet(l, st)) k.add("cream");   // [feet]
@@ -59,6 +60,7 @@ final class Care {
 		if (what.equals("teeth")) return st.lying == 0 && Dangers.has(l.r.key, "sc.teeth");
 		if (what.equals("lift")) return WEIGHTS.containsKey(l.r.key) && Dangers.has(l.r.key, "sc.lift") && can(st);
 		if (what.equals("cook")) return can(st) && Dangers.has(l.r.key, "sc.cook") && l.host.level() instanceof ServerLevel lv && Town.stove(lv, l) != null;
+		if (what.equals("loo")) return st.lying == 0 && Dangers.has(l.r.key, "sc.clean") && l.host.level() instanceof ServerLevel lv && Town.loo(lv, l) != null;
 		if (what.equals("clean")) return st.lying == 0 && Dangers.has(l.r.key, "sc.clean") && l.host.level() instanceof ServerLevel lv && Town.sink(lv, l) != null;
 		return HER.contains(l.r.key) && can(st) && !what.equals("cream");
 	}
@@ -89,8 +91,8 @@ final class Care {
 
 	/** it's where it means to do it: ticks it'll take (0: it can't) */
 	static int begin(Life.S st, String what, net.minecraft.core.BlockPos by) {
-		boolean wet = what.equals("clean");
-		SitPose.Rig r = Life.hovering(st.f) ? null : rig(st);                                            // (null: no arms to do it with. Teeth and a wash, all the same, in its own way)
+		boolean loo = what.equals("loo"), wet = loo || what.equals("clean");                             // (the toilet: a wash's suds and shine, stood at it, and no washing its face in there)
+		SitPose.Rig r = loo || Life.hovering(st.f) ? null : rig(st);                                            // (null: no arms to do it with. Teeth and a wash, all the same, in its own way)
 		if (r == null && !wet && !what.equals("teeth") || !(st.f.level() instanceof ServerLevel lv)) return 0;
 		int n = LONG.get(what);
 		On o = new On(); o.what = what; o.at = Life.now; o.spot = st.f.position(); o.ticks = n; o.r = r;
@@ -121,7 +123,7 @@ final class Care {
 		for (var e : List.copyOf(ON.entrySet())) {
 			Life.S st = e.getKey(); On o = e.getValue(); int t = Life.now - o.at;
 			if (!st.f.isAlive() || st.f.isRemoved() || t >= o.ticks || st.lying != 0 || !st.act.equals("room") || st.moveTo != null || o.r != null && !(st.sat.equals(o.name) || st.sat.startsWith("shoes/" + o.what))) { end(st); continue; }
-			if (o.what.equals("teeth") || o.what.equals("clean")) fizz(st, o, t);
+			if (o.what.equals("teeth") || o.what.equals("clean") || o.what.equals("loo")) fizz(st, o, t);
 			SitPose.Pose p = o.r == null ? null : SitPose.read(st.sat, st.r.key, t, st.f.level().getGameTime() % 100000L, o.r);
 			if (p == null && o.r != null) { end(st); continue; }
 			Vec3 step = o.spot.subtract(st.f.position()).multiply(1, 0, 1); double far = step.length();

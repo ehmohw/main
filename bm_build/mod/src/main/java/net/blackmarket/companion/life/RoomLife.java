@@ -146,7 +146,7 @@ public final class RoomLife {
 				case "party" -> { l.nextParty = 0; force = true; gather(lv, l); force = false; yield PARTIES.containsKey(l.id); }
 				case "disc" -> disc(lv, l, st);
 				case "wash" -> Town.wash(lv, l);
-				case "hair", "blush", "lotion", "cream", "teeth", "clean", "lift" -> Care.may(l, st, a) && care(l, st, a);
+				case "hair", "blush", "lotion", "cream", "teeth", "clean", "loo", "lift" -> Care.may(l, st, a) && care(l, st, a);
 				case "pray" -> { BlockPos b = l.scan.cross != null ? l.scan.cross : l.scan.window != null ? l.scan.window : l.scan.beds.isEmpty() ? null : l.scan.beds.get(0); yield b != null && go(l, st, "pray", b, nearest(l, b, 1.4), 200); }
 				case "shelf" -> { BlockPos b = l.scan.boxes.stream().filter(x -> lv.getBlockEntity(x) instanceof ShelfBlockEntity).findFirst().orElse(null); yield b != null && go(l, st, "shelf", b, nearest(l, b, 1.3), 160); }
 				case "floor", "fart", "jacks", "pushup" -> go(l, st, a, null, null, 0);
@@ -160,8 +160,8 @@ public final class RoomLife {
 
 	/** (Care) over to somewhere there's room, and at it */
 	static boolean care(Live l, Life.S st, String what) {
-		BlockPos c = !(l.host.level() instanceof ServerLevel lv) ? null : what.equals("clean") ? Town.sink(lv, l) : what.equals("cook") ? Town.stove(lv, l) : null;
-		if (what.equals("clean") || what.equals("cook")) return c != null && Town.free(l, c) && go(l, st, "care " + what, c, by(l, c), 240);
+		BlockPos c = !(l.host.level() instanceof ServerLevel lv) ? null : what.equals("clean") ? Town.sink(lv, l) : what.equals("loo") ? Town.loo(lv, l) : what.equals("cook") ? Town.stove(lv, l) : null;
+		if (what.equals("clean") || what.equals("loo") || what.equals("cook")) return c != null && Town.free(l, c) && go(l, st, "care " + what, c, by(l, c), 240);
 		return go(l, st, "care " + what, null, Rooms.spot(l), 200);
 	}
 	private static final Map<Live, Lounge.Spot> SPOTS = new java.util.WeakHashMap<>();
@@ -246,11 +246,13 @@ public final class RoomLife {
 	private static int begin(ServerLevel lv, Live l, Life.S st, ServerPlayer near, boolean close, String a) {
 		TamableAnimal f = l.host;
 		if (a.startsWith("care ")) {
-			boolean wet = a.equals("care clean") || a.equals("care cook");                              // (at something)
-			if (wet && (l.at == null || (a.equals("care cook") ? Town.stove(lv, l) : Town.sink(lv, l)) == null)) return 0;
+			boolean wet = a.equals("care clean") || a.equals("care loo") || a.equals("care cook");                              // (at something)
+			if (wet && (l.at == null || (a.equals("care cook") ? Town.stove(lv, l) : a.equals("care loo") ? Town.loo(lv, l) : Town.sink(lv, l)) == null)) return 0;
 			if (wet && f.position().distanceTo(Vec3.atCenterOf(l.at)) > 2.6) return 0;                            // (it couldn't get to it)
 			int n = Care.begin(st, a.substring(5), wet ? l.at : null);
-			if (n > 0) say(l, near, close, a.equals("care cream") ? "sh.cream" : "sc." + a.substring(5), 0.6);   // [feet] was: 			if (n > 0) say(l, near, close, "sc." + a.substring(5), 0.6);
+			if (a.equals("care loo")) return n;                                                                   // (nothing said: what they say of a wash is about soap and faces)
+			if (n > 0 && a.equals("care cream")) { if (close && Life.chance(0.6) && Chatter.quiet(near)) Words.say(near, f, Barefoot.word(l.r.key, "sh.cream"), Chatter.Kind.ANSWER, "", ""); return n; }   // [feet]
+			if (n > 0) say(l, near, close, "sc." + a.substring(5), 0.6);
 			return n;
 		}
 		boolean sat = sit(l, st);

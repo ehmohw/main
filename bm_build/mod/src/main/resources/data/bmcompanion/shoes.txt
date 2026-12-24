@@ -2,6 +2,7 @@
 # sh: off (down on the beach, and off they come) sun (lying about in it) on (time to go) steal (Bender's got one) back (got it back) rack (onto the rack, at home) nails ({color}: just painted) bare (polish off)
 #     guest (called on somebody, and left theirs on the rack, or by the door) towel (picked a carpet on the sand to lie on) shade (one with a banner by it)
 #     cold (bare feet on a cold floor) wade (paddling, and a wave comes)
+#     cream (lotion for its heels) long (its nails have grown: a line for each of the three lengths, in order. It likes them) trim (cut short, with the shears in its chest)
 # sh.likes: the carpets it likes best, favorite first
 # sh.colors: what they'd paint their toenails, by name, and the color: name #rrggbb
 @emma
@@ -12,6 +13,9 @@ sh.steal: My SHOE! Bender, no! It's got my SOCK in it! | That's not a stick! It'
 sh.back: You're a very bad boy, and you're very fast, and I'm very proud of you. | Got it! It's soggy! It's fine! It's MINE!
 sh.rack: One, two. Side by side. They've got their own SHELF! | I put them away! By MYSELF! Did you see?
 sh.nails: Look! {color}! I only got a LITTLE bit on the floor! | It's {color}! I did all ten! Nobody walk near me, I'm DRYING! | {color}, this time! Aunt Pearl says I've got a steady hand!
+sh.cream: We walked SO far today! My heels have filed a complaint! | Brr! Cold! Why's it always COLD? Who keeps lotion in WINTER? | There. Now I just have to not stand up for a minute. I learned that one the hard way.
+sh.long: They're getting long! I'm going to see how far they GO! | They click on the floor when I walk! I've got tap shoes BUILT IN! | Look how LONG! I could pick a LOCK with these!
+sh.trim: Snip, snip! One of them went behind the bed. We're never getting that one back. | All even! I checked them with a RULER!
 sh.bare: All gone! Now I can pick a new one! | I got bored of it. That's allowed. It's toenails.
 sh.colors: bubblegum pink #ff6fb5 | sky blue #58b7f5 | sunshine yellow #ffd23c | storybook purple #9a5be0
 sh.guest: I took them off at the door! That's MANNERS! I've got SOME! | My shoes are visiting your shoes! Do you think they talk?
@@ -28,6 +32,9 @@ sh.steal: BENDER. That's a BOOT. That's MY boot. RUN. | He's got it by the LACES
 sh.back: Good chase. I'm still furious. Good chase, though. | There's a tooth mark. ...It looks kind of cool. Shut up.
 sh.rack: They get their own shelf. They've earned it. | Nobody touches the boots. That's the rule of the house.
 sh.nails: {color}. No, you can't have a turn. | It's {color}. I had some left over. It's not a THING. | So what if it's {color}? I still kick just as hard.
+sh.cream: Boots all day, every day. You do the math. | It's maintenance. I oil the boots, too. | Ice cracks if you don't look after it. So do heels.
+sh.long: What? They're fine. They're traction. | Good grip on ice. That's my story. | Basically crampons. I kind of like them.
+sh.trim: Done. Boots fit again. | Snip. Nobody sweep yet, I lost one.
 sh.bare: Took it off. It chipped. Everything chips if you kick enough things. | Back to plain. I was over it.
 sh.colors: midnight blue #2b3a9e | frost silver #cfe6f2 | black #23232c | northern-lights green #3fd6a0
 sh.guest: Boots by the door. I'm a guest, not an animal. | Off they come. If anybody hides them, I'll know. I'll START with you.
@@ -45,6 +52,8 @@ sh.back: Thank you, sir. A bit damp. Never mind. | He gave it up so nicely in th
 sh.rack: A place to put your shoes. That's how you know you're home. | There. Now I won't be going anywhere in a hurry.
 sh.nails: {color}. I haven't done this since I was a girl. | Do you like it? It's {color}. Nobody'll ever see it, under all this. I'll know. | {color}. Emma chose it. Well, she pointed very hard.
 sh.cream: Heels, too. Nobody ever thinks of their heels. | I stood on these all day, and all they get is a little lotion. It's a fair trade. | I've stood on these all day. The least I can do is say thank you. | It's cold! Oh, it's always so cold at first.
+sh.long: Oh, look at that. They've grown, and I hadn't even noticed. | I kind of like them like this. Very grand. | Well, now, honey, these are a commitment. I may just keep them.
+sh.trim: There. Neat as a pin. | Thank you for the shears, sweetie. You think of everything.
 sh.bare: I've taken it off. It was lovely, and now I'd like to look forward to the next. | Plain again. That's nice, too.
 sh.colors: rose #dd6480 | mother-of-pearl #f3e4ea | lavender #b79be6 | sea-glass #7fd0c4
 sh.guest: I've left my slippers at the door, sweetie. I'd hate to tread the tide through your house. | There, now I'm really visiting.
@@ -62,6 +71,8 @@ sh.back: Ha! Recaptured! I'd have you in my crew, you hairy scoundrel! | There's
 sh.rack: Stowed! Everything shipshape! ...Don't look under the bed. | Shoes on the rack, feet on the deck! Now it's a CABIN!
 sh.nails: {color}! The Council would FAINT! Should we show them? | {color}, all ten! I only sneezed the once! | What d'you think? {color}! It's what all the best smugglers are wearing!
 sh.cream: These feet have walked every deck in the fleet! They get the GOOD stuff! | Ooh, that's cold! Ooh, that's NICE! | All those years on deck, and they STILL get me where I'm going! | Careful, now. If I stand up too quick, I'll SKATE!
+sh.long: Ha! They're coming in NICELY! | I could climb the RIGGING with these! | LOOK at these beauties! I could open an OYSTER!
+sh.trim: Trimmed the sails! All ten of 'em! | Duck! That one went over the BOW!
 sh.bare: Scrubbed the decks! Clean toes! Fresh start! | It's off. I got it on the CAT. Don't ask which cat.
 sh.colors: pirate red #d0202e | doubloon gold #e9b52e | sea green #1fa58c | royal purple #7a35c8
 sh.guest: Shoes off, permission to come aboard! | I've docked them by yours! Mind the left one, she BITES!
@@ -77,6 +88,8 @@ sh.off: I'll let the hem out a little, and see what's under there. Oh! Feet! I'd
 sh.sun: Hush now. Even a loom rests. | I can feel every thread from here, and not one of them's pulling. | If I doze off, dear, don't let anybody wind me.
 sh.nails: {color}. I matched it to a thread I'm fond of. I shan't say whose. | It's {color}, dear. Ten small stitches, and none of them dropped. | There. {color}. I'd have done yours too, if you'd sat still.
 sh.cream: I hardly ever walk on them, dear. It's only manners. | A little for each. They do hold up the rest of me, now and then.
+sh.long: They've grown a little. Things do, dear, when you let them. | I could card wool with these. I've half a mind to. | My, what a length. I'd be sorry to cut a thing that's come so far.
+sh.trim: Snip. I only ever cut what's ready to go. | Good shears, these. I've put them back just where you had them.
 sh.bare: I've unpicked it. I'll start another in the morning. | Back to plain thread. It shows up the next color so nicely.
 sh.colors: heart-thread pink #ff8ad8 | spun gold #e8b648 | twilight violet #9a7be0 | sea-glass green #6fd0a8
 sh.towel: Oh, somebody's weaving! It's good, tight work. I'd be proud of it. | I'll sit here, dear. It'd be rude not to, with all those threads holding hands.

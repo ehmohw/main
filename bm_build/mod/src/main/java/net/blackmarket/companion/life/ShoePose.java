@@ -118,6 +118,13 @@ public final class ShoePose {
 		return p;
 	}
 
+	/** which of a bare leg's floats say what (shoes_art.py has the same): how long its nails are; when its toes began to go (the world's time, of 100000); how they are, which the client works out as it draws them; and for how long they go */
+	public static final int LENGTH = 6, BEGAN = 7, TOES = 8, TICKS = 9;
+	/** once there and back, the big one and then the rest */
+	public static final int WIGGLE = 26;
+	/** how its toes are, t ticks into a wiggle of so many: from -8 to 8, and 0 is still. It comes on gently and dies away */
+	public static float toes(float t, float ticks) { return t <= 0 || t >= ticks ? 0 : 8 * smooth(t / 9) * smooth((ticks - t) / 11) * (float) Math.sin(2 * Math.PI * t / WIGGLE); }
+
 	/** the nail that's being done, t ticks in: from the big toe out, a stroke or two for each */
 	static Vector3f toe(Rig r, Pose p, int i, float t) {
 		float n = Math.max(0, Math.min(4.99f, (t - (i == 0 ? 24 : 76)) / 6.4f)), at = (float) Math.floor(n), in = i == 0 ? 1 : -1;

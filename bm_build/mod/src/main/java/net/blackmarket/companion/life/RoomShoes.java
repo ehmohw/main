@@ -26,16 +26,19 @@ final class RoomShoes {
 	private RoomShoes() {}
 
 	// ------------------------------------------------------------------------------------------------ kept with the world
-	private static final class Data { Map<String, Integer> polish = new HashMap<>(); Set<String> gold = new HashSet<>(); boolean off; }
+	private static final class Data { Map<String, Integer> polish = new HashMap<>(); Set<String> gold = new HashSet<>(); Map<String, Nails> nails = new HashMap<>(); boolean off; }
+	/** cut: when they were last cut, by the world's time; held: how long they are while there are shears in its room, where they grow no longer (-1: there aren't any); said: the length it's had something to say about */
+	private static final class Nails { long cut; int held = -1, said; }
 	private static Data data = new Data();
 	private static Path file;
+	private static MinecraftServer server;
 	private static boolean dirty;
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
 	static void load(MinecraftServer s) {
 		file = s.getWorldPath(LevelResource.ROOT).resolve("data").resolve("bmcompanion_feet.json");
-		data = new Data(); dirty = false; AT.clear();
-		try { if (Files.exists(file)) { Data d = GSON.fromJson(Files.readString(file), Data.class); if (d != null && d.polish != null && d.gold != null) data = d; } }
+		data = new Data(); dirty = false; AT.clear(); server = s;
+		try { if (Files.exists(file)) { Data d = GSON.fromJson(Files.readString(file), Data.class); if (d != null && d.polish != null && d.gold != null && d.nails != null) data = d; } }
 		catch (Exception e) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: followers' nails didn't load: {}", e.toString()); }
 	}
 	static void save() {
@@ -60,10 +63,48 @@ final class RoomShoes {
 	static boolean gold(String owner, String key) { return data.gold.contains(owner + "|" + key); }
 	static void setGold(String owner, String key, boolean on) { if (on ? data.gold.add(owner + "|" + key) : data.gold.remove(owner + "|" + key)) dirty = true; }
 
+	// ------------------------------------------------------------------------------------------------ how long they've grown
+	/** the owner's: "Their toenails can visibly grow longer if the player doesn't leave a pair of shears in their room (3 tiers). They won't mind and there's no penalty to longer nails". Two days, five and nine of the world's own time (a night slept
+	 *  through isn't one, and the clock put back does nothing), and that's as long as they get. With shears in a chest in its room it keeps them short, and the shears stay where they are */
+	private static final long[] GROWN = { 0, 48000, 120000, 216000 };
+	private static long time() { return server == null ? 0 : server.overworld().getGameTime(); }
+	private static Nails nails(String owner, String key) { return data.nails.computeIfAbsent(owner + "|" + key, k -> { Nails n = new Nails(); n.cut = time(); dirty = true; return n; }); }
+	/** 0 (short) to 3: at home, or out on a beach */
+	static int length(String owner, String key) {
+		Nails n = nails(owner, key); int g = 0;
+		while (g < 3 && time() - n.cut >= GROWN[g + 1]) g++;
+		return n.held >= 0 ? Math.min(g, n.held) : g;
+	}
+	private static void cut(String owner, String key) { Nails n = nails(owner, key); n.cut = time(); n.said = 0; if (n.held > 0) n.held = 0; dirty = true; }
+	private static boolean shears(ServerLevel lv, Rooms.Live l) {
+		for (BlockPos b : l.scan.boxes) if (lv.getBlockEntity(b) instanceof net.minecraft.world.level.block.entity.ChestBlockEntity c) for (int k = 0; k < c.getContainerSize(); k++) if (c.getItem(k).is(net.minecraft.world.item.Items.SHEARS)) return true;
+		return false;
+	}
+	/** (live, now and then) are there shears for it? And a word when they're longer than they were: it likes them */
+	private static void grow(ServerLevel lv, Rooms.Live l, Feet x, ServerPlayer near) {
+		if (Life.now < x.nextLook) return;
+		x.nextLook = Life.now + 60;
+		String o = l.r.owner, key = l.r.key; Nails n = nails(o, key); int g = length(o, key);
+		boolean kit = shears(lv, l);
+		if (kit && n.held < 0) { n.held = g; dirty = true; }
+		else if (!kit && n.held >= 0) { n.cut = Math.max(n.cut, time() - GROWN[n.held]); n.held = -1; dirty = true; }        // (gone again: on they grow, from as long as they are)
+		if (kit && g > 0 && !Barefoot.off(l.host) && racks(lv, l).isEmpty()) { cut(o, key); return; }                         // (no rack, so nobody's to see it: but it's done)
+		List<String> w = Barefoot.words(key, "sh.long");
+		if (g > n.said && g <= w.size() && Barefoot.off(l.host) && !Barefoot.posed(l.host) && near.distanceTo(l.host) < 9 && Words.say(near, l.host, w.get(g - 1), Chatter.Kind.REACT, "happy", "")) { n.said = g; dirty = true; }
+	}
+	/** (/bmcompanion town grow) a length longer, there and then */
+	static boolean longer(Rooms.Live l) {
+		Nails n = nails(l.r.owner, l.r.key); int g = length(l.r.owner, l.r.key);
+		if (!Barefoot.goes(l.r.key) || g >= 3) return false;
+		n.cut = time() - GROWN[g + 1]; if (n.held >= 0) n.held = g + 1; dirty = true; return true;
+	}
+	/** (/bmcompanion town trim) */
+	static boolean trims(Rooms.Live l) { if (l.host == null || !Barefoot.off(l.host) || nails(l.r.owner, l.r.key).held < 0) return false; of(l).trimNow = true; of(l).nextTrim = 0; l.nextAct = 0; return true; }
+
 	// ------------------------------------------------------------------------------------------------ the rack
-	private static final class Coat { int color; String name = ""; float yaw; boolean begun; }
+	private static final class Coat { boolean trim; int color; String name = ""; float yaw; boolean begun; }
 	private static final class Feet {
-		boolean quick; int nextShoes, nextNails, lookAt = -1000; Coat coat; List<BlockPos> racks = List.of(); final Map<BlockPos, Integer> cannot = new HashMap<>();      // (cannot: a shelf it couldn't get to, till when)
+		boolean quick, trimNow; int nextLook, nextTrim, nextShoes, nextNails, lookAt = -1000; Coat coat; List<BlockPos> racks = List.of(); final Map<BlockPos, Integer> cannot = new HashMap<>();      // (cannot: a shelf it couldn't get to, till when)
 		int guest, until, nextCold; BlockPos rack; int slot; Vec3 spot; float yaw;                                  // (calling on somebody: 1 on its way to leave them, 2 taking them off, 3 done, 4 kept on, 5 going back for them)
 	}
 	private static final Map<Rooms.Live, Feet> AT = new WeakHashMap<>();
@@ -131,14 +172,15 @@ final class RoomShoes {
 			default -> {
 				if (x.coat != null && x.coat.begun) {
 					Coat c = x.coat; x.coat = null;
+					if (c.trim) { x.nextNails = Math.max(x.nextNails, Life.now + 1200); if (close) Words.say(near, f, Barefoot.word(l.r.key, "sh.trim"), Chatter.Kind.REACT, "happy", ""); Rooms.stop(l); return true; }
 					x.nextNails = Life.now + 30000 + Rooms.rnd(42000);                                // (a day and a half, or three)
 					if (close) Words.say(near, f, c.color == 0 ? Barefoot.word(l.r.key, "sh.bare") : Rooms.with(Objects.requireNonNullElse(Barefoot.word(l.r.key, "sh.nails"), ""), "{color}", c.name), Chatter.Kind.REACT, "happy", "");
 					Rooms.stop(l); return true;
 				}
 				if (!st.arrived && Life.now < l.taskUntil) return true;
-				if (!st.arrived || x.coat == null || !Barefoot.off(f) || !Barefoot.nails(f, x.coat.color, x.coat.yaw)) { x.coat = null; x.nextNails = Life.now + 1200; Rooms.stop(l); return true; }
+				if (!st.arrived || x.coat == null || !Barefoot.off(f) || !(x.coat.trim ? Barefoot.trim(f, x.coat.yaw) : Barefoot.nails(f, x.coat.color, x.coat.yaw))) { if (l.task.equals("ft:trim")) x.nextTrim = Life.now + 600; else x.nextNails = Life.now + 1200; x.coat = null; Rooms.stop(l); return true; }
 				x.coat.begun = true;
-				setPolish(l.r.owner, l.r.key, x.coat.color);
+				if (x.coat.trim) cut(l.r.owner, l.r.key); else setPolish(l.r.owner, l.r.key, x.coat.color);
 			}
 		}
 		return true;
@@ -235,12 +277,19 @@ final class RoomShoes {
 			else if (!Barefoot.off(f) && Barefoot.can(st)) Barefoot.never(st, l.r.owner, true);
 		}
 		if (l.visiting != null || !Life.free(st) || st.moveTo != null || !l.task.isEmpty()) return false;
+		grow(lv, l, x, near);
 		if (x.guest != 0) { x.guest = 0; if (Barefoot.off(f) && Barefoot.wearer(l.r.key) && !l.scan.cells.contains(BlockPos.containing(Barefoot.seatOf(f)))) Barefoot.leave(f, true); }      // (fetched home without them)
 		if (Barefoot.off(f)) {
 			x.quick = false;
 			if (cold(lv, l, st, x, near)) return true;
 			if (st.lying != 0 || Rooms.night(lv)) return false;
 			if (Barefoot.tires(f)) { to(l, st, "ft:on", null, Barefoot.seatOf(f)); return true; }
+			Nails n = nails(l.r.owner, l.r.key);
+			if (n.held >= 0 && Life.now >= x.nextTrim && Life.now >= l.nextAct && near.distanceTo(f) <= 20 && (x.trimNow || n.held > 0 || time() - n.cut > GROWN[1])) {       // (long, or it's been a while)
+				Coat c = new Coat(); c.trim = true; Vec3 to = room(l, c); x.trimNow = false;
+				if (to == null) x.nextTrim = Life.now + 2400;
+				else { x.coat = c; Rooms.task(l, st, "ft:trim", null, to, 200); return true; }
+			}
 			if (x.nextNails == 0) x.nextNails = Life.now + 1200 + Rooms.rnd(2400);
 			if (Life.now < x.nextNails || Life.now < l.nextAct || near.distanceTo(f) > 20) return false;
 			Coat c = coat(l);

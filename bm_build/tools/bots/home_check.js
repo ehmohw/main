@@ -1,5 +1,5 @@
 // What they do with what's in their room (mod life/Care, Size, Rooms.JUNK): teeth, a wash at the cauldron, weights, cooking at a furnace and a campfire, throwing something of their own out; and noticing the room's bigger or smaller (furniture along a wall doesn't count).
-// The modded server only. BM_PORT, BM_RCON, BM_BOT; [care,trash,size]
+// The modded server only. BM_PORT, BM_RCON, BM_BOT; [care,loo,trash,size]
 const { bot, rcon, sleep } = require('./lib_resp'); const fs = require('fs'), path = require('path');
 (async () => {
   const N = process.env.BM_BOT || 'HomeRat', only = process.argv[2] ? process.argv[2].split(',') : null, want = k => !only || only.includes(k), X = 37000, Y = -60, Z = 3000, near = `execute positioned ${X} ${Y} ${Z} run `, me = `execute as ${N} at @s run `;
@@ -18,6 +18,15 @@ const { bot, rcon, sleep } = require('./lib_resp'); const fs = require('fs'), pa
     for (const [k, key, n] of [['teeth', 'sc.teeth', 'teeth'], ['clean', 'sc.clean', 'a wash at the cauldron'], ['lift', 'sc.lift', 'weights'], ['grill', 'sc.cook', 'cooking at a furnace']]) { let r = '', g = ''; for (let i = 0; i < 4 && !g; i++) { clear(); r = await town(k); g = await heard(key, 7000); } ok(n, g, r + ' ' + g); }
     await run(`setblock ${X + 5} ${Y} ${Z} campfire`); await sleep(5000); let r = '', g = ''; for (let i = 0; i < 4 && !g; i++) { clear(); r = await town('grill'); g = await heard('sc.cook', 7000); } ok('and at a campfire', g, r + ' ' + g); await run(`setblock ${X + 5} ${Y} ${Z} air`);
     ok('the water is all there', /passed|count/i.test(await run(`execute if block ${X + 4} ${Y} ${Z + 4} water_cauldron[level=3]`)));
+  }
+  if (want('loo')) {
+    // (a trapdoor on a cauldron: gone to and stood at, and no longer a sink)
+    const C = `${X + 4} ${Y} ${Z + 4}`, at = async () => /passed|count/i.test(await run(`execute positioned ${X + 4.5} ${Y} ${Z + 4.5} if entity @e[tag=bm.rmpet,tag=bm.lfz,distance=..1.6]`));
+    for (const [n, b] of [['full', 'water_cauldron[level=3]'], ['empty', 'cauldron']]) {
+      await run(`setblock ${C} ${b}`); await run(`setblock ${X + 4} ${Y + 1} ${Z + 4} oak_trapdoor`); await sleep(5000); const w = await town('clean', 3); ok(`${n}, with a lid: nobody washes in it`, !/: yes/.test(w), w);
+      let r = '', g = false; for (let i = 0; i < 4 && !g; i++) { r = await town('loo'); for (let k = 0; k < 40 && !g; k++) { g = await at(); await sleep(150); } } ok(`${n}, with a lid: somebody goes`, g, r); await sleep(9000); ok('and is done with it', !(await at()));
+    }
+    await run(`setblock ${X + 4} ${Y + 1} ${Z + 4} air`); await sleep(5000); const r = await town('loo', 3); ok('no lid, no toilet', !/: yes/.test(r), r); await run(`setblock ${C} water_cauldron[level=3]`);
   }
   if (want('trash')) {
     const L = `${X - 5} ${Y} ${Z + 3}`, box = async () => { const o = { mine: [], stone: 0, raw: [] }; for (let k = 0; k < 27; k++) { const s = await run(`data get block ${L} Items[{Slot:${k}b}]`); const m = s.match(/bmb: "(\w+:\d+)/); if (m) { o.mine.push(m[1]); o.raw.push(s); } else if (/cobblestone/.test(s)) o.stone++; } return o; };

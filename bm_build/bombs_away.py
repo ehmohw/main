@@ -10,7 +10,7 @@ It takes the whole of the [feet] update out of the mod: its files, every line ta
 import glob, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); REALLY = '--really' in sys.argv
 SRC = HERE + '/mod/src/main/'
-FILES = [SRC + 'java/net/blackmarket/companion/life/' + n + '.java' for n in ('Barefoot', 'RoomShoes', 'ShoePose', 'Towels')] + [SRC + 'resources/data/bmcompanion/shoes.txt', HERE + '/shoes_art.py', HERE + '/tools/bots/shoes_check.js']
+FILES = [SRC + 'java/net/blackmarket/companion/life/' + n + '.java' for n in ('Barefoot', 'RoomShoes', 'ShoePose', 'Towels')] + [SRC + 'resources/data/bmcompanion/shoes.txt', HERE + '/shoes_art.py', HERE + '/tools/bots/shoes_check.js', HERE + '/mod/src/client/java/net/blackmarket/companion/mixin/client/ToesMixin.java']
 TAG = re.compile(r'\s*(?://|#)\s*\[feet\](?: was: (.*))?\s*$')
 
 def lines(p):
@@ -40,13 +40,14 @@ for p in FILES:
         if REALLY: os.remove(p)
 for p in glob.glob(HERE + '/mod/src/**/*.java', recursive=True) + glob.glob(HERE + '/*.py'):
     if p not in FILES and p != os.path.abspath(__file__): save(p, *lines(p))
+for p in glob.glob(HERE + '/mod/src/client/resources/*.mixins.json'): t = open(p, encoding='utf-8').read(); save(p, t.count('"ToesMixin", '), t.replace('"ToesMixin", ', ''))
 p = HERE + '/tools/bots/README.md'
 t = open(p, encoding='utf-8').read().split('\n'); k = [l for l in t if '[feet]' not in l]; save(p, len(t) - len(k), '\n'.join(k))
 save(ROOT + '/CLAUDE.md', *notes(ROOT + '/CLAUDE.md'))
 rp = HERE + '/out_p2/BlackMarket_RP'
 if os.path.isdir(rp):
     A = rp + '/assets/bm/'; gone = []
-    for d, pat in ((A + 'items/', r'(unshod_|polish_|shoe_).*_leg[rl].*'), (A + 'models/', r'(unshod_|polish_|shoe_|foot_|toes\d?_|nails\d?_|gold_).*_leg[rl].*'), (A + 'textures/', r'(shoe_inside|toenail)\..*')):
+    for d, pat in ((A + 'items/', r'(unshod_|polish_|shoe_).*_leg[rl].*'), (A + 'models/', r'(unshod_|polish_|shoe_|foot_|toes[\d_]*_|nails[\d_]*_|gold_).*_leg[rl].*'), (A + 'textures/', r'(shoe_inside|toenail)\..*')):
         for b, _, fs in os.walk(d): gone += [os.path.join(b, f) for f in fs if re.fullmatch(pat, f)]
     print(f'{len(gone):4}  models and textures in the built pack')
     if REALLY:
