@@ -242,6 +242,7 @@ public final class RoomLife {
 	/** right in front of it, on the side it's come from (never across the top of it) */
 	private static Vec3 by(Live l, BlockPos b) { return side(l, b, 0); }
 	/** (n: the first choice, the next, ...) the sides of it there's room at: the ones it can walk to first, and of those the nearest. (null: there's no more of them) */
+	static Vec3 beside(Live l, BlockPos b) { return side(l, b, 0); }
 	private static Vec3 side(Live l, BlockPos b, int n) {
 		record Side(Vec3 at, boolean way, double far) {}
 		List<Side> all = new ArrayList<>();

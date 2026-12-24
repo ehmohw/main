@@ -54,7 +54,7 @@ final class Care {
 		k.removeIf(x -> done(lv, l, x, w));
 		return k.isEmpty() ? null : k.get(Rooms.rnd(k.size()));
 	}
-	private static boolean feet(Rooms.Live l, Life.S st) { return GROWN.contains(l.r.key) && Barefoot.off(st.f); }   // [feet]
+	private static boolean feet(Rooms.Live l, Life.S st) { return GROWN.contains(l.r.key) && Barefoot.bare(st.f); }   // [feet]
 	/** (a command) is that one of hers, as she is? */
 	static boolean may(Rooms.Live l, Life.S st, String what) {
 		if (what.equals("cream")) return feet(l, st) && can(st);   // [feet]

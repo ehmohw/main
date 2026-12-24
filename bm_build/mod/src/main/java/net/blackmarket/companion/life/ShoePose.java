@@ -118,8 +118,45 @@ public final class ShoePose {
 		return p;
 	}
 
+	/** SOCKS: one foot and then the other, each so long; off, on, or off with the old and on with the new */
+	public static final int SAT = 12, SOCK = 32, SOCK0 = 14, TOE_OFF = 18, TOE_ON = 11;
+	static int feet(String what) { return what.equals("sockswap") ? 4 : 2; }
+	static boolean puts(String what, int step) { return what.equals("sockon") || what.equals("sockswap") && step > 1; }
+	public static int sockEnd(String what) { return SOCK0 + SOCK * feet(what) + 8; }
+	/** along its foot, from the cuff (0) round the heel to the toes (1) */
+	static Vector3f grip(Rig r, Pose p, int i, float s) {
+		float k = r.k(), y = s < 0.45f ? 3.1f + (0.9f - 3.1f) * s / 0.45f : 0.9f + (0.45f - 0.9f) * (s - 0.45f) / 0.55f, z = s < 0.45f ? 0.2f * s / 0.45f : 0.2f + 3.1f * (s - 0.45f) / 0.55f;
+		return new Vector3f(0, y * k, z * k).rotate(p.to.get(i == 0 ? "legr" : "legl")).add(p.foot[i]);
+	}
+	/** by its side, where they're dropped, and picked up from */
+	static Vector3f aside(int i) { return new Vector3f(-0.52f - 0.10f * i, 0.10f, 0.12f + 0.26f * i); }
+	static Pose socks(Rig r, String what, float t, float clock) {
+		Pose p = new Pose(); float down = down(r), drop = key(t, 0, 0, 12, down); float[] on = new float[2]; int n = feet(what);
+		for (int s = 0; s < n; s++) on[s % 2] += key(t - SOCK0 - SOCK * s, 0, 0, 7, 1, SOCK - 7, 1, SOCK, 0);
+		float both = Math.min(1, on[0] + on[1]), lean = 18 * both + key(t, 0, 0, 8, 6);
+		p.shift.set(0, -drop, 0); p.fold = drop / down;
+		Quaternionf body = new Quaternionf().rotateY((6 * on[1] - 6 * on[0]) * D).rotateX(lean * D);
+		p.to.put("body", body); p.to.put("chest", body); p.to.put("skirt", new Quaternionf());
+		for (int i = 0; i < 2; i++) p.leg[i] = key(t, 0, 0, 12, -83) - 34 * on[i];
+		legs(p, r, drop, 0, 0);
+		float waist = r.waist() * r.k() - drop; Vector3f right = new Vector3f(-0.12f, waist + 0.14f, 0.28f), left = new Vector3f(0.12f, waist + 0.14f, 0.28f);
+		int s = (int) Math.floor((t - SOCK0) / SOCK);
+		if (s >= 0 && s < n) {
+			int i = s % 2; float u = t - SOCK0 - SOCK * s; boolean puts = puts(what, s);
+			float at = puts ? key(u, 0, 1, TOE_ON, 1, 23, 0) : key(u, 0, 0, 8, 0, TOE_OFF, 1), tug = puts || u < 8 || u > TOE_OFF ? 0 : 0.04f * (float) Math.sin(u * 1.9);
+			Vector3f g = grip(r, p, i, Math.max(0, at + tug));
+			right.lerp(new Vector3f(g).add(-0.07f, 0.03f, 0), on[i]); left.lerp(new Vector3f(g).add(0.07f, 0.03f, 0), on[i]);
+			right.lerp(aside(i), puts ? key(u, 0, 1, 2, 1, 9, 0) : key(u, TOE_OFF, 0, 25, 1, SOCK - 1, 0));       // (got from its side; or dropped there)
+		}
+		arm(p, r, 0, right, body, waist); arm(p, r, 1, left, body, waist);
+		p.to.put("head", new Quaternionf().rotateY((8 * on[1] - 8 * on[0]) * D).rotateX((lean * 0.35f + 8 * both + 4) * D));
+		return p;
+	}
+
 	/** which of a bare leg's floats say what (shoes_art.py has the same): how long its nails are; when its toes began to go (the world's time, of 100000); how they are, which the client works out as it draws them; and for how long they go */
 	public static final int LENGTH = 6, BEGAN = 7, TOES = 8, TICKS = 9;
+	/** how far a flip-flop's sole hangs (client: Flops) */
+	public static final int FLAP = 10;
 	/** once there and back, the big one and then the rest */
 	public static final int WIGGLE = 26;
 	/** how its toes are, t ticks into a wiggle of so many: from -8 to 8, and 0 is still. It comes on gently and dies away */
@@ -187,6 +224,8 @@ public final class ShoePose {
 		Rig r = w.length < 5 ? null : of(key, w[4].equals("gown"));
 		if (r == null) return null;
 		if (w[1].equals("nails")) return nails(r, el, clock);
+		if (w[1].endsWith("+")) return socks(r, w[1].substring(0, w[1].length() - 1), el + SAT, clock);          // (sat down already)
+		if (w[1].startsWith("sock")) return socks(r, w[1], el, clock);
 		if (w[1].equals("cream")) return cream(r, el, clock);
 		if (w[1].equals("rest")) { Pose p = at(r, false, TIMES.end + 2 + el, clock); p.fold = smooth(el / 14); return p; }      // (nothing to take off: straight down)
 		Pose p = at(r, w[2].equals("shelf"), w[1].equals("on") ? Math.max(0, times(r).end - el * BACK) : el, clock);

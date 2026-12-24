@@ -27,7 +27,7 @@ import java.util.Map;
  * 3.7q: DECORATIONS OF YOUR OWN. The owner: "shift + left click lets you pick it up and keep it. the follower will place a new one down. this is how you can collect the items to decorate with yourself."
  * Each is a piece of paper that looks like the thing (worth nothing, and nothing new to the game). Right-click the ground with it (a string of lights: a wall) and it's there, for good: a display and a box to punch, both the game's own, kept with the world. Punch it, and it's back in your pocket.
  */
-final class Decor {
+public final class Decor {
 	private Decor() {}
 
 	static final String PUT = "bm.hput";
@@ -43,6 +43,7 @@ final class Decor {
 		piece("door_xmas", "bm:home_wreath", "Christmas Wreath", 0.8, 0.5, 0.55, On.DOOR); piece("door_halloween", "bm:home_wreath_h", "Spooky Wreath", 0.8, 0.5, 0.55, On.DOOR); piece("door_easter", "bm:home_wreath_e", "Flower Wreath", 0.8, 0.5, 0.55, On.DOOR);
 		piece("hang_xmas", "bm:home_mistletoe", "Mistletoe", 0.6, 0.5, 0.6, On.CEILING); piece("hang_halloween", "bm:home_bats", "Paper Bats", 0.95, 0.7, 0.9, On.CEILING); piece("hang_easter", "bm:home_eggs", "Hanging Eggs", 0.85, 0.7, 0.8, On.CEILING);
 		piece("wall_xmas", "bm:home_stockings", "Stockings", 0.95, 0.5, 0.7, On.WALL); piece("wall_halloween", "bm:home_boo", "\"BOO\" Sign", 0.95, 0.5, 0.6, On.WALL); piece("wall_easter", "bm:home_hop", "Paper Bunny", 0.85, 0.5, 0.8, On.WALL);
+		piece("hypnotron", "bm:hypnotron", "Hypno-Tron Screen", 1, 0.9, 0.9, On.WALL);      // (from /bmcompanion hypnotron, and nowhere else. It does nothing, yet)
 		piece("floor_xmas", "bm:home_canes", "Candy Canes", 0.95, 0.6, 0.9, On.FLOOR); piece("floor_halloween", "bm:home_grave", "Gravestone", 0.95, 0.8, 0.8, On.FLOOR); piece("floor_easter", "bm:home_bunny", "Chocolate Bunny", 0.75, 0.6, 0.75, On.FLOOR);
 	}
 
@@ -114,6 +115,11 @@ final class Decor {
 		Life.at(p, "playsound minecraft:entity.item.pickup neutral @s ~ ~ ~ 0.5 1.2");
 	}
 
+	/** /bmcompanion hypnotron: the owner: "a hidden hypno-tron screen item that can be placed on walls, only obtainable through an admin command. No use for now" */
+	public static com.mojang.brigadier.builder.LiteralArgumentBuilder<net.minecraft.commands.CommandSourceStack> command() {
+		return net.minecraft.commands.Commands.literal("hypnotron").requires(net.minecraft.commands.Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_ADMIN)))
+			.executes(x -> { give(x.getSource().getPlayerOrException(), item("hypnotron", 1)); return 1; });
+	}
 	static void init() {
 		net.blackmarket.companion.body.Present.watch(DOOR);
 		net.fabricmc.fabric.api.event.player.UseEntityCallback.EVENT.register((player, level, hand, e, hit) -> {

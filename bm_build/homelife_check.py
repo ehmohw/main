@@ -10,7 +10,7 @@ if '--leet' in sys.argv:
         elif who == 'glitch' and ': ' in l and l[0] != '#' and not l.startswith(('hd.as', 'hw.gift')): k, v = l.split(': ', 1); l = k + ': ' + ''.join(p if p.startswith('{') else p.upper().translate(M) for p in re.split(r'(\{\w+\})', v))
         out.append(l)
     s = '\n'.join(out); open(F, 'w', encoding='utf-8').write(s)
-SLOTS = {'pf.hit': 'other', 'tk.ask': 'other trick', 'tk.good': '', 'tk.not': '', 'tk.treat': 'other', 'tk.belly': 'other', 'tk.do': 'other', 'tk.no': 'other', 'hd.gift': 'other', 'hd.ta': 'other', 'hd.boo': 'costume', 'hd.trick': 'other', 'hd.treat': 'other', 'wd.mob': 'mob', 'sg.pair': 'other', 'ty.say': 'other', 'hw.in': 'other gift', 'hw.ta': 'other', 'rg.miss': 'what', 'rm.tell': 'what', 'rm.no': 'other'}
+SLOTS = {'pf.hit': 'other', 'tk.ask': 'other trick', 'tk.good': '', 'tk.not': '', 'tk.treat': 'other', 'tk.belly': 'other', 'tk.do': 'other', 'tk.no': 'other', 'hd.gift': 'other', 'hd.ta': 'other', 'hd.boo': 'costume', 'hd.trick': 'other', 'hd.treat': 'other', 'wd.mob': 'mob', 'sg.pair': 'other', 'ty.say': 'other', 'sk.see': 'other', 'hw.in': 'other gift', 'hw.ta': 'other', 'rg.miss': 'what', 'rm.tell': 'what', 'rm.no': 'other'}
 MUST = {'tk.ask': 'trick', 'wd.mob': 'mob', 'hd.boo': 'costume', 'hw.in': 'gift', 'rg.miss': 'what', 'rm.tell': 'what'}
 D = {}; who = ''; bad = 0
 def no(*a):
