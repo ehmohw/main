@@ -39,6 +39,8 @@ final class Touch {
 		// (3.4l) a mob a player named (bm.named, the pack's) is nobody's foe: nothing a follower does - its bite, its bolt, its
 		// trident in flight - lands on it (the pack's own selectors skip it; this catches the blows that don't go through one)
 		ServerLivingEntityEvents.ALLOW_DAMAGE.register((victim, src, amt) -> {
+			// (3.7q, the owner: "I can hit followers in their rooms by punching them, please change that so they cant be hurt": whoever's at home, by nobody and nothing)
+			if (victim.entityTags().contains(Rooms.PET) && !src.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) return false;
 			if (!victim.entityTags().contains("bm.named")) return true;
 			return !(follower(src.getEntity()) || follower(src.getDirectEntity())
 					|| (src.getDirectEntity() instanceof net.minecraft.world.entity.projectile.Projectile pr && follower(pr.getOwner())));
@@ -46,7 +48,7 @@ final class Touch {
 		AttackEntityCallback.EVENT.register((player, level, hand, target, hit) -> {
 			if (level.isClientSide()) return InteractionResult.PASS;
 			// (its body only: a click box takes no damage, and the pack reads punches on those - menus, picking up)
-			if (target instanceof TamableAnimal f && f.getOwner() == player && f.entityTags().stream().anyMatch(t -> t.startsWith("bm."))) return InteractionResult.FAIL;
+			if (target instanceof TamableAnimal f && (f.getOwner() == player || f.entityTags().contains(Rooms.PET)) && f.entityTags().stream().anyMatch(t -> t.startsWith("bm."))) return InteractionResult.FAIL;
 			return InteractionResult.PASS;
 		});
 		// (3.5t, the owner: "there's [no] way to mount KillerWatt if his item has been added to the ratpack" - his Spark and Apophiss's Oath

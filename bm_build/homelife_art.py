@@ -81,7 +81,38 @@ def ghost():
     return e
 
 
-def models(): return {'home_tree': tree(), 'home_wreath': wreath(), 'home_present_0': present('r', 'y'), 'home_present_1': present('b', 'w'), 'home_present_2': present('h', 'r'), 'home_broom': broom(), 'home_witch': witch(), 'home_santa': santa(), 'home_ghost': ghost()}
+# ---- colored lights, strung along the tops of the walls (life/Holidays.string): one block of wall or three in a row, against the wall behind. The owner: "Red, blue, green, & yellow for Christmas / Black, Orange & Purple for halloween / yellow, blue, & pink for Easter"
+LIGHTS = {'xmas': ('#ff3b3b', '#3f8bff', '#3fe05a', '#ffe14a'), 'halloween': ('#2b2238', '#ff8a1e', '#a24bff'), 'easter': ('#ffe96b', '#6cc4ff', '#ff9ad0')}
+def shade(h, k): c = [int(h[i:i + 2], 16) for i in (1, 3, 5)]; return tuple(max(0, min(255, int(v * k + (255 * (k - 1) * .35 if k > 1 else 0)))) for v in c) + (255,)
+def lightsheet():
+    """two frames: every other bulb bright, and then the others (it fades from one to the next)"""
+    im = Image.new('RGBA', (16, 32), (0, 0, 0, 0))
+    for f in (0, 1):
+        n = 0
+        for cs in LIGHTS.values():
+            for c in cs:
+                for ph in (0, 1):
+                    x, y = n % 8 * 2, n // 8 * 2; n += 1
+                    for i in range(2):
+                        for j in range(2): im.putpixel((x + i, f * 16 + y + j), shade(c, (1.25 if ph == f else .72) * (1.06 if j == 0 else .94)))
+        for i in range(2):
+            for j in range(2): im.putpixel((14 + i, f * 16 + 14 + j), (31, 46, 34, 255))
+    return im
+def lights(season, long):
+    cs = LIGHTS[season]; base = 2 * sum(len(LIGHTS[k]) for k in list(LIGHTS)[:list(LIGHTS).index(season)]); n = len(cs); e = []
+    def part(a, b, u): u, v = u % 8 * 2, u // 8 * 2; e.append({'from': [round(x, 3) for x in a], 'to': [round(x, 3) for x in b], 'faces': {f: {'uv': [u, v, u + 2, v + 2], 'texture': '#l'} for f in ALL}})
+    sag = lambda x: 14.4 - 2 * math.sin(math.pi * ((x % 16) / 16))
+    for k in range(long):
+        o = 16 * k - (16 if long == 3 else 0)
+        for i in range(8): y = sag(2 * i + 1); part((o + 2 * i, y - .22, 15.2), (o + 2 * i + 2, y + .22, 15.65), 63)
+        for i in range(n):
+            x = (i + .5) * 16 / n; y = sag(x); c = base + 2 * i + (k * n + i) % 2
+            part((o + x - .4, y - .9, 15.0), (o + x + .4, y, 15.8), 63); part((o + x - .75, y - 2.9, 14.6), (o + x + .75, y - .9, 15.95), c)
+    return e
+def basket(): return [box((3, 0, 3), (13, 1, 13), 'n'), box((3, 1, 3), (13, 5, 4), 's'), box((3, 1, 12), (13, 5, 13), 's'), box((3, 1, 4), (4, 5, 12), 's'), box((12, 1, 4), (13, 5, 12), 's'), box((4, 1, 4), (12, 3.6, 12), 'h'), box((7.4, 4, 2.7), (8.6, 12, 3.7), 'n'), box((7.4, 4, 12.3), (8.6, 12, 13.3), 'n'), box((7.4, 11.4, 3), (8.6, 12.5, 13), 'n'), box((6.6, 11, 7), (9.4, 13.4, 9), 'r')] + [b for x, z, k in ((5.6, 6, 'y'), (9.6, 5.8, 'b'), (6.4, 10, 'r'), (10.4, 9.8, 'w')) for b in (box((x - 1.1, 3.4, z - 1.1), (x + 1.1, 6, z + 1.1), k), box((x - .7, 6, z - .7), (x + .7, 6.6, z + .7), k))]
+
+
+def models(): return {'home_basket': basket(), 'home_tree': tree(), 'home_wreath': wreath(), 'home_present_0': present('r', 'y'), 'home_present_1': present('b', 'w'), 'home_present_2': present('h', 'r'), 'home_broom': broom(), 'home_witch': witch(), 'home_santa': santa(), 'home_ghost': ghost()}
 
 
 def apply(root):
@@ -90,6 +121,12 @@ def apply(root):
         for b in e: assert all(-16 <= v <= 32 for v in b['from'] + b['to']), n
         json.dump({'textures': {'c': 'bm:block/homelife', 'particle': 'bm:block/homelife'}, 'elements': e}, open(A + f'models/item/{n}.json', 'w'), separators=(',', ':'))
         json.dump({'model': {'type': 'minecraft:model', 'model': f'bm:item/{n}'}}, open(A + f'items/{n}.json', 'w'), separators=(',', ':'))
+    lightsheet().save(A + 'textures/block/homelights.png'); json.dump({'animation': {'interpolate': True, 'frametime': 24}}, open(A + 'textures/block/homelights.png.mcmeta', 'w'))
+    for s in LIGHTS:
+        for long in (1, 3):
+            n = f'home_lights_{s}_{long}'
+            json.dump({'textures': {'l': 'bm:block/homelights', 'particle': 'bm:block/homelights'}, 'elements': lights(s, long)}, open(A + f'models/item/{n}.json', 'w'), separators=(',', ':'))
+            json.dump({'model': {'type': 'minecraft:model', 'model': f'bm:item/{n}'}}, open(A + f'items/{n}.json', 'w'), separators=(',', ':'))
     print('homelife_art:', len(models()), 'models')
 
 

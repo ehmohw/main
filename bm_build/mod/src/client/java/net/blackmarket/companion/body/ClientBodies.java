@@ -78,7 +78,7 @@ public final class ClientBodies {
 		CompoundTag t = cd.copyTag();
 		if (!t.getBooleanOr("bmwear", false)) return bone;
 		float s = t.getFloatOr("s", 1);
-		var fit = new com.mojang.math.Transformation(new org.joml.Vector3f(t.getFloatOr("x", 0), t.getFloatOr("y", 0), t.getFloatOr("z", 0)), null, new org.joml.Vector3f(s, s, s), null);
+		var fit = new com.mojang.math.Transformation(new org.joml.Vector3f(t.getFloatOr("x", 0), t.getFloatOr("y", 0), t.getFloatOr("z", 0)), new org.joml.Quaternionf().rotateZ((float) Math.toRadians(t.getFloatOr("r", 0))), new org.joml.Vector3f(s, s, s), null);
 		return pt -> bone.get(pt).compose(fit);
 	}
 

@@ -31,7 +31,8 @@ final class Tidy {
 	/** (RoomLife.end) it's finished with that, and hasn't cleared up after itself */
 	static void drop(ServerLevel lv, Rooms.Live l, Life.S st, String did, boolean asked) {
 		if (neat(l.r.key) || l.visiting != null || !asked && (!l.h.moved || !Life.chance(0.5)) || in(l).size() >= 4) return;
-		String item = switch (did) { case "snack" -> "minecraft:" + Away.FOOD.getOrDefault(l.r.key, "bread"); case "read", "prone" -> "minecraft:paper"; case "tea" -> "bm:tea_cup"; case "hobby" -> "minecraft:string"; default -> List.of("minecraft:paper", "minecraft:stick", "minecraft:feather", "minecraft:leather_boots").get(Rooms.rnd(4)); };
+		// (crumbs and scraps: a cup, a stick or a boot looked like something thrown out, and left lying)
+		String item = did.equals("snack") || did.equals("tea") ? "minecraft:" + Away.FOOD.getOrDefault(l.r.key, "bread") : "minecraft:paper";
 		int n = item.equals("bm:tea_cup") ? 1 : 1 + Rooms.rnd(2);
 		for (int i = 0; i < n; i++) {
 			double a = Rooms.rnd(360) * Math.PI / 180, d = 0.45 + Rooms.rnd(30) / 100.0;
@@ -41,7 +42,7 @@ final class Tidy {
 			Bit x = new Bit(); x.by = l.r.key; x.at = new Vec3(at.x, b.getY() + (cup ? 0.12 : 0.02 + i * 0.01), at.z);
 			x.p = Seat.prop(lv, x.at, Rooms.rnd(360), Props.stack(item));
 			if (x.p == null) continue;
-			x.p.landed = true; Seat.turn(x.p.e, cup ? new Quaternionf() : new Quaternionf().rotateX((float) Math.PI / 2), cup ? 0.26f : 0.34f, 0);
+			x.p.landed = true; Seat.turn(x.p.e, cup ? new Quaternionf() : new Quaternionf().rotateX((float) Math.PI / 2), cup ? 0.26f : 0.17f, 0);
 			BITS.add(x);
 		}
 		if (DEBUG) net.blackmarket.companion.BMCompanion.LOG.info("TIDY {} drops {} x{}: {} in here, {} in all", l.r.key, item, n, in(l).size(), BITS.size());
@@ -128,7 +129,7 @@ final class Tidy {
 		if (BITS.isEmpty() || Life.now % 200 >= 20) return;
 		for (Bit b : List.copyOf(BITS)) {
 			boolean gone = b.p.done || b.p.e == null || b.p.e.isRemoved();
-			if (!gone && Life.now - b.since > 14000 && b.p.e.level() instanceof ServerLevel lv && Trips.unseen(lv, b.at)) { b.p.discard(); gone = true; }
+			if (!gone && Life.now - b.since > 4800 && b.p.e.level() instanceof ServerLevel lv && Trips.unseen(lv, b.at)) { b.p.discard(); gone = true; }
 			if (gone) { BITS.remove(b); if (DEBUG) net.blackmarket.companion.BMCompanion.LOG.info("TIDY: one of {}'s is gone, after {}", b.by, Life.now - b.since); }
 		}
 	}

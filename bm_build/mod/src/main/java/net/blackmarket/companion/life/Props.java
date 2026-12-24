@@ -37,6 +37,7 @@ final class Props {
 		String cur = "";
 		// 3.4e: a held prop (a doll, a coin, a cake, a stick): it follows its holder - at off (x left, y up, z forward), or
 		// tossed up and caught (flip), turning (spin), over their head (over); handed on (give) it flies across to the new one
+		Display bone;                                   // (3.7q: in an animal's mouth: drawn there by the client, as the head goes. mouth)
 		Entity holder; Vec3 off; String motion; Entity was; int gaveAt = -1000; float spin;
 
 		void discard() {
@@ -123,6 +124,28 @@ final class Props {
 		return p;
 	}
 
+	/** 3.7q, the owner: "snacks (like bones) don't fit properly in a pet follower's mouth" (it hung in the air about where the head was joined on, and showed in its cheek). Across the front of its own snout, held between its teeth, both ends sticking out; and it goes with the head (the client's doing, as a Champion's regalia is). Null: there's no telling where its mouth is */
+	static Prop mouth(Life.S st, String item, int ticks) {
+		String role = !(st.r.j.get("bones") instanceof com.google.gson.JsonObject b) || !b.has("head") || b.get("head").isJsonNull() ? "head" : b.get("head").getAsString();
+		Display.ItemDisplay head = Seat.part(st.f, role);
+		float[][] all = head == null ? null : net.blackmarket.companion.body.Geom.boxesOf(head);
+		if (all == null || all.length == 0) return null;
+		float[] s = null;                                                                        // (the snout: what sticks out furthest in front, below the eyes)
+		float low = 1e9f, high = -1e9f; for (float[] b : all) { low = Math.min(low, b[1]); high = Math.max(high, b[4]); }
+		for (float[] b : all) if (b[1] < low + (high - low) * 0.4f && b[3] - b[0] > 0.08f && (s == null || b[2] < s[2] - 0.004f)) s = b;
+		if (s == null) return null;
+		float w = s[3] - s[0], size = Math.max(0.24f, Math.min(0.5f, w * 1.75f));
+		ItemStack it = stack(item);
+		var t = new net.minecraft.nbt.CompoundTag(); t.putString("a", st.r.pre + role); t.putBoolean("bmwear", true);
+		t.putFloat("x", -(s[0] + s[3]) / 2); t.putFloat("y", s[1] + (s[4] - s[1]) * 0.22f); t.putFloat("z", -s[2] - 0.035f); t.putFloat("s", size); t.putFloat("r", 45);
+		net.minecraft.world.item.component.CustomData.set(DataComponents.CUSTOM_DATA, it, t);
+		Prop p = new Prop(); p.from = head.position(); p.landed = true; p.bone = head; p.t0 = Life.now; p.dur = Math.max(10, ticks); p.item = it;
+		p.e = spawn((ServerLevel) st.f.level(), p.from, "item_display:\"none\",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0f,0f,0f]}");
+		if (p.e == null) return null;
+		p.e.getSlot(0).set(it.copy()); ALL.add(p); net.blackmarket.companion.body.Bodies.soon();
+		return p;
+	}
+
 	/** where a held prop is now (its holder's off, turned with the holder's body) */
 	static Vec3 at(Prop p, int el) {
 		Entity h = p.holder;
@@ -179,13 +202,14 @@ final class Props {
 	}
 
 	/** 3.7l: what's held outside a scene (a cup, a book, the food they tempt you with) was put there and never moved again, nor taken away when its time was up */
-	static void loose() { for (Prop p : List.copyOf(ALL)) if (p.holder != null && !p.scene && !p.done) tick(p); }
+	static void loose() { for (Prop p : List.copyOf(ALL)) if ((p.holder != null || p.bone != null) && !p.scene && !p.done) tick(p); }
 
 	/** each tick: the flight and landing, or the sketch's path */
 	static void tick(Prop p) {
 		if (p.done) return;
 		if (p.e == null || p.e.isRemoved()) { p.done = true; return; }
 		int el = Life.now - p.t0;
+		if (p.bone != null) { if (el >= p.dur || p.bone.isRemoved()) p.discard(); else p.e.setPos(p.bone.position()); return; }
 		if (p.holder != null) {
 			if (el >= p.dur || !p.holder.isAlive()) { Life.at(p.e, "particle minecraft:poof ~ ~ ~ 0.1 0.1 0.1 0.01 4"); p.discard(); return; }
 			float yaw = p.holder instanceof net.minecraft.world.entity.LivingEntity le ? le.yBodyRot : p.holder.getYRot();

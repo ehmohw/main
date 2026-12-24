@@ -155,7 +155,7 @@ public final class Bodies {
 	private static final java.util.Set<String> SET_DOWN = java.util.Set.of("bm.pmstd", "bm.dolld", "bm.emmad", "bm.dstat", "bm.gstat", "bm.knsd", "bm.lepd", "bm.cabprop", "bm.apedestal", "bm.ashow",
 		"bm.don_pen", "bm.don_plate", "bm.frog_hut", "bm.frog_plate", "bm.p29disp", "bm.kttoy", "bm.ezcrumb", "bm.mzanv", "bm.sxmound", "bm.svanc", "bm.omttl", "bm.boomd", "bm.gxcage", "bm.xc_cyan", "bm.xc_green", "bm.xc_red", "bm.xc_violet",
 		"bm.apspit", "bm.apfire", "bm.apglob", "bm.kxboulder", "bm.tuharp", "bm.rwshell", "bm.axfl",
-		"bm.vxw", "bm.vxpy");          // (3.7a, the owner: "vexis is teleporting the broken mech with him in phase 2": the warframe's wreck and the pylons, by Vexis's own bm.vx.. tags)
+		"bm.vxw", "bm.vxpy", "bm.hput");          // (3.7a, the owner: "vexis is teleporting the broken mech with him in phase 2": the warframe's wreck and the pylons, by Vexis's own bm.vx.. tags)
 
 	static boolean skipPart(Display d) {
 		var tags = d.entityTags();

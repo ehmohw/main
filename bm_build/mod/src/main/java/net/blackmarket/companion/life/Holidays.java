@@ -31,6 +31,8 @@ import java.util.UUID;
  * 3.7p: THE REAL HOLIDAYS, by the real calendar. The owner said yes to all of it.
  *   CHRISTMAS    (Dec 10 to Jan 2) a tree in the room and a wreath in an empty frame, put up by whoever lives there, and gone again after. The 24th to the 26th they get together and give each other presents (what they're given stays: a keepsake, up in their room), and each has one for you, once a year.
  *   HALLOWEEN    (Oct 20 to 31) a jack-o'-lantern; from the 25th they're in costume at home, and of an evening they go from door to door.
+ *   EASTER       (two weeks before the Sunday, and the day after) a basket of eggs.
+ *   And for all of them, colored lights strung along the tops of the walls (string): the owner's own idea, and colors.
  *   NEW YEAR'S   (Dec 31 and Jan 1) they stay up, get together, and count down to midnight - the world's midnight, once each real day; and there are rockets.
  * All that's put up is paper (nothing worth taking), or a picture of a thing. /bmcompanion town xmas | halloween | newyear makes it that day till the server stops; offseason, no day at all; today, whatever it really is. Lines: homelife.txt (hd.*).
  */
@@ -38,12 +40,12 @@ final class Holidays {
 	private Holidays() {}
 
 	private static String forced = "";
-	private static final class Deck { final List<Props.Prop> all = new ArrayList<>(); BlockPos at; Props.Prop hat; Display bone; String season = ""; int retry; }
+	private static final class Deck { final List<Props.Prop> all = new ArrayList<>(), lights = new ArrayList<>(); String strung = ""; Rooms.Scan looked; BlockPos at; Vec3 pos; net.minecraft.world.entity.Interaction hit; Props.Prop hat; Display bone; String season = ""; int retry; }
 	private static final Map<Rooms.Live, Deck> DECKS = new HashMap<>();
 	private static final int FROM = 17800, MIDNIGHT = 18000;
 
-	static void stopping() { for (Deck d : DECKS.values()) bare(d); DECKS.clear(); forced = ""; }
-	static void force(String s) { forced = s; for (Rooms.Live l : Rooms.LIVE.values()) if (l.h != null) l.h.decked = l.h.decked.isEmpty() ? "" : "?"; }
+	static void stopping() { for (Deck d : DECKS.values()) bare(d); DECKS.clear(); MOVING.clear(); forced = ""; }
+	static void force(String s) { forced = s; for (Rooms.Live l : Rooms.LIVE.values()) if (l.h != null) { l.h.decked = l.h.decked.isEmpty() ? "" : "?"; l.h.noTree = l.h.noLights = ""; } }
 
 	private static int date() { LocalDate d = LocalDate.now(); return d.getMonthValue() * 100 + d.getDayOfMonth(); }
 	static int year() { LocalDate d = LocalDate.now(); return d.getMonthValue() == 1 ? d.getYear() - 1 : d.getYear(); }      // (January's still last year's Christmas)
@@ -51,7 +53,13 @@ final class Holidays {
 	static String season() {
 		if (!forced.isEmpty()) return forced.equals("newyear") ? "xmas" : forced.equals("none") ? "" : forced;
 		int d = date();
-		return d >= 1210 || d <= 102 ? "xmas" : d >= 1020 && d <= 1031 ? "halloween" : "";
+		return d >= 1210 || d <= 102 ? "xmas" : d >= 1020 && d <= 1031 ? "halloween" : easter(LocalDate.now()) ? "easter" : "";
+	}
+	/** (the usual reckoning, for the western one) */
+	private static boolean easter(LocalDate now) {
+		int y = now.getYear(), a = y % 19, b = y / 100, c = y % 100, h = (19 * a + b - b / 4 - (b - (b + 8) / 25 + 1) / 3 + 15) % 30, l = (32 + 2 * (b % 4) + 2 * (c / 4) - h - c % 4) % 7, m = (a + 11 * h + 22 * l) / 451;
+		long off = now.toEpochDay() - LocalDate.of(y, (h + l - 7 * m + 114) / 31, (h + l - 7 * m + 114) % 31 + 1).toEpochDay();
+		return off >= -14 && off <= 1;
 	}
 	static boolean gifts() { int d = date(); return forced.equals("xmas") || forced.isEmpty() && d >= 1224 && d <= 1226; }
 	static boolean costumes() { int d = date(); return forced.equals("halloween") || forced.isEmpty() && d >= 1025 && d <= 1031; }
@@ -61,32 +69,226 @@ final class Holidays {
 	static boolean up(UUID p) { return eve() && clock() < MIDNIGHT + 400 && clock() > 6000 && Town.of(p).did.getOrDefault("newyear", -1L) != LocalDate.now().toEpochDay(); }
 
 	// ================================================================ what's put up
-	private static String id() { String s = season(); return s.isEmpty() ? "" : s + year(); }
+	// ---- the owner: "In the room UI, add options to tell followers to decorate their room for one of the seasons, even if it isn't that season. Setting it to Dynamic means they will decorate appropriately at the right time."
+	/** what you've asked for in that room (whoever in it you asked): "": dynamic, by the calendar; a season, all year round; or "none" */
+	static String theme(Rooms.Live l) { for (Rooms.Live x : sharing(l)) if (!x.h.theme.isEmpty()) return x.h.theme; return ""; }
+	/** what's up in there (an operator's word goes first; then yours; then the calendar's) */
+	static String season(Rooms.Live l) { String t = theme(l); return !forced.isEmpty() || t.isEmpty() ? season() : t.equals("none") ? "" : t; }
+	/** which time of putting it up: this year's, or the one you asked for */
+	private static String id(Rooms.Live l) { String s = season(l); return s.isEmpty() ? "" : forced.isEmpty() && !theme(l).isEmpty() ? s + "!" : s + year(); }
+	static void theme(Rooms.Live l, String t) {
+		for (Rooms.Live x : sharing(l)) { x.h.theme = t; x.h.noTree = x.h.noLights = ""; }
+		Rooms.dirty = true;
+		for (Rooms.Live x : sharing(l)) if (x.host != null && x.visiting == null && Life.STATES.get(x.host) instanceof Life.S st && Duo.able(st) && RoomLife.deck(x, st)) return;      // (whoever's free sees to it now; else when they've a moment)
+	}
 	/** (RoomLife.choose) is there anything to put up? */
-	static boolean todo(Rooms.Live l) { return l.h.moved && !season().isEmpty() && !id().equals(l.h.decked) && Dangers.has(l.r.key, "hd.tree"); }
+	static boolean todo(Rooms.Live l) { return l.h.moved && !season(l).isEmpty() && !id(l).equals(l.h.decked) && Dangers.has(l.r.key, "hd.tree"); }
+
+	// ---- the owner: "they can place their decor atop other entities. also, ensure players can take them down if they dont want them in the room (and that removing them wont hurt bond or cause them to put them back up)"
+	/** everybody who lives in that room */
+	private static List<Rooms.Live> sharing(Rooms.Live l) {
+		List<Rooms.Live> o = new ArrayList<>();
+		for (Rooms.Live x : Rooms.LIVE.values()) if (x == l || x.h != null && x.scan != null && l.scan != null && !l.scan.stands.isEmpty() && x.r.dim.equals(l.r.dim) && x.scan.cells.contains(l.scan.stands.get(0))) o.add(x);
+		return o;
+	}
+	/** you've had it down, this season: it stays down (whoever else lives in there) */
+	private static boolean off(Rooms.Live l, java.util.function.Function<Rooms.Home, String> what) { String id = id(l); return !id.isEmpty() && sharing(l).stream().anyMatch(x -> id.equals(what.apply(x.h))); }
+	static boolean noTree(Rooms.Live l) { return off(l, h -> h.noTree); }
+	static boolean noLights(Rooms.Live l) { return off(l, h -> h.noLights); }
+	/** the lights, or (tree) whatever's stood on the floor. Down: nobody minds, nobody's bond is touched, and nobody puts it up again till the next season comes round, or you say so */
+	static void toggle(ServerLevel lv, Rooms.Live l, boolean tree) {
+		boolean down = tree ? !noTree(l) : !noLights(l); String id = id(l);
+		for (Rooms.Live x : sharing(l)) {
+			if (tree) x.h.noTree = down ? id : ""; else x.h.noLights = down ? id : "";
+			Deck d = DECKS.get(x);
+			if (d == null) continue;
+			if (!tree) dark(d);
+			else if (down) {
+				if (d.at != null) { Vec3 v = d.pos; lv.sendParticles(net.minecraft.core.particles.ParticleTypes.POOF, v.x, v.y + 0.6, v.z, 10, 0.25, 0.4, 0.25, 0.01); lv.playSound(null, d.at, net.minecraft.sounds.SoundEvent.createVariableRangeEvent(Identifier.withDefaultNamespace("block.wool.break")), net.minecraft.sounds.SoundSource.BLOCKS, 0.8f, 1f); }
+				tree(d);
+			} else d.retry = 0;
+			x.scanAt = -1000;
+		}
+		Rooms.dirty = true;
+	}
+
+	/** (the frame's page: "Decorations") */
+	static void page(ServerPlayer p, Rooms.Live l) {
+		var i = Rooms.info(l.r.key); String t = theme(l); int C = Rooms.CODE + 10;
+		var common = new net.minecraft.server.dialog.CommonDialogData(Component.literal(i.name() + "'s Decorations").withColor(i.color()), java.util.Optional.empty(), true, false, net.minecraft.server.dialog.DialogAction.CLOSE, List.of(
+			new net.minecraft.server.dialog.body.PlainMessage(Component.literal(t.isEmpty() ? "Dynamic: they decorate when the holidays come round." : t.equals("none") ? "No decorations, whatever the season." : "Decorated for " + name(t) + ", all year round.").withColor(0xFFFFFF), 300),
+			new net.minecraft.server.dialog.body.PlainMessage(Component.literal("The piece on the floor: sneak + right-click to move it, sneak + punch to keep it for yourself (they'll put up another), punch to take it down. Nobody ever minds.").withColor(0x909090), 300)), List.of());
+		List<net.minecraft.server.dialog.ActionButton> a = new ArrayList<>(); String[] all = { "", "xmas", "halloween", "easter", "none" }; int[] colors = { 0x9AD0FF, 0x8AE08A, 0xFFA850, 0xFF9AD0, 0xC0C0C0 };
+		String[] say = { "The real calendar decides: Christmas, Halloween and Easter, each in its time.", "A tree, a wreath, and red, blue, green and yellow lights.", "A jack-o'-lantern, and black, orange and purple lights.", "A basket of eggs, and yellow, blue and pink lights.", "Nothing goes up, ever." };
+		for (int k = 0; k < 5; k++) a.add(Hearts.btn(Component.literal((all[k].equals(t) ? "✔ " : "") + (k == 0 ? "Dynamic" : k == 4 ? "None" : name(all[k]))).withColor(colors[k]), say[k], C + 1 + k, 200));
+		if (!season(l).isEmpty()) {
+			a.add(Hearts.btn(Component.literal("Lights: " + (noLights(l) ? "down" : "up")).withColor(noLights(l) ? 0xD0A8A8 : 0xFFE08A), noLights(l) ? "Press to have them back up." : "Press to take them down. The rest stays.", C + 6, 200));
+			a.add(Hearts.btn(Component.literal((season(l).equals("xmas") ? "Tree: " : season(l).equals("easter") ? "Basket: " : "Jack-o'-lantern: ") + (noTree(l) ? "down" : "up")).withColor(noTree(l) ? 0xD0A8A8 : 0xFFE08A), noTree(l) ? "Press to have it back up." : "Press to take it down. The rest stays.", C + 7, 200));
+			a.add(Hearts.btn(Component.literal("Some lights for me").withColor(0x9AD0FF), "Eight strings of these, to hang on any wall you like.", C + 8, 200));
+		}
+		p.openDialog(net.minecraft.core.Holder.direct(new net.minecraft.server.dialog.MultiActionDialog(common, a, java.util.Optional.of(new net.minecraft.server.dialog.ActionButton(new net.minecraft.server.dialog.CommonButtonData(Component.literal("Close"), 150), java.util.Optional.empty())), 1)));
+	}
+	private static String name(String t) { return t.equals("xmas") ? "Christmas" : t.equals("easter") ? "Easter" : "Halloween"; }
+	/** its buttons: 0 opens it */
+	static void press(ServerPlayer p, ServerLevel lv, Rooms.Live l, int n) {
+		if (n >= 1 && n <= 5) theme(l, new String[] { "", "xmas", "halloween", "easter", "none" }[n - 1]);
+		if (n == 6 || n == 7) toggle(lv, l, n == 7);
+		if (n == 8 && !season(l).isEmpty()) { Decor.give(p, Decor.item("lights_" + season(l), 8)); p.sendOverlayMessage(Component.literal("Eight strings of lights. Right-click a wall to hang one.").withColor(0x8AE08A)); return; }
+		page(p, l);
+	}
+
+	// ---- the owner: "shift-right clicking decor in the room should give you the ability to move it"
+	private static final class Move { Rooms.Live l; Deck d; int since = Life.now; BlockPos at; float yaw; }
+	private static final Map<UUID, Move> MOVING = new HashMap<>();
+	/** how high the floor is in that block (a carpet's nothing), or NaN: something's in it */
+	static double floor(ServerLevel lv, BlockPos b) {
+		var s = lv.getBlockState(b); var c = s.getCollisionShape(lv, b);
+		if (!lv.getFluidState(b).isEmpty() || !s.isAir() && !(s.getBlock() instanceof net.minecraft.world.level.block.CarpetBlock)) return Double.NaN;
+		if (!c.isEmpty()) return b.getY() + c.max(Direction.Axis.Y);
+		var u = lv.getBlockState(b.below()).getCollisionShape(lv, b.below());
+		return u.isEmpty() ? Double.NaN : b.getY() - 1 + Math.min(1, u.max(Direction.Axis.Y));
+	}
+	private static boolean fits(ServerLevel lv, Rooms.Live l, BlockPos b) { return l.scan.cells.contains(b) && !Double.isNaN(floor(lv, b)) && !taken(lv, b, false); }
+	private static void grab(ServerPlayer p, Rooms.Live l, Deck d) {
+		if (MOVING.values().stream().anyMatch(m -> m.d == d) || d.at == null) return;
+		Move m = new Move(); m.l = l; m.d = d; m.at = d.at; MOVING.put(p.getUUID(), m);
+		if (d.hit != null) { d.hit.setWidth(0); d.hit.setHeight(0); }                          // (out of the way of your hand)
+		p.sendOverlayMessage(Component.literal("Look where you want it, and right-click to set it down.").withColor(0xFFE08A));
+		Life.at(p, "playsound minecraft:block.wool.break neutral @s ~ ~ ~ 0.7 1.3");
+	}
+	/** (every tick) it goes where you're looking, if there's room for it there; walk off, or take too long about it, and it's where it last was */
+	private static void moving() {
+		for (var e : List.copyOf(MOVING.entrySet())) {
+			Move m = e.getValue(); ServerPlayer p = Life.server.getPlayerList().getPlayer(e.getKey());
+			if (m.d.at == null || m.d.all.isEmpty() || DECKS.get(m.l) != m.d || m.l.scan == null) { MOVING.remove(e.getKey()); continue; }
+			if (p == null || p.isRemoved() || !(p.level() instanceof ServerLevel lv) || lv != m.d.all.get(0).e.level() || p.isSpectator() || p.position().distanceTo(m.d.pos) > 14 || Life.now - m.since > 1200) { set(m, null); MOVING.remove(e.getKey()); continue; }
+			Vec3 eye = p.getEyePosition();
+			var hit = lv.clip(new net.minecraft.world.level.ClipContext(eye, eye.add(p.getLookAngle().scale(6)), net.minecraft.world.level.ClipContext.Block.OUTLINE, net.minecraft.world.level.ClipContext.Fluid.NONE, p));
+			if (hit.getType() != net.minecraft.world.phys.HitResult.Type.BLOCK) continue;
+			BlockPos b = lv.getBlockState(hit.getBlockPos()).getBlock() instanceof net.minecraft.world.level.block.CarpetBlock ? hit.getBlockPos() : hit.getBlockPos().relative(hit.getDirection());
+			for (int i = 0; i < 3 && Double.isNaN(floor(lv, b)) && lv.getBlockState(b).isAir(); i++) b = b.below();      // (looking at a wall: the floor under that)
+			if (!fits(lv, m.l, b)) continue;
+			m.yaw = p.getYRot() + 180;
+			Vec3 to = new Vec3(b.getX() + 0.5, floor(lv, b), b.getZ() + 0.5), by = to.subtract(m.d.pos);
+			if (by.lengthSqr() < 1e-6) continue;
+			for (Props.Prop x : m.d.all) if (x.e != null) x.e.setPos(x.e.position().add(by));
+			m.d.pos = to; m.at = b.immutable();
+		}
+	}
+	private static void set(Move m, ServerPlayer p) {
+		for (Rooms.Live x : sharing(m.l)) { x.h.placed = m.at.asLong(); x.h.placedYaw = m.yaw; x.scanAt = -1000; }
+		Rooms.dirty = true; tree(m.d); m.d.retry = 0;                                          // (made afresh there, a second from now)
+		if (p != null) { Life.at(p, "playsound minecraft:block.wool.place neutral @a[distance=..10] ~ ~ ~ 0.8 1"); p.sendOverlayMessage(Component.literal("There.").withColor(0x8AE08A)); }
+	}
+
+	// ---- the lights. The owner: "Do your best to ensure they stay within the walls of the room and are near the top"
+	private static void dark(Deck d) { for (Props.Prop p : d.lights) p.discard(); d.lights.clear(); d.strung = ""; d.looked = null; }
+	private record Face(BlockPos b, Direction in) {}
+	/** along one level all the way round, as near the ceiling as there's wall to hang them on (a cornice of stairs is no wall: it's under that); only on whole blocks, in clear air inside of the room, and not across a picture */
+	private static List<Face> walls(ServerLevel lv, Rooms.Live l) {
+		Map<Integer, Integer> tops = new HashMap<>(); java.util.Set<Long> done = new java.util.HashSet<>(); int floor = l.r.y - 1;
+		for (BlockPos s : l.scan.stands) if (done.add(BlockPos.asLong(s.getX(), 0, s.getZ()))) { int y = s.getY(); while (l.scan.cells.contains(new BlockPos(s.getX(), y + 1, s.getZ()))) y++; tops.merge(y, 1, Integer::sum); floor = Math.min(floor, s.getY()); }
+		if (tops.isEmpty()) return List.of();
+		int top = Collections.max(tops.entrySet(), Map.Entry.comparingByValue()).getKey();
+		List<Face> best = List.of(); double most = 5;                                             // (three or four blocks of wall's no garland)
+		for (int y = top; y >= Math.max(floor + 1, top - 2); y--) {
+			List<Face> o = new ArrayList<>();
+			for (BlockPos c : l.scan.cells) {
+				if (c.getY() != y || !lv.getBlockState(c).isAir()) continue;
+				for (Direction d : Direction.Plane.HORIZONTAL) { BlockPos w = c.relative(d); if (!l.scan.cells.contains(w) && lv.getBlockState(w).isCollisionShapeFullBlock(lv, w)) o.add(new Face(c, d.getOpposite())); }
+			}
+			if (!o.isEmpty()) { java.util.Set<BlockPos> hung = new java.util.HashSet<>(); BlockPos m = o.get(0).b; for (var e : lv.getEntitiesOfClass(net.minecraft.world.entity.decoration.HangingEntity.class, new net.minecraft.world.phys.AABB(m).inflate(24, 2, 24))) for (BlockPos q : BlockPos.betweenClosed(BlockPos.containing(e.getBoundingBox().minX + 0.01, e.getBoundingBox().minY + 0.01, e.getBoundingBox().minZ + 0.01), BlockPos.containing(e.getBoundingBox().maxX - 0.01, e.getBoundingBox().maxY - 0.01, e.getBoundingBox().maxZ - 0.01))) hung.add(q.immutable()); o.removeIf(f -> hung.contains(f.b)); }
+			double n = o.size() * (1 - 0.18 * (top - y));
+			if (n > most) { most = n; best = o; }
+		}
+		return best.size() > 110 ? best.subList(0, 110) : best;
+	}
+	/** (each second) up they go, once somebody's done the decorating; and round again if the room's changed */
+	private static void string(ServerLevel lv, Rooms.Live l, Deck d, String now) {
+		boolean want = !now.isEmpty() && !l.h.decked.isEmpty() && !noLights(l) && DECKS.entrySet().stream().noneMatch(e -> e.getValue() != d && !e.getValue().lights.isEmpty() && sharing(l).contains(e.getKey()));
+		if (!want) { if (!d.lights.isEmpty()) dark(d); return; }
+		if (d.looked == l.scan) return;                                                           // (nobody's looked the room over since)
+		d.looked = l.scan;
+		List<Face> all = new ArrayList<>(walls(lv, l));
+		all.sort(java.util.Comparator.<Face>comparingInt(f -> f.in.get2DDataValue()).thenComparingInt(f -> f.in.getAxis() == Direction.Axis.Z ? f.b.getZ() : f.b.getX()).thenComparingInt(f -> f.in.getAxis() == Direction.Axis.Z ? f.b.getX() : f.b.getZ()));
+		String as = now + all.hashCode();
+		if (as.equals(d.strung) && d.lights.stream().noneMatch(p -> p.done || p.e == null || p.e.isRemoved())) return;
+		dark(d); d.looked = l.scan; d.strung = as;
+		for (int i = 0; i < all.size(); ) {
+			Face f = all.get(i); Direction along = f.in.getAxis() == Direction.Axis.Z ? Direction.EAST : Direction.SOUTH;
+			int n = i + 2 < all.size() && all.get(i + 1).equals(new Face(f.b.relative(along), f.in)) && all.get(i + 2).equals(new Face(f.b.relative(along, 2), f.in)) ? 3 : 1;
+			Props.Prop p = stood(lv, Vec3.atCenterOf(f.b.relative(along, n / 2)), "bm:home_lights_" + now + "_" + n, f.in.toYRot(), 1);
+			if (p != null) d.lights.add(p);
+			i += n;
+		}
+	}
+
+	static final String HIT = "bm.hdeco";
+	static void init() {
+		Decor.init();
+		net.fabricmc.fabric.api.event.player.AttackEntityCallback.EVENT.register((player, level, hand, e, hit) -> {
+			if (level.isClientSide() || !(player instanceof ServerPlayer p) || p.isSpectator() || !e.entityTags().contains(HIT) || !(level instanceof ServerLevel lv)) return net.minecraft.world.InteractionResult.PASS;
+			for (var x : List.copyOf(DECKS.entrySet())) if (x.getValue().hit == e) {
+				if (p.isShiftKeyDown() && (x.getKey().r.owner.equals(p.getUUID().toString()) || p.isCreative())) {      // (into your pocket; and they put up another)
+					if (MOVING.values().stream().anyMatch(m -> m.d == x.getValue())) return net.minecraft.world.InteractionResult.SUCCESS;
+					Decor.give(p, Decor.item(x.getValue().season, 1)); tree(x.getValue()); x.getValue().retry = Life.now + 100;
+					p.sendOverlayMessage(Component.literal("Yours to keep. They'll put up another.").withColor(0x8AE08A));
+				}
+				else if (x.getKey().r.owner.equals(p.getUUID().toString()) || p.isCreative()) toggle(lv, x.getKey(), true);
+				else p.sendOverlayMessage(Component.literal("That's " + x.getKey().r.ownerName + "'s to take down.").withColor(0xC8B090));
+				return net.minecraft.world.InteractionResult.SUCCESS;
+			}
+			return net.minecraft.world.InteractionResult.PASS;
+		});
+		net.fabricmc.fabric.api.event.player.UseEntityCallback.EVENT.register((player, level, hand, e, hit) -> {
+			if (level.isClientSide() || !(player instanceof ServerPlayer p) || p.isSpectator() || !e.entityTags().contains(HIT)) return net.minecraft.world.InteractionResult.PASS;
+			if (hand != net.minecraft.world.InteractionHand.MAIN_HAND) return net.minecraft.world.InteractionResult.SUCCESS;
+			for (var x : List.copyOf(DECKS.entrySet())) if (x.getValue().hit == e) {
+				if (!x.getKey().r.owner.equals(p.getUUID().toString()) && !p.isCreative()) p.sendOverlayMessage(Component.literal("That's " + x.getKey().r.ownerName + "'s to move.").withColor(0xC8B090));
+				else if (p.isSecondaryUseActive()) grab(p, x.getKey(), x.getValue());
+				else p.sendOverlayMessage(Component.literal("Sneak + right-click: move it.  Sneak + punch: keep it.  Punch: take it down.").withColor(0xC8B090));
+			}
+			return net.minecraft.world.InteractionResult.SUCCESS;
+		});
+		net.fabricmc.fabric.api.event.player.UseBlockCallback.EVENT.register((player, level, hand, hit) -> {
+			if (level.isClientSide() || !(player instanceof ServerPlayer p)) return net.minecraft.world.InteractionResult.PASS;
+			Move m = MOVING.get(p.getUUID());
+			if (m == null) return net.minecraft.world.InteractionResult.PASS;
+			if (hand == net.minecraft.world.InteractionHand.MAIN_HAND && Life.now - m.since > 5) { MOVING.remove(p.getUUID()); set(m, p); }
+			return net.minecraft.world.InteractionResult.FAIL;                                    // (and nothing else: no chest opened, no block put down)
+		});
+	}
+	/** is something standing there, or hanging there, already? (still: only what stays where it's put. Not still: anything of the pack's, too - a statue, a doll) */
+	static boolean taken(ServerLevel lv, BlockPos b, boolean still) {
+		var box = new net.minecraft.world.phys.AABB(b).expandTowards(0, 0.9, 0).inflate(0.12, 0, 0.12).contract(0, 0.05, 0);
+		return !lv.getEntities((net.minecraft.world.entity.Entity) null, box, e -> !e.isRemoved() && !e.entityTags().contains("bm.lifeprop") && !e.entityTags().contains(HIT) && !e.entityTags().contains(Rooms.ANCHOR) && (
+			e instanceof net.minecraft.world.entity.decoration.ArmorStand a && !a.isMarker() || e instanceof net.minecraft.world.entity.decoration.HangingEntity || e instanceof net.minecraft.world.entity.decoration.Cushion || e instanceof net.minecraft.world.entity.vehicle.VehicleEntity
+			|| !still && (e instanceof Display || e instanceof net.minecraft.world.entity.Interaction))).isEmpty();
+	}
 	/** (RoomLife.begin "deck") */
 	static int deck(ServerLevel lv, Rooms.Live l, Life.S st, ServerPlayer near, boolean close) {
 		if (!todo(l)) return 0;
-		boolean x = season().equals("xmas");
-		l.h.decked = id(); Rooms.dirty = true;
-		Hobbies.keep(lv, l, x ? "bm:home_wreath" : new String[] { "minecraft:cobweb", "minecraft:jack_o_lantern", "minecraft:candle" }[Rooms.rnd(3)], x ? "The Wreath" : "Something Spooky", "hx", x ? "Up till January." : "Boo.");
+		boolean x = season(l).equals("xmas"), egg = season(l).equals("easter");
+		l.h.decked = id(l); Rooms.dirty = true;
+		Hobbies.keep(lv, l, x ? "bm:home_wreath" : egg ? "bm:home_basket" : new String[] { "minecraft:cobweb", "minecraft:jack_o_lantern", "minecraft:candle" }[Rooms.rnd(3)], x ? "The Wreath" : egg ? "Easter Eggs" : "Something Spooky", "hx", x ? "Up till January." : egg ? "Hidden, and found again." : "Boo.");
 		Life.gesture(l.host, "point", 34, -1); Life.face(l.host, st.r, "happy", 140);
-		Life.particles(l.host, x ? "minecraft:snowflake" : "minecraft:smoke", 8);
+		Life.particles(l.host, x ? "minecraft:snowflake" : egg ? "minecraft:happy_villager" : "minecraft:smoke", 8);
 		Life.at(l.host, "playsound minecraft:entity.item_frame.add_item neutral @a[distance=..12] ~ ~ ~ 0.8 1");
-		if (x) { Life.at(l.host, "playsound minecraft:block.note_block.bell neutral @a[distance=..14] ~ ~ ~ 0.5 1.5"); if (close) RoomDays.owe(near, l.host, l.r.key, "hd.tree", "happy"); }
+		if (x) { Life.at(l.host, "playsound minecraft:block.note_block.bell neutral @a[distance=..14] ~ ~ ~ 0.5 1.5"); if (close && !noTree(l)) RoomDays.owe(near, l.host, l.r.key, "hd.tree", "happy"); }
 		return 100;
 	}
 
 	/** (Rooms.room, each time it's looked over) nobody walks through the tree */
 	static void seen(Rooms.Live l) { for (Deck d : DECKS.values()) if (d.at != null && l.scan.stands.size() > 8) l.scan.stands.remove(d.at); }
 
-	private static void bare(Deck d) { for (Props.Prop p : d.all) p.discard(); d.all.clear(); d.at = null; if (d.hat != null) d.hat.discard(); d.hat = null; d.bone = null; }
+	private static void tree(Deck d) { for (Props.Prop p : d.all) p.discard(); d.all.clear(); d.at = null; if (d.hit != null) d.hit.discard(); d.hit = null; }
+	private static void bare(Deck d) { tree(d); dark(d); if (d.hat != null) d.hat.discard(); d.hat = null; d.bone = null; }
 
 	/** a corner, out of the way: with walls at its back, not under the frame, and nothing standing there that anybody needs to get to */
 	private static BlockPos corner(ServerLevel lv, Rooms.Live l) {
-		BlockPos best = null; double bv = 1.5; BlockPos frame = new BlockPos(l.r.x, l.r.y, l.r.z);
+		BlockPos best = null; double bv = 0.5; BlockPos frame = new BlockPos(l.r.x, l.r.y, l.r.z);
 		for (BlockPos b : l.scan.stands) {
-			if (!l.scan.cells.contains(b.above()) || !lv.getBlockState(b).isAir()) continue;
+			if (!l.scan.cells.contains(b.above()) || Double.isNaN(floor(lv, b)) || taken(lv, b, false)) continue;
 			double v = 0;
 			for (Direction d : Direction.Plane.HORIZONTAL) {
 				var s = lv.getBlockState(b.relative(d));
@@ -103,7 +305,7 @@ final class Holidays {
 	private static Props.Prop stood(ServerLevel lv, Vec3 at, String item, float yaw, double size) {
 		String s = String.format(java.util.Locale.ROOT, "%.3ff", size);
 		Props.Prop p = new Props.Prop(); p.from = at; p.landed = true;
-		p.e = Props.spawn(lv, at, "item_display:\"none\",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[" + s + "," + s + "," + s + "]}");
+		p.e = Props.spawn(lv, at, (item.startsWith("bm:home_lights") ? "brightness:{sky:15,block:15}," : "") + "item_display:\"none\",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[" + s + "," + s + "," + s + "]}");
 		if (p.e == null) return null;
 		p.e.snapTo(at, yaw, 0); p.e.getSlot(0).set(Props.stack(item)); Props.ALL.add(p);
 		return p;
@@ -111,30 +313,38 @@ final class Holidays {
 
 	/** (Town, each second) the tree's up while it's the season and somebody's in; costumes on; and it's all taken down after */
 	static void tick(MinecraftServer s) {
-		String now = season();
+		for (net.minecraft.world.entity.Entity e : net.blackmarket.companion.body.Present.watched(HIT)) if (DECKS.values().stream().noneMatch(d -> d.hit == e)) e.discard();      // (left by a crash)
 		DECKS.entrySet().removeIf(e -> { if (Rooms.LIVE.get(e.getKey().id) == e.getKey()) return false; bare(e.getValue()); return true; });
 		for (Rooms.Live l : Rooms.LIVE.values()) {
 			if (l.h == null || l.scan == null || l.host == null || !(l.host.level() instanceof ServerLevel lv)) { Deck d = DECKS.remove(l); if (d != null) bare(d); continue; }
-			if (!l.h.decked.isEmpty() && !l.h.decked.equals(id())) {                                      // (it's over: down it comes)
+			String now = season(l);
+			if (!l.h.decked.isEmpty() && !l.h.decked.equals(id(l))) {                                      // (it's over: down it comes)
 				Hobbies.drop(lv, l, "hx"); l.h.decked = ""; Rooms.dirty = true; l.scanAt = -1000;
 				Deck d = DECKS.remove(l); if (d != null) bare(d);
 			}
 			Deck d = DECKS.computeIfAbsent(l, k -> new Deck());
-			if (!now.isEmpty() && now.equals(d.season) && d.at != null && (!lv.getBlockState(d.at).isAir() || !l.scan.cells.contains(d.at))) { for (Props.Prop p : d.all) p.discard(); d.all.clear(); d.at = null; }
-			if (!now.isEmpty() && !l.h.decked.isEmpty() && d.at == null && Life.now >= d.retry && DECKS.entrySet().stream().noneMatch(e -> e.getValue().at != null && l.scan.cells.contains(e.getValue().at))) {
+			if (d.at != null && MOVING.values().stream().noneMatch(m -> m.d == d) && (Double.isNaN(floor(lv, d.at)) || !now.equals(d.season) || !l.scan.cells.contains(d.at) || taken(lv, d.at, true))) { tree(d); d.retry = Life.now + 40; }
+			if (!now.isEmpty() && !l.h.decked.isEmpty() && d.at == null && Life.now >= d.retry && !noTree(l) && DECKS.entrySet().stream().noneMatch(e -> e.getValue().at != null && l.scan.cells.contains(e.getValue().at))) {
 				d.retry = Life.now + 400; d.season = now;
-				BlockPos b = l.scan.stands.size() < 8 ? null : corner(lv, l);
+				BlockPos put = l.h.placed == Long.MIN_VALUE ? null : BlockPos.of(l.h.placed);                  // (where you put it, if there's still room for it there)
+				boolean yours = put != null && fits(lv, l, put);
+				BlockPos b = yours ? put : l.scan.stands.size() < 8 ? null : corner(lv, l);
+				if (Boolean.getBoolean("bmcompanion.debug")) net.blackmarket.companion.BMCompanion.LOG.info("DECOR {} at {}'s: {} of {} places", now, l.r.key, b, l.scan.stands.size());
 				if (b != null) {
-					d.at = b; Vec3 v = Vec3.atBottomCenterOf(b); float yaw = (b.hashCode() & 3) * 90;
+					d.at = b; Vec3 v = d.pos = new Vec3(b.getX() + 0.5, floor(lv, b), b.getZ() + 0.5); float yaw = yours ? l.h.placedYaw : (b.hashCode() & 3) * 90;
 					if (now.equals("xmas")) {
-						double k = l.scan.cells.contains(b.above()) && l.scan.cells.contains(b.above(2)) ? 1.7 : 1.35;
+						double k = l.scan.cells.contains(b.above()) && l.scan.cells.contains(b.above(2)) ? 1.42 : 1.3;                              // (no wider than its block)
 						add(d, stood(lv, v.add(0, k / 2, 0), "bm:home_tree", yaw, k));
-						for (int i = 0; i < 3; i++) { double a = Math.toRadians(yaw + 40 + i * 115); Vec3 q = v.add(Math.cos(a) * 0.46, 0.15, Math.sin(a) * 0.46); add(d, stood(lv, q, "bm:home_present_" + i, i * 37f, 0.3)); }
-					} else add(d, stood(lv, v.add(0, 0.35, 0), "minecraft:jack_o_lantern", toward(v, Rooms.spot(l)), 0.7));
+						for (int i = 0; i < 3; i++) { double a = Math.toRadians(yaw + 40 + i * 115); Vec3 q = v.add(Math.cos(a) * 0.46, 0.15, Math.sin(a) * 0.46); if (!l.scan.cells.contains(BlockPos.containing(q))) continue; add(d, stood(lv, q, "bm:home_present_" + i, i * 37f, 0.3)); }
+					} else if (now.equals("easter")) add(d, stood(lv, v.add(0, 0.32, 0), "bm:home_basket", yaw + 20, 0.64));
+					else add(d, stood(lv, v.add(0, 0.35, 0), "minecraft:jack_o_lantern", yours ? yaw : toward(v, Rooms.spot(l)), 0.7));
 					l.scan.stands.remove(b);
+					d.hit = net.minecraft.world.entity.EntityTypes.INTERACTION.create(lv, net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);      // (something to punch: a picture of a tree can't be)
+					if (d.hit != null) { d.hit.addTag(HIT); d.hit.setPos(v.x, v.y, v.z); d.hit.setWidth(0.9f); d.hit.setHeight(now.equals("xmas") ? 1.4f : 0.7f); lv.addFreshEntity(d.hit); }
 				}
 			}
 			if (now.equals("xmas") && d.at != null && Life.now % 80 < 20 && !d.all.isEmpty()) Life.at(d.all.get(0).e, "particle minecraft:end_rod ~ ~0.1 ~ 0.25 0.4 0.25 0.002 1");
+			string(lv, l, d, now);
 			if (costumes()) dress(lv, l, d); else if (d.hat != null) { d.hat.discard(); d.hat = null; d.bone = null; }
 		}
 	}
@@ -179,7 +389,7 @@ final class Holidays {
 		d.hat = p; d.bone = head; net.blackmarket.companion.body.Bodies.soon();
 	}
 	/** (every tick) */
-	static void run() { for (Deck d : DECKS.values()) if (d.hat != null && d.hat.e != null && d.bone != null && !d.bone.isRemoved()) d.hat.e.setPos(d.bone.position()); }
+	static void run() { moving(); for (Deck d : DECKS.values()) if (d.hat != null && d.hat.e != null && d.bone != null && !d.bone.isRemoved()) d.hat.e.setPos(d.bone.position()); }
 
 	// ================================================================ the day itself
 	private static boolean once(Town.House h, String what, long n) { if (h.did.getOrDefault(what, -1L) == n) return false; h.did.put(what, n); Town.touch(); return true; }

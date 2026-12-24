@@ -469,7 +469,8 @@ public final class RoomLife {
 
 	static void hold(Live l, String item, int ticks, String motion, boolean sat) {
 		if (l.prop != null && !l.prop.done) l.prop.discard();
-		l.prop = Props.held(l.host, item, ticks, motion, hands(l), 0.34);
+		l.prop = Life.STATES.get(l.host) instanceof Life.S a && a.r.animal() && !item.startsWith("bm:") ? Props.mouth(a, item, ticks) : null;
+		if (l.prop == null) l.prop = Props.held(l.host, item, ticks, motion, hands(l), 0.34);
 	}
 
 	/** where its hands (or its mouth) are now. The host's a wolf or a rabbit: its height says nothing of the model's. The head part's own place does: a biped's hands are a little below it, an animal's mouth just past it */
