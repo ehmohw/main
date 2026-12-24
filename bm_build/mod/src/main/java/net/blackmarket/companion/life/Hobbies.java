@@ -91,6 +91,7 @@ final class Hobbies {
 		it.set(DataComponents.ITEM_MODEL, id);
 		boolean y = put(lv, l, it, false); if (y) l.scanAt = -1000; return y;
 	}
+	static boolean has(ServerLevel lv, Live l, String what) { return find(lv, l, mark(l, what), null); }
 	/** (Holidays) down again, wherever it's got to in here */
 	static void drop(ServerLevel lv, Live l, String what) { for (int i = 0; i < 4 && find(lv, l, mark(l, what), ItemStack.EMPTY); i++) { } }
 	private static boolean space(ServerLevel lv, Live l) {

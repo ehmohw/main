@@ -31,16 +31,80 @@ final class Decor {
 	private Decor() {}
 
 	static final String PUT = "bm.hput";
-	/** what it looks like, what it's called, how big it is, how high its box is */
-	private record Piece(String look, String name, float size, float high) {}
-	private static final Map<String, Piece> ALL = Map.of("xmas", new Piece("bm:home_tree", "Christmas Tree", 1.42f, 1.4f), "halloween", new Piece("minecraft:jack_o_lantern", "Porch Jack-o'-Lantern", 0.7f, 0.7f), "easter", new Piece("bm:home_basket", "Easter Basket", 0.64f, 0.5f),
-		"lights_xmas", new Piece("bm:home_lights_xmas_1", "Christmas Lights", 1, 0.3f), "lights_halloween", new Piece("bm:home_lights_halloween_1", "Halloween Lights", 1, 0.3f), "lights_easter", new Piece("bm:home_lights_easter_1", "Easter Lights", 1, 0.3f));
+	/** where it goes */
+	enum On { FLOOR, WALL, CEILING, DOOR }
+	/** what it looks like, what it's called, how big it is, how wide and high its box is, and where it goes (a wreath: on a door, or a wall) */
+	record Piece(String look, String name, float size, float wide, float high, On on) {}
+	static final Map<String, Piece> ALL = new java.util.LinkedHashMap<>();
+	private static void piece(String kind, String look, String name, double size, double wide, double high, On on) { ALL.put(kind, new Piece(look, name, (float) size, (float) wide, (float) high, on)); }
+	static {
+		piece("xmas", "bm:home_tree", "Christmas Tree", 1.42, 0.9, 1.4, On.FLOOR); piece("halloween", "minecraft:jack_o_lantern", "Porch Jack-o'-Lantern", 0.7, 0.9, 0.7, On.FLOOR); piece("easter", "bm:home_basket", "Easter Basket", 0.64, 0.9, 0.5, On.FLOOR);
+		for (String t : new String[] { "xmas Christmas", "halloween Halloween", "easter Easter" }) piece("lights_" + t.split(" ")[0], "bm:home_lights_" + t.split(" ")[0] + "_1", t.split(" ")[1] + " Lights", 1, 0.28, 0.3, On.WALL);
+		piece("door_xmas", "bm:home_wreath", "Christmas Wreath", 0.8, 0.5, 0.55, On.DOOR); piece("door_halloween", "bm:home_wreath_h", "Spooky Wreath", 0.8, 0.5, 0.55, On.DOOR); piece("door_easter", "bm:home_wreath_e", "Flower Wreath", 0.8, 0.5, 0.55, On.DOOR);
+		piece("hang_xmas", "bm:home_mistletoe", "Mistletoe", 0.6, 0.5, 0.6, On.CEILING); piece("hang_halloween", "bm:home_bats", "Paper Bats", 0.95, 0.7, 0.9, On.CEILING); piece("hang_easter", "bm:home_eggs", "Hanging Eggs", 0.85, 0.7, 0.8, On.CEILING);
+		piece("wall_xmas", "bm:home_stockings", "Stockings", 0.95, 0.5, 0.7, On.WALL); piece("wall_halloween", "bm:home_boo", "\"BOO\" Sign", 0.95, 0.5, 0.6, On.WALL); piece("wall_easter", "bm:home_hop", "Paper Bunny", 0.85, 0.5, 0.8, On.WALL);
+		piece("floor_xmas", "bm:home_canes", "Candy Canes", 0.95, 0.6, 0.9, On.FLOOR); piece("floor_halloween", "bm:home_grave", "Gravestone", 0.95, 0.8, 0.8, On.FLOOR); piece("floor_easter", "bm:home_bunny", "Chocolate Bunny", 0.75, 0.6, 0.75, On.FLOOR);
+	}
+
+	// ---- where a thing goes, whoever's putting it up
+	/** at: the middle of it. box: the foot of the box you punch. yaw: the way it faces */
+	record Spot(Vec3 at, Vec3 box, float yaw) {}
+	/** the owner: "ensure the wall decor checks for item frames, paintings, and signs": is that bit of wall free? (A sign's a block, though you can walk through it; a painting's as big as it's drawn, not only where it was hung) */
+	static boolean clear(ServerLevel lv, BlockPos cell) {
+		return lv.getBlockState(cell).isAir() && lv.getEntitiesOfClass(net.minecraft.world.entity.decoration.HangingEntity.class, new AABB(cell).deflate(0.02), e -> !e.isRemoved()).isEmpty();
+	}
+	static Spot wall(ServerLevel lv, Piece x, BlockPos on, Direction side) {
+		BlockPos b = on.relative(side);
+		if (side.getAxis().isVertical() || !clear(lv, b) || !lv.getBlockState(on).isFaceSturdy(lv, on, side)) return null;
+		// (a string of lights has its wall behind it already; the rest are flat, and drawn about their middle)
+		Vec3 c = Vec3.atCenterOf(b); double back = x.look.contains("lights") ? 0 : 0.5 - 0.085 * x.size, out = 0.5 - x.wide / 2;
+		return new Spot(c.add(-side.getStepX() * back, 0, -side.getStepZ() * back), c.add(-side.getStepX() * out, x.look.contains("lights") ? 0.2 : -x.high / 2, -side.getStepZ() * out), side.toYRot());
+	}
+	static Spot ceiling(ServerLevel lv, Piece x, BlockPos b, float yaw) {
+		if (!lv.getBlockState(b).isAir() || !lv.getBlockState(b.above()).isFaceSturdy(lv, b.above(), Direction.DOWN)) return null;
+		return new Spot(new Vec3(b.getX() + 0.5, b.getY() + 1 - x.size / 2, b.getZ() + 0.5), new Vec3(b.getX() + 0.5, b.getY() + 1 - x.high, b.getZ() + 0.5), yaw);
+	}
+	static Spot floor(ServerLevel lv, Piece x, BlockPos b, float yaw) {
+		double y = Holidays.floor(lv, b);
+		return Double.isNaN(y) ? null : new Spot(new Vec3(b.getX() + 0.5, y + x.size / 2, b.getZ() + 0.5), new Vec3(b.getX() + 0.5, y, b.getZ() + 0.5), yaw);
+	}
+	/** on the upper half of a door, and round with it as it swings. front: the side that's outside of it, shut (the face away from the way the door faces) */
+	static Spot door(ServerLevel lv, Piece x, BlockPos upper, boolean front) {
+		var s = lv.getBlockState(upper);
+		if (!(s.getBlock() instanceof net.minecraft.world.level.block.DoorBlock)) return null;
+		boolean open = s.getValue(net.minecraft.world.level.block.DoorBlock.OPEN);
+		Direction f = s.getValue(net.minecraft.world.level.block.DoorBlock.FACING), d = !open ? f : s.getValue(net.minecraft.world.level.block.DoorBlock.HINGE) == net.minecraft.world.level.block.state.properties.DoorHingeSide.RIGHT ? f.getCounterClockWise() : f.getClockWise();
+		Direction n = front != open ? d.getOpposite() : d;                                          // (the panel's at the back of its block, d; swung open, what was the outside of it is the inside)
+		Vec3 panel = Vec3.atCenterOf(upper).add(-d.getStepX() * 0.40625, -0.12, -d.getStepZ() * 0.40625); double off = 0.094 + 0.085 * x.size;
+		Vec3 at = panel.add(n.getStepX() * off, 0, n.getStepZ() * off);
+		return new Spot(at, panel.add(n.getStepX() * 0.02, -x.high / 2, n.getStepZ() * 0.02), n.toYRot());
+	}
+	/** which half of the door was clicked, and which face of it */
+	static BlockPos upper(ServerLevel lv, BlockPos on) { return lv.getBlockState(on).getValue(net.minecraft.world.level.block.DoorBlock.HALF) == net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER ? on : on.above(); }
+	static boolean front(ServerLevel lv, BlockPos on, Vec3 from) { Spot a = door(lv, ALL.get("door_xmas"), upper(lv, on), true), b = door(lv, ALL.get("door_xmas"), upper(lv, on), false); return a != null && b != null && a.at.distanceToSqr(from) <= b.at.distanceToSqr(from); }
+
+	static Display.ItemDisplay show(ServerLevel lv, Piece x, ItemStack it, Spot s) {
+		Display.ItemDisplay d = Props.spawn(lv, s.at, (x.look.contains("lights") ? "brightness:{sky:15,block:15}," : "") + String.format(java.util.Locale.ROOT, "teleport_duration:2,item_display:\"none\",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[%1$.3ff,%1$.3ff,%1$.3ff]}", x.size));
+		if (d != null) { d.snapTo(s.at, s.yaw, 0); d.getSlot(0).set(it); }
+		return d;
+	}
+	static Interaction box(ServerLevel lv, Piece x, Spot s, String tag) {
+		Interaction hit = EntityTypes.INTERACTION.create(lv, EntitySpawnReason.TRIGGERED);
+		if (hit == null) return null;
+		hit.addTag(tag); hit.setPos(s.box.x, s.box.y, s.box.z); hit.setWidth(x.wide); hit.setHeight(x.high); lv.addFreshEntity(hit);
+		return hit;
+	}
+	/** a click on the wreath's a click on the door it's on */
+	static void open(ServerPlayer p, ServerLevel lv, BlockPos upper) {
+		var s = lv.getBlockState(upper);
+		if (s.getBlock() instanceof net.minecraft.world.level.block.DoorBlock b && b.type().canOpenByHand()) b.setOpen(p, lv, s, upper, !s.getValue(net.minecraft.world.level.block.DoorBlock.OPEN));
+	}
 
 	static ItemStack item(String kind, int n) {
 		Piece x = ALL.get(kind); ItemStack it = Props.stack("bm:home_tree");
 		it.set(DataComponents.ITEM_MODEL, net.minecraft.resources.Identifier.parse(x.look)); it.setCount(n);
 		it.set(DataComponents.ITEM_NAME, Component.literal(x.name));
-		it.set(DataComponents.LORE, new ItemLore(List.of(Component.literal(kind.startsWith("lights") ? "Right-click a wall to hang it. Punch it to take it back." : "Right-click the ground to set it down. Punch it to take it back.").withStyle(s -> s.withColor(0xAAAAAA).withItalic(false)))));
+		it.set(DataComponents.LORE, new ItemLore(List.of(Component.literal((switch (x.on) { case DOOR -> "Right-click a door (or a wall) to hang it."; case WALL -> "Right-click a wall to hang it."; case CEILING -> "Right-click a ceiling to hang it."; default -> "Right-click the ground to set it down."; }) + " Punch it to take it back.").withStyle(s -> s.withColor(0xAAAAAA).withItalic(false)))));
 		CompoundTag t = new CompoundTag(); t.putString("bmdecor", kind); CustomData.set(DataComponents.CUSTOM_DATA, it, t);
 		return it;
 	}
@@ -51,6 +115,11 @@ final class Decor {
 	}
 
 	static void init() {
+		net.blackmarket.companion.body.Present.watch(DOOR);
+		net.fabricmc.fabric.api.event.player.UseEntityCallback.EVENT.register((player, level, hand, e, hit) -> {
+			if (level.isClientSide() || !(player instanceof ServerPlayer p) || p.isSpectator() || !(e instanceof Interaction) || !e.entityTags().contains(PUT) || !(level instanceof ServerLevel lv)) return InteractionResult.PASS;
+			return hand != InteractionHand.MAIN_HAND || through(p, lv, e) ? InteractionResult.SUCCESS : InteractionResult.PASS;
+		});
 		net.fabricmc.fabric.api.event.player.UseBlockCallback.EVENT.register((player, level, hand, hit) -> {
 			if (level.isClientSide() || !(player instanceof ServerPlayer p) || p.isSpectator() || !(level instanceof ServerLevel lv)) return InteractionResult.PASS;
 			ItemStack it = p.getItemInHand(hand); String k = kind(it);
@@ -64,36 +133,61 @@ final class Decor {
 		net.fabricmc.fabric.api.event.player.AttackEntityCallback.EVENT.register((player, level, hand, e, hit) -> {
 			if (level.isClientSide() || !(player instanceof ServerPlayer p) || p.isSpectator() || !(e instanceof Interaction) || !e.entityTags().contains(PUT) || !(level instanceof ServerLevel lv) || !p.mayBuild() || !lv.mayInteract(p, e.blockPosition())) return InteractionResult.PASS;
 			String id = e.getStringUUID();
-			for (Display.ItemDisplay d : lv.getEntitiesOfClass(Display.ItemDisplay.class, e.getBoundingBox().inflate(1.5), d -> d.entityTags().contains(PUT) && d.entityTags().contains("bm.hput_" + id))) { ItemStack it = d.getSlot(0).get().copyWithCount(1); d.discard(); if (!p.isCreative() || !p.getInventory().contains(it)) give(p, it); }
+			// (a door's own swings: it's wherever that is)
+			for (Display.ItemDisplay d : lv.getEntitiesOfClass(Display.ItemDisplay.class, e.getBoundingBox().inflate(1.5), d -> d.entityTags().contains(PUT) && d.entityTags().contains("bm.hput_" + id))) { ItemStack it = item(kind(d.getSlot(0).get()), 1); d.discard(); if (!p.isCreative() || !p.getInventory().contains(it)) give(p, it); }
 			e.discard();
 			return InteractionResult.SUCCESS;
 		});
 	}
 
+	private static final String DOOR = "bm.hputd";
 	/** null: it's there. Else why it isn't */
 	private static String put(ServerLevel lv, ServerPlayer p, String kind, ItemStack it, BlockPos on, Direction side) {
-		boolean lights = kind.startsWith("lights"); Piece x = ALL.get(kind); Vec3 at, box; float yaw; BlockPos b;
-		if (lights) {
-			b = on.relative(side);
-			if (side.getAxis().isVertical() || !lv.getBlockState(b).getCollisionShape(lv, b).isEmpty() || !lv.getBlockState(on).isFaceSturdy(lv, on, side)) return "Hang it on the side of a wall.";
-			yaw = side.toYRot(); at = Vec3.atCenterOf(b); box = at.add(-side.getStepX() * 0.36, 0.2, -side.getStepZ() * 0.36);
-			if (!lv.getEntitiesOfClass(Interaction.class, new AABB(box, box).inflate(0.1), e -> e.entityTags().contains(PUT)).isEmpty()) return "There are lights there already.";
-		} else {
-			b = lv.getBlockState(on).getBlock() instanceof net.minecraft.world.level.block.CarpetBlock ? on : on.relative(side);
-			double y = Holidays.floor(lv, b);
-			if (Double.isNaN(y)) return "Set it down on the ground.";
-			if (Holidays.taken(lv, b, false)) return "There's something there already.";
-			yaw = p.getYRot() + 180; box = new Vec3(b.getX() + 0.5, y, b.getZ() + 0.5); at = box.add(0, x.size / 2, 0);
+		Piece x = ALL.get(kind); Spot s; CompoundTag door = null; float yaw = p.getYRot() + 180;
+		boolean isDoor = lv.getBlockState(on).getBlock() instanceof net.minecraft.world.level.block.DoorBlock;
+		switch (x.on) {
+			case DOOR -> {
+				if (isDoor) { BlockPos u = upper(lv, on); boolean f = front(lv, on, p.getEyePosition()); s = door(lv, x, u, f); door = new CompoundTag(); door.putLong("door", u.asLong()); door.putBoolean("front", f); }
+				else s = wall(lv, x, on, side);
+				if (s == null) return "Hang it on a door, or on a bit of wall with nothing on it.";
+			}
+			case WALL -> { s = isDoor ? null : wall(lv, x, on, side); if (s == null) return "Hang it on a bit of wall with nothing on it."; }
+			case CEILING -> { s = side == Direction.DOWN ? ceiling(lv, x, on.below(), yaw) : null; if (s == null) return "Hang it from a ceiling."; }
+			default -> {
+				BlockPos b = lv.getBlockState(on).getBlock() instanceof net.minecraft.world.level.block.CarpetBlock ? on : on.relative(side);
+				s = floor(lv, x, b, yaw);
+				if (s == null) return "Set it down on the ground.";
+				if (Holidays.taken(lv, b, false)) return "There's something there already.";
+			}
 		}
-		Interaction hit = EntityTypes.INTERACTION.create(lv, EntitySpawnReason.TRIGGERED);
-		if (hit == null) return "Not here.";
-		hit.addTag(PUT); hit.setPos(box.x, box.y, box.z); hit.setWidth(lights ? 0.28f : 0.9f); hit.setHeight(x.high);
-		Display.ItemDisplay d = Props.spawn(lv, at, (lights ? "brightness:{sky:15,block:15}," : "") + String.format(java.util.Locale.ROOT, "item_display:\"none\",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[%1$.3ff,%1$.3ff,%1$.3ff]}", x.size));
-		if (d == null) return "Not here.";
-		d.removeTag("bm.lifeprop"); d.addTag(PUT); d.addTag("bm.hput_" + hit.getStringUUID());        // (it's yours, now: nothing of the mod's clears it away)
-		d.snapTo(at, yaw, 0); d.getSlot(0).set(it.copyWithCount(1));
-		lv.addFreshEntity(hit);
-		lv.playSound(null, b, net.minecraft.sounds.SoundEvent.createVariableRangeEvent(net.minecraft.resources.Identifier.withDefaultNamespace("block.wool.place")), net.minecraft.sounds.SoundSource.BLOCKS, 0.8f, 1.1f);
+		Vec3 mid = s.box.add(0, x.high / 2, 0);
+		if (x.on != On.FLOOR && !lv.getEntitiesOfClass(Interaction.class, new AABB(mid, mid).inflate(0.12), e -> e.entityTags().contains(PUT) || e.entityTags().contains(Trimmings.HIT)).isEmpty()) return "There's something hung there already.";
+		ItemStack one = it.copyWithCount(1);
+		if (door != null) { CompoundTag t = one.get(DataComponents.CUSTOM_DATA).copyTag(); t.merge(door); CustomData.set(DataComponents.CUSTOM_DATA, one, t); }
+		Display.ItemDisplay d = show(lv, x, one, s); Interaction hit = d == null ? null : box(lv, x, s, PUT);
+		if (hit == null) { if (d != null) d.discard(); return "Not here."; }
+		d.removeTag("bm.lifeprop"); d.addTag(PUT); d.addTag("bm.hput_" + hit.getStringUUID()); if (door != null) d.addTag(DOOR);      // (it's yours, now: nothing of the mod's clears it away)
+		lv.playSound(null, on, net.minecraft.sounds.SoundEvent.createVariableRangeEvent(net.minecraft.resources.Identifier.withDefaultNamespace("block.wool.place")), net.minecraft.sounds.SoundSource.BLOCKS, 0.8f, 1.1f);
 		return null;
+	}
+	/** (Life, every tick) yours that are on doors: round with the door; and if the door's gone, it's on the floor for you */
+	static void doors() {
+		if (Life.now % 2 != 0) return;
+		for (Entity e : List.copyOf(net.blackmarket.companion.body.Present.watched(DOOR))) {
+			if (!(e instanceof Display.ItemDisplay d) || d.isRemoved() || !(d.level() instanceof ServerLevel lv)) continue;
+			CustomData c = d.getSlot(0).get().get(DataComponents.CUSTOM_DATA);
+			if (c == null) continue;
+			CompoundTag t = c.copyTag(); BlockPos u = BlockPos.of(t.getLongOr("door", 0)); String kind = t.getStringOr("bmdecor", "");
+			if (!lv.isLoaded(u) || !ALL.containsKey(kind)) continue;
+			Interaction hit = null; for (String q : d.entityTags()) if (q.startsWith("bm.hput_")) try { if (lv.getEntity(java.util.UUID.fromString(q.substring(8))) instanceof Interaction i) hit = i; } catch (IllegalArgumentException ignored) {}
+			Spot s = door(lv, ALL.get(kind), u, t.getBooleanOr("front", true));
+			if (s == null) { d.discard(); if (hit != null) hit.discard(); lv.addFreshEntity(new net.minecraft.world.entity.item.ItemEntity(lv, d.getX(), d.getY(), d.getZ(), item(kind, 1))); continue; }
+			if (d.position().distanceToSqr(s.at) > 1e-4) { d.snapTo(s.at, s.yaw, 0); if (hit != null) hit.setPos(s.box.x, s.box.y, s.box.z); }
+		}
+	}
+	/** (a click on yours: if it's on a door, that's the door) */
+	private static boolean through(ServerPlayer p, ServerLevel lv, Entity hit) {
+		for (Display.ItemDisplay d : lv.getEntitiesOfClass(Display.ItemDisplay.class, hit.getBoundingBox().inflate(1.5), d -> d.entityTags().contains(DOOR) && d.entityTags().contains("bm.hput_" + hit.getStringUUID()))) { open(p, lv, BlockPos.of(d.getSlot(0).get().get(DataComponents.CUSTOM_DATA).copyTag().getLongOr("door", 0))); return true; }
+		return false;
 	}
 }

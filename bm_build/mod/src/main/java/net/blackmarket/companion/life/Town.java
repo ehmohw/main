@@ -50,7 +50,7 @@ final class Town {
 		if (!dirty || file == null) return;
 		try { Files.createDirectories(file.getParent()); Files.writeString(file, GSON.toJson(data)); dirty = false; } catch (Exception e) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: the household didn't save: {}", e.toString()); }
 	}
-	static void stopping() { ASKED.clear(); Holidays.stopping(); Outlook.stopping(); Tidy.stopping(); Band.stopping(); Nights.stopping(); Tricks.stopping(); Welcome.stopping(); News.stopping(); Habits.stopping(); Size.stopping(); Quiet.stopping(); Zoomies.stopping(); Lounge.stopping(); Care.stopping(); Duo.stopping(); Team.stopping(); March.stopping(); save(); }
+	static void stopping() { ASKED.clear(); Holidays.stopping(); Outlook.stopping(); Tidy.stopping(); Band.stopping(); Nights.stopping(); Tricks.stopping(); Trimmings.stopping(); Welcome.stopping(); News.stopping(); Habits.stopping(); Size.stopping(); Quiet.stopping(); Zoomies.stopping(); Lounge.stopping(); Care.stopping(); Duo.stopping(); Team.stopping(); March.stopping(); save(); }
 
 	// ------------------------------------------------------------------------------------------------ up with the lark, or not
 	private static final Set<String> LARKS = Set.of("leo", "dennis", "pistachio", "chef", "ava", "lightbringer", "vexis", "capshun", "bender", "gdoodle"), OWLS = Set.of("cecil", "pearlq", "celi", "kw", "nia", "neighbor", "glitch", "henry", "tul", "apo", "keeper", "demo");
