@@ -592,7 +592,6 @@ below marked "with the mod" is left out.
 
 Their lines now follow the voices set out in the story document and the companion guide. Nothing about the story, the bosses or who lives changed: only what people say.
 
-- **Emma** (sixteen when this was written; twenty-one since 3.7o) is sweet with a temper, playful, polite with strangers ("If you don't mind me asking..."), rambling when she's excited, and fond of exact numbers. She calls Bender "Bendy Boo" and sings "Fender Bender, dog defender". She calls her mother "Mother", not "Mama".
 - **Leo** is a Royal Guard, not a storybook knight: short, plain lines, mostly under eight words ("Left.", "Not this time.", "Heck. We actually held."). "Ho there, traveller", "For honour!" and "my liege" are gone. At the palace he no longer claims to have carried Emma out: he was at the outer gate that night, and got there too late.
 - **Cecil** sounds like a casual grouch ("Yeah, I mind. Okay, bye now."). He and Democratus are the same age, and Cecil is the one who stopped him, not the one who helped him.
 - **Apophiss** is dry, never a cartoon villain: no "Hsss-hss-hss!" or "KNEEL!". After the truce he is plain and honest ("I did. It was a very good shield. ...I am sorry, guardsman."). He knows he made KillerWatt.
