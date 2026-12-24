@@ -130,6 +130,8 @@ final class Care {
 	}
 	private static void lay(Life.S st, Props.Prop x, Vector3f at, Quaternionf q, float size, float yaw) { if (x == null || x.e == null) return; x.e.snapTo(st.f.position().add(Seat.turned(at, yaw)), yaw, 0); Seat.turn(x.e, q, size, 1); }
 	static float toward(Vec3 from, Vec3 to) { return (float) Math.toDegrees(Math.atan2(-(to.x - from.x), to.z - from.z)); }
+	/** (Footwear) that exact thing in its hand, in place of whatever holds() was told */
+	static void thing(Life.S st, net.minecraft.world.item.ItemStack it, float size) { On o = ON.get(st); if (o != null && o.left != null && o.left.e != null) o.left.e.getSlot(0).set(it.copy()); }   // [feet]
 	private static Props.Prop item(Life.S st, On o, String id) { Props.Prop x = Seat.prop((ServerLevel) st.f.level(), st.f.position().add(0, 0.6, 0), o.yaw, Props.stack(id)); if (x != null) Seat.turn(x.e, new Quaternionf(), 0.001f, 0); return x; }
 
 	/** (RoomLife: a party's game) a hand of cards, stood where it is and turned to the middle of them all. False: it's no hands to hold them in, or it's up in the air */

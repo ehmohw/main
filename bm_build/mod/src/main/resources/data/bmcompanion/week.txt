@@ -1,0 +1,195 @@
+# 3.7w: THE WEEK, AND MANNERS (life/Week, life/Manners). @follower, then key: a line | another
+# wk.gift: the planner, given the first time somebody has a home   wk.on: in the morning ({what}: tea this afternoon, spa night tonight)   sp.say: at spa night (the men, if they come, don't know where to put themselves)
+# mr.in: into a messy room, its own way (Manners.STYLE: helps, scolds, makes its excuses, walks out, or feels right at home)   mr.ow: its guest's just walked out over the state of the place
+@emma
+wk.gift: I made you a PLANNER! It's got all the DAYS in it! I only had to look up one of them! | Here! It's for the week! Everybody's been writing in it! I drew the horse!
+wk.on: Do you know what day it IS?! It's {what}! I've been ready since YESTERDAY! | {what}! It's in the book! That means it's OFFICIAL!
+sp.say: I can't feel my FACE! It's all TINGLY! Is that good?! | Cucumbers go on your EYES? I ate mine. I ate BOTH of mine.
+mr.in: Ooh, it's messy! I'm GOOD at messy! Hold on, {other}, I'll get the broom! | Don't worry, {other}! Mom says a job's only half as long with two! I'll do the FUN half!
+mr.ow: Was it the socks, {other}? It was the socks. | They just LEFT! I was going to clean it! I was going to do it NEXT!
+@celi
+wk.gift: Somebody has to know what day it is around here. Take it. | It's a planner. We already filled it in. You can change it, if you've got better ideas.
+wk.on: It's {what}. I'm not excited. I'm just mentioning it. | {what}. I'll go. If there's food.
+sp.say: Nobody tells anybody about this. | It's green. My face is green now. Great. Better than blue, I guess.
+mr.in: Nope. I've slept in swamps with better floors, {other}. I'm out. | {other}. There's a SMELL. I'm going home till there isn't.
+mr.ow: Fine! Go! See if I care, {other}! ...It's not THAT bad. | Wow, {other}. Okay. I came to YOUR place when it was bad.
+@leo
+wk.gift: A schedule. You'll want one. | Seven days. All planned. Here.
+wk.on: Today is {what}. | Orders of the day: {what}.
+sp.say: Is it meant to be cold? | I don't know where to look.
+mr.in: {other}. This won't do. Broom. | Inspection failed, {other}. Again. Properly.
+mr.ow: Fair enough. I'd have left. | Noted, {other}. It'll be clean.
+@cecil
+wk.gift: A PLANNER! For organized chaos! The chaos was here already! I brought the ORGANIZED! | Behold! The WEEK! Tamed! In a BOOK! I had to use a very small whip!
+wk.on: It's {what}! I've ironed my HAT! | Do you hear that? That's {what}, coming up the STAIRS!
+sp.say: They've put MUD on me! On PURPOSE! And they say I'M the mad one! | I came for the cucumbers! Nobody said they went on the OUTSIDE!
+mr.in: Now THIS is a room, {other}! You could lose a WIZARD in here! | {other}! Don't touch a THING! It's a SYSTEM! I can tell!
+mr.ow: Good RIDDANCE! More crumbs for ME! ...Come back! | They LEFT! Over a bit of FLOOR! It's what floors are FOR!
+@kw
+wk.gift: A little book of promises, for you. People do so hate to break those. | Every day has a name in it now. I do like to know when everyone will be home.
+wk.on: It's {what}. They're already wondering who won't come. | {what}, isn't it? Somebody's been counting the hours. It's you.
+sp.say: They've covered their faces, and now they'll say anything. How clever. | I have no pores. I came for the conversation.
+mr.in: You live like someone who's stopped expecting visitors, {other}. I'll leave you to it. | How intimate, {other}. All your giving-up, right out on the floor. Good night.
+mr.ow: They were embarrassed for me. How novel. Do go, {other}. Think about me. | Leaving, {other}? You'll remember the way back. People do.
+@demo
+wk.gift: A week's a long road when you can't see the milestones. I marked them for you. | I once let the days run together for years. Take this. Don't do as I did.
+wk.on: It's {what} today. A good thing, to have something to look forward to. | {what}. There was a time I'd not have been asked. I'll be early.
+sp.say: I've had worse on my face, and from worse company. | They tell me to relax. I've been trying for a century.
+mr.in: Sit, {other}. I'll sweep. It settles the mind, and mine's got a lot to settle. | We've all let a place go, {other}. Hand me the broom.
+mr.ow: He who can't bear a dusty floor won't bear much. But I'll sweep it, {other}. | I've driven off better company with worse, {other}. I'll set it right.
+@apo
+wk.gift: I bestow upon you: TIME ITSELF! In a convenient pocket size! | Seven days! I have APPROVED all of them! You may keep the record!
+wk.on: Rejoice! It is {what}! I shall be FASHIONABLY on time! | The hour approaches! {what}! Somebody tell the SUN to hurry along!
+sp.say: Three heads' worth of mask on ONE face! They ran out! | At last! A ritual about ME! ...It's for everybody? I shall ALLOW it!
+mr.in: {other}! I have ruled over RUINS that were tidier! I am LEAVING! WATCH me leave! | A SOCK has looked me in the EYE, {other}! I go! I go SWIFTLY!
+mr.ow: They DARE?! ...Is it so bad? Tell me it isn't. Tell me LOUDLY. | Fly, then, {other}! My crumbs and I shall reign ALONE!
+@pearl
+wk.gift: Here, a planner! Genuine leather! Okay, genuine! Okay, it's a planner! | For you, on the house! Seven days, no refunds on Mondays!
+wk.on: Mark your calendar, pal, it's {what}! I already marked it! In PEN! | You hear? {what}! I'm sellin' tickets! ...I'm kiddin'! Unless you want one!
+sp.say: Whaddaya mean I gotta stop TALKIN'? It'll CRACK? | This mud, what do they charge for this mud? I got a whole yard of it!
+mr.in: Now we're talkin', {other}! This ain't a mess, this is INVENTORY! | Nice spread, {other}! You could open a store in here!
+mr.ow: What, you leavin', {other}? I was about to give ya the TOUR! | Everybody's a critic! ...Is it the boxes? It's the boxes.
+@tul
+wk.gift: A ship's log, for the shore! Every day o' the week, charted! | Ye can't sail without a chart, and ye can't live without a planner! So says me wife! Said! Take it!
+wk.on: Batten down, it's {what}! I've combed me beard! Twice! | By me reckonin' it's {what}! An' me reckonin's only been wrong the once! Badly!
+sp.say: They've barnacled me face! An' they've put it there GENTLY! | I'll sit here. I'll not touch anythin'. Is this meant to be in me beard?
+mr.in: A proper lived-in cabin, {other}! I'd not trust a man with a clean one! | Ye've ballast on the deck, {other}! Good! She'll not tip!
+mr.ow: Abandonin' ship over a few crumbs?! In MY day we ATE those! | Aye, go on, {other}! More room for the likes o' me!
+@omega
+wk.gift: The days pass whether they are written down or not. I have written them down. | Keep this. I lost count once. It was four hundred years.
+wk.on: It is {what} today. I had almost forgotten there were days one waits for. | They have asked me to {what}. I will come. I am told I may sit down.
+sp.say: A mask, for a face that no one buried. Thank you. It is cold. | I sat very still. They said I was good at it.
+mr.in: Forgive me, {other}. I have an appointment elsewhere. With a quieter floor. | I should not disturb your dust, {other}. I will come again when it has settled.
+mr.ow: They left. It is all right. Most do, and seldom so politely. | I had kept a chair for you, {other}. It is under the papers.
+@fishy
+wk.gift: One does like to know where one is in a week! I've had it laminated! In case of ME! | A planner, dear fellow! I'd write in it myself, but I get the ink everywhere!
+wk.on: I say! It's {what}! I've had my water changed specially! | Do correct me if I'm wrong, but it's {what}! I've been bubbling about it all morning!
+sp.say: A face mask! In a TANK! It's simply gone CLOUDY! I can't see a thing! | I'm terribly honored! I haven't the faintest idea what to do with the cucumbers!
+mr.in: Good heavens, {other}, is that the time? I've left my filter running! Lovely to see you! | I won't stay, {other}! I've come over all... elsewhere! Do call when you can find the floor!
+mr.ow: Oh! They've gone! Was it the gravel? I thought the gravel was rather FESTIVE! | Quite understand, {other}! No, no! I'd leave too, if I'd legs!
+@dennis
+wk.gift: Ye cannae mine wi'oot a rota! Here's yours! | A wee book for the week! I dug it oot mesel'! Oot a drawer!
+wk.on: Right! It's {what}! I've brushed the gravel oot ma beard! Most of it! | It's {what} the day! Ye'd better no' be late! I'M never late! I'm UNDERNEATH!
+sp.say: It's CLAY! They're chargin' folk for CLAY! | Dinnae laugh. It's awfy nice. I said DINNAE laugh!
+mr.in: Och, {other}, this is braw! There's a proper LAYER on it! | That's no' a mess, {other}! That's STRATA!
+mr.ow: Away ye go, then! Feart o' a wee bit o' muck! | It's no' DIRTY, {other}! It's GEOLOGICAL!
+@pistachio
+wk.gift: I've taken the liberty of organizing your week. I do hope that isn't too forward. | A planner. I've ruled the lines myself. Some of them twice.
+wk.on: I believe it's {what} today. I've laid things out. And then again, more neatly. | Not to rush anyone, but it is {what}, and I've been dressed for some time.
+sp.say: I'm perfectly comfortable. I always sit this way. Is everybody looking? | How very cooling. I'd rather not know what's in it.
+mr.in: Please, {other}, don't trouble yourself. I've brought my own dustpan. I always do. | May I, {other}? I couldn't possibly sit until I have. It'd be all I thought about.
+mr.ow: They... left? Over MY floor? I need a moment. I need a mop. | I'm mortified, {other}. I shall be mortified all week. I've written it in.
+@ashur
+wk.gift: It's a planner! It's a little toasted on that side! Sundays are fine, though! | I helped! I held it! That's why there's a thumbprint! It's sort of permanent!
+wk.on: It's {what}! I'm fired up! That's just an expression! Mostly! | Is it {what} already?! I'll sit by the window! I know the rules!
+sp.say: It dried REALLY fast on me. Is it supposed to go PING? | I'm just gonna stand here. By the bucket. This is fine. Hi.
+mr.in: Oh, thank goodness, {other}! I thought it was only MY place that looked like this! | Ha! You too, {other}? High five! ...Air five!
+mr.ow: Was it the scorch marks, {other}? I can put a rug on them! I had a rug! | Oh. Okay. Bye, {other}. ...I'll sweep. I'll sweep, and I won't sneeze.
+@chef
+wk.gift: A menu, for your WEEK! Seven courses! You may substitute NOTHING! Fine, you may substitute! | A kitchen without a schedule is a FIRE! Take this! Live by it!
+wk.on: Today it is {what}! I have been cooking since MIDNIGHT! | {what}! The menu is DECIDED! It was decided in a DREAM!
+sp.say: Avocado! On the FACE! Do you know what I could have DONE with that avocado?! | They put cucumber on me with no DRESSING! I am not finished!
+mr.in: {other}! I have seen DUNGEONS I would sooner eat in! Up! UP! Take the broom! | WHAT is this?! No! No excuses, {other}! We clean, and THEN we eat!
+mr.ow: They walked out! Of MY table! I will scrub until the floor WEEPS! | You leave before DESSERT, {other}?! ...It was the floor. I know it was the floor.
+@vexis
+wk.gift: I have prepared a schedule. No one is required to follow it. I am told that this is the point. | An itinerary. Seven days. None of them are missions. I checked.
+wk.on: Today's event is {what}. Attendance is voluntary. I have volunteered. | It is {what}. I have been standing near the door for some time. Casually.
+sp.say: The mask serves no tactical purpose. I am leaving it on. | My hands have only ever held controls. Someone has painted them. I keep looking.
+mr.in: This is disorder, {other}. I will supervise its removal. Begin in that corner. | I count eleven objects out of place, {other}. Twelve. That one is moving. Pick them up.
+mr.ow: They have withdrawn. The fault is mine. I will correct it by nightfall. | You did not have to go, {other}. You could have given an order. ...No. I see why not.
+@neighbor
+wk.gift: Every good week's got a rhythm. Here's the sheet music. | Seven beats to the bar. Try it out, see how it grooves.
+wk.on: It's {what} today. Been humming about it since sunup. | You feel that? That's a {what} kind of day.
+sp.say: Man, I am so mellow I'm a puddle. Which one of these is my nail file? | I'm only here for the playlist. ...Okay, do the left hand too.
+mr.in: Little busy in here for me, {other}. I'll catch the next set. No hard feelings. | I'm gonna let this room breathe, {other}. Catch you when there's a dance floor.
+mr.ow: Guess that was a short set. That's alright, {other}. Door's always open. | Ouch. Off-key, {other}. I'll tune the place up.
+@ava
+wk.gift: I kept a whole court to a calendar, honey. I think I can manage one house. This is yours. | I thought you'd like something to look forward to. There's something every day.
+wk.on: It's {what}, honey. I've already picked out a cardigan. | Don't make plans, it's {what}! Well, make those plans. They're the good ones.
+sp.say: I had six ladies-in-waiting, and not one of them ever let me do THEIR nails. This is much better. | Hold still, honey. A queen's seen a lot of hands, and these are lovely ones.
+mr.in: Oh, {other}, honey. Sit down. We'll have it nice in no time. | Not one word, {other}. I raised Emma. This is nothing. Where's your broom?
+mr.ow: Well! I've been snubbed by dukes with better manners. | I'd only sat down for a minute, {other}. I suppose I'd better get up.
+@pearlq
+wk.gift: The royal agenda! I had a fella for this. He quit. TWICE. Now you've got it! | A planner! I ran a kingdom without one! You should've SEEN it! That's why you get one!
+wk.on: All hands! It's {what}! Look alive! Look FANCY! | Hon, clear your calendar! It's {what}! I've been practicing!
+sp.say: Slap it on! More! I want to look like a CAKE! | This is the life! Somebody paint my toes! Somebody paint YOUR toes! TOES FOR EVERYBODY!
+mr.in: Ha! You live like a sailor, {other}! I feel right at HOME! | Would you look at this dump! I LOVE it, {other}! Where do I throw my hat?
+mr.ow: Mutiny! In my own PARLOR! Over a couple of SOCKS! | Aw, come back, {other}! I'll kick it under the BED!
+@bloo
+wk.gift: Days go in here. Seven. I counted. | Book of days. Food days have a star.
+wk.on: {what} today. I washed. In the rain. | It's {what}. I'll bring the big chair.
+sp.say: Face is cold. Feet are pink. Good day. | They ran out of polish. One toe.
+mr.in: Looks like my cave, {other}. Good cave. | Soft floor, {other}. Lots of stuff on it. I like it.
+mr.ow: Oh. They went. I made a spot for them. | Too messy, {other}? I can eat some of it.
+@bender
+wk.gift: (he's got a book in his mouth! It's for YOU! It's a bit damp. All the days have paw prints on.) | (he drops a planner on your foot, and sits, and waits. He helped. He sat on it.)
+wk.on: (spinning! SPINNING! He doesn't know what {what} IS! But everybody said it in the GOOD voice!) | (he's been sat by the door since dawn. Somebody told him it's {what}.)
+sp.say: (somebody put a cucumber on his nose. He is being SO brave. ...He ate it.) | (his claws are PURPLE. He keeps lifting up his paw to show people.)
+mr.in: (THINGS on the FLOOR! {other} has the BEST room! He rolls in all of it!) | (a crumb! ANOTHER crumb! He's vacuuming, {other}! He's HELPING!)
+mr.ow: (his guest left. He looks at the door. He looks at the mess. He brings the door a stick.) | (tail down. He puts one crumb in the corner. There. Come back, {other}.)
+@bones
+wk.gift: (he sets a planner in your hands, very carefully, as if it might be an egg.) | (he nudges a little book toward you with his nose. There's a dragon drawn on every page.)
+wk.on: (he's lying right across the doorway. Nobody's going to miss {what}.) | (his tail thumps once. It's {what}. That's him, excited.)
+sp.say: (it took nine jars, but he's got a face mask on, and he's fast asleep under it.) | (he holds out one enormous claw, and looks at the tiny little brush.)
+mr.in: (he makes himself a nest out of everything on {other}'s floor. Perfect.) | (he lies down on the mess. There. {other} can't see it any more.)
+mr.ow: (he watches {other} go, and sighs, and all of the papers blow into the corner.) | (he puts a wing over the crumbs. He's a bit hurt.)
+@capshun
+wk.gift: "'Seven chapters,' he said, holding out the book. 'You'll want to know how the week ends.'" | "It was the sort of gift that came with a ribbon, and a deadline."
+wk.on: "It was {what}. The whole house had read ahead." | "'And so,' he announced, to nobody in particular, 'it was {what}.'"
+sp.say: "He'd never been speechless before. It was mostly the clay." | "'I'm only here for research,' he said, and held out his other hand."
+mr.in: "'I've just remembered a prior chapter, {other},' he said, and turned the page toward the door." | "He'd have stayed, {other}, but there was nowhere left to set the scene."
+mr.ow: "And that, thought our hero, was a very short visit. He swept as he thought it." | "The door closed. 'Everyone's an editor,' he told the crumbs."
+@kettle
+wk.gift: I made the WEEK! It's got SEVEN! I put a sticker on all of them! | This is for YOU! It's a book that knows what TOMORROW is!
+wk.on: It's {what}! It's {what}! It's {what}! Is it time YET? | I had a DREAM about {what} and now it IS {what}!
+sp.say: I've got a MASK! Guess who I am! ...No, it's ME! | They made my handle SHINY! Look! I can see YOU in it!
+mr.in: Is this a FORT, {other}?! It's the best fort EVER! | You've got STUFF on the floor, {other}! Can I be stuff?!
+mr.ow: They went HOME? But I didn't show them my BEST crumb! | I'll clean it, {other}! I'll clean it SO fast! Come BACK!
+@henry
+wk.gift: (he pushes a planner off the table. It lands by you. You're welcome.) | (Henry sits on a planner until you take it. He's marked all his naps.)
+wk.on: (it's {what}. Henry will be attending. Henry will not be participating.) | (he's washing behind BOTH ears. It must be {what}.)
+sp.say: (he let them do one paw. ONE.) | (a cat, a cucumber, and a look that could curdle milk.)
+mr.in: (he looks at {other}'s floor. He looks at {other}. He leaves, tail straight up.) | (Henry shakes one paw, and then the other, and walks out on {other} without a word.)
+mr.ow: (someone's left. Henry hadn't noticed they were here.) | (he turns his back on the door. He's not upset. He's facing this way on purpose.)
+@nia
+wk.gift: (jingle! She's batted a little book all the way over here for you! There's a bell on the ribbon!) | (she's brought you a planner. She's only chewed Tuesday.)
+wk.on: (she's got her good bell on. It's {what}!) | (jingle, jingle! Round your ankles, and round again! It's {what}!)
+sp.say: (her claws are PINK! She's never going to put them away again!) | (she fell asleep with the mask on. She's stuck to the cushion. She's fine.)
+mr.in: (so much to HIDE in! {other}, you've made her a playground!) | (pounce! Pounce! Every single thing on {other}'s floor is a mouse!)
+mr.ow: (jingle? Where'd they go? She was going to show them her string.) | (she sits by the door with her ears a bit flat.)
+@lightbringer
+wk.gift: I bring you the days anyway. I thought you'd like them in a book. | Seven mornings! I'll do my part if you do yours.
+wk.on: It's {what} today! I came up a little early. | I can hardly wait for {what}. I may set slowly.
+sp.say: They keep having to reapply mine. It bakes. | I've never had my hands held for this long. I like it very much.
+mr.in: Let's throw some light on it, {other}. ...Oh. Well, now we know where everything is! | I'll help, {other}. Dust looks lovely in the sun, but it can't live here.
+mr.ow: They didn't stay. I'll open the curtains, and see what they saw. | Did I shine on the wrong corner, {other}? Come back tomorrow. I will.
+@sovereign
+wk.gift: I HAVE BEEN GIVEN A BOOK TO GIVE YOU. I HAVE NOT EATEN IT. I WOULD LIKE THIS NOTICED. | TIME, IN SMALL BOXES. IT IS CUTE. HERE.
+wk.on: IT IS {what} TODAY. I HAVE PRACTICED BEING SMALL FOR IT. | THEY SAID "{what}," AND THEN THEY SAID, "ARE YOU COMING?" TO ME.
+sp.say: THEY HAVE PAINTED FOUR OF MY CLAWS. IT IS A LONG NIGHT. I AM HAPPY. | THE CUCUMBERS KEEP SLIDING. I HAVE TOO MANY EYES.
+mr.in: I WILL ABSORB SOME OF THIS, {other}. IT IS NO TROUBLE. IT IS HOW I CLEAN. | DO NOT BE ASHAMED, {other}. I WAS ONCE A MESS THE SIZE OF A KINGDOM. LET US SWEEP.
+mr.ow: THEY WERE AFRAID OF THE FLOOR. THAT IS NEW. IT IS USUALLY ME. | GOODBYE, {other}. I UNDERSTAND. I WOULD ALSO LEAVE ME.
+@glitch
+wk.gift: N3W 1T3M: TH3 W33K. DUR4B1L1TY: S3V3N. | 1 TR13D T0 SK1P M0ND4Y 4ND TH3 WH0L3 P4G3 CR4SH3D. T4K3 1T. 1T'S ST4BL3 N0W.
+wk.on: 3V3NT L04D3D: {what}. D0 N0T 4LT-F4. | T0D4Y'S P4TCH N0T3S: 4DD3D {what}.
+sp.say: F4C3 T3XTUR3 R3PL4C3D. L00KS B3TT3R TH4N TH3 0R1G1N4L, H0N3STLY. | 1 D0N'T KN0W WH3R3 T0 ST4ND. MY H4NDS W0N'T ST0P CL1PP1NG.
+mr.in: WH04, {other}, S0M3B0DY SP4WN3D 4LL TH3 1T3MS. R3SP3CT. | 3NT1TY L1M1T R34CH3D, {other}. 1 L0V3 WH4T Y0U'V3 D0N3 W1TH 1T.
+mr.ow: PL4Y3R L3FT TH3 G4M3. R34S0N: FL00R. | W41T, {other}! 1 C4N D3SP4WN 1T! G1V3 M3 F1V3 M1NUT3S! TH3Y D3SP4WN 4FT3R F1V3 M1NUT3S!
+@gdoodle
+wk.gift: (she drops a planner in your lap, and honks once for each day. She does Friday twice.) | (HONK. It's a book. She's bitten the corner off. That's how you know it's from her.)
+wk.on: (she's wearing a napkin as a cape. It must be {what}.) | (HONK HONK! She's herding everybody toward {what}! It isn't even lunchtime!)
+sp.say: (they tried to do her feet. There are paint footprints on the CEILING.) | (she's wearing three masks. None of them are hers.)
+mr.in: (she takes one look at {other}'s floor, and throws a cushion on it. Better.) | (HONK! Finally, {other}, a room with some PERSONALITY! She knocks over a cup to help!)
+mr.ow: (she honks at the closed door for some time.) | (she follows {other} out and brings back their hat. Ha.)
+@gem
+wk.gift: :D (it's painted you a whole week! Every day's a different color!) | (a little book, all glitter! It's drawn you on every page!) ^_^
+wk.on: \o/ (it's made a banner! It says {what}!) | (it's bobbing up and down, and drawing little pictures of {what}!) :D
+sp.say: ^o^ (it's painting everybody's nails! With EVERYTHING! At ONCE!) | (it's got a cucumber on. It's got one side. It's working with what it has.) :3
+mr.in: :o (it helps! It sweeps {other}'s crumbs up into the shape of a cat!) | (it's drawn {other} a very small broom, and a much bigger one for itself!) :)
+mr.ow: ;_; (it's painted a sad little door) | (it draws {other}, going away. And then it draws {other}, coming back.) :(
+@keeper
+wk.gift: Days want threading together, dear, or they roll away under things. I've strung you a week. | Take this. There's room in it for everyone you love, and I ought to know.
+wk.on: It's {what} today, dear. I've felt everybody tugging toward it since morning. | {what}! Nothing ties people up quite like it.
+sp.say: Give me your hand, dear. No, I'm not reading it. ...Well, I am, a little. | Eyes closed, everybody. I'll tell you who's fallen asleep.
+mr.in: You've let a few threads drop, {other}, dear. Let me gather them up. | Hush, {other}. It's only a tangle. I've undone worse before breakfast.
+mr.ow: That tugged a little, {other}. It'll hold. | They've gone, dear. I'll tidy, and leave the thread out for them.
