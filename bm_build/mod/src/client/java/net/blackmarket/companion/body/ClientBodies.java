@@ -70,6 +70,18 @@ public final class ClientBodies {
 		return b != null && piece.level().getEntity(b) instanceof Display d && !d.isRemoved() ? d : null;
 	}
 
+	/** (3.7p) a costume (life/Holidays) goes on its bone at a place and a size of its own: measured off that very head by the server, and told in the item */
+	public static Display.GenericInterpolator<com.mojang.math.Transformation> fitted(Display piece, Display.GenericInterpolator<com.mojang.math.Transformation> bone) {
+		if (!(piece instanceof Display.ItemDisplay d)) return bone;
+		var cd = ((net.blackmarket.companion.mixin.ItemDisplayAccess) d).bm$item().get(net.minecraft.core.component.DataComponents.CUSTOM_DATA);
+		if (cd == null) return bone;
+		CompoundTag t = cd.copyTag();
+		if (!t.getBooleanOr("bmwear", false)) return bone;
+		float s = t.getFloatOr("s", 1);
+		var fit = new com.mojang.math.Transformation(new org.joml.Vector3f(t.getFloatOr("x", 0), t.getFloatOr("y", 0), t.getFloatOr("z", 0)), null, new org.joml.Vector3f(s, s, s), null);
+		return pt -> bone.get(pt).compose(fit);
+	}
+
 	static void wear(ClientLevel level) {
 		double lag = 0;
 		for (Map.Entry<Integer, Integer> e : WEAR.entrySet()) {

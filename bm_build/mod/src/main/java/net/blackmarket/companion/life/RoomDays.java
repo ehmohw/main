@@ -166,6 +166,7 @@ final class RoomDays {
 			boolean in = p.level().dimension().identifier().toString().equals(l.r.dim) && in(l, p);
 			// (walked in: they stood outside of it a second ago. Not if the room's grown round them, or they've only just been seen at all)
 			if (in && !h.in) { h.since = h.was != null && !l.scan.cells.contains(h.was) && !l.scan.cells.contains(h.was.above()) && Life.now - h.last > 400 ? Life.now : -100000; h.asked = false; h.home = l.host != null && l.visiting == null; }
+			if (in && !h.in && h.since == Life.now && l.h != null && !p.isSpectator()) Welcome.came(l, p);
 			if (in) h.last = Life.now;
 			h.in = in; h.was = p.blockPosition();
 		}

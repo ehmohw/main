@@ -19,7 +19,7 @@ public class DisplayWearMixin {
 		Display bone = ClientBodies.boneOf((Display) (Object) this);
 		Display.RenderState own = this.renderState, b = bone == null ? null : bone.renderState();
 		if (own != null && b != null)
-			cir.setReturnValue(new Display.RenderState(b.transformation(), own.billboardConstraints(), own.brightnessOverride(),
+			cir.setReturnValue(new Display.RenderState(ClientBodies.fitted((Display) (Object) this, b.transformation()), own.billboardConstraints(), own.brightnessOverride(),
 				own.shadowRadius(), own.shadowStrength(), own.glowColorOverride()));
 	}
 

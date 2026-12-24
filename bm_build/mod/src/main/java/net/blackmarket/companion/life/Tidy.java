@@ -1,0 +1,112 @@
+package net.blackmarket.companion.life;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.phys.Vec3;
+import org.joml.Quaternionf;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Set;
+import java.util.UUID;
+
+/**
+ * 3.7p: TIDYING UP. The messy ones leave crumbs and paper about where they've been sat; the neat ones get the broom out, and have a word with whoever it was. Where nobody neat lives, it stays till nobody's looking.
+ * What's on the floor is a picture of a thing (Props): there's nothing to pick up. A room's own things are never moved. "ac:tidy". Lines: homelife.txt (ty.*: a neat one's are about sweeping, a messy one's about the mess).
+ */
+final class Tidy {
+	private Tidy() {}
+
+	private static final Set<String> NEAT = Set.of("pistachio", "leo", "keeper", "omega", "vexis", "ava", "lightbringer", "apo", "chef", "demo", "sovereign", "fishy", "capshun", "kw");
+	private static final class Bit { Props.Prop p; Vec3 at; String by; int since = Life.now; }
+	private static final List<Bit> BITS = new ArrayList<>();
+	static void stopping() { for (Bit b : BITS) b.p.discard(); BITS.clear(); }
+
+	static boolean neat(String key) { return NEAT.contains(key); }
+	private static List<Bit> in(Rooms.Live l) { List<Bit> o = new ArrayList<>(); for (Bit b : BITS) if (b.p.e != null && b.p.e.level() == l.host.level() && l.scan.cells.contains(BlockPos.containing(b.at))) o.add(b); return o; }
+
+	/** (RoomLife.end) it's finished with that, and hasn't cleared up after itself */
+	static void drop(ServerLevel lv, Rooms.Live l, Life.S st, String did, boolean asked) {
+		if (neat(l.r.key) || l.visiting != null || !l.h.moved || !asked && !Life.chance(0.5) || in(l).size() >= 4) return;
+		String item = switch (did) { case "snack" -> "minecraft:" + Away.FOOD.getOrDefault(l.r.key, "bread"); case "read", "prone" -> "minecraft:paper"; case "tea" -> "bm:tea_cup"; case "hobby" -> "minecraft:string"; default -> List.of("minecraft:paper", "minecraft:stick", "minecraft:feather", "minecraft:leather_boots").get(Rooms.rnd(4)); };
+		int n = item.equals("bm:tea_cup") ? 1 : 1 + Rooms.rnd(2);
+		for (int i = 0; i < n; i++) {
+			double a = Rooms.rnd(360) * Math.PI / 180, d = 0.45 + Rooms.rnd(30) / 100.0;
+			Vec3 at = l.host.position().add(Math.cos(a) * d, 0, Math.sin(a) * d); BlockPos b = BlockPos.containing(at.add(0, 0.05, 0));
+			if (!l.scan.stands.contains(b)) continue;
+			boolean cup = item.startsWith("bm:");
+			Bit x = new Bit(); x.by = l.r.key; x.at = new Vec3(at.x, b.getY() + (cup ? 0.12 : 0.02 + i * 0.01), at.z);
+			x.p = Seat.prop(lv, x.at, Rooms.rnd(360), Props.stack(item));
+			if (x.p == null) continue;
+			x.p.landed = true; Seat.turn(x.p.e, cup ? new Quaternionf() : new Quaternionf().rotateX((float) Math.PI / 2), cup ? 0.26f : 0.34f, 0);
+			BITS.add(x);
+		}
+		if (lv.getNearestPlayer(l.host, 14) instanceof ServerPlayer p && (asked || Habits.may(l, "ty.do"))) { if (RoomLife.say(l, p, true, "ty.do", asked ? 1 : 0.6)) Habits.did(l, "ty.do"); }
+	}
+
+	/** (RoomLife.choose) over to the mess, or, with none, a sweep for the good of it */
+	static boolean go(ServerLevel lv, Rooms.Live l, Life.S st, boolean asked) {
+		if (!neat(l.r.key) || l.scan.stands.isEmpty()) return false;
+		List<Bit> m = in(l);
+		if (!asked && (m.isEmpty() ? !Habits.may(l, "ac:tidy") || !Life.chance(0.06) : !Life.chance(0.5))) return false;
+		Vec3 to = Rooms.spot(l);
+		if (!m.isEmpty()) {
+			Bit b = m.get(0); BlockPos best = null; double bd = 1e9;
+			for (BlockPos s : l.scan.stands) { double d = Math.abs(Vec3.atBottomCenterOf(s).distanceTo(b.at) - 0.9); if (d < bd) { bd = d; best = s; } }
+			to = Vec3.atBottomCenterOf(best); l.at = null;
+			AIM.put(l, b.at);
+		} else AIM.remove(l);
+		return RoomLife.tidy(l, st, to);
+	}
+	private static final java.util.Map<Rooms.Live, Vec3> AIM = new java.util.WeakHashMap<>();
+
+	/** (RoomLife.begin "tidy") */
+	static int begin(Rooms.Live l, Life.S st, ServerPlayer near, boolean close) {
+		Vec3 aim = AIM.get(l); float yaw = aim != null && aim.distanceTo(l.host.position()) > 0.2 ? Care.toward(l.host.position(), aim) : Care.facing(st);
+		if (!Care.holds(st, "sweep", "bm:home_broom", yaw, 204)) { Life.hold(st, yaw, 200); Life.gesture(l.host, "scribble", 60, -1); }
+		if (close && Habits.may(l, "ty.do") && RoomLife.say(l, near, true, "ty.do", 0.8)) Habits.did(l, "ty.do");
+		return 200;
+	}
+	static void during(Rooms.Live l, Life.S st, int k) {
+		if (k % 2 == 1) {
+			Life.at(l.host, "playsound minecraft:item.brush.brushing.sand neutral @a[distance=..10] ~ ~ ~ 0.3 1.3");
+			Life.at(l.host, "execute rotated as @s positioned ^ ^0.08 ^0.75 run particle minecraft:dust{color:[0.72,0.68,0.6],scale:0.7} ~ ~ ~ 0.25 0.03 0.25 0 5");
+		}
+		if (!Care.on(st) && k % 3 == 0) Life.gesture(l.host, "scribble", 60, -1);
+		if (k == 5) for (Bit b : in(l)) if (b.at.distanceTo(l.host.position()) < 2.1) {
+			Life.at(b.p.e, "particle minecraft:poof ~ ~0.1 ~ 0.1 0.05 0.1 0.01 4"); Life.at(b.p.e, "playsound minecraft:block.composter.fill neutral @a[distance=..10] ~ ~ ~ 0.5 1.4");
+			b.p.discard(); BITS.remove(b); BY.put(l, b.by);
+		}
+	}
+	private static final java.util.Map<Rooms.Live, String> BY = new java.util.WeakHashMap<>();
+
+	/** (RoomLife.end) that's that; and now a word with whoever it was */
+	static void done(ServerLevel lv, Rooms.Live l, Life.S st) {
+		Life.particles(l.host, "minecraft:happy_villager", 3);
+		String by = BY.remove(l);
+		if (by == null || by.equals(l.r.key)) { if (!in(l).isEmpty()) l.nextAct = Life.now + 30; return; }
+		Duo.later(50, () -> {
+			if (l.host == null || Life.STATES.get(l.host) != st) return;
+			for (Rooms.Live o : Rooms.LIVE.values()) if (o != l && o.host != null && o.r.key.equals(by) && o.r.owner.equals(l.r.owner) && o.host.distanceTo(l.host) < 12 && l.scan.cells.contains(o.host.blockPosition())) { word(lv, l, o); return; }
+		});
+	}
+	static boolean word(ServerLevel lv, Rooms.Live l, Rooms.Live o) {
+		if (!Habits.may(l, "ty.say") || !(Life.STATES.get(l.host) instanceof Life.S a) || !(Life.STATES.get(o.host) instanceof Life.S b)) return false;
+		ServerPlayer p = lv.getServer().getPlayerList().getPlayer(UUID.fromString(l.r.owner));
+		if (!Duo.start(p, a, b, Ties.word(l.r.key, "ty.say", o.r.key), Ties.word(o.r.key, "ty.say", l.r.key), "", "shake", null)) return false;
+		Habits.did(l, "ty.say");
+		return true;
+	}
+
+	/** (Town, each second) what's been lying about for a couple of days, with nobody looking; and what's in a room that isn't there now */
+	static void tick() {
+		if (BITS.isEmpty() || Life.now % 200 >= 20) return;
+		for (Bit b : List.copyOf(BITS)) {
+			boolean gone = b.p.done || b.p.e == null || b.p.e.isRemoved();
+			if (!gone && Life.now - b.since > 14000 && b.p.e.level() instanceof ServerLevel lv && Trips.unseen(lv, b.at)) { b.p.discard(); gone = true; }
+			if (gone) BITS.remove(b);
+		}
+	}
+}

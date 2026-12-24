@@ -83,6 +83,16 @@ final class Hobbies {
 	}
 	/** (Town) something two of them made, put up in l's room */
 	static boolean keep(ServerLevel lv, Live l, Item look, String name, String what, String lore) { boolean y = put(lv, l, paper(l, look, name, mark(l, what), lore), true); if (y) l.scanAt = -1000; return y; }
+	/** (Holidays, Welcome) the same, by what it looks like: one of the game's, or a model of the pack's */
+	static boolean keep(ServerLevel lv, Live l, String look, String name, String what, String lore) {
+		Identifier id = Identifier.parse(look);
+		if (!id.getNamespace().equals("bm")) return keep(lv, l, BuiltInRegistries.ITEM.getOptional(id).orElse(net.minecraft.world.item.Items.PAPER), name, what, lore);
+		ItemStack it = paper(l, net.minecraft.world.item.Items.PAPER, name, mark(l, what), lore);
+		it.set(DataComponents.ITEM_MODEL, id);
+		boolean y = put(lv, l, it, false); if (y) l.scanAt = -1000; return y;
+	}
+	/** (Holidays) down again, wherever it's got to in here */
+	static void drop(ServerLevel lv, Live l, String what) { for (int i = 0; i < 4 && find(lv, l, mark(l, what), ItemStack.EMPTY); i++) { } }
 	private static boolean space(ServerLevel lv, Live l) {
 		for (ItemFrame f : l.scan.empty) if (f.isAlive() && f.getItem().isEmpty()) return true;
 		for (BlockPos b : l.scan.boxes) if (lv.getBlockEntity(b) instanceof ShelfBlockEntity x) for (ItemStack i : x.getItems()) if (i.isEmpty()) return true;

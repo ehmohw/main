@@ -154,7 +154,7 @@ final class Care {
 		if (st.f.isPassenger() || st.f.isInSittingPose()) return false;
 		On o = pose(st, what, st.f.position(), yaw, ticks);
 		if (o == null) return false;
-		if (what.equals("dish")) o.left = item(st, o, thing); else if (what.equals("craft")) o.left = item(st, o, thing); else o.right = item(st, o, thing);
+		if (what.equals("dish")) o.left = item(st, o, thing); else if (what.equals("craft") || what.equals("jam")) o.left = item(st, o, thing); else o.right = item(st, o, thing);
 		return true;
 	}
 	static float facing(Life.S st) { var b = Seat.part(st.f, "body"); return b != null ? b.getYRot() : st.f.yBodyRot; }
@@ -238,6 +238,9 @@ final class Care {
 				case "book" -> lay(st, o.right, new Vector3f(p.hand[1]).add(-0.12f, 0.08f, 0.05f), new Quaternionf().rotateX(0.75f), 0.34f, o.yaw);
 				case "dish" -> lay(st, o.left, new Vector3f(p.hand[1]).add(-0.05f, 0.05f, 0.05f), new Quaternionf().rotateX(0.9f), 0.26f, o.yaw);
 				case "craft" -> lay(st, o.left, new Vector3f(p.hand[1]).add(-0.04f, 0.06f, 0.05f), new Quaternionf().rotateY(0.25f * (float) Math.sin(t * 0.05)).rotateX(0.35f), 0.26f, o.yaw);
+				case "sweep" -> { Vector3f top = new Vector3f(p.hand[1]), way = new Vector3f(top).sub(p.hand[0]).normalize(); lay(st, o.right, new Vector3f(top).add(new Vector3f(way).mul(-0.36f)).add(0, 0.02f, 0.03f), new Quaternionf().rotationTo(new Vector3f(0, 1, 0), way), 0.92f, o.yaw); }
+				case "glass" -> { Vector3f h = p.hand[0]; boolean up = h.y > (o.r.shY() * o.r.k()) - 0.2f; put(st, o, o.right, new Vector3f(h).add(0, 0.06f, 0.02f), up ? new Vector3f(0, 0.62f, 0.78f).normalize() : new Vector3f(0.5f, 0.3f, 0.8f).normalize(), 0.42f, true); }
+				case "jam" -> lay(st, o.left, new Vector3f(p.hand[1]).add(-0.07f, 0.05f, 0.06f), new Quaternionf().rotateX(0.2f).rotateZ(0.12f * (float) Math.sin(t * Math.PI / 20)), 0.42f, o.yaw);
 				case "paint" -> {
 					put(st, o, o.left, new Vector3f(p.hand[1]).add(0, 0.05f, 0.04f), null, 0.2f, false);
 					Vector3f h = p.hand[0]; boolean dips = h.z < 0.40f;

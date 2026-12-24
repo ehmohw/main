@@ -264,6 +264,34 @@ public final class SitPose {
 		return p;
 	}
 
+	/** (3.7p) a broom in both hands, one over the other: to and fro in front of it, and a step's worth of a turn with each */
+	static Pose sweep(Rig r, float t, float clock) {
+		float a = (float) Math.sin(clock * 0.17); Pose p = stand(r, 9 + 2 * a); float waist = r.waist * r.k, tall = (r.shY - r.waist) * r.k;
+		Quaternionf body = p.to.get("body");
+		arm(p, r, 1, new Vector3f(0.05f - 0.05f * a, waist + 0.62f * tall, 0.36f), body, waist);
+		arm(p, r, 0, new Vector3f(-0.06f + 0.10f * a, waist + 0.16f * tall, 0.42f), body, waist);
+		p.to.put("head", new Quaternionf().rotateX(16 * D).rotateY(9 * a * D));
+		return p;
+	}
+	/** a spyglass, up at the sky: held in front of its own shoulder, the other hand under it; and slowly round, from one star to the next */
+	static Pose glass(Rig r, float t, float clock) {
+		float a = (float) Math.sin(clock * 0.02), low = key(clock % 420, 330, 0, 346, 1, 390, 1, 408, 0); Pose p = stand(r, -6 + 6 * low); float waist = r.waist * r.k, tall = (r.shY - r.waist) * r.k, sh = waist + tall;
+		Quaternionf body = p.to.get("body");
+		arm(p, r, 0, new Vector3f(-0.12f, sh - 0.10f, 0.42f).lerp(new Vector3f(-0.12f, waist + 0.45f * tall, 0.36f), low), body, waist);
+		arm(p, r, 1, new Vector3f(p.hand[0]).add(0.14f, -0.02f, 0.05f), body, waist);
+		p.to.put("head", new Quaternionf().rotateY(14 * a * D).rotateX((-26 + 30 * low) * D));
+		return p;
+	}
+	/** playing something: it's in the left hand, and the right goes at it in time (a beat's ten ticks: life/Band) */
+	static Pose jam(Rig r, float t, float clock) {
+		float a = (float) Math.cos(t * Math.PI / 5), b = (float) Math.sin(t * Math.PI / 20); Pose p = stand(r, 3 + 2 * a); float waist = r.waist * r.k, tall = (r.shY - r.waist) * r.k;
+		Quaternionf body = p.to.get("body");
+		arm(p, r, 1, new Vector3f(0.13f, waist + 0.44f * tall, 0.38f), body, waist);
+		arm(p, r, 0, new Vector3f(-0.08f, waist + (0.40f + 0.12f * a) * tall, 0.42f), body, waist);
+		p.to.put("head", new Quaternionf().rotateX((5 + 6 * a) * D).rotateZ(6 * b * D));
+		return p;
+	}
+
 	/** at a canvas: a brush going over it, and back to the colors in its other hand now and then. (Below its chin, all of it: a straight arm any higher goes through its cheek) */
 	static Pose paint(Rig r, float t, float clock) {
 		float c = clock % 116, dip = key(c, 82, 0, 94, 1, 102, 1, 114, 0), a = (float) Math.sin(clock * 0.13), b = (float) Math.sin(clock * 0.047), back = key(clock % 348, 300, 0, 312, 1, 336, 1, 348, 0);
@@ -466,6 +494,9 @@ public final class SitPose {
 		if (w[1].equals("book")) return book(r, el, clock);
 		if (w[1].equals("dish")) return dish(r, el, clock);
 		if (w[1].equals("craft")) return craft(r, el, clock);
+		if (w[1].equals("sweep")) return sweep(r, el, clock);
+		if (w[1].equals("glass")) return glass(r, el, clock);
+		if (w[1].equals("jam")) return jam(r, el, clock);
 		if (w[1].equals("paint")) return paint(r, el, clock);
 		if (w[1].equals("darts")) return darts(r, el, clock);
 		if (w[1].equals("spar")) return spar(r, el, clock);

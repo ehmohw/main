@@ -75,7 +75,7 @@ final class Trips {
 	}
 
 	/** (a way across a house is longer than a cat would look for) */
-	private static void far(TamableAnimal f, boolean on) {
+	static void far(TamableAnimal f, boolean on) {
 		var a = f.getAttribute(Attributes.FOLLOW_RANGE);
 		if (a != null) { a.removeModifier(FAR); if (on) a.addTransientModifier(new AttributeModifier(FAR, 48, AttributeModifier.Operation.ADD_VALUE)); }
 		f.getNavigation().setMaxVisitedNodesMultiplier(on ? 5 : 1);

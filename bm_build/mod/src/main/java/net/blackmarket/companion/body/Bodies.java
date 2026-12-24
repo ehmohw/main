@@ -330,8 +330,8 @@ public final class Bodies {
 	static String boneTag(Display.ItemDisplay d) {
 		var st = ((net.blackmarket.companion.mixin.ItemDisplayAccess) d).bm$item();
 		var model = st.get(net.minecraft.core.component.DataComponents.ITEM_MODEL);
-		if (model == null || !model.getPath().startsWith("champ_")) return null;
 		var cd = st.get(net.minecraft.core.component.DataComponents.CUSTOM_DATA);
+		if (model == null || !model.getPath().startsWith("champ_") && (cd == null || !cd.copyTag().getBooleanOr("bmwear", false))) return null;      // (3.7p, or a costume: life/Holidays)
 		String a = cd == null ? "" : cd.copyTag().getStringOr("a", "");
 		return a.startsWith("bm.") ? a : null;
 	}

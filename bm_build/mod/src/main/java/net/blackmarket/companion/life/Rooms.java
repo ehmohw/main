@@ -84,7 +84,7 @@ public final class Rooms {
 
 	// ------------------------------------------------------------------------------------------------ what's kept with the world
 	static final class Room { String dim, owner, ownerName, key; int x, y, z; transient int outSince, backSince; }
-	static final class Home { Size.Was size; String quiet = ""; long quietTill, quietDay = -1; boolean quietYou, handsOff; List<Diary.Page> book = new ArrayList<>(); long giftBox; int giftSlot = -1; String giftId = ""; int hobbyDays, hobbyStage; long hobbyReal = -1, wallDay = -1, overDay = -10; long sickDay = -1, nextSick = -1, stayDay = -1, doorDay = -10; final Map<String, String> pets = new LinkedHashMap<>(); boolean caged; long askDay = -10; long box, callDay = -1; int calls; String seenId; int best; long visitDay = -1; boolean moved; Map<String, Long> taken = new HashMap<>(); Set<String> put = new HashSet<>(), shown = new HashSet<>(), kinds = new HashSet<>(), feared = new HashSet<>(), noted = new HashSet<>(), talked = new HashSet<>(); List<String> news = new ArrayList<>(), wants = new ArrayList<>(); long noteDay = -1, treatDay = -1; String treat, seen; }
+	static final class Home { String decked = "", lately = ""; long warmDay = -1, hourDay = -1, setDay = -1, metDay = -1; boolean missed; final Set<String> warmBy = new HashSet<>(); final int[] hours = new int[8]; final long[] hourLast = { -1, -1, -1, -1, -1, -1, -1, -1 }; Size.Was size; String quiet = ""; long quietTill, quietDay = -1; boolean quietYou, handsOff; List<Diary.Page> book = new ArrayList<>(); long giftBox; int giftSlot = -1; String giftId = ""; int hobbyDays, hobbyStage; long hobbyReal = -1, wallDay = -1, overDay = -10; long sickDay = -1, nextSick = -1, stayDay = -1, doorDay = -10; final Map<String, String> pets = new LinkedHashMap<>(); boolean caged; long askDay = -10; long box, callDay = -1; int calls; String seenId; int best; long visitDay = -1; boolean moved; Map<String, Long> taken = new HashMap<>(); Set<String> put = new HashSet<>(), shown = new HashSet<>(), kinds = new HashSet<>(), feared = new HashSet<>(), noted = new HashSet<>(), talked = new HashSet<>(); List<String> news = new ArrayList<>(), wants = new ArrayList<>(); long noteDay = -1, treatDay = -1; String treat, seen; }
 	static final class Data { Map<String, Room> rooms = new HashMap<>(); Map<String, Home> homes = new HashMap<>(); }
 	private static Data data = new Data();
 	private static Path file;
@@ -118,6 +118,7 @@ public final class Rooms {
 		int brewAt;                                       // (Brew: another cup, by then)
 		int tries, noSink, nearAt;                                // (RoomLife.short_: how often it's tried to get to what it's doing; and no more of that till then)
 		int dishes;                                       // (Town: eaten off since the last washing up)
+		String warm;                                        // (Welcome: who's just brought it something, and hasn't been thanked)
 		int astray, awake;                                                  // (woken: no bed till then)
 		Crew.Info info() { return Rooms.info(r.key); }
 		String id; Room r; Home h; TamableAnimal host; ArmorStand anchor; Scan scan;
@@ -271,7 +272,7 @@ public final class Rooms {
 			BlockPos b = f.blockPosition(); r.x = b.getX(); r.y = b.getY(); r.z = b.getZ();
 			Live old = LIVE.remove(id);
 			if (old != null) away(old);
-			data.rooms.put(id, r); dirty = true;
+			data.rooms.put(id, r); dirty = true; Welcome.moved(home(r));
 			near.sendOverlayMessage(Component.literal(name + "'s Room! ").withColor(info(key).color()).append(Component.literal("Right-click the frame to see how it's doing.").withColor(0xAAAAAA)));
 		}
 	}
@@ -300,7 +301,7 @@ public final class Rooms {
 			away(l); LIVE.remove(id); data.rooms.remove(id); dirty = true; return;
 		}
 		l.miss = 0;
-		if (l.scan == null || Life.now - l.scanAt >= 100) { Scan had = l.scan; l.scan = scan(lv, f, r); if (had != null) RoomDays.compare(l, had, near); l.scanAt = Life.now; news(l); if (l.anchor != null) size(s, l, l.anchor); }
+		if (l.scan == null || Life.now - l.scanAt >= 100) { Scan had = l.scan; l.scan = scan(lv, f, r); if (had != null) RoomDays.compare(l, had, near); l.scanAt = Life.now; Holidays.seen(l); news(l); if (l.anchor != null) size(s, l, l.anchor); }
 		// (carried off - a boat, a portal, a push: put away, and home again in a moment)
 		if (l.host != null && (l.host.level() != lv || l.host.distanceToSqr(Vec3.atCenterOf(b)) > 56 * 56)) { away(l); l.retry = Life.now + 40; return; }
 		if (out(s, r)) { if (l.host != null) away(l); l.retry = Life.now + 60; return; }
@@ -644,6 +645,7 @@ public final class Rooms {
 		BlockPos on = f.blockPosition();
 		Live host = l.visiting == null ? null : LIVE.get(l.visiting);                              // (the owner: "make sure visiting followers also don't teleport outside of the room they're visiting")
 		Scan where = l.visiting == null ? l.scan : host != null && l.arrived ? host.scan : null;
+		if (Outlook.out(l)) where = null;                                                           // (up on the roof)
 		if (where == null || where.stands.isEmpty() || where.cells.contains(on) || where.cells.contains(on.above())) l.astray = 0;
 		else if (host != null) { if (++l.astray >= 5) { Vec3 to = spot(host); f.teleportTo(to.x, to.y, to.z); if (l.anchor != null) l.anchor.setPos(to.x, to.y, to.z); l.astray = 0; if (st != null) { st.moveTo = null; st.moveToE = null; } } }
 		else if (++l.astray >= 10) { bring(l); return; }
@@ -1091,6 +1093,11 @@ public final class Rooms {
 		l.h.treat = w[0].equals("bm:token") ? n == 1 ? "a Black Market token" : "some Black Market tokens" : n == 1 ? nice(w[0]) : plural(w[0]);
 	}
 	private static final Set<String> MASS = Set.of("coal", "charcoal", "cod", "salmon", "redstone", "gunpowder", "chicken", "meal", "lazuli", "glowstone", "cobblestone", "crystals", "flesh");
+	/** (Holidays) a present for you: what, and at most how many */
+	static String[] treat(String key) { String[][] t = TREATS.get(key); if (t == null) return null; String[] of = t[Life.chance(0.5) ? 1 : 0]; return of[rnd(of.length)].split("\\*"); }
+	/** (Holidays) something it'd like to be given */
+	static String wish(String key) { Taste t = LIKES.get(key); return t == null || t.items.isEmpty() ? null : List.copyOf(t.items).get(rnd(t.items.size())); }
+
 	private static String plural(String id) {
 		String w = id.replace('_', ' '), last = id.substring(id.lastIndexOf('_') + 1);
 		return "some " + (SOME.contains(last) || MASS.contains(last) ? w : last.equals("berry") ? w.substring(0, w.length() - 1) + "ies" : last.endsWith("ch") || last.endsWith("s") || last.endsWith("potato") ? w + "es" : w + "s");
@@ -1519,7 +1526,8 @@ public final class Rooms {
 			st.moveTo = null;
 			f.getLookControl().setLookAt(o.host, 40, 40);
 			Life.gesture(f, "wave", 30, o.host.getId());
-			if (close && !Chatter.hushed(near)) Words.say(near, f, with(Objects.requireNonNullElse(Dangers.word(l.r.key, "r.visit"), ""), "{other}", info(o.r.key).name()), Chatter.Kind.PACK, "happy", "");
+			String bring = Welcome.in(lv, l, o);
+			if (close && !Chatter.hushed(near)) Words.say(near, f, bring != null ? bring : with(Objects.requireNonNullElse(Dangers.word(l.r.key, "r.visit"), ""), "{other}", info(o.r.key).name()), Chatter.Kind.PACK, "happy", "");
 			return;
 		}
 		if (l.quit) return;                                                                      // (saying goodbye: Quiet.farewell)
@@ -1530,7 +1538,8 @@ public final class Rooms {
 			if (h != null && h.lying == 0) {
 				o.host.getLookControl().setLookAt(f, 40, 40);
 				Life.gesture(o.host, "nod", 28, f.getId());
-				if (near.distanceTo(o.host) < 14 && !Chatter.hushed(near)) Words.say(near, o.host, with(Objects.requireNonNullElse(Dangers.word(o.r.key, "r.host"), ""), "{other}", info(l.r.key).name()), Chatter.Kind.PACK, "happy", "");
+				String ta = Welcome.thanks(o, l);
+				if (near.distanceTo(o.host) < 14 && !Chatter.hushed(near)) Words.say(near, o.host, ta != null ? ta : with(Objects.requireNonNullElse(Dangers.word(o.r.key, "r.host"), ""), "{other}", info(l.r.key).name()), Chatter.Kind.PACK, "happy", "");
 			}
 			return;
 		}
