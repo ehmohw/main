@@ -64,15 +64,15 @@ final class RoomShoes {
 	static void setGold(String owner, String key, boolean on) { if (on ? data.gold.add(owner + "|" + key) : data.gold.remove(owner + "|" + key)) dirty = true; }
 
 	// ------------------------------------------------------------------------------------------------ how long they've grown
-	/** the owner's: "Their toenails can visibly grow longer if the player doesn't leave a pair of shears in their room (3 tiers). They won't mind and there's no penalty to longer nails". Two days, five and nine of the world's own time (a night slept
+	/** the owner's: "Their toenails can visibly grow longer if the player doesn't leave a pair of shears in their room (3 tiers). They won't mind and there's no penalty to longer nails"; and then: "only 1 stage". Two days of the world's own time (a night slept
 	 *  through isn't one, and the clock put back does nothing), and that's as long as they get. With shears in a chest in its room it keeps them short, and the shears stay where they are */
-	private static final long[] GROWN = { 0, 48000, 120000, 216000 };
+	private static final long[] GROWN = { 0, 48000 };
 	private static long time() { return server == null ? 0 : server.overworld().getGameTime(); }
 	private static Nails nails(String owner, String key) { return data.nails.computeIfAbsent(owner + "|" + key, k -> { Nails n = new Nails(); n.cut = time(); dirty = true; return n; }); }
-	/** 0 (short) to 3: at home, or out on a beach */
+	/** 0 (short) or 1 (grown): at home, or out on a beach */
 	static int length(String owner, String key) {
 		Nails n = nails(owner, key); int g = 0;
-		while (g < 3 && time() - n.cut >= GROWN[g + 1]) g++;
+		while (g < GROWN.length - 1 && time() - n.cut >= GROWN[g + 1]) g++;
 		return n.held >= 0 ? Math.min(g, n.held) : g;
 	}
 	private static void cut(String owner, String key) { Nails n = nails(owner, key); n.cut = time(); n.said = 0; if (n.held > 0) n.held = 0; dirty = true; }
@@ -87,15 +87,14 @@ final class RoomShoes {
 		String o = l.r.owner, key = l.r.key; Nails n = nails(o, key); int g = length(o, key);
 		boolean kit = shears(lv, l);
 		if (kit && n.held < 0) { n.held = g; dirty = true; }
-		else if (!kit && n.held >= 0) { n.cut = Math.max(n.cut, time() - GROWN[n.held]); n.held = -1; dirty = true; }        // (gone again: on they grow, from as long as they are)
+		else if (!kit && n.held >= 0) { n.cut = Math.max(n.cut, time() - GROWN[Math.min(n.held, GROWN.length - 1)]); n.held = -1; dirty = true; }        // (gone again: on they grow, from as long as they are)
 		if (kit && g > 0 && !Barefoot.off(l.host) && racks(lv, l).isEmpty()) { cut(o, key); return; }                         // (no rack, so nobody's to see it: but it's done)
-		List<String> w = Barefoot.words(key, "sh.long");
-		if (g > n.said && g <= w.size() && Barefoot.off(l.host) && !Barefoot.posed(l.host) && near.distanceTo(l.host) < 9 && Words.say(near, l.host, w.get(g - 1), Chatter.Kind.REACT, "happy", "")) { n.said = g; dirty = true; }
+		if (g > n.said && Barefoot.off(l.host) && !Barefoot.posed(l.host) && near.distanceTo(l.host) < 9 && Words.say(near, l.host, Barefoot.word(key, "sh.long"), Chatter.Kind.REACT, "happy", "")) { n.said = g; dirty = true; }
 	}
-	/** (/bmcompanion town grow) a length longer, there and then */
+	/** (/bmcompanion town grow) grown, there and then */
 	static boolean longer(Rooms.Live l) {
 		Nails n = nails(l.r.owner, l.r.key); int g = length(l.r.owner, l.r.key);
-		if (!Barefoot.goes(l.r.key) || g >= 3) return false;
+		if (!Barefoot.goes(l.r.key) || g >= GROWN.length - 1) return false;
 		n.cut = time() - GROWN[g + 1]; if (n.held >= 0) n.held = g + 1; dirty = true; return true;
 	}
 	/** (/bmcompanion town trim) */

@@ -15,7 +15,7 @@ GOLD = 'bm:block/av_gold'
 LENGTH, POSE = 6, 8                                                             # (which of the item's floats: life/ShoePose has the same)
 TWINS = ('unshod_', 'polish_', 'shoe_')
 # (a wiggle goes through every one of these, from the big one down and the rest up, to the other way about: the client says which, each frame it draws. mixin/client/ToesMixin)
-POSES = [i / 8 for i in range(-8, 9)]; LONG = (0, 0.35, 0.75, 1.2)              # (and how far its nails have grown: life/RoomShoes.length)
+POSES = [i / 8 for i in range(-8, 9)]; LONG = (0, 0.35)              # (and how far its nails have grown: life/RoomShoes.length)
 MODELS = ['foot_'] + [f'toes{k}_' for k in range(len(POSES))] + [f'nails{g}_{k}_' for g in range(len(LONG)) for k in range(len(POSES))] + ['shoe_']
 LEGS = ('em', 'emkw', 'ce', 'av', 'pq')
 # by the shoe's own texture: what comes off with it, the skin under it, what turns to skin, trousers to turn up, how high the leg is bare, half its width, the shoe's top and what shows in it
@@ -67,7 +67,7 @@ def foot(cx, h, pv, y=0.0, light=0):
 
 
 def toes(cx, h, pv, u, nail=None, y=0.0, light=0):
-    """five of them, the big one on the inside, each a little further back than the last. u: 0 still, 1 the big one up and the rest curled, -1 the other way about, and all that's between. nail: only the nails that go on them, that long (0-3)"""
+    """five of them, the big one on the inside, each a little further back than the last. u: 0 still, 1 the big one up and the rest curled, -1 the other way about, and all that's between. nail: only the nails that go on them, that long (0 or 1)"""
     inner = -1 if cx > 0 else 1; x = cx + inner * h; w = 2 * h; out = []
     for i, (part, far, up) in enumerate(((0.32, 0.60, 0.66), (0.19, 0.60, 0.53), (0.175, 0.50, 0.49), (0.165, 0.37, 0.46), (0.15, 0.20, 0.42))):
         x1 = x - inner * w * part; a, b = sorted((x, x1)); x = x1; z = -2.35 - far
@@ -75,8 +75,7 @@ def toes(cx, h, pv, u, nail=None, y=0.0, light=0):
         if nail is None: out.append(el((a + 0.03, y + 0.02, z), (b - 0.03, y + up, -2.2), 'sk', pv, shift=(0.15 * i, 0.4), rot=rot, light=light)); continue
         m = (b - a) * 0.12; full = {f: [0, 0, 16, 16] for f in ('up', 'north', 'east', 'west', 'down')}; far = LONG[nail] * (1, 0.85, 0.8, 0.75, 0.7)[i]
         n = [((a + m, y + up - 0.17, z - 0.05), (b - m, y + up + 0.06, z + 0.4))]
-        if far: n.append(((a + m * 1.5, y + up - 0.11, z - 0.05 - far * (0.6 if nail > 1 else 1)), (b - m * 1.5, y + up + 0.04, z - 0.05)))
-        if nail > 1: n.append(((a + m * 2.2, y + up - 0.17, z - 0.05 - far), (b - m * 2.2, y + up - 0.02, z - 0.05 - far * 0.55)))      # (and over at the tip)
+        if far: n.append(((a + m * 1.5, y + up - 0.11, z - 0.05 - far), (b - m * 1.5, y + up + 0.04, z - 0.05)))
         for lo, hi in n:
             out.append(el(lo, hi, 'nail', pv, uv=full, faces=('up', 'north', 'east', 'west', 'down'), rot=rot, light=light))
             for f in out[-1]['faces'].values(): f['tintindex'] = 0
