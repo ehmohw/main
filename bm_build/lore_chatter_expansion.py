@@ -145,7 +145,7 @@ EXTRA_LINES = {
             "Forgiveness is never easy, dear one. It is simply the only door that opens outward.",
             "Pearl still thinks she has to carry everything herself. She always was the braver sister.",
             "It warms me to see Etherava under open sky. Emerson would have loved the salt air.",
-            "Bender was only a tiny tumble of ears on Emma's fourteenth birthday. Look at him now.",
+            "Bender was only a tiny tumble of ears when Emma first carried him in. Look at him now.",
             "Walk gently today, {you}. You never know whose burden you lighten just by staying.",
             "Even the darkest waters reflect the stars when the wind settles.",
             "Kindness is never wasted — not once, not even on the hardest heart.",

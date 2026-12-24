@@ -6,7 +6,7 @@ emma leo | eth eth | emma: We match! Leo! We MATCH! | leo: I'd noticed. | emma: 
 emma leo | wf wf | emma: Is yours cold? Mine's cold! | leo: Mine too. It's all right. It doesn't burn.
 emma demo | eth none | demo: I can't look straight at it, lass. | emma: You can. It isn't cross. | demo: ...No. No, it isn't, is it?
 emma demo | eth eth | demo: The two of us. In that. Your family and mine'd have a fit. | emma: Good! We'll wave at them!
-emma apo | eth any | apo: I remember that light, child. From underneath. | emma: You were very heavy! | apo: I was BLEEDING. Majestically.
+emma apo | eth any | apo: I remember that light, Princess. From underneath. | emma: You were very heavy! | apo: I was BLEEDING. Majestically.
 emma apo | eth none | apo: You held that over me once. I had done nothing to deserve it. | emma: You didn't have to deserve it. You just had to hold STILL.
 emma kw | eth none | kw: I'll keep to the shade, if it's all the same to you. | emma: You can come closer! It won't bite! | kw: That's rather what worries me.
 emma kw | eth eth | emma: It LET you! It let you in! | kw: Yes. I keep looking behind me, for whoever it meant.
