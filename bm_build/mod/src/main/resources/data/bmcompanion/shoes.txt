@@ -19,6 +19,9 @@ sh.long: They're getting long! I'm going to see how far they GO! | They click on
 sh.trim: Snip, snip! One of them went behind the bed. We're never getting that one back. | All even! I checked them with a RULER!
 sh.bare: All gone! Now I can pick a new one! | I got bored of it. That's allowed. It's toenails.
 sh.colors: bubblegum pink #ff6fb5 | sky blue #58b7f5 | sunshine yellow #ffd23c | storybook purple #9a5be0
+sh.bold: electric blue #1f6fff | neon coral #ff5a5f | cotton-candy pink #ffb8e0 | sunshine and sky #ffd23c #58b7f5 | grape soda #8a3ee0 | mint sherbet #a8f0d0 | glitter-gum pink and purple #ff6fb5 #9a5be0
+sh.show: Look look LOOK! I did something BRAVE! Is it too much? It's not too much, right?! | New colors! I'm trying a whole new ME! Tell me it's good, I'm gonna wiggle them till you do! | I picked two and couldn't choose, so I did both! Aren't they the BEST?
+sh.own: I got myself something shiny! It's a little gold! It jingles when I walk, listen! LISTEN! | Gold, all by myself! With my own money! Well, mostly. I'm a person with ANKLETS now!
 sh.guest: I took them off at the door! That's MANNERS! I've got SOME! | My shoes are visiting your shoes! Do you think they talk?
 sh.towel: This one! This one's MINE! I'm calling it! | A towel! It's like a bed, but the whole OUTSIDE is the bedroom! | Everybody get a towel next to me! No, NEXT to me!
 sh.shade: It's got its own little ROOF! It's a towel HOUSE! | I'm in the shade, and my feet are in the sun. I've got BOTH!
@@ -38,6 +41,9 @@ sh.long: What? They're fine. They're traction. | Good grip on ice. That's my sto
 sh.trim: Done. Boots fit again. | Snip. Nobody sweep yet, I lost one.
 sh.bare: Took it off. It chipped. Everything chips if you kick enough things. | Back to plain. I was over it.
 sh.colors: midnight blue #2b3a9e | frost silver #cfe6f2 | black #23232c | northern-lights green #3fd6a0
+sh.bold: ice-storm white #f4fbff | deep violet #5a2fbf | aurora green and blue #3fd6a0 #2f7fe0 | blood red #b3121f | gunmetal #4a5260 | midnight and silver #2b3a9e #cfe6f2
+sh.show: ...New color. Look, if you're going to. Don't make it weird. | Yeah, I changed it. It looks good. You can say it looks good. | Two colors. I was bored. Say something nice and I'll let you stand there.
+sh.own: I got myself a thing. Gold. Around the ankle. Don't make a face. | It's an anklet. I bought it. It's mine. Yes, it's nice. Yes, I know.
 sh.guest: Boots by the door. I'm a guest, not an animal. | Off they come. If anybody hides them, I'll know. I'll START with you.
 sh.towel: Mine. Go find your own. | Fine. It beats sand in everything I own. | I've slept on ice shelves. I think I can manage a towel.
 sh.shade: Shade. Finally, somebody around here with SENSE. | This spot's taken. It was taken before I got here. | Oh, that's better. If anybody moves that banner, I'll move THEM.
