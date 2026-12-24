@@ -159,10 +159,14 @@ final class Holidays {
 		if (boxes == null || boxes.length == 0) return;
 		float[] big = boxes[0]; double most = -1;
 		for (float[] b : boxes) { double v = (double) (b[3] - b[0]) * (b[4] - b[1]) * (b[5] - b[2]); if (v > most) { most = v; big = b; } }
-		float w = Math.max(big[3] - big[0], big[5] - big[2]), h = big[4] - big[1], cx = -((big[0] + big[3]) / 2 - 0.5f), cz = -((big[2] + big[5]) / 2 - 0.5f), size, y;
+		if (big[4] - big[1] < 0.6f * Math.max(big[3] - big[0], big[5] - big[2])) {                     // (a crown or a brim: it's the lot of them that's the head)
+			big = big.clone();
+			for (float[] b : boxes) if ((double) (b[3] - b[0]) * (b[4] - b[1]) * (b[5] - b[2]) > most * 0.2) for (int i = 0; i < 3; i++) { big[i] = Math.min(big[i], b[i]); big[i + 3] = Math.max(big[i + 3], b[i + 3]); }
+		}
+		float w = Math.max(big[3] - big[0], big[5] - big[2]), h = big[4] - big[1], cx = -(big[0] + big[3]) / 2, cz = -(big[2] + big[5]) / 2, size, y;      // (the boxes are about the middle of the model; and a display's drawn half a turn round from it)
 		boolean hat = as[0].equals("bm:home_witch") || as[0].equals("bm:home_santa");
-		if (hat) { size = w * 1.25f; y = big[4] - 0.5f + size * 0.47f; }
-		else { size = Math.max(w, h) * 1.14f; y = (big[1] + big[4]) / 2 - 0.5f; }
+		if (hat) { size = w * 1.25f; y = big[4] + size * (l.r.key.equals("kettle") ? 0.2f : 0.47f); }
+		else { size = Math.max(w, h) * 1.14f; y = (big[1] + big[4]) / 2; }
 		ItemStack it = Props.stack(as[0]);
 		CompoundTag t = new CompoundTag(); t.putString("a", st.r.pre + role); t.putBoolean("bmwear", true);
 		t.putFloat("x", cx); t.putFloat("y", y); t.putFloat("z", cz); t.putFloat("s", size);

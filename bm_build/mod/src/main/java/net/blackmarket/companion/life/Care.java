@@ -30,7 +30,7 @@ final class Care {
 	/** who sees to that of a morning (the others: before bed). The owner: "Some followers prefer to clean themselves in the morning, and some do it at night before bed" */
 	private static final Set<String> EARLY = Set.of("celi", "leo", "chef", "pistachio", "omega", "neighbor", "vexis", "capshun", "keeper", "lightbringer", "pearl", "pearlq", "fishy", "henry", "nia", "gdoodle", "bloo");
 
-	private static final class On { net.minecraft.core.BlockPos by; String what; int at, ticks; SitPose.Rig r; float yaw; Vec3 spot, goal, from, to; int away; double off; boolean eased; net.minecraft.world.entity.decoration.ArmorStand foe; Props.Prop right, left, fly; final java.util.List<Props.Prop> fan = new java.util.ArrayList<>(); String name = ""; double top; }
+	private static final class On { final List<String> hid = new java.util.ArrayList<>(); net.minecraft.core.BlockPos by; String what; int at, ticks; SitPose.Rig r; float yaw; Vec3 spot, goal, from, to; int away; double off; boolean eased; net.minecraft.world.entity.decoration.ArmorStand foe; Props.Prop right, left, fly; final java.util.List<Props.Prop> fan = new java.util.ArrayList<>(); String name = ""; double top; }
 	private static final Map<Life.S, On> ON = new HashMap<>();
 	static void stopping() { ON.clear(); }
 
@@ -154,9 +154,11 @@ final class Care {
 		if (st.f.isPassenger() || st.f.isInSittingPose()) return false;
 		On o = pose(st, what, st.f.position(), yaw, ticks);
 		if (o == null) return false;
+		if (HANDS.contains(what)) for (String h : Lounge.HELD) if (Seat.part(st.f, h) != null) { Seat.show(st.f, h, false); o.hid.add(h); }      // (it takes both: the trident's put by)
 		if (what.equals("dish")) o.left = item(st, o, thing); else if (what.equals("craft") || what.equals("jam")) o.left = item(st, o, thing); else o.right = item(st, o, thing);
 		return true;
 	}
+	private static final Set<String> HANDS = Set.of("sweep", "glass", "jam");
 	static float facing(Life.S st) { var b = Seat.part(st.f, "body"); return b != null ? b.getYRot() : st.f.yBodyRot; }
 	static boolean on(Life.S st) { return ON.containsKey(st); }
 	/** where it's stood for it (null: it isn't at anything) */
@@ -313,6 +315,7 @@ final class Care {
 		for (Props.Prop x : o.fan) if (x != null) x.discard();
 		if (o.fly != null) o.fly.discard();
 		if (st.f.isRemoved()) return;
+		for (String h : o.hid) Seat.show(st.f, h, true);
 		if (st.lying == 0) st.f.removeTag("bm.lfz");
 		Life.gesture(st.f, "stop", 0, -1);
 		if (o.what.equals("blush")) Life.face(st.f, st.r, "blush", 200);

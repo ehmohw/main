@@ -36,7 +36,7 @@ def tree():
     for w, a, b, _ in (tiers[0], tiers[2], tiers[4]):                       # (baubles, on every side, no two alike side by side)
         r = w / 2
         for s, t in ((-.55, 0), (.45, 1), (.1, 2), (-.35, 3), (.6, 2)):
-            x, y, k, c = s * r, a + .2 + (n % 3) * .3, 'rybwo'[n % 5], .55; n += 1
+            x, y, k, c = s * r, a + .2 + (n % 3) * .3, 'rybwo'[(n * 2 + n // 5) % 5], .46; n += 1
             px, pz = [(x, -r - .1), (x, r + .1), (-r - .1, x), (r + .1, x)][t]
             e.append(box((8 + px - c, y, 8 + pz - c), (8 + px + c, y + 2 * c, 8 + pz + c), k))
     e += [box((7.4, 14.6, 7.4), (8.6, 16, 8.6), 'y'), box((6.8, 15, 7.6), (9.2, 15.6, 8.4), 'y'), box((7.6, 15, 6.8), (8.4, 15.6, 9.2), 'y')]

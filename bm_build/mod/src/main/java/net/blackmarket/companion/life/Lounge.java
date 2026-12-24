@@ -30,7 +30,7 @@ final class Lounge {
 	private static final Map<Life.S, On> ON = new HashMap<>();
 	/** who reads on its front */
 	private static final Set<String> PRONE = Set.of("emma", "celi", "ava", "pearlq", "ashur", "kettle", "pearl", "neighbor", "capshun");
-	private static final String[] HELD = { "trident", "scythe", "gun", "ladle", "weapon", "harpoon", "wrench", "baton", "tool", "mace", "axe" };
+	static final String[] HELD = { "trident", "scythe", "gun", "ladle", "weapon", "harpoon", "wrench", "baton", "tool", "mace", "axe" };
 
 	static void stopping() { ON.clear(); }
 	static boolean on(Life.S st) { return ON.containsKey(st); }

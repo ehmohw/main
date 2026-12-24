@@ -32,7 +32,7 @@ const { bot, rcon, sleep } = require('./lib_resp'); const fs = require('fs'), pa
   const both = () => wait(45000, async () => num(await run(`execute if entity @e[tag=bm.rmpet,type=!item_display,type=!interaction,x=${X - 5},y=${Y - 1},z=${Z - 4},dx=10,dy=4,dz=8]`)) >= 2);
   if (want('tidy')) { await time(11600); await town('offseason'); await both();
     clear(); let r = await town('mess'), a = await heard('ty.do', 6000, ['emma']); const n = num(await run(`${at}execute if entity @e[type=item_display,tag=bm.lifeprop,distance=..40]`)); ok('Emma leaves a mess', n > 0, `${n} bits; ${a}`);
-    r = await town('sweep'); const b = await wait(12000, () => prop('bm:home_broom', true)); ok('Leo gets the broom out', r && b); let c = null; for (let i = 0; i < 4 && !c; i++) { c = await heard('ty.say', 16000, ['leo']); if (!c) { await town('mess'); await town('sweep'); } } const d = await heard('ty.say', 9000, ['emma']); ok('and has a word with her', c && d, c + ' / ' + d);
+    r = await town('sweep'); const b = await wait(12000, () => prop('bm:home_broom', true)); ok('Leo gets the broom out', r && b); let c = null; for (let i = 0; i < 3 && !c; i++) { c = await heard('ty.say', 45000, ['leo']); if (!c) { await town('mess'); await town('sweep'); } } const d = await heard('ty.say', 9000, ['emma']); ok('and has a word with her', c && d, c + ' / ' + d);
   }
   if (want('stars')) {
     await time(13400); await go(0, 3); clear(); const r = await town('stars'); await run(`tp ${N} ${X + 3} ${Y + 5} ${Z + 2} 0 0`); const up = await wait(30000, async () => num(await run(`execute if entity @e[tag=bm.rmpet,type=!item_display,type=!interaction,x=${X - 14},y=${Y + 4.5},z=${Z - 14},dx=60,dy=4,dz=30]`))); ok('up on the roof, on foot', r && up, `${up} of them`);

@@ -91,13 +91,14 @@ final class Tidy {
 		String by = BY.remove(l);
 		if (DEBUG) net.blackmarket.companion.BMCompanion.LOG.info("TIDY {} done, whose: {}, left: {}", l.r.key, by, in(l).size());
 		if (by == null || by.equals(l.r.key)) { if (!in(l).isEmpty()) l.nextAct = Life.now + 30; return; }
-		find(lv, l, st, by, 9);
+		find(lv, l, st, by, 45);
 	}
 	/** (they may be at something, or somebody may be talking: it bides its time) */
 	private static void find(ServerLevel lv, Rooms.Live l, Life.S st, String by, int tries) {
-		Duo.later(tries == 9 ? 30 : 60, () -> {
+		Duo.later(tries == 45 ? 30 : 60, () -> {
 			if (l.host == null || Life.STATES.get(l.host) != st || l.scan == null) return;
 			for (Rooms.Live o : Rooms.LIVE.values()) if (o != l && o.host != null && o.r.key.equals(by) && o.r.owner.equals(l.r.owner) && o.host.distanceTo(l.host) < 14 && l.scan.cells.contains(o.host.blockPosition())) {
+				l.nextAct = Math.max(l.nextAct, Life.now + 80); o.nextAct = Math.max(o.nextAct, Life.now + 80);      // (they finish what they're at, and start nothing else till it's been said)
 				ServerPlayer p = lv.getServer().getPlayerList().getPlayer(UUID.fromString(l.r.owner));
 				if ((p == null || Chatter.quiet(p)) && word(lv, l, o)) return;
 				break;
