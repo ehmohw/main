@@ -25,7 +25,8 @@ final class Tidy {
 	static void stopping() { for (Bit b : BITS) b.p.discard(); BITS.clear(); }
 
 	private static final boolean DEBUG = Boolean.getBoolean("bmcompanion.debug");
-	static boolean neat(String key) { return NEAT.contains(key); }
+	/** Emma could go either way, for the day (the owner: "she may sweep, or she may be messy, she was a spoiled royal after all") */
+	static boolean neat(String key) { return NEAT.contains(key) || key.equals("emma") && (Ties.today() * 2654435761L >>> 9 & 1) == 0; }
 	private static List<Bit> in(Rooms.Live l) { List<Bit> o = new ArrayList<>(); for (Bit b : BITS) if (b.p.e != null && b.p.e.level() == l.host.level() && l.scan.cells.contains(BlockPos.containing(b.at))) o.add(b); return o; }
 
 	/** (RoomLife.end) it's finished with that, and hasn't cleared up after itself */

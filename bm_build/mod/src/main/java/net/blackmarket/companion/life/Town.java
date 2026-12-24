@@ -331,13 +331,13 @@ final class Town {
 	private static boolean say(ServerPlayer p, Life.S st, String s, String face) { st.lookId = p.getId(); st.lookUntil = Life.now + 80; return s != null && Words.say(p, st.f, s, Chatter.Kind.IDLE, face, ""); }
 
 	// ------------------------------------------------------------------------------------------------ /bmcompanion town
-	static final List<String> THINGS = List.of("status", "socks", "tidysocks", "xmas", "halloween", "easter", "newyear", "offseason", "today", "gifts", "present", "trick", "costume", "countdown", "window", "monster", "stars", "sweep", "mess", "warm", "band", "usual", "missed", "recall", "pillow", "ghost", "pets", "kin", "kindred", "nails", "bold", "zoom", "bounce", "feetup", "tummy", "hair", "blush", "lotion", "cream", "trim", "grow", "teeth", "clean", "loo", "paint", "darts", "spar", "lift", "grill", "size", "trash", "quiet", "wash", "fallout", "makeup", "cheer", "news", "hear", "cook", "project", "birthday", "eve", "gamenight", "tired", "buzz", "ask");
+	static final List<String> THINGS = List.of("status", "sockrun", "soar", "dirty", "socks", "tidysocks", "xmas", "halloween", "easter", "newyear", "offseason", "today", "gifts", "present", "trick", "costume", "countdown", "window", "monster", "stars", "sweep", "mess", "warm", "band", "usual", "missed", "recall", "pillow", "ghost", "pets", "kin", "kindred", "nails", "bold", "zoom", "bounce", "feetup", "tummy", "hair", "blush", "lotion", "cream", "trim", "grow", "teeth", "clean", "loo", "paint", "darts", "spar", "lift", "grill", "size", "trash", "quiet", "wash", "fallout", "makeup", "cheer", "news", "hear", "cook", "project", "birthday", "eve", "gamenight", "tired", "buzz", "ask");
 	static String now(ServerPlayer p, String what) {
 		UUID id = p.getUUID(); House h = of(id); ServerLevel lv = (ServerLevel) p.level(); long day = Ties.today();
 		List<Life.S> all = Ties.about(p, 16); all.removeIf(s -> !Hearts.known(s.r.key));
 		List<Rooms.Live> home = new ArrayList<>(); for (Life.S st : all) if (Duo.live(st) != null) home.add(Duo.live(st));
 		home.sort(Comparator.comparingDouble(l -> (l.scan != null && l.scan.cells.contains(p.blockPosition()) ? 0 : 1000) + l.host.distanceTo(p)));      // (those whose room you're standing in, first)
-		if (what.equals("zoom") || what.equals("bounce")) return what + ": " + Zoomies.now(p, what.equals("bounce") ? "bed" : "");
+		if (what.equals("zoom") || what.equals("bounce") || what.equals("soar")) return what + ": " + Zoomies.now(p, what.equals("bounce") ? "bed" : what.equals("soar") ? "soar" : "");
 		if (!what.equals("status") && !what.equals("quiet")) { ASKED.removeIf(a -> !a.here); for (Rooms.Live l : home) RoomLife.breakUp(l); }
 		if (!what.equals("status")) for (Rooms.Live l : home) if (!l.task.isEmpty() && !l.task.equals("sleep") && RoomLife.party(l) == null) Rooms.stop(l);      // (they put down whatever they're at)
 		Life.S a0 = all.isEmpty() ? null : all.get(0), b0 = null; double bd = 1e9;
@@ -379,6 +379,8 @@ final class Town {
 			case "nails" -> { boolean y = false; for (Rooms.Live l : home) y |= RoomShoes.soon(l); yield y; }   // [feet]
 			case "kindred" -> { boolean y = false; for (Rooms.Live l : home) { Bonds.Memo m = Bonds.of(id, l.r.key); m.kindred = true; m.mood = 60; y = true; } for (Life.S x : all) if (x.owner == p) { Bonds.Memo m = Bonds.of(id, x.r.key); m.kindred = true; m.mood = 60; y = true; } yield y; }      // (an operator's: whoever's here is Kindred, and happy)
 			case "kin" -> { boolean y = false; for (Life.S x : all) if (Life.free(x)) { Match.kin(x, p); y = true; } yield y; }
+			case "sockrun" -> SockRun.now(p, home) != null;   // [feet]
+			case "dirty" -> { boolean y = false; for (Rooms.Live l : home) y |= Footwear.older(l); yield y; }   // [feet]
 			case "socks", "tidysocks" -> { boolean y = false; for (Rooms.Live l : home) y |= what.equals("socks") ? Footwear.change(lv, l) : Footwear.tidies(l); yield y; }   // [feet]
 			case "bold" -> { boolean y = false; for (Rooms.Live l : home) y |= RoomShoes.ages(l); yield y; }   // [feet]
 			case "trim", "grow" -> { boolean y = false; for (Rooms.Live l : home) y |= what.equals("trim") ? RoomShoes.trims(l) : RoomShoes.longer(l); yield y; }   // [feet]

@@ -26,7 +26,7 @@ final class RoomShoes {
 	private RoomShoes() {}
 
 	// ------------------------------------------------------------------------------------------------ kept with the world
-	static final class Data { Set<String> open = new HashSet<>(), up = new HashSet<>(), inside = new HashSet<>(); Map<String, String> worn = new HashMap<>(); Map<String, Integer> polish = new HashMap<>(); Set<String> gold = new HashSet<>(); Map<String, Nails> nails = new HashMap<>(); Map<String, Integer> second = new HashMap<>(); Map<String, Used> used = new HashMap<>(); boolean off; }
+	static final class Data { Set<String> open = new HashSet<>(), up = new HashSet<>(), inside = new HashSet<>(); Map<String, String> worn = new HashMap<>(); Map<String, Footwear.Pair> socks = new HashMap<>(); Map<String, Long> ran = new HashMap<>(); Map<String, Integer> polish = new HashMap<>(); Set<String> gold = new HashSet<>(); Map<String, Nails> nails = new HashMap<>(); Map<String, Integer> second = new HashMap<>(); Map<String, Used> used = new HashMap<>(); boolean off; }
 	/** how many days it's gone about barefoot at home, and the last of them; and whether it's been and got its own gold */
 	private static final class Used { int days; long last = -1; boolean own; }
 	/** cut: when they were last cut, by the world's time; held: how long they are while there are shears in its room, where they grow no longer (-1: there aren't any); said: the length it's had something to say about */
@@ -41,7 +41,7 @@ final class RoomShoes {
 	static void load(MinecraftServer s) {
 		file = s.getWorldPath(LevelResource.ROOT).resolve("data").resolve("bmcompanion_feet.json");
 		data = new Data(); dirty = false; AT.clear(); server = s;
-		try { if (Files.exists(file)) { Data d = GSON.fromJson(Files.readString(file), Data.class); if (d != null && d.polish != null && d.gold != null && d.nails != null) data = d; if (data.second == null) data.second = new HashMap<>(); if (data.used == null) data.used = new HashMap<>(); if (data.open == null || data.up == null || data.inside == null || data.worn == null) { data.open = new HashSet<>(); data.up = new HashSet<>(); data.inside = new HashSet<>(); data.worn = new HashMap<>(); } } }
+		try { if (Files.exists(file)) { Data d = GSON.fromJson(Files.readString(file), Data.class); if (d != null && d.polish != null && d.gold != null && d.nails != null) data = d; if (data.second == null) data.second = new HashMap<>(); if (data.used == null) data.used = new HashMap<>(); if (data.open == null || data.up == null || data.inside == null || data.worn == null) { data.open = new HashSet<>(); data.up = new HashSet<>(); data.inside = new HashSet<>(); data.worn = new HashMap<>(); } if (data.socks == null) data.socks = new HashMap<>(); if (data.ran == null) data.ran = new HashMap<>(); } }
 		catch (Exception e) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: followers' nails didn't load: {}", e.toString()); }
 	}
 	static void save() {
@@ -85,7 +85,7 @@ final class RoomShoes {
 	/** the owner's: "Their toenails can visibly grow longer if the player doesn't leave a pair of shears in their room (3 tiers). They won't mind and there's no penalty to longer nails"; and then: "only 1 stage". Two days of the world's own time (a night slept
 	 *  through isn't one, and the clock put back does nothing), and that's as long as they get. With shears in a chest in its room it keeps them short, and the shears stay where they are */
 	private static final long[] GROWN = { 0, 48000 };
-	private static long time() { return server == null ? 0 : server.overworld().getGameTime(); }
+	static long time() { return server == null ? 0 : server.overworld().getGameTime(); }
 	private static Nails nails(String owner, String key) { return data.nails.computeIfAbsent(owner + "|" + key, k -> { Nails n = new Nails(); n.cut = time(); dirty = true; return n; }); }
 	/** 0 (short) or 1 (grown): at home, or out on a beach */
 	static int length(String owner, String key) {

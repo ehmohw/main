@@ -274,7 +274,7 @@ public final class Life {
 	}
 
 	static boolean hovering(TamableAnimal f) {
-		if (server == null) return false;
+		if (server == null || f.entityTags().contains(Rooms.PET) && !Soar.up(f)) return false;      // (at home she's on her feet)
 		Objective eme = server.getScoreboard().getObjective("bm.eme");
 		if (eme == null) return false;
 		var info = server.getScoreboard().getPlayerScoreInfo(f, eme);

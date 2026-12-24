@@ -4,6 +4,8 @@
 # sc.teeth: brushing them, morning and night   sc.clean: freshening up at the cauldron (dressed), of a morning or before bed   bl.toss: throwing out its own {item} to make room (life/Rooms.JUNK)
 # dn.on: putting the sign up (never at you)   dn.you: you've come in with the sign up, and that's always fine
 @emma
+zo.fly: The ceiling's SO high in here! Watch! Watch me! Are you watching?! | I'm not supposed to fly in the house. This doesn't count. It's a very TALL house!
+zo.land: Ta-DAAA! I touched the ceiling! With my FACE! On PURPOSE! | And she sticks the landing! The crowd goes WILD! That's you! You're the crowd!
 zo.run: I have to RUN! I don't know WHY! It's in my LEGS! | NYOOOOM! Arms BACK! It makes you FASTER! It's SCIENCE!
 zo.bed: Boing! BOING! I can touch the CEILING! I can ALMOST touch the ceiling! | Don't tell Mom! Boing! DON'T! Boing! TELL! Boing! MOM!
 zo.puff: Okay. Okay. It's gone. I'm a normal person again. | I can hear my HEART! It's saying "again"!
