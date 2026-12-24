@@ -144,7 +144,7 @@ STORY = [('I. Before the Water', ['Our kingdom was not always beneath the waves.
                             'The bloo-furred folk of the woods fought beside my forefathers then. Democratus had slaughtered their families. They have not forgotten.']),
          ('IV. The Serpent', ['Centuries later Apophiss went to war with his brother, Omega, for a richer land - his own was dying. Cecil cursed Omega\'s island into darkness to drive him off.',
                               'And then the serpent looked to the sea. He came for the gem\'s heart, the night the palace fell. I held the door so Emma could get out. Leo carried her.']),
-         ('V. Now', ['My sister Pearl wears the crown, for Emma was too young. She hates it - and she is better at it than she knows.',
+         ('V. Now', ['My sister Pearl took the crown when Emma was too young for it, and she wears it still. She hates it - and she is better at it than she knows.',
                      'And Apophiss is planning again. He wants what is left of the gem. I died once keeping it from him. I would do it again.'])]
 
 

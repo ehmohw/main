@@ -15,7 +15,7 @@ import java.util.UUID;
 /**
  * GETTING READY, AND WINDING DOWN. The owner: "Add self-care routines for female followers (applying blush, lotioning their hands or feet (only if bare), brushing their hair). These can happen in the morning or at night (except for applying blush, which is only in the
  * morning)." At home, by their own clock (Town.abed: a late riser's morning is late): each of them once in a morning and once in an evening, and not all of them every day. The poses are SitPose's (sits/hair, blush, lotion), and what's in their hands follows them, as the nail
- * brush does. Hands for everybody; feet only for the grown women, and only if they're bare already (Barefoot). Words: zoomies.txt (sc.*).
+ * brush does. Hands for everybody; feet only for Ava, Queen Pearl and the Keeper, and only if they're bare already (Barefoot). Words: zoomies.txt (sc.*).
  */
 final class Care {
 	private Care() {}

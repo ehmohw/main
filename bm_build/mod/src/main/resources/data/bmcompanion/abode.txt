@@ -3,7 +3,7 @@
 # sz.grow: its room is bigger than it was   sz.shrink: smaller (life/Size). Nobody is ever put out with you about it
 @emma
 sc.lift: Leo lifts IRON! I lift COPPER! It's the same, but ORANGE! | Nine... TEN! ...I skipped some! Don't tell Leo!
-sc.cook: It's a potato! It's going to be a HOT potato! That's a GAME and a DINNER! | I'm allowed to use the stove now! I'm VERY allowed!
+sc.cook: It's a potato! It's going to be a HOT potato! That's a GAME and a DINNER! | I know how to make ONE thing! I make it REALLY well!
 sz.grow: WHOA! Did my room GROW?! I can do a cartwheel! I can do TWO! | There's an ECHO! Hello! ...HELLO! It said hello BACK!
 sz.shrink: Did my room shrink, or did I GROW? ...I'm going to say I grew. | It's like a FORT now! A tiny, secret, Emma-sized fort!
 @celi

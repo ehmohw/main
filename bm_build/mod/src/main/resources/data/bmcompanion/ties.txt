@@ -15,7 +15,7 @@ nw.tell: {other}! {other}! Guess what! {news}! I've got all the DETAILS! | Sit d
 nw.hear: NO. Start again from the beginning. Leave NOTHING out! | And I was HERE?! Doing LAUNDRY?!
 nw.you: I heard {news}! Is it true? It's true, isn't it! | Everybody's saying {news}! I said, "I KNOW them!"
 nw.fix: Um, actually? I was there. I remember all of it. It wasn't like that. It was BETTER. | That's not what happened! I can recite what happened! Anybody want me to recite it?
-ry.eat: {other}, this is SO good that I forgot to talk! For a whole BITE! | Thirds, please! I'm growing! Probably!
+ry.eat: {other}, this is SO good that I forgot to talk! For a whole BITE! | Thirds, please! I walked a LOT today! Probably!
 ry.wash: I wash, and I sing, and the plates get CLEANER! It's science! | There's a bubble shaped like Leo! Oh. It popped. Sorry, Leo.
 pj.do: We're making our {project}, and I'm in charge of ideas! I've had forty! | {other}, hold that end. No, the OTHER other end!
 pj.done: The {project}'s DONE! We did it! Nobody even CRIED! Much! | Come and look at the {project}! {other} did the hard parts, and I did the TALKING!

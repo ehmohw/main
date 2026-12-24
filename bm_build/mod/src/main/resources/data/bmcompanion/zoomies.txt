@@ -13,9 +13,9 @@ dn.you: The sign's not for YOU, silly! You're not "disturb"! | You can come in! 
 sc.hair: Ninety-seven, ninety-eight... I lost count. ONE. Two... | Ow, ow, ow. There's a knot. I think it's got a NAME. | A hundred strokes! That's the rule! I'm on nine! ...I'm on nine AGAIN! | There's a TWIG in here! Where did I get a TWIG?!
 sc.blush: Just a little! ...That's a lot. I look like I've been RUNNING! | Boop! And boop! Two cheeks! All done! | Mom showed me how. Just a teeny bit. Not a CLOWN amount. | Boop. Boop. There! Now I look like I've been running, but on PURPOSE!
 sc.lotion: It smells like VANILLA! I'm not supposed to eat it! I ASKED! | My hands are all slippery! Nobody hand me anything BREAKABLE! | It smells like vanilla! I'm not going to eat it. I'm going to THINK about eating it. | Slippery slippery slippery! I can't turn the pages for a WHOLE MINUTE!
-sc.teeth: Up, down, up, down! Mom says two minutes! I'm singing it in my HEAD! | Mmf mmff MMF! ...I said, "look how much FOAM I've got!"
-sc.clean: Splish splash! Behind the ears, too! Mom CHECKS! | There's jam on my elbow! How is there jam on my ELBOW?!
-bl.toss: Bye, {item}! You were a good one! ...Okay, new thing! NEW THING! | I'm being a GROWN-UP and throwing out my {item}! It only hurts a bit!
+sc.teeth: Up, down, up, down! Two whole minutes! I'm singing it in my HEAD! | Mmf mmff MMF! ...I said, "look how much FOAM I've got!"
+sc.clean: Splish splash! Behind the ears, too! I'm VERY thorough! | There's jam on my elbow! How is there jam on my ELBOW?!
+bl.toss: Bye, {item}! You were a good one! ...Okay, new thing! NEW THING! | I'm TWENTY-ONE! I can throw out my own {item}! ...It only hurts a bit!
 @celi
 zo.run: You saw NOTHING. I'm TRAINING. | Try and catch me! Nobody? Nobody. That's what I THOUGHT!
 zo.bed: This is a TACTICAL assessment of the mattress. | One jump. I said ONE. That was practice.
@@ -28,7 +28,7 @@ sc.blush: It's war paint. It's PINK war paint. Drop it. | I'm blue. It goes on p
 sc.lotion: The spear gives you blisters. This is practical. | It's for the grip. It doesn't smell like flowers. ...It smells a LITTLE like flowers. | Bowstring eats your fingers. This un-eats them. | You ever try to throw with cracked hands? Exactly.
 sc.teeth: A warrior keeps her blades clean. And her teeth. Same thing. | Don't talk to me. I'm foaming. It's intimidating.
 sc.clean: Cold water. The way it should be. | Mud's fine on a hunt. It's not a personality.
-bl.toss: {item}? Junk. Gone. I need the space. | Don't get sentimental. It's a {item}. There'll be another one.
+bl.toss: {item}? Junk. Gone. I need the space. | {item}? Out. I'm twenty-two. I'm not a magpie.
 @leo
 zo.see: {other}. Mind the corner. | Should I be worried, {other}?
 dn.on: I need some quiet. That's all. | Closing the door a while.

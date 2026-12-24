@@ -48,7 +48,7 @@ def generate(G):
                                    'against Apophiss, the serpent king.)', 'dark_gray', italic=True)])]
     swap('p57/hint', 'Cecil: ', tellraw('@s', [T('Cecil: ', '#b48cff', bold=True),
                                                 T('"Hehehe... if you stroll through a cherry grove or a meadow on a sunny day, listen for humming. '
-                                                  'The little princess who helped Leo and me against Apophiss adores flowers. She\'d be glad of a friend."', '#d8c8ff')]))
+                                                  'The princess who helped Leo and me against Apophiss adores flowers. She\'d be glad of a friend."', '#d8c8ff')]))
     # their chats: two more, from the old adventure
     hm = G.FUNCS['p57/harmony']
     k = next(i for i, l in enumerate(hm) if l.startswith('execute store result score #r bm.rng run random value 1..'))
