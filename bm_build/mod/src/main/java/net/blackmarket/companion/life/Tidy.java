@@ -100,12 +100,20 @@ final class Tidy {
 			for (Rooms.Live o : Rooms.LIVE.values()) if (o != l && o.host != null && o.r.key.equals(by) && o.r.owner.equals(l.r.owner) && o.host.distanceTo(l.host) < 14 && l.scan.cells.contains(o.host.blockPosition())) {
 				l.nextAct = Math.max(l.nextAct, Life.now + 80); o.nextAct = Math.max(o.nextAct, Life.now + 80);      // (they finish what they're at, and start nothing else till it's been said)
 				ServerPlayer p = lv.getServer().getPlayerList().getPlayer(UUID.fromString(l.r.owner));
-				if ((p == null || Chatter.quiet(p)) && word(lv, l, o)) return;
+				if ((p == null || Chatter.quiet(p)) && (word(lv, l, o) || tries < 43 && across(p, l, o))) return;
 				break;
 			}
 			if (DEBUG) net.blackmarket.companion.BMCompanion.LOG.info("TIDY {} waits for a word with {}, {}", l.r.key, by, tries);
 			if (tries > 0) find(lv, l, st, by, tries - 1);
 		});
+	}
+	/** (over whatever they're both at: nobody puts their book down for it) */
+	private static boolean across(ServerPlayer p, Rooms.Live l, Rooms.Live o) {
+		if (p == null || p.level() != l.host.level() || p.distanceTo(l.host) > 14 || !Habits.may(l, "ty.say") || !(Life.STATES.get(l.host) instanceof Life.S a) || !(Life.STATES.get(o.host) instanceof Life.S b) || a.lying != 0 || b.lying != 0) return false;
+		if (!Words.say(p, l.host, Ties.word(l.r.key, "ty.say", o.r.key), Chatter.Kind.PACK, "", "")) return false;
+		Habits.did(l, "ty.say"); a.lookId = o.host.getId(); b.lookId = l.host.getId(); a.lookUntil = b.lookUntil = Life.now + 160;
+		Words.say(p, o.host, Ties.word(o.r.key, "ty.say", l.r.key), Chatter.Kind.PACK, "", "");               // (it waits its turn)
+		return true;
 	}
 	static boolean word(ServerLevel lv, Rooms.Live l, Rooms.Live o) {
 		if (!Habits.may(l, "ty.say") || !(Life.STATES.get(l.host) instanceof Life.S a) || !(Life.STATES.get(o.host) instanceof Life.S b)) return false;
