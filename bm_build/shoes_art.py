@@ -19,21 +19,25 @@ POSES = [i / 8 for i in range(-8, 9)]; LONG = (0, 0.35)              # (and how 
 MODELS = ['foot_'] + [f'toes{k}_' for k in range(len(POSES))] + [f'nails{g}_{k}_' for g in range(len(LONG)) for k in range(len(POSES))] + ['shoe_']
 # (sandals and flip-flops: life/Footwear. The foot stands a sole's height up; a flip-flop's sole hangs from the toe, further and further, and the client says how far: life/Flops)
 FLAP, HANG, UP = 10, list(range(0, 25, 2)), 0.38
-PLAINS = len(MODELS); MODELS = MODELS + ['sfoot_', 'snails0_', 'snails1_', 'sandal_', 'strap_'] + [f'sole{k}_' for k in range(len(HANG))] + ['sandaloff_', 'flipoff_', 'bleg_', 'sock_', 'stripe_', 'fuzzy_', 'slipper_', 'slipperoff_', 'long_', 'shoeonly_']
+PLAINS = len(MODELS); MODELS = MODELS + ['sfoot_', 'snails0_', 'snails1_', 'sandal_', 'strap_'] + [f'sole{k}_' for k in range(len(HANG))] + ['sandaloff_', 'flipoff_', 'bleg_', 'sock_', 'stripe_', 'fuzzy_', 'slipper_', 'slipperoff_', 'long_', 'shoeonly_'] + [f'{f}grime{k}_' for f in ('', 'f') for k in (1, 2, 3)]
 # (each one's own: sandal's sole, its straps; flip-flop's sole, its strap)
 PAIRS = {'em': ('#8a5a34', '#ff8ac0', '#58b7f5', '#ffd23c'), 'ce': ('#6e4a30', '#b8d8ec', '#2f6fb0', '#f2f6fa'), 'av': ('#b08a5e', '#e8c33a', '#f2ead8', '#2ac0c0'), 'pq': ('#7a4a2c', '#ff7a5a', '#ff9ad0', '#ffffff')}
 PAIRS['emkw'] = PAIRS['em']
-LEGS = ('em', 'emkw', 'ce', 'av', 'pq')
+LEGS = ('em', 'emkw', 'ce', 'av', 'pq', 'ew', 'ew1', 'ew2', 'ew3', 'ee')      # (ew, ee: Emma in her Wraithfire and Ethereal forms, whose greaves come off below the knee)
+for _k in ('ew', 'ew1', 'ew2', 'ew3', 'ee'): PAIRS[_k] = PAIRS['em']
+GRIME = 11
 # by the shoe's own texture: what comes off with it, the skin under it, what turns to skin, trousers to turn up, how high the leg is bare, half its width, the shoe's top and what shows in it
 SHOES = {
     'em2_shoe':   dict(off=('em2_shoe', 'em2_belt', 'em2_white'), skin='em2_skin', bare=7.7, half=1.0, sock='em2_white', top=1.6),
     'em3_shoe_a': dict(off=('em3_shoe_a',), skin='em2_skin', roll='em3_pants_a', bare=4.2, half=0.95, top=1.3),
     'em3_sneaker': dict(off=('em3_sneaker', 'em3_white'), skin='em2_skin', roll='em3_jeans', bare=4.2, half=0.95, top=1.9),
+    'ew_steel':   dict(off=('ew_steel', 'ew_steel_lt', 'ew_steel_dk', 'ew_magenta'), below=6.9, skin=None, bare=6.6, half=1.0, top=5.6, long=True),
+    'ee_steel':   dict(off=('ee_steel', 'ee_steel_lt', 'ee_steel_dk', 'ee_magenta'), below=6.9, skin=None, bare=6.6, half=1.0, top=5.6, long=True),
     'ce_shoe':    dict(off=('ce_shoe', 'ce_boot', 'ce_mitt'), skin='ce_skin', bare=10.5, half=1.0, top=10.6),
     'av_shoe':    dict(off=('av_shoe',), skin='av_skin', to_skin=('av_navy_dk',), half=0.9, top=1.0),
     'pq_flat':    dict(off=('pq_flat',), skin='pq_skin', to_skin=('pq_under',), half=0.95, top=0.9),
 }
-HIP = {'em': (1.7, 11.0), 'emkw': (1.7, 11.0), 'ce': (1.8, 13.0), 'av': (1.5, 6.0), 'pq': (1.5, 13.0)}      # (each leg's joint: phase57_art, phase66_art, ava_art, pearl_art)
+HIP = {**{k: (1.7, 11.0) for k in ('ew', 'ew1', 'ew2', 'ew3', 'ee')}, 'em': (1.7, 11.0), 'emkw': (1.7, 11.0), 'ce': (1.8, 13.0), 'av': (1.5, 6.0), 'pq': (1.5, 13.0)}      # (each leg's joint: phase57_art, phase66_art, ava_art, pearl_art)
 INSIDE, NAIL = 'bm:block/shoe_inside', 'bm:block/toenail'
 
 
@@ -94,8 +98,9 @@ def _split(root, who, right, j):
     if own is None: return None
     key = _plain(own)
     s = SHOES[key]; hx, hy = HIP[who]; cx = hx if right else -hx; pv = (cx, hy, 0.0); h = s['half']
-    skin = _skin(root, tx[own], key, s['skin']); ghost = skin.endswith('_g')
-    keep = [copy.deepcopy(e) for e in j['elements'] if not _tex(e) & set(s['off'])]; shoe = [copy.deepcopy(e) for e in j['elements'] if _tex(e) & set(s['off'])]
+    skin = _skin(root, tx[own], key, s['skin']) if s['skin'] else 'bm:block/shoe_eeskin_0'; ghost = skin.endswith('_g')
+    comes = lambda e: _tex(e) & set(s['off']) and e['to'][1] - 8 + hy <= s.get('below', 99)
+    keep = [copy.deepcopy(e) for e in j['elements'] if not comes(e)]; shoe = [copy.deepcopy(e) for e in j['elements'] if comes(e)]
     assert shoe and len(keep) + len(shoe) == len(j['elements']), (who, key)
     low = 0.9
     for e in keep:
@@ -104,7 +109,8 @@ def _split(root, who, right, j):
         if s.get('roll') in _tex(e): e['from'][1] = 8 - hy + s['bare'] - 0.6                       # (turned up)
     if 'bare' in s: keep.append(el((cx - h, low, -h), (cx + h, s['bare'], h), 'sk', pv, shift=(0.2, 0.6)))
     if s.get('roll'): keep.append(el((cx - h - 0.28, s['bare'] - 0.9, -h - 0.28), (cx + h + 0.28, s['bare'] + 0.15, h + 0.28), s['roll'], pv, shift=(0.5, 0.2)))
-    more = _open(who, cx, h, pv, hy, keep, right, s['bare'] - 0.5 if s.get('sock') and not s.get('roll') else 0)
+    more = _open(who, cx, h, pv, hy, keep, right, s['bare'] - 0.5 if (s.get('sock') or s.get('long')) and not s.get('roll') else 0)
+    dirt = _grime(cx, h, pv)
     keep += foot(cx, h, pv)
     # the shoe, on its own: what's in it, and down onto its sole at the model's middle
     empty = [copy.deepcopy(e) for e in shoe if not s.get('sock') or s['sock'] not in _tex(e)] + ([] if ghost else [el((cx - h * 0.78, s['top'] - 0.4, -h * 0.72), (cx + h * 0.78, s['top'] + 0.05, h * 0.82), 'in', pv)])
@@ -113,7 +119,7 @@ def _split(root, who, right, j):
     up = hy
     for e in shoe + empty:
         for v in [e['from'], e['to']] + ([e['rotation']['origin']] if 'rotation' in e else []): v[1] = round(v[1] + up, 4)
-    return [_out(j, tx, keep, {'sk': skin})] + [_out(j, tx, toes(cx, h, pv, u), {'sk': skin}) for u in POSES] + [_out(j, tx, toes(cx, h, pv, u, g), {'nail': NAIL}) for g in range(len(LONG)) for u in POSES] + [_out(j, tx, shoe, {'in': INSIDE})] + [_out(j, tx, e, {'sk': skin, 'nail': NAIL, **{f'fw{n}': f'bm:block/shoe_{who}_{n}' for n in range(4)}, 'in': INSIDE, 'knit': 'bm:block/shoe_knit_0', 'fuzz': 'bm:block/shoe_fuzz_0'}) for e in more + [empty]]
+    return [_out(j, tx, keep, {'sk': skin})] + [_out(j, tx, toes(cx, h, pv, u), {'sk': skin}) for u in POSES] + [_out(j, tx, toes(cx, h, pv, u, g), {'nail': NAIL}) for g in range(len(LONG)) for u in POSES] + [_out(j, tx, shoe, {'in': INSIDE})] + [_out(j, tx, e, {'sk': skin, 'nail': NAIL, **{f'fw{n}': f'bm:block/shoe_{who}_{n}' for n in range(4)}, 'in': INSIDE, 'knit': 'bm:block/shoe_knit_0', 'fuzz': 'bm:block/shoe_fuzz_0', **{f'gr{n}': f'bm:block/shoe_grime_{n}' for n in (1, 2, 3)}}) for e in more + [empty] + dirt]
 
 
 def _open(who, cx, h, pv, hy, leg, right, long=0):
@@ -153,6 +159,20 @@ def _open(who, cx, h, pv, hy, leg, right, long=0):
     return [bare, toes(cx, h, pv, 0, 0, UP), toes(cx, h, pv, 0, 1, UP), sandal, strap] + [flip(a) for a in HANG] + [stands(sandal), stands(flip(0) + strap)] + extra
 
 
+def _dirty(mud): return {'type': 'minecraft:range_dispatch', 'property': 'minecraft:custom_model_data', 'index': GRIME, 'entries': [{'threshold': g + 0.5, 'model': m} for g, m in enumerate(mud)], 'fallback': {'type': 'minecraft:empty'}}
+
+
+def _grime(cx, h, pv):
+    """what a sock's picked up, over the sole of it and the toe: a little dust; then dirt; then it's a disgrace, all the way up. Over a plain one, and over a fuzzy one"""
+    out = []
+    for p in (0.17, 0.33):
+        for n in (1, 2, 3):
+            w = h + p + 0.03; full = {f: [0, 0, 16, 16] for f in ('up', 'down', 'north', 'south', 'east', 'west')}; up = (0.45, 0.8, 1.0)[n - 1]; g = lambda a, z: el(a, z, f'gr{n}', pv, uv=full)
+            e = [g((cx - w, -0.02, -1.78), (cx + w, 1.03 * up + p * (n == 3), w + 0.05)), g((cx - w + 0.03, -0.02, -2.78), (cx + w - 0.03, 0.83 * up + p * (n == 3), -1.75)), g((cx - w + 0.09, -0.02, -3.09 - p), (cx + w - 0.09, 0.7 * up + p * (n > 1), -2.72))]
+            out.append(e + ([g((cx - w, 1.0, -w), (cx + w, 2.1, w))] if n == 3 else []))
+    return out
+
+
 def _down(A):
     """a sock on the floor, where it was dropped: flat, folded over at the heel, the cuff gaping"""
     o = (0.0, 0.0, 0.0)
@@ -166,7 +186,14 @@ def _down(A):
         k((-0.9 - f, 0.05, -2.9), (0.9 + f, 0.62 + f, -0.2), 0, ('y', 32, (0, 0, 0))); k((-0.8 - f, 0.04, -3.5 - f), (0.8 + f, 0.55 + f, -2.8), 1, ('y', 32, (0, 0, 0))); k((-1.0 - f, 0.03, -0.9), (1.0 + f, 0.68 + f, 0.6), 1, ('y', 16, (0, 0, 0)))
         if n == 'stripe': k((-1.0, 0.03, 0.9), (1.0, 0.56, 1.3), 1); k((-1.0, 0.03, 1.8), (1.0, 0.56, 2.2), 1)
         json.dump({'textures': {t: f'bm:block/shoe_{t}_0', 'particle': f'bm:block/shoe_{t}_0'}, 'elements': els}, open(A + f'models/item/{n}down_legr.json', 'w'), separators=(',', ':'))
-        json.dump({'model': {'type': 'minecraft:model', 'model': f'bm:item/{n}down_legr', 'tints': [{'type': 'minecraft:custom_model_data', 'index': i, 'default': 0xF4F4F0} for i in (0, 1)]}}, open(A + f'items/{n}down_legr.json', 'w'))
+        mud = []
+        for g in (1, 2, 3):
+            over = copy.deepcopy([els[i] for i in ((2, 3), (2, 3, 4), (0, 2, 3, 4))[g - 1]])
+            for e in over:
+                for i in range(3): e['from'][i] = round(e['from'][i] - 0.03, 4); e['to'][i] = round(e['to'][i] + 0.03, 4)
+                for v in e['faces'].values(): v.pop('tintindex', None); v['texture'] = '#g'
+            json.dump({'textures': {'g': f'bm:block/shoe_grime_{g}', 'particle': f'bm:block/shoe_grime_{g}'}, 'elements': over}, open(A + f'models/item/{n}down{g}_legr.json', 'w'), separators=(',', ':')); mud.append({'type': 'minecraft:model', 'model': f'bm:item/{n}down{g}_legr'})
+        json.dump({'model': {'type': 'minecraft:composite', 'models': [{'type': 'minecraft:model', 'model': f'bm:item/{n}down_legr', 'tints': [{'type': 'minecraft:custom_model_data', 'index': i, 'default': 0xF4F4F0} for i in (0, 1)]}, _dirty(mud)]}}, open(A + f'items/{n}down_legr.json', 'w'))
 
 
 def _worn(A, name, d, leg, gold):
@@ -177,8 +204,8 @@ def _worn(A, name, d, leg, gold):
     for n, els in (('sandal_', [at('sandal_')]), ('flip_', [at('strap_'), by(FLAP, -0.5, [at(f'sole{k}_') for k in range(len(HANG))])])):
         json.dump(dict(d, model={'type': 'minecraft:composite', 'models': bare + els}), open(A + f'items/{n}{name}.json', 'w'), separators=(',', ':'))
     two = [{'type': 'minecraft:custom_model_data', 'index': i, 'default': c} for i, c in enumerate((0xF4F4F0, 0xFFB8D8))]
-    for n in ('sock_', 'stripe_', 'fuzzy_', 'long_'): json.dump(dict(d, model={'type': 'minecraft:composite', 'models': [at('bleg_'), at(n, two)]}), open(A + f'items/{n}{name}.json', 'w'), separators=(',', ':'))
-    own = [{'type': 'minecraft:constant', 'value': c} for c in {'em': (0xFFB0D8, 0xFFFFFF), 'ce': (0xA8CCE8, 0xFFFFFF), 'av': (0x3A6EA0, 0xF6EBD6), 'pq': (0xFF9A8A, 0xFFF4E8)}[name[:2]]]
+    for n in ('sock_', 'stripe_', 'fuzzy_', 'long_'): json.dump(dict(d, model={'type': 'minecraft:composite', 'models': [at('bleg_'), at(n, two), _dirty([at(f"{'f' if n == 'fuzzy_' else ''}grime{g}_") for g in (1, 2, 3)])]}), open(A + f'items/{n}{name}.json', 'w'), separators=(',', ':'))
+    own = [{'type': 'minecraft:constant', 'value': c} for c in {'em': (0xFFB0D8, 0xFFFFFF), 'ce': (0xA8CCE8, 0xFFFFFF), 'av': (0x3A6EA0, 0xF6EBD6), 'pq': (0xFF9A8A, 0xFFF4E8)}.get(name[:2], (0xFFB0D8, 0xFFFFFF))]
     json.dump(dict(d, model={'type': 'minecraft:composite', 'models': bare + [at('slipper_', own)]}), open(A + f'items/slipper_{name}.json', 'w'), separators=(',', ':')); json.dump(dict(d, model=at('slipperoff_', own)), open(A + f'items/slipperoff_{name}.json', 'w'), separators=(',', ':'))
     for n in ('sandaloff_', 'flipoff_', 'shoeonly_'): json.dump(dict(d, model=at(n)), open(A + f'items/{n}{name}.json', 'w'), separators=(',', ':'))
 
@@ -199,7 +226,7 @@ def _out(j, tx, els, more):
 
 def _gold(who, right, j):
     """(the owner: "if you gift them gold, only while they're barefoot, they will gain anklets and a toe ring") two fine bands at the ankle, with a drop hanging from one, and a ring round a toe of the right foot"""
-    hx, hy = HIP[who]; cx = hx if right else -hx; h = next(v['half'] for k, v in SHOES.items() if k.startswith({'emkw': 'em'}.get(who, who)))
+    hx, hy = HIP[who]; cx = hx if right else -hx; h = next(v['half'] for k, v in SHOES.items() if k.startswith({'emkw': 'em', 'ew1': 'ew', 'ew2': 'ew', 'ew3': 'ew'}.get(who, who)))
     return _out(j, {}, _bands(cx, h + 0.13, right, (cx, hy, 0.0)), {'g': GOLD})
 
 
@@ -253,8 +280,11 @@ def apply(root):
     A = root + '/assets/bm/'; n = 0; none = []; same = {}
     for b, _, fs in os.walk(A + 'models'):                                      # (what an older one of these made)
         for f in fs:
-            if re.fullmatch(r'(toes|nails|snails|sole|sfoot|sandal|strap|sandaloff|flipoff|bleg|sock|long|shoeonly|stripe|fuzzy|slipper|slipperoff)[\d_]*_.*_leg[rl].*', f): os.remove(os.path.join(b, f))
+            if re.fullmatch(r'(toes|nails|snails|sole|sfoot|sandal|strap|sandaloff|flipoff|bleg|sock|long|shoeonly|f?grime|stripe|fuzzy|slipper|slipperoff)[\d_]*_.*_leg[rl].*', f): os.remove(os.path.join(b, f))
     os.makedirs(A + 'textures/block', exist_ok=True); _inside().save(A + 'textures/block/shoe_inside.png'); _nail().save(A + 'textures/block/toenail.png')
+    im = Image.open(A + 'textures/block/ee_face.png').convert('RGBA'); c = im.getpixel((im.width // 2, int(im.height * .75))); rnd = random.Random(9); sk = Image.new('RGBA', (16, 16)); [sk.putpixel((x, y), tuple(max(0, min(255, q + rnd.randint(-4, 3))) for q in c[:3]) + (255,)) for y in range(16) for x in range(16)]; sk.save(A + 'textures/block/shoe_eeskin_0.png')
+    for n, (many, a) in enumerate(((0.32, 70), (0.6, 130), (0.86, 190)), 1):   # (dust, dirt, and a disgrace)
+        rnd = random.Random(60 + n); im = Image.new('RGBA', (16, 16), (0, 0, 0, 0)); [im.putpixel((x, y), (92 + rnd.randint(-14, 14), 78 + rnd.randint(-12, 10), 58 + rnd.randint(-10, 8), a + rnd.randint(-30, 30))) for y in range(16) for x in range(16) if rnd.random() < many]; im.save(A + f'textures/block/shoe_grime_{n}.png')
     for n, v in (('knit', 14), ('fuzz', 34)):                                   # (white, to be colored in)
         rnd = random.Random(v); im = Image.new('RGBA', (16, 16)); [im.putpixel((x, y), (g := 246 - (rnd.randint(0, v) if n == 'fuzz' else (v if x % 3 == 0 else 0) + (6 if y % 2 else 0)), g, g, 255)) for y in range(16) for x in range(16)]; im.save(A + f'textures/block/shoe_{n}_0.png')
     for who, cs in PAIRS.items():

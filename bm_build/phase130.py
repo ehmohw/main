@@ -127,6 +127,9 @@ def generate(G):
 
     # her state: 11 carrying you, 12 a charged attack (its own timeline poses her)
     st = G.FUNCS['p57/state']
+    # (at home she's on her feet, whatever form she's in: the owner. bm.eshow: showing off, life/Soar)
+    for i, l in enumerate(st):
+        if l.startswith('execute if score @s bm.eme matches 1.. if score @s bm.emk') or l.endswith('run return run function bm:p57/state_eth'): st[i] = l.replace('execute if score @s bm.eme matches 1..', 'execute if score @s bm.eme matches 1.. unless entity @s[tag=bm.rmpet,tag=!bm.eshow]', 1)
     st[0:0] = ['execute if entity @s[tag=bm.emcar] run return run scoreboard players set #st bm.rng 11',
                'execute if score @s bm.emxa matches 1.. run return run scoreboard players set #st bm.rng 12']
     an = G.FUNCS['p57/anim']

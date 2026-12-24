@@ -8,9 +8,14 @@
 # sh.bold: the same, once it's been at it for days (RoomShoes.BOLD): brighter, softer, or two of them turn about: name #rrggbb #rrggbb   sh.show: come and see   sh.own: it's got itself some gold (RoomShoes.OWN)
 # sh.colors: what they'd paint their toenails, by name, and the color: name #rrggbb
 @emma
+sh.chase: BENDER! That's MINE! That was on my FOOT! | He's got my sock! He's got my SOCK! GET HIM!
+sh.won: Oof! ...I WIN! I'm on the floor and I WIN! | Ha! Got it! ...It's all WET. Why is it always all wet?
 sh.open: LEATHER! For ME?! I can have sandals! And flip-flops! And SLIPPERS! I need more DAYS! | You brought shoe stuff! Real shoe stuff! I'm gonna be so QUIET in the slippers! You won't hear me EVER!
 sh.sock: Look! {socks}! My toes are having a sleepover! | {socks}! Watch this! ...Okay, the floor isn't slidy enough. Pretend I slid!
 sh.bye: Freedom! Socks are just jail for toes! | I threw them! Did you see how FAR? I'll get them later. I WILL!
+sh.dirty: Ew! These have gone CRUNCHY! Socks aren't supposed to crunch! | I wore these for a whole ADVENTURE. You can sort of tell. From over there.
+sh.ta: My SOCKS! You FOUND them! ...You touched them with your HANDS?! You're so BRAVE! | Thank you! I was going to get those! In a minute! In a DAY!
+sh.sniff: *sniff* ...I can see through TIME. | *sniff* Oh NO. Oh, that's a CHEESE. That's a cheese with a HEEL!
 sh.off: Shoes OFF! It's the LAW! It's sand law! | Socks in the shoes, shoes in a line. There! They look like they're waiting for a bus! | I've been wanting to do this since the first bit of sand!
 sh.sun: The sand's all warm on top, and cold when you dig! It's like brownies! | Mmm. I'm not asleep. I'm reading the inside of my eyelids. | If I keep really still, I'm part of the beach.
 sh.on: Wait, wait! Shoes! I can't go home with only FEET! | There's half a beach in this one. I'm keeping it.
@@ -33,9 +38,14 @@ sh.likes: pink | yellow | magenta
 sh.cold: COLD FLOOR! COLD COLD COLD! | Eep! The floor bit my toes!
 sh.wade: It's trying to CATCH me! It got one toe! | Hee! Come back here, ocean! I wasn't done!
 @celi
+sh.chase: Hey! HEY! Drop it! That's got a week of walking in it! | You do NOT want that, dog. Trust me!
+sh.won: Ow. Worth it. | Nobody saw that. I landed on my feet. Got it?
 sh.open: Good leather. I can do something with this. | You noticed the boots were the only pair. Thanks.
 sh.sock: {socks}. Don't say anything. | {socks}. They're warm. That's the whole reason.
 sh.bye: Too hot for socks. It's nearly always too hot for socks. | They're fine there. I know exactly where they are.
+sh.dirty: These could stand up on their own. | Don't come closer. Not till I've changed these.
+sh.ta: You picked up my socks. That's... weird. Thanks. | Give me those. You didn't see them. You didn't smell them.
+sh.sniff: *sniff* ...Yep. That's a weapon. | *sniff* I've fought things that smelled better. Dead things.
 sh.off: Boots off. Say one word about it. | Ugh. Half the beach was already in there. | These took a whole winter to break in. They're standing up straight, or nobody sits.
 sh.sun: Five minutes. If I look peaceful, it's a trick of the light. | Don't tell Leo I took a day off. He'll want one. | The sun and I have an agreement. It stays up there.
 sh.on: Up. Boots. Go. I wasn't comfortable anyway. | Lace, lace, lace. This is why I never take them OFF.
@@ -58,9 +68,14 @@ sh.likes: light_blue | blue | black
 sh.cold: Huh. Cold. Finally, something in this house I LIKE. | It's just a floor. ...Fine, I'm moving, but only because I want to.
 sh.wade: Is that all you've got, ocean? | Okay. Okay, that one was cold even for ME.
 @ava
+sh.chase: Bender! Oh, you wicked thing! Come back here! | Not the good ones! Bender! Honey, NO!
+sh.won: Oof! ...Well! I haven't sat down that fast since my coronation! | Ha! Victory! ...Would somebody help the queen up?
 sh.open: Oh, how thoughtful! A queen owns forty pairs of shoes and not one she can sit down in. | Leather! I'll have a soft pair made up, and a silly pair. Don't tell anyone which I like more.
 sh.sock: {socks}. There. Now it feels like an evening in. | I never got to wear {socks} at court. I'm making up for it, honey.
 sh.bye: That's better. I like to feel the rug. | I'll pick those up in a minute. Look at me, leaving things on the floor!
+sh.dirty: Oh dear. I'd scold Emma for these. | I believe these socks have earned their retirement, honey.
+sh.ta: Oh, you didn't have to do that, honey! I'll see they get washed. | How sweet of you. Emma's never once done that.
+sh.sniff: *sniff* Oh, my. Well. That's going to need the GOOD soap. | *sniff* ...I was a queen, once. I'd like that remembered.
 sh.casual: There. No crown, no corset, and pockets! Nobody told me about pockets. | I thought I'd be comfortable today. Does it suit me? You can be honest, honey.
 sh.off: There. Heels together, toes to the sea. Very proper. Almost. | I'd forgotten how this feels. The sand lets you in. | Nobody's looking. And if they are, they may take theirs off too.
 sh.sun: Just listen to it. In, and out. | I used to dream of a warm day. It's better than I dreamed it. | You sit too, sweetie. The world can hold itself up a minute.
@@ -84,9 +99,14 @@ sh.likes: cyan | white | purple
 sh.cold: Oh! That floor's like January. | Ooh, my goodness. Somebody ought to buy a rug.
 sh.wade: It still knows me. Listen to it. | Oh! That one had some reach!
 @pearlq
+sh.chase: THIEF! Man overboard! DOG overboard! AFTER him! | That's royal footwear, you barnacle! Get BACK here!
+sh.won: WHOOP! ...Down with the ship! But I SAVED the SOCK! | Ha HA! Bottoms up! Mine, that is!
 sh.open: Fresh leather! You could've sold that, and you gave it to my FEET! | Now that's a gift! I'll have deck sandals by supper and slippers by bedtime!
 sh.sock: Behold! {socks}! The finest in the fleet! | {socks}, all hands! Well. Both feet!
 sh.bye: Socks overboard! | There they go! I'll fish them out before the tide turns, don't you worry!
+sh.dirty: Whew! Those socks have been to SEA! | Abandon socks! Every foot for itself!
+sh.ta: You went down THERE and brought these back?! Medal! You get a medal! | My socks! Rescued at sea! I'll stow them where they can't get out!
+sh.sniff: *sniff* WHOO! Clears the sinuses! All the way to the BACK! | *sniff* Low tide! That's low tide in a SOCK!
 sh.off: Off! OFF, you leather prisons! | Barefoot on a beach! That's how I ran a whole SHIP! | There they go! Moored side by side! Nobody untie them!
 sh.sun: Ahhh. If anybody wants a queen, I've sunk. | This is the job I APPLIED for! | Wake me when the tide's at my knees. Not before.
 sh.on: All ashore that's going ashore! Where's my other - THERE it is! | Shoes! Civilization! What a rotten swap!
@@ -109,6 +129,7 @@ sh.likes: red | yellow | orange
 sh.cold: YOW! Who put WINTER in the floor?! | Abandon ship! To the RUG!
 sh.wade: You'll have to do better than THAT, you old puddle! | HA! It got my hem! It's MISSED me!
 @bender
+sh.tug: (grrrRRRrrr! This is the BEST GAME! He is winning! He is pulling SO GOOD!) | (tail going like a propeller. He's not letting go. He's NEVER letting go. He might let go.)
 sh.got: (a SHOE! Just LYING there! With NOBODY in it! It's the best day of his LIFE!) | (he's picked the left one. It's the one that smells more like somebody.) | (he took it very gently. Then he RAN.)
 @keeper
 sh.off: I'll let the hem out a little, and see what's under there. Oh! Feet! I'd forgotten I kept those. | There. I don't put them down for just anybody, you know. | The sand wants to hold on to you a bit. I've always liked that about it.

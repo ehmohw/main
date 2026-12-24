@@ -30,14 +30,17 @@ final class Zoomies {
 
 	private static final class Run { Life.S st; ServerPlayer p; Rooms.Live l; boolean bed, second, said, seen; List<Vec3> way = new ArrayList<>(); int i, left, stage, at = Life.now, since = Life.now, jump, jumps; BlockPos on; Vec3 mid; }
 	private static final List<Run> ON = new ArrayList<>();
-	static void stopping() { ON.clear(); }
-	static boolean in(Life.S st) { for (Run r : ON) if (r.st == st) return true; return false; }
+	static void stopping() { ON.clear(); Soar.stopping(); }
+	static boolean in(Life.S st) { if (Soar.in(st)) return true;
+		if (SockRun.in(st)) return true;   // [feet]
+	 for (Run r : ON) if (r.st == st) return true; return false; }
 	static boolean playful(String key) { return WHO.containsKey(key); }
 
 	private static boolean up(Life.S st) { return !Ties.feels(st).equals("tired") && !st.f.entityTags().contains(Trance.TAG) && st.f.getTarget() == null && Life.now >= st.rising; }
 
 	/** (RoomLife.choose) true: off it goes */
 	static boolean home(ServerLevel lv, Rooms.Live l, Life.S st, ServerPlayer near) {
+		if (Soar.home(lv, l, st, near)) return true;
 		Double w = WHO.get(l.r.key);
 		if (w == null || Rooms.night(lv) || RoomDays.sick(l, lv) || !Quiet.why(l).isEmpty() || !up(st) || !Life.chance(0.05 * w * (Ties.feels(st).equals("buzz") ? 3 : 1))) return false;
 		return Life.chance(0.45) && Habits.may(l, "bounce") && bounce(lv, l, st, near) || Habits.may(l, "zoom") && laps(lv, l, st, near, null);
@@ -112,6 +115,7 @@ final class Zoomies {
 	// ------------------------------------------------------------------------------------------------ on it goes
 	/** (Life, every tick) */
 	static void run() {
+		Soar.run();
 		for (Run r : List.copyOf(ON)) {
 			Life.S st = r.st; var f = st.f; int t = Life.now - r.at;
 			if (!f.isAlive() || f.isRemoved() || !(f.level() instanceof ServerLevel lv) || !st.act.equals("zoom") || f.getTarget() != null || st.lying != 0 || Life.now - r.since > 900 || r.p != null && r.l == null && (f.distanceTo(r.p) > 16 || Life.now - Life.player(r.p).idleSince < 10 && f.distanceTo(r.p) > 5.5)) { over(r); continue; }      // (you're off: so's it)
@@ -200,6 +204,7 @@ final class Zoomies {
 
 	/** (/bmcompanion zoomies) somebody by p, now */
 	static String now(ServerPlayer p, String how) {
+		if (how.equals("soar")) return Soar.now(p);
 		if (!(p.level() instanceof ServerLevel lv)) return "no";
 		for (Life.S st : Ties.about(p, 14)) {
 			if (!playful(st.r.key) || in(st)) continue;

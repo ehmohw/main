@@ -98,15 +98,40 @@ public final class Footwear {
 		return from.get(Rooms.rnd(from.size()));
 	}
 
-	static void dress(Display.ItemDisplay d, String m, Sock s) {
+	// ---- the owner: "Socks can actually get dirty if worn for too long. The follower will change into a new pair or take them off. Track which pair they wear, and have it take a day or two"; "a couple of levels of progression"
+	/** kept with the world: which pair, and since when, by the world's time */
+	static final class Pair { String model, name; int a, b; long since; }
+	private static final int[] GRIME = { 14000, 30000, 54000 };
+	/** 0 clean, 1 dusty, 2 dirty, 3 a disgrace */
+	static int grime(String who, String key) {
+		Pair p = RoomShoes.data.socks.get(who + "|" + key);
+		if (p == null) return 0;
+		long t = RoomShoes.time() - p.since, more = Math.floorMod(p.since * 31 + p.name.hashCode(), 9000L);      // (some last a bit longer than others)
+		int g = 0; while (g < GRIME.length && t > GRIME[g] + more) g++;
+		return g;
+	}
+	/** these are on, now. The same pair as it had on: as dirty as they were */
+	static void wears(String who, String key, Sock s) {
+		String id = who + "|" + key; Pair p = RoomShoes.data.socks.get(id);
+		if (s == null) { if (p != null) { RoomShoes.data.socks.remove(id); RoomShoes.dirty = true; } return; }
+		if (p != null && p.name.equals(s.name)) return;
+		p = new Pair(); p.model = s.model; p.name = s.name; p.a = s.a; p.b = s.b; p.since = RoomShoes.time(); RoomShoes.data.socks.put(id, p); RoomShoes.dirty = true;
+	}
+	/** (Barefoot, dressing it again) the pair it was in */
+	static Sock kept(String who, String key) { Pair p = RoomShoes.data.socks.get(who + "|" + key); return p == null ? null : new Sock(p.model, p.a, p.b, p.name); }
+	/** (/bmcompanion town dirty) a day older */
+	static boolean older(Rooms.Live l) { Pair p = RoomShoes.data.socks.get(l.r.owner + "|" + l.r.key); if (p == null) return false; p.since -= 20000; RoomShoes.dirty = true; of(l).next = Math.max(of(l).next, Life.now + 200); if (l.host != null) Barefoot.redress(l.host); return true; }
+	private static List<Float> dirt(List<Float> was, int g) { Float[] f = new Float[12]; for (int i = 0; i < 12; i++) f[i] = i < 11 && i < was.size() ? was.get(i) : 0f; f[11] = (float) g; return List.of(f); }
+
+	static void dress(Display.ItemDisplay d, String m, Sock s, int grime) {
 		ItemStack it = Seat.as(d, s.model + "_" + m); var was = it.getOrDefault(DataComponents.CUSTOM_MODEL_DATA, CustomModelData.EMPTY);
-		it.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(was.floats(), was.flags(), was.strings(), List.of(s.a, s.b))); set(d, it);
+		it.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(dirt(was.floats(), grime), was.flags(), was.strings(), List.of(s.a, s.b))); set(d, it);
 	}
 	/** one of them, off */
-	static ItemStack item(Sock s) { ItemStack it = Props.stack("bm:" + s.model + "down_legr"); it.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(List.of(), List.of(), List.of(), List.of(s.a, s.b))); return it; }
+	static ItemStack item(Sock s, int grime) { ItemStack it = Props.stack("bm:" + s.model + "down_legr"); it.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(dirt(List.of(), grime), List.of(), List.of(), List.of(s.a, s.b))); return it; }
 
 	/** what it means to have on its feet today (want: null, nothing), and when it'll see to it */
-	private static final class Day { long day = -1; Sock want; int next, tidy; boolean begun, company, seen; float yaw; int step; }
+	private static final class Day { long day = -1; Sock want; int next, tidy; boolean begun, company, seen, stale, dog; float yaw; int step; }
 	private static final Map<Rooms.Live, Day> DAYS = new WeakHashMap<>();
 	private static Day of(Rooms.Live l) { return DAYS.computeIfAbsent(l, x -> new Day()); }
 	/** (RoomShoes) its shoes have just come off */
@@ -122,9 +147,14 @@ public final class Footwear {
 		if (!Barefoot.wearer(l.r.key)) return false;
 		Day d = of(l); TamableAnimal f = l.host; Sock on = Barefoot.sock(f);
 		today(lv, l, d, on);
+		if (on != null && on.equals(d.want) && grime(l.r.owner, l.r.key) >= 2 && Life.now >= d.next && near.distanceTo(f) < 24) {       // (phew)
+			d.want = Life.chance(0.3) ? null : pick(lv, l, on); d.next = Life.now + 60; d.stale = true;
+			Life.face(f, st.r, "worried", 80); if (Chatter.quiet(near)) Words.say(near, f, Barefoot.word(l.r.key, "sh.dirty"), Chatter.Kind.REACT, "", "");
+		}
 		Vec3 left = Barefoot.dropped(f);
 		if (left != null && !d.company && Town.expecting(l)) { d.company = true; if (Life.chance(0.6)) d.tidy = 0; }      // (somebody's coming! Up off the floor with those. Or not)
-		if (left == null) d.company = d.seen = false;
+		if (left == null) d.company = d.seen = d.dog = false;
+		if (left != null && !d.dog && near.distanceTo(f) < 14) { d.dog = true; if (SockRun.maybe(lv, l, st, near)) return true; }      // (once for each pair)
 		if (left != null && Life.now > d.tidy) {                                                      // (somebody has to pick those up)
 			if (near.distanceTo(f) > 28) { Barefoot.stow(f); return false; }
 			d.step = 0; Rooms.task(l, st, "ft:tidy", null, null, 400); Life.go(st, left, 0.7, 0.65); return true;
@@ -137,7 +167,8 @@ public final class Footwear {
 		if (d.day != Ties.today()) {
 			boolean first = d.day < 0; d.day = Ties.today(); if (d.next < Life.now) d.next = Life.now + 200 + Rooms.rnd(600);
 			float heat = heat(lv, f.blockPosition()); double socks = heat < 0.3 ? 0.85 : heat > 1.2 ? 0.2 : 0.55;      // (the season's only in the colors of them: the owner)
-			d.want = !Life.chance(socks) ? null : on != null && Life.chance(first ? 0.6 : 0.15) ? on : pick(lv, l, on);
+			int g = grime(l.r.owner, l.r.key);                                                          // (a pair that's still clean, it'll mostly keep on; one that isn't, never)
+			d.want = on != null && g < 2 && Life.chance(first ? 0.75 : g == 0 ? 0.6 : 0.35) ? on : !Life.chance(socks) ? null : pick(lv, l, on);
 			String id = l.r.owner + "|" + l.r.key;
 			if (!first && RoomShoes.data.open.contains(id)) { choose(id); Barefoot.reshoe(f); }                       // (and another pair, on the rack for when it goes out)
 		}
@@ -172,6 +203,12 @@ public final class Footwear {
 		Day d = of(l); d.want = in; d.next = 0;
 		return !begin(lv, l, st, near, d, on);
 	}
+	/** (SockRun) it's busy getting them back; and then, straight into the wash with them */
+	static void waits(Rooms.Live l) { of(l).step = 9; }
+	static void wash(Rooms.Live l, Life.S st) {
+		if (l.scan.boxes.isEmpty()) { Rooms.stop(l); return; }
+		l.at = l.scan.boxes.stream().min(java.util.Comparator.comparingDouble(b -> b.distToCenterSqr(l.host.position()))).get(); of(l).step = 1; l.taskUntil = Life.now + 240; Life.go(st, RoomLife.beside(l, l.at), 0.4, 0.8);
+	}
 	/** (RoomShoes.doing) */
 	static void doing(ServerLevel lv, Rooms.Live l, Life.S st, ServerPlayer near, boolean close) {
 		Day d = of(l); TamableAnimal f = l.host;
@@ -191,17 +228,80 @@ public final class Footwear {
 			if (left == null) { Rooms.stop(l); return; }
 			if (f.position().distanceTo(left) > 1.5 && Life.now < l.taskUntil - 200) { if (st.moveTo == null) Life.go(st, left, 0.7, 0.65); return; }
 			st.moveTo = null; Life.gesture(f, "bow", 24, -1); Life.at(f, "playsound minecraft:block.wool.break neutral @a[distance=..10] ~ ~ ~ 0.4 1.4");
-			Barefoot.stow(f); d.step = 1; l.at = l.scan.boxes.isEmpty() ? null : l.scan.boxes.stream().min(java.util.Comparator.comparingDouble(b -> b.distToCenterSqr(f.position()))).get();
+			Sock was = Barefoot.fell(f); int g = Barefoot.fellGrime(f); Barefoot.stow(f); if (was != null) sniff(l, st, was, g, near); d.step = 1; l.at = l.scan.boxes.isEmpty() ? null : l.scan.boxes.stream().min(java.util.Comparator.comparingDouble(b -> b.distToCenterSqr(f.position()))).get();
 			if (l.at == null) { Rooms.stop(l); return; }
-			l.taskUntil = Life.now + 200; Duo.later(20, () -> { if (l.host == f && l.task.equals("ft:tidy") && l.at != null) Life.go(st, RoomLife.beside(l, l.at), 0.4, 0.65); });
+			l.taskUntil = Life.now + 260; Duo.later(62, () -> { if (l.host == f && l.task.equals("ft:tidy") && l.at != null) Life.go(st, RoomLife.beside(l, l.at), 0.4, 0.65); });
 		} else if (d.step == 1 && (l.at.distToCenterSqr(f.position()) < 2.6 * 2.6 && st.arrived || Life.now > l.taskUntil)) {
 			d.step = 2; if (Life.now <= l.taskUntil) { f.getLookControl().setLookAt(Vec3.atCenterOf(l.at)); RoomLife.lid(lv, l.at, true); Life.gesture(f, "bow", 24, -1); }
 			l.taskUntil = Life.now + 30;
 		} else if (d.step == 2 && Life.now > l.taskUntil) Rooms.stop(l);
 	}
 
+	// ================================================================ helping out
+	/** the owner: "players can help clean up socks off of the floor (with variants to match the grime level). They can go in your inventory and be handed to the follower to clean/store" */
+	static final String BOX = "bm.hsock";
+	private static final String[] STATE = { "", "Dusty ", "Dirty ", "Filthy " };
+	static net.minecraft.world.entity.Interaction box(ServerLevel lv, Vec3 at) {
+		var b = net.minecraft.world.entity.EntityTypes.INTERACTION.create(lv, net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);
+		if (b != null) { b.addTag(BOX); b.setPos(at.x, at.y, at.z); b.setWidth(0.42f); b.setHeight(0.16f); lv.addFreshEntity(b); }
+		return b;
+	}
+	static ItemStack pair(Roster.F r, Sock s, int grime) {
+		ItemStack it = item(s, grime); String n = Character.toUpperCase(s.name.charAt(0)) + s.name.substring(1);
+		it.set(DataComponents.ITEM_NAME, Component.literal(r.name + "'s " + STATE[grime] + n));
+		it.set(DataComponents.LORE, new net.minecraft.world.item.component.ItemLore(List.of(Component.literal(new String[] { "Hardly worn.", "They've been around the room a few times.", "They've been on an adventure. You can tell.", "Hold them at arm's length." }[grime]).withColor(0xB0A090), Component.literal("Right-click " + r.name + " to hand them back.").withColor(0x9AD0FF))));
+		var t = new net.minecraft.nbt.CompoundTag(); t.putString("bmsock", r.key); t.putInt("grime", grime); net.minecraft.world.item.component.CustomData.set(DataComponents.CUSTOM_DATA, it, t);
+		return it;
+	}
+	private static InteractionResult pick(net.minecraft.world.entity.player.Player player, net.minecraft.world.level.Level level, net.minecraft.world.entity.Entity e) {
+		if (level.isClientSide() || !(player instanceof ServerPlayer p) || p.isSpectator() || !e.entityTags().contains(BOX)) return InteractionResult.PASS;
+		ItemStack it = Barefoot.taken(e);
+		if (it != null) { p.sendOverlayMessage(it.getHoverName().copy().withColor(0xFFE08A)); Decor.give(p, it); Life.at(p, "playsound minecraft:block.wool.break neutral @a[distance=..10] ~ ~ ~ 0.5 1.4"); }
+		return InteractionResult.SUCCESS;
+	}
+	private static String kind(ItemStack it) { return it.get(DataComponents.ITEM_MODEL).getPath().replace("down_legr", ""); }
+	private static int c0(ItemStack it, int i) { var c = it.get(DataComponents.CUSTOM_MODEL_DATA); return c == null || c.colors().size() <= i ? 0xF4F4F0 : c.colors().get(i); }
+	private static final Map<String, Long> HELPED = new java.util.HashMap<>();
+	/** (Touch) p's clicked on somebody with a pair of socks in hand: true if that was what it was for */
+	static boolean handed(ServerPlayer p, net.minecraft.world.entity.Entity target, ItemStack held) {
+		var c = held.get(DataComponents.CUSTOM_DATA); String key = c == null ? "" : c.copyTag().getStringOr("bmsock", "");
+		if (key.isEmpty()) return false;
+		Life.S best = null; double bd = 2.5 * 2.5;
+		for (Life.S st : Life.STATES.values()) { if (st.f.level() != p.level() || st.f.isRemoved()) continue; double d = st.f == target || target.getVehicle() == st.f ? 0 : target instanceof net.minecraft.world.entity.Interaction ? target.distanceToSqr(st.f) : 1e9; if (d < bd) { bd = d; best = st; } }
+		if (best == null) return false;
+		if (!best.r.key.equals(key)) { p.sendOverlayMessage(Component.literal("Those aren't " + best.r.name + "'s.").withColor(0xC8B090)); return true; }
+		int grime = c.copyTag().getIntOr("grime", 0); ItemStack held0 = held.copy(); held.shrink(1); TamableAnimal f = best.f; Life.S st = best;
+		Life.at(f, "playsound minecraft:entity.item.pickup neutral @a[distance=..10] ~ ~ ~ 0.5 1.2"); if (!Life.busy(st) && st.lying == 0) Life.gesture(f, "nod", 20, p.getId()); Life.face(f, st.r, grime > 1 ? "blush" : "happy", 100);
+		Words.say(p, f, Barefoot.word(key, "sh.ta"), Chatter.Kind.ANSWER, "", "");
+		if (!java.util.Objects.equals(HELPED.put(p.getUUID() + key, Ties.today()), Ties.today())) { Memory.gain(st, 3); Speech.note(p, f, Component.literal("+3 bond").withColor(0xFF9AC8)); }
+		// (and away with them: into the chest at home, if it's got nothing else on)
+		for (Rooms.Live l : Rooms.LIVE.values()) if (l.host == f && l.scan != null && !l.scan.boxes.isEmpty() && l.task.isEmpty() && l.visiting == null && Life.free(st)) {
+			BlockPos b = l.scan.boxes.stream().min(java.util.Comparator.comparingDouble(q -> q.distToCenterSqr(f.position()))).get(); Vec3 to = RoomLife.beside(l, b); Rooms.task(l, st, "ft:tidy", b, null, 300); of(l).step = 1; sniff(l, st, new Sock(kind(held0), c0(held0, 0), c0(held0, 1), ""), grime, p);
+			Duo.later(62, () -> { if (l.host == f && l.task.equals("ft:tidy")) Life.go(st, to, 0.4, 0.65); });
+		}
+		return true;
+	}
+
+	/** the owner: "A follower may do a quick sniff test to see if the sock is clean, making a silly comment if they were really dirty" */
+	private static void sniff(Rooms.Live l, Life.S st, Sock s, int grime, ServerPlayer near) {
+		TamableAnimal f = st.f;
+		Duo.later(22, () -> {
+			if (l.host != f || f.isRemoved() || st.lying != 0) return;
+			RoomLife.hold(l, "minecraft:paper", 32, "sip", false); if (l.prop != null && l.prop.e != null) { l.prop.item = item(s, grime); l.prop.e.getSlot(0).set(l.prop.item.copy()); }
+			Life.gesture(f, "sip", 24, -1); Life.at(f, "playsound minecraft:entity.fox.sniff neutral @a[distance=..10] ~ ~ ~ 0.5 1.3");
+		});
+		Duo.later(48, () -> {
+			if (l.host != f || f.isRemoved() || st.lying != 0) return;
+			Life.gesture(f, grime > 1 ? "shake" : "nod", 24, -1); Life.face(f, st.r, grime > 1 ? "surprised" : "happy", 80);
+			if (grime > 1 && near != null && !near.isRemoved() && near.level() == f.level() && near.distanceTo(f) < 14) Words.say(near, f, Barefoot.word(l.r.key, "sh.sniff"), Chatter.Kind.REACT, "", "");
+		});
+	}
+
 	// ================================================================ leather, for the rack
 	static void init() {
+		net.blackmarket.companion.body.Present.watch(BOX);
+		net.fabricmc.fabric.api.event.player.AttackEntityCallback.EVENT.register((player, level, hand, e, hit) -> pick(player, level, e));
+		net.fabricmc.fabric.api.event.player.UseEntityCallback.EVENT.register((player, level, hand, e, hit) -> hand == net.minecraft.world.InteractionHand.MAIN_HAND ? pick(player, level, e) : InteractionResult.PASS);
 		net.fabricmc.fabric.api.event.player.UseBlockCallback.EVENT.register((player, level, hand, hit) -> {
 			if (level.isClientSide() || !(player instanceof ServerPlayer p) || !(level instanceof ServerLevel lv) || p.isSpectator() || p.isSecondaryUseActive() || !player.getItemInHand(hand).is(Items.LEATHER) || ChaosGem.bmId(player.getItemInHand(hand)) != null || RoomShoes.disabled()) return InteractionResult.PASS;
 			BlockPos b = hit.getBlockPos();
@@ -224,6 +324,7 @@ public final class Footwear {
 
 	// ================================================================ is there a rack up? (every other second; a room that isn't loaded is as it was)
 	static void racks() {
+		for (net.minecraft.world.entity.Entity e : List.copyOf(net.blackmarket.companion.body.Present.watched(BOX))) if (!Barefoot.lies(e)) e.discard();      // (left by a crash)
 		Set<String> gone = new HashSet<>(RoomShoes.data.up); gone.removeIf(id -> Rooms.lives(id.substring(0, id.indexOf('|')), id.substring(id.indexOf('|') + 1)));
 		for (Rooms.Live l : Rooms.LIVE.values()) {
 			if (l.scan == null || !Barefoot.wearer(l.r.key) || Life.server == null) continue;
