@@ -29,7 +29,7 @@ final class Tidy {
 
 	/** (RoomLife.end) it's finished with that, and hasn't cleared up after itself */
 	static void drop(ServerLevel lv, Rooms.Live l, Life.S st, String did, boolean asked) {
-		if (neat(l.r.key) || l.visiting != null || !l.h.moved || !asked && !Life.chance(0.5) || in(l).size() >= 4) return;
+		if (neat(l.r.key) || l.visiting != null || !asked && (!l.h.moved || !Life.chance(0.5)) || in(l).size() >= 4) return;
 		String item = switch (did) { case "snack" -> "minecraft:" + Away.FOOD.getOrDefault(l.r.key, "bread"); case "read", "prone" -> "minecraft:paper"; case "tea" -> "bm:tea_cup"; case "hobby" -> "minecraft:string"; default -> List.of("minecraft:paper", "minecraft:stick", "minecraft:feather", "minecraft:leather_boots").get(Rooms.rnd(4)); };
 		int n = item.equals("bm:tea_cup") ? 1 : 1 + Rooms.rnd(2);
 		for (int i = 0; i < n; i++) {
@@ -87,9 +87,18 @@ final class Tidy {
 		Life.particles(l.host, "minecraft:happy_villager", 3);
 		String by = BY.remove(l);
 		if (by == null || by.equals(l.r.key)) { if (!in(l).isEmpty()) l.nextAct = Life.now + 30; return; }
-		Duo.later(50, () -> {
-			if (l.host == null || Life.STATES.get(l.host) != st) return;
-			for (Rooms.Live o : Rooms.LIVE.values()) if (o != l && o.host != null && o.r.key.equals(by) && o.r.owner.equals(l.r.owner) && o.host.distanceTo(l.host) < 12 && l.scan.cells.contains(o.host.blockPosition())) { word(lv, l, o); return; }
+		find(lv, l, st, by, 9);
+	}
+	/** (they may be at something, or somebody may be talking: it bides its time) */
+	private static void find(ServerLevel lv, Rooms.Live l, Life.S st, String by, int tries) {
+		Duo.later(tries == 9 ? 30 : 60, () -> {
+			if (l.host == null || Life.STATES.get(l.host) != st || l.scan == null) return;
+			for (Rooms.Live o : Rooms.LIVE.values()) if (o != l && o.host != null && o.r.key.equals(by) && o.r.owner.equals(l.r.owner) && o.host.distanceTo(l.host) < 14 && l.scan.cells.contains(o.host.blockPosition())) {
+				ServerPlayer p = lv.getServer().getPlayerList().getPlayer(UUID.fromString(l.r.owner));
+				if ((p == null || Chatter.quiet(p)) && word(lv, l, o)) return;
+				if (tries > 0) find(lv, l, st, by, tries - 1);
+				return;
+			}
 		});
 	}
 	static boolean word(ServerLevel lv, Rooms.Live l, Rooms.Live o) {
