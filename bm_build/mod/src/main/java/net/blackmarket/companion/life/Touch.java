@@ -79,8 +79,9 @@ final class Touch {
 			!level.isClientSide() && hand == InteractionHand.MAIN_HAND && player instanceof ServerPlayer p && player.getVehicle() instanceof TamableAnimal f && f.getOwner() == p
 				&& "pwheel".equals(ChaosGem.bmId(p.getMainHandItem())) && rider(p, f) ? InteractionResult.SUCCESS : InteractionResult.PASS);
 		UseEntityCallback.EVENT.register((player, level, hand, target, hit) -> {
-			if (level.isClientSide() || hand != InteractionHand.MAIN_HAND || !player.isShiftKeyDown() || !(player instanceof ServerPlayer p) || !Roster.ready()) return InteractionResult.PASS;
+			if (level.isClientSide() || hand != InteractionHand.MAIN_HAND || !(player instanceof ServerPlayer p) || !Roster.ready()) return InteractionResult.PASS;
 			Entity e = target instanceof Interaction i ? owner(i, p) : target;
+			if (!p.isShiftKeyDown() && !(e instanceof TamableAnimal t && Crew.info(t) instanceof Crew.Info who && FEMALE_FOLLOWERS.contains(who.key()) && ChaosGem.bmId(p.getMainHandItem()) == null && isFlower(p.getMainHandItem(), BuiltInRegistries.ITEM.getKey(p.getMainHandItem().getItem()).toString()))) return InteractionResult.PASS;      // (flowers are only ever for giving: no need to sneak)
 			if (!(e instanceof TamableAnimal f) || f.getOwner() != p && !Rooms.yours(p, f)) return InteractionResult.PASS;      // (at home it's its stand's, and yours all the same)
 			// ChaosGem handles its own Sneak+Right-Click (wardrobe/mineral feed/pet)
 			if (f.entityTags().contains(ChaosGem.HOST_TAG)) return InteractionResult.PASS;
@@ -185,7 +186,8 @@ final class Touch {
 	}
 
 	static void gift(Life.S st, ServerPlayer p, ItemStack held, String what) {
-		if (Life.now - st.lastGesture < 10) return;
+		if (Life.now - GAVE.getOrDefault(st.f.getUUID(), -100) < 10) return;                      // (one click's one gift. It used to be turned down, without a word, for any small move it had just made)
+		GAVE.put(st.f.getUUID(), Life.now);
 		if (st.scene != null) Life.end(st);
 		long day = p.level().getDefaultClockTime() / 24000L;
 		Bonds.Memo m = Bonds.of(p.getUUID(), st.r.key);
@@ -198,7 +200,7 @@ final class Touch {
 			Life.face(st.f, st.r, "angry", 60);
 			return;
 		}
-		if (m.lastGiftDay == day) {
+		if (m.lastGiftDay == day && p.level().getGameTime() - m.lastGiftAt < 24000) {
 			Life.face(st.f, st.r, "happy", 40);
 			if (!still(st)) Life.gesture(st.f, "nod", 20, p.getId());
 			Life.sayText(st, alreadyGiftedLine(st.r, name), Chatter.Kind.ANSWER);
@@ -212,7 +214,7 @@ final class Touch {
 			default -> { if (!still(st)) Life.gesture(st.f, "tilt", 20, p.getId()); Life.face(st.f, st.r, "happy", 30); }
 		}
 		if (!p.getAbilities().instabuild) held.shrink(1);
-		m.lastGiftDay = day; Town.present(p, st);
+		m.lastGiftDay = day; m.lastGiftAt = p.level().getGameTime(); Town.present(p, st);
 		int score = what.equals("love") ? 3 : what.equals("like") ? 1 : 0;
 		int xp = what.equals("love") ? 10 : what.equals("like") ? 6 : 3;
 		if (score > 0) m.gifts.merge(id, score, Integer::sum);
@@ -349,13 +351,14 @@ final class Touch {
 
 	/** 3.5q: Themed daily gift for Roster followers (flowers/gems, mob drops, warrior repair) — 1x/day via lastGiftDay */
 	private static void themedGift(Life.S st, ServerPlayer p, ItemStack held, String id, String theme) {
-		if (Life.now - st.lastGesture < 10) return;
+		if (Life.now - GAVE.getOrDefault(st.f.getUUID(), -100) < 10) return;                      // (one click's one gift. It used to be turned down, without a word, for any small move it had just made)
+		GAVE.put(st.f.getUUID(), Life.now);
 		if (st.scene != null) Life.end(st);
 		long day = p.level().getDefaultClockTime() / 24000L;
 		Bonds.Memo m = Bonds.of(p.getUUID(), st.r.key);
 		String itemName = held.getHoverName().getString();
 		st.lookId = p.getId(); st.lookUntil = Life.now + 60;
-		if (m.lastGiftDay == day) {
+		if (m.lastGiftDay == day && p.level().getGameTime() - m.lastGiftAt < 24000) {
 			Life.face(st.f, st.r, "happy", 40);
 			if (!still(st)) Life.gesture(st.f, "nod", 20, p.getId());
 			Life.sayText(st, alreadyGiftedLine(st.r, itemName), Chatter.Kind.ANSWER);
@@ -363,7 +366,7 @@ final class Touch {
 			return;
 		}
 		if (!p.getAbilities().instabuild) held.shrink(1);
-		m.lastGiftDay = day; Town.present(p, st);
+		m.lastGiftDay = day; m.lastGiftAt = p.level().getGameTime(); Town.present(p, st);
 
 		boolean special = switch (theme) {
 			case "gem" -> true;
@@ -400,6 +403,7 @@ final class Touch {
 	}
 
 	/** 3.5q: Mineral feeding & themed daily gifts for non-roster followers (Mimic, Cairn, Knight, Stalker, Wilfrey, Dryad, 8-Bit Emma/Leo, etc.) */
+	private static final Map<UUID, Integer> GAVE = new java.util.HashMap<>();
 	private static final Map<UUID, Integer> PETTED = new java.util.HashMap<>();
 	private static void petRest(ServerPlayer p, TamableAnimal f, Crew.Info ci) {
 		if (Life.now - PETTED.getOrDefault(f.getUUID(), -100) < 10) return;
@@ -477,13 +481,13 @@ final class Touch {
 		// 2. Themed Daily Gifts for non-roster followers (female flowers/gems, undead mob drops, warrior repair) — 1x/day via lastGiftDay
 		String theme = matchTheme(key, held, id);
 		if (theme == null) return false;
-		if (m.lastGiftDay == day) {
+		if (m.lastGiftDay == day && p.level().getGameTime() - m.lastGiftAt < 24000) {
 			Speech.say(f, ci.key(), ci.name(), ci.color(), nonRosterAlreadyGifted(key), p, Chatter.Kind.ANSWER);
 			Speech.note(p, f, Component.literal("one gift a day").withStyle(s -> s.withColor(0xAAAAAA)));
 			return true;
 		}
 		if (!p.getAbilities().instabuild) held.shrink(1);
-		m.lastGiftDay = day;
+		m.lastGiftDay = day; m.lastGiftAt = p.level().getGameTime();
 		boolean special = "gem".equals(theme) || RARE_MOB_DROPS.contains(id) || ("pxleo".equals(key) && LEO_FAV_REPAIR.contains(id));
 		int xp = Temper.gift(key, theme, special ? 10 : 7);
 		m.gifts.merge(id, special ? 3 : 1, Integer::sum);

@@ -140,7 +140,7 @@ final class Props {
 		t.putFloat("x", -(s[0] + s[3]) / 2); t.putFloat("y", s[1] + (s[4] - s[1]) * 0.22f); t.putFloat("z", -s[2] - 0.035f); t.putFloat("s", size); t.putFloat("r", 45);
 		net.minecraft.world.item.component.CustomData.set(DataComponents.CUSTOM_DATA, it, t);
 		Prop p = new Prop(); p.from = head.position(); p.landed = true; p.bone = head; p.t0 = Life.now; p.dur = Math.max(10, ticks); p.item = it;
-		p.e = spawn((ServerLevel) st.f.level(), p.from, "item_display:\"none\",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0f,0f,0f]}");
+		p.e = spawn((ServerLevel) st.f.level(), p.from, WORN);
 		if (p.e == null) return null;
 		p.e.getSlot(0).set(it.copy()); ALL.add(p); net.blackmarket.companion.body.Bodies.soon();
 		return p;
@@ -202,6 +202,13 @@ final class Props {
 	}
 
 	/** 3.7l: what's held outside a scene (a cup, a book, the food they tempt you with) was put there and never moved again, nor taken away when its time was up */
+	/** (3.8d, body/Glue, before a tick's movement is sent) whatever's worn on a bone (glasses, a hat, a snack in its mouth) is where that is and turned as it is, as a crown is. The owner: "The glasses being super jittery": they were sent a tick
+	 *  behind, facing south, and each time that came in they were drawn so till the client had put them back */
+	public static void worn(net.minecraft.server.level.ServerLevel level) {
+		for (Prop p : ALL) if (p.bone != null && !p.done && p.e != null && !p.e.isRemoved() && !p.bone.isRemoved() && p.e.level() == level)
+			if (p.e.getX() != p.bone.getX() || p.e.getY() != p.bone.getY() || p.e.getZ() != p.bone.getZ() || p.e.getYRot() != p.bone.getYRot() || p.e.getXRot() != p.bone.getXRot()) p.e.snapTo(p.bone.position(), p.bone.getYRot(), p.bone.getXRot());
+	}
+	static final String WORN = "teleport_duration:2,item_display:\"none\",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0f,0f,0f]}";
 	static void loose() { for (Prop p : List.copyOf(ALL)) if ((p.holder != null || p.bone != null) && !p.scene && !p.done) tick(p); }
 
 	/** each tick: the flight and landing, or the sketch's path */
@@ -209,7 +216,7 @@ final class Props {
 		if (p.done) return;
 		if (p.e == null || p.e.isRemoved()) { p.done = true; return; }
 		int el = Life.now - p.t0;
-		if (p.bone != null) { if (el >= p.dur || p.bone.isRemoved()) p.discard(); else p.e.setPos(p.bone.position()); return; }
+		if (p.bone != null) { if (el >= p.dur || p.bone.isRemoved()) p.discard(); return; }
 		if (p.holder != null) {
 			if (el >= p.dur || !p.holder.isAlive()) { Life.at(p.e, "particle minecraft:poof ~ ~ ~ 0.1 0.1 0.1 0.01 4"); p.discard(); return; }
 			float yaw = p.holder instanceof net.minecraft.world.entity.LivingEntity le ? le.yBodyRot : p.holder.getYRot();

@@ -222,10 +222,33 @@ public final class RoomLife {
 		return go(l, st, book ? "prone" : "lounge", null, s.at(), 200);
 	}
 
+	/** (3.8d) a shelf with something on it to read, that it can stand at. The owner: "haven't seen Emma interact with chiseled bookshelves ever". A chiseled one first: you can see its books */
+	private static BlockPos books(ServerLevel lv, Live l) {
+		List<BlockPos> best = new ArrayList<>(), rest = new ArrayList<>();
+		for (BlockPos c : l.scan.stands) for (Direction d : Direction.Plane.HORIZONTAL) for (int up = 0; up < 2; up++) {
+			BlockPos b = c.relative(d).above(up); var s = lv.getBlockState(b);
+			if (s.is(Blocks.BOOKSHELF)) rest.add(b);
+			else if (s.getBlock() instanceof net.minecraft.world.level.block.ChiseledBookShelfBlock && s.getValue(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING) == d.getOpposite() && net.minecraft.world.level.block.ChiseledBookShelfBlock.SLOT_OCCUPIED_PROPERTIES.stream().anyMatch(s::getValue)) best.add(b);
+		}
+		List<BlockPos> from = best.isEmpty() ? rest : best; return from.isEmpty() ? null : from.get(rnd(from.size())).immutable();
+	}
+	/** a book down off it (a picture of one: nothing's taken out of yours), read there, and back it goes */
+	private static int browse(ServerLevel lv, Live l, Life.S st, ServerPlayer near, boolean close) {
+		TamableAnimal f = l.host; BlockPos at = l.at; float yaw = Care.toward(f.position(), Vec3.atCenterOf(at));
+		Life.hold(st, yaw, 480); Life.gesture(f, "point", 26, -1);
+		String snd = "playsound minecraft:block.chiseled_bookshelf.%s neutral @a[distance=..12] ~ ~ ~ 0.9 1";
+		Duo.later(20, () -> {
+			if (l.host != f || f.isRemoved() || !l.task.equals("ac:read")) return;
+			Life.at(f, String.format(snd, "pickup")); Care.holds(st, "book", l.r.key.equals("celi") || l.r.key.equals("emma") ? "minecraft:enchanted_book" : "minecraft:book", yaw, 420); say(l, near, close, "ac.read", 0.55);
+		});
+		Duo.later(446, () -> { if (l.host == f && !f.isRemoved() && l.task.equals("ac:read")) { Life.gesture(f, "point", 26, -1); Life.at(f, String.format(snd, "insert")); } });
+		return 474;
+	}
 	private static boolean start(ServerLevel lv, Live l, Life.S st, String a) {
 		l.perch = null; l.cushion = null;
 		if (a.equals("loaf") && Life.chance(0.55) && Habits.may(l, "ac:lounge") && lounge(lv, l, st, false)) return true;
 		if (a.equals("read") && Life.chance(0.45) && Habits.may(l, "ac:prone") && Lounge.reads(st) && lounge(lv, l, st, true)) return true;
+		if (a.equals("read") && biped(st) && Life.chance(0.65) && books(lv, l) instanceof BlockPos b) return go(l, st, a, b, nearest(l, b, 1.3), 200);
 		if (Set.of("read", "tea", "snack", "loaf").contains(a) && Life.chance(0.75)) {
 			TamableAnimal f = l.host;
 			if (!Set.of("float", "fish", "serpent", "table").contains(st.r.kind)) {
@@ -368,6 +391,7 @@ public final class RoomLife {
 		if (a.equals("tidy")) return Tidy.begin(l, st, near, close);
 		if (a.equals("deck")) return Holidays.deck(lv, l, st, near, close);
 		if (a.equals("expect")) { if (l.at == null || f.position().distanceTo(Vec3.atCenterOf(l.at)) > 2.5) return 0; if (!Care.holds(st, "dish", "bm:coffee_mug", Care.facing(st), 44)) Life.gesture(f, "scribble", 40, -1); return 50; }
+		if (a.equals("read") && l.at != null) return browse(lv, l, st, near, close);
 		// (on its step with something in its hands: sat down our way, with a hold on it)
 		String in = switch (a) { case "tea" -> "cup bm:tea_cup 304"; case "snack" -> "bite minecraft:" + Away.FOOD.getOrDefault(l.r.key, "bread") + " 184"; case "read" -> "book minecraft:" + (l.r.key.equals("celi") || l.r.key.equals("emma") ? "enchanted_book" : "book") + " 424"; default -> null; };
 		if (in != null && l.cushion == null && l.perch != null && biped(st) && Care.can(st) && f.position().distanceTo(l.perch.at) <= 2.6 && !taken(l, l.perch)) {

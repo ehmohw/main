@@ -473,13 +473,13 @@ final class Holidays {
 		CustomData.set(DataComponents.CUSTOM_DATA, it, t);
 		Props.Prop p = new Props.Prop(); p.from = head.position(); p.landed = true;
 		// (nothing to be seen of it, till the client knows whose head it's on)
-		p.e = Props.spawn(lv, head.position(), "item_display:\"none\",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0f,0f,0f]}");
+		p.e = Props.spawn(lv, head.position(), Props.WORN);
 		if (p.e == null) return;
 		p.e.getSlot(0).set(it); Props.ALL.add(p);
-		d.hat = p; d.bone = head; net.blackmarket.companion.body.Bodies.soon();
+		p.bone = head; p.dur = Integer.MAX_VALUE; d.hat = p; d.bone = head; net.blackmarket.companion.body.Bodies.soon();
 	}
 	/** (every tick) */
-	static void run() { moving(); for (Deck d : DECKS.values()) if (d.hat != null && d.hat.e != null && d.bone != null && !d.bone.isRemoved()) d.hat.e.setPos(d.bone.position()); }
+	static void run() { moving(); }
 
 	// ================================================================ the day itself
 	private static boolean once(Town.House h, String what, long n) { if (h.did.getOrDefault(what, -1L) == n) return false; h.did.put(what, n); Town.touch(); return true; }

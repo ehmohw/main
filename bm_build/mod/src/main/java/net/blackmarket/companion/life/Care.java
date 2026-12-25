@@ -248,7 +248,7 @@ final class Care {
 				case "dish" -> lay(st, o.left, new Vector3f(p.hand[1]).add(-0.05f, 0.05f, 0.05f), new Quaternionf().rotateX(0.9f), 0.26f, o.yaw);
 				case "craft" -> lay(st, o.left, new Vector3f(p.hand[1]).add(-0.04f, 0.06f, 0.05f), new Quaternionf().rotateY(0.25f * (float) Math.sin(t * 0.05)).rotateX(0.35f), 0.26f, o.yaw);
 				case "swing" -> lay(st, o.right, new Vector3f(p.hand[0]).add(0.08f, 0.06f, 0.16f), new Quaternionf().rotateX(p.hold == 1 ? 1.1f : 0.1f), 0.62f, o.yaw);
-				case "sweep" -> { Vector3f top = new Vector3f(p.hand[1]), way = new Vector3f(top).sub(p.hand[0]).normalize(); lay(st, o.right, new Vector3f(top).add(new Vector3f(way).mul(-0.36f)).add(0, 0.02f, 0.03f), new Quaternionf().rotationTo(new Vector3f(0, 1, 0), way), 0.92f, o.yaw); }
+				case "sweep" -> { Vector3f[] b = SitPose.broom(o.r, st.f.level().getGameTime() % 100000L + Math.abs(st.r.key.hashCode() % 997)); float z = SitPose.broomSize(o.r); lay(st, o.right, new Vector3f(b[0]).add(new Vector3f(b[1]).mul(10.7f / 16 * z)), new Quaternionf().rotationTo(new Vector3f(0, 1, 0), b[1]), z, o.yaw); }
 				case "glass" -> { Vector3f h = p.hand[0]; boolean up = h.y > (o.r.shY() * o.r.k()) - 0.2f; put(st, o, o.right, new Vector3f(h).add(0, 0.06f, 0.02f), up ? new Vector3f(0, 0.62f, 0.78f).normalize() : new Vector3f(0.5f, 0.3f, 0.8f).normalize(), 0.42f, true); }
 				case "jam" -> lay(st, o.left, new Vector3f(p.hand[1]).add(-0.07f, 0.05f, 0.06f), new Quaternionf().rotateX(0.2f).rotateZ(0.12f * (float) Math.sin(t * Math.PI / 20)), 0.42f, o.yaw);
 				case "paint" -> {
