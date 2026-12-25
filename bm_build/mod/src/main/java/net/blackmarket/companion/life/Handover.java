@@ -74,6 +74,7 @@ public final class Handover {
 			// (its crown and its robe: on this one from the start, and off with the other's as that one goes)
 			List<Entity> robes = net.blackmarket.companion.body.Regalia.of(c.host); net.blackmarket.companion.body.Regalia.hold(robes);
 			for (Entity d : net.blackmarket.companion.body.Regalia.now(f)) Arrivals.show(d, at);
+			Eyewear.now(f, p.getUUID().toString());
 			LATER.add(new Gone(at, () -> { for (Entity d : robes) if (!d.isRemoved()) d.discard(); COMING.remove(c); Rooms.gone(c.l, c.host); }));
 			return true;
 		}
@@ -125,6 +126,7 @@ public final class Handover {
 	/** (Rooms.in) one that's just come out at home */
 	static void dressed(ServerLevel level, Rooms.Live l) {
 		net.blackmarket.companion.body.Regalia.now(l.host);
+		Eyewear.now(l.host, l.r.owner);
 		feet(level, l.host, l.r.owner, l.r.key);   // [feet]
 	}
 	/** f and every part of it, to there, turned that way */

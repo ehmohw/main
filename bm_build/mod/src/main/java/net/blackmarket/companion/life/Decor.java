@@ -45,7 +45,7 @@ public final class Decor {
 		piece("wall_xmas", "bm:home_stockings", "Stockings", 0.95, 0.5, 0.7, On.WALL); piece("wall_halloween", "bm:home_boo", "\"BOO\" Sign", 0.95, 0.5, 0.6, On.WALL); piece("wall_easter", "bm:home_hop", "Paper Bunny", 0.85, 0.5, 0.8, On.WALL);
 		piece("birthday", "bm:home_balloons", "Birthday Balloons", 1.4, 0.9, 1.4, On.FLOOR); piece("lights_birthday", "bm:home_lights_birthday_1", "Birthday Lights", 1, 0.28, 0.3, On.WALL); piece("door_birthday", "bm:home_wreath_b", "Balloon Wreath", 0.8, 0.5, 0.55, On.DOOR);
 		piece("hang_birthday", "bm:home_streamers", "Streamers", 0.95, 0.7, 0.8, On.CEILING); piece("wall_birthday", "bm:home_bunting", "Bunting", 0.95, 0.5, 0.5, On.WALL); piece("floor_birthday", "bm:home_gifts", "Pile of Presents", 0.95, 0.8, 0.8, On.FLOOR);
-		piece("hypnotron", "bm:hypnotron", "Hypno-Tron Screen", 1, 0.9, 0.9, On.WALL);      // (from /bmcompanion hypnotron, and nowhere else. It does nothing, yet)
+		piece("hypnotron", "bm:hypnotron", "Hypno-Tron Screen", 1, 0.9, 0.9, On.WALL);      // (from /bmcompanion hypnotron, and nowhere else. What it does: Hypno)
 		piece("floor_xmas", "bm:home_canes", "Candy Canes", 0.95, 0.6, 0.9, On.FLOOR); piece("floor_halloween", "bm:home_grave", "Gravestone", 0.95, 0.8, 0.8, On.FLOOR); piece("floor_easter", "bm:home_bunny", "Chocolate Bunny", 0.75, 0.6, 0.75, On.FLOOR);
 	}
 
@@ -113,7 +113,7 @@ public final class Decor {
 		Piece x = ALL.get(kind); ItemStack it = Props.stack("bm:home_tree");
 		it.set(DataComponents.ITEM_MODEL, net.minecraft.resources.Identifier.parse(x.look)); it.setCount(n);
 		it.set(DataComponents.ITEM_NAME, Component.literal(x.name));
-		it.set(DataComponents.LORE, new ItemLore(List.of(Component.literal((switch (x.on) { case DOOR -> "Right-click a door (or a wall) to hang it."; case WALL -> "Right-click a wall to hang it."; case CEILING -> "Right-click a ceiling to hang it."; default -> "Right-click the ground to set it down."; }) + " Punch it to take it back.").withStyle(s -> s.withColor(0xAAAAAA).withItalic(false)))));
+		it.set(DataComponents.LORE, new ItemLore(List.of(Component.literal((switch (x.on) { case DOOR -> "Right-click a door (or a wall) to hang it."; case WALL -> "Right-click a wall to hang it."; case CEILING -> "Right-click a ceiling to hang it."; default -> "Right-click the ground to set it down."; }) + (kind.equals("hypnotron") ? " Right-click it to switch it off, or on." : "") + " Punch it to take it back.").withStyle(s -> s.withColor(0xAAAAAA).withItalic(false)))));
 		CompoundTag t = new CompoundTag(); t.putString("bmdecor", kind); CustomData.set(DataComponents.CUSTOM_DATA, it, t);
 		return it;
 	}
@@ -130,7 +130,7 @@ public final class Decor {
 	}
 	static void init() {
 		Week.init();
-		net.blackmarket.companion.body.Present.watch(DOOR);
+		net.blackmarket.companion.body.Present.watch(DOOR); net.blackmarket.companion.body.Present.watch(PUT);
 		net.fabricmc.fabric.api.event.player.UseEntityCallback.EVENT.register((player, level, hand, e, hit) -> {
 			if (level.isClientSide() || !(player instanceof ServerPlayer p) || p.isSpectator() || !(e instanceof Interaction) || !e.entityTags().contains(PUT) || !(level instanceof ServerLevel lv)) return InteractionResult.PASS;
 			return hand != InteractionHand.MAIN_HAND || through(p, lv, e) ? InteractionResult.SUCCESS : InteractionResult.PASS;
@@ -156,6 +156,7 @@ public final class Decor {
 	}
 
 	private static final String DOOR = "bm.hputd";
+	static final String MINE = PUT;
 	/** null: it's there. Else why it isn't */
 	private static String put(ServerLevel lv, ServerPlayer p, String kind, ItemStack it, BlockPos on, Direction side) {
 		Piece x = ALL.get(kind); Spot s; CompoundTag door = null; float yaw = p.getYRot() + 180;
@@ -202,6 +203,7 @@ public final class Decor {
 	}
 	/** (a click on yours: if it's on a door, that's the door) */
 	private static boolean through(ServerPlayer p, ServerLevel lv, Entity hit) {
+		if (Hypno.toggle(p, lv, hit)) return true;
 		for (Display.ItemDisplay d : lv.getEntitiesOfClass(Display.ItemDisplay.class, hit.getBoundingBox().inflate(1.5), d -> d.entityTags().contains(DOOR) && d.entityTags().contains("bm.hput_" + hit.getStringUUID()))) { open(p, lv, BlockPos.of(d.getSlot(0).get().get(DataComponents.CUSTOM_DATA).copyTag().getLongOr("door", 0))); return true; }
 		return false;
 	}

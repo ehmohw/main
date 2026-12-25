@@ -159,6 +159,7 @@ public final class Laundry {
 		List<net.minecraft.server.dialog.ActionButton> a = new ArrayList<>();
 		if (home) a.add(off ? b("Shoes back on, please", 0x9AD0FF, name + " puts them on again.", CODE + 2) : b("Shoes off, please", 0x9AD0FF, "Off, and onto the rack.", CODE + 1));
 		if (home) a.add(b("Socks off, please", 0x9AD0FF, off && on == null ? "There aren't any on just now." : off ? "Off with the " + on.name() + "." : "And the shoes first.", CODE + 3));
+		if (home && Eyewear.fits(l.host)) { Eyewear.at(p, l); a.add(b("Glasses", 0x9AD0FF, "The other drawer.", Eyewear.CODE + 1)); }
 		List<Footwear.Sock> all = Footwear.drawer(); for (int i = 0; i < all.size() && i < 36; i++) { Footwear.Sock s = all.get(i); a.add(b(Character.toUpperCase(s.name().charAt(0)) + s.name().substring(1), lighter(s.a()), "Take a pair out. Sneak + right-click " + name + " with them to have them put on.", CODE + 4 + i)); }
 		open(p, name + "'s Sock Drawer", l.info().color(), !home ? name + " isn't in, but the drawer is." : off ? on == null ? name + " is barefoot." : name + " has the " + on.name() + " on." : name + " has shoes on.", a, 2);
 	}

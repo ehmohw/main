@@ -431,6 +431,9 @@ host by `Bodies.kin` (a shared tag stem, NPC with NPC), so a new display that is
   - `athome deck` puts the decorations up now. In a check, `setblock` needs its chunk loaded: go there first and wait.
 - [feet] `Laundry` (3.7z) - a composter in the room is the laundry basket (`RoomShoes.data.basket`; pictures in it; an empty hand takes the top pair out), and there's a wash day at the cauldron; a loom is the sock drawer (sneak: a loom as ever), with "shoes off, please" on the same page and on the frame's (codes 99851-99899). Sneak + right-click with socks: put on. What you ask for goes before anything (`Day.asked`).
   A guest who stays the night takes its shoes off by its bed (`RoomShoes.nightOff`).
+- 3.8a (`screen.txt`: `gl.*`, `hy.*`; `python3 homelife_check.py screen`): `Eyewear` - glasses and sunglasses, worn at home and out (codes 99900-99929; kept in `bmcompanion_eyewear.json`). `eyewear_art.py` draws them and writes `eyes.json`: where every head's eyes are, so a pair fits any size. A new follower's head needs a line in it (it's read off `trance_art`).
+  - `Hypno` - the Hypno-Tron: they come and stare; Emma, Ava, Celi and Queen Pearl may go under for 3-6 minutes, together; petted, switched off, or shaken by somebody. Sunglasses keep it out. `deep_trance_art.py` - those four's own faces for it (run after `trance_art`).
+  - `Care.holds(..., true)`: sat on a step with a cup, a bite or a book in its hands (`SitPose.seated`), never the pack's seat with a thing hung in the air.
 - `HeistSize` (3.5w, `body/`) - every size toggle held at companion size in the vault; a new size toggle goes in its `SIZES`.
 - `ChaosBoss` - the Gem of Chaos's fight: every blow is shown before it lands. `#cxfight bm.bm` 1 keeps Stalkers away.
 - **Buttons are the mod's (the owner's rule).** A press goes as the mod's packet to `Ui.press`, which runs the compiled router at once: no

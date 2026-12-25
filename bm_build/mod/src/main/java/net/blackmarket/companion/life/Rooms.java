@@ -631,7 +631,7 @@ public final class Rooms {
 		Life.S st = Life.state(f);
 		if (st != null) {
 			st.owner = own != null ? own : near;
-			st.flags = (f.isInSittingPose() ? 1 : 0) | (f.isPassenger() ? 2 : 0) | (st.lying != 0 ? 4 | (st.lying == 1 ? 128 : 256) | (Life.now < st.already ? 512 : 0) : 0) | (l.sat && l.perch != null ? 1024 : 0) | (f.isNoAi() ? 32 : 0) | (Life.steady(st) || Care.on(st) ? 4 : 0);
+			st.flags = (f.isInSittingPose() ? 1 : 0) | (f.isPassenger() ? 2 : 0) | (st.lying != 0 ? 4 | (st.lying == 1 ? 128 : 256) | (Life.now < st.already ? 512 : 0) : 0) | ((l.sat || st != null && st.sat.startsWith("sits/sat")) && l.perch != null ? 1024 : 0) | (f.isNoAi() ? 32 : 0) | (Life.steady(st) || Care.on(st) ? 4 : 0);
 			if (st.lookUntil < Life.now) st.lookId = -1;
 		}
 		// (on its way home: Trips)
@@ -1708,6 +1708,7 @@ public final class Rooms {
 		if (home) a.add(Hearts.btn(Component.literal("Decorations").withColor(0xFFE08A), "Christmas, Halloween, Easter, or whatever the calendar says; and what's up and what isn't.", CODE + 10, 200));
 		if (r.key.equals("ava") && Footwear.casual(r.owner, l.host)) a.add(Hearts.btn(Component.literal("Day clothes: " + (Footwear.out(r.owner) ? "out with you, too" : "only at home")).withColor(0xF4E6CC), "The dress and cardigan Ava changes into at home. She can keep them on when she comes along, or be in her gown.", CODE + 21, 200));   // [feet]
 		if (l.h != null && Barefoot.wearer(r.key)) a.add(Hearts.btn(Component.literal("Shoes and socks").withColor(0xFF9AC8), "Ask " + i.name() + " to take them off, or pick a pair out of the drawer.", 99899, 200));   // [feet]
+		if (home && Eyewear.fits(l.host)) a.add(Hearts.btn(Component.literal("Glasses").withColor(0x9AD0FF), "Glasses and sunglasses, for " + i.name() + " to wear at home and out with you.", Eyewear.CODE, 200));
 		if (Week.lost(p)) a.add(Hearts.btn(Component.literal("Ask for another planner").withColor(0xFFD890), "The Weekly Planner: you haven't got it on you, or on your Rat Pack.", CODE + 22, 200));
 		a.add(Hearts.btn(Component.literal("Change their look").withColor(0xFF9AC8), i.name() + "'s wardrobe. What you choose is worn at home too.", CODE + 3, 200));
 		p.openDialog(Holder.direct(new net.minecraft.server.dialog.MultiActionDialog(common, a, Optional.of(new ActionButton(new CommonButtonData(Component.literal("Close"), 150), Optional.empty())), 1)));

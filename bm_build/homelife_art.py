@@ -215,6 +215,13 @@ def apply(root):
     lightsheet().save(A + 'textures/block/homelights.png'); json.dump({'animation': {'interpolate': True, 'frametime': 24}}, open(A + 'textures/block/homelights.png.mcmeta', 'w'))
     spiral().save(A + 'textures/block/hypnotron.png'); json.dump({'animation': {'frametime': 2, 'interpolate': True}}, open(A + 'textures/block/hypnotron.png.mcmeta', 'w'))
     json.dump({'textures': {'c': 'bm:block/homelife', 's': 'bm:block/hypnotron', 'particle': 'bm:block/homelife'}, 'elements': hypnotron()}, open(A + 'models/item/hypnotron.json', 'w'), separators=(',', ':')); json.dump({'model': {'type': 'minecraft:model', 'model': 'bm:item/hypnotron'}}, open(A + 'items/hypnotron.json', 'w'))
+    off = hypnotron(); off[-1] = {'from': [1.6, 1.6, 6.95], 'to': [14.4, 13.4, 7.05], 'faces': {'north': {'uv': [0, 0, 16, 16], 'texture': '#s'}}}                    # (switched off: a dark screen, a bit of light across it, and a dot gone out in the middle)
+    im = Image.new('RGBA', (32, 32))
+    for y in range(32):
+        for x in range(32): k = 1 if 9 < x + y < 14 or 16 < x + y < 18 else 0; im.putpixel((x, y), ((30, 26, 40) if not k else (52, 46, 68)) + (255,))
+    for x, y in ((15, 15), (16, 15), (15, 16), (16, 16)): im.putpixel((x, y), (96, 80, 130, 255))
+    im.save(A + 'textures/block/hypnotron_off.png')
+    json.dump({'textures': {'c': 'bm:block/homelife', 's': 'bm:block/hypnotron_off', 'particle': 'bm:block/homelife'}, 'elements': off}, open(A + 'models/item/hypnotron_off.json', 'w'), separators=(',', ':')); json.dump({'model': {'type': 'minecraft:model', 'model': 'bm:item/hypnotron_off'}}, open(A + 'items/hypnotron_off.json', 'w'))
     for s in LIGHTS:
         for long in (1, 3):
             n = f'home_lights_{s}_{long}'

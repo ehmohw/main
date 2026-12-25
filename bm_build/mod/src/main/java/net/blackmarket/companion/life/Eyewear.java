@@ -1,0 +1,234 @@
+package net.blackmarket.companion.life;
+
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.google.gson.reflect.TypeToken;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import net.blackmarket.companion.body.Bodies;
+import net.blackmarket.companion.body.Crew;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Display;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.Interaction;
+import net.minecraft.world.entity.TamableAnimal;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.item.component.ItemLore;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.storage.LevelResource;
+
+/**
+ * 3.8a: GLASSES AND SUNGLASSES. The owner: "sunglasses, regular glasses ... these carry over to when they're active followers ... make sure it scales for larger followers". A pair's picked off the page (the "Glasses" button on a room frame's page, or
+ * in the drawer: a loom), and handed to them: right-click, and it's on, at home and out with you, till it's swapped for another or taken off. Anybody can wear any of them.
+ * It's worn as a costume is (Holidays.dress; ClientBodies.fitted): a display on the head's own bone, at a place and a size read from data/bmcompanion/eyes.json (eyewear_art.py): where that very head's eyes are, and how far apart.
+ * Sunglasses keep the Hypno-Tron out of their eyes (Hypno). Who has what on is kept with the world: bmcompanion_eyewear.json.
+ */
+public final class Eyewear {
+	private Eyewear() {}
+
+	public static final int CODE = 99900, LAST = 99929;
+	private static final Map<String, String> ALL = new LinkedHashMap<>();
+	static {
+		ALL.put("round_gold", "Round Gold Glasses"); ALL.put("round_black", "Round Black Glasses"); ALL.put("slim_black", "Slim Black Glasses"); ALL.put("square_black", "Square Black Glasses"); ALL.put("square_red", "Square Red Glasses"); ALL.put("cat_purple", "Purple Cat-Eye Glasses"); ALL.put("half_silver", "Silver Half-Moon Glasses");
+		ALL.put("sun_black", "Black Sunglasses"); ALL.put("sun_aviator", "Gold Aviators"); ALL.put("sun_white", "White Sunglasses"); ALL.put("sun_heart", "Heart Sunglasses"); ALL.put("sun_pixel", "Pixel Shades");
+	}
+	private static final int[] COLORS = { 0xF0D080, 0xB8B8C8, 0xA8A8B8, 0xB8B8C8, 0xFF9A9A, 0xC8A0F0, 0xD8DCE8, 0x9090A8, 0xF0D080, 0xF4F4FF, 0xFF8AB0, 0x8A8AA0 };
+
+	private static Map<String, String> worn = new HashMap<>();                                       // (owner|follower -> the pair)
+	private static Map<String, float[]> eyes;
+	private static Path file; private static boolean dirty; private static MinecraftServer from;
+	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
+	private static final Map<UUID, String> PAGE = new HashMap<>();
+
+	private static final class On { Props.Prop p; Display bone; String kind, look; TamableAnimal f; }
+	private static final Map<TamableAnimal, On> ON = new HashMap<>();
+	private static final Map<TamableAnimal, Integer> RETRY = new HashMap<>();
+
+	private static void load() {
+		MinecraftServer s = Life.server;
+		if (s == null || from == s) return;
+		from = s; worn = new HashMap<>(); dirty = false; file = s.getWorldPath(LevelResource.ROOT).resolve("data").resolve("bmcompanion_eyewear.json");
+		try { if (Files.exists(file)) { Map<String, String> m = GSON.fromJson(Files.readString(file), new TypeToken<Map<String, String>>() {}.getType()); if (m != null) worn = m; } }
+		catch (Exception e) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: followers' glasses didn't load: {}", e.toString()); }
+	}
+	private static void save() {
+		if (!dirty || file == null) return;
+		try { Files.createDirectories(file.getParent()); Path t = file.resolveSibling(file.getFileName() + ".tmp"); Files.writeString(t, GSON.toJson(worn)); Files.move(t, file, java.nio.file.StandardCopyOption.REPLACE_EXISTING, java.nio.file.StandardCopyOption.ATOMIC_MOVE); dirty = false; }
+		catch (Exception e) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: followers' glasses didn't save: {}", e.toString()); }
+	}
+	static void stopping() { save(); for (On o : ON.values()) if (o.p != null) o.p.discard(); ON.clear(); RETRY.clear(); PAGE.clear(); from = null; }
+
+	// ---------------------------------------------------------------- whose eyes are where
+	private static float[] eyes(Display.ItemDisplay head) {
+		if (eyes == null) {
+			eyes = new HashMap<>();
+			try (var in = Eyewear.class.getResourceAsStream("/data/bmcompanion/eyes.json")) { Map<String, float[]> m = GSON.fromJson(new InputStreamReader(in, StandardCharsets.UTF_8), new TypeToken<Map<String, float[]>>() {}.getType()); eyes.putAll(m); }
+			catch (Exception e) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: no eyes to put glasses on: {}", e.toString()); }
+		}
+		Identifier m = head.getSlot(0).get().get(DataComponents.ITEM_MODEL);
+		if (m == null) return null;
+		for (String n = m.getPath(); !n.isEmpty(); n = n.substring(0, n.length() - 1)) { float[] e = eyes.get(n); if (e != null) return e; }
+		return null;
+	}
+	private static Display.ItemDisplay head(TamableAnimal f) {
+		Crew.Info i = Crew.info(f);
+		if (i != null) for (Display.ItemDisplay d : Trance.heads(f, i.key())) if (eyes(d) != null) return d;
+		return null;
+	}
+	/** has it a face for them? */
+	static boolean fits(TamableAnimal f) { return f != null && f.isAlive() && head(f) != null; }
+
+	private static String who(TamableAnimal f, String key) {
+		for (Rooms.Live l : Rooms.LIVE.values()) if (l.host == f) return l.r.owner + "|" + key;
+		var o = f.getOwnerReference(); return o == null ? null : o.getUUID() + "|" + key;
+	}
+	static String on(TamableAnimal f) { load(); Crew.Info i = Crew.info(f); String w = i == null ? null : who(f, i.key()); return w == null ? null : worn.get(w); }
+	/** (Hypno) */
+	static boolean shaded(TamableAnimal f) { String k = on(f); return k != null && k.startsWith("sun_"); }
+
+	/** (Handover) on this body from the start, as it was on the other */
+	static void now(TamableAnimal f, String owner) { load(); Crew.Info i = Crew.info(f); String k = i == null ? null : worn.get(owner + "|" + i.key()); if (k != null) put(f, k); }
+
+	private static void put(TamableAnimal f, String kind) {
+		Display.ItemDisplay head = head(f); Roster.F r = Roster.of(f);
+		if (head == null || r == null || !(f.level() instanceof ServerLevel lv)) { RETRY.put(f, Life.now + 20); return; }
+		String bone = null; for (String t : head.entityTags()) if (t.startsWith(r.pre) && (bone == null || t.length() < bone.length())) bone = t;
+		float[] e = eyes(head); if (bone == null || e == null) { RETRY.put(f, Life.now + 200); return; }
+		float s = e[3] / 6;
+		ItemStack it = Props.stack("bm:eyewear_" + kind);
+		CompoundTag t = new CompoundTag(); t.putString("a", bone); t.putBoolean("bmwear", true);
+		t.putFloat("x", -(e[0] - 8) / 16); t.putFloat("y", (e[1] - 8) / 16); t.putFloat("z", -(e[2] - 8) / 16 + (0.2f * s + 0.25f) / 16); t.putFloat("s", s); t.putFloat("rx", -e[4]);      // (a display's drawn half a turn round from its model)
+		CustomData.set(DataComponents.CUSTOM_DATA, it, t);
+		On o = new On(); o.f = f; o.kind = kind; o.bone = head; o.look = String.valueOf(head.getSlot(0).get().get(DataComponents.ITEM_MODEL));
+		o.p = new Props.Prop(); o.p.from = head.position(); o.p.landed = true;
+		o.p.e = Props.spawn(lv, head.position(), "item_display:\"none\",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0f,0f,0f]}");
+		if (o.p.e == null) { RETRY.put(f, Life.now + 20); return; }
+		o.p.e.getSlot(0).set(it); Props.ALL.add(o.p);
+		On was = ON.put(f, o); if (was != null && was.p != null) was.p.discard();
+		RETRY.remove(f); Bodies.soon();
+	}
+
+	/** (Life, every tick) */
+	static void tick() {
+		load();
+		if (Life.now % 1200 == 11) save();
+		for (var it = ON.entrySet().iterator(); it.hasNext(); ) {
+			On o = it.next().getValue();
+			boolean gone = o.p.e == null || o.p.e.isRemoved() || o.bone.isRemoved();
+			if (gone) { o.p.discard(); it.remove(); continue; }                                       // (its body's gone, or been changed: with it, and on again if there's a new one)
+			o.p.e.setPos(o.bone.position());
+		}
+		if (Life.now % 40 == 0) RETRY.keySet().removeIf(Entity::isRemoved);
+		if (worn.isEmpty() && ON.isEmpty()) return;
+		for (Life.S st : Life.STATES.values()) {
+			TamableAnimal f = st.f;
+			if (f.isRemoved() || !f.isAlive()) continue;
+			On o = ON.get(f); String want = on(f);
+			if (want != null) for (Rooms.Live l : Rooms.LIVE.values()) if (l.host == f && Week.masked(l)) want = null;      // (a mask on, for spa night)
+			if (want != null && !ALL.containsKey(want)) want = null;
+			if (o != null && want != null && o.kind.equals(want)) {
+				if (Life.now % 20 == 0 && o.bone instanceof Display.ItemDisplay h && !o.look.equals(String.valueOf(h.getSlot(0).get().get(DataComponents.ITEM_MODEL)))) put(f, want);      // (another form, another head)
+				continue;
+			}
+			if (o != null) { o.p.discard(); ON.remove(f); }
+			if (want != null && Life.now >= RETRY.getOrDefault(f, 0)) put(f, want);
+		}
+	}
+
+	// ---------------------------------------------------------------- in your hand, and in theirs
+	static ItemStack pair(String kind) {
+		ItemStack it = Props.stack("bm:eyewear_" + kind);
+		it.set(DataComponents.ITEM_NAME, Component.literal(ALL.get(kind)));
+		it.set(DataComponents.LORE, new ItemLore(List.of(Component.literal("Right-click a follower to have them put these on.").withColor(0xA0A0B0).withStyle(s -> s.withItalic(false)))));
+		CompoundTag t = new CompoundTag(); t.putString("bmglasses", kind); CustomData.set(DataComponents.CUSTOM_DATA, it, t);
+		return it;
+	}
+	private static String kind(ItemStack it) { CustomData c = it.isEmpty() ? null : it.get(DataComponents.CUSTOM_DATA); String k = c == null ? "" : c.copyTag().getStringOr("bmglasses", ""); return ALL.containsKey(k) ? k : null; }
+
+	/** (Life.init, before anything else a click might mean) */
+	static void clicks() {
+		net.fabricmc.fabric.api.event.player.UseEntityCallback.EVENT.register((player, level, hand, target, hit) -> {
+			if (hand != InteractionHand.MAIN_HAND || level.isClientSide() || !(player instanceof ServerPlayer p) || p.isSpectator() || !Roster.ready()) return InteractionResult.PASS;
+			String k = kind(p.getMainHandItem());
+			return k != null && handed(p, target, k) ? InteractionResult.SUCCESS : InteractionResult.PASS;
+		});
+		// (a loom by somebody with no socks to keep in it)
+		net.fabricmc.fabric.api.event.player.UseBlockCallback.EVENT.register((player, level, hand, hit) -> {
+			if (level.isClientSide() || !(player instanceof ServerPlayer p) || !(level instanceof ServerLevel lv) || p.isSpectator() || hand != InteractionHand.MAIN_HAND || p.isSecondaryUseActive() || !lv.getBlockState(hit.getBlockPos()).is(Blocks.LOOM)) return InteractionResult.PASS;
+			Rooms.Live mine = null;
+			for (Rooms.Live l : Rooms.LIVE.values()) if (l.scan != null && l.r.owner.equals(p.getUUID().toString()) && l.r.dim.equals(lv.dimension().identifier().toString()) && (l.scan.cells.contains(hit.getBlockPos()) || l.scan.cells.contains(hit.getBlockPos().relative(hit.getDirection())))) {
+				if (Barefoot.wearer(l.r.key) && !RoomShoes.disabled()) return InteractionResult.PASS;   // [feet]
+				if (mine == null && fits(l.host)) mine = l;
+			}
+			if (mine == null) return InteractionResult.PASS;
+			Life.at(p, "playsound minecraft:block.barrel.open neutral @a[distance=..10] ~ ~ ~ 0.6 1.3"); at(p, mine); page(p, mine); return InteractionResult.SUCCESS;
+		});
+	}
+
+	private static boolean handed(ServerPlayer p, Entity target, String kind) {
+		Life.S st = null; double bd = 2.5 * 2.5;
+		for (Life.S o : Life.STATES.values()) { if (o.f.level() != p.level() || o.f.isRemoved()) continue; double d = o.f == target || target.getVehicle() == o.f ? 0 : target instanceof Interaction ? target.distanceToSqr(o.f) : 1e9; if (d < bd) { bd = d; st = o; } }
+		if (st == null || st.f.getOwner() != p && !Rooms.yours(p, st.f)) return false;
+		if (!fits(st.f)) { p.sendOverlayMessage(Component.literal(st.r.name + " hasn't got the face for glasses.").withColor(0xC8B090)); return true; }
+		if (st.lying != 0) { p.sendOverlayMessage(Component.literal(st.r.name + " is asleep.").withColor(0xC8B090)); return true; }
+		String was = on(st.f);
+		p.getMainHandItem().shrink(1);
+		wear(st, kind);
+		if (was != null && !p.isCreative()) Decor.give(p, pair(was));
+		Words.say(p, st.f, Dangers.word(st.r.key, kind.startsWith("sun_") ? "gl.sun" : "gl.on"), Chatter.Kind.ANSWER, "", "");
+		return true;
+	}
+	/** (kind null: off) */
+	private static void wear(Life.S st, String kind) {
+		String w = who(st.f, st.r.key); if (w == null) return;
+		if (!Life.busy(st)) Life.gesture(st.f, "nod", 20, -1);                                       // (its head down to them, and up with them on)
+		Life.at(st.f, "playsound minecraft:item.armor.equip_leather neutral @a[distance=..10] ~ ~ ~ 0.5 1.7");
+		Life.face(st.f, st.r, "happy", 80); dirty = true;
+		Duo.later(9, () -> { if (kind == null) worn.remove(w); else worn.put(w, kind); dirty = true; });
+	}
+
+	// ---------------------------------------------------------------- the drawer
+	static void at(ServerPlayer p, Rooms.Live l) { PAGE.put(p.getUUID(), l.id); }
+	private static void page(ServerPlayer p, Rooms.Live l) {
+		String name = l.info().name(), k = l.host == null ? null : on(l.host);
+		List<net.minecraft.server.dialog.ActionButton> a = new ArrayList<>();
+		if (k != null) a.add(Hearts.btn(Component.literal("Off, please").withColor(0x9AD0FF), "You get them back.", CODE + 2, 200));
+		int n = 0; for (var e : ALL.entrySet()) { a.add(Hearts.btn(Component.literal(e.getValue()).withColor(COLORS[n]), "Take a pair out, and right-click " + name + " with them.", CODE + 3 + n, 200)); n++; }
+		var common = new net.minecraft.server.dialog.CommonDialogData(Component.literal(name + "'s Glasses").withColor(l.info().color()), java.util.Optional.empty(), true, false, net.minecraft.server.dialog.DialogAction.CLOSE,
+			List.of(new net.minecraft.server.dialog.body.PlainMessage(Component.literal(k == null ? name + " hasn't any on." : name + " has the " + ALL.get(k) + " on.").withColor(0xD8D8D8), 300)), List.of());
+		p.openDialog(net.minecraft.core.Holder.direct(new net.minecraft.server.dialog.MultiActionDialog(common, a, java.util.Optional.of(new net.minecraft.server.dialog.ActionButton(new net.minecraft.server.dialog.CommonButtonData(Component.literal("Close"), 150), java.util.Optional.empty())), 2)));
+	}
+	public static boolean action(ServerPlayer p, int c) {
+		if (c < CODE || c > LAST) return false;
+		if (c == CODE) { if (Rooms.page(p) instanceof String id && Rooms.LIVE.get(id) instanceof Rooms.Live l) at(p, l); else return true; }
+		if (!(PAGE.get(p.getUUID()) instanceof String id) || !(Rooms.LIVE.get(id) instanceof Rooms.Live l) || !l.r.owner.equals(p.getUUID().toString())) return true;
+		int n = c - CODE;
+		if (n <= 1) { page(p, l); return true; }
+		if (n == 2) {
+			String k = l.host == null ? null : on(l.host);
+			if (k == null || !(Life.STATES.get(l.host) instanceof Life.S st)) return true;
+			if (st.lying != 0) { p.sendOverlayMessage(Component.literal(l.info().name() + " is asleep.").withColor(0xC8B090)); return true; }
+			wear(st, null); if (ALL.containsKey(k)) Decor.give(p, pair(k)); return true;
+		}
+		List<String> all = List.copyOf(ALL.keySet()); if (n - 3 >= all.size()) return true;
+		ItemStack it = pair(all.get(n - 3)); p.sendOverlayMessage(it.getHoverName().copy().withColor(COLORS[n - 3])); Decor.give(p, it);
+		return true;
+	}
+}
