@@ -164,6 +164,7 @@ public final class RoomLife {
 				case "coffee", "potion" -> Brew.go(lv, l, st, a);
 				case "jitters" -> Brew.over(l, st);
 				case "ballet" -> { if (!l.r.key.equals("emma") && !l.r.key.equals("ava")) yield false; Reactions.ballet = true; Duo.later(300, () -> Reactions.ballet = false); yield start(lv, l, st, "dance"); }
+				case "bedroll" -> Bedroll.preview(lv, l, st);
 				case "sneeze", "cough", "snore" -> { if (a.equals("snore") && st.lying == 0) yield false; Unwell.now(st, a); yield true; }
 				case "bell", "clock", "cake", "pot", "water", "ghast", "note", "golem", "statue", "egg", "press" -> Fiddle.go(lv, l, st, a);
 				case "hair", "blush", "lotion", "cream", "teeth", "clean", "loo", "lift", "stretch", "yawn" -> Care.may(l, st, a) && care(l, st, a);

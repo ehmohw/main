@@ -23,7 +23,7 @@ final class Bedroll {
 	private Bedroll() {}
 	private static final Map<String, String> COLOR = Map.ofEntries(Map.entry("emma", "purple"), Map.entry("celi", "light_blue"), Map.entry("leo", "cyan"), Map.entry("cecil", "magenta"), Map.entry("ava", "blue"), Map.entry("pearlq", "cyan"), Map.entry("keeper", "red"), Map.entry("bender", "brown"), Map.entry("bones", "white"), Map.entry("bloo", "blue"),
 		Map.entry("tul", "red"), Map.entry("chef", "orange"), Map.entry("dennis", "gray"), Map.entry("neighbor", "yellow"), Map.entry("demo", "black"), Map.entry("apo", "white"), Map.entry("kettle", "pink"), Map.entry("henry", "orange"), Map.entry("nia", "light_gray"), Map.entry("glitch", "lime"), Map.entry("omega", "black"), Map.entry("vexis", "purple"));
-	private static final class Roll { BlockPos a; Direction way; Vec3 mid; final Props.Prop[] rug = new Props.Prop[2]; int until, since = Life.now; }
+	private static final class Roll { BlockPos a; Direction way; Vec3 mid; final Props.Prop[] rug = new Props.Prop[2]; int until, since = Life.now; boolean slept; }
 	private static final Map<Life.S, Roll> ALL = new WeakHashMap<>();
 	static void stopping() { for (Roll r : ALL.values()) up(r); ALL.clear(); }
 	private static void up(Roll r) { for (Props.Prop p : r.rug) if (p != null) p.discard(); }
@@ -54,6 +54,16 @@ final class Bedroll {
 		Life.gesture(f, "bow", 24, -1); Life.at(f, "playsound minecraft:block.wool.place neutral @a[distance=..12] ~ ~ ~ 0.8 1");
 		return true;
 	}
+	/** (/bmcompanion athome bedroll) a look at it, in its own room */
+	static boolean preview(ServerLevel lv, Rooms.Live l, Life.S st) { if (st.lying != 0 || l.visiting != null) return false; ALL.remove(st); step(lv, l, st, 30); return true; }
+	private static void step(ServerLevel lv, Rooms.Live l, Life.S st, int left) {
+		if (left == 0 || st.f.isRemoved() || l.host != st.f) return;
+		l.nextAct = Life.now + 200;
+		if (RoomShoes.nightOff(lv, l, st) || lays(lv, l, l, st)) { Duo.later(20, () -> step(lv, l, st, left - 1)); return; }   // [feet] was: 		if (lays(lv, l, l, st)) { Duo.later(20, () -> step(lv, l, st, left - 1)); return; }
+		st.moveTo = null; float way = way(st); if (!Float.isNaN(way)) { st.f.setYRot(way); st.f.setYBodyRot(way); st.f.setYHeadRot(way); }
+		l.nextAct = Life.now + 420; Life.lie(st, 1);
+		Duo.later(400, () -> { if (st.lying != 0) Life.end(st); });
+	}
 	/** which way to lie on them (NaN: there aren't any) */
 	static float way(Life.S st) { Roll r = ALL.get(st); return r == null || r.rug[0] == null ? Float.NaN : r.way.toYRot(); }
 	private static boolean there(TamableAnimal f, Vec3 at) { double x = f.getX() - at.x, z = f.getZ() - at.z; return x * x + z * z < 0.35 * 0.35; }
@@ -64,7 +74,7 @@ final class Bedroll {
 		if (Life.now % 4 != 0) return;
 		ALL.entrySet().removeIf(e -> {
 			Life.S st = e.getKey(); Roll r = e.getValue(); boolean gone = st.f.isRemoved() || !st.f.isAlive(); Rooms.Live l = Duo.live(st);
-			if (!gone && (st.lying != 0 || Life.now < st.rising || l != null && l.over && Life.now - r.since < 1200)) return false;
+			if (!gone && (st.lying != 0 || Life.now < st.rising || Life.now - r.since < 1200 && (l != null && l.over || r.rug[0] == null || Life.now - r.since < 700 && !r.slept))) { r.slept |= st.lying != 0; return false; }
 			if (!gone && r.rug[0] != null) { Life.at(st.f, "playsound minecraft:block.wool.break neutral @a[distance=..12] ~ ~ ~ 0.7 1.1"); if (!Life.busy(st)) Life.gesture(st.f, "bow", 22, -1); }
 			up(r); return true;
 		});

@@ -424,6 +424,13 @@ host by `Bodies.kin` (a shared tag stem, NPC with NPC), so a new display that is
 - [feet] 3.7y: a pair that's handed over is one thing from start to end (`Footwear.hands`, every tick; task `ft:hand`): what it has on comes off and stands beside it (`Barefoot.aside`), its socks if they're for the other kind, yours go on, and the old pair's carried to the rack (`Rack.place`). `SPARE`: a pair that's in somebody's hands isn't on the rack too.
   Socks on the floor are `Barefoot.Litter`: they outlast the shoes going on and off. A pair can be put back by a click on the rack (`Rack.back`). A click the mod answers must be SUCCESS on the client: FAIL there, and the server never hears of it.
 - 3.7y: a new body has its regalia (`Regalia.now`) and shoes on before it's seen (`Handover`, `Rooms.in`). To check a swap: read every `item_model` round it, tick by tick, by rcon.
+- 3.7z: **a room can be decorated for more than one thing** (`Holidays.own`: what one wants up; `seasons`: everybody's in there; `up`: what's been put up). The first has the plain slots; each other one's corner piece is in `MORE` and its trimmings are `hang:birthday` and so on. Lights take turns along the wall. A theme is each roommate's own.
+  - `Bedroll` - two carpets at a sleepover: pictures, never blocks (`/bmcompanion athome bedroll`). `Unwell` - sneezes, coughs, yawns, snores: with a cold (`RoomDays.sick`) each comes sooner than the last. `Care` "stretch": morning, evening, and after lounging.
+  - `Headroom.panel` (in `HeadroomMixin`) - the game takes every trapdoor for a gap: a wall of open ones was "the way through". A step across a panel isn't one.
+  - Client `Anim`: a pet's sit is only bent as far as the pack hasn't sat it already (Bender's legs went right round).
+  - `athome deck` puts the decorations up now. In a check, `setblock` needs its chunk loaded: go there first and wait.
+- [feet] `Laundry` (3.7z) - a composter in the room is the laundry basket (`RoomShoes.data.basket`; pictures in it; an empty hand takes the top pair out), and there's a wash day at the cauldron; a loom is the sock drawer (sneak: a loom as ever), with "shoes off, please" on the same page and on the frame's (codes 99851-99899). Sneak + right-click with socks: put on. What you ask for goes before anything (`Day.asked`).
+  A guest who stays the night takes its shoes off by its bed (`RoomShoes.nightOff`).
 - `HeistSize` (3.5w, `body/`) - every size toggle held at companion size in the vault; a new size toggle goes in its `SIZES`.
 - `ChaosBoss` - the Gem of Chaos's fight: every blow is shown before it lands. `#cxfight bm.bm` 1 keeps Stalkers away.
 - **Buttons are the mod's (the owner's rule).** A press goes as the mod's packet to `Ui.press`, which runs the compiled router at once: no

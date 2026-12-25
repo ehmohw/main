@@ -91,7 +91,7 @@ public final class Laundry {
 			if (h.count == in.size() && h.all.stream().allMatch(p -> p != null && p.e != null && !p.e.isRemoved())) continue;
 			gone(h); h.count = in.size(); double floor = Math.min(0.9, (lv.getBlockState(b).getValue(ComposterBlock.LEVEL) == 0 ? 2 : 1 + 2 * lv.getBlockState(b).getValue(ComposterBlock.LEVEL)) / 16.0);
 			for (int i = 0; i < in.size(); i++) for (int k = 0; k < 2; k++) {
-				Load x = in.get(i); java.util.Random r = new java.util.Random(x.at * 31 + x.name.hashCode() + k * 7919L); double y = floor + 0.10 + i * 0.105, wide = y > 0.95 ? 0.2 : 0.24;
+				Load x = in.get(i); java.util.Random r = new java.util.Random(x.at * 31 + x.name.hashCode() + k * 7919L); double y = Math.max(floor + 0.08, i < 5 ? 0.42 + i * 0.125 : 1.0 + (i - 5) * 0.045), wide = i < 5 ? 0.22 : Math.max(0.1, 0.27 - (i - 5) * 0.018);      // (five pairs, and it's full; the rest are heaped on top)
 				Props.Prop p = Seat.prop(lv, new Vec3(b.getX() + 0.5 + (r.nextDouble() - 0.5) * 2 * wide, b.getY() + y, b.getZ() + 0.5 + (r.nextDouble() - 0.5) * 2 * wide), r.nextInt(360), Footwear.item(x.sock(), x.grime));
 				if (p == null) continue;
 				p.landed = true; Seat.turn(p.e, new Quaternionf().rotateZ((float) Math.toRadians(r.nextInt(50) - 25)).rotateX((float) Math.toRadians(r.nextInt(60) - 30)), 0.9f, 0); h.all.add(p);

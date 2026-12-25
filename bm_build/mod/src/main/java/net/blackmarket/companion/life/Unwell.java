@@ -49,7 +49,9 @@ final class Unwell {
 			else if ((clock > 23000 || clock < 1800 || clock > 11800 && clock < 14500) && Life.now >= a.yawn && free(st)) { a.yawn = Life.now + 1500 + Rooms.rnd(2600); now(st, "yawn"); }
 		}
 	}
-	private static boolean free(Life.S st) { return !Life.busy(st) && !Care.on(st) && !Lounge.on(st) && st.sat.isEmpty() && st.f.getTarget() == null && !st.f.isPassenger() && !Life.hovering(st.f) && !Zoomies.in(st) && !Barefoot.posed(st.f); }
+	private static boolean free(Life.S st) {
+		if (Barefoot.posed(st.f)) return false;   // [feet]
+		return !Life.busy(st) && !Care.on(st) && !Lounge.on(st) && st.sat.isEmpty() && st.f.getTarget() == null && !st.f.isPassenger() && !Life.hovering(st.f) && !Zoomies.in(st); }
 
 	static void now(Life.S st, String what) {
 		TamableAnimal f = st.f; float pitch = 0.8f + (Math.floorMod(st.r.key.hashCode(), 7)) * 0.1f;
@@ -74,7 +76,7 @@ final class Unwell {
 		Life.at(f, "playsound minecraft:entity.fox.sleep neutral @a[distance=..12] ~ ~ ~ 0.6 " + low);
 		if (a.bubble != null) a.bubble.discard();
 		// (its nose: it lies along the way it faces, its middle on its host, its head at the far end from its feet)
-		double half = tall(st) * 0.5 - 0.2, yaw = Math.toRadians(st.laidYaw); Vec3 at = f.position().add(Math.sin(yaw) * half + Math.cos(yaw) * 0.1, 0.62, -Math.cos(yaw) * half + Math.sin(yaw) * 0.1);
+		double half = tall(st) * 0.5 - 0.52, yaw = Math.toRadians(st.laidYaw); Vec3 at = f.position().add(Math.sin(yaw) * half + Math.cos(yaw) * 0.1, 0.60, -Math.cos(yaw) * half + Math.sin(yaw) * 0.1);
 		a.bubble = Seat.prop((ServerLevel) f.level(), at, st.laidYaw, Props.stack("minecraft:light_blue_stained_glass")); a.blown = Life.now;
 		if (a.bubble != null) { a.bubble.landed = true; Seat.turn(a.bubble.e, new Quaternionf(), 0.01f, 0); }
 	}
@@ -85,6 +87,6 @@ final class Unwell {
 		if (st.lying == 0 || t > 66 || a.bubble.e == null || a.bubble.e.isRemoved()) { if (t > 60 && st.lying != 0) Life.at(st.f, "playsound minecraft:block.bubble_column.bubble_pop neutral @a[distance=..8] ~ ~ ~ 0.3 1.7"); a.bubble.discard(); a.bubble = null; return; }
 		if (t % 4 != 1) return;
 		float k = (float) (Math.sin(t * Math.PI / 33) * 0.5 + 0.5) * (0.6f + t / 120f);
-		Seat.turn(a.bubble.e, new Quaternionf().rotateY(t * 0.02f).rotateZ(0.6f), 0.02f + 0.13f * k, 4);
+		Seat.turn(a.bubble.e, new Quaternionf().rotateY(t * 0.02f).rotateZ(0.6f), 0.03f + 0.21f * k, 4);
 	}
 }
