@@ -83,6 +83,7 @@ public final class Footwear {
 	private static final Map<String, List<Sock>> SEASON = Map.of(
 		"xmas", List.of(new Sock("stripe", 0xFFFFFF, 0xD0252C, "candy-cane socks"), new Sock("stripe", 0x2E8B45, 0xD0252C, "red and green socks"), new Sock("fuzzy", 0xD0252C, 0xFFFFFF, "fuzzy Santa socks"), new Sock("sock", 0x2E8B45, 0xF2C84B, "Christmas-tree socks")),
 		"halloween", List.of(new Sock("stripe", 0x24202B, 0xF28A1E, "pumpkin-striped socks"), new Sock("stripe", 0x7B3FB5, 0x24202B, "witchy socks"), new Sock("fuzzy", 0xF28A1E, 0x24202B, "fuzzy pumpkin socks")),
+		"thanks", List.of(new Sock("stripe", 0xE0762A, 0x8E2F2A, "harvest-striped socks"), new Sock("sock", 0x8E2F2A, 0xF2C84B, "cranberry socks"), new Sock("fuzzy", 0xF0A040, 0xFFF1E2, "fuzzy pumpkin-pie socks")),
 		"easter", List.of(new Sock("stripe", 0xFFB7DC, 0xFFEE8C, "pink and yellow Easter socks"), new Sock("stripe", 0xBCEBD0, 0xCBB2F2, "Easter-egg socks"), new Sock("fuzzy", 0xFFF1A0, 0xFFFFFF, "fuzzy chick socks")));
 	/** what each takes to: words in a pair's name */
 	private static final Map<String, List<String>> TASTE = Map.of("emma", List.of("pink", "yellow", "purple", "sky"), "celi", List.of("blue", "white", "gray", "ice"), "ava", List.of("cream", "lavender", "navy", "mint"), "pearlq", List.of("coral", "white", "pink", "cream"));
@@ -314,7 +315,7 @@ public final class Footwear {
 	/** (Laundry) out of the basket with that, and into the wash */
 	static void fetch(Rooms.Live l, Life.S st, BlockPos b, Sock s, int grime) { Day d = of(l); d.step = 9; d.got = s; d.gotGrime = grime; Rooms.task(l, st, "ft:tidy", b, null, 400); l.at = b; Life.go(st, RoomLife.beside(l, b), 0.4, 0.65); }
 	/** all there is in a drawer: the plain ones, the warm ones and the holidays' */
-	static List<Sock> drawer() { List<Sock> a = new ArrayList<>(PLAIN); a.addAll(WARM); for (String k : new String[] { "xmas", "halloween", "easter" }) a.addAll(SEASON.get(k)); return a; }
+	static List<Sock> drawer() { List<Sock> a = new ArrayList<>(PLAIN); a.addAll(WARM); for (String k : new String[] { "xmas", "halloween", "easter", "thanks" }) a.addAll(SEASON.get(k)); return a; }
 	static Sock sock(ItemStack it) { return new Sock(kind(it), c0(it, 0), c0(it, 1), it.getHoverName().getString().replaceFirst("^.*'s (Dusty |Dirty |Filthy )?", "").toLowerCase(java.util.Locale.ROOT)); }
 	/** (Laundry) 1 shoes off, 2 on again, 3 socks off. Null: it will; or why it won't */
 	static String ask(Rooms.Live l, Life.S st, int what) {
