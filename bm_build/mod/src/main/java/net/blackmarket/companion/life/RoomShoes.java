@@ -131,12 +131,12 @@ final class RoomShoes {
 
 	static boolean low(ServerLevel lv, BlockPos b) { return lv.getBlockEntity(b) instanceof ShelfBlockEntity && lv.getBlockState(b.below()).isFaceSturdy(lv, b.below(), Direction.UP); }
 
-	/** (Rooms.scan) is this shelf for shoes, and not for ornaments? It's down on the floor with nothing on it, and somebody who goes barefoot lives here */
+	/** is this block a shelf designated as a shoe rack (floor-level shelf or holding shoes)? */
+	static boolean isRack(ServerLevel lv, BlockPos b) { return !disabled() && (low(lv, b) || Rack.stood(b)); }
+
+	/** (Rooms.scan) is this shelf for shoes, and not for ornaments? Every floor-level shelf is designated as a shoe rack (for residents and barefoot guests alike) */
 	static boolean rack(ServerLevel lv, BlockPos b, Rooms.Room r) {
-		if (disabled() || !low(lv, b) || !((ShelfBlockEntity) lv.getBlockEntity(b)).isEmpty() && !Rack.stood(b)) return false;      // (or with shoes on it already: one thing of yours on there doesn't make it a shelf for ornaments)
-		if (Barefoot.goes(r.key)) return true;
-		for (Rooms.Live o : Rooms.LIVE.values()) if (o.scan != null && Barefoot.goes(o.r.key) && o.scan.cells.contains(b)) return true;
-		return false;
+		return isRack(lv, b);
 	}
 	/** the ones in l's room with a place on them */
 	private static List<BlockPos> racks(ServerLevel lv, Rooms.Live l) {

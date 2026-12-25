@@ -208,6 +208,8 @@ public final class Eyewear {
 	private static void page(ServerPlayer p, Rooms.Live l) {
 		String name = l.info().name(), k = l.host == null ? null : on(l.host);
 		List<net.minecraft.server.dialog.ActionButton> a = new ArrayList<>();
+		Accessories.at(p, l); a.add(Hearts.btn(Component.literal("Accessories").withColor(0xFFD098), "Hats, necklaces, backpacks, scarves, hair, wrist, buddies, waist.", Accessories.CODE + 1, 200));
+		if (Barefoot.goes(l.r.key) && !RoomShoes.disabled()) { Laundry.at(p, l); a.add(Hearts.btn(Component.literal("Socks").withColor(0xFF9AC8), "Switch to the Sock drawer.", Laundry.CODE, 200)); }   // [feet]
 		if (k != null) a.add(Hearts.btn(Component.literal("Off, please").withColor(0x9AD0FF), "You get them back.", CODE + 2, 200));
 		int n = 0; for (var e : ALL.entrySet()) { a.add(Hearts.btn(Component.literal(e.getValue()).withColor(COLORS[n]), "Take a pair out, and right-click " + name + " with them.", CODE + 3 + n, 200)); n++; }
 		var common = new net.minecraft.server.dialog.CommonDialogData(Component.literal(name + "'s Glasses").withColor(l.info().color()), java.util.Optional.empty(), true, false, net.minecraft.server.dialog.DialogAction.CLOSE,

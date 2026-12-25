@@ -59,6 +59,7 @@ public final class Handover {
 		for (Come c : COMING) {
 			if (c.p != p || !c.key.equals(i.key()) || Life.now - c.tick > 3 || c.host.level() != level) continue;
 			put(level, f, c.at, c.yaw);
+			HomeWear.fresh(level, body(level, f), f, c.l.r.owner, c.key); HomeWear.fresh(level, body(level, c.host), c.host, c.l.r.owner, c.key);
 			feet(level, f, c.l.r.owner, c.key); feet(level, c.host, c.l.r.owner, c.key);   // [feet]
 			// (asleep: the one that comes is asleep too, in the same bed, till everybody's been told so; and then it wakes)
 			Life.S st = c.lying == 0 ? null : Life.state(f);
@@ -75,6 +76,7 @@ public final class Handover {
 			List<Entity> robes = net.blackmarket.companion.body.Regalia.of(c.host); net.blackmarket.companion.body.Regalia.hold(robes);
 			for (Entity d : net.blackmarket.companion.body.Regalia.now(f)) Arrivals.show(d, at);
 			Eyewear.now(f, p.getUUID().toString());
+			Accessories.now(f, p.getUUID().toString());
 			LATER.add(new Gone(at, () -> { for (Entity d : robes) if (!d.isRemoved()) d.discard(); COMING.remove(c); Rooms.gone(c.l, c.host); }));
 			return true;
 		}
@@ -92,6 +94,7 @@ public final class Handover {
 		s.l = l; s.at = f.position(); s.yaw = f.yBodyRot; s.tick = Life.now;
 		s.old.addAll(body(level, f));
 		for (Entity d : s.old) { d.addTag("bm.lfp"); if (d.isPassenger()) d.stopRiding(); }                    // (as the pack marks a body in its going-home moment: one that's left without its host is no faint)
+		HomeWear.fresh(level, s.old, f, l.r.owner, l.r.key);
 		Footwear.fresh(s.old, l.r.owner, l.r.key);   // [feet]
 		List<Entity> robes = net.blackmarket.companion.body.Regalia.of(f); net.blackmarket.companion.body.Regalia.hold(robes); s.old.addAll(robes);
 		STAYING.add(s);
@@ -115,7 +118,7 @@ public final class Handover {
 	static void settled(Stay s, TamableAnimal now) {
 		s.now = now;
 		if (now != null) Duo.later(1, () -> { if (now.isAlive()) net.blackmarket.companion.body.Regalia.now(now); });      // (once it's known for the resident: Rooms.lord)
-		if (now != null && now.level() instanceof ServerLevel level) { put(level, now, s.at, s.yaw); feet(level, now, s.l.r.owner, s.l.r.key); }   // [feet] was: 		if (now != null && now.level() instanceof ServerLevel level) put(level, now, s.at, s.yaw);
+		if (now != null && now.level() instanceof ServerLevel level) { put(level, now, s.at, s.yaw); HomeWear.fresh(level, body(level, now), now, s.l.r.owner, s.l.r.key); feet(level, now, s.l.r.owner, s.l.r.key); }   // [feet] was: if (now != null && now.level() instanceof ServerLevel level) { put(level, now, s.at, s.yaw); HomeWear.fresh(level, body(level, now), now, s.l.r.owner, s.l.r.key); }
 		LATER.add(new Gone(Life.now + (now == null ? 0 : 3), () -> { for (Entity e : s.old) if (!e.isRemoved()) e.discard(); STAYING.remove(s); }));
 	}
 
@@ -127,6 +130,8 @@ public final class Handover {
 	static void dressed(ServerLevel level, Rooms.Live l) {
 		net.blackmarket.companion.body.Regalia.now(l.host);
 		Eyewear.now(l.host, l.r.owner);
+		Accessories.now(l.host, l.r.owner);
+		HomeWear.fresh(level, body(level, l.host), l.host, l.r.owner, l.r.key);
 		feet(level, l.host, l.r.owner, l.r.key);   // [feet]
 	}
 	/** f and every part of it, to there, turned that way */

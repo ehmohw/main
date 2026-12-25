@@ -137,6 +137,12 @@ public final class Arrivals {
 			}
 		}
 		f.getNavigation().stop();
+		if (p != null && who != null) {
+			HomeWear.fresh(level, parts, f, p.getUUID().toString(), who.key);
+			if (who.key.equals("ava")) { Footwear.casual(parts, Footwear.casual(p.getUUID().toString(), f)); Footwear.fresh(parts, p.getUUID().toString(), who.key); }   // [feet]
+			Eyewear.now(f, p.getUUID().toString());
+			Accessories.now(f, p.getUUID().toString());
+		}
 		// (kept from players until the entrance's first tick has placed them: the moment's anchor counts from -1, placing at 0)
 		int at = s.getTickCount() + 1;
 		if (HELD.containsKey(f)) HELD.put(f, at);                       // (only what's still held: sending one twice would throw)

@@ -93,7 +93,7 @@ final class Welcome {
 			h.metDay = day; h.missed = false; Rooms.dirty = true;
 			if (m != null && !m.done) { Life.at(m.e, "particle minecraft:heart ~ ~0.3 ~ 0.1 0.1 0.1 0 2"); m.discard(); }
 			st.lookId = p.getId(); st.lookUntil = Life.now + 140;
-			Life.at(p, "playsound minecraft:entity.generic.drink neutral @s ~ ~ ~ 0.5 1.2");
+			if (!RoomLife.petLike(l.r.key)) Life.at(p, "playsound minecraft:entity.generic.drink neutral @s ~ ~ ~ 0.5 1.2");
 			RoomDays.owe(p, l.host, l.r.key, "rg.wait", "happy");
 			if (l.r.owner.equals(p.getUUID().toString())) { Rooms.bond(l, st, p, 2); Hearts.feel(st, 6); }
 			return;
@@ -118,7 +118,7 @@ final class Welcome {
 			if (h.hourDay != day) { if (h.hourDay >= 0) for (int i = 0; i < h.hours.length; i++) h.hours[i] = Math.max(0, h.hours[i] - 1); h.hourDay = day; Rooms.dirty = true; }
 			int u = usual(h); Props.Prop m = MUGS.get(l);
 			if (m != null && (m.done || m.e == null || m.e.isRemoved())) { MUGS.remove(l); m = null; }
-			if (m != null && Life.now % 80 < 20) Life.at(m.e, "particle minecraft:campfire_cosy_smoke ~ ~0.15 ~ 0.02 0.02 0.02 0.002 1");
+			if (m != null && !RoomLife.petLike(l.r.key) && Life.now % 80 < 20) Life.at(m.e, "particle minecraft:campfire_cosy_smoke ~ ~0.15 ~ 0.02 0.02 0.02 0.002 1");
 			if (u != w) {
 				if (m != null) { m.discard(); MUGS.remove(l); }
 				if (h.setDay == day && h.metDay != day && !h.missed && w == (u + 1) % 8) { h.missed = true; h.metDay = day; Rooms.dirty = true; }
@@ -140,7 +140,8 @@ final class Welcome {
 	/** (RoomLife, when it's got there) down it goes */
 	static void set(ServerLevel lv, Rooms.Live l, BlockPos b) {
 		Props.Prop old = MUGS.remove(l); if (old != null) old.discard();
-		Props.Prop m = Seat.prop(lv, new Vec3(b.getX() + 0.28, b.getY() + 0.13, b.getZ() + 0.28), 30, Props.stack("bm:coffee_mug"));
+		String item = !RoomLife.petLike(l.r.key) ? "bm:coffee_mug" : switch (l.r.key) { case "bender" -> "minecraft:bone"; case "henry", "nia", "bones" -> "minecraft:cod"; case "gdoodle" -> "minecraft:wheat_seeds"; case "gem" -> "minecraft:amethyst_shard"; default -> "minecraft:redstone"; };
+		Props.Prop m = Seat.prop(lv, new Vec3(b.getX() + 0.28, b.getY() + 0.13, b.getZ() + 0.28), 30, Props.stack(item));
 		if (m == null) return;
 		m.landed = true; Seat.turn(m.e, new org.joml.Quaternionf(), 0.28f, 0); MUGS.put(l, m);
 		Life.at(m.e, "playsound minecraft:block.decorated_pot.place neutral @a[distance=..10] ~ ~ ~ 0.5 1.5");

@@ -448,6 +448,12 @@ final class Holidays {
 	private static float toward(Vec3 a, Vec3 b) { return Care.toward(a, b); }
 
 	// ================================================================ costumes
+	/** (Accessories) is this follower currently wearing a holiday costume hat or spa mask? */
+	static boolean dressed(net.minecraft.world.entity.TamableAnimal f) {
+		for (var e : DECKS.entrySet()) if (e.getKey().host == f && e.getValue().hat != null && !e.getValue().hat.done) return true;
+		return false;
+	}
+
 	/** "witch=a witch": what it's going as */
 	private static String[] as(String key) { String w = Dangers.word(key, "hd.as"); return w == null ? null : w.split("=", 2); }
 

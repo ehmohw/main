@@ -251,6 +251,7 @@ final class Care {
 				case "sweep" -> { Vector3f[] b = SitPose.broom(o.r, st.f.level().getGameTime() % 100000L + Math.abs(st.r.key.hashCode() % 997)); float z = SitPose.broomSize(o.r); lay(st, o.right, new Vector3f(b[0]).add(new Vector3f(b[1]).mul(10.7f / 16 * z)), new Quaternionf().rotationTo(new Vector3f(0, 1, 0), b[1]), z, o.yaw); }
 				case "glass" -> { Vector3f h = p.hand[0]; boolean up = h.y > (o.r.shY() * o.r.k()) - 0.2f; put(st, o, o.right, new Vector3f(h).add(0, 0.06f, 0.02f), up ? new Vector3f(0, 0.62f, 0.78f).normalize() : new Vector3f(0.5f, 0.3f, 0.8f).normalize(), 0.42f, true); }
 				case "jam" -> lay(st, o.left, new Vector3f(p.hand[1]).add(-0.07f, 0.05f, 0.06f), new Quaternionf().rotateX(0.2f).rotateZ(0.12f * (float) Math.sin(t * Math.PI / 20)), 0.42f, o.yaw);
+				case "wipe" -> put(st, o, o.right, p.hand[0], new Vector3f(0, 0.25f, 1).normalize(), 0.30f, true);
 				case "paint" -> {
 					put(st, o, o.left, new Vector3f(p.hand[1]).add(0, 0.05f, 0.04f), null, 0.2f, false);
 					Vector3f h = p.hand[0]; boolean dips = h.z < 0.40f;

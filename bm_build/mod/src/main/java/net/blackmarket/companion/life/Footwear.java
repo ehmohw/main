@@ -598,7 +598,7 @@ public final class Footwear {
 		Fresh x = new Fresh(legs, all, who, key, Life.now + 30); FRESH.add(x); dress(x);
 	}
 	private static void dress(Fresh x) {
-		if (x.key.equals("ava") && RoomShoes.data.up.contains(x.who + "|ava")) for (Display.ItemDisplay d : x.all) {       // (and her day clothes)
+		if (x.key.equals("ava") && (Rooms.wear(x.who, "ava").equals("on") || RoomShoes.data.up.contains(x.who + "|ava"))) for (Display.ItemDisplay d : x.all) {       // (and her day clothes)
 			var id = ((ItemDisplayAccess) d).bm$item().get(DataComponents.ITEM_MODEL); if (id == null || !id.getNamespace().equals("bm") || d.isRemoved() || !CASUAL.contains(d.getId())) continue;
 			String to = map(d, id.getPath()); if (!to.equals(id.getPath())) ((ItemDisplayAccess) d).bm$set(Seat.as(d, to));
 		}

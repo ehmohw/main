@@ -38,8 +38,13 @@ public final class HomeWear {
 
 	private static final class At { long day = -1; boolean want, on, going; int next; ArmorStand stand; Vec3 stood; float yaw; final List<Props.Prop> suit = new ArrayList<>(); }
 	private static final Map<Rooms.Live, At> ALL = new HashMap<>();
+	/** owner|key pairs currently in casual wear at home (so dynamic casual wear carries out with you on summon) */
+	private static final Set<String> WAS_ON = new HashSet<>();
+	private static final Map<TamableAnimal, Boolean> WAS_OUT = new java.util.WeakHashMap<>();
+	private record Fresh(List<Display.ItemDisplay> all, int until) {}
+	private static final List<Fresh> FRESH = new ArrayList<>();
 	static boolean has(String key) { return SUIT.containsKey(key); }
-	static void stopping() { ALL.values().forEach(HomeWear::down); ALL.clear(); IDS.clear(); }
+	static void stopping() { ALL.values().forEach(HomeWear::down); ALL.clear(); IDS.clear(); WAS_ON.clear(); WAS_OUT.clear(); FRESH.clear(); }
 	private static void down(At a) { a.suit.forEach(Props.Prop::discard); a.suit.clear(); a.stand = null; }
 
 	private static boolean bare(ArmorStand s) { for (EquipmentSlot e : EquipmentSlot.values()) if (!s.getItemBySlot(e).isEmpty()) return false; return s.isAlive(); }
@@ -83,7 +88,7 @@ public final class HomeWear {
 		Rooms.stop(l);
 		return true;
 	}
-	private static void change(ServerLevel lv, Rooms.Live l, At a) { a.on = a.want; down(a); if (a.on) up(lv, l, a); }
+	private static void change(ServerLevel lv, Rooms.Live l, At a) { a.on = a.want; String k = l.r.owner + "|" + l.r.key; if (a.on) WAS_ON.add(k); else WAS_ON.remove(k); down(a); if (a.on) up(lv, l, a); }
 	/** what's come off, where it goes */
 	private static void up(ServerLevel lv, Rooms.Live l, At a) {
 		float k = scale(l.r.key); ArmorStand s = stand(l);
@@ -116,21 +121,71 @@ public final class HomeWear {
 		return Seat.has(to) ? to : m;
 	}
 	private static String unmap(String m) { for (String[] x : new String[][] { { "relax_", "" }, { "relaxw_", "waist_" }, { "relaxp_", "pool_" }, { "relaxr_", "lapr_" }, { "relaxl_", "lapl_" } }) if (m.startsWith(x[0])) return x[1] + m.substring(x[0].length()); return m; }
+	/** should an active summoned follower wear casual clothes while following you? */
+	static boolean out(ServerLevel lv, TamableAnimal f, String owner, String key) {
+		if (!has(key) || owner == null || !Rooms.wearOut(owner, key)) return false;
+		if (f != null && !formless(f)) return false;
+		String mode = Rooms.wear(owner, key);
+		if (mode.equals("off")) return false;
+		if (mode.equals("on")) return true;
+		return WAS_ON.contains(owner + "|" + key) && (lv == null || !Rooms.dread(lv.getServer(), lv));
+	}
+	/** (Handover, Arrivals) dress a newly created body in casual wear immediately before anyone sees it (zero flash) */
+	static void fresh(ServerLevel lv, java.util.Collection<? extends net.minecraft.world.entity.Entity> parts, TamableAnimal f, String owner, String key) {
+		if (!out(lv, f, owner, key)) return;
+		List<Display.ItemDisplay> all = new ArrayList<>();
+		for (var e : parts) if (e instanceof Display.ItemDisplay d && !d.isRemoved()) { all.add(d); IDS.add(d.getId()); }
+		if (all.isEmpty()) return;
+		Fresh x = new Fresh(all, Life.now + 30); FRESH.add(x); dress(x);
+	}
+	private static void dress(Fresh x) {
+		for (Display.ItemDisplay d : x.all) {
+			if (d.isRemoved()) continue;
+			IDS.add(d.getId());
+			var id = ((ItemDisplayAccess) d).bm$item().get(DataComponents.ITEM_MODEL);
+			if (id == null || !id.getNamespace().equals("bm")) continue;
+			String p = id.getPath(), to = map(d, unmap(p));
+			if (!to.equals(p)) ((ItemDisplayAccess) d).bm$set(Seat.as(d, to));
+		}
+	}
+	private static void apply(ServerLevel level, TamableAnimal f, boolean on) {
+		var b = Bodies.of(f);
+		if (b == null) return;
+		for (Display q : b.parts) {
+			if (!(q instanceof Display.ItemDisplay d) || d.isRemoved()) continue;
+			if (on) IDS.add(d.getId());
+			var id = f.level() != level ? null : ((ItemDisplayAccess) d).bm$item().get(DataComponents.ITEM_MODEL);
+			if (id == null || !id.getNamespace().equals("bm")) continue;
+			String p = id.getPath(), was = unmap(p), to = on ? map(d, was) : was;
+			if (!to.equals(p)) ((ItemDisplayAccess) d).bm$set(Seat.as(d, to));
+		}
+	}
 	/** (body/Glue, each tick, before it's sent) */
 	public static void each(ServerLevel level) {
 		IDS.clear();
+		FRESH.removeIf(x -> Life.now > x.until || Life.now < x.until - 60 || x.all.stream().allMatch(net.minecraft.world.entity.Entity::isRemoved));
+		for (Fresh x : FRESH) if (!x.all.isEmpty() && x.all.get(0).level() == level) dress(x);
+		Set<TamableAnimal> residents = new HashSet<>();
 		for (var e : ALL.entrySet()) {
 			TamableAnimal f = e.getKey().host; At a = e.getValue();
 			if (f == null || f.isRemoved()) continue;
-			var b = Bodies.of(f);
-			if (b == null) continue;
-			for (Display q : b.parts) {
-				if (!(q instanceof Display.ItemDisplay d) || d.isRemoved()) continue;
-				if (a.on) IDS.add(d.getId());
-				var id = f.level() != level ? null : ((ItemDisplayAccess) d).bm$item().get(DataComponents.ITEM_MODEL);
-				if (id == null || !id.getNamespace().equals("bm")) continue;
-				String p = id.getPath(), was = unmap(p), to = a.on ? map(d, was) : was;
-				if (!to.equals(p)) ((ItemDisplayAccess) d).bm$set(Seat.as(d, to));
+			residents.add(f);
+			if (a.on) WAS_ON.add(e.getKey().r.owner + "|" + e.getKey().r.key);
+			apply(level, f, a.on);
+		}
+		for (Life.S st : Life.STATES.values()) {
+			TamableAnimal f = st.f;
+			if (f.level() != level || f.isRemoved() || residents.contains(f) || !has(st.r.key)) continue;
+			var ref = f.getOwnerReference();
+			String owner = ref == null ? null : ref.getUUID().toString();
+			boolean on = out(level, f, owner, st.r.key);
+			if (Bodies.of(f) != null) FRESH.removeIf(x -> x.all.stream().anyMatch(d -> Bodies.of(f).parts.contains(d)));
+			apply(level, f, on);
+			Boolean was = WAS_OUT.put(f, on);
+			if (was != null && was != on) {
+				Life.particles(f, "minecraft:cloud", 8);
+				Life.at(f, "playsound minecraft:item.armor.equip_" + (st.r.key.equals("leo") ? "iron" : "leather") + " neutral @a[distance=..14] ~ ~ ~ 0.8 1");
+				if (!Life.busy(st) && st.lying == 0) Life.gesture(f, "spin", 24, -1);
 			}
 		}
 	}

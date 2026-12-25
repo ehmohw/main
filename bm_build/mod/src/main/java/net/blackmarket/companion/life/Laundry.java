@@ -154,12 +154,14 @@ public final class Laundry {
 		for (Rooms.Live l : o) { a.add(b(l.info().name(), l.info().color(), "", CODE + 40 + ids.size())); ids.add(l.id); if (ids.size() == 8) break; }
 		WHO.put(p.getUUID(), ids); open(p, "The Dresser", 0xE8C8A0, "Whose drawer?", a, 1);
 	}
+	static void at(ServerPlayer p, Rooms.Live l) { PAGE.put(p.getUUID(), l.id); }
 	static void page(ServerPlayer p, Rooms.Live l) {
 		PAGE.put(p.getUUID(), l.id); String name = l.info().name(); boolean home = l.host != null && l.visiting == null, off = home && (l.r.key.equals("keeper") ? Footwear.kind(l.r.owner, l.r.key).isEmpty() : Barefoot.off(l.host)); Footwear.Sock on = off ? Barefoot.sock(l.host) : null;
 		List<net.minecraft.server.dialog.ActionButton> a = new ArrayList<>();
 		if (home) a.add(off ? b("Shoes back on, please", 0x9AD0FF, name + " puts them on again.", CODE + 2) : b("Shoes off, please", 0x9AD0FF, "Off, and onto the rack.", CODE + 1));
 		if (home) a.add(b("Socks off, please", 0x9AD0FF, off && on == null ? "There aren't any on just now." : off ? "Off with the " + on.name() + "." : "And the shoes first.", CODE + 3));
 		if (home && Eyewear.fits(l.host)) { Eyewear.at(p, l); a.add(b("Glasses", 0x9AD0FF, "The other drawer.", Eyewear.CODE + 1)); }
+		Accessories.at(p, l); a.add(b("Accessories", 0xFFD098, "Hats, necklaces, backpacks, scarves, hair, wrist, buddies, waist.", Accessories.CODE + 1));
 		List<Footwear.Sock> all = Footwear.drawer(); for (int i = 0; i < all.size() && i < 36; i++) { Footwear.Sock s = all.get(i); a.add(b(Character.toUpperCase(s.name().charAt(0)) + s.name().substring(1), lighter(s.a()), "Take a pair out. Right-click " + name + " with them to have them put on.", CODE + 4 + i)); }
 		open(p, name + "'s Sock Drawer", l.info().color(), !home ? name + " isn't in, but the drawer is." : off ? on == null ? name + " is barefoot." : name + " has the " + on.name() + " on." : name + " has shoes on.", a, 2);
 	}

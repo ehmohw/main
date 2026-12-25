@@ -87,7 +87,7 @@ public final class Week {
 	}
 	static boolean female(String key) { return Pron.of(key) == Pron.SHE; }
 	static boolean start(ServerLevel lv, List<Rooms.Live> home, Thing x) {
-		List<Rooms.Live> can = new ArrayList<>(home); can.removeIf(l -> !Town.could(l) || Quiet.on(l) || x.party.equals("band") && !Band.room(lv, l) || x.key.equals("spa") && !female(l.r.key));
+		List<Rooms.Live> can = new ArrayList<>(home); can.removeIf(l -> !Town.could(l) || Quiet.on(l) || RoomLife.humanParty(x.party) && RoomLife.petLike(l.r.key) || x.party.equals("band") && !Band.room(lv, l) || x.key.equals("spa") && !female(l.r.key));
 		if (Boolean.getBoolean("bmcompanion.debug")) net.blackmarket.companion.BMCompanion.LOG.info("WEEK {}: could host: {}; of {}", x.key, can.stream().map(l -> l.r.key).toList(), home.stream().map(l -> l.r.key + (female(l.r.key) ? " f " : " ") + Town.could(l) + " " + l.task).toList());
 		if (can.isEmpty()) return false;
 		can.sort(Comparator.comparingInt(l -> -l.scan.stands.size()));

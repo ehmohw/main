@@ -1051,6 +1051,7 @@ if __name__ == '__main__':
     import homelife_art; homelife_art.apply(OUTROOT + '/BlackMarket_RP')   # a tree, a broom, presents, and what they go as
     import deep_trance_art; deep_trance_art.apply(OUTROOT + '/BlackMarket_RP')   # the four who can go right under: faces of their own for it
     import eyewear_art; eyewear_art.apply(OUTROOT + '/BlackMarket_RP')   # glasses, and where everybody's eyes are
+    import accessories_art; accessories_art.apply(OUTROOT + '/BlackMarket_RP')   # hats, necklaces, backpacks, scarves, hair, wrist, buddies, waist charms
     import cards_art; cards_art.apply(OUTROOT + '/BlackMarket_RP')   # a hand of cards for game night
     # 2.98: a recoloured copy of an animated texture (a cosmetic _cN, a shiny) is an animated strip too - it takes its source's .mcmeta
     import glob, re as _re, shutil

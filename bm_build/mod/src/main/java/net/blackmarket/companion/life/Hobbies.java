@@ -74,7 +74,7 @@ final class Hobbies {
 	/** up in an empty frame, or onto a shelf (or, chest, into its own) */
 	private static boolean put(ServerLevel lv, Live l, ItemStack it, boolean chest) {
 		for (ItemFrame f : l.scan.empty) if (f.isAlive() && f.getItem().isEmpty()) { f.setItem(it); return true; }
-		for (BlockPos b : l.scan.boxes) if (lv.getBlockEntity(b) instanceof ShelfBlockEntity x) for (int i = 0; i < x.getContainerSize(); i++) if (x.getItem(i).isEmpty()) {
+		for (BlockPos b : l.scan.boxes) if (lv.getBlockEntity(b) instanceof ShelfBlockEntity x && !RoomShoes.isRack(lv, b)) for (int i = 0; i < x.getContainerSize(); i++) if (x.getItem(i).isEmpty()) {   // [feet] was: for (BlockPos b : l.scan.boxes) if (lv.getBlockEntity(b) instanceof ShelfBlockEntity x) for (int i = 0; i < x.getContainerSize(); i++) if (x.getItem(i).isEmpty()) {
 			x.setItem(i, it); x.setChanged(); lv.sendBlockUpdated(b, lv.getBlockState(b), lv.getBlockState(b), 3); return true;
 		}
 		BlockPos own = chest ? RoomLife.chest(lv, l) : null;
@@ -96,7 +96,7 @@ final class Hobbies {
 	static void drop(ServerLevel lv, Live l, String what) { for (int i = 0; i < 4 && find(lv, l, mark(l, what), ItemStack.EMPTY); i++) { } }
 	private static boolean space(ServerLevel lv, Live l) {
 		for (ItemFrame f : l.scan.empty) if (f.isAlive() && f.getItem().isEmpty()) return true;
-		for (BlockPos b : l.scan.boxes) if (lv.getBlockEntity(b) instanceof ShelfBlockEntity x) for (ItemStack i : x.getItems()) if (i.isEmpty()) return true;
+		for (BlockPos b : l.scan.boxes) if (lv.getBlockEntity(b) instanceof ShelfBlockEntity x && !RoomShoes.isRack(lv, b)) for (ItemStack i : x.getItems()) if (i.isEmpty()) return true;   // [feet] was: for (BlockPos b : l.scan.boxes) if (lv.getBlockEntity(b) instanceof ShelfBlockEntity x) for (ItemStack i : x.getItems()) if (i.isEmpty()) return true;
 		return false;
 	}
 
