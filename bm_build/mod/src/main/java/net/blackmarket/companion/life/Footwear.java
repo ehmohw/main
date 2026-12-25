@@ -148,6 +148,11 @@ public final class Footwear {
 	static void soon(Rooms.Live l) { of(l).tidy = Life.now + 40; }
 	static boolean tidies(Rooms.Live l) { if (l.host == null || Barefoot.dropped(l.host) == null) return false; of(l).tidy = 0; return true; }
 
+	/** (RoomShoes.live) you gave it a pair, or asked for them off, and it hasn't yet */
+	static boolean asked(ServerLevel lv, Rooms.Live l, Life.S st, ServerPlayer near) {
+		if (st.lying != 0 || !Barefoot.wearer(l.r.key) || !(DAYS.get(l) instanceof Day d) || Life.now >= d.asked || Life.now < d.next) return false;
+		Sock on = Barefoot.sock(l.host); return !java.util.Objects.equals(d.want, on) && begin(lv, l, st, near, d, on);
+	}
 	/** (RoomShoes.live, with its shoes off) true: it's off to see to its socks */
 	static boolean live(ServerLevel lv, Rooms.Live l, Life.S st, ServerPlayer near) {
 		if (!Barefoot.wearer(l.r.key)) return false;
@@ -191,9 +196,11 @@ public final class Footwear {
 	}
 	/** (Barefoot: its shoes are off, and it's still sat there) going barefoot? Then those come off next, before it gets up. The owner: "it's possible for Emma to continue sitting to take off her socks after her shoes should she decide to go barefoot" */
 	static boolean straight(ServerLevel lv, TamableAnimal f, float yaw) {
-		for (Rooms.Live l : Rooms.LIVE.values()) if (l.host == f && l.visiting == null && Barefoot.sock(f) instanceof Sock on) {
-			Day d = of(l); today(lv, l, d, on);
-			if (d.want != null || !Barefoot.socks(f, null, yaw, true)) return false;
+		for (Rooms.Live l : Rooms.LIVE.values()) if (l.host == f && l.visiting == null) {
+			Sock on = Barefoot.sock(f); Day d = of(l); boolean asked = Life.now < d.asked;           // (3.8b: the pair you gave it goes on there and then)
+			if (on == null && !(asked && d.want != null)) return false;
+			today(lv, l, d, on);
+			if (d.want != null && !asked || java.util.Objects.equals(d.want, on) || !Barefoot.socks(f, d.want, yaw, true)) return false;
 			d.begun = true; d.yaw = yaw; RoomShoes.used(lv, l); l.task = "ft:socks"; l.taskUntil = Life.now + 300; return true;
 		}
 		return false;
@@ -323,17 +330,25 @@ public final class Footwear {
 		else l.nextAct = 0;
 		return null;
 	}
-	/** (handed, sneaking) those, on: once its shoes are off, if they aren't */
-	static boolean wear(Life.S st, Sock s) {
-		TamableAnimal f = st.f;
-		for (Rooms.Live l : Rooms.LIVE.values()) if (l.host == f && l.visiting == null && RoomLife.party(l) == null && st.lying == 0 && !Barefoot.posed(f)) {
-			Day d = of(l); if (d.put != null) return false;
+	/** (handed) those, on, right where it is: once its shoes are off, if they aren't. The owner: "followers dont seem to swap socks when i hand them over": it went off to find a seat first, and never did at night. Null: it will; or why it won't */
+	private static String wear(Life.S st, Sock s) {
+		TamableAnimal f = st.f; String name = st.r.name;
+		if (st.lying != 0) return name + " is asleep.";
+		for (Rooms.Live l : Rooms.LIVE.values()) if (l.host == f) {
+			Day d = of(l);
+			if (l.visiting != null) return name + " is out visiting. Try again at home.";
+			if (RoomLife.party(l) != null || Barefoot.posed(f) || d.put != null) return name + " is busy just now.";
+			if (Barefoot.off(f) && s.equals(Barefoot.sock(f))) return name + " has those on already.";
 			if (!l.task.isEmpty()) Rooms.stop(l);
-			d.want = s; d.next = 0; d.asked = Life.now + 6000;
-			if (!Barefoot.off(f) && !RoomShoes.offNow(l, st)) return false;
-			l.nextAct = 0; return true;
+			d.want = s; d.next = 0; d.picked = true; d.asked = Life.now + 6000; d.day = Ties.today();
+			if (!Barefoot.off(f)) { if (RoomShoes.offNow(l, st)) return null; d.asked = -1; return "There's nowhere for " + name + " to sit down to it."; }
+			if (!st.act.isEmpty() && !st.act.equals("room")) Life.end(st);
+			st.moveTo = null; st.moveToE = null; f.getNavigation().stop();
+			d.yaw = Seat.part(f, "body") instanceof Display.ItemDisplay b ? b.getYRot() : f.yBodyRot;
+			if (Barefoot.socks(f, s, d.yaw, false)) { Rooms.task(l, st, "ft:socks", null, null, 300); d.begun = true; } else l.nextAct = 0;      // (not this very moment: next thing it does)
+			return null;
 		}
-		return false;
+		return name + " changes socks at home, in their own room.";
 	}
 	/** (RoomShoes.doing) */
 	static void doing(ServerLevel lv, Rooms.Live l, Life.S st, ServerPlayer near, boolean close) {
@@ -346,7 +361,7 @@ public final class Footwear {
 			}
 			if (!st.arrived && Life.now < l.taskUntil) return;
 			if (st.arrived && Barefoot.socks(f, d.want, d.yaw, false)) { d.begun = true; return; }
-			d.next = Life.now + 900; Rooms.stop(l); return;
+			d.next = Life.now + (Life.now < d.asked ? 40 : 900); Rooms.stop(l); return;
 		}
 		if (d.step >= 5 && d.step <= 7) { scrub(lv, l, st, d, near, close); return; }
 		if (d.step == 8 || d.step == 9) {                                                          // (the basket: in with them, or out)
@@ -385,7 +400,7 @@ public final class Footwear {
 	static ItemStack pair(Roster.F r, Sock s, int grime) {
 		ItemStack it = item(s, grime); String n = Character.toUpperCase(s.name.charAt(0)) + s.name.substring(1);
 		it.set(DataComponents.ITEM_NAME, Component.literal(r.name + "'s " + STATE[grime] + n));
-		it.set(DataComponents.LORE, new net.minecraft.world.item.component.ItemLore(List.of(Component.literal(new String[] { "Hardly worn.", "They've been around the room a few times.", "They've been on an adventure. You can tell.", "Hold them at arm's length." }[grime]).withColor(0xB0A090), Component.literal("Sneak + right-click " + r.name + ": put on. Right-click a composter: in with the laundry.").withColor(0x9AD0FF), Component.literal("Right-click " + r.name + " to hand them back.").withColor(0x9AD0FF))));
+		it.set(DataComponents.LORE, new net.minecraft.world.item.component.ItemLore(List.of(Component.literal(new String[] { "Hardly worn.", "They've been around the room a few times.", "They've been on an adventure. You can tell.", "Hold them at arm's length." }[grime]).withColor(0xB0A090), Component.literal((grime == 0 ? "Right-click " : "Sneak + right-click ") + r.name + ": put on. Right-click a composter: in with the laundry.").withColor(0x9AD0FF), Component.literal(grime == 0 ? "Off come the ones they have on." : "Right-click " + r.name + ": to be washed.").withColor(0x9AD0FF))));
 		var t = new net.minecraft.nbt.CompoundTag(); t.putString("bmsock", r.key); t.putInt("grime", grime); net.minecraft.world.item.component.CustomData.set(DataComponents.CUSTOM_DATA, it, t);
 		return it;
 	}
@@ -408,12 +423,14 @@ public final class Footwear {
 		if (best == null) return false;
 		if (shoe) return Rack.handed(p, best, held, c.copyTag());
 		if (!best.r.key.equals(key)) { p.sendOverlayMessage(Component.literal("Those aren't " + best.r.name + "'s.").withColor(0xC8B090)); return true; }
-		int grime = c.copyTag().getIntOr("grime", 0); ItemStack held0 = held.copy(); held.shrink(1); TamableAnimal f = best.f; Life.S st = best;
-		Life.at(f, "playsound minecraft:entity.item.pickup neutral @a[distance=..10] ~ ~ ~ 0.5 1.2"); if (!Life.busy(st) && st.lying == 0) Life.gesture(f, "nod", 20, p.getId()); Life.face(f, st.r, grime > 1 ? "blush" : "happy", 100);
-		boolean on = p.isShiftKeyDown() && wear(st, sock(held0));                                    // (the same as with shoes: sneak, and they're put on)
+		int grime = c.copyTag().getIntOr("grime", 0); ItemStack held0 = held.copy(); TamableAnimal f = best.f; Life.S st = best;
+		boolean on = Barefoot.wearer(key) && (grime == 0 || p.isShiftKeyDown());                       // (clean: on they go. Worn: to be washed, unless you're sneaking)
+		String no = on ? wear(st, sock(held0)) : null;
+		if (no != null) { p.sendOverlayMessage(Component.literal(no).withColor(0xC8B090)); return true; }      // (and they're still in your hand)
+		held.shrink(1);
+		Life.at(f, "playsound minecraft:entity.item.pickup neutral @a[distance=..10] ~ ~ ~ 0.5 1.2"); if (!on && !Life.busy(st) && st.lying == 0) Life.gesture(f, "nod", 20, p.getId()); Life.face(f, st.r, grime > 1 ? "blush" : "happy", 100);
 		Words.say(p, f, Barefoot.word(key, on ? "sh.puton" : "sh.ta"), Chatter.Kind.ANSWER, "", "");
 		if (on) return true;
-		if (grime == 0 && Barefoot.wearer(key)) { p.sendOverlayMessage(Component.literal("Put away. (Sneak + right-click to have them put on.)").withColor(0xC8B090)); }
 		if (!java.util.Objects.equals(HELPED.put(p.getUUID() + key, Ties.today()), Ties.today())) { Memory.gain(st, 3); Speech.note(p, f, Component.literal("+3 bond").withColor(0xFF9AC8)); }
 		// (and away with them: into the chest at home, if it's got nothing else on)
 		for (Rooms.Live l : Rooms.LIVE.values()) if (l.host == f && l.scan != null && !l.scan.boxes.isEmpty() && l.task.isEmpty() && l.visiting == null && Life.free(st)) {
