@@ -315,6 +315,7 @@ final class RoomShoes {
 		if (Barefoot.off(f)) {
 			x.quick = false;
 			if (Barefoot.bare(f) && cold(lv, l, st, x, near)) return true;
+			if (Footwear.asked(lv, l, st, near)) return true;                                           // (at night, too)
 			if (st.lying != 0 || Rooms.night(lv)) return false;
 			if (Barefoot.tires(f) && !Footwear.ready(lv, l, st, near)) return !l.task.isEmpty();
 			if (Barefoot.tires(f)) { to(l, st, "ft:on", null, Barefoot.seatOf(f)); return true; }
