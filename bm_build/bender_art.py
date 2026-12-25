@@ -176,7 +176,7 @@ def models():
     # ---- the legs: fawn, paler below, cream paws
     def leg(n):
         pv = PIVOT[n]; x, y, z = pv
-        return [el((x - 1.2, 2.0, z - 1.2), (x + 1.2, y + 1.4, z + 1.2), 'bd_fur', pv, shift=(0.3, 0.2)),
+        return [el((x - 1.26, 2.0, z - 1.2), (x + 1.26, y + 1.4, z + 1.2), 'bd_fur', pv, shift=(0.3, 0.2)),
                 el((x - 1.0, 0.8, z - 1.0), (x + 1.0, 2.4, z + 1.0), 'bd_fur_lt', pv),
                 el((x - 1.2, 0.0, z - 1.6), (x + 1.2, 0.9, z + 1.1), 'bd_paw', pv)]
     for n in ('legfr', 'legfl', 'legbr', 'legbl'):

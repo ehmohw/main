@@ -400,6 +400,7 @@ public final class Barefoot {
 
 	/** (Rooms) it's had enough of bare feet */
 	static boolean tires(TamableAnimal f) { Pair a = PAIRS.get(f); return a != null && a.indoors && a.now == At.OFF && !a.sits() && Life.now >= a.wear; }
+	static float way(TamableAnimal f) { Pair a = PAIRS.get(f); return a == null ? f.yBodyRot : a.yaw; }
 	static Vec3 seatOf(TamableAnimal f) { Pair a = PAIRS.get(f); return a == null ? null : a.at; }
 	static void wearAgain(TamableAnimal f) { Pair a = PAIRS.get(f); if (a != null && a.now == At.OFF && there(f, a.at)) putOn(a); }
 	/** is it really there? (That it's arrived somewhere isn't enough: it may have been sent somewhere else on the way) */
@@ -431,9 +432,10 @@ public final class Barefoot {
 	/** (Footwear, clicked) the pair that box is one of: up off the floor, and as an item (null: it isn't one) */
 	static ItemStack taken(Entity box) {
 		for (Pair a : PAIRS.values()) if ((a.box[0] == box || a.box[1] == box) && a.fell != null && a.socks.isEmpty()) { ItemStack it = Footwear.pair(a.st.r, a.fell, a.grime); swept(a); return it; }
+		for (Litter x : LITTER) if (x.box[0] == box || x.box[1] == box) { Roster.F r = Roster.of(x.f); if (r == null) return null; ItemStack it = Footwear.pair(r, x.sock, x.grime); x.gone(); LITTER.remove(x); return it; }
 		return null;
 	}
-	static boolean lies(Entity box) { for (Pair a : PAIRS.values()) if (a.box[0] == box || a.box[1] == box) return true; return false; }
+	static boolean lies(Entity box) { for (Pair a : PAIRS.values()) if (a.box[0] == box || a.box[1] == box) return true; for (Litter x : LITTER) if (x.box[0] == box || x.box[1] == box) return true; return false; }
 	/** (Footwear) what it's got off is that pair now, on the floor by it, right here; and on they go, as soon as its socks are seen to. False: there's no room for that */
 	static boolean here(TamableAnimal f) {
 		Pair a = PAIRS.get(f);
@@ -444,22 +446,47 @@ public final class Barefoot {
 		for (int n = 0; n < 2; n++) { if (a.shoe[n] != null) a.shoe[n].discard(); a.shoe[n] = null; stand(a, n, 0); }
 		a.wear = Life.now; return true;
 	}
+	/** (Rack.swap) the pair that's its own now is over there: that's where it'll go for them */
+	static void shift(TamableAnimal f, BlockPos b, int slot) {
+		Pair a = PAIRS.get(f);
+		if (a == null || a.never || a.rack == null || a.now != At.OFF || a.sits() || !(f.level() instanceof ServerLevel level)) return;
+		Direction wall = level.getBlockState(b).getValue(ShelfBlock.FACING).getOpposite(), right = wall.getCounterClockWise(), other = wall.getClockWise(); BlockPos front = b.relative(wall.getOpposite());
+		a.left = !open(level, front.relative(right)) && open(level, front.relative(other)); a.rack = b; a.slot = slot; a.at = by(level, b, slot); a.yaw = (a.left ? other : right).toYRot();
+		for (int n = 0; n < 2; n++) { if (a.shoe[n] != null) a.shoe[n].discard(); a.shoe[n] = null; stand(a, n, 0); }
+	}
 	/** another pair, on the rack */
 	static void reshoe(TamableAnimal f) { Pair a = PAIRS.get(f); if (a != null) for (int n = 0; n < 2; n++) if (a.shoe[n] != null && a.shoe[n].e != null && !a.shoe[n].e.isRemoved() && Seat.part(f, role(a, n)) instanceof Display.ItemDisplay d) a.shoe[n].e.getSlot(0).set(Seat.as(d, Footwear.off(a.who, a.st.r.key, Seat.plain(d), a.indoors))); }
 	/** where its socks are, on the floor (null: they aren't) */
-	static Vec3 dropped(TamableAnimal f) { Pair a = PAIRS.get(f); if (a != null) for (Props.Prop p : a.floor) if (p != null && p.e != null && !p.e.isRemoved()) return p.e.position(); return null; }
-	static Footwear.Sock fell(TamableAnimal f) { Pair a = PAIRS.get(f); return a == null ? null : a.fell; }
-	static int fellGrime(TamableAnimal f) { Pair a = PAIRS.get(f); return a == null ? 0 : a.grime; }
-	static void stow(TamableAnimal f) { Pair a = PAIRS.get(f); if (a != null) swept(a); }
+	static Vec3 dropped(TamableAnimal f) { Pair a = PAIRS.get(f); if (a != null) for (Props.Prop p : a.floor) if (p != null && p.e != null && !p.e.isRemoved()) return p.e.position(); if (litter(f) instanceof Litter x) for (Props.Prop p : x.floor) if (p != null && p.e != null && !p.e.isRemoved()) return p.e.position(); return null; }
+	static Footwear.Sock fell(TamableAnimal f) { Pair a = PAIRS.get(f); return a != null && a.fell != null ? a.fell : litter(f) instanceof Litter x ? x.sock : null; }
+	static int fellGrime(TamableAnimal f) { Pair a = PAIRS.get(f); return a != null && a.fell != null ? a.grime : litter(f) instanceof Litter x ? x.grime : 0; }
+	/** a pair of socks on the floor that nobody's changing just now. They're there till they're picked up, whatever goes on or comes off after */
+	private static final class Litter { TamableAnimal f; Footwear.Sock sock; int grime, since = Life.now; final Props.Prop[] floor = new Props.Prop[2]; final net.minecraft.world.entity.Interaction[] box = new net.minecraft.world.entity.Interaction[2]; void gone() { for (int i = 0; i < 2; i++) { if (floor[i] != null) floor[i].discard(); if (box[i] != null) box[i].discard(); } } }
+	private static final List<Litter> LITTER = new java.util.ArrayList<>();
+	private static Litter litter(TamableAnimal f) { for (Litter x : LITTER) if (x.f == f) return x; return null; }
+	private static void leaveThem(Pair a) {
+		if (a.fell == null || a.floor[0] == null && a.floor[1] == null) { swept(a); return; }
+		Litter x = new Litter(); x.f = a.f; x.sock = a.fell; x.grime = a.grime; for (int i = 0; i < 2; i++) { x.floor[i] = a.floor[i]; x.box[i] = a.box[i]; a.floor[i] = null; a.box[i] = null; } a.fell = null; LITTER.add(x);
+		List<Litter> his = LITTER.stream().filter(q -> q.f == a.f).toList(); if (his.size() > 3) { his.get(0).gone(); LITTER.remove(his.get(0)); }
+	}
+	/** what it had on's still there: to one side, out of the way of the ones that go down in their place (null: they're on the rack already) */
+	static Props.Prop[] aside(TamableAnimal f) {
+		Pair a = PAIRS.get(f);
+		if (a == null || a.rack != null || a.shoe[0] == null && a.shoe[1] == null) return null;
+		Props.Prop[] o = { a.shoe[0], a.shoe[1] }; a.shoe[0] = a.shoe[1] = null; Vec3 by = Seat.turned(new Vector3f(0, 0, -0.42f), a.yaw);
+		for (Props.Prop p : o) if (p != null && p.e != null) p.e.snapTo(p.e.position().add(by), p.e.getYRot(), 0);
+		return o;
+	}
+	static void stow(TamableAnimal f) { Pair a = PAIRS.get(f); if (a != null && a.fell != null) { swept(a); return; } Litter x = litter(f); if (x != null) { x.gone(); LITTER.remove(x); } }
 	private static void swept(Pair a) { for (int i = 0; i < 2; i++) { if (a.floor[i] != null) a.floor[i].discard(); a.floor[i] = null; if (a.box[i] != null) a.box[i].discard(); a.box[i] = null; } a.fell = null; }
-	static void sockNow(TamableAnimal f, Footwear.Sock s) { Pair a = PAIRS.get(f); if (a == null || a.never || a.now != At.OFF || a.sits()) return; swept(a); a.on[0] = a.on[1] = s; Footwear.wears(a.who, a.st.r.key, s); dress(a); }
+	static void sockNow(TamableAnimal f, Footwear.Sock s) { Pair a = PAIRS.get(f); if (a == null || a.never || a.now != At.OFF || a.sits()) return; leaveThem(a); a.on[0] = a.on[1] = s; Footwear.wears(a.who, a.st.r.key, s); dress(a); }
 
 	/** down it sits, and changes them: off (null), on, or the one for the other */
 	static boolean socks(TamableAnimal f, Footwear.Sock s, float yaw, boolean down) {
 		Pair a = PAIRS.get(f); Footwear.Sock on = sock(f);
 		if (a == null || a.never || a.now != At.OFF || a.sits() || s == null && on == null) return false;
 		a.fresh = on == null && a.fell != null && a.fell.equals(s) ? a.grime : 0; if (on != null) a.grime = Footwear.grime(a.who, a.st.r.key);      // (the same ones, back on: as they were)
-		if (on != null || !java.util.Objects.equals(a.fell, s)) swept(a);                                  // (never more than the one pair)
+		if (on != null || !java.util.Objects.equals(a.fell, s)) leaveThem(a);                                  // (never more than the one pair)
 		a.socks = on == null ? "sockon" : s == null ? "sockoff" : "sockswap"; a.next = s; a.sockAt = Life.now - (down ? ShoePose.SAT : 0); a.sits = f.position(); a.faces = yaw;
 		f.addTag("bm.lfz");
 		Life.gesture(f, ShoePose.name(a.socks + (down ? "+" : ""), a.r), ShoePose.sockEnd(a.socks) + 6 - (down ? ShoePose.SAT : 0), -1);
@@ -652,6 +679,7 @@ public final class Barefoot {
 		PAIRS.remove(a.f);
 		boolean posed = a.now != At.OFF && a.now != At.FETCHING || a.sits();
 		for (int n = 0; n < 2; n++) shod(a, n);
+		if (!a.f.isRemoved() && a.indoors) leaveThem(a);
 		clearProps(a);
 		if (a.f.isRemoved()) return;
 		if (a.st.lying == 0 && !a.st.act.equals("dance")) a.f.removeTag("bm.lfz");
@@ -671,7 +699,8 @@ public final class Barefoot {
 	static void tick() {
 		if (Life.now % 20 == 11) right();
 		if (Life.now % 40 == 13) Footwear.racks();
-		SockRun.run();
+		SockRun.run(); Footwear.hands();
+		if (Life.now % 20 == 5) LITTER.removeIf(x -> { if (!x.f.isRemoved() && x.f.isAlive() && Life.now - x.since < 48000) return false; x.gone(); return true; });
 		for (Pair a : List.copyOf(PAIRS.values())) {
 			if (PAIRS.get(a.f) != a) continue;
 			if (a.f.isRemoved() || !a.f.isAlive() || !(a.f.level() instanceof ServerLevel level)) { PAIRS.remove(a.f); clearProps(a); continue; }

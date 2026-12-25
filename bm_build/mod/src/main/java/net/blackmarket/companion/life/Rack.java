@@ -47,7 +47,19 @@ final class Rack {
 	static boolean at(ServerLevel lv, BlockPos b, int slot) { for (var e : UP.entrySet()) for (Stood s : e.getValue()) if (s.shoe[0] != null && s.slot == slot && s.rack.equals(b) && s.shoe[0].e != null && s.shoe[0].e.level() == lv) return true; return false; }
 
 	static int mud(String id, String kind) { int n = RoomShoes.data.tread.getOrDefault(id + "|" + kind, 0), g = 0; while (g < TREAD.length && n > TREAD[g]) g++; return kind.equals("slipper") || kind.isEmpty() ? 0 : g; }
-	static boolean away(String id, String kind) { return RoomShoes.data.out.containsKey(id + "|" + kind) || WASH.containsKey(id + "|" + kind); }
+	static boolean away(String id, String kind) { return RoomShoes.data.out.containsKey(id + "|" + kind) || WASH.containsKey(id + "|" + kind) || Footwear.spare(id + "|" + kind); }
+	/** (Footwear) one of them, in its hands */
+	static ItemStack look(String id, String kind) { return model(kind, RoomShoes.data.leg.getOrDefault(id, "em_legr").replace("_legl", "_legr"), mud(id, kind)); }
+	record Place(BlockPos rack, int slot) {}
+	/** where the next pair goes: inside, but for a place for everybody who has some on; or else on top (null: there's no room) */
+	static Place place(ServerLevel lv, Rooms.Live l) {
+		int keep = 0; for (Rooms.Live o : Rooms.LIVE.values()) if (o.scan != null && Barefoot.wearer(o.r.key) && o.r.dim.equals(l.r.dim) && !l.scan.stands.isEmpty() && o.scan.cells.contains(l.scan.stands.get(0)) && !(o.host != null && Barefoot.pair(o.host) != null)) keep++;
+		int free = 0; Place at = null;
+		for (BlockPos b : RoomShoes.shelves(lv, l)) for (int i = 0; i < 3; i++) if (Barefoot.empty(lv, b, i)) { free++; if (at == null) at = new Place(b, i); }
+		if (at != null && free > keep) return at;
+		for (BlockPos b : RoomShoes.shelves(lv, l)) for (int i = 3; i < 6; i++) if (Barefoot.empty(lv, b, i)) return new Place(b, i);
+		return null;
+	}
 	static ItemStack dirt(ItemStack it, int mud) { Float[] f = new Float[12]; java.util.Arrays.fill(f, 0f); f[11] = (float) mud; it.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(List.of(f), List.of(), List.of(), List.of())); return it; }
 	private static ItemStack model(String kind, String leg, int mud) { return dirt(Props.stack("bm:" + (kind.isEmpty() ? Seat.has("shoeonly_" + leg) ? "shoeonly_" : "shoe_" : kind + "off_") + leg), mud); }
 
@@ -66,16 +78,11 @@ final class Rack {
 			if (!ok) gone(s); return !ok;
 		});
 		if (off && have.stream().noneMatch(s -> s.kind.equals(now)) && !Barefoot.posed(l.host)) { Stood s = new Stood(); s.kind = now; s.leg = right; s.rack = pair.rack; s.slot = pair.slot; box(lv, s); have.add(s); }      // (the pair Barefoot's showing: only something to click on)
-		// (a place kept for everybody who has some on)
-		int keep = 0; for (Rooms.Live o : Rooms.LIVE.values()) if (o.scan != null && Barefoot.wearer(o.r.key) && o.r.dim.equals(l.r.dim) && !l.scan.stands.isEmpty() && o.scan.cells.contains(l.scan.stands.get(0)) && !(o.host != null && Barefoot.pair(o.host) != null)) keep++;
 		for (String k : ORDER) {
 			if (!want.contains(k) || have.stream().anyMatch(s -> s.kind.equals(k))) continue;
-			int free = 0; BlockPos at = null; int slot = -1;
-			for (BlockPos b : RoomShoes.shelves(lv, l)) for (int i = 0; i < 3; i++) if (Barefoot.empty(lv, b, i)) { free++; if (at == null) { at = b; slot = i; } }
-			if (at == null || free <= keep) { at = null; for (BlockPos b : RoomShoes.shelves(lv, l)) for (int i = 3; i < 6; i++) if (at == null && Barefoot.empty(lv, b, i)) { at = b; slot = i; } }      // (the rest on top)
-			if (at == null) break;
-			Stood s = new Stood(); s.kind = k; s.leg = right; s.mud = mud(id, k); s.rack = at; s.slot = slot;
-			Barefoot.display(lv, SitPose.rig(l.r.key, right), at, slot, right, j -> model(k, j == 0 ? right : right.replace("_legr", "_legl"), s.mud), s.shoe);
+			if (!(place(lv, l) instanceof Place at)) break;
+			Stood s = new Stood(); s.kind = k; s.leg = right; s.mud = mud(id, k); s.rack = at.rack; s.slot = at.slot;
+			Barefoot.display(lv, SitPose.rig(l.r.key, right), at.rack, at.slot, right, j -> model(k, j == 0 ? right : right.replace("_legr", "_legl"), s.mud), s.shoe);
 			if (s.shoe[0] == null) continue;
 			if (!k.isEmpty()) box(lv, s); else { s.box = null; }
 			if (s.box == null) box(lv, s);
@@ -118,17 +125,36 @@ final class Rack {
 			if (left == 0) { p.sendOverlayMessage(Component.literal("That's the last pair " + name + " has!").withColor(0xC8B090)); return InteractionResult.SUCCESS; }
 			ItemStack it = item(l, s.kind, s.leg, mud(id, s.kind)); RoomShoes.data.out.put(id + "|" + s.kind, RoomShoes.time()); RoomShoes.dirty = true;
 			gone(s); x.getValue().remove(s);
-			if (s.kind.equals(Footwear.kind(l.r.owner, l.r.key))) { Footwear.choose(id, false); if (l.host != null) Barefoot.reshoe(l.host); }      // (it'll have to wear something else, then)
+			if (s.kind.equals(Footwear.kind(l.r.owner, l.r.key))) { Footwear.choose(id, false); if (l.host != null) swap(l, x.getValue()); }      // (it'll have to wear something else, then)
 			Decor.give(p, it); p.sendOverlayMessage(it.getHoverName().copy().withColor(0xFFE08A)); Life.at(p, "playsound minecraft:item.armor.equip_leather neutral @a[distance=..10] ~ ~ ~ 0.6 1.4");
 			return InteractionResult.SUCCESS;
 		}
 		return InteractionResult.SUCCESS;
 	}
+	/** the pair it had just taken off's gone with you, and another's its own now: that one's on the rack already. (The owner: "Taking Emma's flip flops off of the rack replaced them with a duplicate pair of shoes") */
+	private static void swap(Rooms.Live l, List<Stood> have) {
+		String now = Footwear.kind(l.r.owner, l.r.key);
+		for (Stood s : List.copyOf(have)) if (s.kind.equals(now) && s.shoe[0] != null) { gone(s); have.remove(s); if (s.slot < 3) Barefoot.shift(l.host, s.rack, s.slot); }
+		Barefoot.reshoe(l.host);
+		if (l.host.level() instanceof ServerLevel lv) keep(lv, l, true);
+	}
+	/** (Footwear) a pair of somebody's in your hand, and that shelf clicked, or a pair on it. The owner: "give players the ability to place them back on the rack" */
+	static InteractionResult back(ServerPlayer p, ServerLevel lv, ItemStack held, BlockPos b) {
+		var t = held.get(DataComponents.CUSTOM_DATA).copyTag(); String kind = t.getStringOr("bmshoe", "").replace("own", ""), key = t.getStringOr("key", ""), owner = t.getStringOr("owner", ""), full = owner + "|" + key + "|" + kind;
+		Rooms.Live l = null; for (Rooms.Live o : Rooms.LIVE.values()) if (o.r.owner.equals(owner) && o.r.key.equals(key) && o.scan != null && o.r.dim.equals(lv.dimension().identifier().toString()) && RoomShoes.shelves(lv, o).contains(b)) l = o;
+		String say = l == null ? "That isn't a shoe rack of theirs." : t.getIntOr("no", 0) != RoomShoes.data.serial.getOrDefault(full, 0) || !RoomShoes.data.out.containsKey(full) ? "They've a new pair by now. These are yours to keep." : null;
+		if (say != null) { p.sendOverlayMessage(Component.literal(say).withColor(0xC8B090)); return InteractionResult.FAIL; }
+		held.shrink(1); RoomShoes.data.out.remove(full); RoomShoes.dirty = true; keep(lv, l, true);
+		Life.at(p, "playsound minecraft:block.wood.place neutral @a[distance=..10] ~ ~ ~ 0.5 1.3"); p.sendOverlayMessage(Component.literal("Back on the rack.").withColor(0x8AE08A));
+		return InteractionResult.SUCCESS;
+	}
+	/** which shelf that pair's on (null: none) */
+	static BlockPos of(Entity box) { for (List<Stood> l : UP.values()) for (Stood s : l) if (s.box == box) return s.rack; return null; }
 	private static ItemStack item(Rooms.Live l, String kind, String leg, int mud) {
 		ItemStack it = model(kind, leg, mud); String name = l.info().name();
 		it.set(DataComponents.ITEM_NAME, Component.literal(name + "'s " + new String[] { "", "Worn ", "Well-Worn ", "Grubby " }[mud] + CALLED.get(kind)));
 		it.set(DataComponents.LORE, new net.minecraft.world.item.component.ItemLore(List.of(Component.literal(mud == 0 ? "Clean as anything." : new String[] { "", "You can just see where a heel goes.", "Five toes and a heel, plain as day.", "You could pick these feet out of a line-up." }[mud]).withColor(0xB0A090),
-			Component.literal("Right-click " + name + ": washed, and back on the rack.").withColor(0x9AD0FF), Component.literal("Sneak + right-click " + name + ": put on, there and then.").withColor(0x9AD0FF), Component.literal("Keep them too long, and there'll be a new pair.").withColor(0x808080))));
+			Component.literal("Right-click " + name + ": washed, and back on the rack.").withColor(0x9AD0FF), Component.literal("Sneak + right-click " + name + ": put on, there and then.").withColor(0x9AD0FF), Component.literal("Right-click the rack: put back as they are.").withColor(0x9AD0FF), Component.literal("Keep them too long, and there'll be a new pair.").withColor(0x808080))));
 		var t = new net.minecraft.nbt.CompoundTag(); t.putString("bmshoe", kind.isEmpty() ? "own" : kind); t.putString("key", l.r.key); t.putString("owner", l.r.owner); t.putInt("no", RoomShoes.data.serial.getOrDefault(id(l) + "|" + kind, 0)); t.putInt("mud", mud);
 		net.minecraft.world.item.component.CustomData.set(DataComponents.CUSTOM_DATA, it, t); return it;
 	}

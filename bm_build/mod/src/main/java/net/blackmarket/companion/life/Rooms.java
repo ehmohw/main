@@ -358,6 +358,7 @@ public final class Rooms {
 		if (l.host == null) { sb.resetAllPlayerScores(a); a.discard(); return; }                    // (it won't come out just now: a Dread Night, a rest after a faint)
 		l.anchor = a;
 		l.host.addTag(PET);
+		Handover.dressed(lv, l);                                                                   // (shoes and regalia, before anybody sees it without)
 		Life.at(l.host, "data merge entity @s {Invulnerable:1b}");
 		l.host.setHealth(l.host.getMaxHealth());
 		if (stay == null && !l.scan.cells.contains(l.host.blockPosition())) l.host.teleportTo(v.x, v.y, v.z);
@@ -659,6 +660,7 @@ public final class Rooms {
 		if (l.visiting != null) { visit(lv, l, st, near, close); return; }
 		if (trance) return;
 		if (dread && st != null) { night(lv, l, st, own != null ? own : near); return; }
+		if (st != null && Footwear.handing(l)) return;   // [feet]
 		if (own != null && st != null && home(l, st, own)) return;
 		if (own != null && st != null && RoomDays.enter(lv, l, st, own)) return;
 		if (own != null) welcome(l, st, own);
