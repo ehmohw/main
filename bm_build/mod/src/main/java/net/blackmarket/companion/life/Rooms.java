@@ -346,6 +346,7 @@ public final class Rooms {
 		if (dread) Life.at(a, "scoreboard players set #dnight bm.bm 0");
 		// (the owner: "Changing a follower's look from the Room UI doesn't change how they actually look in their room": the pack dresses a framed one from its stand's scores, and finds the stand by this tag. Only while it's
 		//  made: a stand that keeps the tag is taken for a frame's, and cleared away)
+		for (String t : looksOf(l)) a.addTag(t);                                                   // (and the looks that are a tag on you, not a score: Emma's KillerWatt look, the 8-bit outfits)
 		a.addTag("bm.ffa");
 		try { Life.at(a, "execute at @s run function bm:p68/spawn_" + body(l.r.key)); }
 		finally { a.removeTag("bm.ffa"); if (dread) Life.at(a, "scoreboard players set #dnight bm.bm 1"); }
@@ -1763,8 +1764,17 @@ public final class Rooms {
 	}
 
 	/** what you've dressed it in since it came out: changed for the same one in that (Handover), where it stands */
+	private static Set<String> looksOf(Live l) {
+		Set<String> o = new java.util.HashSet<>(); ServerPlayer p = Life.server.getPlayerList().getPlayer(UUID.fromString(l.r.owner));
+		if (p != null) for (String t : p.entityTags()) if (t.startsWith("bm.pxo_") || t.equals("bm.emkw_o") && l.r.key.equals("emma")) o.add(t);
+		return o;
+	}
 	private static void looks(MinecraftServer s, Live l) {
 		if (l.anchor == null || l.host == null || l.scan == null || Handover.holds(l)) return;
+		if (Life.server.getPlayerList().getPlayer(UUID.fromString(l.r.owner)) != null) {
+			Set<String> its = new java.util.HashSet<>(); for (String t : l.anchor.entityTags()) if (t.startsWith("bm.pxo_") || t.equals("bm.emkw_o")) its.add(t);
+			Set<String> yours = looksOf(l); if (yours.contains("bm.emkw_o") != its.contains("bm.emkw_o") || yours.contains("bm.pxo_" + l.r.key) != its.contains("bm.pxo_" + l.r.key)) { Handover.again(l); return; }
+		}
 		var sb = s.getScoreboard();
 		for (String o : Wardrobe.scores(l.r.key)) {
 			var ob = sb.getObjective(o);
