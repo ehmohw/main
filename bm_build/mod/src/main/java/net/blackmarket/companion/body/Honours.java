@@ -95,6 +95,8 @@ public final class Honours {
 	}
 
 	/** each follower out: its owner's honour, applied by the pack when it changes */
+	/** (life/Handover) this one, now: it's only just been made, and it's to be seen as it was */
+	public static void fresh(MinecraftServer s) { if (sb == null) sb = s.getScoreboard(); if (Glue.flag(s, "#nohonour")) return; try { keep(s); } catch (Exception e) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: honours failed", e); } }
 	static void keep(MinecraftServer s) {
 		Objective pid = sb.getObjective("bm.pid"), hnap = sb.getObjective("bm.hnap"), rng = sb.getObjective("bm.rng"), fmode = sb.getObjective("bm.fmode");
 		if (pid == null || hnap == null || rng == null || folk.isEmpty()) return;

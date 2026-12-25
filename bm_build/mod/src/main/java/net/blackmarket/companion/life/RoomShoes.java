@@ -167,6 +167,7 @@ final class RoomShoes {
 		if (disabled()) { Rooms.stop(l); return true; }
 		TamableAnimal f = l.host; Feet x = of(l);
 		if (Barefoot.posed(f)) return true;
+		if (l.task.equals("ft:hand")) { if (!Footwear.handing(l)) Rooms.stop(l); return true; }                 // (Footwear.hands sees to it)
 		if (l.task.equals("ft:socks") || l.task.equals("ft:tidy")) { Footwear.doing(lv, l, st, near, close); return true; }
 		switch (l.task) {
 			case "ft:off" -> {                                                                    // (off, and onto the rack)
@@ -214,6 +215,8 @@ final class RoomShoes {
 		return true;
 	}
 
+	/** (Footwear) it's just been given those: they stay on a good while */
+	static void keepOn(Rooms.Live l) { of(l).nextShoes = Life.now + 4000 + Rooms.rnd(5000); }
 	private static void to(Rooms.Live l, Life.S st, String what, BlockPos at, Vec3 to) { Rooms.task(l, st, what, at, null, 300); Life.go(st, to, 0, 0.65); }
 	/** still on its way there? (Something else may have sent it off somewhere, or stopped it: on it goes) */
 	private static boolean walking(Rooms.Live l, Life.S st, Vec3 to) {
@@ -341,6 +344,7 @@ final class RoomShoes {
 			Rooms.task(l, st, "ft:nails", null, to, 200);
 			return true;
 		}
+		if (Barefoot.wearer(l.r.key) && Footwear.tidyUp(l, st, near)) return true;
 		if (!Barefoot.wearer(l.r.key) || Life.now < x.nextShoes || racks(lv, l).isEmpty() || !Barefoot.can(st)) return false;
 		for (BlockPos b : racks(lv, l)) {
 			int k = Barefoot.free(lv, b);

@@ -421,6 +421,9 @@ host by `Bodies.kin` (a shared tag stem, NPC with NPC), so a new display that is
   - In a check: a room of an old check's keeps its follower ("Emma has a room already" on the hotbar). `clear` throws away shoes you've taken: they count as out for a day.
 - [feet] 3.7x: sneak + right-click with a pair: put on (`Footwear.puton`); plain right-click: washed. Their own shoes can be taken too, never the last pair. Six places to a rack: 3 to 5 are on top of the shelf. **They go to bed in socks or barefoot** (`RoomShoes.bed`; `Footwear.asleep` for the ones with no rack). `Footwear.fresh` dresses both bodies' feet as one's changed for the other (`Handover`).
   Old socks stay where they're dropped till they're carried off. `casual_art.pocket`: how big a shoe is in your hand.
+- [feet] 3.7y: a pair that's handed over is one thing from start to end (`Footwear.hands`, every tick; task `ft:hand`): what it has on comes off and stands beside it (`Barefoot.aside`), its socks if they're for the other kind, yours go on, and the old pair's carried to the rack (`Rack.place`). `SPARE`: a pair that's in somebody's hands isn't on the rack too.
+  Socks on the floor are `Barefoot.Litter`: they outlast the shoes going on and off. A pair can be put back by a click on the rack (`Rack.back`). A click the mod answers must be SUCCESS on the client: FAIL there, and the server never hears of it.
+- 3.7y: a new body has its regalia (`Regalia.now`) and shoes on before it's seen (`Handover`, `Rooms.in`). To check a swap: read every `item_model` round it, tick by tick, by rcon.
 - `HeistSize` (3.5w, `body/`) - every size toggle held at companion size in the vault; a new size toggle goes in its `SIZES`.
 - `ChaosBoss` - the Gem of Chaos's fight: every blow is shown before it lands. `#cxfight bm.bm` 1 keeps Stalkers away.
 - **Buttons are the mod's (the owner's rule).** A press goes as the mod's packet to `Ui.press`, which runs the compiled router at once: no

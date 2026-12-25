@@ -114,10 +114,27 @@ public final class Regalia {
 
 	static Set<Entity> set(String tag) { Set<Entity> e = Present.entities(tag); return e == null ? Set.of() : e; }
 
+	/** (life/Handover) the pieces of one that's being changed for its other body: they're let be */
+	private static final Set<Entity> HELD = Collections.newSetFromMap(new java.util.WeakHashMap<>());
+	/** the pieces f has on (none, if it's no Champion) */
+	public static List<Entity> of(Entity f) {
+		List<Entity> o = new ArrayList<>(); if (pid == null || sb == null) return o; Faces.sb = sb; Integer me = Faces.get(f, pid); if (me == null) return o;
+		for (Champ c : champs) if (f.entityTags().contains(c.tag)) for (Piece p : c.pieces) for (Entity d : set(p.a)) if (!d.isRemoved() && d.level() == f.level() && me.equals(Faces.get(d, pid)) && d.distanceToSqr(f) < 144 && !o.contains(d)) o.add(d);
+		return o;
+	}
+	public static void hold(java.util.Collection<Entity> all) { HELD.addAll(all); }
+	/** dressed this moment, and not at the next second. The owner: "Regalia also flashes when a follower is summoned or dismissed in their room" */
+	public static List<Entity> now(net.minecraft.world.entity.LivingEntity f) {
+		if (!(f.level() instanceof ServerLevel lvl) || champs.isEmpty() || pid == null || sb == null || Glue.flag(lvl.getServer(), "#noregalia")) return List.of();
+		Honours.fresh(lvl.getServer()); Faces.sb = sb;
+		if (!f.entityTags().contains("bm.champ")) return List.of();
+		for (Champ c : champs) if (f.entityTags().contains(c.tag) && f.getType() == c.type) try { one(c, f, lvl, lvl.getServer().getFunctions().getGameLoopSender(), lvl.getServer(), new java.util.HashSet<>()); } catch (Exception e) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: a Champion's regalia failed ({})", c.k, e); }
+		return of(f);
+	}
 	static void second(MinecraftServer s) {
 		// (the mark: every piece loaded is doomed unless a Champion keeps it)
 		Set<Entity> doomed = Collections.newSetFromMap(new IdentityHashMap<>());
-		for (Entity e : set("bm.chp")) if (!e.isRemoved() && e instanceof net.minecraft.world.entity.Display.ItemDisplay) doomed.add(e);
+		for (Entity e : set("bm.chp")) if (!e.isRemoved() && e instanceof net.minecraft.world.entity.Display.ItemDisplay && !HELD.contains(e)) doomed.add(e);
 		CommandSourceStack base = s.getFunctions().getGameLoopSender();
 		for (Champ c : champs) {
 			Set<Entity> hosts = Present.entities(c.tag);
