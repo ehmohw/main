@@ -138,7 +138,7 @@ final class Trimmings {
 		}
 	}
 	/** (the owner: "Stockings got hung behind an armor stand") is there anything stood in front of that bit of wall? */
-	private static boolean open(ServerLevel lv, BlockPos c, Direction side) {
+	static boolean open(ServerLevel lv, BlockPos c, Direction side) {
 		var box = new net.minecraft.world.phys.AABB(c).expandTowards(0, -1, 0).expandTowards(side.getStepX() * 0.6, 0, side.getStepZ() * 0.6).inflate(0.25, 0, 0.25);
 		for (Entity e : lv.getEntities((Entity) null, box, e -> !e.isRemoved() && !e.isInvisible() && !e.entityTags().contains(Rooms.ANCHOR) && (e instanceof net.minecraft.world.entity.decoration.ArmorStand a && !a.isMarker() || e instanceof net.minecraft.world.entity.vehicle.VehicleEntity || e instanceof net.minecraft.world.entity.decoration.ItemFrame f && f.getDirection().getAxis().isVertical()))) return false;
 		BlockPos d = c.below(); var low = lv.getBlockState(d);

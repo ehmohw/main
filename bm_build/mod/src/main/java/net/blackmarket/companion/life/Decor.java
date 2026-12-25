@@ -54,7 +54,7 @@ public final class Decor {
 	record Spot(Vec3 at, Vec3 box, float yaw) {}
 	/** the owner: "ensure the wall decor checks for item frames, paintings, and signs": is that bit of wall free? (A sign's a block, though you can walk through it; a painting's as big as it's drawn, not only where it was hung) */
 	static boolean clear(ServerLevel lv, BlockPos cell) {
-		return lv.getBlockState(cell).isAir() && lv.getEntitiesOfClass(net.minecraft.world.entity.decoration.HangingEntity.class, new AABB(cell).deflate(0.02), e -> !e.isRemoved()).isEmpty();
+		return !Arms.kept(cell) && lv.getBlockState(cell).isAir() && lv.getEntitiesOfClass(net.minecraft.world.entity.decoration.HangingEntity.class, new AABB(cell).deflate(0.02), e -> !e.isRemoved()).isEmpty();
 	}
 	static Spot wall(ServerLevel lv, Piece x, BlockPos on, Direction side) {
 		BlockPos b = on.relative(side);
