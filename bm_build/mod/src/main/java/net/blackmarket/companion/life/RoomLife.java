@@ -163,7 +163,7 @@ public final class RoomLife {
 				case "nap" -> nap(lv, l, st);
 				case "coffee", "potion" -> Brew.go(lv, l, st, a);
 				case "jitters" -> Brew.over(l, st);
-				case "ballet" -> { if (!l.r.key.equals("emma") && !l.r.key.equals("ava")) yield false; Reactions.ballet = true; Duo.later(60, () -> Reactions.ballet = false); yield start(lv, l, st, "dance"); }
+				case "ballet" -> { if (!l.r.key.equals("emma") && !l.r.key.equals("ava")) yield false; Reactions.ballet = true; Duo.later(300, () -> Reactions.ballet = false); yield start(lv, l, st, "dance"); }
 				case "bell", "clock", "cake", "pot", "water", "ghast", "note", "golem", "statue", "egg", "press" -> Fiddle.go(lv, l, st, a);
 				case "hair", "blush", "lotion", "cream", "teeth", "clean", "loo", "lift" -> Care.may(l, st, a) && care(l, st, a);
 				case "pray" -> { BlockPos b = l.scan.cross != null ? l.scan.cross : l.scan.window != null ? l.scan.window : l.scan.beds.isEmpty() ? null : l.scan.beds.get(0); yield b != null && go(l, st, "pray", b, nearest(l, b, 1.4), 200); }

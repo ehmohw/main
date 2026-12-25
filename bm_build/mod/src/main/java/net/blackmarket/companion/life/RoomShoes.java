@@ -133,7 +133,7 @@ final class RoomShoes {
 
 	/** (Rooms.scan) is this shelf for shoes, and not for ornaments? It's down on the floor with nothing on it, and somebody who goes barefoot lives here */
 	static boolean rack(ServerLevel lv, BlockPos b, Rooms.Room r) {
-		if (disabled() || !low(lv, b) || !((ShelfBlockEntity) lv.getBlockEntity(b)).isEmpty()) return false;
+		if (disabled() || !low(lv, b) || !((ShelfBlockEntity) lv.getBlockEntity(b)).isEmpty() && !Rack.stood(b)) return false;      // (or with shoes on it already: one thing of yours on there doesn't make it a shelf for ornaments)
 		if (Barefoot.goes(r.key)) return true;
 		for (Rooms.Live o : Rooms.LIVE.values()) if (o.scan != null && Barefoot.goes(o.r.key) && o.scan.cells.contains(b)) return true;
 		return false;

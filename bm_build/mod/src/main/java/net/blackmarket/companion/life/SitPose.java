@@ -205,7 +205,7 @@ public final class SitPose {
 	/** (Care) where the puff is: on that cheek, or in its hand; dabbing (her cheeks are painted about there, on the front of her face) */
 	public static Vector3f puff(Rig r, Pose p, float t, float clock) {
 		int i = p.hold, s = i == 0 ? -1 : 1; float at = t >= 125 ? key(t, 142, 0, 154, 1, 200, 1, 212, 0) : key(t, 26, 0, 40, 1, 96, 1, 108, 0), dab = 0.02f * (float) Math.sin(clock * 0.45);
-		return new Vector3f(p.hand[i]).add(-s * 0.03f, 0.03f, 0.03f).lerp(new Vector3f(s * (0.155f + dab), r.shY * r.k + (r.fore ? 0.235f : 0.215f) + dab * 0.6f, 0.27f).rotateX(0.05f), smooth((at - 0.8f) / 0.2f));
+		return new Vector3f(p.hand[i]).add(-s * 0.03f, 0.03f, 0.03f).lerp(new Vector3f(s * (0.155f + dab), r.shY * r.k + (r.fore ? 0.165f : 0.185f) + dab * 0.6f, 0.27f).rotateX(0.05f), smooth((at - 0.8f) / 0.2f));
 	}
 	/** a bit of color: a pot of it in one hand, dabbed on the cheek on the other side; and then the other way about. (An arm that went across to the far cheek went through its chin: each hand sees to its own) */
 	static Pose blush(Rig r, float t, float clock) {
@@ -214,7 +214,7 @@ public final class SitPose {
 		float at = second ? key(t, 142, 0, 154, 1, 200, 1, 212, 0) : key(t, 26, 0, 40, 1, 96, 1, 108, 0), dab = 0.025f * (float) Math.sin(clock * 0.45);
 		for (int i = 0; i < 2; i++) {
 			int s = i == 0 ? -1 : 1; boolean brush = (i == 1) == second;
-			Vector3f pot = new Vector3f(s * 0.12f, waist + 0.50f * tall, 0.36f), low = new Vector3f(-s * 0.02f, waist + 0.58f * tall, 0.40f), cheek = r.fore ? new Vector3f(s * (0.21f + dab), sh + 0.20f + dab, 0.36f) : new Vector3f(s * (0.15f + dab), sh + 0.27f + dab, 0.37f), rest = new Vector3f(s * 0.20f, waist + 0.16f, 0.24f);
+			Vector3f pot = new Vector3f(s * 0.12f, waist + 0.50f * tall, 0.36f), low = new Vector3f(-s * 0.02f, waist + 0.58f * tall, 0.40f), cheek = r.fore ? new Vector3f(s * (0.21f + dab), sh + 0.13f + dab, 0.36f) : new Vector3f(s * (0.15f + dab), sh + 0.24f + dab, 0.37f), rest = new Vector3f(s * 0.20f, waist + 0.16f, 0.24f);
 			Vector3f hand = brush ? low.lerp(cheek, at) : pot;
 			arm(p, r, i, hand.lerp(new Vector3f(s * 0.05f, waist + 0.52f * tall, 0.38f), swap).lerp(rest, show), body, waist, new Vector3f(s * 0.75f, -0.7f, 0.1f));
 		}
