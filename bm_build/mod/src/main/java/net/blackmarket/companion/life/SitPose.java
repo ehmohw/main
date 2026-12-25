@@ -306,12 +306,19 @@ public final class SitPose {
 	}
 
 	/** (3.7p) a broom in both hands, one over the other: to and fro in front of it, and a step's worth of a turn with each */
+	/** (3.8d) where the broom is: its bristles' foot, out in front past her skirt and to and fro along the floor, and the way it goes up from there; and its size. The owner: "Emma's broom clipping into her body": it hung straight down from her hands */
+	static Vector3f[] broom(Rig r, float clock) {
+		float a = (float) Math.sin(clock * 0.17), sh = r.shY * r.k, len = (r.shY - r.palmY) * r.k, x = -0.34f * len, y = sh - 0.75f * len, z = 0.62f * len + 0.10f;      // (its right hand)
+		Vector3f foot = new Vector3f(x + 0.20f * a, 0.03f, z + 0.48f * y), way = new Vector3f(x, y, z).sub(foot).normalize();
+		return new Vector3f[] { foot, way, new Vector3f(x, y, z) };
+	}
+	static float broomSize(Rig r) { return Math.min(0.92f, (r.shY * r.k - 0.07f) * 1.11f / 1.669f); }
 	static Pose sweep(Rig r, float t, float clock) {
-		float a = (float) Math.sin(clock * 0.17); Pose p = stand(r, 9 + 2 * a); float waist = r.waist * r.k, tall = (r.shY - r.waist) * r.k;
-		Quaternionf body = p.to.get("body");
-		arm(p, r, 1, new Vector3f(0.05f - 0.05f * a, waist + 0.62f * tall, 0.36f), body, waist);
-		arm(p, r, 0, new Vector3f(-0.06f + 0.10f * a, waist + 0.16f * tall, 0.42f), body, waist);
-		p.to.put("head", new Quaternionf().rotateX(16 * D).rotateY(9 * a * D));
+		float a = (float) Math.sin(clock * 0.17); Pose p = stand(r, 5 + a); float waist = r.waist * r.k;
+		Quaternionf body = p.to.get("body"); Vector3f[] b = broom(r, clock);
+		arm(p, r, 0, b[2], body, waist);
+		arm(p, r, 1, new Vector3f(b[2]).add(new Vector3f(b[1]).mul(0.34f * (r.shY - r.palmY) * r.k)), body, waist);
+		p.to.put("head", new Quaternionf().rotateX(14 * D).rotateY(9 * a * D));
 		return p;
 	}
 	/** a spyglass, up at the sky: held in front of its own shoulder, the other hand under it; and slowly round, from one star to the next */

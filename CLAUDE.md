@@ -436,6 +436,8 @@ host by `Bodies.kin` (a shared tag stem, NPC with NPC), so a new display that is
   - `Care.holds(..., true)`: sat on a step with a cup, a bite or a book in its hands (`SitPose.seated`), never the pack's seat with a thing hung in the air.
 - `Arms` (3.8c) - Celi, Leo, Democratus, Tulvir, the Chef, the Lightbringer and the Sovereign put their weapons by at home: an empty shelf, hung on a wall (`hangs`), or leant on one. A picture, so there's nothing to take; what's behind it gone, or its owner, and so is it. `/bmcompanion town arms`. A new weapon: a line in `KINDS`, measured off its model.
   The hand's empty by the model `hung_up` (never a `relax_` one: `HomeWear` turns those back into Leo's trident). Apophiss's mace is the end of his tail. `-Dbmcompanion.hang=true`: everybody hangs theirs.
+- 3.8d: **anything worn on a bone** (glasses, hats, a snack in a mouth) sets `Prop.bone` and is summoned with `Props.WORN` (`teleport_duration:2`); `Props.worn` puts it there, turned with it, in `Glue.beforeSend`. Put there any later, or facing its own way, it jitters. The broom's place is `SitPose.broom` (both hands go to it, never it to the hands).
+  `RoomLife.browse` - reading at a bookshelf (chiseled ones with books first). Flowers are given with a plain right-click; one gift a day, or 24000 ticks if the clock's stopped.
 - `HeistSize` (3.5w, `body/`) - every size toggle held at companion size in the vault; a new size toggle goes in its `SIZES`.
 - `ChaosBoss` - the Gem of Chaos's fight: every blow is shown before it lands. `#cxfight bm.bm` 1 keeps Stalkers away.
 - **Buttons are the mod's (the owner's rule).** A press goes as the mod's packet to `Ui.press`, which runs the compiled router at once: no

@@ -75,6 +75,7 @@ public final class Glue {
 		net.blackmarket.companion.life.HomeWear.each(level);
 		net.blackmarket.companion.life.Arms.each(level);
 		net.blackmarket.companion.life.ChaosGem.syncParts(level);
+		net.blackmarket.companion.life.Life.worn(level);
 		Honours.afterBones(level);
 	}
 

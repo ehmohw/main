@@ -117,8 +117,8 @@ public final class Eyewear {
 		t.putFloat("x", -(e[0] - 8) / 16); t.putFloat("y", (e[1] - 8) / 16); t.putFloat("z", -(e[2] - 8) / 16 + (0.2f * s + 0.25f) / 16); t.putFloat("s", s); t.putFloat("rx", -e[4]);      // (a display's drawn half a turn round from its model)
 		CustomData.set(DataComponents.CUSTOM_DATA, it, t);
 		On o = new On(); o.f = f; o.kind = kind; o.bone = head; o.look = String.valueOf(head.getSlot(0).get().get(DataComponents.ITEM_MODEL));
-		o.p = new Props.Prop(); o.p.from = head.position(); o.p.landed = true;
-		o.p.e = Props.spawn(lv, head.position(), "item_display:\"none\",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0f,0f,0f]}");
+		o.p = new Props.Prop(); o.p.from = head.position(); o.p.landed = true; o.p.bone = head; o.p.dur = Integer.MAX_VALUE;
+		o.p.e = Props.spawn(lv, head.position(), Props.WORN);
 		if (o.p.e == null) { RETRY.put(f, Life.now + 20); return; }
 		o.p.e.getSlot(0).set(it); Props.ALL.add(o.p);
 		On was = ON.put(f, o); if (was != null && was.p != null) was.p.discard();
@@ -133,7 +133,6 @@ public final class Eyewear {
 			On o = it.next().getValue();
 			boolean gone = o.p.e == null || o.p.e.isRemoved() || o.bone.isRemoved();
 			if (gone) { o.p.discard(); it.remove(); continue; }                                       // (its body's gone, or been changed: with it, and on again if there's a new one)
-			o.p.e.setPos(o.bone.position());
 		}
 		if (Life.now % 40 == 0) RETRY.keySet().removeIf(Entity::isRemoved);
 		if (worn.isEmpty() && ON.isEmpty()) return;

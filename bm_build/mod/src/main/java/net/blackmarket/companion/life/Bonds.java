@@ -30,6 +30,7 @@ public final class Bonds {
 		public transient long lastBedSay = -1;         // (3.5t: the night it last said good night)
 		public long lastFedDay = -1;           // (3.5o: in-game day last fed — 1 meal per in-game day)
 		public long lastGiftDay = -1;          // (3.5q: in-game day last gifted — 1 themed gift per in-game day)
+		public long lastGiftAt = -100000;                    // (by the game's time: on a server whose clock's stopped, the day never turned)
 		public boolean foundFavFood;           // (3.5o: whether player has discovered its favorite food)
 		public int pets;
 		public Map<String, Integer> gifts = new HashMap<>();      // item -> how much it liked them all (love 3, like 1)
