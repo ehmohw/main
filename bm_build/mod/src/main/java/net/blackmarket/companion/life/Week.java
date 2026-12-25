@@ -114,6 +114,7 @@ public final class Week {
 		else Life.face(l.host, st.r, !female(l.r.key) ? "worried" : Life.chance(0.5) ? "blink" : "happy", 170);
 		Life.at(l.host, "particle minecraft:bubble_pop ~ ~1.1 ~ 0.3 0.2 0.3 0.01 2");
 		if (l == who) Life.at(l.host, "playsound minecraft:item.brush.brushing.generic neutral @a[distance=..8] ~ ~ ~ 0.2 1.6");
+		FootSpa.spaPedicure(p, l, who, other, st);   // [feet]
 	}
 	static void after(RoomLife.Party p) {
 		for (Rooms.Live l : p.who) {

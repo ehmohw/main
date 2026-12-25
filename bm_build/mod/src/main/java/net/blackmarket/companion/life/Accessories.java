@@ -69,12 +69,15 @@ public final class Accessories {
 		static Slot of(String id) { for (Slot s : values()) if (s.id.equals(id)) return s; return null; }
 	}
 
-	private record ItemDef(String key, Slot slot, String name, int color) {}
+	private record ItemDef(String key, Slot slot, String name, int color, String model) {
+		String itemModel() { return model != null ? model : "bm:acc_" + key; }
+	}
 
 	private static final Map<String, ItemDef> ALL = new LinkedHashMap<>();
 	private static final Map<Slot, List<ItemDef>> BY_SLOT = new LinkedHashMap<>();
-	private static void add(Slot slot, String key, String name, int color) {
-		ItemDef d = new ItemDef(key, slot, name, color);
+	private static void add(Slot slot, String key, String name, int color) { add(slot, key, name, color, null); }
+	private static void add(Slot slot, String key, String name, int color, String model) {
+		ItemDef d = new ItemDef(key, slot, name, color, model);
 		ALL.put(key, d);
 		BY_SLOT.computeIfAbsent(slot, k -> new ArrayList<>()).add(d);
 	}
@@ -122,12 +125,23 @@ public final class Accessories {
 		add(Slot.WRIST, "wrist_leather_cuff", "Studded Leather Cuff", 0xC89464);
 		add(Slot.WRIST, "wrist_watch", "Pocket-Watch Wristband", 0xE8D4A8);
 		add(Slot.WRIST, "wrist_sweatband", "Retro Sweatband", 0xF0A0A8);
-		// 7. Shoulder Buddies
-		add(Slot.BUDDY, "buddy_mini_bender", "Mini Bender Plush", 0xE8CFA8);
-		add(Slot.BUDDY, "buddy_mini_henry", "Mini Henry Plush", 0xFFB46A);
-		add(Slot.BUDDY, "buddy_mini_nia", "Mini Nia Plush", 0xC0A4E8);
-		add(Slot.BUDDY, "buddy_mini_gdoodle", "Mini Golden Doodle", 0xFFE478);
-		add(Slot.BUDDY, "buddy_mini_gem", "Mini Gem of Creativity", 0x8CEEFF);
+		// 7. Shoulder Buddies (mini models of existing followers!)
+		add(Slot.BUDDY, "buddy_mini_bender", "Mini Bender", 0xE8CFA8, "bm:doll_bender");
+		add(Slot.BUDDY, "buddy_mini_henry", "Mini Henry", 0xFFB46A, "bm:doll_henry");
+		add(Slot.BUDDY, "buddy_mini_nia", "Mini Nia", 0xC0A4E8, "bm:doll_nia");
+		add(Slot.BUDDY, "buddy_mini_gdoodle", "Mini Golden Doodle", 0xFFE478, "bm:doll_gdoodle");
+		add(Slot.BUDDY, "buddy_mini_gem", "Mini Gem of Creativity", 0x8CEEFF, "bm:doll_gem");
+		add(Slot.BUDDY, "buddy_mini_chaos", "Mini Gem of Chaos", 0xC868FF, "bm:doll_chaos");
+		add(Slot.BUDDY, "buddy_mini_emma", "Mini Emma", 0xFF9AC8, "bm:emma3d");
+		add(Slot.BUDDY, "buddy_mini_celi", "Mini Celi", 0x8CD4FF, "bm:doll_celi");
+		add(Slot.BUDDY, "buddy_mini_leo", "Mini Leo", 0x88B8FF, "bm:doll_leo");
+		add(Slot.BUDDY, "buddy_mini_ava", "Mini Ava", 0xFFE8A0, "bm:doll_ava");
+		add(Slot.BUDDY, "buddy_mini_pearlq", "Mini Queen Pearl", 0x7CE8D8, "bm:doll_pearlq");
+		add(Slot.BUDDY, "buddy_mini_keeper", "Mini Keeper", 0xFFE290, "bm:doll_keeper");
+		add(Slot.BUDDY, "buddy_mini_cecil", "Mini Cecil", 0xC8A0F0, "bm:doll_cecil");
+		add(Slot.BUDDY, "buddy_mini_capshun", "Mini Capshun", 0xB8E098, "bm:doll_capshun");
+		add(Slot.BUDDY, "buddy_mini_kettle", "Mini Kettle", 0xD8D8E4, "bm:doll_kettle");
+		add(Slot.BUDDY, "buddy_mini_bones", "Mini Bones", 0xEAE4D4, "bm:doll_bones");
 		// 8. Waist / Belt Charms
 		add(Slot.WAIST, "waist_pouch", "Utility Belt & Pouch", 0xD09A68);
 		add(Slot.WAIST, "waist_lantern", "Hip Lantern", 0xFFD270);
@@ -200,15 +214,14 @@ public final class Accessories {
 
 	private record Target(Display.ItemDisplay bone, String role) {}
 
-	private static Target targetBone(TamableAnimal f, Roster.F r, Slot slot) {
+	private static Target targetBone(TamableAnimal f, Roster.F r, Slot slot, java.util.Collection<? extends Entity> parts) {
 		if (f == null || r == null) return null;
 		String[] roles = switch (slot) {
 			case HAT, HAIR -> {
 				String h = r.j.get("bones") instanceof com.google.gson.JsonObject b && b.has("head") && !b.get("head").isJsonNull() ? b.get("head").getAsString() : "head";
 				yield new String[] { h, "head" };
 			}
-			case NECK, BACK, SCARF, BUDDY -> new String[] { "chest", "body", "core" };
-			case WAIST -> new String[] { "body", "chest", "core" };
+			case NECK, BACK, SCARF, BUDDY, WAIST -> new String[] { "chest", "body", "core" };
 			case WRIST -> {
 				if (r.kind.equals("quad") || r.kind.equals("fish") || r.kind.equals("bird") || r.key.equals("gem")) yield new String[] {};
 				yield new String[] { "forer", "armr", "arm" };
@@ -217,25 +230,41 @@ public final class Accessories {
 		for (String role : roles) {
 			Display.ItemDisplay d = Seat.part(f, role);
 			if (d != null && !d.isRemoved()) return new Target(d, role);
+			if (parts != null) {
+				for (Entity e : parts) {
+					if (e instanceof Display.ItemDisplay id && !id.isRemoved() && role.equals(Roster.role(r, id))) return new Target(id, role);
+				}
+			}
 		}
 		return null;
 	}
+	private static Target targetBone(TamableAnimal f, Roster.F r, Slot slot) { return targetBone(f, r, slot, null); }
 
-	private static float[] measure(Display.ItemDisplay bone, boolean unionAll) {
+	private static float[] measure(Display.ItemDisplay bone, boolean torso) {
 		float[][] boxes = Geom.boxesOf(bone);
 		if (boxes == null || boxes.length == 0) return null;
-		float[] big = boxes[0]; double most = -1;
+		// Prefer boxes straddling the bone's central XZ axis (0, 0) — this automatically ignores
+		// wings, capes, gown trains, pigtails, and skirt hem strips that would otherwise blow up scale!
+		List<float[]> core = new ArrayList<>();
 		for (float[] b : boxes) {
+			if (b[0] < 0.02f && b[3] > -0.02f && b[2] < 0.02f && b[5] > -0.02f && (b[3] - b[0]) > 0.08f && (b[5] - b[2]) > 0.08f) {
+				core.add(b);
+			}
+		}
+		if (core.isEmpty()) for (float[] b : boxes) core.add(b);
+		if (torso) {
+			// For torso/waist/neck/scarf/back: exclude flat wide skirt rings (h < 0.25 or h < 0.55 * w)
+			List<float[]> tall = new ArrayList<>();
+			for (float[] b : core) {
+				float w = b[3] - b[0], h = b[4] - b[1];
+				if (h >= 0.22f && h >= 0.52f * w) tall.add(b);
+			}
+			if (!tall.isEmpty()) core = tall;
+		}
+		float[] big = core.get(0); double most = -1;
+		for (float[] b : core) {
 			double v = (double) (b[3] - b[0]) * (b[4] - b[1]) * (b[5] - b[2]);
 			if (v > most) { most = v; big = b; }
-		}
-		if (unionAll || big[4] - big[1] < 0.6f * Math.max(big[3] - big[0], big[5] - big[2])) {
-			big = big.clone();
-			double cut = unionAll ? most * 0.15 : most * 0.2;
-			for (float[] b : boxes) {
-				double v = (double) (b[3] - b[0]) * (b[4] - b[1]) * (b[5] - b[2]);
-				if (v > cut) for (int i = 0; i < 3; i++) { big[i] = Math.min(big[i], b[i]); big[i + 3] = Math.max(big[i + 3], b[i + 3]); }
-			}
 		}
 		return big;
 	}
@@ -245,20 +274,37 @@ public final class Accessories {
 		Roster.F r = Roster.of(f);
 		if (r == null) return false;
 		Target t = targetBone(f, r, slot);
-		return t != null && measure(t.bone, slot != Slot.HAT && slot != Slot.HAIR) != null;
+		return t != null && measure(t.bone, slot != Slot.HAT && slot != Slot.HAIR && slot != Slot.WRIST) != null;
+	}
+
+	/** (Handover) detach f's current worn displays so Handover can hold them in place during a 2-tick body swap without flashing */
+	static List<Entity> hold(TamableAnimal f) {
+		List<Entity> out = new ArrayList<>();
+		Map<Slot, On> m = ON.remove(f);
+		if (m != null) for (On o : m.values()) if (o.p != null && o.p.e != null && !o.p.e.isRemoved()) {
+			Props.ALL.remove(o.p);
+			out.add(o.p.e);
+		}
+		return out;
 	}
 
 	/** (Handover, Arrivals) dress a newly spawned/swapped body immediately so there is zero flash */
-	static void now(TamableAnimal f, String owner) {
+	static List<Entity> now(TamableAnimal f, String owner) { return now(f, owner, null); }
+	static List<Entity> now(TamableAnimal f, String owner, java.util.Collection<? extends Entity> parts) {
 		load();
+		List<Entity> made = new ArrayList<>();
 		Crew.Info i = Crew.info(f);
-		if (i == null) return;
+		if (i == null) return made;
 		Map<String, String> m = worn.get(owner + "|" + i.key());
-		if (m == null || m.isEmpty()) return;
+		if (m == null || m.isEmpty()) return made;
 		for (var e : m.entrySet()) {
 			Slot s = Slot.of(e.getKey());
-			if (s != null && ALL.containsKey(e.getValue())) put(f, s, e.getValue());
+			if (s != null && ALL.containsKey(e.getValue())) {
+				Entity d = put(f, s, e.getValue(), parts);
+				if (d != null) made.add(d);
+			}
 		}
+		return made;
 	}
 
 	private static boolean hidden(TamableAnimal f, Life.S st, Slot slot, String key) {
@@ -277,20 +323,21 @@ public final class Accessories {
 		return false;
 	}
 
-	private static void put(TamableAnimal f, Slot slot, String key) {
+	private static Entity put(TamableAnimal f, Slot slot, String key) { return put(f, slot, key, null); }
+	private static Entity put(TamableAnimal f, Slot slot, String key, java.util.Collection<? extends Entity> parts) {
 		Roster.F r = Roster.of(f);
-		if (r == null || !(f.level() instanceof ServerLevel lv)) { RETRY.put(f, Life.now + 20); return; }
-		Target trg = targetBone(f, r, slot);
-		if (trg == null) { RETRY.put(f, Life.now + 100); return; }
-		float[] big = measure(trg.bone, slot != Slot.HAT && slot != Slot.HAIR);
-		if (big == null) { RETRY.put(f, Life.now + 100); return; }
+		if (r == null || !(f.level() instanceof ServerLevel lv)) { RETRY.put(f, Life.now + 5); return null; }
+		Target trg = targetBone(f, r, slot, parts);
+		if (trg == null) { RETRY.put(f, Life.now + 5); return null; }
+		float[] big = measure(trg.bone, slot != Slot.HAT && slot != Slot.HAIR && slot != Slot.WRIST);
+		if (big == null) { RETRY.put(f, Life.now + 10); return null; }
 		String boneTag = null;
 		for (String tag : trg.bone.entityTags()) if (tag.startsWith(r.pre) && (boneTag == null || tag.length() < boneTag.length())) boneTag = tag;
 		if (boneTag == null) boneTag = r.pre + trg.role;
 
-		float wx = Math.max(0.18f, big[3] - big[0]);
-		float hy = Math.max(0.18f, big[4] - big[1]);
-		float dz = Math.max(0.18f, big[5] - big[2]);
+		float wx = Math.max(0.12f, big[3] - big[0]);
+		float hy = Math.max(0.12f, big[4] - big[1]);
+		float dz = Math.max(0.12f, big[5] - big[2]);
 		float cx = -(big[0] + big[3]) / 2f;
 		float cz = -(big[2] + big[5]) / 2f;
 		float frontZ = -big[2];
@@ -303,48 +350,51 @@ public final class Accessories {
 		switch (slot) {
 			case HAT -> {
 				float w = Math.max(wx, dz);
-				s = w * 1.15f;
+				s = w * 1.12f;
 				y = topY;
 			}
 			case HAIR -> {
 				float w = Math.max(wx, dz);
-				s = w * 1.05f;
+				s = w * 1.04f;
 				y = topY;
 			}
 			case NECK -> {
-				s = Math.max(0.28f, wx * 0.92f);
-				y = topY - hy * 0.18f;
-				z = frontZ + 0.015f;
+				// Dainty collar-to-chest necklace hugging the front of the upper torso
+				s = Math.max(0.22f, Math.min(0.52f, wx * 0.78f));
+				y = topY - hy * 0.22f;
+				z = frontZ + 0.016f;
 			}
 			case BACK -> {
-				s = Math.max(0.32f, wx * 1.05f);
+				s = Math.max(0.26f, Math.min(0.65f, wx * 0.92f));
 				y = botY + hy * 0.54f;
-				z = backZ - 0.01f;
+				z = backZ - 0.008f;
 			}
 			case SCARF -> {
-				float w = Math.max(wx, dz);
-				s = Math.max(0.34f, w * 1.25f);
-				y = topY - hy * 0.06f;
+				// Inner ring is 0.55 x 0.375 -> hugs real torso collar snugly
+				s = Math.max(0.42f, Math.min(1.05f, Math.max(wx / 0.53f, dz / 0.36f)));
+				y = topY - 0.03f;
 			}
 			case WRIST -> {
 				float w = Math.max(wx, dz);
-				s = Math.max(0.18f, w * 1.45f);
-				y = botY + hy * 0.24f;
+				s = Math.max(0.16f, Math.min(0.55f, w / 0.36f));
+				y = botY + hy * 0.22f;
 			}
 			case BUDDY -> {
-				s = Math.max(0.28f, Math.min(0.55f, wx * 0.62f));
-				x = rightX + wx * 0.14f;
-				y = topY;
+				// Existing follower doll models have feet at y=0 (center y=8 -> 0.5*s above feet)
+				s = Math.max(0.24f, Math.min(0.42f, wx * 0.72f));
+				x = rightX + wx * 0.12f;
+				y = topY + s * 0.46f;
 			}
 			case WAIST -> {
-				float w = Math.max(wx, dz);
-				s = Math.max(0.32f, w * 1.18f);
-				y = botY + hy * 0.22f;
+				// Belt inner opening is 0.55 x 0.375 -> hugs real waist cleanly right above skirt/hips
+				s = Math.max(0.42f, Math.min(1.05f, Math.max(wx / 0.53f, dz / 0.36f)));
+				y = botY + 0.025f;
 			}
 			default -> s = 0.5f;
 		}
 
-		ItemStack it = Props.stack("bm:acc_" + key);
+		ItemDef def = ALL.get(key);
+		ItemStack it = Props.stack(def != null ? def.itemModel() : "bm:acc_" + key);
 		CompoundTag t = new CompoundTag();
 		t.putString("a", boneTag);
 		t.putBoolean("bmwear", true);
@@ -364,7 +414,7 @@ public final class Accessories {
 		o.p.bone = trg.bone;
 		o.p.dur = Integer.MAX_VALUE;
 		o.p.e = Props.spawn(lv, trg.bone.position(), Props.WORN);
-		if (o.p.e == null) { RETRY.put(f, Life.now + 20); return; }
+		if (o.p.e == null) { RETRY.put(f, Life.now + 5); return null; }
 		o.p.e.getSlot(0).set(it);
 		Props.ALL.add(o.p);
 
@@ -373,6 +423,7 @@ public final class Accessories {
 		if (was != null && was.p != null) was.p.discard();
 		RETRY.remove(f);
 		Bodies.soon();
+		return o.p.e;
 	}
 
 	/** (Life, every tick) keep every worn accessory attached, synced across form/outfit changes, and cleaned up on despawn */
@@ -423,10 +474,10 @@ public final class Accessories {
 		}
 	}
 
-	// ---------------------------------------------------------------- item & right-click handing
+	// ---------------------------------------------------------------- item (legacy hand-in compat) & loom hook
 	static ItemStack piece(String key) {
 		ItemDef d = ALL.get(key);
-		ItemStack it = Props.stack("bm:acc_" + key);
+		ItemStack it = Props.stack(d.itemModel());
 		it.set(DataComponents.ITEM_NAME, Component.literal(d.name).withColor(d.color).withStyle(s -> s.withItalic(false)));
 		it.set(DataComponents.LORE, new ItemLore(List.of(
 			Component.literal(d.slot.label + " accessory").withColor(0xC8B8A0).withStyle(s -> s.withItalic(false)),
@@ -451,21 +502,20 @@ public final class Accessories {
 			String k = keyOf(p.getMainHandItem());
 			return k != null && handed(p, target, k) ? InteractionResult.SUCCESS : InteractionResult.PASS;
 		});
-		// (a loom in the room of someone with neither socks nor glasses still opens their Accessories Drawer)
+		// (a loom in the room of someone with neither socks nor glasses still opens their Accessories Hub)
 		net.fabricmc.fabric.api.event.player.UseBlockCallback.EVENT.register((player, level, hand, hit) -> {
 			if (level.isClientSide() || !(player instanceof ServerPlayer p) || !(level instanceof ServerLevel lv) || p.isSpectator() || hand != InteractionHand.MAIN_HAND || p.isSecondaryUseActive() || !lv.getBlockState(hit.getBlockPos()).is(Blocks.LOOM)) return InteractionResult.PASS;
 			Rooms.Live mine = null;
 			for (Rooms.Live l : Rooms.LIVE.values()) {
 				if (l.scan != null && l.r.owner.equals(p.getUUID().toString()) && l.r.dim.equals(lv.dimension().identifier().toString()) && (l.scan.cells.contains(hit.getBlockPos()) || l.scan.cells.contains(hit.getBlockPos().relative(hit.getDirection())))) {
 					if (Barefoot.goes(l.r.key) && !RoomShoes.disabled()) return InteractionResult.PASS;   // [feet]
-					if (Eyewear.fits(l.host)) return InteractionResult.PASS;
 					if (mine == null && l.host != null) mine = l;
 				}
 			}
 			if (mine == null) return InteractionResult.PASS;
 			Life.at(p, "playsound minecraft:block.barrel.open neutral @a[distance=..10] ~ ~ ~ 0.6 1.3");
 			at(p, mine);
-			page(p, mine, TAB.getOrDefault(p.getUUID(), Slot.HAT));
+			hub(p, mine);
 			return InteractionResult.SUCCESS;
 		});
 	}
@@ -484,11 +534,8 @@ public final class Accessories {
 			p.sendOverlayMessage(Component.literal(st.r.name + " can't wear " + d.slot.label.toLowerCase(java.util.Locale.ROOT) + ".").withColor(0xC8B090));
 			return true;
 		}
-		Map<String, String> cur = wornOf(st.f);
-		String was = cur == null ? null : cur.get(d.slot.id);
 		p.getMainHandItem().shrink(1);
 		wear(st, d.slot, key);
-		if (was != null && ALL.containsKey(was) && !p.isCreative()) Decor.give(p, piece(was));
 		String line = Dangers.word(st.r.key, "ac.on");
 		if (line != null) Words.say(p, st.f, line, Chatter.Kind.ANSWER, "", "");
 		return true;
@@ -497,23 +544,60 @@ public final class Accessories {
 	private static void wear(Life.S st, Slot slot, String key) {
 		String w = who(st.f, st.r.key);
 		if (w == null) return;
-		if (!Life.busy(st)) Life.gesture(st.f, "nod", 20, -1);
-		Life.at(st.f, "playsound minecraft:item.armor.equip_leather neutral @a[distance=..10] ~ ~ ~ 0.5 1.5");
-		Life.face(st.f, st.r, "happy", 80);
+		if (key == null) {
+			Map<String, String> m = worn.get(w);
+			if (m != null) { m.remove(slot.id); if (m.isEmpty()) worn.remove(w); }
+		} else {
+			worn.computeIfAbsent(w, k -> new HashMap<>()).put(slot.id, key);
+		}
 		dirty = true;
-		Duo.later(8, () -> {
-			if (key == null) {
-				Map<String, String> m = worn.get(w);
-				if (m != null) { m.remove(slot.id); if (m.isEmpty()) worn.remove(w); }
-			} else {
-				worn.computeIfAbsent(w, k -> new HashMap<>()).put(slot.id, key);
-			}
-			dirty = true;
-		});
+		if (!Life.busy(st)) Life.gesture(st.f, "nod", 20, -1);
+		Life.at(st.f, "playsound minecraft:item.armor.equip_leather neutral @a[distance=..10] ~ ~ ~ 0.5 " + (key == null ? "1.2" : "1.5"));
+		if (key != null) Life.face(st.f, st.r, "happy", 80);
 	}
 
-	// ---------------------------------------------------------------- tabbed drawer UI
+	// ---------------------------------------------------------------- two-level hub -> category drawer UI
 	static void at(ServerPlayer p, Rooms.Live l) { PAGE.put(p.getUUID(), l.id); }
+
+	static void hub(ServerPlayer p, Rooms.Live l) {
+		PAGE.put(p.getUUID(), l.id);
+		load();
+		String name = l.info().name();
+		Map<String, String> m = wornOf(l.r.owner, l.r.key);
+		int total = m == null ? 0 : m.size();
+		String gl = l.host == null ? null : Eyewear.on(l.host);
+		boolean hasSocks = Barefoot.goes(l.r.key) && !RoomShoes.disabled();   // [feet]
+
+		List<ActionButton> a = new ArrayList<>();
+		if (hasSocks) {   // [feet]
+			Laundry.at(p, l);   // [feet]
+			a.add(Hearts.btn(Component.literal("Socks").withColor(0xFF9AC8), "Pick socks from " + name + "'s drawer, or ask to take shoes/socks off.", Laundry.CODE, 200));   // [feet]
+		}   // [feet]
+		if (l.host != null && Eyewear.fits(l.host)) {
+			Eyewear.at(p, l);
+			a.add(Hearts.btn(Component.literal("Glasses" + (gl != null ? " •" : "")).withColor(0x9AD0FF), "Put glasses or sunglasses directly on " + name + ".", Eyewear.CODE + 1, 200));
+		}
+		for (Slot s : Slot.values()) {
+			if (l.host != null && !fits(l.host, s)) continue;
+			boolean has = m != null && m.containsKey(s.id);
+			a.add(Hearts.btn(Component.literal(s.label + (has ? " •" : "")).withColor(s.color),
+				"Browse " + s.label.toLowerCase(java.util.Locale.ROOT) + " for " + name + ".", CODE + 10 + s.ordinal(), 200));
+		}
+		if (total > 0) {
+			a.add(Hearts.btn(Component.literal("Take all accessories off (" + total + ")").withColor(0xFF9A9A), "Remove all worn accessories from " + name + ".", CODE + 3, 200));
+		}
+
+		String status = total == 0 && gl == null
+			? "Pick a category to dress " + name + ". Accessories go right on and stay on when summoned!"
+			: name + " is wearing " + (total + (gl != null ? 1 : 0)) + " item" + (total + (gl != null ? 1 : 0) == 1 ? "" : "s") + " right now — kept on at home and when summoned.";
+		var common = new CommonDialogData(
+			Component.literal(name + "'s Accessories").withColor(l.info().color()),
+			Optional.empty(), true, false, DialogAction.CLOSE,
+			List.of(new PlainMessage(Component.literal(status).withColor(0xD8D8D8), 300)),
+			List.of()
+		);
+		p.openDialog(Holder.direct(new MultiActionDialog(common, a, Optional.of(new ActionButton(new CommonButtonData(Component.literal("Close"), 150), Optional.empty())), 2)));
+	}
 
 	static void page(ServerPlayer p, Rooms.Live l, Slot tab) {
 		PAGE.put(p.getUUID(), l.id);
@@ -523,45 +607,25 @@ public final class Accessories {
 		Map<String, String> m = wornOf(l.r.owner, l.r.key);
 		String curKey = m == null ? null : m.get(tab.id);
 		ItemDef cur = curKey == null ? null : ALL.get(curKey);
-		int total = m == null ? 0 : m.size();
 
 		List<ActionButton> a = new ArrayList<>();
-		// Top navigation tabs: all 8 accessory categories + quick jumps to Glasses & Socks!
-		for (Slot s : Slot.values()) {
-			boolean active = s == tab;
-			boolean has = m != null && m.containsKey(s.id);
-			String label = (active ? "▸ " : "") + s.label + (has ? " •" : "");
-			a.add(Hearts.btn(Component.literal(label).withColor(active ? 0xFFFFFF : s.color),
-				active ? "Current tab." : "Switch to " + s.label + ".", CODE + 10 + s.ordinal(), 200));
-		}
-		if (l.host != null && Eyewear.fits(l.host)) {
-			Eyewear.at(p, l);
-			a.add(Hearts.btn(Component.literal("Glasses").withColor(0x9AD0FF), "Switch to the Glasses drawer.", Eyewear.CODE + 1, 200));
-		}
-		if (Barefoot.goes(l.r.key) && !RoomShoes.disabled()) {   // [feet]
-			Laundry.at(p, l);   // [feet]
-			a.add(Hearts.btn(Component.literal("Socks").withColor(0xFF9AC8), "Switch to the Sock drawer.", Laundry.CODE, 200));   // [feet]
-		}   // [feet]
-
-		// Remove controls
+		a.add(Hearts.btn(Component.literal("← Back to Accessories").withColor(0xFFD098), "Return to accessory categories.", CODE + 1, 200));
 		if (cur != null) {
-			a.add(Hearts.btn(Component.literal("Off, please (" + cur.name + ")").withColor(0x9AD0FF), "Take off the " + cur.name + " and hand it back.", CODE + 2, 200));
-		}
-		if (total >= 2) {
-			a.add(Hearts.btn(Component.literal("Take all accessories off (" + total + ")").withColor(0xFF9A9A), "Take off all worn accessories and hand them back.", CODE + 3, 200));
+			a.add(Hearts.btn(Component.literal("Off, please (" + cur.name + ")").withColor(0x9AD0FF), "Take off the " + cur.name + ".", CODE + 2, 200));
 		}
 
-		// Items in the selected tab
+		// Items in ONLY the selected category — click to equip/unequip directly!
 		List<ItemDef> items = BY_SLOT.getOrDefault(tab, List.of());
 		for (int i = 0; i < items.size(); i++) {
 			ItemDef d = items.get(i);
 			boolean on = cur != null && cur.key.equals(d.key);
 			a.add(Hearts.btn(Component.literal((on ? "✔ " : "") + d.name).withColor(d.color),
-				"Take out the " + d.name + " and right-click " + name + " to put it on.", CODE + 20 + i, 200));
+				on ? "Click to take the " + d.name + " off " + name + "." : "Click to put the " + d.name + " directly on " + name + ".", CODE + 20 + i, 200));
 		}
 
-		String status = (cur == null ? name + " isn't wearing any " + tab.label.toLowerCase(java.util.Locale.ROOT) + "." : name + " is wearing the " + cur.name + ".")
-			+ (total > 0 ? " (" + total + " accessory" + (total == 1 ? "" : " pieces") + " worn in total — kept on when summoned!)" : " Accessories stay on at home and when summoned.");
+		String status = cur == null
+			? name + " isn't wearing any " + tab.label.toLowerCase(java.util.Locale.ROOT) + ". Click one to put it right on."
+			: name + " is wearing the " + cur.name + ". Click another to swap, or click it again to take it off.";
 		var common = new CommonDialogData(
 			Component.literal(name + "'s " + tab.label).withColor(l.info().color()),
 			Optional.empty(), true, false, DialogAction.CLOSE,
@@ -580,7 +644,7 @@ public final class Accessories {
 		if (!(PAGE.get(p.getUUID()) instanceof String id) || !(Rooms.LIVE.get(id) instanceof Rooms.Live l) || !l.r.owner.equals(p.getUUID().toString())) return true;
 		int n = c - CODE;
 		Slot tab = TAB.getOrDefault(p.getUUID(), Slot.HAT);
-		if (n <= 1) { page(p, l, tab); return true; }
+		if (n <= 1) { hub(p, l); return true; }
 		if (n >= 10 && n < 10 + Slot.values().length) {
 			page(p, l, Slot.values()[n - 10]);
 			return true;
@@ -594,23 +658,23 @@ public final class Accessories {
 			if (st != null && st.lying != 0) { p.sendOverlayMessage(Component.literal(l.info().name() + " is asleep.").withColor(0xC8B090)); return true; }
 			if (st != null) wear(st, tab, null);
 			else { m.remove(tab.id); if (m.isEmpty()) worn.remove(l.r.owner + "|" + l.r.key); dirty = true; }
-			Decor.give(p, piece(k));
+			page(p, l, tab);
 			return true;
 		}
 		if (n == 3) {
 			load();
 			String w = l.r.owner + "|" + l.r.key;
 			Map<String, String> m = worn.get(w);
-			if (m == null || m.isEmpty()) { page(p, l, tab); return true; }
+			if (m == null || m.isEmpty()) { hub(p, l); return true; }
 			Life.S st = l.host == null ? null : Life.STATES.get(l.host);
 			if (st != null && st.lying != 0) { p.sendOverlayMessage(Component.literal(l.info().name() + " is asleep.").withColor(0xC8B090)); return true; }
-			for (String k : List.copyOf(m.values())) if (ALL.containsKey(k)) Decor.give(p, piece(k));
 			worn.remove(w); dirty = true;
 			if (st != null) {
 				if (!Life.busy(st)) Life.gesture(st.f, "nod", 20, -1);
 				Life.at(st.f, "playsound minecraft:item.armor.equip_leather neutral @a[distance=..10] ~ ~ ~ 0.5 1.2");
 			}
 			p.sendOverlayMessage(Component.literal("Took off all of " + l.info().name() + "'s accessories.").withColor(0x9AD0FF));
+			hub(p, l);
 			return true;
 		}
 		if (n >= 20) {
@@ -618,10 +682,28 @@ public final class Accessories {
 			int idx = n - 20;
 			if (idx >= items.size()) return true;
 			ItemDef d = items.get(idx);
-			ItemStack it = piece(d.key);
-			p.sendOverlayMessage(Component.literal(d.name + " — right-click " + l.info().name() + " to put it on.").withColor(d.color));
-			Decor.give(p, it);
-			Life.at(p, "playsound minecraft:block.wool.break neutral @a[distance=..10] ~ ~ ~ 0.5 1.4");
+			Life.S st = l.host == null ? null : Life.STATES.get(l.host);
+			if (st != null && st.lying != 0) { p.sendOverlayMessage(Component.literal(l.info().name() + " is asleep.").withColor(0xC8B090)); return true; }
+			if (l.host != null && !fits(l.host, tab)) { p.sendOverlayMessage(Component.literal(l.info().name() + " can't wear " + tab.label.toLowerCase(java.util.Locale.ROOT) + ".").withColor(0xC8B090)); return true; }
+			load();
+			String w = l.r.owner + "|" + l.r.key;
+			Map<String, String> m = worn.get(w);
+			boolean already = m != null && d.key.equals(m.get(tab.id));
+			String nextKey = already ? null : d.key;
+			if (st != null) {
+				wear(st, tab, nextKey);
+				if (nextKey != null) {
+					String line = Dangers.word(st.r.key, "ac.on");
+					if (line != null) Words.say(p, st.f, line, Chatter.Kind.ANSWER, "", "");
+				}
+			} else {
+				if (nextKey == null) { if (m != null) { m.remove(tab.id); if (m.isEmpty()) worn.remove(w); } }
+				else worn.computeIfAbsent(w, k -> new HashMap<>()).put(tab.id, nextKey);
+				dirty = true;
+				Life.at(p, "playsound minecraft:item.armor.equip_leather neutral @a[distance=..10] ~ ~ ~ 0.5 1.4");
+			}
+			p.sendOverlayMessage(Component.literal(nextKey == null ? "Took the " + d.name + " off " + l.info().name() + "." : "Put the " + d.name + " on " + l.info().name() + ".").withColor(d.color));
+			page(p, l, tab);
 			return true;
 		}
 		return true;

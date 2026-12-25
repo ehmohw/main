@@ -26,6 +26,7 @@ public class ToesMixin {
 		var d = it.get(DataComponents.CUSTOM_MODEL_DATA);
 		if (d == null || d.floats().size() <= ShoePose.TICKS || d.floats().get(ShoePose.TICKS) <= 0) return;
 		float t = (float) Math.floorMod(level.getGameTime() - d.floats().get(ShoePose.BEGAN).longValue(), 100000L) + Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
-		cir.setReturnValue(ShoePose.toes(t, d.floats().get(ShoePose.TICKS)));
+		int mode = d.floats().size() > ShoePose.MODE ? Math.round(d.floats().get(ShoePose.MODE)) : ShoePose.MODE_NORMAL;
+		cir.setReturnValue(ShoePose.toes(t, d.floats().get(ShoePose.TICKS), mode));
 	}
 }

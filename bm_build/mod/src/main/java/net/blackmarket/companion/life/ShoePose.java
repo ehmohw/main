@@ -153,14 +153,25 @@ public final class ShoePose {
 		return p;
 	}
 
-	/** which of a bare leg's floats say what (shoes_art.py has the same): how long its nails are; when its toes began to go (the world's time, of 100000); how they are, which the client works out as it draws them; and for how long they go */
+	/** which of a bare leg's floats say what (shoes_art.py has the same): length, wiggle start, toe pose, wiggle duration, flip-flop/slipper flap, sock grime, bare sole state, nail finish, jewelry style, toe wiggle mode */
 	public static final int LENGTH = 6, BEGAN = 7, TOES = 8, TICKS = 9;
-	/** how far a flip-flop's sole hangs (client: Flops) */
+	/** how far a flip-flop or slipper's sole hangs (client: Flops) */
 	public static final int FLAP = 10;
+	/** bare sole state (0 clean, 1 sand, 2 mud1, 3 mud2, 4 wet, 5 bandage), nail finish (0-3), jewelry (0-7), toe wiggle mode (0 normal, 1 splay, 2 startled) */
+	public static final int SOLE = 12, FINISH = 13, JEWEL = 14, MODE = 15;
+	public static final int MODE_NORMAL = 0, MODE_SPLAY = 1, MODE_STARTLED = 2;
 	/** once there and back, the big one and then the rest */
 	public static final int WIGGLE = 26;
 	/** how its toes are, t ticks into a wiggle of so many: from -8 to 8, and 0 is still. It comes on gently and dies away */
-	public static float toes(float t, float ticks) { return t <= 0 || t >= ticks ? 0 : 8 * smooth(t / 9) * smooth((ticks - t) / 11) * (float) Math.sin(2 * Math.PI * t / WIGGLE); }
+	public static float toes(float t, float ticks) { return toes(t, ticks, MODE_NORMAL); }
+	/** expanded toe vocabulary: 0 = alternating curl/lift (-8..8), 1 = wide toe-splay (+9..+12), 2 = rapid startled flutter */
+	public static float toes(float t, float ticks, int mode) {
+		if (t <= 0 || t >= ticks) return 0;
+		float env = smooth(t / 7) * smooth((ticks - t) / 9);
+		if (mode == MODE_SPLAY) return 8.5f + 3.5f * env * (0.65f + 0.35f * (float) Math.sin(Math.PI * t / 18.0));
+		if (mode == MODE_STARTLED) return 8 * env * (float) Math.sin(2 * Math.PI * t / 11.0);
+		return 8 * smooth(t / 9) * smooth((ticks - t) / 11) * (float) Math.sin(2 * Math.PI * t / WIGGLE);
+	}
 
 	/** the nail that's being done, t ticks in: from the big toe out, a stroke or two for each */
 	static Vector3f toe(Rig r, Pose p, int i, float t) {
@@ -219,6 +230,117 @@ public final class ShoePose {
 			for (int k = 0; k < 3; k++) p.to.put("wing_" + w[k] + sd, new Quaternionf(body).rotateY(-12 * s * D).rotateZ(-lift[k] * s * D));
 		}
 	}
+	/** standing idle habit: lifting right foot to rub arch/toes against opposite calf/ankle */
+	private static Pose rub(Rig r, float t, float clock) {
+		Pose p = new Pose(); float on = key(t, 0, 0, 10, 1, 48, 1, 60, 0);
+		float rub = (float) Math.sin(clock * 0.45) * 8 * on;
+		Quaternionf body = new Quaternionf().rotateZ(4 * on * D);
+		p.to.put("body", body); p.to.put("chest", body); p.to.put("skirt", new Quaternionf());
+		p.leg[0] = -28 * on + rub; p.leg[1] = 0;
+		legs(p, r, 0, 14 * on, 0);
+		p.to.put("head", new Quaternionf().rotateX(10 * on * D).rotateY(-8 * on * D));
+		return p;
+	}
+	/** standing idle habit: rising onto tiptoes to stretch arches, then rocking back onto heels */
+	private static Pose tiptoe(Rig r, float t, float clock) {
+		Pose p = new Pose();
+		float rise = key(t, 0, 0, 14, 1, 30, 1, 40, 0);
+		float rock = key(t, 40, 0, 50, 1, 66, 1, 76, 0);
+		p.shift.set(0, 0.08f * rise, 0);
+		Quaternionf body = new Quaternionf().rotateX((-5 * rise + 6 * rock) * D);
+		p.to.put("body", body); p.to.put("chest", body); p.to.put("skirt", new Quaternionf());
+		p.leg[0] = 10 * rise - 12 * rock; p.leg[1] = 10 * rise - 12 * rock;
+		legs(p, r, 0, 0, 0);
+		float waist = r.waist() * r.k();
+		arm(p, r, 0, new Vector3f(-0.34f - 0.08f * rise, waist + 0.14f * rise, 0.08f), body, waist);
+		arm(p, r, 1, new Vector3f(0.34f + 0.08f * rise, waist + 0.14f * rise, 0.08f), body, waist);
+		p.to.put("head", new Quaternionf().rotateX((-8 * rise + 12 * rock) * D));
+		return p;
+	}
+	/** seated barefoot habit: crossing right ankle over left knee to inspect polish or rub a sore arch */
+	private static Pose cross(Rig r, float t, float clock) {
+		Pose p = new Pose(); float down = down(r), drop = key(t, 0, 0, 12, down);
+		float on = key(t, 12, 0, 24, 1, 130, 1, 144, 0), rub = (float) Math.sin(clock * 0.28);
+		p.shift.set(0, -drop, 0); p.fold = drop / down;
+		Quaternionf body = new Quaternionf().rotateX((14 * on) * D).rotateY(-6 * on * D);
+		p.to.put("body", body); p.to.put("chest", body); p.to.put("skirt", new Quaternionf());
+		p.leg[0] = key(t, 0, 0, 12, -82) - 24 * on; p.leg[1] = key(t, 0, 0, 12, -82);
+		legs(p, r, drop, 22 * on, -4 * on);
+		float waist = r.waist() * r.k() - drop;
+		Vector3f right = new Vector3f(-0.26f, Math.max(0.10f, 0.72f - drop), 0.16f);
+		Vector3f left = new Vector3f(0.26f, Math.max(0.10f, 0.72f - drop), 0.16f);
+		right.lerp(new Vector3f(p.foot[0]).add(-0.06f, 0.06f + 0.04f * rub, -0.02f), on);
+		left.lerp(new Vector3f(p.foot[0]).add(0.06f, 0.05f - 0.03f * rub, -0.02f), on);
+		arm(p, r, 0, right, body, waist); arm(p, r, 1, left, body, waist);
+		p.to.put("head", new Quaternionf().rotateX((18 * on) * D).rotateY(-8 * on * D));
+		return p;
+	}
+	/** rare stubbed-toe 3-second comical one-footed hop holding foot */
+	private static Pose stub(Rig r, float t, float clock) {
+		Pose p = new Pose(); float on = key(t, 0, 0, 6, 1, 50, 1, 60, 0);
+		float hop = on * Math.abs((float) Math.sin(t * 0.42)) * 0.14f;
+		p.shift.set(0, hop, 0);
+		Quaternionf body = new Quaternionf().rotateX(20 * on * D).rotateZ(7 * on * D);
+		p.to.put("body", body); p.to.put("chest", body); p.to.put("skirt", new Quaternionf());
+		p.leg[0] = -68 * on; p.leg[1] = 6 * on;
+		legs(p, r, 0, 0, 0);
+		float waist = r.waist() * r.k();
+		arm(p, r, 0, new Vector3f(p.foot[0]).add(-0.05f, 0.05f, 0), body, waist);
+		arm(p, r, 1, new Vector3f(0.42f, waist + 0.18f, 0.08f), body, waist);
+		p.to.put("head", new Quaternionf().rotateX(22 * on * D));
+		return p;
+	}
+	/** campfire warming / towel-drying seated pose: legs extended forward, warming soles or patting dry */
+	private static Pose firewarm(Rig r, float t, float clock, boolean towel) {
+		Pose p = new Pose(); float down = down(r), drop = key(t, 0, 0, 12, down);
+		float on = key(t, 12, 0, 22, 1);
+		float sway = (float) Math.sin(clock * (towel ? 0.35 : 0.12));
+		p.shift.set(0, -drop, 0); p.fold = drop / down;
+		Quaternionf body = new Quaternionf().rotateX((towel ? 18 : -10) * on * D);
+		p.to.put("body", body); p.to.put("chest", body); p.to.put("skirt", new Quaternionf());
+		for (int i = 0; i < 2; i++) p.leg[i] = key(t, 0, 0, 12, -82) - (towel ? 14 : 6) * on + on * 5 * (float) Math.sin(clock * 0.14 + i * 2.1);
+		legs(p, r, drop, 0, 0);
+		float waist = r.waist() * r.k() - drop;
+		if (towel) {
+			Vector3f right = new Vector3f(p.foot[0]).add(-0.04f + 0.05f * sway, 0.08f, -0.02f);
+			Vector3f left = new Vector3f(p.foot[1]).add(0.04f - 0.05f * sway, 0.08f, -0.02f);
+			arm(p, r, 0, right, body, waist); arm(p, r, 1, left, body, waist);
+		} else {
+			arm(p, r, 0, new Vector3f(-0.36f, 0.05f, -0.28f), body, waist);
+			arm(p, r, 1, new Vector3f(0.36f, 0.05f, -0.28f), body, waist);
+		}
+		p.to.put("head", new Quaternionf().rotateX((towel ? 20 : -4) * on * D));
+		return p;
+	}
+	/** doormat standing sole-wipe (quick alternating brush forward/back) */
+	private static Pose wipe(Rig r, float t, float clock) {
+		Pose p = new Pose(); float on = key(t, 0, 0, 6, 1, 34, 1, 42, 0);
+		int foot = t < 20 ? 0 : 1;
+		float brush = (float) Math.sin(t * 0.75) * 18 * on;
+		Quaternionf body = new Quaternionf().rotateX(6 * on * D);
+		p.to.put("body", body); p.to.put("chest", body); p.to.put("skirt", new Quaternionf());
+		p.leg[foot] = brush; p.leg[1 - foot] = 0;
+		legs(p, r, 0, 0, 0);
+		p.to.put("head", new Quaternionf().rotateX(16 * on * D));
+		return p;
+	}
+	/** Hypno-Tron Channel 3: synchronized slow-motion barefoot tiptoe-march & heel-pop ballet on shared world clock */
+	private static Pose hypballet(Rig r, float t, float clock) {
+		Pose p = new Pose(); float on = smooth(t / 12f);
+		float phase = (float) Math.sin(clock * 0.14);
+		float lift = Math.max(0, phase), lift2 = Math.max(0, -phase);
+		p.shift.set(0, 0.07f * on * Math.abs(phase), 0);
+		Quaternionf body = new Quaternionf().rotateZ(4 * on * phase * D).rotateX(-3 * on * D);
+		p.to.put("body", body); p.to.put("chest", body); p.to.put("skirt", new Quaternionf());
+		p.leg[0] = -26 * on * lift; p.leg[1] = -26 * on * lift2;
+		legs(p, r, 0, 0, 0);
+		float waist = r.waist() * r.k();
+		arm(p, r, 0, new Vector3f(-0.42f, waist + 0.24f + 0.12f * lift, 0.12f), body, waist);
+		arm(p, r, 1, new Vector3f(0.42f, waist + 0.24f + 0.12f * lift2, 0.12f), body, waist);
+		p.to.put("head", new Quaternionf().rotateZ(-5 * on * phase * D).rotateX(-4 * on * D));
+		return p;
+	}
+
 	private static Pose pose(String name, String key, float el, float clock) {
 		String[] w = name.split("/");
 		Rig r = w.length < 5 ? null : of(key, w[4].equals("gown"));
@@ -227,6 +349,14 @@ public final class ShoePose {
 		if (w[1].endsWith("+")) return socks(r, w[1].substring(0, w[1].length() - 1), el + SAT, clock);          // (sat down already)
 		if (w[1].startsWith("sock")) return socks(r, w[1], el, clock);
 		if (w[1].equals("cream")) return cream(r, el, clock);
+		if (w[1].equals("rub")) return rub(r, el, clock);
+		if (w[1].equals("tiptoe")) return tiptoe(r, el, clock);
+		if (w[1].equals("cross")) return cross(r, el, clock);
+		if (w[1].equals("stub")) return stub(r, el, clock);
+		if (w[1].equals("firewarm")) return firewarm(r, el, clock, false);
+		if (w[1].equals("towel")) return firewarm(r, el, clock, true);
+		if (w[1].equals("wipe")) return wipe(r, el, clock);
+		if (w[1].equals("hypballet")) return hypballet(r, el, clock);
 		if (w[1].equals("rest")) { Pose p = at(r, false, TIMES.end + 2 + el, clock); p.fold = smooth(el / 14); return p; }      // (nothing to take off: straight down)
 		Pose p = at(r, w[2].equals("shelf"), w[1].equals("on") ? Math.max(0, times(r).end - el * BACK) : el, clock);
 		return w[3].equals("l") ? SitPose.mirror(p) : p;

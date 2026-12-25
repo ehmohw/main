@@ -42,6 +42,34 @@ sh.shade: It's got its own little ROOF! It's a towel HOUSE! | I'm in the shade, 
 sh.likes: pink | yellow | magenta
 sh.cold: COLD FLOOR! COLD COLD COLD! | Eep! The floor bit my toes!
 sh.wade: It's trying to CATCH me! It got one toe! | Hee! Come back here, ocean! I wasn't done!
+sh.tracks: Those footprints? Nope! Totally not mine! Maybe a VERY small bear walked in here! | Oops! I'll wipe the rug! Don't tell Mom!
+sh.wipe: Wipe, wipe, all clean! Not a speck of sand left! | Good thing we have a doormat!
+sh.soak: Ahhh... bubbles between my toes! This is the BEST! | Ooh, I'm staying right here till my toes turn into raisins!
+sh.soak_hot: Steam! Warm steam! Oh, I am MELTING! | Hot water on cold toes! Ten out of ten!
+sh.soak_scent: Ooh, it smells SO good in here! Fancy royal foot bath! | Petals! And bubbles! I'm basically at a spa!
+sh.towel_dry: Pat, pat, dry! All cozy and clean! | Dry toes! Ready for anything!
+sh.pier: Splish! Splash! Bet I can kick higher than you! | Hanging my feet off the dock is my favorite sport!
+sh.firewarm: Mmm, toasty toes! Don't get TOO close, right? | Warm fire, happy soles!
+sh.pedi: Hold still! I'm doing your pinky toe! ...Oops, that's mostly on the toe! | Ooh, fan them! Fan them so they dry!
+sh.dye: You picked {color}?! Ooh, sit tight, I'm painting them RIGHT NOW! | {color}! I LOVE it! Best color ever!
+sh.finish: WHOA! Look at my toes now! I'm NEVER putting shoes back on! | Fancy nail art! Everybody LOOK!
+sh.jewel: Ooh, shiny! Look how it catches the light when I wiggle! | Best gift EVER! It fits my ankle so nicely!
+sh.soft: Okay, I'm never leaving this block. My toes live here now. | Mmm, so soft! Like walking on clouds!
+sh.slime: BOING! Hahaha! It's squishy under my soles! | Wheee! Bouncy toes!
+sh.honey: EWW! Sticky! I'm STUCK! Lift, lift, LIFT! | Regret! Immediate sticky regret!
+sh.pebble: Ow, ow, pebble! Who left a sharp rock RIGHT there?! | Ouch! Hold on, checking my sole—okay, I'm fine!
+sh.slide: WHEEE! I ACTUALLY SLID! Did you SEE that?! | Sock-sliding CHAMPION! Coming through!
+sh.tickle: Hahaha! HEY! STOP! That TICKLES! I'm gonna get you back for that! | Eeep! Hahaha! No fair, my feet are ticklish! Tickle revenge is COMING!
+sh.lotion: Warm foot cream?! Oh, you're the BEST! My heels say thank you! | Mmm, that feels amazing after all that walking!
+sh.coldtoes: EEP! {other}, your toes are ICICLES! Get them off my leg! | Brr! {other}! Warm your feet up first!
+sh.warm: Ooh, a heated mat! I'm claiming this whole square! | Toasty floor! Nobody move me!
+sh.sore: Phew! Off come the shoes! My arches have been waiting ALL day for this! | Finally home! Time to kick these off and rest my feet!
+sh.stub: OW! Who put that right there?! ...Okay, I did. Ow ow ow! | Ouch! My poor pinky toe! I need a tiny bandage!
+hy.beach: The oak planks are so warm and sandy... watch out for that rug wave... | Mmm... ocean breeze in the living room...
+hy.spa: Purple... and lavender... swirl goes on every toe... so pretty... | Lotion... wiggle... dry... such nice toes...
+hy.ballet: Tiptoe... one, two... barefoot and light as a feather... | Heel up... soft steps... all together...
+hy.bfhyp: Barefoot and hypnotized... shoes are so silly... barefoot and hypnotized... | No shoes... no socks... just bare toes and swirls...
+hy.wake: Huh?! Wh—why are my shoes lined up in front of the TV?! Did I do that?! | Wait a second! When did I take my shoes off?! Don't look!
 @celi
 sh.shoes: You carried those around? In your bag? With your lunch? | Yeah, they're due a wash. Thanks.
 sh.puton: Now? Fine. Turn around. I don't know why. Just do it. | These? Okay. They're good for running. Are we running?
@@ -77,6 +105,34 @@ sh.shade: Shade. Finally, somebody around here with SENSE. | This spot's taken. 
 sh.likes: light_blue | blue | black
 sh.cold: Huh. Cold. Finally, something in this house I LIKE. | It's just a floor. ...Fine, I'm moving, but only because I want to.
 sh.wade: Is that all you've got, ocean? | Okay. Okay, that one was cold even for ME.
+sh.tracks: ...I'll mop it later. Don't look at me like that. | Mud on the rug. Fine. I see it. I'll clean it.
+sh.wipe: Sand off. Floor stays clean. | Good mat. Keeps the dirt at the door.
+sh.soak: Huh. Not bad. Better than boots all day. | Five minutes. Then I'm getting up. ...Maybe ten.
+sh.soak_cold: Ice water? Now THAT is a proper plunge. Claiming this one. | Cold soak. Perfect for sore arches.
+sh.soak_scent: Smells fancy. Don't tell anybody I liked it. | Alright, that's actually pretty nice.
+sh.towel_dry: Dry. Good. | Pat dry and done.
+sh.pier: Cool water. Not bad for a break. | Don't splash me or I'm splashing back.
+sh.firewarm: Warm fire on bare soles. Okay, I get the appeal. | Just warming my toes a minute.
+sh.pedi: Hold your foot still or you're getting stripes. | Don't move. Let it dry.
+sh.dye: {color}? Fine. Good pick, actually. Sit back. | You chose {color}. Let's see how it looks.
+sh.finish: Huh. Clean finish. Looks sharp. | Not bad at all. Actually pretty cool.
+sh.jewel: Sleek. Fits without getting in the way. Thanks. | Good taste. I'll keep it on.
+sh.soft: Okay... moss is pretty good under bare feet. Don't repeat that. | Soft floor. I'll stand here a second.
+sh.slime: Whoa—bouncy! Almost lost my balance! | Huh. Kinda fun.
+sh.honey: Ugh. Sticky. Why did I step on that barefoot. | Nope. Never stepping on honey again.
+sh.pebble: Tsk—sharp pebble. Walked it off. | Ow. Stupid gravel.
+sh.slide: Smooth floor. Clean slide. Nailed the landing. | Hah! Still got it.
+sh.tickle: HEY! Hahaha—stop that! Keep that feather away or I'll freeze your boots solid! | Gah—hahaha! Knock it off! You're asking for frostbite!
+sh.lotion: Warm cream? ...Okay, my heels actually needed that. Thanks. | Not bad. Feels better already.
+sh.coldtoes: Hey, {other}, watch the feet. Mine are colder anyway. | {other}, you call those cold? Amateur.
+sh.warm: Heated mat. I don't need it, I'm just testing it. | Warm under the heels. Decent.
+sh.sore: Ugh, boots off. We covered some ground today. | Finally. Arches are aching. Give me a minute.
+sh.stub: Ow! Who moved that?! ...Don't laugh. | Tsk. Stubbed my toe. Give me a bandage and shut up.
+hy.beach: Nice breeze in here... nobody move my banner... | Warm floor... good spot...
+hy.spa: Smooth... purple and lavender... steady hand... | Matching toes... feels nice...
+hy.ballet: Left, right... tiptoe... in step... | Quiet feet... keep the rhythm...
+hy.bfhyp: Barefoot and hypnotized... boots are too heavy anyway... | Barefoot and hypnotized... don't need shoes...
+hy.wake: ...Wait. Why are my boots in a neat row?! How long was I staring at that thing?! | Huh?! My boots are off! Nobody say a word!
 @ava
 sh.shoes: Goodness, is that my foot? What a clear impression I've made! | You brought me my shoes! I feel like somebody in a story.
 sh.puton: Dressed by my own footman! I could get used to this, honey. | These ones? You've got a good eye.
@@ -113,6 +169,34 @@ sh.shade: A bit of shade, and the sea to look at. I won't ask for another thing.
 sh.likes: cyan | white | purple
 sh.cold: Oh! That floor's like January. | Ooh, my goodness. Somebody ought to buy a rug.
 sh.wade: It still knows me. Listen to it. | Oh! That one had some reach!
+sh.tracks: Oh, heavens! Mud on my rug! Let me fetch a cloth right away! | Goodness, look at those little footprints! How embarrassing!
+sh.wipe: There, all clean before coming inside. Proper manners. | A good doormat saves so much sweeping.
+sh.soak: Oh, that is heavenly, honey. My feet feel ten years younger. | Lovely warm water. I could sit here all evening.
+sh.soak_hot: Steaming warm! Oh, my goodness, that goes right to the soul. | Just the right heat. Thank you, sweetheart.
+sh.soak_scent: Oh, what a gorgeous scent! You pamper us so, honey. | Petals in the water! Truly fit for a queen.
+sh.towel_dry: All patted dry. Soft and warm. | There, dry as can be.
+sh.pier: Just like sitting by the palace fountain, honey. | Listen to the water splash. So peaceful.
+sh.firewarm: Nothing finer than warming bare soles by a hearth. | Oh, that fire feels lovely on my toes.
+sh.pedi: Sit still, dear, let me get that coat even. | Gently now, fan them dry! Look how pretty!
+sh.dye: {color}? Oh, what a lovely choice, sweetheart! I'll put it on right now. | {color}! You have such wonderful taste, honey.
+sh.finish: Oh, how delicate! Look at that shimmer! | Simply gorgeous. Thank you, darling.
+sh.jewel: Oh, how pretty! Look at it shine around my ankle! | You spoil me, sweetheart. I adore it.
+sh.soft: Oh, my—soft as velvet under bare soles! | I could stand on this moss all afternoon.
+sh.slime: Oh! Good gracious, it bounces! | Hahaha, how silly and springy!
+sh.honey: Oh dear! Sticky! Sticky, sticky! | Mercy me, I am thoroughly glued!
+sh.pebble: Oh! Little pebble—quite sharp! | Goodness, mind the gravel barefoot!
+sh.slide: Whoop! Look at me sliding like a girl again! | Hahaha, don't tell the royal court I did that!
+sh.tickle: Hahaha! Oh, stop, stop! A queen has composure—hahaha—no she doesn't! | Oh, you rascal! Hahaha! Put that feather away!
+sh.lotion: Warm foot cream? Oh, sweetheart, you're an angel. My heels thank you. | How thoughtful! That eases every step we took today.
+sh.coldtoes: Oh! {other}, honey, your toes are freezing! | Mercy, {other}, tuck those chilly toes under the blanket!
+sh.warm: Oh, a warm rug! Pure bliss on a chilly night. | My soles are so cozy here.
+sh.sore: Oh, thank goodness we're home. Off come the shoes, and up go the feet. | What a long journey! My poor arches need a good rub.
+sh.stub: Oh! Ow, ow—my poor toe! A little bandage will fix it right up. | Goodness gracious! That corner jumped right out at me!
+hy.beach: Such lovely warm sand in the parlor... listen to the tide... | A peaceful shore... right by the carpet...
+hy.spa: Lavender and purple... how soothing... every toe neat... | Soft lotion... dreamy and warm...
+hy.ballet: Soft steps... graceful and bare... on tiptoe... | Rising light... all in unison...
+hy.bfhyp: Barefoot and hypnotized... slippers can wait... barefoot and hypnotized... | So much nicer barefoot... barefoot and hypnotized...
+hy.wake: Oh, my! When did I slip my shoes off in the middle of the room?! | Goodness gracious! My shoes are lined up like soldiers! How flustering!
 @pearlq
 sh.shoes: My deck shoes! Look at the state of 'em! That's a working foot, that is! | Aha! Evidence! Five toes, last seen heading for the kitchen!
 sh.puton: Captain's orders! On they go! | Ha! A fitting! Mind the toes, they're royalty!
@@ -148,6 +232,34 @@ sh.shade: A flag of my OWN! I've been promoted! | Shade! Somebody fetch me a dri
 sh.likes: red | yellow | orange
 sh.cold: YOW! Who put WINTER in the floor?! | Abandon ship! To the RUG!
 sh.wade: You'll have to do better than THAT, you old puddle! | HA! It got my hem! It's MISSED me!
+sh.tracks: Hah! Tracks on the rug! Good thing I'm the captain—I declare it nautical decor! | Whoops! Tracked the tide right across the cabin!
+sh.wipe: Scrubbed the soles at the gangplank! Clean deck! | Good doormat! Keeps the barnacles outside!
+sh.soak: Ahhh! Better than a warm harbor! | Now THIS is how a queen rests her sea legs!
+sh.soak_hot: Steaming hot! Like a tropical lagoon! | Oh yeah, that's the good stuff right there!
+sh.soak_scent: Sea-salt soak?! You remembered my favorite, sailor! | Smells like open water and luxury!
+sh.towel_dry: Dry as driftwood! Ready to roll! | Patted dry, shipshape!
+sh.pier: Dangling my feet off a pier! Takes me right back to port! | Splash! Splash! Best seat in the harbor!
+sh.firewarm: Toasting my soles by the galley fire! | Warm toes, happy captain!
+sh.pedi: Hold steady, matey, or I'll paint an anchor on your big toe! | Fan 'em dry! Look at that shine!
+sh.dye: {color}?! Bold choice, sailor! Putting it on right now! | {color}! Fit for a flagship!
+sh.finish: WHOA! Now THAT'S royal treasure! | Look at those toes gleam! Better than doubloons!
+sh.jewel: HA! Now THAT'S proper pirate-queen jewelry! | Look at that glint by my ankle! Love it!
+sh.soft: Soft as a hammock! My toes approve! | Oh, I'm anchoring right on this moss!
+sh.slime: WHOA! Bounce! Better than a choppy deck! | Hahaha! Springy soles!
+sh.honey: Blimey! Stuck fast! All hands to free my heel! | Sticky deck! Abort! Abort!
+sh.pebble: YOW! Sharp pebble! Worse than stepping on a barnacle! | Ow! Watch the gravel, barefoot crew!
+sh.slide: FULL SPEED AHEAD! Look at that sock slide! | Hahaha! Smoother than a freshly waxed deck!
+sh.tickle: HAHAHA! Mutiny! Put that feather down or you're swabbing the deck! | Hahaha! STOP! Royal feet are NOT for tickling!
+sh.lotion: Warm foot cream for the captain?! You're promoted, sailor! | Ahhh, my arches needed that after today's voyage!
+sh.coldtoes: YOW! {other}, your toes are icebergs! Dead ahead! | Brr! {other}, keep those frozen flippers on your own side!
+sh.warm: Warm floor mat! Best berth in the house! | Toasty soles, smooth sailing!
+sh.sore: Phew! Kick those boots off! What a march! | Home port at last! Time to rest these dogs!
+sh.stub: YOW! Who anchored that chest in the fairway?! | Ow! Stubbed my toe! Patch it up with a bandage!
+hy.beach: Ahoy... warm floorboards... sunny lagoon right indoors... | Smooth seas... sandy rug...
+hy.spa: Purple and lavender... matching fleet... shiny toes... | Smooth and dreamy... pampered captain...
+hy.ballet: Tiptoe across the deck... steady rhythm... all together... | Light feet... no boots...
+hy.bfhyp: Barefoot and hypnotized... boots overboard... barefoot and hypnotized... | Free toes... barefoot and hypnotized...
+hy.wake: Blow me down! When did I moor my shoes in front of the box?! | Huh?! Barefoot in the cabin! That blasted TV got me!
 @bender
 sh.tug: (grrrRRRrrr! This is the BEST GAME! He is winning! He is pulling SO GOOD!) | (tail going like a propeller. He's not letting go. He's NEVER letting go. He might let go.)
 sh.got: (a SHOE! Just LYING there! With NOBODY in it! It's the best day of his LIFE!) | (he's picked the left one. It's the one that smells more like somebody.) | (he took it very gently. Then he RAN.)
@@ -179,3 +291,31 @@ sh.puton: One, and the other. My, I'm very nearly walking. | You choose, and I'l
 sh.clean: Good as the day they were cut. | There. Not a mark on them, and it only took a bit of patience.
 sh.new: I've made myself another pair. The old ones have gone wandering. | A new pair, dear. I always cut two, in case.
 sh.old: Those? I've made others since. You keep them. They've grown attached to you. | Oh, there they are! I'd let go of them already, dear. They're yours.
+sh.tracks: Oh my, little footprints across the rug. I'll weave that right clean in a moment. | Dear me, I left my mark on the carpet.
+sh.wipe: Clean soles, neat home. | A brush on the mat and not a grain left.
+sh.soak: Oh, how soothing. Warm water round newly-found toes. | Every ripple feels like silk, dear.
+sh.soak_hot: Warm steam rising. How gentle on the soles. | I never knew warmth could feel like this.
+sh.soak_scent: Oh, what a sweet scent drifting up. Thank you, dear. | Petals and warmth—how thoughtful.
+sh.towel_dry: Patted dry and neat. | Warm and dry, dear.
+sh.pier: Letting my feet touch the water from the edge. How lovely. | Splish, splish. Every ripple is a little thread.
+sh.firewarm: Warm firelight on bare soles. I could sit here for hours. | Toasty and still, dear.
+sh.pedi: Hold still, dear—ten tidy strokes. | Gently fanned dry. What lovely work.
+sh.dye: {color}? What a charming shade, dear. I'll wear it gladly. | {color} it is. Let me sit and paint it on.
+sh.finish: Oh, look how it catches the lantern light! | A delicate little finish. I adore it.
+sh.jewel: Oh, how lovely around my ankle. A gleaming little thread. | Thank you, dear. I'll wear it proudly.
+sh.soft: Oh, moss feels like spun velvet underfoot. | Soft as freshly carded wool, dear.
+sh.slime: Oh! My goodness, it springs right back! | How lively underfoot!
+sh.honey: Oh dear, quite sticky indeed! | Well, that certainly holds on to one's toes.
+sh.pebble: Oh! A sharp little stone—I'm quite all right. | Mind the pebbles, dear.
+sh.slide: Oh! Goodness, look how far I glided! | A tidy little slide across the floor!
+sh.tickle: Oh! Hahaha—goodness, they're TICKLISH! I had no idea! | Hahaha! Dear me, stop that! Newly-made feet are far too sensitive!
+sh.lotion: Warm cream for my heels? Oh, how kind you are, dear. | That feels wonderful after walking on the earth.
+sh.coldtoes: Oh, {other}, dear, your toes are brisk! | Brr—{other}, let's warm those chilly feet up!
+sh.warm: A warm spot on the floor. Just like a sunbeam. | Cozy underfoot, dear.
+sh.sore: Oh, what a relief to let my feet rest at home. | A long walk deserves a quiet sit and a gentle rub.
+sh.stub: Oh! Ow—I do believe I found the corner with my toe! | A tiny bandage will mend it in no time.
+hy.beach: Warm sand woven into the floorboards... gentle tide... | Listening to the waves indoors...
+hy.spa: Lavender and purple threads... every nail neat... | Soothing... gleaming... all in rhythm...
+hy.ballet: Light on our toes... soft as silk... | Step by step... barefoot and serene...
+hy.bfhyp: Barefoot and hypnotized... shoes feel so heavy... barefoot and hypnotized... | No shoes at all... barefoot and hypnotized...
+hy.wake: Oh my! My shoes are set right by the screen! How very droll! | Goodness, did I slip them off while watching? How charmingly silly!

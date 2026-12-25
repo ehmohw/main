@@ -187,33 +187,36 @@ public final class Eyewear {
 		if (st == null || st.f.getOwner() != p && !Rooms.yours(p, st.f)) return false;
 		if (!fits(st.f)) { p.sendOverlayMessage(Component.literal(st.r.name + " hasn't got the face for glasses.").withColor(0xC8B090)); return true; }
 		if (st.lying != 0) { p.sendOverlayMessage(Component.literal(st.r.name + " is asleep.").withColor(0xC8B090)); return true; }
-		String was = on(st.f);
 		p.getMainHandItem().shrink(1);
 		wear(st, kind);
-		if (was != null && !p.isCreative()) Decor.give(p, pair(was));
 		Words.say(p, st.f, Dangers.word(st.r.key, kind.startsWith("sun_") ? "gl.sun" : "gl.on"), Chatter.Kind.ANSWER, "", "");
 		return true;
 	}
 	/** (kind null: off) */
 	private static void wear(Life.S st, String kind) {
 		String w = who(st.f, st.r.key); if (w == null) return;
+		if (kind == null) worn.remove(w); else worn.put(w, kind);
+		dirty = true;
 		if (!Life.busy(st)) Life.gesture(st.f, "nod", 20, -1);                                       // (its head down to them, and up with them on)
 		Life.at(st.f, "playsound minecraft:item.armor.equip_leather neutral @a[distance=..10] ~ ~ ~ 0.5 1.7");
-		Life.face(st.f, st.r, "happy", 80); dirty = true;
-		Duo.later(9, () -> { if (kind == null) worn.remove(w); else worn.put(w, kind); dirty = true; });
+		if (kind != null) Life.face(st.f, st.r, "happy", 80);
 	}
 
 	// ---------------------------------------------------------------- the drawer
 	static void at(ServerPlayer p, Rooms.Live l) { PAGE.put(p.getUUID(), l.id); }
 	private static void page(ServerPlayer p, Rooms.Live l) {
-		String name = l.info().name(), k = l.host == null ? null : on(l.host);
+		load();
+		String name = l.info().name(), k = l.host == null ? worn.get(l.r.owner + "|" + l.r.key) : on(l.host);
 		List<net.minecraft.server.dialog.ActionButton> a = new ArrayList<>();
-		Accessories.at(p, l); a.add(Hearts.btn(Component.literal("Accessories").withColor(0xFFD098), "Hats, necklaces, backpacks, scarves, hair, wrist, buddies, waist.", Accessories.CODE + 1, 200));
-		if (Barefoot.goes(l.r.key) && !RoomShoes.disabled()) { Laundry.at(p, l); a.add(Hearts.btn(Component.literal("Socks").withColor(0xFF9AC8), "Switch to the Sock drawer.", Laundry.CODE, 200)); }   // [feet]
-		if (k != null) a.add(Hearts.btn(Component.literal("Off, please").withColor(0x9AD0FF), "You get them back.", CODE + 2, 200));
-		int n = 0; for (var e : ALL.entrySet()) { a.add(Hearts.btn(Component.literal(e.getValue()).withColor(COLORS[n]), "Take a pair out, and right-click " + name + " with them.", CODE + 3 + n, 200)); n++; }
+		Accessories.at(p, l); a.add(Hearts.btn(Component.literal("← Back to Accessories").withColor(0xFFD098), "Return to accessory categories.", Accessories.CODE + 1, 200));
+		if (k != null) a.add(Hearts.btn(Component.literal("Off, please").withColor(0x9AD0FF), "Take the " + ALL.get(k) + " off " + name + ".", CODE + 2, 200));
+		int n = 0; for (var e : ALL.entrySet()) {
+			boolean eq = e.getKey().equals(k);
+			a.add(Hearts.btn(Component.literal((eq ? "✔ " : "") + e.getValue()).withColor(COLORS[n]), eq ? "Click to take them off " + name + "." : "Click to put the " + e.getValue() + " directly on " + name + ".", CODE + 3 + n, 200));
+			n++;
+		}
 		var common = new net.minecraft.server.dialog.CommonDialogData(Component.literal(name + "'s Glasses").withColor(l.info().color()), java.util.Optional.empty(), true, false, net.minecraft.server.dialog.DialogAction.CLOSE,
-			List.of(new net.minecraft.server.dialog.body.PlainMessage(Component.literal(k == null ? name + " hasn't any on." : name + " has the " + ALL.get(k) + " on.").withColor(0xD8D8D8), 300)), List.of());
+			List.of(new net.minecraft.server.dialog.body.PlainMessage(Component.literal(k == null ? name + " hasn't any on. Click a pair to put them right on." : name + " has the " + ALL.get(k) + " on. Click another to swap, or click again to take off.").withColor(0xD8D8D8), 300)), List.of());
 		p.openDialog(net.minecraft.core.Holder.direct(new net.minecraft.server.dialog.MultiActionDialog(common, a, java.util.Optional.of(new net.minecraft.server.dialog.ActionButton(new net.minecraft.server.dialog.CommonButtonData(Component.literal("Close"), 150), java.util.Optional.empty())), 2)));
 	}
 	public static boolean action(ServerPlayer p, int c) {
@@ -223,13 +226,33 @@ public final class Eyewear {
 		int n = c - CODE;
 		if (n <= 1) { page(p, l); return true; }
 		if (n == 2) {
-			String k = l.host == null ? null : on(l.host);
-			if (k == null || !(Life.STATES.get(l.host) instanceof Life.S st)) return true;
-			if (st.lying != 0) { p.sendOverlayMessage(Component.literal(l.info().name() + " is asleep.").withColor(0xC8B090)); return true; }
-			wear(st, null); if (ALL.containsKey(k)) Decor.give(p, pair(k)); return true;
+			load();
+			String k = l.host == null ? worn.get(l.r.owner + "|" + l.r.key) : on(l.host);
+			if (k == null) { page(p, l); return true; }
+			Life.S st = l.host == null ? null : Life.STATES.get(l.host);
+			if (st != null && st.lying != 0) { p.sendOverlayMessage(Component.literal(l.info().name() + " is asleep.").withColor(0xC8B090)); return true; }
+			if (st != null) wear(st, null);
+			else { worn.remove(l.r.owner + "|" + l.r.key); dirty = true; }
+			page(p, l);
+			return true;
 		}
 		List<String> all = List.copyOf(ALL.keySet()); if (n - 3 >= all.size()) return true;
-		ItemStack it = pair(all.get(n - 3)); p.sendOverlayMessage(it.getHoverName().copy().withColor(COLORS[n - 3])); Decor.give(p, it);
+		String pick = all.get(n - 3);
+		Life.S st = l.host == null ? null : Life.STATES.get(l.host);
+		if (st != null && st.lying != 0) { p.sendOverlayMessage(Component.literal(l.info().name() + " is asleep.").withColor(0xC8B090)); return true; }
+		if (l.host != null && !fits(l.host)) { p.sendOverlayMessage(Component.literal(l.info().name() + " hasn't got the face for glasses.").withColor(0xC8B090)); return true; }
+		load();
+		String cur = l.host == null ? worn.get(l.r.owner + "|" + l.r.key) : on(l.host);
+		String next = pick.equals(cur) ? null : pick;
+		if (st != null) {
+			wear(st, next);
+			if (next != null) Words.say(p, st.f, Dangers.word(st.r.key, next.startsWith("sun_") ? "gl.sun" : "gl.on"), Chatter.Kind.ANSWER, "", "");
+		} else {
+			if (next == null) worn.remove(l.r.owner + "|" + l.r.key); else worn.put(l.r.owner + "|" + l.r.key, next);
+			dirty = true;
+		}
+		p.sendOverlayMessage(Component.literal(next == null ? "Took the " + ALL.get(pick) + " off " + l.info().name() + "." : "Put the " + ALL.get(pick) + " on " + l.info().name() + ".").withColor(COLORS[n - 3]));
+		page(p, l);
 		return true;
 	}
 }

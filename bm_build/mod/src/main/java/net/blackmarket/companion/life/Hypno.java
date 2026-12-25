@@ -49,12 +49,13 @@ final class Hypno {
 	static boolean toggle(ServerPlayer p, ServerLevel lv, Entity hit) {
 		for (Display.ItemDisplay d : lv.getEntitiesOfClass(Display.ItemDisplay.class, hit.getBoundingBox().inflate(1.5), x -> x.entityTags().contains("bm.hput_" + hit.getStringUUID()) && screen(x))) {
 			if (!p.mayBuild() || !lv.mayInteract(p, hit.blockPosition())) return true;
+			if (HypnoFeet.tune(p, lv, d, p.getMainHandItem())) return true;   // [feet]
 			CompoundTag t = tag(d); boolean off = !t.getBooleanOr("off", false); t.putBoolean("off", off);
 			ItemStack it = d.getSlot(0).get().copy(); it.set(DataComponents.CUSTOM_DATA, CustomData.of(t)); it.set(DataComponents.ITEM_MODEL, Identifier.parse(off ? "bm:hypnotron_off" : "bm:hypnotron")); d.getSlot(0).set(it);
 			Life.at(d, "playsound minecraft:block.lever.click neutral @a[distance=..12] ~ ~ ~ 0.6 " + (off ? "0.8" : "1.2"));
 			Life.at(d, "playsound minecraft:block.beacon." + (off ? "deactivate" : "activate") + " neutral @a[distance=..12] ~ ~ ~ 0.25 1.8");
 			p.sendOverlayMessage(Component.literal(off ? "Hypno-Tron: off" : "Hypno-Tron: on").withColor(off ? 0xA0A0B0 : 0xC8A0FF));
-			if (off) { for (Watch w : List.copyOf(ON)) if (w.tv == d) drop(w, true); boolean first = true; for (Stuck s : List.copyOf(STUCK)) if (s.tv == d) { STUCK.remove(s); if (!s.st.f.isRemoved()) Trance.rouse(who(s.owner), s.st.f, first); first = false; } }
+			if (off) { for (Watch w : List.copyOf(ON)) if (w.tv == d) drop(w, true); boolean first = true; for (Stuck s : List.copyOf(STUCK)) if (s.tv == d) { STUCK.remove(s); if (!s.st.f.isRemoved()) { Trance.rouse(who(s.owner), s.st.f, first); HypnoFeet.rouse(who(s.owner), s.st); } first = false; } }   // [feet] was: if (off) { for (Watch w : List.copyOf(ON)) if (w.tv == d) drop(w, true); boolean first = true; for (Stuck s : List.copyOf(STUCK)) if (s.tv == d) { STUCK.remove(s); if (!s.st.f.isRemoved()) Trance.rouse(who(s.owner), s.st.f, first); first = false; } }
 			else Duo.later(30, () -> { if (lit(d)) gather(d, lv, true); });
 			return true;
 		}
@@ -131,12 +132,12 @@ final class Hypno {
 			float yaw = Care.toward(st.f.position(), w.tv.position());
 			Life.end(st);
 			if (w.shaded) { Life.gesture(st.f, "shake", 24, -1); continue; }                             // (nothing much on, from in there)
-			if (under) { Trance.sink(who(w.owner), st.f, w.owner, 3600 + Rooms.rnd(3600)); Stuck k = new Stuck(); k.st = st; k.tv = w.tv; k.owner = w.owner; k.yaw = yaw; STUCK.add(k); }
+			if (under) { Trance.sink(who(w.owner), st.f, w.owner, 3600 + Rooms.rnd(3600)); Stuck k = new Stuck(); k.st = st; k.tv = w.tv; k.owner = w.owner; k.yaw = yaw; STUCK.add(k); HypnoFeet.enter(st, w.tv, w.owner); }   // [feet] was: if (under) { Trance.sink(who(w.owner), st.f, w.owner, 3600 + Rooms.rnd(3600)); Stuck k = new Stuck(); k.st = st; k.tv = w.tv; k.owner = w.owner; k.yaw = yaw; STUCK.add(k); }
 		}
 		for (Stuck k : List.copyOf(STUCK)) {
 			Life.S st = k.st;
-			if (st.f.isRemoved() || !Trance.on(st.f)) { STUCK.remove(k); if (!st.f.isRemoved()) st.holdTill = Life.now; continue; }     // (petted, or it wore off)
-			if (left(st)) { STUCK.remove(k); Trance.rouse(who(k.owner), st.f, false); st.holdTill = Life.now; continue; }
+			if (st.f.isRemoved() || !Trance.on(st.f)) { STUCK.remove(k); if (!st.f.isRemoved()) { st.holdTill = Life.now; HypnoFeet.rouse(who(k.owner), st); } continue; }   // [feet] was: if (st.f.isRemoved() || !Trance.on(st.f)) { STUCK.remove(k); if (!st.f.isRemoved()) st.holdTill = Life.now; continue; }     // (petted, or it wore off)
+			if (left(st)) { STUCK.remove(k); Trance.rouse(who(k.owner), st.f, false); HypnoFeet.rouse(who(k.owner), st); st.holdTill = Life.now; continue; }   // [feet] was: if (left(st)) { STUCK.remove(k); Trance.rouse(who(k.owner), st.f, false); st.holdTill = Life.now; continue; }
 			Life.hold(st, k.yaw, 30);
 			int in = Life.now - k.since;
 			if (in < 600 || Life.now % 100 != 13 || HELP.stream().anyMatch(h -> h.b == k)) continue;
@@ -161,7 +162,7 @@ final class Hypno {
 				continue;
 			}
 			if (Life.now - h.shook == 30 && Trance.on(b.f)) Life.gesture(b.f, "flinch", 20, a.f.getId());
-			if (Life.now - h.shook == 46) { STUCK.remove(h.b); b.holdTill = Life.now; Trance.rouse(who(h.b.owner), b.f, true); }
+			if (Life.now - h.shook == 46) { STUCK.remove(h.b); b.holdTill = Life.now; Trance.rouse(who(h.b.owner), b.f, true); HypnoFeet.rouse(who(h.b.owner), b); }   // [feet] was: if (Life.now - h.shook == 46) { STUCK.remove(h.b); b.holdTill = Life.now; Trance.rouse(who(h.b.owner), b.f, true); }
 			if (Life.now - h.shook > 80) { HELP.remove(h); Life.end(a); a.holdTill = Life.now; }
 		}
 	}
