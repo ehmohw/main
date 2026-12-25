@@ -1506,7 +1506,12 @@ public final class Rooms {
 			if (st == null || o == null || o.host == null || !night(lv) || l.visitAt < 0 && t > 50000) { l.over = false; if (st != null && st.lying != 0) Life.end(st); l.visitAt = Life.now - 1501; t = 1501; }
 			else {
 				long clock = lv.getServer().overworld().getDefaultClockTime() % 24000L;
-				if (st.lying == 0 && Life.now >= l.awake && (clock > 15000 || clock > 13800 && o.task.equals("sleep"))) { st.moveTo = null; f.getNavigation().stop(); Life.lie(st, Set.of("biped", "robe").contains(st.r.kind) ? 1 : 2); }
+				if (st.lying == 0 && Life.now >= l.awake && (clock > 15000 || clock > 13800 && o.task.equals("sleep"))) {
+					if (RoomShoes.nightOff(lv, l, st)) return;   // [feet]
+					if (Bedroll.lays(lv, l, o, st)) return;
+					st.moveTo = null; f.getNavigation().stop(); float way = Bedroll.way(st); if (!Float.isNaN(way)) { f.setYRot(way); f.setYBodyRot(way); f.setYHeadRot(way); }
+					Life.lie(st, Set.of("biped", "robe").contains(st.r.kind) ? 1 : 2);
+				}
 				else if (st.lying == 0 && t % 200 < 20) { f.getLookControl().setLookAt(o.host, 40, 40); Life.gesture(f, new String[] { "nod", "laugh", "tilt" }[rnd(3)], 30, o.host.getId()); }
 				return;
 			}
@@ -1702,6 +1707,7 @@ public final class Rooms {
 		if (l.h != null) a.add(Hearts.btn(Component.literal(l.h.shutIn ? "Doors and gates: hands off" : "Doors and gates: they may").withColor(l.h.shutIn ? 0xD0A8A8 : 0xB8E0A0), l.h.shutIn ? i.name() + " leaves shut doors and gates shut. Press to let them." : i.name() + " opens doors and fence gates to get about, and shuts the gates after. Press to stop that.", CODE + 24, 200));
 		if (home) a.add(Hearts.btn(Component.literal("Decorations").withColor(0xFFE08A), "Christmas, Halloween, Easter, or whatever the calendar says; and what's up and what isn't.", CODE + 10, 200));
 		if (r.key.equals("ava") && Footwear.casual(r.owner, l.host)) a.add(Hearts.btn(Component.literal("Day clothes: " + (Footwear.out(r.owner) ? "out with you, too" : "only at home")).withColor(0xF4E6CC), "The dress and cardigan Ava changes into at home. She can keep them on when she comes along, or be in her gown.", CODE + 21, 200));   // [feet]
+		if (l.h != null && Barefoot.wearer(r.key)) a.add(Hearts.btn(Component.literal("Shoes and socks").withColor(0xFF9AC8), "Ask " + i.name() + " to take them off, or pick a pair out of the drawer.", 99899, 200));   // [feet]
 		if (Week.lost(p)) a.add(Hearts.btn(Component.literal("Ask for another planner").withColor(0xFFD890), "The Weekly Planner: you haven't got it on you, or on your Rat Pack.", CODE + 22, 200));
 		a.add(Hearts.btn(Component.literal("Change their look").withColor(0xFF9AC8), i.name() + "'s wardrobe. What you choose is worn at home too.", CODE + 3, 200));
 		p.openDialog(Holder.direct(new net.minecraft.server.dialog.MultiActionDialog(common, a, Optional.of(new ActionButton(new CommonButtonData(Component.literal("Close"), 150), Optional.empty())), 1)));
@@ -1713,6 +1719,7 @@ public final class Rooms {
 
 	static final int CODE = 99800;
 	private static final Map<UUID, String> PAGE = new HashMap<>();
+	static String page(ServerPlayer p) { return PAGE.get(p.getUUID()); }
 
 	/** a button of the page: true if it was one */
 	public static boolean action(ServerPlayer p, int c) {

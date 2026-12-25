@@ -13,7 +13,17 @@ import net.minecraft.world.level.pathfinder.WalkNodeEvaluator;
 
 /** A follower as tall as a player doesn't path through a gap a cat would (life/Headroom). */
 @Mixin(WalkNodeEvaluator.class)
-public abstract class HeadroomMixin {
+public abstract class HeadroomMixin extends net.minecraft.world.level.pathfinder.NodeEvaluator {
+	/** (life/Headroom.panel) to the game every trapdoor's a gap: a wall of open ones was a way through, and a follower walked at it with the door right there beside it */
+	@Inject(method = "getNeighbors", at = @At("RETURN"), cancellable = true)
+	private void bmcompanion$panels(net.minecraft.world.level.pathfinder.Node[] out, net.minecraft.world.level.pathfinder.Node from, CallbackInfoReturnable<Integer> cir) {
+		if (this.mob == null || !(this.mob instanceof net.minecraft.world.entity.TamableAnimal f) || !net.blackmarket.companion.Followers.isPackFollower(f)) return;
+		int n = cir.getReturnValueI(), k = 0;
+		for (int i = 0; i < n; i++) if (!Headroom.panel(f.level(), from.x, from.y, from.z, out[i].x, out[i].y, out[i].z)) out[k++] = out[i];
+		if (k != n) cir.setReturnValue(k);
+	}
+
+
 	@Inject(method = "getPathTypeOfMob", at = @At("RETURN"), cancellable = true)
 	private void bmcompanion$head(PathfindingContext c, int x, int y, int z, Mob mob, CallbackInfoReturnable<PathType> cir) {
 		// (life/Latch: a gate's a way through to somebody at home, or a door isn't)

@@ -400,6 +400,7 @@ public final class Barefoot {
 
 	/** (Rooms) it's had enough of bare feet */
 	static boolean tires(TamableAnimal f) { Pair a = PAIRS.get(f); return a != null && a.indoors && a.now == At.OFF && !a.sits() && Life.now >= a.wear; }
+	static void till(TamableAnimal f, int when) { Pair a = PAIRS.get(f); if (a != null) a.wear = when; }
 	static float way(TamableAnimal f) { Pair a = PAIRS.get(f); return a == null ? f.yBodyRot : a.yaw; }
 	static Vec3 seatOf(TamableAnimal f) { Pair a = PAIRS.get(f); return a == null ? null : a.at; }
 	static void wearAgain(TamableAnimal f) { Pair a = PAIRS.get(f); if (a != null && a.now == At.OFF && there(f, a.at)) putOn(a); }

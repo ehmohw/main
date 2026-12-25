@@ -23,6 +23,7 @@ final class Nests {
 	private Nests() {}
 
 	private static final Set<String> SMALL = Set.of("bender", "henry", "nia", "gem", "gdoodle", "pearl", "glitch", "kettle", "fishy");
+	static boolean small(Life.S st) { return SMALL.contains(st.r.key); }
 	static boolean small(Rooms.Live l) { return SMALL.contains(l.r.key) || !(Life.STATES.get(l.host) instanceof Life.S); }
 
 	/** at: its block; top: right on it; on: the cushion, if it's one */

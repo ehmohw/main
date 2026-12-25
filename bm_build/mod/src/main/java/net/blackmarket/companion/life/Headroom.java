@@ -52,6 +52,24 @@ public final class Headroom {
 		for (AABB a : s.getCollisionShape(level, b).toAabbs()) if (a.minY < h - 1 && a.maxX > 0.3 && a.minX < 0.7 && a.maxZ > 0.3 && a.minZ < 0.7) return true;
 		return false;
 	}
+	/** is there a trapdoor stood across the way from here to there? (Open, it's a panel at one side of its block; shut, a mat to walk over, or a shelf at your middle) */
+	public static boolean panel(BlockGetter level, int x, int y, int z, int tx, int ty, int tz) {
+		if (Math.abs(tx - x) > 1 || Math.abs(tz - z) > 1) return false;
+		int top = Math.max(y, ty); java.util.List<AABB> in = null; BlockPos.MutableBlockPos b = new BlockPos.MutableBlockPos();
+		for (int i = Math.min(x, tx); i <= Math.max(x, tx); i++) for (int k = Math.min(z, tz); k <= Math.max(z, tz); k++) for (int j = Math.min(y, ty); j <= top + 1; j++) {
+			BlockState s = level.getBlockState(b.set(i, j, k));
+			if (!(s.getBlock() instanceof net.minecraft.world.level.block.TrapDoorBlock)) continue;
+			if (in == null) in = new java.util.ArrayList<>();
+			for (AABB a : s.getCollisionShape(level, b).toAabbs()) in.add(a.move(i, j, k));
+		}
+		if (in == null) return false;
+		for (int q = 1; q < 8; q++) {
+			double u = q / 8.0, px = x + 0.5 + (tx - x) * u, pz = z + 0.5 + (tz - z) * u;
+			AABB me = new AABB(px - 0.24, top + 0.3, pz - 0.24, px + 0.24, top + 0.95, pz + 0.24);
+			for (AABB a : in) if (a.intersects(me)) return true;
+		}
+		return false;
+	}
 	static boolean low(TamableAnimal f, Vec3 at) { BlockPos b = BlockPos.containing(at.x, at.y + 0.1, at.z); return low(f.level(), b.getX(), b.getY(), b.getZ(), of(f)); }
 
 	/** nothing in the way of its head, straight from here to there? */

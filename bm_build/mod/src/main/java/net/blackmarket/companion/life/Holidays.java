@@ -44,7 +44,7 @@ final class Holidays {
 	private static final Map<Rooms.Live, Deck> DECKS = new HashMap<>();
 	private static final int FROM = 17800, MIDNIGHT = 18000;
 
-	static void stopping() { for (Deck d : DECKS.values()) bare(d); DECKS.clear(); MOVING.clear(); forced = ""; }
+	static void stopping() { for (Stand x : stands()) bare(x.d); MORE.clear(); DECKS.clear(); MOVING.clear(); forced = ""; }
 	static void force(String s) { forced = s; for (Rooms.Live l : Rooms.LIVE.values()) if (l.h != null) { l.h.decked = l.h.decked.isEmpty() ? "" : "?"; l.h.noTree = l.h.noLights = ""; } }
 
 	private static int date() { LocalDate d = LocalDate.now(); return d.getMonthValue() * 100 + d.getDayOfMonth(); }
@@ -71,22 +71,48 @@ final class Holidays {
 	// ================================================================ what's put up
 	// ---- the owner: "In the room UI, add options to tell followers to decorate their room for one of the seasons, even if it isn't that season. Setting it to Dynamic means they will decorate appropriately at the right time."
 	/** what you've asked for in that room (whoever in it you asked): "": dynamic, by the calendar; a season, all year round; or "none" */
-	static String theme(Rooms.Live l) { for (Rooms.Live x : sharing(l)) if (!x.h.theme.isEmpty()) return x.h.theme; return ""; }
+	static String theme(Rooms.Live l) { return l.h.theme; }
 	/** what's up in there (an operator's word goes first; then yours; then the calendar's) */
-	static String season(Rooms.Live l) { String t = theme(l); return !forced.isEmpty() ? season() : t.equals("none") ? "" : !t.isEmpty() ? t : bday(l) != null ? "birthday" : season(); }
+	static String season(Rooms.Live l) { List<String> a = own(l); return a.isEmpty() ? "" : a.get(0); }
+	/** what it wants up: what you've chosen for it, or the calendar's; and on top of either, for its birthday, that (but for "None") */
+	static List<String> own(Rooms.Live l) {
+		if (!forced.isEmpty()) return season().isEmpty() ? List.of() : List.of(season());
+		if (l.h.theme.equals("none")) return List.of();
+		List<String> a = new ArrayList<>(); String t = l.h.theme.isEmpty() ? season() : l.h.theme;
+		if (!t.isEmpty()) a.add(t);
+		if (since(l.r.key) < MONTH && !a.contains("birthday")) a.add("birthday");
+		return a;
+	}
+	/** ...and everything that goes up in there, whoever's it is. The owner: "it's okay for them to mix & match when birthdays overlap with a holiday. Or if two bunking roommates have different holiday decor assigned through their room UI, it's allowed to overlap some" */
+	static List<String> seasons(Rooms.Live l) {
+		List<String> a = new ArrayList<>(); List<Rooms.Live> all = new ArrayList<>(sharing(l)); all.sort(java.util.Comparator.comparing(x -> x.id));
+		for (Rooms.Live x : all) for (String q : own(x)) if (!a.contains(q)) a.add(q);
+		if (a.remove("birthday")) a.add("birthday");
+		return a.size() > 3 ? a.subList(0, 3) : a;
+	}
+	private static final String AND = "+";
+	private static boolean in(String joined, String id) { return (AND + joined + AND).contains(AND + id + AND); }
+	/** the ones somebody's put up */
+	static List<String> up(Rooms.Live l) { List<String> a = new ArrayList<>(seasons(l)); List<Rooms.Live> all = sharing(l); a.removeIf(q -> { String id = id(l, q); return all.stream().noneMatch(x -> in(x.h.decked, id)); }); return a; }
 	/** (the owner: "Add birthday decor follower's birthdays. They keep it up for the whole month") a month of the world's: eight days, one moon to the next. Whose, of those who live in there; null: nobody's */
 	static final int MONTH = 8;
 	private static int since(String key) { int b = Town.birthday(key); return b < 0 ? 1000 : Math.floorMod(-b, Town.YEAR); }
 	static String bday(Rooms.Live l) { String who = null; int best = MONTH; for (Rooms.Live x : sharing(l)) if (since(x.r.key) < best) { best = since(x.r.key); who = x.r.key; } return who; }
 	/** which time of putting it up: this year's, or the one you asked for */
-	static String id(Rooms.Live l) { String s = season(l); return s.isEmpty() ? "" : forced.isEmpty() && !theme(l).isEmpty() ? s + "!" : s.equals("birthday") && bday(l) instanceof String w ? s + w + (Ties.today() - since(w)) : s + year(); }
+	static String id(Rooms.Live l) { StringBuilder b = new StringBuilder(); for (String q : seasons(l)) b.append(b.isEmpty() ? "" : AND).append(id(l, q)); return b.toString(); }
+	static String id(Rooms.Live l, String q) {
+		if (q.isEmpty()) return "";
+		List<Rooms.Live> all = sharing(l);
+		if (forced.isEmpty() && all.stream().anyMatch(x -> x.h.theme.equals(q))) return q + "!";
+		return forced.isEmpty() && q.equals("birthday") && bday(l) instanceof String w ? q + w + (Ties.today() - since(w)) : q + year();
+	}
 	static void theme(Rooms.Live l, String t) {
-		for (Rooms.Live x : sharing(l)) { x.h.down.clear(); x.h.theme = t; x.h.noTree = x.h.noLights = ""; }
+		l.h.theme = t; for (Rooms.Live x : sharing(l)) { x.h.down.clear(); x.h.noTree = x.h.noLights = ""; }
 		Rooms.dirty = true;
 		for (Rooms.Live x : sharing(l)) if (x.host != null && x.visiting == null && Life.STATES.get(x.host) instanceof Life.S st && Duo.able(st) && RoomLife.deck(x, st)) return;      // (whoever's free sees to it now; else when they've a moment)
 	}
 	/** (RoomLife.choose) is there anything to put up? */
-	static boolean todo(Rooms.Live l) { return l.h.moved && !season(l).isEmpty() && !id(l).equals(l.h.decked) && Dangers.has(l.r.key, "hd.tree"); }
+	static boolean todo(Rooms.Live l) { return l.h.moved && Dangers.has(l.r.key, "hd.tree") && up(l).size() < seasons(l).size(); }
 
 	// ---- the owner: "they can place their decor atop other entities. also, ensure players can take them down if they dont want them in the room (and that removing them wont hurt bond or cause them to put them back up)"
 	/** everybody who lives in that room */
@@ -111,25 +137,29 @@ final class Holidays {
 		if (l.h == null) return;
 		if (l.scan != null) try { Hobbies.drop(lv, l, "hx"); } catch (Exception ignored) {}
 		l.h.decked = ""; l.h.starred = false; Rooms.dirty = true;
-		Deck d = DECKS.remove(l); if (d != null) bare(d);
+		Deck d = DECKS.remove(l); if (d != null) bare(d); Map<String, Deck> m0 = MORE.remove(l); if (m0 != null) m0.values().forEach(Holidays::bare);
 		MOVING.values().removeIf(m -> m.l == l); Trimmings.leaving(l);
 	}
 	/** you've had it down, this season: it stays down (whoever else lives in there) */
-	private static boolean off(Rooms.Live l, java.util.function.Function<Rooms.Home, String> what) { String id = id(l); return !id.isEmpty() && sharing(l).stream().anyMatch(x -> id.equals(what.apply(x.h))); }
+	private static boolean off(Rooms.Live l, java.util.function.Function<Rooms.Home, String> what) { List<String> a = seasons(l); return !a.isEmpty() && a.stream().allMatch(q -> off(l, q, what)); }
+	private static boolean off(Rooms.Live l, String q, java.util.function.Function<Rooms.Home, String> what) { String id = id(l, q); return sharing(l).stream().anyMatch(x -> in(what.apply(x.h), id)); }
 	static boolean noTree(Rooms.Live l) { return off(l, h -> h.noTree); }
 	static boolean noLights(Rooms.Live l) { return off(l, h -> h.noLights); }
+	/** every corner piece there is: a room has one of each season's */
+	private record Stand(Rooms.Live l, Deck d) {}
+	private static final Map<Rooms.Live, Map<String, Deck>> MORE = new HashMap<>();
+	private static List<Stand> stands() { List<Stand> a = new ArrayList<>(); DECKS.forEach((l, d) -> a.add(new Stand(l, d))); MORE.forEach((l, m) -> m.values().forEach(d -> a.add(new Stand(l, d)))); return a; }
 	/** the lights, or (tree) whatever's stood on the floor. Down: nobody minds, nobody's bond is touched, and nobody puts it up again till the next season comes round, or you say so */
 	static void toggle(ServerLevel lv, Rooms.Live l, boolean tree) {
 		boolean down = tree ? !noTree(l) : !noLights(l); String id = id(l);
 		for (Rooms.Live x : sharing(l)) {
 			if (tree) x.h.noTree = down ? id : ""; else x.h.noLights = down ? id : "";
-			Deck d = DECKS.get(x);
-			if (d == null) continue;
+			for (Stand y : stands()) { Deck d = y.d; if (y.l != x) continue;
 			if (!tree) dark(d);
 			else if (down) {
 				if (d.at != null) { Vec3 v = d.pos; lv.sendParticles(net.minecraft.core.particles.ParticleTypes.POOF, v.x, v.y + 0.6, v.z, 10, 0.25, 0.4, 0.25, 0.01); lv.playSound(null, d.at, net.minecraft.sounds.SoundEvent.createVariableRangeEvent(Identifier.withDefaultNamespace("block.wool.break")), net.minecraft.sounds.SoundSource.BLOCKS, 0.8f, 1f); }
 				tree(d);
-			} else d.retry = 0;
+			} else d.retry = 0; }
 			x.scanAt = -1000;
 		}
 		Rooms.dirty = true;
@@ -139,14 +169,14 @@ final class Holidays {
 	static void page(ServerPlayer p, Rooms.Live l) {
 		var i = Rooms.info(l.r.key); String t = theme(l); int C = Rooms.CODE + 10;
 		var common = new net.minecraft.server.dialog.CommonDialogData(Component.literal(i.name() + "'s Decorations").withColor(i.color()), java.util.Optional.empty(), true, false, net.minecraft.server.dialog.DialogAction.CLOSE, List.of(
-			new net.minecraft.server.dialog.body.PlainMessage(Component.literal(t.isEmpty() ? season(l).equals("birthday") && bday(l) instanceof String w ? "Dynamic. Just now it's for " + (Rooms.info(w) == null ? "a" : Rooms.info(w).name() + "'s") + " birthday, for the rest of the month." : "Dynamic: they decorate when the holidays come round, and for birthdays." : t.equals("none") ? "No decorations, whatever the season." : "Decorated for " + name(t) + ", all year round.").withColor(0xFFFFFF), 300),
+			new net.minecraft.server.dialog.body.PlainMessage(Component.literal(t.isEmpty() ? own(l).contains("birthday") ? "Dynamic. It's " + i.name() + "'s birthday month, too: that goes up along with whatever else is." : "Dynamic: they decorate when the holidays come round, and for a birthday." : t.equals("none") ? "No decorations, whatever the season." : "Decorated for " + name(t) + ", all year round." + (sharing(l).size() > 1 ? " (Roommates each choose their own: the two are mixed.)" : "")).withColor(0xFFFFFF), 300),
 			new net.minecraft.server.dialog.body.PlainMessage(Component.literal("Any piece: sneak + right-click to move it, sneak + punch to keep it for yourself (they'll put up another), punch to take it down. Nobody ever minds.").withColor(0x909090), 300)), List.of());
 		List<net.minecraft.server.dialog.ActionButton> a = new ArrayList<>(); String[] all = { "", "xmas", "halloween", "easter", "none", "birthday" }; int[] colors = { 0x9AD0FF, 0x8AE08A, 0xFFA850, 0xFF9AD0, 0xC0C0C0, 0xFFD84A };
 		String[] say = { "The real calendar decides: Christmas, Halloween and Easter, each in its time. And birthdays: up on the day, and for the rest of the month (eight days).", "A tree, wreaths, mistletoe, stockings, and red, blue, green and yellow lights.", "A jack-o'-lantern, bats, a gravestone, and black, orange and purple lights.", "Baskets, eggs, bunnies, flowers, and yellow, blue and pink lights.", "Nothing goes up, ever. Not on a birthday, either.", "Balloons, streamers, bunting, a pile of presents, and lights in every color." };
 		for (int k : new int[] { 0, 1, 2, 3, 5, 4 }) a.add(Hearts.btn(Component.literal((all[k].equals(t) ? "✔ " : "") + (k == 0 ? "Dynamic" : k == 4 ? "None" : k == 5 ? "Birthday" : name(all[k]))).withColor(colors[k]), say[k], k == 5 ? Rooms.CODE + 23 : C + 1 + k, 200));
-		if (!season(l).isEmpty()) {
+		if (!seasons(l).isEmpty()) {
 			a.add(Hearts.btn(Component.literal("Lights: " + (noLights(l) ? "down" : "up")).withColor(noLights(l) ? 0xD0A8A8 : 0xFFE08A), noLights(l) ? "Press to have them back up." : "Press to take them down. The rest stays.", C + 6, 200));
-			a.add(Hearts.btn(Component.literal((season(l).equals("xmas") ? "Tree: " : season(l).equals("easter") ? "Basket: " : season(l).equals("birthday") ? "Balloons: " : "Jack-o'-lantern: ") + (noTree(l) ? "down" : "up")).withColor(noTree(l) ? 0xD0A8A8 : 0xFFE08A), noTree(l) ? "Press to have it back up." : "Press to take it down. The rest stays.", C + 7, 200));
+			a.add(Hearts.btn(Component.literal((seasons(l).size() > 1 ? "Tree, balloons and the like: " : season(l).equals("xmas") ? "Tree: " : season(l).equals("easter") ? "Basket: " : season(l).equals("birthday") ? "Balloons: " : "Jack-o'-lantern: ") + (noTree(l) ? "down" : "up")).withColor(noTree(l) ? 0xD0A8A8 : 0xFFE08A), noTree(l) ? "Press to have it back up." : "Press to take it down. The rest stays.", C + 7, 200));
 			a.add(Hearts.btn(Component.literal("Door, ceiling, wall and floor pieces: " + (Trimmings.allDown(l) ? "down" : "up")).withColor(Trimmings.allDown(l) ? 0xD0A8A8 : 0xFFE08A), "All of the little things at once. (Punch any one of them to take down just that.)", C + 9, 200));
 			a.add(Hearts.btn(Component.literal("One of each for me").withColor(0x9AD0FF), "Something for a door, a ceiling, a wall and the floor, to decorate with yourself.", C + 10, 200));
 			a.add(Hearts.btn(Component.literal("Some lights for me").withColor(0x9AD0FF), "Eight strings of these, to hang on any wall you like.", C + 8, 200));
@@ -160,8 +190,8 @@ final class Holidays {
 		if (n >= 1 && n <= 5) theme(l, new String[] { "", "xmas", "halloween", "easter", "none" }[n - 1]);
 		if (n == 6 || n == 7) toggle(lv, l, n == 7);
 		if (n == 9) Trimmings.toggle(l);
-		if (n == 10 && !season(l).isEmpty()) { String t = season(l); for (String k : new String[] { "door_", "hang_", "wall_", "floor_", "" }) Decor.give(p, Decor.item(k + t, 1)); return; }
-		if (n == 8 && !season(l).isEmpty()) { Decor.give(p, Decor.item("lights_" + season(l), 8)); p.sendOverlayMessage(Component.literal("Eight strings of lights. Right-click a wall to hang one.").withColor(0x8AE08A)); return; }
+		if (n == 10 && !seasons(l).isEmpty()) { for (String t : seasons(l)) for (String k : new String[] { "door_", "hang_", "wall_", "floor_", "" }) Decor.give(p, Decor.item(k + t, 1)); return; }
+		if (n == 8 && !seasons(l).isEmpty()) { for (String t : seasons(l)) Decor.give(p, Decor.item("lights_" + t, 8)); p.sendOverlayMessage(Component.literal("Eight strings of lights. Right-click a wall to hang one.").withColor(0x8AE08A)); return; }
 		page(p, l);
 	}
 
@@ -188,7 +218,7 @@ final class Holidays {
 	private static void moving() {
 		for (var e : List.copyOf(MOVING.entrySet())) {
 			Move m = e.getValue(); ServerPlayer p = Life.server.getPlayerList().getPlayer(e.getKey());
-			if (m.d.at == null || m.d.all.isEmpty() || DECKS.get(m.l) != m.d || m.l.scan == null) { MOVING.remove(e.getKey()); continue; }
+			if (m.d.at == null || m.d.all.isEmpty() || stands().stream().noneMatch(x -> x.d == m.d) || m.l.scan == null) { MOVING.remove(e.getKey()); continue; }
 			if (p == null || p.isRemoved() || !(p.level() instanceof ServerLevel lv) || lv != m.d.all.get(0).e.level() || p.isSpectator() || p.position().distanceTo(m.d.pos) > 14 || Life.now - m.since > 1200) { set(m, null); MOVING.remove(e.getKey()); continue; }
 			Vec3 eye = p.getEyePosition();
 			var hit = lv.clip(new net.minecraft.world.level.ClipContext(eye, eye.add(p.getLookAngle().scale(6)), net.minecraft.world.level.ClipContext.Block.OUTLINE, net.minecraft.world.level.ClipContext.Fluid.NONE, p));
@@ -204,7 +234,8 @@ final class Holidays {
 		}
 	}
 	private static void set(Move m, ServerPlayer p) {
-		for (Rooms.Live x : sharing(m.l)) { x.h.placed = m.at.asLong(); x.h.placedYaw = m.yaw; x.scanAt = -1000; }
+		boolean first = DECKS.get(m.l) == m.d;
+		for (Rooms.Live x : sharing(m.l)) { if (first) { x.h.placed = m.at.asLong(); x.h.placedYaw = m.yaw; } else x.h.spots.put("tree:" + m.d.season, m.at.asLong() + "," + m.yaw); x.scanAt = -1000; }
 		Rooms.dirty = true; tree(m.d); m.d.retry = 0;                                          // (made afresh there, a second from now)
 		if (p != null) { Life.at(p, "playsound minecraft:block.wool.place neutral @a[distance=..10] ~ ~ ~ 0.8 1"); p.sendOverlayMessage(Component.literal("There.").withColor(0x8AE08A)); }
 	}
@@ -232,8 +263,9 @@ final class Holidays {
 		return best.size() > 110 ? best.subList(0, 110) : best;
 	}
 	/** (each second) up they go, once somebody's done the decorating; and round again if the room's changed */
-	private static void string(ServerLevel lv, Rooms.Live l, Deck d, String now) {
-		boolean want = !now.isEmpty() && !l.h.decked.isEmpty() && !noLights(l) && DECKS.entrySet().stream().noneMatch(e -> e.getValue() != d && !e.getValue().lights.isEmpty() && sharing(l).contains(e.getKey()));
+	private static void string(ServerLevel lv, Rooms.Live l, Deck d) {
+		List<String> kinds = new ArrayList<>(up(l)); kinds.removeIf(q -> off(l, q, h -> h.noLights)); String now = String.join(AND, kinds);
+		boolean want = !kinds.isEmpty() && DECKS.entrySet().stream().noneMatch(e -> e.getValue() != d && !e.getValue().lights.isEmpty() && sharing(l).contains(e.getKey()));
 		if (!want) { if (!d.lights.isEmpty()) dark(d); return; }
 		if (d.looked == l.scan) return;                                                           // (nobody's looked the room over since)
 		d.looked = l.scan;
@@ -242,30 +274,36 @@ final class Holidays {
 		String as = now + all.hashCode();
 		if (as.equals(d.strung) && d.lights.stream().noneMatch(p -> p.done || p.e == null || p.e.isRemoved())) return;
 		dark(d); d.looked = l.scan; d.strung = as;
-		for (int i = 0; i < all.size(); ) {
+		for (int i = 0, turn = 0; i < all.size(); turn++) {
 			Face f = all.get(i); Direction along = f.in.getAxis() == Direction.Axis.Z ? Direction.EAST : Direction.SOUTH;
 			int n = i + 2 < all.size() && all.get(i + 1).equals(new Face(f.b.relative(along), f.in)) && all.get(i + 2).equals(new Face(f.b.relative(along, 2), f.in)) ? 3 : 1;
-			Props.Prop p = stood(lv, Vec3.atCenterOf(f.b.relative(along, n / 2)), "bm:home_lights_" + now + "_" + n, f.in.toYRot(), 1);
+			Props.Prop p = stood(lv, Vec3.atCenterOf(f.b.relative(along, n / 2)), "bm:home_lights_" + kinds.get(turn % kinds.size()) + "_" + n, f.in.toYRot(), 1);
 			if (p != null) d.lights.add(p);
 			i += n;
 		}
 	}
 
+	/** punched: that one's down for the season. The rest stays */
+	private static void down(ServerLevel lv, Stand x) {
+		String id = id(x.l, x.d.season); for (Rooms.Live o : sharing(x.l)) o.h.noTree = o.h.noTree.isEmpty() ? id : o.h.noTree + AND + id;
+		Rooms.dirty = true; Vec3 v = x.d.pos; if (v != null) lv.sendParticles(net.minecraft.core.particles.ParticleTypes.POOF, v.x, v.y + 0.6, v.z, 10, 0.25, 0.4, 0.25, 0.01); lv.playSound(null, x.l.host.blockPosition(), net.minecraft.sounds.SoundEvent.createVariableRangeEvent(Identifier.withDefaultNamespace("block.wool.break")), net.minecraft.sounds.SoundSource.BLOCKS, 0.8f, 1f);
+		tree(x.d); x.l.scanAt = -1000;
+	}
 	static final String HIT = "bm.hdeco";
 	static void init() {
 		Decor.init(); Trimmings.init();
 		net.fabricmc.fabric.api.event.player.AttackEntityCallback.EVENT.register((player, level, hand, e, hit) -> {
 			if (level.isClientSide() || !(player instanceof ServerPlayer p) || p.isSpectator() || !e.entityTags().contains(HIT) || !(level instanceof ServerLevel lv)) return net.minecraft.world.InteractionResult.PASS;
-			for (var x : List.copyOf(DECKS.entrySet())) if (x.getValue().hit == e) {
-				if (p.isShiftKeyDown() && (x.getKey().r.owner.equals(p.getUUID().toString()) || p.isCreative())) {      // (into your pocket; and they put up another)
-					if (MOVING.values().stream().anyMatch(m -> m.d == x.getValue())) return net.minecraft.world.InteractionResult.SUCCESS;
-					Decor.give(p, Decor.item(x.getValue().season, 1)); tree(x.getValue());
+			for (Stand x : stands()) if (x.d.hit == e) {
+				if (p.isShiftKeyDown() && (x.l.r.owner.equals(p.getUUID().toString()) || p.isCreative())) {      // (into your pocket; and they put up another)
+					if (MOVING.values().stream().anyMatch(m -> m.d == x.d)) return net.minecraft.world.InteractionResult.SUCCESS;
+					Decor.give(p, Decor.item(x.d.season, 1)); tree(x.d);
 					// (whoever else lives in there, too: a roommate had one up in the same spot before you'd seen it go. The owner: "picking up a follower's tree did not remove it")
-					for (Rooms.Live o : sharing(x.getKey())) DECKS.computeIfAbsent(o, q -> new Deck()).retry = Life.now + Trimmings.AGAIN;
+					for (Rooms.Live o : sharing(x.l)) for (Stand y : stands()) if (y.l == o) y.d.retry = Life.now + Trimmings.AGAIN;
 					p.sendOverlayMessage(Component.literal("Yours to keep. They'll put up another in a while.").withColor(0x8AE08A));
 				}
-				else if (x.getKey().r.owner.equals(p.getUUID().toString()) || p.isCreative()) toggle(lv, x.getKey(), true);
-				else p.sendOverlayMessage(Component.literal("That's " + x.getKey().r.ownerName + "'s to take down.").withColor(0xC8B090));
+				else if (x.l.r.owner.equals(p.getUUID().toString()) || p.isCreative()) down(lv, x);
+				else p.sendOverlayMessage(Component.literal("That's " + x.l.r.ownerName + "'s to take down.").withColor(0xC8B090));
 				return net.minecraft.world.InteractionResult.SUCCESS;
 			}
 			return net.minecraft.world.InteractionResult.PASS;
@@ -273,9 +311,9 @@ final class Holidays {
 		net.fabricmc.fabric.api.event.player.UseEntityCallback.EVENT.register((player, level, hand, e, hit) -> {
 			if (level.isClientSide() || !(player instanceof ServerPlayer p) || p.isSpectator() || !e.entityTags().contains(HIT)) return net.minecraft.world.InteractionResult.PASS;
 			if (hand != net.minecraft.world.InteractionHand.MAIN_HAND) return net.minecraft.world.InteractionResult.SUCCESS;
-			for (var x : List.copyOf(DECKS.entrySet())) if (x.getValue().hit == e) {
-				if (!x.getKey().r.owner.equals(p.getUUID().toString()) && !p.isCreative()) p.sendOverlayMessage(Component.literal("That's " + x.getKey().r.ownerName + "'s to move.").withColor(0xC8B090));
-				else if (p.isSecondaryUseActive()) grab(p, x.getKey(), x.getValue());
+			for (Stand x : stands()) if (x.d.hit == e) {
+				if (!x.l.r.owner.equals(p.getUUID().toString()) && !p.isCreative()) p.sendOverlayMessage(Component.literal("That's " + x.l.r.ownerName + "'s to move.").withColor(0xC8B090));
+				else if (p.isSecondaryUseActive()) grab(p, x.l, x.d);
 				else p.sendOverlayMessage(Component.literal("Sneak + right-click: move it.  Sneak + punch: keep it.  Punch: take it down.").withColor(0xC8B090));
 			}
 			return net.minecraft.world.InteractionResult.SUCCESS;
@@ -298,7 +336,8 @@ final class Holidays {
 	/** (RoomLife.begin "deck") */
 	static int deck(ServerLevel lv, Rooms.Live l, Life.S st, ServerPlayer near, boolean close) {
 		if (!todo(l)) return 0;
-		boolean x = season(l).equals("xmas"), egg = season(l).equals("easter"), cake = season(l).equals("birthday");
+		List<String> have = up(l), news = new ArrayList<>(seasons(l)); news.removeAll(have); String kind = news.isEmpty() ? season(l) : news.get(0);
+		boolean x = kind.equals("xmas"), egg = kind.equals("easter"), cake = kind.equals("birthday");
 		l.h.decked = id(l); Rooms.dirty = true;
 		if (cake) Hobbies.keep(lv, l, "bm:home_partyhat", "Party Hat", "hx", "For somebody's birthday.");
 		else Hobbies.keep(lv, l, x ? "bm:home_star" : egg ? "bm:home_basket" : new String[] { "minecraft:cobweb", "minecraft:jack_o_lantern", "minecraft:candle" }[Rooms.rnd(3)], x ? "The Star" : egg ? "Easter Eggs" : "Something Spooky", "hx", x ? "Up till January." : egg ? "Hidden, and found again." : "Boo.");
@@ -310,7 +349,7 @@ final class Holidays {
 	}
 
 	/** (Rooms.room, each time it's looked over) nobody walks through the tree */
-	static void seen(Rooms.Live l) { for (Deck d : DECKS.values()) if (d.at != null && l.scan.stands.size() > 8) l.scan.stands.remove(d.at); Trimmings.seen(l); }
+	static void seen(Rooms.Live l) { for (Stand x : stands()) if (x.d.at != null && l.scan.stands.size() > 8) l.scan.stands.remove(x.d.at); Trimmings.seen(l); }
 
 	private static void tree(Deck d) { for (Props.Prop p : d.all) p.discard(); d.all.clear(); d.at = null; if (d.hit != null) d.hit.discard(); d.hit = null; }
 	private static void bare(Deck d) { tree(d); dark(d); if (d.hat != null) d.hat.discard(); d.hat = null; d.bone = null; }
@@ -343,46 +382,57 @@ final class Holidays {
 	}
 
 	/** (Town, each second) the tree's up while it's the season and somebody's in; costumes on; and it's all taken down after */
+	/** a season's corner piece: up, if there's room for it and it's wanted; and away, if there isn't any more */
+	private static void piece(ServerLevel lv, Rooms.Live l, Deck d, String now, boolean first) {
+		if (d.at != null && MOVING.values().stream().noneMatch(m -> m.d == d) && (Double.isNaN(floor(lv, d.at)) || !now.equals(d.season) || !l.scan.cells.contains(d.at) || taken(lv, d.at, true))) { tree(d); d.retry = Life.now + 40; }
+		if (d.at == null && Life.now >= d.retry && !off(l, now, h -> h.noTree) && stands().stream().noneMatch(e -> e.d != d && e.d.at != null && now.equals(e.d.season) && (l.scan.cells.contains(e.d.at) || sharing(l).contains(e.l)))) {
+			d.retry = Life.now + 400; d.season = now;
+			String[] w = first ? null : l.h.spots.getOrDefault("tree:" + now, "").split(","); BlockPos put = first ? l.h.placed == Long.MIN_VALUE ? null : BlockPos.of(l.h.placed) : w.length == 2 ? BlockPos.of(Long.parseLong(w[0])) : null; float faced = first ? l.h.placedYaw : w.length == 2 ? Float.parseFloat(w[1]) : 0;                  // (where you put it, if there's still room for it there)
+			boolean yours = put != null && fits(lv, l, put);
+			BlockPos b = yours ? put : l.scan.stands.size() < 8 ? null : corner(lv, l);
+			if (Boolean.getBoolean("bmcompanion.debug")) net.blackmarket.companion.BMCompanion.LOG.info("DECOR {} at {}'s: {} of {} places", now, l.r.key, b, l.scan.stands.size());
+			if (b != null) {
+				d.at = b; Vec3 v = d.pos = new Vec3(b.getX() + 0.5, floor(lv, b), b.getZ() + 0.5); float yaw = yours ? faced : (b.hashCode() & 3) * 90;
+				if (now.equals("xmas")) {
+					double k = l.scan.cells.contains(b.above()) && l.scan.cells.contains(b.above(2)) ? 1.42 : 1.3;                              // (no wider than its block)
+					add(d, stood(lv, v.add(0, k / 2, 0), "bm:home_tree", yaw, k));
+					for (int i = 0; i < 3; i++) { double a = Math.toRadians(yaw + 40 + i * 115); Vec3 q = v.add(Math.cos(a) * 0.46, 0.15, Math.sin(a) * 0.46); if (!l.scan.cells.contains(BlockPos.containing(q))) continue; add(d, stood(lv, q, "bm:home_present_" + i, i * 37f, 0.3)); }
+				} else if (now.equals("easter")) add(d, stood(lv, v.add(0, 0.32, 0), "bm:home_basket", yaw + 20, 0.64));
+				else if (now.equals("birthday")) add(d, stood(lv, v.add(0, 0.7, 0), "bm:home_balloons", yaw, 1.4));
+				else add(d, stood(lv, v.add(0, 0.35, 0), "minecraft:jack_o_lantern", yours ? yaw : toward(v, Rooms.spot(l)), 0.7));
+				l.scan.stands.remove(b);
+				d.hit = net.minecraft.world.entity.EntityTypes.INTERACTION.create(lv, net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);      // (something to punch: a picture of a tree can't be)
+				if (d.hit != null) { d.hit.addTag(HIT); d.hit.setPos(v.x, v.y, v.z); d.hit.setWidth(0.9f); d.hit.setHeight(now.equals("xmas") || now.equals("birthday") ? 1.4f : 0.7f); lv.addFreshEntity(d.hit); }
+			}
+		}
+	}
 	static void tick(MinecraftServer s) {
-		for (net.minecraft.world.entity.Entity e : net.blackmarket.companion.body.Present.watched(HIT)) if (DECKS.values().stream().noneMatch(d -> d.hit == e)) e.discard();      // (left by a crash)
+		for (net.minecraft.world.entity.Entity e : net.blackmarket.companion.body.Present.watched(HIT)) if (stands().stream().noneMatch(x -> x.d.hit == e)) e.discard();      // (left by a crash)
 		Trimmings.sweep();
 		DECKS.entrySet().removeIf(e -> { if (Rooms.LIVE.get(e.getKey().id) == e.getKey()) return false; bare(e.getValue()); return true; });
+		MORE.entrySet().removeIf(e -> { if (Rooms.LIVE.get(e.getKey().id) == e.getKey() && e.getKey().host != null) return false; e.getValue().values().forEach(Holidays::bare); return true; });
 		for (Rooms.Live l : Rooms.LIVE.values()) {
 			if (l.h == null || l.scan == null || l.host == null || !(l.host.level() instanceof ServerLevel lv)) { Deck d = DECKS.remove(l); if (d != null) bare(d); continue; }
-			String now = season(l);
-			if (!l.h.decked.isEmpty() && !l.h.decked.equals(id(l))) {                                      // (it's over: down it comes)
-				Hobbies.drop(lv, l, "hx"); l.h.decked = ""; Rooms.dirty = true; l.scanAt = -1000;
-				Deck d = DECKS.remove(l); if (d != null) bare(d);
+			if (!l.h.decked.isEmpty()) {                                                               // (one of them's over: down that comes. The others stay up)
+				List<String> still = new ArrayList<>(); for (String q : seasons(l)) if (in(l.h.decked, id(l, q))) still.add(id(l, q));
+				String left = String.join(AND, still);
+				if (!left.equals(l.h.decked)) { l.h.decked = left; Rooms.dirty = true; l.scanAt = -1000; if (left.isEmpty()) { Hobbies.drop(lv, l, "hx"); Deck d = DECKS.remove(l); if (d != null) bare(d); } }
 			}
+			List<String> ups = up(l); String now = ups.isEmpty() ? "" : ups.get(0); boolean host = sharing(l).stream().filter(x -> x.host != null).min(java.util.Comparator.comparing(x -> x.id)).orElse(l) == l;
 			Deck d = DECKS.computeIfAbsent(l, k -> new Deck());
 			// (two of them up in one room, from before anybody knew it was one: the first keeps its own)
 			if (d.at != null && sharing(l).stream().anyMatch(x -> x != l && x.id.compareTo(l.id) < 0 && DECKS.get(x) instanceof Deck o && o.at != null)) { tree(d); d.retry = Life.now + 40; }
-			if (d.at != null && MOVING.values().stream().noneMatch(m -> m.d == d) && (Double.isNaN(floor(lv, d.at)) || !now.equals(d.season) || !l.scan.cells.contains(d.at) || taken(lv, d.at, true))) { tree(d); d.retry = Life.now + 40; }
-			if (!now.isEmpty() && !l.h.decked.isEmpty() && d.at == null && Life.now >= d.retry && !noTree(l) && DECKS.entrySet().stream().noneMatch(e -> e.getValue().at != null && (l.scan.cells.contains(e.getValue().at) || sharing(l).contains(e.getKey())))) {
-				d.retry = Life.now + 400; d.season = now;
-				BlockPos put = l.h.placed == Long.MIN_VALUE ? null : BlockPos.of(l.h.placed);                  // (where you put it, if there's still room for it there)
-				boolean yours = put != null && fits(lv, l, put);
-				BlockPos b = yours ? put : l.scan.stands.size() < 8 ? null : corner(lv, l);
-				if (Boolean.getBoolean("bmcompanion.debug")) net.blackmarket.companion.BMCompanion.LOG.info("DECOR {} at {}'s: {} of {} places", now, l.r.key, b, l.scan.stands.size());
-				if (b != null) {
-					d.at = b; Vec3 v = d.pos = new Vec3(b.getX() + 0.5, floor(lv, b), b.getZ() + 0.5); float yaw = yours ? l.h.placedYaw : (b.hashCode() & 3) * 90;
-					if (now.equals("xmas")) {
-						double k = l.scan.cells.contains(b.above()) && l.scan.cells.contains(b.above(2)) ? 1.42 : 1.3;                              // (no wider than its block)
-						add(d, stood(lv, v.add(0, k / 2, 0), "bm:home_tree", yaw, k));
-						for (int i = 0; i < 3; i++) { double a = Math.toRadians(yaw + 40 + i * 115); Vec3 q = v.add(Math.cos(a) * 0.46, 0.15, Math.sin(a) * 0.46); if (!l.scan.cells.contains(BlockPos.containing(q))) continue; add(d, stood(lv, q, "bm:home_present_" + i, i * 37f, 0.3)); }
-					} else if (now.equals("easter")) add(d, stood(lv, v.add(0, 0.32, 0), "bm:home_basket", yaw + 20, 0.64));
-					else if (now.equals("birthday")) add(d, stood(lv, v.add(0, 0.7, 0), "bm:home_balloons", yaw, 1.4));
-					else add(d, stood(lv, v.add(0, 0.35, 0), "minecraft:jack_o_lantern", yours ? yaw : toward(v, Rooms.spot(l)), 0.7));
-					l.scan.stands.remove(b);
-					d.hit = net.minecraft.world.entity.EntityTypes.INTERACTION.create(lv, net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);      // (something to punch: a picture of a tree can't be)
-					if (d.hit != null) { d.hit.addTag(HIT); d.hit.setPos(v.x, v.y, v.z); d.hit.setWidth(0.9f); d.hit.setHeight(now.equals("xmas") || now.equals("birthday") ? 1.4f : 0.7f); lv.addFreshEntity(d.hit); }
-				}
-			}
+			if (now.isEmpty() && d.at != null) tree(d);
+			if (!now.isEmpty()) piece(lv, l, d, now, true);
+			// (and one of each other season's, seen to by one of them)
+			Map<String, Deck> more = MORE.computeIfAbsent(l, k -> new HashMap<>());
+			more.entrySet().removeIf(e -> { if (host && ups.indexOf(e.getKey()) > 0) return false; bare(e.getValue()); return true; });
+			if (host) for (int k = 1; k < ups.size(); k++) piece(lv, l, more.computeIfAbsent(ups.get(k), z -> new Deck()), ups.get(k), false);
 			if (now.equals("xmas") && d.at != null && Life.now % 80 < 20 && !d.all.isEmpty()) Life.at(d.all.get(0).e, "particle minecraft:end_rod ~ ~0.1 ~ 0.25 0.4 0.25 0.002 1");
-			string(lv, l, d, now);
+			string(lv, l, d);
 			// (the wreath they used to put in a frame: the owner, "The wreaths go on doors")
 			if (now.equals("xmas") && !l.h.starred && !l.h.decked.isEmpty()) { l.h.starred = true; Rooms.dirty = true; if (Hobbies.has(lv, l, "hx")) { Hobbies.drop(lv, l, "hx"); Hobbies.keep(lv, l, "bm:home_star", "The Star", "hx", "Up till January."); } }
-			Trimmings.keep(lv, l, now, !now.isEmpty() && sharing(l).stream().anyMatch(x -> !x.h.decked.isEmpty()));
+			Trimmings.keep(lv, l, ups);
 			if (costumes() || Week.masked(l) || party(l)) dress(lv, l, d); else if (d.hat != null) { d.hat.discard(); d.hat = null; d.bone = null; }
 		}
 	}
@@ -394,7 +444,7 @@ final class Holidays {
 	private static String[] as(String key) { String w = Dangers.word(key, "hd.as"); return w == null ? null : w.split("=", 2); }
 
 	/** (a hat for the day itself: nobody has one on in bed) */
-	private static boolean party(Rooms.Live l) { return season(l).equals("birthday") && !l.h.decked.isEmpty() && (Town.birthday(l.r.key) == 0 || forced.equals("birthday")) && !(Life.STATES.get(l.host) instanceof Life.S st && st.lying != 0); }
+	private static boolean party(Rooms.Live l) { return up(l).contains("birthday") && (Town.birthday(l.r.key) == 0 || forced.equals("birthday")) && !(Life.STATES.get(l.host) instanceof Life.S st && st.lying != 0); }
 	/** on its head, and drawn there by the client in the head's own pose, as a Champion's regalia is (Bodies.boneTag, ClientBodies.wear) */
 	private static void dress(ServerLevel lv, Rooms.Live l, Deck d) {
 		Life.S st = Life.STATES.get(l.host);

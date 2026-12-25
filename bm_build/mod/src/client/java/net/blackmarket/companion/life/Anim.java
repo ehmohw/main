@@ -643,6 +643,9 @@ public final class Anim {
 				case "lookup" -> h.rotateX(-35 * D * e);
 				case "sniff" -> h.rotateX((22 + 6 * (float) Math.sin(t * 2.5)) * D * e);
 				case "scribble" -> h.rotateX(15 * D * e);
+				case "sneeze" -> h.rotateX((el < 13 ? -20 * smooth(el / 11f) : -20 + 52 * smooth((el - 13) / 3f) - 32 * smooth((el - 17) / 8f)) * D);
+				case "cough" -> h.rotateX(13 * D * e * Math.abs((float) Math.sin(el * Math.PI / 8)));
+				case "yawn" -> h.rotateX(-17 * D * e);
 				case "pray" -> h.rotateX(24 * D * e);
 				case "read" -> h.rotateX(20 * D * e).rotateY(7 * D * (float) Math.sin(el * 0.09f) * e);
 				case "sip" -> h.rotateX((8 - 20 * lift(el)) * D * e);

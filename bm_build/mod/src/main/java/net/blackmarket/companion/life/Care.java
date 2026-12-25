@@ -22,7 +22,7 @@ final class Care {
 
 	static final Set<String> HER = Set.of("emma", "celi", "ava", "pearlq", "ashur", "keeper", "lightbringer");
 	private static final Set<String> GROWN = Set.of("ava", "pearlq", "keeper", "emma", "celi");   // [feet]
-	static final Map<String, Integer> LONG = Map.of("hair", 330, "blush", 250, "lotion", 200, "cream", 260, "teeth", 262, "clean", 330, "loo", 330, "lift", 326, "cook", 300);
+	static final Map<String, Integer> LONG = Map.ofEntries(Map.entry("hair", 330), Map.entry("blush", 250), Map.entry("lotion", 200), Map.entry("cream", 260), Map.entry("teeth", 262), Map.entry("clean", 330), Map.entry("loo", 330), Map.entry("lift", 326), Map.entry("cook", 300), Map.entry("stretch", 186), Map.entry("yawn", 58));
 	/** who lifts weights, and what (the owner: "they could shoulder press iron ingots, for example") */
 	static final Map<String, String> WEIGHTS = Map.ofEntries(Map.entry("leo", "iron_ingot"), Map.entry("celi", "iron_ingot"), Map.entry("dennis", "iron_ingot"), Map.entry("demo", "copper_ingot"), Map.entry("pearlq", "gold_ingot"), Map.entry("ashur", "netherite_ingot"), Map.entry("chef", "iron_ingot"), Map.entry("vexis", "netherite_ingot"), Map.entry("emma", "copper_ingot"), Map.entry("neighbor", "gold_ingot"), Map.entry("sovereign", "iron_block"), Map.entry("tul", "iron_ingot"), Map.entry("pearl", "gold_ingot"));
 	/** what each of them makes: raw, and done. (Out of nowhere: nothing of yours) */
@@ -49,6 +49,7 @@ final class Care {
 		if (may(l, st, "loo") && !done(lv, l, "loo", w) && Life.chance(0.6)) return "loo";                           // (and so's that)
 		if (EARLY.contains(l.r.key) == w.equals("am") && !done(lv, l, "clean", w) && may(l, st, "clean")) k.add("clean");
 		if (HER.contains(l.r.key) && can(st)) { k.add("hair"); k.add("lotion"); if (w.equals("am")) k.add("blush"); }
+		if (can(st)) { k.add("stretch"); if (w.equals("am") && !done(lv, l, "stretch", w) && Life.chance(0.4)) return "stretch"; }      // (the owner: "Add stretching as a new routine in the morning or evening")
 		if (can(st) && feet(l, st)) k.add("cream");   // [feet]
 		if (can(st) && feet(l, st) && RoomShoes.bold(l.r.owner, l.r.key)) { k.add("cream"); k.add("cream"); }   // [feet]
 		k.removeIf(x -> done(lv, l, x, w));
@@ -57,6 +58,7 @@ final class Care {
 	private static boolean feet(Rooms.Live l, Life.S st) { return GROWN.contains(l.r.key) && Barefoot.bare(st.f); }   // [feet]
 	/** (a command) is that one of hers, as she is? */
 	static boolean may(Rooms.Live l, Life.S st, String what) {
+		if (what.equals("stretch") || what.equals("yawn")) return can(st);
 		if (what.equals("cream")) return feet(l, st) && can(st);   // [feet]
 		if (what.equals("teeth")) return st.lying == 0 && Dangers.has(l.r.key, "sc.teeth");
 		if (what.equals("lift")) return WEIGHTS.containsKey(l.r.key) && Dangers.has(l.r.key, "sc.lift") && can(st);
@@ -110,7 +112,7 @@ final class Care {
 		String name = SitPose.name(fire ? "grill" : what, r);
 		if (what.equals("cream")) name = ShoePose.name("cream", r);   // [feet]
 		o.name = name; Life.gesture(st.f, name, n, -1); st.satYaw = o.yaw;
-		String[] w = switch (what) { case "hair" -> new String[] { "minecraft:brush", "" }; case "blush" -> new String[] { "minecraft:pink_wool", "minecraft:pink_dye" }; case "teeth" -> new String[] { "minecraft:brush", "minecraft:glass_bottle" }; case "clean" -> new String[] { "", "" };
+		String[] w = switch (what) { case "hair" -> new String[] { "minecraft:brush", "" }; case "blush" -> new String[] { "minecraft:pink_wool", "minecraft:pink_dye" }; case "teeth" -> new String[] { "minecraft:brush", "minecraft:glass_bottle" }; case "clean", "stretch", "yawn" -> new String[] { "", "" };
 			case "lift" -> { String x = "minecraft:" + WEIGHTS.getOrDefault(st.r.key, "iron_ingot"); yield new String[] { x, x }; } case "cook" -> new String[] { "minecraft:wooden_shovel", "minecraft:" + DISH.getOrDefault(st.r.key, "chicken cooked_chicken").split(" ")[0] }; default -> new String[] { "", "minecraft:honey_bottle" }; };
 		o.right = w[0].isEmpty() ? null : Seat.prop(lv, st.f.position().add(0, 0.6, 0), o.yaw, new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.parse(w[0]))));
 		o.left = w[1].isEmpty() ? null : Seat.prop(lv, st.f.position().add(0, 0.6, 0), o.yaw, new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.parse(w[1]))));

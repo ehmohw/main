@@ -26,7 +26,7 @@ final class RoomShoes {
 	private RoomShoes() {}
 
 	// ------------------------------------------------------------------------------------------------ kept with the world
-	static final class Data { Set<String> open = new HashSet<>(), up = new HashSet<>(), inside = new HashSet<>(); Map<String, String> worn = new HashMap<>(); Map<String, Footwear.Pair> socks = new HashMap<>(); Map<String, Long> ran = new HashMap<>(), out = new HashMap<>(); Map<String, Integer> tread = new HashMap<>(), serial = new HashMap<>(); Map<String, String> leg = new HashMap<>(); Map<String, Integer> polish = new HashMap<>(); Set<String> gold = new HashSet<>(); Map<String, Nails> nails = new HashMap<>(); Map<String, Integer> second = new HashMap<>(); Map<String, Used> used = new HashMap<>(); boolean off; }
+	static final class Data { Map<String, List<Laundry.Load>> basket = new HashMap<>(); Set<String> open = new HashSet<>(), up = new HashSet<>(), inside = new HashSet<>(); Map<String, String> worn = new HashMap<>(); Map<String, Footwear.Pair> socks = new HashMap<>(); Map<String, Long> ran = new HashMap<>(), out = new HashMap<>(); Map<String, Integer> tread = new HashMap<>(), serial = new HashMap<>(); Map<String, String> leg = new HashMap<>(); Map<String, Integer> polish = new HashMap<>(); Set<String> gold = new HashSet<>(); Map<String, Nails> nails = new HashMap<>(); Map<String, Integer> second = new HashMap<>(); Map<String, Used> used = new HashMap<>(); boolean off; }
 	/** how many days it's gone about barefoot at home, and the last of them; and whether it's been and got its own gold */
 	private static final class Used { int days; long last = -1; boolean own; }
 	/** cut: when they were last cut, by the world's time; held: how long they are while there are shears in its room, where they grow no longer (-1: there aren't any); said: the length it's had something to say about */
@@ -41,7 +41,7 @@ final class RoomShoes {
 	static void load(MinecraftServer s) {
 		file = s.getWorldPath(LevelResource.ROOT).resolve("data").resolve("bmcompanion_feet.json");
 		data = new Data(); dirty = false; AT.clear(); server = s;
-		try { if (Files.exists(file)) { Data d = GSON.fromJson(Files.readString(file), Data.class); if (d != null && d.polish != null && d.gold != null && d.nails != null) data = d; if (data.second == null) data.second = new HashMap<>(); if (data.used == null) data.used = new HashMap<>(); if (data.open == null || data.up == null || data.inside == null || data.worn == null) { data.open = new HashSet<>(); data.up = new HashSet<>(); data.inside = new HashSet<>(); data.worn = new HashMap<>(); } if (data.socks == null) data.socks = new HashMap<>(); if (data.ran == null) data.ran = new HashMap<>(); if (data.out == null || data.tread == null || data.serial == null || data.leg == null) { data.out = new HashMap<>(); data.tread = new HashMap<>(); data.serial = new HashMap<>(); data.leg = new HashMap<>(); } } }
+		try { if (Files.exists(file)) { Data d = GSON.fromJson(Files.readString(file), Data.class); if (d != null && d.polish != null && d.gold != null && d.nails != null) data = d; if (data.basket == null) data.basket = new HashMap<>(); if (data.second == null) data.second = new HashMap<>(); if (data.used == null) data.used = new HashMap<>(); if (data.open == null || data.up == null || data.inside == null || data.worn == null) { data.open = new HashSet<>(); data.up = new HashSet<>(); data.inside = new HashSet<>(); data.worn = new HashMap<>(); } if (data.socks == null) data.socks = new HashMap<>(); if (data.ran == null) data.ran = new HashMap<>(); if (data.out == null || data.tread == null || data.serial == null || data.leg == null) { data.out = new HashMap<>(); data.tread = new HashMap<>(); data.serial = new HashMap<>(); data.leg = new HashMap<>(); } } }
 		catch (Exception e) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: followers' nails didn't load: {}", e.toString()); }
 	}
 	static void save() {
@@ -358,12 +358,30 @@ final class RoomShoes {
 		return false;
 	}
 
+	/** (Footwear) you've asked: off, over at the rack; or right here, if there isn't one */
+	static boolean offNow(Rooms.Live l, Life.S st) {
+		if (!(l.host.level() instanceof ServerLevel lv)) return false;
+		of(l).nextShoes = 0;
+		for (BlockPos b : racks(lv, l)) { int k = Barefoot.free(lv, b); if (k < 0) continue; to(l, st, "ft:off", b, Barefoot.stand(lv, b, k)); return true; }
+		for (int k = 0; k < 8; k++) { Rooms.task(l, st, "ft:off", null, null, 400); if (Barefoot.floor(lv, st, l.r.owner, l.host.position(), l.host.yBodyRot + 45 * k)) return true; Rooms.stop(l); }
+		return false;
+	}
+	/** (Rooms.visit) it's staying the night, and has its shoes on: off with them first, by where it'll lie, and they're there in the morning. The owner: "I woke a sleeping Emma and her shoes magically appeared on her feet.. She was at a sleepover" */
+	static boolean nightOff(ServerLevel lv, Rooms.Live l, Life.S st) {
+		TamableAnimal f = l.host; Feet x = of(l);
+		if (Barefoot.posed(f)) return true;
+		if (disabled() || !Barefoot.wearer(l.r.key) || Barefoot.off(f) || !Barefoot.can(st) || Life.now < x.nextBed) { if (Barefoot.off(f)) x.guest = 3; return false; }
+		x.nextBed = Life.now + 600; st.moveTo = null;
+		for (int k = 0; k < 8; k++) if (Barefoot.floor(lv, st, l.r.owner, f.position(), f.yBodyRot + 45 * k)) return true;
+		return false;
+	}
 	/** (Rooms.choose) before bed: true if it's seeing to that first. On the rack; or by its bed, if there isn't a place on one */
 	static boolean bed(ServerLevel lv, Rooms.Live l, Life.S st) {
 		TamableAnimal f = l.host; Feet x = of(l);
 		if (disabled() || !Barefoot.wearer(l.r.key) || l.visiting != null || st.lying != 0 || Barefoot.off(f) || !Barefoot.can(st) || Life.now < x.nextBed) return false;
 		x.nextBed = Life.now + 600;                                                                 // (once: if it comes to nothing, they're off as it lies down: Footwear.asleep)
 		for (BlockPos b : racks(lv, l)) { int k = Barefoot.free(lv, b); if (k < 0 || Life.now < x.cannot.getOrDefault(b, 0)) continue; to(l, st, "ft:off", b, Barefoot.stand(lv, b, k)); return true; }
+		for (int k = 0; k < 8; k++) { Rooms.task(l, st, "ft:off", null, null, 400); if (Barefoot.floor(lv, st, l.r.owner, f.position(), f.yBodyRot + 45 * k)) { Barefoot.till(f, Life.now + 9000); return true; } Rooms.stop(l); }      // (no rack: by its bed, and on again in the morning)
 		return false;
 	}
 	/** the owner's: "cold floors". Stone, tile, metal or ice under bare feet, and there's a hop, a word, and off to the nearest rug (Celi doesn't mind; it's only the one of them that goes for the rug there is) */
