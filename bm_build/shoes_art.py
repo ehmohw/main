@@ -7,19 +7,38 @@ rack".) A shoe is drawn on its leg, so each of their legs, in every look that ha
 A look with nothing of the sort (Emma's Ethereal and Wraithfire greaves) gets neither, and the mod leaves its feet alone: it asks the pack what there is (life/Barefoot.can). To let somebody else take theirs off:
 a line in SHOES, their legs in LEGS, a body in life/ShoePose.of, and their words in shoes.txt.
 apply(root) is run by gen_rp at the end of its build; on its own (python3 shoes_art.py) it does the same to the pack already built, and says so in its stamp."""
-import copy, glob, json, os, random, re
-from PIL import Image
+import copy, glob, json, os, random, re, struct, zlib
+try:
+    from PIL import Image
+except ImportError:
+    class _Img:
+        def __init__(self, w, h, fill=(0, 0, 0, 0)):
+            self.width, self.height = w, h; self.px = [fill] * (w * h)
+        def putpixel(self, xy, c): self.px[xy[1] * self.width + xy[0]] = c
+        def getpixel(self, xy): return self.px[xy[1] * self.width + xy[0]]
+        def convert(self, _): return self
+        def save(self, path):
+            raw = b''.join(b'\x00' + b''.join(bytes(self.px[y * self.width + x]) for x in range(self.width)) for y in range(self.height))
+            def ch(t, d): return struct.pack('>I', len(d)) + t + d + struct.pack('>I', zlib.crc32(t + d) & 0xffffffff)
+            with open(path, 'wb') as f: f.write(b'\x89PNG\r\n\x1a\n' + ch(b'IHDR', struct.pack('>IIBBBBB', self.width, self.height, 8, 6, 0, 0, 0)) + ch(b'IDAT', zlib.compress(raw, 9)) + ch(b'IEND', b''))
+    class Image:
+        @staticmethod
+        def new(_m, sz, fill=(0, 0, 0, 0)): return _Img(sz[0], sz[1], fill)
+        @staticmethod
+        def open(_p): return _Img(16, 16, (242, 206, 186, 255))
 from rigkit import el
 
 GOLD = 'bm:block/av_gold'
 LENGTH, POSE = 6, 8                                                             # (which of the item's floats: life/ShoePose has the same)
+SOLE, FINISH, JEWEL = 12, 13, 14                                                # (barefoot sole state, nail art finish, expanded jewelry)
 TWINS = ('unshod_', 'polish_', 'shoe_')
-# (a wiggle goes through every one of these, from the big one down and the rest up, to the other way about: the client says which, each frame it draws. mixin/client/ToesMixin)
-POSES = [i / 8 for i in range(-8, 9)]; LONG = (0, 0.35)              # (and how far its nails have grown: life/RoomShoes.length)
-MODELS = ['foot_'] + [f'toes{k}_' for k in range(len(POSES))] + [f'nails{g}_{k}_' for g in range(len(LONG)) for k in range(len(POSES))] + ['shoe_']
-# (sandals and flip-flops: life/Footwear. The foot stands a sole's height up; a flip-flop's sole hangs from the toe, further and further, and the client says how far: life/Flops)
+# (a wiggle goes through every one of these, from the big one down and the rest up, to the other way about; plus 4 wide toe-splay steps at +9..+12: mixin/client/ToesMixin)
+POSES = [i / 8 for i in range(-8, 9)]; SPLAY = [0.25, 0.5, 0.75, 1.0]; LONG = (0, 0.35)
+ALL_POSES = POSES + [('splay', s) for s in SPLAY]
+MODELS = ['foot_'] + [f'toes{k}_' for k in range(len(ALL_POSES))] + [f'nails{g}_{k}_' for g in range(len(LONG)) for k in range(len(ALL_POSES))] + ['shoe_']
+# (sandals, lace-up sandals, flip-flops, slippers, stirrup socks: life/Footwear. Flip-flops & slippers both support FLAP dangle: life/Flops)
 FLAP, HANG, UP = 10, list(range(0, 25, 2)), 0.38
-PLAINS = len(MODELS); MODELS = MODELS + ['sfoot_', 'snails0_', 'snails1_', 'sandal_', 'strap_'] + [f'sole{k}_' for k in range(len(HANG))] + ['sandaloff_', 'flipoff_', 'bleg_', 'sock_', 'stripe_', 'fuzzy_', 'slipper_', 'slipperoff_', 'long_', 'shoeonly_'] + [f'{f}grime{k}_' for f in ('', 'f') for k in (1, 2, 3)] + ['tread1_', 'tread2_', 'tread3_']
+PLAINS = len(MODELS); MODELS = MODELS + ['sfoot_', 'snails0_', 'snails1_', 'sandal_', 'strap_'] + [f'sole{k}_' for k in range(len(HANG))] + ['sandaloff_', 'flipoff_', 'bleg_', 'sock_', 'stripe_', 'fuzzy_', 'slipper_', 'slipperoff_', 'long_', 'shoeonly_'] + [f'{f}grime{k}_' for f in ('', 'f') for k in (1, 2, 3)] + ['tread1_', 'tread2_', 'tread3_'] + ['stirrup_', 'lace_', 'laceoff_'] + [f'slip{k}_' for k in range(len(HANG))] + ['sole_sand_', 'sole_mud1_', 'sole_mud2_', 'sole_wet_', 'sole_band_', 'nfinish1_', 'nfinish2_', 'nfinish3_']
 # (each one's own: sandal's sole, its straps; flip-flop's sole, its strap)
 PAIRS = {'em': ('#8a5a34', '#ff8ac0', '#58b7f5', '#ffd23c'), 'ce': ('#6e4a30', '#b8d8ec', '#2f6fb0', '#f2f6fa'), 'av': ('#b08a5e', '#e8c33a', '#f2ead8', '#2ac0c0'), 'pq': ('#7a4a2c', '#ff7a5a', '#ff9ad0', '#ffffff')}
 PAIRS['kb'] = ('#d9b56a', '#fff4dc', '#e6a8d8', '#c9a0ff')
@@ -78,11 +97,16 @@ def foot(cx, h, pv, y=0.0, light=0):
 
 
 def toes(cx, h, pv, u, nail=None, y=0.0, light=0):
-    """five of them, the big one on the inside, each a little further back than the last. u: 0 still, 1 the big one up and the rest curled, -1 the other way about, and all that's between. nail: only the nails that go on them, that long (0 or 1)"""
+    """five of them, the big one on the inside, each a little further back than the last. u: 0 still, 1 big toe up / rest curled, -1 opposite, or ('splay', 0..1) wide toe-splay fanning outward."""
+    splay = u[1] if isinstance(u, tuple) else 0.0
+    if isinstance(u, tuple): u = 0.0
     inner = -1 if cx > 0 else 1; x = cx + inner * h; w = 2 * h; out = []
     for i, (part, far, up) in enumerate(((0.32, 0.60, 0.66), (0.19, 0.60, 0.53), (0.175, 0.50, 0.49), (0.165, 0.37, 0.46), (0.15, 0.20, 0.42))):
         x1 = x - inner * w * part; a, b = sorted((x, x1)); x = x1; z = -2.35 - far
-        turn = round(max(u, 0) * (30, -14, -16, -14, -10)[i] + max(-u, 0) * (-10, 16, 24, 28, 32)[i], 3); rot = ('x', -turn, ((a + b) / 2, y + 0.2, -2.2)) if turn else None
+        fan = splay * (i - 2) * (-inner) * 0.09
+        a += fan; b += fan
+        turn = round((max(u, 0) * (30, -14, -16, -14, -10)[i] + max(-u, 0) * (-10, 16, 24, 28, 32)[i]) + splay * (10, 8, 6, 8, 12)[i], 3)
+        rot = ('x', -turn, ((a + b) / 2, y + 0.2, -2.2)) if turn else None
         if nail is None: out.append(el((a + 0.03, y + 0.02, z), (b - 0.03, y + up, -2.2), 'sk', pv, shift=(0.15 * i, 0.4), rot=rot, light=light)); continue
         m = (b - a) * 0.12; full = {f: [0, 0, 16, 16] for f in ('up', 'north', 'east', 'west', 'down')}; far = LONG[nail] * (1, 0.85, 0.8, 0.75, 0.7)[i]
         n = [((a + m, y + up - 0.17, z - 0.05), (b - m, y + up + 0.06, z + 0.4))]
@@ -91,6 +115,39 @@ def toes(cx, h, pv, u, nail=None, y=0.0, light=0):
             out.append(el(lo, hi, 'nail', pv, uv=full, faces=('up', 'north', 'east', 'west', 'down'), rot=rot, light=light))
             for f in out[-1]['faces'].values(): f['tintindex'] = i % 2                    # (every other toe has a color of its own: the same one, unless it's two-tone)
     return out
+
+
+def _sole_states(cx, h, pv, y=0.0):
+    """barefoot sole states: sandy, muddy 1, muddy 2, wet sheen, toe bandage"""
+    full = {f: [0, 0, 16, 16] for f in ('up', 'down', 'north', 'south', 'east', 'west')}
+    inner = -1 if cx > 0 else 1; out = []
+    for tex, up in (('ssand', 0.36), ('smud1', 0.38), ('smud2', 0.68), ('swet', 0.56)):
+        e = [el((cx - h - 0.06, y - 0.02, -2.42), (cx + h + 0.06, y + up, h + 0.15), tex, pv, uv=full)]
+        if tex in ('ssand', 'smud2', 'swet'):
+            e.append(el((cx - h + 0.02, y - 0.01, -2.98), (cx + h - 0.02, y + up * 0.8, -2.35), tex, pv, uv=full))
+        out.append(e)
+    # cute white toe/arch bandage on big-toe / arch
+    bx = cx + inner * h * 0.55
+    band = [el((min(bx - 0.42, bx + 0.42), y - 0.02, -2.85), (max(bx - 0.42, bx + 0.42), y + 0.72, -2.18), 'sband', pv, uv=full),
+            el((cx - h - 0.07, y - 0.02, -1.35), (cx + h + 0.07, y + 1.05, -0.65), 'sband', pv, uv=full)]
+    out.append(band)
+    return out
+
+
+def _nail_finishes(cx, h, pv, y=0.0):
+    """special nail art overlays on toes: 1=French Tips (crisp white tip), 2=Glow-in-the-dark (emissive), 3=Glitter topcoat"""
+    inner = -1 if cx > 0 else 1; w = 2 * h
+    full = {f: [0, 0, 16, 16] for f in ('up', 'north', 'east', 'west', 'down')}
+    french, glow, glit = [], [], []
+    x = cx + inner * h
+    for i, (part, far, up) in enumerate(((0.32, 0.60, 0.66), (0.19, 0.60, 0.53), (0.175, 0.50, 0.49), (0.165, 0.37, 0.46), (0.15, 0.20, 0.42))):
+        x1 = x - inner * w * part; a, b = sorted((x, x1)); x = x1; z = -2.35 - far; m = (b - a) * 0.11
+        french.append(el((a + m, y + up - 0.14, z - 0.08), (b - m, y + up + 0.08, z + 0.12), 'sband', pv, uv=full))
+        g = el((a + m, y + up - 0.16, z - 0.07), (b - m, y + up + 0.08, z + 0.42), 'nail', pv, uv=full, light=14)
+        for f in g['faces'].values(): f['tintindex'] = i % 2
+        glow.append(g)
+        glit.append(el((a + m, y + up - 0.13, z - 0.06), (b - m, y + up + 0.09, z + 0.38), 'sglit', pv, uv=full, light=10))
+    return [french, glow, glit]
 
 
 def _split(root, who, right, j):
@@ -112,6 +169,7 @@ def _split(root, who, right, j):
     if s.get('roll'): keep.append(el((cx - h - 0.28, s['bare'] - 0.9, -h - 0.28), (cx + h + 0.28, s['bare'] + 0.15, h + 0.28), s['roll'], pv, shift=(0.5, 0.2)))
     more = _open(who, cx, h, pv, hy, keep, right, s['bare'] - 0.5 if (s.get('sock') or s.get('long')) and not s.get('roll') else 0)
     dirt = _grime(cx, h, pv) + _tread(cx, h, pv, hy)
+    extras = _open_extra(who, cx, h, pv, hy, right) + _sole_states(cx, h, pv) + _nail_finishes(cx, h, pv)
     keep += foot(cx, h, pv)
     # the shoe, on its own: what's in it, and down onto its sole at the model's middle
     empty = [copy.deepcopy(e) for e in shoe if not s.get('sock') or s['sock'] not in _tex(e)] + ([] if ghost else [el((cx - h * 0.78, s['top'] - 0.4, -h * 0.72), (cx + h * 0.78, s['top'] + 0.05, h * 0.82), 'in', pv)])
@@ -120,7 +178,39 @@ def _split(root, who, right, j):
     up = hy
     for e in shoe + empty:
         for v in [e['from'], e['to']] + ([e['rotation']['origin']] if 'rotation' in e else []): v[1] = round(v[1] + up, 4)
-    return [_out(j, tx, keep, {'sk': skin})] + [_out(j, tx, toes(cx, h, pv, u), {'sk': skin}) for u in POSES] + [_out(j, tx, toes(cx, h, pv, u, g), {'nail': NAIL}) for g in range(len(LONG)) for u in POSES] + [_out(j, tx, shoe, {'in': INSIDE})] + [_out(j, tx, e, {'sk': skin, 'nail': NAIL, **{f'fw{n}': f'bm:block/shoe_{who}_{n}' for n in range(4)}, 'in': INSIDE, 'knit': 'bm:block/shoe_knit_0', 'fuzz': 'bm:block/shoe_fuzz_0', **{f'gr{n}': f'bm:block/shoe_grime_{n}' for n in (1, 2, 3)}, **{f'tr{n}': f'bm:block/shoe_tread_{n}' for n in (1, 2, 3)}}) for e in more + [empty] + dirt]
+    sole_tx = {'ssand': 'bm:block/shoe_sole_sand', 'smud1': 'bm:block/shoe_sole_mud1', 'smud2': 'bm:block/shoe_sole_mud2', 'swet': 'bm:block/shoe_sole_wet', 'sband': 'bm:block/shoe_sole_band', 'sglit': 'bm:block/shoe_sole_glit'}
+    return [_out(j, tx, keep, {'sk': skin})] + [_out(j, tx, toes(cx, h, pv, u), {'sk': skin}) for u in ALL_POSES] + [_out(j, tx, toes(cx, h, pv, u, g), {'nail': NAIL}) for g in range(len(LONG)) for u in ALL_POSES] + [_out(j, tx, shoe, {'in': INSIDE})] + [_out(j, tx, e, {'sk': skin, 'nail': NAIL, **{f'fw{n}': f'bm:block/shoe_{who}_{n}' for n in range(4)}, 'in': INSIDE, 'knit': 'bm:block/shoe_knit_0', 'fuzz': 'bm:block/shoe_fuzz_0', **{f'gr{n}': f'bm:block/shoe_grime_{n}' for n in (1, 2, 3)}, **{f'tr{n}': f'bm:block/shoe_tread_{n}' for n in (1, 2, 3)}, **sole_tx}) for e in more + [empty] + dirt + extras]
+
+
+def _open_extra(who, cx, h, pv, hy, right):
+    """stirrup toeless socks, strappy lace-up adventure sandals, and dangling slipper angles"""
+    b = lambda a, z, t, rot=None: el(a, z, t, pv, rot=rot, shift=(0.3, 0.2))
+    def k(a, z, i, t='knit', rot=None):
+        e = el(a, z, t, pv, uv={f: [0, 0, 16, 16] for f in ('up', 'down', 'north', 'south', 'east', 'west')}, rot=rot)
+        for f in e['faces'].values(): f['tintindex'] = i
+        return e
+    # 1. Stirrup / toeless lounge socks (ankle tube + arch strap, open heel & open toes!)
+    w = h + 0.17
+    stirrup = [k((cx - w, 1.15, -w), (cx + w, 2.75, w), 0), k((cx - w - 0.06, 2.75, -w - 0.06), (cx + w + 0.06, 3.25, w + 0.06), 1),
+               k((cx - w, 0.0, -1.95), (cx + w, 1.05, -0.75), 0), k((cx - w - 0.02, 0.02, -2.1), (cx + w + 0.02, 0.85, -1.8), 1)]
+    # 2. Strappy lace-up adventure sandals (thin sole + criss-cross straps up the ankle, toes fully bare!)
+    ws = h + 0.16; H = h + 0.19
+    lace = [b((cx - ws, 0, -2.55), (cx + ws, UP, h + 0.28), 'fw0'), b((cx - ws + 0.14, 0, -3.15), (cx + ws - 0.14, UP, -2.55), 'fw0'),
+            b((cx - H, UP, -2.05), (cx + H, UP + 0.85, -1.6), 'fw1'), b((cx - H, UP, -1.2), (cx + H, UP + 0.9, -0.8), 'fw1'),
+            b((cx - H, UP + 1.1, -H), (cx + H, UP + 1.4, H), 'fw1'), b((cx - H, UP + 1.75, -H), (cx + H, UP + 2.02, H), 'fw1'),
+            b((cx - H, UP + 2.35, -H), (cx + H, UP + 2.62, H), 'fw3'), b((cx - H, UP, h * 0.4), (cx + H, UP + 1.25, H), 'fw1')]
+    laceoff = copy.deepcopy(lace)
+    for e in laceoff:
+        for v in [e['from'], e['to']] + ([e['rotation']['origin']] if 'rotation' in e else []): v[1] = round(v[1] + hy, 4)
+    # 3. Slipper dangle angles (pivoted near the toes, like flip-flops!)
+    S = h + 0.3
+    def slip_ang(a):
+        rot = ('x', a, (cx, UP, -2.4)) if a else None
+        return [b((cx - S, 0, -3.3), (cx + S, UP, h + 0.45), 'fw0', rot), k((cx - S, UP, -3.3), (cx + S, 1.55, -1.3), 0, 'fuzz', rot),
+                k((cx - S + 0.2, UP, -3.6), (cx + S - 0.2, 1.2, -3.3), 0, 'fuzz', rot), k((cx - S - 0.12, 0.9, -1.45), (cx + S + 0.12, 1.8, -0.95), 1, 'fuzz', rot),
+                k((cx - S, UP, -1.3), (cx - S + 0.25, 0.8, h + 0.45), 0, 'fuzz', rot), k((cx + S - 0.25, UP, -1.3), (cx + S, 0.8, h + 0.45), 0, 'fuzz', rot),
+                k((cx - 0.35, 1.5, -2.7), (cx + 0.35, 2.05, -2.0), 1, 'fuzz', rot)]
+    return [stirrup, lace, laceoff] + [slip_ang(a) for a in HANG]
 
 
 def _open(who, cx, h, pv, hy, leg, right, long=0):
@@ -190,7 +280,7 @@ def _grime(cx, h, pv):
 def _down(A):
     """a sock on the floor, where it was dropped: flat, folded over at the heel, the cuff gaping"""
     o = (0.0, 0.0, 0.0)
-    for n, t, f in (('sock', 'knit', 0.0), ('stripe', 'knit', 0.0), ('fuzzy', 'fuzz', 0.25), ('long', 'knit', 0.0)):
+    for n, t, f in (('sock', 'knit', 0.0), ('stripe', 'knit', 0.0), ('fuzzy', 'fuzz', 0.25), ('long', 'knit', 0.0), ('stirrup', 'knit', 0.0)):
         more = 2.6 if n == 'long' else 0; els = []
         def k(a, z, i, rot=None):
             e = el(a, z, t, o, uv={q: [0, 0, 16, 16] for q in ('up', 'down', 'north', 'south', 'east', 'west')}, rot=rot)
@@ -210,18 +300,29 @@ def _down(A):
         json.dump({'model': {'type': 'minecraft:composite', 'models': [{'type': 'minecraft:model', 'model': f'bm:item/{n}down_legr', 'tints': [{'type': 'minecraft:custom_model_data', 'index': i, 'default': 0xF4F4F0} for i in (0, 1)]}, _dirty(mud)]}}, open(A + f'items/{n}down_legr.json', 'w'))
 
 
-def _worn(A, name, d, leg, gold):
-    """the two more a leg can wear, and each by itself. (Its nails show in a sandal: the item's color, and how long they are)"""
+def _jewel_dispatch(jewels, gold):
+    """expanded barefoot jewelry (JEWEL float 1..7) with legacy flag 0 -> gold fallback"""
+    none = {'type': 'minecraft:empty'}
+    legacy = {'type': 'minecraft:condition', 'property': 'minecraft:custom_model_data', 'index': 0, 'on_true': {'type': 'minecraft:model', 'model': 'bm:item/' + gold}, 'on_false': none}
+    return {'type': 'minecraft:range_dispatch', 'property': 'minecraft:custom_model_data', 'index': JEWEL,
+            'entries': [{'threshold': k + 0.5, 'model': {'type': 'minecraft:model', 'model': 'bm:item/' + j}} for k, j in enumerate(jewels)],
+            'fallback': legacy}
+
+
+def _worn(A, name, d, leg, gold, jewels):
+    """sandals, lace-up sandals, flip-flops, slippers (with dangle), socks & stirrup socks"""
     by = lambda i, lo, all_: {'type': 'minecraft:range_dispatch', 'property': 'minecraft:custom_model_data', 'index': i, 'entries': [{'threshold': lo + k, 'model': x} for k, x in enumerate(all_)], 'fallback': all_[0]}
     at = lambda n, tint=None: leg(MODELS.index(n), tint); tint = _tint(PLAIN.get(name[:2], 0xF3DCCB))
-    bare = [at('sfoot_'), by(LENGTH, -0.5, [at('snails0_', tint), at('snails1_', tint)]), {'type': 'minecraft:condition', 'property': 'minecraft:custom_model_data', 'index': 0, 'on_true': {'type': 'minecraft:model', 'model': 'bm:item/' + gold}, 'on_false': {'type': 'minecraft:empty'}}]
-    for n, els in (('sandal_', [at('sandal_')]), ('flip_', [at('strap_'), by(FLAP, -0.5, [at(f'sole{k}_') for k in range(len(HANG))])])):
+    bare = [at('sfoot_'), by(LENGTH, -0.5, [at('snails0_', tint), at('snails1_', tint)]), _jewel_dispatch(jewels, gold)]
+    for n, els in (('sandal_', [at('sandal_')]), ('lace_', [at('lace_')]), ('flip_', [at('strap_'), by(FLAP, -0.5, [at(f'sole{k}_') for k in range(len(HANG))])])):
         json.dump(dict(d, model={'type': 'minecraft:composite', 'models': bare + els}), open(A + f'items/{n}{name}.json', 'w'), separators=(',', ':'))
     two = [{'type': 'minecraft:custom_model_data', 'index': i, 'default': c} for i, c in enumerate((0xF4F4F0, 0xFFB8D8))]
     for n in ('sock_', 'stripe_', 'fuzzy_', 'long_'): json.dump(dict(d, model={'type': 'minecraft:composite', 'models': [at('bleg_'), at(n, two), _dirty([at(f"{'f' if n == 'fuzzy_' else ''}grime{g}_") for g in (1, 2, 3)])]}), open(A + f'items/{n}{name}.json', 'w'), separators=(',', ':'))
+    # Stirrup toeless socks show painted toes & jewelry while keeping the knit ankle/arch wrap!
+    json.dump(dict(d, model={'type': 'minecraft:composite', 'models': bare + [at('stirrup_', two), _dirty([at(f'grime{g}_') for g in (1, 2, 3)])]}), open(A + f'items/stirrup_{name}.json', 'w'), separators=(',', ':'))
     own = [{'type': 'minecraft:constant', 'value': c} for c in {'em': (0xFFB0D8, 0xFFFFFF), 'ce': (0xA8CCE8, 0xFFFFFF), 'av': (0x3A6EA0, 0xF6EBD6), 'pq': (0xFF9A8A, 0xFFF4E8), 'kb': (0xEBC878, 0xFFF8EC)}.get(name[:2], (0xFFB0D8, 0xFFFFFF))]
-    json.dump(dict(d, model={'type': 'minecraft:composite', 'models': bare + [at('slipper_', own)]}), open(A + f'items/slipper_{name}.json', 'w'), separators=(',', ':')); json.dump(dict(d, model=at('slipperoff_', own)), open(A + f'items/slipperoff_{name}.json', 'w'), separators=(',', ':'))
-    for n in ('sandaloff_', 'flipoff_', 'shoeonly_'): json.dump(dict(d, model=at(n) if n == 'shoeonly_' else {'type': 'minecraft:composite', 'models': [at(n), _dirty([at(f'tread{g}_') for g in (1, 2, 3)])]}), open(A + f'items/{n}{name}.json', 'w'), separators=(',', ':'))
+    json.dump(dict(d, model={'type': 'minecraft:composite', 'models': bare + [by(FLAP, -0.5, [at(f'slip{k}_', own) for k in range(len(HANG))])]}), open(A + f'items/slipper_{name}.json', 'w'), separators=(',', ':')); json.dump(dict(d, model=at('slipperoff_', own)), open(A + f'items/slipperoff_{name}.json', 'w'), separators=(',', ':'))
+    for n in ('sandaloff_', 'laceoff_', 'flipoff_', 'shoeonly_'): json.dump(dict(d, model=at(n) if n == 'shoeonly_' else {'type': 'minecraft:composite', 'models': [at(n), _dirty([at(f'tread{g}_') for g in (1, 2, 3)])]}), open(A + f'items/{n}{name}.json', 'w'), separators=(',', ':'))
 
 
 def _leather(c, seed, line):
@@ -239,14 +340,61 @@ def _out(j, tx, els, more):
 
 
 def _gold(who, right, j):
-    """(the owner: "if you gift them gold, only while they're barefoot, they will gain anklets and a toe ring") two fine bands at the ankle, with a drop hanging from one, and a ring round a toe of the right foot"""
     hx, hy = HIP[who]; cx = hx if right else -hx; h = next(v['half'] for k, v in SHOES.items() if k.startswith({'emkw': 'em', 'ew1': 'ew', 'ew2': 'ew', 'ew3': 'ew'}.get(who, who)))
-    return _out(j, {}, _bands(cx, h + 0.13, right, (cx, hy, 0.0)), {'g': GOLD})
+    return _out(j, {}, _bands(cx, h + 0.13, right, (cx, hy, 0.0), who=who), {'g': GOLD, 'ac': 'bm:block/shoe_jewel_pearl'})
 
 
-def _bands(cx, h, right, pv, y=0.0):
-    inner = -1 if cx > 0 else 1; out = -inner; up = y + 1.55; b = lambda a, z: el(a, z, 'g', pv, shift=(0.3, 0.3)); H = h - 0.13
-    els = [b((cx - h, up, -h), (cx + h, up + 0.3, h)), b((cx - h + 0.04, up + 0.55, -h + 0.04), (cx + h - 0.04, up + 0.72, h - 0.04)), b((cx + out * h - 0.12, up - 0.42, -0.2), (cx + out * h + 0.12, up + 0.05, 0.12))]
+def _jewels(who, right, j, cx=None, h=None, pv=None, y=0.0):
+    """7 barefoot jewelry variants: 1=gold(+character charm), 2=shell/sea-glass, 3=amethyst crystal, 4=silver double, 5=flower chain, 6=jeweled barefoot sandals, 7=athletic ankle tape"""
+    if cx is None:
+        hx, hy = HIP[who]; cx = hx if right else -hx; pv = (cx, hy, 0.0)
+        h = next(v['half'] for k, v in SHOES.items() if k.startswith({'emkw': 'em', 'ew1': 'ew', 'ew2': 'ew', 'ew3': 'ew'}.get(who, who)))
+    H = h + 0.13; inner = -1 if cx > 0 else 1; out = -inner; up = y + 1.55
+    b = lambda a, z, t='g', light=0: el(a, z, t, pv, shift=(0.3, 0.3), light=light)
+    x2 = sorted((cx + inner * (h - 2 * h * 0.32), cx + inner * (h - 2 * h * 0.51)))
+    x3 = sorted((cx + inner * (h - 2 * h * 0.51), cx + inner * (h - 2 * h * 0.68)))
+    # 1. Gold (+ Ava pearl-drop, Pearl compass charm)
+    j1 = _out(j, {}, _bands(cx, H, right, pv, y, who=who), {'g': GOLD, 'ac': 'bm:block/shoe_jewel_pearl'})
+    # 2. Sea-glass & shell anklet
+    els2 = [b((cx - H, up, -H), (cx + H, up + 0.28, H), 'g'), b((cx + out * H - 0.18, up - 0.35, -0.25), (cx + out * H + 0.18, up + 0.12, 0.22), 'ac'),
+            b((cx - 0.2, up - 0.1, -H - 0.08), (cx + 0.2, up + 0.34, -H + 0.08), 'ac')]
+    if right: els2.append(b((x2[0], y, -2.62), (x2[1], y + 0.62, -2.44), 'ac'))
+    j2 = _out(j, {}, els2, {'g': 'bm:block/shoe_jewel_shell', 'ac': 'bm:block/shoe_jewel_pearl'})
+    # 3. Beaded amethyst crystal + gem toe ring
+    els3 = [b((cx - H, up, -H), (cx + H, up + 0.32, H), 'g', light=6), b((cx - H + 0.04, up + 0.52, -H + 0.04), (cx + H - 0.04, up + 0.72, H - 0.04), 'ac'),
+            b((cx + out * H - 0.15, up - 0.4, -0.18), (cx + out * H + 0.15, up + 0.08, 0.18), 'g', light=8)]
+    if right: els3 += [b((x2[0], y, -2.62), (x2[1], y + 0.62, -2.44), 'ac'), b((x2[0] + 0.04, y + 0.55, -2.66), (x2[1] - 0.04, y + 0.78, -2.4), 'g', light=8)]
+    j3 = _out(j, {}, els3, {'g': 'bm:block/shoe_jewel_amethyst', 'ac': 'bm:block/shoe_jewel_silver'})
+    # 4. Minimalist silver ankle cuff + double toe ring
+    els4 = [b((cx - H, up, -H), (cx + H, up + 0.42, H), 'g'), b((cx - H + 0.03, up + 0.58, -H + 0.03), (cx + H - 0.03, up + 0.72, H - 0.03), 'g')]
+    if right: els4 += [b((x2[0], y, -2.62), (x2[1], y + 0.62, -2.44), 'g'), b((x3[0], y, -2.54), (x3[1], y + 0.56, -2.38), 'g')]
+    j4 = _out(j, {}, els4, {'g': 'bm:block/shoe_jewel_silver'})
+    # 5. Woven flower-chain anklet
+    els5 = [b((cx - H, up, -H), (cx + H, up + 0.28, H), 'g'),
+            b((cx - 0.25, up - 0.05, -H - 0.1), (cx + 0.25, up + 0.38, -H + 0.1), 'ac'),
+            b((cx + out * H - 0.12, up - 0.05, -0.25), (cx + out * H + 0.18, up + 0.38, 0.25), 'ac'),
+            b((cx - out * H - 0.18, up - 0.05, -0.25), (cx - out * H + 0.12, up + 0.38, 0.25), 'ac')]
+    j5 = _out(j, {}, els5, {'g': 'bm:block/shoe_jewel_vine', 'ac': 'bm:block/shoe_jewel_flower'})
+    # 6. Jeweled barefoot sandals (ankle chain + foot-top jewel chain looping to 2nd toe, zero sole!)
+    tmid = (x2[0] + x2[1]) / 2
+    els6 = [b((cx - H, up, -H), (cx + H, up + 0.3, H), 'g'), b((cx - 0.22, y + 0.96, -1.65), (cx + 0.22, y + 1.18, -0.6), 'g'),
+            b((cx - 0.28, y + 0.92, -1.85), (cx + 0.28, y + 1.24, -1.35), 'ac', light=6),
+            b((min(cx, tmid) - 0.12, y + 0.78, -2.5), (max(cx, tmid) + 0.12, y + 0.98, -1.65), 'g'),
+            b((x2[0], y, -2.62), (x2[1], y + 0.62, -2.44), 'g')]
+    j6 = _out(j, {}, els6, {'g': GOLD, 'ac': 'bm:block/shoe_jewel_amethyst'})
+    # 7. Athletic ankle tape wrap (Celi!)
+    els7 = [b((cx - H - 0.03, up - 0.35, -H - 0.03), (cx + H + 0.03, up + 0.95, H + 0.03), 'g'),
+            b((cx - H, y + 0.15, -1.45), (cx + H, y + 1.05, -0.65), 'g')]
+    j7 = _out(j, {}, els7, {'g': 'bm:block/shoe_sole_band'})
+    return [j1, j2, j3, j4, j5, j6, j7]
+
+
+def _bands(cx, h, right, pv, y=0.0, who=''):
+    inner = -1 if cx > 0 else 1; out = -inner; up = y + 1.55; b = lambda a, z, t='g': el(a, z, t, pv, shift=(0.3, 0.3)); H = h - 0.13
+    els = [b((cx - h, up, -h), (cx + h, up + 0.3, h)), b((cx - h + 0.04, up + 0.55, -h + 0.04), (cx + h - 0.04, up + 0.72, h - 0.04))]
+    if who == 'av': els.append(b((cx + out * h - 0.16, up - 0.46, -0.22), (cx + out * h + 0.16, up + 0.04, 0.16), 'ac'))  # Ava's pearl drop
+    elif who == 'pq': els += [b((cx + out * h - 0.18, up - 0.48, -0.22), (cx + out * h + 0.18, up + 0.02, 0.18), 'g'), b((cx + out * h - 0.1, up - 0.36, -0.25), (cx + out * h + 0.1, up - 0.12, 0.2), 'ac')]  # Queen Pearl's tiny compass/shell charm
+    else: els.append(b((cx + out * h - 0.12, up - 0.42, -0.2), (cx + out * h + 0.12, up + 0.05, 0.12)))
     if right: x = sorted((cx + inner * (H - 2 * H * 0.32), cx + inner * (H - 2 * H * 0.51))); els.append(b((x[0], y, -2.62), (x[1], y + 0.62, -2.44)))
     return els
 
@@ -255,17 +403,51 @@ def _tint(c): return [{'type': 'minecraft:custom_model_data', 'index': i, 'defau
 PLAIN = {'ce': 0xDDEAF3, 'kb': 0xFFF1DC}                                        # (a nail with nothing on it. Everybody else's: 0xF3DCCB)
 
 
-def _items(A, name, d, foot_, toes_, nails, gold):
-    """a bare leg's two items. The item's first flag says if there's gold on it; its floats, how long its nails are (LENGTH) and how its toes are (POSE). Those are worked out by the client: what the server says is only when a wiggle began, and how long it is
-    (Barefoot.dress). nails(color): the nails, each length and each way, in that color till there's some on them"""
+def _items(A, name, d, foot_, toes_, nails, gold, jewels, soles, finishes):
+    """a bare leg's two items: unshod_ and polish_, with toe poses (wiggle + splay), nail lengths, special finishes, sole dirt/wet/sand/bandage overlays, and 7 barefoot jewelry styles."""
     none = {'type': 'minecraft:empty'}
     def by(i, lo, all_, still): return {'type': 'minecraft:range_dispatch', 'property': 'minecraft:custom_model_data', 'index': i, 'entries': [{'threshold': lo + k, 'model': x} for k, x in enumerate(all_)], 'fallback': still}
     def pose(all_): return by(POSE, -8.5, all_, all_[len(POSES) // 2])
+    sole_disp = {'type': 'minecraft:range_dispatch', 'property': 'minecraft:custom_model_data', 'index': SOLE,
+                 'entries': [{'threshold': k + 0.5, 'model': s} for k, s in enumerate(soles)], 'fallback': none}
+    fin_disp = lambda tint: {'type': 'minecraft:range_dispatch', 'property': 'minecraft:custom_model_data', 'index': FINISH,
+                             'entries': [{'threshold': 0.5, 'model': finishes[0]}, {'threshold': 1.5, 'model': dict(finishes[1], tints=tint)}, {'threshold': 2.5, 'model': finishes[2]}], 'fallback': none}
     for pre, c in (('unshod_', PLAIN.get(name[:2], 0xF3DCCB)), ('polish_', 0xE88AA8)):
-        g = [pose(x) for x in nails(_tint(c))]
-        if pre == 'unshod_': g[0] = none                                        # (short, and nothing on them: there's nothing to see)
-        m = {'type': 'minecraft:composite', 'models': [foot_, pose(toes_), by(LENGTH, 0.5, g[1:], g[0]), {'type': 'minecraft:condition', 'property': 'minecraft:custom_model_data', 'index': 0, 'on_true': {'type': 'minecraft:model', 'model': f'bm:item/{gold}'}, 'on_false': none}]}
+        tint = _tint(c)
+        g = [pose(x) for x in nails(tint)]
+        if pre == 'unshod_': g[0] = none
+        models = [foot_, pose(toes_), by(LENGTH, 0.5, g[1:], g[0]), sole_disp, _jewel_dispatch(jewels, gold)]
+        if pre == 'polish_': models.append(fin_disp(tint))
+        m = {'type': 'minecraft:composite', 'models': models}
         json.dump(dict(d, model=m), open(A + f'items/{pre}{name}.json', 'w'), separators=(',', ':'))
+
+
+def _decals(A):
+    """shared barefoot decals & props: wet/sand/mud/snow five-toe footprints, beach sand mound, and framed beach footprint keepsake"""
+    o = (0.0, 0.0, 0.0)
+    full = {f: [0, 0, 16, 16] for f in ('up', 'down', 'north', 'south', 'east', 'west')}
+    for kind, rgba in (('wet', (36, 56, 74, 155)), ('sand', (188, 162, 114, 165)), ('mud', (84, 58, 36, 195)), ('snow', (178, 206, 232, 160))):
+        im = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+        for y in range(16):
+            for x in range(16):
+                im.putpixel((x, y), rgba)
+        im.save(A + f'textures/block/shoe_footprint_{kind}.png')
+        els = [el((-1.2, 0.0, 1.0), (1.2, 0.08, 3.4), 'fp', o, uv=full, faces=('up',)),
+               el((-1.5, 0.0, -1.6), (1.5, 0.08, 0.8), 'fp', o, uv=full, faces=('up',))]
+        for i, (tx, tz, tw) in enumerate(((-1.35, -3.1, 0.72), (-0.45, -3.15, 0.5), (0.18, -2.95, 0.45), (0.72, -2.68, 0.42), (1.22, -2.35, 0.38))):
+            els.append(el((tx, 0.0, tz), (tx + tw, 0.08, tz + 0.9), 'fp', o, uv=full, faces=('up',)))
+        json.dump({'textures': {'fp': f'bm:block/shoe_footprint_{kind}', 'particle': f'bm:block/shoe_footprint_{kind}'}, 'elements': els}, open(A + f'models/item/footprint_{kind}.json', 'w'), separators=(',', ':'))
+        json.dump({'model': {'type': 'minecraft:model', 'model': f'bm:item/footprint_{kind}'}}, open(A + f'items/footprint_{kind}.json', 'w'), separators=(',', ':'))
+    # Beach sand mound covering ankles with room for wiggling toes
+    sm = [el((2.5, 0.0, 4.0), (13.5, 3.2, 12.5), 'sd', (8, 8, 8), uv=full), el((4.0, 3.2, 5.2), (12.0, 4.8, 11.2), 'sd', (8, 8, 8), uv=full)]
+    json.dump({'textures': {'sd': 'bm:block/shoe_sole_sand', 'particle': 'bm:block/shoe_sole_sand'}, 'elements': sm}, open(A + 'models/item/sand_mound.json', 'w'), separators=(',', ':'))
+    json.dump({'model': {'type': 'minecraft:model', 'model': 'bm:item/sand_mound'}}, open(A + 'items/sand_mound.json', 'w'), separators=(',', ':'))
+    # Beach footprint keepsake (for empty room item frames)
+    kp = [el((2.0, 2.0, 7.2), (14.0, 14.0, 8.8), 'sd', (8, 8, 8), uv=full),
+          el((5.2, 4.2, 7.0), (10.8, 10.6, 7.4), 'fp', (8, 8, 8), uv=full)]
+    json.dump({'textures': {'sd': 'bm:block/shoe_sole_sand', 'fp': 'bm:block/shoe_footprint_sand', 'particle': 'bm:block/shoe_sole_sand'}, 'elements': kp,
+               'display': {'gui': {'rotation': [0, 0, 0], 'scale': [1.0, 1.0, 1.0]}, 'fixed': {'rotation': [0, 0, 0], 'scale': [1.0, 1.0, 1.0]}}}, open(A + 'models/item/footprint_keepsake.json', 'w'), separators=(',', ':'))
+    json.dump({'model': {'type': 'minecraft:model', 'model': 'bm:item/footprint_keepsake'}}, open(A + 'items/footprint_keepsake.json', 'w'), separators=(',', ':'))
 
 
 # (the owner, of the Keeper of Bonds: "Model feet that are only seen when she rests on a beach or has a shoe rack in her room") She's a robe with nothing under it: these hang below her hem as she floats, of the
@@ -284,33 +466,51 @@ def _keeper(A):
         name = f'kb_leg{sd}'; j = {'display': disp} if disp else {}; tx = {'sk': 'bm:block/kb_hand', 'nail': NAIL}
         leg = [el((cx - h + 0.05, y + 0.9, -h + 0.05), (cx + h - 0.05, 4.4, h - 0.05), 'sk', pv, shift=(0.2, 0.5), light=L)] + foot(cx, h, pv, y, L)
         def save(n_, els, t=tx): json.dump(_out(j, t, [_ahead(e, K['ahead']) for e in els], {}), open(A + f'models/item/{n_}.json', 'w'), separators=(',', ':')); return {'type': 'minecraft:model', 'model': f'bm:item/{n_}'}
-        f_ = save('foot_' + name, leg); bare = [save(f'toes{k}_{name}', toes(cx, h, pv, u, None, y, L)) for k, u in enumerate(POSES)]
-        grown = [[save(f'nails{g}_{k}_{name}', toes(cx, h, pv, u, g, y, L)) for k, u in enumerate(POSES)] for g in range(len(LONG))]
-        save('gold_' + name, _bands(cx, h + 0.1, sd == 'r', pv, y), {'g': GOLD})
-        _items(A, name, {}, f_, bare, lambda tint: [[dict(x, tints=tint) for x in g] for g in grown], 'gold_' + name)
+        f_ = save('foot_' + name, leg); bare = [save(f'toes{k}_{name}', toes(cx, h, pv, u, None, y, L)) for k, u in enumerate(ALL_POSES)]
+        grown = [[save(f'nails{g}_{k}_{name}', toes(cx, h, pv, u, g, y, L)) for k, u in enumerate(ALL_POSES)] for g in range(len(LONG))]
+        jewel_names = []
+        for ji, jm in enumerate(_jewels('kb', sd == 'r', j, cx, h, pv, y), 1):
+            jn = f'gold_{name}' if ji == 1 else f'jewel{ji}_{name}'
+            jm['elements'] = [_ahead(e, K['ahead']) for e in jm['elements']]
+            json.dump(jm, open(A + f'models/item/{jn}.json', 'w'), separators=(',', ':'))
+            jewel_names.append(jn)
+        sole_tx = {'ssand': 'bm:block/shoe_sole_sand', 'smud1': 'bm:block/shoe_sole_mud1', 'smud2': 'bm:block/shoe_sole_mud2', 'swet': 'bm:block/shoe_sole_wet', 'sband': 'bm:block/shoe_sole_band', 'sglit': 'bm:block/shoe_sole_glit', 'nail': NAIL}
+        kb_soles = [save(f'sole_{sk}_{name}', se, sole_tx) for sk, se in zip(('sand', 'mud1', 'mud2', 'wet', 'band'), _sole_states(cx, h, pv, y))]
+        kb_fin = [save(f'nfinish{fi}_{name}', fe, sole_tx) for fi, fe in enumerate(_nail_finishes(cx, h, pv, y), 1)]
+        _items(A, name, {}, f_, bare, lambda tint: [[dict(x, tints=tint) for x in g] for g in grown], jewel_names[0], jewel_names, kb_soles, kb_fin)
         # (3.8h. The owner: "she is missing the socks (unlockable with leather) and shoe varieties": everybody else's, made on her own feet. Those by themselves, for the rack, stand at the model's middle, as the rest do)
         ankle = [el((cx - h + 0.05, 0.9, -h + 0.05), (cx + h - 0.05, 5.85, h - 0.05), 'sk', pv, shift=(0.2, 0.5))]
-        more = _open('kb', cx, h, pv, pv[1], ankle, sd == 'r') + [[]] + _grime(cx, h, pv) + _tread(cx, h, pv, pv[1])
-        wear = {'sk': 'bm:block/kb_hand', 'nail': NAIL, **{f'fw{q}': f'bm:block/shoe_kb_{q}' for q in range(4)}, 'in': INSIDE, 'knit': 'bm:block/shoe_knit_0', 'fuzz': 'bm:block/shoe_fuzz_0', **{f'gr{q}': f'bm:block/shoe_grime_{q}' for q in (1, 2, 3)}, **{f'tr{q}': f'bm:block/shoe_tread_{q}' for q in (1, 2, 3)}}
+        more = _open('kb', cx, h, pv, pv[1], ankle, sd == 'r') + [[]] + _grime(cx, h, pv) + _tread(cx, h, pv, pv[1]) + _open_extra('kb', cx, h, pv, pv[1], sd == 'r') + _sole_states(cx, h, pv) + _nail_finishes(cx, h, pv)
+        wear = {'sk': 'bm:block/kb_hand', 'nail': NAIL, **{f'fw{q}': f'bm:block/shoe_kb_{q}' for q in range(4)}, 'in': INSIDE, 'knit': 'bm:block/shoe_knit_0', 'fuzz': 'bm:block/shoe_fuzz_0', **{f'gr{q}': f'bm:block/shoe_grime_{q}' for q in (1, 2, 3)}, **{f'tr{q}': f'bm:block/shoe_tread_{q}' for q in (1, 2, 3)}, **sole_tx}
         names = MODELS[PLAINS:]; assert len(names) == len(more), (len(names), len(more))
         for pre, els in zip(names, more):
             if not els: continue
-            els = copy.deepcopy(els); by_itself = pre in ('sandaloff_', 'flipoff_', 'slipperoff_') or pre.startswith('tread')
+            els = copy.deepcopy(els); by_itself = pre in ('sandaloff_', 'laceoff_', 'flipoff_', 'slipperoff_') or pre.startswith('tread')
             for e in els:
                 if any(f['texture'] == '#sk' for f in e['faces'].values()): e['light_emission'] = L
                 if not by_itself:
                     for v in [e['from'], e['to']] + ([e['rotation']['origin']] if 'rotation' in e else []): v[1] = round(v[1] + y, 4); v[2] = round(v[2] - K['ahead'], 4)
             json.dump(_out(j, wear, els, {}), open(A + f'models/item/{pre}{name}.json', 'w'), separators=(',', ':'))
         def leg(i, tint=None): q = {'type': 'minecraft:model', 'model': f'bm:item/{MODELS[i]}{name}'}; return dict(q, tints=tint) if tint else q
-        _worn(A, name, {}, leg, 'gold_' + name); os.remove(A + f'items/shoeonly_{name}.json')
+        _worn(A, name, {}, leg, jewel_names[0], jewel_names); os.remove(A + f'items/shoeonly_{name}.json')
 
 
 def apply(root):
     A = root + '/assets/bm/'; n = 0; none = []; same = {}
     for b, _, fs in os.walk(A + 'models'):                                      # (what an older one of these made)
         for f in fs:
-            if re.fullmatch(r'(toes|nails|snails|sole|sfoot|sandal|strap|sandaloff|flipoff|bleg|sock|long|shoeonly|f?grime|tread|stripe|fuzzy|slipper|slipperoff)[\d_]*_.*_leg[rl].*', f): os.remove(os.path.join(b, f))
+            if re.fullmatch(r'(toes|nails|snails|sole|sfoot|sandal|strap|sandaloff|flipoff|bleg|sock|long|shoeonly|f?grime|tread|stripe|fuzzy|slipper|slipperoff|stirrup|lace|laceoff|slip|sole_sand|sole_mud1|sole_mud2|sole_wet|sole_band|nfinish|jewel)[\d_]*_.*_leg[rl].*', f): os.remove(os.path.join(b, f))
     os.makedirs(A + 'textures/block', exist_ok=True); _inside().save(A + 'textures/block/shoe_inside.png'); _nail().save(A + 'textures/block/toenail.png')
+    # Sole overlays, glitter, bandage, and jewelry material textures
+    for fname, base, alpha, var in (('shoe_sole_sand', (218, 196, 146), 145, 16), ('shoe_sole_mud1', (104, 80, 52), 110, 14), ('shoe_sole_mud2', (76, 54, 34), 175, 14), ('shoe_sole_wet', (198, 230, 252), 95, 10), ('shoe_sole_band', (245, 244, 240), 255, 6), ('shoe_sole_glit', (255, 248, 255), 140, 20),
+                                     ('shoe_jewel_shell', (92, 198, 186), 255, 14), ('shoe_jewel_pearl', (248, 242, 236), 255, 8), ('shoe_jewel_amethyst', (184, 102, 246), 255, 16), ('shoe_jewel_silver', (216, 224, 234), 255, 10), ('shoe_jewel_vine', (76, 168, 76), 255, 14), ('shoe_jewel_flower', (252, 174, 212), 255, 16)):
+        rnd = random.Random(hash(fname) & 0xffff); im = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+        for y in range(16):
+            for x in range(16):
+                if fname == 'shoe_sole_glit' and rnd.random() > 0.28: continue
+                if fname in ('shoe_sole_sand', 'shoe_sole_mud1') and rnd.random() > 0.62: continue
+                im.putpixel((x, y), tuple(max(0, min(255, c + rnd.randint(-var, var))) for c in base) + (alpha,))
+        im.save(A + f'textures/block/{fname}.png')
     im = Image.open(A + 'textures/block/ee_face.png').convert('RGBA'); c = im.getpixel((im.width // 2, int(im.height * .75))); rnd = random.Random(9); sk = Image.new('RGBA', (16, 16)); [sk.putpixel((x, y), tuple(max(0, min(255, q + rnd.randint(-4, 3))) for q in c[:3]) + (255,)) for y in range(16) for x in range(16)]; sk.save(A + 'textures/block/shoe_eeskin_0.png')
     for n, (many, a) in enumerate(((0.32, 70), (0.6, 130), (0.86, 190)), 1):   # (dust, dirt, and a disgrace)
         rnd = random.Random(60 + n); im = Image.new('RGBA', (16, 16), (0, 0, 0, 0)); [im.putpixel((x, y), (92 + rnd.randint(-14, 14), 78 + rnd.randint(-12, 10), 58 + rnd.randint(-10, 8), a + rnd.randint(-30, 30))) for y in range(16) for x in range(16) if rnd.random() < many]; im.save(A + f'textures/block/shoe_grime_{n}.png')
@@ -346,19 +546,29 @@ def apply(root):
                 elif isinstance(x, list):
                     for v in x: walk(v, k, tint)
                 return x
-            leg = lambda k, tint=None: walk(copy.deepcopy(d), k, tint)['model']; N = len(POSES); foot_ = leg(0)
+            leg = lambda k, tint=None: walk(copy.deepcopy(d), k, tint)['model']; N = len(ALL_POSES); foot_ = leg(0)
             if not made or None in made.values(): none.append(name); continue
-            g = f'gold_{who}_leg{"r" if right else "l"}'; ns, p = next(iter(made)).split(':')
-            json.dump(_gold(who, right, json.load(open(f'{root}/assets/{ns}/models/{p}.json'))), open(A + f'models/item/{g}.json', 'w'), separators=(',', ':'))
-            _items(A, name, d, foot_, [leg(1 + k) for k in range(N)], lambda tint: [[leg(1 + N * (1 + i) + k, tint) for k in range(N)] for i in range(len(LONG))], g)
+            ns, p = next(iter(made)).split(':')
+            src_j = json.load(open(f'{root}/assets/{ns}/models/{p}.json'))
+            jewel_names = []
+            for ji, jm in enumerate(_jewels(who, right, src_j), 1):
+                jn = f'gold_{who}_leg{"r" if right else "l"}' if ji == 1 else f'jewel{ji}_{who}_leg{"r" if right else "l"}'
+                json.dump(jm, open(A + f'models/item/{jn}.json', 'w'), separators=(',', ':'))
+                jewel_names.append(jn)
+            g = jewel_names[0]
+            soles = [leg(MODELS.index(sk)) for sk in ('sole_sand_', 'sole_mud1_', 'sole_mud2_', 'sole_wet_', 'sole_band_')]
+            finishes = [leg(MODELS.index(fk)) for fk in ('nfinish1_', 'nfinish2_', 'nfinish3_')]
+            _items(A, name, d, foot_, [leg(1 + k) for k in range(N)], lambda tint: [[leg(1 + N * (1 + i) + k, tint) for k in range(N)] for i in range(len(LONG))], g, jewel_names, soles, finishes)
             json.dump(dict(d, model=leg(MODELS.index('shoe_'))), open(A + f'items/shoe_{name}.json', 'w'), separators=(',', ':'))
-            if '_g' not in name: _worn(A, name, d, leg, g)
+            if '_g' not in name: _worn(A, name, d, leg, g, jewel_names)
             n += 1
-    _keeper(A); n += 2; _down(A)
+    _keeper(A); n += 2; _down(A); _decals(A)
     assert n, 'no legs with shoes: have the models been renamed?'
     print('shoes_art:', n, 'legs with shoes that come off' + (f' ({", ".join(none)}: none to take off)' if none else ''))
 
 
 if __name__ == '__main__':
-    root = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'out_p2/BlackMarket_RP'); apply(root)
+    import sys
+    root = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), 'out_p2/BlackMarket_RP')
+    apply(root)
     if os.path.exists(root + '.done'): open(root + '.done', 'w').write(str(sum(len(fs) for _b, _d, fs in os.walk(root))))

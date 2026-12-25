@@ -98,6 +98,7 @@ final class Lounge {
 				var c = s.getCollisionShape(lv, q);
 				if (c.isEmpty() || !flat(lv, back) || s.getBlock() instanceof net.minecraft.world.level.block.DoorBlock || hot(s)) continue;
 				double top = c.max(Direction.Axis.Y);
+				if (FootSteps.ottoman(lv, b) && Barefoot.off(st.f) && top >= 0.4) { Spot spot = new Spot(Vec3.atBottomCenterOf(b).add(d.getStepX() * 0.15, 0, d.getStepZ() * 0.15), d.toYRot(), name(st, "up" + Math.min(80, (int) Math.round(top * 100)))); if (!taken(lv, st, spot.at)) return mine(st, spot); }   // [feet]
 				if (top < 0.4 || top > 1.01) continue;
 				int cm = top > 0.8 ? 100 : (int) Math.round(top * 100);
 				if (cm == 100 && (!s.isCollisionShapeFullBlock(lv, q) || wall != null)) continue;

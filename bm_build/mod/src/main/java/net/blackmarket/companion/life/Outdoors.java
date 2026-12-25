@@ -117,7 +117,7 @@ final class Outdoors {
 	}
 
 	// ------------------------------------------------------------------------------------------------------------------- the seaside
-	private static boolean beach(ServerLevel level, BlockPos at) { return level.getBiome(at).unwrapKey().map(k -> k.identifier().getPath()).orElse("").contains("beach"); }
+	private static boolean beach(ServerLevel level, BlockPos at) { return level.getBiome(at).unwrapKey().map(k -> k.identifier().getPath()).orElse("").contains("beach") || FootSteps.cozyBiome(level, at); }   // [feet] was: private static boolean beach(ServerLevel level, BlockPos at) { return level.getBiome(at).unwrapKey().map(k -> k.identifier().getPath()).orElse("").contains("beach"); }
 
 	private static void shore(ServerLevel level, ServerPlayer p, Life.P pp, At a, List<Life.S> crew, boolean fight) {
 		if (a.castleGoes > 0 && Life.now > a.castleGoes) { for (Props.Prop c : a.castle) c.discard(); a.castle.clear(); a.castleGoes = -1; }      // (the tide's had it)

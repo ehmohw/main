@@ -29,8 +29,8 @@ import java.util.Set;
 final class Rack {
 	private Rack() {}
 	static final String BOX = "bm.hrack";
-	private static final String[] ORDER = { "", "sandal", "flip", "slipper" };
-	private static final Map<String, String> CALLED = Map.of("", "Shoes", "sandal", "Sandals", "flip", "Flip-Flops", "slipper", "Slippers");
+	private static final String[] ORDER = { "", "sandal", "flip", "slipper", "lace" };
+	private static final Map<String, String> CALLED = Map.of("", "Shoes", "sandal", "Sandals", "flip", "Flip-Flops", "slipper", "Slippers", "lace", "Lace-Up Sandals");
 	/** how long somebody can keep them, and how much walking shows: in ticks, and in seconds on its feet */
 	private static final long KEPT = 24000; private static final int[] TREAD = { 120, 420, 1000 };
 	private static final class Stood { String kind, leg; int mud; BlockPos rack; int slot; final Props.Prop[] shoe = new Props.Prop[2]; Interaction box; }
@@ -71,7 +71,7 @@ final class Rack {
 		String leg = RoomShoes.data.leg.get(id);
 		if (!up || leg == null || RoomShoes.disabled() || !RoomShoes.data.open.contains(id)) { have.forEach(Rack::gone); UP.remove(l); return; }
 		String now = Footwear.kind(l.r.owner, l.r.key), right = leg.replace("_legl", "_legr"); Barefoot.Pair pair = l.host == null ? null : Barefoot.pair(l.host); boolean off = pair != null && pair.rack != null;
-		Set<String> want = new HashSet<>(List.of(ORDER)); want.removeIf(k -> k.equals(now) || away(id, k) || k.isEmpty() && l.r.key.equals("keeper"));
+		Set<String> want = new HashSet<>(List.of(ORDER)); want.removeIf(k -> k.equals(now) || away(id, k) || k.isEmpty() && l.r.key.equals("keeper") || k.equals("lace") && !RoomShoes.data.lace.contains(id));
 		have.removeIf(s -> {
 			boolean cur = s.kind.equals(now);
 			boolean ok = cur ? off && s.box != null && !s.box.isRemoved() && s.rack.equals(pair.rack) && s.slot == pair.slot && s.shoe[0] == null : want.contains(s.kind) && s.leg.equals(right) && s.mud == mud(id, s.kind) && s.shoe[0] != null && s.shoe[0].e != null && !s.shoe[0].e.isRemoved() && s.box != null && !s.box.isRemoved()

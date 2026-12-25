@@ -167,17 +167,17 @@ def build_tophat():
     return b.els
 
 
-# ------------------------------------------------------------------------------------------------ 2. NECKLACES (front at -Z)
+# ------------------------------------------------------------------------------------------------ 2. NECKLACES (front at -Z, compact chest drape)
 def build_chain(chain_mat, charm_fn=None):
     b = Builder()
-    # U-shaped chain wrapping collar & draping down chest
-    b.box(3.0, 10.8, 7.6, 4.4, 12.4, 9.0, chain_mat)
-    b.box(11.6, 10.8, 7.6, 13.0, 12.4, 9.0, chain_mat)
-    b.box(3.6, 9.0, 7.2, 5.0, 11.0, 8.4, chain_mat)
-    b.box(11.0, 9.0, 7.2, 12.4, 11.0, 8.4, chain_mat)
-    b.box(4.6, 7.4, 7.0, 6.2, 9.2, 8.2, chain_mat)
-    b.box(9.8, 7.4, 7.0, 11.4, 9.2, 8.2, chain_mat)
-    b.box(6.0, 6.4, 6.9, 10.0, 7.8, 8.1, chain_mat)
+    # Sleek U-shaped chain draping down upper chest
+    b.box(3.8, 9.2, 7.6, 4.9, 10.4, 8.6, chain_mat)
+    b.box(11.1, 9.2, 7.6, 12.2, 10.4, 8.6, chain_mat)
+    b.box(4.4, 7.8, 7.3, 5.5, 9.4, 8.3, chain_mat)
+    b.box(10.5, 7.8, 7.3, 11.6, 9.4, 8.3, chain_mat)
+    b.box(5.2, 6.8, 7.1, 6.5, 8.0, 8.1, chain_mat)
+    b.box(9.5, 6.8, 7.1, 10.8, 8.0, 8.1, chain_mat)
+    b.box(6.4, 6.2, 7.0, 9.6, 7.2, 8.0, chain_mat)
     if charm_fn:
         charm_fn(b)
     return b.els
@@ -185,10 +185,10 @@ def build_chain(chain_mat, charm_fn=None):
 
 def build_pearls():
     b = Builder()
-    pts = [(3.4, 11.2, 7.8), (4.2, 9.6, 7.4), (5.4, 8.2, 7.1), (6.9, 7.3, 6.9),
-           (8.6, 7.3, 6.9), (10.1, 8.2, 7.1), (11.3, 9.6, 7.4), (12.1, 11.2, 7.8)]
+    pts = [(4.0, 9.8, 7.9), (4.8, 8.6, 7.5), (5.8, 7.5, 7.2), (7.1, 6.8, 7.0),
+           (8.9, 6.8, 7.0), (10.2, 7.5, 7.2), (11.2, 8.6, 7.5), (12.0, 9.8, 7.9)]
     for x, y, z in pts:
-        b.box(x - 0.75, y - 0.75, z - 0.75, x + 0.75, y + 0.75, z + 0.75, 'cream')
+        b.box(x - 0.65, y - 0.65, z - 0.65, x + 0.65, y + 0.65, z + 0.65, 'cream')
     return b.els
 
 
@@ -306,45 +306,48 @@ def build_rat_plush():
     return b.els
 
 
-# ------------------------------------------------------------------------------------------------ 4. SCARVES & CLOAKS
+# ------------------------------------------------------------------------------------------------ 4. SCARVES & CLOAKS (inner opening 8.8 x 6.0 = 0.55 x 0.375, matches humanoid torso!)
 def build_knit_scarf(main_mat, stripe_mat):
     b = Builder()
-    # thick cozy wrap around the neck (hollow center so zero clipping into neck!)
-    b.box(1.8, 7.2, 2.2, 14.2, 10.4, 5.0, main_mat)       # front wrap
-    b.box(1.8, 7.2, 11.0, 14.2, 10.4, 13.8, main_mat)     # back wrap
-    b.box(1.8, 7.2, 5.0, 4.6, 10.4, 11.0, main_mat)       # right wrap
-    b.box(11.4, 7.2, 5.0, 14.2, 10.4, 11.0, main_mat)     # left wrap
-    b.box(2.0, 8.2, 2.0, 14.0, 9.2, 2.5, stripe_mat)      # accent stripe
+    # cozy wrap hugging collar (hollow 3.6..12.4 x 5.0..11.0)
+    b.box(2.4, 7.2, 3.8, 13.6, 9.4, 5.2, main_mat)        # front wrap
+    b.box(2.4, 7.2, 10.8, 13.6, 9.4, 12.2, main_mat)      # back wrap
+    b.box(2.4, 7.2, 5.2, 3.8, 9.4, 10.8, main_mat)        # right wrap
+    b.box(12.2, 7.2, 5.2, 13.6, 9.4, 10.8, main_mat)      # left wrap
+    b.box(2.5, 7.9, 3.6, 13.5, 8.7, 4.1, stripe_mat)      # accent stripe
     # dangling front scarf tail with fringe
-    b.box(3.4, 2.0, 2.0, 6.6, 7.6, 4.0, main_mat)
-    b.box(3.4, 3.4, 1.9, 6.6, 4.4, 4.1, stripe_mat)
-    b.box(3.6, 0.8, 2.4, 4.6, 2.0, 3.6, 'cream')
-    b.box(5.4, 0.8, 2.4, 6.4, 2.0, 3.6, 'cream')
+    b.box(4.0, 2.8, 3.7, 6.6, 7.4, 5.0, main_mat)
+    b.box(4.0, 4.0, 3.6, 6.6, 4.8, 5.1, stripe_mat)
+    b.box(4.2, 1.8, 3.9, 5.0, 2.8, 4.8, 'cream')
+    b.box(5.6, 1.8, 3.9, 6.4, 2.8, 4.8, 'cream')
     return b.els
 
 
 def build_bandana():
     b = Builder()
-    b.box(2.2, 7.6, 2.6, 13.8, 10.0, 5.0, 'emerald')
-    b.box(2.2, 7.6, 11.0, 13.8, 10.0, 13.4, 'emerald')
-    b.box(2.2, 7.6, 5.0, 4.4, 10.0, 11.0, 'emerald')
-    b.box(11.6, 7.6, 5.0, 13.8, 10.0, 11.0, 'emerald')
+    b.box(2.6, 7.4, 4.0, 13.4, 9.2, 5.2, 'emerald')
+    b.box(2.6, 7.4, 10.8, 13.4, 9.2, 12.0, 'emerald')
+    b.box(2.6, 7.4, 5.2, 3.8, 9.2, 10.8, 'emerald')
+    b.box(12.2, 7.4, 5.2, 13.4, 9.2, 10.8, 'emerald')
     # classic triangular V-front
-    b.box(4.0, 5.6, 2.4, 12.0, 7.8, 4.2, 'emerald')
-    b.box(5.6, 4.0, 2.3, 10.4, 5.8, 4.0, 'emerald')
-    b.box(7.0, 2.8, 2.2, 9.0, 4.2, 3.8, 'gold')
+    b.box(4.4, 5.6, 3.9, 11.6, 7.5, 5.0, 'emerald')
+    b.box(5.8, 4.2, 3.8, 10.2, 5.8, 4.9, 'emerald')
+    b.box(7.1, 3.2, 3.7, 8.9, 4.4, 4.8, 'gold')
     return b.els
 
 
 def build_cloak(main_mat, trim_mat, clasp_mat):
     b = Builder()
-    # shoulder mantle
-    b.box(1.0, 7.6, 2.4, 15.0, 10.0, 13.8, main_mat)
-    b.box(4.2, 7.5, 2.0, 11.8, 9.4, 3.4, trim_mat)        # front collar band
-    b.box(6.8, 7.6, 1.6, 9.2, 9.4, 2.6, clasp_mat)        # front brooch clasp
-    # flowing back cape hanging down behind (+Z)
-    b.box(1.6, -2.0, 12.0, 14.4, 8.2, 13.8, main_mat, rot('x', 8, [8, 8, 12.5]))
-    b.box(1.8, -2.4, 11.9, 14.2, -1.2, 13.9, trim_mat, rot('x', 8, [8, 8, 12.5]))
+    # fitted shoulder mantle hugging collar (hollow center)
+    b.box(2.2, 7.2, 4.0, 13.8, 9.0, 5.2, main_mat)        # front collar
+    b.box(2.2, 7.2, 10.8, 13.8, 9.0, 12.2, main_mat)      # back shoulder
+    b.box(2.2, 7.2, 5.2, 3.8, 9.0, 10.8, main_mat)        # right shoulder
+    b.box(12.2, 7.2, 5.2, 13.8, 9.0, 10.8, main_mat)      # left shoulder
+    b.box(4.8, 7.1, 3.8, 11.2, 8.5, 4.6, trim_mat)        # front trim band
+    b.box(7.0, 7.2, 3.5, 9.0, 8.6, 4.2, clasp_mat)        # brooch clasp
+    # flowing back cape hanging right behind torso (+Z)
+    b.box(2.8, -0.8, 11.2, 13.2, 7.6, 12.4, main_mat, rot('x', 6, [8, 7.6, 11.6]))
+    b.box(2.8, -1.2, 11.1, 13.2, -0.2, 12.5, trim_mat, rot('x', 6, [8, 7.6, 11.6]))
     return b.els
 
 
@@ -499,31 +502,31 @@ def build_mini_gem():
     return b.els
 
 
-# ------------------------------------------------------------------------------------------------ 8. WAIST / BELT CHARMS (wraps waist at y=8.0)
+# ------------------------------------------------------------------------------------------------ 8. WAIST / BELT CHARMS (inner opening 8.8 x 6.0 = 0.55 x 0.375, snug belt!)
 def build_belt(b, belt_mat, buckle_mat):
-    b.box(1.8, 7.0, 2.2, 14.2, 9.2, 4.2, belt_mat)
-    b.box(1.8, 7.0, 11.8, 14.2, 9.2, 13.8, belt_mat)
-    b.box(1.8, 7.0, 4.2, 3.8, 9.2, 11.8, belt_mat)
-    b.box(12.2, 7.0, 4.2, 14.2, 9.2, 11.8, belt_mat)
-    b.box(6.6, 6.8, 1.8, 9.4, 9.4, 2.8, buckle_mat)
+    b.box(2.6, 7.2, 4.0, 13.4, 8.8, 5.0, belt_mat)
+    b.box(2.6, 7.2, 11.0, 13.4, 8.8, 12.0, belt_mat)
+    b.box(2.6, 7.2, 5.0, 3.6, 8.8, 11.0, belt_mat)
+    b.box(12.4, 7.2, 5.0, 13.4, 8.8, 11.0, belt_mat)
+    b.box(6.8, 7.0, 3.7, 9.2, 9.0, 4.3, buckle_mat)
 
 
 def build_waist_pouch():
     b = Builder()
     build_belt(b, 'leather_dk', 'gold')
-    b.box(-0.6, 3.4, 5.4, 2.6, 8.2, 10.6, 'leather')      # right-hip satchel
-    b.box(-0.9, 6.2, 5.2, 2.4, 8.4, 10.8, 'leather_dk')   # flap
-    b.box(-1.1, 5.4, 7.2, -0.4, 6.8, 8.8, 'gold')         # clasp
+    b.box(0.8, 4.2, 5.8, 2.8, 8.0, 10.2, 'leather')       # snug right-hip satchel
+    b.box(0.6, 6.4, 5.6, 2.7, 8.2, 10.4, 'leather_dk')    # flap
+    b.box(0.4, 5.8, 7.4, 0.9, 6.8, 8.6, 'gold')           # clasp
     return b.els
 
 
 def build_hip_lantern():
     b = Builder()
     build_belt(b, 'leather', 'bronze')
-    b.box(-0.2, 6.8, 7.2, 2.0, 8.6, 8.8, 'charcoal')      # hook
-    b.box(-0.8, 3.2, 6.4, 1.8, 6.8, 9.6, 'amber', shade=False)  # glowing mini lantern
-    b.box(-1.0, 6.6, 6.2, 2.0, 7.4, 9.8, 'charcoal')      # lantern top
-    b.box(-1.0, 2.6, 6.2, 2.0, 3.4, 9.8, 'charcoal')      # lantern base
+    b.box(1.2, 6.8, 7.3, 2.7, 8.4, 8.7, 'charcoal')       # hook
+    b.box(0.6, 3.8, 6.7, 2.6, 6.8, 9.3, 'amber', shade=False)  # glowing mini lantern
+    b.box(0.4, 6.6, 6.5, 2.7, 7.3, 9.5, 'charcoal')       # lantern top
+    b.box(0.4, 3.3, 6.5, 2.7, 4.0, 9.5, 'charcoal')       # lantern base
     return b.els
 
 
@@ -531,30 +534,30 @@ def build_ribbon_sash():
     b = Builder()
     build_belt(b, 'lav', 'lav_hi')
     # side bow & trailing silk ribbons on right hip
-    b.box(-0.4, 6.6, 5.2, 2.4, 9.6, 7.6, 'pink_hi')
-    b.box(-0.4, 6.6, 8.4, 2.4, 9.6, 10.8, 'pink_hi')
-    b.box(-0.8, 7.2, 7.2, 2.0, 9.0, 8.8, 'lav_hi')
-    b.box(0.0, 2.2, 6.2, 1.8, 7.2, 7.8, 'lav', rot('x', -8, [1, 7, 7]))
-    b.box(0.0, 2.2, 8.2, 1.8, 7.2, 9.8, 'pink', rot('x', 8, [1, 7, 9]))
+    b.box(0.8, 6.8, 5.6, 2.8, 9.2, 7.6, 'pink_hi')
+    b.box(0.8, 6.8, 8.4, 2.8, 9.2, 10.4, 'pink_hi')
+    b.box(0.5, 7.3, 7.3, 2.6, 8.7, 8.7, 'lav_hi')
+    b.box(1.2, 3.2, 6.4, 2.5, 7.2, 7.7, 'lav', rot('x', -8, [1.8, 7, 7]))
+    b.box(1.2, 3.2, 8.3, 2.5, 7.2, 9.6, 'pink', rot('x', 8, [1.8, 7, 9]))
     return b.els
 
 
 def build_coin_purse():
     b = Builder()
     build_belt(b, 'leather_dk', 'gold')
-    b.box(-0.8, 3.6, 6.0, 2.4, 7.2, 10.0, 'crimson')      # plump velvet pouch
-    b.box(0.0, 7.2, 6.8, 1.8, 8.4, 9.2, 'gold')           # gold drawstring neck
-    b.box(-1.1, 4.6, 7.0, -0.4, 6.4, 9.0, 'gold_hi', shade=False)  # coin emblem
+    b.box(0.6, 4.4, 6.4, 2.8, 7.2, 9.6, 'crimson')        # plump velvet pouch
+    b.box(1.2, 7.2, 7.0, 2.6, 8.2, 9.0, 'gold')           # gold drawstring neck
+    b.box(0.4, 5.2, 7.2, 0.9, 6.6, 8.8, 'gold_hi', shade=False)  # coin emblem
     return b.els
 
 
 def build_keychain():
     b = Builder()
     build_belt(b, 'navy', 'silver')
-    b.box(0.2, 5.8, 7.2, 1.8, 8.4, 8.8, 'silver')         # ring
-    b.box(-0.4, 2.8, 6.2, 1.4, 6.0, 7.4, 'gold')          # brass key
-    b.box(-0.4, 3.2, 5.2, 0.8, 4.2, 6.4, 'gold')          # key teeth
-    b.box(-0.4, 3.4, 8.2, 1.6, 5.6, 10.4, 'cyan', shade=False)  # lucky star charm
+    b.box(1.4, 6.0, 7.3, 2.7, 8.2, 8.7, 'silver')         # ring
+    b.box(0.8, 3.6, 6.4, 2.2, 6.2, 7.4, 'gold')           # brass key
+    b.box(0.8, 4.0, 5.6, 1.8, 4.8, 6.6, 'gold')           # key teeth
+    b.box(0.8, 4.0, 8.2, 2.4, 5.8, 10.0, 'cyan', shade=False)  # lucky star charm
     return b.els
 
 
@@ -603,12 +606,7 @@ ITEMS = {
     'wrist_leather_cuff': lambda: build_cuff('leather', 'leather_dk', 'gold'),
     'wrist_watch': build_watch,
     'wrist_sweatband': lambda: build_cuff('white', 'red'),
-    # 7. Shoulder Buddies
-    'buddy_mini_bender': lambda: build_mini_quad('bender', 'bender_ear', 'black', 'black'),
-    'buddy_mini_henry': lambda: build_mini_quad('henry', 'henry_st', 'emerald', 'pink', 'henry_st'),
-    'buddy_mini_nia': lambda: build_mini_quad('nia', 'nia_lt', 'amber', 'pink'),
-    'buddy_mini_gdoodle': build_mini_gdoodle,
-    'buddy_mini_gem': build_mini_gem,
+    # 7. Shoulder Buddies: now use existing follower doll models (bm:doll_* / bm:emma3d) directly!
     # 8. Waist / Belt Charms
     'waist_pouch': build_waist_pouch,
     'waist_lantern': build_hip_lantern,
