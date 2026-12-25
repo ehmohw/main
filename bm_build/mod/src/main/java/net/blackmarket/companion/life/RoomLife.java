@@ -866,7 +866,8 @@ public final class RoomLife {
 			if (l == host) p.who.add(0, l); else p.who.add(l);
 		}
 		if (p.who.size() < 2 || !p.who.contains(host)) return false;
-		if (pr == null && !Set.of("band", "trick", "newyear", "ghost", "pillow").contains(kind)) p.gap = Town.missing(host, p.who);
+		Week.met(p);
+		if (pr == null && !Set.of("band", "trick", "newyear", "ghost", "pillow", "spa").contains(kind)) p.gap = Town.missing(host, p.who);
 		sit(p, host);
 		for (Live l : p.who) if (l.visiting != null) { l.visitAt = Life.now - 300; l.answered = true; l.remark = 3; }
 		return true;
@@ -949,6 +950,7 @@ public final class RoomLife {
 				case "project" -> { if (l == who) hold(l, Town.look(p.pr), 260, "", false); Life.gesture(l.host, l == who ? "scribble" : "point", 60, at.host.getId()); }
 				case "bday" -> { if (l == p.star) hold(l, "minecraft:cake", 900, "", false); else Life.gesture(l.host, Life.chance(0.5) ? "cheer" : "hop", 30, p.star.host.getId()); Life.face(l.host, st.r, "happy", 160); if (l == p.star && p.step == 1) Life.particles(l.host, "minecraft:firework", 6); }
 				case "trick" -> { if (l == p.host) { hold(l, "minecraft:cookie", 200, "", false); Life.gesture(l.host, "spread", 34, at.host.getId()); } else Life.gesture(l.host, l == who ? "cheer" : "hop", 30, p.host.host.getId()); }
+				case "spa" -> Week.spa(p, l, who, other, st);
 				case "dance" -> Life.gesture(l.host, Reactions.danceStyle(l.r.key), 190, -1);
 				case "fit" -> Life.gesture(l.host, biped(st) ? "jacks" : st.r.animal() ? "playbow" : "hop", biped(st) ? 180 : 40, -1);
 				default -> { if (l != who && !Life.busy(st)) Life.gesture(l.host, new String[] { "laugh", "nod", "tilt" }[rnd(3)], 30, who.host.getId()); }
@@ -957,7 +959,7 @@ public final class RoomLife {
 		// (a story has a first half and a second: neither's lost because somebody else was talking)
 		if (!heard && near != null && (p.kind.equals("recall") || p.kind.equals("trick")) && p.until - Life.now > 200) { p.step--; p.next = Life.now + 30; return; }
 		if (!heard) return;
-		String k = switch (p.kind) { case "gossip" -> "gp.gos"; case "tale" -> "gp.tale"; case "game" -> p.won ? "gp.gos" : "gm.play"; case "tea" -> Life.chance(0.5) ? "gp.gos" : "ac.tea"; case "eat" -> Life.chance(0.5) ? "gp.tale" : "ac.snack"; case "books" -> "ac.read"; case "dance" -> "jk.love"; default -> "ac.fit"; };
+		String k = switch (p.kind) { case "gossip" -> "gp.gos"; case "tale" -> "gp.tale"; case "game" -> p.won ? "gp.gos" : "gm.play"; case "tea" -> Life.chance(0.5) ? "gp.gos" : "ac.tea"; case "eat" -> Life.chance(0.5) ? "gp.tale" : "ac.snack"; case "books" -> "ac.read"; case "spa" -> "sp.say"; case "dance" -> "jk.love"; default -> "ac.fit"; };
 		if (k.equals("gp.gos") && !p.kind.equals("game") && News.party(near, p.who, who, other)) return;
 		String line = switch (p.kind) {
 			case "meal" -> who == p.star ? Dangers.word(who.r.key, "gp.tale") : Ties.word(who.r.key, "ry.eat", p.star.r.key);
@@ -998,6 +1000,7 @@ public final class RoomLife {
 		if (p.pr != null && p.step > 2 && p.host.host != null && p.host.host.level() instanceof ServerLevel lv) Town.worked(lv, p.host, p.who, p.pr);
 		if (p.kind.equals("meal") && p.star != null && p.star.host != null && p.star.host.level() instanceof ServerLevel lv) Town.eaten(lv, p.star, p.who);
 		if (p.kind.equals("bday") && p.star != null) Ties.feel(own, p.star.r.key, "buzz", "their birthday", 9000);
+		if (p.kind.equals("spa")) Week.after(p);
 		if (p.kind.equals("ghost")) { for (Live l : p.who) unsit(l); Nights.after(p); }
 		if (p.step > 0 || p.kind.equals("band")) for (Live l : p.who) Welcome.did(l, Welcome.called(p.kind));
 		if (p.kind.equals("recall") && p.step > 2) for (Live l : p.who) if (l.host != null && Life.STATES.get(l.host) instanceof Life.S st) { Life.particles(l.host, "minecraft:heart", 2); Hearts.feel(st, 4); }

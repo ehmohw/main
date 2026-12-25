@@ -50,6 +50,17 @@ final class Tidy {
 		if (lv.getNearestPlayer(l.host, 14) instanceof ServerPlayer p && (asked || Habits.may(l, "ty.do"))) { if (RoomLife.say(l, p, true, "ty.do", asked ? 1 : 0.6)) Habits.did(l, "ty.do"); }
 	}
 
+	/** (Manners) how bad is it? What's on the floor, and anybody's socks */
+	static int mess(Rooms.Live l) {
+		int n = in(l).size();
+		if (Barefoot.dropped(l.host) != null) n += 2;   // [feet]
+		return n;
+	}
+	static void cleared(Rooms.Live l) {
+		if (l.host == null || l.scan == null) return;
+		for (Bit b : in(l)) { Life.at(b.p.e, "particle minecraft:poof ~ ~0.1 ~ 0.1 0.05 0.1 0.01 4"); b.p.discard(); BITS.remove(b); }
+		Barefoot.stow(l.host);   // [feet]
+	}
 	/** (Nights) what a pillow fight leaves behind */
 	static void feathers(ServerLevel lv, Rooms.Live l, Vec3 mid) {
 		for (int i = 0; i < 6; i++) {

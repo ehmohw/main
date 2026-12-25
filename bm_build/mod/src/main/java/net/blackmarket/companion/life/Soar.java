@@ -30,7 +30,8 @@ final class Soar {
 	private static boolean formed(Life.S st) { var o = Life.server.getScoreboard().getObjective("bm.eme"); var n = o == null ? null : Life.server.getScoreboard().getPlayerScoreInfo(st.f, o); return n != null && n.value() >= 1; }
 	/** somewhere with that much air over it, and a turn's room all round */
 	private static boolean start(ServerLevel lv, Rooms.Live l, Life.S st, ServerPlayer p) {
-		if (!formed(st) || !Barefoot.idle(st.f) || !st.f.onGround()) return false;
+		if (!formed(st) || !st.f.onGround()) return false;
+		if (!Barefoot.idle(st.f)) return false;   // [feet]
 		BlockPos best = null; int high = 0;
 		for (BlockPos b : l.scan.stands) {
 			int h = 99;

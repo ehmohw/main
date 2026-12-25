@@ -117,6 +117,7 @@ public final class Decor {
 	public static com.mojang.brigadier.builder.LiteralArgumentBuilder<net.minecraft.commands.CommandSourceStack> command() {
 	}
 	static void init() {
+		Week.init();
 		net.blackmarket.companion.body.Present.watch(DOOR);
 		net.fabricmc.fabric.api.event.player.UseEntityCallback.EVENT.register((player, level, hand, e, hit) -> {
 			if (level.isClientSide() || !(player instanceof ServerPlayer p) || p.isSpectator() || !(e instanceof Interaction) || !e.entityTags().contains(PUT) || !(level instanceof ServerLevel lv)) return InteractionResult.PASS;

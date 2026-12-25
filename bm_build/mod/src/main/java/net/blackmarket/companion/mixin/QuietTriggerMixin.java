@@ -33,7 +33,7 @@ public class QuietTriggerMixin {
 	@Inject(method = "setValue", at = @At("HEAD"), cancellable = true)
 	private static void bm$chaos(CommandSourceStack src, ServerPlayer p, Objective objective, int value, CallbackInfoReturnable<Integer> cir) {
 		if (!"bm.act".equals(objective.getName())) return;
-		if (net.blackmarket.companion.life.Hearts.action(p, value) || net.blackmarket.companion.life.Travelling.action(p, value) || net.blackmarket.companion.life.Rooms.action(p, value)) { cir.setReturnValue(value); return; }
+		if (net.blackmarket.companion.life.Hearts.action(p, value) || net.blackmarket.companion.life.Travelling.action(p, value) || net.blackmarket.companion.life.Rooms.action(p, value) || net.blackmarket.companion.life.Week.action(p, value)) { cir.setReturnValue(value); return; }
 		if (net.blackmarket.companion.life.ChaosGem.handleAction(p.level().getServer(), p, value)) cir.setReturnValue(value);
 	}
 }

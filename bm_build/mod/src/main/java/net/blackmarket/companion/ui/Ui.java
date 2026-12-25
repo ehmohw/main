@@ -76,7 +76,7 @@ public final class Ui {
 				int code = Integer.parseInt(m.group(3));
 				// 3.5r: p282 "A FULL HOUSE" swap button 7074 = send The Gem of Chaos home, then let p282/act call the pending follower!
 				if (code == 3352) { Dex.open(s, p); return; }                    // (3.5x: the wheel's Gallery: the Follower Dex, in place of the pack's list and its figures)
-				if (net.blackmarket.companion.life.Hearts.action(p, code) || net.blackmarket.companion.life.Travelling.action(p, code) || net.blackmarket.companion.life.Rooms.action(p, code)) return;
+				if (net.blackmarket.companion.life.Hearts.action(p, code) || net.blackmarket.companion.life.Travelling.action(p, code) || net.blackmarket.companion.life.Rooms.action(p, code) || net.blackmarket.companion.life.Week.action(p, code)) return;
 				if (code == 7074) {
 					net.blackmarket.companion.life.ChaosGem.dismissAllFor(p);
 				} else if (net.blackmarket.companion.life.ChaosGem.handleAction(s, p, code)) {
