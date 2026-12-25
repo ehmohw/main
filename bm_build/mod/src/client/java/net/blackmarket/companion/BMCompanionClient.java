@@ -136,6 +136,7 @@ public class BMCompanionClient implements ClientModInitializer {
 			if (screen instanceof net.blackmarket.companion.menu.ClassicScreen cs)
 				net.fabricmc.fabric.api.client.screen.v1.Screens.getWidgets(screen).add(cs.wayBack(sw));
 		});
+		ClientTickEvents.END_CLIENT_TICK.register(net.blackmarket.companion.life.DoorPieces::tick);
 		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
 			net.blackmarket.companion.menu.PartnerWheel.watch(mc);
 			if (!mc.isPaused()) net.blackmarket.companion.life.Flops.tick(mc);   // [feet]

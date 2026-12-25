@@ -59,6 +59,7 @@ public final class Handover {
 		for (Come c : COMING) {
 			if (c.p != p || !c.key.equals(i.key()) || Life.now - c.tick > 3 || c.host.level() != level) continue;
 			put(level, f, c.at, c.yaw);
+			feet(level, f, c.l.r.owner, c.key); feet(level, c.host, c.l.r.owner, c.key);   // [feet]
 			// (asleep: the one that comes is asleep too, in the same bed, till everybody's been told so; and then it wakes)
 			Life.S st = c.lying == 0 ? null : Life.state(f);
 			int at = level.getServer().getTickCount() + (st == null ? 1 : 8);
@@ -87,6 +88,7 @@ public final class Handover {
 		s.l = l; s.at = f.position(); s.yaw = f.yBodyRot; s.tick = Life.now;
 		s.old.addAll(body(level, f));
 		for (Entity d : s.old) { d.addTag("bm.lfp"); if (d.isPassenger()) d.stopRiding(); }                    // (as the pack marks a body in its going-home moment: one that's left without its host is no faint)
+		Footwear.fresh(s.old, l.r.owner, l.r.key);   // [feet]
 		STAYING.add(s);
 		quiet = Life.now + 2;
 		return true;
@@ -107,13 +109,14 @@ public final class Handover {
 	/** (Rooms) the resident's out: into its place */
 	static void settled(Stay s, TamableAnimal now) {
 		s.now = now;
-		if (now != null && now.level() instanceof ServerLevel level) put(level, now, s.at, s.yaw);
+		if (now != null && now.level() instanceof ServerLevel level) { put(level, now, s.at, s.yaw); feet(level, now, s.l.r.owner, s.l.r.key); }   // [feet] was: 		if (now != null && now.level() instanceof ServerLevel level) put(level, now, s.at, s.yaw);
 		LATER.add(new Gone(Life.now + (now == null ? 0 : 3), () -> { for (Entity e : s.old) if (!e.isRemoved()) e.discard(); STAYING.remove(s); }));
 	}
 
 	// ---------------------------------------------------------------- both
 	private static List<? extends Entity> body(ServerLevel level, TamableAnimal f) { return OneOfEach.parts(level, f); }
 
+	private static void feet(ServerLevel level, TamableAnimal f, String who, String key) { var b = body(level, f); if (key.equals("ava")) Footwear.casual(b, Footwear.casual(who, f)); Footwear.fresh(b, who, key); }   // [feet]
 	/** f and every part of it, to there, turned that way */
 	private static void put(ServerLevel level, TamableAnimal f, Vec3 at, float yaw) {
 		Vec3 from = f.position(), by = at.subtract(from);

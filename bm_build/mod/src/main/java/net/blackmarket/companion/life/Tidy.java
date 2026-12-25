@@ -22,6 +22,8 @@ final class Tidy {
 	private static final Set<String> NEAT = Set.of("pistachio", "leo", "keeper", "omega", "vexis", "ava", "lightbringer", "apo", "chef", "demo", "sovereign", "fishy", "capshun", "kw");
 	private static final class Bit { Props.Prop p; Vec3 at; String by; int since = Life.now; }
 	private static final List<Bit> BITS = new ArrayList<>();
+	/** as many as there can ever be, in all the rooms there are; and how long any of them can lie there, whoever's looking (the owner: "ensure they eventually get cleared even without cleaning, to avoid lag") */
+	private static final int MOST = 40, LONGEST = 12000;
 	static void stopping() { for (Bit b : BITS) b.p.discard(); BITS.clear(); }
 
 	private static final boolean DEBUG = Boolean.getBoolean("bmcompanion.debug");
@@ -34,6 +36,8 @@ final class Tidy {
 		if (neat(l.r.key) || l.visiting != null || !asked && (!l.h.moved || !Life.chance(0.5)) || in(l).size() >= 4) return;
 		// (crumbs and scraps: a cup, a stick or a boot looked like something thrown out, and left lying)
 		String item = did.equals("snack") || did.equals("tea") ? "minecraft:" + Away.FOOD.getOrDefault(l.r.key, "bread") : "minecraft:paper";
+		if (item.contains("stew") || item.contains("soup") || item.contains("bottle") || item.contains("bucket") || item.contains("cake")) item = "minecraft:cookie";      // (the owner: "is this a crumb? the bowl right by the slab?")
+		while (BITS.size() >= MOST) { Bit old = BITS.remove(0); old.p.discard(); }
 		int n = item.equals("bm:tea_cup") ? 1 : 1 + Rooms.rnd(2);
 		for (int i = 0; i < n; i++) {
 			double a = Rooms.rnd(360) * Math.PI / 180, d = 0.45 + Rooms.rnd(30) / 100.0;
@@ -59,7 +63,7 @@ final class Tidy {
 	static void cleared(Rooms.Live l) {
 		if (l.host == null || l.scan == null) return;
 		for (Bit b : in(l)) { Life.at(b.p.e, "particle minecraft:poof ~ ~0.1 ~ 0.1 0.05 0.1 0.01 4"); b.p.discard(); BITS.remove(b); }
-		Barefoot.stow(l.host);   // [feet]
+		Footwear.soon(l);   // [feet]
 	}
 	/** (Nights) what a pillow fight leaves behind */
 	static void feathers(ServerLevel lv, Rooms.Live l, Vec3 mid) {
@@ -151,6 +155,7 @@ final class Tidy {
 		if (BITS.isEmpty() || Life.now % 200 >= 20) return;
 		for (Bit b : List.copyOf(BITS)) {
 			boolean gone = b.p.done || b.p.e == null || b.p.e.isRemoved();
+			if (!gone && Life.now - b.since > LONGEST) { b.p.discard(); gone = true; }
 			if (!gone && Life.now - b.since > 4800 && b.p.e.level() instanceof ServerLevel lv && Trips.unseen(lv, b.at)) { b.p.discard(); gone = true; }
 			if (gone) { BITS.remove(b); if (DEBUG) net.blackmarket.companion.BMCompanion.LOG.info("TIDY: one of {}'s is gone, after {}", b.by, Life.now - b.since); }
 		}

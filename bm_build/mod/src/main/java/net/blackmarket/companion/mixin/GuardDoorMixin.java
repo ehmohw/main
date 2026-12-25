@@ -19,6 +19,6 @@ public abstract class GuardDoorMixin {
 		DoorGoalAccess g = (DoorGoalAccess) (Object) this;
 		Mob m = g.bm$mob();
 		BlockPos d = g.bm$doorPos();
-		if (m != null && d != null && Guard.ground(m.level(), d)) cir.setReturnValue(false);
+		if (m != null && d != null && Guard.ground(m.level(), d) || m != null && net.blackmarket.companion.life.Latch.kept(m)) cir.setReturnValue(false);
 	}
 }

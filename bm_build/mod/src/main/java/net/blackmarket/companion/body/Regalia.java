@@ -148,6 +148,12 @@ public final class Regalia {
 			if (!a.isRemoved() && a instanceof net.minecraft.world.entity.decoration.ArmorStand && me.equals(Faces.get(a, pid))) {
 				var t = a.entityTags(); md |= !t.contains("bm.nomd_" + c.w); rg |= !t.contains("bm.norg_" + c.w); au |= !t.contains("bm.noau_" + c.w);
 			}
+		// (at home: what its owner has it wear, and no aura. Its ability's no use there, and the pack's function wants to know whose it is from a stand that isn't one: a missing piece is put on by itself)
+		boolean home = e.entityTags().contains("bm.rmpet");
+		if (home) {
+			au = false; ServerPlayer p = net.blackmarket.companion.life.Rooms.lord(e);
+			if (p != null) { md = !p.entityTags().contains("bm.nomd_" + c.w); rg = !p.entityTags().contains("bm.norg_" + c.w); } else md = rg = true;
+		}
 		if (au) e.addTag("bm.chau"); else e.removeTag("bm.chau");
 		boolean call = false;
 		for (Piece p : c.pieces) {
@@ -158,8 +164,12 @@ public final class Regalia {
 				if (d.distanceToSqr(e) > 144 || !me.equals(Faces.get(d, pid))) continue;
 				doomed.remove(d); have = true;
 			}
-			if (!have) call = true;
+			if (have) continue;
+			if (!home) { call = true; continue; }
+			var put = Faces.fn(s, "bm:p205/put/" + c.w + "_" + p.b.replace("bm.chq_", ""));
+			if (put != null) { Faces.set(ScoreHolder.forNameOnly("#me"), pid, me); Faces.set(ScoreHolder.forNameOnly("#bm.chnew"), sb.getObjective("bm.mtag"), 1); ServerFunctionManager.execute(put, Faces.at(base, e, lvl)); }
 		}
+		if (home) return;
 		Integer cd = Faces.get(e, chcd);
 		Integer after = cd != null && cd >= 1 ? Integer.valueOf(cd - 1) : cd;
 		if (!call && (after == null || after < 1) && foeNear(e, lvl, c.foe)) call = true;

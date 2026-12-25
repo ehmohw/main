@@ -109,7 +109,7 @@ public final class Life {
 		Fiddle.stopping(); Brew.stopping(); Match.stopping();
 		Seat.stopping();   // [skirts]
 		Dreams.stopping(); Pranks.stopping(); Town.stopping();
-		Forms.stopping(); Blasts.stopping(); Handover.stopping(); Away.stopping(); Bits.stopping(); Heard.save(); Chatter.stopping(); Sights.stopping(); Hearts.stopping(); Travelling.stopping(); Pearlman.stopping(); Dangers.stopping(); Gear.stopping(); Perils.stopping(); Opinions.stopping(); Homecoming.stopping(); Doubles.stopping(); Wardrobe.stopping(); Doings.stopping(); Dress.stopping(); Outdoors.stopping(); Haunts.stopping(); Trance.stopping(); Chase.stopping(); Temper.stopping(); Modes.stopping(); Squabbles.stopping(); for (S st : STATES.values()) { drop(st); if (st.lying != 0) up(st); } HomeLife.stopping(server); Bonds.save(); }
+		Latch.stopping(); Forms.stopping(); Blasts.stopping(); Handover.stopping(); Away.stopping(); Bits.stopping(); Heard.save(); Chatter.stopping(); Sights.stopping(); Hearts.stopping(); Travelling.stopping(); Pearlman.stopping(); Dangers.stopping(); Gear.stopping(); Perils.stopping(); Opinions.stopping(); Homecoming.stopping(); Doubles.stopping(); Wardrobe.stopping(); Doings.stopping(); Dress.stopping(); Outdoors.stopping(); Haunts.stopping(); Trance.stopping(); Chase.stopping(); Temper.stopping(); Modes.stopping(); Squabbles.stopping(); for (S st : STATES.values()) { drop(st); if (st.lying != 0) up(st); } HomeLife.stopping(server); Bonds.save(); }
 
 	public static void init() {
 		Barefoot.clicks();   // [feet]
@@ -135,7 +135,7 @@ public final class Life {
 		});
 		ServerTickEvents.END_SERVER_TICK.register(s -> {
 			now = s.getTickCount();
-			if (Roster.ready()) try { Props.loose(); Away.fly(); Chatter.tick(); Mouths.tick(); Travelling.tick(s); Pearlman.tick(s); Modes.tick(s); Chase.tick(s); Trance.tick(s); Rooms.tick(s); for (ServerPlayer q : s.getPlayerList().getPlayers()) Squabbles.tick(q); } catch (Exception e) { org.slf4j.LoggerFactory.getLogger("bmcompanion").warn("mouths", e); }
+			if (Roster.ready()) try { Latch.tick(); Props.loose(); Away.fly(); Chatter.tick(); Mouths.tick(); Travelling.tick(s); Pearlman.tick(s); Modes.tick(s); Chase.tick(s); Trance.tick(s); Rooms.tick(s); for (ServerPlayer q : s.getPlayerList().getPlayers()) Squabbles.tick(q); } catch (Exception e) { org.slf4j.LoggerFactory.getLogger("bmcompanion").warn("mouths", e); }
 			if (now % 10 == 0) for (ServerPlayer q : s.getPlayerList().getPlayers()) net.blackmarket.companion.gear.Treads.tick(q);
 			if (now % RATE == 0 && Roster.ready()) try { tick(s); } catch (Exception e) { org.slf4j.LoggerFactory.getLogger("bmcompanion").warn("follower life", e); }
 			if (now % 6000 == 0) { Bonds.save(); Heard.save(); }
@@ -495,7 +495,7 @@ public final class Life {
 		// (the owner: "A follower doing exercise seems to interrupt themselves with idle animations at times": a nod, a wave, a hop; and the pack's own fidgets, which the tag keeps off it)
 		if (host instanceof TamableAnimal w && STATES.get(w) instanceof S x) {
 			// (and, the owner: "ensure activities ... actually play out and don't get randomly interrupted": a book, a cup, a dance at home)
-			if (WORKOUT.contains(g) || ticks >= 100 && x.act.equals("room") && (POSE.contains(g) || g.startsWith("dance"))) { x.exert = now + ticks; w.addTag("bm.lfz"); }
+			if (WORKOUT.contains(g) || ticks >= 100 && x.act.equals("room") && (POSE.contains(g) || g.startsWith("dance") || g.equals(Reactions.BALLET))) { x.exert = now + ticks; w.addTag("bm.lfz"); }
 			else if (g.equals("stop")) x.exert = Math.min(x.exert, now);
 			else if (now < x.exert && !SitPose.is(g) && !g.startsWith("hide:") && !g.startsWith("show:")) { if (!SMALL.contains(g)) x.exert = now; else return; }
 		}

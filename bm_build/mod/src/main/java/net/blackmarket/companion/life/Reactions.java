@@ -410,7 +410,11 @@ final class Reactions {
 	}
 
 	/** Signature jukebox / emote dance style for all 30 Life Engine followers */
+	/** (3.7x) ballet, for Emma and for Ava: some of the time, and both at the same time, so that two of them are in step */
+	static boolean ballet;
+	static final String BALLET = "sits/ballet/-";
 	static String danceStyle(String key) {
+		if ((key.equals("emma") || key.equals("ava")) && (ballet || Math.floorMod(Life.now / 1500, 5) < 2)) return BALLET;
 		return switch (key) {
 			case "emma" -> "dance_twirl";
 			case "pearlq", "sovereign", "lightbringer" -> "dance_waltz";

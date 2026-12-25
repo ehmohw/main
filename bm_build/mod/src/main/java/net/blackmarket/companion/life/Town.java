@@ -336,7 +336,7 @@ final class Town {
 	private static boolean say(ServerPlayer p, Life.S st, String s, String face) { st.lookId = p.getId(); st.lookUntil = Life.now + 80; return s != null && Words.say(p, st.f, s, Chatter.Kind.IDLE, face, ""); }
 
 	// ------------------------------------------------------------------------------------------------ /bmcompanion town
-	static final List<String> THINGS = List.of("status", "week", "spa", "teaparty", "sleepover", "bookclub", "danceparty", "manners", "visit", "relax", "tread", "sockrun", "soar", "dirty", "socks", "tidysocks", "xmas", "halloween", "easter", "newyear", "offseason", "today", "gifts", "present", "trick", "costume", "countdown", "window", "monster", "stars", "sweep", "mess", "warm", "band", "usual", "missed", "recall", "pillow", "ghost", "pets", "kin", "kindred", "nails", "bold", "zoom", "bounce", "feetup", "tummy", "hair", "blush", "lotion", "cream", "trim", "grow", "teeth", "clean", "loo", "paint", "darts", "spar", "lift", "grill", "size", "trash", "quiet", "wash", "fallout", "makeup", "cheer", "news", "hear", "cook", "project", "birthday", "eve", "gamenight", "tired", "buzz", "ask");
+	static final List<String> THINGS = List.of("status", "week", "spa", "teaparty", "sleepover", "bookclub", "danceparty", "manners", "visit", "relax", "tread", "sockrun", "soar", "dirty", "socks", "tidysocks", "xmas", "halloween", "easter", "bday", "newyear", "offseason", "today", "gifts", "present", "trick", "costume", "countdown", "window", "monster", "stars", "sweep", "mess", "warm", "band", "usual", "missed", "recall", "pillow", "ghost", "pets", "kin", "kindred", "nails", "bold", "zoom", "bounce", "feetup", "tummy", "hair", "blush", "lotion", "cream", "trim", "grow", "teeth", "clean", "loo", "paint", "darts", "spar", "lift", "grill", "size", "trash", "quiet", "wash", "fallout", "makeup", "cheer", "news", "hear", "cook", "project", "birthday", "eve", "gamenight", "tired", "buzz", "ask");
 	static String now(ServerPlayer p, String what) {
 		UUID id = p.getUUID(); House h = of(id); ServerLevel lv = (ServerLevel) p.level(); long day = Ties.today();
 		List<Life.S> all = Ties.about(p, 16); all.removeIf(s -> !Hearts.known(s.r.key));
@@ -351,7 +351,7 @@ final class Town {
 		last = "";
 		boolean ok = switch (what) {
 			case "status" -> true;
-			case "xmas", "halloween", "easter", "newyear" -> { Holidays.force(what); h.did.keySet().removeIf(k -> k.startsWith("xyou:") || k.startsWith("xgot:") || k.startsWith("boo:") || k.startsWith("trick") || k.equals("gifts") || k.equals("newyear")); for (Rooms.Live l : home) if (Life.STATES.get(l.host) instanceof Life.S x && Duo.able(x)) RoomLife.deck(l, x); yield true; }
+			case "xmas", "halloween", "easter", "bday", "newyear" -> { Holidays.force(what.equals("bday") ? "birthday" : what); h.did.keySet().removeIf(k -> k.startsWith("xyou:") || k.startsWith("xgot:") || k.startsWith("boo:") || k.startsWith("trick") || k.equals("gifts") || k.equals("newyear")); for (Rooms.Live l : home) if (Life.STATES.get(l.host) instanceof Life.S x && Duo.able(x)) RoomLife.deck(l, x); yield true; }
 			case "offseason" -> { Holidays.force("none"); yield true; }
 			case "today" -> { Holidays.force(""); yield true; }
 			case "pets" -> Tricks.choose(lv, home, Tricks.KINDS.get(Rooms.rnd(Tricks.KINDS.size())));

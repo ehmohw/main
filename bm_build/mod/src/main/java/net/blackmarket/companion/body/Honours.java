@@ -114,6 +114,11 @@ public final class Honours {
 				if (stands != null)
 					for (Entity a : stands)
 						if (!a.isRemoved() && a instanceof net.minecraft.world.entity.decoration.ArmorStand && p.equals(get(a, pid))) { Integer v = get(a, obj); hv = v == null ? 0 : v; }
+				if (e.entityTags().contains("bm.rmpet")) {
+					net.minecraft.world.scores.ScoreHolder whose = net.blackmarket.companion.life.Rooms.lord(e); if (whose == null) whose = net.blackmarket.companion.life.Rooms.stand(e);
+					if (whose == null) continue;
+					Integer v = get(whose, obj); hv = v == null ? 0 : v;
+				}
 				Integer was = get(e, hnap);
 				if (was != null && was == hv) continue;
 				set(e, hnap, hv);

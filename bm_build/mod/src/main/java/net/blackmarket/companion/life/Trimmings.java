@@ -61,12 +61,13 @@ final class Trimmings {
 		for (Trim t : List.copyOf(s.all)) { Trim w = want.get(t.slot); if (w != null && w.key.equals(t.key) && !t.d.isRemoved() && !t.hit.isRemoved()) want.remove(t.slot); else { gone(t); s.all.remove(t); } }
 		for (Trim w : want.values()) {
 			Decor.Piece x = Decor.ALL.get(w.kind);
-			w.d = Decor.show(lv, x, Decor.item(w.kind, 1), w.s); w.hit = w.d == null ? null : Decor.box(lv, x, w.s, HIT);
+			w.d = Decor.show(lv, x, w.door == null ? Decor.item(w.kind, 1) : Decor.on(w.kind, w.door, w.front), w.s); w.hit = w.d == null ? null : Decor.box(lv, x, w.s, HIT);
 			if (w.hit == null) { gone(w); continue; }
 			Props.Prop p = new Props.Prop(); p.e = w.d; p.from = w.s.at(); p.landed = true; Props.ALL.add(p);       // (or it's swept up)
 			s.all.add(w);
 		}
 	}
+	static void leaving(Rooms.Live l) { Set s = SETS.remove(l); if (s != null) clear(s); CARRY.values().removeIf(c -> c.l == l); }
 	/** (Holidays.seen) nor through a gravestone */
 	static void seen(Rooms.Live l) { for (Set s : SETS.values()) for (Trim t : s.all) if (t.slot.equals("floor") && l.scan.stands.size() > 8) l.scan.stands.remove(BlockPos.containing(t.s.box().add(0, 0.1, 0))); }
 	/** (Holidays.tick) nobody lives there now; or it's left over from a crash */
@@ -97,7 +98,7 @@ final class Trimmings {
 			if (down(l, slot) || carried(l, slot)) continue;
 			String kind = slot + "_" + now; Decor.Piece x = Decor.ALL.get(kind); String put = l.h.spots.get(slot); Trim t = new Trim(); t.slot = slot; t.kind = kind;
 			if (put != null) { String[] w = put.split(","); at(lv, x, t, BlockPos.of(Long.parseLong(w[0])), Direction.from3DDataValue(Integer.parseInt(w[1])), Float.parseFloat(w[2]), l); }
-			if (t.s == null) for (Trim q : had.all) if (q.slot.equals(slot) && q.kind.equals(kind) && !q.hit.isRemoved()) { String[] w = q.key.split(","); at(lv, x, t, BlockPos.of(Long.parseLong(w[0])), Direction.from3DDataValue(Integer.parseInt(w[1])), Float.parseFloat(w[2]), l); }      // (where it is already, if it still can be)
+			if (t.s == null) for (Trim q : had.all) if (q.slot.equals(slot) && q.kind.equals(kind) && !q.hit.isRemoved() && (!slot.equals("wall") || open(lv, BlockPos.containing(q.s.at()), Direction.from3DDataValue(Integer.parseInt(q.key.split(",")[1]))))) { String[] w = q.key.split(","); at(lv, x, t, BlockPos.of(Long.parseLong(w[0])), Direction.from3DDataValue(Integer.parseInt(w[1])), Float.parseFloat(w[2]), l); }      // (where it is already, if it still can be)
 			if (t.s == null) switch (slot) { case "hang" -> hang(lv, l, x, t, way); case "wall" -> wall(lv, l, x, t); default -> { BlockPos b = l.scan.stands.size() < 14 ? null : Holidays.corner(lv, l); if (b != null) at(lv, x, t, b, Direction.UP, Care.toward(Vec3.atBottomCenterOf(b), Vec3.atBottomCenterOf(l.scan.stands.get(l.scan.stands.size() / 2))), l); } }
 			if (t.s != null) o.put(slot, t);
 		}
@@ -132,6 +133,13 @@ final class Trimmings {
 			at(lv, x, t, c, Direction.DOWN, 0, l);
 		}
 	}
+	/** (the owner: "Stockings got hung behind an armor stand") is there anything stood in front of that bit of wall? */
+	private static boolean open(ServerLevel lv, BlockPos c, Direction side) {
+		var box = new net.minecraft.world.phys.AABB(c).expandTowards(0, -1, 0).expandTowards(side.getStepX() * 0.6, 0, side.getStepZ() * 0.6).inflate(0.25, 0, 0.25);
+		for (Entity e : lv.getEntities((Entity) null, box, e -> !e.isRemoved() && !e.isInvisible() && !e.entityTags().contains(Rooms.ANCHOR) && (e instanceof net.minecraft.world.entity.decoration.ArmorStand a && !a.isMarker() || e instanceof net.minecraft.world.entity.vehicle.VehicleEntity || e instanceof net.minecraft.world.entity.decoration.ItemFrame f && f.getDirection().getAxis().isVertical()))) return false;
+		BlockPos d = c.below(); var low = lv.getBlockState(d);
+		return lv.getBlockState(c.relative(side)).getCollisionShape(lv, c.relative(side)).isEmpty() && (low.getCollisionShape(lv, d).isEmpty() || low.getCollisionShape(lv, d).max(Direction.Axis.Y) <= 1);
+	}
 	/** at about the height of your eyes, with nothing on that wall and nothing in front of it; near the fire, if there's a fire */
 	private static void wall(ServerLevel lv, Rooms.Live l, Decor.Piece x, Trim t) {
 		record Bit(BlockPos on, Direction side, double far) {}
@@ -148,7 +156,7 @@ final class Trimmings {
 		can.sort(Comparator.comparingDouble(Bit::far));
 		for (int i = 0; i < can.size() && i < 60 && t.s == null; i++) {
 			Bit b = can.get(i); BlockPos c = b.on.relative(b.side);
-			if (Decor.clear(lv, c) && lv.getEntitiesOfClass(Interaction.class, new net.minecraft.world.phys.AABB(c).deflate(0.1), e -> e.entityTags().stream().anyMatch(q -> q.startsWith("bm."))).isEmpty()) at(lv, x, t, b.on, b.side, 0, l);
+			if (Decor.clear(lv, c) && open(lv, c, b.side) && lv.getEntitiesOfClass(Interaction.class, new net.minecraft.world.phys.AABB(c).deflate(0.1), e -> e.entityTags().stream().anyMatch(q -> q.startsWith("bm."))).isEmpty()) at(lv, x, t, b.on, b.side, 0, l);
 		}
 	}
 
@@ -224,6 +232,8 @@ final class Trimmings {
 			if (t.door != null) {
 				Decor.Spot s = Decor.door(lv, Decor.ALL.get(t.kind), t.door, t.front);
 				if (s == null) { e.getValue().looked = null; gone(t); continue; }
+				// (another room's, on the same side of the same door: one's enough)
+				if (Life.now % 40 == 0 && SETS.entrySet().stream().anyMatch(o -> o.getKey() != e.getKey() && o.getKey().id.compareTo(e.getKey().id) < 0 && o.getValue().all.stream().anyMatch(q -> t.door.equals(q.door) && q.front == t.front && q.d != null && !q.d.isRemoved() && q.d.level() == lv))) { gone(t); continue; }
 				if (!s.at().equals(t.s.at())) { t.s = s; t.d.snapTo(s.at(), s.yaw(), 0); t.hit.setPos(s.box().x, s.box().y, s.box().z); }
 			}
 			// (under the mistletoe, two of them, or one and you: hearts, and a blush. That's all it is)

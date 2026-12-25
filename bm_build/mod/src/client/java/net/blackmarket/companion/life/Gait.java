@@ -68,7 +68,7 @@ final class Gait {
 		Map<String, Display> part = new HashMap<>();
 		Map<String, Transformation> raw = new HashMap<>();
 		for (int i = 0; i < b.parts.length && i < b.roles.length; i++) {
-			Display.RenderState rs = Anim.RAW.get(b.parts[i]);
+			Display.RenderState rs = Anim.raw(b.parts[i]);
 			if (b.roles[i].isEmpty() || rs == null || !(mc.level.getEntity(b.parts[i]) instanceof Display d)) continue;
 			part.put(b.roles[i], d); raw.put(b.roles[i], rs.transformation().get(d.calculateInterpolationProgress(pt)));
 		}

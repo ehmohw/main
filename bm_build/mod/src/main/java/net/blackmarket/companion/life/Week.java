@@ -74,6 +74,7 @@ public final class Week {
 	/** (Town.tick) */
 	static void tick(ServerPlayer p, ServerLevel lv, List<Rooms.Live> home, Town.House h, long day, long t) {
 		UUID id = p.getUUID(); Plan w = of(id);
+		for (int i = 0; i < p.getInventory().getContainerSize(); i++) { ItemStack it = p.getInventory().getItem(i); if (is(it) && !it.has(DataComponents.ENCHANTMENT_GLINT_OVERRIDE)) look(it); }      // (3.7x: one given before)
 		if (!w.given) { gift(p, home, w); }
 		Thing x = on(id, today());
 		if (x == null) return;
@@ -128,12 +129,15 @@ public final class Week {
 	private static final int CODE = 99830;
 	private static final Map<UUID, Integer> DAY = new HashMap<>();
 	static ItemStack item() {
-		ItemStack it = Props.stack("bm:home_planner"); it.set(DataComponents.ITEM_NAME, Component.literal("The Weekly Planner").withColor(0xFFD890));
+		ItemStack it = new ItemStack(net.minecraft.world.item.Items.PAPER); look(it); it.set(DataComponents.ITEM_NAME, Component.literal("The Weekly Planner").withColor(0xFFD890));
 		it.set(DataComponents.LORE, new ItemLore(List.of(Component.literal("What's on at home, every day of the week.").withColor(0xB0A090), Component.literal("Use it to look, or to change it.").withColor(0x9AD0FF), Component.literal("It'll go on your Rat Pack.").withColor(0x808080))));
 		CompoundTag t = new CompoundTag(); t.putString("bm", ID); CustomData.set(DataComponents.CUSTOM_DATA, it, t); return it;
 	}
+	/** (the owner: "it's massive and I can hardly tell it's in my inventory. Please make it look like a signed book") */
+	private static void look(ItemStack it) { it.set(DataComponents.ITEM_MODEL, net.minecraft.resources.Identifier.withDefaultNamespace("written_book")); it.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true); it.set(DataComponents.MAX_STACK_SIZE, 1); }
 	public static final String ID = "week_planner";
 	private static boolean is(ItemStack it) { CustomData c = it.isEmpty() ? null : it.get(DataComponents.CUSTOM_DATA); return c != null && c.copyTag().getStringOr("bm", "").equals(ID); }
+	private static boolean pack(ItemStack it) { CustomData c = it.isEmpty() ? null : it.get(DataComponents.CUSTOM_DATA); return c != null && c.copyTag().getStringOr("bm", "").equals("partner_wheel"); }
 	private static boolean carries(ServerPlayer p) { for (int i = 0; i < p.getInventory().getContainerSize(); i++) if (is(p.getInventory().getItem(i))) return true; return false; }
 
 	private static void gift(ServerPlayer p, List<Rooms.Live> home, Plan w) {
@@ -151,7 +155,12 @@ public final class Week {
 
 	static void init() {
 		net.fabricmc.fabric.api.event.player.UseItemCallback.EVENT.register((player, level, hand) -> {
-			if (!is(player.getItemInHand(hand))) return InteractionResult.PASS;
+			// (the Rat Pack used with it in the other hand: that's how anything's put on. The pack's own list of what it takes knows nothing of this)
+			if (pack(player.getItemInHand(hand)) && is(player.getItemInHand(hand == net.minecraft.world.InteractionHand.MAIN_HAND ? net.minecraft.world.InteractionHand.OFF_HAND : net.minecraft.world.InteractionHand.MAIN_HAND))) {
+				if (player instanceof ServerPlayer p) { put(p, p.getItemInHand(hand == net.minecraft.world.InteractionHand.MAIN_HAND ? net.minecraft.world.InteractionHand.OFF_HAND : net.minecraft.world.InteractionHand.MAIN_HAND)); p.sendOverlayMessage(Component.literal("The Weekly Planner is on your Rat Pack, in the Pocket.").withColor(0xFFD890)); Life.at(p, "playsound minecraft:item.armor.equip_leather player @s ~ ~ ~ 0.8 1.2"); }
+				return InteractionResult.SUCCESS;
+			}
+			if (!is(player.getItemInHand(hand)) || hand == net.minecraft.world.InteractionHand.OFF_HAND && pack(player.getMainHandItem())) return InteractionResult.PASS;
 			if (player instanceof ServerPlayer p) { DAY.remove(p.getUUID()); page(p); }
 			return InteractionResult.SUCCESS;
 		});
@@ -195,7 +204,7 @@ public final class Week {
 	}
 	public static boolean use(ServerPlayer p, String iid) { if (!iid.equals(ID)) return false; if (of(p.getUUID()).packed) { DAY.remove(p.getUUID()); page(p); } return true; }
 	public static boolean take(ServerPlayer p, String iid) { if (!iid.equals(ID)) return false; Plan w = of(p.getUUID()); if (w.packed) { w.packed = false; Town.dirty = true; Decor.give(p, item()); } return true; }
-	public static boolean put(ServerPlayer p, ItemStack it) { if (!is(it)) return false; Plan w = of(p.getUUID()); if (!w.packed) { w.packed = w.given = true; Town.dirty = true; it.shrink(1); } return true; }
+	public static boolean put(ServerPlayer p, ItemStack it) { if (!is(it)) return false; Plan w = of(p.getUUID()); w.packed = w.given = true; Town.dirty = true; it.shrink(1); return true; }
 
 	/** (/bmcompanion town week <- today's, now; or one by name) */
 	static boolean now(ServerPlayer p, ServerLevel lv, List<Rooms.Live> home, String key) { Thing x = key.isEmpty() ? on(p.getUUID(), today()) : ALL.get(key); if (x == null) return false; of(p.getUUID()).yours.put(today(), x.key); of(p.getUUID()).fixed = true; return start(lv, home, x); }

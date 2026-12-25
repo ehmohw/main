@@ -35,7 +35,7 @@ public final class SitPose {
 	static Rig rig(String key, String leg) { return of(key, leg.startsWith("pq_legr_r") || leg.startsWith("pq_legl_r")); }
 
 	public static final class Pose {
-		public final Map<String, Quaternionf> to = new HashMap<>(); public final Vector3f shift = new Vector3f(); public float fold; public int hold;      // (which hand's got it: Care)
+		public final Map<String, Quaternionf> to = new HashMap<>(); public final Vector3f shift = new Vector3f(); public float fold, spin; public int hold;      // (which hand's got it: Care)
 		public final Vector3f[] hand = { new Vector3f(), new Vector3f() }, foot = { new Vector3f(), new Vector3f() };     // (its right, its left)
 		public final float[] leg = new float[2], bend = new float[2]; public final Vector3f[] hip = { new Vector3f(), new Vector3f() };
 		/** how far a leg's own joint is from where it was, standing (a short one hangs from a hip that isn't drawn) */
@@ -158,6 +158,33 @@ public final class SitPose {
 		p.to.put("body", body); p.to.put("chest", body);
 		return p;
 	}
+	/** a round of it, in ticks */
+	public static final int BALLET = 380;
+	/**
+	 * BALLET. The owner: "Add ballet dancing for Emma (Ava can also do this)". Arms up through first to fifth, and onto her toes; two turns on one leg; an arabesque; two leaps, arms out wide; a turn with her arms over her head; and a curtsy.
+	 * (spin: the whole of her, round: Anim)
+	 */
+	static Pose ballet(Rig r, float clock) {
+		float t = clock % BALLET, waist = r.waist * r.k, sh = r.shY * r.k, all = (r.shY - r.palmY) * r.k, wide = r.shX * r.k;
+		float up = key(t, 18, 0, 40, 1, 112, 1, 122, 0, 262, 0, 272, 1, 310, 1, 322, 0), pir = key(t, 52, 0, 62, 1, 104, 1, 114, 0), ara = key(t, 122, 0, 142, 1, 184, 1, 200, 0), curt = key(t, 326, 0, 344, 1, 362, 1, 378, 0);
+		float leap = 0, split = 0; for (int i = 0; i < 2; i++) { float u = (t - 208 - 27 * i) / 25f; if (u > 0 && u < 1) { leap = 4 * u * (1 - u); split = (i == 0 ? 1 : -1) * (float) Math.sin(Math.PI * u); } }
+		float lean = 26 * ara + 13 * curt - 3 * up, breath = (float) Math.sin(clock * 0.07);
+		Pose p = new Pose(); Quaternionf body = new Quaternionf().rotateX(lean * D).rotateZ(2 * breath * (1 - pir) * D); p.to.put("body", body); p.to.put("chest", body); p.to.put("skirt", new Quaternionf().rotateX(lean * 0.35f * D));
+		p.shift.set(0, 0.06f * up + 0.30f * leap - 0.05f * curt, 0);
+		p.spin = (float) (2 * Math.PI) * (2 * smooth((t - 58) / 48f) + smooth((t - 272) / 36f)) + (float) Math.PI * 0.5f * (key(t, 142, 0, 184, 1, 206, 1, 326, 0));
+		p.leg[0] = -48 * pir + 3 * ara - 50 * split - 9 * curt; p.leg[1] = 62 * ara + 50 * split + 20 * curt;
+		legs(p, r, 0, 26 * pir + 10 * (1 - Math.min(1, ara + Math.abs(split))), 10 * (1 - Math.min(1, ara + Math.abs(split) + curt)));
+		for (int i = 0; i < 2; i++) {
+			int s = i == 0 ? -1 : 1;
+			Vector3f low = new Vector3f(s * 0.16f, sh - all * 0.86f, 0.20f), first = new Vector3f(s * 0.12f, sh - 0.14f, all * 0.80f), fifth = new Vector3f(s * (wide + 0.10f), sh + all * 0.90f, 0.10f), second = new Vector3f(s * (wide + all * 0.93f), sh - 0.03f + 0.03f * breath, 0.12f);
+			Vector3f reach = i == 0 ? new Vector3f(s * wide * 0.7f, sh + all * 0.45f, all * 0.85f) : new Vector3f(s * (wide + all * 0.7f), sh - 0.02f, -all * 0.45f), hold = new Vector3f(s * (wide + 0.24f), sh - all * 0.72f, 0.10f);
+			Vector3f v = new Vector3f(low);
+			go(v, first, t, 4, 20); go(v, fifth, t, 22, 42); go(v, first, t, 50, 60); go(v, second, t, 106, 122); go(v, reach, t, 124, 142); go(v, second, t, 188, 208); go(v, fifth, t, 262, 276); go(v, second, t, 308, 326); go(v, hold, t, 328, 344); go(v, low, t, 364, 380);
+			arm(p, r, i, v, body, waist, new Vector3f(s * 0.9f, -0.2f, i == 1 && ara > 0 ? -0.3f : 0.25f));
+		}
+		p.to.put("head", new Quaternionf().rotateY((-12 * ara + 8 * breath * (1 - pir)) * D).rotateX((-10 * up - 16 * ara + 18 * curt + 3) * D).rotateZ(5 * breath * D));
+		return p;
+	}
 	/** brushing its hair: down one side, from the crown, over and over; then both hands meet in front, the brush goes across from the one to the other (the owner: "smoothly passing it to the next hand"), and down the other side */
 	static Pose hair(Rig r, float t, float clock) {
 		float pass = pass(t), way = key(t, 150, -1, 188, 1);                                      // (way: which side it's on, -1 its right)
@@ -166,8 +193,8 @@ public final class SitPose {
 		for (int i = 0; i < 2; i++) {
 			int s = i == 0 ? -1 : 1; float at = i == 0 ? t - 10 : t - 188, c = at < 0 || i == 0 && t > 148 ? 0 : at % 46, down = c < 28 ? smooth(c / 28) : 1 - smooth((c - 28) / 18), out = c < 28 ? 0 : (float) Math.sin(Math.PI * (c - 28) / 18);
 			float busy = i == 0 ? key(t, 0, 0, 10, 1, 148, 1, 162, 0) : key(t, 174, 0, 188, 1);
-			Vector3f rest = new Vector3f(-s * -0.10f, waist + 0.10f, 0.26f), hand = new Vector3f(s * (0.33f + 0.07f * out), sh + 0.40f - 0.46f * down, -0.02f - 0.05f * down), meet = new Vector3f(s * 0.05f, waist + 0.52f * (sh - waist), 0.36f);
-			arm(p, r, i, rest.lerp(hand, busy).lerp(meet, pass), body, waist);
+			Vector3f rest = new Vector3f(-s * -0.10f, waist + 0.10f, 0.26f), hand = new Vector3f(s * (0.33f + 0.08f * out + 0.03f * down), sh + 0.38f - 0.34f * down, 0.02f + 0.16f * down), meet = new Vector3f(s * 0.05f, waist + 0.52f * (sh - waist), 0.36f);
+			arm(p, r, i, rest.lerp(hand, busy).lerp(meet, pass), body, waist, new Vector3f(s * 0.9f, -0.35f, -0.15f));
 		}
 		p.to.put("head", new Quaternionf().rotateZ(-way * 10 * (1 - pass) * D).rotateY(-way * (10 + 3 * (float) Math.sin(clock * 0.03)) * (1 - pass) * D).rotateX((4 + 12 * pass) * D));
 		p.hold = t < 169 ? 0 : 1;
@@ -175,6 +202,11 @@ public final class SitPose {
 	}
 	/** how near its hands are to each other, with the brush going across (Care lays the brush by it) */
 	public static float pass(float t) { return key(t, 148, 0, 164, 1, 174, 1, 188, 0); }
+	/** (Care) where the puff is: on that cheek, or in its hand; dabbing (her cheeks are painted about there, on the front of her face) */
+	public static Vector3f puff(Rig r, Pose p, float t, float clock) {
+		int i = p.hold, s = i == 0 ? -1 : 1; float at = t >= 125 ? key(t, 142, 0, 154, 1, 200, 1, 212, 0) : key(t, 26, 0, 40, 1, 96, 1, 108, 0), dab = 0.02f * (float) Math.sin(clock * 0.45);
+		return new Vector3f(p.hand[i]).add(-s * 0.03f, 0.03f, 0.03f).lerp(new Vector3f(s * (0.155f + dab), r.shY * r.k + (r.fore ? 0.235f : 0.215f) + dab * 0.6f, 0.27f).rotateX(0.05f), smooth((at - 0.8f) / 0.2f));
+	}
 	/** a bit of color: a pot of it in one hand, dabbed on the cheek on the other side; and then the other way about. (An arm that went across to the far cheek went through its chin: each hand sees to its own) */
 	static Pose blush(Rig r, float t, float clock) {
 		Pose p = stand(r, 3); float waist = r.waist * r.k, sh = r.shY * r.k, tall = sh - waist, swap = key(t, 108, 0, 122, 1, 128, 1, 142, 0), show = key(t, 212, 0, 226, 1);
@@ -182,9 +214,9 @@ public final class SitPose {
 		float at = second ? key(t, 142, 0, 154, 1, 200, 1, 212, 0) : key(t, 26, 0, 40, 1, 96, 1, 108, 0), dab = 0.025f * (float) Math.sin(clock * 0.45);
 		for (int i = 0; i < 2; i++) {
 			int s = i == 0 ? -1 : 1; boolean brush = (i == 1) == second;
-			Vector3f pot = new Vector3f(s * 0.12f, waist + 0.50f * tall, 0.36f), low = new Vector3f(-s * 0.02f, waist + 0.58f * tall, 0.40f), cheek = new Vector3f(s * (0.37f + dab), sh + 0.17f + dab, 0.24f), rest = new Vector3f(s * 0.20f, waist + 0.16f, 0.24f);
+			Vector3f pot = new Vector3f(s * 0.12f, waist + 0.50f * tall, 0.36f), low = new Vector3f(-s * 0.02f, waist + 0.58f * tall, 0.40f), cheek = r.fore ? new Vector3f(s * (0.21f + dab), sh + 0.20f + dab, 0.36f) : new Vector3f(s * (0.15f + dab), sh + 0.27f + dab, 0.37f), rest = new Vector3f(s * 0.20f, waist + 0.16f, 0.24f);
 			Vector3f hand = brush ? low.lerp(cheek, at) : pot;
-			arm(p, r, i, hand.lerp(new Vector3f(s * 0.05f, waist + 0.52f * tall, 0.38f), swap).lerp(rest, show), body, waist);
+			arm(p, r, i, hand.lerp(new Vector3f(s * 0.05f, waist + 0.52f * tall, 0.38f), swap).lerp(rest, show), body, waist, new Vector3f(s * 0.75f, -0.7f, 0.1f));
 		}
 		p.hold = second ? 1 : 0;
 		p.to.put("head", new Quaternionf().rotateY((second ? -1 : 1) * 7 * at * D).rotateX((5 * (1 - at) - 5 * show) * D).rotateZ(7 * show * (float) Math.sin(clock * 0.09) * D));
@@ -427,7 +459,17 @@ public final class SitPose {
 	static void go(Vector3f v, Vector3f to, float t, float t0, float t1) { v.lerp(to, smooth((t - t0) / (t1 - t0))); }
 
 	/** a hand as near there as its arm will reach: a straight one turned to it, one with an elbow bent to it (the elbow out and back) */
-	static void arm(Pose p, Rig r, int i, Vector3f want, Quaternionf body, float waist) {
+	/**
+	 * from the way it hangs to that way, with no twist to it. (The owner: "Pearl's arm rotates unnaturally as she combs her hair".) The shortest turn from straight down to nearly straight up can go round any way at all, and flipped from one to the
+	 * other as the hand moved. It goes by way of out in front and to its own side: the one direction that spoils is over its shoulder and behind its head, where no hand goes
+	 */
+	static Quaternionf turn(Vector3f from, Vector3f to, int s) {
+		Vector3f by = new Vector3f(s * 0.62f, -0.42f, 0.66f).normalize();
+		return new Quaternionf().rotationTo(by, new Vector3f(to).normalize()).mul(new Quaternionf().rotationTo(new Vector3f(from).normalize(), by));
+	}
+	static void arm(Pose p, Rig r, int i, Vector3f want, Quaternionf body, float waist) { arm(p, r, i, want, body, waist, new Vector3f((i == 0 ? -1 : 1) * 0.8f, -0.1f, -0.6f)); }
+	/** elbow: which way it points */
+	static void arm(Pose p, Rig r, int i, Vector3f want, Quaternionf body, float waist, Vector3f elbow) {
 		int s = i == 0 ? -1 : 1;
 		Vector3f sh = new Vector3f(s * r.shX * r.k, (r.shY - r.waist) * r.k, 0).rotate(body).add(0, waist, 0), d = new Vector3f(want).sub(sh);
 		Vector3f up = new Vector3f(s * (r.elX - r.shX) * r.k, (r.elY - r.shY) * r.k, 0), low = new Vector3f(s * (r.palmX - r.elX) * r.k, (r.palmY - r.elY) * r.k, 0);
@@ -435,19 +477,20 @@ public final class SitPose {
 		if (d.length() < 0.02f) d.set(0, -0.02f, 0);
 		if (!r.fore) {
 			Vector3f all = new Vector3f(up).add(low);
-			Quaternionf q = new Quaternionf().rotationTo(all, d);
+			Quaternionf q = turn(all, d, s);
 			p.to.put(ar, q);
 			p.hand[i].set(all).rotate(q).add(sh);
 			return;
 		}
 		float l1 = up.length(), l2 = low.length(), far = Math.min(d.length(), (l1 + l2) * 0.995f), n = Math.max(far, Math.abs(l1 - l2) + 0.02f);
-		Vector3f dir = new Vector3f(d).normalize(), out = new Vector3f(s * 0.8f, -0.1f, -0.6f);
+		Vector3f dir = new Vector3f(d).normalize(), out = new Vector3f(elbow);
 		out.sub(new Vector3f(dir).mul(out.dot(dir)));
 		if (out.length() < 0.05f) out.set(0, 0, -1).sub(new Vector3f(dir).mul(-dir.z));
 		out.normalize();
 		float along = (l1 * l1 - l2 * l2 + n * n) / (2 * n), side = (float) Math.sqrt(Math.max(0, l1 * l1 - along * along));
 		Vector3f el = new Vector3f(dir).mul(along).add(out.mul(side)), hand = new Vector3f(dir).mul(n);
-		Quaternionf q1 = new Quaternionf().rotationTo(up, el), q2 = new Quaternionf().rotationTo(low, new Vector3f(hand).sub(el));
+		// (the forearm goes round with the upper arm, and bends from there: from hanging straight down, on its own, it was nearly half a turn, and it spun)
+		Quaternionf q1 = turn(up, el, s), q2 = new Quaternionf().rotationTo(new Vector3f(low).rotate(q1), new Vector3f(hand).sub(el)).mul(q1);
 		p.to.put(ar, q1); p.to.put(fo, q2);
 		p.hand[i].set(low).rotate(q2).add(new Vector3f(up).rotate(q1)).add(sh);
 	}
@@ -483,6 +526,7 @@ public final class SitPose {
 	/** the body that one's for, if it's one of those measured above */
 	public static Rig rigOf(String name, String key) { String[] w = name.split("/"); return w.length < 3 ? null : of(key, w[2].equals("gown")); }
 	private static Pose body(String name, String key, float el, float clock, Rig own) {
+		if (name.startsWith("sits/ballet")) { Rig b = of(key, false); return b == null ? null : ballet(b, clock); }      // (by the one clock: whoever's at it is in step)
 		clock += Math.abs(key.hashCode() % 997);                                                    // (not all of them at once)
 		if (name.startsWith("shoes/")) return ShoePose.read(name, key, el, clock);   // [feet]
 		String[] w = name.split("/");
