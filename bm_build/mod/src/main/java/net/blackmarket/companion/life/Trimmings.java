@@ -46,19 +46,20 @@ final class Trimmings {
 	private static void gone(Trim t) { if (t.d != null) t.d.discard(); if (t.hit != null) t.hit.discard(); }
 
 	/** (Holidays.tick, each second) */
-	static void keep(ServerLevel lv, Rooms.Live l, String now, boolean up) {
+	static void keep(ServerLevel lv, Rooms.Live l, List<String> ups) {
+		String now = String.join("+", ups); boolean up = !ups.isEmpty();
 		Set s = SETS.get(l);
 		List<Rooms.Live> share = Holidays.sharing(l);
 		boolean mine = up && share.stream().filter(x -> x.host != null).min(Comparator.comparing(x -> x.id)).orElse(l) == l;                // (one of them sees to it)
 		if (!mine) { if (s != null) { clear(s); SETS.remove(l); } return; }
 		if (s == null) SETS.put(l, s = new Set());
-		if (!s.now.equals(now)) { clear(s); s.now = now; }
+		if (!s.now.equals(now)) { s.looked = null; s.now = now; }
 		if (Life.now < s.again) return;
 		boolean whole = s.all.stream().allMatch(t -> t.d != null && !t.d.isRemoved() && t.hit != null && !t.hit.isRemoved());
 		if (s.looked == l.scan && whole) return;
 		s.looked = l.scan;
-		Map<String, Trim> want = plan(lv, l, now, s);
-		for (Trim t : List.copyOf(s.all)) { Trim w = want.get(t.slot); if (w != null && w.key.equals(t.key) && !t.d.isRemoved() && !t.hit.isRemoved()) want.remove(t.slot); else { gone(t); s.all.remove(t); } }
+		Map<String, Trim> want = plan(lv, l, ups, s);
+		for (Trim t : List.copyOf(s.all)) { Trim w = want.get(t.slot); if (w != null && w.kind.equals(t.kind) && w.key.equals(t.key) && !t.d.isRemoved() && !t.hit.isRemoved()) want.remove(t.slot); else { gone(t); s.all.remove(t); } }
 		for (Trim w : want.values()) {
 			Decor.Piece x = Decor.ALL.get(w.kind);
 			w.d = Decor.show(lv, x, w.door == null ? Decor.item(w.kind, 1) : Decor.on(w.kind, w.door, w.front), w.s); w.hit = w.d == null ? null : Decor.box(lv, x, w.s, HIT);
@@ -69,7 +70,7 @@ final class Trimmings {
 	}
 	static void leaving(Rooms.Live l) { Set s = SETS.remove(l); if (s != null) clear(s); CARRY.values().removeIf(c -> c.l == l); }
 	/** (Holidays.seen) nor through a gravestone */
-	static void seen(Rooms.Live l) { for (Set s : SETS.values()) for (Trim t : s.all) if (t.slot.equals("floor") && l.scan.stands.size() > 8) l.scan.stands.remove(BlockPos.containing(t.s.box().add(0, 0.1, 0))); }
+	static void seen(Rooms.Live l) { for (Set s : SETS.values()) for (Trim t : s.all) if (t.slot.startsWith("floor") && l.scan.stands.size() > 8) l.scan.stands.remove(BlockPos.containing(t.s.box().add(0, 0.1, 0))); }
 	/** (Holidays.tick) nobody lives there now; or it's left over from a crash */
 	static void sweep() {
 		SETS.entrySet().removeIf(e -> { if (Rooms.LIVE.get(e.getKey().id) == e.getKey() && e.getKey().host != null) return false; clear(e.getValue()); return true; });
@@ -78,7 +79,7 @@ final class Trimmings {
 	}
 	private static void again(Rooms.Live l, int in) { for (Rooms.Live x : Holidays.sharing(l)) { Set s = SETS.get(x); if (s != null) { s.looked = null; s.again = Life.now + in; } } }
 
-	private static Map<String, Trim> plan(ServerLevel lv, Rooms.Live l, String now, Set had) {
+	private static Map<String, Trim> plan(ServerLevel lv, Rooms.Live l, List<String> ups, Set had) {
 		Map<String, Trim> o = new java.util.LinkedHashMap<>();
 		// the doors: the outside of each
 		List<BlockPos> doors = new ArrayList<>();
@@ -91,21 +92,24 @@ final class Trimmings {
 			if (in == null) continue;
 			if (way == null) way = in;
 			Direction f = lv.getBlockState(b).getValue(DoorBlock.FACING); boolean front = !b.relative(f.getOpposite()).equals(in);
-			door(lv, l, o, "door" + i, now, b.above(), front);
+			door(lv, l, o, "door" + i, ups.get(i % ups.size()), b.above(), front);
 		}
 		// what you've moved goes where you put it, if it can
-		for (String slot : new String[] { "hang", "wall", "floor" }) {
-			if (down(l, slot) || carried(l, slot)) continue;
-			String kind = slot + "_" + now; Decor.Piece x = Decor.ALL.get(kind); String put = l.h.spots.get(slot); Trim t = new Trim(); t.slot = slot; t.kind = kind;
+		// (the first season's, and then the next one's, wherever there's room left)
+		for (int n = 0; n < ups.size(); n++) for (String base : new String[] { "hang", "wall", "floor" }) {
+			String now = ups.get(n), slot = n == 0 ? base : base + ":" + now;
+			if (down(l, slot, now) || carried(l, slot)) continue;
+			String kind = base + "_" + now; Decor.Piece x = Decor.ALL.get(kind); String put = l.h.spots.get(slot); Trim t = new Trim(); t.slot = slot; t.kind = kind;
 			if (put != null) { String[] w = put.split(","); at(lv, x, t, BlockPos.of(Long.parseLong(w[0])), Direction.from3DDataValue(Integer.parseInt(w[1])), Float.parseFloat(w[2]), l); }
-			if (t.s == null) for (Trim q : had.all) if (q.slot.equals(slot) && q.kind.equals(kind) && !q.hit.isRemoved() && (!slot.equals("wall") || open(lv, BlockPos.containing(q.s.at()), Direction.from3DDataValue(Integer.parseInt(q.key.split(",")[1]))))) { String[] w = q.key.split(","); at(lv, x, t, BlockPos.of(Long.parseLong(w[0])), Direction.from3DDataValue(Integer.parseInt(w[1])), Float.parseFloat(w[2]), l); }      // (where it is already, if it still can be)
-			if (t.s == null) switch (slot) { case "hang" -> hang(lv, l, x, t, way); case "wall" -> wall(lv, l, x, t); default -> { BlockPos b = l.scan.stands.size() < 14 ? null : Holidays.corner(lv, l); if (b != null) at(lv, x, t, b, Direction.UP, Care.toward(Vec3.atBottomCenterOf(b), Vec3.atBottomCenterOf(l.scan.stands.get(l.scan.stands.size() / 2))), l); } }
+			if (t.s == null) for (Trim q : had.all) if (q.slot.equals(slot) && q.kind.equals(kind) && !q.hit.isRemoved() && (!base.equals("wall") || open(lv, BlockPos.containing(q.s.at()), Direction.from3DDataValue(Integer.parseInt(q.key.split(",")[1]))))) { String[] w = q.key.split(","); at(lv, x, t, BlockPos.of(Long.parseLong(w[0])), Direction.from3DDataValue(Integer.parseInt(w[1])), Float.parseFloat(w[2]), l); }      // (where it is already, if it still can be)
+			if (t.s == null) switch (base) { case "hang" -> hang(lv, l, x, t, way); case "wall" -> wall(lv, l, x, t); default -> { BlockPos b = l.scan.stands.size() < 14 ? null : Holidays.corner(lv, l); if (b != null) at(lv, x, t, b, Direction.UP, Care.toward(Vec3.atBottomCenterOf(b), Vec3.atBottomCenterOf(l.scan.stands.get(l.scan.stands.size() / 2))), l); } }
+			if (t.s != null && o.values().stream().anyMatch(q -> q.s.at().distanceToSqr(t.s.at()) < 0.8)) t.s = null;      // (there's another of theirs there)
 			if (t.s != null) o.put(slot, t);
 		}
 		return o;
 	}
 	private static void door(ServerLevel lv, Rooms.Live l, Map<String, Trim> o, String slot, String now, BlockPos upper, boolean front) {
-		if (down(l, slot) || carried(l, slot)) return;
+		if (down(l, slot, now) || carried(l, slot)) return;
 		String put = l.h.spots.get(slot); Trim t = new Trim(); t.slot = slot; t.kind = "door_" + now; Decor.Piece x = Decor.ALL.get(t.kind);
 		if (put != null) {
 			String[] w = put.split(","); BlockPos b = BlockPos.of(Long.parseLong(w[0]));
@@ -161,10 +165,10 @@ final class Trimmings {
 	}
 
 	// ================================================================ what you do with them
-	private static boolean down(Rooms.Live l, String slot) { String id = Holidays.id(l); return Holidays.sharing(l).stream().anyMatch(x -> x.h.down.contains(slot + "@" + id) || x.h.down.contains("*@" + id)); }
+	private static boolean down(Rooms.Live l, String slot, String now) { String id = Holidays.id(l, now); return Holidays.sharing(l).stream().anyMatch(x -> x.h.down.contains(slot + "@" + id) || x.h.down.contains("*@" + id)); }
 	/** (the page) are the lot of them down? */
-	static boolean allDown(Rooms.Live l) { return down(l, "*"); }
-	static void toggle(Rooms.Live l) { boolean up = allDown(l); for (Rooms.Live x : Holidays.sharing(l)) { x.h.down.clear(); if (!up) x.h.down.add("*@" + Holidays.id(l)); } Rooms.dirty = true; again(l, 0); }
+	static boolean allDown(Rooms.Live l) { List<String> all = Holidays.seasons(l); return !all.isEmpty() && all.stream().allMatch(q -> down(l, "*", q)); }
+	static void toggle(Rooms.Live l) { boolean up = allDown(l); for (Rooms.Live x : Holidays.sharing(l)) { x.h.down.clear(); if (!up) for (String q : Holidays.seasons(l)) x.h.down.add("*@" + Holidays.id(l, q)); } Rooms.dirty = true; again(l, 0); }
 	private static boolean carried(Rooms.Live l, String slot) { for (Carry c : CARRY.values()) if (c.slot.equals(slot) && Holidays.sharing(l).contains(c.l)) return true; return false; }
 
 	static void init() {
@@ -174,7 +178,7 @@ final class Trimmings {
 			for (var x : SETS.entrySet()) for (Trim t : List.copyOf(x.getValue().all)) if (t.hit == e && may(p, x.getKey())) {
 				gone(t); x.getValue().all.remove(t); x.getValue().looked = null;
 				if (p.isShiftKeyDown()) { Decor.give(p, Decor.item(t.kind, 1)); x.getValue().again = Life.now + AGAIN; p.sendOverlayMessage(Component.literal("Yours to keep. They'll put up another in a while.").withColor(0x8AE08A)); }
-				else { for (Rooms.Live r : Holidays.sharing(x.getKey())) r.h.down.add(t.slot + "@" + Holidays.id(x.getKey())); Rooms.dirty = true; Life.at(p, "playsound minecraft:block.wool.break neutral @s ~ ~ ~ 0.8 1"); }
+				else { for (Rooms.Live r : Holidays.sharing(x.getKey())) r.h.down.add(t.slot + "@" + Holidays.id(x.getKey(), t.kind.substring(t.kind.indexOf('_') + 1))); Rooms.dirty = true; Life.at(p, "playsound minecraft:block.wool.break neutral @s ~ ~ ~ 0.8 1"); }
 				return InteractionResult.SUCCESS;
 			}
 			return InteractionResult.SUCCESS;

@@ -74,8 +74,9 @@ public final class SitPose {
 	}
 	/** (into the legs: each in toward the middle, and the upper one up by a leg's thickness) */
 	static float[] crossed(Pose p, Rig r, float clock, float on) {
-		float[] c = cross(clock); float w = c[0] * on, in = (float) Math.toDegrees(Math.atan2(r.hipX + 0.25f, r.hipY - 1.2f));
-		p.leg[c[1] > 0 ? 0 : 1] -= 11 * w;
+		// (the owner: "Pearl's propped up feet can clip into each other when crossed at the ankles": each a bit past the middle, and the upper one well clear of the toes under it)
+		float[] c = cross(clock); float w = c[0] * on, in = (float) Math.toDegrees(Math.atan2(r.hipX + 1.0f, r.hipY - 1.2f));
+		p.leg[c[1] > 0 ? 0 : 1] -= 18 * w;
 		return new float[] { -in * w, 1 - w };
 	}
 
@@ -83,7 +84,7 @@ public final class SitPose {
 	public static Pose sit(Rig r, boolean nap, float t, float clock) {
 		Pose p = new Pose();
 		float down = down(r), drop = key(t, 0, 0, 12, down), breath = (float) Math.sin(clock * (nap ? 0.05 : 0.07)), lean = key(t, 0, 0, 6, 9, 14, nap ? 7 : -3) + breath * (nap ? 1.8f : 0.7f), on = smooth((t - 12) / 20f);
-		for (int i = 0; i < 2; i++) p.leg[i] = key(t, 0, 0, 12, -83) + (nap ? 0 : on * 3.5f * Math.max(0, (float) Math.sin(clock * 0.09 + i * Math.PI)));
+		for (int i = 0; i < 2; i++) p.leg[i] = key(t, 0, 0, 12, -83) + (nap ? 0 : on * 3.5f * (1 - cross(clock)[0]) * Math.max(0, (float) Math.sin(clock * 0.09 + i * Math.PI)));
 		p.shift.set(0, -drop, 0); p.fold = drop / down;
 		Quaternionf body = new Quaternionf().rotateX(lean * D);
 		p.to.put("body", body); p.to.put("chest", body); p.to.put("skirt", new Quaternionf());
@@ -116,7 +117,7 @@ public final class SitPose {
 	static Pose up(Rig r, int cm, float t, float clock) {
 		Pose p = new Pose();
 		float a = lift(r, cm), drop = key(t, 0, 0, 14, down(r)), on = smooth((t - 22) / 18f), breath = (float) Math.sin(clock * 0.06), lean = key(t, 0, 0, 8, -14, 24, BACK) + breath * 0.8f * on;
-		for (int i = 0; i < 2; i++) p.leg[i] = key(t, 0, 0, 13, -80, 26, -(90 + a)) - on * 3.5f * Math.max(0, (float) Math.sin(clock * 0.08 + i * Math.PI));
+		for (int i = 0; i < 2; i++) p.leg[i] = key(t, 0, 0, 13, -80, 26, -(90 + a)) - on * 3.5f * (1 - cross(clock)[0]) * Math.max(0, (float) Math.sin(clock * 0.08 + i * Math.PI));
 		p.shift.set(0, -drop, 0); p.fold = drop / down(r);
 		Quaternionf body = new Quaternionf().rotateX(lean * D);
 		p.to.put("body", body); p.to.put("chest", body); p.to.put("skirt", new Quaternionf());
@@ -433,6 +434,28 @@ public final class SitPose {
 	}
 
 	/** a weight in each hand: up over its head, and up again; and then one arm at a time, up to the shoulder. The last one's hard */
+	/** a good stretch: both arms right up, onto its toes; over to one side, and the other; down to its feet; and its arms back */
+	static Pose stretch(Rig r, float t, float clock) {
+		float high = key(t, 6, 0, 26, 1, 92, 1, 106, 0), tip = key(t, 24, 0, 34, 1, 40, 1, 48, 0), side = key(t, 48, 0, 58, 1, 66, 1, 78, -1, 86, -1, 94, 0), fold = key(t, 104, 0, 120, 1, 136, 1, 150, 0), back = key(t, 152, 0, 162, 1, 172, 1, 182, 0), sway = (float) Math.sin(clock * 0.12);
+		Pose p = stand(r, 62 * fold - 9 * back - 4 * tip); float waist = r.waist * r.k, sh = r.shY * r.k, all = (r.shY - r.palmY) * r.k, wide = r.shX * r.k;
+		Quaternionf body = new Quaternionf().rotateZ(-15 * side * D).rotateX((62 * fold - 9 * back - 4 * tip) * D); p.to.put("body", body); p.to.put("chest", body);
+		p.shift.set(0, 0.05f * tip, 0);
+		for (int i = 0; i < 2; i++) {
+			int s = i == 0 ? -1 : 1;
+			Vector3f low = new Vector3f(s * (wide + 0.06f), sh - all * 0.93f, 0.06f), up = new Vector3f(s * (wide + 0.09f), sh + all * 0.93f, 0.05f).rotateZ(-15 * side * D), down = new Vector3f(s * 0.14f, 0.24f + 0.03f * sway, 0.62f), behind = new Vector3f(s * (wide + 0.24f), sh - all * 0.78f, -0.26f);
+			arm(p, r, i, low.lerp(up, high).lerp(down, fold).lerp(behind, back), body, waist, new Vector3f(s * 0.9f, -0.2f, 0.2f));
+		}
+		p.to.put("head", new Quaternionf().rotateZ(-6 * side * D).rotateX((-14 * tip + 40 * fold - 12 * back) * D));
+		return p;
+	}
+	/** a yawn, and a hand to it */
+	static Pose yawn(Rig r, float t, float clock) {
+		float big = key(t, 6, 0, 22, 1, 40, 1, 54, 0); Pose p = stand(r, -5 * big); float waist = r.waist * r.k, sh = r.shY * r.k; Quaternionf body = p.to.get("body");
+		arm(p, r, 0, new Vector3f(-0.22f, waist + 0.04f, 0.16f).lerp(new Vector3f(-0.13f, sh - 0.02f, 0.46f), big), body, waist, new Vector3f(-0.8f, -0.6f, 0));
+		arm(p, r, 1, new Vector3f(0.24f, waist + 0.02f, 0.12f), body, waist);
+		p.to.put("head", new Quaternionf().rotateX(-13 * big * D).rotateZ(5 * big * D));
+		return p;
+	}
 	static Pose lift(Rig r, float t, float clock) {
 		float press = key(t, 6, 0, 20, 1, 176, 1, 192, 0), end = key(t, 304, 0, 320, 1), c = Math.max(0, t - 24) % 38, up = t < 24 || t > 176 ? 0 : c < 15 ? smooth(c / 15) : c < 21 ? 1 : 1 - smooth((c - 21) / 17), hard = t > 138 && t < 176 ? 1 : 0;
 		Pose p = stand(r, -2 * up + 3 * hard * (1 - up)); float waist = r.waist * r.k, sh = r.shY * r.k, sx = r.shX * r.k, shake = 0.012f * hard * (float) Math.sin(t * 2.1);
@@ -543,6 +566,8 @@ public final class SitPose {
 		if (w[1].equals("teeth")) return teeth(r, el, clock);
 		if (w[1].equals("clean")) return clean(r, el, clock);
 		if (w[1].equals("lift")) return lift(r, el, clock);
+		if (w[1].equals("stretch")) return stretch(r, el, clock);
+		if (w[1].equals("yawn")) return yawn(r, el, clock);
 		if (w[1].equals("cards")) return cards(r, el, clock);
 		if (w[1].equals("cup")) return cup(r, el, clock);
 		if (w[1].equals("bite")) return bite(r, el, clock);

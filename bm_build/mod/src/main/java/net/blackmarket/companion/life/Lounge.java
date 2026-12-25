@@ -166,6 +166,8 @@ final class Lounge {
 		String[] w = o.s.what.split("/");
 		if (st.lying != 0 || st.f.getTarget() != null || st.f.hurtTime > 0 || !st.sat.equals(o.s.what) || Life.now - st.satAt < 30) { Life.gesture(st.f, "stop", 0, -1); return; }
 		Life.gesture(st.f, "sits/rise" + w[1] + "/" + w[2], SitPose.RISE, -1); st.satYaw = o.s.yaw; Life.hold(st, o.s.yaw, SitPose.RISE - 6);
+		// (the owner: "They may also stretch after lounging for awhile")
+		if (Life.now - st.satAt > 300 && Life.chance(0.55)) Duo.later(SitPose.RISE + 8, () -> { if (!st.f.isRemoved() && st.lying == 0 && st.moveTo == null && !Life.busy(st) && !Care.on(st) && Care.can(st) && st.f.getTarget() == null) Care.begin(st, "stretch", null); });
 	}
 	/** (body/Glue, before a tick's sent) those lying about stay as they lie, too */
 	static void still() { for (var e : ON.entrySet()) if (!e.getKey().f.isRemoved() && e.getKey().moveTo == null && e.getKey().lying == 0) hold(e.getKey(), e.getValue()); }

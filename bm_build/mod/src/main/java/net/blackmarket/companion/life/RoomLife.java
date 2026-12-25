@@ -164,8 +164,9 @@ public final class RoomLife {
 				case "coffee", "potion" -> Brew.go(lv, l, st, a);
 				case "jitters" -> Brew.over(l, st);
 				case "ballet" -> { if (!l.r.key.equals("emma") && !l.r.key.equals("ava")) yield false; Reactions.ballet = true; Duo.later(300, () -> Reactions.ballet = false); yield start(lv, l, st, "dance"); }
+				case "sneeze", "cough", "snore" -> { if (a.equals("snore") && st.lying == 0) yield false; Unwell.now(st, a); yield true; }
 				case "bell", "clock", "cake", "pot", "water", "ghast", "note", "golem", "statue", "egg", "press" -> Fiddle.go(lv, l, st, a);
-				case "hair", "blush", "lotion", "cream", "teeth", "clean", "loo", "lift" -> Care.may(l, st, a) && care(l, st, a);
+				case "hair", "blush", "lotion", "cream", "teeth", "clean", "loo", "lift", "stretch", "yawn" -> Care.may(l, st, a) && care(l, st, a);
 				case "pray" -> { BlockPos b = l.scan.cross != null ? l.scan.cross : l.scan.window != null ? l.scan.window : l.scan.beds.isEmpty() ? null : l.scan.beds.get(0); yield b != null && go(l, st, "pray", b, nearest(l, b, 1.4), 200); }
 				case "shelf" -> { BlockPos b = l.scan.boxes.stream().filter(x -> lv.getBlockEntity(x) instanceof ShelfBlockEntity).findFirst().orElse(null); yield b != null && go(l, st, "shelf", b, nearest(l, b, 1.3), 160); }
 				case "floor", "fart", "jacks", "pushup" -> go(l, st, a, null, null, 0);
