@@ -3,7 +3,7 @@ of ballgown: a day dress to the calf in the color her gown is, a cream cardigan 
     bm:casual_<part>                       the part
     bm:casualw_ casualp_ casualr_ casuall_<body>   the same dress sitting down (seat_art: waist, pool, over each leg)
 apply(root) is run by gen_rp at the end of its build; on its own (python3 casual_art.py) it does the same to the pack already built, and says so in its stamp."""
-import copy, glob, json, os, random
+import copy, glob, json, math, os, random
 from PIL import Image
 from rigkit import el, chain
 import ava_art as V, seat_art
@@ -55,6 +55,29 @@ def _bow():
             el((bx - 0.45, y - 0.05, bz - 2.95), (bx + 0.45, y + 0.95, bz - 1.95), 'av_navy_dk', p)]
 
 
+def pocket(root):
+    """a shoe, or a sock, as a thing in your hand: as big as any other (they're made where they go on a leg, down in a corner). Only how it's held: what stands on a rack or lies on a floor is drawn as it was"""
+    import glob, json, os, re
+    A = root + '/assets/bm/'; n = 0
+    for it in glob.glob(A + 'items/*.json'):
+        if not re.match(r'(sandaloff|flipoff|slipperoff|shoeonly)_\w+$|(sock|stripe|fuzzy|long)down_\w+$', os.path.basename(it)[:-5]): continue
+        ms = [m for m in re.findall(r'"bm:(item/[^"]+)"', open(it).read()) if os.path.exists(A + 'models/' + m + '.json')]
+        if not ms: continue
+        first = json.load(open(A + 'models/' + ms[0] + '.json')); e = first.get('elements')
+        if not e: continue
+        lo = [min(min(b['from'][k], b['to'][k]) for b in e) for k in range(3)]; hi = [max(max(b['from'][k], b['to'][k]) for b in e) for k in range(3)]
+        big = max(h - l for h, l in zip(hi, lo)); mid = [(h + l) / 2 - 8 for h, l in zip(hi, lo)]
+        def way(rx, ry, size, dy=0):
+            s = min(4, size / big); a, b = math.radians(rx), math.radians(ry); x, y, z = (v * s for v in mid)
+            x, z = x * math.cos(b) + z * math.sin(b), -x * math.sin(b) + z * math.cos(b); y, z = y * math.cos(a) - z * math.sin(a), y * math.sin(a) + z * math.cos(a)
+            return {'rotation': [rx, ry, 0], 'translation': [round(-x, 3), round(dy - y, 3), round(-z, 3)], 'scale': [round(s, 3)] * 3}
+        d = {'gui': way(25, 215, 12.5), 'ground': way(0, 0, 6, 3), 'thirdperson_righthand': way(0, 180, 6, 2), 'thirdperson_lefthand': way(0, 180, 6, 2), 'firstperson_righthand': way(8, 200, 7, 2.5), 'firstperson_lefthand': way(8, 160, 7, 2.5)}
+        for m in ms:
+            p = A + 'models/' + m + '.json'; j = json.load(open(p)); j['display'] = {**(j.get('display') or {}), **d}; json.dump(j, open(p, 'w'), separators=(',', ':'))
+        n += 1
+    print('casual_art:', n, 'shoes and socks to hold')
+
+
 def apply(root):
     A = root + '/assets/bm/'; P = _parts(); n = 0; made = {}; bow = _bow()
     _knit().save(A + 'textures/block/casual_knit.png')
@@ -99,6 +122,7 @@ def apply(root):
         json.dump(walk(json.load(open(it))), open(A + f'items/casual_{name}.json', 'w'), separators=(',', ':')); n += 1
     assert len(made) > 5 and any(v != k for k, v in made.items()), 'her heads have been renamed?'
     print('casual_art:', n, "of Ava's things for the house")
+    pocket(root)
 
 
 if __name__ == '__main__':

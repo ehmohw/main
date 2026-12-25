@@ -365,6 +365,7 @@ public final class Barefoot {
 		for (Pair a : PAIRS.values()) if (b.equals(a.rack) && a.slot == k && a.f.level() == level) return false;
 		return true;
 	}
+	static boolean racked(BlockPos b) { for (Pair a : PAIRS.values()) if (b.equals(a.rack)) return true; return false; }
 	static Pair pair(TamableAnimal f) { return PAIRS.get(f); }
 	/** a pair on the shelf, just as one that's been taken off would stand there */
 	static void display(ServerLevel level, SitPose.Rig r, BlockPos b, int slot, String leg, java.util.function.IntFunction<ItemStack> it, Props.Prop[] to) {

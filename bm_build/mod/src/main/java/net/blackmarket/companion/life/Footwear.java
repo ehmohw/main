@@ -363,6 +363,13 @@ public final class Footwear {
 		net.blackmarket.companion.body.Present.watch(BOX); net.blackmarket.companion.body.Present.watch(Rack.BOX);
 		net.fabricmc.fabric.api.event.player.AttackEntityCallback.EVENT.register((player, level, hand, e, hit) -> pick(player, level, e));
 		net.fabricmc.fabric.api.event.player.UseEntityCallback.EVENT.register((player, level, hand, e, hit) -> hand == net.minecraft.world.InteractionHand.MAIN_HAND ? pick(player, level, e) : InteractionResult.PASS);
+		// (shoes and socks aren't slotted into a shelf as an ornament is)
+		net.fabricmc.fabric.api.event.player.UseBlockCallback.EVENT.register((player, level, hand, hit) -> {
+			var c = player.getItemInHand(hand).get(DataComponents.CUSTOM_DATA);
+			if (c == null || !(level.getBlockState(hit.getBlockPos()).getBlock() instanceof net.minecraft.world.level.block.ShelfBlock) || !c.copyTag().contains("bmshoe") && !c.copyTag().contains("bmsock")) return InteractionResult.PASS;
+			if (player instanceof ServerPlayer p) p.sendOverlayMessage(Component.literal("Hand them back to whoever they belong to, and they'll put them away.").withColor(0xC8B090));
+			return InteractionResult.FAIL;
+		});
 		net.fabricmc.fabric.api.event.player.UseBlockCallback.EVENT.register((player, level, hand, hit) -> {
 			if (level.isClientSide() || !(player instanceof ServerPlayer p) || !(level instanceof ServerLevel lv) || p.isSpectator() || p.isSecondaryUseActive() || !player.getItemInHand(hand).is(Items.LEATHER) || ChaosGem.bmId(player.getItemInHand(hand)) != null || RoomShoes.disabled()) return InteractionResult.PASS;
 			BlockPos b = hit.getBlockPos();

@@ -41,6 +41,8 @@ final class Rack {
 
 	private static String id(Rooms.Live l) { return l.r.owner + "|" + l.r.key; }
 	private static void gone(Stood s) { for (Props.Prop p : s.shoe) if (p != null) p.discard(); if (s.box != null) s.box.discard(); }
+	/** (RoomShoes.rack) somebody's shoes are on it, or were just now */
+	static boolean stood(BlockPos b) { for (List<Stood> l : UP.values()) for (Stood s : l) if (s.rack.equals(b)) return true; return Barefoot.racked(b); }
 	/** (Barefoot.free) one of these is there */
 	static boolean at(ServerLevel lv, BlockPos b, int slot) { for (var e : UP.entrySet()) for (Stood s : e.getValue()) if (s.shoe[0] != null && s.slot == slot && s.rack.equals(b) && s.shoe[0].e != null && s.shoe[0].e.level() == lv) return true; return false; }
 
@@ -63,7 +65,7 @@ final class Rack {
 				&& RoomShoes.low(lv, s.rack) && (s.slot > 2 ? lv.getBlockState(s.rack.above()).isAir() : ((net.minecraft.world.level.block.entity.ShelfBlockEntity) lv.getBlockEntity(s.rack)).getItem(s.slot).isEmpty()) && !(off && s.rack.equals(pair.rack) && s.slot == pair.slot);
 			if (!ok) gone(s); return !ok;
 		});
-		if (off && !now.isEmpty() && have.stream().noneMatch(s -> s.kind.equals(now)) && !Barefoot.posed(l.host)) { Stood s = new Stood(); s.kind = now; s.leg = right; s.rack = pair.rack; s.slot = pair.slot; box(lv, s); have.add(s); }      // (the pair Barefoot's showing: only something to click on)
+		if (off && have.stream().noneMatch(s -> s.kind.equals(now)) && !Barefoot.posed(l.host)) { Stood s = new Stood(); s.kind = now; s.leg = right; s.rack = pair.rack; s.slot = pair.slot; box(lv, s); have.add(s); }      // (the pair Barefoot's showing: only something to click on)
 		// (a place kept for everybody who has some on)
 		int keep = 0; for (Rooms.Live o : Rooms.LIVE.values()) if (o.scan != null && Barefoot.wearer(o.r.key) && o.r.dim.equals(l.r.dim) && !l.scan.stands.isEmpty() && o.scan.cells.contains(l.scan.stands.get(0)) && !(o.host != null && Barefoot.pair(o.host) != null)) keep++;
 		for (String k : ORDER) {
