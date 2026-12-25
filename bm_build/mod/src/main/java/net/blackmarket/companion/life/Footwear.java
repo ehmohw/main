@@ -534,7 +534,7 @@ public final class Footwear {
 			boolean up = false, all = true;
 			for (BlockPos c : l.scan.cells) { if (!lv.isLoaded(c)) { all = false; continue; } if (RoomShoes.low(lv, c) && ((ShelfBlockEntity) lv.getBlockEntity(c)).getItems().stream().anyMatch(ItemStack::isEmpty)) { up = true; break; } }
 			String id = l.r.owner + "|" + l.r.key;
-			Rack.keep(lv, l, up);
+			Rack.keep(lv, l, up && Rooms.here(l));
 			if (up) { if (RoomShoes.data.up.add(id)) RoomShoes.dirty = true; } else if (all) gone.add(id);
 		}
 		if (RoomShoes.data.up.removeAll(gone)) RoomShoes.dirty = true;

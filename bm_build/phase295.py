@@ -214,6 +214,8 @@ def twin_reads(G):
             elif m:
                 out.append(f'execute as {anc(m.group(1))} {m.group(2)}')
                 n += 1
+        if name in ('p231/dress', 'p231/eth/f'):                       # (3.8g: re-dressed at home, too, by its room's own stand: the mod's bm.rma. The Gem's art skin came off)
+            out = [y for x in out for y in ([x, x.replace('tag=bm.ffa]', 'tag=bm.rma]')] if 'tag=bm.ffa]' in x else [x])]
         if len(out) != len(L):
             L[:] = out
     return n

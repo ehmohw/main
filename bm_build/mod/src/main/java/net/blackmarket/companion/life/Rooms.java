@@ -80,12 +80,12 @@ public final class Rooms {
 	static final String ANCHOR = "bm.rma", PET = "bm.rmpet";
 	private static final String[] TIER = { "A bare spot", "A start", "Snug", "Homely", "Splendid", "Perfect" };
 	private static final int[] TIER_AT = { 0, 20, 40, 60, 80, 95 };
-	private static final Pattern SIGN = Pattern.compile("(?i)^\\s*(.+?)\\s+room\\s*$");
+	private static final Pattern SIGN = Pattern.compile("(?i)^\\s*(.+?)\\s+room(?:\\s+#?(\\d{1,6}))?\\s*$");
 
 	// ------------------------------------------------------------------------------------------------ what's kept with the world
-	static final class Room { String dim, owner, ownerName, key; int x, y, z; transient int outSince, backSince; }
+	static final class Room { String dim, owner, ownerName, key; int x, y, z, no; transient int outSince, backSince; }
 	static final class Home { long placed = Long.MIN_VALUE; float placedYaw; final Set<String> down = new HashSet<>(); final Map<String, String> spots = new HashMap<>(); boolean starred; String theme = "", noTree = "", noLights = "", decked = "", lately = ""; long warmDay = -1, hourDay = -1, setDay = -1, metDay = -1; boolean missed; final Set<String> warmBy = new HashSet<>(); final int[] hours = new int[8]; final long[] hourLast = { -1, -1, -1, -1, -1, -1, -1, -1 }; Size.Was size; String quiet = ""; long quietTill, quietDay = -1; boolean quietYou, handsOff, shutIn; List<Diary.Page> book = new ArrayList<>(); long giftBox; int giftSlot = -1; String giftId = ""; int hobbyDays, hobbyStage; long hobbyReal = -1, wallDay = -1, overDay = -10; long sickDay = -1, nextSick = -1, stayDay = -1, doorDay = -10; final Map<String, String> pets = new LinkedHashMap<>(); boolean caged; long askDay = -10; long box, callDay = -1; int calls; String seenId; int best; long visitDay = -1; boolean moved; Map<String, Long> taken = new HashMap<>(); Set<String> put = new HashSet<>(), shown = new HashSet<>(), kinds = new HashSet<>(), feared = new HashSet<>(), noted = new HashSet<>(), talked = new HashSet<>(); List<String> news = new ArrayList<>(), wants = new ArrayList<>(); long noteDay = -1, treatDay = -1; String treat, seen; }
-	static final class Data { Map<String, Room> rooms = new HashMap<>(); Map<String, Home> homes = new HashMap<>(); }
+	static final class Data { Map<String, Room> rooms = new HashMap<>(); Map<String, Home> homes = new HashMap<>(); Map<String, Integer> main = new HashMap<>(); Map<String, String> at = new HashMap<>(); }
 	private static Data data = new Data();
 	private static Path file;
 	static boolean dirty;
@@ -169,7 +169,7 @@ public final class Rooms {
 	static void load(MinecraftServer s) {
 		file = s.getWorldPath(LevelResource.ROOT).resolve("data").resolve("bmcompanion_rooms.json");
 		data = new Data(); LIVE.clear(); TALK.clear(); BY.clear(); Bunks.clear(); STRAY.clear(); TOLD.clear(); hushUntil = -1; dirty = false;
-		try { if (Files.exists(file)) { Data d = GSON.fromJson(Files.readString(file), Data.class); if (d != null && d.rooms != null && d.homes != null) data = d; } }
+		try { if (Files.exists(file)) { Data d = GSON.fromJson(Files.readString(file), Data.class); if (d != null && d.rooms != null && d.homes != null) data = d; if (data.main == null) data.main = new HashMap<>(); if (data.at == null) data.at = new HashMap<>(); } }
 		catch (Exception e) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: followers' rooms didn't load: {}", e.toString()); }
 	}
 
@@ -192,7 +192,97 @@ public final class Rooms {
 		save();
 	}
 
-	private static Home home(Room r) { return data.homes.computeIfAbsent(r.owner + "|" + r.key, k -> new Home()); }
+	private static Home home(Room r) { return data.homes.computeIfAbsent(homeKey(r), k -> new Home()); }
+
+	// ================================================================ 3.8g: MORE THAN ONE ROOM EACH
+	// The owner: "Follower's can have multiple rooms and can dynamically visit them depending on where their "owner" is. Or, you can set a main room and manually call them to other rooms ... "Emma's Room 2" ... There is no limit on the number of rooms."
+	// Any number of frames; and it lives in one of them at a time (data.at). Every loaded one has its Live, but only that one has a host: to everything else here, the others are rooms whose follower's out.
+	private static String mine(Room r) { return r.owner + "|" + r.key; }
+	static int no(Room r) { return Math.max(1, r.no); }
+	private static String homeKey(Room r) { return mine(r) + (no(r) > 1 ? "|" + no(r) : ""); }
+	private static String title(Room r) { return info(r.key).name() + "'s Room" + (no(r) > 1 ? " " + no(r) : ""); }
+	/** all of that follower's, the first first */
+	private static List<Map.Entry<String, Room>> all(String mine) { List<Map.Entry<String, Room>> a = new ArrayList<>(); for (var e : data.rooms.entrySet()) if (mine(e.getValue()).equals(mine)) a.add(e); a.sort(Comparator.comparingInt(e -> no(e.getValue()))); return a; }
+	/** the one it lives in now */
+	private static String at(String mine) {
+		String id = data.at.get(mine); if (id != null && data.rooms.get(id) instanceof Room r && mine(r).equals(mine)) return id;
+		var a = all(mine); int main = data.main.getOrDefault(mine, 0);
+		for (var e : a) if (no(e.getValue()) == main) return e.getKey();
+		return a.isEmpty() ? null : a.get(0).getKey();
+	}
+	/** is that the one it's living in? */
+	static boolean here(Live l) { return l.id != null && l.id.equals(at(mine(l.r))); }
+	private static final Map<String, Integer> STOOD = new HashMap<>();                               // (how long you've been stood in another of its rooms)
+	private static double off(ServerPlayer o, Room r) { return !o.level().dimension().identifier().toString().equals(r.dim) ? 1e9 : Math.sqrt(o.distanceToSqr(r.x + 0.5, r.y, r.z + 0.5)); }
+	// The owner: "add an intelligent solution to rooms that are too close together for the same follower". Two frames in what's all one room (they've a good part of a floor between them: Holidays.one) are one room: the lower number's. A wall between them, and they're
+	// two; the wall out again, and they're one. And next door to each other, it doesn't run to and fro after you: you've to be in the other a good while first, and it stays a while once it's come
+	/** the one of its rooms this is really a part of, or null: it's a room of its own */
+	private static Room part(String id, Room r) {
+		if (!(LIVE.get(id) instanceof Live l) || l.scan == null) return null;
+		for (var e : all(mine(r))) if (no(e.getValue()) < no(r) && e.getValue().dim.equals(r.dim) && LIVE.get(e.getKey()) instanceof Live x && x.scan != null && Holidays.one(x.scan, l.scan)) return e.getValue();
+		return null;
+	}
+	/** (find) a new frame: is there one of its rooms round it already? */
+	private static Room within(ServerLevel lv, ItemFrame f, Room r) {
+		Scan mine = null;
+		for (var e : all(mine(r))) {
+			Room o = e.getValue(); if (!o.dim.equals(r.dim) || new BlockPos(o.x, o.y, o.z).distSqr(new BlockPos(r.x, r.y, r.z)) > 48 * 48) continue;
+			Scan there = LIVE.get(e.getKey()) instanceof Live x && x.scan != null ? x.scan : lv.getEntity(UUID.fromString(e.getKey())) instanceof ItemFrame g ? scan(lv, g, o) : null;
+			if (there == null) continue;
+			if (mine == null) mine = scan(lv, f, r);
+			if (Holidays.one(there, mine) || there.cells.contains(f.blockPosition()) && there.closed) return o;
+		}
+		return null;
+	}
+	private static final Map<String, Integer> CAME = new HashMap<>();
+	/** (each second) where each one with a few of them ought to be: where you are; or in its main one, but for while you've called it to another */
+	private static void places(MinecraftServer s) {
+		Map<String, Integer> many = new HashMap<>(); for (Room r : data.rooms.values()) many.merge(mine(r), 1, Integer::sum);
+		for (var m : many.entrySet()) {
+			if (m.getValue() < 2) continue;
+			String mine = m.getKey(), cur = at(mine); Room c = data.rooms.get(cur); ServerPlayer o = owner(s, c);
+			if (o == null || out(s, c)) { STOOD.remove(mine); continue; }
+			if (part(cur, c) instanceof Room whole) { for (var e : all(mine)) if (e.getValue() == whole) move(s, mine, e.getKey()); STOOD.remove(mine); continue; }
+			int main = data.main.getOrDefault(mine, 0); var a = all(mine); a.removeIf(e -> part(e.getKey(), e.getValue()) != null);
+			if (main > 0 && a.stream().noneMatch(e -> no(e.getValue()) == main)) { data.main.remove(mine); dirty = true; continue; }      // (its frame's gone)
+			if (main > 0) {
+				if (no(c) != main && off(o, c) > 100) for (var e : a) if (no(e.getValue()) == main) move(s, mine, e.getKey());
+				continue;
+			}
+			String to = null; double best = 48;
+			if (off(o, c) > 48) { for (var e : a) { double d = off(o, e.getValue()); if (d < best) { best = d; to = e.getKey(); } } if (to != null) move(s, mine, to); STOOD.remove(mine); continue; }
+			// (both of them close by: it comes over once you've settled in the other. Not out of its bed, or in the middle of something with somebody)
+			Live now = LIVE.get(cur); BlockPos b = o.blockPosition();
+			if (now == null || now.host == null || now.scan == null || now.scan.cells.contains(b) || o.isSpectator()) { STOOD.remove(mine); continue; }
+			for (var e : a) if (!e.getKey().equals(cur) && LIVE.get(e.getKey()) instanceof Live x && x.scan != null && (x.scan.cells.contains(b) || x.scan.cells.contains(b.above()))) to = e.getKey();
+			if (to == null) { STOOD.remove(mine); continue; }
+			boolean next = data.rooms.get(to) instanceof Room q && new BlockPos(q.x, q.y, q.z).distSqr(new BlockPos(c.x, c.y, c.z)) < 20 * 20;
+			if (STOOD.merge(mine, 1, Integer::sum) < (next ? 15 : 6) || Life.now - CAME.getOrDefault(mine, -100000) < (next ? 1200 : 400)) continue;
+			Life.S st = Life.STATES.get(now.host);
+			if (st != null && (st.lying != 0 || !Duo.able(st) || now.visiting != null)) continue;
+			STOOD.remove(mine); move(s, mine, to);
+		}
+	}
+	/** it lives there now: over it walks, if that's near enough to walk to; else it's gone from the one and it's there in the other */
+	private static void move(MinecraftServer s, String mine, String id) {
+		String cur = at(mine); data.at.put(mine, id); dirty = true; CAME.put(mine, Life.now);
+		Live a = cur == null || cur.equals(id) ? null : LIVE.get(cur), b = LIVE.get(id);
+		if (a != null && a.host != null) {
+			Life.S st = Life.STATES.get(a.host);
+			boolean walk = b != null && b.host == null && b.scan != null && !b.scan.stands.isEmpty() && st != null && a.host.isAlive() && a.host.level() == level(s, b.r) && a.host.distanceToSqr(b.r.x, b.r.y, b.r.z) < 50 * 50 && !a.host.entityTags().contains(Trance.TAG) && !Handover.holds(a);
+			if (!walk) away(a);
+			else {
+				if (RoomLife.party(a) != null) RoomLife.finish(a);
+				RoomShoes.leave(a, a.host, true, false);   // [feet]
+				stop(a); if (st.lying != 0) Life.end(st);
+				b.host = a.host; b.anchor = a.anchor; a.host = null; a.anchor = null; a.visiting = null; a.homing = false; Trips.forget(a);
+				b.visiting = null; b.task = ""; b.at = null; b.astray = 0; b.outside = 0; b.homing = true; b.nextAct = Life.now + 60;
+			}
+		}
+		if (b != null && b.host == null) b.retry = Life.now + 10;
+	}
+	/** (you've called in on it today already, in another of its rooms) */
+	private static boolean called(Live l, long day) { for (var e : all(mine(l.r))) { Home h = data.homes.get(homeKey(e.getValue())); if (h != null && h != l.h && h.visitDay == day) return true; } return false; }
 	static ServerPlayer owner(MinecraftServer s, Room r) { return s.getPlayerList().getPlayer(UUID.fromString(r.owner)); }
 	static Crew.Info info(String key) { for (Crew.Info i : Crew.everyone()) if (i.key().equals(key)) return i; return null; }
 	private static ServerLevel level(MinecraftServer s, Room r) { for (ServerLevel l : s.getAllLevels()) if (l.dimension().identifier().toString().equals(r.dim)) return l; return null; }
@@ -211,6 +301,12 @@ public final class Rooms {
 		String k = named(t.replaceAll("('s|'|s')$", ""));
 		if (k == null && t.endsWith("s'")) k = named(t.substring(0, t.length() - 1));
 		return k != null ? k : t.endsWith("s") ? named(t.substring(0, t.length() - 1)) : null;
+	}
+
+	/** "Emma's Room 2" -> 2. "Emma's Room" and "Emma's Room 1" are the one room */
+	private static int number(ItemStack st) {
+		Component n = st.get(DataComponents.CUSTOM_NAME); Matcher m = n == null ? null : SIGN.matcher(n.getString());
+		return m == null || !m.matches() || m.group(2) == null ? 1 : Math.max(1, Integer.parseInt(m.group(2)));
 	}
 
 	private static String named(String t) {
@@ -236,6 +332,7 @@ public final class Rooms {
 		RoomDays.presence(s);
 		RoomDays.owed();
 		strays();
+		places(s);
 		for (var e : List.copyOf(data.rooms.entrySet())) {
 			Room rm = e.getValue();                                                               // (3.7h: is its owner right away from here?)
 			ServerPlayer o = owner(s, rm);
@@ -254,26 +351,34 @@ public final class Rooms {
 			String key = who(f.getItem()), id = f.getUUID().toString();
 			if (key == null || f.entityTags().contains("bm.ff") || p.isSpectator()) continue;
 			Room had = data.rooms.get(id);
-			if (had != null && had.key.equals(key)) continue;
+			int no1 = number(f.getItem());
+			if (had != null && had.key.equals(key) && no(had) == no1) continue;
 			ServerPlayer near = p;
 			for (ServerPlayer q : lv.players()) if (!q.isSpectator() && q.distanceToSqr(f) < near.distanceToSqr(f)) near = q;
 			if (near.distanceTo(f) > 8) continue;
 			String no = null, name = info(key).name();
 			if (key.equals("chaos") || s.getFunctions().get(Identifier.fromNamespaceAndPath("bm", "p68/spawn_" + body(key))).isEmpty()) no = name + " won't settle down in a room.";
 			else if (!Dex.met(near, key)) no = "You haven't met " + name + " yet.";
-			else for (var e : data.rooms.entrySet()) if (!e.getKey().equals(id) && e.getValue().key.equals(key) && e.getValue().owner.equals(near.getUUID().toString()))
-				no = name + " has a room already, at " + e.getValue().x + " " + e.getValue().y + " " + e.getValue().z + ".";
+			else for (var e : data.rooms.entrySet()) if (!e.getKey().equals(id) && e.getValue().key.equals(key) && no(e.getValue()) == no1 && e.getValue().owner.equals(near.getUUID().toString()))
+				no = (no1 == 1 ? name + " has a room already" : name + " has a Room " + no1 + " already") + ", at " + e.getValue().x + " " + e.getValue().y + " " + e.getValue().z + ". Another one's \"" + name + "'s Room " + (no(all(near.getUUID() + "|" + key).getLast().getValue()) + 1) + "\".";
 			if (no != null) {
 				if (Life.now - TOLD.getOrDefault(f.getUUID(), -100000) > 1200) { TOLD.put(f.getUUID(), Life.now); near.sendOverlayMessage(Component.literal(no).withColor(0xC8B090)); }
 				continue;
 			}
-			Room r = new Room();
+			if (had != null && had.key.equals(key)) {                                               // (the same room, with another number to it)
+				Home h = data.homes.remove(homeKey(had)); had.no = no1; if (h != null) data.homes.put(homeKey(had), h); dirty = true; continue;
+			}
+			Room r = new Room(); r.no = no1;
 			r.dim = lv.dimension().identifier().toString(); r.owner = near.getUUID().toString(); r.ownerName = near.getScoreboardName(); r.key = key;
 			BlockPos b = f.blockPosition(); r.x = b.getX(); r.y = b.getY(); r.z = b.getZ();
+			if (within(lv, f, r) instanceof Room o) {
+				if (Life.now - TOLD.getOrDefault(f.getUUID(), -100000) > 1200) { TOLD.put(f.getUUID(), Life.now); near.sendOverlayMessage(Component.literal("This is all one room with " + title(o) + ". Put a wall or a door between them, and it'll be " + title(r) + ".").withColor(0xC8B090)); }
+				continue;
+			}
 			Live old = LIVE.remove(id);
 			if (old != null) { if (!old.r.key.equals(key)) Holidays.leaving(lv, old); away(old); }
 			data.rooms.put(id, r); dirty = true; Welcome.moved(home(r));
-			near.sendOverlayMessage(Component.literal(name + "'s Room! ").withColor(info(key).color()).append(Component.literal("Right-click the frame to see how it's doing.").withColor(0xAAAAAA)));
+			near.sendOverlayMessage(Component.literal(title(r) + "! ").withColor(info(key).color()).append(Component.literal("Right-click the frame to see how it's doing.").withColor(0xAAAAAA)));
 		}
 	}
 
@@ -305,6 +410,7 @@ public final class Rooms {
 		// (carried off - a boat, a portal, a push: put away, and home again in a moment)
 		if (l.host != null && (l.host.level() != lv || l.host.distanceToSqr(Vec3.atCenterOf(b)) > 56 * 56)) { away(l); l.retry = Life.now + 40; return; }
 		if (out(s, r)) { if (l.host != null) away(l); l.retry = Life.now + 60; return; }
+		if (!here(l)) { if (l.host != null) away(l); l.retry = Life.now + 10; return; }                // (it's in another of its rooms)
 		if (l.host == null || !l.host.isAlive()) {
 			if (l.host != null) { away(l); l.retry = Life.now + 200; }
 			if (Life.now < l.retry) return;
@@ -340,6 +446,7 @@ public final class Rooms {
 		hushUntil = Life.now + 5;
 		Life.at(a, "function bm:p21/pid");
 		Life.at(a, "scoreboard players operation #ff bm.pid = @s bm.pid");
+		Life.at(a, "scoreboard players operation #me bm.pid = @s bm.pid");                        // (3.8g: whose it is, to whatever dresses it: the Gem of Creativity's art skin is worn by "#me", and that was whoever had been dressed last)
 		// (the owner: "non-active followers with assigned rooms should still be out on dread nights": they won't be CALLED on one, but they're home already)
 		boolean dread = dread(s, lv);
 		size(s, l, a);
@@ -407,7 +514,7 @@ public final class Rooms {
 		for (Live l : LIVE.values()) {
 			if (l.host != null || l.scan == null || l.scan.stands.isEmpty() || !l.r.key.equals(key) || !l.r.owner.equals(owner.toString()) || !l.r.dim.equals(lv.dimension().identifier().toString())) continue;
 			BlockPos b = BlockPos.containing(at.x, at.y + 0.1, at.z);
-			if (l.scan.cells.contains(b) || l.scan.cells.contains(b.above()) || at.distanceTo(new Vec3(l.r.x + 0.5, l.r.y, l.r.z + 0.5)) < 10) return l;
+			if (l.scan.cells.contains(b) || l.scan.cells.contains(b.above()) || at.distanceTo(new Vec3(l.r.x + 0.5, l.r.y, l.r.z + 0.5)) < 10) { if (!here(l)) { data.at.put(mine(l.r), l.id); dirty = true; } return l; }
 		}
 		return null;
 	}
@@ -777,11 +884,12 @@ public final class Rooms {
 			l.h.best = score; l.h.moved = true; l.h.kinds.addAll(l.scan.loved.keySet()); dirty = true;
 			bond(l, st, p, n);
 			Life.particles(f, "minecraft:heart", 4);
-			if (tier(score) > tier(was)) p.sendOverlayMessage(Component.literal(name + "'s Room: ").withColor(info(key).color()).append(Component.literal(TIER[tier(score)] + "  " + score + "/100").withColor(0xFFE08A)));
+			if (tier(score) > tier(was)) p.sendOverlayMessage(Component.literal(title(l.r) + ": ").withColor(info(key).color()).append(Component.literal(TIER[tier(score)] + "  " + score + "/100").withColor(0xFFE08A)));
 			l.nextHint = Math.max(l.nextHint, Life.now + 400);
 			return;
 		}
 		long day = Hearts.day(p);
+		if (l.h.visitDay != day && called(l, day)) { l.h.visitDay = day; dirty = true; }
 		if (l.h.visitDay != day) {
 			if (lines && !Words.say(p, f, Dangers.word(key, "r.home"), Chatter.Kind.ANSWER, "happy", "wave")) return;
 			l.h.visitDay = day; dirty = true;
@@ -1665,7 +1773,8 @@ public final class Rooms {
 		int t = tier(s.score);
 		b.add(Component.literal(TIER[t]).withColor(0xFFE08A).append(Component.literal("   " + s.score + " / 100").withColor(0xFFFFFF)));
 		b.add(Component.literal("■".repeat(s.score / 5)).withColor(i.color()).append(Component.literal("■".repeat(20 - s.score / 5)).withColor(0x404040)));
-		b.add(Component.literal(l.host != null ? l.visiting != null ? i.name() + " is out calling on a neighbor." : i.name() + " is at home." : out(lv.getServer(), r) ? i.name() + " is out with " + r.ownerName + "." : i.name() + " will be along in a moment.").withColor(0xAAAAAA));
+		b.add(Component.literal(l.host != null ? l.visiting != null ? i.name() + " is out calling on a neighbor." : i.name() + " is at home." : out(lv.getServer(), r) ? i.name() + " is out with " + r.ownerName + "." : l.id != null && !here(l) && data.rooms.get(at(mine(r))) instanceof Room x ? i.name() + " is in " + (no(x) > 1 ? "Room " + no(x) : "the first room") + " just now, at " + x.x + " " + x.y + " " + x.z + "." : i.name() + " will be along in a moment.").withColor(0xAAAAAA));
+		if (part(id, r) instanceof Room whole) b.add(Component.literal("This is all one room with " + title(whole) + " now. A wall or a door between them makes it two again.").withColor(0xE0C080));
 		b.add(tick(s.closed, "Walls, a roof and a door").append("   ").append(tick(s.light, "Light")).append("   ").append(tick(s.bed, "A bed")));
 		b.add(tick(!s.boxes.isEmpty(), "Somewhere to keep things").append("   ").append(tick(s.seats > 0, "A cushion")).append("   ").append(tick(s.gifts > 0, "A present on show")));
 		var row = Component.literal("");
@@ -1693,7 +1802,7 @@ public final class Rooms {
 		if (Town.page(l) != null) b.add(Component.literal(Town.page(l)).withColor(0xE8C8F0));
 		for (String x : Pets.page(l)) b.add(Component.literal(x).withColor(0x9AD0FF));
 		if (!l.h.taken.isEmpty()) b.add(Component.literal("Something of theirs is missing.").withColor(0xC08080));
-		var common = new CommonDialogData(Component.literal(i.name() + "'s Room").withColor(i.color()), Optional.empty(), true, false, DialogAction.CLOSE,
+		var common = new CommonDialogData(Component.literal(title(r)).withColor(i.color()), Optional.empty(), true, false, DialogAction.CLOSE,
 			b.stream().<DialogBody>map(c -> new PlainMessage(c, 320)).toList(), List.of());
 		// (3.7k, the owner: "The menu that pulls up when you right click a room frame should allow you to call them back or change their look")
 		if (!r.owner.equals(p.getUUID().toString())) { p.openDialog(Holder.direct(new NoticeDialog(common, new ActionButton(new CommonButtonData(Component.literal("Close"), 150), Optional.empty())))); return; }
@@ -1702,7 +1811,8 @@ public final class Rooms {
 		List<ActionButton> a = new ArrayList<>();
 		boolean home = l.host != null && l.host.isAlive();
 		if (home) a.add(Hearts.btn(Component.literal("Come with me").withColor(0x7AFF7A), i.name() + " comes along with you, from right here.", CODE, 200));
-		else a.add(Hearts.btn(Component.literal("Call them back").withColor(0x7AFF7A), i.name() + " heads home to this room.", CODE + 1, 200));
+		else a.add(Hearts.btn(Component.literal(all(mine(r)).size() > 1 ? "Call them here" : "Call them back").withColor(0x7AFF7A), i.name() + " heads home to this room.", CODE + 1, 200));
+		if (all(mine(r)).size() > 1) { boolean main = data.main.getOrDefault(mine(r), 0) == no(r); a.add(Hearts.btn(Component.literal(main ? "✔ Main room" : "Make this the main room").withColor(main ? 0xFFE08A : 0xD8D0B0), main ? i.name() + " lives here, and goes to another room only when you call from its frame; and comes back here once you've gone. Press to have " + i.name() + " go by where you are, instead." : "With no main room, " + i.name() + " is in whichever one you're nearest to. Press to have this be home: the others are for when you call.", CODE + 26, 200)); }
 		if (home && l.visiting == null) a.add(Hearts.btn(Component.literal("Stay a while").withColor(0x9AD0FF), "A story, a snack, or just sitting together.", CODE + 4, 200));
 		if (home) a.add(Hearts.btn(Component.literal("Bring them to the frame").withColor(0xFFE08A), "Stuck somewhere, or out visiting? " + i.name() + " is put right here.", CODE + 2, 200));
 		if (l.h != null) a.add(Hearts.btn(Component.literal(sign ? "Take down \"Do Not Disturb\"" : "Do Not Disturb").withColor(sign ? 0xFFE3B0 : 0xD0A8A8), sign ? "Visitors are welcome again." : "No other follower calls here, and " + i.name() + " doesn't go calling. You can come in whenever you like.", CODE + 8, 200));
@@ -1727,7 +1837,7 @@ public final class Rooms {
 
 	/** a button of the page: true if it was one */
 	public static boolean action(ServerPlayer p, int c) {
-		if (c < CODE || c > CODE + 25) return false;
+		if (c < CODE || c > CODE + 26) return false;
 		String id = PAGE.get(p.getUUID());
 		Room r = id == null ? null : data.rooms.get(id);
 		if (r == null || !r.owner.equals(p.getUUID().toString()) || !(p.level() instanceof ServerLevel lv)) return true;
@@ -1737,7 +1847,9 @@ public final class Rooms {
 		var src = s.createCommandSourceStack().withSuppressedOutput();
 		switch (c - CODE) {
 			case 0 -> { if (l != null && l.visiting != null) bring(l); s.getCommands().performPrefixedCommand(src, "execute as " + p.getStringUUID() + " at @s run function bm:" + i.call()); }
+			case 26 -> { if (data.main.getOrDefault(mine(r), 0) == no(r)) data.main.remove(mine(r)); else { data.main.put(mine(r), no(r)); if (!out(s, r)) move(s, mine(r), id); } dirty = true; page(p, id, r); }
 			case 1 -> {
+				if (!out(s, r) && !id.equals(at(mine(r)))) move(s, mine(r), id); else if (out(s, r)) { data.at.put(mine(r), id); dirty = true; }
 				if (out(s, r)) for (String q : new String[] { "scoreboard players operation #me bm.pid = @s bm.pid", "function bm:" + i.home() }) s.getCommands().performPrefixedCommand(src, "execute as " + p.getStringUUID() + " at @s run " + q);
 				else p.sendOverlayMessage(Component.literal(i.name() + " is on the way.").withColor(i.color()));
 				if (l != null) l.retry = Math.min(l.retry, Life.now + 30);
@@ -1767,14 +1879,14 @@ public final class Rooms {
 	/** what you've dressed it in since it came out: changed for the same one in that (Handover), where it stands */
 	private static Set<String> looksOf(Live l) {
 		Set<String> o = new java.util.HashSet<>(); ServerPlayer p = Life.server.getPlayerList().getPlayer(UUID.fromString(l.r.owner));
-		if (p != null) for (String t : p.entityTags()) if (t.startsWith("bm.pxo_") || t.equals("bm.emkw_o") && l.r.key.equals("emma")) o.add(t);
+		if (p != null) for (String t : p.entityTags()) if (t.startsWith("bm.pxo_") || t.equals("bm.emkw_o") && l.r.key.equals("emma") || t.equals("bm.cgplain") && l.r.key.equals("gem")) o.add(t);      // (cgplain: the Gem of Creativity's art skin, turned off)
 		return o;
 	}
 	private static void looks(MinecraftServer s, Live l) {
 		if (l.anchor == null || l.host == null || l.scan == null || Handover.holds(l)) return;
 		if (Life.server.getPlayerList().getPlayer(UUID.fromString(l.r.owner)) != null) {
 			Set<String> its = new java.util.HashSet<>(); for (String t : l.anchor.entityTags()) if (t.startsWith("bm.pxo_") || t.equals("bm.emkw_o")) its.add(t);
-			Set<String> yours = looksOf(l); if (yours.contains("bm.emkw_o") != its.contains("bm.emkw_o") || yours.contains("bm.pxo_" + l.r.key) != its.contains("bm.pxo_" + l.r.key)) { Handover.again(l); return; }
+			Set<String> yours = looksOf(l); if (yours.contains("bm.emkw_o") != its.contains("bm.emkw_o") || yours.contains("bm.cgplain") != l.anchor.entityTags().contains("bm.cgplain") || yours.contains("bm.pxo_" + l.r.key) != its.contains("bm.pxo_" + l.r.key)) { Handover.again(l); return; }
 		}
 		var sb = s.getScoreboard();
 		for (String o : Wardrobe.scores(l.r.key)) {
