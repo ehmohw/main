@@ -43,7 +43,7 @@ final class Brew {
 
 	/** (RoomLife.choose; or /bmcompanion athome coffee, potion) over to the stand, if there's one and it's a mind to */
 	static boolean go(ServerLevel lv, Rooms.Live l, Life.S st, String only) {
-		if (l.scan == null || st.lying != 0 || jittery(l) && only == null) return false;
+		if (RoomLife.petLike(l.r.key) || l.scan == null || st.lying != 0 || jittery(l) && only == null) return false;
 		BlockPos b = stand(lv, l);
 		if (b == null || !Town.free(l, b)) return false;
 		String k = l.r.key; Cups c = of(l); long t = lv.getServer().overworld().getDefaultClockTime() % 24000L;
@@ -119,7 +119,7 @@ final class Brew {
 		if (a != null) { a.removeModifier(FAST); a.addTransientModifier(new AttributeModifier(FAST, 0.45, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)); }
 	}
 	/** (/bmcompanion athome jitters) */
-	static boolean over(Rooms.Live l, Life.S st) { if (!Dangers.has(l.r.key, "cf.jitter")) return false; jitters(l, st, null, false); of(l).till = Life.now + 500; return true; }
+	static boolean over(Rooms.Live l, Life.S st) { if (RoomLife.petLike(l.r.key) || !Dangers.has(l.r.key, "cf.jitter")) return false; jitters(l, st, null, false); of(l).till = Life.now + 500; return true; }
 	/** (Life, each second) shaking, and then not */
 	static void tick(MinecraftServer s) {
 		for (Rooms.Live l : List.copyOf(Rooms.LIVE.values())) {

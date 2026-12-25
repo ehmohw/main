@@ -98,12 +98,13 @@ final class Town {
 	/** (Week) who's asked before the others; below nothing, not at all */
 	static java.util.function.ToIntFunction<Rooms.Live> first;
 	private static boolean ask(ServerLevel lv, Rooms.Live host, String kind, int most, Rooms.Live only, Project pr) {
+		if (RoomLife.humanParty(kind) && RoomLife.petLike(host.r.key)) return false;
 		if (Quiet.on(host)) return false;
 		for (Asked x : ASKED) if (x.host == host || only != null && x.who.contains(only)) return false;
 		UUID p = UUID.fromString(host.r.owner);
 		Asked a = new Asked(); a.host = host; a.kind = kind; a.star = host; a.pr = pr;
 		List<Rooms.Live> can = new ArrayList<>();
-		for (Rooms.Live o : Rooms.LIVE.values()) if (o != host && (only == null || o == only) && could(o) && o.r.owner.equals(host.r.owner) && !o.r.key.equals(host.r.key) && near(o, host) && !RoomDays.sick(o, lv) && !Ties.out(p, o.r.key, host.r.key) && ASKED.stream().noneMatch(x -> x.who.contains(o) || x.host == o)) can.add(o);
+		for (Rooms.Live o : Rooms.LIVE.values()) if (o != host && (only == null || o == only) && could(o) && !(RoomLife.humanParty(kind) && RoomLife.petLike(o.r.key)) && o.r.owner.equals(host.r.owner) && !o.r.key.equals(host.r.key) && near(o, host) && !RoomDays.sick(o, lv) && !Ties.out(p, o.r.key, host.r.key) && ASKED.stream().noneMatch(x -> x.who.contains(o) || x.host == o)) can.add(o);
 		var f = first; if (f != null) can.removeIf(o -> f.applyAsInt(o) < 0);
 		can.sort(Comparator.comparingInt(o -> -Ties.fond(p, o.r.key, host.r.key) - (f == null ? 0 : f.applyAsInt(o))));
 		for (Rooms.Live o : can) if (a.who.size() < most && a.who.stream().noneMatch(w -> Ties.out(p, w.r.key, o.r.key))) a.who.add(o);
@@ -336,7 +337,7 @@ final class Town {
 	private static boolean say(ServerPlayer p, Life.S st, String s, String face) { st.lookId = p.getId(); st.lookUntil = Life.now + 80; return s != null && Words.say(p, st.f, s, Chatter.Kind.IDLE, face, ""); }
 
 	// ------------------------------------------------------------------------------------------------ /bmcompanion town
-	static final List<String> THINGS = List.of("status", "week", "spa", "teaparty", "sleepover", "bookclub", "danceparty", "manners", "visit", "relax", "arms", "tread", "sockrun", "soar", "dirty", "socks", "tidysocks", "xmas", "halloween", "easter", "thanks", "bday", "newyear", "offseason", "today", "gifts", "present", "trick", "costume", "countdown", "window", "monster", "stars", "sweep", "mess", "warm", "band", "usual", "missed", "recall", "pillow", "ghost", "pets", "kin", "kindred", "nails", "bold", "zoom", "bounce", "feetup", "tummy", "hair", "blush", "lotion", "cream", "trim", "grow", "teeth", "clean", "loo", "paint", "darts", "spar", "lift", "grill", "size", "trash", "quiet", "wash", "fallout", "makeup", "cheer", "news", "hear", "cook", "project", "birthday", "eve", "gamenight", "tired", "buzz", "ask");
+	static final List<String> THINGS = List.of("status", "week", "spa", "teaparty", "sleepover", "bookclub", "danceparty", "manners", "visit", "relax", "arms", "tread", "sockrun", "soar", "dirty", "socks", "tidysocks", "xmas", "halloween", "easter", "thanks", "bday", "newyear", "offseason", "today", "gifts", "present", "trick", "costume", "countdown", "window", "monster", "stars", "sweep", "dust", "cleanwin", "mess", "warm", "band", "usual", "missed", "recall", "pillow", "ghost", "pets", "kin", "kindred", "nails", "bold", "zoom", "bounce", "feetup", "tummy", "hair", "blush", "lotion", "cream", "trim", "grow", "teeth", "clean", "loo", "paint", "darts", "spar", "lift", "grill", "size", "trash", "quiet", "wash", "fallout", "makeup", "cheer", "news", "hear", "cook", "project", "birthday", "eve", "gamenight", "tired", "buzz", "ask");
 	static String now(ServerPlayer p, String what) {
 		UUID id = p.getUUID(); House h = of(id); ServerLevel lv = (ServerLevel) p.level(); long day = Ties.today();
 		List<Life.S> all = Ties.about(p, 16); all.removeIf(s -> !Hearts.known(s.r.key));
@@ -367,7 +368,9 @@ final class Town {
 			case "week", "spa", "teaparty", "sleepover", "bookclub", "danceparty" -> Week.now(p, lv, home, switch (what) { case "week" -> ""; case "teaparty" -> "tea"; case "bookclub" -> "books"; case "danceparty" -> "dance"; default -> what; });
 			case "visit" -> { boolean y = false; for (Rooms.Live l : home) if (!y && idle(l) && Life.STATES.get(l.host) instanceof Life.S x) for (Rooms.Live o : home) if (!y && o != l && idle(o) && !o.r.key.equals(l.r.key) && o.scan.stands.get(0).distSqr(l.scan.stands.get(0)) > 64) { asking = true; try { y = Rooms.callOn(lv, l, x, null, o); } finally { asking = false; } } yield y; }
 			case "manners" -> { boolean y = false; for (Rooms.Live l : home) if (!y && l.visiting != null && l.arrived && Rooms.LIVE.get(l.visiting) instanceof Rooms.Live o && o.host != null && Life.STATES.get(l.host) instanceof Life.S x && Life.STATES.get(o.host) instanceof Life.S z) { Manners.go(lv, l, o, x, z, p, true); y = true; } yield y; }
-			case "sweep" -> { boolean y = false; for (Rooms.Live l : home) if (Life.STATES.get(l.host) instanceof Life.S x && Duo.able(x)) { Habits.forget(id, l.r.key, "ty."); y |= Tidy.go(lv, l, x, true); } yield y; }
+			case "sweep" -> { boolean y = false; for (Rooms.Live l : home) if (Life.STATES.get(l.host) instanceof Life.S x && Duo.able(x)) { Habits.forget(id, l.r.key, "ty."); y |= Tidy.go(lv, l, x, "sweep"); } yield y; }
+			case "dust" -> { boolean y = false; for (Rooms.Live l : home) if (Life.STATES.get(l.host) instanceof Life.S x && Duo.able(x)) { Habits.forget(id, l.r.key, "ty."); y |= Tidy.go(lv, l, x, "dust"); } yield y; }
+			case "cleanwin" -> { boolean y = false; for (Rooms.Live l : home) if (Life.STATES.get(l.host) instanceof Life.S x && Duo.able(x)) { Habits.forget(id, l.r.key, "ty."); y |= Tidy.go(lv, l, x, "window"); } yield y; }
 			case "mess" -> { boolean y = false; for (Rooms.Live l : home) if (Life.STATES.get(l.host) instanceof Life.S x && !Tidy.neat(l.r.key)) { Duo.later(1, () -> { if (l.host == x.f) Tidy.drop(lv, l, x, List.of("snack", "read", "tea", "hobby").get(Rooms.rnd(4)), true); }); y = true; }   /* (a thing can't be summoned from inside a command: it's only there once that's over) */ yield y; }
 			case "warm" -> { for (Rooms.Live l : home) { l.h.warmDay = day; l.h.warmBy.clear(); l.h.moved = true; } Collections.shuffle(home); yield Welcome.warm(lv, home, true); }
 			case "usual" -> { boolean y = false; for (Rooms.Live l : home) if (Life.STATES.get(l.host) instanceof Life.S x && Duo.able(x)) { java.util.Arrays.fill(l.h.hours, 0); l.h.hours[(int) (lv.getServer().overworld().getDefaultClockTime() % 24000L / 3000)] = 9; y |= Welcome.expect(lv, l, x); } yield y; }

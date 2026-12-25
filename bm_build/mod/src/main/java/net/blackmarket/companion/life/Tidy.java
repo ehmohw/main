@@ -75,30 +75,101 @@ final class Tidy {
 			x.p.landed = true; Seat.turn(x.p.e, new Quaternionf().rotateX((float) Math.PI / 2), 0.26f, 0); BITS.add(x);
 		}
 	}
-	/** (RoomLife.choose) over to the mess, or, with none, a sweep for the good of it */
-	static boolean go(ServerLevel lv, Rooms.Live l, Life.S st, boolean asked) {
-		if (!neat(l.r.key) || l.scan.stands.isEmpty()) return false;
+	/** (RoomLife.choose) over to the mess, or, with none, a sweep, dusting, or window-cleaning chore */
+	static boolean go(ServerLevel lv, Rooms.Live l, Life.S st, boolean asked) { return go(lv, l, st, asked ? "any" : null); }
+	static boolean go(ServerLevel lv, Rooms.Live l, Life.S st, String want) {
+		boolean asked = want != null;
+		if (RoomLife.petLike(l.r.key) || (!asked && !neat(l.r.key)) || l.scan.stands.isEmpty()) return false;
 		List<Bit> m = in(l);
-		if (!asked && (m.isEmpty() ? !Habits.may(l, "ac:tidy") || !Life.chance(0.06) : !Life.chance(0.5))) return false;
-		Vec3 to = Rooms.spot(l);
-		if (!m.isEmpty()) {
+		if (!asked && (m.isEmpty() ? !Habits.may(l, "ac:tidy") || !Life.chance(0.10) : !Life.chance(0.5))) return false;
+		if (!m.isEmpty() && (!asked || want.equals("any") || want.equals("sweep"))) {
 			Bit b = m.get(0); BlockPos best = null; double bd = 1e9;
 			for (BlockPos s : l.scan.stands) { double d = Math.abs(Vec3.atBottomCenterOf(s).distanceTo(b.at) - 0.9); if (d < bd) { bd = d; best = s; } }
-			to = Vec3.atBottomCenterOf(best); l.at = null;
-			AIM.put(l, b.at);
-		} else AIM.remove(l);
-		return RoomLife.tidy(l, st, to);
+			l.at = null; AIM.put(l, b.at); MODE.put(l, "sweep");
+			return RoomLife.tidy(l, st, Vec3.atBottomCenterOf(best));
+		}
+		List<String> chores = new ArrayList<>();
+		if (!asked || want.equals("any") || want.equals("sweep")) chores.add("sweep");
+		Spot dustSpot = (!asked || want.equals("any") || want.equals("dust")) ? dustable(lv, l) : null;
+		if (dustSpot != null) chores.add("dust");
+		Spot winSpot = (!asked || want.equals("any") || want.equals("window")) ? cleanableWindow(lv, l) : null;
+		if (winSpot != null) chores.add("window");
+		if (chores.isEmpty()) return false;
+		String pick = chores.get(Rooms.rnd(chores.size()));
+		MODE.put(l, pick);
+		if (pick.equals("dust") && dustSpot != null) { l.at = dustSpot.block; AIM.put(l, Vec3.atCenterOf(dustSpot.block)); return RoomLife.tidy(l, st, dustSpot.stand); }
+		if (pick.equals("window") && winSpot != null) { l.at = winSpot.block; AIM.put(l, Vec3.atCenterOf(winSpot.block)); return RoomLife.tidy(l, st, winSpot.stand); }
+		l.at = null; AIM.remove(l);
+		return RoomLife.tidy(l, st, Rooms.spot(l));
 	}
+	private record Spot(BlockPos block, Vec3 stand) {}
 	private static final java.util.Map<Rooms.Live, Vec3> AIM = new java.util.WeakHashMap<>();
+	private static final java.util.Map<Rooms.Live, String> MODE = new java.util.WeakHashMap<>();
+
+	private static Spot dustable(ServerLevel lv, Rooms.Live l) {
+		List<Spot> spots = new ArrayList<>();
+		for (BlockPos c : l.scan.stands) for (net.minecraft.core.Direction d : net.minecraft.core.Direction.Plane.HORIZONTAL) for (int dy = 0; dy <= 1; dy++) {
+			BlockPos b = c.relative(d).above(dy);
+			var s = lv.getBlockState(b);
+			String id = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(s.getBlock()).getPath();
+			boolean ok = id.contains("shelf") || id.contains("chest") || id.equals("barrel") || id.equals("crafting_table") || id.equals("lectern") || id.equals("jukebox") || id.equals("loom") || id.equals("enchanting_table") || id.startsWith("potted_") || id.equals("flower_pot") || id.equals("cartography_table");
+			if (ok) spots.add(new Spot(b.immutable(), Vec3.atBottomCenterOf(c)));
+		}
+		return spots.isEmpty() ? null : spots.get(Rooms.rnd(spots.size()));
+	}
+	private static Spot cleanableWindow(ServerLevel lv, Rooms.Live l) {
+		List<Outlook.Pane> panes = Outlook.panes(lv, l);
+		if (!panes.isEmpty()) { Outlook.Pane p = panes.get(Rooms.rnd(panes.size())); return new Spot(p.glass(), p.stand()); }
+		List<Spot> spots = new ArrayList<>();
+		for (BlockPos c : l.scan.stands) for (net.minecraft.core.Direction d : net.minecraft.core.Direction.Plane.HORIZONTAL) for (int dy = 0; dy <= 1; dy++) {
+			BlockPos b = c.relative(d).above(dy);
+			String id = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(lv.getBlockState(b).getBlock()).getPath();
+			if (id.endsWith("glass") || id.endsWith("glass_pane")) spots.add(new Spot(b.immutable(), Vec3.atBottomCenterOf(c)));
+		}
+		return spots.isEmpty() ? null : spots.get(Rooms.rnd(spots.size()));
+	}
 
 	/** (RoomLife.begin "tidy") */
 	static int begin(Rooms.Live l, Life.S st, ServerPlayer near, boolean close) {
+		String mode = MODE.getOrDefault(l, "sweep");
 		Vec3 aim = AIM.get(l); float yaw = aim != null && aim.distanceTo(l.host.position()) > 0.2 ? Care.toward(l.host.position(), aim) : Care.facing(st);
+		if (mode.equals("dust")) {
+			if (!Care.holds(st, "wipe", "minecraft:feather", yaw, 184)) { Life.hold(st, yaw, 180); Life.gesture(l.host, "scribble", 60, -1); }
+			if (close && Habits.may(l, "ty.do") && RoomLife.say(l, near, true, "ty.do", 0.65)) Habits.did(l, "ty.do");
+			return 180;
+		}
+		if (mode.equals("window")) {
+			if (!Care.holds(st, "wipe", "minecraft:white_wool", yaw, 184)) { Life.hold(st, yaw, 180); Life.gesture(l.host, "scribble", 60, -1); }
+			if (close && Habits.may(l, "ty.do") && RoomLife.say(l, near, true, "ty.do", 0.65)) Habits.did(l, "ty.do");
+			return 180;
+		}
 		if (!Care.holds(st, "sweep", "bm:home_broom", yaw, 204)) { Life.hold(st, yaw, 200); Life.gesture(l.host, "scribble", 60, -1); }
 		if (close && Habits.may(l, "ty.do") && RoomLife.say(l, near, true, "ty.do", 0.8)) Habits.did(l, "ty.do");
 		return 200;
 	}
 	static void during(Rooms.Live l, Life.S st, int k) {
+		String mode = MODE.getOrDefault(l, "sweep");
+		Vec3 aim = AIM.get(l);
+		if (mode.equals("dust")) {
+			if (k % 2 == 1) {
+				Life.at(l.host, "playsound minecraft:item.brush.brushing.generic neutral @a[distance=..10] ~ ~ ~ 0.28 1.45");
+				if (aim != null) Life.at(l.host, String.format(java.util.Locale.ROOT, "particle minecraft:dust{color:[0.84,0.80,0.74],scale:0.6} %.2f %.2f %.2f 0.25 0.18 0.25 0 5", aim.x, aim.y + 0.1, aim.z));
+				else Life.at(l.host, "execute rotated as @s positioned ^ ^1.0 ^0.65 run particle minecraft:dust{color:[0.84,0.80,0.74],scale:0.6} ~ ~ ~ 0.22 0.16 0.22 0 5");
+			}
+			if (!Care.on(st) && k % 3 == 0) Life.gesture(l.host, "scribble", 60, -1);
+			return;
+		}
+		if (mode.equals("window")) {
+			if (k % 2 == 1) {
+				Life.at(l.host, "playsound minecraft:entity.generic.splash neutral @a[distance=..10] ~ ~ ~ 0.12 1.85");
+				if (aim != null) {
+					Life.at(l.host, String.format(java.util.Locale.ROOT, "particle minecraft:bubble_pop %.2f %.2f %.2f 0.22 0.22 0.22 0.01 3", aim.x, aim.y, aim.z));
+					if (k >= 5) Life.at(l.host, String.format(java.util.Locale.ROOT, "particle minecraft:wax_off %.2f %.2f %.2f 0.22 0.22 0.22 0 3", aim.x, aim.y, aim.z));
+				}
+			}
+			if (!Care.on(st) && k % 3 == 0) Life.gesture(l.host, "scribble", 60, -1);
+			return;
+		}
 		if (k % 2 == 1) {
 			Life.at(l.host, "playsound minecraft:item.brush.brushing.sand neutral @a[distance=..10] ~ ~ ~ 0.3 1.3");
 			Life.at(l.host, "execute rotated as @s positioned ^ ^0.08 ^0.75 run particle minecraft:dust{color:[0.72,0.68,0.6],scale:0.7} ~ ~ ~ 0.25 0.03 0.25 0 5");
@@ -114,7 +185,13 @@ final class Tidy {
 
 	/** (RoomLife.end) that's that; and now a word with whoever it was */
 	static void done(ServerLevel lv, Rooms.Live l, Life.S st) {
+		String mode = MODE.remove(l);
+		Vec3 aim = AIM.remove(l);
 		Life.particles(l.host, "minecraft:happy_villager", 3);
+		if ("window".equals(mode) && aim != null) {
+			Life.at(l.host, String.format(java.util.Locale.ROOT, "particle minecraft:wax_off %.2f %.2f %.2f 0.25 0.25 0.25 0 6", aim.x, aim.y, aim.z));
+			Life.at(l.host, "playsound minecraft:block.amethyst_block.chime neutral @a[distance=..10] ~ ~ ~ 0.25 1.8");
+		}
 		String by = BY.remove(l);
 		if (DEBUG) net.blackmarket.companion.BMCompanion.LOG.info("TIDY {} done, whose: {}, left: {}", l.r.key, by, in(l).size());
 		if (by == null || by.equals(l.r.key)) { if (!in(l).isEmpty()) l.nextAct = Life.now + 30; return; }

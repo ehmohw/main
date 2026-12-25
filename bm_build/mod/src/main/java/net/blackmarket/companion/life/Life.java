@@ -112,6 +112,7 @@ public final class Life {
 
 	public static void init() {
 		Eyewear.clicks();
+		Accessories.clicks();
 		Barefoot.clicks();   // [feet]
 		Pearlman.init();
 		Dangers.init();

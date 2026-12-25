@@ -594,7 +594,7 @@ public final class SitPose {
 		if (w[1].equals("sweep")) return sweep(r, el, clock);
 		if (w[1].equals("glass")) return glass(r, el, clock);
 		if (w[1].equals("jam")) return jam(r, el, clock);
-		if (w[1].equals("paint")) return paint(r, el, clock);
+		if (w[1].equals("paint") || w[1].equals("wipe")) return paint(r, el, clock);
 		if (w[1].equals("darts")) return darts(r, el, clock);
 		if (w[1].equals("spar")) return spar(r, el, clock);
 		if (w[1].equals("cook") || w[1].equals("grill")) return cook(r, el, clock, w[1].equals("grill"));

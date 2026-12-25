@@ -41,20 +41,31 @@ final class Nights {
 			for (Rooms.Live l : p.who) if (l.visiting == null) { Tidy.feathers(lv, l, p.mid == null ? l.host.position() : p.mid); break; }
 			return true;
 		}
-		Rooms.Live who = p.who.get(p.step % p.who.size()), on = p.who.get((p.step + 1 + Rooms.rnd(p.who.size() - 1)) % p.who.size());
+		List<Rooms.Live> throwers = p.who.stream().filter(l -> !RoomLife.petLike(l.r.key)).toList();
+		Rooms.Live who = !throwers.isEmpty() ? throwers.get(p.step % throwers.size()) : p.who.get(p.step % p.who.size());
+		List<Rooms.Live> targets = throwers.size() >= 2 ? throwers.stream().filter(l -> l != who).toList() : p.who.stream().filter(l -> l != who).toList();
+		Rooms.Live on = targets.isEmpty() ? who : targets.get(Rooms.rnd(targets.size()));
 		boolean first = p.step++ == 0; p.next = Life.now + 40 + Rooms.rnd(20);
 		for (Rooms.Live l : p.who) {
 			if (!(Life.STATES.get(l.host) instanceof Life.S st)) continue;
 			st.moveTo = null; l.host.getNavigation().stop();
-			if (!Care.on(st)) { float yaw = Care.toward(l.host.position(), (l == who ? on : who).host.position()); if (!Care.holds(st, "swing", "bm:home_pillow", yaw, Math.max(60, p.until - Life.now - 190))) { Life.hold(st, yaw, 60); if (l.prop == null || l.prop.done) RoomLife.hold(l, "bm:home_pillow", 200, "", false); } }
+			float yaw = Care.toward(l.host.position(), (l == who ? on : who).host.position());
+			if (RoomLife.petLike(l.r.key)) {
+				Life.hold(st, yaw, 60);
+				if (!first && !Life.busy(st)) Life.gesture(l.host, new String[] { "playbow", "hop", "pounce", "wiggle" }[Rooms.rnd(4)], 22, (l == who ? on : who).host.getId());
+				continue;
+			}
+			if (!Care.on(st)) { if (!Care.holds(st, "swing", "bm:home_pillow", yaw, Math.max(60, p.until - Life.now - 190))) { Life.hold(st, yaw, 60); if (l.prop == null || l.prop.done) RoomLife.hold(l, "bm:home_pillow", 200, "", false); } }
 		}
 		if (first) { for (Rooms.Live l : p.who) Life.face(l.host, Life.STATES.get(l.host).r, "happy", 400); if (near != null) RoomDays.owe(near, who.host, who.r.key, "pf.go", "happy"); return true; }
+		boolean canThrow = !RoomLife.petLike(who.r.key) && !RoomLife.petLike(on.r.key) && who != on;
 		if (Life.STATES.get(who.host) instanceof Life.S a && !Care.on(a)) Life.gesture(who.host, a.r.animal() ? "pounce" : "lunge", 16, on.host.getId());
-		// (every third one's thrown)
-		if (p.step % 3 == 0) {
+		// (every third one's thrown - pets join in by bouncing and chasing feathers, never tossing or taking pillows)
+		if (canThrow && p.step % 3 == 0) {
 			Fly f = new Fly(); f.at = on; Vec3 from = who.host.position().add(0, 1.0, 0); f.p = Seat.prop(lv, from, Rooms.rnd(360), Props.stack("bm:home_pillow"));
 			if (f.p != null) { f.p.landed = true; Seat.turn(f.p.e, new Quaternionf(), 0.6f, 0); f.to = on.host.position().add(0, 0.9, 0); AIR.add(f); Life.at(who.host, "playsound minecraft:entity.snowball.throw neutral @a[distance=..12] ~ ~ ~ 0.5 0.7"); }
-		} else Duo.later(8, () -> { if (on.host != null) hit(on); });
+		} else if (canThrow) Duo.later(8, () -> { if (on.host != null) hit(on); });
+		else feathers(who, 5);
 		if (near != null && p.step % 4 == 2 && Chatter.quiet(near)) Words.say(near, who.host, Ties.word(who.r.key, "pf.hit", on.r.key), Chatter.Kind.PACK, "happy", "");
 		return true;
 	}
