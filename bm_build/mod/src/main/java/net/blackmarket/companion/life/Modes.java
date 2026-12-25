@@ -76,7 +76,10 @@ final class Modes {
 		}
 	}
 
-	private static List<TamableAnimal> with(ServerPlayer p, double r) { List<TamableAnimal> l = new ArrayList<>(Crew.mine(p, r)); l.removeIf(f -> f.entityTags().contains("bm.ffpet")); return l; }
+	private static List<TamableAnimal> with(ServerPlayer p, double r) { List<TamableAnimal> l = new ArrayList<>(Crew.mine(p, r)); l.removeIf(f -> f.entityTags().contains("bm.ffpet")); for (Rooms.Live x : Rooms.LIVE.values()) if (x.host != null && x.host.isAlive() && Rooms.yours(p, x.host) && x.host.level() == p.level() && x.host.distanceTo(p) < Math.min(r, 18) && !l.contains(x.host) && !asleep(x.host) && (x.scan != null && x.scan.cells.contains(p.blockPosition()) || x.host.hasLineOfSight(p))) l.add(x.host); return l; }
+	/** (3.7x, the owner: "Add those same reactions to followers at home". Emma's Wraithfire is Chase's, and only ever for one who's out with you) */
+	private static boolean asleep(TamableAnimal f) { return Life.STATES.get(f) instanceof Life.S st && st.lying != 0; }
+	private static Rooms.Live home(TamableAnimal f) { for (Rooms.Live x : Rooms.LIVE.values()) if (x.host == f) return x; return null; }
 
 	private static boolean one(ServerPlayer p, String k, String face, String move) {
 		List<TamableAnimal> l = with(p, 24);
@@ -98,6 +101,7 @@ final class Modes {
 			var i = Crew.info(f);
 			if (i != null && Words.one(SAYS, i.key(), "m") != null) { Bonds.of(p.getUUID(), i.key()).vanished = true; Bonds.touch(); }
 			Life.S st = Life.STATES.get(f);
+			if (home(f) instanceof Rooms.Live x) { RoomLife.breakUp(x); if (!x.task.isEmpty()) Rooms.stop(x); x.nextAct = Math.max(x.nextAct, Life.now + LEAVE + 40); }
 			if (st != null) { if (!st.act.isEmpty() || st.scene != null) Life.end(st); Life.face(f, st.r, stern(f) ? "angry" : "shock", 200); if (!Life.busy(st)) Life.gesture(f, stern(f) ? "lookup" : "flinch", stern(f) ? 24 : 14, -1); }
 			if (stern(f)) Life.particles(f, "minecraft:angry_villager", 1); else Life.particles(f, "minecraft:splash", 6);
 		}
@@ -109,7 +113,7 @@ final class Modes {
 	private static void missing(MinecraftServer s, ServerPlayer p, At a) {
 		int t = Life.now - a.gone;
 		List<TamableAnimal> l = new ArrayList<>();
-		for (var lv : s.getAllLevels()) for (UUID u : a.saw) if (lv.getEntity(u) instanceof TamableAnimal f && f.isAlive() && f.getOwner() == p) l.add(f);
+		for (var lv : s.getAllLevels()) for (UUID u : a.saw) if (lv.getEntity(u) instanceof TamableAnimal f && f.isAlive() && (f.getOwner() == p || Rooms.yours(p, f)) && !asleep(f)) l.add(f);
 		if (l.isEmpty()) { a.gone = -1; return; }
 		var r = ThreadLocalRandom.current();
 		if (t >= LEAVE) {
@@ -117,6 +121,7 @@ final class Modes {
 			for (TamableAnimal f : l) {
 				var i = Crew.info(f);
 				if (i == null) continue;
+				if (home(f) != null) { if (Life.STATES.get(f) instanceof Life.S st) { Life.gesture(f, stern(f) ? "shake" : "shrug", 30, -1); Life.face(f, st.r, stern(f) ? "serious" : "sad", 100); } continue; }      // (it's home already)
 				if (i.key().equals("chaos")) { ChaosGem.dismissAllFor(p); continue; }
 				if (i.home().isEmpty()) continue;
 				var src = s.createCommandSourceStack().withSuppressedOutput();

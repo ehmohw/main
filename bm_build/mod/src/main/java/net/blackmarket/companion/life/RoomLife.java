@@ -163,6 +163,7 @@ public final class RoomLife {
 				case "nap" -> nap(lv, l, st);
 				case "coffee", "potion" -> Brew.go(lv, l, st, a);
 				case "jitters" -> Brew.over(l, st);
+				case "ballet" -> { if (!l.r.key.equals("emma") && !l.r.key.equals("ava")) yield false; Reactions.ballet = true; Duo.later(60, () -> Reactions.ballet = false); yield start(lv, l, st, "dance"); }
 				case "bell", "clock", "cake", "pot", "water", "ghast", "note", "golem", "statue", "egg", "press" -> Fiddle.go(lv, l, st, a);
 				case "hair", "blush", "lotion", "cream", "teeth", "clean", "loo", "lift" -> Care.may(l, st, a) && care(l, st, a);
 				case "pray" -> { BlockPos b = l.scan.cross != null ? l.scan.cross : l.scan.window != null ? l.scan.window : l.scan.beds.isEmpty() ? null : l.scan.beds.get(0); yield b != null && go(l, st, "pray", b, nearest(l, b, 1.4), 200); }
@@ -373,7 +374,7 @@ public final class RoomLife {
 			case "fit", "jacks", "pushup" -> {
 				if (a.equals("fit") && Life.chance(0.55) && Care.may(l, st, "lift")) { int n = Care.begin(st, "lift", null); if (n > 0) { say(l, near, close, "sc.lift", 0.7); return n; } }
 				 Life.gesture(f, biped(st) ? !a.equals("fit") ? a : Life.chance(0.5) ? "jacks" : "pushup" : st.r.animal() ? "playbow" : "hop", biped(st) ? 200 : 40, -1); say(l, near, close, "ac.fit", 0.6); return 200; }
-			case "dance" -> { Life.gesture(f, Reactions.danceStyle(l.r.key), 170, -1); Life.face(f, st.r, "happy", 170); if (!l.quiet) say(l, near, close, "ac.dance", 0.6); l.quiet = false; return 170; }
+			case "dance" -> { String how = Reactions.danceStyle(l.r.key); if (how.equals(Reactions.BALLET)) { Life.gesture(f, how, SitPose.BALLET, -1); Life.face(f, st.r, "happy", SitPose.BALLET); if (!l.quiet) say(l, near, close, "ac.ballet", 0.7); l.quiet = false; return SitPose.BALLET; } Life.gesture(f, how, 170, -1); Life.face(f, st.r, "happy", 170); if (!l.quiet) say(l, near, close, "ac.dance", 0.6); l.quiet = false; return 170; }
 			case "loaf" -> { if (!sat) floor(l, st); Life.face(f, st.r, "sleepy", 300); say(l, near, close, "ac.loaf", 0.5); return 360; }
 			case "lounge" -> { if (!Lounge.begin(st, SPOTS.get(l), 620)) return 0; Life.face(f, st.r, "happy", 300); say(l, near, close, "ac.loaf", 0.5); return 600; }
 			case "prone" -> { if (!Lounge.begin(st, SPOTS.get(l), 620)) return 0; if (l.prop != null && !l.prop.done) l.prop.discard(); l.prop = Lounge.book(st, 610); say(l, near, close, "ac.read", 0.55); return 600; }

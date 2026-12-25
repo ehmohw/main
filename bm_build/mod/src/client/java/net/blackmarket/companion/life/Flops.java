@@ -29,7 +29,7 @@ public final class Flops {
 			if (!b.roles[i].equals("legr") && !b.roles[i].equals("legl") || !(mc.level.getEntity(b.parts[i]) instanceof Display.ItemDisplay d) || !(mc.level.getEntity(b.host) instanceof Mob h)) continue;
 			var id = ((ItemDisplayAccess) d).bm$item().get(DataComponents.ITEM_MODEL);
 			boolean bare = id != null && (id.getPath().startsWith("unshod_") || id.getPath().startsWith("polish_"));
-			if (id == null || !bare && !id.getPath().startsWith("flip_") || !(Anim.RAW.get(d.getId()) instanceof Display.RenderState rs)) continue;
+			if (id == null || !bare && !id.getPath().startsWith("flip_") || !(Anim.raw(d.getId()) instanceof Display.RenderState rs)) continue;
 			seen.add(d.getId()); F f = ALL.computeIfAbsent(d.getId(), k -> new F()); if (f.bare) f.bare = false; else f.was = f.now;
 			double go = Math.hypot(h.getX() - h.xo, h.getZ() - h.zo);
 			Quaternionf q = new Quaternionf().rotateX(Steps.angle(b.host, b.roles[i]) * (float) Math.PI / 180f).mul(new Quaternionf(rs.transformation().get(d.calculateInterpolationProgress(1)).leftRotation()));

@@ -9,6 +9,7 @@ ac.read: Shh! Somebody's about to get stabbed! ...In the BOOK! | I've read this 
 ac.tea: I put four sugars in. It's mostly sugar. It's sugar with a bit of tea in it. | Pinky out! That's the rule! I don't know what it DOES!
 ac.fit: Forty-one! Forty-two! ...Forty-one! Forty-two! | Leo says I've got to do these. Leo can't SEE me. I'm doing them anyway. Isn't that awful?
 ac.dance: You didn't see that. ...Okay, did it look good? | It's called the Jellyfish. You go floppy, and then you go UP!
+ac.ballet: I'm a SWAN! I'm a swan with one leg! No, I've got the other one, it's just BEHIND me! | Mom taught me this! You have to pretend there's a string on your HEAD!
 ac.loaf: I'm being a rug. Rugs don't do homework. | Come and lie on the floor. The ceiling's really good today.
 ac.train: Swish! Swish! ...That vase was like that. | I'm only polishing it. It likes being polished. It told me.
 ac.fart: THAT WAS THE CHAIR! | ...Bender did it. Bender's outside. He did it from OUTSIDE!
@@ -378,6 +379,7 @@ ac.read: It's the one I used to read to Emma. I'm only checking that it still en
 ac.tea: Sit down, sweetie. There's a cup poured for you already. | Chamomile. It's mostly for holding.
 ac.fit: Don't look, don't look! I'm doing it all wrong! | I used to be able to touch my toes. We're still on speaking terms.
 ac.dance: Oh! You startled me. ...Well? Are you going to ask me? | I used to know this one by heart. I'm only seeing if my feet do.
+ac.ballet: I danced this at my coronation, honey. In a much heavier dress. | Shoulders down, chin up, and don't you dare look at your feet. That's all there is to it.
 ac.loaf: I'm putting my feet up. I've been told that I'm allowed. | Nobody needs anything? Truly? ...How strange. How nice.
 ac.train: I'm mending. That's a kind of sharpening. | You keep a good needle by you. You never know.
 ac.fart: Oh! ...The queen did nothing of the sort. | Well! I'm only human. More or less.

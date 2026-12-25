@@ -278,7 +278,7 @@ final class Care {
 				}
 				case "teeth" -> { { Vector3f m = new Vector3f(0, o.r.shY() * o.r.k() + 0.16f, 0.27f).sub(p.hand[0]); boolean at = t < 178 && m.length() > 0.02f; put(st, o, o.right, new Vector3f(p.hand[0]), at ? m.normalize() : new Vector3f(0.2f, 0.95f, 0.2f).normalize(), 0.2f, true); } put(st, o, o.left, new Vector3f(p.hand[1]).add(0, 0.05f, 0.04f), null, 0.17f, false); }
 				case "hair" -> { int i = p.hold; Vector3f h = p.hand[i]; float over = SitPose.pass(t); put(st, o, o.right, h, new Vector3f(i == 0 ? 0.5f : -0.5f, 0.75f, 0.1f).lerp(new Vector3f(0, 0.95f, 0.25f), over).normalize(), 0.26f, true); if (over == 0 && (t < 160 ? t - 10 : t - 188) % 46 == 4) Life.at(st.f, "playsound minecraft:item.brush.brushing.generic neutral @a[distance=..8] ~ ~ ~ 0.14 1.5"); }
-				case "blush" -> { int i = p.hold; put(st, o, o.right, new Vector3f(p.hand[i]).add(i == 0 ? 0.05f : -0.05f, 0.03f, 0.03f), null, 0.075f, false); put(st, o, o.left, new Vector3f(p.hand[1 - i]).add(0, 0.05f, 0.04f), null, 0.16f, false); if (t == 40 || t == 120) Life.face(st.f, st.r, "blush", 120); }
+				case "blush" -> { int i = p.hold; put(st, o, o.right, SitPose.puff(o.r, p, t, st.f.level().getGameTime() % 100000L + Math.abs(st.r.key.hashCode() % 997)), null, 0.075f, false); put(st, o, o.left, new Vector3f(p.hand[1 - i]).add(0, 0.05f, 0.04f), null, 0.16f, false); if (t == 40 || t == 120) Life.face(st.f, st.r, "blush", 120); }
 				default -> { if (t == 34 && o.left != null) { o.left.discard(); o.left = null; } put(st, o, o.left, new Vector3f(p.hand[1]).add(0, 0.07f, 0.05f), null, 0.2f, false); }
 			}
 		}

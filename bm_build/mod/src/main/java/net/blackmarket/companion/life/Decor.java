@@ -43,6 +43,8 @@ public final class Decor {
 		piece("door_xmas", "bm:home_wreath", "Christmas Wreath", 0.8, 0.5, 0.55, On.DOOR); piece("door_halloween", "bm:home_wreath_h", "Spooky Wreath", 0.8, 0.5, 0.55, On.DOOR); piece("door_easter", "bm:home_wreath_e", "Flower Wreath", 0.8, 0.5, 0.55, On.DOOR);
 		piece("hang_xmas", "bm:home_mistletoe", "Mistletoe", 0.6, 0.5, 0.6, On.CEILING); piece("hang_halloween", "bm:home_bats", "Paper Bats", 0.95, 0.7, 0.9, On.CEILING); piece("hang_easter", "bm:home_eggs", "Hanging Eggs", 0.85, 0.7, 0.8, On.CEILING);
 		piece("wall_xmas", "bm:home_stockings", "Stockings", 0.95, 0.5, 0.7, On.WALL); piece("wall_halloween", "bm:home_boo", "\"BOO\" Sign", 0.95, 0.5, 0.6, On.WALL); piece("wall_easter", "bm:home_hop", "Paper Bunny", 0.85, 0.5, 0.8, On.WALL);
+		piece("birthday", "bm:home_balloons", "Birthday Balloons", 1.4, 0.9, 1.4, On.FLOOR); piece("lights_birthday", "bm:home_lights_birthday_1", "Birthday Lights", 1, 0.28, 0.3, On.WALL); piece("door_birthday", "bm:home_wreath_b", "Balloon Wreath", 0.8, 0.5, 0.55, On.DOOR);
+		piece("hang_birthday", "bm:home_streamers", "Streamers", 0.95, 0.7, 0.8, On.CEILING); piece("wall_birthday", "bm:home_bunting", "Bunting", 0.95, 0.5, 0.5, On.WALL); piece("floor_birthday", "bm:home_gifts", "Pile of Presents", 0.95, 0.8, 0.8, On.FLOOR);
 		piece("hypnotron", "bm:hypnotron", "Hypno-Tron Screen", 1, 0.9, 0.9, On.WALL);      // (from /bmcompanion hypnotron, and nowhere else. It does nothing, yet)
 		piece("floor_xmas", "bm:home_canes", "Candy Canes", 0.95, 0.6, 0.9, On.FLOOR); piece("floor_halloween", "bm:home_grave", "Gravestone", 0.95, 0.8, 0.8, On.FLOOR); piece("floor_easter", "bm:home_bunny", "Chocolate Bunny", 0.75, 0.6, 0.75, On.FLOOR);
 	}
@@ -70,7 +72,11 @@ public final class Decor {
 		return Double.isNaN(y) ? null : new Spot(new Vec3(b.getX() + 0.5, y + x.size / 2, b.getZ() + 0.5), new Vec3(b.getX() + 0.5, y, b.getZ() + 0.5), yaw);
 	}
 	/** on the upper half of a door, and round with it as it swings. front: the side that's outside of it, shut (the face away from the way the door faces) */
-	static Spot door(ServerLevel lv, Piece x, BlockPos upper, boolean front) {
+	static Spot door(ServerLevel lv, Piece x, BlockPos upper, boolean front) { return door((net.minecraft.world.level.BlockGetter) lv, x, upper, front); }
+	/** (the client: DoorPieces) where it belongs, by the door as it is there */
+	public record Hung(Vec3 at, float yaw) {}
+	public static Hung hung(net.minecraft.world.level.BlockGetter lv, String kind, long upper, boolean front) { Piece x = ALL.get(kind); Spot s = x == null ? null : door(lv, x, BlockPos.of(upper), front); return s == null ? null : new Hung(s.at, s.yaw); }
+	private static Spot door(net.minecraft.world.level.BlockGetter lv, Piece x, BlockPos upper, boolean front) {
 		var s = lv.getBlockState(upper);
 		if (!(s.getBlock() instanceof net.minecraft.world.level.block.DoorBlock)) return null;
 		boolean open = s.getValue(net.minecraft.world.level.block.DoorBlock.OPEN);
@@ -84,6 +90,8 @@ public final class Decor {
 	static BlockPos upper(ServerLevel lv, BlockPos on) { return lv.getBlockState(on).getValue(net.minecraft.world.level.block.DoorBlock.HALF) == net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER ? on : on.above(); }
 	static boolean front(ServerLevel lv, BlockPos on, Vec3 from) { Spot a = door(lv, ALL.get("door_xmas"), upper(lv, on), true), b = door(lv, ALL.get("door_xmas"), upper(lv, on), false); return a != null && b != null && a.at.distanceToSqr(from) <= b.at.distanceToSqr(from); }
 
+	/** ...on a door (which one, and which side of it: the client swings it round) */
+	static ItemStack on(String kind, BlockPos door, boolean front) { ItemStack it = item(kind, 1); CompoundTag t = it.get(DataComponents.CUSTOM_DATA).copyTag(); t.putLong("door", door.asLong()); t.putBoolean("front", front); it.set(DataComponents.CUSTOM_DATA, CustomData.of(t)); return it; }
 	static Display.ItemDisplay show(ServerLevel lv, Piece x, ItemStack it, Spot s) {
 		Display.ItemDisplay d = Props.spawn(lv, s.at, (x.look.contains("lights") ? "brightness:{sky:15,block:15}," : "") + String.format(java.util.Locale.ROOT, "teleport_duration:2,item_display:\"none\",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[%1$.3ff,%1$.3ff,%1$.3ff]}", x.size));
 		if (d != null) { d.snapTo(s.at, s.yaw, 0); d.getSlot(0).set(it); }

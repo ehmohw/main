@@ -46,7 +46,11 @@ public final class Anim {
 		final Map<String, Integer> byRole = new HashMap<>();
 	}
 
-	static final Map<Integer, Display.RenderState> RAW = new HashMap<>();
+	/**
+	 * a part's pose as the pack has it, this frame. The owner: "I'm also noticing some jitteriness/vanishing during animations in general". It used to be kept from when each part was last drawn, and the first part of a body to be drawn works out
+	 * every joint of it: the others' poses were a frame old. Whenever the pack started a new pose, arms (a head, legs) were bent from the wrong place for one frame. It's asked of the part itself now.
+	 */
+	static Display.RenderState raw(Integer id) { var l = Minecraft.getInstance().level; return id != null && l != null && l.getEntity(id) instanceof Display d ? ((net.blackmarket.companion.mixin.client.DisplayStateAccess) d).bm$raw() : null; }
 	static final float D = (float) Math.PI / 180f;
 	private static final String[] HELD = { "trident", "scythe", "gun", "ladle", "weapon" };      // (in the right hand)
 	static final java.util.Set<String> FLAT_FACE = java.util.Set.of("gem");   // (its "head" is a face drawn on its body, not a head)
@@ -57,7 +61,6 @@ public final class Anim {
 		if (rs == null || ClientLife.PART.isEmpty()) return rs;
 		Integer host = ClientLife.PART.get(d.getId());
 		if (host == null) return rs;
-		RAW.put(d.getId(), rs);
 		ClientLife.State s = ClientLife.STATES.get(host);
 		if (s != null && !s.hide.isEmpty() && hidden(s, host, d.getId())) {                // (3.4b: thrown, or inside someone)
 			var in0 = rs.transformation();
@@ -131,7 +134,7 @@ public final class Anim {
 		float side = (who.key.hashCode() & 1) == 0 ? 1 : -1;
 		Map<String, Quaternionf> was = new HashMap<>(), to = new HashMap<>();
 		for (var e : m.byRole.entrySet()) {
-			Display.RenderState rs = RAW.get(e.getValue());
+			Display.RenderState rs = raw(e.getValue());
 			if (rs == null || !(mc.level.getEntity(e.getValue()) instanceof Display d)) continue;
 			String role = e.getKey();
 			if (!(role.equals(who.body) || role.equals("chest") || role.equals(who.head) || role.equals(who.armr) || role.equals(who.arml) || role.equals("forer") || role.equals("forel") || who.legs.contains(role)
@@ -212,7 +215,7 @@ public final class Anim {
 	/** how the pack has a part turned now, from its body's own facing */
 	private static Quaternionf pose(Minecraft mc, Motion m, String role, float pt, float yaw) {
 		Integer id = role == null ? null : m.byRole.get(role);
-		Display.RenderState rs = id == null ? null : RAW.get(id);
+		Display.RenderState rs = id == null ? null : raw(id);
 		if (rs == null || !(mc.level.getEntity(id) instanceof Display d)) return null;
 		Transformation tr = rs.transformation().get(d.calculateInterpolationProgress(pt));
 		return new Quaternionf().rotationYXZ(-wrap(d.getYRot(pt) - yaw) * D, d.getXRot(pt) * D, 0).mul(new Quaternionf(tr.leftRotation()));
@@ -245,6 +248,15 @@ public final class Anim {
 		return b != null && s.hide.containsKey(b.role(part));
 	}
 
+	/** (-Dbmcompanion.watch=true: a part that's drawn nowhere, or that's jumped since the last frame, and what it was at) */
+	private static final boolean WATCH = Boolean.getBoolean("bmcompanion.watch"); private static final Map<Integer, float[]> SEEN = new HashMap<>();
+	private static void watch(Display d, int id, int host, Matrix4f m, Transformation tr) {
+		ClientLife.State s = ClientLife.state(host); ClientLife.Body b = ClientLife.BODIES.get(host); float t = ClientLife.now(Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false));
+		Vector3f o = m.transformPosition(new Vector3f()), u = m.transformDirection(new Vector3f(0, 1, 0)); float[] was = SEEN.put(id, new float[] { t, o.x, o.y, o.z, u.x, u.y, u.z });
+		boolean bad = !Float.isFinite(o.x + o.y + o.z + u.x + u.y + u.z) || Math.abs(m.determinant()) < 1e-6;
+		float gone = was == null || t - was[0] > 3 || t <= was[0] ? 0 : Math.max(o.distance(was[1], was[2], was[3]), u.distance(was[4], was[5], was[6]) * 0.4f) / Math.max(1, t - was[0]);
+		if (bad || gone > 0.22f) org.slf4j.LoggerFactory.getLogger("bmcompanion").warn("WATCH {} {} at {} of {} ({}): {} moved {} in {}, raw {}", b == null ? "?" : b.key, b == null ? "?" : b.role(id), t - s.gAt, s.gTicks, s.g, bad ? "BAD" : "jump", gone, was == null ? 0 : t - was[0], tr.translation());
+	}
 	static Transformation bend(Display d, int id, int host, Transformation tr) {
 		try {
 			float pt = Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
@@ -252,8 +264,9 @@ public final class Anim {
 			if (w == null) return tr;
 			Matrix4f base = base(d, pt);
 			Matrix4f m = new Matrix4f(base).invertAffine().mul(w).mul(base).mul(tr.getMatrix());
+			if (WATCH) watch(d, id, host, m, tr);
 			return new Transformation(m);
-		} catch (Exception e) { return tr; }
+		} catch (Exception e) { if (WATCH) org.slf4j.LoggerFactory.getLogger("bmcompanion").warn("BEND {}", id, e); return tr; }
 	}
 
 	/** 3.6c: EVERYTHING HERE IS MEASURED FROM THE FOLLOWER, not from the world's middle. These matrices are floats, and a float a million blocks out
@@ -270,7 +283,7 @@ public final class Anim {
 
 	/** where part's bone (its joint) is in the world this frame */
 	static Vector3f joint(Display d, float pt) {
-		Display.RenderState rs = RAW.get(d.getId());
+		Display.RenderState rs = raw(d.getId());
 		Vector3f t = new Vector3f();
 		Transformation still = REST.get(d.getId());                                             // (a sleeper's joints are where it settled, whatever the pack goes on doing)
 		if (still != null) t.set(still.translation());
@@ -325,7 +338,7 @@ public final class Anim {
 	/** how high its hips are, standing */
 	private static float hipAt(Minecraft mc, ClientLife.Who who, Motion m, Vec3 feet, float pt) {
 		float hip = 0; int n = 0;
-		for (String l : who.legs) { Integer pid = m.byRole.get(l); if (pid != null && mc.level.getEntity(pid) instanceof Display leg && RAW.containsKey(pid)) { hip += joint(leg, pt).y - (float) (feet.y - origin.y); n++; } }
+		for (String l : who.legs) { Integer pid = m.byRole.get(l); if (pid != null && mc.level.getEntity(pid) instanceof Display leg && raw(pid) != null) { hip += joint(leg, pt).y - (float) (feet.y - origin.y); n++; } }
 		return n == 0 ? 0.6f : clamp(hip / n, 0.2f, 1.4f);
 	}
 
@@ -360,7 +373,7 @@ public final class Anim {
 		float hip = 0; int n = 0;
 		for (String l : who.legs) {
 			Integer pid = m.byRole.get(l);
-			if (pid == null || !(mc.level.getEntity(pid) instanceof Display leg) || !RAW.containsKey(pid)) continue;
+			if (pid == null || !(mc.level.getEntity(pid) instanceof Display leg) || raw(pid) == null) continue;
 			hip += joint(leg, pt).y - (float) (feet.y - origin.y); n++;
 		}
 		if (n == 0) return 0.38f;
@@ -373,7 +386,7 @@ public final class Anim {
 	/** how tall it stands, feet to crown (hover: how far off the ground its form floats) */
 	static float tall(Minecraft mc, ClientLife.Who who, Motion m, Vec3 feet, float pt, float hover) {
 		Integer pid = who.head == null ? null : m.byRole.get(who.head);
-		if (pid == null || !(mc.level.getEntity(pid) instanceof Display head) || !RAW.containsKey(pid)) return 1.8f;
+		if (pid == null || !(mc.level.getEntity(pid) instanceof Display head) || raw(pid) == null) return 1.8f;
 		return clamp(joint(head, pt).y - (float) (feet.y - origin.y) - hover + 0.5f, 0.6f, 3.2f);
 	}
 
@@ -574,6 +587,7 @@ public final class Anim {
 			default -> {}
 		}
 		if (sp != null) gt.y += sp.shift.y * spw;   // [skirts]
+		if (sp != null && sp.spin != 0) gq.rotateY(sp.spin);
 		Vector3f feet = new Vector3f();                                  // (its own feet: the origin)
 		if (ANIMLOG) {
 			Vec3 rp = root.getPosition(pt);
@@ -897,7 +911,8 @@ public final class Anim {
 		if (sleep && (who.kind.equals("biped") || who.kind.equals("robe"))) settle(mc, who, s, m, pt, yaw, sl);
 		if (wakes) {
 			for (String l : who.legs) m.rot.merge(l, new Quaternionf().rotateX(-90 * D * sit0 * (1 - stand)), (a, c) -> new Quaternionf(c).mul(a));
-			for (int i = 0; i < 2; i++) { String ar0 = i == 0 ? who.armr : who.arml; if (ar0 != null && m.rot.get(ar0) instanceof Quaternionf q) m.rot.put(ar0, new Quaternionf(q).slerp(new Quaternionf().rotateZ((i == 0 ? -1 : 1) * 24 * D).rotateX(-165 * D), stretch)); }
+			// (out to the side and up, clear of her head: the owner, "Emma's arms clip into her head when she wakes up and stretches". They leant in, not out)
+			for (int i = 0; i < 2; i++) { String ar0 = i == 0 ? who.armr : who.arml; if (ar0 != null && m.rot.get(ar0) instanceof Quaternionf q) m.rot.put(ar0, new Quaternionf(q).slerp(new Quaternionf().rotateZ((i == 0 ? 1 : -1) * 40 * D).rotateX(-165 * D), stretch)); }
 			if (who.head != null) m.rot.merge(who.head, new Quaternionf().rotateX((16 * sit0 * (1 - stretch) * (1 - stand) - 22 * stretch) * D).rotateZ(6 * D * stretch), (a, c) -> new Quaternionf(a).mul(c));
 		}
 		if (sp != null) pose(mc, who, m, pt, yaw, sp, spw);   // [skirts]
@@ -925,7 +940,7 @@ public final class Anim {
 	}
 	private static Vector3f local(Minecraft mc, Motion m, String role, Vec3 feet, float yaw, float pt) {
 		Integer id = m.byRole.get(role);
-		if (id == null || !RAW.containsKey(id) || !(mc.level.getEntity(id) instanceof Display d)) return null;
+		if (id == null || raw(id) == null || !(mc.level.getEntity(id) instanceof Display d)) return null;
 		return new Quaternionf().rotationY(yaw * D).transform(joint(d, pt).sub((float) (feet.x - origin.x), (float) (feet.y - origin.y), (float) (feet.z - origin.z)));
 	}
 
@@ -934,7 +949,7 @@ public final class Anim {
 		Map<String, Quaternionf> was = new HashMap<>();   // [skirts]
 		for (String role : p.to.keySet()) {   // [skirts]
 			Integer id = m.byRole.get(role);   // [skirts]
-			Display.RenderState rs = id == null ? null : RAW.get(id);   // [skirts]
+			Display.RenderState rs = id == null ? null : raw(id);   // [skirts]
 			if (rs == null || !(mc.level.getEntity(id) instanceof Display d)) continue;   // [skirts]
 			was.put(role, new Quaternionf().rotationYXZ(-wrap(d.getYRot(pt) - yaw) * D, d.getXRot(pt) * D, 0).mul(new Quaternionf(rs.transformation().get(d.calculateInterpolationProgress(pt)).leftRotation())));   // [skirts]
 		}   // [skirts]

@@ -42,7 +42,7 @@ final class Steps {
 		Vec3 at = h.getPosition(pt); float dt = (now - s.last) / 20f;
 		s.last = now;
 		Quaternionf leg = null; double hip = 0.5;
-		for (int i = 0; i < b.parts.length && i < b.roles.length; i++) if (b.roles[i].equals(quad ? "legfr" : "legr") && Anim.RAW.get(b.parts[i]) instanceof Display.RenderState rs && mc.level.getEntity(b.parts[i]) instanceof Display d) {
+		for (int i = 0; i < b.parts.length && i < b.roles.length; i++) if (b.roles[i].equals(quad ? "legfr" : "legr") && Anim.raw(b.parts[i]) instanceof Display.RenderState rs && mc.level.getEntity(b.parts[i]) instanceof Display d) {
 			Transformation tr = rs.transformation().get(d.calculateInterpolationProgress(pt)); leg = new Quaternionf(tr.leftRotation()); hip = Math.clamp(d.getPosition(pt).y + tr.translation().y() - at.y, 0.2, 1.4);
 		}
 		if (dt < 0 || dt > 3 || leg == null || at.distanceToSqr(s.px, at.y, s.pz) > 9) { s.v = s.w = 0; s.px = at.x; s.pz = at.z; if (leg != null) s.leg.set(leg); s.still = now; return; }

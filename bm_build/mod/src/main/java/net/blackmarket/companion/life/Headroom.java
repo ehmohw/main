@@ -43,7 +43,10 @@ public final class Headroom {
 	/** too low for something h high, standing in that block? (Doors and gates don't count: they open) */
 	public static boolean low(BlockGetter level, int x, int y, int z, float h) {
 		if (h <= 1) return false;
-		BlockPos b = new BlockPos(x, y + 1, z);
+		// (the owner's picture: Queen Pearl on a jukebox, with a trapdoor through her waist. It hung in the block her feet were in: only the one over it was ever looked at)
+		BlockPos in = new BlockPos(x, y, z); BlockState o = level.getBlockState(in);
+		if (!o.isAir() && !(o.getBlock() instanceof DoorBlock) && !(o.getBlock() instanceof FenceGateBlock)) for (AABB a : o.getCollisionShape(level, in).toAabbs()) if (a.minY > 0.25 && a.maxX > 0.2 && a.minX < 0.8 && a.maxZ > 0.2 && a.minZ < 0.8) return true;
+		BlockPos b = in.above();
 		BlockState s = level.getBlockState(b);
 		if (s.isAir() || s.getBlock() instanceof DoorBlock || s.getBlock() instanceof FenceGateBlock) return false;
 		for (AABB a : s.getCollisionShape(level, b).toAabbs()) if (a.minY < h - 1 && a.maxX > 0.3 && a.minX < 0.7 && a.maxZ > 0.3 && a.minZ < 0.7) return true;

@@ -42,7 +42,7 @@ public final class Barefoot {
 
 	private enum At { TAKING, SUN, OFF, FETCHING, PUTTING }
 	static final class Pair {
-		final Life.S st; final TamableAnimal f; final SitPose.Rig r; final String who; final boolean indoors, shelf, left, never;         // (indoors: at home, or in somebody else's; shelf: on a rack; never: there aren't any shoes)
+		final Life.S st; final TamableAnimal f; final SitPose.Rig r; final String who; final boolean indoors, never; boolean shelf, left;         // (indoors: at home, or in somebody else's; shelf: on a rack; never: there aren't any shoes)
 		Vec3 at, sits; float yaw; At now = At.TAKING; int since = Life.now, until, wear = -1; BlockPos rack; int slot;
 		final Props.Prop[] shoe = new Props.Prop[2]; final int[] color = new int[2]; final boolean[] off = new boolean[2]; String legs = "";
 		int taken = -1; Entity by; boolean home;                                          // (the one that's been run off with, and whose mouth, or hands, it's in; and that it's on its way back)
@@ -353,11 +353,14 @@ public final class Barefoot {
 	/** where it sits to reach a place on a shelf: the shelf on its right (or its left) */
 	private static Vec3 by(ServerLevel level, BlockPos b, int slot) {
 		Direction d = level.getBlockState(b).getValue(ShelfBlock.FACING), l = d.getCounterClockWise();
-		double x = (slot - 1) * 0.3125, z = -0.24 + ShoePose.SHELF;
+		double x = (slot % 3 - 1) * 0.3125, z = -0.24 + ShoePose.SHELF;
 		return new Vec3(b.getX() + 0.5 + l.getStepX() * x + d.getStepX() * z, b.getY(), b.getZ() + 0.5 + l.getStepZ() * x + d.getStepZ() * z);
 	}
+	/** (the owner: "for extra shoe pairs, they can go on the top bit of the shelf") places 3 to 5: on top of it, as far above the ones inside */
+	private static final double TOP = 0.75;
 	/** nothing there: nothing of the player's, no pair of anybody's */
 	static boolean empty(ServerLevel level, BlockPos b, int k) {
+		if (k > 2) return level.getBlockEntity(b) instanceof ShelfBlockEntity && level.getBlockState(b.above()).isAir() && !Rack.at(level, b, k) && level.getEntitiesOfClass(net.minecraft.world.entity.decoration.HangingEntity.class, new net.minecraft.world.phys.AABB(b.above()).contract(0, 0.45, 0)).isEmpty();
 		if (!(level.getBlockEntity(b) instanceof ShelfBlockEntity s) || !s.getItem(k).isEmpty() || Rack.at(level, b, k)) return false;
 		for (Pair a : PAIRS.values()) if (b.equals(a.rack) && a.slot == k && a.f.level() == level) return false;
 		return true;
@@ -367,11 +370,11 @@ public final class Barefoot {
 	static void display(ServerLevel level, SitPose.Rig r, BlockPos b, int slot, String leg, java.util.function.IntFunction<ItemStack> it, Props.Prop[] to) {
 		Direction right = level.getBlockState(b).getValue(ShelfBlock.FACING).getOpposite().getCounterClockWise(); float yaw = right.toYRot();
 		for (int n = 0; n < 2; n++) {
-			ShoePose.Shoe s = ShoePose.rest(r, true, n, true); Props.Prop p = to[n] = Seat.prop(level, by(level, b, slot).add(Seat.turned(s.at(), yaw)), yaw - s.turn(), it.apply(n));
+			ShoePose.Shoe s = ShoePose.rest(r, true, n, true); Props.Prop p = to[n] = Seat.prop(level, by(level, b, slot).add(0, slot > 2 ? TOP : 0, 0).add(Seat.turned(s.at(), yaw)), yaw - s.turn(), it.apply(n));
 			if (p != null) { p.landed = true; Seat.turn(p.e, new Quaternionf().rotateX((float) Math.toRadians(s.tip())), r.k() * 16 * s.size(), 0); }
 		}
 	}
-	static Vec3 middle(ServerLevel level, BlockPos b, int slot) { Direction d = level.getBlockState(b).getValue(ShelfBlock.FACING); Vec3 v = by(level, b, slot); return v.add(-d.getStepX() * ShoePose.SHELF, 0.25, -d.getStepZ() * ShoePose.SHELF); }
+	static Vec3 middle(ServerLevel level, BlockPos b, int slot) { Direction d = level.getBlockState(b).getValue(ShelfBlock.FACING); Vec3 v = by(level, b, slot); return v.add(-d.getStepX() * ShoePose.SHELF, slot > 2 ? 0.25 + TOP : 0.25, -d.getStepZ() * ShoePose.SHELF); }
 	static Vec3 stand(ServerLevel level, BlockPos b, int slot) { return by(level, b, slot); }
 
 	/** off, and onto the rack (now: they're there already - nobody was looking) */
@@ -430,6 +433,16 @@ public final class Barefoot {
 		return null;
 	}
 	static boolean lies(Entity box) { for (Pair a : PAIRS.values()) if (a.box[0] == box || a.box[1] == box) return true; return false; }
+	/** (Footwear) what it's got off is that pair now, on the floor by it, right here; and on they go, as soon as its socks are seen to. False: there's no room for that */
+	static boolean here(TamableAnimal f) {
+		Pair a = PAIRS.get(f);
+		if (a == null || a.never || a.now != At.OFF || a.sits() || a.taken >= 0 || !(f.level() instanceof ServerLevel level)) return false;
+		int side = -1; float yaw = 0; for (int k = 0; k < 8 && side < 0; k++) { yaw = f.yBodyRot + 45 * k; side = side(level, a.r, f.position(), yaw); }
+		if (side < 0) return false;
+		a.shelf = false; a.rack = null; a.left = side == 1; a.at = f.position(); a.yaw = yaw; low(a, level);
+		for (int n = 0; n < 2; n++) { if (a.shoe[n] != null) a.shoe[n].discard(); a.shoe[n] = null; stand(a, n, 0); }
+		a.wear = Life.now; return true;
+	}
 	/** another pair, on the rack */
 	static void reshoe(TamableAnimal f) { Pair a = PAIRS.get(f); if (a != null) for (int n = 0; n < 2; n++) if (a.shoe[n] != null && a.shoe[n].e != null && !a.shoe[n].e.isRemoved() && Seat.part(f, role(a, n)) instanceof Display.ItemDisplay d) a.shoe[n].e.getSlot(0).set(Seat.as(d, Footwear.off(a.who, a.st.r.key, Seat.plain(d), a.indoors))); }
 	/** where its socks are, on the floor (null: they aren't) */
@@ -457,7 +470,8 @@ public final class Barefoot {
 			int i = s % 2; boolean puts = ShoePose.puts(a.socks, s); SitPose.Pose p = SitPose.read(ShoePose.name(a.socks, a.r), a.st.r.key, t, level.getGameTime() % 100000L);
 			Vec3 hand = a.f.position().add(Seat.turned(new Vector3f(p.hand[0]), a.faces));
 			if (puts) {
-				if (u == 0) { if (a.floor[i] != null) a.floor[i].discard(); if (a.box[i] != null) a.box[i].discard(); a.box[i] = null; a.floor[i] = a.held = null; a.held = sock(a, level, hand, a.next); }
+				if (u == 0) { boolean again = a.socks.equals("sockon"); if (again) { if (a.floor[i] != null) a.floor[i].discard(); if (a.box[i] != null) a.box[i].discard(); a.box[i] = null; a.floor[i] = null; } a.held = null;      // (the old pair stays where it was dropped)
+					 a.held = sock(a, level, hand, a.next); }
 				if (u == ShoePose.TOE_ON) { a.on[i] = a.next; dress(a, i == 0 ? "legr" : "legl", i); drop(a); Life.at(a.f, "playsound minecraft:item.armor.equip_leather neutral @a[distance=..10] ~ ~ ~ 0.35 1.6"); }
 			} else {
 				if (u == ShoePose.TOE_OFF && a.on[i] != null) { a.held = sock(a, level, hand, a.on[i]); if (a.fell == null) { a.fell = a.on[i]; a.fellAt = Life.now; } a.on[i] = null; dress(a, i == 0 ? "legr" : "legl", i); Life.at(a.f, "playsound minecraft:block.wool.hit neutral @a[distance=..10] ~ ~ ~ 0.4 1.6"); }
@@ -595,6 +609,12 @@ public final class Barefoot {
 		var acc = (net.blackmarket.companion.mixin.ItemDisplayAccess) d;
 		if (!ItemStack.isSameItemSameComponents(acc.bm$item(), it)) acc.bm$set(it);
 	}
+	/** (Footwear.asleep) bare, with its nails as they are */
+	static void nude(Display.ItemDisplay d, String who, String key, String m) {
+		int c = RoomShoes.polish(who, key); ItemStack it = Seat.as(d, (c == 0 || !Seat.has("polish_" + m) ? "unshod_" : "polish_") + m); var was = it.getOrDefault(DataComponents.CUSTOM_MODEL_DATA, net.minecraft.world.item.component.CustomModelData.EMPTY);
+		it.set(DataComponents.CUSTOM_MODEL_DATA, new net.minecraft.world.item.component.CustomModelData(floats(was.floats(), RoomShoes.length(who, key), 0, 0), List.of(RoomShoes.gold(who, key)), was.strings(), c == 0 ? List.of() : List.of(c, RoomShoes.second(who, key, c))));
+		var acc = (net.blackmarket.companion.mixin.ItemDisplayAccess) d; if (!ItemStack.isSameItemSameComponents(acc.bm$item(), it)) acc.bm$set(it);
+	}
 	static List<Float> floats(List<Float> was, int len, long at, int ticks) {
 		Float[] f = new Float[ShoePose.TICKS + 1];
 		for (int i = 0; i < f.length; i++) f[i] = i < ShoePose.LENGTH && i < was.size() ? was.get(i) : 0f;
@@ -688,7 +708,7 @@ public final class Barefoot {
 			case OFF -> {
 				if (a.nails >= 0) { if (held) { a.nails = -1; tidy(a); loose(a); a.color[0] = a.color[1] = RoomShoes.polish(a.who, a.st.r.key); grown(a); dress(a); Life.gesture(a.f, "stop", 0, -1); } else nails(a, level); return; }
 				if (!a.socks.isEmpty()) { if (held) { sockDone(a); loose(a); Life.gesture(a.f, "stop", 0, -1); } else socking(a, level); return; }
-				if (a.fell != null && Life.now - a.fellAt > 7200) swept(a);                                // (never left lying for good)
+				if (a.fell != null && Life.now - a.fellAt > 24000) swept(a);                                // (never left lying for good)
 				if (a.taken >= 0) { carried(a, level, t); return; }
 			}
 			case FETCHING -> {

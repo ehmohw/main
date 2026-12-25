@@ -108,7 +108,7 @@ final class SockRun {
 		ON.remove(r); if (r.prop != null) r.prop.discard();
 		if (r.dog.act.equals("zoom")) { Life.gesture(r.dog.f, "stop", 0, -1); Life.end(r.dog); }
 		if (r.dl != null) r.dl.nextAct = Life.now + 300;
-		if (r.stage > 0 && r.l.host == r.who.f && r.l.task.equals("ft:tidy")) { if (won) Footwear.wash(r.l, r.who); else Rooms.stop(r.l); }
+		if (r.stage > 0 && r.l.host == r.who.f && r.l.task.equals("ft:tidy")) { if (won) Footwear.wash(r.l, r.who, Footwear.item(r.sock, r.grime)); else Rooms.stop(r.l); }
 	}
 	/** (/bmcompanion town sockrun) */
 	static String now(ServerPlayer p, List<Rooms.Live> home) {

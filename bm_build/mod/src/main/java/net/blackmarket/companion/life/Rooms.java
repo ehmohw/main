@@ -84,7 +84,7 @@ public final class Rooms {
 
 	// ------------------------------------------------------------------------------------------------ what's kept with the world
 	static final class Room { String dim, owner, ownerName, key; int x, y, z; transient int outSince, backSince; }
-	static final class Home { long placed = Long.MIN_VALUE; float placedYaw; final Set<String> down = new HashSet<>(); final Map<String, String> spots = new HashMap<>(); boolean starred; String theme = "", noTree = "", noLights = "", decked = "", lately = ""; long warmDay = -1, hourDay = -1, setDay = -1, metDay = -1; boolean missed; final Set<String> warmBy = new HashSet<>(); final int[] hours = new int[8]; final long[] hourLast = { -1, -1, -1, -1, -1, -1, -1, -1 }; Size.Was size; String quiet = ""; long quietTill, quietDay = -1; boolean quietYou, handsOff; List<Diary.Page> book = new ArrayList<>(); long giftBox; int giftSlot = -1; String giftId = ""; int hobbyDays, hobbyStage; long hobbyReal = -1, wallDay = -1, overDay = -10; long sickDay = -1, nextSick = -1, stayDay = -1, doorDay = -10; final Map<String, String> pets = new LinkedHashMap<>(); boolean caged; long askDay = -10; long box, callDay = -1; int calls; String seenId; int best; long visitDay = -1; boolean moved; Map<String, Long> taken = new HashMap<>(); Set<String> put = new HashSet<>(), shown = new HashSet<>(), kinds = new HashSet<>(), feared = new HashSet<>(), noted = new HashSet<>(), talked = new HashSet<>(); List<String> news = new ArrayList<>(), wants = new ArrayList<>(); long noteDay = -1, treatDay = -1; String treat, seen; }
+	static final class Home { long placed = Long.MIN_VALUE; float placedYaw; final Set<String> down = new HashSet<>(); final Map<String, String> spots = new HashMap<>(); boolean starred; String theme = "", noTree = "", noLights = "", decked = "", lately = ""; long warmDay = -1, hourDay = -1, setDay = -1, metDay = -1; boolean missed; final Set<String> warmBy = new HashSet<>(); final int[] hours = new int[8]; final long[] hourLast = { -1, -1, -1, -1, -1, -1, -1, -1 }; Size.Was size; String quiet = ""; long quietTill, quietDay = -1; boolean quietYou, handsOff, shutIn; List<Diary.Page> book = new ArrayList<>(); long giftBox; int giftSlot = -1; String giftId = ""; int hobbyDays, hobbyStage; long hobbyReal = -1, wallDay = -1, overDay = -10; long sickDay = -1, nextSick = -1, stayDay = -1, doorDay = -10; final Map<String, String> pets = new LinkedHashMap<>(); boolean caged; long askDay = -10; long box, callDay = -1; int calls; String seenId; int best; long visitDay = -1; boolean moved; Map<String, Long> taken = new HashMap<>(); Set<String> put = new HashSet<>(), shown = new HashSet<>(), kinds = new HashSet<>(), feared = new HashSet<>(), noted = new HashSet<>(), talked = new HashSet<>(); List<String> news = new ArrayList<>(), wants = new ArrayList<>(); long noteDay = -1, treatDay = -1; String treat, seen; }
 	static final class Data { Map<String, Room> rooms = new HashMap<>(); Map<String, Home> homes = new HashMap<>(); }
 	private static Data data = new Data();
 	private static Path file;
@@ -271,7 +271,7 @@ public final class Rooms {
 			r.dim = lv.dimension().identifier().toString(); r.owner = near.getUUID().toString(); r.ownerName = near.getScoreboardName(); r.key = key;
 			BlockPos b = f.blockPosition(); r.x = b.getX(); r.y = b.getY(); r.z = b.getZ();
 			Live old = LIVE.remove(id);
-			if (old != null) away(old);
+			if (old != null) { if (!old.r.key.equals(key)) Holidays.leaving(lv, old); away(old); }
 			data.rooms.put(id, r); dirty = true; Welcome.moved(home(r));
 			near.sendOverlayMessage(Component.literal(name + "'s Room! ").withColor(info(key).color()).append(Component.literal("Right-click the frame to see how it's doing.").withColor(0xAAAAAA)));
 		}
@@ -298,7 +298,7 @@ public final class Rooms {
 		if (l == null) { l = new Live(); l.id = id; l.r = r; l.h = home(r); l.nextStock = Life.now + 100; l.nextHint = Life.now + 600; l.retry = Life.now + 30; LIVE.put(id, l); }
 		if (!(lv.getEntity(UUID.fromString(id)) instanceof ItemFrame f) || !r.key.equals(who(f.getItem()))) {
 			if (++l.miss < 3) return;                                             // (the chunk's things may come in after it)
-			away(l); LIVE.remove(id); data.rooms.remove(id); dirty = true; return;
+			Holidays.leaving(lv, l); away(l); LIVE.remove(id); data.rooms.remove(id); dirty = true; return;
 		}
 		l.miss = 0;
 		if (l.scan == null || Life.now - l.scanAt >= 100) { Scan had = l.scan; l.scan = scan(lv, f, r); if (had != null) RoomDays.compare(l, had, near); l.scanAt = Life.now; Holidays.seen(l); news(l); if (l.anchor != null) size(s, l, l.anchor); }
@@ -648,7 +648,7 @@ public final class Rooms {
 		Live host = l.visiting == null ? null : LIVE.get(l.visiting);                              // (the owner: "make sure visiting followers also don't teleport outside of the room they're visiting")
 		Scan where = l.visiting == null ? l.scan : host != null && l.arrived ? host.scan : null;
 		if (Outlook.out(l)) where = null;                                                           // (up on the roof)
-		if (where == null || where.stands.isEmpty() || where.cells.contains(on) || where.cells.contains(on.above())) l.astray = 0;
+		if (where == null || where.stands.isEmpty() || where.cells.contains(on) || where.cells.contains(on.above()) || l.visiting == null && Latch.in(l, on)) l.astray = 0;
 		else if (host != null) { if (++l.astray >= 5) { Vec3 to = spot(host); f.teleportTo(to.x, to.y, to.z); if (l.anchor != null) l.anchor.setPos(to.x, to.y, to.z); l.astray = 0; if (st != null) { st.moveTo = null; st.moveToE = null; } } }
 		else if (++l.astray >= 10) { bring(l); return; }
 		boolean close = near.distanceTo(f) < 14, trance = f.entityTags().contains(Trance.TAG);
@@ -1374,6 +1374,7 @@ public final class Rooms {
 		l.nextAct = Life.now + 140 + rnd(220);
 		String kind = st.r.kind;
 		boolean legs = !Set.of("float", "fish", "serpent", "table").contains(kind) && !l.r.key.equals("gem");
+		if (Town.abed(lv, l) && Life.now >= l.awake && RoomShoes.bed(lv, l, st)) return;   // [feet]
 		if (Town.abed(lv, l) && Life.now >= l.awake && Nests.toBed(lv, l, st, "sleep")) return;
 		if (Town.abed(lv, l) && legs && Life.now >= l.awake && !l.scan.beds.isEmpty()) {
 			for (BlockPos b : l.scan.beds) {
@@ -1424,8 +1425,8 @@ public final class Rooms {
 	static Vec3 spot(Live l) { return l.scan.stands.isEmpty() ? l.host.position() : Vec3.atBottomCenterOf(l.scan.stands.get(rnd(l.scan.stands.size()))); }
 
 	private static void wander(Live l, Life.S st) {
-		Vec3 to = spot(l);
-		if (st != null) task(l, st, "stroll", null, to, 160); else l.host.getNavigation().moveTo(to.x, to.y, to.z, 0.65);
+		Vec3 to = st == null ? null : Latch.out(l); boolean far = to != null; if (!far) to = spot(l);
+		if (st != null) task(l, st, "stroll", null, to, far ? 300 : 160); else l.host.getNavigation().moveTo(to.x, to.y, to.z, 0.65);
 	}
 
 	/** into the middle of its room, now */
@@ -1696,12 +1697,17 @@ public final class Rooms {
 		if (home) a.add(Hearts.btn(Component.literal("Bring them to the frame").withColor(0xFFE08A), "Stuck somewhere, or out visiting? " + i.name() + " is put right here.", CODE + 2, 200));
 		if (l.h != null) a.add(Hearts.btn(Component.literal(sign ? "Take down \"Do Not Disturb\"" : "Do Not Disturb").withColor(sign ? 0xFFE3B0 : 0xD0A8A8), sign ? "Visitors are welcome again." : "No other follower calls here, and " + i.name() + " doesn't go calling. You can come in whenever you like.", CODE + 8, 200));
 		if (l.h != null) a.add(Hearts.btn(Component.literal(l.h.handsOff ? "Buttons and levers: hands off" : "Buttons and levers: they may").withColor(l.h.handsOff ? 0xD0A8A8 : 0xB8E0A0), l.h.handsOff ? i.name() + " leaves the buttons and levers in here alone. Press to let them." : "Now and then " + i.name() + " presses a button or pulls a lever in here, out of curiosity. Press to stop that.", CODE + 9, 200));
+		if (l.h != null) a.add(Hearts.btn(Component.literal(l.h.shutIn ? "Doors and gates: hands off" : "Doors and gates: they may").withColor(l.h.shutIn ? 0xD0A8A8 : 0xB8E0A0), l.h.shutIn ? i.name() + " leaves shut doors and gates shut. Press to let them." : i.name() + " opens doors and fence gates to get about, and shuts the gates after. Press to stop that.", CODE + 24, 200));
 		if (home) a.add(Hearts.btn(Component.literal("Decorations").withColor(0xFFE08A), "Christmas, Halloween, Easter, or whatever the calendar says; and what's up and what isn't.", CODE + 10, 200));
 		if (r.key.equals("ava") && Footwear.casual(r.owner, l.host)) a.add(Hearts.btn(Component.literal("Day clothes: " + (Footwear.out(r.owner) ? "out with you, too" : "only at home")).withColor(0xF4E6CC), "The dress and cardigan Ava changes into at home. She can keep them on when she comes along, or be in her gown.", CODE + 21, 200));   // [feet]
 		if (Week.lost(p)) a.add(Hearts.btn(Component.literal("Ask for another planner").withColor(0xFFD890), "The Weekly Planner: you haven't got it on you, or on your Rat Pack.", CODE + 22, 200));
 		a.add(Hearts.btn(Component.literal("Change their look").withColor(0xFF9AC8), i.name() + "'s wardrobe. What you choose is worn at home too.", CODE + 3, 200));
 		p.openDialog(Holder.direct(new net.minecraft.server.dialog.MultiActionDialog(common, a, Optional.of(new ActionButton(new CommonButtonData(Component.literal("Close"), 150), Optional.empty())), 1)));
 	}
+
+	/** (body/Honours, body/Regalia) whose is that one at home? The stand it's owned by loses the pack's tag for one as soon as its body's made, so its rank read as nothing, and its regalia went (the owner: "As it is now, they vanish") */
+	public static ServerPlayer lord(Entity host) { for (Live l : LIVE.values()) if (l.host == host) return Life.server.getPlayerList().getPlayer(UUID.fromString(l.r.owner)); return null; }
+	public static ArmorStand stand(Entity host) { for (Live l : LIVE.values()) if (l.host == host) return l.anchor; return null; }
 
 	static final int CODE = 99800;
 	private static final Map<UUID, String> PAGE = new HashMap<>();
@@ -1732,6 +1738,8 @@ public final class Rooms {
 			case 8 -> { if (l != null) { Quiet.press(p, l); page(p, id, r); } }
 			case 21 -> { if (l != null && r.key.equals("ava")) { Footwear.out(r.owner, !Footwear.out(r.owner)); page(p, id, r); } }   // [feet]
 			case 22 -> Week.another(p);
+			case 23 -> { if (l != null && l.h != null && l.scan != null) Holidays.press(p, lv, l, 13); }
+			case 24 -> { if (l != null && l.h != null) { l.h.shutIn = !l.h.shutIn; l.scanAt = -1000; dirty = true; page(p, id, r); } }
 			case 9 -> { if (l != null && l.h != null) { l.h.handsOff = !l.h.handsOff; dirty = true; page(p, id, r); } }
 			case 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20 -> { if (l != null && l.h != null && l.scan != null) Holidays.press(p, lv, l, c - CODE - 10); }
 			case 4 -> { if (l != null && l.host != null) RoomDays.ask(p, l); }

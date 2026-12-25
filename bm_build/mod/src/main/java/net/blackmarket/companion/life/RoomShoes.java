@@ -124,7 +124,7 @@ final class RoomShoes {
 	private static final class Coat { boolean trim, bold; int color, second; String name = ""; float yaw; boolean begun; }
 	private static final class Feet {
 		boolean quick, trimNow, show; int nextLook, nextTrim, nextShoes, nextNails, lookAt = -1000; Coat coat; List<BlockPos> racks = List.of(); final Map<BlockPos, Integer> cannot = new HashMap<>();      // (cannot: a shelf it couldn't get to, till when)
-		int guest, until, nextCold; BlockPos rack; int slot; Vec3 spot; float yaw;                                  // (calling on somebody: 1 on its way to leave them, 2 taking them off, 3 done, 4 kept on, 5 going back for them)
+		int guest, until, nextCold, nextBed; BlockPos rack; int slot; Vec3 spot; float yaw;                                  // (calling on somebody: 1 on its way to leave them, 2 taking them off, 3 done, 4 kept on, 5 going back for them)
 	}
 	private static final Map<Rooms.Live, Feet> AT = new WeakHashMap<>();
 	private static Feet of(Rooms.Live l) { return AT.computeIfAbsent(l, x -> new Feet()); }
@@ -354,6 +354,14 @@ final class RoomShoes {
 		return false;
 	}
 
+	/** (Rooms.choose) before bed: true if it's seeing to that first. On the rack; or by its bed, if there isn't a place on one */
+	static boolean bed(ServerLevel lv, Rooms.Live l, Life.S st) {
+		TamableAnimal f = l.host; Feet x = of(l);
+		if (disabled() || !Barefoot.wearer(l.r.key) || l.visiting != null || st.lying != 0 || Barefoot.off(f) || !Barefoot.can(st) || Life.now < x.nextBed) return false;
+		x.nextBed = Life.now + 600;                                                                 // (once: if it comes to nothing, they're off as it lies down: Footwear.asleep)
+		for (BlockPos b : racks(lv, l)) { int k = Barefoot.free(lv, b); if (k < 0 || Life.now < x.cannot.getOrDefault(b, 0)) continue; to(l, st, "ft:off", b, Barefoot.stand(lv, b, k)); return true; }
+		return false;
+	}
 	/** the owner's: "cold floors". Stone, tile, metal or ice under bare feet, and there's a hop, a word, and off to the nearest rug (Celi doesn't mind; it's only the one of them that goes for the rug there is) */
 	private static boolean cold(ServerLevel lv, Rooms.Live l, Life.S st, Feet x, ServerPlayer near) {
 		if (Life.now < x.nextCold || !st.f.onGround() || st.f.isPassenger() || near.distanceTo(st.f) > 16) return false;

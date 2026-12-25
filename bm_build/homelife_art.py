@@ -82,7 +82,7 @@ def ghost():
 
 
 # ---- colored lights, strung along the tops of the walls (life/Holidays.string): one block of wall or three in a row, against the wall behind. The owner: "Red, blue, green, & yellow for Christmas / Black, Orange & Purple for halloween / yellow, blue, & pink for Easter"
-LIGHTS = {'xmas': ('#ff3b3b', '#3f8bff', '#3fe05a', '#ffe14a'), 'halloween': ('#2b2238', '#ff8a1e', '#a24bff'), 'easter': ('#ffe96b', '#6cc4ff', '#ff9ad0')}
+LIGHTS = {'xmas': ('#ff3b3b', '#3f8bff', '#3fe05a', '#ffe14a'), 'halloween': ('#2b2238', '#ff8a1e', '#a24bff'), 'easter': ('#ffe96b', '#6cc4ff', '#ff9ad0'), 'birthday': ('#ff5a6e', '#ffd84a', '#4fc3ff', '#b36bff')}
 def shade(h, k): c = [int(h[i:i + 2], 16) for i in (1, 3, 5)]; return tuple(max(0, min(255, int(v * k + (255 * (k - 1) * .35 if k > 1 else 0)))) for v in c) + (255,)
 def lightsheet():
     """two frames: every other bulb bright, and then the others (it fades from one to the next)"""
@@ -174,14 +174,43 @@ def pillow(): return [box((1, 3.4, 5.6), (15, 12.6, 10.4), 'w'), box((2, 2.6, 6.
 def candle(): return [mid(9, 2.8, 3.6, 'q'), mid(6, 2.6, 3, 'q'), mid(3.6, 3.6, 10, 'w'), box((9.6, 6, 7), (10.4, 9.2, 8.2), 'w'), mid(.6, 10, 11.2, 'd'), mid(1.5, 11, 13, 'o'), mid(.8, 12.6, 14.2, 'y')]
 
 
-def models(): return {'home_facemask': facemask(), 'home_planner': planner(), 'home_star': star(), 'home_mistletoe': mistletoe(), 'home_stockings': stockings(), 'home_canes': canes(), 'home_wreath_h': ring('k', 'd', 'oV', 'o', 'V'), 'home_bats': bats(), 'home_boo': boo(), 'home_grave': grave(), 'home_wreath_e': ring('M', 'h', 'PYLwV', 'P', 'Y'), 'home_eggs': eggs(), 'home_hop': hop(), 'home_bunny': bunny(), 'home_pillow': pillow(), 'home_candle': candle(), 'home_basket': basket(), 'home_tree': tree(), 'home_wreath': wreath(), 'home_present_0': present('r', 'y'), 'home_present_1': present('b', 'w'), 'home_present_2': present('h', 'r'), 'home_broom': broom(), 'home_witch': witch(), 'home_santa': santa(), 'home_ghost': ghost()}
+def balloon(x, y, z, r, k, tx=8, tz=8):
+    e = [box((x - r, y - r * 1.05, z - r), (x + r, y + r * 1.05, z + r), k), box((x - r * .7, y - r * 1.3, z - r * .7), (x + r * .7, y + r * 1.25, z + r * .7), k), box((x - r * 1.15, y - r * .65, z - r * .65), (x + r * 1.15, y + r * .65, z + r * .65), k), box((x - r * .65, y - r * .65, z - r * 1.15), (x + r * .65, y + r * .65, z + r * 1.15), k),
+         box((x - .35, y - r * 1.55, z - .35), (x + .35, y - r * 1.3, z + .35), k), box((x - r * .5, y + r * .3, z - r * 1.2), (x - r * .1, y + r * .75, z - r * 1.1), 'w')]
+    n = 5; top = y - r * 1.55                                                 # (the string: a few short lengths, down to the weight)
+    for i in range(n): a, b = i / n, (i + 1) / n; cx, cz = x + (tx - x) * (a + b) / 2, z + (tz - z) * (a + b) / 2; e.append(box((cx - .1, top + (1.4 - top) * b, cz - .1), (cx + .1, top + (1.4 - top) * a, cz + .1), 'e'))
+    return e
+def balloons(): return [mid(4, 0, 1.4, 'y'), mid(2.6, 1.4, 1.9, 'r')] + balloon(4.7, 10.6, 7.4, 2, 'r') + balloon(11.2, 10, 7, 2, 'b') + balloon(8, 13, 9.2, 2.1, 'y') + balloon(6.4, 8.6, 11, 1.7, 'P') + balloon(10.2, 12.8, 11, 1.6, 'V')
+def streamers():
+    e = [mid(2.4, 15, 16, 'y')]
+    for i, (dx, dz, k) in enumerate(((1, 0, 'r'), (0, 1, 'L'), (-1, 0, 'P'), (0, -1, 'Y'), (.7, .7, 'V'), (-.7, -.7, 'M'))):
+        for j in range(6): r = 1 + j * 1.05; y = 15.2 - 1.9 * j - .5 * (j % 2); s = .9 * math.sin(j * 1.9 + i); e.append(box((8 + dx * r - dz * s - .55, y - 1.9, 8 + dz * r + dx * s - .55), (8 + dx * r - dz * s + .55, y, 8 + dz * r + dx * s + .55), k))
+    return e
+def bunting():
+    e = []
+    for i in range(7):
+        x = 1.6 + i * 2.13; y = 12 - 2.4 * math.sin(math.pi * (i + .5) / 7); k = 'rYLPMoV'[i]
+        e += [box((x - 1.07, y, 7.8), (x + 1.07, y + .4, 8.2), 'w'), box((x - .95, y - 1.4, 7.7), (x + .95, y, 8.3), k), box((x - .6, y - 2.6, 7.75), (x + .6, y - 1.4, 8.25), k), box((x - .25, y - 3.4, 7.8), (x + .25, y - 2.6, 8.2), k)]
+    return e
+def pack(x, y, z, w, h, a, b): return [box((x - w, y, z - w), (x + w, y + h, z + w), a), box((x - w - .1, y - .02, z - .6), (x + w + .1, y + h + .1, z + .6), b), box((x - .6, y - .02, z - w - .1), (x + .6, y + h + .1, z + w + .1), b), box((x - 1.3, y + h, z - .5), (x - .1, y + h + 1, z + .5), b), box((x + .1, y + h, z - .5), (x + 1.3, y + h + 1, z + .5), b)]
+def gifts(): return pack(5, 0, 6, 3.2, 5.6, 'P', 'w') + pack(11.6, 0, 7.6, 2.7, 4.4, 'b', 'y') + pack(7.4, 0, 12, 2.4, 3.4, 'Y', 'r') + pack(5.4, 5.7, 6.2, 2.2, 3.4, 'V', 'y')
+def partyhat(): return [mid(9.4 - i * 1.35, i * 2, i * 2 + 2, 'PLYPLY'[i]) for i in range(6)] + [mid(2.6, 11.6, 14, 'w'), box((6.9, 12, 6.4), (9.1, 13.6, 9.6), 'y'), box((6.4, 12, 6.9), (9.6, 13.6, 9.1), 'y')]
+FLAT = ('home_star', 'home_wreath', 'home_wreath_h', 'home_wreath_e', 'home_wreath_b', 'home_stockings', 'home_boo', 'home_hop', 'home_bunting')
+def held(n):
+    """how it looks as a thing in your pocket and your hand (the world's own are drawn plain, and don't use these)"""
+    gui = {'rotation': [0, 180, 0], 'scale': [.95] * 3} if n in FLAT else {'rotation': [24, 215, 0], 'scale': [.78] * 3}
+    return {'gui': gui, 'ground': {'translation': [0, 3, 0], 'scale': [.45] * 3}, 'thirdperson_righthand': {'rotation': [0, 180, 0], 'translation': [0, 2, 1], 'scale': [.42] * 3}, 'thirdperson_lefthand': {'rotation': [0, 180, 0], 'translation': [0, 2, 1], 'scale': [.42] * 3},
+            'firstperson_righthand': {'rotation': [0, 200, 0], 'translation': [1, 2.5, 0], 'scale': [.42] * 3}, 'firstperson_lefthand': {'rotation': [0, 160, 0], 'translation': [1, 2.5, 0], 'scale': [.42] * 3}}
+
+
+def models(): return {'home_balloons': balloons(), 'home_streamers': streamers(), 'home_bunting': bunting(), 'home_gifts': gifts(), 'home_partyhat': partyhat(), 'home_wreath_b': ring('r', 'b', 'YPLV', 'y', 'r'), 'home_facemask': facemask(), 'home_planner': planner(), 'home_star': star(), 'home_mistletoe': mistletoe(), 'home_stockings': stockings(), 'home_canes': canes(), 'home_wreath_h': ring('k', 'd', 'oV', 'o', 'V'), 'home_bats': bats(), 'home_boo': boo(), 'home_grave': grave(), 'home_wreath_e': ring('M', 'h', 'PYLwV', 'P', 'Y'), 'home_eggs': eggs(), 'home_hop': hop(), 'home_bunny': bunny(), 'home_pillow': pillow(), 'home_candle': candle(), 'home_basket': basket(), 'home_tree': tree(), 'home_wreath': wreath(), 'home_present_0': present('r', 'y'), 'home_present_1': present('b', 'w'), 'home_present_2': present('h', 'r'), 'home_broom': broom(), 'home_witch': witch(), 'home_santa': santa(), 'home_ghost': ghost()}
 
 
 def apply(root):
     A = root + '/assets/bm/'; os.makedirs(A + 'textures/block', exist_ok=True); sheet().save(A + 'textures/block/homelife.png')
     for n, e in models().items():
         for b in e: assert all(-16 <= v <= 32 for v in b['from'] + b['to']), n
-        json.dump({'textures': {'c': 'bm:block/homelife', 'particle': 'bm:block/homelife'}, 'elements': e}, open(A + f'models/item/{n}.json', 'w'), separators=(',', ':'))
+        json.dump({'textures': {'c': 'bm:block/homelife', 'particle': 'bm:block/homelife'}, 'display': held(n), 'elements': e}, open(A + f'models/item/{n}.json', 'w'), separators=(',', ':'))
         json.dump({'model': {'type': 'minecraft:model', 'model': f'bm:item/{n}'}}, open(A + f'items/{n}.json', 'w'), separators=(',', ':'))
     lightsheet().save(A + 'textures/block/homelights.png'); json.dump({'animation': {'interpolate': True, 'frametime': 24}}, open(A + 'textures/block/homelights.png.mcmeta', 'w'))
     spiral().save(A + 'textures/block/hypnotron.png'); json.dump({'animation': {'frametime': 2, 'interpolate': True}}, open(A + 'textures/block/hypnotron.png.mcmeta', 'w'))
