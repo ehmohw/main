@@ -3,7 +3,7 @@ apply(root) is run by gen_rp; on its own (python3 homelife_art.py) it puts them 
 import json, math, os
 from PIL import Image
 
-PAL = {'g': '#2f6b3a', 'h': '#3d8549', 'i': '#24552d', 't': '#6b4a2b', 'y': '#ffd84a', 'r': '#c8343a', 'b': '#3f7fd0', 'w': '#f4f1ea', 'o': '#e58a2e', 'n': '#8a6236', 's': '#d9b45a', 'q': '#c29a3f', 'k': '#2a2333', 'p': '#5b3a86', 'e': '#e8e6f0', 'd': '#17141d', 'P': '#ff9ad0', 'L': '#8fd0ff', 'Y': '#ffe96b', 'C': '#6d4226', 'S': '#8b8f96', 'D': '#6b6f77', 'M': '#7fae5a', 'V': '#a24bff'}
+PAL = {'g': '#2f6b3a', 'h': '#3d8549', 'i': '#24552d', 't': '#6b4a2b', 'y': '#ffd84a', 'r': '#c8343a', 'b': '#3f7fd0', 'w': '#f4f1ea', 'o': '#e58a2e', 'n': '#8a6236', 's': '#d9b45a', 'q': '#c29a3f', 'k': '#2a2333', 'p': '#5b3a86', 'e': '#e8e6f0', 'd': '#17141d', 'P': '#ff9ad0', 'L': '#8fd0ff', 'Y': '#ffe96b', 'C': '#6d4226', 'S': '#8b8f96', 'D': '#6b6f77', 'M': '#7fae5a', 'V': '#a24bff', 'R': '#8e2f2a', 'O': '#c9601f', 'G': '#7a4fa0'}
 KEYS = list(PAL)
 ALL = ('up', 'down', 'north', 'south', 'east', 'west')
 
@@ -82,7 +82,7 @@ def ghost():
 
 
 # ---- colored lights, strung along the tops of the walls (life/Holidays.string): one block of wall or three in a row, against the wall behind. The owner: "Red, blue, green, & yellow for Christmas / Black, Orange & Purple for halloween / yellow, blue, & pink for Easter"
-LIGHTS = {'xmas': ('#ff3b3b', '#3f8bff', '#3fe05a', '#ffe14a'), 'halloween': ('#2b2238', '#ff8a1e', '#a24bff'), 'easter': ('#ffe96b', '#6cc4ff', '#ff9ad0'), 'birthday': ('#ff5a6e', '#ffd84a', '#4fc3ff', '#b36bff')}
+LIGHTS = {'xmas': ('#ff3b3b', '#3f8bff', '#3fe05a', '#ffe14a'), 'halloween': ('#2b2238', '#ff8a1e', '#a24bff'), 'easter': ('#ffe96b', '#6cc4ff', '#ff9ad0'), 'birthday': ('#ff5a6e', '#ffd84a', '#4fc3ff', '#b36bff'), 'thanks': ('#ff8a2e', '#ffc93c', '#d9482b', '#a8622a')}
 def shade(h, k): c = [int(h[i:i + 2], 16) for i in (1, 3, 5)]; return tuple(max(0, min(255, int(v * k + (255 * (k - 1) * .35 if k > 1 else 0)))) for v in c) + (255,)
 def lightsheet():
     """two frames: every other bulb bright, and then the others (it fades from one to the next)"""
@@ -194,8 +194,38 @@ def bunting():
     return e
 def pack(x, y, z, w, h, a, b): return [box((x - w, y, z - w), (x + w, y + h, z + w), a), box((x - w - .1, y - .02, z - .6), (x + w + .1, y + h + .1, z + .6), b), box((x - .6, y - .02, z - w - .1), (x + .6, y + h + .1, z + w + .1), b), box((x - 1.3, y + h, z - .5), (x - .1, y + h + 1, z + .5), b), box((x + .1, y + h, z - .5), (x + 1.3, y + h + 1, z + .5), b)]
 def gifts(): return pack(5, 0, 6, 3.2, 5.6, 'P', 'w') + pack(11.6, 0, 7.6, 2.7, 4.4, 'b', 'y') + pack(7.4, 0, 12, 2.4, 3.4, 'Y', 'r') + pack(5.4, 5.7, 6.2, 2.2, 3.4, 'V', 'y')
+# ---- 3.8f: Thanksgiving. The owner: "please add Thanksgiving decor"
+def pumpkin(x, y, z, w, k='o'):
+    h = w * 1.35; return [box((x - w, y, z - w * .62), (x + w, y + h, z + w * .62), k), box((x - w * .62, y, z - w), (x + w * .62, y + h, z + w), k), box((x - w * .84, y + .12, z - w * .84), (x + w * .84, y + h - .12, z + w * .84), 'O'), box((x - .35, y + h, z - .35), (x + .35, y + h + .28 * w + .5, z + .35), 'g')]
+def corn(x, y, z, a): return [box((x - .7, y, z - 2.6), (x + .7, y + 1.4, z + 1.6), 'y', ([x, y + .7, z], 'y', a)), box((x - .95, y - .05, z + .6), (x + .95, y + 1.5, z + 3), 'M', ([x, y + .7, z], 'y', a))]
+def cornucopia():
+    # (a horn of wicker lying on its side, its mouth to the front, and the harvest falling out of it)
+    e = [mid(14, 0, .5, 'R', 12)]
+    for i, (z, w, y, dx) in enumerate(((5.4, 4.5, 0, 0), (7, 4.1, .2, 0), (8.6, 3.5, .6, .2), (10.2, 2.8, 1.4, .5), (11.6, 2.1, 2.6, .9), (12.8, 1.5, 4.2, 1.4), (13.6, 1, 5.8, 2))): c = 'sq'[i % 2] if i else 'n'; e += [box((8 + dx - w, .5 + y + w * .45, z), (8 + dx + w, .5 + y + w * 1.55, z + 1.75), c), box((8 + dx - w * .55, .5 + y, z + .03), (8 + dx + w * .55, .5 + y + 2 * w, z + 1.72), c), box((8 + dx - w * .8, .5 + y + w * .2, z + .015), (8 + dx + w * .8, .5 + y + w * 1.8, z + 1.735), c)]
+    e += [box((4.4, 3.2, 5.2), (11.6, 6.8, 5.6), 't'), box((6, 1.4, 5.22), (10, 8.6, 5.6), 't')]
+    e += pumpkin(5.4, .5, 3.4, 2) + pumpkin(10.9, .5, 4.4, 1.4) + corn(8.4, .5, 2.6, 22.5) + corn(9.6, 2, 4.2, -22.5)
+    for x, y, z, k in ((7.6, 3.2, 4.6, 'r'), (8.9, 4.4, 4.9, 'R'), (7, 4.8, 5, 'M'), (12.6, .5, 2.4, 'r')): e += [box((x - .85, y, z - .85), (x + .85, y + 1.6, z + .85), k), box((x - .15, y + 1.6, z - .15), (x + .15, y + 2.1, z + .15), 't')]
+    for i in range(8): x, y, z = 10.6 + (i * 7 % 3) * .75, .5 + (i // 4) * .75, 1.4 + (i % 3) * .75; e.append(box((x - .42, y, z - .42), (x + .42, y + .84, z + .42), 'G'))
+    return e
+def leaf(x, y, z, k, v, flat=0):
+    # (a maple leaf: a middle, three points, a stem)
+    d = .16; return [box((x - 1, y, z - d), (x + 1, y + 2, z + d), k), box((x - .45, y + 2, z - d), (x + .45, y + 3.1, z + d), k), box((x - 2, y + .7, z - d), (x - 1, y + 1.6, z + d), k), box((x + 1, y + .7, z - d), (x + 2, y + 1.6, z + d), k), box((x - .13, y - 1.1, z - d - .05), (x + .13, y + 2.2, z + d + .05), v)]
+def leaves():
+    e = [box((2, 14.8, 7.6), (14, 15.6, 8.4), 't'), box((7.6, 14.8, 2), (8.4, 15.6, 14), 't'), box((7.7, 15.6, 7.7), (8.3, 16, 8.3), 't')]
+    for x, z, y, k, v in ((2.8, 8, 8.6, 'o', 'O'), (13.2, 8, 5.6, 'r', 'R'), (8, 2.8, 4, 'y', 'q'), (8, 13.2, 9.4, 'R', 't'), (5.4, 5.4, 1.6, 'O', 'R'), (10.6, 10.6, 2.6, 'q', 'n')): e += [box((x - .08, y + 2.8, z - .08), (x + .08, 14.9, z + .08), 'n')] + leaf(x, y, z, k, v)
+    return e
+def turkey():
+    # (paper, for a wall, looking out from its north side)
+    e = []
+    for i, k in enumerate('RroyoOR'):
+        a = math.pi * (i + .5) / 7
+        for j in range(3): c = 3.4 + j * 1.75; x, y = 8 + c * math.cos(a), 5.6 + c * math.sin(a); w = 1.05 + j * .22; e.append(box((x - w, y - w, 7.9 - .04 * i - .3 * (2 - j)), (x + w, y + w, 8.5 + .01 * i + .1 * j), k if j < 2 else 'sywywys'[i]))
+    e += [box((4.9, 1.6, 7), (11.1, 7.6, 8.6), 'C'), box((5.6, .9, 7.1), (10.4, 8.4, 8.6), 'C'), box((6.4, 2.2, 6.8), (9.6, 5.4, 7.1), 'n'), box((6.5, 6.6, 6.6), (9.5, 10.6, 8.4), 'C'), box((6.8, 8.6, 6.4), (7.5, 9.5, 6.7), 'w'), box((8.5, 8.6, 6.4), (9.2, 9.5, 6.7), 'w'), box((7, 8.7, 6.3), (7.4, 9.2, 6.5), 'd'), box((8.6, 8.7, 6.3), (9, 9.2, 6.5), 'd'),
+          box((7.4, 7.6, 5.9), (8.6, 8.4, 6.7), 'o'), box((7.05, 6, 6.2), (7.75, 7.7, 6.6), 'r'), box((6.2, 0, 7.4), (6.8, 1.2, 8), 'o'), box((9.2, 0, 7.4), (9.8, 1.2, 8), 'o'), box((6.2, 10.4, 6.5), (9.8, 11, 8.6), 'k'), box((6.9, 11, 6.7), (9.1, 12.8, 8.4), 'k'), box((6.9, 11, 6.6), (9.1, 11.5, 8.5), 'y')]
+    return e
+def harvest(): return [box((1.4, 0, 4), (12, 6, 12), 'y'), box((3.2, -.05, 3.9), (4.2, 6.1, 12.1), 'r'), box((9.2, -.05, 3.9), (10.2, 6.1, 12.1), 'r'), box((1.3, 2.2, 3.95), (12.1, 2.6, 12.05), 'q'), box((1.3, 4.2, 3.95), (12.1, 4.6, 12.05), 'q')] + pumpkin(6.4, 6, 8, 3.1) + pumpkin(12.6, 0, 4, 2.2) + pumpkin(10.4, 6, 9.6, 1.4, 'w')[:2] + [box((10.1, 7.8, 9.3), (10.7, 8.7, 9.9), 'g')] + leaf(3.2, .9, 3.6, 'r', 'R') + corn(13.4, 0, 9.4, 22.5)
 def partyhat(): return [mid(9.4 - i * 1.35, i * 2, i * 2 + 2, 'PLYPLY'[i]) for i in range(6)] + [mid(2.6, 11.6, 14, 'w'), box((6.9, 12, 6.4), (9.1, 13.6, 9.6), 'y'), box((6.4, 12, 6.9), (9.6, 13.6, 9.1), 'y')]
-FLAT = ('home_star', 'home_wreath', 'home_wreath_h', 'home_wreath_e', 'home_wreath_b', 'home_stockings', 'home_boo', 'home_hop', 'home_bunting')
+FLAT = ('home_star', 'home_wreath', 'home_wreath_h', 'home_wreath_e', 'home_wreath_b', 'home_stockings', 'home_boo', 'home_hop', 'home_bunting', 'home_wreath_t', 'home_turkey')
 def held(n):
     """how it looks as a thing in your pocket and your hand (the world's own are drawn plain, and don't use these)"""
     gui = {'rotation': [0, 180, 0], 'scale': [.95] * 3} if n in FLAT else {'rotation': [24, 215, 0], 'scale': [.78] * 3}
@@ -203,7 +233,7 @@ def held(n):
             'firstperson_righthand': {'rotation': [0, 200, 0], 'translation': [1, 2.5, 0], 'scale': [.42] * 3}, 'firstperson_lefthand': {'rotation': [0, 160, 0], 'translation': [1, 2.5, 0], 'scale': [.42] * 3}}
 
 
-def models(): return {'home_balloons': balloons(), 'home_streamers': streamers(), 'home_bunting': bunting(), 'home_gifts': gifts(), 'home_partyhat': partyhat(), 'home_wreath_b': ring('r', 'b', 'YPLV', 'y', 'r'), 'home_facemask': facemask(), 'home_planner': planner(), 'home_star': star(), 'home_mistletoe': mistletoe(), 'home_stockings': stockings(), 'home_canes': canes(), 'home_wreath_h': ring('k', 'd', 'oV', 'o', 'V'), 'home_bats': bats(), 'home_boo': boo(), 'home_grave': grave(), 'home_wreath_e': ring('M', 'h', 'PYLwV', 'P', 'Y'), 'home_eggs': eggs(), 'home_hop': hop(), 'home_bunny': bunny(), 'home_pillow': pillow(), 'home_candle': candle(), 'home_basket': basket(), 'home_tree': tree(), 'home_wreath': wreath(), 'home_present_0': present('r', 'y'), 'home_present_1': present('b', 'w'), 'home_present_2': present('h', 'r'), 'home_broom': broom(), 'home_witch': witch(), 'home_santa': santa(), 'home_ghost': ghost()}
+def models(): return {'home_cornucopia': cornucopia(), 'home_wreath_t': ring('o', 'R', 'yrqO', 'R', 'y'), 'home_leaves': leaves(), 'home_turkey': turkey(), 'home_harvest': harvest(), 'home_balloons': balloons(), 'home_streamers': streamers(), 'home_bunting': bunting(), 'home_gifts': gifts(), 'home_partyhat': partyhat(), 'home_wreath_b': ring('r', 'b', 'YPLV', 'y', 'r'), 'home_facemask': facemask(), 'home_planner': planner(), 'home_star': star(), 'home_mistletoe': mistletoe(), 'home_stockings': stockings(), 'home_canes': canes(), 'home_wreath_h': ring('k', 'd', 'oV', 'o', 'V'), 'home_bats': bats(), 'home_boo': boo(), 'home_grave': grave(), 'home_wreath_e': ring('M', 'h', 'PYLwV', 'P', 'Y'), 'home_eggs': eggs(), 'home_hop': hop(), 'home_bunny': bunny(), 'home_pillow': pillow(), 'home_candle': candle(), 'home_basket': basket(), 'home_tree': tree(), 'home_wreath': wreath(), 'home_present_0': present('r', 'y'), 'home_present_1': present('b', 'w'), 'home_present_2': present('h', 'r'), 'home_broom': broom(), 'home_witch': witch(), 'home_santa': santa(), 'home_ghost': ghost()}
 
 
 def apply(root):

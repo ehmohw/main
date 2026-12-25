@@ -1727,7 +1727,7 @@ public final class Rooms {
 
 	/** a button of the page: true if it was one */
 	public static boolean action(ServerPlayer p, int c) {
-		if (c < CODE || c > CODE + 24) return false;
+		if (c < CODE || c > CODE + 25) return false;
 		String id = PAGE.get(p.getUUID());
 		Room r = id == null ? null : data.rooms.get(id);
 		if (r == null || !r.owner.equals(p.getUUID().toString()) || !(p.level() instanceof ServerLevel lv)) return true;
@@ -1751,6 +1751,7 @@ public final class Rooms {
 			case 8 -> { if (l != null) { Quiet.press(p, l); page(p, id, r); } }
 			case 21 -> { if (l != null && r.key.equals("ava")) { Footwear.out(r.owner, !Footwear.out(r.owner)); page(p, id, r); } }   // [feet]
 			case 22 -> Week.another(p);
+			case 25 -> { if (l != null && l.h != null && l.scan != null) Holidays.press(p, lv, l, 15); }
 			case 23 -> { if (l != null && l.h != null && l.scan != null) Holidays.press(p, lv, l, 13); }
 			case 24 -> { if (l != null && l.h != null) { l.h.shutIn = !l.h.shutIn; l.scanAt = -1000; dirty = true; page(p, id, r); } }
 			case 9 -> { if (l != null && l.h != null) { l.h.handsOff = !l.h.handsOff; dirty = true; page(p, id, r); } }

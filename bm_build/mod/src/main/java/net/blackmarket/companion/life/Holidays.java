@@ -53,8 +53,10 @@ final class Holidays {
 	static String season() {
 		if (!forced.isEmpty()) return forced.equals("newyear") ? "xmas" : forced.equals("none") ? "" : forced;
 		int d = date();
-		return d >= 1210 || d <= 102 ? "xmas" : d >= 1020 && d <= 1031 ? "halloween" : easter(LocalDate.now()) ? "easter" : "";
+		return d >= 1210 || d <= 102 ? "xmas" : d >= 1020 && d <= 1031 ? "halloween" : easter(LocalDate.now()) ? "easter" : thanks(LocalDate.now()) ? "thanks" : "";
 	}
+	/** (3.8f) Thanksgiving: the fourth Thursday in November. Up from the 10th till that weekend's over */
+	private static boolean thanks(LocalDate d) { return d.getMonthValue() == 11 && d.getDayOfMonth() >= 10 && !d.isAfter(LocalDate.of(d.getYear(), 11, 1).with(java.time.temporal.TemporalAdjusters.dayOfWeekInMonth(4, java.time.DayOfWeek.THURSDAY)).plusDays(3)); }
 	/** (the usual reckoning, for the western one) */
 	private static boolean easter(LocalDate now) {
 		int y = now.getYear(), a = y % 19, b = y / 100, c = y % 100, h = (19 * a + b - b / 4 - (b - (b + 8) / 25 + 1) / 3 + 15) % 30, l = (32 + 2 * (b % 4) + 2 * (c / 4) - h - c % 4) % 7, m = (a + 11 * h + 22 * l) / 451;
@@ -173,22 +175,23 @@ final class Holidays {
 		var common = new net.minecraft.server.dialog.CommonDialogData(Component.literal(i.name() + "'s Decorations").withColor(i.color()), java.util.Optional.empty(), true, false, net.minecraft.server.dialog.DialogAction.CLOSE, List.of(
 			new net.minecraft.server.dialog.body.PlainMessage(Component.literal(t.isEmpty() ? own(l).contains("birthday") ? "Dynamic. It's " + i.name() + "'s birthday month, too: that goes up along with whatever else is." : "Dynamic: they decorate when the holidays come round, and for a birthday." : t.equals("none") ? "No decorations, whatever the season." : "Decorated for " + name(t) + ", all year round." + (sharing(l).size() > 1 ? " (Roommates each choose their own: the two are mixed.)" : "")).withColor(0xFFFFFF), 300),
 			new net.minecraft.server.dialog.body.PlainMessage(Component.literal("Any piece: sneak + right-click to move it, sneak + punch to keep it for yourself (they'll put up another), punch to take it down. Nobody ever minds.").withColor(0x909090), 300)), List.of());
-		List<net.minecraft.server.dialog.ActionButton> a = new ArrayList<>(); String[] all = { "", "xmas", "halloween", "easter", "none", "birthday" }; int[] colors = { 0x9AD0FF, 0x8AE08A, 0xFFA850, 0xFF9AD0, 0xC0C0C0, 0xFFD84A };
-		String[] say = { "The real calendar decides: Christmas, Halloween and Easter, each in its time. And birthdays: up on the day, and for the rest of the month (eight days).", "A tree, wreaths, mistletoe, stockings, and red, blue, green and yellow lights.", "A jack-o'-lantern, bats, a gravestone, and black, orange and purple lights.", "Baskets, eggs, bunnies, flowers, and yellow, blue and pink lights.", "Nothing goes up, ever. Not on a birthday, either.", "Balloons, streamers, bunting, a pile of presents, and lights in every color." };
-		for (int k : new int[] { 0, 1, 2, 3, 5, 4 }) a.add(Hearts.btn(Component.literal((all[k].equals(t) ? "✔ " : "") + (k == 0 ? "Dynamic" : k == 4 ? "None" : k == 5 ? "Birthday" : name(all[k]))).withColor(colors[k]), say[k], k == 5 ? Rooms.CODE + 23 : C + 1 + k, 200));
+		List<net.minecraft.server.dialog.ActionButton> a = new ArrayList<>(); String[] all = { "", "xmas", "halloween", "easter", "none", "birthday", "thanks" }; int[] colors = { 0x9AD0FF, 0x8AE08A, 0xFFA850, 0xFF9AD0, 0xC0C0C0, 0xFFD84A, 0xE0905A };
+		String[] say = { "The real calendar decides: Christmas, Easter, Halloween and Thanksgiving, each in its time. And birthdays: up on the day, and for the rest of the month (eight days).", "A tree, wreaths, mistletoe, stockings, and red, blue, green and yellow lights.", "A jack-o'-lantern, bats, a gravestone, and black, orange and purple lights.", "Baskets, eggs, bunnies, flowers, and yellow, blue and pink lights.", "Nothing goes up, ever. Not on a birthday, either.", "Balloons, streamers, bunting, a pile of presents, and lights in every color.", "A cornucopia, a wreath of leaves, a paper turkey, pumpkins, and orange, gold and red lights." };
+		for (int k : new int[] { 0, 1, 2, 6, 3, 5, 4 }) a.add(Hearts.btn(Component.literal((all[k].equals(t) ? "✔ " : "") + (k == 0 ? "Dynamic" : k == 4 ? "None" : k == 5 ? "Birthday" : name(all[k]))).withColor(colors[k]), say[k], k == 6 ? Rooms.CODE + 25 : k == 5 ? Rooms.CODE + 23 : C + 1 + k, 200));
 		if (!seasons(l).isEmpty()) {
 			a.add(Hearts.btn(Component.literal("Lights: " + (noLights(l) ? "down" : "up")).withColor(noLights(l) ? 0xD0A8A8 : 0xFFE08A), noLights(l) ? "Press to have them back up." : "Press to take them down. The rest stays.", C + 6, 200));
-			a.add(Hearts.btn(Component.literal((seasons(l).size() > 1 ? "Tree, balloons and the like: " : season(l).equals("xmas") ? "Tree: " : season(l).equals("easter") ? "Basket: " : season(l).equals("birthday") ? "Balloons: " : "Jack-o'-lantern: ") + (noTree(l) ? "down" : "up")).withColor(noTree(l) ? 0xD0A8A8 : 0xFFE08A), noTree(l) ? "Press to have it back up." : "Press to take it down. The rest stays.", C + 7, 200));
+			a.add(Hearts.btn(Component.literal((seasons(l).size() > 1 ? "Tree, balloons and the like: " : season(l).equals("xmas") ? "Tree: " : season(l).equals("easter") ? "Basket: " : season(l).equals("birthday") ? "Balloons: " : season(l).equals("thanks") ? "Cornucopia: " : "Jack-o'-lantern: ") + (noTree(l) ? "down" : "up")).withColor(noTree(l) ? 0xD0A8A8 : 0xFFE08A), noTree(l) ? "Press to have it back up." : "Press to take it down. The rest stays.", C + 7, 200));
 			a.add(Hearts.btn(Component.literal("Door, ceiling, wall and floor pieces: " + (Trimmings.allDown(l) ? "down" : "up")).withColor(Trimmings.allDown(l) ? 0xD0A8A8 : 0xFFE08A), "All of the little things at once. (Punch any one of them to take down just that.)", C + 9, 200));
 			a.add(Hearts.btn(Component.literal("One of each for me").withColor(0x9AD0FF), "Something for a door, a ceiling, a wall and the floor, to decorate with yourself.", C + 10, 200));
 			a.add(Hearts.btn(Component.literal("Some lights for me").withColor(0x9AD0FF), "Eight strings of these, to hang on any wall you like.", C + 8, 200));
 		}
 		p.openDialog(net.minecraft.core.Holder.direct(new net.minecraft.server.dialog.MultiActionDialog(common, a, java.util.Optional.of(new net.minecraft.server.dialog.ActionButton(new net.minecraft.server.dialog.CommonButtonData(Component.literal("Close"), 150), java.util.Optional.empty())), 1)));
 	}
-	private static String name(String t) { return t.equals("xmas") ? "Christmas" : t.equals("easter") ? "Easter" : t.equals("birthday") ? "a birthday" : "Halloween"; }
+	private static String name(String t) { return t.equals("xmas") ? "Christmas" : t.equals("easter") ? "Easter" : t.equals("birthday") ? "a birthday" : t.equals("thanks") ? "Thanksgiving" : "Halloween"; }
 	/** its buttons: 0 opens it */
 	static void press(ServerPlayer p, ServerLevel lv, Rooms.Live l, int n) {
 		if (n == 13) theme(l, "birthday");
+		if (n == 15) theme(l, "thanks");
 		if (n >= 1 && n <= 5) theme(l, new String[] { "", "xmas", "halloween", "easter", "none" }[n - 1]);
 		if (n == 6 || n == 7) toggle(lv, l, n == 7);
 		if (n == 9) Trimmings.toggle(l);
@@ -341,10 +344,12 @@ final class Holidays {
 		List<String> have = up(l), news = new ArrayList<>(seasons(l)); news.removeAll(have); String kind = news.isEmpty() ? season(l) : news.get(0);
 		boolean x = kind.equals("xmas"), egg = kind.equals("easter"), cake = kind.equals("birthday");
 		l.h.decked = id(l); Rooms.dirty = true;
-		if (cake) Hobbies.keep(lv, l, "bm:home_partyhat", "Party Hat", "hx", "For somebody's birthday.");
+		boolean fall = kind.equals("thanks");
+		if (fall) Hobbies.keep(lv, l, "bm:home_turkey", "Paper Turkey", "hx", "Gobble.");
+		else if (cake) Hobbies.keep(lv, l, "bm:home_partyhat", "Party Hat", "hx", "For somebody's birthday.");
 		else Hobbies.keep(lv, l, x ? "bm:home_star" : egg ? "bm:home_basket" : new String[] { "minecraft:cobweb", "minecraft:jack_o_lantern", "minecraft:candle" }[Rooms.rnd(3)], x ? "The Star" : egg ? "Easter Eggs" : "Something Spooky", "hx", x ? "Up till January." : egg ? "Hidden, and found again." : "Boo.");
 		Life.gesture(l.host, "point", 34, -1); Life.face(l.host, st.r, "happy", 140);
-		Life.particles(l.host, x ? "minecraft:snowflake" : egg ? "minecraft:happy_villager" : cake ? "minecraft:firework" : "minecraft:smoke", 8);
+		Life.particles(l.host, x ? "minecraft:snowflake" : egg || fall ? "minecraft:happy_villager" : cake ? "minecraft:firework" : "minecraft:smoke", 8);
 		Life.at(l.host, "playsound minecraft:entity.item_frame.add_item neutral @a[distance=..12] ~ ~ ~ 0.8 1");
 		if (x) { Life.at(l.host, "playsound minecraft:block.note_block.bell neutral @a[distance=..14] ~ ~ ~ 0.5 1.5"); if (close && !noTree(l)) RoomDays.owe(near, l.host, l.r.key, "hd.tree", "happy"); }
 		return 100;
@@ -400,6 +405,7 @@ final class Holidays {
 					add(d, stood(lv, v.add(0, k / 2, 0), "bm:home_tree", yaw, k));
 					for (int i = 0; i < 3; i++) { double a = Math.toRadians(yaw + 40 + i * 115); Vec3 q = v.add(Math.cos(a) * 0.46, 0.15, Math.sin(a) * 0.46); if (!l.scan.cells.contains(BlockPos.containing(q))) continue; add(d, stood(lv, q, "bm:home_present_" + i, i * 37f, 0.3)); }
 				} else if (now.equals("easter")) add(d, stood(lv, v.add(0, 0.32, 0), "bm:home_basket", yaw + 20, 0.64));
+				else if (now.equals("thanks")) add(d, stood(lv, v.add(0, 0.47, 0), "bm:home_cornucopia", yours ? yaw : toward(v, Rooms.spot(l)), 0.94));
 				else if (now.equals("birthday")) add(d, stood(lv, v.add(0, 0.7, 0), "bm:home_balloons", yaw, 1.4));
 				else add(d, stood(lv, v.add(0, 0.35, 0), "minecraft:jack_o_lantern", yours ? yaw : toward(v, Rooms.spot(l)), 0.7));
 				l.scan.stands.remove(b);
