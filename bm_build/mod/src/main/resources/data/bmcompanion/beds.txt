@@ -16,7 +16,7 @@ bd.eve: Take it. I've slept on worse. | It's yours. I'll have the chair.
 bd.late: You should've come in sooner. Sleep. | Rest. I'll watch the door.
 bd.woke: You could have asked. I'd have moved. | ...That was warm.
 @cecil
-bd.day: Wait, wait! Check under the pillow first! I leave WANDS in there! | A nap?! In the DAY?! That's genius! That's the best spell there is!
+bd.day: Wait, wait! Check under the pillow first! I leave spellbooks in there! | A nap?! In the DAY?! That's genius! That's the best spell there is!
 bd.eve: Oh! Sure! If the bed starts to float, that's normal! Lean LEFT! | You can have it! It only turned into a boat that ONE time!
 bd.late: Can't sleep either, huh? Me neither! I ate a mushroom! | Shhh! The mattress is asleep! I'm serious! I enchanted it by ACCIDENT!
 bd.woke: Did I get up? Did I get THROWN OUT? Did I turn MYSELF into a couch?! | Kid! I was having a dream where I was GOOD at this!
@@ -61,10 +61,10 @@ bd.eve: I built that bed MESELF! It'll hold ye! It'd hold a HORSE! | Go on, then
 bd.late: Still up?! Ye daft thing! Get under there! | Night shift, eh? I'll keep the hammerin' down. ...To a tap.
 bd.woke: I was JUST off! Ye've nicked me shift AND me bed! | Up ye get, Dennis! Out ye go, Dennis! What a country!
 @pistachio
-bd.day: A daytime lie-down, {sir}! Very wise! I'll draw the curtains. I'll draw them again, properly! | Oh! You've beaten me to the hospital corners!
+bd.day: A daytime lie-down, {{sir}}! Very wise! I'll draw the curtains. I'll draw them again, properly! | Oh! You've beaten me to the hospital corners!
 bd.eve: My bed? Oh, but it's only a small one! Let me warm it! Let me iron it! | You're most welcome to it. I polish things at night, in any case.
-bd.late: Oh, you poor thing. I'll fetch warm milk. I'll fetch it quietly. *CLANG* ...Quite quietly. | You should have rung, {sir}! I'd have carried you!
-bd.woke: Of course, {sir}. I was only asleep in it. I'll do that in the cupboard. | Have I overslept? Have I been REPLACED?!
+bd.late: Oh, you poor thing. I'll fetch warm milk. I'll fetch it quietly. *CLANG* ...Quite quietly. | You should have rung, {{sir}}! I'd have carried you!
+bd.woke: Of course, {{sir}}. I was only asleep in it. I'll do that in the cupboard. | Have I overslept? Have I been REPLACED?!
 @ashur
 bd.day: Are we having a SLEEPOVER?! It's DAYTIME! That's even BETTER! | I pre-warmed it! Is it too hot? Is it ON FIRE?!
 bd.eve: Can I tell you a story? It's got a volcano! It's ALL volcano! | You're in my bed! Hee! Scoot! No? Okay! I'll be the lamp!
@@ -101,7 +101,7 @@ bd.eve: (that's his bed. It's YOUR bed. Everything's yours. Can he be on your le
 bd.late: (he's put his chin on you. It's very quiet. Thump. Thump.) | (he's heard a noise. He's heard a leaf. It's fine. He's told the leaf.)
 bd.woke: (you got him up! To give him the FLOOR! He LOVES the floor!) | (he was in there. He'd only just finished digging it. ...He's not cross. He can't find where he keeps it.)
 @bones
-bd.day: (he taps the clock with a fin. He taps it again.) | (he's drawn a little sign: "RESERVED (shark)")
+bd.day: (he taps the clock with a fin. He taps it again.) | (he circles the bed twice with a polite toothy grin — clearly his spot)
 bd.eve: (he's tucked you in up to the chin, and he's tucked the flower in beside you) | (he goes round and round the bed, very slowly. It's meant to be soothing. It isn't.)
 bd.late: (a fin goes past the end of the bed. It goes back the other way. He's on guard.) | (duuun-dun... he's only looking for his slipper)
 bd.woke: (he's floating exactly where he was, but higher, and offended) | (snap. That was a very small snap. He wants you to know that he COULD.)

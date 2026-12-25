@@ -9,7 +9,7 @@ w.see: {other}? Hello? Anybody home? ...{Their} eyes are going round like PANCAK
 @ava
 w.off: Oh! How odd. I lost a moment. I do hope that it wasn't a good one. | Is it that late? ...No. No, it's only a watch. Goodness.
 w.under: What a pretty old thing... swinging so... so nicely...
-w.deep: And a pound of butter... and candles... and somebody fetch the ducks in... | (she's humming a lullaby, a little too slowly, to nobody) | The soup is very proud of you, dear... | Mind the third stair... it's a Wednesday... | (she curtseys to a tree. She waits. She seems to think it's bowed.)
+w.deep: And a pound of butter... and candles... and somebody fetch the ducks in... | (she's humming a lullaby, a little too slowly, to nobody) | The soup is very proud of you, dear... | Mind the third stair... it's a Wednesday... | (she curtsies to a tree. She waits. She seems to think it's bowed.)
 w.woke: Oh! Your hand's warm. ...Why have I a list? "Ducks, butter, ducks"? | I've been wool-gathering, haven't I? How long? You might have put a blanket round me.
 w.see: Oh, {other}, honey, come back. Somebody pat {them}, gently. It's only a watch.
 @celi
@@ -19,17 +19,17 @@ w.deep: You're all... so NICE... I like your shoes... | I have never been angry 
 w.woke: What. WHAT. Why's everyone looking at me like that. What did I SAY? | If anybody tells anybody what I said about elbows, I will END them.
 w.see: Ha! {other}'s gone! Look at that! ...Okay, it's creepy now. Pet {them} or something.
 @pearlq
-w.off: Bloody - pardon me. For a second there, the deck was moving. | Took a pocket watch off a hypnotist in Tortuga once. Never worked on me then, either.
+w.off: Dang it - pardon me. For a second there, the deck was moving. | Took a pocket watch off a hypnotist in Tortuga once. Never worked on me then, either.
 w.under: Ooh, she swings like a lamp on a... on a slow... slow sea...
 w.deep: How do you do... how do you do... one lump, or two... | (she's got perfect posture. She's pouring invisible tea. Nobody's ever seen her pour tea.) | I should never dream of swearing... golly... gosh... crumpets... | All ashore that's going... ashore... that's going... | (she's steering. There's no wheel. She's giving way to a chicken.)
-w.woke: Hah! What? Who's got the wheel? ...Did I say "crumpets"? You didn't hear that. | Strewth. I dreamed that I was ladylike. HORRIBLE. Never let that happen again.
+w.woke: Hah! What? Who's got the wheel? ...Did I say "crumpets"? You didn't hear that. | Jeez. I dreamed that I was ladylike. HORRIBLE. Never let that happen again.
 w.see: {other}'s gone glassy! I've seen that on a long watch! Quick, a pat on the head brings 'em round!
 @leo
 w.off: ...No. | Put that away.
 w.see: {other}? Wake up. | {They're} not hurt. Just gone.
 @cecil
-w.off: You're trying to hypnotise a WIZARD? With RETAIL? | I was... I was a chicken. For ONE second. Don't tell anybody.
-w.see: Ooh, {other}'s under! Quick, ask {them} where {they} hid my socks! | See, that's why I never look at jewellery.
+w.off: You're trying to hypnotize a WIZARD? With RETAIL? | I was... I was a chicken. For ONE second. Don't tell anybody.
+w.see: Ooh, {other}'s under! Quick, ask {them} where {they} hid my socks! | See, that's why I never look at jewelry.
 @kw
 w.off: You'd put MY eyes in a spin? I invented that. | How rude. It very nearly worked.
 w.see: So easy. No whispering, no grudges. A WATCH. I've wasted a thousand years. | {other}'s head is quite empty in there. It's rather peaceful. Do wake {them}.
@@ -37,7 +37,7 @@ w.see: So easy. No whispering, no grudges. A WATCH. I've wasted a thousand years
 w.off: I've no time for that. I've no time. That's what it's for, isn't it? Hm. | Get it out of my face. It's got a nice tick, though.
 w.see: Look at {other}. That's how a crowd goes, when somebody shouts the right word. Wake {them} UP.
 @apo
-w.off: I am a SERPENT. We do the hypnotising. | One's eyes simply went for a little walk. They have returned.
+w.off: I am a SERPENT. We do the hypnotizing. | One's eyes simply went for a little walk. They have returned.
 w.see: How restful {other} looks! Do me next. No. No, do NOT do me next.
 @pearl
 w.off: Nice try, pal! I SELL those! | Whoa! Whoa. I nearly gave somethin' away for FREE! Don't EVER do that!
@@ -55,11 +55,11 @@ w.see: I believe {other} has popped out! Shall we leave a card?
 w.off: Escapement's worn. It's losing four seconds an hour. ...What were you trying to do? | Nice movement, that. Swiss?
 w.see: {other}'s stopped. Have you tried winding {them}?
 @pistachio
-w.off: Oh! I came over all faint, {sir}. Fainter. | Is that the time? I've the dusting!
-w.see: Poor {other}. I'll dust round {them}. | Shall I turn down a bed, {sir}? {They've} gone off standing up.
+w.off: Oh! I came over all faint, {{sir}}. Fainter. | Is that the time? I've the dusting!
+w.see: Poor {other}. I'll dust round {them}. | Shall I turn down a bed, {{sir}}? {They've} gone off standing up.
 @ashur
 w.off: Wheeeee! AGAIN! | I got DIZZY! It's like rolling down a hill, but for FREE!
-w.see: Can we draw on {other}'s face? Just a LITTLE moustache?
+w.see: Can we draw on {other}'s face? Just a LITTLE mustache?
 @chef
 w.off: Do not DANGLE things at me! I have a SAUCE on! | For one moment, I put SUGAR in the STEW! In my MIND! Never again!
 w.see: {other} is OVERCOOKED! The eyes, they are like two CINNAMON ROLLS! ...Now I want cinnamon rolls.
@@ -133,7 +133,7 @@ x.gear: Good gracious, how DISTINGUISHED! | One hardly dares to splash!
 @dennis
 x.gear: Who made that? I want to shake their hand. And check their welds. | You don't see work like that any more. You didn't see it THEN.
 @pistachio
-x.gear: Oh, that wants its own cupboard, {sir}! With a little light! | I shall need the GOOD polish.
+x.gear: Oh, that wants its own cupboard, {{sir}}! With a little light! | I shall need the GOOD polish.
 @ashur
 x.gear: THAT'S the best thing you've EVER had! Do something with it! NOW! | Trade you! I've got a rock!
 @chef

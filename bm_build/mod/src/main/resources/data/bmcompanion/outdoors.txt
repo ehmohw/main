@@ -39,7 +39,7 @@ c.boot: That's the only pair I've GOT, you hairy tax collector! | Let him have i
 c.cold: I'm cold-blooded, you understand. In a moment I shall simply STOP. | Do hold still. I'm not embracing you. I am stealing your warmth. | Winter is so dreadfully common.
 c.hot: AH. Yes. Now one can FEEL one's scales. | Don't move me. I'm basking. It's a skill. | This is precisely how a climate ought to behave.
 c.shore: I've claimed this dune. It's mine now. ...You may share the dune. | Every wave bows, just before it gets here. I'd forgotten. | Sand and scales. One gleams for days.
-c.near: Now that is a civilised object. | It has a glow, it has some weight, and it knows its place. I'm almost moved. | One might coil up here. One might very easily be here some time.
+c.near: Now that is a civilized object. | It has a glow, it has some weight, and it knows its place. I'm almost moved. | One might coil up here. One might very easily be here some time.
 @pearl
 c.cold: SMELL that! That's a penguin's idea of a spa! | Now I'm SHARP! Now I could sell a freezer to a - I could sell ANYTHING! | My feet are HAPPY! Look at 'em! They're practically tap-dancin'!
 c.hot: Sweetheart. I'm in a black coat. That I can't take OFF. | I'm a puddle, pal. I'm a puddle in a hat. | Who wants to buy a cloud? 'Cause I'll buy one off YA. NAME A PRICE.
@@ -70,9 +70,9 @@ c.shore: It won't hold! Look at it! You can't shore up a tunnel in THIS! | There
 c.near: Ohh, you beauty. Listen to that. *tap* Solid. | I could talk to this for hours. It's a better listener than most. | Someone's set that dead level. I want to buy them a drink.
 c.boot: OI! Steel toecaps, those! You'll break your TEETH! | That's two coppers of good leather running away from me!
 @pistachio
-c.cold: There's a draught, {sir}! There's a draught going right THROUGH me! | I'd light the fires, if there were fires. If there were WALLS. | I'm seeing my own breath. I don't HAVE breath. Whose is it?
+c.cold: There's a draft, {{sir}}! There's a draft going right THROUGH me! | I'd light the fires, if there were fires. If there were WALLS. | I'm seeing my own breath. I don't HAVE breath. Whose is it?
 c.hot: I shall hang everything out! It'll be dry in no TIME! | I've gone very thin in the middle. You can see right through to the hedge. | Lemonade! I'll make lemonade! I'll drop it, but I'll MAKE it!
-c.shore: I've swept it twice, {sir}, and there's MORE of it. | I've never had a day off. What does one DO? ...Sit? Just SIT? | Oh, the sheets would dry beautifully out here.
+c.shore: I've swept it twice, {{sir}}, and there's MORE of it. | I've never had a day off. What does one DO? ...Sit? Just SIT? | Oh, the sheets would dry beautifully out here.
 c.near: Isn't that nicely kept? I'll only do the corners. | It makes a place, doesn't it, one of these. | I had one just like it! I broke it. It was still my favorite.
 @ashur
 c.cold: I HATE it! It's trying to put me OUT! | Can I make a fire? A little one? A MEDIUM one? | My sparks keep going "fsst"! That's the saddest noise there IS!
@@ -82,7 +82,7 @@ c.near: FIRE! It's one of MINE! Hello! HELLO! | Come and get warm! It's the best
 c.boot: HE'S GOT MY BOOT! HE'S GOT MY BOOT! THIS IS THE BEST GAME EVER! | GO, BENDER, GO! ...Wait, that's MINE!
 @chef
 c.cold: A cold kitchen! A COLD KITCHEN! It is a TRAGEDY with ICICLES! | The butter will not SPREAD! How are we to LIVE?! | I will make soup. I will make it NOW. On my HAND, if I must!
-c.hot: Bah! You call this HOT? I have stood in front of GREASE FIRES! | Sweat! It is SALT! It is FLAVOUR! | The rocks are at a perfect SIZZLE! Who has an EGG?!
+c.hot: Bah! You call this HOT? I have stood in front of GREASE FIRES! | Sweat! It is SALT! It is FLAVOR! | The rocks are at a perfect SIZZLE! Who has an EGG?!
 c.shore: There is sand in the SANDWICH! WHO is responsible for the name of this THING?! | Oysters! There are OYSTERS! And NO LEMON! The world is CRUEL! | I sit. For five minutes. If anything burns, I will KNOW.
 c.near: Look at her. LOOK at her. She draws PERFECTLY. | Somebody has been cooking on this! With LOVE! And too much GARLIC! ...There is no such thing. | Do not talk to me. I am having a MOMENT with this.
 c.boot: He has stolen my SHOE! It is not even SEASONED! | Give it BACK! It has STOCK on it! It is a VINTAGE shoe!
@@ -99,7 +99,7 @@ c.shore: I came to my whole life by way of a beach. A terrible one. I've loved t
 c.near: Now that's a kind thing to have by a door. | It makes it a home, doesn't it? One small thing, looked after. | I'd have had one of these in every window.
 c.boot: Oh, you bad, BAD, lovely dog. | He's only being friendly. He's being friendly at great SPEED.
 @pearlq
-c.cold: Bloody - pardon me. BRISK! | I was told there'd be sunshine. I was told that by me. | Up the rigging! Get the blood moving! ...There's no rigging. Run round that tree!
+c.cold: Dang it - pardon me. BRISK! | I was told there'd be sunshine. I was told that by me. | Up the rigging! Get the blood moving! ...There's no rigging. Run round that tree!
 c.hot: That's more LIKE it! Get some sun on these old bones! | Reminds me of the doldrums, only with something to stand on. | Somebody get me a cold drink and a terrible book.
 c.shore: Oh, THERE you are, you great blue brute. I've missed you. | I could swim to that point and back! I'm GOING to swim to that point and back! | Smell that! Tar, salt, and nobody asking me to sign anything!
 c.near: Good stout bit of work, that. I'd have that aboard. | You could tie a boat to it! ...We don't have a boat. You could tie SOMETHING to it. | I like a room with one of these in it. Means there's a way out.

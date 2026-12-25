@@ -34,7 +34,7 @@ mt.on: Oh, look at you. Stand up straight, sweetheart. ...There. That's how you 
 @pearlq
 mt.on: HA! Two crowns! That's a FLEET, hon! Who are we INVADING?!
 @bloo
-mt.on: Hrn. Horns. Now you pack.
+mt.on: Hrn. Horns. Now you're pack.
 @bender
 mt.on: (he looks at your ears. He looks at his. His tail goes round so hard he falls over)
 @bones
@@ -42,7 +42,7 @@ mt.on: (he sees the fin, does a whole barrel roll, and swims beside you, exactly
 @capshun
 mt.on: "They matched. The narrator had not written that. He read it twice, all the same."
 @kettle
-mt.on: You've got SCRIBBLE HAIR! We're BROTHERS! You have to do my CHORES now!
+mt.on: You've got SCRIBBLE HAIR! We're TWINS! You have to do my CHORES now!
 @henry
 mt.on: (Henry studies your ears. They're acceptable. Henry sits a little closer than usual, and says nothing about it)
 @nia
@@ -52,7 +52,7 @@ mt.on: There. I always thought you had one. Now everybody else can see it.
 @sovereign
 mt.on: YOU WEAR IT, AND NOBODY MADE YOU. I DID NOT KNOW A CROWN COULD BE THAT.
 @glitch
-mt.on: "R3C3PT10N: 0F F1V3 B4RS. W3'R3 0N TH3 S4M3 CH4NN3L."
+mt.on: "R3C3PT10N: 5 0F 5 B4RS. W3'R3 0N TH3 S4M3 CH4NN3L."
 @gdoodle
 mt.on: (HONK. You've finally dressed properly. She walks a lap around you, so that everybody can compare)
 @gem

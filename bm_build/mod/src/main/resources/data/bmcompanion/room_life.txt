@@ -11,7 +11,7 @@ ac.fit: Forty-one! Forty-two! ...Forty-one! Forty-two! | Leo says I've got to do
 ac.dance: You didn't see that. ...Okay, did it look good? | It's called the Jellyfish. You go floppy, and then you go UP!
 ac.ballet: I'm a SWAN! I'm a swan with one leg! No, I've got the other one, it's just BEHIND me! | Mom taught me this! You have to pretend there's a string on your HEAD!
 ac.loaf: I'm being a rug. Rugs don't do homework. | Come and lie on the floor. The ceiling's really good today.
-ac.train: Swish! Swish! ...That vase was like that. | I'm only polishing it. It likes being polished. It told me.
+ac.train: Stance check! Footwork, pivot — ...that vase was already like that. | Keeping my form sharp! Even without the Gem's light, muscle memory counts!
 ac.fart: THAT WAS THE CHAIR! | ...Bender did it. Bender's outside. He did it from OUTSIDE!
 jk.play: Ooh, this one! Turn it up! Can you turn it up? Is there an up? | I picked it for the picture on the front.
 jk.love: This is MY song! This is my SONG! DANCE WITH ME! | It makes my toes go all by themselves!
@@ -35,8 +35,8 @@ ac.tea: It's hot. I'm a Lunar Elf. I'm waiting for it to stop. | Peppermint. Tas
 ac.fit: Sixty. I'm not even breathing hard. ...Shut up. I'm not. | You could join in. Or you could stand there and hold a snack. Up to you.
 ac.dance: Knock FIRST! ...What? It's stretching! It's stretching with a BEAT! | If one word of this gets back to Leo...
 ac.loaf: I've walked a long way to get to this floor. | Do Not Disturb. That's the whole conversation.
-ac.train: You can never have too many arrows. You can have too few. ONCE. | Hear that? That's what sharp sounds like.
-ac.fart: ...Say one word. I dare you. | That was the bowstring.
+ac.train: Keep the spear point sharp. You only get caught dull ONCE. | Hear that? That's what sharp sounds like.
+ac.fart: ...Say one word. I dare you. | That was the floorboards.
 jk.play: This one's got teeth. | Background noise. That's all. I'm not going to hum.
 jk.love: Okay. OKAY. That's good. Leave it on. | They play this one at the Moon Rite. ...Near enough.
 jk.hate: Who picked this? Who HURT them? | I've shot things that sounded better than this.
@@ -122,7 +122,7 @@ gp.tale: Somebody once told me everything, to make me stop looking. I hadn't bee
 gp.gos: {who} lies so prettily. Ask how they slept. | Shall I tell you what {who} dreams about? No? You leaned in, though.
 @demo
 ac.snack: I eat fast. You would, too. | Real butter. Nobody's going to take it off me. Nobody.
-ac.read: I taught myself. Off gravestones. I still go to the end first. | It's all kings, this. Where's the bit about who built the castle?
+ac.read: Dry history, written by cowards. Half of it's censored. | All pomp and excuses. Nothing about what it actually costs to rule.
 ac.tea: Somebody's grandmother gave me this blend. For fixing her roof. | Strong enough to stand the scythe up in.
 ac.fit: You go hungry, you go weak. You go weak, they win. Thirty more. | Up. Down. Same as everybody's fortunes.
 ac.dance: Harvest dance. Every village has got one. ...Stop grinning. | You breathe a word, and I'll reap you a new hat.
@@ -130,7 +130,7 @@ ac.loaf: First chair I've owned. I'm going to sit in it till it knows me. | Nobo
 ac.train: She wants a proper stone. There. Hear her sing? | You look after what looks after you.
 ac.fart: Better out than taxed. | What? The rich do it too. They've just got more curtains.
 jk.play: Working song. You can tell: it's got a back in it. | I had to steal my first one of these. I paid for this. Look. Receipt.
-jk.love: We sang this in the bread queue. | That's it. That's the one that makes your feet angry.
+jk.love: They used to sing this in the lower city. | That's it. That's the one that makes your feet angry.
 jk.hate: That's palace music. I can smell the wig on it. | Turn it off, before it asks me for rent.
 bd.fight: Share and share alike. I'll have the half with the bed on it. | I've not had a bed for twenty years. I'll fight you AND the pillow.
 bd.floor: Give it to the little one. I know how to do floors. | Cold ground, warm coat. I could write you a book.
@@ -151,7 +151,7 @@ ac.fit: I have no knees. This is as far as it goes. | One keeps the coils in tri
 ac.dance: You were meant to be OUT. | That was a gavotte. It is chiefly eyebrows.
 ac.loaf: I am draped. There is a difference. | This patch of sun is mine by right of conquest. I conquered it at noon.
 ac.train: I polish the crown. It does not need it. I do. | One's fangs do not see to themselves.
-ac.fart: ...The late king. He haunts me. In that way, chiefly. | I believe that the floorboards wish to apologize.
+ac.fart: ...Ahem. Pay that no mind. The floorboards here are atrocious. | I believe that the floorboards wish to apologize.
 jk.play: Something with a harpsichord, and no hope in it. | I shall conduct. Try not to look directly at it.
 jk.love: Ah. They played this at my coronation. I had them do it nine times. | At last. Somebody has suffered properly.
 jk.hate: Is it finished? It is NOT finished. It is BEGINNING. | I exiled a man for less than that chorus.
@@ -282,19 +282,19 @@ gp.hello: Here's another pair of hands! Hold this! | {you}! Tell this lot which 
 gp.tale: So the roof goes "crick", and I goes "that's not a GOOD crick" — | {you} dug straight DOWN! I've never been so PROUD or so ANGRY!
 gp.gos: {who} hung a picture wi' ONE nail. ONE. I've not slept. | I like {who}. Load-bearin' sort of person.
 @pistachio
-ac.snack: A crust, sir. I couldn't manage the middle. | I found a biscuit behind the clock. It's been there as long as I have.
-ac.read: A book on stains, sir. I'm on "Gravy." | I dust them, and then I fall in.
-ac.tea: I've made a pot for six, sir. I always do. | Milk first. It's the only thing I've ever been fierce about.
-ac.fit: One must keep supple for the stairs, sir! | Up, two, three! Mind the lamp, two, three! ...I'll get the broom.
-ac.dance: Oh! I was only... polishing, sir. In circles. To music. | The family used to waltz in here. I'm just keeping the floor used to it.
-ac.loaf: I'll be up in a minute, sir. I'm only... airing. | It's a lovely rug from this side.
-ac.train: The silver won't see to itself. I've asked it. | A sharp crease, sir, is a kind of weapon.
-ac.fart: Oh! I do beg your pardon! Oh, I'm so ASHAMED! | That'll be the PIPES, sir. I'll have a word with them. I'll have a word with ME.
-jk.play: Not too loudly, sir. The portraits complain. | I've put on something with a fireplace in it.
-jk.love: Oh, sir. They played this the night they all went away. And the night they came. | I know all the words! There aren't any!
-jk.hate: There's somebody unhappy in that box, sir. Shall I let them out? | It'll curdle the milk.
+ac.snack: A crust, {sir}. I couldn't manage the middle. | I found a biscuit behind the clock. It's been there as long as I have.
+ac.read: A book on stains, {sir}. I'm on "Gravy." | I dust them, and then I fall in.
+ac.tea: I've made a pot for six, {sir}. I always do. | Milk first. It's the only thing I've ever been fierce about.
+ac.fit: One must keep supple for the stairs, {sir}! | Up, two, three! Mind the lamp, two, three! ...I'll get the broom.
+ac.dance: Oh! I was only... polishing, {sir}. In circles. To music. | The family used to waltz in here. I'm just keeping the floor used to it.
+ac.loaf: I'll be up in a minute, {sir}. I'm only... airing. | It's a lovely rug from this side.
+ac.train: The silver won't see to itself. I've asked it. | A sharp crease, {sir}, is a kind of weapon.
+ac.fart: Oh! I do beg your pardon! Oh, I'm so ASHAMED! | That'll be the PIPES, {sir}. I'll have a word with them. I'll have a word with ME.
+jk.play: Not too loudly, {sir}. The portraits complain. | I've put on something with a fireplace in it.
+jk.love: Oh, {sir}. They played this the night they all went away. And the night they came. | I know all the words! There aren't any!
+jk.hate: There's somebody unhappy in that box, {sir}. Shall I let them out? | It'll curdle the milk.
 bd.fight: Oh no, YOU have it! Oh no, you! ...I've warmed it! It's no use to me NOW! | I couldn't POSSIBLY! ...Unless you're sure?
-bd.floor: I'll just stand in the corner with a sheet on. I'm used to it. | The mat's quite comfortable, sir. It says "Welcome."
+bd.floor: I'll just stand in the corner with a sheet on. I'm used to it. | The mat's quite comfortable, {sir}. It says "Welcome."
 v.same: Oh, we've the same {thing}! Shall I dust yours while I'm here? | How nice. They can keep each other company, in spirit.
 v.got: I've {thing} of my own now! I hardly like to use it. I've put a cloth over it.
 bx.mine: Oh dear. There's something in the linen chest that isn't linen. | I'm sure that you didn't mean to. I'll just fold it, and put it with your things.
@@ -305,22 +305,22 @@ gp.hello: Oh, how lovely! Now we're a full table! I'll fetch another cup! | Comp
 gp.tale: I waited by a clock, once, for ever such a long time. And then somebody came. That's the whole story. I'm very fond of it. | {you} said "thank you." I had to go and stand in the pantry.
 gp.gos: {who} hides the crusts. I find them. I never say. | I oughtn't to repeat it, but {who} hums when they think I'm the wardrobe.
 @ashur
-ac.snack: I'm having coal! Do you want some coal? It's CRUNCHY! | I toasted it! I toasted it TOO much! I'm eating it ANYWAY!
-ac.read: I like the ones with pictures! And flaps! I ate the flaps. | I can't read this one. It keeps catching FIRE.
-ac.tea: I boiled it! With my MOUTH! | It's all steam now! Where'd it GO?!
+ac.snack: Toasted marshmallows! Extra crispy — just how I like 'em! | I toasted it! I toasted it TOO much! I'm eating it ANYWAY!
+ac.read: I like the ones with pictures! The Buddies would love this story! | I can't read this one. It keeps catching FIRE.
+ac.tea: Warmed it right up with a spark! Careful, it's hot! | It's all steam now! Where'd it GO?!
 ac.fit: Watch! WATCH! Did you count? You've got to COUNT! | I can do a HUNDRED! ...I did six! Six is nearly!
 ac.dance: You go like THIS, and then you go like THIS, and then you fall OVER! | It's a fire dance! That's any dance I DO!
-ac.loaf: I'm flat! I'm a FLAT dragon! | I'm being quiet. It's really HARD.
-ac.train: ROAR! ...Was that scary? Do you want to hear the scarier one? | I'm practicing my GLARE!
+ac.loaf: Stretching out by the warmth. Best way to spend an afternoon! | I'm being quiet. It's really HARD.
+ac.train: Snap! Crackle! Watch the sparks fly — still got the Fire Sage touch! | I'm practicing my GLARE!
 ac.fart: I DID A FIRE ONE! DID YOU SEE?! | Hee hee hee hee HEE!
 jk.play: I put it in! I put it in the SLOT! | It goes ROUND! Can I go round?
 jk.love: LOUDER! LOUDER! LOUDER! | It's all JUMPY! I'm all JUMPY!
 jk.hate: It's a MONSTER! There's a monster in the BOX! | It's boring! It's BORING! Is it still going?
 bd.fight: I want the WALL side! I want the MIDDLE! I want ALL of it! | I called it I called it I CALLED it!
-bd.floor: I'm a dragon! I'm GUARDING it! | Night night, floor.
+bd.floor: Floor's fine! Warm enough wherever I sit anyway! | Night night, floor.
 v.same: SAME! SAME! We've got the SAME! | Does yours burn? Mine burned! I got ANOTHER one!
 v.got: I GOT one! I got {thing}! It's MINE! LOOK!
-bx.mine: That's my HOARD! You can't put things in a HOARD! ...Is it shiny? You can LEAVE it. | GRRRR! That's me GUARDING! Did you like it?
+bx.mine: Hey, that's my stash! ...Ooh, is it shiny? Okay, you can leave it! | Hands off the treasure chest! Did you like it?
 sh.ad: That's my best rock. That's my other best rock. | I can see it from here! And from HERE! And from UPSIDE DOWN!
 sn.in: Is anybody home? Can I play with your stuff? Nobody said NO! | It smells like {other} in here! ...I sneezed. It smells like toast now.
 sn.out: I only singed a BIT! | I was so good! I only sat on EVERYTHING!
@@ -338,8 +338,8 @@ ac.train: The knife must cut a TOMATO by LOOKING at it! | Wipe! Hone! Wipe! It i
 ac.fart: ...The BEANS! It is a COMPLIMENT to the BEANS! | An AROMA! You are WELCOME!
 jk.play: Music to STIR by! | I put on the ACCORDION! You will ENJOY it!
 jk.love: It is like BUTTER! In the EARS! | YES! This is what a KITCHEN sounds like!
-jk.hate: It is a CAT in a BLENDER! | It is UNDERCOOKED! Take it OUT!
-bd.fight: I rise at FOUR! I need the BED! You rise at NOON! You need a BUCKET! | We FOLD in the middle! Like an OMELETTE!
+jk.hate: It is a FORK on a SKILLET! | It is UNDERCOOKED! Take it OUT!
+bd.fight: I rise at FOUR! I need the BED! You rise at NOON! You need a BUCKET! | We FOLD in the middle! Like an OMELET!
 bd.floor: I will sleep in the PANTRY! With my FRIENDS! | The oven is WARM! I will sleep NEAR the oven! NOT in it! AGAIN!
 v.same: You have {thing}! I have {thing}! We have TASTE! | It is the SAME! But mine has GARLIC on it!
 v.got: I have MY OWN {thing}! It is SEASONED!
@@ -408,7 +408,7 @@ ac.loaf: Sloth! Pure sloth! It's GLORIOUS! | If the Council asks, I'm drowning i
 ac.train: Cutlass wants a lick of the stone. So does my sister's cooking. | Shhhk. Shhhk. Best lullaby in the world.
 ac.fart: HA! That one rattled the PORTHOLES! | Royal decree: that never happened.
 jk.play: A bit of noise! A palace can't STAND a bit of noise! | This was banned in four ports!
-jk.love: Oh, I DROWNED a man to this one! ...Rescued! I meant rescued! | Feet! FEET! They won't KEEP STILL!
+jk.love: Oh, I danced a jig to this one on a rolling deck! Nearly went overboard! | Feet! FEET! They won't KEEP STILL!
 jk.hate: That's what they play before they ask you for money. | Over the side with it!
 bd.fight: I'm the QUEEN! I'm also the AUNT! I outrank you TWICE! | Arm-wrestle you for it. Best of one.
 bd.floor: Floor's flat and it isn't MOVING! That's a luxury berth! | I'll take the rug. I've slept on coils of rope. And on duty.
@@ -514,27 +514,27 @@ gp.hello: "And who should come in, just then, but the hero of the whole thing!" 
 gp.tale: "'It was a dark and stormy night,' he began, and everybody groaned, and leaned in." | "He told the one about {you}. He told it slightly taller than it was."
 gp.gos: "It was said, though not by the narrator, that {who} had cried at the ending." | "{who} was hiding something. The narrator had read ahead."
 @kettle
-ac.snack: I'm eating a cookie! It's going to be a SOGGY cookie! I'm full of WATER! | One for me! And one for the floor! Oops!
+ac.snack: I'm eating a cookie! Crumbly! Wait, it fell right through me! | One for me! And one for the floor! Oops!
 ac.read: I'm reading! I'm reading the BLUE bit! | This is the one with the bear! He's SAD! ...I need a minute.
-ac.tea: It's MY tea! I made it! Out of ME! | Do you want to hold my handle? You can hold my HANDLE!
-ac.fit: One! Slosh! Two! Slosh! Three! ...Has anyone got a cloth? | I'm getting STRONG! I'm going to be a CAULDRON!
-ac.dance: I'm a little teapot! ...I'm a KETTLE, actually! There's no SONG for that! | Wheeeeee! I'm all DIZZY! I'm all FIZZY!
-ac.loaf: I'm off the boil. | I'm being a very small bath.
-ac.train: I'm shining my tummy! You can see your FACE in it! Hello, face! | I practiced whistling! LISTEN! No? Later? LATER!
-ac.fart: That was my LID! ...It wasn't my lid. | Hee hee! It went BLOOP!
+ac.tea: Tea party! I drew a teacup! | Want some pretend tea? It's invisible when I turn sideways!
+ac.fit: One! Jump! Two! Jump! Three! ...I folded in half! | I'm getting STRONG! Look at my stick arms!
+ac.dance: Watch me dance! Now you see me, now I'm sideways, NOW YOU DON'T! | Wheeeeee! I'm all DIZZY! I'm all FIZZY!
+ac.loaf: I'm lying flat! I'm a bookmark now! | Shhh, I'm pretending to be a rug!
+ac.train: Watch me do a cartwheel! ...I'm a pinwheel! | Ta-da! Sideways trick! Bet you couldn't see me! No? Later? LATER!
+ac.fart: That was a paper crinkle! ...Okay, it wasn't. | Hee hee! Excuse me!
 jk.play: I found the one with the BIRDS on it! | Can we have it LOUD? Can we have it loud and then QUIET and then LOUD?
-jk.love: I KNOW this one! La la la! I don't know the WORDS! LA! | It makes my lid go TING!
+jk.love: I KNOW this one! La la la! I don't know the WORDS! LA! | It makes me wanna bounce!
 jk.hate: I don't like it. It's a dark one. Can you hold my hand? | It sounds like when everybody's gone home.
-bd.fight: PLEEEEASE! I'll be ever so small! I'll only leak a BIT! | It's my turn! It's been your turn for a HUNDRED turns!
-bd.floor: It's okay. I've got my blanket. It's a tea towel. It's a BLANKET. | I'm not scared of the floor. ...Is there anything UNDER it?
+bd.fight: PLEEEEASE! I'll be super flat! You won't even notice me! | It's my turn! It's been your turn for a HUNDRED turns!
+bd.floor: It's okay. I've got my blanket. It's a napkin. It's a BLANKET. | I'm not scared of the floor. ...Is there anything UNDER it?
 v.same: You've got one TOO! Can they be FRIENDS? | Mine's called Gerald! What's YOURS called?
 v.got: I've got one! I've got one! I've got one! ...I've got one!
 bx.mine: That's my TREASURE box! There's a button in there! It's my BEST button! | You can put it in if you say the password! ...I forgot the password!
 sh.ad: That's a pebble, and that's a spoon, and that's a DIFFERENT pebble! | I put them in a row! Biggest to nicest!
 sn.in: Hello! It's ME! ...Hello? ...It's still me! | I'll be SO careful! I'm holding my own HANDS!
-sn.out: I left a cookie on the pillow! It's a SURPRISE! | I dripped! Sorry! Bye!
+sn.out: I left a cookie on the pillow! It's a SURPRISE! | I crinkled! Sorry! Bye!
 gp.hello: YAAAAY! It's {you}! Now we can play the game with FIVE! ...How many are we? | I SAVED you a seat! I sat in it, so it's WARM!
-gp.tale: Once upon a time, there was a kettle, and it was ME! The end! ...Do you want it again? | {you} let me hold the MAP! I held it the whole WAY! It was upside DOWN!
+gp.tale: Once upon a time, Ashur wished for a friend, and POP — it was ME! The end! ...Do you want it again? | {you} let me hold the MAP! I held it the whole WAY! It was upside DOWN!
 gp.gos: I know a SECRET about {who}! I'm not allowed to say it's about the CAKE! | {who} let me have the last one! Don't TELL them I told you they're NICE!
 @henry
 ac.snack: (it's his third dinner. He's told nobody about the other two.) | (he eats one. He looks at you. He eats another one, slower.)
@@ -633,7 +633,7 @@ ac.snack: "+2 HUNG3R. 1 D0N'T 3V3N H4V3 4 HUNG3R B4R." | "34T1NG 4 C00K13. 1T 4C
 ac.read: "R34DM3.TXT. N0B0DY 3V3R D03S." | "S3RV3R L0GS. V3RY S4D. 0N3 G00D J0K3."
 ac.tea: "1NPUT: L1QU1D. TH1S 1S 4 B4D 1D34." | "J4V4. G3T 1T? G3T 1T?"
 ac.fit: "PUSH.UP(); PUSH.UP(); ST4CK 0V3RFL0W." | "GR1ND1NG F0R XP."
-ac.dance: "3M0T3 WH33L: STUCK. H3LP. 1T'S KP1ND 0F FUN." | "Y0U W4LK3D 1N 0N 4N UNF1N1SH3D 4N1M4T10N."
+ac.dance: "3M0T3 WH33L: STUCK. H3LP. 1T'S K1ND 0F FUN." | "Y0U W4LK3D 1N 0N 4N UNF1N1SH3D 4N1M4T10N."
 ac.loaf: "SCR33NS4V3R M0D3." | "1DL3.4N1M C0MP1L3D."
 ac.train: "D3FR4GG1NG. 1T T1CKL3S." | "SH4RP3N1NG: 4X 4NT1-4L14S1NG."
 ac.fart: "S0UND.0GG PL4Y3D BY M1ST4K3." | "G4S L34K... 1 M34N M3M0RY L34K."
@@ -650,7 +650,7 @@ sn.in: "NPC N0T F0UND. 3XPL0R1NG R00M." | "PR3SS X T0 L00K 1N DR4W3R. ...1 D1D N
 sn.out: "R00M CL34R3D. S3CR3TS F0UND: 0 0F 3." | "1 CL1PP3D THR0UGH TH3 W4LL 0N TH3 W4Y 0UT. 1T'S F1N3."
 gp.hello: "PL4Y3R 1 H4S J01N3D TH3 L0BBY! PL4Y3R 1!!" | "MULT1PL4Y3R! M4X P4RTY S1Z3! M4X!"
 gp.tale: "4ND TH3N TH3 FL00R D1DN'T L04D. S0 W3 F3LL. F0R TW0 D4YS." | "{you} P1CK3D TH3 FR13ND 0PT10N. 1 D1DN'T KN0W TH3R3 W4S 0N3."
-gp.gos: "{who} S4V3-SC3NS. 1'V3 S33N TH3 L0GS." | "H1DD3N ST4T: {who}'S H34RT 1S M4X."
+gp.gos: "{who} S4V3-SCUMS. 1'V3 S33N TH3 L0GS." | "H1DD3N ST4T: {who}'S H34RT 1S M4X."
 @gdoodle
 ac.snack: (she's eaten the bread. She's eaten the crumbs. She's eating the plate.) | (HONK! Somebody else had one too! She counted!)
 ac.read: (she's looking for herself in it. She isn't in it. She's thrown it.) | (it's a very good book. It's got gold on the edges. She's eaten the edges.)
@@ -675,7 +675,7 @@ gp.hello: (HONK HONK HONK HONK! She's run right into your legs! THAT'S how pleas
 gp.tale: (there's flapping. There's a chase. There's a bit where she does all the voices, and they're all HONK.) | (it's the one where she won. They're all the one where she won.)
 gp.gos: (she tells you, behind one wing. It's a honk. It's a very SCANDALOUS honk.) | (she looks at {who}. Honk honk honk, go her shoulders.)
 @gem
-ac.snack: :3 (it's drawn a doughnut. It's drawn a bite out of it.) | ^o^ ...nom
+ac.snack: :3 (it's drawn a doughnut. It's drawn a bite out of it.) | ^o^ (munching happily)
 ac.read: o_o ...O_O ...T_T ...:D | (it's coloring in all the o's)
 ac.tea: :) c[_] | (it's drawn steam coming off it, and now it won't stop coming)
 ac.fit: >_< 1... >_< 2... x_x | (it draws itself with enormous arms)
@@ -714,7 +714,7 @@ bd.floor: I'll be quite all right in the basket. | A good thick rug. I made it. 
 v.same: Snap, dear! Same {thing}! Somebody's cut us from the same cloth. | There's a thread between yours and mine. I could show you.
 v.got: I've {thing} of my own, now. I've knitted it a hat.
 bx.mine: That's the button box, dear. That's not a button. | Oh, you've got yourself tangled up with my things! Hold still!
-sh.ad: A little dolly under each. Keeps the draft off. | I've threaded them all together, so that nobody gets lost.
+sh.ad: A little doily under each. Keeps the draft off. | I've threaded them all together, so that nobody gets lost.
 sn.in: Coo-ee, it's only me! ...I'll just darn this curtain. | Nobody in. I'll follow the thread, and see where {other}'s got to.
 sn.out: I've left a pair of socks. They looked like a socks sort of person. | There. Two holes mended, and nobody any the wiser.
 gp.hello: There's the last thread! Now it's a proper weave! | Come in, dear, sit, sit, hold this wool!

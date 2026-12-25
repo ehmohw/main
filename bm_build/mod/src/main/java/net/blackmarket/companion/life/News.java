@@ -25,7 +25,7 @@ final class News {
 	/** S: you; H: your (his, her, their); Y: you (he, she, they). x, y: whoever, or whatever it was */
 	private static final Map<String, String[]> TELL = Map.of(
 		"boss", new String[] { "S beat x", "S beat x and never even sat down after", "S beat x with one hand", "S beat x with one hand, and it was the wrong hand", "S beat x with H eyes shut, twice" },
-		"close", new String[] { "S nearly didn't make it", "S got knocked flat and got right back up", "S got thrown off a mountain and walked home", "S fought off forty of them with half a heart", "S was gone for a whole minute and came back with a sandwich" },
+		"close", new String[] { "S nearly didn't make it", "S got knocked flat and got right back up", "S got thrown off a mountain and walked home", "S fought off forty of them with half a heart", "S W gone for a whole minute and came back with a sandwich" },
 		"place", new String[] { "S went to x", "S walked into x like Y owned it", "S spent a whole week in x", "S got made mayor of x", "S bought x" },
 		"wish", new String[] { "S kept a promise to x", "S kept a promise to x, and there was crying", "S kept a promise to x, and somebody wrote a song about it" },
 		"fell", new String[] { "x and y aren't speaking", "x and y aren't speaking, and it started with a sandwich", "x and y have drawn a line down the middle of the house" },
@@ -48,7 +48,7 @@ final class News {
 		StringBuilder o = new StringBuilder();
 		for (String w : s.split(" ")) {
 			String end = w.endsWith(",") ? "," : ""; w = w.substring(0, w.length() - end.length());
-			o.append(o.isEmpty() ? "" : " ").append(switch (w) { case "S" -> you ? "you" : me; case "H" -> you ? "your" : "{their}"; case "Y" -> you ? "you" : "{they}"; case "x" -> i.kind.equals("boss") ? Hearts.the(i.x) : i.kind.equals("place") ? Hearts.NAMES.getOrDefault(i.x, i.x) : who ? Ties.name(i.x) : i.x; case "y" -> Ties.name(i.y); default -> w; }).append(end);
+			o.append(o.isEmpty() ? "" : " ").append(switch (w) { case "S" -> you ? "you" : me; case "W" -> you ? "were" : "was"; case "H" -> you ? "your" : "{their}"; case "Y" -> you ? "you" : "{they}"; case "x" -> i.kind.equals("boss") ? Hearts.the(i.x) : i.kind.equals("place") ? Hearts.NAMES.getOrDefault(i.x, i.x) : who ? Ties.name(i.x) : i.x; case "y" -> Ties.name(i.y); default -> w; }).append(end);
 		}
 		return o.toString();
 	}

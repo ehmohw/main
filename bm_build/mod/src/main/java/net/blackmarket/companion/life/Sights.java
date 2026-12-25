@@ -50,14 +50,14 @@ final class Sights {
 			"emma", "That's the gate. That's my gate. ...Sorry. Give me a second.",
 			"ava", "Home. It has kept its shape, at least. More than I did.",
 			"pearlq", "Oh, look at the state of it. Nobody has dusted in an age.",
-			"leo", "I know every stone of this wall. I stood watch on most of them.",
+			"leo", "I know every stone. Stood watch here.",
 			"tul", "They left the lamps out. ...I'll not be sentimental about it.",
-			"celi", "Race you to the fountain! ...What? It's what we always did.",
+			"celi", "Big castle. Bigger dome. Nice craftsmanship, though.",
 			"apo", "I have not been welcome here in a very long time. I shall keep my voice down.",
-			"omega", "So this is what we quarrelled over. It looked larger.",
+			"omega", "So this is what we quarreled over. It looked larger.",
 			"bones", "(he goes very still, then does a fast, joyful lap of the bubble)",
 			"demo", "Big shiny house. My family would've loved it. That's not a compliment.",
-			"capshun", "\"See? Wasn't always underwater. I TOLD everyone.\"",
+			"capshun", "\"'Not always underwater,' the narrator noted, with quiet vindication.\"",
 			"*", "A whole castle, down here. And the sea just... holding its breath over it.",
 			"~", "(looks up at the water where the sky should be)");
 		add(PLACES, "leo_fort",
@@ -69,22 +69,22 @@ final class Sights {
 		add(PLACES, "tul_ship",
 			"tul", "Mind the third plank. She bites. ...Hello, old girl.",
 			"leo", "His ship. Stay by me on the deck.",
-			"celi", "It's freezing! Who lives on a boat with no fire?",
+			"celi", "Now THIS is weather. Finally, a ship with some bite to it.",
 			"*", "The lanterns are lit. Who's lighting the lanterns?",
-			"~", "(sniffs the frost on the rail, and takes the paw back quickly)");
+			"~", "(recoils from the biting frost on the rail)");
 		add(PLACES, "om_palace",
 			"omega", "My palace. You may look at the throne. You may not sit in it.",
 			"pistachio", "The Palace! Oh, the carpets - forgive me, I must straighten something.",
 			"apo", "My brother's house. He always did build tall when he was unhappy.",
-			"ava", "I was a guest here, once. The dinners were dreadful.",
+			"ava", "So much silence in one hall. I hope he found peace at last.",
 			"*", "It's a palace for one. That's a lonely lot of rooms.");
 		add(PLACES, "black_market",
 			"cecil", "Keep your hands where people can see them, and your coins where they can't.",
 			"dennis", "Smell that? That's money. Old money. Under the floor.",
 			"bender", "(his nose goes one way, his tail another; he has already stolen something)",
 			"demo", "Finally. Honest crooks.",
-			"leo", "I don't approve of this place. ...The Fence owes me change.",
-			"pearlq", "What a wicked little place. I adore it. Don't tell the court.",
+			"leo", "I don't approve of this place.",
+			"pearlq", "What a wicked little place. I love it. Don't tell the court.",
 			"*", "Stay close in here. Everything has a price, and somebody's always reading the tags.");
 		add(PLACES, "db_snow",
 			"pistachio", "My hat. It was only a hat, and it was frightened. ...Do be careful with whatever's under it.",
@@ -105,13 +105,13 @@ final class Sights {
 		add(PLACES, "p2_frost", "tul", "A proper chill. Somebody up there has good taste, and good aim.", "ashur", "I'm going to melt this whole tower. Watch me.", "*", "The Frostbound Spire. He'll have seen us by now. Keep moving.");
 		add(PLACES, "p2_tide", "ava", "The Sunken Throne. A tyrant's chair. The sea has had better ideas since.", "emma", "That's not one of ours. We'd never put a throne somewhere this mean.", "fishy", "A throne of the wrong period entirely! ...Do duck.", "*", "The Sunken Throne. Something's still sitting in it.");
 		add(PLACES, "p2_hex", "cecil", "Hexwork. Sloppy, showy hexwork. ...Fine, some of it's quite good.", "lightbringer", "They took the light out of this house. Walk near me.", "*", "The Hexbound Cathedral. Don't read anything out loud.");
-		add(PLACES, "p2_keep", "capshun", "\"Wilfrey's Keep! There's a bone to pick here. That's a joke. There are several bones.\"", "bender", "(BONES. SO many bones. He doesn't know where to begin.)", "*", "Wilfrey's Keep. The guard here never went off duty. Not even after.");
+		add(PLACES, "p2_keep", "capshun", "\"Wilfrey's Keep stood ahead. There were, the narrator observed, several bones to pick.\"", "bender", "(BONES. SO many bones. He doesn't know where to begin.)", "*", "Wilfrey's Keep. The guard here never went off duty. Not even after.");
 		add(PLACES, "p2_lucky", "gdoodle", "(she sees the Gilded Roost and stands two inches taller. Finally: taste.)", "dennis", "GOLD! This time it's REALLY gold!", "*", "The Gilded Roost. It feels lucky. That's usually how it gets you.");
 		add(PLACES, "graveyard", "omega", "Good evening, all. ...They never answer. It's restful.", "tul", "Take your hat off, if you've got one. Somebody dug these with care.", "bender", "(he looks at the graves, and at you, and very nobly does not dig)", "nia", "(Nia picks the sunniest headstone, and sits on it)", "*", "Mind the stones. And the ones who are only pretending to be under them.");
-		add(PLACES, "frog_hut", "bones", "(he and the frog look at each other for a long time)", "kettle", "He's got a MOUSTACHE!", "chef", "I do not cook frog. Relax, little sir.", "*", "Is that frog wearing a moustache? ...I'm not going to ask it.");
+		add(PLACES, "frog_hut", "bones", "(he and the frog look at each other for a long time)", "kettle", "He's got a MUSTACHE!", "chef", "I do not cook frog. Relax, little sir.", "*", "Is that frog wearing a mustache? ...I'm not going to ask it.");
 		add(PLACES, "crash_site", "glitch", "\"N0T FR0M H3RE. S4ME.\"", "dennis", "Now THAT'S metalwork. Don't touch it. Let me touch it.", "*", "Whatever this was, it came down hard. And something walked away from it.");
-		add(PLACES, "mothership", "glitch", "\"TH3IR C0MPUTER S4YS H3LLO. 1T 1S LY1NG.\"", "leo", "Vorn. They'll all know we're here the moment one does.", "bloo", "Bad metal. No roots in it.", "*", "It hums. The walls hum. Can we not touch the walls?");
-		add(PLACES, "red_mothership", "leo", "A Dreadnought. These don't take prisoners. Neither do we, today.", "omega", "A warship. At last, somebody who dresses for the occasion.", "*", "This one's red. The red ones are never the friendly ones.");
+		add(PLACES, "mothership", "glitch", "\"TH3IR C0MPUTER S4YS H3LLO. 1T 1S LY1NG.\"", "leo", "Vorn. One spots us, they all know.", "bloo", "Bad metal. No roots in it.", "*", "It hums. The walls hum. Can we not touch the walls?");
+		add(PLACES, "red_mothership", "leo", "A Dreadnought. No prisoners. Stay sharp.", "omega", "A warship. At last, somebody who dresses for the occasion.", "*", "This one's red. The red ones are never the friendly ones.");
 		add(PLACES, "sword_shrine", "emma", "Somebody loved that sword enough to build it a house.", "leo", "Wipe your boots. A blade's resting here.", "lightbringer", "This place was kept, once. It remembers being kept.", "*", "It's quiet in here. The good kind.");
 		add(PLACES, "p200_colossus_forge", "ashur", "Oh, NOW it's warm. Can we live here?", "dennis", "Look at that anvil. LOOK at it.", "*", "Who builds an anvil that size? ...Who swings the hammer?");
 		add(PLACES, "p200_ember_outpost", "cecil", "A rat with a shop in the Nether. That's not courage, that's rent.", "*", "Walls! Real walls! Let's just stand in here a minute.");
@@ -123,18 +123,18 @@ final class Sights {
 		add(PLACES, "dim:undercrown",
 			"lightbringer", "There was a herald before me. This is where he went. Please - go gently with what's left.",
 			"sovereign", "\"I know these chains by their names. ...Stay close. I would not like to be left here twice.\"",
-			"leo", "Swords out. This is the bottom of everything.",
+			"leo", "Trident ready. Bottom of everything.",
 			"emma", "I'm scared. I'm still coming. Both of those.",
 			"*", "It goes down, and down. And it knows we're on the stairs.",
 			"~", "(presses hard against your leg, and doesn't make a sound)");
 		add(PLACES, "dim:hollow", "omega", "A king set to guard a door until he was nothing. I'll not laugh at that one.", "sovereign", "\"He sat above me for so long. I could hear him trying to remember his name.\"", "*", "The Hollow Throne. Somebody's been sitting there far too long.");
-		add(PLACES, "dim:armada", "glitch", "\"1 C4N H34R TH3 H1VE. 1T 1S ALL 0NE V0ICE.\"", "leo", "Their own ground. Eyes everywhere. One pair, by the sound of it.", "celi", "Is that their STAR? They're DRINKING it?", "*", "So this is where they come from. I liked it better when I didn't know.");
-		add(PLACES, "dim:gutter", "cecil", "Ah, the Gutter. I had a bench here once. Better bench than most.", "bender", "(home! Well - near enough. He knows EVERY smell here.)", "pearlq", "I shall need a bath after this. Several.", "*", "Right. In, out, and nobody count anything till we're home.");
+		add(PLACES, "dim:armada", "glitch", "\"1 C4N H34R TH3 H1VE. 1T 1S ALL 0NE V0ICE.\"", "leo", "Their ground. Eyes everywhere. Stay close.", "celi", "Is that their STAR? They're DRINKING it?", "*", "So this is where they come from. I liked it better when I didn't know.");
+		add(PLACES, "dim:gutter", "cecil", "Ah, the Gutter. I had a bench here once. Better bench than most.", "bender", "(home! Well - near enough. He knows EVERY smell here.)", "pearlq", "I'm gonna need a bath after this. Several.", "*", "Right. In, out, and nobody count anything till we're home.");
 
 		TAGS.put("bm.mire", "mire"); TAGS.put("bm.kh_dread", "sentinel"); TAGS.put("bm.udread", "knight"); TAGS.put("bm.monstrosity", "monstrosity");
 		TAGS.put("bm.revenant", "revenant");
-		add(DREAD, "mire", "sovereign", "\"That is what I leave behind when I lean on a place. I am sorry about it.\"", "chef", "THAT is what happens when nobody cleans the pot.", "*", "Dread Mire. Don't let it get round your feet.", "~", "(backs away from it, lifting each foot in disgust)");
-		add(DREAD, "sentinel", "leo", "A Sentinel. That's a knight's stance. Somebody taught it that.", "sovereign", "\"It guards a door I no longer want shut. Forgive it, if you can. Then break it.\"", "*", "Dread Sentinel. Big, slow, and it only has to be right once.");
+		add(DREAD, "mire", "sovereign", "\"THAT IS WHAT I LEAVE BEHIND WHEN I LEAN ON A PLACE. I AM SORRY ABOUT IT.\"", "chef", "THAT is what happens when nobody cleans the pot.", "*", "Dread Mire. Don't let it get around your feet.", "~", "(backs away from it in disgust)");
+		add(DREAD, "sentinel", "leo", "A Sentinel. Knight's stance. Stay sharp.", "sovereign", "\"IT GUARDS A DOOR I NO LONGER WANT SHUT. FORGIVE IT, IF YOU CAN. THEN BREAK IT.\"", "*", "Dread Sentinel. Big, slow, and it only has to be right once.");
 		// (3.6c: Pearlman, everywhere)
 		add(PLACES, "p199_kingdom", "pearl", "Hey, my dock! Best pitch on the whole coast. Five years I worked this dock.");
 		add(PLACES, "leo_fort", "pearl", "Good walls. No sign. Ya gotta have a SIGN, Leo!");
@@ -151,7 +151,7 @@ final class Sights {
 		add(PLACES, "p2_keep", "pearl", "Kid's grandpa's place, huh? Big. Drafty. I'd stage it with cushions.");
 		add(PLACES, "p2_lucky", "pearl", "Gold on the WALLS! They put it on the WALLS!");
 		add(PLACES, "graveyard", "pearl", "(he takes off his hat, and leaves a small, smooth pebble on the nearest stone)");
-		add(PLACES, "frog_hut", "pearl", "That frog owes me for a moustache comb.");
+		add(PLACES, "frog_hut", "pearl", "That frog owes me for a mustache comb.");
 		add(PLACES, "crash_site", "pearl", "Salvage rights! I called it! Everybody heard me call it!");
 		add(PLACES, "mothership", "pearl", "They come from the STARS and nobody packed snacks?");
 		add(PLACES, "red_mothership", "pearl", "The red one's extra. Red's always extra.");
@@ -160,13 +160,13 @@ final class Sights {
 		add(PLACES, "dim:hollow", "pearl", "I don't like the chair. Don't sit in the chair.");
 		add(PLACES, "dim:armada", "pearl", "Ya know what this fleet needs? A penguin. ...No. No, it don't. Let's go home.");
 		add(PLACES, "dim:gutter", "pearl", "My people!");
-		add(DREAD, "knight", "leo", "Dread Knight. Mine.", "tul", "A dead man in good armour. I'll try not to take it personal.", "lightbringer", "There was light in that armour, once.", "*", "Dread Knight. Watch the seams - that's where it's thin.", "~", "(a long, low growl, all the way down)");
+		add(DREAD, "knight", "leo", "Dread Knight. Mine.", "tul", "A dead man in good armor. I'll try not to take it personal.", "lightbringer", "There was light in that armor, once.", "*", "Dread Knight. Watch the seams - that's where it's thin.", "~", "(a long, low growl, all the way down)");
 		add(DREAD, "monstrosity", "chef", "Whatever that is, it has been left out of the icebox.", "celi", "That's not a monster, that's ALL of them!", "*", "That's not one thing. That's several things that lost an argument.");
-		add(DREAD, "revenant", "omega", "Risen without a by-your-leave. No manners in the dead these days.", "tul", "Lie down, friend. It's over. ...No? Right, then.", "*", "It's got up again. Things shouldn't get up red like that.");
+		add(DREAD, "revenant", "omega", "Risen without a by-your-leave. No manners in the dead these days.", "tul", "Lie down, friend. It's over. ...No? Right, then.", "*", "It's gotten up again. Things shouldn't get up red like that.");
 
 		for (String[] b : new String[][] { { "bm.kxboss", "kw" }, { "bm.tuboss", "tul" }, { "bm.apboss", "apo" }, { "bm.omboss", "omega" }, { "bm.dmboss", "demo" }, { "bm.salboss", "lantern" }, { "bm.usov", "sovereign" }, { "bm.avx", "vexis" },
 			{ "bm.boss_hollow", "hollow" }, { "bm.boss_hex", "hex" }, { "bm.boss_tide", "tide" }, { "bm.boss_brood", "brood" }, { "bm.boss_frost", "frost" }, { "bm.boss_keep", "keep" }, { "bm.gvboss", "heist" }, { ChaosGem.BOSS_TAG, "chaos" } }) BOSS_TAGS.put(b[0], b[1]);
-		add(DREAD, "knight", "pearl", "Dread Knight! I got a buyer for that armour, so don't dent it!");
+		add(DREAD, "knight", "pearl", "Dread Knight! I got a buyer for that armor, so don't dent it!");
 		add(DREAD, "mire", "pearl", "It's MUD! It's angry MUD!");
 		add(DREAD, "monstrosity", "pearl", "Okay! That's a big one! I'm gonna be over HERE, bein' supportive!");
 		add(DREAD, "revenant", "pearl", "Pal, ya already closed! Go lie down!");
@@ -189,20 +189,20 @@ final class Sights {
 		add(BOSSES, "chaos", "pearl", "The other one's evil?! There's an EVIL one?!");
 		add(BOSSES, "kw", "emma", "Don't listen to him! Whatever he says to you, DON'T LISTEN!", "demo", "That's my hatred. I'd know it anywhere. Put it down.", "apo", "I made that. Allow me to assist in unmaking it.", "pearl", "Hey, KillerWatt! Still usin' the name, I see!", "leo", "Off the high ground! He strikes from above!", "celi", "Get him wet - wait, no, DON'T get him wet!");
 		add(BOSSES, "tul", "leo", "Tullius. ...It's been a long time. Guard up.", "celi", "Leo's old rival! You two going to talk about it? No? Okay, FIGHTING!", "emma", "He was one of ours, once. Don't hurt him more than you have to.");
-		add(BOSSES, "apo", "ava", "You took my life, serpent. You'll not take another while I stand here.", "omega", "Brother. You look dreadful. Let us get this over with.", "emma", "That's him. That's the one who - stay close. Please.");
+		add(BOSSES, "apo", "ava", "You took my life, serpent. You won't take another while I stand here.", "omega", "Brother. You look dreadful. Let us get this over with.", "emma", "That's him. That's the one who - stay close. Please.");
 		add(BOSSES, "omega", "apo", "Brother! Must we? ...Yes. I suppose we must.", "pistachio", "Your Majesty! Oh - oh dear, he isn't listening. Do mind the vases!");
 		add(BOSSES, "demo", "leo", "He fights dirty. Watch the other hand.", "celi", "The scythe guy! Dibs!");
 		add(BOSSES, "lantern", "ashur", "Finally, something ELSE that's on fire.", "henry", "(Henry looks up. And up. It has too many legs. He tells it so.)", "*", "It's walking over the TREES. Get out from under it!");
 		add(BOSSES, "sovereign", "lightbringer", "Aurel. If any of you is still in there - we came. We came as soon as we could.", "emma", "Everyone we love is up there. So we don't lose. That's all.", "leo", "This is what the oath was for.", "apo", "I have been the monster in a room. Trust me: it can be ended.", "keeper", "\"Every thread you've ever tied is holding you up. Lean on them.\"");
 		add(BOSSES, "vexis", "glitch", "\"0NE V0ICE. CUT TH3 L1NK. TH3N 1T 1S ONLY 0NE.\"", "leo", "Break the link. Then it's just a soldier.", "sovereign", "\"It has never once been alone. It is about to be. Be quick.\"");
-		add(BOSSES, "hollow", "omega", "Stand down, sire. You have kept your watch.", "sovereign", "\"He was my lock. He never knew he was the only one who kept me company.\"", "leo", "He held his post till there was nothing left of him. Finish it kindly.");
+		add(BOSSES, "hollow", "omega", "Stand down, sire. You have kept your watch.", "sovereign", "\"HE WAS MY LOCK. HE NEVER KNEW HE WAS THE ONLY ONE WHO KEPT ME COMPANY.\"", "leo", "He held his post. End it kindly.");
 		add(BOSSES, "hex", "cecil", "Archmage. Who voted? Nobody voted!", "lightbringer", "Put the light back where you found it.");
 		add(BOSSES, "tide", "ava", "Tyrant. There are queens present. Kneel, or be knelt.", "emma", "You don't get to call that a crown!");
 		add(BOSSES, "brood", "henry", "(Henry has decided the big one is his)", "nia", "(Nia's tail is a bottle brush. She does not back up.)", "chef", "TOO MANY LEGS IN THIS KITCHEN!");
 		add(BOSSES, "frost", "tul", "Good shot, are you? So am I.", "leo", "Marksman, up high. Keep something between you and him.");
-		add(BOSSES, "keep", "bender", "(it's a fight. But it's also BONES. He's having the best day.)", "capshun", "\"Oh, he's got a funny bone. All of them, technically.\"");
-		add(BOSSES, "heist", "cecil", "There's always one who actually works here.", "demo", "You grab the loot. I'll take the big one.", "bender", "(growls round a mouthful of somebody's coins)");
-		add(BOSSES, "chaos", "gem", "D: !!", "sovereign", "\"That is not mine. I would like that noted.\"", "keeper", "\"It's every colour, pulled apart. Mind the ends.\"", "emma", "It's like Creativity's gem, but nobody told it to be nice!");
+		add(BOSSES, "keep", "bender", "(it's a fight. But it's also BONES. He's having the best day.)", "capshun", "\"The skeleton had, the narrator noted, several bones to pick.\"");
+		add(BOSSES, "heist", "cecil", "There's always one who actually works here.", "demo", "You grab the loot. I'll take the big one.", "bender", "(growls around a mouthful of somebody's coins)");
+		add(BOSSES, "chaos", "gem", "D: !!", "sovereign", "\"THAT IS NOT MINE. I WOULD LIKE THAT NOTED.\"", "keeper", "\"It's every color, pulled apart. Mind the ends.\"", "emma", "It's like Creativity's gem, but nobody told it to be nice!");
 	}
 
 	/** the line st has for this (its own, or one anyone could say) */
@@ -211,7 +211,7 @@ final class Sights {
 		String s = m.get(st.r.key);
 		if (s != null || own) return s;
 		if ("gem".equals(st.r.key)) return ":O";
-		return m.get(st.r.animal() || "kw".equals(st.r.key) ? "~" : "*");
+		return m.get(st.r.animal() ? "~" : "*");
 	}
 
 	/** who speaks: one with words of its own, before one with anybody's */
@@ -410,10 +410,10 @@ final class Sights {
 	private static final Map<String, String> BOLT = Map.ofEntries(
 		Map.entry("kw", "It thinks I'm still in the scythe. It always comes to look."),
 		Map.entry("emma", "That was RIGHT there! ...Is my hair standing up? It's standing up."),
-		Map.entry("leo", "Too close. I'm the one wearing the metal. Under the trees - no. Not under the trees."),
+		Map.entry("leo", "Too close. Keep off high ground."),
 		Map.entry("celi", "One jellyfish, two jellyfish - okay, that was ZERO jellyfish!"),
 		Map.entry("pearl", "WHOA! Okay! That one's above my price range!"),
-		Map.entry("vexis", "That was four metres away. I would like it to be more metres."),
+		Map.entry("vexis", "That was four meters away. I would like it to be more meters."),
 		Map.entry("tul", "I've ridden out worse on a wetter deck. Not much worse."),
 		Map.entry("cecil", "That wasn't me! ...This time it really wasn't me!"),
 		Map.entry("ashur", "Show-off."),

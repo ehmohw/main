@@ -4,7 +4,7 @@ kettle: You look like you could jump on a MUSHROOM! Do it! Do a jump! | Say the 
 ashur: Can you break bricks with your HEAD? Can you do THAT one? With your HEAD?
 dennis: A tradesman! At last! Got your own wrench?
 glitch: "1-UP! PL4Y3R 1 H4S 3NT3R3D TH3 G4M3!" | "TH3 PR1NC3SS 1S 1N 4N0TH3R PR0J3CT."
-emma: That moustache isn't even REAL! ...Is there a small one?
+emma: That mustache isn't even REAL! ...Is there a small one?
 cecil: So you're a plumber who fights turtles. And they call ME weird.
 nia: (you've got a red hat on. She lives in the red hat.)
 =bomber
@@ -24,7 +24,7 @@ batty: Is that GARLIC? That's just RUDE.
 celi: Okay, the headband? The headband's working.
 henry: (he approves of leather. He's going to scratch it.)
 omega: A hunter of the undead. ...Good evening. I'm with you. Do try to remember that I'm with you.
-pistachio: You won't be hunting ME, will you, sir? I'm only a very SMALL ghost.
+pistachio: You won't be hunting ME, will you, {sir}? I'm only a very SMALL ghost.
 =hero
 emma: You look like the front of a BOOK! A good one! With a dragon!
 capshun: "And there stood the hero, at last, dressed for the cover." | "The narrator had always known. The narrator had, in fact, written it down."
@@ -88,13 +88,13 @@ emma: That's LEO'S! He sleeps next to it! He gave you LEO'S?!
 celi: Three points. Show-off.
 bones: (a fork?! A FORK?! After everything we've been through?!)
 =crescent
-emma: That's just like MINE! We match! Swing it with your tummy, not your arms! | Is she being good? She likes it when you say her name first.
+emma: That's just like MINE! We match! Swing it with your tummy, not your arms! | Careful with that edge! It takes a steady hand to swing one of those!
 leo: Low swing. Let her carry you.
 ava: My girl's got one like that. Go on, then. Show me what you can do with it, and mind your fingers.
 =blunderbuss
 tul: She kicks to port! PORT! The OTHER port! | That's me old girl! She's only ever blown up on me the twice!
 pearl: Whoa, whoa! Point that at somebody who ain't got merchandise!
-pistachio: Outside with that, sir, please! I've only just done the ceiling!
+pistachio: Outside with that, {sir}, please! I've only just done the ceiling!
 pearlq: Oh, now you're talking! Scoot over, I'll show you how to aim it!
 =harpoon
 bones: (he's looking at the harpoon. He's looking at you. He's backing away, very slowly, still smiling.)
@@ -124,7 +124,7 @@ sovereign: BRIGHT. I WILL STAND ON THIS SIDE.
 =tidewarden
 leo: ...That's the Guard's. You've earned it. | I wore that the day I swore in.
 ava: One of our own Wardens. Oh, I thought that I'd never see that blue again.
-emma: You're a WARDEN! Leo! LEO! They're a Warden, like YOU!
+emma: You're a WARDEN! Leo! LEO! {They're} a Warden, like YOU!
 =pearlguard
 pearlq: Pearl's own! MY Pearl's own! Stand up straight, let me look at you! Oh, well DONE!
 emma: That's my family's shell on the front! You're sort of my cousin now!

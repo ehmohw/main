@@ -43,7 +43,7 @@ apo: It becomes mud.
 emma: DELICIOUS mud.
 +emma: Dunk! Dunk! Dunk!
 -apo: I shall try it. Once. In private.
-+apo: Civilisation endures.
++apo: Civilization endures.
 -emma: You're a snake! Your whole MOUTH'S a dunk!
 @leo+celi
 celi: Spear beats trident.
@@ -155,7 +155,7 @@ pearlq: You can't charge for a sea view.
 pearl: It's a FOLDIN' CHAIR and a sea view!
 pearlq: It's MY sea!
 +pearlq: Free chairs! For everyone! By royal decree!
--pearl: She's nationalisin' me! I'm bein' NATIONALISED!
+-pearl: She's nationalizin' me! I'm bein' NATIONALIZED!
 +pearl: Two coppers! Umbrella's extra!
 -pearlq: Blast it. ...It IS a nice chair.
 @ava+pearlq
@@ -197,7 +197,7 @@ ashur: Can I ride on your head?
 bloo: No.
 ashur: I'll hold on to the HORNS!
 bloo: No.
-+ashur: YES! They said YES! You HAVE to!
++ashur: YES! {They} said YES! You HAVE to!
 -bloo: ...Mind the ears.
 +bloo: Hrn. Good.
 -ashur: What about the TAIL?
@@ -246,10 +246,10 @@ cecil: You said you weren't gonna SAY that any more!
 -vexis: ...Chaos. All right. I'm told it's good for me.
 @vexis+emma
 emma: A cloud can so look like a rabbit!
-vexis: It is water vapour.
-emma: It's water vapour shaped like a RABBIT!
+vexis: It is water vapor.
+emma: It's water vapor shaped like a RABBIT!
 vexis: I've been looking for eleven minutes. It is NOT a rabbit.
-+emma: See? They see it too!
++emma: See? {They} see{s} it too!
 -vexis: ...Oh. OH. It's the EARS. It was the ears the whole time.
 +vexis: Thank you. It is plainly a boat.
 -emma: You SAW something! You saw a BOAT! That COUNTS!

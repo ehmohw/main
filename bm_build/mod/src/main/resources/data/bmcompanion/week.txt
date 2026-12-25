@@ -2,7 +2,7 @@
 # wk.gift: the planner, given the first time somebody has a home   wk.on: in the morning ({what}: tea this afternoon, spa night tonight)   sp.say: at spa night (the men, if they come, don't know where to put themselves)
 # mr.in: into a messy room, its own way (Manners.STYLE: helps, scolds, makes its excuses, walks out, or feels right at home)   mr.ow: its guest's just walked out over the state of the place
 @emma
-wk.gift: I made you a PLANNER! It's got all the DAYS in it! I only had to look up one of them! | Here! It's for the week! Everybody's been writing in it! I drew the horse!
+wk.gift: I made you a PLANNER! Every single day organized — I didn't miss a thing! | Here! It's for the week! Everybody's been writing in it! I drew the horse!
 wk.on: Do you know what day it IS?! It's {what}! I've been ready since YESTERDAY! | {what}! It's in the book! That means it's OFFICIAL!
 sp.say: I can't feel my FACE! It's all TINGLY! Is that good?! | Cucumbers go on your EYES? I ate mine. I ate BOTH of mine.
 mr.in: Ooh, it's messy! I'm GOOD at messy! Hold on, {other}, I'll get the broom! | Don't worry, {other}! Mom says a job's only half as long with two! I'll do the FUN half!
@@ -50,7 +50,7 @@ sp.say: Whaddaya mean I gotta stop TALKIN'? It'll CRACK? | This mud, what do the
 mr.in: Now we're talkin', {other}! This ain't a mess, this is INVENTORY! | Nice spread, {other}! You could open a store in here!
 mr.ow: What, you leavin', {other}? I was about to give ya the TOUR! | Everybody's a critic! ...Is it the boxes? It's the boxes.
 @tul
-wk.gift: A ship's log, for the shore! Every day o' the week, charted! | Ye can't sail without a chart, and ye can't live without a planner! So says me wife! Said! Take it!
+wk.gift: A ship's log, for the shore! Every day o' the week, charted! | Ye can't sail without a chart, and ye can't live without a planner! A captain's word on it! Take it!
 wk.on: Batten down, it's {what}! I've combed me beard! Twice! | By me reckonin' it's {what}! An' me reckonin's only been wrong the once! Badly!
 sp.say: They've barnacled me face! An' they've put it there GENTLY! | I'll sit here. I'll not touch anythin'. Is this meant to be in me beard?
 mr.in: A proper lived-in cabin, {other}! I'd not trust a man with a clean one! | Ye've ballast on the deck, {other}! Good! She'll not tip!
@@ -66,7 +66,7 @@ wk.gift: One does like to know where one is in a week! I've had it laminated! In
 wk.on: I say! It's {what}! I've had my water changed specially! | Do correct me if I'm wrong, but it's {what}! I've been bubbling about it all morning!
 sp.say: A face mask! In a TANK! It's simply gone CLOUDY! I can't see a thing! | I'm terribly honored! I haven't the faintest idea what to do with the cucumbers!
 mr.in: Good heavens, {other}, is that the time? I've left my filter running! Lovely to see you! | I won't stay, {other}! I've come over all... elsewhere! Do call when you can find the floor!
-mr.ow: Oh! They've gone! Was it the gravel? I thought the gravel was rather FESTIVE! | Quite understand, {other}! No, no! I'd leave too, if I'd legs!
+mr.ow: Oh! They've gone! Was it the gravel? I thought the gravel was rather FESTIVE! | Quite understand, {other}! A tidy bowl is a happy bowl!
 @dennis
 wk.gift: Ye cannae mine wi'oot a rota! Here's yours! | A wee book for the week! I dug it oot mesel'! Oot a drawer!
 wk.on: Right! It's {what}! I've brushed the gravel oot ma beard! Most of it! | It's {what} the day! Ye'd better no' be late! I'M never late! I'm UNDERNEATH!
@@ -128,11 +128,11 @@ sp.say: (somebody put a cucumber on his nose. He is being SO brave. ...He ate it
 mr.in: (THINGS on the FLOOR! {other} has the BEST room! He rolls in all of it!) | (a crumb! ANOTHER crumb! He's vacuuming, {other}! He's HELPING!)
 mr.ow: (his guest left. He looks at the door. He looks at the mess. He brings the door a stick.) | (tail down. He puts one crumb in the corner. There. Come back, {other}.)
 @bones
-wk.gift: (he sets a planner in your hands, very carefully, as if it might be an egg.) | (he nudges a little book toward you with his nose. There's a dragon drawn on every page.)
+wk.gift: (he sets a planner in your hands, very carefully, as if it might be an egg.) | (he nudges a little seashell toward you with his snout, beaming proudly.)
 wk.on: (he's lying right across the doorway. Nobody's going to miss {what}.) | (his tail thumps once. It's {what}. That's him, excited.)
-sp.say: (it took nine jars, but he's got a face mask on, and he's fast asleep under it.) | (he holds out one enormous claw, and looks at the tiny little brush.)
+sp.say: (it took nine jars, but he's got a face mask on, and he's fast asleep under it.) | (he lifts one broad fin and looks skeptically at the tiny little brush.)
 mr.in: (he makes himself a nest out of everything on {other}'s floor. Perfect.) | (he lies down on the mess. There. {other} can't see it any more.)
-mr.ow: (he watches {other} go, and sighs, and all of the papers blow into the corner.) | (he puts a wing over the crumbs. He's a bit hurt.)
+mr.ow: (he watches {other} go, and sighs, and all of the papers blow into the corner.) | (he sweeps a fin over the crumbs. He's a bit hurt.)
 @capshun
 wk.gift: "'Seven chapters,' he said, holding out the book. 'You'll want to know how the week ends.'" | "It was the sort of gift that came with a ribbon, and a deadline."
 wk.on: "It was {what}. The whole house had read ahead." | "'And so,' he announced, to nobody in particular, 'it was {what}.'"
@@ -142,7 +142,7 @@ mr.ow: "And that, thought our hero, was a very short visit. He swept as he thoug
 @kettle
 wk.gift: I made the WEEK! It's got SEVEN! I put a sticker on all of them! | This is for YOU! It's a book that knows what TOMORROW is!
 wk.on: It's {what}! It's {what}! It's {what}! Is it time YET? | I had a DREAM about {what} and now it IS {what}!
-sp.say: I've got a MASK! Guess who I am! ...No, it's ME! | They made my handle SHINY! Look! I can see YOU in it!
+sp.say: I've got a MASK! Guess who I am! ...No, it's ME! | They gave me a fresh outline! Look how crisp my edges are!
 mr.in: Is this a FORT, {other}?! It's the best fort EVER! | You've got STUFF on the floor, {other}! Can I be stuff?!
 mr.ow: They went HOME? But I didn't show them my BEST crumb! | I'll clean it, {other}! I'll clean it SO fast! Come BACK!
 @henry

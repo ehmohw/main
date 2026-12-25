@@ -15,7 +15,7 @@ paper: List of People I'd Fight ~ Most of the names are crossed out. One's been 
 rabbit_foot: Rabbit's Foot ~ She doesn't believe in luck. Don't touch it.
 @leo
 flint_and_steel: Lamp Lighter ~ Cleaned daily.
-iron_nugget: Spare Buckle ~ Labelled. Of course.
+iron_nugget: Spare Buckle ~ Labeled. Of course.
 paper: Watch Rota ~ Every name on it is his.
 string: Mending Thread ~ Blue, to match.
 bread: Emma's Lunch ~ In case she forgets hers.
@@ -196,7 +196,7 @@ name_tag: "NEW 1T3M (2)" ~ "WH4T H4PP3N3D T0 (1)?"
 cookie: "4CC3PT 4LL C00K13S" ~ "H3 D1D."
 paper: "KN0WN 1SSU3S" ~ "M3. 1T'S JUST M3."
 @gdoodle
-gold_nugget: A Wing Feather, Moulted ~ (worth more than you are. Honk.)
+gold_nugget: A Wing Feather, Molted ~ (worth more than you are. Honk.)
 sunflower: Something Nearly as Golden ~ (NEARLY)
 paper: Portrait (Good Side) ~ (they're all the good side)
 bread: Tribute ~ (she doesn't eat bread. There's a bite out of it.)

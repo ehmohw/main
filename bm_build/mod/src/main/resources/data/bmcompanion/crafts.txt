@@ -30,7 +30,7 @@ sp.do: He has no fear in him at all. It's rather restful. | Nothing in there to 
 dn.bye: You'd like a wall between us. I do know the feeling, {other}. Goodbye. | I'll take my weather elsewhere, {other}.
 @demo
 pn.do: Barley, at sundown. You had to be there. I nearly wasn't. | My brother could paint. I'm only remembering how he held the brush.
-tg.do: We threw for bread, as lads. You learned quick. | One for the crown. One for the taxes.
+tg.do: Steady hand. Not bad, though I've seen sharper. | One for the crown. One for the taxes.
 tg.hit: There's supper. | Still got it, by the look of that.
 sp.do: Nothing personal, friend. You've got the look of a tax man. | Feet first, then the arm. Any farmhand knows that.
 dn.bye: I know that sign. I've hung it myself. Mind yourself, {other}. | I'll be off, {other}. No need to get up.
@@ -65,7 +65,7 @@ tg.hit: HA! Right down the shaft! | There's gold in that!
 sp.do: Come on, ye lanky plank! | I'm goin' for the knees. I'm ALWAYS goin' for the knees.
 dn.bye: Right ye are, {other}. I'll see meself up the ladder. | Roof's low the day, eh? Mind your head, {other}. I'm away.
 @pistachio
-sp.do: Terribly sorry! Ever so sorry! One more, if you don't mind! | I went through him, sir. I do hope he didn't notice.
+sp.do: Terribly sorry! Ever so sorry! One more, if you don't mind! | I went through him, {sir}. I do hope he didn't notice.
 dn.bye: Of course, {other}. I was only just thinking of drifting off. | I'll let myself out, {other}. Through the wall, so as not to disturb the door.
 @ashur
 pn.do: I have to go FAST! The corner's smoking! | It's a sunset! I'm using a LOT of orange!

@@ -92,13 +92,13 @@ o.off: Back to one's own bowl! Bliss!
 @dennis
 t.meet: Which shift are you? | That's my pick. ...That's YOUR pick. Same nick in it and everything.
 t.re: You'll want to watch that left knee. It goes in about an hour. | Two of us. Good. We'll be done by tea.
-t.frame: I'm slacking! Look at me! I'm SLACKING! | Good frame, that. Mitred corners. The fella in it's a bit rough.
+t.frame: I'm slacking! Look at me! I'm SLACKING! | Good frame, that. Mitered corners. The fella in it's a bit rough.
 t.two: Two {other}s. Right. I'll need a longer list.
 o.new: {outfit}. It's CLEAN. What am I meant to do in something CLEAN?
 o.again: This one's worn in just right.
 o.off: That's better. That's got proper dirt on it.
 @pistachio
-t.meet: Oh! I've a ghost! I mean, I'm - oh, you know what I mean, {sir}, you're ME! | Do you dust the top of the wardrobes, or only the bits people see? ...Oh, thank goodness. Both.
+t.meet: Oh! I've a ghost! I mean, I'm - oh, you know what I mean, {{sir}}, you're ME! | Do you dust the top of the wardrobes, or only the bits people see? ...Oh, thank goodness. Both.
 t.re: After you with the feather duster. | I like what you've done with the sheet.
 t.frame: I've left one of me out! I'm so sorry, I'll put me away directly! | He's gathering dust. I'll just - may I? It's only me.
 t.two: Two {other}s for dinner! I'll lay another place.
@@ -138,7 +138,7 @@ o.new: {outfit}. Oh, it's lovely. I haven't had a new thing since - it's lovely.
 o.again: I was wearing this the day that we laughed so much. Do you remember?
 o.off: There. That's only me, then.
 @pearlq
-t.meet: Bloody - pardon me. Bloody - PARDON us! | Right. Which of us is captain? ...Both. Fine. You take the port side.
+t.meet: Dang it - pardon me. Dang it - PARDON us! | Right. Which of us is captain? ...Both. Fine. You take the port side.
 t.re: Race you up the rigging! | I'd know that hat anywhere! I STOLE that hat!
 t.frame: That's me, stuck indoors. I've had NIGHTMARES like this. | She looks downright royal. I never look like that. It must be the not moving.
 t.two: Two {other}s! That's a crew, near enough!
@@ -203,8 +203,8 @@ o.again: (she came running when she saw which one it was)
 o.off: (wriggle, wriggle, POP. Free!)
 @lightbringer
 t.meet: Two dawns, in one sky. The shadows won't know which way to fall. | I had wondered what it was like, to have me walk into a room. It's quite bright, isn't it?
-t.re: Shine on, sister. I shall take the other half. | Do you doubt, too? ...Oh, good. I thought that it was only me.
-t.frame: A lamp that nobody has lit. Give me a moment with her. | She stands so quietly. I'd forgotten that light can do that.
+t.re: Shine on, friend. I shall take the other half. | Do you doubt, too? ...Oh, good. I thought that it was only me.
+t.frame: A lamp that nobody has lit. Give me a moment. | Standing so quietly. I'd forgotten that light can do that.
 t.two: {other}, and {other} again. The light has a favorite, it seems.
 o.new: {outfit}. I'd thought that light went with everything. Now I am certain.
 o.again: I wore this into the dark once. It did very well.
@@ -223,7 +223,7 @@ t.re: "C0PY 0F M3 (2).3X3" | "M3RG3? N0. H1GH F1V3? Y3S."
 t.frame: "1S TH4T MY S4V3 F1L3?!" | "M3: FR0Z3N. H4V3 Y0U TR13D C0NTR0L-4LT-D3L3T3?"
 t.two: "{other} D3T3CT3D TW1C3. N0T MY F4ULT. TH1S T1M3."
 o.new: "N3W SK1N 3QU1PP3D: {outfit}! R4R1TY: Y3S!"
-o.again: "L04D1NG F4V0UR1T3 PR3S3T..."
+o.again: "L04D1NG F4V0R1T3 PR3S3T..."
 o.off: "R3S3T T0 D3F4ULT. CL4SS1C M3."
 @gdoodle
 t.meet: (HONK?! There is ONE golden goose! There has only EVER been ONE golden - HONK! HONK HONK HONK!) | (they've squared up, necks out. Then each of them sees how good the other one looks.)

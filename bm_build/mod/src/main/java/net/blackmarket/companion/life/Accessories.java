@@ -583,8 +583,9 @@ public final class Accessories {
 			a.add(Hearts.btn(Component.literal(s.label + (has ? " •" : "")).withColor(s.color),
 				"Browse " + s.label.toLowerCase(java.util.Locale.ROOT) + " for " + name + ".", CODE + 10 + s.ordinal(), 200));
 		}
-		if (total > 0) {
-			a.add(Hearts.btn(Component.literal("Take all accessories off (" + total + ")").withColor(0xFF9A9A), "Remove all worn accessories from " + name + ".", CODE + 3, 200));
+		int allWorn = total + (gl != null ? 1 : 0);
+		if (allWorn > 0) {
+			a.add(Hearts.btn(Component.literal("Take all accessories off (" + allWorn + ")").withColor(0xFF9A9A), "Remove all worn accessories and glasses from " + name + ".", CODE + 3, 200));
 		}
 
 		String status = total == 0 && gl == null
@@ -665,10 +666,13 @@ public final class Accessories {
 			load();
 			String w = l.r.owner + "|" + l.r.key;
 			Map<String, String> m = worn.get(w);
-			if (m == null || m.isEmpty()) { hub(p, l); return true; }
+			boolean hasAcc = m != null && !m.isEmpty();
+			boolean hasGl = (l.host != null ? Eyewear.on(l.host) : null) != null;
+			if (!hasAcc && !hasGl) { hub(p, l); return true; }
 			Life.S st = l.host == null ? null : Life.STATES.get(l.host);
 			if (st != null && st.lying != 0) { p.sendOverlayMessage(Component.literal(l.info().name() + " is asleep.").withColor(0xC8B090)); return true; }
-			worn.remove(w); dirty = true;
+			if (hasAcc) { worn.remove(w); dirty = true; }
+			if (hasGl) Eyewear.clear(l, st);
 			if (st != null) {
 				if (!Life.busy(st)) Life.gesture(st.f, "nod", 20, -1);
 				Life.at(st.f, "playsound minecraft:item.armor.equip_leather neutral @a[distance=..10] ~ ~ ~ 0.5 1.2");

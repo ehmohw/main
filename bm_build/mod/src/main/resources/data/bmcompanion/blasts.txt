@@ -24,7 +24,7 @@ bl.hurt: You okay?! How many Cecils do you see? If it's more than one, you're WE
 bl.tnt: Listen to it. It's whispering how long you have. | A little fuse, with such a lot to say. Come away from it. | It wants company at the end. Don't be it.
 bl.boom: Ah. The honest part. | All that patience, and it's over so quickly. | Even the ground flinched. I felt it.
 bl.creep: It hated itself so much that it needed you to see. | It crept all that way to be heard once. | How lonely. How very well done.
-bl.hurt: That one touched you. I dislike that. | You smell of powder. Hold still, and let me look. | You're shaking. I can taste it. Lean on me, and say nothing about it.
+bl.hurt: That one touched you. I dislike that. | You smell of powder. Still breathing? Good. | You're shaking. I can taste the fear from here.
 @demo
 bl.tnt: Fuse! Away from it! AWAY! | I've stood too near one of those. Once. MOVE. | Whoever lit that had better be running.
 bl.boom: That's how a wall comes down. I've seen it done for less. | The rich never hear that sound. They only pay for it. | My ears won't forgive you.
@@ -61,10 +61,10 @@ bl.boom: Now THAT'S a day's diggin' in one go! | Ye could have used a shovel! I'
 bl.creep: Dug a hole, and never shored it up! AMATEUR! | That's no way to open a seam! | He's left it all ragged at the edges. Look at that. Disgraceful.
 bl.hurt: Where's yer HAT?! Ye never wear a HAT! | Sit on that rock. Not THAT rock. That's gold. | Ye've all yer fingers? Grand. Then ye can still dig.
 @pistachio
-bl.tnt: {Sir}! It's hissing, and it isn't the kettle! | Oh dear. Oh dear, oh dear. Shall I take your coat, or shall we RUN? | I'd recommend elsewhere, {sir}! Anywhere elsewhere!
-bl.boom: I shall never get that out of the carpets. | Is that the doorbell? ...No. No, it's all of the doors. | I've come over all of a rattle, {sir}.
-bl.creep: He didn't even wipe his feet. He hasn't any now. | I'd only just swept there. | I'm afraid your guest has left, {sir}. In several directions.
-bl.hurt: You're smudged, {sir}! And that's not all smudge! Sit, sit! | I'll fetch the good bandages! The ones with the lace! | There, there. The room will stop spinning. It did for me. Eventually.
+bl.tnt: {Sir}! It's hissing, and it isn't the kettle! | Oh dear. Oh dear, oh dear. Shall I take your coat, or shall we RUN? | I'd recommend elsewhere, {{sir}}! Anywhere elsewhere!
+bl.boom: I shall never get that out of the carpets. | Is that the doorbell? ...No. No, it's all of the doors. | I've come over all of a rattle, {{sir}}.
+bl.creep: He didn't even wipe his feet. He hasn't any now. | I'd only just swept there. | I'm afraid your guest has left, {{sir}}. In several directions.
+bl.hurt: You're smudged, {{sir}}! And that's not all smudge! Sit, sit! | I'll fetch the good bandages! The ones with the lace! | There, there. The room will stop spinning. It did for me. Eventually.
 @ashur
 bl.tnt: Ooh, a sparkler! ...That's a BIG sparkler! | I want to hold it! No? Why are we RUNNING? | It's counting down! I can count too! ...I don't like counting!
 bl.boom: AGAIN! AGAIN AGAIN AGAIN! | I could do it bigger. I COULD. | Did you see the bit where it went EVERYWHERE?
@@ -111,10 +111,10 @@ bl.boom: "BOOM, wrote the narrator, and underlined it." | "Several paragraphs we
 bl.creep: "It had come a long way to make one point." | "Enter a creeper. Exit a creeper. Exit also the scenery." | "A minor character, determined to leave an impression."
 bl.hurt: "The hero got up. PLEASE. The hero got UP." | "{They} {were} a little burnt round the edges, as all the best books are." | "The narrator blotted at {them}, gently, with his own sleeve."
 @kettle
-bl.tnt: It's whistling! I whistle too! Mine means TEA! What does THAT mean?! | Hot! Hot hot hot! That's TOO hot, and I'm a KETTLE! | Is it a party popper? Is it? It's getting very quick!
-bl.boom: My lid came off! MY LID CAME OFF! | I didn't do it! I was over HERE! | Can we do it again, but QUIETER?
-bl.creep: He was all steam and no spout! You've got to let it OUT! | He only wanted to be friends! He was just really BAD at it! | Bye, green man! ...Oh. Where'd he go?
-bl.hurt: You're all smoky! I'll get you a blanket! And a cookie! | Don't cry! I'M not crying! That's steam! | I'll kiss it better! Ow. You're hotter than ME!
+bl.tnt: It's hissing! Why is it HISSING?! Run! | Hot! Hot hot hot! Paper does NOT like fire! | Is it a party popper? Is it? It's getting very quick!
+bl.boom: Whoa!! That blew me sideways! I'm flat as a pancake! | I didn't do it! I was over HERE! | Can we do it again, but QUIETER?
+bl.creep: He puffed right up and POPPED! That's not how you play tag! | He only wanted to be friends! He was just really BAD at it! | Bye, green man! ...Oh. Where'd he go?
+bl.hurt: You're all smoky! I'll get you a blanket! And a cookie! | Are you okay?! Don't worry, I'll draw you a Band-Aid! | Ouch! That looked like it really hurt!
 @henry
 bl.tnt: (he's left. He was here, and he's left. That's your warning.) | (his tail's as thick as a broom, and it's pointing at the fuse) | (he gives it one look. He gives you one look. Walk.)
 bl.boom: (every hair he owns is standing up. It takes a while. There's a lot.) | (he washes one paw, very fast, as if nothing happened) | (you've woken him. He'll be bringing this up again.)

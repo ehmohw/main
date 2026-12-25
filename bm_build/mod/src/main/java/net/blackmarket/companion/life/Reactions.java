@@ -218,13 +218,13 @@ final class Reactions {
 							Life.sayText(t, switch (t.r.key) {
 								case "emma" -> "Ooh, nice catch!! Look at that!";
 								case "celi" -> "Ha! Now THAT'S a proper catch!";
-								case "chef" -> "Fresh off the line! Hand it over and I'll sear it up!";
-								case "fishy" -> "...Wait. We're not eating that one right in front of me, are we?";
+								case "chef" -> "Magnifique! Fresh off the line — what a catch!";
+								case "fishy" -> "My word! Quite the haul from the depths, wouldn't you say?";
 								case "gem" -> ":D";
 								case "bender" -> "(tail wagging furiously at the fresh catch!)";
-								case "bones" -> "(snaps eagerly at the fresh fish — happy blubs!)";
+								case "bones" -> "(snaps eagerly at the fresh catch — happy blubs!)";
 								case "henry" -> "(Henry's eyes go wide as saucers — loud purr!)";
-								case "nia" -> "(Nia chirps excitedly at the fish, bell jingling!)";
+								case "nia" -> "(Nia chirps excitedly at the catch, bell jingling!)";
 								case "gdoodle" -> "(flaps her golden wings with an excited HONK!)";
 								case "kw" -> "It thought it had got away. They always do.";
 								default -> t.r.animal() ? "(cheers happily at your catch!)" : "Nice reel! Great catch!";
@@ -235,10 +235,10 @@ final class Reactions {
 							Memory.gain(t, 1);
 						} else {
 							Life.sayText(t, switch (t.r.key) {
-								case "emma" -> "Pfft — hey, maybe someone really needed that soggy old boot!";
+								case "emma" -> "Pfft — well, maybe someone really needed that junk!";
 								case "celi" -> "Hahaha, cleaning up the river one piece of junk at a time!";
 								case "tul" -> "Har! Seen better treasure washed up on a sandbar — cast again!";
-								case "pearl" -> "That's a boot. I can sell a boot. I NEED the other boot.";
+								case "pearl" -> "Salvage! I can sell that. Give me five minutes and a polish.";
 								case "gem" -> "lol";
 								case "bender" -> "(sniffs the soggy catch and sneezes politely)";
 								case "bones" -> "(blinks at the soggy catch with an unimpressed blub)";
@@ -282,7 +282,7 @@ final class Reactions {
 			case "leo" -> "Good eye — " + ore + ". Solid haul.";
 			case "tul" -> "Arr, " + ore + "! Now THAT'S proper plunder!";
 			case "pearl" -> ore + "! Hoo! Now that sells itself!";
-			case "pearlq" -> "Exquisite! Fresh " + ore + " — what a splendid find!";
+			case "pearlq" -> "Whoa! Fresh " + ore + " — now THAT'S a haul!";
 			case "gem" -> ":O !";
 			case "bender" -> "(sniffs the glittering " + ore + " with an approving woof!)";
 			case "bones" -> "(circles the sparkling " + ore + " with happy bubbles!)";
@@ -489,7 +489,7 @@ final class Reactions {
 			case "tul" -> "Cracklin' embers and good company. Now that's a proper camp!";
 			case "pearl" -> "Warm feet, full till. Can't complain. I'll try, gimme a minute.";
 			case "chef" -> "Hold on — if we had skewers I'd be roasting dinner over these coals right now!";
-			case "apo" -> "A humble flame, yet even the sun began as a spark. Rest easy.";
+			case "apo" -> "A modest fire, and a welcome one. Rest while you can.";
 			case "demo" -> "Warmth in the dark... don't get too comfortable, but enjoy the quiet.";
 			case "pearlq" -> "How wonderfully cozy. Let us stay by the firelight a little while longer.";
 			case "gdoodle" -> "(tucks her beak under a golden wing beside the crackling campfire)";
@@ -497,7 +497,7 @@ final class Reactions {
 			case "henry" -> "(Henry curls tightly near the warm embers, purring softly)";
 			case "nia" -> "(Nia loafs contentedly by the firelight, eyes half-closed)";
 			case "bones" -> "(hovers warmly near the crackling fire with a sleepy blub)";
-			case "kw" -> "(hums quietly beside the embers, sparks softening)";
+			case "kw" -> "(watches the embers with cold, unblinking stillness, sparks ticking sharp)";
 			case "gem" -> "^-^";
 			default -> r.animal() ? "(settles comfortably beside the warm campfire)" : "That campfire feels great — nice to slow down and catch our breath.";
 		};
@@ -529,7 +529,7 @@ final class Reactions {
 	}
 
 	private static String placeLine(Roster.F r, String place) {
-		if (r.animal() || "kw".equals(r.key)) {
+		if (r.animal()) {
 			if ("gem".equals(r.key)) {
 				return switch (place) {
 					case "cherry_grove", "mushroom" -> ":D";
@@ -550,10 +550,13 @@ final class Reactions {
 		return switch (place) {
 			case "nether" -> switch (key) {
 				case "emma" -> "Whoa, it's scorching down here! Watch your step around all that lava!";
-				case "celi" -> "No water anywhere down here... let's make this quick, yeah?";
+				case "celi" -> "Too hot down here... I'm an ice elf, let's make this quick.";
+				case "ashur" -> "Now THIS is my kind of weather! Watch the lava, though.";
 				case "leo" -> "Nether heat's brutal. Watch for ghasts.";
 				case "tul" -> "My frost's hissin' in this heat! Good thing I pack extra chill!";
 				case "pearl" -> "I'm a PENGUIN! In the NETHER! Who planned this route?!";
+				case "kw" -> "Fire and ash. Reminds me of what people are like on the inside.";
+				case "glitch" -> "\"N3TH3R_B10M3 L04D3D. H34T_L3V3L: Y3S.\"";
 				default -> "Whew, the Nether never gets any cooler. Stay sharp!";
 			};
 			case "cherry_grove" -> switch (key) {
@@ -584,13 +587,15 @@ final class Reactions {
 			case "leo" -> "My shield is yours. Good to rest.";
 			case "celi" -> "Don't make a big deal out of it, okay? ...I'm really glad you're my partner.";
 			case "pearlq" -> "In all my travels, I have never known finer company than right beside you.";
-			case "apo" -> "Beside you, even the quietest hour shines like noon. Thank you for walking with me.";
+			case "apo" -> "A rare hour of peace. I do not take it for granted.";
 			case "gdoodle" -> "(rests a warm golden wing gently against your shoulder with a soft honk)";
 			case "bender" -> "(folds himself warmly against your side on the cushion with a blissful sigh)";
 			case "henry" -> "(Henry curls up right beside you, purring loud enough to feel)";
 			case "nia" -> "(Nia leans warmly against you, purring softly)";
 			case "bones" -> "(rests his snout gently near your knee with a warm, sleepy blub)";
-			case "kw" -> "(he keeps to your side. He's dimmed himself, so you can see the stars.)";
+			case "kw" -> "(he watches the dark past the firelight, sparks ticking slow and cold)";
+			case "demo" -> "Hmph. Don't mistake a moment's rest for softness.";
+			case "glitch" -> "\"S1TT1NG_T0G3TH3R.3X3... N0 3RR0RS F0UND.\"";
 			case "gem" -> "<3";
 			default -> best.r.animal() ? "(leans warmly beside you on the cushion)" : "Just sitting here together after everything we've been through... wouldn't trade it for anything.";
 		};
@@ -668,7 +673,7 @@ Hearts.remember(p, "close"); for (Life.S c : crew) Hearts.feel(c, -20);
 			case "emma" -> "Not on my watch! Hang on — I've got you!";
 			case "leo" -> "Behind my shield. Now.";
 			case "celi" -> "Hey, don't you dare fall! Back off, all of you!";
-			case "apo" -> "Solar ward! Rise — your light isn't going out here!";
+			case "apo" -> "Hold your ground! You are not falling here while I stand beside you.";
 			case "demo" -> "Tch... stay standing! I'm not done fighting beside you!";
 			case "tul" -> "Hold the line! Catch your breath — I'll shove 'em back!";
 			case "pearl" -> "Hey! HEY! Pick on somebody my size! ...No, wait. Pick on the serpent!";
@@ -678,7 +683,7 @@ Hearts.remember(p, "close"); for (Life.S c : crew) Hearts.feel(c, -20);
 			case "henry" -> "(Henry darts in front of you with a fierce hiss, driving foes back!)";
 			case "nia" -> "(Nia leaps bravely in front of you, hissing fiercely!)";
 			case "gdoodle" -> "(flares her golden wings wide with a thunderous protective HONK!)";
-			case "kw" -> "(crouches over you like a crackling wall of lightning!)";
+			case "kw" -> "(snaps a jagged arc of lightning across the dark — nobody takes his quarry!)";
 			case "gem" -> "(the Gem flares dazzling bright around you: >_< !)";
 			default -> saver.r.animal() ? "(throws itself fiercely between you and the danger!)" : "I've got you! Catch your breath — I won't let you fall!";
 		};

@@ -173,7 +173,7 @@ final class EmmaAxe {
 	}
 
 	private static final List<String> TWIRL = List.of("You've got MY axe! Do the spin! I'll do it too! Ready?", "It looks so SPARKLY on you! Twirl it! Like this!", "Ooh, ooh, hold it up! Higher! ...PERFECT!",
-		"We MATCH! We match we match we match!", "That's my favorite axe, with my favorite person on the end of it!", "Spin with me! Mind the sharp bit!", "Eee! Is it going to be a sparkly sort of day?");
+		"We MATCH! We match we match we match!", "That's my favorite weapon, and my favorite partner wielding it!", "Spin with me! Watch the sharp edge!", "Eee! Is it going to be a sparkly sort of day?");
 
 	static String forceScene(ServerPlayer p) {
 		Life.S emma = findEmma(Life.crew(p), p, 24);

@@ -20,7 +20,7 @@ import java.util.UUID;
 final class Care {
 	private Care() {}
 
-	static final Set<String> HER = Set.of("emma", "celi", "ava", "pearlq", "ashur", "keeper", "lightbringer");
+	static final Set<String> HER = Set.of("emma", "celi", "ava", "pearlq", "ashur", "keeper");
 	private static final Set<String> GROWN = Set.of("ava", "pearlq", "keeper", "emma", "celi");   // [feet]
 	static final Map<String, Integer> LONG = Map.ofEntries(Map.entry("hair", 330), Map.entry("blush", 250), Map.entry("lotion", 200), Map.entry("cream", 260), Map.entry("teeth", 262), Map.entry("clean", 330), Map.entry("loo", 330), Map.entry("lift", 326), Map.entry("cook", 300), Map.entry("stretch", 186), Map.entry("yawn", 58));
 	/** who lifts weights, and what (the owner: "they could shoulder press iron ingots, for example") */
@@ -28,7 +28,7 @@ final class Care {
 	/** what each of them makes: raw, and done. (Out of nowhere: nothing of yours) */
 	private static final Map<String, String> DISH = Map.ofEntries(Map.entry("emma", "potato baked_potato"), Map.entry("celi", "cod cooked_cod"), Map.entry("leo", "beef cooked_beef"), Map.entry("cecil", "potato poisonous_potato"), Map.entry("demo", "potato baked_potato"), Map.entry("dennis", "porkchop cooked_porkchop"), Map.entry("ashur", "chicken charcoal"), Map.entry("pearlq", "salmon cooked_salmon"), Map.entry("tul", "salmon cooked_salmon"), Map.entry("chef", "beef cooked_beef"), Map.entry("ava", "chicken cooked_chicken"), Map.entry("pearl", "beef cooked_beef"), Map.entry("bloo", "mutton cooked_mutton"), Map.entry("fishy", "kelp dried_kelp"));
 	/** who sees to that of a morning (the others: before bed). The owner: "Some followers prefer to clean themselves in the morning, and some do it at night before bed" */
-	private static final Set<String> EARLY = Set.of("celi", "leo", "chef", "pistachio", "omega", "neighbor", "vexis", "capshun", "keeper", "lightbringer", "pearl", "pearlq", "fishy", "henry", "nia", "gdoodle", "bloo");
+	private static final Set<String> EARLY = Set.of("celi", "leo", "chef", "pistachio", "omega", "neighbor", "vexis", "capshun", "keeper", "pearl", "pearlq", "fishy", "henry", "nia", "gdoodle", "bloo");
 
 	private static final class On { final List<String> hid = new java.util.ArrayList<>(); net.minecraft.core.BlockPos by; String what; int at, ticks; SitPose.Rig r; float yaw; Vec3 spot, goal, from, to; int away; double off; boolean eased; net.minecraft.world.entity.decoration.ArmorStand foe; Props.Prop right, left, fly; final java.util.List<Props.Prop> fan = new java.util.ArrayList<>(); String name = ""; double top; }
 	private static final Map<Life.S, On> ON = new HashMap<>();
@@ -42,6 +42,7 @@ final class Care {
 	}
 	/** (RoomLife.choose) which it'll do now, or null */
 	static String choose(ServerLevel lv, Rooms.Live l, Life.S st) {
+		if ("lightbringer".equals(l.r.key)) return null;
 		String w = when(lv, l);
 		if (w == null || st.lying != 0 || !Life.chance(0.45)) return null;
 		java.util.List<String> k = new java.util.ArrayList<>();
@@ -58,6 +59,7 @@ final class Care {
 	private static boolean feet(Rooms.Live l, Life.S st) { return GROWN.contains(l.r.key) && Barefoot.bare(st.f); }   // [feet]
 	/** (a command) is that one of hers, as she is? */
 	static boolean may(Rooms.Live l, Life.S st, String what) {
+		if ("lightbringer".equals(l.r.key)) return false;
 		if (what.equals("stretch") || what.equals("yawn")) return can(st);
 		if (what.equals("cream")) return feet(l, st) && can(st);   // [feet]
 		if (what.equals("teeth")) return st.lying == 0 && Dangers.has(l.r.key, "sc.teeth");

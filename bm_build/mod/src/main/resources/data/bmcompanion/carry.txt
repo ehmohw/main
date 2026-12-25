@@ -12,12 +12,12 @@ y.left: Go. I'll catch up. | It's all right, Em. Fly.
 y.up: I've got a STAFF for this! Nobody ever ASKS! | Whoa, whoa, WHOA! Is that my HOUSE?! | Wheee! I mean, careful! I mean, WHEEE!
 y.left: A thousand years old, and I'm left at the BUS STOP! | It's FINE, kiddo! I'll take the STAIRS!
 @kw
-y.left: You're sorry. You really are. How disarming. | Go on, little flame. I know how to wait.
+y.left: You're sorry. You really are. How disarming. | Go on, little heir. I know how to wait.
 @demo
 y.up: Put me down! ...No! Not NOW! | I've never been above anything in my life. I don't care for it.
 y.left: Somebody's always left on the dock, lass. I don't mind it's me. | Go on with you. I've got legs.
 @apo
-y.left: You could not have lifted me, child. But I'm touched that you looked. | Abandoned! In a FIELD! I shall slither. I shall slither BEAUTIFULLY.
+y.left: You could not have lifted me, Emma. Still, I appreciate the thought. | Abandoned! In a FIELD! I shall slither. I shall slither BEAUTIFULLY.
 @pearl
 y.up: I'm a PENGUIN! This ain't NATURAL! | Lookit me! First class! Do we get a little bag of nuts?
 y.left: No hard feelin's, toots! Send a cab! | Forty years I been waitin' to fly! I can wait another ten minutes!
@@ -25,7 +25,7 @@ y.left: No hard feelin's, toots! Send a cab! | Forty years I been waitin' to fly
 y.up: Man overboard! UPWARDS! | Me leg! Me leg's comin' off! Never mind, it's strapped!
 y.left: Fair winds, lass! I'll hold the shore! | Left on the beach again! Story o' me death!
 @omega
-y.up: I weigh nothing at all, child. Hold on as though I did. | It's been a very long time since anybody carried me.
+y.up: I weigh nothing at all, Emma. Hold on as though I did. | It's been a very long time since anybody carried me.
 y.left: Go. I am never far. | You needn't be sorry. You looked back. Hardly anyone does.
 @fishy
 y.up: I'm SLOPPING! Emma, dear, I'm SLOPPING! | A flying fish! At last, I'm a CLICHÉ!
@@ -71,7 +71,7 @@ y.left: (he watches her go. He sits. They'll come back. They always come back. H
 y.up: (jinglejinglejingleJINGLEJINGLE!) | (she's trying to catch a BIRD! She's NEARLY got a BIRD!)
 y.left: (mew! ...Mew? She's galloping! She's coming! Jingle jingle jingle!) | (she's climbed the nearest tree, to be closer)
 @lightbringer
-y.left: I'll meet you up there, child. I'm there already. | Never be sorry for how much you can carry.
+y.left: I'll meet you up there, Emma. I'm there already. | Never be sorry for how much you can carry.
 @sovereign
 y.left: DO NOT BE SORRY. I AM TOO MUCH TO CARRY. I HAVE BEEN TOLD. | GO. I WILL WALK UNDER YOU. IF YOU FALL, I AM THERE.
 @glitch

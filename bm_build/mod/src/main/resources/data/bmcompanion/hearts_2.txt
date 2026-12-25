@@ -175,7 +175,7 @@ village: What charming people. That one is holding a net. Why is that one holdin
 p.market: My word. That's a genuine. And THAT'S a genuine fake. | A curator could weep in here. I shall wait until I'm outside.
 p.ship: Specimens in glass. I know that they mean it scientifically. I still don't care for it, for reasons you may see on my shoulders. | No labels on ANYTHING. Barbarians.
 p.grave: The lettering is exquisite. One does feel rude for reading it. | Let us walk softly. My feet do slap.
-p.old: The history in this room! Nobody lean on the history! | I should like to catalogue every spoon.
+p.old: The history in this room! Nobody lean on the history! | I should like to catalog every spoon.
 p.dungeon: I shall observe from slightly behind you. For science. | Traps are so rarely in good repair. ...Ah. This one is.
 p.dread: The water in my bowl has gone quite still. It never does that. | I would not put this in the Cabinet. I'd not put it in a locked box in the Cabinet.
 p.deep: One keeps a stiff upper lip. One hasn't got lips, as such, but one keeps it. | If the glass cracks, {you}, do be quick with a bucket.
@@ -244,7 +244,7 @@ k: raw_gold ~ The One He Kept ~ haste ~ first nugget i ever dug. never showed no
 home: stone brick deepslate wall ~ tilt ~ crit ~ (tap. tap tap.) Hollow. ...Hollow! {you}, there's a HOLLOW BIT! | (tap tap) Solid. Solid. Lovely bit of solid.
 
 @pistachio
-hi: Oh! You rang! I do love being rung for. | Good day, {you}! I've brought a spare hat, in case of guests. | Coming, coming! Mind the draught, that's only me.
+hi: Oh! You rang! I do love being rung for. | Good day, {you}! I've brought a spare hat, in case of guests. | Coming, coming! Mind the draft, that's only me.
 am: Good morning! I've aired everything. Including myself.
 night: Shall I light the lamps? I'll light the lamps.
 rain: Oh dear, I do go a little transparent when it's damp.
@@ -279,7 +279,7 @@ picky: You don't care for it, {other}? I'll just... put it back on the doily. Fo
 yuck: Oh, {other}. With your FINGERS?
 disc: It has a harpsichord! {you}, I have a HARPSICHORD!
 biome: meadow flower cherry plains
-wish: bring:poppy ~ A flower for the table ~ It's a silly thing. The table's bare. Might you bring me a poppy? One would do. ~ Red ones are the cheeriest. No hurry! I've been waiting four hundred years for a centrepiece. ~ Oh, look at it. It's leaning toward you. ~ I'd dusted that table every day, and it was never once pretty. It only wanted something alive on it.
+wish: bring:poppy ~ A flower for the table ~ It's a silly thing. The table's bare. Might you bring me a poppy? One would do. ~ Red ones are the cheeriest. No hurry! I've been waiting four hundred years for a centerpiece. ~ Oh, look at it. It's leaning toward you. ~ I'd dusted that table every day, and it was never once pretty. It only wanted something alive on it.
 wish: camp:fire ~ Tea by the fire ~ Would you take tea with me? Outdoors. By a fire. Like people do. ~ I have the cups! Oh, where are the - I have the cups! ~ One lump or two? I'm afraid it's all imaginary. But it's imagined very well. ~ I have served a great many teas. I don't believe I had ever been asked to sit down for one.
 k: flower_pot ~ A Cup with Your Name On ~ regen:home ~ It's a flower pot. All the cups were taken. But I've written your name on the bottom, in my best hand, and there will always be a place laid for you, wherever I'm keeping house. - P. (and hat) ~ I've polished it. Twice. Do you like it? You can say if you don't. Oh, please like it.
 home: carpet flower_pot chest table painting ~ spin ~ poof ~ There! No, wait. A little to the left. THERE. | (he straightens it. It was straight. It's straighter.)
@@ -339,7 +339,7 @@ p.market: That is NOT saffron, monsieur! I know what that is, and it is not saff
 p.ship: They eat PASTE. {you}. They have crossed the stars, and they eat PASTE. | I have looked. There is no kitchen. There is a TUBE.
 p.grave: I leave a little bread. One never knows. | Quiet, now. No clattering. Even me.
 p.old: What a kitchen this must have had! Take me to the kitchen! | A banquet hall! I can hear the forks.
-p.dungeon: Rats! Damp! Mould! I've closed restaurants for LESS! | If it charges, I shall tenderise it.
+p.dungeon: Rats! Damp! Mold! I've closed restaurants for LESS! | If it charges, I shall tenderize it.
 p.dread: It smells of milk that has turned. Everything in here has TURNED. | I would not serve this place to my enemies.
 p.deep: I have a cookie in my hat for emergencies. It is not yet time for the cookie. | Down here, one remembers that a warm meal is a kind of courage.
 p.nether: Too hot! Turn it DOWN! Who is on the FLAMES?! | Gently! Slowly! You will burn the bottom! ...It's all bottom.
@@ -405,7 +405,7 @@ hint: There is a carrot, and somebody has made it GOLD. For no reason. I think a
 picky: {other} does not like it. {other} is ALLOWED not to like it. May I have it?
 yuck: {other} ate that on purpose. I respect it. I will never understand it.
 biome: meadow flower cherry plains
-wish: biome:flower ~ See things that grew by themselves ~ May I want something? I have been practising. I want to see a great many flowers. ~ Somewhere they came up without being told where. ~ They are not in rows. None of them are in ROWS. ~ We made the red crystal grow by feeding it a star. These did it with rain. I would like to sit here until I have understood that.
+wish: biome:flower ~ See things that grew by themselves ~ May I want something? I have been practicing. I want to see a great many flowers. ~ Somewhere they came up without being told where. ~ They are not in rows. None of them are in ROWS. ~ We made the red crystal grow by feeding it a star. These did it with rain. I would like to sit here until I have understood that.
 wish: village:people ~ Be one person in a crowd ~ I have been a crowd. I have never been IN one. Could we try it? ~ A village will do. I shall stand where people stand. ~ That one nodded to me. It did not know what I was. It just nodded. ~ I said "good morning" eleven times. Nine said it back. I was not in charge of any of them. It was the best day that I have had.
 k: ender_pearl ~ One Voice ~ night_vision ~ This was in the link when you cut it. It is a lens. I charted by it, before I was improved. It is the only thing I own that was mine first. I would like you to see by it. - Vexis (I signed it. One name. It fits on the line.) ~ Hold out your hand. This was never the hive's.
 home: bookshelf cartography_table bell flower_pot ~ tilt ~ end_rod ~ (it moves one book, and steps back, and moves it back again. It didn't have to. It just wanted to see if it could.) | I have put your things in order. Then I put one of them out of order. I hope that you find it.

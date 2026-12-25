@@ -227,7 +227,7 @@ final class Touch {
 	static final Set<String> MINERAL_FEEDERS = Set.of("gem", "chaos", "mimic", "cairn", "ferro", "talus");
 	static final Set<String> FEMALE_FOLLOWERS = Set.of("emma", "celi", "ava", "pearlq", "nia", "gdoodle", "pxemma", "dryad");
 	static final Set<String> UNDEAD_VILLAIN = Set.of(
-		"demo", "apo", "omega", "sovereign", "bones", "ashur",
+		"demo", "omega", "sovereign", "bones",
 		"stalker", "wil", "lantern", "mireling", "ratking", "count", "spawner", "kw", "eggbert", "batty"
 	);
 	static final Set<String> WARRIOR_FOLLOWERS = Set.of(
@@ -532,7 +532,7 @@ final class Touch {
 				? "Ooh, a pixel-perfect " + itemName + "! Thank you so much!!"
 				: "Whoa, a shiny " + itemName + "!! Looks awesome — thank you!";
 			case "pxleo" -> "Good " + itemName + ". Keeps gear ready.";
-			case "dryad" -> "(pale blossoms stir gently around the Pale Dryad as she accepts the " + itemName + ")";
+			case "dryad" -> "(spores drift gently around the Mushroom Dryad as she accepts the " + itemName + ")";
 			case "knight" -> "(The Hollow Statue Knight salutes crisply, folding the " + itemName + " into its stone plate)";
 			case "stalker" -> "(The Stalker's shadow coils silently around the " + itemName + " with an approving rasp)";
 			case "wil" -> "(Wilfrey's bones rattle appreciatively as he pockets the " + itemName + ")";
@@ -578,7 +578,7 @@ final class Touch {
 			case "ava" -> "You've already been so kind to me today... save that " + itemName + " for tomorrow.";
 			case "demo" -> "Already took a cut today. Save the " + itemName + " for tomorrow.";
 			case "lightbringer" -> "Your generosity already blessed me today, friend. Save that for tomorrow.";
-			case "sovereign" -> "Today's tribute is already sealed. Offer the " + itemName + " tomorrow.";
+			case "sovereign" -> "I ALREADY RECEIVED A GIFT TODAY. SAVE THE " + itemName.toUpperCase(java.util.Locale.ROOT) + " FOR TOMORROW.";
 			default -> r.animal() ? "(already received a gift earlier today)" : "You already gave me a gift today — save that " + itemName + " for tomorrow!";
 		};
 	}
@@ -600,7 +600,7 @@ final class Touch {
 				case "emma" -> "Whoa, a " + itemName + "!! Look how it sparkles — you're seriously the best!!";
 				case "celi" -> "Whoa — a " + itemName + "?! Okay, you definitely know how to pick a gift. Mine now!";
 				case "ava" -> "A " + itemName + "... it shines like starlight. Thank you so much.";
-				case "pearlq" -> "Well blow me—pardon my French! A gleaming " + itemName + "! Proper treasure, love!";
+				case "pearlq" -> "Well I'll be—pardon my French! A gleaming " + itemName + "! Now THAT'S treasure, kid!";
 				case "nia" -> "(Nia's eyes gleam wide at the sparkling " + itemName + ", bell jingling joyfully!)";
 				case "gdoodle" -> "(she admires the gleaming " + itemName + " and lets out a triumphant golden HONK!)";
 				default -> r.animal() ? "(eyes the glittering " + itemName + " with delight!)" : "A " + itemName + "?! Stunning — thank you!";
@@ -609,10 +609,9 @@ final class Touch {
 		if ("mobdrop".equals(theme)) {
 			return switch (r.key) {
 				case "demo" -> "Heh... " + itemName + "? Fresh off a kill, too. Now THAT'S a gift worth keeping.";
-				case "apo" -> "Ah — " + itemName + ". Deliciously grim. You have a surprisingly refined taste in trophies.";
+				case "kw" -> "Fresh off the bone. " + itemName + "... you do have your uses.";
 				case "omega" -> itemName + " — spoils of the dark. A fitting tribute. You have my respect.";
-				case "sovereign" -> "Spoils torn from the fallen... " + itemName + " is a worthy offering. Accepted.";
-				case "ashur" -> "Ha! " + itemName + "?! Proper battle loot — keep the trophies coming!";
+				case "sovereign" -> "REMAINS OF THE FALLEN. " + itemName.toUpperCase(java.util.Locale.ROOT) + ". I WILL HOLD IT.";
 				case "bones" -> "(CHOMP! Bones snaps up the " + itemName + " eagerly and circles you with ecstatic shark blubs!)";
 				default -> r.animal() ? "(claims the " + itemName + " eagerly!)" : "Fine trophy — I'll gladly take this " + itemName + ".";
 			};
@@ -629,7 +628,7 @@ final class Touch {
 			case "tul" -> "Fine " + itemName + "! Keeps a captain's steel sharp and boots patched — much obliged, mate!";
 			case "celi" -> "Ooh, " + itemName + " — handy for keeping my spear and gear in top shape. Smart move!";
 			case "lightbringer" -> "This " + itemName + " will mend both blade and plate. My gratitude, friend.";
-			case "sovereign" -> "Good " + itemName + " for the armor's upkeep. Well brought.";
+			case "sovereign" -> "GOOD " + itemName.toUpperCase(java.util.Locale.ROOT) + " FOR UPKEEP. THANK YOU.";
 			case "cecil" -> "Hey, " + itemName + "! Gotta keep the gear looking sharp — nice thinking, kid.";
 			case "demo" -> "Heh, " + itemName + " for the gear? Practical. I'll take it.";
 			case "omega" -> "Fine " + itemName + ". Well-kept steel decides battles before they begin.";
@@ -844,7 +843,7 @@ final class Touch {
 				default -> "(Nia nibbles the " + foodName + " with a soft mew)";
 			};
 			case "gdoodle" -> switch (kind) {
-				case "full" -> "(she preens her gold leaf calmly — already full for today)";
+				case "full" -> "(she preens her golden feathers calmly — already full for today)";
 				case "dislike" -> "(she HONKS indignantly at the " + foodName + " and flaps away!)";
 				case "fav" -> "(she gobbles the " + foodName + " and lets out a triumphant golden HONK!)";
 				case "like" -> "(she pecks up the " + foodName + " with a pleased little honk)";
@@ -854,7 +853,7 @@ final class Touch {
 			case "kw" -> switch (kind) {
 				case "full" -> "No more. I don't strictly eat. I was being polite.";
 				case "dislike" -> "Is this a punishment? It's a very good one.";
-				case "fav" -> "...He used to like these. The boy. ...So do I, it seems.";
+				case "fav" -> "...Hmph. Even hatred remembers the taste of good food.";
 				case "like" -> "You're feeding me. The last one who did that regretted it. ...It's good.";
 				default -> "(he turns the " + foodName + " over in his claws, looking for the catch, and eats it)";
 			};
@@ -912,18 +911,18 @@ final class Touch {
 				case "dislike" -> "I beg your pardon, but I shall not be consuming " + foodName + ".";
 				case "fav" -> firstFind
 					? "Ah — " + foodName + ". Most observant of you to discern my preferred fare. My compliments."
-					: "Splendid. " + foodName + " remains a rare civility in an otherwise uncivilised world.";
-				case "like" -> "Quite agreeable. One does appreciate a proper " + foodName + ".";
+					: "Splendid. " + foodName + " remains a rare civility in an otherwise uncivilized world.";
+				case "like" -> "Quite agreeable. One does appreciate good " + foodName + ".";
 				default -> "Passable sustenance. Thank you kindly.";
 			};
 			case "pearlq" -> switch (kind) {
 				case "full" -> "Easy there, sweetheart, I'm full up to the gunwales! Save that " + foodName + " for tomorrow.";
-				case "dislike" -> "Blimey, no thank you, love — " + foodName + " turns my stomach right upside down!";
+				case "dislike" -> "Ugh, no thank you, hon — " + foodName + " turns my stomach right upside down!";
 				case "fav" -> firstFind
-					? "Well blow me—pardon my French! " + foodName + "?! You found my favorite, sweetheart!"
+					? "Well I'll be—pardon my French! " + foodName + "?! You found my favorite, sweetheart!"
 					: "Ooh, " + foodName + "! Bless your heart, nothing warms these old bones quite like it!";
-				case "like" -> "Lovely " + foodName + ", dearie! Hits the spot like a fair breeze.";
-				default -> "Why thank you, love — never say no to honest rations.";
+				case "like" -> "Good " + foodName + ", hon! Hits the spot like a fair breeze.";
+				default -> "Why thank you, hon — never say no to honest rations.";
 			};
 			case "pearl" -> switch (kind) {
 				case "full" -> "I'm stuffed, pal. Wrap the " + foodName + ", I'll take it to go. Tomorrow.";
@@ -1027,13 +1026,13 @@ final class Touch {
 				default -> "Simple " + foodName + ", nothing wrong with that! A pinch of herbs and it'd sing.";
 			};
 			case "dennis" -> switch (kind) {
-				case "full" -> "Inventory's full for today — bring that " + foodName + " back tomorrow.";
-				case "dislike" -> foodName + "? Terrible investment. Keep it in your own pack.";
+				case "full" -> "Belly's full for today — keep that " + foodName + " for tomorrow's shift.";
+				case "dislike" -> foodName + "? Wouldn't feed that to a pit mule. Keep it.";
 				case "fav" -> firstFind
-					? "Well now — " + foodName + "?! Worth its weight in gold, that's my favorite! Pleasure doing business!"
-					: "Hah! " + foodName + " — premium stock! You know how to keep a partner happy.";
-				case "like" -> "Good " + foodName + ". Fair trade, solid value — I'll take it!";
-				default -> "Free " + foodName + "? Never turn down a zero-cost meal.";
+					? "Well now — " + foodName + "?! Worth its weight in ore, that's my favorite! Much obliged!"
+					: "Hah! " + foodName + " — proper miner's grub! You know how to keep a partner going.";
+				case "like" -> "Good " + foodName + ". Honest grub for honest work — I'll take it!";
+				default -> "Free " + foodName + "? Never turn down a warm meal after a shift.";
 			};
 			case "neighbor" -> switch (kind) {
 				case "full" -> "Already had my fill today, neighbor — save that " + foodName + " for tomorrow's tune!";
@@ -1054,13 +1053,13 @@ final class Touch {
 				default -> "I accept this " + foodName + " with thanks. Strength for the road ahead.";
 			};
 			case "sovereign" -> switch (kind) {
-				case "full" -> "I have already broken fast this day. Present the " + foodName + " tomorrow.";
-				case "dislike" -> "Remove that " + foodName + " from my sight. Unworthy fare.";
+				case "full" -> "I HAVE ALREADY EATEN TODAY. KEEP THE " + foodName.toUpperCase(java.util.Locale.ROOT) + " FOR TOMORROW.";
+				case "dislike" -> "NO. NOT " + foodName.toUpperCase(java.util.Locale.ROOT) + ". THANK YOU ANYWAY.";
 				case "fav" -> firstFind
-					? foodName + "... A rare favor indeed. You have discovered what pleases a Sovereign."
-					: foodName + ". Tribute well chosen — you have my favor.";
-				case "like" -> "A worthy offering of " + foodName + ". Accepted.";
-				default -> "This " + foodName + " will suffice. You have my thanks.";
+					? foodName.toUpperCase(java.util.Locale.ROOT) + "... I DID NOT KNOW I HAD A FAVORITE. NOW I DO."
+					: foodName.toUpperCase(java.util.Locale.ROOT) + ". YOU REMEMBERED. THANK YOU.";
+				case "like" -> "GOOD " + foodName.toUpperCase(java.util.Locale.ROOT) + ". I LIKE THIS.";
+				default -> foodName.toUpperCase(java.util.Locale.ROOT) + ". THANK YOU.";
 			};
 			case "keeper" -> switch (kind) {
 				case "full" -> "Today's pattern is already full. Bring that " + foodName + " when the loom turns tomorrow.";

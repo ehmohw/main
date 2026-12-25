@@ -10,7 +10,7 @@ bender: (Bender looks at Leo. Bender looks at the sausage.)
 leo: ...Put half of it back.
 @market emma+demo
 emma: Is it bad that I like it here?
-demo: Your grandfather had this place raided twice a year.
+demo: Your royal line had this place raided for centuries.
 emma: Then I like it here TWICE as much.
 @market dennis+chef
 dennis: Oi, Chef! Fella here's got truffles!
@@ -247,7 +247,7 @@ gem: <3
 emma: So you're the same Gem? Twice?
 gem: :/ (it wobbles one hand: sort of)
 chaos: (it wobbles one spike, the other way round)
-emma: You're siblings. That's what that is. I've got a cousin exactly like you.
+emma: You're siblings. That's what that is. Always bickering!
 @any chaos+kettle
 kettle: Can you make me 3D?
 chaos: (it thinks about it. It turns him over. It turns him over again. It gives him a shadow.)
@@ -528,7 +528,7 @@ demo: One and a half.
 apo: I maintain that mine was ailing when I found it.
 kw: I'd only like it noted that I'm the one people cross the road to avoid.
 @any demo+apo+kw
-apo: A toast. To poor judgement.
+apo: A toast. To poor judgment.
 demo: To brothers. We should have listened to them.
 kw: I haven't got one.
 demo: ...No. You've got us. My condolences.
@@ -566,7 +566,7 @@ kw: You sleep in your armor in case I turn.
 leo: Yes.
 kw: ...That's fair.
 @any bloo+kw
-kw: His family hunted yours for a crown. I've got the hand that did it, right here.
+kw: Democratus's hatred hunted yours. I am all that's left of it.
 bloo: Hrn. You weren't there.
 kw: I was the REASON.
 bloo: You're cold. Sit.
@@ -600,7 +600,7 @@ capshun: "The villain stands at the edge of the firelight, pretending he hasn't 
 kw: I hadn't noticed.
 capshun: "He had."
 @any omega+kw
-omega: I cannot see your past. I have tried.
+omega: I cannot see your past unless you consent. You never will.
 kw: There isn't one. There's only his.
 omega: Then you might begin.
 @any gem+kw
@@ -897,7 +897,7 @@ vexis: They were never company. They were only... never not there.
 ava: That's a sort of lonely too, honey. It's the worst sort.
 vexis: I didn't know there was a word for it. I thought it was the ship.
 @any vexis+pistachio
-pistachio: I was all on my own in the house for a hundred years.
+pistachio: I was all on my own in the house for four hundred years.
 vexis: I was ten thousand people for nearly as long.
 pistachio: Which is worse, would you say?
 vexis: I think that we should have been neighbors.
@@ -937,7 +937,7 @@ celi: ...You've been watching my left side since the last fight?
 leo: ...Someone should.
 @any celi+leo
 celi: You always stand on my left. Why d'you always stand on my left?
-leo: Your bow arm needs the room.
+leo: Your spear arm needs the room.
 celi: And that's the only reason.
 leo: ...It's the first one.
 @any celi+leo

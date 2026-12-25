@@ -248,7 +248,7 @@ final class Idle {
 			case "leo" -> "Bed is open. Resting briefly.";
 			case "cecil" -> "Dibs on the bed! Wake me if anything cool happens, kid...";
 			case "celi" -> "Not passing up an actual mattress. Night.";
-			case "pearlq" -> "Oh, bless this soft mattress — my old sea legs thank you, love...";
+			case "pearlq" -> "Oh, bless this soft mattress — my old sea legs thank you, hon...";
 			case "tul" -> "A dry bunk on a quiet night! Wake the captain if a squall blows in...";
 			case "pearl" -> "I'll take the bottom bunk. I can't REACH the top bunk.";
 			case "vexis" -> "A bed. For one. They make them for ONE.";
@@ -260,7 +260,7 @@ final class Idle {
 			case "kettle" -> "Ooh, bouncy bed!! Nighty-night!";
 			case "demo" -> "Heh. Free bed? Yeah, I'm taking it. Don't wake me for nothing.";
 			case "chef" -> "Ah, a proper bed! Dreaming of tomorrow's breakfast already...";
-			case "dennis" -> "Zero-cost lodging? Best deal all week. Night.";
+			case "dennis" -> "Better than a mine bunk. Night.";
 			case "neighbor" -> "Nothing like a soft pillow to end the evening on a quiet note...";
 			case "keeper" -> "A gentle bed beneath the quiet stars... resting the weave a while.";
 			case "glitch" -> "\"SL33P_M0D3.3X3: B3D_F0UND... ZZZ\"";
@@ -270,7 +270,7 @@ final class Idle {
 			case "gdoodle" -> "(tucks her golden beak beneath a wing on the bed and drifts off softly)";
 			case "bones" -> "(curls quietly beside the pillow, fins resting)";
 			case "gem" -> "-_-";
-			case "kw" -> "(powers down to a low, sleepy hum of static)";
+			case "kw" -> "(goes motionless in the dark, static ticking low and cold)";
 			default -> r.animal() ? "(curls up snugly on the bed and drifts off to sleep)" : "Think I'll catch a quick nap on this bed while it's quiet...";
 		};
 	}
@@ -297,7 +297,7 @@ final class Idle {
 			case "dennis" -> "Coast is clear, so I'm banking some sleep right here.";
 			case "neighbor" -> "Quiet night like this calls for a gentle little snooze right here...";
 			case "lightbringer" -> "All is safe beneath the night sky. I shall rest a brief watch.";
-			case "sovereign" -> "Quiet ground, safe night. A brief slumber before dawn.";
+			case "sovereign" -> "QUIET GROUND. SAFE NIGHT. I WILL WAIT FOR MORNING.";
 			case "keeper" -> "Resting right here in the stillness while the night holds safe...";
 			case "bloo" -> "Safe night. Sleep here. Hrn.";
 			case "glitch" -> "\"1DL3_N1GHT_D3T3CT3D: ST4NDBY_M0D3...\"";
@@ -306,7 +306,7 @@ final class Idle {
 			case "nia" -> "(Nia curls up softly in the quiet night, purring herself to sleep)";
 			case "gdoodle" -> "(settles her golden feathers down on the ground and tucks her head under a wing)";
 			case "bones" -> "(settles gently near the ground, fins drifting slowly as he dozes)";
-			case "kw" -> "(settles down with a low, sleepy crackle of static)";
+			case "kw" -> "(coils into stillness, a faint cold crackle along his edges)";
 			case "gem" -> "-_-";
 			default -> r.animal() ? "(curls up right where it is and drifts off in the quiet night)" : "Looks safe and quiet tonight — gonna rest my eyes right here...";
 		};
@@ -347,10 +347,10 @@ final class Idle {
 			case "kettle" -> "Ooh, squishy cushion!! Comfy, comfy!";
 			case "demo" -> "Heh. Nice cushion. Yeah, I'm claiming this one.";
 			case "chef" -> "Ah, a plush cushion! Just what a hardworking chef needs!";
-			case "dennis" -> "Premium cushion — feels expensive. I approve.";
+			case "dennis" -> "Sturdy cushion — beats sitting on gravel. I approve.";
 			case "neighbor" -> "Well now, that's a mighty soft cushion right there!";
 			case "lightbringer" -> "A gentle cushion to rest upon. Most welcoming.";
-			case "sovereign" -> "A fitting cushion. I shall rest here a while.";
+			case "sovereign" -> "A SOFT CUSHION. I WILL REST HERE A WHILE.";
 			case "keeper" -> "Softly woven cushion... a lovely place to pause.";
 			case "bloo" -> "Soft cushion. Good. Hrn.";
 			case "glitch" -> "\"CUSH10N_S34T.3X3: C0MF0RT_100%!\"";
@@ -359,7 +359,7 @@ final class Idle {
 			case "nia" -> "(Nia curls up neatly on the soft cushion, purring)";
 			case "gdoodle" -> "(fluffs her gold feathers onto the plush cushion with a happy little honk)";
 			case "bones" -> "(settles happily over the soft cushion with a pleased blub)";
-			case "kw" -> "(perches on the cushion with a low, contented hum)";
+			case "kw" -> "(perches on the cushion, watching the room with cold, quiet static)";
 			case "gem" -> ":3";
 			default -> r.animal() ? "(settles comfortably onto the soft cushion)" : "Ooh, nice soft cushion! Way comfier than bare ground.";
 		};
@@ -372,7 +372,7 @@ final class Idle {
 			case "cecil" -> "Eh, a slab works fine — I can make any ledge look good.";
 			case "celi" -> "Grabbing this slab for a breather — don't move too fast.";
 			case "apo" -> "A modest slab, though tidy enough to sit upon.";
-			case "pearlq" -> "A sturdy slab's all an old sailor needs to rest her feet, love.";
+			case "pearlq" -> "A sturdy slab's all an old sailor needs to rest her feet, hon.";
 			case "tul" -> "A fine ledge to perch on while the tide turns!";
 			case "pearl" -> "Good solid slab! Rustic! I'd say 'rustic'.";
 			case "vexis" -> "This stone is at sitting height. I doubt that is an accident. I choose to think it is a kindness.";
@@ -388,7 +388,7 @@ final class Idle {
 			case "dennis" -> "Flat slab, good vantage point. I'll take it.";
 			case "neighbor" -> "Nice little slab to sit and watch the world go by!";
 			case "lightbringer" -> "A steady slab upon which to pause and reflect.";
-			case "sovereign" -> "A firm ledge. It will serve.";
+			case "sovereign" -> "A FIRM LEDGE. IT WILL DO.";
 			case "keeper" -> "Resting a moment upon this quiet slab.";
 			case "bloo" -> "Good slab. Hrn.";
 			case "glitch" -> "\"SL4B_S34T_L0CK3D.\"";
@@ -426,7 +426,7 @@ final class Idle {
 			case "dennis" -> "Sitting tight right here. All good.";
 			case "neighbor" -> "Happy to sit a spell with you, neighbor!";
 			case "lightbringer" -> "I shall rest here at your side.";
-			case "sovereign" -> "I rest beside you. Speak when we depart.";
+			case "sovereign" -> "I WILL REST BESIDE YOU. SPEAK WHEN WE GO.";
 			case "keeper" -> "Pausing here beside you — the threads can wait a breath.";
 			case "bloo" -> "Sit here. Good. Hrn.";
 			case "glitch" -> "\"S1T_M0D3: 3NG4G3D!\"";

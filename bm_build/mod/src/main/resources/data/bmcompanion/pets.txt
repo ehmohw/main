@@ -68,7 +68,7 @@ pt.day: I told {name} about the wave. Second time today. Still a good listener. 
 pt.gone: {name}'s gone over the side. We'll have the bell tonight. Eight times.
 pt.ask: D'ye know who I miss? The lads. Fetch me {pet}, would ye? In a wee cage. | {pet}'d make it feel like home. Put it behind bars, mind. We always were.
 pt.loose: There's the lad! Now get some bars round him, before he remembers he's cross! | He's aboard! He's LOOSE! That's how it started the LAST time!
-pt.cage: Look at him! All bones! That's {name}! He's the spit o' {name}!
+pt.cage: Look at him! All bones! That's {name}! A proper sea dog!
 @omega
 pt.new: {pet}. It looked straight at me. Most of the living do not. | There is something warm in here. ...{pet}. Welcome.
 pt.name: I shall call you {name}. It is a long while since anyone let me name something.
@@ -97,7 +97,7 @@ pt.names: Dumpling | Thimble | Miss Lavender | Crumpet | Dear Heart | Pudding
 pt.day: I've put a second cushion out, for {name}. And a third, in case. | {name} had breakfast before I did. That's how it ought to be.
 pt.gone: I still put {name}'s dish out this morning. I didn't like to bring it back in.
 @ashur
-pt.new: There's {pet}! There's {pet}! Can I keep it?! I'll be SO careful! I'll sneeze the OTHER way! | IT LOOKED AT ME! Are you {pet}?! I'm a DRAGON!
+pt.new: There's {pet}! There's {pet}! Can I keep it?! I'll be SO careful! I'll sneeze the OTHER way! | IT LOOKED AT ME! Are you {pet}?! The Buddies are gonna love you!
 pt.name: Your name's {name}! Because I SAID so! Because you're MY one! | {name}! {name}! {name}! It's fun to SAY!
 pt.names: Fang | Rawr | Sparky | Mister Ember | Snacks | Fluffy The Terrible
 pt.day: I showed {name} my rock! {name} LOVED it! | {name}'s in my hoard now! {name}'s the BEST thing in it!
@@ -177,7 +177,7 @@ pt.gone: (she's crying at the door, very quietly. She thinks {name}'s only outsi
 pt.new: Oh, look at you! {pet}! And with such light in it! | {pet}. I've risen over a great many. It's lovely to meet just one.
 pt.name: I'll call you {name}. Say it slowly. It's the color of early morning. | Good morning, {name}. That's the first thing I've ever said to you. I'll say it every day.
 pt.names: Dawn | Saffron | Glimmer | Dandelion | Amber | First Light
-pt.day: {name}'s found the sunny patch. I moved it a little closer. | {name} yawned, and I yawned. The sun ought not to yawn. Did it get dark?
+pt.day: {name}'s found the sunny patch. I moved it a little closer. | {name} yawned, and I yawned. A herald ought to stay alert.
 pt.gone: {name}'s light's gone out. I've looked at the place for a while. It's still a bit warm.
 @sovereign
 pt.new: THERE IS {pet} HERE. IT IS VERY SMALL. NOBODY MOVE. | {pet}. IT CAME NEAR ME. BY ITSELF. DID YOU SEE.
@@ -186,7 +186,7 @@ pt.names: PEBBLE | KIND ONE | DAISY | LITTLE | WARM | FRIEND
 pt.day: {name} SLEPT IN MY SHADOW. IT WAS NOT AFRAID OF THE DARK. IT WAS ONLY SHADE. | I FED {name}. WITH TWO FINGERS. IT TOOK AN HOUR.
 pt.gone: {name} HAS ENDED. I ENDED THINGS, ONCE. I DID NOT KNOW THAT IT WAS LIKE THIS.
 pt.ask: I WOULD LIKE {pet}. PLEASE CAGE IT GENTLY. IT WAS SOMEONE, ONCE. SO WAS I. | EVERYONE RUNS FROM {pet}. BRING ME ONE. IT WILL NOT BE RUN FROM HERE.
-pt.loose: YOU BROUGHT IT. IT IS LOOSE. I WILL STAND IN FRONT OF YOU UNTIL THERE ARE BARS. | HELLO. DO NOT BE AFRAID. ...I MEANT THE PLAYER. AND YOU.
+pt.loose: YOU BROUGHT IT. IT IS LOOSE. I WILL STAND IN FRONT OF YOU UNTIL THERE ARE BARS. | HELLO. DO NOT BE AFRAID. ...I MEANT BOTH OF YOU.
 pt.cage: HELLO, {name}. YOU GROAN. I GROANED, FOR AN AGE. IT PASSES.
 @glitch
 pt.new: "N3W 3NT1TY L04D3D: {pet}! 1T'S S0 W3LL 4N1M4T3D!" | "{pet} H4S J01N3D TH3 P4RTY!"
