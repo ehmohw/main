@@ -45,7 +45,7 @@ al.done: That's a good one. That'll mend something. | Clear as a brook. My broth
 cf.brew: One grinds the beans oneself. One does not discuss it. | This is beneath me. It also smells extraordinary.
 cf.sip: Adequate. I shall have another. | I am, at present, almost approachable.
 cf.offer: Take it. I had a spare. I do not make spares by accident.
-al.brew: My people's oldest draught. It takes patience, and a tail to stir with. | Not a word. The third minute is delicate.
+al.brew: My people's oldest draft. It takes patience, and a tail to stir with. | Not a word. The third minute is delicate.
 al.done: Flawless. Naturally. | It would have cured a kingdom, once. Today it may cure a headache.
 @pearl
 cf.brew: Coffee! Two bits a cup! Three if ya want the CUP! | I'm brewin' LIQUID PROFIT over here!
@@ -76,7 +76,7 @@ cf.brew: Miner's brew. Ye boil it till it fights back. | If it doesnae melt the 
 cf.sip: That'd wake a pit pony. | Och, that's put hair on me beard.
 cf.offer: Get that down ye. Chew, if ye have to.
 @pistachio
-cf.brew: Eleven beans, sir. Twelve is showy. | I do like to have it ready before anybody knows they want it.
+cf.brew: Eleven beans, {sir}. Twelve is showy. | I do like to have it ready before anybody knows they want it.
 cf.sip: I oughtn't. I'm on duty. ...One sip. | It goes straight through me, and rather spoils the rug.
 cf.offer: Your coffee. I've warmed the cup. I'd have warmed the chair, but I'm a ghost.
 @ashur
@@ -106,7 +106,7 @@ cf.brew: Emerson used to make it for me. He always burned it. I miss it burned. 
 cf.sip: Oh, that's lovely. I'm going to sit right here and finish it warm, for once. | A whole cup, and nobody needing me. Shh.
 cf.offer: I made you a cup, sweetheart. Sit down with me a minute.
 al.try: The royal physician made it look so easy. A little swirl, and... hm. | It's only like baking, honey. I'm good at baking.
-al.boom: Oh! ...Well. It isn't like baking. | Not a word to your aunt Pearl. Not one word.
+al.boom: Oh! ...Well. It isn't like baking. | Not a word to Pearl. Not one word.
 @pearlq
 cf.brew: Captain's blend! It's illegal in FOUR harbors! | Stronger! STRONGER! I want it to salute BACK!
 cf.sip: HA! That'll put wind in your SAILS! | Pour another! I've got a kingdom to run! Pour TWO!
@@ -124,7 +124,7 @@ cf.brew: "The coffee dripped. So did the plot." | "He could not begin the chapte
 cf.sip: "He sipped. It was the best sentence he'd had all day." | "Black, like the ink. Hot, like the reviews."
 cf.offer: "He passed the reader a cup. It was a generous gesture, and he noted it down."
 @kettle
-cf.brew: It's NOT coffee! It's HOT CHOCOLATE! With ELEVEN marshmallows! | I'm a KETTLE and I'm using a KETTLE! That's SO FUNNY!
+cf.brew: It's NOT coffee! It's HOT CHOCOLATE! With ELEVEN marshmallows! | Ooh, bubbly! Can I draw the bubbles?!
 cf.sip: There's a marshmallow on my NOSE! | It's warm all the way to my TOES!
 cf.offer: I made you one! I ate the marshmallows! But I made you ONE!
 cf.jitter: SUGAR SUGAR SUGAR SUGAR! | I can run up the WALL! Watch! ...I can run up to NEAR the wall!

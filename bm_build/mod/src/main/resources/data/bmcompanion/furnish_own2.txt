@@ -104,7 +104,7 @@ wear netherite_helmet+gold/silence: THE NEW HELM ~ IT IS LEATHER. IT IS SOFT. IT
 show diamond: IT IS CALLED A DIAMOND ~ HE COULD HAVE CRUSHED IT. HE SAID "HELLO".
 keep nether_star: ONE I PUT BACK ~ THERE ARE OTHERS. HE IS WORKING THROUGH THEM.
 @glitch
-wear netherite_chestplate+amethyst/bolt: "G0D M0D3 (D3M0)" ~ "4CTU4L D3F3NC3: C0W."
+wear netherite_chestplate+amethyst/bolt: "G0D M0D3 (D3M0)" ~ "4CTU4L D3F3NS3: C0W."
 show barrier: "TH3 F0RB1DD3N 1T3M" ~ "Y0U C4N'T H4V3 1T. H3 C4N'T, 31TH3R."
 keep nether_star: "DUP3D (X0)" ~ "1T D1DN'T W0RK. P4P3R."
 @gdoodle

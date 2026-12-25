@@ -264,7 +264,7 @@ wl.look: (she's standing before {what}, one foot up, neck out, exactly as she st
 @gem
 hb: (it's painting the whole sky, one bit at a time) | light_blue_dye=(a very small bit of sky) | blue_dye=(half a sky, with a bird) | light_blue_banner=(THE SKY)
 hb.do: :) ...:) ...(it's doing the clouds) | >_< !! (it's gone over the line. ...:D It's a bird now!)
-hb.done: \o/ TA-DAAA (it's holding up {piece}) | *o* !!! (there's a tiny you in the corner of {piece}, waving)
+hb.done: \o/ (it's holding up {piece}) | *o* !!! (there's a tiny you in the corner of {piece}, waving)
 gm.play: o_o ...:3 (it's drawn itself a better card) | ._. ...:O !! (it's a TERRIBLE liar)
 gm.win: \(^o^)/ (it's drawn a trophy. It's drawn EVERYBODY a trophy.) | :O !!! (it's drawn the last card. It's drawn FIREWORKS.)
 so.over: ^_^ zz (it's drawn two moons. One for each of them.) | \o_ (it's drawn a tent. In the middle of the room.)

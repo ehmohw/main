@@ -59,7 +59,7 @@ s.endcity: Don't look down. I did.
 s.outpost: Captives first. Then the captain.
 s.wreck: Mind the nails.
 @cecil
-g.up: Hey, hey! Look who cleans up! You still need a hood, though. | Whoa! Who's THIS guy? I'd surrender to this guy! | Okay, that's sharp. I'd say so more often, but you'd get insufferable. That's MY job.
+g.up: Hey, hey! Look who cleans up! You still need a hood, though. | Whoa! Look at YOU! I'd surrender to that! | Okay, that's sharp. I'd say so more often, but you'd get insufferable. That's MY job.
 g.down: Kid. KID. No. Go back in and change. | I've seen scarecrows with more coverage! | What'd you do, lose a bet? With a MOTH?
 g.first: Oh, thank goodness. Do you know how much I worry? None. I worry none. | Good! Now if something hits you, it's THEIR hand that hurts! | See? You can TELL me when you're scared. We'll call it "fashion".
 g.same: It's a look! I don't know WHICH look. But it's a look. | A fresh look! I also own one robe. In six colors. | You get dressed more often than I've had hot dinners.
@@ -75,7 +75,7 @@ s.trial: I did my wizard exam somewhere like this. I cried. In a cool way.
 s.fortress: Who builds a bridge over a VOLCANO?! Get a different JOB!
 s.bastion: Nobody mention bacon.
 s.endcity: Boats in the sky. BOATS. In the SKY. And they call ME eccentric.
-s.outpost: Grey guys. No sense of humour. No eyebrows. Wait, ONE eyebrow.
+s.outpost: Grey guys. No sense of humor. No eyebrows. Wait, ONE eyebrow.
 s.wreck: I get seasick just LOOKING at that.
 @kw
 g.up: Harder to hurt. Pity. It suits you. | Better guarded. What is it that you think is coming? | It fits as though you'd earned it. Did you? ...I'm only curious.
@@ -89,7 +89,7 @@ s.jungle: Somebody hid a thing here, and then died wondering if they'd hidden it
 s.monument: A temple to nothing, at the bottom of the sea. I'd have felt at home.
 s.mansion: Every one of them thinks he's the clever one. Delicious.
 s.stronghold: They built a door to nowhere, and stood guard so nobody would ask why.
-s.city: They made something to keep them safe. Look how THAT went. ...I do sympathise.
+s.city: They made something to keep them safe. Look how THAT went. ...I do sympathize.
 s.trial: It hurts you, and then it gives you a sweet. I know that trick.
 s.fortress: Even I wouldn't build a prison with a VIEW.
 s.bastion: They'd sell each other for a nugget. You needn't even whisper.
@@ -158,12 +158,12 @@ g.up: Now that's a rig! Shipshape, bow to stern! | New hull! New HULL! She'll ta
 g.down: Ye've traded a warship for a bathtub, mate. | That's more hole than hull, mate. | I've worn nets wi' less of a draft.
 g.first: {~Good lad. Or lass./Good lad./Good lass.} A hull keeps the sea out. | Rigged at last! Now ye can lean into the weather! | That'll turn a blade! Won't turn a kraken. Nothin' turns a kraken.
 g.same: Fresh paint on her! Lovely! | Change o' sails! Keeps the moths guessin'! | Ye've more coats than an admiral!
-g.bare: Shore leave, is it? Quite right. Let yer skin breathe. I would, if I'd any. | Down to yer shirt, like an honest deckhand! | That's freedom, that is! That's a free man's elbows!
+g.bare: Shore leave, is it? Quite right. Let yer skin breathe. I would, if I'd any. | Down to yer shirt, like an honest deckhand! | That's freedom, that is! That's a free sailor's elbows!
 g.cold: Night watch, and not a plate on ye? The cold took ME that way. | Night's thick as tar, and ye've got yer BUTTONS out! | That's how ye end up like me! All bone, and nobody to scratch it!
 s.pyramid: Treasure under the floor, and the floor's rigged. I like 'em already.
 s.jungle: X marks the spot, and the spot's got arrows in it.
 s.monument: Been past her a dozen times. Never liked how she looked back.
-s.mansion: Never trust a house with no harbour.
+s.mansion: Never trust a house with no harbor.
 s.stronghold: Smells like a brig. I know brigs.
 s.city: Quiet as the hold after a plague. Hats off, and out.
 s.trial: Prizes for fightin'! In MY day ye got a biscuit!
@@ -197,7 +197,7 @@ g.down: Oh. Well. It's very... it has SLEEVES. | Is it a costume party? Ought I 
 g.first: Quite right. One wouldn't go out without one's glass, either. | Armor! Splendid! We're BOTH in a container now! | At last! I've been so worried about your cracking!
 g.same: Something new for the evening! Charming! | Oh, a change! I change my gravel on Sundays! | Two outfits! You'll be wanting a valet!
 g.bare: How refreshing! Do take a seat. Tea? | You've come out of your bowl! How daring! Doesn't it feel big? | So that's you, au naturel! Charming! I shan't look. I haven't eyelids. I shall THINK about not looking.
-g.cold: My dear fellow, one doesn't go about UNGLAZED after dark! | One does NOT go out unglazed! Not after DARK! | I heard a noise! I heard it from inside a BOWL! Put something ON!
+g.cold: My dear {sir}, one doesn't go about UNGLAZED after dark! | One does NOT go out unglazed! Not after DARK! | I heard a noise! I heard it from inside a BOWL! Put something ON!
 s.pyramid: Marvelous proportions! Mind the TNT!
 s.jungle: Oh, a LEVER! May I? I haven't any hands. Would you?
 s.monument: My great-aunt had a place just like this. Ghastly woman.
@@ -230,12 +230,12 @@ s.endcity: Nothing's holding that up. There's no way that's holding itself up. I
 s.outpost: Built by somebody in a hurry who hates carpentry.
 s.wreck: You can see where she split. That's a bad joint, that. Poor lads.
 @pistachio
-g.up: Oh, very smart, {sir}! Shall I take the old one? | Oh, that'll take a lovely shine! I'll get my good cloth! | You do look smart, {sir}. I feel that I ought to announce you.
-g.down: I could mend the other, {sir}. I'd be glad to. PLEASE. | I could let it out at the shoulders! And in at the holes! | It's only that the other one was all PRESSED, {sir}.
+g.up: Oh, very smart, {{sir}}! Shall I take the old one? | Oh, that'll take a lovely shine! I'll get my good cloth! | You do look smart, {{sir}}. I feel that I ought to announce you.
+g.down: I could mend the other, {{sir}}. I'd be glad to. PLEASE. | I could let it out at the shoulders! And in at the holes! | It's only that the other one was all PRESSED, {{sir}}.
 g.first: That's a relief. I'd laid out a blanket, just in case. | Oh, thank goodness. I'd been following you about with a tea tray, just in case. | Shall I do up the back? I can't do up the back. I'll SUPERVISE the back.
-g.same: I'll make room on the stand. | Lovely, {sir}! I'll put that one through the wash. | One on, one drying. That's how it ought to be.
-g.bare: How nice. I'll give it all a polish while it's off. | That's right, {sir}, get comfortable. I'll hang everything up. I'll hang it up in a MINUTE. | You'll be wanting your slippers.
-g.cold: I shouldn't, {sir}. I believe that's how I got like this. | I went out without mine, {sir}, just the once. | There's things about! I should know, I nearly bumped into myself!
+g.same: I'll make room on the stand. | Lovely, {{sir}}! I'll put that one through the wash. | One on, one drying. That's how it ought to be.
+g.bare: How nice. I'll give it all a polish while it's off. | That's right, {{sir}}, get comfortable. I'll hang everything up. I'll hang it up in a MINUTE. | You'll be wanting your slippers.
+g.cold: I shouldn't, {{sir}}. I believe that's how I got like this. | I went out without mine, {{sir}}, just the once. | There's things about! I should know, I nearly bumped into myself!
 s.pyramid: There's SAND in everything. There's sand in the SAND.
 s.jungle: That vine wants cutting back.
 s.monument: Damp. Rising, falling AND sideways.
@@ -288,7 +288,7 @@ s.outpost: They eat it COLD. Out of a BARREL. I weep.
 s.wreck: Soup! Somebody was making SOUP! Oh, my poor friend. My poor soup.
 @neighbor
 g.up: Lookin' SHARP, neighbor! That's a headliner's outfit! | That's a big-stage number, neighbor! Hear it? It's got its own reverb! | Now you're the headline! I'm happy to open for ya!
-g.down: Hey, no judgement! But I'm hummin' a sad one. | That one's a B-side, neighbor. | It's got a rattle in the third bar. You hear that? That's a hole.
+g.down: Hey, no judgment! But I'm hummin' a sad one. | That one's a B-side, neighbor. | It's got a rattle in the third bar. You hear that? That's a hole.
 g.first: That's the way! Safety first, solo second! | All right! Now we can play the ROUGH towns! | Sounds good on you! *ting* In tune, even!
 g.same: New threads! Same great tune! | Costume change between numbers! That's showmanship! | I love a medley!
 g.bare: Unplugged! I love it! | Acoustic set! Pull up a chair! | That's the real you, right there. No amps.
@@ -311,7 +311,7 @@ g.down: Darling, is the other one in the wash? | You've got the other one at hom
 g.first: Thank you. I'll sleep better. I'd have liked to say so an hour ago. | Thank you for that. You've no idea. | Now turn round. Let me see that it does up at the back.
 g.same: That color does suit you. | You've made an effort! And it's only a Wednesday! | It brings your eyes out. The metal sort of... frames them.
 g.bare: There you are. I do like to see your face. | There, now. You could be anybody's child, sat there like that. | Put it by the door, where you'll not trip on it.
-g.cold: Put it on. Humour a mother. | No. Put it back on. I'm not asking. | It only takes once, honey. I'd know.
+g.cold: Put it on. Humor a mother. | No. Put it back on. I'm not asking. | It only takes once, honey. I'd know.
 s.pyramid: All that, for one man who couldn't bear to be forgotten.
 s.jungle: Somebody carried every one of these stones through THAT. For love, I hope.
 s.monument: I lived under the sea a long while. It ought to have had windows, like ours.
@@ -326,12 +326,12 @@ s.outpost: There are people in there who'd like to go home. Come along.
 s.wreck: I came ashore from one of those. Say a prayer for the ones who didn't.
 @pearlq
 g.up: Well, look at YOU! A real figurehead! | Now there's a hull I'd put my name to! | You'll sink like an anchor in that. Worth it!
-g.down: Love, I've got sails with fewer holes in 'em. | Did you lose at cards? You can tell me if you lost at cards. | That's what I wear to PAINT in, kiddo.
+g.down: Hon, I've got sails with fewer holes in 'em. | Did you lose at cards? You can tell me if you lost at cards. | That's what I wear to PAINT in, kiddo.
 g.first: Good. I was about to put you in a barrel. | About time! I've seen jellyfish better defended! | Good and tight? Jump up and down. Ha! You SOUND like a galley!
 g.same: Ooh, that's different! Give us a twirl! | Ooh, she's got a new coat of paint! | I've one hat for each mood. It's the same mood. I've just got a lot of hats.
 g.bare: That's it, boots off. Nobody's drowning today. | That's it, let the wind at you. | Now you look like somebody who's off watch.
-g.cold: Oi! Get your oilskins on! You'll be blown to bits! | Not a stitch of armor, and the lamps are out! What would your mother say?! I'll tell you what I'D say, but I'm trying to cut down. | Get below or get dressed!
-s.pyramid: Sand. Bloody - pardon me - LOVELY sand.
+g.cold: Hey! Get your gear on! You'll be blown to bits! | Not a stitch of armor, and the lamps are out! What would your mother say?! I'll tell you what I'D say, but I'm trying to cut down. | Get below or get dressed!
+s.pyramid: Sand. Dang it - pardon me - LOVELY sand.
 s.jungle: That's a smuggler's hole or I'm a landsman.
 s.monument: That's not on ANY of my charts, and I know why.
 s.mansion: I've BEEN to parties like this. I left by the window.
@@ -515,12 +515,12 @@ s.endcity: SILENCE. BUT A KIND ONE.
 s.outpost: CAGES. NO. (it bends one open with a thumb)
 s.wreck: I HEARD THAT ONE GO DOWN. I DID NOTHING. I HEAR IT STILL.
 @glitch
-g.up: "1T3M L3V3L +++! N3W SK1N UNL0CK3D!" | "ST4TS: N3RF3D? N0. BUFF3D. BUFF3D!" | "1 C4N S33 Y0UR 4RM0UR B4R FR0M H3R3. 1T G0T L0NG3R!"
-g.down: "W4RN1NG: Y0U H4V3 3QU1PP3D TH3 W0RS3 1T3M. UND0?" | "R0LLB4CK D3T3CT3D. D1D Y0U M34N T0 D0 TH4T?" | "TH4T'S TH3 TUT0R14L 4RM0UR. TH3 TUT0R14L 1S 0V3R."
+g.up: "1T3M L3V3L +++! N3W SK1N UNL0CK3D!" | "ST4TS: N3RF3D? N0. BUFF3D. BUFF3D!" | "1 C4N S33 Y0UR 4RM0R B4R FR0M H3R3. 1T G0T L0NG3R!"
+g.down: "W4RN1NG: Y0U H4V3 3QU1PP3D TH3 W0RS3 1T3M. UND0?" | "R0LLB4CK D3T3CT3D. D1D Y0U M34N T0 D0 TH4T?" | "TH4T'S TH3 TUT0R14L 4RM0R. TH3 TUT0R14L 1S 0V3R."
 g.first: "D3F3NS3: N0 L0NG3R Z3R0. C0NGR4TUL4T10NS." | "C0LL1S10N B0X: R31NF0RC3D." | "SL0T 1: F1LL3D. SL0T 2: F1LL3D. MY H34RT: F1LL3D."
 g.same: "C0SM3T1C UPD4T3 4PPL13D." | "T3XTUR3 SW4P! Z3R0 L0SS! N1C3!" | "S4M3 STR1NG, D1FF3R3NT F0NT."
 g.bare: "D3F4ULT SK1N! CL4SS1C!" | "D3BUG V13W: 0N. 0H. 1T'S JUST Y0U. H1!" | "N0 L4Y3RS! R3ND3RS F4ST3R!"
-g.cold: "0 4RM0R. L1GHT L3V3L: L0W. TH1S 1S H0W SP33DRUNS 3ND." | "ERR0R: D3F3NC3 R3TURN3D NULL. 1N TH3 D4RK. WHY." | "M0B SP4WN R4T3: H1GH. Y0U: SQU1SHY. D0 TH3 M4TH."
+g.cold: "0 4RM0R. L1GHT L3V3L: L0W. TH1S 1S H0W SP33DRUNS 3ND." | "ERR0R: D3F3NS3 R3TURN3D NULL. 1N TH3 D4RK. WHY." | "M0B SP4WN R4T3: H1GH. Y0U: SQU1SHY. D0 TH3 M4TH."
 s.pyramid: "H1DD3N R00M D3T3CT3D. 4LS0 4 B0MB."
 s.jungle: "PUZZL3 D1FF1CULTY: B4BY."
 s.monument: "W4T3R L3V3L. 1 H4T3 W4T3R L3V3LS."

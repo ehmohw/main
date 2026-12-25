@@ -45,7 +45,7 @@ hy.look: Someone has made a tiny THEATER! I shall grace it with my attention! | 
 hy.off: It attempted to MESMERIZE a SERPENT! The nerve! The production values! | I looked away FIRST only because I was BORED!
 hy.help: {other}! Stop admiring that and admire ME instead! | I COMMAND you to wake, {other}! ...Please! I have a story, and no audience!
 @pearl
-gl.on: Now I look like I got a guy who does my taxes! I'M the guy! | Bifocals? On a ghost? Pal, I can finally read my own headstone!
+gl.on: Now I look like I got a guy who does my taxes! I'M the guy! | Bifocals? On a penguin? Pal, I can finally read my own fine print!
 gl.sun: These fell off a truck! I was drivin' it! | Smooth, huh? Two for one, but you only got one face!
 hy.look: Hey, is this the infomercial channel? I got SO many ideas! | What am I bid for a genuine spinnin' thing?!
 hy.off: Whoa, whoa! I almost bought a TIMESHARE in there! | No sale! NO SALE! Sheesh, that thing's got a better pitch than me!
@@ -67,7 +67,7 @@ gl.on: Good heavens! I've been wearing them on the OUTSIDE of a perfectly good t
 gl.sun: Rather dashing, what? A chap could be mistaken for a much larger fish! | Undercover! In my case, underwater! Undercover AND underwater!
 hy.look: I say, somebody's left a plughole running! | How frightfully soothing! It's like being poured!
 hy.off: Great Scott! I'd gone completely round the bowl! | Most irregular! I nearly missed luncheon!
-hy.help: I say, {other}! Do come up for air! One of us ought to! | Chin up, {other}! Blink, there's a good chap! I'd do it for you, but I haven't the lids!
+hy.help: I say, {other}! Do come up for air! One of us ought to! | Chin up, {other}! Blink, there's a good friend! I'd do it for you, but I haven't the lids!
 @dennis
 gl.on: Och! There's DIRT on everythin'! It's BEAUTIFUL! | Ah can see ma ain feet! They're further than Ah thought!
 gl.sun: Finally! Somebody's turned the sky doon! | It's as dark as a guid tunnel in here! Ah'm hame!
@@ -87,7 +87,7 @@ hy.look: It's going round! Like a marshmallow, when you do it RIGHT! | Is it war
 hy.off: I'm awake! I'm awake! Did I set anything off?! | Whew! I nearly went OUT! Like, out out!
 hy.help: {other}! Wake up! I'd shake you, but then you'd be toasted! | I'm clapping, {other}! Those sparks are just from the clapping!
 @chef
-gl.on: Mamma mia! There is a HAIR in this soup! It is MINE! I am OUTRAGED at me! | Now I can read the recipe! Pah! I do not NEED the recipe! It is upside down!
+gl.on: Mon dieu! There is a HAIR in this soup! It is MINE! I am OUTRAGED at me! | Now I can read the recipe! Pah! I do not NEED the recipe! It is upside down!
 gl.sun: A chef of MYSTERY! What is in the sauce?! Nobody KNOWS! Not even ME! | In these, the onions cannot HURT me anymore!
 hy.look: Who is stirring that?! Such TECHNIQUE! Such a WRIST! | It is a risotto! It must be WATCHED! I will watch it!
 hy.off: My POTS! I left my POTS! Curse you, spinning PLATE! | It has no SMELL! How can I trust a thing with no SMELL?!
@@ -132,9 +132,9 @@ hy.off: (he shakes, nose to tail, and barks at it ONCE. That's told it.) | (he s
 hy.help: (an enormous wet lick, right up the side of {other}'s face! It's an emergency!) | (he's got {other}'s sleeve in his teeth, and he's pulling. HELP HAS ARRIVED.)
 @bones
 gl.on: (he holds his head very level, so they won't slip. He's never been trusted with glass before.) | (he studies you through them, for a long time, and seems to approve.)
-gl.sun: (he settles in the light, chin on his paws. Nobody could say if his eyes are open.) | (a slow, slow turn of the head. He's aware of how that looked.)
+gl.sun: (he drifts calmly in the light, fins still. Nobody could say if his eyes are open.) | (a slow, slow turn of the head. He's aware of how that looked.)
 hy.look: (he's stopped at the screen, as still as a gatepost. Only his eyes are moving.) | (a low, puzzled rumble. He tips his head, and leaves it tipped.)
-hy.off: (one deep huff through his nose, and he turns his back on the thing.) | (he blinks twice. He looks down to see that all of his feet came back.)
+hy.off: (one deep huff through his nose, and he turns his back on the thing.) | (he shakes his snout twice and does a quick loop to make sure his fins are still working.)
 hy.help: (he leans on {other}, gently, until they've no choice but to notice.) | (his big head slides in between {other} and the screen, and stays there.)
 @capshun
 gl.on: "He put on the glasses, and saw, at last, the fine print." | "'Now,' he declared, 'I can read between my own lines.'"

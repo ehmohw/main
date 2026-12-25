@@ -11,7 +11,7 @@ A line in (brackets) is something they do, not something they say - the animals'
 
 Situations: thunder, hurt (you're hit), low (you're nearly dead), kill (a big kill - a boss, or a mob with 40+ health), rain,
 cold (freezing), dance (a jukebox playing near), bed (you've gone to bed), morning, pet, love / like / meh / hate (a gift),
-fetch (bringing you something), idle (standing about with you), spot (back at your favourite spot together), days (an
+fetch (bringing you something), idle (standing about with you), spot (back at your favorite spot together), days (an
 anniversary of the day you met), bond (your bond's grown), portal (through a portal after you), sun (napping in the sun),
 seat (sitting on a stair or a slab), wave / cheer (answering your emote), hello (meeting another follower out with you)."""
 
@@ -66,7 +66,7 @@ char('celi', V(NB + 'chime', 1.7, 0.06), chill='likes', loves=['minecraft:blue_i
      hate=['Is this a joke? It\'s melting my fingers.'],
      fetch=['You dropped this. Try to keep track of your things.'],
      idle=['Leo takes too long to do everything.', 'I could out-run you, you know. Any time.', 'Hmph. Nothing to fight.',
-           '(she spins her ice spear, catches it, and pretends she meant to drop it)', 'Is it always this boring up here?'],
+           '(she spins her ice spear, fumbles it, and pretends she meant to drop it)', 'Is it always this boring up here?'],
      spot=['This place again. ...I don\'t mind it.'], days=['{days} days. You\'re still here. Huh.'], bond=['{level}? ...Don\'t make it weird.'],
      portal=['Right behind you. Obviously.'], sun=['(she naps in the shade instead, frowning at the sun)'], seat=['Hmph. A seat.'],
      wave=['Yes, yes. Hi.'], cheer=['Hah!'], hello=['Oh. It\'s you, {other}.'])
@@ -77,14 +77,14 @@ char('leo', V(NB + 'guitar', 1.05, 0.05), wet='fine', loves=['minecraft:cooked_c
      hurt=['You alright?', 'I\'ve got your back.'],
      low=['Fall back. I\'ll hold them.', 'Stay with me, {you}.'],
      kill=['That\'s one for the songs.', 'Well fought.'],
-     rain=['Rain on the armour. Sounds like home.'], cold=['Mail and frost. Not a good mix.'],
+     rain=['Rain on the armor. Sounds like home.'], cold=['Mail and frost. Not a good mix.'],
      dance=['I\'m a knight, not a dancer. ...Alright. A little.'], bed=['Rest. I\'ll take first watch.'], morning=['All quiet in the night. Morning, {you}.'],
      pet=['Ha. Alright, alright.', '(he ruffles your hair right back)', 'Steady there.'],
      love=['Cooked cod! Just like the barracks used to make. Thank you.'], like=['A {item}. I\'ll put it to good use.'], meh=['A {item}? ...Thank you, I suppose.'],
      hate=['I\'d sooner eat my boot.'], fetch=['You dropped this. Keep your kit together.'],
-     idle=['A knight\'s first duty is to keep watch.', 'Tullius would never let me hear the end of this.', 'The Kingdom will rise. I believe that.',
+     idle=['A knight\'s first duty is to keep watch.', 'Stay sharp. Don't drop your guard.', 'The Kingdom will rise. I believe that.',
            '(he checks the edge of his trident)', 'Stay sharp. Quiet is when they come.'],
-     spot=['Good ground here. Defensible.'], days=['{days} days in your service. An honour.'], bond=['{level}. I\'d say so.'],
+     spot=['Good ground here. Defensible.'], days=['{days} days in your service. An honor.'], bond=['{level}. I\'d say so.'],
      portal=['Through the breach - with you.'], sun=['(he rests against his shield, eyes half-closed)'], seat=['A moment\'s rest.'],
      wave=['Hail!'], cheer=['Huzzah!'], hello=['{other}. Good to have you.'])
 
@@ -119,7 +119,7 @@ char('kw', V(NB + 'didgeridoo', 0.75, 0.1), wet='likes', loves=['minecraft:light
      pet=['What are you doing? ...No, I didn\'t say stop.', 'I could have your hand off. You do KNOW that.', '(the light in his chest skips, once)'],
      love=['This is for me? What do you want for it? ...NOTHING?'], like=['A gift. How very suspicious.'], meh=['And what does one do with this?'], hate=['No. It drinks.'],
      fetch=['You dropped this. I could have kept it. Think about that.'],
-     idle=['I have time. You don\'t.', 'You\'re worrying about something. I won\'t say what. See? I\'m being good.', 'KillerWatt. A thousand years of hatred, and a penguin got to name me.',
+     idle=['I have time. You don\'t.', 'You\'re worrying about something. I can smell it from here.', 'KillerWatt. A thousand years of hatred, and a penguin got to name me.',
            '(three different voices hum the same tune, and stop when you look)', 'Nobody\'s tried to run away from me all day. It\'s very strange.', '(he reaches toward a passing beetle, thinks better of it, and folds his claws)'],
      spot=['This will do. I can see everyone from here.'], days=['{days} days. You could have thrown me back in the sea on any one of them.'],
      bond=['"{level}." You\'ve given it a NAME. Of course you have.'], portal=['Doors. I used to come in through people.'],
@@ -154,7 +154,7 @@ char('apo', V(NB + 'didgeridoo', 0.75, 0.06), chill='hates', loves=['minecraft:g
      morning=['You woke. Good.'], pet=['...Don\'t thank me. Truly, don\'t.', '(he lowers his great head to your hand)', 'Hm. That is... nice.'],
      love=['Gold. Of course you knew. Thank you.'], like=['A {item}. Generous.'], meh=['A {item}. I have eaten stranger.'], hate=['Snow. Do you want me asleep for a season?'],
      fetch=['You dropped this.'],
-     idle=['I made a king out of a beggar once. It ended badly. Most things I made did.', 'My brother would not have stood here with you. I am trying to be better than him.',
+     idle=['I ruined my own land reaching for dark power. I do not intend to repeat that mistake.', 'My brother was a better king than I ever was. I am trying, belatedly, to be worthy of his name.',
            '(he flicks his tongue, tasting the air)', 'The Palace was beautiful, before.'],
      spot=['This place feels safe. Few places do.'], days=['{days} days. You have not left. Curious.'], bond=['{level}. I will not ruin it.'],
      portal=['After you. Always after you.'], sun=['(he basks in the sun, coils loosening)'], seat=['(he coils on the stair, chin on his tail)'],
@@ -170,7 +170,7 @@ char('tul', V(NB + 'bass', 0.85, 0.06), wet='likes', loves=['minecraft:nautilus_
      pet=['Careful. I\'m mostly bones.', '(his icy skull tilts into your hand)', 'Hm. Warm hands.'],
      love=['A nautilus. Like the ones on the old flagship. ...Thank you.'], like=['A {item}. I\'ll keep it.'], meh=['A {item}? Dry land gifts.'], hate=['A sponge. Very funny.'],
      fetch=['You dropped this. Landlubber.'],
-     idle=['Leo and I trained together, once. Before.', 'The kingdom forgot its dead. I didn\'t.', '(he tightens a strap with bony fingers)', 'I could use a harpoon target.'],
+     idle=['That guard reminds me of the old watch, centuries back.', 'The kingdom forgot its dead. I didn\'t.', '(he tightens a strap with bony fingers)', 'I could use a harpoon target.'],
      spot=['This place. Good anchorage.'], days=['{days} days. Longer than my last command.'], bond=['{level}. Don\'t get sentimental.'],
      portal=['Through. Like diving.'], sun=['(he sits, rattling softly as he warms)'], seat=['(he sits like a captain on his deck)'],
      wave=['(a crisp salute)'], cheer=['Hah!'], hello=['{other}.'])
@@ -225,7 +225,7 @@ char('pearl', V(NB + 'cow_bell', 0.95, 0.14), wet='likes', chill='likes', loves=
            '(he counts his spoons. He counts them again. He looks at you.)'],
      spot=['Ahh, my old pitch! Good foot traffic here.'], days=['{days} days! That makes ya a loyalty customer. There\'s a card. I gotta make the card.'],
      bond=['{level}! Ya know what I usually charge for that?'], portal=['No toll?! Who\'s runnin\' this thing?'],
-     sun=['(he dozes off with his hat over his beak and one flipper on the briefcase)'], seat=['(he hops up, feet danglin\' a good way off the ground)'], wave=['Hey hey! There\'s my favourite customer!'],
+     sun=['(he dozes off with his hat over his beak and one flipper on the briefcase)'], seat=['(he hops up, feet danglin\' a good way off the ground)'], wave=['Hey hey! There\'s my favorite customer!'],
      cheer=['THAT\'S the stuff! Do it again, louder, there\'s folks at the back!'], hello=['{other}! Pal! Ya look like somebody who needs a hat!', 'Heyyy, {other}! Still got that thing I sold ya? Still works? HUH. Good!'])
 
 char('dennis', V(NB + 'banjo', 0.8, 0.07), chill='fine', loves=['minecraft:gold_ingot', 'minecraft:raw_gold'], likes=['minecraft:diamond', 'minecraft:mushroom_stew', 'minecraft:iron_ingot'],
@@ -261,10 +261,10 @@ char('ashur', V(NB + 'pling', 1.4, 0.1), wet='hates', chill='hates', loves=['min
      low=['Don\'t you dare. I\'ll burn anything that comes near you.', 'Stay behind the fire!'],
      kill=['Ha! Toast.', 'BURN!'], rain=['Ugh! Water! On ME!', '(she hisses, steam rising off her)'], cold=['Get over here, I\'m basically a campfire.', 'Cold? Not near me.'],
      dance=['(she dances, and little flames follow her feet)'], bed=['Sleep. I\'ll keep the fire going.'], morning=['Up! The sun\'s nearly as hot as me!'],
-     pet=['Careful, I\'m hot! ...You know what I mean.', '(her flames flicker pink)', 'Ugh, fine. That\'s nice.'],
+     pet=['Careful, I run warm! Don\'t singe your fingers!', '(her flames flicker pink)', 'Ugh, fine. That\'s nice.'],
      love=['A blaze rod! Now THAT\'S a gift!'], like=['A {item}! It\'ll burn nicely.'], meh=['A {item}. It\'ll burn. Eventually.'], hate=['ICE?! Are you trying to put me out?'],
-     fetch=['You dropped this. Don\'t worry, I didn\'t burn it.'], idle=['That one was for the badlands.', 'Is that all? I\'m barely warm.', '(she flicks sparks at a dandelion)',
-                                                                       'Next! ...No? Nobody? Cowards.'],
+     fetch=['You dropped this. Don\'t worry, I didn\'t burn it.'], idle=['That one was for Buddie Haven!', 'Is that all? I\'m barely warm.', '(she flicks sparks at a dandelion)',
+                                                                       'All clear! Who wants to celebrate?'],
      spot=['This place. It\'s warm here.'], days=['{days} days and I haven\'t burned you once.'], bond=['{level}! Don\'t make it mushy.'], portal=['To the Nether? Finally!'],
      sun=['(she stretches out in the sun like a cat)'], seat=['(she sits, kicking her heels, little sparks off each one)'], wave=['Yo!'], cheer=['BURN!'], hello=['{other}! Don\'t get too close.'])
 
@@ -274,11 +274,11 @@ char('chef', V(NB + 'banjo', 1.2, 0.08), loves=['minecraft:cake'], likes=['minec
      low=['You need SOUP. Immediately.', 'Sit! Rest! I will make you something!'],
      kill=['Magnifique!', 'Bon appetit, monster.'], rain=['Rain! Free stock for the soup!'], cold=['Cold kitchen, sad kitchen.'],
      dance=['Ah! A little dance before dinner!'], bed=['Sleep! I will have breakfast ready. In my mind.'], morning=['Breakfast! Taste! Always taste!'],
-     pet=['Ha ha! The chef appreciates!', '(he twirls his great moustache)', 'Mm! Magnifique.'],
+     pet=['Ha ha! The chef appreciates!', '(he twirls his great mustache)', 'Mm! Magnifique.'],
      love=['A CAKE! Ah, but who made it? Not bad. Not bad at all!'], like=['Ah! A {item}! I can cook with this!'], meh=['A {item}. I will... find a recipe.'],
      hate=['NON! This is not food! This is a crime!'], fetch=['You drop the ingredients! Here!'],
      idle=['In my kitchen, we do not run!', 'A pinch of this, a whack of that.', '(he sniffs the air) ...Somebody is burning something.', 'Queen Pearl still wants her cake.'],
-     spot=['Ah, our favourite picnic place!'], days=['{days} days! We should bake a cake!'], bond=['{level}! A toast!'], portal=['Mind my hat!'],
+     spot=['Ah, our favorite picnic place!'], days=['{days} days! We should bake a cake!'], bond=['{level}! A toast!'], portal=['Mind my hat!'],
      sun=['(he snoozes, toque tipped over his eyes)'], seat=['(he sits and fans himself with his ladle)'], wave=['Bonjour!'], cheer=['Magnifique!'], hello=['{other}! You look hungry.'])
 
 char('neighbor', V(NB + 'harp', 1.2, 0.12), loves=['minecraft:music_disc_cat', 'minecraft:music_disc_pigstep', 'minecraft:music_disc_otherside', 'minecraft:music_disc_relic',
@@ -302,7 +302,7 @@ char('ava', V(NB + 'harp', 0.95, 0.05), wet='likes', loves=['minecraft:sea_pickl
      dance=['May I have this dance?', '(she sways, as if to music only she can hear)'], bed=['Sleep, little one. I will hum.'], morning=['Good morning, dear.'],
      pet=['Oh! How sweet.', '(she smiles, shy and pleased)', 'You remind me of Emma.'],
      love=['A sea pickle. A little light for the dark. Thank you, truly.'], like=['A {item}. How kind of you.'], meh=['A {item}. I shall keep it safe.'], hate=['Oh. Oh dear.'],
-     fetch=['You dropped this, dear.'], idle=['Emma used to hide behind my skirts, too.', 'The deep remembers every crown.', 'Apophiss took my life. He will not take yours.',
+     fetch=['You dropped this, dear.'], idle=['Emma used to hide behind my skirts, too.', 'The deep remembers every crown.', 'I forgave him once, and I meant it. Still, I will always stand between you and harm.',
                                               '(she hums an old lullaby)'],
      spot=['This place feels like home.'], days=['{days} days together. Time is kind to us.'], bond=['{level}. I am glad.'], portal=['Hold my hand.'],
      sun=['(she rests in the sunlight, eyes closed)'], seat=['(she sits as only a queen can sit on a stair)'], wave=['(a gentle, royal wave)'], cheer=['Oh, well done!'],
@@ -312,11 +312,11 @@ char('pearlq', V(NB + 'iron_xylophone', 1.3, 0.12), loves=['minecraft:cake'], li
      hates=['minecraft:dried_kelp'],
      thunder=['Ooh! Do it again!'], hurt=['Ow! On you, I mean. Ow on you.', 'Hey! Rude!'],
      low=['Don\'t you die, I\'d have to do paperwork.', 'Stay back, darling, I\'ve got a crown and I\'m not afraid to use it.'],
-     kill=['Monsters! Ooh, exciting.', 'Did you see that? I winked at it first.'], rain=['Rain! Splash with me!'], cold=['Brrr! Somebody fetch me a fur.'],
+     kill=['Monsters! Alright, everybody behind me!', 'Did you see that? Swung like a sailor!'], rain=['Rain! Splash with me!'], cold=['Brrr! Feels like a winter squall out here.'],
      dance=['Dance with me! I insist!', '(she twirls and nearly falls over)'], bed=['Night! I\'ll be "in council".'], morning=['Is it lunchtime? It feels like lunchtime.'],
-     pet=['Ooh, a royal pat.', '(she giggles)', 'More!'],
-     love=['CAKE! I am cake! I mean - thank you!'], like=['Ooh, a {item}! Snack time!'], meh=['A {item}? Is it edible?'], hate=['Dried kelp? I grew up on that. Never again.'],
-     fetch=['Found a thing! Is it yours? It\'s yours now.'], idle=['Don\'t tell the court I was here.', 'A crown is just a very heavy hat, darling.', 'I abdicate! ...No? Worth a try.',
+     pet=['Hah, easy there — I'm supposed to be the regent!', '(she giggles)', 'More!'],
+     love=['Cake! Now you're speaking my language — thank you!'], like=['Ooh, a {item}! Snack time!'], meh=['A {item}? Is it edible?'], hate=['Dried kelp? Tastes like old rigging rope. No thanks.'],
+     fetch=['Found a thing! Is it yours? It\'s yours now.'], idle=['Don\'t tell the court I was here.', 'A crown is just a very heavy hat, hon.', 'Some days I miss the open deck. ...Still, someone's gotta run the place.',
                                                              'Is it lunchtime yet?'],
      spot=['Our secret spot! I won\'t tell the court.'], days=['{days} days! Let\'s have a party.'], bond=['{level}! I\'ll make it a royal decree.'], portal=['Wheee!'],
      sun=['(she sunbathes, crown tipped over her eyes)'], seat=['A throne! Sort of!'], wave=['Yoo-hoo!'], cheer=['Hooray!'], hello=['{other}! Darling!'])
@@ -344,7 +344,7 @@ char('bender', V('entity.wolf.ambient', 1.1, 0.1, 'once'), wet='hates', loves=['
      love=['(A BONE! He prances off with it, then comes back to show you it again)'], like=['(he takes the {item} very gently, tail wagging)'], meh=['(he sniffs it. Sniffs you. Wags anyway.)'],
      hate=['(he sneezes at it and backs away)'], fetch=['(he brings it back, tail going, very proud)', '(he drops it at your feet - only a little slobbery)'],
      idle=['(his ears swivel at a sound you can\'t hear)', '(he looks up at you like you hung the moon)', '(he brings you a stick. It is mostly a log.)', '(he sniffs every single flower)'],
-     spot=['(he runs ahead to your favourite spot and waits, tail going)'], days=['(he brings you a stick. Today it\'s a special stick.)'], bond=['(he licks your whole face)'],
+     spot=['(he runs ahead to your favorite spot and waits, tail going)'], days=['(he brings you a stick. Today it\'s a special stick.)'], bond=['(he licks your whole face)'],
      portal=['(he bounds through after you)'], sun=['(he sprawls belly-up in a patch of sun)'], seat=['(he sits on the step beside you, leaning)'],
      wave=['(Woof!)'], cheer=['(Arf! Arf!)'], hello=['(he sniffs {other} hello)'])
 
@@ -356,7 +356,7 @@ char('bones', V('entity.dolphin.ambient', 0.8, 0.1, 'once'), wet='likes', loves=
      love=['(SALMON! It is gone in one bite. He looks at you hopefully.)'], like=['(chomp. The {item} is gone.)'], meh=['(he nudges it around, unsure)'],
      hate=['(he spits it out, offended)'], fetch=['(he brings it back in his jaws. It has tooth marks.)'],
      idle=['(the skull on his flank seems to wink)', '(he snaps at a passing fly and misses, and pretends he didn\'t)', '(he grins. It is a LOT of teeth.)'],
-     spot=['(he does a happy loop - he knows this place)'], days=['(he brings you his favourite pebble)'], bond=['(he nuzzles you with his whole head)'],
+     spot=['(he does a happy loop - he knows this place)'], days=['(he brings you his favorite pebble)'], bond=['(he nuzzles you with his whole head)'],
      portal=['(he swims through the portal as if it were water)'], sun=['(he dozes, belly up, in his sunny bubble)'], seat=['(he floats beside you)'],
      wave=['(he flaps a fin)'], cheer=['(a big happy blub!)'], hello=['(he circles {other} once, sniffing)'])
 
@@ -370,7 +370,7 @@ char('capshun', V(NB + 'hat', 1.15, 0.08), loves=['minecraft:writable_book'], li
      morning=['[narrates: "Chapter whatever. Morning."]'], pet=['"I\'m not drawn for petting, but I\'ll allow it."', '[narrates: "He was patted. He was deeply moved."]', '"Hey! You smudged me."'],
      love=['"A blank book! Do you know how much I could narrate in this?"'], like=['"A {item}! That\'s going in the story."'], meh=['"A {item}. A plot device, I suppose."'],
      hate=['"Water?! I\'m PENCIL!"'], fetch=['[narrates: "Our hero dropped something. A loyal companion returned it."]'],
-     idle=['"Is this a cutscene? Should I stand still?"', '"Technically I\'m a stack of display entities riding an invisible wolf. Please don\'t tell the others."',
+     idle=['"Is this a cutscene? Should I stand still?"', '"The narrator paused, suspecting someone was reading over his shoulder."',
            '"Fun fact: the Underwater Kingdom wasn\'t always underwater."', '[Mr. Capshun narrates: "And so our hero pressed on - bravely, if a little lost."]'],
      spot=['[narrates: "They returned to the place where it all happens. Again."]'], days=['"{days} days! That\'s a long book."'], bond=['[narrates: "And they became {level}."] Aww.'],
      portal=['[narrates: "Scene change!"]'], sun=['(he naps, flat as a page, in the sun)'], seat=['[narrates: "He sat. Dramatically."]'], wave=['"Hi! Hi, reader!"'],
@@ -417,12 +417,12 @@ char('lightbringer', V(NB + 'bell', 1.0, 0.05), loves=['minecraft:sunflower'], l
      thunder=['Be not afraid. Light follows even the storm.'], hurt=['Be still. Let me see.', 'The Light shields you.'],
      low=['Rest a moment. I will keep watch.', 'Light holds. It always holds. Hold with it.'],
      kill=['The Dread cannot abide the dawn.', 'Light holds.'], rain=['Even rain catches the light.'], cold=['The Light is warm. Come closer.'],
-     dance=['(she sways, wings half-open, glowing)'], bed=['Sleep. The Divine One keeps watch through me.'], morning=['The dawn. Always the dawn.'],
-     pet=['(she hums something very old and very kind)', 'Bless you.', '(her halo brightens)'],
+     dance=['(sways gently, wings half-open, glowing)'], bed=['Sleep. The Divine One keeps watch through me.'], morning=['The dawn. Always the dawn.'],
+     pet=['(hums something very old and very kind)', 'Bless you.', '(the halo brightens softly)'],
      love=['A sunflower. It turns to the light, as we should.'], like=['A {item}. A small light.'], meh=['A {item}. Thank you, child.'], hate=['Sculk. The Dread\'s own. No.'],
-     fetch=['What was lost is found.'], idle=['The Divine One sees you. Walk on.', 'Be not afraid - I am only the herald.', '(she hums something very old and very kind)'],
+     fetch=['What was lost is found.'], idle=['The Divine One sees you. Walk on.', 'Be not afraid - I am only the herald.', '(hums something very old and very kind)'],
      spot=['This place is blessed. You made it so.'], days=['{days} days in the Light together.'], bond=['{level}. The Light rejoices.'], portal=['Through the veil.'],
-     sun=['(she rests in the sunlight, which seems to rest in her)'], seat=['(she sits, wings folded)'], wave=['(a hand raised in blessing)'], cheer=['Glory!'], hello=['Peace, {other}.'])
+     sun=['(rests in the sunlight, which seems to rest in them)'], seat=['(sits calmly, wings folded)'], wave=['(a hand raised in blessing)'], cheer=['Glory!'], hello=['Peace, {other}.'])
 
 char('sovereign', V(NB + 'didgeridoo', 0.5, 0.04), loves=['minecraft:lantern'], likes=['minecraft:candle', 'minecraft:glow_berries', 'minecraft:torch'], hates=['minecraft:sculk_catalyst'],
      thunder=['(the chains on it clink. It looks up at the storm for a long time.)'], hurt=['"...no."', '(it steps between you and the blow, too late, and its eye flares)'],
@@ -455,9 +455,9 @@ char('gdoodle', V(NB + 'didgeridoo', 1.6, 0.1, 'once'), loves=['minecraft:gold_i
      cold=['(she tucks her head under one wing)'], dance=['(she bobs her head in time, honking on the beat)'], bed=['(she settles down, golden and gleaming)'],
      morning=['(HONK! It is morning. Everyone must know.)'], pet=['(she preens your hair in return)', '(a soft, pleased honk)', '(she pecks at your boot, then looks innocent)'],
      love=['(GOLD. She tucks it under a wing and honks in triumph)'], like=['(she gobbles the {item}, honking happily)'], meh=['(she pecks it once. No.)'],
-     hate=['(a FEATHER?! She honks at you, scandalised)'], fetch=['(she brings it back in her beak, wings out, very proud)'],
+     hate=['(a FEATHER?! She honks at you, scandalized)'], fetch=['(she brings it back in her beak, wings out, very proud)'],
      idle=['(she preens her gold leaf - a sparkle falls off it)', '(she honks at a passing chicken. "A chicken with ambitions," you think.)', '(she flips a gold coin with her beak, catches it, and looks smug)'],
-     spot=['(she honks at your favourite spot, as if to claim it)'], days=['(she gives you a single golden feather)'], bond=['(she rests her head on your shoulder. HONK.)'],
+     spot=['(she honks at your favorite spot, as if to claim it)'], days=['(she gives you a single golden feather)'], bond=['(she rests her head on your shoulder. HONK.)'],
      portal=['(she waddles through the portal, honking)'], sun=['(she naps in the sun, glittering)'], seat=['(she settles on the step like it\'s a nest)'],
      wave=['(HONK!)'], cheer=['(HONK HONK!)'], hello=['(she honks at {other}. Friendly. Probably.)'])
 
@@ -466,13 +466,13 @@ char('gem', V(NB + 'chime', 1.9, 0.25, 'once'), loves=['minecraft:emerald'], lik
      hates=['minecraft:flint'],
      thunder=['(the Gem flickers with every flash: O_O)'], hurt=['(the Gem flashes red at whatever hit you: >_<)'], low=['(the Gem hovers close, glowing as bright as it can: ;-;)'],
      kill=['(the Gem: XD)', '(the Gem spins in a victory loop: :D)'], rain=['(raindrops run down its facets in little rainbows: owo)'], cold=['(frost creeps over its facets: :c)'],
-     dance=['(the Gem bobs in time, flashing colours on the beat: ^-^)'], bed=['(the Gem dims to a soft night-light glow: zzz)'], morning=['(the Gem brightens with the sun: :D)'],
+     dance=['(the Gem bobs in time, flashing colors on the beat: ^-^)'], bed=['(the Gem dims to a soft night-light glow: zzz)'], morning=['(the Gem brightens with the sun: :D)'],
      pet=['(the Gem chimes softly: uwu)', '(it nuzzles your hand, warm as a sunbeam: <3)', '(the Gem: ^-^)'],
      love=['(an EMERALD! The Gem sparkles all over: <3 <3 <3)'], like=['(the Gem takes the {item} and doodles a thank-you in the air: :3)'],
      meh=['(the Gem turns the {item} over, puzzled: .-.)'], hate=['(flint - a thing for SCRATCHING. The Gem backs away: D:)'],
      fetch=['(the Gem floats it back to you on a ribbon of light: c:)'],
      idle=['(the Gem doodles a tiny star in the air, then rubs it out: :P)', '(it hums a chord only it can hear: owo)', '(the Gem draws a little smiley next to you: :))'],
-     spot=['(the Gem draws a heart over your favourite spot: <3)'], days=['(the Gem draws a little cake in the air - {days} candles: :D)'], bond=['(the Gem glows warmer: {level}! <3)'],
+     spot=['(the Gem draws a heart over your favorite spot: <3)'], days=['(the Gem draws a little cake in the air - {days} candles: :D)'], bond=['(the Gem glows warmer: {level}! <3)'],
      portal=['(the Gem zips through after you: :O)'], sun=['(the Gem soaks up the sun, every facet ablaze: ^-^)'], seat=['(the Gem settles on the step like a jewel on a cushion)'],
      wave=['(the Gem: o/)'], cheer=['(the Gem: \\o/)'], hello=['(the Gem draws a little hello for {other}: :D)'])
 
@@ -489,13 +489,13 @@ char('keeper', V('minecraft:block.amethyst_block.chime', 1.15, 0.05), chill='fin
      rain=['"Rain on the loom. Everything smells like wet wool."', '(the threads bead with water, like dew on a web)'],
      cold=['"The threads go stiff in the cold. So do I."'],
      dance=['(the motes spin faster, in time)', '"Oh, I know this one. Every loom has a rhythm."'],
-     bed=['"Sleep, {you}. I\'ll keep hold of every thread till morning."'], morning=['"Good morning. All fifty-one threads, still here. I counted."'],
+     bed=['"Sleep, {you}. I\'ll keep hold of every thread till morning."'], morning=['"Good morning. All sixty-five threads, still here. I counted."'],
      pet=['"Oh! ...That one was warm. Thank you."', '(the motes swirl round your hand, curious)', '"Careful - you\'ll tangle me."'],
      love=['"String! A whole skein of it! Oh, the things I could weave with this."'], like=['"A {item}. I\'ll weave it into something. Thank you."'],
      meh=['"A {item}... I\'ll find a thread in it somewhere."'], hate=['"Shears. ...Please put those away. Slowly."'],
      fetch=['"Here - it was tied to you all along."'],
      idle=['"Every friend you\'ve made is a thread. You have more than you think, {you}."', '(she hums, and the motes turn a little faster)',
-           '"There is a knot in the loom I\'ve never untied. I think it\'s you and Emma."', '"Fifty-one. Fifty-one. ...Yes. All here."',
+           '"There is a knot in the loom I\'ve never untied. I think it\'s you and Emma."', '"Sixty-five. Sixty-five. ...Yes. All here."',
            '(she weaves a loose thread back into the air, humming)'],
      spot=['"This place has a thread of its own. Can you feel it?"'], days=['"{days} days of thread. That\'s a lot of weaving."'],
      bond=['"{level}. I tied that one myself."'], portal=['"Wait - the thread\'s caught on the frame - there."'],
@@ -515,7 +515,7 @@ char('vexis', V(NB + 'bit', 1.05, 0.05), wet='likes', chill='fine', loves=['mine
      bed=['I shall keep watch. I am good at watching. I am learning to do it kindly.'], morning=['You came back. You close your eyes for eight hours and you simply come back. Every time!'],
      pet=['(it holds perfectly still, and then it leans)', 'What is that for? ...It is not for anything? Continue.', 'I had ten thousand hands, and nobody ever did that with one.', 'I have decided that I like this. I decided it myself.'],
      love=['For me? For - which one of - oh. There is only the one. Thank you.'], like=['{item}. I have chosen to like it.'], meh=['{item}. It is adequate. I am told that you can say that, and nobody is shot.'],
-     hate=['No, thank you. ...Did you hear that? I said NO, and nothing happened. Marvellous.'], fetch=['I have retrieved {item}. Nobody retrieved it FOR me. I bent down.'],
+     hate=['No, thank you. ...Did you hear that? I said NO, and nothing happened. Marvelous.'], fetch=['I have retrieved {item}. Nobody retrieved it FOR me. I bent down.'],
      idle=['(it is watching an ant. It has been watching the same ant for some time.)', 'I had a thought just now, and nobody else had it. I looked round to check.', 'There are eleven kinds of silence. This is the ninth. It is a nice one.',
            '(it writes its name in the dirt with one finger. Once. It looks at it.)', 'What do you do, when nobody is telling you what to do? ...All of it? At ONCE?', 'I ate a cookie. Then I wanted another. The first one did not explain the second one.',
            '(it says "I", very quietly, to hear how it sounds)', 'I used to know where everyone was. Now I have to look up. I see much more this way.', 'Is that one a weed? Who decides? ...Then I say that it is a flower.'],
@@ -538,10 +538,10 @@ MOVES = {'keeper': [('weave', 70, 'end_rod', 6, 'idle', 1.3), ('spread', 60, 'wa
 for _k, (_stick, _iv) in {
     'emma': ('A stick! A royal scepter! I knight thee Sir Bender!', 'It\'s the best! Every day\'s an adventure. Can I say hi to Mom?'),
     'celi': ('...It\'s a good stick. Don\'t tell anyone I said that.', 'Cold. Fast. Mostly Leo complaining. Next question.'),
-    'leo': ('A fine blade, good dog. I\'ll keep it by my trident.', 'An honour. I keep watch, and {you} keeps finding things that need watching.'),
+    'leo': ('A fine blade, good dog. I\'ll keep it by my trident.', 'An honor. I keep watch, and {you} keeps finding things that need watching.'),
     'cecil': ('A wand? For ME? ...It\'s crooked. I love it.', 'Darling, I am the main character. Everyone else follows ME.'),
     'kw': ('A stick. You went a long way for a stick. ...I\'ll hold on to it.', 'I was made to take things. This is the first time I\'ve been told to bring one back.'),
-    'demo': ('(he takes it gravely, and tucks it in his belt)', 'I was a prince once. Now I walk behind someone. It is... better.'),
+    'demo': ('(he takes it gravely, and tucks it in his belt)', 'I was a prince once. Do not mistake my cooperation for submission.'),
     'apo': ('A sceptre. Small. ...I have had worse.', 'I have served kings. This one feeds me. A marked improvement.'),
     'tul': ('Ha. A sword for a mutt. ...Thanks, I suppose.', 'No comment. ...Fine. The pay\'s bad and the company\'s worse. I stay anyway.'),
     'omega': ('A tribute. At last, someone in this realm understands protocol.', 'Write this down: I ALLOW {you} to lead. For now.'),
@@ -551,9 +551,9 @@ for _k, (_stick, _iv) in {
     'pistachio': ('I shall serve it under the cloche. Presentation is everything.', 'Hospitality is a calling. {you} is my most demanding guest.'),
     'ashur': ('(it catches fire. Ashur winces.) ...Sorry, Bender.', 'Hot. Very hot. Sorry about the eyebrows, everyone.'),
     'chef': ('Firewood! The dog brings ingredients! Bravo!', 'Everyone is hungry, nobody washes up. It is just like a kitchen!'),
-    'neighbor': ('A drumstick! And a one, and a two...', 'Oh, it\'s ever so lovely. Everyone pops round. Like a block party!'),
+    'neighbor': ('A drumstick! And a one, and a two...', 'Oh, it\'s really lovely. Everyone stops by. Like a block party!'),
     'ava': ('Oh, how thoughtful. I\'ll put it in a vase.', 'I came to keep an eye on Emma. I stayed for everyone else.'),
-    'pearlq': ('Darling, it\'s divine. A wand for a queen!', 'Fabulous, darling. Don\'t print the part where I cried at the sunset.'),
+    'pearlq': ('Hah, not bad! Handles better than a belaying pin!', 'Not bad at all, hon. Don\'t tell anyone I got misty at the sunset.'),
     'bloo': ('(Bloo takes the log Bender has dragged over. Snap. Toothpick.)', 'Hrrnh. Walk. Eat. Sleep. Keep the small ones safe. ...Good life.'),
     'bender': ('(Bender already has a stick. Bender has ALL the sticks.)', '(Bender licks the microphone. That\'s a yes.)'),
     'bones': ('(Bones swallows the stick whole. Bender stares.)', '(Bones grins. So many teeth. Interview over.)'),
@@ -601,7 +601,7 @@ def scene(name, who, beats, when='idle', weight=1.0, cushions=None, cmax=None):
 
 
 scene('mother_and_daughter', ['ava', 'emma'], [
-    (0, 0, 'look', 1), (0, 1, 'look', 0), (2, 0, 'say', 'Emma. Come here, let me look at you.'), (40, 1, 'say', 'Muuum. Everyone\'s watching.'),
+    (0, 0, 'look', 1), (0, 1, 'look', 0), (2, 0, 'say', 'Emma. Come here, let me look at you.'), (40, 1, 'say', 'Mooom. Everyone\'s watching.'),
     (44, 1, 'face', 'happy', 40), (70, 0, 'g', 'hug', 50), (70, 1, 'g', 'hug', 50), (72, 0, 'px', 'heart', 4), (110, 0, 'say', 'You\'ve grown so tall.'),
     (150, 1, 'say', 'I\'ve grown EXACTLY as tall. ...Thanks, Mom.'), (152, 1, 'g', 'hop', 12)])
 scene('sisters', ['pearlq', 'ava'], [
@@ -609,7 +609,7 @@ scene('sisters', ['pearlq', 'ava'], [
     (86, 0, 'say', 'Then float with some STYLE.'), (88, 0, 'g', 'spin', 20), (120, 1, 'g', 'laugh', 30), (122, 1, 'say', 'You haven\'t changed a bit.'),
     (160, 0, 'say', 'Never will, darling.'), (162, 0, 'face', 'happy', 40)])
 scene('twirl_lesson', ['pearlq', 'emma'], [
-    (0, 0, 'look', 1), (2, 0, 'say', 'Emma, darling - a princess must twirl. Watch.'), (4, 0, 'g', 'spin', 24), (44, 1, 'say', 'Like this? Like THIS?'),
+    (0, 0, 'look', 1), (2, 0, 'say', 'Emma, hon — keep your footing like you're on a rolling deck. Watch.'), (4, 0, 'g', 'spin', 24), (44, 1, 'say', 'Like this? Like THIS?'),
     (46, 1, 'g', 'spin', 20), (68, 1, 'g', 'spin', 20), (92, 1, 'g', 'flinch', 12), (94, 1, 'say', 'Whoa - dizzy - '), (120, 0, 'g', 'laugh', 30),
     (122, 0, 'say', 'Perfect! You get that from me.')])
 scene('royal_family', ['ava', 'pearlq', 'emma'], [
@@ -626,7 +626,7 @@ scene('old_team', ['emma', 'celi', 'leo'], [
 scene('rivals', ['leo', 'tul'], [
     (0, 0, 'look', 1), (0, 1, 'look', 0), (2, 1, 'say', 'Still holding that trident like a pitchfork, Leo?'), (44, 0, 'say', 'Still holding a grudge, Tullius?'),
     (84, 1, 'g', 'lunge', 14), (86, 0, 'g', 'flinch', 10), (100, 0, 'g', 'lunge', 14), (102, 1, 'g', 'flinch', 10), (120, 1, 'say', 'Hah. Not bad. For a landlubber.'),
-    (160, 0, 'say', 'We trained together once. Remember?'), (200, 1, 'say', '...I remember.'), (202, 1, 'g', 'nod', 16)])
+    (160, 0, 'say', 'You fight like the old guard. Centuries back.'), (200, 1, 'say', '...I remember.'), (202, 1, 'g', 'nod', 16)])
 scene('brothers', ['apo', 'omega'], [
     (0, 0, 'look', 1), (0, 1, 'look', 0), (2, 1, 'say', 'Brother.'), (30, 0, 'say', 'Brother.'), (60, 1, 'say', 'You took my Palace. My Court. My life.'),
     (100, 0, 'say', 'I know. I have had a very long time to know.'), (104, 0, 'g', 'bow', 30), (140, 1, 'say', '...Stand up. You look ridiculous, bowing with no legs.'),
@@ -663,7 +663,7 @@ scene('fishbowl', ['fishy', 'bones'], [
     (170, 0, 'say', '...Oh. Well. Splendid chap, really.')])
 scene('i_am_cake', ['chef', 'pearlq'], [
     (0, 0, 'go', 1, 1.8), (28, 0, 'look', 1), (30, 0, 'say', 'Your Majesty! A little something, from my kitchen.'), (34, 0, 'g', 'bow', 20),
-    (70, 1, 'say', 'Is it cake? Tell me it\'s cake.'), (110, 0, 'say', 'It is... soup.'), (150, 1, 'say', '...I am cake. I want someone to finish the cake.'),
+    (70, 1, 'say', 'Is it cake? Tell me it\'s cake.'), (110, 0, 'say', 'It is... soup.'), (150, 1, 'say', '...You know what? Bring me a slice of cake and call it a day.'),
     (154, 1, 'face', 'sad', 30), (190, 0, 'say', 'One day, Majesty. One day.')])
 scene('dwarf_dinner', ['chef', 'dennis'], [
     (0, 1, 'say', 'Oi, chef. What\'s for dinner?'), (40, 0, 'say', 'Soufflé!'), (76, 1, 'say', 'Can you put gold in it?'), (110, 0, 'say', 'NON!'),
@@ -854,9 +854,9 @@ scene('cloche_trick', ['pistachio', 'chef'], [
     (40, 0, 'hide', 'lid', 110), (40, 0, 'snd', 'minecraft:block.chain.place', 1.6), (42, 0, 'prop', 'minecraft:cake', 110, 'hold', -0.32, 0.72, 0.28, 0.35),
     (44, 0, 'pxat', 'happy_villager', 6, -0.3, 0.9, 0.3, 0.15), (46, 0, 'say', 'Voila.'),
     (70, 1, 'face', 'shock', 40), (72, 1, 'say', 'A CAKE? Under a cloche? In front of ME?'),
-    (110, 1, 'face', 'angry', 50), (112, 1, 'say', 'I AM cake! I am THE cake! This is an insult to cake!'), (114, 1, 'g', 'fist', 30),
+    (110, 1, 'face', 'angry', 50), (112, 1, 'say', 'THAT is an insult to pastry! An insult to the KITCHEN!'), (114, 1, 'g', 'fist', 30),
     (150, 0, 'drop'), (150, 0, 'show', 'lid'), (150, 0, 'snd', 'minecraft:block.chain.place', 1.3),
-    (152, 0, 'say', 'Then you\'ll appreciate the presentation. Kitchen\'s closed.'), (190, 1, 'say', 'Mamma mia...'), (192, 1, 'g', 'shake', 16)], weight=1.3)
+    (152, 0, 'say', 'Then you\'ll appreciate the presentation. Kitchen\'s closed.'), (190, 1, 'say', 'Mon dieu...'), (192, 1, 'g', 'shake', 16)], weight=1.3)
 scene('cloche_reverse', ['pistachio', 'chef'], [
     (0, 0, 'look', 1), (0, 1, 'look', 0), (2, 0, 'say', 'Chef. Tonight\'s special. Do take a look.'),
     (40, 0, 'hide', 'lid', 110), (40, 0, 'snd', 'minecraft:block.chain.place', 1.6), (42, 0, 'prop', 'doll:1', 110, 'hold', -0.32, 0.78, 0.28, 0.35),
@@ -951,7 +951,7 @@ scene('threats', ['omega', 'sovereign'], [
     (36, 1, 'say', '"I have buried the sun."'), (38, 1, 'px', 'smoke', 5),
     (70, 0, 'say', 'I have buried MORE kings.'), (72, 0, 'px', 'soul', 8), (74, 0, 'px', 'soul_fire_flame', 6),
     (104, 1, 'say', '"I have buried - "'), (106, 1, 'px', 'large_smoke', 12), (108, 1, 'px', 'smoke', 14),
-    (120, 1, 'g', 'flinch', 12), (122, 1, 'say', '(the Dread Sovereign coughs out a small, sad cloud of smoke)'), (124, 1, 'px', 'poof', 8),
+    (120, 1, 'g', 'flinch', 12), (122, 1, 'say', '(the Bound Sovereign coughs out a small cloud of smoke)'), (124, 1, 'px', 'poof', 8),
     (160, 0, 'say', '...Bless you.'), (196, 1, 'say', '"...Thank you."')], weight=1.2)
 for _cat in ('henry', 'nia'):
     scene(f'lullaby_{_cat}', ['neighbor', _cat], [
@@ -1004,7 +1004,7 @@ scene('whose_fault', ['apo', 'demo', 'kw'], [
     (120, 2, 'look', 0), (122, 2, 'say', 'Go on. Fight over whose fault I am. I could listen all night.'), (174, 1, 'g', 'shake', 16), (178, 1, 'say', 'He\'d enjoy that.'), (206, 0, 'say', 'He would. We shall share it, then. Equally.'),
     (250, 2, 'g', 'flinch', 12), (254, 2, 'say', '...No, don\'t SHARE it. That\'s not how it works.')], weight=2)
 scene('dread_court_rest', ['kw', 'demo', 'apo'], [
-    (0, 0, 'look', -1), (2, 0, 'say', 'Something I\'ve wondered. After. When you stop hating somebody. What goes in the space?'), (62, 1, 'look', 0), (64, 1, 'say', 'Nothing, at first.'),
+    (0, 0, 'look', -1), (2, 0, 'say', 'Hate doesn\'t leave an empty space. It just waits for the next spark.'), (62, 1, 'look', 0), (64, 1, 'say', 'Nothing, at first.'),
     (96, 2, 'look', 0), (98, 2, 'say', 'It is remarkably draughty.'), (134, 1, 'say', 'Then somebody asks you to carry something. Or hands you a plate.'), (186, 0, 'say', 'And that\'s ENOUGH?'),
     (212, 2, 'say', 'No. But one does so like the plate.')], weight=2)
 scene('not_the_bow', ['emma', 'kw'], [
@@ -1033,7 +1033,7 @@ scene('hat_for_a_king', ['pearl', 'apo'], [
     (0, 0, 'look', 1), (2, 0, 'say', 'Big fella! Got a hat in your size.'), (38, 1, 'look', 0), (40, 1, 'say', 'No hat is in my size.'), (74, 0, 'g', 'tilt', 20), (76, 0, 'say', 'It\'s a tent. I put a feather on it.'),
     (118, 1, 'face', 'smug', 50), (122, 1, 'say', '...What sort of feather?'), (156, 0, 'g', 'hop', 12), (158, 0, 'say', 'There he is!')], weight=1.8)
 scene('partners_in_crime', ['pearl', 'bender'], [
-    (0, 0, 'look', 1), (2, 0, 'say', 'Alright, partner. Same as we practised. Big eyes.'), (46, 1, 'g', 'tilt', 40), (48, 1, 'say', '(big eyes. ENORMOUS eyes.)'), (90, 0, 'say', 'Now the paw.'), (112, 1, 'g', 'playbow', 24),
+    (0, 0, 'look', 1), (2, 0, 'say', 'Alright, partner. Same as we practiced. Big eyes.'), (46, 1, 'g', 'tilt', 40), (48, 1, 'say', '(big eyes. ENORMOUS eyes.)'), (90, 0, 'say', 'Now the paw.'), (112, 1, 'g', 'playbow', 24),
     (114, 1, 'say', '(the paw)'), (142, 0, 'g', 'laugh', 24), (144, 0, 'say', 'I\'d buy a cart off this dog. I HAVE a cart!')], weight=1.8)
 scene('useless_thing', ['pearl', 'emma'], [
     (0, 0, 'look', 1), (2, 1, 'say', 'Pearlman. That lucky shell you sold me.'), (44, 0, 'say', 'Still lucky?'), (66, 1, 'say', 'A gull dropped it on my head.'), (104, 0, 'say', 'And did it kill ya?'), (130, 1, 'say', '...No?'),
@@ -1047,7 +1047,7 @@ scene('small_weather', ['pearl', 'celi'], [
     (0, 0, 'look', 1), (2, 1, 'say', 'Your marble does snow? I do snow.'), (38, 0, 'say', 'It\'s not a marble. Watch. C\'mon, little fella...'), (80, 0, 'px', 'snowflake', 14), (84, 0, 'say', 'HA! Flurry!'), (106, 1, 'g', 'laugh', 24), (110, 1, 'say', 'That\'s ADORABLE. Watch this.'),
     (138, 1, 'px', 'snowflake', 40), (150, 0, 'g', 'shiver', 30), (154, 0, 'say', '...What do ya charge for that?')], weight=1.5)
 scene('two_pearls', ['pearl', 'pearlq'], [
-    (0, 0, 'look', 1), (2, 1, 'say', 'Pearl.'), (20, 0, 'say', 'Pearlman.'), (40, 1, 'say', 'I was named first, love.'), (72, 0, 'say', 'I\'m the one with it on the cart.'), (108, 1, 'g', 'laugh', 24), (110, 1, 'say', 'Fine. What do you want for the "man"?')], weight=1.5)
+    (0, 0, 'look', 1), (2, 1, 'say', 'Pearl.'), (20, 0, 'say', 'Pearlman.'), (40, 1, 'say', 'I was named first, hon.'), (72, 0, 'say', 'I\'m the one with it on the cart.'), (108, 1, 'g', 'laugh', 24), (110, 1, 'say', 'Fine. What do you want for the "man"?')], weight=1.5)
 scene('light_breaks', ['leo', 'tul', 'lightbringer'], [
     (0, 0, 'look', 1), (0, 1, 'look', 0), (2, 1, 'say', 'Say that again, Leo. I dare you.'), (4, 1, 'face', 'sneer', 40),
     (36, 0, 'say', 'Gladly. You\'re a coward and a - '), (38, 0, 'g', 'point', 30), (40, 1, 'g', 'aim', 120), (42, 0, 'g', 'block', 120),
@@ -1092,7 +1092,7 @@ scene('keeper_capshun', ['keeper', 'capshun'], [
     (0, 1, 'look', 0), (2, 1, 'say', '[Mr. Capshun narrates: "And at the end of every story, a loom - and every thread of it, a friend."]'),
     (40, 0, 'look', 1), (42, 0, 'say', 'You tell it well. I only weave it.'), (44, 0, 'g', 'weave', 50),
     (90, 1, 'say', '[narrates: "He tried to count the threads. He lost count. He started again, happily."]'), (92, 1, 'g', 'scribble', 40),
-    (130, 0, 'say', 'Fifty. Fifty-one, now - counting me.'), (132, 0, 'g', 'spread', 40)], weight=1.4)
+    (130, 0, 'say', 'Sixty-four. Sixty-five, now - counting me.'), (132, 0, 'g', 'spread', 40)], weight=1.4)
 scene('keeper_emma', ['keeper', 'emma'], [
     (0, 1, 'look', 0), (2, 1, 'say', 'Keeper! Which one\'s mine? Which mote?'), (4, 1, 'g', 'hop', 12),
     (30, 0, 'say', 'The pink one. It never sits still.'), (32, 0, 'g', 'spread', 40), (34, 0, 'thread', 0, 1, 80, 'col:1'),

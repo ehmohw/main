@@ -117,9 +117,9 @@ hm.back: You're back. Anything missing from your pockets? No? A good day, then. 
 aw.1: What are you staring at? Is it worth anything? | Time's money. You're standing there bleeding it. | On your feet. ...You ARE on your feet. Then what's the matter with you?
 aw.2: I've seen people go like this. In the hungry winters. Speak to me. | If somebody's done this to you, blink. I'll have a name out of them by supper.
 aw.poke: Wake up. That was the blunt end. | Oi. I'm not carrying you. ...I'd carry you. Don't make me.
-aw.food: Eat. I know what an empty stare looks like. | Bread. It's not stolen. This one isn't stolen.
+aw.food: Eat. I know what an empty stare looks like. | Bread. Eat it. Don't make me repeat myself.
 aw.back: Good. I'd started going through your pockets. For your next of kin. | Don't do that again. I've buried enough people who went quiet.
-th.snow: I had that done to me by rich children. They had better aim. | Cute. Put the next one in somebody with a crown on.
+th.snow: Careful where you throw that. My aim is far better than yours. | Cute. Put the next one in somebody with a crown on.
 th.egg: People starve, and you throw EGGS. | That was somebody's breakfast. It might have been mine.
 th.ice: Now you're trying to hurt me. Better. Stand up straighter. | That'd break a window. I like that in a thing.
 go.web: Even the spiders put up fences. | Scythe. Stand clear. I'll have us out.
@@ -160,7 +160,7 @@ aw.2: Hey, uh. Ya okay? No sales pitch. I'm just askin'. | I'm gonna level with 
 aw.poke: Ding ding! Service! | Poke's free! Second poke's a dollar!
 aw.food: Pretzel! Half off! ...Okay, ALL off! Take the pretzel! | Free sample! I don't DO free samples! That's how worried I am!
 aw.throw: Special delivery! ...Return to sender? No? | Incoming! No refunds!
-aw.back: There's my best customer! There's my ONLY customer! | He's back, folks! Prices are ALSO back!
+aw.back: There's my best customer! There's my ONLY customer! | {They're} back, folks! Prices are ALSO back!
 th.snow: That's comin' outta ya change! | Ooh! Right in the inventory!
 th.egg: Grade A! Right on the LAPEL! | Ya got a dozen of those? I know a guy!
 th.ice: OW! That ain't a sample! That's the WHOLE PRODUCT! | Ya dented a man of BUSINESS!
@@ -261,26 +261,26 @@ bc.jump: Feet. Ground. TOGETHER. That's how I like 'em!
 bc.strength: I'll carry the MOUNTAIN home! It'll be QUICKER!
 bc.regen: Me back's straightened out! I'm a whole INCH taller!
 @pistachio
-hm.wake: I'm late with the breakfast! ...It's dark, {sir}. Is it dark? | Oh! Did you ring, {sir}? I'll get my slippers.
-hm.back: Welcome home, {sir}! Shall I take your coat, your hat, and your pickaxe? | I'd just put the lamp in the window, {sir}. And there you are. | You've been gone four hours and a bit, {sir}. I wasn't counting. The clock was.
-aw.1: Shall I dust round you, {sir}? | I've asked twice about the tea, {sir}. I'll put you down as "yes." | You look like you did when I found you by the clock. You weren't by a clock. Were you? Was I?
-aw.2: Forgive me, {sir}, but I've seen a good many people stop. They generally wanted a blanket. | I'll just stand here with you. If that's all right. It's what I'd have liked.
-aw.poke: Ahem. ...AHEM. ...*tap* | Pardon the finger, {sir}. It's quite clean.
-aw.food: I've brought a tray, {sir}. There's a biscuit on it that thinks the world of you. | Soup, {sir}? It's gone cold twice. I've warmed it three times.
-aw.back: There we are, {sir}! I'd almost sent for somebody! I'm the one they'd have sent! | Welcome back, {sir}. You've a cobweb on you. That was quick.
-th.snow: Oh! I'll fetch a towel, {sir}. For ME, {sir}. | Shall I add "snow, indoors" to the list?
-th.egg: That'll want cold water. NOT hot. Hot sets it. | I'd planned to poach that one, {sir}.
-th.ice: I'll put that back in the bucket, {sir}, shall I? | Oh dear. That rattled the good china. The good china's in my HEAD, {sir}.
-go.web: I ONLY JUST DID THIS CORNER! | I'm terribly ashamed of this, {sir}. I'll get the long duster.
-go.sand: They're asking for the housekeeper, {sir}. I don't know what to TELL them. | One simply can't get this up with a brush.
-bc.off: The pilot light's gone out, {sir}. | It only wants a polish. And a pyramid.
+hm.wake: I'm late with the breakfast! ...It's dark, {{sir}}. Is it dark? | Oh! Did you ring, {{sir}}? I'll get my slippers.
+hm.back: Welcome home, {{sir}}! Shall I take your coat, your hat, and your pickaxe? | I'd just put the lamp in the window, {{sir}}. And there you are. | You've been gone four hours and a bit, {{sir}}. I wasn't counting. The clock was.
+aw.1: Shall I dust round you, {{sir}}? | I've asked twice about the tea, {{sir}}. I'll put you down as "yes." | You look like you did when I found you by the clock. You weren't by a clock. Were you? Was I?
+aw.2: Forgive me, {{sir}}, but I've seen a good many people stop. They generally wanted a blanket. | I'll just stand here with you. If that's all right. It's what I'd have liked.
+aw.poke: Ahem. ...AHEM. ...*tap* | Pardon the finger, {{sir}}. It's quite clean.
+aw.food: I've brought a tray, {{sir}}. There's a biscuit on it that thinks the world of you. | Soup, {{sir}}? It's gone cold twice. I've warmed it three times.
+aw.back: There we are, {{sir}}! I'd almost sent for somebody! I'm the one they'd have sent! | Welcome back, {{sir}}. You've a cobweb on you. That was quick.
+th.snow: Oh! I'll fetch a towel, {{sir}}. For ME, {{sir}}. | Shall I add "snow, indoors" to the list?
+th.egg: That'll want cold water. NOT hot. Hot sets it. | I'd planned to poach that one, {{sir}}.
+th.ice: I'll put that back in the bucket, {{sir}}, shall I? | Oh dear. That rattled the good china. The good china's in my HEAD, {{sir}}.
+go.web: I ONLY JUST DID THIS CORNER! | I'm terribly ashamed of this, {{sir}}. I'll get the long duster.
+go.sand: They're asking for the housekeeper, {{sir}}. I don't know what to TELL them. | One simply can't get this up with a brush.
+bc.off: The pilot light's gone out, {{sir}}. | It only wants a polish. And a pyramid.
 bc.on: Goodness. However does one change the bulb?
-bc.speed: I've done the hall, {sir}! AND the stairs! AND the hall!
-bc.haste: Forty plates, {sir}! In a MINUTE! I'm quite giddy!
-bc.resist: I dropped a tray on my foot, {sir}, and it was the TRAY that apologized!
+bc.speed: I've done the hall, {{sir}}! AND the stairs! AND the hall!
+bc.haste: Forty plates, {{sir}}! In a MINUTE! I'm quite giddy!
+bc.resist: I dropped a tray on my foot, {{sir}}, and it was the TRAY that apologized!
 bc.jump: I can reach the TOP SHELF!
-bc.strength: I've moved the piano, {sir}. I didn't mean to. I leaned on it.
-bc.regen: I've stopped creaking, {sir}. How will you know I'm coming?
+bc.strength: I've moved the piano, {{sir}}. I didn't mean to. I leaned on it.
+bc.regen: I've stopped creaking, {{sir}}. How will you know I'm coming?
 @ashur
 hm.wake: Is it morning? Is it? Can we PLAY? | *yawn* ...Sorry! That was a bit of fire! Is your sleeve all right?
 hm.back: You're BACK! Pick me up! Pick me UP! | I was good! I was good for NEARLY all of it! | I heard your feet! I KNEW they were your feet!
@@ -293,8 +293,8 @@ aw.back: YOU MOVED! You LOSE! I win! What do I win?! | Did you see my somersault
 th.snow: It went TSSSSS! | It's GONE! I ate it with my FACE!
 th.egg: It's COOKED! I cooked it! With ME! | Sunny side UP! On my HEAD!
 th.ice: COLD! COLD COLD COLD! ...Do it again! | It's a rock that turns into a DRINK!
-go.web: I could just burn it. Can I burn it? I'm going to burn it. | It's stuck on my TAIL! It's chasing me!
-go.sand: This is from near MY house! | They're all singing! It's a sad one! I know it!
+go.web: I could just burn it. Can I burn it? I'm going to burn it. | It's stuck on my sleeve! Burn it off, burn it off!
+go.sand: Ew, creepy sand! Way too gloomy for Buddie Haven! | They're all singing! It's a sad one! I know it!
 bc.off: It's asleep! WAKE UP, LAMP! | Can I light it? I'm good at lighting things!
 bc.on: It's a fire that STANDS UP STRAIGHT!
 bc.speed: ZOOOOOM! You can't CATCH me!
@@ -476,27 +476,27 @@ bc.jump: "He LEAPT to a conclusion."
 bc.strength: "He could lift the complete works. In ONE hand. In HARDBACK."
 bc.regen: "The torn page mended itself, and you could hardly see the join."
 @kettle
-hm.wake: Is it breakfast?! Is it?! I can be READY! | Five more minutes... I'm not even warm yet...
-hm.back: You're home! I'll put ME on! | I waited, and I waited, and I only cried ONCE! | Hi! Hi! Hi! Did you miss me? I missed you MORE!
+hm.wake: Is it breakfast?! Is it?! I can be READY! | Five more minutes... I'm still folded up...
+hm.back: You're home! Wanna play?! | I waited, and I waited, and I only cried ONCE! | Hi! Hi! Hi! Did you miss me? I missed you MORE!
 aw.1: Hi. Hi! HI! Are you ignoring me? | Did your wind-up run down? Where's your KEY? | I'm being a statue TOO! Look! ...You're not looking.
 aw.2: Did I do something wrong? I'm sorry. I don't know what it was. I'm sorry anyway. | I'll be really, really quiet, and then you'll feel better, and then you'll move. ...Okay. Starting NOW.
 aw.poke: Boop! You're supposed to say boop BACK! | I'm knocking! Let me IN!
-aw.food: Have some TEA! It's in ME! | You can have my cookie. It's got one bite in it. That's MY bite.
-aw.throw: Sugar lump! ...Two lumps! ...How many do you TAKE?! | It's a teabag! SPLAT! Hee hee!
+aw.food: Have a drawing! I made it for you! | You can have my cookie. It's got one bite in it. That's MY bite.
+aw.throw: Paper airplane! Zoom! | Catch! It's a paper ball! Boop! Hee hee!
 aw.back: YAAAAY! You're ON again! | I fixed you! I was QUIET, and I FIXED you!
-th.snow: TSSSS! I made a CLOUD! | It's in my SPOUT! Brrrr! Hee hee!
-th.egg: Boiled! Three minutes! DING! | Ewww! It's goopy! ...Do another one!
-th.ice: ICED TEA! I'm ICED TEA! | Ow! That went CLANG!
-go.web: I'm all wrapped up! Am I a PRESENT? | It's stuck to my lid! Get it off get it off get it off!
+th.snow: Brrr! Hey, it stuck right to my drawing! | Snowball fight! You can't hit me if I turn sideways!
+th.egg: Splat! Hey, now I'm yellow! | Ewww! It's goopy! ...Do another one!
+th.ice: Brrr! Cold! Cold! | Ow! That crinkled my corner!
+go.web: I'm all wrapped up! Am I a PRESENT? | It's stuck to my paper! Get it off get it off get it off!
 go.sand: Why's it crying? Did somebody step on it? Oh no. WE'RE stepping on it. | Sorry! Sorry! Sorry! Sorry! (there's one for every step)
-bc.off: It's not boiling yet! | Who's going to put the fire under it?
+bc.off: It's not glowing yet! | Who's going to turn the big shiny light on?
 bc.on: It's a GIANT NIGHT-LIGHT!
 bc.speed: I'm a TRAIN! CHOO CHOOOOO!
-bc.haste: I boiled ALREADY! I boiled AGAIN!
-bc.resist: I fell down the stairs, and it didn't even go CLONK!
-bc.jump: Wheeee! Don't SPILL me!
-bc.strength: I can lift YOU! You're IN the cup!
-bc.regen: My dent popped out! POP! Did you hear it POP?
+bc.haste: Zoom! I'm the fastest Buddie EVER!
+bc.resist: I fell down the stairs, and I didn't even get a crease!
+bc.jump: Wheeee! I'm floating like a paper airplane!
+bc.strength: I'm super strong! I can lift a WHOLE crayon box!
+bc.regen: My crease smoothed right out! Good as new!
 @henry
 hm.wake: (you'll be hearing about this. For years.) | (he opens one eye. He puts it away again. He opens it again. You're still there.)
 hm.back: (he opens one eye. He shuts it. You may come in.) | (he happens to be sitting by the door. He sits there every day. It's nothing to do with you.) | (the dish is empty. It's been empty for whole MINUTES.)

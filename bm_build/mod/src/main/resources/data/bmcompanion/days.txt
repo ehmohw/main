@@ -3,7 +3,7 @@
 # dc.broke: you broke something it liked ({thing})    dc.back: and put it back. Neither counts for or against you
 @emma
 dy.morn: Morning! I've been up for AGES! I've been up since NOW! | I dreamed that we had a boat, and the boat could TALK! It was very rude!
-dy.bed: One more chapter. One more PAGE. One more... okay. Goodnight! | Goodnight, {you}! Goodnight, axe! Goodnight, everybody in the book!
+dy.bed: One more chapter. One more PAGE. One more... okay. Goodnight! | Goodnight, {you}! Goodnight, Bendy Boo! Goodnight, everybody!
 dy.rain: It's RAINING! That's READING weather! That's the BEST weather! | Can we go and jump in it? After this page? And then jump in it AGAIN?
 sk.ill: I'm fide. I'm totally fide. ACHOO! ...I'm a little bit not fide. | Everything's wobbly, and my nose is a tap. Will you read to me?
 sk.soup: Soup! You made me SOUP! ...I feel better already! I feel better, and I haven't even had any! | It's got ALPHABET in it! Look, I've found an E! That's ME!
@@ -67,12 +67,12 @@ st.quiet: You're not hiding anything, just now. It's very quiet in there. I like
 kn.who: You knock. As though I couldn't feel you, standing there, deciding to. Come in. | Come in. You were always going to.
 kn.barge: You came straight in. Nothing to hide at all. How I envy you. | Barged in. Now I'm the one who feels seen. How peculiar.
 dc.broke: Oh. I'd grown used to {thing}. I didn't know that I could. | You broke it, and you looked at me to see. Yes. I felt it. A very small one.
-dc.back: You brought it back. You needn't have. Now I shall have to think well of you all evening. | There. The gap's closed. I'd been standing in it.
+dc.back: You brought it back. You needn't have. How irritating. Now I owe you a favor. | There. The gap's closed. I'd been standing in it.
 @demo
 dy.morn: Dawn. I've been up two hours. Fields don't care how you slept. | Morning. Nobody's come for the rent, so that's a start.
 dy.bed: I'm for bed. I sleep light. Don't go creeping. | A roof, a bed, and nobody hammering at the door. I'll not get used to it.
 dy.rain: That's good for the barley. Whoever's barley it is. | Rain on the roof's a fine thing, when there IS a roof.
-sk.ill: I've worked through worse. ...I've sat down through this. | It's a cough. Lords get "ailments." I've a cough.
+sk.ill: I've worked through worse. ...I've sat down through this. | It's a cough. Nothing more. Leave me be.
 sk.soup: You'd bring it to me on a tray, would you? ...No, don't take it back. Nobody ever has, that's all. | It's hot, and it's free. I don't know what to do with my face.
 st.story: A lord once asked a farmer the price of bread. Farmer says, "Depends. Are you buying it, or taking it?" That's the whole tale. It's a short one. It was a short lord. | There was a man who hated so long that he forgot what for. So somebody handed him a spade. He'd dug half a field before he noticed that he'd stopped.
 st.snack: Heel of the loaf. That's the best bit. I don't offer it to just anybody. | Cheese. Don't ask where it's from. ...The shop. I PAID. Don't tell anybody.
@@ -180,13 +180,13 @@ dy.bed: I'm not tired! I'm not... I'm just... resting my... zzz. | Goodnight! Le
 dy.rain: I hate RAIN! It goes "tss" on me! | Can we make a fort?! A DRY fort?! With NO rain in it?!
 sk.ill: My fire's gone funny. It's just... smoke. Pff. See? Pff. | I sneezed, and it was COLD! COLD! What if it STAYS cold?!
 sk.soup: It's HOT! It's GOOD! It's... FWOOSH! I'm BACK! I'm BACK, I'm BACK! | It's got BITS in it! I love BITS! My nose is SMOKING again!
-st.story: There was a DRAGON! And he was the BIGGEST! And he ate a MOUNTAIN! And he had a tummy ache! And his friend sat with him! And then he was okay! The END! | Once upon a time, somebody found an egg. And they kept it warm. And they didn't know what it was! And it was ME! That's my FAVORITE one! Is it true?! I hope that it's true!
+st.story: There was a DRAGON! And he was the BIGGEST! And he ate a MOUNTAIN! And he had a tummy ache! And his friend sat with him! And then he was okay! The END! | Tell me a story about the Buddies! Or the island! I love a good story!
 st.snack: I toasted it! ...I toasted it a LOT! You can have the not-black bit! | It's a marshmallow! It WAS a marshmallow!
 st.quiet: Am I being quiet?! I'm being quiet! ...Can I be quiet on your LAP? | I can hear your tummy! It's talking to MY tummy!
 kn.who: COME IN! COME IN COME IN COME IN! | WHO IS IT?! ...I KNEW it! I SMELLED you!
 kn.barge: RAAAR! ...Oh! It's YOU! Did I scare you?! You scared ME! | AAAH! I set fire to the... it's OUT! It's out!
-dc.broke: NOOO! Not {thing}! That was in my HOARD! | You BROKE it! ...Can I have the bits?
-dc.back: It's BACK! It's BACK! It GREW back! | YAY! My hoard's the right SIZE again!
+dc.broke: Hey! Not {thing}! I liked that right there! | You BROKE it! ...Can I have the bits?
+dc.back: It's BACK! It's BACK! It GREW back! | Yay! {thing}'s back where it belongs!
 @chef
 dy.morn: GOOD MORNING! I have made FOUR breakfasts! CHOOSE! | The dough is UP! I am UP! WHY are you not EATING?!
 dy.bed: The oven is OFF! I checked! I will check AGAIN! Goodnight! | I go to BED! I will dream of GRAVY!
@@ -293,16 +293,16 @@ kn.nodoor: "What the scene wanted was a door. One can't make an entrance through
 dc.broke: "And just like that, {thing} was written out. No farewell scene. Not a line." | "He looked at the gap. It was the sort of gap that has a sequel."
 dc.back: "It had returned! The readers had written in." | "'I knew it wasn't really gone,' he said. 'They never showed a body.'"
 @kettle
-dy.morn: MORNING! I'm all WARM already! I started without you! | I had a dream! It was about a SPOON! It was a GOOD spoon!
+dy.morn: MORNING! I'm awake! Wanna play?! I started without you! | I had a dream! It was about a SPOON! It was a GOOD spoon!
 dy.bed: Night night! Night night, moon! Night night, spoon! Hee hee! | Will you check under the bed? ...And under ME?
-dy.rain: Plip plop plip plop! It's playing on the ROOF! | Is the sky pouring itself?! It's doing it ALL WRONG!
-sk.ill: My lid feels funny. | I'm all lukewarm. I don't LIKE lukewarm.
+dy.rain: Plip plop plip plop! It's playing on the ROOF! | Rain! Don't let my paper get soggy! It's doing it ALL WRONG!
+sk.ill: My corners feel droopy. | I'm all sniffly. I don't LIKE being sick.
 sk.soup: Soup goes in ME?! ...Ooh. Ooh, it's all the way UP! I'm BUBBLING! I'm BETTER! | Now I'm a SOUP kettle! I've got a JOB!
 st.story: Once upon a time there was a cup, and it was EMPTY! And it was sad! And then somebody came, and they went glug glug glug! And it was FULL! The end! It's TRUE! I was THERE! | There was a little cloud, and all the big clouds went BOOM! And the little one went "bim." And a flower said, "I like bim." The END!
 st.snack: You can have the one with the most jam! ...I licked it! But only on ONE side! | I made it! It's a jam sandwich! I forgot the BREAD!
-st.quiet: Are we playing statues? I'm SO good at statues! ...I moved! Start AGAIN! | Can you hear me being warm? I'm doing it for YOU.
+st.quiet: Are we playing statues? I'm SO good at statues! ...I moved! Start AGAIN! | Shhh, I'm being super quiet! I'm doing it for YOU.
 kn.who: Who is it? ...DON'T tell me! Is it a BEAR? | Somebody knocked! On MY door! I've got a DOOR!
-kn.barge: BOO! No, wait, YOU boo! You came in! Do it AGAIN! | EEEEP! ...That was my whistle! I did my WHISTLE!
+kn.barge: BOO! No, wait, YOU boo! You came in! Do it AGAIN! | EEEEP! ...Ta-da! You found me!
 dc.broke: Where'd it GO? Is it hiding? ...Is it hiding GOOD? | That was my friend! I hadn't told it yet!
 dc.back: THERE it is! FOUND you! ...It's YOUR turn to count! | It came BACK! I waited, and I waited, and it came BACK!
 @henry

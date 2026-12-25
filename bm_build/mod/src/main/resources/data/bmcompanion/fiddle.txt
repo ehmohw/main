@@ -115,7 +115,7 @@ fd.clock: I used to count these. I stopped somewhere past a million.
 fd.cake: I remember sweetness. It was mostly the company.
 fd.pot: I put a root in it. I should like to see something begin.
 fd.water: You are the only one here who needs me every day. Thank you.
-fd.ghast: {name} and I are both waiting for our water. Be patient, small one.
+fd.ghast: Be patient, {name}. Even the longest wait ends eventually.
 fd.note: They played that when my gates were opened.
 fd.golem: He walks as my guard did, before. Mind the step, little one.
 fd.statue: There were a great many of those in my hall. I knew their names.
@@ -154,7 +154,7 @@ fd.water: There we are. Not a drop on the saucer.
 fd.ghast: Poor {name}. I was rather dry myself, when I first died.
 fd.note: I do beg your pardon. I leaned.
 fd.golem: He's put the spoons in with the forks. I shan't say a word. I SHALL lie awake.
-fd.statue: I've dusted him. He's a marvellous listener.
+fd.statue: I've dusted him. He's a marvelous listener.
 fd.egg: Ought one to... poach it? No. No, of course not. Forgive me.
 fd.press: I only wished to see if it was dusty. It clicked. Oh dear.
 @ashur
@@ -163,7 +163,7 @@ fd.clock: Tick tick tick! It sounds like a FUSE! I LOVE it!
 fd.cake: I could light the candles! I could light the WHOLE THING!
 fd.pot: I grew something! And it's NOT on fire! That's a FIRST!
 fd.water: I'm holding it way out here so you don't steam!
-fd.ghast: {name}'s from MY side of the portal! Hang on, {name}! I'll find somebody WET!
+fd.ghast: Hang on, {name}! Let's get you some water before you dry out completely!
 fd.note: BWOMP! It's the low ones! They go in your TEETH!
 fd.golem: Careful, little guy! You're MELTY! Stay over there!
 fd.statue: He's so COOL! And so not hot! He's both kinds of cool!

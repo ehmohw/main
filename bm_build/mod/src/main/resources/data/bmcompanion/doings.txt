@@ -25,7 +25,7 @@ a.trade: Fair price. | He was honest. I watched him. | Count it again.
 a.brew: Which one's the healing? Remember that. | Label it.
 a.farm: Good harvest. | Leave some for winter.
 @cecil
-a.craft: Look at that! Three sticks and a rock, and BOOM, civilisation! | You know that I could've conjured one. ...It would've been a goose for the first hour. | See, I would've added a little hat to it. Everything's better with a little hat.
+a.craft: Look at that! Three sticks and a rock, and BOOM, civilization! | You know that I could've conjured one. ...It would've been a goose for the first hour. | See, I would've added a little hat to it. Everything's better with a little hat.
 a.smelt: I got banned from a kiln once. Long story. Short kiln. | It's like a slow, boring fireball. I respect it. | Put a potato in! Nobody's looking! Put a POTATO in!
 a.anvil: OW! My ears! I got SENSITIVE ears! I'm an ARTIST! | Thirty-eight levels?! For a SHOVEL?! What's it DIG, regrets? | Give it a cool name. "Doombringer". "Gary". Either.
 a.enchant: Okay, now THIS is my department. You held the book upside down. It still worked. I'm furious. | Ooh, good one! You got the good one! I ALWAYS get the one with the bees! | See the floaty letters? That's just gossip. Magic books LOVE gossip.
@@ -52,7 +52,7 @@ a.farm: THAT is a revolution. A full basket. Everything else is just shouting. |
 a.craft: How industrious. I had people for that. Now I have you. It's a great improvement. | It is charming. It is a little crooked. So is the leaning sort of tower, and people TRAVEL for those. | You might have made it in gold. I merely mention it.
 a.smelt: A small, obedient fire. I never once managed to own one of those. | Is it gold? Tell me that it's gold. ...It's iron. Well. We cannot all be gold. | One basks. Do take your time.
 a.anvil: How violent. How PERCUSSIVE. Again. | Repaired! In my day one simply had the smith thrown out and ordered another. The smith AND the sword. | I should like something mended as well, if you're taking orders. It isn't the sort of thing one hits.
-a.enchant: I meddled with that sort of thing. I'd advise stopping one page before you want to. | It suits you. A touch of menace about the hilt. | Ah! Sparkle! At LAST, you have begun to accessorise!
+a.enchant: I meddled with that sort of thing. I'd advise stopping one page before you want to. | It suits you. A touch of menace about the hilt. | Ah! Sparkle! At LAST, you have begun to accessorize!
 a.trade: You HAGGLED. With a PEASANT. ...It looked rather fun. May I do the next one? | He called me "sir". I have been called many things, and that was the nicest. | In my reign, one simply took the bread. It never tasted of anything. I wonder if that was why.
 a.brew: A vintage? No? One doesn't sip it? What a waste of a bottle. | Put a cork in it before I'm tempted. Not by that one. By the PINK one.
 a.farm: You pulled your lunch out of the GROUND. I'm appalled. I'll have two. | I had gardens. I never knew that anything in them was edible.
@@ -97,13 +97,13 @@ a.trade: He's a mason! Did you see his hands? You can trust hands like that. | E
 a.brew: Goggles! Where are your GOGGLES?! | Reminds me of what comes through the wall when you've gone too far left.
 a.farm: Same as mining. You go in after something, and you try not to bruise it. | That's good soil. I could tunnel in that with a spoon.
 @pistachio
-a.craft: Oh, well done, {sir}! Shall I find somewhere to put it? | How clever! I'd only have made a mess. I'd have ENJOYED clearing it up, mind you. | There's sawdust. No, no, leave it! It's been a very quiet week.
-a.smelt: I'll do the ashes after. I do a lovely ash. | I used to light all eleven fires before anyone was up. I'd stand by the last one for just a minute. | Your sleeves, {sir}. YOUR SLEEVES.
+a.craft: Oh, well done, {{sir}}! Shall I find somewhere to put it? | How clever! I'd only have made a mess. I'd have ENJOYED clearing it up, mind you. | There's sawdust. No, no, leave it! It's been a very quiet week.
+a.smelt: I'll do the ashes after. I do a lovely ash. | I used to light all eleven fires before anyone was up. I'd stand by the last one for just a minute. | Your sleeves, {{sir}}. YOUR SLEEVES.
 a.anvil: Oh! Oh, my nerves! I do beg your pardon! I've gone right through the wall! | There. It only wanted a bit of attention. Don't we all? | I'll buff out the last of it. You'd never know. I'D know.
-a.enchant: Is it haunted now, {sir}? Would it like some company? | I dusted that bookcase in the wrong order once, and the kettle spoke French. | It's got a nice soft light to it. I shan't need my candle.
-a.trade: He's got a BUTTON off! I offered to sew it. He ran away. | You should've let me carry that, {sir}. I'd have dropped it. But you should have LET me. | Such a tidy little stall. I've told him so. I think that he's fainted.
+a.enchant: Is it haunted now, {{sir}}? Would it like some company? | I dusted that bookcase in the wrong order once, and the kettle spoke French. | It's got a nice soft light to it. I shan't need my candle.
+a.trade: He's got a BUTTON off! I offered to sew it. He ran away. | You should've let me carry that, {{sir}}. I'd have dropped it. But you should have LET me. | Such a tidy little stall. I've told him so. I think that he's fainted.
 a.brew: Mind the good tablecloth! | Cook used to have a cordial that color. We don't talk about that Christmas.
-a.farm: Straight from the garden! I'll get the big pan down. I can't lift it. I'll POINT at the big pan. | I'll wash it, {sir}. I'll wash it twice. There was a worm. We had a chat.
+a.farm: Straight from the garden! I'll get the big pan down. I can't lift it. I'll POINT at the big pan. | I'll wash it, {{sir}}. I'll wash it twice. There was a worm. We had a chat.
 @ashur
 a.craft: What is it?! Is it a TRAP?! Tell me it's a trap! | Make ANOTHER one! Make a hundred! Let's stack them! | I helped! I looked at it really hard the whole time!
 a.smelt: MY turn! I can do it with my HANDS! Hold it up! No? ...Aww. | It's gone all RUNNY! That's what I'm like on the inside! | You NEED a box for that? For FIRE?
@@ -115,7 +115,7 @@ a.farm: You PULLED it, and it came UP! With the HAIR on! | We could throw those.
 @chef
 a.craft: You CHOPPED! You ASSEMBLED! You did not TASTE it! | A tool is a SPOON that has lost its way! | Hmph. The presentation, it is clean. I would have added parsley.
 a.smelt: DO NOT open the door! You let out the HEAT! | Medium! MEDIUM! You are taking it to WELL DONE! It is a ROCK, and I STILL weep for it! | At last, you COOK! ...It is iron? You put IRON in the OVEN?! Where do I put the BREAD?!
-a.anvil: YES! Tenderise it! TENDERISE! | So LOUD! The soufflé is three hills away, and it has FALLEN! | You mend the pan, you do not REPLACE the pan! The pan has FLAVOUR! You are finally LEARNING!
+a.anvil: YES! Tenderize it! TENDERIZE! | So LOUD! The soufflé is three hills away, and it has FALLEN! | You mend the pan, you do not REPLACE the pan! The pan has FLAVOR! You are finally LEARNING!
 a.enchant: You have SEASONED it! With ALPHABET! | What did you add? No, do not tell me! ...Is it nutmeg? It is always nutmeg. | It sizzles! Nothing is touching it, and it SIZZLES! I want one for the kitchen!
 a.trade: You bought it without SMELLING it?! Never! NEVER do you buy it without smelling it! | I squeezed his melons. He was VERY upset. | The baker, he knows! He looked at me, I looked at him. We both thought: "butter."
 a.brew: It is a stock with no BONES! It is a sauce with no DISH! Who TAUGHT you?! | Reduce it! REDUCE it! ...Oh. It has exploded. A little less.
@@ -127,7 +127,7 @@ a.anvil: TING! That's the hook! Right there! TING, ta-ting! | Now THAT'S percuss
 a.enchant: That's some serious stage lighting! | Ooh, hear those whispers? That's a backing choir. And they are ON it. | You put soul in it, neighbor! You can always tell when a thing's got soul in it!
 a.trade: That's what being a neighbor's all ABOUT! You had some, he needed some! | He hums while he counts! Did you catch it? I'm stealin' that. I'll trade him a chorus. | Smooth! That handshake had a GROOVE to it!
 a.brew: Glug, glug, fizz! Nobody move, I'm getting a bassline! | Careful how you mix it, neighbor. Same with people. Same with synths.
-a.farm: Food's ready! Somebody ring something! | You know what goes great with fresh corn? EVERYBODY.
+a.farm: Food's ready! Somebody ring something! | You know what goes great with a fresh harvest? EVERYBODY.
 @ava
 a.craft: You've your tongue out, when you're concentrating. My girl does that. | It's beautifully made. Did you make one for yourself, for once? | There's love in the small bits, look. Where nobody'd see.
 a.smelt: Hold out your hands. There. You were frozen, and you never said. | Something about a fire makes people tell the truth. You don't have to. I'm only saying that you could. | I'll mind it. You sit for a minute.
@@ -139,7 +139,7 @@ a.farm: Look at you, with dirt on your nose! No, leave it. It suits you. | There
 @pearlq
 a.craft: That's shipshape! I'd trust my weight to that! Should I? ...It HELD! | I built a raft out of a wardrobe, once. The wardrobe was better. | Bit of spit, bit of rope, bit of swearing. You missed out the swearing. It'll come loose.
 a.smelt: Oh, that's bliss. My bones have been wet since I was nine. | Cannon foundry smelled like that. I got thrown out for touching. I'd touched EVERYTHING. | You keep it fed and I'll keep the drinks coming. That's how you run an engine room.
-a.anvil: Bloody - pardon me - what a RACKET! Do it again! | She's got some miles left in her. So've I. | You know what I like about you? You don't give up on a thing just because it's got a hole in it.
+a.anvil: Dang it - pardon me - what a RACKET! Do it again! | She's got some miles left in her. So've I. | You know what I like about you? You don't give up on a thing just because it's got a hole in it.
 a.enchant: What's it say? "Mending"? Ha! I could do with that tattooed on. | Ooh, it's prickling my hair! I LIKE it! | I had a compass that glowed like that. It didn't point north. It pointed at trouble. Best compass I ever had.
 a.trade: You were ROBBED, kiddo! ...No, hang on. Let me see it. Ooh. No. No, THEY were robbed. Walk. Walk FAST. | He bowed! To ME! I told him to get up, he'd put his back out. | I'd trade with that one again. He spat on his hand first. That's MANNERS, where I've been.
 a.brew: That's not rum. I've checked. Twice. | I had one of those off a one-eyed doctor. I could see in the dark for a week. So could HE.
@@ -218,11 +218,11 @@ a.brew: SOMETHING IS SCREAMING. OH. IT IS ONLY THE STEAM. | THAT ONE HEALS. PUT 
 a.farm: IT CAME UP. I STOOD HERE, AND IT STILL CAME UP. | NOTHING GREW BEHIND ME, BEFORE. LOOK BEHIND ME.
 @glitch
 a.craft: "CR4FT1NG SUCC3SS! +1 1T3M! +0 WR1ST P41N!" | "Y0U PL4C3D 1T 1N TH3 WR0NG SL0T F1RST. 1 S4W. 1 W0N'T T3LL." | "R3C1P3 UNL0CK3D. 1 KN0W 4LL TH3 0TH3RS. 1'M N0T 4LL0W3D T0 SP01L TH3M."
-a.smelt: "L04D1NG... L04D1NG... L04D1NG 1R0N..." | "PR0GR3SS B4R! MY F4V0UR1T3 K1ND 0F B4R!" | "1NPUT: R0CK. 0UTPUT: N0T R0CK. GR34T PR0GR4M."
+a.smelt: "L04D1NG... L04D1NG... L04D1NG 1R0N..." | "PR0GR3SS B4R! MY F4V0R1T3 K1ND 0F B4R!" | "1NPUT: R0CK. 0UTPUT: N0T R0CK. GR34T PR0GR4M."
 a.anvil: "P4TCH 4PPL13D. V3RS10N 1.0.1: F1X3D 4 CR4SH." | "'T00 3XP3NS1V3!' 1S N0T 4N 3RR0R. 1T'S 4N 0P1N10N." | "H1T 1T UNT1L 1T W0RKS. S0 TH4T'S WH3R3 1 G3T 1T FR0M."
 a.enchant: "R4ND0M NUMB3R G0D: PL34S3D." | "1 C4N R34D TH4T F0NT. 1T S4YS 'S3ND H3LP'. ...J0K1NG. 1T S4YS 'C0W'." | "TH4T'S N0T M4G1C, TH4T'S 4 M0D1F13R. ...0K4Y, 1T'S 4 B1T M4G1C."
 a.trade: "NPC D14L0GU3: 'HRMM'. 1 4SK3D H1M 4 QU3ST10N. H3 S41D 'HRMM'. D33P." | "1NV3NT0RY SW4P C0MPL3T3. N0 DUP3S. 1 W4S V3RY G00D." | "H3 R3ST0CKS TW1C3 4 D4Y. 1 W4TCH3D H1M. H3 JUST... KN0WS."
-a.brew: "ST4TUS 3FF3CT 1N 4 B0TTL3! R34D TH3 T00LT1P F1RST!" | "FL4V0UR.T3XTUR3: M1SS1NG. PR0B4BLY F0R TH3 B3ST."
+a.brew: "ST4TUS 3FF3CT 1N 4 B0TTL3! R34D TH3 T00LT1P F1RST!" | "FL4V0R.T3XTUR3: M1SS1NG. PR0B4BLY F0R TH3 B3ST."
 a.farm: "CR0P ST4G3 7/7! R1GHT 0N T1CK!" | "TH3Y'R3 JUST CR0SS3D PL4N3S. 1 L0V3 TH3M 4NYW4Y."
 @gdoodle
 a.craft: (she inspects it from the left. She inspects it from the right. She lays one feather on top. NOW it's finished.) | (HONK. It isn't gold. She'll say it again, in case you didn't hear: HONK.) | (she's claimed the scraps for a nest. It's going to be a very important nest.)

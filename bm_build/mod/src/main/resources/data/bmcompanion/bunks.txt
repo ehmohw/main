@@ -138,12 +138,12 @@ l.like: Bit of lamplight, bit of shadow. That's just like a good seam. | You don
 l.not: It's like being stood in a window. | Too much light, that. You'll fade the bricks.
 @pistachio
 b.good: {other} says "good morning" to me! To ME! Every DAY! | I've got a bed next to {other}'s, and I turn them both down! It takes me ALL evening!
-b.bad: I don't like to say, but {other} puts the lid back on CROOKED. | I'm not cross with {other}, sir. I'm just dusting quite HARD.
+b.bad: I don't like to say, but {other} puts the lid back on CROOKED. | I'm not cross with {other}, {sir}. I'm just dusting quite HARD.
 b.claim: I did rather hope that {thing} might be mine. I've been dusting it as if it was. | I've put a doily under {thing}. That's as near as I can get to saying it.
-b.cramped: I keep on going through people, {sir}. I do apologize every time. | There isn't a corner left to be in the corner of!
+b.cramped: I keep on going through people, {{sir}}. I do apologize every time. | There isn't a corner left to be in the corner of!
 b.company: Oh, I couldn't have a room all to myself. I'd frighten the life out of me. | It's ever so nice, having somebody to tiptoe past.
-l.like: It's lovely and bright, {sir}! There's nowhere for anything to be behind! | Every lamp's lit! I've been round them twice!
-l.not: It's a bit dark, isn't it, {sir}? You don't suppose that it's haunted? By somebody ELSE? | I don't like to go near that corner. I've SEEN what comes out of corners. It was me, but STILL.
+l.like: It's lovely and bright, {{sir}}! There's nowhere for anything to be behind! | Every lamp's lit! I've been round them twice!
+l.not: It's a bit dark, isn't it, {{sir}}? You don't suppose that it's haunted? By somebody ELSE? | I don't like to go near that corner. I've SEEN what comes out of corners. It was me, but STILL.
 @ashur
 b.good: ME AND {other} MADE A FORT OUT OF ALL THE BLANKETS! ALL OF THEM! | {other} let me have the TOP HALF of the bed! It's the BEST half!
 b.bad: {other} says I KICK! I DON'T kick! I'm FIGHTING! In my SLEEP! | {other} won't let me have a fire on my SIDE! It's MY side!

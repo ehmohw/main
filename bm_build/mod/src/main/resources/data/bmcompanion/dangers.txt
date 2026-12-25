@@ -29,7 +29,7 @@ n.dread: I don't like a night that watches me. I'm the one who does the watching
 n.lucky: Even the sky's in a good mood. Weird. Take it.
 v.dragon: Big wings, bad temper. I call the head.
 v.wither: It explodes when it wakes up? Relatable.
-v.warden: Nobody breathe. I MEAN it. Leo. Your ARMOR.
+v.warden: Nobody breathe. I MEAN it. Watch your armor!
 v.elder: Fish with one eye and a grudge. Stick it from the side.
 v.ravager: Let it charge. Then don't be there.
 v.creaking: Stare at it. I've won every staring contest I ever had.
@@ -41,7 +41,7 @@ b.void: Moon's gone. I didn't know I'd miss it that fast.
 h.in: Quiet feet, quick hands. Follow mine.
 h.boss: That's the bouncer? Cute.
 h.vault: Fill your pockets. Fill MY pockets.
-h.win: Clean. Mostly clean. Leo knocked over a vase.
+h.win: Clean. Mostly clean. Somebody knocked over a vase.
 h.fail: Well, that's blown. Everybody out, I'll make a mess behind us.
 @leo
 n.blood: Red moon. Shields up till dawn.
@@ -164,6 +164,12 @@ b.soul: I ain't sellin' anythin' here. Some places ya just keep your hat off.
 b.basalt: Hot rocks! Genuine hot rocks! OW! Genuine!
 b.pale: I seen fog with more goin' on.
 b.void: If I drop a spoon off that, do I ever hear it land? ...Don't tell me.
+h.in: Alright, pal, we're in! Don't touch nothin' unless it's gold!
+h.boss: Big fella's guardin' the vault! Distract 'em, I'll price the merchandise!
+h.vault: JACKPOT! Look at all this inventory! Grab everything that ain't bolted down!
+h.win: Clean getaway! Best heist since the docks — drinks are on you, sweetheart!
+h.fail: Okay, slight setback! Tactical retreat! We'll hit 'em again tomorrow!
+
 @tul
 n.blood: Red moon on the water. Lash everythin' down.
 n.inv: Ships! In the SKY! And they're flyin' no colors! PIRATES!
@@ -220,8 +226,8 @@ v.creaking: It moved. Nobody said anything, but it MOVED.
 b.deep: One feels one ought to whisper. One feels one ought to LEAVE.
 b.soul: How dreadful for them. I shall leave a biscuit.
 b.basalt: My water's coming to the boil, old thing.
-b.pale: Rather an anaemic sort of wood.
-b.void: No water, no floor, and no tea. A thoroughly uncivilised place.
+b.pale: Rather an anemic sort of wood.
+b.void: No water, no floor, and no tea. A thoroughly uncivilized place.
 h.in: I'm only here to see that it's done POLITELY.
 h.boss: Good evening! Terribly sorry about this!
 h.vault: Purely for the Cabinet, you understand. Purely for the Cabinet.
@@ -251,7 +257,7 @@ h.fail: She's coming down! Everybody OUT!
 @pistachio
 n.blood: I'd better light the good lamps. All of them, I think.
 n.inv: Guests? At THIS hour? And they've not wiped their - their - are those legs?
-n.dread: I shan't dust outdoors tonight, {sir}.
+n.dread: I shan't dust outdoors tonight, {{sir}}.
 n.lucky: One of them's landed in the gutter. I'll fetch a pan.
 v.dragon: Oh, she'll have the curtains down.
 v.wither: That's going to leave a mark on EVERYTHING.
@@ -265,7 +271,7 @@ b.basalt: Ash. On ash. On ASH.
 b.pale: It's as if somebody's put a dust sheet over the whole wood.
 b.void: Well. It's tidy.
 h.in: We'll put it all back afterwards, won't we? ...Won't we?
-h.boss: Excuse me, {sir}, we've an appointment.
+h.boss: Excuse me, {{sir}}, we've an appointment.
 h.vault: It could do with a polish. May I? While we're here?
 h.win: I straightened the pictures on the way out.
 h.fail: Oh, they'll think it was me that left it like this!
@@ -371,7 +377,7 @@ b.pale: Dead calm. I hate a dead calm.
 b.void: Not a drop of sea in any direction. How does anybody LIVE here?
 h.in: If anyone asks, kid, I was at a council meeting.
 h.boss: Right. Sleeves up.
-h.vault: That'll fix the harbour wall AND the roof! ...I mean. Oh, how wicked of us.
+h.vault: That'll fix the harbor wall AND the roof! ...I mean. Oh, how wicked of us.
 h.win: Hah! Haven't had a night like that since I had a ship!
 h.fail: All hands, away! I'm not losing one of you over a bit of gold!
 @bloo
@@ -445,7 +451,7 @@ n.lucky: "For once, the sky does something kind, and nobody knows quite what to 
 v.dragon: "She's three hundred feet of fury. Our hero has a pointy stick."
 v.wither: "It has three heads, and has made up all three minds."
 v.warden: "           "
-v.elder: "It glares. It has been practising."
+v.elder: "It glares. It has been practicing."
 v.ravager: "{~They do/He does/She does} not, in fact, have time to discuss it."
 v.creaking: "The tree did not move. The tree did not move. The tree is closer."
 b.deep: "Chapter nine. The one you read with the light on."
@@ -471,7 +477,7 @@ v.ravager: BIG COW! BIG ANGRY COW! Olé! OLÉ!
 v.creaking: Red light, green light! It's RED! Don't blink, it cheats when you blink!
 b.deep: I drew a smiley on the wall. So it's not so lonely.
 b.soul: The sand's got faces! ...They look sad. Hello, sand.
-b.basalt: The floor is LAVA! I've been practising for this my WHOLE LIFE!
+b.basalt: The floor is LAVA! I've been practicing for this my WHOLE LIFE!
 b.pale: Somebody forgot to color it in! It's okay! I've got crayons!
 b.void: If I made a paper plane, and threw it off, would it EVER stop?
 h.in: Are we allowed in here? ...Ooh. We're NOT, are we!
@@ -624,7 +630,7 @@ b.void: ... ? ... ? ... ?
 h.in: B)
 h.boss: o_O"
 h.vault: $_$
-h.win: \\o/
+h.win: \o/
 h.fail: X_X
 @keeper
 n.blood: So many threads pulled tight tonight. Hold yours. I have the other end.

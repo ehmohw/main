@@ -6,7 +6,7 @@
 c: Um. {you}. Where did you get all those blocks? That's CHEATING. ...Can I have some? | You just made that out of NOTHING! I'm telling Leo!
 f: How are you DOING that?! You haven't got wings! I've GOT wings, and it's still hard! | Come down! ...No, take ME up!
 s: Aww, no more magic blocks? ...Okay. It's better when you find them, anyway. | Oh! You're normal again! Do you feel shorter?
-g: {you}? {you}?! This isn't funny! WHERE DID {THEY} GO?! | {They} {were} RIGHT THERE! I was LOOKING at them!
+g: {you}? {you}?! This isn't funny! WHERE DID {THEY} GO?! | {They} {were} RIGHT THERE! I was LOOKING at {them}!
 b: THERE you are! Don't you EVER do that again! ...How did you do that? Do it again. NO. Don't.
 m: You vanished. Right in front of me. I remember EXACTLY where you were standing. Explain. Now.
 @celi
@@ -64,7 +64,7 @@ f: MAN OVERBOARD! ...Man over-- man UP-board! | I've seen gulls with less cheek.
 s: Back to honest plunder! That's me crew!
 g: Who gave ye leave to go ashore?! 'Twasn't ME! | Skulkin' off on MY watch? Show yerself, ye bilge-dodger!
 b: Back from the deep! Give us yer hand, let me see it's solid.
-m: Ye went out like a lamp, last time. I've only seen ghosts do that. Ye're not a ghost, are ye? No judgement.
+m: Ye went out like a lamp, last time. I've only seen ghosts do that. Ye're not a ghost, are ye? No judgment.
 @omega
 c: You make things from nothing. I had thought only One could do that. | Take care. I have seen what comes of having whatever one wants.
 f: Even the dead do not do it so easily. | You rise. How odd, to be the one left standing on the ground.
@@ -88,8 +88,8 @@ b: There you are! I've dug up half the field looking for you!
 m: You owe me an explanation. And a shovel. I wore mine out.
 @pistachio
 c: Oh! It's just THERE, isn't it. I'll have to dust that. | I didn't see it delivered.
-f: I do float a bit, {sir}, but I've an excuse. | Mind the cobwebs up there. Do let me know if there are cobwebs.
-s: Oh, good. I'll put the plasters back where you can reach them, {sir}.
+f: I do float a bit, {{sir}}, but I've an excuse. | Mind the cobwebs up there. Do let me know if there are cobwebs.
+s: Oh, good. I'll put the plasters back where you can reach them, {{sir}}.
 g: {They've} faded! That's what I did! That's what happens BEFORE - oh no. Oh NO. | I'll put the lamps on. {They'll} find {their} way back, if I put the lamps on.
 b: Oh, you're not dead! That's a relief. It's an awful lot of paperwork.
 m: I kept a lamp lit for you. In case it happened again.
@@ -122,10 +122,10 @@ g: No. No, no, not again. {you}? {you}! | Lord, {they} {were} just here. {They} 
 b: Oh, thank God. Let me look at you. Don't you ever.
 m: I lit a lamp for you, that night. I didn't know what else to do. Where did you go?
 @pearlq
-c: Oi, that's not sailing, that's CHEATING. | Where was all that when I was paying for the harbour wall?!
+c: Oi, that's not sailing, that's CHEATING. | Where was all that when I was paying for the harbor wall?!
 f: Down from the rigging! There IS no rigging! GET DOWN! | I've had nightmares like this.
 s: Sea legs back on? Good. Hold on to something.
-g: Overboard! Somebody's - there's no WATER! Where's the bloody - pardon me - WHERE {ARE} {THEY}?! | I've only just stopped losing people! {you}! Sing out!
+g: Overboard! Somebody's - there's no WATER! Where's the darn - pardon me - WHERE {ARE} {THEY}?! | I've only just stopped losing people! {you}! Sing out!
 b: Right. Come here. You're getting a hug, and then you're getting a telling-off.
 m: You went and vanished on me. I don't take that well, kiddo. I've had practice, and I still don't.
 @bloo
@@ -143,7 +143,7 @@ g: (he runs to where you were. He sniffs. He looks up at everyone. Where?) | (he
 b: (he hits you at full speed and doesn't stop wagging for a very long time)
 m: (he won't let go of your trouser leg. You did it once. He's not having it twice.)
 @bones
-c: (he tries to bite the thing you made. It's real. He's impressed.) | (a very sceptical blub)
+c: (he tries to bite the thing you made. It's real. He's impressed.) | (a very skeptical blub)
 f: (you're swimming! In HIS air! He's delighted!) | (he loops round you, showing you how it's properly done)
 s: (a small, careful nibble. Yes. You're chewable again. He'll be gentle.)
 g: (he snaps left. He snaps right. He's looking for whoever ATE you.) | (circles. Fast. Faster. Where? Where? WHERE?)
@@ -216,7 +216,7 @@ m: (it draws you, and then it draws you with a big question mark) ???
 c: You didn't weave that. It's got no ends. How very strange. | Careful, dear. Things with no thread to them don't always stay.
 f: Hold still, your threads are all tangling! | Up you go, and here's me, holding every string.
 s: There, you've some give in you again. A thread that can't snap can't really hold, either.
-g: The thread's still tied! It goes to NOTHING! It just goes to NOTHING! | I have them. I have the end. Why is there no one ON it?!
+g: The thread's still tied! It goes to NOTHING! It just goes to NOTHING! | I have {them}. I have the end. Why is there no one ON it?!
 b: Ah! Tight again! Oh, my dear, I nearly pulled the whole basket apart.
 m: Your thread went slack, that day, with you right in front of me. I've tied it twice since.
 @vexis

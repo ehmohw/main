@@ -20,11 +20,11 @@ ac.on: Harr! Fine gear, that! Fits like it was stitched on deck! | Aye, I'll wea
 @omega
 ac.on: A thoughtful adornment. I shall bear it well. | It has a quiet charm to it. Thank you, my friend.
 @fishy
-ac.on: Oh, splendid! Quite the dashing touch, wouldn't you say? | Marvellous! I shall look positively distinguished!
+ac.on: Oh, splendid! Quite the dashing touch, wouldn't you say? | Marvelous! I shall look positively distinguished!
 @dennis
 ac.on: Hey, not bad at all! Fits snug, stays out of the way. | Now that's proper kit. Appreciate it!
 @pistachio
-ac.on: Oh, how utterly lovely! You do have the finest taste! | Splendid, darling! It matches my mood to a tee!
+ac.on: Oh, how utterly lovely, {{sir}}! You do have the finest taste! | Splendid, {{sir}}! I shall wear it with great care!
 @ashur
 ac.on: Whoa, sick! Watch me not accidentally singe it! | Okay, this actually looks awesome. Keeping it!
 @chef

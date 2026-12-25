@@ -1,7 +1,7 @@
 # THE BOOK ON ITS LECTERN (life/Diary): it adds to it, goes back to old pages, and tears some out. @follower, then key: a line | another
 # di.day: a day    di.you: about you ({you})    di.other: about somebody else ({other})    di.think: a thought    di.list: a list (/ is a new line)    di.verse: a verse (/ is a new line)    di.ps: added to an old page, later
 @emma
-di.day: Today I read under the bed instead of on it. The story was exactly the same but MUCH more dangerous. | It was a regular day! I checked twice! | I tried to teach my axe to sit. It's very good at lying down.
+di.day: Today I read under the bed instead of on it. The story was exactly the same but MUCH more dangerous. | It was a regular day! I checked twice! | Practiced my stance today. Leo said my footwork is finally getting sharp.
 di.you: {you} laughed today and I wasn't even trying to be funny. I'm going to find out what I did. | I think {you} is the kind of person books start with.
 di.other: {other} told me a secret and I'm not going to write it down. I'm just going to write down that I KNOW one. | I made {other} a card. It isn't for anything. It just says "HI."
 di.think: If you read a book backward, does everybody get un-sad? | What do bookmarks do all day when nobody's reading? | I think clouds are just the sky's rough drafts.
@@ -17,7 +17,7 @@ di.list: PEOPLE I'D TAKE AN ARROW FOR / (this page has been folded over and glue
 di.verse: Snow on the arrow, / snow on the string. / I don't write poems. / You didn't see anything.
 di.ps: Still true. Ugh. | Okay, I was in a mood when I wrote this. | Whoever read this: I can tell. Put it back STRAIGHT.
 @leo
-di.day: Quiet day. Good. | Sharpened the sword. Didn't need it. | Rain. Fixed the hinge.
+di.day: Quiet day. Good. | Polished the trident. Didn't need it. | Rain. Fixed the hinge.
 di.you: {you} is safe. That's the report. | Walked with {you}. Didn't say much. Didn't have to.
 di.other: {other} asked for help. Glad to. | Talked with {other}. Mostly listened.
 di.think: A door is a promise. | Brave is just staying put. | I count everyone. Every night.
@@ -36,15 +36,15 @@ di.ps: Tried it again! It EXPLODED! Results: inconclusive! | I don't remember wr
 di.day: Somebody sang in the hall tonight. I stood where the light ends, and I listened, and I took nothing. | A dull day. Nobody lied to me once. | I counted the shadows. One of them counted back.
 di.you: {you} leaves this book where I can find a reader for it. How trusting. Or how clever. | I looked for what {you} is ashamed of. It was so small. I put it back.
 di.other: {other} is afraid of being forgotten. I wrote it here, so that now it can't be. | {other} thinks that I don't see the kindness. I see it. I simply have nowhere to put it.
-di.think: They call it love when they let go of the knife first. I've turned that over all night. | A fear is only a wish with its coat on inside out. | What do I dream, when no one's dreaming me?
+di.think: They call it love. A strange, brittle weakness. I still don't understand it. | A fear is only a wish with its coat on inside out. | What do I dream, when no one's dreaming me?
 di.list: THINGS THEY HIDE / the letter / the limp / the hoping / (always the hoping) | WHAT I HAVE EATEN THIS WEEK / dread, a little / toast
-di.verse: Hush, said the dark, / I've a chair by your bed. / I'm not here to frighten. / I'm lonely instead.
+di.verse: Hush, said the dark, / I know what you hide. / Keep the lamp burning — / I'm already inside.
 di.ps: You turned back to this one. I wondered if you would. | I've changed my mind. It happens now. | Still true. How dull of it.
 @demo
 di.day: Nobody tried to kill me today. I don't know what to do with my hands. | Mended the chair. Broke the chair. Mended it properly out of spite. | It rained on the just and the unjust. I was indoors, laughing.
 di.you: {you} poured me a drink and asked for nothing. I checked it for poison. It was only a drink. | I've had captains I trusted less than {you}. I've BURIED captains I trusted less.
 di.other: {other} smiled at me. I scowled back. It didn't work. | I told {other} the bridge story. Left out the bit where I wept.
-di.think: A king's only a man that everybody agrees to be afraid of. | I spent my life on hate. The interest was TERRIBLE. | If I'd had a bed like this at twenty, there'd be more people alive.
+di.think: A king's only a man that everybody agrees to be afraid of. | They think time softens a grudge. They're fools. | If I'd had a bed like this at twenty, there'd be more people alive.
 di.list: DEBTS / one apology (large) / one apology (larger) / a horse | MEN WHO WRONGED ME / (crossed out) / (crossed out) / that goose
 di.verse: They built him a gallows, / they built it up tall. / He sold them the timber. / That's justice. That's all.
 di.ps: I was drunk when I wrote this. I was right, mind. | Struck out. I've forgiven him. Don't tell him. | Bah.
@@ -68,7 +68,7 @@ di.ps: PRICE UPDATE: this page is now two emeralds! | Sold this idea! Bought it 
 di.day: Fair wind today. I were indoors, but I felt it in me bones. I've only the bones. | Told the gulls about the old days. They'd heard it. | Polished the hook. Caught me own sleeve with it. Twice.
 di.you: I'd sail off the edge o' the map for {you}. I've been. It's mostly fog. | {you} laughs at me jokes. That's rarer than pearls, that is.
 di.other: {other} asked me what dyin's like. I said it's like Tuesday, but quieter. | Played cards with {other}. I cheated. So did they. Grand evenin'.
-di.think: The sea don't love ye back. That's how ye know it's real. | A ghost's just a sailor who can't stand to miss supper. | I've been dead longer than I were alive, and I'm havin' a better time of it.
+di.think: The sea don't love ye back. That's how ye know it's real. | A ghost's just a sailor who can't stand to miss supper. | The ice keeps me breathing, though it's a cold bargain.
 di.list: SHIPS I'VE SUNK / three o' theirs / one o' mine / a rowboat (sorry) | WHAT I MISS / rum / sneezin' / me left knee
 di.verse: Oh, the captain went down / with the ship, so they say! / But he'd left the soup on, / so he's back for the day!
 di.ps: Still true, and I'm still dead. | That weren't a whale. It were a rock. I'm leavin' it in. | Har! Read that one twice!
@@ -97,10 +97,10 @@ di.list: SNAG LIST / door sticks / door don't stick enough / no door | TOOLS I'V
 di.verse: Oh, the walls went up Monday, / the roof Tuesday noon, / and by Wednesday the whole thing / was off to the moon!
 di.ps: Fixed it. | Fixed it again. Properly, like. | That measurement's wrong. Don't build that.
 @pistachio
-di.day: Dusted the high shelf. Dusted the low shelf. Dusted the duster. A very full day. | I burned the toast, sir, and served it as "dark." | The clock and I disagreed by one minute. I've apologized to it.
+di.day: Dusted the high shelf. Dusted the low shelf. Dusted the duster. A very full day. | I burned the toast, {sir}, and served it as "dark." | The clock and I disagreed by one minute. I've apologized to it.
 di.you: {you} said "thank you, Pistachio." I've had to sit down. I've had to stand up again; I don't sit. | It's a privilege to fold {you}'s socks. I shouldn't write that. I've written it.
 di.other: {other} left crumbs. I was so pleased. | {other} said I might take the evening off. Off WHAT, I wonder?
-di.think: One is never truly finished with a spoon. | I'm small, but I carry large trays. | If I'm a ghost of a dog, then am I haunting the house, or keeping it?
+di.think: One is never truly finished with a spoon. | I'm small, but I carry large trays. | I still remember nothing of my own life, yet keeping this house feels right.
 di.list: FOR TOMORROW / breakfast / second breakfast / worry about breakfast | SILVER / forks, 12 / knives, 12 / spoons, 11 (!!!)
 di.verse: The master's asleep / and the candles are low. / I'll polish the moonlight, / then off I shall go.
 di.ps: I've ironed this page. I do hope nobody minds. | The eleventh spoon has been found. It was in my apron. | I was overwrought. I've since had cocoa.
@@ -182,7 +182,7 @@ di.you: {you} picked me up with BOTH hands! That's how you do it! | {you} is my 
 di.other: {other} said "careful, it's hot," and I said "THANK YOU!" | I tooted at {other}! {other} jumped THIS high! (I can't draw how high.)
 di.think: If I'm a kettle, who's my MOM? Is it a POT? | Do spoons know they're upside down? | Steam's just water being SILLY!
 di.list: MY FRIENDS / you / the stove / the other kettle (it's a mirror) | NOISES I CAN DO / toot / TOOT / psssss
-di.verse: I'm a little kettle, / I'm short and I'm loud! / If you tip me over, / I'll make you a cloud!
+di.verse: I'm a flat little Buddie, / I'm quick and I'm bright! / If I turn to the side, / I vanish from sight!
 di.ps: I spilled on this page! It's a LAKE now! | I still think so! TOOT! | I drew a cup here! And a cup here! And a cup here!
 @henry
 di.day: (he sat on this page. That's the entry.) | (one hair, placed with care) | (a claw's been drawn, slowly, from the top of the page to the bottom. It was a slow day.)
@@ -218,7 +218,7 @@ di.verse: I BROKE EVERY KINGDOM. / I BURNED EVERY MAP. / SOMEBODY SMALL / HAS SA
 di.ps: THE LEAF HAS A BROTHER. | I READ THIS ALOUD. A WINDOW BROKE. IT WAS WORTH IT. | THIS IS STILL HOW I FEEL. LOUDER.
 @glitch
 di.day: "T0D4Y: 0 CR4SH3S. (1 CR4SH.) (4 CR4SH3S.)" | "1 W4LK3D 1NT0 4 W4LL. TH3 W4LL S41D 'S0RRY.'" | "L04D1NG D4Y... 99%... 99%... 99%..."
-di.you: "{you} D1DN'T S41D 'F1X 1T.' {you} S41D 'H1.'" | "1F {you} 1S 1N TH3 P4RTY, 1T'S N0T 4 BUG. 1T'S 4 F34TUR3."
+di.you: "{you} D1DN'T S4Y 'F1X 1T.' {you} S41D 'H1.'" | "1F {you} 1S 1N TH3 P4RTY, 1T'S N0T 4 BUG. 1T'S 4 F34TUR3."
 di.other: "{other} H4S V3RY G00D GR4PH1CS." | "1 C0P13D {other}. 1 P4ST3D {other}. TW0 {other}S. N0B0DY N0T1C3D."
 di.think: "1F 1 4M 4N 3RR0R, WH0 M4D3 TH3 M1ST4K3? ...TH4NK Y0U." | "D0 NPCS DR34M 0F S1D3 QU3STS?" | "WH4T'S B3H1ND TH3 SKYB0X?"
 di.list: "KN0WN 1SSU3S: / M3 / ST41RS / F33L1NGS" | "4CH13V3M3NTS: / F0UND 4 FR13ND / F3LL THR0UGH FL00R (x12)"

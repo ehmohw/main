@@ -28,7 +28,7 @@ import java.util.Set;
  */
 public final class HomeWear {
 	private HomeWear() {}
-	private static final Map<String, List<String>> SAYS = Map.of("leo", List.of("At ease. Finally.", "Armor's off. Don't tell the captain.", "Feels strange. Good strange."),
+	private static final Map<String, List<String>> SAYS = Map.of("leo", List.of("At ease. Finally.", "Armor's off. Off duty.", "Feels strange. Good strange."),
 		"celi", List.of("That coat weighs more than I do.", "Don't get used to it. It's warm in here, that's all.", "There. I've got ELBOWS. Look."));
 	/** what comes off, and where on it that is (relax_art.py, and each one's own art): model, right, up */
 	private record Piece(String model, float x, float y) {}

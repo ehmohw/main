@@ -204,6 +204,16 @@ public final class Eyewear {
 
 	// ---------------------------------------------------------------- the drawer
 	static void at(ServerPlayer p, Rooms.Live l) { PAGE.put(p.getUUID(), l.id); }
+
+	static boolean clear(Rooms.Live l, Life.S st) {
+		load();
+		String w = l.r.owner + "|" + l.r.key;
+		String k = l.host == null ? worn.get(w) : on(l.host);
+		if (k == null) return false;
+		if (st != null) wear(st, null);
+		else { worn.remove(w); dirty = true; }
+		return true;
+	}
 	private static void page(ServerPlayer p, Rooms.Live l) {
 		load();
 		String name = l.info().name(), k = l.host == null ? worn.get(l.r.owner + "|" + l.r.key) : on(l.host);

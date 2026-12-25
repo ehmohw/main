@@ -6,9 +6,9 @@ f.warden: Wait, you're seriously going to FIGHT it?! ...Okay! Okay. I'm with you
 f.creaking: You can't hurt it by hitting it! There's a HEART in one of the trees! Find the heart! | Stop, stop! It's a trick one! There's an orange glowy bit in a tree somewhere! | It isn't even LOOKING at you! That's how you know it's not real!
 f.enderman: You LOOKED at it, didn't you? Get somewhere low! | Oh, now you've made it cross. Its mouth's gone all LONG. | Keep behind it! No, behind it! It MOVED!
 f.creeper: Back! Back back back! It's going to POP! | Hisssss means GO AWAY! In every language! | I don't like the green ones! They don't say sorry!
-f.alien: It's got a RAY GUN! Real aliens, and they're RUDE! | They've got no NOSES! How do they smell? ...Leo, how do they SMELL? | That's OUR sky! You can't just park in it!
+f.alien: It's got a RAY GUN! Real aliens, and they're RUDE! | They've got no NOSES! How do they smell?! | That's OUR sky! You can't just park in it!
 f.lucky: Ooh, that one's LUCKY! I mean, lucky for US. | Quick, before its luck wears off! | It's all twinkly! It feels a bit mean, hitting something twinkly.
-f.prime: Look how fluffy she is! ...You're looking at her like she's lunch. | That's the best cow I've EVER seen. I'm calling her Duchess. Oh, no. I shouldn't have named her. | We could just... pat her. We could pat her and have toast.
+f.prime: Look how fluffy she is! ...You're looking at her like she's lunch. | That's the fanciest prime beast I've EVER seen! Oh, no. I shouldn't have named her. | We could just... pat her. We could pat her and have toast.
 @celi
 f.warden: You picked a fight with THAT? Fine. If we die, I'm telling everyone it was you. | Sure! Why not! Let's all just DIE today! | No eyes. Good. It can't see how scared I'm not.
 f.creaking: Quit poking the wood! It's got a heart in a tree. Kill the TREE. | You're stabbing a chair. | Somewhere in one of these creepy trees there's a heart. Come on. Bring the axe.
@@ -31,8 +31,8 @@ f.creaking: You're hitting FURNITURE, kid! The heart's in the TREE! | It's a pup
 f.enderman: Oh great, you made EYE CONTACT. Nobody makes eye contact! | I can teleport, too! ...I'm not GOING to. I'm just saying that it's not SPECIAL. | He's stealing the lawn! He's taking the LAWN with him!
 f.creeper: That's a green one! That's an EXPLODY green one! | It's about to express itself! LOUDLY! | Is it angry? Is it just SHAPED like that? RUN ANYWAY!
 f.alien: Hey! HEY! I've seen one of these before! It had better MANNERS! | They want to "improve" us! I'm ALREADY perfect! It'd be VANDALISM! | Beam me up again and I'm billing you!
-f.lucky: Ooh, that one's stuffed! Like a piñata! A mean piñata! | That's a pay cheque with TEETH! | Ooh, gold trim! Hit it GENTLY! Around the edges!
-f.prime: That is one magnificent sandwich. I mean cow. Animal. Sandwich. | Is that... marbling? From HERE? | I once turned a baron into one of those. He was happier. He won PRIZES.
+f.lucky: Ooh, that one's stuffed! Like a piñata! A mean piñata! | That's a paycheck with TEETH! | Ooh, gold trim! Hit it GENTLY! Around the edges!
+f.prime: That is one magnificent prime beast. I mean dinner. Animal. Dinner. | Is that... marbling? From HERE? | I once turned a baron into one of those. He was happier. He won PRIZES.
 @kw
 f.warden: Oh, you ARE brave. Or tired. I'll stay close, and find out which. | It has no shame to work on. I've tried. You're on your own. | Listen. That's a heart, going like a drum, and it isn't yours. ...Oh. That one's yours.
 f.creaking: It isn't there. It's only what the tree THINKS of you. Go and find what's doing the thinking. | How clever. It lets you be angry at the wrong thing. I taught a kingdom to do that. | Whatever's hurting you is never the thing that's standing in front of you.
@@ -72,7 +72,7 @@ f.enderman: Long drink o' tar, that one. Mind he don't pop up behind ye. | Now y
 f.creeper: Powder keg on legs! BACK! | Lit fuse, port side! Ye know the drill! There IS no drill! RUN! | Somebody's packed that lad wi' powder!
 f.alien: Sky pirates! And not one of 'em with a proper hat! | Lubbers from the MOON! And no notion o' parley! | Their ship's got no sails! It's not decent!
 f.lucky: There's plunder on that one! I can smell it, and I've no nose! | She's a treasure galleon, and she's only got the one gunner! | Gold in the hold! I can hear it jinglin'!
-f.prime: Salt that down, and ye'd feed forty hands to Christmas! | Salt beef on the hoof! I could WEEP! I've not the ducts! | That'd feed the watch! Both watches! And the CAT!
+f.prime: Salt that down, and ye'd feed forty hands to Christmas! | Prime meat on the hoof! I could WEEP! I've not the ducts! | That'd feed the watch! Both watches! And the CAT!
 @omega
 f.warden: It is blind, and in pain, and it will not stop. If you must, then quickly. | It was made from grief, I think. It's got the weight of it. | I shall stand in front. It can't hear a ghost. It'll be terribly puzzled.
 f.creaking: You strike at a shadow. I ought to know. Seek the heart that casts it. | Something in that wood is missing somebody. That's all it is. Find it, and let it stop. | You can't kill what was never quite there. I've had people try.
@@ -86,7 +86,7 @@ f.warden: You can't be SERIOUS! We haven't even been INTRODUCED! | I can feel hi
 f.creaking: I don't believe it's at home, old thing! Do try the tree! | You're very good at it! I'm just not certain that it's NOTICED! | There's a little orange light in that tree! I thought that it was a lamp! Is it NOT a lamp?!
 f.enderman: Terribly tall! Terribly shy! Don't stare, it's RUDE! | He popped! He popped, and he's popped UP again! | Such a tall fellow! He must be murder to buy trousers for!
 f.creeper: It's going to go off! My GLASS! Mind my GLASS! | I don't care for his tone! I don't care for his COLOR! | He's fizzing! GENTLEMEN DON'T FIZZ!
-f.alien: I say! They've got a tank! Oh. It's a helmet. For a moment I thought - well. Never mind. | They might at least have written AHEAD! | I tried "how do you do?". They tried to VAPORISE me.
+f.alien: I say! They've got a tank! Oh. It's a helmet. For a moment I thought - well. Never mind. | They might at least have written AHEAD! | I tried "how do you do?". They tried to VAPORIZE me.
 f.lucky: What a sparkling fellow! What a pity he's biting! | He's positively JEWELED! Do mind his cufflinks! | A gentleman of means! A shame about the biting!
 f.prime: What a splendid beast! Best in show! ...Oh, it isn't THAT sort of show, is it. | Best of breed! I'd give her a rosette! I'd PIN it, if I'd thumbs! | She curtsied! I'm SURE that she curtsied! Must we?!
 @dennis
@@ -98,11 +98,11 @@ f.alien: Look at the kit on 'em! Clean welds! Shame about the personality! | Lov
 f.lucky: Rich vein, that one! Dig in! | That's a seam of gold with a bad attitude! | Mind how you break it. You don't want to chip the good bits.
 f.prime: Now that's a proper packed lunch. | That'd do the whole night shift. With gravy. | Good solid animal. Built like a proper table.
 @pistachio
-f.warden: I'd really rather you didn't, {sir}. I've only just got the last lot out of the carpet. | There's a very large gentleman, {sir}, and he hasn't got an appointment! | I think that I'll wait inside the wall.
-f.creaking: That's only the dust sheet, {sir}! Whatever's making it move is in the tree! | You might dust that all day, {sir}, it's no use till you've seen to the heart of it. | It's the old houses that do that, {sir}. It's never the door that's creaking.
+f.warden: I'd really rather you didn't, {{sir}}. I've only just got the last lot out of the carpet. | There's a very large gentleman, {{sir}}, and he hasn't got an appointment! | I think that I'll wait inside the wall.
+f.creaking: That's only the dust sheet, {{sir}}! Whatever's making it move is in the tree! | You might dust that all day, {{sir}}, it's no use till you've seen to the heart of it. | It's the old houses that do that, {{sir}}. It's never the door that's creaking.
 f.enderman: He moves the furniture about. I can never forgive it. | He's moved the garden AGAIN! | Oh, he's popped into the pantry! Somebody count the spoons!
 f.creeper: Outside! Take it OUTSIDE! | Shoo! SHOO! We've only just had the windows done! | That's going to leave such a mess, and it'll be ME that does it!
-f.alien: They never wipe their feet. They've come all that way, and they never wipe their feet. | They've left a round mark on the lawn, {sir}. It'll never come out. | No hats, no cards, and it's gone nine o'clock!
+f.alien: They never wipe their feet. They've come all that way, and they never wipe their feet. | They've left a round mark on the lawn, {{sir}}. It'll never come out. | No hats, no cards, and it's gone nine o'clock!
 f.lucky: Oh, that's a bright one. That'll want polishing. After. | He's very sparkly! Do try not to get any of it on the curtains! | I shall want a little brush, for afterwards.
 f.prime: That's Sunday's, that is. I'll get the good plates. | Cook would've cried. Happy tears. She'd have salted it with them. | I'll polish the BIG platter.
 @ashur
@@ -112,7 +112,7 @@ f.enderman: He's doing the teleport thing! That's not FAIR! I love it! | Stand S
 f.creeper: Can I hold it? Can I throw it? I'm going to THROW it! | I bet that I can make a bigger one! Watch! | It goes hiss, and I go HISS, and then EVERYBODY goes hiss!
 f.alien: ALIENS! ALIENS! Do you think they'd let me have a go on the SAUCER?! | Zap me! Go on! ZAP me! ...Ow! AGAIN! | Four hundred years, and nobody TOLD me there were ALIENS!
 f.lucky: That one's SHINY! It's the BOSS one! Get the BOSS one! | It's the one with the CROWN round it! That's the one that you get to KEEP things from! | Smash it! It's a PIÑATA! It's a FIGHTING PIÑATA!
-f.prime: It's the BIGGEST cow! Can we keep it? ...Oh. Can we keep SOME of it? | He's so ROUND! Can we roll him?! | I'll do the fire! I'm GOOD at the fire! Medium or CHARCOAL?
+f.prime: It's a HUGE prime critter! Can we keep it? ...Oh. Can we keep SOME of it? | He's so ROUND! Can we roll him?! | I'll do the fire! I'm GOOD at the fire! Medium or CHARCOAL?
 @chef
 f.warden: You wish to FIGHT the soufflé monster?! With WHAT?! That is a BUTTER KNIFE! | It has no EYES! So it cannot see how badly I am DRESSED for this! | I have only a LADLE! ...It is a GOOD ladle! ONWARD!
 f.creaking: It is all CRUST! Where is the FILLING?! In the TREE! | It is a BREADSTICK with ambitions! The SAUCE is in the TREE! | Stop! You cannot cook a RECIPE! Find the OVEN!
@@ -138,7 +138,7 @@ f.alien: They take people. In the NIGHT. Don't you let one of them near you. | S
 f.lucky: That one's had all the luck. I'd like you to have some. | So much on one creature, and it's never thought to share. | Mind yourself, it's cleverer than it looks.
 f.prime: Somebody's looked after that one. Thank it, won't you? | What a dear old face. I shall go and stand over there until it's done. | We'll send some round to anyone who's on their own tonight.
 @pearlq
-f.warden: You're picking a fight with the KRAKEN?! ...Bloody - pardon me. Lovely. Where d'you want me? | She's a dreadnought, and we're a rowing boat. I like those odds. | If I swear in the next five minutes, it doesn't count.
+f.warden: You're picking a fight with the KRAKEN?! ...Dang it - pardon me. Lovely. Where d'you want me? | She's a dreadnought, and we're a rowing boat. I like those odds. | If I swear in the next five minutes, it doesn't count.
 f.creaking: Leave the hull! She's got a heart stowed in the timber! Hole THAT! | You're boarding a decoy! | There's a lantern lit in that tree. Where there's a lantern, there's a captain.
 f.enderman: Watch him! He's over the side and up behind you before you can swear! | Slippery beggar! He's off the port bow! He's off the OTHER port bow! | Don't stare him down. I tried it once, for a bet.
 f.creeper: FUSE! It's lit! Get CLEAR! | She's going to blow the magazine! CLEAR THE DECK! | I hate a quiet one with a fuse.
@@ -176,7 +176,7 @@ f.enderman: "{They'd} been told not to look. So, naturally." | "It was here, and
 f.creeper: "Hiss, it said. The narrator knows a cliffhanger when he hears one. RUN." | "Suspense is when the reader knows, and the hero doesn't. RUN, YOU GOOSE." | "Its dialogue was limited, but its delivery was explosive."
 f.alien: "And then, for reasons nobody had set up properly, there were ALIENS." | "The genre had changed without any warning." | "They came in peace, said nobody."
 f.lucky: "This one had a special name. Things with special names always have treasure." | "Its name was in gold. That's either very good or very bad, and frequently it's both." | "The narrator doesn't believe in luck. He believes in foreshadowing."
-f.prime: "It was the finest animal in the kingdom. The narrator would prefer to skip ahead a page." | "She had four lines, and all of them were 'moo'. She'll be missed." | "(Here, two pages have been stuck together. Dinner was excellent.)"
+f.prime: "It was the finest animal in the kingdom. The narrator would prefer to skip ahead a page." | "It was a magnificent specimen, the narrator noted, and would be missed." | "(Here, two pages have been stuck together. Dinner was excellent.)"
 @kettle
 f.warden: You're going to FIGHT it?! But it's SO BIG! Okay! I'll hold your coat! | He's playing blind man's buff! And HE'S IT! | I'll go sideways, and you shout, and he won't know WHO to be cross with!
 f.creaking: You can't hurt it! It's pretend! Somebody's got its HEART in a tree! Find it, find it! | It doesn't go "ow"! Things are meant to go "OW"! | There's a glowy thing in the tree! I SAW it! I get to be the one who SAW it!
@@ -224,7 +224,7 @@ f.enderman: "1T C4N T3L3P0RT T00?! TH4T'S MY TH1NG!" | "H3'S G0T L4G T00! H3Y! H
 f.creeper: "D3SP4WN 1T! D3SP4WN 1T! T1M3R: 1.5 S3C!" | "1T'S 4 M0D3L 0F 4 P1G TH4T W3NT WR0NG. 1 R3L4T3." | "SSSSS1GN4L L0ST! M0V3!"
 f.alien: "F0R31GN C0D3 D3T3CT3D. N0T M1N3. 1 CH3CK3D." | "0N3 S3RV3R, T3N TH0US4ND TH1N CL13NTS. S4D." | "TH3Y TR13D T0 UPD4T3 M3. 1 S41D 'R3M1ND M3 T0M0RR0W'."
 f.lucky: "R4R3 SP4WN! DR0P T4BL3: JU1CY!" | "G0LD N4M3T4G! G0LD N4M3T4G! 1'M N0T C4LM!" | "RNG S4YS: H1 TH3R3."
-f.prime: "Q U 4 L 1 T Y: ★★★★★. F00D V4LU3: Y3S." | "TH4T C0W 1S 4K." | "D0 Y0U H4V3 T0? 1 JUST F1N1SH3D R3ND3R1NG H3R 3Y3L4SH3S."
+f.prime: "Q U 4 L 1 T Y: ★★★★★. F00D V4LU3: Y3S." | "TH4T M0B 1S 4K." | "D0 Y0U H4V3 T0? 1 JUST F1N1SH3D R3ND3R1NG H3R 3Y3L4SH3S."
 @gdoodle
 f.warden: (HONK?! At THAT?! ...Fine. She's fought a swan. This is only slightly worse.) | (she bit its ankle. It's looking for her. It can't see her. She bit the OTHER ankle.) | (she has never, in all her life, been asked to keep her voice down)
 f.creaking: (she's pecked it nine times, and it hasn't so much as flinched. She's going to go and shout at the tree.) | (she's pecking the TREE now. She doesn't explain herself. Try to keep up.) | (it hasn't so much as said "ow". The RUDENESS.)
@@ -232,7 +232,7 @@ f.enderman: (she stares it right in the eyes. It looks away first.) | (it tried 
 f.creeper: (she HISSES at it. It hisses back. How DARE it.) | (it's GREEN, and it's got no NECK, and it dares to HISS at a GOOSE) | (she's stretched her neck out flat. That's the last thing a lot of people ever see.)
 f.alien: (things in HER sky. Without WINGS. She's never been so offended.) | (they've landed on her LAWN) | (she's stolen a helmet. She's nesting in it.)
 f.lucky: (GOLD! It's got a GOLD name! That's HERS!) | (there's gold on it, and it isn't hers YET) | (she walks up as if to say hello. She isn't going to say hello.)
-f.prime: (a rival. Best in the yard, is it? She'll be the judge of that.) | (she's drawn herself up. So has the cow. This is about POSTURE now.) | (she'll allow it. There can only be one Best In Yard.)
+f.prime: (a rival. Best in the yard, is it? She'll be the judge of that.) | (she's drawn herself up. So has the beast. This is about POSTURE now.) | (she'll allow it. There can only be one Best In Yard.)
 @gem
 f.warden: D: D: D: ... (it draws itself a helmet) D: | D: ... >:) ... D: | (it draws you, very small. It draws that, very big. It turns the page, and does it again, with you a bit bigger.) :|
 f.creaking: (it draws a tree. It draws a heart in the tree. It draws a BIG arrow.) | :/ (it rubs out one of its arms. It grows back.) | (it's gone up the tree, and it's glowing next to the glowy thing, and waving) \o ! !
@@ -256,4 +256,4 @@ f.enderman: It does not like to be observed. I was observed by ten thousand. I w
 f.creeper: It is about to become a great many pieces! Back! I have never understood them! | Self-destruct, with legs! Who APPROVED that? | It's had one thought, and it's nearly finished it!
 f.alien: That is one of mine. It was somebody, once. Do it quickly. Please. | He still turns his head when I speak. Look. He nearly remembers. | They are not wicked. They are only not alone. It comes to the same thing.
 f.lucky: Fortune has gathered on that one. Statistically, it is somebody's turn. Yours, I think. | An outlier. We used to remove those. I'm so glad that we missed some. | It's survived everything until now. That's called luck. This is called you.
-f.prime: An excellent specimen. ...I am sorry. I heard it as I said it. An excellent COW. | Healthy, content, and entirely unaware. I used to put that in reports. | It's a very GOOD cow. I find that I'd like to thank it. How does one thank a cow?
+f.prime: An excellent specimen. ...I am sorry. I heard it as I said it. An excellent creature. | Healthy, content, and entirely unaware. I used to put that in reports. | It's a very GOOD creature. I find that I'd like to thank it.

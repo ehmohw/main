@@ -10,7 +10,7 @@ EXTRA_LINES = {
         "idle": [
             "Page two hundred and eleven of the old charter said the dome would hold forever. Funny how wrong ink can be.",
             "Sometimes I still listen for the surface station elevator before I remember we have real sky now.",
-            "Aunt Pearl says Etherava's harbour looks better every week. I still catch myself counting the lanterns.",
+            "Aunt Pearl says Etherava's harbor looks better every week. I still catch myself counting the lanterns.",
             "I memorized four hundred and twelve pages of royal history, and the most important part wasn't in any of them.",
             "If Bender is sitting too quietly, check your pockets. I'm speaking from very recent experience.",
             "Leo says I overthink my footwork, which is unfair, because I've only revised my stance six—okay, seven times.",
@@ -170,11 +170,11 @@ EXTRA_LINES = {
             "Give me a deck under my boots and salt wind in my face over a throne room any day.",
             "Oh, blast—pardon my French! Still trying to tidy up my sailor tongue for court.",
             "Kept those palace doors open for years while I thought my Emma was gone. Never regretted it once.",
-            "Same as anything, hon. Gently, and like you mean it.",
+            "Keep a steady hand on the helm, hon. Everything works better when you mean it.",
             "Ava always had more patience than me. I'm still working on the whole forgiveness business, honestly.",
             "That serpent king tests every ounce of my manners, I'll tell you that much.",
             "Emma's grown into a finer queen than she even realizes. Don't tell her I teared up saying it.",
-            "Both. It'll do both. Worth it — that's always been my rule at sea.",
+            "If a plan's got two ways to work, take it — that's always been my rule at sea.",
             "A good knot and a straight word will get you through most storms, {you}.",
             "Bender used to sleep right across my boots while I read shipping ledgers. Good dog.",
             "You look after yourself out here, kid. Eat properly and watch the tide.",
@@ -189,7 +189,7 @@ EXTRA_LINES = {
         ],
         "pet": [
             "Aww, you're a sweetheart, {you}.",
-            "Heh, easy there, love — I'm supposed to be the dignified regent!"
+            "Heh, easy there, hon — I'm supposed to be the dignified regent!"
         ],
         "kill": [
             "Ha! That'll teach 'em to pick a fight with sailors!",
@@ -230,7 +230,7 @@ EXTRA_LINES = {
     "celi": {
         "idle": [
             "Needs salt. Almost everything around here needs salt.",
-            "It's not the armor. Never was.",
+            "Keep your stance light. Armor slows you down if you let it.",
             "Leo thinks 'edible' is a compliment for dinner. Somebody had to step in.",
             "Tullius gave me the ice shard in the end. Heavy thing to carry, but I'm not dropping it.",
             "Don't get used to me tagging along, okay? ...I just happened to be going this way.",
@@ -260,11 +260,11 @@ EXTRA_LINES = {
     },
     "tul": {
         "idle": [
-            "Your grandmother is correct. On almost every point, I'd wager.",
+            "Old wisdom holds up better than old timber, I'd wager.",
             "I neither obeyed the censorship nor fought it. Deserted instead. Funny how running still catches up to ye.",
             "Giving the ice shard to Celi was the smartest thing I've done in a few centuries.",
             "A gentleman pirate still minds his manners — right up until someone draws steel!",
-            "Madam—er, pardon me, {you}—the weather out here beats drifting half-frozen in the northern seas.",
+            "Friend—er, pardon me, {you}—the weather out here beats drifting half-frozen in the northern seas.",
             "Fear makes a man oddly polite, doesn't it? 'Madam, you are alone. In a boat.' Still proud of that line.",
             "Salt air, clear horizon, and nobody trying to sink my ship. Call that a fine afternoon.",
             "Keep your powder dry and your frost sharp, captain!",
@@ -588,7 +588,7 @@ EXTRA_LINES = {
             "...",
             "?",
             "zzz",
-            "brb",
+            ":P",
             "<3",
             "XD"
         ],
@@ -600,10 +600,10 @@ EXTRA_LINES = {
         "pet": [
             "<3",
             "^-^",
-            "ty"
+            "<3"
         ],
         "kill": [
-            "gg",
+            ":D",
             "XD",
             "lol"
         ],
@@ -691,35 +691,35 @@ EXTRA_LINES = {
             "Dawn is never as far off as the midnight wind claims.",
             "Hold fast to hope; it weighs less than iron and holds twice as firm.",
             "A clear heart sees the path even when the torches gutter.",
-            "I am honoured to light the road beside you, {you}."
+            "I am honored to light the road beside you, {you}."
         ],
         "kill": ["Shadow dispelled.", "The light endures. Well fought."]
     },
     "sovereign": {
         "idle": [
             "Chains teach a sharp lesson: choose carefully what you bind yourself to.",
-            "Even the Bound Sovereign watches how you lead your crew, {you}. Not bad.",
+            "I WATCH HOW YOU LEAD YOUR FRIENDS, {you}. IT IS GOOD.",
             "Strength without loyalty is merely noise. You seem to understand that.",
-            "The air tastes freer out here than in any vaulted throne room.",
+            "THE OPEN AIR IS BETTER THAN THE DARK. I AM LEARNING TO LIKE IT.",
             "Let them test our resolve. We do not break easily.",
-            "A crown means nothing if nobody chooses to stand beside you.",
+            "POWER MEANS NOTHING IF NOBODY STANDS BESIDE YOU BY CHOICE.",
             "Keep your stride firm. Respect is earned on the road, not on a pedestal.",
-            "Quiet moments like this are rare. Savour them while they hold."
+            "QUIET MOMENTS LIKE THIS ARE RARE. SAVOR THEM WHILE THEY HOLD."
         ],
-        "kill": ["Kneel. It is over.", "Decisive. Worthy of a sovereign."]
+        "kill": ["IT IS OVER. STAND DOWN.", "DECISIVE. WELL DONE."]
     },
     "glitch": {
         "idle": [
-            "01001000-hey! Whoa, clipped through a pebble for a millisecond there.",
-            "Reality's frame rate feels super smooth today. Nice server!",
+            "01001000-H3Y! WH04, CL1PP3D THR0UGH 4 P3BBL3 F0R 4 M1LL1S3C0ND TH3R3.",
+            "R34L1TY'S FR4M3 R4T3 F33LS SUP3R SM00TH T0D4Y. N1C3 S3RV3R!",
             "Wait, did that tree render twice or am I blinking sideways again?",
             "Redstone ticks make way more sense than people, honestly. Still like you though, {you}!",
             "Hold on, buffering a witty remark... ...buffer complete: you're doing great!",
             "If the sky flickers magenta, don't panic — either it's a Dread Night or I sneezed.",
-            "Packet loss zero, vibes one hundred percent!",
-            "Warning: awesome crew detected within render distance!"
+            "P4CK3T L0SS Z3R0, V1B3S 100 P3RC3NT!",
+            "W4RN1NG: 4W3S0M3 CR3W D3T3CT3D W1TH1N R3ND3R D1ST4NC3!"
         ],
-        "kill": ["404: Monster not found!", "Deleted from memory! Nice hit!"]
+        "kill": ["404: M0NST3R N0T F0UND!", "D3L3T3D FR0M M3M0RY! N1C3 H1T!"]
     },
     "gdoodle": {
         "idle": [
@@ -765,7 +765,7 @@ EXTRA_SCENES = [
     ]),
     _scene("emma_cecil_pages", ["emma", "cecil"], [
         [0, 0, "look", 1], [0, 1, "look", 0],
-        [2, 0, "say", "Cecil, page two hundred and eleven of the charter says the seal on Omega Island was—"],
+        [2, 0, "say", "Cecil, page three hundred and fourteen of the charter says the seal on Omega Island was—"],
         [46, 1, "say", "Whoa, hold it, kid — you STILL got those pages memorized? Throw 'em out, they were all wrong anyway!"],
         [92, 0, "say", "I can't just UN-memorize four hundred pages, Cecil!"],
         [134, 1, "g", "nod", 20], [136, 1, "say", "Yeah, fair point. Look, I'm grumpy, not heartless — you did good fixing the record, kid."]
@@ -905,7 +905,7 @@ EXTRA_SCENES = [
         [0, 0, "look", 1], [0, 1, "look", 0],
         [2, 1, "say", "You eating enough out here, Emma? You look thin. Oh, blast—don't roll your eyes at your aunt!"],
         [52, 0, "say", "Aunt Pearl, Chef literally chases me with roasted potatoes! I'm fine!"],
-        [98, 1, "g", "laugh", 24], [100, 1, "say", "Good man. Proud of you, love. Your mom would be beaming."],
+        [98, 1, "g", "laugh", 24], [100, 1, "say", "Good work. Proud of you, hon. Your mom would be beaming."],
         [142, 0, "face", "happy", 60], [144, 0, "px", "heart", 3], [146, 0, "say", "Thanks, Aunt Pearl. Couldn't do any of it without you."]
     ]),
     _scene("leo_bender_north", ["leo", "bender"], [

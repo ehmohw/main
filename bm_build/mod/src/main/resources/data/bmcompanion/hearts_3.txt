@@ -81,7 +81,7 @@ k: sea_lantern ~ The Evening Lamp ~ regen:low ~ I lit one of these each night fo
 home: lantern candle bed window ~ nod ~ glow ~ There. Now anyone who's lost can see us. | (she hums, straightens a blanket, and hums some more)
 
 @pearlq
-hi: Ahoy - I mean, good day! | You sent for me, kid? About time, that throne's hard on the backside. | Pearl, reporting! Don't you dare curtsey.
+hi: Ahoy - I mean, good day! | You sent for me, kid? About time, that throne's hard on the backside. | Pearl, reporting! Don't you dare curtsy.
 am: Up with the tide! Best habit I ever kept.
 night: Night watch. I could do this in my sleep. I HAVE done this in my sleep.
 rain: Reef the sails! ...Habit.
@@ -233,7 +233,7 @@ high: (barrel roll! BARREL ROLL!) | (he's chasing his own tail, and he's GAINING
 fr: (he lets {other} hold on to his fin. He's going slowly, on purpose) | (he gives {other} half a fish. It's the half with the face. That's the best half.) | (he sleeps in a ring around {other})
 re: (blub!) | (a happy clack of about two hundred teeth) | (he bumps foreheads)
 food: salmon ; cod tropical_fish cooked_salmon cooked_cod ; beetroot melon_slice bread cookie
-hint: (he draws a fish in the sand with one tooth. He makes it pink. He uses your flower.) | (he's mouthing something. It's "up. stream. up. stream.")
+hint: (he draws a fish in the sand with one tooth. He makes it pink. He uses your flower.) | (he nudges you gently toward the current, swimming in eager circles)
 picky: (he can't believe it. He looks at {other}. He looks at the fish. HE CAN'T BELIEVE IT.)
 yuck: (he nudges it away from {other}, very gently, like something that might be sick)
 biome: ocean river warm_ocean
@@ -272,7 +272,7 @@ r.storm: "Lightning struck, dramatically, exactly as I said 'dramatically'. Best
 low: "The narrator had nothing to say today." ... "He sat by his friend, though." | "It's a slow chapter. They can't all be the good ones. That's how you know the good ones."
 high: "I've got SO many adjectives today! Resplendent! Splendiferous! BIG!" | "Our hero looked terrific! And ALSO the hero's hat! And ALSO the narrator!"
 fr: "And {other}, who was braver than {other} knew, pretended not to hear this." | "I wrote you a better entrance, {other}. Go out and come in again." | "If this were a book, {other} would be everyone's favorite. It's not even close."
-re: "({they} said, warmly)" | "He blushed. Paper does that. It goes a bit pink at the edges." | "I'm keeping that line."
+re: "({other} said, warmly)" | "He blushed. Paper does that. It goes a bit pink at the edges." | "I'm keeping that line."
 food: bread ; cookie apple cake pumpkin_pie ; beetroot_soup mushroom_stew honey_bottle dried_kelp
 hint: "What does a paper man eat? Something DRY, one hopes. Baked. Possibly in slices." | "Foreshadowing: a loaf." (he winks)
 picky: "{other} refused the meal. The reader GASPED."
@@ -426,7 +426,7 @@ p.dread: He was my elder, the one who began this. I still can't hate him. | It i
 p.deep: I was told not to come. I was told he couldn't be reached. I've never been good at being told that. | If I go dim, don't be afraid. I'm only saving it for when you need it.
 p.nether: There was a garden here, before. I've seen the drawings. | So much fire, and so little light.
 p.ruin: Look: a seed got in. It always does. | Nothing you've loved is ever a ruin.
-p.odd: The Divine One has a sense of humour. I've been saying so for years. | I don't know its purpose. It seems happy.
+p.odd: The Divine One has a sense of humor. I've been saying so for years. | I don't know its purpose. It seems happy.
 m.elite: He was a soldier. Be quick, and be sorry.
 m.champ: Stand down, and be forgiven. ...No? Then stand.
 m.blood: The moon hasn't fallen. It's only been wounded. Keep going till morning.
@@ -450,41 +450,41 @@ k: sunflower ~ A Small Dawn ~ glowless_regen:night ~ I was given one light to ca
 home: candle lantern window lamp torch ~ lookup ~ end_rod ~ (he straightens a candle. It wasn't lit. It is now.) | Whoever keeps this house is loved. I can always tell.
 
 @sovereign
-hi: "You called. I am still not used to being called, and not summoned." | "I came. The chains allowed it. I did not ask them." | "Here. ...Is that how one says it?"
-am: "So that is what it looks like from this side."
-night: "The dark bows to me out of habit. I've told it to stop."
-rain: "It falls on me the same as on anyone. How strange. How kind."
-snow: "I leave prints. I keep looking back at them."
-ocean: "It has no lid. Nobody bound it. Look at it."
-cave: "This is how far down people think is deep."
-village: "They've left a light on. ...For anyone?"
-nether: "The door to my prison is a little way below us. I could find it blind."
-p.market: "Dread Tokens. That's my face on them. ...It isn't a good likeness." | "They trade in what I shed. I'd be offended, if I had any right."
-p.ship: "One voice in every head. I tried that. It's lonelier than one voice in none." | "They wear obedience like armor. I wore armor like that."
-p.grave: "I ought to know their names. I sent most of them." | "I'll wait at the gate. It doesn't feel like somewhere I should be forgiven."
-p.old: "Thrones. I've sat in one for an age. The arms wear out first." | "Somebody loved this place, and lost it. I'm learning to look at that."
-p.dungeon: "Let me go first. What lives here was afraid of me before it was afraid of you." | "I built rooms like this inside myself. There's a way out. There always was."
-p.dread: "This is mine. This was mine. Forgive the state of it." | "It still turns its face to me, like a dog that was never told. Go to sleep, I tell it. Go to sleep."
-p.deep: "Every link of this I know. You came down here, and unlocked it, and offered me your HAND." | "I'm not afraid of the dark, {you}. I'm afraid it will remember me."
-p.nether: "I was sent here to keep it quiet. I listened instead. Don't listen, {you}." | "Aurel. They called me Aurel, when I came down here. I'd forgotten the sound."
-p.ruin: "I don't believe this one was me. ...I'd like to be certain." | "A small life, and it left a mark. Mine left only marks."
-p.odd: "I do not understand it, and I'm not angry about that. Is this what you call a good day?" | "What does it DO? ...Nothing? It's allowed to do nothing?"
-m.elite: "I taught that one to stand like that. I'll teach it to kneel."
-m.champ: "You're no champion. I had champions."
-m.blood: "It isn't my red. But it learned from mine."
-r.place: "I think of {place} when the chains are loud. You talked the whole way. I've kept all of it." | "At {place} you handed me something to carry. As if I were anyone."
-r.boss: "{boss} asked which side I was on. I had an answer. I've never had an answer." | "You could've used me against {boss} like a weapon. You asked if I was ready. ASKED."
-r.close: "You fell, that day, and I heard the old voice offer to help. I told it no. You got up on your own. You'll never know how close that was."
-r.storm: "The lightning found me and passed me by. I'd been waiting for it. I think I've been let off."
-low: "It's one of the loud days. Stay, if you like. You needn't speak." | "I'm only heavy. It's what chains are for."
-high: "I laughed. Did you hear that? I believe it was a laugh." | "The chains are singing. I didn't know they had anything else in them."
-fr: "{other} sat down beside me without checking the door first. I've been thinking about it all day." | "If I'm ever what I was, {other}, I would like it to be you who stops me. ...That's a compliment." | "{other}. I've made you something. It's a knot. I only know chains."
-re: "...Oh." | "I'll need a moment with that." | "I had an empire, and nobody ever said that to me."
+hi: "YOU CALLED. I AM STILL NOT USED TO BEING CALLED, AND NOT SUMMONED." | "I CAME. THE CHAINS ALLOWED IT. I DID NOT ASK THEM." | "HERE. ...IS THAT HOW ONE SAYS IT?"
+am: "SO THAT IS WHAT IT LOOKS LIKE FROM THIS SIDE."
+night: "THE DARK BOWS TO ME OUT OF HABIT. I'VE TOLD IT TO STOP."
+rain: "IT FALLS ON ME THE SAME AS ON ANYONE. HOW STRANGE. HOW KIND."
+snow: "I LEAVE PRINTS. I KEEP LOOKING BACK AT THEM."
+ocean: "IT HAS NO LID. NOBODY BOUND IT. LOOK AT IT."
+cave: "THIS IS HOW FAR DOWN PEOPLE THINK IS DEEP."
+village: "THEY'VE LEFT A LIGHT ON. ...FOR ANYONE?"
+nether: "THE DOOR TO MY PRISON IS A LITTLE WAY BELOW US. I COULD FIND IT BLIND."
+p.market: "DREAD TOKENS. THAT'S MY FACE ON THEM. ...IT ISN'T A GOOD LIKENESS." | "THEY TRADE IN WHAT I SHED. I'D BE OFFENDED, IF I HAD ANY RIGHT."
+p.ship: "ONE VOICE IN EVERY HEAD. I TRIED THAT. IT'S LONELIER THAN ONE VOICE IN NONE." | "THEY WEAR OBEDIENCE LIKE ARMOR. I WORE ARMOR LIKE THAT."
+p.grave: "I OUGHT TO KNOW THEIR NAMES. I SENT MOST OF THEM." | "I'LL WAIT AT THE GATE. IT DOESN'T FEEL LIKE SOMEWHERE I SHOULD BE FORGIVEN."
+p.old: "THRONES. I'VE SAT IN ONE FOR AN AGE. THE ARMS WEAR OUT FIRST." | "SOMEBODY LOVED THIS PLACE, AND LOST IT. I'M LEARNING TO LOOK AT THAT."
+p.dungeon: "LET ME GO FIRST. WHAT LIVES HERE WAS AFRAID OF ME BEFORE IT WAS AFRAID OF YOU." | "I BUILT ROOMS LIKE THIS INSIDE MYSELF. THERE'S A WAY OUT. THERE ALWAYS WAS."
+p.dread: "THIS IS MINE. THIS WAS MINE. FORGIVE THE STATE OF IT." | "IT STILL TURNS ITS FACE TO ME, LIKE A DOG THAT WAS NEVER TOLD. GO TO SLEEP, I TELL IT. GO TO SLEEP."
+p.deep: "EVERY LINK OF THIS I KNOW. YOU CAME DOWN HERE, AND UNLOCKED IT, AND OFFERED ME YOUR HAND." | "I'M NOT AFRAID OF THE DARK, {you}. I'M AFRAID IT WILL REMEMBER ME."
+p.nether: "I WAS SENT HERE TO KEEP IT QUIET. I LISTENED INSTEAD. DON'T LISTEN, {you}." | "AUREL. THEY CALLED ME AUREL, WHEN I CAME DOWN HERE. I'D FORGOTTEN THE SOUND."
+p.ruin: "I DON'T BELIEVE THIS ONE WAS ME. ...I'D LIKE TO BE CERTAIN." | "A SMALL LIFE, AND IT LEFT A MARK. MINE LEFT ONLY MARKS."
+p.odd: "I DO NOT UNDERSTAND IT, AND I'M NOT ANGRY ABOUT THAT. IS THIS WHAT YOU CALL A GOOD DAY?" | "WHAT DOES IT DO? ...NOTHING? IT'S ALLOWED TO DO NOTHING?"
+m.elite: "I TAUGHT THAT ONE TO STAND LIKE THAT. I'LL TEACH IT TO KNEEL."
+m.champ: "YOU'RE NO CHAMPION. I HAD CHAMPIONS."
+m.blood: "IT ISN'T MY RED. BUT IT LEARNED FROM MINE."
+r.place: "I THINK OF {place} WHEN THE CHAINS ARE LOUD. YOU TALKED THE WHOLE WAY. I'VE KEPT ALL OF IT." | "AT {place} YOU HANDED ME SOMETHING TO CARRY. AS IF I WERE ANYONE."
+r.boss: "{boss} ASKED WHICH SIDE I WAS ON. I HAD AN ANSWER. I'VE NEVER HAD AN ANSWER." | "YOU COULD'VE USED ME AGAINST {boss} LIKE A WEAPON. YOU ASKED IF I WAS READY. ASKED."
+r.close: "YOU FELL, THAT DAY, AND I HEARD THE OLD VOICE OFFER TO HELP. I TOLD IT NO. YOU GOT UP ON YOUR OWN. YOU'LL NEVER KNOW HOW CLOSE THAT WAS."
+r.storm: "THE LIGHTNING FOUND ME AND PASSED ME BY. I'D BEEN WAITING FOR IT. I THINK I'VE BEEN LET OFF."
+low: "IT'S ONE OF THE LOUD DAYS. STAY, IF YOU LIKE. YOU NEEDN'T SPEAK." | "I'M ONLY HEAVY. IT'S WHAT CHAINS ARE FOR."
+high: "I LAUGHED. DID YOU HEAR THAT? I BELIEVE IT WAS A LAUGH." | "THE CHAINS ARE SINGING. I DIDN'T KNOW THEY HAD ANYTHING ELSE IN THEM."
+fr: "{other} SAT DOWN BESIDE ME WITHOUT CHECKING THE DOOR FIRST. I'VE BEEN THINKING ABOUT IT ALL DAY." | "IF I'M EVER WHAT I WAS, {other}, I WOULD LIKE IT TO BE YOU WHO STOPS ME. ...THAT'S A COMPLIMENT." | "{other}. I'VE MADE YOU SOMETHING. IT'S A KNOT. I ONLY KNOW CHAINS."
+re: "...OH." | "I'LL NEED A MOMENT WITH THAT." | "I HAD AN EMPIRE, AND NOBODY EVER SAID THAT TO ME."
 food: cooked_mutton ; bread golden_apple cooked_beef honey_bottle ; dried_kelp beetroot_soup rotten_flesh chorus_fruit
-hint: "Before all this, there was a shepherd who fed me. I was new, and shining, and hungry. I've never forgotten what it was. It had been a sheep." | "They leave offerings to dark kings: hearts, crowns. Nobody ever thinks to leave a proper dinner."
-picky: "I once ate nothing for nine hundred years, {other}. I don't recommend it."
-yuck: "I have been the Dread, {other}, and I wouldn't inflict that on a prisoner."
-disc: "They wrote me as I was. Listen: so angry. ...Would you let it finish? I'd like to hear it stop."
+hint: "BEFORE ALL THIS, THERE WAS A SHEPHERD WHO FED ME. I WAS NEW, AND SHINING, AND HUNGRY. I'VE NEVER FORGOTTEN WHAT IT WAS. IT HAD BEEN A SHEEP." | "THEY LEAVE OFFERINGS TO DARK KINGS: HEARTS, CROWNS. NOBODY EVER THINKS TO LEAVE A PROPER DINNER."
+picky: "I ONCE ATE NOTHING FOR NINE HUNDRED YEARS, {other}. I DON'T RECOMMEND IT."
+yuck: "I HAVE BEEN THE DREAD, {other}, AND I WOULDN'T INFLICT THAT ON A PRISONER."
+disc: "THEY WROTE ME AS I WAS. LISTEN: SO ANGRY. ...WOULD YOU LET IT FINISH? I'D LIKE TO HEAR IT STOP."
 biome: plains meadow peak
 wish: sunrise:sky ~ See the sun come up ~ "I was the first light, once. I haven't seen a morning since. I'd be... I'd like to ask. If you'd come." ~ "Before dawn, and somewhere open. I may not know what to do with my face." ~ "..." (every chain on him has gone perfectly still) ~ "It didn't hate me. I thought it would. It just - came up."
 wish: village:people ~ Stand in a village ~ "I'd like to stand in a village. I won't touch anything. I'd only like to see it carry on." ~ "By day. So that they can see I've brought no night with me." ~ "A child waved. {you}. A child WAVED. What do I - (he waves)" ~ "I spent an age deciding what the world deserved. I'd never been to it."
@@ -520,8 +520,8 @@ r.boss: "{boss}: UN1NST4LL3D." (it does a very small victory dance, at half spee
 r.close: "Y0UR HP W4S 1. 1'V3 N3V3R L1K3D TH4T NUMB3R S1NC3."
 r.storm: "FR33 3L3CTR1C1TY!! 1 S4W S0UNDS!!"
 low: "L4G. N0T TH3 S3RV3R. JUST M3." | (it's buffering. It's been buffering a while.)
-high: "60 FPS! 120 FPS! 4LL TH3 FPS!" | "1 F0UND 4 N3W C0L0UR! 1T'S C4LL3D BL0RANGE!"
-fr: "FR13ND R3QU3ST: {other}. 4CC3PT? 4CC3PT? 4CC3PT?" | "{other} 1S 1N MY F4V0UR1T3S F0LD3R." | "1 M4DE {other} 4 B4CKUP. 0F M3. S0 TH3Y'RE N3V3R 4L0NE."
+high: "60 FPS! 120 FPS! 4LL TH3 FPS!" | "1 F0UND 4 N3W C0L0R! 1T'S C4LL3D BL0RANGE!"
+fr: "FR13ND R3QU3ST: {other}. 4CC3PT? 4CC3PT? 4CC3PT?" | "{other} 1S 1N MY F4V0R1T3S F0LD3R." | "1 M4DE {other} 4 B4CKUP. 0F M3. S0 TH3Y'RE N3V3R 4L0NE."
 re: "<3 (N0T 4 BUG)" | "R3C31V3D. S4V3D. PR1NT3D. FR4M3D." | "4W."
 food: chorus_fruit ; golden_carrot cookie glow_berries apple ; bread baked_potato mushroom_stew cooked_beef
 hint: "W4NT3D: 1 FRU1T TH4T T3L3P0RTS. S4ME." | "TH3 PURPL3 0NE. FR0M TH3 3ND. 1T T4ST3S L1K3 N0CL1P."
@@ -556,7 +556,7 @@ p.odd: (somebody else here has TASTE!) | (she honks at it twice, which is one mo
 m.elite: (she looks it up and down. The boots don't match.)
 m.champ: (she rises to her full height, and then adds a bit)
 m.blood: (red's SO last season)
-r.place: (she's humming the tune from {place}. Honking it. It's recognisable.) | (she wears a pebble from {place} in her tail feathers. It's not gold. She must like it.)
+r.place: (she's humming the tune from {place}. Honking it. It's recognizable.) | (she wears a pebble from {place} in her tail feathers. It's not gold. She must like it.)
 r.boss: (she performs the fall of {boss}. She does all the parts. She's a VERY good {boss}.) | (say "{boss}", and she looks down her beak at the floor, where it is now)
 r.close: (that day she sat on you till you were warm again. She's told everyone she was just resting.)
 r.storm: (the lightning lit her up like a cathedral. She's been waiting for it to happen again.)
@@ -576,7 +576,7 @@ k: gold_nugget ~ The Egg (Do Not Ask) ~ luck ~ (it's a very small golden egg. Th
 home: gold bell window carpet water ~ nod ~ wax_on ~ (she's rearranged the cushions by how well they set her off) | (she patrols the garden, honking at the vegetables until they stand up straight)
 
 @gem
-hi: :D ! | (it draws a little door in the air, and comes out of it) ^-^ | HI (with a wobbly heart)
+hi: :D ! | (it draws a little door in the air, and comes out of it) ^-^ | :D (with a wobbly heart)
 am: \o/
 night: (it draws a moon. Then it notices there's one already) o_o
 rain: (it draws an umbrella. It's for you.)
@@ -596,7 +596,7 @@ p.nether: (it draws a snowman. The snowman looks worried.) | x_x
 p.ruin: (it draws a family at the table) (it leaves them there) :') | (it's mended one tile)
 p.odd: !!!!!!! | (it holds up ten out of ten)
 m.elite: D:
-m.champ: (it's drawn a moustache on it. That'll help.) >:3
+m.champ: (it's drawn a mustache on it. That'll help.) >:3
 m.blood: (it's trying to color the moon back in)
 r.place: (it draws {place}. You're in it. You're a bit taller than you really are.) :) | (it turns over a page: it's kept the leaf from {place})
 r.boss: (stick figure: {boss}. X for eyes. Stick figure: you. Muscles!) \o/ | (it re-enacts {boss} with two pebbles. The small pebble wins.)

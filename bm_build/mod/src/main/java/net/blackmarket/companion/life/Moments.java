@@ -199,7 +199,7 @@ final class Moments {
 			case "bloo" -> "(sets the " + what + " at your feet. Hrn.)";
 			case "emma" -> "Got it! Hehe, throw it further next time — I bet I can still catch it!";
 			case "celi" -> "Boom, retrieved! What, didn't think I had the speed?";
-			case "ava" -> "Here you go! That was actually rather fun — toss it again?";
+			case "ava" -> "Here you go! That was actually really fun — toss it again?";
 			case "capshun" -> "*He returns the " + what + " with dramatic flair.* A flawless retrieval arc. Throw it again.";
 			case "kettle" -> "Ta-da!! Caught the " + what + " on the first bounce! Again, again!";
 			case "cecil" -> "Boom — snagged it! Easy work for reflexes this sharp.";
@@ -382,7 +382,7 @@ final class Moments {
 			case "capshun" -> "*Everyone's hunger bar visibly trembles.*";
 			case "bloo" -> "Hrn. Hungry.";
 			case "glitch" -> "\"R3C1P3.TXT S4V3D!\"";
-			default -> "You're making my stomach growl just describing it!";
+			default -> "Sounds like a feast worth sitting down for!";
 		};
 	}
 
@@ -406,10 +406,10 @@ final class Moments {
 			case "kettle" -> "Ooh, watch the sparks float up — like tiny fireflies dancing!";
 			case "demo" -> "Heh. Quiet fire, no idiots swinging swords at us. Almost feels suspicious.";
 			case "chef" -> "A steady bed of coals like this? Give me a cast-iron skillet and we'd feast!";
-			case "dennis" -> "Good fire, zero upkeep cost, priceless view. Now that's a solid camp.";
+			case "dennis" -> "Good fire, dry ground, solid rock behind us. Now that's a proper camp.";
 			case "neighbor" -> "Listen to that crackle — the fire's keeping a pretty fine rhythm tonight.";
 			case "lightbringer" -> "Even a small flame pushes back a vast dark. Let us rest in its warmth.";
-			case "sovereign" -> "A modest hearth, yet it holds the night at bay. Well chosen.";
+			case "sovereign" -> "A SMALL FIRE, YET IT HOLDS THE DARK BACK. IT IS WARM.";
 			case "keeper" -> "Embers rise like loose golden threads into the night sky... lovely, isn't it?";
 			case "bloo" -> "Warm fire. Good.";
 			case "glitch" -> "\"C4MPF1R3_M0D3: C0ZY.3X3\"";
@@ -424,7 +424,7 @@ final class Moments {
 			case "cecil" -> "Yeah, seriously — way better than dodging creepers in the dark, right?";
 			case "celi" -> "Yeah, yeah, don't get all sappy on me — though I'm not leaving this fire.";
 			case "apo" -> "Quite so. A brief respite does wonders for one's composure.";
-			case "pearlq" -> "Too true, love. Best company a body could ask for, right here.";
+			case "pearlq" -> "Too true, hon. Best company a body could ask for, right here.";
 			case "tul" -> "Aye! Many a rough sea feels lighter with a crew like ours beside the embers.";
 			case "pearl" -> "I been on the road forty years, pal. Fires are better with folks round 'em.";
 			case "vexis" -> "Which one is yours? The star, I mean. ...Nobody's? They are nobody's? Oh, that is so much better.";
@@ -440,7 +440,7 @@ final class Moments {
 			case "dennis" -> "Hard to argue with that — good company's rarer than diamonds out here.";
 			case "neighbor" -> "Amen to that — couldn't ask for a sweeter end to the day.";
 			case "lightbringer" -> "Indeed. Peace shared among allies shines brighter than any torch.";
-			case "sovereign" -> "True enough. Even heavy oaths rest lighter beside loyal company.";
+			case "sovereign" -> "TRUE ENOUGH. EVEN OLD WEIGHTS FEEL LIGHTER BESIDE FRIENDS.";
 			case "keeper" -> "Mm — moments like this are what bind the whole tapestry together.";
 			case "bloo" -> "...Hrn. Safe here.";
 			case "glitch" -> "\"M0R4L3_B00ST: +100%!!\"";
@@ -466,12 +466,12 @@ final class Moments {
 			case "ava" -> "Goodnight, everyone — may morning find us rested and bright.";
 			case "capshun" -> "*Fade gently to firelight.* See you all in the morning episode.";
 			case "kettle" -> "Yay for campfire nights! Best crew ever!";
-			case "demo" -> "Yeah, yeah. Good crew. Don't make me say it twice.";
+			case "demo" -> "Hmph. Adequate company. Don't make me say it twice.";
 			case "chef" -> "Rest up, everyone — big day ahead needs a full stomach!";
 			case "dennis" -> "Here's to tomorrow's haul — and a warm fire till sunrise.";
 			case "neighbor" -> "Let the night play us out nice and gentle.";
 			case "lightbringer" -> "May dawn greet us with clear skies and steady hearts.";
-			case "sovereign" -> "Hold the quiet till first light. We ride on at dawn.";
+			case "sovereign" -> "HOLD THE QUIET UNTIL MORNING. I LIKE MORNINGS.";
 			case "keeper" -> "Rest well beneath the stars — the weave holds us safe.";
 			case "bloo" -> "Good crew. Hrn.";
 			case "glitch" -> "\"S4V1NG_CH3CKP01NT... D0N3!\"";
@@ -558,10 +558,10 @@ final class Moments {
 					Life.sayText(t, own != null ? own : switch (t.r.key) {
 						case "emma" -> bname + "?! Stay right by me — we're taking it down together!";
 						case "leo" -> bname + ". Hold the line.";
-						case "celi" -> "Ooh, " + bname + "! Big target — let's make some waves!";
+						case "celi" -> "Ooh, " + bname + "! Big target — let's freeze it solid!";
 						case "apo" -> bname + ", really? How tedious. Do stand aside while we dispose of it.";
 						case "cecil" -> "Whoa — " + bname + "?! Alright, time to look heroic. Stay behind me, kid!";
-						case "pearlq" -> "Blast—pardon my French! " + bname + " right ahead — brace yourselves, darlings!";
+						case "pearlq" -> "Dang it—pardon my French! " + bname + " right ahead — brace yourselves!";
 						case "fishy" -> "Oh my goodness — " + bname + "! Most irregular! Do be careful!";
 						case "omega" -> bname + " stands before us. End it swiftly.";
 						case "demo" -> bname + "... heh. Finally, a real fight.";
@@ -664,7 +664,7 @@ final class Moments {
 			case "cecil" -> "Morning already? Alright, sun's up, looking good — let's roll.";
 			case "celi" -> "Ugh, morning already... okay, fine, the sky actually looks pretty nice.";
 			case "apo" -> "Ah, first light. Civilized hours return at last.";
-			case "pearlq" -> "What a breathtaking sunrise, love! Fair skies ahead of us today.";
+			case "pearlq" -> "What a breathtaking sunrise, hon! Fair skies ahead of us today.";
 			case "tul" -> "Red sky at morning? No — pure gold! Fair winds today, mate!";
 			case "pearl" -> "Would ya look at that sunrise! And they're givin' it away!";
 			case "vexis" -> "The star has come up again. Nobody is drinking it. I check, every morning.";
@@ -678,7 +678,7 @@ final class Moments {
 			case "bones" -> "(his scales catch the warm pink light of dawn)";
 			case "henry" -> "(Henry blinks lazily into the sunrise)";
 			case "nia" -> "(Nia stretches toward the morning light with a tiny mew)";
-			case "gdoodle" -> "(her gold leaf catches the first rays of dawn, shimmering)";
+			case "gdoodle" -> "(her golden feathers catch the first rays of dawn, shimmering)";
 			case "kw" -> "(watches the sky brighten in quiet static)";
 			default -> r.animal() ? "(gazes quietly toward the sunrise)" : "Look at that sunrise... feels good to start a fresh day out here.";
 		};

@@ -122,15 +122,15 @@ d.fire: Smother it! Dirt! Use DIRT! | Sand bucket! Who's moved the SAND BUCKET?!
 d.cactus: Gloves. Two coppers, a pair of gloves. | That's what you call an unguarded edge. | I've leather gloves in this bag, you know. I've a whole BAG.
 d.lava: I TOLD you never to dig straight down! Get OUT of it! | What did I say about going STRAIGHT DOWN?! | Grab the pick handle! It's ash! It'll hold! GRAB it!
 @pistachio
-k.1: Shh, {sir}. The household's asleep.
-k.2: I'd take my shoes off, {sir}. I did.
+k.1: Shh, {{sir}}. The household's asleep.
+k.2: I'd take my shoes off, {{sir}}. I did.
 k.3: I haven't even been rattling the cups. Please don't wake it.
-k.4: Oh, it's UP, {sir}! It's up, and it's not had its breakfast!
-d.fall: Oh! That's how a good many of us start, {sir}. | The stairs get everybody, in the end. | I'll fetch the arnica! It's on the high shelf! ...I'm the only one who can reach it, and I can't pick it up!
-d.drown: That'll never dry! I mean - come UP, {sir}! | You'll catch your DEATH! Oh, I do hate that expression! | Up, {sir}! Up! I've not laid out a towel!
-d.fire: You're singed! I'll fetch the - I can't carry a bucket! Oh, RUN about, {sir}! | Not on the RUG! ...Oh, there's no rug! Not on YOU, then! | I've blown on it! I've blown on it, and it's got BIGGER!
-d.cactus: I'll get the tweezers. | I've my tweezers somewhere. They'll be in the last place that I haunt. | That plant wants moving, {sir}. I've always said so.
-d.lava: Not in your good boots! Not in ANY boots! OUT! | That doesn't come OUT, {sir}! YOU come out! | I can't pull you! My hands go through! Oh, please, PLEASE climb!
+k.4: Oh, it's UP, {{sir}}! It's up, and it's not had its breakfast!
+d.fall: Oh! That's how a good many of us start, {{sir}}. | The stairs get everybody, in the end. | I'll fetch the arnica! It's on the high shelf! ...I'm the only one who can reach it, and I can't pick it up!
+d.drown: That'll never dry! I mean - come UP, {{sir}}! | You'll catch your DEATH! Oh, I do hate that expression! | Up, {{sir}}! Up! I've not laid out a towel!
+d.fire: You're singed! I'll fetch the - I can't carry a bucket! Oh, RUN about, {{sir}}! | Not on the RUG! ...Oh, there's no rug! Not on YOU, then! | I've blown on it! I've blown on it, and it's got BIGGER!
+d.cactus: I'll get the tweezers. | I've my tweezers somewhere. They'll be in the last place that I haunt. | That plant wants moving, {{sir}}. I've always said so.
+d.lava: Not in your good boots! Not in ANY boots! OUT! | That doesn't come OUT, {{sir}}! YOU come out! | I can't pull you! My hands go through! Oh, please, PLEASE climb!
 @ashur
 k.1: It screamed! We didn't even DO anything!
 k.2: Statues! We're playing statues! You have to be GOOD at it!
@@ -146,7 +146,7 @@ k.1: You have dropped every pan in the KITCHEN!
 k.2: Shh! There is a soufflé! We are ALL inside the soufflé!
 k.3: One more sound, and it FALLS. And then it EATS us.
 k.4: It is SERVED! We are SERVED! OUT! THE BACK DOOR!
-d.fall: TENDERISED! | You have been dropped from a HEIGHT! I would not serve you! | Flat! Like a PANCAKE! No. Like a CRÊPE. You have some DIGNITY.
+d.fall: TENDERIZED! | You have been dropped from a HEIGHT! I would not serve you! | Flat! Like a PANCAKE! No. Like a CRÊPE. You have some DIGNITY.
 d.drown: You are POACHING! Come out of the pot! | You are going to be SOUP! And nobody has SEASONED you! | OUT! Before you are BLANCHED!
 d.fire: You are FLAMBÉ! I did not order FLAMBÉ! | LID! Put a LID on it! WHERE IS YOUR LID?! | You do NOT put water on it! ...You DO put water on it! It is not GREASE! GO!
 d.cactus: You peel it FIRST! ALWAYS you peel it first! | You eat that with a KNIFE! You do not eat it with your FACE! | It is an INGREDIENT, and it has WON!
@@ -177,7 +177,7 @@ k.2: That's two bells. I don't want to hear the third.
 k.3: Silent running. Not a word, not a creak.
 k.4: She's surfacing! All hands, MOVE! I'll take the stern!
 d.fall: One hand for yourself and one for the ship! How many times! | That's why you clip ON! | Up you get. Nobody saw. I saw. It was SPECTACULAR.
-d.drown: SWIM! I'm not losing one more to the bloody - pardon me - SWIM! | KICK, damn - pardon me - DARN you, KICK! | I'm coming in! Hold your breath, I'm COMING IN!
+d.drown: SWIM! I'm not losing one more to the darn - pardon me - SWIM! | KICK, damn - pardon me - DARN you, KICK! | I'm coming in! Hold your breath, I'm COMING IN!
 d.fire: You're alight! Find a bucket! BE in the bucket! | Fire aboard! It's YOU! You're aboard! | Bucket! BUCKET! ...It's got my lunch in. Hang on. HERE!
 d.cactus: That's what you get for walking on land. | That's what comes of hugging strangers. | Bite on this rope. This'll smart.
 d.lava: Grab the rope! There's always a rope! TAKE MY ARM, THEN! | No you DON'T! I've had enough empty chairs! HAND! | Climb! CLIMB, you beautiful idiot!
@@ -190,7 +190,7 @@ d.fall: You haven't got wings. Remember? | I'd have caught you. Call me next tim
 d.drown: Air. Hold my ear. | Grab the mane. Both hands. | Not a fish. You're not a FISH.
 d.fire: Roll in the grass. | Smells bad. ROLL. | (he's put a paw on you, and then the other paw, and it's out)
 d.cactus: Bad tree. | I'll pull them. I've good teeth for it. | Don't be cross with it. It's just scared all the time.
-d.lava: NO. (he reaches in after you) | Mine. Give them BACK. (he's roaring at the lava) | Hold my horn. HOLD it.
+d.lava: NO. (he reaches in after you) | Mine. Give {them} BACK. (he's roaring at the lava) | Hold my horn. HOLD it.
 @bender
 k.1: (his ears went flat. That was very, very loud, and he didn't even bark.)
 k.2: (he's got your trouser leg. He's pulling you back the way you came.)
@@ -218,7 +218,7 @@ k.3: "Nobody turned the page. Nobody dared."
 k.4: "{THEY} RAN. THE NARRATOR DROPPED HIS PEN AND {THEY} RAN."
 d.fall: "There was a gap in the plot, and our hero fell into it." | "{They} went from paragraph one to paragraph four, without troubling the two in between." | "THUMP. (The narrator apologizes for the sound effect. It was accurate.)"
 d.drown: "Our hero held {their} breath for a whole chapter. It was too LONG a chapter!" | "Blub, said our hero. That isn't a word. SOMEBODY HELP {THEM}." | "The page was getting wet! The page was getting WET!"
-d.fire: "FIRE! The narrator is made of PAPER! FIRE!" | "The hero smouldered. Not in the good way." | "He'd have thrown his ink on it, but it was his LAST BOTTLE. He threw it."
+d.fire: "FIRE! The narrator is made of PAPER! FIRE!" | "The hero smoldered. Not in the good way." | "He'd have thrown his ink on it, but it was his LAST BOTTLE. He threw it."
 d.cactus: "The hero got the point. Several points." | "It was a prickly encounter. (He's been waiting years to use that.)" | "Never lean on the scenery."
 d.lava: "This is NOT how it ends! The narrator will NOT write that! GET OUT!" | "NO. No no no. There are at least TWO more books in this!" | "He reached into the story. He's not supposed to do that. He REACHED IN."
 @kettle
@@ -319,5 +319,5 @@ k.4: It is coming up. I was the thing that came, once. RUN, please.
 d.fall: Gravity did that. I can speak to it, if you like. We are acquainted. | There are eleven worlds where that wouldn't have hurt. This isn't one. | You've dented the planet. I'm more concerned about YOU.
 d.drown: That is not air! Up! UP! You only have the one of you! | Your lungs are full of the wrong thing! OUT! Get them OUT! | I can hear your heart from here, and it's going too SLOWLY!
 d.fire: You are burning. This is not the useful kind. | Combustion! In progress! On YOU! | It wants oxygen! ROLL! Don't give it any!
-d.cactus: It has one defence, and you walked into it. I admire its focus. | It's covered in small refusals. | I've counted forty-one. This won't take long. Tell me about your favorite color.
+d.cactus: It has one defense, and you walked into it. I admire its focus. | It's covered in small refusals. | I've counted forty-one. This won't take long. Tell me about your favorite color.
 d.lava: OUT! I have watched a star eat things. Get OUT! | We dropped people in stars. I know what it sounds like. I can't hear it from YOU. OUT! | One voice! I've only the ONE voice I care for! CLIMB!

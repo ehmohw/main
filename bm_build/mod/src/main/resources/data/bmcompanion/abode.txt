@@ -8,7 +8,7 @@ sz.grow: WHOA! Did my room GROW?! I can do a cartwheel! I can do TWO! | There's 
 sz.shrink: Did my room shrink, or did I GROW? ...I'm going to say I grew. | It's like a FORT now! A tiny, secret, Emma-sized fort!
 @celi
 sc.lift: You want to throw a spear? Start here. | Don't count for me. You'll lose count before I do.
-sc.cook: Fish, fire, done. I don't do sauces. | If it's black on the outside, it's still food. Eat.
+sc.cook: Seared just right, pinch of salt. Better than Leo's, obviously. | Seasoned and hot. Try telling me I can't cook.
 sz.grow: Bigger. Good. I can throw something in here now. | Huh. Where'd that wall go? Not complaining.
 sz.shrink: Walls moved in. Cozy. Don't tell anybody that I said cozy. | It's smaller. Fine. Less to guard.
 @leo
@@ -23,7 +23,7 @@ sz.shrink: Did I shrink my room, or did I enlarge MYSELF? Quick, how tall am I?!
 @kw
 sc.cook: I don't eat. I like watching something change, and nobody getting hurt by it. | It hisses when it's nearly done. I know how it feels.
 sz.grow: You've given me more room. People usually want me in less of it. | It's wider. The quiet goes further now.
-sz.shrink: The walls are closer. It's all right. It feels like somebody's nearby. | Smaller. I had a throne room once. It was far too big for one.
+sz.shrink: The walls are closer. It's all right. It feels like somebody's nearby. | Smaller. Easier to keep track of every shadow in it.
 @demo
 sc.lift: I've lifted plows heavier than this. Plows don't come in pairs, though. | Keeps the back honest.
 sc.cook: A potato, a fire, and nobody taking a cut of it. That's a feast. | You want one? There's always another potato.
@@ -58,10 +58,10 @@ sz.grow: Who shifted that wall?! ...It's a grand job, mind. Level an' all. | Ye'
 sz.shrink: Roof's come in a bit. I've checked it. It'll hold. | Smaller, aye, but better braced. I like a room ye can trust.
 @pistachio
 sc.cook: Just a little something on toast. Without the toast. I've burnt the toast. | I do like a stove. It gives one somewhere to stand and look useful.
-sz.grow: Oh, my. It's larger. There's so much more to DUST. How marvellous. | I went to straighten a picture, and the wall had moved. I've apologised to it.
+sz.grow: Oh, my. It's larger. There's so much more to DUST. How marvelous. | I went to straighten a picture, and the wall had moved. I've apologized to it.
 sz.shrink: It's a touch smaller. All the easier to keep nice. | I do seem to be closer to everything. It's rather companionable.
 @ashur
-sc.lift: This is HEAVY! It's from my old NEIGHBORHOOD! | Look! LOOK! I'm doing it! My arms are SMOKING! They do that anyway!
+sc.lift: This is HEAVY! Good thing I've got the Fire Sage's strength! | Look! LOOK! I'm doing it! My arms are SMOKING! They do that anyway!
 sc.cook: I don't even need the stove! I'm just being POLITE! | It's supposed to be crunchy! It's supposed to be ALL crunchy!
 sz.grow: It's BIGGER! I can run! In my own ROOM! There's a FAR SIDE! | You made it bigger?! I used to have FOUR HUNDRED YEARS of the same wall! This is the BEST!
 sz.shrink: It got smaller! Okay! ...Okay. The door still opens, right? ...It does! We're GOOD! | It's little! It's like a campfire! I'm the CAMPFIRE!
@@ -86,7 +86,7 @@ sz.grow: Oh, my. You've opened it right up. Look at all that light it'll get. | 
 sz.shrink: It's a little smaller. That's all right. Warm rooms usually are. | Well, now I can reach the kettle from the chair. I call that an improvement.
 @pearlq
 sc.lift: GOLD bars, hon! If you're going to sweat, sweat RICH! | I hauled an anchor up by HAND once! This is a COOLDOWN!
-sc.cook: Fresh off the hook and onto the FIRE! Get a plate! | I had a palace cook for thirty years! I never once let him do the salmon!
+sc.cook: Fresh off the hook and onto the FIRE! Get a plate! | I've had palace cooks for years, and I can still out-cook 'em! I never once let him do the salmon!
 sz.grow: Now THAT'S a stateroom! You could hold a BALL in here! You could FIRE a ball in here! | You knocked the wall out! I LOVE it! I'd have used a cannon!
 sz.shrink: Smaller cabin, eh? The best captains sleep in a shoebox! | Tight as a bunk in a storm! Takes me BACK!
 @bloo

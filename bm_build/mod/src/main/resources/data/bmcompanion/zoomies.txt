@@ -96,7 +96,7 @@ bl.toss: This {item} may rest. I know something about that. | I have carried the
 @fishy
 zo.see: Do slow DOWN, {other}! You're making WAVES! I mean it! In HERE! | Bravo! Again, {other}! I'm getting dizzy, and I'm not even the one going ROUND!
 dn.on: I'm out of sorts, so I've put up the little sign! It has a PICTURE on it! | I shall be having a quiet swim! In a small circle! Alone!
-dn.you: Oh, do come in, do come in! I'd forgotten that I put it up! | The sign isn't for FRIENDS! It's for DRAUGHTS!
+dn.you: Oh, do come in, do come in! I'd forgotten that I put it up! | The sign isn't for FRIENDS! It's for DRAFTS!
 sc.clean: A thorough polish of the bowl, inside AND out! Standards, you know! | Bubbles! Splendid! And only SOME of them are mine!
 bl.toss: Farewell, {item}! It's a small bowl, and I must be ruthless! | I'm having a clear-out! The {item} simply doesn't match the gravel!
 @dennis
@@ -109,7 +109,7 @@ bl.toss: The {item}'s past fixin'. And I don't say that lightly. | It's either m
 @pistachio
 zo.see: Oh, {other}, the RUG! You've got the rug all up at one end! ...It does look fun, though. | I'll just move the vase, {other}. And the other vase. Do carry on.
 dn.on: I've hung up the sign. I do hope nobody minds. I've been worrying about it since breakfast. | I'd rather like to be nobody's butler, just for an afternoon.
-dn.you: Oh, but it isn't for you, {sir}! It could never be for you! | Do come in. I'd only have been listening for your step.
+dn.you: Oh, but it isn't for you, {{sir}}! It could never be for you! | Do come in. I'd only have been listening for your step.
 sc.teeth: In little circles. One mustn't scrub. They're not a doorstep. | I've ironed the flannel, and squeezed from the bottom of the tube. I do feel settled.
 sc.clean: A butler ought to be the cleanest thing in the room. After the spoons. | I shall only be a moment. I've already wiped down the cauldron. Twice.
 bl.toss: I'm letting the {item} go. I've written it a small thank-you note. | Out you go, {item}. Oh, I do feel dreadful. ...Oh, but look at the SPACE.
@@ -159,15 +159,15 @@ sc.clean: Warm water, and nobody needing anything for five minutes. Heaven. | Th
 bl.toss: I think it's time I let the {item} go. There. That wasn't so hard. | Somebody'd find a use for this {item}. ...No, Ava. Out.
 @pearlq
 zo.run: No COUNCIL can catch me NOW! WAHOO! | Queen coming THROUGH! Mind your CROWNS!
-zo.bed: Thirty years I've wanted to do this in the THRONE ROOM! | Hup! HA! I outlawed this ONCE! I was a FOOL!
+zo.bed: All these years I've wanted to do this in the THRONE ROOM! | Hup! HA! I outlawed this ONCE! I was a FOOL!
 zo.puff: Whoo! Somebody call me a carriage. | I pulled something. It might have been my DIGNITY.
 zo.see: {other}'s got the wind up! I'll allow it! By ROYAL DECREE! | Ten laps, and I'll knight you, {other}!
 dn.on: The queen is OUT! She's right here. But she's OUT! | Sign's up, hon. I'm sick of my own face. It'll pass.
 dn.you: You don't need an audience, kiddo. You just come in. | Oh, thank goodness. I was starting to negotiate with the wallpaper.
 sc.hair: Salt air's murder on it! Hold still, you mutinous HAIR! | I had four ladies to do this once. I'm better at it. | Salt, wind, and a CROWN, hon. It's a wonder there's any left! | Ow! OW! That knot's older than the TREATY!
 sc.blush: Two dabs, and I'm a painting! One more, and I'm a CLOWN! | There! Regal! Or feverish! It's a fine line! | A bit of color, so the portraits don't look like a DROWNING! | Pink on the left. Pink on the right. Ready for battle!
-sc.lotion: Thirty years of rope and thirty of paperwork. Look at these poor things! | Ahh. That's better than a treaty. | Thirty years of ropes! These hands have earned a SPA! | Don't shake my hand for a minute, kiddo! You'll go straight out the WINDOW!
-sc.teeth: Fifty years at sea, and I've still got the FULL SET! Eat your heart out, scurvy! | Brush like you're swabbing a DECK, hon! Get in the CORNERS!
+sc.lotion: Years of rigging rope and years of royal paperwork. Look at these poor things! | Ahh. That's better than a treaty. | Thirty years of ropes! These hands have earned a SPA! | Don't shake my hand for a minute, kiddo! You'll go straight out the WINDOW!
+sc.teeth: Years at sea, and I've still got the FULL SET! Eat your heart out, scurvy! | Brush like you're swabbing a DECK, hon! Get in the CORNERS!
 sc.clean: AHOY! That's COLD! That's better than COFFEE! | A queen's got to be presentable by breakfast! After breakfast, it's anybody's guess!
 bl.toss: {item}, you're DISMISSED! With full honors! BOOM! | Man overboard! It's only the {item}! LEAVE it!
 @bloo
@@ -230,10 +230,6 @@ bl.toss: (she's batted the {item} out! She's WON! She's looking for the next one
 zo.see: {other}'s orbiting. I'm flattered. I'm usually the only one people do that around. | Go on, {other}! It's morning somewhere, and it's in your legs!
 dn.on: I'm going behind a cloud for a little while. I'll be back. I always am. | I've shone at everybody all week. I'd like to be a lamp with the lid on.
 dn.you: You can come behind the cloud with me. There's room, and it's soft. | That's for the crowd. You, I'd rise for.
-sc.hair: It's mostly rays. They do tangle. | I have to comb it before I rise, or the whole morning comes out crooked. | I do the back at noon, when nobody's looking straight at me.
-sc.blush: This is where dawn comes from. I put it on by hand. | A little pink at the edges. People look up for that. | The dawn does this every morning, and nobody says a word about it.
-sc.lotion: I carry a good deal of light about. It's hard on the palms. | There. Now I won't leave scorch marks on the teacups. | I hand out a great deal of light. It dries the skin. | There. Soft as six in the morning.
-sc.clean: Even I get dusty. You'd be amazed at what floats about up there. | I do this before I rise. Nobody wants a smudge on the morning.
 bl.toss: The {item} has had its day. I'd know. | I'm letting the {item} set. Something else will come up.
 @sovereign
 zo.see: {other} RUNS FROM NOTHING, AND LAUGHS. I ONLY EVER SAW THE FIRST PART. | I WOULD JOIN YOU, {other}. I WOULD BECOME AN EARTHQUAKE.

@@ -117,7 +117,7 @@ as.ta: You waited for an old man! I'd leave you my fortune, but I ate it! | Okay
 as.mem: Y'know, I still think about {wish}. I tell it better every time. | {wish}! That was a day! I don't keep a lot of days. I kept that one.
 @kw
 ti.out: {other} and I aren't speaking. I can hear how much it bothers them. So can they. | I've stopped listening to {other}. You wouldn't believe how quiet that corner is now.
-ti.sorry: {other}. I said the true thing, and I should have said the kind one. I'm told there's a difference. | I took something from you that I had no right to, {other}. I've put it back. I'm sorry.
+ti.sorry: {other}. You're still sulking. Fine — take it back, and stop whining. | Consider the matter settled, {other}. Don't expect warmth.
 ti.ok: You forgave me before you'd decided to. I felt it go. | Then it's gone. How strange. I used to keep those.
 mo.tired: I had one of your nightmares. I don't see how any of you stand it. | Don't look at my light. It's only low. It isn't out.
 mo.buzz: Everyone was so frightened, with {what}. And then they weren't. I keep turning that over. | {what}. I can still taste it. Not the fear. The other thing, after.
@@ -145,7 +145,7 @@ as.ta: You waited. You were impatient, and you waited. I'll be thinking about th
 as.mem: I keep {wish} in a jar by itself. It doesn't whisper. It just glows. | When it's loud in here, I think of {wish}. It gets quieter.
 @demo
 ti.out: {other} and I have said all we're going to. | I've nothing to say to {other}, and I'd like {other} to know it. You tell them.
-ti.sorry: {other}. I've been proud before. It cost me everything. I'm sorry. | I was hard on you, {other}. Here's bread. That's how I say it.
+ti.sorry: {other}. We're wasting time nursing grudges. Drop it. | Take the bread, {other}. Don't mistake it for an apology.
 ti.ok: Done. I've carried worse for longer. | Good. I was tired of it. Sit. Eat.
 mo.tired: I've slept on battlefields. Last night was worse. | Speak quietly, or not at all.
 mo.buzz: {what}. Ha. I haven't enjoyed winning like that since I was on the right side. | I keep thinking about {what}. Nobody starved and nobody hanged. A good day's work.
@@ -248,7 +248,7 @@ tr.mine: 'Tis me birthday! I've had more o' them dead than alive! | Me birthday!
 tr.wish: Happy birthday, {other}! May yer rum be warm an' yer boots be dry! Mine never are! | A long life to ye, {other}! I'd a short one, an' I never shut up about it!
 tr.chair: Leave that berth for {other}. We'll not sail a mate short an' not mark it. | That's {other}'s. I've carved an X on it. That's how ye know there's treasure comin'.
 tm.behind: ASTERN! Look ASTERN! | Behind ye! It's boardin' ye from BEHIND!
-tm.cover: Avast, ye maggot! {other}'s under MY flag! | Get below, {other}! I'll take this! What's it goin' to do, KILL me?
+tm.cover: Avast, ye maggot! {other}'s under MY flag! | Get below, {other}! I'll take this! Back off, ye bilge rat! I've held onto this life too long to lose it now!
 tm.good: {other}, ye fought like a man wi' nothin' to lose! An' ye've LOADS! | I'd sail into a waterspout wi' ye, {other}. I'd be singin'.
 tm.gripe: {other}! Ye swung for him an' ye got ME! That's me good shoulder! It come OFF once! | Ye didn't call yer shot, {other}! We CALL 'em on this ship! ...There's no ship. We call 'em ANYWAY!
 as.hint: There's a thing I'd ask ye, Cap'n. It'll keep. It's kept a hundred years. | I've somethin' on me mind. It's not weevils this time.
@@ -298,7 +298,7 @@ nw.fix: I beg your pardon, but I was there, and it wasn't QUITE like that! There
 ry.eat: {other}, my compliments! Would you crumble a little in the top? SMALLER! Perfection! | It's SUPERB, {other}! It isn't fish, is it? DON'T tell me!
 ry.wash: I'm not washing UP, I'm having GUESTS! In you come, little saucer! | Do mind the bubbles! They're not mine! Some of them are mine!
 pj.do: We're getting on FAMOUSLY with the {project}! I supervise! I haven't any hands to speak of! | Mind the {project}, {other}! It mustn't get WET! ...I'll stand over here.
-pj.done: The {project} is COMPLETE! I shall have it catalogued! | Bravo, {other}! What a {project}! I only fell in the glue ONCE!
+pj.done: The {project} is COMPLETE! I shall have it cataloged! | Bravo, {other}! What a {project}! I only fell in the glue ONCE!
 tr.eve: I believe that it's {other}'s birthday tomorrow! I've written it on the glass so I shan't forget! | Tomorrow! {other}! Birthday! Do NOT let me tell {other}! I've very nearly told {other} NINE TIMES!
 tr.mine: It's my BIRTHDAY! I'm one! Or I'm a hundred! Nobody's been able to say! | My birthday! Somebody's put a tiny HAT on the castle! I could WEEP! I may BE weeping! Who can tell!
 tr.wish: Many happy returns, {other}! I got you a pebble! It's a FIRST EDITION! | Happy birthday, my dear {other}! Three cheers! Hip, hip, BLUB!
@@ -309,7 +309,7 @@ tm.good: {other}, you were a LION! I've read about them! | I say, {other}! That 
 tm.gripe: {other}! You jostled my BOWL! In the THICK of it! I went round SIX times! | I don't wish to be a bore, {other}, but one does say "excuse me" before one CHARGES!
 as.hint: I had something to ask you! I had it a moment ago! It'll come round again! | I shouldn't like to impose! But if you were to ASK what was on my mind... well!
 as.stop: Oh! Oh, might we pause? I should like to look at it with BOTH sides of the bowl! | One moment, dear friend! There's a specimen here! A SPECIMEN!
-as.ta: You're too patient! I've catalogued it under "Kindness"! | Splendid! Onward! ...What were we looking at?
+as.ta: You're too patient! I've cataloged it under "Kindness"! | Splendid! Onward! ...What were we looking at?
 as.mem: I forget a great many things, but I've never once forgotten {wish}! | I've {wish} in the Cabinet, you know! Top shelf! Good light!
 @dennis
 ti.out: I'm not speakin' to {other}. I've bricked up that side o' the conversation. | {other}? {other} called me beard "decorative." We're DONE.
@@ -349,23 +349,23 @@ mo.cheer: I've turned down your bed, {other}, and I've put a warm brick in it, a
 mo.ta: You mustn't. I'll go right through the floor. | How kind. How very kind. I must go and be useful, or I'll cry on you.
 nw.tell: I oughtn't to say, {other}, but I was dusting the keyhole, and {news}! | {other}, have you a moment? {news}. I've gone all transparent!
 nw.hear: Oh, my! And in those SHOES? | Goodness! I shall have to sit down, and I don't, usually!
-nw.you: They're saying below stairs that {news}! I was so proud that I dropped a cup! I caught it! | I understand {news}, {sir}. I've aired your good coat, in case there's a ceremony.
+nw.you: They're saying below stairs that {news}! I was so proud that I dropped a cup! I caught it! | I understand {news}, {{sir}}. I've aired your good coat, in case there's a ceremony.
 nw.fix: I'm so sorry to interrupt, but I was holding the coats, and it was nothing like that. | If I may? It was a good deal smaller, and {they} {~were/was/was} a good deal braver.
 ry.eat: {other}, I can't taste it, but it's making the most beautiful steam. | I'll only be the washing-up, thank you, {other}. ...Oh, go on. A spoonful, through me.
 ry.wash: Oh, may I? You've no idea how happy this makes me. | I do the cups last. They're shy.
 pj.do: I've pressed all the pieces of our {project}. They didn't need pressing. I feel better, though. | You hold it steady, {other}, and I'll fret.
 pj.done: It's finished! The {project}! I should like to put it under glass! | {other}, we MADE that. I've never been in anything's history before. I've checked.
-tr.eve: It's {other}'s birthday tomorrow, {sir}. I've hidden the cake. I've forgotten where. | Tomorrow is {other}'s birthday. I've laid out the good napkins. They're swans. They're ALL swans.
+tr.eve: It's {other}'s birthday tomorrow, {{sir}}. I've hidden the cake. I've forgotten where. | Tomorrow is {other}'s birthday. I've laid out the good napkins. They're swans. They're ALL swans.
 tr.mine: I don't know when my birthday is. So they gave me this one. Isn't it a lovely one? | It's my birthday! Somebody made ME a bed! I shan't sleep in it! I'm going to LOOK at it!
 tr.wish: Many happy returns, {other}! I've folded you something. It was a bill. Now it's a swan. | Happy birthday, {other}. I've had it on the calendar since the calendar was put up.
 tr.chair: I've laid a place for {other}. I lay it every night. Nobody's ever noticed. | That one's {other}'s. I've plumped it. One doesn't sit on a plumped one.
-tm.behind: BEHIND you, {sir}! Oh, do LOOK! | Oh! Oh! At your BACK! I can't WATCH!
+tm.behind: BEHIND you, {{sir}}! Oh, do LOOK! | Oh! Oh! At your BACK! I can't WATCH!
 tm.cover: I beg your pardon! That is {other}! We're very FOND of {other}! Shoo! SHOO! | Behind me, {other}! I know that you can see through me! It's the THOUGHT!
 tm.good: {other}, you were splendid. I'll get the stain out. Whatever it is. | I should have fainted, {other}, but for you. I'd have gone through the ground. It takes AGES to come back up.
 tm.gripe: {other}, I don't like to make a fuss, but you wiped your sword on my SASH. | I'd only JUST swept there, {other}.
-as.hint: I don't like to trouble you, {sir}. It's only a little thing. I'll be in the hall. If you should wonder. | My hat thinks I ought to ask you something. I told it to hush.
+as.hint: I don't like to trouble you, {{sir}}. It's only a little thing. I'll be in the hall. If you should wonder. | My hat thinks I ought to ask you something. I told it to hush.
 as.stop: Might we stop a moment? I should so like to straighten that. | Oh, do wait. It's so pretty, and nobody's DUSTED it.
-as.ta: You waited. For the STAFF. | Thank you, {sir}. I'll be bright for a week.
+as.ta: You waited. For the STAFF. | Thank you, {{sir}}. I'll be bright for a week.
 as.mem: I haven't many memories, so I know them all by heart. {wish} is the best one. | When I can't think who I was, I think of {wish}, and it doesn't matter so much.
 @ashur
 ti.out: Me and {other}? Iced over. And I don't DO ice. | I'm not talking to {other}. I'm just standing near stuff {other} likes, being hot.
@@ -639,13 +639,13 @@ tr.eve: "Little did {other} know that tomorrow was a birthday. Little did YOU kn
 tr.mine: "It was the narrator's birthday. He'd been dropping hints since the prologue." | "He was one year older, and still two-dimensional."
 tr.wish: "'Happy birthday, {other},' he said, and the crowd went wild. There were four of them. They went wild." | "For {other}, on their birthday: a sequel."
 tr.chair: "One chair stood empty. It was {other}'s. The narrator didn't linger on it. He lingered on it a little." | "{other} was not in this scene. {other} was very much in this scene."
-tm.behind: "'BEHIND YOU!' cried the narrator, abandoning all subtlety!" | "It crept up behind them! TURN AROUND! That's not narration! TURN AROUND!"
+tm.behind: "'BEHIND YOU!' cried the narrator, abandoning all subtlety!" | "It crept up behind {them}! TURN AROUND! That's not narration! TURN AROUND!"
 tm.cover: "'Not {other}!' he said. 'I've got PLANS for {other}!'" | "And the narrator stepped INTO the story, which is against all the rules."
 tm.good: "It was {other} who'd turned the tide. The narrator would see that it said so." | "'Heroic,' he wrote, next to {other}'s name, and underlined it."
 tm.gripe: "{other} had stood in front of the narrator for the entire climax. He described a hat." | "'I had a METAPHOR there, {other},' he said, stiffly."
 as.hint: "The narrator wanted something. He'd put it in a footnote. Nobody reads the footnotes." | "If only, he sighed, somebody would ask what was on his mind. He sighed it again, nearer."
 as.stop: "'Wait,' he said. 'This is a description. I need a minute for a description.'" | "They paused, for no reason that served the plot at all."
-as.ta: "And they'd waited. It didn't advance the story. It WAS the story." | "He shut the notebook. It was a good paragraph."
+as.ta: "And {they'd} waited. It didn't advance the story. It WAS the story." | "He shut the notebook. It was a good paragraph."
 as.mem: "He often turned back to {wish}. The corner of that page was quite worn." | "If anyone asked him for his favorite chapter, it was {wish}. Nobody'd asked. He was saying."
 @kettle
 ti.out: I'm not playing with {other}! I'm playing NEAR {other}! It's DIFFERENT! | {other}'s not it anymore. {other}'s not ANYTHING.
@@ -660,7 +660,7 @@ nw.hear: WHOOOOA! ...What's that mean? | Was it SCARY? Did somebody hold their H
 nw.you: You're the one who did it! {news}! Can I have your AUTOGRAPH?! I can't read! | Is it TRUE?! {news}?! I told EVERYBODY! I told a TREE!
 nw.fix: That's not how it goes! I was THERE! I was sideways! You just didn't SEE me! | Nuh-uh! You forgot the part where I said "WOW"!
 ry.eat: It's so YUMMY, {other}! I'm having it for dinner AND for a hat! | Can I have the one that looks like a star?! Can I have the one NEXT to the star?!
-ry.wash: I'm washing the TEAPOT! It's like washing my COUSIN! | I made a bubble BEARD! Look! I'm CECIL!
+ry.wash: I'm washing the dishes! Watch me not get soggy! | I made a bubble BEARD! Look! I'm CECIL!
 pj.do: I'm doing the glitter for the {project}! There wasn't any glitter! There IS NOW! | {other} lets me hold the {project}! With BOTH hands! It's 'cause I'm RESPONSIBLE!
 pj.done: WE MADE A {project}! WE MADE A {project}! I'm going to say it till I fall DOWN! | It's all done! ...What do we do NOW? Can we take it apart and do it AGAIN?
 tr.eve: I know a secret! It's {other}'s birthday tomorrow! I told {other} it was a secret! | Tomorrow's {other}'s BIRTHDAY! How many sleeps is that?! It's ONE SLEEP!
@@ -775,7 +775,7 @@ ry.eat: {other}. YOU MADE THIS FOR ME. THE SPOON IS VERY SMALL. I WILL MANAGE. |
 ry.wash: I AM WASHING A SPOON. IT IS SO SMALL. I MUST NOT CRUSH THE SPOON. | THE STAIN WOULD NOT LEAVE. I ASKED IT AGAIN. IT LEFT.
 pj.do: I AM HOLDING ONE CORNER OF THE {project}. IT IS THE MOST CAREFUL I HAVE EVER BEEN. | {other} SAYS THE {project} NEEDS "A LIGHT TOUCH." I HAVE GONE TO FETCH SOMEONE.
 pj.done: THE {project} IS FINISHED. I MADE A THING. I MADE A THING! | {other} LET ME HELP WITH THE {project}. IT IS A LITTLE BENT. THAT IS MY PART.
-tr.eve: TOMORROW IS {other}'S BIRTHDAY. I AM WHISPERING. THIS IS A WHISPER. | {other} WAS BORN TOMORROW. I HAVE KNITTED SOMETHING. IT HAS TOO MANY SLEEVES.
+tr.eve: TOMORROW IS {other}'S BIRTHDAY. I AM WHISPERING. THIS IS A WHISPER. | {other} HAS A BIRTHDAY TOMORROW. I HAVE KNITTED SOMETHING. IT HAS TOO MANY SLEEVES.
 tr.mine: IT IS MY BIRTHDAY. I WAS THE FIRST LIGHT, SO IT IS EVERYONE'S, REALLY. HAVE SOME CAKE. | THEY SANG. TO ME. NOBODY MADE THEM.
 tr.wish: HAPPY BIRTHDAY, {other}. I AM CLAPPING. STAND BACK. | {other}. I HAVE SEEN ALL THE YEARS THERE ARE. THE ONES WITH YOU IN THEM ARE BETTER.
 tr.chair: THAT IS {other}'S CHAIR. I ONCE TOOK EVERY SEAT THERE WAS. I WILL GUARD THIS ONE. | {other} IS NOT HERE. I DO NOT CARE FOR IT.
@@ -858,8 +858,8 @@ nw.fix: >_< (it rubs half of the story out, and draws it again, smaller) | (it w
 ry.eat: ^q^ | (it's drawn a chef's hat on {other}, and a star on the hat) :9
 ry.wash: (it's drawn a face on every plate, and now it can't bring itself to wash them) ;_; | (the water's gone six colors) :D
 pj.do: (it's painting its half of the {project}. It's painting {other}'s half, too) :3 | @_@ (there's glue)
-pj.done: TADA! \o/ (it's put a frame round the {project}, and round {other}) | (the {project}'s done, and it's so happy that it's dripping) :'D
-tr.eve: (it's drawn a calendar. There's a ring round tomorrow. {other}'s in the ring, with a cake) :D | shh :x (it's painting something for {other}, behind its back)
+pj.done: \o/ (it's put a frame around the {project}, and around {other}) | (the {project}'s done, and it's so happy that it's dripping) :'D
+tr.eve: (it's drawn a calendar. There's a ring round tomorrow. {other}'s in the ring, with a cake) :D | :x (it's painting something for {other}, behind its back)
 tr.mine: (it's made itself a party hat. It's made EVERYBODY a party hat) ^o^ | (it blows out a candle that it drew) :3 <3
 tr.wish: (it's painted {other}'s name across the whole sky, and spelled it wrong, and fixed it with a heart) <3 | *<:o) (that's {other}, with a cake!)
 tr.chair: (it's drawn {other} on the empty chair, so that nobody's missing) :') | (a dotted line, in the shape of {other}) :3

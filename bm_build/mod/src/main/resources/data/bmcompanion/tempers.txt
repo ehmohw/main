@@ -17,7 +17,7 @@ back: Spare me. The world was never gentle with ME. | It'll remember that. Fear'
 bolt: Hm. Still have it. | You should've seen yourself. A thousand years, and that's still funny.
 @count
 no: BLEH! No touching ze cape! | I am a creature of ze NIGHT! You do not SCRATCH ze night!
-warn: I vill bite! I vill! I have been practising! | Vun more pat. VUN. I dare you.
+warn: I vill bite! I vill! I have been practicing! | Vun more pat. VUN. I dare you.
 hit: (nip) HA! Fear me! ...You taste of bread. | BITE! There! It is done! I feel terrible! I mean, GOOD!
 yes: Ah-ha! Vickedness! You ARE learning! | Ze screaming! It is like MUSIC!
 back: I am a VILLAIN! Zis is my whole thing! | Vhat did you think ze cape vas for?!
@@ -28,13 +28,13 @@ hit: HA! Plan C! It was "bonk"! | (he rolls into your shin, at speed) VICTORY!
 yes: Excellent, EXCELLENT! It's exactly as I would have schemed it! | MWAHAHA! Wait, did YOU plan that, or did I?
 back: You simply lack VISION! | History will call it a masterstroke! Eventually! Probably!
 @batty
-no: Skreee! No pats! I'm TERRIFYING! | Hands off! I'm a creature of nightmares! I practised!
+no: Skreee! No pats! I'm TERRIFYING! | Hands off! I'm a creature of nightmares! I practiced!
 warn: I'm gonna do the LAUGH! Don't make me do the laugh! | Last chance! I've got TWO fangs! One's loose!
 hit: (bonk) MWA-ha-SQUEAK! Got you! | Nyah! That was my EVIL wing!
 yes: Ooh, that was EVIL! Can I write that one down? | Mwahaha! Hee! Ha!
 back: We're the BAD GUYS! It's in the NAME of the thing! | You're not my mom!
 @emma
-scold: HEY! You do NOT hit them! Say sorry! NOW, or I'm telling Bender where you sleep! | Touch them again, and I'll get the axe. I'm not joking. I'm not even a little bit joking.
+scold: HEY! You do NOT hit them! Say sorry! NOW, or I'm telling Bender where you sleep! | Touch {them} again, and I'll go Ethereal right here. I'm not even a little bit joking.
 oh: {you}! What was that FOR?! It wasn't doing anything! | ...Don't do that. Please. I don't like it when you do that.
 last: Nobody asked YOU! ...We're going to go and say sorry to it. Both of us.
 @celi
@@ -68,7 +68,7 @@ last: I ruled for an age, and never once was that the answer.
 @fishy
 scold: I SAY! That was most uncalled for! Apologize this instant! | One more of those, and there'll be NO TEA. For ANYONE. For a WEEK.
 oh: Good heavens! Was that quite necessary? | Oh, I do wish you hadn't.
-last: You, {sir}, are no {~gentleman/gentleman/lady}, and I shall put that in WRITING.
+last: You have no manners whatsoever, and I shall put that in WRITING.
 @dennis
 scold: Oi! I've a wrench with your name on it! | Hit them again and I'll weld your boots together.
 oh: What'd ye do that for, ye daft lump? | That's not right, that. That's not right at all.
@@ -110,7 +110,7 @@ scold: (every single tooth) | (he swims one slow circle round them, and it's a s
 oh: (he nudges your hand down, away from it) | (a sad blub)
 last: (he opens his mouth, very wide, very near)
 @capshun
-scold: "The villain has made a mistake. The narrator is turning the page VERY slowly." | "And for that, the narrator thinks, he'll write {them} a terrible ending."
+scold: "The villain has made a mistake. The narrator is turning the page VERY slowly." | "And for that, the narrator thinks, he'll write that villain a terrible ending."
 oh: "It was not our hero's finest hour." | "The narrator had hoped he wouldn't have to read this bit out."
 last: "'And then the villain stopped talking,' said the narrator, hopefully."
 @kettle

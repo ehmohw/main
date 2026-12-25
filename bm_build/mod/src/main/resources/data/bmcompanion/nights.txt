@@ -22,7 +22,7 @@ gh.tell: There was a ship. No crew. The soup was still hot. ...And then somebody
 gh.hear: Please. I've had worse in my boots. ...What was that? | It's fine. It's a story. I'm only sitting with my back to the wall because I like the wall.
 gh.up: I'm not scared. I'm on watch. There's a difference. | It's the wind. I know it's the wind. I'm just checking on the wind.
 tk.ask: Hey. {other}. You going to {trick}, or what? | {other}. {trick}. Come on. Don't make me look dumb.
-tk.good: Huh. Better than half the crew. | Good. That was good. Come here, you dope.
+tk.good: Huh. Better than half the guards. | Good. That was good. Come here, you dope.
 tk.not: Fine. I didn't want you to anyway. | Yeah. I wouldn't, either.
 tk.treat: Here, {other}. You didn't get it from me. | Quit staring at me, {other}. ...Okay, okay. Here.
 tk.belly: If you tell anybody I do the voice, {other}, I'll deny it. Who's a good one? You're a good one. | Yeah, yeah, {other}. That's the spot, huh?
@@ -47,7 +47,7 @@ gh.hear: I KNOW that ghost! He owes me MONEY! | HA! Terrifying! Do the bit with 
 gh.up: I'm not scared! My beard is scared! It's holding ONTO me! | Something's under my bed! I hope it's my other shoe!
 tk.ask: ABRACA-{trick}, {other}! ...Give it a second! | {other}, my beast! {trick}! Or I'll turn myself into a TREE, and you'll have to WATCH!
 tk.good: IT WORKED! I did that! That was MAGIC! | HA! Give that creature a DIPLOMA!
-tk.not: He's thinking about it! He's a PHILOSOPHER! | Well, I can't do it either! My KNEES!
+tk.not: Thinking about it! A real PHILOSOPHER! | Well, I can't do it either! My KNEES!
 tk.treat: Here, {other}! It fell on the floor! That's how you know it's SEASONED! | For you, {other}! Don't chew it, it chews BACK!
 tk.belly: Kitchy kitchy KOO, {other}! Look at that LEG go! | I found a tickle, {other}! I'm going to put it in a JAR!
 @kw
@@ -104,12 +104,12 @@ pf.hit: Broadside, {other}! Ye're holed below the BLANKET! | Have at ye, {other}
 pf.win: I've lost an arm! No, there it is! It's in the pillowcase! | There's feathers froze to me beard! I'm a SEAGULL!
 gh.tell: There was a captain who went down wi' his ship, an' he never noticed! He's still givin' orders! ...An' that captain was ME! It's not that sad a story! | When the bell rings an' there's no wind, ye count the crew. An' if there's one too many, ye don't say so. Ye just set another place.
 gh.hear: That's my cousin ye're talkin' about! He's LOVELY! | Oh, I'm chilled to the bone! I'm ALWAYS chilled to the bone! It's still a good story!
-gh.up: I cannae sleep, an' I've been dead three hundred year! Ye'd think I'd have the knack! | I'll just sit up an' creak for a bit.
+gh.up: I can't sleep, an' I've been outrunning the grave for centuries! Ye'd think I'd have the knack! | I'll just sit up an' creak for a bit.
 tk.ask: All hands, {other}! {trick}! That's an ORDER! It's a wee one! | {other}, me hearty! {trick}, an' there's a fish in it for ye!
 tk.good: That's a proper sea dog! An' I don't care WHAT it is! | Three cheers for the ship's beastie! HIP HIP!
 tk.not: Mutiny! In me own PARLOR! | Aye, well. Me first crew was the same.
 tk.treat: Here, {other}! It's only a bit frozen! | Mind me fingers, {other}! They come OFF!
-tk.belly: Och, {other}, ye're warm as a galley! Let me thaw me hands! | That's it, {other}! Ship's belly's been SCRATCHED!
+tk.belly: Ha, {other}, ye're warm as a galley! Let me thaw me hands! | That's it, {other}! Ship's belly's been SCRATCHED!
 @omega
 pf.go: They pass straight through me. I shall fight on regardless. It is a point of honor. | I have not been struck by a pillow in a thousand years. I still will not be. Do try.
 pf.hit: I beg your pardon, {other}. I seem to have hit you with it. How marvelous. | Have at you, {other}. I waited an age to say that to a friend.
@@ -130,7 +130,7 @@ gh.tell: They say there was once a goldfish who swam round his bowl, and every t
 gh.hear: I'm perfectly all right! These bubbles are perfectly NORMAL! | Goodness! I went round the castle and it was STILL frightening!
 gh.up: I can't sleep! I never shut my eyes, that's the trouble! I haven't any LIDS! | Would somebody mind terribly just sitting where I can see them?
 tk.ask: Now, {other}, old thing! Would you {trick}? I'll take notes! | {other}! Do {trick}, there's a good chap! And don't lick the glass!
-tk.good: Oh, WELL done! Straight into the catalogue! With a STAR! | Marvelous! I'd applaud! I AM applauding! It's more of a flapping!
+tk.good: Oh, WELL done! Straight into the catalog! With a STAR! | Marvelous! I'd applaud! I AM applauding! It's more of a flapping!
 tk.not: Not in the mood! Quite understand! I've noted it down as "charming"! | Ah! A specimen of independent mind!
 tk.treat: For you, {other}! Not ME! The BISCUIT! Do look at the biscuit! | Here we are, {other}! Kindly stop looking at me like that!
 tk.belly: There's a jolly good fellow, {other}! What a splendid lot of FUR! | I do believe {other} trusts me! I've waited YEARS for a creature with teeth to trust me!
@@ -140,7 +140,7 @@ pf.hit: TIMBER, {other}! | That's ye floored, {other}! It's a good floor! I laid
 pf.win: Ach, I've no' had such a laugh since the roof came in! | Somebody's got tae sweep that! It's no' ME!
 gh.tell: Ye hear three knocks in the deep, ye go home. It's manners. Well, old Hamish, he knocked BACK. ...An' somethin' said, "Come in." | There's a lamp doon the old north shaft, still goin'. Nobody's filled it in forty year. I seen it wavin'.
 gh.hear: Och, that's just the knockers! Leave 'em a bit o' pie an' they'll no' bother ye! | I'm no' feart! I'm just holdin' this pick cause it's COMFY!
-gh.up: I cannae sleep. Somebody's tappin'. ...It's me foot. | I'll just check the props. An' the door. An' the props.
+gh.up: I can't sleep. Somebody's tappin'. ...It's me foot. | I'll just check the props. An' the door. An' the props.
 tk.ask: Right, {other}! {trick}! Ye can have ma crusts! | C'mon, {other}! {trick}! I've seen a pit pony do it!
 tk.good: That's GRAND! Ye're hired! | Look at that! Mair sense than ma whole crew!
 tk.not: On yer break, are ye? Fair enough! | Aye, that's the union for ye!
@@ -172,14 +172,14 @@ tk.treat: It's warm, {other}! It's REALLY warm! Blow on it! | Here you go, {othe
 tk.belly: You're not scared of me, {other}! You LIKE it warm! | It's like a heating pad, right, {other}?! I'm a whole heating PAD!
 @chef
 pf.go: TO ARMS! Like you are beating an EGG! | Mine is stuffed with BREAD! It is STALE! Prepare yourselves!
-pf.hit: TENDERIZED, {other}! | FOLD him in! FOLD! Take THAT, {other}!
+pf.hit: TENDERIZED, {other}! | FOLD {other} in! FOLD! Take THAT!
 pf.win: It is SNOWING! It is like FLOUR! I have never been so PROUD! | Nobody eats the FEATHERS! ...I tried one. It wants SALT.
 gh.tell: He lifted the lid... and the pot was EMPTY! And from INSIDE of him, a little voice said... "Needs more GARLIC!" | In the kitchen of my grandmother, the spoon stirs at midnight, by ITSELF! And we do NOT stop it! Because the soup is VERY GOOD!
 gh.hear: A ghost who does not EAT?! That is the horror! THAT! | AAAH! ...I dropped the biscotti! NOW it is a tragedy!
 gh.up: I cannot sleep! I am making a SOUP about it! | Something is in the PANTRY! I heard it CHEW!
 tk.ask: {other}! {trick}! And I give you the END of the SAUSAGE! | LOOK at me, {other}! {trick}! With PASSION!
 tk.good: BRAVO! BRAVISSIMO! Somebody bring this one a STEAK! | PERFECT! Crispy! GOLDEN! I mean the TRICK!
-tk.not: You REFUSE?! ...You have FIRE! I respect it! | He is on STRIKE! In MY kitchen!
+tk.not: You REFUSE?! ...You have FIRE! I respect it! | {other} is on STRIKE! In MY kitchen!
 tk.treat: For you, {other}! No salt! It HURT me, but no salt! | EAT, {other}! You are WASTING away! You are the size of a HORSE!
 tk.belly: This is a well-fed BELLY, {other}! I did this! ME! | I knead you like DOUGH, {other}! You will RISE!
 @vexis
@@ -299,7 +299,7 @@ gh.hear: "SC4R3 D3T3CT3D! DR0PP1NG FR4M3S! DR0PP1NG TH3 P0PC0RN!" | "1T'S JUST 4
 gh.up: "SL33P M0D3 F41L3D. R34S0N: CL0S3T." | "1T'S 3:33. 1T'S B33N 3:33 F0R 4N H0UR."
 tk.ask: "C0MM4ND: {trick}. T4RG3T: {other}. PL34S3?" | "{other}, PR3SS X T0 {trick}! 1'LL PR3SS 1T F0R Y0U!"
 tk.good: "SUCC3SS! D1NG! D1NG D1NG D1NG!" | "N3W P3T SK1LL UNL0CK3D! 1 D1DN'T 3V3N CH34T!"
-tk.not: "3RR0R 403: H3 D03SN'T F33L L1K3 1T." | "1NPUT 1GN0R3D. H0N3STLY? M00D."
+tk.not: "3RR0R 403: {other} D03SN'T F33L L1K3 1T." | "1NPUT 1GN0R3D. H0N3STLY? M00D."
 tk.treat: "1T3M US3D! {other} 1S V3RY H4PPY! TH3R3'S 4 H34RT! 1 C4N S33 1T!" | "TR4D3 0FF3R, {other}: 1 G1V3 Y0U TH1S. Y0U G3T TH1S. TH4T'S TH3 WH0L3 TR4D3."
 tk.belly: "M4SH1NG TH3 B3LLY BUTT0N, {other}! G3T 1T? G3T 1T?" | "{other}'S L3G 1S STUCK 1N 4 L00P! N0B0DY F1X 1T!"
 @keeper

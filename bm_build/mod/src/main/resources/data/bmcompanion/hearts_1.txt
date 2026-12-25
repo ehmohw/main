@@ -19,7 +19,7 @@ p.market: Hold my hand in here. Not because I'm scared! So you don't buy anythin
 p.ship: They had animals in cages, {you}. Can we let them all out before we go? | I keep reading their panels. I think that one says "door". Or "do not".
 p.grave: I always say hello to them. It'd be rude not to. | Somebody planted flowers here. That means somebody still visits.
 p.old: I've read four hundred and six pages about places like this, and not one of them mentioned the smell. | Can you imagine it with the lights on?
-p.dungeon: Did you know nine in ten expeditions fail on the first staircase? I made that up. I'm nervous. | If it gets bad, get behind me. I mean it. I've been practising.
+p.dungeon: Did you know nine in ten expeditions fail on the first staircase? I made that up. I'm nervous. | If it gets bad, get behind me. I mean it. I've been practicing.
 p.dread: This place feels like the week before the dome cracked. | Don't touch the red bits. I don't have a reason. Just don't.
 p.deep: Whatever's down here, we've already got more people who love us than it does. | Keep talking to me, okay? It's better when you're talking.
 p.nether: My hair is NEVER going to recover from this. | Page thirty: "bring water". Page thirty-one: "more than that".
@@ -59,7 +59,7 @@ cave: Echo! ...Echo's got my voice exactly right. Finally, some good company.
 p.market: Half of these people are thieves. The other half are better thieves. | I'd win a fight with any stall in here. Including the stall.
 p.ship: Ugh, the floor's warm. Why's the floor warm? Is it ALIVE? | Everything in here goes "beep". I'm going to make it stop.
 p.grave: Nobody's getting up on my watch. ...That was a joke. Mostly. | It's cold here. Nice cold. Quiet cold.
-p.old: Big fancy walls. They never keep anything out, you know. | Leo's going to want to inspect everything. Look at his face. He's started.
+p.old: Big fancy walls. They never keep anything out, you know. | Old stone, old traps. Stay sharp and watch where you step.
 p.dungeon: FINALLY. Last one to the end cooks dinner! | Traps, monsters, bad lighting. You take me to the nicest places.
 p.dread: Something in here's trying to make me nervous. It's cute that it thinks it can. | Don't go quiet on me. I hate it when you go quiet.
 p.deep: If I say something nice down here, it doesn't count. ...I'm glad it's you. | Stay on my left. That's my good side. For stabbing.
@@ -103,7 +103,7 @@ p.grave: Helmet off. ...Right. On. | Somebody stood guard here once.
 p.old: Good walls. | Gate's two paces too far right.
 p.dungeon: Slow is smooth. | I go first.
 p.dread: Shield up. Too still. | It wants us split up. No.
-p.deep: Behind me. Both of you. | I don't move until you do.
+p.deep: Behind me. Stay close. | I don't move until you do.
 p.nether: Drink water. | Bad footing. Test each step.
 p.ruin: No fresh tracks. | Roof's sound. That corner isn't.
 p.odd: ...Hm. | There's no drill for this.
@@ -163,7 +163,7 @@ hint: You ever eat something that glows? Changes a guy. | Kid. Vines. Cave vines
 picky: {other}, I ate MOSS for a century. Don't you turn your nose up in front of me.
 yuck: You're really gonna eat that in front of me, {other}? With your whole mouth?
 biome: swamp dark_forest island
-wish: camp:fire ~ Sit by a fire ~ You wanna do something normal? Let's just go sit by a fire. No quest. No monsters. Fire. ~ You find the fire, I'll bring the stories. Half of 'em are true. ~ There we go. Listen to that crackle. Best conversation I've had all week. No offence. ~ You know nobody asked me to stay anywhere for four hundred years? Just saying. Thanks, kid.
+wish: camp:fire ~ Sit by a fire ~ You wanna do something normal? Let's just go sit by a fire. No quest. No monsters. Fire. ~ You find the fire, I'll bring the stories. Half of 'em are true. ~ There we go. Listen to that crackle. Best conversation I've had all week. No offense. ~ You know nobody asked me to stay anywhere for four hundred years? Just saying. Thanks, kid.
 wish: place:db_witch ~ See an old friend ~ I've been putting something off. There's a place, the Hollow. Somebody I used to know lives in it. Or something does. ~ We don't have to talk to her. I just wanna look at the door. ~ Huh. She kept the curtains. ...She always had terrible curtains. ~ I kept thinking if I'd said something sooner. You know? So: I'm glad you're around. There. Sooner.
 k: amethyst_shard ~ A Bit Off the Staff ~ haste ~ The staff says two words about people, when they matter. It said yours before I even knew your name. I'm not telling you what they were. Ask me in a hundred years. - Very Handsome, Totally Normal ~ C'mere, kid. Chipped this off for you. It hurt the staff. Say thank you to the staff.
 home: brewing cauldron enchanting ~ shake ~ witch ~ That's not supposed to be green. | Nobody panic. It's MEANT to smoke. A bit.
@@ -205,7 +205,7 @@ yuck: Weed out of the sea. I've had a thousand years of the sea, {other}. Take i
 disc: That's mine. "What's Left After the Fall." ...I'm what's left. Yes. Very good. Play it again.
 biome: mountain savanna windswept peak
 wish: storm:sky ~ Stand in a storm ~ There's a thing I'd like to try. A storm. I've only ever been the storm. I want to stand under one, and have it be nobody's fault. ~ Wait for thunder, and go outside. Everybody else will go in. ~ Listen to that. It isn't angry. It's just weather. ...I didn't know it could be just weather. ~ He called down storms because nobody would listen to him. You stood there and listened to one with me. I've no idea what to do with that.
-wish: high:120 ~ Get far away from the sea ~ Take me somewhere high. As far from the water as it goes. ~ A mountain. A tower. I'm not particular. Up. ~ There. You can't even hear it from here. ~ I was made on a table and I was lost in the sea. That's the first place anybody ever took me because I asked.
+wish: high:120 ~ Get far away from the sea ~ Take me somewhere high. As far from the water as it goes. ~ A mountain. A tower. I'm not particular. Up. ~ There. You can't even hear it from here. ~ I lay sunken in the sea for a thousand years before I was woken. Strange, to walk back into the open air.
 k: lightning_rod ~ A Splinter of the Scythe ~ speed:storm ~ (there's no letter. There's a page with "Dear" on it, and your name, spelled correctly, and then a great deal of crossing out.) ~ Take it. It's a piece of what I was. I'm told people do this. Don't tell me what it means; I'd like to work it out myself.
 home: lightning_rod lamp lantern torch ~ tilt ~ electric_spark ~ You leave this lit all night. For whom? Nobody's coming. ...For whom? | (he watches the lamp for a long while, and doesn't dim it)
 
@@ -219,7 +219,7 @@ cave: I've lived in worse. I've been SWALLOWED by worse.
 p.market: At least these thieves put up a sign. | Everything has a price. Refreshing, how honest that is.
 p.ship: Every one of them hears one voice, and obeys. I've met courts like that. | No hunger aboard. No kindness either. I'd not have thought to miss both.
 p.grave: The poor side of the yard has no names on it. It never does. | I dug some, once. After the winter. Leave it.
-p.old: All this gold leaf, and I know what bread cost that year. | They'd have thrown me out at the gate. They did.
+p.old: All this gold leaf, while the lower city starved. | They locked the granaries and called it order.
 p.dungeon: Good. Something that deserves it. | Walk behind me. The scythe swings wide.
 p.dread: I took a bargain that smelled like this. It keeps its word. That's the worst of it. | You feel it asking? Say no. I didn't.
 p.deep: So this is the bottom. I always assumed I'd arrive alone. | If I turn on you down here - I won't. But don't stand quite so close.
