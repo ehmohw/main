@@ -458,6 +458,11 @@ public final class Anim {
 		boolean seated = host instanceof net.minecraft.world.entity.TamableAnimal ta && ta.isInSittingPose();
 		m.seatAmt += ((seated ? 1 : 0) - m.seatAmt) * Math.min(1, dt * 5);
 		float sitA = smooth(m.sitAmt), napA = smooth(m.napAmt);
+		// (the owner: "Bender's legs completely rotated backwards when he was told to sit, and his hind legs had the bottom of his paws facing the ceiling": the pack had him sat already, and this was bent on top of that. Only as much as he's still short of it)
+		if (who.kind.equals("quad") && sitA > 0) {
+			float sat = 0; for (String l : who.back) { Integer id = m.byRole.get(l); Display.RenderState rs = raw(id); if (rs == null || !(mc.level.getEntity(id) instanceof Display d)) continue; Quaternionf q = new Quaternionf(rs.transformation().get(d.calculateInterpolationProgress(pt)).leftRotation()); if (q.w < 0) q.mul(-1); sat = Math.max(sat, (float) (2 * Math.asin(Math.min(1, Math.abs(q.x))))); }
+			float left = 1 - clamp(sat / D / 70, 0, 1); sitA *= left; napA *= left;
+		}
 		// (3.5r: Wraithfire/Ethereal Emma hovers +1.0 block above feet via place_fly; ease her smoothly down to bed/ground level when sleeping/napping!)
 		float hoverDrop = ((s.flags & 64) != 0) ? (sleep ? sl : napA) : 0f;
 

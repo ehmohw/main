@@ -153,6 +153,7 @@ public final class Footwear {
 		if (!Barefoot.wearer(l.r.key)) return false;
 		Day d = of(l); TamableAnimal f = l.host; Sock on = Barefoot.sock(f);
 		today(lv, l, d, on);
+		if (Life.now < d.asked && Life.now >= d.next && !java.util.Objects.equals(d.want, on)) return begin(lv, l, st, near, d, on);      // (you've asked: that, before anything)
 		if (on != null && on.equals(d.want) && grime(l.r.owner, l.r.key) >= 2 && Life.now >= d.next && near.distanceTo(f) < 24) {       // (phew)
 			d.want = Life.chance(0.3) ? null : pick(lv, l, on); d.next = Life.now + 60; d.stale = true;
 			Life.face(f, st.r, "worried", 80); if (Chatter.quiet(near)) Words.say(near, f, Barefoot.word(l.r.key, "sh.dirty"), Chatter.Kind.REACT, "", "");
