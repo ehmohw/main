@@ -438,6 +438,7 @@ host by `Bodies.kin` (a shared tag stem, NPC with NPC), so a new display that is
   The hand's empty by the model `hung_up` (never a `relax_` one: `HomeWear` turns those back into Leo's trident). Apophiss's mace is the end of his tail. `-Dbmcompanion.hang=true`: everybody hangs theirs.
 - 3.8d: **anything worn on a bone** (glasses, hats, a snack in a mouth) sets `Prop.bone` and is summoned with `Props.WORN` (`teleport_duration:2`); `Props.worn` puts it there, turned with it, in `Glue.beforeSend`. Put there any later, or facing its own way, it jitters. The broom's place is `SitPose.broom` (both hands go to it, never it to the hands).
   `RoomLife.browse` - reading at a bookshelf (chiseled ones with books first). Flowers are given with a plain right-click; one gift a day, or 24000 ticks if the clock's stopped.
+- 3.8e: looks that are a TAG on the player (`bm.emkw_o`, `bm.pxo_*`), not a score, are copied to a resident's stand by `Rooms.looksOf`. A decoration theme you choose goes up within seven seconds, whoever's asleep or busy (`Holidays.theme`).
 - `HeistSize` (3.5w, `body/`) - every size toggle held at companion size in the vault; a new size toggle goes in its `SIZES`.
 - `ChaosBoss` - the Gem of Chaos's fight: every blow is shown before it lands. `#cxfight bm.bm` 1 keeps Stalkers away.
 - **Buttons are the mod's (the owner's rule).** A press goes as the mod's packet to `Ui.press`, which runs the compiled router at once: no

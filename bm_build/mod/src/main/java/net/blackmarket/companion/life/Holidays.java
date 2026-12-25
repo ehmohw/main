@@ -109,6 +109,8 @@ final class Holidays {
 	static void theme(Rooms.Live l, String t) {
 		l.h.theme = t; for (Rooms.Live x : sharing(l)) { x.h.down.clear(); x.h.noTree = x.h.noLights = ""; }
 		Rooms.dirty = true;
+		// (3.8e. The owner: "Birthday decor doesn't work when manually set": it waited for somebody with a moment, and with everybody in bed, busy or out calling, what was up came down and nothing took its place. You've asked for it: seven seconds, and it's up)
+		Duo.later(140, () -> { if (!l.h.theme.equals(t) || up(l).size() >= seasons(l).size()) return; for (Rooms.Live x : sharing(l)) if (x.host != null) { x.h.decked = id(l); x.scanAt = -1000; Rooms.dirty = true; return; } });
 		for (Rooms.Live x : sharing(l)) if (x.host != null && x.visiting == null && Life.STATES.get(x.host) instanceof Life.S st && Duo.able(st) && RoomLife.deck(x, st)) return;      // (whoever's free sees to it now; else when they've a moment)
 	}
 	/** (RoomLife.choose) is there anything to put up? */
