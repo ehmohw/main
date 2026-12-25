@@ -300,6 +300,7 @@ public final class Barefoot {
 	static Pair never(Life.S st, String who, boolean room) {
 		Pair a = new Pair(st, SitPose.of(st.r.key, false), who, room, room, false);
 		a.at = st.f.position(); a.yaw = st.f.getYRot(); a.now = At.OFF; a.wear = Integer.MAX_VALUE; a.off[0] = a.off[1] = true; a.color[0] = a.color[1] = RoomShoes.polish(who, st.r.key); grown(a);
+		if (room) a.on[0] = a.on[1] = Footwear.kept(who, st.r.key);                                    // (the socks she had on)
 		PAIRS.put(st.f, a);
 		return a;
 	}
@@ -480,12 +481,12 @@ public final class Barefoot {
 	}
 	static void stow(TamableAnimal f) { Pair a = PAIRS.get(f); if (a != null && a.fell != null) { swept(a); return; } Litter x = litter(f); if (x != null) { x.gone(); LITTER.remove(x); } }
 	private static void swept(Pair a) { for (int i = 0; i < 2; i++) { if (a.floor[i] != null) a.floor[i].discard(); a.floor[i] = null; if (a.box[i] != null) a.box[i].discard(); a.box[i] = null; } a.fell = null; }
-	static void sockNow(TamableAnimal f, Footwear.Sock s) { Pair a = PAIRS.get(f); if (a == null || a.never || a.now != At.OFF || a.sits()) return; leaveThem(a); a.on[0] = a.on[1] = s; Footwear.wears(a.who, a.st.r.key, s); dress(a); }
+	static void sockNow(TamableAnimal f, Footwear.Sock s) { Pair a = PAIRS.get(f); if (a == null || a.now != At.OFF || a.sits()) return; leaveThem(a); a.on[0] = a.on[1] = s; Footwear.wears(a.who, a.st.r.key, s); dress(a); }
 
 	/** down it sits, and changes them: off (null), on, or the one for the other */
 	static boolean socks(TamableAnimal f, Footwear.Sock s, float yaw, boolean down) {
 		Pair a = PAIRS.get(f); Footwear.Sock on = sock(f);
-		if (a == null || a.never || a.now != At.OFF || a.sits() || s == null && on == null) return false;
+		if (a == null || a.now != At.OFF || a.sits() || s == null && on == null) return false;
 		a.fresh = on == null && a.fell != null && a.fell.equals(s) ? a.grime : 0; if (on != null) a.grime = Footwear.grime(a.who, a.st.r.key);      // (the same ones, back on: as they were)
 		if (on != null || !java.util.Objects.equals(a.fell, s)) leaveThem(a);                                  // (never more than the one pair)
 		a.socks = on == null ? "sockon" : s == null ? "sockoff" : "sockswap"; a.next = s; a.sockAt = Life.now - (down ? ShoePose.SAT : 0); a.sits = f.position(); a.faces = yaw;
@@ -628,6 +629,7 @@ public final class Barefoot {
 		String m = Seat.plain(d);
 		int n = role.equals(role(a, 0)) ? 0 : 1;
 		if (!a.off[n]) { Footwear.leg(d, a.who, a.st.r.key, foot); return; }
+		if (a.never && a.indoors && a.now == At.OFF && a.socks.isEmpty() && !Footwear.kind(a.who, a.st.r.key, m).isEmpty()) { Footwear.leg(d, a.who, a.st.r.key, foot); return; }      // (the Keeper's sandals, and the like)
 		if (a.on[foot] != null && Seat.has(a.on[foot].model() + "_" + m)) { Footwear.dress(d, m, a.on[foot], a.socks.isEmpty() ? Footwear.grime(a.who, a.st.r.key) : a.on[foot] == a.next && !a.socks.equals("sockoff") ? a.fresh : a.grime); return; }
 		int c = a.color[foot];
 		// (its floats, ours after whatever the pack has there: how long its nails are, and when its toes began to go, and for how long)

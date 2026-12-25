@@ -38,6 +38,8 @@ public final class Footwear {
 	// ================================================================ which pair
 	static final String[] KINDS = { "sandal", "flip", "slipper" };
 	/** "": its own shoes */
+	/** (the Keeper) has she her feet down at home? With a rack in there, most days; or as you've said on her frame's page */
+	static boolean casual(Rooms.Live l, boolean rack) { String m = Rooms.wear(l.r.owner, l.r.key); return m.equals("on") || m.isEmpty() && rack && Math.floorMod(Ties.today() * 7 + l.r.owner.hashCode(), 10L) < 7; }
 	static String kind(String who, String key) {
 		if (RoomShoes.disabled() || who == null || !RoomShoes.data.open.contains(who + "|" + key) || !RoomShoes.data.up.contains(who + "|" + key)) return "";
 		return RoomShoes.data.worn.getOrDefault(who + "|" + key, "");
@@ -52,7 +54,8 @@ public final class Footwear {
 	static void visiting(Rooms.Live l) { Day d = of(l); if (d.picked || !RoomShoes.data.open.contains(l.r.owner + "|" + l.r.key)) return; d.picked = true; choose(l.r.owner + "|" + l.r.key, true); Barefoot.reshoe(l.host); }
 	private static void choose(String id) { choose(id, false); }
 	static void choose(String id, boolean call) {
-		List<String> k = new ArrayList<>(List.of("", "sandal", "sandal", "flip", "flip", "slipper", "slipper")); String was = RoomShoes.data.worn.getOrDefault(id, ""); k.removeIf(x -> x.equals(was) && !call || call && x.equals("slipper") || Rack.away(id, x));
+		List<String> k = new ArrayList<>(List.of("", "sandal", "sandal", "flip", "flip", "slipper", "slipper")); String was = RoomShoes.data.worn.getOrDefault(id, ""); if (id.endsWith("|keeper")) { k.add(""); k.add(""); k.add(""); }      // (she's none of her own: her feet as they are, or socks)
+		k.removeIf(x -> x.equals(was) && !call || call && x.equals("slipper") || Rack.away(id, x));
 		RoomShoes.data.worn.put(id, k.isEmpty() ? "" : k.get(Rooms.rnd(k.size()))); RoomShoes.dirty = true;
 	}
 
@@ -144,19 +147,19 @@ public final class Footwear {
 	/** (RoomShoes.cold) that floor! */
 	static void chilled(Rooms.Live l) { Day d = of(l); d.want = WARM.get(Rooms.rnd(WARM.size())); d.next = Life.now + 200; }
 	/** (/bmcompanion town socks) */
-	static boolean change(ServerLevel lv, Rooms.Live l) { if (l.host == null || !Barefoot.wearer(l.r.key) || !Barefoot.off(l.host)) return false; Day d = of(l); Sock on = Barefoot.sock(l.host); d.day = Ties.today(); d.want = on != null && Life.chance(0.4) ? null : pick(lv, l, on); d.next = 0; l.nextAct = 0; return true; }
+	static boolean change(ServerLevel lv, Rooms.Live l) { if (l.host == null || !Barefoot.goes(l.r.key) || !Barefoot.off(l.host)) return false; Day d = of(l); Sock on = Barefoot.sock(l.host); d.day = Ties.today(); d.want = on != null && Life.chance(0.4) ? null : pick(lv, l, on); d.next = 0; l.nextAct = 0; return true; }
 	/** (Tidy) the broom's been round: those are its own to pick up, next */
 	static void soon(Rooms.Live l) { of(l).tidy = Life.now + 40; }
 	static boolean tidies(Rooms.Live l) { if (l.host == null || Barefoot.dropped(l.host) == null) return false; of(l).tidy = 0; return true; }
 
 	/** (RoomShoes.live) you gave it a pair, or asked for them off, and it hasn't yet */
 	static boolean asked(ServerLevel lv, Rooms.Live l, Life.S st, ServerPlayer near) {
-		if (st.lying != 0 || !Barefoot.wearer(l.r.key) || !(DAYS.get(l) instanceof Day d) || Life.now >= d.asked || Life.now < d.next) return false;
+		if (st.lying != 0 || !Barefoot.goes(l.r.key) || !(DAYS.get(l) instanceof Day d) || Life.now >= d.asked || Life.now < d.next) return false;
 		Sock on = Barefoot.sock(l.host); return !java.util.Objects.equals(d.want, on) && begin(lv, l, st, near, d, on);
 	}
 	/** (RoomShoes.live, with its shoes off) true: it's off to see to its socks */
 	static boolean live(ServerLevel lv, Rooms.Live l, Life.S st, ServerPlayer near) {
-		if (!Barefoot.wearer(l.r.key)) return false;
+		if (!Barefoot.goes(l.r.key)) return false;
 		Day d = of(l); TamableAnimal f = l.host; Sock on = Barefoot.sock(f);
 		today(lv, l, d, on);
 		if (Life.now < d.asked && Life.now >= d.next && !java.util.Objects.equals(d.want, on)) return begin(lv, l, st, near, d, on);      // (you've asked: that, before anything)
@@ -191,7 +194,7 @@ public final class Footwear {
 			float heat = heat(lv, f.blockPosition()); double socks = heat < 0.3 ? 0.85 : heat > 1.2 ? 0.2 : 0.55;      // (the season's only in the colors of them: the owner)
 			int g = grime(l.r.owner, l.r.key);                                                          // (a pair that's still clean, it'll mostly keep on; one that isn't, never)
 			d.want = on != null && g < 2 && Life.chance(first ? 0.75 : g == 0 ? 0.6 : 0.35) ? on : !Life.chance(socks) ? null : pick(lv, l, on);
-			String id = l.r.owner + "|" + l.r.key;
+			String id = l.r.owner + "|" + l.r.key; if (l.r.key.equals("keeper") && !RoomShoes.data.open.contains(id)) d.want = null;      // (hers come with the leather)
 			if (!first && RoomShoes.data.open.contains(id)) { choose(id); Barefoot.reshoe(f); }                       // (and another pair, on the rack for when it goes out)
 		}
 	}
@@ -223,6 +226,7 @@ public final class Footwear {
 	/** (Rack.handed) that pair, now. Shoes off: it sits down with them where it is. Some others on: off with those first, and then these. Out with you: it changes on the spot */
 	static void puton(Life.S st, String who, String kind) {
 		TamableAnimal f = st.f; String id = who + "|" + st.r.key;
+		if (st.r.key.equals("keeper")) { quick(st, id, kind); return; }
 		for (Rooms.Live l : Rooms.LIVE.values()) if (l.host == f && l.visiting == null && RoomLife.party(l) == null && st.lying == 0 && f.level() instanceof ServerLevel) {
 			Day d = of(l); d.picked = true;
 			if (d.put == null && !Barefoot.off(f) && !Barefoot.posed(f) && kind.equals(kind(who, st.r.key))) return;
@@ -234,7 +238,7 @@ public final class Footwear {
 	}
 	private static void quick(Life.S st, String id, String kind) {
 		TamableAnimal f = st.f;
-		RoomShoes.data.worn.put(id, kind); RoomShoes.dirty = true; if (Barefoot.off(f)) Barefoot.leave(f, true);
+		RoomShoes.data.worn.put(id, kind); RoomShoes.dirty = true; if (Barefoot.off(f) && !st.r.key.equals("keeper")) Barefoot.leave(f, true);
 		if (!Life.busy(st) && st.lying == 0) Life.gesture(f, "spin", 24, -1);
 		Life.at(f, "playsound minecraft:item.armor.equip_leather neutral @a[distance=..14] ~ ~ ~ 0.8 1.2"); Life.particles(f, "minecraft:cloud", 4);
 	}
@@ -322,6 +326,12 @@ public final class Footwear {
 		TamableAnimal f = l.host; String name = l.info().name(); Day d = of(l);
 		if (!Barefoot.can(st) && !Barefoot.off(f)) return name + " can't just now.";
 		if (Barefoot.posed(f) || d.put != null) return name + " is seeing to that already.";
+		if (l.r.key.equals("keeper") && what < 3) {                                                     // (none of her own: a pair off the rack, or none)
+			String id = l.r.owner + "|" + l.r.key, k = kind(l.r.owner, l.r.key); if (what == 1 && k.isEmpty()) return name + " hasn't any on.";
+			if (what == 2 && !k.isEmpty()) return "They're on.";
+			if (what == 1) k = ""; else { List<String> can = new ArrayList<>(List.of(KINDS)); can.removeIf(x -> Rack.away(id, x)); if (!RoomShoes.data.open.contains(id) || can.isEmpty()) return name + " hasn't a pair to put on. Leather on her rack would see to that."; k = can.get(Rooms.rnd(can.size())); }
+			quick(st, id, k); return null;
+		}
 		if (what == 2) { if (!Barefoot.off(f)) return "They're on."; Rooms.stop(l); Barefoot.till(f, Life.now); l.nextAct = 0; return null; }
 		if (what == 1 && Barefoot.off(f)) return "They're off.";
 		if (what == 3 && Barefoot.off(f) && Barefoot.sock(f) == null) return name + " is barefoot.";
@@ -341,6 +351,7 @@ public final class Footwear {
 			if (RoomLife.party(l) != null || Barefoot.posed(f) || d.put != null) return name + " is busy just now.";
 			if (Barefoot.off(f) && s.equals(Barefoot.sock(f))) return name + " has those on already.";
 			if (!l.task.isEmpty()) Rooms.stop(l);
+			if (l.r.key.equals("keeper")) { if (!Barefoot.off(f)) return name + " has her feet up out of sight. That's for when she's in her casual wear (on this room's page)."; RoomShoes.data.worn.put(l.r.owner + "|" + l.r.key, ""); RoomShoes.dirty = true; }
 			d.want = s; d.next = 0; d.picked = true; d.asked = Life.now + 6000; d.day = Ties.today();
 			if (!Barefoot.off(f)) { if (RoomShoes.offNow(l, st)) return null; d.asked = -1; return "There's nowhere for " + name + " to sit down to it."; }
 			if (!st.act.isEmpty() && !st.act.equals("room")) Life.end(st);
@@ -425,7 +436,7 @@ public final class Footwear {
 		if (shoe) return Rack.handed(p, best, held, c.copyTag());
 		if (!best.r.key.equals(key)) { p.sendOverlayMessage(Component.literal("Those aren't " + best.r.name + "'s.").withColor(0xC8B090)); return true; }
 		int grime = c.copyTag().getIntOr("grime", 0); ItemStack held0 = held.copy(); TamableAnimal f = best.f; Life.S st = best;
-		boolean on = Barefoot.wearer(key) && (grime == 0 || p.isShiftKeyDown());                       // (clean: on they go. Worn: to be washed, unless you're sneaking)
+		boolean on = Barefoot.goes(key) && (grime == 0 || p.isShiftKeyDown());                       // (clean: on they go. Worn: to be washed, unless you're sneaking)
 		String no = on ? wear(st, sock(held0)) : null;
 		if (no != null) { p.sendOverlayMessage(Component.literal(no).withColor(0xC8B090)); return true; }      // (and they're still in your hand)
 		held.shrink(1);
@@ -508,7 +519,7 @@ public final class Footwear {
 			BlockPos b = hit.getBlockPos();
 			if (!RoomShoes.low(lv, b)) return InteractionResult.PASS;
 			List<Rooms.Live> all = new ArrayList<>();
-			for (Rooms.Live l : Rooms.LIVE.values()) if (l.scan != null && Barefoot.wearer(l.r.key) && l.r.dim.equals(lv.dimension().identifier().toString()) && l.r.owner.equals(p.getUUID().toString()) && l.scan.cells.contains(b)) all.add(l);
+			for (Rooms.Live l : Rooms.LIVE.values()) if (l.scan != null && Barefoot.goes(l.r.key) && l.r.dim.equals(lv.dimension().identifier().toString()) && l.r.owner.equals(p.getUUID().toString()) && l.scan.cells.contains(b)) all.add(l);
 			if (all.isEmpty()) return InteractionResult.PASS;
 			all.sort(java.util.Comparator.comparing(l -> l.host == null || !Barefoot.on(l.host, b)));                     // (whose shoes are on it, first)
 			Rooms.Live l = all.stream().filter(x -> !RoomShoes.data.open.contains(x.r.owner + "|" + x.r.key)).findFirst().orElse(null);
@@ -528,7 +539,7 @@ public final class Footwear {
 		for (net.minecraft.world.entity.Entity e : List.copyOf(net.blackmarket.companion.body.Present.watched(BOX))) if (!Barefoot.lies(e)) e.discard();      // (left by a crash)
 		Set<String> gone = new HashSet<>(RoomShoes.data.up); gone.removeIf(id -> Rooms.lives(id.substring(0, id.indexOf('|')), id.substring(id.indexOf('|') + 1)));
 		for (Rooms.Live l : Rooms.LIVE.values()) {
-			if (l.scan == null || !Barefoot.wearer(l.r.key) || Life.server == null) continue;
+			if (l.scan == null || !Barefoot.goes(l.r.key) || Life.server == null) continue;
 			ServerLevel lv = null; for (ServerLevel x : Life.server.getAllLevels()) if (x.dimension().identifier().toString().equals(l.r.dim)) lv = x;
 			if (lv == null || !lv.isLoaded(new BlockPos(l.r.x, l.r.y, l.r.z))) continue;
 			boolean up = false, all = true;
@@ -553,7 +564,8 @@ public final class Footwear {
 		return Seat.has(m) ? m : model;
 	}
 	private static String unmap(String m) { if (m.startsWith("casual_")) return m.substring(7); for (String[] x : PRE) if (m.startsWith(x[1])) return x[0] + m.substring(x[1].length()); return m; }
-	static boolean casual(String who, TamableAnimal f) { return !RoomShoes.disabled() && who != null && RoomShoes.data.up.contains(who + "|ava") && (home(f) || !RoomShoes.data.inside.contains(who)); }
+	static boolean casual(String who, TamableAnimal f) { if (who != null && !Rooms.wear(who, "ava").isEmpty()) { boolean on = Rooms.wear(who, "ava").equals("on"); return !RoomShoes.disabled() && on && (home(f) || !RoomShoes.data.inside.contains(who)); }
+		return !RoomShoes.disabled() && who != null && RoomShoes.data.up.contains(who + "|ava") && (home(f) || !RoomShoes.data.inside.contains(who)); }
 	/** (her frame's page) */
 	static boolean out(String who) { return !RoomShoes.data.inside.contains(who); }
 	static void out(String who, boolean on) { if (on) RoomShoes.data.inside.remove(who); else RoomShoes.data.inside.add(who); RoomShoes.dirty = true; }

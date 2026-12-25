@@ -596,12 +596,20 @@ public final class RoomLife {
 		return !best.isEmpty() && Life.chance(0.7) ? best.get(rnd(best.size())) : all.get(rnd(all.size()));
 	}
 
+	/** (3.8h. The owner: "Ensure follower's won't play a new disc with one currently active. Neither will ones in range play a disc if another follower put one on") is there a record going anywhere you'd hear it from here? Anybody's: yours, too */
+	private static boolean music(ServerLevel lv, BlockPos b) {
+		for (int x = (b.getX() >> 4) - 4; x <= (b.getX() >> 4) + 4; x++) for (int z = (b.getZ() >> 4) - 4; z <= (b.getZ() >> 4) + 4; z++)
+			if (lv.getChunkSource().getChunkNow(x, z) instanceof net.minecraft.world.level.chunk.LevelChunk c) for (var e : c.getBlockEntities().values()) if (e instanceof JukeboxBlockEntity j && j.getSongPlayer().isPlaying() && j.getBlockPos().distSqr(b) < 64 * 64) return true;
+		return false;
+	}
 	private static boolean disc(ServerLevel lv, Live l, Life.S st) {
+		if (music(lv, l.host.blockPosition())) return false;
 		for (BlockPos b : l.scan.jukes) if (lv.getBlockEntity(b) instanceof JukeboxBlockEntity j && j.getTheItem().isEmpty() && pick(lv, l) != null) return go(l, st, "disc", b, nearest(l, b, 1.2), 200);
 		return false;
 	}
 
 	private static boolean play(ServerLevel lv, Live l, Life.S st, ServerPlayer near, boolean close) {
+		if (l.at == null || music(lv, l.at)) return false;                                         // (somebody else's got there first)
 		Disc d = pick(lv, l);
 		if (d == null || !(lv.getBlockEntity(l.at) instanceof JukeboxBlockEntity j) || !j.getTheItem().isEmpty() || !(lv.getBlockEntity(d.box) instanceof Container c)) return false;
 		ItemStack it = c.getItem(d.slot).copyWithCount(1);
