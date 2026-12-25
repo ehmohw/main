@@ -173,7 +173,7 @@ public final class Eyewear {
 			if (level.isClientSide() || !(player instanceof ServerPlayer p) || !(level instanceof ServerLevel lv) || p.isSpectator() || hand != InteractionHand.MAIN_HAND || p.isSecondaryUseActive() || !lv.getBlockState(hit.getBlockPos()).is(Blocks.LOOM)) return InteractionResult.PASS;
 			Rooms.Live mine = null;
 			for (Rooms.Live l : Rooms.LIVE.values()) if (l.scan != null && l.r.owner.equals(p.getUUID().toString()) && l.r.dim.equals(lv.dimension().identifier().toString()) && (l.scan.cells.contains(hit.getBlockPos()) || l.scan.cells.contains(hit.getBlockPos().relative(hit.getDirection())))) {
-				if (Barefoot.wearer(l.r.key) && !RoomShoes.disabled()) return InteractionResult.PASS;   // [feet]
+				if (Barefoot.goes(l.r.key) && !RoomShoes.disabled()) return InteractionResult.PASS;   // [feet]
 				if (mine == null && fits(l.host)) mine = l;
 			}
 			if (mine == null) return InteractionResult.PASS;

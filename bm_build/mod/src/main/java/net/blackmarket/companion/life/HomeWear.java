@@ -58,6 +58,7 @@ public final class HomeWear {
 	static boolean live(ServerLevel lv, Rooms.Live l, Life.S st, ServerPlayer near) {
 		if (!has(l.r.key) || l.visiting != null || Rooms.dread(lv.getServer(), lv)) return false;
 		At a = ALL.computeIfAbsent(l, k -> new At());
+		String mode = Rooms.wear(l.r.owner, l.r.key); if (!mode.isEmpty()) { a.day = Ties.today(); a.want = mode.equals("on"); }
 		if (a.day != Ties.today()) { a.day = Ties.today(); a.want = Life.chance(0.88); if (a.next < Life.now) a.next = Life.now + 60 + Rooms.rnd(400); }
 		if (a.on == a.want || Life.now < a.next || st.lying != 0 || !formless(l.host)) return false;
 		if (near.distanceTo(l.host) > 26) { change(lv, l, a); return false; }
@@ -133,6 +134,8 @@ public final class HomeWear {
 			}
 		}
 	}
+	/** (Rooms: the button on its page) as soon as it's a moment */
+	static void asked(Rooms.Live l) { At a = ALL.get(l); if (a != null) { a.next = 0; if (Rooms.wear(l.r.owner, l.r.key).isEmpty()) a.day = -1; } l.nextAct = 0; }
 	/** (/bmcompanion town relax) */
 	static boolean now(ServerLevel lv, Rooms.Live l) { if (!has(l.r.key)) return false; At a = ALL.computeIfAbsent(l, k -> new At()); a.day = Ties.today(); a.want = !a.on; a.next = 0; l.nextAct = 0; return true; }
 }

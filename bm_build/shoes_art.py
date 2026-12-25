@@ -22,6 +22,7 @@ FLAP, HANG, UP = 10, list(range(0, 25, 2)), 0.38
 PLAINS = len(MODELS); MODELS = MODELS + ['sfoot_', 'snails0_', 'snails1_', 'sandal_', 'strap_'] + [f'sole{k}_' for k in range(len(HANG))] + ['sandaloff_', 'flipoff_', 'bleg_', 'sock_', 'stripe_', 'fuzzy_', 'slipper_', 'slipperoff_', 'long_', 'shoeonly_'] + [f'{f}grime{k}_' for f in ('', 'f') for k in (1, 2, 3)] + ['tread1_', 'tread2_', 'tread3_']
 # (each one's own: sandal's sole, its straps; flip-flop's sole, its strap)
 PAIRS = {'em': ('#8a5a34', '#ff8ac0', '#58b7f5', '#ffd23c'), 'ce': ('#6e4a30', '#b8d8ec', '#2f6fb0', '#f2f6fa'), 'av': ('#b08a5e', '#e8c33a', '#f2ead8', '#2ac0c0'), 'pq': ('#7a4a2c', '#ff7a5a', '#ff9ad0', '#ffffff')}
+PAIRS['kb'] = ('#d9b56a', '#fff4dc', '#e6a8d8', '#c9a0ff')
 PAIRS['emkw'] = PAIRS['em']
 LEGS = ('em', 'emkw', 'ce', 'av', 'pq', 'ew', 'ew1', 'ew2', 'ew3', 'ee')      # (ew, ee: Emma in her Wraithfire and Ethereal forms, whose greaves come off below the knee)
 for _k in ('ew', 'ew1', 'ew2', 'ew3', 'ee'): PAIRS[_k] = PAIRS['em']
@@ -218,7 +219,7 @@ def _worn(A, name, d, leg, gold):
         json.dump(dict(d, model={'type': 'minecraft:composite', 'models': bare + els}), open(A + f'items/{n}{name}.json', 'w'), separators=(',', ':'))
     two = [{'type': 'minecraft:custom_model_data', 'index': i, 'default': c} for i, c in enumerate((0xF4F4F0, 0xFFB8D8))]
     for n in ('sock_', 'stripe_', 'fuzzy_', 'long_'): json.dump(dict(d, model={'type': 'minecraft:composite', 'models': [at('bleg_'), at(n, two), _dirty([at(f"{'f' if n == 'fuzzy_' else ''}grime{g}_") for g in (1, 2, 3)])]}), open(A + f'items/{n}{name}.json', 'w'), separators=(',', ':'))
-    own = [{'type': 'minecraft:constant', 'value': c} for c in {'em': (0xFFB0D8, 0xFFFFFF), 'ce': (0xA8CCE8, 0xFFFFFF), 'av': (0x3A6EA0, 0xF6EBD6), 'pq': (0xFF9A8A, 0xFFF4E8)}.get(name[:2], (0xFFB0D8, 0xFFFFFF))]
+    own = [{'type': 'minecraft:constant', 'value': c} for c in {'em': (0xFFB0D8, 0xFFFFFF), 'ce': (0xA8CCE8, 0xFFFFFF), 'av': (0x3A6EA0, 0xF6EBD6), 'pq': (0xFF9A8A, 0xFFF4E8), 'kb': (0xEBC878, 0xFFF8EC)}.get(name[:2], (0xFFB0D8, 0xFFFFFF))]
     json.dump(dict(d, model={'type': 'minecraft:composite', 'models': bare + [at('slipper_', own)]}), open(A + f'items/slipper_{name}.json', 'w'), separators=(',', ':')); json.dump(dict(d, model=at('slipperoff_', own)), open(A + f'items/slipperoff_{name}.json', 'w'), separators=(',', ':'))
     for n in ('sandaloff_', 'flipoff_', 'shoeonly_'): json.dump(dict(d, model=at(n) if n == 'shoeonly_' else {'type': 'minecraft:composite', 'models': [at(n), _dirty([at(f'tread{g}_') for g in (1, 2, 3)])]}), open(A + f'items/{n}{name}.json', 'w'), separators=(',', ':'))
 
@@ -287,6 +288,21 @@ def _keeper(A):
         grown = [[save(f'nails{g}_{k}_{name}', toes(cx, h, pv, u, g, y, L)) for k, u in enumerate(POSES)] for g in range(len(LONG))]
         save('gold_' + name, _bands(cx, h + 0.1, sd == 'r', pv, y), {'g': GOLD})
         _items(A, name, {}, f_, bare, lambda tint: [[dict(x, tints=tint) for x in g] for g in grown], 'gold_' + name)
+        # (3.8h. The owner: "she is missing the socks (unlockable with leather) and shoe varieties": everybody else's, made on her own feet. Those by themselves, for the rack, stand at the model's middle, as the rest do)
+        ankle = [el((cx - h + 0.05, 0.9, -h + 0.05), (cx + h - 0.05, 5.85, h - 0.05), 'sk', pv, shift=(0.2, 0.5))]
+        more = _open('kb', cx, h, pv, pv[1], ankle, sd == 'r') + [[]] + _grime(cx, h, pv) + _tread(cx, h, pv, pv[1])
+        wear = {'sk': 'bm:block/kb_hand', 'nail': NAIL, **{f'fw{q}': f'bm:block/shoe_kb_{q}' for q in range(4)}, 'in': INSIDE, 'knit': 'bm:block/shoe_knit_0', 'fuzz': 'bm:block/shoe_fuzz_0', **{f'gr{q}': f'bm:block/shoe_grime_{q}' for q in (1, 2, 3)}, **{f'tr{q}': f'bm:block/shoe_tread_{q}' for q in (1, 2, 3)}}
+        names = MODELS[PLAINS:]; assert len(names) == len(more), (len(names), len(more))
+        for pre, els in zip(names, more):
+            if not els: continue
+            els = copy.deepcopy(els); by_itself = pre in ('sandaloff_', 'flipoff_', 'slipperoff_') or pre.startswith('tread')
+            for e in els:
+                if any(f['texture'] == '#sk' for f in e['faces'].values()): e['light_emission'] = L
+                if not by_itself:
+                    for v in [e['from'], e['to']] + ([e['rotation']['origin']] if 'rotation' in e else []): v[1] = round(v[1] + y, 4); v[2] = round(v[2] - K['ahead'], 4)
+            json.dump(_out(j, wear, els, {}), open(A + f'models/item/{pre}{name}.json', 'w'), separators=(',', ':'))
+        def leg(i, tint=None): q = {'type': 'minecraft:model', 'model': f'bm:item/{MODELS[i]}{name}'}; return dict(q, tints=tint) if tint else q
+        _worn(A, name, {}, leg, 'gold_' + name); os.remove(A + f'items/shoeonly_{name}.json')
 
 
 def apply(root):

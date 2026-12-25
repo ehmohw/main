@@ -46,7 +46,7 @@ public final class Laundry {
 	private static List<Load> in(ServerLevel lv, BlockPos b) { return RoomShoes.data.basket.computeIfAbsent(id(lv, b), k -> new ArrayList<>()); }
 	/** the one in l's room (null: there isn't one) */
 	static BlockPos basket(ServerLevel lv, Rooms.Live l) {
-		if (l.scan == null || !Barefoot.wearer(l.r.key) || RoomShoes.disabled()) return null;
+		if (l.scan == null || !Barefoot.goes(l.r.key) || RoomShoes.disabled()) return null;
 		BlockPos had = BASKET.get(l);
 		if (LOOKED.get(l) == l.scan) return had != null && lv.getBlockState(had).is(Blocks.COMPOSTER) ? had : null;
 		LOOKED.put(l, l.scan); BlockPos best = null;
@@ -120,14 +120,14 @@ public final class Laundry {
 			if (level.isClientSide() || !(player instanceof ServerPlayer p) || !(level instanceof ServerLevel lv) || p.isSpectator() || hand != InteractionHand.MAIN_HAND || RoomShoes.disabled()) return InteractionResult.PASS;
 			BlockPos b = hit.getBlockPos(); var s = lv.getBlockState(b);
 			if (s.is(Blocks.LOOM) && !p.isSecondaryUseActive()) {
-				List<Rooms.Live> o = yours(p, lv, b); o.removeIf(l -> !Barefoot.wearer(l.r.key));
+				List<Rooms.Live> o = yours(p, lv, b); o.removeIf(l -> !Barefoot.goes(l.r.key));
 				if (o.isEmpty()) return InteractionResult.PASS;
 				Life.at(p, "playsound minecraft:block.barrel.open neutral @a[distance=..10] ~ ~ ~ 0.6 1.3"); if (o.size() == 1) page(p, o.get(0)); else who(p, o); return InteractionResult.SUCCESS;
 			}
 			if (!s.is(Blocks.COMPOSTER)) return InteractionResult.PASS;
 			ItemStack held = p.getItemInHand(hand); var c = held.get(DataComponents.CUSTOM_DATA); List<Load> in = RoomShoes.data.basket.get(id(lv, b));
 			if (c != null && c.copyTag().contains("bmsock")) {
-				if (yours(p, lv, b).stream().noneMatch(l -> Barefoot.wearer(l.r.key))) return InteractionResult.PASS;
+				if (yours(p, lv, b).stream().noneMatch(l -> Barefoot.goes(l.r.key))) return InteractionResult.PASS;
 				if (in(lv, b).size() >= MOST) { p.sendOverlayMessage(Component.literal("It's full to the top!").withColor(0xC8B090)); return InteractionResult.SUCCESS; }
 				Footwear.Sock k = Footwear.sock(held); put(lv, b, k, c.copyTag().getIntOr("grime", 0), c.copyTag().getStringOr("bmsock", ""), p.getUUID().toString()); held.shrink(1);
 				Life.at(p, "playsound minecraft:block.composter.fill neutral @a[distance=..12] ~ ~ ~ 0.7 0.9"); tick(); return InteractionResult.SUCCESS;
@@ -155,7 +155,7 @@ public final class Laundry {
 		WHO.put(p.getUUID(), ids); open(p, "The Dresser", 0xE8C8A0, "Whose drawer?", a, 1);
 	}
 	static void page(ServerPlayer p, Rooms.Live l) {
-		PAGE.put(p.getUUID(), l.id); String name = l.info().name(); boolean home = l.host != null && l.visiting == null, off = home && Barefoot.off(l.host); Footwear.Sock on = off ? Barefoot.sock(l.host) : null;
+		PAGE.put(p.getUUID(), l.id); String name = l.info().name(); boolean home = l.host != null && l.visiting == null, off = home && (l.r.key.equals("keeper") ? Footwear.kind(l.r.owner, l.r.key).isEmpty() : Barefoot.off(l.host)); Footwear.Sock on = off ? Barefoot.sock(l.host) : null;
 		List<net.minecraft.server.dialog.ActionButton> a = new ArrayList<>();
 		if (home) a.add(off ? b("Shoes back on, please", 0x9AD0FF, name + " puts them on again.", CODE + 2) : b("Shoes off, please", 0x9AD0FF, "Off, and onto the rack.", CODE + 1));
 		if (home) a.add(b("Socks off, please", 0x9AD0FF, off && on == null ? "There aren't any on just now." : off ? "Off with the " + on.name() + "." : "And the shoes first.", CODE + 3));

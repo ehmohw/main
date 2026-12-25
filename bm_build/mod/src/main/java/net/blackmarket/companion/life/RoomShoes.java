@@ -289,6 +289,7 @@ final class RoomShoes {
 	static boolean leaves(Rooms.Live l, Life.S st, boolean go) {
 		Feet x = of(l); TamableAnimal f = l.host;
 		if (!go || st == null || f == null) return false;
+		if (l.r.key.equals("keeper") && Barefoot.off(f) && !Barefoot.posed(f)) Barefoot.leave(f, true);
 		if (!Barefoot.off(f) || !Barefoot.wearer(l.r.key)) { if (Barefoot.posed(f)) return true; x.guest = 0; return false; }
 		if (Barefoot.posed(f)) return true;
 		Vec3 at = Barefoot.seatOf(f);
@@ -305,8 +306,9 @@ final class RoomShoes {
 	static boolean live(ServerLevel lv, Rooms.Live l, Life.S st, ServerPlayer near) {
 		if (disabled() || !Barefoot.goes(l.r.key)) return false;
 		TamableAnimal f = l.host; Feet x = of(l);
+		if (l.r.key.equals("keeper") && l.visiting != null) { if (Barefoot.off(f)) Barefoot.leave(f, true); return false; }      // (at home, and on a beach. The owner: "shouldn't have visible feet unless")
 		if (l.r.key.equals("keeper")) {                                                           // (hers come and go with the rack)
-			if (racks(lv, l).isEmpty()) Barefoot.leave(f, true);
+			if (!Footwear.casual(l, !racks(lv, l).isEmpty())) { if (Barefoot.off(f) && !Barefoot.posed(f)) Barefoot.leave(f, true); return false; }
 			else if (!Barefoot.off(f) && Barefoot.can(st)) Barefoot.never(st, l.r.owner, true);
 		}
 		if (l.visiting != null || !Life.free(st) || st.moveTo != null || !l.task.isEmpty()) return false;
@@ -320,7 +322,7 @@ final class RoomShoes {
 			if (Barefoot.tires(f) && !Footwear.ready(lv, l, st, near)) return !l.task.isEmpty();
 			if (Barefoot.tires(f)) { to(l, st, "ft:on", null, Barefoot.seatOf(f)); return true; }
 			if (Footwear.live(lv, l, st, near)) return true;
-			if (!l.r.key.equals("keeper") && !Barefoot.bare(f)) return false;                          // (nothing to be done to toes in socks)
+			if (!Barefoot.bare(f) || l.r.key.equals("keeper") && !Footwear.kind(l.r.owner, l.r.key).isEmpty()) return false;                          // (nothing to be done to toes in socks)
 			if (x.show && near.distanceTo(f) < 14 && l.scan.cells.contains(near.blockPosition())) {
 				x.show = false; Vec3 way = f.position().subtract(near.position()); double d = Math.max(0.1, way.horizontalDistance());
 				Rooms.task(l, st, "ft:show", null, near.position().add(way.x / d * 1.8, 0, way.z / d * 1.8), 160); return true;
@@ -345,7 +347,7 @@ final class RoomShoes {
 			Rooms.task(l, st, "ft:nails", null, to, 200);
 			return true;
 		}
-		if (Barefoot.wearer(l.r.key) && Footwear.tidyUp(l, st, near)) return true;
+		if (Barefoot.goes(l.r.key) && Footwear.tidyUp(l, st, near)) return true;
 		if (!Barefoot.wearer(l.r.key) || Life.now < x.nextShoes || racks(lv, l).isEmpty() || !Barefoot.can(st)) return false;
 		for (BlockPos b : racks(lv, l)) {
 			int k = Barefoot.free(lv, b);

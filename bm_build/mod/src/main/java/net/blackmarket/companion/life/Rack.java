@@ -67,10 +67,11 @@ final class Rack {
 	static void keep(ServerLevel lv, Rooms.Live l, boolean up) {
 		String id = id(l); List<Stood> have = UP.computeIfAbsent(l, k -> new ArrayList<>());
 		if (l.host != null && Seat.part(l.host, "legr") instanceof net.minecraft.world.entity.Display.ItemDisplay d) { String m = Seat.plain(d); if (Seat.has("sandaloff_" + m) && !m.equals(RoomShoes.data.leg.put(id, m))) RoomShoes.dirty = true; }
+		if (l.r.key.equals("keeper")) RoomShoes.data.leg.put(id, "kb_legr");
 		String leg = RoomShoes.data.leg.get(id);
 		if (!up || leg == null || RoomShoes.disabled() || !RoomShoes.data.open.contains(id)) { have.forEach(Rack::gone); UP.remove(l); return; }
 		String now = Footwear.kind(l.r.owner, l.r.key), right = leg.replace("_legl", "_legr"); Barefoot.Pair pair = l.host == null ? null : Barefoot.pair(l.host); boolean off = pair != null && pair.rack != null;
-		Set<String> want = new HashSet<>(List.of(ORDER)); want.removeIf(k -> k.equals(now) || away(id, k));
+		Set<String> want = new HashSet<>(List.of(ORDER)); want.removeIf(k -> k.equals(now) || away(id, k) || k.isEmpty() && l.r.key.equals("keeper"));
 		have.removeIf(s -> {
 			boolean cur = s.kind.equals(now);
 			boolean ok = cur ? off && s.box != null && !s.box.isRemoved() && s.rack.equals(pair.rack) && s.slot == pair.slot && s.shoe[0] == null : want.contains(s.kind) && s.leg.equals(right) && s.mud == mud(id, s.kind) && s.shoe[0] != null && s.shoe[0].e != null && !s.shoe[0].e.isRemoved() && s.box != null && !s.box.isRemoved()
@@ -121,7 +122,7 @@ final class Rack {
 			Rooms.Live l = x.getKey(); String id = id(l), name = l.info().name();
 			if (!l.r.owner.equals(p.getUUID().toString())) { p.sendOverlayMessage(Component.literal(name + "'s " + CALLED.get(s.kind).toLowerCase() + ".").withColor(0xC8B090)); return InteractionResult.SUCCESS; }
 			if (l.host != null && Barefoot.posed(l.host)) return InteractionResult.SUCCESS;
-			int left = 0; for (String k : ORDER) if (!k.equals(s.kind) && !away(id, k)) left++;
+			int left = 0; for (String k : ORDER) if (!k.equals(s.kind) && !away(id, k) || k.isEmpty() && l.r.key.equals("keeper")) left++;
 			if (left == 0) { p.sendOverlayMessage(Component.literal("That's the last pair " + name + " has!").withColor(0xC8B090)); return InteractionResult.SUCCESS; }
 			ItemStack it = item(l, s.kind, s.leg, mud(id, s.kind)); RoomShoes.data.out.put(id + "|" + s.kind, RoomShoes.time()); RoomShoes.dirty = true;
 			gone(s); x.getValue().remove(s);

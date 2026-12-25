@@ -524,7 +524,7 @@ final class Holidays {
 
 	/** its present to you: a small one, a real one, once a year from each */
 	static boolean yours(ServerPlayer p, Rooms.Live l, Town.House h) {
-		if (!in(l, p) || p.isSpectator() || h.did.getOrDefault("xyou:" + l.r.key, -1L) == year() || !l.h.moved || !Chatter.quiet(p) || !(Life.STATES.get(l.host) instanceof Life.S st) || !Life.free(st) || !l.task.isEmpty() || p.distanceTo(l.host) > 7) return false;
+		if (Rooms.giftless(l.r) || !in(l, p) || p.isSpectator() || h.did.getOrDefault("xyou:" + l.r.key, -1L) == year() || !l.h.moved || !Chatter.quiet(p) || !(Life.STATES.get(l.host) instanceof Life.S st) || !Life.free(st) || !l.task.isEmpty() || p.distanceTo(l.host) > 7) return false;
 		String[] what = Rooms.treat(l.r.key);
 		if (what == null || !Words.say(p, l.host, Dangers.word(l.r.key, "hd.you"), Chatter.Kind.ANSWER, "happy", "")) return false;
 		once(h, "xyou:" + l.r.key, year());

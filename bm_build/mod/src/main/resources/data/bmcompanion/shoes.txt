@@ -154,7 +154,7 @@ sh.got: (a SHOE! Just LYING there! With NOBODY in it! It's the best day of his L
 @keeper
 sh.off: I'll let the hem out a little, and see what's under there. Oh! Feet! I'd forgotten I kept those. | There. I don't put them down for just anybody, you know. | The sand wants to hold on to you a bit. I've always liked that about it.
 sh.sun: Hush now. Even a loom rests. | I can feel every thread from here, and not one of them's pulling. | If I doze off, dear, don't let anybody wind me.
-sh.nails: {color}. I matched it to a thread I'm fond of. I shan't say whose. | It's {color}, dear. Ten small stitches, and none of them dropped. | There. {color}. I'd have done yours too, if you'd sat still.
+sh.nails: {color}. I matched it to a thread I'm fond of. I won't say whose. | It's {color}, dear. Ten small stitches, and none of them dropped. | There. {color}. I'd have done yours too, if you'd sat still.
 sh.cream: I hardly ever walk on them, dear. It's only manners. | A little for each. They do hold up the rest of me, now and then.
 sh.long: They've grown a little. Things do, dear, when you let them. | I could card wool with these. I've half a mind to.
 sh.trim: Snip. I only ever cut what's ready to go. | Good shears, these. I've put them back just where you had them.
@@ -168,3 +168,14 @@ sh.shade: A bit of cloth overhead and a bit beneath. That's all a house is, you 
 sh.likes: magenta | purple | pink
 sh.cold: Oh! That's a floor that never had a blanket. | Brr! I should knit this house some socks.
 sh.wade: It comes and it goes, and it never drops a stitch. | Ooh! It tickles!
+sh.open: Leather! You're spoiling me, dear. I've been barefoot since before there were cobblers. | Oh, I can do something with this. A stitch here, a strap there, and I'll be quite the lady.
+sh.sock: {socks}. I didn't knit these, so I'll be kind about them. No, they're lovely. | {socks}, dear! All those little loops, holding hands. That's all a sock is.
+sh.bye: Off they come. A toe likes to breathe now and then. | There. I'll gather those up before they unravel anybody.
+sh.dirty: Oh, these have picked up more than thread. | I can't tell where the sock ends and the floor begins, dear.
+sh.ta: You brought them all this way? Bless you. Nobody ever returns a sock. | A sock that comes home. I do love a happy ending.
+sh.sniff: *sniff* Well. That's a sock with stories. | *sniff* Hm! I'd wash that twice, and hang it a good way off.
+sh.shoes: Look at that, five little stitches and a heel. That's me, all right. | Oh, thank you, dear. I'd only have floated off without them.
+sh.puton: One, and the other. My, I'm very nearly walking. | You choose, and I'll wear them. That's a fair bargain.
+sh.clean: Good as the day they were cut. | There. Not a mark on them, and it only took a bit of patience.
+sh.new: I've made myself another pair. The old ones have gone wandering. | A new pair, dear. I always cut two, in case.
+sh.old: Those? I've made others since. You keep them. They've grown attached to you. | Oh, there they are! I'd let go of them already, dear. They're yours.
