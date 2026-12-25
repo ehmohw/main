@@ -1540,6 +1540,7 @@ public final class Rooms {
 		if (l.quit) return;                                                                      // (saying goodbye: Quiet.farewell)
 		if (RoomShoes.guest(lv, l, o, st, near, close)) return;   // [feet]
 		if (Life.now % 40 < 20) Footwear.noticed(l, o, near);   // [feet]
+		if (Manners.visit(lv, l, o, st, near, close)) return;
 		Life.S h = Life.STATES.get(o.host);
 		if (!l.answered && t > 380) {
 			l.answered = true;
@@ -1675,6 +1676,7 @@ public final class Rooms {
 		}
 		if (!s.fear.isEmpty()) b.add(Component.literal(i.name() + " doesn't like the look of " + String.join(" or ", s.fear.stream().map(Pic::name).distinct().toList()) + ".").withColor(0xE09060));
 		b.add(Component.literal("Call in once a day: +" + (1 + 2 * t) + " bond. Each time the room gets better than it's ever been, more again.").withColor(0x808080));
+		if (r.owner.equals(p.getUUID().toString())) b.add(Week.line(p));
 		if (RoomDays.sick(l, lv)) b.add(Component.literal(i.name() + " is under the weather today. A bowl of soup would help.").withColor(0xE0C080));
 		if (Hobbies.page(l) != null) b.add(Component.literal(Hobbies.page(l)).withColor(0xB8E0A0));
 		if (Town.page(l) != null) b.add(Component.literal(Town.page(l)).withColor(0xE8C8F0));
@@ -1696,6 +1698,7 @@ public final class Rooms {
 		if (l.h != null) a.add(Hearts.btn(Component.literal(l.h.handsOff ? "Buttons and levers: hands off" : "Buttons and levers: they may").withColor(l.h.handsOff ? 0xD0A8A8 : 0xB8E0A0), l.h.handsOff ? i.name() + " leaves the buttons and levers in here alone. Press to let them." : "Now and then " + i.name() + " presses a button or pulls a lever in here, out of curiosity. Press to stop that.", CODE + 9, 200));
 		if (home) a.add(Hearts.btn(Component.literal("Decorations").withColor(0xFFE08A), "Christmas, Halloween, Easter, or whatever the calendar says; and what's up and what isn't.", CODE + 10, 200));
 		if (r.key.equals("ava") && Footwear.casual(r.owner, l.host)) a.add(Hearts.btn(Component.literal("Day clothes: " + (Footwear.out(r.owner) ? "out with you, too" : "only at home")).withColor(0xF4E6CC), "The dress and cardigan Ava changes into at home. She can keep them on when she comes along, or be in her gown.", CODE + 21, 200));   // [feet]
+		if (Week.lost(p)) a.add(Hearts.btn(Component.literal("Ask for another planner").withColor(0xFFD890), "The Weekly Planner: you haven't got it on you, or on your Rat Pack.", CODE + 22, 200));
 		a.add(Hearts.btn(Component.literal("Change their look").withColor(0xFF9AC8), i.name() + "'s wardrobe. What you choose is worn at home too.", CODE + 3, 200));
 		p.openDialog(Holder.direct(new net.minecraft.server.dialog.MultiActionDialog(common, a, Optional.of(new ActionButton(new CommonButtonData(Component.literal("Close"), 150), Optional.empty())), 1)));
 	}
@@ -1728,6 +1731,7 @@ public final class Rooms {
 			} }
 			case 8 -> { if (l != null) { Quiet.press(p, l); page(p, id, r); } }
 			case 21 -> { if (l != null && r.key.equals("ava")) { Footwear.out(r.owner, !Footwear.out(r.owner)); page(p, id, r); } }   // [feet]
+			case 22 -> Week.another(p);
 			case 9 -> { if (l != null && l.h != null) { l.h.handsOff = !l.h.handsOff; dirty = true; page(p, id, r); } }
 			case 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20 -> { if (l != null && l.h != null && l.scan != null) Holidays.press(p, lv, l, c - CODE - 10); }
 			case 4 -> { if (l != null && l.host != null) RoomDays.ask(p, l); }

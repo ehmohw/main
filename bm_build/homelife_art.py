@@ -146,6 +146,17 @@ def eggs():
     return e
 def hop(): return [box((3.6, 2, 7), (12.4, 9.4, 9), 'w'), box((4.4, 9, 7), (7, 15.4, 9), 'w'), box((9, 9, 7), (11.6, 15.4, 9), 'w'), box((5, 9.6, 6.8), (6.4, 14.4, 7.1), 'P'), box((9.6, 9.6, 6.8), (11, 14.4, 7.1), 'P'), box((5.2, 6, 6.8), (6.4, 7.6, 7.1), 'd'), box((9.6, 6, 6.8), (10.8, 7.6, 7.1), 'd'), box((7.3, 4.8, 6.6), (8.7, 5.8, 7.1), 'P'), box((7.2, 2.4, 6.8), (8.8, 3.8, 7.1), 'e'), box((4, 4.2, 6.8), (5.4, 5.2, 7.1), 'P'), box((10.6, 4.2, 6.8), (12, 5.2, 7.1), 'P'), box((4.4, .4, 6.8), (7.4, 2.6, 9.2), 'L'), box((8.6, .4, 6.8), (11.6, 2.6, 9.2), 'L'), box((7.2, .8, 6.6), (8.8, 2.2, 9.4), 'Y')]
 def bunny(): return [mid(9, 0, 1, 'M'), box((5, 1, 5.6), (11, 7, 11), 'C'), box((5.6, 6.6, 4.4), (10.4, 11, 9), 'C'), box((5.8, 10.8, 6), (7.4, 15.6, 7.4), 'C'), box((8.6, 10.8, 6), (10.2, 15.6, 7.4), 'C'), box((5, 1, 3.8), (7.2, 2.6, 6), 'C'), box((8.8, 1, 3.8), (11, 2.6, 6), 'C'), box((6.8, 3, 11), (9.2, 5.4, 12.4), 'C'), box((6.4, 8.6, 4.2), (7.2, 9.6, 4.5), 'd'), box((8.8, 8.6, 4.2), (9.6, 9.6, 4.5), 'd'), box((7.6, 7.6, 4.1), (8.4, 8.3, 4.5), 'P'), box((5.4, 6, 4.8), (10.6, 7, 9.6), 'P'), box((8, 5, 4.4), (10, 7, 5.4), 'P')]
+def facemask():
+    """for spa night: a clay mask, the eyes and the mouth left clear, and a slice of cucumber over each eye. It's worn as a costume is, round the head"""
+    m = lambda a, z, k: box(a, z, k); f = .5
+    e = [m((1.8, 11, f), (14.2, 13.4, 1.2), 'M'), m((1.8, 6.2, f), (3.6, 11, 1.2), 'M'), m((12.4, 6.2, f), (14.2, 11, 1.2), 'M'), m((6.9, 6.2, f), (9.1, 11, 1.2), 'M'), m((1.8, 4.8, f), (14.2, 7.4, 1.2), 'M'), m((2.8, 2.6, f), (5.6, 4.9, 1.2), 'M'), m((10.4, 2.6, f), (13.2, 4.9, 1.2), 'M'), m((5.4, 2.4, f), (10.6, 3.2, 1.2), 'M')]
+    for x in (5.2, 10.8): e += [m((x - 1.5, 7.7, f - .3), (x + 1.5, 10.7, f + .4), 'g'), m((x - 1.2, 8, f - .4), (x + 1.2, 10.4, f - .2), 'w'), m((x - .4, 8.8, f - .45), (x + .4, 9.6, f - .3), 'M')]
+    return e
+def planner():
+    """a week to a page: a leather back, a ribbon, seven colored tabs and a pencil"""
+    e = [box((2, 1, 7), (14, 15, 9), 'C'), box((2.6, 1.6, 6.6), (13.4, 14.4, 7), 'w'), box((2.6, 12.8, 6.4), (13.4, 14.4, 6.7), 'r'), box((14, 3, 7.4), (15, 13, 8.6), 't'), box((14.9, 2.6, 7.6), (15.5, 3.4, 8.4), 'd')]
+    for i, k in enumerate('PoYMLVh'): y = 11.3 - i * 1.4; e += [box((3.2, y, 6.45), (4.4, y + .9, 6.65), k), box((5, y + .3, 6.5), (12.4 - (i * 7 % 4), y + .55, 6.62), 'D')]
+    return e + [box((6, .2, 6.7), (7, 1.7, 7.1), 'r')]
 def hypnotron():
     """a screen in a heavy case, two dials and an aerial; the spiral on it never stops (textures/block/hypnotron.png)"""
     e = [box((0, 1, 7), (16, 15, 9), 'D'), box((0, 0, 6.6), (16, 1.6, 9), 'd'), box((0, 13.4, 6.6), (16, 15, 9), 'd'), box((0, 1, 6.6), (1.6, 15, 9), 'd'), box((14.4, 1, 6.6), (16, 15, 9), 'd'), box((3, .3, 6.2), (4.4, 1.3, 6.7), 'V'), box((11.6, .3, 6.2), (13, 1.3, 6.7), 'y'), box((7.4, 15, 7.6), (8.6, 16, 8.4), 'S')]
@@ -163,7 +174,7 @@ def pillow(): return [box((1, 3.4, 5.6), (15, 12.6, 10.4), 'w'), box((2, 2.6, 6.
 def candle(): return [mid(9, 2.8, 3.6, 'q'), mid(6, 2.6, 3, 'q'), mid(3.6, 3.6, 10, 'w'), box((9.6, 6, 7), (10.4, 9.2, 8.2), 'w'), mid(.6, 10, 11.2, 'd'), mid(1.5, 11, 13, 'o'), mid(.8, 12.6, 14.2, 'y')]
 
 
-def models(): return {'home_star': star(), 'home_mistletoe': mistletoe(), 'home_stockings': stockings(), 'home_canes': canes(), 'home_wreath_h': ring('k', 'd', 'oV', 'o', 'V'), 'home_bats': bats(), 'home_boo': boo(), 'home_grave': grave(), 'home_wreath_e': ring('M', 'h', 'PYLwV', 'P', 'Y'), 'home_eggs': eggs(), 'home_hop': hop(), 'home_bunny': bunny(), 'home_pillow': pillow(), 'home_candle': candle(), 'home_basket': basket(), 'home_tree': tree(), 'home_wreath': wreath(), 'home_present_0': present('r', 'y'), 'home_present_1': present('b', 'w'), 'home_present_2': present('h', 'r'), 'home_broom': broom(), 'home_witch': witch(), 'home_santa': santa(), 'home_ghost': ghost()}
+def models(): return {'home_facemask': facemask(), 'home_planner': planner(), 'home_star': star(), 'home_mistletoe': mistletoe(), 'home_stockings': stockings(), 'home_canes': canes(), 'home_wreath_h': ring('k', 'd', 'oV', 'o', 'V'), 'home_bats': bats(), 'home_boo': boo(), 'home_grave': grave(), 'home_wreath_e': ring('M', 'h', 'PYLwV', 'P', 'Y'), 'home_eggs': eggs(), 'home_hop': hop(), 'home_bunny': bunny(), 'home_pillow': pillow(), 'home_candle': candle(), 'home_basket': basket(), 'home_tree': tree(), 'home_wreath': wreath(), 'home_present_0': present('r', 'y'), 'home_present_1': present('b', 'w'), 'home_present_2': present('h', 'r'), 'home_broom': broom(), 'home_witch': witch(), 'home_santa': santa(), 'home_ghost': ghost()}
 
 
 def apply(root):

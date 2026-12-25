@@ -115,6 +115,8 @@ final class RoomShoes {
 		if (!Barefoot.goes(l.r.key) || g >= GROWN.length - 1) return false;
 		n.cut = time() - GROWN[g + 1]; if (n.held >= 0) n.held = g + 1; dirty = true; return true;
 	}
+	/** (Week) after spa night: a fresh coat, if it's barefoot, in one of its favorites */
+	static void pampered(Rooms.Live l) { if (disabled() || !Barefoot.goes(l.r.key) || !Barefoot.off(l.host) || !Barefoot.bare(l.host) && !l.r.key.equals("keeper")) return; Coat c = coat(l); if (c != null && c.color != 0) { setPolish(l.r.owner, l.r.key, c.color); Barefoot.redress(l.host); } }
 	/** (/bmcompanion town trim) */
 	static boolean trims(Rooms.Live l) { if (l.host == null || !Barefoot.off(l.host) || nails(l.r.owner, l.r.key).held < 0) return false; of(l).trimNow = true; of(l).nextTrim = 0; l.nextAct = 0; return true; }
 

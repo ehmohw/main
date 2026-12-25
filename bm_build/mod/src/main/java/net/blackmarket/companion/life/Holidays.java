@@ -355,7 +355,7 @@ final class Holidays {
 			// (the wreath they used to put in a frame: the owner, "The wreaths go on doors")
 			if (now.equals("xmas") && !l.h.starred && !l.h.decked.isEmpty()) { l.h.starred = true; Rooms.dirty = true; if (Hobbies.has(lv, l, "hx")) { Hobbies.drop(lv, l, "hx"); Hobbies.keep(lv, l, "bm:home_star", "The Star", "hx", "Up till January."); } }
 			Trimmings.keep(lv, l, now, !now.isEmpty() && sharing(l).stream().anyMatch(x -> !x.h.decked.isEmpty()));
-			if (costumes()) dress(lv, l, d); else if (d.hat != null) { d.hat.discard(); d.hat = null; d.bone = null; }
+			if (costumes() || Week.masked(l)) dress(lv, l, d); else if (d.hat != null) { d.hat.discard(); d.hat = null; d.bone = null; }
 		}
 	}
 	private static void add(Deck d, Props.Prop p) { if (p != null) d.all.add(p); }
@@ -372,7 +372,7 @@ final class Holidays {
 		if (d.hat != null && !d.hat.done && d.hat.e != null && !d.hat.e.isRemoved() && d.bone != null && !d.bone.isRemoved()) return;
 		if (d.hat != null) d.hat.discard();
 		d.hat = null; d.bone = null;
-		String[] as = as(l.r.key);
+		String[] as = Week.masked(l) ? new String[] { "bm:home_facemask", "a mask" } : as(l.r.key);
 		String role = !(st.r.j.get("bones") instanceof com.google.gson.JsonObject b) || !b.has("head") || b.get("head").isJsonNull() ? "head" : b.get("head").getAsString();
 		Display.ItemDisplay head = Seat.part(l.host, role);
 		float[][] boxes = head == null || as == null ? null : Geom.boxesOf(head);
