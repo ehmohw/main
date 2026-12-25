@@ -924,7 +924,7 @@ public final class Anim {
 			if (who.head != null) m.rot.merge(who.head, new Quaternionf().rotateX((16 * sit0 * (1 - stretch) * (1 - stand) - 22 * stretch) * D).rotateZ(6 * D * stretch), (a, c) -> new Quaternionf(a).mul(c));
 		}
 		if (sp != null) pose(mc, who, m, pt, yaw, sp, spw);   // [skirts]
-		if ((s.flags & 1024) != 0 && who.kind.equals("biped") && (sitA > 0.5f || sp != null && g.startsWith("sits/sit"))) for (String[] l : new String[][] { { "legr", "lapr" }, { "legl", "lapl" } }) for (String q : l)      // (its legs swing over the edge)
+		if ((s.flags & 1024) != 0 && who.kind.equals("biped") && (sitA > 0.5f || sp != null && (g.startsWith("sits/sit") || g.startsWith("sits/sat")))) for (String[] l : new String[][] { { "legr", "lapr" }, { "legl", "lapl" } }) for (String q : l)      // (its legs swing over the edge)
 			if (m.byRole.containsKey(q)) m.rot.put(q, new Quaternionf().rotateX(kick(t, who.key, q.endsWith("r") ? 0 : 1) * smooth((el - 14) / 20f) * D).mul(m.rot.getOrDefault(q, new Quaternionf())));
 		return true;
 	}   // [skirts]

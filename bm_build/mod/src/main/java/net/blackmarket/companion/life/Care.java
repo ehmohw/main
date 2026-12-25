@@ -154,10 +154,13 @@ final class Care {
 		return true;
 	}
 	/** (RoomLife) a cup, a bite, a book, a dish, or something it's working on: in its hands, and going where they go. The owner: "followers dont hold their tea cups correctly" (it hung in the air about where a hand might be). False: it's no hands for it, or it's sat in some way of the pack's own */
-	static boolean holds(Life.S st, String what, String thing, float yaw, int ticks) {
+	static boolean holds(Life.S st, String what, String thing, float yaw, int ticks) { return holds(st, what, thing, yaw, ticks, false); }
+	/** (sat: down where it is, on a step or the floor, by a pose of ours and not the pack's: a cup, a bite or a book) */
+	static boolean holds(Life.S st, String what, String thing, float yaw, int ticks, boolean sat) {
 		if (st.f.isPassenger() || st.f.isInSittingPose()) return false;
-		On o = pose(st, what, st.f.position(), yaw, ticks);
+		On o = pose(st, sat ? "sat" + what : what, st.f.position(), yaw, ticks);
 		if (o == null) return false;
+		o.what = what;
 		if (HANDS.contains(what)) for (String h : Lounge.HELD) if (Seat.part(st.f, h) != null) { Seat.show(st.f, h, false); o.hid.add(h); }      // (it takes both: the trident's put by)
 		if (what.equals("dish")) o.left = item(st, o, thing); else if (what.equals("craft") || what.equals("jam")) o.left = item(st, o, thing); else o.right = item(st, o, thing);
 		return true;

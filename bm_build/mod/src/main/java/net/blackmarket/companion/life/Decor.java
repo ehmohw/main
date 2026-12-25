@@ -112,7 +112,6 @@ public final class Decor {
 		Piece x = ALL.get(kind); ItemStack it = Props.stack("bm:home_tree");
 		it.set(DataComponents.ITEM_MODEL, net.minecraft.resources.Identifier.parse(x.look)); it.setCount(n);
 		it.set(DataComponents.ITEM_NAME, Component.literal(x.name));
-		it.set(DataComponents.LORE, new ItemLore(List.of(Component.literal((switch (x.on) { case DOOR -> "Right-click a door (or a wall) to hang it."; case WALL -> "Right-click a wall to hang it."; case CEILING -> "Right-click a ceiling to hang it."; default -> "Right-click the ground to set it down."; }) + " Punch it to take it back.").withStyle(s -> s.withColor(0xAAAAAA).withItalic(false)))));
 		CompoundTag t = new CompoundTag(); t.putString("bmdecor", kind); CustomData.set(DataComponents.CUSTOM_DATA, it, t);
 		return it;
 	}
@@ -126,7 +125,7 @@ public final class Decor {
 	}
 	static void init() {
 		Week.init();
-		net.blackmarket.companion.body.Present.watch(DOOR);
+		net.blackmarket.companion.body.Present.watch(DOOR); net.blackmarket.companion.body.Present.watch(PUT);
 		net.fabricmc.fabric.api.event.player.UseEntityCallback.EVENT.register((player, level, hand, e, hit) -> {
 			if (level.isClientSide() || !(player instanceof ServerPlayer p) || p.isSpectator() || !(e instanceof Interaction) || !e.entityTags().contains(PUT) || !(level instanceof ServerLevel lv)) return InteractionResult.PASS;
 			return hand != InteractionHand.MAIN_HAND || through(p, lv, e) ? InteractionResult.SUCCESS : InteractionResult.PASS;
@@ -152,6 +151,7 @@ public final class Decor {
 	}
 
 	private static final String DOOR = "bm.hputd";
+	static final String MINE = PUT;
 	/** null: it's there. Else why it isn't */
 	private static String put(ServerLevel lv, ServerPlayer p, String kind, ItemStack it, BlockPos on, Direction side) {
 		Piece x = ALL.get(kind); Spot s; CompoundTag door = null; float yaw = p.getYRot() + 180;

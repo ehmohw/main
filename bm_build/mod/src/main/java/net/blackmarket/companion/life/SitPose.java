@@ -269,6 +269,14 @@ public final class SitPose {
 		p.to.put("head", new Quaternionf().rotateX((4 + 6 * u) * D).rotateY((1 - u) * 8 * (float) Math.sin(clock * 0.04) * D));
 		return p;
 	}
+	/** (3.8a) sat down with any of these three. The owner: "Pearl's coffee is floating while she sits": legs as it sits, and its hands and its head as they'd be for that, that much lower */
+	private static Pose seated(String what, Rig r, float t, float clock) {
+		Pose h = what.equals("cup") ? cup(r, t, clock) : what.equals("bite") ? bite(r, t, clock) : book(r, t, clock), p = sit(r, false, t, clock);
+		float drop = -p.shift.y, on = smooth((t - 2) / 12f), waist = r.waist * r.k - drop; Quaternionf body = p.to.get("body");
+		for (int i = 0; i < 2; i++) arm(p, r, i, new Vector3f(h.hand[i]).add(0, -drop, 0).lerp(p.hand[i], 1 - on), body, waist);
+		p.to.put("head", new Quaternionf(p.to.get("head")).slerp(h.to.get("head"), on));
+		return p;
+	}
 	/** a book in both hands, at its chest, and its eyes going along the lines; a page over now and then */
 	static Pose book(Rig r, float t, float clock) {
 		float c = clock % 130, turn = key(c, 100, 0, 109, 1, 114, 1, 124, 0), breath = 0.005f * (float) Math.sin(clock * 0.06); Pose p = stand(r, 3); float waist = r.waist * r.k, tall = (r.shY - r.waist) * r.k;
@@ -569,6 +577,7 @@ public final class SitPose {
 		if (w[1].equals("stretch")) return stretch(r, el, clock);
 		if (w[1].equals("yawn")) return yawn(r, el, clock);
 		if (w[1].equals("cards")) return cards(r, el, clock);
+		if (w[1].startsWith("sat")) return seated(w[1].substring(3), r, el, clock);
 		if (w[1].equals("cup")) return cup(r, el, clock);
 		if (w[1].equals("bite")) return bite(r, el, clock);
 		if (w[1].equals("book")) return book(r, el, clock);

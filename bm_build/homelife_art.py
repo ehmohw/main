@@ -211,6 +211,10 @@ def apply(root):
         json.dump({'textures': {'c': 'bm:block/homelife', 'particle': 'bm:block/homelife'}, 'display': held(n), 'elements': e}, open(A + f'models/item/{n}.json', 'w'), separators=(',', ':'))
         json.dump({'model': {'type': 'minecraft:model', 'model': f'bm:item/{n}'}}, open(A + f'items/{n}.json', 'w'), separators=(',', ':'))
     lightsheet().save(A + 'textures/block/homelights.png'); json.dump({'animation': {'interpolate': True, 'frametime': 24}}, open(A + 'textures/block/homelights.png.mcmeta', 'w'))
+    im = Image.new('RGBA', (32, 32))
+    for y in range(32):
+        for x in range(32): k = 1 if 9 < x + y < 14 or 16 < x + y < 18 else 0; im.putpixel((x, y), ((30, 26, 40) if not k else (52, 46, 68)) + (255,))
+    for x, y in ((15, 15), (16, 15), (15, 16), (16, 16)): im.putpixel((x, y), (96, 80, 130, 255))
     for s in LIGHTS:
         for long in (1, 3):
             n = f'home_lights_{s}_{long}'

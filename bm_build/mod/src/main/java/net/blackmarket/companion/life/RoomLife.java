@@ -229,7 +229,7 @@ public final class RoomLife {
 		if (Set.of("read", "tea", "snack", "loaf").contains(a) && Life.chance(0.75)) {
 			TamableAnimal f = l.host;
 			if (!Set.of("float", "fish", "serpent", "table").contains(st.r.kind)) {
-				for (Cushion c : lv.getEntitiesOfClass(Cushion.class, f.getBoundingBox().inflate(14, 4, 14), x -> x.isAlive() && x.getPassengers().isEmpty())) if (l.scan.cells.contains(c.blockPosition())) { l.cushion = c; return go(l, st, a, null, c.position(), 200); }
+				if (a.equals("loaf") || !biped(st) || !Care.can(st)) for (Cushion c : lv.getEntitiesOfClass(Cushion.class, f.getBoundingBox().inflate(14, 4, 14), x -> x.isAlive() && x.getPassengers().isEmpty())) if (l.scan.cells.contains(c.blockPosition())) { l.cushion = c; return go(l, st, a, null, c.position(), 200); }
 				List<Perch> free = new ArrayList<>(l.scan.perches);
 				free.removeIf(p -> taken(l, p));
 				if (!free.isEmpty()) { l.perch = free.get(rnd(free.size())); return go(l, st, a, null, l.perch.at, 200); }
@@ -368,6 +368,13 @@ public final class RoomLife {
 		if (a.equals("tidy")) return Tidy.begin(l, st, near, close);
 		if (a.equals("deck")) return Holidays.deck(lv, l, st, near, close);
 		if (a.equals("expect")) { if (l.at == null || f.position().distanceTo(Vec3.atCenterOf(l.at)) > 2.5) return 0; if (!Care.holds(st, "dish", "bm:coffee_mug", Care.facing(st), 44)) Life.gesture(f, "scribble", 40, -1); return 50; }
+		// (on its step with something in its hands: sat down our way, with a hold on it)
+		String in = switch (a) { case "tea" -> "cup bm:tea_cup 304"; case "snack" -> "bite minecraft:" + Away.FOOD.getOrDefault(l.r.key, "bread") + " 184"; case "read" -> "book minecraft:" + (l.r.key.equals("celi") || l.r.key.equals("emma") ? "enchanted_book" : "book") + " 424"; default -> null; };
+		if (in != null && l.cushion == null && l.perch != null && biped(st) && Care.can(st) && f.position().distanceTo(l.perch.at) <= 2.6 && !taken(l, l.perch)) {
+			String[] w = in.split(" "); int t = Integer.parseInt(w[2]);
+			f.teleportTo(l.perch.at.x, l.perch.at.y, l.perch.at.z); f.setYRot(l.perch.yaw); f.setYHeadRot(l.perch.yaw); f.setYBodyRot(l.perch.yaw);
+			if (Care.holds(st, w[0], w[1], l.perch.yaw, t, true)) { say(l, near, close, "ac." + a, 0.55); return t; }
+		}
 		boolean sat = sit(l, st);
 		switch (a) {
 			case "snack" -> { if (!sat && Care.holds(st, "bite", "minecraft:" + Away.FOOD.getOrDefault(l.r.key, "bread"), Care.facing(st), 184)) { say(l, near, close, "ac.snack", 0.55); return 184; } hold(l, "minecraft:" + Away.FOOD.getOrDefault(l.r.key, "bread"), 180, "sip", sat); if (biped(st)) Life.gesture(f, "sip", 172, -1); say(l, near, close, "ac.snack", 0.55); return 180; }
