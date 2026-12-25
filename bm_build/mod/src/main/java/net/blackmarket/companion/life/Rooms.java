@@ -534,7 +534,7 @@ public final class Rooms {
 			if (st.hasBlockEntity() && s.boxes.size() < 24) {
 				var be = lv.getBlockEntity(p);
 				if (RoomShoes.rack(lv, p, r)) continue;   // [feet]
-				if (HomeWear.kept(p)) continue;
+				if (Arms.kept(p)) continue;
 				if (be instanceof ShelfBlockEntity || be instanceof RandomizableContainerBlockEntity x && x.getLootTable() == null && x.getContainerSize() >= 27) s.boxes.add(p);
 			}
 		}
@@ -672,6 +672,7 @@ public final class Rooms {
 		if (doing(lv, l, st, near, close)) return;
 		if (RoomShoes.live(lv, l, st, near)) return;   // [feet]
 		if (HomeWear.live(lv, l, st, near)) return;
+		if (Arms.live(lv, l, st, near)) return;
 		if (Life.free(st) && st.moveTo == null && writes(lv, l, st)) return;
 		if (tether(l, st) || Life.now < l.nextAct || !Life.free(st) || st.moveTo != null) return;
 		if (Town.ready(l)) return;
@@ -1318,6 +1319,7 @@ public final class Rooms {
 		TamableAnimal f = l.host;
 		if (RoomShoes.doing(lv, l, st, near, close)) return true;   // [feet]
 		if (HomeWear.doing(lv, l, st, near, close)) return true;
+		if (Arms.doing(lv, l, st)) return true;
 		if (l.task.equals("dm:walk")) { Dreams.walking(lv, l, st, near, close); return true; }
 		if (l.task.startsWith("ac:")) return RoomLife.doing(lv, l, st, near, close);
 		if (l.task.equals("sleep")) {

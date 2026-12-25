@@ -119,6 +119,7 @@ def apply(root):
         j = raw(name); els = [copy.deepcopy(e) for e in j['elements'] if not key(e) & drop]
         if '_arm' in name: els = [e for e in els if e['to'][1] - 8 > (-5.2 if name[0] == 'l' else -9)]      # (an empty sleeve)
         save('suit_' + name, els, j); item('suit_' + name, leaf('suit_' + name)); n += 1
+    item('hung_up', {'type': 'minecraft:empty'}); n += 1                                                     # (a weapon that's on the wall, and not in its hand: life/Arms)
     for name in ('le_trident', 'ce_spear'): item('relax_' + name, {'type': 'minecraft:empty'}); n += 1        # (put down: life/HomeWear)
     print('relax_art:', n, 'things for Celi and Leo at home')
 
