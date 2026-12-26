@@ -38,7 +38,7 @@ import net.minecraft.world.level.storage.LevelResource;
  * 3.8a: GLASSES AND SUNGLASSES. The owner: "sunglasses, regular glasses ... these carry over to when they're active followers ... make sure it scales for larger followers". A pair's picked off the page (the "Glasses" button on a room frame's page, or
  * in the drawer: a loom), and handed to them: right-click, and it's on, at home and out with you, till it's swapped for another or taken off. Anybody can wear any of them.
  * It's worn as a costume is (Holidays.dress; ClientBodies.fitted): a display on the head's own bone, at a place and a size read from data/bmcompanion/eyes.json (eyewear_art.py): where that very head's eyes are, and how far apart.
- * Sunglasses keep the Hypno-Tron out of their eyes (Hypno). Who has what on is kept with the world: bmcompanion_eyewear.json.
+ * Who has what on is kept with the world: bmcompanion_eyewear.json.
  */
 public final class Eyewear {
 	private Eyewear() {}
@@ -100,8 +100,6 @@ public final class Eyewear {
 		var o = f.getOwnerReference(); return o == null ? null : o.getUUID() + "|" + key;
 	}
 	static String on(TamableAnimal f) { load(); Crew.Info i = Crew.info(f); String w = i == null ? null : who(f, i.key()); return w == null ? null : worn.get(w); }
-	/** (Hypno) */
-	static boolean shaded(TamableAnimal f) { String k = on(f); return k != null && k.startsWith("sun_"); }
 
 	/** (Handover) on this body from the start, as it was on the other */
 	static void now(TamableAnimal f, String owner) { load(); Crew.Info i = Crew.info(f); String k = i == null ? null : worn.get(owner + "|" + i.key()); if (k != null) put(f, k); }

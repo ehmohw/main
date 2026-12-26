@@ -47,7 +47,6 @@ public final class Decor {
 		piece("hang_birthday", "bm:home_streamers", "Streamers", 0.95, 0.7, 0.8, On.CEILING); piece("wall_birthday", "bm:home_bunting", "Bunting", 0.95, 0.5, 0.5, On.WALL); piece("floor_birthday", "bm:home_gifts", "Pile of Presents", 0.95, 0.8, 0.8, On.FLOOR);
 		piece("thanks", "bm:home_cornucopia", "Cornucopia", 0.94, 0.9, 0.6, On.FLOOR); piece("lights_thanks", "bm:home_lights_thanks_1", "Harvest Lights", 1, 0.28, 0.3, On.WALL); piece("door_thanks", "bm:home_wreath_t", "Leaf Wreath", 0.8, 0.5, 0.55, On.DOOR);
 		piece("hang_thanks", "bm:home_leaves", "Falling Leaves", 0.95, 0.7, 0.9, On.CEILING); piece("wall_thanks", "bm:home_turkey", "Paper Turkey", 0.95, 0.5, 0.8, On.WALL); piece("floor_thanks", "bm:home_harvest", "Pumpkins and Hay", 0.95, 0.8, 0.7, On.FLOOR);
-		piece("hypnotron", "bm:hypnotron", "Hypno-Tron Screen", 1, 0.9, 0.9, On.WALL);      // (from /bmcompanion hypnotron, and nowhere else. What it does: Hypno)
 		piece("floor_xmas", "bm:home_canes", "Candy Canes", 0.95, 0.6, 0.9, On.FLOOR); piece("floor_halloween", "bm:home_grave", "Gravestone", 0.95, 0.8, 0.8, On.FLOOR); piece("floor_easter", "bm:home_bunny", "Chocolate Bunny", 0.75, 0.6, 0.75, On.FLOOR);
 	}
 
@@ -115,7 +114,7 @@ public final class Decor {
 		Piece x = ALL.get(kind); ItemStack it = Props.stack("bm:home_tree");
 		it.set(DataComponents.ITEM_MODEL, net.minecraft.resources.Identifier.parse(x.look)); it.setCount(n);
 		it.set(DataComponents.ITEM_NAME, Component.literal(x.name));
-		it.set(DataComponents.LORE, new ItemLore(List.of(Component.literal((switch (x.on) { case DOOR -> "Right-click a door (or a wall) to hang it."; case WALL -> "Right-click a wall to hang it."; case CEILING -> "Right-click a ceiling to hang it."; default -> "Right-click the ground to set it down."; }) + (kind.equals("hypnotron") ? " Right-click it to switch it off, or on." : "") + " Punch it to take it back.").withStyle(s -> s.withColor(0xAAAAAA).withItalic(false)))));
+		it.set(DataComponents.LORE, new ItemLore(List.of(Component.literal((switch (x.on) { case DOOR -> "Right-click a door (or a wall) to hang it."; case WALL -> "Right-click a wall to hang it."; case CEILING -> "Right-click a ceiling to hang it."; default -> "Right-click the ground to set it down."; }) + " Punch it to take it back.").withStyle(s -> s.withColor(0xAAAAAA).withItalic(false)))));
 		CompoundTag t = new CompoundTag(); t.putString("bmdecor", kind); CustomData.set(DataComponents.CUSTOM_DATA, it, t);
 		return it;
 	}
@@ -125,11 +124,6 @@ public final class Decor {
 		Life.at(p, "playsound minecraft:entity.item.pickup neutral @s ~ ~ ~ 0.5 1.2");
 	}
 
-	/** /bmcompanion hypnotron: the owner: "a hidden hypno-tron screen item that can be placed on walls, only obtainable through an admin command. No use for now" */
-	public static com.mojang.brigadier.builder.LiteralArgumentBuilder<net.minecraft.commands.CommandSourceStack> command() {
-		return net.minecraft.commands.Commands.literal("hypnotron").requires(net.minecraft.commands.Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_ADMIN)))
-			.executes(x -> { give(x.getSource().getPlayerOrException(), item("hypnotron", 1)); return 1; });
-	}
 	static void init() {
 		Week.init();
 		net.blackmarket.companion.body.Present.watch(DOOR); net.blackmarket.companion.body.Present.watch(PUT);
@@ -205,7 +199,6 @@ public final class Decor {
 	}
 	/** (a click on yours: if it's on a door, that's the door) */
 	private static boolean through(ServerPlayer p, ServerLevel lv, Entity hit) {
-		if (Hypno.toggle(p, lv, hit)) return true;
 		for (Display.ItemDisplay d : lv.getEntitiesOfClass(Display.ItemDisplay.class, hit.getBoundingBox().inflate(1.5), d -> d.entityTags().contains(DOOR) && d.entityTags().contains("bm.hput_" + hit.getStringUUID()))) { open(p, lv, BlockPos.of(d.getSlot(0).get().get(DataComponents.CUSTOM_DATA).copyTag().getLongOr("door", 0))); return true; }
 		return false;
 	}

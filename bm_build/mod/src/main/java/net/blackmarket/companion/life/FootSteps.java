@@ -294,7 +294,7 @@ final class FootSteps {
 			}
 
 			// Periodic idle cozy standing/seated barefoot habits & sleepover cold toes
-			if (Life.now % 20 == 9 && !Barefoot.posed(f) && !Care.on(st) && !Lounge.on(st) && !HypnoFeet.stuck(f)) {
+			if (Life.now % 20 == 9 && !Barefoot.posed(f) && !Care.on(st) && !Lounge.on(st)) {
 				idleHabits(lv, st, f, t, at, inBlock, under);
 			}
 		}

@@ -224,13 +224,15 @@ public class BmDialogScreen extends MultiButtonDialogScreen {
 		b.text = trimComponent(words);
 		String said = b.text.getString();
 		b.who = BmMenus.followerIn(said);
-		if (b.who == null && (b.code < 100000 || b.code > 100199)) {
+		if (b.who == null && !titleMain.getString().endsWith("'s Accessories") && (b.code < 100000 || b.code > 100199)) {
 			// (an item it names: the coloured words, or all of it; skip Accessories hub/tab buttons so "Backpacks" doesn't show the Rat Pack icon)
 			for (Component p : kept) {
 				if (p.getStyle().getColor() == null) continue;
 				int c = p.getStyle().getColor().getValue() & 0xFFFFFF;
 				if (c == BmMenus.WHITE || c == BmMenus.GRAY || c == BmMenus.DARK_GRAY) continue;
-				b.item = BmMenus.itemNamed(strip(p.getString()));
+				String key = strip(p.getString());
+				if (key.equalsIgnoreCase("Backpacks")) continue;
+				b.item = BmMenus.itemNamed(key);
 				if (b.item != null) break;
 			}
 		}

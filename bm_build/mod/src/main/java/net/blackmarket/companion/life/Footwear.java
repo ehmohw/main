@@ -76,7 +76,7 @@ public final class Footwear {
 		ItemStack it = Seat.as(d, k + "_" + m); var was = it.getOrDefault(DataComponents.CUSTOM_MODEL_DATA, CustomModelData.EMPTY);
 		it.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(
 			Barefoot.floats(was.floats(), RoomShoes.length(who, key), 0, 0, 0, RoomShoes.finish(who, key), RoomShoes.jewel(who, key), 0),
-			List.of(RoomShoes.gold(who, key), RoomShoes.bell(who, key), HypnoFeet.dangling(f)),
+			List.of(RoomShoes.gold(who, key), RoomShoes.bell(who, key)),
 			was.strings(),
 			c == 0 ? List.of() : List.of(c, RoomShoes.second(who, key, c))));
 		set(d, it);
@@ -204,10 +204,8 @@ public final class Footwear {
 		if (d.day != Ties.today()) {
 			boolean first = d.day < 0; d.day = Ties.today(); if (d.next < Life.now) d.next = Life.now + 200 + Rooms.rnd(600);
 			float heat = heat(lv, f.blockPosition()); double socks = heat < 0.3 ? 0.85 : heat > 1.2 ? 0.2 : 0.55;
-			int hb = RoomShoes.hypnoBare(l.r.owner, l.r.key);
-			if (hb > 0) socks = Math.max(0.04, socks - hb * 0.14);   // "Barefoot & Hypnotized..." channel makes them prefer bare feet over socks!
 			int g = grime(l.r.owner, l.r.key);
-			d.want = hb >= 3 ? null : on != null && g < 2 && Life.chance(first ? 0.75 : g == 0 ? 0.6 : 0.35) ? on : !Life.chance(socks) ? null : pick(lv, l, on);
+			d.want = on != null && g < 2 && Life.chance(first ? 0.75 : g == 0 ? 0.6 : 0.35) ? on : !Life.chance(socks) ? null : pick(lv, l, on);
 			String id = l.r.owner + "|" + l.r.key; if (l.r.key.equals("keeper") && !RoomShoes.data.open.contains(id)) d.want = null;      // (hers come with the leather)
 			if (!first && RoomShoes.data.open.contains(id)) { choose(id); Barefoot.reshoe(f); }                       // (and another pair, on the rack for when it goes out)
 		}

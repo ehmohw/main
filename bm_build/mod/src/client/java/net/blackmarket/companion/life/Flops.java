@@ -53,14 +53,12 @@ public final class Flops {
 				} else f.was = 0;
 				f.now = 0; f.bare = true; continue;
 			}
-			// Flip-flop & slipper dangling while lounging, sitting with legs up/kicking, or entranced in front of the Hypno-Tron
+			// Flip-flop & slipper dangling while lounging or sitting with legs up/kicking
 			ClientLife.State st = ClientLife.STATES.get(b.host);
 			boolean loungeDangle = st != null && (st.g.startsWith("sits/") || st.g.startsWith("shoes/") || (st.flags & 1024) != 0);
-			boolean tranceDangle = cmd != null && cmd.flags().size() > 2 && cmd.flags().get(2);
-			if ((loungeDangle || tranceDangle) && go <= 0.015) {
+			if (loungeDangle && go <= 0.015) {
 				boolean right = b.roles[i].equals("legr");
-				// Half-off trance dangle lifts one heel gently; lounging sways both soles loosely!
-				float sway = tranceDangle && !right ? 0f : 11f + 5f * (float) Math.sin(time * 0.14 + (right ? 0.0 : 1.9));
+				float sway = 11f + 5f * (float) Math.sin(time * 0.14 + (right ? 0.0 : 1.9));
 				f.now += (sway - f.now) * 0.28f;
 				f.hangs = false;
 				continue;

@@ -10,7 +10,7 @@ It takes the whole of the [feet] update out of the mod: its files, every line ta
 import glob, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); REALLY = '--really' in sys.argv
 SRC = HERE + '/mod/src/main/'
-FILES = [SRC + 'java/net/blackmarket/companion/life/' + n + '.java' for n in ('Barefoot', 'RoomShoes', 'ShoePose', 'Towels', 'Footwear', 'SockRun', 'Rack', 'Laundry', 'FootSteps', 'FootSpa', 'HypnoFeet')] + [SRC + 'resources/data/bmcompanion/shoes.txt', HERE + '/shoes_art.py', HERE + '/casual_art.py', SRC.replace('/main/', '/client/') + 'java/net/blackmarket/companion/life/Flops.java', HERE + '/tools/bots/shoes_check.js', HERE + '/mod/src/client/java/net/blackmarket/companion/mixin/client/ToesMixin.java']
+FILES = [SRC + 'java/net/blackmarket/companion/life/' + n + '.java' for n in ('Barefoot', 'RoomShoes', 'ShoePose', 'Towels', 'Footwear', 'SockRun', 'Rack', 'Laundry', 'FootSteps', 'FootSpa')] + [SRC + 'resources/data/bmcompanion/shoes.txt', HERE + '/shoes_art.py', HERE + '/casual_art.py', SRC.replace('/main/', '/client/') + 'java/net/blackmarket/companion/life/Flops.java', HERE + '/tools/bots/shoes_check.js', HERE + '/mod/src/client/java/net/blackmarket/companion/mixin/client/ToesMixin.java']
 TAG = re.compile(r'\s*(?://|#)\s*\[feet\](?: was: (.*))?\s*$')
 
 def lines(p):

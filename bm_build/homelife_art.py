@@ -157,19 +157,6 @@ def planner():
     e = [box((2, 1, 7), (14, 15, 9), 'C'), box((2.6, 1.6, 6.6), (13.4, 14.4, 7), 'w'), box((2.6, 12.8, 6.4), (13.4, 14.4, 6.7), 'r'), box((14, 3, 7.4), (15, 13, 8.6), 't'), box((14.9, 2.6, 7.6), (15.5, 3.4, 8.4), 'd')]
     for i, k in enumerate('PoYMLVh'): y = 11.3 - i * 1.4; e += [box((3.2, y, 6.45), (4.4, y + .9, 6.65), k), box((5, y + .3, 6.5), (12.4 - (i * 7 % 4), y + .55, 6.62), 'D')]
     return e + [box((6, .2, 6.7), (7, 1.7, 7.1), 'r')]
-def hypnotron():
-    """a screen in a heavy case, two dials and an aerial; the spiral on it never stops (textures/block/hypnotron.png)"""
-    e = [box((0, 1, 7), (16, 15, 9), 'D'), box((0, 0, 6.6), (16, 1.6, 9), 'd'), box((0, 13.4, 6.6), (16, 15, 9), 'd'), box((0, 1, 6.6), (1.6, 15, 9), 'd'), box((14.4, 1, 6.6), (16, 15, 9), 'd'), box((3, .3, 6.2), (4.4, 1.3, 6.7), 'V'), box((11.6, .3, 6.2), (13, 1.3, 6.7), 'y'), box((7.4, 15, 7.6), (8.6, 16, 8.4), 'S')]
-    return e + [{'from': [1.6, 1.6, 6.95], 'to': [14.4, 13.4, 7.05], 'light_emission': 15, 'faces': {'north': {'uv': [0, .6, 16, 15.4], 'texture': '#s'}}}]
-def spiral(n=24, size=32):
-    im = Image.new('RGBA', (size, size * n)); A, B, C = (150, 60, 235), (245, 235, 255), (40, 12, 84)
-    for f in range(n):
-        for y in range(size):
-            for x in range(size):
-                dx, dy = x - size / 2 + .5, y - size / 2 + .5; r = math.hypot(dx, dy); v = math.sin(2 * math.atan2(dy, dx) + r * .62 - f / n * 2 * math.pi)
-                k = max(0, min(1, v * 1.6 + .5)); base = tuple(int(C[i] + (A[i] - C[i]) * min(1, r / 11)) for i in range(3)); q = .86 if y % 2 else 1
-                im.putpixel((x, f * size + y), tuple(int((base[i] + (B[i] - base[i]) * k) * q) for i in range(3)) + (255,))
-    return im
 def pillow(): return [box((1, 3.4, 5.6), (15, 12.6, 10.4), 'w'), box((2, 2.6, 6.2), (14, 13.4, 9.8), 'w'), box((2.4, 4.6, 4.9), (13.6, 11.4, 11.1), 'w'), box((0.4, 2.8, 7.2), (2, 4.4, 8.8), 'e'), box((14, 2.8, 7.2), (15.6, 4.4, 8.8), 'e'), box((0.4, 11.6, 7.2), (2, 13.2, 8.8), 'e'), box((14, 11.6, 7.2), (15.6, 13.2, 8.8), 'e')]
 def candle(): return [mid(9, 2.8, 3.6, 'q'), mid(6, 2.6, 3, 'q'), mid(3.6, 3.6, 10, 'w'), box((9.6, 6, 7), (10.4, 9.2, 8.2), 'w'), mid(.6, 10, 11.2, 'd'), mid(1.5, 11, 13, 'o'), mid(.8, 12.6, 14.2, 'y')]
 
@@ -243,15 +230,6 @@ def apply(root):
         json.dump({'textures': {'c': 'bm:block/homelife', 'particle': 'bm:block/homelife'}, 'display': held(n), 'elements': e}, open(A + f'models/item/{n}.json', 'w'), separators=(',', ':'))
         json.dump({'model': {'type': 'minecraft:model', 'model': f'bm:item/{n}'}}, open(A + f'items/{n}.json', 'w'), separators=(',', ':'))
     lightsheet().save(A + 'textures/block/homelights.png'); json.dump({'animation': {'interpolate': True, 'frametime': 24}}, open(A + 'textures/block/homelights.png.mcmeta', 'w'))
-    spiral().save(A + 'textures/block/hypnotron.png'); json.dump({'animation': {'frametime': 2, 'interpolate': True}}, open(A + 'textures/block/hypnotron.png.mcmeta', 'w'))
-    json.dump({'textures': {'c': 'bm:block/homelife', 's': 'bm:block/hypnotron', 'particle': 'bm:block/homelife'}, 'elements': hypnotron()}, open(A + 'models/item/hypnotron.json', 'w'), separators=(',', ':')); json.dump({'model': {'type': 'minecraft:model', 'model': 'bm:item/hypnotron'}}, open(A + 'items/hypnotron.json', 'w'))
-    off = hypnotron(); off[-1] = {'from': [1.6, 1.6, 6.95], 'to': [14.4, 13.4, 7.05], 'faces': {'north': {'uv': [0, 0, 16, 16], 'texture': '#s'}}}                    # (switched off: a dark screen, a bit of light across it, and a dot gone out in the middle)
-    im = Image.new('RGBA', (32, 32))
-    for y in range(32):
-        for x in range(32): k = 1 if 9 < x + y < 14 or 16 < x + y < 18 else 0; im.putpixel((x, y), ((30, 26, 40) if not k else (52, 46, 68)) + (255,))
-    for x, y in ((15, 15), (16, 15), (15, 16), (16, 16)): im.putpixel((x, y), (96, 80, 130, 255))
-    im.save(A + 'textures/block/hypnotron_off.png')
-    json.dump({'textures': {'c': 'bm:block/homelife', 's': 'bm:block/hypnotron_off', 'particle': 'bm:block/homelife'}, 'elements': off}, open(A + 'models/item/hypnotron_off.json', 'w'), separators=(',', ':')); json.dump({'model': {'type': 'minecraft:model', 'model': 'bm:item/hypnotron_off'}}, open(A + 'items/hypnotron_off.json', 'w'))
     for s in LIGHTS:
         for long in (1, 3):
             n = f'home_lights_{s}_{long}'

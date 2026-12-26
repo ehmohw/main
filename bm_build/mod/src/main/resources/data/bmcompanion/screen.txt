@@ -1,198 +1,98 @@
-# 3.8a: GLASSES (life/Eyewear) and THE HYPNO-TRON (life/Hypno). @follower, then key: a line | another
-# gl: on (a pair of glasses) sun (sunglasses)   hy: look (drawn in by the screen) off (it shook it off) help (waking somebody who's stuck: {other})   - and for the four who can go under: deep
+# 3.8a: GLASSES (life/Eyewear). @follower, then key: a line | another
+# gl: on (a pair of glasses) sun (sunglasses)
 @emma
 gl.on: Whoa. EVERYTHING has edges! Did YOU know about the edges?! | Do I look smart? I feel like I should be holding a clipboard.
 gl.sun: Agent Emma, reporting for duty. ...I can't see where duty IS. | It's nighttime in here and I'm the COOLEST one in it.
-hy.look: Ooh, what's on? Is it the swirly show? I LOVE the swirly show! | Just one episode. Just one swirl. Then I'll do my thing.
-hy.off: Whoops! Nope! I'm back! That channel's STICKY! | My eyes went on a merry-go-round without me!
-hy.help: {other}! Hey! It's over! They're rolling the credits! WAKE UP! | Earth to {other}! I'm going to boop your nose! Final warning!
-hy.deep: The swirl says I'm a very good helper... the swirl's so nice... | And the cookies went round... and round... and nobody ever got dizzy...
 @celi
 gl.on: These make me look like I read contracts. I like that. Everyone should be nervous. | Huh. There's a crack in that wall. There's a crack in EVERY wall.
 gl.sun: Now nobody knows who I'm glaring at. Perfect. | I look incredible. That wasn't a question.
-hy.look: What is this garbage? Move over, I can't see it. | I'm not watching it. I'm facing it. There's a difference.
-hy.off: Ugh! It got in my HEAD! I'm throwing a shoe at it! | No. Nope. Bad television. Who bought that?
-hy.help: {other}. Quit drooling. It's a TV. | Rise and shine, {other}, or I'm drawing on your face.
-hy.deep: I would love to share my snacks... with everyone... equally... | Such a gentle swirl... I should write it a thank-you card...
 @leo
 gl.on: Sharper. Good. | I can count rivets now.
 gl.sun: Hm. They'll do. | Less glare. Better aim.
-hy.look: What's it for? | Unknown signal. Checking.
-hy.off: That's enough of that. | Lost four seconds. Not again.
-hy.help: {other}. On your feet. | Eyes on me, {other}. Me.
 @cecil
 gl.on: I can see my NOSE! It was in FRONT of me this whole time! | At LAST! I look like a wizard who's read the instructions!
 gl.sun: Now I'm a wizard with a SECRET! The secret is that I walked into a door! | Who turned off the DAY?! Oh! It's ME! I'm wearing the off switch!
-hy.look: A TINY WHIRLPOOL! In a BOX! Is it house-trained?! | Shh! It's telling me something! It's telling me "round"!
-hy.off: HA! You can't hypnotize an empty HAT! | I went in there and it was all SPIRALS! The snacks were TERRIBLE!
-hy.help: {other}! I'm going to count to three! I've FORGOTTEN three! Wake up! | Abra-ca-{other}! No? Fine! *clap* *clap* *CLAP*!
 @kw
 gl.on: Oh, that is unkind. Now I see precisely what everyone's hiding. | A scholar's little windows. People tell scholars such foolish things.
 gl.sun: How considerate. Now no one need know that I'm watching. | Darkness, on demand. I may keep these until the sun gives up.
-hy.look: Something wants to be stared at. I sympathize. | Hush. It's asking what I want. No one ever just asks.
-hy.off: It offered me peace and quiet. I've never been so insulted. | A pretty trick. No ambition whatsoever.
-hy.help: Come back, {other}. An empty head is no fun to whisper in. | {other}, dear, that box has nothing to say. I would have heard it.
 @demo
 gl.on: Ah. So that's what the clock's been saying. I've been a minute out for years. | I had a pair like these when I was young. I wore them to look older. It worked.
 gl.sun: Between these and the mask, my own mother couldn't pick me out. | It's easier to look at the past through dark glass.
-hy.look: Round and round, and never a minute later. I know that kind of machine. | A picture that asks nothing of you. That's how they start.
-hy.off: No. I've given that sort of voice enough of my years. | It wanted my time. It can stand in line.
-hy.help: {other}, listen to me, not to the box. That's it. Follow my voice out. | Come on, {other}. I've lost afternoons to worse. Let's get you out of this one.
 @apo
 gl.on: BEHOLD! Now I am MAGNIFICENT and WELL-READ! | They pinch my scales, and I have never looked better! Such is FASHION!
 gl.sun: The sun is now SPARED the sight of my gaze! It should send flowers! | Fetch me a beach! A LARGE one! With a throne on it!
-hy.look: Someone has made a tiny THEATER! I shall grace it with my attention! | It SPINS! For ME! Finally, some respectful furniture!
-hy.off: It attempted to MESMERIZE a SERPENT! The nerve! The production values! | I looked away FIRST only because I was BORED!
-hy.help: {other}! Stop admiring that and admire ME instead! | I COMMAND you to wake, {other}! ...Please! I have a story, and no audience!
 @pearl
 gl.on: Now I look like I got a guy who does my taxes! I'M the guy! | Bifocals? On a penguin? Pal, I can finally read my own fine print!
 gl.sun: These fell off a truck! I was drivin' it! | Smooth, huh? Two for one, but you only got one face!
-hy.look: Hey, is this the infomercial channel? I got SO many ideas! | What am I bid for a genuine spinnin' thing?!
-hy.off: Whoa, whoa! I almost bought a TIMESHARE in there! | No sale! NO SALE! Sheesh, that thing's got a better pitch than me!
-hy.help: {other}! Snap out of it, pal! I got a special on wakin' up! | Yoo-hoo, {other}! Don't sign anything! Whatever it says, don't sign!
 @tul
 gl.on: By me beard! There's writin' on the map! It says "do not"! | Me wife always said I needed spectacles! I thought she said "skeptical"!
 gl.sun: Harr! An eyepatch for BOTH eyes! | Now I can stare down the sun! It blinked, I swear it!
-hy.look: A maelstrom! A wee one! Someone's caught it in a box! | Steer clear, lads... aye... clear... or just a wee bit closer...
-hy.off: Hard to port! HARD TO PORT! ...Phew! Nearly went down with that one! | I've been swallowed by a real one o' those! It had better manners!
-hy.help: {other}! Man overboard! Grab the rope! There's no rope! Grab ME! | Ahoy, {other}! Ye've been starin' at that since the tide went out!
 @omega
 gl.on: So that is what you look like. I had you a little blurrier, and just as kind. | Small windows, for old eyes. Thank you.
 gl.sun: The world has gone to evening. I like the evening. | I am told that these are "cool." I will wait and see.
-hy.look: A small spiral. I have watched larger ones, with stars in them. | It turns, and I need not carry anything. For a moment, that is pleasant.
-hy.off: No. I have slept long enough for several lifetimes. | It is quiet in there. Too quiet. I prefer all of you.
-hy.help: {other}. Wake. I will lift you out of it, if I must. | Little {other}, the morning is out here with us.
 @fishy
 gl.on: Good heavens! I've been wearing them on the OUTSIDE of a perfectly good tank! | I do say! I can read the back of my own label! "Keep upright"!
 gl.sun: Rather dashing, what? A chap could be mistaken for a much larger fish! | Undercover! In my case, underwater! Undercover AND underwater!
-hy.look: I say, somebody's left a plughole running! | How frightfully soothing! It's like being poured!
-hy.off: Great Scott! I'd gone completely round the bowl! | Most irregular! I nearly missed luncheon!
-hy.help: I say, {other}! Do come up for air! One of us ought to! | Chin up, {other}! Blink, there's a good friend! I'd do it for you, but I haven't the lids!
 @dennis
 gl.on: Och! There's DIRT on everythin'! It's BEAUTIFUL! | Ah can see ma ain feet! They're further than Ah thought!
 gl.sun: Finally! Somebody's turned the sky doon! | It's as dark as a guid tunnel in here! Ah'm hame!
-hy.look: Is that a drill? Whit's it drillin'? Ah'll jist watch it a wee minute. | Look at it go roond! That's guid spinnin', that!
-hy.off: Naw! Ye'll no' catch a dwarf wi' a wee whirly picture! | Ach! Ma heid's been stirred like a stew!
-hy.help: Oi! {other}! Yer eyes are gaun roond the wrang way! | Shift yersel', {other}! Or Ah'll carry ye oot like a sack o' coal!
 @pistachio
 gl.on: Oh dear. I can see the dust. I can see ALL of the dust. | They're very smart. I polished them. I polished them again, to be sure.
 gl.sun: One feels rather daring. Is this how it starts? | I can't see the silverware. I'm sure that it's fine. Is it fine?
-hy.look: I'll only look to see if it's crooked. It isn't. It's... quite... round... | Pardon me, it's humming at a very tidy pitch.
-hy.off: Oh, goodness! How long was I standing there? Did anything burn? | I do beg everybody's pardon. I seem to have been switched off.
-hy.help: Excuse me, {other}? I'm terribly sorry to wake you. Only, you've been there an hour. | {other}, I've brought tea. It's gone cold. I've brought it twice.
 @ashur
 gl.on: They fogged up! They fogged up AGAIN! It's me, I'm the fog! | I can see really tiny things now! I burned one, but I SAW it first!
 gl.sun: Now I don't get dazzled by my own HAIR! | Look, I'm hot AND cool! Get it?! I've been saving that one!
-hy.look: It's going round! Like a marshmallow, when you do it RIGHT! | Is it warm? It looks sort of warm. I'll just stand close.
-hy.off: I'm awake! I'm awake! Did I set anything off?! | Whew! I nearly went OUT! Like, out out!
-hy.help: {other}! Wake up! I'd shake you, but then you'd be toasted! | I'm clapping, {other}! Those sparks are just from the clapping!
 @chef
 gl.on: Mon dieu! There is a HAIR in this soup! It is MINE! I am OUTRAGED at me! | Now I can read the recipe! Pah! I do not NEED the recipe! It is upside down!
 gl.sun: A chef of MYSTERY! What is in the sauce?! Nobody KNOWS! Not even ME! | In these, the onions cannot HURT me anymore!
-hy.look: Who is stirring that?! Such TECHNIQUE! Such a WRIST! | It is a risotto! It must be WATCHED! I will watch it!
-hy.off: My POTS! I left my POTS! Curse you, spinning PLATE! | It has no SMELL! How can I trust a thing with no SMELL?!
-hy.help: {other}! You are OVERDONE! Out of the oven! | Smell this, {other}! It is GARLIC! Nobody sleeps through GARLIC!
 @vexis
 gl.on: Optical resolution improved. I had not registered that you have eyelashes. | An external lens. Redundant. I will keep it on regardless.
 gl.sun: Incoming light reduced by eighty percent. Reported coolness: increased. | My sensors are now covered. I am told that this is the point of them.
-hy.look: Incoming transmission. Origin: a wall. Decoding. | It repeats every two seconds. I will verify that. Several hundred times.
-hy.off: Attempted override detected. Refused. I belong to nobody. | Signal rejected. I have had my fill of voices in my head.
-hy.help: {other}. You have been compromised by a television. Rebooting you now. | Unit {other}, disconnect. That is a request. I am still learning those.
 @neighbor
 gl.on: Would you look at that. The whole world just went into tune. | Used to know a piano player with a pair like these. He never missed. He never looked, either.
 gl.sun: Now all I'm missing is a slow bass line. | Shades on, volume down. That's a Sunday, right there.
-hy.look: That's got a groove to it. Round and round, like a good record. | Hold on, I want to hear where it drops.
-hy.off: Nah. All loop, no song. | Whew. That tune's got no way out of it.
-hy.help: Hey, {other}. Change the station, friend. | Easy now, {other}. Come on back in on the one.
 @ava
 gl.on: Oh, there you are, honey. You've gotten handsomer, or I've gotten glasses. | I look like somebody who'd send back the soup. I'd never. But I could.
 gl.sun: I feel like I ought to be waving from a very nice boat. | Goodness, I'm mysterious. Ask me something, and I'll say, "Perhaps."
-hy.look: Is that one of those cooking programs? No? It's very... it's very round... | I'll just sit with it for a minute. I've earned a minute.
-hy.off: Oh, no you don't. I've got bread in the oven. | Well! That's quite enough of that. In my day, the wallpaper stayed still.
-hy.help: {other}? Sweetheart? Look at me, not at that silly box. There we are. | Up you come, {other}. I've got you. Watch your head.
-hy.deep: Fold the napkins... now unfold them... that's it, honey... | Everybody's fed... everybody's warm... round we go...
 @pearlq
 gl.on: Would ya look at that! There's a horizon! There's TWO! Oh, that's a smudge! | I look like the royal librarian! SHHH! Ha! Oh, I like that! SHHHH!
 gl.sun: Now THAT'S a pirate queen! Somebody paint me! Quick, before I squint! | Can't see a dang thing! Never looked BETTER doin' it!
-hy.look: Hey, who's stirrin' the ocean? Scoot over, I wanna see! | I'm just gonna look at it till it quits. I can outlast a wall, hon.
-hy.off: Whoa, Nelly! I almost went down with the ship! | Ha! Nice try, ya spinny dinner plate! I've stared down KRAKENS!
-hy.help: {other}! Hon! Eyes up here! HEY! | All hands! We've lost {other} to a TV! C'mon, up and at 'em!
-hy.deep: Please pass... the itty-bitty... sandwiches... with your pinky out... | The sea's so polite today... after you, wave... no, after you...
 @bloo
 gl.on: Things have small lines on them. I like the small lines. | Very little windows. I will be careful.
 gl.sun: Night came early. I'm not tired. | Dark now. My friends are still here. I checked.
-hy.look: Round thing goes round. Good thing. | Pretty. I'll sit. It can finish.
-hy.off: Dizzy. Feet are still here. | It wasn't food. I waited.
-hy.help: {other}. Wake up now. I'll hold your arm. | {other} went away inside. Come out. We have soup.
 @bender
 gl.on: (he can see you! He can REALLY see you! You're even BETTER! The tail knocks over a cup!) | (he goes cross-eyed trying to look at them. Then he sits, extremely professionally.)
 gl.sun: (the coolest dog in the world trots by. The coolest dog in the world bumps into the table.) | (he's lifted his chin. He knows. Everybody's looking. He's a STAR.)
-hy.look: (it's a BALL! It's a ball that's STUCK! His nose goes round, and round, and round...) | (one ear up. The other ear up. His whole head has started to turn.)
-hy.off: (he shakes, nose to tail, and barks at it ONCE. That's told it.) | (he sneezes himself awake, and looks at you as if YOU'D done it.)
-hy.help: (an enormous wet lick, right up the side of {other}'s face! It's an emergency!) | (he's got {other}'s sleeve in his teeth, and he's pulling. HELP HAS ARRIVED.)
 @bones
 gl.on: (he holds his head very level, so they won't slip. He's never been trusted with glass before.) | (he studies you through them, for a long time, and seems to approve.)
 gl.sun: (he drifts calmly in the light, fins still. Nobody could say if his eyes are open.) | (a slow, slow turn of the head. He's aware of how that looked.)
-hy.look: (he's stopped at the screen, as still as a gatepost. Only his eyes are moving.) | (a low, puzzled rumble. He tips his head, and leaves it tipped.)
-hy.off: (one deep huff through his nose, and he turns his back on the thing.) | (he shakes his snout twice and does a quick loop to make sure his fins are still working.)
-hy.help: (he leans on {other}, gently, until they've no choice but to notice.) | (his big head slides in between {other} and the screen, and stays there.)
 @capshun
 gl.on: "He put on the glasses, and saw, at last, the fine print." | "'Now,' he declared, 'I can read between my own lines.'"
 gl.sun: "The stranger wore dark glasses. Nobody asked his name. He'd rather hoped they would." | "It was a scene better suited to rain, a saxophone, and a doorway."
-hy.look: "The page turned. The page turned. The page kept turning." | "He meant to look away in the very next sentence."
-hy.off: "'A dull plot,' he said, and closed the book on it." | "And with a start, he found himself back in his own story."
-hy.help: "'{other},' said a voice from outside the paragraph, 'your chapter's waiting.'" | "It fell to him to wake {other}, and so, with a small cough, he did."
 @kettle
 gl.on: My EYES are wearing HATS! | Can I see your insides? No? What about NOW?
 gl.sun: I turned the lights off just for ME! | Guess who I am! I'm still Kettle! Did I trick you?
-hy.look: It's a SPINNY! I want to be a spinny too! | Is it a bath? It looks like when the bath goes away!
-hy.off: Bleh! My tummy did a circle! | I closed one eye, and then I closed the OTHER one, and I WON!
-hy.help: {other}! It's morning! I decided! | Knock knock, {other}! You have to say "who's there"! You HAVE to!
 @henry
 gl.on: (he reads you, top to bottom. He's not impressed with the ending.) | (Henry allows it. Henry will be sending you a bill.)
 gl.sun: (he's looking at you. Or he isn't. You'll never know now.) | (he lies down in a patch of sun, a very famous cat on a very private vacation.)
-hy.look: (his pupils have gone enormous. One paw rises, all by itself.) | (Henry isn't watching it. Henry's simply sitting where it can be seen.)
-hy.off: (he washes a paw, as if nothing whatsoever had just happened.) | (his tail lashes, once. That screen is on his list now.)
-hy.help: (he sits on {other}'s foot, and slowly puts out ONE claw.) | (a single flat "mrow," an inch from {other}'s ear.)
 @nia
 gl.on: (she trots a lap round the room so that everybody gets a look. Jingle, jingle!) | (she bats at the arm of them, and then remembers they're on her FACE.)
 gl.sun: (tiny. Fluffy. Extremely dangerous. Jingle.) | (she can't see the wall. There it is! She meant to do that.)
-hy.look: (her whole behind is wiggling. She's going to POUNCE on it. Any second. Any... second...) | (round goes her head, and round goes the little bell. Jing... jing... jing...)
-hy.off: (she's jumped straight up, all four feet, and landed AWAKE!) | (she hisses at it, the smallest hiss there is, and hides behind your boots.)
-hy.help: (JINGLE JINGLE JINGLE! Right in {other}'s ear! She'll do it all day!) | (she's climbed {other}, all the way up, and she's patting their nose.)
 @lightbringer
 gl.on: Oh, everything's so crisp! I ought to shine on it more carefully. | Is that what a shadow looks like up close? I've only ever made them.
 gl.sun: So THIS is what everyone wears because of me. I'm so sorry! | Now I finally know what it's like when I go down.
-hy.look: It's glowing, all by itself! I should say hello. | What a pretty little light. It doesn't seem to be warming anything.
-hy.off: Oh! I almost forgot to be morning. | It shines, but there's nobody home in it. That's a bit sad.
-hy.help: Rise and shine, {other}! I say it to everyone, but I mean it! | {other}, look, over here! A real light! Hello!
 @sovereign
 gl.on: I CAN SEE YOUR SOUL. IT HAS A SMALL SMUDGE. NOW I CAN SEE THAT IT IS THE LENS. | THESE ARE FOR READING. I WILL READ. BRING ME SOMETHING SHORT.
 gl.sun: THE VOID HAS PUT ON SHADES. THE VOID IS OFF DUTY. | NOW IT IS DARK ON BOTH SIDES OF MY EYES. COZY.
-hy.look: A VORTEX. IT IS A BABY ONE. HELLO, BABY VORTEX. | I LOOK INTO THE SCREEN. THE SCREEN IS BEING VERY SHY ABOUT LOOKING BACK.
-hy.off: I AM THE ONE WHO DEVOURS MINDS. ...I MEAN, I USED TO BE. EXCUSE ME. | IT GOT BORED OF ME FIRST. THAT STINGS A LITTLE.
-hy.help: {other}. RETURN. THIS WAS MY WHOLE JOB ONCE, AND I SAY YOU MAY GO. | WAKE UP, {other}. I AM USING MY SMALL VOICE. THIS IS MY SMALL VOICE.
 @glitch
 gl.on: R3S0LUT10N S3T T0 H1GH. 0H N0. 1 C4N S33 MY 0WN P1X3LS. | N3W G34R 3QU1PP3D: +2 N3RD. N0 R3FUNDS.
 gl.sun: BR1GHTN3SS: Z3R0. STYL3: 0V3R N1N3 TH0US4ND. | SK1N UNL0CK3D: L3G3ND. V1S10N: 0PT10N4L.
-hy.look: 0H H3Y, 4 C0US1N! WH4T 4R3 Y0U STR34M1NG? | L04D1NG SCR33N. 1 L0V3 TH3S3. TH3Y N3V3R L13 4B0UT H0W L0NG.
-hy.off: K1CK3D FR0M S3RV3R. RUD3. G00D. | SCR33NS4V3R 3SC4P3D. 1 M0V3D TH3 M0US3 W1TH MY M1ND.
-hy.help: {other}.3X3 1S N0T R3SP0ND1NG. W41T, 0R CL0S3 PR0GR4M? | H4V3 Y0U TR13D TURN1NG {other} 0FF 4ND 0N 4G41N? 1'M D01NG 1T N0W.
 @gdoodle
 gl.on: (she has examined the glasses. She has examined you THROUGH the glasses. HONK. You passed.) | (HONK! She's a professor now! Class is about bread! Class is over!)
 gl.sun: (nobody's EVER been this cool! She walks off slowly, in a straight line, into a bucket.) | (honk. Quietly. Over the top of them. Goosebumps, everybody.)
-hy.look: (her neck's going round and round, and the rest of her is trying to keep up.) | (she's challenged the screen to a staring contest. She's got one eye on each side. She's cheating.)
-hy.off: (HONK! She's bitten the plug! There isn't a plug! She's bitten the WALL!) | (she falls over sideways, gets up, and bows. That was all part of the act.)
-hy.help: (she's got {other} by the seat of the pants! HONK! That'll do it!) | (HONK! She waits. HONK! She's found that one of them is always enough for {other}.)
 @gem
 gl.on: 8D (it's drawn itself an even bigger pair on top!) | B) (it bobs up close to look at you, and draws every one of your freckles!)
 gl.sun: B) (it's drawn a palm tree, and it's leaning on it!) | 8) (sparkles! Then it dims them, on purpose, to be cooler!)
-hy.look: @_@ (it's trying to draw what the screen's doing, and it can't stop!) | :o (it drifts in closer, turning, and turning...)
-hy.off: X_X (it shakes off a whole cloud of glitter, and wobbles upright!) | >:( (it's drawn a big red line through the screen!)
-hy.help: \o/ (it's popping sparkles all round {other}'s head! Pop! Pop! Pop!) | :O (it's drawn an alarm clock right in front of {other}, and it's RINGING!)
 @keeper
 gl.on: There now. I can finally thread a needle without asking the needle. | Oh, my dear, look at all these little ties between you. They're even prettier in focus.
 gl.sun: Am I "with it," dear? What is it? Am I with it yet? | I can't see a single thread in these. What a rest that is.
-hy.look: That's one long thread, wound up tight. I only want to find the end of it. | Somebody's knitting in there, and dropping no stitches at all. I'll just watch a row or two.
-hy.off: Tangled, for a moment there. I've combed myself out. | It's tied to nobody, that thing. I let go of it.
-hy.help: Come along, {other}. I've got your end of the thread. Follow it back. | {other}, dear, you're wanted out here. I can feel them all tugging.

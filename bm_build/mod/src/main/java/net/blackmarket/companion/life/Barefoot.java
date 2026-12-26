@@ -85,7 +85,7 @@ public final class Barefoot {
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(s -> { if (Roster.ready()) tick(); if (Life.now % 6000 == 7) RoomShoes.save(); });
 	}
 
-	static void stopping() { for (Pair p : List.copyOf(PAIRS.values())) on(p, false); PAIRS.clear(); NEXT.clear(); FootSteps.stopping(); FootSpa.stopping(); HypnoFeet.stopping(); SockRun.stopping(); Rack.stopping(); Towels.stopping(); RoomShoes.save(); }
+	static void stopping() { for (Pair p : List.copyOf(PAIRS.values())) on(p, false); PAIRS.clear(); NEXT.clear(); FootSteps.stopping(); FootSpa.stopping(); SockRun.stopping(); Rack.stopping(); Towels.stopping(); RoomShoes.save(); }
 
 	// ------------------------------------------------------------------------------------------------ who, and in what
 	static SitPose.Rig rig(String key, String leg) { return SitPose.rig(key, leg); }
@@ -110,7 +110,7 @@ public final class Barefoot {
 
 	/** everything as it was: shoes on, and nothing of ours left standing anywhere that's loaded */
 	private static int clear(net.minecraft.server.MinecraftServer s) {
-		int n = PAIRS.size() + FootSteps.clearAll() + FootSpa.clearAll() + HypnoFeet.clearAll();
+		int n = PAIRS.size() + FootSteps.clearAll() + FootSpa.clearAll();
 		for (Pair a : List.copyOf(PAIRS.values())) on(a, false);
 		PAIRS.clear(); NEXT.clear();
 		right();
@@ -401,7 +401,7 @@ public final class Barefoot {
 			for (int n = 0; n < 2; n++) { bare(a, n); stand(a, n, 1); }
 			a.now = At.OFF;
 		} else Life.gesture(st.f, ShoePose.name(false, true, left, r), ShoePose.TIMES.end + 12, -1);
-		a.wear = Life.now + 12000 + ThreadLocalRandom.current().nextInt(16000) + RoomShoes.hypnoBare(who, st.r.key) * 6000;
+		a.wear = Life.now + 12000 + ThreadLocalRandom.current().nextInt(16000);
 		return true;
 	}
 	private static boolean open(ServerLevel level, BlockPos b) { return level.getBlockState(b).getCollisionShape(level, b).isEmpty(); }
@@ -644,10 +644,10 @@ public final class Barefoot {
 		ItemStack it = Seat.as(d, want);
 		var was = it.getOrDefault(DataComponents.CUSTOM_MODEL_DATA, net.minecraft.world.item.component.CustomModelData.EMPTY);
 		int sole = FootSteps.soleState(a.f), fin = RoomShoes.finish(a.who, a.st.r.key), jwl = RoomShoes.jewel(a.who, a.st.r.key);
-		boolean bell = RoomShoes.bell(a.who, a.st.r.key), dangle = HypnoFeet.dangling(a.f);
+		boolean bell = RoomShoes.bell(a.who, a.st.r.key);
 		it.set(DataComponents.CUSTOM_MODEL_DATA, new net.minecraft.world.item.component.CustomModelData(
 			floats(was.floats(), a.len[foot], a.wigAt, a.wigTicks, sole, fin, jwl, a.wigMode),
-			List.of(RoomShoes.gold(a.who, a.st.r.key), bell, dangle),
+			List.of(RoomShoes.gold(a.who, a.st.r.key), bell),
 			was.strings(),
 			c == 0 ? List.of() : List.of(c, RoomShoes.second(a.who, a.st.r.key, c))));
 		var acc = (net.blackmarket.companion.mixin.ItemDisplayAccess) d;
@@ -722,7 +722,7 @@ public final class Barefoot {
 		if (Life.now % 20 == 11) right();
 		if (Life.now % 40 == 13) Footwear.racks();
 		SockRun.run(); Footwear.hands();
-		if (!RoomShoes.disabled()) { FootSteps.tick(); FootSpa.tick(); HypnoFeet.tick(); }
+		if (!RoomShoes.disabled()) { FootSteps.tick(); FootSpa.tick(); }
 		if (Life.now % 20 == 5) LITTER.removeIf(x -> { if (!x.f.isRemoved() && x.f.isAlive() && Life.now - x.since < 48000) return false; x.gone(); return true; });
 		for (Pair a : List.copyOf(PAIRS.values())) {
 			if (PAIRS.get(a.f) != a) continue;

@@ -34,12 +34,11 @@ public final class Trance {
 
 	static final String TAG = "bm.trance";
 	private static final Set<String> DEEP = Set.of("emma", "ava", "celi", "pearlq");
-	private static final class T { int until, swings, last = -1000, say, sway; boolean shook, deep; int till; String off = "w.off"; boolean hush; UUID owner; List<Display.ItemDisplay> heads = List.of(); int looked = -1000; }
+	private static final class T { int until, swings, last = -1000, say, sway; boolean shook, deep; UUID owner; List<Display.ItemDisplay> heads = List.of(); int looked = -1000; }
 	private static final Map<TamableAnimal, T> ON = new HashMap<>();
 	private static boolean mine;                                    // (a line of ours: let through)
 	private static final Map<String, String[]> HEADS = new HashMap<>();
-	static void stopping() { ON.clear(); OUT.clear(); }
-	private static final List<TamableAnimal> OUT = new ArrayList<>();
+	static void stopping() { ON.clear(); }
 
 	/** (Chatter) one that's gone under says only what we give it */
 	static boolean mute(Entity host) { return !mine && host.entityTags().contains(TAG); }
@@ -97,23 +96,6 @@ public final class Trance {
 		if (DEEP.contains(i.key()) && t.swings >= 3) { under(p, f, t); return; }
 		t.shook = false; t.until = Life.now + (t.swings > 1 ? 60 : 40);
 		if (st != null && !Life.busy(st)) Life.gesture(f, "tilt", 36, p.getId());
-	}
-
-	// ---------------------------------------------------------------- (Hypno) a screen, in place of the watch
-	static boolean deep(String key) { return DEEP.contains(key); }
-	static boolean on(TamableAnimal f) { return f.entityTags().contains(TAG); }
-	/** its eyes on the screen for so long; and then it shakes it off (aloud, or not) */
-	static void stare(TamableAnimal f, UUID owner, int ticks, boolean aloud) { T t = ON.computeIfAbsent(f, x -> new T()); if (t.deep) return; t.owner = owner; t.shook = false; t.until = Life.now + ticks; t.last = Life.now; t.off = "hy.off"; t.hush = !aloud; }
-	/** ...or it doesn't: for that long, unless it's woken */
-	static void sink(ServerPlayer p, TamableAnimal f, UUID owner, int ticks) { T t = ON.computeIfAbsent(f, x -> new T()); if (t.deep) return; t.owner = owner; t.till = Life.now + ticks; t.off = "hy.off"; t.deep = true; t.until = Integer.MAX_VALUE; t.say = Life.now + 100; t.sway = Life.now + 20; f.addTag(TAG); f.addTag("bm.lfz"); if (p != null && p.distanceTo(f) < 16) Speech.note(p, f, Component.literal("pet to wake").withColor(0xC8A0FF)); }
-	/** (nobody's petted it: it was shaken, or the thing's been switched off) */
-	static void rouse(ServerPlayer p, TamableAnimal f, boolean aloud) {
-		T t = ON.remove(f); if (t == null && !on(f)) return;
-		if (t != null && t.heads.isEmpty() && Crew.info(f) != null) t.heads = heads(f, Crew.info(f).key());
-		clear(f, t);
-		if (Life.STATES.get(f) instanceof Life.S st) { Life.gesture(f, "shake", 26, -1); Life.face(f, st.r, "surprised", 60); }
-		Life.particles(f, "minecraft:poof", 5);
-		if (aloud && p != null) say(p, f, DEEP.contains(Crew.info(f).key()) ? "w.woke" : "hy.off", Chatter.Kind.ANSWER, null);
 	}
 
 	private static void under(ServerPlayer p, TamableAnimal f, T t) {
@@ -194,7 +176,6 @@ public final class Trance {
 			if (e.getValue().owner != null) t.owner = e.getValue().owner.getUUID();
 			ON.put(e.getKey(), t);
 		}
-		for (TamableAnimal f : List.copyOf(OUT)) if (f.isAlive()) { T t = new T(); ON.put(f, t); rouse(f.getOwner() instanceof ServerPlayer p ? p : Rooms.lord(f), f, true); } OUT.clear();
 		for (var it = ON.entrySet().iterator(); it.hasNext(); ) {
 			var e = it.next();
 			TamableAnimal f = e.getKey(); T t = e.getValue();
@@ -202,7 +183,6 @@ public final class Trance {
 			var i = Crew.info(f);
 			if (i == null) { it.remove(); continue; }
 			if (Life.now - t.looked > 20) { t.looked = Life.now; t.heads = heads(f, i.key()); }
-			if (t.deep && t.till > 0 && Life.now >= t.till) { it.remove(); OUT.add(f); continue; }
 			boolean on = Life.now < t.until;
 			for (Display.ItemDisplay d : t.heads) if (d.isAlive()) face(d, on);
 			ServerPlayer p = t.owner == null ? null : s.getPlayerList().getPlayer(t.owner);
@@ -211,13 +191,12 @@ public final class Trance {
 				if (st != null && !st.act.isEmpty()) Life.end(st);
 				if (st != null && Life.now >= t.sway && !Life.busy(st)) { t.sway = Life.now + 100; Life.gesture(f, "dance_sway", 104, -1); }
 				if (Life.now % 12 == 0 && f.level() instanceof ServerLevel) Life.particles(f, "minecraft:enchant", 1);
-				if (p != null && Life.now >= t.say) { t.say = Life.now + 260 + f.getRandom().nextInt(240); if (p.distanceTo(f) < 20 && Chatter.still(p)) say(p, f, t.till > 0 && Life.chance(0.5) && Dangers.has(i.key(), "hy.deep") ? "hy.deep" : "w.deep", Chatter.Kind.ANSWER, null); }
+				if (p != null && Life.now >= t.say) { t.say = Life.now + 260 + f.getRandom().nextInt(240); if (p.distanceTo(f) < 20 && Chatter.still(p)) say(p, f, "w.deep", Chatter.Kind.ANSWER, null); }
 			} else if (!on && !t.shook) {
 				t.shook = true;
 				if (st != null && !Life.busy(st)) Life.gesture(f, "shake", 22, -1);
 				Life.particles(f, "minecraft:poof", 3);
-				if (p != null && !t.hush) say(p, f, t.off, Chatter.Kind.ANSWER, null);
-				t.off = "w.off"; t.hush = false;
+				if (p != null) say(p, f, "w.off", Chatter.Kind.ANSWER, null);
 			} else if (!on && Life.now - t.last > 200) it.remove();
 		}
 	}

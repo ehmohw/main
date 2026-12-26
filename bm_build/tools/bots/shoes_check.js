@@ -105,7 +105,6 @@ const ME = process.env.BM_BOT || 'TestRat';
     // out with you: in them, and in her day clothes
     await run('bm nothing'); await call('av_locket', 'avpet'); ok('out with you in them', await wait(20000, async () => /^(sandal|flip|slipper)_av/.test(await model('avp_legr')) && /^(sandal|flip|slipper)_av/.test(await model('avp_legl')), 300), await model('avp_legr') + ' ' + await model('avp_legl')); ok('and the day clothes', /^casual/.test(await model('avp_body')), await model('avp_body')); ok('nothing of hers left behind', !(await pr(/_av_leg|down_/)).length, (await pr(/_av_leg|down_/)).map(q => q[0]).join(' '));
     await run('bmcompanion lounge off'); await sleep(1800); ok('switched off: shoes, and her gown', /^av_legr/.test(await model('avp_legr')) && /^av_body/.test(await model('avp_body')) && /^em_leg/.test(await model('ep_legr')), [await model('avp_legr'), await model('avp_body'), await model('ep_legr')].join(' ')); ok('nothing left', !(await pr(/shoe|off_|down_/)).length); await run('bmcompanion lounge on');
-    await run(`execute as ${ME} run bmcompanion hypnotron`); await sleep(400); ok('a hypno-tron screen', /count|passed/i.test(await run(`execute if items entity ${ME} container.* paper[custom_data~{bmdecor:"hypnotron"}]`)));
   } else if (WHAT === 'keeper') {
     const F = 'tkp_footr', flat = async (x, z, bio) => { await run(`fillbiome ${x - 20} ${Y - 4} ${z - 20} ${x + 20} ${Y + 8} ${z + 20} minecraft:${bio}`); };
     await flat(X, Z, 'plains'); await run(`fill ${X - 20} ${Y - 1} ${Z - 20} ${X + 20} ${Y - 1} ${Z + 20} minecraft:sand`);
