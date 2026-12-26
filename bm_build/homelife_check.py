@@ -10,7 +10,7 @@ if '--leet' in sys.argv:
         elif who == 'glitch' and ': ' in l and l[0] != '#' and not l.startswith(('hd.as', 'hw.gift')): k, v = l.split(': ', 1); l = k + ': ' + ''.join(p if p.startswith('{') else p.upper().translate(M) for p in re.split(r'(\{\w+\})', v))
         out.append(l)
     s = '\n'.join(out); open(F, 'w', encoding='utf-8').write(s)
-SLOTS = {'hy.help': 'other', 'wk.on': 'what', 'mr.in': 'other', 'mr.ow': 'other', 'pf.hit': 'other', 'tk.ask': 'other trick', 'tk.good': '', 'tk.not': '', 'tk.treat': 'other', 'tk.belly': 'other', 'tk.do': 'other', 'tk.no': 'other', 'hd.gift': 'other', 'hd.ta': 'other', 'hd.boo': 'costume', 'hd.trick': 'other', 'hd.treat': 'other', 'wd.mob': 'mob', 'sg.pair': 'other', 'ty.say': 'other', 'sk.see': 'other', 'hw.in': 'other gift', 'hw.ta': 'other', 'rg.miss': 'what', 'rm.tell': 'what', 'rm.no': 'other'}
+SLOTS = {'wk.on': 'what', 'mr.in': 'other', 'mr.ow': 'other', 'pf.hit': 'other', 'tk.ask': 'other trick', 'tk.good': '', 'tk.not': '', 'tk.treat': 'other', 'tk.belly': 'other', 'tk.do': 'other', 'tk.no': 'other', 'hd.gift': 'other', 'hd.ta': 'other', 'hd.boo': 'costume', 'hd.trick': 'other', 'hd.treat': 'other', 'wd.mob': 'mob', 'sg.pair': 'other', 'ty.say': 'other', 'sk.see': 'other', 'hw.in': 'other gift', 'hw.ta': 'other', 'rg.miss': 'what', 'rm.tell': 'what', 'rm.no': 'other'}
 MUST = {'tk.ask': 'trick', 'wd.mob': 'mob', 'hd.boo': 'costume', 'hw.in': 'gift', 'rg.miss': 'what', 'rm.tell': 'what'}
 D = {}; who = ''; bad = 0
 def no(*a):
@@ -22,14 +22,14 @@ for l in s.split('\n'):
         k, v = l.split(': ', 1)
         if k in D[who]: no('twice', who, k)
         D[who][k] = v.split(' | ')
-keys = set(D['emma']) - {'hy.deep'}; print(len(D), 'followers,', len(keys), 'keys,', sum(len(v) for d in D.values() for v in d.values()), 'lines')
+keys = set(D['emma']); print(len(D), 'followers,', len(keys), 'keys,', sum(len(v) for d in D.values() for v in d.values()), 'lines')
 T = {m for m in re.findall(r'^@(\w+)$', open(os.path.join(os.path.dirname(F), 'ties.txt'), encoding='utf-8').read(), re.M)} - {'wish'}
 PET = {'tk.do', 'tk.no'}; ASK = {'tk.ask', 'tk.good', 'tk.not'}
 if set(D) != T: no('who', set(D) ^ T)
 ANIMALS = {'bender', 'bones', 'henry', 'nia', 'gdoodle'}; seen = {}
 for w, d in D.items():
     want = keys if not N else (keys - ASK) | PET if w in ANIMALS else keys
-    if set(d) - {'sg.two', 'hy.deep'} != want: no(w, 'keys', want ^ set(d))
+    if set(d) - {'sg.two'} != want: no(w, 'keys', want ^ set(d))
     for k, v in d.items():
         if k in ('hd.as', 'hw.gift'):
             i, n = v[0].split('=')

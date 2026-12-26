@@ -32,6 +32,7 @@ final class RoomShoes {
 		Map<String, String> worn = new HashMap<>();
 		Map<String, Footwear.Pair> socks = new HashMap<>();
 		Map<String, Long> ran = new HashMap<>(), out = new HashMap<>(), flowerDay = new HashMap<>();
+		Map<String, Integer> tread = new HashMap<>(), serial = new HashMap<>(), finish = new HashMap<>(), jewel = new HashMap<>();
 		Map<String, String> leg = new HashMap<>();
 		Map<String, Integer> polish = new HashMap<>();
 		Set<String> gold = new HashSet<>();
@@ -54,6 +55,7 @@ final class RoomShoes {
 	static void load(MinecraftServer s) {
 		file = s.getWorldPath(LevelResource.ROOT).resolve("data").resolve("bmcompanion_feet.json");
 		data = new Data(); dirty = false; AT.clear(); server = s;
+		try { if (Files.exists(file)) { Data d = GSON.fromJson(Files.readString(file), Data.class); if (d != null && d.polish != null && d.gold != null && d.nails != null) data = d; if (data.basket == null) data.basket = new HashMap<>(); if (data.second == null) data.second = new HashMap<>(); if (data.used == null) data.used = new HashMap<>(); if (data.open == null || data.up == null || data.inside == null || data.worn == null) { data.open = new HashSet<>(); data.up = new HashSet<>(); data.inside = new HashSet<>(); data.worn = new HashMap<>(); } if (data.socks == null) data.socks = new HashMap<>(); if (data.ran == null) data.ran = new HashMap<>(); if (data.out == null || data.tread == null || data.serial == null || data.leg == null) { data.out = new HashMap<>(); data.tread = new HashMap<>(); data.serial = new HashMap<>(); data.leg = new HashMap<>(); } if (data.finish == null) data.finish = new HashMap<>(); if (data.jewel == null) data.jewel = new HashMap<>(); if (data.flowerDay == null) data.flowerDay = new HashMap<>(); if (data.bell == null) data.bell = new HashSet<>(); if (data.stirrup == null) data.stirrup = new HashSet<>(); if (data.lace == null) data.lace = new HashSet<>(); } }
 		catch (Exception e) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: followers' nails didn't load: {}", e.toString()); }
 	}
 	static void save() {
@@ -136,9 +138,6 @@ final class RoomShoes {
 	static void unlockStirrup(String owner, String key) { if (data.stirrup.add(owner + "|" + key)) dirty = true; }
 	static boolean hasLace(String owner, String key) { return data.lace.contains(owner + "|" + key); }
 	static void unlockLace(String owner, String key) { if (data.lace.add(owner + "|" + key)) dirty = true; }
-		String id = owner + "|" + key;
-		dirty = true;
-	}
 	static boolean peak(String owner, String key) { Used u = data.used.get(owner + "|" + key); return u != null && u.days >= OWN; }
 
 	// ------------------------------------------------------------------------------------------------ how long they've grown
@@ -382,6 +381,7 @@ final class RoomShoes {
 			if (Barefoot.bare(f) && cold(lv, l, st, x, near)) return true;
 			if (Footwear.asked(lv, l, st, near)) return true;                                           // (at night, too)
 			if (st.lying != 0 || Rooms.night(lv)) return false;
+			if (Barefoot.tires(f)) {
 				if (!Footwear.ready(lv, l, st, near)) return !l.task.isEmpty();
 				to(l, st, "ft:on", null, Barefoot.seatOf(f)); return true;
 			}
@@ -495,7 +495,7 @@ final class RoomShoes {
 			x.nextBed = Life.now + 2400; // decide once per bedtime
 			int grime = Footwear.grime(l.r.owner, l.r.key);
 			float temp = lv.getBiome(f.blockPosition()).value().getBaseTemperature();
-			double bareChance = grime >= 1 ? 0.85 : temp > 1.0f ? 0.70 : 0.45 + Math.min(0.45, hb * 0.12);
+			double bareChance = grime >= 1 ? 0.85 : temp > 1.0f ? 0.70 : 0.45;
 			if (Life.chance(bareChance)) {
 				float yaw = Seat.part(f, "body") instanceof net.minecraft.world.entity.Display.ItemDisplay bd ? bd.getYRot() : f.yBodyRot;
 				if (Barefoot.socks(f, null, yaw, false)) {

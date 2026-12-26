@@ -114,6 +114,7 @@ public final class Decor {
 		Piece x = ALL.get(kind); ItemStack it = Props.stack("bm:home_tree");
 		it.set(DataComponents.ITEM_MODEL, net.minecraft.resources.Identifier.parse(x.look)); it.setCount(n);
 		it.set(DataComponents.ITEM_NAME, Component.literal(x.name));
+		it.set(DataComponents.LORE, new ItemLore(List.of(Component.literal((switch (x.on) { case DOOR -> "Right-click a door (or a wall) to hang it."; case WALL -> "Right-click a wall to hang it."; case CEILING -> "Right-click a ceiling to hang it."; default -> "Right-click the ground to set it down."; }) + " Punch it to take it back.").withStyle(s -> s.withColor(0xAAAAAA).withItalic(false)))));
 		CompoundTag t = new CompoundTag(); t.putString("bmdecor", kind); CustomData.set(DataComponents.CUSTOM_DATA, it, t);
 		return it;
 	}
@@ -123,8 +124,6 @@ public final class Decor {
 		Life.at(p, "playsound minecraft:entity.item.pickup neutral @s ~ ~ ~ 0.5 1.2");
 	}
 
-	public static com.mojang.brigadier.builder.LiteralArgumentBuilder<net.minecraft.commands.CommandSourceStack> command() {
-	}
 	static void init() {
 		Week.init();
 		net.blackmarket.companion.body.Present.watch(DOOR); net.blackmarket.companion.body.Present.watch(PUT);

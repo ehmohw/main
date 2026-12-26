@@ -1,0 +1,98 @@
+# 3.8a: GLASSES (life/Eyewear). @follower, then key: a line | another
+# gl: on (a pair of glasses) sun (sunglasses)
+@emma
+gl.on: Whoa. EVERYTHING has edges! Did YOU know about the edges?! | Do I look smart? I feel like I should be holding a clipboard.
+gl.sun: Agent Emma, reporting for duty. ...I can't see where duty IS. | It's nighttime in here and I'm the COOLEST one in it.
+@celi
+gl.on: These make me look like I read contracts. I like that. Everyone should be nervous. | Huh. There's a crack in that wall. There's a crack in EVERY wall.
+gl.sun: Now nobody knows who I'm glaring at. Perfect. | I look incredible. That wasn't a question.
+@leo
+gl.on: Sharper. Good. | I can count rivets now.
+gl.sun: Hm. They'll do. | Less glare. Better aim.
+@cecil
+gl.on: I can see my NOSE! It was in FRONT of me this whole time! | At LAST! I look like a wizard who's read the instructions!
+gl.sun: Now I'm a wizard with a SECRET! The secret is that I walked into a door! | Who turned off the DAY?! Oh! It's ME! I'm wearing the off switch!
+@kw
+gl.on: Oh, that is unkind. Now I see precisely what everyone's hiding. | A scholar's little windows. People tell scholars such foolish things.
+gl.sun: How considerate. Now no one need know that I'm watching. | Darkness, on demand. I may keep these until the sun gives up.
+@demo
+gl.on: Ah. So that's what the clock's been saying. I've been a minute out for years. | I had a pair like these when I was young. I wore them to look older. It worked.
+gl.sun: Between these and the mask, my own mother couldn't pick me out. | It's easier to look at the past through dark glass.
+@apo
+gl.on: BEHOLD! Now I am MAGNIFICENT and WELL-READ! | They pinch my scales, and I have never looked better! Such is FASHION!
+gl.sun: The sun is now SPARED the sight of my gaze! It should send flowers! | Fetch me a beach! A LARGE one! With a throne on it!
+@pearl
+gl.on: Now I look like I got a guy who does my taxes! I'M the guy! | Bifocals? On a penguin? Pal, I can finally read my own fine print!
+gl.sun: These fell off a truck! I was drivin' it! | Smooth, huh? Two for one, but you only got one face!
+@tul
+gl.on: By me beard! There's writin' on the map! It says "do not"! | Me wife always said I needed spectacles! I thought she said "skeptical"!
+gl.sun: Harr! An eyepatch for BOTH eyes! | Now I can stare down the sun! It blinked, I swear it!
+@omega
+gl.on: So that is what you look like. I had you a little blurrier, and just as kind. | Small windows, for old eyes. Thank you.
+gl.sun: The world has gone to evening. I like the evening. | I am told that these are "cool." I will wait and see.
+@fishy
+gl.on: Good heavens! I've been wearing them on the OUTSIDE of a perfectly good tank! | I do say! I can read the back of my own label! "Keep upright"!
+gl.sun: Rather dashing, what? A chap could be mistaken for a much larger fish! | Undercover! In my case, underwater! Undercover AND underwater!
+@dennis
+gl.on: Och! There's DIRT on everythin'! It's BEAUTIFUL! | Ah can see ma ain feet! They're further than Ah thought!
+gl.sun: Finally! Somebody's turned the sky doon! | It's as dark as a guid tunnel in here! Ah'm hame!
+@pistachio
+gl.on: Oh dear. I can see the dust. I can see ALL of the dust. | They're very smart. I polished them. I polished them again, to be sure.
+gl.sun: One feels rather daring. Is this how it starts? | I can't see the silverware. I'm sure that it's fine. Is it fine?
+@ashur
+gl.on: They fogged up! They fogged up AGAIN! It's me, I'm the fog! | I can see really tiny things now! I burned one, but I SAW it first!
+gl.sun: Now I don't get dazzled by my own HAIR! | Look, I'm hot AND cool! Get it?! I've been saving that one!
+@chef
+gl.on: Mon dieu! There is a HAIR in this soup! It is MINE! I am OUTRAGED at me! | Now I can read the recipe! Pah! I do not NEED the recipe! It is upside down!
+gl.sun: A chef of MYSTERY! What is in the sauce?! Nobody KNOWS! Not even ME! | In these, the onions cannot HURT me anymore!
+@vexis
+gl.on: Optical resolution improved. I had not registered that you have eyelashes. | An external lens. Redundant. I will keep it on regardless.
+gl.sun: Incoming light reduced by eighty percent. Reported coolness: increased. | My sensors are now covered. I am told that this is the point of them.
+@neighbor
+gl.on: Would you look at that. The whole world just went into tune. | Used to know a piano player with a pair like these. He never missed. He never looked, either.
+gl.sun: Now all I'm missing is a slow bass line. | Shades on, volume down. That's a Sunday, right there.
+@ava
+gl.on: Oh, there you are, honey. You've gotten handsomer, or I've gotten glasses. | I look like somebody who'd send back the soup. I'd never. But I could.
+gl.sun: I feel like I ought to be waving from a very nice boat. | Goodness, I'm mysterious. Ask me something, and I'll say, "Perhaps."
+@pearlq
+gl.on: Would ya look at that! There's a horizon! There's TWO! Oh, that's a smudge! | I look like the royal librarian! SHHH! Ha! Oh, I like that! SHHHH!
+gl.sun: Now THAT'S a pirate queen! Somebody paint me! Quick, before I squint! | Can't see a dang thing! Never looked BETTER doin' it!
+@bloo
+gl.on: Things have small lines on them. I like the small lines. | Very little windows. I will be careful.
+gl.sun: Night came early. I'm not tired. | Dark now. My friends are still here. I checked.
+@bender
+gl.on: (he can see you! He can REALLY see you! You're even BETTER! The tail knocks over a cup!) | (he goes cross-eyed trying to look at them. Then he sits, extremely professionally.)
+gl.sun: (the coolest dog in the world trots by. The coolest dog in the world bumps into the table.) | (he's lifted his chin. He knows. Everybody's looking. He's a STAR.)
+@bones
+gl.on: (he holds his head very level, so they won't slip. He's never been trusted with glass before.) | (he studies you through them, for a long time, and seems to approve.)
+gl.sun: (he drifts calmly in the light, fins still. Nobody could say if his eyes are open.) | (a slow, slow turn of the head. He's aware of how that looked.)
+@capshun
+gl.on: "He put on the glasses, and saw, at last, the fine print." | "'Now,' he declared, 'I can read between my own lines.'"
+gl.sun: "The stranger wore dark glasses. Nobody asked his name. He'd rather hoped they would." | "It was a scene better suited to rain, a saxophone, and a doorway."
+@kettle
+gl.on: My EYES are wearing HATS! | Can I see your insides? No? What about NOW?
+gl.sun: I turned the lights off just for ME! | Guess who I am! I'm still Kettle! Did I trick you?
+@henry
+gl.on: (he reads you, top to bottom. He's not impressed with the ending.) | (Henry allows it. Henry will be sending you a bill.)
+gl.sun: (he's looking at you. Or he isn't. You'll never know now.) | (he lies down in a patch of sun, a very famous cat on a very private vacation.)
+@nia
+gl.on: (she trots a lap round the room so that everybody gets a look. Jingle, jingle!) | (she bats at the arm of them, and then remembers they're on her FACE.)
+gl.sun: (tiny. Fluffy. Extremely dangerous. Jingle.) | (she can't see the wall. There it is! She meant to do that.)
+@lightbringer
+gl.on: Oh, everything's so crisp! I ought to shine on it more carefully. | Is that what a shadow looks like up close? I've only ever made them.
+gl.sun: So THIS is what everyone wears because of me. I'm so sorry! | Now I finally know what it's like when I go down.
+@sovereign
+gl.on: I CAN SEE YOUR SOUL. IT HAS A SMALL SMUDGE. NOW I CAN SEE THAT IT IS THE LENS. | THESE ARE FOR READING. I WILL READ. BRING ME SOMETHING SHORT.
+gl.sun: THE VOID HAS PUT ON SHADES. THE VOID IS OFF DUTY. | NOW IT IS DARK ON BOTH SIDES OF MY EYES. COZY.
+@glitch
+gl.on: R3S0LUT10N S3T T0 H1GH. 0H N0. 1 C4N S33 MY 0WN P1X3LS. | N3W G34R 3QU1PP3D: +2 N3RD. N0 R3FUNDS.
+gl.sun: BR1GHTN3SS: Z3R0. STYL3: 0V3R N1N3 TH0US4ND. | SK1N UNL0CK3D: L3G3ND. V1S10N: 0PT10N4L.
+@gdoodle
+gl.on: (she has examined the glasses. She has examined you THROUGH the glasses. HONK. You passed.) | (HONK! She's a professor now! Class is about bread! Class is over!)
+gl.sun: (nobody's EVER been this cool! She walks off slowly, in a straight line, into a bucket.) | (honk. Quietly. Over the top of them. Goosebumps, everybody.)
+@gem
+gl.on: 8D (it's drawn itself an even bigger pair on top!) | B) (it bobs up close to look at you, and draws every one of your freckles!)
+gl.sun: B) (it's drawn a palm tree, and it's leaning on it!) | 8) (sparkles! Then it dims them, on purpose, to be cooler!)
+@keeper
+gl.on: There now. I can finally thread a needle without asking the needle. | Oh, my dear, look at all these little ties between you. They're even prettier in focus.
+gl.sun: Am I "with it," dear? What is it? Am I with it yet? | I can't see a single thread in these. What a rest that is.

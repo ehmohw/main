@@ -324,20 +324,6 @@ public final class ShoePose {
 		p.to.put("head", new Quaternionf().rotateX(16 * on * D));
 		return p;
 	}
-		Pose p = new Pose(); float on = smooth(t / 12f);
-		float phase = (float) Math.sin(clock * 0.14);
-		float lift = Math.max(0, phase), lift2 = Math.max(0, -phase);
-		p.shift.set(0, 0.07f * on * Math.abs(phase), 0);
-		Quaternionf body = new Quaternionf().rotateZ(4 * on * phase * D).rotateX(-3 * on * D);
-		p.to.put("body", body); p.to.put("chest", body); p.to.put("skirt", new Quaternionf());
-		p.leg[0] = -26 * on * lift; p.leg[1] = -26 * on * lift2;
-		legs(p, r, 0, 0, 0);
-		float waist = r.waist() * r.k();
-		arm(p, r, 0, new Vector3f(-0.42f, waist + 0.24f + 0.12f * lift, 0.12f), body, waist);
-		arm(p, r, 1, new Vector3f(0.42f, waist + 0.24f + 0.12f * lift2, 0.12f), body, waist);
-		p.to.put("head", new Quaternionf().rotateZ(-5 * on * phase * D).rotateX(-4 * on * D));
-		return p;
-	}
 
 	private static Pose pose(String name, String key, float el, float clock) {
 		String[] w = name.split("/");
