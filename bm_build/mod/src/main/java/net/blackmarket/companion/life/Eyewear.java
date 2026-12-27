@@ -133,20 +133,22 @@ public final class Eyewear {
 			if (gone) { o.p.discard(); it.remove(); continue; }                                       // (its body's gone, or been changed: with it, and on again if there's a new one)
 		}
 		if (Life.now % 40 == 0) RETRY.keySet().removeIf(Entity::isRemoved);
-		if (worn.isEmpty() && ON.isEmpty()) return;
 		for (Life.S st : Life.STATES.values()) {
 			TamableAnimal f = st.f;
 			if (f.isRemoved() || !f.isAlive()) continue;
 			On o = ON.get(f); String want = on(f);
-			// Smart mode: auto-pop cute sunglasses in hot/bright biomes (except Neighbor, Nether/End, and Manual mode)
-			if (want == null && f.level() instanceof ServerLevel lv && fits(f) && !f.entityTags().contains("bm.rmpet")) {
+			// Smart mode: auto-pop sunglasses in Beach, Desert, Mesa/Badlands, or bright hot biomes during sunny daytime (temporarily replacing other eyewear)
+			if (f.level() instanceof ServerLevel lv && fits(f) && !f.entityTags().contains("bm.rmpet")) {
 				Crew.Info ci = Crew.info(f);
 				var oref = f.getOwnerReference();
 				String owner = oref == null ? null : oref.getUUID().toString();
 				String dim = lv.dimension().identifier().getPath();
 				if (ci != null && owner != null && Rooms.isSmart(owner, ci.key()) && !dim.equals("the_nether") && !dim.equals("the_end")) {
+					String bio = lv.getBiome(f.blockPosition()).unwrapKey().map(k -> k.identifier().getPath()).orElse("");
 					float temp = lv.getBiome(f.blockPosition()).value().getBaseTemperature();
-					if (temp >= 1.5f && !lv.isRaining()) want = "sun_black";
+					boolean bright = (bio.contains("beach") || bio.contains("desert") || bio.contains("badlands") || bio.contains("mesa") || temp >= 1.5f);
+					boolean sunny = lv.canSeeSky(f.blockPosition().above()) && !lv.isRaining() && (lv.getDefaultClockTime() % 24000L < 12500L);
+					if (bright && sunny) want = "sun_black";
 				}
 			}
 			if (want != null) for (Rooms.Live l : Rooms.LIVE.values()) if (l.host == f && Week.masked(l)) want = null;      // (a mask on, for spa night)

@@ -421,14 +421,15 @@ def _down(A):
         k((-0.95 - f, 0.02, -0.4), (0.95 + f, 0.5 + f, 2.6 + more), 0); k((-1.05 - f, 0.02, 2.5 + more), (1.05 + f, 0.72 + f, 3.2 + more), 1)
         k((-0.9 - f, 0.05, -2.9), (0.9 + f, 0.62 + f, -0.2), 0, ('y', 32, (0, 0, 0))); k((-0.8 - f, 0.04, -3.5 - f), (0.8 + f, 0.55 + f, -2.8), 1, ('y', 32, (0, 0, 0))); k((-1.0 - f, 0.03, -0.9), (1.0 + f, 0.68 + f, 0.6), 1, ('y', 16, (0, 0, 0)))
         if n == 'stripe': k((-1.0, 0.03, 0.9), (1.0, 0.56, 1.3), 1); k((-1.0, 0.03, 1.8), (1.0, 0.56, 2.2), 1)
-        json.dump({'textures': {t: f'bm:block/shoe_{t}_0', 'particle': f'bm:block/shoe_{t}_0'}, 'elements': els}, open(A + f'models/item/{n}down_legr.json', 'w'), separators=(',', ':'))
+        sock_disp = {'gui': {'rotation': [30, 225, 0], 'translation': [0, 4.5, 0], 'scale': [1.65, 1.65, 1.65]}, 'firstperson_righthand': {'rotation': [0, 45, 0], 'translation': [0, 4.0, 0], 'scale': [1.45, 1.45, 1.45]}}
+        json.dump({'textures': {t: f'bm:block/shoe_{t}_0', 'particle': f'bm:block/shoe_{t}_0'}, 'elements': els, 'display': sock_disp}, open(A + f'models/item/{n}down_legr.json', 'w'), separators=(',', ':'))
         mud = []
         for g in (1, 2, 3):
             over = copy.deepcopy([els[i] for i in ((2, 3), (2, 3, 4), (0, 2, 3, 4))[g - 1]])
             for e in over:
                 for i in range(3): e['from'][i] = round(e['from'][i] - 0.03, 4); e['to'][i] = round(e['to'][i] + 0.03, 4)
                 for v in e['faces'].values(): v.pop('tintindex', None); v['texture'] = '#g'
-            json.dump({'textures': {'g': f'bm:block/shoe_grime_{g}', 'particle': f'bm:block/shoe_grime_{g}'}, 'elements': over}, open(A + f'models/item/{n}down{g}_legr.json', 'w'), separators=(',', ':')); mud.append({'type': 'minecraft:model', 'model': f'bm:item/{n}down{g}_legr'})
+            json.dump({'textures': {'g': f'bm:block/shoe_grime_{g}', 'particle': f'bm:block/shoe_grime_{g}'}, 'elements': over, 'display': sock_disp}, open(A + f'models/item/{n}down{g}_legr.json', 'w'), separators=(',', ':')); mud.append({'type': 'minecraft:model', 'model': f'bm:item/{n}down{g}_legr'})
         json.dump({'model': {'type': 'minecraft:composite', 'models': [{'type': 'minecraft:model', 'model': f'bm:item/{n}down_legr', 'tints': [{'type': 'minecraft:custom_model_data', 'index': i, 'default': 0xF4F4F0} for i in (0, 1)]}, _dirty(mud)]}}, open(A + f'items/{n}down_legr.json', 'w'))
 
 
@@ -693,6 +694,12 @@ def apply(root):
                 if r is None: made[m] = None; return None
                 names = []
                 for pre, model in zip(MODELS, r):
+                    if pre in ('shoe_', 'sandaloff_', 'flipoff_', 'slipperoff_', 'laceoff_', 'shoeonly_'):
+                        model = dict(model)
+                        disp = dict(model.get('display') or {})
+                        disp['gui'] = {'rotation': [30, 225, 0], 'translation': [0, 4.0, 0], 'scale': [1.65, 1.65, 1.65]}
+                        disp['firstperson_righthand'] = {'rotation': [0, 45, 0], 'translation': [0, 4.0, 0], 'scale': [1.45, 1.45, 1.45]}
+                        model['display'] = disp
                     o = p.rsplit('/', 1); o = o[0] + '/' + pre + o[1]; s = json.dumps(model, separators=(',', ':'))
                     if pre[:4] in ('toes', 'nail') or MODELS.index(pre) > PLAINS:                             # (the same toes on many a leg: made once)
                         if s in same: names.append(same[s]); continue

@@ -122,8 +122,15 @@ public final class Roster {
 			}
 			for (JsonElement e : o.getAsJsonArray("scenes")) SCENES.add(e.getAsJsonObject());
 			JsonArray b = o.getAsJsonArray("bond");
-			bondAt = new int[b.size()]; bondName = new String[b.size()];
-			for (int i = 0; i < b.size(); i++) { bondAt[i] = b.get(i).getAsJsonArray().get(0).getAsInt(); bondName[i] = b.get(i).getAsJsonArray().get(1).getAsString(); }
+			int baseLen = b.size();
+			int targetLen = Math.max(baseLen, 31);
+			bondAt = new int[targetLen]; bondName = new String[targetLen];
+			for (int i = 0; i < baseLen; i++) { bondAt[i] = b.get(i).getAsJsonArray().get(0).getAsInt(); bondName[i] = b.get(i).getAsJsonArray().get(1).getAsString(); }
+			for (int i = baseLen; i < targetLen; i++) {
+				int step = 180 + (i - baseLen) * 15;
+				bondAt[i] = bondAt[i - 1] + step;
+				bondName[i] = i >= 30 ? "Eternal" : i >= 24 ? "Legendary" : i >= 18 ? "Soulbound" : i >= 12 ? "Devoted" : "Kindred";
+			}
 			forClient = cl.toString();
 			version++;
 			org.slf4j.LoggerFactory.getLogger("bmcompanion").info("Black Market: follower life - {} followers, {} scenes", BY_KEY.size(), SCENES.size());

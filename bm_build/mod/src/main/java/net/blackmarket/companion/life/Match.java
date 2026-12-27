@@ -47,7 +47,7 @@ public final class Match {
 	private static final Map<Display, Integer> LIT = new WeakHashMap<>();
 	private static final int GLOW = 9;
 
-	static boolean has(ServerPlayer p, String k) { Bonds.Memo m = Bonds.peek(p.getUUID(), k); return m != null && m.kindred && ALL.containsKey(k); }
+	static boolean has(ServerPlayer p, String k) { Bonds.Memo m = Bonds.peek(p.getUUID(), k); return m != null && (m.cosmetic || Roster.bondLevel(m.pts) >= Roster.bondMaxLevel()) && ALL.containsKey(k); }
 	static boolean on(ServerPlayer p, String k) { return has(p, k) && Bonds.peek(p.getUUID(), k).matching; }
 	static List<String> worn(ServerPlayer p) { List<String> l = new ArrayList<>(); for (String k : ALL.keySet()) if (on(p, k)) l.add(k); return l; }
 

@@ -38,6 +38,8 @@ public final class Bonds {
 		public java.util.Set<String> worn = new java.util.HashSet<>(); public Map<String, Integer> beats = new HashMap<>();      // (3.6i: Wardrobe's, what it has worn; Homecoming's, how far it's got)
 		public boolean vanished;               // (3.6e, Modes: it saw you go into spectator, and hasn't had it out with you yet)
 		public boolean greeted, kindred;       // (3.5v, Hearts: its first hello said; its keepsake given)
+		public boolean cosmetic, portrait;     // (4.1d: matching cosmetic unlocked / grandfathered from Lv 6; Lv 18 framed portrait given)
+		public long secondWindDay = -1;        // (4.1d: Lv 24 Second Wind daily cooldown)
 		public boolean matching, matched;      // (3.7o, Match: its piece is on you; it's said so)
 		public int mood, wish = -1, wishes;    // (-100..100; the wish you took on; how many it's had)
 		public long wishDay = -1;
@@ -63,7 +65,11 @@ public final class Bonds {
 		try {
 			if (Files.exists(file)) {
 				Map<String, Map<String, Memo>> m = GSON.fromJson(Files.readString(file), new TypeToken<Map<String, Map<String, Memo>>>() {}.getType());
-				if (m != null) data = m;
+				if (m != null) {
+					data = m;
+					// 4.1d: Grandfather existing Level 6 Kindred players so they never lose their Matching Cosmetic
+					for (var perPlayer : data.values()) if (perPlayer != null) for (Memo memo : perPlayer.values()) if (memo != null && memo.kindred && !memo.cosmetic) { memo.cosmetic = true; dirty = true; }
+				}
 			}
 		} catch (Exception e) {
 			org.slf4j.LoggerFactory.getLogger("bmcompanion").warn("Black Market: follower memories didn't load: {}", e.toString());

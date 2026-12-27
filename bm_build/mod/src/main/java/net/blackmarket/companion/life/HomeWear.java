@@ -146,18 +146,9 @@ public final class HomeWear {
 	private static void change(ServerLevel lv, Rooms.Live l, At a) { a.on = a.want; String k = l.r.owner + "|" + l.r.key; if (a.on) WAS_ON.add(k); else WAS_ON.remove(k); down(a); if (a.on) up(lv, l, a); }
 	/** what's come off, where it goes (armor stand first, then clear wall fallback) */
 	private static void up(ServerLevel lv, Rooms.Live l, At a) {
-		float k = scale(l.r.key); ArmorStand s = stand(l);
-		if (s != null) {
-			for (EquipmentSlot e : EquipmentSlot.values()) { String m = Rooms.marked(s.getItemBySlot(e)); if (m == null) continue; String[] w = m.split(":"); s.setItemSlot(e, net.minecraft.world.item.ItemStack.EMPTY); for (Rooms.Live o : Rooms.LIVE.values()) if (w.length == 3 && o.r.key.equals(w[0]) && o.r.owner.equals(l.r.owner)) { o.h.put.remove(w[1]); Rooms.dirty = true; } }      // (put away: nobody's taken it)
-			a.stand = s; a.stood = s.position(); a.yaw = s.getYRot();
-			for (Piece p : SUIT.get(l.r.key)) {
-				Vec3 at = p.floor ? s.position().add(Seat.turned(new Vector3f(-p.x * k / 16, 0.22f, 0.12f), a.yaw))
-					: s.position().add(Seat.turned(new Vector3f(-p.x * k / 16, p.y * k / 16, 0), a.yaw));
-				Props.Prop q = Seat.prop(lv, at, a.yaw + (p.floor ? 12 : 0), Props.stack("bm:" + p.model));
-				if (q != null) { q.landed = true; Seat.turn(q.e, new Quaternionf(), p.floor ? 0.85f : k, 0); a.suit.add(q); }
-			}
-			return;
-		}
+		ArmorStand s = stand(l);
+		if (s != null) { hangOn(lv, l, a, s); return; }
+		float k = scale(l.r.key);
 		// Wall-hang fallback when no armor stand is available (skip paintings, item frames, armor stands, or non-air fronts)
 		if (l.scan == null || l.scan.cells.isEmpty()) return;
 		for (BlockPos c : l.scan.cells) {
@@ -179,6 +170,17 @@ public final class HomeWear {
 			}
 		}
 	}
+	private static void hangOn(ServerLevel lv, Rooms.Live l, At a, ArmorStand s) {
+		float k = scale(l.r.key);
+		for (EquipmentSlot e : EquipmentSlot.values()) { String m = Rooms.marked(s.getItemBySlot(e)); if (m == null) continue; String[] w = m.split(":"); s.setItemSlot(e, net.minecraft.world.item.ItemStack.EMPTY); for (Rooms.Live o : Rooms.LIVE.values()) if (w.length == 3 && o.r.key.equals(w[0]) && o.r.owner.equals(l.r.owner)) { o.h.put.remove(w[1]); Rooms.dirty = true; } }
+		a.stand = s; a.stood = s.position(); a.yaw = s.getYRot();
+		for (Piece p : SUIT.get(l.r.key)) {
+			Vec3 at = p.floor ? s.position().add(Seat.turned(new Vector3f(-p.x * k / 16, 0.22f, 0.12f), a.yaw))
+				: s.position().add(Seat.turned(new Vector3f(-p.x * k / 16, p.y * k / 16, 0), a.yaw));
+			Props.Prop q = Seat.prop(lv, at, a.yaw + (p.floor ? 12 : 0), Props.stack("bm:" + p.model));
+			if (q != null) { q.landed = true; Seat.turn(q.e, new Quaternionf(), p.floor ? 0.85f : k, 0); a.suit.add(q); }
+		}
+	}
 	/** Right-click an armor stand holding Leo's armor or Celi's coat to pick it up; right-click the follower to hand it back (worn 5-10 min minimum). */
 	static void initClick() {
 		net.fabricmc.fabric.api.event.player.UseEntityCallback.EVENT.register((player, level, hand, target, hit) -> {
@@ -188,6 +190,24 @@ public final class HomeWear {
 			if (cd != null && cd.copyTag().contains("bmcoat")) {
 				var tag = cd.copyTag();
 				String owner = tag.getStringOr("owner", ""), key = tag.getStringOr("key", "");
+				if (target instanceof ArmorStand as) {
+					for (var e : ALL.entrySet()) {
+						Rooms.Live l = e.getKey(); At a = e.getValue();
+						if (!l.r.owner.equals(owner) || !l.r.key.equals(key)) continue;
+						if (!bare(as)) {
+							p.sendOverlayMessage(net.minecraft.network.chat.Component.literal("That armor stand isn't empty.").withColor(0xF0A0A0));
+							return net.minecraft.world.InteractionResult.SUCCESS;
+						}
+						if (!p.getAbilities().instabuild) held.shrink(1);
+						down(a);
+						a.on = true;
+						hangOn(lv, l, a, as);
+						Life.at(p, "playsound minecraft:item.armor.equip_" + (key.equals("leo") ? "iron" : "leather") + " neutral @a[distance=..10] ~ ~ ~ 0.7 1.1");
+						p.sendOverlayMessage(net.minecraft.network.chat.Component.literal("Hung " + itemLabel(key) + " back on the stand.").withColor(0x8AE08A));
+						return net.minecraft.world.InteractionResult.SUCCESS;
+					}
+					return net.minecraft.world.InteractionResult.SUCCESS;
+				}
 				for (var e : ALL.entrySet()) {
 					Rooms.Live l = e.getKey(); At a = e.getValue();
 					if (l.host == null || !l.r.owner.equals(owner) || !l.r.key.equals(key) || l.host.level() != lv) continue;
@@ -210,6 +230,8 @@ public final class HomeWear {
 					if (a.stand != as || !a.on || !l.r.owner.equals(p.getUUID().toString())) continue;
 					down(a);
 					net.minecraft.world.item.ItemStack it = new net.minecraft.world.item.ItemStack(l.r.key.equals("leo") ? net.minecraft.world.item.Items.IRON_CHESTPLATE : net.minecraft.world.item.Items.LEATHER_CHESTPLATE);
+					var pieces = SUIT.get(l.r.key);
+					if (pieces != null && !pieces.isEmpty()) it.set(DataComponents.ITEM_MODEL, net.minecraft.resources.Identifier.fromNamespaceAndPath("bm", pieces.get(0).model));
 					it.set(DataComponents.CUSTOM_NAME, net.minecraft.network.chat.Component.literal(itemLabel(l.r.key)).withColor(0xFFE08A));
 					var tag = new net.minecraft.nbt.CompoundTag();
 					tag.putString("bmcoat", l.r.key); tag.putString("owner", l.r.owner); tag.putString("key", l.r.key);

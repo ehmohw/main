@@ -539,7 +539,7 @@ final class Moments {
 		};
 	}
 	/** True only when actually exposed to open rain (not under a roof, overhang, or cave entrance). */
-	private static boolean exposedToRain(ServerLevel level, BlockPos bp) {
+	static boolean exposedToRain(ServerLevel level, BlockPos bp) {
 		if (!level.isRainingAt(bp.above()) || !level.canSeeSky(bp.above())) return false;
 		for (int dy = 1; dy <= 4; dy++) {
 			if (!level.getBlockState(bp.above(dy)).getCollisionShape(level, bp.above(dy)).isEmpty()) return false;

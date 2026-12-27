@@ -212,20 +212,87 @@ public final class Accessories {
 		return worn.get(owner + "|" + key);
 	}
 
+	/** 4.1d: Temporary dynamic biome cosmetics when Dynamic mode (FM_SMART) is active (suppressed automatically on biome exit; never mutates saved worn map). */
+	private static Map<String, String> biomeWear(TamableAnimal f) {
+		if (f == null || f.entityTags().contains(Rooms.PET) || !(f.level() instanceof ServerLevel lv)) return null;
+		Crew.Info ci = Crew.info(f);
+		if (ci == null) return null;
+		Roster.F r = Roster.get(ci.key());
+		if (r == null || r.kind.equals("quad") || r.kind.equals("fish") || r.key.equals("gem")) return null;
+		var oref = f.getOwnerReference();
+		String owner = oref == null ? null : oref.getUUID().toString();
+		if (owner == null || !Rooms.isSmart(owner, ci.key())) return null;
+		String dim = lv.dimension().identifier().getPath();
+		if (dim.equals("the_nether") || dim.equals("the_end")) return null;
+		net.minecraft.core.BlockPos at = f.blockPosition();
+		String bio = lv.getBiome(at).unwrapKey().map(k -> k.identifier().getPath()).orElse("");
+		float temp = lv.getBiome(at).value().getBaseTemperature();
+		boolean sky = lv.canSeeSky(at.above());
+		boolean day = lv.getDefaultClockTime() % 24000L < 12500L;
+		boolean rain = lv.isRaining();
+		Map<String, String> out = new HashMap<>();
+		if (!sky && at.getY() < lv.getSeaLevel() - 6) {
+			out.put(Slot.WAIST.id, "waist_lantern");
+			return out;
+		}
+		if (bio.contains("badlands") || bio.contains("mesa")) {
+			out.put(Slot.HAT.id, "hat_cowboy");
+			return out;
+		}
+		if (day && sky && !rain && (bio.contains("beach") || bio.contains("desert") || temp >= 1.5f)) {
+			out.put(Slot.HAT.id, "hat_sun_hat");
+			return out;
+		}
+		if (bio.contains("dappled_forest")) {
+			out.put(Slot.HAT.id, "hat_beret");
+			out.put(Slot.SCARF.id, "scarf_forest_cape");
+			out.put(Slot.BACK.id, (ci.key().equals("emma") || ci.key().equals("ava") || ci.key().equals("celi") || ci.key().equals("pearlq")) ? "back_picnic" : "back_satchel");
+			return out;
+		}
+		if (temp < 0.15f || bio.contains("snow") || bio.contains("frozen") || bio.contains("ice")) {
+			out.put(Slot.HAT.id, (ci.key().equals("emma") || ci.key().equals("ava") || ci.key().equals("pearlq")) ? "hat_beanie_lav" : "hat_beanie_red");
+			out.put(Slot.SCARF.id, ci.key().equals("emma") ? "scarf_pastel_stripe" : "scarf_knit_red");
+			return out;
+		}
+		if (bio.contains("cherry") || bio.contains("flower") || bio.contains("meadow")) {
+			out.put(Slot.HAIR.id, bio.contains("cherry") ? "hair_blossom" : "hair_flower_crown");
+			return out;
+		}
+		if (bio.contains("dark_forest") || bio.contains("swamp") || bio.contains("pale_garden")) {
+			out.put(Slot.SCARF.id, "scarf_royal_cloak");
+			if (ci.key().equals("cecil")) out.put(Slot.HAT.id, "hat_wizard");
+			return out;
+		}
+		if (bio.contains("forest") || bio.contains("taiga") || bio.contains("jungle")) {
+			out.put(Slot.SCARF.id, "scarf_bandana");
+			out.put(Slot.BACK.id, "back_adventurer");
+			return out;
+		}
+		return null;
+	}
+	private static Map<String, String> effectiveWorn(TamableAnimal f) {
+		Map<String, String> base = wornOf(f);
+		Map<String, String> bio = biomeWear(f);
+		if (bio == null || bio.isEmpty()) return base;
+		Map<String, String> merged = base == null ? new HashMap<>() : new HashMap<>(base);
+		merged.putAll(bio);
+		return merged;
+	}
+
 	/** Regalia suppression: hats/hair accents suppress crowns, scarves/cloaks/backpacks suppress capes, necklaces/scarves/cloaks suppress medals. */
 	public static boolean suppressesCrown(Entity e) {
 		if (!(e instanceof TamableAnimal f)) return false;
-		Map<String, String> m = wornOf(f);
+		Map<String, String> m = effectiveWorn(f);
 		return m != null && (m.containsKey(Slot.HAT.id) || m.containsKey(Slot.HAIR.id));
 	}
 	public static boolean suppressesCape(Entity e) {
 		if (!(e instanceof TamableAnimal f)) return false;
-		Map<String, String> m = wornOf(f);
+		Map<String, String> m = effectiveWorn(f);
 		return m != null && (m.containsKey(Slot.SCARF.id) || m.containsKey(Slot.BACK.id));
 	}
 	public static boolean suppressesMedal(Entity e) {
 		if (!(e instanceof TamableAnimal f)) return false;
-		Map<String, String> m = wornOf(f);
+		Map<String, String> m = effectiveWorn(f);
 		return m != null && (m.containsKey(Slot.NECK.id) || m.containsKey(Slot.SCARF.id));
 	}
 
@@ -465,12 +532,11 @@ public final class Accessories {
 			if (fe.getValue().isEmpty()) fi.remove();
 		}
 		if (Life.now % 40 == 0) RETRY.keySet().removeIf(Entity::isRemoved);
-		if (worn.isEmpty() && ON.isEmpty()) return;
 
 		for (Life.S st : Life.STATES.values()) {
 			TamableAnimal f = st.f;
 			if (f.isRemoved() || !f.isAlive()) continue;
-			Map<String, String> wantMap = wornOf(f);
+			Map<String, String> wantMap = effectiveWorn(f);
 			Map<Slot, On> active = ON.get(f);
 			for (Slot slot : Slot.values()) {
 				String want = wantMap == null ? null : wantMap.get(slot.id);

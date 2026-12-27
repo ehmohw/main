@@ -64,8 +64,7 @@ final class Welcome {
 			if (o.host == null || l.host == null) return;
 			if (x != null && !x.done && x == l.prop) { Props.give(x, o.host, new Vec3(0, o.host.getBbHeight() * 0.7, 0.45)); x.dur = Life.now - x.t0 + 90; l.prop = null; }
 			Life.particles(o.host, "minecraft:happy_villager", 5);
-			String n = g[1].replaceFirst("^(a|an|some) ", "");
-			Hobbies.keep(lv, o, look(gift(l)), Character.toUpperCase(n.charAt(0)) + n.substring(1), "hw" + l.r.key, "From " + Ties.name(l.r.key) + ", on moving day.");
+			// 4.1d: Visitors never put items into another follower's storage containers
 			if (Life.STATES.get(l.host) instanceof Life.S a && Life.STATES.get(o.host) instanceof Life.S b) Ties.closer(UUID.fromString(o.r.owner), a, b, 10);
 		});
 		String w = Ties.word(l.r.key, "hw.in", o.r.key);

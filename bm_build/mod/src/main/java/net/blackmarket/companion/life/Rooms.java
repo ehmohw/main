@@ -84,7 +84,7 @@ public final class Rooms {
 
 	// ------------------------------------------------------------------------------------------------ what's kept with the world
 	static final class Room { String dim, owner, ownerName, key; int x, y, z, no; transient int outSince, backSince; }
-	static final class Home { long placed = Long.MIN_VALUE; float placedYaw; final Set<String> down = new HashSet<>(); final Map<String, String> spots = new HashMap<>(); boolean starred; String theme = "", noTree = "", noLights = "", decked = "", lately = ""; long warmDay = -1, hourDay = -1, setDay = -1, metDay = -1; boolean missed; final Set<String> warmBy = new HashSet<>(); final int[] hours = new int[8]; final long[] hourLast = { -1, -1, -1, -1, -1, -1, -1, -1 }; Size.Was size; String quiet = ""; long quietTill, quietDay = -1; boolean quietYou, handsOff, shutIn; List<Diary.Page> book = new ArrayList<>(); long giftBox; int giftSlot = -1; String giftId = ""; int hobbyDays, hobbyStage; long hobbyReal = -1, wallDay = -1, overDay = -10; long sickDay = -1, nextSick = -1, stayDay = -1, doorDay = -10; final Map<String, String> pets = new LinkedHashMap<>(); boolean caged; long askDay = -10; long box, callDay = -1; int calls; String seenId; int best; long visitDay = -1; boolean moved; Map<String, Long> taken = new HashMap<>(); Set<String> put = new HashSet<>(), shown = new HashSet<>(), kinds = new HashSet<>(), feared = new HashSet<>(), noted = new HashSet<>(), talked = new HashSet<>(); List<String> news = new ArrayList<>(), wants = new ArrayList<>(); long noteDay = -1, treatDay = -1; String treat, seen; }
+	static final class Home { long placed = Long.MIN_VALUE; float placedYaw; long broomPos = Long.MIN_VALUE; String awayGiftFrom = ""; long awayGiftPos = Long.MIN_VALUE; final Set<String> down = new HashSet<>(); final Map<String, String> spots = new HashMap<>(); boolean starred; String theme = "", noTree = "", noLights = "", decked = "", lately = ""; long warmDay = -1, hourDay = -1, setDay = -1, metDay = -1; boolean missed; final Set<String> warmBy = new HashSet<>(); final int[] hours = new int[8]; final long[] hourLast = { -1, -1, -1, -1, -1, -1, -1, -1 }; Size.Was size; String quiet = ""; long quietTill, quietDay = -1; boolean quietYou, handsOff, shutIn; List<Diary.Page> book = new ArrayList<>(); long giftBox; int giftSlot = -1; String giftId = ""; int hobbyDays, hobbyStage; long hobbyReal = -1, wallDay = -1, overDay = -10; long sickDay = -1, nextSick = -1, stayDay = -1, doorDay = -10; final Map<String, String> pets = new LinkedHashMap<>(); boolean caged; long askDay = -10; long box, callDay = -1; int calls; String seenId; int best; long visitDay = -1; boolean moved; Map<String, Long> taken = new HashMap<>(); Set<String> put = new HashSet<>(), shown = new HashSet<>(), kinds = new HashSet<>(), feared = new HashSet<>(), noted = new HashSet<>(), talked = new HashSet<>(); List<String> news = new ArrayList<>(), wants = new ArrayList<>(); long noteDay = -1, treatDay = -1; String treat, seen; }
 	static final class Data { Map<String, Room> rooms = new HashMap<>(); Map<String, Home> homes = new HashMap<>(); Map<String, Integer> main = new HashMap<>(), fieldMode = new HashMap<>(); Map<String, String> at = new HashMap<>(), wear = new HashMap<>(); Set<String> wearIn = new HashSet<>(), fieldInstant = new HashSet<>(); }
 	private static Data data = new Data();
 	private static Path file;
@@ -127,6 +127,7 @@ public final class Rooms {
 		String visiting; int visitAt; boolean arrived, answered; int remark; String about; Pic pic; ArmorStand rack; final Map<String, Integer> gone = new HashMap<>();
 	}
 	static final Map<String, Live> LIVE = new HashMap<>();
+	private static final Map<String, Props.Prop> AWAY_GIFTS = new HashMap<>();
 	private static final Map<UUID, Integer> STRAY = new HashMap<>(), TOLD = new HashMap<>();
 	/** (Quips) the pack's own notes about a framed follower aren't about this */
 	private static int hushUntil = -1;
@@ -850,6 +851,7 @@ public final class Rooms {
 		belongings(lv, l, st, near);
 		if (st == null && Nests.curl(lv, l)) return;
 		if (st == null) { if (Life.now >= l.nextAct && f.getNavigation().isDone()) { l.nextAct = Life.now + 100 + rnd(160); wander(l, null); } tether(l, null); return; }
+		if (st != null && Life.free(st) && awayGiftCheck(lv, l, st, near, close)) return;
 		if (RoomLife.live(lv, l, st, near, close)) return;
 		if (doing(lv, l, st, near, close)) return;
 		if (RoomShoes.live(lv, l, st, near)) return;   // [feet]
@@ -1241,7 +1243,8 @@ public final class Rooms {
 	}
 	private static int free(Container c) { int n = 0; for (int k = 0; k < c.getContainerSize(); k++) if (c.getItem(k).isEmpty()) n++; return n; }
 	private static void stock(ServerLevel lv, Live l, BlockPos b) {
-		if (b == null || RoomShoes.isRack(lv, b)) return;   // [feet]
+		if (l.visiting != null || b == null || RoomShoes.isRack(lv, b)) return;   // [feet] (4.1d: visitors never write to another follower's storage)
+		for (Live o : LIVE.values()) if (o != l && o.h != null && o.h.box == b.asLong()) return;
 		if (!(lv.getBlockEntity(b) instanceof Container c) || c instanceof RandomizableContainerBlockEntity x && x.getLootTable() != null) return;
 		List<Integer> left = new ArrayList<>(), slots = new ArrayList<>();
 		for (int i = 0; i < THINGS.get(l.r.key).size(); i++) if (THINGS.get(l.r.key).get(i).kind == 'b' && !l.h.put.contains(String.valueOf(i)) && !l.h.taken.containsKey(String.valueOf(i))) left.add(i);
@@ -1260,6 +1263,7 @@ public final class Rooms {
 	/** (the owner: "No harm in letting the followers store some items that are useful to the player (such as the occasional BM token or ingot)") A present in the
 	 *  chest, real and yours to take: every other day (each day, from a splendid room), if you've called in since the last. */
 	private static void treat(ServerLevel lv, Live l, ServerPlayer near) {
+		if (l.visiting != null) return;   // (4.1d: visitors never leave items in another follower's storage containers)
 		String[][] t = TREATS.get(l.r.key);
 		long day = lv.getServer().overworld().getDefaultClockTime() / 24000L;
 		if (t == null || giftless(l.r) || l.scan.score < 40 || !l.h.moved || l.h.visitDay < 0 || l.h.treatDay >= 0 && (day < l.h.treatDay + (l.scan.score >= 80 ? 1 : 2) || l.h.visitDay <= l.h.treatDay)) return;
@@ -1815,9 +1819,68 @@ public final class Rooms {
 		if (!l.took) {
 			l.took = true; l.at = null;
 			if (RoomLife.WICKED.contains(l.r.key) && Life.chance(0.6)) RoomLife.pinch(lv, l, o);
+			else if (o.h != null && (o.h.awayGiftFrom == null || o.h.awayGiftFrom.isEmpty()) && o.scan != null && !o.scan.stands.isEmpty() && Life.chance(0.55)) {
+				// 4.1d: Friendly visitor stops by an away resident's room and leaves a wrapped gift box on a clear floor spot
+				BlockPos spot = null;
+				for (BlockPos c : o.scan.stands) {
+					if (c.distSqr(new BlockPos(o.r.x, o.r.y, o.r.z)) >= 4 && !Double.isNaN(Holidays.floor(lv, c)) && !Holidays.taken(lv, c, false) && !Tidy.hasBroom(c)) { spot = c; break; }
+				}
+				if (spot != null) {
+					o.h.awayGiftFrom = l.r.key; o.h.awayGiftPos = spot.asLong(); dirty = true;
+					spawnAwayGift(lv, o, spot);
+					Life.gesture(f, "bow", 24, -1);
+					Life.at(f, "playsound minecraft:block.wool.place neutral @a[distance=..12] ~ ~ ~ 0.6 1.2");
+					if (close && !Chatter.hushed(near)) {
+						String msg = st.r.animal() || l.r.key.equals("gem") ? "(leaves a little wrapped gift for " + name + ".)" : l.r.key.equals("leo") ? "Left a gift for " + name + "." : "Left a little surprise for " + name + "!";
+						Words.say(near, f, msg, Chatter.Kind.PACK, "happy", "");
+					}
+					l.visitAt = Life.now - 1380;
+					return;
+				}
+			}
 			if (close && !Chatter.hushed(near)) Words.say(near, f, with(Objects.requireNonNullElse(Dangers.word(l.r.key, "sn.out"), ""), "{other}", name), Chatter.Kind.PACK, "", "");
 			l.visitAt = Life.now - 1380;                                                              // (and off, in a moment)
 		}
+	}
+
+	private static void spawnAwayGift(ServerLevel lv, Live o, BlockPos spot) {
+		Props.Prop old = AWAY_GIFTS.remove(o.id); if (old != null) old.discard();
+		double y = Holidays.floor(lv, spot);
+		if (Double.isNaN(y)) y = spot.getY();
+		int variant = Math.floorMod((o.r.key + o.h.awayGiftFrom).hashCode(), 3);
+		Props.Prop pr = Seat.prop(lv, new Vec3(spot.getX() + 0.5, y + 0.25, spot.getZ() + 0.5), (spot.hashCode() & 3) * 90f, Props.stack("bm:home_present_" + variant));
+		if (pr != null) { pr.landed = true; AWAY_GIFTS.put(o.id, pr); }
+	}
+
+	/** 4.1d: When a resident comes home to a visitor's wrapped gift box, walk over and open it happily */
+	private static boolean awayGiftCheck(ServerLevel lv, Live l, Life.S st, ServerPlayer near, boolean close) {
+		if (l.h == null || l.h.awayGiftFrom == null || l.h.awayGiftFrom.isEmpty() || l.h.awayGiftPos == Long.MIN_VALUE) return false;
+		BlockPos spot = BlockPos.of(l.h.awayGiftPos);
+		Props.Prop pr = AWAY_GIFTS.get(l.id);
+		if (pr == null || pr.e == null || pr.e.isRemoved()) spawnAwayGift(lv, l, spot);
+		if (!l.task.isEmpty() || st.lying != 0) return false;
+		Vec3 target = Vec3.atBottomCenterOf(spot);
+		if (l.host.position().distanceToSqr(target) > 2.2 * 2.2) {
+			if (st.moveTo == null) Life.go(st, target, 0.45, 0.55);
+			return true;
+		}
+		Props.Prop done = AWAY_GIFTS.remove(l.id); if (done != null) done.discard();
+		String fromKey = l.h.awayGiftFrom;
+		String fromName = info(fromKey) != null ? info(fromKey).name() : fromKey;
+		l.h.awayGiftFrom = ""; l.h.awayGiftPos = Long.MIN_VALUE; dirty = true;
+		st.moveTo = null; l.host.getNavigation().stop();
+		Life.gesture(l.host, "cheer", 30, -1);
+		Life.face(l.host, st.r, "happy", 120);
+		Life.particles(l.host, "minecraft:happy_villager", 8);
+		Life.particles(l.host, "minecraft:heart", 4);
+		Life.at(l.host, "playsound minecraft:entity.item.pickup neutral @a[distance=..12] ~ ~ ~ 0.7 1.3");
+		Hearts.feel(st, 10);
+		if (close && near != null && !Chatter.hushed(near)) {
+			String msg = st.r.animal() || l.r.key.equals("gem") ? "(opens the gift " + fromName + " left behind, thrilled!)" : l.r.key.equals("leo") ? fromName + " left a gift. Nice." : "Ooh, " + fromName + " stopped by and left a gift for me!";
+			Words.say(near, l.host, msg, Chatter.Kind.REACT, "happy", "");
+		}
+		l.nextAct = Life.now + 100;
+		return true;
 	}
 
 	/** has it one of those itself? (3.7k, the owner: "Emma just expressed jealousy over Ava's flower pot, stating she didn't have... But she does!": hers had another flower in it, so it was another thing. A pot of one

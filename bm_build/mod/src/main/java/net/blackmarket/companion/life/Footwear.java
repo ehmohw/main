@@ -53,7 +53,7 @@ public final class Footwear {
 		float temp = lv.getBiome(at).value().getBaseTemperature();
 		if (biome.contains("beach")) return "flip";
 		if (temp < 0.15f) return key.equals("celi") ? "" : "snow";
-		if (lv.isRaining()) return "rain";
+		if (lv.isRaining() && Moments.exposedToRain(lv, at)) return "rain";
 		if (temp >= 1.2f) {
 			String id = who + "|" + key;
 			List<String> open = RoomShoes.data.lace.contains(id) ? List.of("sandal", "flip", "lace") : List.of("sandal", "flip");

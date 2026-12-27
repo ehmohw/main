@@ -510,28 +510,67 @@ public final class Hearts {
 		if (a != null) p.getAdvancements().award(a, "done");
 	}
 
-	// ------------------------------------------------------------------------------------------------ Kindred
+	// ------------------------------------------------------------------------------------------------ Kindred & Bond 30 Tiers
 	private static void gifts(ServerLevel level, ServerPlayer p, List<Life.S> crew, boolean fight) {
+		long today = day(p);
 		for (Life.S st : crew) {
 			H h = ALL.get(st.r.key);
-			if (h == null || h.gift == null || Roster.bondLevel(memo(st).pts) < Roster.bondMaxLevel()) continue;
 			Bonds.Memo me = memo(st);
-			if (!me.kindred && !fight && st.f.distanceTo(p) < 8 && Chatter.quiet(p) && st.lying == 0 && Life.sayText(st, you(p, h.gift.say), Chatter.Kind.ANSWER)) {
-				me.kindred = true; Bonds.touch();
-				Life.give(p, keepsake(st.r, h.gift, p));
-				st.lookId = p.getId(); st.lookUntil = Life.now + 200;
-				if (!Life.busy(st)) Life.gesture(st.f, "bow", 40, p.getId());
-				Life.face(st.f, st.r, "love", 200); Life.particles(st.f, "minecraft:heart", 14); Life.particles(st.f, "minecraft:end_rod", 20);
-				Life.at(p, "playsound minecraft:ui.toast.challenge_complete player @a[distance=..16] ~ ~ ~ 0.7 1.2");
-				Speech.note(p, st.f, Component.literal("Kindred. " + h.gift.name + " is yours").withColor(0xFFE066));
-				award(p, "kindred");
-				boolean all = true;
-				for (String k : ALL.keySet()) { Bonds.Memo o = Bonds.peek(p.getUUID(), k); all &= o != null && o.kindred; }
-				if (all) award(p, "kindred_all");
+			int lv = Roster.bondLevel(me.pts);
+			// Level 6 (Kindred): Personal Keepsake & passive effect
+			if (h != null && h.gift != null && lv >= 6) {
+				if (!me.kindred && !fight && st.f.distanceTo(p) < 8 && Chatter.quiet(p) && st.lying == 0 && Life.sayText(st, you(p, h.gift.say), Chatter.Kind.ANSWER)) {
+					me.kindred = true; Bonds.touch();
+					Life.give(p, keepsake(st.r, h.gift, p));
+					st.lookId = p.getId(); st.lookUntil = Life.now + 200;
+					if (!Life.busy(st)) Life.gesture(st.f, "bow", 40, p.getId());
+					Life.face(st.f, st.r, "love", 200); Life.particles(st.f, "minecraft:heart", 14); Life.particles(st.f, "minecraft:end_rod", 20);
+					Life.at(p, "playsound minecraft:ui.toast.challenge_complete player @a[distance=..16] ~ ~ ~ 0.7 1.2");
+					Speech.note(p, st.f, Component.literal("Kindred (Bond 6). " + h.gift.name + " is yours").withColor(0xFFE066));
+					award(p, "kindred");
+					boolean all = true;
+					for (String k : ALL.keySet()) { Bonds.Memo o = Bonds.peek(p.getUUID(), k); all &= o != null && o.kindred; }
+					if (all) award(p, "kindred_all");
+					return;
+				}
+				if (me.kindred && st.f.distanceTo(p) < 32 && (when(level, p, h.gift.when) || spirits(me))) effect(p, h.gift.effect, spirits(me));
+				if (me.kindred && spirits(me) && !fight && Life.now % 200 < 20 && st.lying == 0) Life.at(st.f, "particle minecraft:wax_on ~ ~0.9 ~ 0.3 0.4 0.3 0 2");
+			}
+			// Level 12 (Devoted): Combat Synergy Boost (+attack / -20% damage taken near owner)
+			if (lv >= 12 && st.f.isAlive() && st.f.distanceTo(p) < 24 && Life.now % 40 == 0) {
+				st.f.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 120, 0, true, false, false));
+				st.f.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 120, 0, true, false, false));
+			}
+			// Level 18 (Soulbound): Framed Self-Portrait (vanilla-safe Painting with custom ITEM_MODEL)
+			if (lv >= 18 && !me.portrait && !fight && st.f.distanceTo(p) < 8 && Chatter.quiet(p) && st.lying == 0) {
+				me.portrait = true; Bonds.touch();
+				Life.give(p, portrait(st.r, h != null ? h.gift : null, p));
+				st.lookId = p.getId(); st.lookUntil = Life.now + 180;
+				if (!Life.busy(st)) Life.gesture(st.f, "bow", 36, p.getId());
+				Life.face(st.f, st.r, "love", 180); Life.particles(st.f, "minecraft:heart", 10);
+				Life.at(p, "playsound minecraft:ui.toast.challenge_complete player @a[distance=..16] ~ ~ ~ 0.7 1.35");
+				Speech.note(p, st.f, Component.literal("Soulbound (Bond 18). " + st.r.name + " gave you their Framed Portrait!").withColor(0xFFE066));
 				return;
 			}
-			if (me.kindred && st.f.distanceTo(p) < 32 && (when(level, p, h.gift.when) || spirits(me))) effect(p, h.gift.effect, spirits(me));
-			if (me.kindred && spirits(me) && !fight && Life.now % 200 < 20 && st.lying == 0) Life.at(st.f, "particle minecraft:wax_on ~ ~0.9 ~ 0.3 0.4 0.3 0 2");
+			// Level 24 (Legendary): Second Wind — once per in-game day when owner drops to 3 hearts or below
+			if (lv >= 24 && me.secondWindDay != today && p.isAlive() && p.getHealth() <= 6.0f && st.f.isAlive() && st.f.distanceTo(p) < 24) {
+				me.secondWindDay = today; Bonds.touch();
+				p.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 240, 1, true, false, true));
+				p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 120, 1, true, false, true));
+				Life.particles(st.f, "minecraft:end_rod", 16);
+				Life.at(p, "playsound minecraft:entity.player.levelup player @a[distance=..16] ~ ~ ~ 0.8 1.25");
+				Speech.note(p, st.f, Component.literal("Second Wind! " + st.r.name + " steadies you.").withColor(0xFFE066));
+			}
+			// Level 30 (Eternal): Matching Follower Cosmetic unlocked in Rat Pack
+			if (lv >= 30 && !me.cosmetic && !fight && st.f.distanceTo(p) < 10 && st.lying == 0) {
+				me.cosmetic = true; Bonds.touch();
+				st.lookId = p.getId(); st.lookUntil = Life.now + 200;
+				if (!Life.busy(st)) Life.gesture(st.f, "cheer", 40, p.getId());
+				Life.face(st.f, st.r, "love", 220); Life.particles(st.f, "minecraft:heart", 16); Life.particles(st.f, "minecraft:end_rod", 24);
+				Life.at(p, "playsound minecraft:ui.toast.challenge_complete player @a[distance=..16] ~ ~ ~ 0.8 1.15");
+				Speech.note(p, st.f, Component.literal("Eternal Bond (Bond 30)! " + st.r.name + "'s Matching Cosmetic unlocked in your Rat Pack.").withColor(0xFFE066));
+				return;
+			}
 		}
 	}
 
@@ -586,6 +625,26 @@ public final class Hearts {
 		lore.add(Component.literal("Kindred: ").withStyle(s -> s.withColor(0xFFE066).withItalic(false)).append(Component.literal("with " + r.name + " near you, " + perk(g)).withStyle(s -> s.withColor(0xAAAAAA).withItalic(false))));
 		it.set(DataComponents.LORE, new ItemLore(lore));
 		CompoundTag t = new CompoundTag(); t.putString("bm_keepsake", r.key);
+		it.set(DataComponents.CUSTOM_DATA, net.minecraft.world.item.component.CustomData.of(t));
+		return it;
+	}
+
+	/** 4.1d: Animal Crossing-style Framed Self-Portrait (vanilla Painting with custom ITEM_MODEL; harmlessly reverts to a vanilla Painting if mod/RP removed) */
+	private static ItemStack portrait(Roster.F r, Gift g, ServerPlayer p) {
+		ItemStack it = new ItemStack(Items.PAINTING);
+		it.set(DataComponents.ITEM_MODEL, Identifier.fromNamespaceAndPath("bm", "portrait_" + r.key));
+		String poss = r.name.endsWith("s") ? r.name + "'" : r.name + "'s";
+		it.set(DataComponents.CUSTOM_NAME, Component.literal(poss + " Framed Portrait").withStyle(s -> s.withColor(r.col).withBold(true).withItalic(false)));
+		it.set(DataComponents.MAX_STACK_SIZE, 1);
+		List<Component> lore = new ArrayList<>();
+		String quote = g != null && g.letter != null && !g.letter.isEmpty() ? you(p, g.letter) : "\"Always by your side.\"";
+		int dot = quote.indexOf('.');
+		if (dot > 12 && dot < 72) quote = quote.substring(0, dot + 1);
+		for (String l : wrap("\"" + quote.replace("\"", "") + "\"", 38)) lore.add(Component.literal(l).withStyle(s -> s.withColor(0xE8DCC8).withItalic(true)));
+		lore.add(Component.empty());
+		lore.add(Component.literal("Soulbound (Bond 18): ").withStyle(s -> s.withColor(0xFFE066).withItalic(false)).append(Component.literal("Place in an Item Frame to display.").withStyle(s -> s.withColor(0xAAAAAA).withItalic(false))));
+		it.set(DataComponents.LORE, new ItemLore(lore));
+		CompoundTag t = new CompoundTag(); t.putString("bm_portrait", r.key);
 		it.set(DataComponents.CUSTOM_DATA, net.minecraft.world.item.component.CustomData.of(t));
 		return it;
 	}

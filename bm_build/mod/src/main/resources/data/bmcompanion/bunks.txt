@@ -73,7 +73,7 @@ b.company: :) :) :) (it draws lots of little beds, all in a row) | (it's drawn a
 l.like: *-* ! (every color's awake!) | \o/ (it's making rainbows on the ceiling, out of the lamp)
 l.not: :( ? (it can't tell the green from the blue) | . _ . (it's drawn a sun, and stuck it on the window)
 @bender
-b.good: ({other}'s bed is his bed! His bed is ALSO his bed!) | (he and {other} have fallen asleep in a heap. Nobody knows whose leg that is.)
+b.good: ({other}'s bed is his bed! His bed is ALSO his bed!) | (he's leaned his whole flank against {other}, tail going thump-thump on the floor)
 b.bad: ({other} said "get off". He's got off. He's got back on.) | (he's looking at {other}, and he's looking at the last cookie, and there's a very low sort of hum)
 b.claim: ({thing}. He's put his chin on it. That's the law.) | (he's buried {thing} under the rug. It's a very big lump. He's sitting beside it, whistling.)
 b.cramped: (he turned round three times to lie down, and he took everybody WITH him) | (there's no room on the bed. There's him, on the bed. That's why.)

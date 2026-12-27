@@ -361,7 +361,7 @@ public final class Life {
 		if (Barefoot.posed(st.f)) return;   // [feet]
 		if (!Trance.active(st.f) && !Barefoot.posed(st.f) && !Footwear.swapping(st.f) && !FootSpa.active(st.f)) st.f.removeTag("bm.lfz");
 	}
-	static final java.util.Set<String> WORKOUT = java.util.Set.of("jacks", "pushup", "zombie", "naruto", "star"), POSE = java.util.Set.of("read", "sip", "pray"), SMALL = java.util.Set.of("nod", "shake", "tilt", "wave", "hop", "spin", "cheer", "laugh", "flinch", "point", "shrug", "stretch", "yawn", "scratch", "lookup", "headdown", "clap", "wiggle", "lean", "twirl", "scribble", "sniff", "shiver");
+	static final java.util.Set<String> WORKOUT = java.util.Set.of("jacks", "pushup", "zombie", "star"), POSE = java.util.Set.of("read", "sip", "pray"), SMALL = java.util.Set.of("nod", "shake", "tilt", "wave", "hop", "spin", "cheer", "laugh", "flinch", "point", "shrug", "stretch", "yawn", "scratch", "lookup", "headdown", "clap", "wiggle", "lean", "twirl", "scribble", "sniff", "shiver");
 
 	/** 3.7f (body/Glue, before a tick's movement is sent): a sleeper brushed against slid as much as a block off its bed, and stayed there. It stays where it lay down */
 	public static void worn(ServerLevel level) { Props.worn(level); }

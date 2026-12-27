@@ -459,10 +459,18 @@ public final class Anim {
 		boolean seated = host instanceof net.minecraft.world.entity.TamableAnimal ta && ta.isInSittingPose();
 		m.seatAmt += ((seated ? 1 : 0) - m.seatAmt) * Math.min(1, dt * 5);
 		float sitA = smooth(m.sitAmt), napA = smooth(m.napAmt);
-		// (the owner: "Bender's legs completely rotated backwards when he was told to sit, and his hind legs had the bottom of his paws facing the ceiling": the pack had him sat already, and this was bent on top of that. Only as much as he's still short of it)
-		if (who.kind.equals("quad") && sitA > 0) {
-			float sat = 0; for (String l : who.back) { Integer id = m.byRole.get(l); Display.RenderState rs = raw(id); if (rs == null || !(mc.level.getEntity(id) instanceof Display d)) continue; Quaternionf q = new Quaternionf(rs.transformation().get(d.calculateInterpolationProgress(pt)).leftRotation()); if (q.w < 0) q.mul(-1); sat = Math.max(sat, (float) (2 * Math.asin(Math.min(1, Math.abs(q.x))))); }
-			float left = 1 - clamp(sat / D / 70, 0, 1); sitA *= left; napA *= left;
+		// (the owner: "Bender's legs completely rotated backwards when he was told to sit, and his hind legs had the bottom of his paws facing the ceiling": clamp both back and front legs cleanly against existing pack pose so sit-to-lay never double-rotates)
+		float qBackA = sitA, qFrontA = napA;
+		if (who.kind.equals("quad") && (sitA > 0 || napA > 0)) {
+			float satB = 0, satF = 0;
+			for (String l : who.back) { Integer id = m.byRole.get(l); Display.RenderState rs = raw(id); if (rs == null || !(mc.level.getEntity(id) instanceof Display d)) continue; Quaternionf q = new Quaternionf(rs.transformation().get(d.calculateInterpolationProgress(pt)).leftRotation()); if (q.w < 0) q.mul(-1); satB = Math.max(satB, (float) (2 * Math.asin(Math.min(1, Math.abs(q.x))))); }
+			for (String l : who.front) { Integer id = m.byRole.get(l); Display.RenderState rs = raw(id); if (rs == null || !(mc.level.getEntity(id) instanceof Display d)) continue; Quaternionf q = new Quaternionf(rs.transformation().get(d.calculateInterpolationProgress(pt)).leftRotation()); if (q.w < 0) q.mul(-1); satF = Math.max(satF, (float) (2 * Math.asin(Math.min(1, Math.abs(q.x))))); }
+			float leftB = 1 - clamp(satB / D / 65f, 0, 1);
+			float leftF = 1 - clamp(satF / D / 65f, 0, 1);
+			qBackA = sitA * leftB;
+			qFrontA = napA * leftF;
+			sitA = qBackA;
+			napA = qFrontA;
 		}
 		// (3.5r: Wraithfire/Ethereal Emma hovers +1.0 block above feet via place_fly; ease her smoothly down to bed/ground level when sleeping/napping!)
 		float hoverDrop = ((s.flags & 64) != 0) ? (sleep ? sl : napA) : 0f;
@@ -813,19 +821,10 @@ public final class Anim {
 			case "playbow", "pounce" -> { if (quad) { ar.rotateX(-55 * D * e); al.rotateX(-55 * D * e); } }
 			default -> {}
 		}
-		// 4.0u: Dedicated umbrella / lantern carry arm poses (yields cleanly whenever another gesture, sit, or sleep is active!)
-		if (!quad && sp == null && sitA < 0.01f && !sleep && g.isEmpty()) {
-			boolean umb = (s.flags & 2048) != 0, lnt = (s.flags & 4096) != 0;
-			if (umb) ar.rotateX(-74 * D).rotateZ(-8 * D);
-			if (lnt) {
-				if (umb) al.rotateX(-56 * D).rotateZ(8 * D);
-				else ar.rotateX(-56 * D).rotateZ(-6 * D);
-			}
-		}
-		// (3.6e, the owner: "Leo's trident clips into his body when he waves" - it was the hand that holds it. Whoever carries something long greets, points and
-		//  slaps with the other hand; and where both arms are in it - a cheer, a dance - the one that's holding keeps low.)
+		// (3.6e, the owner: "Leo's trident clips into his body when he waves" - mirror single-hand gestures onto the free hand when holding a weapon, umbrella, or lantern)
+		boolean umb = (s.flags & 2048) != 0, lnt = (s.flags & 4096) != 0;
 		if (!quad && !g.isEmpty()) {
-			boolean rh = false, lh = m.byRole.containsKey("harpoon");
+			boolean rh = umb || lnt, lh = m.byRole.containsKey("harpoon") || (umb && lnt);
 			for (String h : HELD) if (m.byRole.containsKey(h)) { rh = true; break; }
 			if (WORKOUT.contains(g)) rh = lh = false;
 			if (rh || lh) switch (g) {
@@ -841,18 +840,26 @@ public final class Anim {
 				}
 			}
 		}
+		// 4.1d: Keep umbrella / lantern carry arm poses active across non-workout gestures so glued umbrellas/lanterns never tilt awkwardly
+		if (!quad && sp == null && sitA < 0.01f && !sleep && !WORKOUT.contains(g)) {
+			if (umb) ar.identity().rotateX(-74 * D).rotateZ(-8 * D);
+			if (lnt) {
+				if (umb) al.identity().rotateX(-56 * D).rotateZ(8 * D);
+				else ar.identity().rotateX(-56 * D).rotateZ(-6 * D);
+			}
+		}
 		if (who.armr != null && !isIdentity(ar)) m.rot.put(who.armr, ar);
 		if (who.arml != null && !isIdentity(al)) m.rot.put(who.arml, al);
 		if (!quad && e > 0.001f) elbows(mc, who, m, g, pt, yaw, e, el, ar, al);
 		// legs: sitting
-		if (legged && sitA > 0.001f) {
+		if (legged && (sitA > 0.001f || (who.kind.equals("quad") && qFrontA > 0.001f))) {
 			if (who.kind.equals("biped") || who.kind.equals("bird")) for (String l : who.legs) m.rot.merge(l, new Quaternionf().rotateX(-80 * D * sitA), (a, c) -> a.mul(c));
 			// (3.4u, the owner: "having ethereal emma sit messes up her wings" - wings and capes hang from the shoulders nearly to
 			// the ground, so a sitting biped's drop put their tips under it: seated, they fan back behind her instead)
 
 			else {
-				for (String l : who.back) m.rot.merge(l, new Quaternionf().rotateX(-70 * D * sitA), (a, c) -> a.mul(c));
-				if (napA > 0) for (String l : who.front) m.rot.merge(l, new Quaternionf().rotateX(-70 * D * napA), (a, c) -> a.mul(c));
+				if (qBackA > 0.001f) for (String l : who.back) m.rot.merge(l, new Quaternionf().rotateX(-65 * D * qBackA), (a, c) -> a.mul(c));
+				if (qFrontA > 0.001f) for (String l : who.front) m.rot.merge(l, new Quaternionf().rotateX(-65 * D * qFrontA), (a, c) -> a.mul(c));
 			}
 		}
 		if (legged && sp == null && sitA < 0.01f && !sleep && !g.equals("pushup")) for (String l : (who.kind.equals("quad") ? java.util.stream.Stream.concat(who.front.stream(), who.back.stream()).toList() : List.copyOf(who.legs))) {      // (walking in its sleep, say: Steps)
