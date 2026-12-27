@@ -283,7 +283,10 @@ def _fidgets(G, R, fids):
                             f'summon minecraft:marker ~ ~ ~ {{Tags:["bm.lfa","bm.lfa_{W}","bm.lfnew"]}}',
                             'tp @e[type=minecraft:marker,tag=bm.lfnew,distance=..1,limit=1] ~ ~ ~ ~ 0',
                             f'scoreboard players set @e[type=minecraft:marker,tag=bm.lfnew,distance=..1] {OBJ_T} {-2 if R.rider else -1}',
-                            f'execute store result score @e[type=minecraft:marker,tag=bm.lfnew,distance=..1] {OBJ_M} run random value {FID0}..{FID0 + len(fids) - 1}',
+                            *(([f'execute unless entity @s[tag=bm.emgreet] run scoreboard players set @e[type=minecraft:marker,tag=bm.lfnew,distance=..1] {OBJ_M} {FID0}',
+                                f'execute if entity @s[tag=bm.emgreet] run scoreboard players set @e[type=minecraft:marker,tag=bm.lfnew,distance=..1] {OBJ_M} {FID0 + 1}',
+                                'tag @s remove bm.emgreet'] if W == 'emma' and len(fids) >= 2 else
+                               [f'execute store result score @e[type=minecraft:marker,tag=bm.lfnew,distance=..1] {OBJ_M} run random value {FID0}..{FID0 + len(fids) - 1}'])),
                             'scoreboard players operation @e[type=minecraft:marker,tag=bm.lfnew,distance=..1] bm.pid = @s bm.pid',
                             'tag @e[type=minecraft:marker,tag=bm.lfnew] remove bm.lfnew',
                             # (out to 24: a part it hides (Apophiss's mace) can be parked well off its body)

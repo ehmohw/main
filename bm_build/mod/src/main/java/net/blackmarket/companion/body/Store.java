@@ -111,6 +111,18 @@ public final class Store {
 
 	/** (3.7c) a function's lines: the models' done by the mod (Rig), the rest as the game reads them. One with a macro line, or a line carried over, is the game's whole */
 	static CommandFunction<CommandSourceStack> parse(Identifier id, CommandParser.Provider<CommandSourceStack> parser, List<String> ls) {
+		// 4.1g: Gate Emma's cutesy jump-and-wave fidget (fid1 = 11) so random idle rolls only play look-around (fid0 = 10); fid1 plays only when tagged bm.emgreet!
+		if (id.getNamespace().equals("bm") && id.getPath().equals("life/emma/fidget")) {
+			List<String> patched = new ArrayList<>(ls.size() + 2);
+			for (String l : ls) {
+				if (l.contains("random value 10..11")) {
+					patched.add("execute unless entity @s[tag=bm.emgreet] run scoreboard players set @e[type=minecraft:marker,tag=bm.lfnew,distance=..1] bm.lfm 10");
+					patched.add("execute if entity @s[tag=bm.emgreet] run scoreboard players set @e[type=minecraft:marker,tag=bm.lfnew,distance=..1] bm.lfm 11");
+					patched.add("tag @s remove bm.emgreet");
+				} else patched.add(l);
+			}
+			ls = patched;
+		}
 		if (NORIG) return CommandFunction.fromLines(id, parser, ls);
 		List<net.minecraft.commands.execution.UnboundEntryAction<CommandSourceStack>> es = new ArrayList<>(ls.size());
 		boolean ours = false;

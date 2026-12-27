@@ -369,6 +369,7 @@ public final class RoomLife {
 	static boolean doing(ServerLevel lv, Live l, Life.S st, ServerPlayer near, boolean close) {
 		TamableAnimal f = l.host;
 		String a = l.task.substring(3);
+		if (a.equals("tidy")) return Tidy.doing(lv, l, st, near, close);
 		if (l.acUntil == 0) {
 			boolean by = l.perch != null && Math.hypot(f.getX() - l.perch.at.x, f.getZ() - l.perch.at.z) < 1 && Math.abs(f.getY() - l.perch.at.y) < 1.2;
 			if (a.equals("stay") && f.level().getPlayerByUUID(l.with) instanceof ServerPlayer w && w.distanceTo(f) < 2.4) by = true;
@@ -540,7 +541,7 @@ public final class RoomLife {
 	private static void end(ServerLevel lv, Live l, Life.S st, String a) { if (a.equals("cook") && Life.now >= l.acUntil) Town.cooked(lv, l); if (a.equals("wash")) Town.washed(l); if (a.equals("snack") || a.equals("tea")) l.dishes++; if (Set.of("snack", "read", "prone", "tea", "hobby").contains(a) && Life.now >= l.acUntil) Tidy.drop(lv, l, st, a, false); if (a.equals("tidy") && Life.now >= l.acUntil) Tidy.done(lv, l, st); if (a.equals("expect") && l.at != null) Welcome.set(lv, l, l.at); if (a.equals("stars")) Welcome.did(l, "the stars"); unsit(l); if (a.equals("nap")) return; if (st.lying != 0) Life.end(st); Life.gesture(l.host, "stop", 0, -1); }
 
 	/** (Rooms.stop) whatever stopped it: up, and nothing left in its hand */
-	static void stopped(Live l) { if (l.host != null && Life.STATES.get(l.host) instanceof Life.S lo) { Lounge.end(lo); Care.end(lo); Life.letGo(lo); } unsit(l); if (l.prop != null) { if (!l.prop.done) l.prop.discard(); l.prop = null; } l.acUntil = 0; }
+	static void stopped(Live l) { Tidy.stopped(l); if (l.host != null && Life.STATES.get(l.host) instanceof Life.S lo) { Lounge.end(lo); Care.end(lo); Life.letGo(lo); } unsit(l); if (l.prop != null) { if (!l.prop.done) l.prop.discard(); l.prop = null; } l.acUntil = 0; }
 
 	static void hold(Live l, String item, int ticks, String motion, boolean sat) {
 		if (l.prop != null && !l.prop.done) l.prop.discard();

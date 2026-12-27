@@ -1246,7 +1246,7 @@ public final class Footwear {
 			case 5 -> {
 				if (l.at.distToCenterSqr(f.position()) > 2.4 * 2.4 && Life.now < l.taskUntil - 200) { if (st.moveTo == null) Life.go(st, RoomLife.beside(l, l.at), 0.4, 0.65); return; }
 				st.moveTo = null; d.step = 6; empty(l); l.taskUntil = Life.now + 110; float yaw = Care.toward(f.position(), Vec3.atCenterOf(l.at));
-				if (Care.holds(st, "dish", "minecraft:paper", yaw, 100)) Care.thing(st, d.thing, d.shoes ? 0.8f : 1.0f); else { Life.hold(st, yaw, 100); Life.gesture(f, "scribble", 90, -1); }
+				if (Care.holds(st, "dish", "minecraft:paper", yaw, 100)) Care.thing(st, d.thing, d.shoes ? 0.72f : 0.88f); else { Life.hold(st, yaw, 100); Life.gesture(f, "scribble", 90, -1); }
 			}
 			case 6 -> {
 				if (Life.now % 20 < 10) { Life.at(f, "execute positioned " + (l.at.getX() + 0.5) + " " + (l.at.getY() + 1.02) + " " + (l.at.getZ() + 0.5) + " run particle minecraft:bubble_pop ~ ~ ~ 0.2 0.05 0.2 0.01 5"); Life.at(f, "playsound minecraft:entity.generic.splash neutral @a[distance=..10] ~ ~ ~ 0.12 1.7"); }
@@ -1260,22 +1260,28 @@ public final class Footwear {
 			default -> { if (st.arrived || Life.now > l.taskUntil) { empty(l); Life.gesture(f, "bow", 20, -1); Life.at(f, "playsound minecraft:block.shelf.place_item neutral @a[distance=..12] ~ ~ ~ 0.7 1.1"); Rooms.stop(l); } }      // (and there they are: Rack)
 		}
 	}
-	/** in its hands, wherever it goes with it */
+	/** in its hands, wherever it goes with it (4.1g: glued directly to hand/forearm bone via bmwear so washed socks & carried shoes never float by the skirt!) */
 	private static void hands(Rooms.Live l, ItemStack it, int ticks, String motion) {
 		String mp = it.get(DataComponents.ITEM_MODEL) instanceof net.minecraft.resources.Identifier id ? id.getPath() : "";
 		boolean sock = mp.contains("down_leg");
+		if (motion.isEmpty() && l.host != null && l.host.level() instanceof ServerLevel lv && Life.STATES.get(l.host) instanceof Life.S st) {
+			empty(l);
+			SitPose.Rig rig = SitPose.of(l.r.key, false);
+			float k = rig != null ? rig.k() : 0.056f;
+			float sc = sock ? k * 15.5f : k * 13.5f;
+			Props.Prop glued = Barefoot.glueHand(st, lv, false, it, sc, sock ? 72f : -12f, Math.max(40, ticks));
+			if (glued != null) { l.prop = glued; return; }
+		}
 		String useMotion = sock && motion.isEmpty() ? "dangle" : motion;
 		RoomLife.hold(l, "minecraft:paper", ticks, useMotion, false);
 		if (l.prop != null && l.prop.e != null) {
 			l.prop.item = it;
 			l.prop.e.getSlot(0).set(it.copy());
 			if (sock) {
-				// Larger, vertically dangling sock held clearly by the cuff instead of a tiny flat sliver
 				org.joml.Quaternionf q = new org.joml.Quaternionf().rotateX((float) Math.toRadians(90)).rotateZ((float) Math.toRadians(12));
 				Seat.turn(l.prop.e, q, 0.90f, 0);
 				l.prop.off = l.prop.off.add(0.14, -0.18, 0.14);
 			} else {
-				// Properly sized shoes when carried back to the rack or cauldron
 				Seat.turn(l.prop.e, new org.joml.Quaternionf().rotateX((float) Math.toRadians(-12)), 0.72f, 0);
 				l.prop.off = l.prop.off.add(0.0, -0.04, 0.08);
 			}

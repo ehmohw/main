@@ -421,7 +421,14 @@ def _down(A):
         k((-0.95 - f, 0.02, -0.4), (0.95 + f, 0.5 + f, 2.6 + more), 0); k((-1.05 - f, 0.02, 2.5 + more), (1.05 + f, 0.72 + f, 3.2 + more), 1)
         k((-0.9 - f, 0.05, -2.9), (0.9 + f, 0.62 + f, -0.2), 0, ('y', 32, (0, 0, 0))); k((-0.8 - f, 0.04, -3.5 - f), (0.8 + f, 0.55 + f, -2.8), 1, ('y', 32, (0, 0, 0))); k((-1.0 - f, 0.03, -0.9), (1.0 + f, 0.68 + f, 0.6), 1, ('y', 16, (0, 0, 0)))
         if n == 'stripe': k((-1.0, 0.03, 0.9), (1.0, 0.56, 1.3), 1); k((-1.0, 0.03, 1.8), (1.0, 0.56, 2.2), 1)
-        sock_disp = {'gui': {'rotation': [30, 225, 0], 'translation': [0, 4.5, 0], 'scale': [1.65, 1.65, 1.65]}, 'firstperson_righthand': {'rotation': [0, 45, 0], 'translation': [0, 4.0, 0], 'scale': [1.45, 1.45, 1.45]}}
+        sock_disp = {
+            'gui': {'rotation': [30, 225, 0], 'translation': [0, 3.5, 0], 'scale': [1.65, 1.65, 1.65]},
+            'ground': {'rotation': [0, 0, 0], 'translation': [0, 2.0, 0], 'scale': [0.7, 0.7, 0.7]},
+            'firstperson_righthand': {'rotation': [15, 160, 0], 'translation': [0.5, 1.4, 0.5], 'scale': [0.95, 0.95, 0.95]},
+            'firstperson_lefthand': {'rotation': [15, 160, 0], 'translation': [0.5, 1.4, 0.5], 'scale': [0.95, 0.95, 0.95]},
+            'thirdperson_righthand': {'rotation': [65, 140, 0], 'translation': [0, 2.2, 1.6], 'scale': [0.85, 0.85, 0.85]},
+            'thirdperson_lefthand': {'rotation': [65, 140, 0], 'translation': [0, 2.2, 1.6], 'scale': [0.85, 0.85, 0.85]},
+        }
         json.dump({'textures': {t: f'bm:block/shoe_{t}_0', 'particle': f'bm:block/shoe_{t}_0'}, 'elements': els, 'display': sock_disp}, open(A + f'models/item/{n}down_legr.json', 'w'), separators=(',', ':'))
         mud = []
         for g in (1, 2, 3):
@@ -654,7 +661,17 @@ def _keeper(A):
                 if any(f['texture'] == '#sk' for f in e['faces'].values()): e['light_emission'] = L
                 if not by_itself:
                     for v in [e['from'], e['to']] + ([e['rotation']['origin']] if 'rotation' in e else []): v[1] = round(v[1] + y, 4); v[2] = round(v[2] - K['ahead'], 4)
-            json.dump(_out(j, wear, els, {}), open(A + f'models/item/{pre}{name}.json', 'w'), separators=(',', ':'))
+            m_out = _out(j, wear, els, {})
+            if by_itself:
+                disp = dict(m_out.get('display') or {})
+                disp['gui'] = {'rotation': [30, 225, 0], 'translation': [0, 3.5, 0], 'scale': [1.65, 1.65, 1.65]}
+                disp['ground'] = {'rotation': [0, 0, 0], 'translation': [0, 2.0, 0], 'scale': [0.65, 0.65, 0.65]}
+                disp['firstperson_righthand'] = {'rotation': [12, 150, 0], 'translation': [0.5, 1.1, 0.5], 'scale': [0.85, 0.85, 0.85]}
+                disp['firstperson_lefthand'] = {'rotation': [12, 150, 0], 'translation': [0.5, 1.1, 0.5], 'scale': [0.85, 0.85, 0.85]}
+                disp['thirdperson_righthand'] = {'rotation': [65, 140, 0], 'translation': [0, 2.2, 1.6], 'scale': [0.75, 0.75, 0.75]}
+                disp['thirdperson_lefthand'] = {'rotation': [65, 140, 0], 'translation': [0, 2.2, 1.6], 'scale': [0.75, 0.75, 0.75]}
+                m_out['display'] = disp
+            json.dump(m_out, open(A + f'models/item/{pre}{name}.json', 'w'), separators=(',', ':'))
         def leg(i, tint=None): q = {'type': 'minecraft:model', 'model': f'bm:item/{MODELS[i]}{name}'}; return dict(q, tints=tint) if tint else q
         _worn(A, name, {}, leg, jewel_names[0], jewel_names); os.remove(A + f'items/shoeonly_{name}.json')
 
@@ -694,11 +711,15 @@ def apply(root):
                 if r is None: made[m] = None; return None
                 names = []
                 for pre, model in zip(MODELS, r):
-                    if pre in ('shoe_', 'sandaloff_', 'flipoff_', 'slipperoff_', 'laceoff_', 'shoeonly_'):
+                    if pre in ('shoe_', 'sandaloff_', 'flipoff_', 'slipperoff_', 'laceoff_', 'shoeonly_', 'tread1_', 'tread2_', 'tread3_'):
                         model = dict(model)
                         disp = dict(model.get('display') or {})
-                        disp['gui'] = {'rotation': [30, 225, 0], 'translation': [0, 4.0, 0], 'scale': [1.65, 1.65, 1.65]}
-                        disp['firstperson_righthand'] = {'rotation': [0, 45, 0], 'translation': [0, 4.0, 0], 'scale': [1.45, 1.45, 1.45]}
+                        disp['gui'] = {'rotation': [30, 225, 0], 'translation': [0, 3.5, 0], 'scale': [1.65, 1.65, 1.65]}
+                        disp['ground'] = {'rotation': [0, 0, 0], 'translation': [0, 2.0, 0], 'scale': [0.65, 0.65, 0.65]}
+                        disp['firstperson_righthand'] = {'rotation': [12, 150, 0], 'translation': [0.5, 1.1, 0.5], 'scale': [0.85, 0.85, 0.85]}
+                        disp['firstperson_lefthand'] = {'rotation': [12, 150, 0], 'translation': [0.5, 1.1, 0.5], 'scale': [0.85, 0.85, 0.85]}
+                        disp['thirdperson_righthand'] = {'rotation': [65, 140, 0], 'translation': [0, 2.2, 1.6], 'scale': [0.75, 0.75, 0.75]}
+                        disp['thirdperson_lefthand'] = {'rotation': [65, 140, 0], 'translation': [0, 2.2, 1.6], 'scale': [0.75, 0.75, 0.75]}
                         model['display'] = disp
                     o = p.rsplit('/', 1); o = o[0] + '/' + pre + o[1]; s = json.dumps(model, separators=(',', ':'))
                     if pre[:4] in ('toes', 'nail') or MODELS.index(pre) > PLAINS:                             # (the same toes on many a leg: made once)

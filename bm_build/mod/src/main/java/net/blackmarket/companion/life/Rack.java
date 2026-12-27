@@ -37,7 +37,9 @@ final class Rack {
 	private static final Map<Rooms.Live, List<Stood>> UP = new HashMap<>();
 	/** in the wash (id|kind): whose */
 	private static final Map<String, Rooms.Live> WASH = new HashMap<>();
-	static void stopping() { for (List<Stood> l : UP.values()) l.forEach(Rack::gone); UP.clear(); WASH.clear(); }
+	/** 4.1g: Prevent infinite bond spam from repeatedly picking shoes off the rack and putting them back (max once per in-game day per follower). */
+	private static final Map<String, Long> BOND_DAY = new HashMap<>();
+	static void stopping() { for (List<Stood> l : UP.values()) l.forEach(Rack::gone); UP.clear(); WASH.clear(); BOND_DAY.clear(); }
 
 	private static String id(Rooms.Live l) { return l.r.owner + "|" + l.r.key; }
 	private static void gone(Stood s) { for (Props.Prop p : s.shoe) if (p != null) p.discard(); if (s.box != null) s.box.discard(); }
@@ -180,8 +182,16 @@ final class Rack {
 		String say = l == null ? "That isn't a shoe rack of theirs." : t.getIntOr("no", 0) != RoomShoes.data.serial.getOrDefault(full, 0) || !RoomShoes.data.out.containsKey(full) ? "They've a new pair by now. These are yours to keep." : null;
 		if (say != null) { p.sendOverlayMessage(Component.literal(say).withColor(0xC8B090)); return InteractionResult.FAIL; }
 		held.shrink(1); RoomShoes.data.out.remove(full); RoomShoes.dirty = true; keep(lv, l, true);
-		if (l.host != null && Life.STATES.get(l.host) instanceof Life.S st) { Memory.gain(st, 2); Life.particles(l.host, "minecraft:happy_villager", 3); }
-		Life.at(p, "playsound minecraft:block.wood.place neutral @a[distance=..10] ~ ~ ~ 0.5 1.3"); p.sendOverlayMessage(Component.literal("Back on the rack. (+2 bond)").withColor(0x8AE08A));
+		String bondKey = owner + "|" + key;
+		long today = Ties.today();
+		boolean giveBond = l.host != null && Life.STATES.get(l.host) instanceof Life.S st && BOND_DAY.getOrDefault(bondKey, -1L) != today;
+		if (giveBond) {
+			BOND_DAY.put(bondKey, today);
+			Memory.gain(Life.STATES.get(l.host), 2);
+			Life.particles(l.host, "minecraft:happy_villager", 3);
+		}
+		Life.at(p, "playsound minecraft:block.wood.place neutral @a[distance=..10] ~ ~ ~ 0.5 1.3");
+		p.sendOverlayMessage(Component.literal(giveBond ? "Back on the rack. (+2 bond)" : "Back on the rack.").withColor(0x8AE08A));
 		return InteractionResult.SUCCESS;
 	}
 	/** which shelf that pair's on (null: none) */

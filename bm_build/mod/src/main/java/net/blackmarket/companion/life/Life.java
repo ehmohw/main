@@ -77,6 +77,7 @@ public final class Life {
 		String later = ""; int laterFor;                         // (told to sit while it's still walking over: once it's there)   // [skirts]
 		float seatYaw; boolean edge;                                            // (its seat's got an edge its legs hang over)
 		int sitSince = -1;                                       // (when it was told to sit: a cushion only for a sit that holds)
+		int hummingUntil, lastSawOwner = -10000;                 // (4.1g: Emma humming state & reunion greeting cooldown)
 		S(TamableAnimal f) { this.f = f; }
 	}
 
@@ -391,6 +392,13 @@ public final class Life {
 		for (S st : STATES.values()) {
 			if (steady(st)) { if (st.f.level().getServer() != null && st.heldAt != now) { st.heldAt = now; float d = net.minecraft.util.Mth.wrapDegrees(st.holdYaw - st.holdNow); st.holdNow += Math.max(-16, Math.min(16, d)); } st.f.setYRot(st.holdNow); st.f.setYBodyRot(st.holdNow); st.f.setYHeadRot(st.holdNow); }
 			if (st.exert > 0 && now >= st.exert) loosen(st);
+			if (now < st.hummingUntil && (st.lying != 0 || st.f.getTarget() != null || st.f.hurtTime > 0 || st.f.isRemoved())) stopHum(st);
+			// 4.1g: Gate Emma's cutesy jump-and-wave greeting to seeing her owner for the first time in a while (3+ min apart)
+			if (now % 20 == 0 && st.r.key.equals("emma") && !st.f.entityTags().contains(Rooms.PET) && st.owner != null && st.owner.level() == st.f.level() && !st.owner.isSpectator()) {
+				double d2 = st.f.distanceToSqr(st.owner);
+				if (d2 < 8 * 8 && st.lastSawOwner > 0 && now - st.lastSawOwner > 3600 && free(st) && st.lying == 0) emmaGreet(st.f, st.owner);
+				if (d2 < 16 * 16) st.lastSawOwner = now;
+			}
 			// (the owner: "Right-clicking a sleeping follower on a bed just has them slide off whilst they sleep still, instead of keeping them on the bed until they wake up and move": let go of as soon as it was woken, it was pushed off by whoever stood by. Till it's on its feet, it stays)
 			if (st.lying == 0 && now < st.rising && st.riseAt != null && !st.f.isRemoved() && !st.f.isPassenger() && st.f.position().distanceToSqr(st.riseAt) < 4) {
 				st.f.setPos(st.riseAt.x, Math.max(st.f.getY(), st.riseAt.y), st.riseAt.z); st.f.setDeltaMovement(0, Math.min(0, st.f.getDeltaMovement().y), 0); st.f.setYRot(st.laidYaw); st.f.setYBodyRot(st.laidYaw); st.f.setYHeadRot(st.laidYaw);
@@ -526,6 +534,39 @@ public final class Life {
 		t.putString("screen", "life");
 		t.put("f", l);
 		ServerPlayNetworking.send(p, new BmPayload.ToClient(t));
+	}
+
+	/** 4.1g: Start Emma's humming state (happy expression + gentle sway, synced so Chatter won't talk over it). */
+	static void startHum(S st, int ticks) {
+		if (st == null || st.f == null || st.f.isRemoved()) return;
+		st.hummingUntil = now + ticks;
+		face(st.f, st.r, "happy", ticks);
+		if (!busy(st) && st.lying == 0) gesture(st.f, "dance_sway", ticks, -1);
+	}
+	/** 4.1g: Stop Emma's humming immediately when interrupted (player pets/feeds/interacts, another follower talks to her, combat, or sleep). */
+	static void stopHum(S st) {
+		if (st == null || st.f == null || now >= st.hummingUntil) return;
+		st.hummingUntil = 0;
+		if (!st.f.isRemoved() && st.f.level() instanceof ServerLevel lv) {
+			if (!busy(st) && st.lying == 0 && now < st.gestureEnds) gesture(st.f, "stop", 0, -1);
+			var t = new CompoundTag();
+			t.putString("screen", "humstop"); t.putInt("a", st.f.getId());
+			for (ServerPlayer p : lv.players()) {
+				if (p.distanceTo(st.f) < NEAR && net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.canSend(p, net.blackmarket.companion.net.BmPayload.ToClient.TYPE))
+					net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(p, new net.blackmarket.companion.net.BmPayload.ToClient(t));
+			}
+		}
+	}
+	static void stopHum(Entity e) { if (e instanceof TamableAnimal f && STATES.get(f) instanceof S st) stopHum(st); }
+	/** 4.1g: Trigger Emma's cutesy jump-and-wave greeting (fid1) when seeing the player for the first time in a while. */
+	static void emmaGreet(TamableAnimal f, ServerPlayer p) {
+		if (f == null || f.isRemoved() || !f.isAlive() || f.isInSittingPose() || f.entityTags().contains("bm.lfh") || f.entityTags().contains("bm.lfz") || hovering(f)) return;
+		if (p != null) {
+			float yaw = Care.toward(f.position(), p.position());
+			f.setYRot(yaw); f.setYBodyRot(yaw); f.setYHeadRot(yaw);
+		}
+		f.addTag("bm.emgreet");
+		at(f, "execute at @s run function bm:life/emma/fidget");
 	}
 
 	/** a move the follower makes on its own bones (the client's Anim): wave, nod, cheer, sit, nap ... ("stop": back to normal) */

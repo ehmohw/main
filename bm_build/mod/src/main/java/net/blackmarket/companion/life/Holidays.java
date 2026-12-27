@@ -296,7 +296,7 @@ final class Holidays {
 	/** punched: that one's down for the season. The rest stays */
 	private static void down(ServerLevel lv, Stand x) {
 		String id = id(x.l, x.d.season); for (Rooms.Live o : sharing(x.l)) o.h.noTree = o.h.noTree.isEmpty() ? id : o.h.noTree + AND + id;
-		Rooms.dirty = true; Vec3 v = x.d.pos; if (v != null) lv.sendParticles(net.minecraft.core.particles.ParticleTypes.POOF, v.x, v.y + 0.6, v.z, 10, 0.25, 0.4, 0.25, 0.01); lv.playSound(null, x.l.host.blockPosition(), net.minecraft.sounds.SoundEvent.createVariableRangeEvent(Identifier.withDefaultNamespace("block.wool.break")), net.minecraft.sounds.SoundSource.BLOCKS, 0.8f, 1f);
+		Rooms.dirty = true; Vec3 v = x.d.pos; if (v != null) lv.sendParticles(net.minecraft.core.particles.ParticleTypes.POOF, v.x, v.y + 0.6, v.z, 10, 0.25, 0.4, 0.25, 0.01); BlockPos sndAt = x.l.host != null ? x.l.host.blockPosition() : (v != null ? BlockPos.containing(v) : new BlockPos(x.l.r.x, x.l.r.y, x.l.r.z)); lv.playSound(null, sndAt, net.minecraft.sounds.SoundEvent.createVariableRangeEvent(Identifier.withDefaultNamespace("block.wool.break")), net.minecraft.sounds.SoundSource.BLOCKS, 0.8f, 1f);
 		tree(x.d); x.l.scanAt = -1000;
 	}
 	static final String HIT = "bm.hdeco";
@@ -337,8 +337,9 @@ final class Holidays {
 		});
 	}
 	/** is something standing there, or hanging there, already? (still: only what stays where it's put. Not still: anything of the pack's, too - a statue, a doll) */
-	static boolean taken(ServerLevel lv, BlockPos b, boolean still) {
-		if (Tidy.hasBroom(b)) return true;
+	static boolean taken(ServerLevel lv, BlockPos b, boolean still) { return taken(lv, b, still, false); }
+	static boolean taken(ServerLevel lv, BlockPos b, boolean still, boolean ignoreBroom) {
+		if (!ignoreBroom && Tidy.hasBroom(b)) return true;
 		var box = new net.minecraft.world.phys.AABB(b).expandTowards(0, 0.9, 0).inflate(0.12, 0, 0.12).contract(0, 0.05, 0);
 		return !lv.getEntities((net.minecraft.world.entity.Entity) null, box, e -> !e.isRemoved() && !e.entityTags().contains("bm.lifeprop") && !e.entityTags().contains(HIT) && !e.entityTags().contains(Rooms.ANCHOR) && (
 			e instanceof net.minecraft.world.entity.decoration.ArmorStand a && !a.isMarker() || e instanceof net.minecraft.world.entity.decoration.HangingEntity || e instanceof net.minecraft.world.entity.decoration.Cushion || e instanceof net.minecraft.world.entity.vehicle.VehicleEntity
@@ -424,34 +425,43 @@ final class Holidays {
 			}
 		}
 	}
+	/** 4.1g: Immediately populate holiday decor on the same tick a room loads (even before the follower host spawns), eliminating visible pop-in. */
+	static void ensureRoom(MinecraftServer s, ServerLevel lv, Rooms.Live l) {
+		if (l == null || l.h == null || l.scan == null || lv == null) return;
+		syncRoom(lv, l);
+	}
+	private static void syncRoom(ServerLevel lv, Rooms.Live l) {
+		if (!l.h.decked.isEmpty()) {                                                               // (one of them's over: down that comes. The others stay up)
+			List<String> still = new ArrayList<>(); for (String q : seasons(l)) if (in(l.h.decked, id(l, q))) still.add(id(l, q));
+			String left = String.join(AND, still);
+			if (!left.equals(l.h.decked)) { l.h.decked = left; Rooms.dirty = true; l.scanAt = -1000; if (left.isEmpty()) { Hobbies.drop(lv, l, "hx"); Deck d = DECKS.remove(l); if (d != null) bare(d); } }
+		}
+		List<String> ups = up(l); String now = ups.isEmpty() ? "" : ups.get(0); boolean host = sharing(l).stream().min(java.util.Comparator.comparing(x -> x.id)).orElse(l) == l;
+		Deck d = DECKS.computeIfAbsent(l, k -> new Deck());
+		// (two of them up in one room, from before anybody knew it was one: the first keeps its own)
+		if (d.at != null && sharing(l).stream().anyMatch(x -> x != l && x.id.compareTo(l.id) < 0 && DECKS.get(x) instanceof Deck o && o.at != null)) { tree(d); d.retry = Life.now + 40; }
+		if (now.isEmpty() && d.at != null) tree(d);
+		if (!now.isEmpty()) piece(lv, l, d, now, true);
+		// (and one of each other season's, seen to by one of them)
+		Map<String, Deck> more = MORE.computeIfAbsent(l, k -> new HashMap<>());
+		more.entrySet().removeIf(e -> { if (host && ups.indexOf(e.getKey()) > 0) return false; bare(e.getValue()); return true; });
+		if (host) for (int k = 1; k < ups.size(); k++) piece(lv, l, more.computeIfAbsent(ups.get(k), z -> new Deck()), ups.get(k), false);
+		if (now.equals("xmas") && d.at != null && Life.now % 80 < 20 && !d.all.isEmpty()) Life.at(d.all.get(0).e, "particle minecraft:end_rod ~ ~0.1 ~ 0.25 0.4 0.25 0.002 1");
+		string(lv, l, d);
+		// (the wreath they used to put in a frame: the owner, "The wreaths go on doors")
+		if (now.equals("xmas") && !l.h.starred && !l.h.decked.isEmpty()) { l.h.starred = true; Rooms.dirty = true; if (Hobbies.has(lv, l, "hx")) { Hobbies.drop(lv, l, "hx"); Hobbies.keep(lv, l, "bm:home_star", "The Star", "hx", "Up till January."); } }
+		Trimmings.keep(lv, l, ups);
+		if (l.host != null && (costumes() || Week.masked(l) || party(l))) dress(lv, l, d); else if (d.hat != null) { d.hat.discard(); d.hat = null; d.bone = null; }
+	}
 	static void tick(MinecraftServer s) {
 		for (net.minecraft.world.entity.Entity e : net.blackmarket.companion.body.Present.watched(HIT)) if (stands().stream().noneMatch(x -> x.d.hit == e)) e.discard();      // (left by a crash)
 		Trimmings.sweep();
 		DECKS.entrySet().removeIf(e -> { if (Rooms.LIVE.get(e.getKey().id) == e.getKey()) return false; bare(e.getValue()); return true; });
-		MORE.entrySet().removeIf(e -> { if (Rooms.LIVE.get(e.getKey().id) == e.getKey() && e.getKey().host != null) return false; e.getValue().values().forEach(Holidays::bare); return true; });
+		MORE.entrySet().removeIf(e -> { if (Rooms.LIVE.get(e.getKey().id) == e.getKey()) return false; e.getValue().values().forEach(Holidays::bare); return true; });
 		for (Rooms.Live l : Rooms.LIVE.values()) {
-			if (l.h == null || l.scan == null || l.host == null || !(l.host.level() instanceof ServerLevel lv)) { Deck d = DECKS.remove(l); if (d != null) bare(d); continue; }
-			if (!l.h.decked.isEmpty()) {                                                               // (one of them's over: down that comes. The others stay up)
-				List<String> still = new ArrayList<>(); for (String q : seasons(l)) if (in(l.h.decked, id(l, q))) still.add(id(l, q));
-				String left = String.join(AND, still);
-				if (!left.equals(l.h.decked)) { l.h.decked = left; Rooms.dirty = true; l.scanAt = -1000; if (left.isEmpty()) { Hobbies.drop(lv, l, "hx"); Deck d = DECKS.remove(l); if (d != null) bare(d); } }
-			}
-			List<String> ups = up(l); String now = ups.isEmpty() ? "" : ups.get(0); boolean host = sharing(l).stream().filter(x -> x.host != null).min(java.util.Comparator.comparing(x -> x.id)).orElse(l) == l;
-			Deck d = DECKS.computeIfAbsent(l, k -> new Deck());
-			// (two of them up in one room, from before anybody knew it was one: the first keeps its own)
-			if (d.at != null && sharing(l).stream().anyMatch(x -> x != l && x.id.compareTo(l.id) < 0 && DECKS.get(x) instanceof Deck o && o.at != null)) { tree(d); d.retry = Life.now + 40; }
-			if (now.isEmpty() && d.at != null) tree(d);
-			if (!now.isEmpty()) piece(lv, l, d, now, true);
-			// (and one of each other season's, seen to by one of them)
-			Map<String, Deck> more = MORE.computeIfAbsent(l, k -> new HashMap<>());
-			more.entrySet().removeIf(e -> { if (host && ups.indexOf(e.getKey()) > 0) return false; bare(e.getValue()); return true; });
-			if (host) for (int k = 1; k < ups.size(); k++) piece(lv, l, more.computeIfAbsent(ups.get(k), z -> new Deck()), ups.get(k), false);
-			if (now.equals("xmas") && d.at != null && Life.now % 80 < 20 && !d.all.isEmpty()) Life.at(d.all.get(0).e, "particle minecraft:end_rod ~ ~0.1 ~ 0.25 0.4 0.25 0.002 1");
-			string(lv, l, d);
-			// (the wreath they used to put in a frame: the owner, "The wreaths go on doors")
-			if (now.equals("xmas") && !l.h.starred && !l.h.decked.isEmpty()) { l.h.starred = true; Rooms.dirty = true; if (Hobbies.has(lv, l, "hx")) { Hobbies.drop(lv, l, "hx"); Hobbies.keep(lv, l, "bm:home_star", "The Star", "hx", "Up till January."); } }
-			Trimmings.keep(lv, l, ups);
-			if (costumes() || Week.masked(l) || party(l)) dress(lv, l, d); else if (d.hat != null) { d.hat.discard(); d.hat = null; d.bone = null; }
+			ServerLevel lv = Rooms.level(s, l.r);
+			if (l.h == null || l.scan == null || lv == null) { Deck d = DECKS.remove(l); if (d != null) bare(d); continue; }
+			syncRoom(lv, l);
 		}
 	}
 	private static void add(Deck d, Props.Prop p) { if (p != null) d.all.add(p); }

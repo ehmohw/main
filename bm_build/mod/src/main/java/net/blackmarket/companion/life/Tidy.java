@@ -41,7 +41,7 @@ final class Tidy {
 	static boolean hasBroom(BlockPos b) { return BROOM_POS.values().stream().anyMatch(p -> p.equals(b)); }
 	/** as many as there can ever be, in all the rooms there are; and how long any of them can lie there, whoever's looking (the owner: "ensure they eventually get cleared even without cleaning, to avoid lag") */
 	private static final int MOST = 40, LONGEST = 12000;
-	static void stopping() { for (Bit b : BITS) b.clear(); BITS.clear(); for (Props.Prop br : BROOMS.values()) if (br != null) br.discard(); BROOMS.clear(); BROOM_POS.clear(); TRIP_CD.clear(); }
+	static void stopping() { for (Bit b : BITS) b.clear(); BITS.clear(); for (Props.Prop br : BROOMS.values()) if (br != null) br.discard(); BROOMS.clear(); BROOM_POS.clear(); TRIP_CD.clear(); CHORES.clear(); }
 
 	private static final boolean DEBUG = Boolean.getBoolean("bmcompanion.debug");
 	/** Emma could go either way, for the day (the owner: "she may sweep, or she may be messy, she was a spoiled royal after all") */
@@ -105,37 +105,164 @@ final class Tidy {
 			BITS.add(x);
 		}
 	}
-	/** (RoomLife.choose) over to the mess, or, with none, a sweep, dusting, or window-cleaning chore */
+	private static final class Chore {
+		String mode = "sweep";
+		Vec3 cleanStand, aim;
+		BlockPos broomSpot;
+		int phase;      // 0 = walk to broom, 1 = walk to cleaning spot, 2 = sweeping/dusting/wiping, 3 = walk broom back to spot
+		int step, workEnd, pauseUntil;
+	}
+	private static final java.util.Map<Rooms.Live, Chore> CHORES = new java.util.WeakHashMap<>();
+	static void stopped(Rooms.Live l) { CHORES.remove(l); }
+
+	/** (RoomLife.choose) physically walk to broom (for sweep), walk to mess/spot/furniture/window, clean, then walk broom back! */
 	static boolean go(ServerLevel lv, Rooms.Live l, Life.S st, boolean asked) { return go(lv, l, st, asked ? "any" : null); }
 	static boolean go(ServerLevel lv, Rooms.Live l, Life.S st, String want) {
 		boolean asked = want != null;
 		if (RoomLife.petLike(l.r.key) || (!asked && !neat(l.r.key)) || l.scan.stands.isEmpty()) return false;
 		List<Bit> m = in(l);
 		if (!asked && (m.isEmpty() ? !Habits.may(l, "ac:tidy") || !Life.chance(0.10) : !Life.chance(0.5))) return false;
+		Chore ch = new Chore();
+		BlockPos bp = broomSpot(lv, l);
 		if (!m.isEmpty() && (!asked || want.equals("any") || want.equals("sweep"))) {
-			Bit b = m.get(0); BlockPos best = null; double bd = 1e9;
+			Bit b = m.get(0); BlockPos best = l.scan.stands.get(0); double bd = 1e9;
 			for (BlockPos s : l.scan.stands) { double d = Math.abs(Vec3.atBottomCenterOf(s).distanceTo(b.at) - 0.9); if (d < bd) { bd = d; best = s; } }
-			l.at = null; AIM.put(l, b.at); MODE.put(l, "sweep");
-			return RoomLife.tidy(l, st, Vec3.atBottomCenterOf(best));
+			l.at = null; ch.mode = "sweep"; ch.cleanStand = Vec3.atBottomCenterOf(best); ch.aim = b.at; ch.broomSpot = bp;
+		} else {
+			List<String> chores = new ArrayList<>();
+			if (!asked || want.equals("any") || want.equals("sweep")) chores.add("sweep");
+			Spot dustSpot = (!asked || want.equals("any") || want.equals("dust")) ? dustable(lv, l) : null;
+			if (dustSpot != null) chores.add("dust");
+			Spot winSpot = (!asked || want.equals("any") || want.equals("window")) ? cleanableWindow(lv, l) : null;
+			if (winSpot != null) chores.add("window");
+			if (chores.isEmpty()) return false;
+			String pick = chores.get(Rooms.rnd(chores.size()));
+			ch.mode = pick;
+			if (pick.equals("dust") && dustSpot != null) { l.at = dustSpot.block; ch.cleanStand = dustSpot.stand; ch.aim = Vec3.atCenterOf(dustSpot.block); }
+			else if (pick.equals("window") && winSpot != null) { l.at = winSpot.block; ch.cleanStand = winSpot.stand; ch.aim = Vec3.atCenterOf(winSpot.block); }
+			else {
+				l.at = null; ch.broomSpot = bp;
+				// Pick a real open floor spot away from the parked broom so the follower physically walks to sweep it
+				List<BlockPos> far = new ArrayList<>();
+				for (BlockPos s : l.scan.stands) if (bp == null || s.distSqr(bp) >= 4) far.add(s);
+				BlockPos target = !far.isEmpty() ? far.get(Rooms.rnd(far.size())) : l.scan.stands.get(Rooms.rnd(l.scan.stands.size()));
+				ch.cleanStand = Vec3.atBottomCenterOf(target);
+				ch.aim = ch.cleanStand;
+			}
 		}
-		List<String> chores = new ArrayList<>();
-		if (!asked || want.equals("any") || want.equals("sweep")) chores.add("sweep");
-		Spot dustSpot = (!asked || want.equals("any") || want.equals("dust")) ? dustable(lv, l) : null;
-		if (dustSpot != null) chores.add("dust");
-		Spot winSpot = (!asked || want.equals("any") || want.equals("window")) ? cleanableWindow(lv, l) : null;
-		if (winSpot != null) chores.add("window");
-		if (chores.isEmpty()) return false;
-		String pick = chores.get(Rooms.rnd(chores.size()));
-		MODE.put(l, pick);
-		if (pick.equals("dust") && dustSpot != null) { l.at = dustSpot.block; AIM.put(l, Vec3.atCenterOf(dustSpot.block)); return RoomLife.tidy(l, st, dustSpot.stand); }
-		if (pick.equals("window") && winSpot != null) { l.at = winSpot.block; AIM.put(l, Vec3.atCenterOf(winSpot.block)); return RoomLife.tidy(l, st, winSpot.stand); }
-		l.at = null; AIM.remove(l);
-		BlockPos bp = BROOM_POS.get(l);
-		return RoomLife.tidy(l, st, bp != null && l.scan.cells.contains(bp) ? Vec3.atBottomCenterOf(bp) : Rooms.spot(l));
+		MODE.put(l, ch.mode);
+		if (ch.aim != null) AIM.put(l, ch.aim); else AIM.remove(l);
+		boolean grabBroom = ch.mode.equals("sweep") && ch.broomSpot != null && l.scan.cells.contains(ch.broomSpot);
+		ch.phase = grabBroom ? 0 : 1;
+		CHORES.put(l, ch);
+		Vec3 firstDest = grabBroom ? RoomLife.beside(l, ch.broomSpot) : ch.cleanStand;
+		return RoomLife.tidy(l, st, firstDest);
 	}
 	private record Spot(BlockPos block, Vec3 stand) {}
 	private static final java.util.Map<Rooms.Live, Vec3> AIM = new java.util.WeakHashMap<>();
 	private static final java.util.Map<Rooms.Live, String> MODE = new java.util.WeakHashMap<>();
+
+	/** Resolve this room's persisted broom spot without ever overwriting a valid player-placed spot. */
+	private static BlockPos broomSpot(ServerLevel lv, Rooms.Live l) {
+		BlockPos spot = BROOM_POS.get(l);
+		if (spot == null && l.h != null && l.h.broomPos != Long.MIN_VALUE) {
+			spot = BlockPos.of(l.h.broomPos);
+			BROOM_POS.put(l, spot);
+		}
+		if (spot != null && l.scan != null && l.scan.cells.contains(spot) && !Double.isNaN(Holidays.floor(lv, spot)) && !Holidays.taken(lv, spot, false, true)) return spot;
+		return null;
+	}
+	private static void parkBroom(ServerLevel lv, Rooms.Live l, BlockPos spot) {
+		if (spot == null) return;
+		double fl = Holidays.floor(lv, spot);
+		if (Double.isNaN(fl)) return;
+		Props.Prop old = BROOMS.remove(l); if (old != null) old.discard();
+		float yaw = l.h != null && l.h.broomYaw != 0f ? l.h.broomYaw : (spot.hashCode() & 3) * 90f;
+		Vec3 at = new Vec3(spot.getX() + 0.5, fl + 0.5, spot.getZ() + 0.5);
+		Props.Prop br = Seat.prop(lv, at, yaw, Props.stack("bm:home_broom"));
+		if (br != null) { br.landed = true; BROOMS.put(l, br); }
+		BROOM_POS.put(l, spot.immutable());
+	}
+
+	/** 4.1g: Multi-phase physical tidy loop (0: grab broom -> 1: walk to cleaning spot -> 2: clean -> 3: walk broom back & park). */
+	static boolean doing(ServerLevel lv, Rooms.Live l, Life.S st, ServerPlayer near, boolean close) {
+		Chore ch = CHORES.get(l);
+		if (ch == null || l.host == null || l.host.hurtTime > 0) { Rooms.stop(l); return true; }
+		var f = l.host;
+		if (Life.now < ch.pauseUntil) return true;
+		switch (ch.phase) {
+			case 0 -> { // Walk physically to parked broom spot & pick it up
+				Vec3 dest = RoomLife.beside(l, ch.broomSpot);
+				boolean nearSpot = ch.broomSpot.distToCenterSqr(f.position()) < 2.2 * 2.2;
+				if (!st.arrived && !nearSpot && Life.now < l.taskUntil) {
+					if (st.moveTo == null) Life.go(st, dest, 0.45, 0.68);
+					return true;
+				}
+				st.moveTo = null; f.getNavigation().stop();
+				f.getLookControl().setLookAt(Vec3.atCenterOf(ch.broomSpot));
+				Props.Prop parked = BROOMS.remove(l);
+				if (parked != null) parked.discard();
+				Life.gesture(f, "bow", 18, -1);
+				Life.at(f, "playsound minecraft:block.wood.hit neutral @a[distance=..10] ~ ~ ~ 0.5 1.3");
+				RoomLife.hold(l, "bm:home_broom", 400, "", false);
+				ch.phase = 1;
+				ch.pauseUntil = Life.now + 16;
+				l.taskUntil = Life.now + 240;
+				Life.go(st, ch.cleanStand, 0.45, 0.68);
+				return true;
+			}
+			case 1 -> { // Walk physically to the cleaning spot (carrying broom if sweeping)
+				boolean nearClean = ch.cleanStand != null && f.position().distanceToSqr(ch.cleanStand) < 1.35 * 1.35;
+				if (!st.arrived && !nearClean && Life.now < l.taskUntil) {
+					if (st.moveTo == null && ch.cleanStand != null) Life.go(st, ch.cleanStand, 0.45, 0.68);
+					return true;
+				}
+				st.moveTo = null; f.getNavigation().stop();
+				if (l.prop != null && !l.prop.done) { l.prop.discard(); l.prop = null; }
+				int dur = begin(l, st, near, close);
+				if (dur <= 0) { Rooms.stop(l); return true; }
+				ch.phase = 2; ch.step = 0; ch.workEnd = Life.now + dur; l.acUntil = ch.workEnd;
+				return true;
+			}
+			case 2 -> { // Perform the sweeping / dusting / window cleaning chore
+				if (Life.now < ch.workEnd) {
+					ch.step++;
+					during(l, st, ch.step);
+					return true;
+				}
+				Care.end(st);
+				Life.gesture(f, "stop", 0, -1);
+				if (ch.mode.equals("sweep") && ch.broomSpot != null && l.scan != null && l.scan.cells.contains(ch.broomSpot)) {
+					// Physically carry the broom back to its exact saved spot!
+					RoomLife.hold(l, "bm:home_broom", 260, "", false);
+					ch.phase = 3;
+					l.taskUntil = Life.now + 240;
+					Life.go(st, RoomLife.beside(l, ch.broomSpot), 0.45, 0.68);
+					return true;
+				}
+				done(lv, l, st);
+				Rooms.stop(l);
+				return true;
+			}
+			default -> { // Phase 3: Walk physically back to the broom's exact spot and set it down
+				Vec3 dest = RoomLife.beside(l, ch.broomSpot);
+				boolean nearSpot = ch.broomSpot.distToCenterSqr(f.position()) < 2.2 * 2.2;
+				if (!st.arrived && !nearSpot && Life.now < l.taskUntil) {
+					if (st.moveTo == null) Life.go(st, dest, 0.45, 0.68);
+					return true;
+				}
+				st.moveTo = null; f.getNavigation().stop();
+				f.getLookControl().setLookAt(Vec3.atCenterOf(ch.broomSpot));
+				if (l.prop != null && !l.prop.done) { l.prop.discard(); l.prop = null; }
+				Life.gesture(f, "bow", 18, -1);
+				Life.at(f, "playsound minecraft:block.wood.place neutral @a[distance=..10] ~ ~ ~ 0.6 1.2");
+				parkBroom(lv, l, ch.broomSpot);
+				done(lv, l, st);
+				Rooms.stop(l);
+				return true;
+			}
+		}
+	}
 
 	private static Spot dustable(ServerLevel lv, Rooms.Live l) {
 		List<Spot> spots = new ArrayList<>();
@@ -224,13 +351,10 @@ final class Tidy {
 			Rooms.Live carry = BROOM_CARRY.get(p.getUUID());
 			if (carry != null && carry.scan != null) {
 				BlockPos to = hit.getBlockPos().relative(hit.getDirection());
-				if (carry.scan.cells.contains(to) && !Double.isNaN(Holidays.floor(lv, to)) && !Holidays.taken(lv, to, false)) {
+				if (carry.scan.cells.contains(to) && !Double.isNaN(Holidays.floor(lv, to)) && !Holidays.taken(lv, to, false, true)) {
 					BROOM_POS.put(carry, to.immutable());
-					if (carry.h != null) { carry.h.broomPos = to.asLong(); Rooms.dirty = true; }
-					Props.Prop old = BROOMS.remove(carry); if (old != null) old.discard();
-					Vec3 at = new Vec3(to.getX() + 0.5, Holidays.floor(lv, to) + 0.5, to.getZ() + 0.5);
-					Props.Prop br = Seat.prop(lv, at, p.getYRot() + 180f, Props.stack("bm:home_broom"));
-					if (br != null) { br.landed = true; BROOMS.put(carry, br); }
+					if (carry.h != null) { carry.h.broomPos = to.asLong(); carry.h.broomYaw = p.getYRot() + 180f; Rooms.dirty = true; }
+					parkBroom(lv, carry, to);
 					BROOM_CARRY.remove(p.getUUID());
 					Life.at(p, "playsound minecraft:block.wood.place neutral @a[distance=..10] ~ ~ ~ 0.6 1.2");
 					p.sendOverlayMessage(net.minecraft.network.chat.Component.literal("Broom moved.").withColor(0x8AE08A));
@@ -354,23 +478,17 @@ final class Tidy {
 		if (Life.now % 100 < 20) {
 			for (Rooms.Live l : Rooms.LIVE.values()) {
 				if (l.host == null || l.scan == null || RoomLife.petLike(l.r.key) || BROOM_CARRY.containsValue(l) || !(l.host.level() instanceof ServerLevel lv)) continue;
-				if (l.task.equals("ac:tidy") && "sweep".equals(MODE.get(l))) continue;
+				if (CHORES.get(l) instanceof Chore ch && "sweep".equals(ch.mode) && ch.phase >= 1) continue;
 				Props.Prop had = BROOMS.get(l);
 				if (had != null && had.e != null && !had.e.isRemoved()) continue;
-				BlockPos spot = BROOM_POS.get(l);
-				if (spot == null && l.h != null && l.h.broomPos != Long.MIN_VALUE) {
-					spot = BlockPos.of(l.h.broomPos);
-					BROOM_POS.put(l, spot);
-				}
-				if (spot == null || !l.scan.cells.contains(spot) || Double.isNaN(Holidays.floor(lv, spot)) || Holidays.taken(lv, spot, false)) {
+				BlockPos spot = broomSpot(lv, l);
+				if (spot == null) {
 					spot = Holidays.corner(lv, l);
 					if (spot == null) continue;
 					BROOM_POS.put(l, spot);
-					if (l.h != null) { l.h.broomPos = spot.asLong(); Rooms.dirty = true; }
+					if (l.h != null) { l.h.broomPos = spot.asLong(); l.h.broomYaw = (spot.hashCode() & 3) * 90f; Rooms.dirty = true; }
 				}
-				Vec3 at = new Vec3(spot.getX() + 0.5, Holidays.floor(lv, spot) + 0.5, spot.getZ() + 0.5);
-				Props.Prop br = Seat.prop(lv, at, (spot.hashCode() & 3) * 90f, Props.stack("bm:home_broom"));
-				if (br != null) { br.landed = true; BROOMS.put(l, br); }
+				parkBroom(lv, l, spot);
 			}
 		}
 		if (BITS.isEmpty()) return;

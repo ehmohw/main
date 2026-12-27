@@ -50,7 +50,7 @@ final class Trimmings {
 		String now = String.join("+", ups); boolean up = !ups.isEmpty();
 		Set s = SETS.get(l);
 		List<Rooms.Live> share = Holidays.sharing(l);
-		boolean mine = up && share.stream().filter(x -> x.host != null).min(Comparator.comparing(x -> x.id)).orElse(l) == l;                // (one of them sees to it)
+		boolean mine = up && share.stream().min(Comparator.comparing(x -> x.id)).orElse(l) == l;                // (one of them sees to it; stays up even when resident is summoned out)
 		if (!mine) { if (s != null) { clear(s); SETS.remove(l); } return; }
 		if (s == null) SETS.put(l, s = new Set());
 		if (!s.now.equals(now)) { s.looked = null; s.now = now; }
@@ -73,7 +73,7 @@ final class Trimmings {
 	static void seen(Rooms.Live l) { for (Set s : SETS.values()) for (Trim t : s.all) if (t.slot.startsWith("floor") && l.scan.stands.size() > 8) l.scan.stands.remove(BlockPos.containing(t.s.box().add(0, 0.1, 0))); }
 	/** (Holidays.tick) nobody lives there now; or it's left over from a crash */
 	static void sweep() {
-		SETS.entrySet().removeIf(e -> { if (Rooms.LIVE.get(e.getKey().id) == e.getKey() && e.getKey().host != null) return false; clear(e.getValue()); return true; });
+		SETS.entrySet().removeIf(e -> { if (Rooms.LIVE.get(e.getKey().id) == e.getKey()) return false; clear(e.getValue()); return true; });
 		for (Entity e : List.copyOf(net.blackmarket.companion.body.Present.watched(HIT))) if (SETS.values().stream().noneMatch(s -> s.all.stream().anyMatch(t -> t.hit == e))) e.discard();
 		CARRY.entrySet().removeIf(e -> { ServerPlayer p = Life.server.getPlayerList().getPlayer(e.getKey()); if (p != null && Life.now - e.getValue().since < 1200) return false; again(e.getValue().l, 0); return true; });
 	}

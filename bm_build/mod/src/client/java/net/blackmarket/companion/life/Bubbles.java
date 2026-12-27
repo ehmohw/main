@@ -67,14 +67,23 @@ public final class Bubbles {
 		if (mc.player != null && yours && LifeSettings.where == LifeSettings.Where.HOTBAR) mc.player.sendOverlayMessage(ClientLife.chatLine(n, c, text));
 		if (LifeSettings.where == LifeSettings.Where.OFF) return;
 		LINES.put(host, new Line(host, key, n, c, text));
-		// (3.6c: Emma hums - a line that's only notes, or one spoken line in six)
-		if (key.equals("emma") && LifeSettings.blips && mc.level != null && mc.level.getEntity(host) instanceof Entity her && (text.startsWith("♪") || text.length() > 24 && !text.startsWith("(") && ThreadLocalRandom.current().nextInt(6) == 0)) Hums.start(her, tune);
+		// (3.6c + 4.1g: Emma ONLY hums on explicit hum lines starting with ♪, never over spoken chatter; any spoken line stops humming immediately)
+		if (key.equals("emma") && mc.level != null) {
+			if (text.startsWith("♪") && LifeSettings.blips && mc.level.getEntity(host) instanceof Entity her) Hums.start(her, tune);
+			else if (!text.startsWith("♪")) Hums.stop(host);
+		}
 		if (LifeSettings.blips && w != null && !w.each) blip(mc, host, w);        // (an animal: its call, once)
 	}
 
 	/** a small note at its head ("+7 bond") */
 	public static void note(int host, String text, int col) { NOTES.put(host, new Note(text, col, System.currentTimeMillis())); }
 
+	/** 4.1g: Stop Emma's humming mid-tune and clear her note bubble when interrupted. */
+	public static void stopHum(int host) {
+		Hums.stop(host);
+		Line cur = LINES.get(host);
+		if (cur != null && cur.text.startsWith("♪")) LINES.remove(host);
+	}
 	public static void clear() { LINES.clear(); NOTES.clear(); QUIET.clear(); Hums.clear(); }
 
 	static void blip(Minecraft mc, int host, ClientLife.Who w) {

@@ -84,7 +84,7 @@ public final class Rooms {
 
 	// ------------------------------------------------------------------------------------------------ what's kept with the world
 	static final class Room { String dim, owner, ownerName, key; int x, y, z, no; transient int outSince, backSince; }
-	static final class Home { long placed = Long.MIN_VALUE; float placedYaw; long broomPos = Long.MIN_VALUE; String awayGiftFrom = ""; long awayGiftPos = Long.MIN_VALUE; final Set<String> down = new HashSet<>(); final Map<String, String> spots = new HashMap<>(); boolean starred; String theme = "", noTree = "", noLights = "", decked = "", lately = ""; long warmDay = -1, hourDay = -1, setDay = -1, metDay = -1; boolean missed; final Set<String> warmBy = new HashSet<>(); final int[] hours = new int[8]; final long[] hourLast = { -1, -1, -1, -1, -1, -1, -1, -1 }; Size.Was size; String quiet = ""; long quietTill, quietDay = -1; boolean quietYou, handsOff, shutIn; List<Diary.Page> book = new ArrayList<>(); long giftBox; int giftSlot = -1; String giftId = ""; int hobbyDays, hobbyStage; long hobbyReal = -1, wallDay = -1, overDay = -10; long sickDay = -1, nextSick = -1, stayDay = -1, doorDay = -10; final Map<String, String> pets = new LinkedHashMap<>(); boolean caged; long askDay = -10; long box, callDay = -1; int calls; String seenId; int best; long visitDay = -1; boolean moved; Map<String, Long> taken = new HashMap<>(); Set<String> put = new HashSet<>(), shown = new HashSet<>(), kinds = new HashSet<>(), feared = new HashSet<>(), noted = new HashSet<>(), talked = new HashSet<>(); List<String> news = new ArrayList<>(), wants = new ArrayList<>(); long noteDay = -1, treatDay = -1; String treat, seen; }
+	static final class Home { long placed = Long.MIN_VALUE; float placedYaw; long broomPos = Long.MIN_VALUE; float broomYaw; String awayGiftFrom = ""; long awayGiftPos = Long.MIN_VALUE; final Set<String> down = new HashSet<>(); final Map<String, String> spots = new HashMap<>(); boolean starred; String theme = "", noTree = "", noLights = "", decked = "", lately = ""; long warmDay = -1, hourDay = -1, setDay = -1, metDay = -1; boolean missed; final Set<String> warmBy = new HashSet<>(); final int[] hours = new int[8]; final long[] hourLast = { -1, -1, -1, -1, -1, -1, -1, -1 }; Size.Was size; String quiet = ""; long quietTill, quietDay = -1; boolean quietYou, handsOff, shutIn; List<Diary.Page> book = new ArrayList<>(); long giftBox; int giftSlot = -1; String giftId = ""; int hobbyDays, hobbyStage; long hobbyReal = -1, wallDay = -1, overDay = -10; long sickDay = -1, nextSick = -1, stayDay = -1, doorDay = -10; final Map<String, String> pets = new LinkedHashMap<>(); boolean caged; long askDay = -10; long box, callDay = -1; int calls; String seenId; int best; long visitDay = -1; boolean moved; Map<String, Long> taken = new HashMap<>(); Set<String> put = new HashSet<>(), shown = new HashSet<>(), kinds = new HashSet<>(), feared = new HashSet<>(), noted = new HashSet<>(), talked = new HashSet<>(); List<String> news = new ArrayList<>(), wants = new ArrayList<>(); long noteDay = -1, treatDay = -1; String treat, seen; }
 	static final class Data { Map<String, Room> rooms = new HashMap<>(); Map<String, Home> homes = new HashMap<>(); Map<String, Integer> main = new HashMap<>(), fieldMode = new HashMap<>(); Map<String, String> at = new HashMap<>(), wear = new HashMap<>(); Set<String> wearIn = new HashSet<>(), fieldInstant = new HashSet<>(); }
 	private static Data data = new Data();
 	private static Path file;
@@ -325,7 +325,7 @@ public final class Rooms {
 	private static boolean called(Live l, long day) { for (var e : all(mine(l.r))) { Home h = data.homes.get(homeKey(e.getValue())); if (h != null && h != l.h && h.visitDay == day) return true; } return false; }
 	static ServerPlayer owner(MinecraftServer s, Room r) { return s.getPlayerList().getPlayer(UUID.fromString(r.owner)); }
 	static Crew.Info info(String key) { for (Crew.Info i : Crew.everyone()) if (i.key().equals(key)) return i; return null; }
-	private static ServerLevel level(MinecraftServer s, Room r) { for (ServerLevel l : s.getAllLevels()) if (l.dimension().identifier().toString().equals(r.dim)) return l; return null; }
+	static ServerLevel level(MinecraftServer s, Room r) { for (ServerLevel l : s.getAllLevels()) if (l.dimension().identifier().toString().equals(r.dim)) return l; return null; }
 	static java.util.Collection<Room> rooms() { return data.rooms.values(); }
 	static int tier(int score) { int t = 0; for (int i = 0; i < TIER_AT.length; i++) if (score >= TIER_AT[i]) t = i; return t; }
 
@@ -444,8 +444,9 @@ public final class Rooms {
 		Live l = LIVE.get(id);
 		if (lv == null || !lv.isPositionEntityTicking(b)) { if (l != null) { away(l); LIVE.remove(id); } return; }
 		ServerPlayer near = null;
-		// (3.7k, the owner: "Followers in their rooms vanish if I go into spectator. I don't feel that is necessary": a spectator's somebody too - only, nobody talks to one)
-		for (boolean all : new boolean[] { false, true }) if (near == null) for (ServerPlayer p : lv.players()) if (p.isSpectator() == all && p.distanceToSqr(Vec3.atCenterOf(b)) < 48 * 48 && (near == null || p.distanceToSqr(Vec3.atCenterOf(b)) < near.distanceToSqr(Vec3.atCenterOf(b)))) near = p;
+		// 4.1g: Keep rooms & holiday decor loaded out to 96 blocks (unload hysteresis at 112 blocks) so decor never vanishes or visibly pops back in!
+		double keepR = l != null ? 112.0 * 112.0 : 96.0 * 96.0;
+		for (boolean all : new boolean[] { false, true }) if (near == null) for (ServerPlayer p : lv.players()) if (p.isSpectator() == all && p.distanceToSqr(Vec3.atCenterOf(b)) < keepR && (near == null || p.distanceToSqr(Vec3.atCenterOf(b)) < near.distanceToSqr(Vec3.atCenterOf(b)))) near = p;
 		if (near == null) { if (l != null) { away(l); LIVE.remove(id); } return; }
 		if (l == null) { l = new Live(); l.id = id; l.r = r; l.h = home(r); l.nextStock = Life.now + 100; l.nextHint = Life.now + 600; l.retry = Life.now + 30; LIVE.put(id, l); }
 		if (!(lv.getEntity(UUID.fromString(id)) instanceof ItemFrame f) || !r.key.equals(who(f.getItem()))) {
@@ -453,12 +454,16 @@ public final class Rooms {
 			Holidays.leaving(lv, l); away(l); LIVE.remove(id); data.rooms.remove(id); dirty = true; return;
 		}
 		l.miss = 0;
-		if (l.scan == null || Life.now - l.scanAt >= 100) { Scan had = l.scan; l.scan = scan(lv, f, r); if (had != null) RoomDays.compare(l, had, near); l.scanAt = Life.now; Holidays.seen(l); news(l); if (l.anchor != null) size(s, l, l.anchor); }
+		boolean firstScan = l.scan == null;
+		if (firstScan || Life.now - l.scanAt >= 100) { Scan had = l.scan; l.scan = scan(lv, f, r); if (had != null) RoomDays.compare(l, had, near); l.scanAt = Life.now; Holidays.seen(l); news(l); if (l.anchor != null) size(s, l, l.anchor); if (firstScan) Holidays.ensureRoom(s, lv, l); }
 		// (carried off - a boat, a portal, a push: put away, and home again in a moment; 4.1e: never despawn mid-visit up to 180 blocks or remoteVisit!)
 		if (l.host != null && !l.remoteVisit && (l.host.level() != lv || l.visiting == null && l.host.distanceToSqr(Vec3.atCenterOf(b)) > 56 * 56 || l.visiting != null && l.host.distanceToSqr(Vec3.atCenterOf(b)) > 200 * 200)) { away(l); l.retry = Life.now + 40; return; }
 		if (out(s, r)) { if (l.host != null) away(l); l.retry = Life.now + 60; return; }
 		if (!here(l)) { if (l.host != null) away(l); l.retry = Life.now + 10; return; }                // (it's in another of its rooms)
+		double nearDistSq = near.distanceToSqr(Vec3.atCenterOf(b));
+		if (l.host != null && nearDistSq > 72 * 72 && l.visiting == null) { away(l); l.retry = Life.now + 20; return; }
 		if (l.host == null || !l.host.isAlive()) {
+			if (nearDistSq > 64 * 64) return;                                     // (room & holiday decor stay loaded out to 112 blocks; resident spawns once within 64)
 			if (l.host != null) { away(l); l.retry = Life.now + 200; }
 			if (Life.now < l.retry) return;
 			l.retry = Life.now + 600;
@@ -921,7 +926,8 @@ public final class Rooms {
 		if (d > 20 || l.r.outSince == 0 || l.r.backSince == 0) return false;
 		if (Life.now - l.r.backSince > 2400) { l.r.outSince = l.r.backSince = 0; return false; }                      // (home a while: it's no news now)
 		if (l.r.backSince - l.r.outSince < 1200) { l.r.outSince = l.r.backSince = 0; return false; }
-		if (st.lying != 0 || !Words.say(p, l.host, Dangers.word(l.r.key, "hm.back"), Chatter.Kind.ANSWER, "happy", l.host.isInSittingPose() ? "" : "wave")) return false;
+		if (st.lying != 0 || !Words.say(p, l.host, Dangers.word(l.r.key, "hm.back"), Chatter.Kind.ANSWER, "happy", l.host.isInSittingPose() || l.r.key.equals("emma") ? "" : "wave")) return false;
+		if (l.r.key.equals("emma")) Life.emmaGreet(l.host, p);
 		l.r.outSince = l.r.backSince = 0; l.lastIn = Life.now;
 		st.lookId = p.getId(); st.lookUntil = Life.now + 120;
 		Life.particles(l.host, "minecraft:heart", 3);
@@ -937,8 +943,10 @@ public final class Rooms {
 		int score = l.scan.score;
 		if (l.seenScore != score) { l.seenScore = score; l.changed = Life.now; }
 		boolean fresh = Life.now - l.lastIn > 500;
+		boolean longTime = l.lastIn > 0 && Life.now - l.lastIn > 4800;
 		l.lastIn = Life.now;
 		if (st != null && st.lying != 0) return;                                                    // (let it sleep)
+		if (longTime && key.equals("emma") && st != null && Life.free(st) && l.task.isEmpty()) Life.emmaGreet(f, p);
 		if (lines && l.h.moved) {
 			for (Pic x : l.scan.fear) if (!l.h.feared.contains(x.id)) {
 				if (Words.say(p, f, with(Objects.requireNonNullElse(Dangers.word(key, "r.scare"), ""), "{painting}", x.name), Chatter.Kind.ANSWER, "surprised", "flinch")) { l.h.feared.add(x.id); dirty = true; }

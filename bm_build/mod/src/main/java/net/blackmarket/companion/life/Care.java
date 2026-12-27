@@ -30,7 +30,7 @@ final class Care {
 	/** who sees to that of a morning (the others: before bed). The owner: "Some followers prefer to clean themselves in the morning, and some do it at night before bed" */
 	private static final Set<String> EARLY = Set.of("celi", "leo", "chef", "pistachio", "omega", "neighbor", "vexis", "capshun", "keeper", "pearl", "pearlq", "fishy", "henry", "nia", "gdoodle", "bloo");
 
-	private static final class On { final List<String> hid = new java.util.ArrayList<>(); net.minecraft.core.BlockPos by; String what; int at, ticks; SitPose.Rig r; float yaw; Vec3 spot, goal, from, to; int away; double off; boolean eased; net.minecraft.world.entity.decoration.ArmorStand foe; Props.Prop right, left, fly; final java.util.List<Props.Prop> fan = new java.util.ArrayList<>(); String name = ""; double top; }
+	private static final class On { final List<String> hid = new java.util.ArrayList<>(); net.minecraft.core.BlockPos by; String what; int at, ticks; SitPose.Rig r; float yaw, leftScale = 0.26f; Vec3 spot, goal, from, to; int away; double off; boolean eased; net.minecraft.world.entity.decoration.ArmorStand foe; Props.Prop right, left, fly; final java.util.List<Props.Prop> fan = new java.util.ArrayList<>(); String name = ""; double top; }
 	private static final Map<Life.S, On> ON = new HashMap<>();
 	static void stopping() { ON.clear(); }
 
@@ -137,7 +137,7 @@ final class Care {
 	private static void lay(Life.S st, Props.Prop x, Vector3f at, Quaternionf q, float size, float yaw) { if (x == null || x.e == null) return; x.e.snapTo(st.f.position().add(Seat.turned(at, yaw)), yaw, 0); Seat.turn(x.e, q, size, 1); }
 	static float toward(Vec3 from, Vec3 to) { return (float) Math.toDegrees(Math.atan2(-(to.x - from.x), to.z - from.z)); }
 	/** (Footwear) that exact thing in its hand, in place of whatever holds() was told */
-	static void thing(Life.S st, net.minecraft.world.item.ItemStack it, float size) { On o = ON.get(st); if (o != null && o.left != null && o.left.e != null) o.left.e.getSlot(0).set(it.copy()); }   // [feet]
+	static void thing(Life.S st, net.minecraft.world.item.ItemStack it, float size) { On o = ON.get(st); if (o != null && o.left != null && o.left.e != null) { o.left.e.getSlot(0).set(it.copy()); o.leftScale = size > 0 ? size : 0.26f; } }   // [feet]
 	private static Props.Prop item(Life.S st, On o, String id) { Props.Prop x = Seat.prop((ServerLevel) st.f.level(), st.f.position().add(0, 0.6, 0), o.yaw, Props.stack(id)); if (x != null) Seat.turn(x.e, new Quaternionf(), 0.001f, 0); return x; }
 
 	/** (RoomLife: a party's game) a hand of cards, stood where it is and turned to the middle of them all. False: it's no hands to hold them in, or it's up in the air */
@@ -249,7 +249,7 @@ final class Care {
 				case "cup" -> { float u = SitPose.up(t); lay(st, o.right, new Vector3f(p.hand[0]).add(0.05f, 0.07f, 0.05f), new Quaternionf().rotateX(-0.45f * u), 0.24f, o.yaw); if (t % SitPose.SIP == 62) Life.at(st.f, "playsound minecraft:entity.generic.drink neutral @a[distance=..8] ~ ~ ~ 0.25 1.3"); if (t % 24 == 3 && u < 0.2f) { Vec3 v = st.f.position().add(Seat.turned(new Vector3f(p.hand[0]).add(0.05f, 0.2f, 0.05f), o.yaw)); Life.at(st.f, String.format(java.util.Locale.ROOT, "particle minecraft:white_smoke %.2f %.2f %.2f 0.02 0.03 0.02 0.002 1", v.x, v.y, v.z)); } }
 				case "bite" -> lay(st, o.right, new Vector3f(p.hand[0]).add(0.03f, 0.06f, 0.06f), new Quaternionf(), 0.24f, o.yaw);
 				case "book" -> lay(st, o.right, new Vector3f(p.hand[1]).add(-0.12f, 0.08f, 0.05f), new Quaternionf().rotateX(0.75f), 0.34f, o.yaw);
-				case "dish" -> lay(st, o.left, new Vector3f(p.hand[1]).add(-0.05f, 0.05f, 0.05f), new Quaternionf().rotateX(0.9f), 0.26f, o.yaw);
+				case "dish" -> lay(st, o.left, new Vector3f(p.hand[1]).add(-0.05f, 0.05f, 0.05f), new Quaternionf().rotateX(0.9f), o.leftScale, o.yaw);
 				case "craft" -> lay(st, o.left, new Vector3f(p.hand[1]).add(-0.04f, 0.06f, 0.05f), new Quaternionf().rotateY(0.25f * (float) Math.sin(t * 0.05)).rotateX(0.35f), 0.26f, o.yaw);
 				case "swing" -> lay(st, o.right, new Vector3f(p.hand[0]).add(0.08f, 0.06f, 0.16f), new Quaternionf().rotateX(p.hold == 1 ? 1.1f : 0.1f), 0.62f, o.yaw);
 				case "sweep" -> { Vector3f[] b = SitPose.broom(o.r, st.f.level().getGameTime() % 100000L + Math.abs(st.r.key.hashCode() % 997)); float z = SitPose.broomSize(o.r); lay(st, o.right, new Vector3f(b[0]).add(new Vector3f(b[1]).mul(10.7f / 16 * z)), new Quaternionf().rotationTo(new Vector3f(0, 1, 0), b[1]), z, o.yaw); }

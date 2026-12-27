@@ -84,6 +84,17 @@ public final class Chatter {
 		if (!fit.equals(l.text)) l = new Line(l.host, l.key, l.name, l.col, l.r, fit, l.to, l.everyone, l.kind, l.until);
 		Life.S st = l.host instanceof net.minecraft.world.entity.TamableAnimal t ? Life.STATES.get(t) : null;
 		if (st != null && st.lying != 0 && l.kind != Kind.URGENT && !muttering) return false;                // (asleep)
+		// 4.1g: Never let Emma chatter over her own humming; stop humming if an important reply/scene/interruption or another follower talking to her happens!
+		boolean isHum = l.text.startsWith("♪");
+		if (st != null && Life.now < st.hummingUntil && !isHum) {
+			if (l.kind == Kind.IDLE || l.kind == Kind.REACT) return false;
+			Life.stopHum(st);
+		}
+		if (!isHum && !l.key.equals("emma") && (l.kind == Kind.SCENE || l.kind == Kind.PACK || l.kind == Kind.ANSWER)) {
+			for (Life.S o : Life.STATES.values()) {
+				if (o.r.key.equals("emma") && Life.now < o.hummingUntil && o.f.level() == l.host.level() && o.f.distanceToSqr(l.host) < 14 * 14) Life.stopHum(o);
+			}
+		}
 		if (l.to == null) { Speech.deliver(l); return true; }
 		if (!open(l.to, l.kind) || Heard.resting(l.key, l.text, l.kind)) return false;
 		Floor f = floor(l.to);

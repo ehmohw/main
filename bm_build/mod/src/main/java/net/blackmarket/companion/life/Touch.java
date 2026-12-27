@@ -58,6 +58,7 @@ final class Touch {
 			if (level.isClientSide() || hand != InteractionHand.MAIN_HAND || !(player instanceof ServerPlayer p)) return InteractionResult.PASS;
 			Entity e = target instanceof Interaction i ? owner(i, p) : target;
 			if (!(e instanceof TamableAnimal f) || f.getOwner() != p && !Rooms.yours(p, f)) return InteractionResult.PASS;
+			Life.stopHum(f);
 			return "pocket_watch".equals(ChaosGem.bmId(p.getMainHandItem())) && Trance.held(p, f) ? InteractionResult.SUCCESS : InteractionResult.PASS;
 		});
 		// (3.7h, the owner: "Right-clicking an unactive follower as they sleep on a bed in their room should wake them up": yours, and one that's out with you, the same)
@@ -69,6 +70,7 @@ final class Touch {
 				if (target instanceof Interaction) for (Life.S o : Life.STATES.values()) if (o.lying != 0 && o.f.level() == level && o.f.distanceToSqr(target) < bd && o.f.isAlive()) { bd = o.f.distanceToSqr(target); f = o.f; }
 			}
 			if (f == null) return InteractionResult.PASS;
+			Life.stopHum(f);
 			return hand == InteractionHand.MAIN_HAND && Rooms.wake(p, f) || hand != InteractionHand.MAIN_HAND ? InteractionResult.SUCCESS : InteractionResult.PASS;
 		});
 		UseEntityCallback.EVENT.register((player, level, hand, target, hit) -> {
@@ -87,6 +89,7 @@ final class Touch {
 			// ChaosGem handles its own Sneak+Right-Click (wardrobe/mineral feed/pet)
 			if (f.entityTags().contains(ChaosGem.HOST_TAG)) return InteractionResult.PASS;
 			Life.S st = Life.state(f);
+			Life.stopHum(f);
 			ItemStack held = p.getMainHandItem();
 			// (3.5s: a Black Market item is never taken for the plain item it's made from - only food is eaten, as before)
 			if (ChaosGem.bmId(held) != null && !held.has(DataComponents.FOOD)) return InteractionResult.PASS;

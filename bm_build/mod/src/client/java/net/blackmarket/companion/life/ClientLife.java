@@ -102,6 +102,7 @@ public final class ClientLife {
 			}
 			case "say" -> Bubbles.say(t.getBooleanOr("q", false), t.getIntOr("a", 0), t.getStringOr("k", ""), t.getStringOr("n", ""), t.getIntOr("c", 0xFFFFFF), t.getStringOr("t", ""));
 			case "saynote" -> Bubbles.note(t.getIntOr("a", 0), t.getStringOr("t", ""), t.getIntOr("c", 0xFFFFFF));
+			case "humstop" -> Bubbles.stopHum(t.getIntOr("a", 0));
 			default -> { return false; }
 		}
 		return true;

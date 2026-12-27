@@ -38,6 +38,7 @@ final class Duo {
 	/** one and two are the words themselves (null: none); end, once it's been done */
 	static boolean start(ServerPlayer p, Life.S a, Life.S b, String one, String two, String face, String move, Runnable end) {
 		if (a == b || !able(a) || !able(b) || a.f.level() != b.f.level() || a.f.distanceTo(b.f) > 16) return false;
+		Life.stopHum(a); Life.stopHum(b);
 		Act x = new Act(); x.p = p; x.a = a; x.b = b; x.one = one; x.two = two; x.face = face; x.move = move; x.end = end;
 		x.mineA = take(a); x.mineB = take(b);
 		if (x.mineA && a.f.distanceTo(b.f) > 2.2) Life.go(a, b.f, 1.7, 0.65);

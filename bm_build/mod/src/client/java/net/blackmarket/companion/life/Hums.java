@@ -37,6 +37,7 @@ final class Hums {
 	private static final List<On> NOW = new ArrayList<>();
 
 	static void clear() { NOW.clear(); }
+	static void stop(int host) { NOW.removeIf(o -> o.host == host); }
 
 	/** she starts one: her own, or one that suits where she is */
 	static void start(Entity e, String ask) {
@@ -74,6 +75,11 @@ final class Hums {
 				if (se == null) return true;
 				float p = (float) Math.min(2, Math.max(0.5, 1.12 * Math.pow(2, (n[0] - o.mid) / 12.0)));
 				mc.level.playLocalSound(e.getX(), e.getY() + e.getBbHeight(), e.getZ(), se, SoundSource.NEUTRAL, Bubbles.QUIET.contains(e.getId()) ? 0.12f : 0.4f, p, false);
+				// 4.1g: Spawn a pitch-colored musical note particle right above Emma's head on every hummed note so it's unmistakably her humming!
+				double noteCol = ((n[0] % 12) / 12.0);
+				double ox = (ThreadLocalRandom.current().nextDouble() - 0.5) * 0.35;
+				double oz = (ThreadLocalRandom.current().nextDouble() - 0.5) * 0.35;
+				mc.level.addParticle(net.minecraft.core.particles.ParticleTypes.NOTE, e.getX() + ox, e.getY() + e.getBbHeight() + 0.55, e.getZ() + oz, noteCol, 0.0, 0.0);
 			}
 			return o.at >= o.tune.length;
 		});

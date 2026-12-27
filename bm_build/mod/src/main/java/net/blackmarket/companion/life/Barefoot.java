@@ -622,10 +622,11 @@ public final class Barefoot {
 		if (!Life.minds(a.st.act) && a.st.lying == 0 && !Trance.active(a.f) && !FootSpa.active(a.f) && !Footwear.swapping(a.f)) a.f.removeTag("bm.lfz");
 		Life.face(a.f, a.st.r, "happy", 80); Life.gesture(a.f, "stop", 0, -1);
 	}
-	/** 4.1e: Glue a held sock or shoe directly to the follower's hand/forearm bone on the client (60 FPS zero-lag sync with Anim.java!). */
-	private static Props.Prop handGlue(Pair a, ServerLevel level, boolean leftHand, ItemStack base, float scale, float rx) {
-		String role = leftHand ? (Seat.part(a.f, "forel") != null ? "forel" : "arml") : (Seat.part(a.f, "forer") != null ? "forer" : "armr");
-		Display.ItemDisplay bone = Seat.part(a.f, role);
+	/** 4.1e/4.1g: Glue a held sock or shoe directly to a follower's hand/forearm bone on the client (60 FPS zero-lag sync with Anim.java!). */
+	static Props.Prop glueHand(Life.S st, ServerLevel level, boolean leftHand, ItemStack base, float scale, float rx, int dur) {
+		if (st == null || st.f == null || st.f.isRemoved()) return null;
+		String role = leftHand ? (Seat.part(st.f, "forel") != null ? "forel" : "arml") : (Seat.part(st.f, "forer") != null ? "forer" : "armr");
+		Display.ItemDisplay bone = Seat.part(st.f, role);
 		if (bone == null) return null;
 		float[][] boxes = net.blackmarket.companion.body.Geom.boxesOf(bone);
 		float bx = 0f, by = -0.24f, bz = 0f;
@@ -633,24 +634,27 @@ public final class Barefoot {
 			float minX = 1e9f, maxX = -1e9f, minY = 1e9f, minZ = 1e9f, maxZ = -1e9f;
 			for (float[] b : boxes) { minX = Math.min(minX, b[0]); maxX = Math.max(maxX, b[3]); minY = Math.min(minY, b[1]); minZ = Math.min(minZ, b[2]); maxZ = Math.max(maxZ, b[5]); }
 			bx = -(minX + maxX) * 0.5f;
-			by = minY + 0.03f;
+			by = minY + 0.02f;
 			bz = -(minZ + maxZ) * 0.5f;
 		}
 		ItemStack it = base.copy();
 		var tag = new net.minecraft.nbt.CompoundTag();
-		tag.putString("a", a.st.r.pre + role);
+		tag.putString("a", st.r.pre + role);
 		tag.putBoolean("bmwear", true);
 		tag.putFloat("x", bx); tag.putFloat("y", by); tag.putFloat("z", bz);
 		tag.putFloat("s", scale); tag.putFloat("rx", rx);
 		net.minecraft.world.item.component.CustomData.set(DataComponents.CUSTOM_DATA, it, tag);
 		Props.Prop p = new Props.Prop();
-		p.from = bone.position(); p.landed = true; p.bone = bone; p.dur = Integer.MAX_VALUE;
+		p.from = bone.position(); p.landed = true; p.bone = bone; p.t0 = Life.now; p.dur = dur;
 		p.e = Props.spawn(level, bone.position(), Props.WORN);
 		if (p.e == null) return null;
 		p.e.getSlot(0).set(it);
 		Props.ALL.add(p);
 		net.blackmarket.companion.body.Bodies.soon();
 		return p;
+	}
+	private static Props.Prop handGlue(Pair a, ServerLevel level, boolean leftHand, ItemStack base, float scale, float rx) {
+		return glueHand(a.st, level, leftHand, base, scale, rx, Integer.MAX_VALUE);
 	}
 	private static Props.Prop sock(Pair a, ServerLevel level, Vec3 at, Footwear.Sock s) {
 		drop(a);

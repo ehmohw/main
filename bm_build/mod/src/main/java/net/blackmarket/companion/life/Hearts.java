@@ -329,9 +329,8 @@ public final class Hearts {
 	/** 3.6f: /bmcompanion hum [tune] - Emma, near p, hums it now ("": as she pleases) */
 	public static boolean hum(ServerPlayer p, String tune) {
 		for (Life.S st : Life.crew(p)) if (st.r.key.equals("emma")) {
-			Speech.say(st.f, st.r, "♪ hm hm hmm ~ ♪" + (tune.isEmpty() ? "" : "|" + tune), p, Chatter.Kind.SCENE);
-			if (!Life.busy(st)) Life.gesture(st.f, "dance_sway", 90, -1);
-			Life.particles(st.f, "minecraft:note", 3);
+			Speech.say(st.f, st.r, "♪ hm hm hmm~ ♪" + (tune.isEmpty() ? "" : "|" + tune), p, Chatter.Kind.SCENE);
+			Life.startHum(st, 110);
 			return true;
 		}
 		return false;
@@ -340,10 +339,9 @@ public final class Hearts {
 	/** (Idle: a thought aloud) one of these, if there's one to say: a memory, a friend, a mood, a craving */
 	static boolean thought(ServerPlayer p, List<Life.S> crew) {
 		if (!Chatter.open(p, Chatter.Kind.IDLE)) return false;
-		if (Life.chance(0.14)) for (Life.S st : crew) if (st.r.key.equals("emma") && st.lying == 0 && st.scene == null && Travelling.playing(p).isEmpty()) {      // (3.6c: Emma, humming to herself)
-			if (!Life.sayText(st, Life.chance(0.5) ? "♪ ~ ♪" : "♪ hm hm hmm ~ ♪", Chatter.Kind.IDLE)) break;
-			if (!Life.busy(st)) Life.gesture(st.f, "dance_sway", 90, -1);
-			Life.particles(st.f, "minecraft:note", 3);
+		if (Life.chance(0.14)) for (Life.S st : crew) if (st.r.key.equals("emma") && st.lying == 0 && st.scene == null && st.f.getTarget() == null && Life.now >= st.hummingUntil && Travelling.playing(p).isEmpty()) {      // (3.6c/4.1g: Emma, humming to herself)
+			if (!Life.sayText(st, Life.chance(0.5) ? "♪ hm hm hmm~ ♪" : "♪ la la la~ ♪", Chatter.Kind.IDLE)) break;
+			Life.startHum(st, 110);
 			return true;
 		}
 		if (Life.chance(0.4) && Town.thought(p, crew)) return true;                                 // (what's on its mind today: a bad night, a row, a birthday)
