@@ -290,7 +290,17 @@ public final class Accessories {
 		return merged;
 	}
 
-	/** Regalia suppression: hats/hair accents suppress crowns, scarves/cloaks/backpacks suppress capes, necklaces/scarves/cloaks suppress medals. */
+	/** 4.1f: True when this follower is currently wearing a visible hat (explicit or dynamic biome hat). */
+	public static boolean wearingHat(TamableAnimal f) {
+		if (f == null || f.isRemoved() || !f.isAlive()) return false;
+		Map<String, String> m = effectiveWorn(f);
+		if (m == null) return false;
+		String hat = m.get(Slot.HAT.id);
+		if (hat == null || !ALL.containsKey(hat)) return false;
+		return !hidden(f, Life.STATES.get(f), Slot.HAT, hat);
+	}
+
+	/** Regalia suppression: hats/hair accents suppress crowns/headpieces, scarves/cloaks/backpacks suppress capes/robes, necklaces/scarves/cloaks suppress medals. */
 	public static boolean suppressesCrown(Entity e) {
 		if (!(e instanceof TamableAnimal f)) return false;
 		Map<String, String> m = effectiveWorn(f);
@@ -390,11 +400,16 @@ public final class Accessories {
 		List<Entity> made = new ArrayList<>();
 		Crew.Info i = Crew.info(f);
 		if (i == null) return made;
-		Map<String, String> m = worn.get(owner + "|" + i.key());
+		Map<String, String> base = worn.get(owner + "|" + i.key());
+		Map<String, String> bio = biomeWear(f);
+		Map<String, String> m;
+		if (bio == null || bio.isEmpty()) m = base;
+		else { m = base == null ? new HashMap<>() : new HashMap<>(base); m.putAll(bio); }
 		if (m == null || m.isEmpty()) return made;
+		Life.S st = Life.STATES.get(f);
 		for (var e : m.entrySet()) {
 			Slot s = Slot.of(e.getKey());
-			if (s != null && ALL.containsKey(e.getValue())) {
+			if (s != null && ALL.containsKey(e.getValue()) && !hidden(f, st, s, e.getValue())) {
 				Entity d = put(f, s, e.getValue(), parts);
 				if (d != null) made.add(d);
 			}
@@ -445,8 +460,11 @@ public final class Accessories {
 		switch (slot) {
 			case HAT -> {
 				float w = Math.max(wx, dz);
-				s = w * 1.12f;
-				y = topY;
+				boolean sun = key.equals("hat_sun_hat");
+				s = w * (sun ? 1.20f : 1.14f);
+				boolean flatHead = r.kind.equals("quad") || r.kind.equals("fish") || r.kind.equals("bird");
+				float drop = flatHead ? hy * 0.03f : hy * (sun ? 0.14f : 0.10f);
+				y = topY - drop;
 			}
 			case HAIR -> {
 				float w = Math.max(wx, dz);
@@ -553,6 +571,7 @@ public final class Accessories {
 			if (f.isRemoved() || !f.isAlive()) continue;
 			Map<String, String> wantMap = effectiveWorn(f);
 			Map<Slot, On> active = ON.get(f);
+			boolean regaliaChanged = false;
 			for (Slot slot : Slot.values()) {
 				String want = wantMap == null ? null : wantMap.get(slot.id);
 				if (want != null && (!ALL.containsKey(want) || hidden(f, st, slot, want))) want = null;
@@ -563,12 +582,17 @@ public final class Accessories {
 					}
 					continue;
 				}
+				boolean affectsRegalia = slot == Slot.HAT || slot == Slot.HAIR || slot == Slot.SCARF || slot == Slot.BACK || slot == Slot.NECK;
 				if (o != null) {
 					if (o.p != null) o.p.discard();
 					active.remove(slot);
+					if (affectsRegalia) regaliaChanged = true;
 				}
-				if (want != null && Life.now >= RETRY.getOrDefault(f, 0)) put(f, slot, want);
+				if (want != null && Life.now >= RETRY.getOrDefault(f, 0)) {
+					if (put(f, slot, want) != null && affectsRegalia) regaliaChanged = true;
+				}
 			}
+			if (regaliaChanged) net.blackmarket.companion.body.Regalia.now(f);
 		}
 	}
 

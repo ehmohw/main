@@ -123,8 +123,20 @@ public final class Eyewear {
 		RETRY.remove(f); Bodies.soon();
 	}
 
-	private static final Map<TamableAnimal, Boolean> SUN_CACHE = new java.util.WeakHashMap<>();
+	private static final Map<TamableAnimal, String> SUN_CACHE = new java.util.WeakHashMap<>();
 	private static final Map<TamableAnimal, Integer> SUN_AT = new java.util.WeakHashMap<>();
+
+	/** 4.1f: Daily sunglasses pick in warm sunny biomes (Emma may pick Heart Sunglasses or regular Black Sunglasses). */
+	private static String smartSunglasses(String owner, String key) {
+		int roll = Math.floorMod((int) (Ties.today() * 13L + key.hashCode() * 31L + (owner == null ? 0 : owner.hashCode() * 7L)), 10);
+		return switch (key) {
+			case "emma" -> roll < 6 ? "sun_heart" : "sun_black";
+			case "ava", "pearlq" -> roll < 5 ? "sun_white" : "sun_black";
+			case "leo", "tul", "ashur", "pearl" -> roll < 5 ? "sun_aviator" : "sun_black";
+			case "glitch", "capshun" -> roll < 5 ? "sun_pixel" : "sun_black";
+			default -> "sun_black";
+		};
+	}
 
 	static String on(String owner, String key) { load(); return owner == null || key == null ? null : worn.get(owner + "|" + key); }
 	static boolean fitsKey(String key) { return key != null && !key.equals("neighbor") && !key.equals("gem"); }
@@ -144,29 +156,31 @@ public final class Eyewear {
 			TamableAnimal f = st.f;
 			if (f.isRemoved() || !f.isAlive()) continue;
 			On o = ON.get(f); String want = on(f);
-			// Smart mode: auto-pop sunglasses in Beach, Desert, Mesa/Badlands, or bright hot biomes during sunny daytime (4.1e: cached 20 ticks)
+			// Smart mode: auto-pop sunglasses in Beach, Desert, Mesa/Badlands, Savanna, Jungle, or bright warm biomes during sunny daytime (4.1e/4.1f: cached 20 ticks)
 			if (f.level() instanceof ServerLevel lv && fits(f) && !f.entityTags().contains("bm.rmpet")) {
 				Integer sat = SUN_AT.get(f);
-				boolean wantSun;
+				String sunPick;
 				if (sat != null && Life.now - sat < 20 && Life.now >= sat) {
-					wantSun = Boolean.TRUE.equals(SUN_CACHE.get(f));
+					sunPick = SUN_CACHE.getOrDefault(f, "");
 				} else {
 					SUN_AT.put(f, Life.now);
-					wantSun = false;
+					sunPick = "";
 					Crew.Info ci = Crew.info(f);
 					var oref = f.getOwnerReference();
 					String owner = oref == null ? null : oref.getUUID().toString();
 					String dim = lv.dimension().identifier().getPath();
 					if (ci != null && owner != null && Rooms.isSmart(owner, ci.key()) && !dim.equals("the_nether") && !dim.equals("the_end")) {
-						String bio = lv.getBiome(f.blockPosition()).unwrapKey().map(k -> k.identifier().getPath()).orElse("");
-						float temp = lv.getBiome(f.blockPosition()).value().getBaseTemperature();
-						boolean bright = (bio.contains("beach") || bio.contains("desert") || bio.contains("badlands") || bio.contains("mesa") || temp >= 1.5f);
+						var bioHolder = lv.getBiome(f.blockPosition());
+						String bio = bioHolder.unwrapKey().map(k -> k.identifier().getPath()).orElse("");
+						float temp = bioHolder.value().getBaseTemperature();
+						boolean bright = (bio.contains("beach") || bio.contains("desert") || bio.contains("badlands") || bio.contains("mesa") || bio.contains("savanna") || bio.contains("jungle") || temp >= 1.2f);
 						boolean sunny = lv.canSeeSky(f.blockPosition().above()) && !lv.isRaining() && (lv.getDefaultClockTime() % 24000L < 12500L);
-						wantSun = bright && sunny;
+						if (bright && sunny) sunPick = smartSunglasses(owner, ci.key());
 					}
-					SUN_CACHE.put(f, wantSun);
+					SUN_CACHE.put(f, sunPick);
 				}
-				if (wantSun) want = "sun_black";
+				// Preserve any sunglasses the player already put on them (e.g. Emma keeping regular sun_black on)
+				if (!sunPick.isEmpty() && (want == null || !want.startsWith("sun_"))) want = sunPick;
 			}
 			if (want != null) for (Rooms.Live l : Rooms.LIVE.values()) if (l.host == f && Week.masked(l)) want = null;      // (a mask on, for spa night)
 			if (want != null && !ALL.containsKey(want)) want = null;

@@ -22,7 +22,7 @@ import java.util.WeakHashMap;
 final class Unwell {
 	private Unwell() {}
 
-	private static final class At { int next = Life.now + 2400 + Rooms.rnd(16000), n, yawn = Life.now + 200 + Rooms.rnd(900); boolean sick; int snore = Life.now + 40; Props.Prop bubble; int blown; }
+	private static final class At { int next = Life.now + 2400 + Rooms.rnd(16000), n, yawn = Life.now + 200 + Rooms.rnd(900); boolean sick, chilly; int snore = Life.now + 40; Props.Prop bubble; int blown; }
 	private static final Map<Life.S, At> ALL = new WeakHashMap<>();
 	static void stopping() { for (At a : ALL.values()) if (a.bubble != null) a.bubble.discard(); ALL.clear(); }
 
@@ -41,10 +41,34 @@ final class Unwell {
 			if (sick && !a.sick) { a.n = 0; a.next = Life.now + 300 + Rooms.rnd(500); }
 			if (!sick && a.sick) a.next = Life.now + 6000 + Rooms.rnd(16000);
 			a.sick = sick;
+			// 4.1f: Followers sneeze/cough more in cold biomes and rain/thunder, except cold-lovers (e.g. Celi)
+			Tastes.Taste taste = Tastes.of(st.r.key);
+			boolean likesCold = taste != null && "like".equals(taste.cold());
+			boolean hatesCold = taste != null && "hate".equals(taste.cold());
+			boolean coldAir = false, rainWet = false, storm = false;
+			if (!likesCold) {
+				var bp = f.blockPosition();
+				var bio = lv.getBiome(bp).value();
+				boolean outdoors = f.getTicksFrozen() > 0 || lv.canSeeSky(bp.above()) || lv.getBrightness(net.minecraft.world.level.LightLayer.SKY, bp.above()) >= 8;
+				coldAir = f.getTicksFrozen() > 0 || (outdoors && (bio.coldEnoughToSnow(bp, lv.getSeaLevel()) || bio.getBaseTemperature() < 0.15f));
+				rainWet = (lv.isRaining() || lv.isThundering()) && Moments.exposedToRain(lv, bp);
+				storm = (rainWet && lv.isThundering()) || (coldAir && (lv.isRaining() || lv.isThundering()));
+			}
+			boolean chilly = !sick && (coldAir || rainWet);
+			if (chilly && !a.chilly) {
+				int cap = Life.now + (storm ? (hatesCold ? 300 : 450) + Rooms.rnd(500) : (hatesCold ? 500 : 700) + Rooms.rnd(800));
+				if (a.next > cap) a.next = cap;
+			}
+			if (!chilly && a.chilly && !sick) a.next = Math.max(a.next, Life.now + 6000 + Rooms.rnd(16000));
+			a.chilly = chilly;
 			if (Life.now >= a.next && free(st)) {
-				// (well: a quarter of an hour apart, or more. Ill: a minute and a half; and then two thirds of that; and two thirds of that...)
-				a.next = Life.now + (sick ? Math.max(90, (int) (1700 * Math.pow(0.66, a.n))) + Rooms.rnd(60) : 14000 + Rooms.rnd(26000)); if (++a.n > 9) a.n = 5;
-				now(st, Life.chance(sick ? 0.5 : 0.7) ? "sneeze" : "cough");
+				// (well: a quarter of an hour apart, or more. Cold/rain: every ~45-140s. Ill: a minute and a half, decaying exponentially.)
+				int gap = sick ? Math.max(90, (int) (1700 * Math.pow(0.66, a.n))) + Rooms.rnd(60)
+					: storm ? (hatesCold ? 650 : 900) + Rooms.rnd(900)
+					: chilly ? (hatesCold ? 950 : 1350) + Rooms.rnd(1400)
+					: 14000 + Rooms.rnd(26000);
+				a.next = Life.now + gap; if (++a.n > 9) a.n = 5;
+				now(st, Life.chance(sick ? 0.5 : chilly ? 0.62 : 0.7) ? "sneeze" : "cough");
 			}
 			else if ((clock > 23000 || clock < 1800 || clock > 11800 && clock < 14500) && Life.now >= a.yawn && free(st)) { a.yawn = Life.now + 1500 + Rooms.rnd(2600); now(st, "yawn"); }
 		}

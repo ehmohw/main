@@ -1434,8 +1434,31 @@ public final class Footwear {
 		return Seat.has(m) ? m : model;
 	}
 	private static String unmap(String m) { if (m.startsWith("casual_")) return m.substring(7); for (String[] x : PRE) if (m.startsWith(x[1])) return x[0] + m.substring(x[1].length()); return m; }
-	static boolean casual(String who, TamableAnimal f) { if (who != null && !Rooms.wear(who, "ava").isEmpty()) { boolean on = Rooms.wear(who, "ava").equals("on"); return !RoomShoes.disabled() && on && (home(f) || !RoomShoes.data.inside.contains(who)); }
-		return !RoomShoes.disabled() && who != null && RoomShoes.data.up.contains(who + "|ava") && (home(f) || !RoomShoes.data.inside.contains(who)); }
+	private static final Map<TamableAnimal, Boolean> AVA_BEACH_CACHE = new WeakHashMap<>();
+	private static final Map<TamableAnimal, Integer> AVA_BEACH_AT = new WeakHashMap<>();
+	/** 4.1f: Beach biomes count as casual for Ava in Dynamic clothing mode (FM_SMART), cached 10 ticks. */
+	private static boolean avaBeachCasual(String who, TamableAnimal f) {
+		if (who == null || f == null || home(f) || !(f.level() instanceof ServerLevel lv)) return false;
+		if (Rooms.fieldMode(who, "ava") != Rooms.FM_SMART || Rooms.wear(who, "ava").equals("off")) return false;
+		Integer at = AVA_BEACH_AT.get(f);
+		if (at != null && Life.now - at < 10 && Life.now >= at) return Boolean.TRUE.equals(AVA_BEACH_CACHE.get(f));
+		AVA_BEACH_AT.put(f, Life.now);
+		boolean yes = false;
+		String dim = lv.dimension().identifier().getPath();
+		if (!dim.equals("the_nether") && !dim.equals("the_end") && !Rooms.dread(lv.getServer(), lv)) {
+			var bioHolder = lv.getBiome(f.blockPosition());
+			String bio = bioHolder.unwrapKey().map(k -> k.identifier().getPath()).orElse("");
+			yes = bio.contains("beach") && bioHolder.value().getBaseTemperature() >= 0.15f;
+		}
+		AVA_BEACH_CACHE.put(f, yes);
+		return yes;
+	}
+	static boolean casual(String who, TamableAnimal f) {
+		if (RoomShoes.disabled() || who == null) return false;
+		if (avaBeachCasual(who, f)) return true;
+		if (!Rooms.wear(who, "ava").isEmpty()) { boolean on = Rooms.wear(who, "ava").equals("on"); return on && (home(f) || !RoomShoes.data.inside.contains(who)); }
+		return RoomShoes.data.up.contains(who + "|ava") && (home(f) || !RoomShoes.data.inside.contains(who));
+	}
 	/** (her frame's page) */
 	static boolean out(String who) { return !RoomShoes.data.inside.contains(who); }
 	static void out(String who, boolean on) { if (on) RoomShoes.data.inside.remove(who); else RoomShoes.data.inside.add(who); RoomShoes.dirty = true; }

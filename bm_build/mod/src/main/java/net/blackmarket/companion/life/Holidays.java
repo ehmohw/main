@@ -463,6 +463,16 @@ final class Holidays {
 		for (var e : DECKS.entrySet()) if (e.getKey().host == f && e.getValue().hat != null && !e.getValue().hat.done) return true;
 		return false;
 	}
+	/** 4.1f: True when wearing a holiday hat (excludes spa face mask), used so hats override Leo's helmet. */
+	static boolean wearingHat(net.minecraft.world.entity.TamableAnimal f) {
+		for (var e : DECKS.entrySet()) {
+			if (e.getKey().host == f && e.getValue().hat != null && !e.getValue().hat.done && e.getValue().hat.e != null && !e.getValue().hat.e.isRemoved()) {
+				Identifier id = e.getValue().hat.e.getSlot(0).get().get(DataComponents.ITEM_MODEL);
+				if (id != null && !id.getPath().equals("home_facemask")) return true;
+			}
+		}
+		return false;
+	}
 
 	/** "witch=a witch": what it's going as */
 	private static String[] as(String key) { String w = Dangers.word(key, "hd.as"); return w == null ? null : w.split("=", 2); }

@@ -280,20 +280,39 @@ public final class HomeWear {
 		if (mode.equals("off")) return false;
 		if (fm == Rooms.FM_MANUAL) return mode.equals("on") || WAS_ON.contains(owner + "|" + key);
 		if (fm == Rooms.FM_ALWAYS) return true;
-		// FM_SMART: battle-ready in the Nether/End, during Dread Night, or in cold/snowy biomes (< 0.15f)
+		// FM_SMART: battle-ready in the Nether/End, during Dread Night, or in cold/snowy biomes (< 0.15f); casual on warm beaches for Leo & Celi
 		if (lv != null) {
 			String dim = lv.dimension().identifier().getPath();
 			if (dim.equals("the_nether") || dim.equals("the_end")) return false;
 			if (Rooms.dread(lv.getServer(), lv)) return false;
-			if (f != null && lv.getBiome(f.blockPosition()).value().getBaseTemperature() < 0.15f) return false;
+			if (f != null) {
+				var bioHolder = lv.getBiome(f.blockPosition());
+				if (bioHolder.value().getBaseTemperature() < 0.15f) return false;
+				String bio = bioHolder.unwrapKey().map(k -> k.identifier().getPath()).orElse("");
+				if (bio.contains("beach") && (key.equals("leo") || key.equals("celi"))) return true;
+			}
 		}
 		return mode.equals("on") || WAS_ON.contains(owner + "|" + key);
 	}
+	/** 4.1f: Any worn hat (straw hat, beanie, cowboy hat, holiday hat, etc.) overrides Leo's helmet with his modeled casual bare head. */
+	private static boolean leoHatOff(TamableAnimal f) {
+		if (f == null || f.isRemoved() || !f.isAlive()) return false;
+		var ci = net.blackmarket.companion.body.Crew.info(f);
+		return ci != null && ci.key().equals("leo") && formless(f) && (Accessories.wearingHat(f) || Holidays.wearingHat(f));
+	}
 	/** (Handover, Arrivals) dress a newly created body in casual wear immediately before anyone sees it (zero flash) */
 	static void fresh(ServerLevel lv, java.util.Collection<? extends net.minecraft.world.entity.Entity> parts, TamableAnimal f, String owner, String key) {
-		if (!out(lv, f, owner, key)) return;
+		boolean casualOn = out(lv, f, owner, key);
+		boolean headOnly = !casualOn && key.equals("leo") && leoHatOff(f);
+		if (!casualOn && !headOnly) return;
 		List<Display.ItemDisplay> all = new ArrayList<>();
-		for (var e : parts) if (e instanceof Display.ItemDisplay d && !d.isRemoved()) { all.add(d); IDS.add(d.getId()); }
+		for (var e : parts) if (e instanceof Display.ItemDisplay d && !d.isRemoved()) {
+			if (headOnly) {
+				var id = ((ItemDisplayAccess) d).bm$item().get(DataComponents.ITEM_MODEL);
+				if (id == null || !id.getNamespace().equals("bm") || !unmap(id.getPath()).startsWith("le_head")) continue;
+			}
+			all.add(d); IDS.add(d.getId());
+		}
 		if (all.isEmpty()) return;
 		Fresh x = new Fresh(all, Life.now + 30, Boolean.TRUE); FRESH.add(x); dress(x);
 	}
@@ -311,12 +330,15 @@ public final class HomeWear {
 	private static void apply(ServerLevel level, TamableAnimal f, boolean on) {
 		var b = Bodies.of(f);
 		if (b == null) return;
+		boolean hatHead = !on && leoHatOff(f);
 		for (Display q : b.parts) {
 			if (!(q instanceof Display.ItemDisplay d) || d.isRemoved()) continue;
-			if (on) IDS.add(d.getId());
 			var id = f.level() != level ? null : ((ItemDisplayAccess) d).bm$item().get(DataComponents.ITEM_MODEL);
 			if (id == null || !id.getNamespace().equals("bm")) continue;
-			String p = id.getPath(), was = unmap(p), to = on ? map(d, was) : was;
+			String p = id.getPath(), was = unmap(p);
+			boolean partOn = on || (hatHead && was.startsWith("le_head"));
+			if (partOn) IDS.add(d.getId());
+			String to = partOn ? map(d, was) : was;
 			if (!to.equals(p)) ((ItemDisplayAccess) d).bm$set(Seat.as(d, to));
 		}
 	}
@@ -338,6 +360,7 @@ public final class HomeWear {
 		for (Life.S st : Life.STATES.values()) {
 			TamableAnimal f = st.f;
 			if (f.level() != level || f.isRemoved() || residents.contains(f) || !has(st.r.key)) continue;
+			if (f.entityTags().contains(Rooms.PET)) { apply(level, f, false); continue; }
 			Boolean was = WAS_OUT.get(f);
 			Integer at = OUT_AT.get(f);
 			boolean on;

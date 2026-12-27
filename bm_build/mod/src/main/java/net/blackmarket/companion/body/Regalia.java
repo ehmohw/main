@@ -192,15 +192,17 @@ public final class Regalia {
 		boolean supMedal = net.blackmarket.companion.life.Accessories.suppressesMedal(e);
 		boolean supCape = net.blackmarket.companion.life.Accessories.suppressesCape(e);
 		boolean supCrown = net.blackmarket.companion.life.Accessories.suppressesCrown(e);
+		boolean anySuppressed = false;
+		for (Piece p : c.pieces) {
+			if (p.medal ? (md && supMedal) : (rg && pieceSuppressed(p, supCrown, supCape))) { anySuppressed = true; break; }
+		}
 		boolean call = false;
 		for (Piece p : c.pieces) {
-			boolean show = p.medal ? md && !supMedal : rg;
-			if (show && !p.medal) {
-				String tag = p.b == null ? "" : p.b.toLowerCase(java.util.Locale.ROOT);
-				if (supCrown && tag.contains("crown")) show = false;
-				if (supCape && (tag.contains("cape") || tag.contains("cloak") || tag.contains("robe"))) show = false;
+			boolean show = p.medal ? md && !supMedal : (rg && !pieceSuppressed(p, supCrown, supCape));
+			if (!show) {
+				if (forcePut) sweepPiece(e, lvl, me, p);
+				continue;
 			}
-			if (!show) continue;
 			boolean have = false;
 			for (Entity d : set(p.a)) {
 				if (d.isRemoved() || !(d instanceof net.minecraft.world.entity.Display.ItemDisplay) || d.level() != lvl || !d.entityTags().contains(p.b)) continue;
@@ -208,7 +210,7 @@ public final class Regalia {
 				doomed.remove(d); have = true;
 			}
 			if (have) continue;
-			if (!home && !forcePut) { call = true; continue; }
+			if (!home && !forcePut && !anySuppressed) { call = true; continue; }
 			var put = Faces.fn(s, "bm:p205/put/" + c.w + "_" + p.b.replace("bm.chq_", ""));
 			if (put != null) { Faces.set(ScoreHolder.forNameOnly("#me"), pid, me); Faces.set(ScoreHolder.forNameOnly("#bm.chnew"), sb.getObjective("bm.mtag"), 1); ServerFunctionManager.execute(put, Faces.at(base, e, lvl)); }
 		}
@@ -216,8 +218,32 @@ public final class Regalia {
 		Integer cd = Faces.get(e, chcd);
 		Integer after = cd != null && cd >= 1 ? Integer.valueOf(cd - 1) : cd;
 		if (!call && (after == null || after < 1) && foeNear(e, lvl, c.foe)) call = true;
-		if (call) ServerFunctionManager.execute(c.fn, Faces.at(base, e, lvl));      // (it does it all again itself, the cooldown too)
+		if (call) {
+			ServerFunctionManager.execute(c.fn, Faces.at(base, e, lvl));      // (it does it all again itself, the cooldown too)
+			if (anySuppressed) {
+				for (Piece p : c.pieces) {
+					boolean show = p.medal ? md && !supMedal : (rg && !pieceSuppressed(p, supCrown, supCape));
+					if (!show) sweepPiece(e, lvl, me, p);
+				}
+			}
+		}
 		else if (after != null && !after.equals(cd)) Faces.set(e, chcd, after);
+	}
+
+	/** 4.1f: Match actual regalia piece tags (bm.chq_head / bm.chq_body) as well as legacy crown/cape names. */
+	private static boolean pieceSuppressed(Piece p, boolean supCrown, boolean supCape) {
+		String tag = p.b == null ? "" : p.b.toLowerCase(java.util.Locale.ROOT);
+		if (supCrown && (tag.contains("head") || tag.contains("crown"))) return true;
+		if (supCape && (tag.contains("body") || tag.contains("cape") || tag.contains("cloak") || tag.contains("robe"))) return true;
+		return false;
+	}
+
+	/** Immediately removes any live regalia display matching a suppressed piece on this follower. */
+	private static void sweepPiece(Entity e, ServerLevel lvl, Integer me, Piece p) {
+		for (Entity d : lvl.getEntitiesOfClass(net.minecraft.world.entity.Display.ItemDisplay.class, e.getBoundingBox().inflate(12),
+			x -> !x.isRemoved() && x.entityTags().contains(p.a) && x.entityTags().contains(p.b) && me.equals(Faces.get(x, pid)))) {
+			d.discard();
+		}
 	}
 
 	static boolean foeNear(Entity e, ServerLevel lvl, int r) {

@@ -105,15 +105,204 @@ def build_beanie(main_mat, pom_mat):
 
 
 def build_sun_hat():
-    b = Builder()
-    b.box(-1.5, 7.8, -1.5, 17.5, 8.7, 17.5, 'straw')      # wide straw brim
-    b.box(2.4, 8.7, 2.4, 13.6, 10.0, 13.6, 'sky')         # ribbon band
-    b.box(2.8, 10.0, 2.8, 13.2, 13.2, 13.2, 'straw')      # rounded crown
-    b.box(4.2, 13.2, 4.2, 11.8, 14.0, 11.8, 'straw_dk')   # crown top
-    # ribbon bow on back-right
-    b.box(1.5, 8.8, 11.5, 3.2, 10.2, 13.8, 'sky')
-    b.box(1.8, 8.4, 13.5, 2.9, 9.6, 15.6, 'sky')
-    return b.els
+    """4.1f: Rich woven straw sun hat with dedicated 64x64 braided straw & stitched ribbon texture (bm:block/acc_straw_hat)."""
+    els = []
+
+    def tbox(x1, y1, z1, x2, y2, z2, uv_top, uv_side, uv_bot=None, r=None):
+        if uv_bot is None:
+            uv_bot = uv_side
+        faces = {
+            'up': {'uv': uv_top, 'texture': '#p'},
+            'down': {'uv': uv_bot, 'texture': '#p'},
+            'north': {'uv': uv_side, 'texture': '#p'},
+            'south': {'uv': uv_side, 'texture': '#p'},
+            'east': {'uv': uv_side, 'texture': '#p'},
+            'west': {'uv': uv_side, 'texture': '#p'},
+        }
+        el = {
+            'from': [round(min(x1, x2), 3), round(min(y1, y2), 3), round(min(z1, z2), 3)],
+            'to': [round(max(x1, x2), 3), round(max(y1, y2), 3), round(max(z1, z2), 3)],
+            'faces': faces,
+        }
+        if r:
+            el['rotation'] = r
+        els.append(el)
+
+    UV_BRIM = [0.1, 0.1, 7.9, 7.9]          # concentric braided straw brim top
+    UV_SIDE = [8.1, 0.15, 15.9, 4.65]       # horizontal basketweave straw crown sides (matched pixel density)
+    UV_SIDE_THIN = [8.1, 0.15, 15.9, 1.85]  # narrow straw weave strip (brim edges / upper tier)
+    UV_TOP = [0.2, 8.2, 7.8, 15.8]          # coiled straw crown top
+    UV_RIBBON = [8.1, 8.1, 15.9, 11.9]      # sky-blue grosgrain ribbon with cream stitch trim
+    UV_RIBBON_SOLID = [9.0, 9.0, 15.0, 11.0]  # solid ribbon fabric for bow knot & tails
+    UV_UNDER = [8.1, 12.1, 15.9, 15.9]      # shadowed woven straw underside
+
+    # Subtle head-hugging lower crown cuff so the hat seats snugly onto the head with zero air gap
+    tbox(1.7, 7.05, 1.7, 14.3, 7.75, 14.3, UV_UNDER, UV_UNDER, UV_UNDER)
+    # Rounded wide sun-hat brim (clean stepped octagonal profile, zero corner gaps or z-fighting)
+    tbox(-1.3, 7.82, -1.3, 17.3, 8.48, 17.3, UV_BRIM, UV_SIDE_THIN, UV_UNDER)
+    tbox(-2.45, 7.60, 0.4, 18.45, 8.26, 15.6, UV_BRIM, UV_SIDE_THIN, UV_UNDER)
+    tbox(0.4, 7.64, -2.45, 15.6, 8.30, 18.45, UV_BRIM, UV_SIDE_THIN, UV_UNDER)
+    # Stitched grosgrain sky-blue ribbon band
+    tbox(1.4, 8.48, 1.4, 14.6, 9.95, 14.6, UV_RIBBON_SOLID, UV_RIBBON, UV_RIBBON_SOLID)
+    # Sculpted 3-tier rounded woven straw crown (wide enough to comfortably enclose hair without clipping)
+    tbox(1.65, 9.95, 1.65, 14.35, 12.55, 14.35, UV_TOP, UV_SIDE, UV_UNDER)
+    tbox(2.55, 12.55, 2.55, 13.45, 13.65, 13.45, UV_TOP, UV_SIDE_THIN, UV_UNDER)
+    tbox(3.9, 13.65, 3.9, 12.1, 14.2, 12.1, UV_TOP, UV_SIDE_THIN, UV_UNDER)
+    # Ribbon bow & twin fluttering tails on back-right (cleanly above brim)
+    tbox(0.8, 8.75, 11.4, 2.0, 9.85, 12.7, UV_RIBBON_SOLID, UV_RIBBON_SOLID)
+    tbox(0.55, 8.85, 9.7, 1.65, 10.05, 11.5, UV_RIBBON, UV_RIBBON, UV_RIBBON_SOLID, rot('x', 14, [1.1, 9.3, 11.5]))
+    tbox(0.55, 8.85, 12.6, 1.65, 10.05, 14.4, UV_RIBBON, UV_RIBBON, UV_RIBBON_SOLID, rot('x', -14, [1.1, 9.3, 12.6]))
+    tbox(0.85, 8.52, 12.9, 1.7, 9.3, 15.8, UV_RIBBON_SOLID, UV_RIBBON, UV_RIBBON_SOLID, rot('x', -12, [1.25, 9.0, 12.9]))
+    tbox(1.55, 8.54, 13.4, 2.4, 9.25, 16.2, UV_RIBBON_SOLID, UV_RIBBON, UV_RIBBON_SOLID, rot('y', 18, [1.7, 8.9, 13.4]))
+    return els
+
+
+def write_png_rgba(path, w, h, buf):
+    if Image is not None:
+        im = Image.frombytes('RGBA', (w, h), bytes(buf))
+        im.save(path)
+        return
+    def _chunk(tag, data):
+        return struct.pack('>I', len(data)) + tag + data + struct.pack('>I', zlib.crc32(tag + data) & 0xffffffff)
+    stride = w * 4
+    raw = b''.join(b'\x00' + bytes(buf[y * stride:(y + 1) * stride]) for y in range(h))
+    with open(path, 'wb') as f:
+        f.write(b'\x89PNG\r\n\x1a\n' + _chunk(b'IHDR', struct.pack('>IIBBBBB', w, h, 8, 6, 0, 0, 0)) + _chunk(b'IDAT', zlib.compress(raw, 9)) + _chunk(b'IEND', b''))
+
+
+def generate_straw_hat_texture(path):
+    """Build a crisp 64x64 hand-woven golden straw + stitched sky-blue grosgrain ribbon texture."""
+    import math, random
+    w, h = 64, 64
+    buf = bytearray(w * h * 4)
+    rng = random.Random(4106)
+
+    def put(x, y, rgb, a=255):
+        o = (y * w + x) * 4
+        buf[o] = max(0, min(255, int(rgb[0])))
+        buf[o + 1] = max(0, min(255, int(rgb[1])))
+        buf[o + 2] = max(0, min(255, int(rgb[2])))
+        buf[o + 3] = a
+
+    def mix(c1, c2, t):
+        return (c1[0] + (c2[0] - c1[0]) * t, c1[1] + (c2[1] - c1[1]) * t, c1[2] + (c2[2] - c1[2]) * t)
+
+    hi = (246, 222, 146)
+    mid = (228, 194, 108)
+    warm = (204, 166, 82)
+    dk = (168, 128, 56)
+    crease = (138, 100, 40)
+
+    # 1. Top-Left (0..32, 0..32): Concentric woven brim top with braided rim & inner crown AO
+    for y in range(32):
+        for x in range(32):
+            dx, dy = x - 15.5, y - 15.5
+            r_sq = max(abs(dx), abs(dy))
+            r_eu = math.hypot(dx, dy)
+            r = r_sq * 0.65 + r_eu * 0.35
+            ang = math.atan2(dy, dx)
+            ring = int(r / 1.9)
+            ring_pos = (r / 1.9) - ring
+            # Tangential braid stitches along each concentric ring
+            seg = int((ang + math.pi) / (2 * math.pi) * max(12, ring * 7)) + (ring % 2) * 2
+            jitter = rng.uniform(-6, 6)
+            if r_sq >= 14.4:
+                # Braided outer brim binding
+                c = dk if (x + y) % 2 == 0 else warm
+            elif ring_pos < 0.24:
+                # Groove between concentric straw braids
+                c = crease if (seg % 3 == 0) else dk
+            else:
+                # Over/under woven straw strands
+                c = hi if (seg % 3 == 0) else (mid if (seg % 3 == 1) else warm)
+            # Soft ambient occlusion near the crown base & warm sunlit glow mid-brim
+            if r < 7.8:
+                c = mix(c, crease, 0.35 * (1.0 - r / 7.8))
+            elif 9.5 <= r <= 13.5:
+                c = mix(c, hi, 0.14)
+            put(x, y, (c[0] + jitter, c[1] + jitter * 0.9, c[2] + jitter * 0.7))
+
+    # 2. Top-Right (32..64, 0..32): Horizontal basketweave crown sides
+    for y in range(32):
+        row = y // 3
+        ry = y % 3
+        # Subtle vertical sun shading (brighter toward crown top, warmer near ribbon)
+        v_lit = 1.07 - 0.14 * (y / 31.0)
+        for lx in range(32):
+            x = 32 + lx
+            stagger = (lx + row * 2) % 6
+            jitter = rng.uniform(-5, 5)
+            if ry == 0:
+                c = crease if stagger in (0, 3) else dk
+            elif ry == 1:
+                c = hi if stagger in (1, 2) else (mid if stagger in (4, 5) else warm)
+            else:
+                c = mid if stagger in (1, 2) else (hi if stagger in (4, 5) else dk)
+            put(x, y, (c[0] * v_lit + jitter, c[1] * v_lit + jitter * 0.9, c[2] * v_lit + jitter * 0.7))
+
+    # 3. Bottom-Left (0..32, 32..64): Coiled crown top weave with warm recessed center
+    for ly in range(32):
+        y = 32 + ly
+        for x in range(32):
+            dx, dy = x - 15.5, ly - 15.5
+            r = math.hypot(dx, dy)
+            ang = math.atan2(dy, dx)
+            ring = int(r / 2.1)
+            rp = (r / 2.1) - ring
+            seg = int((ang + math.pi) / (2 * math.pi) * max(8, ring * 6)) + (ring % 2)
+            jitter = rng.uniform(-5, 5)
+            if r < 2.2:
+                c = warm if rp > 0.3 else dk
+            elif rp < 0.25:
+                c = dk
+            else:
+                c = hi if (seg % 2 == 0) else mid
+            # Slight center dome shading (brighter rim ridge, softly shaded crown center)
+            if r < 6.0:
+                c = mix(c, warm, 0.25 * (1.0 - r / 6.0))
+            elif r > 12.5:
+                c = mix(c, dk, 0.22 * min(1.0, (r - 12.5) / 5.0))
+            put(x, y, (c[0] + jitter, c[1] + jitter * 0.9, c[2] + jitter * 0.7))
+
+    # 4. Bottom-Right Upper (32..64, 32..48): Stitched sky-blue grosgrain ribbon
+    rib_hi = (126, 198, 248)
+    rib_mid = (84, 162, 228)
+    rib_dk = (52, 122, 192)
+    stitch = (248, 242, 224)
+    for ly in range(16):
+        y = 32 + ly
+        for lx in range(32):
+            x = 32 + lx
+            jitter = rng.uniform(-3, 3)
+            if ly in (0, 15):
+                c = rib_dk
+            elif ly in (2, 13):
+                c = stitch if (lx % 3 != 2) else rib_dk
+            else:
+                # Fine grosgrain vertical rib weave + gentle sheen across middle
+                rib = 1.0 if lx % 2 == 0 else 0.92
+                sheen = 1.0 + 0.12 * math.sin((ly / 15.0) * math.pi)
+                base = rib_hi if (ly in (5, 6, 7) and lx % 2 == 0) else rib_mid
+                c = (base[0] * rib * sheen, base[1] * rib * sheen, base[2] * rib * sheen)
+            put(x, y, (c[0] + jitter, c[1] + jitter, c[2] + jitter))
+
+    # 5. Bottom-Right Lower (32..64, 48..64): Shadowed woven underside straw
+    for ly in range(16):
+        y = 48 + ly
+        row = ly // 2
+        for lx in range(32):
+            x = 32 + lx
+            stagger = (lx + row * 2) % 4
+            jitter = rng.uniform(-5, 5)
+            if ly % 2 == 0 and stagger == 0:
+                c = (118, 84, 34)
+            elif stagger in (1, 2):
+                c = (182, 144, 70)
+            else:
+                c = (154, 118, 52)
+            put(x, y, (c[0] + jitter, c[1] + jitter * 0.9, c[2] + jitter * 0.7))
+
+    write_png_rgba(path, w, h, buf)
 
 
 def build_beret():
@@ -662,9 +851,14 @@ def apply(root):
         with open(png_path, 'wb') as f:
             f.write(b'\x89PNG\r\n\x1a\n' + _chunk(b'IHDR', struct.pack('>IIBBBBB', 64, 64, 8, 6, 0, 0, 0)) + _chunk(b'IDAT', zlib.compress(raw, 9)) + _chunk(b'IEND', b''))
 
+    # write dedicated textured assets
+    generate_straw_hat_texture(os.path.join(A, 'textures', 'block', 'acc_straw_hat.png'))
+    CUSTOM_TEX = {'hat_sun_hat': 'bm:block/acc_straw_hat'}
+
     for key, fn in ITEMS.items():
+        tex = CUSTOM_TEX.get(key, 'bm:block/accessories')
         mdl = {
-            'textures': {'p': 'bm:block/accessories', 'particle': 'bm:block/accessories'},
+            'textures': {'p': tex, 'particle': tex},
             'elements': fn(),
             'display': display_for(key),
         }
