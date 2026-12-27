@@ -821,7 +821,7 @@ public final class Barefoot {
 		String m = Seat.plain(d);
 		int n = role.equals(role(a, 0)) ? 0 : 1;
 		if (!a.off[n]) { Footwear.leg(d, a.who, a.st.r.key, foot); return; }
-		if (a.never && a.indoors && a.now == At.OFF && a.socks.isEmpty() && !Footwear.kind(a.who, a.st.r.key, m).isEmpty()) { Footwear.leg(d, a.who, a.st.r.key, foot); return; }      // (the Keeper's sandals, and the like)
+		if (a.never && a.indoors && a.st.lying == 0 && a.now == At.OFF && a.socks.isEmpty() && !Footwear.kind(a.who, a.st.r.key, m).isEmpty()) { Footwear.leg(d, a.who, a.st.r.key, foot); return; }      // (the Keeper's sandals, and the like)
 		if (a.on[foot] != null && Seat.has(a.on[foot].model() + "_" + m)) { Footwear.dress(d, m, a.on[foot], a.socks.isEmpty() ? Footwear.grime(a.who, a.st.r.key) : a.on[foot] == a.next && !a.socks.equals("sockoff") ? a.fresh : a.grime); return; }
 		int c = a.color[foot];
 		// (its floats: nails length, wiggle began/ticks, sole dirt/wet/bandage, finish, jewelry, wiggle mode)

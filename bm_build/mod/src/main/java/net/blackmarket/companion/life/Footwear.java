@@ -231,6 +231,12 @@ public final class Footwear {
 		int fm = Rooms.fieldMode(who, key);
 		if (fm == Rooms.FM_MANUAL || fm == Rooms.FM_OFF) return fm == Rooms.FM_MANUAL ? RoomShoes.data.worn.getOrDefault(who + "|" + key, "") : "";
 		if (!RoomShoes.disabled() && ownRoom(lv, f, who, key) != null) {
+			if (RoomShoes.footLocked(who, key)) {
+				String lm = RoomShoes.footLockState(who, key);
+				if ("bare".equals(lm)) return "__bare";
+				if ("socks".equals(lm)) return "__socks";
+				if ("shoes".equals(lm)) return RoomShoes.footLockShoe(who, key);
+			}
 			int pick = ownRoomChoice(f, who, key);
 			return pick == 0 ? "__bare" : pick == 1 ? "__socks" : "slipper";
 		}
@@ -874,14 +880,27 @@ public final class Footwear {
 	static ItemStack item(Sock s, int grime) { ItemStack it = Props.stack("bm:" + s.model + "down_legr"); it.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(dirt(List.of(), grime), List.of(), List.of(), List.of(s.a, s.b))); return it; }
 
 	/** what it means to have on its feet today (want: null, nothing), and when it'll see to it */
-	private static final class Day { long day = -1; Sock want; int next, tidy; boolean begun, company, seen, stale, dog, picked, shoes; ItemStack thing; String put; TamableAnimal fed; int stage, began, bent; Props.Prop[] old; net.minecraft.world.entity.Interaction oldBox; String spare, given; Rack.Place to; Sock got; int gotGrime, asked = -1; float yaw; int step; }
+	private static final class Day { long day = -1; Sock want; int next, tidy, holdUntil; boolean begun, company, seen, stale, dog, picked, shoes; ItemStack thing; String put; TamableAnimal fed; int stage, began, bent; Props.Prop[] old; net.minecraft.world.entity.Interaction oldBox; String spare, given; Rack.Place to; Sock got; int gotGrime, asked = -1; float yaw; int step; }
 	private static final Map<Rooms.Live, Day> DAYS = new WeakHashMap<>();
 	private static Day of(Rooms.Live l) { return DAYS.computeIfAbsent(l, x -> new Day()); }
+	static boolean holdingHome(Rooms.Live l) { return l != null && DAYS.get(l) instanceof Day d && Life.now < d.holdUntil; }
+	static Sock pendingWant(Rooms.Live l) { return l != null && DAYS.get(l) instanceof Day d ? d.want : null; }
+	static String pendingShoe(Rooms.Live l) { return l != null && DAYS.get(l) instanceof Day d && d.put != null ? d.put : effectiveKind(l.r.owner, l.r.key); }
 	/** (RoomShoes) its shoes have just come off */
-	static void loose(Rooms.Live l) { Day d = of(l); d.picked = false;
-		 if (d.begun) return; d.next = Life.now + 100 + Rooms.rnd(260); }
+	static void loose(Rooms.Live l) {
+		Day d = of(l); d.picked = false;
+		if (d.begun) return;
+		Sock on = l.host == null ? null : Barefoot.sock(l.host);
+		if (Life.now < d.holdUntil && java.util.Objects.equals(d.want, on)) { d.next = Math.max(d.next, d.holdUntil); return; }
+		if (Life.now < d.asked && !java.util.Objects.equals(d.want, on)) { d.next = 0; return; }
+		d.next = Life.now + 100 + Rooms.rnd(260);
+	}
 	/** (RoomShoes.cold) that floor! */
-	static void chilled(Rooms.Live l) { Day d = of(l); d.want = WARM.get(Rooms.rnd(WARM.size())); d.next = Life.now + 200; }
+	static void chilled(Rooms.Live l) {
+		Day d = of(l);
+		if (RoomShoes.footLocked(l.r.owner, l.r.key) || Life.now < d.holdUntil || RoomShoes.holdingHome(l)) return;
+		d.want = WARM.get(Rooms.rnd(WARM.size())); d.next = Life.now + 200;
+	}
 	/** (/bmcompanion town socks) */
 	static boolean change(ServerLevel lv, Rooms.Live l) { if (l.host == null || !Barefoot.goes(l.r.key) || !Barefoot.off(l.host)) return false; Day d = of(l); Sock on = Barefoot.sock(l.host); d.day = Ties.today(); d.want = on != null && Life.chance(0.4) ? null : pick(lv, l, on); d.next = 0; l.nextAct = 0; return true; }
 	/** (Tidy) the broom's been round: those are its own to pick up, next */
@@ -897,10 +916,23 @@ public final class Footwear {
 	static boolean live(ServerLevel lv, Rooms.Live l, Life.S st, ServerPlayer near) {
 		if (!Barefoot.goes(l.r.key)) return false;
 		Day d = of(l); TamableAnimal f = l.host; Sock on = Barefoot.sock(f);
-		today(lv, l, d, on);
+		boolean locked = RoomShoes.footLocked(l.r.owner, l.r.key);
+		String lockMode = locked ? RoomShoes.footLockState(l.r.owner, l.r.key) : null;
+		boolean holding = Life.now < d.holdUntil || RoomShoes.holdingHome(l);
+		if (locked) {
+			d.day = Ties.today();
+			if ("bare".equals(lockMode)) d.want = null;
+			else if ("socks".equals(lockMode)) {
+				Sock target = RoomShoes.footLockSock(l.r.owner, l.r.key);
+				if (target == null) target = kept(l.r.owner, l.r.key);
+				d.want = target != null ? target : on;
+			}
+		} else if (!holding) {
+			today(lv, l, d, on);
+		}
 		if (Life.now < d.asked && Life.now >= d.next && !java.util.Objects.equals(d.want, on)) return begin(lv, l, st, near, d, on);      // (you've asked: that, before anything)
 		int swapAt = l.r.key.equals("celi") ? 3 : 2;
-		if (on != null && on.equals(d.want) && grime(l.r.owner, l.r.key) >= swapAt && Life.now >= d.next && near.distanceTo(f) < 24) {       // (phew; Celi waits till they're pretty dirty)
+		if (!locked && !holding && on != null && on.equals(d.want) && grime(l.r.owner, l.r.key) >= swapAt && Life.now >= d.next && near.distanceTo(f) < 24) {       // (phew; Celi waits till they're pretty dirty)
 			d.want = Life.chance(0.3) ? null : pick(lv, l, on); d.next = Life.now + 60; d.stale = true;
 			Life.face(f, st.r, "worried", 80); if (Chatter.quiet(near)) Words.say(near, f, Barefoot.word(l.r.key, "sh.dirty"), Chatter.Kind.REACT, "", "");
 		}
@@ -914,6 +946,11 @@ public final class Footwear {
 			if (near.distanceTo(f) > 28) return false;
 			d.step = 0; Rooms.task(l, st, "ft:tidy", null, null, 400); Life.go(st, left, 0.7, 0.65); return true;
 		}
+		if (locked) {
+			if ("shoes".equals(lockMode)) return false;
+			return !java.util.Objects.equals(d.want, on) && Life.now >= d.next && begin(lv, l, st, near, d, on);
+		}
+		if (holding) return false;
 		return Life.now >= d.next && !java.util.Objects.equals(d.want, on) && begin(lv, l, st, near, d, on);
 	}
 	/** (RoomShoes.live) shod or not: there are socks of its own on the floor, and it's time they weren't. (The owner: "the socks stay on the floor until washed or moved by the follower") */
@@ -925,6 +962,7 @@ public final class Footwear {
 	/** what it's to be, today */
 	private static void today(ServerLevel lv, Rooms.Live l, Day d, Sock on) {
 		TamableAnimal f = l.host;
+		if (RoomShoes.footLocked(l.r.owner, l.r.key) || Life.now < d.holdUntil || RoomShoes.holdingHome(l)) { d.day = Ties.today(); return; }
 		if (d.day != Ties.today() && Life.now < d.asked) d.day = Ties.today();                    // (you've had a say in it today)
 		if (d.day != Ties.today()) {
 			boolean first = d.day < 0; d.day = Ties.today(); if (d.next < Life.now) d.next = Life.now + 200 + Rooms.rnd(600);
@@ -939,10 +977,20 @@ public final class Footwear {
 	static boolean straight(ServerLevel lv, TamableAnimal f, float yaw) {
 		for (Rooms.Live l : Rooms.LIVE.values()) if (l.host == f && l.visiting == null) {
 			Sock on = Barefoot.sock(f); Day d = of(l); boolean asked = Life.now < d.asked;           // (3.8b: the pair you gave it goes on there and then)
+			boolean locked = RoomShoes.footLocked(l.r.owner, l.r.key);
+			if (locked) {
+				String lm = RoomShoes.footLockState(l.r.owner, l.r.key);
+				if ("shoes".equals(lm)) return false;
+				if ("bare".equals(lm)) { d.want = null; asked = true; }
+				else if ("socks".equals(lm)) {
+					Sock target = RoomShoes.footLockSock(l.r.owner, l.r.key);
+					if (target != null) { d.want = target; asked = true; }
+				}
+			}
 			if (on == null && !(asked && d.want != null)) return false;
-			today(lv, l, d, on);
+			if (!locked) today(lv, l, d, on);
 			if (d.want != null && !asked || java.util.Objects.equals(d.want, on) || !Barefoot.socks(f, d.want, yaw, true)) return false;
-			d.begun = true; d.yaw = yaw; RoomShoes.used(lv, l); l.task = "ft:socks"; l.taskUntil = Life.now + 300; return true;
+			d.begun = true; d.yaw = yaw; l.task = "ft:socks"; l.taskUntil = Life.now + 300; return true;
 		}
 		return false;
 	}
@@ -960,18 +1008,24 @@ public final class Footwear {
 		if (to == null) { Barefoot.sockNow(l.host, d.want); return false; }
 		d.yaw = yaw[0]; d.begun = false; Rooms.task(l, st, "ft:socks", null, to, 240); return true;
 	}
-	/** (Rack.handed) that pair, now. Shoes off: it sits down with them where it is. Some others on: off with those first, and then these. Out with you: it changes on the spot */
+	/** (Rack.handed / Laundry) that pair, now. Shoes off: it sits down with them where it is. Some others on: off with those first, and then these. Out with you: it changes on the spot */
 	static void puton(Life.S st, String who, String kind) {
 		TamableAnimal f = st.f; String id = who + "|" + st.r.key;
+		RoomShoes.setFootLockChoice(who, st.r.key, "shoes", kind, null);
 		// 4.1e: Record player-handed shoe override so Dynamic mode honors the handed pair until biome/weather changes
 		if (f.level() instanceof ServerLevel lv) {
 			String bio = lv.getBiome(f.blockPosition()).unwrapKey().map(k -> k.identifier().getPath()).orElse("");
 			HANDED_OVERRIDE.put(id, new Handed(kind, bio, lv.isRaining() && Moments.exposedToRain(lv, f.blockPosition())));
 			BIO_KIND_AT.remove(f);
 		}
-		if (st.r.key.equals("keeper")) { quick(st, id, kind); return; }
+		if (st.r.key.equals("keeper")) {
+			for (Rooms.Live l : Rooms.LIVE.values()) if (l.host == f) { int hold = RoomShoes.holdHome(l); Day d = of(l); d.holdUntil = hold; d.day = Ties.today(); break; }
+			quick(st, id, kind); return;
+		}
 		for (Rooms.Live l : Rooms.LIVE.values()) if (l.host == f && l.visiting == null && RoomLife.party(l) == null && st.lying == 0 && f.level() instanceof ServerLevel) {
 			Day d = of(l); d.picked = true;
+			int hold = RoomShoes.holdHome(l);
+			d.holdUntil = hold; d.day = Ties.today();
 			// Only skip if visually wearing that exact pair right now (never skip if barefoot or wearing another homeShoe!)
 			String cur = effectiveKind(who, st.r.key);
 			if (d.put == null && !Barefoot.off(f) && !Barefoot.posed(f) && kind.equals(cur)) return;
@@ -981,6 +1035,7 @@ public final class Footwear {
 		}
 		quick(st, id, kind);
 	}
+	static void restoreLockedKeeper(Life.S st, String who, String kind) { quick(st, who + "|" + st.r.key, kind); }
 	private static void quick(Life.S st, String id, String kind) {
 		TamableAnimal f = st.f;
 		RoomShoes.data.worn.put(id, kind); RoomShoes.dirty = true; HOME_SHOE.remove(id); if (Barefoot.off(f) && !st.r.key.equals("keeper")) Barefoot.leave(f, true);
@@ -1072,7 +1127,8 @@ public final class Footwear {
 		}
 	}
 	private static void over(Rooms.Live l, Day d) {
-		drop(l, d); d.next = Life.now + 2400; d.picked = true; RoomShoes.keepOn(l);
+		int hold = RoomShoes.holdHome(l);
+		drop(l, d); d.holdUntil = Math.max(d.holdUntil, hold); d.next = Math.max(d.next, d.holdUntil); d.picked = true;
 		if (l.task.equals("ft:hand")) Rooms.stop(l);
 		if (l.host != null && !l.host.isRemoved() && Life.STATES.get(l.host) instanceof Life.S st && !Trance.active(l.host) && st.lying == 0 && !Barefoot.posed(l.host)) l.host.removeTag("bm.lfz");
 	}
@@ -1104,19 +1160,43 @@ public final class Footwear {
 		TamableAnimal f = l.host; String name = l.info().name(); Day d = of(l);
 		if (!Barefoot.can(st) && !Barefoot.off(f)) return name + " can't just now.";
 		if (Barefoot.posed(f) || d.put != null) return name + " is seeing to that already.";
+		int hold = RoomShoes.holdHome(l);
 		if (l.r.key.equals("keeper") && what < 3) {                                                     // (none of her own: a pair off the rack, or none)
 			String id = l.r.owner + "|" + l.r.key, k = kind(l.r.owner, l.r.key); if (what == 1 && k.isEmpty()) return name + " hasn't any on.";
 			if (what == 2 && !k.isEmpty()) return "They're on.";
 			if (what == 1) k = ""; else { List<String> can = new ArrayList<>(List.of(KINDS)); can.removeIf(x -> Rack.away(id, x)); if (!RoomShoes.data.open.contains(id) || can.isEmpty()) return name + " hasn't a pair to put on. Leather on her rack would see to that."; k = can.get(Rooms.rnd(can.size())); }
+			d.holdUntil = hold; d.day = Ties.today();
+			Sock on = Barefoot.sock(f);
+			RoomShoes.setFootLockChoice(l.r.owner, l.r.key, what == 1 ? (on != null ? "socks" : "bare") : "shoes", k, on);
 			quick(st, id, k); return null;
 		}
-		if (what == 2) { if (!Barefoot.off(f)) return "They're on."; Rooms.stop(l); Barefoot.till(f, Life.now); l.nextAct = 0; return null; }
+		if (what == 2) {
+			if (!Barefoot.off(f)) return "They're on.";
+			Rooms.stop(l);
+			d.holdUntil = hold; d.day = Ties.today();
+			RoomShoes.setFootLockChoice(l.r.owner, l.r.key, "shoes", effectiveKind(l.r.owner, l.r.key), null);
+			Barefoot.till(f, Life.now); l.nextAct = 0; return null;
+		}
 		if (what == 1 && Barefoot.off(f)) return "They're off.";
 		if (what == 3 && Barefoot.off(f) && Barefoot.sock(f) == null) return name + " is barefoot.";
 		if (!l.task.isEmpty()) Rooms.stop(l);
-		if (what == 3) { d.want = null; d.next = 0; d.picked = true; d.asked = Life.now + 6000; }
-		if (!Barefoot.off(f)) { if (!RoomShoes.offNow(l, st)) return "There's nowhere for " + name + " to sit down to it."; if (what == 1) { d.want = f.level() instanceof ServerLevel && Seat.part(f, "legr") instanceof Display.ItemDisplay g ? under(l.r.key, Seat.plain(g)) : null; d.next = Life.now + 2400; d.asked = Life.now + 2400; } }
-		else l.nextAct = 0;
+		if (what == 3) {
+			d.want = null; d.next = 0; d.picked = true; d.asked = hold; d.holdUntil = hold; d.day = Ties.today();
+			RoomShoes.setFootLockChoice(l.r.owner, l.r.key, "bare", "", null);
+		}
+		if (!Barefoot.off(f)) {
+			if (!RoomShoes.offNow(l, st)) return "There's nowhere for " + name + " to sit down to it.";
+			RoomShoes.holdHomeUntil(l, hold);
+			if (what == 1) {
+				Sock u = f.level() instanceof ServerLevel && Seat.part(f, "legr") instanceof Display.ItemDisplay g && !isSockless(l.r.owner, l.r.key) ? under(l.r.key, Seat.plain(g)) : null;
+				d.want = u; d.next = hold; d.asked = hold; d.holdUntil = hold; d.day = Ties.today();
+				RoomShoes.setFootLockChoice(l.r.owner, l.r.key, u != null ? "socks" : "bare", "", u);
+			}
+		} else {
+			Barefoot.till(f, hold);
+			RoomShoes.holdHomeUntil(l, hold);
+			l.nextAct = 0;
+		}
 		return null;
 	}
 	/** (handed) those, on, right where it is: once its shoes are off, if they aren't. The owner: "followers dont seem to swap socks when i hand them over": it went off to find a seat first, and never did at night. Null: it will; or why it won't */
@@ -1130,8 +1210,15 @@ public final class Footwear {
 			if (Barefoot.off(f) && s.equals(Barefoot.sock(f))) return name + " has those on already.";
 			if (!l.task.isEmpty()) Rooms.stop(l);
 			if (l.r.key.equals("keeper")) { if (!Barefoot.off(f)) return name + " has her feet up out of sight. That's for when she's in her casual wear (on this room's page)."; RoomShoes.data.worn.put(l.r.owner + "|" + l.r.key, ""); RoomShoes.dirty = true; }
-			d.want = s; d.next = 0; d.picked = true; d.asked = Life.now + 6000; d.day = Ties.today();
-			if (!Barefoot.off(f)) { if (RoomShoes.offNow(l, st)) return null; d.asked = -1; return "There's nowhere for " + name + " to sit down to it."; }
+			int hold = RoomShoes.holdHome(l);
+			d.want = s; d.next = 0; d.picked = true; d.asked = hold; d.holdUntil = hold; d.day = Ties.today();
+			RoomShoes.setFootLockChoice(l.r.owner, l.r.key, "socks", "", s);
+			if (!Barefoot.off(f)) {
+				if (RoomShoes.offNow(l, st)) { RoomShoes.holdHomeUntil(l, hold); return null; }
+				d.asked = -1; return "There's nowhere for " + name + " to sit down to it.";
+			}
+			Barefoot.till(f, hold);
+			RoomShoes.holdHomeUntil(l, hold);
 			if (!st.act.isEmpty() && !st.act.equals("room")) Life.end(st);
 			st.moveTo = null; st.moveToE = null; f.getNavigation().stop();
 			d.yaw = Seat.part(f, "body") instanceof Display.ItemDisplay b ? b.getYRot() : f.yBodyRot;
@@ -1145,7 +1232,9 @@ public final class Footwear {
 		Day d = of(l); TamableAnimal f = l.host;
 		if (l.task.equals("ft:socks")) {
 			if (d.begun) {
-				d.begun = false; d.next = Life.now + 200; Sock on = Barefoot.sock(f); if (Barefoot.dropped(f) != null) d.tidy = Life.now + (Life.chance(0.35) ? 30 : 700 + Rooms.rnd(1500));      // (straight off, or in a while)
+				d.begun = false; d.next = Math.max(d.holdUntil, Life.now + 200);
+				if (d.holdUntil > Life.now) Barefoot.till(f, Math.max(d.holdUntil, Life.now + 12000));
+				Sock on = Barefoot.sock(f); if (Barefoot.dropped(f) != null) d.tidy = Life.now + (Life.chance(0.35) ? 30 : 700 + Rooms.rnd(1500));      // (straight off, or in a while)
 				if (close && Life.chance(0.6)) Words.say(near, f, on == null ? Barefoot.word(l.r.key, "sh.bye") : Rooms.with(java.util.Objects.requireNonNullElse(Barefoot.word(l.r.key, "sh.sock"), ""), "{socks}", on.name), Chatter.Kind.REACT, "happy", "");
 				Rooms.stop(l); return;
 			}

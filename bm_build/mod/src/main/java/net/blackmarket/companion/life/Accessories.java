@@ -741,7 +741,7 @@ public final class Accessories {
 		List<ActionButton> a = new ArrayList<>();
 		if (hasSocks) {   // [feet]
 			Laundry.at(p, l);   // [feet]
-			a.add(Hearts.btn(Component.literal("Socks").withColor(0xFF9AC8), "Pick socks from " + name + "'s drawer, or ask to take shoes/socks off.", Laundry.CODE, 200));   // [feet]
+			a.add(Hearts.btn(Component.literal("Footwear & Socks" + (RoomShoes.footLocked(l.r.owner, l.r.key) ? " (Locked)" : "")).withColor(0xFF9AC8), "Lock/unlock home footwear, change shoes, pick socks, or ask to take shoes/socks off.", Laundry.CODE, 200));   // [feet]
 		}   // [feet]
 		if (hasSocks && RoomShoes.polishMenuOn()) {   // [feet]
 			PolishMenu.at(p, l);   // [feet]

@@ -141,7 +141,9 @@ public final class Laundry {
 	}
 
 	// ================================================================ the drawer
-	static final int CODE = 99851, LAST = 99899;
+	static final int CODE = 99851, LAST = 99899, LOCK_CODE = 100302, SHOES_CODE = 100310;
+	private static final String[] SHOE_KEYS = { "", "sandal", "flip", "slipper", "lace" };
+	private static final String[] SHOE_NAMES = { "Own Shoes", "Sandals", "Flip-Flops", "Slippers", "Lace-Up Sandals" };
 	private static final Map<java.util.UUID, String> PAGE = new HashMap<>();
 	private static final Map<java.util.UUID, List<String>> WHO = new HashMap<>();
 	private static net.minecraft.server.dialog.ActionButton b(String s, int col, String tip, int code) { return Hearts.btn(Component.literal(s).withColor(col), tip, code, 200); }
@@ -155,23 +157,88 @@ public final class Laundry {
 		WHO.put(p.getUUID(), ids); open(p, "The Dresser", 0xE8C8A0, "Whose drawer?", a, 1);
 	}
 	static void at(ServerPlayer p, Rooms.Live l) { PAGE.put(p.getUUID(), l.id); }
+	private static net.minecraft.server.dialog.ActionButton lockButton(Rooms.Live l) {
+		String name = l.info().name();
+		boolean locked = RoomShoes.footLocked(l.r.owner, l.r.key);
+		return b("Home footwear: " + (locked ? "Locked" : "Unlocked"), locked ? 0xFFE08A : 0x8AE08A,
+			locked ? "Locked (" + RoomShoes.footLockSummary(l.r.owner, l.r.key) + "): keeps this footwear at home (shoes/socks can still come off before bed; dynamic field outfits can override). Click to unlock."
+				: "Unlocked: " + name + " can change footwear naturally at home (player choices last 5–10 min). Click to lock current footwear at home.",
+			LOCK_CODE);
+	}
 	static void page(ServerPlayer p, Rooms.Live l) {
 		if (!RoomShoes.hasRack(l.r.owner, l.r.key)) return;
 		PAGE.put(p.getUUID(), l.id); String name = l.info().name(); boolean home = l.host != null && l.visiting == null, off = home && (l.r.key.equals("keeper") ? Footwear.kind(l.r.owner, l.r.key).isEmpty() : Barefoot.off(l.host)); Footwear.Sock on = off ? Barefoot.sock(l.host) : null;
+		boolean locked = RoomShoes.footLocked(l.r.owner, l.r.key);
 		List<net.minecraft.server.dialog.ActionButton> a = new ArrayList<>();
 		Accessories.at(p, l); a.add(b("← Back to Accessories", 0xFFD098, "Return to accessory categories.", Accessories.CODE + 1));
+		a.add(lockButton(l));
 		if (home) a.add(off ? b("Shoes back on, please", 0x9AD0FF, name + " puts them on again.", CODE + 2) : b("Shoes off, please", 0x9AD0FF, "Off, and onto the rack.", CODE + 1));
 		if (home) a.add(b("Socks off, please", 0x9AD0FF, off && on == null ? "There aren't any on just now." : off ? "Off with the " + on.name() + "." : "And the shoes first.", CODE + 3));
+		if (RoomShoes.data.open.contains(l.r.owner + "|" + l.r.key)) {
+			a.add(b("Choose Shoes", 0xFFD890, "Switch which shoes " + name + " wears.", SHOES_CODE));
+		}
 		List<Footwear.Sock> all = Footwear.drawer(); for (int i = 0; i < all.size() && i < 36; i++) { Footwear.Sock s = all.get(i); a.add(b(Character.toUpperCase(s.name().charAt(0)) + s.name().substring(1), lighter(s.a()), "Take a pair out. Right-click " + name + " with them to have them put on.", CODE + 4 + i)); }
-		open(p, name + "'s Sock Drawer", l.info().color(), !home ? name + " isn't in, but the drawer is." : off ? on == null ? name + " is barefoot." : name + " has the " + on.name() + " on." : name + " has shoes on.", a, 2);
+		String state = !home ? name + " isn't in, but the drawer is." : off ? on == null ? name + " is barefoot." : name + " has the " + on.name() + " on." : name + " has shoes on.";
+		if (locked) state += " Home footwear is locked (" + RoomShoes.footLockSummary(l.r.owner, l.r.key) + ").";
+		open(p, name + "'s Footwear & Socks", l.info().color(), state, a, 2);
+	}
+	private static void shoesPage(ServerPlayer p, Rooms.Live l) {
+		if (!RoomShoes.hasRack(l.r.owner, l.r.key)) return;
+		PAGE.put(p.getUUID(), l.id);
+		String name = l.info().name(), owner = l.r.owner, key = l.r.key, id = owner + "|" + key;
+		TamableAnimal tgt = Accessories.liveTarget(l);
+		boolean wearingShoes = tgt != null && (key.equals("keeper") ? !Footwear.kind(owner, key).isEmpty() : !Barefoot.off(tgt));
+		String cur = wearingShoes ? Footwear.effectiveKind(owner, key) : null;
+		List<net.minecraft.server.dialog.ActionButton> a = new ArrayList<>();
+		a.add(b("← Back to Footwear & Socks", 0xFFD098, "Return to footwear and socks.", CODE));
+		a.add(lockButton(l));
+		for (int i = 0; i < SHOE_KEYS.length; i++) {
+			String k = SHOE_KEYS[i];
+			if (k.isEmpty() && key.equals("keeper")) continue;
+			if (k.equals("lace") && !RoomShoes.hasLace(owner, key)) continue;
+			boolean on = cur != null && cur.equals(k);
+			boolean away = Rack.away(id, k);
+			a.add(b((on ? "✔ " : "") + SHOE_NAMES[i] + (away ? " (Away)" : ""), away ? 0x909098 : on ? 0xFFE08A : 0xB8E0A0,
+				away ? "Currently in your inventory or being washed." : "Have " + name + " put on " + SHOE_NAMES[i].toLowerCase(java.util.Locale.ROOT) + ".", SHOES_CODE + 1 + i));
+		}
+		String status = RoomShoes.footLocked(owner, key)
+			? "Pick shoes for " + name + ". Home footwear is locked (shoes can still come off before bed)."
+			: "Pick shoes for " + name + ". Unlocked choices stay on for 5–10 minutes at home.";
+		open(p, name + "'s Shoes", l.info().color(), status, a, 2);
 	}
 	private static int lighter(int c) { int r = c >> 16 & 255, g = c >> 8 & 255, b = c & 255; return Math.max(r, 90) << 16 | Math.max(g, 90) << 8 | Math.max(b, 90); }
 	/** a button of it */
 	public static boolean action(ServerPlayer p, int c) {
-		if (c < CODE || c > LAST) return false;
+		if ((c < CODE || c > LAST) && c != LOCK_CODE && (c < SHOES_CODE || c > SHOES_CODE + SHOE_KEYS.length)) return false;
 		if (c == LAST) { String id = Rooms.page(p); if (id != null && Rooms.LIVE.get(id) instanceof Rooms.Live l && l.r.owner.equals(p.getUUID().toString())) page(p, l); return true; }      // (from the frame's page)
-		if (c >= CODE + 40) { List<String> ids = WHO.get(p.getUUID()); int n = c - CODE - 40; if (ids != null && n < ids.size() && Rooms.LIVE.get(ids.get(n)) instanceof Rooms.Live l && l.r.owner.equals(p.getUUID().toString())) page(p, l); return true; }
+		if (c >= CODE + 40 && c <= LAST) { List<String> ids = WHO.get(p.getUUID()); int n = c - CODE - 40; if (ids != null && n < ids.size() && Rooms.LIVE.get(ids.get(n)) instanceof Rooms.Live l && l.r.owner.equals(p.getUUID().toString())) page(p, l); return true; }
 		if (!(PAGE.get(p.getUUID()) instanceof String id) || !(Rooms.LIVE.get(id) instanceof Rooms.Live l) || !l.r.owner.equals(p.getUUID().toString())) return true;
+		if (c == LOCK_CODE) {
+			boolean on = RoomShoes.toggleFootLock(l);
+			p.sendOverlayMessage(Component.literal(on ? "Locked " + l.info().name() + "'s home footwear (" + RoomShoes.footLockSummary(l.r.owner, l.r.key) + ")." : "Unlocked " + l.info().name() + "'s home footwear.").withColor(on ? 0xFFE08A : 0x8AE08A));
+			page(p, l);
+			return true;
+		}
+		if (c == SHOES_CODE) { shoesPage(p, l); return true; }
+		if (c > SHOES_CODE && c <= SHOES_CODE + SHOE_KEYS.length) {
+			int idx = c - SHOES_CODE - 1;
+			String kind = SHOE_KEYS[idx];
+			String fullId = l.r.owner + "|" + l.r.key;
+			if (!RoomShoes.data.open.contains(fullId) || (kind.isEmpty() && l.r.key.equals("keeper")) || (kind.equals("lace") && !RoomShoes.hasLace(l.r.owner, l.r.key))) { shoesPage(p, l); return true; }
+			if (Rack.away(fullId, kind)) { p.sendOverlayMessage(Component.literal("Those are in your inventory or being washed.").withColor(0xC8B090)); shoesPage(p, l); return true; }
+			TamableAnimal tgt = Accessories.liveTarget(l);
+			Life.S st = tgt == null ? null : Life.STATES.get(tgt);
+			if (st == null || (l.host == tgt && (l.visiting != null || RoomLife.party(l) != null)) || st.lying != 0 || Barefoot.posed(tgt)) {
+				p.sendOverlayMessage(Component.literal(l.info().name() + (st != null && st.lying != 0 ? " is asleep." : " is busy just now.")).withColor(0xC8B090));
+				shoesPage(p, l);
+				return true;
+			}
+			Footwear.puton(st, l.r.owner, kind);
+			p.sendOverlayMessage(Component.literal(l.info().name() + " will put on " + SHOE_NAMES[idx].toLowerCase(java.util.Locale.ROOT) + ".").withColor(0x8AE08A));
+			Life.gesture(tgt, "nod", 18, p.getId());
+			shoesPage(p, l);
+			return true;
+		}
 		int n = c - CODE; Life.S st = l.host == null ? null : Life.STATES.get(l.host);
 		if (n == 0) { page(p, l); return true; }
 		if (n >= 4) {

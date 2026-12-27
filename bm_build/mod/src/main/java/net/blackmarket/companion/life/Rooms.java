@@ -2064,6 +2064,7 @@ public final class Rooms {
 		if (home) a.add(Hearts.btn(Component.literal("Decorations").withColor(0xFFE08A), "Christmas, Halloween, Easter, or whatever the calendar says; and what's up and what isn't.", CODE + 10, 200));
 		if (r.key.equals("ava") && l.h != null && !wear(r.owner, "ava").equals("off") && (Footwear.casual(r.owner, l.host) || wear(r.owner, "ava").equals("on"))) a.add(Hearts.btn(Component.literal("Day clothes: " + (Footwear.out(r.owner) ? "out with you, too" : "only at home")).withColor(0xF4E6CC), "The dress and cardigan Ava changes into at home. She can keep them on when she comes along, or be in her gown.", CODE + 21, 200));   // [feet]
 		if (l.h != null) a.add(Hearts.btn(Component.literal("Accessories").withColor(0xFFD098), "Socks, glasses, hats, necklaces, backpacks, scarves, hair accents, wristwear, shoulder buddies, and waist charms.", Accessories.CODE, 200));
+		if (Barefoot.goes(r.key) && RoomShoes.hasRack(r.owner, r.key) && l.h != null) { boolean fl = RoomShoes.footLocked(r.owner, r.key); a.add(Hearts.btn(Component.literal("Home footwear: " + (fl ? "Locked" : "Unlocked")).withColor(fl ? 0xFFE08A : 0x8AE08A), fl ? "Locked (" + RoomShoes.footLockSummary(r.owner, r.key) + "): keeps this footwear at home (shoes/socks can still come off before bed; dynamic field outfits can override). Press to unlock." : "Unlocked: " + i.name() + " can change footwear naturally at home (player choices last 5–10 min). Press to lock current footwear at home.", FOOT_LOCK_CODE, 200)); }   // [feet]
 		if (CASUAL.contains(r.key) && l.h != null) { String m = wear(r.owner, r.key); a.add(Hearts.btn(Component.literal("Casual wear: " + (m.equals("on") ? "on" : m.equals("off") ? "off" : "dynamic")).withColor(m.equals("on") ? 0x8AE08A : m.equals("off") ? 0xD0A8A8 : 0x9AD0FF),
 			(r.key.equals("keeper") ? "Her feet down, with socks or shoes if she has them. " : "") + (m.isEmpty() ? i.name() + " changes when it suits. Press to have it on whenever " + i.name() + " is home." : m.equals("on") ? "Always on at home. Press for never." : "Never on at home. Press to leave it up to " + i.name() + "."), CODE + 27, 200)); }
 		if ((HomeWear.has(r.key) || Barefoot.goes(r.key)) && l.h != null && (!HomeWear.has(r.key) || !wear(r.owner, r.key).equals("off"))) {
@@ -2092,6 +2093,7 @@ public final class Rooms {
 	public static ArmorStand stand(Entity host) { for (Live l : LIVE.values()) if (l.host == host) return l.anchor; return null; }
 
 	static final int CODE = 99800, SWAP_CODE = 100300;
+	static final int FOOT_LOCK_CODE = 100301;   // [feet]
 	private static final Set<UUID> FROM_DIR = new HashSet<>();
 	static void openFromDirectory(ServerPlayer p, String id, Room r) { FROM_DIR.add(p.getUUID()); page(p, id, r); }
 	private static final Map<UUID, String> PAGE = new HashMap<>();
@@ -2099,7 +2101,7 @@ public final class Rooms {
 
 	/** a button of the page: true if it was one */
 	public static boolean action(ServerPlayer p, int c) {
-		if ((c < CODE || c > CODE + 29) && c != CODE + 50 && c != SWAP_CODE) return false;
+		if ((c < CODE || c > CODE + 29) && c != CODE + 50 && c != SWAP_CODE && c != FOOT_LOCK_CODE) return false;   // [feet] was: if ((c < CODE || c > CODE + 29) && c != CODE + 50 && c != SWAP_CODE) return false;
 		String id = PAGE.get(p.getUUID());
 		Room r = id == null ? null : data.rooms.get(id);
 		if (r == null || !r.owner.equals(p.getUUID().toString()) || !(p.level() instanceof ServerLevel lv)) return true;
@@ -2112,6 +2114,7 @@ public final class Rooms {
 			case 27 -> { if (CASUAL.contains(r.key)) { String m = wear(r.owner, r.key), k = mine(r); if (m.isEmpty()) data.wear.put(k, "on"); else if (m.equals("on")) data.wear.put(k, "off"); else data.wear.remove(k); dirty = true; if (l != null) HomeWear.asked(l); page(p, id, r); } }
 			case 28 -> { if (HomeWear.has(r.key) || Barefoot.goes(r.key)) { fieldMode(r.owner, r.key, (fieldMode(r.owner, r.key) + 1) % 4); page(p, id, r); } }
 			case SWAP_CODE - CODE -> { if (HomeWear.has(r.key) || Barefoot.goes(r.key)) { fieldImmersive(r.owner, r.key, !fieldImmersive(r.owner, r.key)); page(p, id, r); } }
+			case FOOT_LOCK_CODE - CODE -> { if (l != null && Barefoot.goes(r.key) && RoomShoes.hasRack(r.owner, r.key)) { boolean on = RoomShoes.toggleFootLock(l); p.sendOverlayMessage(Component.literal(on ? "Locked " + i.name() + "'s home footwear (" + RoomShoes.footLockSummary(r.owner, r.key) + ")." : "Unlocked " + i.name() + "'s home footwear.").withColor(on ? 0xFFE08A : 0x8AE08A)); page(p, id, r); } }   // [feet]
 			case 29 -> { if (l != null) { Holidays.theme(l, "valentine"); Holidays.page(p, l); } }
 			case 50 -> { if (l != null) { Holidays.theme(l, "newyear"); Holidays.page(p, l); } }
 			case 26 -> { if (data.main.getOrDefault(mine(r), 0) == no(r)) data.main.remove(mine(r)); else { data.main.put(mine(r), no(r)); if (!out(s, r)) move(s, mine(r), id); } dirty = true; page(p, id, r); }

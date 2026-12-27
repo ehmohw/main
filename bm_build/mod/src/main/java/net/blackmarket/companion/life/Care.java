@@ -53,7 +53,6 @@ final class Care {
 		if (HER.contains(l.r.key) && can(st)) { k.add("hair"); k.add("lotion"); if (w.equals("am")) k.add("blush"); }
 		if (can(st)) { k.add("stretch"); if (w.equals("am") && !done(lv, l, "stretch", w) && Life.chance(0.4)) return "stretch"; }      // (the owner: "Add stretching as a new routine in the morning or evening")
 		if (can(st) && feet(l, st)) k.add("cream");   // [feet]
-		if (can(st) && feet(l, st) && RoomShoes.bold(l.r.owner, l.r.key)) { k.add("cream"); k.add("cream"); }   // [feet]
 		k.removeIf(x -> done(lv, l, x, w));
 		return k.isEmpty() ? null : k.get(Rooms.rnd(k.size()));
 	}

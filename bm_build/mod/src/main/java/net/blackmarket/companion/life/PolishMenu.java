@@ -20,7 +20,7 @@ import java.util.concurrent.ConcurrentHashMap;
 /**
  * [feet] Admin-gated Polish & Jewelry tab inside Accessories (codes 100200-100299).
  * Hidden and off by default until enabled with /bmcompanion polishmenu on.
- * All colors/finishes/patterns are unlocked by default for players; jewelry unlocks on first gold ingot or day 7 barefoot progression.
+ * All colors, finishes, patterns, and jewelry/anklets are available from the start.
  */
 public final class PolishMenu {
 	private PolishMenu() {}
@@ -56,7 +56,6 @@ public final class PolishMenu {
 		if (!RoomShoes.hasRack(l.r.owner, l.r.key)) return;
 		String name = l.info().name();
 		boolean locked = RoomShoes.polishLocked(l.r.owner, l.r.key);
-		boolean jUnlocked = RoomShoes.jewelUnlocked(l.r.owner, l.r.key);
 		List<ActionButton> a = new ArrayList<>();
 		Accessories.at(p, l);
 		a.add(Hearts.btn(Component.literal("← Back to Accessories").withColor(0xFFD098), "Return to accessory categories.", Accessories.CODE + 1, 200));
@@ -66,8 +65,7 @@ public final class PolishMenu {
 		a.add(Hearts.btn(Component.literal("Finishes").withColor(0xFFE8A0), "French tips, subtle glow, or glitter topcoat.", CODE + 3, 200));
 		a.add(Hearts.btn(Component.literal("Patterns").withColor(0xC8A8FF), "Gradient, rainbow, metallic, stripes, spirals, zigzag, floral, heart, and more.", CODE + 4, 200));
 		a.add(Hearts.btn(Component.literal("Toe Accents").withColor(0x8CE8FF), "Choose which individual toes get the accent color.", CODE + 5, 200));
-		a.add(Hearts.btn(Component.literal("Jewelry" + (jUnlocked ? "" : " (Locked)")).withColor(jUnlocked ? 0xFFE078 : 0x888898),
-			jUnlocked ? "Anklets, toe rings, and chime bells." : "Give a gold ingot or reach barefoot day 7 to unlock.", CODE + 6, 200));
+		a.add(Hearts.btn(Component.literal("Jewelry").withColor(0xFFE078), "Anklets, toe rings, and chime bells.", CODE + 6, 200));
 		String status = "Customize " + name + "'s polish and jewelry. Mode: " + (locked ? "Locked" : "Dynamic") + ".";
 		var common = new CommonDialogData(Component.literal(name + "'s Polish & Jewelry").withColor(l.info().color()),
 			Optional.empty(), true, false, DialogAction.CLOSE,
@@ -127,20 +125,15 @@ public final class PolishMenu {
 			status = "Choose an accent color, then toggle which individual toes wear it.";
 		} else if (sub == 6) {
 			title += "Jewelry";
-			boolean jUnlocked = RoomShoes.jewelUnlocked(owner, key);
 			int cur = RoomShoes.jewel(owner, key);
 			boolean bell = RoomShoes.bell(owner, key);
-			if (!jUnlocked) {
-				status = "Locked — hand " + name + " a gold ingot or reach barefoot day 7 to unlock all jewelry variants.";
-			} else {
-				for (int i = 0; i < JEWEL_NAMES.length; i++) {
-					if (i == 7 && !key.equals("celi")) continue;
-					boolean on = cur == i;
-					a.add(Hearts.btn(Component.literal((on ? "✔ " : "") + JEWEL_NAMES[i]).withColor(0xFFE078), "Equip jewelry variant.", CODE + 80 + i, 200));
-				}
-				a.add(Hearts.btn(Component.literal((bell ? "✔ " : "") + "Anklet Chime Bell").withColor(bell ? 0xFFE888 : 0xB8B8C8), "Toggle soft step chimes.", CODE + 90, 200));
-				status = "Pick any anklet or toe-ring variant.";
+			for (int i = 0; i < JEWEL_NAMES.length; i++) {
+				if (i == 7 && !key.equals("celi")) continue;
+				boolean on = cur == i;
+				a.add(Hearts.btn(Component.literal((on ? "✔ " : "") + JEWEL_NAMES[i]).withColor(0xFFE078), "Equip jewelry variant.", CODE + 80 + i, 200));
 			}
+			a.add(Hearts.btn(Component.literal((bell ? "✔ " : "") + "Anklet Chime Bell").withColor(bell ? 0xFFE888 : 0xB8B8C8), "Toggle soft step chimes.", CODE + 90, 200));
+			status = "Pick any anklet or toe-ring variant.";
 		}
 		var common = new CommonDialogData(Component.literal(title).withColor(l.info().color()),
 			Optional.empty(), true, false, DialogAction.CLOSE,
@@ -211,12 +204,12 @@ public final class PolishMenu {
 			applyPolish(l, base);
 			subPage(p, l, 5); return true;
 		}
-		if (n >= 80 && n < 80 + JEWEL_NAMES.length && RoomShoes.jewelUnlocked(owner, key)) {
+		if (n >= 80 && n < 80 + JEWEL_NAMES.length) {
 			RoomShoes.setJewel(owner, key, n - 80);
 			if (Accessories.liveTarget(l) instanceof net.minecraft.world.entity.TamableAnimal t) Barefoot.redress(t);
 			subPage(p, l, 6); return true;
 		}
-		if (n == 90 && RoomShoes.jewelUnlocked(owner, key)) {
+		if (n == 90) {
 			RoomShoes.setBell(owner, key, !RoomShoes.bell(owner, key));
 			if (Accessories.liveTarget(l) instanceof net.minecraft.world.entity.TamableAnimal t) Barefoot.redress(t);
 			subPage(p, l, 6); return true;
