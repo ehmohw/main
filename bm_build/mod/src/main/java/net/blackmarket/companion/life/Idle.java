@@ -210,7 +210,17 @@ final class Idle {
 			BlockPos foot = bp.relative(facing.getOpposite());
 			if (!level.getBlockState(foot.above()).getCollisionShape(level, foot.above()).isEmpty()) continue;
 			boolean claimed = false;
-			for (Life.S o : crew) if (bp.equals(o.bedPos)) { claimed = true; break; }
+			for (Life.S o : crew) if (bp.equals(o.bedPos) || foot.equals(o.bedPos)) { claimed = true; break; }
+			// 4.1e: Also check ALL followers (including at-home residents sleeping/napping) so small pets like Nia never clip into a sleeping follower!
+			if (!claimed) {
+				Vec3 hc = Vec3.atCenterOf(bp), fc = Vec3.atCenterOf(foot);
+				for (Life.S o : Life.STATES.values()) {
+					if (o.f.level() != level || o.f.isRemoved()) continue;
+					if (bp.equals(o.bedPos) || foot.equals(o.bedPos)) { claimed = true; break; }
+					if (o.lying != 0 && (o.f.position().distanceToSqr(hc) < 1.8 * 1.8 || o.f.position().distanceToSqr(fc) < 1.8 * 1.8)) { claimed = true; break; }
+				}
+			}
+			if (!claimed) for (Rooms.Live o : Rooms.LIVE.values()) if (o.host != null && o.host.level() == level && (o.task.equals("sleep") || o.task.equals("ac:nap")) && (bp.equals(o.at) || foot.equals(o.at))) { claimed = true; break; }
 			if (claimed) continue;
 			double d = bp.distSqr(center);
 			if (d < bd) { bd = d; best = bp.immutable(); }

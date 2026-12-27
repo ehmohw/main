@@ -58,7 +58,7 @@ final class Doubles {
 				List<Life.S> rest = new ArrayList<>();
 				for (Life.S c : crew) if (c != st && c.lying == 0 && c.f.distanceTo(st.f) < 14 && Dangers.has(c.r.key, "t.two")) rest.add(c);
 				Life.S c = Life.pick(rest);
-				if (c != null && Life.chance(0.7)) OWED.add(new Owed(then, p.getUUID(), c.f, o, Dangers.word(c.r.key, "t.two").replace("{other}", st.r.name), "surprised", "tilt"));
+				if (c != null && Life.chance(0.7)) OWED.add(new Owed(then, p.getUUID(), c.f, o, Dangers.word(c.r.key, "t.two").replace("{other}", Ties.name(st.r.key)), "surprised", "tilt"));
 				return;
 			}
 		}

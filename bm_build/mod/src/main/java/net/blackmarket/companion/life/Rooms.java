@@ -124,7 +124,7 @@ public final class Rooms {
 		String id; Room r; Home h; TamableAnimal host; ArmorStand anchor; Scan scan;
 		int scanAt = -1000, retry, nextAct, nextStock, nextHint, nextDread, nextChat, lastIn = -100000, outside, changed, seenScore = -1, miss, taskUntil;
 		String task = ""; BlockPos at; Cushion cushion;
-		String visiting; int visitAt; boolean arrived, answered; int remark; String about; Pic pic; ArmorStand rack; final Map<String, Integer> gone = new HashMap<>();
+		String visiting; int visitAt; boolean arrived, answered, remoteVisit; int remark; String about; Pic pic; ArmorStand rack; final Map<String, Integer> gone = new HashMap<>();
 	}
 	static final Map<String, Live> LIVE = new HashMap<>();
 	private static final Map<String, Props.Prop> AWAY_GIFTS = new HashMap<>();
@@ -189,6 +189,8 @@ public final class Rooms {
 	/** (Outlive, before the pack's own stop): nobody's saved standing in a room */
 	public static void stopping(MinecraftServer s) {
 		RoomLife.stopping(); Pets.stopping(); RoomDays.stopping();
+		for (Props.Prop p : AWAY_GIFTS.values()) if (p != null) p.discard();
+		AWAY_GIFTS.clear();
 		for (Live l : LIVE.values()) away(l);
 		LIVE.clear();
 		save();
@@ -452,8 +454,8 @@ public final class Rooms {
 		}
 		l.miss = 0;
 		if (l.scan == null || Life.now - l.scanAt >= 100) { Scan had = l.scan; l.scan = scan(lv, f, r); if (had != null) RoomDays.compare(l, had, near); l.scanAt = Life.now; Holidays.seen(l); news(l); if (l.anchor != null) size(s, l, l.anchor); }
-		// (carried off - a boat, a portal, a push: put away, and home again in a moment)
-		if (l.host != null && (l.host.level() != lv || l.host.distanceToSqr(Vec3.atCenterOf(b)) > 56 * 56)) { away(l); l.retry = Life.now + 40; return; }
+		// (carried off - a boat, a portal, a push: put away, and home again in a moment; 4.1e: never despawn mid-visit up to 180 blocks or remoteVisit!)
+		if (l.host != null && !l.remoteVisit && (l.host.level() != lv || l.visiting == null && l.host.distanceToSqr(Vec3.atCenterOf(b)) > 56 * 56 || l.visiting != null && l.host.distanceToSqr(Vec3.atCenterOf(b)) > 200 * 200)) { away(l); l.retry = Life.now + 40; return; }
 		if (out(s, r)) { if (l.host != null) away(l); l.retry = Life.now + 60; return; }
 		if (!here(l)) { if (l.host != null) away(l); l.retry = Life.now + 10; return; }                // (it's in another of its rooms)
 		if (l.host == null || !l.host.isAlive()) {
@@ -1068,6 +1070,7 @@ public final class Rooms {
 
 	static String with(String line, String slot, String t) {
 		if (line == null) return null;
+		if ("{other}".equals(slot) && "The Gem of Creativity".equals(t)) t = "Gem";
 		StringBuilder b = new StringBuilder(line);
 		boolean loud = line.replace(slot, "").chars().noneMatch(Character::isLowerCase) && line.replace(slot, "").chars().filter(Character::isUpperCase).count() >= 14;
 		for (int i; (i = b.indexOf(slot)) >= 0; ) {
@@ -1572,7 +1575,9 @@ public final class Rooms {
 		if (Town.abed(lv, l) && legs && Life.now >= l.awake && !l.scan.beds.isEmpty()) {
 			for (BlockPos b : l.scan.beds) {
 				boolean used = lv.getBlockState(b).getValue(BedBlock.OCCUPIED);
-				for (Live o : LIVE.values()) used |= o != l && o.task.equals("sleep") && b.equals(o.at);
+				Vec3 bc = Vec3.atCenterOf(b);
+				for (Live o : LIVE.values()) used |= o != l && (o.task.equals("sleep") || o.task.equals("ac:nap")) && b.equals(o.at);
+				if (!used) for (Life.S os : Life.STATES.values()) if (os.f != f && os.f.level() == lv && !os.f.isRemoved() && (b.equals(os.bedPos) || os.lying != 0 && os.f.position().distanceToSqr(bc) < 1.8 * 1.8)) { used = true; break; }
 				if (used) continue;
 				Vec3 to = Haunts.beside(lv, b, f.position());
 				task(l, st, "sleep", b, to == null ? Vec3.atBottomCenterOf(b) : to, 200);
@@ -1595,6 +1600,7 @@ public final class Rooms {
 			if (by != null) { task(l, st, "art", null, Vec3.atBottomCenterOf(by), 200); return; }
 		}
 		if (!night(lv) && !RoomDays.sick(l, lv) && Life.now >= l.nextCall && Life.chance((evening(lv) ? 0.12 : 0.05) * (Ties.low(UUID.fromString(l.r.owner), l.r.key) ? 0.3 : 1)) && callOn(lv, l, st)) return;
+		if (!night(lv) && !RoomDays.sick(l, lv) && Life.now % 400 < 40 && Life.chance(0.06) && inviteRemote(lv, l, near, close)) return;
 		if (RoomLife.choose(lv, l, st, near, close)) return;
 		int r = rnd(100);
 		List<BlockPos> fond = new ArrayList<>(l.scan.liked); fond.removeIf(b -> !Habits.may(l, "liked[" + b.toShortString() + "]"));      // (each of them once a day)
@@ -1721,6 +1727,16 @@ public final class Rooms {
 			RoomLife.stopped(l);
 			Vec3 to = spot(l);
 			Trips.forget(l);
+			if (l.remoteVisit) {
+				// 4.1e: Off-screen long-distance visitor departs cleanly without loading their home chunk!
+				if (t < 1900 && !Trips.unseen(lv, f.position())) {
+					if (o != null && o.scan != null && st != null && st.moveTo == null) Life.go(st, Vec3.atBottomCenterOf(new BlockPos(o.r.x, o.r.y, o.r.z)), 0.5, 0.7);
+					return;
+				}
+				away(l);
+				l.visiting = null; l.remoteVisit = false; l.outside = 0; l.quit = false;
+				return;
+			}
 			l.visiting = null; l.outside = 0; l.quit = false;
 			if (st != null) { Life.end(st); l.homing = true; } else if (l.anchor != null) l.anchor.setPos(to.x, to.y, to.z);
 			return;
@@ -1789,6 +1805,53 @@ public final class Rooms {
 			return;
 		}
 		if (t % 200 < 20) { f.getLookControl().setLookAt(o.host, 40, 40); Life.gesture(f, new String[] { "nod", "laugh", "tilt" }[rnd(3)], 30, o.host.getId()); }
+	}
+
+	/** 4.1e: Zero-lag long-distance drop-by visit from ANY unloaded or faraway home in the same dimension (no chunk loading, no duplicates). */
+	private static boolean inviteRemote(ServerLevel lv, Live hostRoom, ServerPlayer near, boolean close) {
+		if (hostRoom.host == null || hostRoom.scan == null || hostRoom.scan.stands.isEmpty() || Quiet.on(hostRoom)) return false;
+		for (Live x : LIVE.values()) if (hostRoom.id.equals(x.visiting)) return false;
+		UUID ownerId = UUID.fromString(hostRoom.r.owner);
+		List<Live> far = new ArrayList<>();
+		for (Live v : LIVE.values()) {
+			if (v == hostRoom || v.host != null || v.visiting != null || v.r.key.equals(hostRoom.r.key) || !v.r.owner.equals(hostRoom.r.owner) || !v.r.dim.equals(hostRoom.r.dim)) continue;
+			if (out(lv.getServer(), v.r) || Quiet.isAvoiding(ownerId, v.r.key, hostRoom.r.key) || Ties.out(ownerId, v.r.key, hostRoom.r.key)) continue;
+			if (v.h != null && !mayCall(lv, v)) continue;
+			far.add(v);
+		}
+		if (far.isEmpty()) return false;
+		// Find an unseen spot just inside the host's door so the visitor arrives naturally
+		Vec3 at = null;
+		BlockPos door = new BlockPos(hostRoom.r.x, hostRoom.r.y, hostRoom.r.z);
+		List<BlockPos> byDoor = new ArrayList<>(hostRoom.scan.stands);
+		byDoor.sort(java.util.Comparator.comparingDouble(b -> b.distSqr(door)));
+		for (int i = 0; i < Math.min(16, byDoor.size()); i++) {
+			Vec3 cand = Vec3.atBottomCenterOf(byDoor.get(i));
+			if (Trips.unseen(lv, cand)) { at = cand; break; }
+		}
+		if (at == null) return false;
+		Live v = far.get(rnd(far.size()));
+		var frames = lv.getEntitiesOfClass(ItemFrame.class, new AABB(door).inflate(2.5), x -> x.isAlive());
+		if (frames.isEmpty()) return false;
+		ItemFrame hostFrame = frames.get(0);
+		v.scan = hostRoom.scan;
+		in(lv.getServer(), lv, v, hostFrame, at);
+		if (v.host == null) return false;
+		v.visiting = hostRoom.id; v.remoteVisit = true; v.arrived = true; v.answered = false; v.remark = 0; v.about = null; v.visitAt = Life.now - 300;
+		if (v.h != null) { v.h.calls++; dirty = true; }
+		lv.playSound(null, BlockPos.containing(at), net.minecraft.sounds.SoundEvent.createVariableRangeEvent(Identifier.withDefaultNamespace("block.wooden_door.close")), net.minecraft.sounds.SoundSource.NEUTRAL, 0.6f, 1f);
+		Life.S vs = Life.state(v.host);
+		if (vs != null) {
+			Life.begin(vs, "room", 0);
+			v.host.getLookControl().setLookAt(hostRoom.host, 40, 40);
+			Life.gesture(v.host, "wave", 30, hostRoom.host.getId());
+			if (close && near != null && !Chatter.hushed(near)) {
+				String hname = Ties.name(hostRoom.r.key);
+				String line = vs.r.animal() || v.r.key.equals("gem") ? "(trots in from all the way across town to see " + hname + "!)" : v.r.key.equals("leo") ? "Long trip. Good to see you, " + hname + "." : "Made the trip all the way across town to visit, " + hname + "!";
+				Words.say(near, v.host, line, Chatter.Kind.PACK, "happy", "");
+			}
+		}
+		return true;
 	}
 
 	/** in somebody's room, and they're out: a look round, and off. (The wicked: "they may try to take something..." - one of that follower's own bits and pieces, never anything of yours) */

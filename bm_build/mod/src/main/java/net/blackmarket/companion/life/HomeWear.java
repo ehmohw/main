@@ -77,7 +77,8 @@ public final class HomeWear {
 		if (was == null) return;
 		At a = ALL.computeIfAbsent(l, k -> new At());
 		a.on = was;
-		a.next = Life.now + 100 + Rooms.rnd(160);
+		a.day = -1; // 4.1e: force HomeWear.live to evaluate and visibly animate walking to armor stand to change into casual wear!
+		a.next = Life.now + 80 + Rooms.rnd(120);
 		down(a);
 		if (a.on) up(lv, l, a);
 		apply(lv, l.host, a.on);
@@ -319,6 +320,8 @@ public final class HomeWear {
 			if (!to.equals(p)) ((ItemDisplayAccess) d).bm$set(Seat.as(d, to));
 		}
 	}
+	private static final Map<TamableAnimal, Integer> OUT_AT = new java.util.WeakHashMap<>();
+
 	/** (body/Glue, each tick, before it's sent) */
 	public static void each(ServerLevel level) {
 		IDS.clear();
@@ -335,11 +338,18 @@ public final class HomeWear {
 		for (Life.S st : Life.STATES.values()) {
 			TamableAnimal f = st.f;
 			if (f.level() != level || f.isRemoved() || residents.contains(f) || !has(st.r.key)) continue;
-			var ref = f.getOwnerReference();
-			String owner = ref == null ? null : ref.getUUID().toString();
-			boolean on = out(level, f, owner, st.r.key);
 			Boolean was = WAS_OUT.get(f);
-			if (was != null && was != on && Rooms.fieldImmersive(owner, st.r.key) && Footwear.stillBlocked(f, st.owner)) on = was;
+			Integer at = OUT_AT.get(f);
+			boolean on;
+			if (was != null && at != null && Life.now - at < 10 && Life.now >= at) {
+				on = was;
+			} else {
+				OUT_AT.put(f, Life.now);
+				var ref = f.getOwnerReference();
+				String owner = ref == null ? null : ref.getUUID().toString();
+				on = out(level, f, owner, st.r.key);
+				if (was != null && was != on && Rooms.fieldImmersive(owner, st.r.key) && Footwear.stillBlocked(f, st.owner)) on = was;
+			}
 			if (Bodies.of(f) != null) FRESH.removeIf(x -> x.all.stream().anyMatch(d -> Bodies.of(f).parts.contains(d)));
 			apply(level, f, on);
 			WAS_OUT.put(f, on);

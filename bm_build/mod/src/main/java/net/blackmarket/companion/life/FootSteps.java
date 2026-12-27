@@ -514,7 +514,7 @@ final class FootSteps {
 						Barefoot.wiggle(f, 2, ShoePose.MODE_STARTLED);
 						Life.gesture(f, "hop", 16, o.host.getId());
 						String w = Barefoot.word(st.r.key, "sh.coldtoes");
-						if (w != null) Words.say(near, f, w.replace("{other}", o.info().name()), Chatter.Kind.PACK, "surprised", "");
+						if (w != null) Words.say(near, f, w.replace("{other}", Ties.name(o.r.key)), Chatter.Kind.PACK, "surprised", "");
 						return;
 					}
 				}

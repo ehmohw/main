@@ -184,8 +184,18 @@ public final class Life {
 		return s;
 	}
 
-	/** the roster followers out with p (near them, theirs) */
+	private static final Map<UUID, List<S>> CREW_CACHE = new HashMap<>();
+	private static final Map<UUID, Integer> CREW_AT = new HashMap<>();
+
+	/** the roster followers out with p (near them, theirs) — 4.1e: cached 10 ticks to avoid 20Hz chunk entity scans */
 	static List<S> crew(ServerPlayer p) {
+		List<S> cached = CREW_CACHE.get(p.getUUID());
+		Integer at = CREW_AT.get(p.getUUID());
+		if (cached != null && at != null && now - at < 10 && now >= at) {
+			List<S> live = new ArrayList<>(cached.size());
+			for (S s : cached) if (s.f.isAlive() && !s.f.isRemoved() && s.f.level() == p.level() && s.f.getOwner() == p) live.add(s);
+			return live;
+		}
 		List<S> out = new ArrayList<>();
 		if (!(p.level() instanceof ServerLevel level)) return out;
 		for (TamableAnimal f : level.getEntitiesOfClass(TamableAnimal.class, p.getBoundingBox().inflate(NEAR), Followers::isPackFollower)) {
@@ -193,6 +203,8 @@ public final class Life {
 			S s = state(f);
 			if (s != null) { s.owner = p; out.add(s); }
 		}
+		CREW_CACHE.put(p.getUUID(), out);
+		CREW_AT.put(p.getUUID(), now);
 		return out;
 	}
 
@@ -226,10 +238,17 @@ public final class Life {
 		}
 		if (now % 20 == 0) HomeLife.tick(s);               // (3.5o: Living Base Hangout Mode for Item Frame home followers)
 		Props.sweep(s);
-		// (a follower gone - fainted, sent home, unloaded - drops what it carried where it was)
+		// (a follower gone - fainted, sent home, unloaded - drops what it carried where it was; 4.1e: capture field wear/footwear before removal so it arrives home wearing exact field clothes!)
 		STATES.entrySet().removeIf(e -> {
 			S st = e.getValue();
-			if (e.getKey().isRemoved() || !e.getKey().isAlive()) { drop(st); return true; }
+			if (e.getKey().isRemoved() || !e.getKey().isAlive()) {
+				if (!e.getKey().entityTags().contains(Rooms.PET) && e.getKey().getOwnerReference() != null) {
+					String ow = e.getKey().getOwnerReference().getUUID().toString();
+					HomeWear.captureDismiss(ow, st.r.key, e.getKey());
+					Footwear.captureDismiss(ow, st.r.key, e.getKey());
+				}
+				drop(st); return true;
+			}
 			return false;
 		});
 	}

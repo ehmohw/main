@@ -52,10 +52,11 @@ public final class Seat {
 		if (st != null && st.moveTo != null) { st.later = g; st.laterFor = ticks; return null; }
 		return SitPose.name(g, SitPose.rig(r.key, leg == null ? "" : plain(leg)));
 	}
-	/** sitting down with its legs out, it stays so: a nod or a wave isn't worth getting up for (the owner: "Emma can suddenly jerk up if she's lounging at the beach, interrupting it with a different action or animation") */
+	private static final Set<String> SIT_STILL = Set.of("nod", "shake", "tilt", "wave", "flinch", "point", "shrug", "yawn", "scratch", "lookup", "headdown", "clap", "wiggle", "lean", "scribble", "sniff", "shiver");
+	/** sitting down with its legs out, it stays so: a nod or a wave isn't worth getting up for (4.1e: never keep seated skirt during jump/spin gestures like hop/cheer!) */
 	static boolean keeps(Entity host, String g) {
 		if (!(host instanceof TamableAnimal f) || !(Life.STATES.get(f) instanceof Life.S st) || st.sat.isEmpty() || Life.now >= st.satEnds - SitPose.UP || st.moveTo != null) return false;
-		return Life.SMALL.contains(g);
+		return SIT_STILL.contains(g);
 	}
 	/** (it's on its way) */
 	static void sent(Life.S st, String g, int ticks) {
@@ -119,8 +120,10 @@ public final class Seat {
 			TamableAnimal f = st.f;
 			if (f.level() != level || f.isRemoved() || SitPose.of(st.r.key, false) == null) continue;
 			Sit s = SAT.get(f);
+			// 4.1e Option A: Emma keeps her unified dress model on her torso at all times (zero detached floor-skirt glitches on jumps/sits/stand-ups!)
+			if (st.r.key.equals("emma")) { if (s != null) { SAT.remove(f); up(f, s); } continue; }
 			if (st.lying != 0) { if (s != null) { SAT.remove(f); up(f, s); } continue; }
-			boolean pack = st.sat.isEmpty() && !Barefoot.posed(f) && !Footwear.swapping(f) && !Trance.active(f) && Set.of("emma", "celi", "pearlq").contains(st.r.key) && (f.isInSittingPose() || st.act.equals("seat") && st.stage >= 1) && st.lying == 0 && !Life.hovering(f) && (!f.isPassenger() || f.getVehicle() instanceof Cushion);
+			boolean pack = st.sat.isEmpty() && !Barefoot.posed(f) && !Footwear.swapping(f) && !Trance.active(f) && Set.of("celi", "pearlq").contains(st.r.key) && (f.isInSittingPose() || st.act.equals("seat") && st.stage >= 1) && st.lying == 0 && !Life.hovering(f) && (!f.isPassenger() || f.getVehicle() instanceof Cushion);
 			SitPose.Pose p = st.sat.isEmpty() || now >= st.satEnds || pack ? null : SitPose.read(st.sat, st.r.key, now - st.satAt, (level.getGameTime() % 100000L));
 			// (how far down it is: as far as the body's got, for whoever's watching. The skirt used to be on the floor while the rest of her was still on the way)
 			float w = p == null ? 0 : SitPose.ease(st.sat, now - st.satAt, st.satEnds - now);

@@ -152,7 +152,7 @@ final class Moments {
 					}
 				}
 			}
-		} else {
+		} else if (Life.now % 4 == 0) {
 			List<Snowball> sbs = level.getEntitiesOfClass(Snowball.class, p.getBoundingBox().inflate(18),
 				sb -> sb.isAlive() && sb.getOwner() == p && sb.tickCount <= 12);
 			if (!sbs.isEmpty()) {
@@ -711,6 +711,7 @@ final class Moments {
 			if (was.isAlive() && !was.isRemoved()) { ms.bossFrac = was.getHealth() / Math.max(1, was.getMaxHealth()); if (was.distanceToSqr(p) > 96 * 96) ms.boss = null; }
 			else { ms.boss = null; if (ms.bossFrac < 0.3f || was.isDeadOrDying()) { Hearts.beaten(p, ms.bossName, ms.bossMajor); Hearts.beatenRest(p, ms.bossMajor); } }
 		}
+		if (Life.now % 20 != 0) return;
 		if (crew.isEmpty() && net.blackmarket.companion.body.Crew.mine(p, 48).isEmpty()) return;
 		List<LivingEntity> bosses = level.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(32), Moments::isMajorBoss);
 		if (bosses.isEmpty()) return;

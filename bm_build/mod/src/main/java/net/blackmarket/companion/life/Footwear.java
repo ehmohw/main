@@ -72,15 +72,38 @@ public final class Footwear {
 		}
 		return r < 75 ? "flip" : "sandal";
 	}
-	/** Biome/weather-aware footwear for active field followers in Dynamic (FM_SMART) mode. */
-	private static String smartKind(ServerLevel lv, BlockPos at, String who, String key) {
+	private record Handed(String kind, String biome, boolean rain) {}
+	private static final Map<String, Handed> HANDED_OVERRIDE = new java.util.HashMap<>();
+	private static final Map<TamableAnimal, String> BIO_KIND_CACHE = new java.util.WeakHashMap<>();
+	private static final Map<TamableAnimal, Integer> BIO_KIND_AT = new java.util.WeakHashMap<>();
+
+	private static String smartKind(ServerLevel lv, BlockPos at, String who, String key) { return smartKind(lv, at, who, key, null); }
+	/** Biome/weather-aware footwear for active field followers in Dynamic (FM_SMART) mode (4.1e: honors player-handed shoes until biome/weather changes, cached 20 ticks). */
+	private static String smartKind(ServerLevel lv, BlockPos at, String who, String key, TamableAnimal f) {
 		if (!RoomShoes.hasRack(who, key)) return "";
-		return rawWeatherKind(lv, at, who, key);
+		String id = who + "|" + key;
+		if (f != null) {
+			Integer cachedAt = BIO_KIND_AT.get(f);
+			if (cachedAt != null && Life.now - cachedAt < 20 && Life.now >= cachedAt && !HANDED_OVERRIDE.containsKey(id)) {
+				String ck = BIO_KIND_CACHE.get(f);
+				if (ck != null) return ck;
+			}
+		}
+		String biome = lv.getBiome(at).unwrapKey().map(k -> k.identifier().getPath()).orElse("");
+		boolean rain = lv.isRaining() && Moments.exposedToRain(lv, at);
+		Handed ho = HANDED_OVERRIDE.get(id);
+		if (ho != null) {
+			if (ho.biome.equals(biome) && ho.rain == rain) return ho.kind;
+			HANDED_OVERRIDE.remove(id);
+		}
+		String out = rawWeatherKind(lv, at, who, key);
+		if (f != null) { BIO_KIND_CACHE.put(f, out); BIO_KIND_AT.put(f, Life.now); }
+		return out;
 	}
 	static String kind(String who, String key, String leg) { return kind(who, key, leg, null); }
 	static String kind(String who, String key, String leg, TamableAnimal f) {
 		String k = (f != null && !f.entityTags().contains(Rooms.PET) && f.level() instanceof ServerLevel lv)
-			? smartKind(lv, f.blockPosition(), who, key)
+			? smartKind(lv, f.blockPosition(), who, key, f)
 			: kind(who, key);
 		return !k.isEmpty() && Seat.has(k + "_" + leg) ? k : "";
 	}
@@ -940,10 +963,18 @@ public final class Footwear {
 	/** (Rack.handed) that pair, now. Shoes off: it sits down with them where it is. Some others on: off with those first, and then these. Out with you: it changes on the spot */
 	static void puton(Life.S st, String who, String kind) {
 		TamableAnimal f = st.f; String id = who + "|" + st.r.key;
+		// 4.1e: Record player-handed shoe override so Dynamic mode honors the handed pair until biome/weather changes
+		if (f.level() instanceof ServerLevel lv) {
+			String bio = lv.getBiome(f.blockPosition()).unwrapKey().map(k -> k.identifier().getPath()).orElse("");
+			HANDED_OVERRIDE.put(id, new Handed(kind, bio, lv.isRaining() && Moments.exposedToRain(lv, f.blockPosition())));
+			BIO_KIND_AT.remove(f);
+		}
 		if (st.r.key.equals("keeper")) { quick(st, id, kind); return; }
 		for (Rooms.Live l : Rooms.LIVE.values()) if (l.host == f && l.visiting == null && RoomLife.party(l) == null && st.lying == 0 && f.level() instanceof ServerLevel) {
 			Day d = of(l); d.picked = true;
-			if (d.put == null && !Barefoot.off(f) && !Barefoot.posed(f) && kind.equals(kind(who, st.r.key))) return;
+			// Only skip if visually wearing that exact pair right now (never skip if barefoot or wearing another homeShoe!)
+			String cur = effectiveKind(who, st.r.key);
+			if (d.put == null && !Barefoot.off(f) && !Barefoot.posed(f) && kind.equals(cur)) return;
 			drop(l, d); d.put = kind; d.given = id + "|" + kind; SPARE.add(d.given); d.stage = 0; d.began = Life.now; d.fed = f;                                 // (another pair, before it's done with the last: those, then)
 			if (!Barefoot.posed(f)) take(l, st);
 			return;

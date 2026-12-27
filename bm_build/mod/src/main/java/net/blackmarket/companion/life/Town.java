@@ -99,8 +99,8 @@ final class Town {
 		var p = b.scan.stands.get(0); var q = a.host.blockPosition();
 		long dx = p.getX() - q.getX(), dz = p.getZ() - q.getZ();
 		int dy = Math.abs(p.getY() - q.getY());
-		// Cylinder check so tall multi-story mansions (e.g. Y=78 <-> Y=124) count as neighbors with zero chunk loading
-		return dx * dx + dz * dz <= 64L * 64L && dy <= 96;
+		// Cylinder check so multi-story mansions and across-town neighbors (up to 160 blocks) can visit with zero chunk loading
+		return dx * dx + dz * dz <= 160L * 160L && dy <= 128;
 	}
 	/** (Week) who's asked before the others; below nothing, not at all */
 	static java.util.function.ToIntFunction<Rooms.Live> first;

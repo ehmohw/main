@@ -25,7 +25,7 @@ final class Ties {
 	static boolean out(UUID p, String a, String b) { return strain(p, a, b) <= OUT; }
 	/** how fond, all told */
 	static int fond(UUID p, String a, String b) { return Hearts.friends(p, a, b) + 2 * strain(p, a, b); }
-	static String name(String key) { var i = Rooms.info(key); return i == null ? key : i.name(); }
+	static String name(String key) { if ("gem".equals(key)) return "Gem"; var i = Rooms.info(key); return i == null ? key : i.name(); }
 	static long time() { return Life.server.overworld().getGameTime(); }
 	static String word(String key, String what, String other) { String w = Dangers.word(key, what); return w == null ? null : w.contains("{other}") ? Rooms.with(w, "{other}", name(other)) : w; }
 

@@ -200,11 +200,11 @@ final class Rack {
 		if (!st.r.key.equals(key) || !t.getStringOr("owner", "").equals(Footwear.who(st))) { p.sendOverlayMessage(Component.literal("Those aren't " + st.r.name + "'s.").withColor(0xC8B090)); return true; }
 		boolean old = t.getIntOr("no", 0) != RoomShoes.data.serial.getOrDefault(full, 0) || !RoomShoes.data.out.containsKey(full); int mud = mud(t.getStringOr("owner", "") + "|" + key, kind); ItemStack one = held.copyWithCount(1); held.shrink(1);
 		Life.at(f, "playsound minecraft:entity.item.pickup neutral @a[distance=..10] ~ ~ ~ 0.5 1.2"); if (!Life.busy(st) && st.lying == 0) Life.gesture(f, "nod", 20, p.getId()); Life.face(f, st.r, "happy", 100);
-		boolean on = p.isShiftKeyDown() && !old;
+		// 4.1e: Clean shoes (mud == 0) put right on with a regular OR shift right-click; dirty shoes wash on right-click and put on with shift+right-click
+		boolean on = (p.isShiftKeyDown() || mud == 0) && !old;
 		Words.say(p, f, Barefoot.word(key, old ? "sh.old" : on ? "sh.puton" : "sh.shoes"), Chatter.Kind.ANSWER, "", "");
 		if (old) return true;
 		RoomShoes.data.out.remove(full); RoomShoes.dirty = true;
-		// (the owner: "Shift-right clicking a follower with their shoes should have them put that pair on, while regular right clicking has them wash them")
 		if (on) { Footwear.puton(st, t.getStringOr("owner", ""), kind); return true; }
 		for (Rooms.Live l : Rooms.LIVE.values()) if (l.host == f && l.visiting == null && !l.task.isEmpty() && !Barefoot.posed(f) && RoomLife.party(l) == null && st.lying == 0) Rooms.stop(l);      // (whatever it was at can wait)
 		for (Rooms.Live l : Rooms.LIVE.values()) if (l.host == f && l.scan != null && l.task.isEmpty() && l.visiting == null && Life.free(st) && f.level() instanceof ServerLevel lv && Footwear.washing(lv, l, st, one, true)) { WASH.put(full, l); return true; }

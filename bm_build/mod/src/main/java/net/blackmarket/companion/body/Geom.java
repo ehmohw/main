@@ -69,9 +69,14 @@ public final class Geom {
 		}
 		if (shapes.containsKey(model)) return shapes.get(model);
 		float[][][] got;
-		// (3.2t: a look, a skin or a blink is the same part in other colours - cg_body_c3, frr_head_iron_blink: the shape of the
-		// model it was made from. Without this the Gem in a look had no body: its host was drawn and its turns not smoothed.)
+		// (3.2t + 4.1e: strip outfit/casual/relax/waist prefixes AND trailing look/skin suffixes so Accessories.fits() resolves boxes for every outfit!)
 		String path = model.getPath();
+		for (String pre : new String[] { "relaxw_", "relax_", "casualw_", "casual_", "waist_" }) {
+			if (path.startsWith(pre)) {
+				got = shape(Identifier.fromNamespaceAndPath(model.getNamespace(), path.substring(pre.length())));
+				if (got != null) { shapes.put(model, got); return got; }
+			}
+		}
 		for (int cut = path.lastIndexOf('_'); cut > 0; cut = path.lastIndexOf('_', cut - 1)) {
 			got = shapes.get(Identifier.fromNamespaceAndPath(model.getNamespace(), path.substring(0, cut)));
 			if (got != null) { shapes.put(model, got); return got; }

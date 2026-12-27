@@ -105,6 +105,42 @@ public final class Orphans {
 				catch (Exception ex) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: an orphan check failed ({})", h.k, ex); }
 			}
 		}
+		if (s.getTickCount() % 40 == 0) sweepLimbs(s);
+	}
+
+	private static final java.util.Map<java.util.UUID, Integer> LIMB_MISS = new java.util.HashMap<>();
+
+	/** 4.1e: Sweep orphaned or duplicate follower ItemDisplay limb parts left behind after dismiss/chunk-unload/handover */
+	private static void sweepLimbs(MinecraftServer s) {
+		if (!net.blackmarket.companion.life.Roster.ready()) return;
+		var liveParts = new java.util.HashSet<java.util.UUID>();
+		for (Bodies.Body b : Bodies.all()) {
+			if (b.host.isRemoved() || !b.host.isAlive()) continue;
+			for (var d : b.parts) liveParts.add(d.getUUID());
+		}
+		var seen = new java.util.HashSet<java.util.UUID>();
+		for (ServerLevel lv : s.getAllLevels()) {
+			for (var p : lv.players()) {
+				for (var d : lv.getEntitiesOfClass(net.minecraft.world.entity.Display.ItemDisplay.class, p.getBoundingBox().inflate(48))) {
+					if (d.isRemoved() || d.tickCount < 60 || !seen.add(d.getUUID())) continue;
+					if (d.entityTags().contains("bm.lifeprop") || d.entityTags().contains("bm.npc") || d.entityTags().contains("bm.hput")) continue;
+					if (Bodies.skipPart(d)) continue;
+					// Check if this display carries a roster follower body-part prefix (e.g. bm.ch_armr, bm.ep_body)
+					boolean isFollowerPart = false;
+					for (var rf : net.blackmarket.companion.life.Roster.all()) {
+						if (net.blackmarket.companion.life.Roster.role(rf, d) != null) { isFollowerPart = true; break; }
+					}
+					if (!isFollowerPart) continue;
+					if (liveParts.contains(d.getUUID())) { LIMB_MISS.remove(d.getUUID()); continue; }
+					int n = LIMB_MISS.merge(d.getUUID(), 1, Integer::sum);
+					if (n >= 3) {
+						d.discard();
+						LIMB_MISS.remove(d.getUUID());
+					}
+				}
+			}
+		}
+		if (LIMB_MISS.size() > 256) LIMB_MISS.clear();
 	}
 
 	static void one(Host h, Entity e, ServerLevel lvl, CommandSourceStack base) {

@@ -106,7 +106,7 @@ final class Forms {
 			Life.S o; do o = in.get(rnd(in.size())); while (o == st);
 			boolean same = now.get(st.r.key).equals(now.get(o.r.key));
 			look(st, o); look(o, st);
-			if (Words.say(p, st.f, fill(st.r.key, same ? "y.same" : "y.mix", "{other}", o.r.name), Chatter.Kind.IDLE, "happy", "wave")) return;
+			if (Words.say(p, st.f, fill(st.r.key, same ? "y.same" : "y.mix", "{other}", Ties.name(o.r.key)), Chatter.Kind.IDLE, "happy", "wave")) return;
 		}
 		if (Life.chance(0.5) && other(p, st, up, now)) return;
 		Words.say(p, st.f, Dangers.word(st.r.key, now.get(st.r.key).equals("eth") ? "e.be" : "w.be"), Chatter.Kind.IDLE, "", "");
@@ -123,7 +123,7 @@ final class Forms {
 		String f = now.getOrDefault(who.r.key, "");
 		if (o == null || f.isEmpty()) return false;
 		look(o, who);
-		return Words.say(p, o.f, fill(o.r.key, f.equals("eth") ? "x.eth" : "x.wf", "{other}", who.r.name), Chatter.Kind.PACK, "surprised", "");
+		return Words.say(p, o.f, fill(o.r.key, f.equals("eth") ? "x.eth" : "x.wf", "{other}", Ties.name(who.r.key)), Chatter.Kind.PACK, "surprised", "");
 	}
 
 	private static boolean fits(String want, String is) { return want.equals("any") ? !is.isEmpty() : want.equals("none") ? is.isEmpty() : want.equals(is); }

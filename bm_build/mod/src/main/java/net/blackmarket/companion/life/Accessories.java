@@ -212,9 +212,20 @@ public final class Accessories {
 		return worn.get(owner + "|" + key);
 	}
 
-	/** 4.1d: Temporary dynamic biome cosmetics when Dynamic mode (FM_SMART) is active (suppressed automatically on biome exit; never mutates saved worn map). */
+	private static final Map<TamableAnimal, Map<String, String>> BIO_CACHE = new java.util.WeakHashMap<>();
+	private static final Map<TamableAnimal, Integer> BIO_AT = new java.util.WeakHashMap<>();
+
+	/** 4.1d: Temporary dynamic biome cosmetics when Dynamic mode (FM_SMART) is active (4.1e: cached 20 ticks per follower for zero TPS overhead). */
 	private static Map<String, String> biomeWear(TamableAnimal f) {
 		if (f == null || f.entityTags().contains(Rooms.PET) || !(f.level() instanceof ServerLevel lv)) return null;
+		Integer atTick = BIO_AT.get(f);
+		if (atTick != null && Life.now - atTick < 20 && Life.now >= atTick) return BIO_CACHE.get(f);
+		BIO_AT.put(f, Life.now);
+		Map<String, String> computed = computeBiomeWear(f, lv);
+		BIO_CACHE.put(f, computed);
+		return computed;
+	}
+	private static Map<String, String> computeBiomeWear(TamableAnimal f, ServerLevel lv) {
 		Crew.Info ci = Crew.info(f);
 		if (ci == null) return null;
 		Roster.F r = Roster.get(ci.key());
@@ -510,10 +521,14 @@ public final class Accessories {
 		return o.p.e;
 	}
 
-	/** (Life, every tick) keep every worn accessory attached, synced across form/outfit changes, and cleaned up on despawn */
+	private static boolean syncSoon = true;
+
+	/** (Life, every tick) keep every worn accessory attached, synced across form/outfit changes, and cleaned up on despawn (4.1e: throttled to 2Hz unless dirty) */
 	static void tick() {
 		load();
 		if (Life.now % 1200 == 17) save();
+		if (!syncSoon && Life.now % 10 != 0) return;
+		syncSoon = false;
 		for (var fi = ON.entrySet().iterator(); fi.hasNext(); ) {
 			var fe = fi.next();
 			TamableAnimal f = fe.getKey();
@@ -679,6 +694,7 @@ public final class Accessories {
 			worn.computeIfAbsent(w, k -> new HashMap<>()).put(slot.id, key);
 		}
 		dirty = true;
+		syncSoon = true;
 		markSwap(w.substring(0, w.indexOf('|')), st.r.key, 34);
 		animateSlot(st, slot, key != null);
 		net.blackmarket.companion.body.Regalia.now(st.f);
@@ -691,9 +707,11 @@ public final class Accessories {
 		PAGE.put(p.getUUID(), l.id);
 		load();
 		String name = l.info().name();
+		TamableAnimal tgt = liveTarget(l);
+		Roster.F rf = Roster.get(l.r.key);
 		Map<String, String> m = wornOf(l.r.owner, l.r.key);
 		int total = m == null ? 0 : m.size();
-		String gl = l.host == null ? null : Eyewear.on(l.host);
+		String gl = tgt != null ? Eyewear.on(tgt) : Eyewear.on(l.r.owner, l.r.key);
 		boolean hasSocks = Barefoot.goes(l.r.key) && RoomShoes.hasRack(l.r.owner, l.r.key);   // [feet]
 
 		List<ActionButton> a = new ArrayList<>();
@@ -705,12 +723,13 @@ public final class Accessories {
 			PolishMenu.at(p, l);   // [feet]
 			a.add(Hearts.btn(Component.literal("Polish & Jewelry").withColor(0xFFB8E0), "Customize " + name + "'s nail polish, finishes, patterns, toe accents, and jewelry.", PolishMenu.CODE, 200));   // [feet]
 		}   // [feet]
-		if (l.host != null && Eyewear.fits(l.host)) {
+		boolean canGlasses = tgt != null ? Eyewear.fits(tgt) : (rf != null && Eyewear.fitsKey(l.r.key));
+		if (canGlasses) {
 			Eyewear.at(p, l);
 			a.add(Hearts.btn(Component.literal("Glasses" + (gl != null ? " •" : "")).withColor(0x9AD0FF), "Put glasses or sunglasses directly on " + name + ".", Eyewear.CODE + 1, 200));
 		}
 		for (Slot s : Slot.values()) {
-			if (l.host != null && !fits(l.host, s)) continue;
+			if (tgt != null ? !fits(tgt, s) : (rf != null && s == Slot.WRIST && (rf.kind.equals("quad") || rf.kind.equals("fish") || rf.kind.equals("bird") || rf.key.equals("gem")))) continue;
 			boolean has = m != null && m.containsKey(s.id);
 			a.add(Hearts.btn(Component.literal(s.label + (has ? " •" : "")).withColor(s.color),
 				"Browse " + s.label.toLowerCase(java.util.Locale.ROOT) + " for " + name + ".", CODE + 10 + s.ordinal(), 200));

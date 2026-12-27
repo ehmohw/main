@@ -143,7 +143,7 @@ public final class Chase {
 	private static String fill(String key, String what, TamableAnimal other) {
 		String l = Dangers.word(key, what);
 		var i = Crew.info(other);
-		return l == null || i == null ? l : l.replace("{other}", i.name());
+		return l == null || i == null ? l : l.replace("{other}", Ties.name(i.key()));
 	}
 
 	/** each tick: they're where her arms will be at the next one (both are moved by it, so they stay together on every screen) */
