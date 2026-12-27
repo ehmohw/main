@@ -224,7 +224,8 @@ final class Props {
 			else p.spin *= 0.8f;
 			if (p.motion.equals("flip") && el == 1) Life.at(p.e, "playsound minecraft:block.chain.place neutral @a ~ ~ ~ 0.6 2.0");
 			if (p.motion.equals("flip") && el == 24) Life.at(p.e, "playsound minecraft:entity.item.pickup neutral @a ~ ~ ~ 0.6 1.6");
-			p.e.snapTo(at(p, el), yaw + p.spin, 0);
+			float sway = p.motion.equals("dangle") ? (float) (Math.sin(el * 0.28) * 10.0) : 0f;
+			p.e.snapTo(at(p, el), yaw + p.spin + sway, p.motion.equals("dangle") ? (float) (Math.cos(el * 0.22) * 4.0) : 0);
 			return;
 		}
 		if (p.sketch == null) {

@@ -154,6 +154,7 @@ public final class Faces {
 			if (hosts == null) continue;
 			for (Entity e : hosts.toArray(Entity[]::new)) {
 				if (e.isRemoved() || !e.isAlive() || e.getType() != f.type || !(e instanceof LivingEntity le) || !(e.level() instanceof ServerLevel lvl)) continue;
+				if (e.entityTags().contains("bm.trance") || e instanceof TamableAnimal ta && net.blackmarket.companion.life.Trance.active(ta)) continue;
 				try { one(f, le, lvl, base, k); }
 				catch (Exception ex) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: a face failed ({})", f.tag, ex); }
 			}

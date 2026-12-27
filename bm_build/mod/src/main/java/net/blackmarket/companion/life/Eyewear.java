@@ -92,8 +92,8 @@ public final class Eyewear {
 		if (i != null) for (Display.ItemDisplay d : Trance.heads(f, i.key())) if (eyes(d) != null) return d;
 		return null;
 	}
-	/** has it a face for them? */
-	static boolean fits(TamableAnimal f) { return f != null && f.isAlive() && head(f) != null; }
+	/** has it a face for them? (Neighbor already has glasses built into his face texture.) */
+	static boolean fits(TamableAnimal f) { Crew.Info i = f == null ? null : Crew.info(f); return f != null && f.isAlive() && (i == null || !i.key().equals("neighbor")) && head(f) != null; }
 
 	private static String who(TamableAnimal f, String key) {
 		for (Rooms.Live l : Rooms.LIVE.values()) if (l.host == f) return l.r.owner + "|" + key;
@@ -138,6 +138,17 @@ public final class Eyewear {
 			TamableAnimal f = st.f;
 			if (f.isRemoved() || !f.isAlive()) continue;
 			On o = ON.get(f); String want = on(f);
+			// Smart mode: auto-pop cute sunglasses in hot/bright biomes (except Neighbor, Nether/End, and Manual mode)
+			if (want == null && f.level() instanceof ServerLevel lv && fits(f) && !f.entityTags().contains("bm.rmpet")) {
+				Crew.Info ci = Crew.info(f);
+				var oref = f.getOwnerReference();
+				String owner = oref == null ? null : oref.getUUID().toString();
+				String dim = lv.dimension().identifier().getPath();
+				if (ci != null && owner != null && Rooms.isSmart(owner, ci.key()) && !dim.equals("the_nether") && !dim.equals("the_end")) {
+					float temp = lv.getBiome(f.blockPosition()).value().getBaseTemperature();
+					if (temp >= 1.5f && !lv.isRaining()) want = "sun_black";
+				}
+			}
 			if (want != null) for (Rooms.Live l : Rooms.LIVE.values()) if (l.host == f && Week.masked(l)) want = null;      // (a mask on, for spa night)
 			if (want != null && !ALL.containsKey(want)) want = null;
 			if (o != null && want != null && o.kind.equals(want)) {
@@ -195,8 +206,11 @@ public final class Eyewear {
 		String w = who(st.f, st.r.key); if (w == null) return;
 		if (kind == null) worn.remove(w); else worn.put(w, kind);
 		dirty = true;
-		if (!Life.busy(st)) Life.gesture(st.f, "nod", 20, -1);                                       // (its head down to them, and up with them on)
-		Life.at(st.f, "playsound minecraft:item.armor.equip_leather neutral @a[distance=..10] ~ ~ ~ 0.5 1.7");
+		int sep = w.indexOf('|');
+		if (sep > 0) Accessories.markSwap(w.substring(0, sep), st.r.key, 32);
+		if (!Life.busy(st) && st.lying == 0) Life.gesture(st.f, "nod", 30, -1);                                       // (its head down to them, and up with them on)
+		Life.at(st.f, "particle minecraft:poof ~ ~1.62 ~ 0.14 0.08 0.14 0.02 4");
+		Life.at(st.f, "playsound minecraft:item.armor.equip_leather neutral @a[distance=..10] ~ ~ ~ 0.55 " + (kind == null ? "1.35" : "1.7"));
 		if (kind != null) Life.face(st.f, st.r, "happy", 80);
 	}
 
@@ -235,28 +249,33 @@ public final class Eyewear {
 		if (n <= 1) { page(p, l); return true; }
 		if (n == 2) {
 			load();
-			String k = l.host == null ? worn.get(l.r.owner + "|" + l.r.key) : on(l.host);
+			var tgt = Accessories.liveTarget(l);
+			String k = tgt == null ? worn.get(l.r.owner + "|" + l.r.key) : on(tgt);
 			if (k == null) { page(p, l); return true; }
-			Life.S st = l.host == null ? null : Life.STATES.get(l.host);
+			Life.S st = tgt == null ? null : Life.STATES.get(tgt);
 			if (st != null && st.lying != 0) { p.sendOverlayMessage(Component.literal(l.info().name() + " is asleep.").withColor(0xC8B090)); return true; }
+			if (Accessories.cooling(l.r.owner, l.r.key, p, l.info().name())) { page(p, l); return true; }
 			if (st != null) wear(st, null);
-			else { worn.remove(l.r.owner + "|" + l.r.key); dirty = true; }
+			else { worn.remove(l.r.owner + "|" + l.r.key); dirty = true; Accessories.markSwap(l.r.owner, l.r.key, 32); }
 			page(p, l);
 			return true;
 		}
 		List<String> all = List.copyOf(ALL.keySet()); if (n - 3 >= all.size()) return true;
 		String pick = all.get(n - 3);
-		Life.S st = l.host == null ? null : Life.STATES.get(l.host);
+		var tgt = Accessories.liveTarget(l);
+		Life.S st = tgt == null ? null : Life.STATES.get(tgt);
 		if (st != null && st.lying != 0) { p.sendOverlayMessage(Component.literal(l.info().name() + " is asleep.").withColor(0xC8B090)); return true; }
-		if (l.host != null && !fits(l.host)) { p.sendOverlayMessage(Component.literal(l.info().name() + " hasn't got the face for glasses.").withColor(0xC8B090)); return true; }
+		if (tgt != null && !fits(tgt)) { p.sendOverlayMessage(Component.literal(l.info().name() + " hasn't got the face for glasses.").withColor(0xC8B090)); return true; }
+		if (Accessories.cooling(l.r.owner, l.r.key, p, l.info().name())) { page(p, l); return true; }
 		load();
-		String cur = l.host == null ? worn.get(l.r.owner + "|" + l.r.key) : on(l.host);
+		String cur = tgt == null ? worn.get(l.r.owner + "|" + l.r.key) : on(tgt);
 		String next = pick.equals(cur) ? null : pick;
 		if (st != null) {
 			wear(st, next);
 			if (next != null) Words.say(p, st.f, Dangers.word(st.r.key, next.startsWith("sun_") ? "gl.sun" : "gl.on"), Chatter.Kind.ANSWER, "", "");
 		} else {
 			if (next == null) worn.remove(l.r.owner + "|" + l.r.key); else worn.put(l.r.owner + "|" + l.r.key, next);
+			Accessories.markSwap(l.r.owner, l.r.key, 32);
 			dirty = true;
 		}
 		p.sendOverlayMessage(Component.literal(next == null ? "Took the " + ALL.get(pick) + " off " + l.info().name() + "." : "Put the " + ALL.get(pick) + " on " + l.info().name() + ".").withColor(COLORS[n - 3]));

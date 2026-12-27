@@ -74,9 +74,9 @@ public final class SitPose {
 	}
 	/** (into the legs: each in toward the middle, and the upper one up by a leg's thickness) */
 	static float[] crossed(Pose p, Rig r, float clock, float on) {
-		// (the owner: "Pearl's propped up feet can clip into each other when crossed at the ankles": each a bit past the middle, and the upper one well clear of the toes under it)
-		float[] c = cross(clock); float w = c[0] * on, in = (float) Math.toDegrees(Math.atan2(r.hipX + 1.0f, r.hipY - 1.2f));
-		p.leg[c[1] > 0 ? 0 : 1] -= 18 * w;
+		// Gentle ankle cross with clear knee/calf separation so legs and boots never clip through each other
+		float[] c = cross(clock); float w = c[0] * on, in = (float) Math.toDegrees(Math.atan2(r.hipX * 0.45f, r.hipY));
+		p.leg[c[1] > 0 ? 0 : 1] -= 24 * w;
 		return new float[] { -in * w, 1 - w };
 	}
 
@@ -124,14 +124,17 @@ public final class SitPose {
 		float[] x = crossed(p, r, clock, on);
 		legs(p, r, drop, x[0] + x[1] * on * 3, x[0] + x[1] * on * 3);
 		float waist = r.waist * r.k - drop;
-		Vector3f right = new Vector3f(-0.36f, Math.max(0.05f, waist + 0.1f), -0.1f), left = new Vector3f(right).mul(-1, 1, 1), head = behind(r, waist);
+		Vector3f right = new Vector3f(-r.shX * r.k - 0.12f, Math.max(0.05f, waist + 0.1f * r.k), -0.1f * r.k), left = new Vector3f(right).mul(-1, 1, 1), head = behind(r, waist);
 		go(right, new Vector3f(head).mul(-1, 1, 1), t, 16, 30); go(left, head, t, 16, 30);
 		arm(p, r, 0, right, body, waist); arm(p, r, 1, left, body, waist);
 		p.to.put("head", new Quaternionf().rotateX((lean + key(t, 0, 0, 24, 14)) * D).rotateY(on * 14 * (float) Math.sin(clock * 0.021) * D));
 		return p;
 	}
-	/** under the back of its head, on the floor (its left) */
-	private static Vector3f behind(Rig r, float waist) { float back = (r.shY - r.waist) * r.k, z = back * (float) Math.sin(BACK * D), y = waist + back * (float) Math.cos(BACK * D); return new Vector3f(0.13f, Math.max(0.05f, y - 0.16f), z - 0.24f); }
+	/** under the back of its head, on the floor (scaled to its own shoulder width & torso) */
+	private static Vector3f behind(Rig r, float waist) {
+		float s = r.k, back = (r.shY - r.waist) * s, z = back * (float) Math.sin(BACK * D), y = waist + back * (float) Math.cos(BACK * D);
+		return new Vector3f(Math.max(0.11f, r.shX * s * 0.48f), Math.max(0.05f, y - 0.16f * s), z - 0.24f * s);
+	}
 
 	/** up off its back, or its front (from: up<cm>, recline or prone, just as it lay): it sits up first, feet down, hands to the floor; and then it stands. The owner: "Her legs also bends unnaturally into her as she stands up": they were turned straight from the wall to the ground, through her */
 	public static final int RISE = 46;
@@ -556,9 +559,22 @@ public final class SitPose {
 	/** the body for a gesture of that name, el ticks since it began: and what's over its legs (Seat's), going as they do */
 	public static Pose read(String name, String key, float el, float clock) { return read(name, key, el, clock, null); }
 	/** (own: a body that isn't one of those measured above, measured where it's drawn) */
+	/** Softens the lap skirt rotation so lifted feet (shoe/sock removal) and ankle-crossing don't yank or twist the skirt halves apart. */
+	private static Quaternionf lapFrom(Quaternionf leg, float fold, boolean shoePose) {
+		if (fold < 0.25f) return new Quaternionf(leg);
+		org.joml.Vector3f eul = leg.getEulerAnglesYXZ(new org.joml.Vector3f());
+		float yaw = eul.y * 0.75f;                                   // track leg angle closely so lifted feet never clip through lap skirt halves
+		float pitch = shoePose ? Math.max(-118 * D, Math.min(-64 * D, eul.x)) : eul.x;
+		float roll = eul.z * 0.75f;
+		return new Quaternionf().rotationYXZ(yaw, pitch, roll);
+	}
 	public static Pose read(String name, String key, float el, float clock, Rig own) {
 		Pose p = body(name, key, el, clock, own);
-		if (p != null && p.to.containsKey("legr")) { p.to.put("lapr", p.to.get("legr")); p.to.put("lapl", p.to.get("legl")); }
+		if (p != null && p.to.containsKey("legr")) {
+			boolean shoePose = name.startsWith("shoes/");
+			p.to.put("lapr", lapFrom(p.to.get("legr"), p.fold, shoePose));
+			p.to.put("lapl", lapFrom(p.to.get("legl"), p.fold, shoePose));
+		}
 		return p;
 	}
 	/** the body that one's for, if it's one of those measured above */
@@ -604,7 +620,14 @@ public final class SitPose {
 	}
 
 	/** how much of a move is showing, el ticks in, with so many to go: eased in, and out (the client and the server alike) */
-	public static float ease(String g, float el, float left) { return g.startsWith("sits/rise") ? smooth(Math.min(1, left / UP)) : ease(el, left); }      // (getting up starts from how it lay)
+	public static float ease(String g, float el, float left) {
+		if (g.startsWith("sits/rise")) return smooth(Math.min(1, left / UP));      // (getting up starts from how it lay)
+		if (g.startsWith("shoes/")) {
+			String[] w = g.split("/");
+			if (w.length > 1 && w[1].endsWith("+")) return smooth(Math.min(1, left / UP));   // (already seated: no stand-up/re-sit snap)
+		}
+		return ease(el, left);
+	}
 	public static float ease(float el, float left) { return smooth(Math.min(1, el / 6f)) * smooth(Math.min(1, left / UP)); }
 	/** how long it takes to get up */
 	public static final int UP = 16;

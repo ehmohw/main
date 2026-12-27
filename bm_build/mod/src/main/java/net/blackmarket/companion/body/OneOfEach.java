@@ -63,14 +63,23 @@ public final class OneOfEach {
 				Crew.Info i = Crew.info(f);
 				var o = f.getOwnerReference();
 				if (net.blackmarket.companion.life.Handover.stays(f)) return true;                        // (3.7j: at home already)
-				if (i != null && o != null) LEFT.put(key(o.getUUID(), i), now);
+				if (i != null && o != null) {
+					net.blackmarket.companion.life.Footwear.captureDismiss(o.getUUID().toString(), i.key(), f);
+					net.blackmarket.companion.life.HomeWear.captureDismiss(o.getUUID().toString(), i.key(), f);
+					LEFT.put(key(o.getUUID(), i), now);
+				}
 			}
 			return false;
 		}
 		Crew.Info i = CALLS.get(id);
 		if (i == null) {
 			i = HOMES.get(id);
-			if (i != null) { for (TamableAnimal f : Crew.mine(p, 128)) if (Crew.info(f) == i) { LEFT.put(key(p.getUUID(), i), now); break; } }
+			if (i != null) { for (TamableAnimal f : Crew.mine(p, 128)) if (Crew.info(f) == i) {
+				net.blackmarket.companion.life.Footwear.captureDismiss(p.getUUID().toString(), i.key(), f);
+				net.blackmarket.companion.life.HomeWear.captureDismiss(p.getUUID().toString(), i.key(), f);
+				LEFT.put(key(p.getUUID(), i), now);
+				break;
+			} }
 			else if (ours(id)) AUTO.put(p.getUUID(), now);
 			return false;
 		}

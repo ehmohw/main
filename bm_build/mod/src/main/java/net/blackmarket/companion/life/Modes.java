@@ -76,7 +76,7 @@ final class Modes {
 		}
 	}
 
-	private static List<TamableAnimal> with(ServerPlayer p, double r) { List<TamableAnimal> l = new ArrayList<>(Crew.mine(p, r)); l.removeIf(f -> f.entityTags().contains("bm.ffpet")); for (Rooms.Live x : Rooms.LIVE.values()) if (x.host != null && x.host.isAlive() && Rooms.yours(p, x.host) && x.host.level() == p.level() && x.host.distanceTo(p) < Math.min(r, 18) && !l.contains(x.host) && !asleep(x.host) && (x.scan != null && x.scan.cells.contains(p.blockPosition()) || x.host.hasLineOfSight(p))) l.add(x.host); return l; }
+	private static List<TamableAnimal> with(ServerPlayer p, double r) { List<TamableAnimal> l = new ArrayList<>(Crew.mine(p, r)); l.removeIf(f -> f.entityTags().contains("bm.ffpet") || Trance.active(f)); for (Rooms.Live x : Rooms.LIVE.values()) if (x.host != null && x.host.isAlive() && Rooms.yours(p, x.host) && !Trance.active(x.host) && x.host.level() == p.level() && x.host.distanceTo(p) < Math.min(r, 18) && !l.contains(x.host) && !asleep(x.host) && (x.scan != null && x.scan.cells.contains(p.blockPosition()) || x.host.hasLineOfSight(p))) l.add(x.host); return l; }
 	/** (3.7x, the owner: "Add those same reactions to followers at home". Emma's Wraithfire is Chase's, and only ever for one who's out with you) */
 	private static boolean asleep(TamableAnimal f) { return Life.STATES.get(f) instanceof Life.S st && st.lying != 0; }
 	private static Rooms.Live home(TamableAnimal f) { for (Rooms.Live x : Rooms.LIVE.values()) if (x.host == f) return x; return null; }
@@ -113,7 +113,7 @@ final class Modes {
 	private static void missing(MinecraftServer s, ServerPlayer p, At a) {
 		int t = Life.now - a.gone;
 		List<TamableAnimal> l = new ArrayList<>();
-		for (var lv : s.getAllLevels()) for (UUID u : a.saw) if (lv.getEntity(u) instanceof TamableAnimal f && f.isAlive() && (f.getOwner() == p || Rooms.yours(p, f)) && !asleep(f)) l.add(f);
+		for (var lv : s.getAllLevels()) for (UUID u : a.saw) if (lv.getEntity(u) instanceof TamableAnimal f && f.isAlive() && (f.getOwner() == p || Rooms.yours(p, f)) && !asleep(f) && !Trance.active(f)) l.add(f);
 		if (l.isEmpty()) { a.gone = -1; return; }
 		var r = ThreadLocalRandom.current();
 		if (t >= LEAVE) {

@@ -49,6 +49,7 @@ final class Zoomies {
 	// ------------------------------------------------------------------------------------------------ laps
 	/** round the room, or round p; after: it's joining in with that one */
 	private static boolean laps(ServerLevel lv, Rooms.Live l, Life.S st, ServerPlayer p, Run after) {
+		if (l == null) return false;                                                                    // (zoomies are at home only)
 		if (st.r.kind.equals("serpent") || st.r.kind.equals("table")) return false;
 		Run r = new Run(); r.st = st; r.p = p; r.l = l; r.second = after != null;
 		if (after != null) { r.way = after.way; r.i = (after.i + after.way.size() / 2) % after.way.size(); r.left = after.left; }
@@ -188,13 +189,9 @@ final class Zoomies {
 		Words.say(r.p, st.f, other == null ? Dangers.word(st.r.key, what) : Ties.word(st.r.key, what, other), Chatter.Kind.ANSWER, "", "");
 	}
 
-	/** (Life, each second) out with you; and at home, of a night, the cats */
+	/** (Life, each second) at home, of a night, the cats */
 	static void tick(ServerPlayer p) {
 		if (!(p.level() instanceof ServerLevel lv) || p.isSpectator() || Chatter.hushed(p)) return;
-		if (Life.now - Life.player(p).idleSince > 160 && ON.isEmpty() && p.getVehicle() == null && !Rooms.night(lv)) for (Life.S st : Life.crew(p)) {
-			Double w = WHO.get(st.r.key);
-			if (w != null && st.lying == 0 && Duo.able(st) && up(st) && st.f.distanceTo(p) < 9 && Habits.may(st, "zoom") && Life.chance(0.004 * w * (Ties.feels(st).equals("buzz") ? 3 : 1)) && laps(lv, null, st, p, null)) return;
-		}
 		long t = lv.getServer().overworld().getDefaultClockTime() % 24000L;
 		if (t > 17000 && t < 21500) for (Rooms.Live l : Rooms.LIVE.values()) if ((l.r.key.equals("henry") || l.r.key.equals("nia")) && l.host != null && l.scan != null && l.visiting == null && l.host.level() == lv && l.host.distanceTo(p) < 24
 			&& Life.STATES.get(l.host) instanceof Life.S st && l.task.equals("sleep") && st.lying != 0 && Habits.may(l, "night dash") && Quiet.why(l).isEmpty() && Life.chance(0.003)) {

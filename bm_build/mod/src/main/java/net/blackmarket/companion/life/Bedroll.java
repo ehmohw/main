@@ -33,7 +33,7 @@ final class Bedroll {
 		TamableAnimal f = st.f; Roll r = ALL.get(st);
 		if (r == null) {
 			r = new Roll(); r.until = Life.now + 260; ALL.put(st, r);
-			if (Nests.small(st)) return false;
+			if (Nests.small(st) || st.r.kind.equals("serpent") || st.r.key.equals("apo")) return false;      // (serpents curl up on their own, no mat needed)
 			double bd = 1e9; List<BlockPos> can = new ArrayList<>(o.scan.stands);
 			for (BlockPos b : can) for (Direction d : new Direction[] { Direction.SOUTH, Direction.EAST, Direction.NORTH, Direction.WEST }) {
 				BlockPos c = b.relative(d); double far = b.distToCenterSqr(f.position()) + (o.host == null ? 0 : Math.abs(Math.sqrt(b.distToCenterSqr(o.host.position())) - 2.5) * 2);
@@ -49,8 +49,9 @@ final class Bedroll {
 		if (!there(f, r.mid)) { r.a = null; return false; }
 		String look = COLOR.getOrDefault(st.r.key, new String[] { "white", "lime", "orange", "light_gray" }[Math.floorMod(st.r.key.hashCode(), 4)]) + "_carpet";
 		ItemStack it = new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.withDefaultNamespace(look)));
-		for (int i = 0; i < 2; i++) { BlockPos b = i == 0 ? r.a : r.a.relative(r.way); r.rug[i] = Seat.prop(lv, new Vec3(b.getX() + 0.5, Holidays.floor(lv, b) + 0.5, b.getZ() + 0.5), 0, it.copy()); if (r.rug[i] != null) { r.rug[i].landed = true; Seat.turn(r.rug[i].e, new org.joml.Quaternionf(), 1.0f, 0); } }
-		st.moveTo = null; f.setPos(r.mid.x, f.getY(), r.mid.z); Life.hold(st, r.way.toYRot(), 400); f.setYRot(r.way.toYRot()); f.setYBodyRot(r.way.toYRot()); f.setYHeadRot(r.way.toYRot());
+		float sc = st.r.key.equals("keeper") || st.r.key.equals("omega") || st.r.key.equals("sovereign") ? 1.25f : st.r.key.equals("leo") || st.r.key.equals("dennis") ? 1.12f : 1.0f;
+		for (int i = 0; i < 2; i++) { BlockPos b = i == 0 ? r.a : r.a.relative(r.way); r.rug[i] = Seat.prop(lv, new Vec3(b.getX() + 0.5, Holidays.floor(lv, b) + 0.03, b.getZ() + 0.5), 0, it.copy()); if (r.rug[i] != null) { r.rug[i].landed = true; Seat.turn(r.rug[i].e, new org.joml.Quaternionf(), sc, 0); } }
+		st.moveTo = null; f.getNavigation().stop(); f.setDeltaMovement(Vec3.ZERO); f.setPos(r.mid.x, f.getY(), r.mid.z); Life.hold(st, r.way.toYRot(), 400); f.setYRot(r.way.toYRot()); f.setYBodyRot(r.way.toYRot()); f.setYHeadRot(r.way.toYRot());
 		Life.gesture(f, "bow", 24, -1); Life.at(f, "playsound minecraft:block.wool.place neutral @a[distance=..12] ~ ~ ~ 0.8 1");
 		return true;
 	}

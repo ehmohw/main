@@ -62,7 +62,7 @@ final class Idle {
 			if (st.act.equals("bednap") || st.act.equals("sleep")) {
 				boolean bed = st.act.equals("bednap");
 				BlockState bs = bed ? level.getBlockState(st.bedPos) : null;
-				if (!night || !safe || bed && (!(bs.getBlock() instanceof BedBlock) || bs.getValue(BedBlock.PART) != BedPart.HEAD || bs.getValue(BedBlock.OCCUPIED))
+				if (!night || !safe || !bed && level.isRainingAt(st.f.blockPosition().above()) || bed && (!(bs.getBlock() instanceof BedBlock) || bs.getValue(BedBlock.PART) != BedPart.HEAD || bs.getValue(BedBlock.OCCUPIED) || level.isRainingAt(st.bedPos.above()))
 					|| st.laidAt != null && st.f.position().distanceToSqr(st.laidAt) > 1) {
 					if (idle) st.noSleepUntil = Life.now + 1200;          // (woken by something, not by you: up a minute at least)
 					Life.end(st); continue;
@@ -133,8 +133,6 @@ final class Idle {
 					st.seatKind = spot.kind().equals("ledge") ? "ground" : spot.kind(); st.edge = !Float.isNaN(spot.yaw()); st.seatYaw = spot.yaw();
 					Life.go(st, spot.pos(), 0.5, 0.7);
 				}
-			} else if (r < 0.0225 && r >= 0.0205 && Habits.may(st, "lounge") && Lounge.out(level, st, p)) {   // on its back, its feet up; or its front, with a book
-				Habits.did(st, "lounge");
 			} else if (r < 0.021 && st.r.naps() && Life.now - pp.idleSince > 1200 && sunny(level, st.f.blockPosition()) && Habits.may(st, "nap")) {   // a nap in the sun
 				Habits.did(st, "nap");
 				Life.begin(st, "nap", 900);
@@ -184,6 +182,8 @@ final class Idle {
 	/** to bed: one near that it fits and nobody has, else down where it stands */
 	private static void turnIn(ServerLevel level, ServerPlayer p, Life.S st, List<Life.S> crew) {
 		BlockPos bed = fitsOnBed(st) ? findFreeBed(level, p.blockPosition(), 10, crew) : null;
+		if (bed != null && level.isRainingAt(bed.above())) bed = null;
+		if (bed == null && level.isRainingAt(st.f.blockPosition().above())) return;               // (never fall asleep outdoors in open rain!)
 		long night = level.getDefaultClockTime() / 24000L;
 		boolean say = st.owner != null && Bonds.of(p.getUUID(), st.r.key).lastBedSay != night;       // (good night, once a night)
 		if (say) Bonds.of(p.getUUID(), st.r.key).lastBedSay = night;

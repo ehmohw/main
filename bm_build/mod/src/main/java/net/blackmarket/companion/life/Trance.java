@@ -38,10 +38,17 @@ public final class Trance {
 	private static final Map<TamableAnimal, T> ON = new HashMap<>();
 	private static boolean mine;                                    // (a line of ours: let through)
 	private static final Map<String, String[]> HEADS = new HashMap<>();
-	static void stopping() { ON.clear(); }
+	static void stopping() { ON.clear(); SEEN.clear(); }
 
 	/** (Chatter) one that's gone under says only what we give it */
 	static boolean mute(Entity host) { return !mine && host.entityTags().contains(TAG); }
+
+	public static boolean active(TamableAnimal f) {
+		if (f == null) return false;
+		if (f.entityTags().contains(TAG)) return true;
+		T t = ON.get(f);
+		return t != null && Life.now < t.until;
+	}
 
 	/** (CallFunctionMixin) the watch used: true if it was held up to one of p's followers - the pack's own (freezing what it's pointed at) isn't run */
 	public static boolean watch(ServerPlayer p) {
@@ -52,16 +59,45 @@ public final class Trance {
 	}
 
 	/** (Touch) ...or right up against it */
-	static boolean held(ServerPlayer p, TamableAnimal f) { if (!Roster.ready() || Crew.info(f) == null || f.entityTags().contains("bm.ffpet")) return false; swing(p, f); return true; }
+	static boolean held(ServerPlayer p, TamableAnimal f) {
+		if (!Roster.ready() || Crew.info(f) == null) return false;
+		if (f.entityTags().contains("bm.ffpet") && !Rooms.yours(p, f)) return false;
+		swing(p, f);
+		return true;
+	}
 
 	/** (CallFunctionMixin) ...and it never freezes a follower, whoever's */
 	public static boolean spared(Entity e) { return e instanceof TamableAnimal && Followers.isPackFollower(e); }
 
+	private static void releaseHeld(TamableAnimal f) {
+		if (f == null) return;
+		Life.S st = Life.STATES.get(f);
+		if (st != null) {
+			st.moveTo = null; st.moveToE = null;
+			f.getNavigation().stop();
+			if (!st.carried.isEmpty()) Life.drop(st);
+		}
+		for (Rooms.Live l : Rooms.LIVE.values()) if (l.host == f) {
+			if (l.prop != null) {
+				if (!l.prop.done) l.prop.discard();
+				l.prop = null;
+			}
+			if (!l.task.isEmpty()) Rooms.stop(l);
+			l.nextAct = Math.max(l.nextAct, Life.now + 120);
+		}
+		for (var it = Props.ALL.iterator(); it.hasNext(); ) {
+			Props.Prop pr = it.next();
+			if (pr.holder == f && !pr.done) { pr.discard(); it.remove(); }
+		}
+	}
+
 	private static TamableAnimal aimed(ServerPlayer p) {
 		Vec3 eye = p.getEyePosition(), dir = p.getLookAngle();
 		TamableAnimal best = null; double near = 10;
-		for (TamableAnimal f : Crew.mine(p, 10)) {
-			if (f.entityTags().contains("bm.ffpet")) continue;
+		for (TamableAnimal f : Life.STATES.keySet()) {
+			if (f.level() != p.level() || f.isRemoved() || f.distanceTo(p) > 10) continue;
+			if (f.getOwner() != p && !Rooms.yours(p, f)) continue;
+			if (f.entityTags().contains("bm.ffpet") && !Rooms.yours(p, f)) continue;
 			for (double h = 0.2; h <= 2.2; h += 0.4) {
 				Vec3 to = f.position().add(0, h, 0).subtract(eye);
 				double along = to.dot(dir);
@@ -99,7 +135,9 @@ public final class Trance {
 	}
 
 	private static void under(ServerPlayer p, TamableAnimal f, T t) {
+		releaseHeld(f);
 		t.deep = true; t.until = Integer.MAX_VALUE; t.say = Life.now + 160; t.sway = Life.now;
+		if (Life.STATES.get(f) instanceof Life.S st && st.lying == 0) f.setInSittingPose(false);
 		f.addTag(TAG); f.addTag("bm.lfz");                          // (lfz: the pack's own fidgets leave it be)
 		say(p, f, "w.under", Chatter.Kind.URGENT, null);
 		Speech.note(p, f, Component.literal("pet to wake").withColor(0xC8A0FF));
@@ -109,24 +147,32 @@ public final class Trance {
 	}
 	private static final List<Object[]> SEEN = new ArrayList<>();
 
-	/** (Touch) petted: true if that's what woke it */
 	static boolean wake(ServerPlayer p, TamableAnimal f) {
 		if (!f.entityTags().contains(TAG)) return false;
 		T t = ON.get(f);
 		clear(f, t);
 		ON.remove(f);
+		for (Rooms.Live l : Rooms.LIVE.values()) if (l.host == f) {
+			if (l.task.equals("ft:tidy") || l.task.equals("ft:socks")) Rooms.stop(l);
+			l.nextAct = Life.now + 40;
+		}
 		Life.S st = Life.STATES.get(f);
-		if (st != null) { Life.gesture(f, "shake", 26, p.getId()); Life.face(f, st.r, "surprised", 40); }
+		if (st != null) {
+			st.moveTo = null; st.moveToE = null;
+			if (!Footwear.swapping(f) && !Barefoot.posed(f)) f.removeTag("bm.lfz");
+			Life.gesture(f, "shake", 26, p == null ? -1 : p.getId());
+			Life.face(f, st.r, "surprised", 40);
+		} else f.removeTag("bm.lfz");
 		Life.particles(f, "minecraft:poof", 6); Life.particles(f, "minecraft:heart", 2);
 		Life.at(f, "playsound minecraft:block.note_block.chime player @a[distance=..16] ~ ~ ~ 1 1.6");
-		say(p, f, "w.woke", Chatter.Kind.URGENT, null);
+		if (p != null) say(p, f, "w.woke", Chatter.Kind.URGENT, null);
 		return true;
 	}
 
 	private static void clear(TamableAnimal f, T t) {
 		f.removeTag(TAG);
 		Life.S st = Life.STATES.get(f);
-		if (st == null || st.lying == 0 && !Life.minds(st.act)) f.removeTag("bm.lfz");
+		if (st == null || st.lying == 0 && !Life.minds(st.act) && !Barefoot.posed(f) && !Footwear.swapping(f) && !FootSpa.active(f)) f.removeTag("bm.lfz");
 		if (t != null) for (Display.ItemDisplay d : t.heads) if (d.isAlive()) face(d, false);
 	}
 
@@ -183,13 +229,14 @@ public final class Trance {
 			var i = Crew.info(f);
 			if (i == null) { it.remove(); continue; }
 			if (Life.now - t.looked > 20) { t.looked = Life.now; t.heads = heads(f, i.key()); }
-			boolean on = Life.now < t.until;
-			for (Display.ItemDisplay d : t.heads) if (d.isAlive()) face(d, on);
 			ServerPlayer p = t.owner == null ? null : s.getPlayerList().getPlayer(t.owner);
 			Life.S st = Life.STATES.get(f);
+			boolean on = (st == null || st.lying == 0) && Life.now < t.until;
+			for (Display.ItemDisplay d : t.heads) if (d.isAlive()) face(d, on);
 			if (t.deep) {
+				if (!f.entityTags().contains("bm.lfz")) f.addTag("bm.lfz");
 				if (st != null && !st.act.isEmpty()) Life.end(st);
-				if (st != null && Life.now >= t.sway && !Life.busy(st)) { t.sway = Life.now + 100; Life.gesture(f, "dance_sway", 104, -1); }
+				if (st != null && Life.now >= t.sway && !Life.busy(st)) { t.sway = Life.now + 110; Life.gesture(f, "zombie", 120, -1); }
 				if (Life.now % 12 == 0 && f.level() instanceof ServerLevel) Life.particles(f, "minecraft:enchant", 1);
 				if (p != null && Life.now >= t.say) { t.say = Life.now + 260 + f.getRandom().nextInt(240); if (p.distanceTo(f) < 20 && Chatter.still(p)) say(p, f, "w.deep", Chatter.Kind.ANSWER, null); }
 			} else if (!on && !t.shook) {

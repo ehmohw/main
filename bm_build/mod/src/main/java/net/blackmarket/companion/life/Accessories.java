@@ -212,6 +212,23 @@ public final class Accessories {
 		return worn.get(owner + "|" + key);
 	}
 
+	/** Regalia suppression: hats/hair accents suppress crowns, scarves/cloaks/backpacks suppress capes, necklaces/scarves/cloaks suppress medals. */
+	public static boolean suppressesCrown(Entity e) {
+		if (!(e instanceof TamableAnimal f)) return false;
+		Map<String, String> m = wornOf(f);
+		return m != null && (m.containsKey(Slot.HAT.id) || m.containsKey(Slot.HAIR.id));
+	}
+	public static boolean suppressesCape(Entity e) {
+		if (!(e instanceof TamableAnimal f)) return false;
+		Map<String, String> m = wornOf(f);
+		return m != null && (m.containsKey(Slot.SCARF.id) || m.containsKey(Slot.BACK.id));
+	}
+	public static boolean suppressesMedal(Entity e) {
+		if (!(e instanceof TamableAnimal f)) return false;
+		Map<String, String> m = wornOf(f);
+		return m != null && (m.containsKey(Slot.NECK.id) || m.containsKey(Slot.SCARF.id));
+	}
+
 	private record Target(Display.ItemDisplay bone, String role) {}
 
 	private static Target targetBone(TamableAnimal f, Roster.F r, Slot slot, java.util.Collection<? extends Entity> parts) {
@@ -508,7 +525,7 @@ public final class Accessories {
 			Rooms.Live mine = null;
 			for (Rooms.Live l : Rooms.LIVE.values()) {
 				if (l.scan != null && l.r.owner.equals(p.getUUID().toString()) && l.r.dim.equals(lv.dimension().identifier().toString()) && (l.scan.cells.contains(hit.getBlockPos()) || l.scan.cells.contains(hit.getBlockPos().relative(hit.getDirection())))) {
-					if (Barefoot.goes(l.r.key) && !RoomShoes.disabled()) return InteractionResult.PASS;   // [feet]
+					if (Barefoot.goes(l.r.key) && RoomShoes.hasRack(l.r.owner, l.r.key)) return InteractionResult.PASS;   // [feet] (with rack: Laundry opens sock drawer; without rack: Accessories Hub opens with Socks/Polish hidden!)
 					if (mine == null && l.host != null) mine = l;
 				}
 			}
@@ -520,6 +537,40 @@ public final class Accessories {
 		});
 	}
 
+	/** Per-follower cooldown so accessory swap animations finish before another change begins. */
+	private static final Map<String, Integer> COOLDOWN = new HashMap<>();
+	static boolean cooling(String owner, String key, ServerPlayer p, String name) {
+		if (owner == null || key == null) return false;
+		Integer until = COOLDOWN.get(owner + "|" + key);
+		if (until != null && Life.now < until) {
+			if (p != null) p.sendOverlayMessage(Component.literal(name + " is still finishing the last change...").withColor(0xFFE08A));
+			return true;
+		}
+		return false;
+	}
+	static void markSwap(String owner, String key, int ticks) {
+		if (owner != null && key != null) COOLDOWN.put(owner + "|" + key, Life.now + ticks);
+	}
+	private static void animateSlot(Life.S st, Slot slot, boolean equip) {
+		if (st == null) return;
+		int dur;
+		String gesture;
+		String particle;
+		double py;
+		String pitch = equip ? "1.45" : "1.1";
+		switch (slot.id) {
+			case "hat", "hair" -> { gesture = "nod"; dur = 30; particle = "minecraft:poof"; py = 1.75; }
+			case "neck", "scarf" -> { gesture = "nod"; dur = 32; particle = "minecraft:cloud"; py = 1.35; }
+			case "back" -> { gesture = "spin"; dur = 34; particle = "minecraft:cloud"; py = 1.05; }
+			case "buddy" -> { gesture = "cheer"; dur = 30; particle = equip ? "minecraft:heart" : "minecraft:poof"; py = 1.5; }
+			case "wrist" -> { gesture = "wave"; dur = 28; particle = "minecraft:poof"; py = 1.0; }
+			default -> { gesture = "bow"; dur = 30; particle = "minecraft:poof"; py = 0.95; }
+		}
+		if (!Life.busy(st) && st.lying == 0) Life.gesture(st.f, gesture, dur, -1);
+		Life.at(st.f, String.format(java.util.Locale.ROOT, "particle %s ~ ~%.2f ~ 0.18 0.10 0.18 0.02 %d", particle, py, equip ? 6 : 4));
+		Life.at(st.f, "playsound minecraft:item.armor.equip_leather neutral @a[distance=..10] ~ ~ ~ 0.6 " + pitch);
+		if (equip) Life.face(st.f, st.r, "happy", 70);
+	}
 	private static boolean handed(ServerPlayer p, Entity target, String key) {
 		Life.S st = null; double bd = 2.5 * 2.5;
 		for (Life.S o : Life.STATES.values()) {
@@ -530,6 +581,7 @@ public final class Accessories {
 		if (st == null || st.f.getOwner() != p && !Rooms.yours(p, st.f)) return false;
 		ItemDef d = ALL.get(key);
 		if (st.lying != 0) { p.sendOverlayMessage(Component.literal(st.r.name + " is asleep.").withColor(0xC8B090)); return true; }
+		if (cooling(p.getUUID().toString(), st.r.key, p, st.r.name)) return true;
 		if (!fits(st.f, d.slot)) {
 			p.sendOverlayMessage(Component.literal(st.r.name + " can't wear " + d.slot.label.toLowerCase(java.util.Locale.ROOT) + ".").withColor(0xC8B090));
 			return true;
@@ -539,6 +591,16 @@ public final class Accessories {
 		String line = Dangers.word(st.r.key, "ac.on");
 		if (line != null) Words.say(p, st.f, line, Chatter.Kind.ANSWER, "", "");
 		return true;
+	}
+
+	/** Returns the home resident if present, otherwise the active field follower matching this room's owner & key. */
+	static TamableAnimal liveTarget(Rooms.Live l) {
+		if (l == null) return null;
+		if (l.host != null && !l.host.isRemoved()) return l.host;
+		for (Life.S st : Life.STATES.values()) {
+			if (!st.f.isRemoved() && st.r.key.equals(l.r.key) && st.f.getOwner() != null && st.f.getOwner().getUUID().toString().equals(l.r.owner)) return st.f;
+		}
+		return null;
 	}
 
 	private static void wear(Life.S st, Slot slot, String key) {
@@ -551,9 +613,9 @@ public final class Accessories {
 			worn.computeIfAbsent(w, k -> new HashMap<>()).put(slot.id, key);
 		}
 		dirty = true;
-		if (!Life.busy(st)) Life.gesture(st.f, "nod", 20, -1);
-		Life.at(st.f, "playsound minecraft:item.armor.equip_leather neutral @a[distance=..10] ~ ~ ~ 0.5 " + (key == null ? "1.2" : "1.5"));
-		if (key != null) Life.face(st.f, st.r, "happy", 80);
+		markSwap(w.substring(0, w.indexOf('|')), st.r.key, 34);
+		animateSlot(st, slot, key != null);
+		net.blackmarket.companion.body.Regalia.now(st.f);
 	}
 
 	// ---------------------------------------------------------------- two-level hub -> category drawer UI
@@ -566,12 +628,16 @@ public final class Accessories {
 		Map<String, String> m = wornOf(l.r.owner, l.r.key);
 		int total = m == null ? 0 : m.size();
 		String gl = l.host == null ? null : Eyewear.on(l.host);
-		boolean hasSocks = Barefoot.goes(l.r.key) && !RoomShoes.disabled();   // [feet]
+		boolean hasSocks = Barefoot.goes(l.r.key) && RoomShoes.hasRack(l.r.owner, l.r.key);   // [feet]
 
 		List<ActionButton> a = new ArrayList<>();
 		if (hasSocks) {   // [feet]
 			Laundry.at(p, l);   // [feet]
 			a.add(Hearts.btn(Component.literal("Socks").withColor(0xFF9AC8), "Pick socks from " + name + "'s drawer, or ask to take shoes/socks off.", Laundry.CODE, 200));   // [feet]
+		}   // [feet]
+		if (hasSocks && RoomShoes.polishMenuOn()) {   // [feet]
+			PolishMenu.at(p, l);   // [feet]
+			a.add(Hearts.btn(Component.literal("Polish & Jewelry").withColor(0xFFB8E0), "Customize " + name + "'s nail polish, finishes, patterns, toe accents, and jewelry.", PolishMenu.CODE, 200));   // [feet]
 		}   // [feet]
 		if (l.host != null && Eyewear.fits(l.host)) {
 			Eyewear.at(p, l);
@@ -655,10 +721,12 @@ public final class Accessories {
 			Map<String, String> m = wornOf(l.r.owner, l.r.key);
 			String k = m == null ? null : m.get(tab.id);
 			if (k == null || !ALL.containsKey(k)) { page(p, l, tab); return true; }
-			Life.S st = l.host == null ? null : Life.STATES.get(l.host);
+			TamableAnimal tgt = liveTarget(l);
+			Life.S st = tgt == null ? null : Life.STATES.get(tgt);
 			if (st != null && st.lying != 0) { p.sendOverlayMessage(Component.literal(l.info().name() + " is asleep.").withColor(0xC8B090)); return true; }
+			if (cooling(l.r.owner, l.r.key, p, l.info().name())) { page(p, l, tab); return true; }
 			if (st != null) wear(st, tab, null);
-			else { m.remove(tab.id); if (m.isEmpty()) worn.remove(l.r.owner + "|" + l.r.key); dirty = true; }
+			else { m.remove(tab.id); if (m.isEmpty()) worn.remove(l.r.owner + "|" + l.r.key); dirty = true; markSwap(l.r.owner, l.r.key, 34); }
 			page(p, l, tab);
 			return true;
 		}
@@ -667,15 +735,19 @@ public final class Accessories {
 			String w = l.r.owner + "|" + l.r.key;
 			Map<String, String> m = worn.get(w);
 			boolean hasAcc = m != null && !m.isEmpty();
-			boolean hasGl = (l.host != null ? Eyewear.on(l.host) : null) != null;
+			TamableAnimal tgt = liveTarget(l);
+			boolean hasGl = (tgt != null ? Eyewear.on(tgt) : null) != null;
 			if (!hasAcc && !hasGl) { hub(p, l); return true; }
-			Life.S st = l.host == null ? null : Life.STATES.get(l.host);
+			Life.S st = tgt == null ? null : Life.STATES.get(tgt);
 			if (st != null && st.lying != 0) { p.sendOverlayMessage(Component.literal(l.info().name() + " is asleep.").withColor(0xC8B090)); return true; }
+			if (cooling(l.r.owner, l.r.key, p, l.info().name())) { hub(p, l); return true; }
 			if (hasAcc) { worn.remove(w); dirty = true; }
 			if (hasGl) Eyewear.clear(l, st);
+			markSwap(l.r.owner, l.r.key, 38);
 			if (st != null) {
-				if (!Life.busy(st)) Life.gesture(st.f, "nod", 20, -1);
-				Life.at(st.f, "playsound minecraft:item.armor.equip_leather neutral @a[distance=..10] ~ ~ ~ 0.5 1.2");
+				if (!Life.busy(st)) Life.gesture(st.f, "spin", 36, -1);
+				Life.particles(st.f, "minecraft:cloud", 8);
+				Life.at(st.f, "playsound minecraft:item.armor.equip_leather neutral @a[distance=..10] ~ ~ ~ 0.65 1.15");
 			}
 			p.sendOverlayMessage(Component.literal("Took off all of " + l.info().name() + "'s accessories.").withColor(0x9AD0FF));
 			hub(p, l);
@@ -686,9 +758,11 @@ public final class Accessories {
 			int idx = n - 20;
 			if (idx >= items.size()) return true;
 			ItemDef d = items.get(idx);
-			Life.S st = l.host == null ? null : Life.STATES.get(l.host);
+			TamableAnimal tgt = liveTarget(l);
+			Life.S st = tgt == null ? null : Life.STATES.get(tgt);
 			if (st != null && st.lying != 0) { p.sendOverlayMessage(Component.literal(l.info().name() + " is asleep.").withColor(0xC8B090)); return true; }
-			if (l.host != null && !fits(l.host, tab)) { p.sendOverlayMessage(Component.literal(l.info().name() + " can't wear " + tab.label.toLowerCase(java.util.Locale.ROOT) + ".").withColor(0xC8B090)); return true; }
+			if (tgt != null && !fits(tgt, tab)) { p.sendOverlayMessage(Component.literal(l.info().name() + " can't wear " + tab.label.toLowerCase(java.util.Locale.ROOT) + ".").withColor(0xC8B090)); return true; }
+			if (cooling(l.r.owner, l.r.key, p, l.info().name())) { page(p, l, tab); return true; }
 			load();
 			String w = l.r.owner + "|" + l.r.key;
 			Map<String, String> m = worn.get(w);
@@ -704,6 +778,7 @@ public final class Accessories {
 				if (nextKey == null) { if (m != null) { m.remove(tab.id); if (m.isEmpty()) worn.remove(w); } }
 				else worn.computeIfAbsent(w, k -> new HashMap<>()).put(tab.id, nextKey);
 				dirty = true;
+				markSwap(l.r.owner, l.r.key, 34);
 				Life.at(p, "playsound minecraft:item.armor.equip_leather neutral @a[distance=..10] ~ ~ ~ 0.5 1.4");
 			}
 			p.sendOverlayMessage(Component.literal(nextKey == null ? "Took the " + d.name + " off " + l.info().name() + "." : "Put the " + d.name + " on " + l.info().name() + ".").withColor(d.color));

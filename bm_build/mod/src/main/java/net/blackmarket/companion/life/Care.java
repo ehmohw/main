@@ -43,6 +43,7 @@ final class Care {
 	/** (RoomLife.choose) which it'll do now, or null */
 	static String choose(ServerLevel lv, Rooms.Live l, Life.S st) {
 		if ("lightbringer".equals(l.r.key)) return null;
+		if (RoomLife.petLike(l.r.key)) return can(st) && Life.chance(0.35) ? (Life.chance(0.5) ? "stretch" : "yawn") : null;
 		String w = when(lv, l);
 		if (w == null || st.lying != 0 || !Life.chance(0.45)) return null;
 		java.util.List<String> k = new java.util.ArrayList<>();
@@ -61,6 +62,7 @@ final class Care {
 	static boolean may(Rooms.Live l, Life.S st, String what) {
 		if ("lightbringer".equals(l.r.key)) return false;
 		if (what.equals("stretch") || what.equals("yawn")) return can(st);
+		if (RoomLife.petLike(l.r.key)) return false;
 		if (what.equals("cream")) return feet(l, st) && can(st);   // [feet]
 		if (what.equals("teeth")) return st.lying == 0 && Dangers.has(l.r.key, "sc.teeth");
 		if (what.equals("lift")) return WEIGHTS.containsKey(l.r.key) && Dangers.has(l.r.key, "sc.lift") && can(st);
@@ -327,8 +329,8 @@ final class Care {
 		if (o.fly != null) o.fly.discard();
 		if (st.f.isRemoved()) return;
 		for (String h : o.hid) Seat.show(st.f, h, true);
-		if (st.lying == 0) st.f.removeTag("bm.lfz");
-		Life.gesture(st.f, "stop", 0, -1);
+		if (st.lying == 0 && !Trance.active(st.f) && !Barefoot.posed(st.f) && !FootSpa.active(st.f)) st.f.removeTag("bm.lfz");
+		if (!Trance.active(st.f)) Life.gesture(st.f, "stop", 0, -1);
 		if (o.what.equals("blush")) Life.face(st.f, st.r, "blush", 200);
 	}
 }

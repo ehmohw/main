@@ -34,12 +34,12 @@ final class RoomShoes {
 		Map<String, Long> ran = new HashMap<>(), out = new HashMap<>(), flowerDay = new HashMap<>();
 		Map<String, Integer> tread = new HashMap<>(), serial = new HashMap<>(), finish = new HashMap<>(), jewel = new HashMap<>();
 		Map<String, String> leg = new HashMap<>();
-		Map<String, Integer> polish = new HashMap<>();
-		Set<String> gold = new HashSet<>();
+		Map<String, Integer> polish = new HashMap<>(), third = new HashMap<>(), fourth = new HashMap<>(), pattern = new HashMap<>(), accentMask = new HashMap<>();
+		Set<String> gold = new HashSet<>(), polishLock = new HashSet<>(), jewelUnlocked = new HashSet<>();
 		Map<String, Nails> nails = new HashMap<>();
 		Map<String, Integer> second = new HashMap<>();
 		Map<String, Used> used = new HashMap<>();
-		boolean off;
+		boolean off, polishMenu;
 	}
 	/** how many days it's gone about barefoot at home, and the last of them; and whether it's been and got its own gold */
 	private static final class Used { int days; long last = -1; boolean own; }
@@ -55,7 +55,7 @@ final class RoomShoes {
 	static void load(MinecraftServer s) {
 		file = s.getWorldPath(LevelResource.ROOT).resolve("data").resolve("bmcompanion_feet.json");
 		data = new Data(); dirty = false; AT.clear(); server = s;
-		try { if (Files.exists(file)) { Data d = GSON.fromJson(Files.readString(file), Data.class); if (d != null && d.polish != null && d.gold != null && d.nails != null) data = d; if (data.basket == null) data.basket = new HashMap<>(); if (data.second == null) data.second = new HashMap<>(); if (data.used == null) data.used = new HashMap<>(); if (data.open == null || data.up == null || data.inside == null || data.worn == null) { data.open = new HashSet<>(); data.up = new HashSet<>(); data.inside = new HashSet<>(); data.worn = new HashMap<>(); } if (data.socks == null) data.socks = new HashMap<>(); if (data.ran == null) data.ran = new HashMap<>(); if (data.out == null || data.tread == null || data.serial == null || data.leg == null) { data.out = new HashMap<>(); data.tread = new HashMap<>(); data.serial = new HashMap<>(); data.leg = new HashMap<>(); } if (data.finish == null) data.finish = new HashMap<>(); if (data.jewel == null) data.jewel = new HashMap<>(); if (data.flowerDay == null) data.flowerDay = new HashMap<>(); if (data.bell == null) data.bell = new HashSet<>(); if (data.stirrup == null) data.stirrup = new HashSet<>(); if (data.lace == null) data.lace = new HashSet<>(); } }
+		try { if (Files.exists(file)) { Data d = GSON.fromJson(Files.readString(file), Data.class); if (d != null && d.polish != null && d.gold != null && d.nails != null) data = d; if (data.basket == null) data.basket = new HashMap<>(); if (data.second == null) data.second = new HashMap<>(); if (data.third == null) data.third = new HashMap<>(); if (data.fourth == null) data.fourth = new HashMap<>(); if (data.pattern == null) data.pattern = new HashMap<>(); if (data.accentMask == null) data.accentMask = new HashMap<>(); if (data.used == null) data.used = new HashMap<>(); if (data.open == null || data.up == null || data.inside == null || data.worn == null) { data.open = new HashSet<>(); data.up = new HashSet<>(); data.inside = new HashSet<>(); data.worn = new HashMap<>(); } if (data.socks == null) data.socks = new HashMap<>(); if (data.ran == null) data.ran = new HashMap<>(); if (data.out == null || data.tread == null || data.serial == null || data.leg == null) { data.out = new HashMap<>(); data.tread = new HashMap<>(); data.serial = new HashMap<>(); data.leg = new HashMap<>(); } if (data.finish == null) data.finish = new HashMap<>(); if (data.jewel == null) data.jewel = new HashMap<>(); if (data.flowerDay == null) data.flowerDay = new HashMap<>(); if (data.bell == null) data.bell = new HashSet<>(); if (data.stirrup == null) data.stirrup = new HashSet<>(); if (data.lace == null) data.lace = new HashSet<>(); if (data.polishLock == null) data.polishLock = new HashSet<>(); if (data.jewelUnlocked == null) data.jewelUnlocked = new HashSet<>(); } }
 		catch (Exception e) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: followers' nails didn't load: {}", e.toString()); }
 	}
 	static void save() {
@@ -71,7 +71,19 @@ final class RoomShoes {
 
 	/** (Barefoot.command) all of it switched off, for good: kept with the world */
 	static boolean disabled() { return data.off; }
-	static void disable(boolean off) { data.off = off; dirty = true; for (Feet x : AT.values()) { x.coat = null; x.quick = false; x.lookAt = -1000; x.nextShoes = 0; } save(); }
+	static void disable(boolean off) {
+		data.off = off; dirty = true;
+		for (Feet x : AT.values()) { x.coat = null; x.quick = false; x.lookAt = -1000; x.nextShoes = 0; x.racks = List.of(); }
+		// Force immediate room re-scan so floor-level shelves switch cleanly between normal storage shelves (off) and shoe racks (on).
+		for (Rooms.Live l : Rooms.LIVE.values()) l.scanAt = 0;
+		if (off) {
+			Rack.stopping();
+			Footwear.lockoutAll();
+		} else {
+			Footwear.racks();
+		}
+		save();
+	}
 
 	/** what's on somebody's toenails (0: nothing): at home, or out on a beach, till it's changed */
 	static int polish(String owner, String key) { return data.polish.getOrDefault(owner + "|" + key, 0); }
@@ -80,6 +92,22 @@ final class RoomShoes {
 	 * The owner: "after a follower has gone barefoot in their room enough times, they may start experimenting with alternate toenail polish color designs, new vivid colors, or pastels. They will also apply lotion more often and get their own anklets. they will be excited to show off the new designs". For the ones with words for it (sh.bold)
 	 */
 	static final int BOLD = 4, OWN = 7;
+	static boolean polishMenuOn() { return !disabled() && data.polishMenu; }
+	static void setPolishMenu(boolean on) { data.polishMenu = on; dirty = true; save(); }
+	/** True only when the follower currently has a live shoe rack in their room (removing all racks locks out barefoot/footwear content while preserving saved progression). */
+	static boolean hasRack(String owner, String key) { return !disabled() && owner != null && key != null && data.up.contains(owner + "|" + key); }
+	static boolean polishLocked(String owner, String key) { return data.polishLock.contains(owner + "|" + key); }
+	static void setPolishLocked(String owner, String key, boolean on) { if (on ? data.polishLock.add(owner + "|" + key) : data.polishLock.remove(owner + "|" + key)) dirty = true; }
+	static boolean jewelUnlocked(String owner, String key) { return data.jewelUnlocked.contains(owner + "|" + key) || data.gold.contains(owner + "|" + key) || peak(owner, key); }
+	static void unlockJewel(String owner, String key) { if (data.jewelUnlocked.add(owner + "|" + key)) dirty = true; }
+	static int pattern(String owner, String key) { return data.pattern.getOrDefault(owner + "|" + key, 0); }
+	static void setPattern(String owner, String key, int p) { String id = owner + "|" + key; if (p <= 0) data.pattern.remove(id); else data.pattern.put(id, p); dirty = true; }
+	static int third(String owner, String key) { return data.third.getOrDefault(owner + "|" + key, 0); }
+	static void setThird(String owner, String key, int c) { String id = owner + "|" + key; if (c == 0) data.third.remove(id); else data.third.put(id, c); dirty = true; }
+	static int fourth(String owner, String key) { return data.fourth.getOrDefault(owner + "|" + key, 0); }
+	static void setFourth(String owner, String key, int c) { String id = owner + "|" + key; if (c == 0) data.fourth.remove(id); else data.fourth.put(id, c); dirty = true; }
+	static int accentMask(String owner, String key) { return data.accentMask.getOrDefault(owner + "|" + key, 0) & 31; }
+	static void setAccentMask(String owner, String key, int mask) { String id = owner + "|" + key; mask &= 31; if (mask == 0) data.accentMask.remove(id); else data.accentMask.put(id, mask); dirty = true; }
 	static boolean bold(String owner, String key) { Used u = data.used.get(owner + "|" + key); return u != null && u.days >= BOLD && !Barefoot.words(key, "sh.bold").isEmpty(); }
 	static void used(ServerLevel lv, Rooms.Live l) {
 		if (Barefoot.words(l.r.key, "sh.bold").isEmpty()) return;
@@ -95,7 +123,7 @@ final class RoomShoes {
 	static boolean gold(String owner, String key) { return data.gold.contains(owner + "|" + key) || jewel(owner, key) == 1; }
 	static void setGold(String owner, String key, boolean on) {
 		if (on ? data.gold.add(owner + "|" + key) : data.gold.remove(owner + "|" + key)) dirty = true;
-		if (on) setJewel(owner, key, 1);
+		if (on) { setJewel(owner, key, 1); unlockJewel(owner, key); }
 		else if (jewel(owner, key) == 1) setJewel(owner, key, 0);
 	}
 
@@ -175,7 +203,7 @@ final class RoomShoes {
 		n.cut = time() - GROWN[g + 1]; if (n.held >= 0) n.held = g + 1; dirty = true; return true;
 	}
 	/** (Week) after spa night: a fresh coat, if it's barefoot, in one of its favorites */
-	static void pampered(Rooms.Live l) { if (disabled() || !Barefoot.goes(l.r.key) || !Barefoot.off(l.host) || !Barefoot.bare(l.host) && !l.r.key.equals("keeper")) return; Coat c = coat(l); if (c != null && c.color != 0) { setPolish(l.r.owner, l.r.key, c.color); Barefoot.redress(l.host); } }
+	static void pampered(Rooms.Live l) { if (disabled() || !Barefoot.goes(l.r.key) || !hasRack(l.r.owner, l.r.key) || !Barefoot.off(l.host) || !Barefoot.bare(l.host) && !l.r.key.equals("keeper")) return; Coat c = coat(l); if (c != null && c.color != 0) { setPolish(l.r.owner, l.r.key, c.color); Barefoot.redress(l.host); } }
 	/** (/bmcompanion town trim) */
 	static boolean trims(Rooms.Live l) { if (l.host == null || !Barefoot.off(l.host) || nails(l.r.owner, l.r.key).held < 0) return false; of(l).trimNow = true; of(l).nextTrim = 0; l.nextAct = 0; return true; }
 
@@ -206,6 +234,7 @@ final class RoomShoes {
 	}
 	static List<BlockPos> shelves(ServerLevel lv, Rooms.Live l) { return racks(lv, l.scan); }
 	private static List<BlockPos> racks(ServerLevel lv, Rooms.Scan s) {
+		if (disabled()) return List.of();
 		List<BlockPos> all = new ArrayList<>();
 		for (BlockPos c : s.cells) if (lv.getBlockState(c).getBlock() instanceof ShelfBlock && low(lv, c) && s.stands.contains(c.relative(lv.getBlockState(c).getValue(ShelfBlock.FACING)))
 			&& ((ShelfBlockEntity) lv.getBlockEntity(c)).getItems().stream().anyMatch(ItemStack::isEmpty)) all.add(c.immutable());
@@ -223,7 +252,7 @@ final class RoomShoes {
 	/** (Rooms.doing) true while it's about its feet */
 	static boolean doing(ServerLevel lv, Rooms.Live l, Life.S st, ServerPlayer near, boolean close) {
 		if (!l.task.startsWith("ft:")) return false;
-		if (disabled()) { Rooms.stop(l); return true; }
+		if (disabled() || !hasRack(l.r.owner, l.r.key)) { Rooms.stop(l); return true; }
 		TamableAnimal f = l.host; Feet x = of(l);
 		if (Barefoot.posed(f)) return true;
 		if (l.task.equals("ft:hand")) { if (!Footwear.handing(l)) Rooms.stop(l); return true; }                 // (Footwear.hands sees to it)
@@ -276,6 +305,8 @@ final class RoomShoes {
 
 	/** (Footwear) it's just been given those: they stay on a good while */
 	static void keepOn(Rooms.Live l) { of(l).nextShoes = Life.now + 4000 + Rooms.rnd(5000); }
+	/** (Footwear.applyArrived) pause briefly after arriving home in field shoes before animating them off */
+	static void delayNextShoes(Rooms.Live l, int ticks) { Feet x = of(l); x.nextShoes = Math.max(x.nextShoes, Life.now + ticks); x.quick = false; }
 	private static void to(Rooms.Live l, Life.S st, String what, BlockPos at, Vec3 to) { Rooms.task(l, st, what, at, null, 300); Life.go(st, to, 0, 0.65); }
 	/** still on its way there? (Something else may have sent it off somewhere, or stopped it: on it goes) */
 	private static boolean walking(Rooms.Live l, Life.S st, Vec3 to) {
@@ -363,7 +394,7 @@ final class RoomShoes {
 	static boolean soon(Rooms.Live l) { if (l.host == null || !Barefoot.off(l.host)) return false; of(l).nextNails = 1; l.nextAct = 0; return true; }
 	/** (Rooms.live) true if it's off to see to its feet: shoes on the rack as soon as it's home; now and then its nails; and once in a while, shoes on again for a bit. In between it goes about barefoot */
 	static boolean live(ServerLevel lv, Rooms.Live l, Life.S st, ServerPlayer near) {
-		if (disabled() || !Barefoot.goes(l.r.key)) return false;
+		if (disabled() || !Barefoot.goes(l.r.key) || !hasRack(l.r.owner, l.r.key)) return false;
 		TamableAnimal f = l.host; Feet x = of(l);
 		if (l.r.key.equals("keeper") && l.visiting != null) { if (Barefoot.off(f)) Barefoot.leave(f, true); return false; }      // (at home, and on a beach. The owner: "shouldn't have visible feet unless")
 		if (l.r.key.equals("keeper")) {                                                           // (hers come and go with the rack)
@@ -417,6 +448,16 @@ final class RoomShoes {
 			return true;
 		}
 		if (Barefoot.goes(l.r.key) && Footwear.tidyUp(l, st, near)) return true;
+		// Notice own shoes left on the floor and put them neatly back on the rack
+		if (Barefoot.wearer(l.r.key) && Barefoot.onFloor(f) && !racks(lv, l).isEmpty() && st.lying == 0 && Life.chance(0.35)) {
+			for (BlockPos b : racks(lv, l)) {
+				int k = Barefoot.free(lv, b);
+				if (k >= 0 && Barefoot.moveShoesToRack(lv, f, b, k)) {
+					if (near != null && near.distanceTo(f) < 14 && Chatter.quiet(near)) Words.say(near, f, "Oops, left my shoes on the floor — putting them away.", Chatter.Kind.REACT, "happy", "");
+					return true;
+				}
+			}
+		}
 		// Post-adventure sore feet or messy kick-off near door!
 		if (Barefoot.wearer(l.r.key) && FootSteps.isSore(f) && Barefoot.can(st) && st.lying == 0) {
 			if (!racks(lv, l).isEmpty() && Tidy.neat(l.r.key)) {
@@ -461,7 +502,7 @@ final class RoomShoes {
 	static boolean nightOff(ServerLevel lv, Rooms.Live l, Life.S st) {
 		TamableAnimal f = l.host; Feet x = of(l);
 		if (Barefoot.posed(f)) return true;
-		if (disabled() || !Barefoot.wearer(l.r.key) || Barefoot.off(f) || !Barefoot.can(st) || Life.now < x.nextBed) { if (Barefoot.off(f)) x.guest = 3; return false; }
+		if (disabled() || !hasRack(l.r.owner, l.r.key) || !Barefoot.wearer(l.r.key) || Barefoot.off(f) || !Barefoot.can(st) || Life.now < x.nextBed) { if (Barefoot.off(f)) x.guest = 3; return false; }
 		x.nextBed = Life.now + 600; st.moveTo = null;
 		for (int k = 0; k < 8; k++) if (Barefoot.floor(lv, st, l.r.owner, f.position(), f.yBodyRot + 45 * k)) return true;
 		return false;
@@ -469,11 +510,12 @@ final class RoomShoes {
 	/** (Rooms.choose) before bed: always play shoe-removal animation if shod; and if wearing socks & deciding to sleep barefoot, play sock-removal animation too! */
 	static boolean bed(ServerLevel lv, Rooms.Live l, Life.S st) {
 		TamableAnimal f = l.host; Feet x = of(l);
-		if (disabled() || l.visiting != null || st.lying != 0) return false;
+		if (disabled() || !hasRack(l.r.owner, l.r.key) || l.visiting != null || st.lying != 0) return false;
 		if (Barefoot.posed(f)) return true;
-		// 1) Shoes still on -> play shoe-removal animation (onto rack or onto floor beside bed)
-		if (Barefoot.wearer(l.r.key) && !Barefoot.off(f) && Barefoot.can(st) && Life.now >= x.nextBed) {
-			x.nextBed = Life.now + 240;
+		// 1) Shoes still on -> ALWAYS remove them first at home before getting into bed (never skip while waiting on nextBed!)
+		if (Barefoot.wearer(l.r.key) && !Barefoot.off(f) && Barefoot.can(st)) {
+			if (Life.now < x.nextBed) return true;
+			x.nextBed = Life.now + 40;
 			for (BlockPos b : racks(lv, l)) {
 				int k = Barefoot.free(lv, b);
 				if (k < 0 || Life.now < x.cannot.getOrDefault(b, 0)) continue;
@@ -488,9 +530,9 @@ final class RoomShoes {
 			// Fallback if standing cramped right against bed: step to an open floor spot to take shoes off!
 			float[] yaw = new float[1]; Vec3 open = room(l, yaw);
 			if (open != null) { to(l, st, "ft:off", null, open); return true; }
-			return false;
+			return true;
 		}
-		// 2) Shoes off, still wearing socks -> decide whether to sleep barefoot tonight; if so, play sock-removal animation!
+		// 2) Shoes off, still wearing socks -> choose whether to remove socks too!
 		if (Barefoot.goes(l.r.key) && Barefoot.off(f) && Barefoot.sock(f) != null && Life.now >= x.nextBed) {
 			x.nextBed = Life.now + 2400; // decide once per bedtime
 			int grime = Footwear.grime(l.r.owner, l.r.key);
@@ -530,6 +572,7 @@ final class RoomShoes {
 
 	/** what color next: one of its own favorites that isn't on already; at peak progression (OWN), any combo of special finishes & barefoot jewelry! */
 	private static Coat coat(Rooms.Live l) {
+		if (polishLocked(l.r.owner, l.r.key)) return null;
 		List<String> all = Barefoot.words(l.r.key, "sh.colors"), can = new ArrayList<>();
 		int on = polish(l.r.owner, l.r.key);
 		Coat c = new Coat(); c.finish = -1; c.jewel = 0;

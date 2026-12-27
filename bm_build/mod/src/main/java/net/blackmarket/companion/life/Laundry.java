@@ -120,7 +120,7 @@ public final class Laundry {
 			if (level.isClientSide() || !(player instanceof ServerPlayer p) || !(level instanceof ServerLevel lv) || p.isSpectator() || hand != InteractionHand.MAIN_HAND || RoomShoes.disabled()) return InteractionResult.PASS;
 			BlockPos b = hit.getBlockPos(); var s = lv.getBlockState(b);
 			if (s.is(Blocks.LOOM) && !p.isSecondaryUseActive()) {
-				List<Rooms.Live> o = yours(p, lv, b); o.removeIf(l -> !Barefoot.goes(l.r.key));
+				List<Rooms.Live> o = yours(p, lv, b); o.removeIf(l -> !Barefoot.goes(l.r.key) || !RoomShoes.hasRack(l.r.owner, l.r.key));
 				if (o.isEmpty()) return InteractionResult.PASS;
 				Life.at(p, "playsound minecraft:block.barrel.open neutral @a[distance=..10] ~ ~ ~ 0.6 1.3"); if (o.size() == 1) page(p, o.get(0)); else who(p, o); return InteractionResult.SUCCESS;
 			}
@@ -156,6 +156,7 @@ public final class Laundry {
 	}
 	static void at(ServerPlayer p, Rooms.Live l) { PAGE.put(p.getUUID(), l.id); }
 	static void page(ServerPlayer p, Rooms.Live l) {
+		if (!RoomShoes.hasRack(l.r.owner, l.r.key)) return;
 		PAGE.put(p.getUUID(), l.id); String name = l.info().name(); boolean home = l.host != null && l.visiting == null, off = home && (l.r.key.equals("keeper") ? Footwear.kind(l.r.owner, l.r.key).isEmpty() : Barefoot.off(l.host)); Footwear.Sock on = off ? Barefoot.sock(l.host) : null;
 		List<net.minecraft.server.dialog.ActionButton> a = new ArrayList<>();
 		Accessories.at(p, l); a.add(b("← Back to Accessories", 0xFFD098, "Return to accessory categories.", Accessories.CODE + 1));

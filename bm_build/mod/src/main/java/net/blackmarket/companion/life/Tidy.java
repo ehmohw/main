@@ -22,9 +22,13 @@ final class Tidy {
 	private static final Set<String> NEAT = Set.of("pistachio", "leo", "keeper", "omega", "vexis", "ava", "lightbringer", "apo", "chef", "demo", "sovereign", "fishy", "capshun", "kw");
 	private static final class Bit { Props.Prop p; Vec3 at; String by; int since = Life.now; }
 	private static final List<Bit> BITS = new ArrayList<>();
+	private static final java.util.Map<Rooms.Live, Props.Prop> BROOMS = new java.util.WeakHashMap<>();
+	private static final java.util.Map<Rooms.Live, BlockPos> BROOM_POS = new java.util.WeakHashMap<>();
+	private static final java.util.Map<Rooms.Live, Integer> TRIP_CD = new java.util.WeakHashMap<>();
+	static boolean hasBroom(BlockPos b) { return BROOM_POS.values().stream().anyMatch(p -> p.equals(b)); }
 	/** as many as there can ever be, in all the rooms there are; and how long any of them can lie there, whoever's looking (the owner: "ensure they eventually get cleared even without cleaning, to avoid lag") */
 	private static final int MOST = 40, LONGEST = 12000;
-	static void stopping() { for (Bit b : BITS) b.p.discard(); BITS.clear(); }
+	static void stopping() { for (Bit b : BITS) b.p.discard(); BITS.clear(); for (Props.Prop br : BROOMS.values()) if (br != null) br.discard(); BROOMS.clear(); BROOM_POS.clear(); TRIP_CD.clear(); }
 
 	private static final boolean DEBUG = Boolean.getBoolean("bmcompanion.debug");
 	/** Emma could go either way, for the day (the owner: "she may sweep, or she may be messy, she was a spoiled royal after all") */
@@ -35,7 +39,7 @@ final class Tidy {
 	static void drop(ServerLevel lv, Rooms.Live l, Life.S st, String did, boolean asked) {
 		if (neat(l.r.key) || l.visiting != null || !asked && (!l.h.moved || !Life.chance(0.5)) || in(l).size() >= 4) return;
 		// (crumbs and scraps: a cup, a stick or a boot looked like something thrown out, and left lying)
-		String item = did.equals("snack") || did.equals("tea") ? "minecraft:" + Away.FOOD.getOrDefault(l.r.key, "bread") : "minecraft:paper";
+		String item = did.equals("snack") || did.equals("tea") ? "minecraft:" + Away.FOOD.getOrDefault(l.r.key, "bread") : did.equals("read") || did.equals("prone") ? "minecraft:book" : "minecraft:paper";
 		if (item.contains("stew") || item.contains("soup") || item.contains("bottle") || item.contains("bucket") || item.contains("cake")) item = "minecraft:cookie";      // (the owner: "is this a crumb? the bowl right by the slab?")
 		while (BITS.size() >= MOST) { Bit old = BITS.remove(0); old.p.discard(); }
 		int n = item.equals("bm:tea_cup") ? 1 : 1 + Rooms.rnd(2);
@@ -100,7 +104,8 @@ final class Tidy {
 		if (pick.equals("dust") && dustSpot != null) { l.at = dustSpot.block; AIM.put(l, Vec3.atCenterOf(dustSpot.block)); return RoomLife.tidy(l, st, dustSpot.stand); }
 		if (pick.equals("window") && winSpot != null) { l.at = winSpot.block; AIM.put(l, Vec3.atCenterOf(winSpot.block)); return RoomLife.tidy(l, st, winSpot.stand); }
 		l.at = null; AIM.remove(l);
-		return RoomLife.tidy(l, st, Rooms.spot(l));
+		BlockPos bp = BROOM_POS.get(l);
+		return RoomLife.tidy(l, st, bp != null && l.scan.cells.contains(bp) ? Vec3.atBottomCenterOf(bp) : Rooms.spot(l));
 	}
 	private record Spot(BlockPos block, Vec3 stand) {}
 	private static final java.util.Map<Rooms.Live, Vec3> AIM = new java.util.WeakHashMap<>();
@@ -144,6 +149,8 @@ final class Tidy {
 			return 180;
 		}
 		if (!Care.holds(st, "sweep", "bm:home_broom", yaw, 204)) { Life.hold(st, yaw, 200); Life.gesture(l.host, "scribble", 60, -1); }
+		Props.Prop parked = BROOMS.get(l);
+		if (parked != null) { parked.discard(); BROOMS.remove(l); }
 		if (close && Habits.may(l, "ty.do") && RoomLife.say(l, near, true, "ty.do", 0.8)) Habits.did(l, "ty.do");
 		return 200;
 	}
@@ -182,6 +189,45 @@ final class Tidy {
 		}
 	}
 	private static final java.util.Map<Rooms.Live, String> BY = new java.util.WeakHashMap<>();
+
+	private static final java.util.Map<UUID, Rooms.Live> BROOM_CARRY = new java.util.HashMap<>();
+	/** Sneak + right-click a room broom to pick it up; right-click any clear floor block in the room to move it there. */
+	static void initClick() {
+		net.fabricmc.fabric.api.event.player.UseBlockCallback.EVENT.register((player, level, hand, hit) -> {
+			if (level.isClientSide() || hand != net.minecraft.world.InteractionHand.MAIN_HAND || !(player instanceof ServerPlayer p) || p.isSpectator() || !(level instanceof ServerLevel lv)) return net.minecraft.world.InteractionResult.PASS;
+			Rooms.Live carry = BROOM_CARRY.get(p.getUUID());
+			if (carry != null && carry.scan != null) {
+				BlockPos to = hit.getBlockPos().relative(hit.getDirection());
+				if (carry.scan.cells.contains(to) && !Double.isNaN(Holidays.floor(lv, to)) && !Holidays.taken(lv, to, false)) {
+					BROOM_POS.put(carry, to.immutable());
+					Props.Prop old = BROOMS.remove(carry); if (old != null) old.discard();
+					Vec3 at = new Vec3(to.getX() + 0.5, Holidays.floor(lv, to) + 0.5, to.getZ() + 0.5);
+					Props.Prop br = Seat.prop(lv, at, p.getYRot() + 180f, Props.stack("bm:home_broom"));
+					if (br != null) { br.landed = true; BROOMS.put(carry, br); }
+					BROOM_CARRY.remove(p.getUUID());
+					Life.at(p, "playsound minecraft:block.wood.place neutral @a[distance=..10] ~ ~ ~ 0.6 1.2");
+					p.sendOverlayMessage(net.minecraft.network.chat.Component.literal("Broom moved.").withColor(0x8AE08A));
+					return net.minecraft.world.InteractionResult.SUCCESS;
+				}
+				return net.minecraft.world.InteractionResult.PASS;
+			}
+			if (p.isShiftKeyDown()) {
+				BlockPos hitPos = hit.getBlockPos().relative(hit.getDirection());
+				for (var e : BROOM_POS.entrySet()) {
+					Rooms.Live l = e.getKey(); BlockPos bp = e.getValue();
+					if (bp.equals(hitPos) || bp.equals(hit.getBlockPos())) {
+						if (!l.r.owner.equals(p.getUUID().toString())) continue;
+						BROOM_CARRY.put(p.getUUID(), l);
+						Props.Prop old = BROOMS.remove(l); if (old != null) old.discard();
+						p.sendOverlayMessage(net.minecraft.network.chat.Component.literal("Right-click a clear floor spot in the room to move the broom.").withColor(0xFFE08A));
+						Life.at(p, "playsound minecraft:block.wood.hit neutral @a[distance=..10] ~ ~ ~ 0.5 1.3");
+						return net.minecraft.world.InteractionResult.SUCCESS;
+					}
+				}
+			}
+			return net.minecraft.world.InteractionResult.PASS;
+		});
+	}
 
 	/** (RoomLife.end) that's that; and now a word with whoever it was */
 	static void done(ServerLevel lv, Rooms.Live l, Life.S st) {
@@ -227,9 +273,48 @@ final class Tidy {
 		return true;
 	}
 
-	/** (Town, each second) what's been lying about for a couple of days, with nobody looking; and what's in a room that isn't there now */
+	/** (Town, each second) expire old mess, park room brooms, and let followers occasionally trip over floor clutter */
 	static void tick() {
-		if (BITS.isEmpty() || Life.now % 200 >= 20) return;
+		// Park visible brooms in clear corners of rooms with neat followers (never overlapping decor)
+		if (Life.now % 100 < 20) {
+			for (Rooms.Live l : Rooms.LIVE.values()) {
+				if (l.host == null || l.scan == null || !neat(l.r.key) || BROOM_CARRY.containsValue(l) || !(l.host.level() instanceof ServerLevel lv)) continue;
+				if (l.task.equals("ac:tidy") && "sweep".equals(MODE.get(l))) continue;
+				Props.Prop had = BROOMS.get(l);
+				if (had != null && had.e != null && !had.e.isRemoved()) continue;
+				BlockPos spot = BROOM_POS.get(l);
+				if (spot == null || !l.scan.cells.contains(spot) || Double.isNaN(Holidays.floor(lv, spot)) || Holidays.taken(lv, spot, false)) {
+					spot = Holidays.corner(lv, l);
+					if (spot == null) continue;
+					BROOM_POS.put(l, spot);
+				}
+				Vec3 at = new Vec3(spot.getX() + 0.5, Holidays.floor(lv, spot) + 0.5, spot.getZ() + 0.5);
+				Props.Prop br = Seat.prop(lv, at, (spot.hashCode() & 3) * 90f, Props.stack("bm:home_broom"));
+				if (br != null) { br.landed = true; BROOMS.put(l, br); }
+			}
+		}
+		if (BITS.isEmpty()) return;
+		// Occasional trip over floor clutter (books/paper/crumbs), protected against gliding
+		if (Life.now % 20 == 0) {
+			for (Rooms.Live l : Rooms.LIVE.values()) {
+				if (l.host == null || RoomLife.petLike(l.r.key) || !(Life.STATES.get(l.host) instanceof Life.S st)) continue;
+				if (st.lying != 0 || Trance.active(l.host) || Barefoot.posed(l.host) || FootSpa.active(l.host) || Life.rooted(st)) continue;
+				if (Life.now < TRIP_CD.getOrDefault(l, 0)) continue;
+				for (Bit b : BITS) {
+					if (b.p.e == null || b.p.e.level() != l.host.level() || b.at.distanceToSqr(l.host.position()) > 0.75 * 0.75) continue;
+					if (!Life.chance(0.18)) continue;
+					TRIP_CD.put(l, Life.now + 600);
+					st.moveTo = null; l.host.getNavigation().stop(); l.host.setDeltaMovement(Vec3.ZERO);
+					Life.gesture(l.host, "hop", 16, -1);
+					Life.at(l.host, "particle minecraft:poof ~ ~0.1 ~ 0.15 0.05 0.15 0.01 4");
+					if (l.host.level() instanceof ServerLevel lv && lv.getNearestPlayer(l.host, 12) instanceof ServerPlayer p && Chatter.quiet(p)) {
+						Words.say(p, l.host, "Whoa—! Watch where you leave stuff!", Chatter.Kind.REACT, "surprised", "");
+					}
+					break;
+				}
+			}
+		}
+		if (Life.now % 200 >= 20) return;
 		for (Bit b : List.copyOf(BITS)) {
 			boolean gone = b.p.done || b.p.e == null || b.p.e.isRemoved();
 			if (!gone && Life.now - b.since > LONGEST) { b.p.discard(); gone = true; }

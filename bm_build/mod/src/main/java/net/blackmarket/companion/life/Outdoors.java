@@ -124,7 +124,7 @@ final class Outdoors {
 		boolean on = !fight && !pp.sleeping && !level.isRaining() && !level.isDarkOutside() && !Chatter.hushed(p)
 			&& level.dimension() == Level.OVERWORLD && beach(level, p.blockPosition()) && !level.getBiome(p.blockPosition()).value().coldEnoughToSnow(p.blockPosition(), level.getSeaLevel());
 		// (the owner: "Emma can suddenly jerk up if she's lounging at the beach": you'd only to walk a few steps and it was all over. It takes your stopping somewhere to start it; after that you can wander about among them)
-		if (on && (pp.spot == null || Life.now - pp.spotSince <= 160)) { boolean by = false; if (a.shore) for (Life.S st : crew) by |= st.act.equals("shore") && st.f.distanceTo(p) < 15; on = by; }
+		if (on && (pp.spot == null || Life.now - pp.spotSince <= 160)) { boolean by = false; if (a.shore) for (Life.S st : crew) by |= st.act.equals("shore") && st.f.distanceTo(p) < 11.5; on = by; }
 		if (!on) {
 			Barefoot.leaving(p, crew, fight);   // [feet]
 			if (a.shore) { a.shore = false; for (Life.S st : crew) if (st.act.equals("shore")) Life.end(st); if (!a.castle.isEmpty()) a.castleGoes = Life.now + 1200; }

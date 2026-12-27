@@ -55,9 +55,10 @@ final class Touch {
 		//  are how you climb on, and leap or strike from his back. On your Rat Pack, the Pack in your hand does what they do.)
 		// (3.6k: the pocket watch, held right up to one of your followers)
 		UseEntityCallback.EVENT.register((player, level, hand, target, hit) -> {
-			if (level.isClientSide() || hand != InteractionHand.MAIN_HAND || !(player instanceof ServerPlayer p) || !"pocket_watch".equals(ChaosGem.bmId(p.getMainHandItem()))) return InteractionResult.PASS;
+			if (level.isClientSide() || hand != InteractionHand.MAIN_HAND || !(player instanceof ServerPlayer p)) return InteractionResult.PASS;
 			Entity e = target instanceof Interaction i ? owner(i, p) : target;
-			return e instanceof TamableAnimal f && f.getOwner() == p && Trance.held(p, f) ? InteractionResult.SUCCESS : InteractionResult.PASS;
+			if (!(e instanceof TamableAnimal f) || f.getOwner() != p && !Rooms.yours(p, f)) return InteractionResult.PASS;
+			return "pocket_watch".equals(ChaosGem.bmId(p.getMainHandItem())) && Trance.held(p, f) ? InteractionResult.SUCCESS : InteractionResult.PASS;
 		});
 		// (3.7h, the owner: "Right-clicking an unactive follower as they sleep on a bed in their room should wake them up": yours, and one that's out with you, the same)
 		UseEntityCallback.EVENT.register((player, level, hand, target, hit) -> {
@@ -142,11 +143,23 @@ final class Touch {
 	private static final Map<String, String> BOXES = Map.of("bm.kxhit", "bm.kxpet", "bm.aphit", "bm.appet");
 	private static Entity owner(Interaction box, ServerPlayer p) {
 		if (box.getVehicle() != null) return box.getVehicle();
+		// Resolve custom-body relay hitboxes (bm.bhit) for ALL followers (including at-home Ava, Celi, Pearl, etc.)!
+		var body = net.blackmarket.companion.body.Bodies.of(box);
+		if (body != null && body.host instanceof TamableAnimal bh) return bh;
 		for (var b : BOXES.entrySet()) {
 			if (!box.entityTags().contains(b.getKey())) continue;
 			Entity best = null;
-			for (TamableAnimal f : p.level().getEntitiesOfClass(TamableAnimal.class, box.getBoundingBox().inflate(4), f -> f.getOwner() == p && f.entityTags().contains(b.getValue())))
+			for (TamableAnimal f : p.level().getEntitiesOfClass(TamableAnimal.class, box.getBoundingBox().inflate(4), f -> (f.getOwner() == p || Rooms.yours(p, f)) && f.entityTags().contains(b.getValue())))
 				if (best == null || f.distanceToSqr(box) < best.distanceToSqr(box)) best = f;
+			if (best != null) return best;
+		}
+		// Fallback for detached follower click boxes belonging to the player or their at-home residents
+		if (box.entityTags().stream().anyMatch(t -> t.startsWith("bm.") && !t.equals(Footwear.BOX) && !t.equals(Rack.BOX) && !t.equals(Holidays.HIT))) {
+			TamableAnimal best = null; double bd = 2.6 * 2.6;
+			for (TamableAnimal f : p.level().getEntitiesOfClass(TamableAnimal.class, box.getBoundingBox().inflate(2.6), f -> f.isAlive() && (f.getOwner() == p || Rooms.yours(p, f)))) {
+				double d = f.distanceToSqr(box);
+				if (d < bd) { bd = d; best = f; }
+			}
 			if (best != null) return best;
 		}
 		return box;

@@ -75,8 +75,13 @@ final class Unwell {
 		TamableAnimal f = st.f; float low = 0.55f + Math.floorMod(st.r.key.hashCode(), 5) * 0.08f;
 		Life.at(f, "playsound minecraft:entity.fox.sleep neutral @a[distance=..12] ~ ~ ~ 0.6 " + low);
 		if (a.bubble != null) a.bubble.discard();
-		// (its nose: it lies along the way it faces, its middle on its host, its head at the far end from its feet)
-		double half = tall(st) * 0.5 - 0.52, yaw = Math.toRadians(st.laidYaw); Vec3 at = f.position().add(Math.sin(yaw) * half + Math.cos(yaw) * 0.1, 0.60, -Math.cos(yaw) * half + Math.sin(yaw) * 0.1);
+		// Compute the actual lying head world position (the -90° lie-down is client-side in Anim, so server head.getPos() is still standing!)
+		Vec3 base = st.laidAt != null ? st.laidAt : f.position();
+		float h = mouth(st);
+		float t0 = h + 0.35f;
+		Vec3 at = st.lying == 1
+			? base.add(Seat.turned(new org.joml.Vector3f(0.04f, 0.34f, -(h - t0 * 0.5f)), st.laidYaw))
+			: base.add(Seat.turned(new org.joml.Vector3f(0.18f, 0.38f, 0.24f), st.laidYaw));
 		a.bubble = Seat.prop((ServerLevel) f.level(), at, st.laidYaw, Props.stack("minecraft:light_blue_stained_glass")); a.blown = Life.now;
 		if (a.bubble != null) { a.bubble.landed = true; Seat.turn(a.bubble.e, new Quaternionf(), 0.01f, 0); }
 	}

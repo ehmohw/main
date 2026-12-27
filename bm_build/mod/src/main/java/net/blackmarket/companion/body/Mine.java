@@ -33,7 +33,7 @@ public final class Mine {
 			if (again || level.isClientSide() || !(player instanceof ServerPlayer p) || p.isSpectator()) return InteractionResult.PASS;
 			TamableAnimal f = follower(target);
 			if (f == null) return InteractionResult.PASS;
-			if (f.getOwner() == p) { number(p, f); return InteractionResult.PASS; }
+			if (f.getOwner() == p || net.blackmarket.companion.life.Rooms.yours(p, f)) { number(p, f); return InteractionResult.PASS; }
 			TamableAnimal mine = here(p, f);
 			if (mine == null) { net.blackmarket.companion.life.Quips.clicked(p, f); return InteractionResult.PASS; }       // (3.6y: theirs answers you itself)
 			number(p, mine);

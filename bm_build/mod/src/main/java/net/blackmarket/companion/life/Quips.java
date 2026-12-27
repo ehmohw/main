@@ -66,6 +66,18 @@ public final class Quips {
 		return m;
 	}
 
+	private static final Map<java.util.UUID, Integer> KEEP_HUSH = new HashMap<>();
+	/** Called when a follower falls behind with Keep Up (bm.pwkeep) enabled: suppress "bye!" farewell and send catch-up line. */
+	public static void keepLag(ServerPlayer p, net.minecraft.world.entity.Entity e) {
+		if (p == null) return;
+		KEEP_HUSH.put(p.getUUID(), Life.now + 4);
+		if (!(e instanceof TamableAnimal f)) return;
+		var ci = Crew.info(f);
+		if (ci == null || RoomLife.petLike(ci.key()) || ci.key().equals("chaos") || ci.key().equals("gem")) return;
+		String line = ci.key().equals("leo") ? "I'll catch up when you're safe." : "I'll catch up once you're in a safe spot!";
+		raw = true;
+		try { p.sendSystemMessage(Component.literal(ci.name() + ": " + line).withColor(ci.color())); } finally { raw = false; }
+	}
 	/** (from QuipMixin) true: said by the follower instead, so not sent */
 	public static boolean take(ServerPlayer p, Packet<?> packet) {
 		if (raw) return false;
@@ -73,6 +85,10 @@ public final class Quips {
 		if (c == null || !Roster.ready() || p.level().getServer() == null || !p.level().getServer().isSameThread()) return false;
 		if (Rooms.hush(c)) return true;
 		String t = c.getString();
+		if (Life.now <= KEEP_HUSH.getOrDefault(p.getUUID(), -1)) {
+			String low = t.toLowerCase(java.util.Locale.ROOT);
+			if (low.contains("bye") || low.contains("heads home") || low.contains("goes home") || low.contains("farewell") || low.contains("fell behind")) return true;
+		}
 		if (t.contains("In the vault your follower is back on their feet")) return true;             // (said already: vault())
 		int i = t.indexOf(": ");
 		if (i < 2 || i > 28 || t.length() < i + 3 || !names().containsKey(t.substring(0, i))) return false;

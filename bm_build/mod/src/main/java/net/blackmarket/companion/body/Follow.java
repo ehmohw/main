@@ -180,6 +180,8 @@ public final class Follow {
 		}
 		if (o.level() != lvl || o.distanceToSqr(e) > 96 * 96) {
 			boolean seen = OneOfEach.seen(lvl, e.position());                // (3.5z: nobody there: no send-off left standing for when you come back)
+			boolean keep = o.entityTags().contains("bm.pwkeep");
+			if (keep) net.blackmarket.companion.life.Quips.keepLag(o, e);
 			var body = seen || !(e instanceof net.minecraft.world.entity.TamableAnimal t) ? List.<net.minecraft.world.entity.Display>of() : OneOfEach.body(lvl, t);
 			call(f.far, src, o);
 			if (!seen && !e.isAlive()) for (var d : body) d.discard();

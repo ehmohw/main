@@ -54,7 +54,7 @@ final class FootSteps {
 	static final int CLEAN = 0, SANDY = 1, MUD1 = 2, MUD2 = 3, WET = 4, BANDAGE = 5;
 
 	private static final class Track {
-		int state, wetUntil, drySteps, wetPrints, nextReact, nextHabit, nextStub, nextSlide, nextColdToe, lastTickleDay = -1, lastLotionDay = -1;
+		int state, wetUntil, drySteps, wetPrints, nextReact, nextHabit, nextStub, nextSlide, nextColdToe, lastLotionDay = -1;
 		long bandageDay = -1, keepsakeDay = -1;
 		boolean sore, leftStep, trackedWarned;
 		Vec3 lastPos;
@@ -163,6 +163,31 @@ final class FootSteps {
 		return f.is(Blocks.HAY_BLOCK) || f.is(Blocks.MOSS_BLOCK) || f.is(Blocks.PALE_MOSS_BLOCK) || id.endsWith("_wool") || (id.contains("slab") && (id.contains("wool") || id.contains("moss")));
 	}
 
+	/** Chilly-day helper: cold biome, rain/thunder in non-hot biome, night/dawn, high altitude, or winter/late-fall season. */
+	static boolean chilly(ServerLevel lv, BlockPos at) {
+		float temp = lv.getBiome(at).value().getBaseTemperature();
+		if (temp < 0.3f) return true;
+		if ((lv.isRaining() || lv.isThundering()) && temp < 1.2f) return true;
+		long t = lv.getDefaultClockTime() % 24000L;
+		if (t >= 13000 && t <= 23500) return true;
+		if (at.getY() > 120) return true;
+		String s = Holidays.season();
+		return s.equals("xmas") || s.equals("thanks");
+	}
+
+	private static Vec3 footPos(ServerLevel lv, Life.S st, int footIdx) {
+		TamableAnimal f = st.f;
+		if (st.lying == 1) {
+			Vec3 base = st.laidAt != null ? st.laidAt : f.position();
+			return base.add(Seat.turned(new org.joml.Vector3f(footIdx == 0 ? -0.10f : 0.10f, 0.14f, 0.65f), st.laidYaw));
+		}
+		if (!st.sat.isEmpty() && Life.now < st.satEnds) {
+			SitPose.Pose sp = SitPose.read(st.sat, st.r.key, Life.now - st.satAt, lv.getGameTime() % 100000L);
+			if (sp != null) return f.position().add(Seat.turned(new org.joml.Vector3f(sp.foot[footIdx]), st.satYaw));
+		}
+		return f.position().add(Seat.turned(new org.joml.Vector3f(footIdx == 0 ? -0.09f : 0.09f, 0.08f, 0.10f), f.yBodyRot));
+	}
+
 	// ================================================================ every tick (Barefoot.tick)
 	static void tick() {
 		if (RoomShoes.disabled()) return;
@@ -206,14 +231,16 @@ final class FootSteps {
 				}
 			}
 
-			// Beach sand mound while sunbathing on bare sand (no towel!)
+			// Beach sand mound while sunbathing on bare sand (no towel, not lying down!)
 			Barefoot.Pair pair = Barefoot.pair(f);
-			boolean sunOnSand = bare && pair != null && pair.isSun() && !pair.indoors && Towels.at(f) == null
+			boolean sunOnSand = bare && st.lying == 0 && pair != null && pair.isSun() && !pair.indoors && Towels.at(f) == null
 				&& lv.getBlockState(f.blockPosition().below()).is(BlockTags.SAND);
 			if (sunOnSand) {
+				Vec3 basePos = pair.sits() ? pair.sits : f.position();
+				float baseYaw = pair.sits() ? pair.faces : pair.yaw;
 				if (t.sandMound == null || t.sandMound.e == null || t.sandMound.e.isRemoved()) {
-					Vec3 moundAt = f.position().add(Seat.turned(new org.joml.Vector3f(0, 0.02f, 0.44f), pair.yaw));
-					t.sandMound = Seat.prop(lv, moundAt, pair.yaw, Props.stack("bm:sand_mound"));
+					Vec3 moundAt = basePos.add(Seat.turned(new org.joml.Vector3f(0, 0.02f, 0.44f), baseYaw));
+					t.sandMound = Seat.prop(lv, moundAt, baseYaw, Props.stack("bm:sand_mound"));
 					if (t.sandMound != null) { t.sandMound.landed = true; Seat.turn(t.sandMound.e, new Quaternionf(), 0.46f, 0); }
 					t.state = SANDY;
 				}
@@ -232,19 +259,23 @@ final class FootSteps {
 				t.sandMound.discard(); t.sandMound = null;
 			}
 
-			// Wet drips & glitter topcoat sparkles
+			// Wet drips & glitter topcoat sparkles — anchored to the actual seated/lifted/lying foot position!
 			if (bare) {
+				int fi = (Life.now / 14) & 1;
 				if (t.wetUntil > Life.now && Life.now % 14 == 0) {
-					Life.at(f, "particle minecraft:falling_water ~ ~0.18 ~ 0.16 0.06 0.16 0 1");
+					Vec3 fp = footPos(lv, st, fi);
+					Life.at(f, String.format(Locale.ROOT, "particle minecraft:falling_water %.3f %.3f %.3f 0.08 0.04 0.08 0 1", fp.x, fp.y + 0.06, fp.z));
 				}
 				String who = Footwear.who(st);
-				if (who != null && RoomShoes.finish(who, st.r.key) == 3 && pair != null && pair.wigTicks > 0 && Life.now % 6 == 0) {
-					Life.at(f, "particle minecraft:end_rod ~ ~0.14 ~ 0.18 0.06 0.18 0.01 1");
+				if (who != null && RoomShoes.finish(who, st.r.key) == 3 && pair != null && pair.wigTicks > 0 && Life.now % 40 == 0 && Life.chance(0.35)) {
+					Vec3 fp = footPos(lv, st, fi);
+					Life.at(f, String.format(Locale.ROOT, "particle minecraft:dust{color:[1.0,0.96,1.0],scale:0.32} %.3f %.3f %.3f 0.06 0.03 0.06 0 1", fp.x, fp.y + 0.04, fp.z));
 				}
 				// Character-specific barefoot flourishes (Keeper golden motes, Ethereal/Wraithfire Emma energy wisps!)
 				if (Life.now % 18 == 0 && (st.r.key.equals("keeper") || (st.r.key.equals("emma") && Seat.part(f, "legr") instanceof net.minecraft.world.entity.Display.ItemDisplay lg && (Seat.plain(lg).startsWith("ew") || Seat.plain(lg).startsWith("ee"))))) {
-					if (st.r.key.equals("keeper")) Life.at(f, "particle minecraft:wax_on ~ ~0.08 ~ 0.16 0.04 0.16 0.01 1");
-					else Life.at(f, "particle minecraft:dust{color:[0.95,0.42,0.86],scale:0.65} ~ ~0.14 ~ 0.18 0.06 0.18 0.01 2");
+					Vec3 fp = footPos(lv, st, fi);
+					if (st.r.key.equals("keeper")) Life.at(f, String.format(Locale.ROOT, "particle minecraft:wax_on %.3f %.3f %.3f 0.10 0.04 0.10 0.01 1", fp.x, fp.y + 0.05, fp.z));
+					else Life.at(f, String.format(Locale.ROOT, "particle minecraft:dust{color:[0.95,0.42,0.86],scale:0.65} %.3f %.3f %.3f 0.10 0.05 0.10 0.01 2", fp.x, fp.y + 0.08, fp.z));
 				}
 			}
 
@@ -273,6 +304,21 @@ final class FootSteps {
 						Life.face(f, st.r, "happy", 80);
 						ServerPlayer near = lv.getNearestPlayer(f, 14) instanceof ServerPlayer sp ? sp : null;
 						if (near != null && Chatter.quiet(near)) Words.say(near, f, Barefoot.word(st.r.key, "sh.slide"), Chatter.Kind.REACT, "happy", "");
+					}
+				}
+			}
+
+			// Sock reactions in wet/rainy or sandy terrain (strictly Barefoot.goes followers)
+			if (socks && Life.now >= t.nextReact && moved > 0.2 && f.onGround()) {
+				BlockPos sat = f.blockPosition();
+				BlockState sunder = lv.getBlockState(sat.below());
+				boolean swet = lv.getFluidState(sat).is(FluidTags.WATER) || lv.isRainingAt(sat);
+				boolean ssand = sunder.is(BlockTags.SAND);
+				if (swet || ssand) {
+					ServerPlayer near = lv.getNearestPlayer(f, 12) instanceof ServerPlayer sp ? sp : null;
+					if (near != null && Chatter.quiet(near) && Life.chance(0.18)) {
+						t.nextReact = Life.now + 1800 + ThreadLocalRandom.current().nextInt(1200);
+						Words.say(near, f, Barefoot.word(st.r.key, swet ? "sh.wsock" : "sh.ssock"), Chatter.Kind.REACT, "worried", "");
 					}
 				}
 			}
@@ -320,6 +366,21 @@ final class FootSteps {
 			ServerPlayer near = lv.getNearestPlayer(f, 12) instanceof ServerPlayer sp ? sp : null;
 			if (near != null && Chatter.quiet(near)) Words.say(near, f, Barefoot.word(st.r.key, "sh.wipe"), Chatter.Kind.REACT, "happy", "");
 			return;
+		}
+
+		// Barefoot terrain texture comments (strictly Barefoot.goes followers)
+		if (Life.now >= t.nextReact && Life.chance(0.12)) {
+			boolean moss = under.is(Blocks.MOSS_BLOCK) || inBlock.is(Blocks.MOSS_CARPET) || under.is(Blocks.PALE_MOSS_BLOCK);
+			boolean hotSand = under.is(BlockTags.SAND) && lv.getBiome(at).value().getBaseTemperature() >= 1.5f;
+			boolean cold = under.is(BlockTags.SNOW) || inBlock.is(BlockTags.SNOW) || under.is(BlockTags.ICE);
+			String key = moss ? "sh.tmoss" : hotSand ? "sh.thot" : cold ? "sh.tcold" : carpet ? "sh.tcarp" : null;
+			if (key != null) {
+				ServerPlayer near = lv.getNearestPlayer(f, 12) instanceof ServerPlayer sp ? sp : null;
+				if (near != null && Chatter.quiet(near)) {
+					t.nextReact = Life.now + 1800 + ThreadLocalRandom.current().nextInt(1200);
+					Words.say(near, f, Barefoot.word(st.r.key, key), Chatter.Kind.REACT, hotSand || cold ? "surprised" : "happy", "");
+				}
+			}
 		}
 
 		// Update bare sole state from surface
@@ -517,28 +578,7 @@ final class FootSteps {
 		String me = p.getUUID().toString();
 		Track t = of(f);
 
-		// 1. Feather Tickle! (while seated, lounging, sunbathing, or napping barefoot)
-		if (held.is(Items.FEATHER)) {
-			boolean relaxed = f.isInSittingPose() || f.isOrderedToSit() || st.lying != 0 || Lounge.on(st) || Barefoot.posed(f) || FootSpa.active(f);
-			if (!relaxed) {
-				p.sendOverlayMessage(Component.literal("Wait until " + st.r.name + " is sitting or lounging barefoot.").withColor(0xC8B090));
-				return true;
-			}
-			Barefoot.wiggle(f, 3, ShoePose.MODE_STARTLED);
-			if (st.lying == 0 && !Barefoot.posed(f)) Life.gesture(f, "laugh", 50, p.getId());
-			Life.face(f, st.r, "happy", 100);
-			Life.particles(f, "minecraft:heart", 3);
-			Life.at(f, "playsound minecraft:item.brush.brushing.generic neutral @a[distance=..10] ~ ~ ~ 0.45 1.75");
-			Words.say(p, f, Barefoot.word(st.r.key, "sh.tickle"), Chatter.Kind.ANSWER, "happy", "");
-			if (t.lastTickleDay != Ties.today()) {
-				t.lastTickleDay = (int) Ties.today();
-				Memory.gain(st, 2); Hearts.feel(st, 5);
-				Speech.note(p, f, Component.literal("+2 bond").withColor(0xFFAAD8));
-			}
-			return true;
-		}
-
-		// 2. Warm Foot Cream / Lotion (Honey Bottle on seated/lounging barefoot follower)
+		// 1. Warm Foot Cream / Lotion (Honey Bottle on seated/lounging barefoot follower)
 		if (held.is(Items.HONEY_BOTTLE)) {
 			if (st.lying != 0) { p.sendOverlayMessage(Component.literal(st.r.name + " is asleep.").withColor(0xC8B090)); return true; }
 			if (!p.getAbilities().instabuild) { held.shrink(1); Decor.give(p, new ItemStack(Items.GLASS_BOTTLE)); }
@@ -556,123 +596,7 @@ final class FootSteps {
 			}
 			return true;
 		}
-
-		// 3. Player-Chosen Polish (Any Vanilla Dye! Second dye = two-tone alternating toes! White Dye while painted = French Tips!)
-		String dyePath = BuiltInRegistries.ITEM.getKey(held.getItem()).getPath();
-		if (DYE_RGB.containsKey(dyePath)) {
-			if (st.lying != 0) { p.sendOverlayMessage(Component.literal(st.r.name + " is asleep.").withColor(0xC8B090)); return true; }
-			int cur = RoomShoes.polish(me, st.r.key);
-			int rgb = DYE_RGB.get(dyePath);
-			String cname = dyePath.replace("_dye", "").replace('_', ' ');
-			if (dyePath.equals("white_dye") && cur != 0 && RoomShoes.finish(me, st.r.key) != 1) {
-				// Crisp French Tips over existing polish!
-				if (!p.getAbilities().instabuild) held.shrink(1);
-				RoomShoes.setFinish(me, st.r.key, 1);
-				Barefoot.redress(f);
-				Barefoot.wiggle(f, 2, ShoePose.MODE_SPLAY);
-				Life.face(f, st.r, "happy", 90);
-				Life.at(f, "playsound minecraft:item.brush.brushing.generic neutral @a[distance=..10] ~ ~ ~ 0.4 1.7");
-				Words.say(p, f, Barefoot.word(st.r.key, "sh.finish"), Chatter.Kind.ANSWER, "happy", "");
-				p.sendOverlayMessage(Component.literal(st.r.name + " now has French-tip toenails!").withColor(0xFFF4F8));
-				return true;
-			}
-			if (!p.getAbilities().instabuild) held.shrink(1);
-			if (cur != 0 && cur != rgb && RoomShoes.second(me, st.r.key, cur) == cur) {
-				// Second dye creates two-tone alternating-toe design!
-				RoomShoes.setSecond(me, st.r.key, rgb);
-				if (!Barefoot.posed(f)) Barefoot.nails(f, cur, f.yBodyRot);
-				else Barefoot.redress(f);
-				Words.say(p, f, Rooms.with(Barefoot.word(st.r.key, "sh.dye"), "{color}", cname + " two-tone"), Chatter.Kind.ANSWER, "happy", "");
-				p.sendOverlayMessage(Component.literal(st.r.name + " is painting a two-tone " + cname + " design!").withColor(rgb));
-			} else {
-				RoomShoes.setPolishPublic(me, st.r.key, rgb);
-				RoomShoes.setSecond(me, st.r.key, 0);
-				if (!Barefoot.posed(f)) Barefoot.nails(f, rgb, f.yBodyRot);
-				else Barefoot.redress(f);
-				Words.say(p, f, Rooms.with(Barefoot.word(st.r.key, "sh.dye"), "{color}", cname), Chatter.Kind.ANSWER, "happy", "");
-				p.sendOverlayMessage(Component.literal(st.r.name + " is painting her toenails " + cname + "!").withColor(rgb));
-			}
-			return true;
-		}
-
-		// 4. Special Nail Topcoats (plain right-click while barefoot)
-		if (!p.isShiftKeyDown()) {
-			if (held.is(Items.GLOW_INK_SAC)) {
-				if (!p.getAbilities().instabuild) held.shrink(1);
-				if (RoomShoes.polish(me, st.r.key) == 0) RoomShoes.setPolishPublic(me, st.r.key, 0x80F8E8);
-				RoomShoes.setFinish(me, st.r.key, 2);
-				Barefoot.redress(f); Barefoot.wiggle(f, 2, ShoePose.MODE_SPLAY);
-				Life.particles(f, "minecraft:glow", 6);
-				Life.at(f, "playsound minecraft:item.glow_ink_sac.use neutral @a[distance=..10] ~ ~ ~ 0.6 1.3");
-				Words.say(p, f, Barefoot.word(st.r.key, "sh.finish"), Chatter.Kind.ANSWER, "happy", "");
-				p.sendOverlayMessage(Component.literal(st.r.name + " now has glow-in-the-dark toenails!").withColor(0x88FFF0));
-				return true;
-			}
-			if (held.is(Items.AMETHYST_SHARD) && RoomShoes.polish(me, st.r.key) != 0) {
-				if (!p.getAbilities().instabuild) held.shrink(1);
-				RoomShoes.setFinish(me, st.r.key, 3);
-				Barefoot.redress(f); Barefoot.wiggle(f, 2, ShoePose.MODE_SPLAY);
-				Life.particles(f, "minecraft:end_rod", 5);
-				Life.at(f, "playsound minecraft:block.amethyst_block.chime neutral @a[distance=..10] ~ ~ ~ 0.6 1.6");
-				Words.say(p, f, Barefoot.word(st.r.key, "sh.finish"), Chatter.Kind.ANSWER, "happy", "");
-				p.sendOverlayMessage(Component.literal(st.r.name + " added a glitter topcoat!").withColor(0xE8B8FF));
-				return true;
-			}
-			if (held.is(Items.QUARTZ) && RoomShoes.polish(me, st.r.key) != 0) {
-				if (!p.getAbilities().instabuild) held.shrink(1);
-				RoomShoes.setFinish(me, st.r.key, 1);
-				Barefoot.redress(f); Barefoot.wiggle(f, 2, ShoePose.MODE_SPLAY);
-				Life.at(f, "playsound minecraft:item.brush.brushing.generic neutral @a[distance=..10] ~ ~ ~ 0.4 1.7");
-				Words.say(p, f, Barefoot.word(st.r.key, "sh.finish"), Chatter.Kind.ANSWER, "happy", "");
-				p.sendOverlayMessage(Component.literal(st.r.name + " now has French tips!").withColor(0xFFFFFF));
-				return true;
-			}
-		}
-
-		// 5. Expanded Barefoot Jewelry (sneak + right-click while barefoot; shears removes & returns!)
-		if (held.is(Items.SHEARS)) {
-			int curJ = RoomShoes.jewel(me, st.r.key);
-			boolean hasBell = RoomShoes.bell(me, st.r.key);
-			if (curJ == 0 && !hasBell) return false;
-			Item back = switch (curJ) { case 1 -> Items.GOLD_INGOT; case 2 -> Items.NAUTILUS_SHELL; case 3 -> Items.AMETHYST_SHARD; case 4 -> Items.IRON_NUGGET; case 5 -> Items.PINK_PETALS; case 6 -> Items.IRON_CHAIN; case 7 -> Items.PAPER; default -> null; };
-			RoomShoes.setJewel(me, st.r.key, 0);
-			RoomShoes.setBell(me, st.r.key, false);
-			Barefoot.redress(f);
-			Life.at(f, "playsound minecraft:entity.sheep.shear neutral @a[distance=..14] ~ ~ ~ 0.7 1.4");
-			if (!p.getAbilities().instabuild && back != null) Decor.give(p, new ItemStack(back));
-			if (!p.getAbilities().instabuild && hasBell) Decor.give(p, new ItemStack(Items.GOLD_NUGGET));
-			return true;
-		}
-		if (p.isShiftKeyDown()) {
-			if (held.is(Items.BELL) || held.is(Items.GOLD_NUGGET)) {
-				boolean next = !RoomShoes.bell(me, st.r.key);
-				RoomShoes.setBell(me, st.r.key, next);
-				if (next && !p.getAbilities().instabuild) held.shrink(1);
-				Barefoot.redress(f);
-				Life.at(f, "playsound minecraft:block.note_block.bell neutral @a[distance=..12] ~ ~ ~ 0.6 1.8");
-				p.sendOverlayMessage(Component.literal(st.r.name + (next ? "'s anklet now jingles softly on every step!" : "'s anklet bell removed.")).withColor(0xFFE078));
-				return true;
-			}
-			int j = 0; String label = "";
-			if (held.is(Items.PRISMARINE_SHARD) || held.is(Items.NAUTILUS_SHELL)) { j = 2; label = "Sea-Glass & Shell Anklet"; }
-			else if (held.is(Items.AMETHYST_SHARD)) { j = 3; label = "Beaded Crystal Anklet & Gem Toe Ring"; }
-			else if (held.is(Items.IRON_NUGGET) || held.is(Items.QUARTZ)) { j = 4; label = "Silver Ankle Cuff & Double Toe Ring"; }
-			else if (held.is(Items.DANDELION) || held.is(Items.PINK_PETALS) || held.is(Items.AZURE_BLUET)) { j = 5; label = "Woven Flower-Chain Anklet"; }
-			else if (held.is(Items.IRON_CHAIN)) { j = 6; label = "Jeweled Barefoot Sandals"; }
-			else if ((held.is(Items.PAPER) || held.is(Items.STRING)) && st.r.key.equals("celi")) { j = 7; label = "Athletic Ankle Tape Wrap"; }
-			if (j != 0) {
-				if (!p.getAbilities().instabuild) held.shrink(1);
-				RoomShoes.setJewel(me, st.r.key, j);
-				if (j == 5) { RoomShoes.data.flowerDay.put(me + "|" + st.r.key, Ties.today()); RoomShoes.dirty = true; }
-				Barefoot.redress(f);
-				Barefoot.wiggle(f, 2, ShoePose.MODE_SPLAY);
-				Life.face(f, st.r, "happy", 90);
-				Life.at(f, "playsound minecraft:item.armor.equip_gold neutral @a[distance=..12] ~ ~ ~ 0.7 1.5");
-				Words.say(p, f, Barefoot.word(st.r.key, "sh.jewel"), Chatter.Kind.ANSWER, "happy", "");
-				p.sendOverlayMessage(Component.literal(st.r.name + " put on the " + label + "!").withColor(0xFFE498));
-				return true;
-			}
-		}
+		// Polish colors, finishes, jewelry, and anklet bells are now managed in the admin-gated Polish & Jewelry tab in Accessories.
 		return false;
 	}
 }

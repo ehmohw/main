@@ -198,7 +198,7 @@ r.steal: That's MINE! That's my {item}! I had it in a SECRET PLACE! | HEY! GIVE 
 r.back: Okay! Friends again! Do you want to see the volcano?
 @chef
 r.move: It is not a kitchen. It is NEARLY a kitchen. I will MAKE it a kitchen! | A room to REST? Between SERVICES? What are you, my DOCTOR?!
-r.home: SIT! You are thin! You were thin yesterday! | Do not lean on that! It is PROVING! | At last, a MOUTH! Open it!
+r.home: SIT! You are thin! You were thin yesterday! | Do not lean on that! It is PROOFING! | At last, a MOUTH! Open it!
 r.better: YES! It has more BODY! | Now there is a second course!
 r.top: Three stars! I give it THREE! There is no four! I am INVENTING four! | I have wept in many rooms. This is the first time that it was from the DECOR.
 r.bed: I sleep on FLOUR SACKS! I wake up BREADED! | Even the dough gets to REST!

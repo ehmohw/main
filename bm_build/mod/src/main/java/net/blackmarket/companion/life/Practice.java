@@ -93,12 +93,51 @@ final class Practice {
 		return best;
 	}
 
-	/** it only rocks, as it does when you hit it once */
+	/** weapons each follower prefers when sparring (null = punch/stick/bow cycle) */
+	private static final Map<String, String> GEAR = Map.ofEntries(
+		Map.entry("leo", "sword"), Map.entry("celi", "sword"), Map.entry("dennis", "axe"),
+		Map.entry("emma", "stick"), Map.entry("ava", "bow"), Map.entry("keeper", "sword"),
+		Map.entry("ashur", "sword"), Map.entry("vexis", "sword"), Map.entry("sovereign", "sword"),
+		Map.entry("pearl", "bow"), Map.entry("pearlq", "sword")
+	);
+
+	/** it only rocks, as it does when you hit it once — with punch, stick, weapon, or bow variety */
 	static void strike(Life.S st, ArmorStand a, boolean hard) {
 		if (a == null || !a.isAlive() || !(a.level() instanceof ServerLevel lv)) return;
 		lv.broadcastEntityEvent(a, (byte) 32);
-		Vec3 v = a.position().add(st.f.position().subtract(a.position()).multiply(1, 0, 1).normalize().scale(0.25));
-		Life.at(st.f, String.format(java.util.Locale.ROOT, "particle minecraft:crit %.2f %.2f %.2f 0.1 0.15 0.1 0.15 %d", v.x, a.getY() + 0.95, v.z, hard ? 9 : 4));
-		Life.at(st.f, "playsound minecraft:entity.player.attack." + (hard ? "strong" : "weak") + " neutral @a[distance=..12] ~ ~ ~ 0.4 " + (hard ? "0.9" : "1.2"));
+		Vec3 dir = st.f.position().subtract(a.position()).multiply(1, 0, 1);
+		if (dir.lengthSqr() < 1e-4) dir = new Vec3(0, 0, 1);
+		Vec3 v = a.position().add(dir.normalize().scale(0.25));
+		String mode = GEAR.getOrDefault(st.r.key, switch ((Math.abs(st.r.key.hashCode() + Life.now / 400)) % 4) {
+			case 1 -> "stick";
+			case 2 -> "sword";
+			case 3 -> "bow";
+			default -> "punch";
+		});
+		switch (mode) {
+			case "bow" -> {
+				Vec3 mid = st.f.position().add(0, 1.1, 0).lerp(v.add(0, 1.0, 0), 0.55);
+				Life.at(st.f, "playsound minecraft:entity.arrow.shoot neutral @a[distance=..12] ~ ~ ~ 0.45 1.05");
+				Life.at(st.f, String.format(java.util.Locale.ROOT, "particle minecraft:crit %.2f %.2f %.2f 0.15 0.1 0.15 0.08 4", mid.x, mid.y, mid.z));
+				Duo.later(4, () -> {
+					if (!a.isAlive()) return;
+					Life.at(a, "playsound minecraft:entity.arrow.hit neutral @a[distance=..12] ~ ~ ~ 0.45 1.15");
+					Life.at(a, String.format(java.util.Locale.ROOT, "particle minecraft:crit %.2f %.2f %.2f 0.08 0.12 0.08 0.12 %d", v.x, a.getY() + 1.05, v.z, hard ? 8 : 5));
+				});
+			}
+			case "sword", "axe" -> {
+				Life.at(st.f, String.format(java.util.Locale.ROOT, "particle minecraft:sweep_attack %.2f %.2f %.2f 0 0 0 0 1", v.x, a.getY() + 1.0, v.z));
+				Life.at(st.f, String.format(java.util.Locale.ROOT, "particle minecraft:crit %.2f %.2f %.2f 0.12 0.15 0.12 0.15 %d", v.x, a.getY() + 0.95, v.z, hard ? 10 : 5));
+				Life.at(st.f, "playsound minecraft:entity.player.attack." + (mode.equals("axe") ? "crit" : "sweep") + " neutral @a[distance=..12] ~ ~ ~ 0.45 " + (hard ? "0.9" : "1.1"));
+			}
+			case "stick" -> {
+				Life.at(st.f, String.format(java.util.Locale.ROOT, "particle minecraft:crit %.2f %.2f %.2f 0.08 0.12 0.08 0.1 %d", v.x, a.getY() + 0.95, v.z, hard ? 6 : 3));
+				Life.at(st.f, "playsound minecraft:block.wood.hit neutral @a[distance=..12] ~ ~ ~ 0.55 " + (hard ? "0.85" : "1.2"));
+			}
+			default -> {
+				Life.at(st.f, String.format(java.util.Locale.ROOT, "particle minecraft:crit %.2f %.2f %.2f 0.1 0.15 0.1 0.15 %d", v.x, a.getY() + 0.95, v.z, hard ? 9 : 4));
+				Life.at(st.f, "playsound minecraft:entity.player.attack." + (hard ? "strong" : "weak") + " neutral @a[distance=..12] ~ ~ ~ 0.4 " + (hard ? "0.9" : "1.2"));
+			}
+		}
 	}
 }

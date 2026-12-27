@@ -55,7 +55,19 @@ final class Away {
 		if (Life.now < a.next || Life.player(p).chatter == 0 || !Chatter.quiet(p)) return;
 		if (Pranks.on(p) || RoomDays.owing(p)) { a.next = Life.now + 200; return; }                                        // (its punch line was talked over, and never said)
 		List<Life.S> can = new ArrayList<>();
-		for (TamableAnimal f : Crew.mine(p, 14)) { Life.S st = Life.STATES.get(f); if (st != null && st.lying == 0 && st.scene == null && !Duo.in(st) && !Zoomies.in(st) && Dangers.has(st.r.key, "aw.1")) can.add(st); }
+		java.util.Set<TamableAnimal> seen = new java.util.HashSet<>();
+		for (TamableAnimal f : Crew.mine(p, 14)) {
+			Life.S st = Life.STATES.get(f);
+			if (st != null && st.lying == 0 && st.scene == null && !Duo.in(st) && !Zoomies.in(st) && !Trance.active(f) && !Footwear.swapping(f) && Dangers.has(st.r.key, "aw.1") && seen.add(f)) can.add(st);
+		}
+		// Include nearby at-home followers so they also react when you go AFK inside or near their room!
+		String pid = p.getUUID().toString();
+		for (Rooms.Live l : Rooms.LIVE.values()) {
+			TamableAnimal f = l.host;
+			if (f == null || !f.isAlive() || f.level() != p.level() || !pid.equals(l.r.owner) || f.distanceTo(p) > 14 || !seen.add(f)) continue;
+			Life.S st = Life.STATES.get(f);
+			if (st != null && st.lying == 0 && st.scene == null && !Duo.in(st) && !Zoomies.in(st) && !Trance.active(f) && !Barefoot.posed(f) && !Footwear.swapping(f) && Dangers.has(st.r.key, "aw.1")) can.add(st);
+		}
 		if (can.isEmpty()) { a.next = Life.now + 200; return; }
 		var r = ThreadLocalRandom.current();
 		// (some of them stay up with you, the nights you're gone)
@@ -101,7 +113,15 @@ final class Away {
 
 	private static void back(ServerPlayer p, At a) {
 		TamableAnimal who = null;
-		for (TamableAnimal f : Crew.mine(p, 14)) { Life.S st = Life.STATES.get(f); if (st == null || st.lying != 0 || st.scene != null || !Dangers.has(st.r.key, "aw.back")) continue; if (who == null || f.getUUID().equals(a.who)) who = f; }
+		for (TamableAnimal f : Crew.mine(p, 14)) { Life.S st = Life.STATES.get(f); if (st == null || st.lying != 0 || st.scene != null || Trance.active(f) || !Dangers.has(st.r.key, "aw.back")) continue; if (who == null || f.getUUID().equals(a.who)) who = f; }
+		String pid = p.getUUID().toString();
+		for (Rooms.Live l : Rooms.LIVE.values()) {
+			TamableAnimal f = l.host;
+			if (f == null || !f.isAlive() || f.level() != p.level() || !pid.equals(l.r.owner) || f.distanceTo(p) > 14) continue;
+			Life.S st = Life.STATES.get(f);
+			if (st == null || st.lying != 0 || st.scene != null || Trance.active(f) || !Dangers.has(st.r.key, "aw.back")) continue;
+			if (who == null || f.getUUID().equals(a.who)) who = f;
+		}
 		if (who == null || Chatter.hushed(p)) return;
 		say(p, Life.STATES.get(who), "aw.back", Modes.stern(who) ? "serious" : "happy", Modes.stern(who) ? "nod" : "cheer");
 	}

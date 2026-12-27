@@ -80,7 +80,8 @@ public final class Anim {
 		//  off, her head under her torso seated - worst once 3.4u let the client see all her parts. Now the client bends a body
 		//  only while it plays something of its own (a gesture or a duo/trio scene: lifeg), never while the pack has it sitting;
 		//  the rest of the time it is drawn exactly as the pack posed it, as before the mod.)
-		if (s == null || s.g.isEmpty()) return Steps.wrap(d, host, rs);                       // (but for its legs, when it's going along without them)
+		boolean carryGear = s != null && (s.flags & (2048 | 4096)) != 0;
+		if (s == null || s.g.isEmpty() && !carryGear) return Steps.wrap(d, host, rs);                       // (but for its legs, when it's going along without them)
 		// (whatever it carries is put down for its exercises)
 		if (!lying && WORKOUT.contains(s.g) && ClientLife.BODIES.get(host) instanceof ClientLife.Body wb && wb.role(d.getId()) instanceof String wr && STOWED.contains(wr) && !wr.equals("pool")) {
 			var in1 = rs.transformation();
@@ -89,10 +90,10 @@ public final class Anim {
 		if (lying) return lie(d, d.getId(), host, s, rs);
 		// (3.5r: hovering Wraithfire/Ethereal Emma may dance/wave/cheer/nap/sleep cleanly — only skip standalone "sit"!)
 		if ((s.flags & 64) != 0 && s.g.equals("sit")) return rs;
-		// (3.5j: if the follower is sitting — either via server flag or client pose — wipe any lingering pet/lean gesture immediately!)
-		boolean sitting = (s.flags & 1) != 0 || (Minecraft.getInstance().level != null
+		// (3.5j: if the follower is actively sitting — either via server flag or client pose — wipe any lingering pet/lean gesture; allow SitPose/ShoePose while merely ordered-to-sit so field shoe/sock animations aren't cancelled!)
+		boolean sitting = ((s.flags & 1) != 0 && !SitPose.is(s.g)) || (Minecraft.getInstance().level != null
 			&& Minecraft.getInstance().level.getEntity(host) instanceof net.minecraft.world.entity.TamableAnimal ta
-			&& (ta.isInSittingPose() || ta.isOrderedToSit()));
+			&& (ta.isInSittingPose() || ta.isOrderedToSit() && !SitPose.is(s.g)));
 		if (sitting) {
 			s.g = "";
 			// (sat on the edge of something, as the pack has it: only its legs swing, each about its own hip)
@@ -120,7 +121,7 @@ public final class Anim {
 
 	private static final java.util.Set<String> WORKOUT = java.util.Set.of("pushup", "jacks", "zombie", "naruto", "star");
 	/** put away by a sleeper: what's in their hands, and what only makes sense on their feet */
-	private static final java.util.Set<String> STOWED = java.util.Set.of("spear", "trident", "scythe", "harpoon", "gun", "wrench", "ladle", "baton", "tool", "staff", "weapon", "mace", "axe", "firer", "firel", "pool");
+	private static final java.util.Set<String> STOWED = java.util.Set.of("spear", "trident", "scythe", "harpoon", "gun", "wrench", "ladle", "baton", "tool", "staff", "weapon", "mace", "axe", "firer", "firel", "pool", "lapr", "lapl");
 	/** 3.7f: how each lies, on its back: 0 hands folded on its middle, 1 arms straight at its sides, 2 all over the place, 3 one hand on its middle */
 	private static final Map<String, Integer> BEDSIDE = Map.ofEntries(Map.entry("leo", 1), Map.entry("vexis", 1), Map.entry("sovereign", 1), Map.entry("demo", 1), Map.entry("lightbringer", 1), Map.entry("cecil", 2),
 		Map.entry("tul", 2), Map.entry("dennis", 2), Map.entry("ashur", 2), Map.entry("kettle", 2), Map.entry("neighbor", 2), Map.entry("pearl", 2), Map.entry("celi", 3), Map.entry("chef", 3), Map.entry("pearlq", 3), Map.entry("bloo", 3));
@@ -184,8 +185,8 @@ public final class Anim {
 		if (!STRAIGHT.contains(g) && !g.startsWith("dance") || who.armr == null || who.arml == null || !m.byRole.containsKey("forer") || !m.byRole.containsKey("forel")) return;
 		boolean rh = false;
 		for (String h : HELD) rh |= m.byRole.containsKey(h);
-		rh |= m.byRole.containsKey("spear");
-		if (WORKOUT.contains(g)) rh = false;
+		rh |= m.byRole.containsKey("spear") || m.byRole.containsKey("trident");
+		if (WORKOUT.contains(g) && !"leo".equals(who.key)) rh = false;
 		Quaternionf body = pose(mc, m, who.parent.get(who.armr), pt, yaw);
 		for (int i = 0; i < 2; i++) {
 			boolean right = i == 0;
@@ -802,13 +803,24 @@ public final class Anim {
 			}
 			case "naruto" -> { float k = 4 * (float) Math.sin(t * 1.1f); ar.rotateX((66 + k) * D * e).rotateZ(-9 * D * e); al.rotateX((66 - k) * D * e).rotateZ(9 * D * e); }
 			case "star" -> { float k = (float) Math.sin(Math.PI * u); ar.rotateZ(-135 * D * k); al.rotateZ(135 * D * k); }
-			case "zombie" -> { float k = 5 * (float) Math.sin(t * 0.13f); ar.rotateX((-86 + k) * D * e).rotateY(4 * D * e); al.rotateX((-86 - k) * D * e).rotateY(-4 * D * e); }
+			case "zombie" -> { float k = 5 * (float) Math.sin(t * 0.13f); ar.rotateX((-86 + k) * D * e).rotateY(-12 * D * e); al.rotateX((-86 - k) * D * e).rotateY(12 * D * e); }
 			case "pray" -> { ar.rotateX(-82 * D * e).rotateZ(26 * D * e); al.rotateX(-82 * D * e).rotateZ(-26 * D * e); }
 			case "read" -> { ar.rotateX(-58 * D * e).rotateZ(16 * D * e); al.rotateX(-58 * D * e).rotateZ(-16 * D * e); }
 			case "sip" -> { float k = lift(el); ar.rotateX((-58 - 30 * k) * D * e).rotateZ(18 * D * e); }
 			case "slap" -> ar.rotateZ(-110 * D * (float) Math.sin(Math.PI * u)).rotateX(-50 * D * (float) Math.sin(Math.PI * u));
+			case "pocket_r" -> { float k = (float) Math.sin(Math.PI * u); ar.rotateX(-24 * D * k).rotateZ(-16 * D * k); }
+			case "pocket_l" -> { float k = (float) Math.sin(Math.PI * u); al.rotateX(-24 * D * k).rotateZ(16 * D * k); }
 			case "playbow", "pounce" -> { if (quad) { ar.rotateX(-55 * D * e); al.rotateX(-55 * D * e); } }
 			default -> {}
+		}
+		// 4.0u: Dedicated umbrella / lantern carry arm poses (yields cleanly whenever another gesture, sit, or sleep is active!)
+		if (!quad && sp == null && sitA < 0.01f && !sleep && g.isEmpty()) {
+			boolean umb = (s.flags & 2048) != 0, lnt = (s.flags & 4096) != 0;
+			if (umb) ar.rotateX(-74 * D).rotateZ(-8 * D);
+			if (lnt) {
+				if (umb) al.rotateX(-56 * D).rotateZ(8 * D);
+				else ar.rotateX(-56 * D).rotateZ(-6 * D);
+			}
 		}
 		// (3.6e, the owner: "Leo's trident clips into his body when he waves" - it was the hand that holds it. Whoever carries something long greets, points and
 		//  slaps with the other hand; and where both arms are in it - a cheer, a dance - the one that's holding keeps low.)

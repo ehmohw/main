@@ -23,6 +23,7 @@ public final class ShoePose {
 	/** how fast they go back on */
 	public static final float BACK = 1.5f;
 	public static int backTicks(Rig r) { return (int) Math.ceil(times(r).end / BACK); }
+	public static int backStayTicks(Rig r) { return (int) Math.ceil((times(r).end - SAT) / BACK); }
 
 	/** where a shoe is: the middle of its sole, how it's turned (degrees: round to its left; toe down) and how big */
 	public record Shoe(Vector3f at, float turn, float tip, float size) {}
@@ -210,7 +211,8 @@ public final class ShoePose {
 	public static Shoe mirror(Shoe s) { return s == null ? null : new Shoe(new Vector3f(s.at).mul(-1, 1, 1), -s.turn, s.tip, s.size); }
 
 	/** the gesture's name, as the client's told it: shoes/<off|on|rest|nails|sit|nap>/<ground|shelf>/<r|l>/<gown|-> */
-	public static String name(boolean on, boolean shelf, boolean left, Rig r) { return "shoes/" + (on ? "on" : "off") + "/" + (shelf ? "shelf" : "ground") + "/" + (left ? "l" : "r") + "/" + (r.gown() ? "gown" : "-"); }
+	public static String name(boolean on, boolean shelf, boolean left, Rig r) { return name(on ? "on" : "off", shelf, left, r); }
+	public static String name(String what, boolean shelf, boolean left, Rig r) { return "shoes/" + what + "/" + (shelf ? "shelf" : "ground") + "/" + (left ? "l" : "r") + "/" + (r.gown() ? "gown" : "-"); }
 
 	public static String name(String what, Rig r) { return "shoes/" + what + "/ground/r/" + (r.gown() ? "gown" : "-"); }
 
@@ -325,14 +327,109 @@ public final class ShoePose {
 		return p;
 	}
 
+	/** Quick standing kick-off (shoes): slight balance lean, crisp flick of right then left foot. p.fold = 0 so skirt stays cleanly on waist. */
+	public static final int KICK_END = 44, STAND_END = 62, PEEL_END = 52, TOE_END = 48;
+	public static final int[] KICK_POP = { 16, 32 }, STAND_POP = { 24, 48 }, PEEL_POP = { 20, 40 }, TOE_POP = { 18, 36 };
+	private static Pose kickoff(Rig r, float t, float clock) {
+		Pose p = new Pose();
+		float on = key(t, 0, 0, 6, 1, KICK_END - 8, 1, KICK_END, 0);
+		float rKick = key(t, 6, 0, 11, -18, 16, 26, 22, 0);
+		float lKick = key(t, 22, 0, 27, -18, 32, 26, 38, 0);
+		float sway = (float) ((key(t, 6, 0, 11, 1, 20, 0) - key(t, 22, 0, 27, 1, 36, 0)) * 7);
+		Quaternionf body = new Quaternionf().rotateX(-5 * on * D).rotateZ(sway * D);
+		p.to.put("body", body); p.to.put("chest", body); p.to.put("skirt", new Quaternionf());
+		p.leg[0] = rKick; p.leg[1] = lKick;
+		legs(p, r, 0, 3 * on, 3 * on);
+		float waist = r.waist() * r.k();
+		arm(p, r, 0, new Vector3f(-0.42f, waist + 0.08f, 0.04f), body, waist);
+		arm(p, r, 1, new Vector3f(0.42f, waist + 0.08f, 0.04f), body, waist);
+		p.to.put("head", new Quaternionf().rotateX(14 * on * D).rotateZ(-sway * 0.4f * D));
+		return p;
+	}
+	/** Standing one-footed shoe removal: balances on one leg while reaching down to tug the other shoe off. */
+	private static Pose standoff(Rig r, float t, float clock) {
+		Pose p = new Pose();
+		float rUp = key(t, 4, 0, 12, 1, 26, 1, 32, 0);
+		float lUp = key(t, 30, 0, 38, 1, 52, 1, 58, 0);
+		float both = Math.min(1, rUp + lUp);
+		float tugR = rUp * (float) Math.sin(t * 1.1) * 4, tugL = lUp * (float) Math.sin(t * 1.1) * 4;
+		Quaternionf body = new Quaternionf().rotateX(16 * both * D).rotateZ((6 * rUp - 6 * lUp) * D);
+		p.to.put("body", body); p.to.put("chest", body); p.to.put("skirt", new Quaternionf());
+		p.leg[0] = -48 * rUp + tugR; p.leg[1] = -48 * lUp + tugL;
+		// Positive roll turns BOTH legs outward cleanly (s = -1 right, +1 left) — prevents left leg clipping inward!
+		legs(p, r, 0, 6 * rUp, 6 * lUp);
+		float waist = r.waist() * r.k();
+		Vector3f rh = new Vector3f(-0.34f, waist + 0.06f, 0.06f);
+		Vector3f lh = new Vector3f(0.34f, waist + 0.06f, 0.06f);
+		rh.lerp(new Vector3f(p.foot[0]).add(-0.04f, 0.04f, 0.02f), rUp);
+		lh.lerp(new Vector3f(p.foot[1]).add(0.04f, 0.04f, 0.02f), lUp);
+		arm(p, r, 0, rh, body, waist); arm(p, r, 1, lh, body, waist);
+		p.to.put("head", new Quaternionf().rotateX(18 * both * D).rotateY((-6 * rUp + 6 * lUp) * D));
+		return p;
+	}
+	/** Standing quick sock peel-off: lifts foot forward while both hands tug the sock off from cuff to toes. */
+	private static Pose peeloff(Rig r, float t, float clock) {
+		Pose p = new Pose();
+		float rUp = key(t, 2, 0, 9, 1, 22, 1, 27, 0);
+		float lUp = key(t, 26, 0, 33, 1, 46, 1, 51, 0);
+		float both = Math.min(1, rUp + lUp);
+		float tug = (float) Math.sin(t * 1.45) * 0.04f * both;
+		Quaternionf body = new Quaternionf().rotateX(20 * both * D).rotateZ((5 * rUp - 5 * lUp) * D);
+		p.to.put("body", body); p.to.put("chest", body); p.to.put("skirt", new Quaternionf());
+		p.leg[0] = -42 * rUp; p.leg[1] = -42 * lUp;
+		legs(p, r, 0, 4 * rUp, 4 * lUp);
+		float waist = r.waist() * r.k();
+		Vector3f rh = new Vector3f(-0.32f, waist + 0.08f, 0.08f);
+		Vector3f lh = new Vector3f(0.32f, waist + 0.08f, 0.08f);
+		rh.lerp(new Vector3f(p.foot[0]).add(-0.09f, 0.05f + tug, 0.03f), rUp);
+		lh.lerp(new Vector3f(p.foot[0]).add(0.09f, 0.05f - tug, 0.03f), rUp);
+		rh.lerp(new Vector3f(p.foot[1]).add(-0.09f, 0.05f + tug, 0.03f), lUp);
+		lh.lerp(new Vector3f(p.foot[1]).add(0.09f, 0.05f - tug, 0.03f), lUp);
+		arm(p, r, 0, rh, body, waist); arm(p, r, 1, lh, body, waist);
+		p.to.put("head", new Quaternionf().rotateX(20 * both * D));
+		return p;
+	}
+	/** Standing casual heel-to-heel slip-off: uses the opposite foot behind the heel to slip shoes off effortlessly. */
+	private static Pose toeoff(Rig r, float t, float clock) {
+		Pose p = new Pose();
+		float rOff = key(t, 4, 0, 12, 1, 20, 1, 24, 0);
+		float lOff = key(t, 24, 0, 32, 1, 40, 1, 44, 0);
+		float both = Math.min(1, rOff + lOff);
+		Quaternionf body = new Quaternionf().rotateX(6 * both * D).rotateZ((-4 * rOff + 4 * lOff) * D);
+		p.to.put("body", body); p.to.put("chest", body); p.to.put("skirt", new Quaternionf());
+		p.leg[0] = -10 * rOff + 14 * lOff;
+		p.leg[1] = 14 * rOff - 10 * lOff;
+		legs(p, r, 0, 6 * rOff, 6 * lOff);
+		float waist = r.waist() * r.k();
+		arm(p, r, 0, new Vector3f(-0.34f, waist + 0.05f, 0.04f), body, waist);
+		arm(p, r, 1, new Vector3f(0.34f, waist + 0.05f, 0.04f), body, waist);
+		p.to.put("head", new Quaternionf().rotateX(16 * both * D));
+		return p;
+	}
+
 	private static Pose pose(String name, String key, float el, float clock) {
 		String[] w = name.split("/");
 		Rig r = w.length < 5 ? null : of(key, w[4].equals("gown"));
 		if (r == null) return null;
-		if (w[1].equals("nails")) return nails(r, el, clock);
-		if (w[1].endsWith("+")) return socks(r, w[1].substring(0, w[1].length() - 1), el + SAT, clock);          // (sat down already)
-		if (w[1].startsWith("sock")) return socks(r, w[1], el, clock);
-		if (w[1].equals("cream")) return cream(r, el, clock);
+		if (w[1].equals("nails") || w[1].equals("nails+")) return nails(r, w[1].endsWith("+") ? el + SAT : el, clock);
+		if (w[1].equals("kickoff")) return kickoff(r, el, clock);
+		if (w[1].equals("standoff")) return standoff(r, el, clock);
+		if (w[1].equals("peeloff")) return peeloff(r, el, clock);
+		if (w[1].equals("toeoff")) return toeoff(r, el, clock);
+		if (w[1].equals("on") || w[1].equals("on+")) {
+			float minT = w[1].equals("on+") ? SAT : 0;
+			Pose p = at(r, w[2].equals("shelf"), Math.max(minT, times(r).end - el * BACK), clock);
+			return w[3].equals("l") ? SitPose.mirror(p) : p;
+		}
+		if (w[1].endsWith("+")) {
+			Pose p = socks(r, w[1].substring(0, w[1].length() - 1), el + SAT, clock);          // (sat down already)
+			return w[3].equals("l") ? SitPose.mirror(p) : p;
+		}
+		if (w[1].startsWith("sock")) {
+			Pose p = socks(r, w[1], el, clock);
+			return w[3].equals("l") ? SitPose.mirror(p) : p;
+		}
+		if (w[1].equals("cream") || w[1].equals("cream+")) return cream(r, w[1].endsWith("+") ? el + SAT : el, clock);
 		if (w[1].equals("rub")) return rub(r, el, clock);
 		if (w[1].equals("tiptoe")) return tiptoe(r, el, clock);
 		if (w[1].equals("cross")) return cross(r, el, clock);

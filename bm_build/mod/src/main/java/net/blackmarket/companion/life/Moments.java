@@ -36,6 +36,10 @@ final class Moments {
 	private static final Set<String> PLAYFUL = Set.of(
 		"bender", "gdoodle", "henry", "nia", "bloo", "emma", "celi", "ava", "capshun"
 	);
+	/** Followers who carry an umbrella in the rain (declined by Leo/KW/Demo/Celi/Dennis; excluded for handless pets & Gems) */
+	private static final Set<String> UMBRELLA = Set.of(
+		"emma", "ava", "pistachio", "keeper", "pearl", "pearlq", "ashur", "neighbor", "tul"
+	);
 
 	static final class MState {
 		// #3 Play Fetch
@@ -68,6 +72,8 @@ final class Moments {
 		tickPlayFetch(level, p, ms, crew, fight);
 		tickCampfireTales(level, p, pp, ms, crew, fight);
 		if (Life.now % 20 == 0) tickRainBehavior(level, p, pp, crew, fight);
+		tickUmbrellas(level, crew, fight || pp.sleeping);
+		tickLanterns(level, crew, fight || pp.sleeping);
 		if (Life.now % 10 == 0) tickBossCries(level, p, ms, crew);
 		if (Life.now % 40 == 0) tickGoldenHour(level, p, pp, ms, crew, fight);
 	}
@@ -504,6 +510,176 @@ final class Moments {
 				if (Life.free(st) && Life.chance(0.35)) Life.gesture(st.f, "hop", 14, -1);
 			}
 		}
+	}
+
+	private static final class GearHold {
+		Props.Prop prop; String boneRole, model; float x, y, z, baseScale, rx, rDeg; int start; boolean stowing;
+		GearHold(Props.Prop prop, String boneRole, String model, float x, float y, float z, float baseScale, float rx, float rDeg, int start) {
+			this.prop = prop; this.boneRole = boneRole; this.model = model; this.x = x; this.y = y; this.z = z; this.baseScale = baseScale; this.rx = rx; this.rDeg = rDeg; this.start = start;
+		}
+	}
+	private static final Map<TamableAnimal, GearHold> UMBRELLAS = new java.util.WeakHashMap<>();
+	private static final Map<TamableAnimal, GearHold> LANTERNS = new java.util.WeakHashMap<>();
+	private static final int GEAR_ANIM = 12;
+
+	static boolean holdingUmbrella(TamableAnimal f) { GearHold g = UMBRELLAS.get(f); return g != null && !g.stowing && g.prop != null && g.prop.e != null && !g.prop.e.isRemoved(); }
+	static boolean holdingLantern(TamableAnimal f) { GearHold g = LANTERNS.get(f); return g != null && !g.stowing && g.prop != null && g.prop.e != null && !g.prop.e.isRemoved(); }
+
+	private static String umbrellaModel(String key) {
+		return "bm:gear_umbrella_" + switch (key) {
+			case "emma" -> "pink";
+			case "ava" -> "light_blue";
+			case "keeper" -> "purple";
+			case "pearl" -> "magenta";
+			case "pearlq" -> "cyan";
+			case "pistachio" -> "lime";
+			case "neighbor" -> "yellow";
+			case "tul" -> "red";
+			default -> "black";
+		};
+	}
+	/** True only when actually exposed to open rain (not under a roof, overhang, or cave entrance). */
+	private static boolean exposedToRain(ServerLevel level, BlockPos bp) {
+		if (!level.isRainingAt(bp.above()) || !level.canSeeSky(bp.above())) return false;
+		for (int dy = 1; dy <= 4; dy++) {
+			if (!level.getBlockState(bp.above(dy)).getCollisionShape(level, bp.above(dy)).isEmpty()) return false;
+		}
+		return true;
+	}
+	/** True when the follower is currently standing inside any player-built follower room. */
+	private static boolean insideAnyRoom(ServerLevel level, TamableAnimal f) {
+		String dim = level.dimension().identifier().toString();
+		BlockPos bp = f.blockPosition();
+		for (Rooms.Room r : Rooms.rooms()) {
+			if (!dim.equals(r.dim)) continue;
+			if (Math.abs(bp.getX() - r.x) <= 9 && Math.abs(bp.getZ() - r.z) <= 9 && Math.abs(bp.getY() - r.y) <= 5) return true;
+		}
+		return false;
+	}
+	/** True only in actual dark caves (no sky light, not in a room) OR under an open sky at night. */
+	private static boolean needsLantern(ServerLevel level, TamableAnimal f) {
+		BlockPos bp = f.blockPosition();
+		if (insideAnyRoom(level, f)) return false;
+		boolean sky = level.canSeeSky(bp.above());
+		if (sky) return level.isDarkOutside() && level.getMaxLocalRawBrightness(bp) <= 6;
+		return level.getBrightness(net.minecraft.world.level.LightLayer.SKY, bp.above()) == 0 && level.getMaxLocalRawBrightness(bp) <= 5;
+	}
+	private static boolean gearBlocked(Life.S st) {
+		return st.lying != 0 || !st.sat.isEmpty() || st.f.isInSittingPose() || st.f.isOrderedToSit() || st.f.getTarget() != null
+			|| Trance.active(st.f) || Barefoot.posed(st.f) || Footwear.swapping(st.f) || st.act.equals("lounge") || st.act.equals("sleep") || st.act.equals("bednap");
+	}
+	private static Props.Prop glueToBone(ServerLevel level, TamableAnimal f, String role, String itemModel, float x, float y, float z, float scale, float rx, float rDeg) {
+		net.minecraft.world.entity.Display.ItemDisplay bone = Seat.part(f, role);
+		Roster.F r = Roster.of(f);
+		if (bone == null || r == null) return null;
+		String btag = null;
+		for (String t : bone.entityTags()) if (t.startsWith(r.pre) && (btag == null || t.length() < btag.length())) btag = t;
+		if (btag == null) return null;
+		ItemStack it = Props.stack(itemModel);
+		net.minecraft.nbt.CompoundTag tag = new net.minecraft.nbt.CompoundTag();
+		tag.putString("a", btag);
+		tag.putBoolean("bmwear", true);
+		tag.putFloat("x", x); tag.putFloat("y", y); tag.putFloat("z", z);
+		tag.putFloat("s", scale);
+		if (rx != 0f) tag.putFloat("rx", rx);
+		if (rDeg != 0f) tag.putFloat("r", rDeg);
+		net.minecraft.world.item.component.CustomData.set(net.minecraft.core.component.DataComponents.CUSTOM_DATA, it, tag);
+		Props.Prop p = new Props.Prop();
+		p.from = bone.position(); p.landed = true; p.bone = bone; p.dur = Integer.MAX_VALUE;
+		p.e = Props.spawn(level, bone.position(), Props.WORN);
+		if (p.e == null) return null;
+		p.e.getSlot(0).set(it);
+		Props.ALL.add(p);
+		return p;
+	}
+	private static void updateGearScale(GearHold g, float scale, float yShift) {
+		if (g.prop == null || g.prop.e == null || g.prop.e.isRemoved()) return;
+		ItemStack it = ((net.blackmarket.companion.mixin.ItemDisplayAccess) g.prop.e).bm$item().copy();
+		var cd = it.get(net.minecraft.core.component.DataComponents.CUSTOM_DATA);
+		if (cd == null) return;
+		net.minecraft.nbt.CompoundTag tag = cd.copyTag();
+		tag.putFloat("s", Math.max(0.02f, scale));
+		tag.putFloat("y", g.y + yShift);
+		net.minecraft.world.item.component.CustomData.set(net.minecraft.core.component.DataComponents.CUSTOM_DATA, it, tag);
+		((net.blackmarket.companion.mixin.ItemDisplayAccess) g.prop.e).bm$set(it);
+	}
+	private static void tickGearMap(Map<TamableAnimal, GearHold> map, java.util.Set<TamableAnimal> want) {
+		map.entrySet().removeIf(e -> {
+			TamableAnimal f = e.getKey(); GearHold g = e.getValue();
+			if (f.isRemoved() || g.prop == null || g.prop.e == null || g.prop.e.isRemoved()) { if (g.prop != null) g.prop.discard(); return true; }
+			if (!want.contains(f)) {
+				if (!g.stowing) {
+					g.stowing = true; g.start = Life.now;
+					Life.S st = Life.STATES.get(f);
+					if (st != null && st.lying == 0 && st.sat.isEmpty() && Life.now >= st.gestureEnds) {
+						Life.gesture(f, "arml".equals(g.boneRole) ? "pocket_l" : "pocket_r", GEAR_ANIM, -1);
+					}
+					Life.at(f, "playsound minecraft:item.armor.equip_leather neutral @a[distance=..10] ~ ~ ~ 0.35 1.35");
+				}
+				int dt = Life.now - g.start;
+				if (dt >= GEAR_ANIM) { g.prop.discard(); return true; }
+				float u = 1f - (dt / (float) GEAR_ANIM);
+				updateGearScale(g, g.baseScale * u, -0.14f * (1f - u));
+				return false;
+			}
+			if (g.stowing) { g.stowing = false; g.start = Life.now; }
+			int dt = Life.now - g.start;
+			if (dt <= GEAR_ANIM) {
+				float u = Math.min(1f, dt / (float) GEAR_ANIM);
+				updateGearScale(g, g.baseScale * u, -0.14f * (1f - u));
+			}
+			return false;
+		});
+	}
+	private static void tickUmbrellas(ServerLevel level, List<Life.S> crew, boolean away) {
+		boolean rain = !away && level.isRaining();
+		java.util.Set<TamableAnimal> keep = new java.util.HashSet<>();
+		if (rain) for (Life.S st : crew) {
+			if (!UMBRELLA.contains(st.r.key) || gearBlocked(st) || !exposedToRain(level, st.f.blockPosition())) continue;
+			keep.add(st.f);
+			GearHold u = UMBRELLAS.get(st.f);
+			String role = Seat.part(st.f, "armr") != null ? "armr" : "body";
+			net.minecraft.world.entity.Display.ItemDisplay bone = Seat.part(st.f, role);
+			boolean stale = u == null || u.prop == null || u.prop.e == null || u.prop.e.isRemoved() || (bone != null && u.prop.bone != bone);
+			if (stale) {
+				if (u != null && u.prop != null) u.prop.discard();
+				String mod = umbrellaModel(st.r.key);
+				// Pivoted at handle grip; offset outward from right hand & tilted slightly away so the handle clears her face while canopy stays overhead!
+				float x = role.equals("armr") ? -0.14f : -0.38f, y = role.equals("armr") ? -0.34f : 0.24f, z = role.equals("armr") ? 0.14f : 0.22f;
+				float rx = role.equals("armr") ? 74f : 0f, rDeg = role.equals("armr") ? -8f : 0f, sc = 0.92f;
+				Props.Prop p = glueToBone(level, st.f, role, mod, x, y, z, 0.05f, rx, rDeg);
+				if (p != null) {
+					UMBRELLAS.put(st.f, new GearHold(p, role, mod, x, y, z, sc, rx, rDeg, Life.now));
+					if (Life.now >= st.gestureEnds) Life.gesture(st.f, "pocket_r", GEAR_ANIM, -1);
+				}
+			}
+		}
+		tickGearMap(UMBRELLAS, keep);
+	}
+
+	/** Visual-only cave / open-night-sky 3D handheld lantern glued to armr (or arml when also holding an umbrella!). */
+	private static void tickLanterns(ServerLevel level, List<Life.S> crew, boolean away) {
+		java.util.Set<TamableAnimal> keep = new java.util.HashSet<>();
+		if (!away) for (Life.S st : crew) {
+			if (RoomLife.petLike(st.r.key) || !Care.can(st) || gearBlocked(st) || !needsLantern(level, st.f)) continue;
+			keep.add(st.f);
+			boolean hasUmb = holdingUmbrella(st.f);
+			String wantRole = hasUmb && Seat.part(st.f, "arml") != null ? "arml" : (Seat.part(st.f, "armr") != null ? "armr" : "body");
+			GearHold lt = LANTERNS.get(st.f);
+			net.minecraft.world.entity.Display.ItemDisplay bone = Seat.part(st.f, wantRole);
+			boolean stale = lt == null || lt.prop == null || lt.prop.e == null || lt.prop.e.isRemoved() || !wantRole.equals(lt.boneRole) || (bone != null && lt.prop.bone != bone);
+			if (stale) {
+				if (lt != null && lt.prop != null) lt.prop.discard();
+				float x = wantRole.equals("body") ? -0.34f : 0f, y = wantRole.equals("body") ? -0.04f : -0.34f, z = wantRole.equals("body") ? 0.28f : 0.04f;
+				float rx = wantRole.equals("body") ? 0f : 56f, sc = 0.56f;
+				Props.Prop p = glueToBone(level, st.f, wantRole, "bm:gear_lantern", x, y, z, 0.05f, rx, 0f);
+				if (p != null) {
+					LANTERNS.put(st.f, new GearHold(p, wantRole, "bm:gear_lantern", x, y, z, sc, rx, 0f, Life.now));
+					if (Life.now >= st.gestureEnds) Life.gesture(st.f, wantRole.equals("arml") ? "pocket_l" : "pocket_r", GEAR_ANIM, -1);
+				}
+			}
+		}
+		tickGearMap(LANTERNS, keep);
 	}
 
 	private static Vec3 findShelterSpot(ServerLevel level, BlockPos c, int r) {

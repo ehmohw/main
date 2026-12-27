@@ -92,21 +92,37 @@ public final class March {
 		public Go(TamableAnimal f) { this.f = f; setFlags(EnumSet.of(Flag.MOVE)); }
 		@Override public boolean canUse() {
 			if (!(f.getOwner() instanceof ServerPlayer p) || p.level() != f.level() || !(f.level() instanceof ServerLevel lv) || !walks(f) || f.distanceToSqr(p) > 13 * 13) return false;
-			if (f.tickCount % 5 == 0 || to == null) { Vec3 s = spot(lv, f, p); if (s == null && ++miss < 4 && to != null) return true; if (s != null) miss = 0; to = s; }
+			Way w = WAYS.get(p.getUUID());
+			if (w == null || w.moving < 20) return false;
+			if (to == null) to = spot(lv, f, p);
+			return to != null;
+		}
+		@Override public boolean canContinueToUse() {
+			if (!(f.getOwner() instanceof ServerPlayer p) || p.level() != f.level() || !walks(f) || f.distanceToSqr(p) > 14 * 14) return false;
 			Way w = WAYS.get(p.getUUID());
 			return to != null && w != null && w.moving >= 20;
 		}
-		@Override public boolean canContinueToUse() { return canUse(); }
 		@Override public boolean requiresUpdateEveryTick() { return true; }
 		@Override public void tick() {
+			if (!(f.getOwner() instanceof ServerPlayer p) || !(f.level() instanceof ServerLevel lv)) return;
+			if (f.tickCount % 5 == 0 || to == null) {
+				Vec3 s = spot(lv, f, p);
+				if (s != null) { to = s; miss = 0; }
+				else if (++miss >= 4) { to = null; return; }
+			}
 			if (to == null) return;
 			double d = Math.hypot(f.getX() - to.x, f.getZ() - to.z);
-			double k = (d < 1 ? 0.85 : Math.min(1.9, 0.95 + d * 0.16)) * Ties.step(f);
-			if (d < 0.5) return;
-			if (f.tickCount % 5 == 0 || f.getNavigation().isDone()) f.getNavigation().moveTo(to.x, to.y, to.z, k); else f.getNavigation().setSpeedModifier(k);
+			double dOwner = f.distanceTo(p);
+			double catchUp = dOwner > 3.5 ? 1.0 + Math.min(0.95, (dOwner - 3.5) / 7.0) : 1.0;
+			double k = Math.max(d < 1 ? 0.9 : Math.min(1.95, 1.0 + d * 0.18), catchUp) * Ties.step(f);
+			if (d < 0.45) return;
+			if (f.tickCount % 4 == 0 || f.getNavigation().isDone()) f.getNavigation().moveTo(to.x, to.y, to.z, k); else f.getNavigation().setSpeedModifier(k);
 			f.getLookControl().setLookAt(to.x, f.getEyeY(), to.z);
 		}
-		@Override public void stop() { to = null; miss = 0; f.getNavigation().stop(); }
+		@Override public void stop() {
+			to = null; miss = 0;
+			if (!(f.getOwner() instanceof ServerPlayer p) || f.distanceToSqr(p) <= 10 * 10) f.getNavigation().stop();
+		}
 	}
 
 	// ------------------------------------------------------------------------------------------------ something by the path

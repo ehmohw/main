@@ -28,23 +28,78 @@ import java.util.Set;
  */
 public final class HomeWear {
 	private HomeWear() {}
-	private static final Map<String, List<String>> SAYS = Map.of("leo", List.of("At ease. Finally.", "Armor's off. Off duty.", "Feels strange. Good strange."),
-		"celi", List.of("That coat weighs more than I do.", "Don't get used to it. It's warm in here, that's all.", "There. I've got ELBOWS. Look."));
-	/** what comes off, and where on it that is (relax_art.py, and each one's own art): model, right, up */
-	private record Piece(String model, float x, float y) {}
-	private static final Map<String, List<Piece>> SUIT = Map.of("leo", List.of(new Piece("suit_le_body", 0, 14), new Piece("suit_le_head", 0, 26), new Piece("suit_le_armr", 5.4f, 24.2f), new Piece("suit_le_arml", -5.4f, 24.2f)),
-		"celi", List.of(new Piece("suit_ce_body", 0, 13), new Piece("suit_ce_armr", 4.7f, 23.2f), new Piece("suit_ce_arml", -4.7f, 23.2f)));
-	private static float scale(String key) { return key.equals("leo") ? 0.96f : 0.85f; }
+	private static final Map<String, List<String>> SAYS = Map.of(
+		"leo", List.of("At ease. Finally.", "Armor's off. Off duty.", "Feels strange. Good strange."),
+		"celi", List.of("That coat weighs more than I do.", "Don't get used to it. It's warm in here, that's all.", "There. I've got ELBOWS. Look."),
+		"tul", List.of("Off comes the hat. Feels lighter already.", "Captain's off duty. Coat's on the stand.", "Not a word about the hair, mate."),
+		"pearl", List.of("Hat's off, case's down. Clock's officially stopped.", "Ooh, my wrist thanks me for settin' that thing down.", "Shop's closed, sweetheart. Pull up a chair."));
+	/** what comes off, and where on it that is (relax_art.py / gen_tp_wear.py, and each one's own art): model, right, up, floor */
+	private record Piece(String model, float x, float y, boolean floor) {
+		Piece(String model, float x, float y) { this(model, x, y, false); }
+	}
+	private static final Map<String, List<Piece>> SUIT = Map.of(
+		"leo", List.of(new Piece("suit_le_body", 0, 14), new Piece("suit_le_head", 0, 26), new Piece("suit_le_armr", 5.4f, 24.2f), new Piece("suit_le_arml", -5.4f, 24.2f)),
+		"celi", List.of(new Piece("suit_ce_body", 0, 16.5f), new Piece("suit_ce_armr", 5.5f, 23.8f), new Piece("suit_ce_arml", -5.5f, 23.8f)),
+		"tul", List.of(new Piece("suit_tu_body", 0, 14f), new Piece("suit_tu_tails", 0, 14f), new Piece("suit_tu_head", 0, 26f), new Piece("suit_tu_armr", 5.5f, 22.8f), new Piece("suit_tu_arml", -5.5f, 22.8f)),
+		"pearl", List.of(new Piece("suit_pmr_hat", 0, 25.5f), new Piece("suit_pmr_case", 10.5f, 0f, true)));
+	private static float scale(String key) { return key.equals("leo") ? 0.96f : key.equals("celi") ? 1.06f : 1.0f; }
+	private static String itemLabel(String key) {
+		return switch (key) {
+			case "leo" -> "Leo's Armor";
+			case "celi" -> "Celi's Coat";
+			case "tul" -> "Tullius's Coat & Hat";
+			case "pearl" -> "Pearlman's Hat & Suitcase";
+			default -> key + "'s Outfit";
+		};
+	}
 
 	private static final class At { long day = -1; boolean want, on, going; int next; ArmorStand stand; Vec3 stood; float yaw; final List<Props.Prop> suit = new ArrayList<>(); }
 	private static final Map<Rooms.Live, At> ALL = new HashMap<>();
 	/** owner|key pairs currently in casual wear at home (so dynamic casual wear carries out with you on summon) */
 	private static final Set<String> WAS_ON = new HashSet<>();
 	private static final Map<TamableAnimal, Boolean> WAS_OUT = new java.util.WeakHashMap<>();
-	private record Fresh(List<Display.ItemDisplay> all, int until) {}
+	/** Exact casual/formal state captured on dismiss so Celi/Leo arrive home wearing what they had on in the field. */
+	private static final Map<String, Boolean> ARRIVED_WEAR = new HashMap<>();
+	private record Fresh(List<Display.ItemDisplay> all, int until, Boolean forceOn) {}
 	private static final List<Fresh> FRESH = new ArrayList<>();
 	static boolean has(String key) { return SUIT.containsKey(key); }
-	static void stopping() { ALL.values().forEach(HomeWear::down); ALL.clear(); IDS.clear(); WAS_ON.clear(); WAS_OUT.clear(); FRESH.clear(); }
+	static void stopping() { ALL.values().forEach(HomeWear::down); ALL.clear(); IDS.clear(); WAS_ON.clear(); WAS_OUT.clear(); ARRIVED_WEAR.clear(); FRESH.clear(); }
+	public static void captureDismiss(String owner, String key, TamableAnimal f) {
+		if (!has(key) || owner == null || f == null || f.entityTags().contains(Rooms.PET)) return;
+		Boolean out = WAS_OUT.get(f);
+		if (out == null) out = f.level() instanceof ServerLevel lv ? out(lv, f, owner, key) : WAS_ON.contains(owner + "|" + key);
+		ARRIVED_WEAR.put(owner + "|" + key, out);
+	}
+	static void clearArrived(String owner, String key) { if (owner != null && key != null) ARRIVED_WEAR.remove(owner + "|" + key); }
+	static void applyArrived(ServerLevel lv, Rooms.Live l) {
+		if (l == null || l.host == null || !has(l.r.key)) return;
+		Boolean was = ARRIVED_WEAR.remove(l.r.owner + "|" + l.r.key);
+		if (was == null) return;
+		At a = ALL.computeIfAbsent(l, k -> new At());
+		a.on = was;
+		a.next = Life.now + 100 + Rooms.rnd(160);
+		down(a);
+		if (a.on) up(lv, l, a);
+		apply(lv, l.host, a.on);
+	}
+	static void freshArrived(ServerLevel lv, java.util.Collection<? extends net.minecraft.world.entity.Entity> parts, String owner, String key) {
+		if (!has(key) || owner == null) return;
+		Boolean force = ARRIVED_WEAR.get(owner + "|" + key);
+		if (force == null) return;
+		List<Display.ItemDisplay> all = new ArrayList<>();
+		for (var e : parts) if (e instanceof Display.ItemDisplay d && !d.isRemoved()) { all.add(d); if (force) IDS.add(d.getId()); else IDS.remove(d.getId()); }
+		if (all.isEmpty()) return;
+		Fresh x = new Fresh(all, Life.now + 30, force); FRESH.add(x); dress(x);
+	}
+	static void freshCurrent(ServerLevel lv, java.util.Collection<? extends net.minecraft.world.entity.Entity> parts, Rooms.Live l) {
+		if (l == null || !has(l.r.key)) return;
+		At a = ALL.get(l);
+		if (a == null) { fresh(lv, parts, l.host, l.r.owner, l.r.key); return; }
+		List<Display.ItemDisplay> all = new ArrayList<>();
+		for (var e : parts) if (e instanceof Display.ItemDisplay d && !d.isRemoved()) { all.add(d); if (a.on) IDS.add(d.getId()); else IDS.remove(d.getId()); }
+		if (all.isEmpty()) return;
+		Fresh x = new Fresh(all, Life.now + 30, a.on); FRESH.add(x); dress(x);
+	}
 	private static void down(At a) { a.suit.forEach(Props.Prop::discard); a.suit.clear(); a.stand = null; }
 
 	private static boolean bare(ArmorStand s) { for (EquipmentSlot e : EquipmentSlot.values()) if (!s.getItemBySlot(e).isEmpty()) return false; return s.isAlive(); }
@@ -64,7 +119,7 @@ public final class HomeWear {
 		if (!has(l.r.key) || l.visiting != null || Rooms.dread(lv.getServer(), lv)) return false;
 		At a = ALL.computeIfAbsent(l, k -> new At());
 		String mode = Rooms.wear(l.r.owner, l.r.key); if (!mode.isEmpty()) { a.day = Ties.today(); a.want = mode.equals("on"); }
-		if (a.day != Ties.today()) { a.day = Ties.today(); a.want = Life.chance(0.88); if (a.next < Life.now) a.next = Life.now + 60 + Rooms.rnd(400); }
+		if (a.day != Ties.today()) { a.day = Ties.today(); a.want = Life.chance(l.r.key.equals("tul") || l.r.key.equals("pearl") ? 0.85 : 0.88); if (a.next < Life.now) a.next = Life.now + 60 + Rooms.rnd(400); }
 		if (a.on == a.want || Life.now < a.next || st.lying != 0 || !formless(l.host)) return false;
 		if (near.distanceTo(l.host) > 26) { change(lv, l, a); return false; }
 		if (!Life.free(st) || st.moveTo != null || !l.task.isEmpty()) return false;
@@ -80,7 +135,7 @@ public final class HomeWear {
 		if (!st.arrived && Life.now < l.taskUntil) return true;
 		At a = ALL.computeIfAbsent(l, k -> new At()); st.moveTo = null;
 		if (a.going) {
-			a.going = false; l.taskUntil = Life.now + 40; st.arrived = false; Life.gesture(l.host, "spin", 26, -1); Life.particles(l.host, "minecraft:cloud", 8); Life.at(l.host, "playsound minecraft:item.armor.equip_" + (l.r.key.equals("leo") ? "iron" : "leather") + " neutral @a[distance=..14] ~ ~ ~ 0.8 1");
+			a.going = false; l.taskUntil = Life.now + 40; st.arrived = false; Life.gesture(l.host, "spin", 32, -1); Life.face(l.host, st.r, "happy", 60); Life.particles(l.host, "minecraft:cloud", 8); Life.at(l.host, "playsound minecraft:item.armor.equip_" + (l.r.key.equals("leo") ? "iron" : "leather") + " neutral @a[distance=..14] ~ ~ ~ 0.8 1");
 			change(lv, l, a); a.next = Life.now + 600;
 			if (close && a.on && Life.chance(0.7)) Words.say(near, l.host, SAYS.get(l.r.key).get(Rooms.rnd(SAYS.get(l.r.key).size())), Chatter.Kind.REACT, "happy", "");
 			return true;
@@ -89,15 +144,86 @@ public final class HomeWear {
 		return true;
 	}
 	private static void change(ServerLevel lv, Rooms.Live l, At a) { a.on = a.want; String k = l.r.owner + "|" + l.r.key; if (a.on) WAS_ON.add(k); else WAS_ON.remove(k); down(a); if (a.on) up(lv, l, a); }
-	/** what's come off, where it goes */
+	/** what's come off, where it goes (armor stand first, then clear wall fallback) */
 	private static void up(ServerLevel lv, Rooms.Live l, At a) {
 		float k = scale(l.r.key); ArmorStand s = stand(l);
 		if (s != null) {
 			for (EquipmentSlot e : EquipmentSlot.values()) { String m = Rooms.marked(s.getItemBySlot(e)); if (m == null) continue; String[] w = m.split(":"); s.setItemSlot(e, net.minecraft.world.item.ItemStack.EMPTY); for (Rooms.Live o : Rooms.LIVE.values()) if (w.length == 3 && o.r.key.equals(w[0]) && o.r.owner.equals(l.r.owner)) { o.h.put.remove(w[1]); Rooms.dirty = true; } }      // (put away: nobody's taken it)
 			a.stand = s; a.stood = s.position(); a.yaw = s.getYRot();
-			for (Piece p : SUIT.get(l.r.key)) { Props.Prop q = Seat.prop(lv, s.position().add(Seat.turned(new Vector3f(-p.x * k / 16, p.y * k / 16, 0), a.yaw)), a.yaw, Props.stack("bm:" + p.model)); if (q != null) { q.landed = true; Seat.turn(q.e, new Quaternionf(), k, 0); a.suit.add(q); } }
+			for (Piece p : SUIT.get(l.r.key)) {
+				Vec3 at = p.floor ? s.position().add(Seat.turned(new Vector3f(-p.x * k / 16, 0.22f, 0.12f), a.yaw))
+					: s.position().add(Seat.turned(new Vector3f(-p.x * k / 16, p.y * k / 16, 0), a.yaw));
+				Props.Prop q = Seat.prop(lv, at, a.yaw + (p.floor ? 12 : 0), Props.stack("bm:" + p.model));
+				if (q != null) { q.landed = true; Seat.turn(q.e, new Quaternionf(), p.floor ? 0.85f : k, 0); a.suit.add(q); }
+			}
+			return;
+		}
+		// Wall-hang fallback when no armor stand is available (skip paintings, item frames, armor stands, or non-air fronts)
+		if (l.scan == null || l.scan.cells.isEmpty()) return;
+		for (BlockPos c : l.scan.cells) {
+			if (!lv.getBlockState(c).isAir() || !lv.getBlockState(c.above()).isAir()) continue;
+			for (net.minecraft.core.Direction d : net.minecraft.core.Direction.Plane.HORIZONTAL) {
+				BlockPos wall = c.relative(d);
+				if (!lv.getBlockState(wall).isSolidRender() || !lv.getBlockState(wall.above()).isSolidRender()) continue;
+				Vec3 mid = Vec3.atCenterOf(c).add(0, -0.5, 0);
+				if (!lv.getEntitiesOfClass(net.minecraft.world.entity.Entity.class, new net.minecraft.world.phys.AABB(mid, mid).inflate(0.8, 1.1, 0.8), e -> e instanceof net.minecraft.world.entity.decoration.HangingEntity || e instanceof ArmorStand).isEmpty()) continue;
+				float yaw = d.getOpposite().toYRot();
+				Vec3 base = Vec3.atBottomCenterOf(c).add(d.getStepX() * 0.42, 0.05, d.getStepZ() * 0.42);
+				for (Piece p : SUIT.get(l.r.key)) {
+					Vec3 at = p.floor ? base.add(Seat.turned(new Vector3f(-p.x * k / 16, 0.17f, 0.18f), yaw))
+						: base.add(Seat.turned(new Vector3f(-p.x * k / 16, p.y * k / 16, 0), yaw));
+					Props.Prop q = Seat.prop(lv, at, yaw + (p.floor ? 12 : 0), Props.stack("bm:" + p.model));
+					if (q != null) { q.landed = true; Seat.turn(q.e, new Quaternionf(), p.floor ? 0.85f : k, 0); a.suit.add(q); }
+				}
+				return;
+			}
 		}
 	}
+	/** Right-click an armor stand holding Leo's armor or Celi's coat to pick it up; right-click the follower to hand it back (worn 5-10 min minimum). */
+	static void initClick() {
+		net.fabricmc.fabric.api.event.player.UseEntityCallback.EVENT.register((player, level, hand, target, hit) -> {
+			if (level.isClientSide() || hand != net.minecraft.world.InteractionHand.MAIN_HAND || !(player instanceof ServerPlayer p) || p.isSpectator() || !(level instanceof ServerLevel lv)) return net.minecraft.world.InteractionResult.PASS;
+			var held = p.getMainHandItem();
+			var cd = held.get(DataComponents.CUSTOM_DATA);
+			if (cd != null && cd.copyTag().contains("bmcoat")) {
+				var tag = cd.copyTag();
+				String owner = tag.getStringOr("owner", ""), key = tag.getStringOr("key", "");
+				for (var e : ALL.entrySet()) {
+					Rooms.Live l = e.getKey(); At a = e.getValue();
+					if (l.host == null || !l.r.owner.equals(owner) || !l.r.key.equals(key) || l.host.level() != lv) continue;
+					boolean hitIt = l.host == target || target.getVehicle() == l.host || (target instanceof net.minecraft.world.entity.Interaction && target.distanceToSqr(l.host) < 2.6 * 2.6);
+					if (!hitIt) continue;
+					if (!p.getAbilities().instabuild) held.shrink(1);
+					a.want = false; change(lv, l, a);
+					a.next = Life.now + 6000 + Rooms.rnd(6000);                                    // 5-10 minutes minimum before taking it back off
+					Life.gesture(l.host, "spin", 26, -1);
+					Life.particles(l.host, "minecraft:cloud", 8);
+					Life.at(l.host, "playsound minecraft:item.armor.equip_" + (key.equals("leo") ? "iron" : "leather") + " neutral @a[distance=..14] ~ ~ ~ 0.8 1");
+					p.sendOverlayMessage(net.minecraft.network.chat.Component.literal(l.info().name() + " put it back on.").withColor(0x8AE08A));
+					return net.minecraft.world.InteractionResult.SUCCESS;
+				}
+				return net.minecraft.world.InteractionResult.PASS;
+			}
+			if (target instanceof ArmorStand as && held.isEmpty()) {
+				for (var e : ALL.entrySet()) {
+					Rooms.Live l = e.getKey(); At a = e.getValue();
+					if (a.stand != as || !a.on || !l.r.owner.equals(p.getUUID().toString())) continue;
+					down(a);
+					net.minecraft.world.item.ItemStack it = new net.minecraft.world.item.ItemStack(l.r.key.equals("leo") ? net.minecraft.world.item.Items.IRON_CHESTPLATE : net.minecraft.world.item.Items.LEATHER_CHESTPLATE);
+					it.set(DataComponents.CUSTOM_NAME, net.minecraft.network.chat.Component.literal(itemLabel(l.r.key)).withColor(0xFFE08A));
+					var tag = new net.minecraft.nbt.CompoundTag();
+					tag.putString("bmcoat", l.r.key); tag.putString("owner", l.r.owner); tag.putString("key", l.r.key);
+					it.set(DataComponents.CUSTOM_DATA, net.minecraft.world.item.component.CustomData.of(tag));
+					Decor.give(p, it);
+					p.sendOverlayMessage(net.minecraft.network.chat.Component.literal("Picked up " + itemLabel(l.r.key) + ".").withColor(0xFFE08A));
+					Life.at(p, "playsound minecraft:item.armor.equip_leather neutral @a[distance=..10] ~ ~ ~ 0.7 1.2");
+					return net.minecraft.world.InteractionResult.SUCCESS;
+				}
+			}
+			return net.minecraft.world.InteractionResult.PASS;
+		});
+	}
+
 	/** (Town, each second) whoever's gone out, or has to be ready; a stand or a shelf that's been moved, or wanted */
 	static void tick() {
 		ALL.entrySet().removeIf(e -> {
@@ -123,12 +249,22 @@ public final class HomeWear {
 	private static String unmap(String m) { for (String[] x : new String[][] { { "relax_", "" }, { "relaxw_", "waist_" }, { "relaxp_", "pool_" }, { "relaxr_", "lapr_" }, { "relaxl_", "lapl_" } }) if (m.startsWith(x[0])) return x[1] + m.substring(x[0].length()); return m; }
 	/** should an active summoned follower wear casual clothes while following you? */
 	static boolean out(ServerLevel lv, TamableAnimal f, String owner, String key) {
-		if (!has(key) || owner == null || !Rooms.wearOut(owner, key)) return false;
+		if (!has(key) || owner == null) return false;
 		if (f != null && !formless(f)) return false;
+		int fm = Rooms.fieldMode(owner, key);
+		if (fm == Rooms.FM_OFF) return false;
 		String mode = Rooms.wear(owner, key);
 		if (mode.equals("off")) return false;
-		if (mode.equals("on")) return true;
-		return WAS_ON.contains(owner + "|" + key) && (lv == null || !Rooms.dread(lv.getServer(), lv));
+		if (fm == Rooms.FM_MANUAL) return mode.equals("on") || WAS_ON.contains(owner + "|" + key);
+		if (fm == Rooms.FM_ALWAYS) return true;
+		// FM_SMART: battle-ready in the Nether/End, during Dread Night, or in cold/snowy biomes (< 0.15f)
+		if (lv != null) {
+			String dim = lv.dimension().identifier().getPath();
+			if (dim.equals("the_nether") || dim.equals("the_end")) return false;
+			if (Rooms.dread(lv.getServer(), lv)) return false;
+			if (f != null && lv.getBiome(f.blockPosition()).value().getBaseTemperature() < 0.15f) return false;
+		}
+		return mode.equals("on") || WAS_ON.contains(owner + "|" + key);
 	}
 	/** (Handover, Arrivals) dress a newly created body in casual wear immediately before anyone sees it (zero flash) */
 	static void fresh(ServerLevel lv, java.util.Collection<? extends net.minecraft.world.entity.Entity> parts, TamableAnimal f, String owner, String key) {
@@ -136,15 +272,16 @@ public final class HomeWear {
 		List<Display.ItemDisplay> all = new ArrayList<>();
 		for (var e : parts) if (e instanceof Display.ItemDisplay d && !d.isRemoved()) { all.add(d); IDS.add(d.getId()); }
 		if (all.isEmpty()) return;
-		Fresh x = new Fresh(all, Life.now + 30); FRESH.add(x); dress(x);
+		Fresh x = new Fresh(all, Life.now + 30, Boolean.TRUE); FRESH.add(x); dress(x);
 	}
 	private static void dress(Fresh x) {
+		boolean on = x.forceOn == null || x.forceOn;
 		for (Display.ItemDisplay d : x.all) {
 			if (d.isRemoved()) continue;
-			IDS.add(d.getId());
+			if (on) IDS.add(d.getId()); else IDS.remove(d.getId());
 			var id = ((ItemDisplayAccess) d).bm$item().get(DataComponents.ITEM_MODEL);
 			if (id == null || !id.getNamespace().equals("bm")) continue;
-			String p = id.getPath(), to = map(d, unmap(p));
+			String p = id.getPath(), was = unmap(p), to = on ? map(d, was) : was;
 			if (!to.equals(p)) ((ItemDisplayAccess) d).bm$set(Seat.as(d, to));
 		}
 	}
@@ -179,13 +316,15 @@ public final class HomeWear {
 			var ref = f.getOwnerReference();
 			String owner = ref == null ? null : ref.getUUID().toString();
 			boolean on = out(level, f, owner, st.r.key);
+			Boolean was = WAS_OUT.get(f);
+			if (was != null && was != on && Rooms.fieldImmersive(owner, st.r.key) && Footwear.stillBlocked(f, st.owner)) on = was;
 			if (Bodies.of(f) != null) FRESH.removeIf(x -> x.all.stream().anyMatch(d -> Bodies.of(f).parts.contains(d)));
 			apply(level, f, on);
-			Boolean was = WAS_OUT.put(f, on);
+			WAS_OUT.put(f, on);
 			if (was != null && was != on) {
 				Life.particles(f, "minecraft:cloud", 8);
 				Life.at(f, "playsound minecraft:item.armor.equip_" + (st.r.key.equals("leo") ? "iron" : "leather") + " neutral @a[distance=..14] ~ ~ ~ 0.8 1");
-				if (!Life.busy(st) && st.lying == 0) Life.gesture(f, "spin", 24, -1);
+				if (!Life.busy(st) && st.lying == 0) { Life.gesture(f, "spin", 32, -1); Life.face(f, st.r, "happy", 60); }
 			}
 		}
 	}

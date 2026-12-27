@@ -122,19 +122,30 @@ public final class Regalia {
 		for (Champ c : champs) if (f.entityTags().contains(c.tag)) for (Piece p : c.pieces) for (Entity d : set(p.a)) if (!d.isRemoved() && d.level() == f.level() && me.equals(Faces.get(d, pid)) && d.distanceToSqr(f) < 144 && !o.contains(d)) o.add(d);
 		return o;
 	}
+	/** Live world query (safe mid-tick immediately after summoning regalia before Present refreshes). */
+	private static List<Entity> ofLive(Entity f) {
+		List<Entity> o = new ArrayList<>(); if (pid == null || sb == null || !(f.level() instanceof ServerLevel lvl)) return o;
+		Faces.sb = sb; Integer me = Faces.get(f, pid); if (me == null) return o;
+		for (Champ c : champs) if (f.entityTags().contains(c.tag)) for (Piece p : c.pieces) {
+			for (Entity d : lvl.getEntitiesOfClass(net.minecraft.world.entity.Display.ItemDisplay.class, f.getBoundingBox().inflate(12), x -> !x.isRemoved() && x.entityTags().contains(p.a) && me.equals(Faces.get(x, pid)))) {
+				if (!o.contains(d)) o.add(d);
+			}
+		}
+		return o;
+	}
 	public static void hold(java.util.Collection<Entity> all) { HELD.addAll(all); }
 	/** dressed this moment, and not at the next second. The owner: "Regalia also flashes when a follower is summoned or dismissed in their room" */
 	public static List<Entity> now(net.minecraft.world.entity.LivingEntity f) {
 		if (!(f.level() instanceof ServerLevel lvl) || champs.isEmpty() || pid == null || sb == null || Glue.flag(lvl.getServer(), "#noregalia")) return List.of();
 		Honours.fresh(lvl.getServer()); Faces.sb = sb;
 		if (!f.entityTags().contains("bm.champ")) return List.of();
-		for (Champ c : champs) if (f.entityTags().contains(c.tag) && f.getType() == c.type) try { one(c, f, lvl, lvl.getServer().getFunctions().getGameLoopSender(), lvl.getServer(), new java.util.HashSet<>()); } catch (Exception e) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: a Champion's regalia failed ({})", c.k, e); }
-		return of(f);
+		for (Champ c : champs) if (f.entityTags().contains(c.tag) && f.getType() == c.type) try { one(c, f, lvl, lvl.getServer().getFunctions().getGameLoopSender(), lvl.getServer(), new java.util.HashSet<>(), true); } catch (Exception e) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: a Champion's regalia failed ({})", c.k, e); }
+		return ofLive(f);
 	}
 	static void second(MinecraftServer s) {
-		// (the mark: every piece loaded is doomed unless a Champion keeps it)
+		// (the mark: every piece loaded is doomed unless a Champion or fading farewell body keeps it)
 		Set<Entity> doomed = Collections.newSetFromMap(new IdentityHashMap<>());
-		for (Entity e : set("bm.chp")) if (!e.isRemoved() && e instanceof net.minecraft.world.entity.Display.ItemDisplay && !HELD.contains(e)) doomed.add(e);
+		for (Entity e : set("bm.chp")) if (!e.isRemoved() && e instanceof net.minecraft.world.entity.Display.ItemDisplay d && !HELD.contains(e) && !Glue.fading(d)) doomed.add(e);
 		CommandSourceStack base = s.getFunctions().getGameLoopSender();
 		for (Champ c : champs) {
 			Set<Entity> hosts = Present.entities(c.tag);
@@ -142,7 +153,7 @@ public final class Regalia {
 			for (Entity e : hosts.toArray(Entity[]::new)) {
 				if (e.isRemoved() || e.getType() != c.type || !(e.level() instanceof ServerLevel lvl)) continue;
 				if (e.entityTags().contains("bm.champ")) {
-					try { one(c, e, lvl, base, s, doomed); }
+					try { one(c, e, lvl, base, s, doomed, false); }
 					catch (Exception ex) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: a Champion's regalia failed ({})", c.k, ex); }
 				}
 			}
@@ -150,12 +161,18 @@ public final class Regalia {
 		for (Unau u : unau)
 			for (Entity e : set(u.tag).toArray(Entity[]::new))
 				if (!e.isRemoved() && e.getType() == u.type && !e.entityTags().contains("bm.champ") && e.entityTags().contains("bm.chau")) e.removeTag("bm.chau");
+		// Keep regalia attached to any nearby fading farewell body during despawn / send-home animations!
+		if (!doomed.isEmpty()) doomed.removeIf(e -> {
+			Integer me = Faces.get(e, pid);
+			if (me == null || !(e.level() instanceof ServerLevel lvl)) return false;
+			return !lvl.getEntitiesOfClass(net.minecraft.world.entity.Display.class, e.getBoundingBox().inflate(4), d -> Glue.fading(d) && me.equals(Faces.get(d, pid))).isEmpty();
+		});
 		// (the sweep)
 		for (Entity e : doomed) if (!e.isRemoved()) e.discard();
 	}
 
 	/** the pack's p205/sec/<w>, line for line: keeps its pieces off the doomed list, and calls the function only for a put or a strike */
-	static void one(Champ c, Entity e, ServerLevel lvl, CommandSourceStack base, MinecraftServer s, Set<Entity> doomed) {
+	static void one(Champ c, Entity e, ServerLevel lvl, CommandSourceStack base, MinecraftServer s, Set<Entity> doomed, boolean forcePut) {
 		Integer me = Faces.get(e, pid);
 		if (me == null || me < 1) return;
 		boolean md = false, rg = false, au = false;
@@ -172,9 +189,18 @@ public final class Regalia {
 			if (p != null) { md = !p.entityTags().contains("bm.nomd_" + c.w); rg = !p.entityTags().contains("bm.norg_" + c.w); } else md = rg = true;
 		}
 		if (au) e.addTag("bm.chau"); else e.removeTag("bm.chau");
+		boolean supMedal = net.blackmarket.companion.life.Accessories.suppressesMedal(e);
+		boolean supCape = net.blackmarket.companion.life.Accessories.suppressesCape(e);
+		boolean supCrown = net.blackmarket.companion.life.Accessories.suppressesCrown(e);
 		boolean call = false;
 		for (Piece p : c.pieces) {
-			if (!(p.medal ? md : rg)) continue;
+			boolean show = p.medal ? md && !supMedal : rg;
+			if (show && !p.medal) {
+				String tag = p.b == null ? "" : p.b.toLowerCase(java.util.Locale.ROOT);
+				if (supCrown && tag.contains("crown")) show = false;
+				if (supCape && (tag.contains("cape") || tag.contains("cloak") || tag.contains("robe"))) show = false;
+			}
+			if (!show) continue;
 			boolean have = false;
 			for (Entity d : set(p.a)) {
 				if (d.isRemoved() || !(d instanceof net.minecraft.world.entity.Display.ItemDisplay) || d.level() != lvl || !d.entityTags().contains(p.b)) continue;
@@ -182,11 +208,11 @@ public final class Regalia {
 				doomed.remove(d); have = true;
 			}
 			if (have) continue;
-			if (!home) { call = true; continue; }
+			if (!home && !forcePut) { call = true; continue; }
 			var put = Faces.fn(s, "bm:p205/put/" + c.w + "_" + p.b.replace("bm.chq_", ""));
 			if (put != null) { Faces.set(ScoreHolder.forNameOnly("#me"), pid, me); Faces.set(ScoreHolder.forNameOnly("#bm.chnew"), sb.getObjective("bm.mtag"), 1); ServerFunctionManager.execute(put, Faces.at(base, e, lvl)); }
 		}
-		if (home) return;
+		if (home || forcePut) return;
 		Integer cd = Faces.get(e, chcd);
 		Integer after = cd != null && cd >= 1 ? Integer.valueOf(cd - 1) : cd;
 		if (!call && (after == null || after < 1) && foeNear(e, lvl, c.foe)) call = true;

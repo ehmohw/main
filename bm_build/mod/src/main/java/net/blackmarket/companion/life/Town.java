@@ -93,8 +93,15 @@ final class Town {
 	static boolean busy(String kind) { return Set.of("meal", "project", "bday", "gifts", "newyear", "band", "trick", "ghost", "pillow", "spa").contains(kind); }
 	static boolean idle(Rooms.Live l) { return l.host != null && l.host.isAlive() && l.scan != null && !l.scan.stands.isEmpty() && l.visiting == null && Life.STATES.get(l.host) instanceof Life.S st && Duo.able(st); }
 	/** it could come, once it's finished what it's at */
-	static boolean could(Rooms.Live l) { return l.host != null && l.host.isAlive() && l.scan != null && !l.scan.stands.isEmpty() && l.visiting == null && !l.homing && Quiet.why(l).isEmpty() && !(Life.STATES.get(l.host) instanceof Life.S z && Zoomies.in(z)) && !l.task.startsWith("ft:") && !Set.of("sleep", "dread", "dm:walk", "ac:stay", "ac:cook", "ac:floor", "ac:stars", "ac:expect").contains(l.task) && RoomLife.party(l) == null && Life.STATES.get(l.host) instanceof Life.S st && st.lying == 0 && Life.now >= st.rising && !l.host.entityTags().contains(Trance.TAG); }
-	static boolean near(Rooms.Live a, Rooms.Live b) { return a.r.dim.equals(b.r.dim) && b.scan.stands.get(0).distSqr(a.host.blockPosition()) < 40 * 40; }
+	static boolean could(Rooms.Live l) { return l.host != null && l.host.isAlive() && l.scan != null && !l.scan.stands.isEmpty() && l.visiting == null && !l.homing && Quiet.why(l).isEmpty() && !(Life.STATES.get(l.host) instanceof Life.S z && Zoomies.in(z)) && !l.task.startsWith("ft:") && !Set.of("sleep", "dread", "dm:walk", "ac:stay", "ac:cook", "ac:floor", "ac:stars", "ac:expect").contains(l.task) && RoomLife.party(l) == null && Life.STATES.get(l.host) instanceof Life.S st && st.lying == 0 && Life.now >= st.rising && !Trance.active(l.host) && !FootSpa.active(l.host); }
+	static boolean near(Rooms.Live a, Rooms.Live b) {
+		if (!a.r.dim.equals(b.r.dim)) return false;
+		var p = b.scan.stands.get(0); var q = a.host.blockPosition();
+		long dx = p.getX() - q.getX(), dz = p.getZ() - q.getZ();
+		int dy = Math.abs(p.getY() - q.getY());
+		// Cylinder check so tall multi-story mansions (e.g. Y=78 <-> Y=124) count as neighbors with zero chunk loading
+		return dx * dx + dz * dz <= 64L * 64L && dy <= 96;
+	}
 	/** (Week) who's asked before the others; below nothing, not at all */
 	static java.util.function.ToIntFunction<Rooms.Live> first;
 	private static boolean ask(ServerLevel lv, Rooms.Live host, String kind, int most, Rooms.Live only, Project pr) {

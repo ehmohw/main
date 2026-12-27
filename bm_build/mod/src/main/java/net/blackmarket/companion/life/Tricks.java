@@ -60,7 +60,9 @@ final class Tricks {
 			if (l.host != st.f || st.f.isRemoved()) continue;
 			if (l.prop != null) { if (!l.prop.done) l.prop.discard(); l.prop = null; }
 			if (l == t.b && (t.kind.equals("sit") || t.kind.equals("down")) && t.y.f.isInSittingPose()) { st.f.setOrderedToSit(false); st.f.setInSittingPose(false); }
-			Life.letGo(st); st.f.removeTag("bm.lfz"); Life.gesture(st.f, "stop", 0, -1);
+			Life.letGo(st);
+			if (st.lying == 0 && !Trance.active(st.f) && !Barefoot.posed(st.f) && !FootSpa.active(st.f)) st.f.removeTag("bm.lfz");
+			if (!Trance.active(st.f)) Life.gesture(st.f, "stop", 0, -1);
 			if (l.visiting == null) { Life.end(st); l.nextAct = Life.now + 80 + Rooms.rnd(100); } else { st.moveTo = null; st.moveToE = null; }
 		}
 	}

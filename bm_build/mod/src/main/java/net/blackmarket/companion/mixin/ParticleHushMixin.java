@@ -1,11 +1,16 @@
 package net.blackmarket.companion.mixin;
 
+import net.blackmarket.companion.Followers;
+import net.blackmarket.companion.body.Crew;
 import net.blackmarket.companion.life.Life;
 import net.blackmarket.companion.life.Rooms;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.commands.ParticleCommand;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -20,6 +25,21 @@ import java.util.Collection;
 public abstract class ParticleHushMixin {
 	@Inject(method = "sendParticles", at = @At("HEAD"), cancellable = true)
 	private static void bm$atHome(CommandSourceStack src, ParticleOptions what, Vec3 at, Vec3 spread, float speed, int count, boolean force, Collection<ServerPlayer> to, CallbackInfoReturnable<Integer> cir) {
-		if (net.blackmarket.companion.life.Handover.hushed() || !Life.speaking && Rooms.resting(src.getEntity(), src.getLevel(), at)) cir.setReturnValue(0);
+		Entity e = src.getEntity();
+		if (net.blackmarket.companion.life.Handover.hushed() || !Life.speaking && Rooms.resting(e, src.getLevel(), at)) { cir.setReturnValue(0); return; }
+		if (Life.speaking) return;
+		// Honor Particle Toggler ("Armour" / "Everything") for Apophiss's Unbound Crown soul_fire_flame & player gear particles
+		if (e instanceof ServerPlayer sp) {
+			boolean npArmor = sp.entityTags().contains("bm.np_armor");
+			boolean npAll = npArmor && sp.entityTags().contains("bm.np_charm") && sp.entityTags().contains("bm.np_weap");
+			if (npAll || npArmor && (what == ParticleTypes.SOUL_FIRE_FLAME || what == ParticleTypes.SOUL)) { cir.setReturnValue(0); return; }
+		}
+		// Honor follower particle toggles (bm.fnop, bm.fnopp, bm.fnp_<key>) for both datapack and Java-side follower particles
+		if (e instanceof TamableAnimal f && Followers.isPackFollower(f) && f.getOwner() instanceof ServerPlayer op) {
+			var info = Crew.info(f);
+			if (op.entityTags().contains("bm.fnop") || op.entityTags().contains("bm.fnopp") || info != null && op.entityTags().contains("bm.fnp_" + info.key())) {
+				cir.setReturnValue(0);
+			}
+		}
 	}
 }

@@ -118,6 +118,12 @@ public final class Arrivals {
 		if (w == null) return;                                         // (not marked by the pack's arrive: leave it be)
 		f.removeTag("bm.lfw_" + w);
 		if (Handover.take(level, f)) { stand(level, f); return; }
+		// At-home followers only: skip the dramatic arrival animation/particles/sounds on login or chunk load (field summons never have these tags)
+		if (f.entityTags().contains("bm.rmsilent") || f.entityTags().contains(Rooms.PET)) {
+			f.removeTag("bm.rmsilent");
+			stand(level, f);
+			return;
+		}
 		// (3.5m: include non-Display rigged bodies like Wilfrey's WitherSkeleton bm.wil_body carrying bm.lfn!)
 		List<Entity> parts = level.getEntities(f, f.getBoundingBox().inflate(4), d -> d.entityTags().contains("bm.lfn"));
 		Roster.F who = Roster.of(f);
@@ -137,16 +143,21 @@ public final class Arrivals {
 			}
 		}
 		f.getNavigation().stop();
+		int at = s.getTickCount() + 1;
+		List<Entity> extra = new ArrayList<>();
 		if (p != null && who != null) {
-			HomeWear.fresh(level, parts, f, p.getUUID().toString(), who.key);
-			if (who.key.equals("ava")) { Footwear.casual(parts, Footwear.casual(p.getUUID().toString(), f)); Footwear.fresh(parts, p.getUUID().toString(), who.key); }   // [feet]
-			Eyewear.now(f, p.getUUID().toString());
-			Accessories.now(f, p.getUUID().toString());
+			String owner = p.getUUID().toString();
+			HomeWear.fresh(level, parts, f, owner, who.key);
+			if (who.key.equals("ava")) Footwear.casual(parts, Footwear.casual(owner, f));   // [feet]
+			if (Barefoot.wearer(who.key) || who.key.equals("keeper")) Footwear.fresh(parts, owner, who.key, f);   // [feet] all swappable-shoe followers!
+			Eyewear.now(f, owner);
+			extra.addAll(Accessories.now(f, owner, parts));
+			extra.addAll(net.blackmarket.companion.body.Regalia.now(f));
 		}
 		// (kept from players until the entrance's first tick has placed them: the moment's anchor counts from -1, placing at 0)
-		int at = s.getTickCount() + 1;
 		if (HELD.containsKey(f)) HELD.put(f, at);                       // (only what's still held: sending one twice would throw)
 		for (Entity d : parts) if (HELD.containsKey(d)) HELD.put(d, at);
+		for (Entity d : extra) show(d, at);
 		f.addTag("bm.lfnowalk");
 		var src = s.createCommandSourceStack().withSuppressedOutput();
 		s.getCommands().performPrefixedCommand(src, "execute as " + f.getStringUUID() + " at @s rotated " + face + " 0 run function bm:life/" + w + "/arrive");

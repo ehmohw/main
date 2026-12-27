@@ -108,12 +108,17 @@ public final class Life {
 		Barefoot.stopping();   // [feet]
 		Fiddle.stopping(); Brew.stopping(); Match.stopping();
 		Seat.stopping();   // [skirts]
+		Boats.stopping();
 		Dreams.stopping(); Pranks.stopping(); Town.stopping();
 		Eyewear.stopping(); Accessories.stopping(); Latch.stopping(); Unwell.stopping(); Bedroll.stopping(); Forms.stopping(); Blasts.stopping(); Handover.stopping(); Away.stopping(); Bits.stopping(); Heard.save(); Chatter.stopping(); Sights.stopping(); Hearts.stopping(); Travelling.stopping(); Pearlman.stopping(); Dangers.stopping(); Gear.stopping(); Perils.stopping(); Opinions.stopping(); Homecoming.stopping(); Doubles.stopping(); Wardrobe.stopping(); Doings.stopping(); Dress.stopping(); Outdoors.stopping(); Haunts.stopping(); Trance.stopping(); Chase.stopping(); Temper.stopping(); Modes.stopping(); Squabbles.stopping(); for (S st : STATES.values()) { drop(st); if (st.lying != 0) up(st); } HomeLife.stopping(server); Bonds.save(); }
 
 	public static void init() {
 		Eyewear.clicks();
 		Accessories.clicks();
+		Brew.initClick();
+		HomeWear.initClick();
+		Tidy.initClick();
+		RoomManager.init();
 		Barefoot.clicks();   // [feet]
 		Pearlman.init();
 		Dangers.init();
@@ -150,7 +155,7 @@ public final class Life {
 		GearCombos.init();
 		Barefoot.init();   // [feet]
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STARTED.register(Pranks::load);
-		net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(sv -> { if (Roster.ready()) { Pranks.run(); try { Duo.run(); Zoomies.run(); Lounge.run(); Care.run(); Band.play(); Holidays.run(); Nights.run(); Tricks.run(); Trimmings.run(); Decor.doors(); for (ServerPlayer q : sv.getPlayerList().getPlayers()) March.run(q); } catch (Exception x) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: the household", x); } } });
+		net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(sv -> { if (Roster.ready()) { Pranks.run(); try { Duo.run(); Zoomies.run(); Lounge.run(); Care.run(); Band.play(); Holidays.run(); Nights.run(); Tricks.run(); Trimmings.run(); Decor.doors(); Quiet.doors(sv); for (ServerPlayer q : sv.getPlayerList().getPlayers()) March.run(q); } catch (Exception x) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: the household", x); } } });
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STARTED.register(Town::load);
 		ServerTickEvents.END_SERVER_TICK.register(sv -> { if (Roster.ready() && now % 20 == 7) try { Town.tick(sv); Quiet.tick(sv); Brew.tick(sv); Match.tick(sv); for (ServerPlayer q : sv.getPlayerList().getPlayers()) Zoomies.tick(q); } catch (Exception x) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: the household", x); } });
 		ServerTickEvents.END_SERVER_TICK.register(sv -> { if (Roster.ready() && now % 20 == 13) try { Headroom.tick(); Outdoors.tide(sv); Dreams.tick(); Pranks.tick(sv); } catch (Exception x) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: headroom", x); } });
@@ -207,6 +212,7 @@ public final class Life {
 				EmmaAxe.tick(p, pp, crew, fight);
 				GearCombos.tick(p, pp, crew, fight);
 				Moments.tick(p, pp, crew, fight);
+				Boats.tick(p, crew, fight);
 				Sights.tick(p, pp, crew, fight);
 				Hearts.tick(p, pp, crew, fight);
 				if (now % 10 == 0) Team.tick(p, crew, fight);
@@ -242,12 +248,18 @@ public final class Life {
 		if (st.lying != 0) fl |= st.lying == 1 ? 128 : 256;
 		if (now < st.already) fl |= 512;
 		if (st.edge && st.act.equals("seat") && st.stage >= 1) fl |= 1024;                           // (its legs are over the edge of something: Lounge)
+		if (Moments.holdingUmbrella(f)) fl |= 2048;                                                 // (right hand holds 3D umbrella upright)
+		if (Moments.holdingLantern(f)) fl |= 4096;                                                  // (outstretched hand holds 3D handheld lantern)
 		boolean sittingNow = (fl & 1) != 0;
 		if (sittingNow && (st.flags & 1) == 0 && !Cushions.seated(st)) {
 			// (3.5j: cancel any leftover standalone gesture like Touch.pet's "lean" the instant a follower sits!)
 			gesture(f, "stop", 0, -1);
 		}
 		st.flags = fl;
+		// Watchdog: never leave bm.lfz stuck on a free walking follower (causes frozen-leg gliding!)
+		if (f.entityTags().contains("bm.lfz") && st.lying == 0 && !Trance.active(f) && !Footwear.swapping(f) && !Barefoot.posed(f) && !FootSpa.active(f) && !minds(st.act) && now >= st.exert) {
+			f.removeTag("bm.lfz");
+		}
 		if (!st.later.isEmpty() && st.moveTo == null) { String g = st.later; st.later = ""; if (!st.act.isEmpty()) gesture(f, g, st.laterFor, -1); }   // [skirts]
 		if (f.getTarget() != null) { st.lookId = f.getTarget().getId(); st.lookUntil = now + 20; }
 		else if (st.lookUntil < now) st.lookId = -1;
@@ -298,7 +310,10 @@ public final class Life {
 	public static int prank(ServerPlayer p, String kind) { return kind.equals("even") ? Pranks.due(p) : Pranks.now(p, kind) ? 1 : 0; }
 	/** (body/FollowerAI) it isn't stuck: it's sat down with its legs out, or is where a moment of its own has it */
 	/** (FollowOwnerGoalMixin) */
-	public static boolean still(TamableAnimal f) { S st = STATES.get(f); return st != null && st.lying != 0; }
+	public static boolean still(TamableAnimal f) {
+		S st = STATES.get(f);
+		return st != null && (st.lying != 0 || Footwear.swapping(f) || Trance.active(f) || Barefoot.posed(f));
+	}
 	public static boolean settled(TamableAnimal f) {
 		S st = STATES.get(f);
 		if (st == null) return false;
@@ -319,7 +334,7 @@ public final class Life {
 			if (st.stage >= 1 || st.f.getVehicle() == cu) { st.f.setOrderedToSit(false); st.f.setInSittingPose(false); Cushions.off(st.f); }   // (its sit was ours - even if the cushion's gone)
 		}
 		st.bedPos = null; st.seatKind = ""; st.later = "";   // [skirts]
-		if (minds(st.act) && st.lying == 0 && now >= st.exert && !st.f.entityTags().contains(Trance.TAG)) st.f.removeTag("bm.lfz");      // (3.6e: the pack's own fidgets are held off a dancer, as off a sleeper)
+		if (minds(st.act) && st.lying == 0 && now >= st.exert && !st.f.entityTags().contains(Trance.TAG) && !Barefoot.posed(st.f) && !Footwear.swapping(st.f) && !FootSpa.active(st.f)) st.f.removeTag("bm.lfz");      // (3.6e: the pack's own fidgets are held off a dancer, as off a sleeper)
 		st.act = ""; st.actUntil = 0; st.fetching = null; st.moveTo = null; st.moveToE = null; st.arrived = false;
 		if (held) gesture(st.f, "stop", 0, -1);
 	}
@@ -329,6 +344,9 @@ public final class Life {
 	 *  (flags 128 / 256), no gesture or mood is sent, and the pack's fidgets pass it by (the tag bm.lfz: predicates life/still, fid/roll). */
 	static void lie(S st, int how) {
 		gesture(st.f, "stop", 0, -1);
+		st.sat = ""; st.satEnds = 0;
+		Seat.restore(st.f);
+		Barefoot.stopPosing(st.f);
 		st.lying = how; st.laidAt = st.f.position(); st.laidYaw = st.f.getYRot();
 		st.moveTo = null; st.moveToE = null; st.f.getNavigation().stop();
 		st.f.addTag("bm.lfz");
@@ -341,7 +359,7 @@ public final class Life {
 		st.exert = 0;
 		if (st.lying != 0 || st.act.equals("dance") || st.f.entityTags().contains(Trance.TAG)) return;
 		if (Barefoot.posed(st.f)) return;   // [feet]
-		st.f.removeTag("bm.lfz");
+		if (!Trance.active(st.f) && !Barefoot.posed(st.f) && !Footwear.swapping(st.f) && !FootSpa.active(st.f)) st.f.removeTag("bm.lfz");
 	}
 	static final java.util.Set<String> WORKOUT = java.util.Set.of("jacks", "pushup", "zombie", "naruto", "star"), POSE = java.util.Set.of("read", "sip", "pray"), SMALL = java.util.Set.of("nod", "shake", "tilt", "wave", "hop", "spin", "cheer", "laugh", "flinch", "point", "shrug", "stretch", "yawn", "scratch", "lookup", "headdown", "clap", "wiggle", "lean", "twirl", "scribble", "sniff", "shiver");
 
@@ -378,7 +396,7 @@ public final class Life {
 	}
 	static void letGo(S st) { st.holdTill = 0; }
 	/** asleep, sat down, holding a pose or busy with something: it's not going anywhere, whatever wants it to */
-	static boolean rooted(S st) { return !st.f.isRemoved() && !st.f.isPassenger() && st.f.getTarget() == null && (st.lying != 0 || !st.sat.isEmpty() && now < st.satEnds - SitPose.UP || Care.on(st) || Lounge.on(st) || steady(st) && st.moveTo == null); }
+	static boolean rooted(S st) { return !st.f.isRemoved() && !st.f.isPassenger() && st.f.getTarget() == null && (st.lying != 0 || !st.sat.isEmpty() && now < st.satEnds - SitPose.UP || Care.on(st) || Lounge.on(st) || Barefoot.posed(st.f) || Footwear.swapping(st.f) || FootSpa.active(st.f) || Trance.active(st.f) || st.f.isInSittingPose() && st.moveTo == null || steady(st) && st.moveTo == null); }
 	/**
 	 * The owner: "I've seen followers gliding around whilst sleeping and doing other things, often sliding without even walking". Whatever it was (following a stand nobody sees, a shove from somebody going by, a push from the pack), it all came to this: something moved a body that wasn't
 	 * walking. So it's put back, before anybody's told it moved. Only a jump of more than a couple of blocks is meant (it's been fetched, or put somewhere)
@@ -439,7 +457,7 @@ public final class Life {
 		tell = Math.max(tell, now + 2);
 		st.riseAt = st.laidAt;
 		st.lying = 0; st.laidAt = null; st.nest = Double.NaN; bare(st, false);
-		st.f.removeTag("bm.lfz");
+		if (!Trance.active(st.f) && !Barefoot.posed(st.f) && !Footwear.swapping(st.f) && !FootSpa.active(st.f)) st.f.removeTag("bm.lfz");
 		face(st.f, st.r, "sleepy", 10);
 	}
 
@@ -495,6 +513,7 @@ public final class Life {
 	public static void gesture(Entity host, String g, int ticks, int other) {
 		if (host.level().getServer() == null) return;
 		if (host instanceof TamableAnimal sl && STATES.get(sl) instanceof S z && (z.lying != 0 || now < z.rising) && !g.startsWith("hide:") && !g.startsWith("show:")) return;      // (asleep, or only just up)
+		if (host instanceof TamableAnimal tr && Trance.active(tr) && !g.equals("zombie") && !g.equals("shake") && !g.equals("tilt") && !g.startsWith("hide:") && !g.startsWith("show:")) return;
 		// (the owner: "A follower doing exercise seems to interrupt themselves with idle animations at times": a nod, a wave, a hop; and the pack's own fidgets, which the tag keeps off it)
 		if (host instanceof TamableAnimal w && STATES.get(w) instanceof S x) {
 			// (and, the owner: "ensure activities ... actually play out and don't get randomly interrupted": a book, a cup, a dance at home)
@@ -546,6 +565,7 @@ public final class Life {
 	public static void face(Entity host, Roster.F r, String mood, int ticks) {
 		if (r.exprs.isEmpty() || host.level().getServer() == null) return;
 		if (!mood.equals("sleepy") && !mood.equals("asleep") && host instanceof TamableAnimal sl && STATES.get(sl) instanceof S z && z.lying != 0) return;
+		if (host instanceof TamableAnimal tr && Trance.active(tr)) return;                                                                                                          // (mid-trance: keep spiral eyes uninterrupted)
 		int idx = -1;
 		for (String m : MOODS.getOrDefault(mood, new String[] { mood })) { idx = r.exprs.indexOf(m); if (idx >= 0) break; }
 		if (idx < 0) return;
@@ -664,6 +684,7 @@ public final class Life {
 		@Override public void tick() {
 			S st = st();
 			if (st == null || st.moveTo == null) return;
+			if (!st.sat.isEmpty() || Footwear.swapping(f) || Barefoot.posed(f)) { st.moveTo = null; st.moveToE = null; f.getNavigation().stop(); return; }
 			if (steady(st) && st.moveDist > 0) letGo(st);                                         // (off somewhere: it faces where it's going)
 			if (st.moveToE != null) {
 				if (!st.moveToE.isAlive() || st.moveToE.isRemoved()) { st.moveTo = null; st.moveToE = null; return; }
@@ -678,7 +699,7 @@ public final class Life {
 			double fx = f.getX() - st.moveTo.x, fz = f.getZ() - st.moveTo.z;
 			// (whoever's standing in its way, you or one of them, pushes back just as hard as it walks: a path knows nothing of people, and it stood there treading the floor till it gave up, and did the dishes from where it was. So it goes round)
 			if (++looks >= 14) { if (mark != null && f.position().distanceToSqr(mark) < 0.2 * 0.2 && fx * fx + fz * fz > 0.7 * 0.7) { side = -side; aside = 14; } mark = f.position(); looks = 0; }
-			if (aside > 0) {
+			if (aside > 0 && !f.entityTags().contains("bm.lfz")) {
 				aside--;
 				var pa = f.getNavigation().getPath(); Vec3 to = pa != null && !pa.isDone() ? Vec3.atBottomCenterOf(pa.getNextNodePos()) : st.moveTo, way = to.subtract(f.position()).multiply(1, 0, 1);
 				if (way.lengthSqr() < 0.04) way = st.moveTo.subtract(f.position()).multiply(1, 0, 1);

@@ -17,6 +17,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.biome.Biome;
@@ -166,9 +167,59 @@ final class RoomDays {
 			boolean in = p.level().dimension().identifier().toString().equals(l.r.dim) && in(l, p);
 			// (walked in: they stood outside of it a second ago. Not if the room's grown round them, or they've only just been seen at all)
 			if (in && !h.in) { h.since = h.was != null && !l.scan.cells.contains(h.was) && !l.scan.cells.contains(h.was.above()) && Life.now - h.last > 400 ? Life.now : -100000; h.asked = false; h.home = l.host != null && l.visiting == null; }
-			if (in && !h.in && h.since == Life.now && l.h != null && !p.isSpectator()) Welcome.came(l, p);
+			if (in && !h.in && h.since == Life.now && l.h != null && !p.isSpectator()) { Welcome.came(l, p); partyGreet(p, l); }
 			if (in) h.last = Life.now;
 			h.in = in; h.was = p.blockPosition();
+		}
+	}
+
+	private static final Map<String, Integer> ROOM_GREET_CD = new HashMap<>();
+	/** Active field followers recognize another follower's room and exchange staggered greetings with any awake host(s). */
+	private static void partyGreet(ServerPlayer p, Live l) {
+		String roomKey = p.getUUID() + "|" + l.id;
+		if (Life.now < ROOM_GREET_CD.getOrDefault(roomKey, 0)) return;
+		var crew = net.blackmarket.companion.body.Crew.mine(p, 16);
+		if (crew.isEmpty()) return;
+		var mates = Holidays.sharing(l);
+		// Pick one awake, non-tranced host from the room (protects multi-roommate bunking rooms from overlapping chatter)
+		Live hostRoom = null;
+		for (Live m : mates) {
+			if (m.host != null && !m.host.isRemoved() && m.visiting == null && !Trance.active(m.host) && Life.STATES.get(m.host) instanceof Life.S hs && hs.lying == 0) {
+				hostRoom = m;
+				break;
+			}
+		}
+		// Pick one speaking party follower (never animals/Gems/tranced) who doesn't live in this room
+		TamableAnimal guest = null;
+		for (TamableAnimal f : crew) {
+			var info = net.blackmarket.companion.body.Crew.info(f);
+			if (info == null || RoomLife.petLike(info.key()) || Trance.active(f)) continue;
+			boolean livesHere = mates.stream().anyMatch(m -> m.r.key.equals(info.key()));
+			if (!livesHere) { guest = f; break; }
+		}
+		if (guest == null && hostRoom == null) return;
+		ROOM_GREET_CD.put(roomKey, Life.now + 2400);
+		final TamableAnimal g = guest;
+		final Live hr = hostRoom;
+		if (g != null) {
+			Duo.later(15, () -> {
+				if (g.isRemoved() || p.isRemoved() || Trance.active(g)) return;
+				var gi = net.blackmarket.companion.body.Crew.info(g);
+				if (gi == null) return;
+				String hostName = hr != null ? hr.info().name() : l.info().name();
+				String line = hr != null ? "Hey, " + hostName + "! Nice seeing you at home!" : "Oh, this is " + hostName + "'s room!";
+				Words.say(p, g, line, Chatter.Kind.PACK, "happy", "");
+			});
+		}
+		if (hr != null && hr.host != null) {
+			int delay = g != null ? 55 : 20;
+			Duo.later(delay, () -> {
+				if (hr.host == null || hr.host.isRemoved() || p.isRemoved() || Trance.active(hr.host)) return;
+				String line = g != null && net.blackmarket.companion.body.Crew.info(g) != null
+					? "Welcome in, you two! Make yourselves at home!"
+					: "Oh, hey! Welcome to my room!";
+				Words.say(p, hr.host, line, Chatter.Kind.PACK, "happy", "");
+			});
 		}
 	}
 

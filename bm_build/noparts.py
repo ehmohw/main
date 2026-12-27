@@ -72,7 +72,7 @@ def gear(kind, *names):
 #  sets/<id> and fx/<id> for every sets/has/<id> are added by apply())
 gear('armor', 'sets/wings_trail', 'p2/sets/conqueror', 'p2/fx/conqueror', 'p34/lucky_set', 'p76/phantom_set', 'p35/sun/salute',
      # crowns and halos
-     'p29/aurora', 'p131/crown/sec', 'p182/crown', 'p164/soul/aura', 'p215/crown', 'p238/crown', 'p242/crown',
+     'p29/aurora', 'p131/crown/sec', 'p131/crown/glow', 'p182/crown', 'p164/soul/aura', 'p215/crown', 'p238/crown', 'p242/crown',
      # the Hollow King's Regalia, tier by tier (and its angelic twin) - not the nova's gesture, which shows it charging
      'p2/rg/fx_1', 'p2/rg/fx_2', 'p2/rg/fx_3', 'p2/rg/fx_4', 'p2/rg/fx_5',
      'p182/fx_0', 'p182/fx_1', 'p182/fx_2', 'p182/fx_3', 'p182/fx_5',

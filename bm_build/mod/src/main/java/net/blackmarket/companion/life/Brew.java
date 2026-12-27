@@ -32,7 +32,33 @@ final class Brew {
 	private static final int JITTERS = 1500, CUP = 196, MAKE = 100;
 	private static final class Cups { String mode = "coffee"; int cups, last = -100000, till, said; }
 	private static final Map<Rooms.Live, Cups> AT = new java.util.WeakHashMap<>();
+	private static final Map<net.minecraft.world.entity.TamableAnimal, Integer> FIELD_COFFEE = new java.util.WeakHashMap<>();
 	private static Cups of(Rooms.Live l) { return AT.computeIfAbsent(l, k -> new Cups()); }
+
+	/** Player hands Black Market coffee to a follower (home or field): plays their coffee-drinking animation; in the field, smoothly puts it away if player moves away. */
+	static void initClick() {
+		net.fabricmc.fabric.api.event.player.UseEntityCallback.EVENT.register((player, level, hand, target, hit) -> {
+			if (level.isClientSide() || hand != net.minecraft.world.InteractionHand.MAIN_HAND || !(player instanceof ServerPlayer p) || p.isSpectator() || !Roster.ready()) return net.minecraft.world.InteractionResult.PASS;
+			var held = p.getMainHandItem();
+			if (!"coffee".equals(ChaosGem.bmId(held))) return net.minecraft.world.InteractionResult.PASS;
+			Life.S st = null; double bd = 2.6 * 2.6;
+			for (Life.S o : Life.STATES.values()) {
+				if (o.f.level() != p.level() || o.f.isRemoved()) continue;
+				double d = o.f == target || target.getVehicle() == o.f ? 0 : target instanceof net.minecraft.world.entity.Interaction ? target.distanceToSqr(o.f) : 1e9;
+				if (d < bd) { bd = d; st = o; }
+			}
+			if (st == null || st.f.getOwner() != p && !Rooms.yours(p, st.f)) return net.minecraft.world.InteractionResult.PASS;
+			if (RoomLife.petLike(st.r.key)) return net.minecraft.world.InteractionResult.PASS;
+			if (st.lying != 0) { p.sendOverlayMessage(net.minecraft.network.chat.Component.literal(st.r.name + " is asleep.").withColor(0xC8B090)); return net.minecraft.world.InteractionResult.SUCCESS; }
+			if (!p.getAbilities().instabuild) held.shrink(1);
+			boolean sat = !st.sat.isEmpty() || st.f.isInSittingPose();
+			if (!Care.holds(st, "cup", "bm:coffee_mug", Care.facing(st), CUP, sat)) Life.at(st.f, "playsound minecraft:entity.generic.drink neutral @a[distance=..8] ~ ~ ~ 0.4 1.2");
+			if (!st.f.entityTags().contains(Rooms.PET)) FIELD_COFFEE.put(st.f, Life.now + CUP);
+			Life.face(st.f, st.r, "happy", 100);
+			if (Dangers.has(st.r.key, "cf.sip")) Words.say(p, st.f, Dangers.word(st.r.key, "cf.sip"), Chatter.Kind.ANSWER, "happy", "");
+			return net.minecraft.world.InteractionResult.SUCCESS;
+		});
+	}
 
 	private static BlockPos stand(ServerLevel lv, Rooms.Live l) {
 		for (BlockPos c : l.scan.cells) for (int i = -1; i < 6; i++) { BlockPos b = i < 0 ? c : c.relative(Direction.values()[i]); if (lv.getBlockState(b).getBlock() instanceof BrewingStandBlock) return b.immutable(); }
@@ -76,7 +102,8 @@ final class Brew {
 		if (c.mode.equals("coffee")) {
 			if (k < 5) { at(st, l.at, "particle minecraft:campfire_cosy_smoke %.2f %.2f %.2f 0.04 0.02 0.04 0.003 1", 0.95); if (k % 2 == 1) at(st, l.at, "playsound minecraft:block.bubble_column.upwards_ambient neutral @a[distance=..10] %.2f %.2f %.2f 0.35 1.5", 0.5); }
 			if (k == 5) {
-				if (!Care.holds(st, "cup", "bm:coffee_mug", Care.facing(st), CUP)) Life.at(st.f, "playsound minecraft:entity.generic.drink neutral @a[distance=..8] ~ ~ ~ 0.3 1.2");
+				boolean sat = l.perch != null || l.cushion != null || !st.sat.isEmpty();
+				if (!Care.holds(st, "cup", "bm:coffee_mug", Care.facing(st), CUP, sat)) Life.at(st.f, "playsound minecraft:entity.generic.drink neutral @a[distance=..8] ~ ~ ~ 0.3 1.2");
 				c.cups = Life.now - c.last > 3600 ? 1 : c.cups + 1; c.last = Life.now;
 				boolean mine = near != null && close && l.r.owner.equals(near.getUUID().toString()) && near.distanceTo(st.f) < 5 && Habits.may(l, "cf.offer") && Dangers.has(l.r.key, "cf.offer");
 				if (mine) {
@@ -122,6 +149,31 @@ final class Brew {
 	static boolean over(Rooms.Live l, Life.S st) { if (RoomLife.petLike(l.r.key) || !Dangers.has(l.r.key, "cf.jitter")) return false; jitters(l, st, null, false); of(l).till = Life.now + 500; return true; }
 	/** (Life, each second) shaking, and then not */
 	static void tick(MinecraftServer s) {
+		// 1-cup Black Market coffee never punishes the player with a caffeine crash (only 2+ cups)
+		var sb = s.getScoreboard();
+		var cof = sb.getObjective("bm.cof");
+		var coft = sb.getObjective("bm.coft");
+		if (cof != null && coft != null) {
+			for (ServerPlayer q : s.getPlayerList().getPlayers()) {
+				var cInfo = sb.getPlayerScoreInfo(q, cof);
+				var tInfo = sb.getPlayerScoreInfo(q, coft);
+				if (cInfo != null && cInfo.value() == 1 && tInfo != null && tInfo.value() <= 1) {
+					sb.getOrCreatePlayerScore(q, cof).set(0);
+					sb.getOrCreatePlayerScore(q, coft).set(0);
+				}
+			}
+		}
+		// Smoothly put away field coffee if the player moves away so the follower resumes following
+		FIELD_COFFEE.entrySet().removeIf(e -> {
+			var f = e.getKey();
+			if (f.isRemoved() || !f.isAlive() || Life.now >= e.getValue()) return true;
+			if (f.getOwner() instanceof ServerPlayer op && (op.level() != f.level() || op.distanceTo(f) > 9.5)) {
+				Life.S st = Life.STATES.get(f);
+				if (st != null) Care.end(st);
+				return true;
+			}
+			return false;
+		});
 		for (Rooms.Live l : List.copyOf(Rooms.LIVE.values())) {
 			if (l.host == null || !(Life.STATES.get(l.host) instanceof Life.S st) || !(l.host.level() instanceof ServerLevel lv)) continue;
 			Cups c = AT.get(l);

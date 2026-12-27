@@ -82,7 +82,7 @@ def ghost():
 
 
 # ---- colored lights, strung along the tops of the walls (life/Holidays.string): one block of wall or three in a row, against the wall behind. The owner: "Red, blue, green, & yellow for Christmas / Black, Orange & Purple for halloween / yellow, blue, & pink for Easter"
-LIGHTS = {'xmas': ('#ff3b3b', '#3f8bff', '#3fe05a', '#ffe14a'), 'halloween': ('#2b2238', '#ff8a1e', '#a24bff'), 'easter': ('#ffe96b', '#6cc4ff', '#ff9ad0'), 'birthday': ('#ff5a6e', '#ffd84a', '#4fc3ff', '#b36bff'), 'thanks': ('#ff8a2e', '#ffc93c', '#d9482b', '#a8622a')}
+LIGHTS = {'xmas': ('#ff3b3b', '#3f8bff', '#3fe05a', '#ffe14a'), 'halloween': ('#2b2238', '#ff8a1e', '#a24bff'), 'easter': ('#ffe96b', '#6cc4ff', '#ff9ad0'), 'birthday': ('#ff5a6e', '#ffd84a', '#4fc3ff', '#b36bff'), 'thanks': ('#ff8a2e', '#ffc93c', '#d9482b', '#a8622a'), 'valentine': ('#ff4d7d', '#ff99b8', '#ffffff', '#e0284f'), 'newyear': ('#ffd84a', '#e8eef5', '#4fc3ff', '#c29a3f')}
 def shade(h, k): c = [int(h[i:i + 2], 16) for i in (1, 3, 5)]; return tuple(max(0, min(255, int(v * k + (255 * (k - 1) * .35 if k > 1 else 0)))) for v in c) + (255,)
 def lightsheet():
     """two frames: every other bulb bright, and then the others (it fades from one to the next)"""
@@ -212,7 +212,50 @@ def turkey():
     return e
 def harvest(): return [box((1.4, 0, 4), (12, 6, 12), 'y'), box((3.2, -.05, 3.9), (4.2, 6.1, 12.1), 'r'), box((9.2, -.05, 3.9), (10.2, 6.1, 12.1), 'r'), box((1.3, 2.2, 3.95), (12.1, 2.6, 12.05), 'q'), box((1.3, 4.2, 3.95), (12.1, 4.6, 12.05), 'q')] + pumpkin(6.4, 6, 8, 3.1) + pumpkin(12.6, 0, 4, 2.2) + pumpkin(10.4, 6, 9.6, 1.4, 'w')[:2] + [box((10.1, 7.8, 9.3), (10.7, 8.7, 9.9), 'g')] + leaf(3.2, .9, 3.6, 'r', 'R') + corn(13.4, 0, 9.4, 22.5)
 def partyhat(): return [mid(9.4 - i * 1.35, i * 2, i * 2 + 2, 'PLYPLY'[i]) for i in range(6)] + [mid(2.6, 11.6, 14, 'w'), box((6.9, 12, 6.4), (9.1, 13.6, 9.6), 'y'), box((6.4, 12, 6.9), (9.6, 13.6, 9.1), 'y')]
-FLAT = ('home_star', 'home_wreath', 'home_wreath_h', 'home_wreath_e', 'home_wreath_b', 'home_stockings', 'home_boo', 'home_hop', 'home_bunting', 'home_wreath_t', 'home_turkey')
+# ---- Valentine's Day decor (mirrors Thanksgiving 3.8f)
+def heart(cx, cy, cz, s=1.0, k='r', d=0.45):
+    return [
+        box((cx - 1.6 * s, cy + 0.5 * s, cz - d), (cx - 0.1 * s, cy + 1.9 * s, cz + d), k),
+        box((cx + 0.1 * s, cy + 0.5 * s, cz - d), (cx + 1.6 * s, cy + 1.9 * s, cz + d), k),
+        box((cx - 1.3 * s, cy - 0.4 * s, cz - d), (cx + 1.3 * s, cy + 0.9 * s, cz + d), k),
+        box((cx - 0.7 * s, cy - 1.3 * s, cz - d), (cx + 0.7 * s, cy - 0.2 * s, cz + d), k),
+    ]
+def roses():
+    e = [mid(5.2, 0, 1.4, 'w', 5.2), mid(4.4, 1.4, 6.2, 'P', 4.4), mid(4.8, 3.6, 4.4, 'r', 4.8)]
+    for x, z, h, k in ((6.6, 6.8, 9.6, 'r'), (9.4, 6.8, 9.0, 'P'), (8.0, 9.4, 10.2, 'r'), (6.8, 9.0, 8.6, 'w'), (9.2, 8.8, 9.4, 'r')):
+        e += [box((x - .3, 5.4, z - .3), (x + .3, h, z + .3), 'g'), box((x - 1.0, h, z - 1.0), (x + 1.0, h + 1.8, z + 1.0), k)]
+    return e
+def hearts():
+    e = [box((2, 14.8, 7.6), (14, 15.6, 8.4), 'P'), box((7.6, 14.8, 2), (8.4, 15.6, 14), 'P'), box((7.7, 15.6, 7.7), (8.3, 16, 8.3), 'r')]
+    for x, z, y, k, s in ((3.2, 8, 8.4, 'r', .75), (12.8, 8, 6.0, 'P', .7), (8, 3.2, 4.6, 'w', .65), (8, 12.8, 9.2, 'r', .75), (6.0, 6.0, 2.2, 'P', .8)):
+        e += [box((x - .08, y + 1.3, z - .08), (x + .08, 14.9, z + .08), 'w')] + heart(x, y, z, s, k, .22)
+    return e
+def valbanner():
+    return [box((.4, 13.0, 7.7), (15.6, 13.6, 8.3), 'w')] + heart(4.2, 8.2, 8.0, 1.05, 'r', .5) + heart(8.0, 7.4, 8.0, 1.25, 'P', .55) + heart(11.8, 8.2, 8.0, 1.05, 'r', .5)
+def choco():
+    e = [mid(10.8, 0, 2.6, 'r', 8.4), mid(11.4, 2.4, 3.1, 'P', 9.0), box((2.6, 1.1, 3.7), (13.4, 1.6, 12.3), 'w')]
+    for i, x in enumerate((4.8, 8.0, 11.2)):
+        for j, z in enumerate((6.2, 9.8)):
+            e.append(box((x - 1.1, 2.8, z - 1.1), (x + 1.1, 4.1, z + 1.1), 'C' if (i + j) % 2 == 0 else 't'))
+    return e + heart(8.0, 4.8, 8.0, 0.7, 'r', 0.3)
+# ---- New Year's decor
+def nyball():
+    e = [mid(6.4, 0, 1.2, 'k', 6.4), mid(1.4, 1.2, 8.2, 'q', 1.4), mid(5.6, 8.0, 13.6, 'w', 5.6), mid(4.4, 7.4, 14.2, 'S', 4.4), mid(6.4, 9.0, 12.6, 'e', 6.4)]
+    for x, y, z, k in ((5.1, 10.6, 5.1, 'y'), (10.9, 10.6, 5.1, 'L'), (5.1, 10.6, 10.9, 'L'), (10.9, 10.6, 10.9, 'y'), (8, 14.2, 8, 'y')):
+        e.append(box((x - .65, y - .65, z - .65), (x + .65, y + .65, z + .65), k))
+    return e
+def confetti():
+    e = [box((2, 14.8, 7.6), (14, 15.6, 8.4), 'y'), box((7.6, 14.8, 2), (8.4, 15.6, 14), 'y'), box((7.7, 15.6, 7.7), (8.3, 16, 8.3), 'w')]
+    for x, z, y, k in ((3.2, 8, 8.0, 'y'), (12.8, 8, 5.8, 'w'), (8, 3.2, 4.4, 'L'), (8, 12.8, 9.0, 'q'), (5.8, 5.8, 2.6, 'y'), (10.2, 10.2, 3.8, 'w')):
+        e += [box((x - .08, y + 1.2, z - .08), (x + .08, 14.9, z + .08), 'S'), box((x - .7, y, z - .2), (x + .7, y + 1.2, z + .2), k)]
+    return e
+def nyclock():
+    e = [box((2.5, 2.5, 7.4), (13.5, 13.5, 8.6), 'q'), box((3.4, 3.4, 7.1), (12.6, 12.6, 7.8), 'w'), box((7.7, 8.0, 6.7), (8.3, 11.4, 7.2), 'k'), box((7.7, 7.7, 6.7), (10.2, 8.3, 7.2), 'k'), box((7.4, 7.4, 6.5), (8.6, 8.6, 7.1), 'y')]
+    for cx, cy in ((8, 11.8), (8, 4.2), (4.2, 8), (11.8, 8)): e.append(box((cx - .4, cy - .4, 6.8), (cx + .4, cy + .4, 7.2), 'y'))
+    return e
+def champagne():
+    return [mid(5.8, 0, 5.8, 'S', 5.8), mid(6.4, 5.4, 6.2, 'w', 6.4), box((6.6, 3.8, 6.6), (8.2, 11.2, 8.2), 'g'), box((6.8, 11.2, 6.8), (8.0, 13.0, 8.0), 'y'), box((8.6, 4.8, 8.6), (10.0, 8.8, 10.0), 'L'), box((8.4, 8.8, 8.4), (10.2, 9.5, 10.2), 'w')]
+FLAT = ('home_star', 'home_wreath', 'home_wreath_h', 'home_wreath_e', 'home_wreath_b', 'home_stockings', 'home_boo', 'home_hop', 'home_bunting', 'home_wreath_t', 'home_turkey', 'home_wreath_v', 'home_valbanner', 'home_wreath_n', 'home_nyclock')
 def held(n):
     """how it looks as a thing in your pocket and your hand (the world's own are drawn plain, and don't use these)"""
     gui = {'rotation': [0, 180, 0], 'scale': [.95] * 3} if n in FLAT else {'rotation': [24, 215, 0], 'scale': [.78] * 3}
@@ -220,7 +263,7 @@ def held(n):
             'firstperson_righthand': {'rotation': [0, 200, 0], 'translation': [1, 2.5, 0], 'scale': [.42] * 3}, 'firstperson_lefthand': {'rotation': [0, 160, 0], 'translation': [1, 2.5, 0], 'scale': [.42] * 3}}
 
 
-def models(): return {'home_cornucopia': cornucopia(), 'home_wreath_t': ring('o', 'R', 'yrqO', 'R', 'y'), 'home_leaves': leaves(), 'home_turkey': turkey(), 'home_harvest': harvest(), 'home_balloons': balloons(), 'home_streamers': streamers(), 'home_bunting': bunting(), 'home_gifts': gifts(), 'home_partyhat': partyhat(), 'home_wreath_b': ring('r', 'b', 'YPLV', 'y', 'r'), 'home_facemask': facemask(), 'home_planner': planner(), 'home_star': star(), 'home_mistletoe': mistletoe(), 'home_stockings': stockings(), 'home_canes': canes(), 'home_wreath_h': ring('k', 'd', 'oV', 'o', 'V'), 'home_bats': bats(), 'home_boo': boo(), 'home_grave': grave(), 'home_wreath_e': ring('M', 'h', 'PYLwV', 'P', 'Y'), 'home_eggs': eggs(), 'home_hop': hop(), 'home_bunny': bunny(), 'home_pillow': pillow(), 'home_candle': candle(), 'home_basket': basket(), 'home_tree': tree(), 'home_wreath': wreath(), 'home_present_0': present('r', 'y'), 'home_present_1': present('b', 'w'), 'home_present_2': present('h', 'r'), 'home_broom': broom(), 'home_witch': witch(), 'home_santa': santa(), 'home_ghost': ghost()}
+def models(): return {'home_wreath_n': ring('y', 'w', 'LyS', 'y', 'w'), 'home_nyball': nyball(), 'home_confetti': confetti(), 'home_nyclock': nyclock(), 'home_champagne': champagne(), 'home_wreath_v': ring('r', 'P', 'wPr', 'r', 'w'), 'home_roses': roses(), 'home_hearts': hearts(), 'home_valbanner': valbanner(), 'home_choco': choco(), 'home_cornucopia': cornucopia(), 'home_wreath_t': ring('o', 'R', 'yrqO', 'R', 'y'), 'home_leaves': leaves(), 'home_turkey': turkey(), 'home_harvest': harvest(), 'home_balloons': balloons(), 'home_streamers': streamers(), 'home_bunting': bunting(), 'home_gifts': gifts(), 'home_partyhat': partyhat(), 'home_wreath_b': ring('r', 'b', 'YPLV', 'y', 'r'), 'home_facemask': facemask(), 'home_planner': planner(), 'home_star': star(), 'home_mistletoe': mistletoe(), 'home_stockings': stockings(), 'home_canes': canes(), 'home_wreath_h': ring('k', 'd', 'oV', 'o', 'V'), 'home_bats': bats(), 'home_boo': boo(), 'home_grave': grave(), 'home_wreath_e': ring('M', 'h', 'PYLwV', 'P', 'Y'), 'home_eggs': eggs(), 'home_hop': hop(), 'home_bunny': bunny(), 'home_pillow': pillow(), 'home_candle': candle(), 'home_basket': basket(), 'home_tree': tree(), 'home_wreath': wreath(), 'home_present_0': present('r', 'y'), 'home_present_1': present('b', 'w'), 'home_present_2': present('h', 'r'), 'home_broom': broom(), 'home_witch': witch(), 'home_santa': santa(), 'home_ghost': ghost()}
 
 
 def apply(root):

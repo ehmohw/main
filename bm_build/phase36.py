@@ -190,7 +190,7 @@ def generate(G):
                               'playsound minecraft:entity.player.burp player @s ~ ~ ~ 1 0.6',
                               title('@s', 'actionbar', T(f'Caffeine crash! Slowness & Weakness {"I II III IV V".split()[n - 1]}', 'red'))])
     second += ['scoreboard players remove @a[scores={bm.coft=1..}] bm.coft 1', 'execute as @a[scores={bm.coft=0,bm.cof=1..}] at @s run function bm:p36/coffee_crash']
-    fn('p36/coffee_crash', [f'execute if score @s bm.cof matches {n} run function bm:p36/crash_{n}' for n in range(1, 6)] + ['scoreboard players set @s bm.cof 0'])
+    fn('p36/coffee_crash', [f'execute if score @s bm.cof matches {n} run function bm:p36/crash_{n}' for n in range(2, 6)] + ['scoreboard players set @s bm.cof 0'])
 
     # ------------------------------------------------------------------ skiff paint and decal kits
     for i, (c, nm, col) in enumerate(COLOURS):

@@ -47,6 +47,10 @@ public final class Decor {
 		piece("hang_birthday", "bm:home_streamers", "Streamers", 0.95, 0.7, 0.8, On.CEILING); piece("wall_birthday", "bm:home_bunting", "Bunting", 0.95, 0.5, 0.5, On.WALL); piece("floor_birthday", "bm:home_gifts", "Pile of Presents", 0.95, 0.8, 0.8, On.FLOOR);
 		piece("thanks", "bm:home_cornucopia", "Cornucopia", 0.94, 0.9, 0.6, On.FLOOR); piece("lights_thanks", "bm:home_lights_thanks_1", "Harvest Lights", 1, 0.28, 0.3, On.WALL); piece("door_thanks", "bm:home_wreath_t", "Leaf Wreath", 0.8, 0.5, 0.55, On.DOOR);
 		piece("hang_thanks", "bm:home_leaves", "Falling Leaves", 0.95, 0.7, 0.9, On.CEILING); piece("wall_thanks", "bm:home_turkey", "Paper Turkey", 0.95, 0.5, 0.8, On.WALL); piece("floor_thanks", "bm:home_harvest", "Pumpkins and Hay", 0.95, 0.8, 0.7, On.FLOOR);
+		piece("valentine", "bm:home_roses", "Rose Bouquet", 0.94, 0.75, 0.7, On.FLOOR); piece("lights_valentine", "bm:home_lights_valentine_1", "Valentine Lights", 1, 0.28, 0.3, On.WALL); piece("door_valentine", "bm:home_wreath_v", "Heart Wreath", 0.8, 0.5, 0.55, On.DOOR);
+		piece("hang_valentine", "bm:home_hearts", "Paper Hearts", 0.95, 0.7, 0.9, On.CEILING); piece("wall_valentine", "bm:home_valbanner", "Heart Banner", 0.95, 0.5, 0.7, On.WALL); piece("floor_valentine", "bm:home_choco", "Chocolate Box", 0.85, 0.6, 0.7, On.FLOOR);
+		piece("newyear", "bm:home_nyball", "Countdown Ball", 1.15, 0.8, 1.15, On.FLOOR); piece("lights_newyear", "bm:home_lights_newyear_1", "New Year's Lights", 1, 0.28, 0.3, On.WALL); piece("door_newyear", "bm:home_wreath_n", "Star Wreath", 0.8, 0.5, 0.55, On.DOOR);
+		piece("hang_newyear", "bm:home_confetti", "Confetti Streamers", 0.95, 0.7, 0.9, On.CEILING); piece("wall_newyear", "bm:home_nyclock", "Countdown Clock", 0.95, 0.5, 0.7, On.WALL); piece("floor_newyear", "bm:home_champagne", "Sparkling Bucket", 0.85, 0.65, 0.75, On.FLOOR);
 		piece("floor_xmas", "bm:home_canes", "Candy Canes", 0.95, 0.6, 0.9, On.FLOOR); piece("floor_halloween", "bm:home_grave", "Gravestone", 0.95, 0.8, 0.8, On.FLOOR); piece("floor_easter", "bm:home_bunny", "Chocolate Bunny", 0.75, 0.6, 0.75, On.FLOOR);
 	}
 

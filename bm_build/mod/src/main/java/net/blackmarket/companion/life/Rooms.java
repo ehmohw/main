@@ -85,7 +85,7 @@ public final class Rooms {
 	// ------------------------------------------------------------------------------------------------ what's kept with the world
 	static final class Room { String dim, owner, ownerName, key; int x, y, z, no; transient int outSince, backSince; }
 	static final class Home { long placed = Long.MIN_VALUE; float placedYaw; final Set<String> down = new HashSet<>(); final Map<String, String> spots = new HashMap<>(); boolean starred; String theme = "", noTree = "", noLights = "", decked = "", lately = ""; long warmDay = -1, hourDay = -1, setDay = -1, metDay = -1; boolean missed; final Set<String> warmBy = new HashSet<>(); final int[] hours = new int[8]; final long[] hourLast = { -1, -1, -1, -1, -1, -1, -1, -1 }; Size.Was size; String quiet = ""; long quietTill, quietDay = -1; boolean quietYou, handsOff, shutIn; List<Diary.Page> book = new ArrayList<>(); long giftBox; int giftSlot = -1; String giftId = ""; int hobbyDays, hobbyStage; long hobbyReal = -1, wallDay = -1, overDay = -10; long sickDay = -1, nextSick = -1, stayDay = -1, doorDay = -10; final Map<String, String> pets = new LinkedHashMap<>(); boolean caged; long askDay = -10; long box, callDay = -1; int calls; String seenId; int best; long visitDay = -1; boolean moved; Map<String, Long> taken = new HashMap<>(); Set<String> put = new HashSet<>(), shown = new HashSet<>(), kinds = new HashSet<>(), feared = new HashSet<>(), noted = new HashSet<>(), talked = new HashSet<>(); List<String> news = new ArrayList<>(), wants = new ArrayList<>(); long noteDay = -1, treatDay = -1; String treat, seen; }
-	static final class Data { Map<String, Room> rooms = new HashMap<>(); Map<String, Home> homes = new HashMap<>(); Map<String, Integer> main = new HashMap<>(); Map<String, String> at = new HashMap<>(), wear = new HashMap<>(); Set<String> wearIn = new HashSet<>(); }
+	static final class Data { Map<String, Room> rooms = new HashMap<>(); Map<String, Home> homes = new HashMap<>(); Map<String, Integer> main = new HashMap<>(), fieldMode = new HashMap<>(); Map<String, String> at = new HashMap<>(), wear = new HashMap<>(); Set<String> wearIn = new HashSet<>(), fieldInstant = new HashSet<>(); }
 	private static Data data = new Data();
 	private static Path file;
 	static boolean dirty;
@@ -161,6 +161,7 @@ public final class Rooms {
 			if (!(player instanceof ServerPlayer p) || !(e instanceof ItemFrame) || p.isSecondaryUseActive() || p.isSpectator()) return InteractionResult.PASS;
 			Room r = data.rooms.get(e.getUUID().toString());
 			if (r == null) return InteractionResult.PASS;
+			FROM_DIR.remove(p.getUUID());
 			page(p, e.getUUID().toString(), r);
 			return InteractionResult.SUCCESS;
 		});
@@ -169,7 +170,7 @@ public final class Rooms {
 	static void load(MinecraftServer s) {
 		file = s.getWorldPath(LevelResource.ROOT).resolve("data").resolve("bmcompanion_rooms.json");
 		data = new Data(); LIVE.clear(); TALK.clear(); BY.clear(); Bunks.clear(); STRAY.clear(); TOLD.clear(); hushUntil = -1; dirty = false;
-		try { if (Files.exists(file)) { Data d = GSON.fromJson(Files.readString(file), Data.class); if (d != null && d.rooms != null && d.homes != null) data = d; if (data.main == null) data.main = new HashMap<>(); if (data.at == null) data.at = new HashMap<>(); if (data.wear == null) data.wear = new HashMap<>(); if (data.wearIn == null) data.wearIn = new HashSet<>(); } }
+		try { if (Files.exists(file)) { Data d = GSON.fromJson(Files.readString(file), Data.class); if (d != null && d.rooms != null && d.homes != null) data = d; if (data.main == null) data.main = new HashMap<>(); if (data.fieldMode == null) data.fieldMode = new HashMap<>(); if (data.at == null) data.at = new HashMap<>(); if (data.wear == null) data.wear = new HashMap<>(); if (data.wearIn == null) data.wearIn = new HashSet<>(); if (data.fieldInstant == null) data.fieldInstant = new HashSet<>(); } }
 		catch (Exception e) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: followers' rooms didn't load: {}", e.toString()); }
 	}
 
@@ -199,12 +200,39 @@ public final class Rooms {
 	// Any number of frames; and it lives in one of them at a time (data.at). Every loaded one has its Live, but only that one has a host: to everything else here, the others are rooms whose follower's out.
 	private static String mine(Room r) { return r.owner + "|" + r.key; }
 	// The owner: "Make casual wear toggleable in room UI for all followers that have it (dynamic or manual)"
-	static final Set<String> CASUAL = Set.of("leo", "celi", "ava", "keeper");
+	static final Set<String> CASUAL = Set.of("leo", "celi", "ava", "keeper", "tul", "pearl");
 	/** "": as it likes, "on" or "off" */
 	static String wear(String owner, String key) { return data.wear.getOrDefault(owner + "|" + key, ""); }
-	/** may this follower wear casual clothes when summoned out with you? (default: yes) */
-	static boolean wearOut(String owner, String key) { return !data.wearIn.contains(owner + "|" + key); }
-	static void wearOut(String owner, String key, boolean on) { if (on) data.wearIn.remove(owner + "|" + key); else data.wearIn.add(owner + "|" + key); dirty = true; }
+	/** 4-mode field outfit system: 0=Off, 1=Smart (weather + Nether/End battle-ready), 2=Always Casual, 3=Manual/Locked (zero auto-swapping). */
+	public static final int FM_OFF = 0, FM_SMART = 1, FM_ALWAYS = 2, FM_MANUAL = 3;
+	/** Per-follower field outfit gate: locked to FM_OFF until that specific follower has a room set up. */
+	static boolean hasHome(String owner, String key) { return owner != null && key != null && lives(owner, key); }
+	static int fieldMode(String owner, String key) {
+		if (!hasHome(owner, key)) return FM_OFF;
+		String id = owner + "|" + key;
+		Integer m = data.fieldMode.get(id);
+		if (m != null) return Math.max(0, Math.min(3, m));
+		return FM_OFF;
+	}
+	static void fieldMode(String owner, String key, int mode) {
+		String id = owner + "|" + key;
+		int m = Math.max(0, Math.min(3, mode));
+		data.fieldMode.put(id, m);
+		if (m == FM_OFF) data.wearIn.add(id); else data.wearIn.remove(id);
+		dirty = true;
+	}
+	static boolean isManual(String owner, String key) { return owner != null && fieldMode(owner, key) == FM_MANUAL; }
+	static boolean isSmart(String owner, String key) { return owner != null && fieldMode(owner, key) == FM_SMART; }
+	static boolean fieldImmersive(String owner, String key) { return owner == null || !data.fieldInstant.contains(owner + "|" + key); }
+	static void fieldImmersive(String owner, String key, boolean on) {
+		if (owner == null) return;
+		String id = owner + "|" + key;
+		if (on) data.fieldInstant.remove(id); else data.fieldInstant.add(id);
+		dirty = true;
+	}
+	/** may this follower wear casual clothes when summoned out with you? */
+	static boolean wearOut(String owner, String key) { return fieldMode(owner, key) != FM_OFF; }
+	static void wearOut(String owner, String key, boolean on) { fieldMode(owner, key, on ? FM_SMART : FM_OFF); }
 	/** has its owner turned its gifts off? (the Keeper of Bonds' and the Rat King's settings) */
 	static boolean giftless(Room r) { ServerPlayer p = owner(Life.server, r); String t = r.key.equals("keeper") ? "bm.nogift_kb" : r.key.equals("ratking") || r.key.equals("king") ? "bm.nogift_rk" : null; return t != null && p != null && p.entityTags().contains(t); }
 	static int no(Room r) { return Math.max(1, r.no); }
@@ -387,6 +415,13 @@ public final class Rooms {
 			Live old = LIVE.remove(id);
 			if (old != null) { if (!old.r.key.equals(key)) Holidays.leaving(lv, old); away(old); }
 			data.rooms.put(id, r); dirty = true; Welcome.moved(home(r));
+			boolean hasTool = false;
+			for (int sl = 0; sl < near.getInventory().getContainerSize(); sl++) if (RoomManager.isTool(near.getInventory().getItem(sl))) { hasTool = true; break; }
+			String ownId = near.getUUID().toString();
+			if (!hasTool && data.rooms.values().stream().filter(q -> q.owner.equals(ownId)).count() == 1) {
+				Decor.give(near, RoomManager.tool());
+				near.sendSystemMessage(Component.literal(info(key).name() + " handed you a Room Directory! Right-click it anytime to manage rooms remotely.").withColor(0xFFE08A));
+			}
 			near.sendOverlayMessage(Component.literal(title(r) + "! ").withColor(info(key).color()).append(Component.literal("Right-click the frame to see how it's doing.").withColor(0xAAAAAA)));
 		}
 	}
@@ -439,8 +474,35 @@ public final class Rooms {
 		if (l.scan.stands.isEmpty()) return;
 		BlockPos at = l.scan.stands.get(0);
 		for (BlockPos b : l.scan.stands) if (b.distSqr(f.blockPosition()) < at.distSqr(f.blockPosition())) at = b;
-		UUID u = UUID.randomUUID();
 		Vec3 v = stay != null ? stay : Vec3.atBottomCenterOf(at);
+		// Re-adopt an existing at-home host in this room before spawning a new one (prevents login/chunk-load respawn animation and duplicates)
+		if (stay == null) {
+			TamableAnimal found = null;
+			for (TamableAnimal t : lv.getEntitiesOfClass(TamableAnimal.class, f.getBoundingBox().inflate(24), x -> x.isAlive() && x.entityTags().contains("bm.ffpet") && x.entityTags().contains(PET))) {
+				Crew.Info ti = Crew.info(t);
+				if (ti == null || !ti.key().equals(l.r.key)) continue;
+				if (!l.scan.cells.contains(t.blockPosition()) && t.distanceToSqr(v) > 36) continue;
+				boolean taken = false;
+				for (Live o : LIVE.values()) if (o != l && o.host == t) { taken = true; break; }
+				if (taken) continue;
+				if (found == null) found = t;
+				else t.discard(); // remove duplicate stray for this same room
+			}
+			if (found != null) {
+				l.host = found;
+				for (ArmorStand as : lv.getEntitiesOfClass(ArmorStand.class, found.getBoundingBox().inflate(12), x -> x.entityTags().contains(ANCHOR))) {
+					boolean taken = false;
+					for (Live o : LIVE.values()) if (o != l && o.anchor == as) { taken = true; break; }
+					if (!taken) { l.anchor = as; break; }
+				}
+				Handover.dressed(lv, l);
+				Life.at(l.host, "data merge entity @s {Invulnerable:1b}");
+				l.host.setHealth(l.host.getMaxHealth());
+				l.nextAct = Life.now + 60; l.task = ""; l.visiting = null; l.outside = 0;
+				return;
+			}
+		}
+		UUID u = UUID.randomUUID();
 		String ints = (int) (u.getMostSignificantBits() >> 32) + "," + (int) u.getMostSignificantBits() + "," + (int) (u.getLeastSignificantBits() >> 32) + "," + (int) u.getLeastSignificantBits();
 		Life.at(f, String.format(Locale.ROOT, "summon minecraft:armor_stand %.2f %.2f %.2f {UUID:[I;%s],Rotation:[%.1ff,0f],Tags:[\"%s\"],Marker:1b,Invisible:1b,NoGravity:1b,Invulnerable:1b,Silent:1b}",
 			v.x, v.y, v.z, ints, f.getDirection().getAxis().isHorizontal() ? f.getDirection().toYRot() : 0f, ANCHOR));
@@ -453,6 +515,7 @@ public final class Rooms {
 			sb.getOrCreatePlayerScore(a, e.getKey()).set(e.getIntValue());
 		}
 		hushUntil = Life.now + 5;
+		Handover.hushFor(4);
 		Life.at(a, "function bm:p21/pid");
 		Life.at(a, "scoreboard players operation #ff bm.pid = @s bm.pid");
 		Life.at(a, "scoreboard players operation #me bm.pid = @s bm.pid");                        // (3.8g: whose it is, to whatever dresses it: the Gem of Creativity's art skin is worn by "#me", and that was whoever had been dressed last)
@@ -476,6 +539,7 @@ public final class Rooms {
 		if (l.host == null) { sb.resetAllPlayerScores(a); a.discard(); return; }                    // (it won't come out just now: a Dread Night, a rest after a faint)
 		l.anchor = a;
 		l.host.addTag(PET);
+		l.host.addTag("bm.rmsilent");
 		Handover.dressed(lv, l);                                                                   // (shoes and regalia, before anybody sees it without)
 		Life.at(l.host, "data merge entity @s {Invulnerable:1b}");
 		l.host.setHealth(l.host.getMaxHealth());
@@ -506,7 +570,7 @@ public final class Rooms {
 	}
 
 	/** (Touch) is it one of p's, at home? */
-	static boolean yours(ServerPlayer p, Entity f) { for (Live l : LIVE.values()) if (l.host == f) return l.r.owner.equals(p.getUUID().toString()); return false; }
+	public static boolean yours(ServerPlayer p, Entity f) { for (Live l : LIVE.values()) if (l.host == f) return l.r.owner.equals(p.getUUID().toString()); return false; }
 
 	static boolean lives(String owner, String key) { return data.rooms.values().stream().anyMatch(r -> r.owner.equals(owner) && r.key.equals(key)); }   // [feet]
 	/** (Match) how a resident is with whoever it lives with */
@@ -1588,11 +1652,14 @@ public final class Rooms {
 	static boolean callOn(ServerLevel lv, Live l, Life.S st, Live with, Live to3) {
 		if (!Town.asking && !mayCall(lv, l)) return false;
 		if (!Town.asking) for (Live x : LIVE.values()) if (x != with && l.id.equals(x.visiting)) return false;      // (the owner: "Leo left to visit another follower whilst Emma was visiting him": not with company, or somebody on the way)
-		if (!Quiet.why(l).isEmpty()) return false;                                               // (it wants to be left alone, and it leaves the rest alone)
+		if (!Quiet.why(l).isEmpty() || Trance.active(l.host)) return false;                        // (alone or mid-trance: stay put)
 		List<Live> can = new ArrayList<>();
+		UUID pUuid = UUID.fromString(l.r.owner);
 		for (Live o : LIVE.values()) {
-			if (Quiet.on(o)) continue;
-			if (o == l || o == with || o.visiting != null || o.scan == null || o.scan.stands.isEmpty() || o.r.key.equals(l.r.key) || !o.r.dim.equals(l.r.dim) || o.scan.stands.get(0).distSqr(l.host.blockPosition()) > 40 * 40) continue;
+			if (Quiet.isAvoiding(pUuid, l.r.key, o.r.key)) continue;
+			if (o.host != null && (Trance.active(o.host) || FootSpa.active(o.host))) continue;         // (never interrupt a trance or foot spa)
+			if (Quiet.on(o) && !Quiet.mayBypass(l, o)) continue;
+			if (o == l || o == with || o.visiting != null || o.scan == null || o.scan.stands.isEmpty() || o.r.key.equals(l.r.key) || !Town.near(l, o)) continue;
 			if (o.scan.cells.contains(l.host.blockPosition())) continue;                               // (they share it)
 			// (nobody in: "they may sneakily snoop around or admire the room before politely leaving")
 			if (o.host != null ? o.host.level() != lv || Life.STATES.get(o.host) == null || Life.STATES.get(o.host).lying != 0 : !out(lv.getServer(), o.r) || !Dangers.has(l.r.key, "sn.in")) continue;
@@ -1665,7 +1732,35 @@ public final class Rooms {
 			f.getLookControl().setLookAt(o.host, 40, 40);
 			Life.gesture(f, "wave", 30, o.host.getId());
 			String bring = Welcome.in(lv, l, o);
-			if (close && !Chatter.hushed(near)) Words.say(near, f, bring != null ? bring : with(Objects.requireNonNullElse(Dangers.word(l.r.key, "r.visit"), ""), "{other}", info(o.r.key).name()), Chatter.Kind.PACK, "happy", "");
+			String dndWhy = Quiet.why(o);
+			if (dndWhy.equals("ill") && RoomDays.sick(o, lv)) {
+				Life.at(f, "playsound minecraft:block.wood.hit neutral @a[distance=..14] ~ ~ ~ 0.9 0.7");
+				RoomLife.hold(l, "minecraft:suspicious_stew", 260, "", false);
+				if (close && !Chatter.hushed(near)) Words.say(near, f, "Saw your Do Not Disturb sign — brought you some medicine!", Chatter.Kind.PACK, "happy", "");
+				if (Life.STATES.get(o.host) instanceof Life.S hs && hs.lying == 0 && near.distanceTo(o.host) < 14 && !Chatter.hushed(near)) Words.say(near, o.host, "I'm not feeling well today... thank you for bringing that.", Chatter.Kind.PACK, "sad", "");
+				l.answered = true;
+			} else if (dndWhy.equals("grumpy")) {
+				Life.at(f, "playsound minecraft:block.wood.hit neutral @a[distance=..14] ~ ~ ~ 0.8 0.8");
+				boolean ok = Life.chance(0.5);
+				UUID ownerId = UUID.fromString(l.r.owner);
+				if (ok) {
+					if (o.h != null) { o.h.quiet = ""; dirty = true; }
+					if (Life.STATES.get(o.host) instanceof Life.S hs) Ties.closer(ownerId, st, hs, 18);
+					if (close && !Chatter.hushed(near)) Words.say(near, f, "Hey... I know you're upset, I came to apologize.", Chatter.Kind.PACK, "sad", "");
+					if (Life.STATES.get(o.host) instanceof Life.S hs && near.distanceTo(o.host) < 14 && !Chatter.hushed(near)) Words.say(near, o.host, "Alright... thanks for coming by. We're good.", Chatter.Kind.PACK, "happy", "");
+				} else {
+					Quiet.avoid(ownerId, l.r.key, o.r.key, 3);
+					if (close && !Chatter.hushed(near)) Words.say(near, f, "Hey, sorry about earlier...", Chatter.Kind.PACK, "sad", "");
+					if (Life.STATES.get(o.host) instanceof Life.S hs && near.distanceTo(o.host) < 14 && !Chatter.hushed(near)) Words.say(near, o.host, "Not right now. Give me a few days.", Chatter.Kind.PACK, "serious", "");
+					l.quit = true; l.visitAt = Life.now - 1440;
+				}
+				l.answered = true;
+			} else if (close && !Chatter.hushed(near)) {
+				boolean farTrip = l.scan != null && !l.scan.stands.isEmpty() && o.scan != null && !o.scan.stands.isEmpty()
+					&& Math.hypot(l.scan.stands.get(0).getX() - o.scan.stands.get(0).getX(), l.scan.stands.get(0).getZ() - o.scan.stands.get(0).getZ()) > 64.0;
+				String line = bring != null ? bring : farTrip ? "Wow, I had to travel a ways to get here — nice place!" : with(Objects.requireNonNullElse(Dangers.word(l.r.key, "r.visit"), ""), "{other}", info(o.r.key).name());
+				Words.say(near, f, line, Chatter.Kind.PACK, "happy", "");
+			}
 			return;
 		}
 		if (l.quit) return;                                                                      // (saying goodbye: Quiet.farewell)
@@ -1774,11 +1869,13 @@ public final class Rooms {
 	}
 
 	// ------------------------------------------------------------------------------------------------ the frame, clicked
-	private static void page(ServerPlayer p, String id, Room r) {
-		if (!(p.level() instanceof ServerLevel lv) || !(lv.getEntity(UUID.fromString(id)) instanceof ItemFrame f)) return;
+	static String idOf(Room r) { for (var e : data.rooms.entrySet()) if (e.getValue() == r) return e.getKey(); return null; }
+	static void page(ServerPlayer p, String id, Room r) {
+		if (!(p.level() instanceof ServerLevel lv)) return;
+		ItemFrame f = lv.getEntity(UUID.fromString(id)) instanceof ItemFrame fr ? fr : null;
 		Live l = LIVE.get(id);
 		if (l == null) { l = new Live(); l.r = r; l.h = home(r); }
-		Scan s = scan(lv, f, r);
+		Scan s = f != null ? scan(lv, f, r) : l.scan;
 		l.scan = s; if (l.id != null) l.scanAt = Life.now;
 		Crew.Info i = info(r.key);
 		List<Component> b = new ArrayList<>();
@@ -1835,10 +1932,24 @@ public final class Rooms {
 		if (l.h != null) a.add(Hearts.btn(Component.literal("Accessories").withColor(0xFFD098), "Socks, glasses, hats, necklaces, backpacks, scarves, hair accents, wristwear, shoulder buddies, and waist charms.", Accessories.CODE, 200));
 		if (CASUAL.contains(r.key) && l.h != null) { String m = wear(r.owner, r.key); a.add(Hearts.btn(Component.literal("Casual wear: " + (m.equals("on") ? "on" : m.equals("off") ? "off" : "dynamic")).withColor(m.equals("on") ? 0x8AE08A : m.equals("off") ? 0xD0A8A8 : 0x9AD0FF),
 			(r.key.equals("keeper") ? "Her feet down, with socks or shoes if she has them. " : "") + (m.isEmpty() ? i.name() + " changes when it suits. Press to have it on whenever " + i.name() + " is home." : m.equals("on") ? "Always on at home. Press for never." : "Never on at home. Press to leave it up to " + i.name() + "."), CODE + 27, 200)); }
-		if (HomeWear.has(r.key) && l.h != null && !wear(r.owner, r.key).equals("off")) { boolean out = wearOut(r.owner, r.key); a.add(Hearts.btn(Component.literal("Casual wear: " + (out ? "out with you, too" : "only at home")).withColor(out ? 0xF4E6CC : 0xD0A8A8),
-			out ? i.name() + " can be summoned in casual wear and keep it on while following you. Press for at home only." : i.name() + " wears their regular outfit when summoned out with you. Press to let them follow in casual wear too.", CODE + 28, 200)); }
+		if ((HomeWear.has(r.key) || Barefoot.goes(r.key)) && l.h != null && (!HomeWear.has(r.key) || !wear(r.owner, r.key).equals("off"))) {
+			int fm = fieldMode(r.owner, r.key);
+			String label = switch (fm) { case FM_OFF -> "Off"; case FM_SMART -> "Smart"; case FM_ALWAYS -> "Always Casual"; default -> "Manual / Locked"; };
+			int col = switch (fm) { case FM_OFF -> 0xD0A8A8; case FM_SMART -> 0x9AD0FF; case FM_ALWAYS -> 0xF4E6CC; default -> 0xFFE08A; };
+			String tip = switch (fm) {
+				case FM_OFF -> i.name() + " wears their battle outfit outside. Press for Smart (weather + Nether/End battle-ready).";
+				case FM_SMART -> i.name() + " adapts to weather/biomes and switches to battle gear in the Nether/End. Press for Always Casual.";
+				case FM_ALWAYS -> i.name() + " keeps casual wear on everywhere, including the Nether/End. Press for Manual / Locked.";
+				default -> "Nothing auto-swaps — outfit, shoes, socks, barefoot, and glasses stay exactly as set even when sleeping. Press for Off.";
+			};
+			a.add(Hearts.btn(Component.literal("Field outfit: " + label).withColor(col), tip, CODE + 28, 200));
+			boolean imm = fieldImmersive(r.owner, r.key);
+			a.add(Hearts.btn(Component.literal("Field swap: " + (imm ? "Immersive" : "Instant")).withColor(imm ? 0x9AD0FF : 0xFFE08A),
+				imm ? "Waits until you stop moving, plays the change animation, and drops old clothes briefly before they puff away. Press for Instant." : "Changes outfits/shoes immediately when entering a new biome or weather. Press for Immersive.", SWAP_CODE, 200));
+		}
 		if (Week.lost(p)) a.add(Hearts.btn(Component.literal("Ask for another planner").withColor(0xFFD890), "The Weekly Planner: you haven't got it on you, or on your Rat Pack.", CODE + 22, 200));
 		a.add(Hearts.btn(Component.literal("Change their look").withColor(0xFF9AC8), i.name() + "'s wardrobe. What you choose is worn at home too.", CODE + 3, 200));
+		if (FROM_DIR.contains(p.getUUID())) a.add(Hearts.btn(Component.literal("← Room Directory").withColor(0xFFE08A), "Return to the remote Room Directory roster.", RoomManager.CODE, 200));
 		p.openDialog(Holder.direct(new net.minecraft.server.dialog.MultiActionDialog(common, a, Optional.of(new ActionButton(new CommonButtonData(Component.literal("Close"), 150), Optional.empty())), 1)));
 	}
 
@@ -1846,13 +1957,15 @@ public final class Rooms {
 	public static ServerPlayer lord(Entity host) { for (Live l : LIVE.values()) if (l.host == host) return Life.server.getPlayerList().getPlayer(UUID.fromString(l.r.owner)); return null; }
 	public static ArmorStand stand(Entity host) { for (Live l : LIVE.values()) if (l.host == host) return l.anchor; return null; }
 
-	static final int CODE = 99800;
+	static final int CODE = 99800, SWAP_CODE = 100300;
+	private static final Set<UUID> FROM_DIR = new HashSet<>();
+	static void openFromDirectory(ServerPlayer p, String id, Room r) { FROM_DIR.add(p.getUUID()); page(p, id, r); }
 	private static final Map<UUID, String> PAGE = new HashMap<>();
 	static String page(ServerPlayer p) { return PAGE.get(p.getUUID()); }
 
 	/** a button of the page: true if it was one */
 	public static boolean action(ServerPlayer p, int c) {
-		if (c < CODE || c > CODE + 28) return false;
+		if ((c < CODE || c > CODE + 29) && c != CODE + 50 && c != SWAP_CODE) return false;
 		String id = PAGE.get(p.getUUID());
 		Room r = id == null ? null : data.rooms.get(id);
 		if (r == null || !r.owner.equals(p.getUUID().toString()) || !(p.level() instanceof ServerLevel lv)) return true;
@@ -1863,7 +1976,10 @@ public final class Rooms {
 		switch (c - CODE) {
 			case 0 -> { if (l != null && l.visiting != null) bring(l); s.getCommands().performPrefixedCommand(src, "execute as " + p.getStringUUID() + " at @s run function bm:" + i.call()); }
 			case 27 -> { if (CASUAL.contains(r.key)) { String m = wear(r.owner, r.key), k = mine(r); if (m.isEmpty()) data.wear.put(k, "on"); else if (m.equals("on")) data.wear.put(k, "off"); else data.wear.remove(k); dirty = true; if (l != null) HomeWear.asked(l); page(p, id, r); } }
-			case 28 -> { if (HomeWear.has(r.key)) { wearOut(r.owner, r.key, !wearOut(r.owner, r.key)); page(p, id, r); } }
+			case 28 -> { if (HomeWear.has(r.key) || Barefoot.goes(r.key)) { fieldMode(r.owner, r.key, (fieldMode(r.owner, r.key) + 1) % 4); page(p, id, r); } }
+			case SWAP_CODE - CODE -> { if (HomeWear.has(r.key) || Barefoot.goes(r.key)) { fieldImmersive(r.owner, r.key, !fieldImmersive(r.owner, r.key)); page(p, id, r); } }
+			case 29 -> { if (l != null) { Holidays.theme(l, "valentine"); Holidays.page(p, l); } }
+			case 50 -> { if (l != null) { Holidays.theme(l, "newyear"); Holidays.page(p, l); } }
 			case 26 -> { if (data.main.getOrDefault(mine(r), 0) == no(r)) data.main.remove(mine(r)); else { data.main.put(mine(r), no(r)); if (!out(s, r)) move(s, mine(r), id); } dirty = true; page(p, id, r); }
 			case 1 -> {
 				if (!out(s, r) && !id.equals(at(mine(r)))) move(s, mine(r), id); else if (out(s, r)) { data.at.put(mine(r), id); dirty = true; }

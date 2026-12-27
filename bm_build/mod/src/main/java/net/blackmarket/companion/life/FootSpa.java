@@ -343,8 +343,8 @@ final class FootSpa {
 		ACTIVE.remove(s.st.f);
 		if (s.towel != null) { s.towel.discard(); s.towel = null; }
 		if (!s.st.f.isRemoved()) {
-			s.st.f.removeTag("bm.lfz");
-			Life.gesture(s.st.f, "stop", 0, -1);
+			if (s.st.lying == 0 && !Trance.active(s.st.f) && !Barefoot.posed(s.st.f)) s.st.f.removeTag("bm.lfz");
+			if (!Trance.active(s.st.f)) Life.gesture(s.st.f, "stop", 0, -1);
 			if (happy) Life.face(s.st.f, s.st.r, "happy", 80);
 			if (s.st.act.equals("room") && s.live == null) Life.end(s.st);
 		}

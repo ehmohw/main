@@ -61,14 +61,21 @@ public final class RoomLife {
 		if (st.getBlock() instanceof net.minecraft.world.level.block.IronBarsBlock && !st.is(Blocks.IRON_BARS) || BuiltInRegistries.BLOCK.getKey(st.getBlock()).getPath().endsWith("glass")) s.window = p;
 		boolean slab = st.getBlock() instanceof SlabBlock && st.getValue(SlabBlock.TYPE) == SlabType.BOTTOM, stair = st.getBlock() instanceof StairBlock && st.getValue(StairBlock.HALF) == Half.BOTTOM;
 		if (!slab && !stair || !s.cells.contains(p.above()) || !lv.getBlockState(p.above()).getCollisionShape(lv, p.above()).isEmpty() || s.perches.size() > 40) return;
+		// Skip slabs/stairs holding an armor stand (display shelf) or without solid floor in front of the seat edge
+		if (!lv.getEntitiesOfClass(net.minecraft.world.entity.decoration.ArmorStand.class, new net.minecraft.world.phys.AABB(p.above()).inflate(0.25), e -> !e.isRemoved()).isEmpty()) return;
 		if (stair) {
 			Direction out = st.getValue(StairBlock.FACING).getOpposite();
-			if (lv.getBlockState(p.relative(out)).isCollisionShapeFullBlock(lv, p.relative(out))) return;                     // (nowhere for its knees)
+			BlockPos front = p.relative(out);
+			if (lv.getBlockState(front).isCollisionShapeFullBlock(lv, front) || lv.getBlockState(front.below()).getCollisionShape(lv, front.below()).isEmpty()) return;
 			s.perches.add(new Perch(p, new Vec3(p.getX() + 0.5 + out.getStepX() * 0.2, p.getY() + 0.5, p.getZ() + 0.5 + out.getStepZ() * 0.2), out.toYRot()));
 		} else {
 			// (a slab among slabs is a floor; one by itself's a seat)
 			int same = 0; Direction out = null;
-			for (Direction d : Direction.Plane.HORIZONTAL) { BlockState n = lv.getBlockState(p.relative(d)); if (n.getBlock() instanceof SlabBlock) same++; else if (n.getCollisionShape(lv, p.relative(d)).isEmpty() && out == null) out = d; }
+			for (Direction d : Direction.Plane.HORIZONTAL) {
+				BlockState n = lv.getBlockState(p.relative(d));
+				if (n.getBlock() instanceof SlabBlock) same++;
+				else if (n.getCollisionShape(lv, p.relative(d)).isEmpty() && !lv.getBlockState(p.relative(d).below()).getCollisionShape(lv, p.relative(d).below()).isEmpty() && out == null) out = d;
+			}
 			if (same < 3 && out != null) s.perches.add(new Perch(p, new Vec3(p.getX() + 0.5 + out.getStepX() * 0.26, p.getY() + 0.5, p.getZ() + 0.5 + out.getStepZ() * 0.26), out.toYRot()));      // (near the edge, its legs over it)
 		}
 	}
@@ -100,7 +107,28 @@ public final class RoomLife {
 	static boolean choose(ServerLevel lv, Live l, Life.S st, ServerPlayer near, boolean close) {
 		if (!Dangers.has(l.r.key, "ac.snack")) return false;
 		if (Zoomies.home(lv, l, st, near)) return true;
-		if (dirty(l) && Life.chance(0.45) && Town.wash(lv, l)) return true;                              // (before anything else: with so much else to do, they stood about in the sink for days)
+		if (!petLike(l.r.key) && dirty(l) && Life.chance(0.45) && Town.wash(lv, l)) return true;                              // (before anything else: with so much else to do, they stood about in the sink for days)
+		if (petLike(l.r.key) && Life.chance(0.45)) {
+			int roll = rnd(5);
+			if (roll == 0 && nap(lv, l, st)) return true;                                                                      // sunbeam nap
+			if (roll == 1 && l.scan.window != null && Outlook.gaze(lv, l, st, false)) return true;                             // window bird-watching
+			if (roll == 2) {                                                                                                   // chasing dust motes
+				Life.at(l.host, "particle minecraft:end_rod ~ ~0.9 ~ 0.35 0.25 0.35 0.01 6");
+				Life.gesture(l.host, "cheer", 26, -1);
+				return go(l, st, "loaf", null, Rooms.spot(l), 120);
+			}
+			if (roll == 3) {                                                                                                   // tail-chase spin
+				float y0 = l.host.getYRot();
+				for (int i = 1; i <= 4; i++) Duo.later(i * 6, () -> { if (l.host != null && l.host.isAlive()) { l.host.setYRot(l.host.getYRot() + 90f); l.host.setYBodyRot(l.host.getYRot()); } });
+				Life.at(l.host, "particle minecraft:happy_villager ~ ~0.5 ~ 0.25 0.2 0.25 0.02 4");
+				return go(l, st, "loaf", null, null, 80);
+			}
+			if (roll == 4) {                                                                                                   // bringing a stick/toy
+				hold(l, "minecraft:stick", 160, "", false);
+				Life.at(l.host, "particle minecraft:happy_villager ~ ~0.5 ~ 0.2 0.2 0.2 0.02 4");
+				return go(l, st, "loaf", null, Rooms.spot(l), 140);
+			}
+		}
 		String care = Care.choose(lv, l, st);
 		if (care != null) { Care.did(lv, l, care); return care(l, st, care); }
 		long day = Rooms.day(lv);
@@ -117,15 +145,15 @@ public final class RoomLife {
 			if (own2.equals("memory")) { l.look = Hobbies.hung(l); return go(l, st, "memory", null, Hobbies.before(l, l.look), 200); }
 			return go(l, st, own2, null, Rooms.spot(l), 160);
 		}
-		if (!l.scan.jukes.isEmpty() && Life.chance(0.22) && Habits.may(l, "ac:disc") && disc(lv, l, st)) return true;
+		if (!petLike(l.r.key) && !l.scan.jukes.isEmpty() && Life.chance(0.22) && Habits.may(l, "ac:disc") && disc(lv, l, st)) return true;
 		if (!l.h.pets.isEmpty() && Life.chance(0.16) && Habits.may(l, "ac:pet") && Pets.one(lv, l) instanceof net.minecraft.world.entity.Mob m) { l.pet = m; return go(l, st, "pet", null, nearest(l, m.blockPosition(), 1.3), 160); }
-		if (Life.chance(0.08) && Habits.may(l, "ac:shelf")) for (BlockPos b : l.scan.boxes) if (lv.getBlockEntity(b) instanceof ShelfBlockEntity x && !x.isEmpty()) return go(l, st, "shelf", b, nearest(l, b, 1.3), 160);
+		if (!petLike(l.r.key) && Life.chance(0.08) && Habits.may(l, "ac:shelf")) for (BlockPos b : l.scan.boxes) if (lv.getBlockEntity(b) instanceof ShelfBlockEntity x && !x.isEmpty()) return go(l, st, "shelf", b, nearest(l, b, 1.3), 160);
 		if (Life.chance(0.035) && Habits.may(l, "ac:fart") && (!close || !sees(near, l.host))) return go(l, st, "fart", null, null, 0);
-		if (l.brewAt > 0 && Life.now >= l.brewAt) { l.brewAt = 0; if (Life.chance(0.75) && Brew.go(lv, l, st, null)) return true; }
-		if (Life.chance(0.17) && Habits.may(l, "ac:brew") && Brew.go(lv, l, st, null)) return true;
-		if (Life.chance(0.2) && Fiddle.go(lv, l, st, null)) return true;
+		if (!petLike(l.r.key) && l.brewAt > 0 && Life.now >= l.brewAt) { l.brewAt = 0; if (Life.chance(0.75) && Brew.go(lv, l, st, null)) return true; }
+		if (!petLike(l.r.key) && Life.chance(0.17) && Habits.may(l, "ac:brew") && Brew.go(lv, l, st, null)) return true;
+		if (!petLike(l.r.key) && Life.chance(0.2) && Fiddle.go(lv, l, st, null)) return true;
 		if (Life.chance(0.07) && Habits.may(l, "ac:nap") && nap(lv, l, st)) return true;
-		if (!RoomDays.sick(l, lv)) for (String x : new String[] { "paint", "darts", "spar" }) if (Life.chance(0.13) && Habits.may(l, "ac:" + x) && practice(lv, l, st, x)) return true;
+		if (!petLike(l.r.key) && !RoomDays.sick(l, lv)) for (String x : new String[] { "paint", "darts", "spar" }) if (Life.chance(0.13) && Habits.may(l, "ac:" + x) && practice(lv, l, st, x)) return true;
 		if (!Life.chance(0.62)) return false;
 		String[] own = BENT.getOrDefault(l.r.key, "read snack loaf").split(" ");
 		List<String> can = new ArrayList<>(List.of(ALL)); for (int i = 0; i < 2; i++) can.addAll(List.of(own));
@@ -214,6 +242,7 @@ public final class RoomLife {
 
 	/** (Care) over to somewhere there's room, and at it */
 	static boolean care(Live l, Life.S st, String what) {
+		if (petLike(l.r.key) && !what.equals("stretch") && !what.equals("yawn")) return false;
 		BlockPos c = !(l.host.level() instanceof ServerLevel lv) ? null : what.equals("clean") ? Town.sink(lv, l) : what.equals("loo") ? Town.loo(lv, l) : what.equals("cook") ? Town.stove(lv, l) : null;
 		if (what.equals("teeth")) c = l.host.level() instanceof ServerLevel w && Life.now >= l.noSink ? Town.sink(w, l) : null;      // (at the sink, if there's one; anywhere, with a cup, if there isn't)
 		if (what.equals("teeth") && c != null && Town.free(l, c)) return go(l, st, "care teeth", c, by(l, c), 240);

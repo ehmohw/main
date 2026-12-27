@@ -108,18 +108,32 @@ public final class Glue {
 					d.setPos(to.x, to.y, to.z);
 				}
 			}
-			// (3.5j: Emma's Cat host rides high on a Cushion while her sit_a pose only drops -0.26, leaving her skirt
-			//  hovering ~0.30 blocks above the cushion. Idempotently align all her parts flush onto the cushion top.)
-			if (h.entityTags().contains("bm.emmapet") && h.getVehicle() instanceof net.minecraft.world.entity.decoration.Cushion cu) {
+			// (4.0u: Lift followers sitting on a Cushion so their legs & feet rest cleanly on top of the cushion without clipping into it.)
+			if (h.getVehicle() instanceof net.minecraft.world.entity.decoration.Cushion cu) {
 				Display body = null;
-				for (Display d : b.parts) if (!d.isRemoved() && d.entityTags().contains("bm.ep_body")) { body = d; break; }
-				if (body != null) {
-					double targetY = cu.getY() + 0.56;
-					double dy = targetY - body.getY();
-					if (Math.abs(dy) > 0.005 && Math.abs(dy) < 1.2) {
-						for (Display d : b.parts) {
-							if (d.isRemoved() || d.level() != level || fading(d)) continue;
-							d.setPos(d.getX(), d.getY() + dy, d.getZ());
+				if (h.entityTags().contains("bm.emmapet")) {
+					for (Display d : b.parts) if (!d.isRemoved() && d.entityTags().contains("bm.ep_body")) { body = d; break; }
+					if (body != null) {
+						double targetY = cu.getY() + 0.74;
+						double dy = targetY - body.getY();
+						if (Math.abs(dy) > 0.005 && Math.abs(dy) < 1.2) {
+							for (Display d : b.parts) {
+								if (d.isRemoved() || d.level() != level || fading(d)) continue;
+								d.setPos(d.getX(), d.getY() + dy, d.getZ());
+							}
+						}
+					}
+				} else if (h instanceof net.minecraft.world.entity.TamableAnimal ta && net.blackmarket.companion.life.Roster.of(ta) instanceof net.blackmarket.companion.life.Roster.F rf
+					&& net.blackmarket.companion.life.SitPose.of(rf.key, false) instanceof net.blackmarket.companion.life.SitPose.Rig rig) {
+					for (Display d : b.parts) if (!d.isRemoved() && d.entityTags().contains(rf.pre + "body")) { body = d; break; }
+					if (body != null) {
+						double targetY = cu.getY() + rig.waist() * rig.k() + 0.18;
+						double dy = targetY - body.getY();
+						if (dy > 0.005 && dy < 0.8) {
+							for (Display d : b.parts) {
+								if (d.isRemoved() || d.level() != level || fading(d)) continue;
+								d.setPos(d.getX(), d.getY() + dy, d.getZ());
+							}
 						}
 					}
 				}

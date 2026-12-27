@@ -49,8 +49,8 @@ final class Steps {
 		if (dt == 0) return;
 		double dx = at.x - s.px, dz = at.z - s.pz; s.px = at.x; s.pz = at.z;
 		s.v += ((float) Math.min(6, Math.sqrt(dx * dx + dz * dz) / dt) - s.v) * Math.min(1, dt * 9);
-		if (Math.abs(new Quaternionf(leg).conjugate().mul(s.leg).angle()) > 0.012f && Math.abs(leg.dot(s.leg)) < 0.99998f) { s.still = now; s.leg.set(leg); }
-		boolean go = s.v > 0.16f && now - s.still > 5 && h.onGround() && !h.isPassenger() && !h.isNoAi() && !(h instanceof TamableAnimal t && (t.isInSittingPose() || t.isOrderedToSit()));
+		if (Math.abs(new Quaternionf(leg).conjugate().mul(s.leg).angle()) > 0.08f && Math.abs(leg.dot(s.leg)) < 0.9992f) { s.still = now; s.leg.set(leg); }
+		boolean go = s.v > 0.10f && now - s.still > 4 && h.onGround() && !h.isPassenger() && !h.isNoAi() && !(h instanceof TamableAnimal t && (t.isInSittingPose() || t.isOrderedToSit()));
 		s.w += ((go ? 1 : 0) - s.w) * Math.min(1, dt * (go ? 9 : 12));
 		s.amp = Math.min(30, 9 + s.v / (float) hip * 7);
 		s.phase = (s.phase + s.v * dt / ((float) hip * 4 * Mth.sin(s.amp * D)) * Mth.TWO_PI) % Mth.TWO_PI;       // (a stride is as long as its legs reach, so its feet keep to the floor)

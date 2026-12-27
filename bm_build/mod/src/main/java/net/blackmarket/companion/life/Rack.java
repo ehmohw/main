@@ -32,7 +32,7 @@ final class Rack {
 	private static final String[] ORDER = { "", "sandal", "flip", "slipper", "lace" };
 	private static final Map<String, String> CALLED = Map.of("", "Shoes", "sandal", "Sandals", "flip", "Flip-Flops", "slipper", "Slippers", "lace", "Lace-Up Sandals");
 	/** how long somebody can keep them, and how much walking shows: in ticks, and in seconds on its feet */
-	private static final long KEPT = 24000; private static final int[] TREAD = { 120, 420, 1000 };
+	private static final long KEPT = 6000; private static final int[] TREAD = { 120, 420, 1000 };
 	private static final class Stood { String kind, leg; int mud; BlockPos rack; int slot; final Props.Prop[] shoe = new Props.Prop[2]; Interaction box; }
 	private static final Map<Rooms.Live, List<Stood>> UP = new HashMap<>();
 	/** in the wash (id|kind): whose */
@@ -108,10 +108,44 @@ final class Rack {
 		}
 		// (the wash is over, or something came up: either way they're clean, and back they go)
 		WASH.entrySet().removeIf(e -> { Rooms.Live l = e.getValue(); if (Rooms.LIVE.get(l.id) == l && l.host != null && l.task.equals("ft:tidy")) return false; clean(e.getKey()); return true; });
-		for (var e : List.copyOf(RoomShoes.data.out.entrySet())) if (RoomShoes.time() - e.getValue() > KEPT || RoomShoes.time() < e.getValue()) {
-			RoomShoes.data.out.remove(e.getKey()); RoomShoes.data.serial.merge(e.getKey(), 1, Integer::sum); clean(e.getKey());
-			for (Rooms.Live l : Rooms.LIVE.values()) if (l.host != null && e.getKey().startsWith(id(l) + "|") && Life.server.getPlayerList().getPlayer(java.util.UUID.fromString(l.r.owner)) instanceof ServerPlayer p && p.level() == l.host.level() && p.distanceTo(l.host) < 14) RoomDays.owe(p, l.host, l.r.key, null, "", Barefoot.word(l.r.key, "sh.new"));
+		for (var e : List.copyOf(RoomShoes.data.out.entrySet())) {
+			String full = e.getKey();
+			long age = RoomShoes.time() - e.getValue();
+			boolean expired = age > KEPT || age < 0;
+			boolean lost = false;
+			if (!expired && age > 100) {
+				String[] parts = full.split("\\|", 3);
+				if (parts.length == 3) {
+					try {
+						ServerPlayer own = Life.server.getPlayerList().getPlayer(java.util.UUID.fromString(parts[0]));
+						if (own != null) {
+							String wantKind = parts[2].isEmpty() ? "own" : parts[2];
+							boolean found = false;
+							var inv = own.getInventory();
+							for (int sl = 0; sl < inv.getContainerSize(); sl++) {
+								if (matchesShoe(inv.getItem(sl), parts[0], parts[1], wantKind)) { found = true; break; }
+							}
+							if (!found && matchesShoe(own.containerMenu.getCarried(), parts[0], parts[1], wantKind)) found = true;
+							if (!found) lost = true;
+						}
+					} catch (IllegalArgumentException ignored) { lost = true; }
+				}
+			}
+			if (expired || lost) {
+				RoomShoes.data.out.remove(full); RoomShoes.data.serial.merge(full, 1, Integer::sum); clean(full);
+				for (Rooms.Live l : Rooms.LIVE.values()) if (full.startsWith(id(l) + "|") && l.host != null && l.host.level() instanceof ServerLevel lv) {
+					keep(lv, l, true);
+					if (expired && Life.server.getPlayerList().getPlayer(java.util.UUID.fromString(l.r.owner)) instanceof ServerPlayer p && p.level() == lv && p.distanceTo(l.host) < 14) RoomDays.owe(p, l.host, l.r.key, null, "", Barefoot.word(l.r.key, "sh.new"));
+				}
+			}
 		}
+	}
+	private static boolean matchesShoe(ItemStack st, String owner, String key, String wantKind) {
+		if (st.isEmpty()) return false;
+		var cd = st.get(DataComponents.CUSTOM_DATA);
+		if (cd == null) return false;
+		var t = cd.copyTag();
+		return wantKind.equals(t.getStringOr("bmshoe", "")) && owner.equals(t.getStringOr("owner", "")) && key.equals(t.getStringOr("key", ""));
 	}
 	private static final Map<TamableAnimal, Vec3> WALKED = new java.util.WeakHashMap<>();
 	static void clean(String full) { RoomShoes.data.tread.remove(full); RoomShoes.dirty = true; }
@@ -146,12 +180,13 @@ final class Rack {
 		String say = l == null ? "That isn't a shoe rack of theirs." : t.getIntOr("no", 0) != RoomShoes.data.serial.getOrDefault(full, 0) || !RoomShoes.data.out.containsKey(full) ? "They've a new pair by now. These are yours to keep." : null;
 		if (say != null) { p.sendOverlayMessage(Component.literal(say).withColor(0xC8B090)); return InteractionResult.FAIL; }
 		held.shrink(1); RoomShoes.data.out.remove(full); RoomShoes.dirty = true; keep(lv, l, true);
-		Life.at(p, "playsound minecraft:block.wood.place neutral @a[distance=..10] ~ ~ ~ 0.5 1.3"); p.sendOverlayMessage(Component.literal("Back on the rack.").withColor(0x8AE08A));
+		if (l.host != null && Life.STATES.get(l.host) instanceof Life.S st) { Memory.gain(st, 2); Life.particles(l.host, "minecraft:happy_villager", 3); }
+		Life.at(p, "playsound minecraft:block.wood.place neutral @a[distance=..10] ~ ~ ~ 0.5 1.3"); p.sendOverlayMessage(Component.literal("Back on the rack. (+2 bond)").withColor(0x8AE08A));
 		return InteractionResult.SUCCESS;
 	}
 	/** which shelf that pair's on (null: none) */
 	static BlockPos of(Entity box) { for (List<Stood> l : UP.values()) for (Stood s : l) if (s.box == box) return s.rack; return null; }
-	private static ItemStack item(Rooms.Live l, String kind, String leg, int mud) {
+	static ItemStack item(Rooms.Live l, String kind, String leg, int mud) {
 		ItemStack it = model(kind, leg, mud); String name = l.info().name();
 		it.set(DataComponents.ITEM_NAME, Component.literal(name + "'s " + new String[] { "", "Worn ", "Well-Worn ", "Grubby " }[mud] + CALLED.get(kind)));
 		it.set(DataComponents.LORE, new net.minecraft.world.item.component.ItemLore(List.of(Component.literal(mud == 0 ? "Clean as anything." : new String[] { "", "You can just see where a heel goes.", "Five toes and a heel, plain as day.", "You could pick these feet out of a line-up." }[mud]).withColor(0xB0A090),
