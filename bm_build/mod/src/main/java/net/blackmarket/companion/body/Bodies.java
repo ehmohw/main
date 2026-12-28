@@ -231,7 +231,10 @@ public final class Bodies {
 							x -> x instanceof Mob && x.entityTags().contains("bm.npc")).isEmpty();
 						if (!inMkt) { cd.discard(); continue; }
 					}
-					if (e instanceof Mob m && m.isInvisible() && m.isAlive()) { hosts.put(m.getId(), new Body(m)); hide.add(m.getId()); }
+					if (e instanceof Mob m && m.isInvisible() && m.isAlive()) {
+						// The Headless Horseman (bm.hhm) uses vanilla invisibility to hide his skull while wearing armor, spear & jack-o'-lantern (no ItemDisplay rig).
+						if (!m.entityTags().contains("bm.hhm")) { hosts.put(m.getId(), new Body(m)); hide.add(m.getId()); }
+					}
 					else if (e instanceof Display.ItemDisplay w && boneTag(w) != null) worn.add(w);
 					else if (e instanceof Display d && !skipPart(d) && Geom.boxesOf(d) != null) parts.add(d);
 					else if (e instanceof Display d && !skipPart(d)) loose.add(d);

@@ -869,5 +869,16 @@ public final class Hearts {
 	static void init() {
 		load();
 		net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.AFTER_DAMAGE.register((e, src, dealt, taken, blocked) -> { if (taken > 0 && src.getEntity() instanceof LivingEntity by) hurt(e, by); });
+		// Prevent wall-placing Framed Portraits as random vanilla paintings (Item Frame placement uses UseEntityCallback, unaffected).
+		net.fabricmc.fabric.api.event.player.UseBlockCallback.EVENT.register((player, world, hand, hit) -> {
+			ItemStack held = player.getItemInHand(hand);
+			if (!held.is(Items.PAINTING)) return net.minecraft.world.InteractionResult.PASS;
+			var cd = held.get(DataComponents.CUSTOM_DATA);
+			if (cd == null || !cd.copyTag().contains("bm_portrait")) return net.minecraft.world.InteractionResult.PASS;
+			if (!world.isClientSide() && player instanceof ServerPlayer sp) {
+				sp.sendOverlayMessage(Component.literal("Place this Framed Portrait in an Item Frame to display it.").withColor(0xFFE08A));
+			}
+			return net.minecraft.world.InteractionResult.FAIL;
+		});
 	}
 }
