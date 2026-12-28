@@ -1,39 +1,141 @@
 package net.blackmarket.companion.gear;
 
 import net.blackmarket.companion.life.ChaosGem;
+import net.fabricmc.fabric.api.event.player.UseItemCallback;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.component.ItemLore;
+import net.minecraft.world.scores.Objective;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
 /**
  * 3.6n: the Tombstride Treads (the Hollow King's, and the holy ones - one item, conq_boots) walk up a full block, as the Hero of Time's armour does.
- * The step is given while they're worn, so every pair there already is has it; the line about it is added to a pair the first time it's worn.
+ * 4.1l: Shift + right-click toggles in main hand (matching Gravedigger's Maw style):
+ *   - Wings of the First Light / Last Night / Damned (bm_dwings:1b): disable/enable ground launch (keeps infinite in-air sneak boost)
+ *   - Tombstride Treads + holy variant (conq_boots): disable/enable walking up full blocks
+ *   - Apophiss's Crown / True Crown / Unbound Crown: disable/enable fang attack & mid-air sneak wingbeat lift
  */
 public final class Treads {
 	private Treads() {}
 
 	private static final Identifier STEP = Identifier.fromNamespaceAndPath("bm", "tombstride_step");
 	private static final String LINE = "You walk up a full block.";
+	private static final String TAG_NO_LAUNCH = "bm_nolaunch";
+	private static final String TAG_NO_STEP = "bm_nostep";
+	private static final String TAG_NO_CROWN = "bm_nocrownact";
+	private static final Set<String> CROWNS = Set.of("apophiss_crown", "apo_true_crown", "apo_unbound_crown");
+
+	private static boolean isWings(ItemStack it) {
+		if (it.isEmpty()) return false;
+		CustomData cd = it.get(DataComponents.CUSTOM_DATA);
+		if (cd != null && cd.copyTag().getBooleanOr("bm_dwings", false)) return true;
+		String id = ChaosGem.bmId(it);
+		return id != null && (id.equals("sov_wings_holy") || id.equals("sov_wings") || id.equals("hollow_wings") || id.equals("angel_hollow_wings"));
+	}
+	private static boolean isBoots(ItemStack it) {
+		return !it.isEmpty() && "conq_boots".equals(ChaosGem.bmId(it));
+	}
+	private static boolean isCrown(ItemStack it) {
+		if (it.isEmpty()) return false;
+		String id = ChaosGem.bmId(it);
+		return id != null && CROWNS.contains(id);
+	}
+	private static boolean flag(ItemStack it, String key) {
+		CustomData cd = it.get(DataComponents.CUSTOM_DATA);
+		return cd != null && cd.copyTag().getBooleanOr(key, false);
+	}
+	private static boolean toggleFlag(ItemStack it, String key) {
+		CustomData cd = it.get(DataComponents.CUSTOM_DATA);
+		CompoundTag t = cd != null ? cd.copyTag() : new CompoundTag();
+		boolean next = !t.getBooleanOr(key, false);
+		if (next) t.putBoolean(key, true); else t.remove(key);
+		CustomData.set(DataComponents.CUSTOM_DATA, it, t);
+		return next;
+	}
+	private static void setStatusLore(ItemStack it, String prefix, String text, int color) {
+		ItemLore l = it.get(DataComponents.LORE);
+		List<Component> lines = l == null ? new ArrayList<>() : new ArrayList<>(l.lines());
+		lines.removeIf(c -> c.getString().startsWith(prefix));
+		lines.add(Component.literal(text).withStyle(s -> s.withColor(color).withItalic(false)));
+		it.set(DataComponents.LORE, new ItemLore(lines));
+	}
+
+	public static void init() {
+		UseItemCallback.EVENT.register((player, level, hand) -> {
+			if (level.isClientSide() || hand != InteractionHand.MAIN_HAND || !player.isShiftKeyDown() || !(player instanceof ServerPlayer p)) {
+				return InteractionResult.PASS;
+			}
+			ItemStack held = p.getItemInHand(hand);
+			if (isWings(held)) {
+				boolean off = toggleFlag(held, TAG_NO_LAUNCH);
+				setStatusLore(held, "Launch: ", off ? "Launch: OFF (in-air sneak boost active)" : "Launch: ON (sneak + jump)", off ? 0xFF8888 : 0x8AE08A);
+				p.sendOverlayMessage(Component.literal(off ? "Wing launch: OFF (in-air sneak boost still active)" : "Wing launch: ON").withColor(off ? 0xFFAA88 : 0x8AE08A));
+				level.playSound(null, p.blockPosition(), SoundEvents.UI_BUTTON_CLICK.value(), SoundSource.PLAYERS, 0.7f, off ? 0.85f : 1.2f);
+				return InteractionResult.SUCCESS;
+			}
+			if (isBoots(held)) {
+				boolean off = toggleFlag(held, TAG_NO_STEP);
+				setStatusLore(held, "Full-block step: ", off ? "Full-block step: OFF" : "Full-block step: ON", off ? 0xFF8888 : 0x8AE08A);
+				p.sendOverlayMessage(Component.literal(off ? "Full-block step: OFF" : "Full-block step: ON").withColor(off ? 0xFFAA88 : 0x8AE08A));
+				level.playSound(null, p.blockPosition(), SoundEvents.UI_BUTTON_CLICK.value(), SoundSource.PLAYERS, 0.7f, off ? 0.85f : 1.2f);
+				tick(p);
+				return InteractionResult.SUCCESS;
+			}
+			if (isCrown(held)) {
+				boolean off = toggleFlag(held, TAG_NO_CROWN);
+				setStatusLore(held, "Fang & mid-air jump: ", off ? "Fang & mid-air jump: OFF" : "Fang & mid-air jump: ON", off ? 0xFF8888 : 0x8AE08A);
+				p.sendOverlayMessage(Component.literal(off ? "Crown fang attack & mid-air jump: OFF" : "Crown fang attack & mid-air jump: ON").withColor(off ? 0xFFAA88 : 0x8AE08A));
+				level.playSound(null, p.blockPosition(), SoundEvents.UI_BUTTON_CLICK.value(), SoundSource.PLAYERS, 0.7f, off ? 0.85f : 1.2f);
+				if (!off) p.removeTag("bm.uwsk");
+				return InteractionResult.SUCCESS;
+			}
+			return InteractionResult.PASS;
+		});
+	}
+
+	/** Called every tick so disabled wing launch & crown active triggers are suppressed immediately before firing. */
+	public static void tickFast(ServerPlayer p) {
+		var sb = p.level().getServer().getScoreboard();
+		ItemStack chest = p.getItemBySlot(EquipmentSlot.CHEST);
+		if (isWings(chest) && flag(chest, TAG_NO_LAUNCH)) {
+			Objective ewg = sb.getObjective("bm.ewg");
+			if (ewg != null) sb.getOrCreatePlayerScore(p, ewg).set(0);
+		}
+		ItemStack head = p.getItemBySlot(EquipmentSlot.HEAD);
+		if (isCrown(head) && flag(head, TAG_NO_CROWN)) {
+			Objective crj = sb.getObjective("bm.crj");
+			if (crj != null) sb.resetSinglePlayerScore(p, crj);
+			// Suppress Unbound Crown mid-air sneak wingbeat lift cleanly without triggering chat spam
+			p.addTag("bm.uwsk");
+		}
+	}
 
 	public static void tick(ServerPlayer p) {
 		var a = p.getAttribute(Attributes.STEP_HEIGHT);
 		if (a == null) return;
 		ItemStack b = p.getItemBySlot(EquipmentSlot.FEET);
-		boolean on = "conq_boots".equals(ChaosGem.bmId(b));
+		boolean hasBoots = isBoots(b);
+		boolean on = hasBoots && !flag(b, TAG_NO_STEP);
 		if (on != a.hasModifier(STEP)) {
 			if (on) a.addTransientModifier(new AttributeModifier(STEP, 0.5, AttributeModifier.Operation.ADD_VALUE));
 			else a.removeModifier(STEP);
 		}
-		if (!on) return;
+		if (!hasBoots) return;
 		ItemLore l = b.get(DataComponents.LORE);
 		if (l == null || l.lines().stream().anyMatch(c -> c.getString().equals(LINE))) return;
 		List<Component> lines = new ArrayList<>(l.lines());
