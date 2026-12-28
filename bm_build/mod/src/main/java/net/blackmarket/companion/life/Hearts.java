@@ -569,6 +569,17 @@ public final class Hearts {
 				Speech.note(p, st.f, Component.literal("Eternal Bond (Bond 30)! " + st.r.name + "'s Matching Cosmetic unlocked in your Rat Pack.").withColor(0xFFE066));
 				return;
 			}
+			// Level 100 Heirloom (currently Chef's Endless Golden Carrot; see docs/BOND_100_REWARDS.md)
+			if (lv >= 100 && !me.bond100 && st.r.key.equals("chef") && !fight && st.f.distanceTo(p) < 10 && st.lying == 0) {
+				me.bond100 = true; Bonds.touch();
+				Life.give(p, Bond100.chefCarrot(p));
+				st.lookId = p.getId(); st.lookUntil = Life.now + 220;
+				if (!Life.busy(st)) Life.gesture(st.f, "bow", 44, p.getId());
+				Life.face(st.f, st.r, "love", 240); Life.particles(st.f, "minecraft:heart", 20); Life.particles(st.f, "minecraft:end_rod", 28);
+				Life.at(p, "playsound minecraft:ui.toast.challenge_complete player @a[distance=..16] ~ ~ ~ 1.0 1.0");
+				Speech.note(p, st.f, Component.literal("Bond 100 Heirloom! Chef gave you the Endless Golden Carrot.").withColor(0xFFAA33));
+				return;
+			}
 		}
 	}
 

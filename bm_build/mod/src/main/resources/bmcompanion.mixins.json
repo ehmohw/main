@@ -74,7 +74,9 @@
 		"CraftedMixin",
 		"AnvilMixin",
 		"BrewMixin",
-		"OffhandFoodMixin"
+		"OffhandFoodMixin",
+		"Bond100EatMixin",
+		"Bond100CraftMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

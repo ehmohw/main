@@ -100,7 +100,12 @@ public class BMCompanion implements ModInitializer {
 				.append(b.targets.size() == 1 && b.targets.get(0) == b.host ? "it" : b.targets.size() + " click box" + (b.targets.size() == 1 ? "" : "es"));
 			src.sendSuccess(() -> Component.literal(sb.toString()), false);
 			return near.size();
-		})).then(net.blackmarket.companion.life.Barefoot.command()).then(net.blackmarket.companion.life.Barefoot.polishMenuCommand()).then(net.blackmarket.companion.life.Barefoot.unlockShoesCommand()).then(net.blackmarket.companion.life.RoomManager.command()).then(Commands.literal("life").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)))   // [feet] was: })).then(Commands.literal("life").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)))
+		})).then(net.blackmarket.companion.life.Barefoot.command()).then(net.blackmarket.companion.life.Barefoot.polishMenuCommand()).then(net.blackmarket.companion.life.Barefoot.unlockShoesCommand()).then(net.blackmarket.companion.life.RoomManager.command()).then(Commands.literal("bond100").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_ADMIN))).then(Commands.literal("chef").executes(ctx -> {
+			net.minecraft.server.level.ServerPlayer p = ctx.getSource().getPlayerOrException();
+			net.blackmarket.companion.life.Bond100.giveChefCarrot(p);
+			ctx.getSource().sendSuccess(() -> Component.literal("Gave Chef's Endless Golden Carrot."), false);
+			return 1;
+		}))).then(Commands.literal("life").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)))   // [feet] was: })).then(Commands.literal("life").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)))
 			// (3.4a, for tests and the curious: a player's roster followers - what each is doing, your bond - or a named scene, now)
 			.then(Commands.argument("player", net.minecraft.commands.arguments.EntityArgument.player()).executes(ctx -> {
 				var p = net.minecraft.commands.arguments.EntityArgument.getPlayer(ctx, "player");
