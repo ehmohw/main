@@ -669,6 +669,12 @@ final class Moments {
 			return false;
 		});
 	}
+	/** 4.1y: Attach handheld gear to forearm bone (forel/forer) when a rig has two-segment arms (e.g. Celi, Ava, Chef, etc.), else upper arm (arml/armr) (e.g. Leo, Emma). */
+	private static String gearAttachBone(TamableAnimal f, String handRole) {
+		if ("arml".equals(handRole) && Seat.part(f, "forel") != null) return "forel";
+		if ("armr".equals(handRole) && Seat.part(f, "forer") != null) return "forer";
+		return handRole;
+	}
 	private static void tickUmbrellas(ServerLevel level, List<Life.S> crew, boolean away) {
 		boolean rain = !away && level.isRaining();
 		java.util.Set<TamableAnimal> keep = new java.util.HashSet<>();
@@ -678,19 +684,21 @@ final class Moments {
 			GearHold u = UMBRELLAS.get(st.f);
 			String role = pickFreeHand(st.f, st.r.key, false);
 			if (role == null) continue;
-			net.minecraft.world.entity.Display.ItemDisplay bone = Seat.part(st.f, role);
+			String attach = gearAttachBone(st.f, role);
+			boolean fore = attach.startsWith("fore");
+			net.minecraft.world.entity.Display.ItemDisplay bone = Seat.part(st.f, attach);
 			boolean stale = u == null || u.prop == null || u.prop.e == null || u.prop.e.isRemoved() || !role.equals(u.boneRole) || (bone != null && u.prop.bone != bone);
 			if (stale) {
 				if (u != null && u.prop != null) u.prop.discard();
 				String mod = umbrellaModel(st.r.key);
-				// Pivoted at handle grip; offset outward from the chosen free hand (mirrored for arml so right-hand weapons stay unobstructed)
-				float x = role.equals("arml") ? 0.14f : role.equals("armr") ? -0.14f : -0.38f;
-				float y = role.equals("body") ? 0.24f : -0.34f;
-				float z = role.equals("body") ? 0.22f : 0.14f;
+				// Pivoted at handle grip; offset outward from the chosen free hand (mirrored for arml; forearm-calibrated when forel/forer exists)
+				float x = role.equals("arml") ? 0.12f : role.equals("armr") ? -0.12f : -0.38f;
+				float y = role.equals("body") ? 0.24f : (fore ? -0.20f : -0.34f);
+				float z = role.equals("body") ? 0.22f : (fore ? 0.08f : 0.14f);
 				float rx = role.equals("body") ? 0f : 74f;
 				float rDeg = role.equals("arml") ? 8f : role.equals("armr") ? -8f : 0f;
 				float sc = 0.92f;
-				Props.Prop p = glueToBone(level, st.f, role, mod, x, y, z, 0.05f, rx, rDeg);
+				Props.Prop p = glueToBone(level, st.f, attach, mod, x, y, z, 0.05f, rx, rDeg);
 				if (p != null) {
 					UMBRELLAS.put(st.f, new GearHold(p, role, mod, x, y, z, sc, rx, rDeg, Life.now));
 					if (Life.now >= st.gestureEnds) Life.gesture(st.f, role.equals("arml") ? "pocket_l" : "pocket_r", GEAR_ANIM, -1);
@@ -700,7 +708,7 @@ final class Moments {
 		tickGearMap(UMBRELLAS, keep);
 	}
 
-	/** Visual-only cave / open-night-sky 3D handheld lantern glued to armr (or arml when also holding an umbrella!). */
+	/** Visual-only cave / open-night-sky 3D handheld lantern glued to the free forearm/arm bone with gravity-compensated orientation. */
 	private static void tickLanterns(ServerLevel level, List<Life.S> crew, boolean away) {
 		java.util.Set<TamableAnimal> keep = new java.util.HashSet<>();
 		if (!away) for (Life.S st : crew) {
@@ -717,16 +725,23 @@ final class Moments {
 			}
 			if (wantRole == null) continue;
 			keep.add(st.f);
+			String attach = gearAttachBone(st.f, wantRole);
+			boolean fore = attach.startsWith("fore");
 			GearHold lt = LANTERNS.get(st.f);
-			net.minecraft.world.entity.Display.ItemDisplay bone = Seat.part(st.f, wantRole);
+			net.minecraft.world.entity.Display.ItemDisplay bone = Seat.part(st.f, attach);
 			boolean stale = lt == null || lt.prop == null || lt.prop.e == null || lt.prop.e.isRemoved() || !wantRole.equals(lt.boneRole) || (bone != null && lt.prop.bone != bone);
 			if (stale) {
 				if (lt != null && lt.prop != null) lt.prop.discard();
-				float x = wantRole.equals("body") ? -0.34f : 0f, y = wantRole.equals("body") ? -0.04f : -0.34f, z = wantRole.equals("body") ? 0.28f : 0.04f;
-				float rx = wantRole.equals("body") ? 0f : 56f, sc = 0.56f;
-				Props.Prop p = glueToBone(level, st.f, wantRole, "bm:gear_lantern", x, y, z, 0.05f, rx, 0f);
+				// Mirror outward X and counter-rotate Z (rDeg) to cancel Anim's carry pose so the lantern hangs straight down clear of wrist & hip!
+				float x = wantRole.equals("body") ? -0.34f : wantRole.equals("arml") ? 0.05f : -0.05f;
+				float y = wantRole.equals("body") ? -0.04f : (fore ? -0.22f : -0.34f);
+				float z = wantRole.equals("body") ? 0.28f : 0.06f;
+				float rx = wantRole.equals("body") ? 0f : 56f;
+				float rDeg = wantRole.equals("arml") ? -8f : wantRole.equals("armr") ? 6f : 0f;
+				float sc = 0.56f;
+				Props.Prop p = glueToBone(level, st.f, attach, "bm:gear_lantern", x, y, z, 0.05f, rx, rDeg);
 				if (p != null) {
-					LANTERNS.put(st.f, new GearHold(p, wantRole, "bm:gear_lantern", x, y, z, sc, rx, 0f, Life.now));
+					LANTERNS.put(st.f, new GearHold(p, wantRole, "bm:gear_lantern", x, y, z, sc, rx, rDeg, Life.now));
 					if (Life.now >= st.gestureEnds) Life.gesture(st.f, wantRole.equals("arml") ? "pocket_l" : "pocket_r", GEAR_ANIM, -1);
 				}
 			}

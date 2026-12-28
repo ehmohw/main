@@ -216,6 +216,8 @@ public final class Footwear {
 	/** True when an active follower's owner is still moving (or the follower is busy/fighting), used to defer immersive field swaps. */
 	static boolean stillBlocked(TamableAnimal f, ServerPlayer p) {
 		if (f == null || f.getTarget() != null || f.entityTags().contains("bm.lfh") || f.isNoAi() || Trance.active(f) || Barefoot.posed(f)) return true;
+		// 4.1y: Hovering followers (Wraithfire/Ethereal Emma) only start immersive seated shoe swaps when over solid ground
+		if (Life.hovering(f) && f.level() instanceof ServerLevel sl && sl.getBlockState(f.blockPosition().below()).getCollisionShape(sl, f.blockPosition().below()).isEmpty()) return true;
 		if (p == null) return false;
 		FieldSwap fs = FIELD_SWAPS.computeIfAbsent(f.getUUID(), u -> new FieldSwap());
 		if (fs.hasPos) {

@@ -476,8 +476,9 @@ public final class Anim {
 			sitA = qBackA;
 			napA = qFrontA;
 		}
-		// (3.5r: Wraithfire/Ethereal Emma hovers +1.0 block above feet via place_fly; ease her smoothly down to bed/ground level when sleeping/napping!)
-		float hoverDrop = ((s.flags & 64) != 0) ? (sleep ? sl : napA) : 0f;
+		// (3.5r/4.1y: Wraithfire/Ethereal Emma hovers +1.0 block above feet via place_fly; ease her smoothly down to bed/ground level when sleeping, napping, OR sitting to change shoes!)
+		float shoeTouch = sp != null && g.startsWith("shoes/") ? spw : 0f;
+		float hoverDrop = ((s.flags & 64) != 0) ? Math.max(sleep ? sl : napA, shoeTouch) : 0f;
 
 		// G: the whole body about its feet
 		Vector3f gt = new Vector3f();                         // (local: x left, y up, z forward)

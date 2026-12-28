@@ -138,6 +138,19 @@ public final class Glue {
 					}
 				}
 			}
+			// (4.1y: Guard against detached/drifted torso displays — e.g. Leo's le_body separating horizontally from its host/limbs/regalia.)
+			if (!h.isPassenger() && h instanceof net.minecraft.world.entity.TamableAnimal ta && net.blackmarket.companion.life.Roster.of(ta) instanceof net.blackmarket.companion.life.Roster.F rf) {
+				for (Display d : b.parts) {
+					if (d.isRemoved() || d.level() != level || d.isPassenger() || fading(d)) continue;
+					if (!d.entityTags().contains(rf.pre + "body")) continue;
+					double dx = d.getX() - h.getX(), dz = d.getZ() - h.getZ();
+					double distSq = dx * dx + dz * dz;
+					if (distSq > 0.35 * 0.35 && distSq < 8.0 * 8.0) {
+						d.teleportTo(level, h.getX(), d.getY(), h.getZ(), java.util.Set.of(), h.yBodyRot, d.getXRot(), true);
+					}
+					break;
+				}
+			}
 		}
 	}
 }
