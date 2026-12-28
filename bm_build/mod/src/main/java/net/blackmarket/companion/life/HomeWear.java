@@ -48,7 +48,7 @@ public final class HomeWear {
 		"pearl", List.of(new Piece("suit_pmr_hat", 0, 25.5f), new Piece("suit_pmr_case", 10.5f, 0f, true)),
 		"demo", List.of(new Piece("suit_dm_hood", 0, 25f)),
 		"dennis", List.of(new Piece("suit_dw_helm", 0, 26f)),
-		"neighbor", List.of(new Piece("suit_nb_beret", 0, 26f)),
+		"neighbor", List.of(new Piece("suit_nb_beret", 0, 16.5f)),
 		"cecil", List.of(new Piece("suit_cecil_staff", 6f, 20f)));
 	private static float scale(String key) { return key.equals("leo") ? 0.96f : key.equals("celi") ? 1.06f : 1.0f; }
 	private static String itemLabel(String key) {

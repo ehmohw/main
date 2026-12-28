@@ -442,6 +442,18 @@ public final class Rooms {
 		ServerLevel lv = level(s, r);
 		BlockPos b = new BlockPos(r.x, r.y, r.z);
 		Live l = LIVE.get(id);
+		if (l != null && l.remoteVisit && l.host != null && l.host.isAlive() && l.visiting != null) {
+			Live hostRoom = LIVE.get(l.visiting);
+			if (hostRoom != null && hostRoom.host != null && hostRoom.host.isAlive() && hostRoom.host.level() == lv) {
+				ServerPlayer hostNear = null;
+				for (ServerPlayer p : lv.players()) if (p.distanceToSqr(l.host.position()) < 96 * 96 && (hostNear == null || p.distanceToSqr(l.host.position()) < hostNear.distanceToSqr(l.host.position()))) hostNear = p;
+				if (hostNear != null) {
+					unseen = hostNear.isSpectator();
+					try { live(s, lv, l, hostNear); } finally { unseen = false; }
+					return;
+				}
+			}
+		}
 		if (lv == null || !lv.isPositionEntityTicking(b)) { if (l != null) { away(l); LIVE.remove(id); } return; }
 		ServerPlayer near = null;
 		// 4.1g: Keep rooms & holiday decor loaded out to 96 blocks (unload hysteresis at 112 blocks) so decor never vanishes or visibly pops back in!
