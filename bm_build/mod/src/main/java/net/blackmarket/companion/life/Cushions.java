@@ -19,10 +19,10 @@ import java.util.List;
 final class Cushions {
 	static final String TAG = "bm.lifecu";
 
-	/** the kinds that sit (not the floaters, the fish or the serpent) */
+	/** the kinds that sit (not most floaters, fish, or serpents; 4.2a: Gem of Creativity perches cleanly on cushions beside you!) */
 	static boolean sits(Life.S st) {
 		String k = st.r.kind;
-		return !k.equals("float") && !k.equals("fish") && !k.equals("serpent");
+		return "gem".equals(st.r.key) || !k.equals("float") && !k.equals("fish") && !k.equals("serpent");
 	}
 
 	/** the nearest free cushion within r of c: no one on it, none of the crew headed for it, room above it */
@@ -45,7 +45,7 @@ final class Cushions {
 
 	/** onto it, sitting */
 	static boolean mount(TamableAnimal f, Cushion cu) {
-		if (!cu.isAlive() || !cu.getPassengers().isEmpty() || f.isPassenger() || !f.startRiding(cu)) return false;
+		if (!cu.isAlive() || !cu.getPassengers().isEmpty() || f.isPassenger() || !f.startRiding(cu, true, true)) return false;
 		f.addTag(TAG);
 		f.setOrderedToSit(true);
 		f.setInSittingPose(true);

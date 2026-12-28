@@ -118,7 +118,7 @@ final class Idle {
 				if (r < 0.05) turnIn(level, p, st, crew);               // (one after another, not all at once)
 				continue;                                               // (winding down: nothing else is started)
 			}
-			if ((r < 0.018 || onCushion && r < 0.08) && Cushions.sits(st) && (onCushion || Habits.may(st, "sit"))) {                 // a cushion, first
+			if ((r < 0.018 || onCushion && r < 0.14) && Cushions.sits(st) && (onCushion || Habits.may(st, "sit"))) {                 // a cushion, first
 				var cu = Cushions.free(level, p.position(), onCushion ? 8 : 6, crew);
 				if (cu != null) { Habits.did(st, "sit"); Life.begin(st, "seat", onCushion ? 0 : 1200); st.cushion = cu; st.seatKind = "cushion"; Life.go(st, cu, 1.5, 0.7); continue; }   // (a cushion isn't walked into: it's mounted from beside it)
 			}
