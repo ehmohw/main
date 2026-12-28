@@ -45,6 +45,7 @@ public final class VenueData {
 		LIBRARY("library", "Library", 0x9AD0FF, true, false),
 		KITCHEN("kitchen", "Kitchen", 0xFFC080, true, false),
 		BATHROOM("bathroom", "Bathroom", 0x9CE8E8, true, false),
+		APOTHECARY("apothecary", "Apothecary", 0x98E8B0, true, false),
 		SPA("spa", "Bathhouse / Spa", 0x88E0F0, false, false),
 		POST_OFFICE("post_office", "Post Office", 0xFFE08A, false, false),
 		STAGE("stage", "Stage", 0xD89CFF, false, true);
@@ -117,6 +118,8 @@ public final class VenueData {
 		public int stalls = 1;
 		public boolean open = true;
 		public boolean enclosed = false;
+		public boolean functional = false;
+		public String missingReason = "";
 		public int coinBox = 0;
 		public int queuedShifts = 0;
 		public long lastShiftDay = -1;

@@ -14,6 +14,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.decoration.ItemFrame;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -69,7 +70,8 @@ public final class Venues {
 			VenueData.Venue v = register(lv, p, frame, matched, customNameOf(framed));
 			scan(lv, v);
 			String nestedNote = v.parentId != null ? " (linked as sub-room)" : "";
-			p.sendOverlayMessage(Component.literal("Designated " + v.kind().label + ": " + v.name + nestedNote + "!").withColor(v.kind().color));
+			String readyNote = v.functional ? " [Ready!]" : " [Missing: " + v.missingReason + "]";
+			p.sendOverlayMessage(Component.literal("Designated " + v.kind().label + ": " + v.name + nestedNote + readyNote).withColor(v.functional ? v.kind().color : 0xF0B080));
 			lv.playSound(null, frame.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 0.85f, 1.2f);
 			VenueMenu.openVenue(p, v);
 			return InteractionResult.SUCCESS;
@@ -99,6 +101,7 @@ public final class Venues {
 		if (n.contains("library") || n.contains("study") || n.contains("school") || n.contains("learning center") || n.contains("archive")) return VenueData.Type.LIBRARY;
 		if (n.contains("kitchen") || n.contains("pantry") || n.contains("cookhouse") || n.contains("mess hall")) return VenueData.Type.KITCHEN;
 		if (n.contains("bathroom") || n.contains("restroom") || n.contains("washroom") || n.contains("outhouse") || n.equals("wc")) return VenueData.Type.BATHROOM;
+		if (n.contains("apothecary") || n.contains("infirmary") || n.contains("herbalist") || n.contains("healer") || n.contains("sickbay") || n.contains("remedy") || n.contains("clinic")) return VenueData.Type.APOTHECARY;
 		if (n.contains("spa") || n.contains("bathhouse") || n.contains("hot spring") || n.contains("onsen")) return VenueData.Type.SPA;
 		if (n.contains("post office") || n.contains("mail") || n.contains("notice board")) return VenueData.Type.POST_OFFICE;
 		if (n.contains("stage") || n.contains("amphitheater") || n.contains("theater")) return VenueData.Type.STAGE;
@@ -138,11 +141,16 @@ public final class Venues {
 		BlockPos c = new BlockPos(v.x, v.y, v.z);
 		if (!lv.isPositionEntityTicking(c)) return;
 		int r = v.kind().canNest ? 5 : (v.kind() == VenueData.Type.CENTERPIECE ? 10 : 8);
-		int containers = 0, cauldrons = 0, smokers = 0, furnaces = 0, campfires = 0, bells = 0, lecterns = 0, candles = 0, jukeboxes = 0, shelves = 0, doors = 0, levers = 0, seats = 0;
+		int containers = 0, cauldrons = 0, waterCauldrons = 0, brewingStands = 0, beds = 0, craftTables = 0, anvils = 0, smokers = 0, furnaces = 0, campfires = 0, bells = 0, lecterns = 0, candles = 0, jukeboxes = 0, shelves = 0, doors = 0, levers = 0, seats = 0;
 		for (BlockPos bp : BlockPos.betweenClosed(c.offset(-r, -3, -r), c.offset(r, 4, r))) {
 			BlockState st = lv.getBlockState(bp);
 			if (st.is(Blocks.CHEST) || st.is(Blocks.TRAPPED_CHEST) || st.is(Blocks.BARREL)) containers++;
-			else if (st.is(Blocks.CAULDRON) || st.is(Blocks.WATER_CAULDRON)) cauldrons++;
+			else if (st.is(Blocks.WATER_CAULDRON)) { waterCauldrons++; cauldrons++; }
+			else if (st.is(Blocks.CAULDRON)) cauldrons++;
+			else if (st.is(Blocks.BREWING_STAND)) brewingStands++;
+			else if (st.getBlock() instanceof BedBlock) beds++;
+			else if (st.is(Blocks.CRAFTING_TABLE)) craftTables++;
+			else if (st.is(Blocks.ANVIL) || st.is(Blocks.CHIPPED_ANVIL) || st.is(Blocks.DAMAGED_ANVIL)) anvils++;
 			else if (st.is(Blocks.SMOKER)) smokers++;
 			else if (st.is(Blocks.FURNACE) || st.is(Blocks.BLAST_FURNACE)) furnaces++;
 			else if (st.is(Blocks.CAMPFIRE) || st.is(Blocks.SOUL_CAMPFIRE)) campfires++;
@@ -157,7 +165,12 @@ public final class Venues {
 		}
 		List<String> feat = new ArrayList<>();
 		if (containers > 0) feat.add("Storage/Counter (" + containers + ")");
-		if (cauldrons > 0) feat.add("Cauldron (" + cauldrons + ")");
+		if (waterCauldrons > 0) feat.add("Water Cauldron (" + waterCauldrons + ")");
+		else if (cauldrons > 0) feat.add("Empty Cauldron (" + cauldrons + ")");
+		if (brewingStands > 0) feat.add("Brewing Stand (" + brewingStands + ")");
+		if (beds > 0) feat.add("Beds (" + Math.max(1, beds / 2) + ")");
+		if (craftTables > 0) feat.add("Crafting Table (" + craftTables + ")");
+		if (anvils > 0) feat.add("Anvil (" + anvils + ")");
 		if (smokers > 0) feat.add("Smoker (" + smokers + ")");
 		if (furnaces > 0) feat.add("Furnace (" + furnaces + ")");
 		if (campfires > 0) feat.add("Campfire (" + campfires + ")");
@@ -166,8 +179,24 @@ public final class Venues {
 		if (shelves > 0) feat.add("Bookshelves (" + shelves + ")");
 		if (candles > 0) feat.add("Candles (" + candles + ")");
 		if (jukeboxes > 0) feat.add("Jukebox (" + jukeboxes + ")");
-		if (seats > 0) feat.add("Seating/Pews");
+		if (seats > 0) feat.add("Seating/Tables");
 		v.features = feat;
+
+		// Required key-block check per venue type (1-3 key blocks needed for followers to use it!)
+		String missing = switch (v.kind()) {
+			case BATHROOM -> waterCauldrons > 0 ? "" : "a water-filled cauldron";
+			case LIBRARY -> (shelves > 0 || lecterns > 0) ? "" : "bookshelves or a lectern";
+			case KITCHEN -> (smokers + furnaces + campfires > 0) ? "" : "a furnace, smoker, or campfire";
+			case TAVERN -> beds > 0 ? "" : "at least one bed";
+			case CAFE -> (brewingStands > 0 && (seats > 0 || containers > 0)) ? "" : "a brewing stand and table/seating";
+			case APOTHECARY -> (brewingStands > 0 && (cauldrons + beds + lecterns > 0)) ? "" : "a brewing stand and a cauldron, bed, or lectern";
+			case CHURCH -> (bells > 0 || lecterns > 0) ? "" : "a bell or lectern";
+			case SHOP, POPUP_STALL -> containers > 0 ? "" : "a chest or barrel";
+			case MINE, QUARRY, LUMBER -> (craftTables + anvils + furnaces + containers > 0) ? "" : "a crafting table, anvil, furnace, or chest";
+			default -> "";
+		};
+		v.functional = missing.isEmpty();
+		v.missingReason = missing;
 		// Bathroom multi-stall count: estimate stalls from cauldrons/doors/levers (min 1)
 		if (v.kind() == VenueData.Type.BATHROOM) {
 			int byFixtures = Math.max(cauldrons, levers);
