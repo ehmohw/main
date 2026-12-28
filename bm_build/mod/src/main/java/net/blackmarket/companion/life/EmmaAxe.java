@@ -57,6 +57,8 @@ final class EmmaAxe {
 		int lastDuoBond = -20000;
 		int axeUsedAt = -20000;
 		int lastTwirl = -100000; boolean putAway = true; int heldTicks = 0;
+		UUID lastTwirlEntity = null;
+		int lastHomeTwirl = -100000; boolean homePutAway = true; int homeHeldTicks = 0;
 		// Active special scene
 		int sceneStep = -1;
 		int sceneNext = 0;
@@ -151,18 +153,33 @@ final class EmmaAxe {
 		else as.heldTicks = 0;
 
 		Life.S emma = findEmma(crew, p, 16);
-		if (emma == null || emma.scene != null || emma.f.isOrderedToSit()) return;
+		if (emma == null || emma.scene != null || emma.f.isOrderedToSit()) {
+			// Check at-home Emma (cozy non-combat reaction, separate cooldown)
+			if (!holding) as.homePutAway = true;
+			else as.homeHeldTicks += Life.RATE;
+			Life.S homeEmma = !fight && holding ? findHomeEmma(p, 10) : null;
+			if (homeEmma != null && as.homePutAway && as.homeHeldTicks >= 24 && Life.now - as.lastHomeTwirl > 6000 && !Life.busy(homeEmma) && homeEmma.lying == 0) {
+				as.homePutAway = false; as.lastHomeTwirl = Life.now;
+				homeEmma.lookId = p.getId(); homeEmma.lookUntil = Life.now + 80;
+				Life.face(homeEmma.f, homeEmma.r, "surprised", 70);
+				Life.gesture(homeEmma.f, "tilt", 36, p.getId());
+				Life.at(homeEmma.f, "playsound minecraft:block.amethyst_block.chime player @a[distance=..14] ~ ~ ~ 0.6 1.35");
+				Life.sayText(homeEmma, Heard.pick("emma", HOME_AXE), Chatter.Kind.ANSWER);
+			}
+			if (!holding) as.homeHeldTicks = 0;
+			return;
+		}
+		if (!holding) { as.putAway = true; as.homePutAway = true; as.homeHeldTicks = 0; }
 
 		boolean recentlyFoughtWithAxe = Life.now - as.axeUsedAt <= 240;
 		boolean firstDraw = as.lastScene < 0 && as.heldTicks >= 40;
 		if (!fight && holding && (recentlyFoughtWithAxe || firstDraw) && Life.now - as.lastScene >= 12000) {
 			beginScene(p, emma, as);
 		}
-		// (3.7h, the owner: "Emma no longer does her cute, excited twirl dance when you hold her axe in front of her": it was only in the scene, once a session, or once in ten minutes after a fight. Now, whenever you
-		//  bring it out near her: again after a minute, if you've put it away since)
-		if (!holding) as.putAway = true;
-		else if (!fight && as.sceneStep < 0 && as.putAway && as.heldTicks >= 24 && Life.now - as.lastTwirl > 1200 && !Life.busy(emma) && emma.lying == 0) {
-			as.putAway = false; as.lastTwirl = Life.now;
+		// 4.1o: Limit Emma's excited Crescent Axe twirl reaction to once per summon (plays again after despawn & re-summon)
+		boolean freshSummon = as.lastTwirlEntity == null || !as.lastTwirlEntity.equals(emma.f.getUUID());
+		if (!fight && holding && as.sceneStep < 0 && as.putAway && freshSummon && as.heldTicks >= 24 && !Life.busy(emma) && emma.lying == 0) {
+			as.putAway = false; as.lastTwirl = Life.now; as.lastTwirlEntity = emma.f.getUUID();
 			emma.lookId = p.getId(); emma.lookUntil = Life.now + 80;
 			Life.face(emma.f, emma.r, "happy", 80);
 			Life.gesture(emma.f, "dance_twirl", 56, p.getId());
@@ -171,6 +188,28 @@ final class EmmaAxe {
 			Life.sayText(emma, Heard.pick("emma", TWIRL), Chatter.Kind.ANSWER);
 		}
 	}
+
+	private static Life.S findHomeEmma(ServerPlayer p, double maxDist) {
+		String owner = p.getUUID().toString();
+		double bestD2 = maxDist * maxDist;
+		Life.S best = null;
+		for (Rooms.Live l : Rooms.LIVE.values()) {
+			if (!l.r.key.equals("emma") || !owner.equals(l.r.owner) || l.host == null || !l.host.isAlive() || l.host.level() != p.level()) continue;
+			Life.S st = Life.STATES.get(l.host);
+			if (st == null || st.lying != 0 || st.scene != null) continue;
+			double d2 = l.host.distanceToSqr(p);
+			if (d2 < bestD2) { bestD2 = d2; best = st; }
+		}
+		return best;
+	}
+
+	private static final List<String> HOME_AXE = List.of(
+		"Whoa, careful with that indoors! You'll nick my floorboards!",
+		"Bringing my Crescent into my room? ...Okay, it DOES look cute by the lamp.",
+		"Off duty, remember? Set it down and come hang out!",
+		"No swinging it near the furniture! ...Unless you're fighting a dust bunny.",
+		"Eee, you kept it polished! Just don't slice my curtains, okay?",
+		"I'm relaxing right now — you handle the hero stuff for a minute!");
 
 	private static final List<String> TWIRL = List.of("You've got MY axe! Do the spin! I'll do it too! Ready?", "It looks so SPARKLY on you! Twirl it! Like this!", "Ooh, ooh, hold it up! Higher! ...PERFECT!",
 		"We MATCH! We match we match we match!", "That's my favorite weapon, and my favorite partner wielding it!", "Spin with me! Watch the sharp edge!", "Eee! Is it going to be a sparkly sort of day?");
