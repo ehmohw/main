@@ -46,6 +46,9 @@ import java.util.Map;
  *   Red Mushroom + Brick             -> 8-Bit Mario Amiibo (Classic)
  *   Red Mushroom + Lapis Lazuli      -> 8-Bit Mario Amiibo (Modern)
  *   Emerald + Wooden Sword           -> 8-Bit Link Amiibo
+ *   Rayquaza Doll + Ancient Debris   -> Sky Tower Rayquaza Statue
+ *   Shiny Rayquaza + Ancient Debris  -> Shiny Sky Tower Rayquaza Statue
+ *   Lapis + Iron Ingot + Redstone    -> Captain America's 3D Pixel Shield (wall-mount / lean!)
  */
 public final class MetagrossForge {
 	private MetagrossForge() {}
@@ -65,7 +68,10 @@ public final class MetagrossForge {
 		Map.entry("rayquaza_shiny",  new DollDef("rayquaza_shiny",  "bm:doll_rayquaza_shiny",  "✦ Shiny Rayquaza Nanoblock Doll ✦",  "A majestic black-and-gold shiny Rayquaza crafted by the Gem.", 0xFFD95A, true,  "0.98,0.80,0.20")),
 		Map.entry("mario_classic",   new DollDef("mario_classic",   "bm:doll_mario_classic",   "✦ 8-Bit Mario Amiibo (Classic) ✦",   "Retro 30th-anniversary pixel Mario on a green warp pipe!", 0xFF5A4E, false, "0.92,0.22,0.20")),
 		Map.entry("mario_modern",    new DollDef("mario_modern",    "bm:doll_mario_modern",    "✦ 8-Bit Mario Amiibo (Modern) ✦",    "Modern-palette 3D pixel Mario on a green warp pipe!", 0x4EA3FF, false, "0.18,0.52,0.95")),
-		Map.entry("link_8bit",       new DollDef("link_8bit",       "bm:doll_link_8bit",       "✦ 8-Bit Link Amiibo ✦",              "Classic 3D pixel Link with his iconic cross shield!", 0x7CE052, false, "0.38,0.78,0.18"))
+		Map.entry("link_8bit",       new DollDef("link_8bit",       "bm:doll_link_8bit",       "✦ 8-Bit Link Amiibo ✦",              "Classic 3D pixel Link with his iconic cross shield!", 0x7CE052, false, "0.38,0.78,0.18")),
+		Map.entry("sky_tower",       new DollDef("sky_tower",       "bm:doll_sky_tower",       "✦ Sky Tower Rayquaza Statue ✦",      "Rayquaza coiled above ancient Sky Tower clouds & Zinnia!", 0x2ED67A, false, "0.10,0.78,0.46")),
+		Map.entry("sky_tower_shiny", new DollDef("sky_tower_shiny", "bm:doll_sky_tower_shiny", "✦ Shiny Sky Tower Rayquaza Statue ✦","Obsidian-and-gold shiny Rayquaza atop Sky Tower!", 0xFFD95A, true,  "0.98,0.82,0.22")),
+		Map.entry("cap_shield",      new DollDef("cap_shield",      "bm:doll_cap_shield",      "✦ Captain America's Shield ✦",       "3D stepped vibranium pixel shield! Click wall to mount or floor by wall to lean.", 0x58A6FF, false, "0.22,0.48,0.94"))
 	);
 
 	static ItemStack makeDoll(boolean shiny) { return makeDoll(shiny ? "metagross_shiny" : "metagross"); }
@@ -122,8 +128,30 @@ public final class MetagrossForge {
 			String kind = dollKind(held);
 			if (kind == null) return InteractionResult.PASS;
 			DollDef def = DOLLS.get(kind);
+			net.minecraft.core.Direction face = hit.getDirection();
 			Vec3 at = hit.getLocation().add(0, 0.02, 0);
-			spawnPlaced(lv, at, p.getYRot() + 180f, kind);
+			if ("cap_shield".equals(kind)) {
+				if (face.getAxis().isHorizontal()) {
+					// Wall-mount flush against clicked wall!
+					Vec3 wp = Vec3.atCenterOf(hit.getBlockPos().relative(face)).add(-face.getStepX() * 0.42, 0, -face.getStepZ() * 0.42);
+					spawnPlaced(lv, wp.add(0, -0.28, 0), face.toYRot(), kind, 0f);
+				} else {
+					// Check for nearby sturdy wall to lean the shield back (~14°)!
+					net.minecraft.core.Direction leanDir = null;
+					BlockPos bp = hit.getBlockPos().above();
+					for (net.minecraft.core.Direction d : net.minecraft.core.Direction.Plane.HORIZONTAL) {
+						if (lv.getBlockState(bp.relative(d)).isFaceSturdy(lv, bp.relative(d), d.getOpposite())) { leanDir = d; break; }
+					}
+					if (leanDir != null) {
+						Vec3 lp = new Vec3(bp.getX() + 0.5 + leanDir.getStepX() * 0.28, at.y, bp.getZ() + 0.5 + leanDir.getStepZ() * 0.28);
+						spawnPlaced(lv, lp, leanDir.getOpposite().toYRot(), kind, -14f);
+					} else {
+						spawnPlaced(lv, at, p.getYRot() + 180f, kind, 0f);
+					}
+				}
+			} else {
+				spawnPlaced(lv, at, p.getYRot() + 180f, kind, 0f);
+			}
 			if (!p.getAbilities().instabuild) held.shrink(1);
 			lv.playSound(null, BlockPos.containing(at), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.65f, def.shiny ? 1.55f : 1.25f);
 			return InteractionResult.SUCCESS;
@@ -176,10 +204,12 @@ public final class MetagrossForge {
 		return null;
 	}
 
-	private static void spawnPlaced(ServerLevel lv, Vec3 at, float yaw, String kind) {
+	private static void spawnPlaced(ServerLevel lv, Vec3 at, float yaw, String kind, float tiltDeg) {
 		DollDef def = DOLLS.getOrDefault(kind, DOLLS.get("metagross"));
-		Display.ItemDisplay d = Props.spawn(lv, at.add(0, 0.295, 0),
-			"item_display:\"fixed\",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.82f,0.82f,0.82f]}");
+		float sc = kind.startsWith("sky_tower") ? 1.15f : ("cap_shield".equals(kind) ? 0.90f : 0.82f);
+		double lift = "cap_shield".equals(kind) ? 0.36 : (kind.startsWith("sky_tower") ? 0.42 : 0.295);
+		Display.ItemDisplay d = Props.spawn(lv, at.add(0, lift, 0),
+			"item_display:\"fixed\",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[" + sc + "f," + sc + "f," + sc + "f]}");
 		if (d == null) return;
 		d.removeTag("bm.lifeprop");
 		d.addTag(DISPLAY_TAG);
@@ -187,7 +217,7 @@ public final class MetagrossForge {
 		if (def.shiny) d.addTag("bm.mg_shiny");
 		d.setYRot(yaw);
 		d.getSlot(0).set(makeDoll(def.id));
-		Seat.turn(d, new Quaternionf(), 0.82f, 0);
+		Seat.turn(d, tiltDeg != 0f ? new Quaternionf().rotateX((float) Math.toRadians(tiltDeg)) : new Quaternionf(), sc, 0);
 
 		Interaction box = EntityTypes.INTERACTION.create(lv, EntitySpawnReason.TRIGGERED);
 		if (box != null) {
@@ -226,10 +256,22 @@ public final class MetagrossForge {
 		if (items.size() < 2) return;
 
 		String result = null;
-		ItemEntity a = null, b = null;
+		ItemEntity a = null, b = null, c = null;
 
-		// Check all 9 recipes cleanly (specific combinations first!)
+		// 3-ingredient recipe: Captain America's Shield (Lapis + Iron Ingot + Redstone)
+		ItemEntity lap = findItem(items, s -> s.is(Items.LAPIS_LAZULI), null);
+		ItemEntity irn = lap != null ? findItem(items, s -> s.is(Items.IRON_INGOT), lap) : null;
+		ItemEntity rds = irn != null ? findItem(items, s -> s.is(Items.REDSTONE), irn) : null;
+		if (lap != null && irn != null && rds != null && rds != lap
+			&& lap.position().distanceToSqr(irn.position()) <= 3.2 * 3.2
+			&& irn.position().distanceToSqr(rds.position()) <= 3.2 * 3.2) {
+			result = "cap_shield"; a = lap; b = irn; c = rds;
+		}
+
+		// 2-ingredient recipes (specific upgrades first!)
 		Object[][] recipes = {
+			{ "sky_tower_shiny", (java.util.function.Predicate<ItemStack>) s -> "rayquaza_shiny".equals(dollKind(s)), (java.util.function.Predicate<ItemStack>) s -> s.is(Items.ANCIENT_DEBRIS) },
+			{ "sky_tower",       (java.util.function.Predicate<ItemStack>) s -> "rayquaza".equals(dollKind(s)),       (java.util.function.Predicate<ItemStack>) s -> s.is(Items.ANCIENT_DEBRIS) },
 			{ "charizard_shiny", (java.util.function.Predicate<ItemStack>) s -> s.is(Items.BLAZE_POWDER), (java.util.function.Predicate<ItemStack>) s -> s.is(Items.COAL) },
 			{ "charizard",       (java.util.function.Predicate<ItemStack>) s -> s.is(Items.BLAZE_POWDER), (java.util.function.Predicate<ItemStack>) s -> s.is(Items.COPPER_INGOT) },
 			{ "rayquaza_shiny",  (java.util.function.Predicate<ItemStack>) s -> s.is(Items.GOLD_INGOT),   (java.util.function.Predicate<ItemStack>) s -> s.is(Items.OBSIDIAN) },
@@ -241,7 +283,7 @@ public final class MetagrossForge {
 			{ "metagross",       (java.util.function.Predicate<ItemStack>) s -> s.is(Items.IRON_INGOT),   (java.util.function.Predicate<ItemStack>) s -> s.is(Items.LAPIS_LAZULI) },
 			{ "metagross_shiny", (java.util.function.Predicate<ItemStack>) s -> s.is(Items.GOLD_INGOT),   (java.util.function.Predicate<ItemStack>) s -> s.is(Items.IRON_INGOT) },
 		};
-		for (Object[] r : recipes) {
+		if (result == null) for (Object[] r : recipes) {
 			@SuppressWarnings("unchecked") var pa = (java.util.function.Predicate<ItemStack>) r[1];
 			@SuppressWarnings("unchecked") var pb = (java.util.function.Predicate<ItemStack>) r[2];
 			ItemEntity ea = findItem(items, pa, null);
@@ -256,6 +298,7 @@ public final class MetagrossForge {
 		Vec3 mid = a.position().add(b.position()).scale(0.5).add(0, 0.3, 0);
 		consumeOne(a);
 		consumeOne(b);
+		if (c != null) consumeOne(c);
 
 		// Extra pizzazz! Multi-stage sparkling spiral + escalating chime chord + delayed burst pop!
 		float yaw = Care.toward(gem.position(), mid);
@@ -342,28 +385,38 @@ public final class MetagrossForge {
 		float yaw = Care.toward(l.host.position(), at);
 		l.host.setYRot(yaw); l.host.setYHeadRot(yaw);
 		if (Life.STATES.get(l.host) instanceof Life.S st) {
-			Life.face(l.host, st.r, "happy", 100);
-			Life.gesture(l.host, "tilt", 36, -1);
-			Hearts.feel(st, 2);
+			boolean fav = isFavorite(l.r.key, found);
+			Life.face(l.host, st.r, "happy", fav ? 130 : 100);
+			Life.gesture(l.host, fav ? "cheer" : "tilt", 36, -1);
+			Hearts.feel(st, fav ? 4 : 2);
 		}
-		Life.particles(l.host, def.shiny ? "minecraft:wax_on" : "minecraft:happy_villager", 4);
+		Life.particles(l.host, def.shiny || isFavorite(l.r.key, found) ? "minecraft:wax_on" : "minecraft:happy_villager", isFavorite(l.r.key, found) ? 7 : 4);
 		Words.say(near, l.host, admireLine(l.r.key, found, def.shiny), Chatter.Kind.REACT, "happy", "tilt");
+	}
+
+	private static boolean isFavorite(String key, String doll) {
+		return ("leo".equals(key) && "cap_shield".equals(doll))
+			|| ("emma".equals(key) && !doll.equals("cap_shield"))
+			|| ("celi".equals(key) && doll.contains("rayquaza") || "celi".equals(key) && doll.startsWith("sky_tower"))
+			|| ("ava".equals(key) && (doll.startsWith("sky_tower") || "link_8bit".equals(doll)));
 	}
 
 	private static String admireLine(String key, String doll, boolean shiny) {
 		String shortName = switch (doll) {
+			case "cap_shield" -> "Captain's shield";
+			case "sky_tower" -> "Sky Tower statue"; case "sky_tower_shiny" -> "shiny Sky Tower statue";
 			case "charizard" -> "Charizard"; case "charizard_shiny" -> "shiny Charizard";
 			case "rayquaza" -> "Rayquaza"; case "rayquaza_shiny" -> "shiny Rayquaza";
 			case "mario_classic" -> "classic 8-bit Mario"; case "mario_modern" -> "modern 8-bit Mario";
 			case "link_8bit" -> "8-bit Link";
 			case "metagross_shiny" -> "shiny Metagross"; default -> "Metagross";
 		};
-		if ("leo".equals(key)) return "Nice " + shortName + ". Clean build.";
-		if ("emma".equals(key)) return shiny ? "WHOA—a SHINY " + shortName + "?! The Gem outdid itself!" : "Aww, look at that tiny " + shortName + "! So cute!";
-		if ("celi".equals(key)) return shiny ? "Okay, that " + shortName + " goes ridiculously hard." : "Heh. Solid " + shortName + " piece. I dig it.";
-		if ("ava".equals(key)) return "What charming craftsmanship on that " + shortName + "!";
+		if ("leo".equals(key)) return "cap_shield".equals(doll) ? "Captain's shield. Well forged." : "Nice " + shortName + ". Clean build.";
+		if ("emma".equals(key)) return "cap_shield".equals(doll) ? "Whoa, look at that shiny vibranium shield on the wall!" : shiny ? "WHOA—a SHINY " + shortName + "?! I LOVE IT SO MUCH!" : "Eee! That tiny " + shortName + " is the cutest thing ever!";
+		if ("celi".equals(key)) return doll.startsWith("sky_tower") ? "Okay, that " + shortName + " is straight-up legendary." : shiny ? "Okay, that " + shortName + " goes ridiculously hard." : "Heh. Solid " + shortName + " piece. I dig it.";
+		if ("ava".equals(key)) return doll.startsWith("sky_tower") ? "The Sky Tower rising through the clouds! Truly breathtaking!" : "What charming craftsmanship on that " + shortName + "!";
 		if ("demo".equals(key)) return "Proper handiwork on that " + shortName + ".";
-		if ("cecil".equals(key)) return "Yo, the " + shortName + "?! Absolute shelf trophy!";
-		return "Love the little " + shortName + " figurine!";
+		if ("cecil".equals(key)) return "Yo, the " + shortName + "?! Absolute trophy piece!";
+		return "Love the little " + shortName + " piece!";
 	}
 }
