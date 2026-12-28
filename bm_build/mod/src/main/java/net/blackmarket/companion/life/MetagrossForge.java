@@ -49,6 +49,9 @@ import java.util.Map;
  *   Rayquaza Doll + Ancient Debris   -> Sky Tower Rayquaza Statue
  *   Shiny Rayquaza + Ancient Debris  -> Shiny Sky Tower Rayquaza Statue
  *   Lapis + Iron Ingot + Redstone    -> Captain America's 3D Pixel Shield (wall-mount / lean!)
+ *   Emerald + Slime Ball             -> 8-Bit Luigi Amiibo
+ *   Gold Ingot + Amethyst Shard      -> 8-Bit Wario Amiibo
+ *   Ender Pearl + Iron Nugget        -> 8-Bit Waluigi Amiibo
  */
 public final class MetagrossForge {
 	private MetagrossForge() {}
@@ -71,7 +74,10 @@ public final class MetagrossForge {
 		Map.entry("link_8bit",       new DollDef("link_8bit",       "bm:doll_link_8bit",       "✦ 8-Bit Link Amiibo ✦",              "Classic 3D pixel Link with his iconic cross shield!", 0x7CE052, false, "0.38,0.78,0.18")),
 		Map.entry("sky_tower",       new DollDef("sky_tower",       "bm:doll_sky_tower",       "✦ Sky Tower Rayquaza Statue ✦",      "Rayquaza coiled above ancient Sky Tower clouds & Zinnia!", 0x2ED67A, false, "0.10,0.78,0.46")),
 		Map.entry("sky_tower_shiny", new DollDef("sky_tower_shiny", "bm:doll_sky_tower_shiny", "✦ Shiny Sky Tower Rayquaza Statue ✦","Obsidian-and-gold shiny Rayquaza atop Sky Tower!", 0xFFD95A, true,  "0.98,0.82,0.22")),
-		Map.entry("cap_shield",      new DollDef("cap_shield",      "bm:doll_cap_shield",      "✦ Captain America's Shield ✦",       "3D stepped vibranium pixel shield! Click wall to mount or floor by wall to lean.", 0x58A6FF, false, "0.22,0.48,0.94"))
+		Map.entry("cap_shield",      new DollDef("cap_shield",      "bm:doll_cap_shield",      "✦ Captain America's Shield ✦",       "3D stepped vibranium pixel shield! Click wall to mount or floor by wall to lean.", 0x58A6FF, false, "0.22,0.48,0.94")),
+		Map.entry("luigi_8bit",      new DollDef("luigi_8bit",      "bm:doll_luigi_8bit",      "✦ 8-Bit Luigi Amiibo ✦",             "Classic tall 3D pixel Luigi on a green warp pipe!", 0x4CE86A, false, "0.18,0.78,0.28")),
+		Map.entry("wario_8bit",      new DollDef("wario_8bit",      "bm:doll_wario_8bit",      "✦ 8-Bit Wario Amiibo ✦",             "Chunky yellow-and-purple 3D pixel Wario on a warp pipe!", 0xFFD93B, false, "0.95,0.82,0.16")),
+		Map.entry("waluigi_8bit",    new DollDef("waluigi_8bit",    "bm:doll_waluigi_8bit",    "✦ 8-Bit Waluigi Amiibo ✦",           "Tall lanky purple-and-navy 3D pixel Waluigi — WAH!", 0xB86BFF, false, "0.52,0.22,0.82"))
 	);
 
 	static ItemStack makeDoll(boolean shiny) { return makeDoll(shiny ? "metagross_shiny" : "metagross"); }
@@ -278,6 +284,9 @@ public final class MetagrossForge {
 			{ "rayquaza",        (java.util.function.Predicate<ItemStack>) s -> s.is(Items.EMERALD),      (java.util.function.Predicate<ItemStack>) s -> s.is(Items.PHANTOM_MEMBRANE) },
 			{ "mario_classic",   (java.util.function.Predicate<ItemStack>) s -> s.is(Items.RED_MUSHROOM), (java.util.function.Predicate<ItemStack>) s -> s.is(Items.BRICK) },
 			{ "mario_modern",    (java.util.function.Predicate<ItemStack>) s -> s.is(Items.RED_MUSHROOM), (java.util.function.Predicate<ItemStack>) s -> s.is(Items.LAPIS_LAZULI) },
+			{ "luigi_8bit",      (java.util.function.Predicate<ItemStack>) s -> s.is(Items.EMERALD),      (java.util.function.Predicate<ItemStack>) s -> s.is(Items.SLIME_BALL) },
+			{ "wario_8bit",      (java.util.function.Predicate<ItemStack>) s -> s.is(Items.GOLD_INGOT),   (java.util.function.Predicate<ItemStack>) s -> s.is(Items.AMETHYST_SHARD) },
+			{ "waluigi_8bit",    (java.util.function.Predicate<ItemStack>) s -> s.is(Items.ENDER_PEARL),  (java.util.function.Predicate<ItemStack>) s -> s.is(Items.IRON_NUGGET) },
 			{ "link_8bit",       (java.util.function.Predicate<ItemStack>) s -> s.is(Items.EMERALD),      (java.util.function.Predicate<ItemStack>) s -> s.is(Items.WOODEN_SWORD) },
 			{ "metagross_shiny", (java.util.function.Predicate<ItemStack>) s -> s.is(Items.GOLD_INGOT),   (java.util.function.Predicate<ItemStack>) s -> isSilverIngot(s) && !s.is(Items.IRON_INGOT) },
 			{ "metagross",       (java.util.function.Predicate<ItemStack>) s -> s.is(Items.IRON_INGOT),   (java.util.function.Predicate<ItemStack>) s -> s.is(Items.LAPIS_LAZULI) },
@@ -408,6 +417,7 @@ public final class MetagrossForge {
 			case "charizard" -> "Charizard"; case "charizard_shiny" -> "shiny Charizard";
 			case "rayquaza" -> "Rayquaza"; case "rayquaza_shiny" -> "shiny Rayquaza";
 			case "mario_classic" -> "classic 8-bit Mario"; case "mario_modern" -> "modern 8-bit Mario";
+			case "luigi_8bit" -> "8-bit Luigi"; case "wario_8bit" -> "8-bit Wario"; case "waluigi_8bit" -> "8-bit Waluigi";
 			case "link_8bit" -> "8-bit Link";
 			case "metagross_shiny" -> "shiny Metagross"; default -> "Metagross";
 		};
