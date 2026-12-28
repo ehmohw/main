@@ -56,7 +56,7 @@ final class RoomShoes {
 
 	static void load(MinecraftServer s) {
 		file = s.getWorldPath(LevelResource.ROOT).resolve("data").resolve("bmcompanion_feet.json");
-		data = new Data(); dirty = false; AT.clear(); server = s;
+		data = new Data(); dirty = false; AT.clear(); RACK_CLAIM.clear(); server = s;
 		try { if (Files.exists(file)) { Data d = GSON.fromJson(Files.readString(file), Data.class); if (d != null && d.polish != null && d.gold != null && d.nails != null) data = d; if (data.basket == null) data.basket = new HashMap<>(); if (data.second == null) data.second = new HashMap<>(); if (data.third == null) data.third = new HashMap<>(); if (data.fourth == null) data.fourth = new HashMap<>(); if (data.pattern == null) data.pattern = new HashMap<>(); if (data.accentMask == null) data.accentMask = new HashMap<>(); if (data.used == null) data.used = new HashMap<>(); if (data.open == null || data.up == null || data.inside == null || data.worn == null) { data.open = new HashSet<>(); data.up = new HashSet<>(); data.inside = new HashSet<>(); data.worn = new HashMap<>(); } if (data.socks == null) data.socks = new HashMap<>(); if (data.ran == null) data.ran = new HashMap<>(); if (data.out == null || data.tread == null || data.serial == null || data.leg == null) { data.out = new HashMap<>(); data.tread = new HashMap<>(); data.serial = new HashMap<>(); data.leg = new HashMap<>(); } if (data.finish == null) data.finish = new HashMap<>(); if (data.jewel == null) data.jewel = new HashMap<>(); if (data.flowerDay == null) data.flowerDay = new HashMap<>(); if (data.bell == null) data.bell = new HashSet<>(); if (data.stirrup == null) data.stirrup = new HashSet<>(); if (data.lace == null) data.lace = new HashSet<>(); if (data.polishLock == null) data.polishLock = new HashSet<>(); if (data.jewelUnlocked == null) data.jewelUnlocked = new HashSet<>(); if (data.footLock == null) data.footLock = new HashSet<>(); if (data.footLockState == null) data.footLockState = new HashMap<>(); if (data.footLockShoe == null) data.footLockShoe = new HashMap<>(); if (data.footLockSock == null) data.footLockSock = new HashMap<>(); } }
 		catch (Exception e) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: followers' nails didn't load: {}", e.toString()); }
 	}
@@ -75,6 +75,7 @@ final class RoomShoes {
 	static boolean disabled() { return data.off; }
 	static void disable(boolean off) {
 		data.off = off; dirty = true;
+		RACK_CLAIM.clear();
 		for (Feet x : AT.values()) { x.coat = null; x.quick = false; x.lookAt = -1000; x.nextShoes = 0; x.racks = List.of(); }
 		// Force immediate room re-scan so floor-level shelves switch cleanly between normal storage shelves (off) and shoe racks (on).
 		for (Rooms.Live l : Rooms.LIVE.values()) l.scanAt = 0;
@@ -331,18 +332,56 @@ final class RoomShoes {
 	static boolean rack(ServerLevel lv, BlockPos b, Rooms.Room r) {
 		return isRack(lv, b);
 	}
-	/** the ones in l's room with a place on them */
+	/** 1 shoe rack (floor-level shelf block) exclusively owned per follower, even in shared rooms. */
+	private static final Map<String, BlockPos> RACK_CLAIM = new HashMap<>();
+	private static final Map<String, String> RACK_DIM = new HashMap<>();
+	private static boolean validShelf(ServerLevel lv, BlockPos c) {
+		return lv.isLoaded(c) && lv.getBlockState(c).getBlock() instanceof ShelfBlock && low(lv, c)
+			&& ((ShelfBlockEntity) lv.getBlockEntity(c)).getItems().stream().anyMatch(ItemStack::isEmpty);
+	}
+	static void releaseMissingRacks(Set<String> activeIds) {
+		RACK_CLAIM.entrySet().removeIf(e -> !activeIds.contains(e.getKey()));
+		RACK_DIM.entrySet().removeIf(e -> !activeIds.contains(e.getKey()));
+	}
+	static BlockPos claimedRack(Rooms.Live l) { return l == null ? null : RACK_CLAIM.get(l.r.owner + "|" + l.r.key); }
+	private static boolean claimedByOther(String dim, BlockPos b, String myId) {
+		for (var e : RACK_CLAIM.entrySet()) {
+			if (!e.getKey().equals(myId) && b.equals(e.getValue()) && dim.equals(RACK_DIM.get(e.getKey()))) return true;
+		}
+		return false;
+	}
+	/** the single floor-level shelf exclusively assigned to l (or empty if every shelf in a shared room is taken) */
 	private static List<BlockPos> racks(ServerLevel lv, Rooms.Live l) {
 		Feet x = of(l);
-		if (Life.now - x.lookAt < 60) return x.racks;
+		if (Life.now - x.lookAt < 40 && !x.racks.isEmpty() && validShelf(lv, x.racks.get(0))) return x.racks;
 		x.lookAt = Life.now;
-		return x.racks = racks(lv, l.scan);
+		if (disabled() || l.scan == null) return x.racks = List.of();
+		String id = l.r.owner + "|" + l.r.key, dim = l.r.dim;
+		BlockPos held = RACK_CLAIM.get(id);
+		if (held != null && dim.equals(RACK_DIM.get(id)) && l.scan.cells.contains(held) && validShelf(lv, held)
+			&& l.scan.stands.contains(held.relative(lv.getBlockState(held).getValue(ShelfBlock.FACING)))
+			&& !claimedByOther(dim, held, id)) {
+			return x.racks = List.of(held);
+		}
+		RACK_CLAIM.remove(id);
+		RACK_DIM.remove(id);
+		List<BlockPos> cands = racks(lv, l.scan);
+		cands.sort(java.util.Comparator.comparingLong(BlockPos::asLong));
+		for (BlockPos b : cands) {
+			if (!claimedByOther(dim, b, id)) {
+				BlockPos imm = b.immutable();
+				RACK_CLAIM.put(id, imm);
+				RACK_DIM.put(id, dim);
+				return x.racks = List.of(imm);
+			}
+		}
+		return x.racks = List.of();
 	}
-	static List<BlockPos> shelves(ServerLevel lv, Rooms.Live l) { return racks(lv, l.scan); }
+	static List<BlockPos> shelves(ServerLevel lv, Rooms.Live l) { return racks(lv, l); }
 	private static List<BlockPos> racks(ServerLevel lv, Rooms.Scan s) {
 		if (disabled()) return List.of();
 		List<BlockPos> all = new ArrayList<>();
-		for (BlockPos c : s.cells) if (lv.getBlockState(c).getBlock() instanceof ShelfBlock && low(lv, c) && s.stands.contains(c.relative(lv.getBlockState(c).getValue(ShelfBlock.FACING)))
+		for (BlockPos c : s.cells) if (lv.isLoaded(c) && lv.getBlockState(c).getBlock() instanceof ShelfBlock && low(lv, c) && s.stands.contains(c.relative(lv.getBlockState(c).getValue(ShelfBlock.FACING)))
 			&& ((ShelfBlockEntity) lv.getBlockEntity(c)).getItems().stream().anyMatch(ItemStack::isEmpty)) all.add(c.immutable());
 		return all;
 	}
@@ -567,6 +606,7 @@ final class RoomShoes {
 				x.show = false; Vec3 way = f.position().subtract(near.position()); double d = Math.max(0.1, way.horizontalDistance());
 				Rooms.task(l, st, "ft:show", null, near.position().add(way.x / d * 1.8, 0, way.z / d * 1.8), 160); return true;
 			}
+			if (Arms.armedAtHome(l)) return false;
 			Nails n = nails(l.r.owner, l.r.key);
 			if (n.held >= 0 && Life.now >= x.nextTrim && Life.now >= l.nextAct && near.distanceTo(f) <= 20 && (x.trimNow || n.held > 0 || time() - n.cut > GROWN[1])) {       // (long, or it's been a while)
 				Coat c = new Coat(); c.trim = true; Vec3 to = room(l, c); x.trimNow = false;

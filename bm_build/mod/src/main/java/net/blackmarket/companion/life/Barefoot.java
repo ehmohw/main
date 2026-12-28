@@ -454,7 +454,9 @@ public final class Barefoot {
 	static void display(ServerLevel level, SitPose.Rig r, BlockPos b, int slot, String leg, java.util.function.IntFunction<ItemStack> it, Props.Prop[] to) {
 		Direction right = level.getBlockState(b).getValue(ShelfBlock.FACING).getOpposite().getCounterClockWise(); float yaw = right.toYRot();
 		for (int n = 0; n < 2; n++) {
-			ShoePose.Shoe s = ShoePose.rest(r, true, n, true); Props.Prop p = to[n] = Seat.prop(level, by(level, b, slot).add(0, slot > 2 ? TOP : 0, 0).add(Seat.turned(s.at(), yaw)), yaw - s.turn(), it.apply(n));
+			ItemStack stack = it.apply(n);
+			if (stack == null || stack.isEmpty()) continue;
+			ShoePose.Shoe s = ShoePose.rest(r, true, n, true); Props.Prop p = to[n] = Seat.prop(level, by(level, b, slot).add(0, slot > 2 ? TOP : 0, 0).add(Seat.turned(s.at(), yaw)), yaw - s.turn(), stack);
 			if (p != null) { p.landed = true; Seat.turn(p.e, new Quaternionf().rotateX((float) Math.toRadians(s.tip())), r.k() * 16 * s.size(), 0); }
 		}
 	}
@@ -562,7 +564,7 @@ public final class Barefoot {
 		for (int n = 0; n < 2; n++) { if (a.shoe[n] != null) a.shoe[n].discard(); a.shoe[n] = null; a.shoeModel[n] = ""; stand(a, n, 0); }
 	}
 	/** another pair, on the rack */
-	static void reshoe(TamableAnimal f) { Pair a = PAIRS.get(f); if (a != null && a.rack != null) for (int n = 0; n < 2; n++) if (a.shoe[n] != null && a.shoe[n].e != null && !a.shoe[n].e.isRemoved() && Seat.part(f, role(a, n)) instanceof Display.ItemDisplay d) { String m = Footwear.off(a.who, a.st.r.key, Seat.plain(d), a.indoors); a.shoeModel[n] = m; a.shoe[n].e.getSlot(0).set(Seat.as(d, m)); } }
+	static void reshoe(TamableAnimal f) { Pair a = PAIRS.get(f); if (a != null && a.rack != null) for (int n = 0; n < 2; n++) if (a.shoe[n] != null && a.shoe[n].e != null && !a.shoe[n].e.isRemoved() && Seat.part(f, role(a, n)) instanceof Display.ItemDisplay d) { String m = Footwear.off(a.who, a.st.r.key, Seat.plain(d), a.indoors); if (m.isEmpty() || !Seat.has(m)) { a.shoe[n].discard(); a.shoe[n] = null; a.shoeModel[n] = ""; continue; } a.shoeModel[n] = m; a.shoe[n].e.getSlot(0).set(Seat.as(d, m)); } }
 	/** true if this follower's shoes are currently left on the floor (not on a rack) */
 	static boolean onFloor(TamableAnimal f) { Pair a = PAIRS.get(f); return a != null && a.now == At.OFF && a.rack == null && a.shoe[0] != null && a.shoe[0].e != null && !a.shoe[0].e.isRemoved(); }
 	/** moves floor shoes neatly onto a free slot of the given shoe rack */
@@ -665,11 +667,11 @@ public final class Barefoot {
 					Vector3f dropOff = new Vector3f(ShoePose.aside(i));
 					if (sockMirror) dropOff.x = -dropOff.x;
 					Vec3 v = a.f.position().add(Seat.turned(dropOff, a.faces)); double y = top(level, v);
-					if (!clear(level, v) || Math.abs(y - a.f.getY()) > 0.3) { v = a.f.position().add(Seat.turned(new Vector3f(sockMirror ? 0.3f : -0.3f, 0, 0.1f + 0.2f * i), a.faces)); y = a.f.getY(); }
+					if (!clear(level, v) || Math.abs(y - a.f.getY()) > 0.25) { v = a.f.position().add(Seat.turned(new Vector3f(sockMirror ? 0.3f : -0.3f, 0, 0.1f + 0.2f * i), a.faces)); y = top(level, v); if (Math.abs(y - a.f.getY()) > 0.25) y = a.f.getY(); }
 					ItemStack floorIt = Footwear.item(a.fell, a.grime);
 					drop(a);
 					Props.Prop fp = Seat.prop(level, new Vec3(v.x, y + 0.01, v.z), a.faces + 40 + 95 * i + ThreadLocalRandom.current().nextInt(50), floorIt);
-					if (fp != null) { Seat.turn(fp.e, new Quaternionf(), a.r.k() * 16, 0); a.floor[i] = fp; a.box[i] = Footwear.box(level, fp.e.position()); }
+					if (fp != null) { fp.landed = true; Seat.turn(fp.e, new Quaternionf(), a.r.k() * 16, 0); a.floor[i] = fp; a.box[i] = Footwear.box(level, fp.e.position()); }
 				}
 			}
 			if (a.held != null && a.held.e != null && a.held.bone == null) { a.held.e.snapTo(hand, a.faces, 0); Seat.turn(a.held.e, new Quaternionf().rotateX(1.25f), a.r.k() * 16, 1); }
@@ -679,27 +681,65 @@ public final class Barefoot {
 		if (!Life.minds(a.st.act) && a.st.lying == 0 && !Trance.active(a.f) && !FootSpa.active(a.f) && !Footwear.swapping(a.f)) a.f.removeTag("bm.lfz");
 		Life.face(a.f, a.st.r, "happy", 80); Life.gesture(a.f, "stop", 0, -1);
 	}
-	/** 4.1e/4.1g: Glue a held sock or shoe directly to a follower's hand/forearm bone on the client (60 FPS zero-lag sync with Anim.java!). */
+	/** Returns the follower's right or left hand/forearm bone role (supports bipeds, serpents like Omega/Apo, Cecil's arm/larm, Glitch's fistr/fistl). */
+	static String handRole(TamableAnimal f, boolean leftHand) {
+		if (f == null) return null;
+		String[] roles = leftHand ? new String[] { "forel", "arml", "larm", "fistl" } : new String[] { "forer", "armr", "arm", "fistr" };
+		for (String r : roles) if (Seat.part(f, r) != null) return r;
+		return null;
+	}
+	/** 4.1e/4.2f: Glue a held item (sock, shoe, broom, mug, cup, book, food) directly to the distal hand/claw tip of a follower's hand/forearm bone at 60 FPS! */
 	static Props.Prop glueHand(Life.S st, ServerLevel level, boolean leftHand, ItemStack base, float scale, float rx, int dur) {
-		if (st == null || st.f == null || st.f.isRemoved()) return null;
-		String role = leftHand ? (Seat.part(st.f, "forel") != null ? "forel" : "arml") : (Seat.part(st.f, "forer") != null ? "forer" : "armr");
+		return glueHand(st, level, leftHand, base, scale, rx, 0f, 0f, 0f, dur, false);
+	}
+	static Props.Prop glueHandWorld(Life.S st, ServerLevel level, boolean leftHand, ItemStack base, float worldScale, float rx, float upOff, float fwdOff, int dur) {
+		return glueHand(st, level, leftHand, base, worldScale, rx, 0f, upOff, fwdOff, dur, true);
+	}
+	private static Props.Prop glueHand(Life.S st, ServerLevel level, boolean leftHand, ItemStack base, float scale, float rx, float rz, float upOff, float fwdOff, int dur, boolean normalizeBoneScale) {
+		if (st == null || st.f == null || st.f.isRemoved() || base == null || base.isEmpty()) return null;
+		String role = handRole(st.f, leftHand);
+		if (role == null) return null;
 		Display.ItemDisplay bone = Seat.part(st.f, role);
 		if (bone == null) return null;
 		float[][] boxes = net.blackmarket.companion.body.Geom.boxesOf(bone);
 		float bx = 0f, by = -0.24f, bz = 0f;
 		if (boxes != null && boxes.length > 0) {
-			float minX = 1e9f, maxX = -1e9f, minY = 1e9f, minZ = 1e9f, maxZ = -1e9f;
-			for (float[] b : boxes) { minX = Math.min(minX, b[0]); maxX = Math.max(maxX, b[3]); minY = Math.min(minY, b[1]); minZ = Math.min(minZ, b[2]); maxZ = Math.max(maxZ, b[5]); }
-			bx = -(minX + maxX) * 0.5f;
-			by = minY + 0.02f;
-			bz = -(minZ + maxZ) * 0.5f;
+			float minX = 1e9f, maxX = -1e9f, minY = 1e9f, maxY = -1e9f, minZ = 1e9f, maxZ = -1e9f;
+			for (float[] b : boxes) {
+				minX = Math.min(minX, b[0]); maxX = Math.max(maxX, b[3]);
+				minY = Math.min(minY, b[1]); maxY = Math.max(maxY, b[4]);
+				minZ = Math.min(minZ, b[2]); maxZ = Math.max(maxZ, b[5]);
+			}
+			float spanY = maxY - minY, spanZ = maxZ - minZ;
+			float sx = 0f, sy = 0f, sz = 0f; int cnt = 0;
+			if (spanZ > spanY * 1.8f) {
+				// Horizontal forearm (e.g. Capshun / Kettle): hand is at the distal minZ tip
+				float zCut = minZ + Math.max(0.08f, spanZ * 0.28f);
+				for (float[] b : boxes) if (b[2] <= zCut) { sx += (b[0] + b[3]) * 0.5f; sy += (b[1] + b[4]) * 0.5f; sz += (b[2] + b[5]) * 0.5f; cnt++; }
+			} else {
+				// Vertical or diagonal arm (bipeds, Omega, Apo, Cecil, Keeper, etc.): hand/fingers are at the lowest distal cluster
+				float yCut = minY + Math.max(0.10f, spanY * 0.22f);
+				for (float[] b : boxes) if (b[1] <= yCut) { sx += (b[0] + b[3]) * 0.5f; sy += (b[1] + b[4]) * 0.5f; sz += (b[2] + b[5]) * 0.5f; cnt++; }
+			}
+			if (cnt > 0) {
+				bx = -(sx / cnt);
+				by = (sy / cnt) + 0.02f;
+				bz = -(sz / cnt);
+			} else {
+				bx = -(minX + maxX) * 0.5f;
+				by = minY + 0.02f;
+				bz = -(minZ + maxZ) * 0.5f;
+			}
 		}
+		float bs = net.blackmarket.companion.mixin.DisplayAccess.bm$transformation(bone.getEntityData()).scale().x();
+		float useScale = normalizeBoneScale && bs > 0.25f && bs < 3.0f ? scale / bs : scale;
 		ItemStack it = base.copy();
 		var tag = new net.minecraft.nbt.CompoundTag();
 		tag.putString("a", st.r.pre + role);
 		tag.putBoolean("bmwear", true);
-		tag.putFloat("x", bx); tag.putFloat("y", by); tag.putFloat("z", bz);
-		tag.putFloat("s", scale); tag.putFloat("rx", rx);
+		tag.putFloat("x", bx); tag.putFloat("y", by + upOff); tag.putFloat("z", bz + fwdOff);
+		tag.putFloat("s", useScale); tag.putFloat("rx", rx);
+		if (rz != 0f) tag.putFloat("r", rz);
 		net.minecraft.world.item.component.CustomData.set(DataComponents.CUSTOM_DATA, it, tag);
 		Props.Prop p = new Props.Prop();
 		p.from = bone.position(); p.landed = true; p.bone = bone; p.t0 = Life.now; p.dur = dur;
@@ -941,6 +981,7 @@ public final class Barefoot {
 			Display.ItemDisplay leg = Seat.part(a.f, role(a, n));
 			if (leg != null) {
 				String m = a.shoeModel[n].isEmpty() ? Footwear.off(a.who, a.st.r.key, Seat.plain(leg), a.indoors) : a.shoeModel[n];
+				if (m.isEmpty() || !Seat.has(m)) return;
 				a.shoeModel[n] = m;
 				Props.Prop glued = handGlue(a, level, a.left, Seat.as(leg, m), a.r.k() * 16f * s.size(), s.tip());
 				if (glued != null) {
@@ -959,6 +1000,7 @@ public final class Barefoot {
 			Display.ItemDisplay leg = Seat.part(a.f, role(a, n));
 			if (leg == null) return;
 			String m = a.shoeModel[n].isEmpty() ? Footwear.off(a.who, a.st.r.key, Seat.plain(leg), a.indoors) : a.shoeModel[n];
+			if (m.isEmpty() || !Seat.has(m)) return;
 			a.shoeModel[n] = m;
 			p = a.shoe[n] = Seat.prop(level, at, yaw, Seat.as(leg, m));
 			if (p == null) return;

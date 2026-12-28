@@ -55,9 +55,9 @@ final class Rack {
 	/** (Footwear) one of them, in its hands */
 	static ItemStack look(String id, String kind) { return model(kind, RoomShoes.data.leg.getOrDefault(id, "em_legr").replace("_legl", "_legr"), mud(id, kind)); }
 	record Place(BlockPos rack, int slot) {}
-	/** where the next pair goes: inside, but for a place for everybody who has some on; or else on top (null: there's no room) */
+	/** where the next pair goes: inside, reserving 1 slot for this follower's own worn pair if still on; or else on top (null: there's no room) */
 	static Place place(ServerLevel lv, Rooms.Live l) {
-		int keep = 0; for (Rooms.Live o : Rooms.LIVE.values()) if (o.scan != null && Barefoot.wearer(o.r.key) && o.r.dim.equals(l.r.dim) && !l.scan.stands.isEmpty() && o.scan.cells.contains(l.scan.stands.get(0)) && !(o.host != null && Barefoot.pair(o.host) != null)) keep++;
+		int keep = Barefoot.wearer(l.r.key) && !(l.host != null && Barefoot.pair(l.host) != null) ? 1 : 0;
 		int free = 0; Place at = null;
 		for (BlockPos b : RoomShoes.shelves(lv, l)) for (int i = 0; i < 3; i++) if (Barefoot.empty(lv, b, i)) { free++; if (at == null) at = new Place(b, i); }
 		if (at != null && free > keep) return at;
@@ -65,7 +65,19 @@ final class Rack {
 		return null;
 	}
 	static ItemStack dirt(ItemStack it, int mud) { Float[] f = new Float[12]; java.util.Arrays.fill(f, 0f); f[11] = (float) mud; it.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(List.of(f), List.of(), List.of(), List.of())); return it; }
-	private static ItemStack model(String kind, String leg, int mud) { return dirt(Props.stack("bm:" + (kind.isEmpty() ? Seat.has("shoeonly_" + leg) ? "shoeonly_" : "shoe_" : kind + "off_") + leg), mud); }
+	private static String modelName(String kind, String leg) {
+		if (kind.isEmpty()) {
+			if (Seat.has("shoeonly_" + leg)) return "shoeonly_" + leg;
+			if (Seat.has("shoe_" + leg)) return "shoe_" + leg;
+			return null;
+		}
+		String m = kind + "off_" + leg;
+		return Seat.has(m) ? m : null;
+	}
+	private static ItemStack model(String kind, String leg, int mud) {
+		String m = modelName(kind, leg);
+		return m == null ? ItemStack.EMPTY : dirt(Props.stack("bm:" + m), mud);
+	}
 
 	/** (Footwear.racks: every other second) */
 	static void keep(ServerLevel lv, Rooms.Live l, boolean up) {
@@ -75,12 +87,16 @@ final class Rack {
 		if (l.r.key.equals("keeper")) RoomShoes.data.leg.put(id, "kb_legr");
 		String leg = RoomShoes.data.leg.get(id);
 		if (!up || leg == null || RoomShoes.disabled() || !RoomShoes.data.open.contains(id)) { have.forEach(Rack::gone); UP.remove(l); return; }
-		String now = Footwear.kind(l.r.owner, l.r.key), right = leg.replace("_legl", "_legr").replace("_shinl", "_shinr"); Barefoot.Pair pair = l.host == null ? null : Barefoot.pair(l.host); boolean off = pair != null && pair.rack != null;
+		String now = Footwear.kind(l.r.owner, l.r.key), right = leg.replace("_legl", "_legr").replace("_shinl", "_shinr");
+		String leftModel = right.replace("_legr", "_legl").replace("_shinr", "_shinl");
+		Barefoot.Pair pair = l.host == null ? null : Barefoot.pair(l.host); boolean off = pair != null && pair.rack != null;
 		String[] ord = order(l.r.owner, l.r.key);
-		Set<String> want = new HashSet<>(List.of(ord)); want.removeIf(k -> k.equals(now) || away(id, k) || k.isEmpty() && l.r.key.equals("keeper") || k.equals("lace") && !RoomShoes.data.lace.contains(id) || (!k.isEmpty() && !Seat.has(k + "off_" + right)));
+		List<BlockPos> mine = RoomShoes.shelves(lv, l);
+		Set<String> want = new HashSet<>(List.of(ord));
+		want.removeIf(k -> k.equals(now) || away(id, k) || k.isEmpty() && l.r.key.equals("keeper") || k.equals("lace") && !RoomShoes.data.lace.contains(id) || modelName(k, right) == null || modelName(k, leftModel) == null);
 		have.removeIf(s -> {
 			boolean cur = s.kind.equals(now);
-			boolean ok = cur ? off && s.box != null && !s.box.isRemoved() && s.rack.equals(pair.rack) && s.slot == pair.slot && s.shoe[0] == null : want.contains(s.kind) && s.leg.equals(right) && s.mud == mud(id, s.kind) && s.shoe[0] != null && s.shoe[0].e != null && !s.shoe[0].e.isRemoved() && s.box != null && !s.box.isRemoved()
+			boolean ok = cur ? off && s.box != null && !s.box.isRemoved() && s.rack.equals(pair.rack) && s.slot == pair.slot && s.shoe[0] == null : want.contains(s.kind) && s.leg.equals(right) && s.mud == mud(id, s.kind) && mine.contains(s.rack) && s.shoe[0] != null && s.shoe[0].e != null && !s.shoe[0].e.isRemoved() && s.box != null && !s.box.isRemoved()
 				&& RoomShoes.low(lv, s.rack) && (s.slot > 2 ? lv.getBlockState(s.rack.above()).isAir() : ((net.minecraft.world.level.block.entity.ShelfBlockEntity) lv.getBlockEntity(s.rack)).getItem(s.slot).isEmpty()) && !(off && s.rack.equals(pair.rack) && s.slot == pair.slot);
 			if (!ok) gone(s); return !ok;
 		});
@@ -89,7 +105,6 @@ final class Rack {
 			if (!want.contains(k) || have.stream().anyMatch(s -> s.kind.equals(k))) continue;
 			if (!(place(lv, l) instanceof Place at)) break;
 			Stood s = new Stood(); s.kind = k; s.leg = right; s.mud = mud(id, k); s.rack = at.rack; s.slot = at.slot;
-			String leftModel = right.replace("_legr", "_legl").replace("_shinr", "_shinl");
 			Barefoot.display(lv, SitPose.rig(l.r.key, right), at.rack, at.slot, right, j -> model(k, j == 0 ? right : leftModel, s.mud), s.shoe);
 			if (s.shoe[0] == null) continue;
 			if (!k.isEmpty()) box(lv, s); else { s.box = null; }
@@ -163,7 +178,7 @@ final class Rack {
 			Rooms.Live l = x.getKey(); String id = id(l), name = l.info().name();
 			if (!l.r.owner.equals(p.getUUID().toString())) { p.sendOverlayMessage(Component.literal(name + "'s " + CALLED.get(s.kind).toLowerCase() + ".").withColor(0xC8B090)); return InteractionResult.SUCCESS; }
 			if (l.host != null && Barefoot.posed(l.host)) return InteractionResult.SUCCESS;
-			int left = 0; for (String k : order(l.r.owner, l.r.key)) if (!k.equals(s.kind) && !away(id, k) || k.isEmpty() && l.r.key.equals("keeper")) left++;
+			int left = 0; for (String k : order(l.r.owner, l.r.key)) if ((!k.equals(s.kind) && !away(id, k) && modelName(k, s.leg) != null) || k.isEmpty() && l.r.key.equals("keeper")) left++;
 			if (left == 0) { p.sendOverlayMessage(Component.literal("That's the last pair " + name + " has!").withColor(0xC8B090)); return InteractionResult.SUCCESS; }
 			ItemStack it = item(l, s.kind, s.leg, mud(id, s.kind)); RoomShoes.data.out.put(id + "|" + s.kind, RoomShoes.time()); RoomShoes.dirty = true;
 			gone(s); x.getValue().remove(s);

@@ -65,18 +65,26 @@ public final class Bubbles {
 			|| f.getOwnerReference().getUUID().equals(mc.player.getUUID()) || !(f.getOwner() instanceof net.minecraft.world.entity.player.Player);
 		if (mc.player != null && yours && LifeSettings.where.chat) mc.player.sendSystemMessage(ClientLife.chatLine(n, c, text));
 		if (mc.player != null && yours && LifeSettings.where == LifeSettings.Where.HOTBAR) mc.player.sendOverlayMessage(ClientLife.chatLine(n, c, text));
-		if (LifeSettings.where == LifeSettings.Where.OFF) return;
-		LINES.put(host, new Line(host, key, n, c, text));
-		// (3.6c + 4.1g: Emma ONLY hums on explicit hum lines starting with ♪, never over spoken chatter; any spoken line stops humming immediately)
+		boolean gemEnsemble = text.startsWith("♪") && (tune.startsWith("eg_") || tune.startsWith("ec_") || tune.startsWith("trio_") || tune.startsWith("duo_"));
+		// (3.6c + 4.1g + 4.2f: Launch audio even if bubble HUD is OFF, and NEVER let chatter stop an active ensemble song!)
 		if (key.equals("emma") && mc.level != null) {
-			if (text.startsWith("♪") && LifeSettings.blips && mc.level.getEntity(host) instanceof Entity her) Hums.start(her, tune);
-			else if (!text.startsWith("♪")) Hums.stop(host);
+			if (gemEnsemble && LifeSettings.blips && mc.level.getEntity(host) instanceof Entity her) {
+				Hums.stop(host);
+				Chiptune.start(her, tune, 2);
+			} else if (text.startsWith("♪") && LifeSettings.blips && mc.level.getEntity(host) instanceof Entity her && !Chiptune.isPlaying(host)) {
+				Hums.start(her, tune);
+			} else if (!text.startsWith("♪") && !Chiptune.isPlaying(host)) {
+				Hums.stop(host);
+			}
 		}
-		// (4.2c: Gem of Creativity & Gem of Chaos play retro chiptune snippets on explicit ♪|<songId> lines)
 		if ((key.equals("gem") || key.equals("chaos")) && mc.level != null) {
-			if (text.startsWith("♪") && LifeSettings.blips && mc.level.getEntity(host) instanceof Entity gemEnt) Chiptune.start(gemEnt, tune, key.equals("chaos"));
-			else if (!text.startsWith("♪")) Chiptune.stop(host);
+			if (text.startsWith("♪") && LifeSettings.blips && mc.level.getEntity(host) instanceof Entity gemEnt) {
+				Chiptune.start(gemEnt, tune, key.equals("chaos") ? 1 : 0);
+			}
 		}
+		if (LifeSettings.where == LifeSettings.Where.OFF) return;
+		if (!text.startsWith("♪") && Chiptune.isPlaying(host)) return;
+		LINES.put(host, new Line(host, key, n, c, text));
 		if (LifeSettings.blips && w != null && !w.each) blip(mc, host, w);        // (an animal: its call, once)
 	}
 

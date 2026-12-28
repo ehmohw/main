@@ -107,7 +107,9 @@ public final class RoomLife {
 	static boolean choose(ServerLevel lv, Live l, Life.S st, ServerPlayer near, boolean close) {
 		if (!Dangers.has(l.r.key, "ac.snack")) return false;
 		if (Zoomies.home(lv, l, st, near)) return true;
-		if (!petLike(l.r.key) && dirty(l) && Life.chance(0.45) && Town.wash(lv, l)) return true;                              // (before anything else: with so much else to do, they stood about in the sink for days)
+		boolean armed = Arms.armedAtHome(l);
+		if (armed && Arms.requestPutDown(lv, l, st, near)) return true;
+		if (!petLike(l.r.key) && !armed && dirty(l) && Life.chance(0.45) && Town.wash(lv, l)) return true;                              // (before anything else: with so much else to do, they stood about in the sink for days)
 		if (petLike(l.r.key) && Life.chance(0.45)) {
 			int roll = rnd(5);
 			if (roll == 0 && nap(lv, l, st)) return true;                                                                      // sunbeam nap
@@ -136,28 +138,29 @@ public final class RoomLife {
 			BlockPos b = l.scan.cross != null ? l.scan.cross : l.scan.window != null && Life.chance(0.6) ? l.scan.window : !l.scan.beds.isEmpty() ? l.scan.beds.get(0) : l.scan.window;
 			if (b != null) { l.prayed = day; return go(l, st, "pray", b, nearest(l, b, l.scan.cross == b ? 2.4 : 1.4), 200); }
 		}
-		if (Holidays.todo(l) && Life.chance(0.35)) return go(l, st, "deck", null, Rooms.spot(l), 200);
-		if (Tidy.go(lv, l, st, false)) return true;
+		if (!armed && Holidays.todo(l) && Life.chance(0.35)) return go(l, st, "deck", null, Rooms.spot(l), 200);
+		if (!armed && Tidy.go(lv, l, st, false)) return true;
 		if (l.scan.window != null && Outlook.gaze(lv, l, st, false)) return true;
-		String own2 = Hobbies.choose(lv, l);
-		if (Life.chance(0.16) && Habits.may(l, "ac:care cook") && Care.may(l, st, "cook") && care(l, st, "cook")) return true;
+		String own2 = armed ? null : Hobbies.choose(lv, l);
+		if (!armed && Life.chance(0.16) && Habits.may(l, "ac:care cook") && Care.may(l, st, "cook") && care(l, st, "cook")) return true;
 		if (own2 != null && (own2.equals("piece") || Habits.may(l, "ac:" + own2))) {
 			if (own2.equals("memory")) { l.look = Hobbies.hung(l); return go(l, st, "memory", null, Hobbies.before(l, l.look), 200); }
 			return go(l, st, own2, null, Rooms.spot(l), 160);
 		}
-		if (!petLike(l.r.key) && !l.scan.jukes.isEmpty() && Life.chance(0.22) && Habits.may(l, "ac:disc") && disc(lv, l, st)) return true;
+		if (!armed && !petLike(l.r.key) && !l.scan.jukes.isEmpty() && Life.chance(0.22) && Habits.may(l, "ac:disc") && disc(lv, l, st)) return true;
 		if (!l.h.pets.isEmpty() && Life.chance(0.16) && Habits.may(l, "ac:pet") && Pets.one(lv, l) instanceof net.minecraft.world.entity.Mob m) { l.pet = m; return go(l, st, "pet", null, nearest(l, m.blockPosition(), 1.3), 160); }
-		if (!petLike(l.r.key) && Life.chance(0.08) && Habits.may(l, "ac:shelf")) for (BlockPos b : l.scan.boxes) if (lv.getBlockEntity(b) instanceof ShelfBlockEntity x && !x.isEmpty()) return go(l, st, "shelf", b, nearest(l, b, 1.3), 160);
+		if (!armed && !petLike(l.r.key) && Life.chance(0.08) && Habits.may(l, "ac:shelf")) for (BlockPos b : l.scan.boxes) if (lv.getBlockEntity(b) instanceof ShelfBlockEntity x && !x.isEmpty()) return go(l, st, "shelf", b, nearest(l, b, 1.3), 160);
 		if (Life.chance(0.035) && Habits.may(l, "ac:fart") && (!close || !sees(near, l.host))) return go(l, st, "fart", null, null, 0);
-		if (!petLike(l.r.key) && l.brewAt > 0 && Life.now >= l.brewAt) { l.brewAt = 0; if (Life.chance(0.75) && Brew.go(lv, l, st, null)) return true; }
-		if (!petLike(l.r.key) && Life.chance(0.17) && Habits.may(l, "ac:brew") && Brew.go(lv, l, st, null)) return true;
+		if (!armed && !petLike(l.r.key) && l.brewAt > 0 && Life.now >= l.brewAt) { l.brewAt = 0; if (Life.chance(0.75) && Brew.go(lv, l, st, null)) return true; }
+		if (!armed && !petLike(l.r.key) && Life.chance(0.17) && Habits.may(l, "ac:brew") && Brew.go(lv, l, st, null)) return true;
 		if (!petLike(l.r.key) && Life.chance(0.2) && Fiddle.go(lv, l, st, null)) return true;
 		if (Life.chance(0.07) && Habits.may(l, "ac:nap") && nap(lv, l, st)) return true;
-		if (!petLike(l.r.key) && !RoomDays.sick(l, lv)) for (String x : new String[] { "paint", "darts", "spar" }) if (Life.chance(0.13) && Habits.may(l, "ac:" + x) && practice(lv, l, st, x)) return true;
+		if (!petLike(l.r.key) && !RoomDays.sick(l, lv)) for (String x : new String[] { "paint", "darts", "spar" }) if ((!armed || x.equals("spar")) && Life.chance(0.13) && Habits.may(l, "ac:" + x) && practice(lv, l, st, x)) return true;
 		if (!Life.chance(0.62)) return false;
 		String[] own = BENT.getOrDefault(l.r.key, "read snack loaf").split(" ");
 		List<String> can = new ArrayList<>(List.of(ALL)); for (int i = 0; i < 2; i++) can.addAll(List.of(own));
 		if (petLike(l.r.key)) can.removeIf(x -> x.equals("tea") || x.equals("read"));
+		if (armed) can.removeIf(x -> x.equals("snack") || x.equals("read") || x.equals("tea"));
 		if (RoomDays.sick(l, lv) || Quiet.why(l).equals("ill")) can.removeIf(x -> x.equals("fit") || x.equals("dance") || x.equals("train"));
 		if (!Quiet.why(l).isEmpty()) can.removeIf(x -> x.equals("dance"));
 		String mood = Ties.suits(l), a = mood != null && can.contains(mood) ? mood : Habits.pick(l, can, "ac:");
@@ -544,14 +547,36 @@ public final class RoomLife {
 	static void stopped(Live l) { Tidy.stopped(l); if (l.host != null && Life.STATES.get(l.host) instanceof Life.S lo) { Lounge.end(lo); Care.end(lo); Life.letGo(lo); } unsit(l); if (l.prop != null) { if (!l.prop.done) l.prop.discard(); l.prop = null; } l.acUntil = 0; }
 
 	static void hold(Live l, String item, int ticks, String motion, boolean sat) {
+		if (l.host == null || item == null || item.isEmpty()) return;
 		if (l.prop != null && !l.prop.done) l.prop.discard();
-		l.prop = Life.STATES.get(l.host) instanceof Life.S a && a.r.animal() && !item.startsWith("bm:") ? Props.mouth(a, item, ticks) : null;
-		if (l.prop == null) l.prop = Props.held(l.host, item, ticks, motion, hands(l), 0.34);
+		Life.S a = Life.STATES.get(l.host);
+		if (a != null && a.r.animal() && !item.startsWith("bm:")) {
+			l.prop = Props.mouth(a, item, ticks);
+			if (l.prop != null) return;
+		}
+		// 4.2f: Bone-glue held items directly to the follower's real hand/claw bone (fixes Omega, Apo, Keeper, Pistachio, Glitch, Cecil, and all bipeds!)
+		if (a != null && l.host.level() instanceof ServerLevel lv && (motion.isEmpty() || motion.equals("sip") || motion.equals("dangle"))) {
+			if (!item.equals("bm:home_broom") && l.visiting == null && Arms.armedAtHome(l)) return;
+			float worldScale = item.equals("bm:home_broom") ? 0.85f : item.startsWith("minecraft:book") || item.equals("minecraft:enchanted_book") ? 0.34f : item.startsWith("bm:home_present") ? 0.32f : 0.28f;
+			float rx = item.equals("bm:home_broom") ? 18f : item.contains("book") ? 35f : item.equals("bm:coffee_mug") || item.equals("bm:tea_cup") || item.equals("bm:brew_flask") ? 0f : 12f;
+			float upOff = item.equals("bm:coffee_mug") || item.equals("bm:tea_cup") ? 0.04f : 0.0f;
+			float fwdOff = item.equals("bm:coffee_mug") || item.equals("bm:tea_cup") || item.equals("bm:brew_flask") ? 0.06f : 0.03f;
+			Props.Prop glued = Barefoot.glueHandWorld(a, lv, false, Props.stack(item), worldScale, rx, upOff, fwdOff, ticks);
+			if (glued != null) { l.prop = glued; return; }
+		}
+		l.prop = Props.held(l.host, item, ticks, motion, hands(l), 0.34);
 	}
 
-	/** where its hands (or its mouth) are now. The host's a wolf or a rabbit: its height says nothing of the model's. The head part's own place does: a biped's hands are a little below it, an animal's mouth just past it */
+	/** where its hands (or its mouth) are now. Uses the real arm/hand bone when present (supports serpents like Omega/Apo, floats, robes, and bipeds). */
 	private static Vec3 hands(Live l) {
 		Life.S st = Life.STATES.get(l.host);
+		String handRole = Barefoot.handRole(l.host, false);
+		if (handRole != null && Seat.part(l.host, handRole) instanceof net.minecraft.world.entity.Display hand) {
+			var t = net.blackmarket.companion.mixin.DisplayAccess.bm$transformation(hand.getEntityData());
+			Vec3 rel = hand.position().subtract(l.host.position()).add(Seat.turned(new org.joml.Vector3f(t.translation()), hand.getYRot()));
+			double fwd = Math.max(0.25, Math.hypot(rel.x, rel.z));
+			return new Vec3(0, Math.max(0.3, rel.y - 0.12), fwd + 0.15);
+		}
 		net.minecraft.world.entity.Display head = null;
 		String role = st == null || !(st.r.j.get("bones") instanceof com.google.gson.JsonObject b) || !b.has("head") || b.get("head").isJsonNull() ? "head" : b.get("head").getAsString();
 		if (st != null) for (var d : l.host.level().getEntitiesOfClass(net.minecraft.world.entity.Display.class, l.host.getBoundingBox().inflate(2, 3, 2), x -> x.entityTags().contains(st.r.pre + role)))

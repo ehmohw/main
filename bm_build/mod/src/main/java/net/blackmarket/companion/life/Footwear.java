@@ -118,11 +118,15 @@ public final class Footwear {
 			: kind(who, key);
 		return !k.isEmpty() && Seat.has(k + "_" + leg) ? k : "";
 	}
-	/** the pair by itself, for the leg it's off (indoors: with no sock in it) */
+	/** the pair by itself, for the leg it's off (indoors: with no sock in it); returns "" if no off-shoe model exists */
 	static String off(String who, String key, String leg, boolean indoors) {
 		String hs = indoors ? homeShoe(who, key) : null;
 		String k = hs != null ? (!hs.isEmpty() && Seat.has(hs + "_" + leg) ? hs : "") : kind(who, key, leg);
-		return !k.isEmpty() ? k + "off_" + leg : indoors && Seat.has("shoeonly_" + leg) ? "shoeonly_" + leg : "shoe_" + leg;
+		if (!k.isEmpty() && Seat.has(k + "off_" + leg)) return k + "off_" + leg;
+		if (indoors && Seat.has("shoeonly_" + leg)) return "shoeonly_" + leg;
+		if (Seat.has("shoe_" + leg)) return "shoe_" + leg;
+		if (Seat.has("shoeonly_" + leg)) return "shoeonly_" + leg;
+		return "";
 	}
 	static String effectiveKind(String who, String key) { String hs = homeShoe(who, key); return hs != null ? hs : kind(who, key); }
 	/** (RoomShoes.first) off calling on somebody: which pair? The owner: "Followers will choose one of the 3 pairs to wear when visiting someone" */
@@ -273,10 +277,10 @@ public final class Footwear {
 			if (s == null) s = PLAIN.get(Math.floorMod(key.hashCode() + (int) Ties.today(), PLAIN.size()));
 			return item(s, grime(who, key));
 		}
-		String model = state.isEmpty() ? (Seat.has("shoeonly_" + leg) ? "shoeonly_" : "shoe_") + leg
+		String model = state.isEmpty() ? (Seat.has("shoeonly_" + leg) ? "shoeonly_" + leg : Seat.has("shoe_" + leg) ? "shoe_" + leg : "")
 			: Seat.has(state + "off_" + leg) ? state + "off_" + leg
-			: Seat.has("shoeonly_" + leg) ? "shoeonly_" + leg : "shoe_" + leg;
-		return Props.stack("bm:" + model);
+			: Seat.has("shoeonly_" + leg) ? "shoeonly_" + leg : Seat.has("shoe_" + leg) ? "shoe_" + leg : "";
+		return model.isEmpty() ? ItemStack.EMPTY : Props.stack("bm:" + model);
 	}
 	private static void clearHands(FieldSwap fs) {
 		for (int n = 0; n < 2; n++) { if (fs.hand[n] != null) fs.hand[n].discard(); fs.hand[n] = null; }
@@ -988,11 +992,12 @@ public final class Footwear {
 		}
 		Vec3 left = Barefoot.dropped(f);
 		if (left != null && !d.company && Town.expecting(l)) { d.company = true; if (Life.chance(0.6)) d.tidy = 0; }      // (somebody's coming! Up off the floor with those. Or not)
-		if (Rack.sees(lv, l, st) || Laundry.day(lv, l, st)) return true;
+		boolean armed = Arms.armedAtHome(l);
+		if (!armed && (Rack.sees(lv, l, st) || Laundry.day(lv, l, st))) return true;
 		if (left == null) d.company = d.seen = d.dog = false;
 		if (left != null && !d.dog && near.distanceTo(f) < 14) { d.dog = true; if (SockRun.maybe(lv, l, st, near)) return true; }      // (once for each pair)
 		if (left != null && Life.now >= d.next && !java.util.Objects.equals(d.want, on) && !java.util.Objects.equals(d.want, Barefoot.fell(f))) d.tidy = 0;      // (those up first, before there are any more)
-		if (left != null && Life.now > d.tidy) {                                                      // (somebody has to pick those up)
+		if (!armed && left != null && Life.now > d.tidy) {                                                      // (somebody has to pick those up)
 			if (near.distanceTo(f) > 28) return false;
 			d.step = 0; Rooms.task(l, st, "ft:tidy", null, null, 400); Life.go(st, left, 0.7, 0.65); return true;
 		}
@@ -1524,7 +1529,7 @@ public final class Footwear {
 			List<Rooms.Live> all = new ArrayList<>();
 			for (Rooms.Live l : Rooms.LIVE.values()) if (l.scan != null && Barefoot.goes(l.r.key) && l.r.dim.equals(lv.dimension().identifier().toString()) && l.r.owner.equals(p.getUUID().toString()) && l.scan.cells.contains(b)) all.add(l);
 			if (all.isEmpty()) return InteractionResult.PASS;
-			all.sort(java.util.Comparator.comparing(l -> l.host == null || !Barefoot.on(l.host, b)));
+			all.sort(java.util.Comparator.comparing(l -> !b.equals(RoomShoes.claimedRack(l))));
 			if (isStringWool) {
 				Rooms.Live l = all.stream().filter(x -> !RoomShoes.hasStirrup(x.r.owner, x.r.key)).findFirst().orElse(null);
 				if (l == null) return InteractionResult.PASS;
@@ -1561,12 +1566,18 @@ public final class Footwear {
 		for (net.minecraft.world.entity.Entity e : List.copyOf(net.blackmarket.companion.body.Present.watched(BOX))) if (!Barefoot.lies(e)) e.discard();      // (left by a crash)
 		if (RoomShoes.disabled()) { Rack.stopping(); return; }
 		Set<String> gone = new HashSet<>(RoomShoes.data.up); gone.removeIf(id -> Rooms.lives(id.substring(0, id.indexOf('|')), id.substring(id.indexOf('|') + 1)));
-		for (Rooms.Live l : Rooms.LIVE.values()) {
+		Set<String> activeIds = new HashSet<>();
+		List<Rooms.Live> sorted = new ArrayList<>(Rooms.LIVE.values());
+		sorted.sort(java.util.Comparator.comparing(l -> l.r.owner + "|" + l.r.key));
+		for (Rooms.Live l : sorted) if (Barefoot.goes(l.r.key)) activeIds.add(l.r.owner + "|" + l.r.key);
+		RoomShoes.releaseMissingRacks(activeIds);
+		for (Rooms.Live l : sorted) {
 			if (l.scan == null || !Barefoot.goes(l.r.key) || Life.server == null) continue;
 			ServerLevel lv = null; for (ServerLevel x : Life.server.getAllLevels()) if (x.dimension().identifier().toString().equals(l.r.dim)) lv = x;
 			if (lv == null || !lv.isLoaded(new BlockPos(l.r.x, l.r.y, l.r.z))) continue;
-			boolean up = false, all = true;
-			for (BlockPos c : l.scan.cells) { if (!lv.isLoaded(c)) { all = false; continue; } if (RoomShoes.low(lv, c) && ((ShelfBlockEntity) lv.getBlockEntity(c)).getItems().stream().anyMatch(ItemStack::isEmpty)) { up = true; break; } }
+			boolean all = true;
+			for (BlockPos c : l.scan.cells) if (!lv.isLoaded(c)) all = false;
+			boolean up = !RoomShoes.shelves(lv, l).isEmpty();
 			String id = l.r.owner + "|" + l.r.key;
 			if (l.r.key.equals("lightbringer")) RoomShoes.syncLightbringer(lv, l);
 			Rack.keep(lv, l, up && Rooms.here(l));

@@ -863,6 +863,7 @@ public final class Rooms {
 		if (!dread && RoomLife.party(l) != null) return;                                           // (a few of them together: RoomLife has them)
 		if (l.visiting != null) { visit(lv, l, st, near, close); return; }
 		if (trance) return;
+		if (st != null && Life.isSinging(f)) return;
 		if (dread && st != null) { night(lv, l, st, own != null ? own : near); return; }
 		if (st != null && Footwear.handing(l)) return;   // [feet]
 		if (own != null && st != null && home(l, st, own)) return;

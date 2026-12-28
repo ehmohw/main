@@ -77,7 +77,7 @@ public final class Life {
 		String later = ""; int laterFor;                         // (told to sit while it's still walking over: once it's there)   // [skirts]
 		float seatYaw; boolean edge;                                            // (its seat's got an edge its legs hang over)
 		int sitSince = -1;                                       // (when it was told to sit: a cushion only for a sit that holds)
-		int hummingUntil, lastSawOwner = -10000;                 // (4.1g: Emma humming state & reunion greeting cooldown)
+		int hummingUntil, singingUntil, lastSawOwner = -10000;                 // (4.1g/4.2f: Emma humming & Gem/Emma singing lock)
 		S(TamableAnimal f) { this.f = f; }
 	}
 
@@ -553,16 +553,28 @@ public final class Life {
 		ServerPlayNetworking.send(p, new BmPayload.ToClient(t));
 	}
 
+	/** 4.2f: Lock a performer (Gem of Creativity, Gem of Chaos, or Emma) into an uninterruptible musical performance. */
+	static void startSinging(Entity e, int ticks) {
+		if (e == null || e.isRemoved() || ticks <= 0) return;
+		if (e instanceof TamableAnimal f && STATES.get(f) instanceof S st) {
+			st.singingUntil = now + ticks;
+			st.hummingUntil = 0;
+			face(f, st.r, "happy", ticks);
+		}
+	}
+	static boolean isSinging(Entity e) {
+		return e instanceof TamableAnimal f && STATES.get(f) instanceof S st && now < st.singingUntil;
+	}
 	/** 4.1g: Start Emma's humming state (happy expression + gentle sway, synced so Chatter won't talk over it). */
 	static void startHum(S st, int ticks) {
-		if (st == null || st.f == null || st.f.isRemoved()) return;
+		if (st == null || st.f == null || st.f.isRemoved() || now < st.singingUntil) return;
 		st.hummingUntil = now + ticks;
 		face(st.f, st.r, "happy", ticks);
 		if (!busy(st) && st.lying == 0) gesture(st.f, "dance_sway", ticks, -1);
 	}
 	/** 4.1g: Stop Emma's humming immediately when interrupted (player pets/feeds/interacts, another follower talks to her, combat, or sleep). */
 	static void stopHum(S st) {
-		if (st == null || st.f == null || now >= st.hummingUntil) return;
+		if (st == null || st.f == null || now < st.singingUntil || now >= st.hummingUntil) return;
 		st.hummingUntil = 0;
 		if (!st.f.isRemoved() && st.f.level() instanceof ServerLevel lv) {
 			if (!busy(st) && st.lying == 0 && now < st.gestureEnds) gesture(st.f, "stop", 0, -1);
@@ -589,6 +601,7 @@ public final class Life {
 	/** a move the follower makes on its own bones (the client's Anim): wave, nod, cheer, sit, nap ... ("stop": back to normal) */
 	public static void gesture(Entity host, String g, int ticks, int other) {
 		if (host.level().getServer() == null) return;
+		if (host instanceof TamableAnimal sg && STATES.get(sg) instanceof S ss && now < ss.singingUntil && !g.equals("dance_sway") && !g.equals("cheer") && !g.startsWith("hide:") && !g.startsWith("show:")) return;      // (4.2f: never interrupt a song performance with idle gestures!)
 		if (host instanceof TamableAnimal sl && STATES.get(sl) instanceof S z && (z.lying != 0 || now < z.rising) && !g.startsWith("hide:") && !g.startsWith("show:")) return;      // (asleep, or only just up)
 		if (host instanceof TamableAnimal tr && Trance.active(tr) && !g.equals("zombie") && !g.equals("shake") && !g.equals("tilt") && !g.startsWith("hide:") && !g.startsWith("show:")) return;
 		// (the owner: "A follower doing exercise seems to interrupt themselves with idle animations at times": a nod, a wave, a hop; and the pack's own fidgets, which the tag keeps off it)

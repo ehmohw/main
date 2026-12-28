@@ -75,6 +75,12 @@ public final class HomeWear {
 	private record Fresh(List<Display.ItemDisplay> all, int until, Boolean forceOn) {}
 	private static final List<Fresh> FRESH = new ArrayList<>();
 	static boolean has(String key) { return SUIT.containsKey(key); }
+	/** True while Cecil is at home and still holding his staff (not placed on the stand yet). */
+	static boolean staffInHand(Rooms.Live l) {
+		if (l == null || !"cecil".equals(l.r.key) || l.visiting != null || l.host == null) return false;
+		At a = ALL.get(l);
+		return a == null || !a.on;
+	}
 	static void stopping() { ALL.values().forEach(HomeWear::down); ALL.clear(); IDS.clear(); WAS_ON.clear(); WAS_OUT.clear(); ARRIVED_WEAR.clear(); FRESH.clear(); }
 	public static void captureDismiss(String owner, String key, TamableAnimal f) {
 		if (!has(key) || key.equals("cecil") || owner == null || f == null || f.entityTags().contains(Rooms.PET)) return;

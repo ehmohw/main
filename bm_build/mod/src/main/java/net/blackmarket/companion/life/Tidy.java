@@ -35,13 +35,24 @@ final class Tidy {
 		return h;
 	}
 	private static final List<Bit> BITS = new ArrayList<>();
-	private static final java.util.Map<Rooms.Live, Props.Prop> BROOMS = new java.util.WeakHashMap<>();
-	private static final java.util.Map<Rooms.Live, BlockPos> BROOM_POS = new java.util.WeakHashMap<>();
+	private static final java.util.Map<String, Props.Prop> ROOM_BROOM = new java.util.HashMap<>();
+	private static final java.util.Map<String, BlockPos> ROOM_BROOM_POS = new java.util.HashMap<>();
+	private static final java.util.Map<String, Float> ROOM_BROOM_YAW = new java.util.HashMap<>();
+	private static final java.util.Map<String, Rooms.Live> ROOM_BROOM_USER = new java.util.HashMap<>();
 	private static final java.util.Map<Rooms.Live, Integer> TRIP_CD = new java.util.WeakHashMap<>();
-	static boolean hasBroom(BlockPos b) { return BROOM_POS.values().stream().anyMatch(p -> p.equals(b)); }
+	/** Canonical key for a physical room so all followers sharing that room share ONE broom. */
+	private static String roomKey(Rooms.Live l) {
+		if (l == null) return "";
+		if (l.scan == null || l.scan.cells.isEmpty()) return l.r.owner + "|" + l.r.dim + "|" + l.r.x + "," + l.r.y + "," + l.r.z;
+		long min = Long.MAX_VALUE;
+		for (BlockPos c : l.scan.cells) { long v = c.asLong(); if (v < min) min = v; }
+		return l.r.owner + "|" + l.r.dim + "|" + min;
+	}
+	private static boolean sameRoom(Rooms.Live a, Rooms.Live b) { return a != null && b != null && roomKey(a).equals(roomKey(b)); }
+	static boolean hasBroom(BlockPos b) { return ROOM_BROOM_POS.values().stream().anyMatch(p -> p.equals(b)); }
 	/** as many as there can ever be, in all the rooms there are; and how long any of them can lie there, whoever's looking (the owner: "ensure they eventually get cleared even without cleaning, to avoid lag") */
 	private static final int MOST = 40, LONGEST = 12000;
-	static void stopping() { for (Bit b : BITS) b.clear(); BITS.clear(); for (Props.Prop br : BROOMS.values()) if (br != null) br.discard(); BROOMS.clear(); BROOM_POS.clear(); TRIP_CD.clear(); CHORES.clear(); }
+	static void stopping() { for (Bit b : BITS) b.clear(); BITS.clear(); for (Props.Prop br : ROOM_BROOM.values()) if (br != null) br.discard(); ROOM_BROOM.clear(); ROOM_BROOM_POS.clear(); ROOM_BROOM_YAW.clear(); ROOM_BROOM_USER.clear(); TRIP_CD.clear(); CHORES.clear(); }
 
 	private static final boolean DEBUG = Boolean.getBoolean("bmcompanion.debug");
 	/** Emma could go either way, for the day (the owner: "she may sweep, or she may be messy, she was a spoiled royal after all") */
@@ -113,24 +124,32 @@ final class Tidy {
 		int step, workEnd, pauseUntil;
 	}
 	private static final java.util.Map<Rooms.Live, Chore> CHORES = new java.util.WeakHashMap<>();
-	static void stopped(Rooms.Live l) { CHORES.remove(l); }
+	static void stopped(Rooms.Live l) {
+		CHORES.remove(l);
+		String rk = roomKey(l);
+		if (ROOM_BROOM_USER.get(rk) == l) ROOM_BROOM_USER.remove(rk);
+	}
 
 	/** (RoomLife.choose) physically walk to broom (for sweep), walk to mess/spot/furniture/window, clean, then walk broom back! */
 	static boolean go(ServerLevel lv, Rooms.Live l, Life.S st, boolean asked) { return go(lv, l, st, asked ? "any" : null); }
 	static boolean go(ServerLevel lv, Rooms.Live l, Life.S st, String want) {
 		boolean asked = want != null;
-		if (RoomLife.petLike(l.r.key) || (!asked && !neat(l.r.key)) || l.scan.stands.isEmpty()) return false;
+		if (RoomLife.petLike(l.r.key) || (!asked && !neat(l.r.key)) || l.scan.stands.isEmpty() || (!asked && Arms.armedAtHome(l))) return false;
+		String rk = roomKey(l);
+		Rooms.Live broomHolder = ROOM_BROOM_USER.get(rk);
+		boolean broomBusy = broomHolder != null && broomHolder != l && Rooms.LIVE.get(broomHolder.id) == broomHolder && broomHolder.host != null && broomHolder.task.equals("ac:tidy");
+		if (broomHolder != null && !broomBusy && broomHolder != l) ROOM_BROOM_USER.remove(rk);
 		List<Bit> m = in(l);
 		if (!asked && (m.isEmpty() ? !Habits.may(l, "ac:tidy") || !Life.chance(0.10) : !Life.chance(0.5))) return false;
 		Chore ch = new Chore();
 		BlockPos bp = broomSpot(lv, l);
-		if (!m.isEmpty() && (!asked || want.equals("any") || want.equals("sweep"))) {
+		if (!broomBusy && !m.isEmpty() && (!asked || want.equals("any") || want.equals("sweep"))) {
 			Bit b = m.get(0); BlockPos best = l.scan.stands.get(0); double bd = 1e9;
 			for (BlockPos s : l.scan.stands) { double d = Math.abs(Vec3.atBottomCenterOf(s).distanceTo(b.at) - 0.9); if (d < bd) { bd = d; best = s; } }
 			l.at = null; ch.mode = "sweep"; ch.cleanStand = Vec3.atBottomCenterOf(best); ch.aim = b.at; ch.broomSpot = bp;
 		} else {
 			List<String> chores = new ArrayList<>();
-			if (!asked || want.equals("any") || want.equals("sweep")) chores.add("sweep");
+			if (!broomBusy && (!asked || want.equals("any") || want.equals("sweep"))) chores.add("sweep");
 			Spot dustSpot = (!asked || want.equals("any") || want.equals("dust")) ? dustable(lv, l) : null;
 			if (dustSpot != null) chores.add("dust");
 			Spot winSpot = (!asked || want.equals("any") || want.equals("window")) ? cleanableWindow(lv, l) : null;
@@ -162,28 +181,43 @@ final class Tidy {
 	private static final java.util.Map<Rooms.Live, Vec3> AIM = new java.util.WeakHashMap<>();
 	private static final java.util.Map<Rooms.Live, String> MODE = new java.util.WeakHashMap<>();
 
-	/** Resolve this room's persisted broom spot without ever overwriting a valid player-placed spot. */
+	/** Resolve this shared room's single persisted broom spot without ever overwriting a valid player-placed spot. */
 	private static BlockPos broomSpot(ServerLevel lv, Rooms.Live l) {
-		BlockPos spot = BROOM_POS.get(l);
-		if (spot == null && l.h != null && l.h.broomPos != Long.MIN_VALUE) {
-			spot = BlockPos.of(l.h.broomPos);
-			BROOM_POS.put(l, spot);
+		String rk = roomKey(l);
+		BlockPos spot = ROOM_BROOM_POS.get(rk);
+		if (spot == null) {
+			if (l.h != null && l.h.broomPos != Long.MIN_VALUE) spot = BlockPos.of(l.h.broomPos);
+			else for (Rooms.Live o : Rooms.LIVE.values()) {
+				if (sameRoom(l, o) && o.h != null && o.h.broomPos != Long.MIN_VALUE) { spot = BlockPos.of(o.h.broomPos); break; }
+			}
+			if (spot != null) ROOM_BROOM_POS.put(rk, spot);
 		}
 		if (spot != null && l.scan != null && l.scan.cells.contains(spot) && !Double.isNaN(Holidays.floor(lv, spot)) && !Holidays.taken(lv, spot, false, true)) return spot;
 		return null;
+	}
+	private static void saveBroomSpot(Rooms.Live l, BlockPos spot, float yaw) {
+		String rk = roomKey(l);
+		ROOM_BROOM_POS.put(rk, spot.immutable());
+		ROOM_BROOM_YAW.put(rk, yaw);
+		for (Rooms.Live o : Rooms.LIVE.values()) {
+			if (sameRoom(l, o) && o.h != null) { o.h.broomPos = spot.asLong(); o.h.broomYaw = yaw; }
+		}
+		Rooms.dirty = true;
 	}
 	private static void parkBroom(ServerLevel lv, Rooms.Live l, BlockPos spot) {
 		if (spot == null) return;
 		double fl = Holidays.floor(lv, spot);
 		if (Double.isNaN(fl)) return;
-		Props.Prop old = BROOMS.remove(l); if (old != null) old.discard();
+		String rk = roomKey(l);
+		Props.Prop old = ROOM_BROOM.remove(rk); if (old != null) old.discard();
 		// 4.2d: If parked next to a sturdy wall, lean the broom naturally back against that wall (~14°) instead of standing rigidly upright!
 		net.minecraft.core.Direction wallDir = null;
 		for (net.minecraft.core.Direction d : net.minecraft.core.Direction.Plane.HORIZONTAL) {
 			BlockPos wb = spot.relative(d);
 			if (lv.getBlockState(wb).isFaceSturdy(lv, wb, d.getOpposite())) { wallDir = d; break; }
 		}
-		float yaw = wallDir != null ? wallDir.getOpposite().toYRot() : (l.h != null && l.h.broomYaw != 0f ? l.h.broomYaw : (spot.hashCode() & 3) * 90f);
+		float savedYaw = ROOM_BROOM_YAW.getOrDefault(rk, l.h != null ? l.h.broomYaw : 0f);
+		float yaw = wallDir != null ? wallDir.getOpposite().toYRot() : (savedYaw != 0f ? savedYaw : (spot.hashCode() & 3) * 90f);
 		double ox = wallDir != null ? wallDir.getStepX() * 0.27 : 0.0;
 		double oz = wallDir != null ? wallDir.getStepZ() * 0.27 : 0.0;
 		Vec3 at = new Vec3(spot.getX() + 0.5 + ox, fl + 0.5, spot.getZ() + 0.5 + oz);
@@ -193,15 +227,15 @@ final class Tidy {
 			if (wallDir != null) {
 				Seat.turn(br.e, new Quaternionf().rotateX((float) -Math.toRadians(14.0)), 1.0f, 0);
 			}
-			BROOMS.put(l, br);
+			ROOM_BROOM.put(rk, br);
 		}
-		BROOM_POS.put(l, spot.immutable());
+		ROOM_BROOM_POS.put(rk, spot.immutable());
 	}
 	/** 4.2d: Hold the room broom cleanly in the follower's hand (bone-glued so it never clips into Wraithfire Emma's back/waist!). */
 	private static void holdBroom(ServerLevel lv, Rooms.Live l, int ticks) {
 		if (l.prop != null && !l.prop.done) { l.prop.discard(); l.prop = null; }
 		if (l.host != null && Life.STATES.get(l.host) instanceof Life.S st) {
-			Props.Prop glued = Barefoot.glueHand(st, lv, false, Props.stack("bm:home_broom"), 0.85f, 18f, ticks);
+			Props.Prop glued = Barefoot.glueHandWorld(st, lv, false, Props.stack("bm:home_broom"), 0.85f, 18f, 0f, 0.03f, ticks);
 			if (glued != null) { l.prop = glued; return; }
 		}
 		RoomLife.hold(l, "bm:home_broom", ticks, "", false);
@@ -223,8 +257,9 @@ final class Tidy {
 				}
 				st.moveTo = null; f.getNavigation().stop();
 				f.getLookControl().setLookAt(Vec3.atCenterOf(ch.broomSpot));
-				Props.Prop parked = BROOMS.remove(l);
+				Props.Prop parked = ROOM_BROOM.remove(roomKey(l));
 				if (parked != null) parked.discard();
+				ROOM_BROOM_USER.put(roomKey(l), l);
 				Life.gesture(f, "bow", 18, -1);
 				Life.at(f, "playsound minecraft:block.wood.hit neutral @a[distance=..10] ~ ~ ~ 0.5 1.3");
 				holdBroom(lv, l, 400);
@@ -279,6 +314,7 @@ final class Tidy {
 				if (l.prop != null && !l.prop.done) { l.prop.discard(); l.prop = null; }
 				Life.gesture(f, "bow", 18, -1);
 				Life.at(f, "playsound minecraft:block.wood.place neutral @a[distance=..10] ~ ~ ~ 0.6 1.2");
+				ROOM_BROOM_USER.remove(roomKey(l));
 				parkBroom(lv, l, ch.broomSpot);
 				done(lv, l, st);
 				Rooms.stop(l);
@@ -329,8 +365,9 @@ final class Tidy {
 			if (l.host.level() instanceof ServerLevel lv) holdBroom(lv, l, 204);
 			Life.gesture(l.host, "scribble", 60, -1);
 		}
-		Props.Prop parked = BROOMS.get(l);
-		if (parked != null) { parked.discard(); BROOMS.remove(l); }
+		Props.Prop parked = ROOM_BROOM.remove(roomKey(l));
+		if (parked != null) parked.discard();
+		ROOM_BROOM_USER.put(roomKey(l), l);
 		if (close && Habits.may(l, "ty.do") && RoomLife.say(l, near, true, "ty.do", 0.8)) Habits.did(l, "ty.do");
 		return 200;
 	}
@@ -370,19 +407,20 @@ final class Tidy {
 	}
 	private static final java.util.Map<Rooms.Live, String> BY = new java.util.WeakHashMap<>();
 
-	private static final java.util.Map<UUID, Rooms.Live> BROOM_CARRY = new java.util.HashMap<>();
+	private static final java.util.Map<UUID, String> BROOM_CARRY = new java.util.HashMap<>();
+	private static final java.util.Map<UUID, Rooms.Live> BROOM_CARRY_LIVE = new java.util.HashMap<>();
 	/** Sneak + right-click a room broom to pick it up; right-click any clear floor block in the room to move it there. */
 	static void initClick() {
 		net.fabricmc.fabric.api.event.player.UseBlockCallback.EVENT.register((player, level, hand, hit) -> {
 			if (level.isClientSide() || hand != net.minecraft.world.InteractionHand.MAIN_HAND || !(player instanceof ServerPlayer p) || p.isSpectator() || !(level instanceof ServerLevel lv)) return net.minecraft.world.InteractionResult.PASS;
-			Rooms.Live carry = BROOM_CARRY.get(p.getUUID());
+			Rooms.Live carry = BROOM_CARRY_LIVE.get(p.getUUID());
 			if (carry != null && carry.scan != null) {
 				BlockPos to = hit.getBlockPos().relative(hit.getDirection());
 				if (carry.scan.cells.contains(to) && !Double.isNaN(Holidays.floor(lv, to)) && !Holidays.taken(lv, to, false, true)) {
-					BROOM_POS.put(carry, to.immutable());
-					if (carry.h != null) { carry.h.broomPos = to.asLong(); carry.h.broomYaw = p.getYRot() + 180f; Rooms.dirty = true; }
+					saveBroomSpot(carry, to, p.getYRot() + 180f);
 					parkBroom(lv, carry, to);
 					BROOM_CARRY.remove(p.getUUID());
+					BROOM_CARRY_LIVE.remove(p.getUUID());
 					Life.at(p, "playsound minecraft:block.wood.place neutral @a[distance=..10] ~ ~ ~ 0.6 1.2");
 					p.sendOverlayMessage(net.minecraft.network.chat.Component.literal("Broom moved.").withColor(0x8AE08A));
 					return net.minecraft.world.InteractionResult.SUCCESS;
@@ -391,12 +429,15 @@ final class Tidy {
 			}
 			if (p.isShiftKeyDown()) {
 				BlockPos hitPos = hit.getBlockPos().relative(hit.getDirection());
-				for (var e : BROOM_POS.entrySet()) {
-					Rooms.Live l = e.getKey(); BlockPos bp = e.getValue();
+				for (var e : ROOM_BROOM_POS.entrySet()) {
+					String rk = e.getKey(); BlockPos bp = e.getValue();
 					if (bp.equals(hitPos) || bp.equals(hit.getBlockPos())) {
-						if (!l.r.owner.equals(p.getUUID().toString())) continue;
-						BROOM_CARRY.put(p.getUUID(), l);
-						Props.Prop old = BROOMS.remove(l); if (old != null) old.discard();
+						Rooms.Live ownerLive = null;
+						for (Rooms.Live x : Rooms.LIVE.values()) if (roomKey(x).equals(rk) && x.r.owner.equals(p.getUUID().toString())) { ownerLive = x; break; }
+						if (ownerLive == null) continue;
+						BROOM_CARRY.put(p.getUUID(), rk);
+						BROOM_CARRY_LIVE.put(p.getUUID(), ownerLive);
+						Props.Prop old = ROOM_BROOM.remove(rk); if (old != null) old.discard();
 						p.sendOverlayMessage(net.minecraft.network.chat.Component.literal("Right-click a clear floor spot in the room to move the broom.").withColor(0xFFE08A));
 						Life.at(p, "playsound minecraft:block.wood.hit neutral @a[distance=..10] ~ ~ ~ 0.5 1.3");
 						return net.minecraft.world.InteractionResult.SUCCESS;
@@ -501,19 +542,23 @@ final class Tidy {
 
 	/** (Town, each second) expire old mess, park room brooms, and let followers occasionally trip over floor clutter */
 	static void tick() {
-		// 4.1d: Park visible brooms in clear corners of every non-pet room (persisted in Rooms.Home.broomPos so Emma's broom never vanishes on messy days)
+		// 4.1d/4.2f: Park ONE visible shared broom per non-pet room (persisted in Rooms.Home.broomPos across all roommates)
 		if (Life.now % 100 < 20) {
+			java.util.Set<String> seenRooms = new java.util.HashSet<>();
 			for (Rooms.Live l : Rooms.LIVE.values()) {
-				if (l.host == null || l.scan == null || RoomLife.petLike(l.r.key) || BROOM_CARRY.containsValue(l) || !(l.host.level() instanceof ServerLevel lv)) continue;
-				if (CHORES.get(l) instanceof Chore ch && "sweep".equals(ch.mode) && ch.phase >= 1) continue;
-				Props.Prop had = BROOMS.get(l);
+				if (l.host == null || l.scan == null || RoomLife.petLike(l.r.key) || !(l.host.level() instanceof ServerLevel lv)) continue;
+				String rk = roomKey(l);
+				if (!seenRooms.add(rk) || BROOM_CARRY.containsValue(rk)) continue;
+				Rooms.Live holder = ROOM_BROOM_USER.get(rk);
+				if (holder != null && Rooms.LIVE.get(holder.id) == holder && CHORES.get(holder) instanceof Chore ch && "sweep".equals(ch.mode) && ch.phase >= 1) continue;
+				ROOM_BROOM_USER.remove(rk);
+				Props.Prop had = ROOM_BROOM.get(rk);
 				if (had != null && had.e != null && !had.e.isRemoved()) continue;
 				BlockPos spot = broomSpot(lv, l);
 				if (spot == null) {
 					spot = Holidays.corner(lv, l);
 					if (spot == null) continue;
-					BROOM_POS.put(l, spot);
-					if (l.h != null) { l.h.broomPos = spot.asLong(); l.h.broomYaw = (spot.hashCode() & 3) * 90f; Rooms.dirty = true; }
+					saveBroomSpot(l, spot, (spot.hashCode() & 3) * 90f);
 				}
 				parkBroom(lv, l, spot);
 			}

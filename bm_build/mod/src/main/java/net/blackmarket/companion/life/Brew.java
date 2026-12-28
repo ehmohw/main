@@ -52,7 +52,10 @@ final class Brew {
 			if (st.lying != 0) { p.sendOverlayMessage(net.minecraft.network.chat.Component.literal(st.r.name + " is asleep.").withColor(0xC8B090)); return net.minecraft.world.InteractionResult.SUCCESS; }
 			if (!p.getAbilities().instabuild) held.shrink(1);
 			boolean sat = !st.sat.isEmpty() || st.f.isInSittingPose();
-			if (!Care.holds(st, "cup", "bm:coffee_mug", Care.facing(st), CUP, sat)) Life.at(st.f, "playsound minecraft:entity.generic.drink neutral @a[distance=..8] ~ ~ ~ 0.4 1.2");
+			if (!Care.holds(st, "cup", "bm:coffee_mug", Care.facing(st), CUP, sat)) {
+				if (st.f.level() instanceof ServerLevel sl) Barefoot.glueHandWorld(st, sl, false, Props.stack("bm:coffee_mug"), 0.28f, 0f, 0.04f, 0.06f, CUP);
+				Life.at(st.f, "playsound minecraft:entity.generic.drink neutral @a[distance=..8] ~ ~ ~ 0.4 1.2");
+			}
 			if (!st.f.entityTags().contains(Rooms.PET)) FIELD_COFFEE.put(st.f, Life.now + CUP);
 			Life.face(st.f, st.r, "happy", 100);
 			if (Dangers.has(st.r.key, "cf.sip")) Words.say(p, st.f, Dangers.word(st.r.key, "cf.sip"), Chatter.Kind.ANSWER, "happy", "");
@@ -69,7 +72,7 @@ final class Brew {
 
 	/** (RoomLife.choose; or /bmcompanion athome coffee, potion) over to the stand, if there's one and it's a mind to */
 	static boolean go(ServerLevel lv, Rooms.Live l, Life.S st, String only) {
-		if (RoomLife.petLike(l.r.key) || l.scan == null || st.lying != 0 || jittery(l) && only == null) return false;
+		if (RoomLife.petLike(l.r.key) || l.scan == null || st.lying != 0 || jittery(l) && only == null || (only == null && Arms.armedAtHome(l))) return false;
 		BlockPos b = stand(lv, l);
 		if (b == null || !Town.free(l, b)) return false;
 		String k = l.r.key; Cups c = of(l); long t = lv.getServer().overworld().getDefaultClockTime() % 24000L;
@@ -87,7 +90,10 @@ final class Brew {
 		if (l.at == null || !(lv.getBlockState(l.at).getBlock() instanceof BrewingStandBlock)) return 0;
 		Cups c = of(l); boolean coffee = c.mode.equals("coffee"); UUID o = UUID.fromString(l.r.owner);
 		Habits.did(l, coffee ? "cf.cup" : "al.go");
-		if (!Care.holds(st, coffee ? "dish" : "craft", coffee ? "bm:coffee_mug" : "bm:brew_flask", Care.toward(st.f.position(), Vec3.atCenterOf(l.at)), coffee ? MAKE : 220)) Life.gesture(st.f, "scribble", 60, -1);
+		if (!Care.holds(st, coffee ? "dish" : "craft", coffee ? "bm:coffee_mug" : "bm:brew_flask", Care.toward(st.f.position(), Vec3.atCenterOf(l.at)), coffee ? MAKE : 220)) {
+			RoomLife.hold(l, coffee ? "bm:coffee_mug" : "bm:brew_flask", coffee ? MAKE : 220, "", false);
+			Life.gesture(st.f, "scribble", 60, -1);
+		}
 		if (close) RoomDays.owe(near, st.f, l.r.key, null, "", Dangers.word(l.r.key, coffee ? "cf.brew" : c.mode.equals("potion") ? "al.brew" : "al.try"));      // (once it's quiet: a joke wants its first half)
 		return coffee ? MAKE + CUP + 6 : 240;
 	}
@@ -103,7 +109,10 @@ final class Brew {
 			if (k < 5) { at(st, l.at, "particle minecraft:campfire_cosy_smoke %.2f %.2f %.2f 0.04 0.02 0.04 0.003 1", 0.95); if (k % 2 == 1) at(st, l.at, "playsound minecraft:block.bubble_column.upwards_ambient neutral @a[distance=..10] %.2f %.2f %.2f 0.35 1.5", 0.5); }
 			if (k == 5) {
 				boolean sat = l.perch != null || l.cushion != null || !st.sat.isEmpty();
-				if (!Care.holds(st, "cup", "bm:coffee_mug", Care.facing(st), CUP, sat)) Life.at(st.f, "playsound minecraft:entity.generic.drink neutral @a[distance=..8] ~ ~ ~ 0.3 1.2");
+				if (!Care.holds(st, "cup", "bm:coffee_mug", Care.facing(st), CUP, sat)) {
+					RoomLife.hold(l, "bm:coffee_mug", CUP, "sip", sat);
+					Life.at(st.f, "playsound minecraft:entity.generic.drink neutral @a[distance=..8] ~ ~ ~ 0.3 1.2");
+				}
 				c.cups = Life.now - c.last > 3600 ? 1 : c.cups + 1; c.last = Life.now;
 				boolean mine = near != null && close && l.r.owner.equals(near.getUUID().toString()) && near.distanceTo(st.f) < 5 && Habits.may(l, "cf.offer") && Dangers.has(l.r.key, "cf.offer");
 				if (mine) {

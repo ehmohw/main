@@ -233,7 +233,7 @@ public final class Anim {
 		// (3.7f, the owner: "ensure characters with weapons put them away whilst sleeping")
 		ClientLife.Body b = ClientLife.BODIES.get(host);
 		String role = b == null ? null : b.role(id);
-		if (role != null && STOWED.contains(role)) {
+		if (role != null && (STOWED.contains(role) || (b != null && "emma".equals(b.key) && role.startsWith("wing")))) {
 			float away = 1 - smooth(clamp((ClientLife.now(0) - s.gAt) / 6f, 0, 1));
 			return new Display.RenderState(p -> new Transformation(new Matrix4f(inner.get(p).getMatrix()).scale(Math.max(0.0001f, away))), rs.billboardConstraints(), rs.brightnessOverride(),
 				rs.shadowRadius(), rs.shadowStrength(), rs.glowColorOverride());
@@ -911,15 +911,17 @@ public final class Anim {
 		if (who.kind.equals("biped") && fold > 0.001f && who.body != null) for (var pe : who.parent.entrySet())
 			if ((pe.getKey().contains("wing") || pe.getKey().contains("cape")) && who.body.equals(pe.getValue()))
 				m.rot.merge(pe.getKey(), new Quaternionf().rotateX(FOLD * D * fold), (a, c) -> a.mul(c));
-		// 4.2d: Fold Wraithfire/Ethereal Emma's wings gently at rest when walking/standing calmly (not carrying the player or cheering/dancing)
-		if ("emma".equals(who.key) && fold < 0.01f && !held && !host.isVehicle() && !g.startsWith("dance") && !g.equals("cheer") && !g.equals("star") && !g.equals("wave") && who.body != null) {
-			float rest = (s.flags & 64) != 0 ? 0.55f : 0.72f;
-			float breathe = 3.0f * (float) Math.sin(t * 0.055f);
-			for (var pe : who.parent.entrySet()) {
-				if (pe.getKey().contains("wing") && who.body.equals(pe.getValue())) {
-					m.rot.merge(pe.getKey(), new Quaternionf().rotateX((FOLD * 0.75f * rest + breathe) * D), (a, c) -> a.mul(c));
-				}
-			}
+		// 4.2d/4.2f: Fold Wraithfire/Ethereal Emma's wings gracefully backward (rotateY, NOT rotateX!) when resting/walking calmly.
+		//   ew_wingr extends right (-X in host space), ew_wingl extends left (+X): rotateY(-ang) on wingr/wingro and rotateY(+ang) on wingl/winglo sweeps them sleekly behind her back!
+		if ("emma".equals(who.key) && !sleep && fold < 0.01f && !held && !host.isVehicle() && !g.startsWith("dance") && !g.equals("cheer") && !g.equals("star") && !g.equals("wave") && who.body != null) {
+			float breathe = 3.2f * (float) Math.sin(t * 0.055f);
+			float innerSweep = 56f + breathe;
+			float outerSweep = 18f + breathe * 0.5f;
+			float droop = 8f;
+			if (m.byRole.containsKey("wingr")) m.rot.merge("wingr", new Quaternionf().rotateY(-innerSweep * D).rotateZ(-droop * D), (a, c) -> a.mul(c));
+			if (m.byRole.containsKey("wingl")) m.rot.merge("wingl", new Quaternionf().rotateY(innerSweep * D).rotateZ(droop * D), (a, c) -> a.mul(c));
+			if (m.byRole.containsKey("wingro")) m.rot.merge("wingro", new Quaternionf().rotateY(-outerSweep * D).rotateZ(-droop * 0.4f * D), (a, c) -> a.mul(c));
+			if (m.byRole.containsKey("winglo")) m.rot.merge("winglo", new Quaternionf().rotateY(outerSweep * D).rotateZ(droop * 0.4f * D), (a, c) -> a.mul(c));
 		}
 		// springs: tails, capes, hair, wings, fins (a tail wags on "wag")
 		for (var spr : who.springs.entrySet()) {   // [skirts]

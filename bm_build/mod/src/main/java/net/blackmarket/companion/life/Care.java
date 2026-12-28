@@ -46,13 +46,14 @@ final class Care {
 		if (RoomLife.petLike(l.r.key)) return can(st) && Life.chance(0.35) ? (Life.chance(0.5) ? "stretch" : "yawn") : null;
 		String w = when(lv, l);
 		if (w == null || st.lying != 0 || !Life.chance(0.45)) return null;
+		boolean armed = Arms.armedAtHome(l);
 		java.util.List<String> k = new java.util.ArrayList<>();
-		if (may(l, st, "teeth") && !done(lv, l, "teeth", w) && Life.chance(0.6)) return "teeth";                     // (twice a day)
+		if (!armed && may(l, st, "teeth") && !done(lv, l, "teeth", w) && Life.chance(0.6)) return "teeth";                     // (twice a day)
 		if (may(l, st, "loo") && !done(lv, l, "loo", w) && Life.chance(0.6)) return "loo";                           // (and so's that)
-		if (EARLY.contains(l.r.key) == w.equals("am") && !done(lv, l, "clean", w) && may(l, st, "clean")) k.add("clean");
-		if (HER.contains(l.r.key) && can(st)) { k.add("hair"); k.add("lotion"); if (w.equals("am")) k.add("blush"); }
+		if (!armed && EARLY.contains(l.r.key) == w.equals("am") && !done(lv, l, "clean", w) && may(l, st, "clean")) k.add("clean");
+		if (!armed && HER.contains(l.r.key) && can(st)) { k.add("hair"); k.add("lotion"); if (w.equals("am")) k.add("blush"); }
 		if (can(st)) { k.add("stretch"); if (w.equals("am") && !done(lv, l, "stretch", w) && Life.chance(0.4)) return "stretch"; }      // (the owner: "Add stretching as a new routine in the morning or evening")
-		if (can(st) && feet(l, st)) k.add("cream");   // [feet]
+		if (!armed && can(st) && feet(l, st)) k.add("cream");   // [feet]
 		k.removeIf(x -> done(lv, l, x, w));
 		return k.isEmpty() ? null : k.get(Rooms.rnd(k.size()));
 	}
@@ -161,6 +162,9 @@ final class Care {
 	/** (sat: down where it is, on a step or the floor, by a pose of ours and not the pack's: a cup, a bite or a book) */
 	static boolean holds(Life.S st, String what, String thing, float yaw, int ticks, boolean sat) {
 		if (st.f.isPassenger() || st.f.isInSittingPose()) return false;
+		if (!"spar".equals(what) && !"swing".equals(what)) {
+			for (Rooms.Live l : Rooms.LIVE.values()) if (l.host == st.f && l.visiting == null && Arms.armedAtHome(l)) return false;
+		}
 		On o = pose(st, sat ? "sat" + what : what, st.f.position(), yaw, ticks);
 		if (o == null) return false;
 		o.what = what;

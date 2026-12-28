@@ -84,8 +84,16 @@ public final class Chatter {
 		if (!fit.equals(l.text)) l = new Line(l.host, l.key, l.name, l.col, l.r, fit, l.to, l.everyone, l.kind, l.until);
 		Life.S st = l.host instanceof net.minecraft.world.entity.TamableAnimal t ? Life.STATES.get(t) : null;
 		if (st != null && st.lying != 0 && l.kind != Kind.URGENT && !muttering) return false;                // (asleep)
-		// 4.1g: Never let Emma chatter over her own humming; stop humming if an important reply/scene/interruption or another follower talking to her happens!
+		// 4.1g/4.2f: Never let any chatter interrupt an active Gem/Emma song performance!
 		boolean isHum = l.text.startsWith("♪");
+		if (!isHum && !GemSongs.allowRecognition) {
+			if (st != null && Life.now < st.singingUntil) return false;
+			if (l.kind != Kind.URGENT) {
+				for (Life.S o : Life.STATES.values()) {
+					if (Life.now < o.singingUntil && o.f.level() == l.host.level() && o.f.distanceToSqr(l.host) < 16 * 16) return false;
+				}
+			}
+		}
 		if (st != null && Life.now < st.hummingUntil && !isHum) {
 			if (l.kind == Kind.IDLE || l.kind == Kind.REACT) return false;
 			Life.stopHum(st);

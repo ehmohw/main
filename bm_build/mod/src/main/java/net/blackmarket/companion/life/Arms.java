@@ -128,6 +128,29 @@ public final class Arms {
 	private record Spot(int kind, List<BlockPos> cells, Direction side) {}
 	private static final Map<Rooms.Live, At> ALL = new HashMap<>();
 	static boolean has(String key) { return KINDS.containsKey(key); }
+	/** True while an at-home follower still has their weapon (or Cecil's staff) in hand and hasn't set it down yet. */
+	static boolean armedAtHome(Rooms.Live l) {
+		if (l == null || l.host == null || l.visiting != null) return false;
+		if (HomeWear.staffInHand(l)) return true;
+		Kind k = KINDS.get(l.r.key);
+		if (k == null) return false;
+		At a = ALL.get(l);
+		if (a != null && a.up) return false;
+		if (l.r.key.equals("emma")) {
+			Display.ItemDisplay arm = Seat.part(l.host, k.part);
+			return arm != null && isEmmaWraithArm(arm) && !(Life.STATES.get(l.host) instanceof Life.S st && st.lying != 0);
+		}
+		return Seat.part(l.host, k.part) != null;
+	}
+	/** Asks an armed at-home follower to put their weapon away before starting a hand-using activity. Returns true if walking to put it down now. */
+	static boolean requestPutDown(ServerLevel lv, Rooms.Live l, Life.S st, ServerPlayer near) {
+		if (!armedAtHome(l) || !has(l.r.key) || Rooms.dread(lv.getServer(), lv) || !Life.free(st) || st.moveTo != null || !l.task.isEmpty()) return false;
+		At a = ALL.computeIfAbsent(l, x -> new At());
+		a.day = Ties.today();
+		a.want = true;
+		a.next = 0;
+		return live(lv, l, st, near);
+	}
 	static void stopping() { save(); ALL.values().forEach(Arms::down); ALL.clear(); }
 	private static void down(At a) { if (a.p != null) a.p.discard(); a.p = null; if (a.hit != null && !a.hit.isRemoved()) a.hit.discard(); a.hit = null; a.spot = null; a.up = false; }
 	/** (Rooms.scan, Decor.clear) that's somebody's weapon there: nothing else goes on it */
@@ -317,11 +340,11 @@ public final class Arms {
 		At a = ALL.computeIfAbsent(l, x -> new At());
 		if (a.day != Ties.today()) { a.day = Ties.today(); a.want = Life.chance(0.92); if (a.next < Life.now) a.next = Life.now + 80 + Rooms.rnd(300); }
 		if (a.up == a.want || Life.now < a.next || st.lying != 0) return false;
-		if (!a.want) { a.next = Life.now + 200; if (near.distanceTo(l.host) > 26) { down(a); return false; } }
+		if (!a.want) { a.next = Life.now + 200; if (near != null && near.distanceTo(l.host) > 26) { down(a); return false; } }
 		if (!Life.free(st) || st.moveTo != null || !l.task.isEmpty()) return false;
 		Display.ItemDisplay arm = Seat.part(l.host, k.part);
 		if (arm == null || (l.r.key.equals("emma") && !isEmmaWraithArm(arm))) { a.next = Life.now + 600; return false; }
-		if (a.want) { a.spot = spot(lv, l, k, size(arm)); if (a.spot == null) { a.next = Life.now + 1200; return false; } if (near.distanceTo(l.host) > 26) { put(lv, l, a, k, arm, a.spot); return false; } }
+		if (a.want) { a.spot = spot(lv, l, k, size(arm)); if (a.spot == null) { a.next = Life.now + 1200; return false; } if (near != null && near.distanceTo(l.host) > 26) { put(lv, l, a, k, arm, a.spot); return false; } }
 		BlockPos c = a.spot.cells.get(a.spot.cells.size() / 2), floor = null; double bd = 1e9;
 		for (BlockPos b : l.scan.stands) { if (a.spot.kind == 2 && b.equals(a.spot.cells.get(0))) continue; double d = Vec3.atBottomCenterOf(b).distanceToSqr(Vec3.atCenterOf(c).add(a.spot.side.getStepX() * 0.6, -1.2, a.spot.side.getStepZ() * 0.6)); if (d < bd) { bd = d; floor = b; } }
 		if (floor == null) return false;
@@ -373,14 +396,15 @@ public final class Arms {
 			Display.ItemDisplay d = Seat.part(l.host, KINDS.get(l.r.key).part);
 			if (d == null) continue;
 			if (l.r.key.equals("emma")) {
-				// 4.2d: Swap Emma's Wraithfire armr model <-> armr_free (never touches her normal dress!)
+				// 4.2d/4.2f: Swap Emma's Wraithfire armr model <-> armr_free (both when axe is placed on wall AND while sleeping in bed so it never stabs the ceiling!)
 				if (!isEmmaWraithArm(d)) continue;
+				boolean hideAxe = a.up || (Life.STATES.get(l.host) instanceof Life.S st && st.lying != 0);
 				var id = ((ItemDisplayAccess) d).bm$item().get(DataComponents.ITEM_MODEL);
 				String p = id.getPath();
-				if (a.up && !p.endsWith("_free")) {
+				if (hideAxe && !p.endsWith("_free")) {
 					String freeModel = p + "_free";
 					if (Seat.has(freeModel)) { HID.put(d.getId(), ((ItemDisplayAccess) d).bm$item().copy()); ((ItemDisplayAccess) d).bm$set(Seat.as(d, freeModel)); }
-				} else if (!a.up && p.endsWith("_free") && HID.remove(d.getId()) instanceof ItemStack was) {
+				} else if (!hideAxe && p.endsWith("_free") && HID.remove(d.getId()) instanceof ItemStack was) {
 					((ItemDisplayAccess) d).bm$set(was);
 				}
 				continue;
