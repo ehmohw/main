@@ -131,6 +131,12 @@ public final class Pets {
 
 	/** (RoomLife.live, each second) true: it's said something of it */
 	static boolean live(ServerLevel lv, Live l, Life.S st, ServerPlayer near, boolean close) {
+		if (Life.now % 200 == 0) {
+			// Sweep nearby loaded follower-named mobs (even if they wandered outside room cells) so nametags never show through walls.
+			for (Mob m : lv.getEntitiesOfClass(Mob.class, l.host.getBoundingBox().inflate(32), e -> e.isCustomNameVisible() && (e.entityTags().contains(KEPT) || e.entityTags().contains("bm.named")))) {
+				m.setCustomNameVisible(false);
+			}
+		}
 		if (Life.now % 100 >= 20 || st.lying != 0 || !Dangers.has(l.r.key, "pt.new")) return false;
 		boolean may = close && Chatter.quiet(near);
 		String lost = DIED.get(l.id);
