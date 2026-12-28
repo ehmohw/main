@@ -71,7 +71,13 @@ public final class Honours {
 	}
 
 	public static void init() {
-		ServerLifecycleEvents.SERVER_STARTED.register(Honours::load);
+		ServerLifecycleEvents.SERVER_STARTED.register(s -> {
+			load(s);
+			var sb = s.getScoreboard();
+			if (sb.getObjective("bm.hn_chaos") == null)
+				sb.addObjective("bm.hn_chaos", net.minecraft.world.scores.criteria.ObjectiveCriteria.DUMMY,
+					net.minecraft.network.chat.Component.literal("bm.hn_chaos"), net.minecraft.world.scores.criteria.ObjectiveCriteria.RenderType.INTEGER, false, null);
+		});
 		ServerLifecycleEvents.END_DATA_PACK_RELOAD.register((s, rm, ok) -> load(s));
 		ServerTickEvents.START_SERVER_TICK.register(Honours::tick);
 	}
@@ -131,6 +137,64 @@ public final class Honours {
 				set(ME, pid, p); set(HV, rng, hv);
 				if (base == null) base = s.getFunctions().getGameLoopSender();
 				ServerFunctionManager.execute(apply, base.withEntity(e).withLevel(lvl).withPosition(e.position()).withRotation(e.getRotationVector()));
+			}
+		}
+		// 4.1w: Sync Queen Ava's Honours for The Gem of Chaos (bm.cxpet) directly in Java (Companion-first follower, not in datapack honours.json)
+		keepChaos(s, pid, hnap);
+	}
+
+	private static final Identifier ID_VIT = Identifier.fromNamespaceAndPath("bm", "royal_vitality");
+	private static final Identifier ID_BUL = Identifier.fromNamespaceAndPath("bm", "royal_bulwark");
+	private static final Identifier ID_MIG = Identifier.fromNamespaceAndPath("bm", "royal_might");
+
+	static void keepChaos(MinecraftServer s, Objective pid, Objective hnap) {
+		Set<Entity> hosts = Present.entities("bm.cxpet");
+		if (hosts == null || hosts.isEmpty()) return;
+		Objective hnChaos = sb.getObjective("bm.hn_chaos");
+		if (hnChaos == null) return;
+		Objective kua = sb.getObjective("bm.kua");
+		if (kua == null) kua = sb.addObjective("bm.kua", net.minecraft.world.scores.criteria.ObjectiveCriteria.DUMMY, net.minecraft.network.chat.Component.literal("bm.kua"), net.minecraft.world.scores.criteria.ObjectiveCriteria.RenderType.INTEGER, false, null);
+		for (Entity e : hosts.toArray(Entity[]::new)) {
+			if (e.isRemoved() || !e.isAlive() || !(e instanceof net.minecraft.world.entity.LivingEntity le)) continue;
+			int hv = 0;
+			if (e.entityTags().contains("bm.rmpet")) {
+				ScoreHolder whose = net.blackmarket.companion.life.Rooms.lord(e);
+				if (whose == null) whose = net.blackmarket.companion.life.Rooms.stand(e);
+				if (whose == null) continue;
+				Integer v = get(whose, hnChaos);
+				hv = v == null ? 0 : v;
+			} else {
+				Integer p = get(e, pid);
+				if (p == null || p < 1) continue;
+				for (ServerPlayer pl : s.getPlayerList().getPlayers())
+					if (p.equals(get(pl, pid))) { Integer v = get(pl, hnChaos); hv = v == null ? 0 : v; break; }
+			}
+			Integer was = get(e, hnap);
+			if (was != null && was == hv) continue;
+			set(e, hnap, hv);
+			int d = Math.floorMod(hv, 1000);
+			int vit = d % 10, bul = (d / 10) % 10, mig = (d / 100) % 10;
+			set(e, kua, mig);
+			var mh = le.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
+			if (mh != null) {
+				mh.removeModifier(ID_VIT);
+				if (vit > 0) mh.addPermanentModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(ID_VIT, 0.2 * vit, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
+				le.setHealth(le.getMaxHealth());
+			}
+			var ar = le.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR);
+			if (ar != null) {
+				ar.removeModifier(ID_BUL);
+				if (bul > 0) ar.addPermanentModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(ID_BUL, 3.0 * bul, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE));
+			}
+			var tg = le.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR_TOUGHNESS);
+			if (tg != null) {
+				tg.removeModifier(ID_BUL);
+				if (bul > 0) tg.addPermanentModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(ID_BUL, bul, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE));
+			}
+			var ad = le.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE);
+			if (ad != null) {
+				ad.removeModifier(ID_MIG);
+				if (mig > 0) ad.addPermanentModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(ID_MIG, 0.15 * mig, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
 			}
 		}
 	}

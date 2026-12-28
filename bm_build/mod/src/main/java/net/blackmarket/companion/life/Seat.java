@@ -210,19 +210,36 @@ public final class Seat {
 		for (Entity d : net.blackmarket.companion.body.OneOfEach.parts(level, f)) if (d instanceof Display && !d.isRemoved() && !d.isPassenger()) d.setPos(d.getX(), d.getY() + dy, d.getZ());
 	}
 
-	/** Celi's spear, on the ground at her side, where she can get at it (or simply out of the way, if there's something there) */
+	/** Celi's spear, on the ground at her side, where she can get at it (or simply out of the way, if there's something there or a steep drop) */
 	private static void lay(ServerLevel level, TamableAnimal f, Sit s, float yaw) {
 		Display.ItemDisplay d = part(f, "spear");
 		if (d == null) return;
 		int side = 1;
 		if (Barefoot.onLeft(f)) side = -1;   // [feet]
 		Vec3 at = f.position().add(turned(new Vector3f(side * 0.66f, 0.05f, -0.1f), yaw));
-		for (float z : new float[] { -0.1f, 0.6f, 1.1f }) {
-			var b = net.minecraft.core.BlockPos.containing(f.position().add(turned(new Vector3f(side * 0.66f, 0.1f, z), yaw)));
+		// Find actual solid ground support beneath the spear (handles sitting on logs, stairs, chairs, benches without hovering in mid-air!)
+		double supportY = Double.NaN;
+		for (int dy = 0; dy <= 1; dy++) {
+			var b = net.minecraft.core.BlockPos.containing(at.x, Math.floor(f.getY() - 0.01) - dy, at.z);
 			var c = level.getBlockState(b).getCollisionShape(level, b);
-			if (!c.isEmpty() && c.max(net.minecraft.core.Direction.Axis.Y) > 0.13) return;
+			if (!c.isEmpty()) {
+				double top = b.getY() + c.max(net.minecraft.core.Direction.Axis.Y);
+				if (top <= f.getY() + 0.15 && top >= f.getY() - 1.25) { supportY = top; break; }
+			}
 		}
-		s.laid = prop(level, at, yaw, ((ItemDisplayAccess) d).bm$item().copy());
+		if (Double.isNaN(supportY)) return; // no surface nearby — keep spear tucked away instead of floating
+		// Ensure both ends of the spear also have clearance and won't stick out over open air or into walls
+		for (float z : new float[] { -0.1f, 0.6f, 1.1f }) {
+			Vec3 pt = f.position().add(turned(new Vector3f(side * 0.66f, 0f, z), yaw));
+			var above = net.minecraft.core.BlockPos.containing(pt.x, supportY + 0.12, pt.z);
+			var ca = level.getBlockState(above).getCollisionShape(level, above);
+			if (!ca.isEmpty() && above.getY() + ca.max(net.minecraft.core.Direction.Axis.Y) > supportY + 0.14) return;
+			var below = net.minecraft.core.BlockPos.containing(pt.x, supportY - 0.05, pt.z);
+			var cb = level.getBlockState(below).getCollisionShape(level, below);
+			if (cb.isEmpty() || Math.abs((below.getY() + cb.max(net.minecraft.core.Direction.Axis.Y)) - supportY) > 0.18) return;
+		}
+		Vec3 groundAt = new Vec3(at.x, supportY + 0.05, at.z);
+		s.laid = prop(level, groundAt, yaw, ((ItemDisplayAccess) d).bm$item().copy());
 		if (s.laid != null) turn(s.laid.e, new Quaternionf().rotateY((float) Math.toRadians(side * 4)).rotateX((float) Math.PI / 2), SitPose.CELI.k() * 16, 0);
 	}
 

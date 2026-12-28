@@ -42,14 +42,31 @@ public final class Temper {
 
 	/** canonically evil: Democratus (unrepentant), the Dread Eldritch, and Buddie Haven's three villainous Buddies */
 	public static final Set<String> EVIL = Set.of("kw", "demo", "count", "eggbert", "batty");
+	/** combat-bond villainous bonus (2× XP & cap): canonically evil + undead/dark villains + Gem of Chaos */
+	public static final Set<String> VILLAIN_COMBAT = Set.of(
+		"kw", "demo", "count", "eggbert", "batty",
+		"omega", "sovereign", "bones", "stalker", "wil", "lantern", "mireling", "ratking", "spawner", "chaos"
+	);
+	private static final int COMBAT_COOLDOWN = 200;          // 10s between regular-mob XP ticks per player
+	private static final int CAP_NORMAL_DAY = 15;          // max regular-mob bond XP / day per standard follower
+	private static final int CAP_VILLAIN_DAY = 30;         // max regular-mob bond XP / day per villainous follower
+	private static final int CHUNK_WINDOW_TICKS = 6000;    // 5 minutes for anti-camping chunk memory
 	private static final Map<String, Map<String, List<String>>> SAYS = new HashMap<>();
 
-	private static final class Me { int hurt = -100000, killed = -100000, killDay, day = -1, bolt = -1, lost = -100000; final Map<UUID, int[]> pats = new HashMap<>(); }
+	private static final class SpotRecord { int kills; long resetAt; }
+	private static final class Me {
+		int hurt = -100000, killed = -100000, bolt = -1, lost = -100000;
+		long day = -1, dayClockReset = -100000;
+		final Map<String, Integer> combatXpToday = new HashMap<>();
+		final Map<Long, SpotRecord> spots = new HashMap<>();
+		final Map<UUID, int[]> pats = new HashMap<>();
+	}
 	private static final Map<UUID, Me> PLAYERS = new HashMap<>();
 	private static Me me(ServerPlayer p) { return PLAYERS.computeIfAbsent(p.getUUID(), u -> new Me()); }
 	private static final ArrayDeque<Object[]> LATER = new ArrayDeque<>();
 
 	public static boolean evil(String key) { return EVIL.contains(key); }
+	public static boolean villainCombat(String key) { return EVIL.contains(key) || VILLAIN_COMBAT.contains(key); }
 
 	static void init() {
 		String who = null;
@@ -64,9 +81,12 @@ public final class Temper {
 		ServerLivingEntityEvents.AFTER_DAMAGE.register((e, src, base, taken, blocked) -> { if (src.getDirectEntity() instanceof ServerPlayer p && harmless(e, p)) harmed(p, e); });
 		ServerLivingEntityEvents.AFTER_DEATH.register((e, src) -> {
 			if (!(e instanceof Enemy) || e.entityTags().contains("bm.npc")) return;
+			// Boss victories are handled by Hearts.beaten() / beatenRest() with no grinder cap
+			if (e.entityTags().contains("bm.boss") || Sights.isBoss(e)) return;
 			Entity by = src.getEntity();
 			ServerPlayer p = by instanceof ServerPlayer sp ? sp : by instanceof TamableAnimal t && Followers.isPackFollower(t) && t.getOwner() instanceof ServerPlayer o ? o : null;
-			if (p != null) slain(p, e);
+			// Anti-farm trap guard: require direct combat credit (player or follower hit), not fall/lava/cramming/cactus
+			if (p != null && e.level() instanceof ServerLevel sl) slain(p, sl, e, src);
 		});
 	}
 
@@ -130,17 +150,63 @@ public final class Temper {
 	/** (Touch) a gift of a monster's leavings means more to them */
 	static int gift(String key, String theme, int xp) { return evil(key) && "mobdrop".equals(theme) ? xp + 6 : xp; }
 
-	// ------------------------------------------------------------------------------------------------------------------- a kill together
-	private static void slain(ServerPlayer p, LivingEntity e) {
+	// ------------------------------------------------------------------------------------------------------------------- a kill together (all followers + villainous 2x + anti-grinder guards)
+	private static long spotKey(BlockPos pos) {
+		long cx = pos.getX() >> 4, cz = pos.getZ() >> 4, cy = Math.floorDiv(pos.getY(), 8);
+		return ((cx & 0xFFFFFL) << 40) | ((cz & 0xFFFFFL) << 20) | (cy & 0xFFFFFL);
+	}
+
+	private static void slain(ServerPlayer p, ServerLevel sl, LivingEntity e, net.minecraft.world.damagesource.DamageSource src) {
 		Me m = me(p);
-		if (Life.now - m.killed < 60) return;
-		int day = (int) (p.level().getDefaultClockTime() / 24000L);
-		if (day != m.day) { m.day = day; m.killDay = 0; }
-		List<TamableAnimal> l = near(p, true);
-		if (l.isEmpty() || m.killDay >= 30) return;                                                    // (thirty a day: a grinder doesn't buy a friend)
-		m.killed = Life.now; m.killDay++;
-		int n = e.getMaxHealth() >= 40 ? 3 : 1;
-		for (TamableAnimal f : l) bond(p, f, n);
+		// Anti-grinder 1: Reject crammed mob-farm boxes (6+ same-type enemies packed within 3 blocks)
+		int crammed = sl.getEntitiesOfClass(LivingEntity.class, e.getBoundingBox().inflate(1.5),
+			x -> x != e && x.isAlive() && x.getType() == e.getType()).size();
+		if (crammed >= 5) return;
+
+		// Anti-grinder 2: Reset daily counters on new in-game day OR after 24,000 ticks (handles paused daylight cycles)
+		long day = sl.getDefaultClockTime() / 24000L;
+		if (day != m.day || Life.now - m.dayClockReset >= 24000L) {
+			m.day = day;
+			m.dayClockReset = Life.now;
+			m.combatXpToday.clear();
+		}
+
+		// Anti-grinder 3: Spatial chunk-camping diminishing returns (last 5 minutes)
+		boolean tough = e.getMaxHealth() >= 40;
+		long sk = spotKey(e.blockPosition());
+		m.spots.entrySet().removeIf(en -> Life.now >= en.getValue().resetAt);
+		SpotRecord sr = m.spots.computeIfAbsent(sk, k -> { SpotRecord r = new SpotRecord(); r.resetAt = Life.now + CHUNK_WINDOW_TICKS; return r; });
+		sr.kills++;
+		if (!tough && sr.kills > 10) return;                                         // 11+ kills in the same chunk in 5 min -> 0 XP
+
+		int minCd = tough ? 100 : (sr.kills > 5 ? COMBAT_COOLDOWN * 2 : COMBAT_COOLDOWN);
+		if (Life.now - m.killed < minCd) return;
+
+		// Collect ALL active nearby followers (including Gem of Chaos & non-roster pack followers)
+		List<TamableAnimal> mine = Crew.mine(p, 32);
+		if (mine.isEmpty()) return;
+		boolean awardedAny = false;
+		for (TamableAnimal f : mine) {
+			if (f.isOrderedToSit() || (Life.STATES.get(f) instanceof Life.S st && st.lying != 0)) continue;
+			var info = Crew.info(f);
+			if (info == null) continue;
+			String key = info.key();
+			boolean villain = villainCombat(key);
+			int cap = villain ? CAP_VILLAIN_DAY : CAP_NORMAL_DAY;
+			int used = m.combatXpToday.getOrDefault(key, 0);
+			if (!tough && used >= cap) continue;
+			int base = tough ? (villain ? 4 : 3) : (villain ? 2 : 1);
+			int amt = tough ? base : Math.min(base, cap - used);
+			if (amt <= 0) continue;
+			m.combatXpToday.put(key, used + amt);
+			String up = Bonds.gain(p.getUUID(), key, amt);
+			Bonds.touch();
+			if (up != null || tough || (used + amt) % 4 == 0) {
+				Speech.note(p, f, Component.literal(up != null ? "bond up: " + up : "+" + amt + " bond").withColor(villain ? 0xFFB070 : 0x90E890));
+			}
+			awardedAny = true;
+		}
+		if (awardedAny) m.killed = Life.now;
 	}
 
 	// ------------------------------------------------------------------------------------------------------------------- hurting the harmless

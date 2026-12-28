@@ -397,7 +397,7 @@ public final class Rooms {
 			for (ServerPlayer q : lv.players()) if (!q.isSpectator() && q.distanceToSqr(f) < near.distanceToSqr(f)) near = q;
 			if (near.distanceTo(f) > 8) continue;
 			String no = null, name = info(key).name();
-			if (key.equals("chaos") || s.getFunctions().get(Identifier.fromNamespaceAndPath("bm", "p68/spawn_" + body(key))).isEmpty()) no = name + " won't settle down in a room.";
+			if (!key.equals("chaos") && s.getFunctions().get(Identifier.fromNamespaceAndPath("bm", "p68/spawn_" + body(key))).isEmpty()) no = name + " won't settle down in a room.";
 			else if (!Dex.met(near, key)) no = "You haven't met " + name + " yet.";
 			else for (var e : data.rooms.entrySet()) if (!e.getKey().equals(id) && e.getValue().key.equals(key) && no(e.getValue()) == no1 && e.getValue().owner.equals(near.getUUID().toString()))
 				no = (no1 == 1 ? name + " has a room already" : name + " has a Room " + no1 + " already") + ", at " + e.getValue().x + " " + e.getValue().y + " " + e.getValue().z + ". Another one's \"" + name + "'s Room " + (no(all(near.getUUID() + "|" + key).getLast().getValue()) + 1) + "\".";
@@ -536,13 +536,20 @@ public final class Rooms {
 		for (String t : looksOf(l)) a.addTag(t);                                                   // (and the looks that are a tag on you, not a score: Emma's KillerWatt look, the 8-bit outfits)
 		a.addTag("bm.nogift_kb"); a.addTag("bm.nogift_rk");                                       // (their little gifts are for a pocket, and a stand has none: it was handed them, whatever you'd said. At home it's the chest)
 		a.addTag("bm.ffa");
-		try { Life.at(a, "execute at @s run function bm:p68/spawn_" + body(l.r.key)); }
-		finally { a.removeTag("bm.ffa"); if (dread) Life.at(a, "scoreboard players set #dnight bm.bm 1"); }
-		var pid = sb.getObjective("bm.pid");
-		var mine = pid == null ? null : sb.getPlayerScoreInfo(a, pid);
-		if (mine != null) for (TamableAnimal t : lv.getEntitiesOfClass(TamableAnimal.class, a.getBoundingBox().inflate(10), x -> x.entityTags().contains("bm.ffpet"))) {
-			var i = sb.getPlayerScoreInfo(t, pid);
-			if (i != null && i.value() == mine.value()) { l.host = t; break; }
+		if (l.r.key.equals("chaos")) {
+			try {
+				float fyaw = f.getDirection().getAxis().isHorizontal() ? f.getDirection().toYRot() : 0f;
+				l.host = ChaosGem.spawnRoomHost(lv, l.r.owner, l.r.ownerName, v, fyaw, UUID.fromString(l.id));
+			} finally { a.removeTag("bm.ffa"); if (dread) Life.at(a, "scoreboard players set #dnight bm.bm 1"); }
+		} else {
+			try { Life.at(a, "execute at @s run function bm:p68/spawn_" + body(l.r.key)); }
+			finally { a.removeTag("bm.ffa"); if (dread) Life.at(a, "scoreboard players set #dnight bm.bm 1"); }
+			var pid = sb.getObjective("bm.pid");
+			var mine = pid == null ? null : sb.getPlayerScoreInfo(a, pid);
+			if (mine != null) for (TamableAnimal t : lv.getEntitiesOfClass(TamableAnimal.class, a.getBoundingBox().inflate(10), x -> x.entityTags().contains("bm.ffpet"))) {
+				var i = sb.getPlayerScoreInfo(t, pid);
+				if (i != null && i.value() == mine.value()) { l.host = t; break; }
+			}
 		}
 		if (l.host == null) { sb.resetAllPlayerScores(a); a.discard(); return; }                    // (it won't come out just now: a Dread Night, a rest after a faint)
 		l.anchor = a;
@@ -610,7 +617,8 @@ public final class Rooms {
 			l.task = ""; l.at = null; l.host = null; l.visiting = null; l.retry = Life.now + 60;
 			if (l.anchor != null) { if (l.anchor.level().getServer() != null) l.anchor.level().getServer().getScoreboard().resetAllPlayerScores(l.anchor); l.anchor.discard(); l.anchor = null; }
 		}
-		if (!host.isRemoved() && host.level() instanceof ServerLevel lv) net.blackmarket.companion.body.OneOfEach.remove(lv, host);
+		if (host instanceof net.minecraft.world.entity.animal.wolf.Wolf cw && cw.entityTags().contains(ChaosGem.HOST_TAG)) ChaosGem.discardRoomHost(cw);
+		else if (!host.isRemoved() && host.level() instanceof ServerLevel lv) net.blackmarket.companion.body.OneOfEach.remove(lv, host);
 	}
 
 	/** (Handover) its host gone, its parts left standing for the moment */
@@ -626,7 +634,10 @@ public final class Rooms {
 		if (Handover.holds(l)) return;
 		RoomShoes.leave(l, l.host, true, false);   // [feet]
 		stop(l);
-		if (l.host != null && l.host.isAlive()) { hushUntil = Life.now + 5; Life.at(l.host, "execute at @s run function bm:p68/drop"); }
+		if (l.host != null && l.host.isAlive()) {
+			if (l.host instanceof net.minecraft.world.entity.animal.wolf.Wolf cw && cw.entityTags().contains(ChaosGem.HOST_TAG)) ChaosGem.discardRoomHost(cw);
+			else { hushUntil = Life.now + 5; Life.at(l.host, "execute at @s run function bm:p68/drop"); }
+		}
 		if (l.anchor != null) { if (l.anchor.level().getServer() != null) l.anchor.level().getServer().getScoreboard().resetAllPlayerScores(l.anchor); l.anchor.discard(); }
 		l.host = null; l.anchor = null; l.visiting = null; l.homing = false; Trips.forget(l);
 	}
@@ -639,7 +650,10 @@ public final class Rooms {
 		for (Entity e : Present.watched(PET)) {
 			if (ours.contains(e)) continue;
 			int n = STRAY.merge(e.getUUID(), 1, Integer::sum);
-			if (n == 3 || n == 8) { hushUntil = Life.now + 5; Life.at(e, "execute at @s run function bm:p68/drop"); }
+			if (n == 3 || n == 8) {
+				if (e instanceof net.minecraft.world.entity.animal.wolf.Wolf cw && cw.entityTags().contains(ChaosGem.HOST_TAG)) ChaosGem.discardRoomHost(cw);
+				else { hushUntil = Life.now + 5; Life.at(e, "execute at @s run function bm:p68/drop"); }
+			}
 			if (n > 14) { e.discard(); STRAY.remove(e.getUUID()); }
 		}
 		if (Life.now % 1200 == 3) STRAY.clear();

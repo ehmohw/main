@@ -111,6 +111,7 @@ TRIB = {
     'pxleo': [('minecraft:iron_sword', 4), ('minecraft:shield', 2), ('minecraft:emerald', 16), ('minecraft:diamond_sword', 1), ('heartstone', 2)],
     'pxemma': [('minecraft:fire_charge', 16), ('minecraft:red_mushroom', 16), ('minecraft:gold_block', 2), ('minecraft:totem_of_undying', 1), ('heartstone', 2)],
     'sky': [('minecraft:sunflower', 16), ('minecraft:glow_berries', 16), ('minecraft:daylight_detector', 4), ('fallen_star', 2), ('heartstone', 2)],
+    'chaos': [('minecraft:obsidian', 16), ('minecraft:amethyst_shard', 16), ('minecraft:crying_obsidian', 8), ('minecraft:echo_shard', 4), ('heartstone', 2)],
 }
 if __import__('rkflag').ON: TRIB['ratking'] = [('minecraft:gold_ingot', 32), ('minecraft:raw_gold', 32), ('minecraft:gold_nugget', 64), ('minecraft:emerald', 16), ('heartstone', 4)]      # (3.0k: the Rat King - rkflag)
 __import__('fol5').reg(__name__, globals())      # (3.1: the new followers - fol5, fol5flag)

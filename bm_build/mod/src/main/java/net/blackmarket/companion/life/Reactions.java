@@ -723,8 +723,7 @@ Hearts.remember(p, "close"); for (Life.S c : crew) Hearts.feel(c, -20);
 		for (Life.S st : crew) {
 			Life.gesture(st.f, "cheer", 30, p.getId());
 			Life.face(st.f, st.r, "happy", 60);
-			Bonds.Memo m = Bonds.of(p.getUUID(), st.r.key);
-			if (Life.now - m.lastFightGain > 600) { m.lastFightGain = Life.now; Memory.gain(st, 3); }
+			// Combat bond XP for regular & tough mobs is awarded centrally in Temper.slain() (prevents double-counting + enforces anti-grinder caps)
 		}
 		Life.S t = k instanceof TamableAnimal ta ? Life.STATES.get(ta) : null;
 		if (t == null || !crew.contains(t)) t = Life.pick(crew);

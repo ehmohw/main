@@ -117,6 +117,8 @@ public final class ChaosGem {
 	public static final int CODE_TAKEBACK = 99660;
 	public static final int CODE_MENU     = 99661;
 	public static final int CODE_WAYS     = 99662;
+	public static final int CODE_HONOUR   = 99663;
+	public static final int CODE_HONOUR_UP = 99664;
 	public static final int CODE_LOOK_0   = 99670; // 99670..99675
 
 	private static final String[] LOOK_NAMES = {
@@ -146,8 +148,10 @@ public final class ChaosGem {
 		double height = 1.04;                             // (3.5y: it sinks to its seat, and rises from it, over a second and a half)
 		final UUID owner;
 		final UUID frameId;
+		final boolean roomHome;
 		final Map<String, UUID> parts = new HashMap<>();
 		int attackCd, specialCd, duoCd, chatterCd = 340, eyeTimer, atkAnimTimer, happyTimer;
+		long lastBondTick = -100000, lastSongTick = -100000;
 		String eye = "calm";
 		boolean overdrive, shiny, walking, dancing;
 		int look;
@@ -155,7 +159,10 @@ public final class ChaosGem {
 		int lastSyncedState = -1;
 		float yaw;
 		PetState(UUID owner, UUID frameId, float yaw) {
-			this.owner = owner; this.frameId = frameId; this.yaw = yaw;
+			this(owner, frameId, yaw, false);
+		}
+		PetState(UUID owner, UUID frameId, float yaw, boolean roomHome) {
+			this.owner = owner; this.frameId = frameId; this.yaw = yaw; this.roomHome = roomHome;
 		}
 	}
 
@@ -336,7 +343,8 @@ public final class ChaosGem {
 		for (String name : new String[]{
 			"bm.cx_own", "bm.pw64", "bm.cx_look", "bm.cx_wucos", "bm.cx_aura_own", "bm.cx_aura",
 			"bm.cx_shiny_own", "bm.cx_shiny", "bm.cx_over_force", "bm.cx_raid",
-			"bm.cx_tday", "bm.cx_tcnt", "bm.cx_ch", "bm.cx_quiet", "bm.cx_call", "bm.cx_swap"
+			"bm.cx_tday", "bm.cx_tcnt", "bm.cx_ch", "bm.cx_quiet", "bm.cx_call", "bm.cx_swap",
+			"bm.hn_chaos", "bm.kua"
 		}) {
 			if (sb.getObjective(name) == null) {
 				sb.addObjective(name, ObjectiveCriteria.DUMMY, Component.literal(name), ObjectiveCriteria.RenderType.INTEGER, false, null);
@@ -443,8 +451,9 @@ public final class ChaosGem {
 		playChaosChime(sl, center, 1.45f);
 		sl.playSound(null, BlockPos.containing(center), SoundEvents.TRIDENT_THUNDER.value(), SoundSource.PLAYERS, 0.65f, 1.5f);
 
+		float mightMul = 1.0f + 0.15f * Math.max(0, score(sl.getServer(), w, "bm.kua"));
 		for (LivingEntity foe : sl.getEntitiesOfClass(LivingEntity.class, AABB.ofSize(center, 8.0, 4.5, 8.0), e -> validFoe(e, p))) {
-			foe.hurtServer(sl, sl.damageSources().indirectMagic(p, p), 24.0f);
+			foe.hurtServer(sl, sl.damageSources().indirectMagic(p, p), 24.0f * mightMul);
 			Foes.glow(foe, 100);
 			foe.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 100, 1));
 		}
@@ -569,6 +578,8 @@ public final class ChaosGem {
 
 	public static void unlockFollower(MinecraftServer s, ServerPlayer p, boolean celebrate) {
 		setScore(s, p, "bm.cx_own", 1);
+		Bonds.Memo m = Bonds.of(p.getUUID(), "chaos");
+		if (m.met < 0) { m.met = s.overworld().getDefaultClockTime() / 24000L; Bonds.touch(); }
 		if (!hasItem(p, "chaos_prism") && score(s, p, "bm.pw64") < 1) give(p, makePrism());
 		if (celebrate) {
 			p.sendSystemMessage(Component.literal("[").withStyle(st -> st.withColor(0x555555))
@@ -685,6 +696,10 @@ public final class ChaosGem {
 		ps.lastSyncedState = stBits;
 		spawnRigParts(sl, w, ps.parts, 0.78f, look, over, shinyNow, ps.eye, stBits);
 		PETS.put(w.getUUID(), ps);
+		// Ensure met day is tracked and Queen Ava's Honours apply immediately on tick 1
+		Bonds.Memo memo = Bonds.of(p.getUUID(), "chaos");
+		if (memo.met < 0) { memo.met = s.overworld().getDefaultClockTime() / 24000L; Bonds.touch(); }
+		net.blackmarket.companion.body.Honours.fresh(s);
 
 		sl.sendParticles(over ? DUST_CRIM : shinyNow ? DUST_CYAN : DUST_MAG, pos.x, pos.y + 1.0, pos.z, 26, 0.45, 0.55, 0.45, 0.05);
 		playChaosChime(sl, pos, over ? 1.35f : 1.15f);
@@ -812,6 +827,15 @@ public final class ChaosGem {
 			ps.eye = "happy"; ps.eyeTimer = 60; ps.happyTimer = 40;
 			ps.lastSyncedState = -1;
 		}
+		Bonds.Memo m = Bonds.of(p.getUUID(), "chaos");
+		if (m.met < 0) m.met = sl.getDefaultClockTime() / 24000L;
+		m.pets++;
+		if (Life.now - m.lastPetGain > 600) {
+			m.lastPetGain = Life.now;
+			String up = Bonds.gain(p.getUUID(), "chaos", 1);
+			Speech.note(p, w, Component.literal(up != null ? "bond up: " + up : "+1 bond").withColor(up != null ? 0xFFE066 : COLOR));
+		}
+		Bonds.touch();
 		sayChaos(p, "(its iris blossoms with bright violet starlight as it spins)");
 	}
 
@@ -1033,11 +1057,13 @@ public final class ChaosGem {
 			}
 			ps.tick++;
 
-			// Home Item Frame pet (p68 style)
-			if (ps.frameId != null) {
-				Entity fr = sl.getEntity(ps.frameId);
-				if (!(fr instanceof ItemFrame frame) || !frame.isAlive() || !"chaos_prism".equals(bmId(frame.getItem())) || frame.entityTags().contains("bm.cxfr_in")) {
-					discardParts(s, ps.parts); FRAME_PETS.remove(ps.frameId); w.discard(); it.remove(); continue;
+			// Home Item Frame pet (p68 style) OR official Rooms.java resident
+			if (ps.frameId != null || ps.roomHome) {
+				if (!ps.roomHome && ps.frameId != null) {
+					Entity fr = sl.getEntity(ps.frameId);
+					if (!(fr instanceof ItemFrame frame) || !frame.isAlive() || !"chaos_prism".equals(bmId(frame.getItem())) || frame.entityTags().contains("bm.cxfr_in")) {
+						discardParts(s, ps.parts); FRAME_PETS.remove(ps.frameId); w.discard(); it.remove(); continue;
+					}
 				}
 				if (ps.tick % 20 == 0) {
 					w.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 1200, 7, false, false, false));
@@ -1114,11 +1140,28 @@ public final class ChaosGem {
 				boolean juke = !w.isOrderedToSit() && hasPlayingJukeboxNear(sl, w.blockPosition(), 10);
 				if (juke != ps.dancing) {
 					ps.dancing = juke;
-					if (juke) ps.eye = "happy";
-					else if (ps.eyeTimer <= 0) ps.eye = ps.overdrive ? "overdrive" : ps.shiny ? "shiny" : "calm";
+					if (juke) {
+						ps.eye = "happy";
+						if (Life.now - ps.lastSongTick >= 6000 && owner.level() == sl && owner.distanceToSqr(w) <= 24 * 24) {
+							ps.lastSongTick = Life.now;
+							String up = Bonds.gain(owner.getUUID(), "chaos", 4);
+							Bonds.touch();
+							Speech.note(owner, w, Component.literal(up != null ? "bond up: " + up : "+4 bond").withColor(up != null ? 0xFFE066 : COLOR));
+						}
+					} else if (ps.eyeTimer <= 0) ps.eye = ps.overdrive ? "overdrive" : ps.shiny ? "shiny" : "calm";
 					ps.lastSyncedState = -1;
 				}
 				if (ps.dancing) sl.sendParticles(ParticleTypes.NOTE, w.getX(), w.getY() + 1.55, w.getZ(), 1, 0.3, 0.2, 0.3, 0.5);
+
+				// Ambient companionship bond XP (+1 every minute spent near owner)
+				if (Life.now - ps.lastBondTick >= 1200 && owner.level() == sl && owner.distanceToSqr(w) <= 16 * 16) {
+					ps.lastBondTick = Life.now;
+					Bonds.Memo cm = Bonds.of(owner.getUUID(), "chaos");
+					if (cm.met < 0) cm.met = s.overworld().getDefaultClockTime() / 24000L;
+					String up = Bonds.gain(owner.getUUID(), "chaos", 1);
+					Bonds.touch();
+					if (up != null) Speech.note(owner, w, Component.literal("bond up: " + up).withColor(0xFFE066));
+				}
 
 				if (score(s, owner, "bm.cx_aura_own") >= 1 && score(s, owner, "bm.cx_aura") >= 1) {
 					for (int k = 0; k < 6; k++) {
@@ -1210,7 +1253,9 @@ public final class ChaosGem {
 			chain.add(next.getUUID());
 			prev = next;
 		}
-		spawnShard(sl, w.getUUID(), owner.getUUID(), false, ps.overdrive, ps.shiny, from, chain, ps.overdrive ? 10.0f : 7.5f);
+		MinecraftServer s = sl.getServer();
+		float mightMul = s == null ? 1.0f : 1.0f + 0.15f * Math.max(0, score(s, w, "bm.kua"));
+		spawnShard(sl, w.getUUID(), owner.getUUID(), false, ps.overdrive, ps.shiny, from, chain, (ps.overdrive ? 10.0f : 7.5f) * mightMul);
 		playChaosChime(sl, from, ps.overdrive ? 1.45f : 1.25f);
 		ps.eye = ps.overdrive ? "overdrive" : "battle"; ps.eyeTimer = 30; ps.atkAnimTimer = 16;
 		ps.lastSyncedState = -1;
@@ -1384,8 +1429,9 @@ public final class ChaosGem {
 		sl.sendParticles(ParticleTypes.END_ROD, center.x, center.y, center.z, 40, 1.6, 1.2, 1.6, 0.12);
 		sl.playSound(null, BlockPos.containing(center), SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 1.0f, 1.5f);
 		playChaosChime(sl, center, 1.4f);
+		float mightMul = 1.0f + 0.15f * Math.max(0, score(s, chaos, "bm.kua"));
 		for (LivingEntity f : sl.getEntitiesOfClass(LivingEntity.class, AABB.ofSize(center, 9, 6, 9), x -> validFoe(x, owner))) {
-			f.hurtServer(sl, sl.damageSources().indirectMagic(owner, owner), 28.0f);
+			f.hurtServer(sl, sl.damageSources().indirectMagic(owner, owner), 28.0f * mightMul);
 			Foes.glow(f, 100);
 		}
 		owner.sendOverlayMessage(Component.literal("✦ DUO ULTIMATE: PRISMATIC SINGULARITY! ✦").withStyle(st -> st.withColor(0xFF70E0).withBold(true)));
@@ -1506,6 +1552,38 @@ public final class ChaosGem {
 			if (petId != null && sl.getEntity(petId) instanceof Wolf w) toggleSit(p, w);
 			else openWardrobe(p);
 		}
+	}
+
+	/** 4.1w: Official room resident host spawned by Rooms.java (keeps 5-part Gothic Spire rig synced & honours active at home). */
+	public static Wolf spawnRoomHost(ServerLevel sl, String ownerUuid, String ownerName, Vec3 at, float yaw, UUID roomId) {
+		MinecraftServer s = sl.getServer();
+		Wolf w = spawnHostWolf(sl, null, at, yaw, true);
+		if (w == null) return null;
+		w.addTag("bm.rmpet");
+		w.setOrderedToSit(false);
+		w.setInSittingPose(false);
+		ScoreHolder who = ScoreHolder.forNameOnly(ownerName);
+		int look = Math.max(0, Math.min(LOOK_SUFS.length - 1, score(s, who, "bm.cx_look")));
+		boolean shiny = score(s, who, "bm.cx_shiny") >= 1;
+		boolean over = isDreadNight(s);
+		int pid = score(s, who, "bm.pid");
+		if (pid > 0) setScore(s, w, "bm.pid", pid);
+		UUID ownerId;
+		try { ownerId = UUID.fromString(ownerUuid); } catch (Exception ex) { ownerId = new UUID(0, 0); }
+		PetState ps = new PetState(ownerId, roomId, yaw, true);
+		ps.look = look; ps.shiny = shiny; ps.overdrive = over; ps.eye = over ? "overdrive" : (shiny ? "shiny" : "calm");
+		int stBits = over ? ST_OVERDRIVE : 0;
+		ps.lastSyncedState = stBits;
+		spawnRigParts(sl, w, ps.parts, 0.78f, look, over, shiny, ps.eye, stBits);
+		PETS.put(w.getUUID(), ps);
+		net.blackmarket.companion.body.Honours.fresh(s);
+		return w;
+	}
+
+	/** 4.1w: Cleanly removes a Rooms.java Gem of Chaos host and all of its Gothic Spire rig parts. */
+	public static void discardRoomHost(Wolf w) {
+		if (w == null) return;
+		dismissPet(null, w, false);
 	}
 
 	private static void spawnFramePet(ServerLevel sl, ItemFrame frame, ServerPlayer near) {
@@ -1642,6 +1720,7 @@ public final class ChaosGem {
 			b.add(makeBtn(words("Send it home", 0xAAAAAA, false), "", CODE_DISMISS, 150));
 		} else b.add(makeBtn(words("Call the Gem of Chaos", COLOR, true), "", CODE_TOGGLE, 150));
 		b.add(makeBtn(words("Its ways", COLOR, true), "What it does - and how.", CODE_WAYS, 150));
+		b.add(makeBtn(words("Ava's Honours", 0x6AD8E8, true), "Royal Blessing & Ranks I–III.", CODE_HONOUR, 150));
 		b.add(makeBtn(words("Wardrobe", COLOR, true), "Its looks - and its aura, if you have it.", CODE_WARDROBE, 150));
 		b.add(makeBtn(words("Settings", 0xFFFFFF, true), "Its chatter, its overdrive.", CODE_SETTINGS, 150));
 		page(p, words("The Fractured Reliquary", COLOR, true), List.of(words("The Gem of Chaos", COLOR, true)
@@ -1726,6 +1805,167 @@ public final class ChaosGem {
 				makeBtn(words("« Back", 0xAAAAAA, false), "", CODE_MENU, 190)), 1, 330);
 	}
 
+	private static int countBmItem(ServerPlayer p, String bmKey) {
+		int total = 0;
+		for (int i = 0; i < p.getInventory().getContainerSize(); i++) {
+			ItemStack st = p.getInventory().getItem(i);
+			if (bmKey.equals(bmId(st))) total += st.getCount();
+		}
+		return total;
+	}
+
+	private static int takeBmItem(ServerPlayer p, String bmKey, int need) {
+		int left = need;
+		for (int i = 0; i < p.getInventory().getContainerSize() && left > 0; i++) {
+			ItemStack st = p.getInventory().getItem(i);
+			if (bmKey.equals(bmId(st))) {
+				int take = Math.min(left, st.getCount());
+				st.shrink(take);
+				left -= take;
+			}
+		}
+		return need - left;
+	}
+
+	private static int countPlainItem(ServerPlayer p, net.minecraft.world.item.Item item) {
+		int total = 0;
+		for (int i = 0; i < p.getInventory().getContainerSize(); i++) {
+			ItemStack st = p.getInventory().getItem(i);
+			if (st.is(item) && !st.has(DataComponents.CUSTOM_DATA)) total += st.getCount();
+		}
+		return total;
+	}
+
+	private static void takePlainItem(ServerPlayer p, net.minecraft.world.item.Item item, int need) {
+		int left = need;
+		for (int i = 0; i < p.getInventory().getContainerSize() && left > 0; i++) {
+			ItemStack st = p.getInventory().getItem(i);
+			if (st.is(item) && !st.has(DataComponents.CUSTOM_DATA)) {
+				int take = Math.min(left, st.getCount());
+				st.shrink(take);
+				left -= take;
+			}
+		}
+	}
+
+	private static boolean canAccessHonours(ServerPlayer p) {
+		if (p.entityTags().contains("bm.hnany")) return true;
+		if (!(p.level() instanceof ServerLevel sl)) return false;
+		boolean hasFont = !sl.getEntitiesOfClass(Interaction.class, p.getBoundingBox().inflate(12), e -> e.entityTags().contains("bm.kfont")).isEmpty();
+		boolean hasAva = !sl.getEntitiesOfClass(Wolf.class, p.getBoundingBox().inflate(12), e -> e.entityTags().contains("bm.avpet") && e.getOwner() == p).isEmpty();
+		return hasFont && hasAva;
+	}
+
+	public static void openHonours(ServerPlayer p) {
+		MinecraftServer s = p.level().getServer();
+		if (s == null) return;
+		int hv = Math.max(0, score(s, p, "bm.hn_chaos"));
+		int d = hv % 1000;
+		int vit = d % 10, bul = (d / 10) % 10, mig = (d / 100) % 10;
+		int lo = Math.min(vit, Math.min(bul, mig));
+		int rank = lo >= 5 ? 3 : lo >= 4 ? 2 : lo >= 2 ? 1 : 0;
+		boolean blessed = hv >= 1000;
+		String dots = "●".repeat(rank) + "○".repeat(3 - rank);
+		String next = !blessed ? "FREE Royal Blessing (Vitality I)"
+			: rank == 0 ? "3 Royal Pearls + 16 obsidian"
+			: rank == 1 ? "10 Royal Pearls + 1 Dread Token + 8 crying obsidian"
+			: rank == 2 ? "24 Royal Pearls + 3 Dread Tokens + 2 heartstones + 1 Elemental Gem (Water/Rock/Fire)"
+			: "At its height (Champion)!";
+		int pearls = countBmItem(p, "royal_pearl");
+		List<Component> body = List.of(
+			words("Honour ", 0x6AD8E8, true).append(words(dots + (rank == 3 ? "  Champion" : ""), 0xFFFFFF, false)),
+			words("Vitality ", 0xFF8A9A, true).append(words("+" + (20 * vit) + "% health", 0xFFFFFF, false)),
+			words("Bulwark ", 0x9AD0FF, true).append(words("+" + (3 * bul) + " armour, +" + bul + " toughness", 0xFFFFFF, false)),
+			words("Might ", 0xFFB05A, true).append(words("+" + (15 * mig) + "% damage (shards & combos too)", 0xFFFFFF, false)),
+			words("Next rank: ", 0x6AD8E8, false).append(words(next, 0xFFFFFF, false)),
+			words("You carry ", 0xAAAAAA, false).append(words(String.valueOf(pearls), 0xD8F4FF, true)).append(words(" Royal Pearls.", 0xAAAAAA, false))
+		);
+		String btnLbl = !blessed ? "Receive Royal Blessing" : rank < 3 ? "Honour +1 (Rank " + (rank + 1) + ")" : "Champion (Max)";
+		page(p, words("QUEEN AVA'S HONOURS", 0x6AD8E8, true).append(words("  ·  The Gem of Chaos", COLOR, true)), body,
+			List.of(makeBtn(words(btnLbl, 0x6AD8E8, true), next, CODE_HONOUR_UP, 240),
+				makeBtn(words("« Back", 0xAAAAAA, false), "", CODE_MENU, 150)), 1, 340);
+	}
+
+	private static void tryUpgradeHonour(MinecraftServer s, ServerPlayer p) {
+		if (!canAccessHonours(p)) {
+			p.sendOverlayMessage(Component.literal("Bring Queen Ava to the Tide Font — or use this once you hold her Tide Conch.").withStyle(x -> x.withColor(0x6AD8E8)));
+			openHonours(p);
+			return;
+		}
+		int hv = Math.max(0, score(s, p, "bm.hn_chaos"));
+		if (hv < 1000) {
+			int d = hv % 1000;
+			int vit = Math.max(1, d % 10), bul = (d / 10) % 10, mig = (d / 100) % 10;
+			setScore(s, p, "bm.hn_chaos", 1000 + vit + bul * 10 + mig * 100);
+			net.blackmarket.companion.body.Honours.fresh(s);
+			p.level().playSound(null, p.blockPosition(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 1.0f, 1.2f);
+			p.sendSystemMessage(Component.literal("Queen Ava: ").withStyle(x -> x.withColor(0x6AD8E8).withBold(true))
+				.append(Component.literal("THE ROYAL BLESSING — The Gem of Chaos gains Vitality I, for good.").withStyle(x -> x.withColor(0xDDDDDD))));
+			openHonours(p);
+			return;
+		}
+		int d = hv % 1000;
+		int vit = d % 10, bul = (d / 10) % 10, mig = (d / 100) % 10;
+		int lo = Math.min(vit, Math.min(bul, mig));
+		if (lo >= 5) {
+			p.sendOverlayMessage(Component.literal("The Gem of Chaos's Honour is at its height.").withStyle(x -> x.withColor(0x6AD8E8)));
+			openHonours(p);
+			return;
+		}
+		int nextRank = lo >= 4 ? 3 : lo >= 2 ? 2 : 1;
+		int to = nextRank == 1 ? 2 : nextRank == 2 ? 4 : 5;
+		int pearls = nextRank == 1 ? 3 : nextRank == 2 ? 10 : 24;
+		int dread = nextRank == 1 ? 0 : nextRank == 2 ? 1 : 3;
+		if (countBmItem(p, "royal_pearl") < pearls) {
+			p.sendOverlayMessage(Component.literal("That rank takes " + pearls + " Royal Pearls.").withStyle(x -> x.withColor(0xFF7060)));
+			openHonours(p); return;
+		}
+		if (nextRank == 1 && countPlainItem(p, Items.OBSIDIAN) < 16) {
+			p.sendOverlayMessage(Component.literal("For The Gem of Chaos, Queen Ava asks 16 obsidian as well.").withStyle(x -> x.withColor(0xFF7060)));
+			openHonours(p); return;
+		}
+		if (nextRank == 2 && countPlainItem(p, Items.CRYING_OBSIDIAN) < 8) {
+			p.sendOverlayMessage(Component.literal("For The Gem of Chaos, Queen Ava asks 8 crying obsidian as well.").withStyle(x -> x.withColor(0xFF7060)));
+			openHonours(p); return;
+		}
+		if (nextRank == 3 && countBmItem(p, "heartstone") < 2) {
+			p.sendOverlayMessage(Component.literal("For The Gem of Chaos, Queen Ava asks 2 heartstones as well.").withStyle(x -> x.withColor(0xFF7060)));
+			openHonours(p); return;
+		}
+		String gemUse = null;
+		if (nextRank == 3) {
+			for (String g : new String[]{ "gem_water", "gem_rock", "gem_fire" }) if (countBmItem(p, g) >= 1) { gemUse = g; break; }
+			if (gemUse == null) {
+				p.sendOverlayMessage(Component.literal("The last rank takes an Elemental Gem — Water, Rock, or Fire.").withStyle(x -> x.withColor(0xFF7060)));
+				openHonours(p); return;
+			}
+		}
+		if (dread > 0) {
+			setScore(s, ScoreHolder.forNameOnly("#need"), "bm.pay", dread);
+			runAs(s, p, "execute store success score #ok bm.rng run function bm:p177/pay");
+			if (score(s, ScoreHolder.forNameOnly("#ok"), "bm.rng") < 1) {
+				runAs(s, p, "function bm:p177/poor");
+				openHonours(p); return;
+			}
+		}
+		takeBmItem(p, "royal_pearl", pearls);
+		if (nextRank == 1) takePlainItem(p, Items.OBSIDIAN, 16);
+		else if (nextRank == 2) takePlainItem(p, Items.CRYING_OBSIDIAN, 8);
+		else { takeBmItem(p, "heartstone", 2); takeBmItem(p, gemUse, 1); }
+
+		vit = Math.max(vit, to); bul = Math.max(bul, to); mig = Math.max(mig, to);
+		setScore(s, p, "bm.hn_chaos", (hv / 1000) * 1000 + vit + bul * 10 + mig * 100);
+		net.blackmarket.companion.body.Honours.fresh(s);
+		p.level().playSound(null, p.blockPosition(), SoundEvents.BEACON_POWER_SELECT, SoundSource.PLAYERS, 0.85f, 1.2f);
+		if (p.level() instanceof ServerLevel sl) sl.sendParticles(ParticleTypes.END_ROD, p.getX(), p.getY() + 1.2, p.getZ(), 20, 0.4, 0.6, 0.4, 0.03);
+		p.sendSystemMessage(Component.literal("Honour " + "I".repeat(nextRank)).withStyle(x -> x.withColor(0x6AD8E8).withBold(true))
+			.append(Component.literal(" for ").withStyle(x -> x.withColor(0xAAAAAA)))
+			.append(Component.literal("The Gem of Chaos").withStyle(x -> x.withColor(COLOR).withBold(true)))
+			.append(Component.literal(": +" + (20 * to) + "% health, +" + (3 * to) + " armour, +" + (15 * to) + "% damage.").withStyle(x -> x.withColor(0xAAAAAA))));
+		sayChaos(p, "(it dips its spire, very slightly, toward the Font. A single crystal rings in tune.)");
+		openHonours(p);
+	}
+
 	/** Handles trigger codes 99650..99679 cleanly without chat spam. Returns true if handled. */
 	public static boolean handleAction(MinecraftServer s, ServerPlayer p, int code) {
 		if (code < CODE_MIN || code > CODE_MAX) return false;
@@ -1740,6 +1980,8 @@ public final class ChaosGem {
 			}
 			case CODE_MENU -> openMenu(p);
 			case CODE_WAYS -> openWays(p);
+			case CODE_HONOUR -> openHonours(p);
+			case CODE_HONOUR_UP -> tryUpgradeHonour(s, p);
 			case CODE_WARDROBE -> openWardrobe(p);
 			case CODE_SETTINGS -> openSettings(p);
 			case CODE_TAKEBACK -> {

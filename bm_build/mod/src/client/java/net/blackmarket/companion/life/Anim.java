@@ -1004,7 +1004,13 @@ public final class Anim {
 			while (up != null && !up.isEmpty() && !was.containsKey(up)) up = who.parent.get(up);   // [skirts]
 			Quaternionf q = new Quaternionf();   // [skirts]
 			if (up != null && was.containsKey(up)) q.set(was.get(up)).mul(new Quaternionf(p.to.get(up)).conjugate());   // [skirts]
-			q.mul(p.to.get(role)).mul(new Quaternionf(was.get(role)).conjugate());   // [skirts]
+			Quaternionf want = p.to.get(role);
+			// Keep seated body/skirt locked to the seat while letting non-napping SitPose followers turn their head to watch the player
+			if ("head".equals(role) && m.napAmt <= 0.5f) {
+				float ly = clamp(m.lookYaw, -45f, 45f), lp = clamp(m.lookPitch, -22f, 22f);
+				want = new Quaternionf(want).rotateY(ly * D).rotateX(lp * D);
+			}
+			q.mul(want).mul(new Quaternionf(was.get(role)).conjugate());   // [skirts]
 			m.rot.put(role, new Quaternionf().slerp(q, w));   // [skirts]
 		}   // [skirts]
 		String foot = "leg";   // [skirts]
