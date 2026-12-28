@@ -110,6 +110,7 @@ public final class Life {
 		Fiddle.stopping(); Brew.stopping(); Match.stopping();
 		Seat.stopping();   // [skirts]
 		GemSongs.stopping(); GemDraw.stopping();
+		Arms.save();
 		Boats.stopping();
 		Dreams.stopping(); Pranks.stopping(); Town.stopping();
 		Eyewear.stopping(); Accessories.stopping(); Latch.stopping(); Unwell.stopping(); Bedroll.stopping(); Forms.stopping(); Blasts.stopping(); Handover.stopping(); Away.stopping(); Bits.stopping(); Heard.save(); Chatter.stopping(); Sights.stopping(); Hearts.stopping(); Travelling.stopping(); Pearlman.stopping(); Dangers.stopping(); Gear.stopping(); Perils.stopping(); Opinions.stopping(); Homecoming.stopping(); Doubles.stopping(); Wardrobe.stopping(); Doings.stopping(); Dress.stopping(); Outdoors.stopping(); Haunts.stopping(); Trance.stopping(); Chase.stopping(); Temper.stopping(); Modes.stopping(); Squabbles.stopping(); for (S st : STATES.values()) { drop(st); if (st.lying != 0) up(st); } HomeLife.stopping(server); Bonds.save(); }
@@ -122,6 +123,7 @@ public final class Life {
 		GemSongs.init();
 		Brew.initClick();
 		HomeWear.initClick();
+		Arms.initClick();
 		Tidy.initClick();
 		RoomManager.init();
 		Barefoot.clicks();   // [feet]
@@ -138,7 +140,7 @@ public final class Life {
 		Tastes.init();
 		Rooms.init();
 		Forms.init();
-		ServerLifecycleEvents.SERVER_STARTED.register(s -> { server = s; Roster.load(s); Bonds.load(s); Heard.load(s); Rooms.load(s); });
+		ServerLifecycleEvents.SERVER_STARTED.register(s -> { server = s; Roster.load(s); Bonds.load(s); Heard.load(s); Rooms.load(s); Arms.load(s); });
 		ServerLifecycleEvents.END_DATA_PACK_RELOAD.register((s, rm, ok) -> { Roster.load(s); for (ServerPlayer p : s.getPlayerList().getPlayers()) sendRoster(p); });
 		net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.JOIN.register((h, sender, s) -> s.execute(() -> sendRoster(h.getPlayer())));
 		// (a client whose channel registers after it joined gets it then)

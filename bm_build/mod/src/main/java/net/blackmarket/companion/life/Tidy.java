@@ -177,11 +177,34 @@ final class Tidy {
 		double fl = Holidays.floor(lv, spot);
 		if (Double.isNaN(fl)) return;
 		Props.Prop old = BROOMS.remove(l); if (old != null) old.discard();
-		float yaw = l.h != null && l.h.broomYaw != 0f ? l.h.broomYaw : (spot.hashCode() & 3) * 90f;
-		Vec3 at = new Vec3(spot.getX() + 0.5, fl + 0.5, spot.getZ() + 0.5);
+		// 4.2d: If parked next to a sturdy wall, lean the broom naturally back against that wall (~14°) instead of standing rigidly upright!
+		net.minecraft.core.Direction wallDir = null;
+		for (net.minecraft.core.Direction d : net.minecraft.core.Direction.Plane.HORIZONTAL) {
+			BlockPos wb = spot.relative(d);
+			if (lv.getBlockState(wb).isFaceSturdy(lv, wb, d.getOpposite())) { wallDir = d; break; }
+		}
+		float yaw = wallDir != null ? wallDir.getOpposite().toYRot() : (l.h != null && l.h.broomYaw != 0f ? l.h.broomYaw : (spot.hashCode() & 3) * 90f);
+		double ox = wallDir != null ? wallDir.getStepX() * 0.27 : 0.0;
+		double oz = wallDir != null ? wallDir.getStepZ() * 0.27 : 0.0;
+		Vec3 at = new Vec3(spot.getX() + 0.5 + ox, fl + 0.5, spot.getZ() + 0.5 + oz);
 		Props.Prop br = Seat.prop(lv, at, yaw, Props.stack("bm:home_broom"));
-		if (br != null) { br.landed = true; BROOMS.put(l, br); }
+		if (br != null) {
+			br.landed = true;
+			if (wallDir != null) {
+				Seat.turn(br.e, new Quaternionf().rotateX((float) -Math.toRadians(14.0)), 1.0f, 0);
+			}
+			BROOMS.put(l, br);
+		}
 		BROOM_POS.put(l, spot.immutable());
+	}
+	/** 4.2d: Hold the room broom cleanly in the follower's hand (bone-glued so it never clips into Wraithfire Emma's back/waist!). */
+	private static void holdBroom(ServerLevel lv, Rooms.Live l, int ticks) {
+		if (l.prop != null && !l.prop.done) { l.prop.discard(); l.prop = null; }
+		if (l.host != null && Life.STATES.get(l.host) instanceof Life.S st) {
+			Props.Prop glued = Barefoot.glueHand(st, lv, false, Props.stack("bm:home_broom"), 0.85f, 18f, ticks);
+			if (glued != null) { l.prop = glued; return; }
+		}
+		RoomLife.hold(l, "bm:home_broom", ticks, "", false);
 	}
 
 	/** 4.1g: Multi-phase physical tidy loop (0: grab broom -> 1: walk to cleaning spot -> 2: clean -> 3: walk broom back & park). */
@@ -204,7 +227,7 @@ final class Tidy {
 				if (parked != null) parked.discard();
 				Life.gesture(f, "bow", 18, -1);
 				Life.at(f, "playsound minecraft:block.wood.hit neutral @a[distance=..10] ~ ~ ~ 0.5 1.3");
-				RoomLife.hold(l, "bm:home_broom", 400, "", false);
+				holdBroom(lv, l, 400);
 				ch.phase = 1;
 				ch.pauseUntil = Life.now + 16;
 				l.taskUntil = Life.now + 240;
@@ -234,7 +257,7 @@ final class Tidy {
 				Life.gesture(f, "stop", 0, -1);
 				if (ch.mode.equals("sweep") && ch.broomSpot != null && l.scan != null && l.scan.cells.contains(ch.broomSpot)) {
 					// Physically carry the broom back to its exact saved spot!
-					RoomLife.hold(l, "bm:home_broom", 260, "", false);
+					holdBroom(lv, l, 260);
 					ch.phase = 3;
 					l.taskUntil = Life.now + 240;
 					Life.go(st, RoomLife.beside(l, ch.broomSpot), 0.45, 0.68);
@@ -301,7 +324,11 @@ final class Tidy {
 			if (close && Habits.may(l, "ty.do") && RoomLife.say(l, near, true, "ty.do", 0.65)) Habits.did(l, "ty.do");
 			return 180;
 		}
-		if (!Care.holds(st, "sweep", "bm:home_broom", yaw, 204)) { Life.hold(st, yaw, 200); Life.gesture(l.host, "scribble", 60, -1); }
+		if (!Care.holds(st, "sweep", "bm:home_broom", yaw, 204)) {
+			Life.hold(st, yaw, 200);
+			if (l.host.level() instanceof ServerLevel lv) holdBroom(lv, l, 204);
+			Life.gesture(l.host, "scribble", 60, -1);
+		}
 		Props.Prop parked = BROOMS.get(l);
 		if (parked != null) { parked.discard(); BROOMS.remove(l); }
 		if (close && Habits.may(l, "ty.do") && RoomLife.say(l, near, true, "ty.do", 0.8)) Habits.did(l, "ty.do");

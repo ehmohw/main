@@ -911,6 +911,16 @@ public final class Anim {
 		if (who.kind.equals("biped") && fold > 0.001f && who.body != null) for (var pe : who.parent.entrySet())
 			if ((pe.getKey().contains("wing") || pe.getKey().contains("cape")) && who.body.equals(pe.getValue()))
 				m.rot.merge(pe.getKey(), new Quaternionf().rotateX(FOLD * D * fold), (a, c) -> a.mul(c));
+		// 4.2d: Fold Wraithfire/Ethereal Emma's wings gently at rest when walking/standing calmly (not carrying the player or cheering/dancing)
+		if ("emma".equals(who.key) && fold < 0.01f && !held && !host.isVehicle() && !g.startsWith("dance") && !g.equals("cheer") && !g.equals("star") && !g.equals("wave") && who.body != null) {
+			float rest = (s.flags & 64) != 0 ? 0.55f : 0.72f;
+			float breathe = 3.0f * (float) Math.sin(t * 0.055f);
+			for (var pe : who.parent.entrySet()) {
+				if (pe.getKey().contains("wing") && who.body.equals(pe.getValue())) {
+					m.rot.merge(pe.getKey(), new Quaternionf().rotateX((FOLD * 0.75f * rest + breathe) * D), (a, c) -> a.mul(c));
+				}
+			}
+		}
 		// springs: tails, capes, hair, wings, fins (a tail wags on "wag")
 		for (var spr : who.springs.entrySet()) {   // [skirts]
 			float[] st = m.spr.computeIfAbsent(spr.getKey(), k -> new float[4]);   // [skirts]

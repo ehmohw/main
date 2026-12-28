@@ -38,25 +38,98 @@ public final class Arms {
 
 	/** part: the role on its body. axis: the way it's long (sign: toward its head); at: its middle, from its model's; how long, how thick, at the body's size 1 (measured off the art) */
 	private record Kind(String part, int axis, int sign, Vector3f at, float len, float thick, boolean hangs) {}
-	private static final Map<String, Kind> KINDS = Map.of(
-		"celi", new Kind("spear", 1, 1, new Vector3f(0, 0.491f, 0), 1.96f, 0.224f, false),
-		"leo", new Kind("trident", 1, 1, new Vector3f(0, 0.436f, 0), 2.35f, 0.35f, true),
-		"demo", new Kind("scythe", 1, 1, new Vector3f(0.4875f, 0.309f, 0), 2.27f, 0.34f, true),
-		"dennis", new Kind("wrench", 1, 1, new Vector3f(0, -0.172f, -0.075f), 0.444f, 0.094f, true),
-		"neighbor", new Kind("baton", 2, -1, new Vector3f(0, -0.019f, -0.231f), 0.488f, 0.088f, true),
-		"capshun", new Kind("tool", 0, 1, new Vector3f(0.066f, -0.066f, 0), 0.531f, 0.03f, true),
-		"tul", new Kind("gun", 2, -1, new Vector3f(0.0156f, -0.031f, -0.272f), 1.83f, 0.37f, false),
-		"chef", new Kind("ladle", 1, 1, new Vector3f(0, -0.1125f, 0), 0.425f, 0.1375f, true),
-		"lightbringer", new Kind("staff", 1, 1, new Vector3f(0, 0.297f, 0), 2.04f, 0.1125f, false),
-		"sovereign", new Kind("weapon", 2, -1, new Vector3f(0, 0, -0.59f), 1.63f, 0.08f, true));
+	private static final Map<String, Kind> KINDS = Map.ofEntries(
+		Map.entry("emma", new Kind("armr", 2, -1, new Vector3f(0, 0, 0), 1.916f, 0.16f, false)),
+		Map.entry("celi", new Kind("spear", 1, 1, new Vector3f(0, 0.491f, 0), 1.96f, 0.224f, false)),
+		Map.entry("leo", new Kind("trident", 1, 1, new Vector3f(0, 0.436f, 0), 2.35f, 0.35f, true)),
+		Map.entry("demo", new Kind("scythe", 1, 1, new Vector3f(0.4875f, 0.309f, 0), 2.27f, 0.34f, true)),
+		Map.entry("dennis", new Kind("wrench", 1, 1, new Vector3f(0, -0.172f, -0.075f), 0.444f, 0.094f, true)),
+		Map.entry("neighbor", new Kind("baton", 2, -1, new Vector3f(0, -0.019f, -0.231f), 0.488f, 0.088f, true)),
+		Map.entry("capshun", new Kind("tool", 0, 1, new Vector3f(0.066f, -0.066f, 0), 0.531f, 0.03f, true)),
+		Map.entry("tul", new Kind("gun", 2, -1, new Vector3f(0.0156f, -0.031f, -0.272f), 1.83f, 0.37f, false)),
+		Map.entry("chef", new Kind("ladle", 1, 1, new Vector3f(0, -0.1125f, 0), 0.425f, 0.1375f, true)),
+		Map.entry("lightbringer", new Kind("staff", 1, 1, new Vector3f(0, 0.297f, 0), 2.04f, 0.1125f, false)),
+		Map.entry("sovereign", new Kind("weapon", 2, -1, new Vector3f(0, 0, -0.59f), 1.63f, 0.08f, true)));
 
-	private static final class At { long day = -1; boolean want, up; int next; Spot spot; Props.Prop p; TamableAnimal f; }
+	private static String weaponLabel(String key) {
+		return switch (key) {
+			case "emma" -> "Emma's Battle Axe";
+			case "celi" -> "Celi's Spear";
+			case "leo" -> "Leo's Trident";
+			case "demo" -> "Democratus's Scythe";
+			case "dennis" -> "Dennis's Wrench";
+			case "neighbor" -> "Neighbor's Baton";
+			case "capshun" -> "Capshun's Pencil";
+			case "tul" -> "Tullius's Blaster";
+			case "chef" -> "Chef's Ladle";
+			case "lightbringer" -> "Lightbringer's Staff";
+			case "sovereign" -> "Sovereign's Blade";
+			default -> key + "'s Weapon";
+		};
+	}
+	private static boolean isEmmaWraithArm(Display.ItemDisplay d) {
+		if (d == null) return false;
+		var id = ((ItemDisplayAccess) d).bm$item().get(DataComponents.ITEM_MODEL);
+		if (id == null || !id.getNamespace().equals("bm")) return false;
+		String p = id.getPath();
+		return p.startsWith("ew") && (p.endsWith("_armr") || p.endsWith("_armr_free"));
+	}
+
+	/** 4.2d: Persisted player-chosen weapon placement spots (owner|key -> dim, kind, pos, side). */
+	private static final class SavedSpot { String dim = ""; int kind; long pos; String side = "north"; }
+	private static Map<String, SavedSpot> SAVED = new HashMap<>();
+	private static java.nio.file.Path file;
+	private static boolean dirty;
+	private static final com.google.gson.Gson GSON = new com.google.gson.GsonBuilder().setPrettyPrinting().create();
+	static void load(net.minecraft.server.MinecraftServer s) {
+		file = s.getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT).resolve("data").resolve("bmcompanion_arms.json");
+		SAVED = new HashMap<>(); dirty = false;
+		try {
+			if (java.nio.file.Files.exists(file)) {
+				var type = new com.google.gson.reflect.TypeToken<Map<String, SavedSpot>>() {}.getType();
+				Map<String, SavedSpot> loaded = GSON.fromJson(java.nio.file.Files.readString(file), type);
+				if (loaded != null) SAVED = loaded;
+			}
+		} catch (Exception e) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: saved arm spots didn't load: {}", e.toString()); }
+	}
+	static void save() {
+		if (!dirty || file == null) return;
+		try {
+			java.nio.file.Files.createDirectories(file.getParent());
+			java.nio.file.Path tmp = file.resolveSibling(file.getFileName() + ".tmp");
+			java.nio.file.Files.writeString(tmp, GSON.toJson(SAVED));
+			java.nio.file.Files.move(tmp, file, java.nio.file.StandardCopyOption.REPLACE_EXISTING, java.nio.file.StandardCopyOption.ATOMIC_MOVE);
+			dirty = false;
+		} catch (Exception e) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: saved arm spots didn't save: {}", e.toString()); }
+	}
+	private static Spot savedSpot(ServerLevel lv, Rooms.Live l) {
+		SavedSpot ss = SAVED.get(l.r.owner + "|" + l.r.key);
+		if (ss == null || !ss.dim.equals(lv.dimension().identifier().toString())) return null;
+		BlockPos base = BlockPos.of(ss.pos);
+		Direction side = Direction.byName(ss.side);
+		if (side == null || !side.getAxis().isHorizontal()) side = Direction.NORTH;
+		List<BlockPos> cells = ss.kind == 2 ? List.of(base.immutable(), base.above().immutable()) : List.of(base.immutable());
+		Spot sp = new Spot(ss.kind, cells, side);
+		return stands(lv, sp) ? sp : null;
+	}
+	private static void rememberSpot(ServerLevel lv, Rooms.Live l, Spot sp) {
+		SavedSpot ss = new SavedSpot();
+		ss.dim = lv.dimension().identifier().toString();
+		ss.kind = sp.kind;
+		ss.pos = sp.cells.get(0).asLong();
+		ss.side = sp.side.getName();
+		SAVED.put(l.r.owner + "|" + l.r.key, ss);
+		dirty = true;
+		save();
+	}
+
+	private static final class At { long day = -1; boolean want, up; int next; Spot spot; Props.Prop p; Interaction hit; TamableAnimal f; }
 	/** kind 0: on a shelf, 1: on the wall, 2: against it. cells: what it's in front of (or on); side: the way it faces, out from the wall */
 	private record Spot(int kind, List<BlockPos> cells, Direction side) {}
 	private static final Map<Rooms.Live, At> ALL = new HashMap<>();
 	static boolean has(String key) { return KINDS.containsKey(key); }
-	static void stopping() { ALL.values().forEach(Arms::down); ALL.clear(); }
-	private static void down(At a) { if (a.p != null) a.p.discard(); a.p = null; a.spot = null; a.up = false; }
+	static void stopping() { save(); ALL.values().forEach(Arms::down); ALL.clear(); }
+	private static void down(At a) { if (a.p != null) a.p.discard(); a.p = null; if (a.hit != null && !a.hit.isRemoved()) a.hit.discard(); a.hit = null; a.spot = null; a.up = false; }
 	/** (Rooms.scan, Decor.clear) that's somebody's weapon there: nothing else goes on it */
 	static boolean kept(BlockPos b) { for (At a : ALL.values()) if (a.up && a.spot.cells.contains(b)) return true; return false; }
 
@@ -74,6 +147,9 @@ public final class Arms {
 		return s.kind != 2 || lv.getBlockState(s.cells.get(0).below()).isFaceSturdy(lv, s.cells.get(0).below(), Direction.UP);
 	}
 	private static Spot spot(ServerLevel lv, Rooms.Live l, Kind k, float size) {
+		// 4.2d: Always honor the player's saved weapon placement spot first!
+		Spot saved = savedSpot(lv, l);
+		if (saved != null) return saved;
 		BlockPos home = new BlockPos(l.r.x, l.r.y, l.r.z), best = null;
 		if (k.len * size > 0.8f) for (BlockPos c : l.scan.cells) if (shelf(lv, c) && !lv.getBlockState(c.below()).isFaceSturdy(lv, c.below(), Direction.UP) && !kept(c) && (best == null || c.asLong() < best.asLong())) best = c.immutable();
 		if (best != null) return new Spot(0, List.of(best), lv.getBlockState(best).getValue(ShelfBlock.FACING));
@@ -120,10 +196,116 @@ public final class Arms {
 		double back = 0.5 - thick / 2 - 0.015, y = c.y; if (s.kind == 0) { back = 0.13; y += 0.02; }
 		if (s.kind == 2) { back = 0.5 - 0.015 - thick / 2 - len / 2 * Math.sin(lean); y = s.cells.get(0).getY() + len / 2 * Math.cos(lean) + thick / 2 * Math.sin(lean); }
 		c = new Vec3(c.x - s.side.getStepX() * back, y, c.z - s.side.getStepZ() * back).subtract(Seat.turned(q.transform(mid).mul(z), s.side.toYRot()));
-		ItemStack it = real(arm); if (it.isEmpty()) return false;
+		ItemStack it = l.r.key.equals("emma") ? Props.stack("bm:suit_emma_axe") : real(arm); if (it.isEmpty()) return false;
 		a.p = Seat.prop(lv, c, s.side.toYRot(), it.copy()); if (a.p == null) return false;
 		a.p.landed = true; Seat.turn(a.p.e, q, z, 0); a.spot = s; a.up = true;
+		if (a.hit != null && !a.hit.isRemoved()) a.hit.discard();
+		var hb = net.minecraft.world.entity.EntityTypes.INTERACTION.create(lv, net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);
+		if (hb != null) {
+			hb.addTag("bm.armbox");
+			hb.setPos(c.x, Math.max(s.cells.get(0).getY(), c.y - 0.55), c.z);
+			hb.setWidth(0.55f); hb.setHeight(s.kind == 2 ? 1.55f : 0.75f);
+			lv.addFreshEntity(hb);
+			a.hit = hb;
+		}
 		return true;
+	}
+	/** 4.2d: Players can right-click placed follower weapons to pick them up, move them (saved persistently!), or hand them back to the follower at home. */
+	static void initClick() {
+		net.fabricmc.fabric.api.event.player.UseEntityCallback.EVENT.register((player, level, hand, target, hit) -> {
+			if (level.isClientSide() || hand != net.minecraft.world.InteractionHand.MAIN_HAND || !(player instanceof ServerPlayer p) || p.isSpectator() || !(level instanceof ServerLevel lv)) return net.minecraft.world.InteractionResult.PASS;
+			ItemStack held = p.getMainHandItem();
+			var cd = held.get(DataComponents.CUSTOM_DATA);
+			if (cd != null && cd.copyTag().contains("bmarm")) {
+				var tag = cd.copyTag();
+				String owner = tag.getStringOr("owner", ""), key = tag.getStringOr("key", "");
+				for (var e : ALL.entrySet()) {
+					Rooms.Live l = e.getKey(); At a = e.getValue();
+					if (l.host == null || !l.r.owner.equals(owner) || !l.r.key.equals(key) || l.host.level() != lv) continue;
+					boolean hitIt = l.host == target || target.getVehicle() == l.host || (target instanceof Interaction && target.distanceToSqr(l.host) < 2.6 * 2.6);
+					if (!hitIt) continue;
+					if (!p.getAbilities().instabuild) held.shrink(1);
+					down(a);
+					a.want = false;
+					a.next = Life.now + 6000 + Rooms.rnd(6000); // 5-10 minutes before putting it away again
+					Life.gesture(l.host, "nod", 24, p.getId());
+					Life.at(l.host, "playsound minecraft:item.armor.equip_iron neutral @a[distance=..12] ~ ~ ~ 0.65 1.15");
+					p.sendOverlayMessage(net.minecraft.network.chat.Component.literal("Handed " + weaponLabel(key) + " back to " + l.info().name() + ".").withColor(0x8AE08A));
+					return net.minecraft.world.InteractionResult.SUCCESS;
+				}
+				return net.minecraft.world.InteractionResult.PASS;
+			}
+			if (target instanceof Interaction inter && inter.entityTags().contains("bm.armbox") && held.isEmpty()) {
+				for (var e : ALL.entrySet()) {
+					Rooms.Live l = e.getKey(); At a = e.getValue();
+					if (a.hit != inter || !a.up || !l.r.owner.equals(p.getUUID().toString())) continue;
+					ItemStack icon = a.p != null && a.p.e != null ? ((ItemDisplayAccess) a.p.e).bm$item().copy() : Props.stack("minecraft:iron_sword");
+					icon.set(DataComponents.CUSTOM_NAME, net.minecraft.network.chat.Component.literal(weaponLabel(l.r.key)).withColor(0xFFE08A));
+					var tag = new net.minecraft.nbt.CompoundTag();
+					tag.putString("bmarm", l.r.key); tag.putString("owner", l.r.owner); tag.putString("key", l.r.key);
+					icon.set(DataComponents.CUSTOM_DATA, net.minecraft.world.item.component.CustomData.of(tag));
+					down(a);
+					a.want = true;
+					a.next = Life.now + 12000;
+					Decor.give(p, icon);
+					Life.at(p, "playsound minecraft:item.armor.equip_iron neutral @a[distance=..10] ~ ~ ~ 0.6 1.25");
+					p.sendOverlayMessage(net.minecraft.network.chat.Component.literal("Picked up " + weaponLabel(l.r.key) + " — right-click a wall/shelf to save its spot, or hand it back!").withColor(0xFFE08A));
+					return net.minecraft.world.InteractionResult.SUCCESS;
+				}
+			}
+			return net.minecraft.world.InteractionResult.PASS;
+		});
+		net.fabricmc.fabric.api.event.player.UseBlockCallback.EVENT.register((player, level, hand, hit) -> {
+			if (level.isClientSide() || hand != net.minecraft.world.InteractionHand.MAIN_HAND || !(player instanceof ServerPlayer p) || p.isSpectator() || !(level instanceof ServerLevel lv)) return net.minecraft.world.InteractionResult.PASS;
+			ItemStack held = p.getMainHandItem();
+			var cd = held.get(DataComponents.CUSTOM_DATA);
+			if (cd == null || !cd.copyTag().contains("bmarm")) return net.minecraft.world.InteractionResult.PASS;
+			var tag = cd.copyTag();
+			String owner = tag.getStringOr("owner", ""), key = tag.getStringOr("key", "");
+			if (!owner.equals(p.getUUID().toString())) return net.minecraft.world.InteractionResult.PASS;
+			Rooms.Live l = null;
+			for (Rooms.Live x : Rooms.LIVE.values()) if (x.r.owner.equals(owner) && x.r.key.equals(key) && x.r.dim.equals(lv.dimension().identifier().toString())) { l = x; break; }
+			if (l == null || l.host == null) return net.minecraft.world.InteractionResult.PASS;
+			Kind k = KINDS.get(key);
+			if (k == null) return net.minecraft.world.InteractionResult.PASS;
+			Display.ItemDisplay arm = Seat.part(l.host, k.part);
+			if (arm == null) return net.minecraft.world.InteractionResult.PASS;
+			BlockPos clicked = hit.getBlockPos();
+			Direction face = hit.getDirection();
+			Spot sp = null;
+			if (shelf(lv, clicked)) {
+				sp = new Spot(0, List.of(clicked.immutable()), lv.getBlockState(clicked).getValue(ShelfBlock.FACING));
+			} else if (face.getAxis().isHorizontal()) {
+				BlockPos front = clicked.relative(face);
+				if (lv.getBlockState(front.below()).isFaceSturdy(lv, front.below(), Direction.UP) && wall(lv, front, face) && wall(lv, front.above(), face)) {
+					sp = new Spot(2, List.of(front.immutable(), front.above().immutable()), face);
+				} else if (wall(lv, front, face)) {
+					sp = new Spot(1, List.of(front.immutable()), face);
+				}
+			} else if (face == Direction.UP) {
+				BlockPos front = clicked.above();
+				for (Direction d : Direction.Plane.HORIZONTAL) {
+					if (wall(lv, front, d) && wall(lv, front.above(), d)) {
+						sp = new Spot(2, List.of(front.immutable(), front.above().immutable()), d);
+						break;
+					}
+				}
+			}
+			if (sp == null) {
+				p.sendOverlayMessage(net.minecraft.network.chat.Component.literal("Try clicking an empty shelf or a clear wall spot.").withColor(0xF0A0A0));
+				return net.minecraft.world.InteractionResult.SUCCESS;
+			}
+			At a = ALL.computeIfAbsent(l, x -> new At());
+			down(a);
+			if (put(lv, l, a, k, arm, sp)) {
+				rememberSpot(lv, l, sp);
+				a.want = true; a.next = Life.now + 1200;
+				if (!p.getAbilities().instabuild) held.shrink(1);
+				Life.at(p, "playsound minecraft:block.wood.place neutral @a[distance=..10] ~ ~ ~ 0.6 1.2");
+				p.sendOverlayMessage(net.minecraft.network.chat.Component.literal("Saved " + weaponLabel(key) + "'s spot!").withColor(0x8AE08A));
+			}
+			return net.minecraft.world.InteractionResult.SUCCESS;
+		});
 	}
 	private static float size(Display.ItemDisplay arm) { float s = DisplayAccess.bm$transformation(arm.getEntityData()).scale().x(); return s > 0.3f && s < 2.5f ? s : 0.9f; }
 
@@ -138,7 +320,7 @@ public final class Arms {
 		if (!a.want) { a.next = Life.now + 200; if (near.distanceTo(l.host) > 26) { down(a); return false; } }
 		if (!Life.free(st) || st.moveTo != null || !l.task.isEmpty()) return false;
 		Display.ItemDisplay arm = Seat.part(l.host, k.part);
-		if (arm == null) { a.next = Life.now + 600; return false; }
+		if (arm == null || (l.r.key.equals("emma") && !isEmmaWraithArm(arm))) { a.next = Life.now + 600; return false; }
 		if (a.want) { a.spot = spot(lv, l, k, size(arm)); if (a.spot == null) { a.next = Life.now + 1200; return false; } if (near.distanceTo(l.host) > 26) { put(lv, l, a, k, arm, a.spot); return false; } }
 		BlockPos c = a.spot.cells.get(a.spot.cells.size() / 2), floor = null; double bd = 1e9;
 		for (BlockPos b : l.scan.stands) { if (a.spot.kind == 2 && b.equals(a.spot.cells.get(0))) continue; double d = Vec3.atBottomCenterOf(b).distanceToSqr(Vec3.atCenterOf(c).add(a.spot.side.getStepX() * 0.6, -1.2, a.spot.side.getStepZ() * 0.6)); if (d < bd) { bd = d; floor = b; } }
@@ -190,6 +372,19 @@ public final class Arms {
 			if (l.host.level() != level || !(Bodies.of(l.host) instanceof Bodies.Body)) continue;
 			Display.ItemDisplay d = Seat.part(l.host, KINDS.get(l.r.key).part);
 			if (d == null) continue;
+			if (l.r.key.equals("emma")) {
+				// 4.2d: Swap Emma's Wraithfire armr model <-> armr_free (never touches her normal dress!)
+				if (!isEmmaWraithArm(d)) continue;
+				var id = ((ItemDisplayAccess) d).bm$item().get(DataComponents.ITEM_MODEL);
+				String p = id.getPath();
+				if (a.up && !p.endsWith("_free")) {
+					String freeModel = p + "_free";
+					if (Seat.has(freeModel)) { HID.put(d.getId(), ((ItemDisplayAccess) d).bm$item().copy()); ((ItemDisplayAccess) d).bm$set(Seat.as(d, freeModel)); }
+				} else if (!a.up && p.endsWith("_free") && HID.remove(d.getId()) instanceof ItemStack was) {
+					((ItemDisplayAccess) d).bm$set(was);
+				}
+				continue;
+			}
 			if (a.up && !gone(d)) { HID.put(d.getId(), ((ItemDisplayAccess) d).bm$item().copy()); ((ItemDisplayAccess) d).bm$set(Seat.as(d, GONE)); }
 			else if (!a.up && gone(d) && HID.remove(d.getId()) instanceof ItemStack was) ((ItemDisplayAccess) d).bm$set(was);
 		}
