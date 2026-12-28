@@ -524,6 +524,44 @@ final class Moments {
 
 	static boolean holdingUmbrella(TamableAnimal f) { GearHold g = UMBRELLAS.get(f); return g != null && !g.stowing && g.prop != null && g.prop.e != null && !g.prop.e.isRemoved(); }
 	static boolean holdingLantern(TamableAnimal f) { GearHold g = LANTERNS.get(f); return g != null && !g.stowing && g.prop != null && g.prop.e != null && !g.prop.e.isRemoved(); }
+	static boolean umbrellaLeft(TamableAnimal f) { GearHold g = UMBRELLAS.get(f); return g != null && !g.stowing && "arml".equals(g.boneRole); }
+	static boolean lanternLeft(TamableAnimal f) { GearHold g = LANTERNS.get(f); return g != null && !g.stowing && "arml".equals(g.boneRole); }
+
+	/** 4.1k: Exhaustive per-follower hand occupancy audit so umbrellas/lanterns never clip through held weapons, tools, or dual-wielded gear. */
+	private static final Set<String> RIGHT_WEAPON_ROLES = Set.of("spear", "trident", "scythe", "ladle", "wrench", "tool", "staff", "baton", "weapon", "gun", "firer", "fxh");
+	private static final Set<String> LEFT_WEAPON_ROLES = Set.of("harpoon", "firel");
+	private static final Set<String> RIGHT_WEAPON_KEYS = Set.of("celi", "leo", "demo", "chef", "dennis", "capshun", "kettle", "lightbringer", "neighbor", "sovereign", "cecil", "ashur", "tul", "vexis");
+	private static final Set<String> BOTH_HANDS_BUSY_KEYS = Set.of("ashur", "tul");
+	static boolean rightHandBusy(TamableAnimal f, String key) {
+		if (key.equals("emma") && Life.hovering(f)) return true;
+		if (RIGHT_WEAPON_KEYS.contains(key)) {
+			// Leo & Celi stow weapons when in casual wear? Check live parts first; fall back to key only when weapon part is present or built-in (cecil)
+			if (key.equals("cecil")) return true;
+			for (String wr : RIGHT_WEAPON_ROLES) if (Seat.part(f, wr) != null) return true;
+			return key.equals("celi") && f.level() instanceof ServerLevel lv && f.getOwnerReference() != null && !HomeWear.out(lv, f, f.getOwnerReference().getUUID().toString(), key);
+		}
+		for (String wr : RIGHT_WEAPON_ROLES) if (Seat.part(f, wr) != null) return true;
+		return false;
+	}
+	static boolean leftHandBusy(TamableAnimal f, String key) {
+		if (BOTH_HANDS_BUSY_KEYS.contains(key)) return true;
+		for (String wl : LEFT_WEAPON_ROLES) if (Seat.part(f, wl) != null) return true;
+		return false;
+	}
+	/** Choose the free hand bone ("armr", "arml", or null if both hands are occupied). */
+	private static String pickFreeHand(TamableAnimal f, String key, boolean preferLeft) {
+		boolean rBusy = rightHandBusy(f, key), lBusy = leftHandBusy(f, key);
+		boolean hasR = Seat.part(f, "armr") != null, hasL = Seat.part(f, "arml") != null;
+		if (preferLeft) {
+			if (hasL && !lBusy) return "arml";
+			if (hasR && !rBusy) return "armr";
+		} else {
+			if (hasR && !rBusy) return "armr";
+			if (hasL && !lBusy) return "arml";
+		}
+		if (!hasR && !hasL) return "body";
+		return null;
+	}
 
 	private static String umbrellaModel(String key) {
 		return "bm:gear_umbrella_" + switch (key) {
@@ -638,14 +676,14 @@ final class Moments {
 			if (!UMBRELLA.contains(st.r.key) || gearBlocked(st) || !exposedToRain(level, st.f.blockPosition())) continue;
 			keep.add(st.f);
 			GearHold u = UMBRELLAS.get(st.f);
-			boolean wraithLeft = st.r.key.equals("emma") && Life.hovering(st.f) && Seat.part(st.f, "arml") != null;
-			String role = wraithLeft ? "arml" : (Seat.part(st.f, "armr") != null ? "armr" : "body");
+			String role = pickFreeHand(st.f, st.r.key, false);
+			if (role == null) continue;
 			net.minecraft.world.entity.Display.ItemDisplay bone = Seat.part(st.f, role);
 			boolean stale = u == null || u.prop == null || u.prop.e == null || u.prop.e.isRemoved() || !role.equals(u.boneRole) || (bone != null && u.prop.bone != bone);
 			if (stale) {
 				if (u != null && u.prop != null) u.prop.discard();
 				String mod = umbrellaModel(st.r.key);
-				// Pivoted at handle grip; offset outward from holding hand (mirrored to arml in Emma's Wraithfire/Ethereal form so her right-hand axe stays unobstructed)
+				// Pivoted at handle grip; offset outward from the chosen free hand (mirrored for arml so right-hand weapons stay unobstructed)
 				float x = role.equals("arml") ? 0.14f : role.equals("armr") ? -0.14f : -0.38f;
 				float y = role.equals("body") ? 0.24f : -0.34f;
 				float z = role.equals("body") ? 0.22f : 0.14f;
@@ -667,10 +705,18 @@ final class Moments {
 		java.util.Set<TamableAnimal> keep = new java.util.HashSet<>();
 		if (!away) for (Life.S st : crew) {
 			if (RoomLife.petLike(st.r.key) || !Care.can(st) || gearBlocked(st) || !needsLantern(level, st.f)) continue;
-			keep.add(st.f);
 			boolean hasUmb = holdingUmbrella(st.f);
-			if (hasUmb && st.r.key.equals("emma") && Life.hovering(st.f)) continue;
-			String wantRole = hasUmb && Seat.part(st.f, "arml") != null ? "arml" : (Seat.part(st.f, "armr") != null ? "armr" : "body");
+			GearHold umbHold = hasUmb ? UMBRELLAS.get(st.f) : null;
+			String wantRole;
+			if (hasUmb && umbHold != null && "armr".equals(umbHold.boneRole)) {
+				wantRole = !leftHandBusy(st.f, st.r.key) && Seat.part(st.f, "arml") != null ? "arml" : null;
+			} else if (hasUmb && umbHold != null && "arml".equals(umbHold.boneRole)) {
+				wantRole = !rightHandBusy(st.f, st.r.key) && Seat.part(st.f, "armr") != null ? "armr" : null;
+			} else {
+				wantRole = pickFreeHand(st.f, st.r.key, false);
+			}
+			if (wantRole == null) continue;
+			keep.add(st.f);
 			GearHold lt = LANTERNS.get(st.f);
 			net.minecraft.world.entity.Display.ItemDisplay bone = Seat.part(st.f, wantRole);
 			boolean stale = lt == null || lt.prop == null || lt.prop.e == null || lt.prop.e.isRemoved() || !wantRole.equals(lt.boneRole) || (bone != null && lt.prop.bone != bone);

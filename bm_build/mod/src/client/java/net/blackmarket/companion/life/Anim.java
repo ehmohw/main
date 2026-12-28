@@ -823,9 +823,10 @@ public final class Anim {
 		}
 		// (3.6e, the owner: "Leo's trident clips into his body when he waves" - mirror single-hand gestures onto the free hand when holding a weapon, umbrella, or lantern)
 		boolean umb = (s.flags & 2048) != 0, lnt = (s.flags & 4096) != 0;
-		boolean umbLeft = umb && (s.flags & 64) != 0 && who.key.equals("emma");
+		boolean umbLeft = umb && (s.flags & 8192) != 0;
+		boolean lntLeft = lnt && (s.flags & 16384) != 0;
 		if (!quad && !g.isEmpty()) {
-			boolean rh = (umb && !umbLeft) || lnt, lh = umbLeft || m.byRole.containsKey("harpoon") || (umb && lnt);
+			boolean rh = (umb && !umbLeft) || (lnt && !lntLeft), lh = umbLeft || lntLeft || m.byRole.containsKey("harpoon");
 			for (String h : HELD) if (m.byRole.containsKey(h)) { rh = true; break; }
 			if (WORKOUT.contains(g)) rh = lh = false;
 			if (rh || lh) switch (g) {
@@ -841,14 +842,14 @@ public final class Anim {
 				}
 			}
 		}
-		// 4.1d: Keep umbrella / lantern carry arm poses active across non-workout gestures so glued umbrellas/lanterns never tilt awkwardly (4.1j: mirror to arml for Wraithfire/Ethereal Emma)
+		// 4.1d/4.1k: Keep umbrella / lantern carry arm poses active on whichever free hand actually holds them
 		if (!quad && sp == null && sitA < 0.01f && !sleep && !WORKOUT.contains(g)) {
 			if (umb) {
 				if (umbLeft) al.identity().rotateX(-74 * D).rotateZ(8 * D);
 				else ar.identity().rotateX(-74 * D).rotateZ(-8 * D);
 			}
-			if (lnt && !umbLeft) {
-				if (umb) al.identity().rotateX(-56 * D).rotateZ(8 * D);
+			if (lnt) {
+				if (lntLeft) al.identity().rotateX(-56 * D).rotateZ(8 * D);
 				else ar.identity().rotateX(-56 * D).rotateZ(-6 * D);
 			}
 		}

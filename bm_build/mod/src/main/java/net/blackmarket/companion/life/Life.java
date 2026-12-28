@@ -268,8 +268,10 @@ public final class Life {
 		if (st.lying != 0) fl |= st.lying == 1 ? 128 : 256;
 		if (now < st.already) fl |= 512;
 		if (st.edge && st.act.equals("seat") && st.stage >= 1) fl |= 1024;                           // (its legs are over the edge of something: Lounge)
-		if (Moments.holdingUmbrella(f)) fl |= 2048;                                                 // (right hand holds 3D umbrella upright)
-		if (Moments.holdingLantern(f)) fl |= 4096;                                                  // (outstretched hand holds 3D handheld lantern)
+		if (Moments.holdingUmbrella(f)) fl |= 2048;                                                 // (holds 3D umbrella upright)
+		if (Moments.holdingLantern(f)) fl |= 4096;                                                  // (holds 3D handheld lantern)
+		if (Moments.umbrellaLeft(f)) fl |= 8192;                                                    // (4.1k: umbrella held in left hand arml)
+		if (Moments.lanternLeft(f)) fl |= 16384;                                                    // (4.1k: lantern held in left hand arml)
 		boolean sittingNow = (fl & 1) != 0;
 		if (sittingNow && (st.flags & 1) == 0 && !Cushions.seated(st)) {
 			// (3.5j: cancel any leftover standalone gesture like Touch.pet's "lean" the instant a follower sits!)
