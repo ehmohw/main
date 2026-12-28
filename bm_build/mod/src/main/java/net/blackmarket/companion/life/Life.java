@@ -424,7 +424,7 @@ public final class Life {
 	}
 	static void letGo(S st) { st.holdTill = 0; }
 	/** asleep, sat down, holding a pose or busy with something: it's not going anywhere, whatever wants it to */
-	static boolean rooted(S st) { return !st.f.isRemoved() && !st.f.isPassenger() && st.f.getTarget() == null && (st.lying != 0 || !st.sat.isEmpty() && now < st.satEnds - SitPose.UP || Care.on(st) || Lounge.on(st) || Barefoot.posed(st.f) || Footwear.swapping(st.f) || FootSpa.active(st.f) || Trance.active(st.f) || st.f.isInSittingPose() && st.moveTo == null || steady(st) && st.moveTo == null); }
+	static boolean rooted(S st) { return !st.f.isRemoved() && !st.f.isPassenger() && !st.f.entityTags().contains("bm.emcar") && st.f.getTarget() == null && (st.lying != 0 || !st.sat.isEmpty() && now < st.satEnds - SitPose.UP || Care.on(st) || Lounge.on(st) || Barefoot.posed(st.f) || Footwear.swapping(st.f) || FootSpa.active(st.f) || Trance.active(st.f) || st.f.isInSittingPose() && st.moveTo == null || steady(st) && st.moveTo == null); }
 	/**
 	 * The owner: "I've seen followers gliding around whilst sleeping and doing other things, often sliding without even walking". Whatever it was (following a stand nobody sees, a shove from somebody going by, a push from the pack), it all came to this: something moved a body that wasn't
 	 * walking. So it's put back, before anybody's told it moved. Only a jump of more than a couple of blocks is meant (it's been fetched, or put somewhere)

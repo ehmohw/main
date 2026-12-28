@@ -289,7 +289,7 @@ public final class HomeWear {
 				var bioHolder = lv.getBiome(f.blockPosition());
 				if (bioHolder.value().getBaseTemperature() < 0.15f) return false;
 				String bio = bioHolder.unwrapKey().map(k -> k.identifier().getPath()).orElse("");
-				if (bio.contains("beach") && (key.equals("leo") || key.equals("celi"))) return true;
+				if ((bio.contains("beach") || bio.contains("dappled_forest")) && (key.equals("leo") || key.equals("celi"))) return true;
 			}
 		}
 		return mode.equals("on") || WAS_ON.contains(owner + "|" + key);

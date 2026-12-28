@@ -69,10 +69,57 @@ public final class Chase {
 	static void tick(MinecraftServer s) {
 		ON.entrySet().removeIf(e -> { if (s.getPlayerList().getPlayer(e.getKey()) != null) return false; e.getValue().f.setNoGravity(false); down(e.getValue()); return true; });
 		for (ServerPlayer p : s.getPlayerList().getPlayers()) {
+			tickCarry(p);
 			On o = ON.get(p.getUUID());
 			if (o == null) { if (Life.now % 5 == 0) start(s, p); continue; }
 			if (!fly(s, p, o)) { down(o); ON.remove(p.getUUID()); LAST.put(p.getUUID(), Life.now); }
 		}
+	}
+
+	/** 4.1j: Happy Ghast-style smooth 3D flight when riding Wraithfire Emma ("Fly with me"). */
+	private static void tickCarry(ServerPlayer p) {
+		if (!(p.getVehicle() instanceof TamableAnimal f) || !f.isAlive() || !f.entityTags().contains("bm.emcar")) return;
+		if (!f.entityTags().contains("bm.emwfs") || !(f.level() instanceof net.minecraft.server.level.ServerLevel lv)) return;
+		f.setNoGravity(true);
+		f.resetFallDistance();
+		f.getNavigation().stop();
+		float yaw = p.getYRot();
+		f.setYRot(yaw); f.setYBodyRot(yaw); f.setYHeadRot(yaw);
+		var inp = p.getLastClientInput();
+		Vec3 want = Vec3.ZERO;
+		if (inp.forward()) {
+			// Full 3D look vector just like Happy Ghast flight: look up/down while holding W to climb/descend smoothly
+			want = want.add(Vec3.directionFromRotation(p.getXRot(), yaw));
+		}
+		if (inp.backward()) {
+			want = want.add(Vec3.directionFromRotation(0f, yaw).scale(-0.55));
+		}
+		if (inp.left() || inp.right()) {
+			Vec3 right = Vec3.directionFromRotation(0f, yaw + 90f);
+			want = want.add(right.scale(inp.right() ? 0.5 : -0.5));
+		}
+		if (want.lengthSqr() > 1e-4) {
+			double maxSpeed = 0.48;
+			double len = want.length();
+			if (len > 1.0) want = want.scale(1.0 / len);
+			want = want.scale(maxSpeed);
+		}
+		if (inp.jump()) {
+			want = new Vec3(want.x, Math.max(want.y, 0.30), want.z);
+		}
+		if (want.y > 0 && !lv.noBlockCollision(f, f.getBoundingBox().move(0, 0.28, 0))) {
+			want = new Vec3(want.x, 0, want.z);
+		}
+		Vec3 cur = f.getDeltaMovement();
+		double lerp = want.lengthSqr() > 1e-4 ? 0.28 : 0.22;
+		Vec3 next = new Vec3(
+			cur.x + (want.x - cur.x) * lerp,
+			cur.y + (want.y - cur.y) * lerp,
+			cur.z + (want.z - cur.z) * lerp
+		);
+		if (next.lengthSqr() < 1e-4 && want.lengthSqr() < 1e-4) next = Vec3.ZERO;
+		f.setDeltaMovement(next);
+		f.needsSync = true;
 	}
 
 	private static void start(MinecraftServer s, ServerPlayer p) {

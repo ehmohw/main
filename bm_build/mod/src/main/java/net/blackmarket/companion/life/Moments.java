@@ -638,19 +638,24 @@ final class Moments {
 			if (!UMBRELLA.contains(st.r.key) || gearBlocked(st) || !exposedToRain(level, st.f.blockPosition())) continue;
 			keep.add(st.f);
 			GearHold u = UMBRELLAS.get(st.f);
-			String role = Seat.part(st.f, "armr") != null ? "armr" : "body";
+			boolean wraithLeft = st.r.key.equals("emma") && Life.hovering(st.f) && Seat.part(st.f, "arml") != null;
+			String role = wraithLeft ? "arml" : (Seat.part(st.f, "armr") != null ? "armr" : "body");
 			net.minecraft.world.entity.Display.ItemDisplay bone = Seat.part(st.f, role);
-			boolean stale = u == null || u.prop == null || u.prop.e == null || u.prop.e.isRemoved() || (bone != null && u.prop.bone != bone);
+			boolean stale = u == null || u.prop == null || u.prop.e == null || u.prop.e.isRemoved() || !role.equals(u.boneRole) || (bone != null && u.prop.bone != bone);
 			if (stale) {
 				if (u != null && u.prop != null) u.prop.discard();
 				String mod = umbrellaModel(st.r.key);
-				// Pivoted at handle grip; offset outward from right hand & tilted slightly away so the handle clears her face while canopy stays overhead!
-				float x = role.equals("armr") ? -0.14f : -0.38f, y = role.equals("armr") ? -0.34f : 0.24f, z = role.equals("armr") ? 0.14f : 0.22f;
-				float rx = role.equals("armr") ? 74f : 0f, rDeg = role.equals("armr") ? -8f : 0f, sc = 0.92f;
+				// Pivoted at handle grip; offset outward from holding hand (mirrored to arml in Emma's Wraithfire/Ethereal form so her right-hand axe stays unobstructed)
+				float x = role.equals("arml") ? 0.14f : role.equals("armr") ? -0.14f : -0.38f;
+				float y = role.equals("body") ? 0.24f : -0.34f;
+				float z = role.equals("body") ? 0.22f : 0.14f;
+				float rx = role.equals("body") ? 0f : 74f;
+				float rDeg = role.equals("arml") ? 8f : role.equals("armr") ? -8f : 0f;
+				float sc = 0.92f;
 				Props.Prop p = glueToBone(level, st.f, role, mod, x, y, z, 0.05f, rx, rDeg);
 				if (p != null) {
 					UMBRELLAS.put(st.f, new GearHold(p, role, mod, x, y, z, sc, rx, rDeg, Life.now));
-					if (Life.now >= st.gestureEnds) Life.gesture(st.f, "pocket_r", GEAR_ANIM, -1);
+					if (Life.now >= st.gestureEnds) Life.gesture(st.f, role.equals("arml") ? "pocket_l" : "pocket_r", GEAR_ANIM, -1);
 				}
 			}
 		}
@@ -664,6 +669,7 @@ final class Moments {
 			if (RoomLife.petLike(st.r.key) || !Care.can(st) || gearBlocked(st) || !needsLantern(level, st.f)) continue;
 			keep.add(st.f);
 			boolean hasUmb = holdingUmbrella(st.f);
+			if (hasUmb && st.r.key.equals("emma") && Life.hovering(st.f)) continue;
 			String wantRole = hasUmb && Seat.part(st.f, "arml") != null ? "arml" : (Seat.part(st.f, "armr") != null ? "armr" : "body");
 			GearHold lt = LANTERNS.get(st.f);
 			net.minecraft.world.entity.Display.ItemDisplay bone = Seat.part(st.f, wantRole);

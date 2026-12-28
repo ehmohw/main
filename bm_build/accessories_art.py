@@ -305,12 +305,47 @@ def generate_straw_hat_texture(path):
     write_png_rgba(path, w, h, buf)
 
 
+def _tbox(els, x1, y1, z1, x2, y2, z2, uv_top, uv_side, uv_bot=None, r=None, shade=True):
+    if uv_bot is None:
+        uv_bot = uv_side
+    faces = {
+        'up': {'uv': uv_top, 'texture': '#p'},
+        'down': {'uv': uv_bot, 'texture': '#p'},
+        'north': {'uv': uv_side, 'texture': '#p'},
+        'south': {'uv': uv_side, 'texture': '#p'},
+        'east': {'uv': uv_side, 'texture': '#p'},
+        'west': {'uv': uv_side, 'texture': '#p'},
+    }
+    el = {
+        'from': [round(min(x1, x2), 3), round(min(y1, y2), 3), round(min(z1, z2), 3)],
+        'to': [round(max(x1, x2), 3), round(max(y1, y2), 3), round(max(z1, z2), 3)],
+        'faces': faces,
+    }
+    if not shade:
+        el['shade'] = False
+    if r:
+        el['rotation'] = r
+    els.append(el)
+
+
 def build_beret():
-    b = Builder()
-    b.box(2.6, 7.7, 2.6, 13.4, 8.9, 13.4, 'crimson')      # headband
-    b.box(1.4, 8.9, 1.8, 14.6, 11.5, 14.2, 'red', rot('z', -8, [8, 9, 8]))  # puffy tilted beret
-    b.box(7.3, 11.4, 7.3, 8.7, 12.8, 8.7, 'crimson', rot('z', -8, [8, 9, 8]))  # little top stem
-    return b.els
+    """4.1j: Sculpted Parisian wool-felt beret using dedicated 64x64 brushed felt texture (bm:block/acc_beret)."""
+    els = []
+    UV_FELT = [0.2, 0.2, 7.8, 7.8]
+    UV_SIDE = [8.2, 0.2, 15.8, 7.8]
+    UV_BAND = [0.2, 8.2, 7.8, 15.8]
+    UV_UNDER = [8.2, 8.2, 15.8, 15.8]
+    # Snug fitted ribbed band
+    _tbox(els, 2.35, 7.6, 2.35, 13.65, 8.85, 13.65, UV_UNDER, UV_BAND, UV_UNDER)
+    # Multi-tier puffy angled beret dome (clean silhouette without boxy corners)
+    _tbox(els, 1.55, 8.75, 1.85, 14.45, 10.35, 14.15, UV_FELT, UV_SIDE, UV_UNDER, rot('z', -7, [8, 9.0, 8]))
+    _tbox(els, 1.05, 9.05, 2.65, 14.95, 10.25, 13.35, UV_FELT, UV_SIDE, UV_UNDER, rot('z', -7, [8, 9.0, 8]))
+    _tbox(els, 2.65, 9.05, 1.35, 13.35, 10.25, 14.65, UV_FELT, UV_SIDE, UV_UNDER, rot('z', -7, [8, 9.0, 8]))
+    _tbox(els, 2.25, 10.25, 2.55, 13.75, 11.45, 13.45, UV_FELT, UV_SIDE, UV_UNDER, rot('z', -7, [8, 9.0, 8]))
+    _tbox(els, 3.65, 11.35, 3.85, 12.35, 12.05, 12.15, UV_FELT, UV_SIDE, UV_UNDER, rot('z', -7, [8, 9.0, 8]))
+    # Classic little felt top stem
+    _tbox(els, 7.35, 11.95, 7.35, 8.65, 13.15, 8.65, UV_BAND, UV_BAND, UV_BAND, rot('z', -7, [8, 9.0, 8]))
+    return els
 
 
 def build_cap():
@@ -526,18 +561,103 @@ def build_bandana():
 
 
 def build_cloak(main_mat, trim_mat, clasp_mat):
-    b = Builder()
-    # fitted shoulder mantle hugging collar (hollow center)
-    b.box(2.2, 7.2, 4.0, 13.8, 9.0, 5.2, main_mat)        # front collar
-    b.box(2.2, 7.2, 10.8, 13.8, 9.0, 12.2, main_mat)      # back shoulder
-    b.box(2.2, 7.2, 5.2, 3.8, 9.0, 10.8, main_mat)        # right shoulder
-    b.box(12.2, 7.2, 5.2, 13.8, 9.0, 10.8, main_mat)      # left shoulder
-    b.box(4.8, 7.1, 3.8, 11.2, 8.5, 4.6, trim_mat)        # front trim band
-    b.box(7.0, 7.2, 3.5, 9.0, 8.6, 4.2, clasp_mat)        # brooch clasp
-    # flowing back cape hanging right behind torso (+Z)
-    b.box(2.8, -0.8, 11.2, 13.2, 7.6, 12.4, main_mat, rot('x', 6, [8, 7.6, 11.6]))
-    b.box(2.8, -1.2, 11.1, 13.2, -0.2, 12.5, trim_mat, rot('x', 6, [8, 7.6, 11.6]))
-    return b.els
+    """4.1j: Draped curved shoulder mantle + 3-tier flowing pleated back cape using dedicated woven wool/velvet textures."""
+    els = []
+    UV_CLOTH = [0.2, 0.2, 7.8, 7.8]
+    UV_PLEAT = [8.2, 0.2, 15.8, 7.8]
+    UV_TRIM = [0.2, 8.2, 7.8, 15.8]
+    UV_CLASP = [8.2, 8.2, 15.8, 15.8]
+    # Soft curved shoulder mantle that hugs shoulders downward (no flat plank sticking out the chest!)
+    _tbox(els, 2.3, 6.9, 10.6, 13.7, 8.6, 12.4, UV_CLOTH, UV_PLEAT, UV_CLOTH)     # back collar yoke
+    _tbox(els, 1.9, 6.5, 4.4, 4.1, 8.4, 11.2, UV_CLOTH, UV_PLEAT, UV_CLOTH, rot('z', 14, [3.2, 8.1, 8]))   # draped right shoulder
+    _tbox(els, 11.9, 6.5, 4.4, 14.1, 8.4, 11.2, UV_CLOTH, UV_PLEAT, UV_CLOTH, rot('z', -14, [12.8, 8.1, 8]))  # draped left shoulder
+    # Tapered slim front lapels & clasp cord hugging collarbone cleanly
+    _tbox(els, 3.2, 6.8, 4.1, 6.3, 8.1, 4.9, UV_CLOTH, UV_TRIM, UV_CLOTH, rot('x', 8, [4.8, 7.8, 4.5]))
+    _tbox(els, 9.7, 6.8, 4.1, 12.8, 8.1, 4.9, UV_CLOTH, UV_TRIM, UV_CLOTH, rot('x', 8, [11.2, 7.8, 4.5]))
+    _tbox(els, 6.1, 6.95, 4.05, 9.9, 7.65, 4.65, UV_TRIM, UV_TRIM, UV_TRIM)
+    _tbox(els, 7.1, 6.75, 3.85, 8.9, 7.85, 4.4, UV_CLASP, UV_CLASP, UV_CLASP)
+    # 3-tier flowing pleated back cape (+Z)
+    _tbox(els, 2.6, 2.6, 11.2, 13.4, 7.2, 12.5, UV_CLOTH, UV_PLEAT, UV_CLOTH, rot('x', 5, [8, 7.2, 11.8]))
+    _tbox(els, 2.1, -0.6, 11.6, 13.9, 3.0, 12.8, UV_CLOTH, UV_PLEAT, UV_CLOTH, rot('x', 8, [8, 7.2, 11.8]))
+    _tbox(els, 1.9, -1.6, 11.55, 14.1, -0.5, 12.85, UV_TRIM, UV_TRIM, UV_TRIM, rot('x', 8, [8, 7.2, 11.8]))
+    return els
+
+
+def generate_fabric_texture(path, base_rgb, hi_rgb, dk_rgb, trim_rgb, clasp_rgb, seed, mode='felt'):
+    """Generate crisp 64x64 procedural fabric textures (4 quadrants: main weave, pleated/side, trim/band, clasp/under)."""
+    import random
+    w, h = 64, 64
+    buf = bytearray(w * h * 4)
+    rng = random.Random(seed)
+
+    def put(x, y, rgb):
+        o = (y * w + x) * 4
+        buf[o] = max(0, min(255, int(rgb[0])))
+        buf[o + 1] = max(0, min(255, int(rgb[1])))
+        buf[o + 2] = max(0, min(255, int(rgb[2])))
+        buf[o + 3] = 255
+
+    def mix(c1, c2, t):
+        return (c1[0] + (c2[0] - c1[0]) * t, c1[1] + (c2[1] - c1[1]) * t, c1[2] + (c2[2] - c1[2]) * t)
+
+    # Top-left (0..32, 0..32): main wool/felt/velvet weave
+    for y in range(32):
+        for x in range(32):
+            j = rng.uniform(-9, 9)
+            if mode == 'felt':
+                d = ((x - 15.5) ** 2 + (y - 15.5) ** 2) ** 0.5 / 22.0
+                c = mix(hi_rgb, dk_rgb, min(1.0, d * 0.85))
+                if (x + y * 3) % 5 == 0:
+                    c = mix(c, hi_rgb, 0.14)
+            elif mode == 'knit':
+                rib = (x % 4) in (1, 2)
+                stitch = (x + y) % 2 == 0
+                c = mix(hi_rgb, base_rgb, 0.35) if rib else dk_rgb
+                if stitch:
+                    c = mix(c, base_rgb, 0.25)
+            else:
+                twill = (x + y) % 4
+                c = hi_rgb if twill == 0 else (base_rgb if twill in (1, 2) else dk_rgb)
+            put(x, y, (c[0] + j, c[1] + j, c[2] + j))
+
+    # Top-right (32..64, 0..32): pleated / shadowed side weave
+    for y in range(32):
+        v = 1.04 - 0.16 * (y / 31.0)
+        for lx in range(32):
+            j = rng.uniform(-7, 7)
+            fold = 0.18 if (lx % 8) in (2, 3) else (-0.18 if (lx % 8) in (6, 7) else 0.0)
+            c = mix(base_rgb, hi_rgb, fold) if fold >= 0 else mix(base_rgb, dk_rgb, -fold)
+            if (y % 4 == 0) and (lx % 2 == 0):
+                c = mix(c, dk_rgb, 0.16)
+            put(32 + lx, y, (c[0] * v + j, c[1] * v + j, c[2] * v + j))
+
+    # Bottom-left (0..32, 32..64): stitched trim / headband / border
+    for ly in range(32):
+        for x in range(32):
+            j = rng.uniform(-6, 6)
+            c = trim_rgb
+            if ly in (3, 4, 27, 28) and (x % 3 != 0):
+                c = mix(trim_rgb, hi_rgb, 0.45)
+            elif ly in (0, 1, 30, 31):
+                c = mix(trim_rgb, dk_rgb, 0.4)
+            elif (x + ly) % 6 == 0:
+                c = mix(trim_rgb, (255, 255, 255), 0.10)
+            put(x, 32 + ly, (c[0] + j, c[1] + j, c[2] + j))
+
+    # Bottom-right (32..64, 32..64): embossed clasp / shadowed lining
+    for ly in range(32):
+        for lx in range(32):
+            j = rng.uniform(-5, 5)
+            dx, dy = abs(lx - 15.5), abs(ly - 15.5)
+            if mode == 'felt':
+                c = mix(dk_rgb, (24, 14, 18), 0.35) if (lx + ly) % 2 == 0 else dk_rgb
+            else:
+                border = max(dx, dy) > 10
+                gem = dx + dy < 7
+                c = mix(clasp_rgb, (255, 255, 240), 0.35) if gem else (mix(clasp_rgb, (40, 30, 20), 0.35) if border else clasp_rgb)
+            put(32 + lx, 32 + ly, (c[0] + j, c[1] + j, c[2] + j))
+
+    write_png_rgba(path, w, h, buf)
 
 
 # ------------------------------------------------------------------------------------------------ 5. HAIR ACCENTS (base at y=8.0)
@@ -853,7 +973,15 @@ def apply(root):
 
     # write dedicated textured assets
     generate_straw_hat_texture(os.path.join(A, 'textures', 'block', 'acc_straw_hat.png'))
-    CUSTOM_TEX = {'hat_sun_hat': 'bm:block/acc_straw_hat'}
+    generate_fabric_texture(os.path.join(A, 'textures', 'block', 'acc_beret.png'), (192, 44, 54), (228, 78, 86), (132, 22, 34), (118, 20, 32), (82, 14, 24), 4110, mode='felt')
+    generate_fabric_texture(os.path.join(A, 'textures', 'block', 'acc_forest_cape.png'), (48, 108, 60), (76, 144, 82), (28, 68, 38), (128, 82, 44), (206, 152, 74), 4111, mode='wool')
+    generate_fabric_texture(os.path.join(A, 'textures', 'block', 'acc_royal_cloak.png'), (116, 56, 168), (156, 94, 212), (72, 32, 114), (228, 186, 68), (255, 228, 124), 4112, mode='wool')
+    CUSTOM_TEX = {
+        'hat_sun_hat': 'bm:block/acc_straw_hat',
+        'hat_beret': 'bm:block/acc_beret',
+        'scarf_forest_cape': 'bm:block/acc_forest_cape',
+        'scarf_royal_cloak': 'bm:block/acc_royal_cloak',
+    }
 
     for key, fn in ITEMS.items():
         tex = CUSTOM_TEX.get(key, 'bm:block/accessories')

@@ -430,6 +430,7 @@ public final class Accessories {
 		if (slot == Slot.BACK && lying) return true;
 		if (slot == Slot.BUDDY && lying) return true;
 		if (slot == Slot.SCARF && lying && (key.equals("scarf_royal_cloak") || key.equals("scarf_forest_cape"))) return true;
+		if (slot == Slot.SCARF && (key.equals("scarf_royal_cloak") || key.equals("scarf_forest_cape")) && Life.hovering(f)) return true;
 		return false;
 	}
 
@@ -457,14 +458,34 @@ public final class Accessories {
 		float rightX = -big[3];
 
 		float x = cx, y = topY, z = cz, s;
+		String fKey = r.key;
 		switch (slot) {
 			case HAT -> {
 				float w = Math.max(wx, dz);
 				boolean sun = key.equals("hat_sun_hat");
-				s = w * (sun ? 1.20f : 1.14f);
+				boolean beret = key.equals("hat_beret");
+				float scaleMul = switch (fKey) {
+					case "leo" -> sun ? 1.24f : 1.18f;
+					case "emma", "celi" -> sun ? 1.22f : 1.16f;
+					default -> sun ? 1.20f : 1.14f;
+				};
+				s = w * scaleMul;
 				boolean flatHead = r.kind.equals("quad") || r.kind.equals("fish") || r.kind.equals("bird");
-				float drop = flatHead ? hy * 0.03f : hy * (sun ? 0.14f : 0.10f);
+				// Per-follower vertical & Z seating so hats rest naturally on hair without sinking through bangs/spikes
+				float drop = flatHead ? hy * 0.03f : switch (fKey) {
+					case "leo" -> hy * (beret ? -0.02f : 0.01f);
+					case "emma" -> hy * (sun ? 0.06f : beret ? 0.01f : 0.04f);
+					case "celi" -> hy * (sun ? 0.06f : beret ? 0.01f : 0.04f);
+					default -> hy * (sun ? 0.09f : beret ? 0.02f : 0.06f);
+				};
+				float zShift = switch (fKey) {
+					case "celi" -> 0.03f;
+					case "emma" -> 0.02f;
+					case "leo" -> 0.01f;
+					default -> 0f;
+				};
 				y = topY - drop;
+				z = cz + zShift;
 			}
 			case HAIR -> {
 				float w = Math.max(wx, dz);
@@ -483,9 +504,29 @@ public final class Accessories {
 				z = backZ - 0.008f;
 			}
 			case SCARF -> {
-				// Inner ring is 0.55 x 0.375 -> hugs real torso collar snugly
-				s = Math.max(0.42f, Math.min(1.05f, Math.max(wx / 0.53f, dz / 0.36f)));
-				y = topY - 0.03f;
+				// Per-follower collar mantle fitting so scarves/capes sit snugly on shoulders without chest-shelf clipping
+				boolean cloak = key.equals("scarf_royal_cloak") || key.equals("scarf_forest_cape");
+				float baseS = Math.max(0.42f, Math.min(1.05f, Math.max(wx / 0.51f, dz / 0.34f)));
+				float sMul = switch (fKey) {
+					case "leo" -> cloak ? 1.08f : 1.04f;
+					case "celi" -> cloak ? 0.96f : 0.95f;
+					case "emma" -> cloak ? 0.98f : 0.96f;
+					default -> 1.0f;
+				};
+				float yOff = switch (fKey) {
+					case "leo" -> cloak ? 0.02f : 0.00f;
+					case "celi" -> cloak ? 0.03f : 0.01f;
+					case "emma" -> cloak ? 0.01f : -0.01f;
+					default -> -0.01f;
+				};
+				float zOff = switch (fKey) {
+					case "celi" -> cloak ? -0.03f : -0.02f;
+					case "leo" -> cloak ? -0.02f : -0.01f;
+					default -> cloak ? -0.015f : 0f;
+				};
+				s = Math.max(0.40f, Math.min(1.12f, baseS * sMul));
+				y = topY + yOff;
+				z = cz + zOff;
 			}
 			case WRIST -> {
 				float w = Math.max(wx, dz);
