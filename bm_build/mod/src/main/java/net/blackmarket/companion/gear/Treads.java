@@ -38,7 +38,9 @@ public final class Treads {
 	private static final String TAG_NO_LAUNCH = "bm_nolaunch";
 	private static final String TAG_NO_STEP = "bm_nostep";
 	private static final String TAG_NO_CROWN = "bm_nocrownact";
+	private static final String TAG_NO_NOVA = "bm_nonova";
 	private static final Set<String> CROWNS = Set.of("apophiss_crown", "apo_true_crown", "apo_unbound_crown");
+	private static final Set<String> NOVA_ARMOR = Set.of("conq_helmet", "conq_chestplate", "conq_leggings");
 
 	private static boolean isWings(ItemStack it) {
 		if (it.isEmpty()) return false;
@@ -54,6 +56,11 @@ public final class Treads {
 		if (it.isEmpty()) return false;
 		String id = ChaosGem.bmId(it);
 		return id != null && CROWNS.contains(id);
+	}
+	private static boolean isNovaArmor(ItemStack it) {
+		if (it.isEmpty()) return false;
+		String id = ChaosGem.bmId(it);
+		return id != null && NOVA_ARMOR.contains(id);
 	}
 	private static boolean flag(ItemStack it, String key) {
 		CustomData cd = it.get(DataComponents.CUSTOM_DATA);
@@ -98,10 +105,17 @@ public final class Treads {
 			}
 			if (isCrown(held)) {
 				boolean off = toggleFlag(held, TAG_NO_CROWN);
-				setStatusLore(held, "Fang & mid-air jump: ", off ? "Fang & mid-air jump: OFF" : "Fang & mid-air jump: ON", off ? 0xFF8888 : 0x8AE08A);
-				p.sendOverlayMessage(Component.literal(off ? "Crown fang attack & mid-air jump: OFF" : "Crown fang attack & mid-air jump: ON").withColor(off ? 0xFFAA88 : 0x8AE08A));
+				setStatusLore(held, "Fang, jump & nova: ", off ? "Fang, jump & nova: OFF" : "Fang, jump & nova: ON", off ? 0xFF8888 : 0x8AE08A);
+				p.sendOverlayMessage(Component.literal(off ? "Crown fangs, mid-air jump & Wither/Solar Nova: OFF" : "Crown fangs, mid-air jump & Wither/Solar Nova: ON").withColor(off ? 0xFFAA88 : 0x8AE08A));
 				level.playSound(null, p.blockPosition(), SoundEvents.UI_BUTTON_CLICK.value(), SoundSource.PLAYERS, 0.7f, off ? 0.85f : 1.2f);
 				if (!off) p.removeTag("bm.uwsk");
+				return InteractionResult.SUCCESS;
+			}
+			if (isNovaArmor(held)) {
+				boolean off = toggleFlag(held, TAG_NO_NOVA);
+				setStatusLore(held, "Wither/Solar Nova: ", off ? "Wither/Solar Nova: OFF" : "Wither/Solar Nova: ON", off ? 0xFF8888 : 0x8AE08A);
+				p.sendOverlayMessage(Component.literal(off ? "Wither/Solar Nova: OFF" : "Wither/Solar Nova: ON").withColor(off ? 0xFFAA88 : 0x8AE08A));
+				level.playSound(null, p.blockPosition(), SoundEvents.UI_BUTTON_CLICK.value(), SoundSource.PLAYERS, 0.7f, off ? 0.85f : 1.2f);
 				return InteractionResult.SUCCESS;
 			}
 			return InteractionResult.PASS;
@@ -122,6 +136,15 @@ public final class Treads {
 			if (crj != null) sb.resetSinglePlayerScore(p, crj);
 			// Suppress Unbound Crown mid-air sneak wingbeat lift cleanly without triggering chat spam
 			p.addTag("bm.uwsk");
+		}
+		// 4.1q: Suppress Hollow King's Regalia Wither Nova / Solar Nova (bm.rgu) if any worn piece has it disabled
+		boolean noNova = (isCrown(head) && flag(head, TAG_NO_CROWN))
+			|| (isNovaArmor(head) && flag(head, TAG_NO_NOVA))
+			|| (isNovaArmor(chest) && flag(chest, TAG_NO_NOVA))
+			|| (isNovaArmor(p.getItemBySlot(EquipmentSlot.LEGS)) && flag(p.getItemBySlot(EquipmentSlot.LEGS), TAG_NO_NOVA));
+		if (noNova) {
+			Objective rgu = sb.getObjective("bm.rgu");
+			if (rgu != null) sb.getOrCreatePlayerScore(p, rgu).set(0);
 		}
 	}
 
