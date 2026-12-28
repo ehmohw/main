@@ -1,7 +1,7 @@
 package net.blackmarket.venues;
 
-import com.mojang.brigadier.arguments.IntegerArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
+import net.minecraft.commands.arguments.IntegerArgument;
+import net.minecraft.commands.arguments.StringArgument;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
@@ -38,76 +38,76 @@ public final class BMVenues implements ModInitializer {
 				.executes(ctx -> { if (ctx.getSource().getEntity() instanceof ServerPlayer p) VenueMenu.openList(p); return 1; })
 				.then(Commands.literal("list").executes(ctx -> { if (ctx.getSource().getEntity() instanceof ServerPlayer p) VenueMenu.openList(p); return 1; }))
 				.then(Commands.literal("wallet").executes(ctx -> { if (ctx.getSource().getEntity() instanceof ServerPlayer p) VenueMenu.openWallet(p); return 1; }))
-				.then(Commands.literal("open").then(Commands.argument("idx", IntegerArgumentType.integer(0)).executes(ctx -> {
+				.then(Commands.literal("open").then(Commands.argument("idx", IntegerArgument.integer(0)).executes(ctx -> {
 					if (ctx.getSource().getEntity() instanceof ServerPlayer p) {
-						VenueData.Venue v = at(p, IntegerArgumentType.getInteger(ctx, "idx"));
+						VenueData.Venue v = at(p, IntegerArgument.getInteger(ctx, "idx"));
 						if (v != null) VenueMenu.openVenue(p, v);
 					}
 					return 1;
 				})))
-				.then(Commands.literal("toggle").then(Commands.argument("idx", IntegerArgumentType.integer(0)).executes(ctx -> {
+				.then(Commands.literal("toggle").then(Commands.argument("idx", IntegerArgument.integer(0)).executes(ctx -> {
 					if (ctx.getSource().getEntity() instanceof ServerPlayer p) {
-						VenueData.Venue v = at(p, IntegerArgumentType.getInteger(ctx, "idx"));
+						VenueData.Venue v = at(p, IntegerArgument.getInteger(ctx, "idx"));
 						if (v != null) { v.open = !v.open; VenueData.dirty = true; VenueMenu.openVenue(p, v); }
 					}
 					return 1;
 				})))
-				.then(Commands.literal("tip").then(Commands.argument("idx", IntegerArgumentType.integer(0)).executes(ctx -> {
+				.then(Commands.literal("tip").then(Commands.argument("idx", IntegerArgument.integer(0)).executes(ctx -> {
 					if (ctx.getSource().getEntity() instanceof ServerPlayer p) {
-						VenueData.Venue v = at(p, IntegerArgumentType.getInteger(ctx, "idx"));
+						VenueData.Venue v = at(p, IntegerArgument.getInteger(ctx, "idx"));
 						if (v != null) { Economy.tipVenue(p, v); VenueMenu.openVenue(p, v); }
 					}
 					return 1;
 				})))
-				.then(Commands.literal("donate").then(Commands.argument("idx", IntegerArgumentType.integer(0)).executes(ctx -> {
+				.then(Commands.literal("donate").then(Commands.argument("idx", IntegerArgument.integer(0)).executes(ctx -> {
 					if (ctx.getSource().getEntity() instanceof ServerPlayer p) {
-						VenueData.Venue v = at(p, IntegerArgumentType.getInteger(ctx, "idx"));
+						VenueData.Venue v = at(p, IntegerArgument.getInteger(ctx, "idx"));
 						if (v != null) { Economy.donateChurch(p, v); VenueMenu.openVenue(p, v); }
 					}
 					return 1;
 				})))
-				.then(Commands.literal("celebrate").then(Commands.argument("idx", IntegerArgumentType.integer(0)).executes(ctx -> {
+				.then(Commands.literal("celebrate").then(Commands.argument("idx", IntegerArgument.integer(0)).executes(ctx -> {
 					if (ctx.getSource().getEntity() instanceof ServerPlayer p) {
-						VenueData.Venue v = at(p, IntegerArgumentType.getInteger(ctx, "idx"));
+						VenueData.Venue v = at(p, IntegerArgument.getInteger(ctx, "idx"));
 						if (v != null) Centerpiece.celebrate(p, v);
 					}
 					return 1;
 				})))
-				.then(Commands.literal("shop").then(Commands.argument("idx", IntegerArgumentType.integer(0)).executes(ctx -> {
+				.then(Commands.literal("shop").then(Commands.argument("idx", IntegerArgument.integer(0)).executes(ctx -> {
 					if (ctx.getSource().getEntity() instanceof ServerPlayer p) {
-						int idx = IntegerArgumentType.getInteger(ctx, "idx");
+						int idx = IntegerArgument.getInteger(ctx, "idx");
 						VenueData.Venue v = at(p, idx);
 						if (v != null) VenueMenu.openShop(p, v, idx);
 					}
 					return 1;
 				})))
 				.then(Commands.literal("buy")
-					.then(Commands.argument("idx", IntegerArgumentType.integer(0))
-						.then(Commands.argument("offer", IntegerArgumentType.integer(0)).executes(ctx -> {
+					.then(Commands.argument("idx", IntegerArgument.integer(0))
+						.then(Commands.argument("offer", IntegerArgument.integer(0)).executes(ctx -> {
 							if (ctx.getSource().getEntity() instanceof ServerPlayer p) {
-								int idx = IntegerArgumentType.getInteger(ctx, "idx");
+								int idx = IntegerArgument.getInteger(ctx, "idx");
 								VenueData.Venue v = at(p, idx);
-								if (v != null) { Economy.buyOffer(p, v, IntegerArgumentType.getInteger(ctx, "offer")); VenueMenu.openShop(p, v, idx); }
+								if (v != null) { Economy.buyOffer(p, v, IntegerArgument.getInteger(ctx, "offer")); VenueMenu.openShop(p, v, idx); }
 							}
 							return 1;
 						}))))
-				.then(Commands.literal("schedule").then(Commands.argument("idx", IntegerArgumentType.integer(0)).executes(ctx -> {
+				.then(Commands.literal("schedule").then(Commands.argument("idx", IntegerArgument.integer(0)).executes(ctx -> {
 					if (ctx.getSource().getEntity() instanceof ServerPlayer p) {
-						int idx = IntegerArgumentType.getInteger(ctx, "idx");
+						int idx = IntegerArgument.getInteger(ctx, "idx");
 						VenueData.Venue v = at(p, idx);
 						if (v != null) VenueMenu.openSchedule(p, v, idx);
 					}
 					return 1;
 				})))
 				.then(Commands.literal("work")
-					.then(Commands.argument("idx", IntegerArgumentType.integer(0))
-						.then(Commands.argument("follower", StringArgumentType.word())
-							.then(Commands.argument("day", IntegerArgumentType.integer(0, 6)).executes(ctx -> {
+					.then(Commands.argument("idx", IntegerArgument.integer(0))
+						.then(Commands.argument("follower", StringArgument.word())
+							.then(Commands.argument("day", IntegerArgument.integer(0, 6)).executes(ctx -> {
 								if (ctx.getSource().getEntity() instanceof ServerPlayer p) {
-									int idx = IntegerArgumentType.getInteger(ctx, "idx");
+									int idx = IntegerArgument.getInteger(ctx, "idx");
 									VenueData.Venue v = at(p, idx);
 									if (v != null) {
-										String msg = WorkStations.toggleWorkDay(p, v, StringArgumentType.getString(ctx, "follower"), IntegerArgumentType.getInteger(ctx, "day"));
+										String msg = WorkStations.toggleWorkDay(p, v, StringArgument.getString(ctx, "follower"), IntegerArgument.getInteger(ctx, "day"));
 										p.sendOverlayMessage(Component.literal(msg).withColor(0xFFE08A));
 										VenueMenu.openSchedule(p, v, idx);
 									}
