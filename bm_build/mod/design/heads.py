@@ -9,7 +9,7 @@ import render as R
 
 RP = 'out_p2/BlackMarket_RP'
 MODEL = {'emma': 'emma3d'}
-VIEW = {'pxemma': 'back', 'pxcecil': 'back', 'rex': (90, 10)}            # (their faces are on the other side)
+VIEW = {'pxemma': 'back', 'pxcecil': 'back', 'pxleo': 'back', 'rex': (90, 10)}            # (their faces are on the other side)
 # who: (top, bottom, middle across) - shares of the whole doll's height and width
 CROP = {
     'apo': (0, .55, .5), 'ashur': (0, .52, .5), 'ava': (0, .52, .5), 'batty': (0, .62, .5), 'bender': (0, .66, .5), 'bloo': (0, .52, .5),
