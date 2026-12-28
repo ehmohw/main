@@ -143,7 +143,11 @@ public final class Pets {
 			here.add(u);
 			boolean foe = m instanceof Enemy;
 			cage |= foe && l.h.pets.containsKey(u);
-			if (l.h.pets.containsKey(u)) { if (m.hasCustomName() && !m.getCustomName().getString().equals(l.h.pets.get(u))) { l.h.pets.put(u, m.getCustomName().getString()); Rooms.dirty = true; } continue; }
+			if (l.h.pets.containsKey(u)) {
+				if (m.isCustomNameVisible() && (m.entityTags().contains(KEPT) || m.entityTags().contains("bm.named"))) m.setCustomNameVisible(false);
+				if (m.hasCustomName() && !m.getCustomName().getString().equals(l.h.pets.get(u))) { l.h.pets.put(u, m.getCustomName().getString()); Rooms.dirty = true; }
+				continue;
+			}
 			// (loose, that's no pet yet)
 			if (foe && !caged(l, m)) { if (may && kind(m).equals(WANTS.get(l.r.key)) && !l.met.contains(u) && Words.say(near, l.host, Rooms.with(Dangers.word(l.r.key, "pt.loose"), "{pet}", a(kind(m))), Chatter.Kind.ANSWER, "surprised", "point")) { l.met.add(u); return true; } continue; }
 			if (l.h.pets.size() >= 8) continue;
@@ -188,7 +192,7 @@ public final class Pets {
 	}
 
 	private static void keep(Live l, Mob m, String name, boolean tag) {
-		if (tag) { m.setCustomName(Component.literal(name)); m.setCustomNameVisible(true); }
+		if (tag) { m.setCustomName(Component.literal(name)); m.setCustomNameVisible(false); }
 		if (tag || m.hasCustomName()) m.setPersistenceRequired();
 		m.removeTag(WANTED); m.addTag(KEPT); m.addTag("bm.named");
 		l.h.pets.put(m.getUUID().toString(), name);

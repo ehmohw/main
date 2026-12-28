@@ -1763,16 +1763,19 @@ public final class Rooms {
 			Vec3 to = spot(l);
 			Trips.forget(l);
 			if (l.remoteVisit) {
-				// 4.1e: Off-screen long-distance visitor departs cleanly without loading their home chunk!
-				if (t < 1900 && !Trips.unseen(lv, f.position())) {
-					if (o != null && o.scan != null && st != null && st.moveTo == null) Life.go(st, Vec3.atBottomCenterOf(new BlockPos(o.r.x, o.r.y, o.r.z)), 0.5, 0.7);
+				// 4.1e/4.3i: Off-screen long-distance visitor departs cleanly without looping inside the absent host's room!
+				if (t < 1650 && !Trips.unseen(lv, f.position())) {
+					if (o != null && o.scan != null && st != null && st.moveTo == null) {
+						Vec3 door = Vec3.atBottomCenterOf(new BlockPos(o.r.x, o.r.y, o.r.z));
+						Life.go(st, door, 0.5, 0.7);
+					}
 					return;
 				}
 				away(l);
-				l.visiting = null; l.remoteVisit = false; l.outside = 0; l.quit = false;
+				l.visiting = null; l.remoteVisit = false; l.snoop = false; l.outside = 0; l.quit = false;
 				return;
 			}
-			l.visiting = null; l.outside = 0; l.quit = false;
+			l.snoop = false; l.visiting = null; l.outside = 0; l.quit = false;
 			if (st != null) { Life.end(st); l.homing = true; } else if (l.anchor != null) l.anchor.setPos(to.x, to.y, to.z);
 			return;
 		}
@@ -1896,8 +1899,8 @@ public final class Rooms {
 		String name = info(o.r.key).name();
 		if (!l.arrived) {
 			int in = Trips.on(lv, l, st, o.scan, false);
-			if (in == 0) { l.visitAt = Life.now; return; }
-			if (in < 0) { l.visiting = null; l.h.calls = Math.max(0, l.h.calls - 1); Life.end(st); l.homing = true; return; }
+			if (in == 0) { if (t > 1200) { l.snoop = false; l.visiting = null; l.h.calls = Math.max(0, l.h.calls - 1); Life.end(st); l.homing = true; } return; }
+			if (in < 0) { l.snoop = false; l.visiting = null; l.h.calls = Math.max(0, l.h.calls - 1); Life.end(st); l.homing = true; return; }
 			l.arrived = true; l.visitAt = Life.now - 300; st.moveTo = null;
 			if (close && !Chatter.hushed(near)) Words.say(near, f, with(Objects.requireNonNullElse(Dangers.word(l.r.key, "sn.in"), ""), "{other}", name), Chatter.Kind.PACK, "", "tilt");
 			return;
