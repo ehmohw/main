@@ -56,6 +56,7 @@ public final class Chase {
 
 	/** (Ticks: ...and has run) */
 	public static void after(MinecraftServer s) {
+		for (ServerPlayer p : s.getPlayerList().getPlayers()) tickCarry(p);
 		for (var e : ON.entrySet()) {
 			On o = e.getValue();
 			ServerPlayer p = s.getPlayerList().getPlayer(e.getKey());
@@ -69,14 +70,14 @@ public final class Chase {
 	static void tick(MinecraftServer s) {
 		ON.entrySet().removeIf(e -> { if (s.getPlayerList().getPlayer(e.getKey()) != null) return false; e.getValue().f.setNoGravity(false); down(e.getValue()); return true; });
 		for (ServerPlayer p : s.getPlayerList().getPlayers()) {
-			tickCarry(p);
 			On o = ON.get(p.getUUID());
 			if (o == null) { if (Life.now % 5 == 0) start(s, p); continue; }
 			if (!fly(s, p, o)) { down(o); ON.remove(p.getUUID()); LAST.put(p.getUUID(), Life.now); }
 		}
 	}
 
-	/** 4.1j: Happy Ghast-style smooth 3D flight when riding Wraithfire Emma ("Fly with me"). */
+	/** 4.1j/4.1p: Happy Ghast-style smooth 3D flight when riding Wraithfire Emma ("Fly with me").
+	 *  Runs in after() so p130/carry/tick can never zero out A/S/D/Space motion! */
 	private static void tickCarry(ServerPlayer p) {
 		if (!(p.getVehicle() instanceof TamableAnimal f) || !f.isAlive() || !f.entityTags().contains("bm.emcar")) return;
 		if (!f.entityTags().contains("bm.emwfs") || !(f.level() instanceof net.minecraft.server.level.ServerLevel lv)) return;
@@ -92,26 +93,26 @@ public final class Chase {
 			want = want.add(Vec3.directionFromRotation(p.getXRot(), yaw));
 		}
 		if (inp.backward()) {
-			want = want.add(Vec3.directionFromRotation(0f, yaw).scale(-0.55));
+			want = want.add(Vec3.directionFromRotation(0f, yaw).scale(-0.65));
 		}
 		if (inp.left() || inp.right()) {
 			Vec3 right = Vec3.directionFromRotation(0f, yaw + 90f);
-			want = want.add(right.scale(inp.right() ? 0.5 : -0.5));
+			want = want.add(right.scale(inp.right() ? 0.65 : -0.65));
 		}
 		if (want.lengthSqr() > 1e-4) {
-			double maxSpeed = 0.48;
+			double maxSpeed = 0.50;
 			double len = want.length();
 			if (len > 1.0) want = want.scale(1.0 / len);
 			want = want.scale(maxSpeed);
 		}
 		if (inp.jump()) {
-			want = new Vec3(want.x, Math.max(want.y, 0.30), want.z);
+			want = new Vec3(want.x, Math.max(want.y, 0.34), want.z);
 		}
 		if (want.y > 0 && !lv.noBlockCollision(f, f.getBoundingBox().move(0, 0.28, 0))) {
 			want = new Vec3(want.x, 0, want.z);
 		}
 		Vec3 cur = f.getDeltaMovement();
-		double lerp = want.lengthSqr() > 1e-4 ? 0.28 : 0.22;
+		double lerp = want.lengthSqr() > 1e-4 ? 0.32 : 0.24;
 		Vec3 next = new Vec3(
 			cur.x + (want.x - cur.x) * lerp,
 			cur.y + (want.y - cur.y) * lerp,

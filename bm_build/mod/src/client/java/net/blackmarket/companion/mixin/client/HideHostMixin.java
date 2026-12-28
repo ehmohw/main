@@ -19,6 +19,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class HideHostMixin {
 	@Inject(method = "shouldRender", at = @At("HEAD"), cancellable = true)
 	private <E extends Entity> void bm$hideHost(E e, Frustum f, double x, double y, double z, float pt, CallbackInfoReturnable<Boolean> cir) {
-		if (ClientBodies.host(e)) cir.setReturnValue(false);
+		if (ClientBodies.host(e)) { cir.setReturnValue(false); return; }
+		var p = net.minecraft.client.Minecraft.getInstance().player;
+		if (p != null && e == p.getVehicle() && e.isInvisible() && e instanceof net.minecraft.world.entity.animal.feline.Cat) {
+			cir.setReturnValue(false);
+		}
 	}
 }
