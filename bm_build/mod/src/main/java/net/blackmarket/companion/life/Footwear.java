@@ -116,8 +116,9 @@ public final class Footwear {
 		String k = (f != null && !f.entityTags().contains(Rooms.PET) && f.level() instanceof ServerLevel lv)
 			? smartKind(lv, f.blockPosition(), who, key, f)
 			: kind(who, key);
-		if (!k.isEmpty() && !Seat.has(k + "_" + leg) && k.equals("flip") && Seat.has("sandal_" + leg)) k = "sandal";
-		return !k.isEmpty() && Seat.has(k + "_" + leg) ? k : "";
+		String baseLeg = leg.endsWith("_r") || leg.endsWith("_g") ? leg.substring(0, leg.length() - 2) : leg;
+		if (!k.isEmpty() && !Seat.has(k + "_" + leg) && !Seat.has(k + "_" + baseLeg) && k.equals("flip") && (Seat.has("sandal_" + leg) || Seat.has("sandal_" + baseLeg))) k = "sandal";
+		return !k.isEmpty() && (Seat.has(k + "_" + leg) || Seat.has(k + "_" + baseLeg)) ? k : "";
 	}
 	/** the pair by itself, for the leg it's off (indoors: with no sock in it); returns "" if no off-shoe model exists */
 	static String off(String who, String key, String leg, boolean indoors) {
