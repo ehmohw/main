@@ -11,12 +11,15 @@ Bond 100 gifts should feel **truly earned and transformative** through **infinit
 
 ### Mandatory Global Guarantees (Every Bond 100 Item)
 
-1. **Fire & Lava Immunity**
-   - Apply `DataComponents.DAMAGE_RESISTANT` with `DamageTypeTags.IS_FIRE` (or equivalent MC 26.4 tag component) so dropped item entities never burn in fire or lava.
-   - Verify dropped-entity protection covers lava, fire, and cactus/explosion where appropriate.
-2. **Uncraftable / Unsmeltable / No Fuel Abuse**
+1. **Indestructible as a Dropped Item (Fire, Lava, Cactus, Explosions)**
+   - Apply `DataComponents.DAMAGE_RESISTANT` with `DamageTypeTags.IS_FIRE` AND cancel `ItemEntity.hurtServer(...)` for any item carrying `bm_bond100`.
+   - Guarantees dropped copies can never be destroyed by **fire, lava, cactus, explosions, or lightning**.
+2. **Uncraftable / Unsmeltable / No Fuel Abuse / No Anvil Renaming**
    - Tag every Bond 100 item with `DataComponents.CUSTOM_DATA`: `{ bm_bond100: "<follower_key>" }`.
-   - Reject crafting-grid, smithing, brewing, and furnace/fuel use for any item carrying `bm_bond100` (prevents turning endless Golden Carrots into fermented spider eyes / golden items, turning endless Redstone Dust into Redstone Blocks, etc.).
+   - Reject crafting-grid (`Bond100CraftMixin`), smithing, brewing, and furnace/fuel use for any item carrying `bm_bond100`.
+   - Block **anvil renaming/combining** (`Bond100AnvilMixin`) so custom names/metadata can never be broken or overwritten.
+3. **Cannot Be Given Away or Fed to Followers**
+   - Guard follower gifting, feeding, mineral feeding, and themed daily gift handlers (`Touch.java`, etc.) against `Bond100.is(held)` so a player can never accidentally lose a Bond 100 item by feeding or gifting it to a follower.
 3. **Rat Pack Compatibility**
    - All Bond 100 items must be registered in the Rat Pack (`phase277.py` -> `mod_data/ratpack.json` -> `ui/Pack.java` / `RatPackScreen.java`) so players can store, retrieve, and use them from their Rat Pack without losing their `bm_bond100` tag or special behavior.
    - Add a dedicated **Bond 100 / Heirloom** category or include them under the existing Relic/Keepsake category in Rat Pack.

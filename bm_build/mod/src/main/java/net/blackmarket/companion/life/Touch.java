@@ -91,6 +91,11 @@ final class Touch {
 			Life.S st = Life.state(f);
 			Life.stopHum(f);
 			ItemStack held = p.getMainHandItem();
+			// Bond 100 heirloom items can never be given away or fed to followers.
+			if (Bond100.is(held)) {
+				p.sendOverlayMessage(net.minecraft.network.chat.Component.literal("You can't give away a Bond 100 Heirloom.").withColor(0xFFE08A));
+				return InteractionResult.FAIL;
+			}
 			// (3.5s: a Black Market item is never taken for the plain item it's made from - only food is eaten, as before)
 			if (ChaosGem.bmId(held) != null && !held.has(DataComponents.FOOD)) return InteractionResult.PASS;
 			if (st == null) {
