@@ -73,7 +73,8 @@
 		"SensorMixin",
 		"CraftedMixin",
 		"AnvilMixin",
-		"BrewMixin"
+		"BrewMixin",
+		"OffhandFoodMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
