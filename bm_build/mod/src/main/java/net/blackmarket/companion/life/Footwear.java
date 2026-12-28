@@ -788,7 +788,7 @@ public final class Footwear {
 					Barefoot.floats(was.floats(), male ? 0 : RoomShoes.length(who, key), 0, 0, 0, male ? 0 : RoomShoes.finish(who, key), male ? 0 : RoomShoes.jewel(who, key), 0),
 					List.of(!male && RoomShoes.gold(who, key), !male && RoomShoes.bell(who, key)),
 					was.strings(),
-					c == 0 ? List.of() : List.of(c, RoomShoes.second(who, key, c))));
+					c == 0 ? List.of() : RoomShoes.toeColors(who, key, c)));
 				set(d, it);
 				return;
 			}
@@ -1752,7 +1752,7 @@ public final class Footwear {
 				Barefoot.floats(was.floats(), RoomShoes.length(x.who, x.key), 0, 0, 0, RoomShoes.finish(x.who, x.key), RoomShoes.jewel(x.who, x.key), 0),
 				List.of(RoomShoes.gold(x.who, x.key), RoomShoes.bell(x.who, x.key)),
 				was.strings(),
-				c == 0 ? List.of() : List.of(c, RoomShoes.second(x.who, x.key, c))));
+				c == 0 ? List.of() : RoomShoes.toeColors(x.who, x.key, c)));
 			set(d, it);
 		}
 	}

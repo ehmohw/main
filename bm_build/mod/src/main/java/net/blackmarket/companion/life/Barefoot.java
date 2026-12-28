@@ -944,7 +944,7 @@ public final class Barefoot {
 			floats(was.floats(), a.len[foot], a.wigAt, a.wigTicks, sole, fin, jwl, a.wigMode),
 			List.of(RoomShoes.gold(a.who, a.st.r.key), bell),
 			was.strings(),
-			c == 0 ? List.of() : List.of(c, RoomShoes.second(a.who, a.st.r.key, c))));
+			c == 0 ? List.of() : RoomShoes.toeColors(a.who, a.st.r.key, c)));
 		var acc = (net.blackmarket.companion.mixin.ItemDisplayAccess) d;
 		if (!ItemStack.isSameItemSameComponents(acc.bm$item(), it)) acc.bm$set(it);
 	}
@@ -955,7 +955,7 @@ public final class Barefoot {
 			floats(was.floats(), RoomShoes.length(who, key), 0, 0, 0, RoomShoes.finish(who, key), RoomShoes.jewel(who, key), 0),
 			List.of(RoomShoes.gold(who, key), RoomShoes.bell(who, key), false),
 			was.strings(),
-			c == 0 ? List.of() : List.of(c, RoomShoes.second(who, key, c))));
+			c == 0 ? List.of() : RoomShoes.toeColors(who, key, c)));
 		var acc = (net.blackmarket.companion.mixin.ItemDisplayAccess) d; if (!ItemStack.isSameItemSameComponents(acc.bm$item(), it)) acc.bm$set(it);
 	}
 	static List<Float> floats(List<Float> was, int len, long at, int ticks) { return floats(was, len, at, ticks, 0, 0, 0, 0); }

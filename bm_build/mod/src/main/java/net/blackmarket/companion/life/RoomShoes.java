@@ -191,6 +191,20 @@ final class RoomShoes {
 	static void setAccentMask(String owner, String key, int mask) { String id = owner + "|" + key; mask &= 31; if (mask == 0) data.accentMask.remove(id); else data.accentMask.put(id, mask); dirty = true; }
 	/** the color on every other toe (the same as the rest, unless it's two-tone) */
 	static int second(String owner, String key, int color) { int c = data.second.getOrDefault(owner + "|" + key, 0); return c == 0 || polish(owner, key) != color ? color : c; }
+	/** Per-toe colors (indices 0..4 = Big Toe -> Pinky Toe) driven by accentMask; falls back to alternating two-tone when accentMask is 0. */
+	static List<Integer> toeColors(String owner, String key, int primary) {
+		if (primary == 0) return List.of();
+		int sec = second(owner, key, primary);
+		int mask = accentMask(owner, key);
+		if (mask == 0) return List.of(primary, sec, primary, sec, primary);
+		return List.of(
+			(mask & 1) != 0 ? sec : primary,
+			(mask & 2) != 0 ? sec : primary,
+			(mask & 4) != 0 ? sec : primary,
+			(mask & 8) != 0 ? sec : primary,
+			(mask & 16) != 0 ? sec : primary
+		);
+	}
 
 	/** has it the gold you gave it? (till it's cut off) */
 	static boolean gold(String owner, String key) { return data.gold.contains(owner + "|" + key) || jewel(owner, key) == 1; }
