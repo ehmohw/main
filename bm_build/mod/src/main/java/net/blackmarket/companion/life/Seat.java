@@ -31,7 +31,7 @@ import java.util.Set;
 public final class Seat {
 	private Seat() {}
 
-	private static final class Sit { Display.ItemDisplay body; String model = ""; final Props.Prop[] cloth = new Props.Prop[3]; String hid = ""; int since, lastDown; float lastYaw; double groundDy; Props.Prop laid; }
+	private static final class Sit { Display.ItemDisplay body; String model = ""; final String[] models = { "", "", "" }; final Props.Prop[] cloth = new Props.Prop[3]; String hid = ""; int since, lastDown; float lastYaw; double groundDy; Props.Prop laid; }
 	private static final Map<TamableAnimal, Sit> SAT = new IdentityHashMap<>();
 	private static final String[] CLOTH = { "pool_", "lapr_", "lapl_" };
 
@@ -179,9 +179,11 @@ public final class Seat {
 					if (c == null) continue;
 					c.e.addTag(st.r.pre + CLOTH[i].replace("_", ""));                                    // (one of its own parts, for now)
 					net.blackmarket.companion.body.Bodies.soon();
+					s.models[i] = mapped;
 					turn(c.e, q, size, 0);
 				} else {
-					if (!s.model.equals(mapped)) c.e.getSlot(0).set(as(body, mapped));
+					// 4.1u: Compare each piece against its OWN last-sent model (s.models[i]) — comparing lapr_/lapl_ against s.model (pool_) spammed ItemStack resets 20×/sec!
+					if (!mapped.equals(s.models[i])) { c.e.getSlot(0).set(as(body, mapped)); s.models[i] = mapped; }
 					c.e.snapTo(at, yaw, 0);
 					turn(c.e, q, size, p != null ? 0 : 2);
 				}
