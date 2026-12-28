@@ -52,7 +52,9 @@ public final class Anim {
 	 */
 	static Display.RenderState raw(Integer id) { var l = Minecraft.getInstance().level; return id != null && l != null && l.getEntity(id) instanceof Display d ? ((net.blackmarket.companion.mixin.client.DisplayStateAccess) d).bm$raw() : null; }
 	static final float D = (float) Math.PI / 180f;
-	private static final String[] HELD = { "trident", "scythe", "gun", "ladle", "weapon" };      // (in the right hand)
+	// 4.1t: Complete per-follower right-hand weapon/tool audit from roster.json (spear, wrench, tool, staff, baton, firer, fxh, axe, mace)
+	private static final String[] HELD = { "trident", "scythe", "gun", "ladle", "weapon", "spear", "wrench", "tool", "staff", "baton", "firer", "fxh", "axe", "mace" };      // (in the right hand)
+	private static final String[] HELD_LEFT = { "harpoon", "firel" };      // (in the left hand)
 	static final java.util.Set<String> FLAT_FACE = java.util.Set.of("gem");   // (its "head" is a face drawn on its body, not a head)
 	static final boolean ANIMLOG = Boolean.getBoolean("bmcompanion.animlog");
 
@@ -181,16 +183,18 @@ public final class Anim {
 	 * elbow stayed bent as it was, up in the air. For a body with forearms the arm's pose is undone first (measured from its body, as settle does), then the move, then an elbow that suits it. An arm with something
 	 * long in its hand is left as it was.
 	 */
-	private static void elbows(Minecraft mc, ClientLife.Who who, Motion m, String g, float pt, float yaw, float e, float el, Quaternionf ar, Quaternionf al) {
+	private static void elbows(Minecraft mc, ClientLife.Who who, Motion m, int flags, String g, float pt, float yaw, float e, float el, Quaternionf ar, Quaternionf al) {
 		if (!STRAIGHT.contains(g) && !g.startsWith("dance") || who.armr == null || who.arml == null || !m.byRole.containsKey("forer") || !m.byRole.containsKey("forel")) return;
-		boolean rh = false;
+		boolean rh = who.key.equals("cecil") || (who.key.equals("emma") && (flags & 64) != 0);
 		for (String h : HELD) rh |= m.byRole.containsKey(h);
-		rh |= m.byRole.containsKey("spear") || m.byRole.containsKey("trident");
-		if (WORKOUT.contains(g) && !"leo".equals(who.key)) rh = false;
+		boolean lh = false;
+		for (String h : HELD_LEFT) lh |= m.byRole.containsKey(h);
+		if (WORKOUT.contains(g) && !"leo".equals(who.key) && !"celi".equals(who.key)) rh = false;
 		Quaternionf body = pose(mc, m, who.parent.get(who.armr), pt, yaw);
 		for (int i = 0; i < 2; i++) {
 			boolean right = i == 0;
 			if (right && rh) continue;
+			if (!right && lh) continue;
 			String arm = right ? who.armr : who.arml, fore = right ? "forer" : "forel";
 			Quaternionf mv = new Quaternionf(right ? ar : al);
 			if (isIdentity(mv)) continue;
@@ -826,18 +830,27 @@ public final class Anim {
 		boolean umbLeft = umb && (s.flags & 8192) != 0;
 		boolean lntLeft = lnt && (s.flags & 16384) != 0;
 		if (!quad && !g.isEmpty()) {
-			boolean rh = (umb && !umbLeft) || (lnt && !lntLeft), lh = umbLeft || lntLeft || m.byRole.containsKey("harpoon");
+			boolean bodySpear = m.byRole.containsKey("spear");
+			boolean rh = (umb && !umbLeft) || (lnt && !lntLeft) || who.key.equals("cecil") || (who.key.equals("emma") && (s.flags & 64) != 0);
 			for (String h : HELD) if (m.byRole.containsKey(h)) { rh = true; break; }
-			if (WORKOUT.contains(g)) rh = lh = false;
+			boolean lh = umbLeft || lntLeft;
+			for (String h : HELD_LEFT) if (m.byRole.containsKey(h)) { lh = true; break; }
+			if (WORKOUT.contains(g) && !bodySpear) rh = lh = false;
 			if (rh || lh) switch (g) {
-				case "wave", "point", "slap", "swat", "sip" -> {
+				case "wave", "point", "slap", "swat", "sip", "scribble", "aim", "fist", "throw", "kin", "pocket_r" -> {
 					if (rh && !lh) { al.set(ar.x, -ar.y, -ar.z, ar.w); ar.identity(); }
-					else if (rh) ar.set(new Quaternionf().slerp(ar, 0.35f));
+					else if (rh) {
+						if (bodySpear) ar.identity();
+						else ar.set(new Quaternionf().slerp(ar, 0.15f));
+					}
 				}
 				default -> {
-					if (g.equals("cheer") || g.equals("spread") || g.equals("hug") || g.equals("weave") || g.equals("jacks") || g.startsWith("dance")) {
-						if (rh) ar.set(new Quaternionf().slerp(ar, 0.22f));
-						if (lh) al.set(new Quaternionf().slerp(al, 0.22f));
+					if (g.equals("cheer") || g.equals("spread") || g.equals("hug") || g.equals("weave") || g.equals("jacks") || g.equals("block") || g.equals("pray") || g.equals("read") || g.equals("catch") || g.equals("naruto") || g.equals("star") || g.startsWith("dance")) {
+						if (rh) {
+							if (bodySpear) ar.identity();
+							else ar.set(new Quaternionf().slerp(ar, 0.18f));
+						}
+						if (lh) al.set(new Quaternionf().slerp(al, 0.18f));
 					}
 				}
 			}
@@ -855,7 +868,7 @@ public final class Anim {
 		}
 		if (who.armr != null && !isIdentity(ar)) m.rot.put(who.armr, ar);
 		if (who.arml != null && !isIdentity(al)) m.rot.put(who.arml, al);
-		if (!quad && e > 0.001f) elbows(mc, who, m, g, pt, yaw, e, el, ar, al);
+		if (!quad && e > 0.001f) elbows(mc, who, m, s.flags, g, pt, yaw, e, el, ar, al);
 		// legs: sitting
 		if (legged && (sitA > 0.001f || (who.kind.equals("quad") && qFrontA > 0.001f))) {
 			if (who.kind.equals("biped") || who.kind.equals("bird")) for (String l : who.legs) m.rot.merge(l, new Quaternionf().rotateX(-80 * D * sitA), (a, c) -> a.mul(c));
