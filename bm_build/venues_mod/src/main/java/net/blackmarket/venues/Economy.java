@@ -38,7 +38,7 @@ public final class Economy {
 		new Offer("Diamond Block ×1", "trophy", "Trophy", 2, Items.DIAMOND_BLOCK, 1, 0x7AE8FF)
 	);
 
-	private static final Set<String> NON_SPEAKERS = Set.of("bender", "henry", "nia", "gem", "gdoodle", "bones", "fishy");
+	private static final Set<String> NON_SPEAKERS = Set.of("bender", "henry", "nia", "gem", "chaos", "gdoodle", "bones", "fishy");
 
 	public static String bmCurrencyId(ItemStack stack) {
 		if (stack.isEmpty()) return "";

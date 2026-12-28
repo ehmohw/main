@@ -22,7 +22,8 @@ public final class Centerpiece {
 		"Celi: Alright, alright — who brought the snacks?",
 		"Leo: Good crowd. Proud of this town.",
 		"Ava: The lights look lovely by the centerpiece.",
-		"Chef: Hot dishes are ready by the square!"
+		"Chef: Hot dishes are ready by the square!",
+		"The Gem of Chaos: (drifts over the crowd, turning one snowflake into a tiny violet star)"
 	);
 
 	public static void celebrate(ServerPlayer p, VenueData.Venue v) {

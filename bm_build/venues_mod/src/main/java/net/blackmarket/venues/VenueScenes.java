@@ -24,12 +24,18 @@ public final class VenueScenes {
 	private static final List<String> CAFE_LINES = List.of(
 		"Emma picked up a warm pastry from %s!",
 		"Celi grabbed the last honey latte at %s.",
-		"Leo stopped by %s. Short coffee break."
+		"Leo stopped by %s. Short coffee break.",
+		"The Gem of Chaos: (drifts beside the window of %s, eyeing the sugar cubes)"
 	);
 	private static final List<String> TAVERN_LINES = List.of(
 		"Evening crowd gathered at %s!",
 		"Chef shared a roast recipe at %s.",
-		"Everyone raised a mug at %s tonight."
+		"Everyone raised a mug at %s tonight.",
+		"The Gem of Chaos: (hums a low chord in the rafters of %s)"
+	);
+	private static final List<String> LIBRARY_LINES = List.of(
+		"Mr. Capshun shelved three notebooks at %s.",
+		"The Gem of Chaos: (turns a page at %s without touching it, then puts it back)"
 	);
 
 	public static void tick(MinecraftServer server) {
@@ -61,6 +67,11 @@ public final class VenueScenes {
 			} else if (v.kind() == VenueData.Type.TAVERN && tod >= 13000 && tod < 13300 && lastAmbientDay != day + 100000L) {
 				lastAmbientDay = day + 100000L;
 				String line = String.format(TAVERN_LINES.get(rng.nextInt(TAVERN_LINES.size())), v.name);
+				VenueData.log(day, v.name, line, 0);
+				notifyNearby(lv, bp, v.kind().color, line);
+			} else if (v.kind() == VenueData.Type.LIBRARY && tod >= 6000 && tod < 6300 && lastAmbientDay != day + 200000L) {
+				lastAmbientDay = day + 200000L;
+				String line = String.format(LIBRARY_LINES.get(rng.nextInt(LIBRARY_LINES.size())), v.name);
 				VenueData.log(day, v.name, line, 0);
 				notifyNearby(lv, bp, v.kind().color, line);
 			}
