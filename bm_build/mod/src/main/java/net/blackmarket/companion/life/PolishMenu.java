@@ -161,7 +161,7 @@ public final class PolishMenu {
 	public static boolean action(ServerPlayer p, int c) {
 		if (c < CODE || c > LAST) return false;
 		if (!RoomShoes.polishMenuOn()) return true;
-		if (!(PAGE.get(p.getUUID()) instanceof String id) || !(Rooms.LIVE.get(id) instanceof Rooms.Live l) || !l.r.owner.equals(p.getUUID().toString())) return true;
+		if (!(PAGE.get(p.getUUID()) instanceof String id) || !(Rooms.liveOrVirtual(id) instanceof Rooms.Live l) || !l.r.owner.equals(p.getUUID().toString())) return true;
 		int n = c - CODE;
 		String owner = l.r.owner, key = l.r.key;
 		if (n == 0) { hub(p, l); return true; }

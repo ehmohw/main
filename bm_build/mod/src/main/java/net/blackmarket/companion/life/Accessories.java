@@ -855,10 +855,10 @@ public final class Accessories {
 	public static boolean action(ServerPlayer p, int c) {
 		if (c < CODE || c > LAST) return false;
 		if (c == CODE) {
-			if (Rooms.page(p) instanceof String id && Rooms.LIVE.get(id) instanceof Rooms.Live l) at(p, l);
+			if (Rooms.page(p) instanceof String id && Rooms.liveOrVirtual(id) instanceof Rooms.Live l) at(p, l);
 			else return true;
 		}
-		if (!(PAGE.get(p.getUUID()) instanceof String id) || !(Rooms.LIVE.get(id) instanceof Rooms.Live l) || !l.r.owner.equals(p.getUUID().toString())) return true;
+		if (!(PAGE.get(p.getUUID()) instanceof String id) || !(Rooms.liveOrVirtual(id) instanceof Rooms.Live l) || !l.r.owner.equals(p.getUUID().toString())) return true;
 		int n = c - CODE;
 		Slot tab = TAB.getOrDefault(p.getUUID(), Slot.HAT);
 		if (n <= 1) { hub(p, l); return true; }

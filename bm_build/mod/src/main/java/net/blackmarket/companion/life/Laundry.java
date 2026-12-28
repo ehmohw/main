@@ -211,9 +211,9 @@ public final class Laundry {
 	/** a button of it */
 	public static boolean action(ServerPlayer p, int c) {
 		if ((c < CODE || c > LAST) && c != LOCK_CODE && (c < SHOES_CODE || c > SHOES_CODE + SHOE_KEYS.length)) return false;
-		if (c == LAST) { String id = Rooms.page(p); if (id != null && Rooms.LIVE.get(id) instanceof Rooms.Live l && l.r.owner.equals(p.getUUID().toString())) page(p, l); return true; }      // (from the frame's page)
-		if (c >= CODE + 40 && c <= LAST) { List<String> ids = WHO.get(p.getUUID()); int n = c - CODE - 40; if (ids != null && n < ids.size() && Rooms.LIVE.get(ids.get(n)) instanceof Rooms.Live l && l.r.owner.equals(p.getUUID().toString())) page(p, l); return true; }
-		if (!(PAGE.get(p.getUUID()) instanceof String id) || !(Rooms.LIVE.get(id) instanceof Rooms.Live l) || !l.r.owner.equals(p.getUUID().toString())) return true;
+		if (c == LAST) { String id = Rooms.page(p); if (id != null && Rooms.liveOrVirtual(id) instanceof Rooms.Live l && l.r.owner.equals(p.getUUID().toString())) page(p, l); return true; }      // (from the frame's page)
+		if (c >= CODE + 40 && c <= LAST) { List<String> ids = WHO.get(p.getUUID()); int n = c - CODE - 40; if (ids != null && n < ids.size() && Rooms.liveOrVirtual(ids.get(n)) instanceof Rooms.Live l && l.r.owner.equals(p.getUUID().toString())) page(p, l); return true; }
+		if (!(PAGE.get(p.getUUID()) instanceof String id) || !(Rooms.liveOrVirtual(id) instanceof Rooms.Live l) || !l.r.owner.equals(p.getUUID().toString())) return true;
 		if (c == LOCK_CODE) {
 			boolean on = RoomShoes.toggleFootLock(l);
 			p.sendOverlayMessage(Component.literal(on ? "Locked " + l.info().name() + "'s home footwear (" + RoomShoes.footLockSummary(l.r.owner, l.r.key) + ")." : "Unlocked " + l.info().name() + "'s home footwear.").withColor(on ? 0xFFE08A : 0x8AE08A));

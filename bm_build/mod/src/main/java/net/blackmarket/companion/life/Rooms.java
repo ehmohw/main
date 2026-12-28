@@ -2107,6 +2107,16 @@ public final class Rooms {
 	static void openFromDirectory(ServerPlayer p, String id, Room r) { FROM_DIR.add(p.getUUID()); page(p, id, r); }
 	private static final Map<UUID, String> PAGE = new HashMap<>();
 	static String page(ServerPlayer p) { return PAGE.get(p.getUUID()); }
+	/** Return the loaded Live room, or a lightweight virtual Live backed by saved Room data so remote Accessories work in the field. */
+	static Live liveOrVirtual(String id) {
+		if (id == null) return null;
+		Live l = LIVE.get(id);
+		if (l != null) return l;
+		Room r = data.rooms.get(id);
+		if (r == null) return null;
+		l = new Live(); l.id = id; l.r = r; l.h = home(r);
+		return l;
+	}
 
 	/** a button of the page: true if it was one */
 	public static boolean action(ServerPlayer p, int c) {
