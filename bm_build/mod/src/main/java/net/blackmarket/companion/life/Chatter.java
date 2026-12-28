@@ -83,7 +83,7 @@ public final class Chatter {
                                                  // (3.6h: no words from those who haven't any)
 		if (!fit.equals(l.text)) l = new Line(l.host, l.key, l.name, l.col, l.r, fit, l.to, l.everyone, l.kind, l.until);
 		Life.S st = l.host instanceof net.minecraft.world.entity.TamableAnimal t ? Life.STATES.get(t) : null;
-		if (st != null && st.lying != 0 && l.kind != Kind.URGENT && !muttering) return false;                // (asleep)
+		if (st != null && (st.lying != 0 || Dreams.walks(st.f)) && l.kind != Kind.URGENT && !muttering) return false;                // (asleep / sleepwalking)
 		// 4.1g/4.2f: Never let any chatter interrupt an active Gem/Emma song performance!
 		boolean isHum = l.text.startsWith("♪");
 		if (!isHum && !GemSongs.allowRecognition) {
@@ -136,7 +136,7 @@ public final class Chatter {
 			while (!f.next.isEmpty() && Life.now >= f.busy) {
 				Line l = f.next.pollFirst();
 				// (the owner: "Emma kept talking even after going to sleep": what was waiting its turn when she dropped off)
-				if (l.kind != Kind.URGENT && l.host instanceof net.minecraft.world.entity.TamableAnimal t && Life.STATES.get(t) instanceof Life.S z && z.lying != 0) continue;
+				if (l.kind != Kind.URGENT && l.host instanceof net.minecraft.world.entity.TamableAnimal t && (Life.STATES.get(t) instanceof Life.S z && z.lying != 0 || Dreams.walks(t))) continue;
 				if (Life.now > l.until && l.kind == Kind.ANSWER && Boolean.getBoolean("bmcompanion.debug")) net.blackmarket.companion.BMCompanion.LOG.info("TOO LATE {}: {}", l.key, l.text);
 				if (Life.now > l.until || !l.host.isAlive() || l.host.isRemoved() || l.to.isRemoved() || l.host.level() != l.to.level()) continue;
 				speak(f, l);
