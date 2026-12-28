@@ -47,6 +47,11 @@ public final class Pets {
 			String u = e.getUUID().toString();
 			for (Live l : Rooms.LIVE.values()) if (l.h != null && l.h.pets.containsKey(u)) { DIED.put(l.id, l.h.pets.remove(u)); Rooms.dirty = true; }
 		});
+		net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents.ENTITY_LOAD.register((e, lv) -> {
+			if (e instanceof Mob m && m.isCustomNameVisible() && (m.entityTags().contains(KEPT) || m.entityTags().contains("bm.named"))) {
+				m.setCustomNameVisible(false);
+			}
+		});
 	}
 	static void stopping() { SEEN.clear(); DIED.clear(); }
 
