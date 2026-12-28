@@ -16,8 +16,8 @@ import java.util.concurrent.ThreadLocalRandom;
 
 /**
  * 3.7h: YOU'VE STOPPED MOVING. The owner: "Followers don't always just fall asleep if you go AFK. They may talk and wonder why you haven't moved in so long. They may express concern. They may poke you. They may try to
- * entice you with food. They may throw something light at you (like a snowball or pebble). Nothing will actually move or damage you." It's a real standstill (not a step, not a look, no menu, no rod out) from 45
- * seconds on, one thing at a time, fewer as it goes on; and somebody's glad when you're back. What's held out or thrown is only a picture of the thing (life/Props). Lines: away.txt, aw.*.
+ * entice you with food. They may throw something light at you (like a snowball or pebble). Nothing will actually move or damage you." It's a real standstill (not a step, not a look, no menu, no rod out) from 2
+ * minutes on (4.1x: raised from 45 s), one thing at a time, fewer as it goes on; and somebody's glad when you're back. What's held out or thrown is only a picture of the thing (life/Props). Lines: away.txt, aw.*.
  */
 final class Away {
 	private Away() {}
@@ -45,8 +45,8 @@ final class Away {
 			|| p.isSleeping() || p.isDeadOrDying() || p.containerMenu != p.inventoryMenu || p.hurtTime > 0;
 		if (stir || a.since == 0) {
 			int stood = a.since == 0 ? 0 : Life.now - a.since;
-			a.pos = p.position(); a.yaw = p.getYRot(); a.pitch = p.getXRot(); a.since = Life.now; a.next = Life.now + 900; a.owl = false; a.act = ""; a.st = null;
-			if (a.done > 0 && stood > 1000 && !fight && !p.isDeadOrDying() && !p.isSpectator()) back(p, a);
+			a.pos = p.position(); a.yaw = p.getYRot(); a.pitch = p.getXRot(); a.since = Life.now; a.next = Life.now + 2400; a.owl = false; a.act = ""; a.st = null;
+			if (a.done > 0 && stood > 2600 && !fight && !p.isDeadOrDying() && !p.isSpectator()) back(p, a);
 			a.done = 0;
 			return;
 		}
@@ -75,7 +75,7 @@ final class Away {
 		Life.S st = can.get(r.nextInt(can.size()));
 		if (can.size() > 1 && st.f.getUUID().equals(a.who)) st = can.get((can.indexOf(st) + 1) % can.size());
 		boolean up = Life.free(st) && !st.f.isOrderedToSit() && !st.f.isPassenger();
-		List<String> acts = new ArrayList<>(List.of(t > 2400 ? "aw.2" : "aw.1"));
+		List<String> acts = new ArrayList<>(List.of(t > 6000 ? "aw.2" : "aw.1"));
 		if (a.done > 0) {
 			if (up) acts.add("aw.poke");
 			if (up && FOOD.containsKey(st.r.key) && Dangers.has(st.r.key, "aw.food")) acts.add("aw.food");
@@ -83,7 +83,7 @@ final class Away {
 		}
 		if (acts.size() > 1) acts.remove(a.last);
 		String act = acts.get(r.nextInt(acts.size()));
-		a.next = Life.now + (int) ((t > 7200 ? 3600 : 560) * (0.8 + r.nextDouble() * 0.8));
+		a.next = Life.now + (int) ((t > 12000 ? 4800 : 1800) * (0.8 + r.nextDouble() * 0.8));
 		boolean stern = Modes.stern(st.f);
 		st.lookId = p.getId(); st.lookUntil = Life.now + 120;
 		if (act.equals("aw.poke") || act.equals("aw.food")) {

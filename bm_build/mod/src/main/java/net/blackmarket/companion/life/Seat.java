@@ -123,7 +123,19 @@ public final class Seat {
 			// 4.1e Option A: Emma keeps her unified dress model on her torso at all times (zero detached floor-skirt glitches on jumps/sits/stand-ups!)
 			if (st.r.key.equals("emma")) { if (s != null) { SAT.remove(f); up(f, s); } continue; }
 			if (st.lying != 0) { if (s != null) { SAT.remove(f); up(f, s); } continue; }
-			boolean pack = st.sat.isEmpty() && !Barefoot.posed(f) && !Footwear.swapping(f) && !Trance.active(f) && Set.of("celi", "pearlq").contains(st.r.key) && (f.isInSittingPose() || st.act.equals("seat") && st.stage >= 1) && st.lying == 0 && !Life.hovering(f) && (!f.isPassenger() || f.getVehicle() instanceof Cushion);
+			boolean pack = st.sat.isEmpty() && !Barefoot.posed(f) && !Footwear.swapping(f) && !Trance.active(f) && st.r.key.equals("pearlq") && (f.isInSittingPose() || st.act.equals("seat") && st.stage >= 1) && st.lying == 0 && !Life.hovering(f) && (!f.isPassenger() || f.getVehicle() instanceof Cushion);
+			// 4.1x: Celi keeps her unified dress on right-click (pack) sits to eliminate detached floating skirt/waist gaps during sit & stand-up transitions,
+			//       and stows/lays her spear while seated so it never pitches diagonally into the floor with her leaning body.
+			if (st.r.key.equals("celi") && st.sat.isEmpty() && (f.isInSittingPose() || st.act.equals("seat") && st.stage >= 1) && st.lying == 0 && !Life.hovering(f)) {
+				if (s == null) { s = new Sit(); s.since = now; s.lastYaw = f.yBodyRot; SAT.put(f, s); }
+				if (!"spear".equals(s.hid)) {
+					if (!s.hid.isEmpty()) show(f, s.hid, true);
+					show(f, "spear", false);
+					lay(level, f, s, f.yBodyRot);
+					s.hid = "spear";
+				}
+				continue;
+			}
 			SitPose.Pose p = st.sat.isEmpty() || now >= st.satEnds || pack ? null : SitPose.read(st.sat, st.r.key, now - st.satAt, (level.getGameTime() % 100000L));
 			// (how far down it is: as far as the body's got, for whoever's watching. The skirt used to be on the floor while the rest of her was still on the way)
 			float w = p == null ? 0 : SitPose.ease(st.sat, now - st.satAt, st.satEnds - now);
@@ -189,7 +201,7 @@ public final class Seat {
 				}
 			}
 			s.model = Footwear.map(body, CLOTH[0] + m);
-			String away = st.r.key.equals("ava") || st.r.key.equals("keeper") ? "skirt" : st.r.key.equals("celi") && p != null ? "spear" : "";      // (the bell of Ava's gown, and the Keeper's; Celi's spear, put down for a minute: it's the body's, and it would swing about with her)
+			String away = st.r.key.equals("ava") || st.r.key.equals("keeper") ? "skirt" : st.r.key.equals("celi") && (p != null || f.isInSittingPose()) ? "spear" : "";      // (the bell of Ava's gown, and the Keeper's; Celi's spear, put down for a minute: it's the body's, and it would swing about with her)
 			if (!away.equals(s.hid)) {
 				if (!s.hid.isEmpty()) show(f, s.hid, true);
 				if (!away.isEmpty()) show(f, away, false);
