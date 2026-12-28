@@ -1110,7 +1110,17 @@ public final class Footwear {
 			String owner = l.r.owner, key = l.r.key;
 			if (!owner.equals(p.getUUID().toString())) return null;
 			String kind = d.spare.substring((owner + "|" + key + "|").length());
-			String leg = RoomShoes.data.leg.getOrDefault(owner + "|" + key, key.substring(0, 2) + "_legr").replace("_legl", "_legr");
+			String defLeg = switch (key) {
+				case "chef" -> "cf_legr";
+				case "demo" -> "dm_legr";
+				case "dennis" -> "dw_legr";
+				case "neighbor" -> "nb_legr";
+				case "tul" -> "tu_legr";
+				case "leo" -> "le_legr";
+				case "capshun" -> "cs_shinr";
+				default -> key.substring(0, 2) + "_legr";
+			};
+			String leg = RoomShoes.data.leg.getOrDefault(owner + "|" + key, defLeg).replace("_legl", "_legr");
 			ItemStack it = Rack.item(l, kind, leg, Rack.mud(owner + "|" + key, kind));
 			RoomShoes.data.out.put(d.spare, RoomShoes.time()); RoomShoes.dirty = true;
 			if (d.old != null) for (Props.Prop pr : d.old) if (pr != null) pr.discard();
@@ -1580,6 +1590,8 @@ public final class Footwear {
 			boolean up = !RoomShoes.shelves(lv, l).isEmpty();
 			String id = l.r.owner + "|" + l.r.key;
 			if (l.r.key.equals("lightbringer")) RoomShoes.syncLightbringer(lv, l);
+			// Male followers have all closed-toe shoe variants baked in and visible on racks by default (no leather unlock needed).
+			if (up && Barefoot.isMaleFoot(l.r.owner, l.r.key) && RoomShoes.data.open.add(id)) RoomShoes.dirty = true;
 			Rack.keep(lv, l, up && Rooms.here(l));
 			if (up) { if (RoomShoes.data.up.add(id)) RoomShoes.dirty = true; } else if (all) gone.add(id);
 		}

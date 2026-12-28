@@ -375,6 +375,10 @@ public final class Barefoot {
 		}
 		return -1;
 	}
+	static int freeTop(ServerLevel level, BlockPos b) {
+		for (int k = 3; k < 6; k++) if (empty(level, b, k)) return k;
+		return free(level, b);
+	}
 	/** (the Keeper) her feet out: down on the beach, or as long as there's a rack in her room */
 	static Pair never(Life.S st, String who, boolean room) {
 		Pair a = new Pair(st, SitPose.of(st.r.key, false), who, room, room, false);

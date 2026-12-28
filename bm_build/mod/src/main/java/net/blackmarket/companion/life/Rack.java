@@ -56,7 +56,11 @@ final class Rack {
 	static ItemStack look(String id, String kind) { return model(kind, RoomShoes.data.leg.getOrDefault(id, "em_legr").replace("_legl", "_legr"), mud(id, kind)); }
 	record Place(BlockPos rack, int slot) {}
 	/** where the next pair goes: inside, reserving 1 slot for this follower's own worn pair if still on; or else on top (null: there's no room) */
-	static Place place(ServerLevel lv, Rooms.Live l) {
+	static Place place(ServerLevel lv, Rooms.Live l) { return place(lv, l, false); }
+	static Place place(ServerLevel lv, Rooms.Live l, boolean topFirst) {
+		if (topFirst) {
+			for (BlockPos b : RoomShoes.shelves(lv, l)) for (int i = 3; i < 6; i++) if (Barefoot.empty(lv, b, i)) return new Place(b, i);
+		}
 		int keep = Barefoot.wearer(l.r.key) && !(l.host != null && Barefoot.pair(l.host) != null) ? 1 : 0;
 		int free = 0; Place at = null;
 		for (BlockPos b : RoomShoes.shelves(lv, l)) for (int i = 0; i < 3; i++) if (Barefoot.empty(lv, b, i)) { free++; if (at == null) at = new Place(b, i); }
@@ -97,13 +101,15 @@ final class Rack {
 		have.removeIf(s -> {
 			boolean cur = s.kind.equals(now);
 			boolean ok = cur ? off && s.box != null && !s.box.isRemoved() && s.rack.equals(pair.rack) && s.slot == pair.slot && s.shoe[0] == null : want.contains(s.kind) && s.leg.equals(right) && s.mud == mud(id, s.kind) && mine.contains(s.rack) && s.shoe[0] != null && s.shoe[0].e != null && !s.shoe[0].e.isRemoved() && s.box != null && !s.box.isRemoved()
+				&& !(l.r.key.equals("leo") && s.kind.isEmpty() && s.slot < 3 && lv.getBlockState(s.rack.above()).isAir())
 				&& RoomShoes.low(lv, s.rack) && (s.slot > 2 ? lv.getBlockState(s.rack.above()).isAir() : ((net.minecraft.world.level.block.entity.ShelfBlockEntity) lv.getBlockEntity(s.rack)).getItem(s.slot).isEmpty()) && !(off && s.rack.equals(pair.rack) && s.slot == pair.slot);
 			if (!ok) gone(s); return !ok;
 		});
 		if (off && have.stream().noneMatch(s -> s.kind.equals(now)) && !Barefoot.posed(l.host)) { Stood s = new Stood(); s.kind = now; s.leg = right; s.rack = pair.rack; s.slot = pair.slot; box(lv, s); have.add(s); }      // (the pair Barefoot's showing: only something to click on)
 		for (String k : ord) {
 			if (!want.contains(k) || have.stream().anyMatch(s -> s.kind.equals(k))) continue;
-			if (!(place(lv, l) instanceof Place at)) break;
+			boolean topFirst = l.r.key.equals("leo") && k.isEmpty();
+			if (!(place(lv, l, topFirst) instanceof Place at)) break;
 			Stood s = new Stood(); s.kind = k; s.leg = right; s.mud = mud(id, k); s.rack = at.rack; s.slot = at.slot;
 			Barefoot.display(lv, SitPose.rig(l.r.key, right), at.rack, at.slot, right, j -> model(k, j == 0 ? right : leftModel, s.mud), s.shoe);
 			if (s.shoe[0] == null) continue;

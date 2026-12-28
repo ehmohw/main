@@ -424,7 +424,7 @@ final class RoomShoes {
 					if (close) Words.say(near, f, Barefoot.word(l.r.key, "sh.rack"), Chatter.Kind.REACT, "happy", "");
 					x.nextNails = Math.max(x.nextNails, Life.now + 600); Rooms.stop(l); return true;
 				}
-				int k = l.at == null ? -1 : Barefoot.free(lv, l.at);
+				int k = l.at == null ? -1 : (l.r.key.equals("leo") && Footwear.effectiveKind(l.r.owner, l.r.key).isEmpty() ? Barefoot.freeTop(lv, l.at) : Barefoot.free(lv, l.at));
 				Vec3 to = k < 0 ? null : Barefoot.stand(lv, l.at, k);
 				if (to != null && walking(l, st, to)) return true;
 				if (to == null || !Barefoot.rack(lv, st, l.r.owner, l.at, k, false)) {                // (no way to it, or it's full: on they stay, and another shelf next time)

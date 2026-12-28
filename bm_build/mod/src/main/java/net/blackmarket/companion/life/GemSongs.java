@@ -334,29 +334,22 @@ public final class GemSongs {
 			if (Life.STATES.get(l.host) instanceof Life.S st && st.lying != 0) continue;
 			tickOne(l.host, false);
 		}
-		if (Life.server != null) {
-			for (TamableAnimal cw : ChaosGem.activeChaos(Life.server)) tickOne(cw, true);
-		}
+		// Gem of Chaos never plays music passively (disc right-click still triggers all Chaos/duet/trio tracks).
 	}
 
 	private static void tickOne(TamableAnimal f, boolean isChaos) {
-		if (!(f.level() instanceof ServerLevel lv) || Life.isSinging(f)) return;
+		if (isChaos || !(f.level() instanceof ServerLevel lv) || Life.isSinging(f)) return;
 		int next = NEXT_SING.getOrDefault(f.getUUID(), 0);
 		if (next == 0) {
 			NEXT_SING.put(f.getUUID(), Life.now + 900 + Rooms.rnd(900));
 			return;
 		}
-		boolean fighting = f.getTarget() != null;
-		if (!isChaos && fighting) return;
-		if (isChaos && fighting && Life.now < next - 1800) {
-			NEXT_SING.put(f.getUUID(), Life.now + 100);
-			return;
-		}
+		if (f.getTarget() != null) return;
 		if (Life.now < next) return;
 		ServerPlayer near = lv.getNearestPlayer(f, 16) instanceof ServerPlayer sp ? sp : null;
 		if (near == null) { NEXT_SING.put(f.getUUID(), Life.now + 400); return; }
-		play(near, f, isChaos, null, false);
-		NEXT_SING.put(f.getUUID(), Life.now + (isChaos && fighting ? 1600 + Rooms.rnd(1200) : 3000 + Rooms.rnd(2400)));
+		play(near, f, false, "mario", false);
+		NEXT_SING.put(f.getUUID(), Life.now + 3000 + Rooms.rnd(2400));
 	}
 
 	/** Finds Creativity ("gem"), Chaos ("chaos"), or Emma ("emma") within 14 blocks — both in field AND at home! */
