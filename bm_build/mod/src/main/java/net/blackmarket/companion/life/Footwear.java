@@ -62,7 +62,7 @@ public final class Footwear {
 			if (biome.contains("beach") || temp >= 1.2f) return "loafer";
 			return "";
 		}
-		if (biome.contains("beach")) return "flip";
+		if (biome.contains("beach")) return key.equals("ava") || key.equals("pearlq") ? "sandal" : "flip";
 		if (temp < 0.15f) return key.equals("celi") ? "" : "snow";
 		if (lv.isRaining() && Moments.exposedToRain(lv, at)) return "rain";
 		if (temp >= 1.2f) {
@@ -116,6 +116,7 @@ public final class Footwear {
 		String k = (f != null && !f.entityTags().contains(Rooms.PET) && f.level() instanceof ServerLevel lv)
 			? smartKind(lv, f.blockPosition(), who, key, f)
 			: kind(who, key);
+		if (!k.isEmpty() && !Seat.has(k + "_" + leg) && k.equals("flip") && Seat.has("sandal_" + leg)) k = "sandal";
 		return !k.isEmpty() && Seat.has(k + "_" + leg) ? k : "";
 	}
 	/** the pair by itself, for the leg it's off (indoors: with no sock in it); returns "" if no off-shoe model exists */

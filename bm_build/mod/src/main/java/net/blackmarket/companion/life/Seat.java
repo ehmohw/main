@@ -124,8 +124,8 @@ public final class Seat {
 			TamableAnimal f = st.f;
 			if (f.level() != level || f.isRemoved() || SitPose.of(st.r.key, false) == null) continue;
 			Sit s = SAT.get(f);
-			// 4.1e Option A: Emma keeps her unified dress model on her torso at all times (zero detached floor-skirt glitches on jumps/sits/stand-ups!)
-			if (st.r.key.equals("emma")) { if (s != null) { SAT.remove(f); up(f, s); } continue; }
+			// 4.1e/4.3n Option A: Emma, Ava, and Queen Pearl keep their unified dress model on their torso at all times (zero blinking/split sitting skirt glitches!)
+			if (Set.of("emma", "ava", "pearlq").contains(st.r.key)) { if (s != null) { SAT.remove(f); up(f, s); } continue; }
 			if (st.lying != 0) { if (s != null) { SAT.remove(f); up(f, s); } continue; }
 			boolean pack = st.sat.isEmpty() && !Barefoot.posed(f) && !Footwear.swapping(f) && !Trance.active(f) && st.r.key.equals("pearlq") && (f.isInSittingPose() || st.act.equals("seat") && st.stage >= 1) && st.lying == 0 && !Life.hovering(f) && (!f.isPassenger() || f.getVehicle() instanceof Cushion);
 			// 4.1x: Celi keeps her unified dress on right-click (pack) sits to eliminate detached floating skirt/waist gaps during sit & stand-up transitions,
