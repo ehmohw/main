@@ -1123,7 +1123,13 @@ public final class Barefoot {
 		}
 		if (!a.never && !a.noProps && a.now == At.OFF && a.taken < 0) for (int n = 0; n < 2; n++) if (a.off[n] && (a.shoe[n] == null || a.shoe[n].e == null || a.shoe[n].e.isRemoved())) stand(a, n, 0);
 		if (a.never && a.indoors) return;                                                           // (Rooms sees to it)
-		if (a.shelf) { if (!(level.getBlockEntity(a.rack) instanceof ShelfBlockEntity s) || !s.getItem(a.slot).isEmpty()) on(a, true); return; }
+		if (a.shelf) {
+			if (!(level.getBlockEntity(a.rack) instanceof ShelfBlockEntity s)
+				|| (a.slot > 2 ? !level.getBlockState(a.rack.above()).isAir() : !s.getItem(a.slot).isEmpty())) {
+				on(a, true);
+			}
+			return;
+		}
 		if (a.indoors) { if (a.f.level() == level && a.at.distanceToSqr(a.f.position()) > 48 * 48) on(a, true); return; }
 		ServerPlayer o = a.st.owner;
 		if (o == null || o.isRemoved() || o.level() != level || o.position().distanceTo(a.at) > 16 || a.f.position().distanceTo(a.at) > 16) on(a, true);
