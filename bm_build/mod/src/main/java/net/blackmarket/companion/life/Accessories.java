@@ -784,7 +784,7 @@ public final class Accessories {
 			Laundry.at(p, l);   // [feet]
 			a.add(Hearts.btn(Component.literal("Footwear & Socks" + (RoomShoes.footLocked(l.r.owner, l.r.key) ? " (Locked)" : "")).withColor(0xFF9AC8), "Lock/unlock home footwear, change shoes, pick socks, or ask to take shoes/socks off.", Laundry.CODE, 200));   // [feet]
 		}   // [feet]
-		if (hasSocks && RoomShoes.polishMenuOn()) {   // [feet]
+		if (hasSocks && RoomShoes.polishMenuOn() && !Barefoot.isMaleFoot(l.r.owner, l.r.key)) {   // [feet]
 			PolishMenu.at(p, l);   // [feet]
 			a.add(Hearts.btn(Component.literal("Polish & Jewelry").withColor(0xFFB8E0), "Customize " + name + "'s nail polish, finishes, patterns, toe accents, and jewelry.", PolishMenu.CODE, 200));   // [feet]
 		}   // [feet]

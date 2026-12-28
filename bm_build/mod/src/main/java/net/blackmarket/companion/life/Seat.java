@@ -80,7 +80,7 @@ public final class Seat {
 	}
 
 	// ------------------------------------------------------------------------------------------------ a part's other models
-	private static final Set<String> OTHER = Set.of("waist", "unshod", "polish", "sandal", "flip", "slipper", "lace", "rain", "snow", "sock", "stripe", "fuzzy", "long", "holey", "stirrup", "casual", "casualw", "relax", "relaxw");   // [feet]
+	private static final Set<String> OTHER = Set.of("waist", "unshod", "polish", "sandal", "flip", "slipper", "lace", "loafer", "rain", "snow", "sock", "stripe", "fuzzy", "long", "holey", "stirrup", "casual", "casualw", "relax", "relaxw");   // [feet]
 	private static final Map<String, Boolean> HAS = new HashMap<>();
 	/** (they're in the pack in this very jar, or they're not) */
 	static boolean has(String model) { return HAS.computeIfAbsent(model, m -> Seat.class.getResource("/resourcepacks/blackmarket/assets/bm/items/" + m + ".json") != null); }
@@ -89,7 +89,11 @@ public final class Seat {
 	static String plain(Display.ItemDisplay d) {
 		Identifier id = ((ItemDisplayAccess) d).bm$item().get(DataComponents.ITEM_MODEL);
 		if (id == null || !id.getNamespace().equals("bm")) return "";
-		String p = id.getPath(); int u = p.indexOf('_');
+		String p = id.getPath();
+		if (p.startsWith("msock_black_") || p.startsWith("msock_white_")) return p.substring(12);
+		if (p.startsWith("msock_gray_")) return p.substring(11);
+		if (p.startsWith("bare_cec2_arm")) return p.substring(5);
+		int u = p.indexOf('_');
 		return u > 0 && OTHER.contains(p.substring(0, u)) ? p.substring(u + 1) : p;
 	}
 	static boolean changed(Display.ItemDisplay d) { Identifier id = ((ItemDisplayAccess) d).bm$item().get(DataComponents.ITEM_MODEL); return id != null && !plain(d).isEmpty() && !plain(d).equals(id.getPath()); }

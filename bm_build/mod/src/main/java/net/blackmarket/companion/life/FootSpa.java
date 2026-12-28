@@ -293,7 +293,7 @@ final class FootSpa {
 		for (Life.S st : Life.STATES.values()) {
 			TamableAnimal f = st.f;
 			if (f.isRemoved() || !f.isAlive() || !(f.level() instanceof ServerLevel lv)) continue;
-			if (!Barefoot.goes(st.r.key) || !Barefoot.off(f) || !Barefoot.bare(f) || Barefoot.posed(f)) continue;
+			if (!Barefoot.goes(st.r.key) || Barefoot.isMaleFoot(Footwear.who(st), st.r.key) || !Barefoot.off(f) || !Barefoot.bare(f) || Barefoot.posed(f)) continue;
 			if (ACTIVE.containsKey(f) || Duo.live(st) != null || !Life.free(st) || st.lying != 0) continue;
 			if (Life.now < COOL.getOrDefault(f, 0)) continue;
 			BlockPos pos = f.blockPosition();
@@ -358,8 +358,8 @@ final class FootSpa {
 	/** (Week.spa) Spa Night barefoot pedicure upgrade: 2 barefoot followers facing each other painting & fanning toes! */
 	static void spaPedicure(RoomLife.Party p, Rooms.Live l, Rooms.Live who, Rooms.Live other, Life.S st) {
 		if (RoomShoes.disabled() || l.host == null || other.host == null) return;
-		if (!Barefoot.goes(l.r.key) || !Barefoot.off(l.host) || !Barefoot.bare(l.host)) return;
-		if (!Barefoot.goes(other.r.key) || !Barefoot.off(other.host) || !Barefoot.bare(other.host)) return;
+		if (!Barefoot.goes(l.r.key) || Barefoot.isMaleFoot(l.r.owner, l.r.key) || !Barefoot.off(l.host) || !Barefoot.bare(l.host)) return;
+		if (!Barefoot.goes(other.r.key) || Barefoot.isMaleFoot(other.r.owner, other.r.key) || !Barefoot.off(other.host) || !Barefoot.bare(other.host)) return;
 		SitPose.Rig rig = rigOf(st);
 		if (rig != null) Life.gesture(l.host, ShoePose.name("nails", rig), 150, other.host.getId());
 		Barefoot.wiggle(l.host, 3, ShoePose.MODE_SPLAY);

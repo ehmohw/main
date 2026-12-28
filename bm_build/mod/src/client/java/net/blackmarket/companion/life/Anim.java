@@ -476,10 +476,11 @@ public final class Anim {
 			sitA = qBackA;
 			napA = qFrontA;
 		}
-		// (3.5r/4.1y/4.2a: Wraithfire/Ethereal Emma hovers +1.0 block above feet via place_fly; ease her smoothly down when sleeping, napping, changing shoes, or sitting on a cushion!)
+		// (3.5r/4.1y/4.2a/4.2b: Wraithfire/Ethereal Emma hovers +1.0 block above feet via place_fly; ease her smoothly down when sleeping, napping, changing shoes, or sitting on a cushion — NEVER while carrying the player in flight!)
+		boolean carryingPlayer = host.isVehicle() && host.getFirstPassenger() instanceof net.minecraft.world.entity.player.Player;
 		float shoeTouch = sp != null && g.startsWith("shoes/") ? spw : 0f;
 		float cushionTouch = host.getVehicle() instanceof net.minecraft.world.entity.decoration.Cushion ? smooth(m.seatAmt) : 0f;
-		float hoverDrop = ((s.flags & 64) != 0) ? Math.max(Math.max(sleep ? sl : napA, shoeTouch), cushionTouch) : 0f;
+		float hoverDrop = (!carryingPlayer && (s.flags & 64) != 0) ? Math.max(Math.max(sleep ? sl : napA, shoeTouch), cushionTouch) : 0f;
 
 		// G: the whole body about its feet
 		Vector3f gt = new Vector3f();                         // (local: x left, y up, z forward)

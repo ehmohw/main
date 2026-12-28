@@ -221,17 +221,17 @@ def generate(G):
         fn(f'p130/st/{s}/burst', [f'particle minecraft:{dc % 1.5} ~ ~1.2 ~ 0.6 0.7 0.6 0.02 40',
                                   'particle minecraft:flash{color:[%.2f,%.2f,%.2f,1.0]} ~ ~1.2 ~ 0 0 0 0 1' % c['rgb'],
                                   'particle minecraft:soul_fire_flame ~ ~1.2 ~ 0.4 0.6 0.4 0.04 12'])
-        fn(f'p130/st/{s}', [f'function bm:p130/st/{s}/aura', f'execute if entity {foe_r} unless score @s bm.emwc matches 100.. run scoreboard players add @s bm.emwc {c["ch"]}',
+        fn(f'p130/st/{s}', [f'function bm:p130/st/{s}/aura',
+                            f'execute if entity @s[tag=bm.emcar] run return run function bm:p130/st/{s}/air',
+                            f'execute if entity {foe_r} unless score @s bm.emwc matches 100.. run scoreboard players add @s bm.emwc {c["ch"]}',
                             f'execute if score @s bm.emwc matches 100.. run function bm:p130/st/{s}/charged',
                             'execute if score @s bm.emxa matches 1.. run return 0',
-                            f'execute if entity @s[tag=bm.emcar] run return run function bm:p130/st/{s}/air',
                             f'function bm:p130/st/{s}/strike',
                             'scoreboard players add @s bm.emln 1',
                             f'execute if score @s bm.emln matches {c["lance"]}.. run function bm:p130/st/{s}/lance',
                             f'execute as @a[tag=bm.emo2] at @s run function bm:p130/st/{s}/ward'])
-        # carrying you: no blade - the lance (from the air), and the ward round you
-        fn(f'p130/st/{s}/air', ['scoreboard players add @s bm.emln 1', f'execute if score @s bm.emln matches {max(1, c["lance"] - 1)}.. run function bm:p130/st/{s}/lance',
-                                f'execute as @a[tag=bm.emo2] at @s run function bm:p130/st/{s}/ward'])
+        # 4.2b: carrying you — NO attacking mobs, NO lances, NO charged strikes while flying together (prevents jerking the player around!)
+        fn(f'p130/st/{s}/air', [f'execute as @a[tag=bm.emo2] at @s run function bm:p130/st/{s}/ward'])
         # the strike: your mark, else (Huntress) a boss, (Guardian) the nearest to you, else the nearest
         strike = [f'execute as @e[{FOE},tag=bm.emfoc,distance=..{R}] if score @s bm.emfo = #me bm.pid run tag @s add bm.emtgc',
                   f'execute as @e[tag=bm.emtgc,distance=..{R},sort=nearest,limit=1] run tag @s add bm.emtg',
@@ -406,7 +406,7 @@ def generate(G):
     # (sneak + right-click: vanilla throws you off any mount while sneak is held - she lifts you the moment you let go of it)
     fn('p130/carry/click', ['scoreboard players operation #me bm.pid = @s bm.pid',
                             'execute as @e[type=minecraft:cat,tag=bm.emmapet,distance=..8] if score @s bm.pid = #me bm.pid run tag @s add bm.emsel2',
-                            'execute unless entity @e[type=minecraft:cat,tag=bm.emsel2,tag=bm.emwfs] run return run tag @e[tag=bm.emsel2] remove bm.emsel2',
+                            'execute unless entity @e[type=minecraft:cat,tag=bm.emsel2,tag=bm.emwfs,tag=bm.emwl] run return run tag @e[tag=bm.emsel2] remove bm.emsel2',
                             'tag @e[tag=bm.emsel2] remove bm.emsel2', 'tag @s add bm.emlift', 'scoreboard players set @s bm.emlt 60',
                             title('@s', 'actionbar', [T('Emma: ', PINK, bold=True), T('Let go of sneak - up we go~!', SOUL)])])
     tick.append('execute as @a[tag=bm.emlift] at @s run function bm:p130/carry/wait')
@@ -418,10 +418,12 @@ def generate(G):
     # (her ribbon, used right beside her in her Wraithfire Form - as KillerWatt's Spark beside him)
     us = G.FUNCS['p57/use']
     k = us.index('execute if entity @e[type=minecraft:cat,tag=bm.emsel2] unless predicate bm:p20/sneaking run function bm:p57/recall')
-    us.insert(k, 'execute if entity @e[type=minecraft:cat,tag=bm.emsel2,tag=bm.emwfs,tag=!bm.emcar,distance=..3.5] unless predicate bm:p20/sneaking run return run function bm:p130/carry/ribbon')
+    us.insert(k, 'execute if entity @e[type=minecraft:cat,tag=bm.emsel2,tag=bm.emwfs,tag=bm.emwl,tag=!bm.emcar,distance=..3.5] unless predicate bm:p20/sneaking run return run function bm:p130/carry/ribbon')
     fn('p130/carry/ribbon', ['function bm:p130/carry/start', 'tag @e[tag=bm.emsel2] remove bm.emsel2'])
     fn('p130/carry/start', ['execute unless entity @e[type=minecraft:cat,tag=bm.emsel2,tag=bm.emwfs] run return run ' +
                             emsay('I can only carry you in my Wraithfire Form - turn it on in my menu!'),
+                            'execute unless entity @e[type=minecraft:cat,tag=bm.emsel2,tag=bm.emwl] run return run ' +
+                            emsay('Hold on, I\'m still transforming!'),
                             'execute if entity @e[type=minecraft:cat,tag=bm.emsel2,tag=bm.emcar] run return 0',
                             'execute if predicate bm:p21/riding run return run ' + say('Get off your mount first.'),
                             'tp @e[type=minecraft:cat,tag=bm.emsel2,distance=5..] @s',      # (out of reach: she comes to you first)

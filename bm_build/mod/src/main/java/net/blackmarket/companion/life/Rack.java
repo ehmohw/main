@@ -30,7 +30,9 @@ final class Rack {
 	private Rack() {}
 	static final String BOX = "bm.hrack";
 	private static final String[] ORDER = { "", "sandal", "flip", "slipper", "lace" };
-	private static final Map<String, String> CALLED = Map.of("", "Shoes", "sandal", "Sandals", "flip", "Flip-Flops", "slipper", "Slippers", "lace", "Lace-Up Sandals");
+	private static final String[] ORDER_MALE = { "", "loafer", "slipper", "rain", "snow" };
+	private static String[] order(String owner, String key) { return Barefoot.isMaleFoot(owner, key) ? ORDER_MALE : ORDER; }
+	private static final Map<String, String> CALLED = Map.of("", "Shoes", "sandal", "Sandals", "flip", "Flip-Flops", "slipper", "Slippers", "lace", "Lace-Up Sandals", "loafer", "Loafers", "rain", "Rain Boots", "snow", "Snow Boots");
 	/** how long somebody can keep them, and how much walking shows: in ticks, and in seconds on its feet */
 	private static final long KEPT = 6000; private static final int[] TREAD = { 120, 420, 1000 };
 	private static final class Stood { String kind, leg; int mud; BlockPos rack; int slot; final Props.Prop[] shoe = new Props.Prop[2]; Interaction box; }
@@ -68,12 +70,14 @@ final class Rack {
 	/** (Footwear.racks: every other second) */
 	static void keep(ServerLevel lv, Rooms.Live l, boolean up) {
 		String id = id(l); List<Stood> have = UP.computeIfAbsent(l, k -> new ArrayList<>());
-		if (l.host != null && Seat.part(l.host, "legr") instanceof net.minecraft.world.entity.Display.ItemDisplay d) { String m = Seat.plain(d); if (Seat.has("sandaloff_" + m) && !m.equals(RoomShoes.data.leg.put(id, m))) RoomShoes.dirty = true; }
+		String rRole = Barefoot.legRole(l.r.key, 0);
+		if (l.host != null && Seat.part(l.host, rRole) instanceof net.minecraft.world.entity.Display.ItemDisplay d) { String m = Seat.plain(d); if ((Seat.has("sandaloff_" + m) || Seat.has("loaferoff_" + m)) && !m.equals(RoomShoes.data.leg.put(id, m))) RoomShoes.dirty = true; }
 		if (l.r.key.equals("keeper")) RoomShoes.data.leg.put(id, "kb_legr");
 		String leg = RoomShoes.data.leg.get(id);
 		if (!up || leg == null || RoomShoes.disabled() || !RoomShoes.data.open.contains(id)) { have.forEach(Rack::gone); UP.remove(l); return; }
-		String now = Footwear.kind(l.r.owner, l.r.key), right = leg.replace("_legl", "_legr"); Barefoot.Pair pair = l.host == null ? null : Barefoot.pair(l.host); boolean off = pair != null && pair.rack != null;
-		Set<String> want = new HashSet<>(List.of(ORDER)); want.removeIf(k -> k.equals(now) || away(id, k) || k.isEmpty() && l.r.key.equals("keeper") || k.equals("lace") && !RoomShoes.data.lace.contains(id));
+		String now = Footwear.kind(l.r.owner, l.r.key), right = leg.replace("_legl", "_legr").replace("_shinl", "_shinr"); Barefoot.Pair pair = l.host == null ? null : Barefoot.pair(l.host); boolean off = pair != null && pair.rack != null;
+		String[] ord = order(l.r.owner, l.r.key);
+		Set<String> want = new HashSet<>(List.of(ord)); want.removeIf(k -> k.equals(now) || away(id, k) || k.isEmpty() && l.r.key.equals("keeper") || k.equals("lace") && !RoomShoes.data.lace.contains(id) || (!k.isEmpty() && !Seat.has(k + "off_" + right)));
 		have.removeIf(s -> {
 			boolean cur = s.kind.equals(now);
 			boolean ok = cur ? off && s.box != null && !s.box.isRemoved() && s.rack.equals(pair.rack) && s.slot == pair.slot && s.shoe[0] == null : want.contains(s.kind) && s.leg.equals(right) && s.mud == mud(id, s.kind) && s.shoe[0] != null && s.shoe[0].e != null && !s.shoe[0].e.isRemoved() && s.box != null && !s.box.isRemoved()
@@ -81,11 +85,12 @@ final class Rack {
 			if (!ok) gone(s); return !ok;
 		});
 		if (off && have.stream().noneMatch(s -> s.kind.equals(now)) && !Barefoot.posed(l.host)) { Stood s = new Stood(); s.kind = now; s.leg = right; s.rack = pair.rack; s.slot = pair.slot; box(lv, s); have.add(s); }      // (the pair Barefoot's showing: only something to click on)
-		for (String k : ORDER) {
+		for (String k : ord) {
 			if (!want.contains(k) || have.stream().anyMatch(s -> s.kind.equals(k))) continue;
 			if (!(place(lv, l) instanceof Place at)) break;
 			Stood s = new Stood(); s.kind = k; s.leg = right; s.mud = mud(id, k); s.rack = at.rack; s.slot = at.slot;
-			Barefoot.display(lv, SitPose.rig(l.r.key, right), at.rack, at.slot, right, j -> model(k, j == 0 ? right : right.replace("_legr", "_legl"), s.mud), s.shoe);
+			String leftModel = right.replace("_legr", "_legl").replace("_shinr", "_shinl");
+			Barefoot.display(lv, SitPose.rig(l.r.key, right), at.rack, at.slot, right, j -> model(k, j == 0 ? right : leftModel, s.mud), s.shoe);
 			if (s.shoe[0] == null) continue;
 			if (!k.isEmpty()) box(lv, s); else { s.box = null; }
 			if (s.box == null) box(lv, s);
@@ -158,7 +163,7 @@ final class Rack {
 			Rooms.Live l = x.getKey(); String id = id(l), name = l.info().name();
 			if (!l.r.owner.equals(p.getUUID().toString())) { p.sendOverlayMessage(Component.literal(name + "'s " + CALLED.get(s.kind).toLowerCase() + ".").withColor(0xC8B090)); return InteractionResult.SUCCESS; }
 			if (l.host != null && Barefoot.posed(l.host)) return InteractionResult.SUCCESS;
-			int left = 0; for (String k : ORDER) if (!k.equals(s.kind) && !away(id, k) || k.isEmpty() && l.r.key.equals("keeper")) left++;
+			int left = 0; for (String k : order(l.r.owner, l.r.key)) if (!k.equals(s.kind) && !away(id, k) || k.isEmpty() && l.r.key.equals("keeper")) left++;
 			if (left == 0) { p.sendOverlayMessage(Component.literal("That's the last pair " + name + " has!").withColor(0xC8B090)); return InteractionResult.SUCCESS; }
 			ItemStack it = item(l, s.kind, s.leg, mud(id, s.kind)); RoomShoes.data.out.put(id + "|" + s.kind, RoomShoes.time()); RoomShoes.dirty = true;
 			gone(s); x.getValue().remove(s);
@@ -224,7 +229,7 @@ final class Rack {
 	/** (Footwear.live) it's noticed for itself: true if it's off to the cauldron with a pair */
 	static boolean sees(ServerLevel lv, Rooms.Live l, Life.S st) {
 		String id = id(l), leg = RoomShoes.data.leg.get(id);
-		if (leg == null || !RoomShoes.data.open.contains(id) || !Habits.may(l, "shoewash")) return false;
+		if (leg == null || Barefoot.isMaleFoot(l.r.owner, l.r.key) || !RoomShoes.data.open.contains(id) || !Habits.may(l, "shoewash")) return false;
 		for (String k : new String[] { "sandal", "flip" }) if (mud(id, k) > 1 && !away(id, k) && UP.getOrDefault(l, List.of()).stream().anyMatch(s -> s.kind.equals(k)) && Life.chance(0.02) && Footwear.washing(lv, l, st, item(l, k, leg.replace("_legl", "_legr"), mud(id, k)), true)) { Habits.did(l, "shoewash"); WASH.put(id + "|" + k, l); return true; }
 		return false;
 	}

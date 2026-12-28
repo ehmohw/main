@@ -26,9 +26,36 @@ public final class SitPose {
 	/** (the Keeper of Bonds floats: she's measured as she is in the air) */
 	public static final Rig KEEPER = new Rig(1 / 16f, 1.7f, 13, 13.2f, 5.65f, 24.6f, 5.65f, 19.4f, 5.65f, 13.8f, true, 0, 0, 3.8f, 1.7f, 2.6f, true);
 
+	/** 4.2b: Additional human-like bipedal followers (male & female) + dynamic Lightbringer. */
+	public static final Rig LEO = new Rig(0.96f / 16, 2.0f, 14.0f, 14.0f, 5.2f, 26.0f, 5.2f, 19.5f, 5.2f, 11.5f, false, 2.4f, 3.6f, 0, 0, 0, false),
+		DEMO = new Rig(1.0f / 16, 2.4f, 14.5f, 14.5f, 6.2f, 28.0f, 6.2f, 20.5f, 6.2f, 12.0f, false, 2.6f, 4.4f, 0, 0, 0, false),
+		DENNIS = new Rig(1.0f / 16, 2.0f, 8.0f, 8.0f, 5.2f, 17.5f, 5.2f, 13.5f, 5.2f, 9.5f, true, 1.8f, 3.8f, 0, 0, 0, false),
+		CHEF = new Rig(1.0f / 16, 1.9f, 7.5f, 7.5f, 4.6f, 16.5f, 4.6f, 12.8f, 4.6f, 9.2f, true, 1.8f, 3.4f, 0, 0, 0, false),
+		NEIGHBOR = new Rig(1.0f / 16, 1.9f, 8.0f, 8.0f, 4.4f, 15.8f, 4.4f, 12.2f, 4.4f, 8.8f, true, 1.8f, 3.4f, 0, 0, 0, false),
+		TUL = new Rig(1.0f / 16, 2.1f, 15.2f, 15.2f, 5.8f, 28.5f, 5.8f, 21.0f, 5.8f, 12.5f, false, 2.6f, 3.8f, 0, 0, 0, false),
+		CAPSHUN = new Rig(1.0f / 16, 1.6f, 12.0f, 12.0f, 4.2f, 22.0f, 4.2f, 17.0f, 4.2f, 12.0f, true, 1.6f, 2.8f, 0, 0, 0, false),
+		ASHUR = new Rig(0.95f / 16, 1.8f, 13.2f, 13.2f, 5.6f, 25.5f, 5.6f, 19.5f, 5.6f, 13.0f, true, 1.6f, 3.2f, 0, 0, 0, false),
+		LIGHTBRINGER = new Rig(1.0f / 16, 1.8f, 13.5f, 13.5f, 5.0f, 25.0f, 5.0f, 19.0f, 5.0f, 13.0f, true, 1.5f, 3.0f, 7, 0, 0, true);
+
 	/** who can, by the body */
 	public static Rig of(String key, boolean gown) {
-		return switch (key) { case "emma" -> EMMA; case "celi" -> CELI; case "ava" -> AVA; case "keeper" -> KEEPER; case "pearlq" -> gown ? REGAL : PEARL; default -> null; };
+		return switch (key) {
+			case "emma" -> EMMA;
+			case "celi" -> CELI;
+			case "ava" -> AVA;
+			case "keeper" -> KEEPER;
+			case "pearlq" -> gown ? REGAL : PEARL;
+			case "leo" -> LEO;
+			case "demo" -> DEMO;
+			case "dennis" -> DENNIS;
+			case "chef" -> CHEF;
+			case "neighbor" -> NEIGHBOR;
+			case "tul" -> TUL;
+			case "capshun" -> CAPSHUN;
+			case "ashur" -> ASHUR;
+			case "lightbringer" -> LIGHTBRINGER;
+			default -> null;
+		};
 	}
 
 	/** the one it's wearing: by its legs (Pearl in her regalia has a gown to the floor) */

@@ -174,11 +174,12 @@ public final class Laundry {
 		Accessories.at(p, l); a.add(b("← Back to Accessories", 0xFFD098, "Return to accessory categories.", Accessories.CODE + 1));
 		a.add(lockButton(l));
 		if (home) a.add(off ? b("Shoes back on, please", 0x9AD0FF, name + " puts them on again.", CODE + 2) : b("Shoes off, please", 0x9AD0FF, "Off, and onto the rack.", CODE + 1));
-		if (home) a.add(b("Socks off, please", 0x9AD0FF, off && on == null ? "There aren't any on just now." : off ? "Off with the " + on.name() + "." : "And the shoes first.", CODE + 3));
+		boolean male = Barefoot.isMaleFoot(l.r.owner, l.r.key);
+		if (home && !male) a.add(b("Socks off, please", 0x9AD0FF, off && on == null ? "There aren't any on just now." : off ? "Off with the " + on.name() + "." : "And the shoes first.", CODE + 3));
 		if (RoomShoes.data.open.contains(l.r.owner + "|" + l.r.key)) {
 			a.add(b("Choose Shoes", 0xFFD890, "Switch which shoes " + name + " wears.", SHOES_CODE));
 		}
-		List<Footwear.Sock> all = Footwear.drawer(); for (int i = 0; i < all.size() && i < 36; i++) { Footwear.Sock s = all.get(i); a.add(b(Character.toUpperCase(s.name().charAt(0)) + s.name().substring(1), lighter(s.a()), "Take a pair out. Right-click " + name + " with them to have them put on.", CODE + 4 + i)); }
+		List<Footwear.Sock> all = Footwear.drawer(l.r.owner, l.r.key); for (int i = 0; i < all.size() && i < 36; i++) { Footwear.Sock s = all.get(i); a.add(b(Character.toUpperCase(s.name().charAt(0)) + s.name().substring(1), lighter(s.a()), "Take a pair out. Right-click " + name + " with them to have them put on.", CODE + 4 + i)); }
 		String state = !home ? name + " isn't in, but the drawer is." : off ? on == null ? name + " is barefoot." : name + " has the " + on.name() + " on." : name + " has shoes on.";
 		if (locked) state += " Home footwear is locked (" + RoomShoes.footLockSummary(l.r.owner, l.r.key) + ").";
 		open(p, name + "'s Footwear & Socks", l.info().color(), state, a, 2);
@@ -243,7 +244,7 @@ public final class Laundry {
 		int n = c - CODE; Life.S st = l.host == null ? null : Life.STATES.get(l.host);
 		if (n == 0) { page(p, l); return true; }
 		if (n >= 4) {
-			List<Footwear.Sock> all = Footwear.drawer(); if (n - 4 >= all.size() || !(Roster.get(l.r.key) instanceof Roster.F r)) return true;
+			List<Footwear.Sock> all = Footwear.drawer(l.r.owner, l.r.key); if (n - 4 >= all.size() || !(Roster.get(l.r.key) instanceof Roster.F r)) return true;
 			ItemStack it = Footwear.pair(r, all.get(n - 4), 0); p.sendOverlayMessage(it.getHoverName().copy().withColor(0xFFE08A)); Decor.give(p, it); Life.at(p, "playsound minecraft:block.wool.break neutral @a[distance=..10] ~ ~ ~ 0.5 1.4"); return true;
 		}
 		if (st == null || l.visiting != null || RoomLife.party(l) != null || st.lying != 0) { p.sendOverlayMessage(Component.literal(l.info().name() + (st != null && st.lying != 0 ? " is asleep." : " is busy just now.")).withColor(0xC8B090)); return true; }

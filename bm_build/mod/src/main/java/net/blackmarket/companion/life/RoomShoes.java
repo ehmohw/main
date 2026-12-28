@@ -178,7 +178,7 @@ final class RoomShoes {
 			return sk != null ? sk.name() : "socks";
 		}
 		String sh = footLockShoe(owner, key);
-		return sh.isEmpty() ? "shoes" : switch (sh) { case "sandal" -> "sandals"; case "flip" -> "flip-flops"; case "slipper" -> "slippers"; case "lace" -> "lace-up sandals"; default -> "shoes"; };
+		return sh.isEmpty() ? "shoes" : switch (sh) { case "sandal" -> "sandals"; case "flip" -> "flip-flops"; case "slipper" -> "slippers"; case "lace" -> "lace-up sandals"; case "loafer" -> "loafers"; case "rain" -> "rain boots"; case "snow" -> "snow boots"; default -> "shoes"; };
 	}
 	static int pattern(String owner, String key) { return data.pattern.getOrDefault(owner + "|" + key, 0); }
 	static void setPattern(String owner, String key, int p) { String id = owner + "|" + key; if (p <= 0) data.pattern.remove(id); else data.pattern.put(id, p); dirty = true; }
@@ -257,7 +257,31 @@ final class RoomShoes {
 		return false;
 	}
 	/** (live, now and then) are there shears for it? And a word when they're longer than they were: it likes them */
-	private static void grow(ServerLevel lv, Rooms.Live l, Feet x, ServerPlayer near) {
+	private static final Map<String, Integer> LAST_LB_FORM = new HashMap<>();
+	/** 4.2b: Immediately refresh Lightbringer's shoe rack & worn footwear when bm.lhform (0=female, 1=male) toggles. */
+	static void syncLightbringer(ServerLevel lv, Rooms.Live l) {
+		if (l == null || !l.r.key.equals("lightbringer")) return;
+		int cur = Barefoot.lightbringerForm(l.r.owner);
+		Integer prev = LAST_LB_FORM.put(l.r.owner, cur);
+		if (prev == null || prev == cur) return;
+		String id = l.r.owner + "|lightbringer";
+		String worn = data.worn.getOrDefault(id, "");
+		if (cur == 1) {
+			// Switching female -> male: enforce closed-toe only, no bare feet, no polish/anklets, 3 male sock colors only
+			if (Footwear.isOpenToe(worn)) { data.worn.put(id, "loafer"); dirty = true; }
+			data.polish.remove(id); data.second.remove(id); data.third.remove(id); data.fourth.remove(id);
+			data.finish.remove(id); data.jewel.remove(id); data.gold.remove(id); data.bell.remove(id);
+			if ("bare".equals(data.footLockState.get(id))) { data.footLockState.put(id, "socks"); dirty = true; }
+			Footwear.Sock sk = Footwear.kept(l.r.owner, "lightbringer");
+			if (sk == null || !Footwear.isMaleSock(sk)) Footwear.wears(l.r.owner, "lightbringer", Footwear.maleSockFor(l.r.owner, "lightbringer"));
+			if (l.host != null && Barefoot.off(l.host)) Barefoot.sockNow(l.host, Footwear.maleSockFor(l.r.owner, "lightbringer"));
+			dirty = true;
+		}
+		if (l.host != null) { Barefoot.reshoe(l.host); Barefoot.redress(l.host); }
+		Rack.keep(lv, l, hasRack(l.r.owner, "lightbringer") && Rooms.here(l));
+	}
+	static void grow(ServerLevel lv, Rooms.Live l, Feet x, ServerPlayer near) {
+		if (Barefoot.isMaleFoot(l.r.owner, l.r.key)) return;
 		if (Life.now < x.nextLook) return;
 		x.nextLook = Life.now + 60;
 		String o = l.r.owner, key = l.r.key; Nails n = nails(o, key); int g = length(o, key);
@@ -270,12 +294,12 @@ final class RoomShoes {
 	/** (/bmcompanion town grow) grown, there and then */
 	static boolean longer(Rooms.Live l) {
 		Nails n = nails(l.r.owner, l.r.key); int g = length(l.r.owner, l.r.key);
-		if (!Barefoot.goes(l.r.key) || g >= GROWN.length - 1) return false;
+		if (!Barefoot.goes(l.r.key) || Barefoot.isMaleFoot(l.r.owner, l.r.key) || g >= GROWN.length - 1) return false;
 		n.cut = time() - GROWN[g + 1]; if (n.held >= 0) n.held = g + 1; dirty = true; return true;
 	}
 	/** (Week) after spa night: a fresh coat (and optional finish/anklet), if it's barefoot, picked at random from all polishes & anklets */
 	static void pampered(Rooms.Live l) {
-		if (disabled() || !Barefoot.goes(l.r.key) || !hasRack(l.r.owner, l.r.key) || !Barefoot.off(l.host) || !Barefoot.bare(l.host) && !l.r.key.equals("keeper")) return;
+		if (disabled() || !Barefoot.goes(l.r.key) || Barefoot.isMaleFoot(l.r.owner, l.r.key) || !hasRack(l.r.owner, l.r.key) || !Barefoot.off(l.host) || !Barefoot.bare(l.host) && !l.r.key.equals("keeper")) return;
 		Coat c = coat(l);
 		if (c != null && c.color != 0) {
 			setPolish(l.r.owner, l.r.key, c.color);
@@ -498,17 +522,19 @@ final class RoomShoes {
 			else if (!Barefoot.off(f) && Barefoot.can(st)) Barefoot.never(st, l.r.owner, true);
 		}
 		if (l.visiting != null || !Life.free(st) || st.moveTo != null || !l.task.isEmpty()) return false;
+		boolean male = Barefoot.isMaleFoot(l.r.owner, l.r.key);
+		if (l.r.key.equals("lightbringer")) syncLightbringer(lv, l);
 		FootSteps.consumePendingSore(l.r.owner, l.r.key, f);
-		grow(lv, l, x, near);
+		if (!male) grow(lv, l, x, near);
 		if (x.guest != 0) { x.guest = 0; if (Barefoot.off(f) && Barefoot.wearer(l.r.key) && !l.scan.cells.contains(BlockPos.containing(Barefoot.seatOf(f)))) Barefoot.leave(f, true); }      // (fetched home without them)
 		boolean locked = footLocked(l.r.owner, l.r.key);
 		String lockMode = locked ? footLockState(l.r.owner, l.r.key) : null;
 		boolean holding = holdingHome(l) || Footwear.holdingHome(l);
 		if (Barefoot.off(f)) {
 			x.quick = false;
-			if (FootSteps.homeRoutine(lv, l, st, near)) return true;
-			if (FootSpa.homeRoutine(lv, l, st, near)) return true;
-			if (Barefoot.bare(f) && cold(lv, l, st, x, near)) return true;
+			if (!male && FootSteps.homeRoutine(lv, l, st, near)) return true;
+			if (!male && FootSpa.homeRoutine(lv, l, st, near)) return true;
+			if (!male && Barefoot.bare(f) && cold(lv, l, st, x, near)) return true;
 			if (Footwear.asked(lv, l, st, near)) return true;                                           // (at night, too)
 			if (st.lying != 0 || Rooms.night(lv) || Town.abed(lv, l)) return false;
 			if (locked && "shoes".equals(lockMode)) {
@@ -536,7 +562,7 @@ final class RoomShoes {
 				to(l, st, "ft:on", null, Barefoot.seatOf(f)); return true;
 			}
 			if (Footwear.live(lv, l, st, near)) return true;
-			if (!Barefoot.bare(f) || l.r.key.equals("keeper") && !Footwear.kind(l.r.owner, l.r.key).isEmpty()) return false;                          // (nothing to be done to toes in socks)
+			if (male || !Barefoot.bare(f) || l.r.key.equals("keeper") && !Footwear.kind(l.r.owner, l.r.key).isEmpty()) return false;                          // (nothing to be done to toes in socks or on male followers)
 			if (x.show && near.distanceTo(f) < 14 && l.scan.cells.contains(near.blockPosition())) {
 				x.show = false; Vec3 way = f.position().subtract(near.position()); double d = Math.max(0.1, way.horizontalDistance());
 				Rooms.task(l, st, "ft:show", null, near.position().add(way.x / d * 1.8, 0, way.z / d * 1.8), 160); return true;
@@ -652,8 +678,8 @@ final class RoomShoes {
 			if (open != null) { to(l, st, "ft:off", null, open); return true; }
 			return true;
 		}
-		// 2) Shoes off, still wearing socks -> choose whether to remove socks too!
-		if (Barefoot.goes(l.r.key) && Barefoot.off(f) && Barefoot.sock(f) != null && Life.now >= x.nextBed) {
+		// 2) Shoes off, still wearing socks -> females choose whether to remove socks too; males ALWAYS keep socks on!
+		if (!Barefoot.isMaleFoot(l.r.owner, l.r.key) && Barefoot.goes(l.r.key) && Barefoot.off(f) && Barefoot.sock(f) != null && Life.now >= x.nextBed) {
 			x.nextBed = Life.now + 2400; // decide once per bedtime
 			int grime = Footwear.grime(l.r.owner, l.r.key);
 			float temp = lv.getBiome(f.blockPosition()).value().getBaseTemperature();
@@ -692,7 +718,7 @@ final class RoomShoes {
 
 	/** 4.1h: All polishes (standard, vivid, pastel, two-tone), finishes, and anklets/jewelry are available at random from the start! */
 	private static Coat coat(Rooms.Live l) {
-		if (polishLocked(l.r.owner, l.r.key)) return null;
+		if (Barefoot.isMaleFoot(l.r.owner, l.r.key) || polishLocked(l.r.owner, l.r.key)) return null;
 		int on = polish(l.r.owner, l.r.key);
 		Coat c = new Coat(); c.finish = -1; c.jewel = -1;
 		int maxJewel = l.r.key.equals("celi") ? 7 : 6;

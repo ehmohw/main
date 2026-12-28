@@ -42,15 +42,26 @@ public final class Footwear {
 	static boolean casual(Rooms.Live l, boolean rack) { String m = Rooms.wear(l.r.owner, l.r.key); return m.equals("on") || m.isEmpty() && rack && Math.floorMod(Ties.today() * 7 + l.r.owner.hashCode(), 10L) < 7; }
 	static String kind(String who, String key) {
 		if (RoomShoes.disabled() || who == null || !RoomShoes.data.open.contains(who + "|" + key) || !RoomShoes.data.up.contains(who + "|" + key)) return "";
-		return RoomShoes.data.worn.getOrDefault(who + "|" + key, "");
+		String k = RoomShoes.data.worn.getOrDefault(who + "|" + key, "");
+		return Barefoot.isMaleFoot(who, key) && isOpenToe(k) ? "loafer" : k;
 	}
 	/** Weather/biome-aware footwear selection for active followers. */
 	private static String rawWeatherKind(ServerLevel lv, BlockPos at, String who, String key) {
 		if (key.equals("keeper") || !Barefoot.wearer(key) || !RoomShoes.hasRack(who, key)) return "";
 		int fm = Rooms.fieldMode(who, key);
-		if (fm == Rooms.FM_MANUAL || fm == Rooms.FM_OFF) return fm == Rooms.FM_MANUAL ? RoomShoes.data.worn.getOrDefault(who + "|" + key, "") : "";
+		boolean male = Barefoot.isMaleFoot(who, key);
+		if (fm == Rooms.FM_MANUAL || fm == Rooms.FM_OFF) {
+			String cur = fm == Rooms.FM_MANUAL ? RoomShoes.data.worn.getOrDefault(who + "|" + key, "") : "";
+			return male && isOpenToe(cur) ? "loafer" : cur;
+		}
 		String biome = lv.getBiome(at).unwrapKey().map(k -> k.identifier().getPath()).orElse("");
 		float temp = lv.getBiome(at).value().getBaseTemperature();
+		if (male) {
+			if (temp < 0.15f) return "snow";
+			if (lv.isRaining() && Moments.exposedToRain(lv, at)) return "rain";
+			if (biome.contains("beach") || temp >= 1.2f) return "loafer";
+			return "";
+		}
 		if (biome.contains("beach")) return "flip";
 		if (temp < 0.15f) return key.equals("celi") ? "" : "snow";
 		if (lv.isRaining() && Moments.exposedToRain(lv, at)) return "rain";
@@ -118,8 +129,13 @@ public final class Footwear {
 	static void visiting(Rooms.Live l) { Day d = of(l); if (d.picked || !RoomShoes.data.open.contains(l.r.owner + "|" + l.r.key)) return; d.picked = true; choose(l.r.owner + "|" + l.r.key, true); Barefoot.reshoe(l.host); }
 	private static void choose(String id) { choose(id, false); }
 	static void choose(String id, boolean call) {
-		List<String> k = new ArrayList<>(List.of("", "sandal", "sandal", "flip", "flip", "slipper", "slipper"));
-		if (RoomShoes.data.lace.contains(id)) { k.add("lace"); k.add("lace"); }
+		int bar = id.indexOf('|');
+		String owner = bar > 0 ? id.substring(0, bar) : "", key = bar > 0 ? id.substring(bar + 1) : id;
+		boolean male = Barefoot.isMaleFoot(owner, key);
+		List<String> k = male
+			? new ArrayList<>(List.of("", "loafer", "loafer", "slipper", "slipper"))
+			: new ArrayList<>(List.of("", "sandal", "sandal", "flip", "flip", "slipper", "slipper"));
+		if (!male && RoomShoes.data.lace.contains(id)) { k.add("lace"); k.add("lace"); }
 		String was = RoomShoes.data.worn.getOrDefault(id, ""); if (id.endsWith("|keeper")) { k.add(""); k.add(""); k.add(""); }      // (she's none of her own: her feet as they are, or socks)
 		k.removeIf(x -> x.equals(was) && !call || call && x.equals("slipper") || Rack.away(id, x));
 		HOME_SHOE.remove(id);
@@ -215,7 +231,7 @@ public final class Footwear {
 	}
 	/** True when an active follower's owner is still moving (or the follower is busy/fighting), used to defer immersive field swaps. */
 	static boolean stillBlocked(TamableAnimal f, ServerPlayer p) {
-		if (f == null || f.getTarget() != null || f.entityTags().contains("bm.lfh") || f.isNoAi() || Trance.active(f) || Barefoot.posed(f)) return true;
+		if (f == null || f.isVehicle() || f.entityTags().contains("bm.emcar") || f.getTarget() != null || f.entityTags().contains("bm.lfh") || f.isNoAi() || Trance.active(f) || Barefoot.posed(f)) return true;
 		// 4.1y: Hovering followers (Wraithfire/Ethereal Emma) only start immersive seated shoe swaps when over solid ground
 		if (Life.hovering(f) && f.level() instanceof ServerLevel sl && sl.getBlockState(f.blockPosition().below()).getCollisionShape(sl, f.blockPosition().below()).isEmpty()) return true;
 		if (p == null) return false;
@@ -240,6 +256,7 @@ public final class Footwear {
 				if ("shoes".equals(lm)) return RoomShoes.footLockShoe(who, key);
 			}
 			int pick = ownRoomChoice(f, who, key);
+			if (Barefoot.isMaleFoot(who, key)) return pick == 0 ? "__socks" : "slipper";
 			return pick == 0 ? "__bare" : pick == 1 ? "__socks" : "slipper";
 		}
 		OWN_ROOM_PICK.remove(f.getUUID());
@@ -378,11 +395,12 @@ public final class Footwear {
 		ShoePose.Times tm = ShoePose.times(rig);
 		boolean fromShoe = !from.equals("__bare") && !from.equals("__socks");
 		boolean toShoe = !target.equals("__bare") && !target.equals("__socks");
-		boolean fromSock = from.equals("__socks") || (!isSockless(who, key) && hasUnderSock(from, key, legM));
-		// Emma & Celi can sometimes slip into their default navy shoes / boots barefoot without socks (30% chance)!
-		boolean goSockless = target.isEmpty() && under(key, legM) != null && !fromSock && Rooms.rnd(10) < 3;
+		boolean male = Barefoot.isMaleFoot(who, key);
+		boolean fromSock = male || from.equals("__socks") || (!isSockless(who, key) && hasUnderSock(from, key, legM));
+		// Emma & Celi can sometimes slip into their default navy shoes / boots barefoot without socks (30% chance); males NEVER go sockless!
+		boolean goSockless = !male && target.isEmpty() && under(key, legM) != null && !fromSock && Rooms.rnd(10) < 3;
 		if (target.isEmpty() && under(key, legM) != null) setSockless(who, key, goSockless);
-		boolean toSock = target.equals("__socks") || (hasUnderSock(target, key, legM) && !isSockless(who, key));
+		boolean toSock = male || target.equals("__socks") || (hasUnderSock(target, key, legM) && !isSockless(who, key));
 		boolean seatedNow = false;
 		// Phase 1: Remove old shoes (one foot at a time — footwear-aware dynamic standing kick-off / heel-slip / hand-tug, or seated for gowns/multi-step!)
 		if (fromShoe) {
@@ -463,7 +481,7 @@ public final class Footwear {
 		if (fs.swapping && fs.cur != null) {
 			SwapPhase ph = fs.cur;
 			int t = Life.now - ph.start;
-			boolean abort = f.getTarget() != null || st.lying != 0 || owner != null && owner.distanceTo(f) > 7;
+			boolean abort = f.isVehicle() || f.entityTags().contains("bm.emcar") || f.getTarget() != null || st.lying != 0 || owner != null && owner.distanceTo(f) > 7;
 			if (abort) {
 				fs.swapping = false;
 				fs.cur = null;
@@ -738,10 +756,13 @@ public final class Footwear {
 	static void leg(Display.ItemDisplay d, String who, String key, int foot, TamableAnimal f) {
 		String m = Seat.plain(d);
 		if (f != null && !f.entityTags().contains(Rooms.PET) && !who.isEmpty() && !RoomShoes.disabled() && f.level() instanceof ServerLevel lv) {
+			boolean male = Barefoot.isMaleFoot(who, key);
 			FieldSwap fs = FIELD_SWAPS.get(f.getUUID());
 			String perFoot = fs != null && fs.foot[foot] != null ? fs.foot[foot] : null;
 			String active = perFoot != null ? perFoot : (fs != null && fs.shown != null ? fs.shown : wantField(lv, f, who, key));
-			if (active.equals("__bare") && Seat.has("unshod_" + m)) { Barefoot.nude(d, who, key, m); return; }
+			if (male && "__bare".equals(active)) active = "__socks";
+			if (male && !active.startsWith("__") && isOpenToe(active)) active = "loafer";
+			if (!male && active.equals("__bare") && Seat.has("unshod_" + m)) { Barefoot.nude(d, who, key, m); return; }
 			if (active.equals("__socks")) {
 				Sock s = kept(who, key) instanceof Sock sk ? sk : under(key, m);
 				if (s == null) s = PLAIN.get(Math.floorMod(key.hashCode() + (int) Ties.today(), PLAIN.size()));
@@ -757,11 +778,11 @@ public final class Footwear {
 					if (!Rooms.fieldImmersive(who, key)) Life.at(f, "particle minecraft:poof ~ ~0.14 ~ 0.18 0.06 0.18 0.02 5");
 				}
 				if (k.isEmpty()) { Seat.wear(d, m); return; }
-				int c = RoomShoes.polish(who, key);
+				int c = male ? 0 : RoomShoes.polish(who, key);
 				ItemStack it = Seat.as(d, k + "_" + m); var was = it.getOrDefault(DataComponents.CUSTOM_MODEL_DATA, CustomModelData.EMPTY);
 				it.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(
-					Barefoot.floats(was.floats(), RoomShoes.length(who, key), 0, 0, 0, RoomShoes.finish(who, key), RoomShoes.jewel(who, key), 0),
-					List.of(RoomShoes.gold(who, key), RoomShoes.bell(who, key)),
+					Barefoot.floats(was.floats(), male ? 0 : RoomShoes.length(who, key), 0, 0, 0, male ? 0 : RoomShoes.finish(who, key), male ? 0 : RoomShoes.jewel(who, key), 0),
+					List.of(!male && RoomShoes.gold(who, key), !male && RoomShoes.bell(who, key)),
 					was.strings(),
 					c == 0 ? List.of() : List.of(c, RoomShoes.second(who, key, c))));
 				set(d, it);
@@ -813,8 +834,21 @@ public final class Footwear {
 		new Sock("stirrup", 0xFAF0DE, 0xE6CCA8, "cream stirrup lounge socks"));
 	/** what each takes to: words in a pair's name */
 	private static final Map<String, List<String>> TASTE = Map.of("emma", List.of("pink", "yellow", "purple", "sky"), "celi", List.of("blue", "white", "gray", "ice"), "ava", List.of("cream", "lavender", "navy", "mint"), "pearlq", List.of("coral", "white", "pink", "cream"));
-	/** in its shoes already, from what you can see of them: Emma's go to her knee */
-	static Sock under(String key, String leg) { return key.equals("emma") ? Seat.has("long_" + leg) ? new Sock("long", 0xF6F6F2, 0xF6F6F2, "long white socks") : PLAIN.get(0) : key.equals("celi") ? new Sock("sock", 0xF6F6F2, 0x8CC8F5, "white and blue socks") : null; }
+	private static final List<Sock> MALE_SOCKS = List.of(
+		new Sock("msock_black", 0xFFFFFF, 0xFFFFFF, "black socks"),
+		new Sock("msock_white", 0xFFFFFF, 0xFFFFFF, "white socks"),
+		new Sock("msock_gray", 0xFFFFFF, 0xFFFFFF, "gray socks"));
+	static boolean isMaleSock(Sock s) { return s != null && (s.model.equals("msock_black") || s.model.equals("msock_white") || s.model.equals("msock_gray")); }
+	static Sock maleSockFor(String who, String key) {
+		Sock k = kept(who, key);
+		if (isMaleSock(k)) return k;
+		return MALE_SOCKS.get(Math.floorMod((who == null ? 0 : who.hashCode()) + (key == null ? 0 : key.hashCode()), MALE_SOCKS.size()));
+	}
+	/** in its shoes already, from what you can see of them: Emma's go to her knee; male followers always wear black/white/gray socks */
+	static Sock under(String key, String leg) {
+		if (Barefoot.isMaleFoot("", key)) return MALE_SOCKS.get(Math.floorMod(key.hashCode(), MALE_SOCKS.size()));
+		return key.equals("emma") ? Seat.has("long_" + leg) ? new Sock("long", 0xF6F6F2, 0xF6F6F2, "long white socks") : PLAIN.get(0) : key.equals("celi") ? new Sock("sock", 0xF6F6F2, 0x8CC8F5, "white and blue socks") : null;
+	}
 
 	private static final List<Sock> HOLEY = List.of(
 		new Sock("holey", 0xF6F6F2, 0xD8D4CC, "holey white socks"),
@@ -829,6 +863,11 @@ public final class Footwear {
 
 	private static float heat(ServerLevel lv, BlockPos b) { return lv.getBiome(b).value().getBaseTemperature(); }
 	private static Sock pick(ServerLevel lv, Rooms.Live l, Sock on) {
+		if (Barefoot.isMaleFoot(l.r.owner, l.r.key)) {
+			List<Sock> ms = new ArrayList<>(MALE_SOCKS);
+			ms.remove(on);
+			return ms.get(Rooms.rnd(ms.size()));
+		}
 		String season = Holidays.season(l); float heat = heat(lv, l.host.blockPosition()); List<Sock> from = new ArrayList<>();
 		double holeyChance = l.r.key.equals("ava") ? 0.06 : l.r.key.equals("emma") || l.r.key.equals("celi") ? 0.22 : 0.14;
 		if (Life.chance(holeyChance)) from.addAll(HOLEY);
@@ -875,11 +914,20 @@ public final class Footwear {
 	private static List<Float> dirt(List<Float> was, int g) { Float[] f = new Float[12]; for (int i = 0; i < 12; i++) f[i] = i < 11 && i < was.size() ? was.get(i) : 0f; f[11] = (float) g; return List.of(f); }
 
 	static void dress(Display.ItemDisplay d, String m, Sock s, int grime) {
+		if (!Seat.has(s.model + "_" + m)) return;
 		ItemStack it = Seat.as(d, s.model + "_" + m); var was = it.getOrDefault(DataComponents.CUSTOM_MODEL_DATA, CustomModelData.EMPTY);
-		it.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(dirt(was.floats(), grime), was.flags(), was.strings(), List.of(s.a, s.b))); set(d, it);
+		it.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(dirt(was.floats(), grime), was.flags(), was.strings(), s.model.startsWith("msock_") ? List.of(0xFFFFFF, 0xFFFFFF) : List.of(s.a, s.b))); set(d, it);
 	}
 	/** one of them, off */
-	static ItemStack item(Sock s, int grime) { ItemStack it = Props.stack("bm:" + s.model + "down_legr"); it.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(dirt(List.of(), grime), List.of(), List.of(), List.of(s.a, s.b))); return it; }
+	static ItemStack item(Sock s, int grime) {
+		String mod = s.model + "down_legr";
+		if (!Seat.has(mod)) mod = "sockdown_legr";
+		int ca = s.model.equals("msock_black") ? 0x222228 : s.model.equals("msock_gray") ? 0x848892 : s.model.equals("msock_white") ? 0xF2F2F6 : s.a;
+		int cb = s.model.equals("msock_black") ? 0x34343C : s.model.equals("msock_gray") ? 0x9CA0AA : s.model.equals("msock_white") ? 0xFFFFFF : s.b;
+		ItemStack it = Props.stack("bm:" + mod);
+		it.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(dirt(List.of(), grime), List.of(), List.of(), List.of(ca, cb)));
+		return it;
+	}
 
 	/** what it means to have on its feet today (want: null, nothing), and when it'll see to it */
 	private static final class Day { long day = -1; Sock want; int next, tidy, holdUntil; boolean begun, company, seen, stale, dog, picked, shoes; ItemStack thing; String put; TamableAnimal fed; int stage, began, bent; Props.Prop[] old; net.minecraft.world.entity.Interaction oldBox; String spare, given; Rack.Place to; Sock got; int gotGrime, asked = -1; float yaw; int step; }
@@ -970,7 +1018,7 @@ public final class Footwear {
 			boolean first = d.day < 0; d.day = Ties.today(); if (d.next < Life.now) d.next = Life.now + 200 + Rooms.rnd(600);
 			float heat = heat(lv, f.blockPosition()); double socks = heat < 0.3 ? 0.85 : heat > 1.2 ? 0.2 : 0.55;
 			int g = grime(l.r.owner, l.r.key);
-			d.want = on != null && g < 2 && Life.chance(first ? 0.75 : g == 0 ? 0.6 : 0.35) ? on : !Life.chance(socks) ? null : pick(lv, l, on);
+			d.want = on != null && g < 2 && Life.chance(first ? 0.75 : g == 0 ? 0.6 : 0.35) ? on : !Barefoot.isMaleFoot(l.r.owner, l.r.key) && !Life.chance(socks) ? null : pick(lv, l, on);
 			String id = l.r.owner + "|" + l.r.key; if (l.r.key.equals("keeper") && !RoomShoes.data.open.contains(id)) d.want = null;      // (hers come with the leather)
 			if (!first && RoomShoes.data.open.contains(id)) { choose(id); Barefoot.reshoe(f); }                                             // (and another pair, on the rack for when it goes out)
 		}
@@ -1154,7 +1202,8 @@ public final class Footwear {
 	/** (RoomShoes.bed) mark sock-removal animation as in-progress for bedtime */
 	static void begunBed(Rooms.Live l) { Day d = of(l); d.want = null; d.begun = true; d.day = Ties.today(); }
 
-	/** all there is in a drawer: plain, warm, holiday, plus unlocked stirrup lounge socks! */
+	/** all there is in a drawer: males strictly black/white/gray; females plain, warm, holiday, plus unlocked stirrup lounge socks! */
+	static List<Sock> drawer(String owner, String key) { return Barefoot.isMaleFoot(owner, key) ? new ArrayList<>(MALE_SOCKS) : drawer(); }
 	static List<Sock> drawer() { List<Sock> a = new ArrayList<>(PLAIN); a.addAll(WARM); if (!RoomShoes.data.stirrup.isEmpty()) a.addAll(STIRRUP); for (String k : new String[] { "xmas", "halloween", "easter", "thanks" }) a.addAll(SEASON.get(k)); return a; }
 	static Sock sock(ItemStack it) { return new Sock(kind(it), c0(it, 0), c0(it, 1), it.getHoverName().getString().replaceFirst("^.*'s (Dusty |Dirty |Filthy )?", "").toLowerCase(java.util.Locale.ROOT)); }
 	/** (Laundry) 1 shoes off, 2 on again, 3 socks off. Null: it will; or why it won't */
@@ -1180,6 +1229,7 @@ public final class Footwear {
 			Barefoot.till(f, Life.now); l.nextAct = 0; return null;
 		}
 		if (what == 1 && Barefoot.off(f)) return "They're off.";
+		if (what == 3 && Barefoot.isMaleFoot(l.r.owner, l.r.key)) return name + " keeps his socks on.";
 		if (what == 3 && Barefoot.off(f) && Barefoot.sock(f) == null) return name + " is barefoot.";
 		if (!l.task.isEmpty()) Rooms.stop(l);
 		if (what == 3) {
@@ -1205,6 +1255,7 @@ public final class Footwear {
 	private static String wear(Life.S st, Sock s) {
 		TamableAnimal f = st.f; String name = st.r.name;
 		if (st.lying != 0) return name + " is asleep.";
+		if (Barefoot.isMaleFoot(Footwear.who(st), st.r.key) && !isMaleSock(s)) return name + " only wears black, white, or gray socks.";
 		for (Rooms.Live l : Rooms.LIVE.values()) if (l.host == f) {
 			Day d = of(l);
 			if (l.visiting != null) return name + " is out visiting. Try again at home.";
@@ -1517,6 +1568,7 @@ public final class Footwear {
 			boolean up = false, all = true;
 			for (BlockPos c : l.scan.cells) { if (!lv.isLoaded(c)) { all = false; continue; } if (RoomShoes.low(lv, c) && ((ShelfBlockEntity) lv.getBlockEntity(c)).getItems().stream().anyMatch(ItemStack::isEmpty)) { up = true; break; } }
 			String id = l.r.owner + "|" + l.r.key;
+			if (l.r.key.equals("lightbringer")) RoomShoes.syncLightbringer(lv, l);
 			Rack.keep(lv, l, up && Rooms.here(l));
 			if (up) { if (RoomShoes.data.up.add(id)) RoomShoes.dirty = true; } else if (all) gone.add(id);
 		}
@@ -1646,7 +1698,7 @@ public final class Footwear {
 	private static void freshForced(java.util.Collection<? extends net.minecraft.world.entity.Entity> parts, String who, String key, TamableAnimal host, String forceState, Sock forceSock, int forceGrime, Boolean forceAva) {
 		Roster.F r = Roster.get(key); List<Display.ItemDisplay> legs = new ArrayList<>(), all = new ArrayList<>();
 		if (r == null || who == null || !Barefoot.wearer(key) && !key.equals("keeper") || RoomShoes.disabled()) return;
-		for (var e : parts) if (e instanceof Display.ItemDisplay d) { all.add(d); String q = Roster.role(r, d); if ("legr".equals(q) || "legl".equals(q)) legs.add(d); }
+		for (var e : parts) if (e instanceof Display.ItemDisplay d) { all.add(d); String q = Roster.role(r, d); if (Barefoot.legRole(key, 0).equals(q) || Barefoot.legRole(key, 1).equals(q)) legs.add(d); }
 		Fresh x = new Fresh(legs, all, who, key, Life.now + 30, host, forceState, forceSock, forceGrime, forceAva); FRESH.add(x); dress(x);
 	}
 	private static void dress(Fresh x) {
@@ -1663,7 +1715,7 @@ public final class Footwear {
 		String wantKind = hs != null ? hs : (x.host != null && !x.host.entityTags().contains(Rooms.PET) && x.host.level() instanceof ServerLevel lv)
 			? wantField(lv, x.host, x.who, x.key)
 			: kind(x.who, x.key);
-		if (wantKind.equals("__bare")) {
+		if (wantKind.equals("__bare") && !Barefoot.isMaleFoot(x.who, x.key)) {
 			for (Display.ItemDisplay d : x.legs) if (!d.isRemoved()) { String m = Seat.plain(d); if (Seat.has("unshod_" + m)) Barefoot.nude(d, x.who, x.key, m); }
 			return;
 		}
@@ -1699,9 +1751,11 @@ public final class Footwear {
 	/** in bed at home: out of whatever it has on its feet. In the field, shoes/socks/barefoot stay exactly as they are. */
 	private static void asleep(Life.S st, String who) {
 		if (!home(st.f) || !RoomShoes.hasRack(who, st.r.key)) return;
-		for (int i = 0; i < 2; i++) if (Seat.part(st.f, i == 0 ? "legr" : "legl") instanceof Display.ItemDisplay d) {
-			String m = Seat.plain(d); Sock s = kept(who, st.r.key) instanceof Sock k ? k : under(st.r.key, m);
-			if (s != null && Seat.has(s.model + "_" + m)) dress(d, m, s, grime(who, st.r.key)); else if (Seat.has("unshod_" + m)) Barefoot.nude(d, who, st.r.key, m);
+		boolean male = Barefoot.isMaleFoot(who, st.r.key);
+		for (int i = 0; i < 2; i++) if (Seat.part(st.f, Barefoot.legRole(st.r.key, i)) instanceof Display.ItemDisplay d) {
+			String m = Seat.plain(d);
+			Sock s = male ? maleSockFor(who, st.r.key) : (kept(who, st.r.key) instanceof Sock k ? k : under(st.r.key, m));
+			if (s != null && Seat.has(s.model + "_" + m)) dress(d, m, s, male ? 0 : grime(who, st.r.key)); else if (!male && Seat.has("unshod_" + m)) Barefoot.nude(d, who, st.r.key, m);
 		}
 	}
 
@@ -1716,9 +1770,10 @@ public final class Footwear {
 			boolean wasSlp = Boolean.TRUE.equals(WAS_SLEEP.put(st.f, st.lying != 0));
 			if (st.lying != 0 && !RoomShoes.disabled()) { asleep(st, who); continue; }
 			if (wasSlp && st.lying == 0 && home(st.f) && RoomShoes.hasRack(who, st.r.key)) {
-				Sock sk = kept(who, st.r.key);
+				boolean male = Barefoot.isMaleFoot(who, st.r.key);
+				Sock sk = male ? maleSockFor(who, st.r.key) : kept(who, st.r.key);
 				Barefoot.wakeKeepSocks(st, who, sk);
-				if (sk != null && Life.chance(0.22)) {
+				if (!male && sk != null && Life.chance(0.22)) {
 					for (Rooms.Live l : Rooms.LIVE.values()) if (l.host == st.f && Life.now >= KICKED.getOrDefault(l, 0)) {
 						KICKED.put(l, Life.now + 600);
 						Vec3 spot = st.bedPos != null ? Haunts.beside(level, st.bedPos, st.f.position()) : null;
@@ -1737,7 +1792,7 @@ public final class Footwear {
 			boolean inOwn = !st.f.entityTags().contains(Rooms.PET) && !RoomShoes.disabled() && ownRoom(level, st.f, who, st.r.key) != null;
 			if (!inOwn && (fs == null || !fs.swapping)) OWN_ROOM_PICK.remove(st.f.getUUID());
 			boolean keepHome = home(st.f) && HOME_SHOE.containsKey(who + "|" + st.r.key);
-			for (String l : new String[] { "legr", "legl" }) if (Seat.part(st.f, l) instanceof Display.ItemDisplay d && (hasSwap || keepHome || inOwn || !kind(who, st.r.key, Seat.plain(d), st.f).isEmpty() || Seat.changed(d))) leg(d, who, st.r.key, l.equals("legr") ? 0 : 1, st.f);
+			for (int i = 0; i < 2; i++) if (Seat.part(st.f, Barefoot.legRole(st.r.key, i)) instanceof Display.ItemDisplay d && (hasSwap || keepHome || inOwn || !kind(who, st.r.key, Seat.plain(d), st.f).isEmpty() || Seat.changed(d))) leg(d, who, st.r.key, i, st.f);
 		}
 		if (Life.now % 1200 == 7) CASUAL.removeIf(i -> Life.STATES.values().stream().noneMatch(s -> s.f.level().getEntity(i) != null));
 	}

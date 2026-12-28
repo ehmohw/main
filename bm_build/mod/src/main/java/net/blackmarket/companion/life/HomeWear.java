@@ -32,7 +32,11 @@ public final class HomeWear {
 		"leo", List.of("At ease. Finally.", "Armor's off. Off duty.", "Feels strange. Good strange."),
 		"celi", List.of("That coat weighs more than I do.", "Don't get used to it. It's warm in here, that's all.", "There. I've got ELBOWS. Look."),
 		"tul", List.of("Off comes the hat. Feels lighter already.", "Captain's off duty. Coat's on the stand.", "Not a word about the hair, mate."),
-		"pearl", List.of("Hat's off, case's down. Clock's officially stopped.", "Ooh, my wrist thanks me for settin' that thing down.", "Shop's closed, sweetheart. Pull up a chair."));
+		"pearl", List.of("Hat's off, case's down. Clock's officially stopped.", "Ooh, my wrist thanks me for settin' that thing down.", "Shop's closed, sweetheart. Pull up a chair."),
+		"demo", List.of("Hood's down. Quiet in here.", "Good to let the air reach my ears for once.", "Not many get to see me with the hood off."),
+		"dennis", List.of("Hard hat's on the stand. Clocked out.", "Ah. Forehead feels three pounds lighter.", "Safety gear stays right there till morning."),
+		"neighbor", List.of("Beret's off. Evening's mine.", "Do try not to smudge the felt, would you?", "Even a conductor sets the hat down at home."),
+		"cecil", List.of("The staff may rest here. Only here.", "A quiet room asks for lighter hands.", "It stays within reach, even at rest."));
 	/** what comes off, and where on it that is (relax_art.py / gen_tp_wear.py, and each one's own art): model, right, up, floor */
 	private record Piece(String model, float x, float y, boolean floor) {
 		Piece(String model, float x, float y) { this(model, x, y, false); }
@@ -41,7 +45,11 @@ public final class HomeWear {
 		"leo", List.of(new Piece("suit_le_body", 0, 14), new Piece("suit_le_head", 0, 26), new Piece("suit_le_armr", 5.4f, 24.2f), new Piece("suit_le_arml", -5.4f, 24.2f)),
 		"celi", List.of(new Piece("suit_ce_body", 0, 16.5f), new Piece("suit_ce_armr", 5.5f, 23.8f), new Piece("suit_ce_arml", -5.5f, 23.8f)),
 		"tul", List.of(new Piece("suit_tu_body", 0, 14f), new Piece("suit_tu_tails", 0, 14f), new Piece("suit_tu_head", 0, 26f), new Piece("suit_tu_armr", 5.5f, 22.8f), new Piece("suit_tu_arml", -5.5f, 22.8f)),
-		"pearl", List.of(new Piece("suit_pmr_hat", 0, 25.5f), new Piece("suit_pmr_case", 10.5f, 0f, true)));
+		"pearl", List.of(new Piece("suit_pmr_hat", 0, 25.5f), new Piece("suit_pmr_case", 10.5f, 0f, true)),
+		"demo", List.of(new Piece("suit_dm_hood", 0, 25f)),
+		"dennis", List.of(new Piece("suit_dw_helm", 0, 26f)),
+		"neighbor", List.of(new Piece("suit_nb_beret", 0, 26f)),
+		"cecil", List.of(new Piece("suit_cecil_staff", 6f, 20f)));
 	private static float scale(String key) { return key.equals("leo") ? 0.96f : key.equals("celi") ? 1.06f : 1.0f; }
 	private static String itemLabel(String key) {
 		return switch (key) {
@@ -49,6 +57,10 @@ public final class HomeWear {
 			case "celi" -> "Celi's Coat";
 			case "tul" -> "Tullius's Coat & Hat";
 			case "pearl" -> "Pearlman's Hat & Suitcase";
+			case "demo" -> "Democratus's Hood";
+			case "dennis" -> "Dennis's Helmet";
+			case "neighbor" -> "Neighbor's Beret";
+			case "cecil" -> "Cecil's Staff";
 			default -> key + "'s Outfit";
 		};
 	}
@@ -65,7 +77,7 @@ public final class HomeWear {
 	static boolean has(String key) { return SUIT.containsKey(key); }
 	static void stopping() { ALL.values().forEach(HomeWear::down); ALL.clear(); IDS.clear(); WAS_ON.clear(); WAS_OUT.clear(); ARRIVED_WEAR.clear(); FRESH.clear(); }
 	public static void captureDismiss(String owner, String key, TamableAnimal f) {
-		if (!has(key) || owner == null || f == null || f.entityTags().contains(Rooms.PET)) return;
+		if (!has(key) || key.equals("cecil") || owner == null || f == null || f.entityTags().contains(Rooms.PET)) return;
 		Boolean out = WAS_OUT.get(f);
 		if (out == null) out = f.level() instanceof ServerLevel lv ? out(lv, f, owner, key) : WAS_ON.contains(owner + "|" + key);
 		ARRIVED_WEAR.put(owner + "|" + key, out);
@@ -120,7 +132,7 @@ public final class HomeWear {
 		if (!has(l.r.key) || l.visiting != null || Rooms.dread(lv.getServer(), lv)) return false;
 		At a = ALL.computeIfAbsent(l, k -> new At());
 		String mode = Rooms.wear(l.r.owner, l.r.key); if (!mode.isEmpty()) { a.day = Ties.today(); a.want = mode.equals("on"); }
-		if (a.day != Ties.today()) { a.day = Ties.today(); a.want = Life.chance(l.r.key.equals("tul") || l.r.key.equals("pearl") ? 0.85 : 0.88); if (a.next < Life.now) a.next = Life.now + 60 + Rooms.rnd(400); }
+		if (a.day != Ties.today()) { a.day = Ties.today(); a.want = Life.chance(l.r.key.equals("tul") || l.r.key.equals("pearl") || l.r.key.equals("cecil") ? 0.85 : 0.88); if (a.next < Life.now) a.next = Life.now + 60 + Rooms.rnd(400); }
 		if (a.on == a.want || Life.now < a.next || st.lying != 0 || !formless(l.host)) return false;
 		if (near.distanceTo(l.host) > 26) { change(lv, l, a); return false; }
 		if (!Life.free(st) || st.moveTo != null || !l.task.isEmpty()) return false;
@@ -265,14 +277,19 @@ public final class HomeWear {
 	/** (Seat.wear) what this part should be in, for that */
 	static String map(Display.ItemDisplay d, String m) {
 		if (!IDS.contains(d.getId())) return m;
+		if (m.startsWith("cec2_arm")) return Seat.has("bare_" + m) ? "bare_" + m : m;
 		String to = m.startsWith("waist_") ? "relaxw_" + m.substring(6) : m.startsWith("pool_") ? "relaxp_" + m.substring(5) : m.startsWith("lapr_") ? "relaxr_" + m.substring(5) : m.startsWith("lapl_") ? "relaxl_" + m.substring(5) : "relax_" + m;
 		if ((m.equals("le_trident") || m.equals("ce_spear"))) return m;
 		return Seat.has(to) ? to : m;
 	}
-	private static String unmap(String m) { for (String[] x : new String[][] { { "relax_", "" }, { "relaxw_", "waist_" }, { "relaxp_", "pool_" }, { "relaxr_", "lapr_" }, { "relaxl_", "lapl_" } }) if (m.startsWith(x[0])) return x[1] + m.substring(x[0].length()); return m; }
+	private static String unmap(String m) {
+		if (m.startsWith("bare_cec2_arm")) return m.substring(5);
+		for (String[] x : new String[][] { { "relax_", "" }, { "relaxw_", "waist_" }, { "relaxp_", "pool_" }, { "relaxr_", "lapr_" }, { "relaxl_", "lapl_" } }) if (m.startsWith(x[0])) return x[1] + m.substring(x[0].length());
+		return m;
+	}
 	/** should an active summoned follower wear casual clothes while following you? */
 	static boolean out(ServerLevel lv, TamableAnimal f, String owner, String key) {
-		if (!has(key) || owner == null) return false;
+		if (!has(key) || owner == null || key.equals("cecil")) return false;
 		if (f != null && !formless(f)) return false;
 		int fm = Rooms.fieldMode(owner, key);
 		if (fm == Rooms.FM_OFF) return false;

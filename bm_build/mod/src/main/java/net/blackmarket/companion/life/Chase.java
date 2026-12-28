@@ -24,7 +24,7 @@ public final class Chase {
 
 	private static final class On { TamableAnimal f; int since, landing = -1; boolean caught; Integer was; boolean lent; TamableAnimal with, left; boolean held; int pickBy, leftAt; }
 	private static final Map<UUID, On> ON = new HashMap<>();
-	private static final Map<UUID, Integer> LAST = new HashMap<>(), AWAY = new HashMap<>();
+	private static final Map<UUID, Integer> LAST = new HashMap<>(), AWAY = new HashMap<>(), LENT_WC = new HashMap<>();
 	private static final List<String> GO = List.of("Hey! HEY! Wait for ME!", "No FAIR! ...Okay. You asked for it. WINGS!", "You're not leaving me down here with the CHICKENS!", "Oh, it's a RACE now? It's a RACE!");
 	private static final List<String> GOT = List.of("Caught you! Did you see me? Did you SEE me?", "HA! Slowpoke!", "Oh, wow. You can see EVERYTHING from up here.");
 
@@ -40,6 +40,10 @@ public final class Chase {
 			}
 			if (!(e instanceof TamableAnimal f) || f.getOwner() != p || !f.isAlive()) return net.minecraft.world.InteractionResult.PASS;
 			if (!f.entityTags().contains("bm.emmapet") || !f.entityTags().contains("bm.emwfs") || f.entityTags().contains("bm.emcar")) return net.minecraft.world.InteractionResult.PASS;
+			if (!f.entityTags().contains("bm.emwl")) {
+				p.sendOverlayMessage(net.minecraft.network.chat.Component.literal("Emma is still transforming into her Wraithfire Form!").withColor(0xD8A8FF));
+				return net.minecraft.world.InteractionResult.SUCCESS;
+			}
 			var s = p.level().getServer();
 			if (s == null) return net.minecraft.world.InteractionResult.PASS;
 			s.getCommands().performPrefixedCommand(s.createCommandSourceStack().withSuppressedOutput(), "execute as " + p.getStringUUID() + " at @s run function bm:p130/carry/click");
@@ -65,6 +69,16 @@ public final class Chase {
 	/** (Ticks: the pack's clock is about to run) */
 	public static void before(MinecraftServer s) {
 		for (ServerPlayer q : s.getPlayerList().getPlayers()) net.blackmarket.companion.gear.Treads.tickFast(q);
+		LENT_WC.clear();
+		for (ServerPlayer q : s.getPlayerList().getPlayers()) {
+			if (q.getVehicle() instanceof TamableAnimal f && f.isAlive() && f.entityTags().contains("bm.emcar")) {
+				// 4.2b: Temporarily hold Wraithfire charge & lance timers during carried flight so p130/st/*/air never fires attacks or charged strikes!
+				Integer wc = get(s, f, "bm.emwc");
+				if (wc != null && wc > 0) { LENT_WC.put(f.getUUID(), wc); set(s, f, "bm.emwc", 0); }
+				set(s, f, "bm.emln", 0);
+				if (f.getTarget() != null) f.setTarget(null);
+			}
+		}
 		for (var e : ON.entrySet()) {
 			ServerPlayer p = s.getPlayerList().getPlayer(e.getKey());
 			if (p == null) continue;
@@ -76,7 +90,14 @@ public final class Chase {
 
 	/** (Ticks: ...and has run) */
 	public static void after(MinecraftServer s) {
-		for (ServerPlayer p : s.getPlayerList().getPlayers()) tickCarry(p);
+		for (ServerPlayer p : s.getPlayerList().getPlayers()) {
+			if (p.getVehicle() instanceof TamableAnimal f && f.isAlive()) {
+				Integer wc = LENT_WC.remove(f.getUUID());
+				if (wc != null) set(s, f, "bm.emwc", wc);
+			}
+			tickCarry(p);
+		}
+		LENT_WC.clear();
 		for (var e : ON.entrySet()) {
 			On o = e.getValue();
 			ServerPlayer p = s.getPlayerList().getPlayer(e.getKey());
@@ -100,10 +121,24 @@ public final class Chase {
 	 *  Runs in after() so p130/carry/tick can never zero out A/S/D/Space motion! */
 	private static void tickCarry(ServerPlayer p) {
 		if (!(p.getVehicle() instanceof TamableAnimal f) || !f.isAlive() || !f.entityTags().contains("bm.emcar")) return;
+		// 4.2b: Block flying if Emma's Wraithfire transform animation hasn't finished yet (bm.emwl is set only after transformation completes!)
+		if (!f.entityTags().contains("bm.emwl") && p.level().getServer() instanceof MinecraftServer ms) {
+			p.stopRiding();
+			ms.getCommands().performPrefixedCommand(ms.createCommandSourceStack().withSuppressedOutput(), "execute as " + f.getStringUUID() + " at @s run function bm:p130/carry/end");
+			p.sendOverlayMessage(net.minecraft.network.chat.Component.literal("Emma is still transforming into her Wraithfire Form!").withColor(0xD8A8FF));
+			return;
+		}
 		if (!f.entityTags().contains("bm.emwfs") || !(f.level() instanceof net.minecraft.server.level.ServerLevel lv)) return;
 		f.setNoGravity(true);
 		f.resetFallDistance();
 		f.getNavigation().stop();
+		// 4.2b: Never let Emma target, attack, lunge, or fire charged strikes/lances while carrying the player in flight!
+		if (f.getTarget() != null) f.setTarget(null);
+		if (f.level().getServer() instanceof MinecraftServer ms) {
+			set(ms, f, "bm.emln", 0);
+			Integer st = get(ms, f, "bm.ems");
+			if (st != null && st == 12) set(ms, f, "bm.ems", 11);
+		}
 		float yaw = p.getYRot();
 		f.setYRot(yaw); f.setYBodyRot(yaw); f.setYHeadRot(yaw);
 		var inp = p.getLastClientInput();

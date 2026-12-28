@@ -194,7 +194,7 @@ public final class Crew {
 					say(p, fs.isEmpty() ? "None of your followers are near." : "Look at a mob to set them on it.", 0xAAAAAA); return;
 				}
 				FOCUS.put(p.getUUID(), new Focus(le.getUUID(), now + FOCUS_T));
-				for (TamableAnimal f : fs) if (!f.isOrderedToSit()) f.setTarget(le);
+				for (TamableAnimal f : fs) if (!f.isOrderedToSit() && !f.entityTags().contains("bm.emcar")) f.setTarget(le);
 				// (Wraithfire Emma's mark, as your own blow sets it)
 				run(s, p, "scoreboard players operation #me bm.pid = @s bm.pid", "execute as " + le.getStringUUID() + " run function bm:p130/mark1");
 				if (p.level() instanceof ServerLevel sl)
