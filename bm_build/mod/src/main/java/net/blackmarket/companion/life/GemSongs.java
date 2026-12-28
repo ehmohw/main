@@ -41,43 +41,49 @@ public final class GemSongs {
 		"ac", "kirby", "sonic", "banjo", "yoshi", "splatoon", "godzilla", "spiderman",
 		"tetris", "wii_shop", "kokiri", "onett", "chocobo", "ff_victory", "celeste", "still_alive",
 		"jurassic", "cantina", "ghostbusters", "sm64_bobomb", "sm64_docks",
-		"pk_littleroot", "pk_route110", "pk_sinnoh_lake", "xb1_gaur", "xb2_gormott"
+		"pk_littleroot", "pk_route110", "pk_sinnoh_lake", "xb1_gaur", "xb2_gormott",
+		"piklopedia", "kirby_butter"
 	};
 	private static final String[] CHAOS_SONGS = {
 		"mario_boss", "pikmin_boss", "pokemon_boss", "zelda_boss", "dk_boss", "terraria_boss",
 		"kirby_boss", "sonic_boss", "banjo_boss", "yoshi_boss", "splatoon_boss", "godzilla_boss", "spiderman_boss",
 		"pk_regi", "pk_deoxys", "pk_weather", "pk_arceus", "pk_giratina", "pk_dialga_palkia", "pk_distortion",
 		"pk_gs_kanto_gym", "pk_kanto_champ", "kirby_halberd", "kirby_magolor", "xb1_ywon",
-		"sm64_final_bowser", "sm64_bowsers_road", "doom_e1m1", "megaman_wily", "imperial_march", "grimm_troupe"
+		"sm64_final_bowser", "sm64_bowsers_road", "doom_e1m1", "megaman_wily", "imperial_march", "grimm_troupe",
+		"ridley", "kirby_roar_dedede"
 	};
 	private static final String[] DUO_SONGS = {
 		"duo_mario_under", "duo_mario_star", "duo_smw_athletic", "duo_zelda_lost", "duo_zelda_storms",
 		"duo_pokemon_lavender", "duo_pokemon_route", "duo_dk_aquatic", "duo_kirby_gourmet", "duo_sonic_chemical",
 		"duo_sonic_emerald", "duo_yoshi_athletic", "duo_banjo_grunt", "duo_terraria_corrupt", "duo_splatoon_now", "duo_pikmin_main",
 		"duo_gerudo", "duo_corneria", "duo_egadd", "duo_brinstar", "duo_shovel",
-		"duo_floral_fury", "duo_big_shot", "duo_guile", "duo_pk_route119", "duo_pk_route113"
+		"duo_floral_fury", "duo_big_shot", "duo_guile", "duo_pk_route119", "duo_pk_route113",
+		"duo_kirby_masked"
 	};
 	private static final String[] EMMA_GEM_SONGS = {
 		"eg_wet_hands", "eg_living_mice", "eg_sweden", "eg_emma_theme",
 		"eg_undertale_home", "eg_stardew_spring", "eg_zelda_lullaby", "eg_kk_bubblegum",
-		"eg_gusty_garden", "eg_corridors_time", "eg_beneath_mask", "eg_city_of_tears", "eg_field_hopes", "eg_xb3_life_sent_on"
+		"eg_gusty_garden", "eg_corridors_time", "eg_beneath_mask", "eg_city_of_tears", "eg_field_hopes", "eg_xb3_life_sent_on",
+		"eg_kirby_fountain"
 	};
 	private static final String[] EMMA_CHAOS_SONGS = {
 		"ec_megalovania", "ec_bonetrousle", "ec_luigis_mansion", "ec_vampire_killer",
 		"ec_ghost_house", "ec_dirtmouth", "ec_pigstep", "ec_lavender_reprise",
-		"ec_pk_zinnia", "ec_xb2_counterattack"
+		"ec_pk_zinnia", "ec_xb2_counterattack",
+		"ec_kirby_meta"
 	};
 	private static final String[] TRIO_SONGS = {
 		"trio_mario", "trio_zelda", "trio_kirby_gourmet", "trio_mii",
 		"trio_pokemon", "trio_sonic", "trio_hopes_dreams", "trio_otherside",
-		"trio_xb3_weight", "trio_halo", "trio_pirates"
+		"trio_xb3_weight", "trio_halo", "trio_pirates",
+		"trio_cap_winter", "trio_pk_area_zero"
 	};
 
 	// Approximate song duration in server ticks (20 ticks/sec) so performers stay locked until the last note finishes!
 	private static int songTicks(String id) {
 		return switch (id) {
 			case "mii" -> 270;
-			case "mario", "tetris" -> 248;
+			case "mario", "tetris", "trio_pk_area_zero" -> 248;
 			case "zelda", "godzilla" -> 225;
 			case "spiderman", "pikmin", "pokemon", "kirby", "ec_megalovania", "duo_zelda_lost", "imperial_march" -> 210;
 			case "ac", "godzilla_boss", "eg_zelda_lullaby", "sm64_docks", "pk_sinnoh_lake" -> 195;
@@ -214,7 +220,17 @@ public final class GemSongs {
 		Map.entry("ec_xb2_counterattack", "Counterattack (Xenoblade 2)"),
 		Map.entry("trio_xb3_weight", "The Weight of Life Trio (XB3)"),
 		Map.entry("trio_halo", "Halo Main Theme Trio"),
-		Map.entry("trio_pirates", "He's a Pirate Trio (Pirates)")
+		Map.entry("trio_pirates", "He's a Pirate Trio (Pirates)"),
+		// v4.2g additions
+		Map.entry("piklopedia", "Piklopedia (Pikmin 2)"),
+		Map.entry("kirby_butter", "Butter Building (Kirby)"),
+		Map.entry("ridley", "Vs. Ridley (Metroid)"),
+		Map.entry("kirby_roar_dedede", "Roar of Dedede (Kirby)"),
+		Map.entry("duo_kirby_masked", "Masked Dedede (Kirby)"),
+		Map.entry("eg_kirby_fountain", "Fountain of Dreams (Kirby)"),
+		Map.entry("ec_kirby_meta", "Meta Knight's Revenge (Kirby)"),
+		Map.entry("trio_cap_winter", "Taking a Stand (Winter Soldier)"),
+		Map.entry("trio_pk_area_zero", "Area Zero (Pokémon Scarlet/Violet)")
 	);
 
 	private static final Map<UUID, Integer> NEXT_SING = new HashMap<>();

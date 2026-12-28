@@ -109,7 +109,7 @@ public final class Life {
 		Barefoot.stopping();   // [feet]
 		Fiddle.stopping(); Brew.stopping(); Match.stopping();
 		Seat.stopping();   // [skirts]
-		GemSongs.stopping(); GemDraw.stopping();
+		GemSongs.stopping(); GemDraw.stopping(); MetagrossForge.stopping();
 		Arms.save();
 		Boats.stopping();
 		Dreams.stopping(); Pranks.stopping(); Town.stopping();
@@ -121,6 +121,7 @@ public final class Life {
 		net.blackmarket.companion.gear.Treads.init();
 		Chase.init();
 		GemSongs.init();
+		MetagrossForge.init();
 		Brew.initClick();
 		HomeWear.initClick();
 		Arms.initClick();
@@ -149,7 +150,7 @@ public final class Life {
 		});
 		ServerTickEvents.END_SERVER_TICK.register(s -> {
 			now = s.getTickCount();
-			if (Roster.ready()) try { Eyewear.tick(); Accessories.tick(); Latch.tick(); Unwell.tick(); Bedroll.tick(); Props.loose(); Away.fly(); Chatter.tick(); Mouths.tick(); Travelling.tick(s); Pearlman.tick(s); Modes.tick(s); Chase.tick(s); Trance.tick(s); Rooms.tick(s); GemSongs.tick(); GemDraw.tick(); for (ServerPlayer q : s.getPlayerList().getPlayers()) Squabbles.tick(q); } catch (Exception e) { org.slf4j.LoggerFactory.getLogger("bmcompanion").warn("mouths", e); }
+			if (Roster.ready()) try { Eyewear.tick(); Accessories.tick(); Latch.tick(); Unwell.tick(); Bedroll.tick(); Props.loose(); Away.fly(); Chatter.tick(); Mouths.tick(); Travelling.tick(s); Pearlman.tick(s); Modes.tick(s); Chase.tick(s); Trance.tick(s); Rooms.tick(s); GemSongs.tick(); GemDraw.tick(); MetagrossForge.tick(); for (ServerPlayer q : s.getPlayerList().getPlayers()) Squabbles.tick(q); } catch (Exception e) { org.slf4j.LoggerFactory.getLogger("bmcompanion").warn("mouths", e); }
 			for (ServerPlayer q : s.getPlayerList().getPlayers()) net.blackmarket.companion.gear.Treads.tickFast(q);
 		if (now % 10 == 0) for (ServerPlayer q : s.getPlayerList().getPlayers()) net.blackmarket.companion.gear.Treads.tick(q);
 			if (now % RATE == 0 && Roster.ready()) try { tick(s); } catch (Exception e) { org.slf4j.LoggerFactory.getLogger("bmcompanion").warn("follower life", e); }
