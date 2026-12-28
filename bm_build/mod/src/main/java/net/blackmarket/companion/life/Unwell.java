@@ -48,11 +48,16 @@ final class Unwell {
 			boolean coldAir = false, rainWet = false, storm = false;
 			if (!likesCold) {
 				var bp = f.blockPosition();
-				var bio = lv.getBiome(bp).value();
-				boolean outdoors = f.getTicksFrozen() > 0 || lv.canSeeSky(bp.above()) || lv.getBrightness(net.minecraft.world.level.LightLayer.SKY, bp.above()) >= 8;
-				coldAir = f.getTicksFrozen() > 0 || (outdoors && (bio.coldEnoughToSnow(bp, lv.getSeaLevel()) || bio.getBaseTemperature() < 0.15f));
-				rainWet = (lv.isRaining() || lv.isThundering()) && Moments.exposedToRain(lv, bp);
-				storm = (rainWet && lv.isThundering()) || (coldAir && (lv.isRaining() || lv.isThundering()));
+				boolean indoorsCozy = f.getTicksFrozen() == 0
+					&& !lv.canSeeSky(bp.above())
+					&& lv.getBrightness(net.minecraft.world.level.LightLayer.BLOCK, bp.above()) >= 8;
+				if (!indoorsCozy) {
+					var bio = lv.getBiome(bp).value();
+					boolean outdoors = f.getTicksFrozen() > 0 || lv.canSeeSky(bp.above()) || lv.getBrightness(net.minecraft.world.level.LightLayer.SKY, bp.above()) >= 8;
+					coldAir = f.getTicksFrozen() > 0 || (outdoors && (bio.coldEnoughToSnow(bp, lv.getSeaLevel()) || bio.getBaseTemperature() < 0.15f));
+					rainWet = (lv.isRaining() || lv.isThundering()) && Moments.exposedToRain(lv, bp);
+					storm = (rainWet && lv.isThundering()) || (coldAir && (lv.isRaining() || lv.isThundering()));
+				}
 			}
 			boolean chilly = !sick && (coldAir || rainWet);
 			if (chilly && !a.chilly) {
