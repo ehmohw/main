@@ -876,9 +876,9 @@ public final class Rooms {
 		if (st != null && Life.free(st) && awayGiftCheck(lv, l, st, near, close)) return;
 		if (RoomLife.live(lv, l, st, near, close)) return;
 		if (doing(lv, l, st, near, close)) return;
+		if (Arms.live(lv, l, st, near)) return;
 		if (RoomShoes.live(lv, l, st, near)) return;   // [feet]
 		if (HomeWear.live(lv, l, st, near)) return;
-		if (Arms.live(lv, l, st, near)) return;
 		if (Life.free(st) && st.moveTo == null && writes(lv, l, st)) return;
 		if (tether(l, st) || Life.now < l.nextAct || !Life.free(st) || st.moveTo != null) return;
 		if (Town.ready(l)) return;

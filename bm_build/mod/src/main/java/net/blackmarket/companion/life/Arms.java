@@ -338,13 +338,13 @@ public final class Arms {
 		Kind k = KINDS.get(l.r.key);
 		if (k == null || l.visiting != null || Rooms.dread(lv.getServer(), lv)) return false;
 		At a = ALL.computeIfAbsent(l, x -> new At());
-		if (a.day != Ties.today()) { a.day = Ties.today(); a.want = Life.chance(0.92); if (a.next < Life.now) a.next = Life.now + 80 + Rooms.rnd(300); }
+		if (a.day != Ties.today()) { a.day = Ties.today(); a.want = l.r.key.equals("emma") || Life.chance(0.92); if (a.next < Life.now) a.next = Life.now + (l.r.key.equals("emma") ? 20 + Rooms.rnd(40) : 80 + Rooms.rnd(300)); }
 		if (a.up == a.want || Life.now < a.next || st.lying != 0) return false;
 		if (!a.want) { a.next = Life.now + 200; if (near != null && near.distanceTo(l.host) > 26) { down(a); return false; } }
 		if (!Life.free(st) || st.moveTo != null || !l.task.isEmpty()) return false;
 		Display.ItemDisplay arm = Seat.part(l.host, k.part);
-		if (arm == null || (l.r.key.equals("emma") && !isEmmaWraithArm(arm))) { a.next = Life.now + 600; return false; }
-		if (a.want) { a.spot = spot(lv, l, k, size(arm)); if (a.spot == null) { a.next = Life.now + 1200; return false; } if (near != null && near.distanceTo(l.host) > 26) { put(lv, l, a, k, arm, a.spot); return false; } }
+		if (arm == null || (l.r.key.equals("emma") && !isEmmaWraithArm(arm))) { a.next = Life.now + (l.r.key.equals("emma") ? 100 : 600); return false; }
+		if (a.want) { a.spot = spot(lv, l, k, size(arm)); if (a.spot == null) { a.next = Life.now + (l.r.key.equals("emma") ? 200 : 1200); return false; } if (near != null && near.distanceTo(l.host) > 26) { put(lv, l, a, k, arm, a.spot); return false; } }
 		BlockPos c = a.spot.cells.get(a.spot.cells.size() / 2), floor = null; double bd = 1e9;
 		for (BlockPos b : l.scan.stands) { if (a.spot.kind == 2 && b.equals(a.spot.cells.get(0))) continue; double d = Vec3.atBottomCenterOf(b).distanceToSqr(Vec3.atCenterOf(c).add(a.spot.side.getStepX() * 0.6, -1.2, a.spot.side.getStepZ() * 0.6)); if (d < bd) { bd = d; floor = b; } }
 		if (floor == null) return false;
@@ -414,5 +414,5 @@ public final class Arms {
 		}
 	}
 	/** (/bmcompanion town arms) */
-	static boolean now(Rooms.Live l) { if (!has(l.r.key)) return false; At a = ALL.computeIfAbsent(l, x -> new At()); a.day = Ties.today(); a.want = !a.up; a.next = 0; l.nextAct = 0; return true; }
+	static boolean now(Rooms.Live l) { if (!has(l.r.key)) return false; At a = ALL.computeIfAbsent(l, x -> new At()); a.day = Ties.today(); a.want = !a.up; a.next = 0; l.nextAct = 0; if (!l.task.isEmpty() && !l.task.equals("hw:arms")) Rooms.stop(l); return true; }
 }
