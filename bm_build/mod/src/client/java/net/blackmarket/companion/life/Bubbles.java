@@ -72,6 +72,11 @@ public final class Bubbles {
 			if (text.startsWith("♪") && LifeSettings.blips && mc.level.getEntity(host) instanceof Entity her) Hums.start(her, tune);
 			else if (!text.startsWith("♪")) Hums.stop(host);
 		}
+		// (4.2c: Gem of Creativity & Gem of Chaos play retro chiptune snippets on explicit ♪|<songId> lines)
+		if ((key.equals("gem") || key.equals("chaos")) && mc.level != null) {
+			if (text.startsWith("♪") && LifeSettings.blips && mc.level.getEntity(host) instanceof Entity gemEnt) Chiptune.start(gemEnt, tune, key.equals("chaos"));
+			else if (!text.startsWith("♪")) Chiptune.stop(host);
+		}
 		if (LifeSettings.blips && w != null && !w.each) blip(mc, host, w);        // (an animal: its call, once)
 	}
 
@@ -81,10 +86,11 @@ public final class Bubbles {
 	/** 4.1g: Stop Emma's humming mid-tune and clear her note bubble when interrupted. */
 	public static void stopHum(int host) {
 		Hums.stop(host);
+		Chiptune.stop(host);
 		Line cur = LINES.get(host);
 		if (cur != null && cur.text.startsWith("♪")) LINES.remove(host);
 	}
-	public static void clear() { LINES.clear(); NOTES.clear(); QUIET.clear(); Hums.clear(); }
+	public static void clear() { LINES.clear(); NOTES.clear(); QUIET.clear(); Hums.clear(); Chiptune.clear(); }
 
 	static void blip(Minecraft mc, int host, ClientLife.Who w) {
 		if (mc.level == null || w.voice.isEmpty()) return;
@@ -99,8 +105,9 @@ public final class Bubbles {
 	/** the HUD layer: each bubble at its follower's head */
 	public static void draw(GuiGraphicsExtractor g) {
 		var mc = Minecraft.getInstance();
-		if (mc.level == null || mc.player == null) { if (mc.level == null) { LINES.clear(); Hums.clear(); } return; }
+		if (mc.level == null || mc.player == null) { if (mc.level == null) { LINES.clear(); Hums.clear(); Chiptune.clear(); } return; }
 		Hums.play(mc);
+		Chiptune.play(mc);
 		LifeSettings.read();
 		long now = System.currentTimeMillis();
 		LINES.values().removeIf(l -> now - l.at > l.life() || mc.level.getEntity(l.host) == null);

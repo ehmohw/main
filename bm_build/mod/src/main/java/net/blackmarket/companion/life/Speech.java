@@ -125,6 +125,7 @@ public final class Speech {
 		t.putString("k", l.key()); t.putString("n", l.name()); t.putInt("c", l.col());
 		t.putString("t", text);
 		if (l.r() != null) Mouths.start(host, l.r(), l.text());
+		if (l.key().equals("gem") && host instanceof net.minecraft.world.entity.TamableAnimal gemTa) GemDraw.onChatter(gemTa, l.text());
 		boolean ownerTold = false;
 		for (ServerPlayer p : host.level().getServer().getPlayerList().getPlayers()) {
 			if (!l.everyone() && p != l.to()) continue;

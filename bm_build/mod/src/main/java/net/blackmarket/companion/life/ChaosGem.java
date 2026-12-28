@@ -199,6 +199,16 @@ public final class ChaosGem {
 		SceneState(UUID c, UUID g) { this.chaosId = c; this.gocId = g; }
 	}
 
+	/** 4.2c: Returns all live Gem of Chaos follower hosts (including room residents) so GemSongs can trigger ambient/battle chiptunes. */
+	static java.util.List<TamableAnimal> activeChaos(MinecraftServer s) {
+		java.util.List<TamableAnimal> out = new java.util.ArrayList<>();
+		if (s == null || PETS.isEmpty()) return out;
+		for (UUID id : PETS.keySet()) {
+			Entity e = findEntity(s, id);
+			if (e instanceof Wolf w && !w.isRemoved() && w.isAlive()) out.add(w);
+		}
+		return out;
+	}
 	private static final Map<UUID, PetState> PETS = new HashMap<>();
 	private static final Map<UUID, UUID> FRAME_PETS = new HashMap<>();
 	private static final List<Crystal> CRYSTALS = new ArrayList<>();

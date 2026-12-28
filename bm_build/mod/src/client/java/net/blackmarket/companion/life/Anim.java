@@ -954,6 +954,22 @@ public final class Anim {
 			}
 			if (spread > 0 && who.head != null) m.rot.merge(who.head, new Quaternionf().rotateX(-14 * D * spread), (a, c) -> a.mul(c));
 		}
+		// 4.2c: Gem of Creativity expressive drawing/creating animation (focused figure-8 bob, excited spinning halo, painterly fluttering wings, proud lean-back admire!)
+		if ("gem".equals(who.key) && g.equals("scribble") && e > 0.001f) {
+			boolean admire = u > 0.74f;
+			float lean = admire ? -10f : 14f;
+			float figX = admire ? 0f : 12f * (float) Math.sin(t * 0.45f);
+			float figY = admire ? 6f * (float) Math.sin(t * 0.28f) : 10f * (float) Math.sin(t * 0.90f);
+			float bob = admire ? 0.07f * (float) Math.sin(t * 0.35f) : 0.05f * (float) Math.cos(t * 0.45f);
+			m.g.translate(0f, bob * e, 0f);
+			if (who.body != null) {
+				m.rot.merge(who.body, new Quaternionf().rotateX((lean + figY * 0.4f) * D * e).rotateZ(figX * 0.65f * D * e), (a, c) -> a.mul(c));
+			}
+			m.rot.merge("halo", new Quaternionf().rotateX((admire ? -6f : 22f) * D * e).rotateY((t * (admire ? 0.14f : 0.32f)) * e), (a, c) -> a.mul(c));
+			float flap = admire ? 18f * (float) Math.sin(t * 0.50f) : 26f * (float) Math.sin(t * 0.68f);
+			m.rot.merge("wing_r", new Quaternionf().rotateY((8f + flap) * D * e).rotateZ(10f * D * e), (a, c) -> a.mul(c));
+			m.rot.merge("wing_l", new Quaternionf().rotateY((-8f + flap * 0.85f) * D * e).rotateZ(-10f * D * e), (a, c) -> a.mul(c));
+		}
 		// tails with no spring of their own still wag
 		if (g.equals("wag")) for (String tl : who.tail) if (!who.springs.containsKey(tl)) m.rot.merge(tl, new Quaternionf().rotateY(35 * D * (float) Math.sin(t * 1.4) * e), (a, c) -> a.mul(c));
 		if (sleep && (who.kind.equals("biped") || who.kind.equals("robe"))) settle(mc, who, s, m, pt, yaw, sl);
