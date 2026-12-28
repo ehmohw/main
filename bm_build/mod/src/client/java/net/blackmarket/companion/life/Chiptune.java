@@ -143,11 +143,63 @@ final class Chiptune {
 		})
 	);
 
+	// 4.2e: 16 NEW duet themes played together when BOTH the Gem of Creativity (lead) and Gem of Chaos (harmony/bass) are out!
+	private static final Map<String, int[][]> DUO_TUNES = Map.ofEntries(
+		Map.entry("duo_mario_under", new int[][] {
+			{ 60, 0 }, { 72, 140 }, { 57, 280 }, { 69, 420 }, { 58, 560 }, { 70, 700 }, { 60, 1080 }, { 72, 1220 }, { 57, 1360 }, { 69, 1500 }, { 58, 1640 }, { 70, 1780 }
+		}),
+		Map.entry("duo_mario_star", new int[][] {
+			{ 72, 0 }, { 72, 110 }, { 72, 220 }, { 62, 330 }, { 72, 440 }, { 72, 550 }, { 72, 660 }, { 62, 770 }, { 71, 880 }, { 71, 990 }, { 71, 1100 }, { 60, 1210 }, { 71, 1320 }, { 71, 1430 }, { 71, 1540 }
+		}),
+		Map.entry("duo_smw_athletic", new int[][] {
+			{ 72, 0 }, { 74, 120 }, { 76, 240 }, { 79, 400 }, { 76, 560 }, { 74, 700 }, { 72, 840 }, { 69, 980 }, { 72, 1140 }, { 76, 1280 }, { 79, 1440 }, { 84, 1620 }
+		}),
+		Map.entry("duo_zelda_lost", new int[][] {
+			{ 65, 0 }, { 69, 150 }, { 71, 300 }, { 65, 580 }, { 69, 730 }, { 71, 880 }, { 65, 1160 }, { 69, 1310 }, { 71, 1460 }, { 76, 1610 }, { 74, 1760 }, { 71, 1980 }, { 72, 2120 }, { 71, 2260 }, { 67, 2400 }, { 64, 2560 }
+		}),
+		Map.entry("duo_zelda_storms", new int[][] {
+			{ 62, 0 }, { 65, 150 }, { 74, 300 }, { 62, 700 }, { 65, 850 }, { 74, 1000 }, { 76, 1400 }, { 77, 1680 }, { 76, 1820 }, { 77, 1960 }, { 76, 2100 }, { 72, 2240 }, { 69, 2400 }
+		}),
+		Map.entry("duo_pokemon_lavender", new int[][] {
+			{ 72, 0 }, { 79, 340 }, { 83, 680 }, { 78, 1020 }, { 72, 1360 }, { 79, 1700 }, { 83, 2040 }, { 78, 2380 }
+		}),
+		Map.entry("duo_pokemon_route", new int[][] {
+			{ 67, 0 }, { 69, 160 }, { 71, 320 }, { 74, 520 }, { 72, 720 }, { 71, 900 }, { 69, 1080 }, { 67, 1260 }, { 71, 1440 }, { 74, 1620 }, { 79, 1840 }
+		}),
+		Map.entry("duo_dk_aquatic", new int[][] {
+			{ 60, 0 }, { 64, 260 }, { 67, 520 }, { 71, 780 }, { 69, 1140 }, { 67, 1420 }, { 64, 1700 }, { 62, 1980 }, { 64, 2260 }
+		}),
+		Map.entry("duo_kirby_gourmet", new int[][] {
+			{ 72, 0 }, { 75, 120 }, { 77, 240 }, { 78, 360 }, { 79, 500 }, { 77, 640 }, { 75, 760 }, { 72, 900 }, { 75, 1040 }, { 77, 1180 }, { 79, 1320 }, { 84, 1480 }
+		}),
+		Map.entry("duo_sonic_chemical", new int[][] {
+			{ 69, 0 }, { 71, 110 }, { 72, 220 }, { 76, 360 }, { 74, 520 }, { 72, 660 }, { 71, 800 }, { 69, 940 }, { 67, 1100 }, { 69, 1260 }, { 72, 1420 }, { 74, 1560 }
+		}),
+		Map.entry("duo_sonic_emerald", new int[][] {
+			{ 76, 0 }, { 74, 140 }, { 72, 280 }, { 74, 420 }, { 76, 560 }, { 79, 760 }, { 76, 980 }, { 74, 1140 }, { 72, 1300 }, { 71, 1460 }, { 72, 1640 }
+		}),
+		Map.entry("duo_yoshi_athletic", new int[][] {
+			{ 67, 0 }, { 71, 130 }, { 74, 260 }, { 72, 390 }, { 74, 520 }, { 76, 650 }, { 79, 800 }, { 76, 950 }, { 74, 1100 }, { 71, 1260 }, { 67, 1420 }
+		}),
+		Map.entry("duo_banjo_grunt", new int[][] {
+			{ 57, 0 }, { 60, 170 }, { 64, 340 }, { 65, 510 }, { 64, 680 }, { 60, 850 }, { 59, 1020 }, { 62, 1190 }, { 65, 1360 }, { 64, 1530 }, { 62, 1700 }, { 59, 1870 }
+		}),
+		Map.entry("duo_terraria_corrupt", new int[][] {
+			{ 60, 0 }, { 61, 150 }, { 63, 300 }, { 60, 450 }, { 66, 620 }, { 65, 790 }, { 63, 960 }, { 61, 1130 }, { 60, 1300 }, { 59, 1480 }, { 60, 1660 }
+		}),
+		Map.entry("duo_splatoon_now", new int[][] {
+			{ 74, 0 }, { 74, 110 }, { 76, 220 }, { 79, 340 }, { 76, 480 }, { 74, 600 }, { 72, 720 }, { 74, 860 }, { 79, 1000 }, { 81, 1140 }, { 79, 1280 }
+		}),
+		Map.entry("duo_pikmin_main", new int[][] {
+			{ 64, 0 }, { 67, 220 }, { 72, 440 }, { 71, 700 }, { 67, 940 }, { 69, 1200 }, { 67, 1460 }, { 64, 1720 }, { 62, 1980 }, { 64, 2240 }
+		})
+	);
+
 	private static final class Playing {
 		int host, at;
 		long since;
 		int[][] tune;
-		boolean chaos;
+		boolean chaos, duet;
 		float center;
 	}
 	private static final List<Playing> NOW = new ArrayList<>();
@@ -158,7 +210,8 @@ final class Chiptune {
 
 	static void start(Entity e, String songId, boolean chaos) {
 		if (e == null || songId == null || songId.isEmpty()) return;
-		int[][] tune = chaos ? CHAOS_TUNES.get(songId) : GEM_TUNES.get(songId);
+		boolean duet = songId.startsWith("duo_");
+		int[][] tune = duet ? DUO_TUNES.get(songId) : (chaos ? CHAOS_TUNES.get(songId) : GEM_TUNES.get(songId));
 		if (tune == null) tune = chaos ? CHAOS_TUNES.get("mario_boss") : GEM_TUNES.get("mario");
 		NOW.removeIf(p -> p.host == e.getId());
 		Playing p = new Playing();
@@ -166,6 +219,7 @@ final class Chiptune {
 		p.since = System.currentTimeMillis();
 		p.tune = tune;
 		p.chaos = chaos;
+		p.duet = duet;
 		int lo = 127, hi = 0;
 		for (int[] n : tune) { lo = Math.min(lo, n[0]); hi = Math.max(hi, n[0]); }
 		p.center = (lo + hi) * 0.5f;
@@ -186,15 +240,17 @@ final class Chiptune {
 				int[] n = p.tune[p.at++];
 				if (now - p.since - n[1] > 260) continue;
 				// Pitch mapped cleanly into vanilla note_block.bit range [0.5, 2.0]
+				// In a duet, Creativity plays the bright high lead while Chaos harmonizes a fifth below!
+				int noteMidi = (p.duet && p.chaos) ? (n[0] - 5) : n[0];
 				float baseMidi = p.chaos ? 62f : 68f;
-				float pitch = (float) Math.min(2.0, Math.max(0.5, Math.pow(2.0, (n[0] - baseMidi) / 12.0)));
-				float vol = Bubbles.QUIET.contains(e.getId()) ? 0.16f : 0.45f;
+				float pitch = (float) Math.min(2.0, Math.max(0.5, Math.pow(2.0, (noteMidi - baseMidi) / 12.0)));
+				float vol = (Bubbles.QUIET.contains(e.getId()) ? 0.16f : 0.45f) * (p.duet && p.chaos ? 0.78f : 1.0f);
 				double px = e.getX(), py = e.getY() + e.getBbHeight() + 0.15, pz = e.getZ();
-				// Chiptune square-wave lead
+				// Chiptune square-wave lead / harmony
 				mc.level.playLocalSound(px, py, pz, SoundEvents.NOTE_BLOCK_BIT.value(), SoundSource.NEUTRAL, vol, pitch, false);
-				// Chaos gets a crunchy bass undertone for boss-theme menace!
+				// Chaos gets a crunchy bass undertone for boss-theme & duet menace!
 				if (p.chaos) {
-					float bassPitch = (float) Math.min(2.0, Math.max(0.5, Math.pow(2.0, (n[0] - 12 - 48f) / 12.0)));
+					float bassPitch = (float) Math.min(2.0, Math.max(0.5, Math.pow(2.0, (noteMidi - 12 - 48f) / 12.0)));
 					mc.level.playLocalSound(px, py, pz, SoundEvents.NOTE_BLOCK_BASS.value(), SoundSource.NEUTRAL, vol * 0.65f, bassPitch, false);
 				}
 				// Visual NOTE particles hovering right above the Gem

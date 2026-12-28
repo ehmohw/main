@@ -163,14 +163,14 @@ def _nail_finishes(cx, h, pv, y=0.0, u=0.0):
         m = (b - a) * 0.11
         ext = LONG[1] * (1, 0.85, 0.8, 0.75, 0.7)[i]
         ml = (b - a) * 0.12 * 1.5
-        # Short nails
-        french.append(el((a + m, y + up - 0.14, z - 0.08), (b - m, y + up + 0.08, z + 0.12), 'sband', pv, uv=full, rot=rot))
+        # Short nails (4.2e: slight outward lift/extension to eliminate z-fighting against base nail polish)
+        french.append(el((a + m - 0.012, y + up - 0.15, z - 0.108), (b - m + 0.012, y + up + 0.108, z + 0.12), 'sband', pv, uv=full, rot=rot))
         g = el((a + m, y + up - 0.16, z - 0.07), (b - m, y + up + 0.08, z + 0.42), 'nail', pv, uv=full, rot=rot, light=8)
         for f in g['faces'].values(): f['tintindex'] = i % 2
         glow.append(g)
         glit.append(el((a + m, y + up - 0.13, z - 0.06), (b - m, y + up + 0.09, z + 0.38), 'sglit', pv, uv=full, rot=rot, light=6))
-        # Grown-out nails (aligned exactly with toes(..., nail=1) extension)
-        french_l.append(el((a + ml, y + up - 0.12, z - 0.08 - ext), (b - ml, y + up + 0.07, z + 0.08 - ext), 'sband', pv, uv=full, rot=rot))
+        # Grown-out nails (aligned exactly with toes(..., nail=1) extension; 4.2e: lifted slightly to prevent z-fighting)
+        french_l.append(el((a + ml - 0.012, y + up - 0.13, z - 0.108 - ext), (b - ml + 0.012, y + up + 0.098, z + 0.08 - ext), 'sband', pv, uv=full, rot=rot))
         gl = el((a + m, y + up - 0.16, z - 0.07), (b - m, y + up + 0.08, z + 0.42), 'nail', pv, uv=full, rot=rot, light=8)
         gl_ext = el((a + ml, y + up - 0.12, z - 0.07 - ext), (b - ml, y + up + 0.06, z - 0.05), 'nail', pv, uv=full, rot=rot, light=8)
         for f in gl['faces'].values(): f['tintindex'] = i % 2

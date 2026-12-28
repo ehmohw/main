@@ -37,6 +37,11 @@ public final class GemSongs {
 		"mario_boss", "pikmin_boss", "pokemon_boss", "zelda_boss", "dk_boss", "terraria_boss",
 		"kirby_boss", "sonic_boss", "banjo_boss", "yoshi_boss", "splatoon_boss", "godzilla_boss", "spiderman_boss"
 	};
+	private static final String[] DUO_SONGS = {
+		"duo_mario_under", "duo_mario_star", "duo_smw_athletic", "duo_zelda_lost", "duo_zelda_storms",
+		"duo_pokemon_lavender", "duo_pokemon_route", "duo_dk_aquatic", "duo_kirby_gourmet", "duo_sonic_chemical",
+		"duo_sonic_emerald", "duo_yoshi_athletic", "duo_banjo_grunt", "duo_terraria_corrupt", "duo_splatoon_now", "duo_pikmin_main"
+	};
 
 	private static final Map<String, String> LABEL = Map.ofEntries(
 		Map.entry("mario", "Super Mario"),
@@ -67,7 +72,23 @@ public final class GemSongs {
 		Map.entry("yoshi_boss", "a final boss theme"),
 		Map.entry("splatoon_boss", "DJ Octavio's theme"),
 		Map.entry("godzilla_boss", "Godzilla's rampage"),
-		Map.entry("spiderman_boss", "a sinister swing")
+		Map.entry("spiderman_boss", "a sinister swing"),
+		Map.entry("duo_mario_under", "the Underground theme"),
+		Map.entry("duo_mario_star", "the Starman theme"),
+		Map.entry("duo_smw_athletic", "Super Mario World"),
+		Map.entry("duo_zelda_lost", "the Lost Woods"),
+		Map.entry("duo_zelda_storms", "the Song of Storms"),
+		Map.entry("duo_pokemon_lavender", "Lavender Town"),
+		Map.entry("duo_pokemon_route", "Route 1"),
+		Map.entry("duo_dk_aquatic", "Aquatic Ambience"),
+		Map.entry("duo_kirby_gourmet", "Gourmet Race"),
+		Map.entry("duo_sonic_chemical", "Chemical Plant Zone"),
+		Map.entry("duo_sonic_emerald", "Emerald Hill Zone"),
+		Map.entry("duo_yoshi_athletic", "Yoshi's Island"),
+		Map.entry("duo_banjo_grunt", "Gruntilda's Lair"),
+		Map.entry("duo_terraria_corrupt", "the Corruption theme"),
+		Map.entry("duo_splatoon_now", "Now or Never"),
+		Map.entry("duo_pikmin_main", "the Pikmin theme")
 	);
 
 	private static final Map<UUID, Integer> NEXT_SING = new HashMap<>();
@@ -128,9 +149,25 @@ public final class GemSongs {
 		NEXT_SING.put(f.getUUID(), Life.now + (isChaos && fighting ? 1600 + Rooms.rnd(1200) : 3000 + Rooms.rnd(2400)));
 	}
 
+	private static TamableAnimal findPartner(TamableAnimal singer, boolean isChaos) {
+		if (singer == null || !(singer.level() instanceof ServerLevel lv)) return null;
+		if (isChaos) {
+			for (Life.S st : Life.STATES.values()) {
+				if (st.r.key.equals("gem") && !st.f.isRemoved() && st.f.isAlive() && st.lying == 0 && st.f.level() == lv && st.f.distanceToSqr(singer) <= 14 * 14) return st.f;
+			}
+		} else if (Life.server != null) {
+			for (TamableAnimal cw : ChaosGem.activeChaos(Life.server)) {
+				if (!cw.isRemoved() && cw.isAlive() && cw.level() == lv && cw.distanceToSqr(singer) <= 14 * 14) return cw;
+			}
+		}
+		return null;
+	}
+
 	public static void play(ServerPlayer p, TamableAnimal f, boolean chaos, String forcedId, boolean fromDisc) {
 		if (f == null || f.isRemoved() || !(f.level() instanceof ServerLevel lv)) return;
-		String[] pool = chaos ? CHAOS_SONGS : GEM_SONGS;
+		TamableAnimal partner = findPartner(f, chaos);
+		boolean duet = partner != null && (forcedId == null || forcedId.startsWith("duo_"));
+		String[] pool = duet ? DUO_SONGS : (chaos ? CHAOS_SONGS : GEM_SONGS);
 		String last = LAST_SONG.get(f.getUUID());
 		String id = forcedId;
 		if (id == null || id.isEmpty()) {
@@ -140,12 +177,42 @@ public final class GemSongs {
 		}
 		LAST_SONG.put(f.getUUID(), id);
 		NEXT_SING.put(f.getUUID(), Life.now + 3000 + Rooms.rnd(2400));
+		if (duet) {
+			LAST_SONG.put(partner.getUUID(), id);
+			NEXT_SING.put(partner.getUUID(), Life.now + 3000 + Rooms.rnd(2400));
+			DISC_CD.put(partner.getUUID(), Life.now + 60);
+		}
 
 		// Send chiptune packet directly via "say" with ♪ prefix so Bubbles launches Chiptune.start()
+		sendSong(lv, p, f, chaos, id, duet);
+		if (duet) {
+			sendSong(lv, p, partner, !chaos, id, true);
+		}
+		if (fromDisc) {
+			Life.particles(f, "minecraft:note", 6);
+			if (duet) Life.particles(partner, "minecraft:note", 6);
+			if (p != null) {
+				String hint = duet
+					? "(inspired by the disc, both Gems break into a chiptune duet!)"
+					: chaos
+						? "(inspired by the disc, it breaks into a chiptune boss theme!)"
+						: "(inspired by the disc, it chimes out a retro chiptune!)";
+				p.sendOverlayMessage(net.minecraft.network.chat.Component.literal(hint).withColor(duet ? 0xFFE08A : chaos ? 0xC084FC : 0x7DF9FF));
+			}
+		}
+		// Nearby follower recognition chatter (~2.2s into the tune)
+		final String songId = id;
+		final boolean isDuet = duet;
+		if (p != null && Life.chance(fromDisc ? 0.90 : 0.72)) {
+			Duo.later(44, () -> recognize(lv, p, f, songId, chaos && !isDuet, isDuet));
+		}
+	}
+
+	private static void sendSong(ServerLevel lv, ServerPlayer p, TamableAnimal f, boolean chaos, String id, boolean duet) {
 		String key = chaos ? "chaos" : "gem";
 		String name = chaos ? "The Gem of Chaos" : "The Gem of Creativity";
 		int col = chaos ? 0xA855F7 : 0x55FFFF;
-		String msg = chaos ? "♪ (chiptune boss riff) ♪|" + id : "♪ (chiptune melody) ♪|" + id;
+		String msg = duet ? ("♪ (duet!) ♪|" + id) : (chaos ? "♪ (chiptune boss riff) ♪|" + id : "♪ (chiptune melody) ♪|" + id);
 		var tag = new CompoundTag();
 		tag.putString("screen", "say");
 		tag.putInt("a", f.getId());
@@ -158,28 +225,13 @@ public final class GemSongs {
 				ServerPlayNetworking.send(sp, new net.blackmarket.companion.net.BmPayload.ToClient(tag));
 			}
 		}
-		// Happy dance/sway reaction
 		if (Life.STATES.get(f) instanceof Life.S st && st.lying == 0) {
 			Life.gesture(f, chaos ? "cheer" : "dance_sway", 64, p == null ? -1 : p.getId());
 			Life.face(f, st.r, "happy", 72);
 		}
-		if (fromDisc) {
-			Life.particles(f, "minecraft:note", 6);
-			if (p != null) {
-				String hint = chaos
-					? "(inspired by the disc, it breaks into a chiptune boss theme!)"
-					: "(inspired by the disc, it chimes out a retro chiptune!)";
-				p.sendOverlayMessage(net.minecraft.network.chat.Component.literal(hint).withColor(chaos ? 0xC084FC : 0x7DF9FF));
-			}
-		}
-		// Nearby follower recognition chatter (~2.2s into the tune)
-		final String songId = id;
-		if (p != null && Life.chance(fromDisc ? 0.90 : 0.72)) {
-			Duo.later(44, () -> recognize(lv, p, f, songId, chaos));
-		}
 	}
 
-	private static void recognize(ServerLevel lv, ServerPlayer p, TamableAnimal singer, String songId, boolean chaos) {
+	private static void recognize(ServerLevel lv, ServerPlayer p, TamableAnimal singer, String songId, boolean chaos, boolean duet) {
 		if (singer == null || singer.isRemoved() || !singer.isAlive() || p.isRemoved() || p.level() != lv) return;
 		List<Life.S> hearers = new ArrayList<>();
 		for (Life.S st : Life.STATES.values()) {
@@ -190,14 +242,23 @@ public final class GemSongs {
 		}
 		if (hearers.isEmpty()) return;
 		Life.S pick = hearers.get(Rooms.rnd(hearers.size()));
-		String line = recognitionLine(pick.r.key, songId, chaos);
+		String line = recognitionLine(pick.r.key, songId, chaos, duet);
 		if (line != null && !line.isEmpty()) {
 			Words.say(p, pick.f, line, Chatter.Kind.REACT, chaos ? "surprised" : "happy", "tilt");
 		}
 	}
 
-	private static String recognitionLine(String who, String songId, boolean chaos) {
+	private static String recognitionLine(String who, String songId, boolean chaos, boolean duet) {
 		String lbl = LABEL.getOrDefault(songId, "that tune");
+		if (duet) {
+			if (who.equals("leo")) return "Good harmony. Keep moving.";
+			if (who.equals("emma")) return "Wait — are both Gems harmonizing " + lbl + " right now?!";
+			if (who.equals("celi")) return "Okay, two floating rocks playing " + lbl + " is kinda iconic.";
+			if (who.equals("cecil")) return "Yo! That " + lbl + " duet hits SO hard!";
+			if (who.equals("demo")) return "Ha! Harmonizing " + lbl + " — not bad at all.";
+			if (who.equals("ava")) return "A chiptune duet of " + lbl + "! Delightful.";
+			return "Wait — are they playing " + lbl + " together?!";
+		}
 		// Respect Leo's strict voice: short lines (<8 words), no jokes!
 		if (who.equals("leo")) {
 			return chaos ? "Sounds like a battle march." : "I know that melody.";
