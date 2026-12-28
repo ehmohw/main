@@ -2010,35 +2010,44 @@ public final class Rooms {
 		Live l = LIVE.get(id);
 		if (l == null) { l = new Live(); l.r = r; l.h = home(r); }
 		Scan s = f != null ? scan(lv, f, r) : l.scan;
-		l.scan = s; if (l.id != null) l.scanAt = Life.now;
+		boolean unloaded = s == null;
+		if (unloaded) s = new Scan();
+		else { l.scan = s; if (l.id != null) l.scanAt = Life.now; }
 		Crew.Info i = info(r.key);
 		List<Component> b = new ArrayList<>();
-		int t = tier(s.score);
-		b.add(Component.literal(TIER[t]).withColor(0xFFE08A).append(Component.literal("   " + s.score + " / 100").withColor(0xFFFFFF)));
-		b.add(Component.literal("■".repeat(s.score / 5)).withColor(i.color()).append(Component.literal("■".repeat(20 - s.score / 5)).withColor(0x404040)));
+		if (unloaded) {
+			b.add(Component.literal("Room chunks are currently unloaded.").withColor(0xE0C080));
+			b.add(Component.literal("Walk closer to scan room details & comforts. Remote settings below still work.").withColor(0xAAAAAA));
+		} else {
+			int t = tier(s.score);
+			b.add(Component.literal(TIER[t]).withColor(0xFFE08A).append(Component.literal("   " + s.score + " / 100").withColor(0xFFFFFF)));
+			b.add(Component.literal("■".repeat(s.score / 5)).withColor(i.color()).append(Component.literal("■".repeat(20 - s.score / 5)).withColor(0x404040)));
+		}
 		b.add(Component.literal(l.host != null ? l.visiting != null ? i.name() + " is out calling on a neighbor." : i.name() + " is at home." : out(lv.getServer(), r) ? i.name() + " is out with " + r.ownerName + "." : l.id != null && !here(l) && data.rooms.get(at(mine(r))) instanceof Room x ? i.name() + " is in " + (no(x) > 1 ? "Room " + no(x) : "the first room") + " just now, at " + x.x + " " + x.y + " " + x.z + "." : i.name() + " will be along in a moment.").withColor(0xAAAAAA));
-		if (part(id, r) instanceof Room whole) b.add(Component.literal("This is all one room with " + title(whole) + " now. A wall or a door between them makes it two again.").withColor(0xE0C080));
-		b.add(tick(s.closed, "Walls, a roof and a door").append("   ").append(tick(s.light, "Light")).append("   ").append(tick(s.bed, "A bed")));
-		b.add(tick(!s.boxes.isEmpty(), "Somewhere to keep things").append("   ").append(tick(s.seats > 0, "A cushion")).append("   ").append(tick(s.gifts > 0, "A present on show")));
-		var row = Component.literal("");
-		int n = 0;
-		for (var c : COMFORTS.entrySet()) {
-			String w = c.getValue();
-			row.append(n % 5 == 0 ? "" : "   ").append(tick(s.comforts.contains(c.getKey()), Character.toUpperCase(w.charAt(0)) + w.substring(1)));
-			if (++n % 5 == 0) { b.add(row); row = Component.literal(""); }
+		if (!unloaded) {
+			if (part(id, r) instanceof Room whole) b.add(Component.literal("This is all one room with " + title(whole) + " now. A wall or a door between them makes it two again.").withColor(0xE0C080));
+			b.add(tick(s.closed, "Walls, a roof and a door").append("   ").append(tick(s.light, "Light")).append("   ").append(tick(s.bed, "A bed")));
+			b.add(tick(!s.boxes.isEmpty(), "Somewhere to keep things").append("   ").append(tick(s.seats > 0, "A cushion")).append("   ").append(tick(s.gifts > 0, "A present on show")));
+			var row = Component.literal("");
+			int n = 0;
+			for (var c : COMFORTS.entrySet()) {
+				String w = c.getValue();
+				row.append(n % 5 == 0 ? "" : "   ").append(tick(s.comforts.contains(c.getKey()), Character.toUpperCase(w.charAt(0)) + w.substring(1)));
+				if (++n % 5 == 0) { b.add(row); row = Component.literal(""); }
+			}
+			b.add(row);
+			b.add(Component.literal("Things " + i.name() + " loves: ").withColor(0xAAAAAA).append(Component.literal(Math.min(6, s.favs) + " of 6").withColor(s.favs >= 6 ? 0x8AE08A : 0xFFFFFF))
+				.append(Component.literal("      Decoration: ").withColor(0xAAAAAA)).append(Component.literal(Math.min(9, s.decor) + " of 9").withColor(s.decor >= 9 ? 0x8AE08A : 0xFFFFFF)));
+			List<String> w = wants(l);
+			if (s.favs < 6 && !w.isEmpty()) {
+				Collections.shuffle(w);
+				Taste u = LIKES.get(r.key);
+				String more = u == null ? "" : " And, in a frame: " + nice(List.copyOf(u.items).get(rnd(u.items.size()))) + ".";
+				b.add(Component.literal(i.name() + " would love " + String.join(", ", w.subList(0, Math.min(3, w.size()))) + "." + more).withColor(0xFF9AC8));
+			}
+			if (!s.fear.isEmpty()) b.add(Component.literal(i.name() + " doesn't like the look of " + String.join(" or ", s.fear.stream().map(Pic::name).distinct().toList()) + ".").withColor(0xE09060));
+			b.add(Component.literal("Call in once a day: +" + (1 + 2 * tier(s.score)) + " bond. Each time the room gets better than it's ever been, more again.").withColor(0x808080));
 		}
-		b.add(row);
-		b.add(Component.literal("Things " + i.name() + " loves: ").withColor(0xAAAAAA).append(Component.literal(Math.min(6, s.favs) + " of 6").withColor(s.favs >= 6 ? 0x8AE08A : 0xFFFFFF))
-			.append(Component.literal("      Decoration: ").withColor(0xAAAAAA)).append(Component.literal(Math.min(9, s.decor) + " of 9").withColor(s.decor >= 9 ? 0x8AE08A : 0xFFFFFF)));
-		List<String> w = wants(l);
-		if (s.favs < 6 && !w.isEmpty()) {
-			Collections.shuffle(w);
-			Taste u = LIKES.get(r.key);
-			String more = u == null ? "" : " And, in a frame: " + nice(List.copyOf(u.items).get(rnd(u.items.size()))) + ".";
-			b.add(Component.literal(i.name() + " would love " + String.join(", ", w.subList(0, Math.min(3, w.size()))) + "." + more).withColor(0xFF9AC8));
-		}
-		if (!s.fear.isEmpty()) b.add(Component.literal(i.name() + " doesn't like the look of " + String.join(" or ", s.fear.stream().map(Pic::name).distinct().toList()) + ".").withColor(0xE09060));
-		b.add(Component.literal("Call in once a day: +" + (1 + 2 * t) + " bond. Each time the room gets better than it's ever been, more again.").withColor(0x808080));
 		if (r.owner.equals(p.getUUID().toString())) b.add(Week.line(p));
 		if (RoomDays.sick(l, lv)) b.add(Component.literal(i.name() + " is under the weather today. A bowl of soup would help.").withColor(0xE0C080));
 		if (Hobbies.page(l) != null) b.add(Component.literal(Hobbies.page(l)).withColor(0xB8E0A0));

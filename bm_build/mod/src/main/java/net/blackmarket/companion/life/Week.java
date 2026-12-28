@@ -134,8 +134,9 @@ public final class Week {
 		it.set(DataComponents.LORE, new ItemLore(List.of(Component.literal("What's on at home, every day of the week.").withColor(0xB0A090), Component.literal("Use it to look, or to change it.").withColor(0x9AD0FF), Component.literal("It'll go on your Rat Pack.").withColor(0x808080))));
 		CompoundTag t = new CompoundTag(); t.putString("bm", ID); CustomData.set(DataComponents.CUSTOM_DATA, it, t); return it;
 	}
-	/** (the owner: "it's massive and I can hardly tell it's in my inventory. Please make it look like a signed book") */
-	private static void look(ItemStack it) { it.set(DataComponents.ITEM_MODEL, net.minecraft.resources.Identifier.withDefaultNamespace("written_book")); it.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true); it.set(DataComponents.MAX_STACK_SIZE, 1); }
+	/** (the owner: "it's massive and I can hardly tell it's in my inventory. Please make it look like a signed book"; 4.1m: distinct orange cover) */
+	public static final net.minecraft.resources.Identifier MODEL = net.minecraft.resources.Identifier.fromNamespaceAndPath("bm", "weekly_planner_book");
+	private static void look(ItemStack it) { it.set(DataComponents.ITEM_MODEL, MODEL); it.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true); it.set(DataComponents.MAX_STACK_SIZE, 1); }
 	public static final String ID = "week_planner";
 	private static boolean is(ItemStack it) { CustomData c = it.isEmpty() ? null : it.get(DataComponents.CUSTOM_DATA); return c != null && c.copyTag().getStringOr("bm", "").equals(ID); }
 	private static boolean pack(ItemStack it) { CustomData c = it.isEmpty() ? null : it.get(DataComponents.CUSTOM_DATA); return c != null && c.copyTag().getStringOr("bm", "").equals("partner_wheel"); }
@@ -162,6 +163,7 @@ public final class Week {
 				return InteractionResult.SUCCESS;
 			}
 			if (!is(player.getItemInHand(hand)) || hand == net.minecraft.world.InteractionHand.OFF_HAND && pack(player.getMainHandItem())) return InteractionResult.PASS;
+			player.getItemInHand(hand).set(DataComponents.ITEM_MODEL, MODEL);
 			if (player instanceof ServerPlayer p) { DAY.remove(p.getUUID()); page(p); }
 			return InteractionResult.SUCCESS;
 		});

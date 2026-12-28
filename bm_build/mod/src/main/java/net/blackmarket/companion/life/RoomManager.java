@@ -41,7 +41,7 @@ public final class RoomManager {
 		if (!isPacked(p)) return;
 		CompoundTag c = new CompoundTag();
 		c.putString("iid", ID); c.putString("cat", cat); c.putString("name", "Room Directory");
-		c.putInt("col", 0xFFE08A); c.putInt("n", 1); c.putString("kind", "item"); c.putBoolean("use", true); c.putBoolean("takeOnly", false);
+		c.putInt("col", 0x78C8FF); c.putInt("n", 1); c.putString("kind", "item"); c.putBoolean("use", true); c.putBoolean("takeOnly", false);
 		ItemStack.CODEC.encodeStart(net.minecraft.resources.RegistryOps.create(net.minecraft.nbt.NbtOps.INSTANCE, p.level().getServer().registryAccess()), tool()).result().ifPresent(t -> c.put("item", t));
 		list.add(c);
 	}
@@ -53,12 +53,13 @@ public final class RoomManager {
 	private static final Map<UUID, List<String>> FOLLOWER_LIST = new ConcurrentHashMap<>();
 	private static final Map<UUID, List<String>> ROOM_LIST = new ConcurrentHashMap<>();
 
+	public static final net.minecraft.resources.Identifier MODEL = net.minecraft.resources.Identifier.fromNamespaceAndPath("bm", "room_directory_book");
 	public static ItemStack tool() {
 		ItemStack it = new ItemStack(Items.PAPER);
-		it.set(DataComponents.ITEM_MODEL, net.minecraft.resources.Identifier.withDefaultNamespace("written_book"));
+		it.set(DataComponents.ITEM_MODEL, MODEL);
 		it.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
 		it.set(DataComponents.MAX_STACK_SIZE, 1);
-		it.set(DataComponents.ITEM_NAME, Component.literal("Room Directory").withColor(0xFFE08A));
+		it.set(DataComponents.ITEM_NAME, Component.literal("Room Directory").withColor(0x78C8FF));
 		it.set(DataComponents.LORE, new net.minecraft.world.item.component.ItemLore(List.of(
 			Component.literal("Manage all active follower rooms remotely.").withColor(0xB0A090),
 			Component.literal("Use it to open, or hold with your Rat Pack.").withColor(0x9AD0FF),
@@ -94,6 +95,7 @@ public final class RoomManager {
 				return InteractionResult.SUCCESS;
 			}
 			if (!isTool(player.getItemInHand(hand)) || hand == InteractionHand.OFF_HAND && isPack(player.getMainHandItem())) return InteractionResult.PASS;
+			player.getItemInHand(hand).set(DataComponents.ITEM_MODEL, MODEL);
 			openFollowers(p);
 			return InteractionResult.SUCCESS;
 		});
