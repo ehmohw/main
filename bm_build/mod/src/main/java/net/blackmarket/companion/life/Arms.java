@@ -72,7 +72,7 @@ public final class Arms {
 		var id = ((ItemDisplayAccess) d).bm$item().get(DataComponents.ITEM_MODEL);
 		if (id == null || !id.getNamespace().equals("bm")) return false;
 		String p = id.getPath();
-		return p.startsWith("ew") && (p.endsWith("_armr") || p.endsWith("_armr_free"));
+		return (p.startsWith("ew") || p.startsWith("ee") || p.startsWith("emkw")) && (p.endsWith("_armr") || p.endsWith("_armr_free"));
 	}
 
 	/** 4.2d: Persisted player-chosen weapon placement spots (owner|key -> dim, kind, pos, side). */
@@ -403,6 +403,7 @@ public final class Arms {
 				String p = id.getPath();
 				if (hideAxe && !p.endsWith("_free")) {
 					String freeModel = p + "_free";
+					if (!Seat.has(freeModel) && Seat.has("ew_armr_free")) freeModel = "ew_armr_free";
 					if (Seat.has(freeModel)) { HID.put(d.getId(), ((ItemDisplayAccess) d).bm$item().copy()); ((ItemDisplayAccess) d).bm$set(Seat.as(d, freeModel)); }
 				} else if (!hideAxe && p.endsWith("_free") && HID.remove(d.getId()) instanceof ItemStack was) {
 					((ItemDisplayAccess) d).bm$set(was);
