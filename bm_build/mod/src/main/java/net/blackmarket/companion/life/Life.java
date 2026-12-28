@@ -347,8 +347,9 @@ public final class Life {
 		if (st.act.equals("prank") && Boolean.getBoolean("bmcompanion.debug") && Pranks.in(st)) net.blackmarket.companion.BMCompanion.LOG.info("PRANK CUT {} (sit {}, ride {}, post {}, tags {}) by {}", st.r.key, st.f.isOrderedToSit(), st.f.isPassenger(), Crew.post(st.f) != null, st.f.entityTags(), StackWalker.getInstance().walk(w -> w.skip(1).limit(4).map(x -> x.getFileName().replace(".java", "") + ":" + x.getLineNumber()).toList()));
 		if (st.act.equals("fetch") || st.act.equals("playfetch")) drop(st);
 		if (st.scene != null) { Scenes.Run r = st.scene; st.scene = null; r.abort(st.r.key + " stopped (" + (st.act.isEmpty() ? "-" : st.act) + ")"); }
-		if (st.lying != 0) up(st);
-		boolean held = st.act.equals("seat") || st.act.equals("nap") || st.act.equals("bednap") || st.act.equals("dance") || st.act.equals("bed") || st.act.equals("sitwith") || st.act.equals("shore") || st.act.equals("haunt") || st.act.equals("shoes");   // [feet] was: boolean held = st.act.equals("seat") || st.act.equals("nap") || st.act.equals("bednap") || st.act.equals("dance") || st.act.equals("bed") || st.act.equals("sitwith") || st.act.equals("shore") || st.act.equals("haunt");
+		boolean woke = st.lying != 0;
+		if (woke) up(st);
+		boolean held = !woke && (st.act.equals("seat") || st.act.equals("nap") || st.act.equals("bednap") || st.act.equals("dance") || st.act.equals("bed") || st.act.equals("sitwith") || st.act.equals("shore") || st.act.equals("haunt") || st.act.equals("shoes"));   // [feet] was: boolean held = st.act.equals("seat") || st.act.equals("nap") || st.act.equals("bednap") || st.act.equals("dance") || st.act.equals("bed") || st.act.equals("sitwith") || st.act.equals("shore") || st.act.equals("haunt");
 		if (st.cushion != null) {                       // (up off its cushion)
 			var cu = st.cushion; st.cushion = null;
 			if (st.stage >= 1 || st.f.getVehicle() == cu) { st.f.setOrderedToSit(false); st.f.setInSittingPose(false); Cushions.off(st.f); }   // (its sit was ours - even if the cushion's gone)
@@ -486,6 +487,13 @@ public final class Life {
 		st.lying = 0; st.laidAt = null; st.nest = Double.NaN; bare(st, false);
 		if (!Trance.active(st.f) && !Barefoot.posed(st.f) && !Footwear.swapping(st.f) && !FootSpa.active(st.f)) st.f.removeTag("bm.lfz");
 		face(st.f, st.r, "sleepy", 10);
+		if (st.rising > now) {
+			Duo.later(RISE + 4, () -> {
+				if (st.f.isRemoved() || st.lying != 0 || st.f.getTarget() != null || busy(st)) return;
+				face(st.f, st.r, "sleepy", 58);
+				gesture(st.f, "yawn", 58, -1);
+			});
+		}
 	}
 
 	/** it's in the middle of that: the pack's own fidgets (NoAI, and tagged bm.lfh: "busy", which ended whatever it was at) pass it by. At home ("room") it's often at nothing, and what it does there sees to it itself */

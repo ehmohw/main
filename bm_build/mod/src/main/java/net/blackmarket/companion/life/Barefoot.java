@@ -478,6 +478,20 @@ public final class Barefoot {
 			a.now = At.OFF; a.socks = ""; a.nails = -1; tidy(a);
 		}
 	}
+	static void wakeKeepSocks(Life.S st, String who, Footwear.Sock s) {
+		if (st == null || st.f == null || who == null || off(st.f) || !wearer(st.r.key)) return;
+		Display.ItemDisplay leg = Seat.part(st.f, "legr");
+		if (leg == null) return;
+		SitPose.Rig r = rig(st.r.key, Seat.plain(leg));
+		Pair a = new Pair(st, r, who, true, false, false);
+		a.at = st.f.position(); a.yaw = st.f.yBodyRot;
+		a.color[0] = a.color[1] = RoomShoes.polish(who, st.r.key); grown(a);
+		a.noProps = true; a.off[0] = a.off[1] = true; a.now = At.OFF;
+		a.on[0] = a.on[1] = s;
+		a.wear = Life.now + 6000;
+		PAIRS.put(st.f, a);
+		dress(a);
+	}
 	static void leave(TamableAnimal f, boolean dressed) {
 		Pair a = f == null ? null : PAIRS.get(f);
 		if (a == null) return;

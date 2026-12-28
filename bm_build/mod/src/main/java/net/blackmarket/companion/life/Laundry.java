@@ -130,6 +130,7 @@ public final class Laundry {
 				if (yours(p, lv, b).stream().noneMatch(l -> Barefoot.goes(l.r.key))) return InteractionResult.PASS;
 				if (in(lv, b).size() >= MOST) { p.sendOverlayMessage(Component.literal("It's full to the top!").withColor(0xC8B090)); return InteractionResult.SUCCESS; }
 				Footwear.Sock k = Footwear.sock(held); put(lv, b, k, c.copyTag().getIntOr("grime", 0), c.copyTag().getStringOr("bmsock", ""), p.getUUID().toString()); held.shrink(1);
+				for (Rooms.Live l : yours(p, lv, b)) Footwear.cancelTidy(l);
 				Life.at(p, "playsound minecraft:block.composter.fill neutral @a[distance=..12] ~ ~ ~ 0.7 0.9"); tick(); return InteractionResult.SUCCESS;
 			}
 			if (held.isEmpty() && in != null && !in.isEmpty()) {

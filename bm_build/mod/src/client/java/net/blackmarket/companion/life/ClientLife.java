@@ -89,6 +89,7 @@ public final class ClientLife {
 				if (g.startsWith("hide:")) { s.hide.put(g.substring(5), now(0) + Math.max(20, t.getIntOr("t", 0))); return true; }
 				if (g.startsWith("show:")) { if (g.equals("show:*")) s.hide.remove("*"); s.hide.remove(g.substring(5)); return true; }
 				if (g.equals("stop") && SitPose.is(s.g)) { s.gTicks = Math.min(s.gTicks, (int) (now(0) - s.gAt) + net.blackmarket.companion.life.SitPose.UP); return true; }      // (up off the ground, not there one moment and standing the next)   // [skirts]
+				if (g.equals("stop") && s.waking && s.g.equals("sleep") && now(0) - s.gAt < s.gTicks) return true;
 				if ((s.flags & LYING) != 0) return true;                                    // (asleep: nothing moves it but waking)
 				s.g = g; s.gTicks = t.getIntOr("t", 0); s.gOther = t.getIntOr("o", -1); s.gAt = now(0);
 				if (s.g.equals("stop")) s.g = "";
