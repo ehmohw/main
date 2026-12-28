@@ -66,12 +66,15 @@ public final class Treads {
 		CustomData cd = it.get(DataComponents.CUSTOM_DATA);
 		return cd != null && cd.copyTag().getBooleanOr(key, false);
 	}
-	private static boolean toggleFlag(ItemStack it, String key) {
+	private static void setFlag(ItemStack it, String key, boolean on) {
 		CustomData cd = it.get(DataComponents.CUSTOM_DATA);
 		CompoundTag t = cd != null ? cd.copyTag() : new CompoundTag();
-		boolean next = !t.getBooleanOr(key, false);
-		if (next) t.putBoolean(key, true); else t.remove(key);
+		if (on) t.putBoolean(key, true); else t.remove(key);
 		CustomData.set(DataComponents.CUSTOM_DATA, it, t);
+	}
+	private static boolean toggleFlag(ItemStack it, String key) {
+		boolean next = !flag(it, key);
+		setFlag(it, key, next);
 		return next;
 	}
 	private static void setStatusLore(ItemStack it, String prefix, String text, int color) {
@@ -96,10 +99,20 @@ public final class Treads {
 				return InteractionResult.SUCCESS;
 			}
 			if (isBoots(held)) {
-				boolean off = toggleFlag(held, TAG_NO_STEP);
-				setStatusLore(held, "Full-block step: ", off ? "Full-block step: OFF" : "Full-block step: ON", off ? 0xFF8888 : 0x8AE08A);
-				p.sendOverlayMessage(Component.literal(off ? "Full-block step: OFF" : "Full-block step: ON").withColor(off ? 0xFFAA88 : 0x8AE08A));
-				level.playSound(null, p.blockPosition(), SoundEvents.UI_BUTTON_CLICK.value(), SoundSource.PLAYERS, 0.7f, off ? 0.85f : 1.2f);
+				// 4.1s: Cycle both Full-block step & Wither/Solar Nova: (ON,ON) -> (OFF,ON) -> (OFF,OFF) -> (ON,OFF)
+				boolean stepOff = flag(held, TAG_NO_STEP);
+				boolean novaOff = flag(held, TAG_NO_NOVA);
+				boolean nextStepOff, nextNovaOff;
+				if (!stepOff && !novaOff) { nextStepOff = true; nextNovaOff = false; }
+				else if (stepOff && !novaOff) { nextStepOff = true; nextNovaOff = true; }
+				else if (stepOff && novaOff) { nextStepOff = false; nextNovaOff = true; }
+				else { nextStepOff = false; nextNovaOff = false; }
+				setFlag(held, TAG_NO_STEP, nextStepOff);
+				setFlag(held, TAG_NO_NOVA, nextNovaOff);
+				String summary = "Step: " + (nextStepOff ? "OFF" : "ON") + "  •  Nova: " + (nextNovaOff ? "OFF" : "ON");
+				setStatusLore(held, "Step: ", summary, (nextStepOff && nextNovaOff) ? 0xFF8888 : (nextStepOff || nextNovaOff) ? 0xFFE08A : 0x8AE08A);
+				p.sendOverlayMessage(Component.literal("Tombstride Treads — " + summary).withColor((nextStepOff && nextNovaOff) ? 0xFFAA88 : (nextStepOff || nextNovaOff) ? 0xFFE08A : 0x8AE08A));
+				level.playSound(null, p.blockPosition(), SoundEvents.UI_BUTTON_CLICK.value(), SoundSource.PLAYERS, 0.7f, (nextStepOff || nextNovaOff) ? 0.85f : 1.2f);
 				tick(p);
 				return InteractionResult.SUCCESS;
 			}
@@ -134,14 +147,19 @@ public final class Treads {
 		if (isCrown(head) && flag(head, TAG_NO_CROWN)) {
 			Objective crj = sb.getObjective("bm.crj");
 			if (crj != null) sb.resetSinglePlayerScore(p, crj);
+			// 4.1s: Also suppress p131/crown/wrath automatic fangs by keeping its cooldown above 0
+			Objective crw = sb.getObjective("bm.crw");
+			if (crw != null) sb.getOrCreatePlayerScore(p, crw).set(200);
 			// Suppress Unbound Crown mid-air sneak wingbeat lift cleanly without triggering chat spam
 			p.addTag("bm.uwsk");
 		}
-		// 4.1q: Suppress Hollow King's Regalia Wither Nova / Solar Nova (bm.rgu) if any worn piece has it disabled
+		ItemStack feet = p.getItemBySlot(EquipmentSlot.FEET);
+		// 4.1q/4.1s: Suppress Hollow King's Regalia Wither Nova / Solar Nova (bm.rgu) if any worn piece has it disabled
 		boolean noNova = (isCrown(head) && flag(head, TAG_NO_CROWN))
 			|| (isNovaArmor(head) && flag(head, TAG_NO_NOVA))
 			|| (isNovaArmor(chest) && flag(chest, TAG_NO_NOVA))
-			|| (isNovaArmor(p.getItemBySlot(EquipmentSlot.LEGS)) && flag(p.getItemBySlot(EquipmentSlot.LEGS), TAG_NO_NOVA));
+			|| (isNovaArmor(p.getItemBySlot(EquipmentSlot.LEGS)) && flag(p.getItemBySlot(EquipmentSlot.LEGS), TAG_NO_NOVA))
+			|| (isBoots(feet) && flag(feet, TAG_NO_NOVA));
 		if (noNova) {
 			Objective rgu = sb.getObjective("bm.rgu");
 			if (rgu != null) sb.getOrCreatePlayerScore(p, rgu).set(0);

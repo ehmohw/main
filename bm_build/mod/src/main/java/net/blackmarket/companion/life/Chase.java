@@ -64,6 +64,7 @@ public final class Chase {
 
 	/** (Ticks: the pack's clock is about to run) */
 	public static void before(MinecraftServer s) {
+		for (ServerPlayer q : s.getPlayerList().getPlayers()) net.blackmarket.companion.gear.Treads.tickFast(q);
 		for (var e : ON.entrySet()) {
 			ServerPlayer p = s.getPlayerList().getPlayer(e.getKey());
 			if (p == null) continue;
