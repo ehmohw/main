@@ -697,6 +697,7 @@ public final class Barefoot {
 	}
 	private static Props.Prop glueHand(Life.S st, ServerLevel level, boolean leftHand, ItemStack base, float scale, float rx, float rz, float upOff, float fwdOff, int dur, boolean normalizeBoneScale) {
 		if (st == null || st.f == null || st.f.isRemoved() || base == null || base.isEmpty()) return null;
+		if (!leftHand && (st.r.key.equals("cecil") || st.r.key.equals("celi"))) leftHand = true;
 		String role = handRole(st.f, leftHand);
 		if (role == null) return null;
 		Display.ItemDisplay bone = Seat.part(st.f, role);
