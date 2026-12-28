@@ -45,30 +45,30 @@ public final class GemSongs {
 		"piklopedia", "kirby_butter"
 	};
 	private static final String[] CHAOS_SONGS = {
-		"mario_boss", "pikmin_boss", "pokemon_boss", "zelda_boss", "dk_boss", "terraria_boss",
-		"kirby_boss", "sonic_boss", "banjo_boss", "yoshi_boss", "splatoon_boss", "godzilla_boss", "spiderman_boss",
+		"mario_boss", "zelda_boss", "dk_boss", "terraria_boss",
+		"kirby_boss", "yoshi_boss", "splatoon_boss", "godzilla_boss",
 		"pk_regi", "pk_deoxys", "pk_weather", "pk_arceus", "pk_giratina", "pk_dialga_palkia", "pk_distortion",
 		"pk_gs_kanto_gym", "pk_kanto_champ", "kirby_halberd", "kirby_magolor", "xb1_ywon",
 		"sm64_final_bowser", "sm64_bowsers_road", "doom_e1m1", "megaman_wily", "imperial_march", "grimm_troupe",
 		"ridley", "kirby_roar_dedede"
 	};
 	private static final String[] DUO_SONGS = {
-		"duo_mario_under", "duo_mario_star", "duo_smw_athletic", "duo_zelda_lost", "duo_zelda_storms",
+		"duo_mario_under", "duo_mario_star", "duo_zelda_lost", "duo_zelda_storms",
 		"duo_pokemon_lavender", "duo_pokemon_route", "duo_dk_aquatic", "duo_kirby_gourmet", "duo_sonic_chemical",
-		"duo_sonic_emerald", "duo_yoshi_athletic", "duo_banjo_grunt", "duo_terraria_corrupt", "duo_splatoon_now", "duo_pikmin_main",
+		"duo_sonic_emerald", "duo_yoshi_athletic", "duo_banjo_grunt", "duo_terraria_corrupt", "duo_splatoon_now",
 		"duo_gerudo", "duo_corneria", "duo_egadd", "duo_brinstar", "duo_shovel",
 		"duo_floral_fury", "duo_big_shot", "duo_guile", "duo_pk_route119", "duo_pk_route113",
 		"duo_kirby_masked"
 	};
 	private static final String[] EMMA_GEM_SONGS = {
-		"eg_wet_hands", "eg_living_mice", "eg_sweden", "eg_emma_theme",
+		"eg_wet_hands", "eg_living_mice", "eg_sweden",
 		"eg_undertale_home", "eg_stardew_spring", "eg_zelda_lullaby", "eg_kk_bubblegum",
 		"eg_gusty_garden", "eg_corridors_time", "eg_beneath_mask", "eg_city_of_tears", "eg_field_hopes", "eg_xb3_life_sent_on",
 		"eg_kirby_fountain"
 	};
 	private static final String[] EMMA_CHAOS_SONGS = {
 		"ec_megalovania", "ec_bonetrousle", "ec_luigis_mansion", "ec_vampire_killer",
-		"ec_ghost_house", "ec_dirtmouth", "ec_pigstep", "ec_lavender_reprise",
+		"ec_dirtmouth", "ec_pigstep", "ec_lavender_reprise",
 		"ec_pk_zinnia", "ec_xb2_counterattack",
 		"ec_kirby_meta"
 	};
