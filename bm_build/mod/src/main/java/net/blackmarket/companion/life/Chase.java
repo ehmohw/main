@@ -28,6 +28,25 @@ public final class Chase {
 	private static final List<String> GO = List.of("Hey! HEY! Wait for ME!", "No FAIR! ...Okay. You asked for it. WINGS!", "You're not leaving me down here with the CHICKENS!", "Oh, it's a RACE now? It's a RACE!");
 	private static final List<String> GOT = List.of("Caught you! Did you see me? Did you SEE me?", "HA! Slowpoke!", "Oh, wow. You can see EVERYTHING from up here.");
 
+	static void init() {
+		// 4.1r: Shift-punching Wraithfire Emma triggers "Fly with me" auto-lift (cancels punch damage, waits for sneak release via p130/carry/click)
+		net.fabricmc.fabric.api.event.player.AttackEntityCallback.EVENT.register((player, level, hand, target, hit) -> {
+			if (level.isClientSide() || !player.isShiftKeyDown() || !(player instanceof ServerPlayer p) || p.isSpectator()) return net.minecraft.world.InteractionResult.PASS;
+			net.minecraft.world.entity.Entity e = target;
+			if (target instanceof net.minecraft.world.entity.Interaction box) {
+				var body = net.blackmarket.companion.body.Bodies.of(box);
+				if (body != null && body.host != null) e = body.host;
+				else if (box.getVehicle() != null) e = box.getVehicle();
+			}
+			if (!(e instanceof TamableAnimal f) || f.getOwner() != p || !f.isAlive()) return net.minecraft.world.InteractionResult.PASS;
+			if (!f.entityTags().contains("bm.emmapet") || !f.entityTags().contains("bm.emwfs") || f.entityTags().contains("bm.emcar")) return net.minecraft.world.InteractionResult.PASS;
+			var s = p.level().getServer();
+			if (s == null) return net.minecraft.world.InteractionResult.PASS;
+			s.getCommands().performPrefixedCommand(s.createCommandSourceStack().withSuppressedOutput(), "execute as " + p.getStringUUID() + " at @s run function bm:p130/carry/click");
+			return net.minecraft.world.InteractionResult.SUCCESS;
+		});
+	}
+
 	static boolean active(ServerPlayer p) { return ON.containsKey(p.getUUID()); }
 	static void stopping() { for (On o : ON.values()) { if (o.f != null) o.f.setNoGravity(false); down(o); } ON.clear(); LAST.clear(); AWAY.clear(); }
 

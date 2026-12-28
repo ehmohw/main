@@ -117,6 +117,7 @@ public final class Life {
 		Eyewear.clicks();
 		Accessories.clicks();
 		net.blackmarket.companion.gear.Treads.init();
+		Chase.init();
 		Brew.initClick();
 		HomeWear.initClick();
 		Tidy.initClick();
