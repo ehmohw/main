@@ -53,7 +53,8 @@ final class Brew {
 			if (!p.getAbilities().instabuild) held.shrink(1);
 			boolean sat = !st.sat.isEmpty() || st.f.isInSittingPose();
 			if (!Care.holds(st, "cup", "bm:coffee_mug", Care.facing(st), CUP, sat)) {
-				if (st.f.level() instanceof ServerLevel sl) Barefoot.glueHandWorld(st, sl, false, Props.stack("bm:coffee_mug"), 0.28f, 0f, 0.04f, 0.06f, CUP);
+				boolean useLeft = st.r.key.equals("cecil") || st.r.key.equals("celi");
+				if (st.f.level() instanceof ServerLevel sl) Barefoot.glueHandWorld(st, sl, useLeft, Props.stack("bm:coffee_mug"), 0.28f, 0f, 0.04f, 0.06f, CUP);
 				Life.at(st.f, "playsound minecraft:entity.generic.drink neutral @a[distance=..8] ~ ~ ~ 0.4 1.2");
 			}
 			if (!st.f.entityTags().contains(Rooms.PET)) FIELD_COFFEE.put(st.f, Life.now + CUP);
