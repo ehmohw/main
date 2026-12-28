@@ -43,12 +43,27 @@ final class Tidy {
 	/** Canonical key for a physical room so all followers sharing that room share ONE broom. */
 	private static String roomKey(Rooms.Live l) {
 		if (l == null) return "";
-		if (l.scan == null || l.scan.cells.isEmpty()) return l.r.owner + "|" + l.r.dim + "|" + l.r.x + "," + l.r.y + "," + l.r.z;
-		long min = Long.MAX_VALUE;
-		for (BlockPos c : l.scan.cells) { long v = c.asLong(); if (v < min) min = v; }
-		return l.r.owner + "|" + l.r.dim + "|" + min;
+		// Reuse any already-registered broom key whose room cells overlap this follower's room!
+		if (l.scan != null && !l.scan.cells.isEmpty()) {
+			String prefix = l.r.owner + "|" + l.r.dim + "|";
+			for (var e : ROOM_BROOM_POS.entrySet()) {
+				if (!e.getKey().startsWith(prefix)) continue;
+				BlockPos bp = e.getValue();
+				if (bp != null && (l.scan.cells.contains(bp) || l.scan.cells.contains(bp.above()))) return e.getKey();
+			}
+			long min = Long.MAX_VALUE;
+			for (BlockPos c : l.scan.cells) { long v = c.asLong(); if (v < min) min = v; }
+			return prefix + min;
+		}
+		return l.r.owner + "|" + l.r.dim + "|" + l.r.x + "," + l.r.y + "," + l.r.z;
 	}
-	private static boolean sameRoom(Rooms.Live a, Rooms.Live b) { return a != null && b != null && roomKey(a).equals(roomKey(b)); }
+	private static boolean sameRoom(Rooms.Live a, Rooms.Live b) {
+		if (a == null || b == null || !a.r.owner.equals(b.r.owner) || !a.r.dim.equals(b.r.dim)) return false;
+		if (roomKey(a).equals(roomKey(b))) return true;
+		if (a.scan == null || b.scan == null) return false;
+		for (BlockPos c : a.scan.cells) if (b.scan.cells.contains(c)) return true;
+		return false;
+	}
 	static boolean hasBroom(BlockPos b) { return ROOM_BROOM_POS.values().stream().anyMatch(p -> p.equals(b)); }
 	/** as many as there can ever be, in all the rooms there are; and how long any of them can lie there, whoever's looking (the owner: "ensure they eventually get cleared even without cleaning, to avoid lag") */
 	private static final int MOST = 40, LONGEST = 12000;
@@ -210,6 +225,19 @@ final class Tidy {
 		if (Double.isNaN(fl)) return;
 		String rk = roomKey(l);
 		Props.Prop old = ROOM_BROOM.remove(rk); if (old != null) old.discard();
+		// Also sweep any stray duplicate brooms already sitting inside this room's cells!
+		if (l.scan != null && !l.scan.cells.isEmpty()) {
+			String prefix = l.r.owner + "|" + l.r.dim + "|";
+			for (var it = ROOM_BROOM.entrySet().iterator(); it.hasNext(); ) {
+				var e = it.next();
+				if (!e.getKey().startsWith(prefix) || e.getKey().equals(rk)) continue;
+				BlockPos op = ROOM_BROOM_POS.get(e.getKey());
+				if (op != null && (l.scan.cells.contains(op) || l.scan.cells.contains(op.above()))) {
+					if (e.getValue() != null) e.getValue().discard();
+					it.remove();
+				}
+			}
+		}
 		// 4.2d: If parked next to a sturdy wall, lean the broom naturally back against that wall (~14°) instead of standing rigidly upright!
 		net.minecraft.core.Direction wallDir = null;
 		for (net.minecraft.core.Direction d : net.minecraft.core.Direction.Plane.HORIZONTAL) {
