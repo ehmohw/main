@@ -51,22 +51,8 @@ public final class GemDraw {
 		NEXT_IDLE.clear();
 	}
 
-	/** Automatically trigger a drawing animation when the Gem's chatter mentions creating/drawing something! */
+	/** Disabled for now (v4.2t): pencil drawing animation removed from Gem of Creativity idle/chatter. */
 	public static void onChatter(TamableAnimal f, String text) {
-		if (f == null || text == null || f.isRemoved() || !(f.level() instanceof ServerLevel lv)) return;
-		if (!(Roster.of(f) instanceof Roster.F rf) || !rf.key.equals("gem")) return;
-		String lo = text.toLowerCase(java.util.Locale.ROOT);
-		if (!lo.contains("draw") && !lo.contains("sketch") && !lo.contains("doodl") && !lo.contains("paint")
-			&& !lo.contains("scribbl") && !lo.contains("picture") && !lo.contains("sparkl")) return;
-		Shape sh = lo.contains("duck") ? Shape.DUCK
-			: lo.contains("hat") ? Shape.HAT
-			: lo.contains("crown") ? Shape.CROWN
-			: lo.contains("heart") || lo.contains("<3") ? Shape.HEART
-			: lo.contains("star") || lo.contains("sparkl") ? Shape.STAR
-			: lo.contains("smil") || lo.contains(":)") || lo.contains(":d") ? Shape.SMILE
-			: lo.contains("flower") ? Shape.FLOWER
-			: null;
-		start(f, lv, sh);
 	}
 
 	static void start(TamableAnimal f, ServerLevel lv, Shape chosen) {
@@ -91,6 +77,11 @@ public final class GemDraw {
 	}
 
 	static void tick() {
+		// Disabled for now (v4.2t): clean up any lingering pencil props without spawning new ones.
+		if (!ACTIVE.isEmpty()) { ACTIVE.values().forEach(Active::discard); ACTIVE.clear(); }
+	}
+	@SuppressWarnings("unused")
+	private static void tickDisabled() {
 		// Spontaneous idle drawings when standing near the player
 		if (Life.now % 20 == 7) {
 			for (Life.S st : Life.STATES.values()) {

@@ -1,6 +1,5 @@
 package net.blackmarket.companion.life;
 
-import net.blackmarket.companion.mixin.ItemDisplayAccess;
 import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
@@ -16,7 +15,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Display;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.Interaction;
@@ -28,7 +26,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.component.ItemLore;
 import net.minecraft.world.level.block.entity.ShelfBlockEntity;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Quaternionf;
 
@@ -36,16 +33,19 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-import java.util.UUID;
 
 /**
- * 4.2g: Metagross Nanoblock Doll & Shiny Metagross Nanoblock Doll!
- * - Ground-forged when dropped near The Gem of Creativity:
- *     Iron Ingot + Lapis Lazuli        -> Metagross Nanoblock Doll
- *     Gold Ingot + Iron/Silver Ingot   -> Shiny Metagross Nanoblock Doll
- * - Placeable on any block top (right-click to twirl, sneak+punch to pick back up),
- *   or displayed in item frames / shelves.
- * - Followers living in a room with the doll recognize and admire it daily!
+ * 4.2g / 4.2t: Nanoblock & 8-Bit Amiibo Ground Forging by The Gem of Creativity!
+ * Recipes (drop 1 of each within 5.2 blocks of a live Gem of Creativity):
+ *   Iron Ingot + Lapis Lazuli        -> Metagross Nanoblock Doll
+ *   Gold Ingot + Iron/Silver Ingot   -> Shiny Metagross Nanoblock Doll
+ *   Blaze Powder + Copper Ingot      -> Charizard Nanoblock Doll
+ *   Blaze Powder + Coal              -> Shiny Charizard Nanoblock Doll
+ *   Emerald + Phantom Membrane       -> Rayquaza Nanoblock Doll
+ *   Gold Ingot + Obsidian            -> Shiny Rayquaza Nanoblock Doll
+ *   Red Mushroom + Brick             -> 8-Bit Mario Amiibo (Classic)
+ *   Red Mushroom + Lapis Lazuli      -> 8-Bit Mario Amiibo (Modern)
+ *   Emerald + Wooden Sword           -> 8-Bit Link Amiibo
  */
 public final class MetagrossForge {
 	private MetagrossForge() {}
@@ -54,22 +54,37 @@ public final class MetagrossForge {
 	static final String BOX_TAG = "bm.mgbox";
 	private static final Map<String, Long> SEEN_DAY = new HashMap<>();
 
-	static ItemStack makeDoll(boolean shiny) {
+	private record DollDef(String id, String model, String label, String desc, int color, boolean shiny, String dustRgb) {}
+
+	private static final Map<String, DollDef> DOLLS = Map.ofEntries(
+		Map.entry("metagross",       new DollDef("metagross",       "bm:doll_metagross",       "✦ Metagross Nanoblock Doll ✦",       "A crisp blue-and-steel nanoblock sculpture crafted by the Gem.", 0x38BDF8, false, "0.15,0.68,0.95")),
+		Map.entry("metagross_shiny", new DollDef("metagross_shiny", "bm:doll_metagross_shiny", "✦ Shiny Metagross Nanoblock Doll ✦", "A gleaming silver-and-gold nanoblock sculpture crafted by the Gem.", 0xFFE070, true,  "0.95,0.82,0.22")),
+		Map.entry("charizard",       new DollDef("charizard",       "bm:doll_charizard",       "✦ Charizard Nanoblock Doll ✦",       "A fiery orange-and-teal nanoblock dragon crafted by the Gem.", 0xFF7B3A, false, "0.96,0.44,0.14")),
+		Map.entry("charizard_shiny", new DollDef("charizard_shiny", "bm:doll_charizard_shiny", "✦ Shiny Charizard Nanoblock Doll ✦", "A fierce obsidian-and-crimson shiny Charizard crafted by the Gem.", 0xFF5566, true,  "0.86,0.18,0.24")),
+		Map.entry("rayquaza",        new DollDef("rayquaza",        "bm:doll_rayquaza",        "✦ Rayquaza Nanoblock Doll ✦",        "A soaring emerald Sky High nanoblock dragon crafted by the Gem.", 0x2ED67A, false, "0.10,0.72,0.42")),
+		Map.entry("rayquaza_shiny",  new DollDef("rayquaza_shiny",  "bm:doll_rayquaza_shiny",  "✦ Shiny Rayquaza Nanoblock Doll ✦",  "A majestic black-and-gold shiny Rayquaza crafted by the Gem.", 0xFFD95A, true,  "0.98,0.80,0.20")),
+		Map.entry("mario_classic",   new DollDef("mario_classic",   "bm:doll_mario_classic",   "✦ 8-Bit Mario Amiibo (Classic) ✦",   "Retro 30th-anniversary pixel Mario on a green warp pipe!", 0xFF5A4E, false, "0.92,0.22,0.20")),
+		Map.entry("mario_modern",    new DollDef("mario_modern",    "bm:doll_mario_modern",    "✦ 8-Bit Mario Amiibo (Modern) ✦",    "Modern-palette 3D pixel Mario on a green warp pipe!", 0x4EA3FF, false, "0.18,0.52,0.95")),
+		Map.entry("link_8bit",       new DollDef("link_8bit",       "bm:doll_link_8bit",       "✦ 8-Bit Link Amiibo ✦",              "Classic 3D pixel Link with his iconic cross shield!", 0x7CE052, false, "0.38,0.78,0.18"))
+	);
+
+	static ItemStack makeDoll(boolean shiny) { return makeDoll(shiny ? "metagross_shiny" : "metagross"); }
+
+	static ItemStack makeDoll(String id) {
+		DollDef def = DOLLS.getOrDefault(id, DOLLS.get("metagross"));
 		ItemStack it = new ItemStack(Items.PAPER);
-		String model = shiny ? "bm:doll_metagross_shiny" : "bm:doll_metagross";
-		it.set(DataComponents.ITEM_MODEL, Identifier.parse(model));
+		it.set(DataComponents.ITEM_MODEL, Identifier.parse(def.model));
 		it.set(DataComponents.MAX_STACK_SIZE, 16);
-		it.set(DataComponents.ITEM_NAME, Component.literal(shiny ? "✦ Shiny Metagross Nanoblock Doll ✦" : "✦ Metagross Nanoblock Doll ✦")
-			.withColor(shiny ? 0xFFE070 : 0x38BDF8));
+		it.set(DataComponents.ITEM_NAME, Component.literal(def.label).withColor(def.color));
 		it.set(DataComponents.LORE, new ItemLore(List.of(
-			Component.literal(shiny ? "A gleaming silver-and-gold nanoblock sculpture crafted by the Gem." : "A tiny blue-and-steel nanoblock sculpture crafted by the Gem.").withColor(0xA8B8C8),
+			Component.literal(def.desc).withColor(0xA8B8C8),
 			Component.literal("Right-click a block: set it down.").withColor(0x7DA8FF),
 			Component.literal("Right-click it: it twirls!").withColor(0x7DA8FF),
 			Component.literal("Sneak + punch: pick it up.").withColor(0x909090),
 			Component.literal("Place in a follower's room for reactions!").withColor(0x8AE08A)
 		)));
 		CompoundTag cd = new CompoundTag();
-		cd.putString("bmdoll", shiny ? "metagross_shiny" : "metagross");
+		cd.putString("bmdoll", def.id);
 		CustomData.set(DataComponents.CUSTOM_DATA, it, cd);
 		return it;
 	}
@@ -79,12 +94,12 @@ public final class MetagrossForge {
 		CustomData cd = st.get(DataComponents.CUSTOM_DATA);
 		if (cd != null) {
 			String k = cd.copyTag().getStringOr("bmdoll", "");
-			if ("metagross".equals(k) || "metagross_shiny".equals(k)) return k;
+			if (DOLLS.containsKey(k)) return k;
 		}
 		Identifier im = st.get(DataComponents.ITEM_MODEL);
-		if (im != null && "bm".equals(im.getNamespace())) {
-			if ("doll_metagross".equals(im.getPath())) return "metagross";
-			if ("doll_metagross_shiny".equals(im.getPath())) return "metagross_shiny";
+		if (im != null && "bm".equals(im.getNamespace()) && im.getPath().startsWith("doll_")) {
+			String k = im.getPath().substring(5);
+			if (DOLLS.containsKey(k)) return k;
 		}
 		return null;
 	}
@@ -97,58 +112,61 @@ public final class MetagrossForge {
 		String nm = st.getHoverName().getString().toLowerCase(Locale.ROOT);
 		if (nm.contains("silver")) return true;
 		CustomData cd = st.get(DataComponents.CUSTOM_DATA);
-		if (cd != null && cd.copyTag().getStringOr("bm", "").toLowerCase(Locale.ROOT).contains("silver")) return true;
-		return false;
+		return cd != null && cd.copyTag().getStringOr("bm", "").toLowerCase(Locale.ROOT).contains("silver");
 	}
 
 	public static void init() {
-		// Place doll on right-click block
 		UseBlockCallback.EVENT.register((player, level, hand, hit) -> {
 			if (level.isClientSide() || hand != InteractionHand.MAIN_HAND || !(player instanceof ServerPlayer p) || p.isSpectator() || !(level instanceof ServerLevel lv)) return InteractionResult.PASS;
 			ItemStack held = p.getMainHandItem();
 			String kind = dollKind(held);
 			if (kind == null) return InteractionResult.PASS;
-			boolean shiny = "metagross_shiny".equals(kind);
+			DollDef def = DOLLS.get(kind);
 			Vec3 at = hit.getLocation().add(0, 0.02, 0);
-			spawnPlaced(lv, at, p.getYRot() + 180f, shiny);
+			spawnPlaced(lv, at, p.getYRot() + 180f, kind);
 			if (!p.getAbilities().instabuild) held.shrink(1);
-			lv.playSound(null, BlockPos.containing(at), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.65f, shiny ? 1.55f : 1.25f);
+			lv.playSound(null, BlockPos.containing(at), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.65f, def.shiny ? 1.55f : 1.25f);
 			return InteractionResult.SUCCESS;
 		});
 
-		// Right-click placed doll to twirl it
 		UseEntityCallback.EVENT.register((player, level, hand, target, hit) -> {
 			if (level.isClientSide() || hand != InteractionHand.MAIN_HAND || !(player instanceof ServerPlayer p) || !(level instanceof ServerLevel lv)) return InteractionResult.PASS;
 			if (!(target instanceof Interaction inter) || !inter.entityTags().contains(BOX_TAG)) return InteractionResult.PASS;
 			Display.ItemDisplay d = findDisplay(lv, inter);
 			if (d == null) return InteractionResult.PASS;
-			boolean shiny = d.entityTags().contains("bm.mg_shiny");
+			String kind = tagKind(d);
+			DollDef def = DOLLS.getOrDefault(kind, DOLLS.get("metagross"));
 			float yaw = d.getYRot();
 			for (int i = 1; i <= 8; i++) {
 				float ny = yaw + i * 45f;
 				Duo.later(i * 2, () -> { if (!d.isRemoved()) d.setYRot(ny); });
 			}
-			Life.at(d, shiny
-				? "particle minecraft:wax_on ~ ~0.28 ~ 0.2 0.16 0.2 0 6"
+			Life.at(d, def.shiny
+				? "particle minecraft:wax_on ~ ~0.28 ~ 0.22 0.16 0.22 0 7"
 				: "particle minecraft:end_rod ~ ~0.28 ~ 0.18 0.14 0.18 0.01 4");
-			lv.playSound(null, d.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.55f, shiny ? 1.7f : 1.35f);
-			p.sendOverlayMessage(Component.literal(shiny ? "✨ Shiny Metagross spins happily!" : "Metagross spins!").withColor(shiny ? 0xFFE070 : 0x7DF9FF));
+			lv.playSound(null, d.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.55f, def.shiny ? 1.7f : 1.35f);
+			p.sendOverlayMessage(Component.literal(def.label.replace("✦ ", "").replace(" ✦", "") + " spins!").withColor(def.color));
 			return InteractionResult.SUCCESS;
 		});
 
-		// Sneak + punch placed doll to pick it back up
 		AttackEntityCallback.EVENT.register((player, level, hand, target, hit) -> {
 			if (level.isClientSide() || !(player instanceof ServerPlayer p) || !p.isShiftKeyDown() || !(level instanceof ServerLevel lv)) return InteractionResult.PASS;
 			if (!(target instanceof Interaction inter) || !inter.entityTags().contains(BOX_TAG)) return InteractionResult.PASS;
 			Display.ItemDisplay d = findDisplay(lv, inter);
-			boolean shiny = d != null && d.entityTags().contains("bm.mg_shiny");
+			String kind = d != null ? tagKind(d) : "metagross";
+			DollDef def = DOLLS.getOrDefault(kind, DOLLS.get("metagross"));
 			if (d != null) d.discard();
 			inter.discard();
-			Decor.give(p, makeDoll(shiny));
+			Decor.give(p, makeDoll(kind));
 			lv.playSound(null, p.blockPosition(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.6f, 1.3f);
-			p.sendOverlayMessage(Component.literal(shiny ? "Picked up Shiny Metagross Nanoblock Doll." : "Picked up Metagross Nanoblock Doll.").withColor(shiny ? 0xFFE070 : 0x7DF9FF));
+			p.sendOverlayMessage(Component.literal("Picked up " + def.label.replace("✦ ", "").replace(" ✦", "") + ".").withColor(def.color));
 			return InteractionResult.SUCCESS;
 		});
+	}
+
+	private static String tagKind(Display.ItemDisplay d) {
+		for (String t : d.entityTags()) if (t.startsWith("bm.mgk:")) return t.substring(7);
+		return d.entityTags().contains("bm.mg_shiny") ? "metagross_shiny" : "metagross";
 	}
 
 	private static Display.ItemDisplay findDisplay(ServerLevel lv, Interaction inter) {
@@ -158,15 +176,17 @@ public final class MetagrossForge {
 		return null;
 	}
 
-	private static void spawnPlaced(ServerLevel lv, Vec3 at, float yaw, boolean shiny) {
+	private static void spawnPlaced(ServerLevel lv, Vec3 at, float yaw, String kind) {
+		DollDef def = DOLLS.getOrDefault(kind, DOLLS.get("metagross"));
 		Display.ItemDisplay d = Props.spawn(lv, at.add(0, 0.295, 0),
 			"item_display:\"fixed\",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.82f,0.82f,0.82f]}");
 		if (d == null) return;
 		d.removeTag("bm.lifeprop");
 		d.addTag(DISPLAY_TAG);
-		if (shiny) d.addTag("bm.mg_shiny");
+		d.addTag("bm.mgk:" + def.id);
+		if (def.shiny) d.addTag("bm.mg_shiny");
 		d.setYRot(yaw);
-		d.getSlot(0).set(makeDoll(shiny));
+		d.getSlot(0).set(makeDoll(def.id));
 		Seat.turn(d, new Quaternionf(), 0.82f, 0);
 
 		Interaction box = EntityTypes.INTERACTION.create(lv, EntitySpawnReason.TRIGGERED);
@@ -174,7 +194,7 @@ public final class MetagrossForge {
 			box.addTag(BOX_TAG);
 			box.setPos(at.x, at.y, at.z);
 			box.setWidth(0.58f);
-			box.setHeight(0.46f);
+			box.setHeight(0.52f);
 			lv.addFreshEntity(box);
 		}
 	}
@@ -183,13 +203,11 @@ public final class MetagrossForge {
 
 	static void tick() {
 		if (Life.now % 10 != 7) return;
-		// 1. Ground-forging near any active Gem of Creativity (field OR at home!)
 		for (Life.S st : Life.STATES.values()) {
 			TamableAnimal g = st.f;
 			if (g == null || g.isRemoved() || !g.isAlive() || st.lying != 0 || !st.r.key.equals("gem") || !(g.level() instanceof ServerLevel lv)) continue;
 			checkForge(lv, g);
 		}
-		// 2. Follower room admiration check (once every ~8 seconds)
 		if (Life.now % 160 != 7) return;
 		for (Rooms.Live l : Rooms.LIVE.values()) {
 			if (l.host == null || l.scan == null || !l.host.isAlive() || !(l.host.level() instanceof ServerLevel lv)) continue;
@@ -198,59 +216,83 @@ public final class MetagrossForge {
 		}
 	}
 
+	private static ItemEntity findItem(List<ItemEntity> items, java.util.function.Predicate<ItemStack> pred, ItemEntity skip) {
+		for (ItemEntity ie : items) if (ie != skip && pred.test(ie.getItem())) return ie;
+		return null;
+	}
+
 	private static void checkForge(ServerLevel lv, TamableAnimal gem) {
 		List<ItemEntity> items = lv.getEntitiesOfClass(ItemEntity.class, gem.getBoundingBox().inflate(5.2), e -> e.isAlive() && !e.getItem().isEmpty() && e.onGround());
 		if (items.size() < 2) return;
-		ItemEntity iron = null, lapis = null, gold = null, silver = null;
-		for (ItemEntity ie : items) {
-			ItemStack st = ie.getItem();
-			if (st.is(Items.GOLD_INGOT) && gold == null) gold = ie;
-			else if (st.is(Items.LAPIS_LAZULI) && lapis == null) lapis = ie;
-			else if (st.is(Items.IRON_INGOT) && iron == null) iron = ie;
-			else if (isSilverIngot(st) && !st.is(Items.IRON_INGOT) && silver == null) silver = ie;
-		}
-		// Check Shiny first when gold + named/modded silver OR gold + iron (without lapis)
-		boolean forgeShiny = false;
-		ItemEntity a = null, b = null;
-		if (gold != null && silver != null) {
-			forgeShiny = true; a = gold; b = silver;
-		} else if (iron != null && lapis != null) {
-			forgeShiny = false; a = iron; b = lapis;
-		} else if (gold != null && iron != null) {
-			forgeShiny = true; a = gold; b = iron;
-		}
-		if (a == null || b == null) return;
-		if (a.position().distanceToSqr(b.position()) > 3.2 * 3.2) return;
 
-		Vec3 mid = a.position().add(b.position()).scale(0.5).add(0, 0.25, 0);
+		String result = null;
+		ItemEntity a = null, b = null;
+
+		// Check all 9 recipes cleanly (specific combinations first!)
+		Object[][] recipes = {
+			{ "charizard_shiny", (java.util.function.Predicate<ItemStack>) s -> s.is(Items.BLAZE_POWDER), (java.util.function.Predicate<ItemStack>) s -> s.is(Items.COAL) },
+			{ "charizard",       (java.util.function.Predicate<ItemStack>) s -> s.is(Items.BLAZE_POWDER), (java.util.function.Predicate<ItemStack>) s -> s.is(Items.COPPER_INGOT) },
+			{ "rayquaza_shiny",  (java.util.function.Predicate<ItemStack>) s -> s.is(Items.GOLD_INGOT),   (java.util.function.Predicate<ItemStack>) s -> s.is(Items.OBSIDIAN) },
+			{ "rayquaza",        (java.util.function.Predicate<ItemStack>) s -> s.is(Items.EMERALD),      (java.util.function.Predicate<ItemStack>) s -> s.is(Items.PHANTOM_MEMBRANE) },
+			{ "mario_classic",   (java.util.function.Predicate<ItemStack>) s -> s.is(Items.RED_MUSHROOM), (java.util.function.Predicate<ItemStack>) s -> s.is(Items.BRICK) },
+			{ "mario_modern",    (java.util.function.Predicate<ItemStack>) s -> s.is(Items.RED_MUSHROOM), (java.util.function.Predicate<ItemStack>) s -> s.is(Items.LAPIS_LAZULI) },
+			{ "link_8bit",       (java.util.function.Predicate<ItemStack>) s -> s.is(Items.EMERALD),      (java.util.function.Predicate<ItemStack>) s -> s.is(Items.WOODEN_SWORD) },
+			{ "metagross_shiny", (java.util.function.Predicate<ItemStack>) s -> s.is(Items.GOLD_INGOT),   (java.util.function.Predicate<ItemStack>) s -> isSilverIngot(s) && !s.is(Items.IRON_INGOT) },
+			{ "metagross",       (java.util.function.Predicate<ItemStack>) s -> s.is(Items.IRON_INGOT),   (java.util.function.Predicate<ItemStack>) s -> s.is(Items.LAPIS_LAZULI) },
+			{ "metagross_shiny", (java.util.function.Predicate<ItemStack>) s -> s.is(Items.GOLD_INGOT),   (java.util.function.Predicate<ItemStack>) s -> s.is(Items.IRON_INGOT) },
+		};
+		for (Object[] r : recipes) {
+			@SuppressWarnings("unchecked") var pa = (java.util.function.Predicate<ItemStack>) r[1];
+			@SuppressWarnings("unchecked") var pb = (java.util.function.Predicate<ItemStack>) r[2];
+			ItemEntity ea = findItem(items, pa, null);
+			ItemEntity eb = ea != null ? findItem(items, pb, ea) : null;
+			if (ea != null && eb != null && ea.position().distanceToSqr(eb.position()) <= 3.2 * 3.2) {
+				result = (String) r[0]; a = ea; b = eb; break;
+			}
+		}
+		if (result == null || a == null || b == null) return;
+
+		DollDef def = DOLLS.get(result);
+		Vec3 mid = a.position().add(b.position()).scale(0.5).add(0, 0.3, 0);
 		consumeOne(a);
 		consumeOne(b);
 
-		// Creative forging animation & FX!
+		// Extra pizzazz! Multi-stage sparkling spiral + escalating chime chord + delayed burst pop!
 		float yaw = Care.toward(gem.position(), mid);
 		gem.setYRot(yaw); gem.setYBodyRot(yaw); gem.setYHeadRot(yaw);
 		if (Life.STATES.get(gem) instanceof Life.S st) {
-			Life.gesture(gem, "scribble", 42, -1);
-			Life.face(gem, st.r, "happy", 80);
+			Life.face(gem, st.r, "happy", 100);
+			Life.gesture(gem, "hop", 32, -1);
 		}
-		final boolean isShiny = forgeShiny;
-		Life.at(gem, String.format(Locale.ROOT, "particle minecraft:end_rod %.2f %.2f %.2f 0.22 0.25 0.22 0.04 18", mid.x, mid.y, mid.z));
-		Life.at(gem, String.format(Locale.ROOT, "particle minecraft:dust{color:[%s],scale:1.0} %.2f %.2f %.2f 0.3 0.25 0.3 0 24",
-			isShiny ? "0.95,0.82,0.22" : "0.15,0.68,0.95", mid.x, mid.y, mid.z));
-		lv.playSound(null, BlockPos.containing(mid), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.NEUTRAL, 0.9f, isShiny ? 1.55f : 1.25f);
-		lv.playSound(null, BlockPos.containing(mid), SoundEvents.ANVIL_USE, SoundSource.NEUTRAL, 0.35f, 1.75f);
-
-		ItemEntity drop = new ItemEntity(lv, mid.x, mid.y + 0.15, mid.z, makeDoll(isShiny));
-		drop.setDeltaMovement(0, 0.22, 0);
-		drop.setPickUpDelay(10);
-		lv.addFreshEntity(drop);
-
-		if (lv.getNearestPlayer(gem, 14) instanceof ServerPlayer sp) {
-			sp.sendOverlayMessage(Component.literal(isShiny
-				? "✦ The Gem of Creativity forged a Shiny Metagross Nanoblock Doll! ✦"
-				: "✦ The Gem of Creativity forged a Metagross Nanoblock Doll! ✦")
-				.withColor(isShiny ? 0xFFE070 : 0x7DF9FF));
+		for (int step = 0; step < 3; step++) {
+			final int s = step;
+			final double yOff = s * 0.22;
+			final float pitch = (def.shiny ? 1.15f : 0.95f) + s * 0.24f;
+			Duo.later(step * 4, () -> {
+				double rad = 0.55 - s * 0.12;
+				for (int i = 0; i < 8; i++) {
+					double ang = i * (Math.PI / 4.0) + s * 0.4;
+					double px = mid.x + Math.cos(ang) * rad;
+					double pz = mid.z + Math.sin(ang) * rad;
+					Life.at(gem, String.format(Locale.ROOT, "particle minecraft:dust{color:[%s],scale:1.15} %.2f %.2f %.2f 0 0.04 0 0 2", def.dustRgb, px, mid.y + yOff, pz));
+				}
+				Life.at(gem, String.format(Locale.ROOT, "particle minecraft:end_rod %.2f %.2f %.2f 0.18 0.18 0.18 0.03 6", mid.x, mid.y + yOff, mid.z));
+				lv.playSound(null, BlockPos.containing(mid), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.NEUTRAL, 0.75f, pitch);
+			});
 		}
+		Duo.later(14, () -> {
+			Life.at(gem, String.format(Locale.ROOT, "particle minecraft:%s %.2f %.2f %.2f 0.35 0.3 0.35 0.06 24", def.shiny ? "wax_on" : "totem_of_undying", mid.x, mid.y + 0.5, mid.z));
+			Life.at(gem, String.format(Locale.ROOT, "particle minecraft:flash %.2f %.2f %.2f 0 0 0 0 1", mid.x, mid.y + 0.45, mid.z));
+			lv.playSound(null, BlockPos.containing(mid), SoundEvents.PLAYER_LEVELUP, SoundSource.NEUTRAL, 0.55f, def.shiny ? 1.55f : 1.3f);
+			lv.playSound(null, BlockPos.containing(mid), SoundEvents.ANVIL_USE, SoundSource.NEUTRAL, 0.3f, 1.8f);
+			ItemEntity drop = new ItemEntity(lv, mid.x, mid.y + 0.5, mid.z, makeDoll(def.id));
+			drop.setDeltaMovement(0, 0.28, 0);
+			drop.setPickUpDelay(10);
+			lv.addFreshEntity(drop);
+			if (lv.getNearestPlayer(gem, 16) instanceof ServerPlayer sp) {
+				sp.sendOverlayMessage(Component.literal("✦ The Gem of Creativity forged " + def.label.replace("✦ ", "").replace(" ✦", "") + "! ✦").withColor(def.color));
+			}
+		});
 	}
 
 	private static void consumeOne(ItemEntity ie) {
@@ -265,39 +307,37 @@ public final class MetagrossForge {
 		String sk = l.r.owner + "|" + l.r.key;
 		if (SEEN_DAY.getOrDefault(sk, -1L) == today) return;
 
-		boolean found = false, shiny = false;
+		String found = null;
 		Vec3 at = null;
-		// 1. Placed 3D Metagross doll inside room
 		for (Display.ItemDisplay d : lv.getEntitiesOfClass(Display.ItemDisplay.class, l.host.getBoundingBox().inflate(10), e -> e.entityTags().contains(DISPLAY_TAG))) {
 			if (l.scan.cells.contains(d.blockPosition()) || l.scan.cells.contains(d.blockPosition().below())) {
-				found = true; shiny = d.entityTags().contains("bm.mg_shiny"); at = d.position(); break;
+				found = tagKind(d); at = d.position(); break;
 			}
 		}
-		// 2. Item frame inside room
-		if (!found) {
+		if (found == null) {
 			for (ItemFrame fr : lv.getEntitiesOfClass(ItemFrame.class, l.host.getBoundingBox().inflate(10))) {
 				String k = dollKind(fr.getItem());
 				if (k != null && (l.scan.cells.contains(fr.blockPosition()) || l.scan.cells.contains(fr.blockPosition().below()))) {
-					found = true; shiny = "metagross_shiny".equals(k); at = fr.position(); break;
+					found = k; at = fr.position(); break;
 				}
 			}
 		}
-		// 3. Shelf inside room
-		if (!found) {
+		if (found == null) {
 			for (BlockPos b : l.scan.boxes) {
 				if (lv.getBlockEntity(b) instanceof ShelfBlockEntity s) {
 					for (int i = 0; i < 3; i++) {
 						String k = dollKind(s.getItem(i));
-						if (k != null) { found = true; shiny = "metagross_shiny".equals(k); at = Vec3.atCenterOf(b); break; }
+						if (k != null) { found = k; at = Vec3.atCenterOf(b); break; }
 					}
-					if (found) break;
+					if (found != null) break;
 				}
 			}
 		}
-		if (!found || at == null) return;
+		if (found == null || at == null) return;
 		ServerPlayer near = lv.getNearestPlayer(l.host, 14) instanceof ServerPlayer sp ? sp : null;
 		if (near == null || !Chatter.quiet(near)) return;
 
+		DollDef def = DOLLS.getOrDefault(found, DOLLS.get("metagross"));
 		SEEN_DAY.put(sk, today);
 		float yaw = Care.toward(l.host.position(), at);
 		l.host.setYRot(yaw); l.host.setYHeadRot(yaw);
@@ -306,19 +346,24 @@ public final class MetagrossForge {
 			Life.gesture(l.host, "tilt", 36, -1);
 			Hearts.feel(st, 2);
 		}
-		Life.particles(l.host, shiny ? "minecraft:wax_on" : "minecraft:happy_villager", 4);
-		Words.say(near, l.host, admireLine(l.r.key, shiny), Chatter.Kind.REACT, "happy", "tilt");
+		Life.particles(l.host, def.shiny ? "minecraft:wax_on" : "minecraft:happy_villager", 4);
+		Words.say(near, l.host, admireLine(l.r.key, found, def.shiny), Chatter.Kind.REACT, "happy", "tilt");
 	}
 
-	private static String admireLine(String key, boolean shiny) {
-		if ("leo".equals(key)) return shiny ? "Shiny Metagross. Clean build." : "Metagross doll. Solid.";
-		if ("emma".equals(key)) return shiny ? "NO WAY—a SHINY Metagross nanoblock?! Look at that gold X!" : "Aww, look at the tiny nanoblock Metagross! So crisp!";
-		if ("celi".equals(key)) return shiny ? "Okay, silver-and-gold Metagross goes ridiculously hard." : "Heh. Four chunky legs and an X. I dig it.";
-		if ("ava".equals(key)) return shiny ? "A gilded shiny Metagross figurine! Truly museum-worthy." : "What charming little brickwork on that Metagross!";
-		if ("demo".equals(key)) return shiny ? "Gold and silver. Proper craftsmanship on that Metagross." : "Steel and blue. Sturdy little thing.";
-		if ("cecil".equals(key)) return shiny ? "Yo, the shiny Metagross?! The Gem snapped on that one!" : "A Metagross nanoblock! Nice shelf piece.";
-		if ("dennis".equals(key)) return shiny ? "Look at them gold rivets on that shiny Metagross!" : "Tiny bricks? Solid engineering right there.";
-		if ("capshun".equals(key)) return shiny ? "*Admires the gleaming shiny Metagross figurine.*" : "*Pokes a tiny nanoblock stud on the Metagross.*";
-		return shiny ? "Ooh, a shiny Metagross nanoblock doll! It's so shiny!" : "Love the little Metagross nanoblock doll!";
+	private static String admireLine(String key, String doll, boolean shiny) {
+		String shortName = switch (doll) {
+			case "charizard" -> "Charizard"; case "charizard_shiny" -> "shiny Charizard";
+			case "rayquaza" -> "Rayquaza"; case "rayquaza_shiny" -> "shiny Rayquaza";
+			case "mario_classic" -> "classic 8-bit Mario"; case "mario_modern" -> "modern 8-bit Mario";
+			case "link_8bit" -> "8-bit Link";
+			case "metagross_shiny" -> "shiny Metagross"; default -> "Metagross";
+		};
+		if ("leo".equals(key)) return "Nice " + shortName + ". Clean build.";
+		if ("emma".equals(key)) return shiny ? "WHOA—a SHINY " + shortName + "?! The Gem outdid itself!" : "Aww, look at that tiny " + shortName + "! So cute!";
+		if ("celi".equals(key)) return shiny ? "Okay, that " + shortName + " goes ridiculously hard." : "Heh. Solid " + shortName + " piece. I dig it.";
+		if ("ava".equals(key)) return "What charming craftsmanship on that " + shortName + "!";
+		if ("demo".equals(key)) return "Proper handiwork on that " + shortName + ".";
+		if ("cecil".equals(key)) return "Yo, the " + shortName + "?! Absolute shelf trophy!";
+		return "Love the little " + shortName + " figurine!";
 	}
 }
