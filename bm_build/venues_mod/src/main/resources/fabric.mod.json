@@ -1,0 +1,21 @@
+{
+	"schemaVersion": 1,
+	"id": "bmvenues",
+	"version": "${version}",
+	"name": "Black Market Venues & Economy",
+	"description": "Standalone patch mod adding official renamed-frame Town Venues (Cafe, Tavern, Follower Shop, Pop-Up Stalls, Work Stations, Church, Bathroom/Outhouse, Kitchen, Library, Spa, Florist, Post Office, Stage, Town Centerpiece) and a balanced follower economy on top of Black Market Companion.",
+	"license": "All-Rights-Reserved",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"net.blackmarket.venues.BMVenues"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*",
+		"bmcompanion": "*"
+	}
+}
