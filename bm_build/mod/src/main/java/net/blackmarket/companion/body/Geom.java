@@ -67,6 +67,7 @@ public final class Geom {
 			m.put(Identifier.parse("bm:cx_wing_l"), new float[][][] { cxWing,  cxWing });
 			shapes = m;
 		}
+		if (model.getPath().startsWith("fit_") && model.getPath().length() > 7) return shape(Identifier.fromNamespaceAndPath(model.getNamespace(), model.getPath().substring(7)));      // (4.4b: whatever's on it, a pack sits where it always did)
 		if (shapes.containsKey(model)) return shapes.get(model);
 		float[][][] got;
 		// (3.2t + 4.1e: strip outfit/casual/relax/waist prefixes AND trailing look/skin suffixes so Accessories.fits() resolves boxes for every outfit!)

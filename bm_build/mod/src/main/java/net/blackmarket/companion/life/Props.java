@@ -32,6 +32,7 @@ final class Props {
 		Vec3 from, to, dir;
 		int t0, dur;
 		boolean landed, done, scene;                    // (scene: a scene moves it. Anything else held, loose() does)
+		String tag;                                     // (Outfits: which it is)
 		String sketch;                                  // (a sketch: its kind; and who it's for)
 		Entity aud;
 		String cur = "";

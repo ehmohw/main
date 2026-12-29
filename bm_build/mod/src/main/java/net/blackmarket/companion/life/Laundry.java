@@ -171,8 +171,8 @@ public final class Laundry {
 		PAGE.put(p.getUUID(), l.id); String name = l.info().name(); boolean home = l.host != null && l.visiting == null, off = home && (l.r.key.equals("keeper") ? Footwear.kind(l.r.owner, l.r.key).isEmpty() : Barefoot.off(l.host)); Footwear.Sock on = off ? Barefoot.sock(l.host) : null;
 		boolean locked = RoomShoes.footLocked(l.r.owner, l.r.key);
 		List<net.minecraft.server.dialog.ActionButton> a = new ArrayList<>();
-		Accessories.at(p, l); a.add(b("← Back to Accessories", 0xFFD098, "Return to accessory categories.", Accessories.CODE + 1));
-		a.add(lockButton(l));
+		Accessories.at(p, l); a.add(b("← Wardrobe", 0xFFD098, "Back.", Dresser.CODE));
+		if (RoomShoes.polishMenuOn() && !Barefoot.isMaleFoot(l.r.owner, l.r.key)) { PolishMenu.at(p, l); a.add(b("Polish & jewelry", 0xFFB8E0, "Nail polish, finishes and anklets.", PolishMenu.CODE)); }
 		if (home) a.add(off ? b("Shoes back on, please", 0x9AD0FF, name + " puts them on again.", CODE + 2) : b("Shoes off, please", 0x9AD0FF, "Off, and onto the rack.", CODE + 1));
 		boolean male = Barefoot.isMaleFoot(l.r.owner, l.r.key);
 		if (home && !male) a.add(b("Socks off, please", 0x9AD0FF, off && on == null ? "There aren't any on just now." : off ? "Off with the " + on.name() + "." : "And the shoes first.", CODE + 3));

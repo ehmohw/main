@@ -225,6 +225,7 @@ final class Chiptune {
 
 	static int[][] findTune(String songId, boolean chaos) {
 		if (songId == null || songId.isEmpty()) return chaos ? CHAOS_TUNES.get("mario_boss") : GEM_TUNES.get("mario");
+		if (Tunes.has(songId)) return Tunes.notes(songId);
 		if (songId.startsWith("trio_")) return TRIO_TUNES.getOrDefault(songId, TRIO_TUNES.get("trio_mario"));
 		if (songId.startsWith("eg_")) return EMMA_GEM_TUNES.getOrDefault(songId, EMMA_GEM_TUNES.get("eg_wet_hands"));
 		if (songId.startsWith("ec_")) return EMMA_CHAOS_TUNES.getOrDefault(songId, EMMA_CHAOS_TUNES.get("ec_megalovania"));

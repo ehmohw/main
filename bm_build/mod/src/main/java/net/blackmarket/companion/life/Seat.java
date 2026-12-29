@@ -92,6 +92,7 @@ public final class Seat {
 		String p = id.getPath();
 		if (p.startsWith("msock_black_") || p.startsWith("msock_white_")) return p.substring(12);
 		if (p.startsWith("msock_gray_")) return p.substring(11);
+		if (p.startsWith("fit_")) p = p.substring(7);                                          // (4.4b: Outfits)
 		if (p.startsWith("bare_cec2_arm")) return p.substring(5);
 		int u = p.indexOf('_');
 		return u > 0 && OTHER.contains(p.substring(0, u)) ? p.substring(u + 1) : p;
@@ -168,7 +169,7 @@ public final class Seat {
 			if (body == null) continue;
 			if (pack && st.r.key.equals("emma") && !f.isPassenger()) ground(level, f, body, s, w);
 			String m = plain(body);
-			if (m.isEmpty() || !has("waist_" + m) || Pajamas.on(f)) { if (s != null && s.body != null) { SAT.remove(f); up(f, s); } continue; }     // (trousers)
+			if (m.isEmpty() || !has("waist_" + m) || Pajamas.on(f) || Outfits.on(f)) { if (s != null && s.body != null) { SAT.remove(f); up(f, s); } continue; }     // (trousers)
 			if (s == null) { s = new Sit(); s.since = now; s.lastYaw = p != null ? st.satYaw : body.getYRot(); SAT.put(f, s); }
 			s.body = body;
 			if (pack && w < 0.3f) continue;

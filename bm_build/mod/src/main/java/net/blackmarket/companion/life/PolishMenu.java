@@ -58,7 +58,7 @@ public final class PolishMenu {
 		boolean locked = RoomShoes.polishLocked(l.r.owner, l.r.key);
 		List<ActionButton> a = new ArrayList<>();
 		Accessories.at(p, l);
-		a.add(Hearts.btn(Component.literal("← Back to Accessories").withColor(0xFFD098), "Return to accessory categories.", Accessories.CODE + 1, 200));
+		a.add(Hearts.btn(Component.literal("← Shoes & socks").withColor(0xFFD098), "Back.", Laundry.CODE, 200));
 		a.add(Hearts.btn(Component.literal("Mode: " + (locked ? "Locked" : "Dynamic")).withColor(locked ? 0xFFE08A : 0x9AD0FF),
 			locked ? "Locked: keeps the exact polish & jewelry you selected." : "Dynamic: " + name + " can change polish & jewelry naturally.", CODE + 1, 200));
 		a.add(Hearts.btn(Component.literal("Colors").withColor(0xFFB0D8), "Pick a base polish color.", CODE + 2, 200));

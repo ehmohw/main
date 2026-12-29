@@ -832,30 +832,16 @@ public final class Accessories {
 		Map<String, String> m = wornOf(l.r.owner, l.r.key);
 		int total = m == null ? 0 : m.size();
 		String gl = tgt != null ? Eyewear.on(tgt) : Eyewear.on(l.r.owner, l.r.key);
-		boolean hasSocks = Barefoot.goes(l.r.key) && RoomShoes.hasRack(l.r.owner, l.r.key);   // [feet]
 
 		List<ActionButton> a = new ArrayList<>();
-		if (hasSocks) {   // [feet]
-			Laundry.at(p, l);   // [feet]
-			a.add(Hearts.btn(Component.literal("Footwear & Socks" + (RoomShoes.footLocked(l.r.owner, l.r.key) ? " (Locked)" : "")).withColor(0xFF9AC8), "Lock/unlock home footwear, change shoes, pick socks, or ask to take shoes/socks off.", Laundry.CODE, 200));   // [feet]
-		}   // [feet]
-		if (hasSocks && RoomShoes.polishMenuOn() && !Barefoot.isMaleFoot(l.r.owner, l.r.key)) {   // [feet]
-			PolishMenu.at(p, l);   // [feet]
-			a.add(Hearts.btn(Component.literal("Polish & Jewelry").withColor(0xFFB8E0), "Customize " + name + "'s nail polish, finishes, patterns, toe accents, and jewelry.", PolishMenu.CODE, 200));   // [feet]
-		}   // [feet]
-		boolean canGlasses = tgt != null ? Eyewear.fits(tgt) : (rf != null && Eyewear.fitsKey(l.r.key));
-		if (canGlasses) {
-			Eyewear.at(p, l);
-			a.add(Hearts.btn(Component.literal("Glasses" + (gl != null ? " •" : "")).withColor(0x9AD0FF), "Put glasses or sunglasses directly on " + name + ".", Eyewear.CODE + 1, 200));
-		}
+		a.add(Hearts.btn(Component.literal("← Wardrobe").withColor(0xFFD098), "Back.", Dresser.CODE, 200));
+		if (tgt != null ? Eyewear.fits(tgt) : rf != null && Eyewear.fitsKey(l.r.key)) { Eyewear.at(p, l); a.add(Hearts.btn(Component.literal("Glasses" + (gl != null ? " •" : "")).withColor(0x9AD0FF), "Glasses and sunglasses.", Eyewear.CODE + 1, 200)); }
 		for (Slot s : Slot.values()) {
 			if (tgt != null ? !fits(tgt, s) : (rf != null && s == Slot.WRIST && (rf.kind.equals("quad") || rf.kind.equals("fish") || rf.kind.equals("bird") || rf.key.equals("gem")))) continue;
 			boolean has = m != null && m.containsKey(s.id);
 			a.add(Hearts.btn(Component.literal(s.label + (has ? " •" : "")).withColor(s.color),
 				"Browse " + s.label.toLowerCase(java.util.Locale.ROOT) + " for " + name + ".", CODE + 10 + s.ordinal(), 200));
 		}
-		if (Pajamas.has(l.r.key)) { boolean pj = Pajamas.yours(l.r.owner, l.r.key); a.add(Hearts.btn(Component.literal("Pajamas: " + (pj ? "on" : "off")).withColor(0xC8B8FF), pj ? "Back into its own clothes." : "Into its pajamas, now. For five to ten minutes; or till you say so, where its outfit's locked. (It puts them on for bed by itself.)", CODE + 80, 200)); }
-		if (Rooms.fieldMode(l.r.owner, l.r.key) == Rooms.FM_SMART) a.add(Hearts.btn(Component.literal("What changes by itself...").withColor(0x9AE0C8), "Out with you, " + name + " dresses for the weather and the place. Choose what's left as you put it: hats, scarves, packs, glasses, shoes...", CODE + 60, 200));
 		int allWorn = total + (gl != null ? 1 : 0);
 		if (allWorn > 0) {
 			a.add(Hearts.btn(Component.literal("Take all accessories off (" + allWorn + ")").withColor(0xFF9A9A), "Remove all worn accessories and glasses from " + name + ".", CODE + 3, 200));
@@ -875,19 +861,21 @@ public final class Accessories {
 
 	/** the kinds of thing that change by themselves, out with you: id, words */
 	private static final String[][] CHANGES = { { "hat", "Hats" }, { "hair", "Hair accents" }, { "scarf", "Scarves & cloaks" }, { "back", "Backpacks" }, { "waist", "Belt charms" }, { "glasses", "Sunglasses" }, { "shoes", "Shoes" }, { "clothes", "Outfit" } };
-	private static void choices(ServerPlayer p, Rooms.Live l) {
+	static void choices(ServerPlayer p, Rooms.Live l) {
 		PAGE.put(p.getUUID(), l.id);
 		String name = l.info().name();
 		List<ActionButton> a = new ArrayList<>();
-		for (int i = 0; i < CHANGES.length; i++) {
+		Dresser.first(l, a);
+		for (int i = 0; i < CHANGES.length && Rooms.isSmart(l.r.owner, l.r.key); i++) {
+			if (CHANGES[i][0].equals("clothes")) continue;                                         // (its outfit has a page of its own)
 			if (CHANGES[i][0].equals("shoes") && !Barefoot.goes(l.r.key) || CHANGES[i][0].equals("clothes") && !HomeWear.has(l.r.key) && !l.r.key.equals("ava")) continue;
 			boolean keep = Rooms.keeps(l.r.owner, l.r.key, CHANGES[i][0]);
 			a.add(Hearts.btn(Component.literal(CHANGES[i][1] + ": ").append(Component.literal(keep ? "as I put them" : "by itself").withColor(keep ? 0xFFE08A : 0x8AE08A)), keep ? "Left exactly as you've chosen. Press to let them change with the weather and the place." : "Changes with the weather and the place. Press to have it left as you've chosen.", CODE + 61 + i, 200));
 		}
 		a.add(Hearts.btn(Component.literal("The same for everybody").withColor(0x9AD0FF), "Every follower of yours with a room: the same choices as " + name + ".", CODE + 75, 200));
-		a.add(Hearts.btn(Component.literal("← Back to Accessories").withColor(0xFFD098), "Return to accessory categories.", CODE + 1, 200));
+		a.add(Hearts.btn(Component.literal("← Wardrobe").withColor(0xFFD098), "Back.", Dresser.CODE, 200));
 		var common = new CommonDialogData(Component.literal(name + ": what changes by itself").withColor(l.info().color()), Optional.empty(), true, false, DialogAction.CLOSE,
-			List.of(new PlainMessage(Component.literal("Out with you, on Smart. What's marked \"as I put them\" stays on, or stays off, wherever you go.").withColor(0xD8D8D8), 300)), List.of());
+			List.of(new PlainMessage(Component.literal("What's marked \"as I put them\" stays on, or stays off, wherever you go.").withColor(0xD8D8D8), 300)), List.of());
 		p.openDialog(Holder.direct(new MultiActionDialog(common, a, Optional.of(new ActionButton(new CommonButtonData(Component.literal("Close"), 150), Optional.empty())), 2)));
 	}
 
@@ -927,7 +915,7 @@ public final class Accessories {
 		p.openDialog(Holder.direct(new MultiActionDialog(common, a, Optional.of(new ActionButton(new CommonButtonData(Component.literal("Close"), 150), Optional.empty())), 2)));
 	}
 
-	private static boolean tgtLies(Rooms.Live l) { return liveTarget(l) instanceof TamableAnimal f && Life.STATES.get(f) instanceof Life.S st && st.lying != 0; }
+	static boolean tgtLies(Rooms.Live l) { return liveTarget(l) instanceof TamableAnimal f && Life.STATES.get(f) instanceof Life.S st && st.lying != 0; }
 	public static boolean action(ServerPlayer p, int c) {
 		if (c < CODE || c > LAST) return false;
 		if (c == CODE) {
@@ -940,9 +928,10 @@ public final class Accessories {
 		if (n <= 1) { hub(p, l); return true; }
 		if (n == 80) { if (tgtLies(l)) p.sendOverlayMessage(Component.literal(l.info().name() + " is asleep.").withColor(0xC8B090)); else Pajamas.press(p, l); hub(p, l); return true; }
 		if (n == 60) { choices(p, l); return true; }
-		if (n > 60 && n <= 60 + CHANGES.length) { String c0 = CHANGES[n - 61][0]; Rooms.keeps(l.r.owner, l.r.key, c0, !Rooms.keeps(l.r.owner, l.r.key, c0)); BIO_AT.clear(); syncSoon = true; choices(p, l); return true; }
+		if (n > 60 && n <= 60 + CHANGES.length) { String c0 = CHANGES[n - 61][0]; Rooms.keeps(l.r.owner, l.r.key, c0, !Rooms.keeps(l.r.owner, l.r.key, c0)); if (c0.equals("shoes") && RoomShoes.hasRack(l.r.owner, l.r.key) && !Barefoot.barefooter(l.r.key) && RoomShoes.footLocked(l.r.owner, l.r.key) != Rooms.keeps(l.r.owner, l.r.key, c0)) RoomShoes.toggleFootLock(l);   // [feet]
+		 BIO_AT.clear(); syncSoon = true; choices(p, l); return true; }
 		if (n == 75) {
-			for (Rooms.Room o : Rooms.rooms()) if (o.owner.equals(l.r.owner)) for (String[] x : CHANGES) Rooms.keeps(o.owner, o.key, x[0], Rooms.keeps(l.r.owner, l.r.key, x[0]));
+			for (Rooms.Room o : Rooms.rooms()) if (o.owner.equals(l.r.owner)) for (String[] x : CHANGES) if (!x[0].equals("clothes")) Rooms.keeps(o.owner, o.key, x[0], Rooms.keeps(l.r.owner, l.r.key, x[0]));
 			BIO_AT.clear(); syncSoon = true; p.sendOverlayMessage(Component.literal("The same for all of them, then.").withColor(0x9AD0FF)); choices(p, l); return true;
 		}
 		if (n >= 10 && n < 10 + Slot.values().length) {

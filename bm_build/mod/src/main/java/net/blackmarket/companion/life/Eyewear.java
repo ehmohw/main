@@ -263,7 +263,7 @@ public final class Eyewear {
 		load();
 		String name = l.info().name(), k = l.host == null ? worn.get(l.r.owner + "|" + l.r.key) : on(l.host);
 		List<net.minecraft.server.dialog.ActionButton> a = new ArrayList<>();
-		Accessories.at(p, l); a.add(Hearts.btn(Component.literal("← Back to Accessories").withColor(0xFFD098), "Return to accessory categories.", Accessories.CODE + 1, 200));
+		Accessories.at(p, l); a.add(Hearts.btn(Component.literal("← Accessories").withColor(0xFFD098), "Back.", Accessories.CODE + 1, 200));
 		if (k != null) a.add(Hearts.btn(Component.literal("Off, please").withColor(0x9AD0FF), "Take the " + ALL.get(k) + " off " + name + ".", CODE + 2, 200));
 		int n = 0; for (var e : ALL.entrySet()) {
 			boolean eq = e.getKey().equals(k);

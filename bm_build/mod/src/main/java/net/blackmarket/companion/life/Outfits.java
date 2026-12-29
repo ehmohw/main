@@ -1,0 +1,177 @@
+package net.blackmarket.companion.life;
+
+import net.blackmarket.companion.body.Bodies;
+import net.blackmarket.companion.mixin.ItemDisplayAccess;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Display;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.TamableAnimal;
+
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.WeakHashMap;
+
+/**
+ * 4.4b: AN OUTFIT FOR EACH SEASON. The owner: "Please add summer, spring, autumn, and winter outfits for Emma, as well as a casual at-home outfit. She wears her dress in neutral biomes ... Celi should get similar outfit (minus winter, as that is her
+ * default outfit.) Same for Queen Pearl and Ava ... These outfits can be toggled at home a[nd] also locked to specific ones. It goes in with the dynamic field changes."
+ *   The clothes (fits_art): fit_<season>_<part> instead of a part, fitl_ over a leg (shorts). Shoes, socks and bare feet are on their legs, and stay as they are.
+ *   Which: "A.) Biome matched. B.) Calendar matched. (Goes with the real-world calendar). C.) Locked/Off (Player's Selection). If option A or B are selected, [a] follower should still be able to wear their regular outfit at home sometimes."
+ *   Their own in the Nether, the End, the deep, a Dread Night, and in a form. "For spring/summer outfits - the followers always choose open-toed shoes" (open).
+ *   Celi's and Ava's clothes for home are HomeWear's and Footwear's, from before; this gives way to those, and they to this.
+ */
+public final class Outfits {
+	private Outfits() {}
+	static final List<String> ALL = List.of("sp", "su", "au", "wi", "ho");
+	private static final Map<String, String> NAME = Map.of("sp", "Spring", "su", "Summer", "au", "Autumn", "wi", "Winter", "ho", "Lounging");
+	private static final Map<String, String> PRE = Map.of("emma", "em", "celi", "ce", "ava", "av", "pearlq", "pq");
+	private static final Map<TamableAnimal, String> WORN = new WeakHashMap<>();
+	private record Want(String s, int since) {}
+	private record Turn(int at, String to) {}
+	private static final Map<TamableAnimal, Want> WANT = new WeakHashMap<>();
+	private static final Map<TamableAnimal, Turn> TURN = new WeakHashMap<>();
+	private static final Map<Display, Props.Prop> LEGS = new HashMap<>();
+	/** owner|key: what it had on last, out or at home: the next body of it is made in that */
+	private static final Map<String, String> LAST = new HashMap<>();
+
+	static boolean does(String key) { return PRE.containsKey(key) && !of(key).isEmpty(); }
+	static List<String> of(String key) { String p = PRE.get(key); List<String> l = new ArrayList<>(); if (p != null) for (String s : ALL) if (Seat.has("fit_" + s + "_" + p + "_body")) l.add(s); return l; }
+	static String name(String s) { return NAME.getOrDefault(s, s); }
+	/** in one of them, now (and not in its pajamas, nor in a form that has none) */
+	public static boolean on(Entity f) { return f instanceof TamableAnimal t && !WORN.getOrDefault(t, "").isEmpty() && !Pajamas.on(f) && Seat.part(t, "body") instanceof Display.ItemDisplay d && !cut(d, WORN.get(t), "fit_").isEmpty(); }
+	static String worn(String owner, String key) { return LAST.getOrDefault(owner + "|" + key, ""); }
+	/** (Footwear) it's in a spring one or a summer one: open toes, always */
+	static boolean open(String owner, String key) { String s = worn(owner, key); return s.equals("sp") || s.equals("su"); }
+	/** the owner: "Casual wear outfits are almost always barefoot or socked if at home": it's at home, in what it has for that */
+	static boolean lounging(TamableAnimal f) {
+		if (f == null || !f.entityTags().contains(Rooms.PET) || !(Seat.part(f, "body") instanceof Display.ItemDisplay d)) return false;
+		var id = ((ItemDisplayAccess) d).bm$item().get(DataComponents.ITEM_MODEL); String p = id == null ? "" : id.getPath();
+		return p.startsWith("fit_ho_") || p.startsWith("casual_") || p.startsWith("casualw_") || p.startsWith("relax_") || p.startsWith("relaxw_") || p.startsWith("pj_");
+	}
+	/** "Emma, Ava, and Pearl prefer being barefoot (due to a life under the sea.)" */
+	static boolean sea(String key) { return key.equals("emma") || key.equals("ava") || key.equals("pearlq"); }
+	/** by the real world's calendar */
+	private static String month() { return switch (java.time.LocalDate.now().getMonthValue()) { case 3, 4, 5 -> "sp"; case 6, 7, 8 -> "su"; case 9, 10, 11 -> "au"; default -> "wi"; }; }
+	/** (Footwear) how much likelier open toes are with it: "open-toed would be rarer [in] an autumn biome, but still possible" */
+	static double toes(String owner, String key) { return switch (worn(owner, key)) { case "au" -> 0.4; case "wi" -> 0; default -> 1; }; }
+	static void stopping() { for (Props.Prop p : LEGS.values()) p.discard(); LEGS.clear(); WORN.clear(); WANT.clear(); TURN.clear(); LAST.clear(); }
+
+	/** you've chosen: "" by itself, own, or one of them. It changes there and then, if it can */
+	static void choose(String owner, String key, String s) {
+		Rooms.outfit(owner, key, s);
+		for (Life.S st : List.copyOf(Life.STATES.values())) if (st.r.key.equals(key) && owner.equals(who(st))) { WANT.remove(st.f); String now = pick(st, owner); if (!now.equals(WORN.getOrDefault(st.f, "")) && st.lying == 0) turn(st, now); }
+		if (!s.isEmpty() && !s.equals("cal") && !s.equals("rnd")) LAST.put(owner + "|" + key, s.equals("own") ? "" : s);
+	}
+	private static String who(Life.S st) { for (Rooms.Live l : Rooms.LIVE.values()) if (l.host == st.f) return l.r.owner; return st.owner == null ? null : st.owner.getUUID().toString(); }
+
+	private static String season(ServerLevel lv, net.minecraft.core.BlockPos at, List<String> has) {
+		var b = lv.getBiome(at); String bio = b.unwrapKey().map(k -> k.identifier().getPath()).orElse(""); float t = b.value().getBaseTemperature(); String s = "";
+		if (t < 0.15f || bio.contains("snow") || bio.contains("frozen") || bio.contains("ice")) s = "wi";
+		else if (bio.contains("cherry") || bio.contains("flower") || bio.contains("meadow") || bio.contains("lush")) s = "sp";
+		else if (bio.contains("beach") && t > 0.3f || t >= 0.95f || bio.contains("mangrove") || bio.contains("jungle")) s = "su";
+		else if (bio.contains("dappled") || bio.contains("dark_forest") || bio.contains("pale_garden") || bio.contains("old_growth") || bio.contains("taiga") || bio.contains("windswept") || bio.contains("swamp")) s = "au";
+		return has.contains(s) ? s : "";
+	}
+	/** what it'd have on, here and now */
+	private static String pick(Life.S st, String owner) {
+		String key = st.r.key, c = Rooms.outfit(owner, key); List<String> has = of(key);
+		boolean cal = c.equals("cal"); boolean any1 = c.equals("rnd"); if (!c.isEmpty() && !cal && !any1) return has.contains(c) ? c : "";
+		if (!(st.f.level() instanceof ServerLevel lv)) return "";
+		var at = st.f.blockPosition(); boolean home = st.f.entityTags().contains(Rooms.PET);
+		int d = Math.floorMod((Ties.today() * 31 + key.hashCode() * 7L + owner.hashCode()) * 2654435761L >>> 7, 100);
+		String s = season(lv, at, has);
+		if (cal && !(s.equals("wi") || lv.getBiome(at).value().getBaseTemperature() < 0.15f)) s = has.contains(month()) ? month() : "";      // (but nobody's in sandals in the snow)
+		if (home) {
+			if (Rooms.dread(lv.getServer(), lv) || Rooms.wear(owner, key).equals("on")) return "";
+			if (any1) { int k = Math.floorMod(d * 7 + (int) Ties.today(), has.size() + 1); return k == has.size() ? "" : has.get(k); }      // (the owner: "a random option, where the follower can choose any outfit they want at home regardless of biome or calendar day": out with you, it goes by the biome)
+			if (has.contains("ho")) return d < 30 ? "" : d < 62 ? "ho" : s.isEmpty() ? cal ? "" : has.get(d % (has.size() - 1)) : s;
+			return d < 45 ? s.isEmpty() ? cal ? "" : has.get(d % has.size()) : s : "";                         // (the rest of the time it's in the clothes it's had for home all along)
+		}
+		if (Rooms.keeps(owner, key, "clothes")) return WORN.getOrDefault(st.f, worn(owner, key));
+		if (!Rooms.isSmart(owner, key) || Footwear.rough(lv, at) || Rooms.dread(lv.getServer(), lv)) return "";
+		if (cal) return s;
+		if (!s.isEmpty()) return d < 88 ? s : "";
+		List<String> any = new ArrayList<>(has); any.remove("ho"); any.remove("wi");
+		return d < 70 || any.isEmpty() ? "" : any.get(d % any.size());                              // (nowhere in particular: her own, mostly)
+	}
+	private static void turn(Life.S st, String to) {
+		TURN.put(st.f, new Turn(Life.now + 9, to));
+		Life.gesture(st.f, "spin", 20, -1); Life.face(st.f, st.r, "happy", 60);
+		Life.at(st.f, "playsound minecraft:item.armor.equip_leather neutral @a[distance=..12] ~ ~ ~ 0.7 1.2");
+	}
+
+	/** (Life, each second) */
+	static void tick() {
+		for (Life.S st : Life.STATES.values()) {
+			if (!does(st.r.key) || st.f.isRemoved()) continue;
+			String owner = who(st); if (owner == null) continue;
+			String id = owner + "|" + st.r.key;
+			if (!WORN.containsKey(st.f)) { WORN.put(st.f, LAST.computeIfAbsent(id, k -> pick(st, owner))); continue; }
+			String now = WORN.get(st.f), want = pick(st, owner);
+			if (TURN.containsKey(st.f) || Pajamas.on(st.f)) continue;
+			if (want.equals(now)) { WANT.remove(st.f); continue; }
+			Want w = WANT.get(st.f); if (w == null || !w.s.equals(want)) { WANT.put(st.f, new Want(want, Life.now)); continue; }
+			boolean home = st.f.entityTags().contains(Rooms.PET);
+			if (Life.now - w.since < (home ? 60 : 160) || st.lying != 0 || Life.busy(st) || st.f.getTarget() != null || Barefoot.posed(st.f) || Life.hovering(st.f)) continue;      // (a corner of another biome isn't a change of season)
+			if (home && Rooms.LIVE.values().stream().anyMatch(l -> l.host == st.f && !l.task.isEmpty()) || !home && Rooms.fieldImmersive(owner, st.r.key) && Footwear.stillBlocked(st.f, st.owner)) continue;
+			WANT.remove(st.f); turn(st, want);
+		}
+	}
+
+	/** (Handover) one body for another: in the same */
+	static void handed(TamableAnimal from, TamableAnimal to, Collection<? extends Entity> parts) {
+		String s = WORN.get(from); if (s == null) return;
+		WORN.put(to, s); if (Pajamas.on(from)) return;
+		for (Entity e : parts) if (e instanceof Display.ItemDisplay d) dress(d, s);
+	}
+	static List<Entity> hold(TamableAnimal f) {
+		List<Entity> out = new ArrayList<>();
+		if (Bodies.of(f) instanceof Bodies.Body b) for (Display d : b.parts) if (LEGS.remove(d) instanceof Props.Prop q && q.e != null) { Props.ALL.remove(q); out.add(q.e); }
+		return out;
+	}
+
+	/** (body/Glue, each tick, after Pajamas.each, before it's sent) */
+	public static void each(ServerLevel level) {
+		TURN.entrySet().removeIf(e -> {
+			TamableAnimal f = e.getKey(); if (f.isRemoved()) return true;
+			if (f.level() != level || Life.now < e.getValue().at) return false;
+			WORN.put(f, e.getValue().to); if (Life.STATES.get(f) instanceof Life.S st && who(st) instanceof String o) LAST.put(o + "|" + st.r.key, e.getValue().to);
+			Life.particles(f, "minecraft:cloud", 9); Life.particles(f, "minecraft:happy_villager", 3);
+			return true;
+		});
+		for (var e : WORN.entrySet()) {
+			TamableAnimal f = e.getKey();
+			if (f == null || f.isRemoved() || f.level() != level || !(Bodies.of(f) instanceof Bodies.Body b)) continue;
+			String s = Pajamas.on(f) ? "" : e.getValue();
+			for (Display q : b.parts) if (q instanceof Display.ItemDisplay d && !d.isRemoved()) dress(d, s);
+		}
+		LEGS.entrySet().removeIf(e -> { if (!e.getKey().isRemoved() && e.getValue().e != null && !e.getValue().e.isRemoved()) return false; e.getValue().discard(); return true; });
+	}
+	/** its model as the pack gave it, down to one that has these clothes: "" if there are none (a form, Ava's ghost) */
+	private static String cut(Display.ItemDisplay d, String s, String kind) {
+		String m = Seat.plain(d);
+		if (m.startsWith("av_") && (m.endsWith("_g") || m.contains("_g_"))) return "";
+		for (int i = 0; i < 3 && !m.isEmpty(); i++) { if (Seat.has(kind + s + "_" + m)) return kind + s + "_" + m; int u = m.lastIndexOf('_'); if (u < 3) break; m = m.substring(0, u); }
+		return "";
+	}
+	private static void dress(Display.ItemDisplay d, String s) {
+		var id = ((ItemDisplayAccess) d).bm$item().get(DataComponents.ITEM_MODEL);
+		if (id == null || !id.getNamespace().equals("bm")) return;
+		String p = id.getPath(), to = s.isEmpty() ? "" : cut(d, s, "fit_"), leg = s.isEmpty() ? "" : cut(d, s, "fitl_");
+		if (!to.isEmpty()) { if (!p.equals(to)) ((ItemDisplayAccess) d).bm$set(Seat.as(d, to)); }
+		else if (p.startsWith("fit_")) ((ItemDisplayAccess) d).bm$set(Seat.as(d, p.substring(7)));
+		Props.Prop had = LEGS.get(d);
+		if (had != null && (leg.isEmpty() || !leg.equals(had.tag))) { LEGS.remove(d); had.discard(); had = null; }
+		if (leg.isEmpty() || had != null || !(d.level() instanceof ServerLevel lv)) return;
+		Props.Prop q = new Props.Prop(); q.from = d.position(); q.landed = true; q.bone = d; q.dur = Integer.MAX_VALUE; q.tag = leg;
+		q.e = Props.spawn(lv, d.position(), Props.WORN);
+		if (q.e == null) return;
+		String tag = null; for (String t : d.entityTags()) if (t.startsWith("bm.") && (tag == null || t.length() > tag.length())) tag = t;
+		var it = Props.stack("bm:" + leg); var t = new net.minecraft.nbt.CompoundTag(); t.putString("a", tag == null ? "" : tag); t.putBoolean("bmwear", true); t.putFloat("s", 1);
+		net.minecraft.world.item.component.CustomData.set(DataComponents.CUSTOM_DATA, it, t);
+		q.e.getSlot(0).set(it); Props.ALL.add(q); LEGS.put(d, q); Bodies.soon();
+	}
+}

@@ -65,13 +65,14 @@ public final class Footwear {
 			return "";
 		}
 		if (rough(lv, at)) return "trek";
+		if (Outfits.open(who, key)) return temp < 0.15f ? "snow" : openToeChoice(who, key);          // (4.4b, the owner: "for spring/summer outfits - the followers always choose open-toed shoes")
 		if (temp < 0.15f) return key.equals("celi") ? "" : "snow";
 		if (lv.isRaining() && Moments.exposedToRain(lv, at)) return "rain";
 		if (!airy(lv, at, biome, temp)) return "";
 		if (biome.contains("beach")) return key.equals("ava") || key.equals("pearlq") ? "sandal" : "flip";
 		// (4.4, the owner: "In appropriate biomes give all female followers a chance to change into open-toed shoes": hot places nearly always, mild ones on about two days in five, each on her own days)
 		int day = Math.floorMod((int) (Ties.today() * 31L + key.hashCode() * 13L + biome.hashCode()), 100);
-		return day < (temp >= 1.2f ? 85 : temp >= 0.7f ? 42 : 20) ? openToeChoice(who, key) : "";
+		return day < (temp >= 1.2f ? 85 : temp >= 0.7f ? 42 : 20) * Outfits.toes(who, key) ? openToeChoice(who, key) : "";
 	}
 	/** 4.4: a place for boots, not toes: the Nether, the End, the pack's own dungeons, and deep underground */
 	static boolean rough(ServerLevel lv, BlockPos at) {
@@ -156,6 +157,7 @@ public final class Footwear {
 			? new ArrayList<>(List.of("", "loafer", "loafer", "slipper", "slipper"))
 			: new ArrayList<>(List.of("", "sandal", "sandal", "flip", "flip", "slipper", "slipper"));
 		if (!male && RoomShoes.data.lace.contains(id)) { k.add("lace"); k.add("lace"); }
+		if (!male && Outfits.open(owner, key)) k.removeIf(x -> x.isEmpty() || x.equals("slipper"));
 		String was = RoomShoes.data.worn.getOrDefault(id, ""); if (id.endsWith("|keeper")) { k.add(""); k.add(""); k.add(""); }      // (she's none of her own: her feet as they are, or socks)
 		k.removeIf(x -> x.equals(was) && !call || call && x.equals("slipper") || Rack.away(id, x));
 		HOME_SHOE.remove(id);
@@ -1043,7 +1045,8 @@ public final class Footwear {
 			boolean first = d.day < 0; d.day = Ties.today(); if (d.next < Life.now) d.next = Life.now + 200 + Rooms.rnd(600);
 			float heat = heat(lv, f.blockPosition()); double socks = heat < 0.3 ? 0.85 : heat > 1.2 ? 0.2 : 0.55;
 			int g = grime(l.r.owner, l.r.key);
-			d.want = on != null && g < 2 && Life.chance(first ? 0.75 : g == 0 ? 0.6 : 0.35) ? on : !Barefoot.isMaleFoot(l.r.owner, l.r.key) && !Life.chance(socks) ? null : pick(lv, l, on);
+			if (!Barefoot.isMaleFoot(l.r.owner, l.r.key) && Outfits.sea(l.r.key)) socks = Outfits.lounging(f) ? 0.08 : socks * 0.4;
+			d.want = on != null && Outfits.sea(l.r.key) && !Life.chance(0.12) ? null : on != null && g < 2 && Life.chance(first ? 0.75 : g == 0 ? 0.6 : 0.35) ? on : !Barefoot.isMaleFoot(l.r.owner, l.r.key) && !Life.chance(socks) ? null : pick(lv, l, on);
 			String id = l.r.owner + "|" + l.r.key; if (l.r.key.equals("keeper") && !RoomShoes.data.open.contains(id)) d.want = null;      // (hers come with the leather)
 			if (!first && RoomShoes.data.open.contains(id)) { choose(id); Barefoot.reshoe(f); }                                             // (and another pair, on the rack for when it goes out)
 		}
@@ -1703,7 +1706,7 @@ public final class Footwear {
 		return yes;
 	}
 	static boolean casual(String who, TamableAnimal f) {
-		if (RoomShoes.disabled() || who == null) return false;
+		if (RoomShoes.disabled() || who == null || Outfits.on(f)) return false;
 		if (avaBeachCasual(who, f)) return true;
 		if (!Rooms.wear(who, "ava").isEmpty()) { boolean on = Rooms.wear(who, "ava").equals("on"); return on && (home(f) || !RoomShoes.data.inside.contains(who)); }
 		return RoomShoes.data.up.contains(who + "|ava") && (home(f) || !RoomShoes.data.inside.contains(who));

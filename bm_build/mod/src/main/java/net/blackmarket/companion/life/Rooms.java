@@ -85,7 +85,7 @@ public final class Rooms {
 	// ------------------------------------------------------------------------------------------------ what's kept with the world
 	static final class Room { String dim, owner, ownerName, key; int x, y, z, no; transient int outSince, backSince; }
 	static final class Home { long placed = Long.MIN_VALUE; float placedYaw; long broomPos = Long.MIN_VALUE; float broomYaw; String awayGiftFrom = ""; long awayGiftPos = Long.MIN_VALUE; final Set<String> down = new HashSet<>(); final Map<String, String> spots = new HashMap<>(); boolean starred; String theme = "", noTree = "", noLights = "", decked = "", lately = ""; long warmDay = -1, hourDay = -1, setDay = -1, metDay = -1; boolean missed; final Set<String> warmBy = new HashSet<>(); final int[] hours = new int[8]; final long[] hourLast = { -1, -1, -1, -1, -1, -1, -1, -1 }; Size.Was size; String quiet = ""; long quietTill, quietDay = -1; boolean quietYou, handsOff, shutIn; List<Diary.Page> book = new ArrayList<>(); long giftBox; int giftSlot = -1; String giftId = ""; int hobbyDays, hobbyStage; long hobbyReal = -1, wallDay = -1, overDay = -10; long sickDay = -1, nextSick = -1, stayDay = -1, doorDay = -10; final Map<String, String> pets = new LinkedHashMap<>(); boolean caged; long askDay = -10; long box, callDay = -1; int calls; String seenId; int best; long visitDay = -1; boolean moved; Map<String, Long> taken = new HashMap<>(); Set<String> put = new HashSet<>(), shown = new HashSet<>(), kinds = new HashSet<>(), feared = new HashSet<>(), noted = new HashSet<>(), talked = new HashSet<>(); List<String> news = new ArrayList<>(), wants = new ArrayList<>(); long noteDay = -1, treatDay = -1; String treat, seen; }
-	static final class Data { Map<String, Room> rooms = new HashMap<>(); Map<String, Home> homes = new HashMap<>(); Map<String, Integer> main = new HashMap<>(), fieldMode = new HashMap<>(); Map<String, String> at = new HashMap<>(), wear = new HashMap<>(); Set<String> wearIn = new HashSet<>(), fieldInstant = new HashSet<>(); Map<String, Set<String>> keeps = new HashMap<>(); }
+	static final class Data { Map<String, Room> rooms = new HashMap<>(); Map<String, Home> homes = new HashMap<>(); Map<String, Integer> main = new HashMap<>(), fieldMode = new HashMap<>(); Map<String, String> at = new HashMap<>(), wear = new HashMap<>(); Set<String> wearIn = new HashSet<>(), fieldInstant = new HashSet<>(); Map<String, Set<String>> keeps = new HashMap<>(); Map<String, String> outfit = new HashMap<>(); }
 	private static Data data = new Data();
 	private static Path file;
 	static boolean dirty;
@@ -205,6 +205,13 @@ public final class Rooms {
 	// The owner: "Make casual wear toggleable in room UI for all followers that have it (dynamic or manual)"
 	static final Set<String> CASUAL = Set.of("leo", "celi", "ava", "keeper", "tul", "pearl");
 	/** "": as it likes, "on" or "off" */
+	/** 4.4b (Outfits): "" by itself, own, or a season's */
+	static String outfit(String owner, String key) { return data.outfit == null ? "" : data.outfit.getOrDefault(owner + "|" + key, ""); }
+	static void outfit(String owner, String key, String s) { if (data.outfit == null) data.outfit = new HashMap<>(); if (s.isEmpty()) data.outfit.remove(owner + "|" + key); else data.outfit.put(owner + "|" + key, s); dirty = true; }
+	static void wear(Room r, String s) { if (s.isEmpty()) data.wear.remove(mine(r)); else data.wear.put(mine(r), s); dirty = true; }
+	static boolean many(Room r) { return all(mine(r)).size() > 1; }
+	static boolean isMain(Room r) { return data.main.getOrDefault(mine(r), 0) == no(r); }
+	static void at(ServerPlayer p, String id) { PAGE.put(p.getUUID(), id); }
 	static String wear(String owner, String key) { return data.wear.getOrDefault(owner + "|" + key, ""); }
 	/** 4-mode field outfit system: 0=Off, 1=Smart (weather + Nether/End battle-ready), 2=Always Casual, 3=Manual/Locked (zero auto-swapping). */
 	public static final int FM_OFF = 0, FM_SMART = 1, FM_ALWAYS = 2, FM_MANUAL = 3;
@@ -2104,37 +2111,14 @@ public final class Rooms {
 		boolean home = l.host != null && l.host.isAlive();
 		if (home) a.add(Hearts.btn(Component.literal("Come with me").withColor(0x7AFF7A), i.name() + " comes along with you, from right here.", CODE, 200));
 		else a.add(Hearts.btn(Component.literal(all(mine(r)).size() > 1 ? "Call them here" : "Call them back").withColor(0x7AFF7A), i.name() + " heads home to this room.", CODE + 1, 200));
-		if (all(mine(r)).size() > 1) { boolean main = data.main.getOrDefault(mine(r), 0) == no(r); a.add(Hearts.btn(Component.literal(main ? "✔ Main room" : "Make this the main room").withColor(main ? 0xFFE08A : 0xD8D0B0), main ? i.name() + " lives here, and goes to another room only when you call from its frame; and comes back here once you've gone. Press to have " + i.name() + " go by where you are, instead." : "With no main room, " + i.name() + " is in whichever one you're nearest to. Press to have this be home: the others are for when you call.", CODE + 26, 200)); }
 		if (home && l.visiting == null) a.add(Hearts.btn(Component.literal("Stay a while").withColor(0x9AD0FF), "A story, a snack, or just sitting together.", CODE + 4, 200));
 		if (home) a.add(Hearts.btn(Component.literal("Bring them to the frame").withColor(0xFFE08A), "Stuck somewhere, or out visiting? " + i.name() + " is put right here.", CODE + 2, 200));
-		if (l.h != null) a.add(Hearts.btn(Component.literal(sign ? "Take down \"Do Not Disturb\"" : "Do Not Disturb").withColor(sign ? 0xFFE3B0 : 0xD0A8A8), sign ? "Visitors are welcome again." : "No other follower calls here, and " + i.name() + " doesn't go calling. You can come in whenever you like.", CODE + 8, 200));
-		if (l.h != null) a.add(Hearts.btn(Component.literal(l.h.handsOff ? "Buttons and levers: hands off" : "Buttons and levers: they may").withColor(l.h.handsOff ? 0xD0A8A8 : 0xB8E0A0), l.h.handsOff ? i.name() + " leaves the buttons and levers in here alone. Press to let them." : "Now and then " + i.name() + " presses a button or pulls a lever in here, out of curiosity. Press to stop that.", CODE + 9, 200));
-		if (l.h != null) a.add(Hearts.btn(Component.literal(l.h.shutIn ? "Doors and gates: hands off" : "Doors and gates: they may").withColor(l.h.shutIn ? 0xD0A8A8 : 0xB8E0A0), l.h.shutIn ? i.name() + " leaves shut doors and gates shut. Press to let them." : i.name() + " opens doors and fence gates to get about, and shuts the gates after. Press to stop that.", CODE + 24, 200));
 		if (home) a.add(Hearts.btn(Component.literal("Decorations").withColor(0xFFE08A), "Christmas, Halloween, Easter, or whatever the calendar says; and what's up and what isn't.", CODE + 10, 200));
-		if (r.key.equals("ava") && l.h != null && !wear(r.owner, "ava").equals("off") && (Footwear.casual(r.owner, l.host) || wear(r.owner, "ava").equals("on"))) a.add(Hearts.btn(Component.literal("Day clothes: " + (Footwear.out(r.owner) ? "out with you, too" : "only at home")).withColor(0xF4E6CC), "The dress and cardigan Ava changes into at home. She can keep them on when she comes along, or be in her gown.", CODE + 21, 200));   // [feet]
-		if (l.h != null) a.add(Hearts.btn(Component.literal("Accessories").withColor(0xFFD098), "Socks, glasses, hats, necklaces, backpacks, scarves, hair accents, wristwear, shoulder buddies, and waist charms.", Accessories.CODE, 200));
-		if (Barefoot.goes(r.key) && RoomShoes.hasRack(r.owner, r.key) && l.h != null) { boolean fl = RoomShoes.footLocked(r.owner, r.key); a.add(Hearts.btn(Component.literal("Home footwear: " + (fl ? "Locked" : "Unlocked")).withColor(fl ? 0xFFE08A : 0x8AE08A), fl ? "Locked (" + RoomShoes.footLockSummary(r.owner, r.key) + "): keeps this footwear at home (shoes/socks can still come off before bed; dynamic field outfits can override). Press to unlock." : "Unlocked: " + i.name() + " can change footwear naturally at home (player choices last 5–10 min). Press to lock current footwear at home.", FOOT_LOCK_CODE, 200)); }   // [feet]
-		if (CASUAL.contains(r.key) && l.h != null) { String m = wear(r.owner, r.key); a.add(Hearts.btn(Component.literal("Casual wear: " + (m.equals("on") ? "on" : m.equals("off") ? "off" : "dynamic")).withColor(m.equals("on") ? 0x8AE08A : m.equals("off") ? 0xD0A8A8 : 0x9AD0FF),
-			(r.key.equals("keeper") ? "Her feet down, with socks or shoes if she has them. " : "") + (m.isEmpty() ? i.name() + " changes when it suits. Press to have it on whenever " + i.name() + " is home." : m.equals("on") ? "Always on at home. Press for never." : "Never on at home. Press to leave it up to " + i.name() + "."), CODE + 27, 200)); }
-		if ((HomeWear.has(r.key) || Barefoot.goes(r.key)) && l.h != null && (!HomeWear.has(r.key) || !wear(r.owner, r.key).equals("off"))) {
-			int fm = fieldMode(r.owner, r.key);
-			String label = switch (fm) { case FM_OFF -> "Off"; case FM_SMART -> "Smart"; case FM_ALWAYS -> "Always Casual"; default -> "Manual / Locked"; };
-			int col = switch (fm) { case FM_OFF -> 0xD0A8A8; case FM_SMART -> 0x9AD0FF; case FM_ALWAYS -> 0xF4E6CC; default -> 0xFFE08A; };
-			String tip = switch (fm) {
-				case FM_OFF -> i.name() + " wears their battle outfit outside. Press for Smart (weather + Nether/End battle-ready).";
-				case FM_SMART -> i.name() + " adapts to weather/biomes and switches to battle gear in the Nether/End. Press for Always Casual.";
-				case FM_ALWAYS -> i.name() + " keeps casual wear on everywhere, including the Nether/End. Press for Manual / Locked.";
-				default -> "Nothing auto-swaps — outfit, shoes, socks, barefoot, and glasses stay exactly as set even when sleeping. Press for Off.";
-			};
-			a.add(Hearts.btn(Component.literal("Field outfit: " + label).withColor(col), tip, CODE + 28, 200));
-			boolean imm = fieldImmersive(r.owner, r.key);
-			a.add(Hearts.btn(Component.literal("Field swap: " + (imm ? "Immersive" : "Instant")).withColor(imm ? 0x9AD0FF : 0xFFE08A),
-				imm ? "Waits until you stop moving, plays the change animation, and drops old clothes briefly before they puff away. Press for Instant." : "Changes outfits/shoes immediately when entering a new biome or weather. Press for Immersive.", SWAP_CODE, 200));
-		}
-		if (Week.lost(p)) a.add(Hearts.btn(Component.literal("Ask for another planner").withColor(0xFFD890), "The Weekly Planner: you haven't got it on you, or on your Rat Pack.", CODE + 22, 200));
-		a.add(Hearts.btn(Component.literal("Change their look").withColor(0xFF9AC8), i.name() + "'s wardrobe. What you choose is worn at home too.", CODE + 3, 200));
+		// (4.4b, the owner: "move forward with Menu clean ups": what they wear is all in the one place now, and the switches are behind "Room options")
+		if (l.h != null) a.add(Hearts.btn(Component.literal("Wardrobe").withColor(0xFF9AC8), "Outfits, colors, shoes, glasses, accessories and pajamas; and which of them may change by themselves.", Dresser.CODE, 200));
+		if (l.h != null) a.add(Hearts.btn(Component.literal(sign ? "Room options  (Do Not Disturb)" : "Room options").withColor(sign ? 0xFFE3B0 : 0xD8D0B0), "The main room, Do Not Disturb, and what " + i.name() + " may touch.", Dresser.OPTIONS, 200));
 		if (FROM_DIR.contains(p.getUUID())) a.add(Hearts.btn(Component.literal("← Room Directory").withColor(0xFFE08A), "Return to the remote Room Directory roster.", RoomManager.CODE, 200));
-		p.openDialog(Holder.direct(new net.minecraft.server.dialog.MultiActionDialog(common, a, Optional.of(new ActionButton(new CommonButtonData(Component.literal("Close"), 150), Optional.empty())), 1)));
+		p.openDialog(Holder.direct(new net.minecraft.server.dialog.MultiActionDialog(common, a, Optional.of(new ActionButton(new CommonButtonData(Component.literal("Close"), 150), Optional.empty())), 2)));
 	}
 
 	/** (body/Honours, body/Regalia) whose is that one at home? The stand it's owned by loses the pack's tag for one as soon as its body's made, so its rank read as nothing, and its regalia went (the owner: "As it is now, they vanish") */
@@ -2160,6 +2144,7 @@ public final class Rooms {
 
 	/** a button of the page: true if it was one */
 	public static boolean action(ServerPlayer p, int c) {
+		if (Dresser.action(p, c)) return true;
 		if ((c < CODE || c > CODE + 29) && c != CODE + 50 && c != SWAP_CODE && c != FOOT_LOCK_CODE) return false;   // [feet] was: if ((c < CODE || c > CODE + 29) && c != CODE + 50 && c != SWAP_CODE) return false;
 		String id = PAGE.get(p.getUUID());
 		Room r = id == null ? null : data.rooms.get(id);
@@ -2176,7 +2161,7 @@ public final class Rooms {
 			case FOOT_LOCK_CODE - CODE -> { if (l != null && Barefoot.goes(r.key) && RoomShoes.hasRack(r.owner, r.key)) { boolean on = RoomShoes.toggleFootLock(l); p.sendOverlayMessage(Component.literal(on ? "Locked " + i.name() + "'s home footwear (" + RoomShoes.footLockSummary(r.owner, r.key) + ")." : "Unlocked " + i.name() + "'s home footwear.").withColor(on ? 0xFFE08A : 0x8AE08A)); page(p, id, r); } }   // [feet]
 			case 29 -> { if (l != null) { Holidays.theme(l, "valentine"); Holidays.page(p, l); } }
 			case 50 -> { if (l != null) { Holidays.theme(l, "newyear"); Holidays.page(p, l); } }
-			case 26 -> { if (data.main.getOrDefault(mine(r), 0) == no(r)) data.main.remove(mine(r)); else { data.main.put(mine(r), no(r)); if (!out(s, r)) move(s, mine(r), id); } dirty = true; page(p, id, r); }
+			case 26 -> { if (data.main.getOrDefault(mine(r), 0) == no(r)) data.main.remove(mine(r)); else { data.main.put(mine(r), no(r)); if (!out(s, r)) move(s, mine(r), id); } dirty = true; Dresser.options(p, liveOrVirtual(id)); }
 			case 1 -> {
 				if (!out(s, r) && !id.equals(at(mine(r)))) move(s, mine(r), id); else if (out(s, r)) { data.at.put(mine(r), id); dirty = true; }
 				if (out(s, r)) for (String q : new String[] { "scoreboard players operation #me bm.pid = @s bm.pid", "function bm:" + i.home() }) s.getCommands().performPrefixedCommand(src, "execute as " + p.getStringUUID() + " at @s run " + q);
@@ -2189,13 +2174,13 @@ public final class Rooms {
 				bring(l); l.host.teleportTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5); l.nextAct = Life.now + 100;
 				Life.S st = Life.STATES.get(l.host); if (st != null) { st.lookId = p.getId(); st.lookUntil = Life.now + 100; }
 			} }
-			case 8 -> { if (l != null) { Quiet.press(p, l); page(p, id, r); } }
+			case 8 -> { if (l != null) { Quiet.press(p, l); Dresser.options(p, l); } }
 			case 21 -> { if (l != null && r.key.equals("ava")) { Footwear.out(r.owner, !Footwear.out(r.owner)); page(p, id, r); } }   // [feet]
 			case 22 -> Week.another(p);
 			case 25 -> { if (l != null && l.h != null && l.scan != null) Holidays.press(p, lv, l, 15); }
 			case 23 -> { if (l != null && l.h != null && l.scan != null) Holidays.press(p, lv, l, 13); }
-			case 24 -> { if (l != null && l.h != null) { l.h.shutIn = !l.h.shutIn; l.scanAt = -1000; dirty = true; page(p, id, r); } }
-			case 9 -> { if (l != null && l.h != null) { l.h.handsOff = !l.h.handsOff; dirty = true; page(p, id, r); } }
+			case 24 -> { if (l != null && l.h != null) { l.h.shutIn = !l.h.shutIn; l.scanAt = -1000; dirty = true; Dresser.options(p, l); } }
+			case 9 -> { if (l != null && l.h != null) { l.h.handsOff = !l.h.handsOff; dirty = true; Dresser.options(p, l); } }
 			case 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20 -> { if (l != null && l.h != null && l.scan != null) Holidays.press(p, lv, l, c - CODE - 10); }
 			case 4 -> { if (l != null && l.host != null) RoomDays.ask(p, l); }
 			case 5, 6, 7 -> { if (l != null) RoomDays.stay(p, l, c - CODE - 5); }

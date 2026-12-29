@@ -36,51 +36,17 @@ public final class GemSongs {
 
 	static boolean allowRecognition;
 
-	private static final String[] GEM_SONGS = {
-		"mario", "pikmin", "pokemon", "zelda", "dk", "mii", "terraria", "dr_mario",
-		"ac", "kirby", "sonic", "banjo", "yoshi", "splatoon", "godzilla", "spiderman",
-		"tetris", "wii_shop", "kokiri", "onett", "chocobo", "ff_victory", "celeste", "still_alive",
-		"jurassic", "cantina", "ghostbusters", "sm64_bobomb", "sm64_docks",
-		"pk_littleroot", "pk_route110", "pk_sinnoh_lake", "xb1_gaur", "xb2_gormott",
-		"piklopedia", "kirby_butter"
-	};
-	private static final String[] CHAOS_SONGS = {
-		"mario_boss", "zelda_boss", "dk_boss", "terraria_boss",
-		"kirby_boss", "yoshi_boss", "splatoon_boss", "godzilla_boss",
-		"pk_regi", "pk_deoxys", "pk_weather", "pk_arceus", "pk_giratina", "pk_dialga_palkia", "pk_distortion",
-		"pk_gs_kanto_gym", "pk_kanto_champ", "kirby_halberd", "kirby_magolor", "xb1_ywon",
-		"sm64_final_bowser", "sm64_bowsers_road", "doom_e1m1", "megaman_wily", "imperial_march", "grimm_troupe",
-		"ridley", "kirby_roar_dedede"
-	};
-	private static final String[] DUO_SONGS = {
-		"duo_mario_under", "duo_mario_star", "duo_zelda_lost", "duo_zelda_storms",
-		"duo_pokemon_lavender", "duo_pokemon_route", "duo_dk_aquatic", "duo_kirby_gourmet", "duo_sonic_chemical",
-		"duo_sonic_emerald", "duo_yoshi_athletic", "duo_banjo_grunt", "duo_terraria_corrupt", "duo_splatoon_now",
-		"duo_gerudo", "duo_corneria", "duo_egadd", "duo_brinstar", "duo_shovel",
-		"duo_floral_fury", "duo_big_shot", "duo_guile", "duo_pk_route119", "duo_pk_route113",
-		"duo_kirby_masked"
-	};
-	private static final String[] EMMA_GEM_SONGS = {
-		"eg_wet_hands", "eg_living_mice", "eg_sweden",
-		"eg_undertale_home", "eg_stardew_spring", "eg_zelda_lullaby", "eg_kk_bubblegum",
-		"eg_gusty_garden", "eg_corridors_time", "eg_beneath_mask", "eg_city_of_tears", "eg_field_hopes", "eg_xb3_life_sent_on",
-		"eg_kirby_fountain"
-	};
-	private static final String[] EMMA_CHAOS_SONGS = {
-		"ec_megalovania", "ec_bonetrousle", "ec_luigis_mansion", "ec_vampire_killer",
-		"ec_dirtmouth", "ec_pigstep", "ec_lavender_reprise",
-		"ec_pk_zinnia", "ec_xb2_counterattack",
-		"ec_kirby_meta"
-	};
-	private static final String[] TRIO_SONGS = {
-		"trio_mario", "trio_zelda", "trio_kirby_gourmet", "trio_mii",
-		"trio_pokemon", "trio_sonic", "trio_hopes_dreams", "trio_otherside",
-		"trio_xb3_weight", "trio_halo", "trio_pirates",
-		"trio_cap_winter", "trio_pk_area_zero"
-	};
+	/** 4.4: those whose tune can be vouched for, and tunes.txt's. The rest are still in Chiptune, and only want the right notes (from a MIDI, say) to come back: put the id in here again. */
+	private static final String[] GEM_SONGS = Tunes.with(new String[] { "mario", "zelda", "mii", "sonic", "godzilla", "spiderman", "ff_victory", "still_alive", "jurassic", "cantina", "ghostbusters" }, "g", "");
+	private static final String[] CHAOS_SONGS = Tunes.with(new String[] { "godzilla_boss", "doom_e1m1", "imperial_march" }, "c", "");
+	private static final String[] DUO_SONGS = Tunes.with(new String[] { "duo_zelda_lost", "duo_pokemon_lavender" }, "d", "duo_");
+	private static final String[] EMMA_GEM_SONGS = Tunes.with(new String[] { "eg_zelda_lullaby" }, "e", "eg_");
+	private static final String[] EMMA_CHAOS_SONGS = Tunes.with(new String[] { "ec_megalovania" }, "h", "ec_");
+	private static final String[] TRIO_SONGS = Tunes.with(new String[] { "trio_mario", "trio_zelda", "trio_mii", "trio_sonic", "trio_pirates" }, "t", "trio_");
 
 	// Approximate song duration in server ticks (20 ticks/sec) so performers stay locked until the last note finishes!
 	private static int songTicks(String id) {
+		if (Tunes.has(id)) return Tunes.ticks(id);
 		return switch (id) {
 			case "mii" -> 270;
 			case "mario", "tetris", "trio_pk_area_zero" -> 248;
@@ -93,6 +59,7 @@ public final class GemSongs {
 		};
 	}
 
+	private static String label(String id, String or) { String t = Tunes.label(id); return t != null ? t : LABEL.getOrDefault(id, or); }
 	private static final Map<String, String> LABEL = Map.ofEntries(
 		Map.entry("mario", "Super Mario Bros. (Overworld)"),
 		Map.entry("pikmin", "Pikmin (The Forest of Hope)"),
@@ -467,7 +434,7 @@ public final class GemSongs {
 					case "chaos" -> "Chaos plays: ";
 					default -> "Creativity plays: ";
 				};
-				String lbl = LABEL.getOrDefault(id, id);
+				String lbl = label(id, id);
 				int col = switch (mode) {
 					case "trio" -> 0xFFE08A;
 					case "eg" -> 0xFF9AC8;
@@ -542,7 +509,7 @@ public final class GemSongs {
 	}
 
 	private static String recognitionLine(String who, String songId, String mode) {
-		String lbl = LABEL.getOrDefault(songId, "that tune");
+		String lbl = label(songId, "that tune");
 		if (mode.equals("trio")) {
 			if (who.equals("leo")) return "Good harmony. All three.";
 			if (who.equals("celi")) return "Okay, Emma AND both floating rocks doing " + lbl + "? That actually slapped.";

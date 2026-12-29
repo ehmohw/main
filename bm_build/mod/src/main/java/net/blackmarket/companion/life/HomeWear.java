@@ -378,7 +378,7 @@ public final class HomeWear {
 			if (f == null || f.isRemoved()) continue;
 			residents.add(f);
 			if (a.on) WAS_ON.add(e.getKey().r.owner + "|" + e.getKey().r.key);
-			apply(level, f, a.on || Pajamas.on(f));
+			apply(level, f, a.on && !Outfits.on(f) || Pajamas.on(f));
 		}
 		for (Life.S st : Life.STATES.values()) {
 			TamableAnimal f = st.f;
@@ -397,7 +397,7 @@ public final class HomeWear {
 				if (was != null && was != on && Rooms.fieldImmersive(owner, st.r.key) && Footwear.stillBlocked(f, st.owner)) on = was;
 			}
 			if (Bodies.of(f) != null) FRESH.removeIf(x -> x.all.stream().anyMatch(d -> Bodies.of(f).parts.contains(d)));
-			apply(level, f, on || Pajamas.on(f));
+			apply(level, f, on && !Outfits.on(f) || Pajamas.on(f));
 			WAS_OUT.put(f, on);
 			if (was != null && was != on) {
 				Life.particles(f, "minecraft:cloud", 8);

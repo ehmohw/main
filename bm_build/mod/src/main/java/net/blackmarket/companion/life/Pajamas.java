@@ -93,7 +93,7 @@ public final class Pajamas {
 		}
 		return f.position();
 	}
-	static void stopping() { BARE.clear(); HAND.clear(); for (Props.Prop p : DOWN.values()) p.discard(); DOWN.clear(); YOURS.clear(); ON.clear(); TURN.clear(); UP.clear(); ROSE.clear(); for (Props.Prop p : LEGS.values()) p.discard(); LEGS.clear(); }
+	static void stopping() { Outfits.stopping(); BARE.clear(); HAND.clear(); for (Props.Prop p : DOWN.values()) p.discard(); DOWN.clear(); YOURS.clear(); ON.clear(); TURN.clear(); UP.clear(); ROSE.clear(); for (Props.Prop p : LEGS.values()) p.discard(); LEGS.clear(); }
 
 	public static boolean on(Entity f) { return f instanceof TamableAnimal t && ON.getOrDefault(t, false); }
 	static boolean has(String key) { return Seat.has("acc_pajamas_" + key); }
@@ -140,13 +140,14 @@ public final class Pajamas {
 
 	/** (Handover) the one at home was asleep in its pajamas: so is the one that comes */
 	static void called(TamableAnimal host, TamableAnimal f, Collection<? extends Entity> parts, boolean asleep) {
+		Outfits.handed(host, f, parts);
 		if (hatless(host) && hats(Life.STATES.get(host).r.key)) BARE.put(f, true);
 		if (!on(host)) return;
 		ON.put(f, true); if (asleep) UP.put(f, Life.now + 34 + 110);
 		for (Entity e : parts) if (e instanceof Display.ItemDisplay d) dress(d, true);
 	}
 	/** (Handover) and home again as it is */
-	static void home(TamableAnimal f, TamableAnimal now, Collection<? extends Entity> parts) { if (on(f)) { ON.put(now, true); for (Entity e : parts) if (e instanceof Display.ItemDisplay d) dress(d, true); } }
+	static void home(TamableAnimal f, TamableAnimal now, Collection<? extends Entity> parts) { Outfits.handed(f, now, parts); if (on(f)) { ON.put(now, true); for (Entity e : parts) if (e instanceof Display.ItemDisplay d) dress(d, true); } }
 
 	/** (Life, each second) */
 	static void tick() {
@@ -235,7 +236,7 @@ public final class Pajamas {
 	}
 	/** the trousers go on and off with the body they're on (Handover holds them as it holds what else is worn) */
 	static java.util.List<Entity> hold(TamableAnimal f) {
-		var out = new java.util.ArrayList<Entity>();
+		var out = new java.util.ArrayList<Entity>(Outfits.hold(f));
 		if (Bodies.of(f) instanceof Bodies.Body b) for (Display d : b.parts) if (LEGS.remove(d) instanceof Props.Prop q && q.e != null) { Props.ALL.remove(q); out.add(q.e); }
 		return out;
 	}

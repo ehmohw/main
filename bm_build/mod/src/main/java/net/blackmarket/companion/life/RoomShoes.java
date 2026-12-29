@@ -572,6 +572,12 @@ final class RoomShoes {
 		if (!disabled() && Barefoot.barefooter(l.r.key) && !Barefoot.off(l.host) && !Barefoot.posed(l.host) && l.task.isEmpty() && !"shoes".equals(footLockState(l.r.owner, l.r.key))) {      // (rack or none)
 			data.worn.put(l.r.owner + "|" + l.r.key, ""); dirty = true; Barefoot.adoptArrived(lv, l, List.of(), "socks".equals(footLockState(l.r.owner, l.r.key)) ? footLockSock(l.r.owner, l.r.key) : null, 0); Barefoot.till(l.host, Integer.MAX_VALUE);
 		}
+		if (!disabled() && Barefoot.wearer(l.r.key) && !hasRack(l.r.owner, l.r.key) && !Barefoot.isMaleFoot(l.r.owner, l.r.key)) {          // (4.4b: nowhere to put a pair; but nobody lounges about in their shoes)
+			boolean at = Outfits.lounging(l.host); TamableAnimal q = l.host;
+			if (at && !Barefoot.off(q) && !Barefoot.posed(q) && l.task.isEmpty() && st.lying == 0 && !Life.busy(st)) {
+				Barefoot.adoptArrived(lv, l, List.of(), Life.chance(Outfits.sea(l.r.key) ? 0.08 : 0.5) && !Footwear.drawer(l.r.owner, l.r.key).isEmpty() ? Footwear.drawer(l.r.owner, l.r.key).get(Rooms.rnd(4)) : null, 0); Barefoot.till(q, Integer.MAX_VALUE);
+			} else if (!at && Barefoot.off(q) && !Barefoot.posed(q) && l.task.isEmpty() && st.lying == 0) Barefoot.leave(q, true);
+		}
 		if (disabled() || !Barefoot.goes(l.r.key) || !hasRack(l.r.owner, l.r.key)) return false;
 		TamableAnimal f = l.host; Feet x = of(l);
 		if (l.r.key.equals("keeper") && l.visiting != null) { if (Barefoot.off(f)) Barefoot.leave(f, true); return false; }      // (at home, and on a beach. The owner: "shouldn't have visible feet unless")
@@ -615,6 +621,7 @@ final class RoomShoes {
 					return true;
 				}
 			}
+			if (!locked && !holding && Barefoot.tires(f) && Outfits.lounging(f) && !Life.chance(0.06)) Barefoot.till(f, Life.now + 6000);      // (4.4b: shoes are for going out in)
 			if (!locked && !holding && Barefoot.tires(f)) {
 				if (!Footwear.ready(lv, l, st, near)) return !l.task.isEmpty();
 				to(l, st, "ft:on", null, Barefoot.seatOf(f)); return true;
@@ -663,6 +670,7 @@ final class RoomShoes {
 			return false;
 		}
 		if (!locked && holding) return false;
+		if (!locked && Outfits.lounging(f) && x.nextShoes > Life.now + 100) x.nextShoes = Life.now + 40 + Rooms.rnd(60);                     // (in its things for home: off they come)
 		// Post-adventure sore feet or messy kick-off near door!
 		if (Barefoot.wearer(l.r.key) && FootSteps.isSore(f) && Barefoot.can(st) && st.lying == 0) {
 			if (!racks(lv, l).isEmpty() && Tidy.neat(l.r.key)) {

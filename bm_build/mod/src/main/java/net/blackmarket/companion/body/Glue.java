@@ -74,6 +74,7 @@ public final class Glue {
 		net.blackmarket.companion.life.Barefoot.feet(level);   // [feet]
 		net.blackmarket.companion.life.HomeWear.each(level);
 		net.blackmarket.companion.life.Pajamas.each(level);
+		net.blackmarket.companion.life.Outfits.each(level);
 		net.blackmarket.companion.life.Arms.each(level);
 		net.blackmarket.companion.life.ChaosGem.syncParts(level);
 		net.blackmarket.companion.life.Life.worn(level);
