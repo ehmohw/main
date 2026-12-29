@@ -71,7 +71,7 @@ public final class Dresser {
 		String name = l.info().name(), key = l.r.key, now = set(l.r); boolean does = Outfits.seasons(key); List<ActionButton> a = new ArrayList<>();
 		String[][] all = { { "", does ? "Match the biome" : name + " decides", does ? "Wears an outfit that suits the biome you're in. Wears the everyday outfit in mild or dangerous places." : name + " decides when to change." }, { "cal", "Match the calendar", "Wears an outfit for the current real-world season." },
 			{ "rnd", "Random", "Wears a random outfit each day at home. Matches the biome while traveling." },
-			{ "own", "Everyday", name + "'s original outfit." }, { "casual", "Casual", name + "'s casual clothes." }, { "sp", "Spring", "" }, { "su", "Summer", "" }, { "au", "Autumn", "" }, { "wi", "Winter", "" }, { "ho", "Lounging", "Comfortable clothes for home." }, { "ne", "Nether", "" }, { "en", "End", "" }, { "hl", "Hollow", "" }, { "he", "Heist", "" } };
+			{ "own", "Everyday", name + "'s original outfit." }, { "casual", "Casual", name + "'s casual clothes." }, { "sp", "Spring", "" }, { "su", "Summer", "" }, { "au", "Autumn", "" }, { "wi", "Winter", "" }, { "ho", "Lounging", "Comfortable clothes for home." }, { "ne", "Nether", "" }, { "en", "End", "" }, { "hl", "Hollow", "" }, { "he", "Heist", "" }, { "cv", "Caving", "" } };
 		for (int i = 0; i < all.length; i++) {
 			String s = all[i][0]; if (s.equals("cal") || s.equals("rnd") ? !does : s.equals("casual") ? !casual(key) : i > 4 && !Outfits.wears(l.r.owner, key, s)) continue;
 			boolean on = now.equals(s), auto = i < 3;
@@ -82,7 +82,7 @@ public final class Dresser {
 		a.add(b("← Wardrobe", 0xFFD098, "Go back to the wardrobe.", CODE));
 		show(p, Component.literal(name + "'s Outfit").withColor(l.info().color()), List.of(new PlainMessage(Component.literal("Current setting: " + (now.isEmpty() || now.equals("cal") || now.equals("rnd") ? "" : "Locked to ") + called(key, now) + ".").withColor(0xD8D8D8), 300)), a);
 	}
-	private static final String[] ORDER = { "", "cal", "rnd", "own", "casual", "sp", "su", "au", "wi", "ho", "ne", "en", "hl", "he" };
+	private static final String[] ORDER = { "", "cal", "rnd", "own", "casual", "sp", "su", "au", "wi", "ho", "ne", "en", "hl", "he", "cv" };
 	static void wear(ServerPlayer p, Rooms.Live l, String s) {
 		String key = l.r.key, owner = l.r.owner;
 		boolean auto = s.isEmpty() || s.equals("cal") || s.equals("rnd");
@@ -100,6 +100,7 @@ public final class Dresser {
 		boolean sign = !Quiet.why(l).isEmpty();
 		a.add(b("Do Not Disturb: " + (sign ? "On" : "Off"), sign ? 0xFFE3B0 : 0xD0A8A8, sign ? "Other followers won't visit. Click to allow visitors again." : "Click to stop other followers from visiting, and " + name + " from visiting them. You can always come in.", c + 8));
 		a.add(b("Use buttons & levers: " + (l.h.handsOff ? "Off" : "On"), l.h.handsOff ? 0xD0A8A8 : 0xB8E0A0, l.h.handsOff ? name + " leaves buttons and levers alone. Click to allow it." : name + " sometimes plays with buttons and levers in this room. Click to stop this.", c + 9));
+		if (Dangers.has(r.key, "ot.go")) a.add(b("Play outside: " + (l.h.inside ? "Off" : "On"), l.h.inside ? 0xD0A8A8 : 0xB8E0A0, l.h.inside ? name + " stays indoors. Click to let " + name + " go out." : name + " may go out by day to play, read or nap near home. They come back on their own. Click to keep " + name + " indoors.", CODE + 44));
 		a.add(b("Open doors & gates: " + (l.h.shutIn ? "Off" : "On"), l.h.shutIn ? 0xD0A8A8 : 0xB8E0A0, l.h.shutIn ? name + " leaves closed doors and gates closed. Click to allow opening them." : name + " opens doors and gates to get around, and closes gates afterward. Click to stop this.", c + 24));
 		if (Week.lost(p)) a.add(b("Replace lost Weekly Planner", 0xFFD890, "You don't have a Weekly Planner on you or in your Rat Pack. Click to get a new one.", c + 22));
 		a.add(b("← " + name + "'s room", 0xFFD098, "Go back to the room menu.", CODE + 46));
@@ -118,6 +119,7 @@ public final class Dresser {
 		if (n == 5) { Auto.open(p, l); return true; }
 		if (n == 6) { if (Accessories.tgtLies(l)) p.sendOverlayMessage(Component.literal(l.info().name() + " is asleep.").withColor(0xC8B090)); else Pajamas.press(p, l); page(p, l); return true; }
 		if (n >= 10 && n < 10 + ORDER.length) { wear(p, l, ORDER[n - 10]); Duo.later(1, () -> outfits(p, l)); return true; }
+		if (n == 44) { l.h.inside = !l.h.inside; Rooms.dirty = true; options(p, l); return true; }
 		if (n == 45) { options(p, l); return true; }
 		if (n == 46) { if (Rooms.page(p) instanceof String id) Rooms.page(p, id, l.r); return true; }
 		page(p, l); return true;

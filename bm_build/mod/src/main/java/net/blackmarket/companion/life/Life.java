@@ -164,7 +164,7 @@ public final class Life {
 		GearCombos.init();
 		Barefoot.init();   // [feet]
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STARTED.register(Pranks::load);
-		net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(sv -> { if (Roster.ready()) { Pranks.run(); try { Duo.run(); Zoomies.run(); Lounge.run(); Care.run(); Band.play(); Holidays.run(); Nights.run(); Tricks.run(); Trimmings.run(); Decor.doors(); Quiet.doors(sv); for (ServerPlayer q : sv.getPlayerList().getPlayers()) March.run(q); } catch (Exception x) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: the household", x); } } });
+		net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(sv -> { if (Roster.ready()) { Pranks.run(); try { Duo.run(); Zoomies.run(); Outside.run(); Lounge.run(); Care.run(); Band.play(); Holidays.run(); Nights.run(); Tricks.run(); Trimmings.run(); Decor.doors(); Quiet.doors(sv); for (ServerPlayer q : sv.getPlayerList().getPlayers()) March.run(q); } catch (Exception x) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: the household", x); } } });
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STARTED.register(Town::load);
 		ServerTickEvents.END_SERVER_TICK.register(sv -> { if (Roster.ready() && now % 20 == 7) try { Town.tick(sv); Quiet.tick(sv); Brew.tick(sv); Match.tick(sv); for (ServerPlayer q : sv.getPlayerList().getPlayers()) Zoomies.tick(q); } catch (Exception x) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: the household", x); } });
 		ServerTickEvents.END_SERVER_TICK.register(sv -> { if (Roster.ready() && now % 20 == 13) try { Headroom.tick(); Outdoors.tide(sv); Dreams.tick(); Pranks.tick(sv); } catch (Exception x) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: headroom", x); } });
@@ -778,7 +778,8 @@ public final class Life {
 		@Override public void tick() {
 			S st = st();
 			if (st == null || st.moveTo == null) return;
-			if (!st.sat.isEmpty() || Footwear.swapping(f) || Barefoot.posed(f)) { st.moveTo = null; st.moveToE = null; f.getNavigation().stop(); return; }
+			// (4.5: sat, that is, till the end of it. What it sat like is remembered after it's got up, and every walk it set out on after that was called off)
+			if (!st.sat.isEmpty() && now < st.satEnds || Footwear.swapping(f) || Barefoot.posed(f)) { st.moveTo = null; st.moveToE = null; f.getNavigation().stop(); return; }
 			if (steady(st) && st.moveDist > 0) letGo(st);                                         // (off somewhere: it faces where it's going)
 			if (st.moveToE != null) {
 				if (!st.moveToE.isAlive() || st.moveToE.isRemoved()) { st.moveTo = null; st.moveToE = null; return; }

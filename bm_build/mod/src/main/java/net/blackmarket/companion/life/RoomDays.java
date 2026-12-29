@@ -315,7 +315,7 @@ final class RoomDays {
 				Life.face(l.host, st.r, "sad", 200);
 				if (!l.host.isInSittingPose()) Life.gesture(l.host, "flinch", 12, -1);
 			}
-			if (may && Life.now >= l.moan && Words.say(near, l.host, Dangers.word(l.r.key, "sk.ill"), Chatter.Kind.ANSWER, "sad", "")) { l.moan = Life.now + 1600 + Rooms.rnd(1400); return true; }
+			if (may && Life.now >= l.moan && Words.say(near, l.host, Dangers.word(l.r.key, l.h.wetDay == day && Dangers.has(l.r.key, "ot.sick") ? "ot.sick" : "sk.ill"), Chatter.Kind.ANSWER, "sad", "")) { l.moan = Life.now + 1600 + Rooms.rnd(1400); return true; }
 			return false;
 		}
 		if (lv.isRaining() && lv.getBiome(l.host.blockPosition()).value().getPrecipitationAt(l.host.blockPosition(), lv.getSeaLevel()) != Biome.Precipitation.NONE) {

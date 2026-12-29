@@ -1,0 +1,194 @@
+# 4.5: OUT TO PLAY (life/Outside). @follower, then key: a line | another
+# ot.go: off outside   ot.play: at catch, Frisbee or jump rope   ot.rest: lying about out there with a book, a nap or the clouds   ot.wet: jumping in puddles   ot.sick: the day after that, with a cold
+@emma
+ot.go: I'm going OUTSIDE! I'll be right by the house! Okay, bye! | The sun's out! Everybody out! That's the RULE!
+ot.play: I'm not even counting! ...It's fourteen! | Again! Again, but FASTER!
+ot.rest: That one's a dragon. That one's a dragon, too. It's a good day for dragons. | The grass is all warm. Shh. I'm being a flower.
+ot.wet: This one's the DEEPEST! I checked! With my WHOLE self! | It's in my shoes! It's in BOTH my shoes!
+ot.sick: Id was the puddles. ...Worth id. | ACHOO! Don't be mad at the rain. It was a really good rain.
+@celi
+ot.go: I'm stepping out. Don't make it a thing. | Getting some air. If anybody asks, I'm scouting.
+ot.play: That was a bad throw. You threw it badly. I caught it anyway. | We're not keeping score. ...I'm winning.
+ot.rest: Ten minutes. Nobody needs me for ten minutes. | Somebody sit still with me. No talking. Okay, a little talking.
+ot.wet: I'm not splashing. I'm testing the ground. HA! | You'd better move, or you're getting wet, too.
+ot.sick: Yeah, yeah. I stood in the rain. I know. ACHOO. | One word about those puddles. One. I dare you.
+@leo
+ot.go: Going out. Staying close. | Perimeter. Then maybe a rest.
+ot.play: Good arm. Again. | Eyes on it. There.
+ot.rest: Quiet sky. I'll take it. | First nap outside without a watch.
+ot.wet: Boots are full. It's fine. | Haven't done this in years.
+ot.sick: Too long in the rain. | Should've brought the cloak.
+@cecil
+ot.go: I'm off to look at the OUTSIDE! I hear they've added a TREE! | Come along, hat! We've got WEATHER to bother!
+ot.play: I caught it! With my BEARD! That counts DOUBLE! | It went up! It came DOWN! That's MAGIC, that is, and I didn't even DO it!
+ot.rest: That cloud owes me money. | I'm lying on the ground so it can't get away.
+ot.wet: Each one's got a tiny wizard in it, looking UP at me! | SPLASH! That's a spell! It makes your socks WET!
+ot.sick: I've got puddle in my NOSE! ACHOO! ...There it goes! | The rain and I had words. The rain WON.
+@kw
+ot.go: I should like to stand under the whole sky for a while. It knows me. | The day's so bright. How rude of it. I'll go and look it in the face.
+ot.play: You flinched. How sweet. Again. | Ah. So that's what it is, to have a thing thrown to you, and not at you.
+ot.rest: The clouds have nothing in them today. I've asked. | I lie quite still, and little birds forget what I am.
+ot.wet: Mind where you step, darlings. Water and I are old accomplices. | It falls on me and hisses. Isn't that a lovely sound?
+ot.sick: I've got the rain in me, and it won't be quiet. | I'm all damp, inside. Don't stand so near. I spit.
+@demo
+ot.go: I'm going to look at the ground. A farmer ought to, now and then. | Fresh air. Before somebody asks me for something.
+ot.play: My knees say no. Throw it anyway. | I had a boy's arm once. It's still in here somewhere.
+ot.rest: Good soil under me. It's more than I've earned. | That's a mackerel sky. Rain by Thursday.
+ot.wet: Good rain, this. You could grow anything in it. | I used to pray for rain like this. ...I'd forgotten that you could dance in it.
+ot.sick: A grown man, in puddles. I got what was coming. | It's a chest cold. The crops liked the rain better than I did.
+@apo
+ot.go: I shall go out and let the sun ADMIRE me. | Clear the lawn! I am about to be SEEN on it!
+ot.play: I caught it! Naturally! Was everyone LOOKING?! | You throw it to me, and I return it. This is what they call GIVING. I'm very good at it.
+ot.rest: I am basking. It's very difficult. You wouldn't understand. | A warm rock would be better. I shall make do with being magnificent.
+ot.wet: There is a serpent in this puddle! He's GORGEOUS! | I do NOT frolic! I am SPLASHING with DIGNITY!
+ot.sick: I was rained on, and now I leak. Who do I see about this? | The puddles have betrayed me. After all my SPLASHING.
+@pearl
+ot.go: I'm takin' five, boss! Store's closed! Yard's OPEN! | Free sunshine! You can't BEAT that price! I tried!
+ot.play: Goin' once! Goin' twice! CAUGHT, by the clam in the front! | I got no arms, and I'm STILL your best guy out here!
+ot.rest: You know what they'd charge for this grass in the city? | See that cloud? I could move that cloud. Lemme make a call.
+ot.wet: Puddles! Get 'em while they're WET! | This is waterfront property, right here! It's a STEAL!
+ot.sick: I bought the rain, boss. No refunds. ACHOO! | That's the last time I sample the merchandise.
+@tul
+ot.go: Shore leave! Back before the tide, I swear it! | I'm goin' above decks! There's SKY up there!
+ot.play: Heave! And mind yer teeth! | I've caught cannonballs softer than that!
+ot.rest: No waves. It's odd, a floor that stays where ye put it. | That cloud's a brig, that is. Three masts. I'd have her in an hour.
+ot.wet: Man overboard! It's only to the ANKLE, but he's OVERBOARD! | Puddles! It's like the sea, but it came to ME!
+ot.sick: Drowned once, and I'm laid up by a PUDDLE. Tell no one. | I've got the weather in me chest. She's blowin' a gale.
+@omega
+ot.go: I am going to take the air. It goes straight through me, but one likes to be asked. | A turn about the grounds. It has been some centuries.
+ot.play: It passed clean through me. I believe that counts as a catch, in some counties. | I was not always so good at letting go of things.
+ot.rest: The grass does not bend for me. I lie on it, and it does not know. | I had forgotten how blue it is. One does forget.
+ot.wet: Each drop goes through, and is a little colder for it. I'm sorry, drops. | No splash. ...There. A small one. I did that.
+ot.sick: I had thought myself past catching cold. How very alive of me. | A chill, from the rain. I am almost proud of it.
+@fishy
+ot.go: Going out! Lid's ON! Wish me LUCK! | A stroll! In the OPEN! With all that AIR in it! How DARING!
+ot.play: Steady on! I'm in GLASS! ...Oh, good throw! | I say, I CAUGHT it! It's in the BOWL! It's in here WITH me!
+ot.rest: The sky's a sort of enormous bowl, isn't it? I find that VERY soothing. | I've got the sun on my water. I'm practically TROPICAL.
+ot.wet: It's falling out of the SKY! It's FREE! It's going in my BOWL! | Room for one more in there? I'm asking the PUDDLE!
+ot.sick: I've got rainwater in with my good water, and I feel DREADFUL. | A fish! With a COLD! From being WET! Don't tell a SOUL!
+@dennis
+ot.go: I'm awa' up top. Dinnae touch ma tools. | Bit o' daylight. It'll no' kill me. Probably.
+ot.play: Ye throw like a surveyor! | That's no' a ball, that's a pebble wi' ideas!
+ot.rest: Nae roof. I keep lookin' for the props. | Quiet, eh? Nae drips, nae creaks. I dinnae trust it.
+ot.wet: A flooded shaft's nae joke. A flooded LAWN, though! | Ma beard's gained half a stone!
+ot.sick: Forty year in wet mines, an' it's a PUDDLE that gets me. | It's the rain. It's gone doon the back o' ma neck an' stayed there.
+@pistachio
+ot.go: I thought I might step outside. If that's quite all right. I've left the door on the latch. | I've aired the pillows. I thought I'd air myself.
+ot.play: Oh! I caught it! I'm so sorry! Was I meant to? | I do hope I'm not throwing it too hard. Am I? Do say.
+ot.rest: I've found a patch that nobody was using. I did ask it. | It's terribly comfortable. I feel I ought to be dusting something.
+ot.wet: I've got mud on my cuffs! ...I don't seem to MIND! | Oh, one more! Just a small one! Nobody's LOOKING!
+ot.sick: It was the puddles. I knew it was naughty at the time. | I've brought the weather in with me. I do apologize to the carpet.
+@ashur
+ot.go: Outside! There's SO much outside! I'm going to stand in ALL of it! | I'm going out, and I'm not going to set fire to ANYTHING! Much!
+ot.play: I caught it, and it's only a LITTLE bit smoky! | Throw it HIGHER! I want it to go near the SUN!
+ot.rest: The ground's warm on TOP, up here! That's BACKWARDS! | Nobody's looking for me. I keep checking. Nobody is.
+ot.wet: Tsss! Hee! Tsss! It TICKLES! | I put my foot in, and it went all to STEAM! I'm doing the other one!
+ot.sick: I got rained on right in the middle, and now I'm only WARM. | My sparks are all soggy. I keep going *fft*.
+@chef
+ot.go: I go to breathe! The soup, she can watch HERSELF! | Out! OUT! The kitchen, it is not the WHOLE world! ...It is MOST of it!
+ot.play: Like a pancake! You must WANT it to come back to you! | CAUGHT! Like an egg! And NOT ONE CRACK!
+ot.rest: This cloud, it is a SOUFFLE. Shhh. Nobody slam a door. | I smell clover. I smell mint. I am lying in a SALAD.
+ot.wet: The world, it is a BROTH! And I am the DUMPLING! | More WATER! For once, I say MORE water!
+ot.sick: I am STOCK. I have been SIMMERED. Leave me. | The rain, it was not even SALTED, and look what it did!
+@vexis
+ot.go: I am leaving the ship. The house. I am leaving the house. I will be near. | Requesting shore time. Granted. By me. I am still not used to that.
+ot.play: Incoming. Friendly. I keep having to tell myself: friendly. | Nobody has ordered this. We are simply doing it.
+ot.rest: No hum. No engines. The quiet does not want anything from me. | I have crossed that sky. I never once looked at it from underneath.
+ot.wet: Hull breach. Both feet. I will not be filing a report. | Water, falling, for no reason. I approve.
+ot.sick: Diagnosis: puddles. I would do it again. Log that. | The rain got into something important. I believe that it was my nose.
+@neighbor
+ot.go: Taking the show outdoors, neighbor. Same station, better reception. | Going to catch some rays. The other kind of waves.
+ot.play: And it's up, and it's over, and that's a HIT! | Nice toss, neighbor. Right on the beat.
+ot.rest: Hear that? Crickets, birds, a breeze. That's a full band. | Low volume. Long notes. That's a good afternoon.
+ot.wet: Splish on the two, splash on the four! | That's rain on the tin, neighbor. Best drummer in town.
+ot.sick: Got some water in the works. *bzzt* Pardon my pops. | I sang in the rain. The rain sang back. Ah... *khh*... CHOO.
+@ava
+ot.go: Come on, everybody! Shoes optional! I'll be out on the grass! | I'm going to go stand in the sun, honey, and I'm not going to do one useful thing.
+ot.play: I've still GOT it! Did you see that? Somebody tell my daughter! | Right to me! Ha! Oh, that's going to hurt tomorrow!
+ot.rest: Grass between my toes, and no crown on. I'd have given half the palace for this. | Come and lie down, honey. The dishes aren't going anywhere.
+ot.wet: The sea came to visit! Well, a little bit of it! | I'm mud up to the knees, and I'm not one bit sorry!
+ot.sick: Yes, I know what I'd say if it were Emma. Nobody say it. | It was worth every sniffle, honey. ...Ask me again tonight.
+@pearlq
+ot.go: Darling, I'm going OUT. Tell the garden to look surprised. | The Queen is taking the lawn! ALL of the lawn!
+ot.play: I caught it! Somebody have this day put on a PLATE! | Again, darling! And this time, throw it as though you LIKE me!
+ot.rest: I declare this hill mine. And this one. Oh, and that dear little one. | Nobody's petitioned me for a whole ten minutes. I could WEEP.
+ot.wet: Oh, it's HEAVEN! Ava! AVA! Come and get in the MUD! | State shoes, darling! Three hundred years old! SPLASH!
+ot.sick: Struck down! By a PUDDLE! They'll never put THAT in the ballad! | I regret nothing, darling. I regret it through my nose.
+@bloo
+ot.go: Out. Smell trees. | Big sky. Good. Going to see it.
+ot.play: Threw soft. Still went far. Sorry. | Caught it. Didn't squish it. Proud.
+ot.rest: Grass good. Lie down. Butterfly on my nose. Shh. | Sun on back. No hunters. Good day.
+ot.wet: Big foot. BIG splash. | Mud! Good mud! Like home!
+ot.sick: Fur got wet. Fur stayed wet. Achoo. | Rain good. Cold bad. Same cloud.
+@capshun
+ot.go: "He went out. The story, he felt, had been indoors for too long." | "'I may be some time,' he said, and went about thirty feet."
+ot.play: "It hung in the air, as all good sentences do, and then it came down." | "He caught it. The narrator would like it noted that he caught it."
+ot.rest: "Nothing happened that afternoon, and it happened beautifully." | "The clouds went by like pages. He didn't skip any."
+ot.wet: "He'd been warned about the ink running. He jumped anyway." | "SPLASH, went the puddle. It was the best word in the chapter."
+ot.sick: "He had run a little, at the edges. It had been the rain." | "Chapter Two: In Which The Puddles Are Avenged."
+@kettle
+ot.go: I'm going out to PLAY! You can come! You have to be IT! | Outside outside outside OUTSIDE!
+ot.play: I got it! I got it! I GOT it! ...I don't got it! | Do it again! I wasn't LOOKING! I was looking at a BUG!
+ot.rest: If I turn sideways, the bees can't see me. | I'm resting. I'm resting SO hard. Is it done yet?
+ot.wet: SPLOOSH! Did you see?! I'm going to do it a MILLION times! | I'm all WRINKLY! Look! Look how WRINKLY I am!
+ot.sick: I got too wet and now I'm SOGGY. Can you put me by the fire? Not IN it. | It was the big puddle. The little ones didn't do anything. Don't be mad at the little ones.
+@lightbringer
+ot.go: I'm only going to say hello to the sky! We used to work together! | It's so bright out! Is that me? Oh, it's NOT me! How nice!
+ot.play: Oh, well THROWN! That had joy in it! I could see it go by! | I almost flew up for that one! That's cheating, isn't it? I came down!
+ot.rest: I used to see these clouds from the other side. They've got lovely undersides. | You can hear it growing, if you lie very still. The grass. It hums!
+ot.wet: Look! LOOK! I'm standing in it, and there are RAINBOWS! | It's the same water that was up there with me! Hello! HELLO!
+ot.sick: The rain put me out, a little. Only at the edges. | I've a sniffle, and every sniffle's a tiny flash. I'm so sorry. I'm keeping everybody up.
+@sovereign
+ot.go: I AM GOING OUTSIDE. I WILL DUCK. | THE SKY HAS ROOM FOR ME. FEW THINGS DO.
+ot.play: IT IS VERY SMALL. I HAVE CAUGHT IT. I AM HOLDING IT AS I WOULD AN EGG. | THROW IT AGAIN. I WAS NEVER THROWN A THING TO KEEP.
+ot.rest: I SAT DOWN. A SPARROW HAS LANDED ON ME. I SHALL REMAIN HERE UNTIL IT IS FINISHED. | NO CHAINS. NO CEILING. GRASS. I AM MAKING A LIST OF GOOD THINGS.
+ot.wet: I JUMPED. THERE IS NOW A POND. YOU ARE WELCOME. | THE RAIN RINGS UPON ME. I AM A BELL. I DID NOT KNOW.
+ot.sick: I HAVE RUST. IN MY SNEEZE. | THE PUDDLE WAS A WORTHY OPPONENT.
+@glitch
+ot.go: "Z0N3 CH4NG3: 0UTD00RS! N0W L04D1NG GR4SS!" | "L34V1NG S4F3 Z0N3! K1DD1NG! 1T'S 4LL S4F3 Z0N3!"
+ot.play: "P3RF3CT C4TCH! C0MB0 X9! N3W H1GH SC0R3!" | "PL4Y3R TW0 H4S 3NT3R3D TH3 G4M3! PL4Y3R TW0 1S GR34T!"
+ot.rest: "SCR33NS4V3R M0D3: CL0UDS!" | "S0L4R CH4RG1NG! 41%! 42%! D0 N0T UNPLUG TH3 SUN!"
+ot.wet: "W4T3R L3V3L! 3V3RYB0DY H4T3S TH3 W4T3R L3V3L! 1 L0V3 TH3 W4T3R L3V3L!" | "SPL4SH D4M4G3!"
+ot.sick: "W4T3R 1N C4RTR1DG3! PL34S3 BL0W G3NTLY!" | "3RR0R 404: DRY C1RCU1TS N0T F0UND! 4CH00.3X3!"
+@keeper
+ot.go: I'm just going to stretch my legs, dears. Both of them. They've earned it. | It's a drying day! And if it's good enough for the sheets, it's good enough for me.
+ot.play: Oh, I've still got a good arm, dear! It's all that wool! | There! Caught it in my apron! That's not cheating, it's housekeeping.
+ot.rest: There's a daisy here that's come up all by itself. Good for you, dear. | Come and sit by me. You don't have to say a thing. That's the whole point of grass.
+ot.wet: Oh, I haven't done this since before there were BOOTS! | Mind the big one, dears! No, on second thought, don't mind it at all!
+ot.sick: I told everybody to wear a coat. Everybody but me, it turns out. | It was a very good puddle, dear. I'd knit it a scarf.
+@gem
+ot.go: \o/ (it's drawn a door, a sun, and itself, going out) | :D (it's packed a crayon, for the sky)
+ot.play: >:D (it's drawn a target on the grass!) | \o/ (it's drawn everybody catching it at ONCE!)
+ot.rest: <3 (it's coloring in the clouds. That one's a cat now) | :) (it's glittering all over the grass. There are spots of light everywhere)
+ot.wet: \o/ (the puddle's turned six colors!) | :D (splash! There's a rainbow in it, and it LIVES there!)
+ot.sick: :( (its colors have run. There's a bit of blue on the floor) | @_@ (it's drawn a raincloud. The raincloud's saying sorry)
+@bender
+ot.go: (OUTSIDE! He said it with his whole BACK HALF!) | (he's at the door. He's at YOU. He's at the DOOR.)
+ot.play: (he's got it! He's not giving it back! That's the GAME!) | (BALL! It's the BALL! It was the ball LAST time, too!)
+ot.rest: (he's upside down in the sun, with all four feet in the air.) | (his nose is going. There was a rabbit here. On TUESDAY.)
+ot.wet: (SPLASH! He's bitten the puddle! It's still THERE!) | (he's found the mud. He's shown everybody the mud. It's on everybody.)
+ot.sick: (ah... ah... CHUFF! He still smells of wet dog.) | (he's looking out at the puddles from under a blanket. No regrets.)
+@bones
+ot.go: (he's going out. The door's a bit wider than it was.) | (his nose is up. He can smell the whole yard. There's a SANDWICH in it, somewhere.)
+ot.play: (CHOMP! ...Very, very gently, he's given it back.) | (he's rolled it over with his nose. It's your turn!)
+ot.rest: (he's flat out on the grass, like a rug with opinions.) | (one fin's twitching. He's swimming, in there.)
+ot.wet: (WATER! It isn't much! He's got his WHOLE FACE in it!) | (his fin's going round and round in a very small puddle. Dun dun. Dun dun.)
+ot.sick: (glub. ...The bubbles are coming out of the wrong end.) | (he's put his chin on your foot. It's a hot chin.)
+@henry
+ot.go: (he's asked for the door. He's sat in it. He'll go when he's ready.) | (Henry is going out. He'll be back when he feels like it. It'll be ten minutes.)
+ot.play: (he watched it go right past him. That was the plan.) | (WHAP. It's dead. He's walked off. You can have it back.)
+ot.rest: (he's found the one warm stone. It was always his.) | (there's a bird. He's making a very small noise at it, with his teeth.)
+ot.wet: (one paw in. He's shaking it. He's shaking it at YOU.) | (he's sitting in the rain, furious, and he won't come in.)
+ot.sick: (he's sneezed on your pillow. He picked it.) | (it's the rain's fault. It's YOUR fault. He's thinking it over.)
+@nia
+ot.go: (jingle jingle jingle, and out! There were BUTTERFLIES!) | (she's gone through the door before it was open. Nearly.)
+ot.play: (she's caught it with all four feet! Now she can't get up!) | (jingle! She's chased it. She's lost it. She's SITTING on it.)
+ot.rest: (she's asleep in a flower bed. There's petal on her nose.) | (roly, poly, sun on her tummy.)
+ot.wet: (pat. pat. The puddle patted BACK!) | (she's all legs and eyes, she's so wet. She's had the BEST time.)
+ot.sick: (tchoo! Jingle. Tchoo! Jingle.) | (she's in your sleeve. She's staying in your sleeve.)
+@gdoodle
+ot.go: (HONK! She's leading the way. Nobody asked. Everybody's following.) | (slap, slap, slap, out the door, with her neck right up. There's a LAWN to inspect!)
+ot.play: (she's caught it on her BEAK! She's going to tell EVERYBODY!) | (HONK! That was IN! She says it was IN!)
+ot.rest: (she's sat on a tuft. She's decided that it's an egg.) | (one eye's shut. The other one's on YOU.)
+ot.wet: (PUDDLES! These are HERS! They were ALL hers!) | (paddle, paddle, HONK! It's an inch deep, and she's an ADMIRAL!)
+ot.sick: (a duck'd be fine. She's not a duck. She'd like that known. Honk.) | (honk-CHOO! It blew her over backward.)

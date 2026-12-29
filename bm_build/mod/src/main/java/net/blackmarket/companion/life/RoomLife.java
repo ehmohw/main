@@ -351,6 +351,7 @@ public final class RoomLife {
 	/** (Outlook, Tidy, Welcome) */
 	static boolean window(Live l, Life.S st, BlockPos glass, Vec3 stand) { return go(l, st, "window", glass, stand, 200); }
 	static void stars(Live l, Life.S st, Vec3 at) { go(l, st, "stars", null, at, 1000); st.moveDist = 0.5; }
+	static void outside(Live l, Life.S st, Vec3 at) { go(l, st, "outside", null, at, 1000); st.moveDist = 0.4; }      // (Outside)
 	static boolean tidy(Live l, Life.S st, Vec3 to) { return go(l, st, "tidy", null, to, 200); }
 	static boolean expect(Live l, Life.S st, BlockPos b) { return go(l, st, "expect", b, Vec3.atBottomCenterOf(b), 200); }
 	static boolean deck(Live l, Life.S st) { return Holidays.todo(l) && go(l, st, "deck", null, null, 0); }
@@ -431,6 +432,7 @@ public final class RoomLife {
 		}
 		if (a.equals("window")) return Outlook.begin(lv, l, st, near, close);
 		if (a.equals("stars")) return Outlook.begin(l, st);
+		if (a.equals("outside")) return Outside.begin(l, st);
 		if (a.equals("tidy")) return Tidy.begin(l, st, near, close);
 		if (a.equals("deck")) return Holidays.deck(lv, l, st, near, close);
 		if (a.equals("expect")) { if (l.at == null || f.position().distanceTo(Vec3.atCenterOf(l.at)) > 2.5) return 0; if (petLike(l.r.key)) { Life.gesture(f, st.r.animal() ? "playbow" : "hop", 34, -1); return 40; } if (!Care.holds(st, "dish", "bm:coffee_mug", Care.facing(st), 44)) Life.gesture(f, "scribble", 40, -1); return 50; }
@@ -512,6 +514,7 @@ public final class RoomLife {
 		int k = l.acStep;                                                                         // (seconds in)
 		if (a.equals("window")) { Outlook.during(l, st, k); return; }
 		if (a.equals("stars")) { if (!Outlook.during(lv, l, st, k)) l.acUntil = Life.now; return; }
+		if (a.equals("outside")) { if (!Outside.during(lv, l, st, k)) { l.acUntil = Life.now; l.homing = true; } return; }
 		if (a.equals("tidy")) { Tidy.during(l, st, k); return; }
 		if (a.equals("brew")) { if (!Brew.during(lv, l, st, near, close, k)) l.acUntil = Life.now; return; }
 		if (a.startsWith("fd ")) { if (!Fiddle.during(lv, l, st, k)) l.acUntil = Life.now; return; }
@@ -568,7 +571,7 @@ public final class RoomLife {
 	}
 
 	/** where its hands (or its mouth) are now. Uses the real arm/hand bone when present (supports serpents like Omega/Apo, floats, robes, and bipeds). */
-	private static Vec3 hands(Live l) {
+	static Vec3 hands(Live l) {
 		Life.S st = Life.STATES.get(l.host);
 		String handRole = Barefoot.handRole(l.host, false);
 		if (handRole != null && Seat.part(l.host, handRole) instanceof net.minecraft.world.entity.Display hand) {

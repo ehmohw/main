@@ -208,7 +208,7 @@ final class Outlook {
 		} finally { Trips.far(l.host, false); }
 		return null;
 	}
-	private static boolean sky(ServerLevel lv, BlockPos b) {
+	static boolean sky(ServerLevel lv, BlockPos b) {
 		var under = lv.getBlockState(b.below());
 		return lv.canSeeSky(b) && lv.getBlockState(b).getCollisionShape(lv, b).isEmpty() && lv.getFluidState(b).isEmpty() && under.isFaceSturdy(lv, b.below(), Direction.UP) && !(under.getBlock() instanceof LeavesBlock) && !under.is(net.minecraft.world.level.block.Blocks.MAGMA_BLOCK) && !(under.getBlock() instanceof net.minecraft.world.level.block.CampfireBlock);
 	}

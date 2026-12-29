@@ -1,6 +1,6 @@
 """homelife.txt, checked: every follower has every key, two lines to each, Leo's under eight words, the animals keep to brackets, the slots are the ones that key has, everything that looks like something exists. `--leet`: put the Glitch's lines in its own lettering (write them plain first)."""
 import re, sys, os
-R = os.path.dirname(os.path.abspath(__file__)); N = 'nights' in sys.argv; F = R + '/mod/src/main/resources/data/bmcompanion/' + ('nights.txt' if N else 'week.txt' if 'week' in sys.argv else 'screen.txt' if 'screen' in sys.argv else 'homelife.txt')
+R = os.path.dirname(os.path.abspath(__file__)); N = 'nights' in sys.argv; F = R + '/mod/src/main/resources/data/bmcompanion/' + ('nights.txt' if N else 'week.txt' if 'week' in sys.argv else 'outside.txt' if 'outside' in sys.argv else 'screen.txt' if 'screen' in sys.argv else 'homelife.txt')
 s = open(F, encoding='utf-8').read()
 if '--leet' in sys.argv:
     out = []; who = ''; M = str.maketrans('AEIO', '4310')

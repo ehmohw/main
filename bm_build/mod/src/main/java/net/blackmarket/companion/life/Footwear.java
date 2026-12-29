@@ -56,7 +56,7 @@ public final class Footwear {
 			return male && isOpenToe(cur) ? "loafer" : cur;
 		}
 		String biome = lv.getBiome(at).unwrapKey().map(k -> k.identifier().getPath()).orElse("");
-		float temp = lv.getBiome(at).value().getBaseTemperature();
+		float temp = Outfits.high(lv, at) ? 0 : lv.getBiome(at).value().getBaseTemperature();
 		if (male) {
 			if (rough(lv, at)) return "";
 			if (temp < 0.15f) return "snow";

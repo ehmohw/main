@@ -27,8 +27,8 @@ public final class Outfits {
 	private Outfits() {}
 	static final List<String> ALL = List.of("sp", "su", "au", "wi", "ho");
 	/** the owner: "nether-themed, end-themed, hollow-themed, and heist-themed outfits for these followers (and Leo) that stay hidden until you visit those dimensions with them" */
-	static final List<String> FOUND = List.of("ne", "en", "hl", "he");
-	private static final Map<String, String> NAME = Map.of("sp", "Spring", "su", "Summer", "au", "Autumn", "wi", "Winter", "ho", "Lounging", "ne", "Nether", "en", "End", "hl", "Hollow", "he", "Heist");
+	static final List<String> FOUND = List.of("ne", "en", "hl", "he", "cv");
+	private static final Map<String, String> NAME = Map.of("sp", "Spring", "su", "Summer", "au", "Autumn", "wi", "Winter", "ho", "Lounging", "ne", "Nether", "en", "End", "hl", "Hollow", "he", "Heist", "cv", "Caving");
 	private static final Map<String, String> PRE = Map.of("emma", "em", "celi", "ce", "ava", "av", "pearlq", "pq", "leo", "le");
 	private static final Map<TamableAnimal, String> WORN = new WeakHashMap<>();
 	private record Want(String s, int since) {}
@@ -57,7 +57,7 @@ public final class Outfits {
 	/** where you are, if it's one of those places: a job comes before the place it's in */
 	private static String place(Life.S st) {
 		if (st.owner != null && st.owner.entityTags().contains("bm.gvp")) return "he";
-		return switch (st.f.level().dimension().identifier().toString()) { case "minecraft:the_nether" -> "ne"; case "minecraft:the_end" -> "en"; case "bm:hollow_throne" -> "hl"; default -> ""; };
+		return switch (st.f.level().dimension().identifier().toString()) { case "minecraft:the_nether" -> "ne"; case "minecraft:the_end" -> "en"; case "bm:hollow_throne" -> "hl"; default -> Footwear.rough((ServerLevel) st.f.level(), st.f.blockPosition()) && Seat.has("fit_cv_" + PRE.get(st.r.key) + "_body") ? "cv" : ""; };      // (4.4f: down a cave)
 	}
 	/** been there with you: it's in the wardrobe from now on */
 	private static void find(Life.S st, String owner) {
@@ -98,9 +98,11 @@ public final class Outfits {
 	}
 	private static String who(Life.S st) { for (Rooms.Live l : Rooms.LIVE.values()) if (l.host == st.f) return l.r.owner; return st.owner == null ? null : st.owner.getUUID().toString(); }
 
+	/** 4.4f, the owner: "High y-levels should activate winter clothing": up where a mountain has its snow, whatever grows at the foot of it */
+	static boolean high(ServerLevel lv, net.minecraft.core.BlockPos at) { return lv.dimension() == net.minecraft.world.level.Level.OVERWORLD && at.getY() >= lv.getSeaLevel() + 77; }
 	private static String season(ServerLevel lv, net.minecraft.core.BlockPos at, List<String> has) {
 		var b = lv.getBiome(at); String bio = b.unwrapKey().map(k -> k.identifier().getPath()).orElse(""); float t = b.value().getBaseTemperature(); String s = "";
-		if (t < 0.15f || bio.contains("snow") || bio.contains("frozen") || bio.contains("ice")) s = "wi";
+		if (high(lv, at) || t < 0.15f || bio.contains("snow") || bio.contains("frozen") || bio.contains("ice")) s = "wi";
 		else if (bio.contains("cherry") || bio.contains("flower") || bio.contains("meadow") || bio.contains("lush")) s = "sp";
 		else if (bio.contains("beach") && t > 0.3f || t >= 0.95f || bio.contains("mangrove") || bio.contains("jungle")) s = "su";
 		else if (bio.contains("dappled") || bio.contains("dark_forest") || bio.contains("pale_garden") || bio.contains("old_growth") || bio.contains("taiga") || bio.contains("windswept") || bio.contains("swamp")) s = "au";
@@ -121,7 +123,7 @@ public final class Outfits {
 		var at = st.f.blockPosition(); boolean home = st.f.entityTags().contains(Rooms.PET);
 		int d = Math.floorMod((Ties.today() * 31 + key.hashCode() * 7L + owner.hashCode()) * 2654435761L >>> 7, 100);
 		String s = season(lv, at, has);
-		if (cal && !(s.equals("wi") || lv.getBiome(at).value().getBaseTemperature() < 0.15f)) s = has.contains(month()) ? month() : "";      // (but nobody's in sandals in the snow)
+		if (cal && !(s.equals("wi") || lv.getBiome(at).value().getBaseTemperature() < 0.15f || high(lv, at))) s = has.contains(month()) ? month() : "";      // (but nobody's in sandals in the snow)
 		if (Rooms.keeps(owner, key, "clothes")) return WORN.getOrDefault(st.f, worn(owner, key));
 		if (home) {
 			if (Rooms.dread(lv.getServer(), lv) || Rooms.wear(owner, key).equals("on")) return "";

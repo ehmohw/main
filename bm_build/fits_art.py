@@ -22,6 +22,7 @@ WHO = {
 rgb = MP.rgb
 PIC = {k: v.split('|') for k, v in {
     'flame': '...#...|..##...|..##.#.|.##o##.|##ooo#.|#ooooo#|.#ooo#.', 'chorus': '..#.#..|.#o#o#.|..#o#..|#..#..#|.#.#.#.|..###..|...#...', 'eye': '.......|..###..|.#####.|##ooo##|.#####.|..###..|.......', 'crown': '#..#..#|#..#..#|##.#.##|#######|#o#o#o#|#######|.......',
+    'crystal': '...#...|..##...|.#oo#..|.#oo#.#|##oo###|#ooo#o#|.#####.', 'pick': '.####..|#...##.|....###|...#..#|..#...#|.#.....|#......', 'lamp': '..###..|..#.#..|.#####.|.#ooo#.|.#ooo#.|.#####.|..###..',
     'soul': '..###..|.#####.|.#o#o#.|.#####.|..###..|..#.#..|.#...#.', 'coin': '..###..|.#ooo#.|#oo#oo#|#oo#oo#|#oo#oo#|.#ooo#.|..###..', 'key': '.###...|#...#..|#...###|.###..#|......#|.......|.......',   # (a thing worked in thread: # its color, o the second, . nothing)
     'blossom': '..#.#..|.##.##.|..#o#..|##ooo##|.#.o.#.|..#.#..|.......', 'daisy': '..#.#..|.#.#.#.|..###..|##.o.##|..###..|.#.#.#.|..#.#..', 'sunflower': '..#.#..|.#####.|##ooo##|.#ooo#.|##ooo##|.#####.|..#.#..',
     'leaf': '...#...|.#.#.#.|.#####.|#######|..###..|...o...|...o...', 'flake': '...#...|.#.#.#.|..###..|###.###|..###..|.#.#.#.|...#...', 'star': '...#...|...#...|#######|.##o##.|..###..|.##.##.|.#...#.',
@@ -254,6 +255,16 @@ def themed(who, s):
         c0, c1, c2, met, tr = {'emma': ('#343a42', '#3fd0c8', '#d8fffb', '#d8b04a', '#9fb4b6'), 'celi': ('#22313d', '#2ff0e0', '#dffffb', '#b8c4cc', '#6fa6b0'), 'ava': ('#23262b', '#c8a24a', '#fff0b8', '#c8a24a', '#a4aaa6'), 'pearlq': ('#1c3c40', '#46d8c0', '#f4fff8', '#d8b04a', '#8fc4bc'), 'leo': ('#30343c', '#38c8c0', '#d8fffb', '#c8a24a', '#7a828a')}[who]
         t = T(c0); t.stars(26, (c1, '#1a6a70')); f = FR(c0); f.pic('crown', 25, 12, met, c1, 2); f.chains(34, '#8a9098'); f.chains(44, '#8a9098'); [f.put(x, y, c1, 10) for x in (12, 51) for y in range(4, 60) if (y // 3) % 2]
         k = K(c0); k.pleats(16, .8); k.stars(70, (c1, '#1f7a80', c2)); [k.pic('soul' if i % 2 else 'crown', 4 + i * 16, 32, c1 if i % 2 else met, c2) for i in range(4)]; k.chains(24, '#8a9098'); k.band(43, 3, met); k.torn('#14181d', 54); r = dict(f=f, t=t, s=k, l=lace(tr, id) if who != 'leo' else Cloth(met, id, 'satin', 0))
+    elif s == 'cv':                                            # (4.4f: down a cave. "What about caving outfits for low y-levels? For Emma, Celi, Pearl, Ava?": tough cloth, patched at the elbow, and what each likes best of what's down there)
+        c0, below, c1, c2, pic, tr, low = {'emma': ('#efe0c4', '#6b4a3a', '#a56ae0', '#f0d8ff', 'crystal', '#8a5ac8', '#4a3a6a'), 'celi': ('#3d5160', '#2f3a44', '#58c8e8', '#e2fbff', 'pick', '#ffb347', '#232c34'), 'ava': ('#23414a', '#2c3338', '#38d8c8', '#dafff8', 'lamp', '#d8b04a', '#141c22'), 'pearlq': ('#8fd2c4', '#7a4636', '#f08a4a', '#ffe2b0', 'lamp', '#c8563e', '#4a2a24')}[who]
+        t = T(c0, 'twill', 3); f = FR(c0, 'twill', 2)
+        if who == 'emma': [q.plaid('#d0b088', '#a56ae0') for q in (t, f)]
+        if who == 'ava': t.stars(30, (c1, c2, '#2a8a88')); f.stars(26, (c1, c2, '#2a8a88'))
+        for y in range(26, 42):                                # (an elbow patch, sewn round)
+            for x in range(20, 40): t.put(x, y, below, 0); (y in (27, 40) or x in (21, 38)) and (x + y) % 3 and t.put(x, y, tr, 12)
+        front(f, tr, 'b', tr); f.pic(pic, 8, 16, c1, c2, 2); [[f.put(x, y, below, -4) for x in range(42, 57)] for y in range(16, 30)]; [f.put(x, 19, tr, 8) for x in range(42, 57)]; [f.put(x, y, tr, 0, .8) for x in (42, 56) for y in range(16, 30) if y % 2]; f.pic('leaf' if who == 'pearlq' else 'star', 46, 21, c2, c1); f.band(56, 7, below, tr, 'dot')
+        k = K(below, 'twill', 3); who in ('emma', 'ava') and k.gathers(); k.down(low, .4, .7)
+        [k.pic(pic if i % 2 else 'crystal', 4 + i * 16, 28 + 5 * (i % 2), c1, c2) for i in range(4)]; k.stars(26, (c1, c2)); [k.put(x, y, tr, 0, .9) for y in (45, 48) for x in range(64) if x % 4 < 2]; k.band(55, 8, low, c1, 'zig'); r = dict(f=f, t=t, s=k, l=Cloth(tr, id, 'knit', 0) if who != 'emma' else lace('#e8d8ff', id))
     else:                                                      # a job: dark, quiet, and each its own kind of thief
         if who == 'emma': t = T('#2a2a34', 'knit', 1); f = FR('#2a2a34', 'knit', 0); t.band(20, 4, '#ff4fa0'); f.band(20, 4, '#ff4fa0'); f.pic('heart', 41, 32, '#ff4fa0', '#ffffff'); k = K('#2a2a34'); k.pleats(8, .9); k.band(44, 3, '#ff4fa0'); k.band(50, 2, '#ff4fa0'); k.band(57, 6, '#16161c', '#ffd24a', 'dot'); l = Cloth('#3c3c48', id, 'knit', 0)
         elif who == 'celi': t = T('#1f2c48'); f = FR('#1f2c48'); front(f, '#4a78b8', 'z'); [f.band(y, 3, '#0f1626') for y in (18, 34)]; [[f.put(x + i, y + j, '#33456a', 10 if j == 0 else -8) for i in range(11) for j in range(9)] for x, y in ((8, 40), (45, 40))]; f.pic('moon', 44, 6, '#ffe58a', '#ffffff'); k = K('#272d3c'); [k.put(x, y, '#5a6a8a') for x in (10, 53) for y in range(64) if y % 3]; k.band(54, 6, '#0f1626', '#4a78b8', 'dot'); l = Cloth('#4a4238', id, 'twill', 0)
@@ -284,6 +295,7 @@ FITS = {('emma', 'sp'): ('puff', 'skirt', 'collar', ('sash', 'petti')), ('emma',
     ('ava', 'sp'): ('puff', 'skirt', 'collar', ('sash', 'petti')), ('ava', 'su'): ('none', 'skirt', 'open', ('straps', 'belt')), ('ava', 'au'): ('long', 'skirt', 'open', ()), ('ava', 'wi'): ('long', 'skirt', 'fur', ('coat', 'belt')),
     ('pearlq', 'sp'): ('puff', 'skirt', 'collar', ('sash', 'petti')), ('pearlq', 'su'): ('none', 'shorts', 'open', ('straps', 'belt')), ('pearlq', 'au'): ('long', 'skirt', 'roll', ()), ('pearlq', 'wi'): ('long', 'skirt', 'fur', ('coat', 'belt')), ('pearlq', 'ho'): ('short', 'shorts', 'round', ()),
     ('emma', 'ne'): ('puff', 'skirt', 'collar', ('sash', 'petti')), ('celi', 'ne'): ('long', 'skirt', 'open', ('belt', 'petti')), ('ava', 'ne'): ('long', 'skirt', 'open', ('belt',)), ('pearlq', 'ne'): ('puff', 'skirt', 'open', ('sash', 'petti')), ('leo', 'ne'): ('long', 'tunic', 'roll', ('belt', 'cape')),
+    ('emma', 'cv'): ('long', 'skirt', 'collar', ('belt', 'bib', 'petti')), ('celi', 'cv'): ('long', 'shorts', 'roll', ('belt', 'straps')), ('ava', 'cv'): ('long', 'skirt', 'collar', ('belt',)), ('pearlq', 'cv'): ('long', 'skirt', 'collar', ('belt', 'bib', 'petti')),
     ('emma', 'en'): ('puff', 'skirt', 'open', ('sash', 'petti')), ('celi', 'en'): ('long', 'skirt', 'collar', ('belt',)), ('ava', 'en'): ('long', 'skirt', 'collar', ('sash', 'petti')), ('pearlq', 'en'): ('puff', 'skirt', 'open', ('belt', 'petti')), ('leo', 'en'): ('long', 'tunic', 'roll', ('belt', 'cape')),
     ('emma', 'hl'): ('long', 'skirt', 'collar', ('belt', 'petti')), ('celi', 'hl'): ('long', 'skirt', 'roll', ('belt',)), ('ava', 'hl'): ('long', 'skirt', 'collar', ('petti',)), ('pearlq', 'hl'): ('long', 'skirt', 'open', ('belt', 'petti')), ('leo', 'hl'): ('long', 'tunic', 'roll', ('belt', 'cape')),
     ('emma', 'he'): ('long', 'skirt', 'roll', ('belt',)), ('celi', 'he'): ('long', 'shorts', 'roll', ('belt',)), ('ava', 'he'): ('none', 'skirt', 'open', ('straps',)), ('pearlq', 'he'): ('long', 'shorts', 'roll', ('belt',)), ('leo', 'he'): ('long', 'suit', 'collar0', ())}
@@ -334,6 +346,7 @@ def body(w, fit):
     if low == 'skirt':
         L = waist - hem; a, b = waist + .1, waist - L * .24; c = waist - L * .46; rx1, rz1 = hx + .28, hz + .3; rx2, rz2 = hx + (w['w'] - hx) * .55, hz + (w['d'] - hz) * .55
         o += [box((8 - rx1, b, 8 - rz1), (8 + rx1, a, 8 + rz1), 's', None, (0, 4)), box((8 - rx2, c, 8 - rz2), (8 + rx2, b + .1, 8 + rz2), 's', None, (3.6, 7.4))] + flare(c + .1, hem, rx2 + .1, rz2 + .1, 's', (7.4, 16))
+        q = hem + 1.5; w1, d1 = rx2 + (c - q) * .41 - .35, rz2 + (c - q) * .41 - .35; o.append(box((8 - w1, q, 8 - d1), (8 + w1, q + .3, 8 + d1), 'l'))      # (4.5: lined: lying down with a book it was hollow from behind)
         if 'petti' in more: o += flare(c - .2, hem - .75, rx2 - .25, rz2 - .25, 'l', None)
         if 'coat' in more: o += [q for q in flare(hem + 1.15, hem - .15, rx2 + (c - hem - 1.1) * .41 + .12, rz2 + (c - hem - 1.1) * .41 + .12, 'l', None)] + [box((8 - .55, hem + .9, 8 - rz2 - (c - hem) * .41 - .1), (8 + .55, c + .2, 8 - rz2 - (c - hem) * .41 + .5), 'l', ('x', 22.5, (8, c, 8 - rz2 - .1)))][:0]
     elif low in ('tunic', 'suit'):                             # (Leo: a tunic to the thigh, or the skirts of a jacket; and the seat of his trousers)
@@ -349,6 +362,17 @@ def body(w, fit):
     return tuck(o)
 
 
+def shoulder(part, y0, y1, r=1.0, cloth='t'):
+    """4.4f, the owner: "Emma's arms/shoulder disconnect from her upper body in some outfits": hers hang well out from her, and a sleeve as wide as her arm left air between. In as far as her bodice, whichever way the arm goes"""
+    return box((6.0, y0, 8 - r), (8.6, y1, 8 + r), cloth) if part[-1] == 'r' else box((7.4, y0, 8 - r), (10.0, y1, 8 + r), cloth)
+
+
+BALL = {'ce': (2.55, 1.0), 'av': (1.75, .95), 'pq': (1.75, .95)}
+def ball(pre, part):
+    """(and the others': what turns in the shoulder, with the arm out to the side)"""
+    d, r = BALL[pre]; return box((8 - d, 8 - r, 8 - r), (8.6, 8 + r * .75, 8 + r), 't') if part[-1] == 'r' else box((7.4, 8 - r, 8 - r), (8 + d, 8 + r * .75, 8 + r), 't')
+
+
 def arm(w, part, els, fit):
     """what's theirs, bare; and the sleeve over as much of it as there is: a puff (full, and drawn in to a band), a short one, or down to a cuff"""
     sleeve, _, _, more = fit; furry = 'coat' in more
@@ -360,8 +384,8 @@ def arm(w, part, els, fit):
         return o
     if w['pre'] == 'em':
         o = [box((7.05, -1.4, 7.05), (8.95, 8.3, 8.95), 'sk')]
-        if sleeve in ('puff', 'short'): o += [box((6.7, 5.5, 6.7), (9.3, 8.35, 9.3)), box((6.95, 5.1, 6.95), (9.05, 8.7, 9.05)), box((6.8, 4.75, 6.8), (9.2, 5.45, 9.2), 'l')]
-        elif sleeve == 'long': o += [box((6.9, .4, 6.9), (9.1, 8.5, 9.1)), box((6.72, -.1, 6.72), (9.28, 1.1 if furry else .7, 9.28), 'l')]
+        if sleeve in ('puff', 'short'): o += [box((6.7, 5.5, 6.7), (9.3, 8.35, 9.3)), box((6.95, 5.1, 6.95), (9.05, 8.7, 9.05)), box((6.8, 4.75, 6.8), (9.2, 5.45, 9.2), 'l'), shoulder(part, 5.6, 8.42, 1.12)]
+        elif sleeve == 'long': o += [box((6.9, .4, 6.9), (9.1, 8.5, 9.1)), box((6.72, -.1, 6.72), (9.28, 1.1 if furry else .7, 9.28), 'l'), shoulder(part, 5.3, 8.36, 1.02)]
         return tuck(o)
     big = max(els, key=lambda e: (e['to'][0] - e['from'][0]) * (e['to'][1] - e['from'][1]) * (e['to'][2] - e['from'][2])); lo, hi = big['from'], big['to']; o = []; turn = {k: copy.deepcopy(big[k]) for k in ('rotation',) if k in big}
     for e in els:                                              # (skin, whatever it's made of)
@@ -370,6 +394,7 @@ def arm(w, part, els, fit):
     upper = part[:3] == 'arm'
     if not (sleeve == 'long' or sleeve != 'none' and upper): return o
     ax = max(range(3), key=lambda i: hi[i] - lo[i]); g = .16
+    if upper: o.append(ball(w['pre'], part))
     def add(p, q, c='t'): e = box(p, q, c); e.update(copy.deepcopy(turn)); o.append(e)
     a, b = [v - g for v in lo], [v + g for v in hi]
     add(a, b)
@@ -382,7 +407,7 @@ def apply(root):
     A = root + '/assets/bm/'; n = 0; rd = lambda q: json.load(open(A + f'models/item/{q}.json')); have = lambda q: os.path.exists(A + f'models/item/{q}.json')
     for f in glob.glob(A + 'textures/block/fit_*.png'): os.remove(f)
     for f in glob.glob(A + 'items/fit*.json') + glob.glob(A + 'models/item/fit*.json'):
-        if re.match(r'fitl?_(sp|su|au|wi|ho|ne|en|hl|he)_', os.path.basename(f)): os.remove(f)
+        if re.match(r'fitl?_(sp|su|au|wi|ho|ne|en|hl|he|cv)_', os.path.basename(f)): os.remove(f)
     def save(name, m, els, tx):
         nonlocal n
         used = {f['texture'][1:] for e in els for f in e['faces'].values()}; t = {k: v for k, v in {**m['textures'], **tx}.items() if k in used}; t['particle'] = tx['t']
@@ -390,7 +415,7 @@ def apply(root):
         json.dump({'model': {'type': 'minecraft:model', 'model': f'bm:item/{name}'}}, open(A + f'items/{name}.json', 'w'), separators=(',', ':')); n += 1
     for (who, s), fit in FITS.items():
         w = dict(WHO[who]); tx = {'sk': f"bm:block/{w['skin']}"}
-        for k, c in (themed(who, s) if s in ('ne', 'en', 'hl', 'he') else dict(zip('ftsl', paint(who, s)))).items(): c.img().save(A + f'textures/block/fit_{who}_{s}_{k}.png'); tx[k] = f'bm:block/fit_{who}_{s}_{k}'
+        for k, c in (themed(who, s) if s in ('ne', 'en', 'hl', 'he', 'cv') else dict(zip('ftsl', paint(who, s)))).items(): c.img().save(A + f'textures/block/fit_{who}_{s}_{k}.png'); tx[k] = f'bm:block/fit_{who}_{s}_{k}'
         tx['g'] = 'bm:block/av_gold'; pre = w['pre']; m = rd(w['base'] + '_body'); keep = [copy.deepcopy(e) for e in m['elements'] if all(re.match(w['keep'], t) for t in P.tex(m, e))]
         if 'straps' not in fit[3]: keep = [e for e in keep if not (w['skin'] in P.tex(m, e) and e['to'][1] <= w['top'] + .4)]      # (a neckline's skin, that this one covers)
         save(f'fit_{s}_{pre}_body', m, ([box((w['t'][0] + .1, w['top'] - 1.8, w['t'][2] + .1), (w['t'][1] - .1, w['top'], w['t'][3] - .1), 'sk')] if 'straps' in fit[3] else []) + body(w, fit) + keep, tx)
@@ -439,6 +464,20 @@ def apply(root):
             for sd in 'rl':
                 m = rd(f"{w['leg']}_leg{sd}"); th = max((e for e in m['elements'] if e['to'][1] - e['from'][1] > 2), key=lambda e: e['to'][1]); c = th['from'] + th['to']; g = .3; y1 = c[4]; y0 = y1 - (3.6 if pre != 'av' else 2.4)      # (the thigh itself, not the widest thing on the leg)
                 save(f'fitl_{s}_{pre}_leg{sd}', m, [box((c[0] - g, y0, c[2] - g), (c[3] + g, y1 + .5, c[5] + g), 's', None, (6, 14)), box((c[0] - g - .1, y0 - .1, c[2] - g - .1), (c[3] + g + .1, y0 + .6, c[5] + g + .1), 'l')], tx)
+    # (4.4f: the same for Celi's shirt for home; and Ava's and Pearl's pajama shirts come up to their sleeves)
+    for f in glob.glob(A + 'models/item/relax_ce_arm[rl].json') + glob.glob(A + 'models/item/pj_av_body*.json') + glob.glob(A + 'models/item/pj_pq_body*.json'):
+        m = json.load(open(f)); nm = os.path.basename(f)[:-5]
+        if m.get('credit') == '4.4f': continue
+        big = max(m['elements'], key=lambda e: math.prod(e['to'][i] - e['from'][i] for i in range(3))); (x0, y0, z0), (x1, y1, z1) = big['from'], big['to']
+        q = ball('ce', nm) if 'relax' in nm else box((x0 + .12, y1 - .6, z0 + .12), (x1 - .12, y1 + (1.75 if '_av_' in nm else .95), z1 - .12), 't')
+        for k, v in q['faces'].items(): v['texture'] = big['faces'].get(k, next(iter(big['faces'].values())))['texture']
+        if 'pj_' in nm:                                        # (and what's at the neck of it goes up as well)
+            up = 1.75 if '_av_' in nm else .95
+            for e in m['elements']:
+                if e is not big and e['from'][1] > y1 - 3.2 and 'skin' not in next(iter(P.tex(m, e)), ''):
+                    e['from'][1] += up; e['to'][1] += up
+                    if 'origin' in e.get('rotation', {}): e['rotation']['origin'][1] += up
+        m['elements'].append(q); m['credit'] = '4.4f'; json.dump(m, open(f, 'w'), separators=(',', ':')); n += 1
     print(f'fits_art: {len(FITS)} outfits, {n} parts')
 
 

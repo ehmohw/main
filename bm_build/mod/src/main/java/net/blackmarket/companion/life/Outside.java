@@ -1,0 +1,294 @@
+package net.blackmarket.companion.life;
+
+import com.mojang.math.Transformation;
+import net.blackmarket.companion.mixin.DisplayAccess;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.monster.Enemy;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import org.joml.Quaternionf;
+import org.joml.Vector3f;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+
+/**
+ * 4.5: OUT TO PLAY. The owner: "Can we allow followers at home to explore outside to some degree? ... I'd rather just give them the option to explore outside within a reasonable distance and partake in certain outdoor activities. Like catch, Frisbee, jump rope, lounging while
+ * reading, napping. Etc. They can play in the rain or jump in puddles. This can actually make them get sick the next day, sometimes."
+ *   A few times a day, in daylight, up to four who live near each other walk out to an open bit of ground within FAR blocks of home (nothing's marked out: wherever's flat, open to the sky, and can be walked to), and there they are for a minute or two.
+ *   catch, disc: two or more. rope: whoever has the arms for it. read, nap, clouds: one or two. puddles: in the rain, and only those who'd like that; one in three of them has a cold the next day (RoomDays).
+ *   Anything nasty about, thunder, evening, or you wanting them: in they go, on foot (Trips). Each may be told to stay in ("Go outside", in its room's options). Each of them's at the task "ac:outside" (RoomLife). Lines: outside.txt (ot.*).
+ */
+final class Outside {
+	private Outside() {}
+	private static final int FAR = 24;
+	private static final boolean DEBUG = Boolean.getBoolean("bmcompanion.debug");
+	static final List<String> KINDS = List.of("catch", "disc", "rope", "read", "nap", "clouds", "puddles");
+	private static final Set<String> WET = Set.of("emma", "kettle", "bender", "gdoodle", "bones", "tul", "celi", "bloo", "ava", "pearlq", "lightbringer", "cecil", "pearl", "gem");
+
+	private static final class One { Rooms.Live l; Vec3 spot; Lounge.Spot lie; boolean there; Props.Prop rope; int hops; }
+	private static final class Play {
+		String kind; ServerPlayer p; ServerLevel lv; Vec3 mid; final List<One> who = new ArrayList<>(); int since = Life.now, began = -1, until; boolean said, off;
+		Props.Prop ball; One has, to; int at; int fly; Vec3 from; boolean miss;
+	}
+	private static final List<Play> ON = new ArrayList<>();
+	static void stopping() { for (Play x : ON) clear(x); ON.clear(); }
+
+	private static Play of(Rooms.Live l) { for (Play x : ON) for (One o : x.who) if (o.l == l) return x; return null; }
+	private static One one(Play x, Rooms.Live l) { for (One o : x.who) if (o.l == l) return o; return null; }
+	/** (Rooms.live) it's meant to be out there */
+	static boolean out(Rooms.Live l) { return l.task.equals("ac:outside"); }
+
+	// ================================================================ off they go
+	private static boolean rain(ServerLevel lv, BlockPos b) { return lv.isRaining() && lv.getBiome(b).value().getPrecipitationAt(b, lv.getSeaLevel()) == Biome.Precipitation.RAIN; }
+	private static boolean safe(ServerLevel lv, Vec3 at) { return lv.getEntitiesOfClass(Mob.class, new AABB(at, at).inflate(16, 8, 16), m -> m instanceof Enemy && m.isAlive() && !m.entityTags().contains(Rooms.PET) && !m.entityTags().contains("bm.kept")).isEmpty(); }
+	private static boolean arms(Rooms.Live l) { return Life.STATES.get(l.host) instanceof Life.S st && Care.can(st); }
+
+	/** (Town, every other second) three times a day, about: morning, noon and afternoon */
+	static void day(ServerPlayer p, ServerLevel lv, List<Rooms.Live> home, Town.House h, long day, long t) {
+		if (t < 1600 || t > 10600 || !Life.chance(0.025)) return;
+		String k = "outside" + (t < 4600 ? 0 : t < 7600 ? 1 : 2);
+		if (h.did.getOrDefault(k, -1L) == day) return;
+		if (start(p, lv, home, null)) Town.once(h, k, day);
+	}
+	/** kind: null, whatever they fancy */
+	static boolean start(ServerPlayer p, ServerLevel lv, List<Rooms.Live> home, String kind) { try { return go(p, lv, home, kind); } catch (Exception e) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: outside", e); return false; } }
+	private static boolean go(ServerPlayer p, ServerLevel lv, List<Rooms.Live> home, String kind) {
+		long t = lv.getServer().overworld().getDefaultClockTime() % 24000L;
+		if (!lv.dimensionType().hasSkyLight() || lv.isThundering() || Rooms.dread(lv.getServer(), lv) || t > 11600) return false;
+		boolean asked = kind != null; for (Play x : List.copyOf(ON)) if (x.p == p) { if (!asked) return false; end(x); for (One o : x.who) o.l.homing = false; } List<Rooms.Live> can = new ArrayList<>();
+		for (Rooms.Live l : home) if (Town.idle(l) && l.h != null && !l.h.inside && !l.h.shutIn && Quiet.why(l).isEmpty() && !RoomDays.sick(l, lv) && !Town.expecting(l) && Dangers.has(l.r.key, "ot.go")
+			&& !Life.STATES.get(l.host).r.kind.equals("fish") && (asked || Habits.may(l, "ac:outside"))) can.add(l);
+		Collections.shuffle(can);
+		if (asked && DEBUG) net.blackmarket.companion.BMCompanion.LOG.info("OUTSIDE {} of {} could", can.size(), home.size());
+		for (Rooms.Live a : can.subList(0, Math.min(3, can.size()))) {
+			boolean wet = rain(lv, a.host.blockPosition());
+			if (wet && !WET.contains(a.r.key) || asked && kind.equals("rope") && !arms(a)) continue;
+			if (asked && kind.equals("puddles") != wet) return false;
+			Vec3 mid = place(lv, a);
+			if (mid == null) continue;
+			Play x = new Play(); x.p = p; x.lv = lv; x.mid = mid;
+			List<Rooms.Live> with = new ArrayList<>(); with.add(a);
+			for (Rooms.Live l : can) if (l != a && with.size() < 4 && l.host.level() == lv && l.host.distanceToSqr(mid) < 48 * 48 && (!wet || WET.contains(l.r.key)) && !Ties.out(p.getUUID(), a.r.key, l.r.key) && reach(l, BlockPos.containing(mid))) with.add(l);
+			List<String> k = new ArrayList<>();
+			if (asked) k.add(kind);
+			else if (wet) k.add("puddles");
+			else {
+				k.add("clouds"); k.add("nap"); if (Life.STATES.get(a.host) instanceof Life.S s && Lounge.reads(s)) { k.add("read"); k.add("read"); }
+				if (with.size() > 1) { k.add("catch"); k.add("catch"); k.add("disc"); k.add("disc"); k.add("disc"); }
+				if (arms(a)) { k.add("rope"); k.add("rope"); }
+			}
+			x.kind = k.get(Rooms.rnd(k.size()));
+			if (x.kind.equals("rope")) with.removeIf(l -> !arms(l));
+			int most = switch (x.kind) { case "catch" -> 3; case "disc" -> 4; case "rope", "clouds" -> 3; case "puddles" -> 4; default -> 2; };
+			if ((x.kind.equals("catch") || x.kind.equals("disc")) && with.size() < 2) continue;
+			x.until = Life.now + 5200;
+			if (!spots(x, with.subList(0, Math.min(most, with.size())))) continue;
+			ON.add(x);
+			for (One o : x.who) { Trips.far(o.l.host, true); RoomLife.outside(o.l, Life.STATES.get(o.l.host), o.spot); }
+			if (p.distanceTo(a.host) < 20 && !Chatter.hushed(p)) RoomDays.owe(p, a.host, a.r.key, "ot.go", "happy");
+			return true;
+		}
+		return false;
+	}
+	private static boolean reach(Rooms.Live l, BlockPos b) {
+		Trips.far(l.host, true);
+		try { var way = l.host.getNavigation().createPath(b, 1); return way != null && way.canReach(); } finally { Trips.far(l.host, false); }
+	}
+	private static BlockPos ground(ServerLevel lv, int x, int z) { return new BlockPos(x, lv.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z), z); }
+	/** somewhere flat and open, not in anybody's way, that can be walked to */
+	private static Vec3 place(ServerLevel lv, Rooms.Live l) {
+		List<BlockPos> all = new ArrayList<>(); BlockPos home = l.host.blockPosition();
+		for (int i = 0; i < 90; i++) {
+			double a = Math.random() * Math.PI * 2, d = 6 + Math.random() * (FAR - 6); int x = l.r.x + (int) Math.round(Math.cos(a) * d), z = l.r.z + (int) Math.round(Math.sin(a) * d);
+			if (!lv.isLoaded(new BlockPos(x, l.r.y, z))) continue;
+			BlockPos b = ground(lv, x, z);
+			if (Math.abs(b.getY() - home.getY()) > 10 || l.scan.cells.contains(b) || !Outlook.sky(lv, b)) continue;
+			int flat = 0; for (int dx = -3; dx <= 3; dx += 2) for (int dz = -3; dz <= 3; dz += 2) { BlockPos q = ground(lv, x + dx, z + dz); if (Math.abs(q.getY() - b.getY()) <= 1 && Outlook.sky(lv, q)) flat++; }
+			if (flat >= 13) all.add(b);
+		}
+		all.sort(Comparator.comparingDouble(b -> b.distSqr(home) + Rooms.rnd(120) + (b.getY() > home.getY() + 2 ? 900 : 0)));                    // (near, for choice, but not the same place every day)
+		int n = 0; if (DEBUG) net.blackmarket.companion.BMCompanion.LOG.info("OUTSIDE {} has {} spots, {}", l.r.key, all.size(), all.isEmpty() ? "" : all.get(0) + " safe " + safe(lv, Vec3.atBottomCenterOf(all.get(0))) + " reach " + reach(l, all.get(0)));
+		for (BlockPos b : all) { if (++n > 6) break; if (safe(lv, Vec3.atBottomCenterOf(b)) && reach(l, b)) return Vec3.atBottomCenterOf(b); }
+		return null;
+	}
+	private static Vec3 by(Play x, double dx, double dz) { BlockPos b = ground(x.lv, (int) Math.floor(x.mid.x + dx), (int) Math.floor(x.mid.z + dz)); return Math.abs(b.getY() - x.mid.y) <= 1.01 && Outlook.sky(x.lv, b) ? Vec3.atBottomCenterOf(b) : null; }
+	private static boolean spots(Play x, List<Rooms.Live> with) {
+		double r = switch (x.kind) { case "disc" -> with.size() == 2 ? 3.2 : 3.6; case "catch" -> 2.2; case "rope" -> with.size() == 1 ? 0 : 1.7; case "puddles" -> 2; default -> with.size() == 1 ? 0 : 1.1; }, turn = Math.random() * 6.28;
+		for (int i = 0; i < with.size(); i++) {
+			One o = new One(); o.l = with.get(i); double a = turn + Math.PI * 2 * i / with.size();
+			for (double k = r; o.spot == null && k >= 0; k -= 0.8) o.spot = by(x, Math.cos(a) * k, Math.sin(a) * k);
+			if (o.spot == null) o.spot = x.mid;
+			Life.S st = Life.STATES.get(o.l.host);
+			if (x.kind.equals("read")) { o.lie = Lounge.prone(x.lv, st, Lounge.about(BlockPos.containing(o.spot), 2)); if (o.lie != null) o.spot = o.lie.at(); }
+			boolean near = false; for (One q : x.who) near |= q.spot.distanceToSqr(o.spot) < 0.8;
+			if (!near) x.who.add(o);
+		}
+		return x.who.size() >= (x.kind.equals("catch") || x.kind.equals("disc") ? 2 : 1);
+	}
+
+	// ================================================================ there
+	/** (RoomLife.begin "outside") */
+	static int begin(Rooms.Live l, Life.S st) {
+		Play x = of(l); Trips.far(l.host, false);
+		if (x == null || x.off) return 0;
+		One o = one(x, l);
+		if (l.host.position().distanceTo(o.spot) > 2.6) { x.who.remove(o); l.homing = true; return 0; }
+		o.there = true; Life.face(l.host, st.r, x.kind.equals("nap") ? "sleepy" : "happy", 600);
+		if (x.began < 0) { x.began = Life.now; x.until = Life.now + 1500 + Rooms.rnd(900); }
+		switch (x.kind) {
+			case "read" -> { if (o.lie != null && Lounge.begin(st, o.lie, x.until - Life.now)) Lounge.book(st, x.until - Life.now); else { RoomLife.down(l); if (!RoomLife.petLike(l.r.key)) Care.holds(st, "book", "minecraft:book", Care.facing(st), x.until - Life.now); } }
+			case "nap" -> Life.lie(st, arms(l) ? 1 : 2);
+			case "clouds" -> RoomLife.down(l);
+			case "rope" -> rope(o, st);
+			default -> {}
+		}
+		return Math.max(60, x.until - Life.now + 40);
+	}
+	/** (RoomLife.during, each second) k, from 1. False: time to go in */
+	static boolean during(ServerLevel lv, Rooms.Live l, Life.S st, int k) {
+		Play x = of(l); var f = l.host;
+		if (x == null || x.off) return false;
+		One o = one(x, l);
+		if (l.anchor != null) l.anchor.setPos(f.getX(), f.getY(), f.getZ());
+		if (f.position().distanceTo(x.mid) > 9) return false;
+		switch (x.kind) {
+			case "clouds" -> { if (k % 5 == 1) Life.gesture(f, "lookup", 80, -1); if (k % 17 == 9) Life.gesture(f, "point", 30, -1); }
+			case "nap" -> { if (st.lying == 0 && k > 2) return false; if (k % 6 == 0) Life.at(f, "particle minecraft:happy_villager ~ ~0.4 ~ 0.4 0.1 0.4 0 1"); }
+			case "read" -> { if (k % 6 == 3) Life.at(f, "playsound minecraft:item.book.page_turn neutral @a[distance=..10] ~ ~ ~ 0.5 1.0"); }
+			case "puddles" -> {
+				if (k % 4 == 1) { Vec3 to = by(x, Math.random() * 6 - 3, Math.random() * 6 - 3); if (to != null) { Life.go(st, to, 0.4, 0.95); o.spot = to; } }
+				else if (st.moveTo == null) {
+					Life.gesture(f, k % 3 == 0 ? "spin" : "hop", 14, -1);
+					Duo.later(9, () -> { if (!f.isRemoved()) { Life.at(f, "particle minecraft:splash ~ ~0.1 ~ 0.35 0.05 0.35 0.1 26"); Life.at(f, "particle minecraft:falling_water ~ ~0.5 ~ 0.4 0.2 0.4 0 6"); Life.at(f, "playsound minecraft:entity.player.splash neutral @a[distance=..14] ~ ~ ~ 0.22 1.5"); } });
+				}
+			}
+			default -> { if (Math.hypot(f.getX() - o.spot.x, f.getZ() - o.spot.z) > 0.7 && st.moveTo == null) Life.go(st, o.spot, 0.3, 0.8); }
+		}
+		// (a word, and an answer)
+		if (!x.said && k == 5 && x.p != null && !x.p.isRemoved() && x.p.level() == lv && x.p.distanceTo(f) < 18 && st.lying == 0 && !Chatter.hushed(x.p)) {
+			String what = x.kind.equals("puddles") ? "ot.wet" : Set.of("read", "nap", "clouds").contains(x.kind) ? "ot.rest" : "ot.play";
+			x.said = Words.say(x.p, f, Dangers.word(l.r.key, what), Chatter.Kind.PACK, "happy", "");
+			if (x.said) for (One q : x.who) if (q != o && q.there) { UUID id = x.p.getUUID(); Duo.later(130, () -> { if (!q.l.host.isRemoved() && Life.STATES.get(q.l.host) instanceof Life.S s && s.lying == 0 && x.p.distanceTo(q.l.host) < 18) Words.say(x.p, q.l.host, Dangers.word(q.l.r.key, what), Chatter.Kind.PACK, "happy", ""); }); Ties.closer(id, st, Life.STATES.get(q.l.host), 5); break; }
+		}
+		return true;
+	}
+
+	// ================================================================ each tick
+	/** (Life) */
+	static void run() {
+		for (Play x : List.copyOf(ON)) try {
+			x.who.removeIf(o -> { boolean gone = o.l.host == null || !out(o.l) || o.l.visiting != null; if (gone) { put(o); if (x.has == o) x.has = null; if (x.to == o) x.to = null; } return gone; });
+			if (Life.now % 20 == 0) {
+				long t = x.lv.getServer().overworld().getDefaultClockTime() % 24000L; boolean wet = rain(x.lv, BlockPos.containing(x.mid));
+				if (Life.now > x.until || t > 11900 || x.lv.isThundering() || Rooms.dread(x.lv.getServer(), x.lv) || wet != x.kind.equals("puddles") || !safe(x.lv, x.mid) || x.began < 0 && Life.now - x.since > 1000) x.off = true;
+			}
+			if (x.off || x.who.isEmpty()) { end(x); continue; }
+			if (Life.now % 20 == 0) for (One o : x.who) if (!o.there && Life.STATES.get(o.l.host) instanceof Life.S st) {      // (on the way. It was getting up, or had a shoe to see to, and forgot where it was off to)
+				if (o.l.anchor != null) o.l.anchor.setPos(o.l.host.getX(), o.l.host.getY(), o.l.host.getZ());
+				if (st.moveTo == null && !st.arrived && st.lying == 0 && !Life.busy(st)) { Trips.far(o.l.host, true); Life.go(st, o.spot, 0.4, 0.65); }
+			}
+			if (x.kind.equals("catch") || x.kind.equals("disc")) ball(x);
+			else if (x.kind.equals("rope")) for (One o : x.who) if (o.there) skip(o);
+		} catch (Exception e) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: outside", e); clear(x); ON.remove(x); }
+	}
+	private static void put(One o) { if (o.rope != null) { Props.ALL.remove(o.rope); o.rope.discard(); o.rope = null; } }
+	private static void clear(Play x) { if (x.ball != null) { Props.ALL.remove(x.ball); x.ball.discard(); x.ball = null; } for (One o : x.who) put(o); }
+	private static void end(Play x) {
+		clear(x); ON.remove(x); long day = Rooms.day(x.lv);
+		for (One o : List.copyOf(x.who)) {
+			if (o.l.host == null) continue;
+			if (x.kind.equals("puddles") && o.there && Life.now - x.began > 300 && o.l.h != null && o.l.h.moved && Life.chance(0.33)) { o.l.h.nextSick = day + 1; o.l.h.wetDay = day + 1; Rooms.dirty = true; }
+			if (Life.STATES.get(o.l.host) instanceof Life.S st && st.lying != 0) Life.end(st);
+			Rooms.stop(o.l); Trips.far(o.l.host, false);
+			if (!o.l.scan.cells.contains(o.l.host.blockPosition())) o.l.homing = true;                 // (home, on its own feet)
+		}
+	}
+
+	private static Props.Prop prop(ServerLevel lv, Vec3 at, String model, double scale) {
+		Props.Prop q = new Props.Prop(); q.from = at; q.landed = q.scene = true; q.dur = Integer.MAX_VALUE; q.t0 = Life.now; String s = String.format(java.util.Locale.ROOT, "%.2ff", scale);
+		q.e = Props.spawn(lv, at, "teleport_duration:1,item_display:\"fixed\",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[" + s + "," + s + "," + s + "]}");
+		if (q.e == null) return null;
+		q.e.getSlot(0).set(Props.stack(model)); Props.ALL.add(q); return q;
+	}
+	private static Vec3 hand(One o) { Vec3 h = RoomLife.hands(o.l); double a = Math.toRadians(o.l.host.yBodyRot); return o.l.host.position().add(-Math.sin(a) * h.z, h.y, Math.cos(a) * h.z); }
+	private static void face(One o, Vec3 to, int ticks) { if (Life.STATES.get(o.l.host) instanceof Life.S st) Life.hold(st, Care.toward(o.l.host.position(), to), ticks); }
+
+	/** thrown, and caught; now and then not */
+	private static void ball(Play x) {
+		List<One> in = x.who.stream().filter(o -> o.there && Life.STATES.get(o.l.host) instanceof Life.S st && st.moveTo == null).toList();
+		boolean disc = x.kind.equals("disc");
+		if (x.has == null && x.to == null) {
+			if (in.size() < 2) { if (x.ball != null) x.ball.e.setPos(x.ball.e.position()); return; }
+			x.has = in.get(0); x.at = Life.now + 30;
+			if (x.ball == null) x.ball = prop(x.lv, hand(x.has), disc ? "bm:home_frisbee" : "bm:home_ball", disc ? 0.42 : 0.34);
+		}
+		if (x.ball == null || x.ball.e == null || x.ball.e.isRemoved()) { x.ball = null; x.has = x.to = null; return; }
+		var e = x.ball.e;
+		if (x.to == null) {                                                                             // (in its hands)
+			Vec3 h = hand(x.has); if (e.position().distanceToSqr(h) > 0.0004) e.setPos(h);
+			One next = null; for (One o : in) if (o != x.has && (next == null || Math.random() < 0.5)) next = o;
+			if (next == null) return;
+			if (Life.now == x.at - 14) { face(x.has, next.l.host.position(), 60); }
+			if (Life.now < x.at) return;
+			One o = x.has; Life.gesture(o.l.host, arms(o.l) ? "throw" : "hop", 16, next.l.host.getId());
+			x.to = next; face(next, o.l.host.position(), 80);
+			x.from = h; x.at = Life.now + 5; x.miss = Life.chance(0.13); x.fly = (int) Math.max(12, o.l.host.distanceTo(next.l.host) * (disc ? 5.5 : 4)); x.has = null;
+			return;
+		}
+		int k = Life.now - x.at;
+		if (k < 0) return;
+		if (k == 0) Life.at(e, "playsound minecraft:" + (disc ? "entity.phantom.flap" : "entity.snowball.throw") + " neutral @a[distance=..14] ~ ~ ~ 0.35 " + (disc ? "1.7" : "0.9"));
+		if (k == x.fly - 6 && !x.miss) Life.gesture(x.to.l.host, arms(x.to.l) ? "catch" : "hop", 16, -1);
+		if (k <= x.fly) {
+			double u = k / (double) x.fly; Vec3 end = hand(x.to), way = end.subtract(x.from); double up = disc ? 0.55 + way.horizontalDistance() * 0.05 : 0.7 + way.horizontalDistance() * 0.16;
+			if (x.miss) end = end.add(way.normalize().scale(1.3)).with(net.minecraft.core.Direction.Axis.Y, x.to.l.host.getY() + 0.1);
+			double side = disc ? Math.sin(Math.PI * u) * 0.7 : 0; Vec3 at = x.from.add(end.subtract(x.from).scale(u)).add(-way.z / Math.max(0.1, way.horizontalDistance()) * side, 4 * up * u * (1 - u), way.x / Math.max(0.1, way.horizontalDistance()) * side);      // (a disc curves)
+			e.setPos(at);
+			if (disc) e.setYRot(e.getYRot() + 47);
+			return;
+		}
+		if (x.miss) {
+			if (k == x.fly + 1) { Life.gesture(x.to.l.host, "flinch", 14, -1); Life.at(e, "playsound minecraft:block.grass.step neutral @a[distance=..14] ~ ~ ~ 0.8 1"); for (One o : x.who) if (o != x.to && o.there) Life.gesture(o.l.host, "laugh", 30, -1); }
+			if (k < x.fly + 26) return;
+			Life.gesture(x.to.l.host, "scribble", 12, -1);                                               // (picks it up)
+		} else { Life.at(e, "playsound minecraft:entity.item.pickup neutral @a[distance=..14] ~ ~ ~ 0.3 0.8"); if (Life.chance(0.16)) Life.gesture(x.to.l.host, "cheer", 26, -1); }
+		x.has = x.to; x.to = null; x.at = Life.now + 28 + Rooms.rnd(26);
+	}
+
+	// ================================================================ the rope
+	private static final int TURN = 16;
+	private static void rope(One o, Life.S st) {
+		var f = o.l.host; Vec3 h = RoomLife.hands(o.l); double r = Math.max(0.5, h.y * 1.02);
+		o.rope = prop((ServerLevel) f.level(), f.position().add(0, h.y, 0), "bm:home_rope", r / 0.8125);
+		if (o.rope != null) { o.rope.dir = new Vec3(r / 0.8125, h.y, 0); ((DisplayAccess) o.rope.e).bm$setInterpolation(2); }
+	}
+	/** round it goes, under its feet as it's in the air. Every so often it's a foot too late */
+	private static void skip(One o) {
+		if (o.rope == null || o.rope.e == null || o.rope.e.isRemoved()) return;
+		var f = o.l.host; int k = (Life.now - o.rope.t0) % TURN; var e = o.rope.e;
+		e.setPos(f.getX(), f.getY() + o.rope.dir.y, f.getZ()); if (e.getYRot() != f.yBodyRot) e.setYRot(f.yBodyRot);
+		boolean rest = o.hops < 0;
+		if (k == TURN - 5 && !rest) Life.gesture(f, "hop", 11, -1);
+		if (k == 0) {
+			if (rest) o.hops++;
+			else { if (++o.hops > 9 && Life.chance(0.12)) { o.hops = -3; Life.gesture(f, Life.chance(0.5) ? "laugh" : "flinch", 30, -1); } Life.at(f, "playsound minecraft:block.wool.step neutral @a[distance=..12] ~ ~ ~ 0.5 1.4"); }
+		}
+		if (Life.now % 2 != 0) return;
+		float s = (float) o.rope.dir.x, a = rest ? 0.35f : (float) (Math.PI * 2 * k / TURN);              // (hanging down at 0: that's when it goes under)
+		((DisplayAccess) e).bm$setInterpolationDelay(0);
+		((DisplayAccess) e).bm$setTransformation(new Transformation(new Vector3f(), new Quaternionf().rotateX(a), new Vector3f(s, s, s), new Quaternionf()));
+	}
+}

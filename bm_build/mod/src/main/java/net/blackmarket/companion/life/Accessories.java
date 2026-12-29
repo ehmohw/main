@@ -241,7 +241,7 @@ public final class Accessories {
 		if (dim.equals("the_nether") || dim.equals("the_end")) return null;
 		net.minecraft.core.BlockPos at = f.blockPosition();
 		String bio = lv.getBiome(at).unwrapKey().map(k -> k.identifier().getPath()).orElse("");
-		float temp = lv.getBiome(at).value().getBaseTemperature();
+		float temp = Outfits.high(lv, at) ? 0 : lv.getBiome(at).value().getBaseTemperature();
 		boolean sky = lv.canSeeSky(at.above());
 		boolean day = lv.getDefaultClockTime() % 24000L < 12500L;
 		boolean rain = lv.isRaining();
@@ -534,7 +534,7 @@ public final class Accessories {
 				float snug = key.startsWith("hat_beanie") || key.startsWith("nightcap") ? 12.7f : key.equals("hat_cap") ? 12f : 0;
 				if (snug > 0 && !flatHead) {
 					float[] h = hair(trg.bone, big); float hw = Math.max(h[3] - h[0], h[5] - h[2]);
-					s = hw * 1.07f * 16f / snug; y = h[4] - hw * (key.equals("hat_cap") ? 0.23f : 0.29f); x = -(h[0] + h[3]) / 2f; z = -(h[2] + h[5]) / 2f;
+					s = hw * 1.045f * 16f / snug; y = h[4] - hw * (key.equals("hat_cap") ? 0.31f : 0.29f); x = -(h[0] + h[3]) / 2f; z = -(h[2] + h[5]) / 2f;
 				}
 			}
 			case HAIR -> {

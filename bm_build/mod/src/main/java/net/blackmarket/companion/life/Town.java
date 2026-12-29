@@ -50,7 +50,7 @@ final class Town {
 		if (!dirty || file == null) return;
 		try { Files.createDirectories(file.getParent()); Files.writeString(file, GSON.toJson(data)); dirty = false; } catch (Exception e) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: the household didn't save: {}", e.toString()); }
 	}
-	static void stopping() { Arms.stopping(); ASKED.clear(); Holidays.stopping(); Outlook.stopping(); Tidy.stopping(); Band.stopping(); Nights.stopping(); Tricks.stopping(); Trimmings.stopping(); HomeWear.stopping(); Week.stopping(); Welcome.stopping(); News.stopping(); Habits.stopping(); Size.stopping(); Quiet.stopping(); Zoomies.stopping(); Lounge.stopping(); Care.stopping(); Duo.stopping(); Team.stopping(); March.stopping(); save(); }
+	static void stopping() { Arms.stopping(); ASKED.clear(); Holidays.stopping(); Outlook.stopping(); Outside.stopping(); Tidy.stopping(); Band.stopping(); Nights.stopping(); Tricks.stopping(); Trimmings.stopping(); HomeWear.stopping(); Week.stopping(); Welcome.stopping(); News.stopping(); Habits.stopping(); Size.stopping(); Quiet.stopping(); Zoomies.stopping(); Lounge.stopping(); Care.stopping(); Duo.stopping(); Team.stopping(); March.stopping(); save(); }
 
 	// ------------------------------------------------------------------------------------------------ up with the lark, or not
 	private static final Set<String> LARKS = Set.of("leo", "dennis", "pistachio", "chef", "ava", "lightbringer", "vexis", "capshun", "bender", "gdoodle"), OWLS = Set.of("cecil", "pearlq", "celi", "kw", "nia", "neighbor", "glitch", "henry", "tul", "apo", "keeper", "demo");
@@ -265,7 +265,7 @@ final class Town {
 	}
 
 	// ------------------------------------------------------------------------------------------------ the day
-	private static boolean once(House h, String what, long n) { if (h.did.getOrDefault(what, -1L) == n) return false; h.did.put(what, n); dirty = true; return true; }
+	static boolean once(House h, String what, long n) { if (h.did.getOrDefault(what, -1L) == n) return false; h.did.put(what, n); dirty = true; return true; }
 
 	/** (Life, each second) */
 	static void tick(MinecraftServer s) {
@@ -293,6 +293,7 @@ final class Town {
 			if (t >= 12900 && t < 14600 && h.did.getOrDefault("stars", -1L) != day && !Holidays.up(id) && Life.chance(0.08) && Outlook.stars(p, lv, home, false)) once(h, "stars", day);
 			if (t >= 6000 && t < 10000 && h.did.getOrDefault("band", -1L) != day && Life.chance(0.012)) for (Rooms.Live l : home) if (idle(l) && Band.room(lv, l) && ask(lv, l, "band", 3, null, null)) { once(h, "band", day); break; }
 			if (Life.chance(0.05)) Tricks.choose(lv, home, null);
+			Outside.day(p, lv, home, h, day, t);
 			if (t >= 11500 && t < 14000 && h.did.getOrDefault("ghost", -1L) != day && lv.isRaining() && Life.chance(lv.isThundering() ? 0.12 : 0.012)) { Rooms.Live big = biggest(home); if (big != null && ask(lv, big, "ghost", 4, null, null)) once(h, "ghost", day); }      // (3.7r: a dark and stormy night)
 			boolean breakfast = t >= 1800 && t < 3400, supper = t >= 10300 && t < 11300;
 			if ((breakfast || supper) && h.did.getOrDefault("meal", -1L) != day * 2 + (supper ? 1 : 0)) for (Rooms.Live l : home) if (cook(lv, l)) { once(h, "meal", day * 2 + (supper ? 1 : 0)); break; }
@@ -344,7 +345,7 @@ final class Town {
 	private static boolean say(ServerPlayer p, Life.S st, String s, String face) { st.lookId = p.getId(); st.lookUntil = Life.now + 80; return s != null && Words.say(p, st.f, s, Chatter.Kind.IDLE, face, ""); }
 
 	// ------------------------------------------------------------------------------------------------ /bmcompanion town
-	static final List<String> THINGS = List.of("status", "week", "spa", "teaparty", "sleepover", "bookclub", "danceparty", "manners", "visit", "relax", "pajamas", "arms", "tread", "sockrun", "soar", "dirty", "socks", "tidysocks", "xmas", "halloween", "easter", "thanks", "bday", "newyear", "offseason", "today", "gifts", "present", "trick", "costume", "countdown", "window", "monster", "stars", "sweep", "dust", "cleanwin", "mess", "warm", "band", "usual", "missed", "recall", "pillow", "ghost", "pets", "kin", "kindred", "nails", "zoom", "bounce", "feetup", "tummy", "hair", "blush", "lotion", "cream", "trim", "grow", "teeth", "clean", "loo", "paint", "darts", "spar", "lift", "grill", "size", "trash", "quiet", "wash", "fallout", "makeup", "cheer", "news", "hear", "cook", "project", "birthday", "eve", "gamenight", "tired", "buzz", "ask");
+	static final List<String> THINGS = List.of("status", "week", "spa", "teaparty", "sleepover", "bookclub", "danceparty", "manners", "visit", "relax", "pajamas", "arms", "tread", "sockrun", "soar", "dirty", "socks", "tidysocks", "xmas", "halloween", "easter", "thanks", "bday", "newyear", "offseason", "today", "gifts", "present", "trick", "costume", "countdown", "window", "monster", "stars", "outside", "catch", "frisbee", "jumprope", "outread", "outnap", "clouds", "puddles", "sweep", "dust", "cleanwin", "mess", "warm", "band", "usual", "missed", "recall", "pillow", "ghost", "pets", "kin", "kindred", "nails", "zoom", "bounce", "feetup", "tummy", "hair", "blush", "lotion", "cream", "trim", "grow", "teeth", "clean", "loo", "paint", "darts", "spar", "lift", "grill", "size", "trash", "quiet", "wash", "fallout", "makeup", "cheer", "news", "hear", "cook", "project", "birthday", "eve", "gamenight", "tired", "buzz", "ask");
 	static String now(ServerPlayer p, String what) {
 		UUID id = p.getUUID(); House h = of(id); ServerLevel lv = (ServerLevel) p.level(); long day = Ties.today();
 		List<Life.S> all = Ties.about(p, 16); all.removeIf(s -> !Hearts.known(s.r.key));
@@ -370,6 +371,7 @@ final class Town {
 			case "window" -> { boolean y = false; for (Rooms.Live l : home) if (Life.STATES.get(l.host) instanceof Life.S x && Duo.able(x)) y |= Outlook.gaze(lv, l, x, true); yield y; }
 			case "monster" -> { boolean y = false; for (Rooms.Live l : home) if (Life.STATES.get(l.host) instanceof Life.S x && Duo.able(x)) y |= Outlook.mob(lv, l, x); yield y; }
 			case "stars" -> { boolean y = Outlook.stars(p, lv, home, true); if (y) once(h, "stars", day); yield y; }
+			case "outside", "catch", "frisbee", "jumprope", "outread", "outnap", "clouds", "puddles" -> Outside.start(p, lv, home, switch (what) { case "outside" -> null; case "frisbee" -> "disc"; case "jumprope" -> "rope"; case "outread" -> "read"; case "outnap" -> "nap"; default -> what; });
 			case "pajamas" -> Pajamas.all(p);
 			case "arms" -> { boolean y = false; for (Rooms.Live l : home) y |= Arms.now(l); yield y; }
 			case "relax" -> { boolean y = false; for (Rooms.Live l : home) y |= HomeWear.now(lv, l); yield y; }

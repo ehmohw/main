@@ -375,10 +375,11 @@ def build_beret():
 
 def build_cap():
     b = Builder()
-    b.round(7.6, 10.6, 6.0, 'cobalt', cut=.14); b.round(10.6, 12.2, 5.4, 'cobalt', cut=.24); b.round(12.2, 13.1, 4.0, 'cobalt', cut=.34)
-    b.box(4.8, 8.2, 1.85, 11.2, 11.6, 2.5, 'white'); b.box(6.6, 9.0, 1.6, 9.4, 10.8, 2.0, ('gold', 'ribbon'))
-    b.box(3.0, 7.55, -1.6, 13.0, 8.25, 2.4, 'navy', rot('x', -8, [8, 7.9, 2.4])); b.box(4.2, 7.55, -2.7, 11.8, 8.2, -1.5, 'navy', rot('x', -8, [8, 7.9, 2.4]))      # (the bill, its corners cut)
-    b.box(2.3, 7.5, 13.2, 13.7, 8.6, 13.9, 'navy'); b.box(7.2, 13.0, 7.2, 8.8, 13.6, 8.8, 'white')
+    # (4.4f, the owner: "That hat looks *massive* on Emma's head": a cap's low, and closes over the top of the hair)
+    b.round(7.6, 10.0, 6.0, 'cobalt', cut=.14); b.round(10.0, 11.1, 5.4, 'cobalt', cut=.22); b.round(11.1, 11.6, 4.1, 'cobalt', cut=.34)
+    b.box(5.7, 8.1, 1.88, 10.3, 9.9, 2.5, 'white'); b.box(7.0, 8.5, 1.7, 9.0, 9.5, 2.0, ('gold', 'ribbon'))
+    b.box(3.6, 7.55, -.2, 12.4, 8.05, 2.4, 'navy', rot('x', -8, [8, 7.8, 2.4])); b.box(4.7, 7.56, -1.1, 11.3, 8.0, -.1, 'navy', rot('x', -8, [8, 7.8, 2.4]))      # (the bill, its corners cut)
+    b.box(2.6, 7.5, 13.2, 13.4, 8.3, 13.75, 'navy'); b.box(7.4, 11.5, 7.4, 8.6, 11.9, 8.6, 'white')
     return b.els
 
 

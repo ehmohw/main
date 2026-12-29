@@ -87,7 +87,7 @@ def apply(root):
             for f in glob.glob(A + f'models/item/em_arm{sd}_{o}*.json'):
                 m = rd(f); x = [e for e in m['elements'] if e['to'][1] - e['from'][1] > 5]; c = (x[0]['from'][0] + x[0]['to'][0]) / 2 if x else 8; B = lambda a, y0, y1, k: box((c - a, y0, 8 - a), (c + a, y1, 8 + a), k)
                 els = [B(.94, -1.4, 8.3, 'sk')] + ([B(1.05, 4.6, 8.5, 't'), B(1.36, 5.7, 8.3, 't'), B(1.2, 4.4, 5.2, 'l'), B(1.02, 1.6, 4.6, 't'), B(1.18, 1.0, 2.0, 'l')] if o == 'o1' else [B(1.16, .8, 8.55, 't'), B(1.32, 1.4, 2.6, 't'), B(1.28, -.1, 1.3, 'r')])
-                save(f, m, tuck(els), KEY[o])
+                els.append(F.shoulder('arm' + sd, 5.75 if o == 'o1' else 5.4, 8.24 if o == 'o1' else 8.42, 1.3 if o == 'o1' else 1.1)); save(f, m, tuck(els), KEY[o])
     # her legs, in every shoe there is (shoes_art's twins of them as well): the trousers have some room in them, a crease, and an end
     for f in glob.glob(A + 'models/item/*em_leg[rl]_o[12]*.json'):
         m = rd(f); o = 'o1' if '_o1' in os.path.basename(f) else 'o2'; cloth = 'em3_pants_a' if o == 'o1' else 'em3_jeans'
@@ -107,6 +107,14 @@ def apply(root):
         for sd in 'rl':
             put(f'fit_{q}_em_arm{sd}', rd(A + f'models/item/em_arm{sd}_{o}.json')); m = rd(A + f'models/item/em_leg{sd}_{o}.json'); own = ('em3_pants_a', 'em3_lace_a') if o == 'o1' else ('em3_jeans', 'em3_cuff_b', 'em3_patch_b')
             m['elements'] = [e for e in m['elements'] if m['textures'].get(next(iter(e['faces'].values()))['texture'][1:], '').split('/')[-1] in own]; m['textures'] = {k: v for k, v in m['textures'].items() if v.split('/')[-1] in own or k == 'particle'}; put(f'fitl_{q}_em_leg{sd}', m)
+    # (4.4f: and in by the shoulder with every other sleeve of hers, her own dress's and her pajamas': fits_art.shoulder)
+    for f in glob.glob(A + 'models/item/em_arm[rl]*.json') + glob.glob(A + 'models/item/pj_em_arm[rl]*.json'):
+        nm = os.path.basename(f)[:-5]; m = rd(f)
+        if '_o1' in nm or '_o2' in nm or m.get('credit') == '4.4f': continue
+        tx = lambda e: m['textures'].get(next(iter(e['faces'].values()))['texture'][1:], ''); sl = [e for e in m['elements'] if 'skin' not in tx(e) and 'rotation' not in e and e['to'][1] > 7 and e['to'][0] - e['from'][0] > 1.5 and e['to'][1] - e['from'][1] > 1]
+        if not sl: continue
+        e = max(sl, key=lambda e: e['to'][1]); q = F.shoulder('arm' + nm.split('em_arm')[1][0], max(e['from'][1], e['to'][1] - 2.8), e['to'][1] - .08, min(1.15, (e['to'][2] - e['from'][2]) / 2 - .06)); [v.update(texture=next(iter(e['faces'].values()))['texture']) for v in q['faces'].values()]
+        m['elements'].append(q); m['credit'] = '4.4f'; json.dump(m, open(f, 'w'), separators=(',', ':')); n += 1
     print('emma_casual_art:', n, 'parts')
 
 
