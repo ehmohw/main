@@ -847,7 +847,7 @@ public final class Rooms {
 		Life.S st = Life.state(f);
 		if (st != null) {
 			st.owner = own != null ? own : near;
-			st.flags = (f.isInSittingPose() ? 1 : 0) | (f.isPassenger() ? 2 : 0) | (st.lying != 0 ? 4 | (st.lying == 1 ? 128 : 256) | (Life.now < st.already ? 512 : 0) : 0) | ((l.sat || st != null && st.sat.startsWith("sits/sat")) && l.perch != null ? 1024 : 0) | (f.isNoAi() ? 32 : 0) | (Life.steady(st) || Care.on(st) ? 4 : 0);
+			st.flags = (f.isInSittingPose() ? 1 : 0) | (f.isPassenger() ? 2 : 0) | (st.lying != 0 ? 4 | (st.lying == 1 ? 128 : 256) | (Life.now < st.already ? 512 : 0) : 0) | ((l.sat || st != null && st.sat.startsWith("sits/sat")) && l.perch != null && !Life.STILL_LEGS.contains(l.r.key) ? 1024 : 0) | (f.isNoAi() ? 32 : 0) | (Life.steady(st) || Care.on(st) ? 4 : 0);
 			if (st.lookUntil < Life.now) st.lookId = -1;
 		}
 		// (on its way home: Trips)
@@ -1440,7 +1440,7 @@ public final class Rooms {
 		String line;
 		int said = -1;
 		if (!h.news.isEmpty() && q < 0.75) { said = rnd(h.news.size()); line = with(Objects.requireNonNullElse(Dangers.word(st.r.key, "o.thanks"), ""), "{thing}", the(h.news.get(said))); }
-		else if (!h.wants.isEmpty() && q < 0.88) line = with(Objects.requireNonNullElse(Dangers.word(st.r.key, "o.want"), ""), "{thing}", h.wants.get(rnd(h.wants.size())));
+		// (4.4, the owner: "Don't let followers ask the player for room items while they're in the field": what it would like in its room, it says there)
 		else line = Dangers.word(st.r.key, "o.room");
 		st.lookId = p.getId(); st.lookUntil = Life.now + 100;
 		if (!Words.say(p, st.f, line, Chatter.Kind.IDLE, "happy", "")) return;

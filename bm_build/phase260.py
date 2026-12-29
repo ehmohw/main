@@ -139,7 +139,7 @@ SETTING = re.compile(r'(Companion size|Full size|^Gifts\b|Ophanim|^Form\b|Form: 
 SHORT = {'Take back the Ethereal Gem / Wraithfire Heart': 'Take back the gem / heart', 'Ethereal / Wraithfire Form: on / off': 'Ethereal / Wraithfire form'}
 # (3.0p) followers met outside the roster (phase125.WHO) - their bm:met/ key: (name, colour, the Handbook's hint)
 MET_EXTRA = {'escort': ('The Skiff Escort', '#9ad0ff', 'A Vorn Dreadnought\'s reactor, beaten on an invasion night.')}
-WD_MOVE = ('efm', 'efg', 'pmf', 'pmg')                        # (wardrobe rows that are switches, not looks: phase99.ROWS keys)
+WD_MOVE = ('efm', 'efg', 'pmf', 'pmg', 'frm', 'frg')                        # (wardrobe rows that are switches, not looks: phase99.ROWS keys)
 HOME_W = re.compile(r'^Send (him|her|it|them|.+) home$')
 CALL_W = re.compile(r'^(Call for|Call him over|Call )')
 LAST_W = re.compile(r"(ways$|^Wardrobe$|powers$|^⚙ Settings$)")
@@ -367,10 +367,10 @@ def generate(G):
                      [f'execute store success score #fnt bm.rng if entity @s[tag=bm.fnp_{w}]', f'execute if score #fnt bm.rng matches 1 run tag @s remove bm.fnp_{w}',
                       f'execute if score #fnt bm.rng matches 0 run tag @s add bm.fnp_{w}']))
         slot = S_PX
-        prox = []
+        prox, stay = [], set()                                 # (4.4: a switch pressed here leaves you here, not in the wardrobe it came from)
         gates = {}                                             # (3.0p) slot -> the condition it's shown under (None: always)
         for c, b in wd_rows[w]:
-            prox.append((c, P99.BASE[w], re.sub(r'(?<=[{,])width:\d+', f'width:{FS_W}', with_code(b, B + slot)), slot)); slot += 1
+            prox.append((c, P99.BASE[w], re.sub(r'(?<=[{,])width:\d+', f'width:{FS_W}', with_code(b, B + slot)), slot)); stay.add(slot); slot += 1
         for c, (mm, vs) in sorted(moved[w].items()):
             wds = [words_of(v) for v in vs]
             base = vs[0]
@@ -399,7 +399,7 @@ def generate(G):
             else:
                 obj = None
             rows.append((s, b, [f'scoreboard players set @s bm.menu {mm}', f'scoreboard players set #act bm.pay {c}', f'function bm:{R}'] +
-                         ([f'function bm:p260/fs/open/{w}'] if obj else [])))     # (a switch: the page again, its new state showing)
+                         ([f'function bm:p260/fs/open/{w}'] if obj or s in stay else [])))     # (a switch: the page again, its new state showing)
         rows.append((S_WD, btn([T('Wardrobe ›', col, bold=True)], S_WD, f'{nm}\'s looks.'), [f'function bm:p99/menu/{w}'] if w in P99.BASE else None))
         rows.append((S_BACK, btn([T('« Back', 'gray')], S_BACK, 'The menu you came from.'), [f'function bm:p260/fs/back/{w}']))
         report.setdefault('settings rows', 0)

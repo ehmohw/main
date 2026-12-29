@@ -179,7 +179,7 @@ final class RoomShoes {
 			return sk != null ? sk.name() : "socks";
 		}
 		String sh = footLockShoe(owner, key);
-		return sh.isEmpty() ? "shoes" : switch (sh) { case "sandal" -> "sandals"; case "flip" -> "flip-flops"; case "slipper" -> "slippers"; case "lace" -> "lace-up sandals"; case "loafer" -> "loafers"; case "rain" -> "rain boots"; case "snow" -> "snow boots"; default -> "shoes"; };
+		return sh.isEmpty() ? "shoes" : switch (sh) { case "sandal" -> "sandals"; case "flip" -> "flip-flops"; case "slipper" -> "slippers"; case "lace" -> "lace-up sandals"; case "loafer" -> "loafers"; case "rain" -> "rain boots"; case "snow" -> "snow boots"; case "trek" -> "adventure boots"; default -> "shoes"; };
 	}
 	static int pattern(String owner, String key) { return data.pattern.getOrDefault(owner + "|" + key, 0); }
 	static void setPattern(String owner, String key, int p) { String id = owner + "|" + key; if (p <= 0) data.pattern.remove(id); else data.pattern.put(id, p); dirty = true; }

@@ -275,7 +275,7 @@ public final class Life {
 		if (hovering(f)) fl |= 64;
 		if (st.lying != 0) fl |= st.lying == 1 ? 128 : 256;
 		if (now < st.already) fl |= 512;
-		if (st.edge && st.act.equals("seat") && st.stage >= 1) fl |= 1024;                           // (its legs are over the edge of something: Lounge)
+		if (st.edge && st.act.equals("seat") && st.stage >= 1 && !STILL_LEGS.contains(st.r.key)) fl |= 1024;                           // (its legs are over the edge of something: Lounge)
 		if (Moments.holdingUmbrella(f)) fl |= 2048;                                                 // (holds 3D umbrella upright)
 		if (Moments.holdingLantern(f)) fl |= 4096;                                                  // (holds 3D handheld lantern)
 		if (Moments.umbrellaLeft(f)) fl |= 8192;                                                    // (4.1k: umbrella held in left hand arml)
@@ -316,6 +316,9 @@ public final class Life {
 		TamableAnimal f = st.f;
 		return f.isNoAi() || held(st);
 	}
+
+	/** (4.4, the owner: "Some followers playfully kick their feet when sitting on a block, though it doesn't suit their personality (such as Democratus, Leo, etc)") */
+	static final java.util.Set<String> STILL_LEGS = java.util.Set.of("leo", "demo", "ashur", "sovereign", "apo", "omega", "kw", "vexis", "keeper", "cecil", "lightbringer", "bones", "dennis", "tul", "pearlq", "ratking", "chef", "count");
 
 	static boolean hovering(TamableAnimal f) {
 		if (server == null || f.entityTags().contains(Rooms.PET) && !Soar.up(f)) return false;      // (at home she's on her feet)

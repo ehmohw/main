@@ -57,20 +57,32 @@ public final class Footwear {
 		String biome = lv.getBiome(at).unwrapKey().map(k -> k.identifier().getPath()).orElse("");
 		float temp = lv.getBiome(at).value().getBaseTemperature();
 		if (male) {
+			if (rough(lv, at)) return "";
 			if (temp < 0.15f) return "snow";
 			if (lv.isRaining() && Moments.exposedToRain(lv, at)) return "rain";
 			if (biome.contains("beach") || temp >= 1.2f) return "loafer";
 			return "";
 		}
-		if (biome.contains("beach")) return key.equals("ava") || key.equals("pearlq") ? "sandal" : "flip";
+		if (rough(lv, at)) return "trek";
 		if (temp < 0.15f) return key.equals("celi") ? "" : "snow";
 		if (lv.isRaining() && Moments.exposedToRain(lv, at)) return "rain";
-		if (temp >= 1.2f) {
-			String id = who + "|" + key;
-			List<String> open = RoomShoes.data.lace.contains(id) ? List.of("sandal", "flip", "lace") : List.of("sandal", "flip");
-			return open.get(Math.floorMod((int) (Ties.today() * 17L + key.hashCode()), open.size()));
-		}
-		return "";
+		if (!airy(lv, at, biome, temp)) return "";
+		if (biome.contains("beach")) return key.equals("ava") || key.equals("pearlq") ? "sandal" : "flip";
+		// (4.4, the owner: "In appropriate biomes give all female followers a chance to change into open-toed shoes": hot places nearly always, mild ones on about two days in five, each on her own days)
+		int day = Math.floorMod((int) (Ties.today() * 31L + key.hashCode() * 13L + biome.hashCode()), 100);
+		return day < (temp >= 1.2f ? 85 : temp >= 0.7f ? 42 : 20) ? openToeChoice(who, key) : "";
+	}
+	/** 4.4: a place for boots, not toes: the Nether, the End, the pack's own dungeons, and deep underground */
+	static boolean rough(ServerLevel lv, BlockPos at) {
+		if (lv.dimension() != net.minecraft.world.level.Level.OVERWORLD) return true;
+		return at.getY() < lv.getSeaLevel() - 12 && lv.getBrightness(net.minecraft.world.level.LightLayer.SKY, at.above()) == 0;
+	}
+	/** a place for open toes: up in the open air, dry, by day or a warm evening, nothing nasty about */
+	private static boolean airy(ServerLevel lv, BlockPos at, String biome, float temp) {
+		if (rough(lv, at) || lv.isRaining() && lv.getBiome(at).value().hasPrecipitation() || Rooms.dread(lv.getServer(), lv)) return false;
+		if (at.getY() < lv.getSeaLevel() - 6 || lv.getBrightness(net.minecraft.world.level.LightLayer.SKY, at.above()) < 8) return false;
+		for (String no : new String[] { "deep_dark", "dripstone", "sulfur", "swamp", "dark_forest", "pale_garden", "peaks", "windswept", "grove", "slope", "taiga", "snow", "frozen", "ice", "ocean" }) if (biome.contains(no) && !biome.contains("mangrove")) return false;
+		return temp >= 0.5f && (temp >= 1.2f || lv.getDefaultClockTime() % 24000L < 13000L);
 	}
 	/** Returns the follower's daily open-toed shoe pick (heavily weighted toward flip-flops; sandals and unlocked lace-up sandals also in rotation). */
 	private static String openToeChoice(String who, String key) {
@@ -341,7 +353,7 @@ public final class Footwear {
 		fs.dropPuffAt = Life.now + 75;
 	}
 	private static boolean hasUnderSock(String state, String key, String legM) {
-		return state != null && (state.isEmpty() || state.equals("snow") || state.equals("rain")) && under(key, legM) != null;
+		return state != null && (state.isEmpty() || state.equals("snow") || state.equals("rain") || state.equals("trek")) && under(key, legM) != null;
 	}
 	static boolean isOpenToe(String state) {
 		return "sandal".equals(state) || "flip".equals(state) || "lace".equals(state);
@@ -719,7 +731,7 @@ public final class Footwear {
 			if (arr.state.equals("__socks")) of(l).next = Math.max(of(l).next, Life.now + 140 + Rooms.rnd(200));
 		} else {
 			HOME_SHOE.put(id, arr.state);
-			if (!arr.state.equals("snow") && !arr.state.equals("rain") && RoomShoes.data.open.contains(id) && (arr.state.isEmpty() || !Rack.away(id, arr.state))) {
+			if (!arr.state.equals("snow") && !arr.state.equals("rain") && !arr.state.equals("trek") && RoomShoes.data.open.contains(id) && (arr.state.isEmpty() || !Rack.away(id, arr.state))) {
 				RoomShoes.data.worn.put(id, arr.state);
 				RoomShoes.dirty = true;
 			}

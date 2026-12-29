@@ -118,8 +118,13 @@ def generate(G):
     d = G.FUNCS['p138/apo/dress']
     d.insert(0, 'execute as @e[type=minecraft:item_display,tag=bm.apsel,tag=bm.app_wingr] run data merge entity @s {transformation:{scale:[0f,0f,0f]}}')
     d.insert(0, 'execute as @e[type=minecraft:item_display,tag=bm.apsel,tag=bm.app_wingl] run data merge entity @s {transformation:{scale:[0f,0f,0f]}}')
-    d += [f'execute if score #af bm.rng matches 10.. as @e[type=minecraft:item_display,tag=bm.apsel,tag=bm.app_{w}] run data merge entity @s '
-          f'{{start_interpolation:0,interpolation_duration:6,transformation:{{scale:[{ws}f,{ws}f,{ws}f]}}}}' for w in ('wingr', 'wingl')]
+    # (4.4, the owner: "his ethereal/wraithfire wings don't shrink to match his companion size": put on at the size he is. #acz: his host has the companion size's tag - as him, or as you with #me your pid)
+    d += ['scoreboard players set #acz bm.rng 0', 'execute if entity @s[type=minecraft:wolf,tag=bm.apcz] run scoreboard players set #acz bm.rng 1',
+          'execute unless entity @s[type=minecraft:wolf] as @e[type=minecraft:wolf,tag=bm.appet,tag=bm.apcz] if score @s bm.pid = #me bm.pid run scoreboard players set #acz bm.rng 1']
+    for z, k_ in ((0, 1.0), (1, P131.CSZ)):
+        v = round(ws * k_, 4)
+        d += [f'execute if score #af bm.rng matches 10.. if score #acz bm.rng matches {z} as @e[type=minecraft:item_display,tag=bm.apsel,tag=bm.app_{w}] run data merge entity @s '
+              f'{{start_interpolation:0,interpolation_duration:6,transformation:{{scale:[{v}f,{v}f,{v}f]}}}}' for w in ('wingr', 'wingl')]
 
     # ---- what the forms do: his blows (as the foe struck; the wolf tagged bm.apme2), and every second about him
     fn('p144/hit', ['scoreboard players set #af bm.rng 0',

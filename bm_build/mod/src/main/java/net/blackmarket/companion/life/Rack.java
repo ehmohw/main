@@ -32,7 +32,7 @@ final class Rack {
 	private static final String[] ORDER = { "", "sandal", "flip", "slipper", "lace" };
 	private static final String[] ORDER_MALE = { "", "loafer", "slipper", "rain", "snow" };
 	private static String[] order(String owner, String key) { return Barefoot.isMaleFoot(owner, key) ? ORDER_MALE : ORDER; }
-	private static final Map<String, String> CALLED = Map.of("", "Shoes", "sandal", "Sandals", "flip", "Flip-Flops", "slipper", "Slippers", "lace", "Lace-Up Sandals", "loafer", "Loafers", "rain", "Rain Boots", "snow", "Snow Boots");
+	private static final Map<String, String> CALLED = Map.ofEntries(Map.entry("trek", "Adventure Boots"), Map.entry("", "Shoes"), Map.entry("sandal", "Sandals"), Map.entry("flip", "Flip-Flops"), Map.entry("slipper", "Slippers"), Map.entry("lace", "Lace-Up Sandals"), Map.entry("loafer", "Loafers"), Map.entry("rain", "Rain Boots"), Map.entry("snow", "Snow Boots"));
 	/** how long somebody can keep them, and how much walking shows: in ticks, and in seconds on its feet */
 	private static final long KEPT = 6000; private static final int[] TREAD = { 120, 420, 1000 };
 	private static final class Stood { String kind, leg; int mud; BlockPos rack; int slot; final Props.Prop[] shoe = new Props.Prop[2]; Interaction box; }

@@ -82,7 +82,7 @@ char('leo', V(NB + 'guitar', 1.05, 0.05), wet='fine', loves=['minecraft:cooked_c
      pet=['Ha. Alright, alright.', '(he ruffles your hair right back)', 'Steady there.'],
      love=['Cooked cod! Just like the barracks used to make. Thank you.'], like=['A {item}. I\'ll put it to good use.'], meh=['A {item}? ...Thank you, I suppose.'],
      hate=['I\'d sooner eat my boot.'], fetch=['You dropped this. Keep your kit together.'],
-     idle=['A knight\'s first duty is to keep watch.', 'Stay sharp. Don't drop your guard.', 'The Kingdom will rise. I believe that.',
+     idle=['A knight\'s first duty is to keep watch.', 'Stay sharp. Don\'t drop your guard.', 'The Kingdom will rise. I believe that.',
            '(he checks the edge of his trident)', 'Stay sharp. Quiet is when they come.'],
      spot=['Good ground here. Defensible.'], days=['{days} days in your service. An honor.'], bond=['{level}. I\'d say so.'],
      portal=['Through the breach - with you.'], sun=['(he rests against his shield, eyes half-closed)'], seat=['A moment\'s rest.'],
@@ -314,9 +314,9 @@ char('pearlq', V(NB + 'iron_xylophone', 1.3, 0.12), loves=['minecraft:cake'], li
      low=['Don\'t you die, I\'d have to do paperwork.', 'Stay back, darling, I\'ve got a crown and I\'m not afraid to use it.'],
      kill=['Monsters! Alright, everybody behind me!', 'Did you see that? Swung like a sailor!'], rain=['Rain! Splash with me!'], cold=['Brrr! Feels like a winter squall out here.'],
      dance=['Dance with me! I insist!', '(she twirls and nearly falls over)'], bed=['Night! I\'ll be "in council".'], morning=['Is it lunchtime? It feels like lunchtime.'],
-     pet=['Hah, easy there — I'm supposed to be the regent!', '(she giggles)', 'More!'],
-     love=['Cake! Now you're speaking my language — thank you!'], like=['Ooh, a {item}! Snack time!'], meh=['A {item}? Is it edible?'], hate=['Dried kelp? Tastes like old rigging rope. No thanks.'],
-     fetch=['Found a thing! Is it yours? It\'s yours now.'], idle=['Don\'t tell the court I was here.', 'A crown is just a very heavy hat, hon.', 'Some days I miss the open deck. ...Still, someone's gotta run the place.',
+     pet=['Hah, easy there — I\'m supposed to be the regent!', '(she giggles)', 'More!'],
+     love=['Cake! Now you\'re speaking my language — thank you!'], like=['Ooh, a {item}! Snack time!'], meh=['A {item}? Is it edible?'], hate=['Dried kelp? Tastes like old rigging rope. No thanks.'],
+     fetch=['Found a thing! Is it yours? It\'s yours now.'], idle=['Don\'t tell the court I was here.', 'A crown is just a very heavy hat, hon.', 'Some days I miss the open deck. ...Still, someone\'s gotta run the place.',
                                                              'Is it lunchtime yet?'],
      spot=['Our secret spot! I won\'t tell the court.'], days=['{days} days! Let\'s have a party.'], bond=['{level}! I\'ll make it a royal decree.'], portal=['Wheee!'],
      sun=['(she sunbathes, crown tipped over her eyes)'], seat=['A throne! Sort of!'], wave=['Yoo-hoo!'], cheer=['Hooray!'], hello=['{other}! Darling!'])
@@ -609,7 +609,7 @@ scene('sisters', ['pearlq', 'ava'], [
     (86, 0, 'say', 'Then float with some STYLE.'), (88, 0, 'g', 'spin', 20), (120, 1, 'g', 'laugh', 30), (122, 1, 'say', 'You haven\'t changed a bit.'),
     (160, 0, 'say', 'Never will, darling.'), (162, 0, 'face', 'happy', 40)])
 scene('twirl_lesson', ['pearlq', 'emma'], [
-    (0, 0, 'look', 1), (2, 0, 'say', 'Emma, hon — keep your footing like you're on a rolling deck. Watch.'), (4, 0, 'g', 'spin', 24), (44, 1, 'say', 'Like this? Like THIS?'),
+    (0, 0, 'look', 1), (2, 0, 'say', 'Emma, hon — keep your footing like you\'re on a rolling deck. Watch.'), (4, 0, 'g', 'spin', 24), (44, 1, 'say', 'Like this? Like THIS?'),
     (46, 1, 'g', 'spin', 20), (68, 1, 'g', 'spin', 20), (92, 1, 'g', 'flinch', 12), (94, 1, 'say', 'Whoa - dizzy - '), (120, 0, 'g', 'laugh', 30),
     (122, 0, 'say', 'Perfect! You get that from me.')])
 scene('royal_family', ['ava', 'pearlq', 'emma'], [

@@ -279,7 +279,7 @@ if PHASE2:
     R297.lore()
 
 OUT = None
-VERSION2 = 'v4.3c'                               # (the phase-2 version: the load message, pack.mcmeta, BUTTON_CODES.md)
+VERSION2 = 'v4.4a'                               # (the phase-2 version: the load message, pack.mcmeta, BUTTON_CODES.md)
 FUNCS = {}
 
 
@@ -1650,6 +1650,7 @@ def build(out_dir):
         print('3.3c: 26.4\'s lists put to work - %d effects bosses shrug off, %d blocks mobs walk round' % __import__('phase298').generate(sys.modules[__name__]))
         print('3.4a: follower life - %d followers, %d duo and trio scenes, %d lines (the Companion reads bm:life/roster)' % __import__('phase299').generate(sys.modules[__name__]))
         print('3.5s: the Gem of Chaos, the pack\'s half - %d looks at the Tailor\'s, %d bonds' % R301.generate(sys.modules[__name__]))      # (last: after phase282's card, phase290's wheel)
+        print('4.4: an operator\'s switches - %d lines ask them' % __import__('phase303').generate(sys.modules[__name__]))      # (/bmcompanion switch)
     useitem.generate(sys.modules[__name__])
     R129.check(sys.modules[__name__])                     # 2.76: no menu button is shadowed by an earlier route
     if hasattr(sys.modules[__name__], 'HELP_BUILDER'): FUNCS['admin/help'] = HELP_BUILDER()      # 2.29: lists every admin command

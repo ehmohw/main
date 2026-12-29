@@ -9,7 +9,7 @@ THE NETHER
     there and the forge is lit for good: everyone who fought gets Hellstars, Ember Scales and a Heartstone. A lit forge TEMPERS:
     right-click it holding anything that wears out, with 2 Hellstars on you - it's unbreakable from then on. (Wake him again
     whenever you like, for the spoils.)
-  THE ERUPTION - the Nether's own event (there's no night down there to call it one): every so often, for four minutes, the
+  THE ERUPTION - the Nether's own event (there's no night down there to call it one): every so often, for a minute, the
     Nether boils - ash and rumbling, lava bombs crashing down round you (watch for the rings), magma cubes spilling out, and
     HELLSTARS falling ten times as often. Ride it out and you're paid in Ember Scales, a Hellstar, maybe a Heartstone.
 THE END (out past the dragon's island)
@@ -40,8 +40,8 @@ import phase160 as P160
 
 HC, VC, SKY = '#ff6a1a', '#c27dff', '#ffe8a0'
 holds = lambda i: f'*[minecraft:custom_data~{{bm:"{i}"}}]'
-ERU_SECS, ERU_ODDS, ERU_CD = 240, 20, 600          # an eruption: four minutes; a 1-in-20 roll each minute; ten minutes' rest after
-VST_SECS, VST_ODDS, VST_CD = 240, 20, 600
+ERU_SECS, ERU_ODDS, ERU_CD = 60, 500, 7200          # an eruption: one minute; a 1-in-500 roll each minute; two hours' rest after (4.4, the owner: "incredibly rare ... they're a bit annoying and last far too long")
+VST_SECS, VST_ODDS, VST_CD = 60, 500, 7200
 STAR_ODDS, STAR_STORM = 150, 12                    # per player, per second: a star falls nearby (1 in 150; in an event 1 in 12)
 HEART_CAP = 3
 END_SAFE = R22.END_SAFE

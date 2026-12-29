@@ -30,6 +30,10 @@ def setup():
              f'With the Ethereal Gem or the Wraithfire Heart in him: show the form, or hide it - his own colours, and every power the gem gives kept.',
              [(None, 'no gem / heart in him', 'dark_gray'), (on(eth), 'Ethereal: on', ETH_C), (on(wf), 'Wraithfire: on', WR_C),
               (hid(eth), 'Ethereal: hidden (powers kept)', 'gray'), (hid(wf), 'Wraithfire: hidden (powers kept)', 'gray')], f'frm/{w}/t'))
+        # (4.4, the owner: "I can't take back an ethereal gem/wraithfire heart from Apophiss, nor is the toggle for his ethereal form ... in the same place as for other followers": these three gave it back only to a sneaking, empty hand)
+        P99.ROWS[w].append(
+            (code + 1, 'frg', 'Give back the gem / heart', WR_C, f'{NAME[w]} hands back the Ethereal Gem or the Wraithfire Heart - and is himself again.',
+             [(None, 'nothing held', 'dark_gray'), (on(eth), 'the Ethereal Gem', ETH_C), (on(wf), 'the Wraithfire Heart', WR_C)] + ([(on('1..9'), 'an elemental gem', WR_C)] if w != 'apo' else []), f'frm/{w}/take'))
 
 
 def generate(G):
@@ -52,6 +56,16 @@ def generate(G):
                           f'execute if score @s {fo} matches 0 if score @s {el} matches {eth} run ' + say(f'{nm} shows his Ethereal Form again.', ETH_C),
                           f'execute if score @s {fo} matches 0 if score @s {el} matches {wf} run ' + say(f'{nm} burns with his Wraithfire Form again.', WR_C)] +
            redress[w] + [f'function bm:p99/menu/{w}'])
+        me = 'scoreboard players operation #me bm.pid = @s bm.pid'
+        # (theirs of the click also turn a sit back, that a click had begun: not from a menu)
+        back = {'cecil': ['function bm:p69/give_back', 'scoreboard players set @s bm.cpel 0', me, 'scoreboard players set #el bm.rng 0', 'function bm:p46/pet/dress',
+                          'execute as @e[type=minecraft:wolf,tag=bm.cecilpet] if score @s bm.pid = #me bm.pid run scoreboard players set @s bm.cpch 0',
+                          say('Cecil coughs up the gem and hands it back. "Fine. Poison it is - my favorite anyway."', '#b48cff')],
+                'kw': ['function bm:p79/el/give_back', 'scoreboard players set @s bm.kxel 0', me, 'scoreboard players set #el bm.rng 0',
+                       'execute as @e[type=minecraft:wolf,tag=bm.kxpet] if score @s bm.pid = #me bm.pid at @s run function bm:p79/el/apply',
+                       say('KillerWatt sparks the gem back out into your hand - green and gold again.', '#74d462')],
+                'apo': ['function bm:p144/take']}[w]
+        fn(f'frm/{w}/take', [f'execute unless score @s {el} matches 1.. run return run function bm:frm/{w}/none'] + back + [f'function bm:p99/menu/{w}'])
         fn(f'frm/{w}/none', [say(f'{nm} has no Ethereal Gem or Wraithfire Heart in him to show or hide.', 'gray'), f'function bm:p99/menu/{w}'])
 
     # ---- CECIL: p46/pet/dress (as you, #el the element) - the wolf keeps #el for his powers (its first line); the look reads #el 0

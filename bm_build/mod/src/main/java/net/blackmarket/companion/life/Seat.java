@@ -80,7 +80,7 @@ public final class Seat {
 	}
 
 	// ------------------------------------------------------------------------------------------------ a part's other models
-	private static final Set<String> OTHER = Set.of("waist", "unshod", "polish", "sandal", "flip", "slipper", "lace", "loafer", "rain", "snow", "sock", "stripe", "fuzzy", "long", "holey", "stirrup", "casual", "casualw", "relax", "relaxw");   // [feet]
+	private static final Set<String> OTHER = Set.of("waist", "unshod", "polish", "sandal", "flip", "slipper", "lace", "loafer", "rain", "snow", "trek", "sock", "stripe", "fuzzy", "long", "holey", "stirrup", "casual", "casualw", "relax", "relaxw");   // [feet]
 	private static final Map<String, Boolean> HAS = new HashMap<>();
 	/** (they're in the pack in this very jar, or they're not) */
 	static boolean has(String model) { return HAS.computeIfAbsent(model, m -> Seat.class.getResource("/resourcepacks/blackmarket/assets/bm/items/" + m + ".json") != null); }

@@ -280,7 +280,7 @@ SOVEREIGN = dict(pre='ds_', **{
             parts={'head': _sov_e_head, 'chest': _sov_e_chest}),
     W: dict(tex={'ds_red': dict(ramp=['#1aa8d8', '#8af4ff', '#ffffff'], L=14), 'ds_eye': dict(ramp=['#5ae6ff', '#ffffff'], L=15),
                  'ds_beye': dict(ramp=['#5ae6ff', '#ffffff'], L=15), 'ds_heart': dict(ramp=['#5ae6ff', '#ffffff'], L=15),
-                 'ds_membrane': dict(ramp=['#03070b', '#0c2836', '#1a6a84'], L=6), 'ds_horn': dict(ramp=['#05090d', '#14303c', '#3ad0ea'], L=8),
+                 'ds_membrane': dict(ramp=['#03101a', '#0e4860', '#2ad0f0', '#b8faff'], L=8), 'ds_wbone': dict(ramp=['#0a141c', '#1c4456', '#3ad0ea'], L=7), 'ds_horn': dict(ramp=['#05090d', '#14303c', '#3ad0ea'], L=8),
                  'ds_chain': dict(ramp=['#0a5a78', '#3ad0ea', '#c8fcff'], L=12), 'ds_glass': dict(ramp=['#1aa8d8', '#c8fcff'], L=14),
                  'ds_edge': dict(ramp=['#0a141c', '#1a3442'], flatten=0.9)},
             parts={'head': _sov_w_head, 'chest': _sov_w_chest}),
@@ -733,8 +733,8 @@ for _f, _g in ((E, True), (W, False)):
     BENDER[_f]['parts']['body'] = _plus(BENDER[_f]['parts']['body'], _collar(_g))
     BENDER[_f].update(outfit=(), eyes={'bd_face': dict(sel='dark', thr=0.3, box=(0.0, 0.0, 0.5, 0.45), L=6)})
     CAPSHUN[_f].update(outfit=('mz_t_', 'mz_sk_'), eyes={'mz_face': dict(sel='fill', fill=((0.37, 0.36), (0.63, 0.36)))})
-    SOVEREIGN[_f].update(outfit=('ds_plate', 'ds_edge', 'ds_dark', 'ds_iron', 'ds_chain', 'ds_red', 'ds_horn', 'ds_glass', 'ds_grip', 'ds_heart', 'ds_visor')
-                         if _g else ('ds_red', 'ds_chain', 'ds_glass', 'ds_heart'),
+    SOVEREIGN[_f].update(outfit=('ds_plate', 'ds_edge', 'ds_dark', 'ds_iron', 'ds_chain', 'ds_red', 'ds_horn', 'ds_glass', 'ds_grip', 'ds_heart', 'ds_visor', 'ds_membrane', 'ds_wbone')
+                         if _g else ('ds_red', 'ds_chain', 'ds_glass', 'ds_heart', 'ds_membrane', 'ds_wbone', 'ds_horn'),      # (4.4, the owner: "wing textures don't update to go with his ethereal/wraithfire look")
                          eyes={'ds_eye': dict(sel='hue', hue=(0.92, 0.08), L=14), 'ds_beye': dict(sel='hue', hue=(0.92, 0.12), L=14)})
     KEEPER[_f].update(outfit=('kb_robe', 'kb_hood', 'kb_lining', 'kb_brd', 'kb_gold', 'kb_rim', 'kb_tier', 'kb_wing', 'kb_bonds', 'kb_inner', 'kb_light', 'kb_ray'),
                       eyes={'kb_eyes': dict(sel='hue', hue=(0.15, 0.6), L=12)})

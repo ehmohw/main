@@ -98,7 +98,7 @@ public final class FollowerAI {
 		g.bm$goals().addGoal(5, new net.blackmarket.companion.life.Life.Walk(f));   // (3.4a: where its own life takes it - a seat, a fetch, a scene)
 		g.bm$goals().addGoal(5, new net.blackmarket.companion.life.Life.Stay(f));   // (3.4f: in a scene, on its spot - not back to you mid-line)
 		g.bm$goals().addGoal(6, new net.blackmarket.companion.life.March.Go(f));    // (its own place beside you, on the road)
-		g.bm$goals().addGoal(7, new FollowOwnerGoal(f, 1.0, 6.0f, 2.5f));
+		g.bm$goals().addGoal(7, new FollowOwnerGoal(f, 1.0, 5.0f, 2.5f));
 		g.bm$goals().addGoal(8, new SpaceGoal(f));                // (3.5h: step aside via normal pathfinding if overlapping another follower)
 		g.bm$goals().addGoal(9, new CalmFaceOwnerGoal(f));        // (3.5q: keep idle host yaw smoothly aligned with owner instead of spinning randomly 360°)
 		g.bm$goals().addGoal(10, new LookAtPlayerGoal(f, Player.class, 10.0f));
@@ -167,16 +167,16 @@ public final class FollowerAI {
 			e -> Followers.isPackFollower(e) && e.isAlive() && e.getOwner() == owner
 				&& !e.isOrderedToSit() && !e.isInSittingPose() && !e.isPassenger() && e.getTarget() == null && Crew.post(e) == null);
 		int count = group.size();
-		if (count < 2) return null;
+		if (count < 2 && net.blackmarket.companion.life.March.wide(f) <= 1.1) return null;
+		// (4.4: each has as much of the fan behind you as its own body takes, and stands as far off as it needs to: a big one isn't in your face)
 		group.sort(java.util.Comparator.comparingInt(net.minecraft.world.entity.Entity::getId));
-		int idx = group.indexOf(f);
-		if (idx < 0) return null;
-		double step = Math.min(44.0, 220.0 / count);
-		double offsetDeg = (idx - (count - 1) / 2.0) * step;
-		double rad = Math.toRadians(owner.getYRot() + 180.0 + offsetDeg);
-		double dist = count > 5 ? 3.2 : 2.6;
-		double tx = owner.getX() - Math.sin(rad) * dist;
-		double tz = owner.getZ() + Math.cos(rad) * dist;
+		double all = 0, mine = 0, deep = 2.6;
+		for (TamableAnimal e : group) { double r = net.blackmarket.companion.life.March.wide(e); if (e == f) mine = all + r + 0.35; all += 2 * r + 0.7; }
+		if (!group.contains(f)) return null;
+		deep = Math.max(deep, Math.max(all / Math.toRadians(230), net.blackmarket.companion.life.March.near(f) + 0.4));
+		double rad = Math.toRadians(owner.getYRot() + 180.0) + (mine - all / 2) / deep;
+		double tx = owner.getX() - Math.sin(rad) * deep;
+		double tz = owner.getZ() + Math.cos(rad) * deep;
 		return walkable(level, f, tx, owner.getY(), tz);
 	}
 
@@ -195,7 +195,7 @@ public final class FollowerAI {
 
 	/** 3.5h: PERSONAL SPACE - when standing idle and overlapping a lower-ID follower, calmly walk ~1.9 blocks aside via vanilla PathNavigation */
 	static final class SpaceGoal extends net.minecraft.world.entity.ai.goal.Goal {
-		static final double MIN = 1.5, STEP = 1.9;
+		static final double GAP = 0.45;
 		static final double[] FAN = { 0, 35, -35, 70, -70, 110, -110 };
 		final TamableAnimal f;
 		int cooldown;
@@ -211,21 +211,35 @@ public final class FollowerAI {
 			if (!f.isAlive() || f.isOrderedToSit() || f.isInSittingPose() || f.isPassenger() || f.isNoAi()
 				|| f.getTarget() != null || Crew.post(f) != null || f.entityTags().contains("bm.lfh")
 				|| !f.getNavigation().isDone()) return false;
+			double me = net.blackmarket.companion.life.March.wide(f);
+			// (4.4: first of all, off YOU: a big one stood where its body's round your head, and you couldn't see)
+			if (f.getOwner() instanceof net.minecraft.server.level.ServerPlayer p && p.level() == level && !p.isPassenger() && Math.abs(p.getY() - f.getY()) < 3) {
+				double need = net.blackmarket.companion.life.March.near(f) - 0.5, dx = f.getX() - p.getX(), dz = f.getZ() - p.getZ(), d = Math.hypot(dx, dz);
+				if (me > 0.9 && d < need) {
+					double a0 = d < 0.05 ? Math.toRadians(p.getYRot() - 90) : Math.atan2(dz, dx);
+					for (double deg : FAN) {
+						double a = a0 + Math.toRadians(deg);
+						net.minecraft.world.phys.Vec3 cand = walkable(level, f, p.getX() + Math.cos(a) * (need + 0.6), f.getY(), p.getZ() + Math.sin(a) * (need + 0.6));
+						if (cand != null) { dest = cand; return true; }
+					}
+				}
+			}
 			TamableAnimal closer = null;
-			double best = MIN * MIN;
-			for (TamableAnimal o : level.getEntitiesOfClass(TamableAnimal.class, f.getBoundingBox().inflate(MIN + 0.5),
+			double best = 1e9, step = 1.9;
+			for (TamableAnimal o : level.getEntitiesOfClass(TamableAnimal.class, f.getBoundingBox().inflate(6),
 					e -> e != f && e.isAlive() && e.getId() < f.getId() && Followers.isPackFollower(e) && !e.isPassenger())) {
 				if (Math.abs(o.getY() - f.getY()) > 1.5) continue;
 				double dx = f.getX() - o.getX(), dz = f.getZ() - o.getZ();
 				double d2 = dx * dx + dz * dz;
-				if (d2 < best) { best = d2; closer = o; }
+				double want = Math.min(1.5, 0.5 * (me + net.blackmarket.companion.life.March.wide(o)) + GAP + 0.4) + Math.max(0, me + net.blackmarket.companion.life.March.wide(o) - 1.6) * 0.8;
+				if (d2 < want * want && d2 < best) { best = d2; closer = o; step = want + 0.4; }
 			}
 			if (closer == null) { cooldown = 10; return false; }
 			double dx = f.getX() - closer.getX(), dz = f.getZ() - closer.getZ();
 			double baseAng = (dx * dx + dz * dz < 1e-4) ? ((f.getId() * 2.399963229728653) % (Math.PI * 2)) : Math.atan2(dz, dx);
 			for (double deg : FAN) {
 				double a = baseAng + Math.toRadians(deg);
-				double tx = closer.getX() + Math.cos(a) * STEP, tz = closer.getZ() + Math.sin(a) * STEP;
+				double tx = closer.getX() + Math.cos(a) * step, tz = closer.getZ() + Math.sin(a) * step;
 				net.minecraft.world.phys.Vec3 cand = walkable(level, f, tx, f.getY(), tz);
 				if (cand == null) continue;
 				boolean busy = false;

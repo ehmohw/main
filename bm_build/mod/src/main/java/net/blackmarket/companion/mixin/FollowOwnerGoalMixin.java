@@ -41,8 +41,14 @@ public abstract class FollowOwnerGoalMixin {
 	private void bmcompanion$hurry(CallbackInfo ci) {
 		if (owner == null || !Followers.isPackFollower(tamable)) return;
 		double d = tamable.distanceTo(owner);
-		double k = d > 6.0 ? 1.0 + Math.min(0.8, (d - 6.0) / 10.0) : 1.0;
+		double k = 1.0 + Math.max(0, Math.min(1.1, (d - 4.0) / 8.0));
 		navigation.setSpeedModifier(speedModifier * k);
+	}
+
+	/** 4.4: a big one stops where its body isn't round you */
+	@Inject(method = "canContinueToUse", at = @At("RETURN"), cancellable = true)
+	private void bmcompanion$room(org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<Boolean> cir) {
+		if (cir.getReturnValue() && owner != null && Followers.isPackFollower(tamable) && net.blackmarket.companion.life.March.wide(tamable) > 0.9 && tamable.distanceTo(owner) < net.blackmarket.companion.life.March.near(tamable)) cir.setReturnValue(false);
 	}
 
 	/** At home its owner's a stand nobody sees (life/Rooms), and following it was most of the gliding about: whatever they were at held them to it, and this walked them back to the stand, a tick of each. (The room has its own tether) */

@@ -489,6 +489,7 @@ def palette(k, el, tex_name, kind):
 
 
 EYE = {ETH: ['#3a0e7a', '#8a3ef0', '#d8b0ff', '#fbf2ff'], WR: ['#063a52', '#16a8d0', '#8af4ff', '#f0ffff']}
+IRIS = {ETH: ['#4a10a8', '#7a26ee', '#a04cff', '#cf9aff'], WR: ['#07506e', '#0f9cc8', '#2ed4f4', '#9af6ff']}      # (4.4, the owner: "Celi's eyes don't turn purple in ethereal form": the light half of an iris came out as white as the eye round it)
 
 
 def eye_paint(im, el, sel='dark', thr=0.3, hue=None, box=None, fill=None, L=0):
@@ -528,7 +529,7 @@ def eye_paint(im, el, sel='dark', thr=0.3, hue=None, box=None, fill=None, L=0):
         lo_, hi_ = Lm[m].min(), Lm[m].max()
         t = (Lm - lo_) / max(0.05, hi_ - lo_)
         t = 0.25 + 0.75 * t if sel != 'fill' else np.full(Lm.shape, 0.72)
-        rgb = np.where(m[..., None], _ramp(EYE[el], t), rgb)
+        rgb = np.where(m[..., None], _ramp((IRIS if sel == 'hue' else EYE)[el], t), rgb)
     o = np.concatenate([np.clip(rgb, 0, 1), al[..., None]], -1)
     return Image.fromarray((o * 255 + 0.5).astype('uint8'), 'RGBA')
 
