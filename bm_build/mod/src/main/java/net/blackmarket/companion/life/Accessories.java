@@ -222,6 +222,10 @@ public final class Accessories {
 		if (atTick != null && Life.now - atTick < 20 && Life.now >= atTick) return BIO_CACHE.get(f);
 		BIO_AT.put(f, Life.now);
 		Map<String, String> computed = computeBiomeWear(f, lv);
+		if (computed != null) {
+			Crew.Info i = Crew.info(f); var o = f.getOwnerReference(); String owner = o == null ? null : o.getUUID().toString();
+			if (i != null) computed.keySet().removeIf(k -> Rooms.keeps(owner, i.key(), k));
+		}
 		BIO_CACHE.put(f, computed);
 		return computed;
 	}
@@ -256,7 +260,8 @@ public final class Accessories {
 		}
 		if (bio.contains("dappled_forest")) {
 			out.put(Slot.HAT.id, "hat_beret");
-			out.put(Slot.SCARF.id, "scarf_forest_cape");
+			// (a cape or a pack: never both)
+			if (Math.floorMod(Ties.today() + ci.key().hashCode(), 2) == 0) { out.put(Slot.SCARF.id, "scarf_forest_cape"); return out; }
 			out.put(Slot.BACK.id, (ci.key().equals("emma") || ci.key().equals("ava") || ci.key().equals("celi") || ci.key().equals("pearlq")) ? "back_picnic" : "back_satchel");
 			return out;
 		}
@@ -284,10 +289,33 @@ public final class Accessories {
 	private static Map<String, String> effectiveWorn(TamableAnimal f) {
 		Map<String, String> base = wornOf(f);
 		Map<String, String> bio = biomeWear(f);
-		if (bio == null || bio.isEmpty()) return base;
-		Map<String, String> merged = base == null ? new HashMap<>() : new HashMap<>(base);
-		merged.putAll(bio);
-		return merged;
+		return together(f, base, bio);
+	}
+	private static boolean cloak(String k) { return "scarf_royal_cloak".equals(k) || "scarf_forest_cape".equals(k); }
+	/** 4.4, the owner: "some accessories interfere with others (such as a scarf/cape clipping into a backpack)": what goes with what. What you've put on it yourself comes first; then what the place asks for, where there's room.
+	 *  A cloak and a pack don't share a back; nothing in the hair under a hat; no necklace under a scarf; and neither pack nor cloak where there are wings */
+	private static Map<String, String> together(TamableAnimal f, Map<String, String> base, Map<String, String> bio) {
+		if ((base == null || base.isEmpty()) && (bio == null || bio.isEmpty())) return base;
+		Map<String, String> m = new HashMap<>();
+		if (base != null) m.putAll(base);
+		if (bio != null) for (var e : bio.entrySet()) {
+			String k = e.getKey(), v = e.getValue();
+			if (k.equals(Slot.BACK.id) && base != null && cloak(base.get(Slot.SCARF.id))) continue;
+			if (k.equals(Slot.SCARF.id) && cloak(v) && base != null && base.containsKey(Slot.BACK.id)) continue;
+			m.put(k, v);
+		}
+		if (m.containsKey(Slot.BACK.id) && cloak(m.get(Slot.SCARF.id))) m.remove(Slot.SCARF.id);
+		if (m.containsKey(Slot.HAT.id)) m.remove(Slot.HAIR.id);
+		if (m.containsKey(Slot.SCARF.id)) m.remove(Slot.NECK.id);
+		if ((m.containsKey(Slot.BACK.id) || cloak(m.get(Slot.SCARF.id))) && winged(f)) { m.remove(Slot.BACK.id); if (cloak(m.get(Slot.SCARF.id))) m.remove(Slot.SCARF.id); }
+		return m;
+	}
+	/** has it wings out, as it is now (Emma in her forms, say)? */
+	private static boolean winged(TamableAnimal f) {
+		var b = Bodies.of(f); Roster.F r = Roster.of(f);
+		if (b == null || r == null) return false;
+		for (Display d : b.parts) if (d instanceof Display.ItemDisplay i && !d.isRemoved() && Roster.role(r, d) instanceof String q && q.startsWith("wing") && !i.getSlot(0).get().isEmpty() && net.blackmarket.companion.mixin.DisplayAccess.bm$transformation(d.getEntityData()).scale().x() > 0.05f) return true;
+		return false;
 	}
 
 	/** 4.1f: True when this follower is currently wearing a visible hat (explicit or dynamic biome hat). */
@@ -403,8 +431,7 @@ public final class Accessories {
 		Map<String, String> base = worn.get(owner + "|" + i.key());
 		Map<String, String> bio = biomeWear(f);
 		Map<String, String> m;
-		if (bio == null || bio.isEmpty()) m = base;
-		else { m = base == null ? new HashMap<>() : new HashMap<>(base); m.putAll(bio); }
+		m = together(f, base, bio);
 		if (m == null || m.isEmpty()) return made;
 		Life.S st = Life.STATES.get(f);
 		for (var e : m.entrySet()) {
@@ -430,7 +457,6 @@ public final class Accessories {
 		if (slot == Slot.BACK && lying) return true;
 		if (slot == Slot.BUDDY && lying) return true;
 		if (slot == Slot.SCARF && lying && (key.equals("scarf_royal_cloak") || key.equals("scarf_forest_cape"))) return true;
-		if (slot == Slot.SCARF && (key.equals("scarf_royal_cloak") || key.equals("scarf_forest_cape")) && Life.hovering(f)) return true;
 		return false;
 	}
 
@@ -547,6 +573,18 @@ public final class Accessories {
 			default -> s = 0.5f;
 		}
 
+		float rx = 0;
+		if (r.kind.equals("quad")) {                                                             // (4.4, the owner: "Bender's backpack accessories are placed on his butt (lol)": what's behind somebody who stands is on top of somebody who walks on four)
+			float fwd = frontZ - backZ;
+			switch (slot) {
+				case BACK -> { rx = 90; s = Math.max(0.26f, Math.min(0.8f, wx * 1.0f)); y = topY + 0.012f; z = cz + fwd * 0.10f; }
+				case NECK -> { s = Math.max(0.2f, Math.min(0.52f, wx * 0.72f)); y = topY - hy * 0.30f; z = frontZ + 0.012f; }
+				case SCARF -> { boolean ck = cloak(key); rx = ck ? 72 : 48; s = wx / 0.60f; y = ck ? topY - 0.02f : topY - hy * 0.12f; z = frontZ - (ck ? 0.05f : 0.02f); }
+				case WAIST -> { rx = 90; s = Math.max(wx / 0.60f, hy / 0.44f); y = (topY + botY) / 2f; z = cz - fwd * 0.12f; }
+				case BUDDY -> { x = cx; y = topY + s * 0.46f; z = cz + fwd * 0.05f; }
+				default -> { }
+			}
+		} else if (slot == Slot.BACK && ON.get(f) instanceof Map<Slot, On> w && w.containsKey(Slot.SCARF)) { z -= 0.035f; y -= 0.05f; }      // (over a scarf's knot)
 		ItemDef def = ALL.get(key);
 		ItemStack it = Props.stack(def != null ? def.itemModel() : "bm:acc_" + key);
 		CompoundTag t = new CompoundTag();
@@ -556,8 +594,15 @@ public final class Accessories {
 		t.putFloat("y", y);
 		t.putFloat("z", z);
 		t.putFloat("s", s);
+		if (rx != 0) t.putFloat("rx", rx);
 		CustomData.set(DataComponents.CUSTOM_DATA, it, t);
 
+		// (4.4: the same piece on the same bone, which has only changed its look - sat down, another form, another coat: it's fitted again where it is. It was taken off and a new one put on, and was gone for a moment each time)
+		if (ON.get(f) instanceof Map<Slot, On> have && have.get(slot) instanceof On h && h.key.equals(key) && h.bone == trg.bone && h.p != null && h.p.e != null && !h.p.e.isRemoved()) {
+			h.look = String.valueOf(trg.bone.getSlot(0).get().get(DataComponents.ITEM_MODEL));
+			h.p.e.getSlot(0).set(it);
+			return h.p.e;
+		}
 		On o = new On();
 		o.key = key;
 		o.bone = trg.bone;
@@ -623,6 +668,7 @@ public final class Accessories {
 					}
 					continue;
 				}
+				if (slot == Slot.SCARF && active != null && active.get(Slot.BACK) instanceof On bk) bk.look = "";      // (its pack sits differently over a scarf)
 				boolean affectsRegalia = slot == Slot.HAT || slot == Slot.HAIR || slot == Slot.SCARF || slot == Slot.BACK || slot == Slot.NECK;
 				if (o != null) {
 					if (o.p != null) o.p.discard();
@@ -799,6 +845,7 @@ public final class Accessories {
 			a.add(Hearts.btn(Component.literal(s.label + (has ? " •" : "")).withColor(s.color),
 				"Browse " + s.label.toLowerCase(java.util.Locale.ROOT) + " for " + name + ".", CODE + 10 + s.ordinal(), 200));
 		}
+		if (Rooms.fieldMode(l.r.owner, l.r.key) == Rooms.FM_SMART) a.add(Hearts.btn(Component.literal("What changes by itself...").withColor(0x9AE0C8), "Out with you, " + name + " dresses for the weather and the place. Choose what's left as you put it: hats, scarves, packs, glasses, shoes...", CODE + 60, 200));
 		int allWorn = total + (gl != null ? 1 : 0);
 		if (allWorn > 0) {
 			a.add(Hearts.btn(Component.literal("Take all accessories off (" + allWorn + ")").withColor(0xFF9A9A), "Remove all worn accessories and glasses from " + name + ".", CODE + 3, 200));
@@ -813,6 +860,24 @@ public final class Accessories {
 			List.of(new PlainMessage(Component.literal(status).withColor(0xD8D8D8), 300)),
 			List.of()
 		);
+		p.openDialog(Holder.direct(new MultiActionDialog(common, a, Optional.of(new ActionButton(new CommonButtonData(Component.literal("Close"), 150), Optional.empty())), 2)));
+	}
+
+	/** the kinds of thing that change by themselves, out with you: id, words */
+	private static final String[][] CHANGES = { { "hat", "Hats" }, { "hair", "Hair accents" }, { "scarf", "Scarves & cloaks" }, { "back", "Backpacks" }, { "waist", "Belt charms" }, { "glasses", "Sunglasses" }, { "shoes", "Shoes" }, { "clothes", "Outfit" } };
+	private static void choices(ServerPlayer p, Rooms.Live l) {
+		PAGE.put(p.getUUID(), l.id);
+		String name = l.info().name();
+		List<ActionButton> a = new ArrayList<>();
+		for (int i = 0; i < CHANGES.length; i++) {
+			if (CHANGES[i][0].equals("shoes") && !Barefoot.goes(l.r.key) || CHANGES[i][0].equals("clothes") && !HomeWear.has(l.r.key) && !l.r.key.equals("ava")) continue;
+			boolean keep = Rooms.keeps(l.r.owner, l.r.key, CHANGES[i][0]);
+			a.add(Hearts.btn(Component.literal(CHANGES[i][1] + ": ").append(Component.literal(keep ? "as I put them" : "by itself").withColor(keep ? 0xFFE08A : 0x8AE08A)), keep ? "Left exactly as you've chosen. Press to let them change with the weather and the place." : "Changes with the weather and the place. Press to have it left as you've chosen.", CODE + 61 + i, 200));
+		}
+		a.add(Hearts.btn(Component.literal("The same for everybody").withColor(0x9AD0FF), "Every follower of yours with a room: the same choices as " + name + ".", CODE + 75, 200));
+		a.add(Hearts.btn(Component.literal("← Back to Accessories").withColor(0xFFD098), "Return to accessory categories.", CODE + 1, 200));
+		var common = new CommonDialogData(Component.literal(name + ": what changes by itself").withColor(l.info().color()), Optional.empty(), true, false, DialogAction.CLOSE,
+			List.of(new PlainMessage(Component.literal("Out with you, on Smart. What's marked \"as I put them\" stays on, or stays off, wherever you go.").withColor(0xD8D8D8), 300)), List.of());
 		p.openDialog(Holder.direct(new MultiActionDialog(common, a, Optional.of(new ActionButton(new CommonButtonData(Component.literal("Close"), 150), Optional.empty())), 2)));
 	}
 
@@ -862,6 +927,12 @@ public final class Accessories {
 		int n = c - CODE;
 		Slot tab = TAB.getOrDefault(p.getUUID(), Slot.HAT);
 		if (n <= 1) { hub(p, l); return true; }
+		if (n == 60) { choices(p, l); return true; }
+		if (n > 60 && n <= 60 + CHANGES.length) { String c0 = CHANGES[n - 61][0]; Rooms.keeps(l.r.owner, l.r.key, c0, !Rooms.keeps(l.r.owner, l.r.key, c0)); BIO_AT.clear(); syncSoon = true; choices(p, l); return true; }
+		if (n == 75) {
+			for (Rooms.Room o : Rooms.rooms()) if (o.owner.equals(l.r.owner)) for (String[] x : CHANGES) Rooms.keeps(o.owner, o.key, x[0], Rooms.keeps(l.r.owner, l.r.key, x[0]));
+			BIO_AT.clear(); syncSoon = true; p.sendOverlayMessage(Component.literal("The same for all of them, then.").withColor(0x9AD0FF)); choices(p, l); return true;
+		}
 		if (n >= 10 && n < 10 + Slot.values().length) {
 			page(p, l, Slot.values()[n - 10]);
 			return true;

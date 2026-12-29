@@ -169,7 +169,7 @@ public final class Eyewear {
 					var oref = f.getOwnerReference();
 					String owner = oref == null ? null : oref.getUUID().toString();
 					String dim = lv.dimension().identifier().getPath();
-					if (ci != null && owner != null && Rooms.isSmart(owner, ci.key()) && !dim.equals("the_nether") && !dim.equals("the_end")) {
+					if (ci != null && owner != null && Rooms.isSmart(owner, ci.key()) && !Rooms.keeps(owner, ci.key(), "glasses") && !dim.equals("the_nether") && !dim.equals("the_end")) {
 						var bioHolder = lv.getBiome(f.blockPosition());
 						String bio = bioHolder.unwrapKey().map(k -> k.identifier().getPath()).orElse("");
 						float temp = bioHolder.value().getBaseTemperature();

@@ -301,7 +301,7 @@ public final class HomeWear {
 		if (fm == Rooms.FM_OFF) return false;
 		String mode = Rooms.wear(owner, key);
 		if (mode.equals("off")) return false;
-		if (fm == Rooms.FM_MANUAL) return mode.equals("on") || WAS_ON.contains(owner + "|" + key);
+		if (fm == Rooms.FM_MANUAL || Rooms.keeps(owner, key, "clothes")) return mode.equals("on") || WAS_ON.contains(owner + "|" + key);
 		if (fm == Rooms.FM_ALWAYS) return true;
 		// FM_SMART: battle-ready in the Nether/End, during Dread Night, or in cold/snowy biomes (< 0.15f); casual on warm beaches for Leo & Celi
 		if (lv != null) {

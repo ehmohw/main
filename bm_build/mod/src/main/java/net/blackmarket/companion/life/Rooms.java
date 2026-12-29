@@ -85,7 +85,7 @@ public final class Rooms {
 	// ------------------------------------------------------------------------------------------------ what's kept with the world
 	static final class Room { String dim, owner, ownerName, key; int x, y, z, no; transient int outSince, backSince; }
 	static final class Home { long placed = Long.MIN_VALUE; float placedYaw; long broomPos = Long.MIN_VALUE; float broomYaw; String awayGiftFrom = ""; long awayGiftPos = Long.MIN_VALUE; final Set<String> down = new HashSet<>(); final Map<String, String> spots = new HashMap<>(); boolean starred; String theme = "", noTree = "", noLights = "", decked = "", lately = ""; long warmDay = -1, hourDay = -1, setDay = -1, metDay = -1; boolean missed; final Set<String> warmBy = new HashSet<>(); final int[] hours = new int[8]; final long[] hourLast = { -1, -1, -1, -1, -1, -1, -1, -1 }; Size.Was size; String quiet = ""; long quietTill, quietDay = -1; boolean quietYou, handsOff, shutIn; List<Diary.Page> book = new ArrayList<>(); long giftBox; int giftSlot = -1; String giftId = ""; int hobbyDays, hobbyStage; long hobbyReal = -1, wallDay = -1, overDay = -10; long sickDay = -1, nextSick = -1, stayDay = -1, doorDay = -10; final Map<String, String> pets = new LinkedHashMap<>(); boolean caged; long askDay = -10; long box, callDay = -1; int calls; String seenId; int best; long visitDay = -1; boolean moved; Map<String, Long> taken = new HashMap<>(); Set<String> put = new HashSet<>(), shown = new HashSet<>(), kinds = new HashSet<>(), feared = new HashSet<>(), noted = new HashSet<>(), talked = new HashSet<>(); List<String> news = new ArrayList<>(), wants = new ArrayList<>(); long noteDay = -1, treatDay = -1; String treat, seen; }
-	static final class Data { Map<String, Room> rooms = new HashMap<>(); Map<String, Home> homes = new HashMap<>(); Map<String, Integer> main = new HashMap<>(), fieldMode = new HashMap<>(); Map<String, String> at = new HashMap<>(), wear = new HashMap<>(); Set<String> wearIn = new HashSet<>(), fieldInstant = new HashSet<>(); }
+	static final class Data { Map<String, Room> rooms = new HashMap<>(); Map<String, Home> homes = new HashMap<>(); Map<String, Integer> main = new HashMap<>(), fieldMode = new HashMap<>(); Map<String, String> at = new HashMap<>(), wear = new HashMap<>(); Set<String> wearIn = new HashSet<>(), fieldInstant = new HashSet<>(); Map<String, Set<String>> keeps = new HashMap<>(); }
 	private static Data data = new Data();
 	private static Path file;
 	static boolean dirty;
@@ -226,6 +226,15 @@ public final class Rooms {
 	}
 	static boolean isManual(String owner, String key) { return owner != null && fieldMode(owner, key) == FM_MANUAL; }
 	static boolean isSmart(String owner, String key) { return owner != null && fieldMode(owner, key) == FM_SMART; }
+	/** 4.4, the owner: "Please add new options so I can disable specific categories of accessories from being worn, while others can still dynamically change. For example, locking hat changes, but still allowing followers to
+	 *  change shoes or glasses in the field": what this one leaves as you've put it (Accessories.choices has the list), whatever the weather or the place */
+	static boolean keeps(String owner, String key, String what) { return owner != null && data.keeps != null && data.keeps.getOrDefault(owner + "|" + key, Set.of()).contains(what); }
+	static void keeps(String owner, String key, String what, boolean on) {
+		if (data.keeps == null) data.keeps = new HashMap<>();
+		Set<String> k = data.keeps.computeIfAbsent(owner + "|" + key, x -> new HashSet<>());
+		if (on) k.add(what); else k.remove(what);
+		dirty = true;
+	}
 	static boolean fieldImmersive(String owner, String key) { return owner == null || !data.fieldInstant.contains(owner + "|" + key); }
 	static void fieldImmersive(String owner, String key, boolean on) {
 		if (owner == null) return;

@@ -50,8 +50,9 @@ public final class Footwear {
 		if (key.equals("keeper") || !Barefoot.wearer(key) || !RoomShoes.hasRack(who, key)) return "";
 		int fm = Rooms.fieldMode(who, key);
 		boolean male = Barefoot.isMaleFoot(who, key);
-		if (fm == Rooms.FM_MANUAL || fm == Rooms.FM_OFF) {
-			String cur = fm == Rooms.FM_MANUAL ? RoomShoes.data.worn.getOrDefault(who + "|" + key, "") : "";
+		boolean keep = fm == Rooms.FM_MANUAL || Rooms.keeps(who, key, "shoes");
+		if (keep || fm == Rooms.FM_OFF) {
+			String cur = keep ? RoomShoes.data.worn.getOrDefault(who + "|" + key, "") : "";
 			return male && isOpenToe(cur) ? "loafer" : cur;
 		}
 		String biome = lv.getBiome(at).unwrapKey().map(k -> k.identifier().getPath()).orElse("");
@@ -265,7 +266,7 @@ public final class Footwear {
 	private static String wantField(ServerLevel lv, TamableAnimal f, String who, String key) {
 		if (!RoomShoes.hasRack(who, key)) return "";
 		int fm = Rooms.fieldMode(who, key);
-		if (fm == Rooms.FM_MANUAL || fm == Rooms.FM_OFF) return fm == Rooms.FM_MANUAL ? RoomShoes.data.worn.getOrDefault(who + "|" + key, "") : "";
+		if (fm == Rooms.FM_MANUAL || fm == Rooms.FM_OFF || Rooms.keeps(who, key, "shoes")) return fm != Rooms.FM_OFF ? RoomShoes.data.worn.getOrDefault(who + "|" + key, "") : "";
 		if (!RoomShoes.disabled() && ownRoom(lv, f, who, key) != null) {
 			if (RoomShoes.footLocked(who, key)) {
 				String lm = RoomShoes.footLockState(who, key);
