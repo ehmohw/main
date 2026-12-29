@@ -80,7 +80,7 @@ public final class Seat {
 	}
 
 	// ------------------------------------------------------------------------------------------------ a part's other models
-	private static final Set<String> OTHER = Set.of("waist", "unshod", "polish", "sandal", "flip", "slipper", "lace", "loafer", "rain", "snow", "trek", "sock", "stripe", "fuzzy", "long", "holey", "stirrup", "casual", "casualw", "relax", "relaxw");   // [feet]
+	private static final Set<String> OTHER = Set.of("waist", "unshod", "polish", "sandal", "flip", "slipper", "lace", "loafer", "rain", "snow", "trek", "sock", "stripe", "fuzzy", "long", "holey", "stirrup", "casual", "casualw", "relax", "relaxw", "pj");   // [feet]
 	private static final Map<String, Boolean> HAS = new HashMap<>();
 	/** (they're in the pack in this very jar, or they're not) */
 	static boolean has(String model) { return HAS.computeIfAbsent(model, m -> Seat.class.getResource("/resourcepacks/blackmarket/assets/bm/items/" + m + ".json") != null); }
@@ -165,7 +165,7 @@ public final class Seat {
 			if (body == null) continue;
 			if (pack && st.r.key.equals("emma") && !f.isPassenger()) ground(level, f, body, s, w);
 			String m = plain(body);
-			if (m.isEmpty() || !has("waist_" + m)) { if (s != null && s.body != null) { SAT.remove(f); up(f, s); } continue; }     // (trousers)
+			if (m.isEmpty() || !has("waist_" + m) || Pajamas.on(f)) { if (s != null && s.body != null) { SAT.remove(f); up(f, s); } continue; }     // (trousers)
 			if (s == null) { s = new Sit(); s.since = now; s.lastYaw = p != null ? st.satYaw : body.getYRot(); SAT.put(f, s); }
 			s.body = body;
 			if (pack && w < 0.3f) continue;

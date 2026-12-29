@@ -26,7 +26,7 @@ public final class Handover {
 
 	static final double NEAR = 16;
 	private record Come(ServerPlayer p, String key, Rooms.Live l, TamableAnimal host, Vec3 at, float yaw, int tick, int lying) {}
-	static final class Stay { Rooms.Live l; Vec3 at; float yaw; int tick; List<Entity> old = new ArrayList<>(); TamableAnimal now; }
+	static final class Stay { TamableAnimal from; Rooms.Live l; Vec3 at; float yaw; int tick; List<Entity> old = new ArrayList<>(); TamableAnimal now; }
 	private record Gone(int at, Runnable go) {}
 	private static final List<Come> COMING = new ArrayList<>();
 	static final List<Stay> STAYING = new ArrayList<>();
@@ -66,6 +66,7 @@ public final class Handover {
 			var fb = body(level, f); var hb = body(level, c.host);
 			HomeWear.freshCurrent(level, hb, c.l); HomeWear.freshCurrent(level, fb, c.l);
 			Footwear.carryFromHome(c.l.r.owner, c.key, c.host, f, hb, fb);   // [feet]
+			Pajamas.called(c.host, f, fb, c.lying != 0);
 			// (asleep: the one that comes is asleep too, in the same bed, till everybody's been told so; and then it wakes)
 			Life.S st = c.lying == 0 ? null : Life.state(f);
 			int at = level.getServer().getTickCount() + (st == null ? 1 : 8);
@@ -79,7 +80,7 @@ public final class Handover {
 			for (Entity d : body(level, f)) Arrivals.show(d, at);
 			// (its crown and its robe: on this one from the start, and off with the other's as that one goes)
 			List<Entity> robes = net.blackmarket.companion.body.Regalia.of(c.host); net.blackmarket.companion.body.Regalia.hold(robes);
-			robes.addAll(Accessories.hold(c.host));
+			robes.addAll(Accessories.hold(c.host)); robes.addAll(Pajamas.hold(c.host));
 			for (Entity d : net.blackmarket.companion.body.Regalia.now(f)) Arrivals.show(d, at);
 			Eyewear.now(f, p.getUUID().toString());
 			for (Entity d : Accessories.now(f, p.getUUID().toString(), body(level, f))) Arrivals.show(d, at);
@@ -105,7 +106,7 @@ public final class Handover {
 		HomeWear.freshArrived(level, s.old, l.r.owner, l.r.key);
 		Footwear.freshArrived(s.old, l.r.owner, l.r.key);   // [feet]
 		List<Entity> robes = net.blackmarket.companion.body.Regalia.of(f); net.blackmarket.companion.body.Regalia.hold(robes); s.old.addAll(robes);
-		s.old.addAll(Accessories.hold(f));
+		s.old.addAll(Accessories.hold(f)); s.old.addAll(Pajamas.hold(f)); s.from = f;
 		if (f.tickCount > 2400 && Barefoot.goes(l.r.key)) FootSteps.sore(l.r.owner, l.r.key);   // [feet]
 		STAYING.add(s);
 		quiet = Life.now + 2;
@@ -118,7 +119,7 @@ public final class Handover {
 		Stay s = new Stay();
 		s.l = l; s.at = l.host.position(); s.yaw = l.host.yBodyRot; s.tick = Life.now;
 		s.old.addAll(body(level, l.host)); List<Entity> robes = net.blackmarket.companion.body.Regalia.of(l.host); net.blackmarket.companion.body.Regalia.hold(robes); s.old.addAll(robes);
-		s.old.addAll(Accessories.hold(l.host));
+		s.old.addAll(Accessories.hold(l.host)); s.old.addAll(Pajamas.hold(l.host)); s.from = l.host;
 		for (Entity d : s.old) d.addTag("bm.lfp");
 		quiet = Life.now + 2;
 		Rooms.undress(l);
@@ -129,7 +130,7 @@ public final class Handover {
 	static void settled(Stay s, TamableAnimal now) {
 		s.now = now;
 		if (now != null) Duo.later(1, () -> { if (now.isAlive()) net.blackmarket.companion.body.Regalia.now(now); });      // (once it's known for the resident: Rooms.lord)
-		if (now != null && now.level() instanceof ServerLevel level) { put(level, now, s.at, s.yaw); var b = body(level, now); Accessories.now(now, s.l.r.owner, b); HomeWear.freshCurrent(level, b, s.l); Footwear.freshCurrent(b, s.l.r.owner, s.l.r.key, now); }   // [feet]
+		if (now != null && now.level() instanceof ServerLevel level) { put(level, now, s.at, s.yaw); var b = body(level, now); if (s.from != null) Pajamas.home(s.from, now, b); Accessories.now(now, s.l.r.owner, b); HomeWear.freshCurrent(level, b, s.l); Footwear.freshCurrent(b, s.l.r.owner, s.l.r.key, now); }   // [feet]
 		LATER.add(new Gone(Life.now + (now == null ? 0 : 3), () -> { for (Entity e : s.old) if (!e.isRemoved()) e.discard(); STAYING.remove(s); }));
 	}
 

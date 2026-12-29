@@ -155,13 +155,13 @@ public final class Chase {
 			want = want.add(right.scale(inp.right() ? 0.65 : -0.65));
 		}
 		if (want.lengthSqr() > 1e-4) {
-			double maxSpeed = 0.50;
+			double maxSpeed = 0.70;                                          // (4.4, the owner: "a bit more speed")
 			double len = want.length();
 			if (len > 1.0) want = want.scale(1.0 / len);
 			want = want.scale(maxSpeed);
 		}
 		if (inp.jump()) {
-			want = new Vec3(want.x, Math.max(want.y, 0.34), want.z);
+			want = new Vec3(want.x, Math.max(want.y, 0.44), want.z);
 		}
 		if (want.y > 0 && !lv.noBlockCollision(f, f.getBoundingBox().move(0, 0.28, 0))) {
 			want = new Vec3(want.x, 0, want.z);

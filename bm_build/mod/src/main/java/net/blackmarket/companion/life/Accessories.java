@@ -295,6 +295,11 @@ public final class Accessories {
 	/** 4.4, the owner: "some accessories interfere with others (such as a scarf/cape clipping into a backpack)": what goes with what. What you've put on it yourself comes first; then what the place asks for, where there's room.
 	 *  A cloak and a pack don't share a back; nothing in the hair under a hat; no necklace under a scarf; and neither pack nor cloak where there are wings */
 	private static Map<String, String> together(TamableAnimal f, Map<String, String> base, Map<String, String> bio) {
+		if (Pajamas.on(f)) {                                                                       // (in its pajamas: a nightcap, and nothing else; and a coat of the same for whoever goes on four)
+			Crew.Info i = Crew.info(f); Map<String, String> m = new HashMap<>();
+			if (i != null) for (Slot q : new Slot[] { Slot.HAT, Slot.BACK }) { String k = (q == Slot.HAT ? "nightcap_" : "pjcoat_") + i.key(); if (Seat.has("acc_" + k)) { ALL.computeIfAbsent(k, x -> new ItemDef(x, q, "Pajamas", 0xFFFFFF, null)); m.put(q.id, k); } }
+			return m;
+		}
 		if ((base == null || base.isEmpty()) && (bio == null || bio.isEmpty())) return base;
 		Map<String, String> m = new HashMap<>();
 		if (base != null) m.putAll(base);
@@ -336,6 +341,7 @@ public final class Accessories {
 	}
 	public static boolean suppressesCape(Entity e) {
 		if (!(e instanceof TamableAnimal f)) return false;
+		if (Pajamas.on(f)) return true;
 		Map<String, String> m = effectiveWorn(f);
 		return m != null && (m.containsKey(Slot.SCARF.id) || m.containsKey(Slot.BACK.id));
 	}
@@ -447,6 +453,7 @@ public final class Accessories {
 	private static boolean hidden(TamableAnimal f, Life.S st, Slot slot, String key) {
 		boolean lying = st != null && st.lying != 0;
 		if (slot == Slot.HAT) {
+			if (key.startsWith("nightcap_")) return false;
 			if (lying || Holidays.dressed(f)) return true;
 			for (Rooms.Live l : Rooms.LIVE.values()) if (l.host == f && Week.masked(l)) return true;
 		}
@@ -454,7 +461,7 @@ public final class Accessories {
 			if (Holidays.dressed(f)) return true;
 			for (Rooms.Live l : Rooms.LIVE.values()) if (l.host == f && Week.masked(l)) return true;
 		}
-		if (slot == Slot.BACK && lying) return true;
+		if (slot == Slot.BACK && lying && !key.startsWith("pjcoat_")) return true;
 		if (slot == Slot.BUDDY && lying) return true;
 		if (slot == Slot.SCARF && lying && (key.equals("scarf_royal_cloak") || key.equals("scarf_forest_cape"))) return true;
 		return false;
@@ -626,6 +633,7 @@ public final class Accessories {
 	}
 
 	private static boolean syncSoon = true;
+	static boolean redo(TamableAnimal f) { BIO_AT.remove(f); return syncSoon = true; }
 
 	/** (Life, every tick) keep every worn accessory attached, synced across form/outfit changes, and cleaned up on despawn (4.1e: throttled to 2Hz unless dirty) */
 	static void tick() {
@@ -845,6 +853,7 @@ public final class Accessories {
 			a.add(Hearts.btn(Component.literal(s.label + (has ? " •" : "")).withColor(s.color),
 				"Browse " + s.label.toLowerCase(java.util.Locale.ROOT) + " for " + name + ".", CODE + 10 + s.ordinal(), 200));
 		}
+		if (Pajamas.has(l.r.key)) { boolean pj = Pajamas.yours(l.r.owner, l.r.key); a.add(Hearts.btn(Component.literal("Pajamas: " + (pj ? "on" : "off")).withColor(0xC8B8FF), pj ? "Back into its own clothes." : "Into its pajamas, now. For five to ten minutes; or till you say so, where its outfit's locked. (It puts them on for bed by itself.)", CODE + 80, 200)); }
 		if (Rooms.fieldMode(l.r.owner, l.r.key) == Rooms.FM_SMART) a.add(Hearts.btn(Component.literal("What changes by itself...").withColor(0x9AE0C8), "Out with you, " + name + " dresses for the weather and the place. Choose what's left as you put it: hats, scarves, packs, glasses, shoes...", CODE + 60, 200));
 		int allWorn = total + (gl != null ? 1 : 0);
 		if (allWorn > 0) {
@@ -917,6 +926,7 @@ public final class Accessories {
 		p.openDialog(Holder.direct(new MultiActionDialog(common, a, Optional.of(new ActionButton(new CommonButtonData(Component.literal("Close"), 150), Optional.empty())), 2)));
 	}
 
+	private static boolean tgtLies(Rooms.Live l) { return liveTarget(l) instanceof TamableAnimal f && Life.STATES.get(f) instanceof Life.S st && st.lying != 0; }
 	public static boolean action(ServerPlayer p, int c) {
 		if (c < CODE || c > LAST) return false;
 		if (c == CODE) {
@@ -927,6 +937,7 @@ public final class Accessories {
 		int n = c - CODE;
 		Slot tab = TAB.getOrDefault(p.getUUID(), Slot.HAT);
 		if (n <= 1) { hub(p, l); return true; }
+		if (n == 80) { if (tgtLies(l)) p.sendOverlayMessage(Component.literal(l.info().name() + " is asleep.").withColor(0xC8B090)); else Pajamas.press(p, l); hub(p, l); return true; }
 		if (n == 60) { choices(p, l); return true; }
 		if (n > 60 && n <= 60 + CHANGES.length) { String c0 = CHANGES[n - 61][0]; Rooms.keeps(l.r.owner, l.r.key, c0, !Rooms.keeps(l.r.owner, l.r.key, c0)); BIO_AT.clear(); syncSoon = true; choices(p, l); return true; }
 		if (n == 75) {

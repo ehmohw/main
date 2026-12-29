@@ -1,0 +1,68 @@
+# 4.4: PAJAMAS (life/Pajamas). @follower, then key: a line | another
+# pj.up: called out of bed, still in them, half awake
+@emma
+pj.up: I'm up! I'm UP! ...I'm in my jammies. Don't look. Okay, you can look, they're CUTE. | Nnh... was I flying? I was flying. There was a sandwich.
+@celi
+pj.up: Not one word about the snowflakes. NOT. ONE. WORD. | Whoever it is, I'll fight them. In a minute. In pants.
+@leo
+pj.up: Present. Give me a moment. | Armor first. Then questions.
+@cecil
+pj.up: Behold! I appear! ...In my NIGHT things. Forget that you beheld. | Who summons the great and terrible... *yawn* ...where's my other slipper?
+@kw
+pj.up: Yes, they have little lightning bolts on. I chose them. Next question. | I could smell you wanting me from inside a dream. It was a warm dream. You owe me one.
+@demo
+pj.up: You called. I came. We will not discuss the moons. | A prince does not yawn. ...That was a sigh.
+@apo
+pj.up: You find me in my nightcap. Kings have worn less, and been painted in it. | A moment. My tail is still asleep, and there's a good deal of it.
+@tul
+pj.up: All hands on... *yawn* ...is there a storm? Tell me there's a storm. | Captain's on deck! Captain's trousers have stripes on. Carry on.
+@omega
+pj.up: In four hundred years nobody has seen this nightcap. Now you have seen it. | I dreamt I was alive, and late for something. It was only you.
+@fishy
+pj.up: Oh! Hello! I've got my cap on over my bowl, I can't see a thing! | Is it morning? It's very dark for morning. I'm terribly glad to see you, whoever you are.
+@dennis
+pj.up: Shift doesn't start till six. Is it six? It's not six. | Hang on. Can't fix anything in flannel. ...I could, actually.
+@pistachio
+pj.up: In my nightcap! Before company! I do beg your pardon, {sir}. | One moment, {sir}. I've brought the candle and forgotten the tray.
+@ashur
+pj.up: Mmh. These are fireproof. It took nine pairs to find out. | Who put me out? ...Oh. It's you. Give me a second to catch.
+@chef
+pj.up: Who burns? Something burns! ...No? Then why am I standing up? | Ah, mon ami. Even the kitchen has gone to bed. Look at my feet. Asleep.
+@neighbor
+pj.up: Oh, good evening! Or morning! I was humming in my sleep, wasn't I? | You caught me between verses. Let me find my shoes, and my voice.
+@ava
+pj.up: Hm? Oh, dear one. A queen in her nightgown. You'll have to promise not to tell. | Give me a moment, sweetheart. I'm still halfway through a very nice dream.
+@pearlq
+pj.up: Whuh? All hands! ...Oh, it's you, hon. Lemme find my boots. | Nobody saw the anchors on these. You hear me? Nobody.
+@bloo
+pj.up: Hrn. Hat fell over eye. World gone. ...Better. | Still sleepy. Carry me. ...No. Fine.
+@bender
+pj.up: (he's come out with his nightcap over one eye, and walks into your leg, and leaves his head there) | (a yawn, all the way to the back teeth. Then he sees that it's YOU, and the whole coat wags)
+@bones
+pj.up: (he drifts in sideways, nightcap on his fin, and snaps at nothing, politely) | (one eye's awake. It isn't the one that's looking at you)
+@capshun
+pj.up: "Our hero arrived in his nightcap, and hoped the reader would skip this page." | "Chapter Nine: In Which Nobody Was Properly Dressed."
+@kettle
+pj.up: I'm awake! I'm not! I'm awake! My jammies have DOTS! | Is it a midnight adventure?! Do I need shoes for it? ...I'm sleepy.
+@henry
+pj.up: (he sits down with his back to you, in his nightcap, so that you can think about what you've done) | (a very slow blink. One ear's come out of the cap. He'd like it known that he was asleep)
+@nia
+pj.up: (she blinks up at you, all warm, and turns round twice to see if there's a lap) | (a very small yawn, and a very small chirp, and then her whole head against your ankle)
+@lightbringer
+pj.up: I was dreaming of morning. And here you are. | Even a herald wears something soft to bed. Peace. I'm nearly awake.
+@sovereign
+pj.up: I AM AWAKE. THESE ARE BATTLE ROBES. THE EYES ON THEM ARE FOR BATTLE. | WHO CALLS ME FROM THE SOFT PLACE. ...OH. YOU. YOU MAY.
+@gem
+pj.up: -_- zzz ...o_o! (its nightcap slides off to one side. It draws a tiny alarm clock, and glares at it) | ~_~ ...:) (it glows about as bright as a candle, and wobbles after you)
+@gdoodle
+pj.up: (a honk with no air in it. She's got the nightcap on backwards, and she's proud of it) | (she waddles up, stops, forgets why, and sits down on your foot)
+@glitch
+pj.up: "W4K3 T1M3R: 3RR0R. P4J4M4S.3X3 1S ST1LL RUNN1NG." | "L0W P0W3R M0D3... H3LL0... L0W P0W3R M0D3..."
+@keeper
+pj.up: "Mm. I still had hold of your thread. I followed it here with my eyes shut." | "You've found me in my hearts. Everyone should see them once."
+@chaos
+pj.up: (it's here. So is a pillow, forty chickens' worth of feathers, and somebody else's bed) | (it hangs in the air under its nightcap, spinning very slowly, and everything near it yawns)
+@pearl
+pj.up: You're open? I'm not open! ...For you, sweetheart, I'm open. | Night rates apply, pal. Gimme a sec, I'm still in my sellin' dream.
+@vexis
+pj.up: These are called pajamas. They have no armor value at all. I like them very much. | I was asleep. Now I'm here. Nobody warned me that part would be so quick.

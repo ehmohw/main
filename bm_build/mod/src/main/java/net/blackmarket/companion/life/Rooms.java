@@ -1614,6 +1614,7 @@ public final class Rooms {
 		l.nextAct = Life.now + 140 + rnd(220);
 		String kind = st.r.kind;
 		boolean legs = !Set.of("float", "fish", "serpent", "table").contains(kind) && !l.r.key.equals("gem");
+		if (Town.abed(lv, l) && Life.now >= l.awake && Pajamas.bed(l, st)) return;
 		if (Town.abed(lv, l) && Life.now >= l.awake && RoomShoes.bed(lv, l, st)) return;   // [feet]
 		if (Town.abed(lv, l) && Life.now >= l.awake && Nests.toBed(lv, l, st, "sleep")) return;
 		if (Town.abed(lv, l) && legs && Life.now >= l.awake && !l.scan.beds.isEmpty()) {

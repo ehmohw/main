@@ -19,10 +19,10 @@ MADE = {'home_santa': dict(w='fur', r='felt'), 'home_stockings': dict(w='fur', r
 
 
 def _atlas():
-    import matkit
+    import matpaint
     k = {(c, OF[c]): (PAL[c], OF[c]) for c in KEYS}
     for m in MADE.values(): k.update({(c, o): (PAL[c], o) for c, o in m.items()})
-    return matkit.Atlas(k)
+    return matpaint.Atlas(k)
 ATLAS = None
 def painted(name, e):
     """a box, in what it's made of (its color's letter is kept in it until now)"""

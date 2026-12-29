@@ -68,7 +68,7 @@ class Builder:
         self.els = []
 
     def box(self, x1, y1, z1, x2, y2, z2, mat, rot=None, shade=True, light=0):
-        """mat: a color (MATS), or (color, what it's made of): matkit paints it"""
+        """mat: a color (MATS), or (color, what it's made of): matpaint paints it"""
         el = {'from': [round(min(x1, x2), 3), round(min(y1, y2), 3), round(min(z1, z2), 3)], 'to': [round(max(x1, x2), 3), round(max(y1, y2), 3), round(max(z1, z2), 3)], 'k': mat}
         if not shade: el['shade'] = False; el['light_emission'] = 12
         if light: el['light_emission'] = light
@@ -104,10 +104,10 @@ ATLAS = None
 def painted(els):
     """each box, in what it's made of"""
     global ATLAS
-    import matkit
+    import matpaint
     want = lambda k: k if isinstance(k, tuple) else (k, MADE.get(k, 'cloth'))
     if ATLAS is None:
-        ks = sorted({want(e['k']) for f in ITEMS.values() for e in f() if 'k' in e}); ATLAS = matkit.Atlas({k: (MATS[k[0]], k[1]) for k in ks}, tex='#p')
+        ks = sorted({want(e['k']) for f in ITEMS.values() for e in f() if 'k' in e}); ATLAS = matpaint.Atlas({k: (MATS[k[0]], k[1]) for k in ks}, tex='#p')
     out = []
     for e in els:
         if 'k' in e: e = dict(e); k = want(e.pop('k')); e['faces'] = ATLAS.faces(e['from'], e['to'], k)

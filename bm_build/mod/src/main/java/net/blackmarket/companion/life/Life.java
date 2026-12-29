@@ -55,7 +55,7 @@ public final class Life {
 
 	/** one follower's life */
 	static final class S {
-		final TamableAnimal f; Roster.F r; ServerPlayer owner;
+		final TamableAnimal f; Roster.F r; ServerPlayer owner; boolean said;
 		int lastSay = -10000, lookId = -1, lookUntil, flags, sentFlags = -1, sentLook = -2;
 		String act = "";                           // ("", "wander", "seat", "nap", "bednap", "dance", "bed", "fetch", "scene", "sitwith", "come")
 		int actUntil; int begun;
@@ -150,7 +150,7 @@ public final class Life {
 		});
 		ServerTickEvents.END_SERVER_TICK.register(s -> {
 			now = s.getTickCount();
-			if (Roster.ready()) try { Eyewear.tick(); Accessories.tick(); Latch.tick(); Unwell.tick(); Bedroll.tick(); Props.loose(); Away.fly(); Chatter.tick(); Mouths.tick(); Travelling.tick(s); Pearlman.tick(s); Modes.tick(s); Chase.tick(s); Trance.tick(s); Rooms.tick(s); GemSongs.tick(); GemDraw.tick(); MetagrossForge.tick(); for (ServerPlayer q : s.getPlayerList().getPlayers()) Squabbles.tick(q); } catch (Exception e) { org.slf4j.LoggerFactory.getLogger("bmcompanion").warn("mouths", e); }
+			if (Roster.ready()) try { Eyewear.tick(); if (now % 20 == 7) Pajamas.tick(); Accessories.tick(); Latch.tick(); Unwell.tick(); Bedroll.tick(); Props.loose(); Away.fly(); Chatter.tick(); Mouths.tick(); Travelling.tick(s); Pearlman.tick(s); Modes.tick(s); Chase.tick(s); Trance.tick(s); Rooms.tick(s); GemSongs.tick(); GemDraw.tick(); MetagrossForge.tick(); for (ServerPlayer q : s.getPlayerList().getPlayers()) Squabbles.tick(q); } catch (Exception e) { org.slf4j.LoggerFactory.getLogger("bmcompanion").warn("mouths", e); }
 			for (ServerPlayer q : s.getPlayerList().getPlayers()) net.blackmarket.companion.gear.Treads.tickFast(q);
 		if (now % 10 == 0) for (ServerPlayer q : s.getPlayerList().getPlayers()) net.blackmarket.companion.gear.Treads.tick(q);
 			if (now % RATE == 0 && Roster.ready()) try { tick(s); } catch (Exception e) { org.slf4j.LoggerFactory.getLogger("bmcompanion").warn("follower life", e); }

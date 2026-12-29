@@ -1052,6 +1052,7 @@ if __name__ == '__main__':
     import deep_trance_art; deep_trance_art.apply(OUTROOT + '/BlackMarket_RP')   # the four who can go right under: faces of their own for it
     import eyewear_art; eyewear_art.apply(OUTROOT + '/BlackMarket_RP')   # glasses, and where everybody's eyes are
     import accessories_art; accessories_art.apply(OUTROOT + '/BlackMarket_RP')   # hats, necklaces, backpacks, scarves, hair, wrist, buddies, waist charms
+    import pajama_art; pajama_art.apply(OUTROOT + '/BlackMarket_RP')   # what they sleep in
     import cards_art; cards_art.apply(OUTROOT + '/BlackMarket_RP')   # a hand of cards for game night
     import gemini43; gemini43.apply(OUTROOT + '/BlackMarket_RP')     # 4.4: what was only ever drawn into the jar (4.0 - 4.3o)
     # 2.98: a recoloured copy of an animated texture (a cosmetic _cN, a shiny) is an animated strip too - it takes its source's .mcmeta

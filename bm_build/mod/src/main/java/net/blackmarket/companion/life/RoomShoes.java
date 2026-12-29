@@ -713,6 +713,9 @@ final class RoomShoes {
 		TamableAnimal f = l.host; Feet x = of(l);
 		if (disabled() || !hasRack(l.r.owner, l.r.key) || l.visiting != null || st.lying != 0) return false;
 		if (Barefoot.posed(f)) return true;
+		// (4.4, the owner: "if the player has locked a followers outfit at home, they shouldn't be able to use shoe racks or take their shoes/socks off before bed": what you've locked stays on, in bed too)
+		String lock = footLocked(l.r.owner, l.r.key) ? footLockState(l.r.owner, l.r.key) : "";
+		if ("shoes".equals(lock)) return false;
 		// 1) Shoes still on -> ALWAYS remove them first at home before getting into bed (never skip while waiting on nextBed!)
 		if (Barefoot.wearer(l.r.key) && !Barefoot.off(f) && Barefoot.can(st)) {
 			if (Life.now < x.nextBed) return true;
@@ -734,7 +737,7 @@ final class RoomShoes {
 			return true;
 		}
 		// 2) Shoes off, still wearing socks -> females choose whether to remove socks too; males ALWAYS keep socks on!
-		if (!Barefoot.isMaleFoot(l.r.owner, l.r.key) && Barefoot.goes(l.r.key) && Barefoot.off(f) && Barefoot.sock(f) != null && Life.now >= x.nextBed) {
+		if (!"socks".equals(lock) && !Barefoot.isMaleFoot(l.r.owner, l.r.key) && Barefoot.goes(l.r.key) && Barefoot.off(f) && Barefoot.sock(f) != null && Life.now >= x.nextBed) {
 			x.nextBed = Life.now + 2400; // decide once per bedtime
 			int grime = Footwear.grime(l.r.owner, l.r.key);
 			float temp = lv.getBiome(f.blockPosition()).value().getBaseTemperature();

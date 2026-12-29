@@ -17,9 +17,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  */
 @Mixin(EntityRenderDispatcher.class)
 public abstract class HideHostMixin {
+	@org.spongepowered.asm.mixin.Unique private static final java.util.Set<Entity> SEEN = java.util.Collections.newSetFromMap(new java.util.WeakHashMap<>());
 	@Inject(method = "shouldRender", at = @At("HEAD"), cancellable = true)
 	private <E extends Entity> void bm$hideHost(E e, Frustum f, double x, double y, double z, float pt, CallbackInfoReturnable<Boolean> cir) {
-		if (ClientBodies.host(e)) { cir.setReturnValue(false); return; }
+		if (ClientBodies.host(e)) { SEEN.add(e); cir.setReturnValue(false); return; }
+		// (4.4, the owner: "I still sometimes see flashes of an invisible mob when I summon a follower": it's drawn as a ghost of itself to whoever can see it for being on its side, till the server has said whose body it's under,
+		//  and again as it goes. A tame thing nobody can see is never drawn here at all)
+		if (e instanceof net.minecraft.world.entity.TamableAnimal && (e.isInvisible() || SEEN.contains(e))) { cir.setReturnValue(false); return; }
 		var p = net.minecraft.client.Minecraft.getInstance().player;
 		if (p != null && e == p.getVehicle() && e.isInvisible() && e instanceof net.minecraft.world.entity.animal.feline.Cat) {
 			cir.setReturnValue(false);
