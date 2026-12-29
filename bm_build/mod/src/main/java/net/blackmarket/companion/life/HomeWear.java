@@ -353,13 +353,13 @@ public final class HomeWear {
 	private static void apply(ServerLevel level, TamableAnimal f, boolean on) {
 		var b = Bodies.of(f);
 		if (b == null) return;
-		boolean hatHead = !on && leoHatOff(f);
+		boolean hatHead = !on && (leoHatOff(f) || Pajamas.hatless(f));
 		for (Display q : b.parts) {
 			if (!(q instanceof Display.ItemDisplay d) || d.isRemoved()) continue;
 			var id = f.level() != level ? null : ((ItemDisplayAccess) d).bm$item().get(DataComponents.ITEM_MODEL);
 			if (id == null || !id.getNamespace().equals("bm")) continue;
 			String p = id.getPath(), was = unmap(p);
-			boolean partOn = on || (hatHead && was.startsWith("le_head"));
+			boolean partOn = on || (hatHead && (was.contains("_head") || was.endsWith("_hat")));
 			if (partOn) IDS.add(d.getId());
 			String to = partOn ? map(d, was) : was;
 			if (!to.equals(p)) ((ItemDisplayAccess) d).bm$set(Seat.as(d, to));

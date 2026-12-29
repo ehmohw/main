@@ -25,7 +25,7 @@ def apply(root):
     with zipfile.ZipFile(HERE + '/vendor/gemini43.zip') as z:
         for i in z.namelist():
             how, rel = i.split('/', 1); p = os.path.join(root, *rel.split('/'))
-            if how == 'new' and os.path.exists(p): continue
+            if how == 'new' and os.path.exists(p) or re.search(r'_as_leg[rl]', rel): continue      # (Ashur's feet: shoes_art's, since 4.4)
             os.makedirs(os.path.dirname(p), exist_ok=True); open(p, 'wb').write(clean(rel, z.read(i))); n += how == 'new'; o += how == 'over'
     # (the portraits: a picture off the items' sheet in a frame off the blocks', which the game won't draw together: the picture's put on the blocks' too)
     A = root + '/assets/bm/'; os.makedirs(A + 'textures/block/portrait', exist_ok=True)

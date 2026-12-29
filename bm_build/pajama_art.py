@@ -9,7 +9,7 @@ import matpaint as MP
 
 N = 32
 SETS = {     # who: (their models, the cloth, its trim, what's on it, the color of that)
-    'emma': (('em',), '#ffc4de', '#fff4fa', 'star', '#ffffff'), 'celi': (('ce',), '#bfe2f7', '#f4fbff', 'flake', '#ffffff'), 'leo': (('le',), '#33456e', '#c9d4ea', 'stripe', '#5f77a8'), 'demo': (('dm',), '#3d2f5c', '#b9a4e0', 'moon', '#d9c8ff'),
+    'emma': (('em',), '#ffc4de', '#fff4fa', 'star', '#ffffff'), 'celi': (('ce',), '#bfe2f7', '#f4fbff', 'flake', '#ffffff'), 'leo': (('le',), '#5d6349', '#3f4433', 'plain', '#5d6349'), 'demo': (('dm',), '#3d2f5c', '#b9a4e0', 'moon', '#d9c8ff'),
     'tul': (('tu',), '#f2f4f7', '#2f4a78', 'stripe', '#2f4a78'), 'dennis': (('dw',), '#a8372f', '#e9d2a8', 'plaid', '#3a2a2a'), 'ashur': (('as',), '#45353a', '#ff9a4a', 'flame', '#ff8a3a'), 'chef': (('cf',), '#fbf6ea', '#c8443a', 'check', '#d86a5c'),
     'neighbor': (('nb',), '#f6d774', '#4a4038', 'note', '#5a4a3a'), 'ava': (('av',), '#f7ecd6', '#d9b04a', 'dot', '#e2c57c'), 'pearlq': (('pq',), '#ff9f8c', '#fff2e6', 'anchor', '#fff2e6'), 'lightbringer': (('lb',), '#fffaf0', '#f0cc6a', 'sun', '#f4d27a'),
     'pearl': (('pmr', 'pm'), '#6a8fc8', '#f4d98a', 'stripe', '#8fb0e0'), 'keeper': (('kb',), '#d9c6f4', '#f4d98a', 'heart', '#f7a8cc'), 'cecil': (('cec2',), '#4a3a8c', '#f4d98a', 'star', '#f4d98a'), 'capshun': (('mz',), '#f4f4f0', '#30303a', 'stripe', '#8a8f9c'),
@@ -18,8 +18,8 @@ SETS = {     # who: (their models, the cloth, its trim, what's on it, the color 
     'bender': ((), '#c8583f', '#f4e4c8', 'bone', '#f4e4c8'), 'henry': ((), '#c23a44', '#f4f4f4', 'fish', '#f4f4f4'), 'nia': ((), '#c8b0f0', '#fff4c8', 'star', '#fff4c8'), 'gdoodle': ((), '#fff0a8', '#f08a3a', 'dot', '#f08a3a'),
     'gem': ((), '#b8f0ff', '#ff9ad0', 'heart', '#ff9ad0'), 'chaos': ((), '#3a1f5a', '#c868ff', 'eye', '#c868ff'), 'apo': ((), '#1f4a34', '#e8c860', 'moon', '#e8c860'), 'omega': ((), '#5a3a2a', '#f0c050', 'dot', '#f0c050'),
     'pistachio': ((), '#cfe8a8', '#8a6a4a', 'dot', '#8a6a4a'), 'bones': ((), '#e8e8f0', '#4a4a5c', 'bone', '#4a4a5c'), 'glitch': ((), '#2a2a3c', '#4affd0', 'check', '#ff4ad0')}
-# (the owner: "No pajamas for very serious characters pls")
-SERIOUS = ('leo', 'demo', 'kw', 'apo', 'omega', 'sovereign', 'lightbringer', 'chaos')
+# (the owner: "No pajamas for very serious characters pls"; "Tullius is a more serious character, I'd remove PJs for him. And Leo is also serious, though some sensible soldier PJs are okay for him": plain, olive, no picture, no nightcap)
+SERIOUS = ('tul', 'demo', 'kw', 'apo', 'omega', 'sovereign', 'lightbringer', 'chaos')
 for _w in SERIOUS: SETS.pop(_w, None)
 MARK = {     # (little pictures, 7 by 7)
     'star': '...#...|...#...|#######|.#####.|..###..|.##.##.|.#...#.', 'flake': '...#...|.#.#.#.|..###..|#######|..###..|.#.#.#.|...#...', 'moon': '..###..|.##....|##.....|##.....|##.....|.##...#|..####.', 'flame': '...#...|..##...|..##.#.|.#####.|.#####.|.##.##.|..###..',
@@ -102,6 +102,8 @@ def top(who, m):
     o += [box((x0 - g + .3, y1 - .55, z1 + g - .1), (x1 + g - .3, y1 + .3, z1 + g + .3), 't'), box((mid - .34, y0 - .2, z0 - g - .16), (mid + .34, y1 - 1.0, z0 - g + .02), 't')]
     for n in range(4): y = y0 + h * (.12 + .22 * n); o.append(box((mid - .2, y, z0 - g - .32), (mid + .2, y + .4, z0 - g - .1), 'd'))
     if w > 5: o += [box((mid + w * .14, y0 + h * .56, z0 - g - .18), (mid + w * .40, y0 + h * .78, z0 - g + .02)), box((mid + w * .13, y0 + h * .75, z0 - g - .24), (mid + w * .41, y0 + h * .81, z0 - g + .02), 't')]
+    if who not in GOWN:                                         # (4.4, the owner: "many characters in their PJ sets have disconnected arms/legs/torso": the seat of the trousers, under the shirt, down over the tops of the legs)
+        o.append(box((x0 + .1, max(min(span(els)[1], y0 - 2.4), y0 - 3.6), z0 + .05), (x1 - .1, y0 + .6, z1 - .05)))
     if who in GOWN:                                             # (no hem at the hip: it goes on down)
         full = span(els)[1]; o[1] = box((mid - 3.55, full - .3, (z0 + z1) / 2 - 2.55), (mid + 3.55, y0 + 1.2, (z0 + z1) / 2 + 2.55)); o.append(box((mid - .3, full, (z0 + z1) / 2 - 2.75), (mid + .3, y0, (z0 + z1) / 2 - 2.5), 't'))
     return keep, o
@@ -110,13 +112,13 @@ def top(who, m):
 def limb(who, m, upper, last, leg):
     """a sleeve, or a trouser leg: loose, straight, and a cuff where it ends. What comes out of it - the hand, the foot - is their own"""
     els = m['elements']; s = core(els); x0, y0, z0, x1, y1, z1 = s; g = .26 if leg else .24; h = y1 - y0
-    end = y0 + h * (.20 if leg else .24) if last else y0 - .1; keep = []
+    end = y0 + h * (.20 if leg else .24) if last else y0 - .9; keep = []
     for e in els:
         t = next(iter(tex(m, e)), ''); lo, hi = min(e['from'][1], e['to'][1]), max(e['from'][1], e['to'][1])
         if last and re.match(KEEP.get(who, r'$^'), t) or leg and last and hi <= end + .6 and re.search(r'(skin|foot|toe|sock|boot|shoe|flat|sole)', t): e = copy.deepcopy(e); keep.append(e)
     if last and not keep:                                       # (nothing under the glove, or the gauntlet: the end of the limb as it is)
         keep = [copy.deepcopy(e) for e in els if min(e['from'][1], e['to'][1]) < end]
-    o = [box((x0 - g, end, z0 - g), (x1 + g, y1 + .05, z1 + g))]
+    o = [box((x0 - g, end, z0 - g), (x1 + g, y1 + (.6 if upper else .9), z1 + g))]      # (each runs on into the next, or a bent knee opens it)
     if last: o.append(box((x0 - g - .13, end - .1, z0 - g - .13), (x1 + g + .13, end + max(.7, h * .09), z1 + g + .13), 't'))
     if leg and last: o.append(box((x0 - g + .05, end + h * .4, z0 - g - .05), (x1 + g - .05, end + h * .43, z1 + g + .05), 'd'))
     return keep, o
@@ -134,7 +136,7 @@ def gown(m):
     return [], o
 
 
-NOCAP = ('chef', 'ava', 'pearlq', 'lightbringer', 'sovereign', 'chaos')      # (a hat, a crown, a halo or horns of their own that don't come off)
+NOCAP = ('cecil', 'leo', 'lightbringer', 'sovereign', 'chaos')      # (a hat, a crown, a halo or horns of their own that don't come off)
 PART = re.compile(r'(body|chest|arm[rl]|arm|fore[rl]|leg[rl]|shin[rl]|skirt|cape\w*|tails?|coat|stole|case|hat|pool)(?:_[a-z]\d?)?$')
 
 
@@ -174,8 +176,32 @@ def coat():
     return [box((3.0, 1.0, 7.0), (13.0, 14.6, 8.6)), box((2.4, 1.0, 1.6), (3.3, 14.6, 8.4)), box((12.7, 1.0, 1.6), (13.6, 14.6, 8.4)), box((2.2, .5, 1.4), (13.8, 1.7, 8.8), 't'), box((2.2, 13.8, 1.4), (13.8, 15.2, 8.8), 't'), box((7.6, 1.8, 8.5), (8.4, 13.8, 8.8), 't')]
 
 
+def bareheaded(A):
+    """heads with nothing on them, and what was on them by itself (the owner: "Ensure bipedal followers with helmets and hats remove them before bed", "Ava and pearls crowns also come off at bed time. Allow them to physically
+    set them down"): the Chef's toque, the queens' crowns. (Everybody else's: relax_art, and suit_*)"""
+    crown = lambda t, e: re.search(r'_(gold|blue|violet|green)$', t) and e['from'][1] > 16.4
+    for pre, off, name in (('cf', lambda t, e: 'toque' in t or 'pleat' in t, 'toque'), ('av', crown, 'crown'), ('pq', crown, 'crown')):
+        for f in glob.glob(A + f'models/item/{pre}_head*.json'):
+            n = os.path.basename(f)[:-5]; m = json.load(open(f)); hat = [e for e in m['elements'] if any(off(t, e) for t in tex(m, e))]
+            if not hat: continue
+            if n == f'{pre}_head':                              # (by itself: stood on the model's middle)
+                h = copy.deepcopy(hat); s = span(h); d = (8 - (s[0] + s[3]) / 2, 8 - s[1], 8 - (s[2] + s[5]) / 2)
+                for e in h:
+                    for v in [e['from'], e['to']] + ([e['rotation']['origin']] if 'rotation' in e else []): v[:] = [round(v[i] + d[i], 3) for i in range(3)]
+                json.dump({**m, 'elements': h}, open(A + f'models/item/suit_{pre}_{name}.json', 'w'), separators=(',', ':')); json.dump({'model': {'type': 'minecraft:model', 'model': f'bm:item/suit_{pre}_{name}'}}, open(A + f'items/suit_{pre}_{name}.json', 'w'), separators=(',', ':'))
+            m['elements'] = [e for e in m['elements'] if e not in hat]
+            if pre == 'cf':
+                hair = next(k for k, v in m['textures'].items() if 'hair' in v)
+                h = lambda a, b: {'from': a, 'to': b, 'faces': {d: {'uv': [2, 2, 2 + min(12, w), 2 + min(12, v)], 'texture': '#' + hair} for d, (w, v) in {'up': (b[0] - a[0], b[2] - a[2]), 'down': (b[0] - a[0], b[2] - a[2]), 'north': (b[0] - a[0], b[1] - a[1]), 'south': (b[0] - a[0], b[1] - a[1]), 'east': (b[2] - a[2], b[1] - a[1]), 'west': (b[2] - a[2], b[1] - a[1])}.items()}}
+                m['elements'] += [h([3.8, 15.5, 4.4], [12.2, 16.7, 11.7]), h([4.6, 16.6, 5.0], [11.4, 17.3, 11.0]), h([5.2, 16.2, 4.0], [7.6, 17.0, 5.4]), h([8.6, 16.4, 4.1], [10.9, 17.1, 5.6]), h([6.8, 17.1, 6.4], [9.4, 17.9, 9.2])]
+            json.dump(m, open(A + f'models/item/relax_{n}.json', 'w'), separators=(',', ':')); it = A + f'items/{n}.json'
+            if os.path.exists(it): open(A + f'items/relax_{n}.json', 'w').write(re.sub(rf'bm:item/({pre}_head[\w]*)', lambda k: f'bm:item/relax_{k.group(1)}' if os.path.exists(A + f'models/item/{k.group(1)}.json') else k.group(0), open(it).read()))
+
+
 def apply(root):
-    A = root + '/assets/bm/'; n = 0
+    A = root + '/assets/bm/'; n = 0; bareheaded(A)
+    for f in glob.glob(A + 'items/*.json') + glob.glob(A + 'models/item/*.json'):      # (what an older one of these made)
+        if re.match(r'(pj_|pjl_|acc_pajamas_|acc_nightcap_|acc_pjcoat_)', os.path.basename(f)): os.remove(f)
     disp = {'gui': {'rotation': [18, 210, 0], 'scale': [.85] * 3}, 'ground': {'scale': [.45] * 3, 'translation': [0, 3, 0]}, 'fixed': {'rotation': [0, 180, 0], 'scale': [.85] * 3}}
     for f in glob.glob(A + 'items/acc_nightcap_*.json') + glob.glob(A + 'items/acc_pajamas_*.json') + glob.glob(A + 'items/pj*_*.json'): os.remove(f)
     for who in SETS:

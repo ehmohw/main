@@ -111,12 +111,18 @@ public final class Orphans {
 	private static final java.util.Map<java.util.UUID, Integer> LIMB_MISS = new java.util.HashMap<>();
 
 	/** 4.1e: Sweep orphaned or duplicate follower ItemDisplay limb parts left behind after dismiss/chunk-unload/handover */
+	private static final class FabricLoaderDev { static final boolean DEV = net.fabricmc.loader.api.FabricLoader.getInstance().isDevelopmentEnvironment(); }
+	/** which part of whose it is: its tags, but for those that come and go */
+	private static String known(Entity d) {
+		var t = new java.util.TreeSet<String>(); for (String x : d.entityTags()) if (!x.startsWith("bm.mt") && !x.equals("bm.lfn") && !x.equals("bm.rplit") && !x.equals("bm.seen") && !x.equals("bm.new")) t.add(x);
+		return t + "|" + Faces.get(d, pid);
+	}
 	private static void sweepLimbs(MinecraftServer s) {
 		if (!net.blackmarket.companion.life.Roster.ready()) return;
-		var liveParts = new java.util.HashSet<java.util.UUID>();
+		var liveParts = new java.util.HashSet<java.util.UUID>(); var worn = new java.util.HashSet<String>();
 		for (Bodies.Body b : Bodies.all()) {
 			if (b.host.isRemoved() || !b.host.isAlive()) continue;
-			for (var d : b.parts) liveParts.add(d.getUUID());
+			for (var d : b.parts) { liveParts.add(d.getUUID()); worn.add(known(d)); }
 		}
 		var seen = new java.util.HashSet<java.util.UUID>();
 		for (ServerLevel lv : s.getAllLevels()) {
@@ -132,8 +138,12 @@ public final class Orphans {
 					}
 					if (!isFollowerPart) continue;
 					if (liveParts.contains(d.getUUID())) { LIMB_MISS.remove(d.getUUID()); continue; }
+					// 4.4: Apophiss's mace, at the far end of his tail, isn't one of his body's parts: it was thrown out every six seconds, the pack built all of him again, and he blinked out of existence (the owner). Whoever's met in the
+					// world lost their limbs to it as well. A part's a stray only if there's nobody by for it to belong to, or whoever it is has one like it already
+					if (!worn.contains(known(d)) && !lv.getEntities(d, d.getBoundingBox().inflate(16), h -> (h instanceof net.minecraft.world.entity.LivingEntity || h instanceof net.minecraft.world.entity.Interaction) && h.isAlive() && !(h instanceof net.minecraft.world.entity.player.Player) && Bodies.kin(d, h)).isEmpty()) { LIMB_MISS.remove(d.getUUID()); continue; }
 					int n = LIMB_MISS.merge(d.getUUID(), 1, Integer::sum);
 					if (n >= 3) {
+						if (FabricLoaderDev.DEV) org.slf4j.LoggerFactory.getLogger("bmcompanion").info("SWEPT {}", d.entityTags());
 						d.discard();
 						LIMB_MISS.remove(d.getUUID());
 					}

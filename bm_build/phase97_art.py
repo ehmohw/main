@@ -329,6 +329,8 @@ def models():
             C((-6.6, 6.0, 2.7), (6.6, 14.2, 3.3), uv={f: [0, 8, 11.6, 12] for f in ('north', 'south')}),
             C((-6.6, 13.0, 1.2), (-6.0, 25.2, 3.0), 'dm_hood_dk'), C((6.0, 13.0, 1.2), (6.6, 25.2, 3.0), 'dm_hood_dk'),
             C((-7.0, 5.8, 1.8), (-6.5, 13.4, 3.1), 'dm_hood_dk'), C((6.5, 5.8, 1.8), (7.0, 13.4, 3.1), 'dm_hood_dk')] + strips
+    for e in cape:                                             # (4.4, the owner: it cut through his back as he walked: it hangs clear of the plate now)
+        for k in ('from', 'to'): e[k][2] = round(e[k][2] + 0.95, 3)
     part('dm_cape', cape)
 
     # ---- head: the face, the hood stepped round (open at the front, a thick rim, a peak falling back into a curled tail), mint

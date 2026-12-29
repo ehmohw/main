@@ -83,6 +83,10 @@ public final class Barefoot {
 	/** somebody with shoes to take off (excludes Pearlman, Cecil, and monster bipeds) */
 	static boolean wearer(String key) { return key != null && (FEMALE_SHOES.contains(key) || MALE_SHOES.contains(key) || key.equals("lightbringer")); }
 	/** somebody who uses shoe-rack / sock systems at all */
+	/** 4.4, the owner: "Ashur hates closed-toed shoes - she will go barefoot in most biomes and scenarios (even in the nether/end) and will only wear socks or shoes if the player chooses them": what you choose is kept (RoomShoes.footLockState), and it's bare feet otherwise */
+	static boolean barefooter(String key) { return "ashur".equals(key); }
+	/** no pair of their own */
+	static boolean none(String key) { return "keeper".equals(key) || barefooter(key); }
 	static boolean goes(String key) { return wearer(key) || "keeper".equals(key); }
 	private static final Map<TamableAnimal, Integer> NEXT = new WeakHashMap<>();
 
@@ -141,13 +145,13 @@ public final class Barefoot {
 		return c;
 	}
 
-	/** Admin command: /bmcompanion unlockshoes — unlocks all shoe types and jewelry for Emma, Ava, Celi, Pearl, and Keeper. */
+	/** Admin command: /bmcompanion unlockshoes — unlocks all shoe types and jewelry for Emma, Ava, Celi, Pearl, Ashur, and Keeper. */
 	public static com.mojang.brigadier.builder.LiteralArgumentBuilder<net.minecraft.commands.CommandSourceStack> unlockShoesCommand() {
 		return net.minecraft.commands.Commands.literal("unlockshoes").requires(net.minecraft.commands.Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_ADMIN)))
 			.executes(x -> {
 				String owner = x.getSource().getEntity() instanceof ServerPlayer sp ? sp.getUUID().toString() : "";
 				if (owner.isEmpty()) return 0;
-				for (String k : List.of("emma", "ava", "celi", "pearlq", "keeper")) {
+				for (String k : List.of("emma", "ava", "celi", "pearlq", "keeper", "ashur")) {
 					String id = owner + "|" + k;
 					RoomShoes.data.open.add(id);
 					RoomShoes.data.stirrup.add(id);
@@ -183,7 +187,7 @@ public final class Barefoot {
 	static boolean can(Life.S st) {
 		if (RoomShoes.disabled()) return false;
 		String who = Footwear.who(st);
-		if (!RoomShoes.hasRack(who, st.r.key)) return false;
+		if (!RoomShoes.hasRack(who, st.r.key) && (st.f.entityTags().contains(Rooms.PET) || isMaleFoot(who, st.r.key))) return false;       // (4.4, the owner: "Queen Pearl doesn't lounge on beaches": a rack's for at home. 4.2b had asked for one everywhere)
 		if (st.r.key.equals("keeper")) return Seat.part(st.f, "skirt") != null && Seat.has("unshod_kb_legr");
 		if (!wearer(st.r.key) || Life.hovering(st.f)) return false;
 		boolean male = isMaleFoot(who, st.r.key);
@@ -882,7 +886,7 @@ public final class Barefoot {
 		if (male && (sock == null || !Footwear.isMaleSock(sock))) sock = Footwear.maleSockFor(l.r.owner, l.r.key);
 		SitPose.Rig r = rig(l.r.key, m);
 		BlockPos rackPos = null; int slot = -1;
-		for (BlockPos b : RoomShoes.shelves(level, l)) {
+		if (!barefooter(l.r.key)) for (BlockPos b : RoomShoes.shelves(level, l)) {      // (she took nothing off to put there)
 			int k = free(level, b);
 			if (k >= 0) { rackPos = b; slot = k; break; }
 		}

@@ -122,12 +122,15 @@ public final class Seat {
 		for (var e : List.copyOf(SAT.entrySet())) if (e.getKey().isRemoved() || !e.getKey().isAlive()) { SAT.remove(e.getKey()); up(e.getKey(), e.getValue()); }
 		for (Life.S st : Life.STATES.values()) {
 			TamableAnimal f = st.f;
-			if (f.level() != level || f.isRemoved() || SitPose.of(st.r.key, false) == null) continue;
+			if (f.level() != level || f.isRemoved()) continue;
+			if (GOWNS.contains(st.r.key)) fold(f);
+			if (st.r.key.equals("emma")) wings(f);
+			if (SitPose.of(st.r.key, false) == null) continue;
 			Sit s = SAT.get(f);
 			// 4.1e Option A: Emma keeps her unified dress model on her torso at all times (zero detached floor-skirt glitches on jumps/sits/stand-ups!)
 			if (st.r.key.equals("emma")) { if (s != null) { SAT.remove(f); up(f, s); } continue; }
 			if (st.lying != 0) { if (s != null) { SAT.remove(f); up(f, s); } continue; }
-			boolean pack = st.sat.isEmpty() && !Barefoot.posed(f) && !Footwear.swapping(f) && !Trance.active(f) && st.r.key.equals("pearlq") && (f.isInSittingPose() || st.act.equals("seat") && st.stage >= 1) && st.lying == 0 && !Life.hovering(f) && (!f.isPassenger() || f.getVehicle() instanceof Cushion);
+			boolean pack = false;                                                                  // (4.4: told to sit, Queen Pearl keeps her dress whole, as Emma and Celi do: her knees came through the pieces it was taken apart into)
 			// 4.1x: Celi keeps her unified dress on right-click (pack) sits to eliminate detached floating skirt/waist gaps during sit & stand-up transitions,
 			//       and stows/lays her spear while seated so it never pitches diagonally into the floor with her leaning body.
 			if (st.r.key.equals("celi") && st.sat.isEmpty() && (f.isInSittingPose() || st.act.equals("seat") && st.stage >= 1) && st.lying == 0 && !Life.hovering(f)) {
@@ -214,6 +217,38 @@ public final class Seat {
 			}
 		}
 		if (now % 20 == 11) right();
+	}
+
+	/** 4.4, the owner: "Emma, if sent home in wraithfire form, won't rest her wings in her room ... having them spread out looks bad". On her feet at home they're swept back behind her, the outer half carried by the inner one, whatever the
+	 *  pack's posing: its shape's turned as it's written, before it's sent. {the shape it was left with}: so that it's never turned twice */
+	private static final Map<Display.ItemDisplay, Transformation> SWEPT = new java.util.WeakHashMap<>();
+	private static void wings(TamableAnimal f) {
+		if (!f.entityTags().contains(Rooms.PET) || Life.hovering(f)) return;
+		for (int k = 0; k < 2; k++) {
+			Display.ItemDisplay in = part(f, k == 0 ? "wingr" : "wingl"), out = part(f, k == 0 ? "wingro" : "winglo");
+			if (in == null) continue;
+			Transformation a = DisplayAccess.bm$transformation(in.getEntityData()), b = out == null ? null : DisplayAccess.bm$transformation(out.getEntityData());
+			boolean done = SWEPT.get(in) instanceof Transformation t && net.blackmarket.companion.body.Rig.same(t, a), did = b == null || SWEPT.get(out) instanceof Transformation t2 && net.blackmarket.companion.body.Rig.same(t2, b);
+			if (done && did) continue;
+			float g = (float) Math.toRadians(k == 0 ? -66 : 66); Quaternionf q = new Quaternionf().rotateY(g);
+			if (!done) turnedBy(in, a, q, null);
+			if (!did) turnedBy(out, b, q, new Vector3f(a.translation()));
+		}
+	}
+	private static void turnedBy(Display.ItemDisplay d, Transformation t, Quaternionf q, Vector3f joint) {
+		Vector3f at = new Vector3f(t.translation()); if (joint != null) q.transform(at.sub(joint)).add(joint);
+		Transformation n = new Transformation(at, new Quaternionf(q).mul(new Quaternionf(t.leftRotation())), new Vector3f(t.scale()), new Quaternionf(t.rightRotation()));
+		((DisplayAccess) d).bm$setTransformation(n); SWEPT.put(d, n);
+	}
+	private static final Set<String> GOWNS = Set.of("ava", "keeper", "lightbringer");
+	/** 4.4, the owner: "All followers with separate sitting models (due to skirts) experience glitching and clipping on the new model pieces": as they sat, the gown shrank up into the waist while the skirt that lies round them
+	 *  grew out of the floor, and there was nothing between the two. It folds down flat now, and is still there, under them, the whole time. (Its shape only, before it's sent: the pack says when) */
+	private static void fold(TamableAnimal f) {
+		Display.ItemDisplay skirt = part(f, "skirt"), pool = part(f, "pool");
+		if (skirt == null || pool == null) return;
+		Transformation t = DisplayAccess.bm$transformation(skirt.getEntityData()); float k = DisplayAccess.bm$transformation(pool.getEntityData()).scale().x();
+		if (k < 0.05f || t.scale().x() > 0.02f) return;
+		((DisplayAccess) skirt).bm$setTransformation(new Transformation(new Vector3f(t.translation()), new Quaternionf(t.leftRotation()), new Vector3f(k * 0.98f, k * 0.24f, k * 0.98f), new Quaternionf(t.rightRotation())));
 	}
 
 	/** (Emma told to sit: the pack's sit is a stool's height off the floor. All of her comes down by the same, as she does on a cushion) */

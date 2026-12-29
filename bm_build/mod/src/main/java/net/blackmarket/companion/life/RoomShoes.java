@@ -101,8 +101,8 @@ final class RoomShoes {
 	static boolean jewelUnlocked(String owner, String key) { return true; }
 	static void unlockJewel(String owner, String key) { if (data.jewelUnlocked.add(owner + "|" + key)) dirty = true; }
 	/** 4.1h: Per-follower home footwear lock (keeps chosen shoes/socks/barefoot at home; bedtime removal & dynamic field changes still allowed). */
-	static boolean footLocked(String owner, String key) { return owner != null && key != null && data.footLock.contains(owner + "|" + key); }
-	static String footLockState(String owner, String key) { return owner == null || key == null ? null : data.footLockState.get(owner + "|" + key); }
+	static boolean footLocked(String owner, String key) { return owner != null && key != null && (Barefoot.barefooter(key) || data.footLock.contains(owner + "|" + key)); }
+	static String footLockState(String owner, String key) { return owner == null || key == null ? null : data.footLockState.getOrDefault(owner + "|" + key, Barefoot.barefooter(key) ? "bare" : null); }
 	static String footLockShoe(String owner, String key) { return owner == null || key == null ? "" : data.footLockShoe.getOrDefault(owner + "|" + key, ""); }
 	static Footwear.Sock footLockSock(String owner, String key) {
 		if (owner == null || key == null) return null;
@@ -130,6 +130,7 @@ final class RoomShoes {
 	static boolean toggleFootLock(Rooms.Live l) {
 		if (l == null) return false;
 		String owner = l.r.owner, key = l.r.key, id = owner + "|" + key;
+		if (Barefoot.barefooter(key)) { setFootLockChoice(owner, key, "bare", "", null); return true; }      // (hers is always as you've said: back to bare feet)
 		if (data.footLock.remove(id)) {
 			data.footLockState.remove(id);
 			data.footLockShoe.remove(id);
@@ -568,6 +569,9 @@ final class RoomShoes {
 	static boolean soon(Rooms.Live l) { if (l.host == null || !Barefoot.off(l.host)) return false; of(l).nextNails = 1; l.nextAct = 0; return true; }
 	/** (Rooms.live) true if it's off to see to its feet: shoes on the rack as soon as it's home; now and then its nails; and once in a while, shoes on again for a bit. In between it goes about barefoot */
 	static boolean live(ServerLevel lv, Rooms.Live l, Life.S st, ServerPlayer near) {
+		if (!disabled() && Barefoot.barefooter(l.r.key) && !Barefoot.off(l.host) && !Barefoot.posed(l.host) && l.task.isEmpty() && !"shoes".equals(footLockState(l.r.owner, l.r.key))) {      // (rack or none)
+			data.worn.put(l.r.owner + "|" + l.r.key, ""); dirty = true; Barefoot.adoptArrived(lv, l, List.of(), "socks".equals(footLockState(l.r.owner, l.r.key)) ? footLockSock(l.r.owner, l.r.key) : null, 0); Barefoot.till(l.host, Integer.MAX_VALUE);
+		}
 		if (disabled() || !Barefoot.goes(l.r.key) || !hasRack(l.r.owner, l.r.key)) return false;
 		TamableAnimal f = l.host; Feet x = of(l);
 		if (l.r.key.equals("keeper") && l.visiting != null) { if (Barefoot.off(f)) Barefoot.leave(f, true); return false; }      // (at home, and on a beach. The owner: "shouldn't have visible feet unless")
@@ -588,7 +592,7 @@ final class RoomShoes {
 			x.quick = false;
 			if (!male && FootSteps.homeRoutine(lv, l, st, near)) return true;
 			if (!male && FootSpa.homeRoutine(lv, l, st, near)) return true;
-			if (!male && Barefoot.bare(f) && cold(lv, l, st, x, near)) return true;
+			if (!male && Barefoot.bare(f) && !Barefoot.barefooter(l.r.key) && cold(lv, l, st, x, near)) return true;
 			if (Footwear.asked(lv, l, st, near)) return true;                                           // (at night, too)
 			if (st.lying != 0 || Rooms.night(lv) || Town.abed(lv, l)) return false;
 			if (locked && "shoes".equals(lockMode)) {

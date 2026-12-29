@@ -196,7 +196,7 @@ public final class Laundry {
 		a.add(lockButton(l));
 		for (int i = 0; i < SHOE_KEYS.length; i++) {
 			String k = SHOE_KEYS[i];
-			if (k.isEmpty() && key.equals("keeper")) continue;
+			if (k.isEmpty() && Barefoot.none(key)) continue;
 			if (k.equals("lace") && !RoomShoes.hasLace(owner, key)) continue;
 			boolean on = cur != null && cur.equals(k);
 			boolean away = Rack.away(id, k);
@@ -226,7 +226,7 @@ public final class Laundry {
 			int idx = c - SHOES_CODE - 1;
 			String kind = SHOE_KEYS[idx];
 			String fullId = l.r.owner + "|" + l.r.key;
-			if (!RoomShoes.data.open.contains(fullId) || (kind.isEmpty() && l.r.key.equals("keeper")) || (kind.equals("lace") && !RoomShoes.hasLace(l.r.owner, l.r.key))) { shoesPage(p, l); return true; }
+			if (!RoomShoes.data.open.contains(fullId) || (kind.isEmpty() && Barefoot.none(l.r.key)) || (kind.equals("lace") && !RoomShoes.hasLace(l.r.owner, l.r.key))) { shoesPage(p, l); return true; }
 			if (Rack.away(fullId, kind)) { p.sendOverlayMessage(Component.literal("Those are in your inventory or being washed.").withColor(0xC8B090)); shoesPage(p, l); return true; }
 			TamableAnimal tgt = Accessories.liveTarget(l);
 			Life.S st = tgt == null ? null : Life.STATES.get(tgt);

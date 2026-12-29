@@ -11,6 +11,7 @@ import net.minecraft.world.entity.TamableAnimal;
 
 import java.util.Collection;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
 
@@ -33,11 +34,77 @@ public final class Pajamas {
 	private static final Map<TamableAnimal, Integer> UP = new WeakHashMap<>();       // (called out of bed: when it's to be dressed)
 	private static final Map<TamableAnimal, Integer> ROSE = new WeakHashMap<>();
 	private static final Map<Display, Props.Prop> LEGS = new WeakHashMap<>();
-	static void stopping() { YOURS.clear(); ON.clear(); TURN.clear(); UP.clear(); ROSE.clear(); for (Props.Prop p : LEGS.values()) p.discard(); LEGS.clear(); }
+	/** 4.4, the owner: "Ensure bipedal followers with helmets and hats remove them before bed. Democratus can remove his hood. Cecil cannot", "Ava and pearls crowns also come off at bed time. Allow them to physically set them down, as
+	 *  many followers already so with their clothes": pajamas or none, whatever's locked. Off, and set down by it - on a chest or a table within reach, or on the floor - and picked up again when it's up and about. Never on
+	 *  anybody who's lying down. Whose, and what it looks like put down, and how high its middle is then (model units) */
+	private static final Map<String, String> HATS = Map.of("leo", "suit_le_head", "tul", "suit_tu_head", "demo", "suit_dm_hood", "dennis", "suit_dw_helm", "neighbor", "suit_nb_beret", "pearl", "suit_pmr_hat", "chef", "suit_cf_toque", "ava", "suit_av_crown", "pearlq", "suit_pq_crown");
+	private static final java.util.Set<TamableAnimal> SENT = java.util.Collections.newSetFromMap(new WeakHashMap<>());
+	private static final Map<TamableAnimal, Boolean> BARE = new WeakHashMap<>();
+	private static final Map<TamableAnimal, Props.Prop> DOWN = new WeakHashMap<>();
+	private static final Map<TamableAnimal, int[]> HAND = new WeakHashMap<>();       // {when it's off or on, which}
+	static boolean hatless(TamableAnimal f) { return Life.STATES.get(f) instanceof Life.S st && HATS.containsKey(st.r.key) && (st.lying != 0 || BARE.getOrDefault(f, false)); }
+	private static boolean hats(String key) { return HATS.containsKey(key); }
+	private static void hat(Life.S st, boolean off) {
+		if (HAND.containsKey(st.f)) return;
+		if (st.lying != 0) { BARE.put(st.f, off); return; }
+		HAND.put(st.f, new int[] { Life.now + 12, off ? 1 : 0 });
+		Life.gesture(st.f, "bow", 26, -1);
+	}
+	/** (each tick) down it goes, or up it comes, as it's bent over it */
+	private static void hands(ServerLevel level) {
+		HAND.entrySet().removeIf(e -> {
+			TamableAnimal f = e.getKey();
+			if (f.isRemoved() || !(Life.STATES.get(f) instanceof Life.S st)) return true;
+			if (f.level() != level || Life.now < e.getValue()[0]) return false;
+			boolean off = e.getValue()[1] == 1; Display.ItemDisplay head = Seat.part(f, "head");
+			String now = head == null ? "" : String.valueOf(((ItemDisplayAccess) head).bm$item().get(DataComponents.ITEM_MODEL));
+			BARE.put(f, off);
+			if (DOWN.remove(f) instanceof Props.Prop p) p.discard();
+			if (off && !now.contains("relax_") && !now.contains("casual_") && f.entityTags().contains(Rooms.PET) && Seat.has(HATS.get(st.r.key))) {
+				net.minecraft.world.phys.Vec3 at = shelf(level, f);
+				Props.Prop p = Seat.prop(level, at.add(0, rise(HATS.get(st.r.key)) * 0.85, 0), f.yBodyRot + 20, Props.stack("bm:" + HATS.get(st.r.key)));
+				if (p != null) { p.landed = true; Seat.turn(p.e, new org.joml.Quaternionf(), 0.85f, 0); DOWN.put(f, p); }
+			}
+			Life.at(f, "playsound minecraft:item.armor.equip_" + (switch (st.r.key) { case "leo", "dennis" -> "iron"; case "ava", "pearlq" -> "gold"; default -> "leather"; }) + " neutral @a[distance=..10] ~ ~ ~ 0.6 " + (off ? "0.8" : "1.2"));
+			net.blackmarket.companion.body.Regalia.now(f);
+			return true;
+		});
+		DOWN.entrySet().removeIf(e -> { if (!e.getKey().isRemoved() && e.getValue().e != null && !e.getValue().e.isRemoved()) return false; e.getValue().discard(); return true; });
+	}
+	/** how far a model's middle is over its lowest point, in blocks */
+	private static float rise(String model) {
+		float[][][] s = net.blackmarket.companion.body.Geom.shape(net.minecraft.resources.Identifier.fromNamespaceAndPath("bm", model)); float low = 0;
+		if (s != null && s[0] != null) for (float[] b : s[0]) low = Math.min(low, b[1]);
+		return -low;
+	}
+	/** where it'll put it: the top of something within reach that isn't more than waist high, with nothing on it; or the floor before it */
+	private static net.minecraft.world.phys.Vec3 shelf(ServerLevel level, TamableAnimal f) {
+		net.minecraft.world.phys.Vec3 best = null; double bd = 9; var c = f.blockPosition();
+		for (var b : net.minecraft.core.BlockPos.betweenClosed(c.offset(-1, 0, -1), c.offset(1, 0, 1))) {
+			var st = level.getBlockState(b); var sh = st.getCollisionShape(level, b);
+			if (b.equals(c) || sh.isEmpty() || st.getBlock() instanceof net.minecraft.world.level.block.BedBlock || !level.getBlockState(b.above()).isAir() || sh.max(net.minecraft.core.Direction.Axis.Y) < 0.4 || sh.max(net.minecraft.core.Direction.Axis.Y) > 1.01) continue;
+			var v = new net.minecraft.world.phys.Vec3(b.getX() + 0.5, b.getY() + sh.max(net.minecraft.core.Direction.Axis.Y), b.getZ() + 0.5); double d = v.distanceToSqr(f.position());
+			if (d < bd && !st.is(net.minecraft.tags.BlockTags.DOORS) && !st.is(net.minecraft.tags.BlockTags.FENCES)) { bd = d; best = v; }
+		}
+		if (best != null) return best;
+		for (float a : new float[] { 0, 45, -45, 90, -90, 180 }) {
+			var v = f.position().add(Seat.turned(new org.joml.Vector3f(0, 0, 0.72f), f.yBodyRot + a)); var b = net.minecraft.core.BlockPos.containing(v);
+			if (level.getBlockState(b).getCollisionShape(level, b).isEmpty() && !level.getBlockState(b.below()).getCollisionShape(level, b.below()).isEmpty()) return new net.minecraft.world.phys.Vec3(v.x, f.getY(), v.z);
+		}
+		return f.position();
+	}
+	static void stopping() { BARE.clear(); HAND.clear(); for (Props.Prop p : DOWN.values()) p.discard(); DOWN.clear(); YOURS.clear(); ON.clear(); TURN.clear(); UP.clear(); ROSE.clear(); for (Props.Prop p : LEGS.values()) p.discard(); LEGS.clear(); }
 
 	public static boolean on(Entity f) { return f instanceof TamableAnimal t && ON.getOrDefault(t, false); }
 	static boolean has(String key) { return Seat.has("acc_pajamas_" + key); }
 	static boolean yours(String owner, String key) { return YOURS.containsKey(owner + "|" + key) || Rooms.keeps(owner, key, "pj_on"); }
+
+	/** (/bmcompanion town pajamas) everybody of yours, out or at home: on, or off again */
+	static boolean all(ServerPlayer p) {
+		boolean y = false; String o = p.getUUID().toString();
+		for (Life.S st : List.copyOf(Life.STATES.values())) if (has(st.r.key) && (st.owner == p || Rooms.yours(p, st.f)) && st.lying == 0) { boolean on = !on(st.f); if (on) YOURS.put(o + "|" + st.r.key, (long) Life.now + 6000); else YOURS.remove(o + "|" + st.r.key); turn(st, on); y = true; }
+		return y;
+	}
 
 	/** has its owner fixed what it wears at home? */
 	private static boolean locked(Rooms.Room r) { return RoomShoes.footLocked(r.owner, r.key) || HomeWear.has(r.key) && !Rooms.wear(r.owner, r.key).isEmpty(); }
@@ -51,6 +118,8 @@ public final class Pajamas {
 		if (f != null && Life.STATES.get(f) instanceof Life.S st && st.lying == 0) turn(st, !was);
 	}
 
+	/** (Accessories) no crown on it */
+	static boolean bare(Entity f) { return f instanceof TamableAnimal t && hatless(t); }
 	/** a turn on the spot; halfway round, it's changed */
 	private static void turn(Life.S st, boolean to) {
 		TURN.put(st.f, new int[] { Life.now + 9, to ? 1 : 0 });
@@ -60,6 +129,8 @@ public final class Pajamas {
 
 	/** (Rooms.choose, at bedtime, before its shoes) true: it's changing */
 	static boolean bed(Rooms.Live l, Life.S st) {
+		if (HAND.containsKey(l.host)) return true;
+		if (hats(l.r.key) && !BARE.getOrDefault(l.host, false) && st.lying == 0 && Life.free(st)) { hat(st, true); Rooms.task(l, st, "pj:on", null, null, 30); return true; }
 		if (!has(l.r.key) || l.visiting != null && !l.over || on(l.host) || locked(l.r) && !yours(l.r.owner, l.r.key) || Rooms.dread(l.host.level().getServer(), (ServerLevel) l.host.level())) return false;
 		if (TURN.containsKey(l.host)) return true;
 		if (st.lying != 0 || !Life.free(st)) return false;
@@ -69,6 +140,7 @@ public final class Pajamas {
 
 	/** (Handover) the one at home was asleep in its pajamas: so is the one that comes */
 	static void called(TamableAnimal host, TamableAnimal f, Collection<? extends Entity> parts, boolean asleep) {
+		if (hatless(host) && hats(Life.STATES.get(host).r.key)) BARE.put(f, true);
 		if (!on(host)) return;
 		ON.put(f, true); if (asleep) UP.put(f, Life.now + 34 + 110);
 		for (Entity e : parts) if (e instanceof Display.ItemDisplay d) dress(d, true);
@@ -80,16 +152,23 @@ public final class Pajamas {
 	static void tick() {
 		YOURS.values().removeIf(t -> Life.now > t);
 		for (Rooms.Live l : Rooms.LIVE.values()) {
-			if (l.host == null || !has(l.r.key) || !(l.host.level() instanceof ServerLevel lv) || !(Life.STATES.get(l.host) instanceof Life.S st)) continue;
-			boolean on = on(l.host), you = yours(l.r.owner, l.r.key);
+			if (l.host == null || !(l.host.level() instanceof ServerLevel lv) || !(Life.STATES.get(l.host) instanceof Life.S st)) continue;
 			if (st.lying != 0) ROSE.put(l.host, Life.now);
+			if (BARE.getOrDefault(l.host, false) && st.lying == 0 && !Town.abed(lv, l) && !Life.busy(st) && Life.now - ROSE.getOrDefault(l.host, -100000) > 520 && st.moveTo == null) {
+				if (DOWN.get(l.host) instanceof Props.Prop p && p.e != null && p.e.position().distanceToSqr(l.host.position()) > 1.5 * 1.5 && !SENT.contains(l.host)) { SENT.add(l.host); if (l.task.isEmpty()) Rooms.task(l, st, "pj:hat", null, p.e.position(), 160); }
+				else if (l.task.isEmpty() || l.task.equals("pj:hat") && st.arrived) { SENT.remove(l.host); hat(st, false); }
+			}
+			if (!has(l.r.key)) continue;
+			boolean on = on(l.host), you = yours(l.r.owner, l.r.key);
 			if (TURN.containsKey(l.host) || st.lying != 0 || Life.busy(st) || !l.task.isEmpty() || st.moveTo != null) continue;
 			if (you && !on) turn(st, true);
 			// (up again: it potters about in them for a bit, first)
 			else if (on && !you && (!Town.abed(lv, l) || Rooms.dread(lv.getServer(), lv)) && Life.now - ROSE.getOrDefault(l.host, -100000) > 500) turn(st, false);
 		}
 		for (Life.S st : Life.STATES.values()) {
-			if (st.f.entityTags().contains(Rooms.PET) || !has(st.r.key)) continue;
+			if (st.f.entityTags().contains(Rooms.PET)) continue;
+			if (BARE.getOrDefault(st.f, false) && st.lying == 0 && st.f.tickCount > 90 && !on(st.f)) hat(st, false);
+			if (!has(st.r.key)) continue;
 			boolean on = on(st.f), you = st.owner != null && yours(st.owner.getUUID().toString(), st.r.key);
 			if (TURN.containsKey(st.f) || st.lying != 0) continue;
 			if (UP.get(st.f) instanceof Integer at) {
@@ -100,8 +179,16 @@ public final class Pajamas {
 		}
 	}
 
+	private static final java.util.Set<String> OWN = java.util.Set.of("chef", "ava", "pearlq");
 	/** (body/Glue, each tick, after what else they wear) */
 	public static void each(ServerLevel level) {
+		hands(level);
+		for (Life.S st : Life.STATES.values()) if (OWN.contains(st.r.key) && st.f.level() == level && !st.f.isRemoved() && Seat.part(st.f, "head") instanceof Display.ItemDisplay h) {      // (the Chef's and the queens': the rest are HomeWear's)
+			var id = ((ItemDisplayAccess) h).bm$item().get(DataComponents.ITEM_MODEL); boolean off = hatless(st.f);
+			if (id == null || !id.getNamespace().equals("bm")) continue;
+			String m = id.getPath();
+			if (off && Seat.has("relax_" + m)) ((ItemDisplayAccess) h).bm$set(Seat.as(h, "relax_" + m)); else if (!off && m.startsWith("relax_")) ((ItemDisplayAccess) h).bm$set(Seat.as(h, m.substring(6)));
+		}
 		TURN.entrySet().removeIf(e -> {
 			TamableAnimal f = e.getKey();
 			if (f.isRemoved()) return true;

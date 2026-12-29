@@ -47,7 +47,7 @@ public final class Footwear {
 	}
 	/** Weather/biome-aware footwear selection for active followers. */
 	private static String rawWeatherKind(ServerLevel lv, BlockPos at, String who, String key) {
-		if (key.equals("keeper") || !Barefoot.wearer(key) || !RoomShoes.hasRack(who, key)) return "";
+		if (key.equals("keeper") || !Barefoot.wearer(key) || RoomShoes.disabled() || !RoomShoes.hasRack(who, key) && Barefoot.isMaleFoot(who, key)) return "";      // (4.4: out of doors, no rack's asked for)
 		int fm = Rooms.fieldMode(who, key);
 		boolean male = Barefoot.isMaleFoot(who, key);
 		boolean keep = fm == Rooms.FM_MANUAL || Rooms.keeps(who, key, "shoes");
@@ -104,7 +104,7 @@ public final class Footwear {
 	private static String smartKind(ServerLevel lv, BlockPos at, String who, String key) { return smartKind(lv, at, who, key, null); }
 	/** Biome/weather-aware footwear for active field followers in Dynamic (FM_SMART) mode (4.1e: honors player-handed shoes until biome/weather changes, cached 20 ticks). */
 	private static String smartKind(ServerLevel lv, BlockPos at, String who, String key, TamableAnimal f) {
-		if (!RoomShoes.hasRack(who, key)) return "";
+		if (RoomShoes.disabled() || !RoomShoes.hasRack(who, key) && Barefoot.isMaleFoot(who, key)) return "";
 		String id = who + "|" + key;
 		if (f != null) {
 			Integer cachedAt = BIO_KIND_AT.get(f);
@@ -145,11 +145,12 @@ public final class Footwear {
 	}
 	static String effectiveKind(String who, String key) { String hs = homeShoe(who, key); return hs != null ? hs : kind(who, key); }
 	/** (RoomShoes.first) off calling on somebody: which pair? The owner: "Followers will choose one of the 3 pairs to wear when visiting someone" */
-	static void visiting(Rooms.Live l) { Day d = of(l); if (d.picked || !RoomShoes.data.open.contains(l.r.owner + "|" + l.r.key)) return; d.picked = true; choose(l.r.owner + "|" + l.r.key, true); Barefoot.reshoe(l.host); }
+	static void visiting(Rooms.Live l) { Day d = of(l); if (d.picked || Barefoot.barefooter(l.r.key) || !RoomShoes.data.open.contains(l.r.owner + "|" + l.r.key)) return; d.picked = true; choose(l.r.owner + "|" + l.r.key, true); Barefoot.reshoe(l.host); }
 	private static void choose(String id) { choose(id, false); }
 	static void choose(String id, boolean call) {
 		int bar = id.indexOf('|');
 		String owner = bar > 0 ? id.substring(0, bar) : "", key = bar > 0 ? id.substring(bar + 1) : id;
+		if (Barefoot.barefooter(key)) { HOME_SHOE.remove(id); RoomShoes.data.worn.put(id, ""); RoomShoes.setFootLockChoice(owner, key, "bare", "", null); RoomShoes.dirty = true; return; }
 		boolean male = Barefoot.isMaleFoot(owner, key);
 		List<String> k = male
 			? new ArrayList<>(List.of("", "loafer", "loafer", "slipper", "slipper"))
@@ -221,7 +222,7 @@ public final class Footwear {
 	/** (Handover.take) Carries the at-home follower's EXACT shoes/socks/barefoot state onto the summoned field body so footwear never vanishes on summon. */
 	static void carryFromHome(String owner, String key, TamableAnimal fromHome, TamableAnimal toField, java.util.Collection<? extends net.minecraft.world.entity.Entity> homeParts, java.util.Collection<? extends net.minecraft.world.entity.Entity> fieldParts) {
 		if (owner == null || key == null || fromHome == null || toField == null) return;
-		if (!RoomShoes.hasRack(owner, key)) {
+		if (RoomShoes.disabled() || !RoomShoes.hasRack(owner, key) && Barefoot.isMaleFoot(owner, key)) {
 			FieldSwap fs0 = FIELD_SWAPS.computeIfAbsent(toField.getUUID(), u -> new FieldSwap());
 			fs0.shown = ""; fs0.foot[0] = fs0.foot[1] = "";
 			OWN_ROOM_PICK.remove(toField.getUUID());
@@ -264,7 +265,11 @@ public final class Footwear {
 		return fs.stillTicks < 35;
 	}
 	private static String wantField(ServerLevel lv, TamableAnimal f, String who, String key) {
-		if (!RoomShoes.hasRack(who, key)) return "";
+		if (Barefoot.barefooter(key) && !RoomShoes.disabled()) {                                   // (Ashur: whatever the place, or the weather)
+			String lm = RoomShoes.footLockState(who, key), sh = RoomShoes.footLockShoe(who, key);
+			return "socks".equals(lm) ? "__socks" : "shoes".equals(lm) && !sh.isEmpty() ? sh : "__bare";
+		}
+		if (RoomShoes.disabled() || !RoomShoes.hasRack(who, key) && Barefoot.isMaleFoot(who, key)) return "";
 		int fm = Rooms.fieldMode(who, key);
 		if (fm == Rooms.FM_MANUAL || fm == Rooms.FM_OFF || Rooms.keeps(who, key, "shoes")) return fm != Rooms.FM_OFF ? RoomShoes.data.worn.getOrDefault(who + "|" + key, "") : "";
 		if (!RoomShoes.disabled() && ownRoom(lv, f, who, key) != null) {
@@ -480,7 +485,7 @@ public final class Footwear {
 		if (fs.shown == null) { fs.shown = want; fs.foot[0] = fs.foot[1] = want; return; }
 		boolean imm = Rooms.fieldImmersive(who, key);
 		int fm = Rooms.fieldMode(who, key);
-		if (!RoomShoes.hasRack(who, key)) {
+		if (RoomShoes.disabled() || !RoomShoes.hasRack(who, key) && Barefoot.isMaleFoot(who, key)) {      // (4.4: no rack's asked for out of doors)
 			if (fs.swapping) {
 				clearHands(fs); puffProp(lv, fs); fs.queue.clear(); fs.cur = null;
 				fs.swapping = false;
@@ -1250,6 +1255,12 @@ public final class Footwear {
 			Sock on = Barefoot.sock(f);
 			RoomShoes.setFootLockChoice(l.r.owner, l.r.key, what == 1 ? (on != null ? "socks" : "bare") : "shoes", k, on);
 			quick(st, id, k); return null;
+		}
+		if (what == 2 && Barefoot.barefooter(l.r.key)) {
+			if (!Barefoot.off(f)) return "They're on.";
+			String id = l.r.owner + "|" + l.r.key; List<String> can = new ArrayList<>(List.of(KINDS)); can.removeIf(x -> x.isEmpty() || Rack.away(id, x));
+			if (!RoomShoes.data.open.contains(id) || can.isEmpty()) return name + " hasn't got a pair to put on. Leather on her rack would see to that.";
+			puton(st, l.r.owner, can.get(Rooms.rnd(can.size()))); return null;
 		}
 		if (what == 2) {
 			if (!Barefoot.off(f)) return "They're on.";

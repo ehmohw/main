@@ -97,7 +97,7 @@ final class Rack {
 		String[] ord = order(l.r.owner, l.r.key);
 		List<BlockPos> mine = RoomShoes.shelves(lv, l);
 		Set<String> want = new HashSet<>(List.of(ord));
-		want.removeIf(k -> k.equals(now) || away(id, k) || k.isEmpty() && l.r.key.equals("keeper") || k.equals("lace") && !RoomShoes.data.lace.contains(id) || modelName(k, right) == null || modelName(k, leftModel) == null);
+		want.removeIf(k -> k.equals(now) || away(id, k) || k.isEmpty() && Barefoot.none(l.r.key) || k.equals("lace") && !RoomShoes.data.lace.contains(id) || modelName(k, right) == null || modelName(k, leftModel) == null);
 		have.removeIf(s -> {
 			boolean cur = s.kind.equals(now);
 			boolean ok = cur ? off && s.box != null && !s.box.isRemoved() && s.rack.equals(pair.rack) && s.slot == pair.slot && s.shoe[0] == null : want.contains(s.kind) && s.leg.equals(right) && s.mud == mud(id, s.kind) && mine.contains(s.rack) && s.shoe[0] != null && s.shoe[0].e != null && !s.shoe[0].e.isRemoved() && s.box != null && !s.box.isRemoved()
@@ -184,7 +184,7 @@ final class Rack {
 			Rooms.Live l = x.getKey(); String id = id(l), name = l.info().name();
 			if (!l.r.owner.equals(p.getUUID().toString())) { p.sendOverlayMessage(Component.literal(name + "'s " + CALLED.get(s.kind).toLowerCase() + ".").withColor(0xC8B090)); return InteractionResult.SUCCESS; }
 			if (l.host != null && Barefoot.posed(l.host)) return InteractionResult.SUCCESS;
-			int left = 0; for (String k : order(l.r.owner, l.r.key)) if ((!k.equals(s.kind) && !away(id, k) && modelName(k, s.leg) != null) || k.isEmpty() && l.r.key.equals("keeper")) left++;
+			int left = 0; for (String k : order(l.r.owner, l.r.key)) if ((!k.equals(s.kind) && !away(id, k) && modelName(k, s.leg) != null) || k.isEmpty() && Barefoot.none(l.r.key)) left++;
 			if (left == 0) { p.sendOverlayMessage(Component.literal("That's the last pair " + name + " has!").withColor(0xC8B090)); return InteractionResult.SUCCESS; }
 			ItemStack it = item(l, s.kind, s.leg, mud(id, s.kind)); RoomShoes.data.out.put(id + "|" + s.kind, RoomShoes.time()); RoomShoes.dirty = true;
 			gone(s); x.getValue().remove(s);

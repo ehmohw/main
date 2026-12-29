@@ -197,6 +197,68 @@ sh.coldtoes: Oh! {other}, honey, your toes are freezing! | Mercy, {other}, tuck 
 sh.warm: Oh, a warm rug! Pure bliss on a chilly night. | My soles are so cozy here.
 sh.sore: Oh, thank goodness we're home. Off come the shoes, and up go the feet. | What a long journey! My poor arches need a good rub.
 sh.stub: Oh! Ow, ow—my poor toe! A little bandage will fix it right up. | Goodness gracious! That corner jumped right out at me!
+@ashur
+sh.wsock: Wet socks. This is why I don't DO socks. | Ugh, soggy! Stand back, I'm steaming these dry.
+sh.ssock: Sand in my socks. See? Socks are a trap. | I'm carrying half a dune around in here!
+sh.tmoss: Hah! Squishy. My toes like this place. | Soft and cool. Okay, moss, you win.
+sh.thot: Ahh, NOW it's warm enough! | Hot sand! It's just like home.
+sh.tcold: Cold ground? I'll have it melted in a minute. | Brr! Nothing a little ember between the toes can't fix.
+sh.tcarp: Ooh, who bought the fancy rug? | Careful, carpet. I run hot.
+sh.shoes: You brought back the foot prisons. ...Thanks, I guess. | Hah! Look at that dirt. At least somebody used them.
+sh.puton: Fine. For YOU. Nobody else. | All right, all right, they're going on. Tell no one.
+sh.clean: Clean! And only a little bit singed. | There. Scrubbed, and dried by yours truly.
+sh.new: The last pair may have caught fire. May have. | New pair. Let's see how long these ones last.
+sh.old: Those old things survived? I've burned three pairs since! | Keep them! Hang them up as a warning.
+sh.chase: Hey! Drop it, furball, or I light the tail! | GIVE that back! I don't even like it, but it's MINE!
+sh.won: Ha! Mine! ...Ow, my tailbone. | And THAT is how you win a tug-of-war!
+sh.open: Leather, for me? If there's shoes in it, make them the kind with no front. | Okay, open toes only. We have a deal.
+sh.sock: {socks}. Because you asked nicely. | {socks}? Hah! At least they've got some color in them.
+sh.bye: Socks, off! My feet can breathe again! | Freedom! Wiggle, you ten little sparks!
+sh.dirty: Phew! I should burn those. Can I burn those? | These have had it. Off they come.
+sh.ta: You carried my socks all the way back? You're braver than you look. | Hah, thanks! I wasn't going down there for them.
+sh.sniff: *sniff* Smoky. I like it. | *sniff* WHOA. That one's not smoke.
+sh.off: Bare feet, hot sand. This is how it's done back home. | Nothing to take off! I was born ready for the beach.
+sh.sun: Mmm. Turn the sun up a little, would you? | Wake me up when I'm crispy.
+sh.on: Break's over! Good thing I travel light. | Up we get. No laces, no waiting!
+sh.steal: Joke's on you, pup, I hate that shoe! ...Still! Bring it back! | Oh, you want to race a fire-mage? You're ON!
+sh.back: Slobbered on. It'll dry fast around me. | Good boy. Next time take both and we'll call it even.
+sh.rack: Up on the shelf, where shoes belong. | There. They look great over there. Far away from my feet.
+sh.nails: {color}! Hot, right? | Ten little coals in {color}. Look at them glow!
+sh.long: They're getting long. Practically claws. I love it. | One more week and I can scratch my name in obsidian.
+sh.trim: Snip, snip. Back in fighting shape. | Trimmed! Watch out for the shrapnel.
+sh.bare: All off. Clean slate! | Back to plain. It won't last, I get bored.
+sh.colors: ember orange #ff7a1f | lava red #d8301c | molten gold #f2b632 | charcoal #35302f
+sh.bold: blue flame #2f9bff | hot magenta #ff2f8a | two-alarm fire #ff3b1a #ffc72e | ash and ember #3a3534 #ff8a2a
+sh.show: Check these out! They match the fireballs! | New color! Go on, tell me that's not the hottest thing in the room.
+sh.own: Bought myself some gold! It looks better with a fire under it. | Real gold, my own coin. Hah! Look at it shine!
+sh.guest: Oh, shoes off? Way ahead of you. | House rules? I like this house already.
+sh.towel: This one's mine! I'll have it warmed up in no time. | Dibs! Anybody next to me gets free heating.
+sh.shade: Shade? Move it over, I came here for the SUN. | Okay, one minute of shade. Then back to baking.
+sh.likes: orange | red | black
+sh.cold: Floor's cold. Give me a second. ...There, now it's not. | Chilly! Who let the fire go out?
+sh.wade: Hsssss! Did you see that? I STEAMED! | Water. Cold water! My oldest enemy!
+sh.tracks: Whoops. At least they aren't scorch marks. | Footprints! Call it decoration.
+sh.wipe: Wiped! Mostly soot. | There, clean soles. The mat's a little warm now, sorry.
+sh.soak: Not bad! Bubbles all by itself when I'm in it. | Okay, water's allowed when it's this kind of water.
+sh.soak_hot: NOW we're talking! Hotter! | Finally, somebody who knows how to run a bath!
+sh.soak_scent: Smells like cinnamon and campfire. Did you do that? | Fancy! I'm going to smell expensive.
+sh.towel_dry: Towel? I just think warm thoughts. ...Okay, the towel's nice. | Dry already! Perks of the job.
+sh.pier: Feet over the edge, no touching the water. That's the rule. | Fish keep looking up at me. What, never seen a flame before?
+sh.firewarm: Right at the edge of the coals. Perfect. | Scoot in closer! It hardly bites.
+sh.pedi: Do the little one last, it's ticklish! | Hold still? I'm a FLAME. We flicker.
+sh.dye: {color}? Hah! Put it on, let's see it burn! | {color}! Good eye. You're hired.
+sh.finish: It sparkles like a forge at midnight! | Look at that shine! I'm never covering these up. Not that I was going to.
+sh.jewel: For my ankle? Hah! It jingles when I stomp! | Now I've got a match for my other one! Nice pick.
+sh.soft: Grass between the toes. Shoe people never get this. | Mmm, soft. I'll try not to set it on fire.
+sh.slime: Ew! Ha! Do it again! | It's trying to EAT me! It's kind of fun!
+sh.honey: Stuck! Give me a second, I'll melt out. | Okay, sticky. Very sticky. Who spills HONEY?
+sh.pebble: Ow! ...I've walked on lava rock. That one was just rude. | Hey! Sneaky little rock!
+sh.slide: WHOOSH! Okay, socks are good for ONE thing! | Out of the way, coming through hot!
+sh.lotion: Oh, that's nice. All that hot rock is murder on the heels. | Hah, spoil me! See if I complain!
+sh.coldtoes: {other}, your toes are ICE! Fine, get over here, I'm the heater. | Yikes, {other}! Who froze YOUR feet?
+sh.warm: A warm floor! Somebody finally gets it! | Ohh, I could stand right here all night.
+sh.sore: Long day. Even bare feet need a rest. | Phew! Feet up. Somebody bring me something grilled.
+sh.stub: OW! That table is KINDLING! | Stubbed it! Nobody laugh. I said NOBODY.
 @pearlq
 sh.wsock: Bah! Wet socks feel like dead jellyfish! | Squishy socks? That's mutiny against comfort!
 sh.ssock: Argh, I've got half a cove stuck in me socks! | Sand in the socks — worse than a leaky boot!

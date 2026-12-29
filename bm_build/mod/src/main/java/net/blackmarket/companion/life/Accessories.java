@@ -335,6 +335,7 @@ public final class Accessories {
 
 	/** Regalia suppression: hats/hair accents suppress crowns/headpieces, scarves/cloaks/backpacks suppress capes/robes, necklaces/scarves/cloaks suppress medals. */
 	public static boolean suppressesCrown(Entity e) {
+		if (Pajamas.bare(e)) return true;
 		if (!(e instanceof TamableAnimal f)) return false;
 		Map<String, String> m = effectiveWorn(f);
 		return m != null && (m.containsKey(Slot.HAT.id) || m.containsKey(Slot.HAIR.id));

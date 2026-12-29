@@ -6,8 +6,8 @@ pj.up: I'm up! I'm UP! ...I'm in my jammies. Don't look. Okay, you can look, the
 pj.up: Not one word about the snowflakes. NOT. ONE. WORD. | Whoever it is, I'll fight them. In a minute. In pants.
 @cecil
 pj.up: Behold! I appear! ...In my NIGHT things. Forget that you beheld. | Who summons the great and terrible... *yawn* ...where's my other slipper?
-@tul
-pj.up: All hands on... *yawn* ...is there a storm? Tell me there's a storm. | Captain's on deck! Captain's trousers have stripes on. Carry on.
+@leo
+pj.up: Awake. Two minutes, I'll be dressed. | Up. Uniform next.
 @fishy
 pj.up: Oh! Hello! I've got my cap on over my bowl, I can't see a thing! | Is it morning? It's very dark for morning. I'm terribly glad to see you, whoever you are.
 @dennis

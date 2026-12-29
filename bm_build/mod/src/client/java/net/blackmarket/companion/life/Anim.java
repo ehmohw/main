@@ -911,23 +911,12 @@ public final class Anim {
 		if (who.kind.equals("biped") && fold > 0.001f && who.body != null) for (var pe : who.parent.entrySet())
 			if ((pe.getKey().contains("wing") || pe.getKey().contains("cape")) && who.body.equals(pe.getValue()))
 				m.rot.merge(pe.getKey(), new Quaternionf().rotateX(FOLD * D * fold), (a, c) -> a.mul(c));
-		// 4.2d/4.2f: Fold Wraithfire/Ethereal Emma's wings gracefully backward (rotateY, NOT rotateX!) when resting/walking calmly.
-		//   ew_wingr extends right (-X in host space), ew_wingl extends left (+X): rotateY(-ang) on wingr/wingro and rotateY(+ang) on wingl/winglo sweeps them sleekly behind her back!
-		if ("emma".equals(who.key) && !sleep && fold < 0.01f && !held && !host.isVehicle() && !g.startsWith("dance") && !g.equals("cheer") && !g.equals("star") && !g.equals("wave") && who.body != null) {
-			float breathe = 3.2f * (float) Math.sin(t * 0.055f);
-			float innerSweep = 56f + breathe;
-			float outerSweep = 18f + breathe * 0.5f;
-			float droop = 8f;
-			if (m.byRole.containsKey("wingr")) m.rot.merge("wingr", new Quaternionf().rotateY(-innerSweep * D).rotateZ(-droop * D), (a, c) -> a.mul(c));
-			if (m.byRole.containsKey("wingl")) m.rot.merge("wingl", new Quaternionf().rotateY(innerSweep * D).rotateZ(droop * D), (a, c) -> a.mul(c));
-			if (m.byRole.containsKey("wingro")) m.rot.merge("wingro", new Quaternionf().rotateY(-outerSweep * D).rotateZ(-droop * 0.4f * D), (a, c) -> a.mul(c));
-			if (m.byRole.containsKey("winglo")) m.rot.merge("winglo", new Quaternionf().rotateY(outerSweep * D).rotateZ(droop * 0.4f * D), (a, c) -> a.mul(c));
-		}
+		// (4.4: Emma's wings are folded by the server, at home: Seat.wings. Folded here it was only for as long as a gesture lasted)
 		// springs: tails, capes, hair, wings, fins (a tail wags on "wag")
 		for (var spr : who.springs.entrySet()) {   // [skirts]
 			float[] st = m.spr.computeIfAbsent(spr.getKey(), k -> new float[4]);   // [skirts]
 			float w0 = spr.getValue()[0], z = Math.max(0.1f, spr.getValue()[1] / 100f);   // [skirts]
-			float swayT = clamp(-m.yawRate * 0.04f, -15, 15), swingT = clamp(-m.speed * 4f, -18, 12);   // (3.4g: a third as hard - they flung)
+			float swayT = clamp(-m.yawRate * 0.04f, -15, 15), swingT = clamp(-m.speed * 4f, -18, spr.getKey().contains("cape") ? 0 : 12);   // (3.4g: a third as hard - they flung)
 			if (g.equals("wag") && who.tail.contains(spr.getKey())) swayT += 35 * (float) Math.sin(t * 1.4) * e;   // [skirts]
 			if (g.equals("dance")) swayT += 15 * (float) Math.sin(t * 0.4) * e;
 			if (g.equals("dance_twirl") || g.equals("dance_pop")) swayT += 26 * (float) Math.sin(t * 0.55) * e;
