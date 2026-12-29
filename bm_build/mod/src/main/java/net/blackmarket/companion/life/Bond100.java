@@ -16,7 +16,7 @@ import java.util.List;
 
 /**
  * Bond 100 heirloom rewards (design doc: docs/BOND_100_REWARDS.md).
- * Currently implements Chef's Endless Golden Carrot; other followers are design-only.
+ * What each is; what they do is Heirlooms.
  */
 public final class Bond100 {
 	private Bond100() {}
@@ -33,7 +33,49 @@ public final class Bond100 {
 		return cd == null ? "" : cd.copyTag().getStringOr(TAG, "");
 	}
 
-	/** Base fire/lava resistance + unstackable + heirloom glint + custom tag. */
+	/** its name; its picture; its color; a word from whoever it's from; what it does */
+	private record Def(String name, String model, int color, String word, String does) {}
+	private static final java.util.Map<String, Def> DEFS = new java.util.LinkedHashMap<>();
+	static {
+		DEFS.put("emma", new Def("Sovereign's Keepsake Compass", "bm:hl_emma", 0xFF8AD0, "She drew all the points on it herself.", "Right-click: find your last death, your bed or Emma's room. Sneak + right-click: go home, once a day."));
+		DEFS.put("celi", new Def("Wind-Bound Spear Charm", "bm:hl_celi", 0x8AD8FF, "There's a gust tied into the knot.", "Right-click: throw a wind charge. Never runs out."));
+		DEFS.put("leo", new Def("Field Forge", "bm:hl_leo", 0xC8D0E0, "Dented. Reliable.", "Right-click: open an anvil anywhere. Sneak + right-click: a smithing table."));
+		DEFS.put("ava", new Def("Bottomless Royal Tea", "bm:hl_ava", 0xD8C8FF, "Still hot. It's always still hot.", "Right-click: wash away every harmful effect, and keep the good ones."));
+		DEFS.put("pearlq", new Def("Tide Bottle", "bm:hl_pearlq", 0x7AE0F0, "A little of the sea, darling. The best bit.", "Right-click: pour water, or soak up water and lava. Sneak + right-click: switch."));
+		DEFS.put("cecil", new Def("Void Bookmark", "bm:hl_cecil", 0xB08AFF, "It marks where you're GOING to be!", "Right-click: throw an ender pearl. No damage, and it never runs out."));
+		DEFS.put("demo", new Def("Harvester's Coin", "bm:hl_demo", 0xC8B06A, "It was his wages, once.", "Right-click a crop, sapling, grass or flower: endless bone meal."));
+		DEFS.put("dennis", new Def("Pocket Repair Oil", "bm:hl_dennis", 0xF0B040, "Nine parts oil. Dinnae ask aboot the tenth.", "Right-click: fully repair what's in your other hand, once a day."));
+		DEFS.put("neighbor", new Def("Endless Scaffolding", "minecraft:scaffolding", 0xF0D8A0, "For any stage, anywhere.", "Right-click: place scaffolding. Never runs out, and drops nothing when broken."));
+		DEFS.put("capshun", new Def("Endless Name Tag", "minecraft:name_tag", 0xE0E0E0, "\"It always had one more name in it.\"", "Right-click a mob: name it. Sneak + right-click: change the name."));
+		DEFS.put("ashur", new Def("Smelter's Brand", "bm:hl_ashur", 0xFF8A3A, "It's only a LITTLE bit on fire!", "Right-click: smelt raw ore and food dropped near you, 32 at a time."));
+		DEFS.put("omega", new Def("Chrono-Watch", "bm:hl_omega", 0x6AE0D8, "It runs slow. So does he.", "Right-click: show valuable ores, chests and spawners near you for 8 seconds."));
+		DEFS.put("lightbringer", new Def("Endless Torch", "minecraft:torch", 0xFFE08A, "A small piece of the morning.", "Right-click: place torches. Never runs out, and drops nothing when broken."));
+		DEFS.put("gem", new Def("Bottomless Palette", "bm:hl_gem", 0x8AF0B0, "(it's drawn a smile on the back!)", "Right-click wool, concrete, terracotta, glass, carpet or candles: change the color. Sneak: go back one."));
+		DEFS.put("sovereign", new Def("Sovereign's Signet", "bm:hl_sovereign", 0xC86AFF, "THE STORM KNEELS.", "Right-click: stop rain and thunder for 7 minutes."));
+		DEFS.put("vexis", new Def("Vexis's Silver Key", "bm:hl_vexis", 0xA0FFB0, "It opens one door. The door is wherever you are.", "Right-click: open your Ender Chest anywhere."));
+		DEFS.put("fishy", new Def("Endless Redstone", "minecraft:redstone", 0xFF5A5A, "I say, it just keeps COMING!", "Right-click: place redstone dust. Never runs out, and drops nothing when broken."));
+		DEFS.put("bloo", new Def("Bounce Cushion", "bm:hl_bloo", 0x7AB0FF, "Sat on once. Sprang back.", "Right-click: bounce high, and land softly."));
+		DEFS.put("henry", new Def("Treats Pouch", "bm:hl_henry", 0xD0A070, "(he's counted them. He knows.)", "Right-click a pet: heal it fully."));
+		DEFS.put("nia", new Def("Sparkle Feather", "bm:hl_nia", 0xE8C8FF, "(she caught it herself. Twice.)", "Right-click while falling: float down gently."));
+		DEFS.put("glitch", new Def("Debug Compass", "minecraft:recovery_compass", 0x5AF0FF, "CTRL+Z", "Right-click: blink back to where you were 3 seconds ago."));
+		DEFS.put("gdoodle", new Def("Golden Feather", "bm:hl_gdoodle", 0xFFD84A, "(HONK.)", "Right-click: calm angry bees, wolves, piglins and endermen near you."));
+		DEFS.put("pearl", new Def("Lucky Shell", "bm:hl_pearl", 0xFFA8B8, "For you, boss? On the house.", "Right-click while fishing: get a bite right away."));
+		DEFS.put("tul", new Def("Endless Rocket", "minecraft:firework_rocket", 0x8AC8E8, "Wind in yer sails, forever.", "Right-click while gliding: a long rocket boost. Never runs out."));
+		DEFS.put("keeper", new Def("Hearthstone Signet", "bm:hl_keeper", 0xFFD070, "Somebody's always left the light on.", "Right-click: travel to any follower's room, once a day."));
+		DEFS.put("chaos", new Def("Rift Marble", "bm:hl_chaos", 0xFF5AB0, "(you are here. No. You are THERE.)", "Right-click a creature: swap places with it."));
+		DEFS.put("kw", new Def("Stormcaller's Rod", "bm:hl_kw", 0xA0FF7A, "Point it at whatever you're ashamed of.", "Right-click: call lightning on monsters where you look. It breaks and burns nothing."));
+		DEFS.put("apo", new Def("Ouroboros Scale", "bm:hl_apo", 0x5AD08A, "One of HIS. You may weep.", "Carry it: once a day, it saves you from falling into the void."));
+		DEFS.put("bender", new Def("Rat's Vault Key", "bm:hl_bender", 0xF0C860, "(he's buried something for you!)", "Right-click: open your own private stash of 27 slots."));
+		DEFS.put("bones", new Def("Ossuary Whistle", "bm:hl_bones", 0xECE4D0, "(only good boys can hear it.)", "Right-click: call a Bone Hound to fight beside you for 45 seconds."));
+		DEFS.put("kettle", new Def("Endless Campfire Pot", "bm:hl_kettle", 0xFFB06A, "It's NEVER all gone!", "Right-click the ground: set up a campfire for 5 minutes. Once a day, it heals everyone near it."));
+		DEFS.put("pistachio", new Def("Bottomless Berry Basket", "bm:hl_pistachio", 0xFF7A8A, "I've popped a few more in. I do hope that's all right.", "Eat: sweet berries, very quickly. Never runs out."));
+	}
+	public static final java.util.Set<String> KEYS = new java.util.LinkedHashSet<>(DEFS.keySet());
+	static { KEYS.add("chef"); }
+	/** the two you eat: the game sees to that (Bond100EatMixin gives them back) */
+	public static boolean eaten(String key) { return key.equals("chef") || key.equals("pistachio"); }
+
+	/** Fireproof, one to a stack, glinting, and marked as its own. */
 	private static ItemStack decorate(ServerPlayer p, ItemStack it, String key, Component name, List<Component> lore) {
 		it.set(DataComponents.MAX_STACK_SIZE, 1);
 		it.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
@@ -48,39 +90,30 @@ public final class Bond100 {
 		it.set(DataComponents.CUSTOM_DATA, CustomData.of(t));
 		return it;
 	}
-
-	public static ItemStack chefCarrot(ServerPlayer p) {
-		return decorate(
-			p,
-			new ItemStack(Items.GOLDEN_CARROT),
-			"chef",
-			Component.literal("Chef's Endless Golden Carrot").withStyle(s -> s.withColor(0xFFAA33).withBold(true).withItalic(false)),
-			List.of(
-				Component.literal("Always crisp. Never runs out.").withStyle(s -> s.withColor(0xE8DCC8).withItalic(true)),
-				Component.literal("Replenishes immediately in whichever hand it is eaten from.").withStyle(s -> s.withColor(0x9AD0FF).withItalic(false)),
-				Component.literal("Standard Golden Carrot nourishment — no extra buffs.").withStyle(s -> s.withColor(0xAAAAAA).withItalic(false)),
-				Component.empty(),
-				Component.literal("Bond 100 Heirloom (Chef)").withStyle(s -> s.withColor(0xFFE066).withItalic(false)),
-				Component.literal("Fireproof · Cannot be crafted · Reclaimable if lost").withStyle(s -> s.withColor(0x888888).withItalic(false))
-			)
-		);
+	private static List<Component> lore(String word, String does, String who) {
+		List<Component> l = new java.util.ArrayList<>(); l.add(Component.literal(word).withStyle(s -> s.withColor(0xE8DCC8).withItalic(true)));
+		StringBuilder line = new StringBuilder(); for (String w : does.split(" ")) { if (line.length() + w.length() > 42) { String x = line.toString(); l.add(Component.literal(x).withStyle(s -> s.withColor(0x9AD0FF).withItalic(false))); line.setLength(0); } if (!line.isEmpty()) line.append(' '); line.append(w); }
+		String x = line.toString(); l.add(Component.literal(x).withStyle(s -> s.withColor(0x9AD0FF).withItalic(false))); l.add(Component.empty());
+		l.add(Component.literal("Bond 100 heirloom from " + who).withStyle(s -> s.withColor(0xFFE066).withItalic(false))); l.add(Component.literal("Can't be destroyed or used up. Ask for another if you lose it.").withStyle(s -> s.withColor(0x888888).withItalic(false)));
+		return l;
 	}
+	private static Component title(String n, int c) { return Component.literal(n).withStyle(s -> s.withColor(c).withBold(true).withItalic(false)); }
 
 	public static ItemStack make(ServerPlayer p, String key) {
-		return switch (key) {
-			case "chef" -> chefCarrot(p);
-			default -> ItemStack.EMPTY;
-		};
+		if (key.equals("chef")) return decorate(p, new ItemStack(Items.GOLDEN_CARROT), "chef", title("Chef's Endless Golden Carrot", 0xFFAA33), lore("Always crisp. ALWAYS.", "Eat: an ordinary golden carrot. Never runs out.", "the Chef"));
+		Def d = DEFS.get(key); if (d == null) return ItemStack.EMPTY;
+		ItemStack it = new ItemStack(eaten(key) ? Items.COOKIE : Items.PAPER);
+		it.set(DataComponents.ITEM_MODEL, net.minecraft.resources.Identifier.parse(d.model));
+		if (key.equals("pistachio")) { it.set(DataComponents.FOOD, Items.SWEET_BERRIES.components().get(DataComponents.FOOD)); it.set(DataComponents.CONSUMABLE, net.minecraft.world.item.component.Consumables.defaultFood().consumeSeconds(0.5f).build()); }
+		else it.set(DataComponents.USE_COOLDOWN, new net.minecraft.world.item.component.UseCooldown(1, java.util.Optional.of(net.minecraft.resources.Identifier.fromNamespaceAndPath("bm", "hl_" + key))));
+		String who = Ties.name(key); return decorate(p, it, key, title(d.name, d.color), lore(d.word, d.does, key.equals("chaos") ? "the Gem of Chaos" : who.startsWith("The ") ? "the " + who.substring(4) : who));
 	}
-
-	public static void giveChefCarrot(ServerPlayer p) {
-		Life.give(p, chefCarrot(p));
-	}
+	public static void giveChefCarrot(ServerPlayer p) { Life.give(p, make(p, "chef")); }
 
 	/** Called when a ServerPlayer finishes eating a Bond 100 food item. Restores it into the exact hand it was held in. */
 	public static void restoreAfterEat(ServerPlayer p, InteractionHand hand, ItemStack before) {
 		String key = keyOf(before);
-		if (!"chef".equals(key)) return;
+		if (!eaten(key)) return;
 		ItemStack fresh = before.copyWithCount(1);
 		if (p.getItemInHand(hand).isEmpty()) {
 			p.setItemInHand(hand, fresh);

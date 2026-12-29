@@ -2162,7 +2162,7 @@ public final class Rooms {
 
 	/** a button of the page: true if it was one */
 	public static boolean action(ServerPlayer p, int c) {
-		if (Dresser.action(p, c) || Front.action(p, c)) return true;
+		if (Dresser.action(p, c) || Front.action(p, c) || Heirlooms.action(p, c)) return true;
 		if ((c < CODE || c > CODE + 29) && c != CODE + 50 && c != SWAP_CODE && c != FOOT_LOCK_CODE) return false;   // [feet] was: if ((c < CODE || c > CODE + 29) && c != CODE + 50 && c != SWAP_CODE) return false;
 		String id = PAGE.get(p.getUUID());
 		Room r = id == null ? null : data.rooms.get(id);

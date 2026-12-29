@@ -1,6 +1,6 @@
 # Bond 100 Follower Rewards — Design Document
 
-> **Status:** Design approved for core rules & locked-in picks; **Chef's Endless Golden Carrot** implemented in `v4.3f`. All other followers remain design-only pending rethink picks below.
+> **Status:** All of them are in since `v5.1` (`life/Bond100.java`, `life/Heirlooms.java`). Of the open ones: Tullius A, the Keeper A, Chaos C, KillerWatt A, Apophiss A, Bender A, Bones B (a bone hound), Kettle A, Pistachio A.
 > **Scope:** Main life-system roster only (32 followers from `RoomLife.java` / `Roster.java`).
 
 ---

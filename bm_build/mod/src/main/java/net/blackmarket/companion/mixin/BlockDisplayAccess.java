@@ -9,4 +9,5 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 @Mixin(Display.BlockDisplay.class)
 public interface BlockDisplayAccess {
 	@Invoker("getBlockState") BlockState bm$block();
+	@Invoker("setBlockState") void bm$block(BlockState s);
 }

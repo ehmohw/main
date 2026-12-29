@@ -1053,6 +1053,7 @@ if __name__ == '__main__':
     import eyewear_art; eyewear_art.apply(OUTROOT + '/BlackMarket_RP')   # glasses, and where everybody's eyes are
     import alien_art; alien_art.apply(OUTROOT + '/BlackMarket_RP')   # the Vorn's skins and the Donadians', painted finer
     import ufo_art; ufo_art.apply(OUTROOT + '/BlackMarket_RP')   # the Vorn's ships and the Donadians'
+    import heirloom_art; heirloom_art.apply(OUTROOT + '/BlackMarket_RP')   # the Bond 100 heirlooms
     import accessories_art; accessories_art.apply(OUTROOT + '/BlackMarket_RP')   # hats, necklaces, backpacks, scarves, hair, wrist, buddies, waist charms
     import pajama_art; pajama_art.apply(OUTROOT + '/BlackMarket_RP')   # what they sleep in
     import fits_art; fits_art.apply(OUTROOT + '/BlackMarket_RP')   # an outfit for each season

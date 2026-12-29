@@ -42,6 +42,7 @@ public final class Front {
 		a.add(b("Wardrobe", 0xFFE08A, "Outfits, colors, shoes, accessories and pajamas.", 2));
 		a.add(b("Settings", 0x9AD0FF, "Chatter, particles, forms and returning items.", 3));
 		if (room(p, i.key()) != null) a.add(b("Room", 0xB8E0A0, "Open " + name + "'s room menu.", 4));
+		if (Heirlooms.lost(p, i.key())) a.add(b("Replace lost heirloom", 0xFFE066, "Ask " + name + " for another heirloom. Works once per day.", 6));
 		a.add(b("Send home", 0xD0A8A8, "Send " + name + " home.", 5));
 		p.openDialog(Holder.direct(new MultiActionDialog(new CommonDialogData(Component.literal(name).withColor(i.color()), Optional.empty(), true, false, DialogAction.CLOSE, List.of(new PlainMessage(Component.literal(line(p, i.key())).withColor(0xD8D8D8), 300)), List.of()), a,
 			Optional.of(new ActionButton(new CommonButtonData(Component.literal("Close"), 150), Optional.empty())), 2)));
@@ -57,6 +58,7 @@ public final class Front {
 			case 2 -> { if (!Dresser.instead(p, key)) s.getCommands().performPrefixedCommand(src, as + "function bm:p119/plain/" + key); }
 			case 3 -> s.getCommands().performPrefixedCommand(src, as + "function bm:p260/fs/open/" + key);
 			case 4 -> { if (room(p, key) instanceof Rooms.Room r && Rooms.idOf(r) instanceof String id) Rooms.page(p, id, r); }
+			case 6 -> { Heirlooms.again(p, key); page(p, i); }
 			case 5 -> { s.getCommands().performPrefixedCommand(src, as + "scoreboard players operation #me bm.pid = @s bm.pid"); s.getCommands().performPrefixedCommand(src, as + "function bm:" + i.home()); }
 			default -> {}
 		}

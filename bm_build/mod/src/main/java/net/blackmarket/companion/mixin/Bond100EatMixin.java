@@ -21,7 +21,7 @@ public abstract class Bond100EatMixin {
 	@Inject(method = "finishUsingItem", at = @At("HEAD"))
 	private void bmcompanion$bond100Capture(Level level, LivingEntity entity, CallbackInfoReturnable<ItemStack> cir) {
 		ItemStack self = (ItemStack) (Object) this;
-		if ("chef".equals(Bond100.keyOf(self))) {
+		if (Bond100.eaten(Bond100.keyOf(self))) {
 			bmcompanion$bond100Copy = self.copyWithCount(1);
 		} else {
 			bmcompanion$bond100Copy = ItemStack.EMPTY;

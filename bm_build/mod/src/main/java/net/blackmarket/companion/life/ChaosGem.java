@@ -1171,6 +1171,7 @@ public final class ChaosGem {
 					String up = Bonds.gain(owner.getUUID(), "chaos", 1);
 					Bonds.touch();
 					if (up != null) Speech.note(owner, w, Component.literal("bond up: " + up).withColor(0xFFE066));
+					if (Roster.bondLevel(cm.pts) >= 100) Heirlooms.give(owner, w, "chaos", "The Gem of Chaos", 0xFF5AB0, cm);
 				}
 
 				if (score(s, owner, "bm.cx_aura_own") >= 1 && score(s, owner, "bm.cx_aura") >= 1) {
