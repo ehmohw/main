@@ -100,6 +100,13 @@ def apply(root):
             m['textures']['cuff'] = T('em3_cuff_b' if o == 'o2' else 'em3_lace_a'); new.append(L(1.42, y0 - .05, y0 + (1.3 if o == 'o2' else .75), 'cuff'))
         if o == 'o2' and '_legl' in f: m['textures']['patch'] = T('em3_patch_b'); q = box((c - .85, mid - 1.0, 8 - 1.4), (c + .85, mid + .7, 8 - 1.15), 'p'); [v.update(texture='#patch', uv=[0, 0, 16, 16]) for v in q['faces'].values()]; new.append(q)
         m['elements'] = tuck(new) + m['elements']; m['credit'] = '4.4d'; json.dump(m, open(f, 'w'), separators=(',', ':')); n += 1
+    # (and as clothes she may change into by herself, over whatever's on her feet: "Emma may swap into those two outfits at-home or in biomes where she may put on her casual wear". life/Outfits: ft, cs)
+    for o, q in (('o1', 'ft'), ('o2', 'cs')):
+        def put(name, m): json.dump(m, open(A + f'models/item/{name}.json', 'w'), separators=(',', ':')); json.dump({'model': {'type': 'minecraft:model', 'model': f'bm:item/{name}'}}, open(A + f'items/{name}.json', 'w'), separators=(',', ':'))
+        put(f'fit_{q}_em_body', rd(A + f'models/item/em_body_{o}_m1.json'))
+        for sd in 'rl':
+            put(f'fit_{q}_em_arm{sd}', rd(A + f'models/item/em_arm{sd}_{o}.json')); m = rd(A + f'models/item/em_leg{sd}_{o}.json'); own = ('em3_pants_a', 'em3_lace_a') if o == 'o1' else ('em3_jeans', 'em3_cuff_b', 'em3_patch_b')
+            m['elements'] = [e for e in m['elements'] if m['textures'].get(next(iter(e['faces'].values()))['texture'][1:], '').split('/')[-1] in own]; m['textures'] = {k: v for k, v in m['textures'].items() if v.split('/')[-1] in own or k == 'particle'}; put(f'fitl_{q}_em_leg{sd}', m)
     print('emma_casual_art:', n, 'parts')
 
 

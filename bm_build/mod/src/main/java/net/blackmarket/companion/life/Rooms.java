@@ -230,6 +230,7 @@ public final class Rooms {
 	static void fieldMode(String owner, String key, int mode) {
 		String id = owner + "|" + key;
 		int m = Math.max(0, Math.min(3, mode));
+		if (data.autoAll == null || !data.autoAll.containsKey(owner)) smartAll(owner, smartAll(owner));       // (4.4e: one of them let is one of them, not all)
 		data.fieldMode.put(id, m);
 		if (m == FM_OFF) data.wearIn.add(id); else data.wearIn.remove(id);
 		dirty = true;
@@ -242,8 +243,9 @@ public final class Rooms {
 	/** 4.4c (Auto) an exception of its own: 1 on, -1 off; 0: it goes by everyone's */
 	static int own(String owner, String key, String what) { Set<String> k = data.keeps == null ? Set.of() : data.keeps.getOrDefault(owner + "|" + key, Set.of()); return k.contains(what) ? -1 : k.contains("+" + what) ? 1 : 0; }
 	static void own(String owner, String key, String what, int o) { if (data.keeps == null) data.keeps = new HashMap<>(); Set<String> k = data.keeps.computeIfAbsent(owner + "|" + key, x -> new HashSet<>()); k.remove(what); k.remove("+" + what); if (o != 0) k.add(o < 0 ? what : "+" + what); dirty = true; }
-	static boolean autoOff(String owner, String what) { return data.autoOff != null && data.autoOff.contains(owner + "|" + what); }
-	static void autoOff(String owner, String what, boolean off) { if (data.autoOff == null) data.autoOff = new HashSet<>(); if (off) data.autoOff.add(owner + "|" + what); else data.autoOff.remove(owner + "|" + what); dirty = true; }
+	/** 4.4e, the owner: "By default, also set all dynamic accessory changes to Off": an accessory's off till you've turned it on (autoOff "+kind"); clothes and shoes go by "Change clothes while traveling", which is off to begin with as well */
+	static boolean autoOff(String owner, String what) { return data.autoOff != null && data.autoOff.contains(owner + "|" + what) || Auto.accessory(what) && (data.autoOff == null || !data.autoOff.contains(owner + "|+" + what)); }
+	static void autoOff(String owner, String what, boolean off) { if (data.autoOff == null) data.autoOff = new HashSet<>(); if (off) { data.autoOff.add(owner + "|" + what); data.autoOff.remove(owner + "|+" + what); } else { data.autoOff.remove(owner + "|" + what); if (Auto.accessory(what)) data.autoOff.add(owner + "|+" + what); } dirty = true; }
 	/** clothes that change out with you, for everyone: as you've said; or, never having said, if you've let any one of them */
 	static boolean smartAll(String owner) { Boolean b = data.autoAll == null ? null : data.autoAll.get(owner); if (b != null) return b; for (var e : data.fieldMode.entrySet()) if (e.getValue() == FM_SMART && e.getKey().startsWith(owner + "|")) return true; return false; }
 	static void smartAll(String owner, boolean on) { if (data.autoAll == null) data.autoAll = new HashMap<>(); data.autoAll.put(owner, on); dirty = true; }

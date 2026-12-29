@@ -107,17 +107,17 @@ public final class Dresser {
 	}
 
 	static boolean action(ServerPlayer p, int c) {
-		if (Looks.action(p, at(p), c)) return true;
+		if (c >= Looks.CODE && c <= Looks.LAST) { Duo.later(1, () -> Looks.action(p, at(p), c)); return true; }      // (4.4e: the pack is asked what's been found, and inside a command it only answers once that's over)
 		if (c < CODE || c > LAST) return false;
 		Rooms.Live l = at(p);
 		if (Auto.action(p, l, c)) return true;
 		if (l == null) return true;
 		int n = c - CODE; String owner = l.r.owner, key = l.r.key;
 		if (n == 1) { looks = true; try { p.level().getServer().getCommands().performPrefixedCommand(p.level().getServer().createCommandSourceStack().withSuppressedOutput(), "execute as " + p.getStringUUID() + " at @s run function bm:p119/plain/" + key); } finally { looks = false; } return true; }
-		if (n == 4) { outfits(p, l); return true; }
+		if (n == 4) { Duo.later(1, () -> outfits(p, l)); return true; }
 		if (n == 5) { Auto.open(p, l); return true; }
 		if (n == 6) { if (Accessories.tgtLies(l)) p.sendOverlayMessage(Component.literal(l.info().name() + " is asleep.").withColor(0xC8B090)); else Pajamas.press(p, l); page(p, l); return true; }
-		if (n >= 10 && n < 10 + ORDER.length) { wear(p, l, ORDER[n - 10]); outfits(p, l); return true; }
+		if (n >= 10 && n < 10 + ORDER.length) { wear(p, l, ORDER[n - 10]); Duo.later(1, () -> outfits(p, l)); return true; }
 		if (n == 45) { options(p, l); return true; }
 		if (n == 46) { if (Rooms.page(p) instanceof String id) Rooms.page(p, id, l.r); return true; }
 		page(p, l); return true;

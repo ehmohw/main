@@ -92,7 +92,11 @@ public final class Seat {
 		String p = id.getPath();
 		if (p.startsWith("msock_black_") || p.startsWith("msock_white_")) return p.substring(12);
 		if (p.startsWith("msock_gray_")) return p.substring(11);
-		if (p.startsWith("fit_")) p = p.substring(7);                                          // (4.4b: Outfits)
+		if (p.startsWith("fit_") || p.startsWith("pj_")) {                                     // (4.4b: Outfits; 4.4e: and which of its own it was)
+			String was = UNDER.get(d), q = p.startsWith("fit_") ? p.substring(7) : p.substring(3);
+			if (was != null && was.startsWith(q + "_")) return was;
+			if (p.startsWith("fit_")) p = q;
+		}
 		if (p.startsWith("bare_cec2_arm")) return p.substring(5);
 		int u = p.indexOf('_');
 		return u > 0 && OTHER.contains(p.substring(0, u)) ? p.substring(u + 1) : p;
@@ -105,6 +109,13 @@ public final class Seat {
 		it.set(DataComponents.ITEM_MODEL, Identifier.fromNamespaceAndPath("bm", model));
 		return it;
 	}
+	/** 4.4e: what a part had on under its outfit or its pajamas, whole (em_body_o1_m1, not just em_body): a color or a costume was lost as they came off */
+	private static final java.util.Map<Display, String> UNDER = new java.util.WeakHashMap<>();
+	static void over(Display.ItemDisplay d, String to) {
+		String p = ((ItemDisplayAccess) d).bm$item().get(DataComponents.ITEM_MODEL).getPath(); if (!p.startsWith("fit_") && !p.startsWith("pj_")) UNDER.put(d, p);
+		((ItemDisplayAccess) d).bm$set(as(d, to));
+	}
+	static void back(Display.ItemDisplay d, String plain) { String u = UNDER.remove(d); ((ItemDisplayAccess) d).bm$set(as(d, u != null && u.startsWith(plain + "_") ? u : plain)); }
 	static void wear(Display.ItemDisplay d, String model) {
 		model = Footwear.map(d, model);   // [feet]
 		model = HomeWear.map(d, model);

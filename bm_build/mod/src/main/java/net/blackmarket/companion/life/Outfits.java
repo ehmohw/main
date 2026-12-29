@@ -40,6 +40,15 @@ public final class Outfits {
 	private static final Map<String, String> LAST = new HashMap<>();
 
 	static boolean does(String key) { return PRE.containsKey(key) && Seat.has("fit_ne_" + PRE.get(key) + "_body"); }
+	/** 4.4d, the owner: "Emma may swap into those two outfits at-home or in biomes where she may put on her casual wear, since they look very casual": her Flower Top and her Cozy Sweater, if you've found them */
+	private static final Map<String, List<String>> FOUND_CASUAL = new HashMap<>(); private static final Map<String, Integer> LOOKED = new HashMap<>();
+	private static List<String> casuals(Life.S st, String owner) {
+		if (!st.r.key.equals("emma")) return List.of();
+		if (Life.now - LOOKED.getOrDefault(owner, -100000) > 1200 && Life.server.getPlayerList().getPlayer(java.util.UUID.fromString(owner)) instanceof net.minecraft.server.level.ServerPlayer p) {
+			LOOKED.put(owner, Life.now); List<String> l = new ArrayList<>(); if (Looks.owned(p, "emma", "r_outfit1")) l.add("ft"); if (Looks.owned(p, "emma", "r_outfit2")) l.add("cs"); FOUND_CASUAL.put(owner, l);
+		}
+		return FOUND_CASUAL.getOrDefault(owner, List.of());
+	}
 	/** has it one for each season? (Leo hasn't) */
 	static boolean seasons(String key) { return !of(key).isEmpty(); }
 	/** those of the hidden ones that aren't, any more */
@@ -71,14 +80,14 @@ public final class Outfits {
 	static boolean lounging(TamableAnimal f) {
 		if (f == null || !f.entityTags().contains(Rooms.PET) || !(Seat.part(f, "body") instanceof Display.ItemDisplay d)) return false;
 		var id = ((ItemDisplayAccess) d).bm$item().get(DataComponents.ITEM_MODEL); String p = id == null ? "" : id.getPath();
-		return p.startsWith("fit_ho_") || p.startsWith("casual_") || p.startsWith("casualw_") || p.startsWith("relax_") || p.startsWith("relaxw_") || p.startsWith("pj_");
+		return p.startsWith("fit_ho_") || p.startsWith("fit_ft_") || p.startsWith("fit_cs_") || p.startsWith("casual_") || p.startsWith("casualw_") || p.startsWith("relax_") || p.startsWith("relaxw_") || p.startsWith("pj_");
 	}
 	/** "Emma, Ava, and Pearl prefer being barefoot (due to a life under the sea.)" */
 	static boolean sea(String key) { return key.equals("emma") || key.equals("ava") || key.equals("pearlq"); }
 	/** by the real world's calendar */
 	private static String month() { return switch (java.time.LocalDate.now().getMonthValue()) { case 3, 4, 5 -> "sp"; case 6, 7, 8 -> "su"; case 9, 10, 11 -> "au"; default -> "wi"; }; }
 	/** (Footwear) how much likelier open toes are with it: "open-toed would be rarer [in] an autumn biome, but still possible" */
-	static double toes(String owner, String key) { return switch (worn(owner, key)) { case "au" -> 0.4; case "wi" -> 0; default -> 1; }; }
+	static double toes(String owner, String key) { return switch (worn(owner, key)) { case "au" -> 0.4; case "cs" -> 0.2; case "wi" -> 0; default -> 1; }; }
 	static void stopping() { for (Props.Prop p : LEGS.values()) p.discard(); LEGS.clear(); WORN.clear(); WANT.clear(); TURN.clear(); LAST.clear(); }
 
 	/** you've chosen: "" by itself, own, or one of them. It changes there and then, if it can */
@@ -98,6 +107,12 @@ public final class Outfits {
 		return has.contains(s) ? s : "";
 	}
 	/** what it'd have on, here and now */
+	/** (Footwear) does a spring or a summer outfit come up here by itself? */
+	static boolean breezy(ServerLevel lv, net.minecraft.core.BlockPos at, String owner, String key) {
+		String c = Rooms.outfit(owner, key); if (!c.isEmpty() && !c.equals("cal") && !c.equals("rnd")) return false;
+		String s = season(lv, at, of(key)); if (c.equals("cal") && !s.equals("wi")) s = month();
+		return s.equals("sp") || s.equals("su");
+	}
 	private static String pick(Life.S st, String owner) {
 		String key = st.r.key, c = Rooms.outfit(owner, key); List<String> has = of(key);
 		if (FOUND.contains(c)) return Rooms.found(owner, key, c) ? c : "";
@@ -113,14 +128,19 @@ public final class Outfits {
 			if (any1) has.addAll(found(owner, key));
 			if (any1) { int k = Math.floorMod(d * 7 + (int) Ties.today(), has.size() + 1); return k == has.size() ? "" : has.get(k); }      // (the owner: "a random option, where the follower can choose any outfit they want at home regardless of biome or calendar day": out with you, it goes by the biome)
 			if (has.isEmpty()) return "";
-			if (has.contains("ho")) return d < 30 ? "" : d < 62 ? "ho" : s.isEmpty() ? cal ? "" : has.get(d % (has.size() - 1)) : s;
+			List<String> easy = casuals(st, owner);
+			if (d >= 40 && d < 76 && !easy.isEmpty() && d % 3 != 0) return easy.get(d / 3 % easy.size());
+			if (has.contains("ho")) return d < 40 ? "" : d < 76 ? "ho" : s.isEmpty() ? cal ? "" : has.get(d % (has.size() - 1)) : s;
 			return d < 45 ? s.isEmpty() ? cal ? "" : has.get(d % has.size()) : s : "";                         // (the rest of the time it's in the clothes it's had for home all along)
 		}
 		String there = Rooms.isSmart(owner, key) ? place(st) : ""; if (!there.isEmpty()) return Rooms.found(owner, key, there) ? there : "";      // (dressed for it, once it's been)
 		if (!Rooms.isSmart(owner, key) || has.isEmpty() || Footwear.rough(lv, at) || Rooms.dread(lv.getServer(), lv)) return "";
-		if (cal) return s;
-		if (!s.isEmpty()) return d < 88 ? s : "";
-		List<String> any = new ArrayList<>(has); any.remove("ho"); any.remove("wi");
+		List<String> easy = casuals(st, owner);
+		if (sea(key) && (s.equals("sp") || s.equals("su")))          // (4.4e: these always go with open toes, and "her regular shoes [are] the most common option": so her own clothes are, too)
+			return cal ? d < 68 ? "" : s : d < 55 ? "" : d < 85 ? s : easy.isEmpty() ? "" : easy.get(d % easy.size());
+		if (cal) return d < 25 ? "" : s;
+		if (!s.isEmpty()) return d < 72 ? s : d < 84 && !easy.isEmpty() && !s.equals("wi") ? easy.contains("cs") && s.equals("au") ? "cs" : easy.get(0) : d < 84 ? s : "";
+		List<String> any = new ArrayList<>(has); any.remove("ho"); any.remove("wi"); any.addAll(easy); any.addAll(easy);
 		return d < 70 || any.isEmpty() ? "" : any.get(d % any.size());                              // (nowhere in particular: her own, mostly)
 	}
 	private static void turn(Life.S st, String to) {
@@ -189,8 +209,8 @@ public final class Outfits {
 		String p = id.getPath(); if (p.startsWith("relax_le_head")) return;                       // (a hat on, or off for bed: no helmet, whichever)
 		if (p.contains("le_leg") && !p.startsWith("le_leg") && !p.startsWith("fit_")) return;      // (Leo's legs are his own, boots and all, but not when he has his shoes off)
 		String to = s.isEmpty() ? "" : cut(d, s, "fit_"), leg = s.isEmpty() ? "" : cut(d, s, "fitl_");
-		if (!to.isEmpty()) { if (!p.equals(to)) ((ItemDisplayAccess) d).bm$set(Seat.as(d, to)); }
-		else if (p.startsWith("fit_")) ((ItemDisplayAccess) d).bm$set(Seat.as(d, p.substring(7)));
+		if (!to.isEmpty()) { if (!p.equals(to)) Seat.over(d, to); }
+		else if (p.startsWith("fit_")) Seat.back(d, p.substring(7));
 		Props.Prop had = LEGS.get(d);
 		if (had != null && (leg.isEmpty() || !leg.equals(had.tag))) { LEGS.remove(d); had.discard(); had = null; }
 		if (leg.isEmpty() || had != null || !(d.level() instanceof ServerLevel lv)) return;

@@ -34,6 +34,8 @@ public final class Auto {
 		{ "back", "Backpacks", "Worn on trips.", "c" }, { "waist", "Belt charms", "Small charms worn on the belt.", "c" }, { "glasses", "Sunglasses", "Worn in sunny places.", "c" }, { "umbrella", "Umbrellas", "Held when it rains.", "h" }, { "lantern", "Lanterns", "Held in the dark: one lantern for every three followers.", "h" } };
 	private static final Set<UUID> ALL = new HashSet<>();                                          // (who's looking at everyone's)
 	static boolean kind(String s) { for (String[] k : KINDS) if (k[0].equals(s)) return true; return false; }
+	/** an accessory (not clothes, nor shoes): off till it's turned on */
+	static boolean accessory(String s) { return kind(s) && !s.equals("clothes") && !s.equals("shoes"); }
 	/** (whatever comes and goes by itself) not for this one? */
 	static boolean off(Life.S st, String kind) { return st.owner != null && Rooms.keeps(st.owner.getUUID().toString(), st.r.key, kind); }
 

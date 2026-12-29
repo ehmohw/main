@@ -231,8 +231,8 @@ public final class Pajamas {
 			return;
 		}
 		if (!on && LEGS.remove(d) instanceof Props.Prop q) q.discard();
-		if (on) { String m = cut(d, "pj_"); if (!m.isEmpty() && !p.equals("pj_" + m)) ((ItemDisplayAccess) d).bm$set(Seat.as(d, "pj_" + m)); }
-		else if (p.startsWith("pj_")) ((ItemDisplayAccess) d).bm$set(Seat.as(d, p.substring(3)));
+		if (on) { String m = cut(d, "pj_"); if (!m.isEmpty() && !p.equals("pj_" + m)) Seat.over(d, "pj_" + m); }
+		else if (p.startsWith("pj_")) Seat.back(d, p.substring(3));
 	}
 	/** the trousers go on and off with the body they're on (Handover holds them as it holds what else is worn) */
 	static java.util.List<Entity> hold(TamableAnimal f) {

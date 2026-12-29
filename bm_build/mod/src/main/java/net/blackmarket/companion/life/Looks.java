@@ -56,6 +56,9 @@ public final class Looks {
 	}
 	private static String word(CompoundTag s, Row r) { return s.getCompound(r.row).flatMap(c -> c.getString("text")).orElse(""); }
 
+	/** (Outfits) yours, on or off? */
+	static boolean owned(ServerPlayer p, String key, String row) { String w = state(p, key).getCompound(row).flatMap(c -> c.getString("text")).orElse("locked"); return !w.equals("locked") && !w.equals("???") && !w.isEmpty(); }
+
 	/** one kind of them, as buttons */
 	static void rows(ServerPlayer p, String key, char kind, List<ActionButton> a) {
 		CompoundTag s = state(p, key); List<Row> l = all().getOrDefault(key, List.of()); int locked = 0;

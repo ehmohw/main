@@ -65,14 +65,23 @@ public final class Footwear {
 			return "";
 		}
 		if (rough(lv, at)) return "trek";
-		if (Outfits.open(who, key)) return temp < 0.15f ? "snow" : openToeChoice(who, key);          // (4.4b, the owner: "for spring/summer outfits - the followers always choose open-toed shoes")
+		if (Outfits.open(who, key) && (!key.equals("celi") || hot(biome, temp))) return temp < 0.15f ? "snow" : openToeChoice(who, key);          // (4.4b, the owner: "for spring/summer outfits - the followers always choose open-toed shoes")
 		if (temp < 0.15f) return key.equals("celi") ? "" : "snow";
 		if (lv.isRaining() && Moments.exposedToRain(lv, at)) return "rain";
 		if (!airy(lv, at, biome, temp)) return "";
 		if (biome.contains("beach")) return key.equals("ava") || key.equals("pearlq") ? "sandal" : "flip";
 		// (4.4, the owner: "In appropriate biomes give all female followers a chance to change into open-toed shoes": hot places nearly always, mild ones on about two days in five, each on her own days)
 		int day = Math.floorMod((int) (Ties.today() * 31L + key.hashCode() * 13L + biome.hashCode()), 100);
-		return day < (temp >= 1.2f ? 85 : temp >= 0.7f ? 42 : 20) * Outfits.toes(who, key) ? openToeChoice(who, key) : "";
+		// (4.4e, the owner: "have her regular shoes weighted at the most common option, with open-toed shoes weighed as 2nd most common. Same for Ava and Pearl"; "Celi has worn boots most of her life and only tends to wear open-toed in hot or beachy biomes".
+		//  Where a spring or summer outfit comes up by itself, those days are open-toed already: fewer of the others are. All told it's about 45 days in 100, or 35)
+		int open = key.equals("celi") ? hot(biome, temp) ? 70 : 4 : Outfits.sea(key) ? Outfits.breezy(lv, at, who, key) ? 20 : 35 : temp >= 1.2f ? 85 : temp >= 0.7f ? 42 : 20;
+		return day < open * Outfits.toes(who, key) ? openToeChoice(who, key) : "";
+	}
+	static boolean hot(String biome, float temp) { return temp >= 0.95f || biome.contains("beach") && temp > 0.3f; }
+	/** (choose) in its room: is it somewhere hot? */
+	private static boolean hotAt(String id) {
+		for (Rooms.Live l : Rooms.LIVE.values()) if (l.host != null && id.equals(l.r.owner + "|" + l.r.key)) { var b = l.host.level().getBiome(l.host.blockPosition()); return hot(b.unwrapKey().map(k -> k.identifier().getPath()).orElse(""), b.value().getBaseTemperature()); }
+		return false;
 	}
 	/** 4.4: a place for boots, not toes: the Nether, the End, the pack's own dungeons, and deep underground */
 	static boolean rough(ServerLevel lv, BlockPos at) {
@@ -157,7 +166,9 @@ public final class Footwear {
 			? new ArrayList<>(List.of("", "loafer", "loafer", "slipper", "slipper"))
 			: new ArrayList<>(List.of("", "sandal", "sandal", "flip", "flip", "slipper", "slipper"));
 		if (!male && RoomShoes.data.lace.contains(id)) { k.add("lace"); k.add("lace"); }
-		if (!male && Outfits.open(owner, key)) k.removeIf(x -> x.isEmpty() || x.equals("slipper"));
+		boolean boots = key.equals("celi") && !hotAt(id);
+		if (boots) { k.removeIf(Footwear::isOpenToe); k.add(""); }
+		if (!male && !boots && Outfits.open(owner, key)) k.removeIf(x -> x.isEmpty() || x.equals("slipper"));
 		String was = RoomShoes.data.worn.getOrDefault(id, ""); if (id.endsWith("|keeper")) { k.add(""); k.add(""); k.add(""); }      // (she's none of her own: her feet as they are, or socks)
 		k.removeIf(x -> x.equals(was) && !call || call && x.equals("slipper") || Rack.away(id, x));
 		HOME_SHOE.remove(id);
