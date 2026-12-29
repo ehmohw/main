@@ -16,6 +16,10 @@ fx.cv: These boots are for STOMPING in the dark. Stomp, stomp! | I'm dressed for
 fx.st: I've got GOGGLES! Everything's got a gear on it! Even me! | Tick, tick, tick! I'm a very fancy clock!
 fx.pi: ARRR! That's all I know. ARRR! | I'm Captain Emma, and this is my HAT, and we're going to be very polite pirates!
 fx.qu: Oh. Oh, it's so FULL. I feel like I ought to stand up straighter. | Is this what I'd wear? As a real queen? ...I'd still go barefoot under it.
+fx.mu: I'm a MUSHROOM! Pick me! ...Don't really pick me! | If a frog sits under my hat, he LIVES there now. That's the rule!
+fx.kw: The storm got in my hair again! It's all ZAPPY! | Don't worry. It's still me. I just crackle a bit when it thunders.
+fx.at: I'm number SEVEN! That's the fastest number! | I've got my sporty clothes on! I'm going to be SO sporty!
+fx.co: I'm COOL now. ...Is this how you stand when you're cool? | These glasses make everything look like a movie about me!
 fx.see: {other}! You changed! You look WONDERFUL! Do a spin! | Ooh, is that your {outfit} one? I love that one!
 @celi
 fx.lu: I don't believe in luck. ...I'm keeping the horseshoe, though. | Lucky night, lucky vest. Let's go make some bad decisions.
@@ -32,6 +36,9 @@ fx.ex: I'm not lost. I'm EXPLORING. There's a belt for it and everything. | One 
 fx.cv: Hard boots, low ceiling. I can work with this. | If it drips on me one more time, I'm fighting the cave.
 fx.st: I don't know what half these gears do. Don't touch that one. | Goggles down. This room's trying to kill us, and I want to SEE it try.
 fx.pi: I've always wanted to say this. Everybody give me your stuff. | Good hat. GREAT hat. The sea can't have it.
+fx.mu: I look like something you'd find on a log. ...I look AMAZING. | One word about fun guys. One word.
+fx.at: Number one. Obviously. | Warmed up. Stretched. You're all in trouble.
+fx.co: This isn't a costume. This is just who I am. | Leather. Shades. No questions.
 fx.see: Huh. {other} cleans up okay. Don't tell anyone I said it. | {outfit}, huh, {other}? Bold. Yeah. I'm into it.
 @ava
 fx.lu: Clovers, honey! I sewed the last one on myself, and I only pricked my finger twice! | Hold my hand, all of you. We're sharing the luck tonight.
@@ -48,6 +55,9 @@ fx.ex: Sensible shoes, a good belt, and a sandwich. That's an expedition. | Nobo
 fx.cv: Watch your heads. Mind your FEET. Oh, I sound like a tunnel sign. | I brought the good lantern and the bad sandwiches. We'll manage.
 fx.st: I can hear it ticking, honey. Should it be ticking? | A place for every gear, and a gear in every place! I love it!
 fx.pi: I got to that kingdom by shipwreck, honey. I'm halfway to a pirate already! | All aboard! And everybody wears sunscreen on MY ship!
+fx.mu: I'm shade AND lunch! Everybody get under! | It's just the thing for standing very still and being pleasant, honey.
+fx.at: I haven't worn shorts since the shipwreck, honey! | If I pull something, nobody tell Emma.
+fx.co: There are palm trees on my shirt, honey. I'm officially on VACATION. | Emma says I look "so embarrassing." I've never been prouder.
 fx.see: {other}! Turn around, let me see the back! Oh, that's just darling! | Look at you in your {outfit}, {other}! I want a painting of this!
 @pearlq
 fx.lu: Luck, darling, is only charm that's been waiting for you. And here I AM. | Green! I look like very expensive SEAWEED!
@@ -65,6 +75,9 @@ fx.cv: It's dreadfully dark, darling. Good thing I'm here. | A cave! I've run a 
 fx.st: I've no idea what it does, darling, but it does it with such CONFIDENCE. | Goggles! I look like I'm about to invent something and then blame somebody!
 fx.pi: A deck, a hat and a good wind! I'm a SAILOR, darling, never mind the crown! | Hand over the jewels! ...No, no, I've got my own. It's just such fun to SAY!
 fx.re: The kingdom, darling. One doesn't go home in one's sandals. | State colors. Stand back, or you'll be knighted by accident.
+fx.mu: A PINK one, darling! The other mushrooms are simply SEETHING! | At last, a hat wider than my opinions!
+fx.at: SHORTS, darling! In PUBLIC! I feel twenty! | Number three! I demanded number three!
+fx.co: Sunglasses, darling! Now NOBODY will recognize me! ...Why is nobody recognizing me?! | I'm incognito! In PINK!
 fx.see: {other}, darling! At LAST! I was starting to worry about you! | Now THAT is a {outfit}, {other}! Somebody fetch me a fan, I'm overcome!
 @leo
 fx.lu: Clover. Can't hurt. | Won't rely on it.
@@ -81,6 +94,13 @@ fx.ex: Machete's sharp. Follow me. | Drink water. All of you.
 fx.cv: Watch the ceiling. | Light first. Then us.
 fx.st: The goggles are practical. | It ticks. I'll get used to it.
 fx.pi: I guard ships. This feels backward. | Good boots for a wet deck.
+fx.mu: It's a mushroom. I'm a mushroom. | Good cover. Blends in here.
+fx.sp: Light clothes. Good walking weather. | Feels like a day off.
+fx.su: The hat keeps the sun out. | Too hot for plate.
+fx.au: Warm. Smells like woodsmoke. | Good coat for splitting wood.
+fx.wi: Scarf's warm. Celi made fun of it. | Cold hands, warm hat. Fine.
+fx.at: Good shoes. Let's play. | Stretch first. Everyone.
+fx.co: Can't see much. Look good, though? | Celi picked the jacket.
 fx.see: Suits you, {other}. | {outfit}. Good choice.
 @cecil
 fx.lu: Four-leaf CLOVERS! I ate one! I'm lucky on the INSIDE now! | Nobody trip me tonight! It'll bounce off and hit YOU!
@@ -105,6 +125,9 @@ fx.wi: It's got snow on it! It's not cold! It's a LIE! I love it! | I've got mit
 fx.ne: It's fireproof! I tested it on a chicken! The chicken's FINE! He's the mayor now! | It's hot in here! Good thing I dressed as a CANDLE!
 fx.en: It's got stars in it! One of them's a crumb! Guess which! | Nobody look at the tall fellows! Look at ME! I'm BEAUTIFUL!
 fx.hl: Dark robe for a dark throne! I'm not sitting on it! It's got a draft! | A king lived down here! He never once swept!
+fx.mu: I'm a FUN GUY! ...I've waited a THOUSAND YEARS to say that! | Something's living in my hat! We've signed a LEASE!
+fx.at: It's my SPORTS robe! It's got a RACING stripe! | I'm sweating already, and I haven't STOOD UP!
+fx.co: Deal with it! DEAL WITH IT! ...With what? Is something WRONG?! | I can't see a THING! I've never looked BETTER!
 fx.see: {other}! You've changed! ...Have you? Who ARE you? You look GREAT! | {other}'s in the {outfit} one! I had one of those! I ATE it!
 @demo
 fx.ro: A king's second son wore this. I'd not thought I'd see him again. | I handed out bread in this coat. I'd forgotten that it had been a good coat.

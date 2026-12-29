@@ -62,3 +62,13 @@ demo emma | ro - | emma: Is that what you wore, when you gave out the bread? | d
 demo cecil | ro - | cecil: I remember that coat. | demo: So do I. | cecil: You were better company in it. | demo: ...Aye. I was.
 demo celi | pd - | celi: Okay, THAT'S a mask. | demo: It's for sick rooms. | celi: It's for NIGHTMARES. I love it.
 demo emma | pd - | emma: You look like a big sad bird! | demo: ...I'll not argue with either half of that.
+emma celi | mu | emma: You're a brown one, and I'm a red one! | celi: Red means poisonous. | emma: Then don't LICK me!
+emma cecil | mu | cecil: How many of us are mushrooms?! | emma: All of us! | cecil: Then who's going to EAT us?!
+celi leo | mu | celi: Not a word. | leo: Wasn't going to. | celi: You're smiling. | leo: It's a nice hat.
+ava pearlq | mu | pearlq: We're a pair of toadstools, Ava! | ava: Speak for yourself, Pearl. I'm a portobello.
+emma celi | co | emma: Are we cool? | celi: I'm cool. You're standing next to me. | emma: That COUNTS!
+celi leo | co | celi: Look at you. | leo: Too much? | celi: ...No. Keep the jacket.
+cecil emma | co | cecil: How do I look? | emma: They're upside down! | cecil: Then YOU'RE upside down!
+ava pearlq | co | ava: We could be anybody, out here. | pearlq: Speak for yourself, Ava. I'm wearing a flamingo.
+emma celi | at | emma: Same team! | celi: We're not on the same team. | emma: SAME TEAM!
+celi leo | at | celi: Loser does the dishes. | leo: You said that last time. | celi: And you had such clean hands!

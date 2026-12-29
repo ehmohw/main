@@ -155,7 +155,7 @@ public final class Eyewear {
 		for (Life.S st : Life.STATES.values()) {
 			TamableAnimal f = st.f;
 			if (f.isRemoved() || !f.isAlive()) continue;
-			On o = ON.get(f); String want = on(f);
+			On o = ON.get(f); String want = on(f); if (want == null && "co".equals(Outfits.now(f)) && Outfits.on(f)) want = "sun_" + (st.r.key.equals("pearlq") ? "white" : st.r.key.equals("leo") ? "aviator" : "black");      // (5.3: they come with the jacket)
 			// Smart mode: auto-pop sunglasses in Beach, Desert, Mesa/Badlands, Savanna, Jungle, or bright warm biomes during sunny daytime (4.1e/4.1f: cached 20 ticks)
 			if (f.level() instanceof ServerLevel lv && fits(f) && !f.entityTags().contains("bm.rmpet")) {
 				Integer sat = SUN_AT.get(f);

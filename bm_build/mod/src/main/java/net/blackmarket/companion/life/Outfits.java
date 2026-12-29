@@ -27,9 +27,12 @@ public final class Outfits {
 	private Outfits() {}
 	static final List<String> ALL = List.of("sp", "su", "au", "wi", "ho");
 	/** the owner: "nether-themed, end-themed, hollow-themed, and heist-themed outfits for these followers (and Leo) that stay hidden until you visit those dimensions with them" */
-	static final List<String> FOUND = List.of("ne", "en", "hl", "he", "cv", "lu", "bl", "do", "vo", "dr", "hy", "ws", "hw", "sc", "ar", "ex", "ro", "qu", "pd", "st", "pi");
+	static final List<String> FOUND = List.of("ne", "en", "hl", "he", "cv", "lu", "bl", "do", "vo", "dr", "hy", "ws", "hw", "sc", "ar", "ex", "ro", "qu", "pd", "st", "pi", "mu", "at", "co");
+	/** everybody has these from the start */
+	static final java.util.Set<String> FREE = java.util.Set.of("at");
+	static boolean got(String owner, String key, String s) { return FREE.contains(s) || Rooms.found(owner, key, s); }
 	private static final Map<String, String> NAME = new HashMap<>(Map.of("sp", "Spring", "su", "Summer", "au", "Autumn", "wi", "Winter", "ho", "Lounging", "ne", "Nether", "en", "End", "hl", "Hollow", "he", "Heist", "cv", "Caving"));
-	static { NAME.put("re", "Regal"); NAME.putAll(Map.of("lu", "Lucky", "bl", "Blood Moon", "do", "Donadian", "vo", "Vorn", "dr", "Dread", "hy", "Holy", "ws", "Western", "hw", "Halloween", "sc", "Sculk", "ar", "Aurora")); NAME.putAll(Map.of("ex", "Explorer", "ro", "Royal", "qu", "Queen's Gown", "pd", "Plague Doctor", "st", "Steampunk", "pi", "Pirate")); }
+	static { NAME.put("re", "Regal"); NAME.putAll(Map.of("lu", "Lucky", "bl", "Blood Moon", "do", "Donadian", "vo", "Vorn", "dr", "Dread", "hy", "Holy", "ws", "Western", "hw", "Halloween", "sc", "Sculk", "ar", "Aurora")); NAME.putAll(Map.of("ex", "Explorer", "ro", "Royal", "qu", "Queen's Gown", "pd", "Plague Doctor", "st", "Steampunk", "pi", "Pirate", "mu", "Mushroom", "kw", "KillerWatt", "at", "Athletic", "co", "Cool")); }
 	/** 5.2: where you find the ones that are everybody's at once; the rest are found by whoever's there with you (place) */
 	static final Map<String, String> HOW = Map.ofEntries(Map.entry("lu", "Live through a Lucky Night"), Map.entry("bl", "Live through a Blood Moon"), Map.entry("do", "Visit an ally Mothership"), Map.entry("vo", "Board a Vorn Dreadnought"), Map.entry("dr", "Visit the Undercrown"), Map.entry("hy", "Defeat the Dread Sovereign"));
 	private static final Map<String, String> PRE = Map.of("emma", "em", "celi", "ce", "ava", "av", "pearlq", "pq", "leo", "le", "cecil", "cec2", "demo", "dm");
@@ -56,7 +59,7 @@ public final class Outfits {
 	/** has it one for each season? (Leo hasn't) */
 	static boolean seasons(String key) { return !of(key).isEmpty(); }
 	/** those of the hidden ones that aren't, any more */
-	static List<String> found(String owner, String key) { List<String> l = new ArrayList<>(); if (does(key)) for (String s : FOUND) if (has(key, s) && Rooms.found(owner, key, s)) l.add(s); return l; }
+	static List<String> found(String owner, String key) { List<String> l = new ArrayList<>(); if (does(key)) for (String s : FOUND) if (has(key, s) && got(owner, key, s)) l.add(s); return l; }
 	static boolean wears(String owner, String key, String s) { return of(key).contains(s) || found(owner, key).contains(s); }
 	/** where you are, if it's one of those places: a job comes before the place it's in */
 	private static String place(Life.S st) {
@@ -70,7 +73,7 @@ public final class Outfits {
 		// ("Steampunk outfits in trial chambers and pirate outfits in warm oceans")
 		if (at.getY() < 20) for (var e : lv.structureManager().getAllStructuresAt(at).keySet()) if (lv.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.STRUCTURE).getKey(e) instanceof net.minecraft.resources.Identifier k && k.getPath().equals("trial_chambers") && lv.structureManager().getStructureAt(at, e).getBoundingBox().inflatedBy(4).isInside(at)) return "st";
 		if (b.equals("deep_dark")) return "sc"; if (Footwear.rough(lv, at) || b.contains("cave")) return "cv";
-		return b.contains("badlands") ? "ws" : b.equals("pale_garden") ? "hw" : b.equals("ice_spikes") ? "ar" : b.contains("jungle") ? "ex" : b.endsWith("warm_ocean") ? "pi" : "";
+		return b.contains("badlands") ? "ws" : b.equals("pale_garden") ? "hw" : b.equals("ice_spikes") ? "ar" : b.contains("jungle") ? "ex" : b.endsWith("warm_ocean") ? "pi" : b.contains("mushroom") ? "mu" : b.contains("savanna") ? "co" : "";
 	}
 	/** a special night, while it's on ("These special outfits will supersede all other outfits while the night is active") */
 	private static String night(net.minecraft.server.MinecraftServer s, net.minecraft.world.level.Level lv) {
@@ -108,16 +111,16 @@ public final class Outfits {
 		Life.particles(st.f, "minecraft:wax_on", 14); Life.at(st.owner, "playsound minecraft:block.amethyst_block.chime player @s ~ ~ ~ 1 1.2");
 	}
 	/** (HomeWear) no helmet with a suit */
-	static boolean bareheaded(TamableAnimal f) { String s = WORN.getOrDefault(f, ""); return (s.equals("he") || s.equals("lu") || s.equals("ex")) && !Pajamas.on(f); }
+	static boolean bareheaded(TamableAnimal f) { String s = WORN.getOrDefault(f, ""); return (s.equals("he") || s.equals("sp") || s.equals("lu") || s.equals("ex") || s.equals("co")) && !Pajamas.on(f); }
 	/** (Accessories) there's something on its head already: a cowboy hat, a crown, that mask */
-	static boolean hatted(TamableAnimal f) { String s = WORN.getOrDefault(f, ""); return (s.equals("ws") || s.equals("qu") || s.equals("pd") || s.equals("st") || s.equals("pi")) && !Pajamas.on(f); }
+	static boolean hatted(TamableAnimal f) { String s = WORN.getOrDefault(f, ""); return (s.equals("ws") || s.equals("mu") || (s.equals("su") || s.equals("au") || s.equals("wi")) && Life.STATES.get(f) instanceof Life.S st && st.r.key.equals("leo") || s.equals("qu") || s.equals("pd") || s.equals("at") || s.equals("st") || s.equals("pi")) && !Pajamas.on(f); }
 	static List<String> of(String key) { String p = PRE.get(key); List<String> l = new ArrayList<>(); if (p != null) for (String s : ALL) if (Seat.has("fit_" + s + "_" + p + "_body")) l.add(s); return l; }
 	static String name(String s) { return NAME.getOrDefault(s, s); }
 	/** in one of them, now (and not in its pajamas, nor in a form that has none) */
 	public static boolean on(Entity f) { return f instanceof TamableAnimal t && !WORN.getOrDefault(t, "").isEmpty() && !Pajamas.on(f) && Seat.part(t, "body") instanceof Display.ItemDisplay d && !cut(d, WORN.get(t), "fit_").isEmpty(); }
 	static String worn(String owner, String key) { return LAST.getOrDefault(owner + "|" + key, ""); }
 	/** (Footwear) it's in a spring one or a summer one: open toes, always */
-	static boolean open(String owner, String key) { String s = worn(owner, key); return s.equals("sp") || s.equals("su"); }
+	static boolean open(String owner, String key) { if (key.equals("leo")) return false; String s = worn(owner, key); return s.equals("sp") || s.equals("su"); }
 	/** the owner: "Casual wear outfits are almost always barefoot or socked if at home": it's at home, in what it has for that */
 	static boolean lounging(TamableAnimal f) {
 		if (f == null || !f.entityTags().contains(Rooms.PET) || !(Seat.part(f, "body") instanceof Display.ItemDisplay d)) return false;
@@ -167,7 +170,9 @@ public final class Outfits {
 		String sp = night(st.f.level().getServer(), st.f.level()); if (!sp.isEmpty() && Rooms.hasHome(owner, key) && has(key, sp) && Rooms.found(owner, key, sp) && !Rooms.keeps(owner, key, "nights")) return sp;
 		if (c.isEmpty() || c.equals("cal") || c.equals("rnd")) { String ab = ABOARD.getOrDefault(st.f, ""); if (!ab.isEmpty() && Rooms.hasHome(owner, key) && has(key, ab) && Rooms.found(owner, key, ab)) return ab; }
 		if ((c.isEmpty() || c.equals("cal") || c.equals("rnd")) && COURT.contains(key) && kingdom(st.f)) return key.equals("pearlq") ? "re" : "";
-		if (FOUND.contains(c)) return Rooms.found(owner, key, c) ? c : "";
+		if (FOUND.contains(c)) return got(owner, key, c) ? c : "";
+		// (5.3, the owner: "athletic outfits for outdoor games")
+		if (has(key, "at") && Outside.sport(st.f) && !Rooms.keeps(owner, key, "clothes")) return "at";
 		boolean cal = c.equals("cal"); boolean any1 = c.equals("rnd"); if (!c.isEmpty() && !cal && !any1) return has.contains(c) ? c : "";
 		if (!(st.f.level() instanceof ServerLevel lv)) return "";
 		var at = st.f.blockPosition(); boolean home = st.f.entityTags().contains(Rooms.PET);
@@ -180,13 +185,15 @@ public final class Outfits {
 			if (any1) has.addAll(found(owner, key));
 			if (any1) { int k = Math.floorMod(d * 7 + (int) Ties.today(), has.size() + 1); return k == has.size() ? "" : has.get(k); }      // (the owner: "a random option, where the follower can choose any outfit they want at home regardless of biome or calendar day": out with you, it goes by the biome)
 			// (5.2, "random at-home changes": one day in six or so it's one it's found somewhere, just for fun)
-			List<String> fun = found(owner, key); if (!fun.isEmpty() && Math.floorMod(d * 13 + 5, 100) < (has.isEmpty() ? 34 : 16)) return fun.get(Math.floorMod(d * 7 + (int) Ties.today(), fun.size()));
+			List<String> fun = found(owner, key); fun.removeAll(FREE); if (!fun.isEmpty() && Math.floorMod(d * 13 + 5, 100) < (has.isEmpty() ? 34 : 16)) return fun.get(Math.floorMod(d * 7 + (int) Ties.today(), fun.size()));
 			if (has.isEmpty()) return "";
 			List<String> easy = casuals(st, owner);
 			if (d >= 40 && d < 76 && !easy.isEmpty() && d % 3 != 0) return easy.get(d / 3 % easy.size());
 			if (has.contains("ho")) return d < 40 ? "" : d < 76 ? "ho" : s.isEmpty() ? cal ? "" : has.get(d % (has.size() - 1)) : s;
 			return d < 45 ? s.isEmpty() ? cal ? "" : has.get(d % has.size()) : s : "";                         // (the rest of the time it's in the clothes it's had for home all along)
 		}
+		// (5.3, the owner: "give Emma a rare chance to change into her KW outfit in the field if there's a thunderstorm": one stormy day in seven, if she has it. It's never in the wardrobe: her costume is)
+		if (key.equals("emma") && lv.isThundering() && Rooms.isSmart(owner, key) && lv.getBrightness(net.minecraft.world.level.LightLayer.SKY, at) > 7 && Math.floorMod(d * 11 + 3, 100) < 15 && st.owner != null && st.owner.entityTags().contains("bm.emkw_u") && has(key, "kw")) return "kw";
 		String there = Rooms.isSmart(owner, key) ? place(st) : ""; there = also(owner, key, there, d); if (!there.isEmpty()) return has(key, there) && Rooms.found(owner, key, there) ? there : Footwear.rough(lv, at) || !st.f.level().dimension().equals(net.minecraft.world.level.Level.OVERWORLD) ? "" : s;      // (dressed for it, once it's been)
 		if (!Rooms.isSmart(owner, key) || has.isEmpty() || Footwear.rough(lv, at) || Rooms.dread(lv.getServer(), lv)) return "";
 		List<String> easy = casuals(st, owner);
@@ -232,7 +239,7 @@ public final class Outfits {
 			boolean home = st.f.entityTags().contains(Rooms.PET);
 			boolean late = Life.now - w.since > (want.equals(night(st.f.level().getServer(), st.f.level())) ? 200 : 900);                          // (there's always somebody to fight on a Blood Moon: it doesn't wait for ever)
 			if (Life.now - w.since < (home ? 60 : 160) || st.lying != 0 || Life.busy(st) || st.f.getTarget() != null && !late || Barefoot.posed(st.f) || Life.hovering(st.f)) continue;      // (a corner of another biome isn't a change of season)
-			if (home && Rooms.LIVE.values().stream().anyMatch(l -> l.host == st.f && !l.task.isEmpty()) || !home && Rooms.fieldImmersive(owner, st.r.key) && !late && moving(st)) continue;
+			if (home && Rooms.LIVE.values().stream().anyMatch(l -> l.host == st.f && !l.task.isEmpty() && !Outside.out(l)) || !home && Rooms.fieldImmersive(owner, st.r.key) && !late && moving(st)) continue;
 			WANT.remove(st.f); turn(st, want);
 		}
 	}

@@ -71,18 +71,20 @@ public final class Dresser {
 		String name = l.info().name(), key = l.r.key, now = set(l.r); boolean does = Outfits.seasons(key); List<ActionButton> a = new ArrayList<>();
 		String[][] all = { { "", does ? "Match the biome" : name + " decides", does ? "Wears an outfit that suits the biome you're in. Wears the everyday outfit in mild or dangerous places." : name + " decides when to change." }, { "cal", "Match the calendar", "Wears an outfit for the current real-world season." },
 			{ "rnd", "Random", "Wears a random outfit each day at home. Matches the biome while traveling." },
-			{ "own", "Everyday", name + "'s original outfit." }, { "casual", "Casual", name + "'s casual clothes." }, { "sp", "Spring", "" }, { "su", "Summer", "" }, { "au", "Autumn", "" }, { "wi", "Winter", "" }, { "ho", "Lounging", "Comfortable clothes for home." }, { "ne", "Nether", "" }, { "en", "End", "" }, { "hl", "Hollow", "" }, { "he", "Heist", "" }, { "cv", "Caving", "" }, { "lu", "Lucky", "" }, { "bl", "Blood Moon", "" }, { "do", "Donadian", "" }, { "vo", "Vorn", "" }, { "dr", "Dread", "" }, { "hy", "Holy", "" }, { "ws", "Western", "" }, { "hw", "Halloween", "" }, { "sc", "Sculk", "" }, { "ar", "Aurora", "" }, { "ex", "Explorer", "" }, { "ro", "Royal", "" }, { "qu", "Queen's Gown", "" }, { "pd", "Plague Doctor", "" }, { "st", "Steampunk", "" }, { "pi", "Pirate", "" } };
+			{ "own", "Everyday", name + "'s original outfit." }, { "casual", "Casual", name + "'s casual clothes." }, { "sp", "Spring", "" }, { "su", "Summer", "" }, { "au", "Autumn", "" }, { "wi", "Winter", "" }, { "ho", "Lounging", "Comfortable clothes for home." }, { "ne", "Nether", "" }, { "en", "End", "" }, { "hl", "Hollow", "" }, { "he", "Heist", "" }, { "cv", "Caving", "" }, { "lu", "Lucky", "" }, { "bl", "Blood Moon", "" }, { "do", "Donadian", "" }, { "vo", "Vorn", "" }, { "dr", "Dread", "" }, { "hy", "Holy", "" }, { "ws", "Western", "" }, { "hw", "Halloween", "" }, { "sc", "Sculk", "" }, { "ar", "Aurora", "" }, { "ex", "Explorer", "" }, { "ro", "Royal", "" }, { "qu", "Queen's Gown", "" }, { "pd", "Plague Doctor", "" }, { "st", "Steampunk", "" }, { "pi", "Pirate", "" }, { "mu", "Mushroom", "" }, { "at", "Athletic", "Worn on its own for games outside." }, { "co", "Cool", "Comes with sunglasses." } };
 		for (int i = 0; i < all.length; i++) {
 			String s = all[i][0]; if (s.equals("cal") ? !does : s.equals("rnd") ? !does && Outfits.found(l.r.owner, key).isEmpty() : s.equals("casual") ? !casual(key) : i > 4 && !Outfits.wears(l.r.owner, key, s)) continue;
 			boolean on = now.equals(s), auto = i < 3;
-			a.add(b((on ? "✔ " : "") + (auto ? "" : "Lock: ") + all[i][1], on ? 0xFFE08A : auto ? 0x9AE0C8 : 0xD8E8F0, auto ? all[i][2] + (does && i < 2 ? " Still wears the everyday outfit at home on some days." : "") : (all[i][2].isEmpty() ? "" : all[i][2] + " ") + "Always wears this, at home and while traveling. Shoes can still be changed.", CODE + 10 + i));
+			a.add(b((on ? "✔ " : "") + (auto ? "" : "Lock: ") + all[i][1], on ? 0xFFE08A : auto ? 0x9AE0C8 : 0xD8E8F0, auto ? all[i][2] + (does && i < 2 ? " Still wears the everyday outfit at home on some days." : "") : (all[i][2].isEmpty() ? "" : all[i][2] + " ") + "Always wears this, at home and while traveling. Shoes can still be changed.", code(i)));
 		}
 		Looks.rows(p, key, 'o', a);
 		if (Looks.any(key, 'c')) a.add(b("Everyday colors →", 0xFF9AC8, "Color variants for the Everyday outfit, from heists and the Tailor.", Looks.COLORS));
 		a.add(b("← Wardrobe", 0xFFD098, "Go back to the wardrobe.", CODE));
 		show(p, Component.literal(name + "'s Outfit").withColor(l.info().color()), List.of(new PlainMessage(Component.literal("Current setting: " + (now.isEmpty() || now.equals("cal") || now.equals("rnd") ? "" : "Locked to ") + called(key, now) + ".").withColor(0xD8D8D8), 300)), a);
 	}
-	private static final String[] ORDER = { "", "cal", "rnd", "own", "casual", "sp", "su", "au", "wi", "ho", "ne", "en", "hl", "he", "cv", "lu", "bl", "do", "vo", "dr", "hy", "ws", "hw", "sc", "ar", "ex", "ro", "qu", "pd", "st", "pi" };
+	private static final String[] ORDER = { "", "cal", "rnd", "own", "casual", "sp", "su", "au", "wi", "ho", "ne", "en", "hl", "he", "cv", "lu", "bl", "do", "vo", "dr", "hy", "ws", "hw", "sc", "ar", "ex", "ro", "qu", "pd", "st", "pi", "mu", "at", "co" };
+	/** its button: the first thirty-two are after the page's own, the rest in a block of theirs (100640-100699) */
+	private static int code(int i) { return i < 32 ? CODE + 10 + i : 100640 + i - 32; }
 	static void wear(ServerPlayer p, Rooms.Live l, String s) {
 		String key = l.r.key, owner = l.r.owner;
 		boolean auto = s.isEmpty() || s.equals("cal") || s.equals("rnd");
@@ -109,7 +111,7 @@ public final class Dresser {
 
 	static boolean action(ServerPlayer p, int c) {
 		if (c >= Looks.CODE && c <= Looks.LAST) { Duo.later(1, () -> Looks.action(p, at(p), c)); return true; }      // (4.4e: the pack is asked what's been found, and inside a command it only answers once that's over)
-		if (c < CODE || c > LAST) return false;
+		if ((c < CODE || c > LAST) && (c < 100640 || c > 100699)) return false;
 		Rooms.Live l = at(p);
 		if (Auto.action(p, l, c)) return true;
 		if (l == null) return true;
@@ -118,7 +120,8 @@ public final class Dresser {
 		if (n == 4) { Duo.later(1, () -> outfits(p, l)); return true; }
 		if (n == 5) { Auto.open(p, l); return true; }
 		if (n == 6) { if (Accessories.tgtLies(l)) p.sendOverlayMessage(Component.literal(l.info().name() + " is asleep.").withColor(0xC8B090)); else Pajamas.press(p, l); page(p, l); return true; }
-		if (n >= 10 && n < 10 + ORDER.length) { wear(p, l, ORDER[n - 10]); Duo.later(1, () -> outfits(p, l)); return true; }
+		int k = c >= 100640 ? c - 100640 + 32 : n >= 10 && n < 42 ? n - 10 : -1;
+		if (k >= 0 && k < ORDER.length) { wear(p, l, ORDER[k]); Duo.later(1, () -> outfits(p, l)); return true; }
 		if (n == 44) { l.h.inside = !l.h.inside; Rooms.dirty = true; options(p, l); return true; }
 		if (n == 45) { options(p, l); return true; }
 		if (n == 46) { if (Rooms.page(p) instanceof String id) Rooms.page(p, id, l.r); return true; }

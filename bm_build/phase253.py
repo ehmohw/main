@@ -13,7 +13,7 @@ from nbt import IntArray
 import keeper_sanctuary as KS
 
 COL = '#ffd6f0'
-COUNTERPARTS = ('keeper', 'ratking')         # (3.0k: the Keeper and its counterpart, the Rat King - each found once all the OTHER fifty are met; neither counts toward the other)
+COUNTERPARTS = ('keeper', 'ratking')         # (3.0k: the Keeper and its counterpart, the Rat King - each found once any fifty others are met; neither counts toward the other)
 X0, Y0, Z0 = -2600, 262, 2600                 # (the template's corner; its grass at Y0 + TOP)
 SX, SY, SZ = KS.SIZE
 KVER = 1
@@ -43,13 +43,15 @@ def generate(G):
     holds = 'items entity @s weapon.* *[minecraft:custom_data~{bm:"bond_compass"}]'
     # ---- the compass: every other follower met
     kinds = [w for w in P125.WHO if w not in COUNTERPARTS and w not in __import__('fol5').compass_skip()]   # (3.1: the new followers aren't threads of it - fol5.NOT_IN_COMPASS)
-    fn('p253/all_met', [f'execute unless entity @s[advancements={{bm:met/{P220.MET_KEY.get(w, w)}=true}}] run return 0' for w in kinds] + ['return 1'])
+# (5.3, the owner: "Update the Keeper of Bonds and Rat King so that only 50 followers of any kind are required to unlock them. Not specifically the first 50": whoever you've met, but those two)
+    many = sorted({P220.MET_KEY.get(w, w) for w in P125.WHO if w not in COUNTERPARTS} | {'apo'})
+    fn('p253/all_met', ['scoreboard players set #kbmet bm.kbq 0'] + [f'execute if entity @s[advancements={{bm:met/{w}=true}}] run scoreboard players add #kbmet bm.kbq 1' for w in many] + ['execute unless score #kbmet bm.kbq matches 50.. run return 0', 'return 1'])
     second.append('execute as @a[tag=!bm.kbcomp] if function bm:p253/all_met at @s run function bm:p253/grant')
     fn('p253/grant', ['tag @s add bm.kbcomp', give('bond_compass'), 'scoreboard players set #kbwant bm.p2 1',
                       'playsound minecraft:block.amethyst_block.resonate player @s ~ ~ ~ 1 0.8', 'playsound minecraft:entity.allay.ambient_with_item player @s ~ ~ ~ 1 1.2',
                       'particle minecraft:end_rod ~ ~1 ~ 0.6 0.8 0.6 0.05 40', 'title @s times 20 80 30',
                       title('@s', 'title', T('Every bond, woven', COL, bold=True)),
-                      title('@s', 'subtitle', T(f'{len(kinds)} friends - and one more, waiting in the sky', '#e8d8ff', italic=True)),
+                      title('@s', 'subtitle', T('Fifty friends - and one more, waiting in the sky', '#e8d8ff', italic=True)),
                       tellraw('@s', [T('The Compass of Bonds ', COL, bold=True), T('is in your pack. Its needle points somewhere high above the clouds.', 'gray')])])
     G.FUNCS['load'][-1:-1] = ['execute if entity @a[tag=bm.kbcomp] run scoreboard players set #kbwant bm.p2 1']
     # ---- weaving the island into the sky (the first time it's wanted, or after a version bump)

@@ -619,6 +619,7 @@ public final class RoomLife {
 	/** down on the floor, where it is */
 	private static void floor(Live l, Life.S st) { l.host.setOrderedToSit(true); l.host.setInSittingPose(true); l.sat = true; }
 
+	static void up(Live l) { unsit(l); }
 	private static void unsit(Live l) {
 		if (l.host == null) return;
 		if (l.sat) { l.sat = false; l.host.setOrderedToSit(false); l.host.setInSittingPose(false); }
