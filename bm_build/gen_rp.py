@@ -1054,6 +1054,7 @@ if __name__ == '__main__':
     import accessories_art; accessories_art.apply(OUTROOT + '/BlackMarket_RP')   # hats, necklaces, backpacks, scarves, hair, wrist, buddies, waist charms
     import pajama_art; pajama_art.apply(OUTROOT + '/BlackMarket_RP')   # what they sleep in
     import fits_art; fits_art.apply(OUTROOT + '/BlackMarket_RP')   # an outfit for each season
+    import emma_casual_art; emma_casual_art.apply(OUTROOT + '/BlackMarket_RP')   # her flower top and her sweater, over again
     import cards_art; cards_art.apply(OUTROOT + '/BlackMarket_RP')   # a hand of cards for game night
     import gemini43; gemini43.apply(OUTROOT + '/BlackMarket_RP')     # 4.4: what was only ever drawn into the jar (4.0 - 4.3o)
     # 2.98: a recoloured copy of an animated texture (a cosmetic _cN, a shiny) is an animated strip too - it takes its source's .mcmeta
