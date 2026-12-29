@@ -17,4 +17,6 @@ public interface DisplayAccess {
 	@Invoker("getTransformationInterpolationDuration") int bm$interpolation();
 	@Invoker("setTransformationInterpolationDuration") void bm$setInterpolation(int ticks);
 	@Invoker("setTransformationInterpolationDelay") void bm$setInterpolationDelay(int ticks);
+	@Invoker("setPosRotInterpolationDuration") void bm$setGlide(int ticks);                              // (5.0: the ships - body/Ufos)
+	@Invoker("setViewRange") void bm$setView(float k);
 }

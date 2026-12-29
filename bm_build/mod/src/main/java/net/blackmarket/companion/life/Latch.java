@@ -41,10 +41,12 @@ public final class Latch {
 		boolean gate = s.getBlock() instanceof FenceGateBlock, door = s.getBlock() instanceof DoorBlock;
 		if (!gate && !door || !m.entityTags().contains("bm.rmpet") || gate && s.getValue(FenceGateBlock.OPEN) || door && s.getValue(DoorBlock.OPEN)) return 0;
 		Rooms.Live l = live(m);
-		return l == null || l.h == null ? 0 : l.h.shutIn ? -1 : gate ? 1 : 0;
+		return l == null || l.h == null ? 0 : l.h.shutIn || stays(l) ? -1 : gate ? 1 : 0;
 	}
 	/** (GuardDoorMixin) nor is it to lay a hand on one */
-	public static boolean kept(Mob m) { return m.entityTags().contains("bm.rmpet") && live(m) instanceof Rooms.Live l && l.h != null && l.h.shutIn; }
+	public static boolean kept(Mob m) { return m.entityTags().contains("bm.rmpet") && live(m) instanceof Rooms.Live l && l.h != null && (l.h.shutIn || stays(l)); }
+	/** 5.0, the owner: "DND should now also lock a follower to their room and prevent them from going outside or visiting a venue": its sign's up, and it's in there (one that's still out has to get in) */
+	static boolean stays(Rooms.Live l) { return !Quiet.why(l).isEmpty() && !l.homing && l.visiting == null && l.host != null && l.scan != null && (l.scan.cells.contains(l.host.blockPosition()) || l.scan.cells.contains(l.host.blockPosition().above())); }
 
 	/** (Life, every tick) */
 	static void tick() {
@@ -114,11 +116,11 @@ public final class Latch {
 		return lv.getBlockState(b).getCollisionShape(lv, b).isEmpty() && lv.getBlockState(b.below()).isFaceSturdy(lv, b.below(), Direction.UP);
 	}
 	/** (Rooms) it's in there: that's not astray */
-	static boolean in(Rooms.Live l, BlockPos b) { if (l.h == null || l.h.shutIn || l.scan == null) return false; Yard y = yard(l); return y.cells.contains(b) || y.cells.contains(b.above()) || lv(l) instanceof ServerLevel w && (w.getBlockState(b).getBlock() instanceof FenceGateBlock || w.getBlockState(b).getBlock() instanceof DoorBlock); }
+	static boolean in(Rooms.Live l, BlockPos b) { if (l.h == null || l.h.shutIn || !Quiet.why(l).isEmpty() || l.scan == null) return false; Yard y = yard(l); return y.cells.contains(b) || y.cells.contains(b.above()) || lv(l) instanceof ServerLevel w && (w.getBlockState(b).getBlock() instanceof FenceGateBlock || w.getBlockState(b).getBlock() instanceof DoorBlock); }
 	private static ServerLevel lv(Rooms.Live l) { return l.host != null && l.host.level() instanceof ServerLevel w ? w : null; }
 	/** (Rooms.wander) somewhere in there to stroll to, now and then; null: not this time */
 	static Vec3 out(Rooms.Live l) {
-		if (l.h == null || l.h.shutIn || l.scan == null || l.visiting != null || !Life.chance(0.35)) return null;
+		if (l.h == null || l.h.shutIn || !Quiet.why(l).isEmpty() || l.scan == null || l.visiting != null || !Life.chance(0.35)) return null;
 		Yard y = yard(l); return y.stands.isEmpty() ? null : Vec3.atBottomCenterOf(y.stands.get(Rooms.rnd(y.stands.size())));
 	}
 }

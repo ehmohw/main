@@ -107,7 +107,7 @@ public final class Life {
 	 *  animation let go, the bonds saved. */
 	public static void stopping() {
 		Barefoot.stopping();   // [feet]
-		Fiddle.stopping(); Brew.stopping(); Match.stopping();
+		Fiddle.stopping(); Brew.stopping(); Match.stopping(); net.blackmarket.companion.body.Ufos.stopping();
 		Seat.stopping();   // [skirts]
 		GemSongs.stopping(); GemDraw.stopping(); MetagrossForge.stopping();
 		Arms.save();

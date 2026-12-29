@@ -314,6 +314,7 @@ public final class Rooms {
 		for (var m : many.entrySet()) {
 			if (m.getValue() < 2) continue;
 			String mine = m.getKey(), cur = at(mine); Room c = data.rooms.get(cur); ServerPlayer o = owner(s, c);
+			if (cur != null && LIVE.get(cur) instanceof Live dl && dl.host != null && !Quiet.why(dl).isEmpty()) { STOOD.remove(mine); continue; }      // (Do Not Disturb: it stays in this one)
 			if (o == null || out(s, c)) { STOOD.remove(mine); continue; }
 			if (part(cur, c) instanceof Room whole) { for (var e : all(mine)) if (e.getValue() == whole) move(s, mine, e.getKey()); STOOD.remove(mine); continue; }
 			int main = data.main.getOrDefault(mine, 0); var a = all(mine); a.removeIf(e -> part(e.getKey(), e.getValue()) != null);

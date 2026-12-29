@@ -65,10 +65,10 @@ final class Quiet {
 	static String page(Rooms.Live l) {
 		String n = Ties.name(l.r.key);
 		return switch (why(l)) {
-			case "you" -> "Do Not Disturb: you've put the sign up. No visitors, and no visiting, till you take it down.";
-			case "ill" -> "Do Not Disturb: " + n + " isn't feeling well. No visitors. You're always welcome, though.";
-			case "grumpy" -> "Do Not Disturb: " + n + " is in a mood, and it'll pass. No visitors. You're always welcome, though.";
-			case "alone" -> "Do Not Disturb: " + n + " wants some time alone. No visitors. You're always welcome, though.";
+			case "you" -> "Do Not Disturb: you've put the sign up. " + n + " stays in this room, with no visitors, till you take it down.";
+			case "ill" -> "Do Not Disturb: " + n + " isn't feeling well, and is staying in. No visitors. You're always welcome, though.";
+			case "grumpy" -> "Do Not Disturb: " + n + " is in a mood, and it'll pass. Staying in. No visitors. You're always welcome, though.";
+			case "alone" -> "Do Not Disturb: " + n + " wants some time alone in here. No visitors. You're always welcome, though.";
 			default -> null;
 		};
 	}
@@ -86,6 +86,8 @@ final class Quiet {
 	private static void shut(Rooms.Live l) {
 		int i = 0;
 		var mates = Holidays.sharing(l);
+		// (5.0: out on the grass, up on the roof, or at somebody's get-together: in it comes)
+		if (l.visiting == null && l.host != null && l.scan != null && !l.homing && !l.scan.cells.contains(l.host.blockPosition()) && !l.scan.cells.contains(l.host.blockPosition().above())) { Rooms.stop(l); l.homing = true; }
 		if (l.visiting != null) farewell(l, i++);
 		for (Rooms.Live o : List.copyOf(Rooms.LIVE.values())) if (o != l && !mates.contains(o) && o.visiting != null && Rooms.LIVE.get(o.visiting) instanceof Rooms.Live h && (h == l || on(h))) farewell(o, i++);
 	}

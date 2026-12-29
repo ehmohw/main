@@ -28,7 +28,8 @@ public final class Outfits {
 	static final List<String> ALL = List.of("sp", "su", "au", "wi", "ho");
 	/** the owner: "nether-themed, end-themed, hollow-themed, and heist-themed outfits for these followers (and Leo) that stay hidden until you visit those dimensions with them" */
 	static final List<String> FOUND = List.of("ne", "en", "hl", "he", "cv");
-	private static final Map<String, String> NAME = Map.of("sp", "Spring", "su", "Summer", "au", "Autumn", "wi", "Winter", "ho", "Lounging", "ne", "Nether", "en", "End", "hl", "Hollow", "he", "Heist", "cv", "Caving");
+	private static final Map<String, String> NAME = new HashMap<>(Map.of("sp", "Spring", "su", "Summer", "au", "Autumn", "wi", "Winter", "ho", "Lounging", "ne", "Nether", "en", "End", "hl", "Hollow", "he", "Heist", "cv", "Caving"));
+	static { NAME.put("re", "Regal"); }
 	private static final Map<String, String> PRE = Map.of("emma", "em", "celi", "ce", "ava", "av", "pearlq", "pq", "leo", "le");
 	private static final Map<TamableAnimal, String> WORN = new WeakHashMap<>();
 	private record Want(String s, int since) {}
@@ -115,8 +116,13 @@ public final class Outfits {
 		String s = season(lv, at, of(key)); if (c.equals("cal") && !s.equals("wi")) s = month();
 		return s.equals("sp") || s.equals("su");
 	}
+	/** 5.0, the owner: "Have Leo, Emma and the Royals wear their regular outfits (with Pearl wearing her regal outfit) in the Underwater Kingdom all the time, unless the player has locked it to something else": inside its dome? */
+	static boolean kingdom(Entity e) { return e != null && kingdom(e.level(), e.position()); }
+	static boolean kingdom(net.minecraft.world.level.Level lv, net.minecraft.world.phys.Vec3 at) { for (Entity m : net.blackmarket.companion.body.Present.watched("bm.kingdom")) if (m.level() == lv && m.position().add(0, -4, -6).distanceTo(at) < 34) return true; return false; }
+	static final java.util.Set<String> COURT = java.util.Set.of("emma", "leo", "ava", "pearlq");
 	private static String pick(Life.S st, String owner) {
 		String key = st.r.key, c = Rooms.outfit(owner, key); List<String> has = of(key);
+		if ((c.isEmpty() || c.equals("cal") || c.equals("rnd")) && COURT.contains(key) && kingdom(st.f)) return key.equals("pearlq") ? "re" : "";
 		if (FOUND.contains(c)) return Rooms.found(owner, key, c) ? c : "";
 		boolean cal = c.equals("cal"); boolean any1 = c.equals("rnd"); if (!c.isEmpty() && !cal && !any1) return has.contains(c) ? c : "";
 		if (!(st.f.level() instanceof ServerLevel lv)) return "";
@@ -205,10 +211,15 @@ public final class Outfits {
 		for (int i = 0; i < 3 && !m.isEmpty(); i++) { if (Seat.has(kind + s + "_" + m)) return kind + s + "_" + m; int u = m.lastIndexOf('_'); if (u < 3) break; m = m.substring(0, u); }
 		return "";
 	}
+	private static final java.util.Set<Display> REGAL = java.util.Collections.newSetFromMap(new WeakHashMap<>());
 	private static void dress(Display.ItemDisplay d, String s) {
 		var id = ((ItemDisplayAccess) d).bm$item().get(DataComponents.ITEM_MODEL);
 		if (id == null || !id.getNamespace().equals("bm")) return;
-		String p = id.getPath(); if (p.startsWith("relax_le_head")) return;                       // (a hat on, or off for bed: no helmet, whichever)
+		String p = id.getPath();
+		// (Queen Pearl's regal gown: the pack's own cut of each part, its face too, over whichever she's in)
+		if (s.equals("re")) { String m = Seat.plain(d); if (m.startsWith("pq_") && !m.endsWith("_r") && Seat.has(m + "_r")) { REGAL.add(d); ((ItemDisplayAccess) d).bm$set(Seat.as(d, m + "_r")); } return; }
+		if (REGAL.remove(d) && p.endsWith("_r")) { p = p.substring(0, p.length() - 2); ((ItemDisplayAccess) d).bm$set(Seat.as(d, p)); }
+		if (p.startsWith("relax_le_head")) return;                       // (a hat on, or off for bed: no helmet, whichever)
 		if (p.contains("le_leg") && !p.startsWith("le_leg") && !p.startsWith("fit_")) return;      // (Leo's legs are his own, boots and all, but not when he has his shoes off)
 		String to = s.isEmpty() ? "" : cut(d, s, "fit_"), leg = s.isEmpty() ? "" : cut(d, s, "fitl_");
 		if (!to.isEmpty()) { if (!p.equals(to)) Seat.over(d, to); }

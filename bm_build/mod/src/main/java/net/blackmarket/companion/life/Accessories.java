@@ -239,7 +239,7 @@ public final class Accessories {
 		if (owner == null || !Rooms.isSmart(owner, ci.key())) return null;
 		String dim = lv.dimension().identifier().getPath();
 		if (dim.equals("the_nether") || dim.equals("the_end")) return null;
-		net.minecraft.core.BlockPos at = f.blockPosition();
+		net.minecraft.core.BlockPos at = f.blockPosition(); if (Outfits.kingdom(f)) return null;
 		String bio = lv.getBiome(at).unwrapKey().map(k -> k.identifier().getPath()).orElse("");
 		float temp = Outfits.high(lv, at) ? 0 : lv.getBiome(at).value().getBaseTemperature();
 		boolean sky = lv.canSeeSky(at.above());

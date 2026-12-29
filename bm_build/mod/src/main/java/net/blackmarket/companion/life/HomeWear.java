@@ -298,7 +298,7 @@ public final class HomeWear {
 		if (!has(key) || owner == null || key.equals("cecil")) return false;
 		if (f != null && !formless(f)) return false;
 		int fm = Rooms.fieldMode(owner, key);
-		if (fm == Rooms.FM_OFF) return false;
+		if (fm == Rooms.FM_OFF || f != null && Outfits.COURT.contains(key) && Outfits.kingdom(f) && !Rooms.wear(owner, key).equals("on")) return false;
 		String mode = Rooms.wear(owner, key);
 		if (mode.equals("off")) return false;
 		if (fm == Rooms.FM_MANUAL || Rooms.keeps(owner, key, "clothes")) return mode.equals("on") || WAS_ON.contains(owner + "|" + key);

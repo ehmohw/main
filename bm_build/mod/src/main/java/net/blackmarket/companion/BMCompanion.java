@@ -65,6 +65,7 @@ public class BMCompanion implements ModInitializer {
 		net.blackmarket.companion.body.Vaults.init();      // (3.6y: a vault that won't open says why)
 		net.blackmarket.companion.body.Spoils.init();      // (3.6x: Apophiss's crown reaches whoever won it)
 		net.blackmarket.companion.body.Store.init();       // (3.7b: the pack's functions are the mod's, read when they're first run)
+		net.blackmarket.companion.body.Ufos.init();        // (5.0: the Vorn's ships, the Donadians', and how they come down)
 		net.blackmarket.companion.body.Storms.init();      // (3.7e: no void storm with anyone aboard the Armada)
 		net.blackmarket.companion.body.Truce.init();       // (3.6u: a player who dies is let off)
 		net.blackmarket.companion.body.Mine.init();        // (3.6u: your own follower, when somebody else has the same one out - before every other click)
@@ -100,7 +101,7 @@ public class BMCompanion implements ModInitializer {
 				.append(b.targets.size() == 1 && b.targets.get(0) == b.host ? "it" : b.targets.size() + " click box" + (b.targets.size() == 1 ? "" : "es"));
 			src.sendSuccess(() -> Component.literal(sb.toString()), false);
 			return near.size();
-		})).then(net.blackmarket.companion.body.Switches.command()).then(net.blackmarket.companion.life.Barefoot.command()).then(net.blackmarket.companion.life.Barefoot.polishMenuCommand()).then(net.blackmarket.companion.life.Barefoot.unlockShoesCommand()).then(net.blackmarket.companion.life.RoomManager.command()).then(Commands.literal("bond100").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_ADMIN))).then(Commands.literal("chef").executes(ctx -> {
+		})).then(net.blackmarket.companion.body.Switches.command()).then(net.blackmarket.companion.body.Ufos.command()).then(net.blackmarket.companion.life.Barefoot.command()).then(net.blackmarket.companion.life.Barefoot.polishMenuCommand()).then(net.blackmarket.companion.life.Barefoot.unlockShoesCommand()).then(net.blackmarket.companion.life.RoomManager.command()).then(Commands.literal("bond100").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_ADMIN))).then(Commands.literal("chef").executes(ctx -> {
 			net.minecraft.server.level.ServerPlayer p = ctx.getSource().getPlayerOrException();
 			net.blackmarket.companion.life.Bond100.giveChefCarrot(p);
 			ctx.getSource().sendSuccess(() -> Component.literal("Gave Chef's Endless Golden Carrot."), false);

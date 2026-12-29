@@ -64,6 +64,7 @@ public final class Footwear {
 			if (biome.contains("beach") || temp >= 1.2f) return "loafer";
 			return "";
 		}
+		if (Outfits.COURT.contains(key) && Outfits.kingdom(lv, net.minecraft.world.phys.Vec3.atCenterOf(at))) return "";
 		if (rough(lv, at)) return "trek";
 		if (Outfits.open(who, key) && (!key.equals("celi") || hot(biome, temp))) return temp < 0.15f ? "snow" : openToeChoice(who, key);          // (4.4b, the owner: "for spring/summer outfits - the followers always choose open-toed shoes")
 		if (temp < 0.15f) return key.equals("celi") ? "" : "snow";
@@ -85,6 +86,7 @@ public final class Footwear {
 	}
 	/** 4.4: a place for boots, not toes: the Nether, the End, the pack's own dungeons, and deep underground */
 	static boolean rough(ServerLevel lv, BlockPos at) {
+		if (Outfits.kingdom(lv, net.minecraft.world.phys.Vec3.atCenterOf(at))) return false;                 // (it's a palace, whatever's over it)
 		if (lv.dimension() != net.minecraft.world.level.Level.OVERWORLD) return true;
 		return at.getY() < lv.getSeaLevel() - 12 && lv.getBrightness(net.minecraft.world.level.LightLayer.SKY, at.above()) == 0;
 	}

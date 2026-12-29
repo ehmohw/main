@@ -1051,6 +1051,8 @@ if __name__ == '__main__':
     import homelife_art; homelife_art.apply(OUTROOT + '/BlackMarket_RP')   # a tree, a broom, presents, and what they go as
     import deep_trance_art; deep_trance_art.apply(OUTROOT + '/BlackMarket_RP')   # the four who can go right under: faces of their own for it
     import eyewear_art; eyewear_art.apply(OUTROOT + '/BlackMarket_RP')   # glasses, and where everybody's eyes are
+    import alien_art; alien_art.apply(OUTROOT + '/BlackMarket_RP')   # the Vorn's skins and the Donadians', painted finer
+    import ufo_art; ufo_art.apply(OUTROOT + '/BlackMarket_RP')   # the Vorn's ships and the Donadians'
     import accessories_art; accessories_art.apply(OUTROOT + '/BlackMarket_RP')   # hats, necklaces, backpacks, scarves, hair, wrist, buddies, waist charms
     import pajama_art; pajama_art.apply(OUTROOT + '/BlackMarket_RP')   # what they sleep in
     import fits_art; fits_art.apply(OUTROOT + '/BlackMarket_RP')   # an outfit for each season
