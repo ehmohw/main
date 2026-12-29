@@ -550,7 +550,7 @@ final class Moments {
 	}
 	/** Choose the free hand bone ("armr", "arml", or null if both hands are occupied). */
 	private static String pickFreeHand(TamableAnimal f, String key, boolean preferLeft) {
-		boolean rBusy = rightHandBusy(f, key), lBusy = leftHandBusy(f, key);
+		boolean rBusy = rightHandBusy(f, key) || armed(f, "armr"), lBusy = leftHandBusy(f, key) || armed(f, "arml");
 		boolean hasR = Seat.part(f, "armr") != null, hasL = Seat.part(f, "arml") != null;
 		if (preferLeft) {
 			if (hasL && !lBusy) return "arml";
@@ -559,8 +559,36 @@ final class Moments {
 			if (hasR && !rBusy) return "armr";
 			if (hasL && !lBusy) return "arml";
 		}
-		if (!hasR && !hasL) return "body";
-		return null;
+		return null;                                                                          // (no hands: nothing hung in the air beside it)
+	}
+
+	// ------------------------------------------------------------------------------------------------ where a hand is (4.4)
+	/** The arm's own model, as it stands: whatever its form or its outfit. The hand is what's lowest of it, about its own line; a weapon that's part of the model (an axe in a fist, a staff) shows as an arm that reaches much
+	 *  further than the other one, and that hand's taken. It was one place for everybody, eight pixels under a shoulder: in a sleeve on one, in the air beside another. */
+	private static float[] span(float[][] bs) { float[] u = bs[0].clone(); for (float[] b : bs) for (int i = 0; i < 3; i++) { u[i] = Math.min(u[i], b[i]); u[i + 3] = Math.max(u[i + 3], b[i + 3]); } return u; }
+	private static boolean armed(TamableAnimal f, String hand) {
+		String side = hand.endsWith("l") ? "l" : "r", other = side.equals("l") ? "r" : "l";
+		for (String j : new String[] { "arm", "fore" }) {
+			var a = Seat.part(f, j + side); var b = Seat.part(f, j + other);
+			float[][] ba = a == null ? null : net.blackmarket.companion.body.Geom.boxesOf(a), bb = b == null ? null : net.blackmarket.companion.body.Geom.boxesOf(b);
+			if (ba == null || bb == null || ba.length == 0 || bb.length == 0) continue;
+			float[] u = span(ba), v = span(bb);
+			for (int i = 0; i < 3; i++) if (u[i + 3] - u[i] > (v[i + 3] - v[i]) * 1.45f + 0.12f) return true;
+		}
+		return false;
+	}
+	/** the palm, in the bone's own measure, or null */
+	static float[] palm(net.minecraft.world.entity.Display.ItemDisplay bone) {
+		float[][] bs = bone == null ? null : net.blackmarket.companion.body.Geom.boxesOf(bone);
+		if (bs == null || bs.length == 0) return null;
+		float low = Float.MAX_VALUE, high = -Float.MAX_VALUE;
+		List<float[]> own = new ArrayList<>();
+		for (float[] b : bs) if ((b[0] + b[3]) / 2 > -0.22f && (b[0] + b[3]) / 2 < 0.22f && (b[2] + b[5]) / 2 > -0.22f && (b[2] + b[5]) / 2 < 0.22f && b[3] - b[0] < 0.6f && b[5] - b[2] < 0.6f) own.add(b);
+		if (own.isEmpty()) own = List.of(bs);
+		for (float[] b : own) { low = Math.min(low, b[1]); high = Math.max(high, b[4]); }
+		float reach = low + (high - low) * 0.22f, x0 = 9, x1 = -9, z0 = 9, z1 = -9;
+		for (float[] b : own) if (b[1] <= reach) { x0 = Math.min(x0, b[0]); x1 = Math.max(x1, b[3]); z0 = Math.min(z0, b[2]); z1 = Math.max(z1, b[5]); }
+		return new float[] { -(x0 + x1) / 2, low + Math.min(0.08f, (high - low) * 0.12f), -(z0 + z1) / 2 };
 	}
 
 	private static String umbrellaModel(String key) {
@@ -691,13 +719,9 @@ final class Moments {
 			if (stale) {
 				if (u != null && u.prop != null) u.prop.discard();
 				String mod = umbrellaModel(st.r.key);
-				// Pivoted at handle grip; offset outward from the chosen free hand (mirrored for arml; forearm-calibrated when forel/forer exists)
-				float x = role.equals("arml") ? 0.12f : role.equals("armr") ? -0.12f : -0.38f;
-				float y = role.equals("body") ? 0.24f : (fore ? -0.20f : -0.34f);
-				float z = role.equals("body") ? 0.22f : (fore ? 0.08f : 0.14f);
-				float rx = role.equals("body") ? 0f : 74f;
-				float rDeg = role.equals("arml") ? 8f : role.equals("armr") ? -8f : 0f;
-				float sc = 0.92f;
+				float[] at = palm(bone);
+				if (at == null) continue;
+				float x = at[0], y = at[1], z = at[2], rx = 74f, rDeg = role.equals("arml") ? 8f : -8f, sc = 0.95f;
 				Props.Prop p = glueToBone(level, st.f, attach, mod, x, y, z, 0.05f, rx, rDeg);
 				if (p != null) {
 					UMBRELLAS.put(st.f, new GearHold(p, role, mod, x, y, z, sc, rx, rDeg, Life.now));
@@ -708,11 +732,31 @@ final class Moments {
 		tickGearMap(UMBRELLAS, keep);
 	}
 
+	/** they shine: by nature, or for the form they're in */
+	private static final Set<String> SHINE = Set.of("kw", "lightbringer", "ashur", "keeper", "gem", "chaos", "lantern", "sky", "glitch", "pxemma");
+	private static boolean bright(Life.S st) {
+		if (SHINE.contains(st.r.key)) return true;
+		return st.owner instanceof ServerPlayer p && !Forms.of(p, st).isEmpty();
+	}
+
 	/** Visual-only cave / open-night-sky 3D handheld lantern glued to the free forearm/arm bone with gravity-compensated orientation. */
 	private static void tickLanterns(ServerLevel level, List<Life.S> crew, boolean away) {
 		java.util.Set<TamableAnimal> keep = new java.util.HashSet<>();
+		// (4.4, the owner: "I'd just limit it to 1 lantern per group of 2 or 3 followers"; "some characters shouldn't use lanterns that would naturally be bright or glow": one for every three of you, whoever has it keeps it,
+		//  and somebody who shines by themselves is a lantern already)
+		List<Life.S> bear = new ArrayList<>();
+		int dark = 0, lit = 0;
 		if (!away) for (Life.S st : crew) {
-			if (RoomLife.petLike(st.r.key) || !Care.can(st) || gearBlocked(st) || !needsLantern(level, st.f)) continue;
+			if (gearBlocked(st) && !LANTERNS.containsKey(st.f) || !needsLantern(level, st.f)) continue;
+			dark++;
+			if (bright(st)) { lit++; continue; }
+			if (RoomLife.petLike(st.r.key) || !Care.can(st) || gearBlocked(st)) continue;
+			bear.add(st);
+		}
+		bear.sort(java.util.Comparator.comparingInt((Life.S st) -> LANTERNS.get(st.f) instanceof GearHold g && !g.stowing ? 0 : 1).thenComparing(st -> st.r.key));
+		int left = Math.max(0, (dark + 2) / 3 - lit);
+		for (Life.S st : bear) {
+			if (left <= 0) break;
 			boolean hasUmb = holdingUmbrella(st.f);
 			GearHold umbHold = hasUmb ? UMBRELLAS.get(st.f) : null;
 			String wantRole;
@@ -724,7 +768,7 @@ final class Moments {
 				wantRole = pickFreeHand(st.f, st.r.key, false);
 			}
 			if (wantRole == null) continue;
-			keep.add(st.f);
+			keep.add(st.f); left--;
 			String attach = gearAttachBone(st.f, wantRole);
 			boolean fore = attach.startsWith("fore");
 			GearHold lt = LANTERNS.get(st.f);
@@ -732,13 +776,9 @@ final class Moments {
 			boolean stale = lt == null || lt.prop == null || lt.prop.e == null || lt.prop.e.isRemoved() || !wantRole.equals(lt.boneRole) || (bone != null && lt.prop.bone != bone);
 			if (stale) {
 				if (lt != null && lt.prop != null) lt.prop.discard();
-				// Mirror outward X and counter-rotate Z (rDeg) to cancel Anim's carry pose so the lantern hangs straight down clear of wrist & hip!
-				float x = wantRole.equals("body") ? -0.34f : wantRole.equals("arml") ? 0.05f : -0.05f;
-				float y = wantRole.equals("body") ? -0.04f : (fore ? -0.22f : -0.34f);
-				float z = wantRole.equals("body") ? 0.28f : 0.06f;
-				float rx = wantRole.equals("body") ? 0f : 56f;
-				float rDeg = wantRole.equals("arml") ? -8f : wantRole.equals("armr") ? 6f : 0f;
-				float sc = 0.56f;
+				float[] at = palm(bone);
+				if (at == null) continue;
+				float x = at[0], y = at[1], z = at[2], rx = 56f, rDeg = wantRole.equals("arml") ? -8f : 6f, sc = 0.82f;
 				Props.Prop p = glueToBone(level, st.f, attach, "bm:gear_lantern", x, y, z, 0.05f, rx, rDeg);
 				if (p != null) {
 					LANTERNS.put(st.f, new GearHold(p, wantRole, "bm:gear_lantern", x, y, z, sc, rx, rDeg, Life.now));

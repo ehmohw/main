@@ -7,7 +7,7 @@ Convention (matches eyewear_art.py + ClientBodies.fitted):
   - All 47 models share one clean 64x64 RGBA palette (assets/bm/textures/block/accessories.png); each swatch is a 4x4 tile (16x16 grid = 256 swatches)
     with bright/mid/dark tones so top/front/side faces have natural voxel shading and zero UV bleed.
 apply(root): called by gen_rp.py right after eyewear_art; standalone run tests/applies directly to out_p2/BlackMarket_RP (or a given dir)."""
-import json, os, struct, sys, zlib
+import json, math, os, struct, sys, zlib
 try:
     from PIL import Image
 except ImportError:
@@ -67,27 +67,52 @@ class Builder:
     def __init__(self):
         self.els = []
 
-    def box(self, x1, y1, z1, x2, y2, z2, mat, rot=None, shade=True):
-        t, m, d = MAT_IDX[mat]
-        faces = {
-            'up': {'uv': _uv(t), 'texture': '#p'},
-            'down': {'uv': _uv(d), 'texture': '#p'},
-            'north': {'uv': _uv(m), 'texture': '#p'},
-            'south': {'uv': _uv(d), 'texture': '#p'},
-            'east': {'uv': _uv(d), 'texture': '#p'},
-            'west': {'uv': _uv(m), 'texture': '#p'},
-        }
-        el = {
-            'from': [round(min(x1, x2), 3), round(min(y1, y2), 3), round(min(z1, z2), 3)],
-            'to': [round(max(x1, x2), 3), round(max(y1, y2), 3), round(max(z1, z2), 3)],
-            'faces': faces,
-        }
-        if not shade:
-            el['shade'] = False
-        if rot:
-            el['rotation'] = rot
+    def box(self, x1, y1, z1, x2, y2, z2, mat, rot=None, shade=True, light=0):
+        """mat: a color (MATS), or (color, what it's made of): matkit paints it"""
+        el = {'from': [round(min(x1, x2), 3), round(min(y1, y2), 3), round(min(z1, z2), 3)], 'to': [round(max(x1, x2), 3), round(max(y1, y2), 3), round(max(z1, z2), 3)], 'k': mat}
+        if not shade: el['shade'] = False; el['light_emission'] = 12
+        if light: el['light_emission'] = light
+        if rot: el['rotation'] = rot
         self.els.append(el)
         return self
+
+    def round(self, y0, y1, r, mat, rz=None, c=(8, 8), cut=.3, rot=None):
+        """a round of it: three boxes crossed, so its corners are cut (r: half as wide as it is; rz: half as deep)"""
+        rz = rz or r; k = 1 - cut; m = 1 - cut * .42
+        for i, (u, v) in enumerate(((r, rz * k), (r * k, rz), (r * m, rz * m))): e = .012 * i; self.box(c[0] - u, y0 + e, c[1] - v, c[0] + u, y1 - e, c[1] + v, mat, rot)
+        return self
+
+    def ring(self, y0, y1, r, t, mat, rz=None, c=(8, 8), cut=.26, shade=True):
+        """a ring, its corners cut: r half its width outside, t thick"""
+        rz = rz or r; x, z = c; g, h = r * cut, rz * cut
+        for sz in (-1, 1): self.box(x - r + g, y0, z + sz * rz, x + r - g, y1, z + sz * (rz - t), mat, shade=shade)
+        for sx in (-1, 1): self.box(x + sx * r, y0, z - rz + h, x + sx * (r - t), y1, z + rz - h, mat, shade=shade)
+        for sx in (-1, 1):
+            for sz in (-1, 1):
+                q = (x + sx * (r - g / 2 - t * .28), z + sz * (rz - h / 2 - t * .28)); L = math.hypot(g, h) / 2 + t * .3
+                self.box(q[0] - L, y0 + .01, q[1] - t / 2, q[0] + L, y1 - .01, q[1] + t / 2, mat, {'axis': 'y', 'angle': 45 if sx * sz < 0 else -45, 'origin': [q[0], (y0 + y1) / 2, q[1]]}, shade=shade)
+        return self
+
+
+# (4.4: what each color's made of, unless a piece says otherwise)
+MADE = {'red': 'knit', 'lav': 'knit', 'cream': 'felt', 'white': 'felt', 'straw': 'straw', 'straw_dk': 'wicker', 'wicker': 'wicker', 'leather': 'leather', 'leather_dk': 'leather', 'tan': 'cloth', 'gold': 'gold', 'gold_hi': 'gold', 'bronze': 'metal', 'silver': 'metal',
+        'charcoal': 'metal', 'black': 'felt', 'amethyst': 'gem', 'amethyst_hi': 'gem', 'emerald': 'gem', 'cyan': 'gem', 'magenta': 'gem', 'amber': 'glow', 'leaf': 'leaf', 'pink': 'ribbon', 'pink_hi': 'ribbon', 'rose': 'ribbon', 'lav_hi': 'ribbon', 'rat_purp': 'fur', 'rat_lt': 'fur',
+        'forest': 'cloth', 'green': 'cloth', 'cobalt': 'cloth', 'navy': 'cloth', 'indigo': 'felt', 'crimson': 'ribbon', 'yellow': 'felt', 'coral': 'cloth', 'teal': 'cloth', 'sky': 'knit'}
+ATLAS = None
+
+
+def painted(els):
+    """each box, in what it's made of"""
+    global ATLAS
+    import matkit
+    want = lambda k: k if isinstance(k, tuple) else (k, MADE.get(k, 'cloth'))
+    if ATLAS is None:
+        ks = sorted({want(e['k']) for f in ITEMS.values() for e in f() if 'k' in e}); ATLAS = matkit.Atlas({k: (MATS[k[0]], k[1]) for k in ks}, tex='#p')
+    out = []
+    for e in els:
+        if 'k' in e: e = dict(e); k = want(e.pop('k')); e['faces'] = ATLAS.faces(e['from'], e['to'], k)
+        out.append(e)
+    return out
 
 
 def rot(axis, angle, origin):
@@ -97,10 +122,10 @@ def rot(axis, angle, origin):
 # ------------------------------------------------------------------------------------------------ 1. HATS (bottom hugs y=8.0)
 def build_beanie(main_mat, pom_mat):
     b = Builder()
-    b.box(2.0, 7.6, 2.0, 14.0, 9.8, 14.0, main_mat)       # ribbed folded cuff
-    b.box(2.6, 9.8, 2.6, 13.4, 12.6, 13.4, main_mat)      # mid dome
-    b.box(3.8, 12.6, 3.8, 12.2, 14.0, 12.2, main_mat)     # crown
-    b.box(6.4, 14.0, 6.4, 9.6, 16.0, 9.6, pom_mat)        # pom-pom
+    b.round(7.5, 10.1, 6.35, main_mat, cut=.12)             # the cuff, turned up
+    b.round(7.7, 8.0, 6.5, main_mat, cut=.12); b.round(9.6, 9.9, 6.5, main_mat, cut=.12)
+    b.round(10.0, 12.2, 5.9, main_mat, cut=.2); b.round(12.2, 13.7, 5.0, main_mat, cut=.3); b.round(13.7, 14.6, 3.5, main_mat, cut=.34)
+    b.round(14.3, 17.2, 1.75, (pom_mat, 'fur'), cut=.34); b.box(6.7, 14.0, 6.7, 9.3, 17.6, 9.3, (pom_mat, 'fur'))
     return b.els
 
 
@@ -350,213 +375,189 @@ def build_beret():
 
 def build_cap():
     b = Builder()
-    b.box(2.4, 7.8, 2.4, 13.6, 12.0, 13.6, 'cobalt')      # dome
-    b.box(3.4, 12.0, 3.4, 12.6, 13.0, 12.6, 'cobalt')     # top crown
-    b.box(5.0, 8.2, 2.2, 11.0, 11.4, 2.6, 'white')        # front white panel
-    b.box(2.6, 7.8, -2.6, 13.4, 8.6, 2.6, 'navy')         # front visor bill (-Z = front)
-    b.box(7.2, 13.0, 7.2, 8.8, 13.7, 8.8, 'white')        # top button
+    b.round(7.6, 10.6, 6.0, 'cobalt', cut=.14); b.round(10.6, 12.2, 5.4, 'cobalt', cut=.24); b.round(12.2, 13.1, 4.0, 'cobalt', cut=.34)
+    b.box(4.8, 8.2, 1.85, 11.2, 11.6, 2.5, 'white'); b.box(6.6, 9.0, 1.6, 9.4, 10.8, 2.0, ('gold', 'ribbon'))
+    b.box(3.0, 7.55, -1.6, 13.0, 8.25, 2.4, 'navy', rot('x', -8, [8, 7.9, 2.4])); b.box(4.2, 7.55, -2.7, 11.8, 8.2, -1.5, 'navy', rot('x', -8, [8, 7.9, 2.4]))      # (the bill, its corners cut)
+    b.box(2.3, 7.5, 13.2, 13.7, 8.6, 13.9, 'navy'); b.box(7.2, 13.0, 7.2, 8.8, 13.6, 8.8, 'white')
     return b.els
 
 
 def build_wizard():
     b = Builder()
-    b.box(-0.5, 7.8, -0.5, 16.5, 8.6, 16.5, 'indigo')     # wide brim
-    b.box(2.8, 8.6, 2.8, 13.2, 10.0, 13.2, 'gold')        # gold hatband
-    b.box(3.4, 10.0, 3.4, 12.6, 13.0, 12.6, 'indigo')     # lower cone
-    b.box(4.6, 13.0, 4.8, 11.4, 16.2, 11.6, 'indigo', rot('x', -10, [8, 13, 8]))  # mid cone
-    b.box(6.0, 15.8, 6.6, 10.0, 19.0, 10.6, 'indigo', rot('x', -22, [8, 16, 8]))  # crooked tip
-    b.box(7.0, 10.6, 3.1, 9.0, 12.4, 3.6, 'gold_hi', shade=False)  # glowing front star
+    b.round(7.55, 8.3, 8.4, 'indigo', cut=.24); b.round(7.9, 8.6, 7.4, 'purple', cut=.24)
+    b.round(8.3, 9.9, 5.8, ('gold', 'ribbon'), cut=.16); b.box(6.7, 8.1, 1.7, 9.3, 10.1, 2.5, 'gold'); b.box(7.3, 8.6, 1.5, 8.7, 9.6, 1.9, ('indigo', 'felt'))
+    b.round(9.7, 12.3, 5.2, 'indigo', cut=.24); t = lambda a, y: rot('x', a, [8, y, 8])
+    b.round(12.1, 14.6, 4.0, 'indigo', cut=.28, rot=t(-8, 12)); b.round(14.2, 16.8, 2.8, 'indigo', cut=.3, rot=t(-16, 12.6)); b.round(16.2, 18.8, 1.7, 'indigo', cut=.3, rot=t(-26, 13.6)); b.box(7.3, 18.3, 7.3, 8.7, 20.2, 8.7, 'indigo', t(-34, 14.4))
+    for x, y, z, k in ((5.0, 11.0, 2.7, .55), (10.4, 10.6, 2.7, .4), (8.8, 13.0, 3.6, .5), (2.7, 10.8, 7.0, .5), (13.0, 11.2, 9.0, .45)): b.box(x - k, y - k, z - k * .5, x + k, y + k, z + k * .5, 'gold_hi', shade=False)
     return b.els
 
 
 def build_cowboy():
-    b = Builder()
-    b.box(1.5, 7.8, 0.2, 14.5, 8.6, 15.8, 'leather')      # flat front/back brim
-    b.box(-0.6, 8.2, 1.2, 2.2, 9.4, 14.8, 'leather', rot('z', 22, [2, 8.4, 8]))   # curled right brim
-    b.box(13.8, 8.2, 1.2, 16.6, 9.4, 14.8, 'leather', rot('z', -22, [14, 8.4, 8]))  # curled left brim
-    b.box(2.8, 8.6, 2.8, 13.2, 9.8, 13.2, 'leather_dk')   # band
-    b.box(6.8, 8.7, 2.5, 9.2, 9.7, 3.0, 'gold')           # front brass buckle
-    b.box(3.2, 9.8, 3.2, 12.8, 13.8, 12.8, 'leather')     # tall crown
-    b.box(4.2, 13.8, 3.6, 6.8, 14.6, 12.4, 'leather')     # pinched side ridge R
-    b.box(9.2, 13.8, 3.6, 11.8, 14.6, 12.4, 'leather')    # pinched side ridge L
+    b = Builder(); f = ('leather', 'felt'); d = ('leather_dk', 'leather')
+    b.round(7.6, 8.35, 6.9, f, rz=8.6, cut=.2)
+    for s_ in (-1, 1):
+        x = 8 + s_ * 6.0; b.box(x, 7.65, 1.6, x + s_ * 2.6, 8.35, 14.4, f, rot('z', 24 * s_, [x, 8, 8])); q = 8 + s_ * 8.2; b.box(q, 8.75, 3.0, q + s_ * 1.6, 9.4, 13.0, f, rot('z', 42 * s_, [q, 9.0, 8]))
+    b.round(8.3, 9.7, 5.55, d, cut=.16); b.round(9.6, 12.2, 5.3, f, cut=.18); b.round(12.2, 13.4, 5.0, f, rz=5.1, cut=.24)
+    for s_ in (-1, 1): b.box(8 + s_ * 1.1, 13.2, 3.6, 8 + s_ * 4.3, 14.3, 12.2, f, rot('z', -9 * s_, [8 + s_ * 2.6, 13.4, 8]))      # (pinched down the middle)
+    b.box(6.9, 8.4, 2.1, 9.1, 9.6, 2.6, 'gold'); b.box(7.5, 8.8, 1.9, 8.5, 9.2, 2.3, 'silver')
+    for x in (4.2, 5.4, 10.6, 11.8): b.box(x - .35, 8.7, 2.2, x + .35, 9.3, 2.55, 'silver')
     return b.els
 
 
 def build_tophat():
     b = Builder()
-    b.box(0.5, 7.8, 0.5, 15.5, 8.6, 15.5, 'black')        # sleek brim
-    b.box(2.8, 8.6, 2.8, 13.2, 10.2, 13.2, 'crimson')     # satin ribbon
-    b.box(3.0, 10.2, 3.0, 13.0, 16.5, 13.0, 'black')      # tall cylinder
-    b.box(2.8, 16.5, 2.8, 13.2, 17.2, 13.2, 'charcoal')   # flared crown top
+    b.round(7.6, 8.3, 7.5, 'black', cut=.24)
+    for s_ in (-1, 1): b.box(8 + s_ * 6.6, 7.9, 3.4, 8 + s_ * 7.8, 9.0, 12.6, 'black', rot('z', 14 * s_, [8 + s_ * 7, 8.2, 8]))
+    b.round(8.3, 10.3, 5.55, 'crimson', cut=.18); b.round(10.2, 13.4, 5.25, 'black', cut=.2); b.round(13.4, 16.4, 5.5, 'black', cut=.2); b.round(16.3, 17.0, 5.8, 'black', cut=.2)
+    b.box(12.6, 8.7, 6.4, 13.9, 10.0, 9.6, 'crimson'); b.box(12.8, 8.4, 7.3, 14.1, 10.3, 8.7, 'gold')
     return b.els
 
 
 # ------------------------------------------------------------------------------------------------ 2. NECKLACES (front at -Z, compact chest drape)
 def build_chain(chain_mat, charm_fn=None):
-    b = Builder()
-    # Sleek U-shaped chain draping down upper chest
-    b.box(3.8, 9.2, 7.6, 4.9, 10.4, 8.6, chain_mat)
-    b.box(11.1, 9.2, 7.6, 12.2, 10.4, 8.6, chain_mat)
-    b.box(4.4, 7.8, 7.3, 5.5, 9.4, 8.3, chain_mat)
-    b.box(10.5, 7.8, 7.3, 11.6, 9.4, 8.3, chain_mat)
-    b.box(5.2, 6.8, 7.1, 6.5, 8.0, 8.1, chain_mat)
-    b.box(9.5, 6.8, 7.1, 10.8, 8.0, 8.1, chain_mat)
-    b.box(6.4, 6.2, 7.0, 9.6, 7.2, 8.0, chain_mat)
-    if charm_fn:
-        charm_fn(b)
+    b = Builder(); m = (chain_mat, 'gold' if chain_mat == 'gold' else 'metal')
+    for i in range(11):                                     # (links, each turned across the last)
+        u = (i - 5) / 5; x, y, z = 8 + 4.2 * u, 6.7 + 3.6 * u * u, 7.5 + .5 * u * u; w, h = (.42, .28) if i % 2 else (.3, .44)
+        b.box(x - w, y - h, z - .3, x + w, y + h, z + .3, m, rot('z', max(-45, min(45, 40 * u)), [x, y, z]))
+    if charm_fn: charm_fn(b)
     return b.els
 
 
 def build_pearls():
     b = Builder()
-    pts = [(4.0, 9.8, 7.9), (4.8, 8.6, 7.5), (5.8, 7.5, 7.2), (7.1, 6.8, 7.0),
-           (8.9, 6.8, 7.0), (10.2, 7.5, 7.2), (11.2, 8.6, 7.5), (12.0, 9.8, 7.9)]
-    for x, y, z in pts:
-        b.box(x - 0.65, y - 0.65, z - 0.65, x + 0.65, y + 0.65, z + 0.65, 'cream')
+    for i in range(13):
+        u = (i - 6) / 6; x, y, z = 8 + 4.3 * u, 6.6 + 3.8 * u * u, 7.4 + .5 * u * u; r = .62 - .18 * abs(u); m = ('cream', 'gloss')
+        b.box(x - r, y - r * .7, z - r * .7, x + r, y + r * .7, z + r * .7, m); b.box(x - r * .7, y - r, z - r * .7, x + r * .7, y + r, z + r * .7, m); b.box(x - r * .7, y - r * .7, z - r, x + r * .7, y + r * .7, z + r, m)
     return b.els
 
 
 def build_heart_locket():
     def charm(b):
-        b.box(6.2, 4.6, 6.3, 8.0, 6.6, 7.7, 'rose')
-        b.box(8.0, 4.6, 6.3, 9.8, 6.6, 7.7, 'rose')
-        b.box(6.9, 3.6, 6.4, 9.1, 4.8, 7.6, 'rose')
-        b.box(7.4, 3.0, 6.5, 8.6, 3.8, 7.5, 'rose')
-        b.box(7.3, 5.2, 6.1, 8.7, 6.4, 6.5, 'gold_hi')
+        c = [8, 4.9, 7.2]; g = ('gold', 'gold')
+        b.box(6.6, 3.5, 6.6, 9.4, 6.3, 7.8, g, rot('z', 45, c))
+        for s_ in (-1, 1): b.box(8 + s_ * 1.0 - 1.1, 4.8, 6.6, 8 + s_ * 1.0 + 1.1, 6.9, 7.8, g)
+        b.box(7.1, 4.1, 6.3, 8.9, 5.9, 6.9, ('rose', 'gem'), rot('z', 45, c)); b.box(7.6, 6.5, 6.9, 8.4, 7.2, 7.6, g)
     return build_chain('gold', charm)
 
 
 def build_amethyst_pendant():
     def charm(b):
-        b.box(7.1, 5.6, 6.3, 8.9, 6.8, 7.7, 'silver')
-        b.box(6.8, 3.4, 6.1, 9.2, 5.8, 7.9, 'amethyst', shade=False)
-        b.box(7.3, 2.4, 6.4, 8.7, 3.6, 7.6, 'amethyst_hi', shade=False)
+        b.round(5.6, 6.6, 1.0, 'silver', c=(8, 7.2)); b.round(3.2, 5.7, 1.25, 'amethyst', rz=.95, c=(8, 7.1)); b.round(2.2, 3.3, .75, 'amethyst_hi', c=(8, 7.1))
+        for s_ in (-1, 1): b.box(8 + s_ * 1.1 - .2, 4.4, 6.6, 8 + s_ * 1.1 + .2, 6.0, 7.6, 'silver', rot('z', 12 * s_, [8 + s_, 6, 7]))
     return build_chain('silver', charm)
 
 
 def build_emerald_amulet():
     def charm(b):
-        b.box(6.2, 3.4, 6.4, 9.8, 6.8, 7.8, 'gold')
-        b.box(6.9, 4.0, 6.0, 9.1, 6.2, 6.7, 'emerald', shade=False)
+        c = [8, 4.9, 7.1]; b.box(6.5, 3.4, 6.7, 9.5, 6.4, 7.7, 'gold', rot('z', 45, c)); b.box(6.3, 3.2, 6.8, 9.7, 6.6, 7.6, 'gold')
+        b.box(6.9, 3.7, 6.25, 9.1, 6.1, 7.0, 'emerald'); b.box(7.3, 4.2, 6.05, 8.7, 5.6, 6.4, 'emerald')
+        for x, y in ((6.6, 3.5), (9.4, 3.5), (6.6, 6.3), (9.4, 6.3)): b.box(x - .3, y - .3, 6.4, x + .3, y + .3, 7.0, 'gold_hi')
     return build_chain('gold', charm)
 
 
 def build_star_charm():
     def charm(b):
-        b.box(7.2, 3.0, 6.3, 8.8, 6.8, 7.5, 'gold_hi', shade=False)
-        b.box(5.8, 4.3, 6.3, 10.2, 5.7, 7.5, 'gold_hi', shade=False)
-        b.box(6.6, 3.7, 6.1, 9.4, 6.1, 7.7, 'gold', shade=False)
-    return build_chain('sky', charm)
+        c = [8, 4.8, 7.0]
+        for a in (0, 45): b.box(5.9, 4.1, 6.5, 10.1, 5.5, 7.5, 'gold_hi', rot('z', a, c)); b.box(7.3, 2.7, 6.52, 8.7, 6.9, 7.48, 'gold_hi', rot('z', a, c))
+        b.box(7.2, 4.0, 6.2, 8.8, 5.6, 7.8, ('cyan', 'gem'), rot('z', 45, c), shade=False)
+    return build_chain('silver', charm)
 
 
 # ------------------------------------------------------------------------------------------------ 3. BACKPACKS (back at +Z)
 def build_backpack_base(b, body_mat, trim_mat):
-    # shoulder straps wrapping slightly forward to z=6.2
-    b.box(3.2, 5.0, 7.4, 4.8, 12.2, 8.8, trim_mat)
-    b.box(11.2, 5.0, 7.4, 12.8, 12.2, 8.8, trim_mat)
-    b.box(3.0, 3.6, 8.0, 13.0, 12.4, 13.4, body_mat)      # main pack body
-    b.box(3.4, 11.4, 8.2, 12.6, 12.8, 13.8, trim_mat)     # top flap
+    """straps that come over the shoulder, a body with its corners cut, a flap that comes down over the top of it"""
+    for x in (3.4, 11.2): b.box(x, 4.4, 7.2, x + 1.4, 11.9, 8.3, trim_mat); b.box(x, 11.6, 7.2, x + 1.4, 12.5, 9.2, trim_mat)
+    b.box(3.5, 3.4, 8.0, 12.5, 11.8, 12.9, body_mat); b.box(3.0, 3.9, 8.1, 13.0, 11.3, 12.4, body_mat); b.box(4.1, 3.0, 8.3, 11.9, 3.6, 12.4, body_mat)
+    b.box(3.2, 11.0, 8.05, 12.8, 12.6, 13.2, trim_mat); b.box(3.6, 9.4, 12.7, 12.4, 11.4, 13.5, trim_mat); b.box(4.4, 8.6, 12.75, 11.6, 9.6, 13.4, trim_mat)
 
 
 def build_adventurer_pack():
-    b = Builder()
-    build_backpack_base(b, 'leather', 'leather_dk')
-    b.box(4.4, 4.6, 13.4, 11.6, 9.2, 15.0, 'leather_dk')  # outer pocket
-    b.box(7.0, 7.8, 14.8, 9.0, 9.4, 15.5, 'gold')         # brass clasp
-    b.box(2.2, 12.8, 9.4, 13.8, 15.2, 12.2, 'tan')        # rolled bedroll on top
-    b.box(4.2, 12.6, 9.2, 5.2, 15.4, 12.4, 'leather_dk')  # bedroll strap R
-    b.box(10.8, 12.6, 9.2, 11.8, 15.4, 12.4, 'leather_dk')  # bedroll strap L
+    b = Builder(); build_backpack_base(b, 'leather', 'leather_dk')
+    b.box(4.6, 3.8, 12.8, 11.4, 7.8, 14.4, 'leather'); b.box(4.4, 7.0, 12.8, 11.6, 8.3, 14.7, 'leather_dk')
+    for x in (5.4, 9.8): b.box(x, 7.2, 13.3, x + .8, 11.2, 13.75, ('tan', 'leather')); b.box(x - .15, 8.7, 13.5, x + .95, 9.6, 13.95, 'gold')
+    b.box(7.3, 6.7, 14.5, 8.7, 7.7, 15.0, 'gold')
+    b.box(2.0, 12.7, 8.7, 14.0, 15.1, 11.7, 'tan'); b.box(2.1, 13.1, 8.3, 13.9, 14.7, 12.1, 'tan')      # (the bedroll, its ends wound)
+    for x in (1.7, 13.7): b.box(x, 13.3, 9.4, x + .6, 14.5, 11.0, ('cream', 'felt'))
+    for x in (4.0, 10.9): b.box(x, 12.5, 8.1, x + 1.1, 15.3, 12.3, 'leather_dk')
+    b.box(12.7, 4.4, 9.2, 14.4, 9.2, 11.6, ('sky', 'metal')); b.box(13.0, 9.2, 9.7, 14.0, 10.0, 11.1, 'charcoal')
     return b.els
 
 
 def build_pastel_pack():
-    b = Builder()
-    build_backpack_base(b, 'pink', 'pink_hi')
-    b.box(4.6, 4.4, 13.4, 11.4, 8.6, 14.8, 'cream')       # cream front pocket
-    b.box(6.2, 8.0, 14.7, 9.8, 8.7, 15.2, 'gold')         # gold zipper
-    b.box(6.6, 12.8, 10.0, 9.4, 14.2, 11.2, 'pink_hi')    # cute top handle loop
+    b = Builder(); build_backpack_base(b, ('pink', 'cloth'), ('pink_hi', 'cloth'))
+    b.box(4.7, 3.8, 12.8, 11.3, 7.9, 14.2, ('cream', 'cloth')); b.box(4.7, 7.6, 12.9, 11.3, 8.1, 14.5, 'gold')
+    b.box(7.0, 5.2, 14.0, 9.0, 6.8, 14.5, ('rose', 'felt')); b.box(6.6, 5.8, 14.0, 9.4, 6.8, 14.45, ('rose', 'felt'))      # (a heart on the pocket)
+    b.box(6.4, 12.5, 9.9, 7.0, 13.9, 10.9, ('pink_hi', 'cloth')); b.box(9.0, 12.5, 9.9, 9.6, 13.9, 10.9, ('pink_hi', 'cloth')); b.box(6.4, 13.6, 9.9, 9.6, 14.3, 10.9, ('pink_hi', 'cloth'))
+    b.box(11.6, 6.2, 13.3, 12.4, 8.6, 13.9, 'gold'); b.box(11.3, 4.8, 13.2, 12.7, 6.3, 14.0, ('lav_hi', 'fur'))
     return b.els
 
 
 def build_picnic_pack():
     b = Builder()
-    b.box(3.2, 5.0, 7.4, 4.6, 12.0, 8.6, 'leather')
-    b.box(11.4, 5.0, 7.4, 12.8, 12.0, 8.6, 'leather')
-    b.box(2.6, 3.8, 8.0, 13.4, 11.6, 13.6, 'wicker')      # wicker basket
-    b.box(2.4, 11.4, 7.8, 13.6, 12.8, 13.8, 'straw_dk')   # basket rim
-    # red & white checkered cloth peeking out
-    b.box(3.4, 10.6, 13.5, 6.2, 12.6, 14.2, 'red')
-    b.box(6.2, 10.6, 13.5, 9.0, 12.6, 14.2, 'white')
-    b.box(9.0, 10.6, 13.5, 11.8, 12.6, 14.2, 'red')
-    b.box(6.4, 12.8, 9.8, 9.6, 14.2, 11.8, 'straw')       # basket handle
+    for x in (3.4, 11.2): b.box(x, 4.4, 7.2, x + 1.4, 11.6, 8.3, 'leather')
+    b.box(3.2, 3.6, 8.0, 12.8, 10.4, 12.9, 'wicker'); b.box(2.7, 4.2, 8.1, 13.3, 10.4, 13.4, 'wicker')
+    b.box(2.4, 10.2, 7.9, 13.6, 11.0, 13.8, ('leather', 'wicker')); b.box(2.6, 10.9, 8.0, 13.4, 11.8, 13.6, ('straw', 'wicker'))
+    for i in range(6):                                      # (a checked cloth, out over the back)
+        b.box(3.6 + i * 1.5, 11.4 - (i % 2) * .1, 10.6, 5.1 + i * 1.5, 12.2, 14.3, (('red', 'white')[i % 2], 'cloth')); b.box(3.6 + i * 1.5, 8.4 + (i % 2) * .5, 13.7, 5.1 + i * 1.5, 11.5, 14.3, (('white', 'red')[i % 2], 'cloth'))
+    for x in (4.6, 10.6): b.box(x, 11.5, 9.2, x + .8, 14.0, 10.0, ('leather', 'wicker'))
+    b.box(4.6, 13.6, 9.2, 11.4, 14.4, 10.0, ('leather', 'wicker'))
+    b.box(9.4, 11.6, 9.9, 11.2, 14.8, 11.0, ('tan', 'gloss')); b.box(5.0, 11.4, 10.4, 7.6, 13.2, 12.4, ('coral', 'gloss'))      # (a loaf, and an apple)
     return b.els
 
 
 def build_explorer_pack():
-    b = Builder()
-    build_backpack_base(b, 'forest', 'leather')
-    b.box(4.6, 4.8, 13.4, 11.4, 9.4, 14.8, 'green')
-    b.box(13.0, 5.0, 9.4, 15.0, 9.4, 12.0, 'silver')      # side canteen
-    b.box(1.0, 5.0, 9.8, 3.0, 8.4, 11.8, 'amber', shade=False)  # lashed lantern glow
-    b.box(0.8, 8.4, 9.6, 3.2, 9.2, 12.0, 'charcoal')      # lantern cap
-    b.box(2.6, 12.8, 9.4, 13.4, 15.0, 12.0, 'tan')        # bedroll
+    b = Builder(); build_backpack_base(b, 'forest', 'leather')
+    b.box(4.6, 3.8, 12.8, 11.4, 7.6, 14.3, 'green'); b.box(4.4, 6.9, 12.8, 11.6, 8.2, 14.6, 'leather'); b.box(7.3, 6.6, 14.4, 8.7, 7.6, 14.9, 'gold')
+    b.box(2.0, 12.7, 8.7, 14.0, 14.9, 11.6, ('coral', 'knit')); b.box(2.1, 13.0, 8.3, 13.9, 14.6, 12.0, ('coral', 'knit'))
+    for x in (4.0, 10.9): b.box(x, 12.5, 8.1, x + 1.1, 15.1, 12.2, 'leather_dk')
+    b.box(12.9, 4.4, 9.3, 14.8, 8.8, 11.7, 'silver'); b.box(13.3, 8.8, 9.9, 14.4, 9.8, 11.1, 'charcoal'); b.box(12.8, 6.2, 9.2, 14.95, 7.0, 11.8, 'leather')
+    b.box(1.2, 4.6, 9.7, 3.0, 7.4, 11.5, 'amber', shade=False); b.box(.95, 7.3, 9.45, 3.1, 8.0, 11.75, 'charcoal'); b.box(.95, 4.0, 9.45, 3.1, 4.7, 11.75, 'charcoal'); b.box(1.8, 8.0, 10.3, 2.4, 9.0, 10.9, 'charcoal')
+    for x, z in ((1.0, 9.5), (2.75, 9.5), (1.0, 11.4), (2.75, 11.4)): b.box(x, 4.6, z, x + .28, 7.4, z + .28, 'charcoal')
     return b.els
 
 
 def build_satchel():
-    b = Builder()
-    b.box(3.0, 4.4, 8.0, 13.0, 11.4, 12.0, 'leather_dk', rot('z', -10, [8, 8, 10]))
-    b.box(3.2, 8.6, 11.6, 12.8, 11.6, 12.6, 'leather', rot('z', -10, [8, 8, 10]))
-    b.box(4.6, 7.6, 12.2, 6.0, 9.4, 12.9, 'gold', rot('z', -10, [8, 8, 10]))
-    b.box(10.0, 7.6, 12.2, 11.4, 9.4, 12.9, 'gold', rot('z', -10, [8, 8, 10]))
+    b = Builder(); r = rot('z', -9, [8, 7, 10])
+    b.box(3.4, 3.2, 8.0, 12.6, 9.6, 11.2, 'leather_dk', r); b.box(3.0, 3.7, 8.1, 13.0, 9.2, 10.9, 'leather_dk', r); b.box(3.1, 8.4, 7.95, 12.9, 10.2, 11.6, 'leather', r); b.box(3.4, 5.8, 10.9, 12.6, 8.8, 11.8, 'leather', r); b.box(4.6, 5.0, 10.95, 11.4, 6.0, 11.7, 'leather', r)
+    for x in (5.0, 10.0): b.box(x, 4.4, 11.4, x + 1.0, 8.6, 12.05, ('tan', 'leather'), r); b.box(x - .15, 5.4, 11.6, x + 1.15, 6.4, 12.25, 'gold', r)
+    b.box(11.2, 6.6, 7.4, 12.3, 13.6, 8.2, 'leather', rot('z', 24, [11.8, 10, 8])); b.box(4.0, 8.6, 7.4, 5.1, 12.4, 8.2, 'leather', rot('z', 14, [4.6, 10, 8]))      # (its strap, on up over one shoulder)
+    b.box(6.6, 9.8, 8.6, 9.2, 11.4, 10.4, ('cream', 'paper'), r)
     return b.els
 
 
 def build_rat_plush():
     b = Builder()
-    b.box(3.4, 5.0, 7.4, 4.6, 11.8, 8.6, 'rat_lt')
-    b.box(11.4, 5.0, 7.4, 12.6, 11.8, 8.6, 'rat_lt')
-    b.box(3.4, 3.6, 8.0, 12.6, 12.2, 13.6, 'rat_purp')    # plump rat plush body
-    b.box(4.8, 4.8, 13.4, 11.2, 9.2, 14.2, 'rat_lt')      # soft belly/face patch
-    # big round rat ears
-    b.box(1.4, 11.2, 9.4, 5.2, 15.0, 11.8, 'rat_purp')
-    b.box(2.2, 12.0, 11.6, 4.4, 14.2, 12.2, 'pink')
-    b.box(10.8, 11.2, 9.4, 14.6, 15.0, 11.8, 'rat_purp')
-    b.box(11.6, 12.0, 11.6, 13.8, 14.2, 12.2, 'pink')
-    # eyes & cute pink nose on the back of the pack
-    b.box(5.4, 9.6, 13.6, 6.6, 10.8, 14.3, 'black')
-    b.box(9.4, 9.6, 13.6, 10.6, 10.8, 14.3, 'black')
-    b.box(7.1, 7.8, 13.8, 8.9, 9.0, 15.0, 'pink')
+    for x in (3.4, 11.2): b.box(x, 4.4, 7.2, x + 1.4, 11.6, 8.3, 'rat_lt')
+    b.box(3.6, 3.4, 8.0, 12.4, 12.0, 13.0, 'rat_purp'); b.box(3.1, 4.2, 8.1, 12.9, 11.2, 12.6, 'rat_purp'); b.box(4.3, 3.0, 8.3, 11.7, 12.5, 12.4, 'rat_purp'); b.box(4.8, 3.8, 12.8, 11.2, 8.4, 13.7, 'rat_lt')
+    for s_ in (-1, 1):
+        x = 8 + s_ * 4.7; r = rot('z', -12 * s_, [x, 12, 10]); b.box(x - 1.9, 11.4, 9.5, x + 1.9, 14.6, 11.3, 'rat_purp', r); b.box(x - 1.4, 11.0, 9.52, x + 1.4, 15.1, 11.28, 'rat_purp', r); b.box(x - 1.1, 11.8, 11.1, x + 1.1, 14.2, 11.7, ('pink', 'felt'), r)
+        e = 8 + s_ * 2.2; b.box(e - .7, 9.0, 12.8, e + .7, 10.5, 13.6, ('black', 'gloss')); b.box(e - .5 , 9.8, 13.4, e, 10.3, 13.75, ('white', 'gloss'))
+        for k in (0, 1): b.box(8 + s_ * 1.6, 7.4 + k * .7, 14.0, 8 + s_ * 4.0, 7.6 + k * .7, 14.15, 'charcoal', rot('z', (6 - 12 * k) * s_, [8 + s_ * 1.6, 7.6, 14]))
+    b.box(6.4, 6.8, 13.2, 9.6, 8.9, 14.9, 'rat_lt'); b.box(7.2, 7.9, 14.6, 8.8, 9.1, 15.5, ('pink', 'gloss'))
+    for k in range(5): b.box(7.4, 3.2 - k * .9 + .1 * k * k, 12.6 + k * .5, 8.6, 4.2 - k * .9 + .1 * k * k, 13.8 + k * .5, ('pink', 'candy'))      # (a tail)
     return b.els
 
 
 # ------------------------------------------------------------------------------------------------ 4. SCARVES & CLOAKS (inner opening 8.8 x 6.0 = 0.55 x 0.375, matches humanoid torso!)
 def build_knit_scarf(main_mat, stripe_mat):
-    b = Builder()
-    # cozy wrap hugging collar (hollow 3.6..12.4 x 5.0..11.0)
-    b.box(2.4, 7.2, 3.8, 13.6, 9.4, 5.2, main_mat)        # front wrap
-    b.box(2.4, 7.2, 10.8, 13.6, 9.4, 12.2, main_mat)      # back wrap
-    b.box(2.4, 7.2, 5.2, 3.8, 9.4, 10.8, main_mat)        # right wrap
-    b.box(12.2, 7.2, 5.2, 13.6, 9.4, 10.8, main_mat)      # left wrap
-    b.box(2.5, 7.9, 3.6, 13.5, 8.7, 4.1, stripe_mat)      # accent stripe
-    # dangling front scarf tail with fringe
-    b.box(4.0, 2.8, 3.7, 6.6, 7.4, 5.0, main_mat)
-    b.box(4.0, 4.0, 3.6, 6.6, 4.8, 5.1, stripe_mat)
-    b.box(4.2, 1.8, 3.9, 5.0, 2.8, 4.8, 'cream')
-    b.box(5.6, 1.8, 3.9, 6.4, 2.8, 4.8, 'cream')
+    b = Builder(); m, st = (main_mat, 'knit'), (stripe_mat, 'knit')
+    b.ring(6.9, 9.3, 5.75, 1.5, m, rz=4.35, cut=.22); b.ring(8.6, 9.9, 5.3, 1.3, m, rz=3.95, cut=.22); b.ring(7.5, 8.2, 5.86, 1.0, st, rz=4.46, cut=.22)
+    b.box(4.6, 6.4, 2.9, 7.2, 9.2, 4.6, m)                  # (the knot, and an end hanging long and an end hanging short)
+    for x, y, a in ((4.2, 1.6, 4), (6.4, 3.4, -7)):
+        r = rot('z', a, [x + 1, 7, 4]); b.box(x, y, 3.2, x + 2.3, 7.2, 4.3, m, r)
+        for k in (0, 1.6): b.box(x - .04, y + .5 + k, 3.12, x + 2.34, y + 1.2 + k, 4.38, st, r)
+        for k in range(4): b.box(x + .1 + k * .58, y - .9, 3.5, x + .4 + k * .58, y, 4.0, st, r)
     return b.els
 
 
 def build_bandana():
-    b = Builder()
-    b.box(2.6, 7.4, 4.0, 13.4, 9.2, 5.2, 'emerald')
-    b.box(2.6, 7.4, 10.8, 13.4, 9.2, 12.0, 'emerald')
-    b.box(2.6, 7.4, 5.2, 3.8, 9.2, 10.8, 'emerald')
-    b.box(12.2, 7.4, 5.2, 13.4, 9.2, 10.8, 'emerald')
-    # classic triangular V-front
-    b.box(4.4, 5.6, 3.9, 11.6, 7.5, 5.0, 'emerald')
-    b.box(5.8, 4.2, 3.8, 10.2, 5.8, 4.9, 'emerald')
-    b.box(7.1, 3.2, 3.7, 8.9, 4.4, 4.8, 'gold')
+    b = Builder(); m = ('emerald', 'cloth'); w = ('cream', 'cloth')
+    b.ring(7.0, 9.0, 5.55, 1.2, m, rz=4.2, cut=.22); b.ring(8.1, 9.4, 5.2, 1.0, m, rz=3.85, cut=.22)
+    c = [8, 7.0, 3.6]; b.box(5.0, 4.0, 3.2, 11.0, 10.0, 4.0, m, rot('z', 45, c)) if False else None
+    for i in range(5): h = 3.6 - i * .72; b.box(8 - h, 6.9 - i * .95, 3.3 + i * .06, 8 + h, 7.9 - i * .95, 4.2 + i * .06, m)      # (a point of it down the front, spotted)
+    for x, y in ((6.2, 6.9), (8.0, 6.3), (9.8, 6.9), (7.1, 5.2), (8.9, 5.2), (8.0, 4.1)): b.box(x - .3, y - .3, 3.18, x + .3, y + .3, 3.6, w)
+    b.box(6.9, 7.2, 11.6, 9.1, 9.0, 13.0, m)
+    for a in (-24, 24): b.box(7.4, 4.8, 12.0, 8.6, 7.8, 12.7, m, rot('z', a, [8, 7.8, 12.4]))
     return b.els
 
 
@@ -662,100 +663,69 @@ def generate_fabric_texture(path, base_rgb, hi_rgb, dk_rgb, trim_rgb, clasp_rgb,
 
 # ------------------------------------------------------------------------------------------------ 5. HAIR ACCENTS (base at y=8.0)
 def build_pink_bow():
-    b = Builder()
-    # perched on top-right of head
-    b.box(1.2, 8.2, 4.8, 4.6, 11.8, 7.8, 'pink', rot('z', 18, [4.6, 9.6, 6.2]))
-    b.box(5.4, 8.2, 4.8, 8.8, 11.8, 7.8, 'pink', rot('z', -18, [5.4, 9.6, 6.2]))
-    b.box(4.2, 8.8, 4.4, 5.8, 10.8, 7.6, 'rose')          # center knot
-    b.box(3.4, 6.4, 5.2, 4.8, 8.8, 6.8, 'pink_hi', rot('z', 14, [4.2, 8.6, 6.0]))
-    b.box(5.2, 6.4, 5.2, 6.6, 8.8, 6.8, 'pink_hi', rot('z', -14, [5.8, 8.6, 6.0]))
+    b = Builder(); c = (5.0, 10.0, 6.2)
+    for s_ in (-1, 1):
+        o = [c[0] + s_ * .5, c[1], c[2]]; r = rot('z', -14 * s_, o); x = c[0] + s_ * .6
+        b.box(x, 8.9, 5.2, x + s_ * 2.0, 11.1, 7.2, 'pink', r); b.box(x + s_ * 1.8, 8.2, 5.0, x + s_ * 3.5, 11.8, 7.4, 'pink', r); b.box(x + s_ * 2.3, 9.0, 4.9, x + s_ * 3.1, 11.0, 5.3, 'pink_hi', r)
+        b.box(c[0] + s_ * .3, 6.0, 5.6, c[0] + s_ * 1.6, 9.4, 6.6, 'pink_hi', rot('z', 20 * s_, [c[0], 9.4, 6.1]))
+    b.box(4.1, 9.1, 4.7, 5.9, 10.9, 7.6, 'rose')
     return b.els
 
 
 def build_star_clips():
     b = Builder()
-    # two cute star hairpins on the right temple/bangs
-    b.box(1.2, 8.2, 3.2, 4.4, 9.8, 4.6, 'gold_hi', shade=False)
-    b.box(2.0, 7.4, 3.2, 3.6, 10.6, 4.6, 'gold_hi', shade=False)
-    b.box(4.6, 8.6, 2.8, 7.4, 10.0, 4.2, 'cyan', shade=False)
-    b.box(5.3, 7.9, 2.8, 6.7, 10.7, 4.2, 'cyan', shade=False)
+    for x, y, z, r, m in ((2.9, 9.2, 2.6, 1.7, ('gold_hi', 'gold')), (6.0, 9.8, 2.4, 1.25, ('cyan', 'gem'))):
+        o = [x, y, z]
+        for a in (0, 45): b.box(x - r, y - r * .34, z - .35, x + r, y + r * .34, z + .35, m, rot('z', a, o)); b.box(x - r * .34, y - r, z - .34, x + r * .34, y + r, z + .34, m, rot('z', a, o))
+        b.box(x - r * .4, y - r * .4, z - .6, x + r * .4, y + r * .4, z + .5, ('white', 'gloss'))
     return b.els
 
 
 def build_blossom():
-    b = Builder()
-    # layered cherry blossom on top-right
-    b.box(1.8, 8.8, 3.8, 5.6, 11.8, 5.6, 'pink_hi')
-    b.box(0.8, 8.2, 4.2, 3.2, 10.8, 6.0, 'pink')
-    b.box(4.2, 8.2, 4.2, 6.6, 10.8, 6.0, 'pink')
-    b.box(2.2, 7.4, 4.0, 5.2, 9.6, 5.8, 'pink')
-    b.box(2.9, 9.0, 3.4, 4.5, 10.6, 4.4, 'gold_hi', shade=False)  # stamen
-    b.box(5.2, 7.6, 5.2, 7.6, 9.0, 7.2, 'leaf')           # little leaf
+    b = Builder(); c = [4.0, 10.0, 4.6]
+    for i in range(4):
+        b.box(3.1, 10.2, 4.0 - .06 * i, 4.9, 12.6, 4.8 + .06 * i, ('pink_hi', 'felt'), rot('z', -45 + 45 * i if i < 3 else 45, c)); 
+    for dx, dy in ((0, 1.7), (1.65, .5), (1.0, -1.4), (-1.0, -1.4), (-1.65, .5)): b.box(c[0] + dx - 1.05, c[1] + dy - 1.05, 4.05, c[0] + dx + 1.05, c[1] + dy + 1.05, 4.9, (('pink_hi', 'pink')[dy < 0], 'felt')); b.box(c[0] + dx * 1.5 - .3, c[1] + dy * 1.5 - .3, 3.95, c[0] + dx * 1.5 + .3, c[1] + dy * 1.5 + .3, 4.6, ('white', 'felt'))
+    b.box(3.2, 9.2, 3.6, 4.8, 10.8, 4.6, ('rose', 'felt'))
+    for x, y in ((3.3, 10.9), (4.7, 10.9), (4.0, 8.9), (3.0, 9.7), (5.0, 9.7)): b.box(x - .16, y - .16, 3.2, x + .16, y + .16, 4.2, 'gold_hi')
+    b.box(5.6, 7.6, 4.6, 8.2, 9.0, 5.4, 'leaf', rot('z', -20, [5.6, 8.6, 5])); b.box(.8, 7.4, 4.7, 2.8, 8.6, 5.4, 'leaf', rot('z', 25, [2.8, 8.4, 5]))
     return b.els
 
 
 def build_flower_crown():
-    b = Builder()
-    # woven leafy ring
-    b.box(1.6, 7.6, 1.6, 14.4, 9.2, 3.4, 'leaf')
-    b.box(1.6, 7.6, 12.6, 14.4, 9.2, 14.4, 'leaf')
-    b.box(1.6, 7.6, 3.4, 3.4, 9.2, 12.6, 'leaf')
-    b.box(12.6, 7.6, 3.4, 14.4, 9.2, 12.6, 'leaf')
-    # colorful blossoms all around
-    flowers = [(3.4, 1.4, 'pink_hi'), (7.2, 1.2, 'yellow'), (11.2, 1.4, 'sky'),
-               (1.2, 7.2, 'lav_hi'), (13.4, 7.2, 'pink_hi'), (7.2, 13.4, 'coral')]
-    for x, z, m in flowers:
-        b.box(x, 8.0, z, x + 2.0, 10.0, z + 2.0, m)
-        b.box(x + 0.5, 8.5, z - 0.2, x + 1.5, 9.5, z + 2.2, 'gold_hi')
+    b = Builder(); b.ring(7.7, 8.9, 6.5, 1.1, 'leaf', cut=.24); b.ring(8.2, 9.2, 6.2, .7, ('green', 'leaf'), cut=.24)
+    for i, m in enumerate(('pink_hi', 'yellow', 'sky', 'lav_hi', 'coral', 'white', 'pink', 'yellow', 'lav_hi', 'pink_hi')):
+        a = math.radians(-90 + 36 * i); x, z = 8 + 6.1 * math.cos(a), 8 + 6.1 * math.sin(a); r = 1.25 if i % 2 == 0 else .95; y = 8.7; o = [x, y, z]
+        for q in (0, 45): b.box(x - r, y - r * .45, z - r * .45, x + r, y + r * .45, z + r * .45, (m, 'felt'), rot('y', q, o)); b.box(x - r * .45, y - r * .45, z - r, x + r * .45, y + r * .45, z + r, (m, 'felt'), rot('y', q, o))
+        b.box(x - r * .4, y - r * .4, z - r * .4, x + r * .4, y + r * .8, z + r * .4, ('gold', 'felt'))
     return b.els
 
 
 def build_mini_halo():
-    b = Builder()
-    # floating luminous golden halo hovering cleanly above head
-    b.box(3.2, 11.4, 3.2, 12.8, 12.6, 4.8, 'gold_hi', shade=False)
-    b.box(3.2, 11.4, 11.2, 12.8, 12.6, 12.8, 'gold_hi', shade=False)
-    b.box(3.2, 11.4, 4.8, 4.8, 12.6, 11.2, 'gold_hi', shade=False)
-    b.box(11.2, 11.4, 4.8, 12.8, 12.6, 11.2, 'gold_hi', shade=False)
+    b = Builder(); b.ring(11.6, 12.4, 5.0, .9, ('gold_hi', 'glow'), cut=.32, shade=False)
     return b.els
 
 
 def build_devil_horns():
-    b = Builder()
-    for sx, ang in ((3.2, 22), (10.6, -22)):
-        b.box(sx, 7.6, 5.4, sx + 2.2, 10.4, 7.6, 'crimson')
-        b.box(sx + (0.2 if ang > 0 else 0.4), 10.0, 5.6, sx + (1.8 if ang > 0 else 2.0), 12.6, 7.2, 'red', rot('z', ang, [sx + 1.1, 10.2, 6.4]))
+    b = Builder(); m = ('crimson', 'pumpkin')
+    for s_ in (-1, 1):
+        x = 8 + s_ * 4.0; b.round(7.4, 9.4, 1.15, m, c=(x, 6.6)); b.round(9.0, 11.0, .92, m, c=(x + s_ * .35, 6.5), rot=rot('z', -14 * s_, [x, 9.2, 6.6])); b.round(10.6, 12.4, .66, m, c=(x + s_ * .5, 6.4), rot=rot('z', 4 * s_, [x, 10.6, 6.6])); b.box(x + s_ * .5 - .35, 12.1, 6.05, x + s_ * .5 + .35, 13.6, 6.75, ('black', 'gloss'), rot('z', 18 * s_, [x, 12, 6.6]))
     return b.els
 
 
 # ------------------------------------------------------------------------------------------------ 6. WRISTWEAR (wraps wrist at y=8.0)
 def build_cuff(mat1, mat2=None, gem=None):
-    b = Builder()
-    b.box(3.2, 6.6, 3.2, 12.8, 9.4, 5.0, mat1)
-    b.box(3.2, 6.6, 11.0, 12.8, 9.4, 12.8, mat1)
-    b.box(3.2, 6.6, 5.0, 5.0, 9.4, 11.0, mat1)
-    b.box(11.0, 6.6, 5.0, 12.8, 9.4, 11.0, mat1)
-    if mat2:
-        b.box(3.0, 7.4, 3.0, 13.0, 8.6, 5.2, mat2)
-        b.box(3.0, 7.4, 10.8, 13.0, 8.6, 13.0, mat2)
-        b.box(3.0, 7.4, 5.2, 5.2, 8.6, 10.8, mat2)
-        b.box(10.8, 7.4, 5.2, 13.0, 8.6, 10.8, mat2)
-    if gem:
-        b.box(6.8, 7.0, 2.4, 9.2, 9.0, 3.6, gem, shade=False)
+    b = Builder(); b.ring(6.4, 9.6, 5.0, 1.5, mat1, cut=.2)
+    if mat2: b.ring(7.3, 8.7, 5.25, 1.6, mat2, cut=.2); b.ring(6.2, 6.7, 5.1, 1.5, mat2, cut=.2); b.ring(9.3, 9.8, 5.1, 1.5, mat2, cut=.2)
+    if gem: b.box(6.9, 6.9, 2.2, 9.1, 9.1, 3.6, gem, rot('z', 45, [8, 8, 3]))
     return b.els
 
 
 def build_watch():
-    b = Builder()
-    b.box(3.6, 7.0, 3.6, 12.4, 9.0, 5.2, 'tan')
-    b.box(3.6, 7.0, 10.8, 12.4, 9.0, 12.4, 'tan')
-    b.box(3.6, 7.0, 5.2, 5.2, 9.0, 10.8, 'tan')
-    b.box(10.8, 7.0, 5.2, 12.4, 9.0, 10.8, 'tan')
-    # watch bezel & white dial on outside of wrist (-Z)
-    b.box(5.4, 6.0, 2.2, 10.6, 10.0, 4.0, 'gold')
-    b.box(6.2, 6.6, 1.9, 9.8, 9.4, 2.5, 'white', shade=False)
-    b.box(7.7, 7.8, 1.7, 8.3, 9.0, 2.1, 'black')          # clock hand
-    b.box(7.8, 7.8, 1.7, 9.2, 8.3, 2.1, 'black')
+    b = Builder(); b.ring(7.0, 9.0, 4.7, 1.3, 'leather', cut=.2); c = [8, 8, 3]
+    b.box(5.6, 5.6, 2.3, 10.4, 10.4, 4.0, 'gold', rot('z', 45, c)); b.box(5.5, 5.5, 2.32, 10.5, 10.5, 3.98, 'gold'); b.box(6.3, 6.3, 2.0, 9.7, 9.7, 2.6, ('white', 'paper'))
+    for x, y in ((8, 9.4), (9.4, 8), (8, 6.6), (6.6, 8)): b.box(x - .15, y - .15, 1.9, x + .15, y + .15, 2.2, 'black')
+    b.box(7.85, 7.9, 1.8, 8.15, 9.2, 2.1, 'black'); b.box(7.9, 7.85, 1.8, 8.9, 8.15, 2.1, 'black'); b.box(10.4, 7.6, 2.8, 11.2, 8.4, 3.5, 'gold_hi')
     return b.els
 
 
@@ -813,29 +783,23 @@ def build_mini_gem():
 
 # ------------------------------------------------------------------------------------------------ 8. WAIST / BELT CHARMS (inner opening 8.8 x 6.0 = 0.55 x 0.375, snug belt!)
 def build_belt(b, belt_mat, buckle_mat):
-    b.box(2.6, 7.2, 4.0, 13.4, 8.8, 5.0, belt_mat)
-    b.box(2.6, 7.2, 11.0, 13.4, 8.8, 12.0, belt_mat)
-    b.box(2.6, 7.2, 5.0, 3.6, 8.8, 11.0, belt_mat)
-    b.box(12.4, 7.2, 5.0, 13.4, 8.8, 11.0, belt_mat)
-    b.box(6.8, 7.0, 3.7, 9.2, 9.0, 4.3, buckle_mat)
+    b.ring(7.1, 8.8, 5.5, 1.0, belt_mat, rz=4.1, cut=.2)
+    b.box(6.6, 6.9, 3.5, 9.4, 9.0, 4.0, buckle_mat); b.box(7.2, 7.4, 3.4, 8.8, 8.5, 3.8, belt_mat); b.box(7.85, 7.3, 3.3, 8.15, 8.6, 3.7, buckle_mat)
 
 
 def build_waist_pouch():
-    b = Builder()
-    build_belt(b, 'leather_dk', 'gold')
-    b.box(0.8, 4.2, 5.8, 2.8, 8.0, 10.2, 'leather')       # snug right-hip satchel
-    b.box(0.6, 6.4, 5.6, 2.7, 8.2, 10.4, 'leather_dk')    # flap
-    b.box(0.4, 5.8, 7.4, 0.9, 6.8, 8.6, 'gold')           # clasp
+    b = Builder(); build_belt(b, 'leather_dk', 'gold')
+    b.box(1.0, 3.8, 6.0, 2.9, 7.6, 10.0, 'leather'); b.box(.7, 4.2, 6.2, 3.0, 7.2, 9.8, 'leather'); b.box(.6, 6.3, 5.8, 3.0, 8.4, 10.2, 'leather_dk'); b.box(.45, 5.4, 7.3, 1.0, 6.8, 8.7, 'gold')
+    b.box(13.0, 4.8, 6.6, 14.4, 8.4, 8.4, 'leather'); b.box(13.1, 8.0, 6.9, 14.2, 9.6, 7.5, ('silver', 'metal')); b.box(13.1, 8.0, 7.6, 14.2, 9.2, 8.1, ('tan', 'wood'))
     return b.els
 
 
 def build_hip_lantern():
-    b = Builder()
-    build_belt(b, 'leather', 'bronze')
-    b.box(1.2, 6.8, 7.3, 2.7, 8.4, 8.7, 'charcoal')       # hook
-    b.box(0.6, 3.8, 6.7, 2.6, 6.8, 9.3, 'amber', shade=False)  # glowing mini lantern
-    b.box(0.4, 6.6, 6.5, 2.7, 7.3, 9.5, 'charcoal')       # lantern top
-    b.box(0.4, 3.3, 6.5, 2.7, 4.0, 9.5, 'charcoal')       # lantern base
+    b = Builder(); build_belt(b, 'leather', 'bronze'); c = (1.5, 8.0)
+    b.box(1.1, 6.6, 7.6, 2.8, 8.6, 8.4, 'charcoal'); b.round(6.0, 6.7, 1.45, 'charcoal', c=c); b.round(6.6, 7.1, .8, 'charcoal', c=c); b.round(2.8, 3.4, 1.45, 'charcoal', c=c); b.round(3.3, 6.1, 1.05, 'amber', c=c)
+    b.els[-1]['light_emission'] = b.els[-2]['light_emission'] = b.els[-3]['light_emission'] = 14
+    for sx in (-1, 1):
+        for sz in (-1, 1): b.box(c[0] + sx * 1.1 - .16, 3.2, c[1] + sz * 1.1 - .16, c[0] + sx * 1.1 + .16, 6.2, c[1] + sz * 1.1 + .16, 'charcoal')
     return b.els
 
 
@@ -852,11 +816,9 @@ def build_ribbon_sash():
 
 
 def build_coin_purse():
-    b = Builder()
-    build_belt(b, 'leather_dk', 'gold')
-    b.box(0.6, 4.4, 6.4, 2.8, 7.2, 9.6, 'crimson')        # plump velvet pouch
-    b.box(1.2, 7.2, 7.0, 2.6, 8.2, 9.0, 'gold')           # gold drawstring neck
-    b.box(0.4, 5.2, 7.2, 0.9, 6.6, 8.8, 'gold_hi', shade=False)  # coin emblem
+    b = Builder(); build_belt(b, 'leather_dk', 'gold'); c = (1.5, 8.0); m = ('crimson', 'felt')
+    b.round(4.0, 6.6, 1.75, m, c=c); b.round(3.5, 4.2, 1.3, m, c=c); b.round(6.5, 7.2, 1.2, m, c=c); b.round(7.0, 7.4, 1.0, 'gold', c=c); b.round(7.3, 8.2, 1.35, m, c=c)
+    b.box(-.45, 4.5, 7.2, .1, 6.1, 8.8, 'gold_hi', rot('x', 45, [0, 5.3, 8])); b.box(.2, 5.2, 9.5, .7, 7.2, 9.9, 'gold')
     return b.els
 
 
@@ -946,30 +908,8 @@ def apply(root):
     A = os.path.join(root, 'assets', 'bm')
     for sub in ('models/item', 'items', 'textures/block'):
         os.makedirs(os.path.join(A, sub), exist_ok=True)
-    # write shared 64x64 palette
-    png_path = os.path.join(A, 'textures', 'block', 'accessories.png')
-    assert len(PALETTE_LIST) <= 256, f'palette overflow: {len(PALETTE_LIST)}'
-    if Image is not None:
-        im = Image.new('RGBA', (64, 64), (0, 0, 0, 0))
-        for idx, rgba in enumerate(PALETTE_LIST):
-            gx, gy = (idx % 16) * 4, (idx // 16) * 4
-            for dx in range(4):
-                for dy in range(4):
-                    im.putpixel((gx + dx, gy + dy), rgba)
-        im.save(png_path)
-    else:
-        grid = bytearray(64 * 64 * 4)
-        for idx, rgba in enumerate(PALETTE_LIST):
-            gx, gy = (idx % 16) * 4, (idx // 16) * 4
-            for dx in range(4):
-                for dy in range(4):
-                    o = ((gy + dy) * 64 + (gx + dx)) * 4
-                    grid[o:o + 4] = bytes(rgba)
-        def _chunk(tag, data):
-            return struct.pack('>I', len(data)) + tag + data + struct.pack('>I', zlib.crc32(tag + data) & 0xffffffff)
-        raw = b''.join(b'\x00' + bytes(grid[y * 256:(y + 1) * 256]) for y in range(64))
-        with open(png_path, 'wb') as f:
-            f.write(b'\x89PNG\r\n\x1a\n' + _chunk(b'IHDR', struct.pack('>IIBBBBB', 64, 64, 8, 6, 0, 0, 0)) + _chunk(b'IDAT', zlib.compress(raw, 9)) + _chunk(b'IEND', b''))
+    painted([])
+    ATLAS.image().save(os.path.join(A, 'textures', 'block', 'accessories.png'))
 
     # write dedicated textured assets
     generate_straw_hat_texture(os.path.join(A, 'textures', 'block', 'acc_straw_hat.png'))
@@ -987,7 +927,7 @@ def apply(root):
         tex = CUSTOM_TEX.get(key, 'bm:block/accessories')
         mdl = {
             'textures': {'p': tex, 'particle': tex},
-            'elements': fn(),
+            'elements': painted(fn()),
             'display': display_for(key),
         }
         with open(os.path.join(A, 'models', 'item', f'acc_{key}.json'), 'w', encoding='utf-8') as f:
@@ -995,7 +935,7 @@ def apply(root):
         with open(os.path.join(A, 'items', f'acc_{key}.json'), 'w', encoding='utf-8') as f:
             json.dump({'model': {'type': 'minecraft:model', 'model': f'bm:item/acc_{key}'}}, f, separators=(',', ':'))
 
-    print(f'accessories_art: {len(ITEMS)} wearable accessories across 8 categories ({len(PALETTE_LIST)} palette tiles)')
+    print(f'accessories_art: {len(ITEMS)} wearable accessories across 8 categories ({len(ATLAS.keys)} materials)')
 
 
 if __name__ == '__main__':

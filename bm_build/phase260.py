@@ -458,6 +458,14 @@ def generate(G):
         back = [f'execute if score @s bm.fsb matches {m} run return run function bm:p260/main/{w}_{m}' for m in MAIN.get(w, {})]
         back += ([f'function bm:p99/menu/{w}'] if w in P99.BASE else [f'function bm:p260/main/{w}_{m}' for m in list(MAIN.get(w, {}))[:1]])
         fn(f'p260/fs/back/{w}', back)
+    # (4.4, the owner: "Right-clicking a follower on the wheel doesn't always open to the same tab on the settings page; and I think it opens differently if they're active vs inactive": it did what sneaking
+    #  with their item did, and each of those has its own idea. Now it's always this page, out or not; its Menu and Wardrobe tabs are where they always are)
+    for i, w in enumerate(P179.SLOTS):
+        name = f'p179/w/menu{i}'
+        if name not in F: continue
+        keep = [l for l in F[name] if 'bm:p28/stale' in l]
+        m0 = next(iter(MAIN.get(w, {})), None)
+        F[name][:] = keep + ['dialog clear @s', 'scoreboard players set @s bm.gvhc 0'] + ([f'scoreboard players set @s bm.fsb {m0}'] if m0 is not None else ['scoreboard players set @s bm.fsb 0']) + [f'function bm:p260/fs/open/{w}']
     assert FS0 + FSN * len(WS) <= 6900, 'the followers\' settings blocks ran into the Particle Toggler (6900)'
     F['p28/act'].append(f'execute if score #act bm.pay matches {FS0}..{FS0 + FSN * len(WS) - 1} run return run function bm:p260/fs/act')
     fn('p260/fs/act', fs_act)

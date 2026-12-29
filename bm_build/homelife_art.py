@@ -6,20 +6,32 @@ from PIL import Image
 PAL = {'g': '#2f6b3a', 'h': '#3d8549', 'i': '#24552d', 't': '#6b4a2b', 'y': '#ffd84a', 'r': '#c8343a', 'b': '#3f7fd0', 'w': '#f4f1ea', 'o': '#e58a2e', 'n': '#8a6236', 's': '#d9b45a', 'q': '#c29a3f', 'k': '#2a2333', 'p': '#5b3a86', 'e': '#e8e6f0', 'd': '#17141d', 'P': '#ff9ad0', 'L': '#8fd0ff', 'Y': '#ffe96b', 'C': '#6d4226', 'S': '#8b8f96', 'D': '#6b6f77', 'M': '#7fae5a', 'V': '#a24bff', 'R': '#8e2f2a', 'O': '#c9601f', 'G': '#7a4fa0'}
 KEYS = list(PAL)
 ALL = ('up', 'down', 'north', 'south', 'east', 'west')
+# (4.4: what each color's made of; a model whose own differ says so in MADE)
+OF = {'g': 'fir', 'h': 'fir', 'i': 'fir', 't': 'wood', 'y': 'gold', 'r': 'ribbon', 'b': 'ribbon', 'w': 'felt', 'o': 'gloss', 'n': 'wood', 's': 'straw', 'q': 'straw', 'k': 'felt', 'p': 'felt', 'e': 'cloth', 'd': 'felt', 'P': 'ribbon', 'L': 'glass', 'Y': 'ribbon',
+      'C': 'leather', 'S': 'metal', 'D': 'stone', 'M': 'leaf', 'V': 'ribbon', 'R': 'cloth', 'O': 'leaf', 'G': 'gloss'}
+MADE = {'home_santa': dict(w='fur', r='felt'), 'home_stockings': dict(w='fur', r='knit', b='knit', g='knit', h='knit', P='knit'), 'home_canes': dict(r='candy', w='candy'), 'home_candle': dict(w='felt', q='gold', o='glow', y='glow'),
+        'home_harvest': dict(o='pumpkin', O='pumpkin', y='straw', r='cloth'), 'home_cornucopia': dict(o='pumpkin', n='wicker', t='wicker', C='wicker', s='wicker', q='wicker'), 'home_basket': dict(n='wicker', t='wicker', s='wicker', q='wicker', C='wicker', w='cloth'),
+        'home_turkey': dict(o='feather', r='feather', y='feather', O='feather', R='feather', C='felt', t='felt', n='felt'), 'home_grave': dict(S='stone', D='stone', e='stone'), 'home_eggs': dict(P='gloss', L='gloss', Y='gloss', V='gloss', w='gloss', M='gloss'),
+        'home_bunny': dict(w='fur', e='fur', P='felt', n='fur', C='fur'), 'home_boo': dict(w='cloth', e='cloth'), 'home_ghost': dict(e='cloth'), 'home_witch': dict(y='gold', p='ribbon'), 'home_balloons': {k: 'gloss' for k in 'rbyPLYVogw'}, 'home_streamers': {k: 'ribbon' for k in 'rbyPLYVogw'},
+        'home_bunting': {k: 'cloth' for k in 'rbyPLYVogw'}, 'home_planner': dict(C='leather', w='paper', y='ribbon'), 'home_nyclock': dict(w='paper', q='gold'), 'home_present_2': dict(g='ribbon', h='ribbon', i='ribbon'), 'home_gifts': dict(g='ribbon', h='ribbon'), 'home_pillow': dict(w='cloth', e='cloth'), 'home_champagne': dict(g='glass', L='glass', y='gold'), 'home_choco': dict(r='cloth', w='paper', C='gloss', t='gloss'),
+        'home_roses': dict(r='leaf', P='leaf', w='leaf', g='leaf'), 'home_star': dict(y='gold'), 'home_facemask': dict(M='cloth', w='felt'), 'home_partyhat': {k: 'paper' for k in 'rbyPLYVogw'}, 'home_mistletoe': dict(g='leaf', h='leaf', i='leaf', w='gloss'), 'home_leaves': dict(o='leaf', r='leaf', y='leaf', O='leaf', R='leaf'),
+        'home_wreath_t': dict(o='leaf', r='gloss', y='leaf', q='leaf', O='leaf', R='leaf'), 'home_wreath': dict(), 'home_nyball': dict(e='gem', S='gem', w='gem', L='gem', y='gem')}
 
 
-def sheet():
-    im = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
-    for n, k in enumerate(KEYS):
-        c = tuple(int(PAL[k][i:i + 2], 16) for i in (1, 3, 5)); x, y = n % 8 * 2, n // 8 * 2
-        for i in range(2):
-            for j in range(2): d = (-7, 0, 4, -3)[i + 2 * j]; im.putpixel((x + i, y + j), tuple(max(0, min(255, v + d)) for v in c) + (255,))
-    return im
+def _atlas():
+    import matkit
+    k = {(c, OF[c]): (PAL[c], OF[c]) for c in KEYS}
+    for m in MADE.values(): k.update({(c, o): (PAL[c], o) for c, o in m.items()})
+    return matkit.Atlas(k)
+ATLAS = None
+def painted(name, e):
+    """a box, in what it's made of (its color's letter is kept in it until now)"""
+    global ATLAS
+    ATLAS = ATLAS or _atlas(); e = dict(e); c = e.pop('k'); o = MADE.get(name, {}).get(c, OF[c]); return dict(e, faces=ATLAS.faces(e['from'], e['to'], (c, o)))
 
 
 def box(a, b, k, rot=None):
-    n = KEYS.index(k); u, v = n % 8 * 2, n // 8 * 2
-    e = {'from': [round(x, 3) for x in a], 'to': [round(x, 3) for x in b], 'faces': {f: {'uv': [u, v, u + 2, v + 2], 'texture': '#c'} for f in ALL}}
+    e = {'from': [round(x, 3) for x in a], 'to': [round(x, 3) for x in b], 'k': k}
     if rot: e['rotation'] = {'origin': rot[0], 'axis': rot[1], 'angle': rot[2]}
     return e
 
@@ -59,8 +71,13 @@ def present(a, b):
 
 
 def broom():
-    e = [mid(1, 5, 24, 'n'), mid(3.2, 4, 6, 'r', 2.2), mid(4.4, 2, 4, 's', 2.4), mid(5.8, -1, 2, 's', 2.8)]
-    for i, x in enumerate((-2.6, -1.3, 0, 1.3, 2.6)): e.append(box((8 + x - .5, -2.4 - .3 * (i % 2), 6.9), (8 + x + .5, -1, 9.1), 'q'))
+    """a besom: a turned handle with a hanging loop, a shoulder of straw bound twice, and a skirt of it that spreads, uneven at the ends"""
+    e = [mid(1, 5.4, 22.6, 'n'), box((7.35, 5.4, 7.35), (8.65, 22.4, 8.65), 'n', ([8, 14, 8], 'y', 45)), mid(1.35, 22.4, 23.2, 't'), mid(1.0, 23.2, 24, 't'), mid(1.4, 13.2, 13.6, 't'),
+         mid(2.6, 4.9, 6.2, 's', 2.0), mid(3.5, 3.6, 4.9, 's', 2.4), mid(3.0, 5.5, 5.9, 'r', 2.3), mid(4.0, 4.2, 4.7, 'r', 2.8), mid(4.5, 2.2, 3.6, 's', 2.7), mid(5.2, .8, 2.2, 'q', 2.9)]
+    for i in range(7):                                       # (the skirt: seven bunches, each leaning its own way)
+        x = (i - 3) * .92; lean = (22.5, 22.5, 0, 0, 0, -22.5, -22.5)[i]; y1 = -2.7 - (.0, .35, .1, .4, .05, .3, .15)[i]
+        e.append(box((8 + x - .62, y1, 6.7 - .15 * (i % 2)), (8 + x + .62, 2.6, 9.3 + .15 * ((i + 1) % 2)), 'sq'[i % 2], ([8 + x * .8, 2.4, 8], 'z', lean) if lean else None))
+    for i in range(5): e.append(box((8 + (i - 2) * 1.0 - .3, -3.1 + .3 * (i % 2), 6.2), (8 + (i - 2) * 1.0 + .3, 1.8, 6.7), 'qs'[i % 2])); e.append(box((8 + (i - 2) * 1.0 - .3, -2.9 + .3 * (i % 2), 9.3), (8 + (i - 2) * 1.0 + .3, 1.8, 9.8), 'sq'[i % 2]))
     return e
 
 
@@ -267,9 +284,10 @@ def models(): return {'home_wreath_n': ring('y', 'w', 'LyS', 'y', 'w'), 'home_ny
 
 
 def apply(root):
-    A = root + '/assets/bm/'; os.makedirs(A + 'textures/block', exist_ok=True); sheet().save(A + 'textures/block/homelife.png')
+    A = root + '/assets/bm/'; os.makedirs(A + 'textures/block', exist_ok=True); painted('', box((0, 0, 0), (1, 1, 1), 'g')); ATLAS.image().save(A + 'textures/block/homelife.png')
     for n, e in models().items():
         for b in e: assert all(-16 <= v <= 32 for v in b['from'] + b['to']), n
+        e = [painted(n, b) if 'k' in b else b for b in e]
         json.dump({'textures': {'c': 'bm:block/homelife', 'particle': 'bm:block/homelife'}, 'display': held(n), 'elements': e}, open(A + f'models/item/{n}.json', 'w'), separators=(',', ':'))
         json.dump({'model': {'type': 'minecraft:model', 'model': f'bm:item/{n}'}}, open(A + f'items/{n}.json', 'w'), separators=(',', ':'))
     lightsheet().save(A + 'textures/block/homelights.png'); json.dump({'animation': {'interpolate': True, 'frametime': 24}}, open(A + 'textures/block/homelights.png.mcmeta', 'w'))
