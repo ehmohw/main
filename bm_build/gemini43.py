@@ -32,6 +32,11 @@ def apply(root):
     for f in glob.glob(A + 'models/item/portrait_*.json'):
         t = open(f).read(); k = re.search(r'bm:item/portrait/(\w+)', t)
         if k: shutil.copy(A + f'textures/item/portrait/{k.group(1)}.png', A + f'textures/block/portrait/{k.group(1)}.png'); open(f, 'w').write(t.replace('bm:item/portrait/', 'bm:block/portrait/'))
+    # (4.4, the owner: "Emma ... with the ethereal outfit override, she still leans the axe with the wraithfire skin on the wall": the axe by itself, in each of her looks)
+    axe = open(A + 'models/item/suit_emma_axe.json').read()
+    for look in ('ee', 'ew', 'ew1', 'ew2', 'ew3'):
+        t = json.load(open(A + f'models/item/{look}_armr.json'))['textures']; m = json.loads(axe); m['textures'] = {k: t.get(k.replace('ew_', look + '_', 1), t.get(k, v)) for k, v in m['textures'].items()}
+        json.dump(m, open(A + f'models/item/suit_{look}_axe.json', 'w'), separators=(',', ':')); json.dump({'model': {'type': 'minecraft:model', 'model': f'bm:item/suit_{look}_axe'}}, open(A + f'items/suit_{look}_axe.json', 'w'), separators=(',', ':'))
     print(f'gemini43: {n} files put in, {o} put over ours')
 
 

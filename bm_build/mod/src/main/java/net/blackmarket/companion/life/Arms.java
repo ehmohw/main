@@ -401,6 +401,9 @@ public final class Arms {
 				boolean hideAxe = a.up || (Life.STATES.get(l.host) instanceof Life.S st && st.lying != 0);
 				var id = ((ItemDisplayAccess) d).bm$item().get(DataComponents.ITEM_MODEL);
 				String p = id.getPath();
+				// (4.4, the owner: "with the ethereal outfit override, she still leans the axe with the wraithfire skin on the wall": it's whichever one she'd be holding, and changes when she does)
+				String axe = "suit_" + p.substring(0, p.indexOf("_armr")) + "_axe";
+				if (a.up && a.p != null && a.p.e instanceof Display.ItemDisplay shown && Seat.has(axe) && !net.minecraft.resources.Identifier.fromNamespaceAndPath("bm", axe).equals(((ItemDisplayAccess) shown).bm$item().get(DataComponents.ITEM_MODEL))) ((ItemDisplayAccess) shown).bm$set(Seat.as(shown, axe));
 				if (hideAxe && !p.endsWith("_free")) {
 					String freeModel = p + "_free";
 					if (Seat.has(freeModel)) { HID.put(d.getId(), ((ItemDisplayAccess) d).bm$item().copy()); ((ItemDisplayAccess) d).bm$set(Seat.as(d, freeModel)); }

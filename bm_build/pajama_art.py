@@ -140,6 +140,22 @@ NOCAP = ('cecil', 'leo', 'lightbringer', 'sovereign', 'chaos')      # (a hat, a 
 PART = re.compile(r'(body|chest|arm[rl]|arm|fore[rl]|leg[rl]|shin[rl]|skirt|cape\w*|tails?|coat|stole|case|hat|pool)(?:_[a-z]\d?)?$')
 
 
+def soldier(A, r, m):
+    """Leo's (the owner: "Leo's PJs look a bit clunky. His casual outfit can probably give you a better idea of how the PJs should form to his model"): cut over his casual clothes, box for box, with the sleeves let down to the wrist"""
+    base = json.load(open(A + f'models/item/relax_le_{r}.json')); t = lambda e: next(iter(tex(base, e)), ''); o, keep = [], []
+    grow = lambda e, g: ([v - g for v in e['from']], [v + g for v in e['to']])
+    for e in base['elements']:
+        n = t(e); rot = copy.deepcopy(e.get('rotation'))
+        if n == 'le_skin': keep.append(copy.deepcopy(e)); continue
+        if n in ('relax_shirt', 'relax_pants') and not (r.startswith('leg') and e['to'][1] - e['from'][1] < 2): a, b = grow(e, .1 if r.startswith('leg') else 0); o.append(box(a, b, 'c', rot))
+        elif n in ('relax_wave', 'relax_pants') and not (r.startswith('leg') and n == 'relax_wave'): a, b = grow(e, .12 if r.startswith('leg') else 0); o.append(box(a, b, 't', rot))
+    if r.startswith('arm'):
+        up = max(o, key=lambda e: e['to'][1]); x0, _, z0 = up['from']; x1, y1, z1 = up['to']
+        o = [box((x0 + .05, -2.6, z0 + .05), (x1 - .05, y1, z1 - .05)), box((x0 - .08, -2.9, z0 - .08), (x1 + .08, -1.9, z1 + .08), 't')]; keep = [e for e in keep if e['to'][1] < -2]
+    if r == 'body': o += [box((7.8, y, 5.62), (8.2, y + .4, 5.8), 'd') for y in (9.6, 11.8, 14.0)]
+    return keep, o
+
+
 def make(A, who):
     pres, *_ = SETS[who]; n = 0; have = lambda q: os.path.exists(A + f'models/item/{q}.json')
     for pre in pres:
@@ -155,6 +171,7 @@ def make(A, who):
             elif r[:3] in ('leg', 'shi'): keep, o = limb(who, m, r[:3] == 'leg', r[:3] == 'shi' or not two[1], True)
             elif r == 'skirt' and who in GOWN: keep, o = gown(m)
             else: keep, o = [], []                              # (a skirt, a cape, a coat's tails: hung up)
+            if who == 'leo' and os.path.exists(A + f'models/item/relax_{pre}_{r}.json') and r in ('body', 'arml', 'armr', 'legl', 'legr'): m = {**m, 'textures': {**m['textures'], **json.load(open(A + f'models/item/relax_{pre}_{r}.json'))['textures']}}; keep, o = soldier(A, r, m)
             pre2 = 'pjl' if r[:3] in ('leg', 'shi') else 'pj'
             if pre2 == 'pjl' and who in GOWN: continue
             if pre2 == 'pjl': keep = []                          # (trousers go on OVER the leg: whatever's on its foot, or nothing, comes out of the end of them)
