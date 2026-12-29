@@ -18,6 +18,9 @@ SETS = {     # who: (their models, the cloth, its trim, what's on it, the color 
     'bender': ((), '#c8583f', '#f4e4c8', 'bone', '#f4e4c8'), 'henry': ((), '#c23a44', '#f4f4f4', 'fish', '#f4f4f4'), 'nia': ((), '#c8b0f0', '#fff4c8', 'star', '#fff4c8'), 'gdoodle': ((), '#fff0a8', '#f08a3a', 'dot', '#f08a3a'),
     'gem': ((), '#b8f0ff', '#ff9ad0', 'heart', '#ff9ad0'), 'chaos': ((), '#3a1f5a', '#c868ff', 'eye', '#c868ff'), 'apo': ((), '#1f4a34', '#e8c860', 'moon', '#e8c860'), 'omega': ((), '#5a3a2a', '#f0c050', 'dot', '#f0c050'),
     'pistachio': ((), '#cfe8a8', '#8a6a4a', 'dot', '#8a6a4a'), 'bones': ((), '#e8e8f0', '#4a4a5c', 'bone', '#4a4a5c'), 'glitch': ((), '#2a2a3c', '#4affd0', 'check', '#ff4ad0')}
+# (the owner: "No pajamas for very serious characters pls")
+SERIOUS = ('leo', 'demo', 'kw', 'apo', 'omega', 'sovereign', 'lightbringer', 'chaos')
+for _w in SERIOUS: SETS.pop(_w, None)
 MARK = {     # (little pictures, 7 by 7)
     'star': '...#...|...#...|#######|.#####.|..###..|.##.##.|.#...#.', 'flake': '...#...|.#.#.#.|..###..|#######|..###..|.#.#.#.|...#...', 'moon': '..###..|.##....|##.....|##.....|##.....|.##...#|..####.', 'flame': '...#...|..##...|..##.#.|.#####.|.#####.|.##.##.|..###..',
     'note': '..####.|..#..#.|..#..#.|..#..#.|.##.##.|###.###|.#...#.', 'dot': '.......|..###..|.#####.|.#####.|.#####.|..###..|.......', 'anchor': '..###..|..#.#..|...#...|.#####.|#..#..#|##.#.##|..###..', 'sun': '#..#..#|.#...#.|..###..|#.###.#|..###..|.#...#.|#..#..#',
@@ -99,6 +102,8 @@ def top(who, m):
     o += [box((x0 - g + .3, y1 - .55, z1 + g - .1), (x1 + g - .3, y1 + .3, z1 + g + .3), 't'), box((mid - .34, y0 - .2, z0 - g - .16), (mid + .34, y1 - 1.0, z0 - g + .02), 't')]
     for n in range(4): y = y0 + h * (.12 + .22 * n); o.append(box((mid - .2, y, z0 - g - .32), (mid + .2, y + .4, z0 - g - .1), 'd'))
     if w > 5: o += [box((mid + w * .14, y0 + h * .56, z0 - g - .18), (mid + w * .40, y0 + h * .78, z0 - g + .02)), box((mid + w * .13, y0 + h * .75, z0 - g - .24), (mid + w * .41, y0 + h * .81, z0 - g + .02), 't')]
+    if who in GOWN:                                             # (no hem at the hip: it goes on down)
+        full = span(els)[1]; o[1] = box((mid - 3.55, full - .3, (z0 + z1) / 2 - 2.55), (mid + 3.55, y0 + 1.2, (z0 + z1) / 2 + 2.55)); o.append(box((mid - .3, full, (z0 + z1) / 2 - 2.75), (mid + .3, y0, (z0 + z1) / 2 - 2.5), 't'))
     return keep, o
 
 
@@ -115,6 +120,18 @@ def limb(who, m, upper, last, leg):
     if last: o.append(box((x0 - g - .13, end - .1, z0 - g - .13), (x1 + g + .13, end + max(.7, h * .09), z1 + g + .13), 't'))
     if leg and last: o.append(box((x0 - g + .05, end + h * .4, z0 - g - .05), (x1 + g - .05, end + h * .43, z1 + g + .05), 'd'))
     return keep, o
+
+
+GOWN = ('ava', 'lightbringer', 'keeper')
+
+
+def gown(m):
+    """a long nightgown, for those whose own gown has no legs to speak of under it: it falls straight and a little full to the ankle, and it's trimmed there"""
+    s = span(m['elements']); top = max(m['elements'], key=lambda e: e['to'][1]); cx, cz = (top['from'][0] + top['to'][0]) / 2, (top['from'][2] + top['to'][2]) / 2; y0, y1 = s[1] + .5, s[4] + .3; o = []
+    for i in range(4):
+        a, b = y1 - (y1 - y0) * i / 4, y1 - (y1 - y0) * (i + 1) / 4; w, d = 3.5 + .42 * i, 2.5 + .42 * i; o.append(box((cx - w, b - .1, cz - d), (cx + w, a, cz + d)))
+    w, d = 4.95, 3.95; o += [box((cx - w, y0 - .2, cz - d), (cx + w, y0 + .9, cz + d), 't'), box((cx - .3, y0 + 2, cz - d + .55), (cx + .3, y1, cz - d + .75), 't')]
+    return [], o
 
 
 NOCAP = ('chef', 'ava', 'pearlq', 'lightbringer', 'sovereign', 'chaos')      # (a hat, a crown, a halo or horns of their own that don't come off)
@@ -134,8 +151,10 @@ def make(A, who):
             if r in ('body', 'chest'): keep, o = top(who, m)
             elif r[:3] in ('arm', 'for'): keep, o = limb(who, m, r[:3] == 'arm', r[:3] == 'for' or not two[0], False)
             elif r[:3] in ('leg', 'shi'): keep, o = limb(who, m, r[:3] == 'leg', r[:3] == 'shi' or not two[1], True)
+            elif r == 'skirt' and who in GOWN: keep, o = gown(m)
             else: keep, o = [], []                              # (a skirt, a cape, a coat's tails: hung up)
             pre2 = 'pjl' if r[:3] in ('leg', 'shi') else 'pj'
+            if pre2 == 'pjl' and who in GOWN: continue
             if pre2 == 'pjl': keep = []                          # (trousers go on OVER the leg: whatever's on its foot, or nothing, comes out of the end of them)
             tx = {t: v for t, v in m['textures'].items() if t == 'particle' or any(f['texture'][1:] == t for e in keep for f in e['faces'].values())}; tx['pj'] = f'bm:block/pj_{who}'; tx.setdefault('particle', tx['pj'])
             j = {**{a: b for a, b in m.items() if a not in ('elements', 'textures')}, 'textures': tx, 'elements': keep + o}; name = f'{pre2}_{pre}_{q}'
@@ -158,7 +177,7 @@ def coat():
 def apply(root):
     A = root + '/assets/bm/'; n = 0
     disp = {'gui': {'rotation': [18, 210, 0], 'scale': [.85] * 3}, 'ground': {'scale': [.45] * 3, 'translation': [0, 3, 0]}, 'fixed': {'rotation': [0, 180, 0], 'scale': [.85] * 3}}
-    for f in glob.glob(A + 'items/acc_nightcap_*.json'): os.remove(f)
+    for f in glob.glob(A + 'items/acc_nightcap_*.json') + glob.glob(A + 'items/acc_pajamas_*.json') + glob.glob(A + 'items/pj*_*.json'): os.remove(f)
     for who in SETS:
         cloth(who).save(A + f'textures/block/pj_{who}.png'); n += make(A, who)
         fold = [box((3, 0, 4), (13, 2.2, 12)), box((3.2, 2.1, 4.2), (12.8, 4.2, 11.8)), box((3, 4.1, 4), (13, 5.4, 9.6)), box((2.9, 1.9, 3.9), (13.1, 2.4, 4.4), 't'), box((2.9, 4.0, 3.8), (13.1, 4.5, 4.4), 't')]

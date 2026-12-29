@@ -437,7 +437,7 @@ for f in glob.glob(f'{RP}/assets/bm/models/item/*.json'):
             if not -16 <= a <= 32: E(f'{f}: element coord {a} outside -16..32')
         for face in el['faces'].values():
             if face['texture'][1:] not in d['textures']: E(f'{f}: face texture {face["texture"]}')
-            if any(not 0 <= u <= 16 for u in face['uv']): E(f'{f}: uv out of range')
+            if any(not 0 <= u <= 16 for u in face.get('uv', ())): E(f'{f}: uv out of range')
     for ctx in d.get('display', {}):
         if ctx not in ('none', 'firstperson_righthand', 'firstperson_lefthand', 'thirdperson_righthand', 'thirdperson_lefthand', 'gui', 'head', 'ground', 'fixed', 'on_shelf'):
             E(f'{f}: display ctx {ctx}')

@@ -2,9 +2,22 @@
 the umbrellas and the lantern, Tullius and Pearlman out of their coats, everybody's portraits, the men's shoes and socks, Emma's arm with no axe in it, a polish for each toe. vendor/gemini43.zip:
   new/   what nothing here makes: put in where there's no file of that name (a generator that learns to make one wins)
   over/  what's made here but was improved there (the nails, toe by toe): put in over it"""
-import os, zipfile
+import glob, json, os, re, shutil, zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def clean(rel, b):
+    """(a tint belongs on a model, not on what chooses one)"""
+    if not rel.startswith('assets/bm/items/'): return b
+    def walk(x):
+        if isinstance(x, dict):
+            if 'tints' in x and x.get('type', '').split(':')[-1] != 'model': x.pop('tints')
+            for v in x.values(): walk(v)
+        elif isinstance(x, list):
+            for v in x: walk(v)
+        return x
+    return json.dumps(walk(json.loads(b)), separators=(',', ':')).encode()
 
 
 def apply(root):
@@ -13,7 +26,12 @@ def apply(root):
         for i in z.namelist():
             how, rel = i.split('/', 1); p = os.path.join(root, *rel.split('/'))
             if how == 'new' and os.path.exists(p): continue
-            os.makedirs(os.path.dirname(p), exist_ok=True); open(p, 'wb').write(z.read(i)); n += how == 'new'; o += how == 'over'
+            os.makedirs(os.path.dirname(p), exist_ok=True); open(p, 'wb').write(clean(rel, z.read(i))); n += how == 'new'; o += how == 'over'
+    # (the portraits: a picture off the items' sheet in a frame off the blocks', which the game won't draw together: the picture's put on the blocks' too)
+    A = root + '/assets/bm/'; os.makedirs(A + 'textures/block/portrait', exist_ok=True)
+    for f in glob.glob(A + 'models/item/portrait_*.json'):
+        t = open(f).read(); k = re.search(r'bm:item/portrait/(\w+)', t)
+        if k: shutil.copy(A + f'textures/item/portrait/{k.group(1)}.png', A + f'textures/block/portrait/{k.group(1)}.png'); open(f, 'w').write(t.replace('bm:item/portrait/', 'bm:block/portrait/'))
     print(f'gemini43: {n} files put in, {o} put over ours')
 
 
