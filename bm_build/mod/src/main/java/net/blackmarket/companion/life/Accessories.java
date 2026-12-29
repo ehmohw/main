@@ -310,6 +310,7 @@ public final class Accessories {
 			m.put(k, v);
 		}
 		if (m.containsKey(Slot.BACK.id) && cloak(m.get(Slot.SCARF.id))) m.remove(Slot.SCARF.id);
+		if (Outfits.hatted(f)) { m.remove(Slot.HAT.id); m.remove(Slot.HAIR.id); }                 // (5.2: a cowboy hat's on)
 		if (m.containsKey(Slot.HAT.id)) m.remove(Slot.HAIR.id);
 		if (m.containsKey(Slot.SCARF.id)) m.remove(Slot.NECK.id);
 		if ((m.containsKey(Slot.BACK.id) || cloak(m.get(Slot.SCARF.id))) && winged(f)) { m.remove(Slot.BACK.id); if (cloak(m.get(Slot.SCARF.id))) m.remove(Slot.SCARF.id); }

@@ -71,9 +71,9 @@ public final class Dresser {
 		String name = l.info().name(), key = l.r.key, now = set(l.r); boolean does = Outfits.seasons(key); List<ActionButton> a = new ArrayList<>();
 		String[][] all = { { "", does ? "Match the biome" : name + " decides", does ? "Wears an outfit that suits the biome you're in. Wears the everyday outfit in mild or dangerous places." : name + " decides when to change." }, { "cal", "Match the calendar", "Wears an outfit for the current real-world season." },
 			{ "rnd", "Random", "Wears a random outfit each day at home. Matches the biome while traveling." },
-			{ "own", "Everyday", name + "'s original outfit." }, { "casual", "Casual", name + "'s casual clothes." }, { "sp", "Spring", "" }, { "su", "Summer", "" }, { "au", "Autumn", "" }, { "wi", "Winter", "" }, { "ho", "Lounging", "Comfortable clothes for home." }, { "ne", "Nether", "" }, { "en", "End", "" }, { "hl", "Hollow", "" }, { "he", "Heist", "" }, { "cv", "Caving", "" } };
+			{ "own", "Everyday", name + "'s original outfit." }, { "casual", "Casual", name + "'s casual clothes." }, { "sp", "Spring", "" }, { "su", "Summer", "" }, { "au", "Autumn", "" }, { "wi", "Winter", "" }, { "ho", "Lounging", "Comfortable clothes for home." }, { "ne", "Nether", "" }, { "en", "End", "" }, { "hl", "Hollow", "" }, { "he", "Heist", "" }, { "cv", "Caving", "" }, { "lu", "Lucky", "" }, { "bl", "Blood Moon", "" }, { "do", "Donadian", "" }, { "vo", "Vorn", "" }, { "dr", "Dread", "" }, { "hy", "Holy", "" }, { "ws", "Western", "" }, { "hw", "Halloween", "" }, { "sc", "Sculk", "" }, { "ar", "Aurora", "" }, { "ex", "Explorer", "" }, { "ro", "Royal", "" }, { "qu", "Queen's Gown", "" }, { "pd", "Plague Doctor", "" }, { "st", "Steampunk", "" }, { "pi", "Pirate", "" } };
 		for (int i = 0; i < all.length; i++) {
-			String s = all[i][0]; if (s.equals("cal") || s.equals("rnd") ? !does : s.equals("casual") ? !casual(key) : i > 4 && !Outfits.wears(l.r.owner, key, s)) continue;
+			String s = all[i][0]; if (s.equals("cal") ? !does : s.equals("rnd") ? !does && Outfits.found(l.r.owner, key).isEmpty() : s.equals("casual") ? !casual(key) : i > 4 && !Outfits.wears(l.r.owner, key, s)) continue;
 			boolean on = now.equals(s), auto = i < 3;
 			a.add(b((on ? "✔ " : "") + (auto ? "" : "Lock: ") + all[i][1], on ? 0xFFE08A : auto ? 0x9AE0C8 : 0xD8E8F0, auto ? all[i][2] + (does && i < 2 ? " Still wears the everyday outfit at home on some days." : "") : (all[i][2].isEmpty() ? "" : all[i][2] + " ") + "Always wears this, at home and while traveling. Shoes can still be changed.", CODE + 10 + i));
 		}
@@ -82,11 +82,11 @@ public final class Dresser {
 		a.add(b("← Wardrobe", 0xFFD098, "Go back to the wardrobe.", CODE));
 		show(p, Component.literal(name + "'s Outfit").withColor(l.info().color()), List.of(new PlainMessage(Component.literal("Current setting: " + (now.isEmpty() || now.equals("cal") || now.equals("rnd") ? "" : "Locked to ") + called(key, now) + ".").withColor(0xD8D8D8), 300)), a);
 	}
-	private static final String[] ORDER = { "", "cal", "rnd", "own", "casual", "sp", "su", "au", "wi", "ho", "ne", "en", "hl", "he", "cv" };
+	private static final String[] ORDER = { "", "cal", "rnd", "own", "casual", "sp", "su", "au", "wi", "ho", "ne", "en", "hl", "he", "cv", "lu", "bl", "do", "vo", "dr", "hy", "ws", "hw", "sc", "ar", "ex", "ro", "qu", "pd", "st", "pi" };
 	static void wear(ServerPlayer p, Rooms.Live l, String s) {
 		String key = l.r.key, owner = l.r.owner;
 		boolean auto = s.isEmpty() || s.equals("cal") || s.equals("rnd");
-		if (s.equals("casual") ? !casual(key) : s.equals("cal") || s.equals("rnd") ? !Outfits.seasons(key) : !s.isEmpty() && !s.equals("own") && !Outfits.wears(owner, key, s)) return;
+		if (s.equals("casual") ? !casual(key) : s.equals("cal") ? !Outfits.seasons(key) : s.equals("rnd") ? !Outfits.does(key) : !s.isEmpty() && !s.equals("own") && !Outfits.wears(owner, key, s)) return;
 		if (casual(key)) { Rooms.wear(l.r, s.equals("casual") ? "on" : auto ? "" : "off"); if (key.equals("ava")) Footwear.out(owner, true); if (Rooms.LIVE.containsValue(l)) HomeWear.asked(l); }   // [feet] was: if (casual(key)) { Rooms.wear(l.r, s.equals("casual") ? "on" : auto ? "" : "off"); if (Rooms.LIVE.containsValue(l)) HomeWear.asked(l); }
 		Rooms.own(owner, key, "clothes", auto ? Rooms.autoOff(owner, "clothes") ? 1 : 0 : -1);
 		if (!auto && Rooms.fieldMode(owner, key) == Rooms.FM_OFF || auto && !Rooms.isSmart(owner, key)) Rooms.fieldMode(owner, key, Rooms.FM_SMART);      // (out with you as well)

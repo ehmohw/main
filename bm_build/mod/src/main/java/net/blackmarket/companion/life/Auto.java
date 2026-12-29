@@ -31,11 +31,13 @@ public final class Auto {
 	/** what it is, what it's called, what it means; c clothes (go by "Out with you"), h held */
 	private static final String[][] KINDS = {
 		{ "clothes", "Outfits", "Seasonal and location outfits.", "c" }, { "shoes", "Shoes", "Sandals in warm places, boots in snow and dangerous places.", "c" }, { "hat", "Hats", "Straw hats on beaches, beanies in snow.", "c" }, { "hair", "Hair accents", "Flowers and ribbons in spring-like places.", "c" }, { "scarf", "Scarves & cloaks", "Worn in cold places.", "c" },
-		{ "back", "Backpacks", "Worn on trips.", "c" }, { "waist", "Belt charms", "Small charms worn on the belt.", "c" }, { "glasses", "Sunglasses", "Worn in sunny places.", "c" }, { "umbrella", "Umbrellas", "Held when it rains.", "h" }, { "lantern", "Lanterns", "Held in the dark: one lantern for every three followers.", "h" } };
+		{ "back", "Backpacks", "Worn on trips.", "c" }, { "waist", "Belt charms", "Small charms worn on the belt.", "c" }, { "glasses", "Sunglasses", "Worn in sunny places.", "c" }, { "umbrella", "Umbrellas", "Held when it rains.", "h" }, { "lantern", "Lanterns", "Held in the dark: one lantern for every three followers.", "h" }, { "nights", "Special nights", "Lucky, Blood Moon and Dread outfits, worn on those nights once found.", "n" } };
 	private static final Set<UUID> ALL = new HashSet<>();                                          // (who's looking at everyone's)
+	/** (ten of them end the Dresser's block; the next few are a little before it, after the outfits) */
+	private static int row(int i) { return i < 10 ? ROW + i : Dresser.CODE + 33 + i; }
 	static boolean kind(String s) { for (String[] k : KINDS) if (k[0].equals(s)) return true; return false; }
 	/** an accessory (not clothes, nor shoes): off till it's turned on */
-	static boolean accessory(String s) { return kind(s) && !s.equals("clothes") && !s.equals("shoes"); }
+	static boolean accessory(String s) { return kind(s) && !s.equals("clothes") && !s.equals("shoes") && !s.equals("nights"); }
 	/** (whatever comes and goes by itself) not for this one? */
 	static boolean off(Life.S st, String kind) { return st.owner != null && Rooms.keeps(st.owner.getUUID().toString(), st.r.key, kind); }
 
@@ -47,9 +49,9 @@ public final class Auto {
 		a.add(b("Change clothes while traveling: " + (out ? "On" : "Off"), out ? 0x8AE08A : 0xD0A8A8, out ? "Clothes and accessories change to suit the weather and the place. Click to turn this off." : "Clothes and accessories stay the same while traveling. Click to let them change.", Dresser.CODE + 2));
 		for (int i = 0; i < KINDS.length; i++) {
 			String[] k = KINDS[i];
-			if (k[3].equals("c") && !out || !every && (k[0].equals("shoes") && !Barefoot.goes(key) || k[0].equals("clothes") && !HomeWear.has(key) && !Outfits.does(key) || k[0].equals("umbrella") && !Moments.umbrellas(key))) continue;
+			if (k[3].equals("c") && !out || !every && (k[0].equals("shoes") && !Barefoot.goes(key) || k[0].equals("nights") && !Outfits.does(key) || k[0].equals("clothes") && !HomeWear.has(key) && !Outfits.does(key) || k[0].equals("umbrella") && !Moments.umbrellas(key))) continue;
 			boolean off = every ? Rooms.autoOff(me, k[0]) : Rooms.keeps(me, key, k[0]); int own = every ? 0 : Rooms.own(me, key, k[0]);
-			a.add(b(k[1] + ": " + (every || own != 0 ? off ? "Off" : "On" : "Default (" + (off ? "Off" : "On") + ")"), off ? 0xD0A8A8 : own != 0 ? 0xFFE08A : 0x8AE08A, k[2] + (every ? " Click to turn " + (off ? "on" : "off") + " for all followers." : own == 0 ? " Using your setting for all followers. Click to change it for " + name + " only." : off ? " Off for " + name + ". Click to use the default again." : " On for " + name + ". Click to turn off for " + name + "."), ROW + i));
+			a.add(b(k[1] + ": " + (every || own != 0 ? off ? "Off" : "On" : "Default (" + (off ? "Off" : "On") + ")"), off ? 0xD0A8A8 : own != 0 ? 0xFFE08A : 0x8AE08A, k[2] + (every ? " Click to turn " + (off ? "on" : "off") + " for all followers." : own == 0 ? " Using your setting for all followers. Click to change it for " + name + " only." : off ? " Off for " + name + ". Click to use the default again." : " On for " + name + ". Click to turn off for " + name + "."), row(i)));
 		}
 		if (!every && out) { boolean imm = Rooms.fieldImmersive(me, key); a.add(b("Changing speed: " + (imm ? "Natural" : "Instant"), imm ? 0x9AD0FF : 0xFFE08A, imm ? "Waits until you stop moving, then plays a changing animation. Click for Instant." : "Changes right away, with no animation. Click for Natural.", Dresser.CODE + 3)); }
 		int ex = every ? Rooms.exceptions(me) : 0; if (ex > 0) a.add(b("Reset " + ex + " custom setting" + (ex == 1 ? "" : "s"), 0xFFD098, "Some followers have their own settings. Click to make them all use this page.", CLEAR));
@@ -68,7 +70,7 @@ public final class Auto {
 		if (c == CLEAR) { Rooms.clearExceptions(me); done(); page(p, l); return true; }
 		if (c == Dresser.CODE + 2) { if (every) Rooms.smartAll(me, !Rooms.smartAll(me)); else Rooms.fieldMode(me, l.r.key, Rooms.isSmart(me, l.r.key) ? Rooms.FM_MANUAL : Rooms.FM_SMART); done(); page(p, l); return true; }
 		if (c == Dresser.CODE + 3 && l != null) { Rooms.fieldImmersive(me, l.r.key, !Rooms.fieldImmersive(me, l.r.key)); page(p, l); return true; }
-		int i = c - ROW; if (i < 0 || i >= KINDS.length) return false;
+		int i = -1; for (int j = 0; j < KINDS.length; j++) if (row(j) == c) i = j; if (i < 0) return false;
 		String k = KINDS[i][0];
 		if (every) Rooms.autoOff(me, k, !Rooms.autoOff(me, k)); else { int o = Rooms.own(me, l.r.key, k); Rooms.own(me, l.r.key, k, o == 0 ? Rooms.autoOff(me, k) ? 1 : -1 : o == 1 ? -1 : 0); }
 		if (k.equals("shoes")) for (Rooms.Room r : List.copyOf(Rooms.rooms())) if (r.owner.equals(me) && (every || r.key.equals(l.r.key)) && RoomShoes.hasRack(me, r.key) && !Barefoot.barefooter(r.key) && RoomShoes.footLocked(me, r.key) != Rooms.keeps(me, r.key, k) && Rooms.liveOrVirtual(Rooms.idOf(r)) instanceof Rooms.Live q) RoomShoes.toggleFootLock(q);   // [feet]

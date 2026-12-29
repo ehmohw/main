@@ -212,7 +212,7 @@ public final class Footwear {
 		final java.util.ArrayDeque<SwapPhase> queue = new java.util.ArrayDeque<>();
 		SwapPhase cur;
 		boolean swapping;
-		int stillTicks, chainUntil;
+		int at; int stillTicks, chainUntil;
 		double lastX, lastZ;
 		boolean hasPos;
 		final Props.Prop[] hand = new Props.Prop[2];
@@ -274,9 +274,9 @@ public final class Footwear {
 		if (fs.hasPos) {
 			double dx = p.getX() - fs.lastX, dz = p.getZ() - fs.lastZ;
 			if (dx * dx + dz * dz > 0.0225) fs.stillTicks = 0; // moved > 0.15 blocks
-			else fs.stillTicks = Math.min(200, fs.stillTicks + 1);
+			else fs.stillTicks = Math.min(200, fs.stillTicks + Math.max(0, Math.min(40, Life.now - fs.at)));      // (by the clock: Leo and Cecil are only asked about once a second)
 		}
-		fs.lastX = p.getX(); fs.lastZ = p.getZ(); fs.hasPos = true;
+		fs.lastX = p.getX(); fs.lastZ = p.getZ(); fs.hasPos = true; fs.at = Life.now;
 		return fs.stillTicks < 35;
 	}
 	private static String wantField(ServerLevel lv, TamableAnimal f, String who, String key) {

@@ -1,0 +1,150 @@
+# 5.2: WHAT THEY SAY OF WHAT THEY'VE CHANGED INTO (life/Fits, through life/Dangers). @follower, then fx.<outfit>: a line | another
+# lu Lucky, bl Blood Moon, do Donadian, vo Vorn, dr Dread, hy Holy, ws Western, hw Halloween, sc Sculk, ar Aurora, ex Explorer, cv Caving, st Steampunk, pi Pirate, ro Royal, qu Queen's Gown, re Regal, pd Plague Doctor, ne en hl he. fx.see: somebody else's ({other}, {outfit}).
+@emma
+fx.lu: I've got CLOVERS on! Tonight I'm not even going to look where I step! | It's a lucky dress! I dropped a cookie and it landed the RIGHT way up!
+fx.bl: The moon went red, so I went red. We're MATCHING. | It's a spooky dress for a spooky moon. I'm not scared if I'm part of it!
+fx.do: It's so SMOOTH! Do all their clothes feel like the inside of a shell? | Look at my badge! It BLINKS! I'm an honorary Donadian!
+fx.vo: It hums a little. I'm being sneaky. Don't tell them it's me! | It's a bit scratchy, and it glows. I think it's trying its best.
+fx.dr: It looks mean, but I'm inside it, and I'm not. So there! | If the dark's going to be out tonight, it can see me wearing its colors and WINNING.
+fx.hy: It's so bright! I feel like I should be carrying a candle! | We did it, you know. The big bad one's gone. This is what that feels like.
+fx.ws: HOWDY! ...Did I do it right? Say it back! | My hat has a hat BAND. Where's my horse? I should have a HORSE.
+fx.hw: Trick or treat! I know it's not the day. The trees started it! | I've got a pumpkin on my tummy! Boo! Did I get you?
+fx.sc: It's got little glowy dots! I'm walking on tiptoe so I don't wake them. | Shh. This is my quiet dress.
+fx.ar: There's the whole sky on my skirt! Watch it when I spin! | The lights came down and I'm WEARING them! It's so cold and so pretty!
+fx.ex: I've got pockets, and there's a snack in every one! Let's find a temple! | Explorer Emma! I'm going to name the first bug I see!
+fx.cv: These boots are for STOMPING in the dark. Stomp, stomp! | I'm dressed for down here. I even brought a hanky for the dust!
+fx.st: I've got GOGGLES! Everything's got a gear on it! Even me! | Tick, tick, tick! I'm a very fancy clock!
+fx.pi: ARRR! That's all I know. ARRR! | I'm Captain Emma, and this is my HAT, and we're going to be very polite pirates!
+fx.qu: Oh. Oh, it's so FULL. I feel like I ought to stand up straighter. | Is this what I'd wear? As a real queen? ...I'd still go barefoot under it.
+fx.see: {other}! You changed! You look WONDERFUL! Do a spin! | Ooh, is that your {outfit} one? I love that one!
+@celi
+fx.lu: I don't believe in luck. ...I'm keeping the horseshoe, though. | Lucky night, lucky vest. Let's go make some bad decisions.
+fx.bl: Red moon. Red skirt. Somebody's having a bad night, and it's not me. | Good. You can't see the stains on this one.
+fx.do: Okay, the shoulders are cool. I'll say it. The shoulders are COOL. | Clean lines, good boots, no lace. The Donadians get it.
+fx.vo: If one of them salutes me, I'm going to laugh and blow it. | Stole their look. Stole their ship. It's a good day.
+fx.dr: It's got a skull on it. Obviously I'm wearing it. | Let the dark come. I'm better dressed than it is.
+fx.hy: Don't look at me like that. I can be shiny. I EARNED shiny. | White. In a world with mud in it. Brave of me.
+fx.ws: This town's not big enough for me and... that cactus. Draw, cactus. | Boots, belt, hat. I've never been more myself.
+fx.hw: The trees here creak when you look away. So I dressed like something worse. | Bats. On ME. Finally, somebody gets it.
+fx.sc: Quiet shoes, dark clothes, no talking. This is a job. | I hate this place. I look great in it.
+fx.ar: It's freezing, and it's stupidly pretty, and I'm not going to cry about it. | Sky's showing off. So am I.
+fx.ex: I'm not lost. I'm EXPLORING. There's a belt for it and everything. | One big spider and I'm giving this vest back.
+fx.cv: Hard boots, low ceiling. I can work with this. | If it drips on me one more time, I'm fighting the cave.
+fx.st: I don't know what half these gears do. Don't touch that one. | Goggles down. This room's trying to kill us, and I want to SEE it try.
+fx.pi: I've always wanted to say this. Everybody give me your stuff. | Good hat. GREAT hat. The sea can't have it.
+fx.see: Huh. {other} cleans up okay. Don't tell anyone I said it. | {outfit}, huh, {other}? Bold. Yeah. I'm into it.
+@ava
+fx.lu: Clovers, honey! I sewed the last one on myself, and I only pricked my finger twice! | Hold my hand, all of you. We're sharing the luck tonight.
+fx.bl: Stay close tonight, please. I've dressed for it, and I still don't care for that moon. | Red's more Pearl's color than mine. She's the one who'd stare that moon DOWN.
+fx.do: They took my measurements with a little light! It tickled! | Isn't it lovely? And they wouldn't take a thing for it, the darlings.
+fx.vo: I don't like whose this was, honey. But I like that it's ours now. | I'm a very suspicious-looking mother of one.
+fx.dr: I've been to the dark, honey. I came back. It can lend me a dress. | Don't let the eyes on it bother you. They only blink when I do.
+fx.hy: Oh, look at it catch the sun. I never thought I'd wear white again. | This one's for everybody who didn't get to see it end.
+fx.ws: Well, I'll be! Somebody find me a porch and a rocking chair! | I could get used to this hat! Emerson would've laughed until he cried.
+fx.hw: I've got candy in both sleeves! Who's going to ask me nicely? | Come here, sweethearts. We're all going to be spooky TOGETHER.
+fx.sc: Whisper, honey. Even the dress is whispering. | It's beautiful, in its way, isn't it? Let's not wake it.
+fx.ar: I used to dream about a sky, down there. I never dreamed one like THIS. | Button up, everybody! You can look at the lights and be warm, BOTH!
+fx.ex: Sensible shoes, a good belt, and a sandwich. That's an expedition. | Nobody touches a frog until I've looked it up!
+fx.cv: Watch your heads. Mind your FEET. Oh, I sound like a tunnel sign. | I brought the good lantern and the bad sandwiches. We'll manage.
+fx.st: I can hear it ticking, honey. Should it be ticking? | A place for every gear, and a gear in every place! I love it!
+fx.pi: I got to that kingdom by shipwreck, honey. I'm halfway to a pirate already! | All aboard! And everybody wears sunscreen on MY ship!
+fx.see: {other}! Turn around, let me see the back! Oh, that's just darling! | Look at you in your {outfit}, {other}! I want a painting of this!
+@pearlq
+fx.lu: Luck, darling, is only charm that's been waiting for you. And here I AM. | Green! I look like very expensive SEAWEED!
+fx.bl: The moon has dressed for ME, darling. I could hardly turn up in blue. | Scarlet at midnight! I feel positively DANGEROUS!
+fx.do: They gave me a PAW badge, darling! I'm never taking it off! | White, teal, and a touch of the stars. At LAST, a people with taste!
+fx.vo: Darling, it's hideous, and I look ravishing. What a puzzle for everybody. | If one must steal a uniform, one should improve it.
+fx.dr: Oh, let it stare, darling. The dress stares BACK. | The dark never has learned not to compete with me.
+fx.hy: Wings on the front, darling. One stops waiting to be GIVEN them. | I'm practically a stained-glass window! Somebody stand behind me with a candle!
+fx.ws: Yee-HAW, darling! Oh, that's MARVELOUS! Why did nobody tell me about that word? | A white hat! I'm the GOOD one! What a novelty!
+fx.hw: I'm a ghost, darling! Look, there's one on my FRONT! We've been introduced! | Boo. ...No? I've cleared ballrooms with that.
+fx.sc: One simply doesn't clatter in here, darling. I've brought my silent earrings. | It glows when I breathe. I've waited CENTURIES for a dress that listens.
+fx.ar: Pink ice, darling, and the sky done up in ribbons! I shall never be warm again, and I don't CARE! | The sky's copied my gown. I'll allow it.
+fx.ex: Lead on, darling! If there's a lost city, it's been looking for ME! | I packed light. One trunk. ...Per day.
+fx.cv: It's dreadfully dark, darling. Good thing I'm here. | A cave! I've run a whole kingdom at the bottom of the SEA, darling. This is only a dry one.
+fx.st: I've no idea what it does, darling, but it does it with such CONFIDENCE. | Goggles! I look like I'm about to invent something and then blame somebody!
+fx.pi: A deck, a hat and a good wind! I'm a SAILOR, darling, never mind the crown! | Hand over the jewels! ...No, no, I've got my own. It's just such fun to SAY!
+fx.re: The kingdom, darling. One doesn't go home in one's sandals. | State colors. Stand back, or you'll be knighted by accident.
+fx.see: {other}, darling! At LAST! I was starting to worry about you! | Now THAT is a {outfit}, {other}! Somebody fetch me a fan, I'm overcome!
+@leo
+fx.lu: Clover. Can't hurt. | Won't rely on it.
+fx.bl: Long night. I'm ready. | Red hides you from it. Slightly.
+fx.do: Light. Strong. Good armor. | Their smith knows his work.
+fx.vo: Theirs. Useful, now. | Don't shoot me by mistake.
+fx.dr: It's only cloth. | Stay behind me tonight.
+fx.hy: We earned this one. | I'll keep it clean.
+fx.ws: Good hat. Keeps the sun off. | Quiet country. I like it.
+fx.hw: It has a pumpkin. ...Fine. | Something's in those trees.
+fx.sc: No noise. Hand signals. | Step where I step.
+fx.ar: Never seen a sky do that. | Worth the cold.
+fx.ex: Machete's sharp. Follow me. | Drink water. All of you.
+fx.cv: Watch the ceiling. | Light first. Then us.
+fx.st: The goggles are practical. | It ticks. I'll get used to it.
+fx.pi: I guard ships. This feels backward. | Good boots for a wet deck.
+fx.see: Suits you, {other}. | {outfit}. Good choice.
+@cecil
+fx.lu: Four-leaf CLOVERS! I ate one! I'm lucky on the INSIDE now! | Nobody trip me tonight! It'll bounce off and hit YOU!
+fx.bl: A blood moon robe! It's got a pocket for blood! ...It's just soup. | Red moon! Good! It makes my eyebrows look EXPENSIVE!
+fx.do: They made it with LASERS! I asked for soup stains, and they LASERED them on! | I'm the wizard from SPACE! Same wizard! More space!
+fx.vo: I'm a bug now! Bzzt! Nobody suspects the bug! | It glows green! So does the soup I made on Tuesday!
+fx.dr: Oh, it's SCREAMING at me! Very quietly! We're getting along GREAT! | I'm so spooky tonight that I crossed the street to get away from me!
+fx.hy: I'm HOLY! I've got the holes to prove it! | The Sovereign's gone, and I got a BATHROBE out of it! Everybody wins!
+fx.ws: There's a HAT on my HOOD! It's hats all the way UP! | Howdy, partner! This staff ain't big enough for the two of us!
+fx.hw: I didn't dress up. This is just what my Tuesday robe looks like when the trees are watching. | The pumpkin's looking at you! It LIKES you! Don't break eye contact!
+fx.sc: It wiggles! I didn't put anything in there! ...I'll find out later! | SHHH! ...That was the robe! It was the ROBE! SHHHH!
+fx.ar: I put the sky in a robe! Don't tell the sky! | It's so cold my beard's got a beard!
+fx.ex: I've explored this jungle before! I left a sandwich here! It's a TREE now! | It's got a pocket for a monkey! There's no monkey! THERE'S NO MONKEY! WHERE'S THE MONKEY?!
+fx.cv: I've got a rock in my shoe! I put it there! It's a PET! | Cave robe! You can tell, because I can't see it!
+fx.st: It's got a gear on it! It doesn't DO anything! Neither do I! | I wound myself up this morning! I've got till about four o'clock!
+fx.pi: ARRR! I've got a hat, and a hood, and NO boat! | X marks the spot! I drew it on Leo! He hasn't noticed!
+fx.ro: Royal robes! From THEM! It itches! It itches with TAXES! | I look like somebody who'd exile me! I ought to exile ME!
+fx.sp: It's got FLOWERS on it! A bee followed me home! His name's Greg! | Spring robe! I sneezed, and now it's got a PATTERN!
+fx.su: Summer robe! It's the same robe, but I'm SWEATIER! | I'd take the hood off, but then where would my head GO?
+fx.au: It's the color of soup! ALL the soups! | I raked these leaves myself! Then I wore them! That's TAILORING!
+fx.wi: It's got snow on it! It's not cold! It's a LIE! I love it! | I've got mittens in this one! And a FISH! One of those is for later!
+fx.ne: It's fireproof! I tested it on a chicken! The chicken's FINE! He's the mayor now! | It's hot in here! Good thing I dressed as a CANDLE!
+fx.en: It's got stars in it! One of them's a crumb! Guess which! | Nobody look at the tall fellows! Look at ME! I'm BEAUTIFUL!
+fx.hl: Dark robe for a dark throne! I'm not sitting on it! It's got a draft! | A king lived down here! He never once swept!
+fx.see: {other}! You've changed! ...Have you? Who ARE you? You look GREAT! | {other}'s in the {outfit} one! I had one of those! I ATE it!
+@demo
+fx.ro: A king's second son wore this. I'd not thought I'd see him again. | I handed out bread in this coat. I'd forgotten that it had been a good coat.
+fx.pd: It's a costume, before you ask. It's still kinder than the face under it. | The beak's full of herbs. Rosemary, mostly. I smell like a roast.
+fx.see: Well-cut, that, {other}. Somebody took care over it. | {other}. That {outfit}'s worth looking after. Mind the hem.
+@kw
+fx.see: You've changed your skin, {other}. I do that, too. Mine takes longer. | {outfit}. And who are you hoping will notice, {other}?
+@apo
+fx.see: Passable, {other}! From a distance! While I'm standing beside you, nobody will look, but PASSABLE! | {other} wears the {outfit}! I'd have worn it better, but I'd have torn the back out of it.
+@pearl
+fx.see: {other}! Lookin' SHARP! I coulda sold ya that for half! | Now THAT'S a {outfit}! Who's your tailor? What's he CHARGE?
+@tul
+fx.see: That's a fine cut on ye, {other}. Mind the salt. | {outfit}! Aye, there's a rig I'd have robbed, in my day.
+@omega
+fx.see: That suits you, {other}. I knew a man who wore one like it. | {other}, how well you look. It's good to see somebody dress for tomorrow.
+@fishy
+fx.see: I say, {other}, that's terribly smart! | What a splendid {outfit}! I'd stand up, but I'm in a bowl!
+@dennis
+fx.see: Och, look at ye, {other}! Ye've scrubbed up braw! | That's a grand {outfit}, {other}! Has it got a pocket for a spanner?
+@pistachio
+fx.see: Oh, very nice, {other}. Do let me know when it wants pressing. | The {outfit}! I've just the hanger for that.
+@ashur
+fx.see: {other}! That's SO good! I'd set that on fire! As a compliment! | You look like somebody I'd have imagined, {other}! That's the BEST thing I can say!
+@chef
+fx.see: Beautiful, {other}. Do not stand near the sauce. | A {outfit} in MY kitchen. You will wear an apron over it.
+@neighbor
+fx.see: Hey, {other}, that's a whole LOOK! Hold it! That's an album cover! | {outfit}, huh, {other}? I feel a song about it coming on.
+@keeper
+fx.see: Don't you look nice, {other}. Come closer to the fire and let me see it. | There. I knew the {outfit} would suit you, dear.
+@vexis
+fx.see: New plating, {other}? Acceptable. Better than acceptable. | {other} has changed uniform. I approve the {outfit}.
+@bloo
+fx.see: {other} pretty. | New fur, {other}? Good fur.
+@kettle
+fx.see: You're all DIFFERENT, {other}! Can I have one? A little one? | {other}'s got a {outfit}! I've only got a LID!
+@capshun
+fx.see: "{other} had changed. The whole paragraph sat up." | "It was a {outfit}, and {other} knew exactly what it was doing."
+@lightbringer
+fx.see: That catches the light well, {other}. | It becomes you, {other}. Wear it gladly.
+@sovereign
+fx.see: YOU ARE DRESSED, {other}. IT IS NOTICED. | THE {outfit}. I PERMIT IT.
+@glitch
+fx.see: "N3W SK1N L0AD3D: {other}. N0 3RR0RS. N1C3." | "{other}.EXE L00KS G00D 1N {outfit}."

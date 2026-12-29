@@ -1,0 +1,64 @@
+# 5.2: two of them in the same outfit (or only the first in it: a - after it), out or at home. a b | outfit | who: line | who: line ...
+emma celi | ws | emma: Howdy, Celi! | celi: Don't. | emma: HOWDY, CELI! | celi: ...Howdy. That's the only one you get.
+emma leo | ws | emma: Leo! Say it! Say the thing! | leo: ...Howdy. | emma: He SAID it! Everybody, he SAID it!
+celi leo | ws | celi: Ten paces, turn, and draw. | leo: With what? | celi: ...Water flasks. | leo: You're on.
+ava pearlq | ws | pearlq: Ava, darling, we're OUTLAWS! | ava: Pearl, you're wearing a CROWN pin. | pearlq: A STOLEN one, darling!
+cecil leo | ws | cecil: I'm the sheriff! I made the badge out of CHEESE! | leo: It's melting. | cecil: So's CRIME!
+emma cecil | ws | emma: Your hat's on top of your hood! | cecil: The hood gets COLD! | emma: ...That's really nice of you, actually.
+emma celi | pi | emma: I'm the captain! | celi: Fine. I'm the one who actually steers. | emma: And you get a PARROT! | celi: ...Okay, I'm in.
+emma pearlq | pi | pearlq: What shall we plunder first, darling? | emma: Can we plunder a bakery, Aunt Pearl? | pearlq: THAT'S my niece!
+celi leo | pi | celi: Walk the plank, guard boy. | leo: There's no plank. | celi: I'll find one. | leo: I'll wait.
+ava emma | pi | emma: ARRR, Mom! | ava: Arrr, honey! Did you brush your teeth? | emma: Pirates don't! | ava: On MY ship, they do.
+cecil emma | pi | cecil: I buried my treasure! | emma: Where?! | cecil: In my OTHER beard!
+cecil leo | st | cecil: Pull this lever! | leo: What does it do? | cecil: I was hoping YOU knew!
+emma ava | st | emma: Mom, I'm ticking! | ava: So am I, honey! We're in TIME!
+celi emma | st | emma: I can't see! | celi: Your goggles are upside down. | emma: How can they be upside down? They're CIRCLES!
+celi leo | st | celi: You know what half of these do? | leo: That one's a compass. | celi: And that one? | leo: Also a compass.
+pearlq ava | st | pearlq: Do I look like an engineer, darling? | ava: You look like you'd set one on fire, Pearl. | pearlq: ONCE!
+emma cecil | lu | emma: I found a four-leaf clover! | cecil: I found a FIVE! | emma: That's just two clovers! | cecil: That's TWICE the luck!
+celi leo | lu | celi: Bet you a coin I can hit that tree. | leo: Lucky night. Not betting. | celi: Smart. Boring, but smart.
+ava pearlq | lu | ava: Do you feel lucky, Pearl? | pearlq: I've my sister back, darling. It would be greedy to ask.
+emma leo | bl | emma: You match the moon. | leo: So do you. | emma: Is that good or bad? | leo: Stay close. Then it's good.
+celi emma | bl | emma: Is it scary to you, too? | celi: ...A little. Don't tell Leo. | emma: I won't. I'll hold your sleeve.
+cecil celi | bl | cecil: The moon's gone all TOMATO! | celi: It's a blood moon, Cecil. | cecil: Then why am I HUNGRY?
+ava emma | bl | ava: Where I can see you, please. All night. | emma: I'm right here, Mom. | ava: I know. Say it again.
+emma celi | do | emma: We're Donadians! Boop! | celi: They don't say boop. | emma: MINE does!
+leo celi | do | leo: Sleeves are good. Full movement. | celi: You mean you like it. | leo: ...I like it.
+cecil emma | do | cecil: I asked them for a ray gun! | emma: Did you get one? | cecil: They gave me a BROCHURE!
+ava pearlq | do | pearlq: They want to put me on a COIN, darling! | ava: Pearl, that was the vending machine.
+celi leo | vo | celi: Act natural. | leo: How do they act? | celi: Angry. | leo: ...You're ahead of me.
+emma cecil | vo | emma: Pretend you're a Vorn! | cecil: BZZT! I have no soup and I am SAD ABOUT IT! | emma: That was really good!
+ava emma | vo | emma: Do I look scary, Mom? | ava: Terrifying, honey. Your bow's crooked. Come here.
+emma cecil | dr | emma: Aren't you scared of it? | cecil: Me? I'm a thousand! The dark still owes me MONEY! | emma: ...Okay. I feel better.
+celi leo | dr | celi: Skulls on both of us. | leo: Yours is bigger. | celi: You bet it is.
+ava pearlq | dr | ava: I don't like us in this, Pearl. | pearlq: Then stand by me, darling. It never did know what to do with two of us.
+emma leo | hy | emma: You look like the end of a story. | leo: Good end? | emma: The BEST end.
+celi cecil | hy | celi: You. Holy. | cecil: I've got a GLOW! | celi: That's a candle in your sleeve. | cecil: WARM glow!
+ava emma | hy | ava: Let me look at you both. All of you. Just a minute. | emma: Are you crying? | ava: It's very BRIGHT, honey.
+emma celi | hw | emma: What are you supposed to be? | celi: Bad news. | emma: I'm a PUMPKIN!
+emma cecil | hw | emma: Trick or treat! | cecil: I'll take both! | emma: No, YOU give ME the- | cecil: TOO LATE!
+celi leo | hw | celi: Did that tree just move? | leo: Yes. | celi: You're supposed to say no. | leo: No.
+celi leo | sc | celi: Psst. | leo: No talking. | celi: You just talked. | leo: ...
+emma cecil | sc | emma: Shhh. | cecil: SHHH! | emma: Cecil. Quieter. | cecil: (shhh.) | emma: Good job!
+ava pearlq | sc | pearlq: It's holding its breath, darling. | ava: So are we, Pearl. | pearlq: Then it has MANNERS.
+emma leo | ar | emma: Look up! Look UP! | leo: I am. | emma: You're looking at my skirt! | leo: Same sky.
+emma ava | ar | emma: Did you have this, under the sea? | ava: No, honey. We only had stories about it. | emma: The stories were too SMALL!
+celi pearlq | ar | celi: How are you not freezing? | pearlq: Vanity, darling. It's marvelously warm.
+celi leo | ar | celi: It's pretty. | leo: Yeah. | celi: You're not looking at it. | leo: ...I was.
+emma celi | ex | emma: I named that beetle Celi! | celi: Is it at least a cool beetle? | emma: It's the ANGRIEST one!
+cecil celi | ex | cecil: I know this jungle like the back of my HAND! | celi: Then where are we? | cecil: I've never SEEN the back of my hand!
+ava leo | ex | ava: Have you had enough water? | leo: Yes, ma'am. | ava: Has CELI had enough water? | leo: ...I'll ask.
+emma leo | cv | emma: ECHO! | leo: Please don't. | emma: ...echo. | leo: Better.
+cecil emma | cv | cecil: I talked to that rock! | emma: What did it say? | cecil: It's SHY!
+emma ava | qu - | ava: Oh. Oh, honey. Look at you. | emma: Is it too much? | ava: You look like your father. And you look like nobody but you.
+emma pearlq | qu - | pearlq: Chin up, darling. The crown knows if you doubt it. | emma: What if I trip, Aunt Pearl? | pearlq: Then trip like you MEANT it!
+emma leo | qu - | leo: Your Majesty. | emma: Leo! It's just me! | leo: I know. Still.
+emma celi | qu - | celi: Do I have to bow? | emma: No! | celi: Good. Looks nice, though. Queen.
+emma cecil | qu - | cecil: Your Queenliness! May I have a TAX? | emma: What do you mean, HAVE one? | cecil: I've never been GIVEN one!
+cecil ava | ro - | ava: Cecil, you look very distinguished! | cecil: I look like a CURTAIN with a GRUDGE!
+cecil emma | ro - | emma: You look like a king! | cecil: Take it BACK!
+cecil pearlq | ro - | pearlq: It suits you, darling, you know. | cecil: That's what they said about the BANISHMENT!
+demo emma | ro - | emma: Is that what you wore, when you gave out the bread? | demo: Aye, lass. Before. | emma: You looked kind. | demo: ...I was, for a while.
+demo cecil | ro - | cecil: I remember that coat. | demo: So do I. | cecil: You were better company in it. | demo: ...Aye. I was.
+demo celi | pd - | celi: Okay, THAT'S a mask. | demo: It's for sick rooms. | celi: It's for NIGHTMARES. I love it.
+demo emma | pd - | emma: You look like a big sad bird! | demo: ...I'll not argue with either half of that.
