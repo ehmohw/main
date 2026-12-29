@@ -263,15 +263,15 @@ public final class Eyewear {
 		load();
 		String name = l.info().name(), k = l.host == null ? worn.get(l.r.owner + "|" + l.r.key) : on(l.host);
 		List<net.minecraft.server.dialog.ActionButton> a = new ArrayList<>();
-		Accessories.at(p, l); a.add(Hearts.btn(Component.literal("← Accessories").withColor(0xFFD098), "Back.", Accessories.CODE + 1, 200));
-		if (k != null) a.add(Hearts.btn(Component.literal("Off, please").withColor(0x9AD0FF), "Take the " + ALL.get(k) + " off " + name + ".", CODE + 2, 200));
+		Accessories.at(p, l); a.add(Hearts.btn(Component.literal("← Accessories").withColor(0xFFD098), "Go back to accessories.", Accessories.CODE + 1, 200));
+		if (k != null) a.add(Hearts.btn(Component.literal("Take glasses off").withColor(0x9AD0FF), "Takes off the " + ALL.get(k) + ".", CODE + 2, 200));
 		int n = 0; for (var e : ALL.entrySet()) {
 			boolean eq = e.getKey().equals(k);
-			a.add(Hearts.btn(Component.literal((eq ? "✔ " : "") + e.getValue()).withColor(COLORS[n]), eq ? "Click to take them off " + name + "." : "Click to put the " + e.getValue() + " directly on " + name + ".", CODE + 3 + n, 200));
+			a.add(Hearts.btn(Component.literal((eq ? "✔ " : "") + e.getValue()).withColor(COLORS[n]), eq ? "Click to take these off." : "Click to put these on " + name + ".", CODE + 3 + n, 200));
 			n++;
 		}
 		var common = new net.minecraft.server.dialog.CommonDialogData(Component.literal(name + "'s Glasses").withColor(l.info().color()), java.util.Optional.empty(), true, false, net.minecraft.server.dialog.DialogAction.CLOSE,
-			List.of(new net.minecraft.server.dialog.body.PlainMessage(Component.literal(k == null ? name + " hasn't any on. Click a pair to put them right on." : name + " has the " + ALL.get(k) + " on. Click another to swap, or click again to take off.").withColor(0xD8D8D8), 300)), List.of());
+			List.of(new net.minecraft.server.dialog.body.PlainMessage(Component.literal(k == null ? name + " isn't wearing glasses. Click a pair to put them on." : name + " is wearing the " + ALL.get(k) + ". Click another pair to switch.").withColor(0xD8D8D8), 300)), List.of());
 		p.openDialog(net.minecraft.core.Holder.direct(new net.minecraft.server.dialog.MultiActionDialog(common, a, java.util.Optional.of(new net.minecraft.server.dialog.ActionButton(new net.minecraft.server.dialog.CommonButtonData(Component.literal("Close"), 150), java.util.Optional.empty())), 2)));
 	}
 	public static boolean action(ServerPlayer p, int c) {

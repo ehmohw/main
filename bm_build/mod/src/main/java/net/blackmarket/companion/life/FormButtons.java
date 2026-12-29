@@ -1,0 +1,60 @@
+package net.blackmarket.companion.life;
+
+import net.minecraft.core.Holder;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.dialog.ActionButton;
+import net.minecraft.server.dialog.CommonButtonData;
+import net.minecraft.server.dialog.Dialog;
+import net.minecraft.server.dialog.MultiActionDialog;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.scores.ScoreHolder;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+
+/**
+ * 4.4c, the owner: "The wraithfire on/Off button should just say "Wraithfire: On" or "Wraithfire: Off" depending on status, and should only be visible when they have a wraithfire heart. The button to override their ethereal/wraithfire appearance with
+ * another outfit should only be availa[ble] if they have a wraithfire heart." Every follower's menu, as it's opened (QuietDialogMixin): the buttons for a form say what it is and which way it's switched, and aren't there with nothing held.
+ */
+public final class FormButtons {
+	private FormButtons() {}
+	private static int score(ServerPlayer p, String o) { var ob = p.level().getScoreboard().getObjective(o); if (ob == null) return 0; var i = p.level().getScoreboard().getPlayerScoreInfo(ScoreHolder.forNameOnly(p.getScoreboardName()), ob); return i == null ? 0 : i.value(); }
+
+	/** null: not one of them. "": it isn't there */
+	private static String[] say(ServerPlayer p, String t) {
+		t = t.strip().replaceAll("\\s{2,}", "  ");
+		if (t.startsWith("Wraithfire Form: ")) return score(p, "bm.emwf") != 1 ? new String[] { "" } : new String[] { "Wraithfire: " + (score(p, "bm.emst") == 1 ? "On" : "Off"), "Turns Emma's Wraithfire form on or off." };
+		if (t.startsWith("Take back the heart")) return score(p, "bm.emwf") != 1 ? new String[] { "" } : new String[] { "Return Wraithfire Heart", "Emma returns the Wraithfire Heart, and loses this form." };
+		if (t.startsWith("Look: ")) return score(p, "bm.emwf") != 1 ? new String[] { "" } : null;
+		if (t.equals("Ethereal / Wraithfire form") || t.equals("Return gem or heart") || t.equals("Give back the gem / heart")) {      // (the Gem of Creativity's)
+			int e = score(p, "bm.cgel"); if (e < 10) return new String[] { "" };
+			String w = e == 11 ? "Wraithfire" : "Ethereal";
+			return t.startsWith("Eth") ? new String[] { w + ": " + (score(p, "bm.cgfo") == 1 ? "On" : "Off"), "Click to turn this form on or off." } : new String[] { "Return " + (e == 11 ? "Wraithfire Heart" : "Ethereal Gem"), "Returns the item to you. This form is lost until you give it back." };
+		}
+		if (t.equals("Element: Ethereal / Wraithfire") || t.equals("Return gem and heart")) {          // (the Lightbringer's: he may hold both)
+			boolean g = score(p, "bm.lheg") == 1, h = score(p, "bm.lhwh") == 1; if (!g && !h) return new String[] { "" };
+			return t.startsWith("El") ? new String[] { "Form: " + switch (score(p, "bm.lhel")) { case 1 -> "Ethereal"; case 2 -> "Wraithfire"; default -> "Normal"; }, "Click to switch to the next form." } : new String[] { "Return " + (g && h ? "gem and heart" : g ? "Ethereal Gem" : "Wraithfire Heart"), "Returns what he's holding. Those forms are lost until you give it back." };
+		}
+		boolean look = t.startsWith("Ethereal / Wraithfire look  "), form = !look && (t.startsWith("Ethereal / Wraithfire  ") || t.startsWith("Joke form  ")), back = t.startsWith("Return gem or heart  ") || t.startsWith("Give back the gem / heart  ");
+		if (!look && !form && !back) return null;
+		String v = t.substring(t.indexOf("  ") + 2).strip();
+		if (v.startsWith("nothing") || v.startsWith("no gem") || v.isEmpty()) return new String[] { "" };
+		if (back) return new String[] { "Return " + v.replaceFirst("^(the|an) ", "").replace("elemental gem", "Elemental Gem"), "Returns the item to you. This form is lost until you give it back." };
+		int c = v.indexOf(':'); if (c < 0) return null;
+		String what = v.substring(0, c); boolean on = v.substring(c + 1).strip().equals("on");
+		return new String[] { what + (look ? " look: " : ": ") + (on ? "On" : "Off"), look ? on ? "Showing the " + what + " look. Click to show their regular outfit instead. Powers stay on." : "Showing their regular outfit. Click to show the " + what + " look." : on ? "Click to turn this form off." : "Click to turn this form on." };
+	}
+	public static Holder<Dialog> tidy(ServerPlayer p, Holder<Dialog> d) {
+		if (!(d.value() instanceof MultiActionDialog m)) return d;
+		List<ActionButton> out = new ArrayList<>(); boolean any = false;
+		for (ActionButton b : m.actions()) {
+			if (b.button().tooltip().map(Component::getString).orElse("").startsWith("A rare particle aura")) { any = true; continue; }      // (Wardrobe, Accessories, Particles)
+			String[] s = say(p, b.button().label().getString());
+			if (s == null) { out.add(b); continue; }
+			any = true; if (s[0].isEmpty()) continue;
+			out.add(new ActionButton(new CommonButtonData(Component.literal(s[0]).withStyle(st -> st.withBold(true)).withColor(s[0].endsWith("Off") ? 0xB0B0B0 : s[0].contains("Wraithfire") || s[0].contains("Soul") ? 0x5AE0FF : 0xE8D8FF), Optional.of(Component.literal(s[1]).withColor(0xAAAAAA)), b.button().width()), b.action()));
+		}
+		return any && !out.isEmpty() ? Holder.direct(new MultiActionDialog(m.common(), out, m.exitAction(), m.columns())) : d;
+	}
+}

@@ -130,12 +130,12 @@ public final class RoomManager {
 			int n = counts.get(k);
 			a.add(Hearts.btn(
 				Component.literal(info.name() + (n > 1 ? " (" + n + " rooms)" : "")).withColor(info.color()),
-				"View active rooms for " + info.name() + ".",
+				"See " + info.name() + "'s rooms.",
 				CODE + 1 + i, 200));
 		}
 		String msg = keys.isEmpty()
-			? "No follower rooms are set up yet. Assign a room frame first!"
-			: "Select a follower to manage their active rooms remotely.";
+			? "You don't have any follower rooms yet. Rename an item \"Emma's Room\" (or any follower's name) and put it in an item frame."
+			: "Pick a follower to manage their rooms from here.";
 		var common = new CommonDialogData(Component.literal("Room Directory").withColor(0xFFE08A),
 			Optional.empty(), true, false, DialogAction.CLOSE,
 			List.of(new PlainMessage(Component.literal(msg).withColor(0xD8D8D8), 300)), List.of());
@@ -151,7 +151,7 @@ public final class RoomManager {
 		}
 		List<String> ids = new ArrayList<>();
 		List<ActionButton> a = new ArrayList<>();
-		a.add(Hearts.btn(Component.literal("← Back to Roster").withColor(0xFFD098), "Return to the follower list.", CODE, 200));
+		a.add(Hearts.btn(Component.literal("← Room Directory").withColor(0xFFD098), "Go back to the follower list.", CODE, 200));
 		var info = Rooms.info(key);
 		for (int i = 0; i < list.size() && i < 45; i++) {
 			Rooms.Room r = list.get(i);
@@ -160,12 +160,12 @@ public final class RoomManager {
 			ids.add(id);
 			String dim = r.dim.contains(":") ? r.dim.split(":")[1] : r.dim;
 			String label = "Room #" + (i + 1) + " (" + r.x + ", " + r.y + ", " + r.z + ")";
-			a.add(Hearts.btn(Component.literal(label).withColor(info.color()), "Open this room's UI (" + dim + ").", CODE + 50 + ids.size() - 1, 220));
+			a.add(Hearts.btn(Component.literal(label).withColor(info.color()), "Open this room's menu (" + dim + ").", CODE + 50 + ids.size() - 1, 220));
 		}
 		ROOM_LIST.put(p.getUUID(), ids);
 		var common = new CommonDialogData(Component.literal(info.name() + "'s Active Rooms").withColor(info.color()),
 			Optional.empty(), true, false, DialogAction.CLOSE,
-			List.of(new PlainMessage(Component.literal("Pick a room to open and manage remotely.").withColor(0xD8D8D8), 300)), List.of());
+			List.of(new PlainMessage(Component.literal("Pick a room to manage from here.").withColor(0xD8D8D8), 300)), List.of());
 		p.openDialog(Holder.direct(new MultiActionDialog(common, a,
 			Optional.of(new ActionButton(new CommonButtonData(Component.literal("Close"), 150), Optional.empty())), 1)));
 	}

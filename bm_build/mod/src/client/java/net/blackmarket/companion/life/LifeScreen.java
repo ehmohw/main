@@ -21,7 +21,7 @@ public class LifeScreen extends Screen {
 	@Override
 	protected void init() {
 		LifeSettings.read();
-		int cx = width / 2, y = height / 2 - 70;
+		int cx = width / 2, y = height / 2 - 82;
 		row(cx, y, () -> LifeSettings.calls(), () -> LifeSettings.pron = (LifeSettings.pron + 1) % 3,
 			"How your followers speak of you.");
 		row(cx, y += 24, () -> "What they say: " + LifeSettings.where.label, () -> LifeSettings.where = LifeSettings.Where.values()[(LifeSettings.where.ordinal() + 1) % LifeSettings.Where.values().length],
@@ -35,6 +35,8 @@ public class LifeScreen extends Screen {
 			"They bring you what drops out of your reach (never what you throw away).");
 		row(cx, y += 24, () -> "Their movement: " + on(LifeSettings.motion), () -> LifeSettings.motion = !LifeSettings.motion,
 			"Looking at things, tails and capes that swing, breathing, gestures. Off: the pack's poses only.");
+		Button more = Button.builder(Component.literal("Automatic changes..."), b -> { var t = new net.minecraft.nbt.CompoundTag(); t.putString("op", "trigger"); t.putString("cmd", "/trigger bm.act set 100367"); net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.send(new net.blackmarket.companion.net.BmPayload.ToServer(t)); }).bounds(cx - 100, y += 24, 200, 20).build();
+		more.setTooltip(Tooltip.create(Component.literal("Choose which clothes and held items your followers may change on their own."))); addRenderableWidget(more);
 		addRenderableWidget(Button.builder(Component.literal("Done"), b -> onClose()).bounds(cx - 100, y + 32, 200, 20).build());
 	}
 
@@ -50,8 +52,8 @@ public class LifeScreen extends Screen {
 	@Override
 	public void extractRenderState(GuiGraphicsExtractor g) {
 		super.extractRenderState(g);
-		g.centeredText(font, Component.literal("FOLLOWER LIFE").withStyle(s -> s.withBold(true)), width / 2, height / 2 - 112, 0xFFFFE08A);
-		g.centeredText(font, Component.literal("A mod setting, on this computer"), width / 2, height / 2 - 99, 0xFFB0B0B0);
+		g.centeredText(font, Component.literal("FOLLOWER LIFE").withStyle(s -> s.withBold(true)), width / 2, height / 2 - 122, 0xFFFFE08A);
+		g.centeredText(font, Component.literal("A mod setting, on this computer"), width / 2, height / 2 - 109, 0xFFB0B0B0);
 	}
 
 	@Override public void onClose() { this.minecraft.gui.setScreen(prev); }

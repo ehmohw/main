@@ -100,6 +100,8 @@ public final class ClientBodies {
 	public static boolean member(Entity e) { return MEMBERS.contains(e.getId()); }
 
 	/** 3.2n: a custom mob's host - never drawn: its body is the model (the owner: "I still see invisible wolves") */
+	/** whose click box that is (or itself): its host's id, or -1 */
+	public static int hostOf(Entity e) { if (BY_HOST.containsKey(e.getId())) return e.getId(); for (Ref r : BY_HOST.values()) for (int t : r.targets) if (t == e.getId()) return r.host; return -1; }
 	public static boolean host(Entity e) { return BY_HOST.containsKey(e.getId()) || HIDE.contains(e.getId()); }
 
 	/** the first body along from->to: what it counts as, and where; null when none is met */

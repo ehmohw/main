@@ -51,43 +51,44 @@ public final class Dresser {
 		if (!o.isEmpty() && !o.equals("own")) return o;
 		return w.equals("on") ? "casual" : o.equals("own") || w.equals("off") ? "own" : "";
 	}
-	private static String called(String key, String s) { return s.equals("cal") ? "Calendar" : s.equals("rnd") ? "Surprise me" : s.isEmpty() ? Outfits.does(key) ? "Biome" : "By itself" : s.equals("own") ? "Everyday" : s.equals("casual") ? "Casual" : Outfits.name(s); }
+	private static String called(String key, String s) { return s.equals("cal") ? "Calendar" : s.equals("rnd") ? "Random" : s.isEmpty() ? Outfits.seasons(key) ? "Biome" : "Automatic" : s.equals("own") ? "Everyday" : s.equals("casual") ? "Casual" : Outfits.name(s); }
 
 	static void page(ServerPlayer p, Rooms.Live l) {
 		if (l == null) return;
 		String name = l.info().name(), key = l.r.key, owner = l.r.owner; List<ActionButton> a = new ArrayList<>(); TamableAnimal t = Accessories.liveTarget(l);
 		Accessories.at(p, l);
-		if (Outfits.does(key) || casual(key)) a.add(b("Outfit: " + called(key, set(l.r)), 0xFFE08A, "What " + name + " wears, at home and out with you: left up to " + name + ", or one that stays on.", CODE + 4));
-		a.add(b("Looks & colors", 0xFF9AC8, "The colors, cosmetics and forms you've found for " + name + ".", CODE + 1));
-		if (Barefoot.goes(key) && RoomShoes.hasRack(owner, key)) { Laundry.at(p, l); a.add(b("Shoes & socks", 0xFFD098, "Pick a pair, the sock drawer, shoes off; and polish and anklets.", Laundry.CODE)); }   // [feet]
-		a.add(b("Accessories & glasses", 0xE8C8F0, "Glasses, hats, necklaces, packs, scarves, hair accents, wristwear, shoulder buddies and charms.", Accessories.CODE + 1));
-		if (Pajamas.has(key)) { boolean pj = Pajamas.yours(owner, key); a.add(b("Pajamas: " + (pj ? "on" : "off"), 0xC8B8FF, pj ? "Back into its own clothes." : "Into its pajamas, now. (It puts them on for bed by itself.)", CODE + 6)); }
-		a.add(b("Automatic changes", 0x9AE0C8, "Which things " + name + " may change with the weather and the place, and which stay as you've put them.", Accessories.CODE + 60));
-		a.add(b("← " + name + "'s room", 0xB0B0B0, "The room's own page.", CODE + 46));
-		show(p, Component.literal(name + "'s Wardrobe").withColor(l.info().color()), List.of(new PlainMessage(Component.literal("Everything " + name + " wears. What you put on stays on, at home and out with you, unless it's one of the things that change by themselves.").withColor(0xD8D8D8), 300)), a);
+		if (Outfits.does(key) || casual(key) || Looks.any(key, 'o') || Looks.any(key, 'c')) a.add(b("Outfit: " + called(key, set(l.r)), 0xFFE08A, "Choose what " + name + " wears, or let " + name + " match the biome or the calendar.", CODE + 4));
+		if (Barefoot.goes(key) && RoomShoes.hasRack(owner, key)) { Laundry.at(p, l); a.add(b("Shoes & socks", 0xFFD098, "Shoes, socks, nail polish and anklets.", Laundry.CODE)); }   // [feet]
+		a.add(b("Accessories & glasses", 0xE8C8F0, "Glasses, hats, necklaces, backpacks, scarves, hair accents, wristwear, shoulder buddies and belt charms.", Accessories.CODE + 1));
+		if (Pajamas.has(key)) { boolean pj = Pajamas.yours(owner, key); a.add(b("Pajamas: " + (pj ? "On" : "Off"), 0xC8B8FF, pj ? "Click to change back into regular clothes." : "Click to put pajamas on now. " + name + " also changes into them at bedtime.", CODE + 6)); }
+		a.add(b("Automatic changes", 0x9AE0C8, "Choose which clothes and held items may change with the weather and the place.", CODE + 5));
+		a.add(b("← " + name + "'s room", 0xB0B0B0, "Go to " + name + "'s room menu.", CODE + 46));
+		show(p, Component.literal(name + "'s Wardrobe").withColor(l.info().color()), List.of(new PlainMessage(Component.literal("Choose what " + name + " wears, at home and while traveling with you.").withColor(0xD8D8D8), 300)), a);
 	}
 
 	/** the owner: "A.) Biome matched. B.) Calendar matched ... C.) Locked/Off (Player's Selection)": the first two, and then everything it can be locked to */
-	private static void outfits(ServerPlayer p, Rooms.Live l) {
-		String name = l.info().name(), key = l.r.key, now = set(l.r); boolean does = Outfits.does(key); List<ActionButton> a = new ArrayList<>();
-		String[][] all = { { "", does ? "Match the biome" : "By itself", does ? "Dresses for wherever you are, and wears the everyday one where it's mild or dangerous." : name + " changes when it suits." }, { "cal", "Match the calendar", "Dresses for the season it really is, by today's date." },
-			{ "rnd", "Surprise me", "At home, anything " + name + " fancies, a new one each day, whatever the weather or the date. Out with you, to match the biome." },
-			{ "own", "Everyday", "What " + name + " always wore." }, { "casual", "Casual", "The clothes for home, everywhere." }, { "sp", "Spring", "" }, { "su", "Summer", "" }, { "au", "Autumn", "" }, { "wi", "Winter", "" }, { "ho", "Lounging", "Something comfortable." } };
+	static void outfits(ServerPlayer p, Rooms.Live l) {
+		String name = l.info().name(), key = l.r.key, now = set(l.r); boolean does = Outfits.seasons(key); List<ActionButton> a = new ArrayList<>();
+		String[][] all = { { "", does ? "Match the biome" : name + " decides", does ? "Wears an outfit that suits the biome you're in. Wears the everyday outfit in mild or dangerous places." : name + " decides when to change." }, { "cal", "Match the calendar", "Wears an outfit for the current real-world season." },
+			{ "rnd", "Random", "Wears a random outfit each day at home. Matches the biome while traveling." },
+			{ "own", "Everyday", name + "'s original outfit." }, { "casual", "Casual", name + "'s casual clothes." }, { "sp", "Spring", "" }, { "su", "Summer", "" }, { "au", "Autumn", "" }, { "wi", "Winter", "" }, { "ho", "Lounging", "Comfortable clothes for home." }, { "ne", "Nether", "" }, { "en", "End", "" }, { "hl", "Hollow", "" }, { "he", "Heist", "" } };
 		for (int i = 0; i < all.length; i++) {
-			String s = all[i][0]; if (s.equals("cal") || s.equals("rnd") ? !does : s.equals("casual") ? !casual(key) : i > 4 && !Outfits.of(key).contains(s)) continue;
+			String s = all[i][0]; if (s.equals("cal") || s.equals("rnd") ? !does : s.equals("casual") ? !casual(key) : i > 4 && !Outfits.wears(l.r.owner, key, s)) continue;
 			boolean on = now.equals(s), auto = i < 3;
-			a.add(b((on ? "✔ " : "") + (auto ? "" : "Lock: ") + all[i][1], on ? 0xFFE08A : auto ? 0x9AE0C8 : 0xD8E8F0, auto ? all[i][2] + (does && i < 2 ? " Some days at home, the everyday one all the same." : "") : (all[i][2].isEmpty() ? "" : all[i][2] + " ") + "Stays on, at home and out with you. Any shoes go with it.", CODE + 10 + i));
+			a.add(b((on ? "✔ " : "") + (auto ? "" : "Lock: ") + all[i][1], on ? 0xFFE08A : auto ? 0x9AE0C8 : 0xD8E8F0, auto ? all[i][2] + (does && i < 2 ? " Still wears the everyday outfit at home on some days." : "") : (all[i][2].isEmpty() ? "" : all[i][2] + " ") + "Always wears this, at home and while traveling. Shoes can still be changed.", CODE + 10 + i));
 		}
-		a.add(b("← Wardrobe", 0xFFD098, "Back.", CODE));
-		show(p, Component.literal(name + "'s Outfit").withColor(l.info().color()), List.of(new PlainMessage(Component.literal(now.isEmpty() && !does ? name + " chooses." : now.isEmpty() ? "Matching the biome." : now.equals("rnd") ? "Anything goes, at home." : now.equals("cal") ? "Matching the calendar." : "Locked: " + called(key, now) + ".").withColor(0xD8D8D8), 300)), a);
+		Looks.rows(p, key, 'o', a);
+		if (Looks.any(key, 'c')) a.add(b("Everyday colors →", 0xFF9AC8, "Color variants for the Everyday outfit, from heists and the Tailor.", Looks.COLORS));
+		a.add(b("← Wardrobe", 0xFFD098, "Go back to the wardrobe.", CODE));
+		show(p, Component.literal(name + "'s Outfit").withColor(l.info().color()), List.of(new PlainMessage(Component.literal("Current setting: " + (now.isEmpty() || now.equals("cal") || now.equals("rnd") ? "" : "Locked to ") + called(key, now) + ".").withColor(0xD8D8D8), 300)), a);
 	}
-	private static final String[] ORDER = { "", "cal", "rnd", "own", "casual", "sp", "su", "au", "wi", "ho" };
-	private static void wear(ServerPlayer p, Rooms.Live l, String s) {
+	private static final String[] ORDER = { "", "cal", "rnd", "own", "casual", "sp", "su", "au", "wi", "ho", "ne", "en", "hl", "he" };
+	static void wear(ServerPlayer p, Rooms.Live l, String s) {
 		String key = l.r.key, owner = l.r.owner;
 		boolean auto = s.isEmpty() || s.equals("cal") || s.equals("rnd");
-		if (s.equals("casual") ? !casual(key) : s.equals("cal") || s.equals("rnd") ? !Outfits.does(key) : !s.isEmpty() && !s.equals("own") && !Outfits.of(key).contains(s)) return;
+		if (s.equals("casual") ? !casual(key) : s.equals("cal") || s.equals("rnd") ? !Outfits.seasons(key) : !s.isEmpty() && !s.equals("own") && !Outfits.wears(owner, key, s)) return;
 		if (casual(key)) { Rooms.wear(l.r, s.equals("casual") ? "on" : auto ? "" : "off"); if (key.equals("ava")) Footwear.out(owner, true); if (Rooms.LIVE.containsValue(l)) HomeWear.asked(l); }   // [feet] was: if (casual(key)) { Rooms.wear(l.r, s.equals("casual") ? "on" : auto ? "" : "off"); if (Rooms.LIVE.containsValue(l)) HomeWear.asked(l); }
-		Rooms.keeps(owner, key, "clothes", !auto);
+		Rooms.own(owner, key, "clothes", auto ? Rooms.autoOff(owner, "clothes") ? 1 : 0 : -1);
 		if (!auto && Rooms.fieldMode(owner, key) == Rooms.FM_OFF || auto && !Rooms.isSmart(owner, key)) Rooms.fieldMode(owner, key, Rooms.FM_SMART);      // (out with you as well)
 		if (Outfits.does(key)) Outfits.choose(owner, key, s.equals("casual") ? "own" : s);
 	}
@@ -95,31 +96,26 @@ public final class Dresser {
 	/** (Rooms.page) what's about the room */
 	static void options(ServerPlayer p, Rooms.Live l) {
 		Rooms.Room r = l.r; String name = l.info().name(); List<ActionButton> a = new ArrayList<>(); int c = Rooms.CODE;
-		if (Rooms.many(r)) { boolean main = Rooms.isMain(r); a.add(b(main ? "✔ Main room" : "Make this the main room", main ? 0xFFE08A : 0xD8D0B0, main ? name + " lives here, and goes to another room only when you call from its frame. Press to have " + name + " go by where you are, instead." : name + " would live here, and go to another only when called from its frame.", c + 26)); }
+		if (Rooms.many(r)) { boolean main = Rooms.isMain(r); a.add(b(main ? "✔ Main room" : "Make this the main room", main ? 0xFFE08A : 0xD8D0B0, main ? name + " lives in this room unless you call them to another one. Click to let " + name + " move to whichever room is nearest you." : "Click to have " + name + " live in this room.", c + 26)); }
 		boolean sign = !Quiet.why(l).isEmpty();
-		a.add(b("Do Not Disturb: " + (sign ? "on" : "off"), sign ? 0xFFE3B0 : 0xD0A8A8, sign ? "Press to let visitors in again." : "No other follower calls here, and " + name + " doesn't go calling. You can come in whenever you like.", c + 8));
-		a.add(b("Buttons & levers: " + (l.h.handsOff ? "hands off" : "they may"), l.h.handsOff ? 0xD0A8A8 : 0xB8E0A0, l.h.handsOff ? "Left alone. Press to let them." : "Now and then " + name + " presses one, out of curiosity. Press to stop that.", c + 9));
-		a.add(b("Doors & gates: " + (l.h.shutIn ? "hands off" : "they may"), l.h.shutIn ? 0xD0A8A8 : 0xB8E0A0, l.h.shutIn ? "Shut ones are left shut. Press to let them." : name + " opens doors and fence gates to get about, and shuts the gates after. Press to stop that.", c + 24));
-		if (Week.lost(p)) a.add(b("Ask for another planner", 0xFFD890, "The Weekly Planner: you haven't got it on you, or on your Rat Pack.", c + 22));
-		a.add(b("← " + name + "'s room", 0xFFD098, "Back.", CODE + 46));
-		show(p, Component.literal(name + "'s room: options").withColor(l.info().color()), List.of(new PlainMessage(Component.literal("How the room's run.").withColor(0xD8D8D8), 300)), a);
-	}
-
-	/** (Accessories.choices) the two that go before the rest */
-	static void first(Rooms.Live l, List<ActionButton> a) {
-		boolean on = Rooms.isSmart(l.r.owner, l.r.key), imm = Rooms.fieldImmersive(l.r.owner, l.r.key);
-		a.add(b("Changes out with you: " + (on ? "on" : "off"), on ? 0x8AE08A : 0xD0A8A8, on ? "Press to have nothing at all change out there." : "Nothing changes out there. Press to let it, and choose which things.", CODE + 2));
-		if (on) a.add(b("How: " + (imm ? "takes its time" : "at once"), imm ? 0x9AD0FF : 0xFFE08A, imm ? "Waits till you've stopped, and changes where you can see it. Press for at once." : "Changed as soon as the weather or the place has. Press to have it take its time.", CODE + 3));
+		a.add(b("Do Not Disturb: " + (sign ? "On" : "Off"), sign ? 0xFFE3B0 : 0xD0A8A8, sign ? "Other followers won't visit. Click to allow visitors again." : "Click to stop other followers from visiting, and " + name + " from visiting them. You can always come in.", c + 8));
+		a.add(b("Use buttons & levers: " + (l.h.handsOff ? "Off" : "On"), l.h.handsOff ? 0xD0A8A8 : 0xB8E0A0, l.h.handsOff ? name + " leaves buttons and levers alone. Click to allow it." : name + " sometimes plays with buttons and levers in this room. Click to stop this.", c + 9));
+		a.add(b("Open doors & gates: " + (l.h.shutIn ? "Off" : "On"), l.h.shutIn ? 0xD0A8A8 : 0xB8E0A0, l.h.shutIn ? name + " leaves closed doors and gates closed. Click to allow opening them." : name + " opens doors and gates to get around, and closes gates afterward. Click to stop this.", c + 24));
+		if (Week.lost(p)) a.add(b("Replace lost Weekly Planner", 0xFFD890, "You don't have a Weekly Planner on you or in your Rat Pack. Click to get a new one.", c + 22));
+		a.add(b("← " + name + "'s room", 0xFFD098, "Go back to the room menu.", CODE + 46));
+		show(p, Component.literal(name + "'s Room Options").withColor(l.info().color()), List.of(new PlainMessage(Component.literal("Settings for this room.").withColor(0xD8D8D8), 300)), a);
 	}
 
 	static boolean action(ServerPlayer p, int c) {
+		if (Looks.action(p, at(p), c)) return true;
 		if (c < CODE || c > LAST) return false;
-		Rooms.Live l = at(p); if (l == null) return true;
+		Rooms.Live l = at(p);
+		if (Auto.action(p, l, c)) return true;
+		if (l == null) return true;
 		int n = c - CODE; String owner = l.r.owner, key = l.r.key;
 		if (n == 1) { looks = true; try { p.level().getServer().getCommands().performPrefixedCommand(p.level().getServer().createCommandSourceStack().withSuppressedOutput(), "execute as " + p.getStringUUID() + " at @s run function bm:p119/plain/" + key); } finally { looks = false; } return true; }
-		if (n == 2) { Rooms.fieldMode(owner, key, Rooms.isSmart(owner, key) ? Rooms.FM_MANUAL : Rooms.FM_SMART); Accessories.choices(p, l); return true; }
-		if (n == 3) { Rooms.fieldImmersive(owner, key, !Rooms.fieldImmersive(owner, key)); Accessories.choices(p, l); return true; }
 		if (n == 4) { outfits(p, l); return true; }
+		if (n == 5) { Auto.open(p, l); return true; }
 		if (n == 6) { if (Accessories.tgtLies(l)) p.sendOverlayMessage(Component.literal(l.info().name() + " is asleep.").withColor(0xC8B090)); else Pajamas.press(p, l); page(p, l); return true; }
 		if (n >= 10 && n < 10 + ORDER.length) { wear(p, l, ORDER[n - 10]); outfits(p, l); return true; }
 		if (n == 45) { options(p, l); return true; }

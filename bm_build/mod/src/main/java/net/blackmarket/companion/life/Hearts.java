@@ -710,6 +710,9 @@ public final class Hearts {
 		return new ActionButton(new CommonButtonData(l, tip.isEmpty() ? Optional.empty() : Optional.of(t(tip, 0xAAAAAA)), w), Optional.of(new StaticAction(new ClickEvent.RunCommand("/trigger bm.act set " + code))));
 	}
 
+	static boolean has(String key) { return ALL.containsKey(key); }
+	/** (Front) in a line */
+	static String feeling(Life.S st) { int m = memo(st) == null ? 0 : memo(st).mood; return st.r.name + (m <= -60 ? " is having a hard time." : m <= -30 ? " is a bit low." : m >= 75 ? " is on top of the world." : m >= 45 ? " is in high spirits." : m >= 15 ? " is content." : " is all right."); }
 	static void page(ServerPlayer p, String key) {
 		Life.S st = null;
 		for (Life.S s : Life.crew(p)) if (s.r.key.equals(key)) st = s;

@@ -279,7 +279,7 @@ if PHASE2:
     R297.lore()
 
 OUT = None
-VERSION2 = 'v4.4b'                               # (the phase-2 version: the load message, pack.mcmeta, BUTTON_CODES.md)
+VERSION2 = 'v4.4c'                               # (the phase-2 version: the load message, pack.mcmeta, BUTTON_CODES.md)
 FUNCS = {}
 
 
@@ -1747,5 +1747,6 @@ if __name__ == '__main__':
     _done = OUTROOT + '/BlackMarket_DP.done'
     if os.path.exists(_done): os.remove(_done)
     f = build(OUTROOT + '/BlackMarket_DP')
+    import plainwords; plainwords.apply(OUTROOT + '/BlackMarket_DP')       # 4.4c: every Settings page, in plain words
     print(len(f), 'functions;', len(ITEMS), 'items')
     open(_done, 'w').write(str(sum(len(fs) for _b, _d, fs in os.walk(_done[:-5]))))

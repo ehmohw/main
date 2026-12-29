@@ -46,6 +46,7 @@ public final class Ui {
 						else p.sendOverlayMessage(net.minecraft.network.chat.Component.literal("You need your Partner Wheel with you (or on your Rat Pack)."));
 					}
 					else if (op.equals("pw_list")) partners(s, p);
+					else if (op.equals("front")) net.blackmarket.companion.life.Front.pick(p, msg.tag().getIntOr("id", -1));      // (4.4c: the pick key)
 					else if (op.equals("life_opt")) net.blackmarket.companion.life.Life.options(p, msg.tag());     // (3.4a: your follower-life settings)
 					else if (op.equals("emote")) net.blackmarket.companion.life.Life.emote(p, msg.tag().getStringOr("e", ""));   // (3.4a: the wheel's emote ring)
 					else if (op.equals("cmd")) net.blackmarket.companion.body.Crew.command(s, p, msg.tag());     // (3.2r: your orders)
@@ -139,7 +140,7 @@ public final class Ui {
 	static void send(ServerPlayer p, CompoundTag t) { ServerPlayNetworking.send(p, new BmPayload.ToClient(t)); }
 
 	/** the datapack's functions, as the player (at them), with the menu titled `mute` held back (the screen refreshes instead) */
-	static void run(MinecraftServer s, ServerPlayer p, String mute, String... cmds) {
+	public static void run(MinecraftServer s, ServerPlayer p, String mute, String... cmds) {
 		UUID was = quiet; String wasM = Ui.mute;
 		quiet = p.getUUID(); Ui.mute = mute;
 		try {

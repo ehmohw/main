@@ -360,9 +360,9 @@ final class RoomDays {
 		var common = new CommonDialogData(Component.literal(i.name()).withColor(i.color()), Optional.empty(), true, false, DialogAction.CLOSE,
 			List.of(new PlainMessage(Component.literal("Stay a while with " + i.name() + "?").withColor(0xFFFFFF), 260), new PlainMessage(Component.literal("Once a day: +4 bond.").withColor(0x808080), 260)), List.of());
 		p.openDialog(Holder.direct(new MultiActionDialog(common, List.of(
-			Hearts.btn(Component.literal("Tell me a story").withColor(0xFFE08A), i.name() + " has a few.", Rooms.CODE + 5, 200),
-			Hearts.btn(Component.literal("Share a snack").withColor(0xFF9AC8), "Something from " + i.name() + "'s own plate.", Rooms.CODE + 6, 200),
-			Hearts.btn(Component.literal("Just sit together").withColor(0x9AD0FF), "Nobody has to say anything.", Rooms.CODE + 7, 200)),
+			Hearts.btn(Component.literal("Tell me a story").withColor(0xFFE08A), i.name() + " tells you a story.", Rooms.CODE + 5, 200),
+			Hearts.btn(Component.literal("Share a snack").withColor(0xFF9AC8), i.name() + " shares some food with you.", Rooms.CODE + 6, 200),
+			Hearts.btn(Component.literal("Just sit together").withColor(0x9AD0FF), "Spend a quiet moment together.", Rooms.CODE + 7, 200)),
 			Optional.of(new ActionButton(new CommonButtonData(Component.literal("Not now"), 150), Optional.empty())), 1)));
 	}
 

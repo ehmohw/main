@@ -524,6 +524,7 @@ final class Moments {
 
 	static boolean holdingUmbrella(TamableAnimal f) { GearHold g = UMBRELLAS.get(f); return g != null && !g.stowing && g.prop != null && g.prop.e != null && !g.prop.e.isRemoved(); }
 	static boolean holdingLantern(TamableAnimal f) { GearHold g = LANTERNS.get(f); return g != null && !g.stowing && g.prop != null && g.prop.e != null && !g.prop.e.isRemoved(); }
+	static boolean umbrellas(String key) { return UMBRELLA.contains(key); }
 	static boolean umbrellaLeft(TamableAnimal f) { GearHold g = UMBRELLAS.get(f); return g != null && !g.stowing && "arml".equals(g.boneRole); }
 	static boolean lanternLeft(TamableAnimal f) { GearHold g = LANTERNS.get(f); return g != null && !g.stowing && "arml".equals(g.boneRole); }
 
@@ -707,7 +708,7 @@ final class Moments {
 		boolean rain = !away && level.isRaining();
 		java.util.Set<TamableAnimal> keep = new java.util.HashSet<>();
 		if (rain) for (Life.S st : crew) {
-			if (!UMBRELLA.contains(st.r.key) || gearBlocked(st) || !exposedToRain(level, st.f.blockPosition())) continue;
+			if (!UMBRELLA.contains(st.r.key) || Auto.off(st, "umbrella") || gearBlocked(st) || !exposedToRain(level, st.f.blockPosition())) continue;
 			keep.add(st.f);
 			GearHold u = UMBRELLAS.get(st.f);
 			String role = pickFreeHand(st.f, st.r.key, false);
@@ -750,7 +751,7 @@ final class Moments {
 			if (gearBlocked(st) && !LANTERNS.containsKey(st.f) || !needsLantern(level, st.f)) continue;
 			dark++;
 			if (bright(st)) { lit++; continue; }
-			if (RoomLife.petLike(st.r.key) || !Care.can(st) || gearBlocked(st)) continue;
+			if (RoomLife.petLike(st.r.key) || !Care.can(st) || gearBlocked(st) || Auto.off(st, "lantern")) continue;
 			bear.add(st);
 		}
 		bear.sort(java.util.Comparator.comparingInt((Life.S st) -> LANTERNS.get(st.f) instanceof GearHold g && !g.stowing ? 0 : 1).thenComparing(st -> st.r.key));

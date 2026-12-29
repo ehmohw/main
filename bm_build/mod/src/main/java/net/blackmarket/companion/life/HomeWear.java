@@ -353,7 +353,7 @@ public final class HomeWear {
 	private static void apply(ServerLevel level, TamableAnimal f, boolean on) {
 		var b = Bodies.of(f);
 		if (b == null) return;
-		boolean hatHead = !on && (leoHatOff(f) || Pajamas.hatless(f));
+		boolean hatHead = !on && (leoHatOff(f) || Pajamas.hatless(f) || Outfits.bareheaded(f));
 		for (Display q : b.parts) {
 			if (!(q instanceof Display.ItemDisplay d) || d.isRemoved()) continue;
 			var id = f.level() != level ? null : ((ItemDisplayAccess) d).bm$item().get(DataComponents.ITEM_MODEL);

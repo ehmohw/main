@@ -85,7 +85,7 @@ public final class Rooms {
 	// ------------------------------------------------------------------------------------------------ what's kept with the world
 	static final class Room { String dim, owner, ownerName, key; int x, y, z, no; transient int outSince, backSince; }
 	static final class Home { long placed = Long.MIN_VALUE; float placedYaw; long broomPos = Long.MIN_VALUE; float broomYaw; String awayGiftFrom = ""; long awayGiftPos = Long.MIN_VALUE; final Set<String> down = new HashSet<>(); final Map<String, String> spots = new HashMap<>(); boolean starred; String theme = "", noTree = "", noLights = "", decked = "", lately = ""; long warmDay = -1, hourDay = -1, setDay = -1, metDay = -1; boolean missed; final Set<String> warmBy = new HashSet<>(); final int[] hours = new int[8]; final long[] hourLast = { -1, -1, -1, -1, -1, -1, -1, -1 }; Size.Was size; String quiet = ""; long quietTill, quietDay = -1; boolean quietYou, handsOff, shutIn; List<Diary.Page> book = new ArrayList<>(); long giftBox; int giftSlot = -1; String giftId = ""; int hobbyDays, hobbyStage; long hobbyReal = -1, wallDay = -1, overDay = -10; long sickDay = -1, nextSick = -1, stayDay = -1, doorDay = -10; final Map<String, String> pets = new LinkedHashMap<>(); boolean caged; long askDay = -10; long box, callDay = -1; int calls; String seenId; int best; long visitDay = -1; boolean moved; Map<String, Long> taken = new HashMap<>(); Set<String> put = new HashSet<>(), shown = new HashSet<>(), kinds = new HashSet<>(), feared = new HashSet<>(), noted = new HashSet<>(), talked = new HashSet<>(); List<String> news = new ArrayList<>(), wants = new ArrayList<>(); long noteDay = -1, treatDay = -1; String treat, seen; }
-	static final class Data { Map<String, Room> rooms = new HashMap<>(); Map<String, Home> homes = new HashMap<>(); Map<String, Integer> main = new HashMap<>(), fieldMode = new HashMap<>(); Map<String, String> at = new HashMap<>(), wear = new HashMap<>(); Set<String> wearIn = new HashSet<>(), fieldInstant = new HashSet<>(); Map<String, Set<String>> keeps = new HashMap<>(); Map<String, String> outfit = new HashMap<>(); }
+	static final class Data { Map<String, Room> rooms = new HashMap<>(); Map<String, Home> homes = new HashMap<>(); Map<String, Integer> main = new HashMap<>(), fieldMode = new HashMap<>(); Map<String, String> at = new HashMap<>(), wear = new HashMap<>(); Set<String> wearIn = new HashSet<>(), fieldInstant = new HashSet<>(); Map<String, Set<String>> keeps = new HashMap<>(); Map<String, String> outfit = new HashMap<>(); Set<String> found = new HashSet<>(), autoOff = new HashSet<>(); Map<String, Boolean> autoAll = new HashMap<>(); }
 	private static Data data = new Data();
 	private static Path file;
 	static boolean dirty;
@@ -208,6 +208,9 @@ public final class Rooms {
 	/** 4.4b (Outfits): "" by itself, own, or a season's */
 	static String outfit(String owner, String key) { return data.outfit == null ? "" : data.outfit.getOrDefault(owner + "|" + key, ""); }
 	static void outfit(String owner, String key, String s) { if (data.outfit == null) data.outfit = new HashMap<>(); if (s.isEmpty()) data.outfit.remove(owner + "|" + key); else data.outfit.put(owner + "|" + key, s); dirty = true; }
+	/** (Outfits) the hidden ones, once they've been where they're for: owner|key|which */
+	static boolean found(String owner, String key, String s) { return data.found != null && data.found.contains(owner + "|" + key + "|" + s); }
+	static void find(String owner, String key, String s) { if (data.found == null) data.found = new HashSet<>(); data.found.add(owner + "|" + key + "|" + s); dirty = true; }
 	static void wear(Room r, String s) { if (s.isEmpty()) data.wear.remove(mine(r)); else data.wear.put(mine(r), s); dirty = true; }
 	static boolean many(Room r) { return all(mine(r)).size() > 1; }
 	static boolean isMain(Room r) { return data.main.getOrDefault(mine(r), 0) == no(r); }
@@ -222,7 +225,7 @@ public final class Rooms {
 		String id = owner + "|" + key;
 		Integer m = data.fieldMode.get(id);
 		if (m != null) return Math.max(0, Math.min(3, m));
-		return FM_OFF;
+		return smartAll(owner) ? FM_SMART : FM_OFF;                                               // (4.4c: nothing of its own: everyone's)
 	}
 	static void fieldMode(String owner, String key, int mode) {
 		String id = owner + "|" + key;
@@ -235,7 +238,19 @@ public final class Rooms {
 	static boolean isSmart(String owner, String key) { return owner != null && fieldMode(owner, key) == FM_SMART; }
 	/** 4.4, the owner: "Please add new options so I can disable specific categories of accessories from being worn, while others can still dynamically change. For example, locking hat changes, but still allowing followers to
 	 *  change shoes or glasses in the field": what this one leaves as you've put it (Accessories.choices has the list), whatever the weather or the place */
-	static boolean keeps(String owner, String key, String what) { return owner != null && data.keeps != null && data.keeps.getOrDefault(owner + "|" + key, Set.of()).contains(what); }
+	static boolean keeps(String owner, String key, String what) { if (owner == null) return false; int o = own(owner, key, what); return o < 0 || o == 0 && Auto.kind(what) && autoOff(owner, what); }
+	/** 4.4c (Auto) an exception of its own: 1 on, -1 off; 0: it goes by everyone's */
+	static int own(String owner, String key, String what) { Set<String> k = data.keeps == null ? Set.of() : data.keeps.getOrDefault(owner + "|" + key, Set.of()); return k.contains(what) ? -1 : k.contains("+" + what) ? 1 : 0; }
+	static void own(String owner, String key, String what, int o) { if (data.keeps == null) data.keeps = new HashMap<>(); Set<String> k = data.keeps.computeIfAbsent(owner + "|" + key, x -> new HashSet<>()); k.remove(what); k.remove("+" + what); if (o != 0) k.add(o < 0 ? what : "+" + what); dirty = true; }
+	static boolean autoOff(String owner, String what) { return data.autoOff != null && data.autoOff.contains(owner + "|" + what); }
+	static void autoOff(String owner, String what, boolean off) { if (data.autoOff == null) data.autoOff = new HashSet<>(); if (off) data.autoOff.add(owner + "|" + what); else data.autoOff.remove(owner + "|" + what); dirty = true; }
+	/** clothes that change out with you, for everyone: as you've said; or, never having said, if you've let any one of them */
+	static boolean smartAll(String owner) { Boolean b = data.autoAll == null ? null : data.autoAll.get(owner); if (b != null) return b; for (var e : data.fieldMode.entrySet()) if (e.getValue() == FM_SMART && e.getKey().startsWith(owner + "|")) return true; return false; }
+	static void smartAll(String owner, boolean on) { if (data.autoAll == null) data.autoAll = new HashMap<>(); data.autoAll.put(owner, on); dirty = true; }
+	static boolean ownMode(String owner, String key) { return data.fieldMode.containsKey(owner + "|" + key); }
+	static int exceptions(String owner) { int n = 0; for (var e : data.fieldMode.keySet()) if (e.startsWith(owner + "|")) n++; if (data.keeps != null) for (var e : data.keeps.entrySet()) if (e.getKey().startsWith(owner + "|")) for (String k : e.getValue()) if (!k.equals("clothes") && Auto.kind(k.startsWith("+") ? k.substring(1) : k)) n++; return n; }
+	/** (an outfit you've locked it to is what you chose, not an exception: that stays) */
+	static void clearExceptions(String owner) { boolean on = smartAll(owner); smartAll(owner, on); data.fieldMode.keySet().removeIf(e -> e.startsWith(owner + "|")); if (data.keeps != null) for (var e : data.keeps.entrySet()) if (e.getKey().startsWith(owner + "|")) e.getValue().removeIf(k -> !k.equals("clothes") && Auto.kind(k.startsWith("+") ? k.substring(1) : k)); dirty = true; }
 	static void keeps(String owner, String key, String what, boolean on) {
 		if (data.keeps == null) data.keeps = new HashMap<>();
 		Set<String> k = data.keeps.computeIfAbsent(owner + "|" + key, x -> new HashSet<>());
@@ -2093,7 +2108,7 @@ public final class Rooms {
 				b.add(Component.literal(i.name() + " would love " + String.join(", ", w.subList(0, Math.min(3, w.size()))) + "." + more).withColor(0xFF9AC8));
 			}
 			if (!s.fear.isEmpty()) b.add(Component.literal(i.name() + " doesn't like the look of " + String.join(" or ", s.fear.stream().map(Pic::name).distinct().toList()) + ".").withColor(0xE09060));
-			b.add(Component.literal("Call in once a day: +" + (1 + 2 * tier(s.score)) + " bond. Each time the room gets better than it's ever been, more again.").withColor(0x808080));
+			b.add(Component.literal("Visit once a day for +" + (1 + 2 * tier(s.score)) + " bond. Improving the room earns more.").withColor(0x808080));
 		}
 		if (r.owner.equals(p.getUUID().toString())) b.add(Week.line(p));
 		if (RoomDays.sick(l, lv)) b.add(Component.literal(i.name() + " is under the weather today. A bowl of soup would help.").withColor(0xE0C080));
@@ -2109,15 +2124,15 @@ public final class Rooms {
 		boolean sign = !Quiet.why(l).isEmpty();
 		List<ActionButton> a = new ArrayList<>();
 		boolean home = l.host != null && l.host.isAlive();
-		if (home) a.add(Hearts.btn(Component.literal("Come with me").withColor(0x7AFF7A), i.name() + " comes along with you, from right here.", CODE, 200));
-		else a.add(Hearts.btn(Component.literal(all(mine(r)).size() > 1 ? "Call them here" : "Call them back").withColor(0x7AFF7A), i.name() + " heads home to this room.", CODE + 1, 200));
-		if (home && l.visiting == null) a.add(Hearts.btn(Component.literal("Stay a while").withColor(0x9AD0FF), "A story, a snack, or just sitting together.", CODE + 4, 200));
-		if (home) a.add(Hearts.btn(Component.literal("Bring them to the frame").withColor(0xFFE08A), "Stuck somewhere, or out visiting? " + i.name() + " is put right here.", CODE + 2, 200));
-		if (home) a.add(Hearts.btn(Component.literal("Decorations").withColor(0xFFE08A), "Christmas, Halloween, Easter, or whatever the calendar says; and what's up and what isn't.", CODE + 10, 200));
+		if (home) a.add(Hearts.btn(Component.literal("Come with me").withColor(0x7AFF7A), i.name() + " joins you from here.", CODE, 200));
+		else a.add(Hearts.btn(Component.literal(all(mine(r)).size() > 1 ? "Call to this room" : "Call home").withColor(0x7AFF7A), i.name() + " comes home to this room.", CODE + 1, 200));
+		if (home && l.visiting == null) a.add(Hearts.btn(Component.literal("Stay a while").withColor(0x9AD0FF), "Hear a story, share a snack, or sit together.", CODE + 4, 200));
+		if (home) a.add(Hearts.btn(Component.literal("Bring to frame").withColor(0xFFE08A), "Moves " + i.name() + " here. Useful if they're stuck or visiting someone.", CODE + 2, 200));
+		if (home) a.add(Hearts.btn(Component.literal("Decorations").withColor(0xFFE08A), "Choose holiday decorations for this room.", CODE + 10, 200));
 		// (4.4b, the owner: "move forward with Menu clean ups": what they wear is all in the one place now, and the switches are behind "Room options")
-		if (l.h != null) a.add(Hearts.btn(Component.literal("Wardrobe").withColor(0xFF9AC8), "Outfits, colors, shoes, glasses, accessories and pajamas; and which of them may change by themselves.", Dresser.CODE, 200));
-		if (l.h != null) a.add(Hearts.btn(Component.literal(sign ? "Room options  (Do Not Disturb)" : "Room options").withColor(sign ? 0xFFE3B0 : 0xD8D0B0), "The main room, Do Not Disturb, and what " + i.name() + " may touch.", Dresser.OPTIONS, 200));
-		if (FROM_DIR.contains(p.getUUID())) a.add(Hearts.btn(Component.literal("← Room Directory").withColor(0xFFE08A), "Return to the remote Room Directory roster.", RoomManager.CODE, 200));
+		if (l.h != null) a.add(Hearts.btn(Component.literal("Wardrobe").withColor(0xFF9AC8), "Outfits, colors, shoes, accessories and pajamas.", Dresser.CODE, 200));
+		if (l.h != null) a.add(Hearts.btn(Component.literal(sign ? "Room options (Do Not Disturb is on)" : "Room options").withColor(sign ? 0xFFE3B0 : 0xD8D0B0), "Main room, Do Not Disturb, and what " + i.name() + " may use.", Dresser.OPTIONS, 200));
+		if (FROM_DIR.contains(p.getUUID())) a.add(Hearts.btn(Component.literal("← Room Directory").withColor(0xFFE08A), "Go back to the Room Directory.", RoomManager.CODE, 200));
 		p.openDialog(Holder.direct(new net.minecraft.server.dialog.MultiActionDialog(common, a, Optional.of(new ActionButton(new CommonButtonData(Component.literal("Close"), 150), Optional.empty())), 2)));
 	}
 
@@ -2144,7 +2159,7 @@ public final class Rooms {
 
 	/** a button of the page: true if it was one */
 	public static boolean action(ServerPlayer p, int c) {
-		if (Dresser.action(p, c)) return true;
+		if (Dresser.action(p, c) || Front.action(p, c)) return true;
 		if ((c < CODE || c > CODE + 29) && c != CODE + 50 && c != SWAP_CODE && c != FOOT_LOCK_CODE) return false;   // [feet] was: if ((c < CODE || c > CODE + 29) && c != CODE + 50 && c != SWAP_CODE) return false;
 		String id = PAGE.get(p.getUUID());
 		Room r = id == null ? null : data.rooms.get(id);

@@ -58,15 +58,15 @@ public final class PolishMenu {
 		boolean locked = RoomShoes.polishLocked(l.r.owner, l.r.key);
 		List<ActionButton> a = new ArrayList<>();
 		Accessories.at(p, l);
-		a.add(Hearts.btn(Component.literal("← Shoes & socks").withColor(0xFFD098), "Back.", Laundry.CODE, 200));
-		a.add(Hearts.btn(Component.literal("Mode: " + (locked ? "Locked" : "Dynamic")).withColor(locked ? 0xFFE08A : 0x9AD0FF),
-			locked ? "Locked: keeps the exact polish & jewelry you selected." : "Dynamic: " + name + " can change polish & jewelry naturally.", CODE + 1, 200));
+		a.add(Hearts.btn(Component.literal("← Shoes & socks").withColor(0xFFD098), "Go back to shoes and socks.", Laundry.CODE, 200));
+		a.add(Hearts.btn(Component.literal("Polish changes: " + (locked ? "Locked" : "Automatic")).withColor(locked ? 0xFFE08A : 0x9AD0FF),
+			locked ? name + " keeps the polish and jewelry you picked. Click to let them change it." : name + " may change polish and jewelry on their own. Click to lock it.", CODE + 1, 200));
 		a.add(Hearts.btn(Component.literal("Colors").withColor(0xFFB0D8), "Pick a base polish color.", CODE + 2, 200));
 		a.add(Hearts.btn(Component.literal("Finishes").withColor(0xFFE8A0), "French tips, subtle glow, or glitter topcoat.", CODE + 3, 200));
 		a.add(Hearts.btn(Component.literal("Patterns").withColor(0xC8A8FF), "Gradient, rainbow, metallic, stripes, spirals, zigzag, floral, heart, and more.", CODE + 4, 200));
-		a.add(Hearts.btn(Component.literal("Toe Accents").withColor(0x8CE8FF), "Choose which individual toes get the accent color.", CODE + 5, 200));
+		a.add(Hearts.btn(Component.literal("Accent toes").withColor(0x8CE8FF), "Choose which toes get the accent color.", CODE + 5, 200));
 		a.add(Hearts.btn(Component.literal("Jewelry").withColor(0xFFE078), "Anklets, toe rings, and chime bells.", CODE + 6, 200));
-		String status = "Customize " + name + "'s polish and jewelry. Mode: " + (locked ? "Locked" : "Dynamic") + ".";
+		String status = "Customize " + name + "'s polish and jewelry. Changes: " + (locked ? "Locked" : "Automatic") + ".";
 		var common = new CommonDialogData(Component.literal(name + "'s Polish & Jewelry").withColor(l.info().color()),
 			Optional.empty(), true, false, DialogAction.CLOSE,
 			List.of(new PlainMessage(Component.literal(status).withColor(0xD8D8D8), 300)), List.of());
@@ -78,7 +78,7 @@ public final class PolishMenu {
 		String name = l.info().name();
 		String owner = l.r.owner, key = l.r.key;
 		List<ActionButton> a = new ArrayList<>();
-		a.add(Hearts.btn(Component.literal("← Back").withColor(0xFFD098), "Return to Polish & Jewelry.", CODE, 200));
+		a.add(Hearts.btn(Component.literal("← Back").withColor(0xFFD098), "Go back to polish and jewelry.", CODE, 200));
 		String title = name + "'s ";
 		String status = "";
 		if (sub == 2) {
@@ -87,7 +87,7 @@ public final class PolishMenu {
 			for (int i = 0; i < COLOR_NAMES.length; i++) {
 				boolean on = cur == COLOR_RGB[i];
 				int col = COLOR_RGB[i] == 0 ? 0xD8D8D8 : COLOR_RGB[i];
-				a.add(Hearts.btn(Component.literal((on ? "✔ " : "") + COLOR_NAMES[i]).withColor(col), "Set base polish color.", CODE + 20 + i, 200));
+				a.add(Hearts.btn(Component.literal((on ? "✔ " : "") + COLOR_NAMES[i]).withColor(col), "Use this color.", CODE + 20 + i, 200));
 			}
 			status = "Pick a base polish color (unlocked by default).";
 		} else if (sub == 3) {
@@ -95,7 +95,7 @@ public final class PolishMenu {
 			int cur = RoomShoes.finish(owner, key);
 			for (int i = 0; i < FINISH_NAMES.length; i++) {
 				boolean on = cur == i;
-				a.add(Hearts.btn(Component.literal((on ? "✔ " : "") + FINISH_NAMES[i]).withColor(0xFFE8A0), "Set topcoat finish.", CODE + 40 + i, 200));
+				a.add(Hearts.btn(Component.literal((on ? "✔ " : "") + FINISH_NAMES[i]).withColor(0xFFE8A0), "Use this finish.", CODE + 40 + i, 200));
 			}
 			status = "Pick a polish finish (works on short and grown-out nails).";
 		} else if (sub == 4) {
@@ -103,11 +103,11 @@ public final class PolishMenu {
 			int cur = RoomShoes.pattern(owner, key);
 			for (int i = 0; i < PATTERN_NAMES.length; i++) {
 				boolean on = cur == i;
-				a.add(Hearts.btn(Component.literal((on ? "✔ " : "") + PATTERN_NAMES[i]).withColor(0xC8A8FF), "Set nail art pattern.", CODE + 50 + i, 200));
+				a.add(Hearts.btn(Component.literal((on ? "✔ " : "") + PATTERN_NAMES[i]).withColor(0xC8A8FF), "Use this pattern.", CODE + 50 + i, 200));
 			}
 			status = "Pick a polish pattern (seasonal designs are weighted on holidays, never locked).";
 		} else if (sub == 5) {
-			title += "Toe Accents";
+			title += "Accent toes";
 			int mask = RoomShoes.accentMask(owner, key);
 			int curBase = RoomShoes.polish(owner, key);
 			int curSec = RoomShoes.second(owner, key, curBase);
@@ -117,10 +117,10 @@ public final class PolishMenu {
 				for (int i = 1; i < COLOR_RGB.length; i++) if (COLOR_RGB[i] == curSec) { secName = COLOR_NAMES[i]; secRgb = COLOR_RGB[i]; break; }
 			}
 			a.add(Hearts.btn(Component.literal("◀ Accent Color").withColor(0xD8D8D8), "Previous accent color.", CODE + 75, 200));
-			a.add(Hearts.btn(Component.literal("Accent: " + secName + " ▶").withColor(secRgb), "Next accent color (saved immediately).", CODE + 76, 200));
+			a.add(Hearts.btn(Component.literal("Accent: " + secName + " ▶").withColor(secRgb), "Next accent color.", CODE + 76, 200));
 			for (int i = 0; i < TOE_NAMES.length; i++) {
 				boolean on = (mask & (1 << i)) != 0;
-				a.add(Hearts.btn(Component.literal((on ? "✔ " : "") + TOE_NAMES[i]).withColor(on ? 0x8CE8FF : 0xB8C0C8), "Toggle accent on " + TOE_NAMES[i] + ".", CODE + 70 + i, 200));
+				a.add(Hearts.btn(Component.literal((on ? "✔ " : "") + TOE_NAMES[i]).withColor(on ? 0x8CE8FF : 0xB8C0C8), "Click to turn the accent color on or off for this toe.", CODE + 70 + i, 200));
 			}
 			status = "Choose an accent color, then toggle which individual toes wear it.";
 		} else if (sub == 6) {
@@ -130,9 +130,9 @@ public final class PolishMenu {
 			for (int i = 0; i < JEWEL_NAMES.length; i++) {
 				if (i == 7 && !key.equals("celi")) continue;
 				boolean on = cur == i;
-				a.add(Hearts.btn(Component.literal((on ? "✔ " : "") + JEWEL_NAMES[i]).withColor(0xFFE078), "Equip jewelry variant.", CODE + 80 + i, 200));
+				a.add(Hearts.btn(Component.literal((on ? "✔ " : "") + JEWEL_NAMES[i]).withColor(0xFFE078), "Wear this.", CODE + 80 + i, 200));
 			}
-			a.add(Hearts.btn(Component.literal((bell ? "✔ " : "") + "Anklet Chime Bell").withColor(bell ? 0xFFE888 : 0xB8B8C8), "Toggle soft step chimes.", CODE + 90, 200));
+			a.add(Hearts.btn(Component.literal((bell ? "✔ " : "") + "Anklet bell sound").withColor(bell ? 0xFFE888 : 0xB8B8C8), "Plays a soft chime with each step. Click to turn on or off.", CODE + 90, 200));
 			status = "Pick any anklet or toe-ring variant.";
 		}
 		var common = new CommonDialogData(Component.literal(title).withColor(l.info().color()),

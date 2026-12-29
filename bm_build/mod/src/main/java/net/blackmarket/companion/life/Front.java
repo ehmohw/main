@@ -1,0 +1,65 @@
+package net.blackmarket.companion.life;
+
+import net.blackmarket.companion.body.Crew;
+import net.minecraft.core.Holder;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.dialog.ActionButton;
+import net.minecraft.server.dialog.CommonButtonData;
+import net.minecraft.server.dialog.CommonDialogData;
+import net.minecraft.server.dialog.DialogAction;
+import net.minecraft.server.dialog.MultiActionDialog;
+import net.minecraft.server.dialog.body.PlainMessage;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.TamableAnimal;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.UUID;
+
+/**
+ * 4.4c, the owner: "Using the pick block key on a follower should open up their menu", "How can we rework and condense the follower menus?" A FRONT PAGE, the same for every one of them: six buttons at the most, and everything else a step behind one of
+ * them. Codes 100380-100389, through Rooms.action.
+ */
+public final class Front {
+	private Front() {}
+	static final int CODE = 100380, LAST = 100389;
+	private static final Map<UUID, String> WHO = new HashMap<>();
+	private static ActionButton b(String t, int col, String tip, int n) { return Hearts.btn(Component.literal(t).withColor(col), tip, CODE + n, 200); }
+	private static Rooms.Room room(ServerPlayer p, String key) { String me = p.getUUID().toString(); Rooms.Room best = null; for (Rooms.Room r : Rooms.rooms()) if (r.owner.equals(me) && r.key.equals(key) && (best == null || Rooms.isMain(r))) best = r; return best; }
+
+	/** (Ui, "front": the pick key, on that one) */
+	public static void pick(ServerPlayer p, int id) {
+		if (!(p.level().getEntity(id) instanceof TamableAnimal f) || f.distanceTo(p) > 24) return;
+		for (Rooms.Live l : Rooms.LIVE.values()) if (l.host == f) { if (l.r.owner.equals(p.getUUID().toString()) && Rooms.idOf(l.r) instanceof String i) Rooms.page(p, i, l.r); return; }      // (at home: its room's page is that)
+		if (f.getOwner() == p && Crew.info(f) instanceof Crew.Info i) page(p, i);
+	}
+	static void page(ServerPlayer p, Crew.Info i) {
+		WHO.put(p.getUUID(), i.key()); List<ActionButton> a = new ArrayList<>(); String name = i.name();
+		if (Hearts.has(i.key())) a.add(b("Talk", 0xFF9AC8, "See how " + name + " feels, your bond, and what " + name + " would like to do.", 1));
+		a.add(b("Wardrobe", 0xFFE08A, "Outfits, colors, shoes, accessories and pajamas.", 2));
+		a.add(b("Settings", 0x9AD0FF, "Chatter, particles, forms and returning items.", 3));
+		if (room(p, i.key()) != null) a.add(b("Room", 0xB8E0A0, "Open " + name + "'s room menu.", 4));
+		a.add(b("Send home", 0xD0A8A8, "Send " + name + " home.", 5));
+		p.openDialog(Holder.direct(new MultiActionDialog(new CommonDialogData(Component.literal(name).withColor(i.color()), Optional.empty(), true, false, DialogAction.CLOSE, List.of(new PlainMessage(Component.literal(line(p, i.key())).withColor(0xD8D8D8), 300)), List.of()), a,
+			Optional.of(new ActionButton(new CommonButtonData(Component.literal("Close"), 150), Optional.empty())), 2)));
+	}
+	private static String line(ServerPlayer p, String key) { for (Life.S s : Life.crew(p)) if (s.r.key.equals(key)) return Hearts.feeling(s); return "At your side."; }
+	static boolean action(ServerPlayer p, int c) {
+		if (c < CODE || c > LAST) return false;
+		String key = WHO.get(p.getUUID()); Crew.Info i = key == null ? null : Rooms.info(key); if (i == null) return true;
+		var s = p.level().getServer(); var src = s.createCommandSourceStack().withSuppressedOutput(); String as = "execute as " + p.getStringUUID() + " at @s run ";
+		switch (c - CODE) {
+			case 0 -> page(p, i);
+			case 1 -> Hearts.page(p, key);
+			case 2 -> { if (!Dresser.instead(p, key)) s.getCommands().performPrefixedCommand(src, as + "function bm:p119/plain/" + key); }
+			case 3 -> s.getCommands().performPrefixedCommand(src, as + "function bm:p260/fs/open/" + key);
+			case 4 -> { if (room(p, key) instanceof Rooms.Room r && Rooms.idOf(r) instanceof String id) Rooms.page(p, id, r); }
+			case 5 -> { s.getCommands().performPrefixedCommand(src, as + "scoreboard players operation #me bm.pid = @s bm.pid"); s.getCommands().performPrefixedCommand(src, as + "function bm:" + i.home()); }
+			default -> {}
+		}
+		return true;
+	}
+}

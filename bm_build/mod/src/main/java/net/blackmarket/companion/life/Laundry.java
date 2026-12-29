@@ -162,8 +162,8 @@ public final class Laundry {
 		String name = l.info().name();
 		boolean locked = RoomShoes.footLocked(l.r.owner, l.r.key);
 		return b("Home footwear: " + (locked ? "Locked" : "Unlocked"), locked ? 0xFFE08A : 0x8AE08A,
-			locked ? "Locked (" + RoomShoes.footLockSummary(l.r.owner, l.r.key) + "): keeps this footwear at home (shoes/socks can still come off before bed; dynamic field outfits can override). Click to unlock."
-				: "Unlocked: " + name + " can change footwear naturally at home (player choices last 5–10 min). Click to lock current footwear at home.",
+			locked ? "Locked (" + RoomShoes.footLockSummary(l.r.owner, l.r.key) + "). " + name + " keeps this on at home, except in bed. Click to unlock."
+				: name + " may change footwear at home. Anything you pick lasts 5 to 10 minutes. Click to lock what they're wearing now.",
 			LOCK_CODE);
 	}
 	static void page(ServerPlayer p, Rooms.Live l) {
@@ -171,18 +171,18 @@ public final class Laundry {
 		PAGE.put(p.getUUID(), l.id); String name = l.info().name(); boolean home = l.host != null && l.visiting == null, off = home && (l.r.key.equals("keeper") ? Footwear.kind(l.r.owner, l.r.key).isEmpty() : Barefoot.off(l.host)); Footwear.Sock on = off ? Barefoot.sock(l.host) : null;
 		boolean locked = RoomShoes.footLocked(l.r.owner, l.r.key);
 		List<net.minecraft.server.dialog.ActionButton> a = new ArrayList<>();
-		Accessories.at(p, l); a.add(b("← Wardrobe", 0xFFD098, "Back.", Dresser.CODE));
+		Accessories.at(p, l); a.add(b("← Wardrobe", 0xFFD098, "Go back to the wardrobe.", Dresser.CODE));
 		if (RoomShoes.polishMenuOn() && !Barefoot.isMaleFoot(l.r.owner, l.r.key)) { PolishMenu.at(p, l); a.add(b("Polish & jewelry", 0xFFB8E0, "Nail polish, finishes and anklets.", PolishMenu.CODE)); }
-		if (home) a.add(off ? b("Shoes back on, please", 0x9AD0FF, name + " puts them on again.", CODE + 2) : b("Shoes off, please", 0x9AD0FF, "Off, and onto the rack.", CODE + 1));
+		if (home) a.add(off ? b("Put shoes on", 0x9AD0FF, name + " puts shoes back on.", CODE + 2) : b("Take shoes off", 0x9AD0FF, name + " puts them on the rack.", CODE + 1));
 		boolean male = Barefoot.isMaleFoot(l.r.owner, l.r.key);
-		if (home && !male) a.add(b("Socks off, please", 0x9AD0FF, off && on == null ? "There aren't any on just now." : off ? "Off with the " + on.name() + "." : "And the shoes first.", CODE + 3));
+		if (home && !male) a.add(b("Take socks off", 0x9AD0FF, off && on == null ? name + " isn't wearing socks." : off ? "Takes off the " + on.name() + "." : "Takes off shoes first, then socks.", CODE + 3));
 		if (RoomShoes.data.open.contains(l.r.owner + "|" + l.r.key)) {
-			a.add(b("Choose Shoes", 0xFFD890, "Switch which shoes " + name + " wears.", SHOES_CODE));
+			a.add(b("Choose shoes", 0xFFD890, "Pick which shoes " + name + " wears.", SHOES_CODE));
 		}
-		List<Footwear.Sock> all = Footwear.drawer(l.r.owner, l.r.key); for (int i = 0; i < all.size() && i < 36; i++) { Footwear.Sock s = all.get(i); a.add(b(Character.toUpperCase(s.name().charAt(0)) + s.name().substring(1), lighter(s.a()), "Take a pair out. Right-click " + name + " with them to have them put on.", CODE + 4 + i)); }
-		String state = !home ? name + " isn't in, but the drawer is." : off ? on == null ? name + " is barefoot." : name + " has the " + on.name() + " on." : name + " has shoes on.";
-		if (locked) state += " Home footwear is locked (" + RoomShoes.footLockSummary(l.r.owner, l.r.key) + ").";
-		open(p, name + "'s Footwear & Socks", l.info().color(), state, a, 2);
+		List<Footwear.Sock> all = Footwear.drawer(l.r.owner, l.r.key); for (int i = 0; i < all.size() && i < 36; i++) { Footwear.Sock s = all.get(i); a.add(b(Character.toUpperCase(s.name().charAt(0)) + s.name().substring(1), lighter(s.a()), "Takes this pair out of the drawer. Right-click " + name + " with them to put them on.", CODE + 4 + i)); }
+		String state = !home ? name + " isn't home, but you can still use the sock drawer." : off ? on == null ? name + " is barefoot." : name + " is wearing the " + on.name() + "." : name + " is wearing shoes.";
+		if (locked) state += " Footwear at home is locked (" + RoomShoes.footLockSummary(l.r.owner, l.r.key) + ").";
+		open(p, name + "'s Shoes & Socks", l.info().color(), state, a, 2);
 	}
 	private static void shoesPage(ServerPlayer p, Rooms.Live l) {
 		if (!RoomShoes.hasRack(l.r.owner, l.r.key)) return;
@@ -192,7 +192,7 @@ public final class Laundry {
 		boolean wearingShoes = tgt != null && (key.equals("keeper") ? !Footwear.kind(owner, key).isEmpty() : !Barefoot.off(tgt));
 		String cur = wearingShoes ? Footwear.effectiveKind(owner, key) : null;
 		List<net.minecraft.server.dialog.ActionButton> a = new ArrayList<>();
-		a.add(b("← Back to Footwear & Socks", 0xFFD098, "Return to footwear and socks.", CODE));
+		a.add(b("← Shoes & socks", 0xFFD098, "Go back to shoes and socks.", CODE));
 		a.add(lockButton(l));
 		for (int i = 0; i < SHOE_KEYS.length; i++) {
 			String k = SHOE_KEYS[i];
@@ -200,12 +200,12 @@ public final class Laundry {
 			if (k.equals("lace") && !RoomShoes.hasLace(owner, key)) continue;
 			boolean on = cur != null && cur.equals(k);
 			boolean away = Rack.away(id, k);
-			a.add(b((on ? "✔ " : "") + SHOE_NAMES[i] + (away ? " (Away)" : ""), away ? 0x909098 : on ? 0xFFE08A : 0xB8E0A0,
-				away ? "Currently in your inventory or being washed." : "Have " + name + " put on " + SHOE_NAMES[i].toLowerCase(java.util.Locale.ROOT) + ".", SHOES_CODE + 1 + i));
+			a.add(b((on ? "✔ " : "") + SHOE_NAMES[i] + (away ? " (not on the rack)" : ""), away ? 0x909098 : on ? 0xFFE08A : 0xB8E0A0,
+				away ? "These are in your inventory or being washed." : "Have " + name + " put on " + SHOE_NAMES[i].toLowerCase(java.util.Locale.ROOT) + ".", SHOES_CODE + 1 + i));
 		}
 		String status = RoomShoes.footLocked(owner, key)
-			? "Pick shoes for " + name + ". Home footwear is locked (shoes can still come off before bed)."
-			: "Pick shoes for " + name + ". Unlocked choices stay on for 5–10 minutes at home.";
+			? "Pick shoes for " + name + ". They stay on at home, except in bed."
+			: "Pick shoes for " + name + ". At home, they last 5 to 10 minutes unless footwear is locked.";
 		open(p, name + "'s Shoes", l.info().color(), status, a, 2);
 	}
 	private static int lighter(int c) { int r = c >> 16 & 255, g = c >> 8 & 255, b = c & 255; return Math.max(r, 90) << 16 | Math.max(g, 90) << 8 | Math.max(b, 90); }

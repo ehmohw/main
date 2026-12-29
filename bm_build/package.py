@@ -82,6 +82,7 @@ if os.environ.get('BM_NO_MOD') != '1':
     print('functions.bin: %d functions, %d bytes' % __import__('modstore').write(root + '/out_p2/BlackMarket_DP', root + '/mod/gen_main/functions.bin'))      # (3.7b)
     _sp.run([__import__('sys').executable, root + '/mod/menu_data.py'], check=True)    # (3.2i: the mod's menus read the build's data - fresh, before the jar)
     _sp.run([__import__("sys").executable, root + "/mod/shape_data.py"], check=True)    # (3.2j: the custom mobs' body shapes, for their hitboxes)
+    _sp.run([__import__("sys").executable, root + "/mod/looks_data.py"], check=True)    # (4.4c: what each has in its wardrobe)
     _sp.run([__import__("sys").executable, root + "/mod/dex_data.py"], check=True)    # (3.5x: the Follower Dex's models and words)
     _sp.run([__import__("sys").executable, root + "/mod/wear_data.py"], check=True)    # (3.2j: the 3D wings and tendrils the mod draws on players)
     _sp.run([__import__("sys").executable, root + "/mod/fit_data.py"], check=True)    # (3.2j: how the mod fits the structures to their ground)

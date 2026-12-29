@@ -24,6 +24,6 @@ public class QuietDialogMixin {
 	/** 3.5v: a main follower's own menu has "What's on your mind?" in it (life/Hearts) */
 	@org.spongepowered.asm.mixin.injection.ModifyVariable(method = "openDialog", at = @At("HEAD"), argsOnly = true)
 	private Holder<Dialog> bm$mind(Holder<Dialog> d) {
-		try { return net.blackmarket.companion.life.Hearts.withButton((ServerPlayer) (Object) this, d); } catch (Exception e) { return d; }
+		try { return net.blackmarket.companion.life.FormButtons.tidy((ServerPlayer) (Object) this, net.blackmarket.companion.life.Hearts.withButton((ServerPlayer) (Object) this, d)); } catch (Exception e) { return d; }
 	}
 }
