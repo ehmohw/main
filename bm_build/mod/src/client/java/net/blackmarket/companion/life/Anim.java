@@ -982,7 +982,7 @@ public final class Anim {
 		}
 		if (sp != null) pose(mc, who, m, pt, yaw, sp, spw);   // [skirts]
 		if ((s.flags & 1024) != 0 && who.kind.equals("biped") && (sitA > 0.5f || sp != null && (g.startsWith("sits/sit") || g.startsWith("sits/sat")))) for (String[] l : new String[][] { { "legr", "lapr" }, { "legl", "lapl" } }) for (String q : l)      // (its legs swing over the edge)
-			if (m.byRole.containsKey(q)) m.rot.put(q, new Quaternionf().rotateX((m.byRole.containsKey("lapr") ? 0.4f : 1f) * kick(t, who.key, q.endsWith("r") ? 0 : 1) * smooth((el - 14) / 20f) * D).mul(m.rot.getOrDefault(q, new Quaternionf())));
+			if (m.byRole.containsKey(q)) m.rot.put(q, new Quaternionf().rotateX((m.byRole.containsKey("lapr") || java.util.Set.of("emma", "celi", "ava", "pearlq", "keeper", "allie").contains(who.key) ? 0.4f : 1f) * kick(t, who.key, q.endsWith("r") ? 0 : 1) * smooth((el - 14) / 20f) * D).mul(m.rot.getOrDefault(q, new Quaternionf())));
 		return true;
 	}   // [skirts]
 

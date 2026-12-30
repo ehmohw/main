@@ -73,6 +73,8 @@ public final class Accessories {
 		String itemModel() { return model != null ? model : "bm:acc_" + key; }
 	}
 
+	/** (5.9, the owner: "remove the pj night caps from non-human followers") people, and nobody else */
+	private static final java.util.Set<String> NIGHTCAPS = java.util.Set.of("emma", "celi", "ava", "pearlq", "allie", "aristo", "axel", "chef", "dennis", "neighbor");
 	private static final Map<String, ItemDef> ALL = new LinkedHashMap<>();
 	private static final Map<Slot, List<ItemDef>> BY_SLOT = new LinkedHashMap<>();
 	private static void add(Slot slot, String key, String name, int color) { add(slot, key, name, color, null); }
@@ -297,7 +299,7 @@ public final class Accessories {
 	private static Map<String, String> together(TamableAnimal f, Map<String, String> base, Map<String, String> bio) {
 		if (Pajamas.on(f)) {                                                                       // (in its pajamas: a nightcap, and nothing else; and a coat of the same for whoever goes on four)
 			Crew.Info i = Crew.info(f); Map<String, String> m = new HashMap<>();
-			if (i != null) for (Slot q : new Slot[] { Slot.HAT, Slot.BACK }) { String k = (q == Slot.HAT ? "nightcap_" : "pjcoat_") + i.key(); if (Seat.has("acc_" + k)) { ALL.computeIfAbsent(k, x -> new ItemDef(x, q, "Pajamas", 0xFFFFFF, null)); m.put(q.id, k); } }
+			if (i != null) for (Slot q : new Slot[] { Slot.HAT, Slot.BACK }) { if (q == Slot.HAT && !NIGHTCAPS.contains(i.key())) continue; String k = (q == Slot.HAT ? "nightcap_" : "pjcoat_") + i.key(); if (Seat.has("acc_" + k)) { ALL.computeIfAbsent(k, x -> new ItemDef(x, q, "Pajamas", 0xFFFFFF, null)); m.put(q.id, k); } }
 			return m;
 		}
 		if ((base == null || base.isEmpty()) && (bio == null || bio.isEmpty())) return base;

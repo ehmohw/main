@@ -100,13 +100,16 @@ final class Newcomers {
 	}
 	/** worn right down, and nothing anybody'd miss: no name, no enchantments, none of the pack's */
 	private static boolean junk(ItemStack it) { return it.getDamageValue() >= it.getMaxDamage() * 0.7 && !it.isEnchanted() && !it.has(DataComponents.CUSTOM_NAME) && ChaosGem.bmId(it) == null; }
+	private static final Map<String, Long> DAY = new HashMap<>();
 	private static final Map<String, Rooms.Live> FROM = new HashMap<>();
 	private static boolean bits(MinecraftServer s, ServerPlayer p, List<Rooms.Live> home) {
 		for (Rooms.Live l : home) if (l.r.key.equals("chaos") || l.r.key.equals("gem")) {
 			if (worn(s, l).stream().filter(b -> junk(b.it)).count() < 3) continue;
 			int told = TOLD.getOrDefault(p.getStringUUID(), -1);
-			if (told < 0) { TOLD.put(p.getStringUUID(), Life.now); p.sendSystemMessage(Component.literal("The Gem of Chaos keeps looking at the worn-out things in its chest. Take out anything you want to keep: tonight it's going to use three of them.").withColor(0xB070F0)); return false; }
-			if (Life.now - told < 2400 || !Rooms.night(Rooms.level(s, l.r))) return false;
+			if (told < 0) { TOLD.put(p.getStringUUID(), Life.now); DAY.put(p.getStringUUID(), Hearts.day(p)); p.sendSystemMessage(Component.literal("The Gem of Chaos keeps looking at the worn-out things in its chest. Take out anything you want to keep: tonight it's going to use three of them.").withColor(0xB070F0)); return false; }
+			// (5.9, the owner: "when I slept thru the night, nothing happened. do I have to wait?": the night you sleep through is a night)
+			boolean slept = Hearts.day(p) != DAY.getOrDefault(p.getStringUUID(), Hearts.day(p));
+			if (!slept && (Life.now - told < 2400 || !Rooms.night(Rooms.level(s, l.r)))) return false;
 			FROM.put(p.getStringUUID(), l); return true;
 		}
 		TOLD.remove(p.getStringUUID()); return false;

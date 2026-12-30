@@ -904,7 +904,7 @@ public final class Footwear {
 		set(d, it);
 	}
 	private static boolean fsIsOwn(ServerLevel lv, TamableAnimal f, String who, String key) { return ownRoom(lv, f, who, key) != null; }
-	private static void set(Display.ItemDisplay d, ItemStack it) { var a = (ItemDisplayAccess) d; if (!ItemStack.isSameItemSameComponents(a.bm$item(), it)) a.bm$set(it); }
+	private static void set(Display.ItemDisplay d, ItemStack it) { Seat.put(d, it); }
 
 	// ================================================================ socks
 	/** model: sock, stripe, fuzzy or long. a, b: the sock, and its cuff, heel, toe and stripes */

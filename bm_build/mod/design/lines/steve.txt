@@ -316,7 +316,7 @@ d.lava: SWIM UP. dont panic. im putting water down | thats how i lost my first d
 [pets]
 pt.new: theres {pet} in here. ok its mine now | who tamed this {pet}
 pt.name: used my only name tag. {name} | {name}. wont despawn now
-pt.names: Dinnerbone | dog | Dog 2 | Biscuit | Chunk | Stack | jeb_
+pt.names: Dinnerbone | dog | Dog 2 | Cookie | Chunk | Stack | jeb_
 pt.day: {name} followed me into the mine. walked it back. it followed me again | {name} sat on the chest. guess im not opening that chest
 pt.gone: {name}. "was slain". it just says that and then the chat scrolls | made a grave for {name}. poppy on it
 [pranks]

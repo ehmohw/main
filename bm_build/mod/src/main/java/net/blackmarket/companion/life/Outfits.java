@@ -213,6 +213,8 @@ public final class Outfits {
 		String there = Rooms.isSmart(owner, key) ? place(st) : ""; there = also(owner, key, there, d); if (!there.isEmpty()) return has(key, there) && Rooms.found(owner, key, there) ? there : Footwear.rough(lv, at) || !st.f.level().dimension().equals(net.minecraft.world.level.Level.OVERWORLD) ? "" : s;      // (dressed for it, once it's been)
 		if (!Rooms.isSmart(owner, key) || has.isEmpty() || Footwear.rough(lv, at) || Rooms.dread(lv.getServer(), lv)) return "";
 		List<String> easy = casuals(st, owner);
+		// (5.9, the owner: "Do all followers have a chance to change back into normal clothes in a seasonal biome when dynamic outfit changes are on? Celi changed back": not once they've dressed for it, whoever it is, till you've left)
+		if (!s.isEmpty() && WORN.getOrDefault(st.f, "").equals(s)) return s;
 		if (sea(key) && (s.equals("sp") || s.equals("su")))          // (4.4e: these always go with open toes, and "her regular shoes [are] the most common option": so her own clothes are, too)
 			return cal ? d < 68 ? "" : s : d < 55 ? "" : d < 85 ? s : easy.isEmpty() ? "" : easy.get(d % easy.size());
 		// (5.8, the owner: "Emma is staying in her regular outfit now? She changed into the Autumn one then switched back": the day had turned, and one day in six was her own clothes. In the fall and the cold it's always something for it, and it stays on till you've left)
@@ -319,6 +321,11 @@ public final class Outfits {
 		// (5.4, the owner: "followers can still change shoes and socks or go barefoot ... in all their outfit variants": so it's whatever's on that foot now, made up; and her own shoe is only gone from one of them)
 		if (s.equals("g4") && p.contains("_leg")) { String on = p.startsWith("fit_g4_") ? p.substring(7) : p; for (int i = 0; i < 4 && !Seat.has("fit_g4_" + on); i++) { int u = on.lastIndexOf('_'); if (u < 4) break; on = on.substring(0, u); } to = Seat.has("fit_g4_" + on) ? "fit_g4_" + on : ""; }
 		if (s.equals("ha") && (p.contains("em_leg") || p.contains("pq_leg"))) { String on = p.startsWith("fit_ha_") ? p.substring(7) : p; if (on.startsWith("em_leg") || on.startsWith("pq_leg")) on = on.substring(0, 7); to = Seat.has("fit_ha_" + on) ? "fit_ha_" + on : ""; if (!on.startsWith("em_leg") && !on.startsWith("pq_leg") && !to.isEmpty()) leg = ""; if (on.startsWith("em_legl")) leg = ""; }
+		// (5.9, the owner: Ava's gold sandals with her spring dress, and Celi's "leg's sitting model glitches quite a bit": it asked what leg it was, and not what was on it, so nobody's sandals ever were the outfit's; and once there were closed ones to go with it, they went on over sandals, socks and bare feet, and
+		//  came off again, every tick. What's on that foot now, in the outfit's own; and if it has none of that sort, as it is)
+		if (!s.isEmpty() && !s.equals("g4") && !s.equals("ha") && p.contains("_leg") && !p.contains("le_leg")) {
+			String on = p.startsWith("fit_") ? p.substring(7) : p; to = ""; for (int i = 0; i < 4 && to.isEmpty(); i++) { if (Seat.has("fit_" + s + "_" + on)) to = "fit_" + s + "_" + on; int u = on.lastIndexOf('_'); if (u < 4 || !on.substring(0, u).contains("_leg")) break; on = on.substring(0, u); }
+		}
 		if (!to.isEmpty()) { if (!p.equals(to)) Seat.over(d, to); }
 		else if (p.startsWith("fit_")) Seat.back(d, p.substring(7));
 		if (to.equals("fit_ha_em_legl") && Life.now % 20 == 3) for (var e : WORN.keySet()) if (e != null && Bodies.of(e) instanceof Bodies.Body b && b.parts.contains(d) && Life.STATES.get(e) instanceof Life.S st) { Barefoot.lone(d, who(st), "emma"); break; }   // [feet]

@@ -40,7 +40,7 @@ final class Haunts {
 				Life.gesture(st.f, switch (rng.nextInt(3)) { case 0 -> "nod"; case 1 -> "tilt"; default -> st.r.animal() ? "wag" : "scribble"; }, 40, -1);
 				Life.face(st.f, st.r, "happy", 90);
 				Life.particles(st.f, "minecraft:happy_villager", 4);
-				if (Words.say(p, st.f, Dangers.word(st.r.key, "c.near"), Chatter.Kind.REACT, "", "")) {
+				if (Words.say(p, st.f, Dangers.word(st.r.key, wild(level, b) ? "c.wild" : "c.near"), Chatter.Kind.REACT, "", "")) {
 					Bonds.Memo m = Bonds.of(p.getUUID(), st.r.key);
 					long day = Hearts.day(p);
 					if (m.places.getOrDefault("haunt", -1L) != day) { m.places.put("haunt", day); Memory.gain(st, 2); Hearts.feel(st, 6); Bonds.touch(); }
@@ -67,6 +67,16 @@ final class Haunts {
 		Life.go(st, to, 0.5, 0.65);
 	}
 
+	private static final List<String> GROWS = List.of("flower", "azalea", "petals", "snow", "ice", "magma", "sculk", "deepslate", "lava", "fire", "leaves", "moss", "log", "sapling", "berry", "coral", "kelp", "pickle", "cobweb", "amethyst", "glowstone", "shroomlight", "obsidian", "pumpkin", "melon", "leaf_litter", "oak", "grass_block", "redstone", "gold", "iron", "copper", "bush", "tulip", "rose", "lilac", "peony", "orchid", "dandelion", "poppy", "daisy", "wool");
+	/** 5.9, the owner, of Ava among the cherry petals ("Now that's a kind thing to have by a door"): "Ava said this in the field?" Something that's come up by itself, with nothing anybody built within six blocks of it */
+	static boolean wild(ServerLevel level, BlockPos b) {
+		String id = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(level.getBlockState(b).getBlock()).getPath(); if (id.contains("pot") || id.contains("lantern") || GROWS.stream().noneMatch(id::contains)) return false;
+		int made = 0; for (BlockPos q : BlockPos.betweenClosed(b.offset(-6, -2, -6), b.offset(6, 4, 6))) {
+			var s = level.getBlockState(q); if (s.isAir()) continue; String k = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(s.getBlock()).getPath();
+			if (k.contains("planks") || k.contains("bricks") || k.contains("door") || k.contains("stairs") || k.contains("slab") || k.contains("glass") || k.contains("torch") || k.contains("lantern") || k.contains("fence") || k.contains("carpet") || k.contains("concrete") || k.contains("terracotta") && k.contains("glazed") || k.equals("dirt_path") || k.contains("stripped") || k.contains("crafting") || k.contains("chest") || k.contains("polished")) if (++made >= 3) return false;
+		}
+		return true;
+	}
 	private static String thing(ServerLevel level, BlockPos b) { return "haunt[" + net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(level.getBlockState(b).getBlock()).getPath() + "]"; }
 	/** a place to stand by it: the nearest open side */
 	static Vec3 beside(ServerLevel level, BlockPos b, Vec3 from) {

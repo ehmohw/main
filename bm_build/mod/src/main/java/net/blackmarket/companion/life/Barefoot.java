@@ -964,7 +964,7 @@ public final class Barefoot {
 			List.of(RoomShoes.gold(who, key), RoomShoes.bell(who, key), false),
 			was.strings(),
 			c == 0 ? List.of() : RoomShoes.toeColors(who, key, c)));
-		var acc = (net.blackmarket.companion.mixin.ItemDisplayAccess) d; if (!ItemStack.isSameItemSameComponents(acc.bm$item(), it)) acc.bm$set(it);
+		Seat.put(d, it);
 	}
 	/** (Outfits: the zombie's one bare foot, 5.4) her own: polish, finish, gold and anklet, and painted by its fourth flag */
 	static void lone(Display.ItemDisplay d, String who, String key) {

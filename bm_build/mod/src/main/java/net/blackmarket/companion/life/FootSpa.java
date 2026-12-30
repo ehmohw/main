@@ -481,7 +481,6 @@ final class FootSpa {
 				continue;
 			}
 			if (fight || !Life.free(st) || st.lying != 0 || Life.hovering(f) || Barefoot.off(f) || Footwear.swapping(f) || Chatter.hushed(st.owner) || Rooms.dread(lv.getServer(), lv) || Rooms.fieldMode(who, key) != Rooms.FM_SMART || RoomShoes.footLocked(who, key) || Outfits.kingdom(lv, f.position())) continue;
-			if (Footwear.settled(f, who, key) && !Boolean.getBoolean("bmcompanion.roam") && !Boolean.getBoolean("bmcompanion.whim")) continue;                                            // (5.8: it changed only a while ago)
 			if (key.equals("celi") && talkedRound(st, f, lv, who)) continue;
 			if (roams(st, f, lv, who, key)) continue;
 			Life.P pp = Life.PLAYERS.get(st.owner.getUUID()); if (pp == null || Life.now - pp.idleSince < 100 || f.distanceTo(st.owner) > 10) continue;                 // (you've stopped here)
@@ -490,7 +489,8 @@ final class FootSpa {
 			boolean yes = ThreadLocalRandom.current().nextInt(100) < (Boolean.getBoolean("bmcompanion.whim") ? 100 : odds(key, why));
 			THOUGHT.put(id, Life.now + (yes ? 9000 : 2400) + Rooms.rnd(2400)); if (!yes) continue;
 			// (feet in the water, or in puddles, or up to a fire: bare. Else it may be only something airier)
-			String wear = !why.equals("rain") && !why.equals("fire") && Rooms.rnd(100) < 25 ? Rooms.rnd(3) == 0 ? "sandal" : "flip" : "__bare";
+			// (5.9, the owner, of the ten minutes in one pair: "If they have a barefoot moment, allow them to change back if they want before the 10 minutes. And allow a barefoot moment to occur within the 10 minute window": only other shoes wait for it)
+			String wear = !Footwear.settled(f, who, key) && !why.equals("rain") && !why.equals("fire") && Rooms.rnd(100) < 25 ? Rooms.rnd(3) == 0 ? "sandal" : "flip" : "__bare";
 			WHIMS.put(f, new Whim(why, wear, f.blockPosition().immutable())); if (wear.equals("__bare")) COOL.remove(f);
 			if (net.fabricmc.loader.api.FabricLoader.getInstance().isDevelopmentEnvironment()) net.blackmarket.companion.BMCompanion.LOG.info("WHIM {} {} {}", key, why, wear);
 		}

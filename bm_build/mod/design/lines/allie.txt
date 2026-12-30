@@ -277,7 +277,7 @@ gh.up: I'm on watch! All night! It's not because of the COAT! | Hyah! ...Curtain
 tk.ask: Sidekick {other}! {trick}! For JUSTICE! | And now the AMAZING {other} will {trick}! Drumroll!
 tk.good: You have POWERS! | Ten out of ten! Give that hero a MEDAL! I've got a spare one! It's chocolate!
 tk.not: A hero knows when to say no! | That's okay! I can't do it, either! Look! (crash) See?
-tk.treat: Hero biscuit! It's a cookie! It's a cookie for HEROES! | For services to CUTENESS, {other}!
+tk.treat: Hero snack! It's a cookie! It's a cookie for HEROES! | For services to CUTENESS, {other}!
 tk.belly: I've found the weak spot! It's ADORABLE! | You're defeated, {other}! By TICKLES!
 [notes]
 n.open: TOP SECRET! (unless you're {you}. Then hi!!) | HERO LOG. If found, return to: up a tree, probably.
@@ -326,7 +326,7 @@ d.lava: NO! NO NO NO! GRAB MY HAND! GRAB IT! | Don't you EVER... I'm not fast en
 [pets]
 pt.new: {pet}! A new SIDEKICK! | Citizen {pet}! You're safe now! That's my bed! It's your bed!
 pt.name: By the power vested in ME! I name you {name}! | {name}! That's a hero name! We'll need to get you BOOTS!
-pt.names: Captain Fluff | Zap | Sidekick | Boom-Boom | Star | Biscuit Lad | Ker-Pow
+pt.names: Captain Fluff | Zap | Sidekick | Boom-Boom | Star | Cookie Lad | Ker-Pow
 pt.day: {name} and I went on patrol! We found a moth! {name} ate the moth! JUSTICE! | {name}'s wearing my spare bow! It's official! We're a DUO!
 pt.gone: {name} was the best sidekick there ever was. I've put it in the comic. On the cover. | I couldn't save {name}. You can't, always. I know that. I KNOW that. ...I put my medal there.
 [pranks]

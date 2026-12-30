@@ -116,10 +116,18 @@ public final class Seat {
 		((ItemDisplayAccess) d).bm$set(as(d, to));
 	}
 	static void back(Display.ItemDisplay d, String plain) { String u = UNDER.remove(d); ((ItemDisplayAccess) d).bm$set(as(d, u != null && u.startsWith(plain + "_") ? u : plain)); }
+	/** (Footwear, Barefoot) what's on a foot, and its polish and all: if it's the outfit's own of that very sort already, it stays so, and only the rest is looked at */
+	static void put(Display.ItemDisplay d, ItemStack it) {
+		var a = (ItemDisplayAccess) d; Identifier now = a.bm$item().get(DataComponents.ITEM_MODEL), want = it.get(DataComponents.ITEM_MODEL);
+		if (now != null && want != null && now.getPath().startsWith("fit_") && want.getPath().contains("_leg") && (now.getPath().substring(7).equals(want.getPath()) || want.getPath().startsWith(now.getPath().substring(7) + "_"))) it.set(DataComponents.ITEM_MODEL, now);
+		if (!ItemStack.isSameItemSameComponents(a.bm$item(), it)) a.bm$set(it);
+	}
 	static void wear(Display.ItemDisplay d, String model) {
 		model = Footwear.map(d, model);   // [feet]
 		model = HomeWear.map(d, model);
 		Identifier id = ((ItemDisplayAccess) d).bm$item().get(DataComponents.ITEM_MODEL);
+		// (5.9: the same shoe, in the outfit's own colors: it's right as it is. It was put back to the plain one every tick, for Outfits to change again)
+		if (id != null && id.getPath().startsWith("fit_") && model.contains("_leg") && (id.getPath().substring(7).equals(model) || model.startsWith(id.getPath().substring(7) + "_"))) return;
 		if (id == null || !id.getPath().equals(model)) ((ItemDisplayAccess) d).bm$set(as(d, model));
 	}
 	static Display.ItemDisplay part(TamableAnimal f, String role) {

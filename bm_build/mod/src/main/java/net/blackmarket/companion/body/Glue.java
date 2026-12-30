@@ -141,6 +141,11 @@ public final class Glue {
 					}
 				}
 			}
+			// (5.9, the owner: "Ava's body sometimes turns completely sideways apart from her head or appendages": a body's one way round, all of it. Its legs say which)
+			if (h instanceof net.minecraft.world.entity.TamableAnimal ta && net.blackmarket.companion.life.Roster.of(ta) instanceof net.blackmarket.companion.life.Roster.F rf) {
+				Float r = null, l = null; for (Display d : b.parts) { if (d.isRemoved() || d.isPassenger()) continue; if (d.entityTags().contains(rf.pre + "legr")) r = d.getYRot(); else if (d.entityTags().contains(rf.pre + "legl")) l = d.getYRot(); }
+				if (r != null && l != null && Math.abs(net.minecraft.util.Mth.wrapDegrees(r - l)) < 2) for (Display d : b.parts) if (!d.isRemoved() && !d.isPassenger() && (d.entityTags().contains(rf.pre + "body") || d.entityTags().contains(rf.pre + "skirt") || d.entityTags().contains(rf.pre + "pool")) && Math.abs(net.minecraft.util.Mth.wrapDegrees(d.getYRot() - r)) > 3) d.setYRot(r);
+			}
 			// (4.1y/4.2b: Guard against detached/drifted torso displays — e.g. Leo's le_body separating horizontally from its host/limbs/regalia.
 			//  Never snap during carried flights like Wraithfire Emma's bm.emcar, where the body intentionally rides ahead of the camera/host motion!)
 			if (!h.isPassenger() && !h.isVehicle() && !h.entityTags().contains("bm.emcar") && h instanceof net.minecraft.world.entity.TamableAnimal ta && net.blackmarket.companion.life.Roster.of(ta) instanceof net.blackmarket.companion.life.Roster.F rf && rf.key.equals("leo")) {
@@ -150,7 +155,7 @@ public final class Glue {
 					double dx = d.getX() - h.getX(), dz = d.getZ() - h.getZ();
 					double distSq = dx * dx + dz * dz;
 					if (distSq > 0.35 * 0.35 && distSq < 8.0 * 8.0) {
-						d.teleportTo(level, h.getX(), d.getY(), h.getZ(), java.util.Set.of(), h.yBodyRot, d.getXRot(), true);
+						d.teleportTo(level, h.getX(), d.getY(), h.getZ(), java.util.Set.of(), d.getYRot(), d.getXRot(), true);          // (5.9: and the way it was facing. It was turned to its host's, on its own)
 					}
 					break;
 				}

@@ -463,7 +463,7 @@ gh.up: I'm on watch! All night! It's not because of the COAT! | Hyah! ...Curtain
 tk.ask: Sidekick {other}! {trick}! For JUSTICE! | And now the AMAZING {other} will {trick}! Drumroll!
 tk.good: You have POWERS! | Ten out of ten! Give that hero a MEDAL! I've got a spare one! It's chocolate!
 tk.not: A hero knows when to say no! | That's okay! I can't do it, either! Look! (crash) See?
-tk.treat: Hero biscuit! It's a cookie! It's a cookie for HEROES! | For services to CUTENESS, {other}!
+tk.treat: Hero snack! It's a cookie! It's a cookie for HEROES! | For services to CUTENESS, {other}!
 tk.belly: I've found the weak spot! It's ADORABLE! | You're defeated, {other}! By TICKLES!
 @steve
 pf.go: whats the attack speed on a pillow | sprint hit. knockback 2

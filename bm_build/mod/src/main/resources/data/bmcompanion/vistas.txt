@@ -1,0 +1,351 @@
+# 5.9: THE LAY OF THE LAND. (life/Vistas, life/Haunts; read with Dangers'.) @follower, then key: a line | another
+# vs.fire: something big's burning    vs.lava: a lake of it, up top or down below    vs.sea: the ocean    vs.peak: up on a high mountain, looking out
+# vs.mount: a mountain, from below    vs.cave: a very big one    vs.falls: a waterfall, or a lavafall    c.wild: something it likes, growing wild
+@emma
+vs.fire: That's not a campfire. That's a campfire's MOM. Is anybody in there?! | It's so BRIGHT! It's pretty and it's awful and I don't like that it's both!
+vs.lava: It's glowing! It's like the ground's got a night-light! Don't hold it though! | The floor is lava! No, I MEAN it this time!
+vs.sea: I can smell it! That's what home smells like, if you leave home out in the SUN! | It just keeps GOING! Where does it keep all of it?
+vs.peak: I can see EVERYTHING! I can see where we WERE! We were so SMALL! | If I shouted from here, who'd hear it first? ...HELLO!
+vs.mount: Are we going UP that? Can we go up that? I've got snacks for up that! | It's got snow on its head and it's not even COLD down here!
+vs.cave: Echo! ...It said it back! It's got my VOICE! | You could fit a whole castle in here! Somebody should tell the castle!
+vs.falls: It's a river that didn't look where it was going! | Can we go BEHIND it? There's always something behind it! Usually a wall! But SOMETIMES!
+c.wild: Azaleas! The flower ones! They mean there's a secret cave right under us! I READ that! | Nobody even planted it! It just decided!
+@celi
+vs.fire: Upwind. Now. Don't stand there looking at it. | Whoever started that had better be sorry.
+vs.lava: Great. Hot soup, and no railing. | One slip. I'm just saying. One.
+vs.sea: Still weird that nobody's guarding it. | All that water and not one iceberg. What a waste.
+vs.peak: Now THIS I like. Wind, cold, nobody talking. ...You can talk. Quietly. | You can see the moon better from up here. Even in the day.
+vs.mount: Bet I'm up it before you've tied your boots. | Good ice up there, I bet. Real ice.
+vs.cave: Big and dark and full of corners. Stay close. | Keep it down. Something in here's got ears.
+vs.falls: Loud. You could sneak an army past that. | Bet it freezes solid in the winter. I'd come back for that.
+c.wild: Finally, some decent snow. | Look at that. Blue all the way through. That's OLD ice.
+@leo
+vs.fire: Fire. Check for people first. | It's spreading east. We go west.
+vs.lava: Watch your feet. | Walk behind me. Slowly.
+vs.sea: Calm water. Good. | I still look for sails.
+vs.peak: Good vantage. No one's behind us. | Clear for miles. Rest a minute.
+vs.mount: Long climb. Drink something first. | Two hours. Maybe three.
+vs.cave: One way in. I don't like it. | Torches. Every ten steps.
+vs.falls: Can't hear anything over that. Stay in sight. | Fill the bottles.
+@cecil
+vs.fire: That one's NOT me! I have an alibi! I'm standing right HERE! | Okay, that's a lot of fire. Even for me, that's a lot of fire!
+vs.lava: Ohh, what I could do with a bucket of that! ...Fine. What I'd BREAK with a bucket of that. | Kid, that's a whole lake of "oops"!
+vs.sea: You know I tried to walk on that once? It went great for one step! | Wizards and boats, kid. It's never gone well.
+vs.peak: This is a proper wizard spot! All I need's a tower! And a bathroom! | WHOO! Look at that! I can see my mistakes from up here!
+vs.mount: Every big old mountain's got a hermit on it. Sometimes it's me. | We could teleport up! ...To MOST of up!
+vs.cave: Hel-LOOO! Ha! That guy sounds handsome! | If there's a dragon in here, you do the talking.
+vs.falls: That's a natural focus, that is! You could cast something ENORMOUS! ...I won't! Probably! | There's a door behind that. Trust me. It's in all the books.
+@kw
+vs.fire: Look how it eats. It isn't cruel. It's only honest about being hungry. | Everyone stares at a fire. Nobody says what they're hoping it'll take.
+vs.lava: The world's temper, sitting quite still. I do admire the control. | It's been waiting under everyone's feet all this time. How patient.
+vs.sea: So much of it, and it can't keep one secret. It all washes up. | Salt water carries me beautifully. Shall I show you? ...No?
+vs.peak: Ah. Close to the clouds. They know me up here. | You feel small. Don't be embarrassed. You always were.
+vs.mount: Something has been striking that peak for a thousand years, and it's still standing there. How stubborn. How dull. | The tallest thing gets chosen first. Remember that.
+vs.cave: Hush. Listen to how much of it there is. | It's big enough to be lonely in. You felt it, didn't you?
+vs.falls: Falling, forever, and making such a noise about it. I know people like that. | Under all that roaring, you could confess to anything.
+c.wild: Ah. It listens. I'll whisper, then. | It grew here on what somebody was afraid of. Isn't it lush?
+@demo
+vs.fire: That's somebody's harvest. Mind you, it might've been somebody's trouble. | I've lit fires like that. I don't care to look at it long.
+vs.lava: Nothing'll grow by that for a hundred years. Then everything will. | Steady. The ground lies to you, near that stuff.
+vs.sea: You can't plow it. I never did know what to make of it. | Flat, wide, and nobody owns it. That's not so bad.
+vs.peak: You can see how the fields lie. That's how a king ought to see them, and none ever climb up. | Thin soil. Good wind. I'd have a mill here.
+vs.mount: That's where your rivers come from. Be civil to it. | Never farm in the shadow of one. You'll wait all day for the sun.
+vs.cave: You could store ten years' grain down here. | Mind the roof. Big rooms get tired.
+vs.falls: There's a mill wheel wants putting under that. | All that work it's doing, and nobody's asked it for any.
+c.wild: It's come up all by itself. Best kind. | Good ground, if that's growing here.
+@apo
+vs.fire: I've stood in a city that burned like that. Walk faster, my friend. | Fire is a poor servant. I was a worse one.
+vs.lava: I used to have baths of it drawn. Yes. I'm aware of how that sounds. | Warm, at last. Allow me a moment.
+vs.sea: He'd have loved that view, my brother. He'd have asked how many miles. | I swore never to lift a hand against it. It seems to have forgiven me sooner than I did.
+vs.peak: I once thought that a high place was the same thing as a great one. | All that sky, and none of it wants anything of me. How restful.
+vs.mount: Do we go round, or over? I leave it to you. I've no legs to complain of. | That was here before any crown. It'll be here after the last of them.
+vs.cave: Now, this is a throne room. No throne. An improvement. | I sleep best in a place like this. Listen to it breathe.
+vs.falls: I find I can sit by one of those, and think of nothing. It's quite new. | Water has all the time in the world. It's the only wealthy thing there is.
+c.wild: The ground is warm here. Somebody ought to lie on it. I volunteer. | Gold, lying about in the open. In my day it would have been guarded.
+@pearl
+vs.fire: That's bad for business! Whose business?! EVERYBODY'S business! | Is it insured? That's all I ask! Is it INSURED?!
+vs.lava: Nobody lean on nothin'! There ain't a railing, and there sure ain't a refund! | You know what they'd charge to HEAT all that? And it's just SITTIN' there!
+vs.sea: There she is, boss. Biggest fish counter in the world, and NOBODY'S mindin' the till! | Beachfront! You smell that? That's the smell of FOUR times the rent!
+vs.peak: Whew! Hoo! Okay! Gimme a minute! Penguins ain't... built... for stairs! | Now THAT'S a view! You could sell tickets! WE could sell tickets!
+vs.mount: Tell me there's an elevator. Boss. Tell me there's an ELEVATOR. | We goin' up that? On THESE feet?
+vs.cave: You could park a hundred carts in here! At TWO coins a cart! | It's too quiet. I don't trust a place that don't haggle.
+vs.falls: That's free plumbing! | Lookit all that water, fallin' down for NOTHIN'! What a racket!
+@tul
+vs.fire: Fire aboard! ...We've no board. Fire ashore! It's still bad! | A ship goes up like that in an hour. I'd rather not watch.
+vs.lava: Never sail on anything that glows. | Red water. I knew a captain who tried it. I knew him briefly.
+vs.sea: There she is. Evening, old girl. | I drowned out there, you know. No hard feelings on either side.
+vs.peak: Finest crow's nest I ever stood in. | Not a sail in sight. I still count them.
+vs.mount: We steered by one like that for thirty years. Never once saw the bottom of it. | She'd hold a lantern you could see from three seas.
+vs.cave: Belly of the whale. It's drier than you'd think. | Mind your heads. Mine goes through.
+vs.falls: End of the map, that is. They always draw a serpent there. | Ship oars, lads. ...Force of habit.
+c.wild: Ice in the rigging, that puts me in mind of. | Solid enough to moor to.
+@omega
+vs.fire: I've seen what's left in the morning. Let us not wait for it. | The smoke is going where souls do. Up, and then nowhere you can follow.
+vs.lava: The river between the living and the rest was said to look like that. It didn't. It was gray. | Do take care. I would so dislike meeting you professionally.
+vs.sea: It keeps its dead very gently. I've always thought so. | My brother would know how deep it goes. I only know that it's quiet down there.
+vs.peak: The air's thin here. I hardly notice. I haven't needed it in years. | One can hear nothing at all. It's like being home.
+vs.mount: They'd have buried a king in that, once. They'd have made it look small. | It wears its snow like a shroud. Quite handsomely.
+vs.cave: Hush. Rooms this large are usually for somebody. | No one's here. I'd know. ...Isn't it peaceful?
+vs.falls: Always leaving, and always there. I know how it feels. | I might come back and haunt that. In a small way.
+c.wild: It's lit with nobody to light it for. I find that kind. | A small light, a long way from any door.
+@fishy
+vs.fire: Good heavens, a conflagration! Do hold my bowl well back! | I say, that's rather more than one likes to see on fire!
+vs.lava: Molten rock! Extraordinary! I shall admire it from OVER HERE, where I'm not poached! | One feels one's water warming. Shall we press on?
+vs.sea: The ocean! I've relations out there. We don't write. | So much of it! And not one decent chair!
+vs.peak: Capital view! I've gone quite light-headed. It's the altitude. Or the gravel. | I must be the highest goldfish in the world! Do make a note of it!
+vs.mount: Splendid specimen! I'd have it in the museum, if we'd the floor space. | One simply must know what's on top of it.
+vs.cave: What a gallery this would make! Imagine it with labels! | Hallo! ...Oh, what a charming echo. Very well spoken.
+vs.falls: Magnificent! Like a curtain, but damp! | There are fish who go UP those, you know. Athletes. We've nothing in common.
+c.wild: A wild one! In its natural setting! Nobody breathe on it! | I ought to catalog this. After tea.
+@dennis
+vs.fire: Och, that's away good and proper. Stand back, lad. | That's timber for ye. Stone wouldnae dae that tae ye.
+vs.lava: There she is, bonny as ye like. That's the forge under the whole world, that. | Hear it? Glop. Glop. That's a grand sound.
+vs.sea: Aye, very nice. Where's the floor? | A dwarf at the seaside. My mother'd have a fit.
+vs.peak: It's a grand rock, but we're on the wrong side o' it. | Too much sky. It's gien me the wobbles.
+vs.mount: Now THAT'S a lump o' rock! There's fifty years' work in her! | I'd go in at the bottom, left o' that ridge. Wee tunnel. Just a wee one.
+vs.cave: Would ye LOOK at the ceiling on that! | Naebody dug this. It just happened. It makes ye feel right humble.
+vs.falls: Water wears it doon quicker than any pick. Cheeky so-and-so. | Bung a wheel in that, and ye've a hammer that never needs its tea.
+c.wild: Good deep rock, that. Ye can feel the weight o' it. | There's a seam near here. I can smell it.
+@pistachio
+vs.fire: Oh, sir, somebody's left something on! | I'll just fetch a bucket. A rather large bucket. Several, sir.
+vs.lava: I shouldn't care to dust round that. | Do mind your trousers, sir. That doesn't come out.
+vs.sea: Ever so big, isn't it, sir? You'd want a good long mop. | The sea air's marvelous. It plays havoc with the silver.
+vs.peak: I can see right over the top of everything! I've never been taller than a footstool! | Shall I lay out the blanket, sir? It'd be a shame to waste it.
+vs.mount: That wants a good sweep on top, sir. It's gone all white. | I'll pack the second flask.
+vs.cave: Goodness, the echo. I'd better polish quietly. | You'd never get this warm, sir. Not with ten fireplaces.
+vs.falls: Somebody ought to turn that off, sir. | What a lovely rinse. I might bring the plates.
+@ashur
+vs.fire: Whoa! That's a FAMILY reunion! ...But it's eating somebody's trees. That's not okay. | Fire like that isn't playing. Somebody made it mad.
+vs.lava: Oh, YES! Look at it! It's all glowy! Can I put my feet in? I'm putting my feet in! | Home sweet home! Pull up a rock!
+vs.sea: Ugh. That's a whole lot of "no." | It's pretty. From here. Way over here. I'm staying here.
+vs.peak: Brrr! The wind's trying to blow me OUT! | Okay, it's freezing, but LOOK at that! Worth it! Hurry up!
+vs.mount: Is that one a volcano? Tell me it's a volcano! ...It's not a volcano. Aw. | I'd light a beacon on top of that you'd see from the moon!
+vs.cave: Don't worry! I brought the light! It's ME! | Dark's just a place I haven't been yet!
+vs.falls: I'm not getting any closer. I'll go psssh. | Now a LAVA fall, that I'd stand under!
+c.wild: Hey, little guy! Who left you burning out here? | It's warm! It's right here in the open and it's WARM!
+@chef
+vs.fire: Too HOT! Everything on that is burnt! TRAGEDY! | Who has left the stove on?! WHO?!
+vs.lava: Mamma mia! The biggest sauce in the WORLD! And no one is STIRRING! | You could cook for ten thousand on that! Don't touch the pan!
+vs.sea: Ahhh! The biggest pantry there is! And already SALTED! | I smell mussels! I smell clams! I smell DINNER!
+vs.peak: Up here, water boils too soon! It ruins the pasta! But the VIEW! | We eat HERE! Get the cheese! GET THE CHEESE!
+vs.mount: It looks like a meringue! A beautiful, terrible MERINGUE! | Nobody climbs on an empty stomach! NOBODY!
+vs.cave: What a cellar! The wine! The hams! The CHEESE! | You hear that? Even the echo is hungry!
+vs.falls: Bellissimo! Like cream off the ladle! | Finally, a sink big enough!
+c.wild: A MELON! Just lying there! Like a gift! | You see? The earth, she WANTS to be cooked!
+@neighbor
+vs.fire: That's a very loud piece, and I don't care for the ending. | I hope nobody was home. Let's ask.
+vs.lava: Slow, low and dangerous. That's a bass line. | I'd conduct it, but it doesn't look like it takes direction.
+vs.sea: She's been playing the same two notes since before there were ears, and I've never gotten tired of it. | In... and out. In... and out. Hear that? That's four-four, if you're patient.
+vs.peak: You could hold one note up here, and nobody'd ever hear the end of it. | Listen. That's what silence sounds like before anybody writes on it.
+vs.mount: Now that's a crescendo. | Something that size ought to have horns behind it.
+vs.cave: Ahhh-ahhh. ...Oh, that's gorgeous. Four seconds of echo. Do you know what people PAY for that? | Don't talk. Just let the room finish.
+vs.falls: White noise, they call it. There's nothing white about it. There's a whole choir in there. | Everybody's playing at once, and somehow it works.
+@ava
+vs.fire: Oh, those poor trees. Is there anybody we should be helping? | Keep close to me, please. A fire turns faster than you can.
+vs.lava: How dreadful. And how beautiful. I do wish that it would pick one. | Mind the edge, dear. I'd take your arm, if you'd let me.
+vs.sea: Hello, home. ...I always say it. Somebody might be listening. | I could stand here till supper. I have, before now.
+vs.peak: Look how little it all is! Every quarrel I ever sat through would fit under my thumb. | Let's not talk for a minute. Let's just have this.
+vs.mount: Isn't it splendid? It makes me want better shoes. | Emma will want to climb that. Emma will want to climb it NOW.
+vs.cave: It's like a ballroom, before anybody's come. | We should have brought more lamps. We should always have brought more lamps.
+vs.falls: Listen to it! It's never told the same story twice. | I'd have a bench put just here. And then I'd never let anyone move it.
+c.wild: Nobody planted these. That's my favorite kind of garden. | Oh, look at them! All this way from anywhere, and dressed for a party. | I'll only pick one. ...I'll only look at one.
+@pearlq
+vs.fire: That's no bonfire! Somebody's in trouble! Come on! | I like a big blaze as much as the next pirate, but not when it's got a ROOF in it!
+vs.lava: Ha! There's a pool nobody'll steal your towel at! | You couldn't PAY me to sail that! ...How much?
+vs.sea: THERE she is! Oh, you gorgeous, soggy old thing! | Smell that? Salt, tar and bad decisions! That's my YOUTH, that is!
+vs.peak: LAND HO! ALL of it! It's ALL land! | I can see three oceans and a tavern! I can DEFINITELY see a tavern!
+vs.mount: Now who left THAT in the middle of the road? | Bet you a doubloon there's something buried on top! There's always something buried on top!
+vs.cave: A smuggler would WEEP! You could hide a FLEET in here! | HELLO, YOU OLD SCOUNDREL! ...Ha! It called me one back!
+vs.falls: I went over one in a barrel, once! Once was PLENTY! | Behind there! Every time! It's either gold or bats!
+c.wild: Growing out here like it owns the place! I like its nerve! | That's hardier than half my old crew.
+@bloo
+vs.fire: No. No, no. The trees. | Too hot. Bad. We go round.
+vs.lava: Hrrm. Ground is angry here. | Bloo does not swim in that.
+vs.sea: Big puddle. | Bloo's horns are in there somewhere. Upside down. Looking back.
+vs.peak: Good wind. Smells of everything. | Bloo is tall. This is taller. Hrn. Good.
+vs.mount: That is a cousin, maybe. Sleeping. | Up? ...Bloo will carry the bags.
+vs.cave: Big den. Whose den? | It is dark, and it is dry, and nobody is hitting Bloo. Nice.
+vs.falls: Hrm. Bath. | Loud water. Shhh, water.
+c.wild: This one is old. Bloo says hello. | Moss. Soft. Bloo will just lie here. | Nobody cut it. Good.
+@bender
+vs.fire: (he barks at it. It doesn't go out. He barks harder) | (his tail's gone down. He's put himself between you and it)
+vs.lava: (he sniffs, and thinks better of it, and sits down a long way back) | (he's got hold of your sleeve, and he isn't letting go)
+vs.sea: (he runs at it, barking, and it runs at him, and he runs back) | (his whole nose is going. There's SO much to read)
+vs.peak: (he stands at the very edge with his ears blowing inside out. He's king of all of it) | (he howls, once. A long way off, something howls back)
+vs.mount: (he looks at the mountain. He looks at you. He's already going) | (he's found the first good rock on it, and he's marked it)
+vs.cave: (woof. ...WOOF. He's delighted. There's another dog in here!) | (his hackles are up, and he can't have told you why)
+vs.falls: (he bites it. It's wet. He bites it again) | (he's soaked, and he's come to tell you, by shaking)
+@bones
+vs.fire: (he hangs back in the air, and won't be coaxed. He doesn't like the smell) | (he makes himself very small, behind you)
+vs.lava: (he goes in a slow, wide circle round it, a good way off) | (he looks at it the way that you'd look at a stove)
+vs.sea: (he stops dead. Then he does four loops, one after another) | (he looks at the water, and at you, and at the water. He stays with you)
+vs.peak: (he swims straight out over the edge, and hangs there, grinning) | (it's the deepest water he's ever seen, and there's no water in it)
+vs.mount: (he swims up it a little way, and comes back to see what's keeping you) | (he tips his head back, and back, until he's upside down)
+vs.cave: (he glides off along the wall with one fin on it, as he would at home) | (it's just like the deep places. He's stopped being nervous)
+vs.falls: (he swims UP it. He's never been so proud of anything) | (he lies in the spray with his mouth open)
+c.wild: (he goes through it very slowly, so that it brushes all of him) | (he knows this one. It's the kind that he likes to nap in)
+@capshun
+vs.fire: "It was, by any measure, more fire than the chapter called for." | "He made a note never to write that again."
+vs.lava: "The ground had run out of things to say politely." | "Here be dragons, he wrote; and then, to be fair to the dragons, crossed it out."
+vs.sea: "The sea went on for the rest of the page, and off the edge of it." | "He tried to draw the ocean, and ran out of blue."
+vs.peak: "From the top, one could see the plot." | "They had climbed for three paragraphs, and it had been worth every comma."
+vs.mount: "It was the sort of mountain that ends up on the cover." | "The mountain said nothing. It was very good at it."
+vs.cave: "The dark was large, and had excellent posture." | "'Hello,' said the narrator. 'Hello,' said the margin."
+vs.falls: "The river, having thought it over, jumped." | "It fell all day, and never once finished the sentence."
+@kettle
+vs.fire: That's TOO much fire! Make it be less! | I don't like that one! It's not a toasty one, it's a scary one!
+vs.lava: It's ORANGE! It's orange and it goes GLOOP! Can I throw a rock? ONE rock! | Is it soup? It's not soup. I KNOW it's not soup!
+vs.sea: It's the BIGGEST BATH! Who fills it UP?! | Hi, ocean! HI! ...It waved! It keeps WAVING!
+vs.peak: I'm the TALLEST! I'm taller than BIRDS! | Can I throw my plane? It'll go FOREVER! It'll go to YESTERDAY!
+vs.mount: That's a really big HILL! That's a hill's GRANDPA! | Carry me? You can carry me for the up parts!
+vs.cave: BOO! ...It booed me back! That's MY boo! | It's really big and it's really dark and I'm holding your hand 'cause YOU'RE scared!
+vs.falls: The water fell DOWN! Is it okay?! | Splashy splashy SPLASHY!
+c.wild: This came all by ITSELF? With no PRESENT day? | Can I keep it? It can live in my pocket!
+@henry
+vs.fire: (Henry has fluffed up to twice his size, and he's walking away as if it was his idea) | (he'd like it noted that he had nothing to do with this one)
+vs.lava: (it's warm. He approves. It's lava. He's thinking about it) | (he sits exactly as near as is wise, and washes)
+vs.sea: (all that water. He takes it as a personal insult) | (he smells fish. He smells ALL the fish. He looks at you)
+vs.peak: (he sits at the very top and looks down on everything, as usual) | (it's high enough. It'll do)
+vs.mount: (he looks at the mountain, and then at your shoulder, and he makes his choice) | (he's not climbing that. You're climbing that)
+vs.cave: (his eyes have gone enormous. Something in there's small, and it squeaks) | (mrow? ...mrow. He's not impressed with whoever that was)
+vs.falls: (one drop has landed on him. ONE. He's never been so betrayed) | (he watches the water go down. He bats at it. It keeps going down)
+@nia
+vs.fire: (Nia's under your cloak. You hadn't noticed her get there) | (her ears are flat. She's looking for the way out, and she's found three)
+vs.lava: (it sparkles. She KNOWS it's a trick. It sparkles, though) | (she stops one paw's width from where it's too hot. Exactly)
+vs.sea: (she tiptoes up to the edge, and the edge comes to HER, and she's gone) | (she's found a shell. It isn't yours)
+vs.peak: (she's on the highest rock there is, tail straight up, bell ringing in the wind) | (a bird went past BELOW her. She's had to sit down)
+vs.mount: (she's looking for the shortcut. There's always a shortcut. She IS the shortcut) | (jingle, jingle. She's halfway up already)
+vs.cave: (she's vanished. There's only the bell, somewhere, going round the walls) | (chirp? ...She's waiting to see who answers)
+vs.falls: (she watches one drop all the way down. And another. This'll take a while) | (she puts one paw in, and looks at you as though you'd pushed her)
+c.wild: (it moves when it's windy. She's going to have to kill it) | (she threads through it, and comes out with half of it on her)
+@lightbringer
+vs.fire: There's no light in that. Only heat. Is everyone out? | Let me go nearer. It can't do anything to me that hasn't been done.
+vs.lava: Even down there, somebody left a lamp lit. | Careful. It's beautiful the way that a mistake is.
+vs.sea: I used to watch the sun go into that, and not know if it'd come back. | Every ship out there has one small light on it. I counted them, at night.
+vs.peak: This is the first place that the morning gets to. I like to be early for it. | I could fly from here. I'd rather have walked up with you.
+vs.mount: It holds the light longest, up there. Long after we've lost it. | Something that tall ought to be lonely. It doesn't look it.
+vs.cave: I'll go in front. | It's never been lit, all the way back. Let's be the first.
+vs.falls: There. In the spray. Do you see all seven? | It's never still, and it's never in a hurry. I'd like to learn that.
+c.wild: It shines, with nobody asking it to. Good for you, little one. | Somebody forgot to put this one out. I'm glad.
+@sovereign
+vs.fire: I HAVE MADE FIRES LIKE THAT. I DO NOT WISH TO LOOK AT IT. | IT IS TOO LOUD. IT REMINDS ME OF ME.
+vs.lava: IT IS THE COLOR OF MY OLD HOUSE. | STAND ON THIS SIDE OF ME. I DO NOT MELT.
+vs.sea: IT IS LARGER THAN I AM. I DID NOT KNOW THAT ANYTHING WAS. | IT KEEPS COMING BACK. NOBODY IS MAKING IT.
+vs.peak: I USED TO LOOK DOWN FROM PLACES LIKE THIS, AND WANT IT. NOW I ONLY LOOK. | THE WIND IS KIND HERE.
+vs.mount: I COULD MOVE IT. I WILL NOT. IT LOOKS COMFORTABLE. | IT HAS NEVER HURT ANYONE. I RESPECT IT.
+vs.cave: IT IS DARK. I KNOW THE DARK. IT WILL BEHAVE. | YOU MAY HOLD MY CLAW.
+vs.falls: IT FALLS, AND IT IS NOT HURT. HOW. | I PUT MY HAND IN IT. IT WENT ROUND.
+c.wild: THIS GREW IN A HARD PLACE. SO DID I. | I WILL NOT STEP ON IT.
+@glitch
+vs.fire: "W4RN1NG! 0V3RH34T1NG! 4ND F0R 0NC3 1T'S N0T M3!" | "CTRL+Z! CTRL+Z! ...1T'S N0T L1ST3N1NG!"
+vs.lava: "TH4T'S N0T W4T3R W1TH TH3 R3D TURN3D UP. 1 CH3CK3D." | "PR0 T1P: D0 N0T SW1M."
+vs.sea: "S0 MUCH W4T3R. S0 L1TTL3 WARR4NTY." | "R3ND3R D1ST4NC3: Y3S."
+vs.peak: "1 C4N S33 TH3 3DG3 0F TH3 M4P! D0N'T T3LL 4NYB0DY!" | "4LT1TUD3: 4LL 0F 1T."
+vs.mount: "1T'S JUST 4 V3RY C0NF1D3NT H1LL." | "SK1P CUTSC3N3? N0? W3'R3 CL1MB1NG 1T? 0K."
+vs.cave: "3CH0. 3CH0. 3CH0. ...TH4T L4ST 0N3 W4SN'T M3." | "SKY N0T F0UND."
+vs.falls: "W4T3R.EX3 H4S F4LL3N, 4ND 1T'S F1N3." | "1'V3 B33N ST4R1NG 4T TH1S L00P F0R 4N H0UR. 1T'S 4 G00D L00P."
+c.wild: "R3DST0N3! WILD! FR33-R4NG3!" | "WH0 L3FT TH1S PLUGG3D 1N 0UT H3R3?"
+@gdoodle
+vs.fire: (HONK. HONK HONK HONK. She's evacuating everybody, one pecked ankle at a time) | (she's spread her wings in front of you. The fire's been warned)
+vs.lava: (it's gold. It's NOT gold. She feels lied to) | (she checks her reflection in it, from a long way off. Radiant)
+vs.sea: (she charges it, honking. The tide goes out. She did that) | (it's a pond that never learned when to stop. She adores it)
+vs.peak: (she stands on the summit with one foot up, waiting to be sculpted) | (HONK! ...honk. ...honk. The whole valley's been told)
+vs.mount: (she's sized it up. She's bigger where it counts) | (she's walking into it, on purpose, to see if it moves)
+vs.cave: (honk? ...HONK! There's another goose in there, and it's gorgeous) | (the dark goes very quiet when she walks in. As it should)
+vs.falls: (she's under it. She's preening. This is a spa, and it's hers) | (she honks at the top of it. Then she waddles down, and honks at the bottom)
+c.wild: (gold, just LYING there. She sits on it before anybody asks) | (finders. Keepers. Honk.)
+@gem
+vs.fire: O_O !! (it's drawn a bucket. It's drawn forty buckets) | T_T (it holds up a picture of the tree as it was)
+vs.lava: *o* (it's turned orange, right through, to match) | >:O (it draws a fence. A tall one. It draws you on the GOOD side)
+vs.sea: \o/ (it's drawn a boat. It's drawn all of us in it. Bender's steering) | ~~~ :D (it bobs up and down, exactly in time)
+vs.peak: *O* !!! (it needs a bigger page. It's taping two together) | ^o^ (it draws a tiny flag, and sticks it in the top)
+vs.mount: O_O (up, up, up. It's fallen over backward from looking) | :D ^ (it's drawn it with a face. It's got a friendly face)
+vs.cave: o_o ...! (it glows brighter, so that you can see where you're putting your feet) | :O (it's found a wall nobody's ever drawn on)
+vs.falls: *-* (rainbow! RAINBOW! It's catching bits of it) | :3 (it sits in the mist, and goes all seven colors at once)
+c.wild: *-* (one of its COUSINS!) | <3 (it hums at the crystal. The crystal hums back)
+@keeper
+vs.fire: Oh, no. Is there someone in there? Let me look. ...No. Thank goodness. Only trees. | That's a great many years going up at once.
+vs.lava: Come away from the edge, dear. I'd worry less. I'd still worry. | It's the world's own hearth, that. I shouldn't like to be the one to bank it.
+vs.sea: It goes all the way to everybody you've ever missed. That's the use of it. | There's a thread runs under it, you know. Yours crosses it twice.
+vs.peak: Everyone you know is down there somewhere, putting the kettle on. | You came all this way up, and you looked round to see that I was there. I noticed.
+vs.mount: It was here before the first two people ever shook hands. | We'll take it slowly. It isn't going anywhere, and nor am I.
+vs.cave: Somebody sang in here, once. It's still in the walls, if you're quiet. | What a lot of dark. Let's fill up some of it.
+vs.falls: Always letting go, and it never runs out. There's a lesson in that. I expect it's a kind one. | Isn't that lovely? I could mend by that sound all day.
+c.wild: Look at that. All that work, and nobody was even watching. | A thread, just growing by itself. Well, well.
+@vexis
+vs.fire: Heat bloom. Large. Vorn or natural? ...Natural. My hand was already on my blade. | From orbit, you can't hear it. I'm glad that I can hear it.
+vs.lava: Surface temperature: excessive. Curiosity: also excessive. | There's a planet that's all like this. We didn't invade it. We had SOME sense.
+vs.sea: I crossed the space between stars, and this still makes me stop. | No one owns it. I keep checking.
+vs.peak: From up here it looks like it did from the bridge. It didn't have you in it, from the bridge. | My people never climbed anything. We had lifts. We missed all of this.
+vs.mount: I'd have landed on that. Badly. | No strategic value whatsoever. I love it.
+vs.cave: Good acoustics. Poor exits. I'm trying to only think the first one. | It's like the hive, with everyone gone home. ...No. It's better than that.
+vs.falls: What is it for? ...Nothing. It's for nothing! Wonderful. | I'd like to stay until I'm bored. I want to know how long that is.
+c.wild: It's alive, and nobody assigned it. | I'm going to learn what this one's called.
+@emerson
+vs.fire: Everyone back. I'll count heads. | What burns can be built again. People can't. People first.
+vs.lava: Stay on my left. No, further. | It looks still. So do most things that mean you harm.
+vs.sea: There. ...There. Give me a moment with it. | I was a long time out there. It gave me back. I don't forget it.
+vs.peak: Emma would run straight down the other side. I'd be right behind her, shouting. | There's no crown like it. And it doesn't weigh a thing.
+vs.mount: You take a hill like that one step after another. I've never found another way to do anything. | Look at that. It makes you want to stand up straight.
+vs.cave: I'll go first. It's not courage. I'm only wider. | Some of the old halls at home are smaller than this.
+vs.falls: Ava would want a bench just here. I've learned to look for where the bench goes. | Fill your bottle. Then sit a minute. That's an order. A soft one.
+@axel
+vs.fire: The TREES! Oh no, oh no, get water! Get ANYTHING! | Leaves are supposed to be that color from being HAPPY, not from being on FIRE!
+vs.lava: It's like the inside of the best jack-o'-lantern EVER! | Whoa! Okay! Nobody trip! Especially me!
+vs.sea: We don't have one of these at home! We've got a really good POND! | Did Emma swim here? Is this one of hers? Should I be... standing up straighter?
+vs.peak: You can see my hill! It's the red one! It's the BEST one! | WAAAHOO! ...Echo's good! Echo's GREAT!
+vs.mount: It's still got snow on it! In THIS weather! Isn't it chilly? | Race you! ...You're not going to race me. I'm going to race ME.
+vs.cave: You could have such a good harvest dance in here! | It's really dark. It's fine! I've got a pumpkin!
+vs.falls: Do the leaves go over it? They must LOVE it! | It's so LOUD! I SAID, IT'S SO LOUD!
+c.wild: Wild pumpkins! Nobody even asked them to! | Leaves! A whole pile! I'm only going to jump in it ONCE!
+@gameboy
+vs.fire: HAZARD! HAZARD! -1 TREE! -1 TREE! -1 TREE! | THIS IS THE LEVEL WHERE YOU RUN!
+vs.lava: THE FLOOR IS LAVA! I HAVE TRAINED FOR THIS! | ONE TOUCH AND IT IS CONTINUE SCREEN! STAY ON THE PLATFORM!
+vs.sea: WATER LEVEL! EVERYBODY SAYS THEY ARE THE WORST! THEY ARE WRONG! LOOK AT IT! | I AM SPLASH-PROOF! I AM NOT WATERPROOF! THERE IS A DIFFERENCE!
+vs.peak: MAP REVEALED! | TOP OF THE LEVEL! WHERE IS THE FLAG? THERE SHOULD BE A FLAG!
+vs.mount: THAT IS WHERE THE BOSS LIVES! I AM ALMOST SURE! | WE ARE HERE. THAT IS THERE. LET'S-A... LET US GO!
+vs.cave: SECRET AREA! SO MUCH SECRET! SO MUCH AREA! | MY SCREEN IS THE ONLY LIGHT! I AM HELPING!
+vs.falls: THERE IS ALWAYS A CHEST BEHIND IT! ALWAYS! | IT IS SCROLLING! THE WHOLE WALL IS SCROLLING!
+@aristo
+vs.fire: Good grief. Is it anybody's? One should at least send a note. | I'd rather not. My father was fond of that sort of thing.
+vs.lava: Ghastly. The lighting's superb, mind you. | If I faint, I'd like to faint in the other direction.
+vs.sea: I've looked at a good deal of sea from a good many windows. It's wetter in person. | Frightfully large. Who does its upkeep?
+vs.peak: I climbed that. ME. In these BOOTS. I'd like it in writing. | I was told that the view from a throne was the best there is. I was told a great deal.
+vs.mount: There's a path round it, surely? With a carriage? | It has a certain bearing. I feel that we ought to be introduced.
+vs.cave: Cecil would have got us lost in there within the minute. And I'd have enjoyed it. | Terribly drafty. Whose idea was the ceiling?
+vs.falls: Now, that's how to make an entrance. | I should like one in the hall. ...No. No, it's better here.
+@axiom
+vs.fire: FIRE. STAND BEHIND ME. I HAVE NO LEAVES LEFT TO LOSE. | THREAT: SPREADING. ANSWER: ME.
+vs.lava: I WAS POURED FROM THAT. I DO NOT REMEMBER IT FONDLY. | DEPTH: TOO MUCH. YOU: TOO CLOSE.
+vs.sea: PERIMETER: UNREASONABLE. | IT HAS BEEN ATTACKING THE SHORE FOR A LONG TIME. THE SHORE IS WINNING. I APPROVE OF THE SHORE.
+vs.peak: LINE OF SIGHT: EXCELLENT. I COULD GUARD EVERYTHING FROM HERE. | IT IS HIGH. IT IS QUIET. I WOULD LIKE TO RUST HERE, LATER ON.
+vs.mount: IT HAS NOT MOVED SINCE IT WAS POSTED. MODEL GUARD. | I WILL CARRY YOU UP. THIS IS NOT AN OFFER. IT IS A PLAN.
+vs.cave: ONE LARGE ROOM. NO DOORS TO GUARD. I FEEL ODDLY FREE. | ECHO LOCATED. IT IS ON OUR SIDE.
+vs.falls: WATER. DOWNWARD. CONTINUOUS. ...PRETTY. | IT WOULD MAKE A GOOD GATE.
+c.wild: LEAVES. MINE USED TO LOOK LIKE THAT. | A PUMPKIN, UNGUARDED. ...GUARDED.
+@patch
+vs.fire: It's going to be ALL bits! That's too MANY bits! | You can't fix ashes. I've tried. You just get gray.
+vs.lava: That's what they stick me together with! Only that's gold, and this is TERRIBLE! | It's hot enough to un-me! Back up! Back UP!
+vs.sea: Think how many plates are at the BOTTOM of that! | It breaks and it breaks and it's never broken! That's my HERO!
+vs.peak: If I fell off here I'd be a whole new PERSON by the bottom! | Everything's so little! It looks like it'd all fit in a drawer!
+vs.mount: That's just a lot of small rocks that got along! | It's got cracks in it! GOOD ones! It should do them in gold!
+vs.cave: Hollow! Same as me! Hello, SAME AS ME! | Knock, knock! ...Ooh, that's roomy!
+vs.falls: It's coming apart and it's having the BEST time! | Drip, drip, drip, drip, ALL AT ONCE!
+c.wild: It grew POINTY! On purpose! Good for you! | It's a rock that's had a really good idea!
+@allie
+vs.fire: CITIZENS IN PERIL! Maybe! I'll check! I've got a blanket and a LOT of confidence! | Fear not! I've put out a candle before! This is just MORE candle!
+vs.lava: A villain LIVES in that! Nobody NICE has a moat like that! | Hot! Bright! DEADLY! It'd make a great logo!
+vs.sea: The ocean! It's so big, and it hasn't got ONE lifeguard! ...I'M the lifeguard! | I can't fly over that! I'd get HALFWAY! That's the worst way!
+vs.peak: This is the BEST place to stand with your hands on your hips! Look! LOOK at me stand! | I can see the whole CITY from here! It's mostly trees! I'll protect ALL of them!
+vs.mount: I could leap that in a single bound! ...In nine bounds! ...Is there a bus? | There's my secret mountain base! It's so secret that I haven't built it!
+vs.cave: SECRET LAIR! Is it a good guy's or a bad guy's?! HELLO, ARE YOU EVIL? | It's dark! But justice is... (thunk) ...I found the wall!
+vs.falls: Every hero trains under a waterfall! Watch! ...(glub) ...COLD! | I'm going to run through it in slow motion! Tell me if my hair does the THING!
+@steve
+vs.fire: did you do that | need water bucket. two of them
+vs.lava: free fuel | don't dig down here. don't dig anywhere here
+vs.sea: need boat | monument out there somewhere. i can feel it
+vs.peak: nice screenshot | bring a water bucket for the way down
+vs.mount: emeralds in that | pillar up or go around
+vs.cave: need more torches. need ALL the torches | big cave. big ore
+vs.falls: easy elevator | (he puts one finger in it. He goes up it. He comes back down)
+c.wild: (he looks at the tree. He's going to punch it. He doesn't) | grass. nice
