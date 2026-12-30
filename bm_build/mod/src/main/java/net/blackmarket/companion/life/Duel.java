@@ -53,22 +53,23 @@ final class Duel {
 	/**
 	 * The owner: "add some guards and protections. No more than 1 can spawn in a 5-10 min interval. If one is defeated, another can't spawn until the next night. 2-3 max on invasion or blood moon nights. And they can't spawn during another active boss or simultaneously." Both kinds go through here, and it's kept with the world (Town.House.did).
 	 */
-	static boolean may(ServerPlayer p) {
+	/** (7.0, the owner: "The Elite Vorn cooldown should be separate from the Dread Shadow cooldown": who's asking, "duel" or "vorn", and each has its own wait, its own count for the night and its own win. Still never the two at once) */
+	static boolean may(ServerPlayer p, String who) {
 		if (!(p.level() instanceof ServerLevel lv) || Shadows.on(p) || Elites.on(p) || still(lv, p.blockPosition())) return false; for (ServerPlayer q : lv.players()) if (q != p && q.distanceTo(p) < 128 && (Shadows.on(q) || Elites.on(q))) return false;
-		if (Hunters.on(p) || boss(lv, p)) return false; MinecraftServer s = lv.getServer(); Town.House h = Town.of(p.getUUID()); long now = clock(s); if (now < h.did.getOrDefault("duel.next", 0L)) return false;
-		String w = Nightfall.which(s); if (w.equals("blood") || w.equals("invasion")) { long night = now / 24000L; return h.did.getOrDefault("duel.night", -1L) != night || h.did.getOrDefault("duel.count", 0L) < 2 + night * 7 % 2; }
-		return now >= h.did.getOrDefault("duel.won", 0L);
+		if (Hunters.on(p) || boss(lv, p)) return false; MinecraftServer s = lv.getServer(); Town.House h = Town.of(p.getUUID()); long now = clock(s); if (now < h.did.getOrDefault(who + ".next", 0L)) return false;
+		String w = Nightfall.which(s); if (w.equals("blood") || w.equals("invasion")) { long night = now / 24000L; return h.did.getOrDefault(who + ".night", -1L) != night || h.did.getOrDefault(who + ".count", 0L) < 2 + night * 7 % 2; }
+		return now >= h.did.getOrDefault(who + ".won", 0L);
 	}
 	/** by the world's own clock, that sleeping moves on and nothing sets back */
 	private static long clock(MinecraftServer s) { return s.overworld().getDefaultClockTime(); }
 	/** somebody else's fight: the pack's bosses, the great vanilla ones, and anything with a name over it and that much health */
 	private static boolean boss(ServerLevel lv, ServerPlayer p) { return !lv.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, p.getBoundingBox().inflate(96), m -> m.isAlive() && (m.entityTags().contains("bm.boss") || m.entityTags().contains("bm.vboss") || m.entityTags().contains("bm.salboss") || m instanceof net.minecraft.world.entity.boss.wither.WitherBoss || m instanceof net.minecraft.world.entity.boss.enderdragon.EnderDragon || m instanceof net.minecraft.world.entity.monster.warden.Warden || m instanceof net.minecraft.world.entity.monster.ElderGuardian) && !(m instanceof net.minecraft.world.entity.TamableAnimal t && t.isTame())).isEmpty(); }
 	/** one's come */
-	static void came(ServerPlayer p) { MinecraftServer s = p.level().getServer(); Town.House h = Town.of(p.getUUID()); long now = clock(s), night = now / 24000L; h.did.put("duel.next", now + 6000 + Rooms.rnd(6000)); h.did.put("duel.count", h.did.getOrDefault("duel.night", -1L) == night ? h.did.getOrDefault("duel.count", 0L) + 1 : 1L); h.did.put("duel.night", night); Town.touch(); }
+	static void came(ServerPlayer p, String who) { MinecraftServer s = p.level().getServer(); Town.House h = Town.of(p.getUUID()); long now = clock(s), night = now / 24000L; h.did.put(who + ".next", now + 6000 + Rooms.rnd(6000)); h.did.put(who + ".count", h.did.getOrDefault(who + ".night", -1L) == night ? h.did.getOrDefault(who + ".count", 0L) + 1 : 1L); h.did.put(who + ".night", night); Town.touch(); }
 	/** the owner: "Fleeing from a dread shadow/elite vorn fight you chose to start should not activate the 5-10 minute cooldown. It only activates if you receive the warning and choose not to engage": you went to it, and you got away: that one doesn't count, for the wait or for the night */
-	static void fled(ServerPlayer p) { if (p.isRemoved()) return; Town.House h = Town.of(p.getUUID()); h.did.put("duel.next", 0L); h.did.put("duel.count", Math.max(0L, h.did.getOrDefault("duel.count", 0L) - 1)); Town.touch(); }
+	static void fled(ServerPlayer p, String who) { if (p.isRemoved()) return; Town.House h = Town.of(p.getUUID()); h.did.put(who + ".next", 0L); h.did.put(who + ".count", Math.max(0L, h.did.getOrDefault(who + ".count", 0L) - 1)); Town.touch(); }
 	/** and been beaten: that's the last, till it's dark again tomorrow. (And five to ten minutes from now, whatever sort of night it is) */
-	static void won(ServerPlayer p) { MinecraftServer s = p.level().getServer(); Town.House h = Town.of(p.getUUID()); long now = clock(s), t = now % 24000L, dusk = now - t + 13000 + (t >= 13000 ? 24000 : 0); h.did.put("duel.won", dusk); h.did.put("duel.next", Math.max(h.did.getOrDefault("duel.next", 0L), now + 6000 + Rooms.rnd(6000))); Town.touch(); }
+	static void won(ServerPlayer p, String who) { MinecraftServer s = p.level().getServer(); Town.House h = Town.of(p.getUUID()); long now = clock(s), t = now % 24000L, dusk = now - t + 13000 + (t >= 13000 ? 24000 : 0); h.did.put(who + ".won", dusk); h.did.put(who + ".next", Math.max(h.did.getOrDefault(who + ".next", 0L), now + 6000 + Rooms.rnd(6000))); Town.touch(); }
 
 	/**
 	 * 6.9, the owner: "Don't let followers play victory celebration animations when tons of enemies are still nearby. They constantly celebrate when im surrounded lol. only when its safe do they play that animation". Anything that's after you or yours within two dozen blocks, or anything that would be, within a dozen, that you can see. (Looked at twice a second)

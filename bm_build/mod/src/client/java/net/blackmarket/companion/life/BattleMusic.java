@@ -25,14 +25,19 @@ public final class BattleMusic extends AbstractTickableSoundInstance {
 		if (live && now.which.equals(w)) { now.told = t; if (now.once || mc.getSoundManager().isActive(now) || t - now.made < 6000) return; mc.getSoundManager().stop(now); EVERY.remove(now); }
 		else if (now != null && !now.once && now.which.equals(w) && now.out && t - now.outAt < 4000) { now.out = false; now.told = t; return; }
 		if (live && !now.which.equals(w) && !now.once) now.leave(w.endsWith(".ending") ? .02f : .035f);
+		if (w.endsWith(".victory") || w.endsWith(".fled")) for (BattleMusic b : EVERY) { b.leave(.045f); b.outAt = Math.min(b.outAt, t - 4000); }          // (7.0, the owner: "check those tracks to ensure not music overlap in battle": what was playing's gone in a second)
 		mc.getMusicManager().stopPlaying(); now = new BattleMusic(w); EVERY.add(now); mc.getSoundManager().play(now); if (Boolean.getBoolean("bmcompanion.debug")) System.out.println("BATTLE MUSIC " + w);
 	}
 	/** (Bubbles.frame) */
 	static void run(Minecraft mc) {
 		if (EVERY.isEmpty()) return; long t = System.currentTimeMillis(); if (mc.isPaused()) { for (BattleMusic b : EVERY) { b.told = t; if (b.out) b.outAt = Math.max(b.outAt, t - 1000); } return; }
-		EVERY.removeIf(b -> { if (!b.once && !b.out && t - b.told > 3500) b.leave(.011f); boolean over = mc.level == null || b.out && t - b.outAt > 5200 || b.once && t - b.made > 13000 || b != now && !b.once && t - b.made > 1000 && !b.out; if (over) { b.gone = true; mc.getSoundManager().stop(b); } return over; });
+		if (on() && t - quiet > 1000) { quiet = t; mc.getMusicManager().stopPlaying(); }                                                                                  // (the game's own music may start by itself, in a long one)
+		EVERY.removeIf(b -> { if (!b.once && !b.out && t - b.told > 3500) b.leave(.011f); boolean over = mc.level == null || b.out && t - b.outAt > 5200 || b.once && t - b.made > 13000 || b != now && !b.once && t - b.made > 1000 && !b.out; if (over) { b.gone = true; mc.getSoundManager().stop(b); } return over; }); if (Boolean.getBoolean("bmcompanion.debug")) listen(t);
 	}
+	private static long quiet, loud;
 	private boolean gone;
+	/** (debug) two at once that are both to be heard, for longer than one takes to hand over to the next */
+	private static void listen(long t) { int n = 0; StringBuilder o = new StringBuilder(); for (BattleMusic b : EVERY) if (!b.gone && b.volume > .35f) { n++; o.append(' ').append(b.which); } if (n < 2) loud = 0; else if (loud == 0) loud = t; else if (loud > 0 && t - loud > 1600) { System.out.println("BATTLE MUSIC OVERLAP" + o); loud = -1; } }
 	static boolean on() { return now != null && !now.gone && !now.out && (!now.once || System.currentTimeMillis() - now.made < 9000); }
 	@Override public void tick() { if (Minecraft.getInstance().level == null) { stop(); return; } volume = out ? volume - fade : Math.min(.85f, volume + .05f); if (volume <= 0) { volume = 0; gone = true; stop(); } }
 }

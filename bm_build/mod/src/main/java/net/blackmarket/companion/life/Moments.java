@@ -38,7 +38,7 @@ final class Moments {
 	);
 	/** Followers who carry an umbrella in the rain (declined by Leo/KW/Demo/Celi/Dennis; excluded for handless pets & Gems) */
 	private static final Set<String> UMBRELLA = Set.of(
-		"emma", "ava", "pistachio", "keeper", "pearl", "pearlq", "ashur", "neighbor", "tul"
+		"emma", "ava", "celi", "pistachio", "keeper", "pearl", "pearlq", "ashur", "neighbor", "tul"          // (7.0, the owner: "I don't see umbrellas in Celi's automatic changes")
 	);
 
 	static final class MState {
@@ -628,7 +628,7 @@ final class Moments {
 	private static String umbrellaModel(String key) {
 		return "bm:gear_umbrella_" + switch (key) {
 			case "emma" -> "pink";
-			case "ava" -> "light_blue";
+			case "ava", "celi" -> "light_blue";
 			case "keeper" -> "purple";
 			case "pearl" -> "magenta";
 			case "pearlq" -> "cyan";

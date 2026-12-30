@@ -106,9 +106,9 @@ public final class Shadows {
 		if (!LIVE || p.isSpectator() || p.isCreative() || !hard(s) && !moon || score(s, "#sw_shadow", "bm.cfg") == 1 || !(p.level() instanceof ServerLevel lv) || lv.getDifficulty() == net.minecraft.world.Difficulty.PEACEFUL) return;
 		if (moon) { if (Life.chance(.0045)) NEXT.put(p.getUUID(), 0); else if (!hard(s)) return; }
 		int at = NEXT.computeIfAbsent(p.getUUID(), k -> Life.now + 5000 + Rooms.rnd(7000)); if (Life.now < at) return;
-		if (!dark(lv, p.blockPosition()) || !Duel.may(p) || Chatter.hushed(p) || p.isPassenger()) { NEXT.put(p.getUUID(), Life.now + 200); return; }
+		if (!dark(lv, p.blockPosition()) || !Duel.may(p, "duel") || Chatter.hushed(p) || p.isPassenger()) { NEXT.put(p.getUUID(), Life.now + 200); return; }
 		Life.S st = best(p); if (st == null) { NEXT.put(p.getUUID(), Life.now + 1200); return; }
-		boolean up = rise(p, st, true); if (up) Duel.came(p);
+		boolean up = rise(p, st, true); if (up) Duel.came(p, "duel");
 		NEXT.put(p.getUUID(), Life.now + (up ? bait(p) ? 9000 + Rooms.rnd(9000) : 17000 + Rooms.rnd(15000) : 400));
 	}
 	/** a bit of floor, out of the light, some way off */
@@ -254,7 +254,7 @@ Mob m = (switch (kind) { case "skeleton" -> EntityTypes.SKELETON; case "spider" 
 		boolean with = x.of.isAlive() && !x.of.isRemoved() && x.of.level() == lv && x.of.distanceTo(h) < 56, me = x.p.isAlive() && !x.p.isCreative() && !x.p.isSpectator() && x.p.distanceTo(h) < 56, there = !x.p.isRemoved() && x.p.level() == lv && (with || me || x.dying > 0);      // (6.7: whoever it copied has fainted, or gone home: then it's you)
 		 x.lost = there ? 0 : x.lost + 1;
 		// (the owner: "they don't vanish or flee during the day, either. If you start a fight with one and the sun comes up... They'll keep fighting you.")
-		if (x.lost > 100 || Life.now - x.born > 36000) { if (x.lost > 100 && x.dying == 0 && !x.p.isCreative()) { Duel.fled(x.p); Duel.jingle(x.p, "shadow.fled"); NEXT.put(x.p.getUUID(), Life.now + 1200); } end(x, true); return; }
+		if (x.lost > 100 || Life.now - x.born > 36000) { if (x.lost > 100 && x.dying == 0 && !x.p.isCreative()) { Duel.fled(x.p, "duel"); Duel.jingle(x.p, "shadow.fled"); NEXT.put(x.p.getUUID(), Life.now + 1200); } end(x, true); return; }
 		if (Life.now % 20 == 0) { h.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 1200, 7, false, false)); h.setRemainingFireTicks(0); for (Mob m : x.crew) m.setNoActionTime(0); }                       // (the owner: "Ensure their own followers do not get despawned")
 		int age = Life.now - x.born; if (age > COMES && x.dying == 0 && (x.rageAt == 0 || x.raging)) x.hide.each(h, Life.now < x.rest && x.verse.isEmpty() || Life.now < x.stun || x.snare != null && x.snare.busy()); x.bar.setProgress(age < COMES ? Math.clamp((age - 20) / (float) (COMES - 26), 0, 1) : Math.clamp(h.getHealth() / h.getMaxHealth(), 0, 1)); if (Life.now % 10 == 0) { for (ServerPlayer q : lv.players()) if (x.seen && q.distanceTo(h) < 48) x.bar.addPlayer(q); else x.bar.removePlayer(q); } /* (6.6: it's there from when it's seen you, as the music is) */
 		if (x.dying > 0) { goes(lv, x, Life.now - x.dying); return; }
@@ -554,7 +554,7 @@ Mob m = (switch (kind) { case "skeleton" -> EntityTypes.SKELETON; case "spider" 
 
 	// ================================================================ and that's the end of it
 	private static void fell(ServerLevel lv, Sh x) {
-		if (!x.p.isRemoved()) Duel.won(x.p); Duel.jingle(x.p, "shadow.victory");
+		if (!x.p.isRemoved()) Duel.won(x.p, "duel"); Duel.jingle(x.p, "shadow.victory");
 		Vec3 at = x.host.position(); int tier = Math.max(1, tier(x.p, Roster.of(x.of) == null ? "" : Roster.of(x.of).key)); if (x.dying == 0) { lv.sendParticles(ParticleTypes.SCULK_SOUL, at.x, at.y + x.tall * .5, at.z, 50, .5, x.tall * .3, .5, .06); snd(lv, at, "die", 2.4, 1); } stop(x);
 		run(lv, at, "summon minecraft:experience_orb ~ ~0.6 ~ {Value:" + (120 + 60 * tier) + "s}"); run(lv, at, "loot spawn ~ ~0.6 ~ loot bm:entities/champion/zombie"); for (int i = 0; i < tier; i++) run(lv, at, "loot spawn ~ ~0.6 ~ loot bm:items/dread_token"); net.minecraft.world.entity.item.ItemEntity es = new net.minecraft.world.entity.item.ItemEntity(lv, at.x, at.y + .6, at.z, OwnShadow.essence(1 + tier + (x.eager ? 1 : 0))); lv.addFreshEntity(es);
 		if (x.of.isAlive() && Life.STATES.get(x.of) instanceof Life.S st && x.p.level() == lv) { Bonds.of(x.p.getUUID(), st.r.key); Memory.gain(st, 6); OwnShadow.beat(x.p, st.r.key); st.f.heal(st.f.getMaxHealth() * .5f); st.f.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 2400, 0, true, false)); Life.face(st.f, st.r, "happy", 60); x.p.sendSystemMessage(Component.literal("The light closes, and there's nothing where it stood. That one won't be back. " + st.r.name + " stands a little taller.").withColor(0xE8B0C0).withStyle(z -> z.withItalic(true))); Duo.later(26, () -> { if (st.f.isAlive()) Words.say(x.p, st.f, Dangers.word(st.r.key, "ds.won"), Chatter.Kind.SCENE, "happy", "cheer"); }); relief(x.p, st, "ds.slain", 140); }
