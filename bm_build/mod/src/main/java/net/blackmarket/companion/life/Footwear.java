@@ -45,6 +45,8 @@ public final class Footwear {
 		String k = RoomShoes.data.worn.getOrDefault(who + "|" + key, "");
 		return Barefoot.isMaleFoot(who, key) && isOpenToe(k) ? "loafer" : k;
 	}
+	/** the owner, of Leo in bright yellow ones: "No rain boots for Leo.. pls.. what are those?! or tullius... or democratus..." */
+	static boolean dry(String key) { return key.equals("leo") || key.equals("tul") || key.equals("demo"); }
 	/** Weather/biome-aware footwear selection for active followers. */
 	private static String rawWeatherKind(ServerLevel lv, BlockPos at, String who, String key) {
 		if (key.equals("keeper") || !Barefoot.wearer(key) || RoomShoes.disabled() || !RoomShoes.hasRack(who, key) && Barefoot.isMaleFoot(who, key)) return "";      // (4.4: out of doors, no rack's asked for)
@@ -53,14 +55,14 @@ public final class Footwear {
 		boolean keep = fm == Rooms.FM_MANUAL || Rooms.keeps(who, key, "shoes");
 		if (keep || fm == Rooms.FM_OFF) {
 			String cur = keep ? RoomShoes.data.worn.getOrDefault(who + "|" + key, "") : "";
-			return male && isOpenToe(cur) ? "loafer" : cur;
+			return dry(key) && cur.equals("rain") ? "" : male && isOpenToe(cur) ? "loafer" : cur;
 		}
 		String biome = lv.getBiome(at).unwrapKey().map(k -> k.identifier().getPath()).orElse("");
 		float temp = Outfits.high(lv, at) ? 0 : lv.getBiome(at).value().getBaseTemperature();
 		if (male) {
 			if (rough(lv, at)) return "";
 			if (temp < 0.15f) return "snow";
-			if (lv.isRaining() && Moments.exposedToRain(lv, at)) return "rain";
+			if (!dry(key) && lv.isRaining() && Moments.exposedToRain(lv, at)) return "rain";
 			if (biome.contains("beach") || temp >= 1.2f) return "loafer";
 			return "";
 		}

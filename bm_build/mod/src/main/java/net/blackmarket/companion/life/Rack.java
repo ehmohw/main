@@ -31,7 +31,8 @@ final class Rack {
 	static final String BOX = "bm.hrack";
 	private static final String[] ORDER = { "", "sandal", "flip", "slipper", "lace" };
 	private static final String[] ORDER_MALE = { "", "loafer", "slipper", "rain", "snow" };
-	private static String[] order(String owner, String key) { return Barefoot.isMaleFoot(owner, key) ? ORDER_MALE : ORDER; }
+	private static final String[] ORDER_DRY = { "", "loafer", "slipper", "snow" };
+	private static String[] order(String owner, String key) { return Footwear.dry(key) ? ORDER_DRY : Barefoot.isMaleFoot(owner, key) ? ORDER_MALE : ORDER; }
 	private static final Map<String, String> CALLED = Map.ofEntries(Map.entry("trek", "Adventure Boots"), Map.entry("", "Shoes"), Map.entry("sandal", "Sandals"), Map.entry("flip", "Flip-Flops"), Map.entry("slipper", "Slippers"), Map.entry("lace", "Lace-Up Sandals"), Map.entry("loafer", "Loafers"), Map.entry("rain", "Rain Boots"), Map.entry("snow", "Snow Boots"));
 	/** how long somebody can keep them, and how much walking shows: in ticks, and in seconds on its feet */
 	private static final long KEPT = 6000; private static final int[] TREAD = { 120, 420, 1000 };

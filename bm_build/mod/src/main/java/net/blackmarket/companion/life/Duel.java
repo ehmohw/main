@@ -136,7 +136,11 @@ final class Duel {
 	/** a blow of theirs: to one of yours, so much and a share of all it has; to you, as anything would, but that some of it goes past whatever you've got on (bm:sunder) */
 	static void hit(ServerLevel lv, net.minecraft.world.entity.Mob by, LivingEntity t, double n) {
 		t.setInvulnerableTime(0); if (t instanceof net.minecraft.world.entity.TamableAnimal && net.blackmarket.companion.Followers.isPackFollower(t)) { boolean green = ((net.minecraft.world.entity.TamableAnimal) t).getOwner() instanceof ServerPlayer o && Life.STATES.get(t) instanceof Life.S st && Shadows.tier(o, st.r.key) < 3; t.hurtServer(lv, lv.damageSources().indirectMagic(by, by), (float) (n * 1.35 + Math.min(18, t.getMaxHealth() * .04)) * (green ? 6 : 1)); return; }
-		t.hurtServer(lv, by.damageSources().mobAttack(by), (float) (n * .7)); if (!t.isAlive()) return; t.setInvulnerableTime(0); t.hurtServer(lv, lv.damageSources().source(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DAMAGE_TYPE, net.minecraft.resources.Identifier.fromNamespaceAndPath("bm", "sunder")), by, by), (float) (n * .32));
+		// (7.0, the owner, of a Splicer: "in the resulting 1v1, it could barely leave a scratch on me": half of a blow gets past the armor; and with nobody left at your side, it's got its whole mind on you)
+		if (t instanceof ServerPlayer alone && Life.crew(alone).stream().noneMatch(st -> st.f.isAlive() && st.f.level() == lv && st.f.distanceTo(alone) < 40)) n *= 1.35;
+		// (7.0, the owner: "The projectile attacks from the elite/dread shadows isn't armor bypassing as it should be": anything that reaches you from further off than an arm goes past the armor, all of it)
+		if (by.distanceTo(t) - (by.getBbWidth() + t.getBbWidth()) * .5 > 4.2) { t.hurtServer(lv, lv.damageSources().source(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DAMAGE_TYPE, net.minecraft.resources.Identifier.fromNamespaceAndPath("bm", "sunder")), by, by), (float) (n * .62)); return; }
+		t.hurtServer(lv, by.damageSources().mobAttack(by), (float) (n * .7)); if (!t.isAlive()) return; t.setInvulnerableTime(0); t.hurtServer(lv, lv.damageSources().source(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DAMAGE_TYPE, net.minecraft.resources.Identifier.fromNamespaceAndPath("bm", "sunder")), by, by), (float) (n * .5));
 	}
 
 	// ---------------- who's swung, and when
