@@ -1,4 +1,5 @@
-"""3.1: THE FERRO - the 60th follower (ferro_pet_art.py; fol5flag.FERRO). A metallic, sheeny black ferrofluid creature: friendly,
+"""(7.6: what it fights with, its shields and its page are the mod's now: life/Ferro. It turns into nobody any more; the forms below are still built, for the encounter, and nothing opens them.)
+3.1: THE FERRO - the 60th follower (ferro_pet_art.py; fol5flag.FERRO). A metallic, sheeny black ferrofluid creature: friendly,
 cute, a bit terrifying - and it MIMICS: it learns a follower by meeting it once, and turns into a sludgy, oddly cute goo copy of it.
 
 MEETING IT    deep under the deepslate (below y -40, in the dark, standing on deepslate), with KillerWatt and the Ink Blot - or the
@@ -57,7 +58,7 @@ MOVE_OF = {'bender': 'bite', 'bloo': 'bite', 'bones': 'bite', 'henry': 'bite', '
 
 item(ITEM, TOTEM, 'The Lodestone Vial', COL,
      ['A little glass vial with a black bead inside.', 'Hold it, and the bead stands up in spikes.',
-      ('Use: call the Ferro (again: call it over).', 'blue'), ('Sneak + use: its menu - and its Forms.', 'blue'),
+      ('Use: call the Ferro (again: call it over).', 'blue'), ('Sneak + use: its menu - its shields and its weapons.', 'blue'),
       ('A lash, a spike burst, a pull and an engulf - and every friend it has met.', 'blue'), ('If it faints: 2 minutes before it can return.', 'gray'),
       ('"...hello. I\'m you. No - I\'m me. Hello."', 'dark_gray')],
      model=f'bm:{ITEM}', stack=1, cat='magic', glint=True, comps=hold('none'), tier=3)
@@ -77,7 +78,7 @@ class Ferro(RP.Cfg):
     ATTRS = dict(armor=6, attack_damage=4, movement_speed=0.34, follow_range=32, step_height=1.1)
     SCALE, HIT = 0.6, (0.9, 0.85)                  # (its body, not its arms; 0.75 tall)
     BOX_FIT = True
-    BUTTONS = ((6, 'Forms', 'Every follower it has met: press one, and it turns into a goo copy of them - or back into itself.', 'p271/forms/open'),)
+    BUTTONS = ((6, 'Shield & weapon', 'Who it shields, and what it fights with.', 'p271/forms/open'),)
     CYCLE = W5.cycle(A0, (240, [(0, 'idle_a'), (80, 'idle_b'), (110, 'idle_a'), (170, 'idle_c'), (210, 'idle_a')]),
                      (160, [(0, 'melt'), (10, 'sit_a'), (80, 'sit_a2'), (100, 'sit_a')]), (None, [(0, 'happy'), (14, 'idle_a')]),
                      {7: (None, [(0, 'lash_up'), (4, 'lash'), (11, 'idle_a')]), 11: (None, [(0, 'burst_up'), (5, 'burst'), (11, 'alert'), (17, 'idle_a')]),
@@ -85,18 +86,18 @@ class Ferro(RP.Cfg):
                       12: (None, [(0, 'engulf_up'), (20, 'engulf'), (62, 'spit'), (68, 'idle_a')])}, wp=10, rp_=6)
     DUR = dict(P235._DUR, lash_up=4, lash=2, burst_up=5, burst=2, alert=6, pull=8, engulf_up=20, engulf=4, spit=6, melt=10, sit_a=10, sit_a2=30,
                sit_b=12, sit_b2=30, happy=6, walk_0=5, walk_1=5)
-    QUIPS = ['"...hello. I\'m you. No - I\'m me. Hello."', '(its spikes stand up, just for a second, and lie down again)', '"I met a friend of yours. I can be them now. Want to see?"',
+    QUIPS = ['"...hello. I\'m you. No - I\'m me. Hello."', '(its spikes stand up, just for a second, and lie down again)', '"I met a friend of yours. I know how they fight now. Want to see?"',
              '(a droplet falls off it, and rolls back in)', '"Iron! Iron somewhere. Mm."', '(its eyes slide sideways, and back)']
     HELLO = ('(the Ferro pours itself back to you, beading as it comes)', '(a puddle of mirror-black goo rises into a little gumdrop - and grins) "...hello."',
              '(it melts into a puddle, the puddle into a bead - and it\'s gone)')
     SIT = ('"Up! The goo is up!"', '(it melts into a puddle - and rises into a little goo armchair, and lounges in it)')
     FAINT = '"...I\'m... I\'m just a puddle..."'
     NOT_YOURS = '(its spikes stand up all at once) "...you\'re not mine."'
-    POWERS = [('Lash', 'a foe within 3, every 3 s: a beaded pseudopod whip, a star of spikes at its tip - 5'),
+    POWERS = [('Arms', 'its arm fits the fight: a blade, a hammer that goes through armor, a shield that sends arrows back, a whip for flyers'),
               ('Spike Burst', 'a foe within 2, every 8 s: a ring of spikes out of the floor round it - 4 to all within 2, knocked up'),
-              ('Magnetic Pull', 'a foe 3-8 off, every 10 s: every spike leans at it - yanked 4 blocks in, 1, and the lash ready'),
+              ('Magnetic Shield', 'three plates round you and up to three followers near it: they take what\'s coming till they break, spike whatever hit them, and are back in 20 s'),
               ('Engulf', 'charged, every 20 s: a goo shell closes over one foe - 1 every half second for 2 s - then spat 4 blocks for 6 (never a boss)'),
-              ('Mimicry', 'another of your followers within 6 for 3 s is learned for good; its menu\'s Forms turn it into any of them - with their own eyes, oil-slick, and a move of theirs at 60%')]
+              ('Learning', 'another of your followers within 6 for 3 s is learned for good; if they\'ve a weapon, it can make it too - with something of theirs in it')]
     INTRO = [T('The Ferro', COL, bold=True), T(' - a ferrofluid thing from under the deepslate that answers to a magnet, and to you. ', 'gray'),
              T('"...hello. I\'m you."', LINE, italic=True)]
     BURST = ['particle minecraft:dust{color:[0.06,0.06,0.1],scale:1.4} ~ ~0.5 ~ 0.4 0.3 0.4 0 20', 'particle minecraft:electric_spark ~ ~0.8 ~ 0.3 0.3 0.3 0.02 6']
@@ -353,7 +354,7 @@ def _encounter(G, X):
                          f'execute if score {X.here} bm.fqe matches 1 run return run function bm:p271/enc/reveal_here',
                          'playsound minecraft:entity.player.levelup player @s ~ ~ ~ 0.6 1.4',
                          tellraw('@s', [T('It flows up your arm, cold and tickly, and leaves a little glass vial in your hand - a black bead inside it. ', LINE, italic=True),
-                                        T('"I met your friends. I can be them now. Want to see?"', 'gray', italic=True)]),
+                                        T('"I met your friends. I know how they fight now. Want to see?"', 'gray', italic=True)]),
                          'function bm:p271/enc/joined', 'function bm:p271/learn/i_kw', 'function bm:p271/learn/i_inkblot'])
     fn('p271/enc/reveal_here', [f'execute as {X.here} at @s run function bm:p271/enc/reveal'])
 
@@ -415,8 +416,8 @@ def _forms_dp(G, X):
         met = f'bm:met/{P220.MET_KEY.get(w, w)}'
         fn(f'p271/learn/i_{w}', [f'execute if entity @s[advancements={{bm:ferro/learned/{w}=true}}] run return 0',
                                  f'execute unless entity @s[advancements={{{met}=true}}] run return 0', f'advancement grant @s only bm:ferro/learned/{w}',
-                                 tellraw('@s', [T('The Ferro: ', COL, bold=True), T(f'(a puff of beads) "...I can be {P125.WHO[w][0]} now. Want to see?" ', LINE),
-                                                T('(Its menu - Forms.)', 'dark_gray')])])
+                                 tellraw('@s', [T('The Ferro: ', COL, bold=True), T(f'(a puff of beads) "...I know how {P125.WHO[w][0]} does it now. Want to see?" ', LINE),
+                                                T('(See its Shield & weapon page.)', 'dark_gray')])])
     X.second.append('execute as @e[type=minecraft:wolf,tag=bm.fepet,tag=!bm.ffpet,tag=!bm.fexf] at @s run function bm:p271/study')
     # (3.1z: the follower it's studying is bm.fqlk - it was bm.fqk, which its tick counts down as a move's cooldown, so the study
     #  reset every second and MIMICRY never learned anyone. And only a follower its owner has met and it hasn't learned yet: the first

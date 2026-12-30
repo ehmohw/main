@@ -4,7 +4,7 @@
   dsh_rift      the split it comes out of                                  dsh_eyes_<head>  two red eyes, slanted, where that head's own are (eyes.json), lit
   shadow_essence  what's left of it: a drop of dark with an eye in it     shadow_tether  your own, wound on a spindle
 And its sounds, made here, note by note (assets/bmcompanion/sounds/shadow/*.ogg; sounds.json): nobody else's."""
-import json, math, os, random, subprocess, sys, wave
+import copy, json, math, os, random, subprocess, sys, wave
 import numpy as np      # (the sounds; the pack's art needs none of it)
 from PIL import Image
 from fol5_kit import hexc, mix, put
@@ -127,6 +127,35 @@ def models():
     return M
 
 
+def cutout(rp, e, tex, n=16):
+    """7.6, the owner: "The shadow looks bad when copying capshun and kettle": their heads are pictures, on a sheet you can see through, and the whole sheet went dark. What's drawn on it, and what the line goes round, in blocks: [boxes], or None if there's nothing to see through"""
+    p = f"{rp}/assets/bm/textures/{tex.split(':')[-1]}.png"
+    if not os.path.exists(p) or (e.get('rotation') or {}).get('angle'): return None
+    im = Image.open(p).convert('RGBA'); im = im.crop((0, 0, im.width, min(im.width, im.height))); a = im.getchannel('A'); px = a.load(); w = im.width; q = w / n
+    g = [[sum(px[int(x * q + i), int(y * q + j)] > 60 for i in range(int(q)) for j in range(int(q))) / int(q) ** 2 > .16 for x in range(n)] for y in range(n)]
+    if sum(map(sum, g)) > n * n * .93: return None
+    out = {(x, y) for x in range(-1, n + 1) for y in (-1, n)} | {(x, y) for y in range(-1, n + 1) for x in (-1, n)}; todo = list(out)
+    while todo:                                                 # (from outside, in: what it can't get to is inside a line)
+        x, y = todo.pop()
+        for u, v in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+            if 0 <= u < n and 0 <= v < n and (u, v) not in out and not g[v][u]: out.add((u, v)); todo.append((u, v))
+    x0, y0, z0 = e['from']; x1, y1, z1 = e['to']; W, H, zm = (x1 - x0) / n, (y1 - y0) / n, (z0 + z1) / 2; B = []; rows = {}
+    for y in range(n):
+        x = 0
+        while x < n:
+            if (x, y) in out: x += 1; continue
+            b = x
+            while b < n and (b, y) not in out: b += 1
+            rows.setdefault((x, b), []).append(y); x = b
+    for (a_, b), ys in rows.items():
+        while ys:
+            t = ys.pop(0); u = t
+            while ys and ys[0] == u + 1: u = ys.pop(0)
+            B.append({'from': [round(x0 + a_ * W, 3), round(y1 - (u + 1) * H, 3), round(zm - .24, 3)], 'to': [round(x0 + b * W, 3), round(y1 - t * H, 3), round(zm + .24, 3)]})
+    return B
+STICKS = ('mz_', 'kt_')                                          # (drawn with one line: thick enough to drip)
+
+
 def skins(rp, here):
     """the owner: "you can see the textures of the shadow followers beneath the thick black. those should be pretty much gone. at least, the face textures should be. and they should be faintly translucent": every part of everybody (the Dex's list of them), the same shape in one dark skin: `dsk_<part>`. What's flat - a face, a buckle, a print - isn't there"""
     M = f'{rp}/assets/bm/models/item'; f = here + '/mod/gen/assets/bmcompanion/dex.json'; who = set()
@@ -136,7 +165,15 @@ def skins(rp, here):
         if not os.path.exists(f'{M}/{w}.json') or w.startswith('dsh_'): continue
         m = json.load(open(f'{M}/{w}.json')); els = []
         for e in m.get('elements', []):
-            z = sorted(abs(e['to'][i] - e['from'][i]) for i in range(3))
+            z = sorted(abs(e['to'][i] - e['from'][i]) for i in range(3)); fc = next(iter(e.get('faces', {}).values()), {}); cut = cutout(rp, e, m.get('textures', {}).get(fc.get('texture', '#')[1:], '')) if z[0] < .06 and z[1] > 4 and abs(e['to'][2] - e['from'][2]) < .06 else None
+            if cut is not None:
+                if not any(q_ in els for q_ in cut): els += [dict(b_, faces={k_: {'texture': '#k', 'uv': [0, 0, 16, 16]} for k_ in F6}) for b_ in cut if dict(b_, faces={k_: {'texture': '#k', 'uv': [0, 0, 16, 16]} for k_ in F6}) not in els]
+                continue
+            if w.startswith(STICKS) and z[1] < 1:
+                e = copy.deepcopy(e)
+                for i in range(3):
+                    d_ = e['to'][i] - e['from'][i]
+                    if d_ < 1.25: c_ = (e['to'][i] + e['from'][i]) / 2; e['from'][i], e['to'][i] = round(c_ - .62, 3), round(c_ + .62, 3)
             if (z[0] < .06 or len(e.get('faces', {})) < 2) and z[1] < 4: continue                                    # (a whole face that's a flat panel stays, or there's a hole there)
             q = {k: v for k, v in e.items() if k in ('from', 'to', 'rotation')}; q['faces'] = {k: {'texture': '#k', 'uv': [0, 0, 16, 16]} for k in e['faces']}; els.append(q)
         if els: out['dsk_' + w] = {'textures': {'k': 'bm:block/dsh_skin', 'particle': 'bm:block/dsh_skin'}, 'elements': els, **({'display': m['display']} if 'display' in m else {})}
@@ -144,7 +181,7 @@ def skins(rp, here):
 
 
 # ---- its belly. The owner: "some of them should have goopy stomachs open up to reveal jagged teeth"; and after trying a good deal more than that: "Let's go back to the simple 2 red eyes. And just give a rare attack where they can open their belly mouth, but it's normally hidden"; "Keep the esthetic more Minecraftian and blocky"
-NOT_BELLY = ('count', 'eggbert', 'batty', 'cursor', 'speech', 'frog', 'spawner', 'mimic', 'inkblot')                  # (their faces are where it'd be)
+NOT_BELLY = ('capshun', 'kettle', 'count', 'eggbert', 'batty', 'cursor', 'speech', 'frog', 'spawner', 'mimic', 'inkblot')                  # (their faces are where it'd be)
 MORE_EYES = {'rx_atomic_head': [8, 10.5, 2.1, 7.4], 'st_head': [8, 14.65, 4.06, 3.4]}
 _f = lambda v: max(-16, min(32, round(v, 3)))
 def _b(a, b, t, rot=None, light=0): return box(tuple(_f(min(p, q)) for p, q in zip(a, b)), tuple(_f(max(p, q)) for p, q in zip(a, b)), t, rot and (rot[0], rot[1], tuple(_f(v) for v in rot[2])), light)

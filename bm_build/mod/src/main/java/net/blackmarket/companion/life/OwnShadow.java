@@ -89,12 +89,13 @@ public final class OwnShadow {
 
 	/** what runs off a shadow, and what it stands in (the enemy's too: life/Shadows) */
 	static final class Drips {
+		float girth = 1;                                                                        // (7.6: how far out from its middle there's anything of it to drip)
 		boolean pure;                                                                          // (7.5)
 		private final List<Display.ItemDisplay> d = new java.util.ArrayList<>(); private Display.ItemDisplay pool; private final int seed = Rooms.rnd(1000); private float wide = .2f;
 		void each(ServerLevel lv, Vec3 at, float yaw, double tall, boolean going) {
 			if (pool == null || pool.isRemoved()) { pool = Shadows.show(lv, at.add(0, .03, 0), pure ? "dsp__pool" : "dsh_pool", .2f, seed % 360); ((DisplayAccess) pool).bm$setInterpolation(6); d.clear(); for (int i = 0; i < OFF.length; i++) d.add(Shadows.show(lv, at, pure ? "dsp__drip" : "dsh_drip", .01f, 0)); }
 			wide += ((going ? .55f : .95f) * (float) Math.max(.6, tall / 1.9) - wide) * .08f; pool.setPos(at.x, at.y + .03, at.z); if (Life.now % 5 == 0) Shadows.turn(pool, wide * (1 + .06f * (float) Math.sin(Life.now * .11)), new Quaternionf().rotateY(Life.now * .012f)); double r = Math.toRadians(yaw), c = Math.cos(r), s = Math.sin(r);
-			for (int i = 0; i < d.size(); i++) { Display.ItemDisplay q = d.get(i); if (q.isRemoved()) continue; double[] o = OFF[i]; double x = o[0] * tall * .5, z = o[2] * tall * .5, y = o[1] * tall; float t = ((Life.now + seed + i * 37) % (46 + i * 9)) / (46f + i * 9), len = t < .82f ? .15f + t * 1.15f : Math.max(.05f, 1.1f - (t - .82f) * 6), k = (.42f + (i % 3) * .1f) * (float) Math.max(.7, tall / 1.9);
+			for (int i = 0; i < d.size(); i++) { Display.ItemDisplay q = d.get(i); if (q.isRemoved()) continue; double[] o = OFF[i]; double x = o[0] * tall * .5 * girth, z = o[2] * tall * .5 * girth, y = o[1] * tall; float t = ((Life.now + seed + i * 37) % (46 + i * 9)) / (46f + i * 9), len = t < .82f ? .15f + t * 1.15f : Math.max(.05f, 1.1f - (t - .82f) * 6), k = (.42f + (i % 3) * .1f) * (float) Math.max(.7, tall / 1.9);
 				q.setPos(at.x + c * x - s * z, at.y + y, at.z + s * x + c * z); if (Life.now % 2 == 0) { DisplayAccess a = (DisplayAccess) q; a.bm$setTransformation(new Transformation(new Vector3f(0, -.02f, 0), new Quaternionf(), new Vector3f(k * (1.1f - len * .3f), k * len * 1.5f, k * (1.1f - len * .3f)), new Quaternionf())); a.bm$setInterpolation(2); a.bm$setInterpolationDelay(0); }
 				if (t >= .82f && t < .84f) lv.sendParticles(pure ? new DustParticleOptions(0xFFF6E2, .7f) : ParticleTypes.SQUID_INK, q.getX(), q.getY() - k * .6, q.getZ(), 1, .03, .02, .03, .01); }
 			if (going && Life.now % 9 == 0) { Display.ItemDisplay left = Shadows.show(lv, at.add(0, .02, 0), pure ? "dsp__pool" : "dsh_pool", .3f, Rooms.rnd(360)); for (int i = 1; i <= 12; i++) { int q = i; Duo.later(i * 3, () -> { if (q == 12) left.discard(); else Shadows.size(left, .3f * (1 - q / 12f)); }); } }                  // (it leaves some of itself behind, and that goes)
@@ -110,7 +111,7 @@ public final class OwnShadow {
 		Puppet(ServerLevel lv, ServerPlayer p, String key, Vec3 at) { this(lv, p, key, at, false); }
 		/** pure: the Shadow, purified (dsp_: shadow_art.pure) */
 		Puppet(ServerLevel lv, ServerPlayer p, String key, Vec3 at, boolean pure) {
-			this.pure = pure; drip.pure = pure;
+			this.pure = pure; drip.pure = pure; if (key.equals("capshun") || key.equals("kettle")) drip.girth = .16f;
 			this.key = key; h = shape(p, key); was = at; int c = key.indexOf(':'); loom = h.real ? 1.05f : LOOM.getOrDefault(c < 0 ? key : key.substring(0, c), 1f); big = .3f; d = new Display.ItemDisplay[h.bits.size()];
 			for (int i = 0; i < d.length; i++) { Bit b = h.bits.get(i); String tw = Shadows.twin(b.model); if (pure) tw = tw.replaceFirst("^dsk_", "dsp_"); d[i] = Shadows.show(lv, at, tw.isEmpty() ? "dsh_drip" : tw, 1, 0); if (tw.isEmpty()) d[i].setItemStack(ItemStack.EMPTY); d[i].setItemTransform(b.d); ((DisplayAccess) d[i]).bm$setBrightness(pure ? new net.minecraft.util.Brightness(13, 15) : new net.minecraft.util.Brightness(0, 0)); if (body < 0 && Belly.of(b.model) != null) body = i; }
 			if (pure) { halo = Shadows.show(lv, at, "dsp__halo", .01f, 0); ((DisplayAccess) halo).bm$setBrightness(new net.minecraft.util.Brightness(15, 15)); }
@@ -144,7 +145,7 @@ public final class OwnShadow {
 		}
 		private static double Headroom0(ServerLevel lv, Vec3 at, double want) { for (double y = 1.9; y < want; y += .5) { var b = net.minecraft.core.BlockPos.containing(at.x, at.y + y, at.z); if (!lv.getBlockState(b).getCollisionShape(lv, b).isEmpty()) return y; } return want; }
 	}
-	private static void put(Display e, Transformation x) { DisplayAccess a = (DisplayAccess) e; a.bm$setTransformation(x); a.bm$setInterpolation(2); a.bm$setInterpolationDelay(0); }
+	static void put(Display e, Transformation x) { DisplayAccess a = (DisplayAccess) e; a.bm$setTransformation(x); a.bm$setInterpolation(2); a.bm$setInterpolationDelay(0); }
 	/** the mouth in the middle of it. Not to be seen at all, but for the once in a while it's used ("just give a rare attack where they can open their belly mouth, but it's normally hidden") */
 	static final class Belly {
 		static final int LONG = 58, CHARGE = 24; private Display.ItemDisplay g; private int from = -1000, stage;

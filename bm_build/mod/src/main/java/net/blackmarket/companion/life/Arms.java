@@ -127,6 +127,8 @@ public final class Arms {
 	/** kind 0: on a shelf, 1: on the wall, 2: against it. cells: what it's in front of (or on); side: the way it faces, out from the wall */
 	private record Spot(int kind, List<BlockPos> cells, Direction side) {}
 	private static final Map<Rooms.Live, At> ALL = new HashMap<>();
+	/** (Ferro) which way a weapon lies: {axis, its middle x y z, how long} */
+	static float[] lay(String key) { Kind k = KINDS.get(key); return k == null ? new float[] { 1, 0, 0, 0, 1 } : new float[] { k.axis, k.at.x, k.at.y, k.at.z, k.len }; }
 	static boolean has(String key) { return KINDS.containsKey(key); }
 	/** True while an at-home follower still has their weapon (or Cecil's staff) in hand and hasn't set it down yet. */
 	static boolean armedAtHome(Rooms.Live l) {

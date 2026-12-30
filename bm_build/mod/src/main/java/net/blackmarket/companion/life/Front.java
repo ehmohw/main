@@ -53,6 +53,7 @@ public final class Front {
 		WHO.put(p.getUUID(), i.key()); List<ActionButton> a = new ArrayList<>(); String name = i.key().equals("steve") ? Steve.known(p.getStringUUID()) : i.name();
 		if (Hearts.has(i.key())) a.add(b("Talk", 0xFF9AC8, "See how " + name + " feels, your bond, and what " + name + " would like to do.", 1));
 		a.add(b("Wardrobe", 0xFFE08A, "Outfits, colors, shoes, accessories and pajamas.", 2));
+		if (i.key().equals("ferro")) a.add(b("Shield & weapon", 0x9A8AFF, "Who the Ferro shields, and what it fights with.", 7));
 		a.add(b("Settings", 0x9AD0FF, "Chatter, particles, forms and returning items.", 3));
 		if (room(p, i.key()) != null) a.add(b("Room", 0xB8E0A0, "Open " + name + "'s room menu.", 4));
 		if (Heirlooms.lost(p, i.key())) a.add(b("Replace lost heirloom", 0xFFE066, "Ask " + name + " for another heirloom. Works once per day.", 6));
@@ -75,7 +76,7 @@ public final class Front {
 			case 2 -> { if (!Dresser.instead(p, key)) { direct = true; s.getCommands().performPrefixedCommand(src, as + "function bm:p119/plain/" + key); direct = false; } }
 			case 3 -> s.getCommands().performPrefixedCommand(src, as + "function bm:p260/fs/open/" + key);
 			case 4 -> { if (room(p, key) instanceof Rooms.Room r && Rooms.idOf(r) instanceof String id) Rooms.page(p, id, r); }
-			case 7 -> net.blackmarket.companion.body.Fleet.signal(p, false);
+			case 7 -> { if (key.equals("ferro")) { Ferro.page(p); break; } net.blackmarket.companion.body.Fleet.signal(p, false); }
 			case 8 -> { if (!net.blackmarket.companion.body.Fleet.board(p)) p.sendOverlayMessage(Component.literal("None of the fleet is near you.")); }
 			case 9 -> { net.blackmarket.companion.body.Fleet.turn(p); page(p, i); }
 			case 6 -> { Heirlooms.again(p, key); page(p, i); }
