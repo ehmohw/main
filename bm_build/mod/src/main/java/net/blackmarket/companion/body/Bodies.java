@@ -195,6 +195,8 @@ public final class Bodies {
 	private static boolean others(net.minecraft.world.scores.Scoreboard sb, net.minecraft.world.scores.Objective pid, Display d, Mob host) {
 		Integer own = BORN.get(d.getId());
 		if (own != null && own != host.getId() && host.level().getEntity(own) instanceof Mob o && o.isAlive()) return true;
+		// (6.5b: somebody who's called and hasn't joined anybody - bm.??encp - is nobody's body: with your own of that one beside them, the two swapped limbs)
+		if (net.blackmarket.companion.Followers.isPackFollower(host)) for (String t : d.entityTags()) if (t.length() == 9 && t.endsWith("encp")) return true;
 		// (3.7a: Admiral Vexis and its three decoys, all bm.vx..: each one's parts are its own)
 		for (String t : d.entityTags()) {
 			if (t.equals("bm.avx_part")) return !host.entityTags().contains("bm.avx");

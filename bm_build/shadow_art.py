@@ -194,8 +194,9 @@ def apply(rp, assets):
         x = np.tanh(x / (np.abs(x).max() + 1e-9) * 1.5) * .86; f = int(SR * .03); x[-f:] *= np.linspace(1, 0, f); q0 = k if '/' in k else 'shadow/' + k; names.append(q0); w = f'{assets}/sounds/{q0}.wav'
         with wave.open(w, 'wb') as q: q.setnchannels(1); q.setsampwidth(2); q.setframerate(SR); q.writeframes((x * 32000).astype('<i2').tobytes())
         subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', w, '-c:a', 'libvorbis', '-q:a', '3', f'{assets}/sounds/{q0}.ogg'], check=True); os.remove(w); n += 1
+    if not os.path.exists(f'{assets}/sounds/shadow/battle.ogg'): import shadow_music; shadow_music.make(f'{assets}/sounds/shadow/battle.ogg')          # (6.5b)
     print('shadow_art:', n)
-    f = f'{assets}/sounds.json'; j = json.load(open(f)) if os.path.exists(f) else {}; j.update({q.replace('/', '.'): {'sounds': [f'bmcompanion:{q}']} for q in names}); json.dump(j, open(f, 'w'), indent=1); return names
+    f = f'{assets}/sounds.json'; j = json.load(open(f)) if os.path.exists(f) else {}; j.update({q.replace('/', '.'): {'sounds': [f'bmcompanion:{q}']} for q in names}); j['shadow.battle'] = {'sounds': [{'name': 'bmcompanion:shadow/battle', 'stream': True}]}; json.dump(j, open(f, 'w'), indent=1); return names
 
 
 if __name__ == '__main__': print(apply(sys.argv[1], sys.argv[2]))

@@ -54,7 +54,7 @@ public final class Shadows {
 	public static final String HOST = "bm.zqhost", PART = "bm.zq_p";
 	private static final class Beat { final Map<Integer, Object[]> at = new HashMap<>(); }
 	private static final class Sh {
-		Mob host; TamableAnimal of; ServerPlayer p; final Map<Integer, Display.ItemDisplay> parts = new HashMap<>(); final Deque<Beat> film = new ArrayDeque<>(); ServerBossEvent bar; int born = Life.now, blow = Life.now + 40, lunge = Life.now + 120, n, lost; String name = ""; double tall = 1.8; boolean going, eager, crossed, kept; int seq, busy, last = -1, second, maw = Life.now + 300; Display.ItemDisplay eyes; int head = -1; String eye = ""; LivingEntity prey; final List<Mob> crew = new ArrayList<>(); final List<Display> held = new ArrayList<>(); int stun; final OwnShadow.Drips drip = new OwnShadow.Drips(); final OwnShadow.Belly belly = new OwnShadow.Belly(); OwnShadow.Puppet pup; Display.ItemDisplay trunk; String trunkOf = ""; Vec3 stood = Vec3.ZERO; String as = ""; OwnShadow.Belly belly() { return pup != null ? pup.belly : belly; }
+		Mob host; TamableAnimal of; ServerPlayer p; final Map<Integer, Display.ItemDisplay> parts = new HashMap<>(); final Deque<Beat> film = new ArrayDeque<>(); ServerBossEvent bar; int born = Life.now, blow = Life.now + 40, lunge = Life.now + 120, n, lost; String name = ""; double tall = 1.8; boolean going, eager, crossed, kept, seen; int seq, busy, last = -1, second, maw = Life.now + 300; Display.ItemDisplay eyes; int head = -1; String eye = ""; LivingEntity prey; final List<Mob> crew = new ArrayList<>(); final List<Display> held = new ArrayList<>(); int stun; final OwnShadow.Drips drip = new OwnShadow.Drips(); final OwnShadow.Belly belly = new OwnShadow.Belly(); OwnShadow.Puppet pup; Display.ItemDisplay trunk; String trunkOf = ""; Vec3 stood = Vec3.ZERO; String as = ""; OwnShadow.Belly belly() { return pup != null ? pup.belly : belly; }
 	}
 	private static final List<Sh> ALL = new ArrayList<>();
 	private static final Map<UUID, Integer> NEXT = new HashMap<>();
@@ -193,6 +193,8 @@ public final class Shadows {
 		if (x.lost > 100 || Life.now - x.born > 7200 || lv.dimension() == net.minecraft.world.level.Level.OVERWORLD && lv.getBrightness(LightLayer.SKY, h.blockPosition()) > 9 && !lv.isDarkOutside()) { end(x, true); return; }
 		if (Life.now % 20 == 0) { h.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 1200, 7, false, false)); h.setRemainingFireTicks(0); }
 		x.bar.setProgress(Math.clamp(h.getHealth() / h.getMaxHealth(), 0, 1)); if (Life.now % 20 == 0) { for (ServerPlayer q : lv.players()) if (q.distanceTo(h) < 40) x.bar.addPlayer(q); else x.bar.removePlayer(q); }
+		// (6.5b, the owner: "their own tense battle music that kicks in when they first see/target you (not simply when you're near them)": up out of the ground, after one of yours or you, and it can see you)
+		if (!x.seen && Life.now - x.born > 44 && h.getTarget() != null && x.p.isAlive() && h.distanceTo(x.p) < 32 && h.hasLineOfSight(x.p)) { x.seen = true; music(lv, x, true); } if (x.seen && Life.now % 20 == 0) music(lv, x, true);
 		int light = lv.getBrightness(LightLayer.BLOCK, h.blockPosition()); boolean lit = light > 7;
 		// smoke where its feet would be; two red points; and it burns in the light
 		if (Life.now % 2 == 0) {
@@ -340,8 +342,10 @@ public final class Shadows {
 		if (x.of.isAlive() && Life.STATES.get(x.of) instanceof Life.S st && x.p.level() == lv) { Bonds.of(x.p.getUUID(), st.r.key); Memory.gain(st, 6); OwnShadow.beat(x.p, st.r.key); st.f.heal(st.f.getMaxHealth() * .5f); st.f.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 2400, 0, true, false)); Life.face(st.f, st.r, "happy", 60); x.p.sendSystemMessage(Component.literal("The Dread Shadow comes apart. " + st.r.name + " stands a little taller.").withColor(0xE8B0C0).withStyle(z -> z.withItalic(true))); Duo.later(30, () -> { if (st.f.isAlive()) Words.say(x.p, st.f, Dangers.word(st.r.key, "ds.won"), Chatter.Kind.REACT, "happy", "cheer"); }); }
 		end(x, false);
 	}
+	/** (client BattleMusic) it plays while it's told to, once a second, and fades when it isn't */
+	private static void music(ServerLevel lv, Sh x, boolean on) { var t = new net.minecraft.nbt.CompoundTag(); t.putString("screen", "battle"); t.putBoolean("on", on); for (ServerPlayer q : lv.players()) if ((q == x.p || q.distanceTo(x.host) < 40) && net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.canSend(q, net.blackmarket.companion.net.BmPayload.ToClient.TYPE)) net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(q, new net.blackmarket.companion.net.BmPayload.ToClient(t)); }
 	private static void end(Sh x, boolean seen) {
-		ALL.remove(x); stop(x); x.drip.gone(); x.belly.gone(); if (x.pup != null) x.pup.gone(); if (x.eyes != null) x.eyes.discard(); if (x.bar != null) x.bar.removeAllPlayers(); if (seen && x.host.level() instanceof ServerLevel lv && !x.host.isRemoved()) { Vec3 at = x.host.position(); lv.sendParticles(ParticleTypes.LARGE_SMOKE, at.x, at.y + x.tall * .5, at.z, 50, .4, x.tall * .3, .4, .02); run(lv, at, "playsound minecraft:entity.phantom.death hostile @a[distance=..24] ~ ~ ~ 0.8 0.5"); }
+		ALL.remove(x); if (x.seen && x.host.level() instanceof ServerLevel ml && ALL.stream().noneMatch(o -> o.seen && o.p == x.p)) music(ml, x, false); stop(x); x.drip.gone(); x.belly.gone(); if (x.pup != null) x.pup.gone(); if (x.eyes != null) x.eyes.discard(); if (x.bar != null) x.bar.removeAllPlayers(); if (seen && x.host.level() instanceof ServerLevel lv && !x.host.isRemoved()) { Vec3 at = x.host.position(); lv.sendParticles(ParticleTypes.LARGE_SMOKE, at.x, at.y + x.tall * .5, at.z, 50, .4, x.tall * .3, .4, .02); run(lv, at, "playsound minecraft:entity.phantom.death hostile @a[distance=..24] ~ ~ ~ 0.8 0.5"); }
 		for (Display d : x.parts.values()) d.discard(); x.parts.clear(); if (!x.host.isRemoved() && x.host.isAlive()) x.host.discard();
 	}
 	/** anything of one left over from a crash: gone as it loads */

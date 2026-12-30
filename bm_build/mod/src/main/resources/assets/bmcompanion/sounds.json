@@ -88,5 +88,13 @@
   "sounds": [
    "bmcompanion:axiom/torpedo"
   ]
+ },
+ "shadow.battle": {
+  "sounds": [
+   {
+    "name": "bmcompanion:shadow/battle",
+    "stream": true
+   }
+  ]
  }
 }
