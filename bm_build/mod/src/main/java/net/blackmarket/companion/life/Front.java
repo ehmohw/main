@@ -47,7 +47,7 @@ public final class Front {
 		if (Heirlooms.lost(p, i.key())) a.add(b("Replace lost heirloom", 0xFFE066, "Ask " + name + " for another heirloom. Works once per day.", 6));
 		if (i.key().equals("axiom")) a.add(Axiom.front());
 		if (i.key().equals("steve")) a.add(Steve.front());
-		if (i.key().equals("gameboy")) a.add(Pocket.front());
+		if (i.key().equals("gameboy")) a.add(Pocket.front()); if (i.key().equals("cake")) a.add(CakeWear.front());
 		a.add(b("Send home", 0xD0A8A8, "Send " + name + " home.", 5));
 		p.openDialog(Holder.direct(new MultiActionDialog(new CommonDialogData(Component.literal(name).withColor(i.color()), Optional.empty(), true, false, DialogAction.CLOSE, List.of(new PlainMessage(Component.literal(line(p, i.key())).withColor(0xD8D8D8), 300)), List.of()), a,
 			Optional.of(new ActionButton(new CommonButtonData(Component.literal("Close"), 150), Optional.empty())), 2)));

@@ -107,7 +107,7 @@ public final class Life {
 	 *  animation let go, the bonds saved. */
 	public static void stopping() {
 		Barefoot.stopping();   // [feet]
-		Heirlooms.stopping(); Museum.stopping(); Vistas.stopping(); Mounts.stopping(); Shadows.stopping(); Elites.stopping(); OwnElite.stopping(); Snare.stopping(); Duel.stopping(); Hunters.stopping(); OwnShadow.stopping(); Dragging.stopping(); Smudge.stopping(); Axiom.stopping(); Steve.stopping(); Pocket.stopping(); HeroFlight.stopping(); AxiomFight.stopping(); Newcomers.stopping(); Buddies.stopping(); Fiddle.stopping(); Brew.stopping(); Match.stopping(); net.blackmarket.companion.body.Ufos.stopping();
+		Heirlooms.stopping(); Museum.stopping(); Vistas.stopping(); Mounts.stopping(); Shadows.stopping(); Elites.stopping(); OwnElite.stopping(); Snare.stopping(); Thrones.stopping(); AxiomPlus.stopping(); CakeWear.stopping(); Duel.stopping(); Hunters.stopping(); OwnShadow.stopping(); Dragging.stopping(); Smudge.stopping(); Axiom.stopping(); Steve.stopping(); Pocket.stopping(); HeroFlight.stopping(); AxiomFight.stopping(); Newcomers.stopping(); Buddies.stopping(); Fiddle.stopping(); Brew.stopping(); Match.stopping(); net.blackmarket.companion.body.Ufos.stopping();
 		Seat.stopping();   // [skirts]
 		GemSongs.stopping(); GemDraw.stopping(); MetagrossForge.stopping();
 		Arms.save();

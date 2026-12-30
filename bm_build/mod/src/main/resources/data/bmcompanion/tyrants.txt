@@ -1,0 +1,127 @@
+# 6.9: what's at the bottom. ty.crown: down in the Undercrown, and frightened (or not). ty.sov: the Dread Sovereign's up, and it's looking this way. Two each, and nobody's the same.
+@emma
+ty.crown: My light's gone all small. It never does that. ...Can I hold on to your sleeve? | Something down here knows my name. I can feel it practicing.
+ty.sov: It's looking at me. It's looking at me. It's LOOKING at me. | I can't move my legs! Mom said to breathe. I'm breathing. I'm BREATHING!
+@celi
+ty.crown: I had a joke for this. It's gone. It's just... gone. | If I hold your hand, it's tactical. Okay? It's tactical.
+ty.sov: Oh, I want to go home. I want to go home right now. | My shield arm's shaking. Come on, arm. Come ON.
+@leo
+ty.crown: Bad place. Eyes up. | I've been scared before. Keep walking.
+ty.sov: That's fear. It passes. | Hold the line. Whatever happens.
+@cecil
+ty.crown: I'm the greatest sorcerer alive, and I'd like to go up the stairs now, please. | Dude, my hat's shaking. That's all me. The hat's fine.
+ty.sov: NOPE! Nope nope nope! That's a GOD! You said RATS! | I forgot every spell I know! What's the fire one?! WHAT'S THE FIRE ONE?!
+@kw
+ty.crown: I was fed in a place like this. I didn't think that I'd remember the smell. | Hush. Walk softly. It's listening for the likes of me.
+ty.sov: So that's what's at the bottom of me. ...I don't care for it. | It called me "little one." I've never been so cold.
+@demo
+ty.crown: I've stood in front of kings and laughed. I'm not laughing. | My scythe's gone heavy. It's never been heavy.
+ty.sov: That's what I wanted to be, once. ...Stars. Get behind me. | I've hated a great many things. This is the first one I've feared.
+@apo
+ty.crown: I know this dark. I wore it. Stay close to me, small one. | It remembers me down here. I hope that I'm wrong about how fondly.
+ty.sov: It wants me back. ...No. No. I said no. | Every year of my life's telling me to kneel. I will not.
+@pearl
+ty.crown: Pal, I'll say it. There ain't enough hats in the world for this place. | I'm not scared, I'm just walkin' very, very close to ya!
+ty.sov: No sale! NO SALE! We're CLOSED! | I got a wife and- I don't got a wife! I GOT PLANS, THOUGH!
+@tul
+ty.crown: I've been drowned once, Captain. This is worse, and it's dry. | Me crew'd have mutinied at the first landing. Smart lads.
+ty.sov: Oh, that's the Devil's own quartermaster. Steady. STEADY, ye old fool. | Me knees are gone. I've not got knees, and they're GONE.
+@omega
+ty.crown: A king doesn't tremble. ...It's the floor that's doing it. | Every crown down here belonged to somebody who thought as I do.
+ty.sov: So THAT is a sovereign. Hm. I should very much like to be somewhere else. | I'll not bow! ...I'd be obliged if nobody mentioned my hands.
+@fishy
+ty.crown: I say, the water in my tank's gone quite cold. That can't be good, can it? | One does wish that one had stayed in the museum.
+ty.sov: Good heavens. Good HEAVENS. That one is NOT for the collection! | I appear to have swum behind my own castle. Do carry on without me!
+@dennis
+ty.crown: Dennis does not like it here. Dennis would like that noted. | It's too quiet. Even Dennis is quiet, see?
+ty.sov: DENNIS SURRENDERS! Is that allowed?! DENNIS SURRENDERS! | Dennis can't look. You look. Tell Dennis when it's over.
+@pistachio
+ty.crown: Bit grim, isn't it? I've gone all prickly. Pricklier. | I'll just hum. If I hum, it's only a cellar. Hm-hm-hmm...
+ty.sov: Oh, crikey. Oh, CRIKEY. It's got more eyes than I've got friends! | I'd rather like to be a very small nut again, please!
+@ashur
+ty.crown: The floor's like ice, and it's not cold. Something's under it. | I've slept in tombs that were friendlier. I mean that.
+ty.sov: I can't feel my feet. I can always feel my feet. | Don't look at the eye. Don't look at the- I looked at the eye.
+@chef
+ty.crown: Nothing has been cooked here in a thousand years. Do you know how WRONG that is? | My knife is shaking. My knife NEVER shakes!
+ty.sov: Mon Dieu. It is the health inspector of the DAMNED! | I cannot! I have a soufflé! I have MANY soufflés! I must GO!
+@neighbor
+ty.crown: Love the ceilings! Hate the screaming. Is that the pipes? Tell me that's the pipes. | I waved at somebody down there. They waved back with the wrong number of arms.
+ty.sov: Hi! Wrong house! Our mistake! We'll see ourselves OUT! | I brought a casserole. I'm not giving it to him. I'm holding it. I'm holding it very tight.
+@ava
+ty.crown: Stay where I can see you, sweetheart. No, closer than that. | I've ruled the deep for years. This isn't the deep. This is what's under it.
+ty.sov: Oh, honey. Don't look at it. Look at me. Only at me. | I've never wanted so badly to pick everybody up and run.
+@pearlq
+ty.crown: My sister would tell a story right now. I can't think of a single one. | A queen goes first. ...You may hold my hand while she does.
+ty.sov: I can't lift my arm. Somebody tell me it's only the cold. | That's no king. That's what's left when a king's been eaten.
+@bloo
+ty.crown: (it's walking on its toes. It's never once walked on its toes) | (a very big creature, trying its best to fit behind you)
+ty.sov: (it roars. What comes out is a squeak) | (both claws over its eyes)
+@bender
+ty.crown: (tail right under. He's not even sniffing anything) | (he's leaning on your leg so hard that you're both going sideways)
+ty.sov: (a whine, and it doesn't stop) | (he gets between you and it, shaking all over, and stays there)
+@bones
+ty.crown: (every bone he's got is rattling, and he's trying to do it quietly) | (he's buried himself in his own ribs)
+ty.sov: (his jaw falls off. He doesn't pick it up) | (a howl, with no lungs in it. It goes on and on)
+@capshun
+ty.crown: This is the place under the place that I came from. I don't want to be here. | ...They're all still down here. I can hear them being quiet.
+ty.sov: It knows what I'm made of. | I'd cry, but I've been doing that all day. This is something else.
+@kettle
+ty.crown: I'm not whistling! I'm NOT! It's a scared noise! | Can we play a different game now? I don't like this one.
+ty.sov: IT'S TOO BIG! PUT IT BACK! PUT IT BACK! | I want to go HOME! I want my SHELF!
+@henry
+ty.crown: (twice his size, all of it fur) | (he's inside your coat. You didn't see him do it)
+ty.sov: (a hiss, and then he's under the nearest thing there is) | (ears flat. Eyes like plates. Not a sound)
+@nia
+ty.crown: (the little bell isn't ringing. She's holding quite, quite still) | (one paw on your foot, so that you can't go anywhere)
+ty.sov: (she screams at it. It's a very small scream, and she means every bit) | (gone. There's a tail behind that pillar)
+@lightbringer
+ty.crown: It's all right to be frightened here. I'm not. So stand by me, and borrow some. | There are thousands of them, under the stone. I'm saying their names as we go.
+ty.sov: I see you, brother. Under all that. Hold on. | You will not have one of them. Not one.
+@sovereign
+ty.crown: "I MADE THIS PLACE TO BE FEARED. I AM GOOD AT MY WORK. I AM SORRY." | "STAY WHERE I CAN SEE YOU. ALL OF YOU. PLEASE."
+ty.sov: "THAT IS WHAT I WAS. DO NOT LET IT TALK TO YOU." | "IT IS STRONGER THAN I AM. IT IS NOT STRONGER THAN WE ARE."
+@glitch
+ty.crown: "3RR0R: F34R N0T F0UND. ...F34R F0UND. F34R F0UND. F34R F0UND." | "TH1S PL4C3 H4S N0 3X1T 1N 1TS C0D3."
+ty.sov: "PL34S3 D0N'T D3L3T3 M3. PL34S3." | "F4T4L: F4T4L: F4T4L:"
+@gdoodle
+ty.crown: (honk. Very small. It's looking for the way out, and it isn't being subtle) | (it's put its head under its own wing, and it's walking into things)
+ty.sov: (HOOOONK!) | (it's lying on its back, being dead. One eye's open)
+@gem
+ty.crown: o_o | >_< (it's drawn a door, with sunshine behind it)
+ty.sov: D: D: D: | x_x (it's drawn itself, very small, and something very big)
+@chaos
+ty.crown: (its sparks have all gone in. It's never been this dim) | (it orbits you. Closer. Closer than that)
+ty.sov: (it's cracked open an eye, looked at the eye that's up there, and shut it again) | (it's shaking so hard that it's humming)
+@keeper
+ty.crown: I've kept the dead for longer than there've been stairs to them. These aren't resting. | Mind where you step. Every stone here is somebody's.
+ty.sov: I've no page for that one. I've a page for everybody. | It's looked in my book. I felt it turn to mine.
+@vexis
+ty.crown: My instruments have stopped. All of them. I believe they're hiding. | I commanded ten thousand voices, and none was as loud as this quiet.
+ty.sov: The hive had a word for that thing. The word was "leave." | I'm calculating our odds. ...I'm going to stop calculating our odds.
+@emerson
+ty.crown: Steady, now. I've walked into dark places for less than all of you. | There are kings in these walls. I'd rather not join them just yet.
+ty.sov: I've a wife, and I've a daughter, and I'm not dying in this room. | By the Tides. ...Stay behind me. Don't argue. Stay behind me.
+@axel
+ty.crown: I don't care how good the hill is. I'm not sledding THIS. | It's so gray. Everything's so GRAY. Say something colorful. Quick.
+ty.sov: Whoa. Whoa whoa WHOA. Bail! BAIL! | I can't do a trick off that! I can't do ANYTHING off that!
+@gameboy
+ty.crown: LOW BATTERY! LOW BATTERY! ...OKAY, IT'S FULL. I JUST WANTED TO LEAVE! | THIS IS THE LEVEL THAT PEOPLE TURN OFF AT!
+ty.sov: FINAL BOSS! FINAL BOSS! WHERE'S THE SAVE POINT?! | A! B! START! SELECT! NOTHING'S WORKING! NOTHING'S WORKING!
+@aristo
+ty.crown: One's collar has become extremely tight. It's the damp. It's certainly the damp. | I've been in worse cellars. I'm lying. I haven't.
+ty.sov: I say we discuss this from another country! | I'm not hiding behind you. I'm letting you go first. It's manners.
+@axiom
+ty.crown: FEAR RESPONSE IN THE CREW: SEVERE. FEAR RESPONSE IN ME: NOT INSTALLED. STAND UNDER ME. | THE STONE HERE IS WRONG. I HAVE TASTED IT.
+ty.sov: THREAT: BEYOND MY SCALE. ENGAGING REGARDLESS. | IT IS SHOUTING INTO MY CORE. I HAVE TURNED IT DOWN.
+@patch
+ty.crown: My stitches are all tight. That's what they do when it's bad. | Everybody down here got torn, and nobody fixed them.
+ty.sov: It's coming apart, and it's ANGRY that it's coming apart! I know that one! I don't LIKE that one! | Don't let it touch my button! Not the button!
+@steve
+ty.crown: (he's put a torch down. And another. And another. And another) | (he digs one block into the wall, gets in, and thinks about it)
+ty.sov: (he looks at his sword. He looks at it. He looks at his sword) | (he's eating a golden apple as fast as anybody ever has)
+@allie
+ty.crown: Heroes don't get scared. They get... goosebumps. These are HERO goosebumps. | Okay, note to self: capes do NOT help with this.
+ty.sov: I can't- my legs won't- come ON, Avenger, people are WATCHING! | That's not a villain. A villain wants something. That just wants everything to stop.
+@vivi
+ty.crown: Nobody has EVER looked at this and thought of buying it. Including me. | My heart's skipping. It's clockwork. It isn't supposed to be able to.
+ty.sov: Name a price! ANY price! ...It doesn't want money. What do you MEAN, it doesn't want MONEY?! | I came from nothing. I know what nothing looks like. THAT'S IT, STANDING UP!

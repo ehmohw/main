@@ -9,6 +9,8 @@
 	"key.bmcompanion.hold": "Order: hold here / follow",
 	"key.bmcompanion.regroup": "Order: regroup",
 	"key.bmcompanion.autoguns": "Axiom: auto turrets on / off (riding)",
+	"key.bmcompanion.axshield": "Axiom: Vorn Forcefield (riding)",
+	"key.bmcompanion.axspin": "Axiom: Dread Spin (riding)",
 	"key.bmcompanion.drill": "Axiom: drill on / off (riding)",
 	"key.bmcompanion.rally": "Order: rally (signature moves)",
 	"key.bmcompanion.crewhud": "Crew HUD on / off",

@@ -1064,6 +1064,7 @@ if __name__ == '__main__':
     import jet_art; jet_art.apply(OUTROOT + '/BlackMarket_RP')       # Axiom's boosters (after its own models)
     import axiom2_art; axiom2_art.apply(OUTROOT + '/BlackMarket_RP')       # (6.3) its rust, netherite's eyes, the drill
     import mega_art; mega_art.apply(OUTROOT + '/BlackMarket_RP')       # (6.4) Mega Axiom, in every plating he has
+    import axiom3_art; axiom3_art.apply(OUTROOT + '/BlackMarket_RP')       # (6.9) his dread coat, the Vorn's, and the shield
     import cards_art; cards_art.apply(OUTROOT + '/BlackMarket_RP')   # a hand of cards for game night
     import steve_art; steve_art.armor(OUTROOT + '/BlackMarket_RP')     # (5.8: the armor he can be given, on him)
     import men_shoes_art; men_shoes_art.apply(OUTROOT + '/BlackMarket_RP')     # (5.6: Emerson's, Axel's and Aristocratus's)
@@ -1071,6 +1072,7 @@ if __name__ == '__main__':
     import vivi_art; vivi_art.things(OUTROOT + '/BlackMarket_RP')       # (6.5) Vivienne's safe, and her coin
     import shadow_art; shadow_art.apply(OUTROOT + '/BlackMarket_RP', os.path.dirname(os.path.abspath(__file__)) + '/mod/src/main/resources/assets/bmcompanion')     # (6.5) Dread Shadows: after everybody else's models, since it takes their shapes
     import elite_art; elite_art.apply(OUTROOT + '/BlackMarket_RP', os.path.dirname(os.path.abspath(__file__)) + '/mod/src/main/resources')     # (6.8) the Elite Vorn
+    import cakes_art; cakes_art.apply(OUTROOT + '/BlackMarket_RP')     # (6.9) the Cake's costumes
     import item_tidy; item_tidy.apply(OUTROOT + '/BlackMarket_RP')
     # 2.98: a recoloured copy of an animated texture (a cosmetic _cN, a shiny) is an animated strip too - it takes its source's .mcmeta
     import glob, re as _re, shutil

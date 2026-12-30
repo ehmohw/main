@@ -85,7 +85,7 @@ public final class Axiom {
 		ORES.put("coal", new Ore("Coal", 0x8A8A92, "Furnace Breath: a cone of fire, 5 to all in it", Set.of("coal", "charcoal")));
 		ORES.put("netherite", new Ore("Netherite", 0xB07AE0, "Blackout: he goes up out of sight, and comes down on them. 24 damage, and all round it", Set.of("netherite_ingot", "netherite_scrap", "ancient_debris")));
 	}
-	private static final class Kept { boolean auto; int tool; Set<String> learned = new LinkedHashSet<>(); boolean dig; int take = 1; JsonElement bin; String paint; boolean kingdom, mega; JsonElement gem; int bottles, xp; }
+	private static final class Kept { boolean auto; int tool; Set<String> learned = new LinkedHashSet<>(); boolean dig; int take = 1; JsonElement bin; String paint; Set<String> coats = new LinkedHashSet<>(); boolean kingdom, mega; JsonElement gem; int bottles, xp; }
 	private static Map<String, Kept> data = new HashMap<>(); private static MinecraftServer from; private static Path file; private static boolean dirty;
 	private static final Gson GSON = new Gson();
 	private static final Map<UUID, SimpleContainer> BIN = new HashMap<>();
@@ -121,12 +121,27 @@ public final class Axiom {
 				if (tier(p) < 3) { p.sendOverlayMessage(Component.literal("Axiom needs Queen Ava's third honor before he can hold that much power.").withColor(0xE8D8B0)); return InteractionResult.SUCCESS; } Kept k = of(p); if (k.gem != null) { p.sendOverlayMessage(Component.literal("Axiom already has an Ethereal Gem.").withColor(0xE8D8B0)); return InteractionResult.SUCCESS; }
 				SimpleContainer c = new SimpleContainer(1); c.setItem(0, held.copyWithCount(1)); k.gem = Bags.write(Life.server, c); held.shrink(1); k.mega = true; dirty = true; save(); p.sendSystemMessage(Component.literal("Axiom took the Ethereal Gem. ").withColor(0xE8B0FF).append(Component.literal("Mega Axiom: On. Turn it off, or take the gem back, under Axiom's works.").withColor(0xC8C8C8))); return InteractionResult.SUCCESS;
 			}
+			// (6.9, the owner: "Giving Axiom a drop from dread shadow or elite vorn unlocks a dread skin and vorn skin for both his forms")
+			if ("shadow_essence".equals(bm) || "vorn_dna".equals(bm)) {
+				String c = bm.equals("vorn_dna") ? "vorn" : "dread"; Kept k = of(p); if (k.coats == null) k.coats = new LinkedHashSet<>(); if (k.coats.contains(c)) { p.sendOverlayMessage(Component.literal("Axiom has learned all he can from that.").withColor(0x8AD4F8)); return InteractionResult.SUCCESS; }
+				held.consume(1, p); k.coats.add(c); k.paint = c; dirty = true; save(); int col = c.equals("vorn") ? 0x5CFF70 : 0xD01838; Life.at(f, "playsound minecraft:block.beacon.power_select neutral @a[distance=..20] ~ ~ ~ 1 " + (c.equals("vorn") ? "1.5" : "0.6")); Life.particles(f, c.equals("vorn") ? "minecraft:electric_spark" : "minecraft:squid_ink", 40);
+				p.sendSystemMessage(Component.literal(c.equals("vorn") ? "Axiom took the Vorn DNA apart. " : "Axiom ate the Shadow Essence. ").withColor(col).append(Component.literal(c.equals("vorn") ? "New skin: Vorn. New ability: the Vorn Forcefield (G while riding)." : "New skin: Dread. New ability: the Dread Spin (H while riding).").withColor(0xC8C8C8)));
+				if (Life.STATES.get(f) instanceof Life.S st) Life.sayText(st, c.equals("vorn") ? "THEIR SHIELD: UNDERSTOOD. IMPROVED. IT IS BLUE NOW." : "IT TASTES OF THE DARK. IT TRIED TO FRIGHTEN ME FROM THE INSIDE.", Chatter.Kind.ANSWER); return InteractionResult.SUCCESS;
+			}
 			if (bm != null || held.isEmpty()) return InteractionResult.PASS;
 			String id = BuiltInRegistries.ITEM.getKey(held.getItem()).getPath();
 			for (var o : ORES.entrySet()) if (o.getValue().items().contains(id) && !of(p).learned.contains(o.getKey())) { learn(p, f, o.getKey(), held); return InteractionResult.SUCCESS; }
 			return InteractionResult.PASS;
 		});
 	}
+	static boolean knows(ServerPlayer p, String c) { Kept k = of(p); return k.coats != null && k.coats.contains(c); }
+	/** (Ui: G, H) */
+	public static void plusKey(ServerPlayer p, boolean shield) {
+		if (!(p.getVehicle() instanceof TamableAnimal f) || !mine(f) || f.getOwner() != p) { p.sendOverlayMessage(Component.literal(shield ? "Ride Axiom to raise the forcefield." : "Ride Axiom to use the Dread Spin.").withColor(0x8AD4F8)); return; }
+		if (!knows(p, shield ? "vorn" : "dread")) { p.sendOverlayMessage(Component.literal(shield ? "Give Axiom Vorn DNA to teach him the forcefield." : "Give Axiom Shadow Essence to teach him the Dread Spin.").withColor(0x8AD4F8)); return; } if (shield) AxiomPlus.shield(p, f, true); else AxiomPlus.spin(p, f, true);
+	}
+	private static List<String> paints(Kept k) { List<String> l = new ArrayList<>(List.of("")); if (k.kingdom) l.add("blue"); if (k.coats != null) l.addAll(k.coats); return l; }
+	private static String paint(Kept k) { return k.paint == null ? "" : k.paint; }
 	private static boolean mine(TamableAnimal f) { return Crewed.key(f).equals("axiom"); }
 	private static void learn(ServerPlayer p, TamableAnimal f, String ore, ItemStack held) {
 		Ore o = ORES.get(ore); held.consume(1, p); of(p).learned.add(ore); dirty = true; eyes(f, ore); at(f).over = Life.now + 60; at(f).ore = ore;
@@ -209,7 +224,7 @@ public final class Axiom {
 		f.setOrderedToSit(false); f.setInSittingPose(false); if (Life.STATES.get(f) instanceof Life.S st) { st.moveTo = null; if (st.lying != 0) return; }
 		Mounts.mark(f, Mounts.ROOF, true); if (!p.startRiding(f, true, true)) return;
 		Life.at(f, "playsound minecraft:block.iron_door.open neutral @a[distance=..16] ~ ~ ~ 0.7 0.7");
-		p.sendOverlayMessage(Component.literal("Riding Axiom. Right-click: rockets (hold: turrets). N: auto turrets. B: his tools. Hold jump to charge a leap, jump in the air to fly. Left-click to attack, swap hands (F) for the Skyfire. Sneak to get off." + (of(p).dig ? " Digging: On" : "")).withColor(0x8AD4F8));
+		p.sendOverlayMessage(Component.literal("Riding Axiom. Right-click: rockets (hold: turrets). N: auto turrets. B: his tools. Hold jump to charge a leap, jump in the air to fly. Left-click to attack, swap hands (F) for the Skyfire" + (knows(p, "vorn") ? ", G for the forcefield" : "") + (knows(p, "dread") ? ", H for the Dread Spin" : "") + ". Sneak to get off." + (of(p).dig ? " Digging: On" : "")).withColor(0x8AD4F8));
 	}
 	/** how high the water over (or just under) him comes; -1000: there's none */
 	private static double sea(ServerLevel lv, TamableAnimal f) {
@@ -499,10 +514,10 @@ public final class Axiom {
 	/** (Glue.beforeSend) 6.3, the owner: "Give Axiom a rusted "Autumn" skin that is unlocked by default": the pack's put its own plating on it; with none chosen, it's in its rust till it's been to the kingdom, and whichever you like after. At home as well */
 	public static void each(ServerLevel lv) {
 		for (Life.S st : Life.STATES.values()) {
-			if (!st.r.key.equals("axiom") || st.f.level() != lv || st.f.isRemoved()) continue; var b = net.blackmarket.companion.body.Bodies.of(st.f); if (b == null) continue; load(); String o = Footwear.who(st); Kept k = o == null ? null : data.get(o); boolean blue = k != null && "blue".equals(k.paint), mega = Grip.mega(st.f);
+			if (!st.r.key.equals("axiom") || st.f.level() != lv || st.f.isRemoved()) continue; var b = net.blackmarket.companion.body.Bodies.of(st.f); if (b == null) continue; load(); String o = Footwear.who(st); Kept k = o == null ? null : data.get(o); boolean blue = k != null && "blue".equals(k.paint); String coat = k != null && ("dread".equals(k.paint) || "vorn".equals(k.paint)) ? "_" + k.paint : "_rust"; boolean mega = Grip.mega(st.f);
 			for (var d : b.parts) {
 				if (!(d instanceof Display.ItemDisplay q)) continue; var sl = q.getSlot(0); ItemStack it = sl == null ? null : sl.get(); Identifier m = it == null ? null : it.get(DataComponents.ITEM_MODEL); if (m == null || !m.getNamespace().equals("bm")) continue; String p = m.getPath(); if (!p.startsWith("qm_") && !p.startsWith("qj_") && !p.startsWith("qx_")) continue; String b0 = p.replaceFirst("^qx_", "qm_"); if (mega && b0.startsWith("qj_core")) b0 = "qm_core" + b0.substring(7);
-				String to = b0.matches(".*_c\\d$") ? b0 : blue ? b0.replaceFirst("_rust$", "") : b0.endsWith("_rust") ? b0 : b0 + "_rust"; if (mega && to.startsWith("qm_") && Seat.has("qx_" + to.substring(3))) to = "qx_" + to.substring(3); if (!to.equals(p) && Seat.has(to)) { ItemStack c = it.copy(); c.set(DataComponents.ITEM_MODEL, Identifier.fromNamespaceAndPath("bm", to)); sl.set(c); }
+				String to = b0.matches(".*_c\\d$") ? b0 : blue ? b0.replaceFirst("_(rust|dread|vorn)$", "") : b0.replaceFirst("_(rust|dread|vorn)$", "") + coat; if (mega && to.startsWith("qm_") && Seat.has("qx_" + to.substring(3))) to = "qx_" + to.substring(3); if (!to.equals(p) && Seat.has(to)) { ItemStack c = it.copy(); c.set(DataComponents.ITEM_MODEL, Identifier.fromNamespaceAndPath("bm", to)); sl.set(c); }
 			}
 		}
 	}
@@ -567,7 +582,7 @@ public final class Axiom {
 		if (f != null) a.add(b(p.getVehicle() == f ? "Get off" : "Ride", 0x8AD4F8, "Or sneak + left-click it. Hold jump and let go to leap where you look. Jump in the air to fly. Double-tap: jump to dive (or grab a wall or ceiling), left or right to roll, back to loop. Left-click attacks. Swap hands (F) is the Skyfire. Get off in the air and it hovers.", 1));
 		a.add(b("Storage bin: " + in + "/54", 0xFFE08A, "Open Axiom's storage. It keeps this even while it's away.", 2));
 		a.add(b("Digging: " + (k.dig ? "On" : "Off"), k.dig ? 0x7AFF7A : 0xB0B0B0, "While you ride, Axiom drills a 3x3 path wherever you walk or fly. Look straight down and he digs down by himself. B goes through his tools as you ride: the drill, and with all three of Ava's honors a leveler (a flat road through anything) and a pump (hold right-click: water and lava). It won't break chests, protected places or unbreakable blocks. Click to turn it " + (k.dig ? "off." : "on."), 3));
-		a.add(b("Paint: " + ("blue".equals(k.paint) ? "Kingdom Blue" : "Rusted Autumn"), "blue".equals(k.paint) ? 0x4A92E0 : 0xD2702A, k.kingdom ? "Click to change. Your chosen plating color goes over either one." : "Kingdom Blue: bring Axiom to the Underwater Kingdom.", 5));
+		a.add(b("Paint: " + switch (paint(k)) { case "blue" -> "Kingdom Blue"; case "dread" -> "Dread"; case "vorn" -> "Vorn"; default -> "Rusted Autumn"; }, switch (paint(k)) { case "blue" -> 0x4A92E0; case "dread" -> 0xD01838; case "vorn" -> 0x5CFF70; default -> 0xD2702A; }, "Click to change." + (k.kingdom ? "" : " Kingdom Blue: bring Axiom to the Underwater Kingdom.") + (knows(p, "dread") ? "" : " Dread: give him Shadow Essence.") + (knows(p, "vorn") ? "" : " Vorn: give him Vorn DNA."), 5));
 		if (tier(p) < 3) a.add(b("Mega Axiom: Locked", 0x808080, "Raise Axiom to Queen Ava's third honor, then give him an Ethereal Gem.", 6));
 		else if (k.gem == null) a.add(b("Mega Axiom: Needs a gem", 0xE8B0FF, "Right-click Axiom with an Ethereal Gem to power his Mega form.", 6));
 		else { a.add(b("Mega Axiom: " + (k.mega ? "On" : "Off"), k.mega ? 0x7AFF7A : 0xB0B0B0, "Bigger, with rocket launchers, jaws and room for everyone, giants too. Needs Companion size off. Click to turn it " + (k.mega ? "off." : "on."), 6)); a.add(b("Take back the gem", 0xE8B0FF, "Take the Ethereal Gem out. Axiom goes back to his usual form.", 7)); }
@@ -590,7 +605,7 @@ public final class Axiom {
 			case 6 -> { if (k.gem != null && tier(p) >= 3) { k.mega = !k.mega; dirty = true; } }
 			case 7 -> { if (k.gem != null) { SimpleContainer g = new SimpleContainer(1); Bags.read(Life.server, k.gem, g); ItemStack it = g.getItem(0); k.gem = null; k.mega = false; dirty = true; save(); if (!it.isEmpty() && !p.getInventory().add(it)) Block.popResource(p.level(), p.blockPosition(), it); } }
 			case 8 -> { int n = Math.min(16, k.bottles); if (n > 0) { k.bottles -= n; dirty = true; ItemStack it = new ItemStack(Items.EXPERIENCE_BOTTLE, n); if (!p.getInventory().add(it)) Block.popResource(p.level(), p.blockPosition(), it); } }
-			case 5 -> { if (!k.kingdom) p.sendOverlayMessage(Component.literal("Bring Axiom to the Underwater Kingdom to unlock Kingdom Blue.").withColor(0x4A92E0)); else k.paint = "blue".equals(k.paint) ? null : "blue"; dirty = true; }
+			case 5 -> { List<String> l = paints(k); if (l.size() < 2) p.sendOverlayMessage(Component.literal("Bring Axiom to the Underwater Kingdom to unlock Kingdom Blue.").withColor(0x4A92E0)); k.paint = l.get((l.indexOf(paint(k)) + 1) % l.size()); if (k.paint.isEmpty()) k.paint = null; dirty = true; }
 			case 4 -> { k.take = (k.take + 1) % 3; dirty = true; }
 			default -> {}
 		}

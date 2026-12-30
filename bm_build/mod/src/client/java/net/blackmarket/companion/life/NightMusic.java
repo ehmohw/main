@@ -34,9 +34,11 @@ final class NightMusic extends AbstractTickableSoundInstance {
 		if (want.isEmpty() || t < quietTill || live || mc.isPaused() || now != null && t - now.made < 2000) return;
 		mc.getMusicManager().stopPlaying(); now = new NightMusic(want); mc.getSoundManager().play(now); if (DEBUG) System.out.println("NIGHT MUSIC " + want);
 	}
+	private boolean bid;
 	private final long made = System.currentTimeMillis(); private int k;
 	@Override public void tick() {
 		Minecraft mc = Minecraft.getInstance(); if (mc.level == null) { stop(); return; } boolean yield = System.currentTimeMillis() < quietTill, out = yield || !which.equals(want);
+		if (out && !yield && !bid && volume > .2f) { bid = true; mc.getSoundManager().play(new net.minecraft.client.resources.sounds.SimpleSoundInstance(Identifier.fromNamespaceAndPath("bmcompanion", "night.end_" + which), SoundSource.MUSIC, FULL, 1, SoundInstance.createUnseededRandom(), false, 0, SoundInstance.Attenuation.NONE, 0, 0, 0, true)); if (DEBUG) System.out.println("NIGHT MUSIC ending " + which); }      // (6.9: a few bars to go out on)
 		volume = out ? volume - (yield ? .02f : .005f) : Math.min(FULL, volume + .0035f); if (volume <= 0) { volume = 0; stop(); if (DEBUG) System.out.println("NIGHT MUSIC out " + which + (yield ? ", for something else" : "")); return; } if (!out && ++k % 20 == 0) mc.getMusicManager().stopPlaying();
 	}
 }

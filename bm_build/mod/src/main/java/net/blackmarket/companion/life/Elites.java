@@ -51,7 +51,7 @@ import org.joml.Vector3f;
  * more aggressively against players with final boss armor/weapons + the holy variants." And: "Elite vorn can spawn around crashed UFO. Rarely in the morning and more often at night, only once Vorn has been attacked in a dreadnought (so invasion nights are active)."
  *   THE FLAYER (fl) a glaive, and long legs: it's on you, and it's behind you, and the glaive's coming back.   THE VOICE (vo) doesn't touch the ground: bolts, a crown of beams, the floor falling up.   THE SPLICER (sp) is a wall: pods, quakes, and a claw.
  *   They fight as the Dread Shadows do (Shadows, Duel): in phrases, a move into the next, every blow shown first, and a breath after that's yours. Between two of them they'll as soon laugh at you, or pick you up and look at you.
- *   At half: it goes down, something in its back gives, and it gets up with four more limbs than it had. Nothing blesses you till it's over; and the ship's guns find the place.
+ *   At half: it goes down, something in its back gives, and he thumps the console till it comes back. Nothing blesses you till it's over; and the ship's guns find the place.
  *   THEY'RE SUITS (the owner: "the implication be these are mech suits for small vorn"): there's one of the ordinary little Vorn at the controls, behind glass; and when it's beaten he gets out and calls the ship. What he leaves behind is Vorn DNA; enough of it, and one of the suits is yours (OwnElite).
  *   Its body's made of its bones (data/bmcompanion/elites.json; elite_art.py), and moved by poses: where each joint's to be, and how fast it's to get there (Rig).
  * Nothing of it's saved. /bmcompanion switch elitevorn; /bmcompanion town flayer|voice|splicer.
@@ -96,6 +96,9 @@ public final class Elites {
 		void set(String pose, float rate) { for (Bone x : b) { x.to.identity(); x.rate = rate; } read(IDLE.get(k)); if (!pose.isEmpty()) read(POSE.getOrDefault(k + "." + pose, "")); }
 		private void read(String s) { for (String q : s.split(";")) { String[] w = q.trim().split(" +"); Bone x = w.length < 4 ? null : by.get(w[0]); if (x != null) x.to.identity().rotateZ(Float.parseFloat(w[3]) * RAD).rotateY(Float.parseFloat(w[2]) * RAD).rotateX(Float.parseFloat(w[1]) * RAD); } }
 		void gone() { for (Bone x : b) x.d.discard(); }
+		/** how bright it is, all of it; or up to there (0 at its feet, 1 at the top) */
+		void light(int n) { for (Bone x : b) ((DisplayAccess) x.d).bm$setBrightness(new net.minecraft.util.Brightness(n, n)); }
+		void lit(double u, double tall) { for (Bone x : b) if (at(x.n).y - x.d.getY() <= u * tall + .1) ((DisplayAccess) x.d).bm$setBrightness(new net.minecraft.util.Brightness(15, 15)); }
 		double tall() { return (k.equals("sp") ? 3.5 : k.equals("vo") ? 3.9 : 3.6) * big; }
 		void hide(String bone, boolean off) { Bone x = by.get(bone); if (x != null) x.off.y = off ? Math.abs(x.off.y) < 500 ? x.off.y - 1000 : x.off.y : x.off.y < -500 ? x.off.y + 1000 : x.off.y; }
 		void each(Vec3 at, float yaw, float headYaw) {
@@ -123,7 +126,7 @@ public final class Elites {
 	static boolean at(ServerLevel lv, BlockPos b, double r) { for (El x : ALL) if (x.host.level() == lv && x.host.distanceToSqr(b.getX(), b.getY(), b.getZ()) < r * r) return true; return false; }
 	static boolean on(ServerPlayer p) { for (El x : ALL) if (x.p == p) return true; return false; }
 	static void init() {
-		Present.watch("bm.crash_seed", "bm.dread_core", "bm.bmire", "bm.mire"); Snare.init();
+		Present.watch("bm.crash_seed", "bm.dread_core", "bm.bmire", "bm.mire"); Snare.init(); Thrones.init(); AxiomPlus.init(); CakeWear.init();
 		net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.ALLOW_DEATH.register((e, src, n) -> { if (!e.entityTags().contains(HOST)) return true; if (src.is(net.minecraft.world.damagesource.DamageTypes.GENERIC_KILL)) { e.addTag("bm.zqkill"); return true; } for (El x : ALL) if (x.host == e) { spared(x); return false; } return true; });
 	}
 	/** it's not its time: it's half way, or it's the end, and both of those take a while */
@@ -161,20 +164,22 @@ public final class Elites {
 	}
 
 	// ================================================================ each tick
-	static void tick(MinecraftServer s) { Snare.tick(); for (El x : List.copyOf(ALL)) try { one(x); } catch (Exception e) { BMCompanion.LOG.warn("Black Market: an Elite", e); end(x, false); } }
+	static void tick(MinecraftServer s) { Snare.tick(); try { Thrones.tick(s); } catch (Exception e) { BMCompanion.LOG.warn("Black Market: the great ones, and followers", e); } for (El x : List.copyOf(ALL)) try { one(x); } catch (Exception e) { BMCompanion.LOG.warn("Black Market: an Elite", e); end(x, false); } }
 	private static final int COMES = 104;
 	private static void one(El x) {
 		Mob h = x.host; if (!(h.level() instanceof ServerLevel lv)) { end(x, false); return; } if (!h.isRemoved() && !h.isAlive() && !h.entityTags().contains("bm.zqkill")) spared(x); if (h.isRemoved() || !h.isAlive()) { spoils(lv, x); return; }
 		if (x.p.isRemoved()) { ServerPlayer q = Life.server.getPlayerList().getPlayer(x.p.getUUID()); if (q != null) x.p = q; } boolean me = !x.p.isRemoved() && x.p.level() == lv && x.p.distanceTo(h) < 64; x.lost = me ? 0 : x.lost + 1; if (x.lost > 160 || Life.now - x.born > 9600) { leaves(lv, x); return; }
 		if (Life.now % 20 == 0) { h.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 1200, 7, false, false)); h.setRemainingFireTicks(0); x.eager = bait(x.p); for (Mob m : x.crew) { m.setNoActionTime(0); if (kin(m.getTarget())) m.setTarget(x.p); } }
-		int age = Life.now - x.born; if (age > COMES && x.dying == 0 && (x.rageAt == 0 || x.raging)) x.hide.each(h, Life.now < x.rest && x.verse.isEmpty()); x.bar.setProgress(age < COMES ? Math.clamp((age - 46) / 50f, 0, 1) : Math.clamp(h.getHealth() / h.getMaxHealth(), 0, 1)); if (Life.now % 10 == 0) for (ServerPlayer q : lv.players()) if (x.seen && q.distanceTo(h) < 56) x.bar.addPlayer(q); else x.bar.removePlayer(q);
+		int age = Life.now - x.born; if (age > COMES && x.dying == 0 && (x.rageAt == 0 || x.raging)) x.hide.each(h, Life.now < x.rest && x.verse.isEmpty() || x.snare != null && x.snare.busy()); x.bar.setProgress(age < COMES ? Math.clamp((age - 46) / 50f, 0, 1) : Math.clamp(h.getHealth() / h.getMaxHealth(), 0, 1)); if (Life.now % 10 == 0) for (ServerPlayer q : lv.players()) if (x.seen && q.distanceTo(h) < 56) x.bar.addPlayer(q); else x.bar.removePlayer(q);
 		if (x.dying > 0) { goes(lv, x, Life.now - x.dying); return; } if (age <= COMES) { comes(lv, x, age); return; }
 		if (x.seen && Life.now % 20 == 0) music(lv, x); if (!x.raging && x.rageAt == 0 && h.getHealth() <= h.getMaxHealth() * .5f) worse(x); if (x.rageAt > 0 && !x.raging) { worsens(lv, x, Life.now - x.rageAt); return; }
 		if (x.raging) { for (ServerPlayer q : lv.players()) if (q.distanceTo(h) < Duel.RING) Duel.nullify(q, NAME.get(x.k), x.col); if (Life.now >= x.orbit) { x.orbit = Life.now + 220 + Rooms.rnd(120); guns(lv, x); } }
 		if (Life.now % 150 == 0) snd(lv, h.position(), "hum", 1.2, x.raging ? 1.15 : 1); if (Life.now % 110 == 40) snd(lv, h.position(), "chitter", 1, .8 + Rooms.rnd(40) / 100.0); if (Life.now % 3 == 0) { Vec3 b = x.rig.at("chest"); dust(lv, x.col, .9f, b, 2, .35); }
 		if (x.ball != null) { x.busy = Math.max(x.busy, Life.now + 6); if (!x.ball.step()) x.ball = null; }
 		LivingEntity prey = prey(lv, x); x.prey = prey; if (prey == null) { h.getNavigation().stop(); return; } if (h.getTarget() != prey) h.setTarget(prey); double d = h.distanceTo(prey), hp = h.getHealth() / h.getMaxHealth();
-		if (x.snare == null && Life.now > x.toy) x.snare = Snare.start(lv, h, "bm.bmire", x.m("limb"), x.m("limbtip"), x.col, x.p, () -> x.host.isAlive() && x.dying == 0); if (x.snare != null && x.snare.over()) { x.toy = Life.now + x.snare.cool(); x.snare = null; }
+		if (x.snare == null && Life.now > x.toy) x.snare = Snare.start(lv, h, "bm.bmire", x.m("limb"), x.m("limbtip"), x.col, x.p, () -> x.host.isAlive() && x.dying == 0); if (x.snare == null && x.raging && Life.now > x.toy) x.snare = Snare.self(lv, h, x.m("hex"), x.col, x.p, () -> x.host.isAlive() && x.dying == 0);
+		if (x.snare != null && x.snare.busy()) { x.verse.clear(); x.busy = Math.max(x.busy, Life.now + 8); face(h, x.snare.who().position()); if (Life.now % 40 == 0) x.rig.set("grab", .4f); }
+		if (x.snare != null && x.snare.over()) { x.toy = Life.now + x.snare.cool(); x.snare = null; }
 		if (Life.now < x.busy) { h.getNavigation().stop(); return; }
 		if (x.snare != null && x.snare.ripe()) { LivingEntity t = x.snare.who(); x.snare.mine = true; x.seq++; x.verse.clear(); execute(lv, x, t); return; }              // (somebody's being held still for it)
 		if (!x.verse.isEmpty()) { int k = x.verse.poll(); x.last = k; x.seq++; h.getNavigation().stop(); face(h, prey.position()); play(lv, x, prey, k); x.busy += x.raging ? 3 : 7; if (x.verse.isEmpty()) { x.rest = x.busy + (x.raging ? 18 : 32) - (x.eager ? 8 : 0); x.lunge = x.rest + (x.raging || x.eager ? 10 + Rooms.rnd(16) : 30 + Rooms.rnd(34)); int s = x.seq; Duo.later(x.busy - Life.now + 2, () -> { if (x.seq == s && ALL.contains(x) && x.dying == 0) x.rig.set("", .14f); }); } return; }
@@ -203,7 +208,7 @@ public final class Elites {
 	private static void push(LivingEntity e, Vec3 from, double out, double up) { Vec3 v = e.position().subtract(from).multiply(1, 0, 1); v = v.lengthSqr() < .01 ? new Vec3(1, 0, 0) : v.normalize(); e.setDeltaMovement(v.x * out, up, v.z * out); e.syncVelocity = true; }
 	private static void then(El x, int n, Runnable r) { int q = x.seq; Duo.later(n, () -> { if (x.seq == q && x.host.isAlive() && ALL.contains(x)) try { r.run(); } catch (Exception e) { BMCompanion.LOG.warn("Black Market: an Elite's blow", e); } }); }
 	private static void stop(El x) { x.seq++; x.verse.clear(); x.lift = 0; x.rig.hide("weapon", false); if (x.ball != null) { x.ball.over = true; x.ball.d.discard(); x.ball = null; } for (Display d : x.held) d.discard(); x.held.clear(); }
-	private static void music(ServerLevel lv, El x) { Duel.music(lv, x.host.position(), x.p, x.dying > 0 || x.rageAt > 0 && !x.raging ? "" : x.raging ? "vorn.rage" : "vorn.battle"); }
+	private static void music(ServerLevel lv, El x) { Duel.music(lv, x.host.position(), x.p, x.dying > 0 ? "vorn.ending" : x.rageAt > 0 && Life.now - x.rageAt < 100 ? "vorn.turning" : x.raging || x.rageAt > 0 ? "vorn.rage" : "vorn.battle"); }
 	private static Vec3 floor(ServerLevel lv, Vec3 v) { BlockPos b = BlockPos.containing(v.x, v.y + 1.2, v.z); for (int i = 0; i < 7; i++) if (!lv.getBlockState(b.below(i + 1)).getCollisionShape(lv, b.below(i + 1)).isEmpty()) return new Vec3(v.x, b.below(i).getY(), v.z); return v; }
 	private static Display.ItemDisplay put(ServerLevel lv, El x, Vec3 at, String m, float k, float yaw) { Display.ItemDisplay d = Shadows.show(lv, at, x.m(m), k, yaw); ((DisplayAccess) d).bm$setBrightness(new net.minecraft.util.Brightness(15, 15)); x.held.add(d); return d; }
 	/** a mark on the ground, that shrinks to nothing as what it's for arrives */
@@ -226,7 +231,7 @@ public final class Elites {
 	private static final Map<String, String[]> TROOP = Map.of("fl", new String[] { "vindicator", "stray", "cave_spider" }, "vo", new String[] { "skeleton", "wither_skeleton", "zombie_villager" }, "sp", new String[] { "zombie", "hoglin", "spider" });
 	/** what it's made, to keep the rest of you busy: the pack's Bioengineered (p32/bio), and then some; and a Brood-Mire */
 	private static void troops(ServerLevel lv, El x, Vec3 c) {
-		String[] w = TROOP.get(x.k); for (int i = 0; i < 3; i++) { int q = i; Duo.later(8 + i * 9, () -> {
+		String[] w = TROOP.get(x.k); int left = 0; for (Mob m : x.crew) if (m.isAlive() && !m.entityTags().contains("bm.bmire")) left++; for (int i = 0; i < Math.min(3, 4 - left); i++) { int q = i; Duo.later(8 + i * 9, () -> {
 			if (!ALL.contains(x)) return; double a = q * 2.1 + .6; Vec3 g = floor(lv, c.add(Math.cos(a) * 4, 0, Math.sin(a) * 4)); if (!lv.getBlockState(BlockPos.containing(g)).getCollisionShape(lv, BlockPos.containing(g)).isEmpty()) g = c; Vec3 g0 = g; Display.ItemDisplay pod = put(lv, x, g.add(0, 14, 0), "pod", 1.6f, 0); x.held.remove(pod); for (int k = 1; k <= 7; k++) { int u = k; Duo.later(k, () -> pod.setPos(g0.x, g0.y + 14 - u * 1.9, g0.z)); }
 			Duo.later(8, () -> { pod.discard(); snd(lv, g0, "step", 1.4, 1.2); AxiomFight.dust(lv, g0, 1, 14); Duel.rise(lv, g0, x.m("ooze"), 1f, 10); if (!ALL.contains(x)) return; Shadows.run(lv, g0, "summon minecraft:" + w[q] + " ~ ~ ~ {Tags:[\"bm.velnew\",\"bm.seen\"],PersistenceRequired:1b}"); for (Mob m : lv.getEntitiesOfClass(Mob.class, new AABB(g0, g0).inflate(3), e -> e.entityTags().contains("bm.velnew"))) { m.removeTag("bm.velnew"); m.addTag("bm.velcrew"); Shadows.runAs(m, "function bm:p32/bio/make_" + w[q]); Shadows.set(m, Attributes.MAX_HEALTH, m.getAttributeBaseValue(Attributes.MAX_HEALTH) * 2); m.setHealth(m.getMaxHealth()); Shadows.set(m, Attributes.ARMOR, 10); Shadows.set(m, Attributes.SCALE, m.getAttributeBaseValue(Attributes.SCALE) * 1.12); Component was = m.getCustomName(); m.setCustomName(Component.literal("Elite ").withColor(x.col).append(was == null ? m.getName() : was)); x.crew.add(m); m.setTarget(x.p); } });
 		}); }
@@ -235,16 +240,26 @@ public final class Elites {
 	static void column(Display d, float wide, float high, int ticks) { if (d == null || d.isRemoved()) return; DisplayAccess a = (DisplayAccess) d; a.bm$setTransformation(new Transformation(new Vector3f(0, high * 8, 0), new Quaternionf(), new Vector3f(wide, high * 16, wide), new Quaternionf())); a.bm$setInterpolation(ticks); a.bm$setInterpolationDelay(0); }
 
 	// ================================================================ how it gets worse
-	private static final int TURNS = 86;
+	private static final int TURNS = 124;
 	private static void worse(El x) { x.rageAt = Life.now; stop(x); if (x.snare != null) x.snare.let(true); x.host.setPermanentlyInvulnerable(true); x.busy = Life.now + TURNS; x.rig.set("kneel", .2f); if (x.host.level() instanceof ServerLevel lv) { music(lv, x); snd(lv, x.host.position(), "turn", 2.4, 1); } }
+	/** the owner: "give elite vorn and dread shadows a proper transition animation to phase 2": the suit dies on him; he hits the console, and hits it again; it comes back up from the feet, a light at a time, and off the ground; and down */
 	private static void worsens(ServerLevel lv, El x, int k) {
-		Mob h = x.host; Vec3 c = h.position(); h.getNavigation().stop(); h.setDeltaMovement(0, Math.min(0, h.getDeltaMovement().y), 0); Vec3 b = x.rig.at("chest"); x.rig.sag = x.k.equals("vo") ? 0 : .55 * Math.min(1, k / 10.0) * (k > 62 ? Math.max(0, 1 - (k - 62) / 6.0) : 1);
-		if (k == 16) snd(lv, c, "laugh", 2, .8); if (k > 10 && k < 66) { for (int i = 0; i < 3; i++) { double a = k * .27 + i * 2.094, r = 6.5 * (1 - (k % 17) / 17.0) + .5; dust(lv, x.col, 1.7f, c.add(Math.cos(a) * r, .3 + (6.5 - r) * .3, Math.sin(a) * r), 1, 0); } if (k % 8 == 0) { double a = k * 1.3; Duel.rise(lv, floor(lv, c.add(Math.cos(a) * (1.8 + k * .05), 0, Math.sin(a) * (1.8 + k * .05))), x.m(k % 16 == 0 ? "ooze" : "blaze"), 1 + k * .01f, 30); lv.sendParticles(ParticleTypes.ELECTRIC_SPARK, b.x, b.y, b.z, 16, .4, .5, .4, .3); snd(lv, c, "bolt", .8, .5 + k * .008); } }
-		if (k == 68) {
-			x.rig.sag = 0; x.rig.set("roar", .5f); x.limbs = new Limbs(x.k.equals("vo") ? 6 : 4, x.m("limb"), x.m("limbtip"), .62f); snd(lv, c, "roar", 3.4, .8); snd(lv, c, "blast", 2.4, .9); lv.sendParticles(ParticleTypes.EXPLOSION, b.x, b.y, b.z, 4, .8, .6, .8, 0); shock(lv, x, c, 13); for (int i = 0; i < 8; i++) { double a = i * .785; Duel.rise(lv, floor(lv, c.add(Math.cos(a) * 3.6, 0, Math.sin(a) * 3.6)), x.m("blaze"), 2.2f, 26); }
-			for (LivingEntity e : near(lv, c, 7)) push(e, c, 1.4, .45); Duel.title(lv, c, "Enraged", "Your blessings can't reach you", x.col); x.bar.setName(Component.literal(NAME.get(x.k) + ", Enraged").withColor(x.col)); x.bar.setCreateWorldFog(true); Shadows.set(h, Attributes.MOVEMENT_SPEED, .38);
+		Mob h = x.host; Vec3 c = h.position(), b = x.rig.at("chest"); h.getNavigation().stop(); h.setDeltaMovement(0, Math.min(0, h.getDeltaMovement().y), 0); boolean up = x.k.equals("vo"); double low = up ? .9 : .6;
+		x.rig.sag = low * (k < 14 ? k / 14.0 : k < 66 ? 1 : Math.max(0, 1 - (k - 66) / 10.0)); x.lift = k < 72 ? 0 : k < 96 ? 2.7 * (1 - Math.pow(1 - (k - 72) / 24.0, 2)) : Math.max(0, 2.7 * (1 - Math.pow((k - 95) / 5.0, 2)));
+		if (k == 1) { x.rig.light(9); snd(lv, c, "fall", 1.6, .7); }
+		if (k < 16) { if (k % 3 == 0) { x.rig.light(k % 2 == 0 ? 2 : 11); lv.sendParticles(ParticleTypes.ELECTRIC_SPARK, b.x, b.y, b.z, 22, .5, .8, .5, .35); snd(lv, c, "bolt", .9, .4 + Rooms.rnd(50) / 100.0); } return; }
+		if (k == 16) { x.rig.light(1); Shadows.run(lv, c, "playsound minecraft:block.beacon.deactivate hostile @a[distance=..48] ~ ~ ~ 2 0.5"); }                                                                  // (dark; and quiet)
+		if (k < 46) { if (k % 7 == 0) lv.sendParticles(ParticleTypes.LARGE_SMOKE, b.x, b.y + .6, b.z, 6, .3, .3, .3, .02); if (k == 24) tell(x, "...Is it off?", 0xB8B0C8); if (k == 30 || k == 36 || k == 40) { x.rig.hurt = Life.now; x.rig.light(k == 40 ? 6 : 3); Duo.later(2, () -> x.rig.light(1)); snd(lv, b, "chitter", 1.2, 1.5 + (k - 30) * .04); Shadows.run(lv, c, "playsound minecraft:entity.iron_golem.damage hostile @a[distance=..40] ~ ~ ~ 1.2 1.6"); } }                 // (thump. Thump. THUMP)
+		if (k == 46) { snd(lv, b, "laugh", 1.8, 1.8); Shadows.run(lv, c, "playsound minecraft:block.lever.click hostile @a[distance=..40] ~ ~ ~ 2 0.6"); x.rig.set("crouch", .16f); }
+		if (k >= 48 && k < 68 && k % 4 == 0) { double u = (k - 48) / 16.0; x.rig.lit(u, x.rig.tall()); snd(lv, c, "charge", 1.2, .7 + u * .8); for (int i = 0; i < 10; i++) { double a = i * .628; dust(lv, x.col, 1.6f, c.add(Math.cos(a) * 1.3, .2 + u * x.rig.tall(), Math.sin(a) * 1.3), 1, 0); } }                                      // (feet, knees, belt, chest, eyes)
+		if (k == 70) { x.rig.light(15); x.rig.set("roar", .22f); snd(lv, c, "charge", 2.4, 1.4); for (int i = 0; i < 3; i++) { Display.ItemDisplay d = put(lv, x, c.add(0, .3 + i * 1.4, 0), "hex", .1f, 0); int q = i; for (int t = 0; t < 28; t++) { int u = t; Duo.later(t, () -> { if (d.isRemoved()) return; Vec3 g = x.host.position().add(0, .2 + q * 1.4 + x.lift, 0); d.setPos(g.x, g.y, g.z); Shadows.turn(d, (float) Math.min(2.6 - q * .35, u * .3), new Quaternionf().rotateY((q % 2 == 0 ? u : -u) * .22f)); }); } Duo.later(28, d::discard); } }
+		if (k >= 72 && k < 96) { h.setYRot(h.getYRot() + (k - 70) * 1.1f); h.yBodyRot = h.yHeadRot = h.getYRot(); if (k % 2 == 0) for (int i = 0; i < 4; i++) { double a = k * .3 + i * 1.571, r = 5.5 * (1 - (k % 12) / 12.0) + .4; dust(lv, x.col, 1.8f, c.add(Math.cos(a) * r, .2 + (5.5 - r) * .5, Math.sin(a) * r), 1, 0); } if (k % 6 == 0) Duel.rise(lv, floor(lv, c.add(Math.cos(k) * 2.4, 0, Math.sin(k) * 2.4)), x.m("blaze"), 1.2f, 20); }
+		if (k == 94) x.rig.set("hit3", .6f);
+		if (k == 100) {
+			music(lv, x); x.lift = 0; x.rig.sag = 0; x.rig.set("roar", .4f); snd(lv, c, "roar", 3.4, .8); snd(lv, c, "blast", 2.6, .8); lv.sendParticles(ParticleTypes.EXPLOSION, c.x, c.y + .5, c.z, 6, 1.2, .3, 1.2, 0); AxiomFight.dust(lv, c, 3, 60); shock(lv, x, c, 14); for (int i = 0; i < 10; i++) { double a = i * .628; Duel.rise(lv, floor(lv, c.add(Math.cos(a) * 3.8, 0, Math.sin(a) * 3.8)), x.m("blaze"), 2.3f, 28); }
+			for (LivingEntity e : near(lv, c, 7)) push(e, c, 1.4, .45); Duel.title(lv, c, "Overclocked", "Your blessings can't reach you", x.col); x.bar.setName(Component.literal(NAME.get(x.k) + ", Overclocked").withColor(x.col)); x.bar.setCreateWorldFog(true); Shadows.set(h, Attributes.MOVEMENT_SPEED, .38); troops(lv, x, c);
 		}
-		if (k >= TURNS) { x.raging = true; h.setPermanentlyInvulnerable(false); x.busy = x.rest = 0; x.lunge = Life.now + 6; x.second = Math.max(1, x.second); x.orbit = Life.now + 160; x.rig.set("", .16f); music(lv, x); }
+		if (k >= TURNS) { x.raging = true; h.setPermanentlyInvulnerable(false); x.busy = x.rest = 0; x.lunge = Life.now + 6; x.second = Math.max(1, x.second); x.orbit = Life.now + 160; x.toy = Life.now + 300; x.rig.set("", .16f); music(lv, x); }
 	}
 	// ================================================================ and how it goes: it calls the ship, and the ship has a look, and decides against it
 	private static void goes(ServerLevel lv, El x, int k) {
@@ -367,9 +382,11 @@ public final class Elites {
 		Mob h = x.host; int n = 16; x.busy = Life.now + 24 + n * 4 + 26; x.rig.set("roar", .3f); snd(lv, h.position(), "charge", 2.2, 1.5); shock(lv, x, h.position(), 5); double a0 = Rooms.rnd(628) / 100.0; for (int i = 0; i < n; i++) { int q = i; then(x, 20 + i * 4, () -> { Vec3 o = h.position().add(0, 1.3, 0); int arms = 4; for (int j = 0; j < arms; j++) { double a = a0 + q * .29 + j * Math.PI * 2 / arms; bolt(lv, x, o.add(Math.cos(a) * 1.2, 0, Math.sin(a) * 1.2), new Vec3(Math.cos(a), -.02, Math.sin(a)), 7, .85); } if (q % 4 == 3 && t.isAlive()) { Vec3 b = x.rig.at("head"); bolt(lv, x, b, at(t, .2, 5).subtract(b).normalize(), 8, 1.6); } }); }
 		then(x, 22 + n * 4, () -> x.rig.set("kneel", .2f));
 	}
-	/** (enraged) what came out of its back */
+	/** (enraged; the owner: "Elite vorn don't have tentacles. So they can use a gravity hold") a well: the ground's marked, everything near it leans in, and in; and then it lets go of all of it at once, upward */
 	private static void lash(ServerLevel lv, El x, LivingEntity t) {
-		if (x.limbs == null) { combo(lv, x, t); return; } Mob h = x.host; x.busy = Life.now + 66; x.rig.set("taunt", .2f); for (int i = 0; i < 7; i++) { int q = i; then(x, 3 + i * 7, () -> { if (!t.isAlive()) return; Vec3 g = floor(lv, t.position().add(t.getDeltaMovement().multiply(q % 2 * 7, 0, q % 2 * 7))); if (!x.limbs.strike(g, 14)) return; mark(lv, x, g, 1.3, 14); Duo.later(15, () -> { if (!ALL.contains(x) || x.dying > 0) return; snd(lv, g, "cut", 1.2, .7); AxiomFight.dust(lv, g, .8, 10); for (LivingEntity e : near(lv, g, 1.3)) { harm(lv, x, e, 10); push(e, g, .1, .35); } }); }); }
+		Mob h = x.host; x.busy = Life.now + 58; x.rig.set("throw", .2f); Vec3 g = floor(lv, t.position()); snd(lv, g, "charge", 2, .6); mark(lv, x, g, 4.2, 44); Display.ItemDisplay a = put(lv, x, g.add(0, 1.6, 0), "orb", .1f, 0);
+		for (int k = 0; k < 44; k++) { int q = k; then(x, k, () -> { if (!a.isRemoved()) Shadows.turn(a, .3f + q * .034f, new Quaternionf().rotateY(q * .3f).rotateX(q * .17f)); for (int i = 0; i < 3; i++) { double w = q * .33 + i * 2.094, r = 5 * (1 - (q % 11) / 11.0) + .2; dust(lv, x.col, 1.5f, g.add(Math.cos(w) * r, .3 + (5 - r) * .25, Math.sin(w) * r), 1, 0); } if (q > 8) for (LivingEntity e : near(lv, g, 8)) { Vec3 v = g.subtract(e.position()).multiply(1, 0, 1); double d = v.length(); if (d < .7) continue; v = v.scale(.045 * (e instanceof ServerPlayer ? 1 : 1.5) / d); e.setDeltaMovement(e.getDeltaMovement().add(v.x, 0, v.z)); if (e instanceof ServerPlayer) e.syncVelocity = true; } }); }
+		then(x, 44, () -> { a.discard(); snd(lv, g, "blast", 2.2, .8); lv.sendParticles(ParticleTypes.EXPLOSION, g.x, g.y + .8, g.z, 5, 1, .3, 1, 0); shock(lv, x, g, 5); for (LivingEntity e : near(lv, g, 4.2)) { harm(lv, x, e, 15); push(e, g, .5, .85); if (e instanceof TamableAnimal && x.p != null) for (Life.S st : Life.crew(x.p)) if (st.f == e) Thrones.flat(st, 34, "dead"); } x.rig.set("", .16f); });
 	}
 	/** (enraged) the ship's guns, walking across the ground at you, whatever else is going on */
 	private static void guns(ServerLevel lv, El x) {
@@ -381,5 +398,6 @@ public final class Elites {
 	}
 	/** (/bmcompanion town flayer ...) */
 	static boolean now(ServerPlayer p, String k) { return !on(p) && rise(p, k); }
+	static boolean turn(ServerPlayer p) { for (El x : ALL) if (x.p == p && Life.now - x.born > COMES && x.dying == 0 && x.rageAt == 0) { x.host.setHealth(x.host.getMaxHealth() * .5f); x.hide.skip(x.host); worse(x); return true; } return false; }
 	static boolean force(ServerPlayer p, int k) { for (El x : ALL) if (x.p == p && x.dying == 0) { x.verse.clear(); x.verse.add(k); x.second = 2; x.rest = 0; return true; } return false; }
 }
