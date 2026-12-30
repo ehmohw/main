@@ -116,7 +116,15 @@ def top(who, m):
 def limb(who, m, upper, last, leg):
     """a sleeve, or a trouser leg: loose, straight, and a cuff where it ends. What comes out of it - the hand, the foot - is their own"""
     els = m['elements']; s = core(els); x0, y0, z0, x1, y1, z1 = s; g = .26 if leg else .24; h = y1 - y0
-    end = y0 + h * (.20 if leg else .24) if last else y0 - .9; keep = []
+    # (5.8, the owner: Dennis's "poor old joints have completely disconnected while he sleeps": an arm that bulges at the elbow is two boxes, not in line, and the sleeve only went to the end of the first)
+    def floor(e):                                               # (how far down it really comes: a box that's turned about all three is a sleeve too)
+        r = e.get('rotation')
+        if not r: return e['from'][1]
+        if 'angle' in r: return y0
+        import numpy as np; a = [math.radians(r.get(k, 0)) for k in 'xyz']; c, d = np.cos(a), np.sin(a); M = np.array([[c[2], -d[2], 0], [d[2], c[2], 0], [0, 0, 1]]) @ np.array([[c[1], 0, d[1]], [0, 1, 0], [-d[1], 0, c[1]]]) @ np.array([[1, 0, 0], [0, c[0], -d[0]], [0, d[0], c[0]]]); o = np.array(r['origin'], float)
+        return min((M @ (np.array([e[p][0], e[q][1], e[z][2]]) - o) + o)[1] for p in ('from', 'to') for q in ('from', 'to') for z in ('from', 'to'))
+    low = min(floor(e) for e in els); low = y0 if low < y0 - 3 else low                # (further than that, it's something hanging off it)
+    end = y0 + h * (.20 if leg else .24) if last else min(y0, low) - .9; keep = []
     for e in els:
         t = next(iter(tex(m, e)), ''); lo, hi = min(e['from'][1], e['to'][1]), max(e['from'][1], e['to'][1])
         if last and re.match(KEEP.get(who, r'$^'), t) or leg and last and hi <= end + .6 and re.search(r'(skin|foot|toe|sock|boot|shoe|flat|sole)', t): e = copy.deepcopy(e); keep.append(e)
@@ -220,8 +228,21 @@ def bareheaded(A):
             if os.path.exists(it): open(A + f'items/relax_{n}.json', 'w').write(re.sub(rf'bm:item/({pre}_head[\w]*)', lambda k: f'bm:item/relax_{k.group(1)}' if os.path.exists(A + f'models/item/{k.group(1)}.json') else k.group(0), open(it).read()))
 
 
+def dennis(A):
+    """(the owner: "poor dennis. his hatless head is so bald"): a good head of hair, as black as his beard and going gray as it does; and nothing gold hovering where his helmet was"""
+    n = 0
+    for f in glob.glob(A + 'models/item/relax_dw_head*.json'):
+        m = json.load(open(f)); t = lambda e: next(iter(e['faces'].values()))['texture']; els = [e for e in m['elements'] if not (e['from'][1] > 13.9 and t(e) in ('#dw_gold', '#dw_beard', '#dw_grey'))]
+        def h(a, b, k): w, v, d = (min(12, b[i] - a[i]) for i in range(3)); return {'from': a, 'to': b, 'faces': {q: {'uv': [2, 2, round(2 + x, 2), round(2 + y, 2)], 'texture': k} for q, (x, y) in {'up': (w, d), 'down': (w, d), 'north': (w, v), 'south': (w, v), 'east': (d, v), 'west': (d, v)}.items()}}
+        k, g = '#dw_beard', '#dw_grey'; keep = [e for e in m['elements'] if t(e) == '#dw_gold' and e['from'][1] < 13.9]
+        els += [h([4.45, 13.95, 4.55], [11.55, 15.7, 11.45], k), h([4.95, 15.6, 5.0], [11.05, 16.6, 11.0], k), h([5.7, 16.5, 5.8], [10.3, 17.2, 10.2], k), h([5.0, 14.3, 4.05], [8.4, 16.1, 5.2], k), h([8.0, 14.7, 4.2], [11.0, 15.9, 5.3], k), h([5.6, 15.9, 4.5], [9.2, 17.0, 6.2], k),
+                h([5.5, 14.5, 3.95], [6.2, 16.2, 5.6], g), h([8.6, 15.0, 4.1], [9.1, 16.0, 5.8], g), h([4.38, 13.98, 6.4], [5.0, 15.2, 7.6], g), h([11.0, 13.98, 6.4], [11.62, 15.2, 7.6], g)]
+        m['elements'] = els; json.dump(m, open(f, 'w'), separators=(',', ':')); n += 1
+    return n
+
+
 def apply(root):
-    A = root + '/assets/bm/'; n = 0; bareheaded(A)
+    A = root + '/assets/bm/'; n = 0; bareheaded(A); dennis(A)
     for f in glob.glob(A + 'items/*.json') + glob.glob(A + 'models/item/*.json'):      # (what an older one of these made)
         if re.match(r'(pj_|pjl_|acc_pajamas_|acc_nightcap_|acc_pjcoat_)', os.path.basename(f)): os.remove(f)
     disp = {'gui': {'rotation': [18, 210, 0], 'scale': [.85] * 3}, 'ground': {'scale': [.45] * 3, 'translation': [0, 3, 0]}, 'fixed': {'rotation': [0, 180, 0], 'scale': [.85] * 3}}
