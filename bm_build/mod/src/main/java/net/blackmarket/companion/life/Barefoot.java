@@ -966,6 +966,14 @@ public final class Barefoot {
 			c == 0 ? List.of() : RoomShoes.toeColors(who, key, c)));
 		var acc = (net.blackmarket.companion.mixin.ItemDisplayAccess) d; if (!ItemStack.isSameItemSameComponents(acc.bm$item(), it)) acc.bm$set(it);
 	}
+	/** (Outfits: the zombie's one bare foot, 5.4) her own: polish, finish, gold and anklet, and painted by its fourth flag */
+	static void lone(Display.ItemDisplay d, String who, String key) {
+		if (who == null || key == null || RoomShoes.disabled()) return;
+		var acc = (net.blackmarket.companion.mixin.ItemDisplayAccess) d; int c = RoomShoes.polish(who, key); ItemStack it = acc.bm$item().copy(); var was = it.getOrDefault(DataComponents.CUSTOM_MODEL_DATA, net.minecraft.world.item.component.CustomModelData.EMPTY);
+		it.set(DataComponents.CUSTOM_MODEL_DATA, new net.minecraft.world.item.component.CustomModelData(floats(was.floats(), RoomShoes.length(who, key), 0, 0, 0, RoomShoes.finish(who, key), RoomShoes.jewel(who, key), 0),
+			List.of(RoomShoes.gold(who, key), RoomShoes.bell(who, key), false, c != 0), was.strings(), c == 0 ? List.of() : RoomShoes.toeColors(who, key, c)));
+		if (!ItemStack.isSameItemSameComponents(acc.bm$item(), it)) acc.bm$set(it);
+	}
 	static List<Float> floats(List<Float> was, int len, long at, int ticks) { return floats(was, len, at, ticks, 0, 0, 0, 0); }
 	static List<Float> floats(List<Float> was, int len, long at, int ticks, int sole, int finish, int jewel, int mode) {
 		Float[] f = new Float[ShoePose.MODE + 1];

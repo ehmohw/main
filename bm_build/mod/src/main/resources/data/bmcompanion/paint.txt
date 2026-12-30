@@ -1,0 +1,78 @@
+# 5.4: PAINTING, AND BAKING FOR OTHERS (life/Smudge, life/Baking, through life/Dangers). @follower, then og.easel (at the easel, out of doors), pt.mess (it's got paint on it), pt.wash (washed it off), bk.gift (taking {what} round to somebody), bk.thanks (somebody's brought it some), bk.saved (kept some for you)
+@emma
+og.easel: I'm painting the sky! It keeps MOVING, though! | Ooh, what if the tree was PINK? ...It's pink now!
+pt.mess: Oops. I'm part of the picture! | It's not a stain! It's a BONUS!
+pt.wash: All gone! ...Aw. I liked the blue one. | Bye-bye, paint! See you tomorrow!
+bk.gift: We made {what} and I only ate SOME! | Special delivery! It's {what}! Quick, before I have it!
+bk.thanks: For ME?! You're my favorite! Everybody's my favorite! | I'm having it for breakfast. And now.
+bk.saved: I saved you the BIGGEST one! It was really, really hard! | Hee! I hid yours so nobody'd eat it! ...So I wouldn't eat it.
+@ava
+og.easel: Hold still, little cloud. I've nearly got you. | I never learned to do the shadows. I just put a little love there.
+pt.mess: Oh, goodness. More on me than on the canvas. | Well. Now I look like an artist, at least.
+pt.wash: There. Good as new. | That's better. The purple was never my shade.
+bk.gift: We baked, honey, and there's far too much {what}. Take some. | Here you are, sweetie. {what}, still warm.
+bk.thanks: Oh, how thoughtful! Sit down, have some with me. | You didn't have to do that. I'm so glad you did.
+bk.saved: There you are, sweetie. I put some aside for you. | I couldn't let them finish it without you, honey.
+@pearlq
+og.easel: That's not a smudge, that's WEATHER! | A sea needs at LEAST four blues. Hand me another blue!
+pt.mess: HA! I've been boarded by a paintbox! | Ruined! Gloriously ruined!
+pt.wash: Swabbed and shining! | Clean as a deck on inspection day!
+bk.gift: Cargo coming aboard! {what}, and I only taxed it a LITTLE! | Queen's delivery! {what}! No bowing, just eat it!
+bk.thanks: PLUNDER! The best kind! | I hereby declare you admiral of baking!
+bk.saved: I guarded yours with my LIFE, darling! | Captain's share! That's you! Eat up!
+@celi
+og.easel: Everything's a target if you squint. Mine's a hill. | Don't look yet. ...Okay, look. It's a boat. It's CLEARLY a boat.
+pt.mess: Great. Camouflage. | Took a direct hit. It was the red.
+pt.wash: Clean. Nobody has to know. | That took more scrubbing than armor does.
+bk.gift: We made {what}. I stood guard over the oven. | Here. {what}. Don't make it a thing.
+bk.thanks: You made this? ...Okay, that's really nice. | Thanks. I'm not sharing it with anybody.
+bk.saved: Kept you some. I had to fight off three people. | This one's yours. I did the icing, so be nice.
+@keeper
+og.easel: Color's only thread that hasn't been told where to go, dear. | I'll leave that corner bare. Something will want to be there.
+pt.mess: Oh, look at me, dear. A loose end in every color. | Ah, well. It suits the shawl.
+pt.wash: There we are, dear. Rinsed right out. | Not a thread the worse for it.
+bk.gift: A little {what}, dear, from us to you. | I brought {what}. There's a knot tied between us now.
+bk.thanks: Oh, bless you, dear. I'll have it with my tea. | How kind. I'll remember this one.
+bk.saved: I put some by for you, dear. I knew you'd come. | Yours, dear. I kept it warm.
+@cecil
+og.easel: Three parts blue, one part... oh dear. That was a potion. | The proportions are quite exact. The tree is at fault.
+pt.mess: Hm. It doesn't appear to be reacting. That's a relief. | My robe! ...No, no, it was that color already. Mostly.
+pt.wash: Dissolved completely. Water: a much underrated reagent. | There. Presentable, or near enough.
+bk.gift: I've brought {what}. I'm told it's entirely safe. | {what}! Someone else measured, so do enjoy it.
+bk.thanks: For me? How extraordinarily kind. | I'll study it closely. With a fork.
+bk.saved: I set some aside for you. And labeled it, of course. | Yours! I was very careful which shelf it went on.
+@pistachio
+og.easel: One must capture the light, you know, before it wanders off. | A touch more green, I rather think. There's always room for green.
+pt.mess: Oh, bother. I've become an impressionist. | Good heavens, it's in my fur.
+pt.wash: Much better. One does like to be tidy. | There! Quite respectable again.
+bk.gift: I've brought you {what}. Do mind the crumbs. | A spot of {what}, neighbor? It's rather good.
+bk.thanks: How perfectly splendid of you! | Oh, I say! I'll put the kettle on.
+bk.saved: I kept a little back for you. It seemed only proper. | Here you are! I had to be quite firm with the others.
+@chef
+bk.gift: Fresh {what}! You eat, you tell me it's perfect. | I bring {what}. Don't put anything on it!
+bk.thanks: Somebody cooks for ME? I might cry. | I taste... I taste... love. And a bit too much sugar.
+bk.saved: I hide yours from everybody. Eat, eat! | Best piece! For you. Always.
+@kettle
+bk.gift: I carried the {what} and I didn't drop it! Once! | Look, look! We made {what}!
+bk.thanks: Yum! Is it all mine? All of it? | You made it for me? Me?!
+bk.saved: I sat next to yours so it wouldn't be lonely! | This one's for you! I only breathed on it!
+@fishy
+bk.gift: I say, we've made {what}! Dry side up, do be careful! | {what}, old chap! I kept it well clear of the tank.
+bk.thanks: How frightfully decent of you! | Marvelous! I'll have mine without the bubbles.
+bk.saved: I had them keep some for you, old chap! | Yours! Not a drop of water on it, I promise.
+@neighbor
+bk.gift: Hey, neighbor! We had extra {what}! | Knock knock! {what} delivery! No tip needed!
+bk.thanks: Aw, neighbor! You shouldn't have! Glad you did! | That's what I call a good neighborhood!
+bk.saved: Hey, hey! Saved you some, neighbor! | There you are! I had your plate all ready!
+@leo
+bk.thanks: Thank you. That was kind. | I'll share it with the watch.
+@dennis
+bk.thanks: Much obliged. Smells fine. | Well now. That's good eating.
+@ashur
+bk.thanks: Is it hot? I'll make it hot. | Mmm. Slightly singed. Perfect!
+@omega
+bk.thanks: Gift received. Morale: improved. | I can't taste it. I like it anyway.
+@demo
+bk.thanks: You baked. For ME. ...What do you want? | Leave it there. I'll consider it.
+@apo
+bk.thanks: I'm not used to being brought things. Thank you. | I will treasure it. Briefly.

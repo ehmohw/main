@@ -44,6 +44,7 @@ final class Care {
 	static String choose(ServerLevel lv, Rooms.Live l, Life.S st) {
 		if ("lightbringer".equals(l.r.key)) return null;
 		if (RoomLife.petLike(l.r.key)) return can(st) && Life.chance(0.35) ? (Life.chance(0.5) ? "stretch" : "yawn") : null;
+		if (Smudge.dirty(st) && st.lying == 0 && !Arms.armedAtHome(l) && may(l, st, "clean")) return "clean";                     // (5.4: paint, or flour, all down its front)
 		String w = when(lv, l);
 		if (w == null || st.lying != 0 || !Life.chance(0.45)) return null;
 		boolean armed = Arms.armedAtHome(l);
@@ -326,6 +327,7 @@ final class Care {
 	static void end(Life.S st) {
 		On o = ON.remove(st);
 		if (o == null) return;
+		if (o.what.equals("clean") && Life.now - o.at > 120) Smudge.wash(st, true);
 		if (o.right != null) o.right.discard();
 		if (o.left != null) o.left.discard();
 		for (Props.Prop x : o.fan) if (x != null) x.discard();

@@ -499,6 +499,7 @@ public final class RoomLife {
 				Practice.Plan p = Practice.PLANS.get(l); int t = a.equals("paint") ? 460 : a.equals("darts") ? 6 * net.blackmarket.companion.life.SitPose.THROW + 20 : 4 * net.blackmarket.companion.life.SitPose.BOUT;
 				if (p == null || p.stand().distanceTo(f.position()) > 1.7 || p.foe() != null && !p.foe().isAlive()) return 0;
 				if (!Care.practice(st, a, p, t) && !a.equals("spar")) return 0;                      // (no arms: it goes for it its own way. during)
+				if (a.equals("paint")) { if (!(lv.getBlockState(p.at()).getBlock() instanceof net.minecraft.world.level.block.AbstractBannerBlock)) Smudge.easel(lv, st, p.goal().add(0, -1, 0), p.stand()); else if (Life.chance(0.5)) Duo.later(240, () -> { if (!st.f.isRemoved() && Care.on(st)) Smudge.get(st, "paint"); }); }
 				say(l, near, close, a.equals("paint") ? "pn.do" : a.equals("darts") ? "tg.do" : "sp.do", 0.75);
 				return t;
 			}

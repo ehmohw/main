@@ -38,7 +38,7 @@ final class Pastimes {
 		k("snowfight", 2, 6, 3.4, "s", "", "", false), k("snowman", 2, 3, 1.7, "s", "", "", false), k("skate", 1, 4, 1.8, "a", "ice", "", false),
 		k("castle", 1, 3, 1.5, "d", "sand", "", false), k("shells", 1, 3, 2, "a", "sand", "", false),
 		k("petals", 1, 4, 2, "a", "cherry", "", false), k("leaves", 2, 4, 2.6, "a", "leaf", "", false), k("duel", 2, 2, 0.5, "d", "bad", "", true),
-		k("dig", 1, 1, 0, "a", "", "bender bones henry", false), k("forage", 1, 1, 0, "a", "wood", "chef", false), k("skip", 1, 3, 1.5, "a", "water", "ashur leo omega", true), k("busk", 1, 5, 2.4, "d", "", "neighbor", false));
+		k("dig", 1, 1, 0, "a", "", "bender bones henry", false), k("forage", 1, 1, 0, "a", "wood", "chef", false), k("skip", 1, 3, 1.5, "a", "water", "ashur leo omega", true), k("busk", 1, 5, 2.4, "d", "", "neighbor", false), k("easel", 1, 3, 2.0, "a", "", "ava emma pearlq celi keeper cecil pistachio", true));
 	static Kind of(String id) { for (Kind x : KINDS) if (x.id.equals(id)) return x; return null; }
 
 	// ================================================================ when, and where
@@ -122,6 +122,7 @@ final class Pastimes {
 			case "forage" -> forage(x, in.get(0));
 			case "skip" -> { for (One o : in) skip(x, o); }
 			case "busk" -> busk(x, in, t);
+			case "easel" -> { for (One o : in) { Life.S s = st(o); if (s == null || !idle(o) || Life.now < o.at || Care.on(s)) continue; Vec3 d = o.spot.subtract(x.mid).multiply(1, 0, 1); d = d.lengthSqr() < 0.01 ? new Vec3(0, 0, 1) : d.normalize(); Vec3 e = o.spot.add(d.scale(0.95)); o.at = Life.now + 660; if (Care.practice(s, "paint", new Practice.Plan(o.spot, e.add(0, 1, 0), null, BlockPos.containing(e)), 460)) Smudge.easel(x.lv, s, e, o.spot); } }
 			default -> {}
 		}
 	}

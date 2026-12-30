@@ -1824,7 +1824,7 @@ public final class Rooms {
 			st.moveTo = null;
 			f.getLookControl().setLookAt(o.host, 40, 40);
 			Life.gesture(f, "wave", 30, o.host.getId());
-			String bring = Welcome.in(lv, l, o);
+			String bring = Welcome.in(lv, l, o); Baking.in(l, o);
 			String dndWhy = Quiet.why(o);
 			if (dndWhy.equals("ill") && RoomDays.sick(o, lv)) {
 				Life.at(f, "playsound minecraft:block.wood.hit neutral @a[distance=..14] ~ ~ ~ 0.9 0.7");

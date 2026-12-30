@@ -120,6 +120,7 @@ public final class Outside {
 	}
 	private static Town.House h(ServerPlayer p) { return Town.of(p.getUUID()); }
 	private static boolean other(ServerPlayer p, ServerLevel lv, List<Rooms.Live> can, Pastimes.Kind q, boolean asked) {
+		if (q.id().equals("easel")) { can = new ArrayList<>(can); can.removeIf(l -> !Smudge.PAINTERS.contains(l.r.key)); if (can.isEmpty()) return false; }
 		List<Rooms.Live> first = new ArrayList<>(can); if (!q.lead().isEmpty() && first.stream().anyMatch(l -> q.lead().contains(l.r.key))) first.removeIf(l -> !q.lead().contains(l.r.key)); else if (!q.lead().isEmpty() && !asked) return false;
 		if (q.arms()) first.removeIf(l -> !arms(l)); boolean wet = q.when().equals("r");
 		for (Rooms.Live a : first.subList(0, Math.min(2, first.size()))) {

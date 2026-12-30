@@ -46,6 +46,23 @@ def models(box):
     M['out_stone'] = [box((3, 7, 4), (13, 9.4, 12), 'S'), box((4.4, 6.6, 3), (11.6, 9.8, 13), 'S')]
     M['out_mush_0'] = [mid(2.4, 8, 12.4, 'w'), mid(8, 11.6, 13.4, 'n'), mid(6, 13.2, 14.6, 'n'), mid(1.8, 8, 10.4, 'w', None, 12, 11), mid(5, 10, 11.6, 'C', None, 12, 11)]
     M['out_mush_1'] = [mid(2.4, 8, 12, 'w'), mid(8.4, 11.6, 14, 'r'), mid(6, 13.8, 15.2, 'r'), box((5, 13, 3.6), (6.6, 14.2, 5), 'w'), box((9.2, 14.4, 7), (10.8, 15.5, 8.8), 'w'), box((4, 12.4, 9), (5, 13.8, 10.6), 'w')]
+    # (5.4: painting - life/Smudge: an easel, and three pictures: a bare canvas, blocked in, and done. Its front's to -z, as everything's is)
+    legs = [box((2.4, 8, 6.6), (3.6, 31, 7.8), 'n', ((3, 31, 7), 'z', -7)), box((12.4, 8, 6.6), (13.6, 31, 7.8), 'n', ((13, 31, 7), 'z', 7)), box((7.4, 8, 8.4), (8.6, 30.5, 9.6), 'n', ((8, 30.5, 9), 'x', -16)), box((1.6, 15.4, 4.8), (14.4, 16.4, 7.8), 't'), box((3.4, 27.8, 6.6), (12.6, 28.8, 7.6), 't'), box((6.6, 28.6, 5), (9.4, 30, 7), 't')]
+    PICS = ((['VVVVPPVVVV', 'VPPPPPPPVV', 'PPooooPPPP', 'oooyyooooo', 'ooyyyyoooo', 'bbbyybbbbb', 'bBbyybbBbb', 'bbbbybbbbb'], 'VVVVVVVVVV VVVVVVVVVV PPPPPPPPPP oooooooooo oooooooooo bbbbbbbbbb bbbbbbbbbb bbbbbbbbbb'),
+            (['LLLwwLLLLL', 'LwwwwwLLwL', 'LLLLLLLwww', 'hhLLLLLLhh', 'hhhhhhhhhh', 'grgygPgggr', 'ggygrggyPg', 'gPgggyggrg'], 'LLLLLLLLLL LLLLLLLLLL LLLLLLLLLL hhLLLLLLhh hhhhhhhhhh gggggggggg gggggggggg gggggggggg'),
+            (['LLLLLyyLLL', 'LLLLLyyLLL', 'LLLwLLLLLL', 'LLwwnLLLLL', 'LwwwnLLLLL', 'bbtttttbbb', 'bbbtttbbwb', 'bwbbbbbbbb'], 'LLLLLLLLLL LLLLLLLLLL LLLLLLLLLL LLLLLLLLLL LLLLLLLLLL bbbbbbbbbb bbbbbbbbbb bbbbbbbbbb'))
+    for i, (done, rough) in enumerate(PICS):
+        for st, g in enumerate((None, rough.split(), done)):
+            e = legs + [box((2, 16.4, 5.6), (14, 27.6, 6.8), 'w')]
+            if g:
+                for y, row in enumerate(g):
+                    x = 0
+                    while x < 10:                               # (a stroke's as long as its color runs)
+                        n = 1
+                        while x + n < 10 and row[x + n] == row[x]: n += 1
+                        if not (st == 1 and (x + y) % 7 == 6): e.append(box((13 - x - n, 26.4 - y * 1.15 - 1.15, 5.44 - .06 * ((x + y) % 2)), (13 - x, 26.4 - y * 1.15, 5.7), 'b' if row[x] == 'B' else row[x]))
+                        x += n
+            M[f'out_easel_{i}_{st}'] = e
     # (5.4: baking - life/Baking - and what the wicked play with - life/Villainy)
     M['bake_table'] = [box((-3, 16.6, 0), (19, 17.8, 16), 'n'), box((-2.4, 15.6, .6), (18.4, 16.7, 15.4), 't')] + [box((x, 8, z), (x + 1.6, 15.8, z + 1.6), 't') for x in (-2, 16.4) for z in (1, 13.4)] + [box((-3.1, 17.7, 4), (19.1, 17.95, 12), 'w'), box((-3.1, 14.6, 5), (-2.9, 17.9, 11), 'w'), box((18.9, 14.6, 5), (19.1, 17.9, 11), 'w')]
     M['bake_bowl'] = [mid(7, 8, 9, 'b'), mid(10, 9, 11, 'b'), mid(12, 11, 14.4, 'b'), mid(12.4, 13.6, 14.6, 'w'), mid(10.6, 13.2, 14.8, 's'), box((9, 12, 9), (9.8, 22, 9.8), 'n', ((9, 13, 9), 'z', -18)), box((6, 14.7, 6), (8, 15.2, 8.4), 'w')]

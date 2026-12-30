@@ -295,6 +295,27 @@ def rope():
     return o + [box((x - .5, 7.2, 6.9), (x + .5, 8.3, 9.1), 'r') for x in (1.4, 14.6)]
 
 
+def stains(A):
+    """5.4, the owner: "They can get paint stains on their clothes and wash off by a cauldron. Also allow them to get flour stains on them whilst baking": dabs that stand a hair out from the front of a body, or on a cheek (life/Smudge wears them on the part, as it is, whatever outfit's over it)"""
+    import glob, random, re
+    for p in sorted(glob.glob(A + 'models/item/*_*.json')):
+        n = os.path.basename(p)[:-5]
+        if not re.fullmatch(r'(em|av|pq|ce|le|cec2|cec|kb|cf|ge|nb|ni|om|as|dw|ps|fy|kt|dm|emkw|kw|sk|pd|gq|lb|tu|dd|bn)_(body|head)', n): continue
+        els = [e for e in json.load(open(p)).get('elements', []) if 'rotation' not in e]
+        if not els: continue
+        head = n.endswith('head'); big = max(els, key=lambda e: math.prod(e['to'][i] - e['from'][i] for i in range(3))); a, b = big['from'], big['to']; w, h = b[0] - a[0], b[1] - a[1]
+        def front(x, y): z = [e['from'][2] for e in els if e['from'][0] <= x <= e['to'][0] and e['from'][1] <= y <= e['to'][1]]; return min(z) if z else a[2]
+        for kind, ks in (('paint', 'rybPoh'), ('flour', 'wwe')):
+            r = random.Random(n + kind); o = []
+            spots = [(.15, .12, .9), (.84, .15, .7)] if head else [(.2, .78, 1.2), (.7, .62, 1.5), (.35, .42, 1.0), (.82, .32, .9), (.55, .2, 1.3), (.12, .5, .8)]
+            for i, (u, v, q) in enumerate(spots):
+                q *= w / (10.4 if head else 6.4); x, y = a[0] + w * u, a[1] + h * v; z = front(x, y); k = ks[(i + (kind == 'paint' and head)) % len(ks)]; d = .1 if head else .5
+                o += [box((x - q / 2, y - q / 2, z - d), (x + q / 2, y + q / 2, z + .1), k), box((x - q * .8, y - q * .2, z - d * .9), (x - q * .4, y + q * .25, z + .1), k), box((x + q * .1, y - q * (1.0 if kind == 'paint' else .75), z - d * .85), (x + q * .4, y - q * .4, z + .1), k)]
+                if kind == 'flour': o += [box((x + q * (.6 + .5 * r.random()), y + q * (.7 * r.random()), z - d * .8), (x + q * 1.25, y + q * .95, z + .1), 'w')]
+            json.dump({'textures': {'c': 'bm:block/homelife', 'particle': 'bm:block/homelife'}, 'elements': [painted('stain', e) for e in o]}, open(A + f'models/item/stain_{kind}_{n}.json', 'w'), separators=(',', ':'))
+            json.dump({'model': {'type': 'minecraft:model', 'model': f'bm:item/stain_{kind}_{n}'}}, open(A + f'items/stain_{kind}_{n}.json', 'w'), separators=(',', ':'))
+
+
 def models(): return {**outside_art.models(box), 'home_ball': ball(), 'home_frisbee': frisbee(), 'home_rope': rope(), 'home_wreath_n': ring('y', 'w', 'LyS', 'y', 'w'), 'home_nyball': nyball(), 'home_confetti': confetti(), 'home_nyclock': nyclock(), 'home_champagne': champagne(), 'home_wreath_v': ring('r', 'P', 'wPr', 'r', 'w'), 'home_roses': roses(), 'home_hearts': hearts(), 'home_valbanner': valbanner(), 'home_choco': choco(), 'home_cornucopia': cornucopia(), 'home_wreath_t': ring('o', 'R', 'yrqO', 'R', 'y'), 'home_leaves': leaves(), 'home_turkey': turkey(), 'home_harvest': harvest(), 'home_balloons': balloons(), 'home_streamers': streamers(), 'home_bunting': bunting(), 'home_gifts': gifts(), 'home_partyhat': partyhat(), 'home_wreath_b': ring('r', 'b', 'YPLV', 'y', 'r'), 'home_facemask': facemask(), 'home_planner': planner(), 'home_star': star(), 'home_mistletoe': mistletoe(), 'home_stockings': stockings(), 'home_canes': canes(), 'home_wreath_h': ring('k', 'd', 'oV', 'o', 'V'), 'home_bats': bats(), 'home_boo': boo(), 'home_grave': grave(), 'home_wreath_e': ring('M', 'h', 'PYLwV', 'P', 'Y'), 'home_eggs': eggs(), 'home_hop': hop(), 'home_bunny': bunny(), 'home_pillow': pillow(), 'home_candle': candle(), 'home_basket': basket(), 'home_tree': tree(), 'home_wreath': wreath(), 'home_present_0': present('r', 'y'), 'home_present_1': present('b', 'w'), 'home_present_2': present('h', 'r'), 'home_broom': broom(), 'home_witch': witch(), 'home_santa': santa(), 'home_ghost': ghost()}
 
 
@@ -305,6 +326,7 @@ def apply(root):
         e = [painted(n, b) if 'k' in b else b for b in e]
         json.dump({'textures': {'c': 'bm:block/homelife', 'particle': 'bm:block/homelife'}, 'display': held(n), 'elements': e}, open(A + f'models/item/{n}.json', 'w'), separators=(',', ':'))
         json.dump({'model': {'type': 'minecraft:model', 'model': f'bm:item/{n}'}}, open(A + f'items/{n}.json', 'w'), separators=(',', ':'))
+    stains(A)
     lightsheet().save(A + 'textures/block/homelights.png'); json.dump({'animation': {'interpolate': True, 'frametime': 24}}, open(A + 'textures/block/homelights.png.mcmeta', 'w'))
     for s in LIGHTS:
         for long in (1, 3):

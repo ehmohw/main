@@ -266,12 +266,21 @@ def apply(root):
                     m = rd(f"{w['leg']}_leg{sd}"); th = max((e for e in m['elements'] if e['to'][1] - e['from'][1] > 2), key=lambda e: e['to'][1]); c = th['from'] + th['to']; g = .3; y1 = c[4]; y0 = y1 - (3.6 if pre != 'av' else 2.4)
                     save(f'fitl_{s}_{pre}_leg{sd}', m, [box((c[0] - g, y0, c[2] - g), (c[3] + g, y1 + .5, c[5] + g), 's', None, (6, 14)), box((c[0] - g - .1, y0 - .1, c[2] - g - .1), (c[3] + g + .1, y0 + .6, c[5] + g + .1), 'l')], tx)
             if s == 'ha' and who in ('emma', 'pearlq'):         # (made up to the ankle)
-                if have(f'foot_{pre}_legl'):                    # (the owner: "Zombie Emma should be missing a shoe/socks on one foot. Same for Pearl")   # [feet]
-                    ft = json.load(open(A + f'items/unshod_{pre}_legl.json'))['model']['models'][1]; toes = min(ft['entries'], key=lambda e: abs(e['threshold'] + .5))['model']; toes = toes.get('model') if isinstance(toes.get('model'), str) else ft['fallback']['model']; m = rd(f'foot_{pre}_legl'); t = rd(toes.split('/')[-1]); both = {**{k: v for k, v in m['textures'].items()}, **{'t_' + k: v for k, v in t['textures'].items()}}; more = copy.deepcopy(t['elements'])
-                    for e in more:
-                        for v in e['faces'].values(): v['texture'] = '#t_' + v['texture'][1:]
-                    save(f'fit_{s}_{pre}_legl', dict(m, textures={k: makeup(A, who, v) for k, v in both.items()}), copy.deepcopy(m['elements']) + more, tx)
-                for sd in 'r':
+                # (the owner: "followers can still change shoes and socks or go barefoot in all their outfit variants": so whatever of her feet can be seen in anything she puts on is made up as well)   # [feet]
+                for f in sorted(glob.glob(A + f'items/*_{pre}_leg[rl].json')):
+                    q = os.path.basename(f)[:-5]
+                    if q.startswith(('fit', 'pj')): continue
+                    t = open(f).read(); refs = set(re.findall(r'bm:item/(\w+)', t)); did = False
+                    for ref in refs:
+                        if not have(ref): continue
+                        m0 = rd(ref)
+                        if any('skin' in v for v in m0.get('textures', {}).values()):
+                            did = True; m0['textures'] = {k: makeup(A, who, v) for k, v in m0['textures'].items()}; json.dump(m0, open(A + f'models/item/ha_{ref}.json', 'w'), separators=(',', ':')); t = t.replace(f'"bm:item/{ref}"', f'"bm:item/ha_{ref}"'); n += 1
+                    if did: open(A + f'items/fit_ha_{q}.json', 'w').write(t)
+                # (the owner: "Zombie Emma should be missing a shoe/socks on one foot", "Emma's barefoot in zombie costume should still show anklets and polish if she has them": it IS her bare foot, painted or not by its fourth flag: Barefoot.lone)   # [feet]
+                if who == 'emma' and all(os.path.exists(A + f'items/fit_ha_{x}_em_legl.json') for x in ('polish', 'unshod')):  # [feet]
+                    pol, un = (json.load(open(A + f'items/fit_ha_{x}_em_legl.json'))['model'] for x in ('polish', 'unshod')); json.dump({'model': {'type': 'minecraft:condition', 'property': 'minecraft:custom_model_data', 'index': 3, 'on_true': pol, 'on_false': un}}, open(A + 'items/fit_ha_em_legl.json', 'w'), separators=(',', ':'))  # [feet]
+                for sd in 'r' if who == 'emma' else 'rl':
                     m = rd(f"{w['leg']}_leg{sd}"); th = max((e for e in m['elements'] if e['to'][1] - e['from'][1] > 2), key=lambda e: e['to'][1]); c = th['from'] + th['to']; lo = min(e['from'][1] for e in m['elements'] if e['to'][1] - e['from'][1] > 2 and abs((e['from'][0] + e['to'][0]) / 2 - (c[0] + c[3]) / 2) < 1); save(f'fitl_{s}_{pre}_leg{sd}', m, [box((c[0] - .12, lo, c[2] - .12), (c[3] + .12, c[4] - .1, c[5] + .12), 'sk', None, (0, 16))], tx)
             if s == 'qu':                                       # (a crown of her own, small, whatever face she's pulling)
                 for f in glob.glob(A + 'models/item/em_head*.json'):

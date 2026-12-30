@@ -132,7 +132,7 @@ public final class Outfits {
 	/** by the real world's calendar */
 	private static String month() { return switch (java.time.LocalDate.now().getMonthValue()) { case 3, 4, 5 -> "sp"; case 6, 7, 8 -> "su"; case 9, 10, 11 -> "au"; default -> "wi"; }; }
 	/** (Footwear) how much likelier open toes are with it: "open-toed would be rarer [in] an autumn biome, but still possible" */
-	static double toes(String owner, String key) { return switch (worn(owner, key)) { case "au" -> 0.4; case "cs" -> 0.2; case "wi", "xm", "tg", "ha" -> 0; default -> 1; }; }
+	static double toes(String owner, String key) { return switch (worn(owner, key)) { case "au" -> 0.4; case "cs" -> 0.2; case "wi" -> 0; default -> 1; }; }
 	static String now(Entity f) { return f instanceof TamableAnimal t ? WORN.getOrDefault(t, "") : ""; }
 	static void stopping() { Fits.stopping(); STOOD.clear(); ABOARD.clear(); for (Props.Prop p : LEGS.values()) p.discard(); LEGS.clear(); WORN.clear(); WANT.clear(); TURN.clear(); LAST.clear(); }
 
@@ -142,7 +142,7 @@ public final class Outfits {
 		for (Life.S st : List.copyOf(Life.STATES.values())) if (st.r.key.equals(key) && owner.equals(who(st))) { WANT.remove(st.f); String now = pick(st, owner); if (!now.equals(WORN.getOrDefault(st.f, "")) && st.lying == 0) turn(st, now); }
 		if (!s.isEmpty() && !s.equals("cal") && !s.equals("rnd")) LAST.put(owner + "|" + key, s.equals("own") ? "" : s);
 	}
-	private static String who(Life.S st) { for (Rooms.Live l : Rooms.LIVE.values()) if (l.host == st.f) return l.r.owner; return st.owner == null ? null : st.owner.getUUID().toString(); }
+	static String who(Life.S st) { for (Rooms.Live l : Rooms.LIVE.values()) if (l.host == st.f) return l.r.owner; return st.owner == null ? null : st.owner.getUUID().toString(); }
 
 	/** 4.4f, the owner: "High y-levels should activate winter clothing": up where a mountain has its snow, whatever grows at the foot of it */
 	static boolean high(ServerLevel lv, net.minecraft.core.BlockPos at) { return lv.dimension() == net.minecraft.world.level.Level.OVERWORLD && at.getY() >= lv.getSeaLevel() + 77; }
@@ -299,8 +299,11 @@ public final class Outfits {
 		if (p.startsWith("relax_le_head")) return;                       // (a hat on, or off for bed: no helmet, whichever)
 		if (p.contains("le_leg") && !p.startsWith("le_leg") && !p.startsWith("fit_")) return;      // (Leo's legs are his own, boots and all, but not when he has his shoes off)
 		String to = s.isEmpty() ? "" : cut(d, s, "fit_"), leg = s.isEmpty() ? "" : cut(d, s, "fitl_");
+		// (5.4, the owner: "followers can still change shoes and socks or go barefoot ... in all their outfit variants": so it's whatever's on that foot now, made up; and her own shoe is only gone from one of them)
+		if (s.equals("ha") && (p.contains("em_leg") || p.contains("pq_leg"))) { String on = p.startsWith("fit_ha_") ? p.substring(7) : p; if (on.startsWith("em_leg") || on.startsWith("pq_leg")) on = on.substring(0, 7); to = Seat.has("fit_ha_" + on) ? "fit_ha_" + on : ""; if (!on.startsWith("em_leg") && !on.startsWith("pq_leg") && !to.isEmpty()) leg = ""; if (on.startsWith("em_legl")) leg = ""; }
 		if (!to.isEmpty()) { if (!p.equals(to)) Seat.over(d, to); }
 		else if (p.startsWith("fit_")) Seat.back(d, p.substring(7));
+		if (to.equals("fit_ha_em_legl") && Life.now % 20 == 3) for (var e : WORN.keySet()) if (e != null && Bodies.of(e) instanceof Bodies.Body b && b.parts.contains(d) && Life.STATES.get(e) instanceof Life.S st) { Barefoot.lone(d, who(st), "emma"); break; }   // [feet]
 		Props.Prop had = LEGS.get(d);
 		if (had != null && (leg.isEmpty() || !leg.equals(had.tag))) { LEGS.remove(d); had.discard(); had = null; }
 		if (leg.isEmpty() || had != null || !(d.level() instanceof ServerLevel lv)) return;

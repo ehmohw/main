@@ -8,6 +8,9 @@
 # sh.bold: the same, once it's been at it for days (RoomShoes.BOLD): brighter, softer, or two of them turn about: name #rrggbb #rrggbb   sh.show: come and see   sh.own: it's got itself some gold (RoomShoes.OWN)
 # sh.colors: what they'd paint their toenails, by name, and the color: name #rrggbb
 @emma
+sh.puddle: Rain puddles are just tiny oceans that FELL! | SPLASH! Got you! ...Okay, I got me.
+sh.lush: It's like the cave grew a carpet, just for toes! | Moss is the best floor. I've decided. It's official.
+sh.spring: It's WARM! Who left the bath running? | Ohhh. My toes are never leaving. You'll have to visit them.
 sh.wsock: I hate wet socks, ugh! | Squish, squish, squish... this is the WORST!
 sh.ssock: I have sand all in my socks... it is SO itchy! | How did the whole beach get inside my socks?!
 sh.tmoss: Moss feels so soft on my feet! | Ooh, like a fluffy green carpet!
@@ -71,6 +74,9 @@ sh.warm: Ooh, a heated mat! I'm claiming this whole square! | Toasty floor! Nobo
 sh.sore: Phew! Off come the shoes! My arches have been waiting ALL day for this! | Finally home! Time to kick these off and rest my feet!
 sh.stub: OW! Who put that right there?! ...Okay, I did. Ow ow ow! | Ouch! My poor pinky toe! I need a tiny bandage!
 @celi
+sh.puddle: Nobody saw that. Puddle? What puddle? | Fine. ONE puddle. Then boots.
+sh.lush: Ground's soft. Five minutes, then I check the perimeter. | Feels strange without boots. Not bad strange.
+sh.spring: Hot water, cold air. All right, that's a good trick. | If anyone asks, I'm testing the temperature.
 sh.wsock: Great. Wet socks. My day just peaked. | Squelch. I am blaming you for this puddle.
 sh.ssock: Sand in my socks. Incredible. I love exfoliating by force. | Ugh, grit between every toe. Hate it.
 sh.tmoss: ...Okay, this moss is actually pretty nice. | Soft. Don't tell anyone I smiled about moss.
@@ -134,6 +140,9 @@ sh.warm: Heated mat. I don't need it, I'm just testing it. | Warm under the heel
 sh.sore: Ugh, boots off. We covered some ground today. | Finally. Arches are aching. Give me a minute.
 sh.stub: Ow! Who moved that?! ...Don't laugh. | Tsk. Stubbed my toe. Give me a bandage and shut up.
 @ava
+sh.puddle: I never got to do this as a girl. Somebody always had an umbrella. | Oh, it's cold! Again!
+sh.lush: Feel how soft it is, honey. Like the palace lawn, before anybody was up. | Let's stay a while. Everything's growing.
+sh.spring: Oh, that's heavenly. Come put your feet in, sweetie. | Warm water and good company. I don't need a thing.
 sh.wsock: Oh dear, soaked right through my socks... | Wet socks again! I'll need a dry pair soon.
 sh.ssock: Goodness, sand worked its way straight into my socks! | Shake, shake... it never all comes out, does it?
 sh.tmoss: Oh, how lovely and soft this moss is! | Like walking on a garden cushion.
@@ -260,6 +269,9 @@ sh.warm: A warm floor! Somebody finally gets it! | Ohh, I could stand right here
 sh.sore: Long day. Even bare feet need a rest. | Phew! Feet up. Somebody bring me something grilled.
 sh.stub: OW! That table is KINDLING! | Stubbed it! Nobody laugh. I said NOBODY.
 @pearlq
+sh.puddle: A sailor's never above a puddle! HA! | That one's a whole harbor! Stand back!
+sh.lush: Softest deck I ever stood on! | No boots on the moss. Captain's orders.
+sh.spring: A hot spring! And I've been hauling KETTLES like a fool! | Ahhh. Tell the crew I've gone down with my feet.
 sh.wsock: Bah! Wet socks feel like dead jellyfish! | Squishy socks? That's mutiny against comfort!
 sh.ssock: Argh, I've got half a cove stuck in me socks! | Sand in the socks — worse than a leaky boot!
 sh.tmoss: Oooh, soft as kelp beds on a sunny day! | Now THIS is deck-worthy moss!

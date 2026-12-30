@@ -25,7 +25,7 @@ final class Practice {
 
 	static Plan find(ServerLevel lv, Rooms.Live l, Life.S st, String what) {
 		if (l.scan == null || !Dangers.has(l.r.key, what.equals("paint") ? "pn.do" : what.equals("darts") ? "tg.do" : "sp.do") || !what.equals("spar") && !Care.can(st)) return null;
-		Plan best = switch (what) { case "paint" -> paint(lv, l); case "darts" -> darts(lv, l); default -> spar(l); };
+		Plan best = switch (what) { case "paint" -> { Plan p = paint(lv, l); yield p != null ? p : Smudge.spot(lv, l); } case "darts" -> darts(lv, l); default -> spar(l); };
 		if (best != null) PLANS.put(l, best);
 		return best;
 	}

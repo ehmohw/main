@@ -26,7 +26,7 @@ final class Baking {
 	static String force = "";
 	private static final class Bake { boolean cookies, burnt; BlockPos oven; final Map<String, Props.Prop> on = new HashMap<>(); Rooms.Live carrier; int stage, hot; }
 	private static final Map<RoomLife.Party, Bake> ON = new HashMap<>();
-	static void stopping() { for (Bake b : ON.values()) clear(b); ON.clear(); force = ""; }
+	static void stopping() { for (Bake b : ON.values()) clear(b); ON.clear(); ROUND.clear(); KEPT.clear(); force = ""; }
 	private static void clear(Bake b) { for (Props.Prop q : b.on.values()) { Props.ALL.remove(q); q.discard(); } b.on.clear(); }
 	/** (RoomLife.over) */
 	static void over(RoomLife.Party p) { Bake b = ON.remove(p); if (b != null) clear(b); }
@@ -57,7 +57,7 @@ final class Baking {
 			}
 			case 1 -> {                                                                               // the flour. (it gets on people)
 				Life.gesture(who.host, "scribble", 40, -1); Duo.later(18, () -> { at(lv, who, top.add(0, 0.25, 0), "dust{color:[0.98,0.96,0.92],scale:1.1}", 0.12, 0.12, 0.01, 16); sound(who, "block.sand.place", 0.6, 1.5); });
-				if (Life.chance(HOPELESS.contains(who.r.key) ? 0.8 : 0.3)) Duo.later(44, () -> { if (who.host == null || who.host.isRemoved()) return; Life.at(who.host, "particle minecraft:dust{color:[0.98,0.96,0.92],scale:1.5} ~ ~1.3 ~ 0.25 0.25 0.25 0.02 34"); sound(who, "block.sand.break", 0.7, 1.2); Life.gesture(who.host, "sneeze", 28, -1); all(p, who, new String[] { "laugh" }, 34); say(near, who, "bk.flour"); });
+				if (Life.chance(HOPELESS.contains(who.r.key) ? 0.8 : 0.3)) Duo.later(44, () -> { if (who.host == null || who.host.isRemoved()) return; Life.at(who.host, "particle minecraft:dust{color:[0.98,0.96,0.92],scale:1.5} ~ ~1.3 ~ 0.25 0.25 0.25 0.02 34"); sound(who, "block.sand.break", 0.7, 1.2); Life.gesture(who.host, "sneeze", 28, -1); Smudge.get(w, "flour"); all(p, who, new String[] { "laugh" }, 34); say(near, who, "bk.flour"); });
 				b.stage = 2; p.next = Life.now + 130;
 			}
 			case 2 -> {                                                                               // three eggs, one after another
@@ -66,6 +66,7 @@ final class Baking {
 			}
 			case 3 -> {                                                                               // round and round, a turn each
 				take(b, "bowl"); if (!Care.holds(w, "dish", "bm:bake_bowl", yaw, 170)) { put(lv, b, "bowl", "bm:bake_bowl", top, 0.55, 20); Life.gesture(who.host, "scribble", 120, -1); }
+				if (Life.chance(0.3)) Smudge.get(w, "flour");
 				for (int n = 0; n < 6; n++) Duo.later(16 + n * 24, () -> { if (who.host != null && !who.host.isRemoved()) { sound(who, "block.honey_block.slide", 0.35, 1.3); Life.at(who.host, "particle minecraft:dust{color:[0.96,0.88,0.7],scale:0.6} ~ ~1 ~ 0.2 0.08 0.2 0.01 3"); } });
 				say(near, who, "bk.mix"); p.next = Life.now + 190; if (b.hot++ >= Math.min(2, p.who.size() - 1)) { b.stage = 4; b.hot = 0; }
 				Rooms.Live lick = turn(p, p.step + 1); if (lick != who && Life.chance(0.6)) Duo.later(110, () -> { if (lick.host != null && !lick.host.isRemoved()) { Life.gesture(lick.host, "sip", 40, -1); sound(lick, "entity.generic.eat", 0.3, 1.4); } });
@@ -93,10 +94,67 @@ final class Baking {
 				for (Rooms.Live l : p.who) if (Life.STATES.get(l.host) instanceof Life.S st) { if (!paws(l) && !Care.holds(st, "bite", b.cookies ? "minecraft:cookie" : "bm:bake_slice", Care.toward(l.host.position(), p.mid), 260)) RoomLife.hold(l, b.cookies ? "minecraft:cookie" : "bm:bake_slice", 240, "sip", false); Hearts.feel(st, 3); }
 				if (!b.cookies) put(lv, b, "tin", "bm:bake_cake_3", top, 0.7, 0);
 				if (near != null) { Town.House h = Town.of(near.getUUID()); say(near, p.host, "bk.done"); if (near.getUUID().equals(UUID.fromString(p.host.r.owner)) && near.distanceTo(p.host.host) < 9 && h.did.getOrDefault("baked", -1L) != Ties.today()) { h.did.put("baked", Ties.today()); Life.give(near, b.cookies ? new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.COOKIE, 3) : new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.CAKE)); near.sendOverlayMessage(net.minecraft.network.chat.Component.literal(p.host.info().name() + " saved you " + (b.cookies ? "some cookies." : "a cake.")).withColor(0xFFD8A0)); } }
-				b.stage = 8; p.next = Life.now + 280;
+				share(lv, p, b.cookies); b.stage = 8; p.next = Life.now + 280;
 			}
 			default -> { return false; }
 		}
 		return true;
+	}
+
+	// ---------------------------------------------------------------- 5.4, the owner: "Allow them to gift the baked good to you or their neighbors"
+	private static final Map<Rooms.Live, String[]> ROUND = new HashMap<>();       // (who's taking some round: whose room, what)
+	private static final Map<UUID, String[]> KEPT = new HashMap<>();              // (some kept for you, if you weren't there: by whom, what)
+	private static void share(ServerLevel lv, RoomLife.Party p, boolean cookies) {
+		UUID me = UUID.fromString(p.host.r.owner); Town.House h = Town.of(me); String what = cookies ? "cookies" : "cake";
+		if (h.did.getOrDefault("baked", -1L) != Ties.today()) KEPT.put(me, new String[] { p.host.r.key, what });
+		List<Rooms.Live> who = new ArrayList<>(p.who);
+		Duo.later(420, () -> { for (Rooms.Live l : who) if (take(lv, l, who, cookies)) return; });
+	}
+	private static boolean take(ServerLevel lv, Rooms.Live l, List<Rooms.Live> who, boolean cookies) {
+		if (l.host == null || paws(l) || l.visiting != null || !(Life.STATES.get(l.host) instanceof Life.S st) || !Duo.able(st)) return false;
+		List<Rooms.Live> to = new ArrayList<>(Rooms.LIVE.values()); java.util.Collections.shuffle(to); to.sort(java.util.Comparator.comparing(who::contains));       // (somebody who wasn't there, for choice)
+		for (Rooms.Live o : to) {
+			if (o == l || o.host == null || !o.r.owner.equals(l.r.owner) || o.r.key.equals(l.r.key) || !Town.near(l, o) || Ties.out(UUID.fromString(l.r.owner), l.r.key, o.r.key)) continue;
+			// (somebody it shares a room with, who missed it: only across the floor)
+			if (l.scan != null && l.scan.cells.contains(o.host.blockPosition())) {
+				if (who.contains(o) && who.size() > 1 || !(Life.STATES.get(o.host) instanceof Life.S os) || !Duo.able(os)) continue;
+				ROUND.put(l, new String[] { o.id, cookies ? "cookies" : "cake" }); Life.go(st, o.host, 1.3, 0.6); RoomLife.hold(l, cookies ? "bm:bake_tray_2" : "bm:bake_cake_3", 300, "", false); Duo.later(90, () -> in(l, o));
+				if (net.fabricmc.loader.api.FabricLoader.getInstance().isDevelopmentEnvironment()) net.blackmarket.companion.BMCompanion.LOG.info("BAKED {} hands {} to {}", l.r.key, cookies ? "cookies" : "cake", o.r.key); return true;
+			}
+			boolean y; Town.asking = true; try { y = Rooms.callOn(lv, l, st, null, o); } finally { Town.asking = false; }
+			if (!y) continue;
+			ROUND.put(l, new String[] { o.id, cookies ? "cookies" : "cake" }); Duo.later(1, () -> { if (l.host != null) RoomLife.hold(l, cookies ? "bm:bake_tray_2" : "bm:bake_cake_3", 1200, "", false); });
+			if (net.fabricmc.loader.api.FabricLoader.getInstance().isDevelopmentEnvironment()) net.blackmarket.companion.BMCompanion.LOG.info("BAKED {} takes {} to {}", l.r.key, cookies ? "cookies" : "cake", o.r.key);
+			return true;
+		}
+		return false;
+	}
+	/** (Town, a command) somebody goes round with some now */
+	static boolean give(ServerLevel lv, List<Rooms.Live> home) { for (Rooms.Live l : home) if (BAKERS.contains(l.r.key) && take(lv, l, List.of(l), Life.chance(0.5))) return true; return false; }
+	/** (Rooms.visit, as it comes in) */
+	static void in(Rooms.Live l, Rooms.Live o) {
+		String[] g = ROUND.remove(l); if (g == null || !g[0].equals(o.id) || l.host == null || o.host == null) return; Props.Prop x = l.prop;
+		ServerPlayer near = l.host.level().getNearestPlayer(l.host, 16) instanceof ServerPlayer q ? q : null;
+		if (near != null && Dangers.has(l.r.key, "bk.gift")) RoomDays.owe(near, l.host, l.r.key, null, "happy", Rooms.with(Dangers.word(l.r.key, "bk.gift"), "{what}", g[1].equals("cake") ? "cake" : "cookies"));
+		Duo.later(80, () -> {
+			if (o.host == null || l.host == null) return;
+			if (x != null && !x.done && x == l.prop) { Props.give(x, o.host, new Vec3(0, o.host.getBbHeight() * 0.7, 0.45)); x.dur = Life.now - x.t0 + 100; l.prop = null; }
+			Life.particles(o.host, "minecraft:heart", 4); Life.gesture(o.host, "cheer", 30, -1); if (near != null && Dangers.has(o.r.key, "bk.thanks")) RoomDays.owe(near, o.host, o.r.key, "bk.thanks", "happy");
+			if (Life.STATES.get(l.host) instanceof Life.S a && Life.STATES.get(o.host) instanceof Life.S b) Ties.closer(UUID.fromString(o.r.owner), a, b, 10);
+		});
+	}
+	/** (Life, each tick) there's some put by for you, the next time you're about */
+	static void saved() {
+		if (Life.now % 20 != 6 || KEPT.isEmpty() || Life.server == null) return;
+		KEPT.entrySet().removeIf(e -> {
+			ServerPlayer p = Life.server.getPlayerList().getPlayer(e.getKey()); if (p == null || p.isSpectator()) return false; Town.House h = Town.of(e.getKey()); if (h.did.getOrDefault("baked", -1L) == Ties.today()) return true;
+			for (Rooms.Live l : Rooms.LIVE.values()) {
+				if (l.host == null || !l.r.key.equals(e.getValue()[0]) || !l.r.owner.equals(p.getUUID().toString()) || l.host.level() != p.level() || l.host.distanceTo(p) > 6 || l.visiting != null || !(Life.STATES.get(l.host) instanceof Life.S st) || !Duo.able(st) || Chatter.hushed(p)) continue;
+				boolean cookies = e.getValue()[1].equals("cookies"); h.did.put("baked", Ties.today()); st.lookId = p.getId(); st.lookUntil = Life.now + 80; Life.gesture(l.host, "wave", 26, p.getId());
+				Life.give(p, cookies ? new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.COOKIE, 3) : new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.CAKE));
+				p.sendOverlayMessage(net.minecraft.network.chat.Component.literal(l.info().name() + " saved you " + (cookies ? "some cookies." : "a cake.")).withColor(0xFFD8A0)); if (Dangers.has(l.r.key, "bk.saved")) RoomDays.owe(p, l.host, l.r.key, "bk.saved", "happy"); Hearts.feel(st, 4); return true;
+			}
+			return false;
+		});
 	}
 }

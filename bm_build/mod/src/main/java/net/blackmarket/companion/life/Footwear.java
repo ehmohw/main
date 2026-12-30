@@ -285,6 +285,8 @@ public final class Footwear {
 			return "socks".equals(lm) ? "__socks" : "shoes".equals(lm) && !sh.isEmpty() ? sh : "__bare";
 		}
 		if (RoomShoes.disabled() || !RoomShoes.hasRack(who, key) && Barefoot.isMaleFoot(who, key)) return "";
+		// (5.4, the owner: "if shoes are locked to flip flops, but outfits are set to dynamic... Will followers keep their flip flops in any outfit": yes, and wherever they are. A lock's a lock)
+		if (RoomShoes.footLocked(who, key) && Rooms.fieldMode(who, key) == Rooms.FM_SMART) { String lm = RoomShoes.footLockState(who, key), sh = RoomShoes.footLockShoe(who, key); if ("bare".equals(lm)) return "__bare"; if ("socks".equals(lm)) return "__socks"; if ("shoes".equals(lm)) return sh == null ? "" : sh; }
 		int fm = Rooms.fieldMode(who, key);
 		if (fm == Rooms.FM_MANUAL || fm == Rooms.FM_OFF || Rooms.keeps(who, key, "shoes")) return fm != Rooms.FM_OFF ? RoomShoes.data.worn.getOrDefault(who + "|" + key, "") : "";
 		if (!RoomShoes.disabled() && ownRoom(lv, f, who, key) != null) {
@@ -299,6 +301,7 @@ public final class Footwear {
 			return pick == 0 ? "__bare" : pick == 1 ? "__socks" : "slipper";
 		}
 		OWN_ROOM_PICK.remove(f.getUUID());
+		if (!HANDED_OVERRIDE.containsKey(who + "|" + key)) { String w = FootSpa.whim(f); if (w != null) return w; }      // (5.4: a pool, puddles, a fire: FootSpa.whims)
 		FieldSwap fs = FIELD_SWAPS.get(f.getUUID());
 		// Beach flip-flop guard: if already wearing flip-flops, never trigger a redundant swap when entering a beach biome.
 		String sk = smartKind(lv, f.blockPosition(), who, key);
@@ -1058,8 +1061,8 @@ public final class Footwear {
 			boolean first = d.day < 0; d.day = Ties.today(); if (d.next < Life.now) d.next = Life.now + 200 + Rooms.rnd(600);
 			float heat = heat(lv, f.blockPosition()); double socks = heat < 0.3 ? 0.85 : heat > 1.2 ? 0.2 : 0.55;
 			int g = grime(l.r.owner, l.r.key);
-			if (!Barefoot.isMaleFoot(l.r.owner, l.r.key) && Outfits.sea(l.r.key)) socks = Outfits.lounging(f) ? 0.08 : socks * 0.4;
-			d.want = on != null && Outfits.sea(l.r.key) && !Life.chance(0.12) ? null : on != null && g < 2 && Life.chance(first ? 0.75 : g == 0 ? 0.6 : 0.35) ? on : !Barefoot.isMaleFoot(l.r.owner, l.r.key) && !Life.chance(socks) ? null : pick(lv, l, on);
+			if (!Barefoot.isMaleFoot(l.r.owner, l.r.key) && Outfits.sea(l.r.key)) socks = Outfits.lounging(f) ? 0.2 : socks * 0.5;      // (5.4, the owner: "ensure they still wear socks a bit at home")
+			d.want = on != null && Outfits.sea(l.r.key) && !Life.chance(0.3) ? null : on != null && g < 2 && Life.chance(first ? 0.75 : g == 0 ? 0.6 : 0.35) ? on : !Barefoot.isMaleFoot(l.r.owner, l.r.key) && !Life.chance(socks) ? null : pick(lv, l, on);
 			String id = l.r.owner + "|" + l.r.key; if (l.r.key.equals("keeper") && !RoomShoes.data.open.contains(id)) d.want = null;      // (hers come with the leather)
 			if (!first && RoomShoes.data.open.contains(id)) { choose(id); Barefoot.reshoe(f); }                                             // (and another pair, on the rack for when it goes out)
 		}

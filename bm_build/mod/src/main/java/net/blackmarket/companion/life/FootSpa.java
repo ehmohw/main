@@ -40,7 +40,7 @@ final class FootSpa {
 	private static final class Scent { String kind; int until; }
 	private static final Map<BlockPos, Scent> SCENTS = new HashMap<>();
 
-	private enum Mode { SOAK, TOWEL, PIER, FIRE }
+	private enum Mode { SOAK, TOWEL, PIER, FIRE, REST }
 	private static final class Session {
 		Life.S st; Rooms.Live live; Mode mode; BlockPos seat, focus; Vec3 spot; float yaw;
 		int since = Life.now, until, phase; boolean hot, cold; String scent = "";
@@ -202,10 +202,11 @@ final class FootSpa {
 
 		// Outdoor pier-dangling & campfire warming while paused barefoot outdoors
 		if (Life.now % 60 == 23) scanOutdoors();
+		if (Life.now % 40 == 9) whims();
 
 		for (Session s : List.copyOf(ACTIVE.values())) {
 			TamableAnimal f = s.st.f;
-			if (f.isRemoved() || !f.isAlive() || !(f.level() instanceof ServerLevel lv) || f.getTarget() != null || s.st.lying != 0 || !Barefoot.off(f) || !Barefoot.bare(f)) {
+			if (f.isRemoved() || !f.isAlive() || !(f.level() instanceof ServerLevel lv) || f.getTarget() != null || s.st.lying != 0 || !feet(f)) {
 				finish(s, false); continue;
 			}
 			// Phase 0: walking to seat/spot
@@ -222,6 +223,7 @@ final class FootSpa {
 				Life.hold(s.st, s.yaw, Math.max(80, s.until - Life.now));
 				SitPose.Rig rig = rigOf(s.st);
 				if (s.mode == Mode.FIRE && rig != null) Life.gesture(f, ShoePose.name("firewarm", rig), s.until - Life.now, -1);
+				else if (s.mode == Mode.REST && rig != null) Life.gesture(f, ShoePose.name("rest", rig), s.until - Life.now, -1);
 				else Life.gesture(f, "sit", s.until - Life.now, -1);
 				Barefoot.wiggle(f, 3, ShoePose.MODE_NORMAL);
 				sayStart(lv, s);
@@ -293,12 +295,13 @@ final class FootSpa {
 		for (Life.S st : Life.STATES.values()) {
 			TamableAnimal f = st.f;
 			if (f.isRemoved() || !f.isAlive() || !(f.level() instanceof ServerLevel lv)) continue;
-			if (!Barefoot.goes(st.r.key) || Barefoot.isMaleFoot(Footwear.who(st), st.r.key) || !Barefoot.off(f) || !Barefoot.bare(f) || Barefoot.posed(f)) continue;
+			if (!Barefoot.goes(st.r.key) || Barefoot.isMaleFoot(Footwear.who(st), st.r.key) || !feet(f) || Barefoot.posed(f) || Footwear.swapping(f) || WHIMS.get(f) instanceof Whim w && w.play) continue;
 			if (ACTIVE.containsKey(f) || Duo.live(st) != null || !Life.free(st) || st.lying != 0) continue;
 			if (Life.now < COOL.getOrDefault(f, 0)) continue;
 			BlockPos pos = f.blockPosition();
 			// Check nearby pier/dock ledge next to water OR lit campfire
-			for (int dx = -4; dx <= 4; dx++) for (int dz = -4; dz <= 4; dz++) {
+			int far = WHIMS.containsKey(f) ? 6 : 4;
+			for (int dx = -far; dx <= far; dx++) for (int dz = -far; dz <= far; dz++) {
 				BlockPos p = pos.offset(dx, 0, dz);
 				BlockState bs = lv.getBlockState(p);
 				if (bs.getBlock() instanceof CampfireBlock && bs.getValue(CampfireBlock.LIT) && (lv.isDarkOutside() || lv.getBiome(pos).value().getBaseTemperature() < 0.65f)) {
@@ -310,6 +313,12 @@ final class FootSpa {
 						}
 					}
 				}
+				// (5.4: any bank will do: on the edge of it, with the water a step down)
+				BlockPos u = p.below();
+				if (WHIMS.containsKey(f) && bs.getCollisionShape(lv, p).isEmpty() && bs.getFluidState().isEmpty() && lv.getBlockState(u).isFaceSturdy(lv, u, Direction.UP) && !taken(p, f)) for (Direction d : Direction.Plane.HORIZONTAL) if (lv.getFluidState(u.relative(d)).is(FluidTags.WATER) && lv.getFluidState(p.relative(d)).isEmpty() && lv.getBlockState(p.relative(d)).getCollisionShape(lv, p.relative(d)).isEmpty()) {
+					begin(lv, null, st, Mode.PIER, p.immutable(), u.relative(d).immutable(), spring(lv, u.relative(d)), false);
+					ACTIVE.get(f).spot = Vec3.atBottomCenterOf(p).add(d.getStepX() * 0.3, 0, d.getStepZ() * 0.3); return;
+				}
 				if ((seatBlock(bs) || bs.is(net.minecraft.tags.BlockTags.PLANKS)) && lv.getBlockState(p.above()).isAir() && !taken(p, f)) {
 					for (Direction d : Direction.Plane.HORIZONTAL) {
 						BlockPos w = p.relative(d);
@@ -320,6 +329,7 @@ final class FootSpa {
 					}
 				}
 			}
+			if (WHIMS.get(f) instanceof Whim w && w.why.equals("lush") && lv.getBlockState(pos.below()).isFaceSturdy(lv, pos.below(), Direction.UP)) { begin(lv, null, st, Mode.REST, pos.immutable(), pos.relative(Direction.from2DDataValue(Rooms.rnd(4))).immutable(), false, false); return; }
 		}
 	}
 
@@ -332,8 +342,9 @@ final class FootSpa {
 				: s.hot ? Barefoot.word(key, "sh.soak_hot")
 				: s.cold ? Barefoot.word(key, "sh.soak_cold")
 				: Barefoot.word(key, "sh.soak");
-			case PIER -> Barefoot.word(key, "sh.pier");
+			case PIER -> Barefoot.word(key, s.hot ? "sh.spring" : "sh.pier");
 			case FIRE -> Barefoot.word(key, "sh.firewarm");
+			case REST -> Barefoot.word(key, "sh.lush");
 			default -> null;
 		};
 		if (line != null && !line.isEmpty()) Words.say(near, s.st.f, line, Chatter.Kind.REACT, "happy", "");
@@ -367,6 +378,68 @@ final class FootSpa {
 		if (l == who && l.host.level() instanceof ServerLevel lv && lv.getNearestPlayer(l.host, 16) instanceof ServerPlayer sp && !Chatter.hushed(sp)) {
 			String line = Barefoot.word(l.r.key, "sh.pedi");
 			if (line != null && !line.isEmpty()) Words.say(sp, l.host, line, Chatter.Kind.REACT, "happy", "");
+		}
+	}
+
+	// ------------------------------------------------------------------------------------------------------------------- 5.4: what's here
+	/* The owner: "Add certain environmental triggers that may cause a follower in the field to go barefoot or switch to open toed shoes, even if the biome doesn't normally call for it. Such as a lush cave biome triggering barefoot lounging or
+	 * resting feet in the water. Or a body of water in an autumn biome. Or playing barefoot in rain puddles. Or putting feet in a warm spring or by a campfire in a cold biome. For the Royals ... they may find more reasons ... Celi may rarely".
+	 * It's a notion one of them takes, now and then, where you've stopped: Footwear changes them (their own way: sat down, shoes set by), this finds something to do with it, and it's over as you move on. Never over a lock, or a pair you handed them. */
+	private static final class Whim { final String why, wear; final BlockPos at; final boolean play; final int since = Life.now; int until, next; Whim(String why, String wear, BlockPos at) { this.why = why; this.wear = wear; this.at = at; play = why.equals("rain"); until = Life.now + 1500 + Rooms.rnd(1500); } }
+	private static final Map<TamableAnimal, Whim> WHIMS = new WeakHashMap<>();
+	private static final Map<String, Integer> THOUGHT = new HashMap<>();          // (owner|key|why: when it last crossed their mind)
+	static String whim(TamableAnimal f) { Whim w = WHIMS.get(f); return w == null ? null : w.wear; }
+	private static boolean feet(TamableAnimal f) { return Barefoot.off(f) ? Barefoot.bare(f) : Footwear.isFieldBare(f); }
+	private static boolean spring(ServerLevel lv, BlockPos w) { for (int i = 0; i < 4; i++) { BlockState b = lv.getBlockState(w.below(i)); if (hotUnder(b)) return true; if (b.getFluidState().isEmpty()) return false; } return false; }
+	/** what there is hereabouts to take your shoes off for: "" for nothing */
+	private static String why(ServerLevel lv, TamableAnimal f, String key) {
+		BlockPos at = f.blockPosition(); if (lv.dimension() != net.minecraft.world.level.Level.OVERWORLD) return "";
+		String biome = lv.getBiome(at).unwrapKey().map(k -> k.identifier().getPath()).orElse(""); float temp = Outfits.high(lv, at) ? 0 : lv.getBiome(at).value().getBaseTemperature();
+		if (biome.contains("deep_dark")) return "";
+		boolean fire = false, warm = false, water = false;
+		for (BlockPos b : BlockPos.betweenClosed(at.offset(-5, -1, -5), at.offset(5, 1, 5))) {
+			BlockState s = lv.getBlockState(b);
+			if (s.getBlock() instanceof CampfireBlock && s.getValue(CampfireBlock.LIT)) fire = true;
+			else if (s.getFluidState().is(FluidTags.WATER) && lv.getBlockState(b.above()).isAir()) { water = true; if (!warm) warm = spring(lv, b); }
+		}
+		if (warm) return "spring";
+		if (fire && (temp < 0.65f || lv.isDarkOutside())) return "fire";
+		if (biome.contains("lush_caves")) return "lush";
+		if (lv.isRaining() && !lv.isThundering() && temp > 0.3f && Moments.exposedToRain(lv, at)) return "rain";
+		if (water && !lv.isRaining() && temp > 0.3f && lv.getBrightness(net.minecraft.world.level.LightLayer.SKY, at.above()) > 8) return biome.contains("dappled") || biome.contains("swamp") || temp < 0.65f ? "pond" : "water";
+		return "";
+	}
+	private static int odds(String key, String why) {
+		if (key.equals("celi")) return why.equals("rain") ? 5 : why.equals("spring") || why.equals("lush") ? 18 : 11;            // ("Don't completely restrict her")
+		if (key.equals("ashur") || key.equals("keeper")) return 0;                                                               // (barefoot already; and hers are for home and the beach)
+		return Outfits.sea(key) ? why.equals("rain") ? 45 : 65 : why.equals("rain") ? 20 : 32;
+	}
+	private static void whims() {
+		for (Life.S st : List.copyOf(Life.STATES.values())) {
+			TamableAnimal f = st.f; String key = st.r.key;
+			if (f.isRemoved() || !(f.level() instanceof ServerLevel lv) || st.owner == null || f.entityTags().contains(Rooms.PET) || !Barefoot.wearer(key)) continue;
+			String who = Footwear.who(st); if (who == null || Barefoot.isMaleFoot(who, key)) continue;
+			boolean fight = f.getTarget() != null; Whim w = WHIMS.get(f);
+			if (w != null) {
+				boolean over = fight || Life.now > w.until && !ACTIVE.containsKey(f) || st.owner.blockPosition().distSqr(w.at) > 16 * 16 || Life.hovering(f) || w.play && !lv.isRaining() || Rooms.dread(lv.getServer(), lv);
+				if (over) { WHIMS.remove(f); continue; }
+				if (w.play && feet(f) && !Footwear.swapping(f) && Life.now >= w.next && Life.free(st) && Moments.exposedToRain(lv, f.blockPosition())) {
+					w.next = Life.now + 90 + Rooms.rnd(160); Life.gesture(f, Rooms.rnd(3) == 0 ? "spin" : "hop", 20, -1); FootSteps.wet(f, 300, 5); Barefoot.wiggle(f, 2, ShoePose.MODE_NORMAL);
+					Duo.later(9, () -> { if (!f.isRemoved()) { Life.at(f, "particle minecraft:splash ~ ~0.1 ~ 0.45 0.05 0.45 0.1 30"); Life.at(f, "playsound minecraft:entity.generic.splash neutral @a[distance=..14] ~ ~ ~ 0.28 1.5"); } });
+					if (Rooms.rnd(4) == 0) { ServerPlayer p = st.owner; if (!Chatter.hushed(p)) Words.say(p, f, Barefoot.word(key, "sh.puddle"), Chatter.Kind.REACT, "happy", ""); }
+				}
+				continue;
+			}
+			if (fight || !Life.free(st) || st.lying != 0 || Life.hovering(f) || Barefoot.off(f) || Footwear.swapping(f) || Chatter.hushed(st.owner) || Rooms.dread(lv.getServer(), lv) || Rooms.fieldMode(who, key) != Rooms.FM_SMART || RoomShoes.footLocked(who, key) || Outfits.kingdom(lv, f.position())) continue;
+			Life.P pp = Life.PLAYERS.get(st.owner.getUUID()); if (pp == null || Life.now - pp.idleSince < 100 || f.distanceTo(st.owner) > 10) continue;                 // (you've stopped here)
+			String why = why(lv, f, key); if (why.isEmpty()) continue;
+			String id = who + "|" + key + "|" + why; if (Life.now < THOUGHT.getOrDefault(id, -1) && !Boolean.getBoolean("bmcompanion.whim")) continue;
+			boolean yes = ThreadLocalRandom.current().nextInt(100) < (Boolean.getBoolean("bmcompanion.whim") ? 100 : odds(key, why));
+			THOUGHT.put(id, Life.now + (yes ? 9000 : 2400) + Rooms.rnd(2400)); if (!yes) continue;
+			// (feet in the water, or in puddles, or up to a fire: bare. Else it may be only something airier)
+			String wear = !why.equals("rain") && !why.equals("fire") && Rooms.rnd(100) < 25 ? Rooms.rnd(3) == 0 ? "sandal" : "flip" : "__bare";
+			WHIMS.put(f, new Whim(why, wear, f.blockPosition().immutable())); if (wear.equals("__bare")) COOL.remove(f);
+			if (net.fabricmc.loader.api.FabricLoader.getInstance().isDevelopmentEnvironment()) net.blackmarket.companion.BMCompanion.LOG.info("WHIM {} {} {}", key, why, wear);
 		}
 	}
 }
