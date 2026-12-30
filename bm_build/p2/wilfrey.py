@@ -105,8 +105,7 @@ def generate(G):
         'particle minecraft:soul ~ ~1 ~ 0.5 1 0.5 0.04 40', 'particle minecraft:white_ash ~ ~2 ~ 1 1 1 0 40',
         'playsound minecraft:block.bell.resonate neutral @a[distance=..20] ~ ~ ~ 1 0.9',
         'playsound minecraft:item.armor.equip_netherite neutral @a[distance=..20] ~ ~ ~ 1 0.8',
-        'title @s times 10 60 15', title('@s', 'subtitle', T('"Lead on, friend. I will guard your back."', 'white', italic=True)),
-        title('@s', 'title', T('Wilfrey rises', '#f4f4f4', bold=True)),
+        # (7.1, the owner: "Can we skip the title display when I summon Wilfrey? Bit outdated")
         tellraw('@s', PREFIX + [T('Wilfrey follows and fights for you. Right-click him holding a weapon or armour to equip it (he hands back what it replaces); ', 'white'),
                                 T('empty-handed to make him hold or follow; sneak + right-click empty-handed to take everything back. ', 'gray'),
                                 T('Sneak + use the locket for his menu (and Send him home).', 'gray')])])

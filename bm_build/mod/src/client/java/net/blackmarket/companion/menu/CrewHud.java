@@ -65,6 +65,11 @@ public final class CrewHud {
 	// ---------------------------------------------------------------- settings (config/bmcompanion.properties)
 	// crewhud=on|off; crewhud.x / crewhud.y: where it sits, each 0..1 across the room the screen leaves it (0 left/top,
 	// 1 right/bottom - so a HUD at the bottom grows upwards, one on the right stays on screen); moved in CrewHudEditor
+	/** 7.1: a name too long for its place is said shorter ("The Hollow Statue": "Hollow Statue"), not cut off in the middle of a word */
+	private static String fits(net.minecraft.client.gui.Font f, String n, int w) {
+		if (f.width(n) <= w) return n; if (n.startsWith("The ")) n = n.substring(4); if (f.width(n) <= w) return n; if (n.startsWith("Gem of ")) return f.plainSubstrByWidth(n.substring(7), w);
+		int i = n.lastIndexOf(' '); if (i > 0 && f.width(n.substring(0, i)) <= w) { String a = n.substring(i + 1), b = n.substring(0, i); return f.width(a) <= w && (b.length() < 5 || b.startsWith("King") || b.startsWith("Pale") || b.startsWith("Golden") || b.startsWith("Hollow")) ? a : b; } return f.plainSubstrByWidth(n, w);
+	}
 	private static Path cfg() { return FabricLoader.getInstance().getConfigDir().resolve("bmcompanion.properties"); }
 	static final float DEF_X = 0f, DEF_Y = 0.45f;
 	private static Boolean shown;
@@ -171,7 +176,7 @@ public final class CrewHud {
 			// (name, state, mode, special)
 			int tx = x + 27;
 			int nameW = w - 29 - 30;
-			g.text(f, Component.literal(f.plainSubstrByWidth(c.name, nameW)), tx, ry + 2, 0xFF000000 | c.col, true);
+			g.text(f, Component.literal(fits(f, c.name, nameW)), tx, ry + 2, 0xFF000000 | c.col, true);
 			int ix = x + w - 30;
 			g.text(f, Component.literal(STATE[Math.max(0, Math.min(3, c.st))]), ix, ry + 2, c.ord ? 0xFFFF5A3A : STATE_COL[Math.max(0, Math.min(3, c.st))], true);
 			g.text(f, Component.literal(MODE[Math.max(0, Math.min(2, c.mode))]), ix + 10, ry + 2, MODE_COL[Math.max(0, Math.min(2, c.mode))], true);

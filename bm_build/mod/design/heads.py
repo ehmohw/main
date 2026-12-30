@@ -8,14 +8,14 @@ from PIL import Image, ImageFilter
 import render as R
 
 RP = 'out_p2/BlackMarket_RP'
-MODEL = {'emma': 'em_head', 'vivi': 'vv_head'}          # (6.4b, the owner: "Emma's UI portrait doesn't match her face much anymore": it was a doll from years ago. Her own head, as she wears it)
+MODEL = {'emma': 'em_head', 'vivi': 'vv_head', 'dragon': 'dmzo_head'}          # (6.4b, the owner: "Emma's UI portrait doesn't match her face much anymore": it was a doll from years ago. Her own head, as she wears it)
 VIEW = {'pxemma': 'back', 'pxcecil': 'back', 'pxleo': 'back', 'rex': (90, 10)}            # (their faces are on the other side)
 # who: (top, bottom, middle across) - shares of the whole doll's height and width
 CROP = {
     'apo': (0, .55, .5), 'ashur': (0, .52, .5), 'ava': (0, .52, .5), 'batty': (0, .62, .5), 'bender': (0, .66, .5), 'bloo': (0, .52, .5),
     'bones': (0, 1, .5), 'cairn': (.04, .62, .5), 'cake': (0, 1, .5), 'capshun': (0, .45, .5), 'cecil': (0, .62, .56), 'celi': (0, .52, .55),
     'chef': (0, .62, .5), 'count': (0, .85, .5), 'cursor': (0, 1, .5), 'demo': (.04, .48, .38), 'dennis': (0, .52, .5), 'don': (0, .42, .5),
-    'dragon': (0, .55, .5), 'dryad': (0, .58, .5), 'eggbert': (0, .75, .5), 'emma': (0, .8, .4), 'eraser': (0, .75, .5), 'ferro': (0, 1, .5),
+    'dragon': (0, 1, .5), 'dryad': (0, .58, .5), 'eggbert': (0, .75, .5), 'emma': (0, .8, .4), 'eraser': (0, .75, .5), 'ferro': (0, 1, .5),
     'fishy': (0, .6, .5), 'frog': (0, .6, .5), 'gdoodle': (0, .42, .5), 'gem': (.3, .99, .5), 'glitch': (.04, .75, .5), 'henry': (0, .7, .5),
     'inkblot': (0, 1, .5), 'keeper': (0, .5, .5), 'kettle': (0, .48, .5), 'knight': (.04, .6, .55), 'kw': (0, .5, .5), 'lantern': (0, .85, .5),
     'leo': (0, .4, .5), 'lightbringer': (0, .5, .5), 'mimic': (0, .6, .5), 'mireling': (0, .6, .5), 'neighbor': (0, .6, .5), 'nia': (0, .68, .5),
@@ -68,6 +68,18 @@ def icon(who, size=32):
     ring = Image.new('RGBA', (size, size), (0, 0, 0, 255)); ring.putalpha(al.filter(ImageFilter.MaxFilter(3)))
     ring.alpha_composite(out)
     return ring
+
+
+def chaos(size=32):
+    """7.1, the owner: "The Gem Of Chaos's icon isn't actually its head": the middle of the real one, with the eye in it"""
+    s = R.Scene(RP); s.display('bm:item/cx_figurine', pos=(0, 0, 0)); im = s.render('front', size=960, span=2.6, center=(0, 0, 0))
+    a = np.asarray(im if not isinstance(im, Image.Image) else im.convert('RGB')).astype(np.float32); a = a * 255 if a.max() <= 1.0 else a; a = a[..., :3]
+    m = np.abs(a - BG).sum(-1) > 12
+    for g in GRID: m &= ~(np.abs(a - g).sum(-1) < 3)
+    ys, xs = np.where(m); H = ys.max() - ys.min(); cy = ys.min() + int(H * .505); cx = (xs.min() + xs.max()) // 2; r = int(H * .185)
+    c = np.dstack([(a * 1.5).clip(0, 255), m * 255]).astype('uint8')[cy - r:cy + r, cx - r:cx + r]; t = Image.fromarray(c, 'RGBA').resize((size - 2, size - 2), Image.BOX); t.putalpha(t.split()[3].point(lambda v: 255 if v > 127 else 0))
+    e = Image.open(f'{RP}/assets/bm/textures/item/cx_eye_calm.png').convert('RGBA') if os.path.exists(f'{RP}/assets/bm/textures/item/cx_eye_calm.png') else None
+    out = Image.new('RGBA', (size, size)); out.alpha_composite(t, (1, 1)); ring = Image.new('RGBA', (size, size), (0, 0, 0, 255)); ring.putalpha(out.split()[3].filter(ImageFilter.MaxFilter(3))); ring.alpha_composite(out); return ring
 
 
 if __name__ == '__main__':

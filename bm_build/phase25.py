@@ -206,8 +206,7 @@ def generate(G):
         'tag @e[tag=bm.dn_new,distance=..3] remove bm.dn_new',
         'particle minecraft:happy_villager ~ ~0.5 ~ 0.5 0.4 0.5 0 15',
         'playsound minecraft:entity.wolf.ambient neutral @a[distance=..16] ~ ~ ~ 1 1.3',
-        'title @s times 10 50 15', title('@s', 'subtitle', T('Hand him a weapon or armour to equip him', 'gray', italic=True)),
-        title('@s', 'title', T('Donado is free!', '#e8d29a', bold=True)),
+        # (7.1: no title, as with Wilfrey)
         tellraw('@s', PREFIX + [T('Donado follows you, fights what you fight and defends you. ', '#e8d29a'),
                                 T('Right-click him holding a weapon or armour to equip it; empty-handed to make him wait or follow; ', 'gray'),
                                 T('sneak + right-click empty-handed to take your gear back. Feed him any meat to heal him.', 'gray')])])
