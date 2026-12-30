@@ -1,5 +1,6 @@
 """7.1: small things put right on finished models, whatever made them (gen_rp's, before the shadows are drawn from them; and on its own: python3 touchup.py).
   chef    his hair stopped short of his hat, all along his brow (the owner: "u can also see he is bald under his chef hat")
+  portraits  lit from in front, in the hotbar
   statue  the ghost showing through at the neck, the waist and under the cape: see-through strips on the outside of the armor ("his ghost peaks out glitched"). Its eyes stay."""
 import glob, json, os
 def _box(a, b, t, dx=0):
@@ -18,5 +19,11 @@ def apply(rp):
         bad = lambda e: any(x['texture'][1:] in k or 'sglim' in x['texture'] for x in e['faces'].values())
         if not k: continue
         j['elements'] = [e for e in j['elements'] if not bad(e)]; [j['textures'].pop(q) for q in k if q != 'particle']; json.dump(j, open(f, 'w'), separators=(',', ':')); n[1] += 1
-    return f'touchup: {n[0]} of the Chef, {n[1]} of the Statue'
+    p = 0
+    for f in glob.glob(M + 'portrait_*.json'):                    # (7.3, the owner: "Portrait hotbar icons look dark?": they were lit from the side, as a block is. A picture's lit from in front)
+        j = json.load(open(f)); j['gui_light'] = 'front'
+        for e in j['elements']:
+            if any(x['texture'] == '#face' for x in e['faces'].values()): e['shade'] = False
+        json.dump(j, open(f, 'w'), separators=(',', ':')); p += 1
+    return f'touchup: {n[0]} of the Chef, {n[1]} of the Statue, {p} portraits'
 if __name__ == '__main__': print(apply(os.path.dirname(os.path.abspath(__file__)) + '/out_p2/BlackMarket_RP'))
