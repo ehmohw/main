@@ -137,9 +137,16 @@ public final class Elites {
 
 	/** what they can't leave alone: a boss's own things, and holy ones */
 	private static boolean bait(ServerPlayer p) { if (Shadows.bait(p)) return true; for (EquipmentSlot e : EquipmentSlot.values()) { var cd = p.getItemBySlot(e).get(net.minecraft.core.component.DataComponents.CUSTOM_DATA); if (cd != null && cd.copyTag().contains("bm_angel")) return true; } return false; }
+	/** the owner: "Dread shadows can spawn in the nether, too. And Elite Vorn in the end. Only in hard mode and at the same rare rate": the End's their own sort of dark. Shadows' own clock, on hard mode, whether you've met the Vorn yet or not */
+	private static final Map<UUID, Integer> END = new HashMap<>();
+	private static void end(MinecraftServer s, ServerPlayer p, ServerLevel lv) {
+		if (!Shadows.hard(s)) return; int at = END.computeIfAbsent(p.getUUID(), k -> Life.now + 5000 + Rooms.rnd(7000)); if (Life.now < at) return;
+		if (!Duel.may(p) || p.isPassenger()) { END.put(p.getUUID(), Life.now + 200); return; } boolean up = rise(p, any(), true); if (up) Duel.came(p); END.put(p.getUUID(), Life.now + (up ? bait(p) ? 9000 + Rooms.rnd(9000) : 17000 + Rooms.rnd(15000) : 400));
+	}
 	/** (Life, each second, for each of you) */
 	static void look(MinecraftServer s, ServerPlayer p) {
-		if (p.isSpectator() || p.isCreative() || Shadows.score(s, "#vornmet", "bm.bm") < 1 || Shadows.score(s, "#sw_evorn", "bm.cfg") == 1 || !(p.level() instanceof ServerLevel lv) || lv.getDifficulty() == net.minecraft.world.Difficulty.PEACEFUL || lv.dimension() != Level.OVERWORLD || on(p) || Chatter.hushed(p) || Rooms.dread(s, lv) || Shadows.at(lv, p.blockPosition(), 64)) return;
+		if (p.isSpectator() || p.isCreative() || Shadows.score(s, "#sw_evorn", "bm.cfg") == 1 || !(p.level() instanceof ServerLevel lv) || lv.getDifficulty() == net.minecraft.world.Difficulty.PEACEFUL || on(p) || Chatter.hushed(p) || Shadows.at(lv, p.blockPosition(), 64)) return;
+		if (lv.dimension() == Level.END) { end(s, p, lv); return; } if (Shadows.score(s, "#vornmet", "bm.bm") < 1 || lv.dimension() != Level.OVERWORLD || Rooms.dread(s, lv)) return;
 		long t = s.overworld().getDefaultClockTime() % 24000L; boolean night = t > 13000 && t < 23000, sky = lv.canSeeSky(p.blockPosition().above()); double odds = 0;
 		if (Nightfall.which(s).equals("invasion") && sky) odds = .0045;
 		for (Entity e : Present.watched("bm.crash_seed")) if (e.level() == lv && e.entityTags().contains("bm.built") && e.distanceTo(p) < 40) odds = Math.max(odds, night ? .012 : t < 6000 ? .0012 : .0022);

@@ -89,7 +89,7 @@ public final class Shadows {
 		return b;
 	}
 	/** somewhere a thing like that could be: dark, and wild */
-	static boolean dark(ServerLevel lv, BlockPos b) { boolean over = lv.dimension() == net.minecraft.world.level.Level.OVERWORLD; if (!over && lv.dimension() != net.minecraft.world.level.Level.NETHER && lv.dimension() != net.minecraft.world.level.Level.END) return false; if (lv.getBrightness(LightLayer.BLOCK, b) > 5) return false; return !over || lv.getBrightness(LightLayer.SKY, b) < 4 || lv.isDarkOutside(); }
+	static boolean dark(ServerLevel lv, BlockPos b) { boolean over = lv.dimension() == net.minecraft.world.level.Level.OVERWORLD; if (!over && lv.dimension() != net.minecraft.world.level.Level.NETHER) return false; if (lv.getBrightness(LightLayer.BLOCK, b) > 5) return false; return !over || lv.getBrightness(LightLayer.SKY, b) < 4 || lv.isDarkOutside(); }
 
 	/** what'd draw one: a boss's crown on your head, or its armor, or what it fought with */
 	static boolean bait(ServerPlayer p) { for (net.minecraft.world.entity.EquipmentSlot e : net.minecraft.world.entity.EquipmentSlot.values()) { String id = ChaosGem.bmId(p.getItemBySlot(e)); if (id != null && (id.startsWith("apo") || id.startsWith("dread_") || id.startsWith("hollow_") || id.contains("sovereign") || id.contains("unbound") || id.equals("admiral_crown"))) return true; } return false; }

@@ -92,8 +92,20 @@ final class Duel {
 	 * @return 0: nobody's near. Over: so many ticks of somebody being too near. Under: it's time
 	 */
 	static int stir(ServerLevel lv, LivingEntity h, boolean poked, int was, int k, String says, int col) {
-		if (poked) return -1; if (k < 20) return 0; ServerPlayer q = nearest(lv, h, was > 0 ? 24 : 15); if (q == null) { if (was > 0) for (ServerPlayer o : lv.players()) if (o.distanceTo(h) < 44) o.sendOverlayMessage(Component.literal("It settles again.").withColor(0xB8B0C8)); return 0; }
+		if (poked) return -1; if (k < 20) return 0; boolean near = false, clear = false; for (ServerPlayer o : lv.players()) if (o.isAlive() && !o.isSpectator() && o.distanceTo(h) < (was > 0 ? 24 : 15)) { near = true; if (inView(o, h, was > 0)) { clear = true; break; } }
+		// (it starts for somebody who has it on their screen; once it has, looking away's no matter, but a wall is: it waits behind one, and settles in the end)
+		if (!clear) { if (near && was > 1) return was - 1; if (was > 0) for (ServerPlayer o : lv.players()) if (o.distanceTo(h) < 44) o.sendOverlayMessage(Component.literal("It settles again.").withColor(0xB8B0C8)); return 0; }
 		int n = was + 1; if (n >= 200) return -1; if (n % 10 == 1) for (ServerPlayer o : lv.players()) if (o.distanceTo(h) < 26) o.sendOverlayMessage(Component.literal(says + " " + (int) Math.ceil((200 - n) / 20.0) + "s").withColor(col).append(Component.literal("  Back away to leave it be.").withColor(0xC8C8C8))); return n;
+	}
+	/** the owner: "a player *must* be able to see a dread shadow/elite vorn in order for the countdown to begin. No activation when blocks are between them and eyesight is blocked. Glass included. I'm not saying the crosshair has to be on them. They just have to be on-screen": nothing solid from their eyes to its head, its middle or its shoulders (glass is solid; grass isn't), and, unless it's only a wall that matters, somewhere on the screen */
+	static boolean inView(ServerPlayer p, LivingEntity h, boolean anywhere) {
+		net.minecraft.world.phys.Vec3 e = p.getEyePosition(), look = p.getViewVector(1), side = new net.minecraft.world.phys.Vec3(h.getZ() - e.z, 0, e.x - h.getX()).normalize().scale(h.getBbWidth() * .45);
+		for (int i = 0; i < 4; i++) {
+			net.minecraft.world.phys.Vec3 t = h.position().add(0, h.getBbHeight() * (i == 0 ? .92 : .55), 0); if (i == 2) t = t.add(side); if (i == 3) t = t.subtract(side);
+			if (!anywhere && t.subtract(e).normalize().dot(look) < .62) continue;
+			if (p.level().clip(new net.minecraft.world.level.ClipContext(e, t, net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, p)).getType() == net.minecraft.world.phys.HitResult.Type.MISS) return true;
+		}
+		return false;
 	}
 	/** the server's behind, and is running its ticks one on top of another (never when it's been told to go faster) */
 	static boolean rushed(ServerLevel lv, long last) { return last != 0 && lv.tickRateManager().tickrate() <= 20.5f && System.nanoTime() - last < 28_000_000L; }
