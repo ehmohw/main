@@ -417,6 +417,28 @@ final class FootSpa {
 	private static String far(ServerLevel lv) { return lv.dimension() == net.minecraft.world.level.Level.NETHER ? "nether" : lv.dimension() == net.minecraft.world.level.Level.END ? "end" : ""; }
 	private static void roamSay(Life.S st, String k) { if (!Chatter.hushed(st.owner)) Words.say(st.owner, st.f, Barefoot.word(st.r.key, k), Chatter.Kind.REACT, "happy", ""); }
 	/** On the move, and with nothing to do with water: shoes off for the walk; and in the snow, to see how long it can stand it. Celi's sometimes dared to. */
+	/** what's on its feet, off the model that's there now: "bare", an open-toed pair's kind, or "" */
+	private static String airy(TamableAnimal f) {
+		if (!(Seat.part(f, "legr") instanceof net.minecraft.world.entity.Display.ItemDisplay d)) return "";
+		var id = ((net.blackmarket.companion.mixin.ItemDisplayAccess) d).bm$item().get(net.minecraft.core.component.DataComponents.ITEM_MODEL); String m = id == null ? "" : "_" + id.getPath();
+		return m.contains("_unshod_") || m.contains("_polish_") ? "bare" : m.contains("_flip_") ? "flip" : m.contains("_sandal_") ? "sandal" : m.contains("_lace_") ? "lace" : "";
+	}
+	/** 5.7, the owner: "Celi may be convinced to go barefoot or change into open-toed shoes if another active follower is wearing them and tells her how comfy it is. Even more likely if two other followers are doing it" */
+	private static boolean talkedRound(Life.S st, TamableAnimal f, ServerLevel lv, String who) {
+		String id = who + "|celi|friends"; boolean test = Boolean.getBoolean("bmcompanion.roam"); if (Life.now < THOUGHT.getOrDefault(id, -1) && !test || !airy(f).isEmpty() || !f.onGround()) return false;
+		if (lv.dimension() != net.minecraft.world.level.Level.OVERWORLD || lv.getBiome(f.blockPosition()).value().getBaseTemperature() <= 0.3f || Moments.exposedToRain(lv, f.blockPosition()) && lv.isRaining()) return false;
+		List<Life.S> those = new java.util.ArrayList<>(); for (Life.S o : Life.crew(st.owner)) if (o != st && o.f.distanceTo(f) < 10 && Life.free(o) && !airy(o.f).isEmpty() && !Barefoot.word(o.r.key, "sh.comfy").isEmpty()) those.add(o);
+		if (those.isEmpty()) return false;
+		THOUGHT.put(id, Life.now + 5000 + Rooms.rnd(4000)); boolean yes = Rooms.rnd(100) < (test ? 100 : those.size() > 1 ? 65 : 35); Life.S o = those.get(Rooms.rnd(those.size())); String kind = airy(o.f);
+		if (!Words.say(st.owner, o.f, Barefoot.word(o.r.key, "sh.comfy"), Chatter.Kind.ANSWER, "happy", "point")) return false;
+		if (yes) THOUGHT.put(id, Life.now + 16000 + Rooms.rnd(8000)); int day = (int) Ties.today();
+		Duo.later(80, () -> {
+			if (f.isRemoved() || WHIMS.containsKey(f) || f.getTarget() != null) return;
+			Words.say(st.owner, f, Barefoot.word("celi", yes ? "sh.round" : "sh.notround"), Chatter.Kind.ANSWER, yes ? "happy" : "", yes ? "" : "shake");
+			if (yes) { COOL.remove(f); WHIMS.put(f, new Whim("walk", kind.equals("bare") ? "__bare" : Seat.has(kind + "_ce_legr") ? kind : "sandal", f.blockPosition().immutable())); }
+		});
+		return true;
+	}
 	private static boolean roams(Life.S st, TamableAnimal f, ServerLevel lv, String who, String key) {
 		String far = far(lv);                                             // (5.7, the owner: "There should also be barefoot moments in these dimensions")
 		if (!far.isEmpty()) {
@@ -458,6 +480,7 @@ final class FootSpa {
 				continue;
 			}
 			if (fight || !Life.free(st) || st.lying != 0 || Life.hovering(f) || Barefoot.off(f) || Footwear.swapping(f) || Chatter.hushed(st.owner) || Rooms.dread(lv.getServer(), lv) || Rooms.fieldMode(who, key) != Rooms.FM_SMART || RoomShoes.footLocked(who, key) || Outfits.kingdom(lv, f.position())) continue;
+			if (key.equals("celi") && talkedRound(st, f, lv, who)) continue;
 			if (roams(st, f, lv, who, key)) continue;
 			Life.P pp = Life.PLAYERS.get(st.owner.getUUID()); if (pp == null || Life.now - pp.idleSince < 100 || f.distanceTo(st.owner) > 10) continue;                 // (you've stopped here)
 			String why = why(lv, f, key); if (why.isEmpty()) continue;

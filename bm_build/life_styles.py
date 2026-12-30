@@ -878,6 +878,21 @@ style('gdoodle',
          rig(48, 1.0, 0, 0, 180, 'lin', 7.4), rig(49, 0.0, 0, 0, 180, 'step', 7.4)), 49))
 
 
+# ---- (5.7) Allie Avenger: down out of the sky in a trail of hearts, three bounces, and up with a salute. She faints as she does everything else. She leaves fist first, straight up, and comes back for her boot.
+AP, AY = dust('#ff6ab0', 1.4), dust('#ffe23a', 1.3)
+style('allie',
+      (M(rig(0, 1.0, 5.0, 14), pose(0, 'great'), face(0, 'surprised'), cmd(0, snd('entity.firework_rocket.launch', 0.8, 1.3)), [b for t in range(1, 14, 3) for b in cmd(t, puff(AP, 5.0 - t * 0.35, 0.3, 8, 0.02))], rig(14, 1.0, 0.0, 14, ease='in'), cmd(14, snd('entity.player.small_fall', 1.0, 1.2), burst(AY, 0.9, 16, 0.2), ring('minecraft:poof', 0.1, 1.0, 10)), rig(18, 1.0, 0.7, -10, ease='out'), pose(18, 'jump'), rig(22, 1.0, 0.0, ease='in'), cmd(22, snd('entity.slime.jump_small', 0.7, 1.5)), rig(25, 1.0, 0.3, 6, ease='out'), rig(28, 1.0, 0.0, ease='in'),
+         pose(30, 'happy'), face(30, 'happy'), cmd(30, snd('block.note_block.bell', 0.8, 1.6), 'particle minecraft:heart ~ ~1.5 ~ 0.4 0.2 0.4 0 4'), pose(44, 'idle_a'), rig(46, 1.0)), 46),
+      (M(rig(0, 1.0), pose(0, 'hurt'), cmd(0, snd('entity.player.hurt', 0.7, 1.4)), pose(8, 'great_up'), face(8, 'serious'), rig(18, 1.0, -0.3, -84, 0, 'in'), cmd(18, snd('entity.player.small_fall', 1.0, 0.9), burst(AY, 0.6, 12, 0.14)), rig(34, 1.0, -0.3, -84), [b for t in range(26, 44, 5) for b in cmd(t, puff(AP, 0.3, 0.6, 10, 0.02))], rig(46, 0.0, -0.2, -84, 0, 'in')), 46),
+      (M(rig(0, 1.0), pose(0, 'happy'), face(0, 'happy'), say(0, 'I\'ll be on the rooftops! Probably stuck!'), pose(14, 'great_up'), rig(14, 1.0, -0.1), cmd(16, snd('entity.firework_rocket.launch', 0.9, 1.1), burst(AP, 0.6, 14, 0.2)), pose(17, 'great'), rig(18, 1.0, 0.2), rig(32, 1.0, 6.0, 0, 0, 'in'), [b for t in range(18, 32, 3) for b in cmd(t, puff(AP, (t - 18) * 0.42, 0.2, 8, 0.02))], rig(33, 0.0, 6.0, 0, 0, 'step')), 34))
+
+# ---- (5.7) Steve: a block of grass pops out of the ground, breaks, and he's there. He falls over sideways, red, and goes in a puff, as anybody does. He goes down through the ground, straight down, though he says never to.
+GR = 'minecraft:block{block_state:"minecraft:grass_block"}'
+style('steve',
+      (M(rig(0, 0.0), [b for t in (0, 5, 10) for b in cmd(t, snd('block.grass.hit', 0.7, 0.8), puff(GR, 0.4, 0.3, 10, 0.0))], cmd(15, snd('block.grass.break', 1.0, 0.9), puff(GR, 0.6, 0.6, 40, 0.1)), rig(15, 0.0, -0.4), rig(18, 1.0, 0.4, 0, 0, 'out'), pose(18, 'jump'), rig(22, 1.0, 0.0, ease='in'), pose(23, 'idle_a'), pose(28, 'crouch'), pose(33, 'idle_a'), pose(37, 'crouch'), pose(41, 'idle_a'), rig(44, 1.0)), 44),
+      (M(rig(0, 1.0), pose(0, 'hurt'), cmd(0, snd('entity.player.hurt', 1.0, 1.0)), rig(12, 1.0, -0.2, 0, 0, 'in'), rig(20, 1.0, -0.4, -88, 0, 'in'), cmd(20, snd('entity.player.small_fall', 1.0, 1.0)), rig(30, 1.0, -0.4, -88), cmd(32, puff('minecraft:poof', 0.3, 0.7, 24, 0.04), snd('entity.experience_orb.pickup', 0.6, 1.0)), rig(33, 0.0, -0.4, -88, 0, 'step')), 34),
+      (M(rig(0, 1.0), pose(0, 'crouch'), pose(5, 'idle_a'), pose(9, 'crouch'), pose(13, 'idle_a'), say(4, 'brb'), [b for t in range(16, 40, 6) for b in cmd(t, snd('block.grass.break', 0.8, 0.9), puff(GR, 0.1, 0.4, 14, 0.05))], pose(16, 'swing'), rig(22, 1.0, -0.6, ease='step'), pose(24, 'swing_up'), rig(29, 1.0, -1.3, ease='step'), pose(31, 'swing'), rig(36, 1.0, -2.0, ease='step'), rig(38, 0.0, -2.0, ease='step')), 40))
+
 # ---- (5.6) King Emerson: the tide comes in where there's no sea, and he walks out of it. He goes down on one knee, on his sword; he goes home with it, as he came.
 TD = dust('#5ac8e0', 1.4)
 style('emerson',

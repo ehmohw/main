@@ -47,6 +47,7 @@ OFFER = {
     'talus': ('minecraft:moss_block', 'a moss block'), 'trivyrn': ('minecraft:fire_charge', 'a fire charge'),
     'gdoodle': ('minecraft:golden_carrot', 'a golden carrot'), 'emerson': ('minecraft:nautilus_shell', 'a nautilus shell'), 'axel': ('minecraft:pumpkin_pie', 'a pumpkin pie'),
     'gameboy': ('minecraft:comparator', 'a comparator'), 'aristo': ('minecraft:sweet_berries', 'sweet berries'), 'axiom': ('minecraft:raw_iron', 'raw iron'), 'patch': ('minecraft:honeycomb' if False else 'minecraft:flint', 'flint'),
+    'allie': ('minecraft:cake', 'a cake'), 'steve': ('minecraft:oak_log', 'an oak log'),
 }
 OWN_WAY = {'lightbringer'}                  # (her own way back: phase236's doll by a Golden Cross)
 ALIAS = {'killerwatt': 'kw', 'donado': 'don'}   # (Cecil's doll counter's kind -> the wheel's key)

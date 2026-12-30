@@ -32,6 +32,7 @@ ROSTER = {
     'pearl': ('pearlman_art', 'bm.pmp_', 'biped'),              # (3.6c, the owner: he had no life of his own - nothing to pet, nothing to say)
     'emerson': ('f5art_emerson', None, 'biped'), 'axel': ('f5art_axel', None, 'biped'), 'gameboy': ('f5art_gameboy', None, 'biped'), 'aristo': ('f5art_aristo', None, 'biped'),       # (5.6)
     'axiom': ('f5art_axiom', None, 'quad'), 'patch': ('f5art_patch', None, 'biped'),
+    'allie': ('f5art_allie', None, 'biped'), 'steve': ('f5art_steve', None, 'biped'),        # (5.7)
     'vexis': ('vexis_art', None, 'biped'),                      # (3.6i, the owner: "Vexis needs to be added to the followers' full of life")
     'keeper': ('keeper_art', None, 'float'),                    # (3.4e: the Keeper of Bonds - its idle weaving and wings, and its threads)
 }

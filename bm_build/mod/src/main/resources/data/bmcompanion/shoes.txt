@@ -8,6 +8,7 @@
 # sh.bold: the same, once it's been at it for days (RoomShoes.BOLD): brighter, softer, or two of them turn about: name #rrggbb #rrggbb   sh.show: come and see   sh.own: it's got itself some gold (RoomShoes.OWN)
 # sh.colors: what they'd paint their toenails, by name, and the color: name #rrggbb
 @emma
+sh.comfy: Celi! CELI! You HAVE to try it! My toes are having the best day! | It's so comfy, Celi! It's like your feet are on VACATION!
 sh.walk: I'm leaving them off! Just for a bit! The grass is too GOOD! | Barefoot adventure! Leo's going to have SO many opinions! | I can feel everything! There's a pebble! There's a different pebble!
 sh.walkend: Okay, okay. Shoes. I've stepped on a thing. | That's enough adventure for my toes. They want to go back inside.
 sh.nether: Everything's so WARM! It's like walking on toast! | Don't tell anybody I did this. The floor is FIRE here. Not this bit! This bit's fine!
@@ -83,6 +84,8 @@ sh.warm: Ooh, a heated mat! I'm claiming this whole square! | Toasty floor! Nobo
 sh.sore: Phew! Off come the shoes! My arches have been waiting ALL day for this! | Finally home! Time to kick these off and rest my feet!
 sh.stub: OW! Who put that right there?! ...Okay, I did. Ow ow ow! | Ouch! My poor pinky toe! I need a tiny bandage!
 @celi
+sh.round: ...Fine. FINE. For a bit. Stop smiling. | Okay, if I hate it, you're carrying my boots.
+sh.notround: Nice try. The boots stay. | Comfy doesn't win fights. ...Ask me later.
 sh.walk: ...Shoes stay off a while. You didn't see anything. | Ground's decent. I'll put them back on when I feel like it.
 sh.walkend: Right. Boots. That's as soft as I get. | Fun's over. Boots.
 sh.nether: Netherrack's warm. Huh. Kind of like it. If you tell Leo, I'll deny it. | Everyone says don't. So.
@@ -158,6 +161,7 @@ sh.warm: Heated mat. I don't need it, I'm just testing it. | Warm under the heel
 sh.sore: Ugh, boots off. We covered some ground today. | Finally. Arches are aching. Give me a minute.
 sh.stub: Ow! Who moved that?! ...Don't laugh. | Tsk. Stubbed my toe. Give me a bandage and shut up.
 @ava
+sh.comfy: You're missing out, Celi. I've not been this comfortable all week. | Celi, honestly, try it. Nobody here's going to tell.
 sh.walk: Do you know, I believe I'll leave them off. Just as far as those trees. | Nobody's announcing me today. My feet may as well enjoy it.
 sh.walkend: There. That was lovely. Now I'll be sensible again. | I think I've found every acorn in the county. Shoes, please.
 sh.nether: It's warm as a hearthstone. I know, I know. Just this stretch. | My tutors never covered this. I'd like to report that it's rather pleasant.
@@ -233,6 +237,7 @@ sh.warm: Oh, a warm rug! Pure bliss on a chilly night. | My soles are so cozy he
 sh.sore: Oh, thank goodness we're home. Off come the shoes, and up go the feet. | What a long journey! My poor arches need a good rub.
 sh.stub: Oh! Ow, ow—my poor toe! A little bandage will fix it right up. | Goodness gracious! That corner jumped right out at me!
 @ashur
+sh.comfy: Boots are little ovens. Take them off, Celi. You'll never go back. | The ground's warm, Celi. You'd know that, if you could feel it.
 sh.wsock: Wet socks. This is why I don't DO socks. | Ugh, soggy! Stand back, I'm steaming these dry.
 sh.ssock: Sand in my socks. See? Socks are a trap. | I'm carrying half a dune around in here!
 sh.tmoss: Hah! Squishy. My toes like this place. | Soft and cool. Okay, moss, you win.
@@ -295,6 +300,7 @@ sh.warm: A warm floor! Somebody finally gets it! | Ohh, I could stand right here
 sh.sore: Long day. Even bare feet need a rest. | Phew! Feet up. Somebody bring me something grilled.
 sh.stub: OW! That table is KINDLING! | Stubbed it! Nobody laugh. I said NOBODY.
 @pearlq
+sh.comfy: Honey, let those poor feet breathe. It's heaven, I promise. | Celi, sweetheart, those boots can wait. This is so much comfier.
 sh.walk: Boots off, hon! We're walking like sailors! | Can't feel a deck through leather! Can't feel a hill, neither! Off they stay!
 sh.walkend: All right, they've had their shore leave. Back in the boots! | I found a thistle. The hard way. Boots!
 sh.nether: Warmer than any sand back home! Give me a minute with my shoes off. | A pirate walks on hot decks, honey. This is only a bigger one.
@@ -373,6 +379,7 @@ sh.stub: YOW! Who anchored that chest in the fairway?! | Ow! Stubbed my toe! Pat
 sh.tug: (grrrRRRrrr! This is the BEST GAME! He is winning! He is pulling SO GOOD!) | (tail going like a propeller. He's not letting go. He's NEVER letting go. He might let go.)
 sh.got: (a SHOE! Just LYING there! With NOBODY in it! It's the best day of his LIFE!) | (he's picked the left one. It's the one that smells more like somebody.) | (he took it very gently. Then he RAN.)
 @keeper
+sh.comfy: You could take those off, Celi. The grass really is lovely today. | It's very comfortable, dear. I'd only say it the once.
 sh.wsock: Oh my, damp socks are a tiresome little wrinkle. | Squish... well, that won't do at all.
 sh.ssock: Sand tucked right into my socks. How persistent. | Tiny grains everywhere — like loose stitches.
 sh.tmoss: Soft as folded velvet beneath my feet. | Oh, how gentle the moss is here.
