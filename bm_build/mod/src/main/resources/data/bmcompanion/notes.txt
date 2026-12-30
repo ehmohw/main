@@ -287,3 +287,57 @@ o.room: I've left my room exactly as I like it. I know how I like it! | I miss m
 o.thanks: I'm still happy about {thing}. I thought that it'd have worn off. It HASN'T. | When you gave me {thing}, I said "acknowledged". I meant "thank you". I'm practicing.
 o.want: We could look for {thing}! It isn't a mission! It's just LOOKING! | I've noticed that I walk slower near anything that looks like {thing}.
 r.treat: I've left you {thing}, in the chest. It's what people do! I'm people! | There's {thing} in the chest. I thought about what you'd like for nine minutes. It was a lovely nine minutes.
+@emerson
+n.open: {you}: there's bread in the tin, and my door's never locked. - E. | If I'm out, I'm in the garden. If I'm in the garden, bring a chair.
+n.thanks: {thing} was just right. I moved it twice, then put it back where you'd had it. | You left {thing}. I found it, and stood there a while like a fool.
+n.wish: I've been thinking that {thing} would look well by the bed. No hurry in the world. | If you ever come across {thing}, think of me.
+n.egg: (a child's drawing's been stuck in here, with great care) | Ava beat me at cards again. I'm writing it down as evidence. | I practiced my signature, to see if I still could. Emerson. Emerson. Dad.
+o.room: I left the lamp on. I like to think of it burning there. | I've a peg by the door, with my name over it. I made the peg.
+o.thanks: That {thing} you put in? I say good morning to it. | I've been meaning to thank you for {thing}. You've a good eye.
+o.want: If we pass a {thing}, I'd like to carry it home. | The room only wants {thing}. Then I'll stop fussing. I won't. But I'll say so.
+r.treat: There's {thing} in the chest, with your name on it. | I put {thing} by for you. Take it before Emma does.
+@axel
+n.open: HI {you}! It's Axel! This is my book! You can read it, except page 6! | If you're reading this, there's pie on the sill. If there's no pie, I'm sorry. I was weak.
+n.thanks: {thing}!!! (it's underlined four times) | I've shown {thing} to everybody. The squirrels are very impressed.
+n.wish: Do you know what this room needs? {thing}. And a slide. But mostly {thing}. | If I had {thing} I'd never ask for anything again! (That's not true.)
+n.egg: (a leaf's pressed here, with an arrow: "THIS IS THE ONE") | Practicing: "Hello, Emma." "Good day, Emma." "Emma, hey, nice books." "Hello, books." | (page 6 has been torn out, eaten, and apologized for)
+o.room: I raked my room this morning! Then I put it all back! | I can't wait to show you what I did with the gourds!
+o.thanks: I'm still thinking about {thing}! It's just so NICE! | You gave me {thing} and I didn't even say it right! THANK YOU!
+o.want: If we see a {thing}, can we stop? Can we stop so hard? | I'd put {thing} right by the window! I've got it all planned!
+r.treat: I left you something! In the chest! It's {thing}! Oh no, I said it! | There's {thing} in the chest! I only ate some of it!
+@gameboy
+n.open: PRESS A TO READ. ...HELLO {you}! | THIS BOOK IS A SAVE FILE! SLOT ONE IS YOU!
+n.thanks: {thing}: ACQUIRED! I HAVE LOOKED AT IT 88 TIMES! | THANKS FOR {thing}! IT IS ON THE TITLE SCREEN NOW!
+n.wish: WISHLIST: {thing}. PRIORITY: BLINKING. | ONE EMPTY SLOT. {thing} SHAPED.
+n.egg: UP UP DOWN DOWN LEFT RIGHT LEFT RIGHT B A. (NOTHING HAPPENED. YOU TRIED IT, THOUGH.) | THERE IS A SECRET ON THIS PAGE. IT IS THAT I LIKE YOU. | (a very small square has been drawn in every corner, walking right)
+o.room: MY BASE HAS A CHAIR. IT IS A GOOD CHAIR. | I LEFT MY GAME PAUSED AT HOME. IT IS OKAY. THEY WAIT FOR YOU.
+o.thanks: STILL THINKING ABOUT {thing}! LOOPING IT! | {thing} IS BEST IN SLOT!
+o.want: SIDE QUEST IDEA: FIND {thing}! | IF {thing} DROPS, CAN I ROLL FOR IT?
+r.treat: DAILY REWARD IN THE CHEST: {thing}! | CHEST! OPEN CHEST! IT IS {thing}! OH NO, SPOILERS!
+@aristo
+n.open: To whoever's reading: it's rude, and I'm flattered. - A. | {you}: page four's about you. It's all good. Page five's about my hair.
+n.thanks: {thing}. You noticed that I'd noticed it. Who raised you? They did it well. | I've had chandeliers that I liked less than {thing}. Thank you.
+n.wish: One doesn't like to ask. One's TERRIBLE at not asking. {thing}. There. | A room without {thing} is only a box with a door. I speak in general.
+n.egg: (a grocery list. Beside "potatoes" he's written: "what ARE they?") | Practiced being modest today. I was extraordinary at it. | Cecil has drawn a mustache on page nine. On ME. On EVERY me.
+o.room: I made my own bed this morning. It looks like a shipwreck. I'm so proud. | I've a key. To a door. On a string. I keep taking it out to look at it.
+o.thanks: That {thing}. I haven't mentioned it to more than thirty people. | You gave me {thing}, and you didn't want anything for it. I've been turning that over.
+o.want: Hypothetically, if one were passing {thing}, one might pause. | I dreamt about {thing}. It was on the left of the window. It was very specific.
+r.treat: I've left you {thing}. In the chest. No, no speeches. ...A SMALL speech. | A present, in the chest! {thing}! I bought it with money! Out of a POCKET!
+@axiom
+n.open: LOG BOOK. READER IDENTIFIED: {you}. PERMISSION: ALWAYS. | IF I AM NOT HERE, I AM WALKING AROUND THE HOUSE. WAIT. I WILL COME ROUND.
+n.thanks: {thing}: RECEIVED. NOBODY HAS ISSUED ME ANYTHING IN NINETY YEARS. | {thing} HAS BEEN PLACED WHERE I CAN GUARD IT AND ALSO LOOK AT IT.
+n.wish: REQUISITION: {thing}. REASON: I WOULD LIKE IT. | FORM 1. ITEM: {thing}. URGENCY: NONE. FEELING: SOME.
+n.egg: (the whole page is one straight line. Beneath it: "PERIMETER") | JOKE LOG. "KNOCK KNOCK." "HALT." I DO NOT KNOW WHY THEY LAUGHED. IT IS PROCEDURE. | A DRAWING OF A LEAF. A DRAWING OF THE SAME LEAF. A DRAWING OF THE SAME LEAF, SMILING.
+o.room: MY ROOM IS LOCKED. I CHECKED. I CHECKED THAT I CHECKED. | THERE IS A CORNER THERE THAT FITS ME. IT WAS MADE TO.
+o.thanks: {thing} IS STILL AT ITS POST. LIKE ME. | {thing} IMPROVED THE ROOM BY 14 PERCENT. AND ME BY MORE.
+o.want: IF WE PASS {thing}, I WILL SLOW DOWN. TAKE THIS AS INFORMATION. | {thing} WOULD COMPLETE THE EAST WALL.
+r.treat: ITEM STORED FOR YOU: {thing}. CHEST. TOP LEFT. | I MINED {thing}. WITH MY FOOT. IT IS IN THE CHEST. IT IS YOURS.
+@patch
+n.open: HELLO THIS IS MY BOOK. ITS GOT A PAGE MISSING. I LIKE THAT PAGE BEST | IF I AM IN BITS PLEASE DONT SWEEP. LOVE PATCH
+n.thanks: {thing}!!! NOBODY EVER GAVE ME A WHOLE THING | I TOLD {thing} IT CAN STAY EVEN IF IT BREAKS. IT LOOKED HAPPY
+n.wish: I WOULD LIKE {thing}. IT CAN HAVE A CHIP IN IT. IT CAN BE ALL CHIP | THERES A {thing} SHAPED GAP HERE. I MEASURED IT WITH MY LEG
+n.egg: (somebody's glued a spoon in the book) | IF YOU FIND A SMALL ROUND THING ITS MY EYE. IF YOU FIND A SMALL SQUARE THING ITS CHEESE | THE SPIKY ONE CAME TO MY ROOM AND LOOKED AT EVERYTHING AND LEFT A CRYSTAL. IT SAYS IT DROPPED IT
+o.room: I've got a drawer! With my NAME on! I put the name on! It says "PACTH"! | My room's got all my bits in, even when I'm out here!
+o.thanks: I showed {thing} to my whole SELF! | {thing}! I keep nearly breaking it, 'cause I love it so MUCH!
+o.want: If somebody's thrown away {thing}, could we be there? | I dreamed about {thing}! It had a dent! JUST like I wanted!
+r.treat: I put {thing} in the chest! It's for you! It's hardly even BROKEN! | {thing}'s in the chest! I found it! Finders GIVERS!

@@ -160,3 +160,33 @@ bl.tnt: Ignition. You have four seconds. Use them. | Step away. I would be displ
 bl.boom: Crude. Effective. We used to call that a greeting. | The echo came back nine times. It is a big world, for such a small one. | Debris is still falling. Hold my arm. That is a suggestion.
 bl.creep: No crew, no commander, one order. I have known ships like it. | It had no return course plotted. | A living weapon that nobody ever told to stop.
 bl.hurt: Damage report. ...I am asking how you FEEL. | You were inside the blast radius. I was not. That is the wrong way round. | Your hands are shaking. So are mine. We shall say it was the ground.
+@emerson
+bl.tnt: DOWN! Behind the cloak! | It's lit! Away from it, all of you, NOW!
+bl.boom: Is anybody hurt? Answer me one at a time. | That's enough noise for one day.
+bl.creep: I heard it hiss. I should have been quicker. | Nasty, quiet things. Everybody whole?
+bl.hurt: Let me see. Let me SEE it. ...You'll do. Sit down. | I'm here. It's over. Breathe out.
+@axel
+bl.tnt: That's lit! That's LIT! RUN! | Not the good kind of crackle! NOT THE GOOD KIND!
+bl.boom: My ears are ringing! It's kind of a tune! | Whoa. Is everybody's hair still on?
+bl.creep: It just walked up! And EXPLODED! Who DOES that? | That's my least favorite green thing!
+bl.hurt: Oh no. Oh no oh no. Sit. Here's a leaf. I don't know what the leaf's for. | You're smoking! You're actually SMOKING!
+@gameboy
+bl.tnt: BOMB! BOMB! WALK AWAY FROM IT! DO NOT LOOK AT IT! | THREE... TWO... I DO NOT LIKE THIS MINIGAME!
+bl.boom: BIG PIXELS EVERYWHERE! | (its screen fizzes, and comes back) STILL HERE!
+bl.creep: THAT ENEMY HAS ONE MOVE, AND I HATE IT! | GREEN! HISS! BOOM! WORST PATTERN!
+bl.hurt: -5 HEARTS! WHERE IS THE POTION BUTTON?! | YOU ARE FLASHING RED! STOP FLASHING RED!
+@aristo
+bl.tnt: That is on FIRE, and somebody ought to be told! | Away from it! Mind the coat! Mind ME!
+bl.boom: My ears! My HAIR! ...In the other order! | How dreadfully common.
+bl.creep: It didn't even introduce itself! | A green one. Naturally. It clashes with everything.
+bl.hurt: You're bleeding. Sit. Use the handkerchief. It's silk. USE it. | Don't you dare. I've only just got used to you.
+@axiom
+bl.tnt: EXPLOSIVE. LIT. GET BEHIND ME. GET BEHIND ME. | FUSE LENGTH: SHORT. MY PATIENCE: SAME.
+bl.boom: BLAST ABSORBED. EARDRUMS: YOURS. PLEASE REPORT. | I AM STILL STANDING. ARE YOU? REPORT.
+bl.creep: IT WAS QUIET, AND THEN IT WAS NOT. I OBJECT TO ITS METHODS. | GREEN UNIT HAS SELF-TERMINATED. RUDE.
+bl.hurt: YOU ARE DAMAGED. I WAS TWO STEPS AWAY. THAT IS ONE TOO MANY. | SIT. I WILL BE A WALL FOR A WHILE.
+@patch
+bl.tnt: It's going to make LOTS of bits! Too many bits! RUN! | Fizzy! The fizzy one! Get AWAY from the fizzy one!
+bl.boom: EVERYTHING'S bits! ...Is everybody still in one? | I was in nine places! I'm coming back! Hold on!
+bl.creep: It didn't even keep its pieces! What a WASTE! | It was sneaky! And then it was EVERYWHERE!
+bl.hurt: You're cracked! There! And THERE! Sit still! | Oh no. You don't go back together like I do. Do you? DO you?

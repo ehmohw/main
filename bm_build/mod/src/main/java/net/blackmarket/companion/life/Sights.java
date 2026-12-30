@@ -176,6 +176,16 @@ final class Sights {
 		add(BOSSES, "demo", "pearl", "This fella needs a sandwich and a long talk!");
 		add(BOSSES, "omega", "pearl", "Your majesty! Loved the palace! Please don't kill us!");
 		add(BOSSES, "sovereign", "pearl", "I don't do business with that one. Nobody does. Read the... just HIT it!");
+		// 5.6: the six new ones
+		add(BOSSES, "apo", "emerson", "That's the one. ...No. I won't ask you for revenge. Just come out of it alive.");
+		add(BOSSES, "demo", "aristo", "Little brother. Put it down. Please. ...You never would.", "emerson", "An old quarrel of my house. Let's be the ones who end it.");
+		add(BOSSES, "tide", "emerson", "A tyrant, with a tide. They were never his to order about.");
+		add(BOSSES, "sovereign", "emerson", "Everyone I've got is behind me. That's all the reason I need.", "axel", "It's turning everything GRAY! Not on MY hill!", "axiom", "IT TOOK THE GATE. IT WILL NOT TAKE THIS.", "patch", "It wants everything broken and NOTHING kept! GET it!", "gameboy", "THIS IS IT! THE ONE AT THE END!", "aristo", "I know that sort of throne. Pull it down.");
+		add(BOSSES, "vexis", "axiom", "MACHINES WITH ONE MIND. I WAS OFFERED THAT ONCE.", "gameboy", "THREE DECOYS! ONE IS REAL! WATCH THE SHADOW!");
+		add(DREAD, "sentinel", "axiom", "A GUARD THAT CANNOT STAND DOWN. I WILL RELIEVE IT. GENTLY.");
+		add(DREAD, "monstrosity", "patch", "They got stuck together, and nobody ASKED them. That's not how you DO it.");
+		add(PLACES, "p199_kingdom", "emerson", "...They kept the lamps lit. Give me a moment. I'm home.", "aristo", "That's the wall. They've hung a rather nice tapestry on it. Good.", "axel", "This is where Emma grew UP? It GLOWS! Do I look okay? Is there seaweed on me?", "axiom", "THIS KINGDOM STILL HAS ITS GATE. WELL DONE, WHOEVER YOU ARE.", "patch", "It's a whole town in a BOWL! Nobody DROP it!", "gameboy", "WATER LEVEL HUB WORLD! THE GOOD KIND!");
+		add(PLACES, "black_market", "aristo", "My father would have burned it down. I've bought three hats.", "patch", "SECOND-HAND! It ALL is! I LOVE it here!");
 		add(BOSSES, "vexis", "vexis", "That is who I was. Do not hesitate on my account. Cut the link. Somebody is still in there; somebody was.");
 		add(BOSSES, "sovereign", "vexis", "It says 'I', and it means everybody. I know that trick. Break it.");
 		add(DREAD, "sentinel", "vexis", "It is still guarding the door. Nobody has told it that it may stop. I would like to tell it.");
@@ -429,7 +439,7 @@ final class Sights {
 		Map.entry("nia", "(one jingle, and Nia is gone from where she was to where you are)"),
 		Map.entry("gdoodle", "(she honks back at the sky, louder)"),
 		Map.entry("*", "That was close! Are you all right?"),
-		Map.entry("~", "(jumps, and comes to stand against your legs)"));
+		Map.entry("~", "(jumps, and comes to stand against your legs)"), Map.entry("emerson", "Everybody in. Now. I'll come last."), Map.entry("axel", "WHOA! It hit the TREE! Is the tree okay?!"), Map.entry("gameboy", "WARNING! CAMERA FLASH FROM SKY!"), Map.entry("aristo", "That was aimed at ME. I'm the tallest. It's the hair."), Map.entry("axiom", "STRIKE DISTANCE: TOO SMALL. STAND AWAY FROM ME. I AM THE POLE."), Map.entry("patch", "It CRACKED! Right THERE! I heard it go!"));
 
 	// ------------------------------------------------------------------------------------------------ bosses (Moments)
 	static boolean isBoss(LivingEntity e) {

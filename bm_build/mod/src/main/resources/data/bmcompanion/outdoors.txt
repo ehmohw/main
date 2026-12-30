@@ -178,3 +178,33 @@ c.cold: Minus four. I have been at minus two hundred and seventy. This one has r
 c.hot: This is the most that a star has ever done for me without being asked. | I appear to be leaking. ...That's NORMAL? Everybody LEAKS? | We'd have called this "tolerable". I'm calling it "hot". It's much more fun to say.
 c.shore: It has no function. People walk for hours to stand on the edge of it. I completely understand. | I've counted nine thousand waves. I lost count. I LOST COUNT. How wonderful. | The sand remembers my foot, and then it's allowed to forget. Everything should be like that.
 c.near: I keep coming back to this one. I've noticed that about myself. | This is a favorite. I have a FAVORITE. | Somebody could have put it anywhere, and they put it just there. I like to think about why.
+@emerson
+c.cold: Under the cloak, whoever's shivering. | My breath's freezing in my beard. Look at that. | I've known colder water. Never colder air.
+c.hot: I'd give up the crown for a breeze. | Find the shade, and I'll find something to drink. | Fur. What was I thinking? Fur.
+c.shore: I'll just stand here a minute. You go on. | Low tide. That's when you find the good things. | We could build it a proper sea wall. I'm sorry. I'm on holiday.
+c.near: That's well made. You can tell by leaning on it. | I like to have one of these about the place. | (he pats it, as you'd pat a horse)
+@axel
+c.cold: Scarf weather! FINALLY! | Look! Breath! I'm a dragon! | You take one end, and I'll take the other. It's a long scarf.
+c.hot: I'm wilting. I'm actually wilting. Look at my leaves. | How do you people have SUMMER this long? | Is there shade? Can we go be in it?
+c.shore: It's so big! It's like the wheat, but wet! | Got one! Got another one! Look, this shell's kind of orange! | Emma grew up in THERE? Wow. ...Wow.
+c.near: Ooh! It smells like home! | I'm just going to stand by this for a bit. | (he pats it, and tells it that it's doing great)
+@gameboy
+c.cold: ICE WORLD! WHERE IS THE FIRE FLOWER? | MY BUTTONS ARE STIFF! | WARM ME UP! TWO HANDS! LIKE A CONTROLLER!
+c.hot: OVERHEATING! FAN SOUND! I DO NOT HAVE A FAN! I AM MAKING THE SOUND! | SHADE! PARK ME IN THE SHADE! | THE SUN IS ON MY SCREEN AGAIN! CUP YOUR HAND!
+c.shore: BEACH EPISODE! | SAND IN MY SLOT! BLOW ON IT! | I WILL COLLECT ALL THE SHELLS! THERE ARE 100! THERE ARE ALWAYS 100!
+c.near: INTERACT? YES! | OOH! THIS ONE HAS A GOOD HUM! | (it bumps into it, twice, to see if there's anything inside)
+@aristo
+c.cold: Fetch the... No. I'll fetch it. Where's it kept? | My breath looks expensive. | I had furs. I gave them away. It was noble, and I'm FREEZING.
+c.hot: I'm wilting. Look at the cuffs. | Something with ice in it. Before I say something I regret. | Even the flies are too warm to be rude.
+c.shore: Sand. It gets into one's reputation. | I shall recline. Wake me if somebody important drowns. ...Or anybody. Wake me if anybody does. | The sea breeze is doing WONDERS back there. Look.
+c.near: Now there's something with a bit of polish. | (he checks his reflection in it, and approves) | One gravitates.
+@axiom
+c.cold: METAL AND COLD: DO NOT LICK ME. | FROST ON MY ROOF. SOMEBODY HAS DRAWN A SMILE IN IT. | STAND BY THE SHARD. IT RUNS WARM.
+c.hot: HEAT EXPANSION. I AM 2 PERCENT MORE AXIOM. | AN EGG WOULD FRY ON ME. SOMEBODY HAS TRIED. | I WILL BE SHADE. SIT IN ME.
+c.shore: SALT WATER. WE ARE ENEMIES. THE VIEW IS ADMITTEDLY GOOD. | SAND: IN EVERYTHING. FOREVER. | GUARDING THE TOWELS.
+c.near: FAMILIAR METAL. | I FIND THIS RESTFUL TO STAND NEAR. | (its eyes match the color of it, for a moment)
+@patch
+c.cold: My bits are all shrinking at different SPEEDS! | (clink clink clink) That's my shiver! | I've got ice in my cracks! It looks like I'm FIXED!
+c.hot: I'm getting droopy on the left! | My wax is going! My WAX is going! | I could fry an egg on my pot side!
+c.shore: SEA GLASS! It's broken bits that got SOFT! It's the best thing I ever SAW! | Can I have that shell? It's cracked! Can I have THAT shell? | The water takes my foot, and then it brings it BACK!
+c.near: Ooh! That's fixy! I like things that are fixy! | (it knocks on it, to see if it's hollow, too) | Can I live in it?

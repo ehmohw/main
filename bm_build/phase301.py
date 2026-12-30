@@ -19,10 +19,10 @@ SLOT, FHW = 90, 90
 HOST = 'type=minecraft:wolf,tag=bm.cxpet'
 OUT = HOST + ',tag=!bm.ffpet'          # (not a framed one)
 HERE = os.path.dirname(os.path.abspath(__file__))
-B_CATALYST, B_PAGE, B_AURA, B_CONTRACT, B_SWAP = 3249, 3915, 8439, 8084, 7074
+B_CATALYST, B_PAGE, B_AURA, B_CONTRACT, B_SWAP = 3249, 8540, 8541, 8542, 8543          # (5.6: its own block, 8540-8549: the new followers' codes had run on into the old ones)
 LOOKS = [   # (code, its bit in bm.cx_wucos, name, price, colour) - ChaosGem.LOOK_NAMES, in its order
-    (7442, 2, 'Crimson Dread', 64, '#ff3050'), (7443, 4, 'Abyssal Void', 64, '#a050ff'), (7444, 8, 'Gilded Spire', 640, '#ffd050'),
-    (7445, 16, 'Diamond Monolith', 1024, '#48f0ff'), (7446, 32, 'Netherite Obelisk', 1536, '#8a7080')]
+    (8544, 2, 'Crimson Dread', 64, '#ff3050'), (8545, 4, 'Abyssal Void', 64, '#a050ff'), (8546, 8, 'Gilded Spire', 640, '#ffd050'),
+    (8547, 16, 'Diamond Monolith', 1024, '#48f0ff'), (8548, 32, 'Netherite Obelisk', 1536, '#8a7080')]
 AURA, AURA_PRICE, CONTRACT_PRICE, CATALYST_PRICE = 'Singularity Aura', 1280, 192, 15
 
 # ---- its items (the Companion hands them out from their own loot tables, bm:items/<id>)
@@ -175,7 +175,8 @@ def generate(G):
     _before(F['p103/tl/auras'], 'function bm:p261/pg/ta', [
         own + f'{w} score @s bm.cx_aura_own matches 1.. run ' + add('tl', P28.btn([T(AURA, TCOL, bold=True), T(f' ({NAME})  ', 'gray'), t], B_AURA, width=200))
         for w, t in (('unless', T(f'{AURA_PRICE} coins', '#ffcf40')), ('if', T('OWNED', '#7aff7a', bold=True)))])
-    _before(F['p28/act'], 'matches 7729 run return run function bm:p104/leave_now', [f'execute if score #act bm.pay matches {B_PAGE} if score @s bm.menu matches 7740 run return run function bm:p103/tl/act'])
+    _before(F['p28/act'], 'matches 7729 run return run function bm:p104/leave_now', [f'execute if score #act bm.pay matches {c} if score @s bm.menu matches 7740 run return run function bm:p103/tl/act' for c in (B_PAGE, B_AURA, *(l[0] for l in LOOKS))]
+            + [f'execute if score #act bm.pay matches {B_CONTRACT} if score @s bm.menu matches 8000 run return run function bm:p137/rc/act', f'execute if score #act bm.pay matches {B_SWAP} run return run function bm:p282/act'])
     fn('p138/tl/a99', ['execute unless score @s bm.menu matches 7740 run return run function bm:p28/stale', f'scoreboard players set #tlp bm.rng {len(__import__("phase99").BASE) + 1}',
                        f'execute if score @s bm.cx_aura_own matches 1.. run return run function bm:p103/tl/note {{t:"{NAME} has {AURA} already."}}', 'function bm:p103/wallet',
                        f'execute if score #tw bm.rng matches ..{AURA_PRICE - 1} run return run function bm:p103/tl/poor {{n:{AURA_PRICE}}}', f'scoreboard players set #need bm.rng {AURA_PRICE}',

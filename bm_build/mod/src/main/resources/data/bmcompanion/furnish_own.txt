@@ -133,3 +133,33 @@ show shears: Never Used ~ May it stay so.
 wear leather_chestplate#f0e060: A Coat, Not a Uniform ~ It has a pocket. It chose the pocket.
 show dandelion: The First Thing I Kept ~ It isn't rare. It's MINE.
 show stone: A Stone's Portrait of Itself ~ It thought of that by itself.
+@emerson
+wear golden_helmet: The Second-Best Crown ~ It's for indoors. It doesn't pinch.
+wear leather_chestplate#1b3c66: The Old Sea Coat ~ He wore it to sneak down to the docks.
+show nautilus_shell: From the First Beach ~ All three of them were there.
+show feather: The Law Pen ~ Retired, with honors.
+@axel
+wear leather_chestplate#c8301e: The Harvest Coat ~ It's got snacks in the lining.
+wear leather_helmet#6a4226: Raking Hat ~ Official royal raking hat.
+show stick: The Runner-Up Stick ~ It came second. He still loves it.
+show brown_dye: Gerald ~ He's an acorn.
+@gameboy
+wear leather_helmet#d8362a: Plumber's Cap ~ It doesn't fit. It owns it anyway.
+wear leather_chestplate#4a8a2a: Hero's Tunic ~ Starting equipment.
+show copper_ingot: First Coin ~ Framed. There was a noise.
+show stone_button: B ~ It misses A.
+@aristo
+wear leather_chestplate#34409a: The Second-Best Coat ~ He has a second best now. It's humbling.
+wear golden_helmet: The Heir's Coronet ~ It never fitted.
+show sweet_berries: Still Life, With Regrets ~ He painted it. He ate it after.
+show feather: The Apology Pen ~ It's nearly worn out.
+@axiom
+wear leather_helmet#c84a20: Gift From the King ~ It's a hat. It's much too small. It's on display.
+wear leather_chestplate#4a92e0: Spare Plate, Left ~ In case.
+show brown_dye: Leaf Number 1 ~ Do not dust.
+show iron_nugget: Rivet, Retired ~ Ninety years' service.
+@patch
+wear leather_chestplate#9a5ce0: Coat of Other Coats ~ Seven sleeves. It picked its two favorites.
+wear leather_helmet#c8a060: A Bucket Lid ~ It's a hat now.
+show brick: Family Portrait ~ It's a brick.
+show flint: Sharp Friend ~ Don't hug it.

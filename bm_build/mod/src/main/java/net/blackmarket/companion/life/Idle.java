@@ -254,6 +254,12 @@ final class Idle {
 
 	private static String bedSleepLine(Roster.F r) {
 		return switch (r.key) {
+			case "emerson" -> "Only for a minute. Wake me if anyone calls.";
+			case "axel" -> "Dibs! Oh, it's bouncy! Oh, I'm asleep.";
+			case "gameboy" -> "SAVE POINT FOUND! ZZZ...";
+			case "aristo" -> "A mattress. Civilization. Nobody speak to me.";
+			case "axiom" -> "I WILL LIE BESIDE IT.";
+			case "patch" -> "It's so SOFT! I'm going to leave a leg out!";
 			case "emma" -> "Ooh, a real bed! I'm totally stealing a quick snooze while it's quiet...";
 			case "leo" -> "Bed is open. Resting briefly.";
 			case "cecil" -> "Dibs on the bed! Wake me if anything cool happens, kid...";
@@ -287,6 +293,12 @@ final class Idle {
 
 	private static String groundNightNapLine(Roster.F r) {
 		return switch (r.key) {
+			case "emerson" -> "The deck was harder. Good night, all.";
+			case "axel" -> "I've made a pile! Everybody in the pile!";
+			case "gameboy" -> "SLEEP MODE. WAKE ON: YOU.";
+			case "aristo" -> "On the ground. Under the sky. If my tailor could see me.";
+			case "axiom" -> "STANDBY. ONE EYE OPEN.";
+			case "patch" -> "I'm coming apart now. Good night!";
 			case "emma" -> "Whew, it's safe and quiet out here... just gonna rest my eyes for a sec...";
 			case "leo" -> "Safe here. Light rest.";
 			case "cecil" -> "Yeah, looks safe enough — stretching out right here for a bit...";
@@ -339,6 +351,12 @@ final class Idle {
 
 	private static String cushionSeatLine(Roster.F r) {
 		return switch (r.key) {
+			case "emerson" -> "Now, that's kind on old knees.";
+			case "axel" -> "It's a leaf pile that doesn't ESCAPE!";
+			case "gameboy" -> "COMFY TILE! +5!";
+			case "aristo" -> "A cushion! At last, somebody understands me.";
+			case "axiom" -> "I HAVE FLATTENED IT. IT IS STILL MINE.";
+			case "patch" -> "It's got stuffing! I've got stuffing! We're COUSINS!";
 			case "emma" -> "Ooh, this cushion is SO comfy! Best seat in the whole place!";
 			case "leo" -> "Soft cushion. Good seat.";
 			case "cecil" -> "Aw yeah, an actual cushion! Now this is VIP seating right here.";
@@ -377,6 +395,12 @@ final class Idle {
 
 	private static String slabSeatLine(Roster.F r) {
 		return switch (r.key) {
+			case "emerson" -> "Good stone. It's still warm from the sun.";
+			case "axel" -> "Sit! Sit! I'll swing my legs!";
+			case "gameboy" -> "SITTING ON A HALF BLOCK. ADVANCED TECHNIQUE.";
+			case "aristo" -> "It's hard. It's cold. I'm being brave.";
+			case "axiom" -> "LOAD-BEARING SLAB. CONFIRMED.";
+			case "patch" -> "I used to BE one of these!";
 			case "emma" -> "Ooh, a nice low slab! Perfect height for kicking my feet!";
 			case "leo" -> "Good slab. Solid perch.";
 			case "cecil" -> "Eh, a slab works fine — I can make any ledge look good.";
@@ -415,6 +439,12 @@ final class Idle {
 
 	private static String groundSeatLine(Roster.F r) {
 		return switch (r.key) {
+			case "emerson" -> "I'll join you. Mind the cloak.";
+			case "axel" -> "Grass break! Best kind of break!";
+			case "gameboy" -> "PAUSED TOGETHER!";
+			case "aristo" -> "The ground, again. We're becoming friends.";
+			case "axiom" -> "LOWERING. MIND THE LEGS.";
+			case "patch" -> "Heap TIME!";
 			case "emma" -> "Sitting right here with you! Always nice to take a little breather together.";
 			case "leo" -> "Sitting here. Ready when you are.";
 			case "cecil" -> "Kicking back right here — take your time, kid.";

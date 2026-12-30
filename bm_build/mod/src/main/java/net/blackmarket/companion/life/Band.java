@@ -28,7 +28,7 @@ final class Band {
 	static {
 		for (String s : ("emma bell bell 1 4|celi banjo wooden_shovel 1 5|leo basedrum stick 3 8|cecil didgeridoo bamboo 2 1|kw chime amethyst_shard 1 7|demo bass goat_horn 2 6|apo harp bow 0 5|pearl banjo wooden_shovel 0 3|tul didgeridoo goat_horn 2 5|omega chime amethyst_shard 0 9|fishy flute bamboo 0 6|"
 			+ "dennis basedrum stick 3 4|pistachio harp bow 0 8|ashur snare stick 3 3|chef hat bowl 3 6|vexis bit redstone_torch 1 9|neighbor guitar crossbow 0 10|ava harp bow 0 8|pearlq iron_xylophone bone 1 4|bloo bass goat_horn 2 2|bender basedrum bone 3 1|bones xylophone bone 1 6|capshun flute bamboo 0 5|"
-			+ "kettle bell bell 0 2|henry pling string 1 0|nia bell bell 1 2|lightbringer chime amethyst_shard 0 7|sovereign basedrum stick 3 5|glitch bit redstone_torch 0 6|gdoodle cow_bell goat_horn 1 1|gem pling brush 1 7|keeper harp string 1 8").split("\\|")) { String[] w = s.split(" "); WHO.put(w[0], new Plays(w[1], "minecraft:" + w[2], Integer.parseInt(w[3]), Integer.parseInt(w[4]))); }
+			+ "kettle bell bell 0 2|henry pling string 1 0|nia bell bell 1 2|lightbringer chime amethyst_shard 0 7|sovereign basedrum stick 3 5|glitch bit redstone_torch 0 6|gdoodle cow_bell goat_horn 1 1|gem pling brush 1 7|keeper harp string 1 8|emerson bass goat_horn 2 6|axel banjo wooden_shovel 0 4|gameboy bit redstone_torch 0 8|aristo harp bow 0 7|axiom basedrum stick 3 7|patch xylophone bone 1 2").split("\\|")) { String[] w = s.split(" "); WHO.put(w[0], new Plays(w[1], "minecraft:" + w[2], Integer.parseInt(w[3]), Integer.parseInt(w[4]))); }
 	}
 	/** each note as how many semitones over the tune's own C, and how many beats (half a beat to a step) */
 	private static final Map<String, String> TUNES = Map.of(

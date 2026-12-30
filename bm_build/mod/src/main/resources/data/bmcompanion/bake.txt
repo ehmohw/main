@@ -128,3 +128,26 @@ bk.done: It's a fine thing, to make something that's gone by evening, and be gla
 @sovereign
 bk.mix: IT RESISTS. IT WILL BE SMOOTH.
 bk.done: IT IS SWEET. I WILL ALLOW SWEETNESS.
+@emerson
+bk.go: I've no idea what I'm doing. Tell me what to stir. | Aprons over armor. That's the rule of this house.
+bk.wait: Emma used to fall asleep waiting for this part. | Ten minutes more. I'm told I mustn't open the door to look.
+bk.done: The first slice goes to whoever washed up. | It's leaning. So do I, these days. It'll be delicious.
+@axel
+bk.go: YES! I brought the good apples! And the backup apples! | Whose turn is it to lick the spoon? It's mine. It's my turn.
+bk.flour: I'm covered! I look like winter! Take it back! | (he claps, and disappears in a cloud)
+bk.wait: Can you smell it yet? I can smell it. I can't. I'm imagining it. | How long now? ...How long NOW?
+bk.done: LOOK at it! It's GOLDEN! | Careful, it's hot! I know because I touched it! Twice!
+@gameboy
+bk.wait: LOADING... LOADING... SMELLS LIKE 80%. | IT IS A TIMER! I LOVE A TIMER!
+bk.done: CAKE GET! | THE CAKE IS REAL! I CHECKED!
+@aristo
+bk.go: I shall supervise. ...No? I shall MEASURE, then. | Which one's the flour?
+bk.flour: I look like my own bust. | White was never my color. Brush me.
+bk.wait: One can't simply ring a bell for it? | I've stared at that oven for a quarter of an hour. It didn't even curtsy.
+bk.done: I made that. I helped. I was IN THE ROOM. | It sags. It's hideous. I want it framed.
+@axiom
+bk.wait: OVEN SURFACE: 180 DEGREES. I AM ALSO WARM. YOU MAY USE ME. | I AM MONITORING THE DOUGH. IT IS RISING. I HAVE ALLOWED IT.
+bk.done: OBJECT COMPLETE. SMELL: I HAVE NO NOSE. FACES OF THE OTHERS: HAPPY. CONCLUSION: GOOD SMELL.
+@patch
+bk.wait: Is it broken yet? I mean baked. Is it BAKED? | My face is getting hot! My face is a POT!
+bk.done: It cracked on top! It's BEAUTIFUL! It's the best one! | Can I have the bit that fell off?

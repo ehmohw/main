@@ -19,7 +19,7 @@ import java.util.UUID;
 final class Tidy {
 	private Tidy() {}
 
-	private static final Set<String> NEAT = Set.of("pistachio", "leo", "keeper", "omega", "vexis", "ava", "lightbringer", "apo", "chef", "demo", "sovereign", "fishy", "capshun", "kw");
+	private static final Set<String> NEAT = Set.of("pistachio", "leo", "keeper", "omega", "vexis", "ava", "lightbringer", "apo", "chef", "demo", "sovereign", "fishy", "capshun", "kw", "emerson", "axiom");
 	private static final class Bit {
 		Props.Prop p; Vec3 at; String by; String item = ""; int since = Life.now;
 		net.minecraft.world.entity.Interaction hit;

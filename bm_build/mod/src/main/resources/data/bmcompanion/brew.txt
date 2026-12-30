@@ -151,3 +151,27 @@ cf.sip: There. That's gone right down to my needles. | One for me, and one for w
 cf.offer: Sit with me, dear. I've poured you one already.
 al.brew: A little heartsease, a little thread. It's for mending. | You stir it toward yourself. That's how it knows to come home.
 al.done: That'll hold somebody together till morning. | There, now. It smells like being forgiven.
+@emerson
+cf.brew: Strong, no sugar. I was brought up on ships. | The house smells right once this is on.
+cf.sip: (he holds the mug in both hands, and doesn't say anything, very contentedly) | There. Now it's a morning.
+cf.offer: I made you one. I guessed at the milk. | Sit. Drink this. The day will keep.
+al.try: Ava makes this look simple. Two drops? Three? | It says "a pinch". I've large hands. This could go badly.
+al.boom: ...We'll tell Ava that it was the cat. | Nobody's hurt. My beard is a different color. Nobody's hurt.
+@axel
+cf.brew: Cinnamon goes in FIRST. That's the secret. Don't tell anyone. I've told everyone. | It's harvest blend! It's got pumpkin in it! Of course it's got pumpkin in it!
+cf.sip: Aaah. That's a sweater, but on the inside. | Hot hot hot... worth it.
+cf.offer: I made you one! I drew a leaf in the foam! It looks like a squid! | Here! Extra cinnamon! You look like an extra cinnamon person!
+al.try: It says to stir it clockwise. I'm stirring it with a lot of enthusiasm. | Is it supposed to be orange? ...I've made it orange!
+al.boom: Hah! My eyebrows! They're EMBERS! | Okay! So that's not cider! Good to know!
+@aristo
+cf.brew: So the beans go in the... Ah. One GRINDS them. | I'm making it myself. History will want to know.
+cf.sip: Bitter. Expensive. I feel seen. | (his little finger is out. It can't be helped)
+cf.offer: I made you coffee. ME. Drink it slowly, and look impressed. | One lump, or a sensible amount?
+al.try: Cecil does this with his eyes closed. How hard can... which one's bubbling? | A dash of this. For color.
+al.boom: I meant to do that. ...I didn't mean to do that. | My EYEBROW. Singular. Find the other one.
+@patch
+cf.brew: It goes in the pot! I'm PART pot! | It's brown! Is it meant to be brown? Dirt's brown!
+cf.sip: It's running out of my elbow! | Mmm! Hot! Leaky!
+cf.offer: Here! I made it in my own teapot bit! | It's yours! There's a chip in the mug! That's the lucky side!
+al.try: This one and this one and this one and THAT one! | What if the bottle goes IN as well?
+al.boom: HAHAHA! AGAIN! | I'm a different color! I've got a new bit! What IS it?

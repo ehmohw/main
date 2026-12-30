@@ -256,3 +256,51 @@ b.cramped: On the ship, we were stacked. This is better. People say sorry. | Per
 b.company: I had a whole fleet in my head, and I was so lonely. Here there's one of you, and I'm not. | I like to hear somebody else in the room, NOT saying what I'm thinking.
 l.like: There's sun on the floor! Nobody scheduled it! | It's bright. I can see that everybody's different. I like to check.
 l.not: The ship was always dark. I'd like it not to be the ship. | Could we have a lamp? A yellow one? I've strong feelings about yellow.
+@emerson
+b.good: {other}'s good company. Quiet when it's time to be quiet. | I sleep better, hearing {other} across the room.
+b.bad: {other} and I see mornings differently. | I've settled border disputes with less trouble than {other}'s half of the shelf.
+b.claim: Would anybody mind if I had {thing}? I've grown fond of it. | {thing}'s mine, I think. I'll share it, naturally.
+b.cramped: We're a little tight in here. I've been in lifeboats. It's fine. | I'll take the floor. I insist.
+b.company: A house wants more than one set of boots by the door. | I've had enough of rooms with only me in them.
+l.like: That's a good light. Enough to read by, and not to be stared at by. | Leave the lamp just as it is.
+l.not: Might we have another lamp? I like to see everybody's face. | It's dim for an old man's eyes.
+@axel
+b.good: {other} and I stay up talking till we forget what about! | {other} lets me have the window! Best roommate ever!
+b.bad: {other} SWEEPS. I put those leaves there! | I'm not mad at {other}. I'm just being quiet. Very quietly. At them.
+b.claim: Dibs on {thing}! Is that okay? I can un-dibs. | {thing} is mine! I put an acorn on it!
+b.cramped: It's cozy! My elbow's in the hallway, but it's cozy! | We could stack. Has anyone thought about stacking?
+b.company: I'd be so lonely without somebody to say "did you hear that?" to. | A room to myself? I'd just talk to the lamp.
+l.like: That's harvest light! It's all gold! Nobody move! | Perfect! You can see everybody's faces!
+l.not: It's kind of gloomy. Can I hang a pumpkin? I'm going to hang a pumpkin. | Who turned off the afternoon?
+@gameboy
+b.good: {other} IS PLAYER TWO! CO-OP MODE! | {other} LETS ME BE THE NIGHT-LIGHT!
+b.bad: {other} UNPLUGGED ME. I DO NOT HAVE A PLUG. {other} FOUND ONE. | {other} SAYS MY VICTORY MUSIC IS "TOO LONG." IT IS THE CORRECT LENGTH.
+b.claim: {thing}: CLAIMED! KEY ITEM! | THIS IS MY {thing}! IT HAS MY INITIALS! ALL THREE!
+b.cramped: TOO MANY SPRITES ON SCREEN! I AM FLICKERING! | COLLISION DETECTED! SORRY! COLLISION! SORRY!
+b.company: SINGLE PLAYER IS OKAY. MULTIPLAYER IS WHY YOU BUY IT. | I MADE A SECOND CONTROLLER OUT OF A POTATO. IN CASE SOMEBODY COMES.
+l.like: PERFECT LIGHT! I CAN SEE MY OWN FACE! | NO GLARE! TEN OUT OF TEN!
+l.not: LIGHT LEVEL: WRONG. SOMEBODY TILT THE LAMP. | IN MY DAY, WE HAD TO SIT UNDER THE LAMP. IN MY DAY WAS TUESDAY.
+@aristo
+b.good: {other} has manners, and a sense of humor about mine. | {other} says good night to me. Nobody's paid to. Extraordinary.
+b.bad: {other} breathes. All night. In and out. | I asked {other} to lower the lamp. {other} asked if my arm was broken.
+b.claim: {thing} speaks to me. It says, "Aris, at last." | I'll be taking {thing}. ...MAY I take {thing}? There. I asked.
+b.cramped: I've been in smaller carriages. With a goat. Don't ask. | My elbow is in somebody. Do apologize to them.
+b.company: It turns out that I detest dining alone. I only ever had an audience. | Leave the door open. Somebody might come in and be fascinating.
+l.like: That's candlelight. That's forgiving. Leave it. | I look superb in this. Carry on.
+l.not: It's a trifle dark. Nobody can see the embroidery. | Another candle. I'm not at my best as a silhouette.
+@axiom
+b.good: {other} SLEEPS AGAINST MY LEG. I HAVE NOT MOVED IN NINE HOURS. IT IS THE BEST PART OF MY SHIFT. | {other}: COMPATIBLE.
+b.bad: {other} HAS HUNG LAUNDRY ON ME. | {other} CALLS ME "THE TABLE." I AM NOT THE TABLE.
+b.claim: I WILL GUARD {thing}. SPECIFICALLY. NOBODY ELSE'S {thing} WILL BE AS GUARDED. | {thing}: UNDER MY PROTECTION.
+b.cramped: ROOM CONTAINS: OTHERS. ROOM ALSO CONTAINS: ME. THIS IS THE DIFFICULTY. | PLEASE STEP OVER THE LEG. AND THE NEXT LEG.
+b.company: A GUARD WITH NOBODY TO GUARD IS FURNITURE. | THREE HEARTBEATS IN THIS ROOM. I COUNT THEM. IT IS LIKE MUSIC.
+l.like: VISIBILITY: GOOD. SHADOWS: ACCOUNTED FOR. | I CAN SEE THE DOOR, THE WINDOW AND YOU. IDEAL.
+l.not: DARK CORNER DETECTED. I HAVE CHECKED IT FORTY TIMES. PLEASE ADD A LAMP. | I CAN PROVIDE LIGHT. FROM MY EYES. PEOPLE FIND IT "A LOT."
+@patch
+b.good: {other} finds my pieces in the morning and lines them up for me! | {other} doesn't mind the jingling! {other} says that it's like wind chimes!
+b.bad: {other} stepped on my hand! It wasn't even ON me! | {other} threw away my best junk.
+b.claim: {thing}'s got a scratch on it! That one's MINE! | Can {thing} be mine? I'll love it till it breaks! And AFTER!
+b.cramped: That's not my leg! Whose leg? Can I have it? | We're all in a heap! I LOVE a heap!
+b.company: I'm forty-one things, and it's STILL lonely by myself. | Somebody's got to be there to say, "You've dropped a bit."
+l.like: The light comes right through me! I'm on the WALL! | Ooh! I'm all sparkly in here!
+l.not: I can't find my foot! It's too dark to find my foot! | I need light! I'm mostly WINDOW!

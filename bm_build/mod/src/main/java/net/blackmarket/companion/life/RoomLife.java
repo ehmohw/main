@@ -86,14 +86,14 @@ public final class RoomLife {
 		Map.entry("pistachio", "tea tea train read"), Map.entry("ashur", "snack dance fit fit"), Map.entry("chef", "snack snack train tea"), Map.entry("neighbor", "dance dance tea read"), Map.entry("ava", "tea tea read snack"), Map.entry("pearlq", "snack tea dance train"),
 		Map.entry("bloo", "loaf loaf loaf snack"), Map.entry("bender", "snack loaf dance fit"), Map.entry("bones", "snack fit loaf"), Map.entry("capshun", "read read read tea"), Map.entry("kettle", "tea tea dance snack"), Map.entry("henry", "loaf loaf loaf snack train"),
 		Map.entry("nia", "dance train snack loaf"), Map.entry("lightbringer", "tea read loaf dance"), Map.entry("sovereign", "read tea fit"), Map.entry("glitch", "dance loaf snack"), Map.entry("gdoodle", "dance dance snack loaf"), Map.entry("gem", "train train dance read"),
-		Map.entry("keeper", "tea train read"), Map.entry("vexis", "read tea train fit"));
+		Map.entry("keeper", "tea train read"), Map.entry("vexis", "read tea train fit"), Map.entry("emerson", "read tea snack train"), Map.entry("axel", "snack snack dance dance fit"), Map.entry("gameboy", "dance dance loaf fit"), Map.entry("aristo", "tea read dance loaf"), Map.entry("axiom", "loaf train dance"), Map.entry("patch", "dance snack loaf tea"));
 	private static final String[] ALL = { "snack", "read", "tea", "fit", "dance", "loaf", "train" };
 
 	/** pets, animals, and non-humanoids that shouldn't drink tea/coffee, brew, read books, play cards, or toss pillows */
 	static boolean petLike(String key) {
 		Roster.F f = Roster.get(key);
 		if (f != null && (f.animal() || Set.of("quad", "fish", "bird").contains(f.kind))) return true;
-		return Set.of("bender", "henry", "nia", "bones", "gdoodle", "gem", "glitch").contains(key);
+		return Set.of("bender", "henry", "nia", "bones", "gdoodle", "gem", "glitch", "gameboy", "axiom").contains(key);
 	}
 	static boolean humanParty(String kind) { return kind.equals("game") || kind.equals("tea") || kind.equals("books"); }
 

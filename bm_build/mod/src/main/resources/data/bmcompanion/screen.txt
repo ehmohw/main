@@ -96,3 +96,21 @@ gl.sun: B) (it's drawn a palm tree, and it's leaning on it!) | 8) (sparkles! The
 @keeper
 gl.on: There now. I can finally thread a needle without asking the needle. | Oh, my dear, look at all these little ties between you. They're even prettier in focus.
 gl.sun: Am I "with it," dear? What is it? Am I with it yet? | I can't see a single thread in these. What a rest that is.
+@emerson
+gl.on: Good heavens. Leaves. I can see the LEAVES on the trees. | So that's what you look like! I was close.
+gl.sun: Do I look like a man who owes people money? | It's very dark in here. ...Oh. I see. Yes.
+@axel
+gl.on: WHOA. Trees have LEAVES? Separate ones?! | Do I look smart? Do I look like I read?
+gl.sun: Everything's orange! EVERYTHING'S ORANGE! Best glasses ever! | Cool king. That's me. (he walks into a door)
+@gameboy
+gl.on: HD MODE! | A SCREEN... FOR MY SCREEN!
+gl.sun: DEAL WITH IT. | GLARE: DEFEATED!
+@aristo
+gl.on: Do they make me look learned? They'd better. I'm not taking them off to read. | How awful. Everything has edges.
+gl.sun: Now nobody can tell where I'm looking. I'm looking at myself. | Mysterious. Wealthy. Slightly blind.
+@axiom
+gl.on: FOUR EYES. TWO LENSES. WE WILL TAKE TURNS. | RESOLUTION: IMPROVED. LEAVES HAVE VEINS.
+gl.sun: MY EYES ARE HIDDEN. NOBODY CAN TELL MY MOOD. IT IS HAPPY. | COOL. IN BOTH SENSES.
+@patch
+gl.on: These have got TWO windows! | I can see ALL my cracks! There's so MANY! I'm so FANCY!
+gl.sun: Everything's gone like tea! | I'm a COOL lot of junk!

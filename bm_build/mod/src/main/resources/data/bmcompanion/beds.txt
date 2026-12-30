@@ -160,3 +160,33 @@ bd.day: This bed is on a night schedule. ...I made a schedule. I will amend it. 
 bd.eve: You have occupied my quarters without a shot. I would have surrendered, had you asked. | Take it. On the ship I slept standing up. I still know how.
 bd.late: You are up past the third watch. I am, as well. I had hoped that it wasn't only me. | Sleep. I will count the stars. None of them are ours to fight, now.
 bd.woke: You woke the officer, and took the bunk. In the fleet, that is called a promotion. | I was asleep. I was GOOD at it, finally.
+@emerson
+bd.day: Rest there as long as you want. I'll keep the others quiet. | You look as though you needed it. It's yours.
+bd.eve: Have it. I sleep well enough in a chair. | Off with your boots, at least. That was my mother's one law.
+bd.late: You're up late. Is it a bad night? ...Take the warm side. | Get in. I'll sit up a while.
+bd.woke: Hm? Oh. Yes. Of course. I was finished with it. | You have the bed. I'll have the watch. It suits us both.
+@axel
+bd.day: Nap! Great idea! I'll keep the leaves off you! | Take it! There might be an acorn in there. There's definitely an acorn.
+bd.eve: Sure! I sleep in a pile half the time anyway! | It's really comfy! The blanket's got foxes on it!
+bd.late: Can't sleep? Me neither. Want to go look at the moon? | Hop in. I'll do shadow puppets.
+bd.woke: Wha... oh! Hi! ...Oh. You wanted the... yeah, sure. Night. | I was dreaming about soup. You go ahead. I'll go make soup.
+@gameboy
+bd.day: SAVING IN THE DAYTIME? BOLD! | YOU HAVE ENTERED THE NAP ZONE!
+bd.eve: USE MY SAVE POINT! IT IS SOFT! | BED GET!
+bd.late: LATE NIGHT GAMING? JUST ONE MORE LEVEL? I KNOW THE FEELING. | SCREEN DIMMED FOR YOU. GOOD NIGHT.
+bd.woke: YOU WOKE ME AND STOLE MY SPAWN POINT! | BEEP... BED... BEEP... OKAY.
+@aristo
+bd.day: In the afternoon? You've better breeding than I thought. | The left pillow is the good one. Tell nobody.
+bd.eve: Take it. I'll lounge. I'm a professional lounger. | It's four hundred thread. Or it was, before the dog.
+bd.late: You as well? The small hours are full of honest people. | Move over a little. No. A LITTLE.
+bd.woke: You've woken me, and robbed me. It's like being home. | I was asleep, and I was good at it.
+@axiom
+bd.day: I DO NOT USE IT. I ONLY GUARD IT. IT IS VERY SAFE. | DAYTIME REST: APPROVED. SHADE: PROVIDED. BY ME.
+bd.eve: LIE DOWN. I WILL STAND HERE. NOTHING WILL COME THROUGH ME. | BED: OCCUPIED. DOOR: OBSERVED. GOOD NIGHT.
+bd.late: IT IS LATE. YOUR HEART RATE IS LOW. GOOD. KEEP IT LOW. NOT TOO LOW. | THREATS TONIGHT: ONE MOTH. HANDLED.
+bd.woke: YOU ACTIVATED ME IN ORDER TO USE THE BED. LOGICAL. | I WAS IN STANDBY. NOW I STAND. BY.
+@patch
+bd.day: Is that the squishy box? I sleep NEXT to it! You have it! | Mind the button in there. And the spoon. And the other spoon.
+bd.eve: Lie down! I'll be all round you in bits! | It's soft! Nothing breaks on it! It's kind of boring!
+bd.late: Did YOUR head come loose, too? | Shh. My legs are asleep. They're over there.
+bd.woke: Whuh! I'll go in the drawer. I LIKE the drawer. | You're having it? Okay! Is my foot still in it? Keep it warm!

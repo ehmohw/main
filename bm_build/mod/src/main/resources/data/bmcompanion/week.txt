@@ -193,3 +193,39 @@ wk.on: It's {what} today, dear. I've felt everybody tugging toward it since morn
 sp.say: Give me your hand, dear. No, I'm not reading it. ...Well, I am, a little. | Eyes closed, everybody. I'll tell you who's fallen asleep.
 mr.in: You've let a few threads drop, {other}, dear. Let me gather them up. | Hush, {other}. It's only a tangle. I've undone worse before breakfast.
 mr.ow: That tugged a little, {other}. It'll hold. | They've gone, dear. I'll tidy, and leave the thread out for them.
+@emerson
+wk.gift: A house runs on two things: bread, and knowing what day it is. Here. | We drew it up together. There was a vote. It got loud.
+wk.on: It's {what}. I've put on the good cloak. | There's {what}, and I'm told that attendance is compulsory. I told them that.
+sp.say: There's a vegetable on my eye. Is that right? | I've been to coronations with less fuss. ...It IS rather nice.
+mr.in: It's a lived-in sort of room, {other}. Hand me a broom, and we'll live in it a bit less. | Don't apologize, {other}. Many hands. Where's this go?
+mr.ow: They've gone. I'd have liked to put it right first. | Well. I'd better pick up my boots.
+@axel
+wk.gift: We made you a calendar! I did the leaves! They're all leaves! | It's got the whole WEEK on it! I put a star on every day!
+wk.on: It's {what}! I've been up since FIVE! | {what}! Who's going? Everyone's going! YOU'RE going!
+sp.say: Is the mud supposed to be on my face? I had it in my hair. | It smells like a garden and I'm the garden!
+mr.in: Whoa, {other}! This is a GREAT pile! Is it a system? | You should see mine, {other}! This is nothing! Where do you want this sock?
+mr.ow: They left? Was it the leaves? It was the leaves. | Okay. I might rake. A little.
+@gameboy
+wk.gift: EVENT CALENDAR! DAILY EVENTS! NO PAY TO WIN! | SCHEDULE DLC! FREE! HERE!
+wk.on: TODAY'S EVENT: {what}! | {what}! LIMITED TIME! ENDS TONIGHT!
+sp.say: THEY PUT CUCUMBERS ON MY SCREEN. I CAN SEE NOTHING. IT IS GREAT. | SCREEN CLEANING! AAAH! SMOOTH!
+mr.in: SO MANY ITEMS ON YOUR FLOOR, {other}! DO NOT PICK THEM UP! IT IS PERFECT! | {other}! HIDDEN OBJECT GAME! I LOVE IT!
+mr.ow: PLAYER HAS LEFT THE ROOM. | RAGE QUIT. OVER A SOCK.
+@aristo
+wk.gift: We've drawn up a social calendar. There's a day for me. It's all of them. I was overruled. | One has to know what one's late for. Here.
+wk.on: It's {what}! What are you wearing? No. What are you REALLY wearing? | {what} today. I've canceled nothing. I'd nothing to cancel. It's lovely.
+sp.say: At last, something I'm GOOD at. | Clay. Cucumber. Silence. I could weep, but it'd crack.
+mr.in: I've just remembered a pressing engagement, {other}. With anywhere. | {other}, I adore you. I can't be seen in this. I'll write.
+mr.ow: They left. Over THAT? It's only the one... oh. It's under there, as well. | I've walked out of better rooms than this. I never thought about who had to clean them.
+@axiom
+wk.gift: DUTY ROSTER. IT CONTAINS "SPA." I HAVE QUESTIONS. | SCHEDULE ISSUED. GUARD IT.
+wk.on: TODAY'S ORDERS: {what}. | {what}. I WILL ATTEND. I WILL STAND NEAR THE DOOR. HAPPILY.
+sp.say: THEY HAVE POLISHED ME. I CAN SEE EVERYONE IN ME. | CUCUMBERS: INSUFFICIENT. I HAVE FOUR EYES.
+mr.in: {other}. I CANNOT FIND THE FLOOR. I WILL HELP YOU FIND THE FLOOR. | OBSTACLES: 31. LIFTING ALL OF THEM AT ONCE, {other}.
+mr.ow: VISITOR LOST. CAUSE: LAUNDRY. | THEY DID NOT SAY "AT EASE."
+@patch
+wk.gift: It's a week! In SEVEN bits! And they go in ORDER! | Here! I stuck on the days! Tuesday's upside DOWN!
+wk.on: It's {what}! I put my GOOD arm on! | {what}! {what}! Can I bring my spoon?
+sp.say: They polished me! There's a FACE in me! It's MINE! | The mud's going in my cracks! It's just like when I was a FLOOR!
+mr.in: {other}! This is the best room I've ever SEEN! Look at it ALL! | Can I LIVE here, {other}? Under THAT?
+mr.ow: They went away. Did they not want ANY of it? | I'll put it in a pile! A NICE pile!

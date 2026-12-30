@@ -226,3 +226,15 @@ fx.see: That catches the light well, {other}. | It becomes you, {other}. Wear it
 fx.see: YOU ARE DRESSED, {other}. IT IS NOTICED. | THE {outfit}. I PERMIT IT.
 @glitch
 fx.see: "N3W SK1N L0AD3D: {other}. N0 3RR0RS. N1C3." | "{other}.EXE L00KS G00D 1N {outfit}."
+@emerson
+fx.see: You look very fine, {other}. Turn round? ...Very fine. | {other}! I'd have had that painted.
+@axel
+fx.see: {other}! Oh my gosh! Spin! SPIN! | {other}, you look so good that I forgot what I was saying!
+@gameboy
+fx.see: NEW SKIN, {other}! LEGENDARY TIER! | {other} CHANGED PALETTE! I SUPPORT THIS!
+@aristo
+fx.see: {other}. Turn. Slowly. ...I'm furious that I didn't think of it. | Who dressed you, {other}? Marry them.
+@axiom
+fx.see: {other} HAS CHANGED THEIR PLATING. IT SUITS THEM. | NEW EXTERIOR ON {other}. NEARLY CHALLENGED THEM AT THE DOOR.
+@patch
+fx.see: {other}! You swapped ALL your bits! | {other}, you look brand new! Don't worry, it wears off!

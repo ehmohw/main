@@ -31,6 +31,7 @@ final class Touch {
 	private Touch() {}
 
 	static void init() {
+		Axiom.init();
 		// (3.4k, the owner: "I can hit Emma when she's out as a follower, but not most other followers. And if my followers are in
 		//  neutral mode, they will begin attacking her as well." - the game spares a tamed WOLF from its owner's blows, and nearly
 		//  every follower's body is one; Emma's is a cat, and a blow that lands also sets your wolves on her (their own "attack what
@@ -149,7 +150,7 @@ final class Touch {
 	/** 3.5t: the follower a click box is for: the one it rides - or, a box that stands by itself (KillerWatt's, Apophiss's: they were
 	 *  never found, so sneak + right-click went to the pack, which sat them or said how to ride), p's nearest of that kind. */
 	private static final Map<String, String> BOXES = Map.of("bm.kxhit", "bm.kxpet", "bm.aphit", "bm.appet");
-	private static Entity owner(Interaction box, ServerPlayer p) {
+	static Entity owner(Interaction box, ServerPlayer p) {
 		if (box.getVehicle() != null) return box.getVehicle();
 		// Resolve custom-body relay hitboxes (bm.bhit) for ALL followers (including at-home Ava, Celi, Pearl, etc.)!
 		var body = net.blackmarket.companion.body.Bodies.of(box);
@@ -245,7 +246,7 @@ final class Touch {
 	}
 
 	// ================================================================ 3.5q MINERAL FEEDING & THEMED DAILY GIFTS (1/DAY)
-	static final Set<String> MINERAL_FEEDERS = Set.of("gem", "chaos", "mimic", "cairn", "ferro", "talus");
+	static final Set<String> MINERAL_FEEDERS = Set.of("gem", "chaos", "mimic", "cairn", "ferro", "talus", "axiom", "patch", "gameboy");
 	static final Set<String> FEMALE_FOLLOWERS = Set.of("emma", "celi", "ava", "pearlq", "nia", "gdoodle", "pxemma", "dryad");
 	static final Set<String> UNDEAD_VILLAIN = Set.of(
 		"demo", "omega", "sovereign", "bones",
@@ -692,8 +693,7 @@ final class Touch {
 		Map.entry("glitch", "minecraft:chorus_fruit"),
 		Map.entry("gdoodle", "minecraft:golden_carrot"),
 		Map.entry("gem", "minecraft:melon_slice"),
-		Map.entry("keeper", "minecraft:honey_bottle")
-	);
+		Map.entry("keeper", "minecraft:honey_bottle"), Map.entry("emerson", "minecraft:cooked_salmon"), Map.entry("axel", "minecraft:pumpkin_pie"), Map.entry("aristo", "minecraft:golden_apple"), Map.entry("patch", "minecraft:cookie"));
 
 	/** 3.7e, the owner: "High quality foods (like golden apples, carrots, and enchanted golden apples) should boost bond much higher, with enchanted golden apples giving the highest bond boost": over what the meal is worth anyway */
 	private static int fine(String id) {
@@ -735,8 +735,7 @@ final class Touch {
 		Map.entry("glitch", Set.of("minecraft:bread", "minecraft:baked_potato")),
 		Map.entry("gdoodle", Set.of("minecraft:chicken", "minecraft:cooked_chicken")),
 		Map.entry("gem", Set.of("minecraft:dried_kelp", "minecraft:beetroot")),
-		Map.entry("keeper", Set.of("minecraft:dried_kelp", "minecraft:chorus_fruit"))
-	);
+		Map.entry("keeper", Set.of("minecraft:dried_kelp", "minecraft:chorus_fruit")), Map.entry("emerson", Set.of("minecraft:pufferfish", "minecraft:spider_eye")), Map.entry("axel", Set.of("minecraft:dried_kelp", "minecraft:pufferfish")), Map.entry("aristo", Set.of("minecraft:dried_kelp", "minecraft:potato")), Map.entry("patch", Set.of("minecraft:dried_kelp", "minecraft:poisonous_potato")));
 
 	static void feed(Life.S st, ServerPlayer p, ItemStack held) {
 		if (Life.now - st.lastGesture < 10) return;

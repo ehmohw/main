@@ -321,3 +321,63 @@ d.drown: That is not air! Up! UP! You only have the one of you! | Your lungs are
 d.fire: You are burning. This is not the useful kind. | Combustion! In progress! On YOU! | It wants oxygen! ROLL! Don't give it any!
 d.cactus: It has one defense, and you walked into it. I admire its focus. | It's covered in small refusals. | I've counted forty-one. This won't take long. Tell me about your favorite color.
 d.lava: OUT! I have watched a star eat things. Get OUT! | We dropped people in stars. I know what it sounds like. I can't hear it from YOU. OUT! | One voice! I've only the ONE voice I care for! CLIMB!
+@emerson
+k.1: Nobody move. ...All right. Softly. | It heard us. Then we'll give it nothing more to hear.
+k.2: That's twice. Take my hand, and step where I step. | Slowly. Think of a sleeping child.
+k.3: One more, and it comes up. We should go. | I don't give many orders. LEAVE. That's one.
+k.4: It's here. Get behind me. I love you all. RUN. | GO! I'll be right behind you! GO!
+d.fall: I've got you. Can you stand? Which leg? | That was too high. You know that it was. I won't say so again.
+d.drown: UP! Up to the air! Kick! | Not everybody can breathe down there. I'd forgotten. Forgive me.
+d.fire: Roll! Here, under the cloak! | Out! It's out. You're all right.
+d.cactus: Hold still. I'll do the big one first. | A plant won that. We needn't tell anyone.
+d.lava: YOUR HAND! GIVE ME YOUR HAND! | Don't you EVER... You're all right. You're all right. Sit.
+@axel
+k.1: What was that? What WAS that? Was that me? | Oops. I crunched. That was a crunch.
+k.2: Okay, two. Two's a lot. Let's be really, really small. | (he's walking on the very edges of his boots)
+k.3: One more and it's coming, isn't it? Let's go. Let's go go go. | I want to go home now, please.
+k.4: IT'S HERE IT'S HERE IT'S HERE! RUN! | Leave the pumpkin! LEAVE THE PUMPKIN!
+d.fall: Aim for LEAVES! That's what they're FOR! | Oof! I felt that from here! Do you want my scarf?
+d.drown: UP! Air's UP! Follow the bubbles! | Emma can do that! You CAN'T!
+d.fire: Hot! HOT! Roll! I've got cider! Hold still! | Stay back from ME! I'm all LEAVES!
+d.cactus: It hugged you! It doesn't know how! | Pokey! I'll get them out. Think about pie.
+d.lava: NO! No no no! Out! GET OUT! | I've got you! I've got you! Oh, wow. Okay. We're okay.
+@gameboy
+k.1: THAT WAS AN ALARM. STEALTH METER: DOWN ONE. | OOPS. LOUD FOOTSTEP. LOUD FOOTSTEP!
+k.2: TWO ALARMS! CROUCH! PRESS CROUCH! | MUTE! MUTE! MUTE!
+k.3: ONE MORE AND IT IS A BOSS FIGHT. WE DO NOT WANT THIS BOSS FIGHT. | LEAVE LEVEL? YES. YES. YES.
+k.4: IT SPAWNED! IT SPAWNED! RUN! HOLD B! | GAME OVER MUSIC IS QUEUED! DO NOT LET IT PLAY!
+d.fall: FALL DAMAGE! ROLL NEXT TIME! | YOU MISSED THE PLATFORM! HAPPENS TO EVERYBODY!
+d.drown: AIR BUBBLES! WHERE ARE THE BIG BUBBLES?! | THE DROWNING MUSIC IS PLAYING! GO UP!
+d.fire: BURN STATUS! ROLL! MASH! | HOT TILE! HOT TILE!
+d.cactus: SPIKES! ALWAYS SPIKES! | -1! WHO PUTS SPIKES ON A PLANT!
+d.lava: INSTANT DEATH TILE! GET OUT! GET OUT! | THE FLOOR WAS LAVA! THE FLOOR WAS ACTUALLY LAVA!
+@aristo
+k.1: What a hideous noise. I do apologize. Was that me? | Something's displeased. I know the tone.
+k.2: Twice, now. I'd suggest that we take our boots off. | I'd like to leave a party before I'm asked to, for once.
+k.3: The next one brings the host. OUT. | I've tested people's patience for a living. That's the end of it. Go.
+k.4: It's HERE! Leave the hat! LEAVE THE HAT! | RUN! I'll be graceful LATER!
+d.fall: From THERE? In those shoes? | One bows at the top of the stairs. One doesn't dive.
+d.drown: UP! You're turning a color! | Emma's lot can do that! We cannot! UP!
+d.fire: You're alight! It's not a good look! ROLL! | Put them out! Use the wine! USE THE WINE!
+d.cactus: It's a chair with no manners. | Tweezers. Hold my glass.
+d.lava: NO! Out! OUT! Give me your... give me your HAND! | You're singed. You're alive. I'm sitting down.
+@axiom
+k.1: ALARM TRIGGERED. SOURCE: MY LEFT FRONT FOOT. | SOMETHING BELOW HAS TAKEN NOTE OF US.
+k.2: SECOND ALARM. LIFTING FEET HIGHER. SETTING THEM DOWN SLOWER. | IT IS LISTENING. SO AM I. WE ARE BOTH LISTENING.
+k.3: ONE MORE BRINGS IT. WITHDRAW. I WILL WALK LAST. | RETREAT IS A FORM OF GUARDING.
+k.4: IT IS HERE. RUN. I WILL BE A WALL FOR AS LONG AS I AM A WALL. | GO. GO. I AM HEAVY. IT WILL HEAR ME FIRST. GOOD.
+d.fall: IMPACT. YOU BEND MORE THAN I DO. STILL TOO MUCH. | NEXT TIME, FALL ON ME.
+d.drown: AIR. AIR. I CANNOT FOLLOW YOU DOWN THERE. COME UP. COME UP. | SURFACE IMMEDIATELY. PLEASE.
+d.fire: YOU ARE BURNING. YOU ARE NOT RATED FOR THAT. | EXTINGUISH THE FRIEND. EXTINGUISH THE FRIEND.
+d.cactus: THE PLANT IS ARMED. | EXTRACTING SPINE. HOLD STILL. THIS CLAW IS FOR SMALL THINGS.
+d.lava: OUT. OUT. TAKE MY LEG. TAKE IT. OUT. | THAT WOULD NOT HAVE HURT ME. IT SHOULD HAVE BEEN ME.
+@patch
+k.1: Was that my jingle? That was my jingle. | Uh oh. The floor YELLED.
+k.2: It yelled AGAIN. Hold my spoon. Hold it TIGHT. | I'm trying to be soft. I'm made of PLATES.
+k.3: One more, and something comes up. I don't want to see it. Can we go? Can ALL of us go? | I'll carry my feet! They're too LOUD!
+k.4: IT'S OUT! RUN! If I drop a bit, LEAVE it! | Throw my arm over THERE! It'll go THERE! THROW IT!
+d.fall: You bounced! ...You didn't bounce. Oh no. | Falling's MY job! You're not BUILT for it!
+d.drown: Get OUT of there! You'll go all SOFT! | You're bubbling! UP! Go UP!
+d.fire: You're getting FIRED! Not like a POT! | Hot hot hot! Pat it! With my HAND! TAKE my hand!
+d.cactus: It gave you bits of it! They're the POKEY bits! | Can I have those, after?
+d.lava: NO! Nothing comes back from THAT! NOTHING! OUT! | Lava doesn't leave BITS! Don't you EVER!

@@ -1154,7 +1154,7 @@ public final class Footwear {
 				case "demo" -> "dm_legr";
 				case "dennis" -> "dw_legr";
 				case "neighbor" -> "nb_legr";
-				case "tul" -> "tu_legr";
+				case "tul" -> "tu_legr"; case "emerson" -> "ek_legr"; case "axel" -> "au_legr"; case "aristo" -> "hr_legr";
 				case "leo" -> "le_legr";
 				case "capshun" -> "cs_shinr";
 				default -> key.substring(0, 2) + "_legr";

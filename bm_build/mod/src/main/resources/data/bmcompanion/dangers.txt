@@ -674,3 +674,129 @@ h.boss: He is in charge. He looks exhausted. I can recommend stopping.
 h.vault: It is only yellow metal. And yet you are all smiling. I am beginning to see it.
 h.win: We took something, and nobody was improved. I believe this is called "fun".
 h.fail: It went wrong, and we are all still here. In the fleet, those never went together.
+@emerson
+n.blood: Red moon. Everyone inside my cloak, and I'm only partly joking. | I've stood through a few of these. We hold the door, and it passes.
+n.inv: They've come from a long way off to be this rude. | Shields up. They want what isn't theirs. So did the last lot.
+n.dread: I know this dark. Don't look for me in it. Stay by me. | Tonight, nobody goes out alone. Not for anything.
+n.lucky: A good omen for once. Make a wish. I've already had mine. | Look at that sky. Somebody's feeling generous.
+v.dragon: That's a very large animal, with a great deal to protect. So have I. | Watch the wings. I'll watch you.
+v.wither: Three heads, and not a kind thought in any of them. | Stay where I can reach you!
+v.warden: It can't see us. Be gentle with your feet. | I don't want to fight that. I want to walk everyone quietly home.
+v.elder: She was guarding something once. I'm sorry for her. Keep moving. | My arms feel like lead. Get behind the pillar.
+v.ravager: Hold the line. It's only a very angry cow. | Let it come to me. I've the shoulders for it.
+v.creaking: Don't take your eyes off it. I'll go round. | Its heart is in the tree. Isn't everybody's in something?
+b.deep: Softly. This is a place for soft feet. | I can hear my own armor. I've never disliked it so much.
+b.soul: So many. I'd take off my crown, if I weren't afraid to lose it here. | Walk gently. You're walking on somebody's father.
+b.basalt: Nothing has ever grown here. It isn't for want of heat. | Mind the edges. I'm not young enough to catch you twice.
+b.pale: No birds. I don't trust a wood with no birds. | Whatever did this was very sad, or very cruel.
+b.void: Hold on to me. I mean it. Hold on. | It's like being ill, this place. It's far from everybody.
+h.in: I've never robbed anybody. ...They're robbers themselves? Very well. | I'd rather knock. I see that we aren't knocking.
+h.boss: That will be the householder. | Put the bags down. This one first.
+h.vault: Take what's needed. Leave it tidy. | All of this, and somebody outside is hungry.
+h.win: Nobody hurt, and nobody the poorer who couldn't stand it. A good night. | I'd make a dreadful criminal. I wanted to leave a note.
+h.fail: We all came out of it. That's the only part I count. | We'll laugh about that. Not tonight. But we will.
+@axel
+n.blood: That's the wrong red. I know my reds. That's the wrong one. | Stay close! And if I scream, it's a battle cry!
+n.inv: Are those SHIPS? Those are ships! They're landing on somebody's turnips! | We don't go to your place and shoot things!
+n.dread: It's so dark. The trees don't like it. I don't like it. Can I hold your sleeve? | I'll keep the lantern up. As long as the pumpkin's smiling, we're okay.
+n.lucky: Look UP! Everybody look up! It's all sparkly! | Lucky night! I'm going to ask somebody to dance! ...Tomorrow. Maybe.
+v.dragon: That is a DRAGON. That's a whole DRAGON. | Pretty! And terrible! Pretty terrible!
+v.wither: Everything's dying round it! Hey! Quit it! Those are FLOWERS! | Three heads! Which one do I hit?! ALL of them?!
+v.warden: Nobody crunch. No leaves. Oh no. I'm all leaves. | (he's holding every leaf on him perfectly still)
+v.elder: I just saw a ghost fish in my face! | My arms feel like wet hay!
+v.ravager: BIG COW! BIG MAD COW! | I'm good with cows! Not that one! That one's rude!
+v.creaking: It's a tree! It's a MEAN tree! I didn't know there were mean ones! | Hey, buddy. I like trees. Can we talk about this?
+b.deep: Shh. Even the moss is holding its breath. | I'm shedding. Quietly. Sorry.
+b.soul: There's faces. In the ground. Hi. Sorry. Excuse me. | I'd plant something here. They'd like that.
+b.basalt: Nothing's grown here EVER. Not even a weed! | It's like the end of a bonfire that nobody enjoyed.
+b.pale: All the color's gone. All of it. That's... no. That's my worst dream. | Hang on, trees. I'll bring you some red.
+b.void: There's no ground! Where's the GROUND go?! | There's no seasons here, are there? Not even one.
+h.in: Are we sneaking? I'm a very crunchy person to sneak with. | A heist! Emma's going to think that this is so cool. ...Not that I care.
+h.boss: He's REALLY big! Does he want cider?! He doesn't want cider! | Okay! Pumpkins out!
+h.vault: Whoa! It's like raking up gold! | We're only taking it back, right? Then it's harvest. That's what harvest is!
+h.win: WE DID IT! Group hug! Everybody! You too! | I was so scared! That was AMAZING!
+h.fail: We tried! Everybody still has all their arms! That's a win to me! | Next year. I mean, next time. We'll get them next time.
+@gameboy
+n.blood: SCREEN TINT: RED. THAT IS NEVER A FRIENDLY SCREEN TINT. | HARD MODE NIGHT! STAY NEAR PLAYER ONE!
+n.inv: INVADERS! ACTUAL INVADERS! LEFT, RIGHT, DOWN A BIT! | THEY MOVE FASTER WHEN THERE ARE FEWER OF THEM! I KNOW THIS ONE!
+n.dread: BRIGHTNESS: TURNED ALL THE WAY DOWN. BY SOMEBODY ELSE. | I DO NOT HAVE A BACKLIGHT! I WAS THE FIRST MODEL! STAY CLOSE!
+n.lucky: BONUS NIGHT! | EVERY MOB DROPS LOOT! EVERY MOB! DROPS! LOOT!
+v.dragon: FINAL BOSS! FINAL BOSS! DID YOU SAVE?! | IT HAS SO MANY PIXELS!
+v.wither: THREE HEADS! THREE HEALTH BARS?! | SKULLS INCOMING! DODGE THE BLUE ONES!
+v.warden: STEALTH SECTION! VOLUME... ZERO. | (its screen says: SHHHH)
+v.elder: THAT WAS A JUMP SCARE! THERE SHOULD BE A WARNING ON THE BOX! | MINING SPEED: DEBUFFED!
+v.ravager: BULL BOSS! STAND BY THE WALL! THEN DO NOT! | IT CHARGES! THEN IT IS DIZZY! THAT IS THE PATTERN!
+v.creaking: IT ONLY MOVES WHEN YOU LOOK AWAY! LIKE THE GHOSTS! | HIDDEN WEAK POINT: IN THE TREE!
+b.deep: NO MUSIC ON THIS LEVEL. NO MUSIC IS THE SCARIEST MUSIC. | TURNING MY LITTLE LIGHT DOWN...
+b.soul: THE FLOOR IS MADE OF GAME OVERS. | GRAB ZONE! DO NOT STAND STILL!
+b.basalt: PLATFORMING SECTION. NO RAILINGS. TYPICAL. | LAVA LEVEL, PART TWO!
+b.pale: DID SOMEBODY FORGET THE COLOR CARTRIDGE? ...THAT IS MY JOKE. THAT IS ONLY FOR ME. | GRAYSCALE. I SHOULD LIKE IT HERE. I DO NOT.
+b.void: BOTTOMLESS PIT! I HAVE FALLEN IN SO MANY OF THESE! | EDGE OF THE MAP!
+h.in: HEIST MODE! SNEAKY MUSIC! DOO DOO DOO, DOO... | STEALTH: 40%. I SQUEAK.
+h.boss: BOSS DOOR! BIG FANCY DOOR MEANS BOSS! | WARNING! A CHALLENGER APPROACHES!
+h.vault: COINS! COINS! COINS! (it makes the noise for every single one) | BONUS ROOM!
+h.win: MISSION COMPLETE! RANK: S! | (fireworks, four pixels each)
+h.fail: CONTINUE? YES. ALWAYS YES. | WE LEARNED THE PATTERN! THAT IS HOW IT WORKS!
+@aristo
+n.blood: A red moon. How theatrical. Do stand near me. | I look good in this light. It's the only thing to be said for it.
+n.inv: Uninvited. At THIS hour. In those SHOES. | They want to be ruled by one voice. I was that voice's son. Fight them.
+n.dread: I've been in that dark. I'd hoped that I'd dreamt it. Take my arm. | It doesn't flatter you, down there. It simply forgets you. Stay close.
+n.lucky: The heavens have dressed for us. | Quickly, wish for something vulgar.
+v.dragon: Good LORD. | I've met duchesses with that expression.
+v.wither: Three heads, and it still can't hold a conversation. | It rots what it looks at. I knew a judge like that.
+v.warden: (he is, for once in his life, not saying anything) | Don't breathe. Don't clink.
+v.elder: She waved a fish at me. I feel dreadful. | My arms have gone. I need those for gesturing.
+v.ravager: Somebody shut the GATE on that! | It's a bull, in a bad mood, in my way.
+v.creaking: It moves when one isn't looking. So does my brother. | Kill the tree. There's a heart in it. How gothic.
+b.deep: There isn't an echo. I always had an echo. | I'd like to go somewhere with curtains.
+b.soul: So many. And all of them somebody's servants. I'd like to say that I'm sorry. Is there a form? | They haven't any faces I know. That's rather the point, isn't it?
+b.basalt: Gray. Gray. GRAY. Who's responsible? | I've attended dinners with more life.
+b.pale: It's as if somebody forgot to pay for the color. | I don't care for how it looks at one.
+b.void: There's nothing holding anything UP. | How empty. It's like being right all the time.
+h.in: Robbery! In good company! Why did I never DO this? | I'll go in by the front. I look as though I own it.
+h.boss: That is a very large butler. | Good evening! We've come about the silver!
+h.vault: I grew up in a room like this. It's odd. It looks smaller. | Take the ugly things first. They're always worth the most.
+h.win: Ha! Did you SEE their faces? Drinks! Drinks for everybody! | Give half of it away. ...I said it before I'd thought. Good. Give half of it away.
+h.fail: We'll say that it was a rehearsal. | I've failed at grander things. One gets up.
+@axiom
+n.blood: MOON COLOR: INCORRECT. ALL UNITS TO ME. I AM ALL UNITS. YOU COME TO ME. | HOSTILES WILL BE NUMEROUS TONIGHT. SO WILL MY FEET.
+n.inv: UNKNOWN MACHINES. THEY HAVE NO FRIENDS IN THEM. I CHECKED. | I AM ALSO A MACHINE. I WAS NEVER ON THEIR SIDE.
+n.dread: MY SHARD DIMS. STAY WHERE ITS LIGHT REACHES. | THE KINGDOM'S LAST ORDER WAS "HOLD." I AM HOLDING.
+n.lucky: SKY: DECORATED. I HAVE NO PROTOCOL FOR LUCK. I WILL STAND UNDER IT. | WISH SUBMITTED. CONTENTS: CLASSIFIED. IT IS ABOUT YOU.
+v.dragon: LARGE. AIRBORNE. TERRITORIAL. SHE GUARDS SOMETHING. I ALMOST SALUTED. | WING DOWN IS WHEN YOU STRIKE.
+v.wither: THREE HEADS. NO AGREEMENT BETWEEN THEM. | IT ROTS METAL. IT DOES NOT ROT THIS METAL. GET BEHIND ME.
+v.warden: IT CANNOT SEE. IT HEARS WEIGHT. I AM THE WRONG FRIEND FOR THIS. | (all four legs have locked)
+v.elder: IT HAS ONE EYE. I HAVE FOUR. IT IS STILL WINNING. | WATER IS IN MY KNEES.
+v.ravager: IT CHARGES. I DO NOT MOVE. LET US SEE. | I HAVE BEEN CALLED A BULL. INCORRECT. THAT IS A BULL.
+v.creaking: IT MOVES WHEN UNOBSERVED. I DO NOT BLINK. PROBLEM SOLVED. | THE HEART IS STORED ELSEWHERE. SENSIBLE DESIGN.
+b.deep: WALKING SOFTLY. (thud) SOFTLY. (thud) I AM SORRY. (thud) | WHOEVER GUARDED THIS PLACE FAILED. I WOULD LIKE TO KNOW WHY.
+b.soul: THE GROUND HAS VOICES. THEY ARE ALL SAYING "WAIT." | SOFT. SAD. SINKING.
+b.basalt: STONE COLUMNS. ORDERLY. NOBODY HOME. I UNDERSTAND THIS PLACE. | ASH IN THE JOINTS.
+b.pale: NO LEAF COLOR DETECTED. THIS IS THE OPPOSITE OF HOME. | IF KING AXEL SEES THIS HE WILL TRY TO HUG IT.
+b.void: NOTHING BELOW. NOTHING BELOW. REPEAT: NOTHING BELOW. | I SINK IN MOST THINGS. HERE THERE IS NOT EVEN SOMETHING TO SINK IN.
+h.in: I AM TOLD TO SNEAK. I WEIGH AS MUCH AS A BARN. WE WILL SEE. | MISSION: TAKE BACK WHAT WAS TAKEN. THAT IS GUARDING. BACKWARD.
+h.boss: LARGE GUARDIAN. IT ALSO THINKS THAT IT IS DOING ITS JOB. BE QUICK. | I WILL TAKE THE FRONT. I AM THE FRONT.
+h.vault: DOOR OPEN. A GOOD DOOR. IT DID ITS BEST. | METALS DETECTED: ALL OF THEM. I AM FEELING HUNGRY.
+h.win: ALL FRIENDS ACCOUNTED FOR. SUBSEQUENTLY: TREASURE. | WE WERE NOT QUIET. WE WERE THOROUGH.
+h.fail: TREASURE LOST: SOME. FRIENDS LOST: ZERO. RESULT: SUCCESS. | I HAVE RECORDED THE LAYOUT. THEY WILL REGRET THE LAYOUT.
+@patch
+n.blood: The moon's cracked, and it's leaking! | Everybody's mad! Stick by me! I'm sticky!
+n.inv: They're all the SAME! Every one! Who'd want to be all the SAME? | They've got shiny bits! We could HAVE the shiny bits!
+n.dread: I don't like it. It's the dark that you get INSIDE the box. | Hold my hand. You can hold it even if I'm over here.
+n.lucky: Bits are falling out of the SKY! And they're all GLOWY! | Wish wish wish! I wished for a hinge!
+v.dragon: That's a BIG one! That'd make SO many bits! | She's all one piece. She must be so careful.
+v.wither: It breaks things, and it doesn't KEEP them! That's just MEAN! | Three heads! Lucky!
+v.warden: Shh, bits. Shh. Nobody jingle. | (it's holding all of itself very tightly)
+v.elder: That fish went THROUGH me! | My arm won't do the thing! NEITHER of my arms!
+v.ravager: Don't let it in the KITCHEN! | It's going to bump me! It's going to... (crash) IT BUMPED ME!
+v.creaking: It's a chair that got ANGRY! | Its middle's not in it! It's in the TREE! I do that!
+b.deep: I'm the jingliest thing in the world, and I'm HERE. | Every bit of me's scared separately.
+b.soul: They're bits of people. Only the sad bits. | I'd put you all back together if I knew which was which.
+b.basalt: It's a floor that somebody dropped. | Everything here's already burnt! What do you do with burnt?
+b.pale: Who took the color out? Is it in a box? | It creaks. I creak. We're not the same.
+b.void: Don't drop me. Don't drop me HERE. I'd never get to the floor. | There's no floor! How do you BREAK?
+h.in: We're robbing it? I'm VERY good! I'm made of robbed stuff! | If anybody looks, I'll be a pile of junk! I've been practicing for my whole LIFE!
+h.boss: He's going to break us! I'm USED to it! You go round! | Ooh, look at the big shiny plates on HIM!
+h.vault: It's all UNBROKEN! ...Can I have the box it came in? | Is there any with a dent? I want the one with the dent!
+h.win: WE DID IT! I lost a leg! Whose leg is THIS? | We got it! And nobody cracked!
+h.fail: It went wrong! It's OKAY! That's where I come from! | We're a bit smashed! We'll be BETTER smashed!

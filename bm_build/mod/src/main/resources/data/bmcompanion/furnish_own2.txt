@@ -122,3 +122,27 @@ keep diamond: Thimble ~ It's a very small thimble.
 wear iron_chestplate+emerald/flow: Armor, Decorative ~ Protection: minimal. Delight: considerable.
 show end_crystal: It Spins ~ That's all that it does! It just SPINS!
 keep emerald: A Color I Prefer ~ Out of all of the colors. It checked them ALL.
+@emerson
+wear diamond_chestplate+gold/tide: Armor of the Tide ~ It has a dent in the front. The other fellow has none left to show.
+show clock: The Ballroom Clock ~ It stopped during a waltz. They never wound it again.
+keep heart_of_the_sea: A Drop of the Kingdom ~ It's warm, if you hold it long enough.
+@axel
+wear golden_chestplate+copper/wild: Coronation Armor ~ He's worn it once. It got jam on it.
+show golden_carrot: Best in Show ~ He didn't win it. He was so happy for them.
+keep pumpkin_pie: The Pie of State ~ Every king's handed one. You're not supposed to eat it. It's been hard.
+@gameboy
+wear iron_chestplate+redstone/bolt: Mech Suit (Prototype) ~ Unlocks at 100%.
+show amethyst_shard: Rare Candy ~ It's never going to use it. It's saving it. It's always saving it.
+keep music_disc_cat: Lost Soundtrack ~ Side B is just the pause noise.
+@aristo
+wear golden_chestplate+amethyst/silence: Parade Armor ~ It's never been in a parade.
+show clock: Cecil's Watch ~ It runs backward on Thursdays. They think it's hilarious.
+keep emerald: The Baker's Change ~ Tam gave it to him. He's never been given change before.
+@axiom
+wear netherite_chestplate+iron/bolt: The Gate Captain's Armor ~ He told it to hold. It held.
+show compass: Points at the Gate ~ There's no gate. It still points.
+keep echo_shard: Something From Below ~ It hums wrong. It's keeping it away from everybody.
+@patch
+wear chainmail_chestplate+gold/shaper: Mended Armor ~ It's more gold than armor, by now.
+show clock: It's Always Then ~ The hands fell off. It's wearing them.
+keep amethyst_shard: From the Spiky One ~ "It said, 'Take this. I don't care.' It cared."

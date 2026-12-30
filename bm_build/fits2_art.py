@@ -402,7 +402,7 @@ def makeup(A, who, tex):
     for y in range(im.height):
         for x in range(im.width):
             a = px[x, y]; d = sum(abs(a[i] - s0[i]) for i in range(3)); L = sum(a[:3]) / sum(s0); blue = a[2] > a[0] + 24 and d > 90; gold = a[0] > 200 and a[1] > 130 and a[2] < 110; green = a[1] > a[0] + 28 and a[1] > a[2] + 20
-            if 'face' in q and y < 40 and x < 40 and ((blue and who in ('emma', 'ava', 'pearlq') and y > 8 and not (who == 'pearlq' and a[1] > a[2])) or who == 'celi' and gold and y > 16 or who == 'leo' and green): iris.append((x, y)); e = rgb(eye); k = .55 + .75 * sum(a[:3]) / 600 if who not in ('emma', 'leo') else 1; px[x, y] = tuple(min(255, int(v * k)) for v in e) + (a[3],); continue
+            if 'face' in q and y < 40 and x < 40 and ((blue and who in ('emma', 'ava', 'pearlq') and y > 8 and not (who == 'pearlq' and a[1] > a[2])) or who == 'celi' and gold and y > 16 or who == 'leo' and green): iris.append((x, y)); e = rgb(eye); k = .55 + .75 * sum(a[:3]) / 600 if who not in ('emma', 'leo') else 1 if who == 'leo' else .60 if sum(a[:3]) < 130 else .74 if sum(a[:3]) < 260 else .86 if sum(a[:3]) < 400 else .97; px[x, y] = tuple(min(255, int(v * k)) for v in e) + (a[3],); continue
             hue = max(a[:3]) - min(a[:3]); like = d < 74 or (a[0] > a[1] > a[2] and L > .52 and L < 1.12 and d < 150 and who != 'celi') or (who == 'celi' and a[2] > a[1] > a[0] and L > .5)
             if like and to != s0: k = max(.45, min(1.12, L)); px[x, y] = tuple(max(0, min(255, int(v * k))) for v in to) + (a[3],)
     if 'face' in q:

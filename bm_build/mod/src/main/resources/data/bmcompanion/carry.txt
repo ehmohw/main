@@ -89,3 +89,21 @@ y.left: Off you go. I've got hold of the other end of you. | No harm done, dear.
 @vexis
 y.up: I calculated this. I calculated it WRONG. This is BETTER! | I have piloted a ship. This is much closer to flying.
 y.left: You apologized to me. I'm going to stand here for a moment, and be a person that somebody apologized to. | Acknowledged! I mean: that's all right!
+@emerson
+y.up: Emma, I'm in full armor. Emma. ...You ARE strong, aren't you? | I used to carry you up the stairs just like this.
+y.left: Go on, my girl. I'll walk. I'll be right behind you. | Don't look back at me. Look where you're flying!
+@axel
+y.up: EMMA! You're CARRYING me! This is the BEST... I mean. This is fine. Normal. | Don't look at my face! It's red from the WIND!
+y.left: That's okay! Go, go! ...She said sorry. Did you hear? She said it to ME. | I'll catch up! I'm really fast in a tailwind!
+@gameboy
+y.up: FLYING STAGE! FLYING STAGE! | I AM HANDHELD! I AM FINALLY BEING HELD IN HANDS!
+y.left: I WILL TAKE THE LAND LEVEL! | SPLIT SCREEN! SEE YOU THERE!
+@aristo
+y.up: Emma! My COAT! ...Oh. Oh, but look at the VIEW. | I'm not screaming. I'm projecting.
+y.left: No, no. Go on. I'll walk. Like a... like a WALKER. | Bring me back something from the sky.
+@axiom
+y.up: EMMA. THIS IS NOT POSSIBLE. I WEIGH... EMMA. | MY FEET ARE NOT TOUCHING ANYTHING. I DO NOT CARE FOR IT. I CARE FOR IT A LITTLE.
+y.left: UNDERSTOOD. I WILL WALK. IN A STRAIGHT LINE. THROUGH THINGS. | FLY AHEAD. I WILL BE THE NOISE BEHIND YOU.
+@patch
+y.up: Emma's got me! Emma's got MOST of me! | I can see my legs! They're down THERE! Hi, legs!
+y.left: Go on! I'll roll! | Take my hand! No, TAKE it! It'll be company!

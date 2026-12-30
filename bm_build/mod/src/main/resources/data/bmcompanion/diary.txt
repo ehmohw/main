@@ -256,3 +256,51 @@ di.think: If no one is giving orders, then who is it that I am obeying when I am
 di.list: PREFERENCES (NEW) / the round cookie / the left side of the bed / mornings | THINGS I MAY NOW DO / leave / stay / choose which
 di.verse: Eight hundred stars / on the bridge of the ship. / I never once looked. / I had orders. I'd skip.
 di.ps: I have reviewed this entry. It is still accurate. That is unusual, for feelings. | AMENDED: I like two hats. | I showed this page to someone. Nothing bad occurred.
+@emerson
+di.day: Ava laughed at breakfast. I've written the time down. | Mended a gate. It took all day. Nobody needed me for anything else, and it was wonderful. | Emma fell asleep on my arm. I haven't moved it in two hours.
+di.you: {you} brought them both back into one place. I don't know how one repays that. I shall start with breakfast. | I asked {you} what they'd like most. They had to think about it. I must see that they're asked more often.
+di.other: {other} doesn't say when they're tired. I've begun to leave a chair where they'll trip over it. | {other} called me "sir" today. I asked them not to. They said "yes, sir."
+di.think: I used to think that a law was a wall. It ought to be a door. | One isn't given time. One is lent it. | I missed a great deal. I'd like to stop counting how much.
+di.list: TO DO / Gate hinge / Teach Emma chess / Lose to Emma at chess / Dance with my wife | THINGS I MISSED / rain / burnt toast / being interrupted
+di.verse: The tide goes out, the tide comes in, / it doesn't ask me when. / I've stood upon the farther shore. / I'd sooner be here, then.
+di.ps: Still true. Truer. | I read this to Ava. She corrected the spelling, and kissed me. | The hinge squeaks again. I'm rather glad.
+@axel
+di.day: Best day EVER (that's eleven in a row). Found a leaf with five colors on it. | Emma waved at me. I waved back with a rake. I hit myself with the rake. | Signed forty papers. Drew a fox on thirty-nine.
+di.you: {you} asked how I was, and then waited for the answer. Who does that?! | I gave {you} the good mug. They don't know that it's the good mug. I know.
+di.other: {other} says I'm "a lot." I think that it's a compliment? | {other} laughed so hard at my joke. It wasn't a joke. I'll take it.
+di.think: Leaves are brightest right before they let go. Nobody ever told me what to do with that. | If I'm king, can I make everyone take a nap? Look into this.
+di.list: THINGS EMMA LIKES / books / justice / (find more things) / BE COOL | HARVEST LIST / cider / hay / more hay / tell everyone they're great
+di.verse: The red ones go, the gold ones go, / they go without a fuss. / And then it's bare, and then it's snow, / and then it's back to us.
+di.ps: Reading this again! Past me was so right about the fox. | I still haven't been cool. | Update: she WAVED FIRST.
+@gameboy
+di.day: LOG: WOKE UP. BEEPED. WAS TOLD THAT IT WAS A GOOD BEEP. | LOG: LOST AT MY OWN GAME AGAIN. I AM VERY GOOD. ALSO I AM VERY BAD. | LOG: FOUND A SECRET. IT WAS A SOCK.
+di.you: {you} PRESSED START ON ME, AND NEVER ONCE PRESSED RESET. | {you} LAUGHED AT MY SOUND EFFECT. PLAYED IT 60 MORE TIMES.
+di.other: {other} IS RANK A. I TOLD THEM. THEY ASKED "OUT OF WHAT?" I DO NOT KNOW. IT IS JUST GOOD. | {other} ASKED IF I DREAM. ONLY IN FOUR COLORS.
+di.think: IF I GET A SEQUEL, IS IT STILL ME? | EVERY GAME ENDS. THEN IT SAYS "PRESS START." I THINK THAT IS HOPE.
+di.list: TO DO / FIND SECRET / FIND OTHER SECRET / TELL {you} SECRET | BEST NOISES / COIN / DOOR / {you} LAUGHING
+di.verse: A SQUARE WENT OUT / TO SEE THE WORLD. / IT WAS ALL RIGHT. / (THAT IS THE JOKE.)
+di.ps: UPDATE: STILL FUN. | PATCH NOTES: AGREED WITH MYSELF. | HIGH SCORE FOR REREADING: 7.
+@aristo
+di.day: Boiled an egg. Told eleven people. | Learned the baker's name. It's Tam. It's been Tam for thirty years, apparently. | Lost at cards to my brother. He smiled. I'd have lost sooner, had I known.
+di.you: {you} told me I was being unbearable. I was! How refreshing. | I asked for {you} today, and not for anything. Simply for {you}.
+di.other: {other} laughed at me, and I found that I was laughing, too. Must look into it. | {other} works very hard. I mentioned it. They dropped a plate.
+di.think: He asked me once why I was given everything. I said, "Because I'm first." What a small answer. | One can be sorry AND well dressed.
+di.list: THINGS I CAN NOW DO / eggs / buttons / "please" / apologize (in progress) | PEOPLE I OWE LETTERS / (it's a long page) / (it goes over)
+di.verse: They set my place, they filled my cup, / they never met my eye. / I raised my glass. I drank it up. / I never once asked why.
+di.ps: Reread this. Winced. Good. | I'd word it better now. I'd MEAN it better, as well. | Still can't do eggs twice.
+@axiom
+di.day: 0600: SUN. 1800: NO SUN. IN BETWEEN: A BUTTERFLY. | NO INTRUDERS. ONE GOOSE. THE GOOSE WAS NOT AN INTRUDER. THE GOOSE WAS GOLDEN. | GUARDED THE HOUSE. THE HOUSE DID NOT ESCAPE.
+di.you: {you} LEANED ON ME WHILE THINKING. I THOUGHT, TOO. | {you} SAYS "GOOD JOB" WHEN I HAVE ONLY STOOD. IT IS THE HARDEST PART. {you} KNOWS.
+di.other: {other} FELL ASLEEP IN MY SHADOW. I TURNED WITH THE SUN. | {other} IS SMALLER THAN MY FOOT. I CHECK UNDER MY FOOT OFTEN.
+di.think: IF THE GATE IS GONE, WAS I GUARDING THE GATE, OR THE PEOPLE WHO USED IT? | I WAS BUILT TO LOOK FRIGHTENING. NOBODY HERE HAS NOTICED.
+di.list: THINGS GUARDED / GATE / LEAF / {you} | SOUNDS I LIKE / BOOTS IN THE HALL / KETTLE / "AXIOM!"
+di.verse: THE LEAF CAME DOWN. / I LET IT STAY. / IT WEIGHED THE SAME / AS A GOOD DAY.
+di.ps: STILL ACCURATE. | ENTRY REVIEWED. FEELING CONFIRMED. | THE LEAF IS STILL THERE.
+@patch
+di.day: FOUND A BUTTON. THERE'S A CAT ATTACHED. GAVE IT BACK. | FELL OFF THE ROOF. ON PURPOSE. TWICE. | THE BIG SPIKY ONE PATTED ME. IT SAID THAT IT DIDN'T.
+di.you: {you} PICKED UP MY EAR AND GAVE IT BACK, AND DIDN'T EVEN SAY "EW." | {you} SAID I'M "ONE OF A KIND." I'M ABOUT FORTY OF A KIND!
+di.other: {other} HAS A CRACK, BUT YOU CAN'T SEE IT. I LEFT A BIT OF GOLD BY THE BED. | {other} ASKED IF IT HURTS. ONLY WHEN NOBODY COMES TO LOOK.
+di.think: IF I SWAP ALL MY BITS, WHO GETS TO BE PATCH? (ME. I ASKED EVERY BIT.) | THINGS AREN'T JUNK TILL SOMEBODY SAYS SO.
+di.list: BITS I HAVE / SPOON / POT / GLASS / HOPE / OTHER SPOON | BITS I WANT / HINGE / BELL / A LETTER WITH MY NAME ON
+di.verse: I FELL OFF A SHELF / I WENT INTO TWO / I STUCK UP MYSELF / AND THE STICKY WAS YOU
+di.ps: I SPILLED ON THIS PAGE. IT'S A BETTER PAGE. | STILL FORTY-ONE. NO. FORTY-TWO! | READ IT TO MY FOOT. IT CRIED.

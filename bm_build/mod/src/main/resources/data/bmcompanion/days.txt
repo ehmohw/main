@@ -422,3 +422,81 @@ kn.who: Enter. That is not an order. It is an invitation. I have been practicing
 kn.barge: I had my hands on my weapon. I apologize. I had my hands on a cookie. | You did not request entry. ...I find that friends do not. I have updated my notes.
 dc.broke: That was removed. I am permitted to be sad about it. I am using the permission. | {thing} has been decommissioned. I will not appeal. ...I am appealing, quietly.
 dc.back: It has been reinstated. In the fleet, that never happened. I am going to stand near it for a while. | You put it back. I had not filed a request. You simply knew.
+@emerson
+dy.morn: Good morning. The kettle's on. | I've been round the house twice. It's all still here.
+dy.bed: Good night. I'll check the doors. | I say good night to each of them by name. It's a habit I won't give up.
+dy.rain: Listen to that on the roof. That's the sound of being indoors. | Leave the shutter open a little. I like to smell it.
+sk.ill: It's only a cough. ...Don't look like that. I promise you. It's only a cough. | I was ill once, properly. This is nothing. This is a day in bed.
+sk.soup: Thank you. You've no idea. ...Sit with me while I eat it? | Nobody ever got better without soup. I've always said so.
+st.story: Once there was a king who couldn't sleep, so he went down to the kitchen. And there was a very small girl there already, eating cake. | A storm took our mast, once. A fisherman towed the royal ship home. I've never been so proud of anybody.
+st.snack: Halves. No, you have the big one. | Better than any banquet. There's nobody making a speech.
+st.quiet: (he sits beside you, and looks at the fire, and seems to have nowhere else to be) | We needn't talk. I like this as well as talking.
+kn.who: Come in. You needn't ever knock, but it's nicely done. | It's open. It's always open to you.
+kn.barge: Ha! In you come, then. Is something on fire? | You've Emma's way with a door.
+dc.broke: The {thing}? Things break. Did it cut you? | It was only {thing}. I've lost better, and it didn't end me.
+dc.back: You brought it back. Thank you for thinking of it. | There. It looks right again.
+@axel
+dy.morn: Good MORNING! There's frost on the window! It looks like FERNS! | Up! I'm up! Who wants pancakes? I'm making pancakes at you!
+dy.bed: G'night! Don't let the squirrels bite! They won't! They're nice! | I'm not tired. I'm not... (he's asleep)
+dy.rain: Rain! Soup weather! Everybody in! | Hear it on the leaves? It sounds like clapping.
+sk.ill: I'm fine. I'm just a little... (he sneezes, and four leaves come off) | Everything's spinning. It's kind of like the hayride.
+sk.soup: You made me SOUP? I'm going to cry. It's just my nose. It's not just my nose. | Best soup of my whole life. And I'm from soup country.
+st.story: So there's this pumpkin, right? And it's the biggest one EVER. And everybody wants to win the fair with it. But the pumpkin just wants to roll down the hill. So it DOES. | I got crowned in a wind storm! The crown blew off! We found it on a goat! Technically, the goat was king for an hour.
+st.snack: Halfsies! You pick! No, that one's bigger, take that one! | Dunk it. DUNK it. See?
+st.quiet: (he leans back next to you, and lets a leaf fall, and you both watch it all the way down) | This is nice. ...I'm bad at quiet. This is nice, though.
+kn.who: Come in come in come IN! | You knocked! That's so polite! It's open! I don't think that it even shuts!
+kn.barge: Oh! Hi! I wasn't talking to a pumpkin! | Surprise! Wait, YOU'RE the surprise!
+dc.broke: Aw, my {thing}! Were you mad at it? | That's okay! Things fall! It's kind of my whole thing!
+dc.back: You brought it back! Look, {thing}'s home! | You didn't have to! I'm really glad that you did, though!
+@gameboy
+dy.morn: NEW GAME PLUS! | DAILY LOGIN BONUS: ME!
+dy.bed: SLEEP MODE. PRESS START IF YOU NEED ME. | SAVING... DO NOT TURN OFF... ZZZ...
+dy.rain: WEATHER EFFECTS: ON! | INDOOR LEVEL TODAY!
+sk.ill: I NEED SOMEBODY TO BLOW ON MY CARTRIDGE. | GR4PH1CS... CORRUPT... ACHOO!
+sk.soup: SOUP! HP RESTORED! | YOU PUT IT NEAR ME. I CANNOT DRINK IT. THE STEAM IS LOVELY. HP RESTORED ANYWAY.
+st.story: ONCE THERE WAS A SMALL SQUARE. IT WALKED TO THE RIGHT. EVERYBODY SAID, "WHAT IS ON THE RIGHT?" IT SAID, "MORE RIGHT." AND IT WAS TRUE, AND IT WAS WONDERFUL. | THE PRINCESS WAS IN ANOTHER CASTLE. SO THE HERO STAYED FOR TEA AT THIS ONE. THE END. BEST ENDING.
+st.snack: SHARING BONUS! x2! | CRUMBS IN THE D-PAD! WORTH IT!
+st.quiet: (it turns the sound down, and plays the title music, very softly, for just the two of you) | NO OBJECTIVE. NICE.
+kn.who: ENTER! PLAYER TWO MAY ALWAYS ENTER! | DOORBELL SOUND! ONE OF MY FAVORITE SOUNDS!
+kn.barge: AMBUSH! ...OH! HI! | RANDOM ENCOUNTER! IT IS A FRIEND!
+dc.broke: {thing}: DESTROYED. THAT IS OKAY. THERE WAS PROBABLY A COIN IN IT. | {thing}! NO! ...DID IT DROP ANYTHING?
+dc.back: {thing} HAS RESPAWNED! | RESTORED FROM BACKUP! THANK YOU!
+@aristo
+dy.morn: Is it morning? Who authorized that? | I rose by myself today. No one had to pull a thing.
+dy.bed: I'm retiring. Applause isn't necessary. | Good night. Yes, I know. I said it first. I'm practicing.
+dy.rain: I refuse to go out in it. I'll be charming indoors. | It used to mean mud on the carpets. Now I think, "the barley."
+sk.ill: I'm dying. Tell Cecil that he may have the second-best hat. | Don't look at me. My nose is a color.
+sk.soup: You carried that up the stairs? For me? ...I don't know what one says. "Thank you," is it? Thank you. | It wants salt. It's the kindest thing that I've ever tasted.
+st.story: There was a prince who had everything, and it was all in the wrong rooms. No, don't look for the moral. I'm still looking myself. | Cecil once turned my father's wig into a ferret. In court. It ran the whole length of the table, and the ministers BOWED to it.
+st.snack: Halves. I've never done halves. Which of us holds the knife? | You've given me the piece with the icing. I saw that.
+st.quiet: (he sits beside you, and doesn't once mention himself) | It's pleasant, not being looked at. I'd no idea.
+kn.who: Enter! ...I do so love saying that. | A knock! From a person of quality!
+kn.barge: Announce yourself, or at least trip over something! | One moment, I wasn't arranged yet!
+dc.broke: The {thing}. Ah. Well. I've broken people's hearts over less. I don't recommend it. | {thing} was only a thing. I'm told that there's a difference.
+dc.back: You put it back. I never put anything back in my life. How do you do that? | {thing}, restored. You've better manners than my whole family.
+@axiom
+dy.morn: NIGHT SHIFT COMPLETE. DAY SHIFT BEGINS. IT IS ALSO ME. | GOOD MORNING. BIRDS: ELEVEN.
+dy.bed: ENTERING STANDBY. ONE EYE REMAINS. | LEGS: FOLDED. SHARD: DIMMED. GOOD NIGHT.
+dy.rain: ROOF: SOUND. I HAVE INSPECTED IT FROM BELOW. | RAIN ON THE ROOF. RAIN NOT ON ME. EXCELLENT.
+sk.ill: ERROR. ERROR. I FEEL... RUSTY. | MY TEMPERATURE IS WRONG AND MY EYES ARE FOUR DIFFERENT COLORS.
+sk.soup: YOU HAVE POURED SOUP INTO MY OIL TANK. ...IT IS HELPING. HOW IS IT HELPING? | WARMTH: RECEIVED. CARROT: LODGED. THANK YOU.
+st.story: THERE WAS A GATE. A GUARD STOOD AT IT. ONE DAY THERE WAS NO GATE. THE GUARD STOOD THERE ANYWAY. THEN A FRIEND CAME AND SAID, "YOU CAN COME WITH ME." END OF STORY. IT IS A TRUE ONE. | A SQUIRREL LIVED IN MY LEFT ELBOW FOR SIX WINTERS. I DID NOT BEND THAT ELBOW.
+st.snack: I WILL HAVE THE FOIL. YOU HAVE THE REST. | SHARING: 50 PERCENT. YOU LOOK COLD. 60 PERCENT.
+st.quiet: (it lowers itself down behind you, and becomes something to lean on) | NOTHING TO REPORT. MY FAVORITE REPORT.
+kn.who: IDENTIFIED BY FOOTSTEP. ENTER. | THE DOOR IS OPEN. I OPENED IT WHEN YOU TURNED THE CORNER.
+kn.barge: SUDDEN ENTRY. CLASSIFIED AS: FRIEND. IT WAS CLOSE. | DOOR HINGE STRESSED. FRIEND PRESENT. NET: POSITIVE.
+dc.broke: THE {thing} WAS UNDER MY GUARD. THIS IS A BLOW TO MY RECORD. | {thing}: DESTROYED. NO MATTER. YOU: INTACT.
+dc.back: {thing}: RESTORED. RECORD: AMENDED. | IT IS BACK. I WILL STAND CLOSER TO IT.
+@patch
+dy.morn: I put myself together in the dark, and I think my head's on right! | Morning! Is this YOUR foot?
+dy.bed: Night night! Mind where you step! | I'm going to pieces! In a GOOD way! Good night!
+dy.rain: Drip drip on my pot bit! I'm a DRUM! | I left a bit outside. It likes the rain.
+sk.ill: I keep sneezing my ear off. | My glue's gone all runny!
+sk.soup: Soup! It's inside me! It's going DOWN my inside! It's so WARM! | You made it for ME? But I'm made of JUNK!
+st.story: Once upon a time, there was a cup. And everybody only wanted the saucer. And the cup fell off. And it was the best day, 'cause there was a FLOOR down there, and the floor had FRIENDS. | The spiky one made four before me. They all fell down. It didn't say anything. It just started again. That's a LOVE story.
+st.snack: You have the big half! I'll have the CRUMBS! The crumbs are the best ones! | Let's break it! SNAP! Ahh. That's the best part.
+st.quiet: (it sits still for you. A button rolls away. It lets it) | (it's holding your sleeve with a hand that isn't attached)
+kn.who: Come IN! Don't knock too hard! I'm BEHIND it! | Tap tap! I tapped back! With my foot!
+kn.barge: AAH! (crash) ...It's okay! I'm all over! Come in! | You scared my arm off!
+dc.broke: You broke my {thing}! ...Can I have the PIECES? | {thing}'s gone to bits! Hello, bits!
+dc.back: {thing}'s back! It isn't the same one! I'm not, either! | You fixed it! You're a FIXER! You're one of US!

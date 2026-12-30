@@ -871,3 +871,165 @@ rg.wait: I'd just put your cup down, dear, and there was the door. I do love it 
 rg.miss: You missed {what}, dear. It's all right. I left a loop in it, so that you can slip straight in. | We had {what}, and I felt you, ever so faint, a long way off, having a nice time. I was glad.
 rm.tell: {what}. That's the brightest bit in the whole cloth, dears. I run my thumb over it. | Shall I tell you what I saw at {what}? Every thread in the room pulled tight, at once, and held.
 rm.no: No, {other}, dear. I've got it here, on my needles. It was the other way about. | You've dropped a stitch in that, {other}. Shall I pick it up for you?
+@emerson
+hd.as: barrel=a ship's barrel
+hd.tree: Lift the little ones up to do the top. That's the whole point of it. | It's crooked. Leave it. The best ones always were.
+hd.gift: {other}, I made this. You'll be able to tell. Merry Christmas. | For you, {other}. I asked three people, and none of them were subtle about it.
+hd.ta: {other}. I don't... thank you. Give me a minute. | You shouldn't have, {other}. I'm extremely glad that you did.
+hd.you: You gave me my family for Christmas. I got you this. It's a poor trade, and I'm grateful. | Merry Christmas, {you}. Open it slowly. I wrapped it slowly.
+hd.boo: I'm {costume}. Emma's orders. | Boo. ...Was that all right? I'm {costume}.
+hd.trick: Trick or treat, {other}. I was told that there'd be cake. | Good evening, {other}! We're a very dangerous party. One of us is a barrel.
+hd.treat: Two each. No, three. It's cold out there. | Oh, how dreadful you look, {other}! Come here. Hold out the bag.
+hd.year: Happy New Year. I never thought that I'd see another one of these. | Midnight! Everybody I love's in earshot. Happy New Year.
+wd.sun: I try not to miss one. | That's the day signed and sealed.
+wd.mob: There's {mob} by the gate. It's all right. I've bolted the door. | {mob}. Wandering about in the cold. I almost feel for it.
+wd.you: There! That's {you}, coming up the path. Put the kettle on. | Home safe. I can sit down now.
+sg.look: We hadn't any stars, under the sea. I used to come up just for these. | I steered by that one, for thirty years. It's still where I left it.
+sg.pair: That one's the Anchor, {other}. I may have named it myself. | Lie back, {other}. If you get cold, there's a good deal of cloak.
+ty.do: A few minutes a day, my mother said, and she was right. | I do like a clean floor. You can see who's been home.
+ty.say: {other}, you've left a trail. I followed it. It was quite a story. | I'll do the crumbs, {other}. You do the socks. That's a treaty.
+sk.see: These are {other}'s socks. They've been in a campaign. | {other}, I found these. I've saluted them, and I'm not touching them.
+hw.gift: lantern=a lamp for your window
+hw.in: Every house needs one of these, {other}. {gift}. Light it for the late ones. | A long life to this roof, {other}. I've brought {gift}.
+hw.ta: {other}! Come in, come in. You're the first through the door. That's lucky. | You brought something? {other}, you only needed to bring yourself.
+bn.play: I know four notes, and I'll stand behind every one of them. | From the top, then. Look at each other. That's the trick.
+bn.done: They'd have thrown us off a ship for that. Wonderful. Again? | I missed the end. I was listening.
+rg.wait: Right on time. Yours is the blue mug. | I thought, "It's about now", and poured. And here you are.
+rg.miss: We'd {what}, yesterday. I put a plate by for you. Then I ate it. I'm sorry. | You weren't here for {what}. Nobody minded. Somebody just kept looking at the door. It was me.
+rm.tell: Do you remember {what}? I tell it badly. Help me. | {what}. I've gone over it so often that the edges are worn smooth.
+rm.no: It was raining, {other}. You're thinking of a drier one. | That's kinder to me than it was, {other}. I tripped.
+@axel
+hd.as: jack_o_lantern=a jack-o'-lantern
+hd.tree: Can it keep its real leaves? What if it's an orange one? | I've never done a green one before! It smells great!
+hd.gift: {other}! It's for you! I wrapped it in leaves! It's leaking a little! | Merry Christmas, {other}! Shake it! No, DON'T shake it!
+hd.ta: {other}! For ME? I'm not crying! It's sap! | I love it, {other}! I love it I love it! What is it?
+hd.you: You're the best thing that happened to me this whole year! And I got a CROWN! | Merry Christmas! I hid it so well that it took me two days to find it!
+hd.boo: BOO! I'm {costume}! This is basically my NATIONAL DAY! | It's my FAVORITE! Do you like it? I'm {costume}! I grew it!
+hd.trick: Trick or TREAT, {other}! Your porch looks AMAZING! | {other}! It's me! Under here! TREAT!
+hd.treat: Oh my gosh, LOOK at you, {other}! Take two! Take the bowl! | Best costume all night, {other}! I've said that to everyone! I mean it every time!
+hd.year: HAPPY NEW YEAR! Only nine months till fall! | It's midnight! Hug somebody! You! You're closest!
+wd.sun: Shh shh shh. It's doing it. It's doing the thing. | That's harvest gold, that is. The real stuff.
+wd.mob: There's {mob} in the pumpkins! HEY! | {mob}'s out there. He looks cold. ...No, I KNOW. I'm just saying.
+wd.you: It's {you}! They're coming up the path! Everybody act normal! | {you}'s home! I'm going to get the door! I'm getting the DOOR!
+sg.look: We call that one the Big Rake. That's the Little Rake. We weren't very creative. | Do you think they're falling, too? Just really slowly?
+sg.pair: See that one, {other}? Make a wish. ...I can't tell you mine. It's embarrassing. | This is the best spot, {other}. Scooch in. It's cold.
+ty.do: I wasn't making a mess! I was making a PILE! | Whoops. That's a lot of leaves. Did I do that? That was me.
+ty.say: But they're PRETTY, {other}! ...Okay. Okay, I'll get the rake. | I know where everything is, {other}! It's on the floor!
+sk.see: Whose socks are those? They look like they've been places. | There's a sock in my leaf pile, {other}. It's yours. It LIVES there now.
+hw.gift: pumpkin=a pumpkin, already smiling
+hw.in: New house! NEW HOUSE! {other}, I brought {gift}! Where's he live? | I love it, {other}! I love the walls! Here's {gift}!
+hw.ta: You came! {other}, you CAME! Come and look at my window! It's a window! | A present, {other}?! It's not even my birthday!
+bn.play: It goes "stomp, clap, stomp-stomp, clap"! You'll get it! | One, two, a-one two three LEAVES!
+bn.done: AGAIN! AGAIN! | I forgot the middle and you all just KEPT GOING! You're the best band ever!
+rg.wait: Right on time! I've got yours here! It's the one with the fox! | You always come about now! I told the pumpkin! I said, "Any minute!"
+rg.miss: We did {what} and it was so fun, and I kept going "I wish {you} was here!" Everybody got pretty sick of it. | You missed {what}! It's okay! We can do it again! Can we do it again?
+rm.tell: Remember {what}? I laughed so hard that I shed! | {what}! That was one of the good ones! They're all good ones!
+rm.no: No, no, {other}, the goose came in AFTER that! | Was I there for that, {other}? I think that I was up the tree.
+@gameboy
+hd.as: gold_block=a question block
+hd.tree: HOLIDAY EVENT! LIMITED TIME DECORATIONS! | IT IS A GREEN TRIANGLE ON A BROWN SQUARE! I CAN DRAW THAT!
+hd.gift: {other}! LOOT DROP! IT IS WRAPPED! | FOR {other}! RARITY: PURPLE!
+hd.ta: {other} GAVE ME AN ITEM! DA-DA-DA-DAAAA! | OPENING... OPENING... {other}! IT IS PERFECT!
+hd.you: MERRY CHRISTMAS, PLAYER ONE! NO MICROTRANSACTIONS! | YOU ARE THE PRIZE AT THE END. HERE IS A SMALLER PRIZE.
+hd.boo: BOO! I AM {costume}! HIT ME FROM BELOW! | COSTUME DLC! {costume}! FREE!
+hd.trick: {other}! TRICK OR TREAT! PRESS A FOR TREAT! PRESS B FOR ALSO TREAT! | A WILD {other} APPEARED! GIVE CANDY!
+hd.treat: SCARY SPRITE, {other}! TAKE THREE! | {other}! YOUR COSTUME CLIPS THROUGH THE DOOR! I LOVE IT!
+hd.year: HAPPY NEW YEAR! VERSION UP! | 3! 2! 1! NEW SEASON! NO RESETS!
+wd.sun: SUNSET! 56 COLORS! I COUNTED! I ONLY HAVE FOUR! | DAY AND NIGHT CYCLE: WORKING!
+wd.mob: {mob} AT THE WINDOW! IT CANNOT OPEN DOORS! ...CAN IT OPEN DOORS? | {mob}: PATROLLING. LEFT. LEFT. RIGHT.
+wd.you: {you} ON THE MINIMAP! THEY ARE COMING HERE! | PLAYER ONE APPROACHING! PLAY THE GOOD MUSIC!
+sg.look: THOSE ARE THE FIRST PIXELS. | IF YOU CONNECT THEM YOU GET A SWORD. I GET A SWORD EVERY TIME.
+sg.pair: LOOK, {other}! THAT ONE BLINKED! IT WANTS TO PLAY! | WE COULD FLY THERE, {other}! I HAVE A SHIP! IT IS ELEVEN PIXELS!
+ty.do: SORRY! CONFETTI! IT IS FROM THE LAST TIME I WON! | THE MESS IS A PUZZLE! ...I HAVE NOT SOLVED IT!
+ty.say: BUT IT IS ALL COLLECTIBLES, {other}! | {other}, IF I CLEAN IT, WILL I GET POINTS? ...OKAY! CLEANING!
+sk.see: ITEM FOUND: SOCK (1 OF 2)! | {other}, YOUR SOCK HAS BEEN HERE FOR THREE SAVES!
+hw.gift: jukebox=a machine that sings
+hw.in: {other}! NEW HOUSE! I BROUGHT {gift}! PLUG IT IN! | BASE UNLOCKED, {other}! HERE IS {gift}!
+hw.ta: {other} IS MY FIRST VISITOR! ACHIEVEMENT! | A GIFT, {other}?! STARTER PACK!
+bn.play: RHYTHM GAME! PRESS THE THING ON THE THING! | ONE! TWO! THREE! COMBO!
+bn.done: FULL COMBO! | MISSED: 14! FUN: ALL OF THEM!
+rg.wait: YOU SPAWN HERE EVERY DAY ABOUT NOW! I WAITED! | RIGHT ON SCHEDULE! QUEST GIVER AT YOUR SERVICE!
+rg.miss: YOU MISSED A LIMITED EVENT! {what}! IT IS OKAY! IT WILL RERUN! | WE HAD {what}! I RECORDED IT IN BEEPS! LISTEN! BEEP!
+rm.tell: FLASHBACK: {what}! WAVY SCREEN! WAVY SCREEN! | {what}! TOP FIVE!
+rm.no: {other}, THAT IS FROM A DIFFERENT SAVE FILE! | REPLAY SAYS OTHERWISE, {other}! REPLAY SAYS YOU FELL IN!
+@aristo
+hd.as: purple_wool=a very grand cushion
+hd.tree: More gold. MORE gold. There. Now one more. | We'd forty footmen for this. It's far better with a stepladder and an argument.
+hd.gift: {other}! I chose it, I paid for it, and I tied the bow. Observe the bow. | A trifle, {other}. It took me nine shops. Merry Christmas.
+hd.ta: {other}, for me? But I've given you no orders to. ...That's what makes it a present, isn't it? | {other}! I shall wear it, whatever it is!
+hd.you: Merry Christmas. It isn't gold. I thought about it for once. | For you. I wanted to give you a dukedom. They tell me that it isn't done anymore.
+hd.boo: I'm {costume}. Plump me. | Tremble! For I am {costume}!
+hd.trick: Trick or treat, {other}. I've never begged before. It's marvelous. | {other}! Sweets, or I'll be witty at you!
+hd.treat: Oh, {other}, how HIDEOUS. Well done. Take the big one. | Splendid! Dreadful! Here, {other}, have two!
+hd.year: Happy New Year! I resolve to be a third less dreadful! | Midnight! Glasses up! To everyone who isn't here, and everyone who is!
+wd.sun: The only thing that I've ever let upstage me. | It does that for everybody. Even the ones with no windows. Good.
+wd.mob: {mob}. On the lawn. In THIS economy. | There's {mob} outside. Don't wave. It'll think that it's a party.
+wd.you: There's {you}! Quick, look as if I haven't been watching for an hour. | {you}'s home. Somebody strike up a band.
+sg.look: All those, and not a one of them is mine. How restful. | I had a ceiling painted like that, once. They've done it better.
+sg.pair: Lie down, {other}. No, on the GRASS. I'm doing it. If I can do it, you can. | Which one's yours, {other}? You may have two. I'm feeling generous with the sky.
+ty.do: I moved a chair. The room was better. I moved it back. That was better, too. | I've no idea where that goes. Somebody always just... took it.
+ty.say: I dropped it there, {other}, because I've never in my life seen where things go AFTER. | You're quite right, {other}. Hand me the... what's it called? The BROOM.
+sk.see: There's a sock here, {other}. It's been here longer than some dynasties. | {other}. Your hosiery is receiving visitors.
+hw.gift: candle=a very good candle
+hw.in: {other}, dear friend! I've brought {gift}. It covers a multitude of kitchens. | To your new house, {other}. {gift}. Yes, I know. I'm wonderful.
+hw.ta: {other}! You've come to see how I'm slumming it! I'm having a lovely time! | For me? {other}, I'm supposed to be past all that. Give it here.
+bn.play: I'll conduct. ...Then I'll play. But I'll play WITH my eyebrows. | From the top. Try to look as though you've been to a concert.
+bn.done: Encore! I'll decide when we've finished! | We were dreadful. I've never enjoyed myself so much.
+rg.wait: You're here. I'd set out the good cup, and I was beginning to feel silly. | On the dot. I've known clocks less reliable. I've known kings.
+rg.miss: You weren't at {what}. I sulked, superbly. | We had {what}. I saved you a chair. I sat next to it, looking tragic.
+rm.tell: {what}! Allow me. I tell it so much better than it was. | One word: {what}. ...Yes. Exactly. I'm smiling, too.
+rm.no: {other}, I was wearing the BLUE. I remember, because I looked incredible. | That's not at all how it went, {other}. In mine, I'm taller.
+@axiom
+hd.as: iron_block=a much smaller robot
+hd.tree: TREE SECURED INDOORS. IT DID NOT RESIST. | I PLACED THE STAR. I DID NOT NEED THE LADDER. THE LADDER DID NOT NEED TO BE STEPPED ON. SORRY.
+hd.gift: {other}. THIS PACKAGE IS FOR YOU. I WRAPPED IT WITH CLAWS. LOWER YOUR EXPECTATIONS. | DELIVERY FOR {other}. CONTENTS: AFFECTION. ALSO A SPOON.
+hd.ta: {other} GAVE ME SOMETHING. I AM NOT ON ANY LIST THAT RECEIVES THINGS. AM I? I AM. | {other}. OPENED. LOVED. FILED.
+hd.you: MERRY CHRISTMAS. I GUARDED THIS FOR NINE DAYS. FROM MYSELF. | FOR YOU. I ASKED KING AXEL. HE SAID "A PIE." IT IS NOT A PIE.
+hd.boo: I AM {costume}. FEAR ME. MILDLY. | DISGUISE ACTIVE: {costume}. NOBODY WILL SUSPECT.
+hd.trick: TRICK OR TREAT, {other}. STATEMENT IS NOT A THREAT. | {other}. SURRENDER ONE CANDY.
+hd.treat: APPROACH, SMALL MONSTER. IDENTIFIED: {other}. ENTER. TAKE TWO. | {other}. TERRIFYING. I HAVE RAISED THE ALERT LEVEL AS A COURTESY.
+hd.year: YEAR: INCREMENTED. FRIENDS: ALSO. | MIDNIGHT. ALL IS WELL. I GET TO SAY THAT NOW.
+wd.sun: SUN: DEPARTING. IT IS PUNCTUAL. I ADMIRE IT. | ORANGE. THIS IS THE KINGDOM'S COLOR. IT VISITS EVERY EVENING.
+wd.mob: {mob} OUTSIDE. {mob} HAS SEEN ME. {mob} IS LEAVING. | MONITORING {mob}. IT WALKED INTO THE FENCE. AGAIN.
+wd.you: {you}: APPROACHING. GATE: OPEN. GUARD: PLEASED. | FOOTSTEPS. {you}'S. 100 PERCENT.
+sg.look: STARS: ALL PRESENT. | THEY HAVE BEEN ON WATCH LONGER THAN I HAVE.
+sg.pair: {other}, LEAN HERE. MY PLATING HOLDS THE DAY'S HEAT. | THAT ONE MOVES, {other}. IT IS NOT A STAR. I AM WATCHING IT.
+ty.do: FLOOR CLEARED. ONE CRUMB RELOCATED TO: OUTSIDE. | I HAVE SWEPT WITH ONE FOOT. WE NO LONGER HAVE THAT RUG.
+ty.say: {other}. TRIP HAZARD. I HAVE CIRCLED IT. | {other}, YOUR ITEMS ARE ON MY PATROL ROUTE. I HAVE STEPPED OVER THEM. MOSTLY.
+sk.see: FABRIC TUBE LOCATED. OWNER: {other}. ODOR: I AM SPARED. | {other}. YOUR SOCK IS UNGUARDED.
+hw.gift: bell=an alarm bell, in case
+hw.in: {other}. YOUR NEW STRUCTURE IS SOUND. I LEANED ON IT. ACCEPT {gift}. | CONGRATULATIONS ON YOUR WALLS, {other}. {gift}.
+hw.ta: {other} HAS VISITED MY POST. VOLUNTARILY. | A GIFT, {other}? I HAVE NO POCKETS. PLACE IT ON MY HEAD.
+bn.play: I WILL BE THE DRUM. | KEEPING TIME. I HAVE ALWAYS KEPT TIME.
+bn.done: PERFORMANCE COMPLETE. WINDOWS LOST: ONE. | AGAIN. PLEASE. I WILL STOMP LESS. I WILL NOT.
+rg.wait: YOU ARRIVE NOW. I HAVE LEARNED YOUR "NOW." | EXPECTED ARRIVAL: CONFIRMED. SEAT WARMED. BY THE SHARD.
+rg.miss: YOU WERE ABSENT FOR {what}. I STOOD IN YOUR PLACE. BADLY. | {what} OCCURRED. ATTENDANCE: ALL BUT ONE. THE ONE WAS YOU.
+rm.tell: REPLAY: {what}. QUALITY: HIGH. | I KEEP {what} WHERE THE SIEGE USED TO BE. IT TAKES UP MORE ROOM.
+rm.no: CORRECTION, {other}. THERE WERE FOUR. I COUNTED. I ALWAYS COUNT. | {other}, YOU WERE BEHIND ME. I SAW IT. I AM WIDE.
+@patch
+hd.as: decorated_pot=a pot that isn't broken
+hd.tree: I'm hanging my SPARE bits on it! They look so FANCY! | One of the shiny balls broke! It's the best one now! Put it in FRONT!
+hd.gift: {other}! I made you a thing! It used to be FIVE things! | Merry Christmas, {other}! It rattles! It's supposed to! I think!
+hd.ta: {other}! It's in ONE PIECE! Nobody ever gave me something in one PIECE! | For ME, {other}? I'm going to break it SO gently!
+hd.you: I found all the bits of this in different places, and I thought of you EVERY time! | Merry Christmas! It's got a crack, and I put my own gold in!
+hd.boo: Boo! I'm {costume}! See? No cracks! I HID them! | I'm {costume}! ...(crash) I'm not anymore!
+hd.trick: Trick or treat, {other}! My arm's in the bag! It's helping! | {other}! Have you got any BROKEN candy? The broken ones have more SIDES!
+hd.treat: Whoa, {other}! Are those your real bits? | Take lots, {other}! Take the bowl! The bowl's got a CHIP in it! It's LUCKY!
+hd.year: Happy New Year! The old one's got a crack in it! That's how the new one got OUT! | It's midnight! Drop something! It's TRADITION! ...Isn't it?
+wd.sun: It's breaking, and it's getting ALL over the sky! | It fits right in that gap! Like it was MADE for it!
+wd.mob: There's {mob}! It's missing an arm! I've got one it could HAVE! | {mob}'s out there going "uhhh." I know. I KNOW.
+wd.you: It's {you}! I know that walk! All your bits are in the right ORDER! | You're home! Everybody! {you}'s HOME! (crash)
+sg.look: Somebody dropped it, and nobody's swept it up, and it's the prettiest thing there IS. | There's a gap there. A star fell out. I hope that somebody kept it.
+sg.pair: That one's you, {other}, and that wobbly one's me! | If you join them up with gold, {other}, it's just one big plate!
+ty.do: I didn't make a mess! I AM the mess! | Whoops! That's my everything!
+ty.say: That's not junk, {other}, that's my COUSIN! | Okay, {other}! I'll pick it up! Some of it'll be ME after!
+sk.see: It's got a HOLE in it! {other}, it's got a HOLE! It's GORGEOUS! | {other}'s sock's all alone! I'll put it with my alone things!
+hw.gift: decorated_pot=a pot that I made better
+hw.in: New house, {other}! It hasn't got ONE crack! I'll help! Here's {gift}! | {other}! Put {gift} by the door! It likes doors!
+hw.ta: {other} came to MY house! On PURPOSE! | Is that for me, {other}? Is it the box? I like the BOX!
+bn.play: I'm the jingly bit! | I've got a spoon and a pot, and they're BOTH me!
+bn.done: I broke on the last note! Did it sound good? | We were all in different places, and it STILL fit!
+rg.wait: It's your time! I put your mug out! I fixed the handle! It's on the INSIDE now! | You always come when the light's THERE! So I sat THERE!
+rg.miss: We did {what}, and I kept a crumb of it for you! It's this crumb! | You missed {what}, so I'll do it for you! I'll be EVERYBODY!
+rm.tell: Remember {what}? I've got a bit from it! It's my SHOULDER! | {what}! I fell apart laughing! I REALLY did!
+rm.no: No, {other}, I wasn't UNDER the table, I WAS the table! | That's not my piece, {other}! Mine's got a different edge!

@@ -288,3 +288,53 @@ gm.win: I have won. I will now be gracious. I looked it up. | I won by eleven po
 so.over: I have been invited to stay. I accept. I accepted before the end of the sentence. | I am off duty, it is dark, and you have a floor. I have run the numbers.
 wl.hang: I have mounted {what}. In the fleet, walls were blank. I used to wonder what was missing. | I have affixed {what} at eye level. At YOUR eye level. I will bend.
 wl.look: {what}. I have reviewed it forty-one times. It holds up. | When I doubt my defection, I look at {what}. I do not doubt it for long.
+@emerson
+hb: building a model ship | stick=A Keel | string=The Rigging, Take Three | nautilus_shell=The Good Ship Emma
+hb.do: The rigging's finer than my fingers are. We'll get there. | I built a real one once. This is much harder.
+hb.done: {piece}. Would you put it up where the light is? | There's {piece} done. My hands shook, and it came out well regardless.
+gm.play: I warn you, my wife taught me, and she cheats. | A king, a king, a seven... I'm not good at hiding it, am I?
+gm.win: I won? Are you sure? Count it again. | I'd have let you win. I was just about to.
+so.over: I'll stay, and gladly. I snore. I'm told that it's like the sea. | It's late to be on the road. Thank you. Here will do me.
+wl.hang: I've put up {what}. Every house ought to have a wall that makes people stop. | Straight? A little left? There. {what}.
+wl.look: {what}. Look at your face in it. | I walk by {what} every morning on purpose.
+@axel
+hb: carving pumpkins | pumpkin=A Pumpkin With a Plan | carved_pumpkin=Jack, Mostly | jack_o_lantern=The Smiliest One Yet
+hb.do: The trick is to let IT tell YOU what face it is. | Oops. Well! Now he's winking!
+hb.done: {piece}! Look at him! LOOK at him! | He's finished! {piece}! Say hi! Say hi to him!
+gm.play: I've got two kings! Oh. I wasn't supposed to say that. | Is it bad if all of mine are red? They're my favorites, though!
+gm.win: I WON?! Did everybody see? Emma, did you... oh, she's not here. | We should ALL win! Here, have some of my points!
+so.over: SLEEPOVER! I brought a blanket! And a pumpkin! And another blanket for the pumpkin! | Can I sleep in the leaves? Is there leaves? I brought leaves.
+wl.hang: I put up {what}! I put a leaf border on it! | {what} goes HERE! So that you see it first thing!
+wl.look: Aww. {what}. Look at us! | {what}! We were so muddy!
+@gameboy
+hb: making a game | paper=A Map of Level One | repeater=Something That Blinks on Purpose | copper_bulb=THE GAME (IT IS ABOUT US)
+hb.do: IT NEEDS A BOSS. THE BOSS IS A DOOR. NO. THE BOSS IS TWO DOORS. | TESTING... I DIED! GOOD! IT WORKS!
+hb.done: {piece}: SHIPPED! ONLY NINE BUGS! | {piece}! COMPLETE! YOU ARE IN THE CREDITS! YOU ARE ALL OF THE CREDITS!
+so.over: SLUMBER PARTY! ALL-NIGHT GAMING! (it's asleep by nine) | I WILL BE THE NIGHT-LIGHT! I AM VERY QUALIFIED!
+wl.hang: PINNED TO THE TITLE SCREEN: {what}! | {what}! SCREENSHOT SAVED TO WALL!
+wl.look: {what}. REPLAY VALUE: INFINITE. | LOADING MEMORY: {what}. STILL MY BEST RUN!
+@aristo
+hb: writing apologies | paper=A Letter to a Cook | writable_book=Letters, Volume One | flower_banner_pattern=The One to His Brother
+hb.do: "Dear sir. You won't remember me. You'll remember my father's boots." ...No. Too witty. Again. | It's odd work. One has to leave oneself OUT of it.
+hb.done: {piece}. Done. I didn't use the word "but" once. | {piece}. I'll need a stamp, and some courage.
+gm.play: I'm bluffing. Or AM I? ...I am. Drat. | Cards! At last, an accomplishment that I actually have!
+gm.win: Pay up! ...No? We're playing for buttons? I've SO MANY buttons! | I win! It's hereditary.
+so.over: I'll stay! I've brought four trunks. | Which one's the guest wing? ...THIS is the guest wing. How snug!
+wl.hang: {what}, framed. I had them leave a little room, for my better side. | I hung {what} myself. There's a hole there, there, and there. It's behind one of those.
+wl.look: {what}. We look like people who like each other. How nice. | I've had my portrait done forty times. {what} is the only one that I look at.
+@axiom
+hb: collecting leaves | brown_dye=Leaf Number 2 | oak_leaves=Leaves 3 Through 90 | cherry_leaves=The Pink One
+hb.do: EACH LEAF IS DIFFERENT. I HAVE CHECKED. I AM CHECKING AGAIN. | PRESSING LEAVES. WITH MY FOOT. I AM SUITED TO THIS.
+hb.done: {piece}: MOUNTED. DO NOT BREATHE NEAR IT. | COLLECTION EXPANDED: {piece}. I FEEL TALL.
+so.over: I WILL REMAIN OVERNIGHT. NOTHING WILL HAPPEN TO ANY OF YOU. | SLEEPOVER. I DO NOT SLEEP. I WILL DO THE "OVER."
+wl.hang: {what}: DISPLAYED. HEIGHT: MY EYES. | I HAVE HUNG {what}. THE NAIL WENT THROUGH THE WALL. I HAVE HUNG IT AGAIN, LESS.
+wl.look: {what}. REVIEWING. ...REVIEWING. | {what}. EVERYBODY IN IT IS SAFE. I CHECK EACH FACE.
+@patch
+hb: fixing things | flower_pot=A Pot, With a Seam | clock=A Clock That Says "Nearly" | bell=The Bell That Fell, Better
+hb.do: Bit, bit, glue, GOLD! Bit, bit, glue... that one's MY bit! | It's not going back how it was! It's going back how it IS!
+hb.done: {piece}! It works! It does a different thing, but it WORKS! | Look! {piece}! You can see ALL the places where it's been loved!
+gm.play: I've got a seven, a cup, and half a jack! | I dropped my cards! I dropped my HAND! They're the SAME thing!
+gm.win: I won?! With THAT?! | HAHA! The torn one was GOOD!
+so.over: I'm sleeping OVER! And under! And a bit in the hall! | I brought my drawer! I sleep in it!
+wl.hang: I stuck up {what}! With honey! And a tack! And my finger! Can somebody get my finger? | {what}! It's crooked! That's how I KNOW it's right!
+wl.look: {what}. That's when I got THIS bit. | I look at {what}, and all of me goes warm.

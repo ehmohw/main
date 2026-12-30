@@ -257,3 +257,51 @@ f.creeper: It is about to become a great many pieces! Back! I have never underst
 f.alien: That is one of mine. It was somebody, once. Do it quickly. Please. | He still turns his head when I speak. Look. He nearly remembers. | They are not wicked. They are only not alone. It comes to the same thing.
 f.lucky: Fortune has gathered on that one. Statistically, it is somebody's turn. Yours, I think. | An outlier. We used to remove those. I'm so glad that we missed some. | It's survived everything until now. That's called luck. This is called you.
 f.prime: An excellent specimen. ...I am sorry. I heard it as I said it. An excellent creature. | Healthy, content, and entirely unaware. I used to put that in reports. | It's a very GOOD creature. I find that I'd like to thank it.
+@emerson
+f.warden: Not that one. PLEASE, not that one. ...Then together. | Low and quiet, till we can't be.
+f.creaking: It isn't the wood that you want. It's the heart, in the tree. | Keep looking at it. I'll find where it lives.
+f.enderman: He was only minding his own business. | Don't look up. That's it. By the knees.
+f.creeper: At arm's length! Longer arms than that! | Strike and step back. Strike, and step BACK.
+f.alien: You've come a long way to be sent home. | They fight for somebody who wouldn't know their names. Be quick about it.
+f.lucky: That one has something in its pockets. | He's tougher than he looks. So are we.
+f.prime: That'll feed the whole table. Make it quick, and thank it. | Clean, if you must. It's had a good field.
+@axel
+f.warden: Nonono. Not that one. Can we do a different one? | Tiptoe! TIPTOE!
+f.creaking: Get its heart! It's in a tree! I'm so sorry, tree! | Stare at it! I'm staring! My eyes are DRY!
+f.enderman: He was just carrying some dirt! I relate to that guy! | Don't look! Don't look! I looked!
+f.creeper: Back up back up back UP! | Hit it with something long! Like a different zip code!
+f.alien: Hey! That's somebody's FIELD! | Go home! Your mom's worried!
+f.lucky: Ooh, it's sparkly! It's FULL of stuff! | It's like a piñata! With opinions!
+f.prime: That's a blue-ribbon cow! That's best in SHOW! | That's a feast right there. For everyone. We'll invite everyone.
+@gameboy
+f.warden: THAT IS A BOSS WITH NO REWARD! THAT IS THE WORST KIND! | ABORT MISSION! ABORT!
+f.creaking: INVINCIBLE ENEMY! FIND THE GLOWING THING! IT IS ALWAYS A GLOWING THING! | HEART IN THE TREE! X MARKS THE BARK!
+f.enderman: HE CAN TELEPORT! CHEATER! | STARE CONTEST! DO NOT WIN IT!
+f.creeper: KITE IT! BACK, HIT, BACK, HIT! | FUSE SOUND! FUSE SOUND!
+f.alien: SHOOT 'EM UP! | ENEMY WAVE 1 OF... MANY!
+f.lucky: SHINY MOB! SHINY MOB! | ELITE ENEMY! ELITE DROPS!
+f.prime: MEAT ITEM! FULL HEAL! | THE RARE ONE! FROM THE TALL GRASS!
+@aristo
+f.warden: No. No, no. One doesn't fight that. One apologizes, and backs out of the room. | I'd like it noted that I advised against this.
+f.creaking: Not the wood, the HEART. It's in the tree. It's always in the family tree. | Eyes on it! I'll be charming in its direction!
+f.enderman: He's holding a clod of earth. He's having a hard enough day. | Never meet the eyes. I had an aunt.
+f.creeper: Keep it off the good clothes! | Stab it from over THERE!
+f.alien: Trespassers! Without so much as a card! | One queen, one thought, and a million empty faces. I've BEEN to that party.
+f.lucky: It glitters. I want whatever it's having. | That one's got deep pockets. I can always tell.
+f.prime: THAT is a roast. | Medium rare. After you.
+@axiom
+f.warden: DO NOT ENGAGE. I DO NOT SAY THAT OFTEN. DO NOT ENGAGE. | IF YOU MUST, I WILL BE BETWEEN YOU.
+f.creaking: STOP STRIKING THE BODY. FIND THE HEART. IT GLOWS. IN THE TREE. | WE HOLD IT WITH OUR EYES. I HAVE SPARES.
+f.enderman: TALL UNIT. IT WAS CARRYING DIRT. IT HAD A PLAN. | LOWER YOUR EYES. I CANNOT LOWER MINE. WISH ME LUCK.
+f.creeper: EXPLOSIVE. REMAIN BEHIND THE LARGE METAL FRIEND. | ALLOW IT TO TRY ME.
+f.alien: MACHINES WITHOUT A HOME TO GUARD. DISMANTLE THEM GENTLY. DISMANTLE THEM. | THEIR ARMOR IS THIN. THEIR REASONS ARE THINNER.
+f.lucky: IT GLITTERS. RESISTANCE: HIGH. CONTENTS: INTERESTING. | VALUABLE HOSTILE.
+f.prime: LARGE LIVESTOCK. THIS IS FOOD, NOT A FOE. BE BRIEF. | THE TABLE WILL BE FULL TONIGHT.
+@patch
+f.warden: No no no no. That one doesn't leave any bits. | It'll hear me! I'm a bag of SPOONS!
+f.creaking: Not that bit! The HEART bit! It's in the tree! | Look at it LOOK at it LOOK at it! My eye's a BUTTON! I can't BLINK!
+f.enderman: He carries blocks round 'cause he hasn't got a home for them! | Don't look! He's shy! Then he's NOT shy!
+f.creeper: Get back! It's going to go to bits, and it doesn't come BACK! | It's a bang with FEET!
+f.alien: They're made of parts, and nobody ever told them GOOD JOB! | Bonk it! It's got a shiny knee!
+f.lucky: That one RATTLES! It's got good stuff in it! | Break it! Break it! It's like a present!
+f.prime: Big moo! Big DINNER! | Can I have the horns, after?

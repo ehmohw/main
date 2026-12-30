@@ -63,3 +63,15 @@ mt.on: Look at us! A coupla' SWELLS! That tie's worth more than the BANK! Don't 
 mt.on: You are wearing my antennae. They receive nothing. I received something anyway.
 @keeper
 mt.on: Oh, they've come up lovely on you. I knew your size, dear. I've known it for ages.
+@emerson
+mt.on: There. Now anybody can see whose side we're on. | I've given out a lot of badges. I never wore one that I liked as well.
+@axel
+mt.on: We MATCH! We match we match we MATCH! | Now people are going to think that we're cousins! I hope they do!
+@gameboy
+mt.on: SAME TEAM COLORS! | P1 AND P2! WE EVEN HAVE THE HATS!
+@aristo
+mt.on: Matching. I once had a servant whipped for... No. Never mind. It's lovely. I'm so glad that we match. | Now they'll know that you're somebody. You always were, dear.
+@axiom
+mt.on: INSIGNIA: SHARED. WE ARE A UNIT. | TWO GUARDS. ONE POST.
+@patch
+mt.on: Now you've got a BIT like me! We're the same SET! | Don't worry if it chips! Then it'll REALLY match!

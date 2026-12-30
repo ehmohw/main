@@ -76,3 +76,17 @@ bk.thanks: Gift received. Morale: improved. | I can't taste it. I like it anyway
 bk.thanks: You baked. For ME. ...What do you want? | Leave it there. I'll consider it.
 @apo
 bk.thanks: I'm not used to being brought things. Thank you. | I will treasure it. Briefly.
+@emerson
+bk.thanks: For me? Still warm. Come in and share it. | That's kind, {other}. I'll bring the plate back with something on it.
+@axel
+og.easel: It's Emma! ...I mean, it's a tree! It's a tree with bangs! | More orange. There. ...More orange.
+bk.thanks: You made this for ME, {other}? I'm having it for dinner AND breakfast! | {other}! It's still WARM! You're my hero!
+@gameboy
+bk.thanks: FULL HEAL, {other}! THANK YOU! | {other} DROPPED A SNACK FOR ME! ON PURPOSE!
+@aristo
+og.easel: A landscape. With me in it. ...Fine. WITHOUT me in it. | A touch more gold on that tree. It'll thank me.
+bk.thanks: For me, {other}? And it's still in the TIN! How marvelously real! | I'll have it with the good plates, {other}. I'll wash the plates. I know how, now.
+@axiom
+bk.thanks: {other}. FOOD. I CANNOT EAT IT. I WILL STAND BESIDE IT PROUDLY. | {other} HAS FED THE GUARD. THIS WILL BE REMEMBERED.
+@patch
+bk.thanks: {other} gave me a CAKE! It's got a dent! They KNOW me! | For me, {other}? Can I keep the plate? Can I BE the plate?

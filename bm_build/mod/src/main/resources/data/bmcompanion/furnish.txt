@@ -31,3 +31,9 @@ gdoodle | yellow_carpet gold hay_block water bell sunflower | gold_ingot sunflow
 gem | pink_wool blue_wool yellow_wool pink_stained_glass loom | pink_dye blue_dye yellow_dye amethyst_shard painting | alban pool courbet plant changing orb | wasteland wither
 keeper | red_wool white_wool red_carpet loom barrel | string shears white_wool lead red_dye | portrait bouquet changing finding | passage bomb
 vexis | dandelion glass white_carpet redstone_lamp flower_pot bookshelf | dandelion cookie stone name_tag book | sunflowers backyard cotan unpacked finding | orb match
+emerson | sea_lantern lantern prismarine blue_carpet lectern dark_oak bookshelf | nautilus_shell compass spyglass golden_helmet trident | sea lowmist fighters tides changing | skull_and_roses wither
+axel | pumpkin hay_block orange_carpet red_carpet campfire lantern oak_log leaf_litter orange_wool | pumpkin_pie apple honeycomb orange_tulip maple | sunflowers prairie_ride cotan backyard | wither skull_and_roses wasteland
+gameboy | jukebox note_block redstone_lamp copper_bulb green_carpet gray_wool lime_concrete | redstone comparator music_disc_cat clock map | donkey_kong pigscene kebab match | earth wither
+aristo | purple_carpet blue_carpet gold candle chiseled_bookshelf lapis purple_wool | golden_apple golden_helmet clock lilac goat_horn | graham bouquet bust baroque aristocrat | humble backyard skull_and_roses
+axiom | iron copper anvil lodestone lightning_rod stone_bricks blue_carpet leaf_litter | compass clock iron_ingot bell pumpkin | guardian_none fighters unpacked prairie_ride lowmist | water sea humble
+patch | decorated_pot stained_glass amethyst brick loom purple_wool yellow_wool cracked | brick amethyst_shard clock bucket string | kebab unpacked pool changing plant | wither fire burning_skull

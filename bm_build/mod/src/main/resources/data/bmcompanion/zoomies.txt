@@ -274,3 +274,54 @@ sc.lotion: The wool dries them out so. All those knots, dear. | Soft hands don't
 sc.teeth: Up and down, and between, dear. It's only weaving with a very small loom. | I bite my thread. Everyone tells you not to. So I look after them.
 sc.clean: Clean hands before clean wool. That's the first thing I ever taught anybody. | A wash before the day's work, dear. You never know who you'll be holding.
 bl.toss: I'm letting the {item} go, dear. Not every thread belongs in the piece. | There. One less knot. Goodbye, {item}.
+@emerson
+zo.see: Look at {other} go! Mind the lamp! MIND THE LAMP. | I was that quick once. I was three.
+dn.on: Just an hour. I've a letter to write, and I keep crying on it. | The sign's not for you. It's never for you.
+dn.you: Come in, come in. I put that up so I'd have an excuse to sit still. | The sign? Ignore it. I'm glad that it's you.
+sc.teeth: Emma checks, you know. She has a chart. | Hrrm. (he's humming a sea shanty, through the foam)
+sc.clean: Cold water. That'll wake the dead. ...It did, rather. | You'd not believe what lives in a beard.
+bl.toss: It's time that the {item} went. It's served. | Out you go, {item}. There. I can see the floor.
+@axel
+zo.run: I'VE GOT THE WIND IN ME! WHEEEE! | CATCH ME! NOBODY CAN CATCH ME!
+zo.bed: BOING! It's a trampoline that you can SLEEP on! | I can touch the CEILING! Ow! I touched the ceiling!
+zo.puff: Okay... I'm done... I'm a pile... | Phew! Where'd... that come... from?
+zo.see: GO, {other}! GO GO GO! | {other}'s got the wind in them! I know that feeling!
+dn.on: I'm just having a quiet one. A little quiet one. I'll be loud tomorrow. | Sign's up! I'm writing a letter! It's private! It's to nobody!
+dn.you: You can come in! You can ALWAYS come in! Do you know how to spell "gorgeous"? | Oh, that's for other people! Hi!
+sc.teeth: (he's got foam up to his ears, and he's trying to sing) | Up, down, round the cider ones...
+sc.clean: Cold cold COLD! Okay! Awake! | I found an acorn behind my ear! I've been looking for that!
+bl.toss: Bye, {item}! You were great! | I'm keeping it. I'm not. I am. ...Okay, bye, {item}.
+@gameboy
+zo.run: TURBO BUTTON STUCK! WHEEEE! | SPEEDRUN! SPEEDRUN! NEW RECORD! AGAIN!
+zo.bed: BONUS STAGE! BOING! BOING! 1-UP! BOING! | THIS BED HAS GREAT PHYSICS!
+zo.puff: OVERHEATED. BLINKING. DO NOT TOUCH. | STAMINA BAR: EMPTY.
+zo.see: {other} FOUND THE SPEED BOOTS! | GO {other}! CUT THE CORNER! ALWAYS CUT THE CORNER!
+dn.on: UPDATING. DO NOT INTERRUPT. (IT IS A NAP.) | SOLO RUN TODAY!
+dn.you: PLAYER ONE HAS THE MASTER KEY! COME IN! | SIGN DOES NOT APPLY TO {you}! ADMIN PRIVILEGES!
+sc.teeth: SCRUB THE SPEAKER HOLES! | BRUSH! BRUSH! SPARKLE EFFECT!
+sc.clean: DAMP CLOTH ONLY! DAMP CLOTH ONLY! | WIPE LEFT! WIPE RIGHT! PING!
+bl.toss: DISCARD {item}? Y/N ...Y. ...BYE. | INVENTORY FULL. SORRY, {item}.
+@aristo
+zo.see: {other}'s running about like a peasant with good news! GO ON! | Heavens. {other}'s got loose.
+dn.on: I'm indisposed. I'm writing to somebody. It's a hard one. | I'm having an early night. I've earned it. I made TOAST.
+dn.you: Not you, dear. That's for everybody else. Come and tell me if this sounds sincere. | Oh, ignore the sign. I only wanted to see if they'd mind.
+sc.teeth: One's smile is the only thing that one can't buy. I did ask. | (he gargles, in tune)
+sc.clean: COLD! There used to be a man who warmed it! I ought to have THANKED him! | Behind the ears. Nobody told me that there was a behind.
+bl.toss: I'm parting with the {item}. No tears. ...A tear. | Out, {item}! I'm told that less is more. I'm told a lot of things.
+@axiom
+zo.see: {other} IS CIRCLING. NO PURSUER DETECTED. {other} IS THE PURSUER. | SPEED OF {other}: UNSAFE. JOY OF {other}: ALSO.
+dn.on: SIGN POSTED. I AM LISTENING TO THE RAIN. OR WAITING FOR IT. | MAINTENANCE. EMOTIONAL.
+dn.you: SIGN DOES NOT APPLY. YOU ARE NOT "OTHERS." | ENTER. THE SIGN IS TO KEEP THINGS OUT. NOT YOU.
+sc.teeth: BRUSHING GRILLE. (it takes a chimney brush) | MOUTH PLATE: GLEAMING.
+sc.clean: POLISHING. KNEES FIRST. ALWAYS KNEES. | OIL. CLOTH. PRIDE.
+bl.toss: DECOMMISSIONING {item}. IT SERVED. | {item}: DISMISSED WITH HONORS.
+@patch
+zo.run: WHEEEE! I'm shedding! I'm SHEDDING! Pick it UP! | FAST FAST FAST! Where's my... FAST!
+zo.bed: BOING! (clink) BOING! (clonk) BOING! | I went UP in one! I came DOWN in six!
+zo.puff: That's all the jingle that I had. | Pff. Pff. Where's my middle?
+zo.see: {other}'s going round! They'll come LOOSE! | Go, {other}! I'll catch what falls OFF!
+dn.on: I'm sorting my bits. It's a private sort of a sort. | I've put the sign up! It fell down! I put it up AGAIN!
+dn.you: You can come in! You can help me find the round one! | The sign's for people who SWEEP!
+sc.teeth: I haven't got teeth, so I'm brushing my SPOON! | Scrub scrub! That one's glass! Squeaky!
+sc.clean: Wash EACH bit! Then put them BACK! ...What was the order? | I'm clean! I've got a TILE in me! I thought it was DIRT!
+bl.toss: Bye, {item}. Somebody'll find you. That's how it WORKS. | I'm throwing out {item}! ...I'm throwing it out over THERE, where I can still see it.

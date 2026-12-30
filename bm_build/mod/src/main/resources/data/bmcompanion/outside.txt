@@ -192,3 +192,39 @@ ot.play: (she's caught it on her BEAK! She's going to tell EVERYBODY!) | (HONK! 
 ot.rest: (she's sat on a tuft. She's decided that it's an egg.) | (one eye's shut. The other one's on YOU.)
 ot.wet: (PUDDLES! These are HERS! They were ALL hers!) | (paddle, paddle, HONK! It's an inch deep, and she's an ADMIRAL!)
 ot.sick: (a duck'd be fine. She's not a duck. She'd like that known. Honk.) | (honk-CHOO! It blew her over backward.)
+@emerson
+ot.go: It's too fine a day for a roof. Who's coming? | Boots on. I want to see somebody run about.
+ot.play: I'm not too old! I am too armored! | Over here! I've the longest arms! It's my one gift!
+ot.rest: Wake me if anybody needs anything. Wake me if nobody does, too. | This is all I wanted. A bit of grass, and shouting, a long way off.
+ot.wet: I'm a grown man! ...With EXCELLENT boots! | Splash your king, would you? That's how wars start!
+ot.sick: I'd do it again. (he sneezes) Don't tell Ava I said that. | It's a puddle cough. It's an honorable one.
+@axel
+ot.go: Outside! Outside! Last one there's a gourd! | It's too nice to be in! Come on come on come on!
+ot.play: GO LONG! LONGER! ...That's the pond! | I've got it! I've got it! I've... I'm okay!
+ot.rest: Mmm. Grass. Clouds. That one's a pumpkin. They're all pumpkins. | If anybody needs me, I'm a leaf.
+ot.wet: SPLOOSH! | Biggest puddle EVER! It's up to my crown!
+ot.sick: Dobody told be puddles were COLD. | It was SO worth it. (he sneezes himself off the chair)
+@gameboy
+ot.go: OVERWORLD! OVERWORLD! | OUTDOOR LEVEL! GRAPHICS: AMAZING!
+ot.play: POWER SERVE! | PASS! PASS! I HAVE ONE PIXEL OF ATHLETICISM!
+ot.rest: AFK. ON PURPOSE. | CLOUD SPOTTED! IT IS THE BUSH, BUT WHITE!
+ot.wet: SPLASH! SPLASH! WARRANTY VOID! SPLASH! | PUDDLE LEVEL! THE ONLY GOOD WATER LEVEL!
+ot.sick: I HAVE A VIRUS. THE COLD KIND. | (it sneezes, and all its colors change)
+@aristo
+ot.go: Very well. Nature. Let's see what the fuss is. | Fresh air! In the FACE! Is it always like this?
+ot.play: I caught it! With my HANDS! Is that allowed? | Over here! No! Not at the head! Not at the HEAD!
+ot.rest: One is lying on the ground. On purpose. One's rather enjoying it. | That cloud's the Duke of somewhere. It's got the chins.
+ot.wet: I'm in a PUDDLE! I'm in a PUDDLE, and nobody can STOP ME! | These boots were made for marble! HA!
+ot.sick: I've caught a chill from JOY. (he sneezes) Tell people it was a duel. | Never again. Tomorrow, perhaps.
+@axiom
+ot.go: PATROL. BUT FOR FUN. | LEAVING THE BUILDING. THE BUILDING WILL BE FINE. IT HAS A DOOR.
+ot.play: BALL INCOMING. BALL CAUGHT. BALL FLAT. | I WILL BE THE GOALPOST. I AM GIFTED AT IT.
+ot.rest: HORIZONTAL. SKY OBSERVED. NO THREATS IN THE SKY. ONE DUCK. | A BIRD HAS LANDED ON ME. I AM NOW A TREE.
+ot.wet: SPLASH. I HAVE EMPTIED THE PUDDLE. | I WILL REGRET THIS IN MY KNEES.
+ot.sick: MY LEFT KNEE HAS GONE ORANGE. | SQUEAK. (it looks round) SQUEAK. IT IS ME.
+@patch
+ot.go: Outside! There's SO many things that nobody's picked up! | Come on! I'll race you! In bits!
+ot.play: Throw it! THROW it! I'll catch it with SOMETHING! | I caught it! In my CHEST! It's in my actual CHEST!
+ot.rest: I'm lying in the grass, and the grass is coming THROUGH! | That cloud's coming apart. Go, cloud!
+ot.wet: SPLOSH! I'm full up! I'm a JUG! | Mud's just glue that doesn't KNOW it yet!
+ot.sick: Ah... ah... (crash) CHOO. | My nose fell off, and it's STILL running!

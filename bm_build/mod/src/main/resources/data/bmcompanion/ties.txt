@@ -964,3 +964,171 @@ More colors, please: all those colors
 A pot of pink: that pot of pink
 Bring her a thread of yours: that thread you brought
 Mend by the fire: mending by the fire with you
+@emerson
+ti.out: {other} and I have had words. I'm composing better ones. | I'm not speaking to {other}. It's going badly. I keep nearly speaking.
+ti.sorry: {other}. I was wrong, and I was loud. Both of those are on me. | I've been to three doors, practicing this, {other}. I'm sorry.
+ti.ok: It's forgotten. I've a terrible memory for that sort of thing. | Good. Come here. I couldn't have stood another day of it.
+mo.tired: I sat up. It was only a noise. It's always only a noise. | Forgive me. I'm slow this morning.
+mo.buzz: {what}! I've been telling the furniture about it. | I keep smiling at nothing. It's {what}. That's what it is.
+mo.cheer: {other}. Come and sit by the fire. You don't have to be good company. | It's a bad one, is it, {other}? Then we'll both have a bad one, and there'll be less each.
+mo.ta: Thank you. I'd got rather far down. | You've a kind heart. I was needing one.
+nw.tell: {other}, had you heard? {news}. I nearly burst. | Come here, {other}. {news}. Isn't that fine?
+nw.hear: Is that so? Well done, them! | Ha! I'd have paid to be there.
+nw.you: They tell me that {news}. I said, "Of course." I was very proud. | Is it true that {news}? Say yes. I've already told everyone.
+nw.fix: I was there. It was better than that, and a little less tall. | Nobody had one hand behind their back. It was still a marvel.
+ry.eat: {other}, this is wonderful. Is there more? There's no shame in there being more. | I'd have made you head cook, {other}. I'd have weighed twice as much.
+ry.wash: Whoever eats, washes. I passed that law myself. | Hand me that one. I like this job. You can see that it's done.
+pj.do: {other} holds, I hammer. That {project} will stand up to anything. | We've argued about the {project} all morning. It's been lovely.
+pj.done: The {project}'s finished. Stand back. ...{other}, look at what we did. | Well, {other}, that's the {project}. We should sign it, where nobody'll see.
+tr.eve: It's {other}'s birthday tomorrow. I've hidden a cake. I've forgotten where. | Tomorrow's {other}'s day. Be kind to them extra early.
+tr.mine: My birthday? Is it? I'd stopped keeping it. ...A cake? For me? | Another year. Do you know, I'm delighted with it.
+tr.wish: Happy birthday, {other}. I'm glad that you were ever thought of. | Many more of them, {other}. I mean to see every one.
+tr.chair: That's {other}'s. We don't put coats on it. | Leave that one. {other} will be in soon.
+tm.behind: BEHIND YOU! | Down! On your LEFT!
+tm.cover: Off {other}! Try somebody your own size! | {other}'s with ME!
+tm.good: That was fine work, {other}. I'd serve under you. | Shoulder to shoulder, {other}. That's all that there is to it.
+tm.gripe: You ran ahead, {other}. I can't guard you if you're faster than I am. | {other}, I said LEFT. I'll grant that we're both alive.
+as.hint: There's something I'd like to ask you. It isn't urgent. It's only dear to me. | When you've a minute. It's a small thing, on my list.
+as.stop: Might we stop? I want to look at it properly. | One moment. I walked past too many of these, once.
+as.ta: Thank you. You waited, and you didn't sigh. | There. I've got it by heart now.
+as.mem: I still think of {wish}. You went out of your way for me. | {wish}. That was one of the good ones.
+@axel
+ti.out: {other} and I aren't talking. I've got SO much to not say to {other}. | I'm mad at {other}. I'm bad at it. I keep waving.
+ti.sorry: {other}, I'm really sorry. I made you a pie. It says "sorry" on it. The "y" fell off. | I was a gourd, {other}. A big dumb gourd. Friends?
+ti.ok: YES! Okay! Good! I hated that! | Hug? Hug! Come here!
+mo.tired: I'm up! I'm... (he's leaning on the broom) I'm up. | I stayed up looking at the moon. The moon doesn't have to get up.
+mo.buzz: I can't stop thinking about {what}! It was so GOOD! | {what}! {what}! I'm going to put it on a banner!
+mo.cheer: {other}, you look like you need a leaf pile. I'll build it. You just fall in it. | Scooch over, {other}. You don't have to talk. I'll talk! Or I won't!
+mo.ta: Aw. Thanks. I feel about two leaves better. Three. | You're really nice, you know that?
+nw.tell: {other}! {other}! Guess what! {news}! | Did you hear? {news}! I heard it and I ran all the way here!
+nw.hear: NO WAY! | That's AMAZING! I'm telling the geese!
+nw.you: Is it true that {news}? It's TRUE? You're a LEGEND! | Everyone's saying {news}! I said it the loudest!
+nw.fix: Well, I was there, and it was a REGULAR hand. It was still so cool! | That's not quite it! But I like that one! Can we keep it?
+ry.eat: {other}! What's IN this? Is it love? It tastes like love! | Third bowl! {other}, I'm going to need a third bowl!
+ry.wash: Bubbles! Look! I made a beard! | You wash, I'll dry! ...I'll wash, too! I love bubbles!
+pj.do: {other}'s got the {project} level. I'm in charge of enthusiasm! | We're building a {project}! I've hit my thumb nine times!
+pj.done: The {project}'s DONE! {other}! WE MADE THAT! | Look at our {project}! I want to cut a ribbon! Somebody get me a ribbon!
+tr.eve: It's {other}'s birthday TOMORROW! Nobody say anything! I nearly said it four times! | Shh! {other}'s birthday! Tomorrow! I've got a pumpkin with their FACE on it!
+tr.mine: It's my BIRTHDAY! I'm another ring older! Like a tree! | Birthday! I can jump in ANYTHING today! It's the law!
+tr.wish: HAPPY BIRTHDAY, {other}! Hip hip! HOORAY! I did both parts! | {other}! You got older! You did so good!
+tr.chair: That's {other}'s spot! I put a leaf on it, so you'd know! | {other}'s coming! Save it, save it!
+tm.behind: BEHIND YOU! DUCK! | Turn around turn around TURN AROUND!
+tm.cover: Get off {other}! I've got a PUMPKIN! | I've got you, {other}! I think! I've got you!
+tm.good: {other}! That was AWESOME! We're so good at this! | Did you see us, {other}? High five! ...Other hand!
+tm.gripe: {other}, you stepped on Jack! He's got a dent! | I yelled "pumpkin," {other}! When I yell "pumpkin," you DUCK!
+as.hint: I kind of want to ask you something? It's not big. It's medium. | Hey, when you've got a sec? I had an idea! It's a good one!
+as.stop: Wait wait wait! Can we stop? Look at that TREE! | Hang on! One minute! I need to look at it with my whole face!
+as.ta: Thanks for stopping! Nobody ever stops! | Okay! I'm full! Let's go!
+as.mem: I still think about {wish}! I think about it when meetings are long! | {wish} was the BEST. You're the best. It was all the best.
+@gameboy
+ti.out: {other} AND I ARE ON DIFFERENT SERVERS. | {other}: MUTED. ...I KEEP CHECKING IF THEY SAID ANYTHING.
+ti.sorry: {other}. I PRESSED THE WRONG BUTTON. I AM SORRY. RETRY? | UNDO? {other}? IS THERE AN UNDO?
+ti.ok: FRIENDSHIP: RESTORED FROM SAVE! | CO-OP: BACK ONLINE!
+mo.tired: STAYED UP. ONE MORE LEVEL. IT WAS NOT ONE. | LOW POWER MODE. SPEAKING IN... SMALL... LETTERS. NO. I CANNOT.
+mo.buzz: {what}! INSTANT REPLAY! AGAIN! AGAIN! | STILL VIBRATING FROM {what}! I DO NOT HAVE A RUMBLE FEATURE!
+mo.cheer: {other} IS AT ONE HEART. HERE. HAVE SOME OF MINE. | {other}! PRESS A TO HUG. I WILL PRESS IT FOR YOU.
+mo.ta: +3 HEARTS. THANK YOU. | BATTERY RECHARGED BY FRIEND. NEW FEATURE.
+nw.tell: BREAKING NEWS, {other}! {news}! | {other}! WORLD EVENT! {news}!
+nw.hear: WHAT?! PUT IT IN THE CREDITS! | NEW RECORD!
+nw.you: LEADERBOARD SAYS {news}! | IS IT TRUE THAT {news}?! NO CHEATS?!
+nw.fix: REPLAY CHECKED. EVENT: REAL. EXTRA PARTS: MODDED IN. | I HAVE THE FOOTAGE. IT IS STILL GREAT.
+ry.eat: {other}! I SMELLED IT! TEN OUT OF TEN! | RECIPE UNLOCKED! WELL. SNIFFED!
+ry.wash: DISH MINIGAME! SCRUB! SCRUB! | GLOVES: WATERPROOF! ME: NOT!
+pj.do: {project}: 40%! {other} IS PLAYER ONE ON THIS! | CRAFTING {project} WITH {other}! SHARED INVENTORY!
+pj.done: {project}: COMPLETE! {other}! CREDITS ROLL! | WE SHIPPED THE {project}, {other}! NO DAY ONE PATCH!
+tr.eve: COUNTDOWN: {other}'S BIRTHDAY! T MINUS ONE DAY! | EVENT TOMORROW: {other}'S BIRTHDAY! DO NOT SPOIL!
+tr.mine: IT IS MY ANNIVERSARY EDITION! | BIRTHDAY! VERSION 2.0!
+tr.wish: HAPPY BIRTHDAY, {other}! LEVEL UP! | (it plays the whole birthday song in bleeps) HAPPY BIRTHDAY, {other}!
+tr.chair: SLOT RESERVED: {other}! | THAT IS {other}'S CONTROLLER PORT!
+tm.behind: BEHIND YOU! TURN! PRESS TURN! | BACK ATTACK!
+tm.cover: COVERING {other}! SHIELD MODE! | LEAVE PLAYER {other} ALONE! PEW!
+tm.good: {other}! TEAM ATTACK! TEN OUT OF TEN! | COMBO FINISHER, {other}!
+tm.gripe: {other}, YOU STOOD IN THE FIRE. DO NOT STAND IN THE FIRE. | {other} TOOK MY POWER-UP. I SAW. I AM FINE. I SAW.
+as.hint: OPTIONAL QUEST AVAILABLE. FROM ME. NO TIMER. | (a small yellow "!" is floating over its head)
+as.stop: PAUSE? CAN WE PAUSE? | SCENIC OVERLOOK! PRESS A TO SIT!
+as.ta: UNPAUSE! THANK YOU! | SCREENSHOT TAKEN. WITH MY HEART.
+as.mem: {wish}: MARKED AS FAVORITE. | I REPLAY {wish} WHEN THE LOADING IS LONG.
+@aristo
+ti.out: {other} and I have fallen out. I'm being magnificent about it. I'm MISERABLE. | You may tell {other} that I'm not speaking to them. You may tell them often.
+ti.sorry: {other}. I was a pig. A well-dressed one. I'm sorry. No "but." | I've written it down, so that I'd get it right, {other}. "I'm sorry." That's the whole page.
+ti.ok: Oh, thank goodness. I'd nobody to be rude WITH. | Forgiven? Just like that? You people are EXTRAORDINARY.
+mo.tired: I look like the back of a portrait. Don't say anything. | I didn't sleep. I lay there, being sorry at the ceiling.
+mo.buzz: {what}! I'm having it embroidered! | Has anybody NOT heard about {what}? Come here. Sit.
+mo.cheer: {other}, darling. Who's done this? Shall I be cutting about them? | Come along, {other}. We'll be wretched together, on the good sofa.
+mo.ta: That was kind. I'm still getting used to it. It itches. | You saw that. Nobody ever saw that. Thank you.
+nw.tell: {other}! Lean in. {news}. I KNOW. | I'm not one to gossip, {other}. {news}. There. I'm one to gossip.
+nw.hear: NO! ...Go on. | I'm agog. Look at me. I'm visibly agog.
+nw.you: The whole house says that {news}. I said, "And I KNOW them." | Tell me at once if {news}. I've already embroidered it.
+nw.fix: It pains me to say so, but it was both hands. Still very good hands. | I was THERE, dear. I was in the blue. It was smaller, and it was better.
+ry.eat: {other}. What IS this? It's peasant food. I want the recipe. I want all of it. | Seconds, {other}. No. Don't get up. I'll get it. I KNOW. I'm getting it.
+ry.wash: One puts the plate IN the water? And it comes out CLEAN? This has been going on the whole time? | Look at that. I can see my face in it. I'll do another.
+pj.do: {other} does the measuring. I do the sighing. The {project}'s coming along beautifully. | I've hammered a NAIL into this {project}. It's bent. It has character. So have I.
+pj.done: The {project}! {other} and I BUILT that! With SPLINTERS! | Finished, {other}. My first honest {project}. I may weep on it.
+tr.eve: {other}'s birthday, tomorrow. I've organized a fuss. | Don't tell {other}, but there's a cake. I iced it. It's... abstract.
+tr.mine: My birthday! It used to be a public holiday. Now it's just people who LIKE me. It's so much better. | Another year. I skipped some. I'm not counting them.
+tr.wish: Many happy returns, {other}! You look marvelous! You look thirty! Are you thirty? | To {other}! The rest of us are only here for the cake!
+tr.chair: Not that one. That's {other}'s. I've promised. | I'm keeping {other}'s place. I said that I would. I'm a man who does, now.
+tm.behind: Behind you! It's always BEHIND you! | TURN! That's how they got ME!
+tm.cover: Get away from {other}! Do you know who I AM? No? NOBODY DOES! HA! | Not {other}! I've few enough friends!
+tm.good: {other}, that was beautiful. I'd have applauded, but I was being bitten. | We make a handsome pair, {other}. You're the strong one. I'm the other thing.
+tm.gripe: {other}, you got blood on the CUFF. | You might have mentioned the second one, {other}. A cough. A glance. ANYTHING.
+as.hint: There's a small thing that I'd like. I'm going to ASK for it. Brace yourself. | Do you have a moment? I've been working up to a "please."
+as.stop: Wait. Let's stop. I never used to look OUT of the carriage. | One moment. I'd like to see this without anybody telling me who owns it.
+as.ta: You stopped. For me. Nobody said, "At once, my lord." You just stopped. | Thank you. That's three this week. I'm getting quite fluent.
+as.mem: I think of {wish}, when I'm being vain. It helps. | {wish}. I'd trade the coronation for it. I never got to HAVE the coronation. But still.
+@axiom
+ti.out: {other} AND I ARE NOT EXCHANGING STATUS REPORTS. | {other}: STILL GUARDED. NOT GREETED.
+ti.sorry: {other}. MY ERROR. I HAVE REVIEWED IT. IT WAS LARGE. I AM SORRY. | APOLOGY, {other}. I PRACTICED IT ON A FENCE.
+ti.ok: HOSTILITY: CLEARED. | GOOD. I DID NOT ENJOY FACING AWAY.
+mo.tired: I PATROLLED ALL NIGHT. THERE WAS AN OWL. IT HAD A LOT TO SAY. | EYE THREE IS TWITCHING. IGNORE EYE THREE.
+mo.buzz: {what}. STILL PROCESSING. EYES STUCK ON GOLD. | REPLAYING {what}. TIMES REPLAYED: 40.
+mo.cheer: {other}. SAD DETECTED. I AM A GOOD WALL TO LEAN ON. LEAN. | {other}, I DO NOT KNOW WHAT TO SAY. I KNOW HOW TO STAY.
+mo.ta: LOAD: LIGHTER. SOURCE: YOU. | I AM MADE OF STEEL, AND YOU STILL ASKED. THANK YOU.
+nw.tell: REPORT FOR {other}. {news}. END OF REPORT. | {other}. INTELLIGENCE RECEIVED: {news}.
+nw.hear: REPORT ACCEPTED. IMPRESSIVE. | (its eyes go round once, very fast)
+nw.you: I AM INFORMED THAT {news}. MY CHEST PLATE FEELS SMALLER. | CONFIRM: {news}? ...CONFIRMED. I KNEW IT.
+nw.fix: I WAS PRESENT. ACTUAL NUMBER: LOWER. ACTUAL BRAVERY: SAME. | CORRECTION FILED. THE TRUTH IS ALSO GOOD.
+ry.eat: {other}. I AM WARMING THE PLATES. IT IS MY CONTRIBUTION. | EVERYONE HAS STOPPED TALKING TO EAT, {other}. THIS IS THE HIGHEST REPORT.
+ry.wash: DISHWASHING. WATER. FOR A FRIEND, WATER. | PLATE CLEAN. PLATE CLEAN. PLATE... NO LONGER A PLATE.
+pj.do: {project}: I LIFT. {other} THINKS. GOOD DIVISION OF LABOR. | {other} SAID "HOLD THIS PART OF THE {project}." I AM STILL HOLDING IT.
+pj.done: {project}: COMPLETE. LOAD TESTED. BY ME. SITTING ON IT. | {other} AND I HAVE BUILT A {project}. I USED TO ONLY GUARD THINGS THAT OTHERS BUILT.
+tr.eve: TOMORROW: {other}'S BIRTHDAY. OPERATION CAKE IS ACTIVE. | {other} MUST NOT SEE THE CHEST. I AM SITTING ON THE CHEST.
+tr.mine: MANUFACTURE DATE: TODAY. ...THEY MADE A CAKE. FOR A MANUFACTURE DATE. | I AM OLD. HOW MANY CANDLES? THE FIRE RISK IS REAL.
+tr.wish: HAPPY BIRTHDAY, {other}. YOU HAVE LASTED WELL. | {other}. ANOTHER YEAR GUARDED. MY PLEASURE.
+tr.chair: SEAT RESERVED FOR {other}. ENFORCED. | {other} SITS THERE. I HAVE DRAWN AN X.
+tm.behind: BEHIND YOU. TURNING. MOVE. | REAR ALERT!
+tm.cover: {other} IS NOT AVAILABLE FOR HARMING. | SHIELDING {other}. TRY AGAIN. TRY ME.
+tm.good: {other}. FORMATION: PERFECT. | YOU COVERED MY LEFT, {other}. NOBODY COVERS MY LEFT.
+tm.gripe: {other}. YOU CLIMBED ME DURING COMBAT. | {other}, THAT ARROW BOUNCED OFF ME. TWICE. BOTH TIMES YOURS.
+as.hint: REQUEST PENDING. IT IS SMALL. I AM NOT. | THERE IS SOMETHING THAT I WANT. THIS IS RECENT.
+as.stop: HALT. NOT A THREAT. A VIEW. | PAUSE PATROL. I WISH TO LOOK.
+as.ta: YOU STOPPED BECAUSE I ASKED. LOGGED. TWICE. | VIEW STORED. PROCEED.
+as.mem: {wish}: STORED BESIDE THE LEAF. | WHEN IT IS QUIET, I RUN {wish} AGAIN.
+@patch
+ti.out: {other} and me came unstuck. | I'm not talking to {other}! I'm jingling AT them!
+ti.sorry: {other}, I broke it. Us. I brought the gold. Can you hold that end? | I'm sorry, {other}! ALL of me is! The spoon's sorriest!
+ti.ok: It's BETTER now! It's better than BEFORE! | It's got a line down it now! That's the STRONG part!
+mo.tired: My bits didn't line up last night. I'm on crooked. | I fell apart, and it was cold, and I didn't bother.
+mo.buzz: I'm still ALL shook up! {what}! | {what}! I keep telling the drawer! The drawer LOVES it!
+mo.cheer: {other}, are you in bits? I'm GOOD at bits! Move over! | You don't have to be fixed, {other}. I'll just sit in the pile, too.
+mo.ta: You found my missing one. It was a hug. | That went right in the crack. (sniff) It's shiny now.
+nw.tell: {other}! I've got a bit of NEWS! {news}! That's the WHOLE bit! | Guess what, {other}! {news}! I nearly dropped it!
+nw.hear: WOW! (something falls off) | Did it make a BIG noise?
+nw.you: They said that {news}! And I said, "That's MY one! That's my PERSON!" | Is it true that {news}? Did you keep a piece?
+nw.fix: That's not how it goes! There's a bit stuck on that came off something ELSE! | I was there! It was a bit smaller! And it had MORE spoons in it!
+ry.eat: {other}, it's SO good, and it's coming out of my SIDE! | You made it out of bits, {other}! And now it's a PIE!
+ry.wash: That plate's my FRIEND! Be gentle! | I cracked one! ...I'll fix it! I cracked one on PURPOSE a bit!
+pj.do: Me and {other} are making a {project}! I'm holding the glue! I'm stuck to the glue! I'm part of the {project}! | {other} said, "Measure it." So I used my leg! It's three legs!
+pj.done: We made a {project}, {other}! It was a lot of things, and now it's ONE! | It's finished! {other}! Our {project}! There's only four bits left OVER!
+tr.eve: It's {other}'s birthday tomorrow! I've made them a card! It's got a real NAIL in it! | Don't tell {other} it's their birthday tomorrow! Wait! They probably KNOW!
+tr.mine: It's the day that I got MADE! The spiky one put a crystal by my drawer! It said that it was LITTERING! | It's my birthday! Some of me's OLD! Some of me's from THURSDAY!
+tr.wish: Happy birthday, {other}! Here's a button! It's your birthday button! | {other}! You're a whole year MORE of you!
+tr.chair: That's {other}'s! I put my foot on it, to save it! | Don't sit there! That's the {other} gap!
+tm.behind: Behind you! There's a BITEY one! | TURN! Turn your WHOLE self!
+tm.cover: Leave {other} alone! Break ME! I LIKE it! | You can't have {other}'s bits! They're NOT done with them!
+tm.good: We smashed it, {other}! And we're not smashed! HOW? | You threw me, {other}! It was the BEST!
+tm.gripe: {other}! You put my arm on a ZOMBIE! | You stood on my foot, {other}! It was NINE FEET away! You had to TRY!
+as.hint: I've got a wish! It's a small one! It's got a chip in it! | There's something that I'd like. It's not a spoon! It's not ONLY a spoon!
+as.stop: Wait! There's something on the GROUND! | Stop stop stop! I want to put this in my REMEMBERING bit!
+as.ta: You waited while I looked at a ROCK! Nobody waits for a ROCK! | Okay! I've got it! It's in my head! (rattle) Hear it?
+as.mem: {wish}'s in me! It's this bit! The warm one! | When I'm in the drawer, I think about {wish}! And then the drawer's NICE!

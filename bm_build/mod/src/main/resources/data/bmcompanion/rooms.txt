@@ -892,3 +892,87 @@ v.reply: You come and sit by it, whenever you like. I'll put your thread on the 
 v.envy: {other} has {thing}! I'm feeling envy! I've only read about it! It's DREADFUL! What a day! | I'd like {thing}. I'm not requisitioning it. I'm only standing here, not requisitioning it.
 v.dislike: I don't care for {thing}, {other}! We can disagree! And nobody's going to be recalibrated! | I've an opinion of {thing}. It's low. I respect yours. That's how it works! Isn't it wonderful?!
 v.reply: You don't have to like it. That's my favorite part. | I picked it! Me! It might be ugly! I PICKED it!
+@emerson
+r.move: For me? A door, a bed, and a window. I've had palaces with less. | I'd thought that I'd sleep in the hall. ...Thank you. Truly.
+r.home: You're home! Sit, sit. Who's hungry? | There you are. I'd started listening for you. | Mind the third board. It squeaks. I've left it. It tells me who's in.
+r.better: You've done something. It's warmer. Look at that. | I went out for an hour, and came home to THIS?
+r.top: I had forty rooms, once, and I'd swap every one of them for this. | It's perfect. Don't touch it. Come and stand in it with me.
+r.bed: I can sleep in a chair. I'd rather not, forever. | A bed, if there's one going. Any bed. I'm not particular.
+r.light: It wants a lamp. There ought always to be a lamp. | I walked into the table. Twice. It's the same table.
+r.open: There's no wall there. I can see a sheep. | I'm fond of fresh air. This is a great deal of it.
+r.fav: Do you know what I'd love? {thing}. If it isn't a trouble. | I keep looking at that corner, and seeing {thing} there.
+r.decor: It's a good, plain room. It could stand somebody's fingerprints. | A bit of color, perhaps. Emma has opinions, if you want some.
+r.visit: What a grand room, {other}. You must be proud of it. | I've come to see how you live, {other}. Well, I see! Very well!
+r.host: {other}! In you come. Boots anywhere. | Sit there, {other}. That's the good chair.
+r.steal: You've got my {item}. If you need it, you've only to say. | My {item}'s gone walking. I expect that it had a reason. | I'd have given it to you, you know.
+r.back: You brought it back. That took more courage than taking it. | Thank you. No more said.
+@axel
+r.move: This is MINE? With the DOOR and everything? Can I jump on stuff? | I've got a castle, but it doesn't have you in the hall! I'm staying!
+r.home: You're HOME! I'll get the pie! | Hi! Wipe your feet! Or don't! I never do! | Welcome back! The pumpkin missed you! I missed you more!
+r.better: Whoa! Did you do this? It's so COZY! | Something's different! It's better! What is it? It's all of it!
+r.top: It's perfect. It's PERFECT. I'm going to cry on the rug. | I'd rather have this than the whole castle! Don't tell the castle!
+r.bed: I've been sleeping in the leaves! It's great! A bed'd be greater! | Is there a bed coming? No rush! My back's rushing, but no rush!
+r.light: It's dark! I could fix that! I've got SO many pumpkins! | I keep saying hi to a coat.
+r.open: There's no wall! I like the breeze! My leaves don't! | A squirrel walked in, looked at me, and walked out.
+r.fav: Know what'd be SO good in here? {thing}! | I'm not hinting! {thing}! I'm not hinting, though!
+r.decor: It's kind of plain. Is it okay if I throw some leaves around? | It needs orange. Everything needs orange!
+r.visit: {other}! Your place smells so good! | Is that a RUG? {other}, you've got a RUG!
+r.host: {other}! Sit anywhere! Not there, that's a pie! | You came, {other}! I baked! I baked for forty!
+r.steal: Hey, did you see my {item}? ...Oh. You've got it. That's okay. Do you like it? | My {item}! It was my favorite! They're all my favorite! | You could've asked! I'd have said yes! I always say yes!
+r.back: My {item}! You brought it HOME! | You're a good person. I knew it! I said so!
+@gameboy
+r.move: MY OWN BASE?! WITH A DOOR?! ACHIEVEMENT UNLOCKED! | HOME WORLD! WORLD 0-1!
+r.home: WELCOME BACK! CONTINUE FROM LAST SAVE? | YOU ARE HOME! THE FRIENDLY MUSIC PLAYS! | PLAYER ONE IN THE HUB!
+r.better: BASE UPGRADED! | NEW FURNITURE! COZY +12!
+r.top: 100%! ONE HUNDRED PERCENT! PLATINUM ROOM! | NOTHING LEFT TO UNLOCK! I LIVE HERE NOW! I ALREADY DID!
+r.bed: MISSING: SAVE POINT. (IT IS A BED. I NEED A BED.) | I HAVE BEEN QUICKSAVING ON THE FLOOR.
+r.light: CANNOT SEE MY SCREEN! NO BACKLIGHT! | DARK ROOM! IS THIS THE CAVE WHERE YOU NEED FLASH?
+r.open: THE WALL DID NOT LOAD! | OPEN WORLD! TOO OPEN!
+r.fav: ITEM REQUEST: {thing}! BLINKING ARROW ON {thing}! | THIS ROOM WANTS {thing}! IT TOLD ME IN MORSE!
+r.decor: MINIMALIST LEVEL DESIGN. ADD SPRITES? | IT IS A TUTORIAL ROOM. IT NEEDS SECRETS.
+r.visit: {other}'S BASE! TOURING! | EXPLORING {other}'S LEVEL! THE CARPET IS GREAT!
+r.host: VISITOR! {other}! PRESS A TO SIT! | {other} HAS JOINED MY WORLD!
+r.steal: MY {item}! WAS THIS A STEALTH MISSION? | {item}: MISSING. QUEST ADDED. | IF YOU NEEDED {item}, YOU COULD HAVE PRESSED "ASK"!
+r.back: {item} RETURNED! QUEST COMPLETE! NO HARD FEELINGS! | RESTORED! KARMA +1!
+@aristo
+r.move: This is mine? All of it? ...Both walls? | I had a wing. I got lost in it. I won't get lost in this. I'm so relieved.
+r.home: There you are! I've been host to nobody for HOURS. | Welcome home! I plumped a cushion! | Do sit. I'll do the talking. You look tired.
+r.better: You've had it DONE! | It has a certain something! It's a chair! But what a chair!
+r.top: It's perfect. And I'm only in it because you wanted me here. Give me a moment. | A palace is just a lot of rooms where nobody's sitting. THIS is a room.
+r.bed: I slept upright. I looked like a coat. | I don't need the canopy. I NEED the bed.
+r.light: One can't be admired in the dark. Believe me. | A candle or two? I've walked into the same vase three times. We're on terms now.
+r.open: It's very airy. There's a wall MISSING, but it's very airy. | The breeze is handling my curls without permission.
+r.fav: Were {thing} to turn up, I'd weep. Attractively. | I see {thing}. There. In the corner. Don't you see it? One DOES need to buy it first.
+r.decor: It has the look of somewhere that a potato would be happy. Something gold, perhaps? | Curtains. I'd do a DEED for curtains.
+r.visit: So THIS is where you hide, {other}. It's enchanting. Where's the rest of it? | {other}, I love what you've done with the... floor.
+r.host: {other}! Welcome! Sit! Admire something! | You've come to ME, {other}! Of your own accord! I'll get the good cups!
+r.steal: My {item}! ...Well. I suppose that my family's been doing it to everybody else for centuries. | You've an eye, I'll give you that. That's the best {item} in the room. | I'd have GIVEN you the {item}. I'm trying out giving.
+r.back: You returned it. I've never seen that done. | How decent of you. How annoyingly DECENT.
+@axiom
+r.move: THIS IS A POST? ...IT IS A HOME. I DO NOT HAVE ORDERS FOR A HOME. | FOUR WALLS. ONE DOOR. MINE? ...MINE.
+r.home: WELCOME BACK. INCIDENTS: NONE. MISSED YOU: YES. | YOU HAVE ENTERED. ALL IS CORRECT. | HOUSE STATUS: BETTER, AS OF NOW.
+r.better: IMPROVEMENTS DETECTED. FOR ME? | THE ROOM HAS CHANGED. I ALMOST CHALLENGED A LAMP.
+r.top: NOTHING TO IMPROVE. NOTHING TO REPORT. I WILL SIMPLY BE HERE. | IF THEY HAD ASKED ME TO GUARD THIS, I WOULD NEVER HAVE MINDED THE NINETY YEARS.
+r.bed: A BED IS NOT REQUIRED. ...VISITORS KEEP LOOKING SORRY FOR ME. PERHAPS A BED. | I HAVE BEEN FOLDED IN THE CORNER. IT IS FINE. IT IS A CORNER.
+r.light: LIGHT: INSUFFICIENT. MY EYES ARE CARRYING THIS ROOM. | A LAMP, SO THAT PEOPLE CAN SEE THAT I AM SMILING.
+r.open: WALL ABSENT. I HAVE BEEN STANDING IN THE GAP. | PERIMETER INCOMPLETE. THIS TROUBLES ME.
+r.fav: SUGGESTION: {thing}. SOURCE: MY FEELINGS. | {thing}: DESIRED. LEVEL: MODERATE. RISING.
+r.decor: BARE WALLS. EFFICIENT. LONELY. | COULD THERE BE A LEAF? SOMEWHERE?
+r.visit: {other}. YOUR ROOM IS SECURE. AND PLEASANT. I DUCKED. | INSPECTING. NOT INSPECTING. VISITING. {other}, I AM VISITING.
+r.host: {other}: ADMITTED. SIT. NOT THERE. THAT IS MY LEG. | A GUEST! PROTOCOL: UNKNOWN! {other}! WELCOME!
+r.steal: {item}: MISSING. I WAS GUARDING IT. I AM VERY GOOD AT GUARDING. HOW DID YOU... | THE THIEF IS A FRIEND. I HAVE NO PROCEDURE FOR THIS. | TAKE THE {item}. NEXT TIME, WAKE ME. I WOULD LIKE TO WAVE.
+r.back: {item}: RECOVERED. SUSPECT: FORGIVEN. | ALL ITEMS PRESENT. THANK YOU. MY RECORD THANKS YOU.
+@patch
+r.move: You're putting me SOMEWHERE? And it's not the BIN? | It's a big BOX! And I'm allowed to come OUT of it!
+r.home: You came HOME! Nobody's dropped anything! I was WAITING! | Hi! Mind my foot! And my other foot! And that's a cup! | You're here! Do you need fixing? Do you need a HUG? They're the SAME!
+r.better: Somebody fixed my ROOM! And it wasn't even BROKEN! | There's new stuff! It hasn't got ONE scratch! I'll be careful! I'll be a BIT careful!
+r.top: It's perfect. ...Can I chip it? A little bit? So it knows it's MINE? | I was a mess on somebody's floor. Now I've got a FLOOR.
+r.bed: I've got a drawer! But my legs want a BED! | Where do the whole people sleep? Can I have one of THOSE?
+r.light: It's dark in here, and I'm sharp! It's a bad MIX! | I need a light behind me! That's how you see the COLORS!
+r.open: There's a bit of the house MISSING! I LIKE it! But my bits roll OUT! | Somebody lost a wall! Have you looked under the couch?
+r.fav: I'd like {thing}! Can it be a wonky one? | There's a gap there! It's going "{thing}"! Can't you HEAR it?
+r.decor: Everything matches. Are you FEELING okay? | Could it have some STUFF in it? Any stuff! STUFF stuff!
+r.visit: {other}! I'm in your ROOM! It smells like nobody ever DROPPED anything! | I'll sit on my hands, {other}! They're over there!
+r.host: {other} came! Sit on the crate! It's a GOOD crate! | {other}! Do you want to see my nails? My BENT ones?
+r.steal: You took my {item}! It's okay! I took it, too! From the GROUND! | My {item}'s gone. That's a bit of me. ...Is it being a good bit of YOU? | Were you going to throw it away? DON'T throw it away!
+r.back: My {item}! It came BACK! Things don't usually come BACK! | You fixed the gap!

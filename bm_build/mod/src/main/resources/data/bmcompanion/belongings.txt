@@ -223,3 +223,45 @@ name_tag: "ME" ~ It just says that.
 stone: A Stone I Liked ~ It has no function. None! None at all!
 cookie: Cookie, Second Kind ~ The first kind was also nice.
 redstone_torch: Old Uplink ~ Unplugged. Kept unplugged.
+@emerson
+paper: A Drawing, Very Old ~ A king, a queen, and a very small princess. The king is mostly beard.
+nautilus_shell: Emma's First Shell ~ She said it had the whole sea in it.
+feather: Bent Quill ~ He signed the kinder laws with this one.
+candle: The Window Candle ~ So anybody out late can find the house.
+glass_bottle: A Little of the Kingdom's Water ~ It still glows, at night.
+blue_orchid: Ava's Flower ~ Pressed flat in a law book, where nobody would look.
+@axel
+sweet_berries: Emergency Snack ~ It's for emergencies. He's had four today.
+feather: From a Really Good Goose ~ They're friends now.
+stick: The Best Stick ~ He'll explain why, if you've got an hour.
+paper: Letter to Emma, Version 9 ~ "Dear Emma, hi, it's Axel, the one with the leaves, no pressure"
+candle: Pumpkin Candle ~ It smells of pie. It's caused disappointment.
+brown_dye: Acorn Collection ~ Every one of them has a name.
+@gameboy
+paper: High Score Table ~ Everybody's on it. Everybody's first.
+copper_ingot: Lucky Token ~ Good for one more try.
+stone_button: A Spare A ~ In case the first one wears out.
+redstone: Battery Crumbs ~ It snacks on them.
+map: Level 1, Drawn From Memory ~ There's a secret in the corner. It won't say what.
+lever: The Cheat Lever ~ It has never been pulled. It's proud of that.
+@aristo
+glass_bottle: The Last of the '09 ~ Empty. He keeps the smell.
+paper: Father's Law, Annotated ~ The margins say "no", and "no", and "why?"
+gold_nugget: A Button ~ From his christening robe. There were forty.
+sweet_berries: Cecil's Present ~ "They're not poisoned this time. - C."
+feather: The Pen He Never Used ~ He'd a man for writing. Now he's got a pen.
+wheat_seeds: One Handful ~ From the first grain store that he opened himself.
+@axiom
+iron_nugget: A Rivet ~ The first one that ever came loose. It kept it.
+brown_dye: Leaf Number 1 ~ It landed on its roof. It was never removed.
+paper: Orders ~ "GUARD THE GATE." Beneath, in another hand: "or whatever you like now. - A."
+glass_bottle: Oil, Emergency ~ In case of knees.
+amethyst_shard: Off-cut ~ It hums at the same pitch.
+stick: Bender's Report ~ It's chewed. It's been filed.
+@patch
+brick: A Good Corner ~ "It was a WALL once!"
+string: The String That Holds the Arm On ~ It isn't holding the arm on.
+amethyst_shard: First Bit of Me ~ "The spiky one dropped it on purpose."
+iron_nugget: Spare Tooth ~ It hasn't got teeth.
+paper: How to Make a Patch ~ "Step 1: oops."
+glass_bottle: Not Broken Yet ~ It's being very patient with it.

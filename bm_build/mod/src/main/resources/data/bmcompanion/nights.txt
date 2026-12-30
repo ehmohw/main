@@ -381,3 +381,75 @@ tk.do: (she does it, with a drumroll, and a bow, and she holds for applause) | (
 tk.no: (she does a completely different trick. It's falling off a chair.) | (she stares at {other} for a long time, and then, very slowly, sits on the treats)
 tk.treat: (she's eaten it, and the bag, and she's looking at {other}'s buttons) | (HONK! Bread! {other}'s her favorite! {other}'s ALWAYS been her favorite!)
 tk.belly: (she's flat on her back, feet up, honking gently. It's a very round belly.) | ({other} found the spot. The foot goes round and round, like a little oar.)
+@emerson
+pf.go: I should warn you that I held the west wall for nine days. With a pillow, it'll be ten. | On your feet! For the honor of the hearth rug!
+pf.hit: A fair hit, {other}! No? It was fair by a foot! | Down goes {other}! Man overboard!
+pf.win: I yield. I yield! I've feathers in my beard. | Who won? Everyone? That's how I'd have ruled it.
+gh.tell: There's a bell under the bay that nobody hung. Some nights it rings once, for each boat that's still out. One night it rang... and every boat was in. | They say that an old king walks the halls, trying the doors. He doesn't want to frighten anybody. He just wants to know that they're shut.
+gh.hear: Good. Dreadful. I'll be checking the windows now. | I've been one, you know. It's mostly drafts.
+gh.up: I'm not frightened. I'm up. They're different. | I'll just sit by the door a while. Go back to sleep.
+tk.ask: {other}! Would you {trick} for me? There's a good friend. | Let's see it, {other}. {trick}. Whenever you're ready.
+tk.good: Splendid! I've knighted people for less. | Look at that! Did everybody see?
+tk.not: Quite right. I wouldn't, either. | No? A mind of your own. Good for you.
+tk.treat: For you, {other}. Don't tell the cook. | Gently. There. Best table manners in the house.
+tk.belly: There we are, {other}. Is that the place? That's the place. | I had a hound like you. He ran the whole castle.
+@axel
+pf.go: PILLOW FIGHT! I was BORN for this! | For the AUTUMN KINGDOM!
+pf.hit: Got you, {other}! Got you GOT you! | Sorry, {other}! No I'm NOT!
+pf.win: I can't breathe! I've got feathers AND leaves! | Truce! Truce. ...TRICK TRUCE! HA!
+gh.tell: So the scarecrow's in the same spot every night. Right? And one night the farmer counts his steps from the door... and it's one step less. And the next night it's one less... | There's a hayride that leaves at midnight, and everyone on it is laughing, and you get on... and nobody's driving.
+gh.hear: Nope. Nope nope nope. That's a good one. NOPE. | (he's got his scarf over his whole head)
+gh.up: I'm not scared, I'm just sitting up. With all the lanterns. | Did that pumpkin move? ...I carved that pumpkin. Why'd I give it TEETH?
+tk.ask: {other}! Hey, {other}! Can you {trick}? Please please please? | Watch this, everybody! {other}, {trick}!
+tk.good: YOU DID IT! You're a GENIUS! | Did you SEE that? Give that one a crown!
+tk.not: That's okay! That was a great no! | We'll try tomorrow! You were really close to thinking about it!
+tk.treat: Here you go, {other}! And one for me! ...Oh. That's dog flavored. | Who's good? You're good! I'm good! We're all so good!
+tk.belly: So SOFT! {other}, you're like a peach! | There's a leg going! Look at the leg go!
+@gameboy
+pf.go: PILLOW FIGHTER II! ROUND ONE! | CHOOSE YOUR PILLOW!
+pf.hit: K.O., {other}! | HADO-PILLOW! TAKE THAT, {other}!
+pf.win: PERFECT! | WINNER: EVERYBODY! NEW MODE!
+gh.tell: YOU KNOW THE LAST LEVEL? THERE IS ONE AFTER IT. NOBODY BUILT IT. AND SOMETIMES, WHEN YOU TURN ME OFF... I CAN HEAR SOMEBODY PLAYING IT. | THERE WAS A SAVE FILE THAT NOBODY MADE. IT HAD YOUR NAME ON IT. TIME PLAYED: FOREVER.
+gh.hear: TURN IT OFF! TURN IT OFF! ...I AM THE ONE THAT IS ON! | (its screen is hiding behind its gloves)
+gh.up: SCREEN BRIGHTNESS: MAXIMUM. ALL NIGHT. | CHECKING UNDER BED... CHECKING AGAIN...
+tk.ask: {other}! INPUT: {trick}! | QUICK TIME EVENT, {other}! {trick}!
+tk.good: PERFECT TIMING! | COMBO!
+tk.not: INPUT IGNORED! VALID! | It HAS FREE WILL! BEST FEATURE!
+tk.treat: TREAT FOR {other}! FRIENDSHIP +5! | USED: SNACK! IT IS SUPER EFFECTIVE!
+tk.belly: MASH A TO RUB! {other} IS HAPPY! | SECRET SPOT FOUND!
+@aristo
+pf.go: Pillows, at dawn! ...It's ten at night. Pillows, NOW! | I choose the one with the tassels!
+pf.hit: Touché, {other}! TOUCHÉ! | For CHIVALRY, {other}! And for spite!
+pf.win: I surrender! With style! | Feathers. In the hair. It'll take a week. WORTH it.
+gh.tell: They walled up a room in the east wing. It was hardly used. And at every banquet after, there'd be one place too many laid... and the wine in that glass went DOWN. | A lord heard scratching in the wall, and he said, "Rats." And very politely, from inside the wall, somebody said, "No."
+gh.hear: Hah. Very droll. Would somebody hold my hand? | I've been on the other side of that one. It's mostly boring.
+gh.up: I'm awake, because I choose to be. All night. With every candle. | Was that the wall? I don't... I don't care for walls.
+tk.ask: {other}. {trick}, if you'd be so good. That's a "please," you'll notice. | Attention, everyone! {other} will now {trick}!
+tk.good: Bravo! BRAVO! Somebody give that animal a title! | Flawless. I've had courtiers who couldn't.
+tk.not: Refused! To my FACE! I'm enchanted! | Quite right. Make them ask twice.
+tk.treat: Here you are, {other}. From my own plate. I know. | Gently. These are the good gloves. ...They WERE the good gloves.
+tk.belly: Is THIS what it's like, {other}? Being adored for nothing at all? Teach me. | There. There. Yes. You're terribly important.
+@axiom
+pf.go: PILLOW COMBAT. FORCE LIMIT: ZERO POINT ZERO ONE. | I HAVE FOUR FEET AND FOUR PILLOWS.
+pf.hit: {other}: STRUCK. SOFTLY. {other} IS ACROSS THE ROOM. SORRY. | DIRECT HIT, {other}! IT WAS STILL A PILLOW!
+pf.win: HOSTILITIES CEASED. FEATHERS IN ALL VENTS. | I SNEEZED. I DO NOT SNEEZE. THERE IS A GOOSE IN ME.
+gh.tell: A GUARD HEARD KNOCKING AT THE GATE. HE OPENED IT. NOBODY. HE CLOSED IT. KNOCKING. THEN HE REALIZED. THE KNOCKING WAS FROM THE INSIDE. | A KINGDOM ORDERED ONE HUNDRED GUARDIANS. AT NIGHT THE CAPTAIN COUNTED THEM. ONE HUNDRED. AND ONE.
+gh.hear: FICTION. CHECKING ANYWAY. | I HAVE ADDED "KNOCKING FROM INSIDE" TO MY PROCEDURES.
+gh.up: I AM ALWAYS AWAKE. TONIGHT I AM AWAKE ON PURPOSE. | EYES: ALL FOUR. ALL NIGHT.
+tk.ask: {other}. INSTRUCTION: {trick}. PLEASE. | PERFORM {trick}, {other}. I WILL OBSERVE. SUPPORTIVELY.
+tk.good: EXECUTED PERFECTLY. PROMOTION RECOMMENDED. | FLAWLESS. I RECORDED IT.
+tk.not: REFUSED. IT HAS ITS REASONS. | NO COMPLIANCE. EYE CONTACT, THOUGH.
+tk.treat: RATION FOR {other}. I USED THE SMALL CLAW. | EAT, {other}. YOU HAVE DONE NOTHING. IT WAS EXCELLENT.
+tk.belly: ABDOMEN EXPOSED. THIS IS TRUST. PROCEEDING AT ONE GRAM OF FORCE. | {other} IS VIBRATING. IS THAT CORRECT? IT IS CORRECT.
+@patch
+pf.go: PILLOWS! I've got one! It's got my arm in it! | Hit me! Hit me hard! I want to see where I GO!
+pf.hit: Got you, {other}! With the pillow! And the elbow! Sorry about the elbow! | WHUMP! {other}'s got feathers in all their cracks!
+pf.win: I'm in the lamp! Part of me's in the LAMP! | We broke a pillow! There was a hundred little bits IN it!
+gh.tell: There was a doll with one eye, and every night it was sitting a bit closer. And in the morning, the girl went to give it back its eye. And it said, "It isn't MINE I'm looking for." | There's a man who comes round with a BROOM. And he sweeps... and he sweeps... and he never looks at what he's swept.
+gh.hear: My knees are knocking! They're in different ROOMS! | Is it real? Is the broom one REAL?
+gh.up: I can't sleep. The broom's in the corner. It's LOOKING at me. | I've put myself in the drawer. And shut it. And I'm STILL here.
+tk.ask: {other}! Do {trick}! I'll do it, too! Bits of me will! | Can you {trick}, {other}? I'll give you a BUTTON!
+tk.good: You did it! And nothing fell off! | Clever! CLEVER! You're all JOINED up!
+tk.not: That's okay! My leg doesn't listen, either! | It said no! With its whole TAIL!
+tk.treat: Here, {other}! It's food! I checked! It's not a bit of me! | You ate it! And my thumb! ...Give me my THUMB!
+tk.belly: Squishy! There's no CRACKS in it! How do you stay ON? | {other}'s leg's gone wobbly! Mine do that! Then they come OFF!

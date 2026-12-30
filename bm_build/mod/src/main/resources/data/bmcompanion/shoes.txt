@@ -8,6 +8,12 @@
 # sh.bold: the same, once it's been at it for days (RoomShoes.BOLD): brighter, softer, or two of them turn about: name #rrggbb #rrggbb   sh.show: come and see   sh.own: it's got itself some gold (RoomShoes.OWN)
 # sh.colors: what they'd paint their toenails, by name, and the color: name #rrggbb
 @emma
+sh.walk: I'm leaving them off! Just for a bit! The grass is too GOOD! | Barefoot adventure! Leo's going to have SO many opinions! | I can feel everything! There's a pebble! There's a different pebble!
+sh.walkend: Okay, okay. Shoes. I've stepped on a thing. | That's enough adventure for my toes. They want to go back inside.
+sh.cold: I'm curious how long I can tolerate it! For SCIENCE! | Snow! No shoes! Somebody count!
+sh.coldmid: I can't feel the little ones. Is that... is that a RESULT? | Still fine! (hop) Totally FINE! (hop hop)
+sh.coldend: NOPE! Nope nope nope! Socks! TWO socks! On EACH! | New record! Never again! ...Till next time!
+sh.dare: Celi! I bet you can't go barefoot in that! I bet you a COOKIE!
 sh.puddle: Rain puddles are just tiny oceans that FELL! | SPLASH! Got you! ...Okay, I got me.
 sh.lush: It's like the cave grew a carpet, just for toes! | Moss is the best floor. I've decided. It's official.
 sh.spring: It's WARM! Who left the bath running? | Ohhh. My toes are never leaving. You'll have to visit them.
@@ -74,6 +80,12 @@ sh.warm: Ooh, a heated mat! I'm claiming this whole square! | Toasty floor! Nobo
 sh.sore: Phew! Off come the shoes! My arches have been waiting ALL day for this! | Finally home! Time to kick these off and rest my feet!
 sh.stub: OW! Who put that right there?! ...Okay, I did. Ow ow ow! | Ouch! My poor pinky toe! I need a tiny bandage!
 @celi
+sh.walk: ...Shoes stay off a while. You didn't see anything. | Ground's decent. I'll put them back on when I feel like it.
+sh.walkend: Right. Boots. That's as soft as I get. | Fun's over. Boots.
+sh.cold: Lunar Elf. Snow. Bare feet. I want to know who quits first. | I've never actually tried it. Huh. Hold these.
+sh.coldmid: It's fine. It's cold. It's FINE. | Can't feel them. That's called winning.
+sh.coldend: Boots. Now. Nobody talk to me. | Okay. The snow won. Barely.
+sh.dared: You think I can't? Watch me. | Easiest cookie I ever earned.
 sh.puddle: Nobody saw that. Puddle? What puddle? | Fine. ONE puddle. Then boots.
 sh.lush: Ground's soft. Five minutes, then I check the perimeter. | Feels strange without boots. Not bad strange.
 sh.spring: Hot water, cold air. All right, that's a good trick. | If anyone asks, I'm testing the temperature.
@@ -140,6 +152,11 @@ sh.warm: Heated mat. I don't need it, I'm just testing it. | Warm under the heel
 sh.sore: Ugh, boots off. We covered some ground today. | Finally. Arches are aching. Give me a minute.
 sh.stub: Ow! Who moved that?! ...Don't laugh. | Tsk. Stubbed my toe. Give me a bandage and shut up.
 @ava
+sh.walk: Do you know, I believe I'll leave them off. Just as far as those trees. | Nobody's announcing me today. My feet may as well enjoy it.
+sh.walkend: There. That was lovely. Now I'll be sensible again. | I think I've found every acorn in the county. Shoes, please.
+sh.cold: I'm curious how long I can tolerate it. Don't tell Emma that she gets it from me. | It looks so soft. I only want to see.
+sh.coldmid: Oh! Oh, that's bracing. No, no. A little further. | I've stopped being able to count to ten on them.
+sh.coldend: That's quite enough. I'd like my stockings, and a fire, and not to be teased. | I lasted longer than my mother would have liked!
 sh.puddle: I never got to do this as a girl. Somebody always had an umbrella. | Oh, it's cold! Again!
 sh.lush: Feel how soft it is, honey. Like the palace lawn, before anybody was up. | Let's stay a while. Everything's growing.
 sh.spring: Oh, that's heavenly. Come put your feet in, sweetie. | Warm water and good company. I don't need a thing.
@@ -269,6 +286,12 @@ sh.warm: A warm floor! Somebody finally gets it! | Ohh, I could stand right here
 sh.sore: Long day. Even bare feet need a rest. | Phew! Feet up. Somebody bring me something grilled.
 sh.stub: OW! That table is KINDLING! | Stubbed it! Nobody laugh. I said NOBODY.
 @pearlq
+sh.walk: Boots off, hon! We're walking like sailors! | Can't feel a deck through leather! Can't feel a hill, neither! Off they stay!
+sh.walkend: All right, they've had their shore leave. Back in the boots! | I found a thistle. The hard way. Boots!
+sh.cold: Barefoot on the ice! I did this on a bet in the northern straits! I LOST! Let's go again! | How long can I stand it? Only one way to find out, hon!
+sh.coldmid: HA! That's COLD! That's a cold cold! Keep walkin'! | I'd be cussin' right now. I'm being so good.
+sh.coldend: SON of a... barnacle crate! Boots! BOOTS! | All right! I'm beat! Somebody rub some life into those!
+sh.dare: Hey, Celi! Moon-girl! Bet you a coin you won't walk that snow with your boots off!
 sh.puddle: A sailor's never above a puddle! HA! | That one's a whole harbor! Stand back!
 sh.lush: Softest deck I ever stood on! | No boots on the moss. Captain's orders.
 sh.spring: A hot spring! And I've been hauling KETTLES like a fool! | Ahhh. Tell the crew I've gone down with my feet.

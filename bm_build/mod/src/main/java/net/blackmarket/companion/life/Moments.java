@@ -394,6 +394,12 @@ final class Moments {
 
 	private static String campfireOpen(Roster.F r) {
 		return switch (r.key) {
+			case "emerson" -> "There. That's the best ceiling there is, and the best company under it.";
+			case "axel" -> "OKAY! Who's got a story? I've got a story! It's got a goose in it!";
+			case "gameboy" -> "REST POINT! HP AND MP RESTORED!";
+			case "aristo" -> "I always had forty fireplaces. I never once sat this near to one.";
+			case "axiom" -> "FIRE: CONTAINED. FRIENDS: IN A CIRCLE. DEFENSIBLE.";
+			case "patch" -> "It's all crackly! Like ME!";
 			case "emma" -> "Isn't it wild how cozy everything feels once you get a real campfire going?";
 			case "leo" -> "Fire is steady. Perimeter clear.";
 			case "cecil" -> "Man, nothing beats kicking back by a campfire after a crazy day out here.";
@@ -425,6 +431,12 @@ final class Moments {
 
 	private static String campfireReply(Roster.F r) {
 		return switch (r.key) {
+			case "emerson" -> "I used to look at a painted sky, and think that it was enough.";
+			case "axel" -> "The sparks look like leaves going UP! They're going home!";
+			case "gameboy" -> "THE FIRE ONLY HAS THREE COLORS. IT IS DOING SO MUCH WITH THEM!";
+			case "aristo" -> "Somebody pass me a stick. I'm going to toast something, MYSELF.";
+			case "axiom" -> "THE SMOKE FOLLOWS YOU. I HAVE ASKED IT TO STOP.";
+			case "patch" -> "Everybody's got gold on their edges! LOOK at you all!";
 			case "emma" -> "Right?! Nights like this are honestly my favorite part of the whole journey.";
 			case "leo" -> "Agreed. Good night for rest.";
 			case "cecil" -> "Yeah, seriously — way better than dodging creepers in the dark, right?";
@@ -456,6 +468,12 @@ final class Moments {
 
 	private static String campfireClose(Roster.F r) {
 		return switch (r.key) {
+			case "emerson" -> "I'll watch the embers. Sleep, all of you.";
+			case "axel" -> "Best night! Best night! Same again tomorrow?";
+			case "gameboy" -> "SAVING... GOOD NIGHT, PARTY.";
+			case "aristo" -> "I've been to a hundred balls. I'd trade them for another log on that.";
+			case "axiom" -> "NIGHT WATCH: MINE. ALL OF IT.";
+			case "patch" -> "If I'm in bits in the morning, that's just how I SLEEP!";
 			case "emma" -> "Here's to the whole crew — wouldn't trade you guys for anything!";
 			case "leo" -> "I have first watch. Rest.";
 			case "cecil" -> "Anyway, I'm staying right here by the heat. Wake me if loot shows up.";
@@ -531,7 +549,7 @@ final class Moments {
 	/** 4.1k: Exhaustive per-follower hand occupancy audit so umbrellas/lanterns never clip through held weapons, tools, or dual-wielded gear. */
 	private static final Set<String> RIGHT_WEAPON_ROLES = Set.of("spear", "trident", "scythe", "ladle", "wrench", "tool", "staff", "baton", "weapon", "gun", "firer", "fxh");
 	private static final Set<String> LEFT_WEAPON_ROLES = Set.of("harpoon", "firel");
-	private static final Set<String> RIGHT_WEAPON_KEYS = Set.of("celi", "leo", "demo", "chef", "dennis", "capshun", "kettle", "lightbringer", "neighbor", "sovereign", "cecil", "ashur", "tul", "vexis");
+	private static final Set<String> RIGHT_WEAPON_KEYS = Set.of("celi", "leo", "demo", "chef", "dennis", "capshun", "kettle", "lightbringer", "neighbor", "sovereign", "cecil", "ashur", "tul", "vexis", "emerson", "axel", "aristo");
 	private static final Set<String> BOTH_HANDS_BUSY_KEYS = Set.of("ashur", "tul");
 	static boolean rightHandBusy(TamableAnimal f, String key) {
 		if (key.equals("emma") && Life.hovering(f)) return true;
@@ -852,6 +870,12 @@ final class Moments {
 						case "demo" -> bname + "... heh. Finally, a real fight.";
 						case "tul" -> "All hands on deck — " + bname + " dead ahead!!";
 						case "pearl" -> bname + "! Hey, ugly! Ya ever think about LIFE INSURANCE?!";
+						case "emerson" -> bname + ". Stay by me, all of you. We finish this together.";
+						case "axel" -> bname + "! That's a big one! Okay! Pumpkins out!";
+						case "gameboy" -> bname + "! BOSS MUSIC! BOSS MUSIC!";
+						case "aristo" -> bname + ". How tiresome. Do hold my glass.";
+						case "axiom" -> bname + ": THREAT CONFIRMED. I WILL TAKE THE FRONT.";
+						case "patch" -> bname + "'s REALLY big! It'll make LOADS of bits!";
 						case "vexis" -> bname + ". It is one, and we are several. I know how that ends. I was the one.";
 						case "ashur" -> bname + "?! Ha! Let's burn it down to cinders!";
 						case "capshun" -> "*Boss health bar appears.* " + bname + "?! Cue the dramatic soundtrack!";
@@ -888,6 +912,12 @@ final class Moments {
 					case "demo" -> "Heh, half health already? Barely broke a sweat.";
 					case "tul" -> "She's taking on water — halfway sunk! Press the broadside!!";
 					case "pearl" -> "He's wobblin'! He's gonna fold! Don't drop the price NOW!";
+					case "emerson" -> "It's tiring! Hold the line a little longer!";
+					case "axel" -> "It's wobbling! KEEP GOING! It's WOBBLING!";
+					case "gameboy" -> "HALF HEALTH! PHASE TWO! DO NOT STAND STILL!";
+					case "aristo" -> "It's flagging! Finish it, before I say something clever!";
+					case "axiom" -> "ENEMY AT 50 PERCENT. WE ARE AT 100. PROCEED.";
+					case "patch" -> "It's got a CRACK! Hit it in the CRACK!";
 					case "vexis" -> "It is losing count of us! I remember that part! Keep going!";
 					case "capshun" -> "*Phase two begins!* Halfway down — don't drop the controller now!";
 					case "bloo" -> "Halfway. Keep going.";
@@ -944,6 +974,12 @@ final class Moments {
 
 	private static String sunriseLine(Roster.F r) {
 		return switch (r.key) {
+			case "emerson" -> "Another one. I'll never be tired of being given another one.";
+			case "axel" -> "It's ORANGE! Good MORNING, orange!";
+			case "gameboy" -> "DAY LOADED! NEW QUESTS AVAILABLE!";
+			case "aristo" -> "So THAT'S what it does before noon.";
+			case "axiom" -> "SUN: RETURNED. AS ORDERED.";
+			case "patch" -> "The dark cracked, and look what was IN it!";
 			case "emma" -> "Look at that sunrise... brand new morning, brand new adventure!";
 			case "leo" -> "Dawn breaks clean. Ready.";
 			case "cecil" -> "Morning already? Alright, sun's up, looking good — let's roll.";
@@ -971,6 +1007,12 @@ final class Moments {
 
 	private static String sunsetLine(Roster.F r) {
 		return switch (r.key) {
+			case "emerson" -> "Lamps on. Let's see who's still out.";
+			case "axel" -> "That's the whole kingdom, that color. Right there.";
+			case "gameboy" -> "SCREEN DIMMING. SO PRETTY.";
+			case "aristo" -> "It takes its bow every night, and it's never once asked for a review.";
+			case "axiom" -> "LIGHT: FAILING. GUARD: DOUBLED. VIEW: EXCELLENT.";
+			case "patch" -> "The sky's in pieces! It's the GOOD kind!";
 			case "emma" -> "Whoa, look at the colors in the sky... sunsets out here never get old.";
 			case "leo" -> "Dusk settling. Stay sharp.";
 			case "cecil" -> "Whoa, check out that golden lighting — makes me look even better, right?";

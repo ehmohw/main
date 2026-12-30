@@ -59,7 +59,7 @@ public final class Barefoot {
 	}
 	private static final Map<TamableAnimal, Pair> PAIRS = new java.util.LinkedHashMap<>();
 	private static final java.util.Set<String> FEMALE_SHOES = java.util.Set.of("emma", "celi", "ava", "pearlq", "ashur");
-	private static final java.util.Set<String> MALE_SHOES = java.util.Set.of("leo", "demo", "dennis", "chef", "neighbor", "tul", "capshun");
+	private static final java.util.Set<String> MALE_SHOES = java.util.Set.of("leo", "demo", "dennis", "chef", "neighbor", "tul", "capshun", "emerson", "axel", "aristo");
 	/** 4.2b: Dynamic Lightbringer form (scoreboard bm.lhform: 0 = female, 1 = male, per player). */
 	static int lightbringerForm(String owner) {
 		if (owner == null || owner.isEmpty() || Life.server == null) return 0;

@@ -7,11 +7,12 @@ from PIL import Image
 from fol5_kit import Rig, hexc, mix, T, cells, soft, lit, metal, glow, put, slab, stack
 
 PIVOT = {'body': (0, 15.0, 0), 'head': (0, 15.5, -8.0), 'core': (0, 20.4, 1.0), 'legfr': (7.4, 16.0, -6.0), 'legfl': (-7.4, 16.0, -6.0), 'legbr': (7.4, 16.0, 6.6), 'legbl': (-7.4, 16.0, 6.6),
-         'shinfr': (13.2, 15.4, -10.4), 'shinfl': (-13.2, 15.4, -10.4), 'shinbr': (13.2, 15.4, 11.0), 'shinbl': (-13.2, 15.4, 11.0), 'beam': (0, 15.0, -12.0), 'pulse': (0, 0, 0), 'orbs': (0, 18.0, 0)}
-PARENT = {'body': None, 'head': 'body', 'core': 'body', 'legfr': 'body', 'legfl': 'body', 'legbr': 'body', 'legbl': 'body', 'shinfr': 'legfr', 'shinfl': 'legfl', 'shinbr': 'legbr', 'shinbl': 'legbl', 'beam': 'head', 'pulse': None, 'orbs': 'body'}
+         'shinfr': (13.2, 15.4, -10.4), 'shinfl': (-13.2, 15.4, -10.4), 'shinbr': (13.2, 15.4, 11.0), 'shinbl': (-13.2, 15.4, 11.0), 'beam': (0, 15.0, -12.0), 'pulse': (0, 0, 0), 'orbs': (0, 18.0, 0),
+         'gunr': (7.6, 23.4, 1.0), 'gunl': (-7.6, 23.4, 1.0), 'barr': (9.6, 25.6, -4.0), 'barl': (-9.6, 25.6, -4.0), 'flar': (9.6, 25.6, -17.4), 'flal': (-9.6, 25.6, -17.4)}      # (the owner: "Axiom's charged attack should use rapid-fire fantasy guns. It should be awesome")
+PARENT = {'body': None, 'head': 'body', 'core': 'body', 'legfr': 'body', 'legfl': 'body', 'legbr': 'body', 'legbl': 'body', 'shinfr': 'legfr', 'shinfl': 'legfl', 'shinbr': 'legbr', 'shinbl': 'legbl', 'beam': 'head', 'pulse': None, 'orbs': 'body', 'gunr': 'body', 'gunl': 'body', 'barr': 'gunr', 'barl': 'gunl', 'flar': 'gunr', 'flal': 'gunl'}
 ORES = {'iron': ('#e8eef4', '#aab4c0'), 'copper': ('#ff9a5a', '#c8602a'), 'gold': ('#ffe05a', '#d89a1a'), 'redstone': ('#ff4a3a', '#a81414'), 'lapis': ('#5a8aff', '#1c3ac0'), 'emerald': ('#5aff8a', '#12a04a'), 'diamond': ('#9afff4', '#2ac4c8'), 'amethyst': ('#d09aff', '#7a3ad0'), 'quartz': ('#fff4ea', '#e0c8b8'), 'coal': ('#ff8a2a', '#5a2a10')}
 FACES = ('happy', 'surprised', 'hurt', 'sleepy', 'blink', 'serious') + tuple(ORES)
-R = Rig('qm_', 0.78, PIVOT, PARENT, FACES, face_part='head', opt=('beam', 'pulse', 'orbs')); B = R.box
+R = Rig('qm_', 0.78, PIVOT, PARENT, FACES, face_part='head', opt=('beam', 'pulse', 'orbs', 'gunr', 'gunl', 'barr', 'barl', 'flar', 'flal')); B = R.box
 C = dict(steel=('#5a6a80', '#8b9bb2', '#bcc9da', '#eef4fb'), blue=('#143a78', '#2260b4', '#4a92e0', '#a4d4ff'), dark='#1c2434', trim='#dfe8f2', eye=('#ff5a4a', '#8a1010'), core=('#e8fbff', '#8ad4f8', '#3a7ac8'))
 LOOK = {'_cu': dict(blue=('#7a3014', '#c06434', '#e8945c', '#ffd0a4'), steel=('#5a4034', '#96705c', '#c8a48c', '#f4e0d0'), core=('#fff0dc', '#ffb070', '#c8602a')), '_em': dict(blue=('#0c5a30', '#1c9a54', '#54d88a', '#c0ffd8'), steel=('#46584e', '#7c9486', '#b2c8ba', '#ecf8f0'), core=('#e8ffe8', '#7affa8', '#14a050')),
         '_am': dict(blue=('#48207c', '#7a42c4', '#ac7aec', '#e4ccff'), steel=('#504a64', '#8a82a4', '#bcb4d4', '#f2ecff'), core=('#fbf0ff', '#d0a0ff', '#8a4ad8'))}
@@ -93,6 +94,21 @@ for i in range(16): a = math.tau * i / 16; x, z = 14 * math.sin(a), 14 * math.co
 for i in range(6): a = math.tau * i / 6; x, z = 12.5 * math.sin(a), 12.5 * math.cos(a); d = math.degrees(a); B('orbs', (x - 2.6, 20, z - .35), (x + 2.6, 25.2, z + .35), 'x', rot=('y', d if d < 180 else d - 360, (x, 22, z)), uv=F6, light=6)
 
 
+# ---- the guns: a shard-driven rotary cannon to each shoulder. A bracket up off the fin, a housing with an X on its side, a shard for a magazine under lit ribs, six barrels in gold bands that spin, and a flash
+for s, g, b, f in ((1, 'gunr', 'barr', 'flar'), (-1, 'gunl', 'barl', 'flal')):
+    cx, cy = 9.6 * s, 25.6; bx = lambda p, x0, y0, z0, x1, y1, z1, t, **k: B(p, (min(cx + x0 * s, cx + x1 * s), y0, z0), (max(cx + x0 * s, cx + x1 * s), y1, z1), t, **k)
+    bx(g, -2.8, 21.6, -.8, -.6, 25.4, 2.8, 'dk'); bx(g, -2.4, 22.4, -1.4, 1.6, 23.8, 3.4, 'tr'); bx(g, -2.6, cy - 2.6, -3.6, 2.6, cy + 2.6, 5.6, 'bl', shift=False); bx(g, -2.9, cy - 2.9, -4.2, 2.9, cy + 2.9, -2.6, 'st'); bx(g, -2.9, cy - 2.2, 4.4, 2.9, cy + 2.2, 6.6, 'bl2')
+    bx(g, 2.55, cy - 2.2, -1.9, 2.95, cy + 2.2, 3.3, 'x', uv=F6); bx(g, -1.9, cy + 2.5, -2.4, 1.9, cy + 3.3, 4.6, 'st2'); [bx(g, -2.2, cy + 2.6, z, 2.2, cy + 5.0, z + .7, 'tr') for z in (-1.8, .8, 3.4)]; B(g, (cx - 1.0, cy + 3.0, -1.4), (cx + 1.0, cy + 4.6, 3.6), 'core', light=15, full=True)
+    bx(g, -.5, cy + 4.8, -3.6, .5, cy + 6.6, -2.8, 'tr'); bx(g, -1.5, cy - 1.5, 6.4, 1.5, cy + 1.5, 7.6, 'core', light=12, full=True); [B(g, (cx - .35, cy - 5.6 - i * 1.7, .3 + i * .5), (cx + .35, cy - 2.4 - i * 1.7, 1.5 + i * .5), 'tr' if i % 2 else 'st') for i in range(2)]
+    B(b, (cx - .7, cy - .7, -16.4), (cx + .7, cy + .7, -3.4), 'glow', light=13)
+    for i in range(6):
+        a = math.tau * i / 6; x, y = cx + 1.75 * math.sin(a), cy + 1.75 * math.cos(a); B(b, (x - .62, y - .62, -16.8), (x + .62, y + .62, -3.6), 'st2' if i % 2 else 'st'); B(b, (x - .4, y - .4, -17.1), (x + .4, y + .4, -16.7), 'dk')
+    for z, t in ((-7.4, 'tr'), (-12.4, 'tr'), (-15.6, 'bl')): B(b, (cx - 2.55, cy - 2.55, z), (cx + 2.55, cy + 2.55, z + .9), t, rot=('z', 45, (cx, cy, z))); B(b, (cx - 2.5, cy - 2.5, z + .1), (cx + 2.5, cy + 2.5, z + .8), t)
+    for q, (w, l) in enumerate(((4.4, .3), (3.2, .3))):
+        for r in (0, 45): B(f, (cx - w, cy - .6 + q * .1, -18.4 - q * 1.6), (cx + w, cy + .6 - q * .1, -18.0 - q * 1.6), 'glow', rot=('z', r, (cx, cy, -18)), light=15, full=True); B(f, (cx - .6 + q * .1, cy - w, -18.45 - q * 1.6), (cx + .6 - q * .1, cy + w, -18.05 - q * 1.6), 'glow', rot=('z', r, (cx, cy, -18)), light=15, full=True)
+    B(f, (cx - 1.3, cy - 1.3, -23.5), (cx + 1.3, cy + 1.3, -17.2), 'core', light=15, full=True); B(f, (cx - .6, cy - .6, -27.5), (cx + .6, cy + .6, -23.0), 'glow', light=15, full=True)
+
+
 def P(lift=0.0, **kw): return R.ground(kw, lift)
 def legs(a=0, b=0, c=0, d=0, up=(0, 0, 0, 0), out=0):
     """each leg: how far it's swung, and lifted. fr fl br bl"""
@@ -109,5 +125,9 @@ Q.update({'jump': P(lift=4, body=T(-8), **legs(10, -10, -10, 10, (16, 16, 16, 16
           'happy': P(_face='happy', lift=2.0, body=T(-10), **legs(12, -12, 0, 0, (30, 30, 0, 0)), core=T(0, 90, 0)), 'alert': P(_face='serious', body=T(4), _off=(0, -1, 0), **legs(8, -8, -8, 8, out=8)), 'hurt': P(_face='hurt', body=T(-10, 0, 8), head=T(10, -12, 0), **legs(-6, 6, 6, -6, (10, 0, 0, 0))), 'tired': P(_face='blink', body=T(8, 0, 10), head=T(20), **legs(out=52)),
           'stomp_up': P(_face='serious', lift=1, body=T(-20), **legs(0, 0, 6, -6, (44, 44, 0, 0))), 'stomp': P(_face='serious', _show=('pulse',), body=T(12), **legs(12, -12, -6, 6, out=4)), 'claw_up': P(_face='serious', body=T(-8, -14, 0), **legs(-20, 0, 0, 0, (48, 0, 0, 0))), 'claw': P(_face='serious', body=T(8, 20, 0), **legs(34, -6, -6, 6, (18, 0, 0, 0))),
           'beam_up': P(_face='serious', body=T(-4), head=T(-6), core=T(0, 45, 0), **legs(out=6)), 'beam': P(_face='serious', _show=('beam',), body=T(3), head=T(2), core=T(0, 135, 0), **legs(-6, 6, 6, -6, out=8)), 'ward': P(_face='serious', _show=('orbs',), lift=1.4, core=T(0, 90, 0), **legs(out=-6)), 'ward2': P(_face='serious', _show=('orbs', 'pulse'), lift=1.8, orbs=T(0, 60, 0), core=T(0, 180, 0), **legs(out=-6))})
+GUNS = ('gunr', 'gunl', 'barr', 'barl')
+def gun(u, l=0, spin=0, back=(0, 0), show=(), **kw): return P(_face='serious', _show=GUNS + tuple(show), gunr=T(u[0]), gunl=T(u[1]), barr=T(0, 0, spin), barl=T(0, 0, -spin), core=T(0, spin * 2, 0), **dict(dict(body=T(4), head=T(4)), **kw), **legs(8, 8, -8, -8, out=10))
+R.POSES.update({'guns_out': gun((96, 96), body=T(-6), head=T(-4)), 'guns_up': gun((-26, -26), spin=60, body=T(-2)), 'guns_a': gun((-7, 1), spin=20, show=('flar',), body=T(1, 1.5, 0)), 'guns_b': gun((1, -7), spin=50, show=('flal',), body=T(1, -1.5, 0)),
+                'guns_all': gun((-12, -12), spin=80, show=('flar', 'flal'), body=T(-7)), 'guns_hot': gun((34, 34), spin=100, body=T(8), head=T(10))})
 R.DRAFT = ['idle_a', 'idle_c', 'walk_0', 'walk_1', 'run_1', 'sit_a', 'sit_b', 'happy', 'stomp_up', 'stomp', 'claw', 'beam', 'ward2', 'hurt', 'tired']
-DOLL_GROUPS = {'body': 'body', 'core': 'body', 'head': 'head', **{q: 'leg' for q in PIVOT if q.startswith(('leg', 'shin'))}}
+DOLL_GROUPS = {**{q: 'body' for q in GUNS + ('flar', 'flal')}, 'body': 'body', 'core': 'body', 'head': 'head', **{q: 'leg' for q in PIVOT if q.startswith(('leg', 'shin'))}}

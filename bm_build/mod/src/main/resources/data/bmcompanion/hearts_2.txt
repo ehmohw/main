@@ -409,3 +409,279 @@ wish: biome:flower ~ See things that grew by themselves ~ May I want something? 
 wish: village:people ~ Be one person in a crowd ~ I have been a crowd. I have never been IN one. Could we try it? ~ A village will do. I shall stand where people stand. ~ That one nodded to me. It did not know what I was. It just nodded. ~ I said "good morning" eleven times. Nine said it back. I was not in charge of any of them. It was the best day that I have had.
 k: ender_pearl ~ One Voice ~ night_vision ~ This was in the link when you cut it. It is a lens. I charted by it, before I was improved. It is the only thing I own that was mine first. I would like you to see by it. - Vexis (I signed it. One name. It fits on the line.) ~ Hold out your hand. This was never the hive's.
 home: bookshelf cartography_table bell flower_pot ~ tilt ~ end_rod ~ (it moves one book, and steps back, and moves it back again. It didn't have to. It just wanted to see if it could.) | I have put your things in order. Then I put one of them out of order. I hope that you find it.
+
+@emerson
+hi: You called. I hoped that you might. | At your side, {you}. | I'd only just sat down. That's all right. I'm no good at sitting.
+am: Good morning. Did you eat? | A new one. I don't take them for granted.
+night: Late to be out. All the more reason not to be alone. | I'll carry the lamp.
+rain: I've brought half a cloak each. | Good. It'll keep the sensible ones indoors.
+snow: Mind the ice. I'll go first. If I fall over, laugh.
+hot: I dressed for the sea floor. I regret the fur.
+ocean: There. Do you smell that? Now I'm properly awake.
+cave: I'll go ahead. I've the thicker skull.
+nether: Drink something first. Go on. I'll wait.
+end: So far from everything. Then we'll be quick, and we'll be together.
+cherry: Ava would stand here for an hour. I'd stand here and watch her do it.
+village: Good people. Somebody's baking. Shall we say hello?
+p.market: I never knew about this place. I expect that they hid it from me. Quite right. | If I'm recognized, I'm a sailor called Jon.
+p.ship: All of them moving as one, and nobody ever asked. That isn't loyalty. | I've commanded ships. You should know every name aboard.
+p.grave: I'll just be a moment. I like to read one or two aloud. | There's no need to hurry past. They were only people.
+p.old: Somebody's grandmother swept that step every morning. | It must have been splendid. It must have been cold.
+p.dungeon: Whoever built this never had visitors that they liked. | One hand on the wall. The other on me.
+p.dread: Dread took a great deal from my house. It isn't getting any more. | Close together. If you hear me call from far off, it isn't me.
+p.deep: Quietly. Think of it as somebody sleeping. | It's the silence before a wave. I know that silence.
+p.nether: The floor's falling down and the sky's on fire. Watch your step. | I've met friendlier volcanoes.
+p.ruin: This was a hall. That's where the children sat. | They ran, and they took the clock. Look. You can see where it was.
+p.odd: I haven't the least idea. I'll put my hand on it and find out. | Emma's going to love this. Don't let her touch it.
+m.elite: That one's leading them. Tidy him away, and the rest will think again. | He's got the better boots. Mind him.
+m.champ: Here's somebody who has never been told no. | Let me have the first of that. You take the second.
+m.blood: They're not themselves tonight. Neither is the sky.
+r.place: I think of {place} when I can't sleep. It works. | Do you remember {place}? You walked ahead, and you kept looking back for me.
+r.boss: You stood up to {boss}. I've told that one at supper three times. | {boss} was twice your size. It didn't seem to come up.
+r.close: You nearly left us, that day. I've asked myself what I'd have told Emma. I didn't find it.
+r.storm: That storm! I haven't been so wet since I was on the throne.
+low: I'm all right. I've gone a little quiet, that's all. | Today's one of the days that I'd have missed. It takes me that way sometimes.
+high: I danced in the kitchen. Nobody saw. ...Well. Everybody saw. | I've got my family, and dry boots. Ask me for anything.
+fr: {other}, sit by me a while. You needn't say anything clever. | How are you, {other}? No. How are you REALLY? | {other}, that was well done, before. I don't think that anybody told you.
+re: Thank you. I'll keep that. | You're good to an old man. | Ha! Quite right.
+food: golden_apple ; cooked_salmon bread honey_bottle cookie cake ; rotten_flesh spider_eye pufferfish
+hint: They gave me golden apples when I was ill. I never got to like one just for itself. | Something warm would be welcome. I'm not fussy. It's a golden sort of a day.
+picky: Eat a little of it, {other}. Somebody went to some trouble.
+yuck: {other}. My dear friend. No. Put it down. We've bread.
+disc: That was playing when I met her. ...Give me a moment.
+biome: ocean beach river
+wish: biome:ocean ~ Stand by the sea ~ I'd like to stand at the edge of the sea, and not be in charge of it. ~ Any shore. Follow the gulls. ~ There she is. ...I never got to say goodbye to this, you see. ~ I'm obliged to you, {you}. I said hello, instead.
+wish: place:p199_kingdom ~ See the kingdom again ~ I've a door to walk back through. I'd rather not do it by myself. ~ The deep water, under the glow. They'll have changed the curtains. ~ The lamps are all lit. I always wondered if they'd keep the lamps lit. ~ They managed without me. That's the best thing that a king can hear.
+wish: village:people ~ Walk through a village ~ I want to walk down a street, and have nobody bow. ~ Any village. Leave the crown under the cloak. ~ A man just asked me to hold his chicken. ~ I held it for an hour. It was the best hour. Thank you.
+k: conduit ~ The Kingdom's Lamp ~ breath:water ~ They hung this above the gate, so that the ones out late could find their way down. I want you to have it, {you}. You're out late more than anybody I know. - Emerson ~ Keep it by you. If it glows, you're near home.
+home: lantern candle bed door ~ nod ~ none ~ (he straightens a picture, tucks in a blanket, and moves on to the next room) | All in? All in. Then I'll lock up.
+
+@axel
+hi: Hi hi hi! Where are we going? | You called! I ran! I lost a boot! I got it back! | {you}! Oh good, I was in a meeting!
+am: Morning! The light's all slanty! Look!
+night: Night walk! I brought the lantern! He's called Jack! They're all called Jack!
+rain: Puddles! PUDDLES!
+snow: It's... white. It's very white. Okay! I'm being brave about it!
+hot: It's always summer here? ALWAYS? When do the leaves know what to do?
+ocean: Emma's from under there, you know. I'm just saying. It's a fact about her.
+cave: I'll hold the pumpkin up! Everything's friendlier with a pumpkin!
+nether: It's ALL orange here! Why don't I like it more?
+end: There's one kind of tree, and it's purple, and it bites. Huh.
+cherry: Pink?! They can do PINK?! ...I need to sit down.
+village: People! Hello, people! Your hay looks AMAZING!
+p.market: It's like a fair where everybody's hiding something! | How much for the little... oh. That's a real one. Never mind.
+p.ship: Everything's metal and nobody waves back. | I left a leaf on their floor. It's the nicest thing in here now.
+p.grave: I like to put a leaf on each one. It takes a while. It's okay. | Hi, everybody. Nice spot. Good trees.
+p.old: I bet that they had really good parties. | Look, there's still a hook where a coat went.
+p.dungeon: It smells like the bottom of a barrel! | Whoever lives here should open a window! They should HAVE a window!
+p.dread: Even the weeds quit. That's how you know. | Can we sing something? Quietly? Really quietly?
+p.deep: (he's holding his scarf still with both hands) | I don't like places that are listening.
+p.nether: Is that floor lava? That's a FLOOR of LAVA! | Nobody lean on anything!
+p.ruin: The ivy's looking after it. Good job, ivy. | You could fix this up! Some hay, some lanterns... You COULD!
+p.odd: What IS it? I love it. What is it? | I want one. I want two, so that it's not lonely.
+m.elite: That one's got a cape or something! He thinks he's so fancy! | He's the boss one! Boo!
+m.champ: Hi! We're going to have to fight you! Sorry in advance!
+m.blood: Is everyone just... mad tonight? Did something happen?
+r.place: Remember {place}? I've still got a leaf from there! It's in my book! | I told my whole council about {place}! They made it a holiday!
+r.boss: You beat {boss}! I tell it at every bonfire! I do the voices! | When {boss} went down, I screamed so loud that a goose fainted.
+r.close: That time you nearly... I didn't sleep. I made nineteen pies. I didn't know what else to do.
+r.storm: That storm! We lost every leaf in the valley! And then there were all NEW ones!
+low: I'm okay. I'm just between leaves today. | Do you ever feel like everybody's laughing and you're a second late?
+high: I could hug a TREE! I'm GOING to hug a tree! | Everything's so GOOD! Look at that cloud! GOOD cloud!
+fr: {other}! I saved you a seat! It's a pumpkin! | {other}, if you were a season, you'd be all of them! | Do you want to come and jump off a hay bale, {other}?
+re: Aw! You too! | (he goes red to the ears) | Ha! That's so true! Is it true?
+food: pumpkin_pie ; apple baked_potato honey_bottle cookie mushroom_stew sweet_berries bread ; rotten_flesh dried_kelp spider_eye
+hint: Is it me, or does it smell like pie? It's me. I'm just thinking about pie. | Do you know what'd be so good right now? It's round. It's got pumpkin in it.
+picky: But it's GOOD, {other}! Try the corner!
+yuck: {other}! No! That's not even compost!
+disc: That's MY song! That's the stompy one! Come ON! Everybody! STOMP!
+biome: dappled dark_forest wooded taiga windswept_forest
+wish: biome:forest ~ Go and stand in the woods ~ I miss trees. Is that silly? They're right there. I mean LOTS of them. ~ Lead on! Any woods! I'm not picky! ~ (he puts his forehead against a trunk, and doesn't say anything) ~ That one's two hundred. She said to tell you hi.
+wish: camp:fire ~ Sit round a fire ~ Could we just make a fire? And sit there? And nobody signs anything? ~ I've got sticks! I've ALWAYS got sticks! ~ This. This is the whole kingdom, right here. ~ That was better than the actual festival. Don't tell the festival.
+wish: sunset:sky ~ Watch the sun go down ~ There's going to be a really good one tonight. I can feel it in my hair. ~ Somewhere high! With a view! ~ Look at that. Look at it! That's OUR colors! ~ Every single day it does that, and nobody claps. I clapped. You heard me.
+k: pumpkin ~ Jack Junior ~ saturation:hungry ~ This is Jack Junior. He's a pumpkin. I grew him from the first one that I ever got right. He'll keep you fed. Don't eat him, he works by magic. - Axel ~ He likes you! Look at that face!
+home: pumpkin hay_block campfire leaves ~ cheer ~ happy_villager ~ (he's arranging gourds by how friendly they look) | Mind the pile! It's decorative! It's also a trap!
+
+@gameboy
+hi: PLAYER ONE! WHAT IS THE QUEST? | READY! SET! {you}! | (four rising notes) PRESENT!
+am: MORNING! LOADING SUN... LOADED!
+night: NIGHT THEME! IT IS THE NORMAL THEME BUT WITH A FLUTE!
+rain: WATER ON THE SCREEN! IT MAKES TINY RAINBOWS!
+snow: SLIPPY LEVEL! ENGAGE TINY STEPS!
+hot: DESERT WORLD! THERE IS ALWAYS A DESERT WORLD! IT IS ALWAYS WORLD TWO!
+ocean: WATER LEVEL. DEEP BREATH. I DO NOT BREATHE. DEEP BEEP.
+cave: CAVE THEME! DUN DUN DUN, DUN DUN DUN!
+nether: LAVA WORLD! WHICH MEANS WE ARE NEAR THE END!
+end: IS THIS THE CREDITS?
+cherry: SCREENSHOT! SCREENSHOT! SCREENSHOT!
+village: TOWN! TALK TO EVERYBODY! CHECK ALL THE POTS!
+p.market: SECRET SHOP! THE GOOD SHOP! | IT SELLS THINGS THAT START WITH "???"!
+p.ship: SPACE LEVEL! THERE IS LOW GRAVITY AND A SAD BOSS! | THIS IS A LOT OF CORRIDORS.
+p.grave: SPOOKY LEVEL. BUT SOFTLY. SOMEBODY'S GRANDMA IS HERE. | EVERY ONE OF THESE WAS A PLAYER ONE.
+p.old: ANCIENT RUINS! LORE! LORE ON THE WALLS! | WHO HAS THE STRATEGY GUIDE FOR THIS PLACE?
+p.dungeon: DUNGEON! MAP, COMPASS, BIG KEY! IN THAT ORDER! | THERE IS ALWAYS ONE CRACKED WALL. FIND THE CRACKED WALL!
+p.dread: THIS IS THE PART THAT WAS CUT FROM THE GAME. | MY MUSIC WILL NOT PLAY HERE. IT IS TRYING.
+p.deep: (VOLUME: 1) | THIS IS A PLACE WHERE THE GAME IS LISTENING BACK.
+p.nether: THE FLOOR IS LAVA! NO, THE FLOOR IS LAVA! | CHECK FOR FIRE FLOWERS!
+p.ruin: DESTRUCTIBLE SCENERY! ...IT USED TO BE SOMEBODY'S. SORRY. | THE TUTORIAL VILLAGE. AFTER THE INTRO.
+p.odd: IS IT A GLITCH? ASK GLITCH! | EASTER EGG!
+m.elite: MINIBOSS! IT HAS A NAME TAG! | THAT ONE HAS A DIFFERENT COLOR! DIFFERENT COLOR MEANS HARDER!
+m.champ: CHAMPION BATTLE MUSIC! | THIS ONE HAS TWO PHASES! I CAN TELL!
+m.blood: SPAWN RATE: RUDE.
+r.place: REPLAYING: {place}! STILL A 10! | {place} WAS MY FAVORITE LEVEL!
+r.boss: REMEMBER {boss}?! FIRST TRY! ...ISH! | WE BEAT {boss} AND THE MUSIC DID THE THING!
+r.close: YOU HAD HALF A HEART. HALF. I HEARD THE BEEPING FOR A WEEK.
+r.storm: THE STORM LEVEL! I WAS A LIGHTNING ROD! NEVER AGAIN! ...MAYBE AGAIN!
+low: LOW BATTERY. IN THE FEELINGS. | MY SMILE IS IN THE MENU SOMEWHERE. LOOKING.
+high: PERFECT RUN TODAY! NO DAMAGE! ALL COINS! | INVINCIBILITY MUSIC! DOO DOO DOO DOO DOO!
+fr: {other}! CO-OP PARTNER! HIGH FIVE! (IT IS A LOW FIVE. I AM SHORT.) | {other}, YOU ARE ON MY HIGH SCORE TABLE. YOU DID NOT DO ANYTHING. YOU ARE JUST ON IT. | TRADE FRIEND CODES, {other}?
+re: +100! | HEART CONTAINER! | YOU TOO! x2 MULTIPLIER!
+food: redstone_block ; redstone comparator repeater copper_ingot ; water_bucket slime_ball
+hint: IS THERE A POWER-UP NEARBY? A BIG RED ONE? CUBE SHAPED? | MY BATTERY IS DREAMING ABOUT A WHOLE BLOCK OF IT.
+picky: BUT THAT ITEM IS HOLDABLE, {other}! YOU ARE SUPPOSED TO EAT IT!
+yuck: {other}! POISON MUSHROOM! SPIT!
+disc: THIS IS MY THEME! LOOP IT! IT IS MADE TO LOOP!
+biome: plains mushroom sparse_jungle
+wish: high: ~ Reach the top ~ I WANT TO GET TO THE TOP OF THE SCREEN. THE VERY TOP. ~ UP! JUMP! CLIMB! UP! ~ FLAGPOLE! WE NEED A FLAGPOLE! ~ LEVEL CLEAR! THANK YOU, PLAYER ONE!
+wish: music:disc ~ Hear a record ~ CAN I HEAR MUSIC THAT IS NOT ME? ~ ANY DISC! SIDE A! ~ IT HAS MORE THAN FOUR CHANNELS! HOW?! ~ I LEARNED THREE NEW NOTES. I ONLY HAD FOUR. I AM NEARLY AN ORCHESTRA.
+wish: bring:redstone ~ Bring it a snack ~ BATTERY SNACK? PLEASE? JUST A LITTLE? ~ REDSTONE! THE SPICY DUST! ~ CRUNCH! CRUNCH! CRUNCH! ~ POWER: 101%! THAT IS NOT ALLOWED! WHEE!
+k: copper_bulb ~ The Extra Life ~ jump_boost ~ THIS IS A 1-UP. I ONLY EVER FOUND ONE. YOU HAVE IT. I DO NOT NEED IT WHILE YOU ARE HERE. LOVE, PLAYER TWO. ~ YOU KEPT IT! DING DING DING!
+home: jukebox lamp redstone note_block ~ hop ~ note ~ (it's playing itself, and doing the commentary) | HOME SCREEN! GET IT? HOME! SCREEN!
+
+@aristo
+hi: You rang? I like to say it. | At your service. It's a joke. It's mostly a joke. | Ah, there you are. I was wasted on that room.
+am: Morning. I've been up for minutes.
+night: Now THIS is an hour. Where's the party?
+rain: You summoned me into WEATHER.
+snow: How becoming. Everything's wearing white. I'll have to try harder.
+hot: I'm wearing velvet, and I refuse to discuss it.
+ocean: The sea! It's very large. I expect it knows.
+cave: A cellar! ...Without wine. Then why?
+nether: It's like the kitchens. I went once.
+end: It's terribly chic, and there's nobody to be seen by.
+cherry: Oh, now that's just showing off. I adore it.
+village: Good people of the... no. No. "Hello." That's all one says. "Hello!"
+p.market: Everything here fell off a carriage. I recognize some of it. It's MINE. | Do you know, they'd never have let me in, before? I had to be dead to be interesting.
+p.ship: No windows, no wine, no opinions. Barbaric. | They polish the floor, and nobody dances on it.
+p.grave: I ought to know more of these names. I ought to have known them BEFORE. | One moment. That one was a cook. I'm nearly sure. Thank you, madam.
+p.old: Look at the molding! Somebody CARED. | I've inherited places like this. They always want more roof.
+p.dungeon: I've seen the inside of a cell. I'd prefer the outside. | It lacks a woman's touch. Or a mop's.
+p.dread: Quick, talk to me about anything. Hats. Talk about HATS. | It smells of old promises.
+p.deep: Not one clink. I've put the glass away. Be impressed. | So quiet. One hears oneself. How ghastly.
+p.nether: Who's in charge here? I'd like a word about the heating. | I'm glistening. I refuse to say the other thing.
+p.ruin: It fell because nobody asked the people holding it up. They usually do. | A fine house, once. So was mine.
+p.odd: I don't know what that is, and I must have it. | Is it art? It looks at one like art.
+m.elite: Somebody's been promoted. | That one's got a better tailor.
+m.champ: Champion of WHAT? Who voted?
+m.blood: The guests have turned.
+r.place: Do you recall {place}? I complained the entire way. I'd go back tomorrow. | {place}! I've told everybody that it was my idea.
+r.boss: You felled {boss}, and you still had time to tease me about my boots. | I toasted you for {boss}. I toasted you twice. I don't recall the third.
+r.close: You almost died, that time. I'd not have known what to do with my hands. Don't.
+r.storm: That storm! It took my hat. It was a duke's hat. It's a cow's now.
+low: I'm being quiet. Mark the date. | I looked in the glass, and saw him. The old me. He waved.
+high: I'm magnificent today! And I held a door! | Somebody saved me a seat. Nobody MADE them. Somebody simply saved it.
+fr: {other}, sit with me. I'll be fascinating. Then you may have a turn. | What's it like, {other}? Whatever it is that you do all day? No. I'm truly asking. | {other}, I've brought you something. It's not a bribe. It's just nice.
+re: How kind. I'll be insufferable about it. | You mean that? ...You do. Good heavens. | Touché.
+food: golden_apple ; sweet_berries glow_berries cake honey_bottle cooked_mutton pumpkin_pie ; rotten_flesh dried_kelp potato
+hint: One gets a craving for something golden. It's a birth defect. | I won't hint. Hinting's for people with less jewelry. ...Something round. And golden.
+picky: {other}! There are people who'd... No, truly. There ARE. Eat it.
+yuck: {other}. I once had a man exiled for serving that. I was wrong. But ONLY about the exile.
+disc: They used to play that when I came down the stairs. ...I still know the stairs.
+biome: flower_forest cherry plains
+wish: village:people ~ Visit a village ~ I'd like to see how people live. When I'm not on a balcony. ~ Any village. I'll leave the medals at home. Most of the medals. ~ A woman gave me an onion. For free. I've no idea what to do with it. ~ I'm going to plant it. Don't laugh. I'm going to PLANT it.
+wish: place:p199_kingdom ~ Go back to the palace ~ I've got to go back there. To the halls. I'd rather that you came. ~ Under the glow. You'll know the wall when I stop talking. ~ That's where they found me. It's been painted. It's a nice color. ~ I told him that I forgave him. Then I told the wall. The wall took longer.
+wish: bring:bread ~ Try plain bread ~ Do you know what I've never had? Bread. JUST bread. No swan. ~ Plain! With nothing on it! ~ This is what they were asking for? THIS? It's so little. ~ I'd have given it to them. If I had once gone down and looked. Remember that for me.
+k: gold_nugget ~ The First Button ~ luck ~ I had forty of these, and a man to do them up. I do my own now. You'll have noticed that they're crooked. This one's yours. It makes people hold doors. - Aris ~ You kept it! It suits you. Everything of mine does.
+home: candle bookshelf chest bed ~ bow ~ none ~ (he's arranged himself on the furniture, as if for a painting) | Do come in. I've been lonely at myself.
+
+@axiom
+hi: REPORTING. | YOU CALLED. I WALKED IN A STRAIGHT LINE. THERE IS A NEW PATH. | FRIEND LOCATED. PRIORITY: YOU.
+am: MORNING. THE LIGHT HITS MY LEFT SIDE FIRST. I SAVED YOU THE RIGHT.
+night: NIGHT WATCH IS WHAT I AM FOR.
+rain: WATER ON THE PLATING. NOTED. BRAVELY.
+snow: SNOW MAKES ME TALLER. SLIGHTLY.
+hot: PLATING: 71 DEGREES. DO NOT HUG ME. ...IN THE SHADE, YOU MAY HUG ME.
+ocean: I WILL WAIT ON THE SHORE. I AM AN ANCHOR. PLEASE DO NOT TEST THIS.
+cave: ORE. ORE. ORE. I CAN SMELL IT THROUGH THE WALL.
+nether: THIS IS THE TEMPERATURE AT WHICH I WAS BORN.
+end: SIGNAL FROM THE KINGDOM: NONE. SIGNAL FROM YOU: STRONG.
+cherry: PINK LEAVES. KING AXEL MUST NEVER LEARN THAT I ENJOYED THIS.
+village: THEIR GOLEM AND I HAVE NODDED. IT IS A GOOD GOLEM.
+p.market: EVERY THIRD ITEM HERE IS STOLEN. I AM NOT TO ANNOUNCE THIS. | MERCHANT ASKED WHAT I COST. I SAID, "ONE LEAF."
+p.ship: CORRIDORS OF METAL AND NO WARMTH IN ANY OF IT. SO THIS IS WHAT I MIGHT HAVE BEEN. | THEIR DOORS OPEN FOR ME. I HAVE DECLINED TO FEEL FLATTERED.
+p.grave: THEY ARE GUARDED. I HAVE ADDED THEM TO MY LIST. | SILENCE PROTOCOL.
+p.old: MASONRY: SKILLED. ABANDONMENT: SUDDEN. | SOMEBODY LEFT THEIR GUARD HERE. LOOK. HE IS STILL AT THE DOOR.
+p.dungeon: CAGES. SPAWNERS. POOR HYGIENE. | THE CEILING IS LOW. I HAVE IMPROVED IT.
+p.dread: THE SHARD PULLS AWAY FROM THIS PLACE. I DO NOT BLAME IT. | HOLD MY LEG. ANY LEG.
+p.deep: I AM TOO HEAVY FOR THIS PLACE. | VIBRATIONS: MINE. ALL MINE. APOLOGIES.
+p.nether: STRUCTURE SOUND. OCCUPANTS UNSOUND. | THIS WAS ALSO A GUARD POST.
+p.ruin: IT FELL ALL AT ONCE. THERE. THAT WALL WENT FIRST. | COULD BE REBUILT. MOST THINGS COULD.
+p.odd: OBJECT DOES NOT MATCH ANY RECORD. IT IS WEARING A SMALL HAT. | PURPOSE: UNKNOWN. I SYMPATHIZE.
+m.elite: THIS ONE COMMANDS. REMOVE IT, AND THE REST BECOME CONFUSED. | OFFICER DETECTED.
+m.champ: IT BELIEVES THAT IT IS LARGE. I WILL STAND NEXT TO IT.
+m.blood: THEIR EYES ARE ONE COLOR TONIGHT. I DO NOT TRUST THAT IN ANYONE.
+r.place: LOCATION {place}: STORED UNDER "GOOD." | AT {place}, YOU STOPPED TO LET ME CATCH UP. NOBODY HAD.
+r.boss: {boss}: DEFEATED. BY YOU. I HELD ITS ATTENTION. AND ONE OF ITS ARMS. | I REPLAY THE FALL OF {boss}. FOR TRAINING. ALSO FOR FUN.
+r.close: YOUR HEARTBEAT STOPPED FOR 0.8 SECONDS. I HAVE NOT DELETED IT. I HAVE TRIED.
+r.storm: LIGHTNING STRUCK ME FOUR TIMES. IT TICKLED ONCE.
+low: STATUS: OPERATIONAL. ...THAT IS ALL THAT IT SAYS. | I LOOKED FOR THE GATE TODAY. I KNOW. I LOOKED ANYWAY.
+high: ALL SYSTEMS: YES. | I HAVE NO WORD FOR THIS. KING AXEL SAYS IT IS "YAY." YAY.
+fr: {other}. YOU MAY STAND ON ME TO REACH THINGS. | {other}, YOUR GAIT IS UNEVEN. ARE YOU SAD, OR IS IT A PEBBLE? | {other} HAS BEEN ADDED TO THE LIST OF THINGS THAT WILL NOT BE HARMED.
+re: ACKNOWLEDGED. WARMLY. | (all four eyes go green) | STATEMENT RECEIVED. STATEMENT KEPT.
+food: netherite_scrap ; iron_ingot raw_iron copper_ingot gold_ingot raw_gold amethyst_shard ; slime_ball water_bucket
+hint: THERE IS A METAL IN THE NETHER. OLD. BROWN. IT TASTES OF PATIENCE. | I AM NOT HINTING. I AM STATING, IN A QUIETER COLOR.
+picky: THAT IS GOOD ORE, {other}. YOU ARE ONLY SAYING THAT BECAUSE YOU HAVE TEETH.
+yuck: {other} HAS CONSUMED SOMETHING WET.
+disc: THIS TEMPO MATCHES MY WALK. (thud. thud. thud. thud)
+biome: dappled dark_forest stony windswept
+wish: high: ~ Look out from somewhere high ~ REQUEST: A HIGH PLACE. I GUARD BETTER WHEN I CAN SEE WHAT IS WORTH IT. ~ UPWARD. THE PATH WILL HOLD. PROBABLY. ~ I CAN SEE ELEVEN CHIMNEYS. ALL OF THEM ARE LIT. ~ PERIMETER: THE HORIZON. I ACCEPT.
+wish: bring:raw_iron ~ Bring it raw iron ~ I WOULD LIKE A PIECE OF IRON THAT HAS NOT BEEN MADE INTO ANYTHING YET. ~ RAW. IT SHOULD NOT KNOW WHAT IT IS. ~ IT COULD BE A NAIL, OR A BELL. ...I WILL NOT EAT THIS ONE. ~ NOBODY ASKED ME WHAT I WANTED TO BE. YOU WOULD HAVE. THANK YOU.
+wish: village:people ~ Stand in a village ~ I WOULD LIKE TO STAND SOMEWHERE THAT CHILDREN ARE NOT AFRAID OF ME. ~ A VILLAGE. I WILL FOLD MY LEGS. ~ ONE OF THEM HAS CLIMBED ON ME. DO NOT MOVE. I AM TELLING MYSELF. ~ THEY PUT FLOWERS IN MY VENTS. I AM KEEPING THE FLOWERS.
+k: iron_block ~ A Piece of the Gate ~ resistance ~ THE GATE FELL. I KEPT THIS PIECE. IT WAS THE LAST THING THAT I WAS TOLD TO PROTECT. I HAVE FOUND SOMETHING BETTER. SO IT CAN PROTECT YOU. - AXIOM ~ GATE PIECE: IN GOOD HANDS. SMALL HANDS. GOOD ONES.
+home: door gate iron anvil ~ nod ~ electric_spark ~ (it's standing exactly where it can see both the door and you) | ALL SECURE. INCLUDING THE COOKIES.
+
+@patch
+hi: Hi! I came as fast as all of me COULD! | You called! Which bit do you need? | Ta-DA! ...Hang on. (clink) NOW ta-da!
+am: Morning! Everything's got an edge on it!
+night: It's bedtime for some of me!
+rain: I'm going to rust in ONE place! Guess which!
+snow: Look, I've made a me! Out of SNOW! It's falling apart! It's PERFECT!
+hot: My glue's all stretchy! My arm's down HERE!
+ocean: The sea breaks everything, and then it makes it SMOOTH! And then it gives it BACK!
+cave: The ground's got shiny bits stuck in it! Like ME!
+nether: It's TOO hot! I'm going to get fired! Like a POT! Do you get it? 'Cause I'm a POT!
+end: These islands are bits! What were they bits OF?
+cherry: The tree's coming to pieces, and everybody's HAPPY about it!
+village: Hello! Have you got anything BROKEN? I'll take it! I'll take ALL of it!
+p.market: Look at all this STUFF! None of it matches! I'm HOME! | That man tried to sell me my own ELBOW!
+p.ship: They threw away their old ones. In THERE. I looked. I said hi to them. | It's all too new. It hasn't got a story on it yet.
+p.grave: You're all put away so nicely. | They've got their names on. I'd like that. Not yet, though.
+p.old: SO many good bits! Nobody's even picked them UP! | It was a palace, and now it's a LOT of things!
+p.dungeon: Bones! Rust! A bucket! It's a treasure room! | Whoever lives here doesn't mind a mess. That's the only nice thing about them.
+p.dread: It wants my bits, and it won't put them back. Let's go. | I don't jingle in here. Listen. I'm not even jingling.
+p.deep: I've stuffed a sock in my rattly bit. | Shh. Even my spoon's scared.
+p.nether: Do you smell something? It's ME! I'm SINGEING! | Who left the oven on? For EVERYBODY?
+p.ruin: It fell down. It fell down BEAUTIFULLY. | There's a cup here! There's a cup, and it's only a LITTLE bit broken! Come on, cup!
+p.odd: What's it FOR? Nobody knows what I'M for! | Can I lick it?
+m.elite: That one got the good bits! | Ooh, a fancy one! It'll make fancy pieces!
+m.champ: It's never been dropped! You can TELL!
+m.blood: Everybody's cracked the same way tonight.
+r.place: I've got a bit of {place} in my knee! Listen! (tink) | Remember {place}? I left a foot there! We went all the way BACK for it!
+r.boss: {boss} smashed me FLAT! And you said, "Get up, Patch!" And I DID! | You broke {boss}! And you didn't break! I was watching to see!
+r.close: You nearly broke for good, that time. I had all my gold ready. I didn't know where to PUT it.
+r.storm: The sky cracked right down the middle! And it was GOLD in the crack!
+low: I'm a pile today. It's okay. Sometimes you're a pile. | Do you think that somebody misses the cup? The cup that I was?
+high: Every bit of me's happy! I ASKED! The spoon's happiest! | I'm holding together with NO glue! Look! LOOK!
+fr: {other}! You can have one of my buttons! It's only a bit my eye! | {other}, if you ever fall off anything, I'll find ALL of you! | You smell nice, {other}! Like a new box!
+re: I'm going to keep that! In my teapot! | You too! Times forty-one! | (jingle!)
+food: gold_ingot ; gold_nugget string amethyst_shard brick flint cookie ; anvil water_bucket
+hint: You know what cracks like? GOLD. Cracks LOVE gold. | I'm getting a bit gappy. In a shiny sort of a way.
+picky: But {other}! It's only a LITTLE bit on the floor!
+yuck: {other} ate that and it wasn't even DROPPED first!
+disc: That one's got a SCRATCH in it! It goes round and round the same bit! It's my FAVORITE!
+biome: badlands eroded lush cave
+wish: bring:stick ~ Bring it a stick ~ Can I have a stick? A real one? That fell off all by ITSELF? ~ It's got to be one that nobody wanted! ~ It's PERFECT! It's got a wonky END! ~ I put it where my wish was! Now it's an ELBOW!
+wish: village:people ~ Look for broken things ~ Can we go where people are? People break SO many things! ~ A village! Look behind the houses! That's where they put the good stuff! ~ That lady gave me a jug with no handle! She said, "Take it, honey, I was only going to throw it out." ~ I've got a HANDLE! It just needed a JUG! We've been looking for each other!
+wish: camp:fire ~ Sit by a fire ~ I want to see what I look like with a fire behind me! ~ Make it big! Then stand THERE! ~ I'm on the GROUND! I'm on the TREES! I'm all the COLORS! ~ I thought I was the thing in the middle. But look how far I GO.
+k: copper_ingot ~ The Best Bit ~ regen:low ~ this is the best bit of me i looked at all of them. it goes where you crack and then it isnt a crack its a SHINY. love patch ~ You've got a bit of ME in your POCKET! I can FEEL it!
+home: chest anvil decorated_pot loom ~ spin ~ wax_on ~ (it's trying on different legs) | This is my house! That's my house's drawer! I LIVE in the drawer!

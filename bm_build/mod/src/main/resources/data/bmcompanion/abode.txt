@@ -134,3 +134,28 @@ sz.shrink: (it's drawn itself with its arms out, touching both walls) :D | >.< (
 sc.cook: A stew's a kind of weaving, dear. You just can't see the threads. | Hands off till it's cooled. That goes for sovereigns as well.
 sz.grow: You've let the seams out! There's room for everybody at the table now. | A bigger room wants a bigger rug, dear. I'd better start.
 sz.shrink: It's been taken in a little. That's all right. It fits closer. | Snug, dear. You can pass the scissors without getting up.
+@emerson
+sc.cook: Fish, salt, patience. It's the only dish I ever learned, and I learned it properly. | They never let me near the kitchens. I used to go at night.
+sz.grow: More room. That means more chairs. That means more people. Good. | It's grown. I shall have to walk further to tuck anybody in.
+sz.shrink: Smaller. Easier to hear everybody breathing. I like that. | I've ruled from worse. I've ruled from a rowboat.
+sc.lift: A man ought to be able to carry whoever needs carrying. | One more. For the cloak. It's heavier than it looks.
+@axel
+sc.cook: Pumpkin soup! The pot IS the pumpkin! No washing up! | It's just apples and heat. That's the whole secret. Apples and heat!
+sz.grow: It got BIGGER! I could fit a hay bale in here! I could fit SIX! | Oh wow. I could have people over. All the people!
+sz.shrink: Snug! Like a squirrel's place! | It's smaller, but my stuff's closer. I'm fine with this!
+sc.lift: Pumpkin squats! You hold a pumpkin, and you squat. That's it. | Hup! That's nothing. You should see me at hay season.
+@gameboy
+sz.grow: ROOM EXPANDED! NEW AREA UNLOCKED! | THE MAP GOT BIGGER! THE MAP GOT BIGGER!
+sz.shrink: COMPACT EDITION! | SMALLER MAP. FASTER SPEEDRUN.
+@aristo
+sc.cook: One simply... applies heat? Remarkable. Why did nobody tell me? | I've burned it. I've burned it MYSELF. I'm absurdly proud.
+sz.grow: At last, a room with some ambition. | Space! One may finally gesture.
+sz.shrink: Cozy. That's the word for it, isn't it? One of those words. | I had wardrobes larger. I wasn't happier in them.
+sc.lift: Eleven. Twelve. If anybody asks, it was fifty. | I'm told that one does this without an audience. How bleak.
+@axiom
+sz.grow: FLOOR AREA: INCREASED. TURNING CIRCLE: ACHIEVED. | I MAY NOW FACE ALL FOUR WALLS. NOT AT ONCE. SOON.
+sz.shrink: ROOM: REDUCED. I HAVE FOLDED THREE LEGS. | IT IS SMALLER. IT IS EASIER TO GUARD.
+@patch
+sc.cook: I dropped it in the fire! That's cooking, isn't it? | It's crunchy! It was a plate! It's crunchy, though!
+sz.grow: More ROOM! More room to be all over! | I can roll my leg ALL the way over there now!
+sz.shrink: Ooh, it's a box! I like a box! I came in lots of boxes! | Now if I fall apart I don't go far!

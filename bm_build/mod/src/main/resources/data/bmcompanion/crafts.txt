@@ -160,3 +160,27 @@ tg.do: It's only a very quick stitch, dear. | In one side, and mind the middle.
 tg.hit: Right through the eye of the needle. | There, now. That's a stitch that'll hold.
 sp.do: Come here, dear, you've a loose peg. | I'd never. ...Well, just the one little poke.
 dn.bye: I'll slip my knot, then, {other}. Sleep well, dear. | I'll leave you a loose end to find me by, {other}.
+@emerson
+sp.do: Elbow in. Weight low. Now again. | I'm slower. I'm also a good deal harder to fool.
+dn.bye: I'll come back, {other}. A sign's a sign. | Rest well, {other}. No offense in the world taken.
+@axel
+pn.do: It's a tree! ...That one's also a tree! I'm good at trees! | You only need three colors, really. All the warm ones.
+sp.do: Ha! Hya! ...Sorry! Are you okay? ...It's a stand. It's fine. | My council says that I have to practice. My council isn't here, but still.
+dn.bye: Oh! Sorry, {other}! I'll leave a muffin on the step! | Got it! Quiet time! I'm tiptoeing! I'm tiptoeing REALLY quietly!
+@gameboy
+tg.do: LIGHT-ZAPPER MODE! PEW! | AIM... FIRE! ...THE DUCKS ARE LAUGHING!
+tg.hit: BULLSEYE! 1000 POINTS! NEW RECORD! | DING DING DING DING!
+dn.bye: {other} IS BUSY! QUICK-SAVING! BYE! | DO NOT DISTURB? UNDERSTOOD! MUTED!
+@aristo
+sp.do: And turn. And thrust. And bow. The bow's the important bit. | You parry like a coat rack, sir.
+tg.do: The wrist does it. The rest of one merely watches. | Dead center, or I'll say that I wasn't trying.
+tg.hit: Naturally. | Did you see that? You saw that. Tell people.
+dn.bye: You're not at home, {other}. I understand perfectly. I've been not at home for years at a time. | I'll leave my card, {other}.
+@axiom
+sp.do: THE STAND HAS NOT DEFENDED ITSELF. I WILL SHOW IT HOW. | SPARRING. FORCE: ONE PERCENT. THE STAND IS FLAT.
+dn.bye: SIGN READ. SIGN RESPECTED. RETREATING, {other}. QUIETLY. (it is not quiet) | {other} REQUIRES NOTHING. I WILL PROVIDE NOTHING, AT ONCE.
+@patch
+tg.do: I throw a bit, and it goes, "tink"! | Watch my elbow! Watch it GO!
+tg.hit: Right in the middle! That was my THUMB! | I'm stuck in it! I WON!
+sp.do: Take that! And my arm! And my OTHER arm! | It hit me back! ...No, I fell over!
+dn.bye: Oh! {other} wants to be by themselves! I'll take ALL my bits! | Bye, {other}! I'll check I haven't left a finger!

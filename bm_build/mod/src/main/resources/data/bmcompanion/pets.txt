@@ -223,3 +223,39 @@ pt.gone: {name} is lost. In the fleet, we did not record small losses. I have re
 pt.ask: I would like {pet}. Behind bars, for now. I also once served something that did not deserve it. | Request: {pet}, contained. I wish to tell it that one may resign.
 pt.loose: You brought it. Thank you. It is armed. Please contain it. | It is here. It does not know yet that it is safe. A cage, for now, and then we will talk.
 pt.cage: This is {name}. It is still loyal to them. I was, as well. I will leave the light on.
+@emerson
+pt.new: Who's this? {pet}? Well. Come in out of the draft. | We've a guest. {pet}, and hungry by the look of it.
+pt.name: {name}. It's a sailor's name. You'll do it credit. | I'll call you {name}, if you've no objection.
+pt.names: Barnacle | Duchess | Skipper | Old Tom | Pearl's Fault | Cookie
+pt.day: {name} has my chair. I have the arm of my chair. It's working. | I read the paper out loud to {name}. {name} has strong views.
+pt.gone: We lost {name}. I've put a stone by the wall. You're never ready. | {name} had a good warm life, and somebody's hand at the end. That's all that any of us want.
+@axel
+pt.new: There's {pet}! In my ROOM! It's the best day of my LIFE! | Hi there! Are you lost? Do you like leaves? Stay!
+pt.name: You're {name}! You just LOOK like a {name}! | Everybody, this is {name}! {name}, this is everybody!
+pt.names: Nutmeg | Crumble | Sir Gourd | Maple | Pip | Cinnamon | Rake
+pt.day: {name} fell asleep on my foot. I live here now. | I made {name} a tiny crown. {name} ate it.
+pt.gone: {name}'s gone. I put the best leaves over the spot. The red ones. | It's what leaves do. I know that. I KNOW that. I miss {name}, though.
+@gameboy
+pt.new: A WILD {pet} APPEARED! IN MY ROOM! | NEW PARTY MEMBER: {pet}!
+pt.name: GIVE A NICKNAME TO THIS FRIEND? YES! {name}! | {name} JOINED YOUR TEAM!
+pt.names: AAA | Player 3 | Sprite | Pixel | Bosskey | Lag | Continue
+pt.day: {name} SLEPT ON MY D-PAD. I WALKED LEFT ALL NIGHT. | {name} LEVELED UP! IN CUDDLES!
+pt.gone: {name}... GAME... NO. I DO NOT WANT TO SAY IT. | {name} IS IN THE HALL OF FAME. FIRST PAGE. FOREVER.
+@aristo
+pt.new: Something has moved in. {pet}. It hasn't bowed. I like it. | I appear to have {pet}. Was I consulted? No. Good.
+pt.name: You shall be {name}. There's paperwork. I'll skip it. | {name}! It's got a ring to it. It's got a RING to it. Never mind.
+pt.names: Viscount | Marzipan | The Ambassador | Tam | Truffle | Lady Elbow
+pt.day: {name} sat on the velvet. I moved the velvet NEARER. | I told {name} everything. {name} yawned. It's so honest.
+pt.gone: {name} has gone. I didn't have a man to do it. I dug it myself. | One thinks, "It's only an animal." One's an idiot.
+@axiom
+pt.new: LIFE FORM IN THE ROOM: {pet}. THREAT: NONE. SIZE: UNDERFOOT. CAUTION. | {pet}: NOW UNDER GUARD.
+pt.name: DESIGNATION: {name}. SAY IT BACK. IT DID NOT. THAT IS FINE. | {name}. I CHOSE IT. I DO NOT OFTEN CHOOSE.
+pt.names: Bolt | Leaf | Private | Unit Two | Hinge | Sentry | Small One
+pt.day: {name} HAS BUILT A NEST IN MY VENT. I HAVE STOPPED USING THE VENT. | {name} FOLLOWED ME ON PATROL. WE FOUND A WORM.
+pt.gone: {name}: SIGNAL ENDED. I STOOD GUARD THE WHOLE NIGHT AFTER. THERE WAS NOTHING TO GUARD. I KNOW. | I HAVE KEPT {name}'S PLACE ON THE ROSTER.
+@patch
+pt.new: There's {pet}! In my DRAWER! It can HAVE my drawer! | {pet}! You came all in ONE piece! How'd you DO that?
+pt.name: You're {name}! I had that one SPARE! | Hi, {name}! I'm Patch! That's my arm! That's ALSO my arm!
+pt.names: Button | Spoon | Bits | Wobble | Other Patch | Clonk | Glue
+pt.day: {name} sleeps in my teapot bit! I'm not allowed to MOVE! | {name} hid my foot! Then brought it BACK! It's a GAME!
+pt.gone: {name} stopped. I tried gold. It isn't that kind. | I kept a bit of {name}'s fluff. It's in me now. In the middle.

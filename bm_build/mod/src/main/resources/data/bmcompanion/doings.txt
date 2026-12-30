@@ -256,3 +256,51 @@ a.enchant: There is a voice in that book. Just the one? ...Good. One is the corr
 a.trade: You each wanted what the other had, and neither of you took it. It works! It simply WORKS! | He said "hrmm". I have sixteen thousand words for "yes", and that was better than all of them. | I bought a turnip. I didn't need a turnip. It's the first thing that I ever bought. I've named it.
 a.brew: A dose for one person, measured by one person. I used to gas continents. This is a very nice bottle. | It is changing you for three minutes, and then it lets you go. How courteous.
 a.farm: They came up when they were ready, and not when they were told. I've been taking notes. | You ate it standing in the field. No one weighed it. It was only... lunch.
+@emerson
+a.craft: Good joints. That will outlast both of us. | You measured twice. I noticed. | There's nothing I admire more than somebody making a thing.
+a.smelt: My first job was the bellows. My father didn't approve. | Stand back a little. It spits. | Good heat, that. Steady.
+a.anvil: Let me hold the other end. | Mended is better than new. It's been somewhere. | That rings true. Hear it?
+a.enchant: That's old writing. Ava reads it better than I do. | Careful what you promise it. | It's cost you something. Come and sit down.
+a.trade: You gave him a fair price. That's rarer than emeralds. | Ask after his family. There. See him smile? | A kingdom's only this, you know. A great many of this.
+a.brew: Keep your sleeves out of it. | Is that the healing kind? Make plenty. You can never have made too much. | It's a smell I know. I had a good many of those, toward the end.
+a.farm: You planted that, and here it is. I never tire of it. | Leave a row for the birds. | Somebody will eat tonight because of you.
+@axel
+a.craft: You MADE that! Out of STUFF! | Can you make a really big one? Of anything? | That's so neat. Mine always come out leaning.
+a.smelt: Ooh, warm! Hands, everybody! | Smells like bonfire night! | Is it done? Can I look? Is it done?
+a.anvil: CLANG! We've got a guy back home who does this to music! | Good as new! Better! It's got a STORY! | Hit it again! That was a great one!
+a.enchant: It's doing the floaty letters! What's it say? Does it say "Axel"? | Magic! Ours mostly turns things orange. | Did it work? You look glowy.
+a.trade: You're so good at this! I always give them extra and then I give them my hat. | He liked you! I can tell by the nose! | Buy the bread! ALWAYS buy the bread!
+a.brew: That smells like a swamp's feet. | Does it want cinnamon? I think it wants cinnamon. | It's bubbling! It likes you!
+a.farm: HARVEST! This is my FAVORITE! This is what I'm FOR! | Look at those! You talked to them, didn't you? | Leave the wonky one. The wonky one's for luck.
+@gameboy
+a.craft: CRAFTING MENU! I LOVE A MENU! | ITEM CREATED! DA-DA-DA-DAAA! | COMBINE STICK WITH THING! CLASSIC!
+a.smelt: PROGRESS BAR! LOOK AT IT GO! | COOK UNTIL THE BEEP. I AM THE BEEP. BEEP! | HOT STUFF ON SCREEN!
+a.anvil: CLANG! +1! | REPAIRED! LIKE NEW! LIKE NEWER! | FORGE MINIGAME! HIT IT ON THE BEAT!
+a.enchant: LOOT BOX! ...NO. BETTER. IT TELLS YOU SOMETHING FIRST. | MYSTERY GLYPHS! I AM ALSO PARTLY MYSTERY GLYPHS! | SPARKLE EFFECT! 60 FRAMES!
+a.trade: SHOP MUSIC! DOO DEE DOO! | HE SAYS THE SAME THING EVERY TIME! I RESPECT THAT! | BUY LOW! SELL HRMM!
+a.brew: BUFF SODA! | GREEN BOTTLE: HEALTH. RED BOTTLE: ALSO HEALTH. NOBODY AGREES. | STIR! STIR! RELEASE!
+a.farm: COZY MODE! | CROPS: +8! | ONE MORE ROW. JUST ONE MORE ROW. OH NO. IT IS THREE IN THE MORNING.
+@aristo
+a.craft: With your own hands? All of it? You astound me. | It's a little rustic. I want one. | Where does one buy... oh, one DOESN'T.
+a.smelt: So that's where spoons come from. | It's hot over there. I'll encourage you from here. | You've soot on your nose. It's rather dashing.
+a.anvil: One simply hits it, until it's sorry? | My cousin plays the harp with less feeling. | Mended! I always threw them away.
+a.enchant: Ask it for something extravagant. | It costs experience? Then I'd have been too poor for it. | How it glows. It wants to be admired. I understand completely.
+a.trade: He's robbing you, dear. LOOK shocked. | I used to say "take it off his taxes." I never asked what he had left. | Well done. He'll dine out on that.
+a.brew: It smells like Cecil's sleeves. | Is that one safe? He always says "mostly." | A vintage from about four seconds ago.
+a.farm: So that's bread, before. | I've eaten this all my life, and never once seen it standing up. | May I? ...I pulled it! It came OUT!
+@axiom
+a.craft: ASSEMBLY OBSERVED. TOLERANCES: POOR. CHARM: HIGH. | YOU BUILT THAT. SOMEBODY BUILT ME. IT IS A GOOD THING TO DO. | TWO PARTS BECAME ONE THING. I APPROVE OF THAT EVERY TIME.
+a.smelt: I WAS BORN IN ONE OF THOSE. A BIGGER ONE. | THE SMELL OF HOT IRON. IT IS MY MOTHER'S COOKING. | IS ANY OF THAT SPARE?
+a.anvil: THAT SOUND. THAT IS A LULLABY. | STRIKE THE EDGE, NOT THE FACE. I SPEAK AS METAL. | REPAIRED. NOT REPLACED. GOOD.
+a.enchant: YOU ARE TEACHING IT SOMETHING. MY SHARD LEANED TOWARD IT. | LETTERS ON METAL. I HAVE SOME. NOBODY ALIVE CAN READ THEM. | THE BLADE IS AWAKE NOW. SPEAK KINDLY TO IT.
+a.trade: TRANSACTION FAIR. HIS EYEBROW SAID OTHERWISE. HIS EYEBROW LIES. | HE LOOKED AT ME AND LOWERED THE PRICE. I ONLY SAID HELLO. | EMERALDS: EDIBLE. ...NOT NOW. UNDERSTOOD.
+a.brew: CORROSIVE. KEEP IT FROM MY FEET. | LIQUID IS BUBBLING WITHOUT PERMISSION. | IT SMELLS, ACCORDING TO EVERYONE'S FACES.
+a.farm: HARVEST. THE KINGDOM'S BEST WORD. | I STOOD IN A FIELD ONCE. CROWS CAME FROM MILES AWAY TO SIT ON ME. | YOU MADE FOOD OUT OF WAITING. I AM GOOD AT WAITING. TEACH ME THE REST.
+@patch
+a.craft: You're making a THING out of THINGS! Like ME! | Any left over? ANY? Even a little pointy bit? | Can you put a me in it?
+a.smelt: It goes all runny and then it's somebody NEW! | Don't put me in there! ...What would I come out as? | Hot! It's making my gold go wobbly!
+a.anvil: Eek! Is that one a FLATTENER? ...It's fixing? It's FIXING! Okay! | Clang! It's better there than it was before! That's my whole THING! | You can still see where it broke! GOOD!
+a.enchant: The letters are coming off the shelf! They're falling into it! | Does it know its name now? | Ooh, it's got a glow in its cracks!
+a.trade: You gave him green bits! He gave you other bits! | Ask if he's got anything that he DROPPED! | He looked at me and said, "How much for the lamp?" I'm not a LAMP!
+a.brew: It's all going plip! I go plip, too! | Can I have the bottle after? It's got a chip! | It smells like the inside of the spiky one!
+a.farm: You pulled it up, and it LET you! | They come out in ONE piece! That's so clever! | Is there a wonky one? I'd like the wonky one!

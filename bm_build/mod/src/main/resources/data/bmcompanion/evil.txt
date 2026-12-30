@@ -80,3 +80,15 @@ ev.see: "It was a magnificent plan, thought {other}. Nobody had the heart."
 ev.see: You could put all that work into something you'd be proud of, {other}. I'd help you carry it.
 @sovereign
 ev.see: YOUR DARKNESS IS SMALL, {other}. IT IS ALSO CROOKED. MOVE THE LEFT PIN.
+@emerson
+ev.see: {other}. Come and sit down. Tell me who it was that hurt you, and we'll begin there. | I've no quarrel with you, {other}. I've a quarrel with the plan.
+@axel
+ev.see: {other}, hey. That sounds kind of lonely. Do you want to come carve something instead? | That's a really good plan, {other}! It's a really bad one, but it's really good! Please don't!
+@gameboy
+ev.see: {other}! VILLAIN CUTSCENE! VERY GOOD! CAN WE SKIP TO THE PART WHERE YOU ARE NICE? | EVIL PLAN DETECTED! HOLES IN IT: 14!
+@aristo
+ev.see: Oh, {other}. That's Father's voice. I'd know it anywhere. Do stop. | It's a splendid speech, {other}, and nobody'll come to the party. I've given it. Nobody came.
+@axiom
+ev.see: {other}. INTENT DETECTED: MISCHIEF. I HAVE PLACED MYSELF IN FRONT OF THE DOOR. | YOUR PLAN HAS A FLAW, {other}. I AM IT.
+@patch
+ev.see: {other}, you're BREAKING things, but you're not KEEPING them! You're doing it WRONG! | Aw, {other}, you've got such a big crack! Want some gold?

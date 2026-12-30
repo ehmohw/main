@@ -270,3 +270,39 @@ x.wf: {other}, that fire has no fuel! I've checked! It simply WANTS to! | My sen
 z.eth: We'd have wanted that, once. To USE. I'm just... standing next to it. On a Tuesday. | It isn't sending orders. It's just on. I didn't know that a thing so large could just be ON.
 z.wf: It's a heart, and it's on its own, and it's STILL GOING. I understand that extremely well. | I've logged it as "friend". There wasn't a box for that. I made a box.
 z.gem: A {gem}. We'd have cataloged it. I'm going to say "ooh" at it, instead. Ooh! | It's just a pretty stone! That's ALL it is! I get to know that!
+@emerson
+x.eth: {other}, you're shining. I had to shade my eyes. I didn't want to. | So that's the light that everybody talks of. It suits you, {other}.
+x.wf: {other}, that fire's cold. Come and stand by a warm one, after. | I see you in there, {other}. Don't go too far in.
+z.eth: So that is it. All that trouble, and it's hardly bigger than my hand. | It brought my family a great deal of grief. It's very beautiful. I wish that it weren't.
+z.wf: That's a heart, isn't it? Somebody was very angry. | I won't touch it. I'll sit with it, though.
+z.gem: {gem}. A piece of something that was whole. I know a little about that. | Put it somewhere safe. {gem} has come through enough.
+@axel
+x.eth: {other}! You're all LIGHT! ...I had a whole sentence ready. | Whoa, {other}. That's like sun through leaves, but it's YOU.
+x.wf: {other}? You okay in there? Want my scarf? | That fire doesn't even smell like fire, {other}. Come back and sit by a good one.
+z.eth: Is that the real one? THE one? It's so little! | It feels like standing next to a waterfall.
+z.wf: That's really sad, for a rock. | Can we put a blanket on it?
+z.gem: {gem}! We've got something like that back home! ...Had. | Ooh, {gem}! It's humming! Is that a tune?
+@gameboy
+x.eth: {other} HAS A TRANSFORMATION SEQUENCE! WHERE IS MINE?! | {other}: FINAL FORM! SO SPARKLY! FRAMES DROPPING!
+x.wf: {other}? THAT IS THE DARK PATH ENDING. PICK THE OTHER DIALOG OPTION. | {other}: CURSED EQUIPMENT DETECTED!
+z.eth: THAT IS THE ITEM THE WHOLE GAME IS ABOUT. | KEY ITEM: CANNOT BE DROPPED. PLEASE DO NOT DROP IT.
+z.wf: DO NOT EQUIP THAT ONE. | SAD ITEM. VERY SAD ITEM.
+z.gem: {gem}! COLLECTIBLE! HOW MANY DO WE HAVE?! | GOTTA... CAREFULLY AND RESPECTFULLY LOCATE THEM ALL!
+@aristo
+x.eth: {other}, you're outshining me. I'm allowing it. ONCE. | Well. {other}. One tries to dress for the evening, and then THAT walks in.
+x.wf: {other}, my dear. Anger's terribly draining, and it doesn't go with anything. Come and sit. | I know what it is, to be shut up in the dark with that, {other}. I'll wait here till you're out.
+z.eth: Father would have started a war for that. I think that he may have. | It's lovely. I don't want it. ...How strange. I really don't want it.
+z.wf: Somebody's whole grudge, in one stone. I've carried smaller. | Put it down gently. It's sulking.
+z.gem: {gem}! I'd have had that on a ring by teatime, once. | Very pretty, {gem}. And no, I'm not touching it. I'm growing.
+@axiom
+x.eth: {other}: LUMINOUS. MY SHARD IS SINGING. I DID NOT KNOW THAT IT KNEW THE WORDS. | {other} SHINES IN MY KEY.
+x.wf: {other}: THE FIRE IS COLD AND THE FRIEND IS STILL INSIDE. STANDING BY. | WARNING, {other}. GRIEF LEVELS: HIGH. I WILL REMAIN ADJACENT.
+z.eth: THAT IS THE WHOLE. I CARRY A PART. ...SO THAT IS WHERE I AM FROM. | IT KNEW ME. IT SAID NOTHING. IT KNEW ME.
+z.wf: HEART: BROKEN. CONTINUES TO FUNCTION. RESPECT. | I WOULD NOT INSTALL THAT ONE.
+z.gem: {gem}. A SIBLING. | PIECES OF ONE THING. {gem} WENT THERE. I WENT HERE. HELLO.
+@patch
+x.eth: {other}! There's light coming out of ALL your cracks! | You're so shiny that I can see me in you, {other}! I look GREAT!
+x.wf: {other}'s got cold fire in the broken bit. I'll sit next to you. I'm not scared of broken bits. | It's okay, {other}. I fell apart, too. You get to come back.
+z.eth: It USED to be all one! And then it was BITS! And everybody went looking for them! ...I like that story. | It's the most famous broken thing in the WORLD!
+z.wf: Somebody's heart fell off. | I'd fix it. I would. I'd use ALL my gold.
+z.gem: {gem}! You're a BIT! I'M bits! HELLO! | {gem} got broken off, and it's STILL that pretty!

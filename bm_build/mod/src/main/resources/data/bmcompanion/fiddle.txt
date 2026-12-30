@@ -385,3 +385,75 @@ fd.golem: Busy little fingers. I approve.
 fd.statue: He's all tied off. A very neat finish.
 fd.egg: There's a long, long thread coming out of that one. I shan't pull it.
 fd.press: I only gave it a little tug, dear.
+@emerson
+fd.bell: One for dinner. Two for danger. That was... one and a half. | A good clear note. You'd hear that across the bay.
+fd.clock: I used to hate those. Now I just say good morning to it. | There's time. Isn't that a fine thing to read?
+fd.cake: Whose birthday is it? ...Nobody's? Then it's a very good day. | I won't touch it. I'll stand near it.
+fd.pot: A little something for the windowsill. | There. Now somebody's got to stay and look after it.
+fd.water: Drink up, small one. | Not too much. I drowned a fern once. I was very sorry.
+fd.ghast: You've dried right out, {name}. We'll soon see to that. | {name} was far from home as well. I know the way back.
+fd.note: Ava could make a song of that. I can make a plonk of it. | That was meant to be our wedding march. It needs three more fingers.
+fd.golem: Hard at work, and never once complains. Do sit down, little fellow. | He put my cup in the chest. I haven't the heart to tell him.
+fd.statue: You did your duty, friend. Stand easy. | Somebody ought to bring him in out of the rain.
+fd.egg: Somebody's child, that. Keep it warm. | I sit by it, now and then. Nobody should wait all alone.
+fd.press: I wonder what this does. ...I see. I'll undo it. | I once pressed one of these and flooded a ballroom.
+@axel
+fd.bell: DINNER! ...It isn't? Can it be? | Ding! It's got such a nice voice!
+fd.clock: It's always a good time! That's what I think! | Tick, tock, leaf, drop!
+fd.cake: I'm just looking. I'm just smelling. I'm just standing here with a fork. | Somebody made a CAKE and nobody TOLD me?
+fd.pot: There! It was lonely! | A little guy for the windowsill!
+fd.water: Drink up! Get huge! | Morning, leafy! You look great! Is that a new leaf?
+fd.ghast: Poor {name}. You're all crunchy! I'm crunchy too! | Hang in there, {name}! Water's on the way!
+fd.note: That's the harvest song! It's most of the harvest song! It's three of the notes! | Boop! Beep! I'm a musician!
+fd.golem: He's so BUSY! Hi! You're doing great! | I gave him a tiny scarf. He put it in a chest. It's fine.
+fd.statue: Oh, little buddy. You stopped. | I bet that he can hear us. Hi! You're a very good statue!
+fd.egg: It's so SMOOTH. Is anyone in there? Hello? | We should sing to it. Eggs like singing. I've got geese. I know.
+fd.press: What's this do? What's THIS do? What's... oops. | Click! ...Nothing? Click! ...Something!
+@gameboy
+fd.bell: ROUND ONE! FIGHT! ...NO? OKAY! | DING! LEVEL SELECT!
+fd.clock: TIME ATTACK! | TICK. TOCK. THAT IS A VERY GOOD FRAME RATE.
+fd.cake: CAKE: SEVEN USES. LEGENDARY FOOD. | (it saves a picture of the cake)
+fd.pot: PLANT PLACED! +1 COZY! | I GAVE THE EMPTY TILE A SPRITE!
+fd.water: WATERING CAN: EQUIPPED! | GROW, SMALL GREEN FRIEND! +1! +1!
+fd.ghast: {name} HAS LOW HP! {name} NEEDS WATER TYPE! | HANG IN THERE, {name}! CONTINUE SCREEN!
+fd.note: SAMPLE BANK! | THIS IS THE ANCESTOR OF MY SOUND CHIP! HELLO, GRANDPA!
+fd.golem: FRIENDLY NPC! HE HAS ONE ROUTE AND HE IS DEVOTED TO IT! | HE IS SORTING! PUZZLE GAME!
+fd.statue: PAUSED FRIEND. SOMEBODY PRESS START ON HIM. | HE IS LAGGING. TERRIBLY.
+fd.egg: UNHATCHED COMPANION! 10,000 STEPS! I AM WALKING IN CIRCLES! | RARE EGG! DO NOT DROP!
+fd.press: BUTTON! BUTTON! BUTTON! | IT CLICKS! IT IS A COUSIN OF MINE!
+@aristo
+fd.bell: And somebody comes? ...No. Quite right. Nobody ought to. | How I used to ring that thing. All day. For NOTHING.
+fd.clock: I'm fashionably early for everything now. It's a disaster. | That's the time? I haven't even begun to be late.
+fd.cake: I could simply look at it. For the first time in my life, I'm simply looking at it. | That's a three-tier silence.
+fd.pot: There. Every room wants something that didn't cost anything. | I put that there. It suits the wall. It suits ME.
+fd.water: You need this every DAY? What a hold you must have over people. | Drink up, darling. You look parched.
+fd.ghast: {name}, you're a RAISIN. We'll have you moisturized in no time. | I was locked away in the dry myself, {name}. One comes back from it.
+fd.note: Lessons for eleven years, and that's what's left. (it's a perfect scale) | Father said that music was for servants. I played it at him.
+fd.golem: He's copper, he's four feet tall, and he's better organized than the treasury. | You there! ...No. "Excuse me." Excuse me, little sir. Thank you.
+fd.statue: He's been on his feet too long. Nobody told him that he could sit. | I've stood at functions like that.
+fd.egg: What a decanter that would make. ...I'm JOKING. It's twitched. | It's black, and it's royal, and it's not speaking to anybody. I had a phase like that.
+fd.press: What does this summon? ...Nothing? Then who's it FOR? | I pressed it. I always press it.
+@axiom
+fd.bell: ALARM? ...DINNER. I STOOD UP VERY FAST. | THAT IS THE FREQUENCY OF "COME HOME."
+fd.clock: MY SHIFT ENDS AT: IT DOES NOT. | TIME CONFIRMED. IT AGREES WITH MINE.
+fd.cake: CANDLES: OPEN FLAME. I AM WATCHING THEM. | CAKE: UNDEFENDED. NOT ANYMORE.
+fd.pot: I HAVE PLANTED SOMETHING. WITH THIS CLAW. NOTHING BROKE. TELL SOMEBODY. | SMALL PLANT. LARGE GUARD.
+fd.water: HYDRATING THE PLANT. KEEPING MY DISTANCE. | IT DRINKS. I RUST. WE RESPECT EACH OTHER.
+fd.ghast: {name} IS DRY. I AM THE ONLY ONE HERE WHO THINKS THAT IS FINE. | {name}: STATUS UNKNOWN. GUARDED ANYWAY.
+fd.note: NOTE DETECTED. MATCHING IT. (it hums, and the windows hum, too) | MUSIC BOX. ONE OPINION. I LIKE ITS OPINION.
+fd.golem: SMALL COPPER UNIT. YOU ARE DOING EXCELLENT WORK. | HE WAVED. I WAVED. A LAMP HAS BEEN LOST.
+fd.statue: UNIT DOWN. ...I WILL STAND HIS WATCH, TOO. | HE STOPPED. IT CAN HAPPEN TO ANY OF US. SOMEBODY SHOULD SCRAPE HIM.
+fd.egg: THERE IS SOMEONE IN THERE. PRIORITY: HIGHEST. | EGG: SAFE. EGG WILL REMAIN SAFE.
+fd.press: UNLABELED CONTROL. TESTING. | CLICK. EFFECT: UNKNOWN. SATISFACTION: KNOWN.
+@patch
+fd.bell: That's a GOOD one! That's nearly my cousin! | DING! My whole head went DING!
+fd.clock: It's full of BITS! And they're all HOLDING HANDS! | I've got a cog like that! It doesn't do anything! I love it!
+fd.cake: If it falls over, I'm RIGHT here. | It's in slices! It's ALREADY in bits! What a good food!
+fd.pot: I put a thing in it! It's a leaf! It's a leaf and a screw! | I've got a pot! I mean I AM one!
+fd.water: Drink up! I leaked some extra! | It's growing out of DIRT! See? JUNK!
+fd.ghast: {name}'s all dried out! Do we GLUE it? No? WATER? Just WATER? | Don't worry, {name}! I was worse than that!
+fd.note: Tink tonk! I can do that with my KNEE! | It's got a song stuck in it!
+fd.golem: Hi! You're metal bits! I'm OTHER bits! | He put my finger in a chest! He's so TIDY!
+fd.statue: He stopped. Can we have a turn at starting him? | I gave him a button. For when he gets up.
+fd.egg: Don't crack! I mean DO! I mean, when you're READY! | There's a somebody in there, and they've got to break something to come out! I'm so PROUD of them!
+fd.press: CLICK! Did something break? No? CLICK! | It goes in! And it comes OUT! It fixes ITSELF!

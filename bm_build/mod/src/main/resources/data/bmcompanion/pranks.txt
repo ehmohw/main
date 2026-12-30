@@ -372,3 +372,72 @@ pr.fake: I am {other}. I have two hats, and I love them equally. | Personal log 
 pr.cross: This entry is false. It has been retained for morale. | An unauthorized author. They dot their letters with hearts. I am not displeased.
 pr.pay: Retaliation complete, {other}. Shall we get lunch? | I planned that for thirty-one hours. It took four seconds. It was worth it.
 jk.off: I was not finished with that. I am permitted to not be finished. | You have stopped it. I had started to tap one foot. I had only just noticed.
+@emerson
+pr.eek: GOOD HEAVENS. ...My heart. Well done, {other}. My HEART. | I very nearly drew on you, {other}!
+pr.frame: I'm upside down. It's an improvement. | Somebody's hung me by the boots. I had a cousin that happened to.
+pr.back: What, a fish? On my BACK? ...I've been looking for ten minutes, {other}. | There's nothing there. Ha! I turned round four times.
+pr.copy: Is that how I walk, {other}? No wonder people move aside. | That's very good, {other}. More shoulder.
+pr.snow: Down the COLLAR, {other}! That's a hanging offense! | You've started something now, {other}!
+pr.did: Yes. It was me. I've waited years to be silly. | I'm sorry. I'm not. But I'm sorry.
+pr.fake: Today I, {other}, was very wise and handsome, and I washed up without being asked. | Dear diary. Everyone should be more like Emerson. Signed, {other}.
+pr.cross: I know that hand, {other}. You make your E's like a duck. | A forgery. A rather flattering one. Left in.
+pr.pay: That's us even, {other}. I was up half the night with it. | Never cross an old sailor, {other}. We've nothing but time and string.
+jk.off: Of course. Too loud? | Quiet's nice, too.
+@axel
+pr.eek: AAAH! ...{other}! I threw my SANDWICH! | You got me! My heart's doing a polka!
+pr.frame: I'm upside down! Is my crown on? It's on! Good crown! | Ha! Who did that? That's so GOOD!
+pr.back: Is it a leaf? It's always a leaf. ...There's NOTHING?! | Where? Where? Get it! ...Oh, you GOT me, {other}!
+pr.hey: {other}, don't move! There's a squirrel on your back! | Hey, {other}, you've got a "pat me" sign on! Can I?
+pr.copy: Is that ME? Do I really bounce like that, {other}? | You forgot the arms, {other}! Bigger arms!
+pr.snow: SNOW! BETRAYAL! {other}! | COLD! I hate it! Do it again!
+pr.did: It was me! I couldn't hold it in! IT WAS ME! | Was it funny? Tell me it was funny!
+pr.fake: Today I, {other}, realized that fall is the best season. All the others can go home. | I'm {other} and I love pie and I love raking and I think that Axel's really cool.
+pr.cross: {other}!!! I do NOT dot my i's with hearts! ...Anymore! | HEY. Good one, though.
+pr.pay: That's for before, {other}! Ha HA! | The harvest king never forgets! He forgot for a while! Then he REMEMBERED!
+jk.off: Aw, was it too stompy? | Okay! I'll just hum it!
+@gameboy
+pr.eek: JUMP SCARE! {other}! MY BATTERY FELL OUT! | AAAA! (it plays every noise it has, at once)
+pr.frame: SCREEN FLIPPED! WHO CHANGED MY ORIENTATION?! | UPSIDE DOWN MODE! HARD MODE!
+pr.back: MY BATTERY COVER? IS IT OPEN?! ...{other}! | THERE IS NOTHING! I SPUN 360! NO SCOPE!
+pr.copy: {other} IS PLAYING AS ME! | MIRROR MATCH! GOOD WADDLE, {other}!
+pr.snow: ICE ATTACK! FROM {other}! | FRIENDLY FIRE IS ON?!
+pr.did: PRANK! PRANK! PRANK! (confetti, six pixels) | YOU GOT PLAYED! THAT IS A PUN!
+pr.fake: LOG: I, {other}, HAVE NEVER BEATEN LEVEL ONE. SIGNED, {other}. | PLAYER {other} SAYS: THE GAMEBOY IS THE BEST SYSTEM.
+pr.cross: SAVE FILE TAMPERED WITH! SUSPECT: {other}! | NICE HACK, {other}. ROLLED BACK.
+pr.pay: REVENGE BONUS! TAKE THAT, {other}! | THE SCORE IS EVEN, {other}! REMATCH ANY TIME!
+jk.off: MUTED. OKAY. I WILL HUM IN MY HEAD. | YOU PRESSED STOP! VALID INPUT!
+@aristo
+pr.eek: Good GRIEF, {other}! I've swallowed my OLIVE! | I shrieked. I'll thank you to say that it was a baritone shriek.
+pr.frame: I'm UPSIDE DOWN. ...The jawline holds up, I must say. | Who's done this? It's treason. It's very GOOD treason.
+pr.back: On my BACK? Is it a stain? Is it a STAIN?! ...{other}. You beast. | There's nothing there. I took the whole coat off. There's NOTHING there.
+pr.hey: {other}, darling, don't turn round, but there's something on your back. It's got legs. | {other}. The back of you. I'm so sorry. I couldn't not say.
+pr.copy: Is that ME, {other}? You've got it! You've got the wrist! | {other}, I'm offended. Do the hair again.
+pr.snow: Down the back of the CRAVAT, {other}! That's a WAR! | {other}! I'll have you know that this hair is STRUCTURAL!
+pr.did: It was I! Cecil taught me! Blame Cecil! | Guilty! Gloriously!
+pr.fake: Dear diary. I, {other}, have again failed to be Aristocratus. I weep. | Today I looked at the prince's coat, and I felt poor. Yours, {other}.
+pr.cross: {other}! I'd NEVER write "gorgeous" with one R! | A forgery. The flattery's right. The spelling's a disgrace.
+pr.pay: We're square, {other}. A prince pays his debts. He's just learned to. | HA! That's for the last one, {other}!
+jk.off: I was swaying to that. | Silence. How... rural.
+@axiom
+pr.eek: ALERT. ALERT. ...IT IS {other}. THE WALL IS NOT FINE. | {other}. I NEARLY RESPONDED.
+pr.frame: MY IMAGE IS INVERTED. HAVE I ALWAYS HAD SO MANY LEGS? | WHICH WAY IS UP? SOMEBODY HAS CHANGED IT.
+pr.back: I CANNOT SEE MY BACK. I HAVE NEVER SEEN MY BACK. WHAT IS ON IT?! ...{other}. | THERE IS NOTHING. I ASKED FOUR PEOPLE.
+pr.copy: {other} IS WALKING LIKE ME. ACCURATE. ADD THE SQUEAK. | IMITATION DETECTED, {other}. HONORED.
+pr.snow: SNOW IN THE JOINT. {other} IS LAUGHING. LOGGED AS: WORTH IT. | {other} HAS FIRED UPON THE GUARD!
+pr.did: IT WAS ME. I HID BEHIND A PLANT. | PRANK: MINE. FIRST ONE. HOW WAS IT?
+pr.fake: ENTRY BY {other}. AXIOM IS VERY QUIET, AND NOT LIKE A TABLE AT ALL. | I, {other}, AM NOT AXIOM. THIS WAS WRITTEN BY {other}.
+pr.cross: {other}. YOU FORGOT THE CAPITALS. | FORGERY. WRONG INK. WRONG LEGS.
+pr.pay: RETALIATION COMPLETE, {other}. PROPORTIONATE. | WE ARE EVEN, {other}. I MEASURED.
+jk.off: MUSIC ENDED. I WILL CONTINUE TAPPING. ALONE. | SILENCE. ALSO GOOD FOR GUARDING.
+@patch
+pr.eek: AAA! (crash) ...{other}! That was GREAT! Now help me LOOK! | You scared me to PIECES, {other}! REALLY!
+pr.frame: I'm upside down! So THAT'S where my spoon is! | Leave it! I'm better that way up!
+pr.back: Is it a BIT? Did I put a bit on WRONG? ...There's nothing! {other}! There's NOTHING! | On my back? I'll take my back OFF and look!
+pr.hey: Hey, {other}! There's a thing on your back! It's me! It's my HAND! | {other}! You've dropped something! It's your whole BACK!
+pr.copy: {other}'s being ME! You've got to fall over MORE! | Do the clink, {other}! You forgot the CLINK!
+pr.snow: It's gone right THROUGH, {other}! It went in my ear and out my KNEE! | Snow in the teapot! {other}! COLD tea!
+pr.did: It was ME! I left my finger THERE, so you'd KNOW! | Hee hee! I'm so BAD! I'm part spoon, and ALL bad!
+pr.fake: HELLO I AM {other} AND I THINK PATCH SHOULD HAVE ALL THE SPOONS | dear book. today {other} (me) was very jealous of patchs elbow
+pr.cross: {other} WROTE IN MY BOOK. THEY SPELLED EVERYTHING RIGHT. THATS HOW I KNEW | THERES A JOKE IN HERE AND ITS NOT MINE. KEEPING IT
+pr.pay: HA! That's a broken for a broken, {other}! | We're stuck back together now, {other}!
+jk.off: Oh! Did it break? No? You just STOPPED it? You can DO that? | It's okay! I'll jingle!

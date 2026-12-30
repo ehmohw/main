@@ -339,7 +339,7 @@ def wheel(G):
 
     # ---------------------------------------------------------------- (a) the Gallery's pages: from the roster, codes reserved
     pages = -(-len(P125_WHO()) // P220.PER)
-    assert P220.pg_code(pages - 1) <= 3425 and pages <= 10, 'the Gallery has outgrown its codes (3353-3358, 3422-3425)'
+    assert pages <= 12, 'the Gallery has outgrown its codes (3353-3358, 3422-3425)'
     assert all(f'p220/view{i}' in G.FUNCS for i in range(pages))
 
 

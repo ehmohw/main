@@ -31,3 +31,9 @@ gem | fine | fine | castle | painting glazed_terracotta wool amethyst stained_gl
 pearl | like | hate | splash | chest barrel lantern emerald_block ender_chest | gold_nugget emerald cod leather_helmet
 keeper | hate | fine | stroll | loom wool cobweb carpet bed | string white_wool red_wool lead
 vexis | fine | fine | stroll | cartography flower_pot bell glass bookshelf | map compass dandelion spyglass cookie
+emerson | like | hate | guard | lantern lectern lodestone conduit campfire | nautilus_shell bread blue_orchid prismarine_shard lantern
+axel | like | hate | castle | pumpkin hay_block campfire leaf_litter composter | pumpkin apple orange_dye red_dye oak_sapling honeycomb
+gameboy | fine | hate | stroll | jukebox note_block redstone_lamp copper_bulb lever observer | redstone comparator repeater copper_ingot stone_button
+aristo | hate | hate | stroll | candle gold_block purple_carpet purple_wool lapis_block | sweet_berries glow_berries gold_nugget blue_dye purple_dye lilac
+axiom | like | fine | guard | iron_block copper_block anvil lodestone lightning_rod leaf_litter pumpkin | iron_ingot raw_iron raw_copper copper_ingot flint oak_leaves
+patch | fine | fine | castle | decorated_pot anvil loom grindstone stained_glass amethyst smithing_table | string brick flint gold_nugget honeycomb iron_nugget

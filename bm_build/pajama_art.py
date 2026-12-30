@@ -10,6 +10,7 @@ import matpaint as MP
 N = 32
 SETS = {     # who: (their models, the cloth, its trim, what's on it, the color of that)
     'emma': (('em',), '#ffc4de', '#fff4fa', 'star', '#ffffff'), 'celi': (('ce',), '#bfe2f7', '#f4fbff', 'flake', '#ffffff'), 'leo': (('le',), '#5d6349', '#3f4433', 'plain', '#5d6349'), 'demo': (('dm',), '#3d2f5c', '#b9a4e0', 'moon', '#d9c8ff'),
+    'axel': (('au',), '#e8903a', '#7a2418', 'leaf', '#ffe0a0'), 'aristo': (('hr',), '#4a3490', '#e8c86a', 'moon', '#d8c8ff'),      # (5.6; King Emerson's among the serious)
     'tul': (('tu',), '#f2f4f7', '#2f4a78', 'stripe', '#2f4a78'), 'dennis': (('dw',), '#a8372f', '#e9d2a8', 'plaid', '#3a2a2a'), 'ashur': (('as',), '#45353a', '#ff9a4a', 'flame', '#ff8a3a'), 'chef': (('cf',), '#fbf6ea', '#c8443a', 'check', '#d86a5c'),
     'neighbor': (('nb',), '#f6d774', '#4a4038', 'note', '#5a4a3a'), 'ava': (('av',), '#f7ecd6', '#d9b04a', 'dot', '#e2c57c'), 'pearlq': (('pq',), '#ff9f8c', '#fff2e6', 'anchor', '#fff2e6'), 'lightbringer': (('lb',), '#fffaf0', '#f0cc6a', 'sun', '#f4d27a'),
     'pearl': (('pmr', 'pm'), '#6a8fc8', '#f4d98a', 'stripe', '#8fb0e0'), 'keeper': (('kb',), '#d9c6f4', '#f4d98a', 'heart', '#f7a8cc'), 'cecil': (('cec2',), '#4a3a8c', '#f4d98a', 'star', '#f4d98a'), 'capshun': (('mz',), '#f4f4f0', '#30303a', 'stripe', '#8a8f9c'),
@@ -22,6 +23,7 @@ SETS = {     # who: (their models, the cloth, its trim, what's on it, the color 
 SERIOUS = ('tul', 'demo', 'kw', 'apo', 'omega', 'sovereign', 'lightbringer', 'chaos')
 for _w in SERIOUS: SETS.pop(_w, None)
 MARK = {     # (little pictures, 7 by 7)
+    'leaf': '...#...|.#.#.#.|.#####.|#######|.#####.|..###..|...#...',
     'star': '...#...|...#...|#######|.#####.|..###..|.##.##.|.#...#.', 'flake': '...#...|.#.#.#.|..###..|#######|..###..|.#.#.#.|...#...', 'moon': '..###..|.##....|##.....|##.....|##.....|.##...#|..####.', 'flame': '...#...|..##...|..##.#.|.#####.|.#####.|.##.##.|..###..',
     'note': '..####.|..#..#.|..#..#.|..#..#.|.##.##.|###.###|.#...#.', 'dot': '.......|..###..|.#####.|.#####.|.#####.|..###..|.......', 'anchor': '..###..|..#.#..|...#...|.#####.|#..#..#|##.#.##|..###..', 'sun': '#..#..#|.#...#.|..###..|#.###.#|..###..|.#...#.|#..#..#',
     'heart': '.##.##.|#######|#######|#######|.#####.|..###..|...#...', 'bolt': '...##..|..##...|.##....|.#####.|...##..|..##...|.##....', 'eye': '.......|..###..|.#...#.|#..#..#|.#...#.|..###..|.......', 'bone': '##...##|###.###|.#####.|...#...|.#####.|###.###|##...##', 'fish': '.......|..##..#|.####.#|#.#####|.####.#|..##..#|.......'}
@@ -72,7 +74,7 @@ def box(a, b, part='c', rot=None):
 
 def span(els): return [min(e['from'][i] for e in els) for i in range(3)] + [max(e['to'][i] for e in els) for i in range(3)]
 SKIN = re.compile(r'(skin|hand|face|hair|fur$|hide|belly|claw|ink|sk_|_r$|wing|horn|tail|scale|flat)')
-KEEP = {'emma': r'em2_skin', 'celi': r'ce_(skin|mitt)', 'leo': r'le_skin', 'demo': r'dm_(skin|glove)', 'tul': r'tu_(skin|glove)', 'dennis': r'dw_skin', 'ashur': r'as_(skin|ember|gem)', 'chef': r'cf_skin', 'neighbor': r'nb_(skin|band)', 'ava': r'av_(skin|glove)', 'pearlq': r'pq_skin', 'lightbringer': r'lb_(skin|hair)',
+KEEP = {'emerson': r'ek_(skin|boot)', 'axel': r'au_(skin|glove)', 'aristo': r'hr_(skin|glove)', 'emma': r'em2_skin', 'celi': r'ce_(skin|mitt)', 'leo': r'le_skin', 'demo': r'dm_(skin|glove)', 'tul': r'tu_(skin|glove)', 'dennis': r'dw_skin', 'ashur': r'as_(skin|ember|gem)', 'chef': r'cf_skin', 'neighbor': r'nb_(skin|band)', 'ava': r'av_(skin|glove)', 'pearlq': r'pq_skin', 'lightbringer': r'lb_(skin|hair)',
         'keeper': r'kb_(hand|skin|face|hair)', 'kw': r'kw_(hide|claw|spike|belly)', 'capshun': r'mz_', 'kettle': r'kt_'}
 
 
@@ -197,7 +199,8 @@ def bareheaded(A):
     """heads with nothing on them, and what was on them by itself (the owner: "Ensure bipedal followers with helmets and hats remove them before bed", "Ava and pearls crowns also come off at bed time. Allow them to physically
     set them down"): the Chef's toque, the queens' crowns. (Everybody else's: relax_art, and suit_*)"""
     crown = lambda t, e: re.search(r'_(gold|blue|violet|green)$', t) and e['from'][1] > 16.4
-    for pre, off, name in (('cf', lambda t, e: 'toque' in t or 'pleat' in t, 'toque'), ('av', crown, 'crown'), ('pq', crown, 'crown')):
+    regal = lambda t, e: bool(re.search(r'_(trim|gem|gem2|coat2|leaf[rgoy])$', t.replace('_reg', '').replace('_sea', '').replace('_frost', '').replace('_green', '').replace('_navy', '').replace('_vine', '').replace('_sh', '')))
+    for pre, off, name in (('ek', regal, 'crown'), ('au', regal, 'crown'), ('hr', regal, 'crown'), ('cf', lambda t, e: 'toque' in t or 'pleat' in t, 'toque'), ('av', crown, 'crown'), ('pq', crown, 'crown')):
         for f in glob.glob(A + f'models/item/{pre}_head*.json'):
             n = os.path.basename(f)[:-5]; m = json.load(open(f)); hat = [e for e in m['elements'] if any(off(t, e) for t in tex(m, e))]
             if not hat: continue

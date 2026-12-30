@@ -52,6 +52,12 @@ public final class Bond100 {
 		DEFS.put("lightbringer", new Def("Endless Torch", "minecraft:torch", 0xFFE08A, "A small piece of the morning.", "Right-click: place torches. Never runs out, and drops nothing when broken."));
 		DEFS.put("gem", new Def("Bottomless Palette", "bm:hl_gem", 0x8AF0B0, "(it's drawn a smile on the back!)", "Right-click wool, concrete, terracotta, glass, carpet or candles: change the color. Sneak: go back one."));
 		DEFS.put("sovereign", new Def("Sovereign's Signet", "bm:hl_sovereign", 0xC86AFF, "THE STORM KNEELS.", "Right-click: stop rain and thunder for 7 minutes."));
+		DEFS.put("emerson", new Def("Lantern of the Deep Gate", "bm:hl_emerson", 0x5AC8E0, "It was lit for whoever was out late.", "Right-click: breathe, see and swim fast underwater for 5 minutes."));
+		DEFS.put("axel", new Def("Harvest King's Basket", "bm:hl_axel", 0xF0902A, "There's always room for one more pumpkin.", "Right-click: pick and replant every ripe crop within 6 blocks."));
+		DEFS.put("gameboy", new Def("The Extra Life", "bm:hl_gameboy", 0xB8CC4A, "It only ever found one. It gave it to you.", "Carry it: once a day, it saves you from dying."));
+		DEFS.put("aristo", new Def("Letter of Good Standing", "bm:hl_aristo", 0x8A7AF0, "\"Be kind to this person. They were kind to me.\"", "Right-click: villagers treat you as a hero for 10 minutes. Works once per day."));
+		DEFS.put("axiom", new Def("Heart Magnet", "bm:hl_axiom", 0x4A92E0, "It points at whatever you've dropped.", "Right-click: pull every dropped item within 20 blocks to you."));
+		DEFS.put("patch", new Def("The Everything Drawer", "bm:hl_patch", 0xB070F0, "It rattles. That's how you know it's working.", "Right-click: open a crafting table anywhere. Sneak + right-click: a grindstone."));
 		DEFS.put("vexis", new Def("Vexis's Silver Key", "bm:hl_vexis", 0xA0FFB0, "It opens one door. The door is wherever you are.", "Right-click: open your Ender Chest anywhere."));
 		DEFS.put("fishy", new Def("Endless Redstone", "minecraft:redstone", 0xFF5A5A, "I say, it just keeps COMING!", "Right-click: place redstone dust. Never runs out, and drops nothing when broken."));
 		DEFS.put("bloo", new Def("Bounce Cushion", "bm:hl_bloo", 0x7AB0FF, "Sat on once. Sprang back.", "Right-click: bounce high, and land softly."));

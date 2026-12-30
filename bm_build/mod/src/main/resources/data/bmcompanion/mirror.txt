@@ -257,3 +257,51 @@ t.two: Two {other}s, and they're not even connected. They just happen to be alik
 o.new: {outfit}. I've never been given a thing that wasn't issued. ...Is it all right if I keep looking at it?
 o.again: I asked myself which one I'd like, and there was an ANSWER.
 o.off: Only me. I used to think that was too little to go out in.
+@emerson
+t.meet: Well! You've kept your hair. Good man. | Have you got them with you? Emma, and Ava? ...Good. Then you're all right.
+t.re: Stand up straight. They're watching us both. | I was about to say the very same thing.
+t.frame: He looks well. He looks at home. I'm glad for him. | Do I stand like that? No wonder my back hurts.
+t.two: {other}, twice. The kingdom would never survive it. | Two of {other}. Then that's two chairs.
+o.new: {outfit}. Emma laughed. It was a nice laugh, I think. | How's this? I feel ten years younger, and a little drafty.
+o.again: Ah, {outfit}. We've met. | This old thing. I've been waiting for an excuse.
+o.off: The old cloak. It knows where everything goes. | There. I can hear myself clank again.
+@axel
+t.meet: Is that... HI! Oh wow! You've got my FACE! Do you like pie? YOU LIKE PIE! | There's two of me! We could do a two-man hayride!
+t.re: I was about to say that! I was about to say THAT! | Has yours talked to Emma yet? ...Mine neither.
+t.frame: Aw, look how happy he is! That's ME! I'm happy! | Hi, small me! Nice frame!
+t.two: Two of {other}! That's twice the {other}! | Okay, which one of you two {other}s owes me an apple?
+o.new: Ta-da! {outfit}! Do I look kingly? Kinglier? | It's got POCKETS! {outfit} has POCKETS!
+o.again: The {outfit}! It's still got an acorn in it! | I missed this one!
+o.off: Back in the leaves! Ahh. Crunchy. | And we're back to me!
+@gameboy
+t.meet: LINK CABLE! LINK CABLE! WE CAN TRADE! | SAME MODEL! ARE YOU THE RED VERSION OR THE BLUE VERSION?!
+t.re: WANT TO SEE MY HIGH SCORES?! WANT TO SEE MINE?! | BATTLE MODE! ...HUG MODE!
+t.frame: BOX ART! THAT IS MY BOX ART! | I LOOK SO EXCITED ABOUT WHATEVER IS IN THE BOX!
+t.two: {other} AND {other}! CLONE FIGHT! NO? CLONE TEA! | TWO {other}S! THE SPRITE SHEET WORKED!
+o.new: {outfit}! UNLOCKED! | NEW PALETTE: {outfit}! HOW MANY COLORS?! SO MANY COLORS!
+o.again: {outfit}: LOADOUT TWO! | CLASSIC SKIN! {outfit}!
+o.off: DEFAULT SKIN! THE ORIGINAL! | BACK TO GRAY! GRAY IS ICONIC!
+@aristo
+t.meet: Finally, somebody worth talking to. | Oh, but you're EXQUISITE. Are you sorry yet? ...Me, too.
+t.re: After you. No. After ME. No... After you. We're improving! | Did yours forgive you, as well? ...Isn't it awful? Isn't it wonderful?
+t.frame: The frame's a little plain. The subject's divine. | There I am. Behind glass. I spent years in there, you know.
+t.two: Two of {other}! At last, a party! | {other}, and {other}. Which one of you is going to laugh at my joke?
+o.new: {outfit}. The world's not ready. I'm going out in it anyway. | Is it too much, {outfit}? Good.
+o.again: {outfit}, again! One's been SEEN in it! ...Well, let them see. | I've always said that {outfit} ages well. As I do.
+o.off: The old coat. I've been so many people today. | Myself again. It gets easier.
+@axiom
+t.meet: IDENTICAL UNIT. I BELIEVED THAT I WAS THE LAST. | WAS THERE A GATE WHERE YOU ARE FROM? ...DID IT HOLD?
+t.re: YOU ARE NOT THE LAST. NEITHER AM I. THIS IS THE BEST REPORT I HAVE EVER MADE. | YOUR LEFT KNEE ALSO SQUEAKS. BROTHER.
+t.frame: SMALL ME. GUARDING A FRAME. KEEP IT UP. | HE HAS NOT BLINKED. GOOD MAN.
+t.two: {other}: TWO OF THEM. DOUBLE THE GUARD. | ONE OF THESE {other}S IS A SPARE?
+o.new: NEW FINISH: {outfit}. CORROSION: SAME. CONFIDENCE: IMPROVED. | {outfit} APPLIED. HOW DO I GLEAM?
+o.again: {outfit}: RECOGNIZED BY MY OWN SHADOW. | THIS METAL AND I GET ALONG.
+o.off: BLUE STEEL. THE COLOR THEY POURED ME IN. | ORIGINAL PLATING. HELLO AGAIN, SCRATCHES.
+@patch
+t.meet: You've got MY spoon! No! You've got YOUR spoon! We've BOTH got a spoon! | Want to swap an arm? Just for today?
+t.re: What did YOU use to be? I was a LOT of cups! | If we both fall over, we'll never sort it OUT! LET'S!
+t.frame: Little me's got a little box! | Hi, me! Are you stuck? I'll JIGGLE it!
+t.two: There's two of {other}! Did you break in HALF? Did it WORK? | A spare {other}!
+o.new: I'm {outfit} now! All my bits had a MEETING! | {outfit}! Which bit's new? I can't tell! ALL of it!
+o.again: {outfit}! I found it in the drawer! With my foot! | This one still jingles right!
+o.off: I'm all my old bits again! Hello, spoon! | Ahh! That's my own dents!

@@ -226,3 +226,45 @@ g: You have left your post without clearance. I did not grant clearance. | This 
 b: There you are. The absence has been logged. ...Do not repeat it.
 s: You can be harmed again. I will stand a little nearer.
 m: You went silent, once, in front of me. I listened for you for a long time. I would like you to know that somebody did.
+@emerson
+c: You could make anything. Make it something kind. | I had that much power once. I was careful with it. Be careful.
+f: Come down where I can catch you. | Emma flies too. I've never once got used to it.
+s: Feet on the ground. That's better. | There you are. Same as the rest of us.
+g: Where... no. No. Not again. Where ARE you? | Everybody look. Spread out. Stay in sight of each other.
+b: THERE you are. ...Don't do that to me. I've been on the other side of that. | Oh, thank goodness. Come here.
+m: You vanished on me once. I haven't quite let you out of my sight since. Had you noticed?
+@axel
+c: You can just MAKE stuff? Make a pumpkin! Make it the size of a HOUSE! | Ooh, are you magic now? Don't get weird!
+f: You're FLYING! Is it windy? Is it GREAT? | Take me! Take me take me take me!
+s: You're regular again! Regular's great! | Welcome back to the dirt!
+g: Where'd... HEY! HEY, WHERE'D THEY GO?! | {you}? This is a joke, right? It's hide and seek? ...OLLY OLLY OXEN FREE!
+b: OH thank goodness! I checked every leaf! EVERY leaf! | Never do that again! ...Okay, but how'd you do it?
+m: You're not going to do the disappearing thing again, right? I had dreams.
+@gameboy
+c: YOU FOUND THE DEBUG MENU! | INFINITE EVERYTHING! NOW IT IS A SANDBOX!
+f: NOCLIP?! | YOU PRESSED JUMP TWICE! IT WORKED!
+s: BACK TO NORMAL DIFFICULTY! | HEARTS ARE BACK! HI, HEARTS!
+g: PLAYER ONE?! PLAYER ONE NOT FOUND! PLAYER ONE NOT FOUND! | THE CAMERA IS STILL HERE! WHERE IS THE CHARACTER?!
+b: PLAYER ONE FOUND! PLAYER ONE FOUND! DO NOT UNPLUG AGAIN! | I ALMOST DELETED... NO. I WOULD NEVER.
+m: LAST TIME YOU TURNED INVISIBLE AND I CRIED IN 8-BIT. JUST SO YOU KNOW.
+@aristo
+c: Unlimited everything? I had that. It isn't what you'd think. | Make something for somebody else. That's the trick of it. It took me forever.
+f: Show-off. | Come down! I refuse to talk to the bottom of a boot!
+s: Mortal again. It's so much better for the character. | Ah, you've rejoined the rest of us in the queue.
+g: What have you... WHERE have you... Somebody ring something! | They've been ABDUCTED! Without me!
+b: You came back. I'd started a speech. I'd have cried in it. | Oh, there. THERE. I was perfectly calm. Don't check.
+m: You vanished on me, a while ago. I've been vanished on before. I'd rather it didn't become a habit.
+@axiom
+c: YOU HAVE STOPPED REQUIRING MATERIALS. HOW? | YOU CANNOT BE HURT. I HAVE NOTHING TO DO. PLEASE BE CAREFUL ANYWAY.
+f: ALTITUDE. YOU ARE ABOVE MY REACH. I DO NOT LIKE "ABOVE MY REACH." | I WILL WALK BENEATH YOU. IN CASE.
+s: MORTAL AGAIN. GOOD. I HAVE A JOB AGAIN. | GRAVITY RESTORED. GUARD RESUMED.
+g: VISUAL LOST. AUDIO LOST. FRIEND LOST. SEARCHING. SEARCHING. SEARCHING. | THIS HAPPENED WITH THE KINGDOM. NOT AGAIN. NOT AGAIN.
+b: FOUND. FOUND. FOUND. ...DO NOT LEAVE MY SIGHT FOR ONE HOUR. | LOCATED. ALL ALARMS OFF. I HAD ALL OF THEM ON.
+m: ON A PREVIOUS OCCASION, YOU BECAME NOTHING. I HAVE SINCE PRACTICED LOOKING FOR NOTHING.
+@patch
+c: You can make things that were NEVER broken? Isn't that a bit sad? | Make me a hinge! Make me a HUNDRED hinges!
+f: You let go of the floor! It MISSED you! | Come down! If you fall, I can't do people!
+s: You can break again! ...Don't, though! | Back on the floor! The floor's NICE!
+g: You came apart, and I can't find ANY of the bits! | Nobody sweep! NOBODY SWEEP! They might be on the FLOOR!
+b: You're all THERE! I was looking under the RUG! | I only had one button of you! And it was MINE!
+m: You went to no-bits, that time. I didn't know that people could go to no-bits.

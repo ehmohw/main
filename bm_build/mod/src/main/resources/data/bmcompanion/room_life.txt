@@ -743,3 +743,137 @@ sn.out: I touched nothing. I thought about touching the small duck. | Departing.
 gp.hello: You are here. The formation is complete. ...I mean that I am glad. | We were exchanging stories. I have three. You are in all of them.
 gp.tale: I once held a line for nine days, and could not have told you why. I could tell you now. | {you} asked me what I wanted. I had to sit down. Nobody had ever put it as a question.
 gp.gos: {who} says that they do not like hugs. My readings say otherwise. | I was asked to keep a secret about {who}. I am keeping it. This is me, keeping it.
+@emerson
+ac.snack: Don't mind me. Kings have always eaten standing up in the kitchen. | One more. It'd only go stale.
+ac.read: I'm on the same page as yesterday. It's a very good page. | It's about a man who goes home. I've read the end four times.
+ac.tea: Proper tea. Ava's leaves. I was allowed to boil the water. | Sit down. There's another cup in it.
+ac.fit: Up. And... up. I can hear myself creaking. | Nobody look for a minute.
+ac.dance: One, two, three. One, two... I had it. | It's better with her. I'm just practicing for her.
+ac.loaf: I'm doing nothing at all. I'm getting better at it. | Five minutes. I've earned five minutes. I was gone for years.
+ac.train: A blade's like a promise. You see to it before you need it. | There's rust on that. There's rust on me.
+ac.fart: ...That was the chair. | A king does not... Ava, was that YOU? Ava's not here. Ah.
+jk.play: Something slow. Humor me. | Let's have a bit of music in the house.
+jk.love: Now, this one. This one I'd have danced to. | Turn it up. I don't care who's asleep. ...No, I do. Turn it halfway.
+jk.hate: Is it meant to sound like that? | It's very modern. I'm sure that it's my fault.
+bd.fight: You have it, {other}. No. I insist. No, I INSIST. | {other}, I outrank you, and I'm ordering you to take the bed.
+bd.floor: I've slept on a deck in a gale. This is a carpet. | It's good for the back. That's what I'll say in the morning.
+v.same: {other} has one the same as mine! We ought to form a club. | Ah, {other}'s got a fine eye. The same as my own.
+v.got: I've a {thing} of my own at last. Nobody carries it for me. | Look, there. My {thing}. I keep checking on it.
+bx.mine: Somebody's put things in my chest. How nice. Are they presents? | There's a pair of boots in there that aren't mine. They're welcome.
+sh.ad: It's a good shelf, that. It says that somebody lives here. | I dust it myself. I like to pick each thing up.
+sn.in: {other}'s out. I'll just mend that hinge while I'm here. | Nobody home. I'll leave the bread and go.
+sn.out: I didn't touch anything. I fixed one thing. | {other} keeps a kind house. You can tell by the chairs.
+gp.hello: {you}! Come in, there's room! There's always room! | Scoot over, everyone. That one's {you}'s.
+gp.tale: ...so I said, "Madam, I AM the king," and she said, "Then you'll know where the broom is." | ...and that's how your friend here came to owe a dolphin money.
+gp.gos: I'm told that {who}'s been up before dawn, practicing something. I think that's grand. | I won't hear a word against {who}. I'll hear a word FOR them.
+@axel
+ac.snack: Second breakfast! It's a law! I made it a law! | Mmf. (there's pie on his nose)
+ac.read: It's a book about soil. It's SO good. | "The fox said"... ha! Classic fox.
+ac.tea: Cider! It counts! | Pinkies up! That's how Emma does it!
+ac.fit: One, two, three, look, a bird! ...One, two... | Jumping jacks are just waving with your whole body!
+ac.dance: STOMP! Clap! STOMP! | Nobody's looking! This is the good part!
+ac.loaf: I'm lying in the sun patch. It moves, so I move. | Being king's mostly this. They don't tell you.
+ac.train: Swing! Lantern! Swing! ...Ow. Lantern. | Hya! I'm getting really good at missing!
+ac.fart: Was that... it was a pumpkin! It was the PUMPKIN! | (he looks round, and fans the air with a leaf)
+jk.play: This one's a stomper! | Music! Who needs music? WE need music!
+jk.love: Oh I LOVE this one! Is this new? It's old? I LOVE it! | This makes my leaves stand up!
+jk.hate: It's kind of... sad? For a song? Does it want a hug? | Could we have the one with the banjo?
+bd.fight: You take it, {other}! No, you! Rock paper leaf! | We can share! I'll sleep at the bottom! Like a cat!
+bd.floor: Floor's great! The floor's just a big bed! | It's like camping! It's exactly like camping!
+v.same: {other}! You've got my THING! We're thing twins! | We both have one! {other}! We've got to start a club!
+v.got: I got a {thing}! It's MINE! Come and look at it! | My very own {thing}! I named it!
+bx.mine: Somebody put stuff in my chest! Is it treasure? Is it for me? | There's things in here! I'm not looking! I looked!
+sh.ad: That shelf's looking good! That's a SHELF, that is! | I moved the acorn a little to the left. Perfect.
+sn.in: {other}? Hello? ...I'll leave a pumpkin so they know. | Nobody's here. Wow. {other} has so many pillows.
+sn.out: I only touched the pillows! | {other}'s place is so nice! I left a leaf! I left a few!
+gp.hello: {you}! You made it! We saved you the hay bale! | Everybody, it's {you}! Shout hi! HI!
+gp.tale: ...and THAT'S why you never put a goose in charge of the parade! | ...so I'm on the roof, right, in my socks, and the mayor's asleep in the wagon...
+gp.gos: Did you know that {who} makes up songs? In the bath? They're GOOD! | I think {who} likes somebody! It's not me! I checked!
+@gameboy
+ac.snack: CRUNCH! REDSTONE! SPICY! | HP WAS FULL. ATE IT ANYWAY.
+ac.fit: UP! DOWN! UP! DOWN! LEFT! RIGHT! ...WAIT, THAT IS A CODE! | TRAINING MONTAGE!
+ac.dance: DANCE PAD MODE! | LEFT ARROW! LEFT ARROW! SPIN!
+ac.loaf: IDLE. IDLE. IDLE. BLINK. | WAITING FOR INPUT. NO RUSH.
+ac.train: GRINDING FOR XP! | PRACTICING COMBOS! PRESS, PRESS, WHIFF!
+ac.fart: ...THAT WAS A SOUND TEST. | BZZRT. (it looks around) SOUND TEST!
+jk.play: JUKEBOX! MY BIG WOODEN COUSIN! | SOUNDTRACK: ENGAGED!
+jk.love: THIS TRACK! THIS TRACK SHOULD BE THE FINAL BOSS! | ADDING TO SOUND TEST MENU!
+jk.hate: SKIP? SKIP? IS THERE A SKIP? | THIS IS THE MUSIC FROM THE SEWER LEVEL.
+bd.fight: {other}! ONE SAVE POINT! TWO PLAYERS! | BED BATTLE! ROCK PAPER SCISSORS! I ONLY HAVE ROCK!
+bd.floor: FLOOR BED. RETRO. | I WILL SLEEP IN THE CHARGING DOCK. IT IS THE FLOOR.
+v.same: {other} HAS THE SAME ITEM! DUPLICATE! TRADE? NO! TWINS! | MATCHING SET, {other}! SET BONUS!
+v.got: MY {thing}! MINE! INVENTORY SLOT ONE! | {thing} GET! (it holds it over its head)
+bx.mine: SOMEBODY ELSE'S ITEMS ARE IN MY STORAGE! | MYSTERY LOOT! IN MY CHEST! IS IT AN EVENT?
+sh.ad: TROPHY SHELF! | LOOK AT ALL MY ACHIEVEMENTS! THAT ONE IS A ROCK!
+sn.in: {other} IS OFFLINE. EXPLORING THE MAP ANYWAY. | NOBODY HOME. CHECKING POTS. (IT DOES NOT BREAK THE POTS.)
+sn.out: SECRETS FOUND: 1! IT WAS A SOCK! | EXITING LEVEL!
+gp.hello: {you} JOINED THE LOBBY! | FULL PARTY! FULL PARTY!
+gp.tale: ...AND THEN IT ROLLED A ONE! ...THAT IS THE WHOLE STORY! | ...SO I SAID, "THAT IS NOT A DOOR, THAT IS A TEXTURE!" ...NOBODY? OKAY.
+gp.gos: RUMOR: IF YOU TALK TO {who} 100 TIMES, THEY GIVE YOU A BIKE. | {who} HAS A SECRET LEVEL. I CANNOT SAY WHERE. (IT IS THE CLOSET.)
+@aristo
+ac.snack: A little something, before the little something. | I got it out of the cupboard. By MYSELF.
+ac.read: There's a poor man in this one, and he's the HERO. Who knew? | I used to have these read to me. One misses the good bits.
+ac.tea: Milk SECOND. We're not savages. | I poured. For somebody ELSE. Look at my hand. It's steady as anything.
+ac.fit: I'm told that this keeps the waistcoat honest. | One. ...That's plenty.
+ac.dance: And step, and turn, and break a heart, and step. | One needs a partner. That chair will do. Madam.
+ac.loaf: I'm not idle. I'm decorative. | (he's draped over it, one hand trailing, like something spilled)
+ac.train: Keep the point up. Keep the chin up. Mostly the chin. | A sharp edge, a clean cuff. That's all I was ever taught.
+ac.fart: ...That was the upholstery. | One's ancestors would have blamed the dog. I haven't got a dog.
+jk.play: Something with violins. Nobody dies in it. | A little atmosphere.
+jk.love: Oh, this is DIVINE. Who wrote it? Are they alive? Can one MEET them? | I'm dancing on the inside. It's getting out.
+jk.hate: Is it broken? ...It's meant to be like that? | I've heard geese with better phrasing.
+bd.fight: {other}. I'm the elder. I'm the PRINCE. I'm... no. Take it. TAKE it, before I change my mind. | We'll toss for it, {other}. Heads, I win. Tails, I'm brave about it.
+bd.floor: The floor. Me. On the floor. I'm doing WONDERFULLY. | It's quite firm. One can feel one's soul.
+v.same: {other} has the very same one. We've both got excellent taste. Or neither. | You COPIED me, {other}! Good. I've arrived.
+v.got: I've acquired a {thing}. With my OWN taste. | My {thing}. Nobody inherited it. It's new. It's MINE.
+bx.mine: There are strange objects in my chest. Are they gifts? I'll be gracious. | Somebody's been at my chest, and left MORE in it. This never used to happen.
+sh.ad: I arranged that. By height, and then by how much I like them. | It's no gallery. But I can reach everything.
+sn.in: {other}'s out. I'll just see how the other half... oh. It's charming. | One doesn't pry. One admires, closely.
+sn.out: {other} has six spoons, and they're ALL different. Marvelous. | I left a note. It says, "Lovely." I signed it four times.
+gp.hello: {you}! We were just talking about you! All right, about ME! But fondly, about you! | Make way! Make way! It's {you}! Sit by the interesting one!
+gp.tale: ...and THAT is why one never proposes to a woman holding a trout. | ...so Cecil said, "Technically, your Grace, it's still a horse"...
+gp.gos: You didn't hear it from me. You DID hear it from me. {who} cries at weddings. | I'm told that {who} has a tattoo. I'm told that it's a potato.
+@axiom
+ac.snack: ONE INGOT. IT IS MY LUNCH. I HAVE NOT HAD LUNCH SINCE THE OLD KING. | CRUNCH. MINERAL. CRUNCH.
+ac.fit: LEG PRESS. ALL OF THEM ARE LEGS. | LIFTING MYSELF. SET ONE OF ONE.
+ac.dance: LEFT FRONT. RIGHT REAR. SPIN. THE LAMP HAS FALLEN. | NOBODY IS OBSERVING. DANCING.
+ac.loaf: RESTING. LOOKING LIKE A TABLE. ...DO NOT PUT THAT THERE. | OFF DUTY. FOR FOUR MINUTES.
+ac.train: CALIBRATING CLAW. CLAW: SHARP. | DRILL ONE: STAND. DRILL TWO: STAND HARDER.
+ac.fart: STEAM RELEASE. IT WAS STEAM. | PRESSURE NORMALIZED. NOBODY WAS HERE.
+jk.play: PLAYING A RECORD. I PLACED THE NEEDLE WITH THE SMALL CLAW. IT TOOK SIX MINUTES. | AUDIO: ENABLED.
+jk.love: THIS. THIS ONE. MY SHARD IS HUMMING ALONG. | REQUEST: PLAY IT UNTIL IT WEARS OUT.
+jk.hate: THIS IS THE SOUND THAT A HINGE MAKES BEFORE IT DIES. | IS THE MACHINE IN PAIN?
+bd.fight: {other}. TAKE THE BED. I WILL BE BESIDE IT. I WOULD BREAK IT. | BED CAPACITY: NOT ME.
+bd.floor: FLOOR: STRONGEST BED AVAILABLE. | I WILL FOLD UP HERE. STEP OVER ME.
+v.same: {other} POSSESSES THE SAME ITEM. WE ARE A MATCHED SET. | IDENTICAL EQUIPMENT, {other}. GOOD DISCIPLINE.
+v.got: I NOW OWN A {thing}. OWN. IT IS A NEW VERB FOR ME. | {thing}: MINE. GUARDED: TWICE.
+bx.mine: FOREIGN ITEMS IN MY CHEST. THREAT ASSESSMENT: THEY ARE SOCKS. | SOMEBODY HAS TRUSTED ME WITH THEIR THINGS. I ACCEPT.
+sh.ad: SHELF CONTENTS: UNCHANGED. EXCELLENT. | I LINED THEM UP. THEY ARE AT ATTENTION.
+sn.in: {other} IS OUT. I WILL GUARD THE ROOM UNTIL I LEAVE. | ROOM EMPTY. CHECKING FOR INTRUDERS. I MAY BE THE INTRUDER.
+sn.out: ALL SECURE. ONE VASE HAS MOVED. IT WAS MY HIP. | DEPARTING {other}'S POST.
+gp.hello: {you} HAS ARRIVED. PLEASE STAND, EVERYONE. PLEASE SIT, EVERYONE. | HELLO. WE HAVE SAVED YOU THE PLACE THAT IS NOT MY FOOT.
+gp.tale: ...AND THEN THE ENEMY SAID, "WHAT IS THAT?" AND I SAID, "HELLO." AND THEN THEY LEFT. | ...IT WAS A VERY LONG WINTER. I COUNTED ALL OF IT.
+gp.gos: {who} PRACTICES SPEECHES TO ME. I AM TOLD THAT I AM A GOOD AUDIENCE. | {who} TALKS TO THE CAT. THE CAT DOES NOT KEEP SECRETS. I HAVE WARNED THEM.
+@patch
+ac.snack: Crunch! It's a cookie! No! It's a TILE! | I had a nail! With JAM!
+ac.read: This one's got a page torn out! I've got to GUESS! | I like the pictures! And the corners!
+ac.tea: I AM the teapot! Pour me! | It goes in the top and I go all WARM!
+ac.fit: One! Two! ...Leg! Where'd my leg go? | I can touch my toes! They're over THERE!
+ac.dance: Jingle! Clonk! Jingle! Clonk! | My top half's doing a different one!
+ac.loaf: I'm being a heap! Heaps are RESTFUL! | Don't tidy me!
+ac.train: Fall down! Get up! Fall down! Get up FASTER! | Big Arm! WHAM! ...It's stuck in the wall!
+ac.fart: Pfft! That was my LID! | (one of its bits rolls quickly under the bed)
+jk.play: It goes ROUND! And there's people IN it! | Let's have the scratchy one!
+jk.love: THIS one! All my bits are doing the SAME thing! | It makes my glass hum! FEEL!
+jk.hate: That one makes my cracks itch! | It sounds like when somebody SWEEPS!
+bd.fight: You have the top, {other}! I'll go in the drawer! And the shoe! | Can we both? I can be VERY flat, {other}!
+bd.floor: The floor! My first ever HOUSE! | Everybody ends up on the floor! I just got here EARLY!
+v.same: {other}! We've got the same ONE! Did they use to be the same THING? | That's MY {other}'s! I mean, {other}'s got MY... we MATCH!
+v.got: I've got a {thing}! A whole ONE! What do I DO? | My own {thing}! I'm going to fix it! It's not broken! I'm going to fix it ANYWAY!
+bx.mine: Somebody left STUFF in my chest! Can I keep it? Is it THROWN AWAY? | There's things here that aren't me! ...Yet!
+sh.ad: Look at them all UP there! Not falling off! So BRAVE! | That's my shelf! I came OFF a shelf!
+sn.in: {other}? You in? Can I look at your broken things? | Ooh, {other} hasn't got ANY dust! Poor {other}!
+sn.out: I left a button on the pillow! So it's not empty! | I didn't break anything! I broke one thing! I fixed it! It's a DIFFERENT thing!
+gp.hello: {you}! Sit HERE! I'll move my leg! I'll move it over THERE! | It's {you}! Now we've got ALL the bits!
+gp.tale: ...and I said, "That's not my head, that's a CABBAGE!" And it WAS! | ...so I rolled down the whole stairs, and at the bottom I was a CHAIR!
+gp.gos: {who} mended a sock and hid it! They're GOOD at it! They're one of US! | I found {who}'s old letter in the bin! I didn't read it! I put it BACK! In their pocket!

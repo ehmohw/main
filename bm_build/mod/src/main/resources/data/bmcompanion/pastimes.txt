@@ -200,3 +200,50 @@ og.fireflies: Go easy with them. It's hard work, being that bright and that smal
 @sovereign
 og.picnic: THERE IS AN ANT. IT KNEELS. IT MAY STAY.
 og.snowman: IT RESEMBLES ME. IT IS TOO CHEERFUL.
+@emerson
+og.constellations: The Anchor. The Loaf. The Lady Who's Late. ...I named that one for my wife. | Follow the bright one down, and that's the way home. It always is.
+og.fireflies: Cup your hands. Now let it go. That's the best bit. | They used to come right up to the castle glass.
+og.skip: Flat stone. Flick of the wrist. ...Seven! | Emma's got the arm for it. She gets that from me. She gets everything else from Ava.
+og.tales: So there we were, no rudder, and the cook had fallen in love with a walrus... | I'll tell it as it happened. Mostly.
+og.boats: She's a good ship. She's a leaf, but she's a good one. | Every ship ought to have a name. This is the Emma the Second.
+og.picnic: I've brought enough for a garrison. | Sit wherever you like. There's no top of the table on a blanket.
+og.castle: Leave a gate. Always leave a gate. | The moat's the easy part. It's who you let across it.
+@axel
+og.constellations: That's the Big Rake! And that's the Goose Who Was King! | Do they have stars in fall? They're the same ones? ...Good.
+og.fireflies: They're like tiny lanterns with somewhere to be! | One landed on my crown! Don't move! Nobody move! I'M A LAMP!
+og.leaves: THIS IS IT! THIS IS THE BIG ONE! CANNONBALL! | You can't just jump. You've got to rake it, and LOOK at it, and then you jump.
+og.petals: They're like leaves, but shy! | Pink ones! In the SPRING! What a world!
+og.picnic: I packed apples, apple bread, apple butter, and an apple! | Best part's the ants. They're so excited to be there.
+og.forage: Mushroom! Good one! ...Not that one. Never that one. | You learn the woods with your nose first.
+og.hide: Nobody ever finds me in the fall. Everywhere else, I'm terrible at this. | (a bush giggles)
+og.kite: UP! UP! Run! RUN! | It's a leaf on a string! It's a REALLY big leaf on a string!
+og.busk: This one's called "Rake." It's about a rake! | If you clap on the two, a goose will come. I'm serious.
+@gameboy
+og.constellations: LINE 'EM UP! FOUR IN A ROW! THEY DID NOT DISAPPEAR! | HIGH SCORE, WRITTEN IN STARS!
+og.fireflies: COLLECT 10! ...THEN LET 10 GO! | PARTICLE EFFECTS! LIVE!
+og.tag: IT! YOU ARE IT! RUN! | WAKA WAKA WAKA!
+og.dodge: DODGE! ROLL! I CANNOT ROLL! I AM A RECTANGLE! | BULLET HELL! WITH A BALL!
+og.hide: CAMOUFLAGE: I AM A VERY SMALL REFRIGERATOR. | FOUND: 0. HIDING: EXCELLENT. BEEPING: ALSO.
+og.skate: ICE PHYSICS! NOBODY LIKES THEM! I LOVE THEM! | WHEEEEE! WALL! WHEEEEE! WALL!
+@aristo
+og.constellations: That's the Spoon. That's the Larger Spoon. I was never listening. | If you squint, that one's my profile.
+og.picnic: One sits ON the food, or beside it? | Ants! They're carrying off the cheese! ...They're very ORGANIZED about it.
+og.tales: So there I stood, in front of the ambassador, with no trousers, and I said... | It's all true. I've only improved the parts that needed it.
+og.garden: I planted that. It's a stick. Give it TIME. | Mud, under the nails! I've got mud under the nails! Look!
+og.duel: En garde! And do mind the face! | A hit! A very palpable... ow. On me. On ME.
+og.petals: Pink, all over the shoulders. I couldn't have paid for it. | They come down for anybody. How democratic.
+og.busk: A coin! They THREW me a COIN! I've earned a COIN! | Any requests? That aren't "stop"?
+@axiom
+og.constellations: STAR FORMATION: HOLDING. | THAT GROUP IS SHAPED LIKE A GATE. I LOOK FOR IT.
+og.fireflies: SMALL LIGHTS. NO WEAPONS. LET THEM PASS. | ONE IS INSIDE MY EYE. IT IS A NICE COLOR. IT MAY STAY.
+og.leaves: LEAVES. LEAVES. LEAVES. LEAVES. | STANDING IN THE PILE. DO NOT DISTURB ME. EVER.
+og.hide: I HAVE HIDDEN. I AM BEHIND A SAPLING. | FOUND AGAIN. HOW?
+og.snowman: SNOW UNIT ASSEMBLED. HE HAS THE NIGHT SHIFT. | I SALUTED HIM. HIS ARM FELL OFF.
+@patch
+og.constellations: That bunch is a spoon! That bunch is me! That bunch is a spoon AGAIN! | You just draw lines between the broken bits, and it's a PICTURE!
+og.fireflies: One got INSIDE me! I'm a LANTERN! LOOK! | Glowy bits! And they FLY!
+og.shells: This one's got a hole! It goes on a STRING! It's telling you what it WANTS! | I found a leg! It's a crab's! He wants it BACK!
+og.dodge: HA! You got my arm! That doesn't COUNT! I wasn't in it! | (it falls to pieces, and the ball goes right through)
+og.hide: You'll never find me! I'm in SIX places! | Found my foot! That's only one point!
+og.snowman: I gave him my nose! He LOOKS good! I'll ask for it back in the spring!
+og.dig: BITS! In the GROUND! It's FULL of them! | Somebody buried a pot! It's my GRANDMA!

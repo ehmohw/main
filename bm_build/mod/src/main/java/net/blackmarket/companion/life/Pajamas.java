@@ -37,7 +37,8 @@ public final class Pajamas {
 	/** 4.4, the owner: "Ensure bipedal followers with helmets and hats remove them before bed. Democratus can remove his hood. Cecil cannot", "Ava and pearls crowns also come off at bed time. Allow them to physically set them down, as
 	 *  many followers already so with their clothes": pajamas or none, whatever's locked. Off, and set down by it - on a chest or a table within reach, or on the floor - and picked up again when it's up and about. Never on
 	 *  anybody who's lying down. Whose, and what it looks like put down, and how high its middle is then (model units) */
-	private static final Map<String, String> HATS = Map.of("leo", "suit_le_head", "tul", "suit_tu_head", "demo", "suit_dm_hood", "dennis", "suit_dw_helm", "neighbor", "suit_nb_beret", "pearl", "suit_pmr_hat", "chef", "suit_cf_toque", "ava", "suit_av_crown", "pearlq", "suit_pq_crown");
+	private static final Map<String, String> HATS = Map.ofEntries(Map.entry("leo", "suit_le_head"), Map.entry("tul", "suit_tu_head"), Map.entry("demo", "suit_dm_hood"), Map.entry("dennis", "suit_dw_helm"), Map.entry("neighbor", "suit_nb_beret"), Map.entry("pearl", "suit_pmr_hat"), Map.entry("chef", "suit_cf_toque"), Map.entry("ava", "suit_av_crown"), Map.entry("pearlq", "suit_pq_crown"),
+		Map.entry("emerson", "suit_ek_crown"), Map.entry("axel", "suit_au_crown"), Map.entry("aristo", "suit_hr_crown"));
 	private static final java.util.Set<TamableAnimal> SENT = java.util.Collections.newSetFromMap(new WeakHashMap<>());
 	private static final Map<TamableAnimal, Boolean> BARE = new WeakHashMap<>();
 	private static final Map<TamableAnimal, Props.Prop> DOWN = new WeakHashMap<>();
@@ -65,7 +66,7 @@ public final class Pajamas {
 				Props.Prop p = Seat.prop(level, at.add(0, rise(HATS.get(st.r.key)) * 0.85, 0), f.yBodyRot + 20, Props.stack("bm:" + HATS.get(st.r.key)));
 				if (p != null) { p.landed = true; Seat.turn(p.e, new org.joml.Quaternionf(), 0.85f, 0); DOWN.put(f, p); }
 			}
-			Life.at(f, "playsound minecraft:item.armor.equip_" + (switch (st.r.key) { case "leo", "dennis" -> "iron"; case "ava", "pearlq" -> "gold"; default -> "leather"; }) + " neutral @a[distance=..10] ~ ~ ~ 0.6 " + (off ? "0.8" : "1.2"));
+			Life.at(f, "playsound minecraft:item.armor.equip_" + (switch (st.r.key) { case "leo", "dennis" -> "iron"; case "ava", "pearlq", "emerson", "axel", "aristo" -> "gold"; default -> "leather"; }) + " neutral @a[distance=..10] ~ ~ ~ 0.6 " + (off ? "0.8" : "1.2"));
 			net.blackmarket.companion.body.Regalia.now(f);
 			return true;
 		});

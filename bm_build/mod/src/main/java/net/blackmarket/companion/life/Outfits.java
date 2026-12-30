@@ -124,6 +124,7 @@ public final class Outfits {
 	/** (Accessories) there's something on its head already: a cowboy hat, a crown, that mask */
 	static boolean hatted(TamableAnimal f) { String s = WORN.getOrDefault(f, ""); return (s.equals("ws") || FREE.contains(s) || RETRO.contains(s) && !s.equals("g4") || s.equals("mu") || (s.equals("su") || s.equals("au") || s.equals("wi") || s.equals("co")) && Life.STATES.get(f) instanceof Life.S st && st.r.key.equals("leo") || s.equals("qu") || s.equals("pd") || s.equals("at") || s.equals("st") || s.equals("pi")) && !Pajamas.on(f); }
 	static List<String> of(String key) { String p = PRE.get(key); List<String> l = new ArrayList<>(); if (p != null) for (String s : ALL) if (Seat.has("fit_" + s + "_" + p + "_body")) l.add(s); return l; }
+	static String wearing(TamableAnimal f) { return f == null ? "" : WORN.getOrDefault(f, ""); }
 	static String name(String s) { return NAME.getOrDefault(s, s); }
 	/** in one of them, now (and not in its pajamas, nor in a form that has none) */
 	public static boolean on(Entity f) { return f instanceof TamableAnimal t && !WORN.getOrDefault(t, "").isEmpty() && !Pajamas.on(f) && Seat.part(t, "body") instanceof Display.ItemDisplay d && !cut(d, WORN.get(t), "fit_").isEmpty(); }

@@ -31,3 +31,9 @@ gdoodle | gold_nugget*7 egg*3 feather*3 | gold_ingot*3 golden_carrot*3 bm:token*
 gem | pink_dye*4 blue_dye*4 yellow_dye*4 paper*4 | amethyst_shard*8 painting*2 lapis_lazuli*8
 keeper | string*6 white_wool*4 red_dye*3 | lead*2 name_tag*1 bm:token*1
 vexis | cookie*2 dandelion*3 redstone*6 stone*8 | iron_ingot*4 quartz*8 bm:token*1
+emerson | cooked_salmon*4 bread*4 lantern*1 | golden_apple*1 prismarine_crystals*6 bm:token*1
+axel | apple*6 pumpkin_pie*2 sweet_berries*8 cookie*4 | golden_apple*1 pumpkin*8 honey_bottle*2
+gameboy | redstone*8 copper_ingot*4 cookie*4 | diamond*1 redstone_block*2 bm:token*1
+aristo | sweet_berries*8 gold_nugget*9 cookie*4 cake*1 | gold_ingot*4 golden_apple*1 bm:token*1
+axiom | raw_iron*6 raw_copper*8 coal*8 | iron_block*1 diamond*1 raw_gold*4
+patch | string*4 brick*6 gold_nugget*9 flint*4 | gold_ingot*4 amethyst_shard*8 bm:token*1

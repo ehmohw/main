@@ -172,3 +172,21 @@ x.gear: *o* ! ! | (it draws a big gold frame round you)
 x.gear: That's got a great many threads on it. All sorts of hands. Now yours. | It's been waiting for you a good while. I'd felt it tugging.
 @vexis
 x.gear: There is only one of those. ONE. I find that I feel a kinship. | I have no record of that. How wonderful to have no record of it.
+@emerson
+w.off: I'm here. I'm here. ...I thought that I heard the bell. | No. Put it away, please. I've lost enough time.
+w.see: {other}'s asleep on {their} feet. Be gentle about waking {them}. | {Their} eyes are open, but {they're} not in. Bring {them} back, would you?
+@axel
+w.off: Bwuh! I'm up! Did I miss the hayride? | Swingy thing... shiny... no! NO! Hah! Leaf brain wins!
+w.see: {other}? Helloooo? {They're} smiling at a wall. Should we get {them} a chair? | Is {other} okay? {They} said "yes" to everything I asked! I asked for a goat!
+@gameboy
+w.off: REBOOTED! NICE TRY, SWINGY CIRCLE! | HYPNOSIS RESISTED! HIGH WISDOM STAT!
+w.see: {other} IS STUCK ON THE LOADING SCREEN. SHOULD WE BLOW ON {them}? | {other}? NPC MODE? {They're} JUST STANDING THERE!
+@aristo
+w.off: I was NOT asleep. I was... gone. I don't like gone. Put it away. | Nice try. I've been bored by experts.
+w.see: {other}'s gone quite blank. I've known {them} to do it at dinner, but not standing up. | Somebody fetch {other} back. {They're} smiling at a doorknob.
+@axiom
+w.off: PENDULUM IGNORED. I HAVE WATCHED A GATE FOR NINETY YEARS. | HYPNOSIS FAILED. EYE TWO IS A LITTLE DIZZY.
+w.see: {other} IS UNRESPONSIVE. GUARDING {them} UNTIL {they} RETURN. | {other}: EYES OPEN. NOBODY ON WATCH. I WILL TAKE THE WATCH.
+@patch
+w.off: My eye's a BUTTON! It doesn't work on BUTTONS! | Swing... swing... ooh! Can I have the CHAIN?
+w.see: {other}'s stopped! Is there a KEY? Do you wind {them} UP? | {other}'s gone all "nobody in the pot." Should I tap {them}?

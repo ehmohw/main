@@ -43,6 +43,7 @@ public final class Front {
 		a.add(b("Settings", 0x9AD0FF, "Chatter, particles, forms and returning items.", 3));
 		if (room(p, i.key()) != null) a.add(b("Room", 0xB8E0A0, "Open " + name + "'s room menu.", 4));
 		if (Heirlooms.lost(p, i.key())) a.add(b("Replace lost heirloom", 0xFFE066, "Ask " + name + " for another heirloom. Works once per day.", 6));
+		if (i.key().equals("axiom")) a.add(Axiom.front());
 		a.add(b("Send home", 0xD0A8A8, "Send " + name + " home.", 5));
 		p.openDialog(Holder.direct(new MultiActionDialog(new CommonDialogData(Component.literal(name).withColor(i.color()), Optional.empty(), true, false, DialogAction.CLOSE, List.of(new PlainMessage(Component.literal(line(p, i.key())).withColor(0xD8D8D8), 300)), List.of()), a,
 			Optional.of(new ActionButton(new CommonButtonData(Component.literal("Close"), 150), Optional.empty())), 2)));

@@ -456,7 +456,7 @@ final class Holidays {
 		// (the wreath they used to put in a frame: the owner, "The wreaths go on doors")
 		if (now.equals("xmas") && !l.h.starred && !l.h.decked.isEmpty()) { l.h.starred = true; Rooms.dirty = true; if (Hobbies.has(lv, l, "hx")) { Hobbies.drop(lv, l, "hx"); Hobbies.keep(lv, l, "bm:home_star", "The Star", "hx", "Up till January."); } }
 		Trimmings.keep(lv, l, ups);
-		if (l.host != null && (costumes() && !Outfits.hatted(l.host) || Week.masked(l) || party(l) && !Outfits.hatted(l.host))) dress(lv, l, d); else if (d.hat != null) { d.hat.discard(); d.hat = null; d.bone = null; }
+		if (l.host != null && (Week.masked(l) || party(l) && !Outfits.hatted(l.host))      /* (5.6, the owner: the blocks worn on their heads were "a bit too clunky"; the real costumes are Outfits') */) dress(lv, l, d); else if (d.hat != null) { d.hat.discard(); d.hat = null; d.bone = null; }
 	}
 	static void tick(MinecraftServer s) {
 		for (net.minecraft.world.entity.Entity e : net.blackmarket.companion.body.Present.watched(HIT)) if (stands().stream().noneMatch(x -> x.d.hit == e)) e.discard();      // (left by a crash)
@@ -489,9 +489,6 @@ final class Holidays {
 		return false;
 	}
 
-	/** "witch=a witch": what it's going as */
-	private static String[] as(String key) { String w = Dangers.word(key, "hd.as"); return w == null ? null : w.split("=", 2); }
-
 	/** (a hat for the day itself: nobody has one on in bed) */
 	private static boolean party(Rooms.Live l) { return up(l).contains("birthday") && (Town.birthday(l.r.key) == 0 || forced.equals("birthday")) && !(Life.STATES.get(l.host) instanceof Life.S st && st.lying != 0); }
 	/** on its head, and drawn there by the client in the head's own pose, as a Champion's regalia is (Bodies.boneTag, ClientBodies.wear) */
@@ -501,7 +498,7 @@ final class Holidays {
 		if (d.hat != null && !d.hat.done && d.hat.e != null && !d.hat.e.isRemoved() && d.bone != null && !d.bone.isRemoved()) return;
 		if (d.hat != null) d.hat.discard();
 		d.hat = null; d.bone = null;
-		String[] as = Week.masked(l) ? new String[] { "bm:home_facemask", "a mask" } : party(l) && !costumes() ? new String[] { "bm:home_partyhat", "a party hat" } : Outfits.hatted(l.host) ? null : as(l.r.key);      // (5.4: dressed from head to foot already)
+		String[] as = Week.masked(l) ? new String[] { "bm:home_facemask", "a mask" } : new String[] { "bm:home_partyhat", "a party hat" };
 		String role = !(st.r.j.get("bones") instanceof com.google.gson.JsonObject b) || !b.has("head") || b.get("head").isJsonNull() ? "head" : b.get("head").getAsString();
 		Display.ItemDisplay head = Seat.part(l.host, role);
 		float[][] boxes = head == null || as == null ? null : Geom.boxesOf(head);
@@ -557,8 +554,8 @@ final class Holidays {
 	private static boolean in(Rooms.Live l, ServerPlayer p) { return l.scan.cells.contains(p.blockPosition()) || l.scan.cells.contains(p.blockPosition().above()); }
 
 	static boolean boo(ServerPlayer p, Rooms.Live l, Life.S st) {
-		String[] as = as(l.r.key); String line = Dangers.word(l.r.key, "hd.boo");
-		if (as == null || line == null || !Words.say(p, l.host, Rooms.with(line, "{costume}", as[1]), Chatter.Kind.ANSWER, "happy", "spread")) return false;
+		String line = Outfits.wearing(l.host).equals("ha") ? Dangers.word(l.r.key, "fx.ha") : null;                  // (5.6: only whoever has a real costume on has one to show)
+		if (line == null || !Words.say(p, l.host, line, Chatter.Kind.ANSWER, "happy", "spread")) return false;
 		st.lookId = p.getId(); st.lookUntil = Life.now + 100;
 		return true;
 	}

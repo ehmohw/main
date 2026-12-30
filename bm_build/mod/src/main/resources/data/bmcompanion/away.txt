@@ -688,3 +688,129 @@ bc.resist: Shields. I have missed shields.
 bc.jump: Local gravity has become optional. Delightful.
 bc.strength: I could open an airlock by hand. I have wanted to do that since I was small.
 bc.regen: Hull integrity is rising. I do not HAVE a hull. How does it know?
+@emerson
+hm.wake: Hm? I'm awake. I was listening with my eyes shut. | Is everyone all right? ...Good. Good. Then so am I.
+hm.back: You're home. I can stop listening for the gate. | There you are. Everything held together. I saw to it.
+aw.1: You're a long way off. Take your time. | I know that look. I've worn it at a good many windows.
+aw.2: I'd like you to blink for me. Just the once. | I'm not worried. I'm standing very close, and not worried.
+aw.poke: (he puts one hand on your shoulder, and leaves it there) | Friend? The tide's come in twice.
+aw.back: There. Welcome back. Was it anywhere nice? | You needn't explain. I'm only glad.
+th.snow: Ha! Right in the crown. Well aimed. | You realize that I'm honor-bound to answer that.
+th.egg: ...I have been egged. By a friend. Nobody would ever have dared. | That's breakfast, I suppose.
+th.ice: Cold, and well thrown. My compliments. | I felt that one in the armor.
+go.web: Stand still. The spider wants you to struggle. | A cloak is a poor thing to wear in here.
+go.sand: They're holding on to my boots. Poor souls. | Slowly. One foot, and then the other. We've time.
+bc.off: A light that nobody has lit. I don't like to leave one of those. | It wants iron, and gold, and somebody to come home to it.
+bc.on: You could see that from the sea. That's what they're for. | Somebody's always looking for a light like that.
+bc.speed: My knees haven't felt like this in twenty years. | I could keep up with Emma. Nearly.
+bc.haste: Good. There's a great deal of mending to do. | My hands have remembered what they're for.
+bc.resist: I should like to have had this for everybody. | Let them come. Nobody behind me will feel it.
+bc.jump: ...I don't believe that kings hop. | Down. Set me down. Thank you.
+bc.strength: Careful with the door handles. I've just had one off. | I'd rather not need it. I'm glad to have it.
+bc.regen: That's warm. That's like somebody's hand on your back. | Rest in it a while. I'll wait.
+@axel
+hm.wake: Mm... is it harvest? ...It's YOU! Hi! | Five more leaves... minutes. I said minutes.
+hm.back: You're back! You're back! I made cider! | Hi! Hi! How was it? Sit! Tell me everything!
+aw.1: Helloooo? Is there a bird? Are we looking at a bird? | You've got a leaf on you. That's me. Sorry.
+aw.2: Okay, that's a really long time. Do you want a snack? Blink if you want a snack. | I'll just stand here too, then. In solidarity.
+aw.poke: Boop. With a leaf. | Tag! ...You're it! ...You're still it!
+aw.food: Pie? It's right here. It's right under your nose. Smell that? | I'm going to put it in your hand and close your fingers, okay?
+aw.throw: Acorn! Sorry! Had to check! | Leaf attack! Fwoosh!
+aw.back: There you are! I was about to rake you! | You're back! Did you go somewhere good in there?
+th.snow: BRRR! Okay! Okay! I've got a whole pile of leaves and I know how to use it! | Right in the scarf!
+th.egg: That's an egg! In my HAIR! | Omelette attack!
+th.ice: OW! Cold! COLD! It's down my back! | You wouldn't do that to a king! ...You would!
+go.web: Ack! It's in my crown! Get it off, get it off! | Spiders love me. I don't know why. I'm mostly leaf.
+go.sand: Something's got my foot! Something's got BOTH my feet! | It's sad, this sand. Can sand be sad?
+bc.off: It isn't on? Can I be the one who lights it? | We've got one at home, but it's a really big pumpkin.
+bc.on: WHOA. That's the biggest lantern I've ever seen! | Do you think that Emma can see this from her place?
+bc.speed: WHEEE! I'm a leaf in a gale! | Can't stop! Don't want to!
+bc.haste: Give me a rake! Give me ANY rake! | I could stack the whole woodpile!
+bc.resist: Bonk me! Go on! Nothing! | I feel like an oak! I'm usually more of a sapling!
+bc.jump: BOING! I can see my HOUSE! | Boing! Crown! Got it! Boing!
+bc.strength: I just picked up the wrong end of a cow. It's fine. The cow's fine. | Pumpkin toss! Record distance! Who's watching?!
+bc.regen: Mmm. It's like cider, but on the inside. | It's like sitting next to a stove. Everywhere.
+@gameboy
+hm.wake: ...BOOT SEQUENCE... LOGO... PING! HELLO! | WHO PRESSED START?
+hm.back: PLAYER ONE HAS RETURNED! | WELCOME BACK! YOUR SAVE FILE IS SAFE! I SAT ON IT!
+aw.1: ...ARE WE PAUSED? | IDLE ANIMATION DETECTED.
+aw.2: PLAYER ONE? CONTROLLER DISCONNECTED? | SCREEN SAVER ENGAGED. (a tiny square bounces across it)
+aw.poke: (it pushes your A button. You haven't got one. It pushes where one would be) | PRESS ANY KEY. PRESS ANY YOU.
+aw.throw: PEW! PIXEL! | TEST SHOT! NO DAMAGE! PEW!
+aw.back: UNPAUSED! | CONNECTION RESTORED! HI!
+th.snow: ICE LEVEL! ICE LEVEL! | HIT! -1! ...SNOWBALL IS SUPER EFFECTIVE!
+th.egg: PROJECTILE: BREAKFAST! | EGG ON SCREEN! LITERALLY!
+th.ice: SLIPPERY! SLIPPERY! I ONLY HAVE FOUR DIRECTIONS! | CRITICAL HIT! BRRR!
+go.web: MOVEMENT SPEED: ZERO! | STUCK IN GEOMETRY!
+go.sand: SLOW TILES. EVERY GAME HAS THEM. NOBODY LIKES THEM. | WHO PUT A FACE ON THE FLOOR TEXTURE?
+bc.off: BIG LAMP. MISSING: QUEST ITEMS. | THIS CHECKPOINT IS INACTIVE!
+bc.on: SAVE POINT! | IT IS THE BEAM THAT MEANS "GO HERE"!
+bc.speed: TURBO! TURBO! TURBO! | GOTTA GO QUITE FAST!
+bc.haste: DOUBLE CLICK SPEED! | RAPID FIRE ENABLED!
+bc.resist: ARMOR UP! | I HAVE BEEN PATCHED!
+bc.jump: BOING! (it makes the noise for it, too) | DOUBLE JUMP! ...IT WAS ONE JUMP. IT FELT LIKE TWO!
+bc.strength: ATTACK UP! ATTACK UP! | I HAVE THE STAR! YOU KNOW THE ONE!
+bc.regen: HEARTS REFILLING! DING! DING! DING! | FAIRY FOUNTAIN!
+@aristo
+hm.wake: Mmh. Draw the curtains. No. The OTHER way. | I was in the middle of being adored. Never mind. What is it?
+hm.back: You're back. I was about to become concerned. It's very aging. | Ah! Finally, somebody to notice my hair.
+aw.1: Are you posing? You've chosen a poor angle. | I'll wait. I'm excellent at being waited for. This is new.
+aw.2: I once stood that still for a portrait. It took nine days, and a sandwich. | Say something. Insult me, even.
+aw.poke: (he taps you, once, with one gloved finger) | Hello? I'm being ignored. ME.
+aw.food: Grape? They're very good. I've bitten the seeds out. ...I haven't. | Eat something. You look like a statue of somebody poor.
+aw.throw: (a balled-up letter bounces off your nose) That was from my accountant. | I'm throwing a grape. It's the last polite one.
+aw.back: Ah. The lights are on. Lovely. | You left me with my own thoughts. Never do that.
+th.snow: In the CRAVAT! | I shall have satisfaction! And a towel!
+th.egg: Do you know what this coat COST? ...No. Neither do I, as it happens. | An egg. How agricultural.
+th.ice: I am WOUNDED. Socially. | Cold! How dare it be cold at me!
+go.web: It's in the hair. Nobody breathe. It's in the HAIR. | Unhand me! ...Un-whatever-you-have me!
+go.sand: Something has me by the boot. They're suede! | I'm being clung to by the poor. ...I suppose that I'd earned that.
+bc.off: A tower with no light in it. I know several people like that. | Somebody start this. I'll stand by, looking important.
+bc.on: Now THAT is an entrance. | Subtle? No. Good.
+bc.speed: One doesn't run. One arrives sooner. | How brisk. My coattails can't keep up.
+bc.haste: I've done four things today! FOUR! | Is this what it's like, being useful? It's quite moreish.
+bc.resist: Indestructible, at last. I always acted as though I were. | Do scratch the paint. Try.
+bc.jump: I bounded. Did anybody see me bound? | Boing. ...I'll deny it.
+bc.strength: I've opened a jar! | Careful. I'm dangerous AND beautiful.
+bc.regen: Ah. Like a long bath, taken by somebody else on your behalf. | My complexion adores this.
+@axiom
+hm.wake: ONLINE. ONLINE. I WAS NOT OFFLINE. | EYES ONE THROUGH FOUR: OPEN. HELLO.
+hm.back: THE FRIEND HAS RETURNED. COUNT COMPLETE. | YOU WERE GONE FOR SOME TIME. I STOOD WHERE YOU LEFT.
+aw.1: YOU ARE ALSO STANDING. EXCELLENT. WE ARE BOTH STANDING. | TARGET STATIONARY. TARGET IS A FRIEND. NO ACTION.
+aw.2: YOU HAVE BEEN STILL LONGER THAN I HAVE. THIS IS MY SKILL. | QUERY: ARE YOU GUARDING SOMETHING? MAY I HELP?
+aw.poke: (one enormous claw, very slowly, taps the ground beside you) | NUDGE. FORCE USED: 0.01 PERCENT.
+aw.back: MOTION DETECTED. RELIEF DETECTED. IN ME. | YOU MOVED FIRST. I WIN.
+th.snow: IMPACT: SOFT. TEMPERATURE: LOW. INTENT: PLAYFUL. ALLOWED. | SNOW HAS ENTERED MY HINGE.
+th.egg: IT HAS COOKED. MY PLATING IS WARM. IT HAS COOKED. | PROJECTILE CONTAINED BREAKFAST.
+th.ice: ICE. THE NATURAL ENEMY OF THE KNEE. | HIT CONFIRMED. DAMAGE: NONE. SURPRISE: SOME.
+go.web: WEB DETECTED. I WALKED THROUGH IT. I APOLOGIZED TO THE SPIDER. | ADHESIVE. UNDIGNIFIED.
+go.sand: THE GROUND IS HOLDING MY FEET. ALL FOUR. IT HAS MANY HANDS. | SOFT GROUND AND I DO NOT AGREE.
+bc.off: BEACON: UNPOWERED. I UNDERSTAND THIS FEELING. | IT WAITS FOR SOMEBODY TO GIVE IT A PURPOSE. I RECOMMEND A FRIEND.
+bc.on: SIGNAL: STRONG. I CAN SEE IT WITH MY EYES CLOSED. | IT IS SAYING "HERE". OVER AND OVER. I LIKE IT.
+bc.speed: VELOCITY: ALARMING. I DO NOT STOP QUICKLY. PLEASE MOVE. | I AM A FAST BUILDING.
+bc.haste: ACTUATORS: EAGER. | FOUR CLAWS. EIGHT TASKS. DONE.
+bc.resist: I WAS ALREADY THIS. IT IS PLEASANT TO HAVE COMPANY. | PLATING OVER PLATING.
+bc.jump: NO. NO. I AM IN THE AIR. NO. (the ground shakes) | JUMP COMPLETE. CRATER LOGGED.
+bc.strength: I HAVE PICKED UP A TREE. I WAS ONLY LEANING. | FORCE LIMITS: PLEASE STAND BACK.
+bc.regen: SCRATCHES: CLOSING. ONE OF THEM WAS NINETY YEARS OLD. I WILL MISS IT. | REPAIR WITHOUT TOOLS. REMARKABLE.
+@patch
+hm.wake: Wha! Who's holding my ear? Oh, it's me! | I'm up! Most of me's up! That leg's still asleep!
+hm.back: You're BACK! Did you bring anything BROKEN? | I waited in a pile! By the door!
+aw.1: Are you stuck? Did a bit of you stop? | I know this one! You're being a VASE!
+aw.2: You've gone all still. Did you crack? Where? I've got GOLD! | I'm going to jingle till you move! Jingle! Jingle!
+aw.poke: (tink. tink. It's checking you for chips) | Tap tap! Anyone in the pot?
+aw.throw: (it throws you its hand. The hand waves) | Catch my elbow! ...You didn't catch my elbow!
+aw.back: You WORK! You still WORK! | Phew! I thought I'd have to glue you!
+th.snow: BRRR! It's in all my cracks! It's in EVERY crack! | Hee! I'm a snow globe!
+th.egg: It BROKE! On ME! It's one of us now! | Can I keep the shell? The shell's the good bit!
+th.ice: TINK! That chipped me! ...It looks GOOD! | Cold shards! I've got those!
+go.web: I'm tied together! It's helping! | Ooh! Free string!
+go.sand: It's trying to keep my foot! I NEED that foot! Mostly! | There's sad faces down there. Do they want a spoon?
+bc.off: It's not broken! It just never got STARTED! | Big lamp's empty. I know. I was, too.
+bc.on: Look how far it goes! Did somebody lose the TOP of it? | My glass bits love it! Look! Rainbows! On EVERYBODY!
+bc.speed: My legs are going at DIFFERENT speeds! | WHEEE! Was that my arm? I'll get it on the way back!
+bc.haste: Glue glue glue glue DONE! | I fixed four things! One of them wasn't broken! It is now!
+bc.resist: Drop me! Go ON! Off something HIGH! | I went "clonk," and nothing came off!
+bc.jump: I jumped, and my bottom half jumped AFTER! | BOING-jingle! BOING-jingle!
+bc.strength: I picked up a cow! The cow was surprised! | Big Arm's EXTRA big!
+bc.regen: My cracks are all warm! | It's like when somebody finds the piece that you were missing!

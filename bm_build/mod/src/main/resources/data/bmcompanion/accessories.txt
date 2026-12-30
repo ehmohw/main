@@ -63,3 +63,15 @@ ac.on: (the Gem chimes happily and flashes a sparkling ^-^!) | (it twirls in mid
 ac.on: Oh, how dear! It sits just right, doesn't it? | A lovely stitch in our story, dear. I'll wear it gladly.
 @vexis
 ac.on: Aesthetic upgrade: accepted. Comfort index: surprisingly high. | I find that I like how this looks. Thank you.
+@emerson
+ac.on: Does it suit an old man? Be honest. ...Be kind, then. | I'll wear it with more pride than the crown.
+@axel
+ac.on: Ooh! Does it come in orange? | I love it! I'm never taking it off! Except for baths!
+@gameboy
+ac.on: EQUIPPED! +5 CHARM! | COSMETIC ITEM! NO STATS! BEST KIND!
+@aristo
+ac.on: On anybody else, it would be a mistake. | Mm. Yes. A mirror. Quickly.
+@axiom
+ac.on: ORNAMENT: ATTACHED. INTIMIDATION: REDUCED. MORALE: INCREASED. | IS THIS ARMOR? NO. IT IS A GIFT. I HAVE FILED IT ABOVE ARMOR.
+@patch
+ac.on: Is it for me or for a BIT of me? | It's stuck on! I've only got one glue, and it's LOVE!

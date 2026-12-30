@@ -153,3 +153,27 @@ last: I've never once seen that end well, and I have seen how everything ends.
 scold: Stop. That was an unkindness, and nobody ordered you to do it. That makes it WORSE. | I have commanded cruelty. It has a sound. You are making it.
 oh: It was smaller than you. We always chose the ones that were smaller. Please do not. | That was a someone. I have only just learned to tell. How is it that you forgot?
 last: I ended whole worlds, and I am trying to be sorry. What is YOUR plan?
+@emerson
+scold: You'll not lay a hand on them again. I'm asking kindly. It's the last time that I will be. | Apologize. Not to me.
+oh: Don't. That never did a thing to you. | What did it do? ...Nothing. That's right. Come away.
+last: Then we'll disagree, and you'll still have a place at supper. | I've time. I'll be here when you've thought about it.
+@axel
+scold: HEY! We do NOT do that! Say sorry! | That's my FRIEND! You can't just hit my FRIEND!
+oh: Oh no, don't! It was just standing there! | Hey... hey, that one wasn't hurting anybody.
+last: I still think that you're nice underneath! I'm going to keep saying it!
+@gameboy
+scold: FRIENDLY FIRE! PENALTY! | YOU HIT PLAYER ONE! MINUS ONE MILLION POINTS!
+oh: THAT WAS A NEUTRAL NPC! | NO POINTS FOR THAT. NO POINTS. NEGATIVE POINTS.
+last: YOU CAN CHANGE SIDES. THERE IS ALWAYS A SECRET ENDING FOR IT.
+@aristo
+scold: You'll keep your hands to yourself. I've been murdered by a professional; you're not frightening. | I was cruel before you were BORN. It's tacky. Stop it.
+oh: Oh, don't. It isn't sport, if they can't answer back. I'm the expert. | It was just standing there. So were they all, you know. Just standing there.
+last: I was exactly like you. Look how it turned out. ...Precisely.
+@axiom
+scold: YOU HAVE STRUCK A PROTECTED PERSON. STEP BACK. I WILL SAY IT ONCE. | THAT ONE IS ON MY LIST. YOU DO NOT WANT TO BE ON THE OTHER LIST.
+oh: IT WAS NOT A THREAT. I WOULD HAVE TOLD YOU. | HARMLESS. IT WAS HARMLESS.
+last: I WAS BUILT TO FRIGHTEN. I DECIDED OTHERWISE. YOU MAY ALSO DECIDE.
+@patch
+scold: HEY! You broke somebody, and you're not going to FIX them! That's the only BAD kind! | Say sorry! Then get some GLUE!
+oh: Don't break that one! That one doesn't go BACK! | It's a WHOLE one! Leave it WHOLE!
+last: I've got a gap right here! It's you-shaped! For when you stop being horrible!
