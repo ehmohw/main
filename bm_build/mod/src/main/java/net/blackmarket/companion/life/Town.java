@@ -435,7 +435,7 @@ final class Town {
 			case "kin" -> { boolean y = false; for (Life.S x : all) if (Life.free(x)) { Match.kin(x, p); y = true; } yield y; }
 			case "sockrun" -> SockRun.now(p, home) != null;   // [feet]
 			case "tread" -> { boolean y = false; for (Rooms.Live l : home) y |= Rack.walked(l); yield y; }   // [feet]
-			case "shade" -> { boolean y = false; for (Rooms.Live l : home) if (l.r.key.equals("shadow")) y |= Shade.go(lv, l); yield y; }
+			case "shade" -> { boolean y = false; for (Rooms.Live l : List.copyOf(Rooms.LIVE.values())) if (l.host != null && l.r.key.equals("shadow")) y |= Shade.go(lv, l); yield y; }
 			case "dirty" -> { boolean y = false; for (Rooms.Live l : home) y |= Footwear.older(l); yield y; }   // [feet]
 			case "socks", "tidysocks" -> { boolean y = false; for (Rooms.Live l : home) y |= what.equals("socks") ? Footwear.change(lv, l) : Footwear.tidies(l); yield y; }   // [feet]
 			case "trim", "grow" -> { boolean y = false; for (Rooms.Live l : home) y |= what.equals("trim") ? RoomShoes.trims(l) : RoomShoes.longer(l); yield y; }   // [feet]

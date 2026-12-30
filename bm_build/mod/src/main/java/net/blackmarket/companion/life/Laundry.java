@@ -93,6 +93,12 @@ public final class Laundry {
 			if (Footwear.grime(id.substring(0, u), id.substring(u + 1)) < 2 || Rooms.rnd(3) != 0) continue;
 			e.getValue().since = RoomShoes.time(); ch = true; if (l != null) Barefoot.redress(l.host);
 		}
+		// (and, the owner: "Followers can also wash shoes on their own, with or without a cauldron")
+		for (String full : List.copyOf(RoomShoes.data.tread.keySet())) {
+			int u = full.lastIndexOf('|'); if (u < 0) continue; String id = full.substring(0, u), kind = full.substring(u + 1); if (out.contains(id) || Rack.mud(id, kind) < 1 || Rack.away(id, kind) || Rooms.rnd(3) != 0) continue; Rooms.Live l = home.get(id);
+			if (l != null && (!(l.host.level() instanceof ServerLevel lv) || l.scan == null || Town.sink(lv, l) != null && Rack.mud(id, kind) > 1 || !Trips.unseen(lv, l.host.position()) || RoomShoes.shelves(lv, l).stream().anyMatch(b -> !Trips.unseen(lv, Vec3.atCenterOf(b))))) continue;
+			Rack.clean(full); if (l != null) Barefoot.reshoe(l.host);
+		}
 		for (var e : RoomShoes.data.basket.entrySet()) {
 			String[] w = e.getKey().split(" "); BlockPos b = new BlockPos(Integer.parseInt(w[1]), Integer.parseInt(w[2]), Integer.parseInt(w[3])); boolean busy = false;
 			for (ServerLevel lv : Life.server.getAllLevels()) if (lv.dimension().identifier().toString().equals(w[0]) && !Trips.unseen(lv, Vec3.atCenterOf(b))) busy = true;
