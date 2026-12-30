@@ -48,17 +48,48 @@ def shirt(im, a, b):
     return q
 
 
-def cube(p, uv, grow=0.0, tw=64, th=64, mirror=False):
+def cube(p, uv, grow=0.0, tw=64, th=64, mirror=False, at=None, size=None):
     """(from, to, uv by face) of one box of the sheet: a player's layout, front to the north"""
-    (x, y, z), _, (w, h, d) = BOX[p]; u, v = uv; K, L = 16 / tw, 16 / th; f = lambda a, b, c, e: [a * K, b * L, c * K, e * L]
+    (x, y, z), _, (w, h, d) = BOX[p]; (x, y, z), (w, h, d) = at or (x, y, z), size or (w, h, d); u, v = uv; K, L = 16 / tw, 16 / th; f = lambda a, b, c, e: [a * K, b * L, c * K, e * L]
     q = {'north': f(u + d, v + d, u + d + w, v + d + h), 'east': f(u, v + d, u + d, v + d + h), 'west': f(u + d + w, v + d, u + d + w + d, v + d + h), 'south': f(u + 2 * d + w, v + d, u + 2 * d + 2 * w, v + d + h), 'up': f(u + d + w, v + d, u + d, v), 'down': f(u + d + 2 * w, v + d, u + d + w, v)}
     if mirror: q = {k: [a[2], a[1], a[0], a[3]] for k, a in q.items()}; q['east'], q['west'] = q['west'], q['east']
     return (x - grow, y - grow, z - grow), (x + w + grow, y + h + grow, z + d + grow), q
 
 
+def lefts(im):
+    """a sheet from before a left limb had its own (a zombie's): its left's its right, turned round"""
+    im = im.copy()
+    for (u, v), (a, b) in (((40, 16), (32, 48)), ((0, 16), (16, 48))):
+        if im.crop((a, b, a + 16, b + 16)).getextrema()[3][1]: continue
+        q = im.crop((u, v, u + 16, v + 16)); m = Image.new('RGBA', (16, 16)); f = lambda x, y, t: m.paste(q.crop((x, y, x + 4, y + (12 if y else 4))).transpose(0), (t, y)); f(4, 4, 4); f(12, 4, 12); f(0, 4, 8); f(8, 4, 0); f(4, 0, 4); f(8, 0, 8); im.paste(m, (a, b))
+    return im
+
+
+BONES = ('skeleton', 'stray', 'bogged', 'wither')           # (their limbs are two across, and theirs alone: LIMB, off their own sheet)
+LIMB = {'armr': ((4, 12, -1), (40, 16)), 'arml': ((-6, 12, -1), (40, 16)), 'legr': ((1, 0, -1.1), (0, 16)), 'legl': ((-3, 0, -1.1), (0, 16))}
+
+
+def boned(im, over=None):
+    """a skeleton's sheet, 64 by 32, on a square one: head and body where a player's are, its limbs as they are (thin() reads them there); over: a stray's rags, or a bogged one's moss - on its body's and its head's second layer, and its limbs' own (32 lower)"""
+    b = Image.new('RGBA', (64, 64)); b.paste(im.crop((0, 0, 64, 32)), (0, 0))
+    if over is not None:
+        o = over.crop((0, 0, 32, 16)); b.paste(o, (32, 0), o); q = over.crop((0, 16, 64, 32)); b.paste(q, (0, 32), q)
+    return b
+
+
+def skins():
+    """what else he can go as, at his own page (life/Steve.SKINS): the owner's words were "allow the Alex skin as an option", "an extra skin", "a zombie and skeleton skin", "any other mob that fits the player model 1:1". {name: sheet}"""
+    e = lambda n: jar('entity/' + n + '.png') if 'player' in n or 'skeleton/' in n and 'parched' not in n else lefts(jar('entity/' + n + '.png'))
+    def out(a, b): q = a.copy(); [q.paste(b.crop(x), (y0, y1), b.crop(x)) for x, (y0, y1) in (((0, 0, 32, 16), (32, 0)), ((16, 16, 40, 32), (16, 32)), ((40, 16, 56, 32), (40, 32)), ((32, 48, 48, 64), (48, 48)), ((0, 16, 16, 32), (0, 32)), ((16, 48, 32, 64), (0, 48)))]; return q
+    d = {n: e('player/wide/' + n) for n in ('alex', 'ari', 'efe', 'kai', 'makena', 'noor', 'sunny', 'zuri')}
+    d.update(suit=wide(Image.open(os.path.join(HERE, 'vendor', 'steve_owner_skin.png')).convert('RGBA')), zombie=e('zombie/zombie'), husk=e('zombie/husk'), drowned=out(e('zombie/drowned'), e('zombie/drowned_outer_layer')), frostbite=out(e('zombie/frostbite'), e('zombie/frostbite_outer_layer')),
+             skeleton=boned(e('skeleton/skeleton')), stray=boned(e('skeleton/stray'), e('skeleton/stray_overlay')), bogged=boned(e('skeleton/bogged'), e('skeleton/bogged_overlay')), parched=e('skeleton/parched'), wither=boned(e('skeleton/wither_skeleton')))
+    return d
+
+
 def sheets():
-    st = jar('entity/player/wide/steve.png'); al = wide(jar('entity/player/slim/alex.png')); ow = wide(Image.open(os.path.join(HERE, 'vendor', 'steve_owner_skin.png')).convert('RGBA'))
-    return {'': st, '_alex': al, '_own': ow, '_red': shirt(st, (200, 60, 50), (70, 60, 60)), '_sh': shirt(st, (244, 214, 96), (250, 250, 250))}
+    st = jar('entity/player/wide/steve.png')
+    return {'': st, '_red': shirt(st, (200, 60, 50), (70, 60, 60)), '_grn': shirt(st, (90, 170, 70), (90, 70, 50)), '_blk': shirt(st, (62, 62, 74), (40, 40, 46)), '_sh': shirt(st, (244, 214, 96), (250, 250, 250)), **{'_s' + k: v for k, v in skins().items()}}
 
 
 SH = sheets()
@@ -73,6 +104,22 @@ for p in BOX:
     t = 'FACE' if p == 'head' else 'legs' if p.startswith('leg') else 'top'
     for uv, g in ((BOX[p][1], 0.0), (OVER[p], .5 if p == 'head' else .25)):
         a, b, q = cube(p, uv, g); B(p, a, b, t, uv=q)
+
+
+_models = R.models
+def models():
+    """(a skeleton's limbs, in place of a player's, in its own skins' models; and with nothing over them but what it has of its own)"""
+    from fol5_kit import el
+    out = _models()
+    for b in BONES:
+        for p, (at, uv) in LIMB.items():
+            n = f'sv_{p}_s{b}'; tx, _ = out[n]; t = next(k for k in tx if k != 'particle'); pv = PIVOT[p]; els = []
+            for v, g in ((uv, 0.0), ((uv[0], uv[1] + 16), .25)):
+                if v[1] > 16 and SH['_s' + b].crop((v[0], v[1], v[0] + 8, v[1] + 14)).getextrema()[3][1] == 0: continue
+                f0, t0, q = cube(p, v, g, at=at, size=(2, 12, 2), mirror=p in ('arml', 'legl')); els.append({'from': [round(8 + f0[i] - pv[i], 3) for i in range(3)], 'to': [round(8 + t0[i] - pv[i], 3) for i in range(3)], 'faces': {f: {'uv': [round(z, 4) for z in w], 'texture': '#' + t} for f, w in q.items()}})
+            out[n] = (tx, els)
+    return out
+R.models = models
 
 
 def P(lift=0.0, **kw): return R.ground(kw, lift)

@@ -20,13 +20,16 @@ OURS = 'data/bm/function'
 def kept(b, src): r = os.path.relpath(b, src).replace(os.sep, '/'); return r == OURS or r.startswith(OURS + '/')
 
 
-def zipdir(src, dst, extra=()):
+def zipdir(src, dst, extra=(), fit=({}, {})):
+    moved, text = fit                                     # (5.6: atlas_fit's plan)
     with zipfile.ZipFile(dst, 'w') as z:
         for base, dirs, files in sorted(os.walk(src)):
             if kept(base, src): continue
             dirs.sort()
             for f in sorted(files):
-                p = os.path.join(base, f); add(z, p, os.path.relpath(p, src))
+                p = os.path.join(base, f); arc = os.path.relpath(p, src)
+                if arc in text: zi = zipfile.ZipInfo(arc, date_time=(2026, 1, 1, 0, 0, 0)); zi.compress_type = zipfile.ZIP_DEFLATED; zi.external_attr = 0o644 << 16; z.writestr(zi, text[arc]); continue
+                if moved.get(arc, arc) is not None: add(z, p, moved.get(arc, arc))
         for p, arc in extra: add(z, p, arc)
 
 
@@ -68,12 +71,13 @@ for f in os.listdir(dist):
     elif f.startswith('BlackMarket_'): shutil.rmtree(_p)          # (an earlier send's bundle folder; other folders - music - stay)
 if _keep: print('unchanged, kept:', ', '.join(_keep))
 if 'BlackMarket_DP.zip' not in _keep: zipdir(root + '/out_p2/BlackMarket_DP', dist + '/BlackMarket_DP.zip', [(root + '/README.md', 'README.md'), (root + '/README_PHASE2.md', 'README_DUNGEONS.md')])
-if 'BlackMarket_RP.zip' not in _keep: zipdir(root + '/out_p2/BlackMarket_RP', dist + '/BlackMarket_RP.zip')
+if 'BlackMarket_RP.zip' not in _keep: zipdir(root + '/out_p2/BlackMarket_RP', dist + '/BlackMarket_RP.zip', fit=__import__('atlas_fit').plan(root + '/out_p2/BlackMarket_RP'))
 open(dist + '/SHA1.txt', 'w').write(f"BlackMarket_RP.zip  {sha(dist + '/BlackMarket_RP.zip')}\n")
 for f in ('README.md', 'README_PHASE2.md'): shutil.copy(f'{root}/{f}', f'{dist}/{f}')
 for _pk in ('BlackMarket_DP', 'BlackMarket_RP'):               # (and the zips hold every file of it)
     _n = sum(len(fs) for _b, _d, fs in os.walk(f'{root}/out_p2/{_pk}') if not kept(_b, f'{root}/out_p2/{_pk}'))
     _z = len([i for i in zipfile.ZipFile(f'{dist}/{_pk}.zip').infolist() if not i.filename.startswith('README')])
+    if _pk == 'BlackMarket_RP': _n -= sum(1 for k, v in __import__('atlas_fit').plan(root + '/out_p2/BlackMarket_RP', True)[0].items() if v is None and os.path.exists(f'{root}/out_p2/{_pk}/{k}'))
     assert _z == _n, f'{_pk}.zip holds {_z} files, the build {_n}'
 # (3.2h) THE COMPANION MOD: one jar carrying the two zips just written (mod/build.gradle reads them from dist), named for the version
 import re as _re, subprocess as _sp

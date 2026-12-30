@@ -135,10 +135,16 @@ public final class Axiom {
 		for (Life.S st : List.copyOf(Life.STATES.values())) {
 			if (!st.r.key.equals("axiom") || !st.f.isAlive() || !(st.f.level() instanceof ServerLevel lv) || !(st.f.getOwner() instanceof ServerPlayer p)) continue;
 			At a = at(st.f);
-			if (st.f.getFirstPassenger() == p || p.getVehicle() == st.f) steer(p, st.f, lv, a);
+			boolean up = p.getVehicle() == st.f; seat(st.f, up); if (up) steer(p, st.f, lv, a);
 			if (Life.now % 4 == 0) take(p, st.f, lv, a);
 			fight(p, st.f, lv, a);
 		}
+	}
+	private static final Identifier SEAT = Identifier.fromNamespaceAndPath("bm", "axiom_seat");
+	/** (its host is a wolf's size, and you'd sit inside it: taller while you're up there, so that you're on its roof) */
+	private static void seat(TamableAnimal f, boolean up) {
+		var a = f.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.SCALE); if (a == null || a.hasModifier(SEAT) == up) return;
+		if (up) a.addTransientModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(SEAT, 0.68, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_BASE)); else a.removeModifier(SEAT);
 	}
 	static boolean ridden(Entity f) { for (Entity e : f.getPassengers()) if (e instanceof ServerPlayer) return true; return false; }
 	private static void ride(ServerPlayer p, TamableAnimal f) {
