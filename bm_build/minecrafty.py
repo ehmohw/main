@@ -362,6 +362,45 @@ def mount(rp):
         g = (n % 9) * .003
         for q, sg in (('from', -1), ('to', 1)): x, y, z = e[q]; e[q] = [round(8 + (x - 8) * k + sg * g, 3), round(1.2 + (y - 8) * k + sg * g, 3), round(8 + (z - 8) * k + sg * g, 3)]
     old['textures'] = dict(t='bm:block/bk_mount', particle='bm:block/bk_mount'); old['elements'] = j['elements']; json.dump(old, open(M, 'w'), separators=(',', ':')); return 1
+def knights(rp):
+    """the Statue's new armor on every knight there is: the Dread's and the Vorn's, standing and awake (the owner: "are they pixel consistent for both vorn and hollow varieties?": they weren't). And the bone, the hems and the lit lines as fine as the plates"""
+    import numpy as np; T = f'{rp}/assets/bm/textures/block/'; M = f'{rp}/assets/bm/models/item/'; mine = RA.statue(); new = set(); lum = lambda a: a[..., :3] @ np.array([.3, .59, .11])
+    arr = lambda t: np.asarray(Image.open(T + t + '.png').convert('RGBA')).astype(float)
+    for fam in ('hk_h', 'kn_dl', 'kn_ds', 'kn_vl', 'kn_vs'):
+        for q in ('plate', 'iron', 'dark', 'trim', 'cloth'):
+            t = f'{fam}_{q}'
+            if fam == 'hk_h' or not os.path.exists(T + t + '.png'): continue
+            a = np.asarray(mine[f'hk_h_{q}'].convert('RGBA')).astype(float); b = arr(t); c = b[b[..., 3] > 99][:, :3].mean(0); L = lum(a); glow = (a[..., 2] - a[..., 0]) > 60 if q == 'plate' else np.zeros(L.shape, bool); k = (L / max(1, L[~glow].mean()))[..., None]; lift = max(1, 26 / max(1, lum(c[None])[0])); o = np.clip(c * lift * k, 0, 255)
+            if glow.any() and os.path.exists(T + fam + '_accent.png'): g = arr(fam + '_accent')[..., :3].mean((0, 1)); o[glow] = np.clip(g * (L[glow] / L[glow].mean())[:, None], 0, 255)
+            Image.fromarray(np.dstack([o, a[..., 3]]).astype('uint8')).save(T + f'nw_{t}.png'); new.add(t)
+        for q in ('bone', 'hem', 'tip', 'accent', 'grip', 'stalk'):
+            for sfx in [''] + ([f'_c{i}' for i in range(1, 8)] if fam == 'hk_h' else []):
+                t = f'{fam}_{q}{sfx}'
+                if not os.path.exists(T + t + '.png'): continue
+                im = Image.open(T + t + '.png').convert('RGBA')
+                if im.width != im.height or im.width > 32: continue
+                a = np.asarray(im.resize((im.width * 2, im.width * 2), 0)).astype(float).copy(); n = a.shape[0]; import random; r = random.Random(t.replace(sfx, '') if sfx else t)
+                for y in range(n):                             # (a crack, a chip, a lit edge: a pixel each)
+                    for x in range(n):
+                        z = r.random(); a[y, x, :3] *= .8 if z < .07 else 1.14 if z > .93 else .93 if y % 4 == 3 else 1.05 if y % 4 == 0 else 1
+                Image.fromarray(np.clip(a, 0, 255).astype('uint8')).save(T + f'nw_{t}.png'); new.add(t)
+    n = 0; rx = re.compile(r'"bm:block/([a-z0-9_]+)"')
+    for f in os.listdir(M):
+        if not re.match(r'(kn_|hk_|doll_knight|gdoll_knight)', f): continue
+        s = open(M + f).read(); q = rx.sub(lambda m: f'"bm:block/nw_{m[1]}"' if m[1] in new else m[0], s)
+        if q != s: open(M + f, 'w').write(q); n += 1
+    return n
+def skiffs(rp):
+    """yours, in every paint: a star, because a square was laid across a square at 45 degrees. That one's taken off; what's left has stepped corners, like the Vorn's (ufo_art.disc)"""
+    M = f'{rp}/assets/bm/models/item/'; n = 0
+    for f in os.listdir(M):
+        if not re.match(r'(ufo3d|skiff_)', f): continue
+        j = json.load(open(M + f)); E = j.get('elements')
+        if not E: continue
+        big = lambda e: min(e['to'][0] - e['from'][0], e['to'][2] - e['from'][2]) > 2 and max(e['to'][0] - e['from'][0], e['to'][2] - e['from'][2]) > 5; turned = lambda e: abs((e.get('rotation') or {}).get('angle', 0)) in (22.5, 45) and (e['rotation'].get('axis') == 'y')
+        cut = [e for e in E if turned(e) and big(e)]
+        if cut: j['elements'] = [e for e in E if e not in cut]; json.dump(j, open(M + f, 'w'), separators=(',', ':')); n += 1
+    return n
 def apply(rp):
     eyes()
     a = classic(rp); n = sum(f().write(rp, None) for f in RIGS.values()); t = trance(rp); new = faces(rp); M = f'{rp}/assets/bm/models/item/'; c = 0; rx = re.compile(r'"bm:block/([a-z0-9_]+)"')
@@ -369,7 +408,7 @@ def apply(rp):
         if f.startswith(('old_', 'dsk_', 'dsh_')) or not f.endswith('.json'): continue
         s = open(M + f).read(); q = rx.sub(lambda m: f'"bm:block/nw_{m[1]}"' if m[1] in new else m[0], s)
         if q != s: open(M + f, 'w').write(q); c += 1
-    return f'minecrafty: {a} put by, {n} bodies, {t} trances, {len(new)} textures on {c} models, {wings(rp)} wings, {__import__("serpent_heads").apply(rp)} serpents, {mount(rp)} ship, {dolls(rp)} dolls; ' + outfits(rp)
+    return f'minecrafty: {a} put by, {n} bodies, {t} trances, {len(new)} textures on {c} models, {wings(rp)} wings, {__import__("serpent_heads").apply(rp)} serpents, {mount(rp)} ship, {knights(rp)} of knights, {skiffs(rp)} skiffs, {dolls(rp)} dolls; ' + outfits(rp)
 if __name__ == '__main__':
     sys.path.insert(0, HERE + '/tools')
     if 'check' in sys.argv: sys.exit(joints())
