@@ -27,16 +27,16 @@ public final class Outfits {
 	private Outfits() {}
 	static final List<String> ALL = List.of("sp", "su", "au", "wi", "ho");
 	/** the owner: "nether-themed, end-themed, hollow-themed, and heist-themed outfits for these followers (and Leo) that stay hidden until you visit those dimensions with them" */
-	static final List<String> FOUND = List.of("ne", "en", "hl", "he", "cv", "lu", "bl", "do", "vo", "dr", "hy", "ws", "hw", "sc", "ar", "ex", "ro", "qu", "pd", "st", "pi", "mu", "at", "co", "xm", "ea", "tg", "va", "ha", "rt", "rp", "gz", "g4");
+	static final List<String> FOUND = List.of("ne", "en", "hl", "he", "cv", "lu", "bl", "do", "vo", "dr", "hy", "ws", "hw", "sc", "ar", "ex", "ro", "qu", "pd", "st", "pi", "mu", "at", "co", "xm", "ea", "tg", "va", "ha", "rt", "rp", "gz", "g4", "bk");
 	/** 5.5: after old games: found with the Glitch along */
-	static final List<String> RETRO = List.of("rt", "rp", "gz", "g4");
+	static final List<String> RETRO = List.of("rt", "rp", "gz", "g4", "bk");
 	/** everybody has these from the start */
 	static final java.util.Set<String> FREE = java.util.Set.of("at", "xm", "ea", "tg", "va", "ha");
 	static boolean got(String owner, String key, String s) { return FREE.contains(s) || Rooms.found(owner, key, s); }
 	private static final Map<String, String> NAME = new HashMap<>(Map.of("sp", "Spring", "su", "Summer", "au", "Autumn", "wi", "Winter", "ho", "Lounging", "ne", "Nether", "en", "End", "hl", "Hollow", "he", "Heist", "cv", "Caving"));
-	static { NAME.putAll(Map.of("rt", "Retro Hero", "rp", "Adventuring Party", "gz", "Ghost Maze", "g4", "Four-Shade")); NAME.put("re", "Regal"); NAME.putAll(Map.of("lu", "Lucky", "bl", "Blood Moon", "do", "Donadian", "vo", "Vorn", "dr", "Dread", "hy", "Holy", "ws", "Western", "hw", "Spooky", "sc", "Sculk", "ar", "Aurora")); NAME.putAll(Map.of("ex", "Explorer", "ro", "Royal", "qu", "Queen's Gown", "pd", "Plague Doctor", "st", "Steampunk", "pi", "Pirate", "mu", "Mushroom", "kw", "KillerWatt", "at", "Athletic", "co", "Cool")); NAME.putAll(Map.of("xm", "Christmas", "ea", "Easter", "tg", "Thanksgiving", "va", "Valentine's", "ha", "Halloween")); }
+	static { NAME.putAll(Map.of("rt", "Retro Hero", "rp", "Adventuring Party", "gz", "Ghost Maze", "g4", "Four-Shade")); NAME.put("re", "Regal"); NAME.put("bk", "Black Market"); NAME.putAll(Map.of("lu", "Lucky", "bl", "Blood Moon", "do", "Donadian", "vo", "Vorn", "dr", "Dread", "hy", "Holy", "ws", "Western", "hw", "Spooky", "sc", "Sculk", "ar", "Aurora")); NAME.putAll(Map.of("ex", "Explorer", "ro", "Royal", "qu", "Queen's Gown", "pd", "Plague Doctor", "st", "Steampunk", "pi", "Pirate", "mu", "Mushroom", "kw", "KillerWatt", "at", "Athletic", "co", "Cool")); NAME.putAll(Map.of("xm", "Christmas", "ea", "Easter", "tg", "Thanksgiving", "va", "Valentine's", "ha", "Halloween")); }
 	/** 5.2: where you find the ones that are everybody's at once; the rest are found by whoever's there with you (place) */
-	static final Map<String, String> HOW = Map.ofEntries(Map.entry("rt", "Travel with the Gameboy"), Map.entry("rp", "Travel with the Gameboy"), Map.entry("gz", "Travel with the Gameboy"), Map.entry("g4", "Travel with the Gameboy"), Map.entry("lu", "Live through a Lucky Night"), Map.entry("bl", "Live through a Blood Moon"), Map.entry("do", "Visit an ally Mothership"), Map.entry("vo", "Board a Vorn Dreadnought"), Map.entry("dr", "Visit the Undercrown"), Map.entry("hy", "Defeat the Dread Sovereign"));
+	static final Map<String, String> HOW = Map.ofEntries(Map.entry("bk", "Visit a Black Market"), Map.entry("rt", "Travel with the Gameboy"), Map.entry("rp", "Travel with the Gameboy"), Map.entry("gz", "Travel with the Gameboy"), Map.entry("g4", "Travel with the Gameboy"), Map.entry("lu", "Live through a Lucky Night"), Map.entry("bl", "Live through a Blood Moon"), Map.entry("do", "Visit an ally Mothership"), Map.entry("vo", "Board a Vorn Dreadnought"), Map.entry("dr", "Visit the Undercrown"), Map.entry("hy", "Defeat the Dread Sovereign"));
 	private static final Map<String, String> PRE = Map.of("emma", "em", "celi", "ce", "ava", "av", "pearlq", "pq", "leo", "le", "cecil", "cec2", "demo", "dm");
 	private static final Map<TamableAnimal, String> WORN = new WeakHashMap<>();
 	private record Want(String s, int since) {}
@@ -97,6 +97,7 @@ public final class Outfits {
 			if (p.isSpectator()) continue; String o = p.getUUID().toString(); List<String> l = new ArrayList<>(); ServerLevel lv = p.level();
 			String n = night(s, lv), a = aboard(lv, p.position()); if (!n.isEmpty()) l.add(n); if (!a.isEmpty()) l.add(a);
 			if (Sights.where(lv, p.blockPosition()).equals("dim:undercrown")) l.add("dr");
+			if (p.entityTags().contains("bm.mkin")) l.add("bk");                  // (7.4: the first time you're in a Black Market)
 			var won = s.getAdvancements().get(net.minecraft.resources.Identifier.fromNamespaceAndPath("bm", "story/sovereign")); if (won != null && p.getAdvancements().getOrStartProgress(won).isDone()) l.add("hy");
 			for (String w : l) { boolean any = false; for (String key : PRE.keySet()) if (has(key, w) && !Rooms.found(o, key, w)) { Rooms.find(o, key, w); any = true; }
 				if (any) { p.sendSystemMessage(net.minecraft.network.chat.Component.literal("New outfits: " + name(w) + "!  Emma, Celi, Ava, Queen Pearl, Leo and Cecil each have one, in the Wardrobe of their room.").withColor(0xFFE08A)); Life.at(p, "playsound minecraft:block.amethyst_block.chime player @s ~ ~ ~ 1 1.2"); } }
@@ -122,7 +123,7 @@ public final class Outfits {
 	/** (HomeWear) no helmet with a suit */
 	static boolean bareheaded(TamableAnimal f) { String s = WORN.getOrDefault(f, ""); return (s.equals("he") || s.equals("sp") || s.equals("lu") || s.equals("ex")) && !Pajamas.on(f); }
 	/** (Accessories) there's something on its head already: a cowboy hat, a crown, that mask */
-	static boolean hatted(TamableAnimal f) { String s = WORN.getOrDefault(f, ""); return (s.equals("ws") || FREE.contains(s) || RETRO.contains(s) && !s.equals("g4") || s.equals("mu") || (s.equals("su") || s.equals("au") || s.equals("wi") || s.equals("co")) && Life.STATES.get(f) instanceof Life.S st && st.r.key.equals("leo") || s.equals("qu") || s.equals("pd") || s.equals("at") || s.equals("st") || s.equals("pi")) && !Pajamas.on(f); }
+	static boolean hatted(TamableAnimal f) { String s = WORN.getOrDefault(f, ""); return (s.equals("ws") || FREE.contains(s) || RETRO.contains(s) && !s.equals("g4") || s.equals("mu") || (s.equals("su") || s.equals("au") || s.equals("wi") || s.equals("co")) && Life.STATES.get(f) instanceof Life.S st && st.r.key.equals("leo") || s.equals("qu") || s.equals("pd") || s.equals("at") || s.equals("st") || s.equals("pi") || s.equals("bk")) && !Pajamas.on(f); }
 	static List<String> of(String key) { String p = PRE.get(key); List<String> l = new ArrayList<>(); if (p != null) for (String s : ALL) if (Seat.has("fit_" + s + "_" + p + "_body")) l.add(s); return l; }
 	static String wearing(TamableAnimal f) { return f == null ? "" : WORN.getOrDefault(f, ""); }
 	static String name(String s) { return NAME.getOrDefault(s, s); }
@@ -243,7 +244,7 @@ public final class Outfits {
 	private static final Map<java.util.UUID, Stood> STOOD = new HashMap<>();
 	/** out with you: it's fighting, carrying somebody, or you haven't stood still for two seconds (asked once a second, of everybody: Footwear's own count is only kept for those with shoes to change) */
 	private static boolean moving(Life.S st) {
-		var f = st.f; if (f.isVehicle() || f.getTarget() != null || f.isNoAi() || f.entityTags().contains("bm.emcar") || f.entityTags().contains("bm.lfh") || Trance.active(f)) return true;
+		var f = st.f; if (Life.carrying(f) || f.getTarget() != null || f.isNoAi() || f.entityTags().contains("bm.emcar") || f.entityTags().contains("bm.lfh") || Trance.active(f)) return true;
 		return st.owner != null && Life.now - (STOOD.get(st.owner.getUUID()) instanceof Stood o ? o.since : Life.now) < 40;
 	}
 	/** (Life, each second) */

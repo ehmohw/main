@@ -89,3 +89,8 @@ cecil emma | ha | cecil: Are you a REAL zombie?! | emma: No! It's me! Emma! | ce
 ava pearlq | ha | ava: Give the little ones the big pieces, Pearl. | pearlq: And what do the big ones get? | ava: Broccoli.
 vivi emma | ha | vivi: What are you supposed to be? | emma: A zombie! What are you? | vivi: Rich. | emma: That's what you ARE! | vivi: It's a very good costume.
 vivi emma | va | emma: I made you a valentine! | vivi: What does it say in the small print? | emma: It says "Love, Emma." | vivi: ...I'll have to have somebody look at that.
+emma celi | bk | emma: Okay, what's the password? | celi: We don't have a password. | emma: That's EXACTLY what somebody without the password would say.
+ava pearlq | bk | pearlq: Ava, do we look suspicious? | ava: You're wearing pearls with a smuggler's coat. | pearlq: So... fashionably suspicious.
+celi leo | bk | celi: You look like you're guarding something illegal. | leo: I'm guarding you. | celi: ...Same thing.
+ava emma | bk | ava: Honey, what's in the bag? | emma: Contraband! | ava: It's cookies. | emma: It's contraband COOKIES, Mom.
+cecil emma | bk | cecil: I'll trade you one mystery vial. | emma: What's in it? | cecil: That's the mystery! | emma: ...Deal.

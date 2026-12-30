@@ -261,10 +261,10 @@ def faces(rp):
     import multiprocessing as mp
     with mp.Pool(4) as pool: pool.map(_down, todo, 16)
     return new
-def outfits(rp):
+def outfits(rp, only=None):
     """everybody's, on Emma's grid"""
     import pixels as PX, collections, multiprocessing as mp; M = f'{rp}/assets/bm/models/item/'; T = f'{rp}/assets/bm/textures/block/'; dex = {x['k']: abs(x['p'][0]['s'][0]) for x in json.load(open(HERE + '/mod/gen/assets/bmcompanion/dex.json'))}; done = rp + '/../regridded.json'
-    if os.path.exists(done) and not os.environ.get('BM_AGAIN'): return 'outfits: done before'
+    if not only and os.path.exists(done) and not os.environ.get('BM_AGAIN'): return 'outfits: done before'
     W = dict(em='emma', ce='celi', av='ava', pq='pearlq', le='leo', cec2='cecil', dm='demo'); by = collections.defaultdict(list)
     for f in os.listdir(M):
         m = re.match(r'(?:fitl?)_[a-z0-9]+_(?:[a-z]+_)?(em|ce|av|pq|le|cec2|dm)_', f)
@@ -273,12 +273,13 @@ def outfits(rp):
             if re.match(r'(fit|em_|f2_|ft_|cs_|c_|o_|x_)', t) or not re.match(r'(em2|em|ce|av|pq|le|cec2|cec|dm)_', t): by[t].append(((u * v) ** .5, a))
     todo = []
     for t, l in by.items():
+        if only and not re.search(only, t): continue
         f = T + t + '.png'
         if not os.path.exists(f) or os.path.exists(f + '.mcmeta'): continue
         d = PX.mid(l); w = Image.open(f).width; n = regrid.size(w, d)
         if d > 122 and n < w: todo.append((f, n, f))
     with mp.Pool(4) as pool: pool.map(_down, todo, 16)
-    json.dump(sorted(a[0].split('/')[-1] for a in todo), open(done, 'w')); return f'outfits: {len(todo)} of {len(by)} textures, on Emma\'s grid'
+    json.dump(sorted({*(json.load(open(done)) if only and os.path.exists(done) else ()), *(a[0].split('/')[-1] for a in todo)}), open(done, 'w')); return f'outfits: {len(todo)} of {len(by)} textures, on Emma\'s grid'
 # ------------------------------------------------------------------------------------------------ what they were, put by
 CLASSIC = ('apo', 'om', 'ss', 'relax_cf', 'qx', 'gq', 'gk', 'gh', 'tl', 'tw', 'fe', 'sp3', 'pd', 'pt', 'mm', 'qm', 'er', 'hk', 'st', 'cn', 'cf')
 def classic(rp):

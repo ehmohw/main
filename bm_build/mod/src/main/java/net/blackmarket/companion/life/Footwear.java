@@ -293,7 +293,7 @@ public final class Footwear {
 	}
 	/** True when an active follower's owner is still moving (or the follower is busy/fighting), used to defer immersive field swaps. */
 	static boolean stillBlocked(TamableAnimal f, ServerPlayer p) {
-		if (f == null || f.isVehicle() || f.entityTags().contains("bm.emcar") || f.getTarget() != null || f.entityTags().contains("bm.lfh") || f.isNoAi() || Trance.active(f) || Barefoot.posed(f)) return true;
+		if (f == null || Life.carrying(f) || f.entityTags().contains("bm.emcar") || f.getTarget() != null || f.entityTags().contains("bm.lfh") || f.isNoAi() || Trance.active(f) || Barefoot.posed(f)) return true;
 		// 4.1y: Hovering followers (Wraithfire/Ethereal Emma) only start immersive seated shoe swaps when over solid ground
 		if (Life.hovering(f) && f.level() instanceof ServerLevel sl && sl.getBlockState(f.blockPosition().below()).getCollisionShape(sl, f.blockPosition().below()).isEmpty()) return true;
 		if (p == null) return false;
@@ -586,7 +586,7 @@ public final class Footwear {
 		if (fs.swapping && fs.cur != null) {
 			SwapPhase ph = fs.cur;
 			int t = Life.now - ph.start;
-			boolean abort = f.isVehicle() || f.entityTags().contains("bm.emcar") || f.getTarget() != null || st.lying != 0 || owner != null && owner.distanceTo(f) > 7;
+			boolean abort = Life.carrying(f) || f.entityTags().contains("bm.emcar") || f.getTarget() != null || st.lying != 0 || owner != null && owner.distanceTo(f) > 7;
 			if (abort) {
 				fs.swapping = false;
 				fs.cur = null;

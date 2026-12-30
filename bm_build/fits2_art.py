@@ -15,7 +15,7 @@ F.PIC.update({k: v.split('|') for k, v in {
     'tree': '...o...|..###..|.#####.|..###..|.#####.|#######|...o...', 'cane': '..##...|.#..#..|....#..|....#..|....#..|....#..|....#..', 'egg': '..###..|.#####.|.o#o#o.|#######|#o#o#o#|.#####.|..###..', 'carrot': '..o.o..|...o...|..###..|..###..|...#...|...#...|...#...', 'bone': '##...##|###.###|..###..|..###..|..###..|###.###|##...##', 'turkey': '#.#.#..|.#####.|#.###.#|.#####.|..ooo..|..ooo..|..o.o..', 'web': '#..#..#|.#.#.#.|..###..|#######|..###..|.#.#.#.|#..#..#', 'bolt': '....##.|...##..|..##...|.#####.|...##..|..##...|.##....', 'palm': '.##.##.|#######|#..#..#|...#...|...#...|...#...|..###..', 'n7': '.#####.|.....#.|....#..|...#...|...#...|..#....|..#....', 'n1': '...#...|..##...|...#...|...#...|...#...|...#...|..###..', 'n2': '..###..|.#...#.|.....#.|...##..|..#....|.#.....|.#####.', 'n3': '..###..|.#...#.|.....#.|...##..|.....#.|.#...#.|..###..', 'n4': '....#..|...##..|..#.#..|.#..#..|.#####.|....#..|....#..', 'n9': '..###..|.#...#.|.#...#.|..####.|.....#.|....#..|..##...', 'shroom': '..###..|.##o##.|#o###o#|#######|..o.o..|..ooo..|..ooo..', 'gear': '.#.#.#.|#######|.##o##.|##ooo##|.##o##.|#######|.#.#.#.', 'anchor': '...#...|..#o#..|...#...|.#####.|#..#..#|#..#..#|.#####.', 'jolly': '.#####.|#o###o#|##.#.##|.#####.|#.#.#.#|.#...#.|#.....#',
     'ghost': '..###..|.#####.|.#o#o#.|.#####.|.#####.|.#####.|.#.#.#.', 'sculk': '.#...#.|#o#.#o#|.#.#.#.|..#o#..|.#.#.#.|#o#.#o#|.#...#.', 'paw': '.#.#.#.|.#.#.#.|.......|..###..|.#####.|.#####.|..#.#..', 'wheat': '...#...|.#.#.#.|..###..|.#.#.#.|..###..|...#...|...#...', 'beaker': '.#####.|..#.#..|..#.#..|.#...#.|#ooooo#|#ooooo#|.#####.', 'lys': '...#...|..###..|#..#..#|##.#.##|.#####.|..###..|.##o##.'}.items()})
 
-NEW = ('lu', 'bl', 'do', 'vo', 'dr', 'hy', 'ws', 'hw', 'sc', 'ar', 'ex', 'ro', 'qu', 'pd', 'st', 'pi', 'mu', 'at', 'co', 'xm', 'ea', 'tg', 'va', 'ha')
+NEW = ('lu', 'bl', 'do', 'vo', 'dr', 'hy', 'ws', 'hw', 'sc', 'ar', 'ex', 'ro', 'qu', 'pd', 'st', 'pi', 'mu', 'at', 'co', 'xm', 'ea', 'tg', 'va', 'ha', 'bk')
 # above, below, what's on it, the light of that, trim, its picture. A row for everybody; each has one or two of these its own way
 PAL = {
     'lu': dict(_=('#2f7a3c', '#24592e', '#f0c040', '#fff2b0', '#e8c04a', 'clover'), celi=('#f2ead0', '#2b6b38', '#3fae50', '#d8ffc8', '#e8c04a', 'horseshoe'), ava=('#1f5a34', '#efe6c4', '#f0c040', '#fff2b0', '#f0c040', 'clover'), pearlq=('#7ac86a', '#f4ecd0', '#f0c040', '#fff8d0', '#2f7a3c', 'clover'), leo=('#24592e', '#3a3020', '#f0c040', '#fff2b0', '#c89a30', 'horseshoe'), cecil=('#1e5a30', '#123a1e', '#f0c040', '#fff2b0', '#f0c040', 'clover')),
@@ -26,6 +26,8 @@ PAL = {
     'hy': dict(_=('#fbf6ea', '#f4ead0', '#e8b840', '#fffbe0', '#f0cc60', 'wing'), celi=('#eef2fa', '#dfe6f4', '#e8b840', '#fffbe0', '#9ac0f0', 'star'), ava=('#fffaf0', '#f0dca0', '#e8a830', '#fff8d0', '#f0cc60', 'sun'), pearlq=('#fff4f4', '#f8e4c8', '#e8b840', '#fffbe0', '#ffc8d8', 'wing'), leo=('#f0ece0', '#c8c0b0', '#e8b840', '#fffbe0', '#d8a838', 'sun'), cecil=('#f6f0e0', '#e0d0a0', '#e8b840', '#fffbe0', '#e8b840', 'sun')),
     'ws': dict(_=('#e8dcc4', '#8a5a34', '#c84a3a', '#ffe0b0', '#6a4024', 'badge'), celi=('#3f6090', '#5a3a24', '#e8c04a', '#fff2c0', '#8a5a34', 'star'), ava=('#a83c30', '#7a4a2a', '#f0d08a', '#fff4d0', '#e8c04a', 'horseshoe'), pearlq=('#f8f2e6', '#4a78a8', '#c84a3a', '#fff0d8', '#8a5a34', 'badge'), leo=('#8a7a60', '#3c4a68', '#e8c04a', '#fff2c0', '#5a3a22', 'badge'), cecil=('#7a4e2e', '#4a2c18', '#e8c04a', '#fff2c0', '#c89a5a', 'badge')),
     'hw': dict(_=('#e8802a', '#2a1c34', '#2a1c34', '#ffd24a', '#8a4ac0', 'pumpkin'), celi=('#3a2a4a', '#1e1628', '#e8802a', '#ffd24a', '#a8c84a', 'bat'), ava=('#4a2a68', '#221430', '#f0903a', '#ffe08a', '#e8802a', 'bat'), pearlq=('#f0a04a', '#5a2a7a', '#fff4e0', '#5a2a7a', '#fff0d8', 'ghost'), leo=('#2c2430', '#1c1820', '#e8802a', '#ffd24a', '#6a4a34', 'pumpkin'), cecil=('#33224a', '#1a1026', '#f08a2a', '#ffe08a', '#f08a2a', 'pumpkin')),
+    # (7.4, the owner: "Black market outfits for our main followers would be a fun thing to add, unlocked when visiting a black market for the first time. Shady and rugged looking")
+    'bk': dict(emma=('#4a4254', '#352e3c', '#e0b040', '#fff0b0', '#74502f', 'key'), celi=('#3c4a42', '#3a3a42', '#5ad0a0', '#d8fff0', '#5e4430', 'eye'), ava=('#54304a', '#33283a', '#d8a040', '#fff0c0', '#57392a', 'coin'), pearlq=('#2f4454', '#28303e', '#e0b878', '#ffffff', '#6e4c3a', 'coin'), leo=('#524a3a', '#3a352c', '#c8743a', '#ffd8a8', '#4a3222', 'key'), cecil=('#443a50', '#2c2538', '#8ad05a', '#f0ffc8', '#5e4532', 'eye')),
     'sc': dict(_=('#0e2c36', '#071820', '#29dfeb', '#d8ffff', '#1f6a78', 'sculk'), celi=('#1c3440', '#0a1a22', '#38e8f0', '#e0ffff', '#8a9aa0', 'soul'), ava=('#08222c', '#0f4450', '#29dfeb', '#d8ffff', '#c8d8c8', 'sculk'), pearlq=('#14505c', '#0a2630', '#70f8f0', '#f0ffff', '#3a9aa0', 'sculk'), leo=('#122830', '#0a161c', '#29dfeb', '#d8ffff', '#2a5a66', 'soul'), cecil=('#0a2630', '#05141a', '#29dfeb', '#d8ffff', '#1f6a78', 'sculk')),
     'ar': dict(_=('#dff2fc', '#3a68b8', '#6af0b8', '#f4fff8', '#b48aff', 'flake'), celi=('#28406e', '#1a2850', '#5af0c0', '#e8fff8', '#c8e8ff', 'flake'), ava=('#20305e', '#4a3a9a', '#6affc0', '#f0fff8', '#e8f4ff', 'star'), pearlq=('#e8e0ff', '#5aa8d8', '#ff9ae8', '#fff0fc', '#8affd0', 'flake'), leo=('#3a5878', '#26364e', '#5af0c0', '#e8fff8', '#c8e8ff', 'flake'), cecil=('#223868', '#14224a', '#6affc0', '#f0fff8', '#b48aff', 'star')),
     'ex': dict(_=('#d8c08a', '#6a7a3e', '#8a5a34', '#f4e4b8', '#7a4a28', 'leaf'), celi=('#6a7a4a', '#8a7450', '#e0a040', '#ffe8b8', '#5a4028', 'pick'), ava=('#c8a868', '#5a6a38', '#e86a4a', '#ffe0c8', '#6a4424', 'leaf'), pearlq=('#e8dcb0', '#8a9a50', '#f08a5a', '#fff0d0', '#8a5a34', 'leaf'), leo=('#8a8058', '#5a5236', '#c89a50', '#f0dcae', '#4a3420', 'leaf'), cecil=('#7a7440', '#4a4a28', '#c8a050', '#f4e4b8', '#8a5a34', 'leaf')),
@@ -53,7 +55,7 @@ def cloths(s, who):
     """{t sleeves, f front, s below, l trim, x something else, e what's lit}"""
     c0, below, c1, c2, tr, pic = pal(s, who); id = 'n2' + who + s; T = lambda c, w='twill', f=2, n='t': Cloth(c, id + n, w, f)
     satin = 'satin' if s in ('do', 'hy', 'qu', 'ro') or who == 'ava' and s in ('bl', 'dr', 'ar', 'lu') else 'none' if s == 'vo' else 'knit' if s == 'sc' and who in ('celi', 'leo') else 'twill'
-    t, f, k, l, x, e = T(c0, satin, 2), T(c0, satin, 1, 'f'), T(below, 'satin' if s in ('hy', 'qu', 'ar') else 'twill', 3, 's'), T(tr, 'twill' if s in ('ws', 'ex', 'lu', 'pd', 'pi') else 'none' if s == 'st' else 'satin', 0, 'l'), T(below, 'twill', 1, 'x'), T(c1, 'none', 0, 'e'); q = (t, f)
+    t, f, k, l, x, e = T(c0, satin, 2), T(c0, satin, 1, 'f'), T(below, 'satin' if s in ('hy', 'qu', 'ar') else 'twill', 3, 's'), T(tr, 'twill' if s in ('ws', 'ex', 'lu', 'pd', 'pi', 'bk') else 'none' if s == 'st' else 'satin', 0, 'l'), T(below, 'twill', 1, 'x'), T(c1, 'none', 0, 'e'); q = (t, f)
     [e.shade(x_, y, 40 * (1 - ((x_ % 16 - 8) ** 2 + (y % 16 - 8) ** 2) ** .5 / 9)) for x_ in range(64) for y in range(64)]
     seam = lambda c, xs, col, a=0, b=64: [c.put(x_, y, col, 0, .85) for x_ in xs for y in range(a, b) if y % 4 < 2]
     if s == 'lu':
@@ -148,6 +150,12 @@ def cloths(s, who):
         [c.stars(12, (c2, '#ffffff')) for c in q]; front(f, '#fff8fc', 'p', c1); f.pic('heart', 26, 26, c1, '#ff5aa0', 2); f.band(56, 7, c1, c2, 'cross'); t.band(6, 5, c1, '#ff5aa0', 'dot'); k.gathers(); k.down('#ffc8e4', .3, .8); k.vine(18, '#ff7ab8', c1, 'blossom', c1); k.vine(38, c1, '#ff5aa0', 'heart', '#7ac0a0'); k.scallop(46, '#ffffff'); k.band(54, 8, c1, '#ff5aa0', 'cross')
     elif s == 'ro':
         front(f, tr, 'd', c1); f.pic(pic, 25, 10, c1, c2, 2); f.band(56, 7, tr, c0, 'cross'); t.band(8, 4, tr, c0, 'dot'); k.gathers(); [k.pic(pic, 4 + i * 16, 22, c1, c2) for i in range(4)]; k.band(50, 9, tr, c0, 'cross'); [c.pic(pic, a, b, c1, c2) for c in q for a, b in ((4, 34), (52, 34))]
+    elif s == 'bk':                                              # (worn through and mended, more than once, with whatever there was)
+        def mend(c, a, b, w, h, col):
+            [c.put(a + i, b + j, col, (7 if (i + j) % 4 == 0 else 0) - 9 * (j > h - 2), 1) for i in range(w) for j in range(h)]; [c.put(a + i, b + j, '#d8c8a0', 0, .9) for i in range(-1, w + 1) for j in range(-1, h + 1) if (i in (-1, w) or j in (-1, h)) and (i + j) % 3 == 0]
+        old = ('#6a5a40', '#5a3a38', '#4a5a50'); front(f, tr, 'd', '#b08a48'); f.pic(pic, 40, 36, c1, c2, 1); mend(f, 8, 30, 11, 9, old[0]); mend(f, 45, 12, 8, 10, old[1]); mend(t, 10, 40, 12, 9, old[2]); mend(t, 42, 20, 9, 8, old[0]); k.gathers()
+        for a, b, w, h, q_ in ((6, 20, 12, 11, 0), (30, 34, 13, 10, 1), (49, 14, 9, 12, 2)): mend(k, a, b, w, h, old[q_])
+        k.band(48, 3, tr); [k.pic(pic, 5 + i * 32, 38, c1, c2) for i in range(2)]; [c.torn('#14100e', 57) for c in (k, t)]; [seam(c, (22, 41), '#b89a68') for c in (t, f)]; l.shade(0, 0, 0)
     elif s == 'pd':
         seam(f, (14, 49), tr); front(f, tr, 'd', '#c8a860'); f.pic(pic, 40, 40, c1, '#7ab04a', 1); [seam(c, (20, 43), '#4a4238') for c in (t, k)]; k.torn('#100e0c', 58); [k.pic('beaker', 4 + i * 16, 26, c1, '#7ab04a') for i in (1, 3)]
     if s in ('sp', 'su', 'au', 'wi', 'ne', 'en', 'hl', 'cv'):  # (Cecil's: one long piece of it, from his collar to the floor)
@@ -161,7 +169,8 @@ def cloths(s, who):
 
 
 # sleeves, below, neck, the rest (as fits_art.FITS)
-CUT = {'lu': dict(_=('puff', 'skirt', 'collar', ('sash', 'petti')), celi=('long', 'shorts', 'collar', ('belt',)), ava=('long', 'skirt', 'collar', ('belt',)), pearlq=('puff', 'skirt', 'round', ('sash', 'petti')), leo=('long', 'suit', 'collar0', ())),
+CUT = {'bk': dict(_=('long', 'skirt', 'collar', ('belt',)), celi=('long', 'shorts', 'roll', ('belt',)), leo=('long', 'tunic', 'roll', ('belt', 'cape'))),
+       'lu': dict(_=('puff', 'skirt', 'collar', ('sash', 'petti')), celi=('long', 'shorts', 'collar', ('belt',)), ava=('long', 'skirt', 'collar', ('belt',)), pearlq=('puff', 'skirt', 'round', ('sash', 'petti')), leo=('long', 'suit', 'collar0', ())),
        'bl': dict(_=('long', 'skirt', 'collar', ('belt',)), pearlq=('puff', 'skirt', 'open', ('sash',)), leo=('long', 'tunic', 'roll', ('belt', 'cape'))), 'do': dict(_=('long', 'skirt', 'round', ('belt',)), celi=('long', 'shorts', 'round', ('belt',)), pearlq=('puff', 'skirt', 'round', ('sash',)), leo=('long', 'tunic', 'roll', ('belt',))),
        'vo': dict(_=('long', 'skirt', 'roll', ('belt',)), celi=('long', 'shorts', 'roll', ('belt',)), leo=('long', 'tunic', 'roll', ('belt', 'cape'))), 'dr': dict(_=('long', 'skirt', 'collar', ('belt',)), leo=('long', 'tunic', 'roll', ('belt', 'cape'))),
        'hy': dict(_=('long', 'skirt', 'round', ('sash', 'petti')), pearlq=('puff', 'skirt', 'round', ('sash', 'petti')), leo=('long', 'tunic', 'roll', ('belt', 'cape'))), 'ws': dict(_=('long', 'skirt', 'collar', ('belt',)), celi=('long', 'shorts', 'collar', ('belt',)), leo=('long', 'suit', 'collar0', ())),
@@ -211,6 +220,13 @@ def extras(s, who, w):
     elif s == 'au': o += both((x0 - .2, waist - .6, z0 - .3), (x0 + 1.8, top - .2, z1 + .3), 'x') + [box((x0 - .2, top - .5, z0 - .35), (x1 + .2, top + .7, z1 + .35), 'l'), box((x0 + 1, waist + 1.4, z0 - .55), (x0 + 2.4, top - .3, z0 - .2), 'l')]
     elif s == 'wi': o += [box((x0 - .35, top - 1.0, z0 - .45), (x1 + .35, top + .9, z1 + .45), 'l'), box((x1 - 2.4, waist + .8, z0 - .7), (x1 - .8, top - .6, z0 - .3), 'l')]
     elif s == 'pi': o += both((x0 - .16, waist - .5, z0 - .24), (x0 + 1.7, top + .1, z1 + .24), 'l' if who not in ('ava',) else 'x') + both((x0 + 1.6, top - 3.4, z0 - .34), (x0 + 2.2, top + .1, z0 - .1), 'g') + [box((x0 - .3, waist - 1.2, z0 - .35), (x1 + .3, waist + .6, z1 + .35), 's' if who in ('_', 'emma', 'pearlq') else 'x'), box((x1 - 1.0, waist - 4.2, z0 - .5), (x1 + .2, waist - .8, z0 - .1), 's', ('z', 8, (x1, waist, z0))), box((x0 + .6, top - .4, z0 - .3), (x1 - .6, top + .5, z1 + .3), 's')]
+    elif s == 'bk':                                              # (a strap across it, a rag at the neck, a hood down the back, and pockets with other people's things in them)
+        o += [box((m - .5, waist - .4, z0 - .42), (m + .5, top + .5, z0 - .08), 'l', ('z', 36 if who != 'celi' else -36, (m, (top + waist) / 2, z0))), box((x0 - .3, waist - 1.2, z0 - .35), (x1 + .3, waist + .4, z1 + .35), 'l'), box((m - .8, waist - 1.3, z0 - .55), (m + .8, waist + .5, z0 - .25), 'g')]
+        o += [box((x0 + .1, waist - 2.7, z0 - .95), (x0 + 2.0, waist - .5, z0 - .1), 'x'), box((x0, waist - 1.2, z0 - 1.05), (x0 + 2.1, waist - .4, z0 - .1), 'l'), box((x1 - 1.6, waist - 2.3, z0 - .8), (x1 - .2, waist - .5, z0 - .1), 'l')]
+        o += [box((x0 + .7, top - 1.2, z0 - .5), (x1 - .7, top + .4, z1 + .4), 's'), box((m - 1.3, top - 2.3, z0 - .6), (m + 1.3, top - 1.1, z0 - .2), 's')]
+        if who in ('emma', 'ava', 'celi'): o += [box((m - 2.4, top - 3.0, z1 + .3), (m + 2.4, top + .5, z1 + 1.3), 'x')]
+        if who in ('leo', 'pearlq'): o += both((x0 - .35, top - 1.3, z0 - .2), (x0 + 1.6, top + .3, z1 + .3), 'l')
+        for i in range(3): a = m - 2.1 + i * 1.7; o.append(box((a, waist + .9 + (2 - i if who != 'celi' else i) * 1.2, z0 - .75), (a + .55, waist + 2.2 + (2 - i if who != 'celi' else i) * 1.2, z0 - .35), 'g'))
     elif s == 'qu': o += [box((x0 - .45, waist - 2.4, z0 - .45), (x1 + .45, waist + .6, z1 + .45), 'f'), box((x0 - .55, waist - 2.6, z0 - .55), (x1 + .55, waist - 1.9, z1 + .55), 'g'), box((x0 - .3, top - 1.1, z0 - .3), (x1 + .3, top + .1, z1 + .3), 'l'), box((m - .75, top - 1.9, z0 - .6), (m + .75, top - .5, z0 - .25), 'g'), box((x0 + .2, 2.2, z1 + .5), (x1 - .2, top - .6, z1 + .85), 's', None, (1, 15)), box((x0 - .4, 1.7, z1 + .45), (x1 + .4, 2.5, z1 + .95), 'g')]
     return o
 
@@ -233,7 +249,7 @@ def lit(els):
     return els
 
 
-def apply(root):
+def apply(root, only=None):
     A = root + '/assets/bm/'; n = 0
     def rd(q): return json.load(open(A + f'models/item/{q}.json'))
     rd.all = lambda q: sorted(os.path.basename(f)[:-5] for f in glob.glob(A + f'models/item/{q}*.json')); have = lambda q: os.path.exists(A + f'models/item/{q}.json')
@@ -246,13 +262,14 @@ def apply(root):
         for k, c in cloths(s, who).items(): c.img().save(A + f'textures/block/fit_{who}_{s}_{k}.png'); tx[k] = f'bm:block/fit_{who}_{s}_{k}'
         tx['g'] = 'bm:block/av_gold'; return tx
     for s, by in CUT.items():
+        if only and s not in only: continue
         for who in (('emma',) if s == 'qu' else tuple(q for q in ('emma', 'celi', 'ava', 'pearlq', 'leo') if q in PAL[s]) if s in retro_art.NEW else ('leo',) if s in ('sp', 'su', 'au', 'wi') else ('emma', 'celi', 'ava', 'pearlq', 'leo')):
             fit = by.get(who) or by['_']; w = dict(F.WHO[who]); pre = w['pre']
             if s == 'qu': w.update(hem=1.6, w=6.6, d=5.8)
             tx = {'sk': makeup(A, who, f"bm:block/{w['skin']}") if s == 'ha' else f"bm:block/{w['skin']}", **paint(s, who)}; m = rd(w['base'] + '_body'); keep = [copy.deepcopy(e) for e in m['elements'] if all(re.match(w['keep'], t) for t in P.tex(m, e))]
             if 'straps' not in fit[3]: keep = [e for e in keep if not (w['skin'] in P.tex(m, e) and e['to'][1] <= w['top'] + .4)]
             if s in ('do', 'vo', 'sc', 'dr', 'hy', 'qu', 'bl', 'ar', 'at'): keep = [e for e in keep if not any(q in t for t in P.tex(m, e) for q in ('brooch', 'gem', 'violet', 'moon', 'gold', 'pearl'))]      # (their own brooch: there's something else there)
-            w['bare'] = s in ('ws', 'lu', 'ex', 'st', 'pi', 'mu', 'at', 'co', 'xm', 'ea', 'tg', 'va', 'ha', 'sp', 'su', 'au', 'wi', 'rt', 'rp', 'gz')
+            w['bare'] = s in ('ws', 'lu', 'ex', 'st', 'pi', 'bk', 'mu', 'at', 'co', 'xm', 'ea', 'tg', 'va', 'ha', 'sp', 'su', 'au', 'wi', 'rt', 'rp', 'gz')
             save(f'fit_{s}_{pre}_body', m, F.body(w, fit) + tuck(extras(s, who, w)) + keep, tx)
             if who == 'leo': leo(s, fit, w, tx, rd, save, A)
             if s == 'co' and who in ('emma', 'celi', 'leo'): tx = dict(tx, t=tx['x'])                # (a leather jacket: its sleeves)
@@ -289,8 +306,9 @@ def apply(root):
                 for f in glob.glob(A + 'models/item/em_head*.json'):
                     m = json.load(open(f)); c = [box((3.9, 16.6, 3.6), (12.1, 17.5, 4.3), 'g'), box((3.7, 16.6, 3.7), (4.2, 17.5, 8.4), 'g'), box((11.8, 16.6, 3.7), (12.3, 17.5, 8.4), 'g')] + [box((x - .4, 17.4, 3.65), (x + .4, h, 4.2), 'g') for x, h in ((4.7, 18.2), (6.3, 18.9), (8, 20.0), (9.7, 18.9), (11.3, 18.2))] + [box((7.5, 17.6, 3.4), (8.5, 18.7, 3.8), 'e'), box((5.9, 17.5, 3.5), (6.7, 18.2, 3.85), 'e'), box((9.3, 17.5, 3.5), (10.1, 18.2, 3.85), 'e')]
                     save('fit_qu_' + os.path.basename(f)[:-5], m, tuck(c) + m['elements'], tx)
-    hats(rd, save, A)
-    for s in [k for k in PAL if 'cecil' in PAL[k] or '_' in PAL[k] and k in NEW and k not in ('qu', 'pd')]: cecil(s, paint(s, 'cecil'), rd, save)
+    hats(rd, save, A, only)
+    for s in [k for k in PAL if 'cecil' in PAL[k] or '_' in PAL[k] and k in NEW and k not in ('qu', 'pd') and (not only or k in only)]: cecil(s, paint(s, 'cecil'), rd, save)
+    if only: return n
     demo(paint, rd, save, A); retro_art.four(A)
     # Emma's KillerWatt look, as one she can change into in a storm (Outfits: kw): the pack's own models under another name, a face for each of hers
     I = A + 'items/'
@@ -386,7 +404,8 @@ def flat(who):
     _, h, y, top, z0, z1 = HAT[who]; k = h / 5.2; return tuck([box((8 - h - .2, y - .1, z0 - .1), (8 + h + .2, y + 1.1, z1 + .2), 'h'), box((8 - h - .8 * k, y + .9, z0 - .9 * k), (8 + h + .8 * k, top + .5, z1 + .5 * k), 'h'), box((8 - h + .3, y - .1, z0 - 2.2 * k), (8 + h - .3, y + .5, z0 + .4), 'h'), box((7.4, top + .4, (z0 + z1) / 2 - .6), (8.6, top + .9, (z0 + z1) / 2 + .6), 'l')])
 def beanie(who):
     _, h, y, top, z0, z1 = HAT[who]; k = h / 5.2; z = (z0 + z1) / 2; return tuck([box((8 - h - .2, y - .7, z0 - .3), (8 + h + .2, y + .9, z1 + .3), 'l'), box((8 - h, y + .7, z0 - .05), (8 + h, top + .6, z1 + .05), 'h'), box((8 - h + 1, top + .5, z0 + 1), (8 + h - 1, top + 1.4, z1 - 1), 'h'), box((7, top + 1.3, z - 1), (9, top + 3.1, z + 1), 'l')])
-HATS = {'ws': (cowboy, {}), 'pi': (tricorn, dict(emma='#5a2a3a', celi='#1e2a44', ava='#2a1c2e', pearlq='#1e4a50', leo='#26211e', cecil='#2c1a3e')), 'st': (goggles, dict(emma='#6a4a34', celi='#3c3a40', ava='#3a2234', pearlq='#8a6a4a', leo='#2e2a28', cecil='#3a2a44')),
+HATS = {'bk': (each(dict(_=flat, celi=beanie, ava=fedora, cecil=none)), dict(emma='#5a4a3a', celi='#33463c', ava='#2e2430', pearlq='#3a4a58', leo='#4a4236', cecil='#443a50')),
+        'ws': (cowboy, {}), 'pi': (tricorn, dict(emma='#5a2a3a', celi='#1e2a44', ava='#2a1c2e', pearlq='#1e4a50', leo='#26211e', cecil='#2c1a3e')), 'st': (goggles, dict(emma='#6a4a34', celi='#3c3a40', ava='#3a2234', pearlq='#8a6a4a', leo='#2e2a28', cecil='#3a2a44')),
         'mu': (shroom, dict(emma='#c8343a', celi='#8a5e3c', ava='#a83a30', pearlq='#d85a8a', leo='#7a5438', cecil='#a82e34')), 'at': (sweatband, dict(emma='#ffffff', celi='#ff8a2a', ava='#f0c040', pearlq='#40c0c8', leo='#f0f0f0', cecil='#ffe066')), 'xm': (each(dict(_=santa, emma=elf, celi=antlers, pearlq=hearts and none)), dict(emma='#2f7a42', celi='#8a5a34', ava='#c02c38', pearlq='#f0c040', leo='#a82a34', cecil='#c02c38')), 'ea': (each(dict(_=ears, ava=bonnet, pearlq=bonnet)), dict(emma='#ffffff', celi='#c8c8d0', ava='#fff4d8', pearlq='#f4e8ff', leo='#c8b090', cecil='#ffffff')),
         'tg': (each(dict(_=leaves, leo=buckle, cecil=turkey)), dict(emma='#d8622a', celi='#a85a24', ava='#c83a2a', pearlq='#e8a830', leo='#2e2620', cecil='#8a4a28')), 'va': (each(dict(_=hearts, celi=horns, leo=none, cecil=halo)), dict(emma='#ff4a7a', celi='#c81e30', ava='#d83a52', pearlq='#ff5a8a', leo='#d02a44', cecil='#ff9ac0')),
         'ha': (each(dict(_=none, ava=witch, pearlq=tricorn, cecil=stem)), dict(emma='#55505e', celi='#1a1218', ava='#241634', pearlq='#2c5a5c', leo='#141418', cecil='#4a7a34')), 'co': (fedora, dict(leo='#26262c')), 'su': (boater, dict(leo='#e8cc88')), 'au': (flat, dict(leo='#5a3a28')), 'wi': (beanie, dict(leo='#3a5470'))}
@@ -421,9 +440,10 @@ def lantern(A):
     for y in range(im.height):
         for x in range(im.width): v = sum(px[x, y][:3]) / 3; px[x, y] = (rgb('#ffcf4a') if v > 84 else rgb('#f09a2a') if v > 58 else tuple(int(c * (.5 + v / 90)) for c in rgb('#3a1c0a'))) + (255,)
     im.save(A + 'textures/block/fit_cecil_ha_face.png')
-def hats(rd, save, A):
+def hats(rd, save, A, only=None):
     PAINTED.clear(); lantern(A)
     for s, (cut, cols) in HATS.items():
+        if only and s not in only: continue
         for who, pre in (('emma', 'em'), ('celi', 'ce'), ('ava', 'av'), ('pearlq', 'pq'), ('leo', 'le'), ('cecil', 'cec2')):
             if s == 'wi' or s in ('su', 'au', 'co') and who != 'leo' or s in retro_art.NEW and who not in PAL[s]: continue
             c = Cloth(cols.get(who, HAT[who][0]), 'cowboy' + who + (s if s != 'ws' else ''), 'twill', 1); c.down('#000000', .8, .25); c.img().save(A + f'textures/block/fit_{who}_{s}_h.png'); q = Cloth({'st': '#7af0d8', 'ea': '#ff9ac8', 'tg': '#f0b040', 'rtceli': '#4aff8a', 'rpleo': '#d83a3a', 'rpava': '#e8404a', 'gzleo': '#f8f4e8'}.get(s + who if s + who in ('rtceli', 'rpleo', 'rpava', 'gzleo') else s, '#f4efe2'), 'q' + s + who, 'none', 0); [q.shade(a, b, 34 if (a + b) % 16 < 4 else 0) for a in range(64) for b in range(64)]; q.img().save(A + f'textures/block/fit_{who}_{s}_q.png'); tx = {k: f'bm:block/fit_{who}_{s}_{k}' for k in 'tlhq'}; tx['g'] = 'bm:block/av_gold'; tx['n'] = tx['h']; tx['d'] = 'bm:block/fit_leo_dr_t'
@@ -499,7 +519,7 @@ def cecil(s, tx, rd, save):
             o = [box((5.6, 1.6, 3.85), (7.2, 13.4, 4.2), 'l'), box((8.8, 1.6, 3.85), (10.4, 13.4, 4.2), 'l'), box((3.0, 1.2, 3.6), (13.0, 2.0, 13.4), 'l')] if s in ('hy', 'ro', 'hl', 'en', 'bl', 'dr', 'ar', 'wi', 'sp', 'su') else [box((3.6, 7.2, 4.2), (12.4, 8.5, 12.7), 'l'), box((7.0, 7.0, 3.9), (9.0, 8.7, 4.3), 'g'), box((3.0, 1.2, 3.6), (13.0, 2.0, 13.4), 'l')]
             if s in ('ro',): o += [box((3.9, 13.4, 3.6), (12.1, 15.0, 11.4), 'l'), box((6.9, 12.2, 3.4), (9.1, 14.2, 3.9), 'g'), box((7.4, 12.7, 3.2), (8.6, 13.7, 3.5), 'e')]
             elif s in ('vo', 'dr', 'sc', 'do', 'ne', 'cv', 'ar', 'bl', 'hl', 'en'): o += [box((7.2, 11.6, 3.7), (8.8, 13.2, 4.1), 'x'), box((7.5, 11.9, 3.55), (8.5, 12.9, 3.8), 'e')]
-            elif s in ('ws', 'ex', 'lu', 'st', 'pi', 'mu', 'at', 'co', 'rt'): o += [box((12.3, 5.4, 6.8), (13.2, 7.6, 9.4), 'l')]
+            elif s in ('ws', 'ex', 'lu', 'st', 'pi', 'bk', 'mu', 'at', 'co', 'rt'): o += [box((12.3, 5.4, 6.8), (13.2, 7.6, 9.4), 'l')]
             els += tuck(o)
         if part == 'head' and s == 'ro': els += tuck([box((3.2, 17.0, 2.5), (12.8, 18.2, 3.0), 'g'), box((7.2, 17.6, 2.2), (8.8, 19.4, 2.8), 'g'), box((7.6, 18.0, 2.05), (8.4, 18.8, 2.4), 'e'), box((3.1, 17.0, 2.6), (3.6, 18.2, 12.8), 'g'), box((12.4, 17.0, 2.6), (12.9, 18.2, 12.8), 'g')])
         if s == 'ha' and part == 'head': m['textures']['c_f'] = 'bm:block/fit_cecil_ha_face'

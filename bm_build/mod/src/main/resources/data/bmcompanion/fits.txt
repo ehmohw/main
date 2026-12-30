@@ -19,6 +19,7 @@ fx.ex: I've got pockets, and there's a snack in every one! Let's find a temple! 
 fx.cv: These boots are for STOMPING in the dark. Stomp, stomp! | I'm dressed for down here. I even brought a hanky for the dust!
 fx.st: I've got GOGGLES! Everything's got a gear on it! Even me! | Tick, tick, tick! I'm a very fancy clock!
 fx.pi: ARRR! That's all I know. ARRR! | I'm Captain Emma, and this is my HAT, and we're going to be very polite pirates!
+fx.bk: Don't look at me! I'm SHADY! ...Okay, look at me a little, this hat's so good. | Psst. Hey. Wanna buy a... um. A leaf? | I sewed these patches on myself! Can you tell? Don't say you can tell.
 fx.qu: Oh. Oh, it's so FULL. I feel like I ought to stand up straighter. | Is this what I'd wear? As a real queen? ...I'd still go barefoot under it.
 fx.mu: I'm a MUSHROOM! Pick me! ...Don't really pick me! | If a frog sits under my hat, he LIVES there now. That's the rule!
 fx.kw: The storm got in my hair again! It's all ZAPPY! | Don't worry. It's still me. I just crackle a bit when it thunders.
@@ -49,6 +50,7 @@ fx.ex: I'm not lost. I'm EXPLORING. There's a belt for it and everything. | One 
 fx.cv: Hard boots, low ceiling. I can work with this. | If it drips on me one more time, I'm fighting the cave.
 fx.st: I don't know what half these gears do. Don't touch that one. | Goggles down. This room's trying to kill us, and I want to SEE it try.
 fx.pi: I've always wanted to say this. Everybody give me your stuff. | Good hat. GREAT hat. The sea can't have it.
+fx.bk: Finally, something with pockets. Don't ask what's in them. | I found a hole in this. I also found a coin in the hole. | Nobody's looked me in the eye all day. It's great.
 fx.mu: I look like something you'd find on a log. ...I look AMAZING. | One word about fun guys. One word.
 fx.at: Number one. Obviously. | Warmed up. Stretched. You're all in trouble.
 fx.co: This isn't a costume. This is just who I am. | Leather. Shades. No questions.
@@ -77,6 +79,7 @@ fx.ex: Sensible shoes, a good belt, and a sandwich. That's an expedition. | Nobo
 fx.cv: Watch your heads. Mind your FEET. Oh, I sound like a tunnel sign. | I brought the good lantern and the bad sandwiches. We'll manage.
 fx.st: I can hear it ticking, honey. Should it be ticking? | A place for every gear, and a gear in every place! I love it!
 fx.pi: I got to that kingdom by shipwreck, honey. I'm halfway to a pirate already! | All aboard! And everybody wears sunscreen on MY ship!
+fx.bk: Everything's a little frayed, and I feel ten feet tall. | Your queen has never SEEN that crate before in her life, honey. | I know a guy. I don't! But doesn't it sound good?
 fx.mu: I'm shade AND lunch! Everybody get under! | It's just the thing for standing very still and being pleasant, honey.
 fx.at: I haven't worn shorts since the shipwreck, honey! | If I pull something, nobody tell Emma.
 fx.co: There are palm trees on my shirt, honey. I'm officially on VACATION. | Emma says I look "so embarrassing." I've never been prouder.
@@ -105,6 +108,7 @@ fx.ex: Lead on, darling! If there's a lost city, it's been looking for ME! | I p
 fx.cv: It's dreadfully dark, darling. Good thing I'm here. | A cave! I've run a whole kingdom at the bottom of the SEA, darling. This is only a dry one.
 fx.st: I've no idea what it does, darling, but it does it with such CONFIDENCE. | Goggles! I look like I'm about to invent something and then blame somebody!
 fx.pi: A deck, a hat and a good wind! I'm a SAILOR, darling, never mind the crown! | Hand over the jewels! ...No, no, I've got my own. It's just such fun to SAY!
+fx.bk: It's patched, it's scuffed, it smells of rope. Darling, I'm keeping it. | No names. You may call me... the Duchess. | I haggled for this hat. I LOST. It was exhilarating!
 fx.re: The kingdom, darling. One doesn't go home in one's sandals. | State colors. Stand back, or you'll be knighted by accident.
 fx.mu: A PINK one, darling! The other mushrooms are simply SEETHING! | At last, a hat wider than my opinions!
 fx.at: SHORTS, darling! In PUBLIC! I feel twenty! | Number three! I demanded number three!
@@ -134,6 +138,7 @@ fx.ex: Machete's sharp. Follow me. | Drink water. All of you.
 fx.cv: Watch the ceiling. | Light first. Then us.
 fx.st: The goggles are practical. | It ticks. I'll get used to it.
 fx.pi: I guard ships. This feels backward. | Good boots for a wet deck.
+fx.bk: Good boots. Quiet. | I'm not smuggling. I'm standing here.
 fx.mu: It's a mushroom. I'm a mushroom. | Good cover. Blends in here.
 fx.sp: Light clothes. Good walking weather. | Feels like a day off.
 fx.su: The hat keeps the sun out. | Too hot for plate.
@@ -166,6 +171,7 @@ fx.ex: I've explored this jungle before! I left a sandwich here! It's a TREE now
 fx.cv: I've got a rock in my shoe! I put it there! It's a PET! | Cave robe! You can tell, because I can't see it!
 fx.st: It's got a gear on it! It doesn't DO anything! Neither do I! | I wound myself up this morning! I've got till about four o'clock!
 fx.pi: ARRR! I've got a hat, and a hood, and NO boat! | X marks the spot! I drew it on Leo! He hasn't noticed!
+fx.bk: Nobody trusts a wizard with patches. It's wonderful! | I've got potions. I've got OTHER potions. | If anybody asks, I'm a very tall raccoon.
 fx.ro: Royal robes! From THEM! It itches! It itches with TAXES! | I look like somebody who'd exile me! I ought to exile ME!
 fx.sp: It's got FLOWERS on it! A bee followed me home! His name's Greg! | Spring robe! I sneezed, and now it's got a PATTERN!
 fx.su: Summer robe! It's the same robe, but I'm SWEATIER! | I'd take the hood off, but then where would my head GO?

@@ -151,7 +151,7 @@ public final class Glue {
 			}
 			// (4.1y/4.2b: Guard against detached/drifted torso displays — e.g. Leo's le_body separating horizontally from its host/limbs/regalia.
 			//  Never snap during carried flights like Wraithfire Emma's bm.emcar, where the body intentionally rides ahead of the camera/host motion!)
-			if (!h.isPassenger() && !h.isVehicle() && !h.entityTags().contains("bm.emcar") && h instanceof net.minecraft.world.entity.TamableAnimal ta && net.blackmarket.companion.life.Roster.of(ta) instanceof net.blackmarket.companion.life.Roster.F rf && rf.key.equals("leo")) {
+			if (!h.isPassenger() && !net.blackmarket.companion.life.Life.carrying(h) && !h.entityTags().contains("bm.emcar") && h instanceof net.minecraft.world.entity.TamableAnimal ta && net.blackmarket.companion.life.Roster.of(ta) instanceof net.blackmarket.companion.life.Roster.F rf && rf.key.equals("leo")) {
 				for (Display d : b.parts) {
 					if (d.isRemoved() || d.level() != level || d.isPassenger() || fading(d)) continue;
 					if (!d.entityTags().contains(rf.pre + "body")) continue;

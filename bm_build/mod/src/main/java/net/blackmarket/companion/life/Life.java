@@ -315,6 +315,8 @@ public final class Life {
 	}
 
 	/** it can't do anything of its own now: sitting by your order, riding, held at a post, in the pack's own moment */
+	/** somebody's up on it. (Never isVehicle(): the box you click on rides it too, so it was "carrying somebody" all day long, and never changed its clothes or its shoes out of doors) */
+	public static boolean carrying(Entity f) { for (Entity q : f.getPassengers()) if (q instanceof net.minecraft.world.entity.LivingEntity && !(q instanceof net.minecraft.world.entity.decoration.ArmorStand)) return true; return false; }
 	static boolean busy(S st) {
 		TamableAnimal f = st.f;
 		return f.isNoAi() || held(st);

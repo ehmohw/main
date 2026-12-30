@@ -18,7 +18,7 @@ PAL = {
     'wi': dict(em=('#6a5446', '#c83a4a', '#ffffff', '#d8f0ff', '#d8dce8', 'flake'), ce=('#4a5468', '#8ac0e8', '#ffffff', '#e8f8ff', '#c8d8e8', 'flake'), av=('#5a4a5a', '#3a5a9a', '#f0f4ff', '#d8e8ff', '#e8c04a', 'flake'), pq=('#5a4438', '#2a7a78', '#ffffff', '#d8fff8', '#e8c04a', 'flake'), al=('#6a5060', '#f08ad0', '#ffffff', '#e8f4ff', '#d8dce8', 'flake')),
     'ho': dict(_=('#c8a890', '#f0c8d8', '#ff9ab8', '#fff4f8', '#e8c04a', 'heart')), 'ne': dict(_=('#2a1a1c', '#8a2a22', '#ff8a2a', '#ffe08a', '#d8a03a', 'flame')), 'en': dict(_=('#241a34', '#7a4aa8', '#e0a0ff', '#fff0ff', '#e8e0b0', 'chorus')), 'hl': dict(_=('#1e1a28', '#4a3a78', '#a89ad8', '#e8e0ff', '#b8a8d8', 'soul')), 'he': dict(_=('#1c1c24', '#2e2e3a', '#f0c040', '#fff0b0', '#f0c040', 'coin')),
     'cv': dict(_=('#4a3a2c', '#7a6048', '#7ae0d0', '#d8fff8', '#c87a4a', 'crystal')), 'ft': dict(_=('#c8a070', '#f8d8e4', '#ff8ab0', '#fff8d0', '#f0c040', 'blossom')), 'cs': dict(_=('#6a5040', '#e8d8c0', '#c87a5a', '#fff4e4', '#c8a050', 'heart')), 're': dict(_=('#5a3a4a', '#6a2a8e', '#f0c040', '#fff0b0', '#f0c040', 'crown'))}
-FLEECE = ('wi', 'xm', 'cs', 'ar'); HEEL = ('ro', 'qu', 'va', 'lu', 'hy', 'do', 'hw', 're', 'ny'); IRON = ('ne', 'en', 'hl', 'he', 'cv', 'st', 'dr', 'vo', 'pi', 'ws', 'bl', 'sc', 'ex')
+FLEECE = ('wi', 'xm', 'cs', 'ar'); HEEL = ('ro', 'qu', 'va', 'lu', 'hy', 'do', 'hw', 're', 'ny'); IRON = ('ne', 'en', 'hl', 'he', 'cv', 'st', 'dr', 'vo', 'pi', 'ws', 'bl', 'sc', 'ex', 'bk')
 SKIP = ('g4', 'ha', 'kw')                                # (their feet are done already: retro_art, fits2_art.makeup; and hers in a storm goes with her greaves)
 
 
@@ -127,14 +127,14 @@ def boots(A, s, pre, r, memo):
     return n
 
 
-def apply(root):
+def apply(root, only=None):
     A = root + '/assets/bm/'; T = A + 'textures/block/'; n = 0
-    for f in glob.glob(A + 'models/item/fso_*.json') + glob.glob(A + 'models/item/fsb_*.json') + glob.glob(A + 'items/fit_*_snow*_leg*.json') + glob.glob(A + 'items/fit_*_rain*_leg*.json') + glob.glob(A + 'items/fit_*_trek*_leg*.json') + [q for q in glob.glob(A + 'models/item/fsc_*.json')] + [q for q in glob.glob(A + 'items/fit_*_leg[rl].json') if re.match(r'fit_[a-z0-9]{2}_(shoe_|shoeonly_)?(em|ce|av|pq)_leg', os.path.basename(q)) and 'fsc_' in open(q).read()] + glob.glob(A + 'items/fit_*_sandal*_*.json') + glob.glob(A + 'items/fit_*_lace*_*.json') + glob.glob(A + 'items/fit_*_flip*_*.json'):
+    for f in () if only else glob.glob(A + 'models/item/fso_*.json') + glob.glob(A + 'models/item/fsb_*.json') + glob.glob(A + 'items/fit_*_snow*_leg*.json') + glob.glob(A + 'items/fit_*_rain*_leg*.json') + glob.glob(A + 'items/fit_*_trek*_leg*.json') + [q for q in glob.glob(A + 'models/item/fsc_*.json')] + [q for q in glob.glob(A + 'items/fit_*_leg[rl].json') if re.match(r'fit_[a-z0-9]{2}_(shoe_|shoeonly_)?(em|ce|av|pq)_leg', os.path.basename(q)) and 'fsc_' in open(q).read()] + glob.glob(A + 'items/fit_*_sandal*_*.json') + glob.glob(A + 'items/fit_*_lace*_*.json') + glob.glob(A + 'items/fit_*_flip*_*.json'):
         if re.match(r'(fso_|fsc_|fit_[a-z0-9]{2}_(?:shoe_|shoeonly_)?(?:em|ce|av|pq)_leg|fit_(?!g4|ha)[a-z0-9]+_(sandal|lace|flip|snow|rain|trek)(off)?_|fsb_)', os.path.basename(f)): os.remove(f)
     have = sorted({(m[1], m[2]) for f in glob.glob(A + 'items/fit_*_body*.json') if (m := re.fullmatch(r'fit_([a-z0-9]{2})_(?:casual_|relax_)?(em|ce|av|pq|al)_body.*\.json', os.path.basename(f)))} | ({('re', 'pq')} if os.path.exists(A + 'items/pq_body_r.json') else set()))
     memo = {}
     for s, pre in have:
-        if s in SKIP: continue
+        if s in SKIP or only and s not in only: continue
         r = row(s, pre); key = f'{s}_{pre}'
         SA._leather(r[0], 71, True).save(T + f'fso_{key}_0.png'); SA._leather(r[1], 72, True).save(T + f'fso_{key}_1.png'); SA._leather(r[2], 74, True).save(T + f'fso_{key}_2.png'); charm(*r[2:6]).save(T + f'fso_{key}_c.png')
         if s in FLEECE: fleece('#f4f0ec').save(T + 'fso_fleece.png')
