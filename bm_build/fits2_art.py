@@ -425,7 +425,7 @@ def hats(rd, save, A):
     PAINTED.clear(); lantern(A)
     for s, (cut, cols) in HATS.items():
         for who, pre in (('emma', 'em'), ('celi', 'ce'), ('ava', 'av'), ('pearlq', 'pq'), ('leo', 'le'), ('cecil', 'cec2')):
-            if s in ('su', 'au', 'wi', 'co') and who != 'leo' or s in retro_art.NEW and who not in PAL[s]: continue
+            if s == 'wi' or s in ('su', 'au', 'co') and who != 'leo' or s in retro_art.NEW and who not in PAL[s]: continue
             c = Cloth(cols.get(who, HAT[who][0]), 'cowboy' + who + (s if s != 'ws' else ''), 'twill', 1); c.down('#000000', .8, .25); c.img().save(A + f'textures/block/fit_{who}_{s}_h.png'); q = Cloth({'st': '#7af0d8', 'ea': '#ff9ac8', 'tg': '#f0b040', 'rtceli': '#4aff8a', 'rpleo': '#d83a3a', 'rpava': '#e8404a', 'gzleo': '#f8f4e8'}.get(s + who if s + who in ('rtceli', 'rpleo', 'rpava', 'gzleo') else s, '#f4efe2'), 'q' + s + who, 'none', 0); [q.shade(a, b, 34 if (a + b) % 16 < 4 else 0) for a in range(64) for b in range(64)]; q.img().save(A + f'textures/block/fit_{who}_{s}_q.png'); tx = {k: f'bm:block/fit_{who}_{s}_{k}' for k in 'tlhq'}; tx['g'] = 'bm:block/av_gold'; tx['n'] = tx['h']; tx['d'] = 'bm:block/fit_leo_dr_t'
             if who == 'cecil': continue                        # (his goes on over his hood: cecil())
             for f in rd.all(pre + '_head'):
@@ -462,8 +462,9 @@ def leo(s, fit, w, tx, rd, save, A):
     for sd in 'rl':
         m = rd('relax_le_leg' + sd); q = max(m['elements'], key=lambda e: e['to'][1] - e['from'][1]); (a0, _, c0), (a1, b1, c1) = q['from'], q['to']; o = [box((a0, -4.0, c0), (a1, b1, c1), 'p'), box((a0 - .15, -4.6, c0 - .15), (a1 + .15, -.4, c1 + .15), 'b'), box((a0 - .27, -1.0, c0 - .27), (a1 + .27, -.1, c1 + .27), 'l')]
         save(f'fit_{s}_le_leg{sd}', m, tuck(o + [box((a0 - .15, -6.0, 4.9), (a1 + .15, -4.2, c1 + .2), 'b'), box((a0 + .15, -6.0, 3.7), (a1 - .15, -4.8, 5.0), 'b'), box((a0 - .22, -6.06, 3.6), (a1 + .22, -5.7, c1 + .27), 'b')]), tx)
-    if w['bare']: return                                       # (Java takes his helmet off with these: Outfits.bareheaded)
-    c0, below, c1, c2, tr, _ = pal(s, 'leo'); plate, edge = {'hy': ('#e4e2dc', '#e8b840'), 'do': ('#d4dce2', '#3cc8b8'), 'ar': ('#a8c4dc', '#6affc0'), 'vo': ('#33363e', '#5cff70'), 'hw': ('#4a3a44', '#e8802a')}.get(s, (c0, c1)); done = {}
+    if w['bare'] and s != 'wi': return                          # (6.4, the owner: "Leo should still wear some kind of helmet armor in the cold, though I don't mind a festive twist")
+    # (Java takes his helmet off with these: Outfits.bareheaded)
+    c0, below, c1, c2, tr, _ = pal(s, 'leo'); plate, edge = {'hy': ('#e4e2dc', '#e8b840'), 'do': ('#d4dce2', '#3cc8b8'), 'ar': ('#a8c4dc', '#6affc0'), 'vo': ('#33363e', '#5cff70'), 'hw': ('#4a3a44', '#e8802a'), 'wi': ('#b6c4d4', '#b4303a')}.get(s, (c0, c1)); done = {}
     for f in sorted(glob.glob(A + 'models/item/le_head*.json')):
         j = json.load(open(f)); nm = os.path.basename(f)[:-5]
         for k, v in list(j['textures'].items()):
@@ -476,6 +477,10 @@ def leo(s, fit, w, tx, rd, save, A):
                     for _ in range(max(2, im.width // 12)): im.putpixel((r.randrange(im.width), r.randrange(im.height)), rgb(c1) + (255,))
                 im.save(A + f'textures/block/fit_leo_{s}_{q}.png'); done[q] = f'bm:block/fit_leo_{s}_{q}'
             j['textures'][k] = done[q]
+        if s == 'wi':                                          # (fleece round the brow and under the ears, holly at one side, and a bobble where the plume goes)
+            for k, c in (('snow', '#f4f8fc'), ('holly', '#2f7a3c'), ('berry', '#d42a34')): Cloth(c, 'leo' + k, 'twill', 1).img().save(A + f'textures/block/fit_leo_wi_{k}.png'); j['textures'][k] = f'bm:block/fit_leo_wi_{k}'
+            j['elements'] = [e for e in j['elements'] if e['from'][1] < 16.3] + [box((4.45, 12.15, 3.95), (11.55, 13.25, 12.0), 'snow'), box((4.4, 7.5, 7.0), (5.4, 9.5, 12.0), 'snow'), box((10.6, 7.5, 7.0), (11.6, 9.5, 12.0), 'snow'), box((7.2, 16.4, 7.2), (8.8, 18.0, 8.8), 'snow'),
+                                                                           box((9.3, 13.2, 3.7), (11.3, 14.2, 4.3), 'holly'), box((8.5, 13.7, 3.75), (9.9, 14.9, 4.25), 'holly'), box((9.4, 13.3, 3.45), (10.0, 13.9, 3.9), 'berry'), box((9.9, 13.8, 3.5), (10.45, 14.35, 3.95), 'berry')]
         json.dump(j, open(A + f'models/item/fit_{s}_{nm}.json', 'w'), separators=(',', ':')); json.dump({'model': {'type': 'minecraft:model', 'model': f'bm:item/fit_{s}_{nm}'}}, open(A + f'items/fit_{s}_{nm}.json', 'w'), separators=(',', ':'))
 
 

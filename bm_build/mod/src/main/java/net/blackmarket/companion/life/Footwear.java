@@ -159,6 +159,13 @@ public final class Footwear {
 		if (!k.isEmpty() && !Seat.has(k + "_" + leg) && !Seat.has(k + "_" + baseLeg) && k.equals("flip") && (Seat.has("sandal_" + leg) || Seat.has("sandal_" + baseLeg))) k = "sandal";
 		return !k.isEmpty() && (Seat.has(k + "_" + leg) || Seat.has(k + "_" + baseLeg)) ? k : "";
 	}
+	/** 6.4 [feet], the owner: "their shoes removed often change to a different model than what they actually removed": what's on that foot this moment, by itself ("": there's no telling) */
+	static String took(Display.ItemDisplay leg, boolean indoors) {
+		var id = leg == null ? null : leg.getSlot(0).get().get(DataComponents.ITEM_MODEL); if (id == null) return ""; var m = java.util.regex.Pattern.compile("^(fit_[a-z0-9]+_)?(?:(snow|rain|trek|sandal|lace|flip|slipper|loafer)_)?(.*)$").matcher(id.getPath()); if (!m.matches()) return "";
+		String fit = m.group(1) == null ? "" : m.group(1), kind = m.group(2), g = m.group(3); if (g.startsWith("shoeonly_") || g.startsWith("sock") || g.startsWith("bare") || g.startsWith("foot")) return "";
+		for (int i = 0; i < 4; i++) { for (String f : fit.isEmpty() ? new String[] { "" } : new String[] { fit, "" }) for (String k : kind != null ? new String[] { kind + "off_" } : indoors ? new String[] { "shoeonly_", "shoe_" } : new String[] { "shoe_", "shoeonly_" }) if (Seat.has(f + k + g)) return f + k + g; int u = g.lastIndexOf('_'); if (u < 3) break; g = g.substring(0, u); }
+		return "";
+	}
 	/** the pair by itself, for the leg it's off (indoors: with no sock in it); returns "" if no off-shoe model exists */
 	static String off(String who, String key, String leg, boolean indoors) {
 		String hs = indoors ? homeShoe(who, key) : null;

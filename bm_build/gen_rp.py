@@ -1063,6 +1063,7 @@ if __name__ == '__main__':
     import shells_art; shells_art.apply(OUTROOT + '/BlackMarket_RP')     # the Gameboy's other shells, and what it launches
     import jet_art; jet_art.apply(OUTROOT + '/BlackMarket_RP')       # Axiom's boosters (after its own models)
     import axiom2_art; axiom2_art.apply(OUTROOT + '/BlackMarket_RP')       # (6.3) its rust, netherite's eyes, the drill
+    import mega_art; mega_art.apply(OUTROOT + '/BlackMarket_RP')       # (6.4) Mega Axiom, in every plating he has
     import cards_art; cards_art.apply(OUTROOT + '/BlackMarket_RP')   # a hand of cards for game night
     import steve_art; steve_art.armor(OUTROOT + '/BlackMarket_RP')     # (5.8: the armor he can be given, on him)
     import men_shoes_art; men_shoes_art.apply(OUTROOT + '/BlackMarket_RP')     # (5.6: Emerson's, Axel's and Aristocratus's)

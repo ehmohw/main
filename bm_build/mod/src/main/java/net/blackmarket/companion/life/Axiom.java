@@ -85,11 +85,11 @@ public final class Axiom {
 		ORES.put("coal", new Ore("Coal", 0x8A8A92, "Furnace Breath: a cone of fire, 5 to all in it", Set.of("coal", "charcoal")));
 		ORES.put("netherite", new Ore("Netherite", 0xB07AE0, "Blackout: he goes up out of sight, and comes down on them. 24 damage, and all round it", Set.of("netherite_ingot", "netherite_scrap", "ancient_debris")));
 	}
-	private static final class Kept { Set<String> learned = new LinkedHashSet<>(); boolean dig; int take = 1; JsonElement bin; String paint; boolean kingdom; }
+	private static final class Kept { Set<String> learned = new LinkedHashSet<>(); boolean dig; int take = 1; JsonElement bin; String paint; boolean kingdom, mega; JsonElement gem; int bottles, xp; }
 	private static Map<String, Kept> data = new HashMap<>(); private static MinecraftServer from; private static Path file; private static boolean dirty;
 	private static final Gson GSON = new Gson();
 	private static final Map<UUID, SimpleContainer> BIN = new HashMap<>();
-	static final class At { boolean dive; double top; int chain, bounce = -1000, tapB; boolean inB; int grip, charge, tap, tapL, tapR, leap = -1000, drillTill, hint, trick, mantle; boolean inL, inR, sky; String drill = ""; Direction wall = Direction.NORTH; final AxiomFight.Mind mind = new AxiomFight.Mind(); int next, over, dug, air, flew, off, said, stuck, near; boolean fly, held, chase, land; Vec3 hover, way = Vec3.ZERO, was; float yaw; net.minecraft.world.entity.Interaction deck; final List<TamableAnimal> riders = new ArrayList<>(); String ore = ""; boolean full; }
+	static final class At { int change; double high; boolean dive; double top; int chain, bounce = -1000, tapB; boolean inB; int grip, charge, tap, tapL, tapR, leap = -1000, drillTill, hint, trick, mantle; boolean inL, inR, sky; String drill = ""; Direction wall = Direction.NORTH; final AxiomFight.Mind mind = new AxiomFight.Mind(); int next, over, dug, air, flew, off, said, stuck, near; boolean fly, held, chase, land; Vec3 hover, way = Vec3.ZERO, was; float yaw; net.minecraft.world.entity.Interaction deck; final List<TamableAnimal> riders = new ArrayList<>(); String ore = ""; boolean full; }
 	private static final Map<TamableAnimal, At> ALL = new java.util.WeakHashMap<>();
 
 	// ================================================================ kept
@@ -117,6 +117,10 @@ public final class Axiom {
 			Entity e = target instanceof net.minecraft.world.entity.Interaction i ? Touch.owner(i, p) : target;
 			if (!(e instanceof TamableAnimal f) || !mine(f) || f.getOwner() != p) return InteractionResult.PASS;
 			ItemStack held = p.getMainHandItem(); String bm = ChaosGem.bmId(held);
+			if ("ethereal_gem".equals(bm)) {                                                     // (6.4, the owner: "This bad boi requires an ethereal gem to run")
+				if (tier(p) < 3) { p.sendOverlayMessage(Component.literal("Axiom needs Queen Ava's third honor before he can hold that much power.").withColor(0xE8D8B0)); return InteractionResult.SUCCESS; } Kept k = of(p); if (k.gem != null) { p.sendOverlayMessage(Component.literal("Axiom already has an Ethereal Gem.").withColor(0xE8D8B0)); return InteractionResult.SUCCESS; }
+				SimpleContainer c = new SimpleContainer(1); c.setItem(0, held.copyWithCount(1)); k.gem = Bags.write(Life.server, c); held.shrink(1); k.mega = true; dirty = true; save(); p.sendSystemMessage(Component.literal("Axiom took the Ethereal Gem. ").withColor(0xE8B0FF).append(Component.literal("Mega Axiom: On. Turn it off, or take the gem back, under Axiom's works.").withColor(0xC8C8C8))); return InteractionResult.SUCCESS;
+			}
 			if (bm != null || held.isEmpty()) return InteractionResult.PASS;
 			String id = BuiltInRegistries.ITEM.getKey(held.getItem()).getPath();
 			for (var o : ORES.entrySet()) if (o.getValue().items().contains(id) && !of(p).learned.contains(o.getKey())) { learn(p, f, o.getKey(), held); return InteractionResult.SUCCESS; }
@@ -153,7 +157,7 @@ public final class Axiom {
 				p.sendSystemMessage(Component.literal("The people of the Underwater Kingdom gave Axiom a fresh coat of blue! ").withColor(0x4A92E0).append(Component.literal("Change his paint under Axiom's works.").withColor(0xC8C8C8)));
 				Life.sayText(st, "I HAVE BEEN PAINTED. IT IS BLUE. NOBODY HAS EVER PAINTED ME BEFORE.", Chatter.Kind.ANSWER);
 			}
-			AxiomFight.run(p, st, lv, a);
+			grow(p, st, lv, a, up); AxiomFight.run(p, st, lv, a);
 			if (Life.now % 4 == 0) take(p, st.f, lv, a);
 			if (Life.now >= a.over && !a.ore.isEmpty()) { eyes(st.f, ""); a.ore = ""; } else if (!a.ore.isEmpty()) eyes(st.f, a.ore);
 		}
@@ -169,6 +173,28 @@ public final class Axiom {
 	}
 	/** (mixin/RideHandsMixin) @return it was his to answer */
 	public static boolean hand(ServerPlayer p, boolean swap) { if (!(p.getVehicle() instanceof TamableAnimal f) || !mine(f)) return false; if (swap) AxiomFight.hands(p, f); else AxiomFight.click(p, f); return true; }
+	// ================================================================ the great form
+	/** (the owner: "large enough to carry even big followers like Apophiss") */
+	static final Set<String> GREAT = Set.of("apo", "omega", "kw", "bloo", "sovereign", "lightbringer", "bones", "rex", "talus", "ferro", "trivyrn");
+	static boolean great(TamableAnimal q) { return q.getBbWidth() > 1.15f || q.getBbHeight() > 2.25f || GREAT.contains(Crewed.key(q)); }
+	private static boolean ready(ServerPlayer p) { Kept k = of(p); return k.mega && k.gem != null && tier(p) >= 3; }
+	private static void grow(ServerPlayer p, Life.S st, ServerLevel lv, At a, boolean up) {
+		TamableAnimal f = st.f; boolean is = Grip.mega(f), want = ready(p) && !f.entityTags().contains("bm.xjcz"); if (want == is) { a.change = 0; return; } if (f.isNoAi() || f.tickCount < 90 || a.mind.busy() && a.change == 0 || a.grip != 0 || st.lying != 0) return;
+		var sc = f.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.SCALE); if (sc == null) return;
+		if (a.change == 0) {
+			if (want) { double w = 2.0, h = 4.2; if (!lv.noCollision(f, new AABB(f.getX() - w * .7, f.getY() + .1, f.getZ() - w * .7, f.getX() + w * .7, f.getY() + h, f.getZ() + w * .7))) { if (Life.now % 200 == 0) p.sendOverlayMessage(Component.literal("Axiom needs more room to change.").withColor(0xE8D8B0)); return; } }
+			a.change = Life.now; a.mind.seq++; a.mind.move = "mega"; a.mind.until = Life.now + 56; f.getNavigation().stop(); Life.gesture(f, want ? "ax_mega" : "ax_unmega", 56, -1); Life.at(f, "playsound minecraft:block.beacon.activate neutral @a[distance=..40] ~ ~ ~ 1.4 " + (want ? "0.6" : "1.2")); Life.at(f, "playsound minecraft:block.piston.contract neutral @a[distance=..24] ~ ~ ~ 1 0.5"); return;
+		}
+		int t = Life.now - a.change; int[] nine = { 0xFF5A6A, 0xFF9A3A, 0xFFE05A, 0x7AE05A, 0x3AD8C8, 0x4A9AFF, 0x9A6AFF, 0xFF7AD8, 0xFFFFFF };
+		if (t < 26) for (int i = 0; i < 9; i++) { double an = t * .32 + i * Math.PI * 2 / 9, rr = 4.2 - t * .13; lv.sendParticles(new net.minecraft.core.particles.DustParticleOptions(nine[i], 1.6f), f.getX() + Math.cos(an) * rr, f.getY() + .3 + t * .08, f.getZ() + Math.sin(an) * rr, 2, .05, .05, .05, 0); }
+		if (t == 26) {
+			if (want) sc.addTransientModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(Grip.MEGA, Grip.GROWN - 1, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_BASE)); else { sc.removeModifier(Grip.MEGA); a.riders.stream().filter(q -> great(q)).toList().forEach(q -> { seated(q, false); q.stopRiding(); }); }
+			f.refreshDimensions(); AxiomFight.boomRing(lv, f.position(), want ? 7 : 4); for (int c : nine) lv.sendParticles(new net.minecraft.core.particles.DustParticleOptions(c, 2.2f), f.getX(), f.getY() + 2, f.getZ(), 26, 1.8, 1.4, 1.8, 0); Life.at(f, "playsound minecraft:entity.generic.explode neutral @a[distance=..48] ~ ~ ~ 1.2 0.6"); if (want) Life.at(f, "playsound minecraft:entity.warden.roar neutral @a[distance=..48] ~ ~ ~ 1 0.8");
+			Life.sayText(st, want ? new String[] { "ALL NINE, IN ONE. I AM NOW MORE.", "MEGA. IT IS WRITTEN ON THE INSIDE. I CHECKED.", "I HAVE TEETH NOW. THIS IS THE BEST DAY." }[Rooms.rnd(3)] : "POWERING DOWN. I MISS THE TEETH ALREADY.", Chatter.Kind.ANSWER);
+		}
+	}
+	/** (AxiomFight) something's been eaten: how many bottles that made */
+	static int ate(ServerPlayer p, int xp) { Kept k = of(p); k.xp += Math.max(4, xp); int n = k.xp / 7; k.xp %= 7; k.bottles += n; dirty = true; return k.bottles; }
 	static boolean ridden(Entity f) { for (Entity e : f.getPassengers()) if (e instanceof ServerPlayer) return true; return false; }
 	static void ride(ServerPlayer p, TamableAnimal f) {
 		if (p.getVehicle() == f) { p.stopRiding(); return; }
@@ -193,7 +219,7 @@ public final class Axiom {
 				return;
 			}
 			if (a.charge > 0) {                                                                // (let go: where you look is where it goes)
-				int c = a.charge; a.charge = 0; a.leap = Life.now; double w = Math.min(1, c / 30.0); Vec3 look = p.getLookAngle();
+				int c = a.charge; a.charge = 0; a.leap = Life.now; a.high = f.getY(); double w = Math.min(1, c / 30.0); Vec3 look = p.getLookAngle();
 				if (c < 5) { Life.gesture(f, "stop", 0, -1); f.setDeltaMovement(Mounts.push(p, in.sprint() ? 0.42 : 0.27).add(0, 0.62, 0)); }
 				else {
 					double v = 0.75 + w * (0.95 + 0.38 * tier); Vec3 d = new Vec3(look.x, Math.max(0.35, look.y), look.z).normalize(); f.setDeltaMovement(d.x * v * 1.35, d.y * v, d.z * v * 1.35); Life.gesture(f, "ax_launch", 22, -1);
@@ -201,8 +227,10 @@ public final class Axiom {
 				}
 				f.syncVelocity = true; f.needsSync = true; return;
 			}
-			if (f.onGround() && Life.now - a.leap > 6 && a.mantle == 0 || f.isInWater()) { if (a.leap > 0 && Life.now - a.leap < 400) { a.leap = -1000; } }
-			boolean leapt = !f.onGround() && Life.now - a.leap < 200;
+			if (f.onGround() && Life.now - a.leap > 6 && a.mantle == 0 || f.isInWater()) { if (a.leap > 0 && Life.now - a.leap < 400) {
+				a.leap = -1000; double drop = a.high - f.getY(); if (drop > 6 && !f.isInWater()) { AxiomFight.bomb(p, f, lv, drop, 0); a.mind.until = Life.now + 12; a.mind.move = "land"; a.mind.seq++; Life.gesture(f, "ax_land", 16, -1); f.setDeltaMovement(Vec3.ZERO); return; }          // (the owner: "Axiom's leap should end in a crash/quake AoE move (even in base form) if he launches up high enough")
+			} }
+			boolean leapt = !f.onGround() && Life.now - a.leap < 200; if (leapt) a.high = Math.max(a.high, f.getY());
 			if (leapt) {                                                                       // (in a leap: it keeps its way, and leans to yours)
 				Vec3 was = f.getDeltaMovement(), push = Mounts.push(p, 0.05); f.setDeltaMovement(was.x * 1.05 + push.x, was.y, was.z * 1.05 + push.z); turnTo(f, p.getYRot(), 10); f.syncVelocity = true; f.needsSync = true;
 				if (f.verticalCollision && Life.now - a.leap > 1 && ceiling(lv, f, 0.6) >= 0) { grab(f, a, 2, null); return; }
@@ -300,7 +328,7 @@ public final class Axiom {
 		a.fly = a.chase = a.land = false; a.hover = null; a.way = Vec3.ZERO; undeck(a); f.setNoGravity(false); f.resetFallDistance();
 		Life.at(f, "playsound minecraft:block.anvil.land neutral @a[distance=..24] ~ ~ ~ 0.5 0.5"); Life.at(f, "particle minecraft:cloud ~ ~0.1 ~ 1.2 0.05 1.2 0.06 24");
 	}
-	private static double size(TamableAnimal f) { return f.entityTags().contains("bm.xjcz") ? 0.572 : 1; }
+	private static double size(TamableAnimal f) { return Grip.mega(f) ? Grip.GROWN : f.entityTags().contains("bm.xjcz") ? 0.572 : 1; }
 	private static void undeck(At a) { if (a.deck != null) { a.deck.discard(); a.deck = null; } }
 	/** the follower whose back this is */
 	static TamableAnimal deckOf(net.minecraft.world.entity.Interaction i) { for (var e : ALL.entrySet()) if (e.getValue().deck == i) return e.getKey(); return null; }
@@ -345,9 +373,11 @@ public final class Axiom {
 
 	// ---- who comes along: two at most, of a size to
 	private static void board(ServerPlayer p, TamableAnimal f, At a) {
-		a.riders.removeIf(q -> { if (q.isAlive() && q.getVehicle() == f) return false; seated(q, false); return true; }); if (a.riders.size() >= 2 || a.land) return;
+		a.riders.removeIf(q -> { if (q.isAlive() && q.getVehicle() == f) return false; seated(q, false); return true; }); if (a.riders.size() >= (Grip.mega(f) ? 7 : 2) || a.land) return; boolean mega = Grip.mega(f);
 		for (Life.S o : Life.crew(p)) {
-			if (a.riders.size() >= 2) return; if (o.f == f || o.f.isPassenger() || o.f.distanceTo(f) > 18 || !Boats.fitsInBoat(o) || Mounts.can(o.f) || Crew.post(o.f) != null) continue;
+			if (a.riders.size() >= (mega ? 7 : 2)) return; if (o.f == f || o.f.isPassenger() || o.f.distanceTo(f) > 18 || Crew.post(o.f) != null) continue;
+			boolean awake = o.lying == 0 && !o.f.isOrderedToSit() && o.f.getTarget() == null && !Trance.active(o.f) && !o.r.key.equals("axiom"), light = o.r.kind.equals("float") && !great(o.f);                    // (the owner: "the Gem of Creativity seems unable to mount Axiom in his base form"; "In Mega form, every follower can fit")
+			if (!awake || !mega && (!Boats.fitsInBoat(o) && !light || Mounts.can(o.f))) continue;
 			if (!o.f.startRiding(f, true, true)) continue; o.moveTo = null; seated(o.f, true); a.riders.add(o.f); Life.at(o.f, "playsound minecraft:entity.iron_golem.step neutral @a[distance=..14] ~ ~ ~ 0.7 1.3");
 		}
 	}
@@ -359,7 +389,7 @@ public final class Axiom {
 	private static void shape(TamableAnimal f, boolean jets, boolean flat, String drill) {
 		var b = net.blackmarket.companion.body.Bodies.of(f); if (b == null) return;
 		for (var d : b.parts) {
-			if (!(d instanceof Display.ItemDisplay)) continue; var sl = d.getSlot(0); ItemStack it = sl == null ? null : sl.get(); Identifier m = it == null ? null : it.get(DataComponents.ITEM_MODEL); if (m == null || !m.getNamespace().equals("bm")) continue; String p = m.getPath(), to = p;
+			if (!(d instanceof Display.ItemDisplay)) continue; var sl = d.getSlot(0); ItemStack it = sl == null ? null : sl.get(); Identifier m = it == null ? null : it.get(DataComponents.ITEM_MODEL); if (m == null || !m.getNamespace().equals("bm")) continue; String p0 = m.getPath(), p = p0.replaceFirst("^qx_", "qm_"), to = p;
 			if (p.startsWith("qm_shin") || p.startsWith("qj_shin")) to = (jets ? "qj" : "qm") + p.substring(2); else if (p.startsWith("qm_core") || p.startsWith("qj_core")) to = (flat ? "qj" : "qm") + p.substring(2);
 			else if (p.startsWith("qm_orbs") || p.startsWith("qj_drill")) { String sk = p.replaceFirst("^(qm_orbs|qj_drill_[a-z]+)", ""); to = drill.isEmpty() ? "qm_orbs" + sk : "qj_drill_" + drill + sk; }
 			if (!to.equals(p)) { ItemStack c = it.copy(); c.set(DataComponents.ITEM_MODEL, Identifier.fromNamespaceAndPath("bm", to)); sl.set(c); }
@@ -368,10 +398,10 @@ public final class Axiom {
 	/** (Glue.beforeSend) 6.3, the owner: "Give Axiom a rusted "Autumn" skin that is unlocked by default": the pack's put its own plating on it; with none chosen, it's in its rust till it's been to the kingdom, and whichever you like after. At home as well */
 	public static void each(ServerLevel lv) {
 		for (Life.S st : Life.STATES.values()) {
-			if (!st.r.key.equals("axiom") || st.f.level() != lv || st.f.isRemoved()) continue; var b = net.blackmarket.companion.body.Bodies.of(st.f); if (b == null) continue; load(); String o = Footwear.who(st); Kept k = o == null ? null : data.get(o); boolean blue = k != null && "blue".equals(k.paint);
+			if (!st.r.key.equals("axiom") || st.f.level() != lv || st.f.isRemoved()) continue; var b = net.blackmarket.companion.body.Bodies.of(st.f); if (b == null) continue; load(); String o = Footwear.who(st); Kept k = o == null ? null : data.get(o); boolean blue = k != null && "blue".equals(k.paint), mega = Grip.mega(st.f);
 			for (var d : b.parts) {
-				if (!(d instanceof Display.ItemDisplay q)) continue; var sl = q.getSlot(0); ItemStack it = sl == null ? null : sl.get(); Identifier m = it == null ? null : it.get(DataComponents.ITEM_MODEL); if (m == null || !m.getNamespace().equals("bm")) continue; String p = m.getPath(); if (!p.startsWith("qm_") && !p.startsWith("qj_") || p.matches(".*_c\\d$")) continue;
-				String to = blue ? p.replaceFirst("_rust$", "") : p.endsWith("_rust") ? p : p + "_rust"; if (!to.equals(p) && Seat.has(to)) { ItemStack c = it.copy(); c.set(DataComponents.ITEM_MODEL, Identifier.fromNamespaceAndPath("bm", to)); sl.set(c); }
+				if (!(d instanceof Display.ItemDisplay q)) continue; var sl = q.getSlot(0); ItemStack it = sl == null ? null : sl.get(); Identifier m = it == null ? null : it.get(DataComponents.ITEM_MODEL); if (m == null || !m.getNamespace().equals("bm")) continue; String p = m.getPath(); if (!p.startsWith("qm_") && !p.startsWith("qj_") && !p.startsWith("qx_")) continue; String b0 = p.replaceFirst("^qx_", "qm_"); if (mega && b0.startsWith("qj_core")) b0 = "qm_core" + b0.substring(7);
+				String to = b0.matches(".*_c\\d$") ? b0 : blue ? b0.replaceFirst("_rust$", "") : b0.endsWith("_rust") ? b0 : b0 + "_rust"; if (mega && to.startsWith("qm_") && Seat.has("qx_" + to.substring(3))) to = "qx_" + to.substring(3); if (!to.equals(p) && Seat.has(to)) { ItemStack c = it.copy(); c.set(DataComponents.ITEM_MODEL, Identifier.fromNamespaceAndPath("bm", to)); sl.set(c); }
 			}
 		}
 	}
@@ -422,8 +452,8 @@ public final class Axiom {
 	/** its eyes, in an ore's color ("": its own again): the head's model, whatever plating it has on */
 	static void eyes(TamableAnimal f, String ore) {
 		Display.ItemDisplay h = Seat.part(f, "head"); if (h == null) return;
-		ItemStack it = h.getSlot(0).get(); Identifier m = it.get(DataComponents.ITEM_MODEL); if (m == null || !m.getPath().startsWith("qm_head")) return;
-		String to = m.getPath().replaceFirst("^qm_head(_x[a-z]+)?", ore.isEmpty() ? "qm_head" : "qm_head_x" + ore); if (to.equals(m.getPath())) return;
+		ItemStack it = h.getSlot(0).get(); Identifier m = it.get(DataComponents.ITEM_MODEL); if (m == null || !m.getPath().matches("q[mx]_head.*")) return; String h0 = m.getPath().replaceFirst("^qx_", "qm_");
+		String to = h0.replaceFirst("^qm_head(_x[a-z]+)?", ore.isEmpty() ? "qm_head" : "qm_head_x" + ore); if (to.equals(h0)) return;
 		ItemStack c = it.copy(); c.set(DataComponents.ITEM_MODEL, Identifier.fromNamespaceAndPath("bm", to)); h.getSlot(0).set(c);
 	}
 
@@ -437,6 +467,10 @@ public final class Axiom {
 		a.add(b("Storage bin: " + in + "/54", 0xFFE08A, "Open Axiom's storage. It keeps this even while it's away.", 2));
 		a.add(b("Digging: " + (k.dig ? "On" : "Off"), k.dig ? 0x7AFF7A : 0xB0B0B0, "While you ride, Axiom drills a 3x3 path wherever you walk or fly. Look down to go down, up to go up. It won't break chests, protected places or unbreakable blocks. Click to turn it " + (k.dig ? "off." : "on."), 3));
 		a.add(b("Paint: " + ("blue".equals(k.paint) ? "Kingdom Blue" : "Rusted Autumn"), "blue".equals(k.paint) ? 0x4A92E0 : 0xD2702A, k.kingdom ? "Click to change. Your chosen plating color goes over either one." : "Kingdom Blue: bring Axiom to the Underwater Kingdom.", 5));
+		if (tier(p) < 3) a.add(b("Mega Axiom: Locked", 0x808080, "Raise Axiom to Queen Ava's third honor, then give him an Ethereal Gem.", 6));
+		else if (k.gem == null) a.add(b("Mega Axiom: Needs a gem", 0xE8B0FF, "Right-click Axiom with an Ethereal Gem to power his Mega form.", 6));
+		else { a.add(b("Mega Axiom: " + (k.mega ? "On" : "Off"), k.mega ? 0x7AFF7A : 0xB0B0B0, "Bigger, with rocket launchers, jaws and room for everyone, giants too. Needs Companion size off. Click to turn it " + (k.mega ? "off." : "on."), 6)); a.add(b("Take back the gem", 0xE8B0FF, "Take the Ethereal Gem out. Axiom goes back to his usual form.", 7)); }
+		if (k.bottles > 0 || k.gem != null) a.add(b("Experience bottles: " + k.bottles, 0xC8FF7A, k.bottles > 0 ? "Click to take " + Math.min(16, k.bottles) + "." : "Mega Axiom makes these from weakened monsters he eats.", 8));
 		a.add(b("Collects: " + (k.take == 0 ? "Nothing" : k.take == 1 ? "Ores and metals" : "Ores, metals and stone"), 0xB8E0A0, "What Axiom pulls into its bin from the ground nearby. Click to change.", 4));
 		StringBuilder t = new StringBuilder("Right-click Axiom with an ore, ingot or mineral to teach it a new attack. (" + k.learned.size() + " of " + ORES.size() + ")\n"); for (var o : ORES.entrySet()) t.append("\n").append(k.learned.contains(o.getKey()) ? "✔ " + o.getValue().name() + " - " + o.getValue().tells() : "✖ " + o.getValue().name());
 		p.openDialog(Holder.direct(new MultiActionDialog(new CommonDialogData(Component.literal("Axiom's works").withColor(0x4A92E0), Optional.empty(), true, false, DialogAction.CLOSE, List.of(new PlainMessage(Component.literal(t.toString()).withColor(0xD8D8D8), 320)), List.of()), a,
@@ -445,11 +479,14 @@ public final class Axiom {
 	static boolean action(ServerPlayer p, int c) {
 		if (c < CODE || c > LAST) return false;
 		Kept k = of(p); TamableAnimal f = out(p);
-		if (f == null && c != CODE + 2 && c != CODE && c != CODE + 4 && c != CODE + 5) { p.sendOverlayMessage(Component.literal("Call Axiom first.").withColor(0x8AD4F8)); return true; }
+		if (f == null && c != CODE + 2 && c != CODE && c != CODE + 4 && c < CODE + 5) { p.sendOverlayMessage(Component.literal("Call Axiom first.").withColor(0x8AD4F8)); return true; }
 		switch (c - CODE) {
 			case 1 -> { ride(p, f); return true; }
 			case 2 -> { p.openMenu(new SimpleMenuProvider((id, inv, q) -> ChestMenu.sixRows(id, inv, bin(p)), Component.literal("Axiom's Bin"))); return true; }
 			case 3 -> { k.dig = !k.dig; dirty = true; }
+			case 6 -> { if (k.gem != null && tier(p) >= 3) { k.mega = !k.mega; dirty = true; } }
+			case 7 -> { if (k.gem != null) { SimpleContainer g = new SimpleContainer(1); Bags.read(Life.server, k.gem, g); ItemStack it = g.getItem(0); k.gem = null; k.mega = false; dirty = true; save(); if (!it.isEmpty() && !p.getInventory().add(it)) Block.popResource(p.level(), p.blockPosition(), it); } }
+			case 8 -> { int n = Math.min(16, k.bottles); if (n > 0) { k.bottles -= n; dirty = true; ItemStack it = new ItemStack(Items.EXPERIENCE_BOTTLE, n); if (!p.getInventory().add(it)) Block.popResource(p.level(), p.blockPosition(), it); } }
 			case 5 -> { if (!k.kingdom) p.sendOverlayMessage(Component.literal("Bring Axiom to the Underwater Kingdom to unlock Kingdom Blue.").withColor(0x4A92E0)); else k.paint = "blue".equals(k.paint) ? null : "blue"; dirty = true; }
 			case 4 -> { k.take = (k.take + 1) % 3; dirty = true; }
 			default -> {}

@@ -103,10 +103,34 @@ def closed(A, s, pre, r, memo):
     return n
 
 
+def boots(A, s, pre, r, memo):
+    """6.4, the owner: "I would actually recommend snowboots to match every unique follower outfit as opposed to locking her to the vorn outfit here": her snow boots, rain boots and walking boots in the outfit's own colors, on her and by themselves: bm:fit_<s>_snow_<leg>, .._snowoff_<leg>"""
+    n = 0; key = f'{s}_{pre}'; T = A + 'textures/block/'; cols = {'snow': r[1], 'rain': r[1], 'trek': r[0], 'treklace': r[2], 'treksole': r[4], 'trim': r[4]}
+    for kind in ('snow', 'rain', 'trek', 'snowoff', 'rainoff', 'trekoff'):
+        for sd in 'rl':
+            it = A + f'items/{kind}_{pre}_leg{sd}.json'
+            if not os.path.exists(it): continue
+            t = open(it).read()
+            def made(m):
+                src = m[1]; to = f'fsb_{key}_{src}'.replace('elf/', '')
+                if to in memo: return f'"bm:item/{to}"'
+                d = json.load(open(A + f'models/item/{src}.json')); hit = False
+                for k, v in d['textures'].items():
+                    q = re.fullmatch(r'bm:block/shoe_([a-z]+)_' + pre, v)
+                    if q and q[1] in cols:
+                        if f'{key}_{q[1]}' not in memo: memo[f'{key}_{q[1]}'] = 1; tinted(T + f'shoe_{q[1]}_{pre}.png', cols[q[1]]).save(T + f'fsb_{key}_{q[1]}.png')
+                        d['textures'][k] = f'bm:block/fsb_{key}_{q[1]}'; hit = True
+                if not hit: return m[0]
+                memo[to] = 1; json.dump(d, open(A + f'models/item/{to}.json', 'w'), separators=(',', ':')); return f'"bm:item/{to}"'
+            q = re.sub(r'"bm:item/((?:elf/)?%s_%s_leg[rl][a-z0-9_]*)"' % (kind, pre), made, t)
+            if q != t: open(A + f'items/fit_{s}_{kind}_{pre}_leg{sd}.json', 'w').write(q); n += 1
+    return n
+
+
 def apply(root):
     A = root + '/assets/bm/'; T = A + 'textures/block/'; n = 0
-    for f in glob.glob(A + 'models/item/fso_*.json') + [q for q in glob.glob(A + 'models/item/fsc_*.json')] + [q for q in glob.glob(A + 'items/fit_*_leg[rl].json') if re.match(r'fit_[a-z0-9]{2}_(shoe_|shoeonly_)?(em|ce|av|pq)_leg', os.path.basename(q)) and 'fsc_' in open(q).read()] + glob.glob(A + 'items/fit_*_sandal*_*.json') + glob.glob(A + 'items/fit_*_lace*_*.json') + glob.glob(A + 'items/fit_*_flip*_*.json'):
-        if re.match(r'(fso_|fsc_|fit_[a-z0-9]{2}_(?:shoe_|shoeonly_)?(?:em|ce|av|pq)_leg|fit_(?!g4|ha)[a-z0-9]+_(sandal|lace|flip)(off)?_)', os.path.basename(f)): os.remove(f)
+    for f in glob.glob(A + 'models/item/fso_*.json') + glob.glob(A + 'models/item/fsb_*.json') + glob.glob(A + 'items/fit_*_snow*_leg*.json') + glob.glob(A + 'items/fit_*_rain*_leg*.json') + glob.glob(A + 'items/fit_*_trek*_leg*.json') + [q for q in glob.glob(A + 'models/item/fsc_*.json')] + [q for q in glob.glob(A + 'items/fit_*_leg[rl].json') if re.match(r'fit_[a-z0-9]{2}_(shoe_|shoeonly_)?(em|ce|av|pq)_leg', os.path.basename(q)) and 'fsc_' in open(q).read()] + glob.glob(A + 'items/fit_*_sandal*_*.json') + glob.glob(A + 'items/fit_*_lace*_*.json') + glob.glob(A + 'items/fit_*_flip*_*.json'):
+        if re.match(r'(fso_|fsc_|fit_[a-z0-9]{2}_(?:shoe_|shoeonly_)?(?:em|ce|av|pq)_leg|fit_(?!g4|ha)[a-z0-9]+_(sandal|lace|flip|snow|rain|trek)(off)?_|fsb_)', os.path.basename(f)): os.remove(f)
     have = sorted({(m[1], m[2]) for f in glob.glob(A + 'items/fit_*_body*.json') if (m := re.fullmatch(r'fit_([a-z0-9]{2})_(?:casual_|relax_)?(em|ce|av|pq|al)_body.*\.json', os.path.basename(f)))} | ({('re', 'pq')} if os.path.exists(A + 'items/pq_body_r.json') else set()))
     memo = {}
     for s, pre in have:
@@ -116,6 +140,7 @@ def apply(root):
         if s in FLEECE: fleece('#f4f0ec').save(T + 'fso_fleece.png')
         if s in IRON or s in HEEL: SA._leather(r[4], 73, False).save(T + f'fso_{key}_m.png')
         if s != 're': n += closed(A, s, pre, r, memo)
+        n += boots(A, s, pre, r, memo)
         for kind in ('sandal', 'lace', 'flip', 'sandaloff', 'laceoff', 'flipoff'):
             for sd in 'rl':
                 it = A + f'items/{kind}_{pre}_leg{sd}.json'

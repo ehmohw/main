@@ -39,7 +39,7 @@ import java.util.function.IntFunction;
  */
 final class AxiomFight {
 	private AxiomFight() {}
-	static final class Mind { int since = -1000, until, next = 60, oreNext = 100, skyNext = 200, clickNext, gunsNext, seq, combo; boolean sky, rode; String move = ""; LivingEntity at; Vec3 dash; boolean busy() { return Life.now < until || sky; } }
+	static final class Mind { int since = -1000, until, next = 60, oreNext = 100, skyNext = 200, clickNext, gunsNext, seq, combo; boolean sky, rode; String move = ""; LivingEntity at, prey; Vec3 dash; int eatNext, bigNext; boolean busy() { return Life.now < until || sky; } }
 
 	// ================================================================ pieces
 	private static final class Piece { Display.ItemDisplay d; ServerLevel lv; int t, life; IntFunction<Vec3> at; IntFunction<Float> size; Vec3 spin; Runnable end; int trail = -1; }
@@ -51,13 +51,14 @@ final class AxiomFight {
 	}
 	/** (Axiom.run, once a tick) */
 	static void pieces() {
+		stuck();
 		for (Piece q : List.copyOf(PIECES)) {
 			if (q.d.isRemoved() || q.t++ > q.life) { q.d.discard(); PIECES.remove(q); if (q.end != null) try { q.end.run(); } catch (Exception e) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: Axiom's piece", e); } continue; }
 			Vec3 v = q.at.apply(q.t); q.d.setPos(v.x, v.y, v.z); Seat.turn(q.d, new Quaternionf().rotateYXZ((float) Math.toRadians(q.spin.y * q.t), (float) Math.toRadians(q.spin.x * q.t), (float) Math.toRadians(q.spin.z * q.t)), Math.max(0.01f, q.size.apply(q.t)), 2);
 			if (q.trail >= 0) q.lv.sendParticles(new DustParticleOptions(q.trail, 1.1f), v.x, v.y, v.z, 2, .08, .08, .08, 0);
 		}
 	}
-	static void stopping() { for (Piece q : PIECES) q.d.discard(); PIECES.clear(); }
+	static void stopping() { for (var w : List.copyOf(STUCK.values())) free(w); STUCK.clear(); for (Piece q : PIECES) q.d.discard(); PIECES.clear(); }
 	private static IntFunction<Vec3> line(Vec3 a, Vec3 b, int n, double bow) { return t -> { double u = Math.min(1, t / (double) n); return a.lerp(b, u).add(0, Math.sin(Math.PI * u) * bow, 0); }; }
 	/** up out of the ground, there a while, and back down into it */
 	private static void spike(ServerLevel lv, Vec3 at, String item, float size, int stay) { double h = size * 0.5; piece(lv, item, stay, t -> at.add(0, (t < 4 ? t / 4.0 : t > stay - 5 ? Math.max(0, (stay - t) / 5.0) : 1) * h * 1.6 - h, 0), t -> size, Vec3.ZERO, -1, null); }
@@ -72,7 +73,7 @@ final class AxiomFight {
 	}
 	private static Vec3 mid(LivingEntity e) { return e.position().add(0, e.getBbHeight() * .5, 0); }
 	private static Vec3 fw(TamableAnimal f) { return Vec3.directionFromRotation(0, f.getYRot()); }
-	private static double k(TamableAnimal f) { return f.entityTags().contains("bm.xjcz") ? .6 : 1; }
+	private static double k(TamableAnimal f) { return Grip.mega(f) ? 1.6 : f.entityTags().contains("bm.xjcz") ? .6 : 1; }
 	private static void sound(TamableAnimal f, String s, double v, double pi) { if (!f.isRemoved()) Life.at(f, String.format(java.util.Locale.ROOT, "playsound minecraft:%s neutral @a[distance=..32] ~ ~ ~ %.2f %.2f", s, v, pi)); }
 	/** the ground, thrown up in a ring */
 	static void dust(ServerLevel lv, Vec3 c, double r, int n) {
@@ -81,6 +82,7 @@ final class AxiomFight {
 	}
 	/** out it goes along the ground, ring after ring */
 	private static void shock(ServerLevel lv, Vec3 c, double r) { for (int i = 1; i <= (int) r; i++) { int q = i; Duo.later(i, () -> { dust(lv, c, q, 10 + q * 7); if (q % 2 == 0) for (int j = 0; j < 8; j++) lv.sendParticles(ParticleTypes.POOF, c.x + Math.cos(j * .785) * q, c.y + .2, c.z + Math.sin(j * .785) * q, 1, .1, .1, .1, .02); }); } }
+	static void boomRing(ServerLevel lv, Vec3 c, double r) { shock(lv, c, r); }
 	private static void beam(ServerLevel lv, Vec3 a, Vec3 b, int col) { Vec3 d = b.subtract(a); int n = (int) Math.clamp(d.length() * 2.2, 4, 90); var o = new DustParticleOptions(col, 1.25f); for (int i = 0; i <= n; i++) { Vec3 q = a.add(d.scale(i / (double) n)); lv.sendParticles(o, q.x, q.y, q.z, 1, .01, .01, .01, 0); } lv.sendParticles(ParticleTypes.ELECTRIC_SPARK, b.x, b.y, b.z, 7, .2, .2, .2, .2); lv.sendParticles(ParticleTypes.END_ROD, a.x, a.y, a.z, 1, .05, .05, .05, .02); }
 	private static Vec3 gun(TamableAnimal f, int side) { Vec3 w = fw(f); return f.position().add(w.scale(1.0 * k(f))).add(-w.z * side * .75 * k(f), 2.15 * k(f), w.x * side * .75 * k(f)); }
 	private static boolean flying(ServerLevel lv, LivingEntity e) { if (e.onGround() || e.isInWater() || e.isPassenger()) return false; for (int i = 1; i <= 3; i++) { BlockPos b = BlockPos.containing(e.getX(), e.getY() - i, e.getZ()); if (!lv.getBlockState(b).getCollisionShape(lv, b).isEmpty()) return false; } return true; }
@@ -107,7 +109,38 @@ final class AxiomFight {
 			case "slam" -> { begin(f, m, mv, 30, e); sound(f, "block.piston.contract", .9, .5); then(m, 6, () -> sound(f, "entity.breeze.jump", 1, .6)); then(m, 19, () -> crash(p, f, lv, 10, 5.5)); return 30; }
 			case "rush" -> { begin(f, m, mv, 20, e); sound(f, "entity.ravager.roar", .5, 1.5); Vec3 d = e == null ? fw(f) : e.position().subtract(f.position()).multiply(1, 0, 1).normalize(); then(m, 5, () -> m.dash = d.scale(.95)); for (int i = 6; i <= 15; i += 3) then(m, i, () -> { for (LivingEntity x : near(p, lv, f.position().add(d.scale(1.6 * z)).add(0, 1, 0), 2.2)) hit(p, f, lv, x, 5, d, 1.25, .4); dust(lv, f.position(), 1.3, 12); sound(f, "entity.iron_golem.step", 1, .5); }); then(m, 16, () -> m.dash = null); return 20; }
 			case "guns" -> { begin(f, m, mv, 40, e); sound(f, "block.iron_door.open", .8, 1.4); for (int i = 9; i < 36; i += 3) { int side = i % 6 == 0 ? 1 : -1; then(m, i, () -> { LivingEntity x = m.at != null && m.at.isAlive() ? m.at : above(p, f, lv, 36); if (x == null) return; m.at = x; Vec3 g = gun(f, side); beam(lv, g, mid(x), side > 0 ? 0x73D9FF : 0xFFDC73); hit(p, f, lv, x, 4, x.position().subtract(f.position()), .25, .05); sound(f, "entity.firework_rocket.blast", .7, 1.7); sound(f, "entity.blaze.shoot", .3, 1.9); }); } return 40; }
+			// ---- 6.4: the great one's own
+			case "barrage" -> { begin(f, m, mv, 44, e); sound(f, "block.iron_door.open", 1, .7); for (int i = 0; i < 9; i++) { int side = i % 2 == 0 ? 1 : -1, q = i; then(m, 10 + i * 3, () -> { List<LivingEntity> all = near(p, lv, f.position(), 30); all.removeIf(x -> !f.hasLineOfSight(x)); LivingEntity x = q % 3 == 0 && m.at != null && m.at.isAlive() || all.isEmpty() ? m.at : all.get(Rooms.rnd(all.size())); if (x == null || !x.isAlive()) return; tube(p, f, lv, side, q, x); }); } return 44; }
+			// (the owner: "a devastating slam attack that can wedge enemies into the ground, suffocating them"; "a AoE quake attack ... does more damage to wedged enemies")
+			case "wedge" -> { begin(f, m, mv, 38, e); sound(f, "entity.ravager.roar", .8, .7); then(m, 21, () -> { Vec3 c = f.position().add(fw(f).scale(2.8 * z)); for (LivingEntity x : near(p, lv, c.add(0, .5, 0), 3.4)) { hit(p, f, lv, x, 15, Vec3.ZERO, 0, 0); wedge(p, f, lv, x, 110 + 20 * Axiom.tier(p)); } shock(lv, c, 5); lv.sendParticles(ParticleTypes.EXPLOSION_EMITTER, c.x, c.y + .3, c.z, 1, 0, 0, 0, 0); sound(f, "item.mace.smash_ground_heavy", 1.8, .4); sound(f, "block.anvil.land", 1.2, .4); }); return 38; }
+			case "quake" -> { begin(f, m, mv, 62, e); sound(f, "entity.warden.emerge", .8, .9); for (int i = 0; i < 4; i++) { int w = i; then(m, 14 + i * 11, () -> { Vec3 c = f.position(); double r = 4.5 + w * 2.2; for (LivingEntity x : near(p, lv, c.add(0, .5, 0), r)) { boolean in = STUCK.containsKey(x); hit(p, f, lv, x, in ? 13 : 5 + w, x.position().subtract(c), in ? 0 : .35, in ? 0 : .5); if (in) { lv.sendParticles(ParticleTypes.CRIT, x.getX(), x.getY() + x.getBbHeight(), x.getZ(), 20, .4, .3, .4, .5); lv.sendParticles(ParticleTypes.DAMAGE_INDICATOR, x.getX(), x.getY() + x.getBbHeight() + .3, x.getZ(), 6, .3, .2, .3, .1); } } shock(lv, c, r);
+				for (int j = 0; j < 7 + w * 3; j++) { double an = j * Math.PI * 2 / (7 + w * 3) + w * .4; Vec3 g = c.add(Math.cos(an) * (r - 1), 0, Math.sin(an) * (r - 1)); BlockPos b = BlockPos.containing(g.x, g.y - .3, g.z); var bs = lv.getBlockState(b); if (bs.isAir()) continue; String it = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(bs.getBlock().asItem()).toString(); if (it.equals("minecraft:air")) continue; spike(lv, g, it, .9f, 12); } sound(f, "item.mace.smash_ground_heavy", 1.4, .5 + w * .06); sound(f, "entity.generic.explode", .7, .5 + w * .08); }); } return 62; }
+			case "devour" -> { begin(f, m, mv, 40, e); sound(f, "entity.ravager.roar", 1, .6); Vec3[] from = { e.position() }; m.prey = e; for (int i = 8; i < 22; i++) { double u = Math.min(1, (i - 8) / 7.0); then(m, i, () -> { if (!e.isAlive()) return; Vec3 mouth = f.position().add(fw(f).scale(1.75)).add(0, 1.15 + (u >= 1 ? .5 : 0), 0); Vec3 v = from[0].lerp(mouth.add(0, -e.getBbHeight() * .35, 0), u); e.setPos(v.x, v.y, v.z); e.setDeltaMovement(Vec3.ZERO); e.needsSync = true; e.fallDistance = 0; }); }
+				for (int i = 15; i < 22; i += 3) then(m, i, () -> { sound(f, "entity.generic.eat", 1.4, .5); sound(f, "entity.iron_golem.damage", .8, .6); Vec3 v = f.position().add(fw(f).scale(1.9)).add(0, 1.4, 0); lv.sendParticles(ParticleTypes.CRIT, v.x, v.y, v.z, 14, .4, .3, .4, .4); });
+				then(m, 23, () -> { m.prey = null; if (!e.isAlive() || Foes.spared(e, p)) return; int xp = Math.max(5, e instanceof Mob q ? q.getExperienceReward(lv, f) : 5); Vec3 at = e.position(); e.setInvulnerableTime(0); e.hurtServer(lv, f.damageSources().mobAttack(f), 10000); if (e.isAlive()) return; int n = Axiom.ate(p, xp); p.sendOverlayMessage(net.minecraft.network.chat.Component.literal("Devoured. Experience bottles: " + n).withColor(0xC8FF7A));
+					for (int d = 1; d < 24; d += 4) Duo.later(d, () -> { for (var o : lv.getEntitiesOfClass(net.minecraft.world.entity.ExperienceOrb.class, new AABB(at, at).inflate(3))) o.discard(); }); for (int c : new int[] { 0xC8FF7A, 0x8AE04A }) lv.sendParticles(new DustParticleOptions(c, 1.5f), f.getX(), f.getY() + 2.6, f.getZ(), 20, 1, .4, 1, 0); });
+				then(m, 33, () -> { sound(f, "entity.player.burp", 1.4, .5); sound(f, "block.brewing_stand.brew", 1, 1.2); }); return 40; }
 			default -> { return 1; }
+		}
+	}
+	/** a rocket, up out of its tube and over */
+	private static void tube(ServerPlayer p, TamableAnimal f, ServerLevel lv, int side, int q, LivingEntity x) { Vec3 w = fw(f), sd = new Vec3(-w.z, 0, w.x), g = f.position().add(w.scale(1.2)).add(sd.scale(side * 1.05 + (q % 3 - 1) * .28)).add(0, 3.9 + (q / 3 % 3) * .25, 0); rocket(p, f, lv, g, x); lv.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, g.x - w.x * 2, g.y, g.z - w.z * 2, 4, .2, .2, .2, .02); lv.sendParticles(ParticleTypes.FLAME, g.x, g.y, g.z, 8, .15, .15, .15, .05); sound(f, "entity.firework_rocket.launch", 1.2, .6); sound(f, "entity.generic.explode", .3, 1.6); }
+	/** low enough to be eaten: hurt, and hurt badly. Never a boss, and never whole */
+	private static boolean ripe(LivingEntity e) { return !big(e) && e.getHealth() < e.getMaxHealth() * .999 && e.getHealth() <= Math.max(5, e.getMaxHealth() * .22) && e.getBbWidth() < 2.2; }
+
+	// ---- in up to the neck
+	private static final class Stuck { LivingEntity e; ServerLevel lv; TamableAnimal by; Vec3 at; double top; int till; boolean grav; }
+	private static final java.util.Map<LivingEntity, Stuck> STUCK = new java.util.HashMap<>();
+	private static void wedge(ServerPlayer p, TamableAnimal f, ServerLevel lv, LivingEntity e, int ticks) {
+		if (big(e) || !e.isAlive() || STUCK.containsKey(e) || e.isPassenger() || e.getBbWidth() > 2.5) return; BlockPos b = BlockPos.containing(e.getX(), e.getY() - .2, e.getZ()); for (int i = 0; i < 4 && lv.getBlockState(b).getCollisionShape(lv, b).isEmpty(); i++) b = b.below(); if (lv.getBlockState(b).getCollisionShape(lv, b).isEmpty()) return;
+		Stuck s = new Stuck(); s.e = e; s.lv = lv; s.by = f; s.top = b.getY() + 1; s.at = new Vec3(e.getX(), s.top - e.getBbHeight() * .82, e.getZ()); s.till = Life.now + ticks; s.grav = e.isNoGravity(); e.setNoGravity(true); STUCK.put(e, s); dust(lv, new Vec3(e.getX(), s.top, e.getZ()), .9, 26);
+	}
+	private static void free(Stuck s) { if (s.e.isRemoved()) return; s.e.setNoGravity(s.grav); if (s.e.isAlive()) { s.e.setPos(s.at.x, s.top + .05, s.at.z); s.e.setDeltaMovement(0, .3, 0); s.e.syncVelocity = true; } }
+	private static void stuck() {
+		for (Stuck s : List.copyOf(STUCK.values())) {
+			if (!s.e.isAlive() || s.e.isRemoved() || Life.now > s.till || s.e.level() != s.lv) { STUCK.remove(s.e); free(s); if (s.e.isAlive() && !s.e.isRemoved()) dust(s.lv, new Vec3(s.at.x, s.top, s.at.z), .7, 14); continue; }
+			s.e.setPos(s.at.x + (Life.now % 4 < 2 ? .02 : -.02), s.at.y, s.at.z); s.e.setDeltaMovement(Vec3.ZERO); s.e.needsSync = true; if (s.e instanceof Mob q) q.getNavigation().stop();
+			if (Life.now % 12 == 0) { s.e.setInvulnerableTime(0); s.e.hurtServer(s.lv, s.lv.damageSources().inWall(), 2.5f); dust(s.lv, new Vec3(s.at.x, s.top, s.at.z), .5, 5); }
 		}
 	}
 	private static void crash(ServerPlayer p, TamableAnimal f, ServerLevel lv, double n, double r) {
@@ -119,7 +152,7 @@ final class AxiomFight {
 	private static void combo(ServerPlayer p, TamableAnimal f, ServerLevel lv, Mind m, String[] c, LivingEntity e, int i) {
 		if (i >= c.length || !f.isAlive() || m.sky) { m.next = Life.now + 28 + Rooms.rnd(30) - 6 * Axiom.tier(p); return; }
 		LivingEntity x = e != null && e.isAlive() && e.distanceTo(f) < 18 ? e : near(p, lv, f.position(), 8).stream().min(java.util.Comparator.comparingDouble(f::distanceToSqr)).orElse(null); if (x == null || Foes.spared(x, p)) { m.next = Life.now + 20; return; }
-		String mv = c[i]; if (mv.equals("guns") && !flying(lv, x) && x.distanceTo(f) < 6) mv = "slam"; if (!mv.equals("guns") && x.distanceTo(f) > 5.5 && !mv.equals("rush")) mv = flying(lv, x) ? "guns" : "rush";
+		String mv = c[i]; if (Grip.mega(f) && mv.equals("guns")) mv = "barrage"; if (mv.equals("barrage") || mv.equals("quake")) { int n = move(p, f, lv, m, mv, x); LivingEntity y = x; then(m, n, () -> combo(p, f, lv, m, c, y, i + 1)); return; } if (mv.equals("guns") && !flying(lv, x) && x.distanceTo(f) < 6) mv = "slam"; if (!mv.equals("guns") && x.distanceTo(f) > 5.5 && !mv.equals("rush")) mv = flying(lv, x) ? "guns" : "rush";
 		int n = move(p, f, lv, m, mv, x); LivingEntity y = x; then(m, n, () -> combo(p, f, lv, m, c, y, i + 1));
 	}
 
@@ -135,31 +168,38 @@ final class AxiomFight {
 			return;
 		}
 		if (on || st.lying != 0 || f.isOrderedToSit() || Trance.active(f) || a.fly || a.chase || a.land) return;
-		LivingEntity t = f.getTarget(); if (t != null && (!t.isAlive() || Foes.spared(t, p))) t = null;
+		LivingEntity t = f.getTarget(); if (t != null && (!t.isAlive() || Foes.spared(t, p))) t = null; boolean mega = Grip.mega(f);
+		if (mega && Life.now > m.eatNext && Life.now % 4 == 0) { LivingEntity y = meal(p, f, lv, 5.5); if (y != null) { m.eatNext = Life.now + 70; m.seq++; move(p, f, lv, m, "devour", y); return; } }
 		if (Life.now % 5 == 0 && Life.now > m.gunsNext) {
 			LivingEntity u = above(p, f, lv, 34); if (u != null) {
 				if (Life.now > m.skyNext && (up(p, f, lv, 30) >= 2 || big(u)) && lv.canSeeSky(f.blockPosition().above(3))) { launch(p, f, lv, a); return; }
-				if (t == null || flying(lv, t) || Rooms.rnd(3) == 0) { m.gunsNext = Life.now + 60; move(p, f, lv, m, "guns", u); return; }
+				if (t == null || flying(lv, t) || Rooms.rnd(3) == 0) { m.gunsNext = Life.now + 60; move(p, f, lv, m, mega ? "barrage" : "guns", u); return; }
 			}
 		}
 		if (t == null) return;
 		double d = t.distanceTo(f); List<String> known = Axiom.known(p);
 		if (Life.now > m.oreNext && !known.isEmpty() && d < 11 && f.hasLineOfSight(t)) { m.oreNext = Life.now + 150 + Rooms.rnd(70); ore(p, f, lv, a, t, known.get(Rooms.rnd(known.size()))); return; }
+		if (mega && Life.now > m.bigNext && Life.now >= m.next && d < 14) { m.bigNext = Life.now + 130 + Rooms.rnd(60); m.seq++; combo(p, f, lv, m, d > 6.5 ? new String[] { "barrage", "rush", "wedge", "quake" } : new String[] { "wedge", "quake", "barrage" }, t, 0); return; }
 		if (Life.now < m.next || d > 11) return; int n = near(p, lv, f.position(), 5.5).size(); String[][] pick = d > 4.6 ? FAR : n >= 3 ? MANY : ONE; m.seq++; combo(p, f, lv, m, pick[m.combo++ % pick.length], t, 0);
 	}
+	private static LivingEntity meal(ServerPlayer p, TamableAnimal f, ServerLevel lv, double r) { return near(p, lv, f.position(), r).stream().filter(AxiomFight::ripe).min(java.util.Comparator.comparingDouble(f::distanceToSqr)).orElse(null); }
 	private static float to(TamableAnimal f, LivingEntity e) { return (float) Math.toDegrees(Math.atan2(-(e.getX() - f.getX()), e.getZ() - f.getZ())); }
 	private static void set(ServerLevel lv, TamableAnimal f, String o, int v) { var sb = lv.getServer().getScoreboard(); var ob = sb.getObjective(o); if (ob != null) sb.getOrCreatePlayerScore(f, ob).set(v); }
 
 	// ================================================================ yours, riding
+	private static final String[] GREAT = { "jabr", "jabl", "upper", "wedge", "quake", "spin", "barrage" };
+	/** what you're looking at, near enough */
+	private static LivingEntity aim(ServerPlayer p, ServerLevel lv, double r) { Vec3 e = p.getEyePosition(), d = p.getLookAngle(); LivingEntity best = null; double bd = .94; for (LivingEntity x : near(p, lv, p.position(), r)) { double k = mid(x).subtract(e).normalize().dot(d); if (k > bd && p.hasLineOfSight(x)) { bd = k; best = x; } } return best; }
 	private static final String[] MINE = { "jabr", "jabl", "upper", "jabr", "spin", "slam" };
 	/** (mixin/RideHandsMixin) left-click: in the air, a wind charge; on the ground, the next blow of six */
 	static void click(ServerPlayer p, TamableAnimal f) {
 		if (!(f.level() instanceof ServerLevel lv)) return; Axiom.At a = Axiom.at(f); Mind m = a.mind; if (Life.now < m.clickNext || m.sky) return;
 		if (a.fly || a.grip != 0 || !f.onGround()) {
+			if (Grip.mega(f)) { LivingEntity x = aim(p, lv, 48); if (x != null) { m.clickNext = Life.now + 5; tube(p, f, lv, ++m.combo % 2 == 0 ? 1 : -1, m.combo % 9, x); return; } }
 			m.clickNext = Life.now + 7 - Axiom.tier(p); Vec3 d = p.getLookAngle(), from = p.getEyePosition().add(d.scale(1.9)).add(0, -.4, 0); WindCharge w = new WindCharge(p, lv, from.x, from.y, from.z); w.setDeltaMovement(d.scale(1.7 + .25 * Axiom.tier(p))); w.setOwner(p); lv.addFreshEntity(w);
 			sound(f, "entity.wind_charge.throw", 1, .7); sound(f, "block.piston.extend", .4, 1.6); lv.sendParticles(ParticleTypes.GUST, from.x, from.y, from.z, 1, 0, 0, 0, 0); return;
 		}
-		if (Life.now < m.until || a.charge > 0) return; m.seq++; int n = move(p, f, lv, m, MINE[Life.now - m.since > 50 ? m.combo = 0 : ++m.combo % MINE.length], null); m.clickNext = Life.now + n - 2;
+		if (Life.now < m.until || a.charge > 0) return; m.seq++; boolean mega = Grip.mega(f); LivingEntity y = mega && Life.now > m.eatNext ? meal(p, f, lv, 5.5) : null; if (y != null) { m.eatNext = Life.now + 50; m.clickNext = Life.now + move(p, f, lv, m, "devour", y); return; } String[] MINE = mega ? GREAT : AxiomFight.MINE; int n = move(p, f, lv, m, MINE[Life.now - m.since > 50 ? m.combo = 0 : ++m.combo % MINE.length], null); m.clickNext = Life.now + n - 2;
 	}
 	static void hands(ServerPlayer p, TamableAnimal f) {
 		if (!(f.level() instanceof ServerLevel lv)) return; Axiom.At a = Axiom.at(f); if (a.mind.sky) return;
@@ -178,7 +218,7 @@ final class AxiomFight {
 			if (t > 26 && t % 3 == 0) {
 				List<LivingEntity> air = new ArrayList<>(), ground = new ArrayList<>(); for (LivingEntity e : near(p, lv, f.position(), 42)) { if (!f.hasLineOfSight(e)) continue; if (flying(lv, e)) air.add(e); else if (e.distanceTo(f) < 26) ground.add(e); } List<LivingEntity> go = air.isEmpty() || !ground.isEmpty() && t % 9 == 0 ? ground : air; double turn = t * .9; Vec3 g = f.position().add(Math.cos(turn) * 1.3, 1.6, Math.sin(turn) * 1.3);
 				if (go.isEmpty()) { Vec3 d = new Vec3(Math.cos(turn), .3 + .5 * Math.sin(t * .3), Math.sin(turn)); beam(lv, g, g.add(d.scale(14)), t % 2 == 0 ? 0x73D9FF : 0xFFDC73); }
-				else { LivingEntity e = go.get(Rooms.rnd(go.size())); beam(lv, g, mid(e), t % 2 == 0 ? 0x73D9FF : 0xFFDC73); hit(p, f, lv, e, 5, e.position().subtract(f.position()), .35, .05); if (t % 6 == 0) rocket(p, f, lv, g, go.get(Rooms.rnd(go.size()))); }
+				else { LivingEntity e = go.get(Rooms.rnd(go.size())); beam(lv, g, mid(e), t % 2 == 0 ? 0x73D9FF : 0xFFDC73); hit(p, f, lv, e, 5, e.position().subtract(f.position()), .35, .05); if (t % (Grip.mega(f) ? 3 : 6) == 0) rocket(p, f, lv, g, go.get(Rooms.rnd(go.size()))); }
 				sound(f, "entity.blaze.shoot", .5, 1.8); if (t % 6 == 0) sound(f, "entity.firework_rocket.blast", 1, 1.4);
 			}
 			return;
@@ -198,6 +238,7 @@ final class AxiomFight {
 	/** (Axiom.steer) the owner: "Nailing a hostile mob launches him back up so he can crash down once more". @return it hit something */
 	static boolean bomb(ServerPlayer p, TamableAnimal f, ServerLevel lv, double drop, int chain) {
 		Vec3 c = f.position(); int tier = Axiom.tier(p); double r = 4.5 + tier * .5, n = 9 + Math.min(20, drop * .6) + chain * 3; List<LivingEntity> all = near(p, lv, c.add(0, .5, 0), r); for (LivingEntity x : all) hit(p, f, lv, x, n * (x.position().distanceTo(c) < 2.4 ? 1.4 : 1), x.position().subtract(c), 1.2, .7);
+		if (Grip.mega(f)) for (LivingEntity x : all) if (x.isAlive() && x.position().distanceTo(c) < 3.6) wedge(p, f, lv, x, 90);
 		shock(lv, c, r + 2); lv.sendParticles(ParticleTypes.EXPLOSION, c.x, c.y + .4, c.z, 5, 1.5, .1, 1.5, 0); lv.sendParticles(ParticleTypes.GUST_EMITTER_LARGE, c.x, c.y + .5, c.z, 1, 0, 0, 0, 0); sound(f, "item.mace.smash_ground_heavy", 1.4, .6 + chain * .08); sound(f, "entity.generic.explode", .8, .8); return !all.isEmpty();
 	}
 	static boolean under(ServerPlayer p, TamableAnimal f, ServerLevel lv, double y) { return !near(p, lv, new Vec3(f.getX(), y + .5, f.getZ()), 6).isEmpty(); }

@@ -277,7 +277,11 @@ public final class Bubbles {
 					y = Math.max(y, d.getPosition(pt).y - base.y + 0.55);
 		}
 		// (6.3, the owner: "Follower chatter boxes are super jittery when they fly on axiom": where it's drawn, and where it's said to be, are a moment apart at that speed: over what's drawn, then)
-		if (h.isPassenger() && b != null && w != null) for (int i = 0; i < b.parts.length; i++) if (i < b.roles.length && b.roles[i].equals(w.head == null ? "body" : w.head) && mc.level.getEntity(b.parts[i]) instanceof Display d) { Vec3 q = d.getPosition(pt); return new Vec3(q.x, q.y + 1.0, q.z); }
+		// (6.4: and anybody going along by themselves, Axiom most of all: every one of them's over what's drawn, always)
+		if (b != null && w != null) {
+			Display body = null, head = null; for (int i = 0; i < b.parts.length; i++) if (i < b.roles.length && mc.level.getEntity(b.parts[i]) instanceof Display d) { if (b.roles[i].equals("body")) body = d; if (b.roles[i].equals(w.head == null ? "body" : w.head)) head = d; }
+			if (head != null) { Vec3 q = (body != null ? body : head).getPosition(pt), t = head.getPosition(pt); double up = h.isPassenger() ? 1.0 : Math.max(1.0, h.getBbHeight() * (Grip.mega(h) ? 1.75 : 1) + .45 - (t.y - q.y) - (h.isPassenger() ? 0 : q.y - base.y)); return new Vec3(q.x, t.y + up, q.z); }
+		}
 		return base.add(0, y + 0.45, 0);
 	}
 

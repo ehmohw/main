@@ -35,7 +35,8 @@ public final class ShoePose {
 		float gap = r.apart() * r.k(), off = straight ? 0 : n == 0 ? 13 : -10;
 		if (!shelf) return new Shoe(new Vector3f(-((r.gown() ? 0.58f : 0.5f) + (n == 0 ? gap : 0)), 0, 0.06f), off, 0, 1);
 		float size = Math.min(1, 7.6f / 16 / (r.shoe() * r.k()));                                 // (a shelf's half a block high: tall boots just fit)
-		return new Shoe(new Vector3f(-SHELF, 0.25f, (n == 0 ? 0.5f : -0.5f) * gap * size * 0.62f), 90 + off * 0.5f, 0, size);
+		float near = 0.62f; if (r.apart() > 3.7f) { near = 1.04f; size = Math.min(size, 0.305f / ((r.apart() * near + 3.9f) * r.k())); }              // (6.4 [feet], the owner: "Some of the new follower's shoes are a bit big on their shoe racks and clip together": broad ones: side by side, and no wider than their place)
+		return new Shoe(new Vector3f(-SHELF, 0.25f, (n == 0 ? 0.5f : -0.5f) * gap * size * near), 90 + off * 0.5f, 0, size);
 	}
 	/** from the middle of the body to where shoes stand on a shelf beside it */
 	public static final float SHELF = 0.78f;

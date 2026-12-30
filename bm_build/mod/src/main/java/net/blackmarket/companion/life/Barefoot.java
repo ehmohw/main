@@ -48,7 +48,7 @@ public final class Barefoot {
 		int taken = -1; Entity by; boolean home;                                          // (the one that's been run off with, and whose mouth, or hands, it's in; and that it's on its way back)
 		int nails = -1, coat; float faces; Props.Prop brush, pot;
 		final float[] low = new float[2];                                                // (how much lower the ground is, where each of them stands: off the edge of a towel)
-		Pair(Life.S st, SitPose.Rig r, String who, boolean indoors, boolean shelf, boolean left) { this.st = st; f = st.f; this.r = r; this.who = who; this.indoors = indoors; this.shelf = shelf; this.left = left; never = !wearer(st.r.key); }
+		Pair(Life.S st, SitPose.Rig r, String who, boolean indoors, boolean shelf, boolean left) { this.st = st; f = st.f; this.r = r; this.who = who; this.indoors = indoors; this.shelf = shelf; this.left = left; never = !wearer(st.r.key); if (!Pajamas.on(f)) for (int n = 0; n < 2; n++) shoeModel[n] = Footwear.took(Seat.part(f, legRole(st.r.key, (n == 0 ^ left) ? 0 : 1)), indoors); }
 		final Props.Prop[] feet = new Props.Prop[2];                                     // (the Keeper's, only there while they're to be seen)
 		int wade, waded;                                                                 // (paddling: how many bits of the water's edge it's still got to walk along; when it was last splashed)
 		int wig, wigEnds, wigTicks, wigMode; long wigAt;                                           // (toes: when next, till when, for how long, mode; and since when)
@@ -1071,7 +1071,8 @@ public final class Barefoot {
 		boolean held = a.f.getTarget() != null || Life.busy(a.st);
 		switch (a.now) {
 			case TAKING -> {
-				if (held || !a.st.act.equals(a.indoors ? "room" : "shore")) { on(a, true); return; }
+				// (6.4: "their removal animations often get interrupted, causing the shoes to move and change on their own": only a fight, or being carried off, stops it halfway)
+				if (a.f.getTarget() != null || a.f.isPassenger() || a.f.position().distanceToSqr(a.at) > 2.2) { on(a, true); return; } a.st.rising = Math.max(a.st.rising, a.since + w.end + 2);
 				for (int n = 0; n < 2; n++) {
 					if (t == w.pop[n] - 9 || t == w.pop[n] - 4) Life.at(a.f, "playsound minecraft:item.armor.equip_leather neutral @a[distance=..12] ~ ~ ~ 0.35 " + (t == w.pop[n] - 9 ? "1.5" : "1.7"));      // (tug. Tug...)
 					if (t == w.pop[n]) { bare(a, n); Life.at(a.f, "playsound minecraft:entity.chicken.egg neutral @a[distance=..14] ~ ~ ~ 0.6 " + (n == 0 ? "1.35" : "1.55")); Life.at(a.f, "playsound minecraft:item.armor.equip_leather neutral @a[distance=..12] ~ ~ ~ 0.5 1.2"); }

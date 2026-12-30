@@ -29,7 +29,7 @@ public final class Stomp {
 	private static final float[] BEAT = { 0f, 0.5f, 0.57f, 0.07f };                       // (corner to corner, the back one a shade after)
 	private static final float DOWN = 0.66f;                                                // (how much of a stride a foot's on the ground)
 	private static final class Two { float x, v; void to(float t, float w, float dt) { int n = Math.max(1, (int) Math.ceil(dt * 120)); float h = Math.min(dt, .2f) / n; for (int i = 0; i < n; i++) { v += ((t - x) * w * w - 2 * w * v) * h; x += v * h; } } void set(float t) { x = t; v = 0; } }
-	private static final class St { float key = -1, last = -1000, phase, yaw, turn, w, go, fly, sink, sinkV, puff, hangT = 1; double px, py, pz; boolean init; int grip; final Two vx = new Two(), vy = new Two(), vz = new Two(), tn = new Two(); final boolean[] up = new boolean[4]; final Map<Integer, Transformation> out = new HashMap<>(); final Map<String, Vector3f> rest = new HashMap<>();
+	private static final class St { float key = -1, last = -1000, phase, yaw, turn, w, go, fly, sink, sinkV, puff, hangT = 1; double px, py, pz; boolean init; int grip; final Two big = new Two(), vx = new Two(), vy = new Two(), vz = new Two(), tn = new Two(); final boolean[] up = new boolean[4]; final Map<Integer, Transformation> out = new HashMap<>(); final Map<String, Vector3f> rest = new HashMap<>(), here = new HashMap<>();
 		final Quaternionf hang = new Quaternionf(), hangFrom = new Quaternionf(), all = new Quaternionf(), stunt = new Quaternionf(); final Vector3f allO = new Vector3f(), mid = new Vector3f(), bob = new Vector3f(); final Quaternionf rock = new Quaternionf(), legQ = new Quaternionf(); final Vector3f legO = new Vector3f(); float d = Grip.MID, dFrom = Grip.MID; }
 	private static final Map<Integer, St> ALL = new HashMap<>();
 
@@ -47,7 +47,7 @@ public final class Stomp {
 	private static float to(float a, float b, float k) { return a + (b - a) * Math.min(1, k); }
 
 	/** what it's in the middle of (life/AxiomFight's moves, and its own fun): how the turret goes, where each foot goes, how much of a hold each has on the ground, and the lot of it turned over */
-	private static final class Act { float yaw, pitch, roll, x, y, z, guns, spin, run, brace; final float[] air = new float[4]; final Vector3f[] foot = { new Vector3f(), new Vector3f(), new Vector3f(), new Vector3f() }; final Quaternionf over = new Quaternionf(); float overY; boolean aim; }
+	private static final class Act { float jaw, grow = -1; float yaw, pitch, roll, x, y, z, guns, spin, run, brace; final float[] air = new float[4]; final Vector3f[] foot = { new Vector3f(), new Vector3f(), new Vector3f(), new Vector3f() }; final Quaternionf over = new Quaternionf(); float overY; boolean aim; }
 	private static float in(float t, float a, float b) { return ease((t - a) / (b - a)); }
 	private static float bell(float t, float a, float b, float c, float d) { return Math.min(in(t, a, b), 1 - in(t, c, d)); }
 	private static float back(float t) { t = Math.clamp(t, 0f, 1f); float c = 1.9f, q = t - 1; return 1 + (c + 1) * q * q * q + c * q * q; }          // (past it, and back)
@@ -73,6 +73,13 @@ public final class Stomp {
 			case "ax_dive" -> { float k = in(t, 0, 7); a.pitch = 0; for (int i = 0; i < 4; i++) foot(a, i, k, i % 2 == 0 ? 5 : -5, 15, i < 2 ? -6 : 6); a.over.rotateY(now * .35f * k); }
 			case "ax_brake" -> { float k = bell(t, 0, 2, 7, n); a.pitch = -9 * k; a.y = -5 * k; for (int i = 0; i < 4; i++) foot(a, i, k, i % 2 == 0 ? -5 : 5, 2, i < 2 ? 6 : -6); }
 			case "ax_sky" -> { float w = bell(t, 0, 14, 15.5f, 18), k = bell(t, 17, 24, 88, 92); a.y = -10.5f * w; a.x = .5f * sh * w; a.brace = w * 1.6f; float s = t < 16 ? 0 : t < 40 ? (t - 16) * (t - 16) * .012f : 6.9f + (t - 40) * .56f; a.over.rotateY(t > 100 ? 0 : -s * 1.4f); a.guns = Math.min(back((t - 14) / 8), 1 - in(t, 90, 98)); a.spin = t * 50; a.pitch = 9 * Mth.sin(t * .23f) * k; a.roll = 9 * Mth.cos(t * .19f) * k; for (int i = 0; i < 4; i++) { float r = i % 2 == 0 ? -1 : 1, f = i < 2 ? 1 : -1; foot(a, i, k, r * 10, 9, f * 10); } }
+			// ---- 6.4: the great one's
+			case "ax_mega" -> { float w = bell(t, 0, 20, 25, 28), k = bell(t, 26, 29, 44, 55); a.y = -11 * w; a.x = .7f * sh * w; a.brace = Math.max(w * 1.7f, k); a.roll = 1.2f * w * Mth.sin(now * 3.3f); a.pitch = 9 * w - 26 * k; a.jaw = k; a.grow = t < 25 ? 0 : 1; for (int i = 0; i < 2; i++) { float s = i == 0 ? 1 : -1; foot(a, i, bell(t, 27, 31, 40, 46), s * -7, 22, 13); } }
+			case "ax_unmega" -> { float w = bell(t, 0, 16, 25, 40); a.y = -9 * w; a.x = .5f * sh * w; a.brace = w; a.grow = t < 26 ? 1 : 0; a.pitch = 8 * w; }
+			case "ax_barrage" -> { float k = bell(t, 0, 7, n - 7, n), h = t > 10 && t < n - 4 ? Math.max(0, 1 - (t % 3) / 2.4f) : 0; a.guns = k; a.brace = k * 1.4f; a.y = -5 * k; a.pitch = -5 * k - 3 * h; a.z = -2.2f * h; a.yaw = 2 * h * (((int) (t / 3)) % 2 == 0 ? 1 : -1); }
+			case "ax_wedge" -> { float w = bell(t, 0, 5, 5, 8), k = bell(t, 6, 15, 18, 21), l = bell(t, 20.5f, 21.5f, 27, 37); a.pitch = 8 * w - 54 * k + 17 * l; a.y = -6 * w + 15 * k - 8 * l; a.z = -4 * k + 7 * l; a.jaw = k; a.brace = Math.max(k, l) * 1.3f; for (int i = 0; i < 2; i++) { float s = i == 0 ? -1 : 1; foot(a, i, k, s * -4, 32, 9); } }
+			case "ax_quake" -> { a.brace = bell(t, 0, 6, n - 8, n) * 1.3f; for (int q = 0; q < 4; q++) { float b = 3 + q * 11, k = bell(t, b, b + 7, b + 9, b + 11), l = bell(t, b + 10.5f, b + 11.5f, b + 13, b + 18); boolean front = q % 2 == 0; a.pitch += (front ? -24 : 20) * k + (front ? 7 : -6) * l; a.y += 5 * k - 6 * l; for (int i = front ? 0 : 2; i < (front ? 2 : 4); i++) foot(a, i, k, 0, 20, front ? 6 : -6); } a.jaw = .5f * a.brace; a.x = .4f * sh * bell(t, 12, 14, n - 8, n); }
+			case "ax_devour" -> { float o = bell(t, 1, 7, 14, 16), k = bell(t, 5, 9, 14, 20), up = bell(t, 20, 25, 30, 37), c = t > 15 && t < 23 ? Math.abs(Mth.sin((t - 15) * .8f)) * .45f : 0; a.jaw = Math.max(o * 1.25f, c); a.pitch = 17 * k - 27 * up; a.z = 13 * k - 3 * up; a.y = -5 * k + 3 * up; a.roll = 9 * bell(t, 15, 17, 21, 24) * Mth.sin(t * 1.3f); a.brace = k; if (t > 26 && t < 32) a.y += 1.6f * Mth.sin((t - 26) * 1.6f); }
 			// ---- for the fun of it
 			case "ax_loop" -> a.over.rotateX(-(float) Math.PI * 2 * ease(u)); case "ax_rolll" -> a.over.rotateZ(-(float) Math.PI * 2 * ease(u)); case "ax_rollr" -> a.over.rotateZ((float) Math.PI * 2 * ease(u));
 			case "ax_flip" -> { float w = bell(t, 0, 7, 8, 10), h = Math.clamp((t - 8) / 16, 0f, 1f), l = bell(t, 23.5f, 25, 28, n); a.y = -8 * w + 118 * h * (1 - h) - 6 * l; a.over.rotateX(-(float) Math.PI * 2 * ease(h)); a.brace = l; for (int i = 0; i < 4; i++) foot(a, i, h > 0 && h < 1 ? Math.min(1, 4 * h * (1 - h) * 2) : 0, 0, 8, i < 2 ? -3 : 3); }
@@ -98,7 +105,7 @@ public final class Stomp {
 		}
 		Display torso = part.get("body"); if (torso == null || part.get("legfr") == null || part.get("shinfr") == null) return; size = Math.max(.1f, raw.get("body").scale().x());
 		Vec3 root = torso.getPosition(pt), hp = h.getPosition(pt); float yaw = torso.getYRot(pt), dt = (now - s.last) / 20f; boolean fresh = !s.init || dt < 0 || dt > 0.6f; s.last = now; int grip = Grip.on(h);
-		if (fresh) { s.init = true; s.px = root.x; s.py = root.y; s.pz = root.z; s.yaw = yaw; s.vx.set(0); s.vy.set(0); s.vz.set(0); s.tn.set(0); s.turn = s.sink = s.sinkV = 0; s.fly = jets ? 1 : 0; s.grip = grip; s.hangT = 1; s.rest.clear(); dt = 0; }
+		if (fresh) { s.init = true; s.px = root.x; s.py = root.y; s.pz = root.z; s.yaw = yaw; s.vx.set(0); s.vy.set(0); s.vz.set(0); s.tn.set(0); s.turn = s.sink = s.sinkV = 0; s.fly = jets ? 1 : 0; s.grip = grip; s.hangT = 1; s.rest.clear(); s.here.clear(); dt = 0; }
 		Quaternionf level = new Quaternionf().rotationY(yaw * D), back = new Quaternionf(level).conjugate();                                  // (into its own frame, facing +z, its left at +x; and out again)
 		// how it's going: along the floor it's on, whichever way that faces. (The owner: "some jitteriness on his legs": how fast it's going comes in steps, a new one each tick, and every joint went by it; now it's followed as something heavy would)
 		Quaternionf lie = Grip.turn(grip), unlie = new Quaternionf(lie).conjugate();
@@ -109,11 +116,14 @@ public final class Stomp {
 		float vx = s.vx.x, vy = s.vy.x, vz = s.vz.x; ClientLife.State cs = ClientLife.STATES.get(host); String g = cs == null ? "" : cs.g; float el = cs == null ? 0 : now - cs.gAt; if (!g.isEmpty() && (el > cs.gTicks + 1 || el < -5)) { if (el > cs.gTicks + 4 || el < -5) cs.g = ""; g = ""; } g = own(g);
 		Act a = act(g, Math.max(0, el), cs == null ? 1 : cs.gTicks, now); boolean acting = !g.isEmpty(); if (h.getControllingPassenger() != null || h.getPassengers().stream().anyMatch(e -> e instanceof net.minecraft.world.entity.player.Player)) a.y = Math.min(a.y, 5);
 		// what the pack has it doing: standing about, or something of its own
-		Quaternionf rl = left(raw.get("legfr")), rb = left(raw.get("body")), r2 = left(raw.get("legbl")); boolean plain = acting || grip != 0 || jets || turned(rl) < 9 && turned(rb) < 8 && turned(r2) < 9;
+		Quaternionf rl = left(raw.get("legfr")), rb = left(raw.get("body")), r2 = left(raw.get("legbl")); boolean plain = acting || grip != 0 || jets || Grip.mega(h) || turned(rl) < 9 && turned(rb) < 8 && turned(r2) < 9;
 		s.w = fresh ? plain ? 1 : 0 : to(s.w, plain ? 1 : 0, dt * (plain ? 8 : 12)); s.fly = to(s.fly, jets ? 1 : 0, dt * 5);
-		for (var e : part.entrySet()) { Vector3f n = rel(e.getValue(), root, level, pt), was = s.rest.get(e.getKey()); if (was == null || was.distance(n) > .12f) s.rest.put(e.getKey(), n); else was.lerp(n, Math.min(1, dt * 2)); }
+		for (var e : part.entrySet()) { Vector3f n = rel(e.getValue(), root, level, pt), was = s.here.get(e.getKey()); if (was == null || was.distance(n) > .12f) s.here.put(e.getKey(), n); else was.lerp(n, Math.min(1, dt * 2)); }
+		// (6.4: in his great form it's another body, half as big again and more, on the same joints: worked out at its own size, and set where the pack's parts are)
+		boolean mega = Grip.mega(h); float goal = a.grow >= 0 ? a.grow : mega ? 1 : 0; if (fresh) { s.big.x = goal; s.big.v = 0; } { int n = Math.max(1, (int) Math.ceil(dt * 120)); float q = Math.min(dt, .2f) / n; for (int i = 0; i < n; i++) { s.big.v += ((goal - s.big.x) * 150 - 13 * s.big.v) * q; s.big.x += s.big.v * q; } }
+		float grown = 1 + (2.2f / size - 1) * Math.max(-.2f, s.big.x); boolean large = Math.abs(grown - 1) > .003f; if (large) size *= grown; else grown = 1; s.rest.clear(); for (var e : s.here.entrySet()) s.rest.put(e.getKey(), new Vector3f(e.getValue()).mul(grown));
 		Vector3f hipR = s.rest.get("legfr"); float u = Math.max(0.01f, Math.abs(hipR.x) / 7.4f), shin = 15.4f * u, speed = (float) Math.hypot(vx, vz);
-		float bodyUp = (float) (root.y - hp.y); boolean ground = h.onGround() || h.isPassenger() || grip != 0;
+		float realUp = (float) (root.y - hp.y), bodyUp = realUp * grown; Vector3f stand = new Vector3f(0, -realUp, 0); boolean ground = h.onGround() || h.isPassenger() || grip != 0;
 		s.go = to(s.go, !jets && ground && (speed > 0.3f || Math.abs(s.turn) > 35 && h.getControllingPassenger() == null) ? 1 : 0, dt * 6);
 		// the stride: as long as its legs reach, and no quicker than that makes it
 		float reach = Math.clamp(10 + speed * 3.0f, 10f, 23f) * u, pace = Math.max(speed, Math.abs(s.turn) * 0.012f) + a.run * 7; if (s.go > 0.05f || a.run > 0) s.phase = (s.phase + (vz < -0.15f ? -1 : 1) * pace * dt / (reach / DOWN) + 1) % 1;
@@ -133,18 +143,24 @@ public final class Stomp {
 		s.all.set(all); s.allO.set(over); Vector3f ring = new Vector3f(0, Grip.MID * u, 0), lo = new Vector3f(ring).sub(hq.transform(new Vector3f(0, s.d * u, 0))); s.legQ.set(new Quaternionf(a.over).mul(hq)); s.legO.set(a.over.transform(new Vector3f(lo))).add(over); float tall = (s.d - Grip.MID) * u;
 		if (grip != 0) { rot.slerp(new Quaternionf(), .55f); off.mul(.4f); }
 		for (var e : part.entrySet()) {
-			String r = e.getKey(); if (r.startsWith("leg") || r.startsWith("shin")) continue; Transformation t = raw.get(r); Vector3f n = s.rest.get(r), tr = new Vector3f(t.translation()); Quaternionf q0 = left(t); float sc = 0;
-			boolean gun = r.startsWith("gun") || r.startsWith("bar") || r.startsWith("fla"); if (acting || grip != 0) { tr.zero(); q0.identity(); }
-			if (gun && a.guns > .01f) {
+			String r = e.getKey(); if (r.startsWith("leg") || r.startsWith("shin")) continue; Transformation t = raw.get(r); Vector3f n = s.rest.get(r), tr = new Vector3f(t.translation()); Quaternionf q0 = left(t); float sc = large ? size : 0;
+			boolean gun = r.startsWith("gun") || r.startsWith("bar") || r.startsWith("fla"); if (acting || grip != 0 || large) { tr.zero(); q0.identity(); }
+			if (mega && r.equals("beam")) {                                                       // (his jaw, on its hinge)
+				float jw = (3 + 1.6f * breath + 44 * a.jaw) * D; Vector3f hg = new Vector3f(0, -4.6f * u, 7.6f * u); Quaternionf j = new Quaternionf().rotateX(jw); tr = j.transform(new Vector3f(n).sub(hg)).add(hg).sub(n); q0 = j; sc = size;
+			} else if (mega && r.equals("core")) { q0 = new Quaternionf().rotateY(now * .06f); tr = new Vector3f(0, .5f * u * Mth.sin(now * .08f), 0); sc = size; }
+			if (mega && gun) {
+				if (r.startsWith("bar")) continue; float side = r.endsWith("l") ? 1 : -1, tilt = -7 - 15 * a.guns + 2 * breath * side, kick = g.equals("ax_barrage") && el > 10 && el < cs.gTicks - 4 && ((int) (el / 3) % 2 == 0) == (side > 0) ? Math.max(0, 1 - (el % 3) / 2.4f) : g.equals("ax_sky") && (int) (now * .7f) % 2 == (side > 0 ? 0 : 1) ? .7f : 0; if (r.startsWith("fla") && kick < .55f) continue;
+				Vector3f pv = s.rest.get(side > 0 ? "gunl" : "gunr"); if (pv == null) continue; Quaternionf e1 = new Quaternionf().rotateX(tilt * D); tr = e1.transform(new Vector3f(n).sub(pv)).add(pv).add(0, 0, -kick * 3 * u).sub(n); q0 = e1; sc = size;
+			} else if (gun && a.guns > .01f) {
 				float side = r.endsWith("l") ? 1 : -1, el0 = -6; if (a.aim && mc.level.getEntity(cs.gOther) instanceof net.minecraft.world.entity.Entity o) { Vec3 w = o.getPosition(pt).add(0, o.getBbHeight() * .5, 0).subtract(hp.add(0, 2.1 * u / .085, 0)); el0 = -(float) Math.toDegrees(Math.atan2(w.y, Math.hypot(w.x, w.z))); }
 				float up = (1 - a.guns) * 80 + a.guns * el0, k = (el % 6) / 3f; boolean mine = (side > 0) == (k >= 1); float kick = el > 9 && mine ? Math.max(0, 1 - (el % 3) / 2.2f) : 0; if (r.startsWith("fla") && (kick < .55f || g.equals("ax_sky") && (int) now % 2 == 0)) continue;
 				Vector3f pv = s.rest.get(side > 0 ? "gunl" : "gunr"); if (pv == null) continue; Quaternionf el1 = new Quaternionf().rotateX(up * D); tr = el1.transform(new Vector3f(n).sub(pv)).add(pv).add(0, 0, -kick * 2.6f * u).sub(n); q0 = el1; if (r.startsWith("bar")) q0 = new Quaternionf(el1).rotateZ(side * a.spin * D); sc = size * Math.min(1, a.guns * 1.4f);
-			} else if (gun && (acting || grip != 0)) continue;
+			} else if (gun && (acting || grip != 0 || large)) continue;
 			if (r.equals("orbs") && !drill.isEmpty()) {                                    // (the drill: out of its keel, its brow or its back; and round)
 				Quaternionf q = new Quaternionf(); Vector3f to; float j = Mth.sin(now * 3.1f) * .3f * u; if (drill.equals("down")) to = new Vector3f(j, 13 * u, 0); else if (drill.equals("up")) { to = new Vector3f(j, 24 * u, 0); q.rotateX((float) Math.PI); } else { to = new Vector3f(j, 15 * u, 13 * u); q.rotateX((float) -Math.PI / 2); } q.rotateY(now * 1.15f);
-				tr = to.sub(n).sub(0, bodyUp, 0); q0 = q; sc = size * 1.45f;
+				tr = to.sub(n).sub(0, bodyUp, 0); q0 = q; sc = size * (mega ? 1.7f : 1.45f);
 			}
-			Vector3f at = rot.transform(new Vector3f(n).add(tr)).add(off); put(s, e.getValue(), t, at, new Quaternionf(rot).mul(q0), n, sc, feet, all, s.allO);
+			Vector3f at = rot.transform(new Vector3f(n).add(tr)).add(off); put(s, e.getValue(), t, at, new Quaternionf(rot).mul(q0), s.here.get(r), sc, feet, all, s.allO, stand);
 		}
 		for (int i = 0; i < 4; i++) {
 			Display ld = part.get("leg" + LEG[i]), sd = part.get("shin" + LEG[i]); if (ld == null || sd == null) continue; Vector3f hip = s.rest.get("leg" + LEG[i]), knee = s.rest.get("shin" + LEG[i]), th = new Vector3f(knee).sub(hip); float len = th.length();
@@ -166,13 +182,13 @@ public final class Stomp {
 			}
 			if (jets && dt > 0) flame(mc, s, hp, back, k, qs, u, speed + Math.abs(vy), feet, s.legQ);
 			Vector3f v = new Vector3f(k).sub(hw); if (v.lengthSquared() < 1e-6f) continue; Quaternionf qt = new Quaternionf().rotationTo(new Vector3f(th).normalize(), v.normalize());
-			put(s, ld, raw.get("leg" + LEG[i]), hw, qt, hip, 0, feet, s.legQ, s.legO); put(s, sd, raw.get("shin" + LEG[i]), new Vector3f(k), qs, knee, 0, feet, s.legQ, s.legO);
+			float ls = large ? size : 0; put(s, ld, raw.get("leg" + LEG[i]), hw, qt, s.here.get("leg" + LEG[i]), ls, feet, s.legQ, s.legO, stand); put(s, sd, raw.get("shin" + LEG[i]), new Vector3f(k), qs, s.here.get("shin" + LEG[i]), ls, feet, s.legQ, s.legO, stand);
 		}
 		s.puff += dt; if (s.puff > 0.05f) s.puff = 0; if (ALL.size() > 32) ALL.keySet().removeIf(k -> mc.level.getEntity(k) == null);
 	}
 	/** at: where it goes, from the turret's own middle, as if it stood on a floor; then the lot turned over, about its feet */
-	private static void put(St s, Display d, Transformation t, Vector3f at, Quaternionf q, Vector3f n, float sc, Vector3f feet, Quaternionf all, Vector3f allO) {
-		Vector3f p = all.transform(new Vector3f(at).sub(feet)).add(allO).add(feet).sub(n); Quaternionf o = new Quaternionf(all).mul(q); float w = ease(s.w);
+	private static void put(St s, Display d, Transformation t, Vector3f at, Quaternionf q, Vector3f n, float sc, Vector3f feet, Quaternionf all, Vector3f allO, Vector3f stand) {
+		Vector3f p = all.transform(new Vector3f(at).sub(feet)).add(allO).add(stand).sub(n); Quaternionf o = new Quaternionf(all).mul(q); float w = ease(s.w);
 		if (!p.isFinite() || !Float.isFinite(o.x + o.y + o.z + o.w)) return;                 // (never a number the graphics card can't take)
 		if (s.w < 0.995f) { p = new Vector3f(t.translation()).lerp(p, w); o = left(t).slerp(o, w); } s.out.put(d.getId(), new Transformation(p, o.normalize(), new Vector3f(sc > 0 ? sc : 1), new Quaternionf()));
 	}

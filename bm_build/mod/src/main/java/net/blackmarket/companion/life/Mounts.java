@@ -104,7 +104,10 @@ public final class Mounts {
 		double x, y, z;
 		if (a.hasModifier(SHOULDER)) { double k = a.getValue() / 2.8; x = -1.42 * k; y = 5.0 * k; z = 0.35 * k; }
 		else if (a.hasModifier(ROOF)) {
-			double k = a.getBaseValue() / 1.925; int i = 0; if (rider instanceof TamableAnimal) { for (Entity e : f.getPassengers()) { if (e == rider) break; if (e instanceof TamableAnimal) i++; } x = (i == 0 ? -0.62 : 0.62) * k; y = 1.92 * k + rider.getVehicleAttachmentPoint(f).y; z = -0.55 * k; } else { x = 0; y = 1.98 * k; z = 0.32 * k; }
+			double k = a.getBaseValue() / 1.925; int i = 0; boolean mega = Grip.mega(t); if (mega) k = Grip.GROWN;
+			if (mega && rider instanceof TamableAnimal q) {                                           // (6.4: one on each launcher; and a big one astride behind the cage)
+				double u = 2.2 / 16; int n = 0; for (Entity e : f.getPassengers()) { if (e == rider) break; if (e instanceof TamableAnimal o && Axiom.great(o) == Axiom.great(q)) n++; } double[][] at = Axiom.great(q) ? new double[][] { { 0, 23, -11.5 }, { 0, 31, 1 }, { -8, 31.6, -.5 }, { 8, 31.6, -.5 } } : new double[][] { { -7.8, 31.6, -.5 }, { 7.8, 31.6, -.5 }, { 0, 25.2, 11.5 }, { -8.4, 23, -10 }, { 8.4, 23, -10 }, { 0, 31, 1 } }; double[] v = at[n % at.length]; x = v[0] * u; y = v[1] * u; z = v[2] * u; y += rider.getVehicleAttachmentPoint(f).y;
+			} else if (rider instanceof TamableAnimal) { for (Entity e : f.getPassengers()) { if (e == rider) break; if (e instanceof TamableAnimal) i++; } x = (i == 0 ? -0.62 : 0.62) * k; y = 1.92 * k + rider.getVehicleAttachmentPoint(f).y; z = -0.55 * k; } else { x = 0; y = 1.98 * k; z = 0.32 * k; }
 		} else return null;
 		double r = Math.toRadians(t.getYRot()), c = Math.cos(r), s = Math.sin(r); return new Vec3(c * x - s * z, y, s * x + c * z);
 	}

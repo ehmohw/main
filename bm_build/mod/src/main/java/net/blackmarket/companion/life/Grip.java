@@ -14,6 +14,9 @@ import org.joml.Quaternionf;
 public final class Grip {
 	private Grip() {}
 	public static final Identifier WALL = Identifier.fromNamespaceAndPath("bm", "axiom_wall"), CEIL = Identifier.fromNamespaceAndPath("bm", "axiom_ceil");
+	/** 6.4: he's in his great form (a real modifier: what he fits through is what it looks like) */
+	public static final Identifier MEGA = Identifier.fromNamespaceAndPath("bm", "axiom_mega"); public static final float GROWN = 2.2f / 1.365f;
+	public static boolean mega(Entity f) { return f instanceof LivingEntity l && l.getAttribute(Attributes.SCALE) instanceof net.minecraft.world.entity.ai.attributes.AttributeInstance a && a.hasModifier(MEGA); }
 	/** 0: on his feet; 1: on a wall, nose up; 2: under a ceiling */
 	public static int on(Entity f) { if (!(f instanceof LivingEntity l)) return 0; var a = l.getAttribute(Attributes.SCALE); return a == null ? 0 : a.hasModifier(WALL) ? 1 : a.hasModifier(CEIL) ? 2 : 0; }
 	public static Quaternionf turn(int g) { return g == 1 ? new Quaternionf().rotationX((float) -Math.PI / 2) : g == 2 ? new Quaternionf().rotationZ((float) Math.PI) : new Quaternionf(); }
@@ -21,7 +24,7 @@ public final class Grip {
 	public static final float MID = 16, OFF_WALL = 16.5f, OFF_CEIL = 23;
 	public static float off(int g) { return g == 1 ? OFF_WALL : g == 2 ? OFF_CEIL : MID; }
 	/** a sixteenth of a small one's block, on this one */
-	static double unit(TamableAnimal f) { return f.entityTags().contains("bm.xjcz") ? .78 / 16 : 1.365 / 16; }
+	static double unit(TamableAnimal f) { return mega(f) ? 2.2 / 16 : f.entityTags().contains("bm.xjcz") ? .78 / 16 : 1.365 / 16; }
 	/** how far from his side he keeps a wall, and from his head a ceiling */
 	static double wall(TamableAnimal f) { return Math.max(0, OFF_WALL * unit(f) - f.getBbWidth() * .5); }
 	static double ceil(TamableAnimal f) { return Math.max(0, (MID + OFF_CEIL) * unit(f) - f.getBbHeight()); }
