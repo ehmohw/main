@@ -88,6 +88,7 @@ public final class Outfits {
 		String w = Sights.where(lv, net.minecraft.core.BlockPos.containing(at)); if (w.equals("dim:armada") || w.equals("red_mothership")) return "vo";
 		for (Entity c : net.blackmarket.companion.body.Present.watched("bm.dread_core")) if (c.level() == lv && c.position().distanceTo(at) < 48) return "vo";
 		for (Entity h : net.blackmarket.companion.body.Present.watched("bm.xholo")) if (h.level() == lv && h.position().distanceTo(at) < 48) return "do";
+		for (var p : lv.players()) if (p.entityTags().contains("bm.mkin") && p.position().distanceTo(at) < 24) return "bk";                 // (7.4: in a Black Market)
 		return "";
 	}
 	private static final Map<TamableAnimal, String> ABOARD = new WeakHashMap<>();

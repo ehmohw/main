@@ -743,6 +743,7 @@ public final class Footwear {
 			}
 			return;
 		}
+		if (!fs.swapping && fs.mixed() && fs.foot[0].equals(fs.foot[1])) fs.shown = fs.foot[0];                            // (called away with both of them off: that's what it's got on)
 		boolean mixed = fs.mixed(); if (want.equals(fs.shown) && !mixed) return;
 		if (blocked || Life.busy(st)) return;
 		// (the owner: "Let the outfit change occur first, locking out the shoe change until it's done playing")
