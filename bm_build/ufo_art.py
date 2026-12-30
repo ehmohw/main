@@ -111,6 +111,17 @@ def mothership(b):
     s.both((12, 6.2, -14.5), (16, 9.2, -5), 'plate_l', ('y', 22.5, [14, 7.7, -5])).both((12.8, 6.9, -16), (15.2, 8.5, -14.2), 'glow', ('y', 22.5, [14, 7.7, -5])).box((5.4, 5.8, -13.4), (10.6, 8.8, -9), 'plate_d').box((6, 6.6, -14.2), (10, 8.0, -13.2), 'visor')
     for x, z in ((-3, -3), (19, -3), (-3, 19), (19, 19)): s.disc(2.3, 4.2, 5.5, 'node', (x, z))
     return s.e
+def breaker(b):
+    """7.2: the Siegebreaker, made for Axiom: a fist. Slabs of armor, a lance as long as it is, a lens that looks for him, and four claws to hold what it's shot"""
+    s = Ship(b); s.box((-1, 6, -4), (17, 13, 20), 'plate').box((1, 12.9, -1), (15, 16, 17), 'plate_l').box((3, 15.9, 3), (13, 18.4, 14), 'plate_d').box((5, 18.2, 6), (11, 20, 12), 'skin')
+    s.box((1, 3.6, -1), (15, 6.1, 18), 'plate_d').box((4, 1.6, 2), (12, 3.7, 14), 'vent').box((5.5, .6, 4), (10.5, 1.7, 9), 'core')
+    s.box((6, 7.6, -15), (10, 11.4, -3.9), 'wrap').box((5.2, 6.8, -8), (10.8, 12.2, -5), 'plate_d').box((5.2, 6.8, -13), (10.8, 12.2, -11), 'plate_d').box((7, 8.6, -15.9), (9, 10.4, -14.9), 'glow')      # (the lance)
+    s.box((3.4, 13.2, -1.8), (12.6, 15.2, -.9), 'visor').box((6.4, 16.2, 1.8), (9.6, 17.9, 3.1), 'node')
+    s.both((17, 6.6, -2), (22, 13.4, 8), 'plate_l').both((21.9, 7.6, -.6), (24, 12.4, 6.4), 'plate_d').both((17.2, 7.4, 8), (21, 12.4, 18), 'plate').both((18, 8.4, -8), (21, 11.6, -1.9), 'wrap').both((18.7, 9.1, -9.4), (20.3, 10.9, -7.9), 'glow')      # (shoulders, a gun in each)
+    s.both((16.9, 9.6, 1), (17.4, 10.4, 17), 'glow', k=2).both((13.2, 15.6, 13), (15, 20.4, 16.6), 'plate_d').both((13.5, 20.2, 13.4), (14.7, 21.2, 16.2), 'glow')
+    for z0, z1 in ((-3, 1), (13, 17)):                                                                                                # (claws: down, and in)
+        s.both((14.4, -1, z0), (17.4, 4, z1), 'plate_l').both((13.6, -5.6, z0 + .5), (16, -.8, z1 - .5), 'plate_d').both((12, -8, z0 + 1), (14.6, -5.2, z1 - 1), 'skin').both((11.2, -9.6, z0 + 1.4), (13, -7.6, z1 - 1.4), 'glow')
+    s.both((3, 6.8, 19.8), (7, 12, 23), 'vent').both((3.6, 7.4, 22.8), (6.4, 11.4, 23.8), 'core'); return s.e
 def mring(b):
     s = Ship(b); s.ring(23.6, 2.4, 7.4, 9.2, 'plate_d').ring(23.9, .5, 8.0, 8.6, 'glow', gap=.35, k=2)
     for a in (0, 90): s.box((7, 6.6, -16), (9, 10.2, -13), 'skin', ('y', a, [8, 8, 8]) if a else None)
@@ -156,7 +167,7 @@ def scrap(i, v):
 
 def apply(root):
     A = root + '/assets/bm/'; tx = textures(A); n = 0; todo = {}
-    for b in ('hive', 'void', 'ember'): todo.update({f'ufo_vs_{b}': (b, scout(b)), f'ufo_vw_{b}': (b, warship(b)), f'ufo_vm_{b}': (b, mothership(b)), f'ufo_vm_ring_{b}': (b, mring(b))})
+    for b in ('hive', 'void', 'ember'): todo.update({f'ufo_vs_{b}': (b, scout(b)), f'ufo_vw_{b}': (b, warship(b)), f'ufo_va_{b}': (b, breaker(b)), f'ufo_vm_{b}': (b, mothership(b)), f'ufo_vm_ring_{b}': (b, mring(b))})
     todo.update(ufo_vb_hive=('hive', abductor('hive')), ufo_vo_ember=('ember', mothership('ember')))
     for d in ('tide', 'sun', 'rose'): todo.update({f'ufo_ds_{d}': (d, skimmer(d)), f'ufo_dc_{d}': (d, cruiser(d)), f'ufo_dc_ring_{d}': (d, cring(d))})
     for i in (1, 2, 3): todo[f'ufo_scrap{i}_v'] = ('hive', scrap(i, 'hive')); todo[f'ufo_scrap{i}_d'] = ('tide', scrap(i, 'tide'))

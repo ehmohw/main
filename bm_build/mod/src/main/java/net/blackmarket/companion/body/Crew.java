@@ -111,6 +111,7 @@ public final class Crew {
 	/** every follower there is, in the order of the Partner Wheel's register */
 	public static java.util.Collection<Info> everyone() { return ORDER; }
 
+	public static Info named(String key) { for (Info i : BY_TAG.values()) if (i.key().equals(key)) return i; return null; }
 	public static Info info(Entity e) {
 		for (String t : e.entityTags()) { Info i = BY_TAG.get(t); if (i != null) return i; }
 		return null;

@@ -161,6 +161,18 @@ public final class Axiom {
 	}
 	/** (Elites) he can't move for so long, and nothing on him fires for so long */
 	static void jam(TamableAnimal f, int still, int guns) { At a = at(f); a.still = Life.now + still; a.jam = Life.now + guns; a.trig = false; f.getNavigation().stop(); }
+	/** (body/UfoWar) a Siegebreaker's pulse. His forcefield eats it; otherwise he's held for so long, his guns are dead for so long, and it's taken out of what he's got at his full, so the bigger he is the more it hurts. False: it did nothing */
+	public static boolean pulse(TamableAnimal f, int still, int guns, float share) {
+		if (!mine(f) || !f.isAlive()) return false;
+		if (AxiomPlus.shielded(f)) { Life.particles(f, "minecraft:enchanted_hit", 30); Life.at(f, "playsound minecraft:item.shield.block neutral @a[distance=..40] ~ ~ ~ 2 0.6"); return false; }
+		jam(f, still, guns); f.setInvulnerableTime(0); f.hurtServer((ServerLevel) f.level(), f.damageSources().indirectMagic(f, null), f.getMaxHealth() * share); Life.particles(f, "minecraft:electric_spark", 60);
+		if (Life.STATES.get(f) instanceof Life.S st) Life.sayText(st, Life.now % 2 == 0 ? "SYSTEMS DOWN. REROUTING." : "PULSE HIT. GUNS OFFLINE. THIS IS NOT OVER.", Chatter.Kind.URGENT);
+		return true;
+	}
+	public static boolean is(net.minecraft.world.entity.Entity e) { return e instanceof TamableAnimal f && mine(f); }
+	public static boolean great(net.minecraft.world.entity.Entity e, boolean mega) { return e instanceof TamableAnimal f && Grip.mega(f); }
+	/** rolling, he's a hard thing to keep a lock on */
+	public static void seen(TamableAnimal f) { if (Life.STATES.get(f) instanceof Life.S st) Life.sayText(st, "WARNING. SIEGEBREAKER. IT WAS BUILT FOR ME.", Chatter.Kind.URGENT); }
 	static boolean jammed(TamableAnimal f) { At a = ALL.get(f); return a != null && Life.now < a.jam; }
 	static At at(TamableAnimal f) { return ALL.computeIfAbsent(f, k -> new At()); }
 

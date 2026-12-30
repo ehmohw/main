@@ -384,7 +384,7 @@ final class Town {
 			case "elitetoy" -> Elites.force(p, 6);
 			case "eliteown" -> Elites.force(p, 5);
 			case "dna" -> { Life.give(p, OwnElite.dna(9)); yield true; }
-			case "classic" -> { for (Life.S q : Life.crew(p)) if (Classic.has(q.r.key)) Classic.set(p, q.r.key, !Classic.on(p, q.r.key)); yield true; }
+			case "classic" -> { Classic.flip(p); yield true; }
 			case "essence" -> { Life.give(p, OwnShadow.essence(9)); yield true; }
 			case "shadowsun" -> Shadows.force(p, 4);
 			case "shadowhands" -> Shadows.force(p, 9);

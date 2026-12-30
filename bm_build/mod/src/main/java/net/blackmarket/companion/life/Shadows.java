@@ -84,7 +84,7 @@ public final class Shadows {
 	static void stopping() { for (Display d : THINGS) d.discard(); THINGS.clear(); for (Sh s : List.copyOf(ALL)) end(s, false); ALL.clear(); NEXT.clear(); }
 
 	static int score(MinecraftServer s, String who, String obj) { var o = s.getScoreboard().getObjective(obj); var i = o == null ? null : s.getScoreboard().getPlayerScoreInfo(net.minecraft.world.scores.ScoreHolder.forNameOnly(who), o); return i == null ? 0 : i.value(); }
-	static boolean hard(MinecraftServer s) { return score(s, "#hard", "bm.cfg") == 1; }
+	public static boolean hard(MinecraftServer s) { return score(s, "#hard", "bm.cfg") == 1; }
 	/** how far Ava's honored this one: 0 to 3 */
 	static int tier(ServerPlayer p, String key) {
 		var sb = p.level().getServer().getScoreboard(); var o = sb.getObjective("bm.hn_" + key); var i = o == null ? null : sb.getPlayerScoreInfo(p, o); if (i == null) return 0; int d = Math.floorMod(i.value(), 1000), lo = Math.min(d / 100, Math.min(d / 10 % 10, d % 10)); return lo >= 5 ? 3 : lo >= 4 ? 2 : lo >= 2 ? 1 : 0;

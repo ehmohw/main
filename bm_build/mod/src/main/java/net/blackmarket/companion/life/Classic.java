@@ -24,7 +24,7 @@ public final class Classic {
 	}
 	public static boolean has(String key) { return PARTS.containsKey(key); }
 	public static String plain(String path) { return path.startsWith("old_") ? path.substring(4) : path; }
-	static boolean on(ServerPlayer p, String key) { return p != null && has(key) && Bonds.of(p.getUUID(), key).beats.getOrDefault("classic", 0) == 1; }
+	static boolean on(ServerPlayer p, String key) { return p != null && has(key) && Bonds.peek(p.getUUID(), key) instanceof Bonds.Memo m && m.beats.getOrDefault("classic", 0) == 1; }
 	static void set(ServerPlayer p, String key, boolean on) { if (on) Bonds.of(p.getUUID(), key).beats.put("classic", 1); else Bonds.of(p.getUUID(), key).beats.remove("classic"); Bonds.touch(); }
 	/** (Glue.beforeSend, the last of what's done to them) */
 	public static void each(ServerLevel level) {
@@ -37,10 +37,12 @@ public final class Classic {
 			}
 		}
 	}
+	/** (operators) everybody of yours that's out, to the other look */
+	static void flip(ServerPlayer p) { java.util.Set<String> l = new java.util.HashSet<>(); for (Bodies.Body b : Bodies.all()) if (b.host instanceof TamableAnimal f && f.getOwner() == p && has(Crewed.key(f))) l.add(Crewed.key(f)); for (String k : l) set(p, k, !on(p, k)); }
 	/** what they look like, in front of the rest of their wardrobe (Dresser.instead) */
 	static boolean more;
 	static void wardrobe(ServerPlayer p, String key) {
-		String n = Roster.get(key) == null ? key : Roster.get(key).name; boolean on = on(p, key); var g = new net.blackmarket.companion.ui.Page(n + "'s Wardrobe", Roster.get(key) == null ? 0xFFE066 : Roster.get(key).col);
+		var who = net.blackmarket.companion.body.Crew.named(key); String n = Roster.get(key) != null ? Roster.get(key).name : who == null ? key : who.name(); boolean on = on(p, key); var g = new net.blackmarket.companion.ui.Page(n + "'s Wardrobe", Roster.get(key) == null ? 0xFFE066 : Roster.get(key).col);
 		g.button((on ? "" : "\u2714 ") + "New Look", on ? 0xFFFFFF : 0x7CFC8A, "The blocky one.", q -> turn(q, key, false)).button((on ? "\u2714 " : "") + "Classic Look", on ? 0x7CFC8A : 0xFFFFFF, "How " + n + " used to look.", q -> turn(q, key, true));
 		g.button("Colors, auras & more", 0xE8C8F0, "Everything else there is to wear. Colors work on both looks.", q -> { more = true; try { if (!Dresser.instead(q, key)) q.level().getServer().getCommands().performPrefixedCommand(q.level().getServer().createCommandSourceStack().withSuppressedOutput(), "execute as " + q.getStringUUID() + " at @s run function bm:p119/plain/" + key); } finally { more = false; } });
 		g.show(p, 2);
