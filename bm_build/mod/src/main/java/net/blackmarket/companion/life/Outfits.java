@@ -111,9 +111,9 @@ public final class Outfits {
 		Life.particles(st.f, "minecraft:wax_on", 14); Life.at(st.owner, "playsound minecraft:block.amethyst_block.chime player @s ~ ~ ~ 1 1.2");
 	}
 	/** (HomeWear) no helmet with a suit */
-	static boolean bareheaded(TamableAnimal f) { String s = WORN.getOrDefault(f, ""); return (s.equals("he") || s.equals("sp") || s.equals("lu") || s.equals("ex") || s.equals("co")) && !Pajamas.on(f); }
+	static boolean bareheaded(TamableAnimal f) { String s = WORN.getOrDefault(f, ""); return (s.equals("he") || s.equals("sp") || s.equals("lu") || s.equals("ex")) && !Pajamas.on(f); }
 	/** (Accessories) there's something on its head already: a cowboy hat, a crown, that mask */
-	static boolean hatted(TamableAnimal f) { String s = WORN.getOrDefault(f, ""); return (s.equals("ws") || FREE.contains(s) || s.equals("mu") || (s.equals("su") || s.equals("au") || s.equals("wi")) && Life.STATES.get(f) instanceof Life.S st && st.r.key.equals("leo") || s.equals("qu") || s.equals("pd") || s.equals("at") || s.equals("st") || s.equals("pi")) && !Pajamas.on(f); }
+	static boolean hatted(TamableAnimal f) { String s = WORN.getOrDefault(f, ""); return (s.equals("ws") || FREE.contains(s) || s.equals("mu") || (s.equals("su") || s.equals("au") || s.equals("wi") || s.equals("co")) && Life.STATES.get(f) instanceof Life.S st && st.r.key.equals("leo") || s.equals("qu") || s.equals("pd") || s.equals("at") || s.equals("st") || s.equals("pi")) && !Pajamas.on(f); }
 	static List<String> of(String key) { String p = PRE.get(key); List<String> l = new ArrayList<>(); if (p != null) for (String s : ALL) if (Seat.has("fit_" + s + "_" + p + "_body")) l.add(s); return l; }
 	static String name(String s) { return NAME.getOrDefault(s, s); }
 	/** in one of them, now (and not in its pajamas, nor in a form that has none) */
@@ -284,7 +284,7 @@ public final class Outfits {
 	}
 	private static final java.util.Set<Display> REGAL = java.util.Collections.newSetFromMap(new WeakHashMap<>());
 	/** Leo's heads in these are bare ones, with something on or painted: they go for his helmetless head as well */
-	private static final java.util.Set<String> HEADED = java.util.Set.of("ws", "st", "pi", "mu", "at", "su", "au", "wi", "xm", "ea", "tg", "va", "ha");
+	private static final java.util.Set<String> HEADED = java.util.Set.of("ws", "st", "pi", "mu", "at", "co", "su", "au", "wi", "xm", "ea", "tg", "va", "ha");
 	private static void dress(Display.ItemDisplay d, String s) {
 		var id = ((ItemDisplayAccess) d).bm$item().get(DataComponents.ITEM_MODEL);
 		if (id == null || !id.getNamespace().equals("bm")) return;
