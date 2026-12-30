@@ -200,6 +200,9 @@ public final class FollowerAI {
 		final TamableAnimal f;
 		int cooldown;
 		net.minecraft.world.phys.Vec3 dest;
+		/** 6.2, the owner, of a film of the Lightbringer on a ledge: "Lots of weird sliding around": there was nowhere to step back to, so it stepped one way, was still too near, and stepped the other, for good. Somewhere it can really get to, or nowhere; and two goes at it, till you've moved */
+		net.minecraft.world.phys.Vec3 stood; int tries;
+		private boolean reach(net.minecraft.world.phys.Vec3 v) { var path = f.getNavigation().createPath(net.minecraft.core.BlockPos.containing(v), 0); return path != null && path.canReach(); }
 
 		SpaceGoal(TamableAnimal f) { this.f = f; setFlags(java.util.EnumSet.of(Flag.MOVE)); }
 
@@ -211,6 +214,7 @@ public final class FollowerAI {
 			if (!f.isAlive() || f.isOrderedToSit() || f.isInSittingPose() || f.isPassenger() || f.isNoAi()
 				|| f.getTarget() != null || Crew.post(f) != null || f.entityTags().contains("bm.lfh")
 				|| !f.getNavigation().isDone()) return false;
+			if (f.getOwner() instanceof LivingEntity o0) { if (stood == null || stood.distanceToSqr(o0.position()) > 1.5 * 1.5) { stood = o0.position(); tries = 0; } if (tries >= 2) return false; }
 			double me = net.blackmarket.companion.life.March.wide(f);
 			// (4.4: first of all, off YOU: a big one stood where its body's round your head, and you couldn't see)
 			if (f.getOwner() instanceof net.minecraft.server.level.ServerPlayer p && p.level() == level && !p.isPassenger() && Math.abs(p.getY() - f.getY()) < 3) {
@@ -220,7 +224,7 @@ public final class FollowerAI {
 					for (double deg : FAN) {
 						double a = a0 + Math.toRadians(deg);
 						net.minecraft.world.phys.Vec3 cand = walkable(level, f, p.getX() + Math.cos(a) * (need + 0.6), f.getY(), p.getZ() + Math.sin(a) * (need + 0.6));
-						if (cand != null) { dest = cand; return true; }
+						if (cand != null && Math.abs(cand.y - f.getY()) < 1.1 && reach(cand)) { dest = cand; return true; }
 					}
 				}
 			}
@@ -248,7 +252,7 @@ public final class FollowerAI {
 					double ox = o.getX() - cand.x, oz = o.getZ() - cand.z;
 					if (ox * ox + oz * oz < 1.3 * 1.3) { busy = true; break; }
 				}
-				if (!busy) { dest = cand; return true; }
+				if (!busy && Math.abs(cand.y - f.getY()) < 1.1 && reach(cand)) { dest = cand; return true; }
 			}
 			cooldown = 20;
 			return false;
@@ -257,7 +261,7 @@ public final class FollowerAI {
 		@Override
 		public void start() {
 			if (dest != null) f.getNavigation().moveTo(dest.x, dest.y, dest.z, 0.95);
-			cooldown = 25;
+			cooldown = 25; tries++;
 		}
 
 		@Override
