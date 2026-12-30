@@ -206,7 +206,7 @@ public final class Shadows {
 		boolean you = x.p.isAlive() && !x.p.isCreative() && !x.p.isSpectator() && x.p.distanceTo(h) < 24; LivingEntity prey = x.eager && you && (Life.now / 160) % 2 == 1 ? x.p : t; x.prey = prey; if (h.getTarget() != prey) h.setTarget(prey);
 		// (the Lightbringer: he walks up to it, and it flinches)
 		if (Life.now % 160 == 0 && !x.crossed) for (Life.S o : Life.crew(x.p)) if (o.r.key.equals("lightbringer") && o.f.isAlive() && o.f.distanceTo(h) < 12) { stop(x); x.belly().gone(); x.busy = Life.now + 40; h.setInvulnerableTime(0); h.hurtServer(lv, lv.damageSources().magic(), 6 + h.getMaxHealth() * .03f); snd(lv, h.position(), "scream", 1.3, 1.2); Vec3 a = o.f.position().add(0, 1.6, 0), b = h.position().add(0, x.tall * .6, 0); for (int i = 0; i <= 14; i++) { Vec3 q = a.lerp(b, i / 14.0); lv.sendParticles(ParticleTypes.END_ROD, q.x, q.y, q.z, 1, .03, .03, .03, 0); } lv.sendParticles(ParticleTypes.END_ROD, b.x, b.y, b.z, 24, .3, .6, .3, .12); Life.gesture(o.f, "point", 30, h.getId()); }
-		if (x.belly().on()) { x.belly().pull(h, prey, n -> harm(lv, x, prey, n), 12 + 5 * Math.max(1, tier(x.p, Roster.of(x.of) == null ? "" : Roster.of(x.of).key))); }
+		if (x.belly().on()) { x.belly().pull(h, prey, n -> harm(lv, x, prey, n), 18 + 7 * Math.max(1, tier(x.p, Roster.of(x.of) == null ? "" : Roster.of(x.of).key))); }
 		if (x.crossed || Life.now < x.busy) { if (Life.now < x.busy) { h.getNavigation().stop(); if (prey.isAlive()) face(h, prey.position()); } return; }
 		double d = h.distanceTo(prey), reach = 1.9 + (h.getBbWidth() + prey.getBbWidth()) * .5, hp = h.getHealth() / h.getMaxHealth();
 		if (Life.now >= x.lunge && d < 22 && h.hasLineOfSight(prey)) {

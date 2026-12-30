@@ -21,9 +21,9 @@ def tex():
             put(c, x, y, mix('#ff2a3a', '#3a0410', (y / 31) ** .7)); put(e, x, y, '#ffffff' if 12 < x < 19 and 12 < y < 19 else '#ff1e30')
     q = {}
     for k, a, b in (('ax_y', '#ffd23c', '#c8962a'), ('ax_b', '#4a92e0', '#1a4a8a'), ('ax_k', '#3a424e', '#1a1e26'), ('ax_g', '#ffffff', '#5ae0ff')): q[k] = g(); [put(q[k], x, y, mix(a, b, (y / 31) * .7 + (.2 if x % 11 == 0 else 0))) for x in range(32) for y in range(32)]
-    k = Image.new('RGBA', (16, 16)); rr = random.Random(12)                  # (its skin: dark pixels and nothing else, and you can just see through it)
-    for x in range(16):
-        for y in range(16): k.putpixel((x, y), tuple(hexc(('#07040b', '#0b0710', '#100a16', '#160e1c')[rr.choice((0, 0, 0, 1, 1, 2, 3))])[:3]) + (222,))
+    k = g(); rr = random.Random(12)                                          # (its skin: black, and half melted, and you can just see through it. The owner, of this one: "these here are peak... The goopiness and melted appearance gives a sense of dread": it stays as it is)
+    for x in range(32):
+        for y in range(32): h = hexc(mix('#050308', '#130a18', .5 + .5 * math.sin(x * .39 + math.sin(y * .2) * 1.8))); k.putpixel((x, y), tuple(h[:3]) + (218 + rr.randint(-5, 5),))
     t = g()                                                                  # (teeth: old, and wet at the root)
     for x in range(32):
         for y in range(32): put(t, x, y, mix(mix('#c9b48e', '#7a5a48', (.5 + .5 * math.sin(x * .8 + y * .13)) * .6), '#7a1020', max(0, (y - 20) / 24)))
@@ -61,8 +61,10 @@ def models():
     for i in range(11): z = -4 + i * 2.4; w = (.5, 1.4, 2.5, 3.6, 4.5, 4.9, 4.4, 3.5, 2.4, 1.3, .5)[i]; m += [box((8 - w + (i % 2) * .5, 7.9, z - 1.3), (8 + w - (i % 3) * .4, 8.1, z + 1.3), V), box((8 - w - .5, 7.85, z - 1.2), (8 - w + .3, 8.2, z + 1.2), S, None, 15), box((8 + w - .3, 7.85, z - 1.2), (8 + w + .5, 8.2, z + 1.2), S, None, 15)]
     M['dsh_rift'] = m
     # ---- the owner: "the shadow follower should actually look like a drippy, creepy shadowy version of a follower": what runs off it (hung from (8, 8, 8)), and what it's standing in
-    M['dsh_drip'] = [box((8 - w, a, 8 - w), (8 + w, b, 8 + w), V) for w, a, b in ((1.3, 5.6, 8.6), (.8, 1.4, 5.6), (.4, -2.8, 1.4), (.8, -5.4, -2.8))] + [box((7.6, -4.6, 7.0), (8.4, -3.8, 7.3), S, None, 9)]
-    M['dsh_pool'] = [box((8 + x0, 7.9 + i * .02, 8 + z0), (8 + x1, 8.12 + i * .02, 8 + z1), V) for i, (x0, z0, x1, z1) in enumerate(((-6, -3, 6, 3), (-3, -7, 4, 6), (-7, 0, -3, 5), (2, -5, 7, -1), (4, 1, 8, 4), (-5, -6, -2, -3)))] + [box((8 + x, 8.05, 8 + z), (9 + x, 8.26, 9 + z), S, None, 9) for x, z in ((3, 1), (-4, 3), (-1, -5))]
+    M['dsh_drip'] = [box((8 - w, a, 8 - w), (8 + w, b, 8 + w), V, ('y', q, (8, 8, 8))) for w, a, b in ((1.3, 6.4, 8.6), (.85, 3.4, 7), (.5, -.6, 4), (.3, -3, 0), (.75, -5.2, -2.6)) for q in (0, 45)] + [box((7.65, -4.6, 7.0), (8.35, -3.4, 7.4), S, None, 12)]
+    m = []; rr = random.Random(9)
+    for i in range(14): a = math.tau * i / 14; w = 6.2 + rr.uniform(-1.8, 2.6); m.append(box((8 - 1.7, 7.9 - i * .006, 8 - w), (8 + 1.7, 8.1 + i * .008, 8 + .5), V, ('y', round((math.degrees(a) + 180) % 360 - 180, 1), (8, 8, 8))))
+    M['dsh_pool'] = m + [box((8 + x - .7, 8.05, 8 + z - .5), (8 + x + .7, 8.2, 8 + z + .5), S, ('y', x * 9, (8 + x, 8, 8 + z)), 10) for x, z in ((3.2, 1.4), (-2.6, 3.1), (-1.2, -3.8))]
     # ---- Axiom's torpedo: his own yellow and blue, a glow at the tail (its nose at -z)
     M['axiom_torpedo'] = [box((8 - w, 8 - w, a), (8 + w, 8 + w, b), t, ('z', q, (8, 8, 8)), l) for w, a, b, t, l in ((1.0, -3, 0, 'y', 0), (1.7, -.6, 13, 'b', 0), (1.8, 2, 4, 'y', 0), (1.3, 13, 17, 'k', 0), (.8, 17, 18.5, 'g', 14)) for q in (0, 45)] + [box((8 - 3.4, 7.75, 12.5), (8 + 3.4, 8.25, 16.5), 'y', ('z', q, (8, 8, 8))) for q in (0, 90)]
     return M
