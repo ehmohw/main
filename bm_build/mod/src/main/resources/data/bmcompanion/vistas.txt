@@ -335,7 +335,7 @@ c.wild: It grew POINTY! On purpose! Good for you! | It's a rock that's had a rea
 @allie
 vs.fire: CITIZENS IN PERIL! Maybe! I'll check! I've got a blanket and a LOT of confidence! | Fear not! I've put out a candle before! This is just MORE candle!
 vs.lava: A villain LIVES in that! Nobody NICE has a moat like that! | Hot! Bright! DEADLY! It'd make a great logo!
-vs.sea: The ocean! It's so big, and it hasn't got ONE lifeguard! ...I'M the lifeguard! | I can't fly over that! I'd get HALFWAY! That's the worst way!
+vs.sea: The ocean! It's so big, and it hasn't got ONE lifeguard! ...I'M the lifeguard! | I could fly over that! HALFWAY! That's the worst way!
 vs.peak: This is the BEST place to stand with your hands on your hips! Look! LOOK at me stand! | I can see the whole CITY from here! It's mostly trees! I'll protect ALL of them!
 vs.mount: I could leap that in a single bound! ...In nine bounds! ...Is there a bus? | There's my secret mountain base! It's so secret that I haven't built it!
 vs.cave: SECRET LAIR! Is it a good guy's or a bad guy's?! HELLO, ARE YOU EVIL? | It's dark! But justice is... (thunk) ...I found the wall!

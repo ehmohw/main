@@ -190,13 +190,13 @@ bd.day: Is that the squishy box? I sleep NEXT to it! You have it! | Mind the but
 bd.eve: Lie down! I'll be all round you in bits! | It's soft! Nothing breaks on it! It's kind of boring!
 bd.late: Did YOUR head come loose, too? | Shh. My legs are asleep. They're over there.
 bd.woke: Whuh! I'll go in the drawer. I LIKE the drawer. | You're having it? Okay! Is my foot still in it? Keep it warm!
-@allie
-bd.day: Rest, citizen! I'll hold the sun back! ...With a blanket! On the window! | Take it! Mind the gadgets! Those are mostly pencils!
-bd.eve: Use the headquarters bed! It's got STARS on it! | I'll take the floor! I end up there anyway!
-bd.late: Can't sleep? I've got a cure! It's called "Allie tells you about her day." | Shh. I'll sit on the end and fight the bad dreams. Hyah. ...Hyah.
-bd.woke: Is it a crime?! ...You just want the BED? ...That's a tiny crime! | (she rolls out, salutes, and falls asleep standing up)
 @steve
 bd.day: cant sleep now, its daytime. well. you can | go for it. sets your spawn tho
 bd.eve: take it ill craft another. 3 wool 3 planks | sleep so the phantoms dont come
 bd.late: cant sleep either? wanna go mining | theres monsters nearby. theres not. im just used to saying it
 bd.woke: bro | ok ok. yours
+@allie
+bd.day: Rest, citizen! I'll hold the sun back! ...With a blanket! On the window! | Take it! Mind the gadgets! Those are mostly pencils!
+bd.eve: Use the headquarters bed! It's got STARS on it! | I'll take the floor! I end up there anyway!
+bd.late: Can't sleep? I've got a cure! It's called "Allie tells you about her day." | Shh. I'll sit on the end and fight the bad dreams. Hyah. ...Hyah.
+bd.woke: Is it a crime?! ...You just want the BED? ...That's a tiny crime! | (she rolls out, salutes, and falls asleep standing up)

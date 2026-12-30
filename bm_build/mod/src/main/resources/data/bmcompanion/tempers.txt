@@ -177,11 +177,11 @@ last: I WAS BUILT TO FRIGHTEN. I DECIDED OTHERWISE. YOU MAY ALSO DECIDE.
 scold: HEY! You broke somebody, and you're not going to FIX them! That's the only BAD kind! | Say sorry! Then get some GLUE!
 oh: Don't break that one! That one doesn't go BACK! | It's a WHOLE one! Leave it WHOLE!
 last: I've got a gap right here! It's you-shaped! For when you stop being horrible!
-@allie
-scold: UNHAND the citizen! That's my CITIZEN! | You leave them ALONE! I've got a brooch, and I'm not afraid to POINT it!
-oh: Wait, wait! That one's a CIVILIAN! | We don't hurt the little guys! That's the ONE RULE! It's page ONE!
-last: I'm going to rehabilitate you SO hard.
 @steve
 scold: bro not cool | dont hit people. thats the one server rule
 oh: leave it. it wasnt doing anything | thats someones pet
 last: gg. youre wrong tho
+@allie
+scold: UNHAND the citizen! That's my CITIZEN! | You leave them ALONE! I've got a brooch, and I'm not afraid to POINT it!
+oh: Wait, wait! That one's a CIVILIAN! | We don't hurt the little guys! That's the ONE RULE! It's page ONE!
+last: I'm going to rehabilitate you SO hard.

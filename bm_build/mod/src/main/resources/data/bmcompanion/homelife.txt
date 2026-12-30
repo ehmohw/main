@@ -1033,33 +1033,6 @@ rg.wait: It's your time! I put your mug out! I fixed the handle! It's on the INS
 rg.miss: We did {what}, and I kept a crumb of it for you! It's this crumb! | You missed {what}, so I'll do it for you! I'll be EVERYBODY!
 rm.tell: Remember {what}? I've got a bit from it! It's my SHOULDER! | {what}! I fell apart laughing! I REALLY did!
 rm.no: No, {other}, I wasn't UNDER the table, I WAS the table! | That's not my piece, {other}! Mine's got a different edge!
-@allie
-hd.as: red_wool=a tomato
-hd.tree: I'll do the STAR! It's my whole THING! (crash) The star's UP! The tree's DOWN! | It's a citizen of the forest! We've given it a COSTUME!
-hd.gift: {other}! From your friendly neighborhood ME! | Special delivery, {other}! I tripped, so it's pre-SHAKEN!
-hd.ta: {other}! It's PERFECT! It's got a heart on it! Did you... for ME? (sniff) Heroes don't cry! They SPARKLE! | I'm going to wear it into BATTLE, {other}! What is it?
-hd.you: Merry Christmas, Citizen Number One! That's you! You've always been Number One! | I wrapped it in the funnies! From my OWN comic! Issue one's sold out! I gave away both!
-hd.boo: BOO! I'm {costume}! NOT Allie! Somebody ELSE entirely! | Do you know who I am? {costume}! Good! It's WORKING!
-hd.trick: TRICK or TREAT, {other}! Or JUSTICE! You can pick all three! | {other}! I'm in DISGUISE! It's a disguise over my DISGUISE!
-hd.treat: A MONSTER! At my DOOR! ...It's {other}! With a BAG! Fill the BAG! | So SCARY, {other}! I nearly did my kick! Take two!
-hd.year: HAPPY NEW YEAR! I resolve to use the DOOR! | 3! 2! 1! CONFETTI PUNCH! ...That's a lot of confetti!
-wd.sun: The sun's clocking OFF! Good WORK, sun! | It's the last panel. The one where she walks off into it.
-wd.mob: SUSPICIOUS CHARACTER! {mob}! By the BUSHES! | I see you, {mob}! ...It waved! It was a branch! It's a very friendly BRANCH!
-wd.you: CITIZEN {you}, RETURNING TO BASE! | It's {you}! Everybody look like we didn't break the lamp!
-sg.look: There's one that looks like me falling off a roof! | That one's a real hero. She got up there and she STAYED up.
-sg.pair: Pick a star, {other}! That's your hero name! You're... "Captain Left A Bit"! | If I ever learn to fly, {other}, I'm taking you up there first. I'll bring a net.
-ty.do: I tidied! It's behind the door! Don't open the DOOR! | Whoops! That was my dramatic entrance!
-ty.say: It isn't a mess, {other}! It's a CRIME SCENE! I'm investigating! | I'll clean it up, {other}! With SUPER SPEED! ...Tomorrow!
-sk.see: A sock! It's a CLUE! {other}, where were you on the night of LAUNDRY? | {other}! That's my sock! No, mine's got HOLES! That one's ONLY got one hole!
-hw.gift: bell=a hero alarm
-hw.in: {other}! I declare this house PROTECTED! Here's {gift}! | New headquarters, {other}! You'll need {gift}! I've already dropped it once!
-hw.ta: {other}! You found the secret entrance! It's the DOOR! | For ME, {other}? My very own THING? For my very own PLACE?
-bn.play: One, two, HERO, four! | I'm on the triangle! It's the most DRAMATIC instrument!
-bn.done: ENCORE! ...I broke the triangle! It's a LINE now! | That was our MONTAGE! We're READY!
-rg.wait: My hero senses said that you'd be here! They said it an HOUR ago, but still! | Right on time, citizen! I've got your mug! It's got ME on it!
-rg.miss: You missed {what}! Were you SAVING someone?! ...Somebody should always be saving someone. It's okay. | We did {what}! I saved you a balloon! It's on the ceiling! I can't reach it!
-rm.tell: PREVIOUSLY, on Us! {what}! | {what}! It's my favorite issue!
-rm.no: No, no, {other}! I tripped FIRST! THEN the horse! | In MY version, {other}, there's an explosion! ...There wasn't! But imagine if there WAS!
 @steve
 hd.as: grass_block=a grass block
 hd.tree: spruce. obviously spruce | put lanterns on it
@@ -1087,3 +1060,30 @@ rg.wait: right on time. steak's done | you always log on about now
 rg.miss: we did {what}. i kept your spot | missed you for {what}. no worries
 rm.tell: remember {what}. so good | {what}. top 3
 rm.no: nah {other} it was a zombie VILLAGER | wasnt there a boat {other}. im pretty sure there was a boat
+@allie
+hd.as: red_wool=a tomato
+hd.tree: I'll do the STAR! It's my whole THING! (crash) The star's UP! The tree's DOWN! | It's a citizen of the forest! We've given it a COSTUME!
+hd.gift: {other}! From your friendly neighborhood ME! | Special delivery, {other}! I tripped, so it's pre-SHAKEN!
+hd.ta: {other}! It's PERFECT! It's got a heart on it! Did you... for ME? (sniff) Heroes don't cry! They SPARKLE! | I'm going to wear it into BATTLE, {other}! What is it?
+hd.you: Merry Christmas, Citizen Number One! That's you! You've always been Number One! | I wrapped it in the funnies! From my OWN comic! Issue one's sold out! I gave away both!
+hd.boo: BOO! I'm {costume}! NOT Allie! Somebody ELSE entirely! | Do you know who I am? {costume}! Good! It's WORKING!
+hd.trick: TRICK or TREAT, {other}! Or JUSTICE! You can pick all three! | {other}! I'm in DISGUISE! It's a disguise over my DISGUISE!
+hd.treat: A MONSTER! At my DOOR! ...It's {other}! With a BAG! Fill the BAG! | So SCARY, {other}! I nearly did my kick! Take two!
+hd.year: HAPPY NEW YEAR! I resolve to use the DOOR! | 3! 2! 1! CONFETTI PUNCH! ...That's a lot of confetti!
+wd.sun: The sun's clocking OFF! Good WORK, sun! | It's the last panel. The one where she walks off into it.
+wd.mob: SUSPICIOUS CHARACTER! {mob}! By the BUSHES! | I see you, {mob}! ...It waved! It was a branch! It's a very friendly BRANCH!
+wd.you: CITIZEN {you}, RETURNING TO BASE! | It's {you}! Everybody look like we didn't break the lamp!
+sg.look: There's one that looks like me falling off a roof! | That one's a real hero. She got up there and she STAYED up.
+sg.pair: Pick a star, {other}! That's your hero name! You're... "Captain Left A Bit"! | I flew ALMOST that high once, {other}! I'm taking you with me next time! I'll bring a net!
+ty.do: I tidied! It's behind the door! Don't open the DOOR! | Whoops! That was my dramatic entrance!
+ty.say: It isn't a mess, {other}! It's a CRIME SCENE! I'm investigating! | I'll clean it up, {other}! With SUPER SPEED! ...Tomorrow!
+sk.see: A sock! It's a CLUE! {other}, where were you on the night of LAUNDRY? | {other}! That's my sock! No, mine's got HOLES! That one's ONLY got one hole!
+hw.gift: bell=a hero alarm
+hw.in: {other}! I declare this house PROTECTED! Here's {gift}! | New headquarters, {other}! You'll need {gift}! I've already dropped it once!
+hw.ta: {other}! You found the secret entrance! It's the DOOR! | For ME, {other}? My very own THING? For my very own PLACE?
+bn.play: One, two, HERO, four! | I'm on the triangle! It's the most DRAMATIC instrument!
+bn.done: ENCORE! ...I broke the triangle! It's a LINE now! | That was our MONTAGE! We're READY!
+rg.wait: My hero senses said that you'd be here! They said it an HOUR ago, but still! | Right on time, citizen! I've got your mug! It's got ME on it!
+rg.miss: You missed {what}! Were you SAVING someone?! ...Somebody should always be saving someone. It's okay. | We did {what}! I saved you a balloon! It's on the ceiling! I can't reach it!
+rm.tell: PREVIOUSLY, on Us! {what}! | {what}! It's my favorite issue!
+rm.no: No, no, {other}! I tripped FIRST! THEN the horse! | In MY version, {other}, there's an explosion! ...There wasn't! But imagine if there WAS!

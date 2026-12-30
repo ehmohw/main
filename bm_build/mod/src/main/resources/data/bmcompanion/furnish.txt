@@ -37,5 +37,5 @@ gameboy | jukebox note_block redstone_lamp copper_bulb green_carpet gray_wool li
 aristo | purple_carpet blue_carpet gold candle chiseled_bookshelf lapis purple_wool | golden_apple golden_helmet clock lilac goat_horn | graham bouquet bust baroque aristocrat | humble backyard skull_and_roses
 axiom | iron copper anvil lodestone lightning_rod stone_bricks blue_carpet leaf_litter | compass clock iron_ingot bell pumpkin | guardian_none fighters unpacked prairie_ride lowmist | water sea humble
 patch | decorated_pot stained_glass amethyst brick loom purple_wool yellow_wool cracked | brick amethyst_shard clock bucket string | kebab unpacked pool changing plant | wither fire burning_skull
-allie | pink_wool pink_carpet white_wool yellow_wool pink_bed bell red_banner pink_stained_glass | cookie paper clock spyglass pink_tulip firework_rocket | match donkey_kong wanderer changing kebab | wither skull_and_roses wasteland
 steve | crafting_table furnace chest oak_planks cobblestone torch red_bed grass_block | iron_pickaxe torch apple map compass wheat_seeds | creebet pigscene wanderer meditative | wither skull_and_roses
+allie | pink_wool pink_carpet white_wool yellow_wool pink_bed bell red_banner pink_stained_glass | cookie paper clock spyglass pink_tulip firework_rocket | match donkey_kong wanderer changing kebab | wither skull_and_roses wasteland

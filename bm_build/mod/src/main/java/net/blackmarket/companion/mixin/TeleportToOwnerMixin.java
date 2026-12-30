@@ -32,7 +32,7 @@ public abstract class TeleportToOwnerMixin {
 		if (!Followers.isPackFollower(self)) return;
 		if (net.blackmarket.companion.body.Crew.post(self) != null) { cir.setReturnValue(false); return; }   // (3.2r: holding its post)
 		if (net.blackmarket.companion.body.Crew.stray(self)) { cir.setReturnValue(false); return; }      // (3.2s: a marked stray waits for the twin check)
-		if (net.blackmarket.companion.life.Axiom.aloft(self)) { cir.setReturnValue(false); return; }      // (6.0: flying after you, or being stood on)
+		if (net.blackmarket.companion.life.Axiom.aloft(self) || net.blackmarket.companion.life.HeroFlight.on(self)) { cir.setReturnValue(false); return; }      // (6.0: flying after you, or being stood on)
 		if (net.blackmarket.companion.life.Chase.carried(self)) { cir.setReturnValue(false); return; }      // (3.6n: in Emma's arms)
 		LivingEntity owner = self.getOwner();
 		if (owner == null) return;

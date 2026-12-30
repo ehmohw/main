@@ -35,6 +35,8 @@ def face(kind, c):
         if kind == 'shout':                                                                     # (stars in them)
             for cx in (9, 27):
                 for x, y in ((0, -2), (-2, 0), (-1, 0), (0, -1), (0, 0), (1, 0), (2, 0), (0, 1), (-1, 2), (1, 2)): put(im, cx + x, 17 + y, '#fff2a0')
+    if kind not in ('hurt', 'blink'):                                                            # (6.2, the owner: "widen Allie's eyes just a bit": two texels to each)
+        for cx in ((9,) if kind == 'happy' else (9, 27)): q = im.crop((cx - 6, 9, cx + 7, 27)).resize((15, 18), Image.NEAREST); im.paste(q, (cx - 7, 9))
     by = {'pout': 9, 'shout': 7, 'happy': 7, 'hurt': 8}.get(kind, 8)
     for cx, m in ((9, 1), (27, -1)):                                                            # (thin, short, high)
         for k in range(5): put(im, cx + m * (k - 2), by + (0 if 0 < k < 4 else 1) + ((k // 2) if kind == 'pout' else -(k // 2) + 1 if kind == 'hurt' else 0), c['brow'])
@@ -47,8 +49,8 @@ def face(kind, c):
         for x, y in ((12, 25), (13, 26), (14, 27), (15, 27), (16, 27), (17, 26), (18, 26), (19, 27), (20, 27), (21, 27), (22, 26), (23, 25)): put(im, x, y, ink)
         row(28, 15, 21, red); row(29, 16, 20, pink); put(im, 20, 28, tooth); row(30, 16, 20, ink); put(im, 14, 28, ink); put(im, 21, 28, ink); put(im, 15, 29, ink); put(im, 20, 29, ink)
     elif kind == 'happy':                                                                       # (as wide as it goes)
-        row(25, 11, 25, ink); row(26, 12, 24, tooth); row(27, 12, 24, red); row(28, 13, 23, red); row(29, 14, 22, pink); row(30, 15, 21, pink); row(31, 15, 21, ink)
-        for x, y in ((11, 26), (24, 26), (11, 27), (24, 27), (12, 28), (23, 28), (13, 29), (22, 29), (14, 30), (21, 30), (10, 24), (25, 24)): put(im, x, y, ink)
+        row(25, 13, 23, ink); row(26, 14, 22, tooth); row(27, 14, 22, red); row(28, 15, 21, pink); row(29, 16, 20, ink)          # (6.2: "make her big toothed grin just a bit smaller")
+        for x, y in ((13, 26), (22, 26), (14, 27), (21, 27), (15, 28), (20, 28), (12, 24), (23, 24)): put(im, x, y, ink)
     elif kind == 'shout':
         row(24, 14, 22, ink); row(25, 14, 22, red); row(26, 13, 23, red); row(27, 13, 23, red); row(28, 14, 22, pink); row(29, 15, 21, pink); row(30, 15, 21, ink); put(im, 14, 25, tooth); put(im, 14, 26, tooth); put(im, 21, 25, tooth); put(im, 21, 26, tooth)
         for x, y in ((13, 25), (22, 25), (12, 26), (23, 26), (12, 27), (23, 27), (13, 28), (22, 28), (14, 29), (21, 29)): put(im, x, y, ink)
@@ -134,6 +136,9 @@ def _stance(P, limb, T, math):
         'swing_up': P(_face='pout', body=T(-6, -40), head=T(0, 34), armr=limb(1, -50, 24), forer=limb(1, 100), arml=limb(-1, 60, 20), forel=limb(-1, 60), legr=limb(1, -24, 5), legl=limb(-1, 26, 5)), 'swing': P(_face='shout', body=T(22, 54), head=T(-10, -34), armr=limb(1, 100, -14), forer=limb(1, 4), arml=limb(-1, -50, 40), forel=limb(-1, 60), legr=limb(1, 40, 6), legl=limb(-1, -40, 6)),
         'cast_up': P(_face='pout', body=T(-14), head=T(6), armr=limb(1, 60, 30), forer=limb(1, 100, 0, 40), arml=limb(-1, 60, 30), forel=limb(-1, 100, 0, 40), legr=limb(1, 10, 6), legl=limb(-1, -8, 6)), 'cast': P(_face='happy', _show=('fxb',), body=T(-5), head=T(4), armr=limb(1, 30, 66), forer=limb(1, 96, 0, 0), arml=limb(-1, 30, 66), forel=limb(-1, 96, 0, 0), legr=limb(1, 22, 8), legl=limb(-1, -22, 8)),
         'great_up': P(_face='blink', lift=2, body=T(-6, 180), head=T(-10), armr=limb(1, 20, 90), forer=limb(1, 6), arml=limb(-1, 20, 90), forel=limb(-1, 6), legr=limb(1, 0, 4), legl=limb(-1, 50, 4)), 'great': P(_face='happy', _show=('fxa', 'fxb'), lift=.5, body=T(-3), head=T(-6), armr=limb(1, 150, 34), forer=limb(1, 6), arml=limb(-1, 150, 34), forel=limb(-1, 6), legr=limb(1, 16, 14), legl=limb(-1, 16, 14))}
+    # (6.2, the owner: "She can fly. She also does the goofy anime run with her arms behind her")
+    d['jump'] = P(_face='happy', lift=2.4, body=T(58), head=T(-44), armr=limb(1, 168, 6), forer=limb(1, 4), arml=limb(-1, -24, 14), forel=limb(-1, 8), legr=limb(1, -58, 3), legl=limb(-1, -40, 4))
+    for i in range(4): a = math.sin(math.pi * i / 2 + math.pi / 4) * 1.35; d[f'run_{i}'] = P(lift=.7 * (i % 2), _face='happy', body=T(36, a * 3, 0), head=T(-30, 0, a * 3), legr=limb(1, 52 * a), legl=limb(-1, -52 * a), armr=limb(1, -94, 14), forer=limb(1, -4), arml=limb(-1, -94, 14), forel=limb(-1, -4))
     return d
 
 

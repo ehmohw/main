@@ -75,7 +75,7 @@ ac.on: On anybody else, it would be a mistake. | Mm. Yes. A mirror. Quickly.
 ac.on: ORNAMENT: ATTACHED. INTIMIDATION: REDUCED. MORALE: INCREASED. | IS THIS ARMOR? NO. IT IS A GIFT. I HAVE FILED IT ABOVE ARMOR.
 @patch
 ac.on: Is it for me or for a BIT of me? | It's stuck on! I've only got one glue, and it's LOVE!
-@allie
-ac.on: A new gadget! What's it do? ...Look CUTE? Its power is CUTENESS! | Every hero needs an accessory! It's in the handbook! I wrote the handbook!
 @steve
 ac.on: oh sick, cosmetics | ty. does it have protection
+@allie
+ac.on: A new gadget! What's it do? ...Look CUTE? Its power is CUTENESS! | Every hero needs an accessory! It's in the handbook! I wrote the handbook!

@@ -814,28 +814,6 @@ bc.resist: Drop me! Go ON! Off something HIGH! | I went "clonk," and nothing cam
 bc.jump: I jumped, and my bottom half jumped AFTER! | BOING-jingle! BOING-jingle!
 bc.strength: I picked up a cow! The cow was surprised! | Big Arm's EXTRA big!
 bc.regen: My cracks are all warm! | It's like when somebody finds the piece that you were missing!
-@allie
-hm.wake: CITIZEN IN DANGER?! Where?! ...Oh. It's morning. Hi. | I'm up! I'm up! I fell out! I'm DOWN! I'm up!
-hm.back: CITIZEN! You're HOME! And you're SAFE! My work here is done! ...Do you want a sandwich? | I guarded the house! I beat a burglar! He was a coat!
-aw.1: Citizen? Have you been FROZEN? Is there a freeze guy? | Blink once if you've been mind-controlled! ...You didn't blink! Is that a NO?
-aw.2: That does it! I'm using my hero voice! ...HELLO?! ...That was it. | I'm standing guard! In a pose! My leg's asleep! I'm not stopping!
-aw.poke: Boop! ...Hero boop! | (she taps you, trips on nothing, and salutes from the floor)
-aw.food: Emergency cookie! It's in the belt! There's always one in the belt! | Open wide! Here comes the HERO JET! Nyoooom! ...That's your nose. Sorry.
-aw.throw: Confetti! It's a harmless pocket of confetti! ...It was mostly lint! | Heads up! It's a mitten! It's a very soft mitten!
-aw.back: THE CITIZEN LIVES! | You're back! Was it a quest? In your HEAD?
-th.snow: ACK! Ice villain! Oh! It's YOU! ...WHOSE SIDE ARE YOU ON?! | A direct hit on the bow! You fiend! Do it again!
-th.egg: I've been SCRAMBLED! | Yolk! In the buns! It's a hair MASK now! It's FINE!
-th.ice: Brrr! My one weakness! That, and stairs! And doors that say "pull"!
-go.web: Stuck! STUCK! ...I meant to do this! It's a hammock! | The spider and I have come to an understanding! It's that I'm stuck!
-go.sand: Fear not, sad sand people! I'll... I'm sinking! I'M sinking! | Somebody's got my boot! Give it back! Those are CUSTOM!
-bc.off: A signal tower! And no SIGNAL! How's anybody supposed to call me? | It needs a big star on it. Or a big A.
-bc.on: It's the hero light! They need me! ...It's not for me? It's for EVERYBODY? That's even better!
-bc.speed: SUPER SPEED! I'm... (crash) ...SUPER SPEED! | I ran so fast that I left my own bow behind! Got it!
-bc.haste: Hands like LIGHTNING! ...I've tied my laces together. Like LIGHTNING!
-bc.resist: Bulletproof! Kick me! ...Not THERE!
-bc.jump: Up, up and... CEILING! | BOING! I can see the whole CITY! ...It's a field! I can see the whole FIELD!
-bc.strength: I can lift a CART! There's a person in it! Hi! | Super strength! I shook a man's hand! I've written him an apology!
-bc.regen: Heroic healing! That's nine bruises gone! There's a tenth! There it goes! | Ahh. My knees are saying thank you. They don't get to say it much.
 @steve
 hm.wake: huh. whos online | gm
 hm.back: wb | yo wb. nothing blew up
@@ -858,3 +836,25 @@ bc.resist: could face tank a creeper rn. not going to. could
 bc.jump: (he jumps. He jumps again) | no stairs needed
 bc.strength: one shot everything | crit crit crit
 bc.regen: saving so much food | hearts go brr
+@allie
+hm.wake: CITIZEN IN DANGER?! Where?! ...Oh. It's morning. Hi. | I'm up! I'm up! I fell out! I'm DOWN! I'm up!
+hm.back: CITIZEN! You're HOME! And you're SAFE! My work here is done! ...Do you want a sandwich? | I guarded the house! I beat a burglar! He was a coat!
+aw.1: Citizen? Have you been FROZEN? Is there a freeze guy? | Blink once if you've been mind-controlled! ...You didn't blink! Is that a NO?
+aw.2: That does it! I'm using my hero voice! ...HELLO?! ...That was it. | I'm standing guard! In a pose! My leg's asleep! I'm not stopping!
+aw.poke: Boop! ...Hero boop! | (she taps you, trips on nothing, and salutes from the floor)
+aw.food: Emergency cookie! It's in the belt! There's always one in the belt! | Open wide! Here comes the HERO JET! Nyoooom! ...That's your nose. Sorry.
+aw.throw: Confetti! It's a harmless pocket of confetti! ...It was mostly lint! | Heads up! It's a mitten! It's a very soft mitten!
+aw.back: THE CITIZEN LIVES! | You're back! Was it a quest? In your HEAD?
+th.snow: ACK! Ice villain! Oh! It's YOU! ...WHOSE SIDE ARE YOU ON?! | A direct hit on the bow! You fiend! Do it again!
+th.egg: I've been SCRAMBLED! | Yolk! In the buns! It's a hair MASK now! It's FINE!
+th.ice: Brrr! My one weakness! That, and stairs! And doors that say "pull"!
+go.web: Stuck! STUCK! ...I meant to do this! It's a hammock! | The spider and I have come to an understanding! It's that I'm stuck!
+go.sand: Fear not, sad sand people! I'll... I'm sinking! I'M sinking! | Somebody's got my boot! Give it back! Those are CUSTOM!
+bc.off: A signal tower! And no SIGNAL! How's anybody supposed to call me? | It needs a big star on it. Or a big A.
+bc.on: It's the hero light! They need me! ...It's not for me? It's for EVERYBODY? That's even better!
+bc.speed: SUPER SPEED! I'm... (crash) ...SUPER SPEED! | I ran so fast that I left my own bow behind! Got it!
+bc.haste: Hands like LIGHTNING! ...I've tied my laces together. Like LIGHTNING!
+bc.resist: Bulletproof! Kick me! ...Not THERE!
+bc.jump: Up, up and... CEILING! | BOING! I can see the whole CITY! ...It's a field! I can see the whole FIELD!
+bc.strength: I can lift a CART! There's a person in it! Hi! | Super strength! I shook a man's hand! I've written him an apology!
+bc.regen: Heroic healing! That's nine bruises gone! There's a tenth! There it goes! | Ahh. My knees are saying thank you. They don't get to say it much.

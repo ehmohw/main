@@ -151,6 +151,10 @@ bk.done: OBJECT COMPLETE. SMELL: I HAVE NO NOSE. FACES OF THE OTHERS: HAPPY. CON
 @patch
 bk.wait: Is it broken yet? I mean baked. Is it BAKED? | My face is getting hot! My face is a POT!
 bk.done: It cracked on top! It's BEAUTIFUL! It's the best one! | Can I have the bit that fell off?
+@steve
+bk.go: 3 milk 2 sugar 1 egg 3 wheat. i know this one
+bk.wait: this isnt how cake works but ok | normally its instant
+bk.done: place it on the ground | 7 slices. im counting
 @allie
 bk.go: Aprons are just capes for your FRONT! | To the KITCHEN! ...Which way's the kitchen?
 bk.flour: I've been hit by the Powder Menace! It was me! I'm the Powder Menace!
@@ -158,7 +162,3 @@ bk.egg: I cracked it with one hand! It's in my boot, but it was ONE HAND!
 bk.wait: A hero is PATIENT. ...Is it done? ...Is it done NOW?
 bk.burnt: The cake has fallen! AVENGE THE CAKE! ...What's the cake's enemy? The OVEN?
 bk.done: VICTORY! It's a bit lumpy! So's victory! | I put a star on it! It's a blob! It's a star in its HEART!
-@steve
-bk.go: 3 milk 2 sugar 1 egg 3 wheat. i know this one
-bk.wait: this isnt how cake works but ok | normally its instant
-bk.done: place it on the ground | 7 slices. im counting

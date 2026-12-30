@@ -976,20 +976,6 @@ r.visit: {other}! I'm in your ROOM! It smells like nobody ever DROPPED anything!
 r.host: {other} came! Sit on the crate! It's a GOOD crate! | {other}! Do you want to see my nails? My BENT ones?
 r.steal: You took my {item}! It's okay! I took it, too! From the GROUND! | My {item}'s gone. That's a bit of me. ...Is it being a good bit of YOU? | Were you going to throw it away? DON'T throw it away!
 r.back: My {item}! It came BACK! Things don't usually come BACK! | You fixed the gap!
-@allie
-r.move: A HEADQUARTERS! Of my OWN! I've been working out of a BUSH! | I live here?! With a DOOR?! And people NEXT to the door?!
-r.home: The citizen RETURNS! | Welcome to HQ! Mind the tripwire! It's my shoelace! | You're home! I'm on duty! I'm in slippers! I'm on duty IN slippers!
-r.better: HQ has been UPGRADED! | Somebody's left a gadget! It's a lamp! It's a really good LAMP!
-r.top: This is the best headquarters in the whole WORLD. And I didn't even have to defeat anyone for it.
-r.bed: I've been sleeping in a hero pose! Against the wall! My neck's gone HEROIC!
-r.light: I can't see my signal! It's too dark to see that it's DARK!
-r.open: There's no wall there! That's not a secret entrance! That's just an ENTRANCE!
-r.fav: A true HQ needs {thing}! It's in chapter two! | Picture it! Right there! {thing}! With a SPOTLIGHT!
-r.decor: It looks like a villain's waiting room. | Can we put up a poster? I've got one! It's of a kitten! It says "HANG IN THERE"!
-r.visit: {other}! I'm here on official FRIEND business! | Nice lair, {other}! Where's the... don't tell me! ...Is it behind the bookcase? It's ALWAYS behind the bookcase!
-r.host: A GUEST! {other}! Sit in the captain's chair! It's a bucket! | Welcome to HQ, {other}! Do you want the tour? That was it!
-r.steal: A THIEF! In HQ! ...It's YOU?! My own CITIZEN?! | My {item}! It's evidence! It's evidence of me LIKING it! | If you needed {item}, you only had to shine the signal!
-r.back: REDEMPTION ARC! | {item}'s back! I knew you were good! I always read ahead!
 @steve
 r.move: i can live HERE? with you guys? | ok im setting my spawn
 r.home: wb | hey. chest is open if you need stuff | oh good youre on
@@ -1004,3 +990,17 @@ r.visit: sick base {other} | {other} how did you do the ceiling
 r.host: {other} come in. mind the furnaces | hey {other}. steak?
 r.steal: did you need my {item} | u couldve asked lol | (he's checking all his chests. Again)
 r.back: oh theres my {item}. ty | all good
+@allie
+r.move: A HEADQUARTERS! Of my OWN! I've been working out of a BUSH! | I live here?! With a DOOR?! And people NEXT to the door?!
+r.home: The citizen RETURNS! | Welcome to HQ! Mind the tripwire! It's my shoelace! | You're home! I'm on duty! I'm in slippers! I'm on duty IN slippers!
+r.better: HQ has been UPGRADED! | Somebody's left a gadget! It's a lamp! It's a really good LAMP!
+r.top: This is the best headquarters in the whole WORLD. And I didn't even have to defeat anyone for it.
+r.bed: I've been sleeping in a hero pose! Against the wall! My neck's gone HEROIC!
+r.light: I can't see my signal! It's too dark to see that it's DARK!
+r.open: There's no wall there! That's not a secret entrance! That's just an ENTRANCE!
+r.fav: A true HQ needs {thing}! It's in chapter two! | Picture it! Right there! {thing}! With a SPOTLIGHT!
+r.decor: It looks like a villain's waiting room. | Can we put up a poster? I've got one! It's of a kitten! It says "HANG IN THERE"!
+r.visit: {other}! I'm here on official FRIEND business! | Nice lair, {other}! Where's the... don't tell me! ...Is it behind the bookcase? It's ALWAYS behind the bookcase!
+r.host: A GUEST! {other}! Sit in the captain's chair! It's a bucket! | Welcome to HQ, {other}! Do you want the tour? That was it!
+r.steal: A THIEF! In HQ! ...It's YOU?! My own CITIZEN?! | My {item}! It's evidence! It's evidence of me LIKING it! | If you needed {item}, you only had to shine the signal!
+r.back: REDEMPTION ARC! | {item}'s back! I knew you were good! I always read ahead!

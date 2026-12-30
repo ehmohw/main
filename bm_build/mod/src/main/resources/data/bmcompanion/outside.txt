@@ -228,15 +228,15 @@ ot.play: Throw it! THROW it! I'll catch it with SOMETHING! | I caught it! In my 
 ot.rest: I'm lying in the grass, and the grass is coming THROUGH! | That cloud's coming apart. Go, cloud!
 ot.wet: SPLOSH! I'm full up! I'm a JUG! | Mud's just glue that doesn't KNOW it yet!
 ot.sick: Ah... ah... (crash) CHOO. | My nose fell off, and it's STILL running!
-@allie
-ot.go: To the GREAT OUTDOORS! ...It's PULL! The door's PULL! | The city needs me! And by "the city" I mean "that bit of grass"!
-ot.play: I'll catch it! With my FACE! | GO LONG! ...I went long! I'm in the POND!
-ot.rest: Even justice takes a nap. | That cloud looks like a hero! She's got one arm up! ...She's got no arms now. Bye, hero!
-ot.wet: CANNONBALL OF JUSTICE! | I've defeated the PUDDLE! There's another one! It had BACKUP!
-ot.sick: I was brought down by my archenemy. Puddles. (sneeze) | Tell the city... Allie's in bed. (she posts it on the window)
 @steve
 ot.go: touching grass. for once not punching it | brb outside
 ot.play: (he's quite good. He never misses. He won't stop crouching) | gg wp again
 ot.rest: clouds are square. always liked that | nap. (he looks for a bed. He makes do)
 ot.wet: splash | conduit when
 ot.sick: got the wither. a small one | brb sick
+@allie
+ot.go: To the GREAT OUTDOORS! ...It's PULL! The door's PULL! | The city needs me! And by "the city" I mean "that bit of grass"!
+ot.play: I'll catch it! With my FACE! | GO LONG! ...I went long! I'm in the POND!
+ot.rest: Even justice takes a nap. | That cloud looks like a hero! She's got one arm up! ...She's got no arms now. Bye, hero!
+ot.wet: CANNONBALL OF JUSTICE! | I've defeated the PUDDLE! There's another one! It had BACKUP!
+ot.sick: I was brought down by my archenemy. Puddles. (sneeze) | Tell the city... Allie's in bed. (she posts it on the window)

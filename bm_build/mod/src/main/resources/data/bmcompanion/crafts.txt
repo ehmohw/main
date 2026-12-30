@@ -184,14 +184,14 @@ tg.do: I throw a bit, and it goes, "tink"! | Watch my elbow! Watch it GO!
 tg.hit: Right in the middle! That was my THUMB! | I'm stuck in it! I WON!
 sp.do: Take that! And my arm! And my OTHER arm! | It hit me back! ...No, I fell over!
 dn.bye: Oh! {other} wants to be by themselves! I'll take ALL my bits! | Bye, {other}! I'll check I haven't left a finger!
+@steve
+sp.do: practicing w tapping | (he strafes round it the whole time)
+tg.do: gotta lead the shot | arc it a bit
+tg.hit: bullseye. redstone signal 15 | ez
+dn.bye: oh mb {other} | kk {other} gn
 @allie
 sp.do: Take THAT, Doctor Hatstand! | One-two! ...The two was me! I hit me!
 tg.do: I'll use my HEART-ARANG! It's a boomerang! It hasn't come back since TUESDAY!
 tg.hit: BULLSEYE! Did you see?! I had my eyes SHUT!
 pn.do: It's the logo! It's an A! With a WINK in it!
 dn.bye: {other}'s sign is up! A hero respects BOUNDARIES! (she bows, and walks into the door)
-@steve
-sp.do: practicing w tapping | (he strafes round it the whole time)
-tg.do: gotta lead the shot | arc it a bit
-tg.hit: bullseye. redstone signal 15 | ez
-dn.bye: oh mb {other} | kk {other} gn

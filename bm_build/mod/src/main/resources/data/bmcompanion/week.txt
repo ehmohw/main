@@ -229,15 +229,15 @@ wk.on: It's {what}! I put my GOOD arm on! | {what}! {what}! Can I bring my spoon
 sp.say: They polished me! There's a FACE in me! It's MINE! | The mud's going in my cracks! It's just like when I was a FLOOR!
 mr.in: {other}! This is the best room I've ever SEEN! Look at it ALL! | Can I LIVE here, {other}? Under THAT?
 mr.ow: They went away. Did they not want ANY of it? | I'll put it in a pile! A NICE pile!
-@allie
-wk.gift: The official TEAM SCHEDULE! Monday's Justice! Tuesday's Tacos! | I put a star on every day that nobody needs saving! It's ALL the days! I'm an optimist!
-wk.on: It's {what}! LEAGUE, ASSEMBLE! | {what}! I've been in costume since DAWN!
-sp.say: I've got a mask ON! My secret identity's SAFE! It smells like CUCUMBER! | Do my nails match my BOOTS? Do my toes match my NAILS?
-mr.in: {other}! What HAPPENED here?! Was there a STRUGGLE? ...It's always like this? RESPECT! | Never fear, {other}! CLEANING POWERS! (crash) ...That was already broken!
-mr.ow: They left! Was it the banana peel? I use that for TRAINING! | Come BACK! It's not MESS! It's a CRIME SCENE!
 @steve
 wk.gift: made a schedule. its a map in a frame | server events. pinned
 wk.on: {what} today. everyones going | its {what}. already sorted my inventory for it
 sp.say: slime on my face. on purpose | glazed terracotta
 mr.in: {other} let me sort this. please. let me | (he's put down six chests, and he's labeling them)
 mr.ow: they left. was it the cobble | ok yeah thats a lot of cobble
+@allie
+wk.gift: The official TEAM SCHEDULE! Monday's Justice! Tuesday's Tacos! | I put a star on every day that nobody needs saving! It's ALL the days! I'm an optimist!
+wk.on: It's {what}! LEAGUE, ASSEMBLE! | {what}! I've been in costume since DAWN!
+sp.say: I've got a mask ON! My secret identity's SAFE! It smells like CUCUMBER! | Do my nails match my BOOTS? Do my toes match my NAILS?
+mr.in: {other}! What HAPPENED here?! Was there a STRUGGLE? ...It's always like this? RESPECT! | Never fear, {other}! CLEANING POWERS! (crash) ...That was already broken!
+mr.ow: They left! Was it the banana peel? I use that for TRAINING! | Come BACK! It's not MESS! It's a CRIME SCENE!

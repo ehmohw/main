@@ -304,14 +304,6 @@ a.enchant: The letters are coming off the shelf! They're falling into it! | Does
 a.trade: You gave him green bits! He gave you other bits! | Ask if he's got anything that he DROPPED! | He looked at me and said, "How much for the lamp?" I'm not a LAMP!
 a.brew: It's all going plip! I go plip, too! | Can I have the bottle after? It's got a chip! | It smells like the inside of the spiky one!
 a.farm: You pulled it up, and it LET you! | They come out in ONE piece! That's so clever! | Is there a wonky one? I'd like the wonky one!
-@allie
-a.craft: You made that with your HANDS? That's a POWER! | Could you put a star on it? Just a small one? HUGE? | I made a gadget once. It's a spoon with a spring. It got me in the eye.
-a.smelt: Careful! That's hot! I know because I'm touching it! OW! | It's melting! Like a villain at the END!
-a.anvil: BONG! That's the noise that I make when I land! | You fixed it! It's got a second chance! I LOVE second chances!
-a.enchant: Your sword's got POWERS now! Does it need a secret identity? | It's glowing! Give it a NAME! Give it a THEME SONG!
-a.trade: You drove a hard bargain, citizen! JUSTICE is served! With bread! | He said "hrmm"! That's what the mayor always says!
-a.brew: Don't fall in! ...I'm talking to me! | That bubbles just like Doctor Goop's lab! I made up Doctor Goop!
-a.farm: You saved these vegetables! From the GROUND! | I helped! I sat on one! I'm sorry! It's a squash now!
 @steve
 a.craft: ooh what recipe | 3x3 moment | save me the sticks
 a.smelt: bamboo's a bad fuel dont listen to people | use the coal block. its 80 items | while thats going lets sort the chests
@@ -320,3 +312,11 @@ a.enchant: hoping for fortune | 30 levels for unbreaking 1. classic | put a book
 a.trade: librarians. always librarians | what a rip off. do it again | he restocks twice a day
 a.brew: redstone makes it longer. glowstone makes it stronger | careful blaze powder's hot | whats that one do
 a.farm: replant | bone meal? | thats like 3 bread
+@allie
+a.craft: You made that with your HANDS? That's a POWER! | Could you put a star on it? Just a small one? HUGE? | I made a gadget once. It's a spoon with a spring. It got me in the eye.
+a.smelt: Careful! That's hot! I know because I'm touching it! OW! | It's melting! Like a villain at the END!
+a.anvil: BONG! That's the noise that I make when I land! | You fixed it! It's got a second chance! I LOVE second chances!
+a.enchant: Your sword's got POWERS now! Does it need a secret identity? | It's glowing! Give it a NAME! Give it a THEME SONG!
+a.trade: You drove a hard bargain, citizen! JUSTICE is served! With bread! | He said "hrmm"! That's what the mayor always says!
+a.brew: Don't fall in! ...I'm talking to me! | That bubbles just like Doctor Goop's lab! I made up Doctor Goop!
+a.farm: You saved these vegetables! From the GROUND! | I helped! I sat on one! I'm sorry! It's a squash now!

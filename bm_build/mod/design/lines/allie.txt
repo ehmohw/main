@@ -237,7 +237,7 @@ wd.sun: The sun's clocking OFF! Good WORK, sun! | It's the last panel. The one w
 wd.mob: SUSPICIOUS CHARACTER! {mob}! By the BUSHES! | I see you, {mob}! ...It waved! It was a branch! It's a very friendly BRANCH!
 wd.you: CITIZEN {you}, RETURNING TO BASE! | It's {you}! Everybody look like we didn't break the lamp!
 sg.look: There's one that looks like me falling off a roof! | That one's a real hero. She got up there and she STAYED up.
-sg.pair: Pick a star, {other}! That's your hero name! You're... "Captain Left A Bit"! | If I ever learn to fly, {other}, I'm taking you up there first. I'll bring a net.
+sg.pair: Pick a star, {other}! That's your hero name! You're... "Captain Left A Bit"! | I flew ALMOST that high once, {other}! I'm taking you with me next time! I'll bring a net!
 ty.do: I tidied! It's behind the door! Don't open the DOOR! | Whoops! That was my dramatic entrance!
 ty.say: It isn't a mess, {other}! It's a CRIME SCENE! I'm investigating! | I'll clean it up, {other}! With SUPER SPEED! ...Tomorrow!
 sk.see: A sock! It's a CLUE! {other}, where were you on the night of LAUNDRY? | {other}! That's my sock! No, mine's got HOLES! That one's ONLY got one hole!
@@ -262,7 +262,7 @@ o.again: Back in {outfit}! The FANS asked for it!
 o.off: The classic! Pink never goes out of... whoop! Laces!
 [modes]
 c: You can make THINGS out of NOTHING?! That's a top-tier power! I can make TOAST! | Are you a god now? Can I still call you citizen?
-f: YOU CAN FLY?! You could ALWAYS fly?! TEACH me! TEACH ME! | It's NOT a bird! It's NOT a plane! It's YOU! That's my LINE!
+f: YOU CAN FLY TOO?! You could ALWAYS fly?! RACE you! RACE YOU! | It's NOT a bird! It's NOT a plane! It's YOU! That's my LINE!
 s: Powers down! It's okay! You were a hero BEFORE!
 g: They've been KIDNAPPED! In front of my EYES! I had ONE JOB! | Citizen?! CITIZEN?! I'll find you! I'll look EVERYWHERE! STARTING WITH UP!
 b: You're BACK! I was writing the ransom note! ...I mean READING! I was going to READ one! | (she's hugging you very hard, and pretending that it's a wrestling move)

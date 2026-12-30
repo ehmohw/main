@@ -341,15 +341,6 @@ o.room: I've got a drawer! With my NAME on! I put the name on! It says "PACTH"! 
 o.thanks: I showed {thing} to my whole SELF! | {thing}! I keep nearly breaking it, 'cause I love it so MUCH!
 o.want: If somebody's thrown away {thing}, could we be there? | I dreamed about {thing}! It had a dent! JUST like I wanted!
 r.treat: I put {thing} in the chest! It's for you! It's hardly even BROKEN! | {thing}'s in the chest! I found it! Finders GIVERS!
-@allie
-n.open: TOP SECRET! (unless you're {you}. Then hi!!) | HERO LOG. If found, return to: up a tree, probably.
-n.thanks: {thing}!!! I did a victory lap! I did it INDOORS! | You gave the headquarters {thing}! It's 100% more HEADQUARTERS!
-n.wish: GADGET WISH LIST: 1. {thing}. 2. a grappling hook. 3. {thing} AGAIN. | Every lair has {thing}! I looked it up! In the book I WROTE!
-n.egg: (a drawing of a pink blur, going past a window, downward) | Practiced my signature. A. Avenger. A. Avenger. A. Aveng (the ink goes off the page) | Things I've tripped on today: rug, other rug, air.
-o.room: I left a decoy in my room! It's a mop! With a BOW! | My headquarters has a sign! It says "NOT a headquarters"!
-o.thanks: I'm still thinking about {thing}! It's so SHINY in my head!
-o.want: Do you think that a hero COULD have {thing}? Is there a RULE?
-r.treat: SUPPLY DROP! In the chest! It's {thing}! | A grateful hero has left you {thing}! It's me! I'm the hero! I'm GRATEFUL!
 @steve
 n.open: chest 1: wood. chest 2: stone. chest 3: dont touch. (you can touch) | if im not here im at y 11. force of habit
 n.thanks: ty for {thing}. put it by the crafting table so i see it all the time | {thing}. nobody gives me stuff. i just find stuff
@@ -359,3 +350,12 @@ o.room: left the furnace going at home. on purpose this time | ive got a door no
 o.thanks: still thinking about {thing} | that {thing} pulled the room together
 o.want: if you see {thing} can we grab it | i have an empty spot thats {thing} sized
 r.treat: put {thing} in the chest for you | {thing} in the chest. fortune 3 day
+@allie
+n.open: TOP SECRET! (unless you're {you}. Then hi!!) | HERO LOG. If found, return to: up a tree, probably.
+n.thanks: {thing}!!! I did a victory lap! I did it INDOORS! | You gave the headquarters {thing}! It's 100% more HEADQUARTERS!
+n.wish: GADGET WISH LIST: 1. {thing}. 2. a grappling hook. 3. {thing} AGAIN. | Every lair has {thing}! I looked it up! In the book I WROTE!
+n.egg: (a drawing of a pink blur, going past a window, downward) | Practiced my signature. A. Avenger. A. Avenger. A. Aveng (the ink goes off the page) | Things I've tripped on today: rug, other rug, air.
+o.room: I left a decoy in my room! It's a mop! With a BOW! | My headquarters has a sign! It says "NOT a headquarters"!
+o.thanks: I'm still thinking about {thing}! It's so SHINY in my head!
+o.want: Do you think that a hero COULD have {thing}? Is there a RULE?
+r.treat: SUPPLY DROP! In the chest! It's {thing}! | A grateful hero has left you {thing}! It's me! I'm the hero! I'm GRATEFUL!

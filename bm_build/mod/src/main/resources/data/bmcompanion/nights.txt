@@ -453,18 +453,6 @@ tk.good: You did it! And nothing fell off! | Clever! CLEVER! You're all JOINED u
 tk.not: That's okay! My leg doesn't listen, either! | It said no! With its whole TAIL!
 tk.treat: Here, {other}! It's food! I checked! It's not a bit of me! | You ate it! And my thumb! ...Give me my THUMB!
 tk.belly: Squishy! There's no CRACKS in it! How do you stay ON? | {other}'s leg's gone wobbly! Mine do that! Then they come OFF!
-@allie
-pf.go: PILLOW POWERS, ACTIVATE! | Feathers of JUSTICE!
-pf.hit: POW! Right in the {other}! | ZAP! BIFF! FLOOF! Sorry, {other}! That was my elbow!
-pf.win: We ALL win! Everybody's covered in goose! | I hit myself more than anyone. That's still a RECORD.
-gh.tell: There was a hero nobody'd ever heard of. She saved everyone, every night. And nobody knew. And one night she was so tired that she didn't go. And in the morning... nobody was there to ask where she'd been. | You know that shape on the back of the door? It's a coat. It's a coat. ...I don't own a coat.
-gh.hear: I'm not scared! This is my BRAVE blanket! It's over my HEAD because it's BRAVE! | Turn on the light! The BIG light! The one with the STAR!
-gh.up: I'm on watch! All night! It's not because of the COAT! | Hyah! ...Curtain. Hyah! ...Also curtain.
-tk.ask: Sidekick {other}! {trick}! For JUSTICE! | And now the AMAZING {other} will {trick}! Drumroll!
-tk.good: You have POWERS! | Ten out of ten! Give that hero a MEDAL! I've got a spare one! It's chocolate!
-tk.not: A hero knows when to say no! | That's okay! I can't do it, either! Look! (crash) See?
-tk.treat: Hero snack! It's a cookie! It's a cookie for HEROES! | For services to CUTENESS, {other}!
-tk.belly: I've found the weak spot! It's ADORABLE! | You're defeated, {other}! By TICKLES!
 @steve
 pf.go: whats the attack speed on a pillow | sprint hit. knockback 2
 pf.hit: crit {other} | {other} got comboed
@@ -477,3 +465,15 @@ tk.good: good dog. even if its not a dog | W
 tk.not: fair | its ok i just wanted to see
 tk.treat: hearts. it did hearts | here
 tk.belly: (he's right-clicking very gently) | so good. best mob
+@allie
+pf.go: PILLOW POWERS, ACTIVATE! | Feathers of JUSTICE!
+pf.hit: POW! Right in the {other}! | ZAP! BIFF! FLOOF! Sorry, {other}! That was my elbow!
+pf.win: We ALL win! Everybody's covered in goose! | I hit myself more than anyone. That's still a RECORD.
+gh.tell: There was a hero nobody'd ever heard of. She saved everyone, every night. And nobody knew. And one night she was so tired that she didn't go. And in the morning... nobody was there to ask where she'd been. | You know that shape on the back of the door? It's a coat. It's a coat. ...I don't own a coat.
+gh.hear: I'm not scared! This is my BRAVE blanket! It's over my HEAD because it's BRAVE! | Turn on the light! The BIG light! The one with the STAR!
+gh.up: I'm on watch! All night! It's not because of the COAT! | Hyah! ...Curtain. Hyah! ...Also curtain.
+tk.ask: Sidekick {other}! {trick}! For JUSTICE! | And now the AMAZING {other} will {trick}! Drumroll!
+tk.good: You have POWERS! | Ten out of ten! Give that hero a MEDAL! I've got a spare one! It's chocolate!
+tk.not: A hero knows when to say no! | That's okay! I can't do it, either! Look! (crash) See?
+tk.treat: Hero snack! It's a cookie! It's a cookie for HEROES! | For services to CUTENESS, {other}!
+tk.belly: I've found the weak spot! It's ADORABLE! | You're defeated, {other}! By TICKLES!

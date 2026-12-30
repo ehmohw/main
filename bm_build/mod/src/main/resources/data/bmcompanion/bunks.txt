@@ -304,14 +304,6 @@ b.cramped: That's not my leg! Whose leg? Can I have it? | We're all in a heap! I
 b.company: I'm forty-one things, and it's STILL lonely by myself. | Somebody's got to be there to say, "You've dropped a bit."
 l.like: The light comes right through me! I'm on the WALL! | Ooh! I'm all sparkly in here!
 l.not: I can't find my foot! It's too dark to find my foot! | I need light! I'm mostly WINDOW!
-@allie
-b.good: {other} and I are a dynamic DUO! I'm the duo! {other}'s dynamic! | {other} lets me do my victory pose at bedtime! AND holds the lamp!
-b.bad: {other} says that I can't practice heroic landings at NIGHT. | {other} moved my secret gadget! I can't say what it is! It's a sock!
-b.claim: This {thing} is now under MY protection! | {thing}! I call it the Hero {thing}!
-b.cramped: I kicked somebody in my sleep! Was it a VILLAIN? | It's a very small headquarters! Everybody pose NARROWER!
-b.company: A hero works alone! ...I hated it! I'm so glad you're all HERE!
-l.like: Dramatic lighting! Look at my SHADOW! It's so HEROIC! | I can see the floor! I've only tripped twice!
-l.not: Something's lurking in that corner! ...It's my cape rack! I don't even wear a cape!
 @steve
 b.good: {other}s chill. doesnt touch my chests | {other} and me have a sorting system
 b.bad: {other} put stuff in the wrong chest | {other} broke a block that i put there on purpose
@@ -320,3 +312,11 @@ b.cramped: could dig down | we need a second floor. ive got cobble
 b.company: singleplayer was fine i guess | its better with people on
 l.like: light level good. nothings spawning in here | well lit. nice
 l.not: thats light level 3 at best. torch. TORCH | something could spawn there. right there
+@allie
+b.good: {other} and I are a dynamic DUO! I'm the duo! {other}'s dynamic! | {other} lets me do my victory pose at bedtime! AND holds the lamp!
+b.bad: {other} says that I can't practice heroic landings at NIGHT. | {other} moved my secret gadget! I can't say what it is! It's a sock!
+b.claim: This {thing} is now under MY protection! | {thing}! I call it the Hero {thing}!
+b.cramped: I kicked somebody in my sleep! Was it a VILLAIN? | It's a very small headquarters! Everybody pose NARROWER!
+b.company: A hero works alone! ...I hated it! I'm so glad you're all HERE!
+l.like: Dramatic lighting! Look at my SHADOW! It's so HEROIC! | I can see the floor! I've only tripped twice!
+l.not: Something's lurking in that corner! ...It's my cape rack! I don't even wear a cape!

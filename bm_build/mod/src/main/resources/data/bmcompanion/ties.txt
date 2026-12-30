@@ -1132,34 +1132,6 @@ as.hint: I've got a wish! It's a small one! It's got a chip in it! | There's som
 as.stop: Wait! There's something on the GROUND! | Stop stop stop! I want to put this in my REMEMBERING bit!
 as.ta: You waited while I looked at a ROCK! Nobody waits for a ROCK! | Okay! I've got it! It's in my head! (rattle) Hear it?
 as.mem: {wish}'s in me! It's this bit! The warm one! | When I'm in the drawer, I think about {wish}! And then the drawer's NICE!
-@allie
-ti.out: {other} and I have had a... a DRAMATIC FALLING-OUT! It's issue twelve! | {other}'s not my sidekick today. I'm not theirs, either. It's very quiet in the lair.
-ti.sorry: {other}? I wasn't a hero yesterday. I was a butt. I'm sorry. | I brought you a cookie, {other}. It says "SORRY" on it. It says "SOR." It broke. I'm sorry about that, too.
-ti.ok: The team's BACK! Freeze frame! HIGH FIVE! | Oh, GOOD. Fighting you's the only fight I hate.
-mo.tired: I was on patrol till three. There was a raccoon. We talked. | Can a hero have a snooze button?
-mo.buzz: I can't stop thinking about {what}! It should be a two-part SPECIAL! | {what}! POW! I keep doing it in the MIRROR!
-mo.cheer: {other}, every hero gets a sad issue. I'll be in the next panel. I'm bringing snacks. | Do you want me to fall over something, {other}? On purpose? I'll do it. (crash) ...That was an accident, but did it HELP?
-mo.ta: You saved me. That's... nobody does ME. | My heart went "ding." The real one. Not the brooch.
-nw.tell: THIS JUST IN, {other}! {news}! | {other}! Extra, extra! {news}!
-nw.hear: Hold the FRONT PAGE! | Somebody get them a CAPE!
-nw.you: The city's BUZZING, citizen! They're saying {news}! | Is it TRUE?! {news}?! And you didn't even do a POSE?!
-nw.fix: I was at the SCENE! There was slightly less lightning! | Good story! I'd read it! But I was under the table at the time, and it was calmer!
-ry.eat: {other}! This is a POWER-UP! | I ate it so FAST, {other}! I didn't even chew the plate! I nearly did!
-ry.wash: Bubble SHIELD! | I've dropped one! I caught it! I dropped the OTHER one!
-pj.do: {other} and I are on a MISSION! It's a {project}! | {other}'s the brains, I'm the... I've glued my hand to the {project}!
-pj.done: The {project} STANDS! Nobody LEAN on it! {other}! TEAM POSE! | Behold! A {project}! By {other} and ALLIE! There's a handprint in it! It's mine! It's stuck!
-tr.eve: Tomorrow's {other}'s BIRTHDAY! It's a SECRET MISSION! I've told everyone! | Operation {other}'s Cake is a GO! Tomorrow! Act NORMAL!
-tr.mine: It's MY birthday! I get to be saved from CHORES! | Another year of JUSTICE! And I've only lost four bows!
-tr.wish: HAPPY BIRTHDAY, {other}! KA-POW! That was a HUG! | {other}! You're my favorite character! Many more ISSUES!
-tr.chair: That seat's reserved for {other}! By order of ME! | {other}'s chair! I sat on it to protect it! I'm GETTING UP!
-tm.behind: BEHIND YOU, CITIZEN! | DUCK! ...Not a DUCK! DUCK!
-tm.cover: Get away from {other}, you FIEND! | I'll save you, {other}! (trip) I'll save you from DOWN here!
-tm.good: {other}! That was a TEAM-UP! That was the cover of the ANNUAL! | You and me, {other}! UNSTOPPABLE! Mostly you! I was the moral SUPPORT!
-tm.gripe: {other}, I called DIBS on the big one! | You can't just WIN, {other}! You've got to let me do the SPEECH first!
-as.hint: Citizen? The hero's got a favor to ask. It's not a dangerous one. | I've got a mission for us! It's a cozy one!
-as.stop: HOLD! ...No danger! Just LOOK at that! | Can we freeze-frame here a second?
-as.ta: You stopped for me! That's going in the COMIC! | Okay! Memory CAPTURED! Onward!
-as.mem: {wish}! Best issue we ever DID! | When I'm scared I think about {wish}. Then I'm brave. It's my actual superpower.
 @steve
 ti.out: me and {other} arent on voice rn | {other} griefed me. emotionally
 ti.sorry: {other} im sorry. i left you a chest. its got diamonds in | mb {other}. fr
@@ -1188,3 +1160,31 @@ as.hint: kinda want to do a thing. if youre free | hey whenever. no rush. got an
 as.stop: wait stop. look at that | hold up. screenshot
 as.ta: ty for stopping | ok. got it. lets go
 as.mem: still think about {wish} | {wish} was a good day
+@allie
+ti.out: {other} and I have had a... a DRAMATIC FALLING-OUT! It's issue twelve! | {other}'s not my sidekick today. I'm not theirs, either. It's very quiet in the lair.
+ti.sorry: {other}? I wasn't a hero yesterday. I was a butt. I'm sorry. | I brought you a cookie, {other}. It says "SORRY" on it. It says "SOR." It broke. I'm sorry about that, too.
+ti.ok: The team's BACK! Freeze frame! HIGH FIVE! | Oh, GOOD. Fighting you's the only fight I hate.
+mo.tired: I was on patrol till three. There was a raccoon. We talked. | Can a hero have a snooze button?
+mo.buzz: I can't stop thinking about {what}! It should be a two-part SPECIAL! | {what}! POW! I keep doing it in the MIRROR!
+mo.cheer: {other}, every hero gets a sad issue. I'll be in the next panel. I'm bringing snacks. | Do you want me to fall over something, {other}? On purpose? I'll do it. (crash) ...That was an accident, but did it HELP?
+mo.ta: You saved me. That's... nobody does ME. | My heart went "ding." The real one. Not the brooch.
+nw.tell: THIS JUST IN, {other}! {news}! | {other}! Extra, extra! {news}!
+nw.hear: Hold the FRONT PAGE! | Somebody get them a CAPE!
+nw.you: The city's BUZZING, citizen! They're saying {news}! | Is it TRUE?! {news}?! And you didn't even do a POSE?!
+nw.fix: I was at the SCENE! There was slightly less lightning! | Good story! I'd read it! But I was under the table at the time, and it was calmer!
+ry.eat: {other}! This is a POWER-UP! | I ate it so FAST, {other}! I didn't even chew the plate! I nearly did!
+ry.wash: Bubble SHIELD! | I've dropped one! I caught it! I dropped the OTHER one!
+pj.do: {other} and I are on a MISSION! It's a {project}! | {other}'s the brains, I'm the... I've glued my hand to the {project}!
+pj.done: The {project} STANDS! Nobody LEAN on it! {other}! TEAM POSE! | Behold! A {project}! By {other} and ALLIE! There's a handprint in it! It's mine! It's stuck!
+tr.eve: Tomorrow's {other}'s BIRTHDAY! It's a SECRET MISSION! I've told everyone! | Operation {other}'s Cake is a GO! Tomorrow! Act NORMAL!
+tr.mine: It's MY birthday! I get to be saved from CHORES! | Another year of JUSTICE! And I've only lost four bows!
+tr.wish: HAPPY BIRTHDAY, {other}! KA-POW! That was a HUG! | {other}! You're my favorite character! Many more ISSUES!
+tr.chair: That seat's reserved for {other}! By order of ME! | {other}'s chair! I sat on it to protect it! I'm GETTING UP!
+tm.behind: BEHIND YOU, CITIZEN! | DUCK! ...Not a DUCK! DUCK!
+tm.cover: Get away from {other}, you FIEND! | I'll save you, {other}! (trip) I'll save you from DOWN here!
+tm.good: {other}! That was a TEAM-UP! That was the cover of the ANNUAL! | You and me, {other}! UNSTOPPABLE! Mostly you! I was the moral SUPPORT!
+tm.gripe: {other}, I called DIBS on the big one! | You can't just WIN, {other}! You've got to let me do the SPEECH first!
+as.hint: Citizen? The hero's got a favor to ask. It's not a dangerous one. | I've got a mission for us! It's a cozy one!
+as.stop: HOLD! ...No danger! Just LOOK at that! | Can we freeze-frame here a second?
+as.ta: You stopped for me! That's going in the COMIC! | Okay! Memory CAPTURED! Onward!
+as.mem: {wish}! Best issue we ever DID! | When I'm scared I think about {wish}. Then I'm brave. It's my actual superpower.

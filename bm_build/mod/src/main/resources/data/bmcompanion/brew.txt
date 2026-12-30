@@ -175,6 +175,12 @@ cf.sip: It's running out of my elbow! | Mmm! Hot! Leaky!
 cf.offer: Here! I made it in my own teapot bit! | It's yours! There's a chip in the mug! That's the lucky side!
 al.try: This one and this one and this one and THAT one! | What if the bottle goes IN as well?
 al.boom: HAHAHA! AGAIN! | I'm a different color! I've got a new bit! What IS it?
+@steve
+cf.brew: wait coffees a thing? | modded coffee. ok
+cf.sip: this gives speed 1 i swear | hot
+cf.offer: got you one | (he holds it out. He's put your name on it with an anvil)
+al.try: nether wart first. always nether wart | ok awkward potion. thats me
+al.boom: thats not in the wiki
 @allie
 cf.brew: Hero juice! It's coffee! It's coffee with a star on the mug! | One scoop for truth, one scoop for justice... I've lost count. That's a lot of justice.
 cf.sip: HOT! Hot! Hot... ooh. Good. HOT! | (her eyes get very, very wide)
@@ -183,9 +189,3 @@ cf.jitter: I CAN HEAR CRIME! I CAN HEAR ALL THE CRIME! | I'VE PATROLLED THE ROOM
 cf.crash: ...the hero... needs... one minute... of... floor... | (she's asleep, mid-pose)
 al.try: This'll be my super serum! It's got glitter in it! | A dash of courage! ...It says "cough syrup." A dash of THAT!
 al.boom: MY ORIGIN STORY! ...No? Nothing? No powers? Just the eyebrows?
-@steve
-cf.brew: wait coffees a thing? | modded coffee. ok
-cf.sip: this gives speed 1 i swear | hot
-cf.offer: got you one | (he holds it out. He's put your name on it with an anvil)
-al.try: nether wart first. always nether wart | ok awkward potion. thats me
-al.boom: thats not in the wiki

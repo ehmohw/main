@@ -800,27 +800,6 @@ h.boss: He's going to break us! I'm USED to it! You go round! | Ooh, look at the
 h.vault: It's all UNBROKEN! ...Can I have the box it came in? | Is there any with a dent? I want the one with the dent!
 h.win: WE DID IT! I lost a leg! Whose leg is THIS? | We got it! And nobody cracked!
 h.fail: It went wrong! It's OKAY! That's where I come from! | We're a bit smashed! We'll be BETTER smashed!
-@allie
-n.blood: The moon's gone EVIL! Even the MOON! Citizens, inside! | This is it! This is the BIG one! Somebody hold my earring!
-n.inv: ALIENS! I've TRAINED for this! In a cardboard spaceship! | Not in MY town! It isn't my town! I'm ADOPTING it!
-n.dread: Okay. That's real dark. That's the kind I don't make jokes at. ...Take my hand? | Heroes get scared, too. We just stand in FRONT of people while we do it.
-n.lucky: A SPARKLE NIGHT! I didn't even have to beat anybody! | Make a wish, citizen! I wished for a grappling hook!
-v.dragon: A DRAGON! I'm in an actual fairy TALE! Which one am I? Am I the KNIGHT?! | Okay! Plan A! ...I've only got A!
-v.wither: THREE-HEADED FIEND! You're OUTNUMBERED! ...No, wait! We've got... yes! You are! | It's dripping meanness on the FLOWERS!
-v.warden: (she's doing her very best tiptoe. Her boots squeak) | Okay. No shouting my name. I can do that. I've never done that.
-v.elder: A giant angry fish did a jumpscare on me! In FRONT of people! | My super strength's gone all noodly!
-v.ravager: HOLD, foul beast! ...It's not holding! IT'S NOT HOLDING! | I'll distract it! OLÉ! ...OW-lé!
-v.creaking: It moves when I blink! I've been staring so long that I'm CRYING! | Its power source is in the TREE! It's ALWAYS in a tree! That's Villainy 101!
-b.deep: Quiet mode. Engaged. ...(squeak) ...That was the boots. | This is where a villain would LIVE.
-b.soul: Don't worry, little faces! I'm... I don't know how to rescue you. I'm so sorry. | They need a hero. They needed one a while ago.
-b.basalt: It's a volcano LAIR! Without the lair! Or the chairs!
-b.pale: Somebody stole ALL the color! That's the WORST crime I've ever seen! ...Lucky I brought a rainbow!
-b.void: There's no ground to LAND on! I always land on the GROUND!
-h.in: So we're the... we're breaking INTO a... are we the BAD guys? Are they badder? OKAY! | Stealth! I'm a shadow! I'm a pink, squeaky SHADOW!
-h.boss: A BOSS! With a boss DOOR! I've dreamed of this! | Stop right there, evildoer! I'm ALLIE AVENGER! And I'm... my boot's come off! ONE SECOND!
-h.vault: We're giving it back, right? To the people? ...SOME of it? Most of it! | I tripped, and I've got a crown on! I didn't even TRY!
-h.win: JUSTICE! Was it justice? It FELT like justice! | TEAM POSE! Come on! TEAM POSE! ...You're not posing!
-h.fail: Every hero loses in the middle! It's called ACT TWO! | We'll get them in the SEQUEL!
 @steve
 n.blood: thats not in my version | red moon. mob cap just doubled
 n.inv: ALIENS?? | ok nether portals are normal but this is where i draw the line
@@ -842,3 +821,24 @@ h.boss: boss bar. BOSS BAR | who has potions
 h.vault: DIAMONDS | half each? half each
 h.win: gg | gg ez. it wasnt ez. gg
 h.fail: its fine i keep a backup chest | next time full netherite
+@allie
+n.blood: The moon's gone EVIL! Even the MOON! Citizens, inside! | This is it! This is the BIG one! Somebody hold my earring!
+n.inv: ALIENS! I've TRAINED for this! In a cardboard spaceship! | Not in MY town! It isn't my town! I'm ADOPTING it!
+n.dread: Okay. That's real dark. That's the kind I don't make jokes at. ...Take my hand? | Heroes get scared, too. We just stand in FRONT of people while we do it.
+n.lucky: A SPARKLE NIGHT! I didn't even have to beat anybody! | Make a wish, citizen! I wished for a grappling hook!
+v.dragon: A DRAGON! I'm in an actual fairy TALE! Which one am I? Am I the KNIGHT?! | Okay! Plan A! ...I've only got A!
+v.wither: THREE-HEADED FIEND! You're OUTNUMBERED! ...No, wait! We've got... yes! You are! | It's dripping meanness on the FLOWERS!
+v.warden: (she's doing her very best tiptoe. Her boots squeak) | Okay. No shouting my name. I can do that. I've never done that.
+v.elder: A giant angry fish did a jumpscare on me! In FRONT of people! | My super strength's gone all noodly!
+v.ravager: HOLD, foul beast! ...It's not holding! IT'S NOT HOLDING! | I'll distract it! OLÉ! ...OW-lé!
+v.creaking: It moves when I blink! I've been staring so long that I'm CRYING! | Its power source is in the TREE! It's ALWAYS in a tree! That's Villainy 101!
+b.deep: Quiet mode. Engaged. ...(squeak) ...That was the boots. | This is where a villain would LIVE.
+b.soul: Don't worry, little faces! I'm... I don't know how to rescue you. I'm so sorry. | They need a hero. They needed one a while ago.
+b.basalt: It's a volcano LAIR! Without the lair! Or the chairs!
+b.pale: Somebody stole ALL the color! That's the WORST crime I've ever seen! ...Lucky I brought a rainbow!
+b.void: There's no ground to LAND on! I always land on the GROUND!
+h.in: So we're the... we're breaking INTO a... are we the BAD guys? Are they badder? OKAY! | Stealth! I'm a shadow! I'm a pink, squeaky SHADOW!
+h.boss: A BOSS! With a boss DOOR! I've dreamed of this! | Stop right there, evildoer! I'm ALLIE AVENGER! And I'm... my boot's come off! ONE SECOND!
+h.vault: We're giving it back, right? To the people? ...SOME of it? Most of it! | I tripped, and I've got a crown on! I didn't even TRY!
+h.win: JUSTICE! Was it justice? It FELT like justice! | TEAM POSE! Come on! TEAM POSE! ...You're not posing!
+h.fail: Every hero loses in the middle! It's called ACT TWO! | We'll get them in the SEQUEL!
