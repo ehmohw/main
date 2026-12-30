@@ -52,6 +52,7 @@ MENU, CABM = 9140, 9150                    # his menu 9140-9149 (p145/act); the 
 WINGS = [w for w, *_ in CAB.WINGS]
 WNAME = {w: n for w, n, c, d in CAB.WINGS}
 WCOL = {w: c for w, n, c, d in CAB.WINGS}
+OLD = [w for w in WINGS if w not in CAB.NEWER]; CODE = lambda n: CABM + n if n <= 6 else 3983 + n      # (5.7: the seventh wing on, 3990-3993: what follows 9159 is the Rat Pack's)
 WDESC = {w: d for w, n, c, d in CAB.WINGS}
 
 # ------------------------------------------------------------------------------------------------ items
@@ -350,7 +351,7 @@ def generate(G):
     fn('p145/flags', [l for w in WINGS for l in [f'scoreboard players set #f_{w} bm.cab 0', f'execute if score #{w} bm.cab matches 20.. run scoreboard players set #f_{w} bm.cab 1']] +
        ['scoreboard players set #cap bm.cab 0', 'execute if score #done bm.cab matches 6.. run scoreboard players set #cap bm.cab 1'])
     G.FUNCS['load'][-1:-1] = [f'data modify storage bm:cab cat set value {snbt(cat)}', 'function bm:p145/recount', 'function bm:p145/flags',
-                              'execute unless score #hall bm.cab matches 1..6 run scoreboard players set #hall bm.cab 1']
+                              f'execute unless score #hall bm.cab matches 1..{len(WINGS)} run scoreboard players set #hall bm.cab 1']
 
     # ---- show him (as the player, holding it): a replica for the cabinet - the thing itself stays with you
     #      returns 1 if it was an exhibit (shown now, or shown before), 0 if not
@@ -391,29 +392,29 @@ def generate(G):
 
     # ---- a wing done: its power at full strength (every Fishy - the world's cabinet); everyone who gave to it, its rosette
     for w in WINGS:
-        pw, pdesc = CAB.POWERS[w]
+        pw, pdesc = CAB.POWERS.get(w, CAB.GRAND)
         fn(f'p145/wing_done/{w}', [f'scoreboard players set #f_{w} bm.cab 1', 'function bm:p145/flags',
                                    tellraw('@a', CP + [T(WNAME[w].upper(), WCOL[w], bold=True), T(' WING IS COMPLETE! ', WCOL[w], bold=True),
                                                        T('Every one of its twenty stands in Fishy\'s Cabinet.', 'gray')]),
-                                   tellraw('@a', CP + [T("Fishy's ", 'gray'), T(pw, ORANGE, bold=True), T(' is at full strength. ', 'gray'),
+                                   tellraw('@a', CP + [T("Fishy's ", 'gray'), T(pw, ORANGE, bold=True), T(' is at full strength. ' if w in CAB.POWERS else ' is the better for it. ', 'gray'),
                                                        T('Everyone who gave to it earns its rosette.', 'dark_gray')]),
                                    'execute as @a at @s run playsound minecraft:ui.toast.challenge_complete player @s ~ ~ ~ 0.8 1.1',
                                    'execute as @e[type=minecraft:interaction,tag=bm.fynhit,limit=1] run function bm:p145/npc/react_bow',
                                    'execute as @a[scores={bm.cabc=1..}] at @s run function bm:p145/claim_w',
                                    'execute if score #done bm.cab matches 6.. run function bm:p145/all_done'])
-    fn('p145/all_done', [tellraw('@a', CP + [T('EVERY WING IS FULL. ', GOLD, bold=True), T('The Cabinet of Curiosities is complete - and Fishy\'s bowl turns to gold: ', 'gray'),
+    fn('p145/all_done', [tellraw('@a', CP + [T('SIX WINGS ARE FULL. ', GOLD, bold=True), T('The Cabinet of Curiosities is a wonder of the world - and Fishy\'s bowl turns to gold: ', 'gray'),
                                              T(CAB.CAPSTONE[0], GOLD, bold=True), T('.', 'gray')]),
                          'execute as @e[type=minecraft:wolf,tag=bm.fypet] at @s run function bm:p145/redress_any',
                          'execute as @a[scores={bm.cabc=1..}] at @s run function bm:p145/claim'])
     # (claims: as a player who gave something - each finished wing they gave to, once; the grand one, once, for anyone who gave at all)
     claim = []
     for w in WINGS:
-        b = WI[w] - 1
-        fn(f'p145/claim/{w}', [f'scoreboard players add @s bm.cabr {2 ** b}', f'advancement grant @s only bm:story/cab_{w}', give(f'cab_rosette_{w}'),
+        b = WI[w] - 1; br = b if b < 6 else b + 1              # (bit 6 of what's been claimed is the grand one's)
+        fn(f'p145/claim/{w}', [f'scoreboard players add @s bm.cabr {2 ** br}', f'advancement grant @s only bm:story/cab_{w}', give(f'cab_rosette_{w}'),
                                tellraw('@s', CP + [T('Fishy: ', ORANGE, bold=True), T(f'"You helped fill {WNAME[w]}. This rosette is yours - with my deepest bow."', LINE_C)]),
                                'playsound minecraft:block.amethyst_block.chime player @s ~ ~ ~ 1 1.2'])
         claim += [f'execute unless score #f_{w} bm.cab matches 1 run scoreboard players set #c{b} bm.rng 0', f'execute if score #f_{w} bm.cab matches 1 run scoreboard players set #c{b} bm.rng 1'] + \
-            bitf('bm.cabc', b) + [f'execute if score #q bm.rng matches 0 run scoreboard players set #c{b} bm.rng 0'] + bitf('bm.cabr', b) + \
+            bitf('bm.cabc', b) + [f'execute if score #q bm.rng matches 0 run scoreboard players set #c{b} bm.rng 0'] + bitf('bm.cabr', br) + \
             [f'execute if score #q bm.rng matches 1 run scoreboard players set #c{b} bm.rng 0', f'execute if score #c{b} bm.rng matches 1 run function bm:p145/claim/{w}']
     fn('p145/claim/grand', [f'scoreboard players add @s bm.cabr {2 ** 6}', 'advancement grant @s only bm:story/cab_all', give('cab_rosette_grand'),
                             tellraw('@s', CP + [T('Fishy: ', ORANGE, bold=True), T('"The whole Cabinet, complete. I have no words. Well - one: THANK YOU."', LINE_C)])])
@@ -433,7 +434,7 @@ def generate(G):
                           'announce_to_chat': True, 'hidden': False}})
     wjson('bm/advancement/story/cab_all.json', {'parent': 'bm:story/cab_first', 'criteria': {'done': {'trigger': 'minecraft:impossible'}},
           'display': {'icon': {'id': TOTEM, 'components': {'minecraft:item_model': 'bm:cab_rosette_grand'}}, 'title': T('The Golden Bowl', GOLD),
-                      'description': T('Every wing of Fishy\'s Cabinet complete', 'gray'), 'frame': 'challenge', 'show_toast': True, 'announce_to_chat': True,
+                      'description': T('Six wings of Fishy\'s Cabinet complete', 'gray'), 'frame': 'challenge', 'show_toast': True, 'announce_to_chat': True,
                       'hidden': False}})
 
     # ================================================================== THE MENU: the cabinet's pages (menu CABM)
@@ -472,9 +473,9 @@ def generate(G):
     main = P28.multi([T("FISHY'S CABINET OF CURIOSITIES", GOLD, bold=True)],
                      [P28.body([T('Show Fishy one of the rare things of this world and he makes a replica for his cabinet - ', 'gray'),
                                 T('you keep the thing itself.', 'white'), T(' One cabinet for the whole world: whoever shows him first, their name on the plaque.', 'gray')], 340),
-                      P28.body([T('Exhibits: ', 'gray'), T('$(all)', 'white', bold=True), T(' of 120.  Wings complete: ', 'gray'), T('$(done)', 'white', bold=True),
-                                T(' of 6.', 'gray')], 340)],
-                     [P28.btn([T(WNAME[w], WCOL[w], bold=True), T('  '), T(f'$(c_{w})', 'white', bold=True), T(' of 20', 'gray'), f'@@RAW:r_{w}@@'], CABM + WI[w], width=170) for w in WINGS] +
+                      P28.body([T('Exhibits: ', 'gray'), T('$(all)', 'white', bold=True), T(f' of {20 * len(WINGS)}.  Wings complete: ', 'gray'), T('$(done)', 'white', bold=True),
+                                T(f' of {len(WINGS)}. Any six make his bowl turn to gold.', 'gray')], 340)],
+                     [P28.btn([T(WNAME[w], WCOL[w], bold=True), T('  '), T(f'$(c_{w})', 'white', bold=True), T(' of 20', 'gray'), f'@@RAW:r_{w}@@'], CODE(WI[w]), width=170) for w in WINGS] +
                      [P28.btn([T("Fishy's powers", ORANGE, bold=True)], CABM + 7, width=170, tooltip=T('His powers - and how strong the Cabinet has made each.', 'gray')),
                       # (2.82t: a lost bowl is replaced only here, at his desk, by asking - never handed out on its own)
                       P28.btn([T('A spare Pocket Bowl', 'gray')], CABM + 9, width=170, tooltip=T('Lost his bowl? Fishy keeps a spare - one at a time.', 'gray'))],
@@ -485,7 +486,7 @@ def generate(G):
     fn('p145/cab/main_dlg', [f'$dialog show @s {P28.inline(main)}'])
     # the powers page
     prow = []
-    for w in WINGS:
+    for w in OLD:
         pw, pd = CAB.POWERS[w]
         prow += [f'execute store result storage bm:ui cab.p_{w} int 1 run scoreboard players get #p_{w} bm.cab',
                  f'execute store result storage bm:ui cab.c_{w} int 1 run scoreboard players get #{w} bm.cab']
@@ -497,17 +498,18 @@ def generate(G):
                      [P28.body([T('A curator, not a brawler - at first. He knows every power from the start, weak; each exhibit shown makes its wing\'s power '
                                  'stronger (20% with none, 100% at twenty), and every Fishy shares the one Cabinet.', 'gray')], 340)] +
                      [P28.body([T(CAB.POWERS[w][0], WCOL[w], bold=True), T(f' ({WNAME[w]}): {CAB.POWERS[w][1]}.  ', 'gray'), T(f'$(p_{w})%', 'white', bold=True),
-                                T(f' ($(c_{w}) of 20)', 'dark_gray')], 340) for w in WINGS] +
+                                T(f' ($(c_{w}) of 20)', 'dark_gray')], 340) for w in OLD] +
                      [P28.body([T(CAB.GRAND[0], GOLD, bold=True), T(f' (the whole Cabinet): {CAB.GRAND[1]}.  ', 'gray'), T('$(p_all)%', 'white', bold=True),
-                                T(' ($(all) of 120)', 'dark_gray')], 340),
-                      P28.body([T(CAB.CAPSTONE[0], GOLD, bold=True), T(f' (all six): {CAB.CAPSTONE[1]}.  ', 'gray'), '@@RAW:r_pcap@@'], 340)],
+                                T(' ($(all) shown; full at 120, from any wing)', 'dark_gray')], 340),
+                      P28.body([T(CAB.CAPSTONE[0], GOLD, bold=True), T(f' (any six wings): {CAB.CAPSTONE[1]}.  ', 'gray'), '@@RAW:r_pcap@@'], 340)],
                      [back], columns=1, exit_label='Close')
     fn('p145/cab/powers', [f'scoreboard players set @s bm.menu {CABM}', 'data remove storage bm:ui cab'] + prow + ['function bm:p145/cab/powers_dlg with storage bm:ui cab'])
     fn('p145/cab/powers_dlg', [f'$dialog show @s {P28.inline(pdlg)}'])
     G.FUNCS['p28/act'].append(f'execute if score #act bm.pay matches {CABM}..{CABM + 9} run return run function bm:p145/cab/act')
+    G.FUNCS['p28/act'].append(f'execute if score #act bm.pay matches {CODE(7)}..{CODE(len(WINGS))} run return run function bm:p145/cab/act')
     fn('p145/cab/act', [f'execute unless score @s bm.menu matches {CABM} run return run function bm:p28/stale',
                         f'execute if score #act bm.pay matches {CABM} run return run function bm:p145/cab/main'] +
-       [f'execute if score #act bm.pay matches {CABM + WI[w]} run return run function bm:p145/pg/{w}' for w in WINGS] +
+       [f'execute if score #act bm.pay matches {CODE(WI[w])} run return run function bm:p145/pg/{w}' for w in WINGS] +
        [f'execute if score #act bm.pay matches {CABM + 7} run return run function bm:p145/cab/powers',
         f'execute if score #act bm.pay matches {CABM + 8} run return run function bm:p145/cab/set_out',
         f'execute if score #act bm.pay matches {CABM + 9} run return run function bm:p145/cab/spare'])

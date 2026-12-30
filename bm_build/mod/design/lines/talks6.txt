@@ -1,0 +1,120 @@
+@any emerson+emma
+emma: Dad? Do I still have your ears?
+emerson: You've your mother's ears. You've got my habit of not using them.
+emma: HEY!
+@any emerson+emma
+emerson: What are you reading?
+emma: Harbor law! Volume six!
+emerson: ...I wrote volume six.
+emma: I KNOW! You put a JOKE on page ninety!
+@any emerson+ava
+ava: You've checked that door three times, my love.
+emerson: Four.
+ava: Is it still a door?
+emerson: ...It's still a door.
+@any emerson+ava
+emerson: Dance with me.
+ava: There isn't any music.
+emerson: There never is. It hasn't stopped us yet.
+@any emerson+pearlq
+pearlq: You owe me eleven coins from a card game, big man. It's been years!
+emerson: I was dead, Pearl.
+pearlq: So there's INTEREST!
+@any emerson+leo
+emerson: You brought my daughter home. I never got to say it.
+leo: Did my job, sir.
+emerson: You did a good deal more than that, son.
+leo: ...Yes, sir.
+@any emerson+aristo
+aristo: You broke with Father's law. In front of everybody. How did it FEEL?
+emerson: Terrifying. Then somebody's child ate supper.
+aristo: ...I'd have liked to be you.
+emerson: There's still time.
+@any emerson+cecil
+cecil: You're the guy who legalized me!
+emerson: I believe that I legalized everybody.
+cecil: Yeah, but I took it personally.
+@any emerson+axel
+axel: Sir! Your Majesty! Sir Majesty! Hi!
+emerson: You're the boy with the rake.
+axel: You KNOW about the rake?!
+emerson: Emma told us. She was laughing. In a good way.
+@any axel+emma
+axel: Hey, Emma! Do you like... trees?
+emma: I LOVE trees! They're books that haven't happened yet!
+axel: ...Wow.
+@any axel+emma
+emma: Axel, there's a leaf in your hair.
+axel: Which one?
+emma: That one! It's shaped like a fox!
+axel: You can have it! You can have ALL of them!
+@any axel+axiom
+axel: Axiom! You came all this way!
+axiom: YOU LEFT WITHOUT A SCARF.
+axel: I'm wearing the scarf.
+axiom: YOU LEFT WITHOUT A SPARE SCARF.
+@any axel+axiom
+axel: You know that you don't have to guard me ALL the time, right?
+axiom: CORRECT. I ALSO GUARD LEAVES.
+@any axel+pearlq
+pearlq: So you're the one who keeps bringin' my niece pie!
+axel: Is that... is that okay?
+pearlq: Depends, hon! Is there any LEFT?
+@any aristo+demo
+aristo: Little brother. Pass the salt.
+demo: I murdered you.
+aristo: And I've been very good about it. Salt.
+@any aristo+demo
+demo: You never once asked what I wanted.
+aristo: No. ...What do you want?
+demo: ...
+aristo: Take your time. I've nothing on.
+@any aristo+cecil
+cecil: Aris! Remember the ferret?
+aristo: They BOWED to it, Cecil.
+cecil: It got a pension!
+@any aristo+cecil
+aristo: You kept my old cup.
+cecil: What? No. That's MY cup. It's just got your name on it.
+aristo: ...You sentimental old crow.
+@any gameboy+glitch
+gameboy: "PARENT ONE! PARENT ONE! LOOK WHAT I CAN DO!"
+glitch: "TH4T 1S A R3CT4NGL3. 1 L0V3 1T."
+@any gameboy+gem
+gameboy: "DRAW ME A HAT!"
+gem: (it draws one. It's a very good hat)
+gameboy: "DRAW ME A BIGGER HAT!"
+gem: >:D
+@any gameboy+kettle
+kettle: Are you a TOY?
+gameboy: "ARE YOU?"
+kettle: ...LET'S BOTH BE TOYS!
+@any gameboy+axiom
+gameboy: "ARE YOU A BOSS? YOU LOOK LIKE A BOSS!"
+axiom: I AM A FRIEND WITH A LARGE HEALTH BAR.
+gameboy: "BEST KIND!"
+@any patch+chaos
+patch: You made me! On PURPOSE!
+chaos: (it turns its back. One crystal rolls, very casually, over to Patch)
+@any patch+gem
+patch: Did you do my colors?
+gem: (it draws Patch, and next to it, itself, holding hands) ^-^
+patch: I'm going to EAT that drawing! 'Cause I love it!
+@any patch+axiom
+patch: Your knee squeaks! Want a spoon in it?
+axiom: IT IS LOAD-BEARING SQUEAKING. ...WHAT KIND OF SPOON?
+@any patch+kettle
+patch: You've got a lid! I've got a lid!
+kettle: LIDS! LIDS! LIDS!
+@any patch+ava
+ava: You've come undone at the shoulder, dear. May I?
+patch: You're SEWING me! Nobody ever SEWED me! It's always GLUE!
+ava: There. A proper stitch. It's got a little anchor on it.
+@home emerson+emma+ava
+emma: We're all here. At the same time. In one ROOM.
+ava: So we are.
+emerson: Nobody move. I want to look at it.
+@home aristo+pistachio
+aristo: You there! ...I mean. Pistachio. Good morning. Sit down, would you? I'll pour.
+pistachio: Sir, I... YOU'LL pour?
+aristo: I've been practicing on a plant.

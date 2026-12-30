@@ -1,0 +1,439 @@
+[abode]
+sc.cook: Fish, salt, patience. It's the only dish I ever learned, and I learned it properly. | They never let me near the kitchens. I used to go at night.
+sz.grow: More room. That means more chairs. That means more people. Good. | It's grown. I shall have to walk further to tuck anybody in.
+sz.shrink: Smaller. Easier to hear everybody breathing. I like that. | I've ruled from worse. I've ruled from a rowboat.
+sc.lift: A man ought to be able to carry whoever needs carrying. | One more. For the cloak. It's heavier than it looks.
+[accessories]
+ac.on: Does it suit an old man? Be honest. ...Be kind, then. | I'll wear it with more pride than the crown.
+[away]
+hm.wake: Hm? I'm awake. I was listening with my eyes shut. | Is everyone all right? ...Good. Good. Then so am I.
+hm.back: You're home. I can stop listening for the gate. | There you are. Everything held together. I saw to it.
+aw.1: You're a long way off. Take your time. | I know that look. I've worn it at a good many windows.
+aw.2: I'd like you to blink for me. Just the once. | I'm not worried. I'm standing very close, and not worried.
+aw.poke: (he puts one hand on your shoulder, and leaves it there) | Friend? The tide's come in twice.
+aw.back: There. Welcome back. Was it anywhere nice? | You needn't explain. I'm only glad.
+th.snow: Ha! Right in the crown. Well aimed. | You realize that I'm honor-bound to answer that.
+th.egg: ...I have been egged. By a friend. Nobody would ever have dared. | That's breakfast, I suppose.
+th.ice: Cold, and well thrown. My compliments. | I felt that one in the armor.
+go.web: Stand still. The spider wants you to struggle. | A cloak is a poor thing to wear in here.
+go.sand: They're holding on to my boots. Poor souls. | Slowly. One foot, and then the other. We've time.
+bc.off: A light that nobody has lit. I don't like to leave one of those. | It wants iron, and gold, and somebody to come home to it.
+bc.on: You could see that from the sea. That's what they're for. | Somebody's always looking for a light like that.
+bc.speed: My knees haven't felt like this in twenty years. | I could keep up with Emma. Nearly.
+bc.haste: Good. There's a great deal of mending to do. | My hands have remembered what they're for.
+bc.resist: I should like to have had this for everybody. | Let them come. Nobody behind me will feel it.
+bc.jump: ...I don't believe that kings hop. | Down. Set me down. Thank you.
+bc.strength: Careful with the door handles. I've just had one off. | I'd rather not need it. I'm glad to have it.
+bc.regen: That's warm. That's like somebody's hand on your back. | Rest in it a while. I'll wait.
+[bake]
+bk.go: I've no idea what I'm doing. Tell me what to stir. | Aprons over armor. That's the rule of this house.
+bk.wait: Emma used to fall asleep waiting for this part. | Ten minutes more. I'm told I mustn't open the door to look.
+bk.done: The first slice goes to whoever washed up. | It's leaning. So do I, these days. It'll be delicious.
+[beds]
+bd.day: Rest there as long as you want. I'll keep the others quiet. | You look as though you needed it. It's yours.
+bd.eve: Have it. I sleep well enough in a chair. | Off with your boots, at least. That was my mother's one law.
+bd.late: You're up late. Is it a bad night? ...Take the warm side. | Get in. I'll sit up a while.
+bd.woke: Hm? Oh. Yes. Of course. I was finished with it. | You have the bed. I'll have the watch. It suits us both.
+[belongings]
+paper: A Drawing, Very Old ~ A king, a queen, and a very small princess. The king is mostly beard.
+nautilus_shell: Emma's First Shell ~ She said it had the whole sea in it.
+feather: Bent Quill ~ He signed the kinder laws with this one.
+candle: The Window Candle ~ So anybody out late can find the house.
+glass_bottle: A Little of the Kingdom's Water ~ It still glows, at night.
+blue_orchid: Ava's Flower ~ Pressed flat in a law book, where nobody would look.
+[blasts]
+bl.tnt: DOWN! Behind the cloak! | It's lit! Away from it, all of you, NOW!
+bl.boom: Is anybody hurt? Answer me one at a time. | That's enough noise for one day.
+bl.creep: I heard it hiss. I should have been quicker. | Nasty, quiet things. Everybody whole?
+bl.hurt: Let me see. Let me SEE it. ...You'll do. Sit down. | I'm here. It's over. Breathe out.
+[brew]
+cf.brew: Strong, no sugar. I was brought up on ships. | The house smells right once this is on.
+cf.sip: (he holds the mug in both hands, and doesn't say anything, very contentedly) | There. Now it's a morning.
+cf.offer: I made you one. I guessed at the milk. | Sit. Drink this. The day will keep.
+al.try: Ava makes this look simple. Two drops? Three? | It says "a pinch". I've large hands. This could go badly.
+al.boom: ...We'll tell Ava that it was the cat. | Nobody's hurt. My beard is a different color. Nobody's hurt.
+[bunks]
+b.good: {other}'s good company. Quiet when it's time to be quiet. | I sleep better, hearing {other} across the room.
+b.bad: {other} and I see mornings differently. | I've settled border disputes with less trouble than {other}'s half of the shelf.
+b.claim: Would anybody mind if I had {thing}? I've grown fond of it. | {thing}'s mine, I think. I'll share it, naturally.
+b.cramped: We're a little tight in here. I've been in lifeboats. It's fine. | I'll take the floor. I insist.
+b.company: A house wants more than one set of boots by the door. | I've had enough of rooms with only me in them.
+l.like: That's a good light. Enough to read by, and not to be stared at by. | Leave the lamp just as it is.
+l.not: Might we have another lamp? I like to see everybody's face. | It's dim for an old man's eyes.
+[carry]
+y.up: Emma, I'm in full armor. Emma. ...You ARE strong, aren't you? | I used to carry you up the stairs just like this.
+y.left: Go on, my girl. I'll walk. I'll be right behind you. | Don't look back at me. Look where you're flying!
+[crafts]
+sp.do: Elbow in. Weight low. Now again. | I'm slower. I'm also a good deal harder to fool.
+dn.bye: I'll come back, {other}. A sign's a sign. | Rest well, {other}. No offense in the world taken.
+[dangers]
+n.blood: Red moon. Everyone inside my cloak, and I'm only partly joking. | I've stood through a few of these. We hold the door, and it passes.
+n.inv: They've come from a long way off to be this rude. | Shields up. They want what isn't theirs. So did the last lot.
+n.dread: I know this dark. Don't look for me in it. Stay by me. | Tonight, nobody goes out alone. Not for anything.
+n.lucky: A good omen for once. Make a wish. I've already had mine. | Look at that sky. Somebody's feeling generous.
+v.dragon: That's a very large animal, with a great deal to protect. So have I. | Watch the wings. I'll watch you.
+v.wither: Three heads, and not a kind thought in any of them. | Stay where I can reach you!
+v.warden: It can't see us. Be gentle with your feet. | I don't want to fight that. I want to walk everyone quietly home.
+v.elder: She was guarding something once. I'm sorry for her. Keep moving. | My arms feel like lead. Get behind the pillar.
+v.ravager: Hold the line. It's only a very angry cow. | Let it come to me. I've the shoulders for it.
+v.creaking: Don't take your eyes off it. I'll go round. | Its heart is in the tree. Isn't everybody's in something?
+b.deep: Softly. This is a place for soft feet. | I can hear my own armor. I've never disliked it so much.
+b.soul: So many. I'd take off my crown, if I weren't afraid to lose it here. | Walk gently. You're walking on somebody's father.
+b.basalt: Nothing has ever grown here. It isn't for want of heat. | Mind the edges. I'm not young enough to catch you twice.
+b.pale: No birds. I don't trust a wood with no birds. | Whatever did this was very sad, or very cruel.
+b.void: Hold on to me. I mean it. Hold on. | It's like being ill, this place. It's far from everybody.
+h.in: I've never robbed anybody. ...They're robbers themselves? Very well. | I'd rather knock. I see that we aren't knocking.
+h.boss: That will be the householder. | Put the bags down. This one first.
+h.vault: Take what's needed. Leave it tidy. | All of this, and somebody outside is hungry.
+h.win: Nobody hurt, and nobody the poorer who couldn't stand it. A good night. | I'd make a dreadful criminal. I wanted to leave a note.
+h.fail: We all came out of it. That's the only part I count. | We'll laugh about that. Not tonight. But we will.
+[days]
+dy.morn: Good morning. The kettle's on. | I've been round the house twice. It's all still here.
+dy.bed: Good night. I'll check the doors. | I say good night to each of them by name. It's a habit I won't give up.
+dy.rain: Listen to that on the roof. That's the sound of being indoors. | Leave the shutter open a little. I like to smell it.
+sk.ill: It's only a cough. ...Don't look like that. I promise you. It's only a cough. | I was ill once, properly. This is nothing. This is a day in bed.
+sk.soup: Thank you. You've no idea. ...Sit with me while I eat it? | Nobody ever got better without soup. I've always said so.
+st.story: Once there was a king who couldn't sleep, so he went down to the kitchen. And there was a very small girl there already, eating cake. | A storm took our mast, once. A fisherman towed the royal ship home. I've never been so proud of anybody.
+st.snack: Halves. No, you have the big one. | Better than any banquet. There's nobody making a speech.
+st.quiet: (he sits beside you, and looks at the fire, and seems to have nowhere else to be) | We needn't talk. I like this as well as talking.
+kn.who: Come in. You needn't ever knock, but it's nicely done. | It's open. It's always open to you.
+kn.barge: Ha! In you come, then. Is something on fire? | You've Emma's way with a door.
+dc.broke: The {thing}? Things break. Did it cut you? | It was only {thing}. I've lost better, and it didn't end me.
+dc.back: You brought it back. Thank you for thinking of it. | There. It looks right again.
+[diary]
+di.day: Ava laughed at breakfast. I've written the time down. | Mended a gate. It took all day. Nobody needed me for anything else, and it was wonderful. | Emma fell asleep on my arm. I haven't moved it in two hours.
+di.you: {you} brought them both back into one place. I don't know how one repays that. I shall start with breakfast. | I asked {you} what they'd like most. They had to think about it. I must see that they're asked more often.
+di.other: {other} doesn't say when they're tired. I've begun to leave a chair where they'll trip over it. | {other} called me "sir" today. I asked them not to. They said "yes, sir."
+di.think: I used to think that a law was a wall. It ought to be a door. | One isn't given time. One is lent it. | I missed a great deal. I'd like to stop counting how much.
+di.list: TO DO / Gate hinge / Teach Emma chess / Lose to Emma at chess / Dance with my wife | THINGS I MISSED / rain / burnt toast / being interrupted
+di.verse: The tide goes out, the tide comes in, / it doesn't ask me when. / I've stood upon the farther shore. / I'd sooner be here, then.
+di.ps: Still true. Truer. | I read this to Ava. She corrected the spelling, and kissed me. | The hinge squeaks again. I'm rather glad.
+[doings]
+a.craft: Good joints. That will outlast both of us. | You measured twice. I noticed. | There's nothing I admire more than somebody making a thing.
+a.smelt: My first job was the bellows. My father didn't approve. | Stand back a little. It spits. | Good heat, that. Steady.
+a.anvil: Let me hold the other end. | Mended is better than new. It's been somewhere. | That rings true. Hear it?
+a.enchant: That's old writing. Ava reads it better than I do. | Careful what you promise it. | It's cost you something. Come and sit down.
+a.trade: You gave him a fair price. That's rarer than emeralds. | Ask after his family. There. See him smile? | A kingdom's only this, you know. A great many of this.
+a.brew: Keep your sleeves out of it. | Is that the healing kind? Make plenty. You can never have made too much. | It's a smell I know. I had a good many of those, toward the end.
+a.farm: You planted that, and here it is. I never tire of it. | Leave a row for the birds. | Somebody will eat tonight because of you.
+[dreams]
+dm.talk: ...hold the... hold the gate, she's still outside... | ...Ava... you've got flour... on your... | ...no, let her have the cake...
+dm.mare: EMMA! ...A dream. It was a dream. I couldn't reach the door. | I was ill again. It was very quiet. ...Would you say something? Anything will do.
+dm.walk: ...just checking... the windows... | ...good night, everyone... good night, stairs...
+[evil]
+ev.see: {other}. Come and sit down. Tell me who it was that hurt you, and we'll begin there. | I've no quarrel with you, {other}. I've a quarrel with the plan.
+[fiddle]
+fd.bell: One for dinner. Two for danger. That was... one and a half. | A good clear note. You'd hear that across the bay.
+fd.clock: I used to hate those. Now I just say good morning to it. | There's time. Isn't that a fine thing to read?
+fd.cake: Whose birthday is it? ...Nobody's? Then it's a very good day. | I won't touch it. I'll stand near it.
+fd.pot: A little something for the windowsill. | There. Now somebody's got to stay and look after it.
+fd.water: Drink up, small one. | Not too much. I drowned a fern once. I was very sorry.
+fd.ghast: You've dried right out, {name}. We'll soon see to that. | {name} was far from home as well. I know the way back.
+fd.note: Ava could make a song of that. I can make a plonk of it. | That was meant to be our wedding march. It needs three more fingers.
+fd.golem: Hard at work, and never once complains. Do sit down, little fellow. | He put my cup in the chest. I haven't the heart to tell him.
+fd.statue: You did your duty, friend. Stand easy. | Somebody ought to bring him in out of the rain.
+fd.egg: Somebody's child, that. Keep it warm. | I sit by it, now and then. Nobody should wait all alone.
+fd.press: I wonder what this does. ...I see. I'll undo it. | I once pressed one of these and flooded a ballroom.
+[fits]
+fx.see: You look very fine, {other}. Turn round? ...Very fine. | {other}! I'd have had that painted.
+[foes]
+f.warden: Not that one. PLEASE, not that one. ...Then together. | Low and quiet, till we can't be.
+f.creaking: It isn't the wood that you want. It's the heart, in the tree. | Keep looking at it. I'll find where it lives.
+f.enderman: He was only minding his own business. | Don't look up. That's it. By the knees.
+f.creeper: At arm's length! Longer arms than that! | Strike and step back. Strike, and step BACK.
+f.alien: You've come a long way to be sent home. | They fight for somebody who wouldn't know their names. Be quick about it.
+f.lucky: That one has something in its pockets. | He's tougher than he looks. So are we.
+f.prime: That'll feed the whole table. Make it quick, and thank it. | Clean, if you must. It's had a good field.
+[forms]
+x.eth: {other}, you're shining. I had to shade my eyes. I didn't want to. | So that's the light that everybody talks of. It suits you, {other}.
+x.wf: {other}, that fire's cold. Come and stand by a warm one, after. | I see you in there, {other}. Don't go too far in.
+z.eth: So that is it. All that trouble, and it's hardly bigger than my hand. | It brought my family a great deal of grief. It's very beautiful. I wish that it weren't.
+z.wf: That's a heart, isn't it? Somebody was very angry. | I won't touch it. I'll sit with it, though.
+z.gem: {gem}. A piece of something that was whole. I know a little about that. | Put it somewhere safe. {gem} has come through enough.
+[furnish_own]
+wear golden_helmet: The Second-Best Crown ~ It's for indoors. It doesn't pinch.
+wear leather_chestplate#1b3c66: The Old Sea Coat ~ He wore it to sneak down to the docks.
+show nautilus_shell: From the First Beach ~ All three of them were there.
+show feather: The Law Pen ~ Retired, with honors.
+[furnish_own2]
+wear diamond_chestplate+gold/tide: Armor of the Tide ~ It has a dent in the front. The other fellow has none left to show.
+show clock: The Ballroom Clock ~ It stopped during a waltz. They never wound it again.
+keep heart_of_the_sea: A Drop of the Kingdom ~ It's warm, if you hold it long enough.
+[hearts]
+hi: You called. I hoped that you might. | At your side, {you}. | I'd only just sat down. That's all right. I'm no good at sitting.
+am: Good morning. Did you eat? | A new one. I don't take them for granted.
+night: Late to be out. All the more reason not to be alone. | I'll carry the lamp.
+rain: I've brought half a cloak each. | Good. It'll keep the sensible ones indoors.
+snow: Mind the ice. I'll go first. If I fall over, laugh.
+hot: I dressed for the sea floor. I regret the fur.
+ocean: There. Do you smell that? Now I'm properly awake.
+cave: I'll go ahead. I've the thicker skull.
+nether: Drink something first. Go on. I'll wait.
+end: So far from everything. Then we'll be quick, and we'll be together.
+cherry: Ava would stand here for an hour. I'd stand here and watch her do it.
+village: Good people. Somebody's baking. Shall we say hello?
+p.market: I never knew about this place. I expect that they hid it from me. Quite right. | If I'm recognized, I'm a sailor called Jon.
+p.ship: All of them moving as one, and nobody ever asked. That isn't loyalty. | I've commanded ships. You should know every name aboard.
+p.grave: I'll just be a moment. I like to read one or two aloud. | There's no need to hurry past. They were only people.
+p.old: Somebody's grandmother swept that step every morning. | It must have been splendid. It must have been cold.
+p.dungeon: Whoever built this never had visitors that they liked. | One hand on the wall. The other on me.
+p.dread: Dread took a great deal from my house. It isn't getting any more. | Close together. If you hear me call from far off, it isn't me.
+p.deep: Quietly. Think of it as somebody sleeping. | It's the silence before a wave. I know that silence.
+p.nether: The floor's falling down and the sky's on fire. Watch your step. | I've met friendlier volcanoes.
+p.ruin: This was a hall. That's where the children sat. | They ran, and they took the clock. Look. You can see where it was.
+p.odd: I haven't the least idea. I'll put my hand on it and find out. | Emma's going to love this. Don't let her touch it.
+m.elite: That one's leading them. Tidy him away, and the rest will think again. | He's got the better boots. Mind him.
+m.champ: Here's somebody who has never been told no. | Let me have the first of that. You take the second.
+m.blood: They're not themselves tonight. Neither is the sky.
+r.place: I think of {place} when I can't sleep. It works. | Do you remember {place}? You walked ahead, and you kept looking back for me.
+r.boss: You stood up to {boss}. I've told that one at supper three times. | {boss} was twice your size. It didn't seem to come up.
+r.close: You nearly left us, that day. I've asked myself what I'd have told Emma. I didn't find it.
+r.storm: That storm! I haven't been so wet since I was on the throne.
+low: I'm all right. I've gone a little quiet, that's all. | Today's one of the days that I'd have missed. It takes me that way sometimes.
+high: I danced in the kitchen. Nobody saw. ...Well. Everybody saw. | I've got my family, and dry boots. Ask me for anything.
+fr: {other}, sit by me a while. You needn't say anything clever. | How are you, {other}? No. How are you REALLY? | {other}, that was well done, before. I don't think that anybody told you.
+re: Thank you. I'll keep that. | You're good to an old man. | Ha! Quite right.
+food: golden_apple ; cooked_salmon bread honey_bottle cookie cake ; rotten_flesh spider_eye pufferfish
+hint: They gave me golden apples when I was ill. I never got to like one just for itself. | Something warm would be welcome. I'm not fussy. It's a golden sort of a day.
+picky: Eat a little of it, {other}. Somebody went to some trouble.
+yuck: {other}. My dear friend. No. Put it down. We've bread.
+disc: That was playing when I met her. ...Give me a moment.
+biome: ocean beach river
+wish: biome:ocean ~ Stand by the sea ~ I'd like to stand at the edge of the sea, and not be in charge of it. ~ Any shore. Follow the gulls. ~ There she is. ...I never got to say goodbye to this, you see. ~ I'm obliged to you, {you}. I said hello, instead.
+wish: place:p199_kingdom ~ See the kingdom again ~ I've a door to walk back through. I'd rather not do it by myself. ~ The deep water, under the glow. They'll have changed the curtains. ~ The lamps are all lit. I always wondered if they'd keep the lamps lit. ~ They managed without me. That's the best thing that a king can hear.
+wish: village:people ~ Walk through a village ~ I want to walk down a street, and have nobody bow. ~ Any village. Leave the crown under the cloak. ~ A man just asked me to hold his chicken. ~ I held it for an hour. It was the best hour. Thank you.
+k: conduit ~ The Kingdom's Lamp ~ breath:water ~ They hung this above the gate, so that the ones out late could find their way down. I want you to have it, {you}. You're out late more than anybody I know. - Emerson ~ Keep it by you. If it glows, you're near home.
+home: lantern candle bed door ~ nod ~ none ~ (he straightens a picture, tucks in a blanket, and moves on to the next room) | All in? All in. Then I'll lock up.
+[hobbies]
+hb: building a model ship | stick=A Keel | string=The Rigging, Take Three | nautilus_shell=The Good Ship Emma
+hb.do: The rigging's finer than my fingers are. We'll get there. | I built a real one once. This is much harder.
+hb.done: {piece}. Would you put it up where the light is? | There's {piece} done. My hands shook, and it came out well regardless.
+gm.play: I warn you, my wife taught me, and she cheats. | A king, a king, a seven... I'm not good at hiding it, am I?
+gm.win: I won? Are you sure? Count it again. | I'd have let you win. I was just about to.
+so.over: I'll stay, and gladly. I snore. I'm told that it's like the sea. | It's late to be on the road. Thank you. Here will do me.
+wl.hang: I've put up {what}. Every house ought to have a wall that makes people stop. | Straight? A little left? There. {what}.
+wl.look: {what}. Look at your face in it. | I walk by {what} every morning on purpose.
+[homelife]
+hd.as: barrel=a ship's barrel
+hd.tree: Lift the little ones up to do the top. That's the whole point of it. | It's crooked. Leave it. The best ones always were.
+hd.gift: {other}, I made this. You'll be able to tell. Merry Christmas. | For you, {other}. I asked three people, and none of them were subtle about it.
+hd.ta: {other}. I don't... thank you. Give me a minute. | You shouldn't have, {other}. I'm extremely glad that you did.
+hd.you: You gave me my family for Christmas. I got you this. It's a poor trade, and I'm grateful. | Merry Christmas, {you}. Open it slowly. I wrapped it slowly.
+hd.boo: I'm {costume}. Emma's orders. | Boo. ...Was that all right? I'm {costume}.
+hd.trick: Trick or treat, {other}. I was told that there'd be cake. | Good evening, {other}! We're a very dangerous party. One of us is a barrel.
+hd.treat: Two each. No, three. It's cold out there. | Oh, how dreadful you look, {other}! Come here. Hold out the bag.
+hd.year: Happy New Year. I never thought that I'd see another one of these. | Midnight! Everybody I love's in earshot. Happy New Year.
+wd.sun: I try not to miss one. | That's the day signed and sealed.
+wd.mob: There's {mob} by the gate. It's all right. I've bolted the door. | {mob}. Wandering about in the cold. I almost feel for it.
+wd.you: There! That's {you}, coming up the path. Put the kettle on. | Home safe. I can sit down now.
+sg.look: We hadn't any stars, under the sea. I used to come up just for these. | I steered by that one, for thirty years. It's still where I left it.
+sg.pair: That one's the Anchor, {other}. I may have named it myself. | Lie back, {other}. If you get cold, there's a good deal of cloak.
+ty.do: A few minutes a day, my mother said, and she was right. | I do like a clean floor. You can see who's been home.
+ty.say: {other}, you've left a trail. I followed it. It was quite a story. | I'll do the crumbs, {other}. You do the socks. That's a treaty.
+sk.see: These are {other}'s socks. They've been in a campaign. | {other}, I found these. I've saluted them, and I'm not touching them.
+hw.gift: lantern=a lamp for your window
+hw.in: Every house needs one of these, {other}. {gift}. Light it for the late ones. | A long life to this roof, {other}. I've brought {gift}.
+hw.ta: {other}! Come in, come in. You're the first through the door. That's lucky. | You brought something? {other}, you only needed to bring yourself.
+bn.play: I know four notes, and I'll stand behind every one of them. | From the top, then. Look at each other. That's the trick.
+bn.done: They'd have thrown us off a ship for that. Wonderful. Again? | I missed the end. I was listening.
+rg.wait: Right on time. Yours is the blue mug. | I thought, "It's about now", and poured. And here you are.
+rg.miss: We'd {what}, yesterday. I put a plate by for you. Then I ate it. I'm sorry. | You weren't here for {what}. Nobody minded. Somebody just kept looking at the door. It was me.
+rm.tell: Do you remember {what}? I tell it badly. Help me. | {what}. I've gone over it so often that the edges are worn smooth.
+rm.no: It was raining, {other}. You're thinking of a drier one. | That's kinder to me than it was, {other}. I tripped.
+[match]
+mt.on: There. Now anybody can see whose side we're on. | I've given out a lot of badges. I never wore one that I liked as well.
+[mirror]
+t.meet: Well! You've kept your hair. Good man. | Have you got them with you? Emma, and Ava? ...Good. Then you're all right.
+t.re: Stand up straight. They're watching us both. | I was about to say the very same thing.
+t.frame: He looks well. He looks at home. I'm glad for him. | Do I stand like that? No wonder my back hurts.
+t.two: {other}, twice. The kingdom would never survive it. | Two of {other}. Then that's two chairs.
+o.new: {outfit}. Emma laughed. It was a nice laugh, I think. | How's this? I feel ten years younger, and a little drafty.
+o.again: Ah, {outfit}. We've met. | This old thing. I've been waiting for an excuse.
+o.off: The old cloak. It knows where everything goes. | There. I can hear myself clank again.
+[modes]
+c: You could make anything. Make it something kind. | I had that much power once. I was careful with it. Be careful.
+f: Come down where I can catch you. | Emma flies too. I've never once got used to it.
+s: Feet on the ground. That's better. | There you are. Same as the rest of us.
+g: Where... no. No. Not again. Where ARE you? | Everybody look. Spread out. Stay in sight of each other.
+b: THERE you are. ...Don't do that to me. I've been on the other side of that. | Oh, thank goodness. Come here.
+m: You vanished on me once. I haven't quite let you out of my sight since. Had you noticed?
+[nights]
+pf.go: I should warn you that I held the west wall for nine days. With a pillow, it'll be ten. | On your feet! For the honor of the hearth rug!
+pf.hit: A fair hit, {other}! No? It was fair by a foot! | Down goes {other}! Man overboard!
+pf.win: I yield. I yield! I've feathers in my beard. | Who won? Everyone? That's how I'd have ruled it.
+gh.tell: There's a bell under the bay that nobody hung. Some nights it rings once, for each boat that's still out. One night it rang... and every boat was in. | They say that an old king walks the halls, trying the doors. He doesn't want to frighten anybody. He just wants to know that they're shut.
+gh.hear: Good. Dreadful. I'll be checking the windows now. | I've been one, you know. It's mostly drafts.
+gh.up: I'm not frightened. I'm up. They're different. | I'll just sit by the door a while. Go back to sleep.
+tk.ask: {other}! Would you {trick} for me? There's a good friend. | Let's see it, {other}. {trick}. Whenever you're ready.
+tk.good: Splendid! I've knighted people for less. | Look at that! Did everybody see?
+tk.not: Quite right. I wouldn't, either. | No? A mind of your own. Good for you.
+tk.treat: For you, {other}. Don't tell the cook. | Gently. There. Best table manners in the house.
+tk.belly: There we are, {other}. Is that the place? That's the place. | I had a hound like you. He ran the whole castle.
+[notes]
+n.open: {you}: there's bread in the tin, and my door's never locked. - E. | If I'm out, I'm in the garden. If I'm in the garden, bring a chair.
+n.thanks: {thing} was just right. I moved it twice, then put it back where you'd had it. | You left {thing}. I found it, and stood there a while like a fool.
+n.wish: I've been thinking that {thing} would look well by the bed. No hurry in the world. | If you ever come across {thing}, think of me.
+n.egg: (a child's drawing's been stuck in here, with great care) | Ava beat me at cards again. I'm writing it down as evidence. | I practiced my signature, to see if I still could. Emerson. Emerson. Dad.
+o.room: I left the lamp on. I like to think of it burning there. | I've a peg by the door, with my name over it. I made the peg.
+o.thanks: That {thing} you put in? I say good morning to it. | I've been meaning to thank you for {thing}. You've a good eye.
+o.want: If we pass a {thing}, I'd like to carry it home. | The room only wants {thing}. Then I'll stop fussing. I won't. But I'll say so.
+r.treat: There's {thing} in the chest, with your name on it. | I put {thing} by for you. Take it before Emma does.
+[outdoors]
+c.cold: Under the cloak, whoever's shivering. | My breath's freezing in my beard. Look at that. | I've known colder water. Never colder air.
+c.hot: I'd give up the crown for a breeze. | Find the shade, and I'll find something to drink. | Fur. What was I thinking? Fur.
+c.shore: I'll just stand here a minute. You go on. | Low tide. That's when you find the good things. | We could build it a proper sea wall. I'm sorry. I'm on holiday.
+c.near: That's well made. You can tell by leaning on it. | I like to have one of these about the place. | (he pats it, as you'd pat a horse)
+[outside]
+ot.go: It's too fine a day for a roof. Who's coming? | Boots on. I want to see somebody run about.
+ot.play: I'm not too old! I am too armored! | Over here! I've the longest arms! It's my one gift!
+ot.rest: Wake me if anybody needs anything. Wake me if nobody does, too. | This is all I wanted. A bit of grass, and shouting, a long way off.
+ot.wet: I'm a grown man! ...With EXCELLENT boots! | Splash your king, would you? That's how wars start!
+ot.sick: I'd do it again. (he sneezes) Don't tell Ava I said that. | It's a puddle cough. It's an honorable one.
+[paint]
+bk.thanks: For me? Still warm. Come in and share it. | That's kind, {other}. I'll bring the plate back with something on it.
+[pastimes]
+og.constellations: The Anchor. The Loaf. The Lady Who's Late. ...I named that one for my wife. | Follow the bright one down, and that's the way home. It always is.
+og.fireflies: Cup your hands. Now let it go. That's the best bit. | They used to come right up to the castle glass.
+og.skip: Flat stone. Flick of the wrist. ...Seven! | Emma's got the arm for it. She gets that from me. She gets everything else from Ava.
+og.tales: So there we were, no rudder, and the cook had fallen in love with a walrus... | I'll tell it as it happened. Mostly.
+og.boats: She's a good ship. She's a leaf, but she's a good one. | Every ship ought to have a name. This is the Emma the Second.
+og.picnic: I've brought enough for a garrison. | Sit wherever you like. There's no top of the table on a blanket.
+og.castle: Leave a gate. Always leave a gate. | The moat's the easy part. It's who you let across it.
+[perils]
+k.1: Nobody move. ...All right. Softly. | It heard us. Then we'll give it nothing more to hear.
+k.2: That's twice. Take my hand, and step where I step. | Slowly. Think of a sleeping child.
+k.3: One more, and it comes up. We should go. | I don't give many orders. LEAVE. That's one.
+k.4: It's here. Get behind me. I love you all. RUN. | GO! I'll be right behind you! GO!
+d.fall: I've got you. Can you stand? Which leg? | That was too high. You know that it was. I won't say so again.
+d.drown: UP! Up to the air! Kick! | Not everybody can breathe down there. I'd forgotten. Forgive me.
+d.fire: Roll! Here, under the cloak! | Out! It's out. You're all right.
+d.cactus: Hold still. I'll do the big one first. | A plant won that. We needn't tell anyone.
+d.lava: YOUR HAND! GIVE ME YOUR HAND! | Don't you EVER... You're all right. You're all right. Sit.
+[pets]
+pt.new: Who's this? {pet}? Well. Come in out of the draft. | We've a guest. {pet}, and hungry by the look of it.
+pt.name: {name}. It's a sailor's name. You'll do it credit. | I'll call you {name}, if you've no objection.
+pt.names: Barnacle | Duchess | Skipper | Old Tom | Pearl's Fault | Biscuit
+pt.day: {name} has my chair. I have the arm of my chair. It's working. | I read the paper out loud to {name}. {name} has strong views.
+pt.gone: We lost {name}. I've put a stone by the wall. You're never ready. | {name} had a good warm life, and somebody's hand at the end. That's all that any of us want.
+[pranks]
+pr.eek: GOOD HEAVENS. ...My heart. Well done, {other}. My HEART. | I very nearly drew on you, {other}!
+pr.frame: I'm upside down. It's an improvement. | Somebody's hung me by the boots. I had a cousin that happened to.
+pr.back: What, a fish? On my BACK? ...I've been looking for ten minutes, {other}. | There's nothing there. Ha! I turned round four times.
+pr.copy: Is that how I walk, {other}? No wonder people move aside. | That's very good, {other}. More shoulder.
+pr.snow: Down the COLLAR, {other}! That's a hanging offense! | You've started something now, {other}!
+pr.did: Yes. It was me. I've waited years to be silly. | I'm sorry. I'm not. But I'm sorry.
+pr.fake: Today I, {other}, was very wise and handsome, and I washed up without being asked. | Dear diary. Everyone should be more like Emerson. Signed, {other}.
+pr.cross: I know that hand, {other}. You make your E's like a duck. | A forgery. A rather flattering one. Left in.
+pr.pay: That's us even, {other}. I was up half the night with it. | Never cross an old sailor, {other}. We've nothing but time and string.
+jk.off: Of course. Too loud? | Quiet's nice, too.
+[room_life]
+ac.snack: Don't mind me. Kings have always eaten standing up in the kitchen. | One more. It'd only go stale.
+ac.read: I'm on the same page as yesterday. It's a very good page. | It's about a man who goes home. I've read the end four times.
+ac.tea: Proper tea. Ava's leaves. I was allowed to boil the water. | Sit down. There's another cup in it.
+ac.fit: Up. And... up. I can hear myself creaking. | Nobody look for a minute.
+ac.dance: One, two, three. One, two... I had it. | It's better with her. I'm just practicing for her.
+ac.loaf: I'm doing nothing at all. I'm getting better at it. | Five minutes. I've earned five minutes. I was gone for years.
+ac.train: A blade's like a promise. You see to it before you need it. | There's rust on that. There's rust on me.
+ac.fart: ...That was the chair. | A king does not... Ava, was that YOU? Ava's not here. Ah.
+jk.play: Something slow. Humor me. | Let's have a bit of music in the house.
+jk.love: Now, this one. This one I'd have danced to. | Turn it up. I don't care who's asleep. ...No, I do. Turn it halfway.
+jk.hate: Is it meant to sound like that? | It's very modern. I'm sure that it's my fault.
+bd.fight: You have it, {other}. No. I insist. No, I INSIST. | {other}, I outrank you, and I'm ordering you to take the bed.
+bd.floor: I've slept on a deck in a gale. This is a carpet. | It's good for the back. That's what I'll say in the morning.
+v.same: {other} has one the same as mine! We ought to form a club. | Ah, {other}'s got a fine eye. The same as my own.
+v.got: I've a {thing} of my own at last. Nobody carries it for me. | Look, there. My {thing}. I keep checking on it.
+bx.mine: Somebody's put things in my chest. How nice. Are they presents? | There's a pair of boots in there that aren't mine. They're welcome.
+sh.ad: It's a good shelf, that. It says that somebody lives here. | I dust it myself. I like to pick each thing up.
+sn.in: {other}'s out. I'll just mend that hinge while I'm here. | Nobody home. I'll leave the bread and go.
+sn.out: I didn't touch anything. I fixed one thing. | {other} keeps a kind house. You can tell by the chairs.
+gp.hello: {you}! Come in, there's room! There's always room! | Scoot over, everyone. That one's {you}'s.
+gp.tale: ...so I said, "Madam, I AM the king," and she said, "Then you'll know where the broom is." | ...and that's how your friend here came to owe a dolphin money.
+gp.gos: I'm told that {who}'s been up before dawn, practicing something. I think that's grand. | I won't hear a word against {who}. I'll hear a word FOR them.
+[rooms]
+r.move: For me? A door, a bed, and a window. I've had palaces with less. | I'd thought that I'd sleep in the hall. ...Thank you. Truly.
+r.home: You're home! Sit, sit. Who's hungry? | There you are. I'd started listening for you. | Mind the third board. It squeaks. I've left it. It tells me who's in.
+r.better: You've done something. It's warmer. Look at that. | I went out for an hour, and came home to THIS?
+r.top: I had forty rooms, once, and I'd swap every one of them for this. | It's perfect. Don't touch it. Come and stand in it with me.
+r.bed: I can sleep in a chair. I'd rather not, forever. | A bed, if there's one going. Any bed. I'm not particular.
+r.light: It wants a lamp. There ought always to be a lamp. | I walked into the table. Twice. It's the same table.
+r.open: There's no wall there. I can see a sheep. | I'm fond of fresh air. This is a great deal of it.
+r.fav: Do you know what I'd love? {thing}. If it isn't a trouble. | I keep looking at that corner, and seeing {thing} there.
+r.decor: It's a good, plain room. It could stand somebody's fingerprints. | A bit of color, perhaps. Emma has opinions, if you want some.
+r.visit: What a grand room, {other}. You must be proud of it. | I've come to see how you live, {other}. Well, I see! Very well!
+r.host: {other}! In you come. Boots anywhere. | Sit there, {other}. That's the good chair.
+r.steal: You've got my {item}. If you need it, you've only to say. | My {item}'s gone walking. I expect that it had a reason. | I'd have given it to you, you know.
+r.back: You brought it back. That took more courage than taking it. | Thank you. No more said.
+[screen]
+gl.on: Good heavens. Leaves. I can see the LEAVES on the trees. | So that's what you look like! I was close.
+gl.sun: Do I look like a man who owes people money? | It's very dark in here. ...Oh. I see. Yes.
+[sightsee]
+g.up: Good. Now I can stop standing in front of you. I won't. But I could. | That's proper armor. Turn round. Yes. | I'll sleep better for that.
+g.down: Is the other lot being mended? ...It is, isn't it? | I don't like the look of that seam. | Stay a little nearer to me, today.
+g.first: There. Nobody should be out here in a shirt. | My father buckled mine on for me. Hold still. | Now you look like somebody I'd follow.
+g.same: A new one! You look well in it. | Same strength, better color. Ava would approve. | A change is good for you.
+g.bare: That's it. Put it down. You're among friends. | You're smaller out of it. We all are. | Shoulders back. There. Doesn't that feel better?
+g.cold: Put that back on. Please. I've seen how quickly it happens. | Not here! There's no wall behind us! | At least take the cloak.
+s.pyramid: That's a great deal of stone for one man to lie under. | Mind the floor. They'll have left something for thieves.
+s.jungle: The trees have won. Good for them. | Somebody prayed here every day, and we don't even know to what.
+s.monument: It's like home, with the love taken out. | Those lamps. We had those lamps.
+s.mansion: Every window's lit, and nobody's welcome. I don't like that in a house. | Somebody in there has never been told to share.
+s.stronghold: You don't build this to keep something in. You build it because you're afraid. | They never came home, any of them. Somebody waited.
+s.city: They left in the middle of supper. | Quietly, please. It's a whole city that never got to say goodbye.
+s.trial: It tests strength. Nobody ever builds one to test patience. | I'd rather that it had a door marked "enough."
+s.fortress: What a miserable post. I'd have rotated them out every week. | Whoever posted guards here had never stood guard himself.
+s.bastion: All that gold, and they're still hungry. It's an old story. | Let me do the talking. ...They're not talkers.
+s.endcity: They built it so beautifully, and then they went away. | I wouldn't live here. You couldn't hear anybody.
+s.outpost: Free whoever's in the cages first. The rest can wait. | A flag, a tower, and no manners.
+s.wreck: Give me a moment. She'd have had a crew. | Look at that timber. She was well built. It isn't always enough.
+[tempers]
+scold: You'll not lay a hand on them again. I'm asking kindly. It's the last time that I will be. | Apologize. Not to me.
+oh: Don't. That never did a thing to you. | What did it do? ...Nothing. That's right. Come away.
+last: Then we'll disagree, and you'll still have a place at supper. | I've time. I'll be here when you've thought about it.
+[ties]
+ti.out: {other} and I have had words. I'm composing better ones. | I'm not speaking to {other}. It's going badly. I keep nearly speaking.
+ti.sorry: {other}. I was wrong, and I was loud. Both of those are on me. | I've been to three doors, practicing this, {other}. I'm sorry.
+ti.ok: It's forgotten. I've a terrible memory for that sort of thing. | Good. Come here. I couldn't have stood another day of it.
+mo.tired: I sat up. It was only a noise. It's always only a noise. | Forgive me. I'm slow this morning.
+mo.buzz: {what}! I've been telling the furniture about it. | I keep smiling at nothing. It's {what}. That's what it is.
+mo.cheer: {other}. Come and sit by the fire. You don't have to be good company. | It's a bad one, is it, {other}? Then we'll both have a bad one, and there'll be less each.
+mo.ta: Thank you. I'd got rather far down. | You've a kind heart. I was needing one.
+nw.tell: {other}, had you heard? {news}. I nearly burst. | Come here, {other}. {news}. Isn't that fine?
+nw.hear: Is that so? Well done, them! | Ha! I'd have paid to be there.
+nw.you: They tell me that {news}. I said, "Of course." I was very proud. | Is it true that {news}? Say yes. I've already told everyone.
+nw.fix: I was there. It was better than that, and a little less tall. | Nobody had one hand behind their back. It was still a marvel.
+ry.eat: {other}, this is wonderful. Is there more? There's no shame in there being more. | I'd have made you head cook, {other}. I'd have weighed twice as much.
+ry.wash: Whoever eats, washes. I passed that law myself. | Hand me that one. I like this job. You can see that it's done.
+pj.do: {other} holds, I hammer. That {project} will stand up to anything. | We've argued about the {project} all morning. It's been lovely.
+pj.done: The {project}'s finished. Stand back. ...{other}, look at what we did. | Well, {other}, that's the {project}. We should sign it, where nobody'll see.
+tr.eve: It's {other}'s birthday tomorrow. I've hidden a cake. I've forgotten where. | Tomorrow's {other}'s day. Be kind to them extra early.
+tr.mine: My birthday? Is it? I'd stopped keeping it. ...A cake? For me? | Another year. Do you know, I'm delighted with it.
+tr.wish: Happy birthday, {other}. I'm glad that you were ever thought of. | Many more of them, {other}. I mean to see every one.
+tr.chair: That's {other}'s. We don't put coats on it. | Leave that one. {other} will be in soon.
+tm.behind: BEHIND YOU! | Down! On your LEFT!
+tm.cover: Off {other}! Try somebody your own size! | {other}'s with ME!
+tm.good: That was fine work, {other}. I'd serve under you. | Shoulder to shoulder, {other}. That's all that there is to it.
+tm.gripe: You ran ahead, {other}. I can't guard you if you're faster than I am. | {other}, I said LEFT. I'll grant that we're both alive.
+as.hint: There's something I'd like to ask you. It isn't urgent. It's only dear to me. | When you've a minute. It's a small thing, on my list.
+as.stop: Might we stop? I want to look at it properly. | One moment. I walked past too many of these, once.
+as.ta: Thank you. You waited, and you didn't sigh. | There. I've got it by heart now.
+as.mem: I still think of {wish}. You went out of your way for me. | {wish}. That was one of the good ones.
+[trance]
+w.off: I'm here. I'm here. ...I thought that I heard the bell. | No. Put it away, please. I've lost enough time.
+w.see: {other}'s asleep on {their} feet. Be gentle about waking {them}. | {Their} eyes are open, but {they're} not in. Bring {them} back, would you?
+[week]
+wk.gift: A house runs on two things: bread, and knowing what day it is. Here. | We drew it up together. There was a vote. It got loud.
+wk.on: It's {what}. I've put on the good cloak. | There's {what}, and I'm told that attendance is compulsory. I told them that.
+sp.say: There's a vegetable on my eye. Is that right? | I've been to coronations with less fuss. ...It IS rather nice.
+mr.in: It's a lived-in sort of room, {other}. Hand me a broom, and we'll live in it a bit less. | Don't apologize, {other}. Many hands. Where's this go?
+mr.ow: They've gone. I'd have liked to put it right first. | Well. I'd better pick up my boots.
+[zoomies]
+zo.see: Look at {other} go! Mind the lamp! MIND THE LAMP. | I was that quick once. I was three.
+dn.on: Just an hour. I've a letter to write, and I keep crying on it. | The sign's not for you. It's never for you.
+dn.you: Come in, come in. I put that up so I'd have an excuse to sit still. | The sign? Ignore it. I'm glad that it's you.
+sc.teeth: Emma checks, you know. She has a chart. | Hrrm. (he's humming a sea shanty, through the foam)
+sc.clean: Cold water. That'll wake the dead. ...It did, rather. | You'd not believe what lives in a beard.
+bl.toss: It's time that the {item} went. It's served. | Out you go, {item}. There. I can see the floor.
+[rows]
+tastes: like | hate | guard | lantern lectern lodestone conduit campfire | nautilus_shell bread blue_orchid prismarine_shard lantern
+treats: cooked_salmon*4 bread*4 lantern*1 | golden_apple*1 prismarine_crystals*6 bm:token*1
+furnish: sea_lantern lantern prismarine blue_carpet lectern dark_oak bookshelf | nautilus_shell compass spyglass golden_helmet trident | sea lowmist fighters tides changing | skull_and_roses wither

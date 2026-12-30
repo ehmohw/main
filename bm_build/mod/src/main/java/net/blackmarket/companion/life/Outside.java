@@ -154,6 +154,7 @@ public final class Outside {
 			if (flat >= (where.isEmpty() || where.equals("sand") ? 13 : where.equals("water") || where.equals("hill") ? 5 : 9) && Pastimes.fits(lv, b, where)) all.add(b);
 		}
 		all.sort(Comparator.comparingDouble(b -> b.distSqr(home) + Rooms.rnd(120) + (b.getY() > home.getY() + 2 ? 900 : 0)));                    // (near, for choice, but not the same place every day)
+		BlockPos green = where.isEmpty() && Rooms.rnd(3) > 0 ? Townsfolk.green(lv, home, FAR + 12) : null; if (green != null) all.sort(Comparator.comparingDouble(b -> Math.abs(Math.sqrt(b.distSqr(green)) - 4)));      // (5.7: the market stall, the stage or the square, if there is one)
 		if (where.equals("hill")) all.sort(Comparator.comparingInt(b -> -b.getY()));
 		int n = 0; if (DEBUG) net.blackmarket.companion.BMCompanion.LOG.info("OUTSIDE {} has {} spots, {}", l.r.key, all.size(), all.isEmpty() ? "" : all.get(0) + " safe " + safe(lv, Vec3.atBottomCenterOf(all.get(0))) + " reach " + reach(l, all.get(0)));
 		for (BlockPos b : all) { if (++n > 6) break; if (safe(lv, Vec3.atBottomCenterOf(b)) && reach(l, b)) return Vec3.atBottomCenterOf(b); }

@@ -143,6 +143,9 @@ public final class Outfits {
 	private static String month() { return switch (java.time.LocalDate.now().getMonthValue()) { case 3, 4, 5 -> "sp"; case 6, 7, 8 -> "su"; case 9, 10, 11 -> "au"; default -> "wi"; }; }
 	/** (Footwear) how much likelier open toes are with it: "open-toed would be rarer [in] an autumn biome, but still possible" */
 	static double toes(String owner, String key) { return switch (worn(owner, key)) { case "au" -> 0.4; case "cs" -> 0.2; case "wi" -> 0; default -> 1; }; }
+	private static final Map<String, String> LEG = Map.of("emma", "em", "celi", "ce", "ava", "av", "pearlq", "pq", "allie", "al");
+	/** 5.7: there's a pair of open-toed shoes to go with it (open_art.py) */
+	static boolean sandals(String s, String key) { String l = LEG.get(key); return l != null && Seat.has("fit_" + s + "_sandal_" + l + "_legr"); }
 	static String now(Entity f) { return f instanceof TamableAnimal t ? WORN.getOrDefault(t, "") : ""; }
 	static void stopping() { Fits.stopping(); STOOD.clear(); ABOARD.clear(); for (Props.Prop p : LEGS.values()) p.discard(); LEGS.clear(); WORN.clear(); WANT.clear(); TURN.clear(); LAST.clear(); }
 
@@ -301,6 +304,7 @@ public final class Outfits {
 		if (id == null || !id.getNamespace().equals("bm")) return;
 		String p = id.getPath();
 		// (Queen Pearl's regal gown: the pack's own cut of each part, its face too, over whichever she's in)
+		if (s.equals("re") && (p.contains("sandal_pq") || p.contains("lace_pq") || p.contains("flip_pq"))) { String o = cut(d, s, "fit_"); if (!o.isEmpty() && !p.equals(o)) Seat.over(d, o); return; }
 		if (s.equals("re")) { String m = Seat.plain(d); if (m.startsWith("pq_") && !m.endsWith("_r") && Seat.has(m + "_r")) { REGAL.add(d); ((ItemDisplayAccess) d).bm$set(Seat.as(d, m + "_r")); } return; }
 		if (REGAL.remove(d) && p.endsWith("_r")) { p = p.substring(0, p.length() - 2); ((ItemDisplayAccess) d).bm$set(Seat.as(d, p)); }
 		if (p.startsWith("relax_le_head") && !s.isEmpty()) {              // (5.4: no helmet on, at home or under a hat; but this outfit has a head of its own: a cowboy hat, a painted face)

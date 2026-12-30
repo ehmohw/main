@@ -1,0 +1,458 @@
+[abode]
+sc.cook: Hero fuel! It's eggs! It was going to be an omelette! It had OTHER plans! | Never fear! I can cook this! I can cook THAT, too, now that it's fallen in!
+sc.lift: Training! One! Two! OW, toe! Three! | A hero lifts with her HEART! And her knees! Mostly the knees!
+sz.grow: My secret headquarters! It's got more SECRET in it! | Room for a pose! And a cartwheel! And a second try at the cartwheel!
+sz.shrink: A smaller lair! Harder for villains to find! | It's cozy! I can trip and hit the bed! That's a FEATURE!
+[accessories]
+ac.on: A new gadget! What's it do? ...Look CUTE? Its power is CUTENESS! | Every hero needs an accessory! It's in the handbook! I wrote the handbook!
+[away]
+hm.wake: CITIZEN IN DANGER?! Where?! ...Oh. It's morning. Hi. | I'm up! I'm up! I fell out! I'm DOWN! I'm up!
+hm.back: CITIZEN! You're HOME! And you're SAFE! My work here is done! ...Do you want a sandwich? | I guarded the house! I beat a burglar! He was a coat!
+aw.1: Citizen? Have you been FROZEN? Is there a freeze guy? | Blink once if you've been mind-controlled! ...You didn't blink! Is that a NO?
+aw.2: That does it! I'm using my hero voice! ...HELLO?! ...That was it. | I'm standing guard! In a pose! My leg's asleep! I'm not stopping!
+aw.poke: Boop! ...Hero boop! | (she taps you, trips on nothing, and salutes from the floor)
+aw.food: Emergency cookie! It's in the belt! There's always one in the belt! | Open wide! Here comes the HERO JET! Nyoooom! ...That's your nose. Sorry.
+aw.throw: Confetti! It's a harmless pocket of confetti! ...It was mostly lint! | Heads up! It's a mitten! It's a very soft mitten!
+aw.back: THE CITIZEN LIVES! | You're back! Was it a quest? In your HEAD?
+th.snow: ACK! Ice villain! Oh! It's YOU! ...WHOSE SIDE ARE YOU ON?! | A direct hit on the bow! You fiend! Do it again!
+th.egg: I've been SCRAMBLED! | Yolk! In the buns! It's a hair MASK now! It's FINE!
+th.ice: Brrr! My one weakness! That, and stairs! And doors that say "pull"!
+go.web: Stuck! STUCK! ...I meant to do this! It's a hammock! | The spider and I have come to an understanding! It's that I'm stuck!
+go.sand: Fear not, sad sand people! I'll... I'm sinking! I'M sinking! | Somebody's got my boot! Give it back! Those are CUSTOM!
+bc.off: A signal tower! And no SIGNAL! How's anybody supposed to call me? | It needs a big star on it. Or a big A.
+bc.on: It's the hero light! They need me! ...It's not for me? It's for EVERYBODY? That's even better!
+bc.speed: SUPER SPEED! I'm... (crash) ...SUPER SPEED! | I ran so fast that I left my own bow behind! Got it!
+bc.haste: Hands like LIGHTNING! ...I've tied my laces together. Like LIGHTNING!
+bc.resist: Bulletproof! Kick me! ...Not THERE!
+bc.jump: Up, up and... CEILING! | BOING! I can see the whole CITY! ...It's a field! I can see the whole FIELD!
+bc.strength: I can lift a CART! There's a person in it! Hi! | Super strength! I shook a man's hand! I've written him an apology!
+bc.regen: Heroic healing! That's nine bruises gone! There's a tenth! There it goes! | Ahh. My knees are saying thank you. They don't get to say it much.
+[bake]
+bk.go: Aprons are just capes for your FRONT! | To the KITCHEN! ...Which way's the kitchen?
+bk.flour: I've been hit by the Powder Menace! It was me! I'm the Powder Menace!
+bk.egg: I cracked it with one hand! It's in my boot, but it was ONE HAND!
+bk.wait: A hero is PATIENT. ...Is it done? ...Is it done NOW?
+bk.burnt: The cake has fallen! AVENGE THE CAKE! ...What's the cake's enemy? The OVEN?
+bk.done: VICTORY! It's a bit lumpy! So's victory! | I put a star on it! It's a blob! It's a star in its HEART!
+[beds]
+bd.day: Rest, citizen! I'll hold the sun back! ...With a blanket! On the window! | Take it! Mind the gadgets! Those are mostly pencils!
+bd.eve: Use the headquarters bed! It's got STARS on it! | I'll take the floor! I end up there anyway!
+bd.late: Can't sleep? I've got a cure! It's called "Allie tells you about her day." | Shh. I'll sit on the end and fight the bad dreams. Hyah. ...Hyah.
+bd.woke: Is it a crime?! ...You just want the BED? ...That's a tiny crime! | (she rolls out, salutes, and falls asleep standing up)
+[belongings]
+paper: Hero License ~ "Issued by: Allie. Approved by: Allie."
+pink_dye: Boot Polish ~ It's nail polish. It works on boots.
+gold_nugget: First Medal ~ It's from a cereal box. She's never been prouder.
+feather: Aerodynamics ~ She's studied it. It didn't help.
+string: Spare Cape ~ It's a cape for a mouse. There's a mouse.
+glass_bottle: Mystery Goo ~ "EVIDENCE!" It's jam.
+[blasts]
+bl.tnt: BOMB! I know this one! Cut the RED... it's ALL red! RUN! | Everyone behind ME! And I'M behind that WALL!
+bl.boom: Is anybody hurt?! Sound off! ...I'm Allie! I'm fine! My EARS are ringing!
+bl.creep: The Green Hisser strikes again! He doesn't even have a MONOLOGUE! | He blew himself up! That's the worst evil plan I ever SAW!
+bl.hurt: CITIZEN DOWN! Hold still! I've got bandages! They've got HEARTS on them! | You're smoking! Don't worry! I failed first aid TWICE, so I know ALL of it!
+[brew]
+cf.brew: Hero juice! It's coffee! It's coffee with a star on the mug! | One scoop for truth, one scoop for justice... I've lost count. That's a lot of justice.
+cf.sip: HOT! Hot! Hot... ooh. Good. HOT! | (her eyes get very, very wide)
+cf.offer: For you, citizen! I only spilled HALF! | I drew a heart in it! It sank! It's in there, though! It's in your coffee's HEART!
+cf.jitter: I CAN HEAR CRIME! I CAN HEAR ALL THE CRIME! | I'VE PATROLLED THE ROOM ELEVEN TIMES! IT'S SECURE! IT'S SO SECURE! ONE MORE TIME!
+cf.crash: ...the hero... needs... one minute... of... floor... | (she's asleep, mid-pose)
+al.try: This'll be my super serum! It's got glitter in it! | A dash of courage! ...It says "cough syrup." A dash of THAT!
+al.boom: MY ORIGIN STORY! ...No? Nothing? No powers? Just the eyebrows?
+[bunks]
+b.good: {other} and I are a dynamic DUO! I'm the duo! {other}'s dynamic! | {other} lets me do my victory pose at bedtime! AND holds the lamp!
+b.bad: {other} says that I can't practice heroic landings at NIGHT. | {other} moved my secret gadget! I can't say what it is! It's a sock!
+b.claim: This {thing} is now under MY protection! | {thing}! I call it the Hero {thing}!
+b.cramped: I kicked somebody in my sleep! Was it a VILLAIN? | It's a very small headquarters! Everybody pose NARROWER!
+b.company: A hero works alone! ...I hated it! I'm so glad you're all HERE!
+l.like: Dramatic lighting! Look at my SHADOW! It's so HEROIC! | I can see the floor! I've only tripped twice!
+l.not: Something's lurking in that corner! ...It's my cape rack! I don't even wear a cape!
+[carry]
+y.up: I'M FLYING! FOR REAL THIS TIME! | Emma! EMMA! Do a LOOP! ...Oh no! NOT a loop! NOT a loop!
+y.left: Go, go! I'll run underneath and look COOL! | I'll catch you if you fall! I've got a net! It's a hairnet!
+[crafts]
+sp.do: Take THAT, Doctor Hatstand! | One-two! ...The two was me! I hit me!
+tg.do: I'll use my HEART-ARANG! It's a boomerang! It hasn't come back since TUESDAY!
+tg.hit: BULLSEYE! Did you see?! I had my eyes SHUT!
+pn.do: It's the logo! It's an A! With a WINK in it!
+dn.bye: {other}'s sign is up! A hero respects BOUNDARIES! (she bows, and walks into the door)
+[dangers]
+n.blood: The moon's gone EVIL! Even the MOON! Citizens, inside! | This is it! This is the BIG one! Somebody hold my earring!
+n.inv: ALIENS! I've TRAINED for this! In a cardboard spaceship! | Not in MY town! It isn't my town! I'm ADOPTING it!
+n.dread: Okay. That's real dark. That's the kind I don't make jokes at. ...Take my hand? | Heroes get scared, too. We just stand in FRONT of people while we do it.
+n.lucky: A SPARKLE NIGHT! I didn't even have to beat anybody! | Make a wish, citizen! I wished for a grappling hook!
+v.dragon: A DRAGON! I'm in an actual fairy TALE! Which one am I? Am I the KNIGHT?! | Okay! Plan A! ...I've only got A!
+v.wither: THREE-HEADED FIEND! You're OUTNUMBERED! ...No, wait! We've got... yes! You are! | It's dripping meanness on the FLOWERS!
+v.warden: (she's doing her very best tiptoe. Her boots squeak) | Okay. No shouting my name. I can do that. I've never done that.
+v.elder: A giant angry fish did a jumpscare on me! In FRONT of people! | My super strength's gone all noodly!
+v.ravager: HOLD, foul beast! ...It's not holding! IT'S NOT HOLDING! | I'll distract it! OLÉ! ...OW-lé!
+v.creaking: It moves when I blink! I've been staring so long that I'm CRYING! | Its power source is in the TREE! It's ALWAYS in a tree! That's Villainy 101!
+b.deep: Quiet mode. Engaged. ...(squeak) ...That was the boots. | This is where a villain would LIVE.
+b.soul: Don't worry, little faces! I'm... I don't know how to rescue you. I'm so sorry. | They need a hero. They needed one a while ago.
+b.basalt: It's a volcano LAIR! Without the lair! Or the chairs!
+b.pale: Somebody stole ALL the color! That's the WORST crime I've ever seen! ...Lucky I brought a rainbow!
+b.void: There's no ground to LAND on! I always land on the GROUND!
+h.in: So we're the... we're breaking INTO a... are we the BAD guys? Are they badder? OKAY! | Stealth! I'm a shadow! I'm a pink, squeaky SHADOW!
+h.boss: A BOSS! With a boss DOOR! I've dreamed of this! | Stop right there, evildoer! I'm ALLIE AVENGER! And I'm... my boot's come off! ONE SECOND!
+h.vault: We're giving it back, right? To the people? ...SOME of it? Most of it! | I tripped, and I've got a crown on! I didn't even TRY!
+h.win: JUSTICE! Was it justice? It FELT like justice! | TEAM POSE! Come on! TEAM POSE! ...You're not posing!
+h.fail: Every hero loses in the middle! It's called ACT TWO! | We'll get them in the SEQUEL!
+[days]
+dy.morn: Good morning, CITY! ...Good morning, ROOM! | I sprang out of bed! The blanket came, too! I'm in a cocoon!
+dy.bed: The city sleeps. So does Allie. ...One eye open. ...Neither eye open. | Sweet dreams, citizen! Evil never sleeps, but I've GOT to!
+dy.rain: Rain on the roof! It's what plays when a hero's having FEELINGS!
+sk.ill: Even heroes get the sdiffles. | I have the plague! It's a cold! I'm being very brave about it! LOOK how brave!
+sk.soup: Soup! My one... my FAVORITE... (sniff) you came all this way! | I can feel my powers returning! It's the noodles!
+st.story: Once there was a girl who wanted to fly SO badly that she jumped off a barn. She didn't fly. But a cat was stuck up there, and she'd got him down on the way. And she thought: "Oh. THAT'S the good part." | One time, I chased a thief for nine blocks! He was just a man who'd forgotten his hat! I had his HAT!
+st.snack: Half for you, half for me, and a crumb for the mouse! | It's a sidekick snack! We're each other's sidekicks!
+st.quiet: (she sits down next to you, legs swinging, and for once she doesn't say one word) | It's nice when nobody needs saving. ...Do you need saving? No? Okay. Nice.
+kn.who: Password?! ...There isn't one! COME IN! | A POLITE visitor! Definitely not a villain!
+kn.barge: FREEZE! Oh! It's you! At ease! ...My FACE was in a dramatic mask! I mean, a sheet mask!
+dc.broke: My {thing}! Who would DO this?! ...YOU?! Is it a plot TWIST?! | {thing}'s down! It's okay! I break nine things before lunch!
+dc.back: {thing} has been RESCUED! By YOU! You're a HERO!
+[diary]
+di.day: Day 212 of being a hero. Rescued a duck. The duck didn't need it. | Fell off the roof. Landed on a villain! It was a scarecrow. Still counts. | Somebody said "thank you" today. I've drawn it. It was in a yellow kind of voice.
+di.you: {you} clapped when I tripped. Not in a mean way. In a "do it again" way! | I asked {you} what superpower they'd have. They're already USING it. They just don't know.
+di.other: {other} is my new sidekick! I haven't told them. It's a secret identity. | {other} said I'm "a menace." I think that they meant "amazing." They're close!
+di.think: Brave isn't not falling. I'd have noticed. | What if the villain just needed somebody to sit with at lunch?
+di.list: HERO TO-DO / save someone / find other boot / apologize to fence | CATCHPHRASES / "Never fear!" / "Allie's here!" / "Whoops!"
+di.verse: Up in the sky! / It's a bird! It's a bee! / It's on its way down! / Oh no, it's me!
+di.ps: Update: the duck is my friend now. | I read this back, and I'd still be friends with me. | Found the other boot. It was on.
+[doings]
+a.craft: You made that with your HANDS? That's a POWER! | Could you put a star on it? Just a small one? HUGE? | I made a gadget once. It's a spoon with a spring. It got me in the eye.
+a.smelt: Careful! That's hot! I know because I'm touching it! OW! | It's melting! Like a villain at the END!
+a.anvil: BONG! That's the noise that I make when I land! | You fixed it! It's got a second chance! I LOVE second chances!
+a.enchant: Your sword's got POWERS now! Does it need a secret identity? | It's glowing! Give it a NAME! Give it a THEME SONG!
+a.trade: You drove a hard bargain, citizen! JUSTICE is served! With bread! | He said "hrmm"! That's what the mayor always says!
+a.brew: Don't fall in! ...I'm talking to me! | That bubbles just like Doctor Goop's lab! I made up Doctor Goop!
+a.farm: You saved these vegetables! From the GROUND! | I helped! I sat on one! I'm sorry! It's a squash now!
+[dreams]
+dm.talk: ...never fear... Allie's... zzz... here... | ...no, Mayor... you keep the key... I've lost... four... | ...it's a bird... it's a plane... it's... pancakes...
+dm.mare: I CAN'T REACH THEM! I... oh. Bed. It's only bed. Is everybody okay? Did you COUNT? | Nobody was in trouble! Nobody needed me! It was HORRIBLE! ...I should be glad. I'm going to be glad in a minute.
+dm.walk: (fists on her hips, fast asleep) ...citizens... stand... back... | ...flying... I'm flying... who put a... chair... in the sky...
+[evil]
+ev.see: AHA! {other}! CAUGHT you! Mid-MONOLOGUE! ...Do you want to finish it? It was going really well! | Halt, {other}! ...Is that a trapdoor? Can I SEE it? I mean HALT!
+[fiddle]
+fd.bell: The ALARM! To the... oh, it's DINNER! That's ALSO urgent! | DING! I'm on the case!
+fd.clock: It's hero o'clock! It's ALWAYS hero o'clock! | Tick tock, evil! TICK. TOCK.
+fd.cake: Citizen Cake! You're safe with me! ...Are you, though? | I'm going to guard it! With my MOUTH shut!
+fd.pot: I've rescued this pot from being LONELY! | A sidekick for the windowsill!
+fd.water: Drink up, little sprout! Grow big and fight CRIME!
+fd.ghast: {name}! Hold ON! I'll get WATER! (she's gone. There's a crash. She's back, with a teaspoon) | You're so brave, {name}. You look like a raisin, and you're SO brave.
+fd.note: That's my theme! Dun dun DUNNN! It's three notes! I can only reach three!
+fd.golem: A tiny robot citizen! Carry on, sir! | He saluted me! He was holding a carrot! It COUNTS!
+fd.statue: Oh no. He's been turned to STONE! ...Copper! The Copper Villain got him!
+fd.egg: There's a baby in there! PROTECT THE EGG! I'll keep it warm! With my HAIR!
+fd.press: What does THIS button do?! ...It's the first rule! NEVER ask that! I ask it every TIME!
+[fits]
+fx.see: {other}! New COSTUME! Do you have a new NAME, too?! | {other}! That's a LOOK! That's a splash PAGE!
+[foes]
+f.warden: Retreat's not running away! It's running SMART! Run SMART! | Okay, big guy. Just... walking by. Heroically. On tiptoe.
+f.creaking: Find its HEART! That's what I always say! I didn't mean it so LITERALLY before!
+f.enderman: Sorry, sir! Carry on with your dirt! ...I LOOKED! I'm SORRY!
+f.creeper: Back, Hisser! BACK! ...I meant ME! I'll go back!
+f.alien: By the power of ME! Go HOME! | I'll save you AND your weird little spaceship!
+f.lucky: That one's sparkly! It's a SHINY villain! | It's got loot in it! It's a PIÑATA of justice!
+f.prime: Sorry, Mr. Cow! It's for the good of the BARBECUE!
+[forms]
+x.eth: {other}! That's a TRANSFORMATION! There was LIGHT! There was HAIR! It was so GOOD! | {other}, you're what I see when I close my eyes and jump off things!
+x.wf: {other}? Every hero has a dark chapter. You get to turn the page. I'll hold the book. | I'm not scared of you, {other}. I'm scared FOR you. That's different. Come here.
+z.eth: Is that a POWER GEM?! I've only got a brooch! It's from a gift shop!
+z.wf: That's somebody's hurt feelings. All of them. In one rock. | We don't fight that. We hug it. ...Gloves first.
+z.gem: {gem}! A MAGIC gem! I'm in the CLUB! Am I in the club?
+[furnish_own]
+wear leather_chestplate#fbd8fb: Hero Suit, Mark One ~ It had a zipper. It had a zipper for NINE minutes.
+wear leather_helmet#e07ae0: Practice Helmet ~ It's all dents.
+show gold_nugget: Medal of Valor ~ "Free inside!"
+show paper: The Handbook ~ Page one: "Don't panic." Page two is blank.
+[furnish_own2]
+wear diamond_chestplate+gold/flow: The Serious Suit ~ For when it's serious. She's never found the sleeve.
+show clock: Hero Watch ~ It stopped a bullet once. It was a pebble. It stopped.
+keep emerald: A Kid's Allowance ~ "For being my favorite." She'd never spend it.
+[hearts]
+hi: Never FEAR! Allie's... (trip) ...HERE! | You CALLED! I heard it in my HEART! And also with my ears! | Citizen! What's the emergency? Is it LUNCH?
+am: Up with the SUN! Down the STAIRS! Fast! On my FACE!
+night: The night is dark, and so am... no. I'm pink. The night's dark.
+rain: I look SO dramatic in this! Is my hair doing a thing?
+snow: I'm going to do a heroic SLIDE! (she does. She's a long way off, now)
+hot: Heroes don't sweat! They GLISTEN! I'm glistening into my BOOTS!
+ocean: I'll guard the beach! From SHARKS! And from kids who forgot sunscreen!
+cave: A LAIR! Is it a lair? ...It's a cave! It's a lair with POTENTIAL!
+nether: It's a volcano on the INSIDE! Every villain's dream home!
+end: It's SPACE! I'm a hero in SPACE! ...It's very empty. Who do I save?
+cherry: It's PINK! The whole PLACE is pink! I'm camouflaged! Can you SEE me?
+village: CITIZENS! Fear not! ...They weren't. They weren't fearing. They're just having lunch.
+p.market: This is where the bad guys go shopping! And ME, apparently! | That man's got a cape for sale! No. No, Allie. Capes get caught in DOORS.
+p.ship: I'm ON their SHIP! I'm the brave one who sneaks ABOARD! (clang) That was a bucket! I'm wearing a bucket! | All of them the same. I bet nobody ever asked one what their favorite color is.
+p.grave: Heroes. All of them. To somebody. (she takes her bow off, for a moment) | I'll be quiet. I can be quiet. Watch.
+p.old: Ruins! With CLUES! ...That's a rock! That's ALSO a rock! | I bet that somebody saved this place, once. For a while.
+p.dungeon: Prisoners?! Anybody need RESCUING?! ...Just bones! Sorry I'm late, bones! | It's got a secret passage! I fell into it!
+p.dread: My brooch won't glow in here. That's... that's okay. I'll be the glow. | No jokes. Stay with me. Nobody gets left.
+p.deep: (whispering) never fear. Allie's here. (even quieter) please don't let anything hear.
+p.nether: Hot floor! HOT FLOOR! These boots are DRY CLEAN ONLY! | I'd save the pigs, but they keep THROWING things!
+p.ruin: I'm too late for this one. I hate too late.
+p.odd: CLUE! It's a clue! It's... I don't know what to! | What a weird thing! I want to be its friend!
+m.elite: That one's got a TITLE! He's a named villain! | A lieutenant! There's always a lieutenant!
+m.champ: The CHAMPION! Finally! Somebody who'll appreciate my ENTRANCE!
+m.blood: They've all gone red in the face! And in the everywhere else!
+r.place: Remember {place}? I fell off it! That was a GREAT day! | I put {place} in the handbook! Under "Legendary Team-Ups"!
+r.boss: You took down {boss}! I narrated the whole THING! Out loud! While it was happening! | {boss} went down, and I did the pose, and YOU did the pose! We BOTH posed!
+r.close: I almost didn't get to you, that time. I practiced for a week. I'm faster now. I'll be faster.
+r.storm: That STORM! I shook my fist at it! It shook its fist BACK!
+low: What if I'm just a girl in big boots? ...Don't answer that. ...No, answer it. | I didn't save anybody today. I know that's good. It doesn't feel good.
+high: I'm UNSTOPPABLE! (trip) I'm EASILY PAUSED! But UNSTOPPABLE! | Somebody drew me! On a WALL! With a CAPE! I don't even mind the CAPE!
+fr: {other}! Want to be my sidekick? Or I'll be yours! I look good at an ANGLE! | {other}, what's your origin story? Mine's a barn! | {other}! High five! ...Low five? ...I missed twice! I'll get there!
+re: Aww! My heart! (she points at her brooch) It's this one! | Teamwork! | You're my favorite page!
+food: cookie ; cake pumpkin_pie sweet_berries apple honey_bottle bread ; spider_eye rotten_flesh dried_kelp
+hint: My hero senses are tingling! They're saying... "cookie"! | A hero runs on three things! Truth! Justice! And something with CHOCOLATE CHIPS!
+picky: But {other}! There are HUNGRY citizens! It's ME! I'm the hungry citizen!
+yuck: {other}! Poison?! Is it POISON?! ...It's just gross? You ate it on PURPOSE?
+disc: That's my BATTLE MUSIC! Cue the MONTAGE!
+biome: plains meadow cherry flower
+wish: village:people ~ Patrol a village ~ Can we go on PATROL? A real one? With people in it? ~ Any village! I'll walk on the ROOFS! ...I'll walk by the houses. ~ A little kid just asked for my AUTOGRAPH! I spelled it WRONG! ~ She said when she grows up she's going to be ME. I've got to sit down.
+wish: high: ~ Stand somewhere high ~ I need a rooftop! For BROODING! I've never brooded! ~ Higher! Where the wind gets your BOW! ~ I'm brooding! ...I'm waving. I can see people. I'm waving at them. ~ I'm no good at brooding! Everything's too PRETTY!
+wish: bring:cookie ~ Bring her a cookie ~ Even heroes get... could I have a cookie? It's been a LONG day of justice. ~ Any cookie! Even a broken one! ESPECIALLY a broken one! ~ HALF for you! That's what a partner's FOR! ~ Best team-up EVER.
+k: heart_of_the_sea ~ The Spare Brooch ~ regen:low ~ Dear Citizen. This is my backup heart. It's plastic. I've never needed it, because you're always there. So it should be YOURS. If you're ever in trouble, hold it up and yell. I'll fall over something and be right there. Love, Allie (A.) ~ Is it glowing? It doesn't glow! But is it GLOWING?
+home: door bell banner chest ~ cheer ~ wax_on ~ (she's practicing her landing. There's a cushion where she lands. There's a dent next to the cushion) | Headquarters secure! I checked under the bed! I got stuck!
+[hobbies]
+hb: drawing a comic | paper=Allie Avenger, Issue One | writable_book=Issue Two: The Stairs | filled_map=The Big Double-Page Spread
+hb.do: And THEN she goes, "Not on MY watch!" And the watch is broken! It's FUNNY! | How do you draw hands? I'm just going to give everybody MITTENS.
+hb.done: {piece}! It's FINISHED! You're in it! You're on EVERY page! | Hot off the... it's my floor! Hot off the FLOOR! {piece}!
+gm.play: I'm bluffing! Oh no! I SAID it! | A queen! She's got a CAPE! Lucky!
+gm.win: The hero PREVAILS! ...Rematch? You looked sad! | I won? I thought that we were on the same TEAM!
+so.over: SLEEPOVER! I brought my hero sleeping bag! It's got ARMS! | Slumber PATROL! Nobody's sleeping till everybody's TUCKED IN!
+wl.hang: {what}! On the WALL OF JUSTICE! | I hung {what}! With a grappling hook! It's a nail! I threw it!
+wl.look: {what}. We looked so COOL. We were covered in MUD. | I salute {what} every time I go by. My arm's getting really strong.
+[homelife]
+hd.as: red_wool=a tomato
+hd.tree: I'll do the STAR! It's my whole THING! (crash) The star's UP! The tree's DOWN! | It's a citizen of the forest! We've given it a COSTUME!
+hd.gift: {other}! From your friendly neighborhood ME! | Special delivery, {other}! I tripped, so it's pre-SHAKEN!
+hd.ta: {other}! It's PERFECT! It's got a heart on it! Did you... for ME? (sniff) Heroes don't cry! They SPARKLE! | I'm going to wear it into BATTLE, {other}! What is it?
+hd.you: Merry Christmas, Citizen Number One! That's you! You've always been Number One! | I wrapped it in the funnies! From my OWN comic! Issue one's sold out! I gave away both!
+hd.boo: BOO! It is I! Not Allie! Somebody ELSE entirely! | Do you know who I am? Good! It's WORKING!
+hd.trick: TRICK or TREAT, {other}! Or JUSTICE! You can pick all three! | {other}! I'm in DISGUISE! It's a disguise over my DISGUISE!
+hd.treat: A MONSTER! At my DOOR! ...It's {other}! With a BAG! Fill the BAG! | So SCARY, {other}! I nearly did my kick! Take two!
+hd.year: HAPPY NEW YEAR! I resolve to use the DOOR! | 3! 2! 1! CONFETTI PUNCH! ...That's a lot of confetti!
+wd.sun: The sun's clocking OFF! Good WORK, sun! | It's the last panel. The one where she walks off into it.
+wd.mob: SUSPICIOUS CHARACTER! {mob}! By the BUSHES! | I see you, {mob}! ...It waved! It was a branch! It's a very friendly BRANCH!
+wd.you: CITIZEN {you}, RETURNING TO BASE! | It's {you}! Everybody look like we didn't break the lamp!
+sg.look: There's one that looks like me falling off a roof! | That one's a real hero. She got up there and she STAYED up.
+sg.pair: Pick a star, {other}! That's your hero name! You're... "Captain Left A Bit"! | If I ever learn to fly, {other}, I'm taking you up there first. I'll bring a net.
+ty.do: I tidied! It's behind the door! Don't open the DOOR! | Whoops! That was my dramatic entrance!
+ty.say: It isn't a mess, {other}! It's a CRIME SCENE! I'm investigating! | I'll clean it up, {other}! With SUPER SPEED! ...Tomorrow!
+sk.see: A sock! It's a CLUE! {other}, where were you on the night of LAUNDRY? | {other}! That's my sock! No, mine's got HOLES! That one's ONLY got one hole!
+hw.gift: bell=a hero alarm
+hw.in: {other}! I declare this house PROTECTED! Here's {gift}! | New headquarters, {other}! You'll need {gift}! I've already dropped it once!
+hw.ta: {other}! You found the secret entrance! It's the DOOR! | For ME, {other}? My very own THING? For my very own PLACE?
+bn.play: One, two, HERO, four! | I'm on the triangle! It's the most DRAMATIC instrument!
+bn.done: ENCORE! ...I broke the triangle! It's a LINE now! | That was our MONTAGE! We're READY!
+rg.wait: My hero senses said that you'd be here! They said it an HOUR ago, but still! | Right on time, citizen! I've got your mug! It's got ME on it!
+rg.miss: You missed {what}! Were you SAVING someone?! ...Somebody should always be saving someone. It's okay. | We did {what}! I saved you a balloon! It's on the ceiling! I can't reach it!
+rm.tell: PREVIOUSLY, on Us! {what}! | {what}! It's my favorite issue!
+rm.no: No, no, {other}! I tripped FIRST! THEN the horse! | In MY version, {other}, there's an explosion! ...There wasn't! But imagine if there WAS!
+[match]
+mt.on: We've got the same SIGNAL! | Now nobody can tell which of us is the sidekick! It's BOTH! We're both the sidekick!
+[mirror]
+t.meet: An IMPOSTOR! ...An impostor with GREAT boots! | Is this a multiverse thing? It's a MULTIVERSE thing! CROSSOVER ISSUE!
+t.re: You fell in the same way I DO! | Which barn? ...The RED one? ME TOO!
+t.frame: That's ME! I'm a COLLECTIBLE! | Aw! Look at her little POSE! She's trying SO hard!
+t.two: Two {other}s! One's the EVIL one! ...You're both being really nice! This is HARD!
+o.new: New SUIT! {outfit}! Is it machine washable?! | {outfit}! SPIN! (crash) ...It spins GREAT!
+o.again: Back in {outfit}! The FANS asked for it!
+o.off: The classic! Pink never goes out of... whoop! Laces!
+[modes]
+c: You can make THINGS out of NOTHING?! That's a top-tier power! I can make TOAST! | Are you a god now? Can I still call you citizen?
+f: YOU CAN FLY?! You could ALWAYS fly?! TEACH me! TEACH ME! | It's NOT a bird! It's NOT a plane! It's YOU! That's my LINE!
+s: Powers down! It's okay! You were a hero BEFORE!
+g: They've been KIDNAPPED! In front of my EYES! I had ONE JOB! | Citizen?! CITIZEN?! I'll find you! I'll look EVERYWHERE! STARTING WITH UP!
+b: You're BACK! I was writing the ransom note! ...I mean READING! I was going to READ one! | (she's hugging you very hard, and pretending that it's a wrestling move)
+m: Last time you turned invisible, I patrolled for nine hours. I found four cats. They weren't you.
+[nights]
+pf.go: PILLOW POWERS, ACTIVATE! | Feathers of JUSTICE!
+pf.hit: POW! Right in the {other}! | ZAP! BIFF! FLOOF! Sorry, {other}! That was my elbow!
+pf.win: We ALL win! Everybody's covered in goose! | I hit myself more than anyone. That's still a RECORD.
+gh.tell: There was a hero nobody'd ever heard of. She saved everyone, every night. And nobody knew. And one night she was so tired that she didn't go. And in the morning... nobody was there to ask where she'd been. | You know that shape on the back of the door? It's a coat. It's a coat. ...I don't own a coat.
+gh.hear: I'm not scared! This is my BRAVE blanket! It's over my HEAD because it's BRAVE! | Turn on the light! The BIG light! The one with the STAR!
+gh.up: I'm on watch! All night! It's not because of the COAT! | Hyah! ...Curtain. Hyah! ...Also curtain.
+tk.ask: Sidekick {other}! {trick}! For JUSTICE! | And now the AMAZING {other} will {trick}! Drumroll!
+tk.good: You have POWERS! | Ten out of ten! Give that hero a MEDAL! I've got a spare one! It's chocolate!
+tk.not: A hero knows when to say no! | That's okay! I can't do it, either! Look! (crash) See?
+tk.treat: Hero biscuit! It's a cookie! It's a cookie for HEROES! | For services to CUTENESS, {other}!
+tk.belly: I've found the weak spot! It's ADORABLE! | You're defeated, {other}! By TICKLES!
+[notes]
+n.open: TOP SECRET! (unless you're {you}. Then hi!!) | HERO LOG. If found, return to: up a tree, probably.
+n.thanks: {thing}!!! I did a victory lap! I did it INDOORS! | You gave the headquarters {thing}! It's 100% more HEADQUARTERS!
+n.wish: GADGET WISH LIST: 1. {thing}. 2. a grappling hook. 3. {thing} AGAIN. | Every lair has {thing}! I looked it up! In the book I WROTE!
+n.egg: (a drawing of a pink blur, going past a window, downward) | Practiced my signature. A. Avenger. A. Avenger. A. Aveng (the ink goes off the page) | Things I've tripped on today: rug, other rug, air.
+o.room: I left a decoy in my room! It's a mop! With a BOW! | My headquarters has a sign! It says "NOT a headquarters"!
+o.thanks: I'm still thinking about {thing}! It's so SHINY in my head!
+o.want: Do you think that a hero COULD have {thing}? Is there a RULE?
+r.treat: SUPPLY DROP! In the chest! It's {thing}! | A grateful hero has left you {thing}! It's me! I'm the hero! I'm GRATEFUL!
+[outdoors]
+c.cold: My knees are COLD! Why did I design it with KNEES? | Heroic shivering! It's just like normal shivering, but with your fists on your hips! | Fluff cuffs! Who's laughing NOW?
+c.hot: These boots are SOUP. | I need a sidekick with a FAN! | My bow's wilting! It's an EMERGENCY!
+c.shore: I'm the LIFEGUARD! I've got a WHISTLE! (she's swallowed the whistle. It whistles when she breathes) | I made a sand hero! She's got a sand BOW!
+c.near: Ooh! That'd look good on a ROOF! | (she strikes a pose next to it, and holds it) | This place has main character energy!
+[outside]
+ot.go: To the GREAT OUTDOORS! ...It's PULL! The door's PULL! | The city needs me! And by "the city" I mean "that bit of grass"!
+ot.play: I'll catch it! With my FACE! | GO LONG! ...I went long! I'm in the POND!
+ot.rest: Even justice takes a nap. | That cloud looks like a hero! She's got one arm up! ...She's got no arms now. Bye, hero!
+ot.wet: CANNONBALL OF JUSTICE! | I've defeated the PUDDLE! There's another one! It had BACKUP!
+ot.sick: I was brought down by my archenemy. Puddles. (sneeze) | Tell the city... Allie's in bed. (she posts it on the window)
+[paint]
+og.easel: It's ME! Saving a CITY! The city's a square! | I need more RED! For the ACTION LINES!
+bk.thanks: {other}! A tribute from a grateful CITIZEN! It's still WARM! | {other} saved me a slice! YOU'RE the hero!
+[pastimes]
+og.constellations: That's Big Hero! That's Little Hero! That's the Dog Who Helped! | You just connect the dots, and it's an A! They're ALL A's!
+og.fireflies: Tiny heroes! With tiny SIGNALS! | They all light up when they need a friend. That's SMART.
+og.kite: I'm flying! No! IT'S flying! I'm RUNNING! I'm in a BUSH! | If I hold on tight enough, d'you think...? (she's an inch off the ground. For one second)
+og.dodge: You can't hit what you can't... OW! | Super reflexes! (it bounces off her bow)
+og.hide: They'll never find me! I've got a PINK tree! ...It's a normal tree! I'M the pink part!
+og.castle: It's a FORTRESS! For good sand people! | I'll stand guard! Don't step on... I stepped on it.
+og.picnic: Hero lunch! It's all sandwiches! One of them's a decoy!
+og.leaves: SUPERHERO LANDING! (the pile says "whump") | I'm under here! Is everybody SAFE?
+[perils]
+k.1: Was that a VILLAIN laugh? That was the FLOOR? | Oops. That squeak was me. Sorry, floor.
+k.2: Two warnings! I read the handbook! After two you stop doing the THING! | Boots off. I'm carrying the boots.
+k.3: One more and it's a boss fight, and I don't have a plan, and I ALWAYS say I have a plan. | Heroes know when to GO. We're GOING.
+k.4: I'LL HOLD IT OFF! GO! ...NO! WAIT! COME WITH ME! WE'LL BOTH GO! | RUN! That's not a retreat! It's a RESCUE! I'm rescuing US!
+d.fall: That was MY move! It HURTS, doesn't it?! | Knees bent! KNEES bent! I'd show you, but I've never done it right!
+d.drown: SWIM, citizen! UP! Toward the SHINY! | I'm coming in! I can't swim! I'M COMING IN ANYWAY!
+d.fire: STOP! DROP! I always forget the last one! ROLL! | You're a HUMAN TORCH! That name's TAKEN!
+d.cactus: The Prickler! We meet AGAIN! | I hugged one once. I thought that it was waving.
+d.lava: NO! NO NO NO! GRAB MY HAND! GRAB IT! | Don't you EVER... I'm not fast enough for lava. Please don't make me find out.
+[pets]
+pt.new: {pet}! A new SIDEKICK! | Citizen {pet}! You're safe now! That's my bed! It's your bed!
+pt.name: By the power vested in ME! I name you {name}! | {name}! That's a hero name! We'll need to get you BOOTS!
+pt.names: Captain Fluff | Zap | Sidekick | Boom-Boom | Star | Biscuit Lad | Ker-Pow
+pt.day: {name} and I went on patrol! We found a moth! {name} ate the moth! JUSTICE! | {name}'s wearing my spare bow! It's official! We're a DUO!
+pt.gone: {name} was the best sidekick there ever was. I've put it in the comic. On the cover. | I couldn't save {name}. You can't, always. I know that. I KNOW that. ...I put my medal there.
+[pranks]
+pr.eek: AAAH! ...{other}! I nearly used my FINISHING MOVE! It's screaming! That WAS it! | You got me! My hero senses were on LUNCH!
+pr.frame: I'm upside DOWN! So THAT'S how the villain sees me!
+pr.back: On my BACK?! Is it a TRACKER?! ...{other}! You FIEND! That's so GOOD!
+pr.hey: {other}! Don't move! There's a tiny VILLAIN on your back! | Psst, {other}! Your cape's untied! ...You looked for a CAPE!
+pr.copy: {other}'s doing my POSE! Chin up! CHIN up! ...That's better than MINE! | There's TWO of me! Quick! Ask us both a question only I'd get WRONG!
+pr.snow: SNEAK ATTACK! {other}! That's a VILLAIN move! TEACH me it!
+pr.did: It was I! The PRANKSTER! In a completely different HAT!
+pr.fake: Dear diary! It's {other}! I wish that I had pink boots! Everybody wishes that! | Log entry! {other} here! Allie saved me today! From BOREDOM!
+pr.cross: {other}! A FORGERY! I'd have used more exclamation points!!!! | Nice try, {other}. I don't know what a semicolon IS.
+pr.pay: VENGEANCE! It's in the NAME, {other}! It's my LAST name! | We're even, {other}! Back to being FRIENDS! Was that quick? I can't stay mad!
+jk.off: Aw! I was in the middle of my MONTAGE!
+[room_life]
+ac.snack: Refueling! It's a sandwich! It's got sprinkles! | A hero never eats alone! ...Hi, spoon!
+ac.read: She's going to jump! Don't jump! ...SHE JUMPED! | It's a comic. It's got no pictures. It's a book. It's GOOD, though!
+ac.tea: Sidekicks get the cup with the handle! | Pinkies OUT! For JUSTICE!
+ac.fit: Hero squats! Down! Up! ...Down! Still down! Somebody help me UP! | Star jumps! They're NAMED after me! They're not!
+ac.dance: Victory dance! We didn't win anything! PRE-victory dance! | Step, step, kick, lamp! Sorry, lamp!
+ac.loaf: Undercover! As a person lying down!
+ac.train: Hyah! Hoo! Ha! ...I've pulled something. It's the curtain. It's DOWN. | If I practice the landing nine hundred times, one of them'll be on my FEET.
+ac.fart: That was... my JETPACK! ...Nobody's here? ...That was not my jetpack.
+jk.play: This one's my THEME! Till I get a theme! | Hit it! ...Not that HARD! Is it scratched?
+jk.love: This SONG! I could punch a METEOR to this song! | Everybody! Slow-motion WALK!
+jk.hate: Is this what the VILLAIN listens to? | It makes my bow droop.
+bd.fight: We'll settle this like heroes, {other}! ROCK! PAPER! LASER! | You take it, {other}! A true hero gives up the... it looks so SOFT...
+bd.floor: The floor and I go way BACK! | I'm sleeping at ground level! In case of ground-level crime!
+v.same: {other}! We've got the SAME one! It's our TEAM badge! | Copycat! ...I mean TEAMMATE!
+v.got: I got a {thing}! I'm calling it the {thing}-MOBILE! It doesn't move! | My own {thing}! I'm going to put a star on it!
+bx.mine: Somebody's been in my SECRET STASH! They left more stuff! That's the best kind of crime!
+sh.ad: The TROPHY shelf! That one's for "Participation"! I participated SO hard!
+sn.in: {other}? ...Empty! I'll dust for CLUES! I'll just dust! | Nobody here! I'll leave a note that says "SECURE"!
+sn.out: I only broke one thing! I fixed it! It's got a bandage on it! With a HEART!
+gp.hello: {you}! The LEAGUE is complete! | Assemble! ASSEMBLE! We've got chips!
+gp.tale: ...so I said, "Drop the bag!" And he DROPPED it! On my FOOT! | ...and THAT'S why I'm not allowed in the bell tower.
+gp.gos: Between us heroes... {who} has a secret identity! It's just {who}, but in a dressing gown! | I saw {who} help a spider out the window! And then they looked around, to see if anybody SAW! I SAW!
+[rooms]
+r.move: A HEADQUARTERS! Of my OWN! I've been working out of a BUSH! | I live here?! With a DOOR?! And people NEXT to the door?!
+r.home: The citizen RETURNS! | Welcome to HQ! Mind the tripwire! It's my shoelace! | You're home! I'm on duty! I'm in slippers! I'm on duty IN slippers!
+r.better: HQ has been UPGRADED! | Somebody's left a gadget! It's a lamp! It's a really good LAMP!
+r.top: This is the best headquarters in the whole WORLD. And I didn't even have to defeat anyone for it.
+r.bed: I've been sleeping in a hero pose! Against the wall! My neck's gone HEROIC!
+r.light: I can't see my signal! It's too dark to see that it's DARK!
+r.open: There's no wall there! That's not a secret entrance! That's just an ENTRANCE!
+r.fav: A true HQ needs {thing}! It's in chapter two! | Picture it! Right there! {thing}! With a SPOTLIGHT!
+r.decor: It looks like a villain's waiting room. | Can we put up a poster? I've got one! It's of a kitten! It says "HANG IN THERE"!
+r.visit: {other}! I'm here on official FRIEND business! | Nice lair, {other}! Where's the... don't tell me! ...Is it behind the bookcase? It's ALWAYS behind the bookcase!
+r.host: A GUEST! {other}! Sit in the captain's chair! It's a bucket! | Welcome to HQ, {other}! Do you want the tour? That was it!
+r.steal: A THIEF! In HQ! ...It's YOU?! My own CITIZEN?! | My {item}! It's evidence! It's evidence of me LIKING it! | If you needed {item}, you only had to shine the signal!
+r.back: REDEMPTION ARC! | {item}'s back! I knew you were good! I always read ahead!
+[screen]
+gl.on: My secret identity! Now NOBODY will know it's me! ...How'd you know it's me? | Whoa! There's a STEP there! There's ALWAYS been a step there!
+gl.sun: Undercover! (she's walked into a pole) So far undercover that I can't SEE!
+[sightsee]
+g.up: Suit UPGRADE! There should be a MONTAGE! | Look at you GLEAM! You're the cover! You're the special foil COVER! | That's battle-ready! Can I knock on it? BONG!
+g.down: Is that the prequel armor? | You look a bit... stabbable. Stand by me!
+g.first: You've got a SUIT! Every hero remembers their first! Mine was a pillowcase! | YES! Origin story COMPLETE!
+g.same: A new costume! Same hero! That's called a REDESIGN! | Oh, that's a variant COVER!
+g.bare: Secret identity time! | Off duty! I'll keep my boots on! In case!
+g.cold: Your ARMOR! We're in a DANGER zone! I can tell! There's danger! | Heroes can go without a cape! NOT without a CHESTPLATE!
+s.pyramid: Curse of the PHARAOH! Issue Nine! Don't step on... I've stepped on it! It's fine! It was a rug!
+s.jungle: Vines! I can SWING! (snap) ...I can sit!
+s.monument: An underwater LAIR! With LASER FISH! Who's their DECORATOR?
+s.mansion: This is where the villain has DINNER! One chair at a very long TABLE!
+s.stronghold: It's got a LIBRARY! Evil people love a library!
+s.city: Something happened here, and nobody came. I'd have come. I'd have fallen down the stairs, but I'd have COME.
+s.trial: The OBSTACLE COURSE! I've been training my whole life for... ow! It's STARTED!
+s.fortress: The Bridge of DOOM! Who calls it that? ME! Just now!
+s.bastion: Piggy bandits! With GOLD! Hands UP! Hooves! HOOVES up!
+s.endcity: Floating TOWERS! I've got to land on ONE of them! It's a hero's DREAM! Don't let me miss!
+s.outpost: PRISONERS! At LAST! I mean... that's terrible! I mean, I'M COMING! | That's a bad guy flag! It's got a frowny face! That's how you KNOW!
+s.wreck: I'm too late, aren't I? ...I'll salute, then.
+[tempers]
+scold: UNHAND the citizen! That's my CITIZEN! | You leave them ALONE! I've got a brooch, and I'm not afraid to POINT it!
+oh: Wait, wait! That one's a CIVILIAN! | We don't hurt the little guys! That's the ONE RULE! It's page ONE!
+last: I'm going to rehabilitate you SO hard.
+[ties]
+ti.out: {other} and I have had a... a DRAMATIC FALLING-OUT! It's issue twelve! | {other}'s not my sidekick today. I'm not theirs, either. It's very quiet in the lair.
+ti.sorry: {other}? I wasn't a hero yesterday. I was a butt. I'm sorry. | I brought you a cookie, {other}. It says "SORRY" on it. It says "SOR." It broke. I'm sorry about that, too.
+ti.ok: The team's BACK! Freeze frame! HIGH FIVE! | Oh, GOOD. Fighting you's the only fight I hate.
+mo.tired: I was on patrol till three. There was a raccoon. We talked. | Can a hero have a snooze button?
+mo.buzz: I can't stop thinking about {what}! It should be a two-part SPECIAL! | {what}! POW! I keep doing it in the MIRROR!
+mo.cheer: {other}, every hero gets a sad issue. I'll be in the next panel. I'm bringing snacks. | Do you want me to fall over something, {other}? On purpose? I'll do it. (crash) ...That was an accident, but did it HELP?
+mo.ta: You saved me. That's... nobody does ME. | My heart went "ding." The real one. Not the brooch.
+nw.tell: THIS JUST IN, {other}! {news}! | {other}! Extra, extra! {news}!
+nw.hear: Hold the FRONT PAGE! | Somebody get them a CAPE!
+nw.you: The city's BUZZING, citizen! They're saying {news}! | Is it TRUE?! {news}?! And you didn't even do a POSE?!
+nw.fix: I was at the SCENE! There was slightly less lightning! | Good story! I'd read it! But I was under the table at the time, and it was calmer!
+ry.eat: {other}! This is a POWER-UP! | I ate it so FAST, {other}! I didn't even chew the plate! I nearly did!
+ry.wash: Bubble SHIELD! | I've dropped one! I caught it! I dropped the OTHER one!
+pj.do: {other} and I are on a MISSION! It's a {project}! | {other}'s the brains, I'm the... I've glued my hand to the {project}!
+pj.done: The {project} STANDS! Nobody LEAN on it! {other}! TEAM POSE! | Behold! A {project}! By {other} and ALLIE! There's a handprint in it! It's mine! It's stuck!
+tr.eve: Tomorrow's {other}'s BIRTHDAY! It's a SECRET MISSION! I've told everyone! | Operation {other}'s Cake is a GO! Tomorrow! Act NORMAL!
+tr.mine: It's MY birthday! I get to be saved from CHORES! | Another year of JUSTICE! And I've only lost four bows!
+tr.wish: HAPPY BIRTHDAY, {other}! KA-POW! That was a HUG! | {other}! You're my favorite character! Many more ISSUES!
+tr.chair: That seat's reserved for {other}! By order of ME! | {other}'s chair! I sat on it to protect it! I'm GETTING UP!
+tm.behind: BEHIND YOU, CITIZEN! | DUCK! ...Not a DUCK! DUCK!
+tm.cover: Get away from {other}, you FIEND! | I'll save you, {other}! (trip) I'll save you from DOWN here!
+tm.good: {other}! That was a TEAM-UP! That was the cover of the ANNUAL! | You and me, {other}! UNSTOPPABLE! Mostly you! I was the moral SUPPORT!
+tm.gripe: {other}, I called DIBS on the big one! | You can't just WIN, {other}! You've got to let me do the SPEECH first!
+as.hint: Citizen? The hero's got a favor to ask. It's not a dangerous one. | I've got a mission for us! It's a cozy one!
+as.stop: HOLD! ...No danger! Just LOOK at that! | Can we freeze-frame here a second?
+as.ta: You stopped for me! That's going in the COMIC! | Okay! Memory CAPTURED! Onward!
+as.mem: {wish}! Best issue we ever DID! | When I'm scared I think about {wish}. Then I'm brave. It's my actual superpower.
+[trance]
+w.off: Mind control?! On ME?! There's nothing IN there to control! HA! ...Wait. | My will is IRON! ...What was I doing?
+w.see: {other}'s been MIND-CONTROLLED! Snap out of it! ...{They're} smiling. {They} look so rested. ...One more minute? | The Swinging Watch got {other}! I'll carry {them}! ...I'll SIT with {them}!
+[week]
+wk.gift: The official TEAM SCHEDULE! Monday's Justice! Tuesday's Tacos! | I put a star on every day that nobody needs saving! It's ALL the days! I'm an optimist!
+wk.on: It's {what}! LEAGUE, ASSEMBLE! | {what}! I've been in costume since DAWN!
+sp.say: I've got a mask ON! My secret identity's SAFE! It smells like CUCUMBER! | Do my nails match my BOOTS? Do my toes match my NAILS?
+mr.in: {other}! What HAPPENED here?! Was there a STRUGGLE? ...It's always like this? RESPECT! | Never fear, {other}! CLEANING POWERS! (crash) ...That was already broken!
+mr.ow: They left! Was it the banana peel? I use that for TRAINING!
+[zoomies]
+zo.run: SUPER SPEEEEEED! | I'M A PINK BLUR! WHERE ARE THE BRAKES?!
+zo.bed: UP, UP, AND... (boing) ...UP! AND... (boing) | IT'S LIKE FLYING, BUT WITH A BED IN IT!
+zo.puff: Power... low... cookie... levels... critical... | I ran into every wall. All four. They're FINE.
+zo.see: {other} has SUPER SPEED! Since WHEN?! | GO, {other}! ...Should I be chasing them? Is this a CHASE?
+dn.on: The hero is OUT. (I'm in. I'm drawing. I need to get the boots RIGHT.) | Secret identity day! It's called a "nap"!
+dn.you: YOU can always come in! You've got the secret KNOCK! There isn't one! That's how I KNOW it's you!
+sc.teeth: Fighting PLAQUE! The tiniest villain! | (she's posing at the mirror, with foam) Behold! The RABID AVENGER!
+sc.clean: SPLASH! Clean hero, clean CONSCIENCE! | There's glitter in my ears. I don't OWN glitter.
+sc.hair: Left bun! Right bun! ...They're not even! ...Left bun! | Bow's ON! Suit's UP! Buns are GO!
+sh.cream: Hero feet work HARD! They hit the ground a LOT!
+sc.lotion: Ooh! It smells like VICTORY! And coconut!
+bl.toss: Farewell, {item}! You served the CITY! | I'm retiring the {item}! There should be a STATUE! ...There shouldn't! It's a wrapper!
+[rows]
+tastes: hate | hate | castle | bell pink_wool banner cake jukebox painting | pink_dye paper cookie feather string pink_tulip
+treats: cookie*6 pink_dye*4 paper*6 apple*4 | golden_apple*1 firework_rocket*8 bm:token*1
+furnish: pink_wool pink_carpet white_wool yellow_wool pink_bed bell red_banner pink_stained_glass | cookie paper clock spyglass pink_tulip firework_rocket | match donkey_kong wanderer changing kebab | wither skull_and_roses wasteland

@@ -10,7 +10,7 @@ GOLD, DIA, NETH = ('#3a2806', '#c8962a', '#ffe08a'), ('#06323a', '#1a9aa0', '#a8
 dust = lambda r, g, b, s=1.0: f'minecraft:dust{{color:[{r},{g},{b}],scale:{s}}}'
 P8 = '@a[distance=..8,gamemode=!spectator]'
 _P = lambda p, n=24, s=0.4, h=0.7, v=0.03: f'{p} ~ ~1 ~ {s} {h} {s} {v} {n}'
-ORDER6 = ('emerson', 'axel', 'gameboy', 'aristo', 'axiom', 'patch')
+ORDER6 = ('emerson', 'axel', 'gameboy', 'aristo', 'axiom', 'patch', 'allie', 'steve')       # (5.7: Allie Avenger, who comes to look after your first open-air venue; Steve, for whoever asks where he is)
 PHASE6 = {w: f'phase{304 + i}' for i, w in enumerate(ORDER6)}
 
 
@@ -64,11 +64,28 @@ SPEC6 = {
                  'House the Gem of Chaos with the Gem of Creativity, and leave a few worn-out things in a chest.', '"New bits! ALL new bits! I\'m a TEACUP!"',
                  ('Shrapnel', 'hits the monster as about thirty separate things, and puts itself back together behind it', 'behind', [_P('minecraft:crit', 30)], [dust(1.0, 0.89, 0.48, 1.0) + ' ^ ^1 ^-1 0.3 0.3 0.3 0 3'], [_P('minecraft:crit', 40), _P(dust(0.6, 0.36, 0.88, 1.3), 30)], 'minecraft:block.amethyst_block.break', 'minecraft:block.amethyst_cluster.break'),
                  ('Knocked Off a Shelf', (('luck', 0), ('speed', 0)), '"He pushed me off the TABLE! I landed in a new shape! AGAIN!"', '(Henry pushes it off things, for its own good)'), ('Loose Thread', (('regeneration', 1),), '"She\'s got my string! That\'s holding my arm on! ...Oh, it wasn\'t."', '(Nia has one of its threads and will not be giving it back)')),
+    'allie': row('Shiny Golden Age', 'Allie Avenger', 'her', '#ff8ac8', '#fff0f8', 'zx', 'zy', 310, 'hero_beeper', 'al_', 'Suit', ('Night Patrol', ('#1a1c3a', '#3a3c7a', '#8ad0ff')), ('Leaf Guard', ('#1c3a1e', '#3a7a3a', '#ffd24a')), ('Bubblegum', ('#7a1f58', '#ff8ac8', '#fff0f8')), ('blue', 'green', 'pink'),
+                 'her suit', 'Rainbow standard', 3930, ('Power of Love', '#ff6ab0', 1.1, 0.7, dust(1.0, 0.42, 0.7, 0.9), ['particle minecraft:heart ~ ~1.5 ~ 0.4 0.2 0.4 0 1', f'particle {dust(1.0, 0.89, 0.3, 0.8)} ~ ~1 ~ 0.5 0.5 0.5 0 2']), ('head', 'al_head', 'body', 'al_body'),
+                 [dust(1.0, 0.42, 0.7, 0.9) + ' ~ ~1.2 ~ 0.4 0.5 0.4 0 2', dust(1.0, 0.89, 0.3, 0.9) + ' ~ ~0.9 ~ 0.4 0.5 0.4 0 2'], ('Speed and Resistance', ('speed', 'resistance')), [('pink_dye', 32), ('sugar', 64), ('amethyst_shard', 32), ('diamond', 4), ('heartstone', 4)],
+                 ('Up, Up and Oops', 'she takes off, forgets how to land, and comes down heart first: 16 to monsters round her, slowed; you, Resistance and Absorption', (16, 6), 0, 'slowness 5 2', ['resistance 10 0', 'absorption 30 1'], 'minecraft:heart', 'minecraft:entity.firework_rocket.large_blast'),
+                 'Set up your first open-air venue: a market stall, a stage or a town square. The citizens will need protecting.', '"I\'m trying something new today! It\'s GOLD! I look like a TROPHY! For FALLING!"',
+                 ('Heart First', 'trips over her own cape, and goes straight through the monster', 'behind', [_P('minecraft:heart', 8), _P(dust(1.0, 0.42, 0.7, 1.2), 24)], ['minecraft:heart ^ ^1 ^-1 0.3 0.3 0.3 0 1'], [_P('minecraft:crit', 40), _P(dust(1.0, 0.89, 0.3, 1.3), 30)], 'minecraft:entity.breeze.jump', 'minecraft:entity.player.attack.crit'),
+                 ('Sidekick', (('speed', 0), ('luck', 0)), '"He\'s my SIDEKICK! He\'s asleep! He\'s SAVING HIS STRENGTH!"', '(Henry wears her bow for a while, with dignity)'), ('Rescued from a Tree', (('regeneration', 1),), '"I saved the kitty from the tree! Then the kitty saved ME from the tree!"', '(Nia pats the star on her earring)')),
+    'steve': row('Shiny Gold Steve', 'Steve', 'him', '#3ac0c0', '#e8fcfc', 'zv', 'zw', 311, 'grass_block_steve', 'sv_', 'Shirt', ('Red Shirt', ('#4a1414', '#b02a2a', '#ff8a7a')), ('Green Shirt', ('#143a1c', '#2a8a3a', '#9af08a')), ('Black Shirt', ('#101014', '#2a2a32', '#8a8a9a')), ('red', 'green', 'black'),
+                 'his shirt', 'Cyan, as ever', 3960, ('Enchanted', '#a06af0', 1.1, 0.7, dust(0.63, 0.42, 0.94, 0.9), ['particle minecraft:enchant ~ ~1.4 ~ 0.4 0.5 0.4 0.4 3', f'particle {dust(0.63, 0.42, 0.94, 0.8)} ~ ~1 ~ 0.4 0.5 0.4 0 2']), ('head', 'sv_head', 'body', 'sv_body'),
+                 ['minecraft:enchant ~ ~1.4 ~ 0.4 0.5 0.4 0.4 3', dust(0.24, 0.75, 0.75, 0.9) + ' ~ ~0.9 ~ 0.4 0.5 0.4 0 2'], ('Haste and Strength', ('haste', 'strength')), [('cobblestone', 64), ('iron_ingot', 32), ('bread', 32), ('diamond', 4), ('heartstone', 4)],
+                 ('Full Diamond', 'he jumps, and everything after that is a critical hit: 16 to monsters round him, slowed; you, Haste II and Strength', (16, 6), 0, 'slowness 5 2', ['haste 10 1', 'strength 10 0'], 'minecraft:crit', 'minecraft:entity.player.attack.crit'),
+                 'Ask for him, out loud: "Where\'s Steve?"', '"new skin"',
+                 ('Jump Crit', 'jumps, and comes down on it exactly right', 'above', [_P('minecraft:cloud', 12)], ['minecraft:crit ^ ^1 ^-1 0.3 0.3 0.3 0 3'], [_P('minecraft:crit', 60), _P('minecraft:enchanted_hit', 30)], 'minecraft:entity.player.attack.sweep', 'minecraft:entity.player.attack.crit'),
+                 ('Tamed It', (('speed', 0), ('strength', 0)), '"i gave him a fish"', '(Henry sits on his chest, so that it won\'t open)'), ('No Creepers', (('regeneration', 0), ('resistance', 0)), '"cat means no creepers"', '(Nia follows him from block to block)')),
 }
 
 # ------------------------------------------------------------------------------------------------ the art: the drawn looks (1, 2, and Axiom's 3), the faces for each mood
 KING = {'happy': 'happy', 'surprised': 'shout', 'hurt': 'hurt', 'sleepy': 'blink', 'blink': 'blink', 'squint': 'happy', 'serious': 'pout'}
 GENT_G = {**{p: 'head' for p in ('head',)}, **{p: 'body' for p in ('body', 'armr', 'arml', 'forer', 'forel', 'cape', 'weapon', 'hip', 'glass', 'tab', 'train')}, 'legr': 'leg', 'legl': 'leg'}
+
+
+BIG = 1.75
 
 
 def art(w):
@@ -81,7 +98,16 @@ def art(w):
         A = Art(w, R, KING, wear, drop=('_sh',) + dr, drawn={1: dr[0], 2: dr[1]}, gild=wear, shiny=('_sh', {'emerson': '#b8a8e0', 'axel': '#f4c83a', 'aristo': '#ff5a8a'}[w], {'emerson': 'purple', 'axel': 'yellow', 'aristo': 'pink'}[w]), doll_groups={p: g for p, g in GENT_G.items() if p in R.PARTS})
     elif w == 'gameboy': A = Art(w, YA.R, {'happy': 'happy', 'surprised': 'wow', 'hurt': 'hurt', 'sleepy': 'sleepy', 'blink': 'blink', 'squint': 'happy', 'serious': 'fierce'}, ('case', 'case2', 'edge'), drop=('_sh', '_clear', '_teal'), drawn={1: '_clear', 2: '_teal'}, shiny=('_sh', '#f2cc50', 'yellow'), doll_groups=YA.DOLL_GROUPS)
     elif w == 'axiom': A = Art(w, XA.R, {'happy': 'happy', 'surprised': 'surprised', 'hurt': 'hurt', 'sleepy': 'sleepy', 'blink': 'blink', 'squint': 'happy', 'serious': 'serious'}, ('bl', 'bl2', 'leaf', 'x'), drop=('_sh', '_cu', '_em', '_am'), drawn={1: '_cu', 2: '_em', 3: '_am'}, shiny=('_sh', '#f8f0d0', 'white'), doll_groups=XA.DOLL_GROUPS)
+    elif w == 'allie':
+        import allie_art as LA
+        wear = [t for t in ('coat', 'coat2', 'cape', 'cape2', 'shorts', 'band', 'boot', 'boot2') if t in base(LA.ALLIE)]
+        A = Art(w, LA.ALLIE, KING, wear, drop=('_sh', '_night', '_leaf'), drawn={1: '_night', 2: '_leaf'}, gild=wear, shiny=('_sh', '#ffd23c', 'yellow'), doll_groups={p: g for p, g in GENT_G.items() if p in LA.ALLIE.PARTS})
+    elif w == 'steve':
+        import steve_art as SA
+        A = Art(w, SA.R, {'happy': 'happy', 'surprised': 'hurt', 'hurt': 'hurt', 'sleepy': 'blink', 'blink': 'blink', 'squint': 'happy', 'serious': 'blink'}, ('top',), drop=tuple(SA.R._skins), drawn={1: '_red', 2: '_grn', 3: '_blk'}, gild=('top',), shiny=('_sh', '#ffd23c', 'yellow'), doll_groups={p: g for p, g in GENT_G.items() if p in SA.R.PARTS})
     else: A = Art(w, PA.R, {'happy': 'happy', 'surprised': 'wow', 'hurt': 'hurt', 'sleepy': 'sleepy', 'blink': 'blink', 'squint': 'grin', 'serious': 'grin'}, ('cr', 'cr2', 'red', 'blue', 'yel', 'grn'), drop=('_sh', '_rose', '_frost'), drawn={1: '_rose', 2: '_frost'}, shiny=('_sh', '#f4f2fa', 'white'))
+    if w == 'axiom':                                                 # (5.7, the owner: "Axiom should be a larger follower (with a companion size for his current size)")
+        A.RIG_SCALE = round(A.RIG_SCALE * BIG, 4); A.FIT = tuple(round(v * BIG, 3) for v in A.FIT)
     A.NO_LOOK = ()
     return A
 
@@ -171,6 +197,32 @@ ME = {
         frame=[snd('block.amethyst_block.chime', .8, 1.4), px(SEAM, .2, .2, .1, 0, 14)], framesay='"The frame\'s crooked! I LOVE it!"',
         bender=('Fetch (Assembly Required)', 'the stick is part of it', [('speed', 0), ('luck', 0)], '(brings back the stick. The stick is Patch\'s arm.)', '"You FOUND it! Best dog! Throw it again! Throw ME again!"', '(it gives Bender a leg to hold for a minute)', '(holds it very, very gently)'),
         capshun=('Exploded Diagram', 'he numbers all the parts', [('haste', 0), ('luck', 0)], '[Mr. Capshun narrates: "Part seventeen was a spoon. Nobody had ordered a spoon."]', '"I\'m FORTY-ONE things! That\'s so many THINGS!"', '(it signs his drawing by falling on it)', '[Mr. Capshun narrates: "It was, he had to admit, an improvement."]')),
+    'allie': dict(menu=3950, hp=48, attrs=dict(armor=8, attack_damage=6, movement_speed=.37, follow_range=32, step_height=1.1), scale=.88, title='The Hero Beeper',
+        lore=['A pink heart on a clip. It beeps when somebody needs her.', 'It also beeps when she sits on hers.'], last='"Never fear! I\'m only UPSIDE DOWN!"', ways='Punches, a twirl, a beam from the heart, and a very big finish.',
+        quips=['"Have no fear, citizen! Allie Avenger is... ow. Is HERE!"', '"I patrolled the whole street! It\'s a short street! I did it nine times!"', '(she strikes a pose. Her cape goes over her head)', '"My weakness? Stairs. Don\'t tell the villains about STAIRS."', '"I can fly! It\'s mostly DOWN, but I can fly!"'],
+        hello=('(Allie bounces back over, and overshoots)', '(something pink comes down out of the sky, bounces twice, and salutes) "I MEANT that!"', '"I\'ll be on the rooftops! Probably stuck!"'), sit=('"UP! Justice doesn\'t sit! ...It did for a bit!"', '(she sits down all at once, boots out, and beams)'), faint='"Tell the citizens... I tripped... HEROICALLY..."', no='"I\'m on another case, citizen! But call if there\'s a CAT in a TREE!"',
+        powers=[('Star Punch', 'a foe within 3: a proper hero\'s punch - 6, and knocked back'), ('Cape Twirl', 'two foes within 3, every 9 s: round and round, on purpose - 5 to all, slowed'), ('Heart Beam', 'a foe 3-10 off, every 7 s: straight from the brooch - 7, and it\'s too touched to hit hard'), ('Never Fear', 'you hurt, every 25 s: a cookie from the belt - Regeneration II and Absorption'), ('The Big Finish', 'charged, every 30 s: she jumps, and lands on everybody within 6 - 9, and slowed')],
+        intro=' - the town\'s own superhero. Nobody asked her. She heard that there were citizens. ', introline='"This looks like a nice town! It needs a HERO! It\'s got one now! It\'s ME!"', burst=['particle minecraft:heart ~ ~1.2 ~ 0.6 0.5 0.6 0 8', px(dust(1.0, 0.42, 0.7, 1.2), 1, .6, .9, 0, 30)], fade=snd('entity.firework_rocket.launch', .7, 1.4), extra=[snd('entity.firework_rocket.twinkle', .8, 1.4), snd('block.note_block.bell', .7, 1.6)],
+        adv=('Never Fear!', 'Set up your first open-air venue'), doll='A doll of Allie Avenger - two buns, one bow, and boots too big for her.', dollfx=('minecraft:heart', 'minecraft:block.note_block.bell', 'minecraft:poof'),
+        k=dict(melee=dict(st=7, x=12, at=5, cd=34, reach=3, go=[snd('entity.player.attack.sweep', .7, 1.4)]), crowd=dict(st=11, x=18, at=7, cd=180, r=3, n=2, go=[snd('item.armor.equip_leather', 1, 1.4)]), ranged=dict(st=8, x=18, at=8, cd=140, near=3, far=10, go=[snd('block.beacon.power_select', .7, 1.8)]), charged=dict(st=12, x=26, at=9, cd=600, r=6, go=[snd('entity.firework_rocket.launch', 1, 1)]), support=dict(st=13, x=20, at=10, cd=500, go=[snd('entity.generic.eat', .7, 1.3)])),
+        b=dict(melee=(6, 3.4, ['data modify entity @s Motion[1] set value 0.3d'], [px(dust(1.0, 0.89, 0.3, 1.2), 1, .5, .3, 0, 12)], ('minecraft:crit', 'entity.player.attack.knockback')), crowd=(5, 3.4, ['effect give @s minecraft:slowness 4 1'], [px(dust(1.0, 0.42, 0.7, 1.2), .8, 1.7, .6, 0, 40), 'particle minecraft:heart ~ ~1 ~ 1.4 0.5 1.4 0 6'], ('minecraft:crit', 'entity.player.attack.sweep')), ranged=(7, 10.5, ['effect give @s minecraft:weakness 6 1'], [], ('minecraft:heart', 'block.amethyst_block.resonate')), charged=(9, 6.2, ['effect give @s minecraft:slowness 5 3'], [px(dust(1.0, 0.42, 0.7, 1.4), .6, 3, .5, 0, 90), 'particle minecraft:heart ~ ~1 ~ 2.6 0.8 2.6 0 16', 'particle minecraft:firework ~ ~0.6 ~ 0.3 0.3 0.3 0.3 50'], ('minecraft:crit', 'item.mace.smash_ground'))),
+        support=(['regeneration 6 1', 'absorption 10 0'], ['particle minecraft:heart ~ ~1.3 ~ 0.4 0.3 0.4 0 5'], '"Never fear! COOKIE!"'), poses=dict(melee=('swing_up', 'swing'), crowd=('slam_up', 'slam'), ranged=('cast_up', 'cast'), charged=('great_up', 'great'), support=('cast_up', 'happy')),
+        frame=[snd('block.note_block.bell', .7, 1.6), 'particle minecraft:heart ~ ~ ~ 0.2 0.2 0.2 0 2'], framesay='"I\'m in a FRAME! Like a WANTED poster! But GOOD!"',
+        bender=('Hero and Hound', 'he\'s got a cape now', [('speed', 0), ('resistance', 0)], '(he\'s wearing her spare cape. He knows)', '"BENDER! To the... where are we going? BENDER KNOWS!"', '(she gives him a badge. It\'s a cookie)', '(he eats the badge)'),
+        capshun=('Issue Number One', 'he draws her very own comic', [('luck', 0), ('speed', 0)], '[Mr. Capshun narrates: "Panel one: she leaps. Panel two: a wall."]', '"Can the wall be a VILLAIN? A WALL villain?"', '(she poses. She holds it. She falls over)', '[Mr. Capshun narrates: "It sold out. He\'d made one."]')),
+    'steve': dict(menu=3980, hp=40, attrs=dict(armor=4, attack_damage=6, movement_speed=.34, follow_range=32, step_height=1.1), scale=.95, title='Steve\'s Block',
+        lore=['One block of grass, from wherever he started.', 'He\'d like it back. He won\'t say so.'], last='"hey"', ways='Swords, shields, armor, fishing and mining: whatever you hand him.',
+        quips=['"found some dirt"', '"i have a bed if you need it"', '(he punches a tree, out of habit)', '"never dig straight down"', '"nice house. mine is cobble"'],
+        hello=('(Steve walks back over, jumping the whole way)', '(there\'s nobody there; and then there\'s Steve) "hey"', '"ok bye"'), sit=('"ok"', '(he sits down. He looks at a block)'), faint='"rip"', no='"i\'m with somebody"',
+        powers=[('Sword', 'a foe within 3: a good clean swing - 6, more with a better sword'), ('Sweeping Edge', 'two foes within 3, every 8 s: 5 to all of them, knocked back'), ('Fishing Rod', 'a foe 3-9 off, every 8 s: hooked, and pulled in - 4'), ('Golden Apple', 'you hurt, every 25 s: he always has one - Regeneration II and Absorption'), ('Everything at Once', 'charged, every 30 s: he jumps, and hits every monster within 5 on the way down - 9')],
+        intro=' - Steve. You asked where he was, and he was right here. ', introline='"hey"', burst=[px('minecraft:block{block_state:"minecraft:grass_block"}', 1, .4, .7, 0, 30), px('minecraft:poof', 1, .3, .6, .02, 10)], fade=snd('block.grass.break', .8, 1), extra=[snd('block.grass.place', 1, 1), snd('entity.experience_orb.pickup', .5, 1)],
+        adv=('Where\'s Steve?', 'Ask for him'), doll='A doll of Steve - it\'s a good likeness. He\'s mostly squares.', dollfx=('minecraft:happy_villager', 'minecraft:block.grass.break', 'minecraft:poof'),
+        k=dict(melee=dict(st=7, x=10, at=4, cd=26, reach=3, go=[snd('entity.player.attack.sweep', .7, 1)]), crowd=dict(st=11, x=16, at=6, cd=160, r=3, n=2, go=[snd('entity.player.attack.sweep', 1, .8)]), ranged=dict(st=8, x=18, at=8, cd=160, near=3, far=9, go=[snd('entity.fishing_bobber.throw', .8, 1)]), charged=dict(st=12, x=26, at=9, cd=600, r=5, go=[snd('entity.player.attack.strong', 1, .8)]), support=dict(st=13, x=20, at=10, cd=500, go=[snd('entity.generic.eat', .8, 1)])),
+        b=dict(melee=(6, 3.4, [], [px('minecraft:sweep_attack', 1.1, .3, .1, 0, 1)], ('minecraft:crit', 'entity.player.attack.strong')), crowd=(5, 3.4, ['data modify entity @s Motion[1] set value 0.3d'], [px('minecraft:sweep_attack', 1, .9, .1, 0, 4)], ('minecraft:crit', 'entity.player.attack.sweep')), ranged=(4, 9.5, ['PULL'], ['LINE minecraft:fishing'], ('minecraft:crit', 'entity.fishing_bobber.retrieve')), charged=(9, 5.2, ['effect give @s minecraft:slowness 4 2'], [px('minecraft:crit', 1, 2.2, .5, .1, 60), px('minecraft:enchanted_hit', 1, 2.2, .5, .1, 40)], ('minecraft:crit', 'entity.player.attack.crit'))),
+        support=(['regeneration 6 1', 'absorption 10 1'], [px('minecraft:happy_villager', 1, .4, .5, 0, 10)], '"gapple"'), poses=dict(melee=('swing_up', 'swing'), crowd=('slam_up', 'slam'), ranged=('cast_up', 'cast'), charged=('great_up', 'great'), support=('cast_up', 'happy')),
+        frame=[snd('block.grass.place', .8, 1), px('minecraft:happy_villager', .2, .2, .1, 0, 5)], framesay='"nice frame"',
+        bender=('A Wolf', 'he has a bone. He always has a bone', [('speed', 0), ('strength', 0)], '(sits. Stands. Sits. Stands)', '"good dog"', '(he gives him a bone)', '(there are hearts)'),
+        capshun=('Sixty-Four Pixels', 'it doesn\'t take him very long', [('haste', 0), ('luck', 0)], '[Mr. Capshun narrates: "He drew a square. He was finished."]', '"looks like me"', '(he hangs it on a cobblestone wall)', '[Mr. Capshun narrates: "It was, he felt, his most accurate work."]')),
 }
 ICON = {     # (12 x 12, ten colors at most: the pack's icons are drawn a dot at a time)
     'emerson': (['....aaaa....', '...abbbba...', '...abcbba...', '..dabbbbad..', '.ddeaaaaedd.', '.de......ed.', '.de......ed.', '.de......ed.', '.dee....eed.', '..deeeeeed..', '...dddddd...'], {'a': '#1a5a6a', 'b': '#3ad0c8', 'c': '#e0fffa', 'd': '#8a94a8', 'e': '#e4eaf4'}),
@@ -179,6 +231,8 @@ ICON = {     # (12 x 12, ten colors at most: the pack's icons are drawn a dot at
     'aristo': (['.aaaaaaaa...', 'abrrrrrrba..', 'abrrrrrrba..', 'abbrrrrbba..', '.abbbbbba...', '..aabbaa....', '....ab......', '....ab......', '...aabb.....', '..aabbbba...', '..aaaaaaa...'], {'a': '#a8701a', 'b': '#f0c040', 'r': '#a8203a'}),
     'axiom': (['.....g......', '....g.g.....', '.....g......', 'ab.......ba.', '.abb...bba..', '..abbcbba...', '...bcecb....', '..abbcbba...', '.abb...bba..', 'ab.......ba.'], {'a': '#143a78', 'b': '#4a92e0', 'c': '#bcd8f4', 'e': '#ffffff', 'g': '#8a94a8'}),
     'patch': (['........bb..', '.......bcb..', '......bcb...', '....bbcb....', '...bccb.....', '....bcb.....', '.....bccb...', '....bbcb....', '...bcb......', '..bcb.......', '..bb........'], {'b': '#c8861a', 'c': '#ffe88a'}),
+    'allie': (['............', '.pp...pp....', 'phhp.phhpg..', 'phwhphhhpgg.', 'phhhhhhhpgg.', '.phhhhhpdg..', '..phhhpdgg..', '...phpdgg...', '....pdgg....', '.....gg.....'], {'p': '#a8205a', 'h': '#ff6ab0', 'w': '#ffffff', 'd': '#8a6a1a', 'g': '#f0c040'}),
+    'steve': (['....aabb....', '..aabbbbaa..', '.abbabbbbab.', 'gaabbbbabagd', 'eggaabbaggfd', 'eeegaaggfffd', 'exeegggffxfd', 'eeexegfxfffd', '.eeeegfffff.', '...eegfff...', '.....gf.....'], {'a': '#3f8a34', 'b': '#7ad05a', 'g': '#5a3a22', 'e': '#8a5c3a', 'f': '#6a4428', 'd': '#4a2e1a', 'x': '#a87a50'}),
 }
 
 
@@ -188,7 +242,7 @@ def make(w):
     from items import item, T, TOTEM
     from useitem import hold
     import fol5, fol5art, fol5wire as W5, rigpet as RP, rigface as RF2, phase235 as P235, phase226 as P226
-    s, m, A0 = SPEC6[w], ME[w], fol5art.get(w); COL, LINE, ITEM, pfx, ab, NAME = s['COL'], s['LINE'], s['item'], s['pfx'], s['ab'], s['NAME']; he = {'him': 'he', 'it': 'it'}[s['pron']]; his = {'him': 'his', 'it': 'its'}[s['pron']]
+    s, m, A0 = SPEC6[w], ME[w], fol5art.get(w); COL, LINE, ITEM, pfx, ab, NAME = s['COL'], s['LINE'], s['item'], s['pfx'], s['ab'], s['NAME']; he = {'him': 'he', 'it': 'it', 'her': 'she'}[s['pron']]; his = {'him': 'his', 'it': 'its', 'her': 'her'}[s['pron']]
     item(ITEM, TOTEM, m['title'], COL, m['lore'] + [(f'Use: call {NAME} (again: call {s["pron"]} over).', 'blue'), (f'Sneak + use: {his} menu.', 'blue'), (m['ways'], 'blue'), (f'If {he} faints: 2 minutes before {he} can return.', 'gray'), (m['last'], 'dark_gray')], model=f'bm:{ITEM}', stack=1, cat='magic', glint=True, comps=hold('none'), tier=3)
     P = m['poses']; act = lambda k, t1, t2: (None, [(0, P[k][0]), (t1, P[k][1]), (t2, 'idle_a')])
 
@@ -196,7 +250,8 @@ def make(w):
         A = RF2.art(A0)
         MENU, PET_HP, PET_CD = m['menu'], m['hp'], 120
         FACE = dict(A0.FACE_MAP)
-        ATTRS = m['attrs']; SCALE, HIT = m['scale'], W5.hit(A0)
+        ATTRS = m['attrs']; SCALE, HIT = round(m['scale'] * (BIG if w == 'axiom' else 1), 3), W5.hit(A0)
+        if w == 'axiom': BOX_FIT, BUTTONS = True, ((6, 'Companion size: On / Off', 'On: about as tall as you are. Off: its own size, about three blocks.', f'{pfx}/csz/toggle'),)
         CYCLE = W5.cycle(A0, (260, [(0, 'idle_a'), (90, 'idle_b'), (120, 'idle_a'), (190, 'idle_c'), (230, 'idle_a')]), (120, [(0, 'sit_a'), (70, 'sit_a2')]), (None, [(0, 'happy'), (16, 'idle_a')]), {7: act('melee', 7, 12), 11: act('crowd', 10, 18), 8: act('ranged', 9, 22 if w == 'gameboy' else 16), 12: act('charged', 14, 24) if w != 'axiom' else (None, [(0, 'guns_out'), (6, 'guns_up'), *((14 + i * 3, 'guns_b' if i % 2 else 'guns_a') for i in range(16)), (64, 'guns_all'), (70, 'guns_hot'), (86, 'idle_a')]), 13: act('support', 8, 18)}, wp=16 if w in ('emerson', 'axiom') else 12, rp_=10 if w == 'axiom' else 8)
         DUR = {**P235._DUR, 'idle_a': 14, 'idle_b': 14, 'idle_c': 14, 'sit_a': 10, 'sit_a2': 20, 'sit_b': 12, 'sit_b2': 30, **{f'walk_{i}': 4 if w in ('emerson', 'axiom') else 3 for i in range(4)}, **{f'run_{i}': 3 if w == 'axiom' else 2 for i in range(4)}, **{P[k][0]: 6 for k in P}, **{P[k][1]: 3 for k in P}, 'happy': 5, 'alert': 6,
                **({'guns_out': 5, 'guns_up': 7, 'guns_a': 1, 'guns_b': 1, 'guns_all': 1, 'guns_hot': 6} if w == 'axiom' else {}), **({k: 1 for k in ('munch', 'blocks', 'blocks_up', 'ship', 'ship2', 'invade', 'invade2', 'shroom', 'shroom2', 'press')} if w == 'gameboy' else {'apart': 2, 'together': 4} if w == 'patch' else {})}
@@ -225,7 +280,7 @@ def make(w):
                     last = i == 16; q = i % 2
                     fn(f'{pfx}/charged{i + 1 if i else ""}', ['tag @e[tag=bm.xjgun] remove bm.xjgun', f'tag {near},sort=random,limit=1] add bm.xjgun', f'execute if entity {one} facing entity {one} feet run rotate @s ~ 0'] + X.hit(8 if last else 3)
                        + ([f'execute at {one} as @e[{foe},distance=..3.5] at @s run function bm:{pfx}/chargeded', f'execute at {one} run particle minecraft:explosion ~ ~0.8 ~ 0.6 0.4 0.6 0 3', f'execute at {one} run particle minecraft:electric_spark ~ ~1 ~ 1.4 0.8 1.4 0.4 70'] if last else [f'execute as {one} at @s run function bm:{pfx}/shot'])
-                       + [f'execute rotated ~ 0 positioned ^{x} ^1.75 ^1.1 facing entity {one} eyes run function bm:{pfx}/tracer{q if not last else 1}' for x in ((.62, -.62) if last else ((-.62, .62)[q],))]
+                       + [f'execute rotated ~ 0 positioned ^{x} ^3.0625 ^1.925 facing entity {one} eyes run function bm:{pfx}/tracer{q if not last else 1}' for x in ((1.085, -1.085) if last else ((-1.085, 1.085)[q],))]
                        + ([snd('entity.generic.explode', .8, 1.3), snd('entity.warden.sonic_boom', .35, 1.8), snd('block.fire.extinguish', .5, .7)] if last else [snd('entity.firework_rocket.blast', .55, (1.5, 1.75)[q]), snd('entity.blaze.shoot', .22, (1.7, 1.9)[q])]) + (['tag @e[tag=bm.xjgun] remove bm.xjgun'] if last else []) + X.end)
                 for q in (0, 1): fn(f'{pfx}/tracer{q}', [f'particle minecraft:flash{{color:-1}} ~ ~ ~ 0 0 0 0 1' if False else f'particle minecraft:electric_spark ~ ~ ~ 0.08 0.08 0.08 0.15 5'] + [f'execute positioned ^ ^ ^{d * .8:.1f} unless entity @e[tag=bm.xjgun,distance=..0.7] run particle {col[q]} ~ ~ ~ 0.02 0.02 0.02 0 1' for d in range(1, 17)])
                 fn(f'{pfx}/shot', [f'function bm:{pfx}/hurt', 'particle minecraft:electric_spark ~ ~1 ~ 0.2 0.3 0.2 0.25 8', 'particle minecraft:crit ~ ~1 ~ 0.2 0.3 0.2 0.2 5', 'effect give @s minecraft:slowness 1 1 true'])
@@ -252,6 +307,14 @@ def make(w):
     def generate(G):
         frame = dict(models=[], click=m['frame'] + ['execute as @p[distance=..7] run ' + G.title('@s', 'actionbar', [T(f'{NAME}: ', COL, bold=True), T(m['framesay'], LINE)])], tick=[f'execute if predicate {{condition:"minecraft:random_chance",chance:0.12}} run {l}' for l in m['frame'] if l.startswith('particle')])
         W5.build(C, G, _abilities, _encounter, sitb=(200, [(0, 'sit_b'), (100, 'sit_b2')]), frame=frame)
+        if w == 'axiom':                                             # (as phase269's: its rig twinned at the size it was at first, its host and click box with it; its owner's choice, kept)
+            import compsize as CSZ
+            say = lambda t: G.title('@s', 'actionbar', [T('Axiom: ', COL, bold=True), T(t, LINE)]); small = tuple(round(v / BIG, 2) for v in C.HIT)
+            CSZ.build(G, pfx, 'bm.xjcs', 'bm.xjcz', f'bm.{s["q"]}s', C.SCALE, m['scale'], say('"FOLDING. DOORS: NOW POSSIBLE." (Companion size: On)'), say('"UNFOLDING. STAND BACK. FURTHER." (Companion size: Off)'), hit=(f'bm.{ab}hit', C.HIT, small))
+            CSZ.LATE.append((pfx, round(1 / BIG, 4), 'bm.xjcz', tuple(f'{pfx}/charged{i + 1 if i else ""}' for i in range(17))))
+            L_ = G.FUNCS[f'{pfx}/tick']; assert L_[0] == 'scoreboard players operation #me bm.pid = @s bm.pid', L_[0]
+            L_[1:1] = CSZ.sync(pfx, 'bm.xjcs', 'bm.xjcz', f'bm.{s["q"]}s', C.SCALE, m['scale'])
+            G.fn(f'{pfx}/box_fit', [f'execute if entity @s[tag=bm.xjcz] run function bm:{pfx}/box/small']); G.fn(f'{pfx}/box/small', CSZ.resize(f'bm.{ab}hit', *small))
         G.fn(f'admin/{w}_reset', [f'tag @s remove bm.{ab}met', f'clear @s *[minecraft:custom_data~{{bm:"{ITEM}"}}]', G.title('@s', 'actionbar', T(f'{NAME} has not met you yet.', COL))])
 
     def _icon():

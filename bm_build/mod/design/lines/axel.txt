@@ -1,0 +1,450 @@
+[abode]
+sc.cook: Pumpkin soup! The pot IS the pumpkin! No washing up! | It's just apples and heat. That's the whole secret. Apples and heat!
+sz.grow: It got BIGGER! I could fit a hay bale in here! I could fit SIX! | Oh wow. I could have people over. All the people!
+sz.shrink: Snug! Like a squirrel's place! | It's smaller, but my stuff's closer. I'm fine with this!
+sc.lift: Pumpkin squats! You hold a pumpkin, and you squat. That's it. | Hup! That's nothing. You should see me at hay season.
+[accessories]
+ac.on: Ooh! Does it come in orange? | I love it! I'm never taking it off! Except for baths!
+[away]
+hm.wake: Mm... is it harvest? ...It's YOU! Hi! | Five more leaves... minutes. I said minutes.
+hm.back: You're back! You're back! I made cider! | Hi! Hi! How was it? Sit! Tell me everything!
+aw.1: Helloooo? Is there a bird? Are we looking at a bird? | You've got a leaf on you. That's me. Sorry.
+aw.2: Okay, that's a really long time. Do you want a snack? Blink if you want a snack. | I'll just stand here too, then. In solidarity.
+aw.poke: Boop. With a leaf. | Tag! ...You're it! ...You're still it!
+aw.food: Pie? It's right here. It's right under your nose. Smell that? | I'm going to put it in your hand and close your fingers, okay?
+aw.throw: Acorn! Sorry! Had to check! | Leaf attack! Fwoosh!
+aw.back: There you are! I was about to rake you! | You're back! Did you go somewhere good in there?
+th.snow: BRRR! Okay! Okay! I've got a whole pile of leaves and I know how to use it! | Right in the scarf!
+th.egg: That's an egg! In my HAIR! | Omelette attack!
+th.ice: OW! Cold! COLD! It's down my back! | You wouldn't do that to a king! ...You would!
+go.web: Ack! It's in my crown! Get it off, get it off! | Spiders love me. I don't know why. I'm mostly leaf.
+go.sand: Something's got my foot! Something's got BOTH my feet! | It's sad, this sand. Can sand be sad?
+bc.off: It isn't on? Can I be the one who lights it? | We've got one at home, but it's a really big pumpkin.
+bc.on: WHOA. That's the biggest lantern I've ever seen! | Do you think that Emma can see this from her place?
+bc.speed: WHEEE! I'm a leaf in a gale! | Can't stop! Don't want to!
+bc.haste: Give me a rake! Give me ANY rake! | I could stack the whole woodpile!
+bc.resist: Bonk me! Go on! Nothing! | I feel like an oak! I'm usually more of a sapling!
+bc.jump: BOING! I can see my HOUSE! | Boing! Crown! Got it! Boing!
+bc.strength: I just picked up the wrong end of a cow. It's fine. The cow's fine. | Pumpkin toss! Record distance! Who's watching?!
+bc.regen: Mmm. It's like cider, but on the inside. | It's like sitting next to a stove. Everywhere.
+[bake]
+bk.go: YES! I brought the good apples! And the backup apples! | Whose turn is it to lick the spoon? It's mine. It's my turn.
+bk.flour: I'm covered! I look like winter! Take it back! | (he claps, and disappears in a cloud)
+bk.wait: Can you smell it yet? I can smell it. I can't. I'm imagining it. | How long now? ...How long NOW?
+bk.done: LOOK at it! It's GOLDEN! | Careful, it's hot! I know because I touched it! Twice!
+[beds]
+bd.day: Nap! Great idea! I'll keep the leaves off you! | Take it! There might be an acorn in there. There's definitely an acorn.
+bd.eve: Sure! I sleep in a pile half the time anyway! | It's really comfy! The blanket's got foxes on it!
+bd.late: Can't sleep? Me neither. Want to go look at the moon? | Hop in. I'll do shadow puppets.
+bd.woke: Wha... oh! Hi! ...Oh. You wanted the... yeah, sure. Night. | I was dreaming about soup. You go ahead. I'll go make soup.
+[belongings]
+sweet_berries: Emergency Snack ~ It's for emergencies. He's had four today.
+feather: From a Really Good Goose ~ They're friends now.
+stick: The Best Stick ~ He'll explain why, if you've got an hour.
+paper: Letter to Emma, Version 9 ~ "Dear Emma, hi, it's Axel, the one with the leaves, no pressure"
+candle: Pumpkin Candle ~ It smells of pie. It's caused disappointment.
+brown_dye: Acorn Collection ~ Every one of them has a name.
+[blasts]
+bl.tnt: That's lit! That's LIT! RUN! | Not the good kind of crackle! NOT THE GOOD KIND!
+bl.boom: My ears are ringing! It's kind of a tune! | Whoa. Is everybody's hair still on?
+bl.creep: It just walked up! And EXPLODED! Who DOES that? | That's my least favorite green thing!
+bl.hurt: Oh no. Oh no oh no. Sit. Here's a leaf. I don't know what the leaf's for. | You're smoking! You're actually SMOKING!
+[brew]
+cf.brew: Cinnamon goes in FIRST. That's the secret. Don't tell anyone. I've told everyone. | It's harvest blend! It's got pumpkin in it! Of course it's got pumpkin in it!
+cf.sip: Aaah. That's a sweater, but on the inside. | Hot hot hot... worth it.
+cf.offer: I made you one! I drew a leaf in the foam! It looks like a squid! | Here! Extra cinnamon! You look like an extra cinnamon person!
+al.try: It says to stir it clockwise. I'm stirring it with a lot of enthusiasm. | Is it supposed to be orange? ...I've made it orange!
+al.boom: Hah! My eyebrows! They're EMBERS! | Okay! So that's not cider! Good to know!
+[bunks]
+b.good: {other} and I stay up talking till we forget what about! | {other} lets me have the window! Best roommate ever!
+b.bad: {other} SWEEPS. I put those leaves there! | I'm not mad at {other}. I'm just being quiet. Very quietly. At them.
+b.claim: Dibs on {thing}! Is that okay? I can un-dibs. | {thing} is mine! I put an acorn on it!
+b.cramped: It's cozy! My elbow's in the hallway, but it's cozy! | We could stack. Has anyone thought about stacking?
+b.company: I'd be so lonely without somebody to say "did you hear that?" to. | A room to myself? I'd just talk to the lamp.
+l.like: That's harvest light! It's all gold! Nobody move! | Perfect! You can see everybody's faces!
+l.not: It's kind of gloomy. Can I hang a pumpkin? I'm going to hang a pumpkin. | Who turned off the afternoon?
+[carry]
+y.up: EMMA! You're CARRYING me! This is the BEST... I mean. This is fine. Normal. | Don't look at my face! It's red from the WIND!
+y.left: That's okay! Go, go! ...She said sorry. Did you hear? She said it to ME. | I'll catch up! I'm really fast in a tailwind!
+[crafts]
+pn.do: It's a tree! ...That one's also a tree! I'm good at trees! | You only need three colors, really. All the warm ones.
+sp.do: Ha! Hya! ...Sorry! Are you okay? ...It's a stand. It's fine. | My council says that I have to practice. My council isn't here, but still.
+dn.bye: Oh! Sorry, {other}! I'll leave a muffin on the step! | Got it! Quiet time! I'm tiptoeing! I'm tiptoeing REALLY quietly!
+[dangers]
+n.blood: That's the wrong red. I know my reds. That's the wrong one. | Stay close! And if I scream, it's a battle cry!
+n.inv: Are those SHIPS? Those are ships! They're landing on somebody's turnips! | We don't go to your place and shoot things!
+n.dread: It's so dark. The trees don't like it. I don't like it. Can I hold your sleeve? | I'll keep the lantern up. As long as the pumpkin's smiling, we're okay.
+n.lucky: Look UP! Everybody look up! It's all sparkly! | Lucky night! I'm going to ask somebody to dance! ...Tomorrow. Maybe.
+v.dragon: That is a DRAGON. That's a whole DRAGON. | Pretty! And terrible! Pretty terrible!
+v.wither: Everything's dying round it! Hey! Quit it! Those are FLOWERS! | Three heads! Which one do I hit?! ALL of them?!
+v.warden: Nobody crunch. No leaves. Oh no. I'm all leaves. | (he's holding every leaf on him perfectly still)
+v.elder: I just saw a ghost fish in my face! | My arms feel like wet hay!
+v.ravager: BIG COW! BIG MAD COW! | I'm good with cows! Not that one! That one's rude!
+v.creaking: It's a tree! It's a MEAN tree! I didn't know there were mean ones! | Hey, buddy. I like trees. Can we talk about this?
+b.deep: Shh. Even the moss is holding its breath. | I'm shedding. Quietly. Sorry.
+b.soul: There's faces. In the ground. Hi. Sorry. Excuse me. | I'd plant something here. They'd like that.
+b.basalt: Nothing's grown here EVER. Not even a weed! | It's like the end of a bonfire that nobody enjoyed.
+b.pale: All the color's gone. All of it. That's... no. That's my worst dream. | Hang on, trees. I'll bring you some red.
+b.void: There's no ground! Where's the GROUND go?! | There's no seasons here, are there? Not even one.
+h.in: Are we sneaking? I'm a very crunchy person to sneak with. | A heist! Emma's going to think that this is so cool. ...Not that I care.
+h.boss: He's REALLY big! Does he want cider?! He doesn't want cider! | Okay! Pumpkins out!
+h.vault: Whoa! It's like raking up gold! | We're only taking it back, right? Then it's harvest. That's what harvest is!
+h.win: WE DID IT! Group hug! Everybody! You too! | I was so scared! That was AMAZING!
+h.fail: We tried! Everybody still has all their arms! That's a win to me! | Next year. I mean, next time. We'll get them next time.
+[days]
+dy.morn: Good MORNING! There's frost on the window! It looks like FERNS! | Up! I'm up! Who wants pancakes? I'm making pancakes at you!
+dy.bed: G'night! Don't let the squirrels bite! They won't! They're nice! | I'm not tired. I'm not... (he's asleep)
+dy.rain: Rain! Soup weather! Everybody in! | Hear it on the leaves? It sounds like clapping.
+sk.ill: I'm fine. I'm just a little... (he sneezes, and four leaves come off) | Everything's spinning. It's kind of like the hayride.
+sk.soup: You made me SOUP? I'm going to cry. It's just my nose. It's not just my nose. | Best soup of my whole life. And I'm from soup country.
+st.story: So there's this pumpkin, right? And it's the biggest one EVER. And everybody wants to win the fair with it. But the pumpkin just wants to roll down the hill. So it DOES. | I got crowned in a wind storm! The crown blew off! We found it on a goat! Technically, the goat was king for an hour.
+st.snack: Halfsies! You pick! No, that one's bigger, take that one! | Dunk it. DUNK it. See?
+st.quiet: (he leans back next to you, and lets a leaf fall, and you both watch it all the way down) | This is nice. ...I'm bad at quiet. This is nice, though.
+kn.who: Come in come in come IN! | You knocked! That's so polite! It's open! I don't think that it even shuts!
+kn.barge: Oh! Hi! I wasn't talking to a pumpkin! | Surprise! Wait, YOU'RE the surprise!
+dc.broke: Aw, my {thing}! Were you mad at it? | That's okay! Things fall! It's kind of my whole thing!
+dc.back: You brought it back! Look, {thing}'s home! | You didn't have to! I'm really glad that you did, though!
+[diary]
+di.day: Best day EVER (that's eleven in a row). Found a leaf with five colors on it. | Emma waved at me. I waved back with a rake. I hit myself with the rake. | Signed forty papers. Drew a fox on thirty-nine.
+di.you: {you} asked how I was, and then waited for the answer. Who does that?! | I gave {you} the good mug. They don't know that it's the good mug. I know.
+di.other: {other} says I'm "a lot." I think that it's a compliment? | {other} laughed so hard at my joke. It wasn't a joke. I'll take it.
+di.think: Leaves are brightest right before they let go. Nobody ever told me what to do with that. | If I'm king, can I make everyone take a nap? Look into this.
+di.list: THINGS EMMA LIKES / books / justice / (find more things) / BE COOL | HARVEST LIST / cider / hay / more hay / tell everyone they're great
+di.verse: The red ones go, the gold ones go, / they go without a fuss. / And then it's bare, and then it's snow, / and then it's back to us.
+di.ps: Reading this again! Past me was so right about the fox. | I still haven't been cool. | Update: she WAVED FIRST.
+[doings]
+a.craft: You MADE that! Out of STUFF! | Can you make a really big one? Of anything? | That's so neat. Mine always come out leaning.
+a.smelt: Ooh, warm! Hands, everybody! | Smells like bonfire night! | Is it done? Can I look? Is it done?
+a.anvil: CLANG! We've got a guy back home who does this to music! | Good as new! Better! It's got a STORY! | Hit it again! That was a great one!
+a.enchant: It's doing the floaty letters! What's it say? Does it say "Axel"? | Magic! Ours mostly turns things orange. | Did it work? You look glowy.
+a.trade: You're so good at this! I always give them extra and then I give them my hat. | He liked you! I can tell by the nose! | Buy the bread! ALWAYS buy the bread!
+a.brew: That smells like a swamp's feet. | Does it want cinnamon? I think it wants cinnamon. | It's bubbling! It likes you!
+a.farm: HARVEST! This is my FAVORITE! This is what I'm FOR! | Look at those! You talked to them, didn't you? | Leave the wonky one. The wonky one's for luck.
+[dreams]
+dm.talk: ...no, the pumpkin's the mayor now... | ...mm... Emma, look... I grew a boat... | ...more syrup... more... that's enough... more...
+dm.mare: IT SNOWED ON EVERYTHING! ...Oh. Phew. It's still fall. It's still fall. | I dreamed that I had to give a speech. In my pajamas. ...That's happened. It's still scary.
+dm.walk: ...just... gonna rake... | ...hayride's leaving... all aboard...
+[evil]
+ev.see: {other}, hey. That sounds kind of lonely. Do you want to come carve something instead? | That's a really good plan, {other}! It's a really bad one, but it's really good! Please don't!
+[fiddle]
+fd.bell: DINNER! ...It isn't? Can it be? | Ding! It's got such a nice voice!
+fd.clock: It's always a good time! That's what I think! | Tick, tock, leaf, drop!
+fd.cake: I'm just looking. I'm just smelling. I'm just standing here with a fork. | Somebody made a CAKE and nobody TOLD me?
+fd.pot: There! It was lonely! | A little guy for the windowsill!
+fd.water: Drink up! Get huge! | Morning, leafy! You look great! Is that a new leaf?
+fd.ghast: Poor {name}. You're all crunchy! I'm crunchy too! | Hang in there, {name}! Water's on the way!
+fd.note: That's the harvest song! It's most of the harvest song! It's three of the notes! | Boop! Beep! I'm a musician!
+fd.golem: He's so BUSY! Hi! You're doing great! | I gave him a tiny scarf. He put it in a chest. It's fine.
+fd.statue: Oh, little buddy. You stopped. | I bet that he can hear us. Hi! You're a very good statue!
+fd.egg: It's so SMOOTH. Is anyone in there? Hello? | We should sing to it. Eggs like singing. I've got geese. I know.
+fd.press: What's this do? What's THIS do? What's... oops. | Click! ...Nothing? Click! ...Something!
+[fits]
+fx.see: {other}! Oh my gosh! Spin! SPIN! | {other}, you look so good that I forgot what I was saying!
+[foes]
+f.warden: Nonono. Not that one. Can we do a different one? | Tiptoe! TIPTOE!
+f.creaking: Get its heart! It's in a tree! I'm so sorry, tree! | Stare at it! I'm staring! My eyes are DRY!
+f.enderman: He was just carrying some dirt! I relate to that guy! | Don't look! Don't look! I looked!
+f.creeper: Back up back up back UP! | Hit it with something long! Like a different zip code!
+f.alien: Hey! That's somebody's FIELD! | Go home! Your mom's worried!
+f.lucky: Ooh, it's sparkly! It's FULL of stuff! | It's like a piñata! With opinions!
+f.prime: That's a blue-ribbon cow! That's best in SHOW! | That's a feast right there. For everyone. We'll invite everyone.
+[forms]
+x.eth: {other}! You're all LIGHT! ...I had a whole sentence ready. | Whoa, {other}. That's like sun through leaves, but it's YOU.
+x.wf: {other}? You okay in there? Want my scarf? | That fire doesn't even smell like fire, {other}. Come back and sit by a good one.
+z.eth: Is that the real one? THE one? It's so little! | It feels like standing next to a waterfall.
+z.wf: That's really sad, for a rock. | Can we put a blanket on it?
+z.gem: {gem}! We've got something like that back home! ...Had. | Ooh, {gem}! It's humming! Is that a tune?
+[furnish_own]
+wear leather_chestplate#c8301e: The Harvest Coat ~ It's got snacks in the lining.
+wear leather_helmet#6a4226: Raking Hat ~ Official royal raking hat.
+show stick: The Runner-Up Stick ~ It came second. He still loves it.
+show brown_dye: Gerald ~ He's an acorn.
+[furnish_own2]
+wear golden_chestplate+copper/wild: Coronation Armor ~ He's worn it once. It got jam on it.
+show golden_carrot: Best in Show ~ He didn't win it. He was so happy for them.
+keep pumpkin_pie: The Pie of State ~ Every king's handed one. You're not supposed to eat it. It's been hard.
+[hearts]
+hi: Hi hi hi! Where are we going? | You called! I ran! I lost a boot! I got it back! | {you}! Oh good, I was in a meeting!
+am: Morning! The light's all slanty! Look!
+night: Night walk! I brought the lantern! He's called Jack! They're all called Jack!
+rain: Puddles! PUDDLES!
+snow: It's... white. It's very white. Okay! I'm being brave about it!
+hot: It's always summer here? ALWAYS? When do the leaves know what to do?
+ocean: Emma's from under there, you know. I'm just saying. It's a fact about her.
+cave: I'll hold the pumpkin up! Everything's friendlier with a pumpkin!
+nether: It's ALL orange here! Why don't I like it more?
+end: There's one kind of tree, and it's purple, and it bites. Huh.
+cherry: Pink?! They can do PINK?! ...I need to sit down.
+village: People! Hello, people! Your hay looks AMAZING!
+p.market: It's like a fair where everybody's hiding something! | How much for the little... oh. That's a real one. Never mind.
+p.ship: Everything's metal and nobody waves back. | I left a leaf on their floor. It's the nicest thing in here now.
+p.grave: I like to put a leaf on each one. It takes a while. It's okay. | Hi, everybody. Nice spot. Good trees.
+p.old: I bet that they had really good parties. | Look, there's still a hook where a coat went.
+p.dungeon: It smells like the bottom of a barrel! | Whoever lives here should open a window! They should HAVE a window!
+p.dread: Even the weeds quit. That's how you know. | Can we sing something? Quietly? Really quietly?
+p.deep: (he's holding his scarf still with both hands) | I don't like places that are listening.
+p.nether: Is that floor lava? That's a FLOOR of LAVA! | Nobody lean on anything!
+p.ruin: The ivy's looking after it. Good job, ivy. | You could fix this up! Some hay, some lanterns... You COULD!
+p.odd: What IS it? I love it. What is it? | I want one. I want two, so that it's not lonely.
+m.elite: That one's got a cape or something! He thinks he's so fancy! | He's the boss one! Boo!
+m.champ: Hi! We're going to have to fight you! Sorry in advance!
+m.blood: Is everyone just... mad tonight? Did something happen?
+r.place: Remember {place}? I've still got a leaf from there! It's in my book! | I told my whole council about {place}! They made it a holiday!
+r.boss: You beat {boss}! I tell it at every bonfire! I do the voices! | When {boss} went down, I screamed so loud that a goose fainted.
+r.close: That time you nearly... I didn't sleep. I made nineteen pies. I didn't know what else to do.
+r.storm: That storm! We lost every leaf in the valley! And then there were all NEW ones!
+low: I'm okay. I'm just between leaves today. | Do you ever feel like everybody's laughing and you're a second late?
+high: I could hug a TREE! I'm GOING to hug a tree! | Everything's so GOOD! Look at that cloud! GOOD cloud!
+fr: {other}! I saved you a seat! It's a pumpkin! | {other}, if you were a season, you'd be all of them! | Do you want to come and jump off a hay bale, {other}?
+re: Aw! You too! | (he goes red to the ears) | Ha! That's so true! Is it true?
+food: pumpkin_pie ; apple baked_potato honey_bottle cookie mushroom_stew sweet_berries bread ; rotten_flesh dried_kelp spider_eye
+hint: Is it me, or does it smell like pie? It's me. I'm just thinking about pie. | Do you know what'd be so good right now? It's round. It's got pumpkin in it.
+picky: But it's GOOD, {other}! Try the corner!
+yuck: {other}! No! That's not even compost!
+disc: That's MY song! That's the stompy one! Come ON! Everybody! STOMP!
+biome: dappled dark_forest wooded taiga windswept_forest
+wish: biome:forest ~ Go and stand in the woods ~ I miss trees. Is that silly? They're right there. I mean LOTS of them. ~ Lead on! Any woods! I'm not picky! ~ (he puts his forehead against a trunk, and doesn't say anything) ~ That one's two hundred. She said to tell you hi.
+wish: camp:fire ~ Sit round a fire ~ Could we just make a fire? And sit there? And nobody signs anything? ~ I've got sticks! I've ALWAYS got sticks! ~ This. This is the whole kingdom, right here. ~ That was better than the actual festival. Don't tell the festival.
+wish: sunset:sky ~ Watch the sun go down ~ There's going to be a really good one tonight. I can feel it in my hair. ~ Somewhere high! With a view! ~ Look at that. Look at it! That's OUR colors! ~ Every single day it does that, and nobody claps. I clapped. You heard me.
+k: pumpkin ~ Jack Junior ~ saturation:hungry ~ This is Jack Junior. He's a pumpkin. I grew him from the first one that I ever got right. He'll keep you fed. Don't eat him, he works by magic. - Axel ~ He likes you! Look at that face!
+home: pumpkin hay_block campfire leaves ~ cheer ~ happy_villager ~ (he's arranging gourds by how friendly they look) | Mind the pile! It's decorative! It's also a trap!
+[hobbies]
+hb: carving pumpkins | pumpkin=A Pumpkin With a Plan | carved_pumpkin=Jack, Mostly | jack_o_lantern=The Smiliest One Yet
+hb.do: The trick is to let IT tell YOU what face it is. | Oops. Well! Now he's winking!
+hb.done: {piece}! Look at him! LOOK at him! | He's finished! {piece}! Say hi! Say hi to him!
+gm.play: I've got two kings! Oh. I wasn't supposed to say that. | Is it bad if all of mine are red? They're my favorites, though!
+gm.win: I WON?! Did everybody see? Emma, did you... oh, she's not here. | We should ALL win! Here, have some of my points!
+so.over: SLEEPOVER! I brought a blanket! And a pumpkin! And another blanket for the pumpkin! | Can I sleep in the leaves? Is there leaves? I brought leaves.
+wl.hang: I put up {what}! I put a leaf border on it! | {what} goes HERE! So that you see it first thing!
+wl.look: Aww. {what}. Look at us! | {what}! We were so muddy!
+[homelife]
+hd.as: jack_o_lantern=a jack-o'-lantern
+hd.tree: Can it keep its real leaves? What if it's an orange one? | I've never done a green one before! It smells great!
+hd.gift: {other}! It's for you! I wrapped it in leaves! It's leaking a little! | Merry Christmas, {other}! Shake it! No, DON'T shake it!
+hd.ta: {other}! For ME? I'm not crying! It's sap! | I love it, {other}! I love it I love it! What is it?
+hd.you: You're the best thing that happened to me this whole year! And I got a CROWN! | Merry Christmas! I hid it so well that it took me two days to find it!
+hd.boo: BOO! I'm {costume}! This is basically my NATIONAL DAY! | It's my FAVORITE! Do you like it? I'm {costume}! I grew it!
+hd.trick: Trick or TREAT, {other}! Your porch looks AMAZING! | {other}! It's me! Under here! TREAT!
+hd.treat: Oh my gosh, LOOK at you, {other}! Take two! Take the bowl! | Best costume all night, {other}! I've said that to everyone! I mean it every time!
+hd.year: HAPPY NEW YEAR! Only nine months till fall! | It's midnight! Hug somebody! You! You're closest!
+wd.sun: Shh shh shh. It's doing it. It's doing the thing. | That's harvest gold, that is. The real stuff.
+wd.mob: There's {mob} in the pumpkins! HEY! | {mob}'s out there. He looks cold. ...No, I KNOW. I'm just saying.
+wd.you: It's {you}! They're coming up the path! Everybody act normal! | {you}'s home! I'm going to get the door! I'm getting the DOOR!
+sg.look: We call that one the Big Rake. That's the Little Rake. We weren't very creative. | Do you think they're falling, too? Just really slowly?
+sg.pair: See that one, {other}? Make a wish. ...I can't tell you mine. It's embarrassing. | This is the best spot, {other}. Scooch in. It's cold.
+ty.do: I wasn't making a mess! I was making a PILE! | Whoops. That's a lot of leaves. Did I do that? That was me.
+ty.say: But they're PRETTY, {other}! ...Okay. Okay, I'll get the rake. | I know where everything is, {other}! It's on the floor!
+sk.see: Whose socks are those? They look like they've been places. | There's a sock in my leaf pile, {other}. It's yours. It LIVES there now.
+hw.gift: pumpkin=a pumpkin, already smiling
+hw.in: New house! NEW HOUSE! {other}, I brought {gift}! Where's he live? | I love it, {other}! I love the walls! Here's {gift}!
+hw.ta: You came! {other}, you CAME! Come and look at my window! It's a window! | A present, {other}?! It's not even my birthday!
+bn.play: It goes "stomp, clap, stomp-stomp, clap"! You'll get it! | One, two, a-one two three LEAVES!
+bn.done: AGAIN! AGAIN! | I forgot the middle and you all just KEPT GOING! You're the best band ever!
+rg.wait: Right on time! I've got yours here! It's the one with the fox! | You always come about now! I told the pumpkin! I said, "Any minute!"
+rg.miss: We did {what} and it was so fun, and I kept going "I wish {you} was here!" Everybody got pretty sick of it. | You missed {what}! It's okay! We can do it again! Can we do it again?
+rm.tell: Remember {what}? I laughed so hard that I shed! | {what}! That was one of the good ones! They're all good ones!
+rm.no: No, no, {other}, the goose came in AFTER that! | Was I there for that, {other}? I think that I was up the tree.
+[match]
+mt.on: We MATCH! We match we match we MATCH! | Now people are going to think that we're cousins! I hope they do!
+[mirror]
+t.meet: Is that... HI! Oh wow! You've got my FACE! Do you like pie? YOU LIKE PIE! | There's two of me! We could do a two-man hayride!
+t.re: I was about to say that! I was about to say THAT! | Has yours talked to Emma yet? ...Mine neither.
+t.frame: Aw, look how happy he is! That's ME! I'm happy! | Hi, small me! Nice frame!
+t.two: Two of {other}! That's twice the {other}! | Okay, which one of you two {other}s owes me an apple?
+o.new: Ta-da! {outfit}! Do I look kingly? Kinglier? | It's got POCKETS! {outfit} has POCKETS!
+o.again: The {outfit}! It's still got an acorn in it! | I missed this one!
+o.off: Back in the leaves! Ahh. Crunchy. | And we're back to me!
+[modes]
+c: You can just MAKE stuff? Make a pumpkin! Make it the size of a HOUSE! | Ooh, are you magic now? Don't get weird!
+f: You're FLYING! Is it windy? Is it GREAT? | Take me! Take me take me take me!
+s: You're regular again! Regular's great! | Welcome back to the dirt!
+g: Where'd... HEY! HEY, WHERE'D THEY GO?! | {you}? This is a joke, right? It's hide and seek? ...OLLY OLLY OXEN FREE!
+b: OH thank goodness! I checked every leaf! EVERY leaf! | Never do that again! ...Okay, but how'd you do it?
+m: You're not going to do the disappearing thing again, right? I had dreams.
+[nights]
+pf.go: PILLOW FIGHT! I was BORN for this! | For the AUTUMN KINGDOM!
+pf.hit: Got you, {other}! Got you GOT you! | Sorry, {other}! No I'm NOT!
+pf.win: I can't breathe! I've got feathers AND leaves! | Truce! Truce. ...TRICK TRUCE! HA!
+gh.tell: So the scarecrow's in the same spot every night. Right? And one night the farmer counts his steps from the door... and it's one step less. And the next night it's one less... | There's a hayride that leaves at midnight, and everyone on it is laughing, and you get on... and nobody's driving.
+gh.hear: Nope. Nope nope nope. That's a good one. NOPE. | (he's got his scarf over his whole head)
+gh.up: I'm not scared, I'm just sitting up. With all the lanterns. | Did that pumpkin move? ...I carved that pumpkin. Why'd I give it TEETH?
+tk.ask: {other}! Hey, {other}! Can you {trick}? Please please please? | Watch this, everybody! {other}, {trick}!
+tk.good: YOU DID IT! You're a GENIUS! | Did you SEE that? Give that one a crown!
+tk.not: That's okay! That was a great no! | We'll try tomorrow! You were really close to thinking about it!
+tk.treat: Here you go, {other}! And one for me! ...Oh. That's dog flavored. | Who's good? You're good! I'm good! We're all so good!
+tk.belly: So SOFT! {other}, you're like a peach! | There's a leg going! Look at the leg go!
+[notes]
+n.open: HI {you}! It's Axel! This is my book! You can read it, except page 6! | If you're reading this, there's pie on the sill. If there's no pie, I'm sorry. I was weak.
+n.thanks: {thing}!!! (it's underlined four times) | I've shown {thing} to everybody. The squirrels are very impressed.
+n.wish: Do you know what this room needs? {thing}. And a slide. But mostly {thing}. | If I had {thing} I'd never ask for anything again! (That's not true.)
+n.egg: (a leaf's pressed here, with an arrow: "THIS IS THE ONE") | Practicing: "Hello, Emma." "Good day, Emma." "Emma, hey, nice books." "Hello, books." | (page 6 has been torn out, eaten, and apologized for)
+o.room: I raked my room this morning! Then I put it all back! | I can't wait to show you what I did with the gourds!
+o.thanks: I'm still thinking about {thing}! It's just so NICE! | You gave me {thing} and I didn't even say it right! THANK YOU!
+o.want: If we see a {thing}, can we stop? Can we stop so hard? | I'd put {thing} right by the window! I've got it all planned!
+r.treat: I left you something! In the chest! It's {thing}! Oh no, I said it! | There's {thing} in the chest! I only ate some of it!
+[outdoors]
+c.cold: Scarf weather! FINALLY! | Look! Breath! I'm a dragon! | You take one end, and I'll take the other. It's a long scarf.
+c.hot: I'm wilting. I'm actually wilting. Look at my leaves. | How do you people have SUMMER this long? | Is there shade? Can we go be in it?
+c.shore: It's so big! It's like the wheat, but wet! | Got one! Got another one! Look, this shell's kind of orange! | Emma grew up in THERE? Wow. ...Wow.
+c.near: Ooh! It smells like home! | I'm just going to stand by this for a bit. | (he pats it, and tells it that it's doing great)
+[outside]
+ot.go: Outside! Outside! Last one there's a gourd! | It's too nice to be in! Come on come on come on!
+ot.play: GO LONG! LONGER! ...That's the pond! | I've got it! I've got it! I've... I'm okay!
+ot.rest: Mmm. Grass. Clouds. That one's a pumpkin. They're all pumpkins. | If anybody needs me, I'm a leaf.
+ot.wet: SPLOOSH! | Biggest puddle EVER! It's up to my crown!
+ot.sick: Dobody told be puddles were COLD. | It was SO worth it. (he sneezes himself off the chair)
+[paint]
+og.easel: It's Emma! ...I mean, it's a tree! It's a tree with bangs! | More orange. There. ...More orange.
+bk.thanks: You made this for ME, {other}? I'm having it for dinner AND breakfast! | {other}! It's still WARM! You're my hero!
+[pastimes]
+og.constellations: That's the Big Rake! And that's the Goose Who Was King! | Do they have stars in fall? They're the same ones? ...Good.
+og.fireflies: They're like tiny lanterns with somewhere to be! | One landed on my crown! Don't move! Nobody move! I'M A LAMP!
+og.leaves: THIS IS IT! THIS IS THE BIG ONE! CANNONBALL! | You can't just jump. You've got to rake it, and LOOK at it, and then you jump.
+og.petals: They're like leaves, but shy! | Pink ones! In the SPRING! What a world!
+og.picnic: I packed apples, apple bread, apple butter, and an apple! | Best part's the ants. They're so excited to be there.
+og.forage: Mushroom! Good one! ...Not that one. Never that one. | You learn the woods with your nose first.
+og.hide: Nobody ever finds me in the fall. Everywhere else, I'm terrible at this. | (a bush giggles)
+og.kite: UP! UP! Run! RUN! | It's a leaf on a string! It's a REALLY big leaf on a string!
+og.busk: This one's called "Rake." It's about a rake! | If you clap on the two, a goose will come. I'm serious.
+[perils]
+k.1: What was that? What WAS that? Was that me? | Oops. I crunched. That was a crunch.
+k.2: Okay, two. Two's a lot. Let's be really, really small. | (he's walking on the very edges of his boots)
+k.3: One more and it's coming, isn't it? Let's go. Let's go go go. | I want to go home now, please.
+k.4: IT'S HERE IT'S HERE IT'S HERE! RUN! | Leave the pumpkin! LEAVE THE PUMPKIN!
+d.fall: Aim for LEAVES! That's what they're FOR! | Oof! I felt that from here! Do you want my scarf?
+d.drown: UP! Air's UP! Follow the bubbles! | Emma can do that! You CAN'T!
+d.fire: Hot! HOT! Roll! I've got cider! Hold still! | Stay back from ME! I'm all LEAVES!
+d.cactus: It hugged you! It doesn't know how! | Pokey! I'll get them out. Think about pie.
+d.lava: NO! No no no! Out! GET OUT! | I've got you! I've got you! Oh, wow. Okay. We're okay.
+[pets]
+pt.new: There's {pet}! In my ROOM! It's the best day of my LIFE! | Hi there! Are you lost? Do you like leaves? Stay!
+pt.name: You're {name}! You just LOOK like a {name}! | Everybody, this is {name}! {name}, this is everybody!
+pt.names: Nutmeg | Crumble | Sir Gourd | Maple | Pip | Cinnamon | Rake
+pt.day: {name} fell asleep on my foot. I live here now. | I made {name} a tiny crown. {name} ate it.
+pt.gone: {name}'s gone. I put the best leaves over the spot. The red ones. | It's what leaves do. I know that. I KNOW that. I miss {name}, though.
+[pranks]
+pr.eek: AAAH! ...{other}! I threw my SANDWICH! | You got me! My heart's doing a polka!
+pr.frame: I'm upside down! Is my crown on? It's on! Good crown! | Ha! Who did that? That's so GOOD!
+pr.back: Is it a leaf? It's always a leaf. ...There's NOTHING?! | Where? Where? Get it! ...Oh, you GOT me, {other}!
+pr.hey: {other}, don't move! There's a squirrel on your back! | Hey, {other}, you've got a "pat me" sign on! Can I?
+pr.copy: Is that ME? Do I really bounce like that, {other}? | You forgot the arms, {other}! Bigger arms!
+pr.snow: SNOW! BETRAYAL! {other}! | COLD! I hate it! Do it again!
+pr.did: It was me! I couldn't hold it in! IT WAS ME! | Was it funny? Tell me it was funny!
+pr.fake: Today I, {other}, realized that fall is the best season. All the others can go home. | I'm {other} and I love pie and I love raking and I think that Axel's really cool.
+pr.cross: {other}!!! I do NOT dot my i's with hearts! ...Anymore! | HEY. Good one, though.
+pr.pay: That's for before, {other}! Ha HA! | The harvest king never forgets! He forgot for a while! Then he REMEMBERED!
+jk.off: Aw, was it too stompy? | Okay! I'll just hum it!
+[room_life]
+ac.snack: Second breakfast! It's a law! I made it a law! | Mmf. (there's pie on his nose)
+ac.read: It's a book about soil. It's SO good. | "The fox said"... ha! Classic fox.
+ac.tea: Cider! It counts! | Pinkies up! That's how Emma does it!
+ac.fit: One, two, three, look, a bird! ...One, two... | Jumping jacks are just waving with your whole body!
+ac.dance: STOMP! Clap! STOMP! | Nobody's looking! This is the good part!
+ac.loaf: I'm lying in the sun patch. It moves, so I move. | Being king's mostly this. They don't tell you.
+ac.train: Swing! Lantern! Swing! ...Ow. Lantern. | Hya! I'm getting really good at missing!
+ac.fart: Was that... it was a pumpkin! It was the PUMPKIN! | (he looks round, and fans the air with a leaf)
+jk.play: This one's a stomper! | Music! Who needs music? WE need music!
+jk.love: Oh I LOVE this one! Is this new? It's old? I LOVE it! | This makes my leaves stand up!
+jk.hate: It's kind of... sad? For a song? Does it want a hug? | Could we have the one with the banjo?
+bd.fight: You take it, {other}! No, you! Rock paper leaf! | We can share! I'll sleep at the bottom! Like a cat!
+bd.floor: Floor's great! The floor's just a big bed! | It's like camping! It's exactly like camping!
+v.same: {other}! You've got my THING! We're thing twins! | We both have one! {other}! We've got to start a club!
+v.got: I got a {thing}! It's MINE! Come and look at it! | My very own {thing}! I named it!
+bx.mine: Somebody put stuff in my chest! Is it treasure? Is it for me? | There's things in here! I'm not looking! I looked!
+sh.ad: That shelf's looking good! That's a SHELF, that is! | I moved the acorn a little to the left. Perfect.
+sn.in: {other}? Hello? ...I'll leave a pumpkin so they know. | Nobody's here. Wow. {other} has so many pillows.
+sn.out: I only touched the pillows! | {other}'s place is so nice! I left a leaf! I left a few!
+gp.hello: {you}! You made it! We saved you the hay bale! | Everybody, it's {you}! Shout hi! HI!
+gp.tale: ...and THAT'S why you never put a goose in charge of the parade! | ...so I'm on the roof, right, in my socks, and the mayor's asleep in the wagon...
+gp.gos: Did you know that {who} makes up songs? In the bath? They're GOOD! | I think {who} likes somebody! It's not me! I checked!
+[rooms]
+r.move: This is MINE? With the DOOR and everything? Can I jump on stuff? | I've got a castle, but it doesn't have you in the hall! I'm staying!
+r.home: You're HOME! I'll get the pie! | Hi! Wipe your feet! Or don't! I never do! | Welcome back! The pumpkin missed you! I missed you more!
+r.better: Whoa! Did you do this? It's so COZY! | Something's different! It's better! What is it? It's all of it!
+r.top: It's perfect. It's PERFECT. I'm going to cry on the rug. | I'd rather have this than the whole castle! Don't tell the castle!
+r.bed: I've been sleeping in the leaves! It's great! A bed'd be greater! | Is there a bed coming? No rush! My back's rushing, but no rush!
+r.light: It's dark! I could fix that! I've got SO many pumpkins! | I keep saying hi to a coat.
+r.open: There's no wall! I like the breeze! My leaves don't! | A squirrel walked in, looked at me, and walked out.
+r.fav: Know what'd be SO good in here? {thing}! | I'm not hinting! {thing}! I'm not hinting, though!
+r.decor: It's kind of plain. Is it okay if I throw some leaves around? | It needs orange. Everything needs orange!
+r.visit: {other}! Your place smells so good! | Is that a RUG? {other}, you've got a RUG!
+r.host: {other}! Sit anywhere! Not there, that's a pie! | You came, {other}! I baked! I baked for forty!
+r.steal: Hey, did you see my {item}? ...Oh. You've got it. That's okay. Do you like it? | My {item}! It was my favorite! They're all my favorite! | You could've asked! I'd have said yes! I always say yes!
+r.back: My {item}! You brought it HOME! | You're a good person. I knew it! I said so!
+[screen]
+gl.on: WHOA. Trees have LEAVES? Separate ones?! | Do I look smart? Do I look like I read?
+gl.sun: Everything's orange! EVERYTHING'S ORANGE! Best glasses ever! | Cool king. That's me. (he walks into a door)
+[sightsee]
+g.up: Ooh, SHINY! You look like a knight in a story! | You could fall off a barn in that! Don't! But you could! | That's so much better! Knock knock! Ha!
+g.down: Is that the old one? Did something happen? | It's kind of drafty-looking. | Stay by me, okay? I've got a big stick.
+g.first: Armor! GOOD! I was worried about your whole middle! | There! Now you're a nut with a shell! | Buckle that one. No, that one. There!
+g.same: New look! Turn turn turn! | Ooh, did you get that in other colors? | Fancy! Same toughness, more fancy!
+g.bare: Ahh, comfy clothes! Now you can sit in a pile! | You look like you! Hi! | Armor off means it's snack time. That's the rule.
+g.cold: Whoa! Put that back on! We're OUTSIDE outside! | There's things out here! With TEETH! | At least take my scarf!
+s.pyramid: It's a giant hay stack! ...Of sand! For a dead guy! | Don't step on that. That looks like a "don't step on" one.
+s.jungle: The trees are EATING it! Go, trees! | It's so GREEN. Is that legal?
+s.monument: Is that what Emma's house looks like? With fewer lasers? | One big eye! It's staring! Hi! OW!
+s.mansion: That's a really big house for people with no friends. | Do they know they've got mushrooms in the bedroom? On purpose?
+s.stronghold: It smells like the world's oldest cellar. | I've been down this hall. Or was it that hall? I left a leaf! ...The leaf's gone.
+s.city: Nobody swept up. Nobody was left to. | Tiptoes. Tiptoes, tiptoes.
+s.trial: It's a carnival! It's an angry carnival! | Ooh, prizes! ...OW, prizes!
+s.fortress: Who builds a bridge to NOWHERE? | It's all bricks, and nobody's hung up a single wreath!
+s.bastion: They've got so much gold, and they're so mad! Share it! That's how it works! | Hi, pig guys! Bye, pig guys! BYE!
+s.endcity: It looks like it GREW! Did it grow? | It's really pretty. Nobody's home. That's the saddest kind.
+s.outpost: They've got somebody in a CAGE! No! Nuh-uh! | Hey! Is that a parade? That's NOT a parade!
+s.wreck: Aw, boat. You had such a good shape. | Somebody's lunch is still in here. I'm not hungry anymore.
+[tempers]
+scold: HEY! We do NOT do that! Say sorry! | That's my FRIEND! You can't just hit my FRIEND!
+oh: Oh no, don't! It was just standing there! | Hey... hey, that one wasn't hurting anybody.
+last: I still think that you're nice underneath! I'm going to keep saying it!
+[ties]
+ti.out: {other} and I aren't talking. I've got SO much to not say to {other}. | I'm mad at {other}. I'm bad at it. I keep waving.
+ti.sorry: {other}, I'm really sorry. I made you a pie. It says "sorry" on it. The "y" fell off. | I was a gourd, {other}. A big dumb gourd. Friends?
+ti.ok: YES! Okay! Good! I hated that! | Hug? Hug! Come here!
+mo.tired: I'm up! I'm... (he's leaning on the broom) I'm up. | I stayed up looking at the moon. The moon doesn't have to get up.
+mo.buzz: I can't stop thinking about {what}! It was so GOOD! | {what}! {what}! I'm going to put it on a banner!
+mo.cheer: {other}, you look like you need a leaf pile. I'll build it. You just fall in it. | Scooch over, {other}. You don't have to talk. I'll talk! Or I won't!
+mo.ta: Aw. Thanks. I feel about two leaves better. Three. | You're really nice, you know that?
+nw.tell: {other}! {other}! Guess what! {news}! | Did you hear? {news}! I heard it and I ran all the way here!
+nw.hear: NO WAY! | That's AMAZING! I'm telling the geese!
+nw.you: Is it true that {news}? It's TRUE? You're a LEGEND! | Everyone's saying {news}! I said it the loudest!
+nw.fix: Well, I was there, and it was a REGULAR hand. It was still so cool! | That's not quite it! But I like that one! Can we keep it?
+ry.eat: {other}! What's IN this? Is it love? It tastes like love! | Third bowl! {other}, I'm going to need a third bowl!
+ry.wash: Bubbles! Look! I made a beard! | You wash, I'll dry! ...I'll wash, too! I love bubbles!
+pj.do: {other}'s got the {project} level. I'm in charge of enthusiasm! | We're building a {project}! I've hit my thumb nine times!
+pj.done: The {project}'s DONE! {other}! WE MADE THAT! | Look at our {project}! I want to cut a ribbon! Somebody get me a ribbon!
+tr.eve: It's {other}'s birthday TOMORROW! Nobody say anything! I nearly said it four times! | Shh! {other}'s birthday! Tomorrow! I've got a pumpkin with their FACE on it!
+tr.mine: It's my BIRTHDAY! I'm another ring older! Like a tree! | Birthday! I can jump in ANYTHING today! It's the law!
+tr.wish: HAPPY BIRTHDAY, {other}! Hip hip! HOORAY! I did both parts! | {other}! You got older! You did so good!
+tr.chair: That's {other}'s spot! I put a leaf on it, so you'd know! | {other}'s coming! Save it, save it!
+tm.behind: BEHIND YOU! DUCK! | Turn around turn around TURN AROUND!
+tm.cover: Get off {other}! I've got a PUMPKIN! | I've got you, {other}! I think! I've got you!
+tm.good: {other}! That was AWESOME! We're so good at this! | Did you see us, {other}? High five! ...Other hand!
+tm.gripe: {other}, you stepped on Jack! He's got a dent! | I yelled "pumpkin," {other}! When I yell "pumpkin," you DUCK!
+as.hint: I kind of want to ask you something? It's not big. It's medium. | Hey, when you've got a sec? I had an idea! It's a good one!
+as.stop: Wait wait wait! Can we stop? Look at that TREE! | Hang on! One minute! I need to look at it with my whole face!
+as.ta: Thanks for stopping! Nobody ever stops! | Okay! I'm full! Let's go!
+as.mem: I still think about {wish}! I think about it when meetings are long! | {wish} was the BEST. You're the best. It was all the best.
+[trance]
+w.off: Bwuh! I'm up! Did I miss the hayride? | Swingy thing... shiny... no! NO! Hah! Leaf brain wins!
+w.see: {other}? Helloooo? {They're} smiling at a wall. Should we get {them} a chair? | Is {other} okay? {They} said "yes" to everything I asked! I asked for a goat!
+[week]
+wk.gift: We made you a calendar! I did the leaves! They're all leaves! | It's got the whole WEEK on it! I put a star on every day!
+wk.on: It's {what}! I've been up since FIVE! | {what}! Who's going? Everyone's going! YOU'RE going!
+sp.say: Is the mud supposed to be on my face? I had it in my hair. | It smells like a garden and I'm the garden!
+mr.in: Whoa, {other}! This is a GREAT pile! Is it a system? | You should see mine, {other}! This is nothing! Where do you want this sock?
+mr.ow: They left? Was it the leaves? It was the leaves. | Okay. I might rake. A little.
+[zoomies]
+zo.run: I'VE GOT THE WIND IN ME! WHEEEE! | CATCH ME! NOBODY CAN CATCH ME!
+zo.bed: BOING! It's a trampoline that you can SLEEP on! | I can touch the CEILING! Ow! I touched the ceiling!
+zo.puff: Okay... I'm done... I'm a pile... | Phew! Where'd... that come... from?
+zo.see: GO, {other}! GO GO GO! | {other}'s got the wind in them! I know that feeling!
+dn.on: I'm just having a quiet one. A little quiet one. I'll be loud tomorrow. | Sign's up! I'm writing a letter! It's private! It's to nobody!
+dn.you: You can come in! You can ALWAYS come in! Do you know how to spell "gorgeous"? | Oh, that's for other people! Hi!
+sc.teeth: (he's got foam up to his ears, and he's trying to sing) | Up, down, round the cider ones...
+sc.clean: Cold cold COLD! Okay! Awake! | I found an acorn behind my ear! I've been looking for that!
+bl.toss: Bye, {item}! You were great! | I'm keeping it. I'm not. I am. ...Okay, bye, {item}.
+[rows]
+tastes: like | hate | castle | pumpkin hay_block campfire leaf_litter composter | pumpkin apple orange_dye red_dye oak_sapling honeycomb
+treats: apple*6 pumpkin_pie*2 sweet_berries*8 cookie*4 | golden_apple*1 pumpkin*8 honey_bottle*2
+furnish: pumpkin hay_block orange_carpet red_carpet campfire lantern oak_log leaf_litter orange_wool | pumpkin_pie apple honeycomb orange_tulip maple | sunflowers prairie_ride cotan backyard | wither skull_and_roses wasteland

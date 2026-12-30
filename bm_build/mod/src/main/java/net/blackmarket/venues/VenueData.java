@@ -48,7 +48,8 @@ public final class VenueData {
 		APOTHECARY("apothecary", "Apothecary", 0x98E8B0, true, false),
 		SPA("spa", "Bathhouse / Spa", 0x88E0F0, false, false),
 		POST_OFFICE("post_office", "Post Office", 0xFFE08A, false, false),
-		STAGE("stage", "Stage", 0xD89CFF, false, true);
+		STAGE("stage", "Stage", 0xD89CFF, false, true),
+		MUSEUM("museum", "Fishy's Museum", 0xFFB45A, false, false);
 
 		public final String id;
 		public final String label;
@@ -121,6 +122,9 @@ public final class VenueData {
 		public boolean functional = false;
 		public String missingReason = "";
 		public int coinBox = 0;
+		/** (a museum: which wing is out, 0 for all of them; and where Fishy stands) */
+		public int show = 0;
+		public int[] keeper;
 		public int queuedShifts = 0;
 		public long lastShiftDay = -1;
 		public long lastBellDay = -1;

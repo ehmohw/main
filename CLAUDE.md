@@ -498,6 +498,11 @@ host by `Bodies.kin` (a shared tag stem, NPC with NPC), so a new display that is
     the client has dropped the pack from `mod/run_client/options.txt` (`resourcePacks:["vanilla","bmcompanion:blackmarket"]`).
   - `Newcomers` - who turns up at home, and why (and Patch's mending). `Axiom` (codes 100390-100399; `bmcompanion_axiom.json`) - ores, riding, digging, the bin. The men's shoes: `men_shoes_art.py`. A king's cloak has a hinge (`train`), and his skirts go with his legs, so that he sits.
   - `FootSpa.roams` - barefoot for a walk, or in the snow to see how long (`sh.walk`, `sh.cold...`, `sh.dare`). The blocks worn on heads at Halloween are gone (the owner: clunky). Men's eyes are `gents_art.man_eye`: plain, no lashes, no sparkle (the owner).
+- 5.7: **new menus are `ui/Page`** (the owner: "Is it still necessary to check free buttons if the mod took over menus?" no): say what each button says and does, and show it. No codes, nothing in BUTTON_CODES.md, no routers. Old menus move over when they're being worked on anyway.
+  - `net.blackmarket.venues` - town venues (cafe, shop, stage...: a renamed thing in an item frame, matched by whole words), a patch mod of its own till now; kept in `bm_venues.json` as it was. `life/Townsfolk` is how it asks for the followers: only somebody who's really there ever says anything. `life/Museum` - a frame named "Museum": Fishy sets up by it, and every block of glass within 8 is a case.
+  - `cabinet_data.py` - Fishy's wings, ten of them (`NEWER`: the four without a power). A new one goes on the END. `mod/cabinet_json.py` gives them to the mod.
+  - `open_art.py` (gen_rp, after `fits2_art`) - sandals, lace-ups and flip-flops for every outfit of every woman's: `fit_<s>_<sandal|lace|flip>_<leg>`; `Footwear.fitToes` picks (a different day, a different pair). `FootSpa.far` - shoes off in the Nether and the End.
+  - Axiom is about three blocks tall now (`fol6.BIG`), with a companion size (`bm.xjcs`).
 - `HeistSize` (3.5w, `body/`) - every size toggle held at companion size in the vault; a new size toggle goes in its `SIZES`.
 - `ChaosBoss` - the Gem of Chaos's fight: every blow is shown before it lands. `#cxfight bm.bm` 1 keeps Stalkers away.
 - **Buttons are the mod's (the owner's rule).** A press goes as the mod's packet to `Ui.press`, which runs the compiled router at once: no

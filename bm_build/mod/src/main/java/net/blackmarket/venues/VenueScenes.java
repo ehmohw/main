@@ -24,7 +24,6 @@ public final class VenueScenes {
 	private static final Map<String, Long> LAST_VISIT_TICK = new HashMap<>();
 	private static long tickCount = 0;
 
-	private static final String[] VISITORS = { "Emma", "Celi", "Leo", "Ava", "Cecil", "Democratus", "Neighbor", "Dennis", "Gem", "Chaos" };
 
 	private static final Map<VenueData.Type, Map<String, List<String>>> LINES = Map.ofEntries(
 		Map.entry(VenueData.Type.BATHROOM, Map.ofEntries(
@@ -52,7 +51,7 @@ public final class VenueScenes {
 			Map.entry("Chaos", List.of("(flips a single page backward in %s, then leaves it open)", "(perches silently on the top shelf of %s)"))
 		)),
 		Map.entry(VenueData.Type.KITCHEN, Map.ofEntries(
-			Map.entry("Emma", List.of("Something smells AMAZING in %s!", "Who burned the biscuits in %s?! Oh—nobody! Yum!")),
+			Map.entry("Emma", List.of("Something smells AMAZING in %s!", "Who burned the cookies in %s?! Oh—nobody! Yum!")),
 			Map.entry("Celi", List.of("Snacking by the hearth at %s. Tell no one.", "If the stew at %s is spicy, save me a bowl.")),
 			Map.entry("Leo", List.of("Warm hearth. Good food.", "Checking supplies at %s.")),
 			Map.entry("Ava", List.of("A bustling hearth makes a warm town—%s smells divine!", "Fresh herbs simmering at %s? Delightful!")),
@@ -86,6 +85,18 @@ public final class VenueScenes {
 			Map.entry("Dennis", List.of("Good strong mug of coffee at %s.", "Nice seating at %s.")),
 			Map.entry("Gem", List.of("(spins happily beside the steaming brew stand at %s)", "(counts the sugar cubes neatly at %s)")),
 			Map.entry("Chaos", List.of("(stares into a pitch-black espresso at %s)", "(taps the saucer twice and drifts out of %s)"))
+		)),
+		Map.entry(VenueData.Type.MUSEUM, Map.ofEntries(
+			Map.entry("Emma", List.of("Fishy! FISHY! Is that one REAL?! It's a replica? It's a REALLY good replica!", "I'm looking with my EYES. Not my hands. My hands are very jealous.")),
+			Map.entry("Celi", List.of("Bet I could've gotten that one faster.", "%s, huh. It's quieter than I thought. I don't hate it.")),
+			Map.entry("Leo", List.of("Good plaques. Clear.", "I remember that one.")),
+			Map.entry("Ava", List.of("Every one of these has a story behind it. I could stay all afternoon.", "What a credit to %s. And to you, for finding them.")),
+			Map.entry("Cecil", List.of("Ha! I used to OWN one of those!", "I'd label that one differently. But I'd be wrong, so.")),
+			Map.entry("Democratus", List.of("Some of these were better left unfound.", "He dusts them. Every one. I respect that.")),
+			Map.entry("Neighbor", List.of("A museum should have a hush to it. %s has a very good hush.", "I should like to conduct this room.")),
+			Map.entry("Dennis", List.of("Good joints on these cases.", "Level floor. Good light. Somebody took their time on %s.")),
+			Map.entry("Gem", List.of("(presses up to the glass and turns the color of whatever's in it)", "(draws a tiny gold frame round the best one in %s)")),
+			Map.entry("Chaos", List.of("(the case is still shut; the thing inside now faces the other way)", "(counts the exhibits in %s, and looks at the empty case)"))
 		)),
 		Map.entry(VenueData.Type.TAVERN, Map.ofEntries(
 			Map.entry("Emma", List.of("Evening crowd at %s feels just like a festival!", "Someone play a lively song at %s!")),
@@ -139,27 +150,9 @@ public final class VenueScenes {
 
 			LAST_VISIT_TICK.put(v.id, tickCount);
 			Venues.scan(lv, v);
-			String who = VISITORS[rng.nextInt(VISITORS.length)];
-
-			if (!v.functional) {
-				String miss = (who.equals("Gem") || who.equals("Chaos"))
-					? who + ": (peeks into " + v.name + ", notices it lacks " + v.missingReason + ", and leaves)"
-					: who.equals("Leo")
-					? "Leo: Missing " + v.missingReason + ". Leaving " + v.name + "."
-					: who + " stopped by " + v.name + ", found it missing " + v.missingReason + ", and left.";
-				VenueData.log(day, v.name, miss, 0);
-				notifyNearby(lv, bp, 0xF0A080, miss);
-				continue;
-			}
-
-			// Functional venue visit with unique multi-line chatter per follower!
+			// (5.7: only somebody who's really there, and it's they who say it: a line in chat from whoever isn't about is nobody's)
 			Map<String, List<String>> pool = LINES.get(v.kind());
-			List<String> lines = pool.get(who);
-			if (lines == null || lines.isEmpty()) continue;
-			String raw = String.format(lines.get(rng.nextInt(lines.size())), v.name);
-			String display = (who.equals("Gem") || who.equals("Chaos")) ? who + ": " + raw : who + ": " + raw;
-			VenueData.log(day, v.name, display, 0);
-			notifyNearby(lv, bp, v.kind().color, display);
+			if (!v.functional || !net.blackmarket.companion.life.Townsfolk.visit(lv, bp, pool, v.name)) { LAST_VISIT_TICK.put(v.id, tickCount - 1650L); continue; }
 			if (v.kind() == VenueData.Type.BATHROOM) {
 				lv.playSound(null, bp, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 0.35f, 1.1f);
 			} else if (v.kind() == VenueData.Type.APOTHECARY) {

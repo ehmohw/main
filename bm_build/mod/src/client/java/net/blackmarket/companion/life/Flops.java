@@ -33,7 +33,7 @@ public final class Flops {
 			var item = ((ItemDisplayAccess) d).bm$item();
 			var id = item.get(DataComponents.ITEM_MODEL);
 			if (id == null) continue;
-			String path = id.getPath(); if (path.startsWith("fit_ha_")) path = path.substring(7);
+			String path = id.getPath(); if (path.startsWith("fit_ha_") || path.startsWith("fit_") && path.startsWith("flip_", 7)) path = path.substring(7);
 			boolean bare = path.startsWith("unshod_") || path.startsWith("polish_");
 			boolean flip = path.startsWith("flip_"), slip = path.startsWith("slipper_");
 			if (!bare && !flip && !slip || !(Anim.raw(d.getId()) instanceof Display.RenderState rs)) continue;

@@ -32,7 +32,7 @@ ANC = '@e[type=minecraft:armor_stand,tag=bm.ffa,tag=bm.pvsel,limit=1]'
 CASE = '@e[type=minecraft:interaction,tag=bm.dchit,tag=bm.pvsel,limit=1]'
 ITEM_D = '@e[type=minecraft:item_display,tag=bm.dcitem,distance=..0.05,limit=1]'
 # the big ones' companion size (compsize: the owner's score, 1 = companion size, read `on owner` each tick)
-SIZE = {'apo': 'bm.apcs', 'omega': 'bm.omcs', 'ratking': 'bm.rwcs', 'lightbringer': 'bm.lhcs'}
+SIZE = {'apo': 'bm.apcs', 'axiom': 'bm.xjcs', 'omega': 'bm.omcs', 'ratking': 'bm.rwcs', 'lightbringer': 'bm.lhcs'}
 SIZE_FORM = {'lightbringer': 'bm.lhoph'}     # (its companion size is its Ophanim form's: Size puts that form on too)
 SOV = {1: 'Armored', 2: 'Broken', 3: 'True'}
 GOOSE = {1: 'Eldritch', 2: 'Lightbringer'}

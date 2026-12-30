@@ -1,0 +1,444 @@
+[abode]
+sc.cook: 8 items per coal. basic math | steak's almost done. dont open the furnace
+sc.lift: (he's carrying 2,304 blocks of cobblestone. He seems fine) | i carry this every day tbh
+sz.grow: bigger base. nice | room for more chests
+sz.shrink: starter base again. i respect it | cozy. dirt hut vibes
+[accessories]
+ac.on: oh sick, cosmetics | ty. does it have protection
+[away]
+hm.wake: huh. whos online | gm
+hm.back: wb | yo wb. nothing blew up
+aw.1: afk? | bro are you lagging
+aw.2: ok hes afk. im guarding you | (he's built a small dirt wall round you. For safety)
+aw.poke: (he crouches at you, very fast, several times) | (he punches you, once, lightly) hello
+aw.food: steak? | (he drops a steak at your feet, and looks at it, and looks at you)
+aw.throw: (he throws an egg at you. A chicken comes out) | snowball lol
+aw.back: wb | there he is. i mean. there you are
+th.snow: knockback lol | ok its on
+th.egg: free chicken | (he checks if there's a chicken)
+th.ice: ow. thats not even vanilla
+go.web: ugh. shears. who has shears | i have a sword its fine. this takes 9 years
+go.sand: soul speed would be so good rn | why does the sand have a face
+bc.off: needs a wither star. been there | nice beacon. needs, like, 164 iron blocks
+bc.on: ooh whose beacon | you can see that from my old base
+bc.speed: gotta go | ok this is better than sprint jumping
+bc.haste: HASTE 2. time to delete a mountain | instamine lets goooo
+bc.resist: could face tank a creeper rn. not going to. could
+bc.jump: (he jumps. He jumps again) | no stairs needed
+bc.strength: one shot everything | crit crit crit
+bc.regen: saving so much food | hearts go brr
+[bake]
+bk.go: 3 milk 2 sugar 1 egg 3 wheat. i know this one
+bk.wait: this isnt how cake works but ok | normally its instant
+bk.done: place it on the ground | 7 slices. im counting
+[beds]
+bd.day: cant sleep now, its daytime. well. you can | go for it. sets your spawn tho
+bd.eve: take it ill craft another. 3 wool 3 planks | sleep so the phantoms dont come
+bd.late: cant sleep either? wanna go mining | theres monsters nearby. theres not. im just used to saying it
+bd.woke: bro | ok ok. yours
+[belongings]
+paper: To Do ~ "get iron. get more iron. get wood"
+stick: Extra Stick ~ He's got 41 extra sticks.
+flint: Still No Flint ~ This is the flint. He's keeping it forever.
+wheat_seeds: Seeds ~ He punched some grass once. It's a memory.
+wooden_hoe: Do Not Use ~ "it's a joke but also i love it"
+glass_bottle: Water ~ Infinite. He knows a trick.
+[blasts]
+bl.tnt: TNT TNT TNT | who lit that. who LIT that
+bl.boom: welp | theres my floor
+bl.creep: aw man | (he's just standing there, looking at the hole)
+bl.hurt: how many hearts | eat something quick. here
+[brew]
+cf.brew: wait coffees a thing? | modded coffee. ok
+cf.sip: this gives speed 1 i swear | hot
+cf.offer: got you one | (he holds it out. He's put your name on it with an anvil)
+al.try: nether wart first. always nether wart | ok awkward potion. thats me
+al.boom: thats not in the wiki
+[bunks]
+b.good: {other}s chill. doesnt touch my chests | {other} and me have a sorting system
+b.bad: {other} put stuff in the wrong chest | {other} broke a block that i put there on purpose
+b.claim: {thing} is mine. i put a sign | can i have {thing}
+b.cramped: could dig down | we need a second floor. ive got cobble
+b.company: singleplayer was fine i guess | its better with people on
+l.like: light level good. nothings spawning in here | well lit. nice
+l.not: thats light level 3 at best. torch. TORCH | something could spawn there. right there
+[carry]
+y.up: ELYTRA?? oh. its emma. hi emma | im flying in survival
+y.left: ill boat | np ill take the minecart
+[crafts]
+sp.do: practicing w tapping | (he strafes round it the whole time)
+tg.do: gotta lead the shot | arc it a bit
+tg.hit: bullseye. redstone signal 15 | ez
+dn.bye: oh mb {other} | kk {other} gn
+[dangers]
+n.blood: thats not in my version | red moon. mob cap just doubled
+n.inv: ALIENS?? | ok nether portals are normal but this is where i draw the line
+n.dread: i dont have a block for that | stay in the light. how much torch do we have
+n.lucky: everythings dropping good stuff rn GO | luck night lets gooo
+v.dragon: DRAGON. crystals first. crystals FIRST | brought beds. dont ask
+v.wither: who put the third skull on | milk. bring MILK
+v.warden: (he's crouching) | nope. we dont fight that. it doesnt even drop anything
+v.elder: mining fatigue. great. GREAT | jumpscare fish
+v.ravager: raid captain?? | pillar up pillar up
+v.creaking: just break the tree lol | dont blink
+b.deep: crouch. dont stop crouching | put wool down
+b.soul: soul speed or were walking | skeletons everywhere btw
+b.basalt: i hate this biome. i ALWAYS spawn in this biome | bridge it
+b.pale: cool wood tho | im taking 4 stacks of this wood
+b.void: dont look at them. and dont fall | bring a pumpkin
+h.in: grief mission | in and out. 20 minutes
+h.boss: boss bar. BOSS BAR | who has potions
+h.vault: DIAMONDS | half each? half each
+h.win: gg | gg ez. it wasnt ez. gg
+h.fail: its fine i keep a backup chest | next time full netherite
+[days]
+dy.morn: gm | (he's already been outside, and there's a tree missing)
+dy.bed: gn | sleeping so it turns to day
+dy.rain: good fishing weather | lightning rod's up. were good
+sk.ill: got poison. or hunger. one of the green ones | half a heart. im ok
+sk.soup: mushroom stew? bowl included? ty | thats like 6 hunger. ty. fr
+st.story: so i spawned on a beach right. nothing. punched a tree. and that night i dug a hole and stood in it till morning. that was my first house. best house ive had | i had a dog once. i sat him down so hed be safe. im gonna go back for him
+st.snack: (he splits a stack of bread. Exactly) | steak for steak
+st.quiet: (he sits on a block near you, and places a flower between you, and that's it) | nice render distance tonight
+kn.who: its open | (he opens the door. He closes it. He opens it) come in
+kn.barge: could have been a zombie | oh hey
+dc.broke: did you need the {thing} for something | silk touch at least?
+dc.back: oh you put it back. ty | exact same spot. respect
+[diary]
+di.day: mined. found iron. 7 | placed a torch every 12 blocks. felt safe | a villager said hrmm. i think about it
+di.you: {you} gave me armor and didnt ask for it back | good player. 10/10 would share a server
+di.other: {other} never sleeps when i do. night takes so long | {other} let me name their sheep
+di.think: you can always go back up the way you came if you put torches on the left | the first night is the scariest. then you have a door
+di.list: NEED / wood / more wood / a door | COORDS / home / home but better / dog
+di.verse: i punched a tree / the tree didnt mind / a little block / was left behind
+di.ps: still need wood | found the dog | gg past me
+[doings]
+a.craft: ooh what recipe | 3x3 moment | save me the sticks
+a.smelt: bamboo's a bad fuel dont listen to people | use the coal block. its 80 items | while thats going lets sort the chests
+a.anvil: careful its gonna say too expensive | rename it | combine the books first
+a.enchant: hoping for fortune | 30 levels for unbreaking 1. classic | put a bookshelf there. and there
+a.trade: librarians. always librarians | what a rip off. do it again | he restocks twice a day
+a.brew: redstone makes it longer. glowstone makes it stronger | careful blaze powder's hot | whats that one do
+a.farm: replant | bone meal? | thats like 3 bread
+[dreams]
+dm.talk: ...need... iron... | ...left the furnace on... | ...did i... leave a torch...
+dm.mare: i fell in lava. with EVERYTHING. ...oh. ok. ok its all here | i logged on and nobody else was there anymore
+dm.walk: (he's punching the air, slowly, as if there were a tree) | ...dig down... never... dig down...
+[evil]
+ev.see: {other} is griefing | bro {other} just play normal
+[fiddle]
+fd.bell: raid? no? ok | villagers love this
+fd.clock: useful underground | ooh its nearly night
+fd.cake: 7 bites. i could | (he looks at it for exactly as long as it takes to eat a cake)
+fd.pot: decoration | flower pot. 3 brick. worth
+fd.water: water bucket. most important item in the game | grow
+fd.ghast: hes so dry. put him in water. i have a bucket. i ALWAYS have a bucket | hang on {name}
+fd.note: (he plays one note. He tunes it. He plays it again) | could make a door out of this
+fd.golem: sorting system!! alive one!! | good lil guy
+fd.statue: needs an axe. scrape him | f
+fd.egg: dont click it. it teleports | (he's clicked it. It's gone) mb
+fd.press: (he presses it) | whats this hooked up to
+[fits]
+fx.see: nice skin {other} | {other} where do you get skins
+[foes]
+f.warden: why. WHY | ill distract it. no i wont
+f.creaking: hitting it does nothing. heart. tree | look at it
+f.enderman: need pearls anyway | 2 high roof. he cant fit
+f.creeper: back up back up back up | aw man
+f.alien: shield up | they drop anything good?
+f.lucky: OH that ones got LOOT | dibs. not dibs. share
+f.prime: looting 3 where are you | cooked beef for a week
+[forms]
+x.eth: {other} how did you get shaders | ok {other} that is the best particle effect ive seen
+x.wf: {other} u good? | {other} want a steak
+z.eth: is that a nether star. its not a nether star | dont drop it near a cactus
+z.wf: that ones cursed. curse of binding probably | sad rock
+z.gem: {gem}. how rare is that. like y -59 rare? | {gem}. do we need an iron pick for it
+[furnish_own]
+wear iron_helmet: First Iron ~ Of course he kept it.
+wear leather_chestplate#00a8a8: The Shirt ~ It's the shirt.
+show wheat_seeds: Punched Grass ~ Day one.
+show stick: The Wrong Recipe ~ He was going for a sword.
+[furnish_own2]
+wear diamond_chestplate+iron/sentry: The Good Set ~ "for special occasions" (there haven't been any)
+show clock: Night Yet? ~ It's always worth checking.
+keep nether_star: Spare ~ "we did 2 withers. one was by accident"
+[hearts]
+hi: yo | (he crouches three times. It means hello) | whats the plan
+am: gm. whole day ahead
+night: we need a bed or a hole
+rain: thunder? good for a trident
+snow: leather boots so i dont sink
+hot: no trees. how do people live here
+ocean: boat? ive got a boat. ive got 5 boats
+cave: torches on the left. TORCHES ON THE LEFT
+nether: gold boots on. dont hit the pigs
+end: (he's put a pumpkin on his head) hi
+cherry: im taking a sapling
+village: free beds
+p.market: is this a server shop | 64 of WHAT for how much
+p.ship: technic pack | wheres their crafting table
+p.grave: someone lost their stuff here | f
+p.old: nice blockwork. im stealing this idea | jungle temple energy
+p.dungeon: SPAWNER. dont break it. xp farm | two chests. calling it
+p.dread: my f3 is broken in here | i dont like that theres no ambient occlusion
+p.deep: (crouching)
+p.nether: ok who has blocks. we need SO many blocks | dont. use. a. bed
+p.ruin: could rebuild this. got like 6 stacks of cobble | mossy ones are worth more
+p.odd: how was that generated | screenshot that
+m.elite: that ones got a name tag | full armor zombie. hate those
+m.champ: thats a boss bar mob
+m.blood: difficulty: hard
+r.place: remember {place}? still got the coords | i left a chest at {place}. its got dirt in
+r.boss: {boss}. gg. best fight | you had like 2 hearts vs {boss} and you just KEPT GOING
+r.close: you almost lost everything that time. i had a chest ready
+r.storm: that storm charged a creeper. A CREEPER
+low: (he's just standing on a block, looking out) | nobody was on today. felt long
+high: found diamonds. 8 vein. EIGHT | today was so good. nothing exploded
+fr: {other} want half my iron | {other} your base is sick | {other} wanna go mining later. no reason
+re: ty | gg | :)
+food: golden_apple ; cooked_beef bread baked_potato apple carrot cake ; rotten_flesh spider_eye pufferfish
+hint: could go for a gapple ngl | hungry. half a drumstick
+picky: its food {other}. it fills the bar
+yuck: {other} that gives you HUNGER
+disc: (he's stopped mining. He never stops mining) this one's my favorite
+biome: plains forest taiga
+wish: warm:sun ~ Watch a sunset ~ can we just watch it go down. from the roof. im usually underground ~ any roof. or a pillar. i can pillar ~ square sun. still good ~ i always thought night meant monsters. its also just this
+wish: cave: ~ Go down a cave ~ want to find a really big cave. like. a BIG one ~ down. listen for the bats ~ ok turn your torch off. no turn it off. look at the glow berries ~ been under here my whole life basically. nobody ever came WITH me
+wish: bring:bread ~ Bring him bread ~ could i have some bread. ive got steak. i want bread ~ just bread. 3 wheat ~ first thing i ever ate here. before i knew anything ~ ok im set. lets go do literally anything
+k: oak_log ~ The First Log ~ haste ~ this is the first block i ever broke. took ages. i did it with my hand. i was gonna make planks and then i just didnt. you have it. dont make planks. - steve ~ you still have the log. you didnt make planks
+home: chest barrel furnace crafting ~ sit ~ none ~ (he's moving things from one chest to another. It's sorted. He's sorting it again) | dont mind me. inventory day
+[hobbies]
+hb: building a house | dirt=Version 1 (Dirt) | cobblestone=Version 2 (Cobble) | oak_planks=Version 3. It Has a Roof
+hb.do: symmetrical. wait. no. off by one | the door goes in the middle so it has to be odd
+hb.done: {piece} done. its a box. its a good box | {piece}. come look
+gm.play: whats trump | i have a 7. is 7 good
+gm.win: oh did i win? gg | gg wp
+so.over: can i put a bed here. need to set spawn | gn all
+wl.hang: {what}. item frame. rotated it right | hung {what}. used the glow kind
+wl.look: {what}. good day | still got this from {what}
+[homelife]
+hd.as: grass_block=a grass block
+hd.tree: spruce. obviously spruce | put lanterns on it
+hd.gift: for you {other}. its in a shulker | {other} i made you a thing. dont unstack it
+hd.ta: {other} ty. fr. thats so nice | oh wow. ok im putting it in the good chest
+hd.you: merry christmas. its not much. its the best i had tho | here. i fished it up. took 4 hours. didnt mind
+hd.boo: boo
+hd.trick: trick or treat {other} | {other} got any gapples
+hd.treat: sick costume {other}. take a stack | oh no a monster. (he hands it a cookie)
+hd.year: new world. same seed | happy new year. gg everyone
+wd.sun: day {days}? idk. another one | nice
+wd.mob: {mob} outside. its fine. fence | theres {mob}. i could bow it from here
+wd.you: yo {you} just got back | there. nametag through the trees
+sg.look: no clouds. render distance 32 | that ones not moving. thats how you find north
+sg.pair: look {other} the moons full. slimes are gonna be nuts | (he hands {other} a spyglass, and shows them where)
+ty.do: sorted | everything has a chest now
+ty.say: {other} theres a chest for that | mb {other}. dropped it when my inventory was full
+sk.see: {other} is this your sock. it doesnt stack | sock. 1. {other}s
+hw.gift: chest=a chest with some basics in
+hw.in: nice base {other}. here, {gift} | starter kit for you {other}. {gift}
+hw.ta: {other}! come in. mind the hole | oh ty {other}. im putting that up right now
+bn.play: i only know the menu music | (he's got a note block)
+bn.done: that was actually good | again?
+rg.wait: right on time. steak's done | you always log on about now
+rg.miss: we did {what}. i kept your spot | missed you for {what}. no worries
+rm.tell: remember {what}. so good | {what}. top 3
+rm.no: nah {other} it was a zombie VILLAGER | wasnt there a boat {other}. im pretty sure there was a boat
+[match]
+mt.on: matching skins lets go | same team
+[mirror]
+t.meet: (they both crouch, very fast, for some time) | oh hey steve
+t.re: hey steve | (he drops him a flower. He's dropped a flower back)
+t.frame: thats me. in an item frame | hes so small
+t.two: two {other}s. duplication glitch | dont tell anyone. theyll patch it
+o.new: {outfit}. this has like 0 armor points | new skin. feels weird. nice weird
+o.again: {outfit} again. classic | this ones comfy
+o.off: the shirt. you cant beat the shirt | default. best
+[modes]
+c: creative?? lucky | could i have ONE block
+f: theyre flying. are they cheating | take fall damage like the rest of us
+s: survival again. good. its better | wb to hunger
+g: where did they go. did they DISCONNECT | HELLO? anyone on? HELLO
+b: oh. oh thank goodness. i mean. hey. wb | dont do that
+m: you vanished on me before. i kept your stuff in a chest. just in case
+[nights]
+pf.go: whats the attack speed on a pillow | sprint hit. knockback 2
+pf.hit: crit {other} | {other} got comboed
+pf.win: gg | feathers. like 9 stacks
+gh.tell: so theres this guy. looks just like me. but his eyes are all white. and you only see him far away. in the fog. and hes never on the player list | ok so you hear a cave noise. right. and youre not in a cave
+gh.hear: nope. torches. all of them | thats not real. is it. checking the player list
+gh.up: cant sleep. put 40 torches down | (he's walled himself in)
+tk.ask: {other} do {trick}. ill give you a bone | {trick}? {other}?
+tk.good: good dog. even if its not a dog | W
+tk.not: fair | its ok i just wanted to see
+tk.treat: hearts. it did hearts | here
+tk.belly: (he's right-clicking very gently) | so good. best mob
+[notes]
+n.open: chest 1: wood. chest 2: stone. chest 3: dont touch. (you can touch) | if im not here im at y 11. force of habit
+n.thanks: ty for {thing}. put it by the crafting table so i see it all the time | {thing}. nobody gives me stuff. i just find stuff
+n.wish: could use {thing}. no rush | adding {thing} to the list. under wood
+n.egg: (a floor plan of a square. There's a note: "add second square") | things i am scared of: 1. a hiss | (coordinates. They're for this room)
+o.room: left the furnace going at home. on purpose this time | ive got a door now. two blocks tall
+o.thanks: still thinking about {thing} | that {thing} pulled the room together
+o.want: if you see {thing} can we grab it | i have an empty spot thats {thing} sized
+r.treat: put {thing} in the chest for you | {thing} in the chest. fortune 3 day
+[outdoors]
+c.cold: powder snow. careful | campfire? | i can see my breath. thats new
+c.hot: water bucket. on me. now | no shade. no trees. why | (he's placed one block over your head)
+c.shore: turtles. TURTLES | could make so much glass | free kelp
+c.near: useful block | ooh. right click | (he crafts one more, for no reason)
+[outside]
+ot.go: touching grass. for once not punching it | brb outside
+ot.play: (he's quite good. He never misses. He won't stop crouching) | gg wp again
+ot.rest: clouds are square. always liked that | nap. (he looks for a bed. He makes do)
+ot.wet: splash | conduit when
+ot.sick: got the wither. a small one | brb sick
+[paint]
+bk.thanks: oh ty {other}. thats like +6 | {other} youre the best. full bar
+[pastimes]
+og.constellations: thats a creeper. thats also a creeper | if you connect those its a pickaxe
+og.fireflies: particles. but theyre alive | not taking one. ok looking at one
+og.dig: finally something im good at | (he's 30 blocks down) found iron
+og.boats: ice boat road next. trust
+og.skip: does that have physics | 4 skips. ok physics
+og.castle: 1x2 door so no spiders | sand falls. gotta put a torch under
+[perils]
+k.1: who stepped. WHO STEPPED | ok freeze
+k.2: thats 2 | wool. put wool down
+k.3: one more and we lose everything. go home | leave the loot. LEAVE THE LOOT
+k.4: WARDEN. RUN. DROP STUFF AND RUN | dont pearl. ok PEARL
+d.fall: water bucket next time | mlg practice?
+d.drown: door. DOOR. put a door down. it makes air | UP
+d.fire: bucket bucket bucket | jump in here
+d.cactus: classic | cactus. it eats items too btw
+d.lava: SWIM UP. dont panic. im putting water down | thats how i lost my first diamonds. are you ok
+[pets]
+pt.new: theres {pet} in here. ok its mine now | who tamed this {pet}
+pt.name: used my only name tag. {name} | {name}. wont despawn now
+pt.names: Dinnerbone | dog | Dog 2 | Biscuit | Chunk | Stack | jeb_
+pt.day: {name} followed me into the mine. walked it back. it followed me again | {name} sat on the chest. guess im not opening that chest
+pt.gone: {name}. "was slain". it just says that and then the chat scrolls | made a grave for {name}. poppy on it
+[pranks]
+pr.eek: BRO | {other} i nearly hit you with an axe
+pr.frame: who rotated my item frame | its upside down. 4 clicks to fix
+pr.back: whats on my back. is it an elytra. ...no | {other} got me
+pr.copy: {other} is crouch spamming at me. respect | ok thats pretty good
+pr.snow: {other} threw a snowball. its over for you {other}
+pr.did: lol it was me | sorry. pressure plate was right there
+pr.fake: day 1. i am {other}. i lost all my stuff in lava | {other} was here
+pr.cross: i dont use capital letters {other}. nice try | who wrote in my book. it doesnt even stack now
+pr.pay: got you back {other}. were good | even
+jk.off: oh was it loud. mb | ok
+[room_life]
+ac.snack: (he eats a whole steak in one and a half seconds) | snack
+ac.read: its a book. mines usually go on enchanting tables | (he's on the last page. It's all enchantments)
+ac.tea: hot leaf potion | no effects but nice
+ac.fit: (he's just jumping. He keeps jumping) | sprint training
+ac.dance: (crouch. Uncrouch. Crouch. Spin) | this is all i know
+ac.loaf: afk | (he's fishing. Indoors. There's no water)
+ac.train: w tap. jump. crit | axe or sword. axe. no. sword
+ac.fart: ...cave noise | (he blames a creeper)
+jk.play: found this in a dungeon | record time
+jk.love: THIS one | takes me back. to like. day 1
+jk.hate: is that 11. turn it off. thats 11 | nah
+bd.fight: we could just craft another {other}. theyre 3 wool | rock paper shears
+bd.floor: ive slept in worse. ive slept in a hole | fine. its fine
+v.same: {other} same build lol | nice {other} has one too
+v.got: got a {thing}. crafted it myself | my own {thing}. its going in the frame
+bx.mine: whos stuff is this | someone put things in my chest. its sorted wrong
+sh.ad: that shelfs looking good | everything on it means something. except the dirt. no the dirt too
+sn.in: {other}? ill come back later. nice base | just looking at the build
+sn.out: didnt take anything. put a torch up | {other} has a spruce trapdoor table. stealing that
+gp.hello: {you} joined the game | oh nice full server
+gp.tale: so then the creeper drops down BEHIND me. in my own house | and thats why you always carry a bucket
+gp.gos: {who} has a secret room. i can tell. the outside is 2 bigger than the inside | {who} waters my crops when im out. they think i dont know
+[rooms]
+r.move: i can live HERE? with you guys? | ok im setting my spawn
+r.home: wb | hey. chest is open if you need stuff | oh good youre on
+r.better: ooh you decorated | this is so much better than a hole
+r.top: this is it. this is the end base | been trying to build this since day 1. it wasnt the blocks. it was the other people
+r.bed: need a bed. or itll be night forever | 3 wool. ill get the wool
+r.light: too dark. something will spawn | torch
+r.open: theres a wall missing. creepers can walk in. CREEPERS | got cobble. can fix
+r.fav: would be cool to have {thing} | what if. {thing}
+r.decor: its a box. i like a box. could be more than a box | needs a painting. the creeper one
+r.visit: sick base {other} | {other} how did you do the ceiling
+r.host: {other} come in. mind the furnaces | hey {other}. steak?
+r.steal: did you need my {item} | u couldve asked lol | (he's checking all his chests. Again)
+r.back: oh theres my {item}. ty | all good
+[screen]
+gl.on: gui scale: smaller | i can see so far
+gl.sun: B) | brightness: moody
+[sightsee]
+g.up: oh nice upgrade | prot 4? | keep the old set as backup
+g.down: whered the good armor go | thats like half the points
+g.first: armor! finally. you were gonna get one shot | now a shield | iron helmet first always
+g.same: new trim? | clean | same stats but drip
+g.bare: base clothes | no armor. trust | (he takes his helmet off too)
+g.cold: armor ARMOR put it on | theres a skeleton like right there | you have 0 armor and im stressed
+s.pyramid: dig from the side. DONT step on the plate | tnt under that. free tnt
+s.jungle: 2 chests. one behind the levers | bamboo
+s.monument: milk. doors. patience | sponge room?
+s.mansion: bring beds. for the raid. to blow up. no wait | totems
+s.stronghold: portal room. need 12 eyes. we have 9 | library first
+s.city: swift sneak pls | nobody run
+s.trial: ominous bottle? | wind charges
+s.fortress: blaze rods. need 7 | wither skeletons. shield
+s.bastion: gold boots. trade. dont open the chest. DONT open the chest
+s.endcity: ELYTRA. its on the ship. GO | shulkers. levitation. careful
+s.outpost: allays in the cage?? let them out | bad omen incoming
+s.wreck: buried treasure map!! | under the back. theres a chest
+[tempers]
+scold: bro not cool | dont hit people. thats the one server rule
+oh: leave it. it wasnt doing anything | thats someones pet
+last: gg. youre wrong tho
+[ties]
+ti.out: me and {other} arent on voice rn | {other} griefed me. emotionally
+ti.sorry: {other} im sorry. i left you a chest. its got diamonds in | mb {other}. fr
+ti.ok: were good | gg. friends
+mo.tired: didnt sleep. phantoms | been up 3 nights. phantoms
+mo.buzz: {what} was insane | still thinking about {what}. clip that
+mo.cheer: {other} wanna just go mine. dont have to talk | (he drops {other} a poppy)
+mo.ta: ty. needed that | youre a good one
+nw.tell: yo {other}. {news} | {other} did you see chat. {news}
+nw.hear: no way | W
+nw.you: heard {news}. is that true. thats so cool | they said {news}. i said yeah thats who i play with
+nw.fix: i was there. slightly less than that. still cool | nah it was day. but yeah
+ry.eat: {other} this is like 20 saturation | full bar. ty {other}
+ry.wash: cauldron takes 3 levels | done. stacked them. they stack to 1
+pj.do: {other} does the redstone i do the blocks | {project}. need like 4 more stacks
+pj.done: {project} done. {other} come stand next to it. screenshot | {project}. and it even has a door
+tr.eve: its {other}s bday tmrw. got them a thing | dont tell {other}. theres a cake. well. 7 slices
+tr.mine: bday. been here a while huh | oh its today? ty. nobody ever knew before
+tr.wish: hbd {other} | happy birthday {other}. (he sets off 64 fireworks)
+tr.chair: thats {other}s spot. i put a sign | saving it for {other}
+tm.behind: BEHIND U | TURN
+tm.cover: got you {other} | get off {other}
+tm.good: gg {other} | {other} that was such a good crit
+tm.gripe: {other} stop punching the pigmen | {other} took my kill. its fine. its FINE
+as.hint: kinda want to do a thing. if youre free | hey whenever. no rush. got an idea
+as.stop: wait stop. look at that | hold up. screenshot
+as.ta: ty for stopping | ok. got it. lets go
+as.mem: still think about {wish} | {wish} was a good day
+[trance]
+w.off: lag spike | was i afk
+w.see: {other} timed out | {other} is afk. someone put a wall round {them}
+[week]
+wk.gift: made a schedule. its a map in a frame | server events. pinned
+wk.on: {what} today. everyones going | its {what}. already sorted my inventory for it
+sp.say: slime on my face. on purpose | glazed terracotta
+mr.in: {other} let me sort this. please. let me | (he's put down six chests, and he's labeling them)
+mr.ow: they left. was it the cobble | ok yeah thats a lot of cobble
+[zoomies]
+zo.run: SPRINT JUMPING | (he's bunny-hopping round the room, and he won't stop)
+zo.puff: out of hunger bar | k im done
+zo.see: {other} got speed 3 | tick rate went up on {other}
+dn.on: sorting. itll be a while | brb. actually. later
+dn.you: nah youre good. come in | signs for other people
+sc.teeth: (he has no idea how this works. He's doing it) | bone meal?
+sc.clean: 3 levels of water | dirt. of course its dirt
+bl.toss: lava bin. bye {item} | {item} despawns in 5 minutes. (he's still looking at it)
+[rows]
+tastes: fine | fine | dig | crafting_table furnace chest torch bed oak grass_block | bread cooked_beef torch oak_sapling apple coal
+treats: bread*8 torch*16 coal*8 cobblestone*32 | iron_ingot*8 diamond*1 golden_apple*1
+furnish: crafting_table furnace chest oak_planks cobblestone torch red_bed grass_block | iron_pickaxe torch apple map compass wheat_seeds | creebet pigscene wanderer meditative | wither skull_and_roses

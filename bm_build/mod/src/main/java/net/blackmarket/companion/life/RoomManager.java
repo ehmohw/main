@@ -133,6 +133,7 @@ public final class RoomManager {
 				"See " + info.name() + "'s rooms.",
 				CODE + 1 + i, 200));
 		}
+		a.add(Hearts.btn(Component.literal("Town venues").withColor(0xFFE08A), "Cafés, shops, stages and the rest that you've set up.", net.blackmarket.venues.VenueMenu.CODE, 200));
 		String msg = keys.isEmpty()
 			? "You don't have any follower rooms yet. Rename an item \"Emma's Room\" (or any follower's name) and put it in an item frame."
 			: "Pick a follower to manage their rooms from here.";

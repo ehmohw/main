@@ -71,6 +71,7 @@ public class BMCompanion implements ModInitializer {
 		net.blackmarket.companion.body.Mine.init();        // (3.6u: your own follower, when somebody else has the same one out - before every other click)
 		net.blackmarket.companion.body.Crew.init();        // (3.2r: your crew - the HUD's feed, your orders)
 		net.blackmarket.companion.body.FollowerAI.init();  // (3.2n: a follower is its own mob - its own AI, silent, never drawn)
+		net.blackmarket.venues.BMVenues.start();          // (5.7: town venues, a patch mod of its own till then)
 		net.blackmarket.companion.life.Life.init();        // (3.4a: follower life - reactions, idle life, scenes, petting, bond, fetching)
 		net.blackmarket.companion.life.ChaosGem.init();    // (3.5i: Follower #65 - The Gem of Chaos, Dread antithesis of Creativity)
 		net.blackmarket.companion.body.DreadStalker.init(); // (3.5k: Dread Stalker creative-only kill + daytime cleanup)

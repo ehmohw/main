@@ -1,0 +1,446 @@
+[abode]
+sc.cook: One simply... applies heat? Remarkable. Why did nobody tell me? | I've burned it. I've burned it MYSELF. I'm absurdly proud.
+sz.grow: At last, a room with some ambition. | Space! One may finally gesture.
+sz.shrink: Cozy. That's the word for it, isn't it? One of those words. | I had wardrobes larger. I wasn't happier in them.
+sc.lift: Eleven. Twelve. If anybody asks, it was fifty. | I'm told that one does this without an audience. How bleak.
+[accessories]
+ac.on: On anybody else, it would be a mistake. | Mm. Yes. A mirror. Quickly.
+[away]
+hm.wake: Mmh. Draw the curtains. No. The OTHER way. | I was in the middle of being adored. Never mind. What is it?
+hm.back: You're back. I was about to become concerned. It's very aging. | Ah! Finally, somebody to notice my hair.
+aw.1: Are you posing? You've chosen a poor angle. | I'll wait. I'm excellent at being waited for. This is new.
+aw.2: I once stood that still for a portrait. It took nine days, and a sandwich. | Say something. Insult me, even.
+aw.poke: (he taps you, once, with one gloved finger) | Hello? I'm being ignored. ME.
+aw.food: Grape? They're very good. I've bitten the seeds out. ...I haven't. | Eat something. You look like a statue of somebody poor.
+aw.throw: (a balled-up letter bounces off your nose) That was from my accountant. | I'm throwing a grape. It's the last polite one.
+aw.back: Ah. The lights are on. Lovely. | You left me with my own thoughts. Never do that.
+th.snow: In the CRAVAT! | I shall have satisfaction! And a towel!
+th.egg: Do you know what this coat COST? ...No. Neither do I, as it happens. | An egg. How agricultural.
+th.ice: I am WOUNDED. Socially. | Cold! How dare it be cold at me!
+go.web: It's in the hair. Nobody breathe. It's in the HAIR. | Unhand me! ...Un-whatever-you-have me!
+go.sand: Something has me by the boot. They're suede! | I'm being clung to by the poor. ...I suppose that I'd earned that.
+bc.off: A tower with no light in it. I know several people like that. | Somebody start this. I'll stand by, looking important.
+bc.on: Now THAT is an entrance. | Subtle? No. Good.
+bc.speed: One doesn't run. One arrives sooner. | How brisk. My coattails can't keep up.
+bc.haste: I've done four things today! FOUR! | Is this what it's like, being useful? It's quite moreish.
+bc.resist: Indestructible, at last. I always acted as though I were. | Do scratch the paint. Try.
+bc.jump: I bounded. Did anybody see me bound? | Boing. ...I'll deny it.
+bc.strength: I've opened a jar! | Careful. I'm dangerous AND beautiful.
+bc.regen: Ah. Like a long bath, taken by somebody else on your behalf. | My complexion adores this.
+[bake]
+bk.go: I shall supervise. ...No? I shall MEASURE, then. | Which one's the flour?
+bk.flour: I look like my own bust. | White was never my color. Brush me.
+bk.wait: One can't simply ring a bell for it? | I've stared at that oven for a quarter of an hour. It didn't even curtsy.
+bk.done: I made that. I helped. I was IN THE ROOM. | It sags. It's hideous. I want it framed.
+[beds]
+bd.day: In the afternoon? You've better breeding than I thought. | The left pillow is the good one. Tell nobody.
+bd.eve: Take it. I'll lounge. I'm a professional lounger. | It's four hundred thread. Or it was, before the dog.
+bd.late: You as well? The small hours are full of honest people. | Move over a little. No. A LITTLE.
+bd.woke: You've woken me, and robbed me. It's like being home. | I was asleep, and I was good at it.
+[belongings]
+glass_bottle: The Last of the '09 ~ Empty. He keeps the smell.
+paper: Father's Law, Annotated ~ The margins say "no", and "no", and "why?"
+gold_nugget: A Button ~ From his christening robe. There were forty.
+sweet_berries: Cecil's Present ~ "They're not poisoned this time. - C."
+feather: The Pen He Never Used ~ He'd a man for writing. Now he's got a pen.
+wheat_seeds: One Handful ~ From the first grain store that he opened himself.
+[blasts]
+bl.tnt: That is on FIRE, and somebody ought to be told! | Away from it! Mind the coat! Mind ME!
+bl.boom: My ears! My HAIR! ...In the other order! | How dreadfully common.
+bl.creep: It didn't even introduce itself! | A green one. Naturally. It clashes with everything.
+bl.hurt: You're bleeding. Sit. Use the handkerchief. It's silk. USE it. | Don't you dare. I've only just got used to you.
+[brew]
+cf.brew: So the beans go in the... Ah. One GRINDS them. | I'm making it myself. History will want to know.
+cf.sip: Bitter. Expensive. I feel seen. | (his little finger is out. It can't be helped)
+cf.offer: I made you coffee. ME. Drink it slowly, and look impressed. | One lump, or a sensible amount?
+al.try: Cecil does this with his eyes closed. How hard can... which one's bubbling? | A dash of this. For color.
+al.boom: I meant to do that. ...I didn't mean to do that. | My EYEBROW. Singular. Find the other one.
+[bunks]
+b.good: {other} has manners, and a sense of humor about mine. | {other} says good night to me. Nobody's paid to. Extraordinary.
+b.bad: {other} breathes. All night. In and out. | I asked {other} to lower the lamp. {other} asked if my arm was broken.
+b.claim: {thing} speaks to me. It says, "Aris, at last." | I'll be taking {thing}. ...MAY I take {thing}? There. I asked.
+b.cramped: I've been in smaller carriages. With a goat. Don't ask. | My elbow is in somebody. Do apologize to them.
+b.company: It turns out that I detest dining alone. I only ever had an audience. | Leave the door open. Somebody might come in and be fascinating.
+l.like: That's candlelight. That's forgiving. Leave it. | I look superb in this. Carry on.
+l.not: It's a trifle dark. Nobody can see the embroidery. | Another candle. I'm not at my best as a silhouette.
+[carry]
+y.up: Emma! My COAT! ...Oh. Oh, but look at the VIEW. | I'm not screaming. I'm projecting.
+y.left: No, no. Go on. I'll walk. Like a... like a WALKER. | Bring me back something from the sky.
+[crafts]
+sp.do: And turn. And thrust. And bow. The bow's the important bit. | You parry like a coat rack, sir.
+tg.do: The wrist does it. The rest of one merely watches. | Dead center, or I'll say that I wasn't trying.
+tg.hit: Naturally. | Did you see that? You saw that. Tell people.
+dn.bye: You're not at home, {other}. I understand perfectly. I've been not at home for years at a time. | I'll leave my card, {other}.
+[dangers]
+n.blood: A red moon. How theatrical. Do stand near me. | I look good in this light. It's the only thing to be said for it.
+n.inv: Uninvited. At THIS hour. In those SHOES. | They want to be ruled by one voice. I was that voice's son. Fight them.
+n.dread: I've been in that dark. I'd hoped that I'd dreamt it. Take my arm. | It doesn't flatter you, down there. It simply forgets you. Stay close.
+n.lucky: The heavens have dressed for us. | Quickly, wish for something vulgar.
+v.dragon: Good LORD. | I've met duchesses with that expression.
+v.wither: Three heads, and it still can't hold a conversation. | It rots what it looks at. I knew a judge like that.
+v.warden: (he is, for once in his life, not saying anything) | Don't breathe. Don't clink.
+v.elder: She waved a fish at me. I feel dreadful. | My arms have gone. I need those for gesturing.
+v.ravager: Somebody shut the GATE on that! | It's a bull, in a bad mood, in my way.
+v.creaking: It moves when one isn't looking. So does my brother. | Kill the tree. There's a heart in it. How gothic.
+b.deep: There isn't an echo. I always had an echo. | I'd like to go somewhere with curtains.
+b.soul: So many. And all of them somebody's servants. I'd like to say that I'm sorry. Is there a form? | They haven't any faces I know. That's rather the point, isn't it?
+b.basalt: Gray. Gray. GRAY. Who's responsible? | I've attended dinners with more life.
+b.pale: It's as if somebody forgot to pay for the color. | I don't care for how it looks at one.
+b.void: There's nothing holding anything UP. | How empty. It's like being right all the time.
+h.in: Robbery! In good company! Why did I never DO this? | I'll go in by the front. I look as though I own it.
+h.boss: That is a very large butler. | Good evening! We've come about the silver!
+h.vault: I grew up in a room like this. It's odd. It looks smaller. | Take the ugly things first. They're always worth the most.
+h.win: Ha! Did you SEE their faces? Drinks! Drinks for everybody! | Give half of it away. ...I said it before I'd thought. Good. Give half of it away.
+h.fail: We'll say that it was a rehearsal. | I've failed at grander things. One gets up.
+[days]
+dy.morn: Is it morning? Who authorized that? | I rose by myself today. No one had to pull a thing.
+dy.bed: I'm retiring. Applause isn't necessary. | Good night. Yes, I know. I said it first. I'm practicing.
+dy.rain: I refuse to go out in it. I'll be charming indoors. | It used to mean mud on the carpets. Now I think, "the barley."
+sk.ill: I'm dying. Tell Cecil that he may have the second-best hat. | Don't look at me. My nose is a color.
+sk.soup: You carried that up the stairs? For me? ...I don't know what one says. "Thank you," is it? Thank you. | It wants salt. It's the kindest thing that I've ever tasted.
+st.story: There was a prince who had everything, and it was all in the wrong rooms. No, don't look for the moral. I'm still looking myself. | Cecil once turned my father's wig into a ferret. In court. It ran the whole length of the table, and the ministers BOWED to it.
+st.snack: Halves. I've never done halves. Which of us holds the knife? | You've given me the piece with the icing. I saw that.
+st.quiet: (he sits beside you, and doesn't once mention himself) | It's pleasant, not being looked at. I'd no idea.
+kn.who: Enter! ...I do so love saying that. | A knock! From a person of quality!
+kn.barge: Announce yourself, or at least trip over something! | One moment, I wasn't arranged yet!
+dc.broke: The {thing}. Ah. Well. I've broken people's hearts over less. I don't recommend it. | {thing} was only a thing. I'm told that there's a difference.
+dc.back: You put it back. I never put anything back in my life. How do you do that? | {thing}, restored. You've better manners than my whole family.
+[diary]
+di.day: Boiled an egg. Told eleven people. | Learned the baker's name. It's Tam. It's been Tam for thirty years, apparently. | Lost at cards to my brother. He smiled. I'd have lost sooner, had I known.
+di.you: {you} told me I was being unbearable. I was! How refreshing. | I asked for {you} today, and not for anything. Simply for {you}.
+di.other: {other} laughed at me, and I found that I was laughing, too. Must look into it. | {other} works very hard. I mentioned it. They dropped a plate.
+di.think: He asked me once why I was given everything. I said, "Because I'm first." What a small answer. | One can be sorry AND well dressed.
+di.list: THINGS I CAN NOW DO / eggs / buttons / "please" / apologize (in progress) | PEOPLE I OWE LETTERS / (it's a long page) / (it goes over)
+di.verse: They set my place, they filled my cup, / they never met my eye. / I raised my glass. I drank it up. / I never once asked why.
+di.ps: Reread this. Winced. Good. | I'd word it better now. I'd MEAN it better, as well. | Still can't do eggs twice.
+[doings]
+a.craft: With your own hands? All of it? You astound me. | It's a little rustic. I want one. | Where does one buy... oh, one DOESN'T.
+a.smelt: So that's where spoons come from. | It's hot over there. I'll encourage you from here. | You've soot on your nose. It's rather dashing.
+a.anvil: One simply hits it, until it's sorry? | My cousin plays the harp with less feeling. | Mended! I always threw them away.
+a.enchant: Ask it for something extravagant. | It costs experience? Then I'd have been too poor for it. | How it glows. It wants to be admired. I understand completely.
+a.trade: He's robbing you, dear. LOOK shocked. | I used to say "take it off his taxes." I never asked what he had left. | Well done. He'll dine out on that.
+a.brew: It smells like Cecil's sleeves. | Is that one safe? He always says "mostly." | A vintage from about four seconds ago.
+a.farm: So that's bread, before. | I've eaten this all my life, and never once seen it standing up. | May I? ...I pulled it! It came OUT!
+[dreams]
+dm.talk: ...more... no, the GOOD spoons... | ...I said that I was sorry... didn't I say... | ...let them in... open the stores... let them all in...
+dm.mare: The wall... there was a wall, and I couldn't... Is it light? Is there a window? Open it. Open it, please. | He was standing over me. He was so YOUNG. ...Never mind. It's done.
+dm.walk: ...the third course... is a hedge... | ...I'm dancing... with the ambassador's... hat...
+[evil]
+ev.see: Oh, {other}. That's Father's voice. I'd know it anywhere. Do stop. | It's a splendid speech, {other}, and nobody'll come to the party. I've given it. Nobody came.
+[fiddle]
+fd.bell: And somebody comes? ...No. Quite right. Nobody ought to. | How I used to ring that thing. All day. For NOTHING.
+fd.clock: I'm fashionably early for everything now. It's a disaster. | That's the time? I haven't even begun to be late.
+fd.cake: I could simply look at it. For the first time in my life, I'm simply looking at it. | That's a three-tier silence.
+fd.pot: There. Every room wants something that didn't cost anything. | I put that there. It suits the wall. It suits ME.
+fd.water: You need this every DAY? What a hold you must have over people. | Drink up, darling. You look parched.
+fd.ghast: {name}, you're a RAISIN. We'll have you moisturized in no time. | I was locked away in the dry myself, {name}. One comes back from it.
+fd.note: Lessons for eleven years, and that's what's left. (it's a perfect scale) | Father said that music was for servants. I played it at him.
+fd.golem: He's copper, he's four feet tall, and he's better organized than the treasury. | You there! ...No. "Excuse me." Excuse me, little sir. Thank you.
+fd.statue: He's been on his feet too long. Nobody told him that he could sit. | I've stood at functions like that.
+fd.egg: What a decanter that would make. ...I'm JOKING. It's twitched. | It's black, and it's royal, and it's not speaking to anybody. I had a phase like that.
+fd.press: What does this summon? ...Nothing? Then who's it FOR? | I pressed it. I always press it.
+[fits]
+fx.see: {other}. Turn. Slowly. ...I'm furious that I didn't think of it. | Who dressed you, {other}? Marry them.
+[foes]
+f.warden: No. No, no. One doesn't fight that. One apologizes, and backs out of the room. | I'd like it noted that I advised against this.
+f.creaking: Not the wood, the HEART. It's in the tree. It's always in the family tree. | Eyes on it! I'll be charming in its direction!
+f.enderman: He's holding a clod of earth. He's having a hard enough day. | Never meet the eyes. I had an aunt.
+f.creeper: Keep it off the good clothes! | Stab it from over THERE!
+f.alien: Trespassers! Without so much as a card! | One queen, one thought, and a million empty faces. I've BEEN to that party.
+f.lucky: It glitters. I want whatever it's having. | That one's got deep pockets. I can always tell.
+f.prime: THAT is a roast. | Medium rare. After you.
+[forms]
+x.eth: {other}, you're outshining me. I'm allowing it. ONCE. | Well. {other}. One tries to dress for the evening, and then THAT walks in.
+x.wf: {other}, my dear. Anger's terribly draining, and it doesn't go with anything. Come and sit. | I know what it is, to be shut up in the dark with that, {other}. I'll wait here till you're out.
+z.eth: Father would have started a war for that. I think that he may have. | It's lovely. I don't want it. ...How strange. I really don't want it.
+z.wf: Somebody's whole grudge, in one stone. I've carried smaller. | Put it down gently. It's sulking.
+z.gem: {gem}! I'd have had that on a ring by teatime, once. | Very pretty, {gem}. And no, I'm not touching it. I'm growing.
+[furnish_own]
+wear leather_chestplate#34409a: The Second-Best Coat ~ He has a second best now. It's humbling.
+wear golden_helmet: The Heir's Coronet ~ It never fitted.
+show sweet_berries: Still Life, With Regrets ~ He painted it. He ate it after.
+show feather: The Apology Pen ~ It's nearly worn out.
+[furnish_own2]
+wear golden_chestplate+amethyst/silence: Parade Armor ~ It's never been in a parade.
+show clock: Cecil's Watch ~ It runs backward on Thursdays. They think it's hilarious.
+keep emerald: The Baker's Change ~ Tam gave it to him. He's never been given change before.
+[hearts]
+hi: You rang? I like to say it. | At your service. It's a joke. It's mostly a joke. | Ah, there you are. I was wasted on that room.
+am: Morning. I've been up for minutes.
+night: Now THIS is an hour. Where's the party?
+rain: You summoned me into WEATHER.
+snow: How becoming. Everything's wearing white. I'll have to try harder.
+hot: I'm wearing velvet, and I refuse to discuss it.
+ocean: The sea! It's very large. I expect it knows.
+cave: A cellar! ...Without wine. Then why?
+nether: It's like the kitchens. I went once.
+end: It's terribly chic, and there's nobody to be seen by.
+cherry: Oh, now that's just showing off. I adore it.
+village: Good people of the... no. No. "Hello." That's all one says. "Hello!"
+p.market: Everything here fell off a carriage. I recognize some of it. It's MINE. | Do you know, they'd never have let me in, before? I had to be dead to be interesting.
+p.ship: No windows, no wine, no opinions. Barbaric. | They polish the floor, and nobody dances on it.
+p.grave: I ought to know more of these names. I ought to have known them BEFORE. | One moment. That one was a cook. I'm nearly sure. Thank you, madam.
+p.old: Look at the molding! Somebody CARED. | I've inherited places like this. They always want more roof.
+p.dungeon: I've seen the inside of a cell. I'd prefer the outside. | It lacks a woman's touch. Or a mop's.
+p.dread: Quick, talk to me about anything. Hats. Talk about HATS. | It smells of old promises.
+p.deep: Not one clink. I've put the glass away. Be impressed. | So quiet. One hears oneself. How ghastly.
+p.nether: Who's in charge here? I'd like a word about the heating. | I'm glistening. I refuse to say the other thing.
+p.ruin: It fell because nobody asked the people holding it up. They usually do. | A fine house, once. So was mine.
+p.odd: I don't know what that is, and I must have it. | Is it art? It looks at one like art.
+m.elite: Somebody's been promoted. | That one's got a better tailor.
+m.champ: Champion of WHAT? Who voted?
+m.blood: The guests have turned.
+r.place: Do you recall {place}? I complained the entire way. I'd go back tomorrow. | {place}! I've told everybody that it was my idea.
+r.boss: You felled {boss}, and you still had time to tease me about my boots. | I toasted you for {boss}. I toasted you twice. I don't recall the third.
+r.close: You almost died, that time. I'd not have known what to do with my hands. Don't.
+r.storm: That storm! It took my hat. It was a duke's hat. It's a cow's now.
+low: I'm being quiet. Mark the date. | I looked in the glass, and saw him. The old me. He waved.
+high: I'm magnificent today! And I held a door! | Somebody saved me a seat. Nobody MADE them. Somebody simply saved it.
+fr: {other}, sit with me. I'll be fascinating. Then you may have a turn. | What's it like, {other}? Whatever it is that you do all day? No. I'm truly asking. | {other}, I've brought you something. It's not a bribe. It's just nice.
+re: How kind. I'll be insufferable about it. | You mean that? ...You do. Good heavens. | Touché.
+food: golden_apple ; sweet_berries glow_berries cake honey_bottle cooked_mutton pumpkin_pie ; rotten_flesh dried_kelp potato
+hint: One gets a craving for something golden. It's a birth defect. | I won't hint. Hinting's for people with less jewelry. ...Something round. And golden.
+picky: {other}! There are people who'd... No, truly. There ARE. Eat it.
+yuck: {other}. I once had a man exiled for serving that. I was wrong. But ONLY about the exile.
+disc: They used to play that when I came down the stairs. ...I still know the stairs.
+biome: flower_forest cherry plains
+wish: village:people ~ Visit a village ~ I'd like to see how people live. When I'm not on a balcony. ~ Any village. I'll leave the medals at home. Most of the medals. ~ A woman gave me an onion. For free. I've no idea what to do with it. ~ I'm going to plant it. Don't laugh. I'm going to PLANT it.
+wish: place:p199_kingdom ~ Go back to the palace ~ I've got to go back there. To the halls. I'd rather that you came. ~ Under the glow. You'll know the wall when I stop talking. ~ That's where they found me. It's been painted. It's a nice color. ~ I told him that I forgave him. Then I told the wall. The wall took longer.
+wish: bring:bread ~ Try plain bread ~ Do you know what I've never had? Bread. JUST bread. No swan. ~ Plain! With nothing on it! ~ This is what they were asking for? THIS? It's so little. ~ I'd have given it to them. If I had once gone down and looked. Remember that for me.
+k: gold_nugget ~ The First Button ~ luck ~ I had forty of these, and a man to do them up. I do my own now. You'll have noticed that they're crooked. This one's yours. It makes people hold doors. - Aris ~ You kept it! It suits you. Everything of mine does.
+home: candle bookshelf chest bed ~ bow ~ none ~ (he's arranged himself on the furniture, as if for a painting) | Do come in. I've been lonely at myself.
+[hobbies]
+hb: writing apologies | paper=A Letter to a Cook | writable_book=Letters, Volume One | flower_banner_pattern=The One to His Brother
+hb.do: "Dear sir. You won't remember me. You'll remember my father's boots." ...No. Too witty. Again. | It's odd work. One has to leave oneself OUT of it.
+hb.done: {piece}. Done. I didn't use the word "but" once. | {piece}. I'll need a stamp, and some courage.
+gm.play: I'm bluffing. Or AM I? ...I am. Drat. | Cards! At last, an accomplishment that I actually have!
+gm.win: Pay up! ...No? We're playing for buttons? I've SO MANY buttons! | I win! It's hereditary.
+so.over: I'll stay! I've brought four trunks. | Which one's the guest wing? ...THIS is the guest wing. How snug!
+wl.hang: {what}, framed. I had them leave a little room, for my better side. | I hung {what} myself. There's a hole there, there, and there. It's behind one of those.
+wl.look: {what}. We look like people who like each other. How nice. | I've had my portrait done forty times. {what} is the only one that I look at.
+[homelife]
+hd.as: purple_wool=a very grand cushion
+hd.tree: More gold. MORE gold. There. Now one more. | We'd forty footmen for this. It's far better with a stepladder and an argument.
+hd.gift: {other}! I chose it, I paid for it, and I tied the bow. Observe the bow. | A trifle, {other}. It took me nine shops. Merry Christmas.
+hd.ta: {other}, for me? But I've given you no orders to. ...That's what makes it a present, isn't it? | {other}! I shall wear it, whatever it is!
+hd.you: Merry Christmas. It isn't gold. I thought about it for once. | For you. I wanted to give you a dukedom. They tell me that it isn't done anymore.
+hd.boo: I'm {costume}. Plump me. | Tremble! For I am {costume}!
+hd.trick: Trick or treat, {other}. I've never begged before. It's marvelous. | {other}! Sweets, or I'll be witty at you!
+hd.treat: Oh, {other}, how HIDEOUS. Well done. Take the big one. | Splendid! Dreadful! Here, {other}, have two!
+hd.year: Happy New Year! I resolve to be a third less dreadful! | Midnight! Glasses up! To everyone who isn't here, and everyone who is!
+wd.sun: The only thing that I've ever let upstage me. | It does that for everybody. Even the ones with no windows. Good.
+wd.mob: {mob}. On the lawn. In THIS economy. | There's {mob} outside. Don't wave. It'll think that it's a party.
+wd.you: There's {you}! Quick, look as if I haven't been watching for an hour. | {you}'s home. Somebody strike up a band.
+sg.look: All those, and not a one of them is mine. How restful. | I had a ceiling painted like that, once. They've done it better.
+sg.pair: Lie down, {other}. No, on the GRASS. I'm doing it. If I can do it, you can. | Which one's yours, {other}? You may have two. I'm feeling generous with the sky.
+ty.do: I moved a chair. The room was better. I moved it back. That was better, too. | I've no idea where that goes. Somebody always just... took it.
+ty.say: I dropped it there, {other}, because I've never in my life seen where things go AFTER. | You're quite right, {other}. Hand me the... what's it called? The BROOM.
+sk.see: There's a sock here, {other}. It's been here longer than some dynasties. | {other}. Your hosiery is receiving visitors.
+hw.gift: candle=a very good candle
+hw.in: {other}, dear friend! I've brought {gift}. It covers a multitude of kitchens. | To your new house, {other}. {gift}. Yes, I know. I'm wonderful.
+hw.ta: {other}! You've come to see how I'm slumming it! I'm having a lovely time! | For me? {other}, I'm supposed to be past all that. Give it here.
+bn.play: I'll conduct. ...Then I'll play. But I'll play WITH my eyebrows. | From the top. Try to look as though you've been to a concert.
+bn.done: Encore! I'll decide when we've finished! | We were dreadful. I've never enjoyed myself so much.
+rg.wait: You're here. I'd set out the good cup, and I was beginning to feel silly. | On the dot. I've known clocks less reliable. I've known kings.
+rg.miss: You weren't at {what}. I sulked, superbly. | We had {what}. I saved you a chair. I sat next to it, looking tragic.
+rm.tell: {what}! Allow me. I tell it so much better than it was. | One word: {what}. ...Yes. Exactly. I'm smiling, too.
+rm.no: {other}, I was wearing the BLUE. I remember, because I looked incredible. | That's not at all how it went, {other}. In mine, I'm taller.
+[match]
+mt.on: Matching. I once had a servant whipped for... No. Never mind. It's lovely. I'm so glad that we match. | Now they'll know that you're somebody. You always were, dear.
+[mirror]
+t.meet: Finally, somebody worth talking to. | Oh, but you're EXQUISITE. Are you sorry yet? ...Me, too.
+t.re: After you. No. After ME. No... After you. We're improving! | Did yours forgive you, as well? ...Isn't it awful? Isn't it wonderful?
+t.frame: The frame's a little plain. The subject's divine. | There I am. Behind glass. I spent years in there, you know.
+t.two: Two of {other}! At last, a party! | {other}, and {other}. Which one of you is going to laugh at my joke?
+o.new: {outfit}. The world's not ready. I'm going out in it anyway. | Is it too much, {outfit}? Good.
+o.again: {outfit}, again! One's been SEEN in it! ...Well, let them see. | I've always said that {outfit} ages well. As I do.
+o.off: The old coat. I've been so many people today. | Myself again. It gets easier.
+[modes]
+c: Unlimited everything? I had that. It isn't what you'd think. | Make something for somebody else. That's the trick of it. It took me forever.
+f: Show-off. | Come down! I refuse to talk to the bottom of a boot!
+s: Mortal again. It's so much better for the character. | Ah, you've rejoined the rest of us in the queue.
+g: What have you... WHERE have you... Somebody ring something! | They've been ABDUCTED! Without me!
+b: You came back. I'd started a speech. I'd have cried in it. | Oh, there. THERE. I was perfectly calm. Don't check.
+m: You vanished on me, a while ago. I've been vanished on before. I'd rather it didn't become a habit.
+[nights]
+pf.go: Pillows, at dawn! ...It's ten at night. Pillows, NOW! | I choose the one with the tassels!
+pf.hit: Touché, {other}! TOUCHÉ! | For CHIVALRY, {other}! And for spite!
+pf.win: I surrender! With style! | Feathers. In the hair. It'll take a week. WORTH it.
+gh.tell: They walled up a room in the east wing. It was hardly used. And at every banquet after, there'd be one place too many laid... and the wine in that glass went DOWN. | A lord heard scratching in the wall, and he said, "Rats." And very politely, from inside the wall, somebody said, "No."
+gh.hear: Hah. Very droll. Would somebody hold my hand? | I've been on the other side of that one. It's mostly boring.
+gh.up: I'm awake, because I choose to be. All night. With every candle. | Was that the wall? I don't... I don't care for walls.
+tk.ask: {other}. {trick}, if you'd be so good. That's a "please," you'll notice. | Attention, everyone! {other} will now {trick}!
+tk.good: Bravo! BRAVO! Somebody give that animal a title! | Flawless. I've had courtiers who couldn't.
+tk.not: Refused! To my FACE! I'm enchanted! | Quite right. Make them ask twice.
+tk.treat: Here you are, {other}. From my own plate. I know. | Gently. These are the good gloves. ...They WERE the good gloves.
+tk.belly: Is THIS what it's like, {other}? Being adored for nothing at all? Teach me. | There. There. Yes. You're terribly important.
+[notes]
+n.open: To whoever's reading: it's rude, and I'm flattered. - A. | {you}: page four's about you. It's all good. Page five's about my hair.
+n.thanks: {thing}. You noticed that I'd noticed it. Who raised you? They did it well. | I've had chandeliers that I liked less than {thing}. Thank you.
+n.wish: One doesn't like to ask. One's TERRIBLE at not asking. {thing}. There. | A room without {thing} is only a box with a door. I speak in general.
+n.egg: (a grocery list. Beside "potatoes" he's written: "what ARE they?") | Practiced being modest today. I was extraordinary at it. | Cecil has drawn a mustache on page nine. On ME. On EVERY me.
+o.room: I made my own bed this morning. It looks like a shipwreck. I'm so proud. | I've a key. To a door. On a string. I keep taking it out to look at it.
+o.thanks: That {thing}. I haven't mentioned it to more than thirty people. | You gave me {thing}, and you didn't want anything for it. I've been turning that over.
+o.want: Hypothetically, if one were passing {thing}, one might pause. | I dreamt about {thing}. It was on the left of the window. It was very specific.
+r.treat: I've left you {thing}. In the chest. No, no speeches. ...A SMALL speech. | A present, in the chest! {thing}! I bought it with money! Out of a POCKET!
+[outdoors]
+c.cold: Fetch the... No. I'll fetch it. Where's it kept? | My breath looks expensive. | I had furs. I gave them away. It was noble, and I'm FREEZING.
+c.hot: I'm wilting. Look at the cuffs. | Something with ice in it. Before I say something I regret. | Even the flies are too warm to be rude.
+c.shore: Sand. It gets into one's reputation. | I shall recline. Wake me if somebody important drowns. ...Or anybody. Wake me if anybody does. | The sea breeze is doing WONDERS back there. Look.
+c.near: Now there's something with a bit of polish. | (he checks his reflection in it, and approves) | One gravitates.
+[outside]
+ot.go: Very well. Nature. Let's see what the fuss is. | Fresh air! In the FACE! Is it always like this?
+ot.play: I caught it! With my HANDS! Is that allowed? | Over here! No! Not at the head! Not at the HEAD!
+ot.rest: One is lying on the ground. On purpose. One's rather enjoying it. | That cloud's the Duke of somewhere. It's got the chins.
+ot.wet: I'm in a PUDDLE! I'm in a PUDDLE, and nobody can STOP ME! | These boots were made for marble! HA!
+ot.sick: I've caught a chill from JOY. (he sneezes) Tell people it was a duel. | Never again. Tomorrow, perhaps.
+[paint]
+og.easel: A landscape. With me in it. ...Fine. WITHOUT me in it. | A touch more gold on that tree. It'll thank me.
+bk.thanks: For me, {other}? And it's still in the TIN! How marvelously real! | I'll have it with the good plates, {other}. I'll wash the plates. I know how, now.
+[pastimes]
+og.constellations: That's the Spoon. That's the Larger Spoon. I was never listening. | If you squint, that one's my profile.
+og.picnic: One sits ON the food, or beside it? | Ants! They're carrying off the cheese! ...They're very ORGANIZED about it.
+og.tales: So there I stood, in front of the ambassador, with no trousers, and I said... | It's all true. I've only improved the parts that needed it.
+og.garden: I planted that. It's a stick. Give it TIME. | Mud, under the nails! I've got mud under the nails! Look!
+og.duel: En garde! And do mind the face! | A hit! A very palpable... ow. On me. On ME.
+og.petals: Pink, all over the shoulders. I couldn't have paid for it. | They come down for anybody. How democratic.
+og.busk: A coin! They THREW me a COIN! I've earned a COIN! | Any requests? That aren't "stop"?
+[perils]
+k.1: What a hideous noise. I do apologize. Was that me? | Something's displeased. I know the tone.
+k.2: Twice, now. I'd suggest that we take our boots off. | I'd like to leave a party before I'm asked to, for once.
+k.3: The next one brings the host. OUT. | I've tested people's patience for a living. That's the end of it. Go.
+k.4: It's HERE! Leave the hat! LEAVE THE HAT! | RUN! I'll be graceful LATER!
+d.fall: From THERE? In those shoes? | One bows at the top of the stairs. One doesn't dive.
+d.drown: UP! You're turning a color! | Emma's lot can do that! We cannot! UP!
+d.fire: You're alight! It's not a good look! ROLL! | Put them out! Use the wine! USE THE WINE!
+d.cactus: It's a chair with no manners. | Tweezers. Hold my glass.
+d.lava: NO! Out! OUT! Give me your... give me your HAND! | You're singed. You're alive. I'm sitting down.
+[pets]
+pt.new: Something has moved in. {pet}. It hasn't bowed. I like it. | I appear to have {pet}. Was I consulted? No. Good.
+pt.name: You shall be {name}. There's paperwork. I'll skip it. | {name}! It's got a ring to it. It's got a RING to it. Never mind.
+pt.names: Viscount | Marzipan | The Ambassador | Tam | Truffle | Lady Elbow
+pt.day: {name} sat on the velvet. I moved the velvet NEARER. | I told {name} everything. {name} yawned. It's so honest.
+pt.gone: {name} has gone. I didn't have a man to do it. I dug it myself. | One thinks, "It's only an animal." One's an idiot.
+[pranks]
+pr.eek: Good GRIEF, {other}! I've swallowed my OLIVE! | I shrieked. I'll thank you to say that it was a baritone shriek.
+pr.frame: I'm UPSIDE DOWN. ...The jawline holds up, I must say. | Who's done this? It's treason. It's very GOOD treason.
+pr.back: On my BACK? Is it a stain? Is it a STAIN?! ...{other}. You beast. | There's nothing there. I took the whole coat off. There's NOTHING there.
+pr.hey: {other}, darling, don't turn round, but there's something on your back. It's got legs. | {other}. The back of you. I'm so sorry. I couldn't not say.
+pr.copy: Is that ME, {other}? You've got it! You've got the wrist! | {other}, I'm offended. Do the hair again.
+pr.snow: Down the back of the CRAVAT, {other}! That's a WAR! | {other}! I'll have you know that this hair is STRUCTURAL!
+pr.did: It was I! Cecil taught me! Blame Cecil! | Guilty! Gloriously!
+pr.fake: Dear diary. I, {other}, have again failed to be Aristocratus. I weep. | Today I looked at the prince's coat, and I felt poor. Yours, {other}.
+pr.cross: {other}! I'd NEVER write "gorgeous" with one R! | A forgery. The flattery's right. The spelling's a disgrace.
+pr.pay: We're square, {other}. A prince pays his debts. He's just learned to. | HA! That's for the last one, {other}!
+jk.off: I was swaying to that. | Silence. How... rural.
+[room_life]
+ac.snack: A little something, before the little something. | I got it out of the cupboard. By MYSELF.
+ac.read: There's a poor man in this one, and he's the HERO. Who knew? | I used to have these read to me. One misses the good bits.
+ac.tea: Milk SECOND. We're not savages. | I poured. For somebody ELSE. Look at my hand. It's steady as anything.
+ac.fit: I'm told that this keeps the waistcoat honest. | One. ...That's plenty.
+ac.dance: And step, and turn, and break a heart, and step. | One needs a partner. That chair will do. Madam.
+ac.loaf: I'm not idle. I'm decorative. | (he's draped over it, one hand trailing, like something spilled)
+ac.train: Keep the point up. Keep the chin up. Mostly the chin. | A sharp edge, a clean cuff. That's all I was ever taught.
+ac.fart: ...That was the upholstery. | One's ancestors would have blamed the dog. I haven't got a dog.
+jk.play: Something with violins. Nobody dies in it. | A little atmosphere.
+jk.love: Oh, this is DIVINE. Who wrote it? Are they alive? Can one MEET them? | I'm dancing on the inside. It's getting out.
+jk.hate: Is it broken? ...It's meant to be like that? | I've heard geese with better phrasing.
+bd.fight: {other}. I'm the elder. I'm the PRINCE. I'm... no. Take it. TAKE it, before I change my mind. | We'll toss for it, {other}. Heads, I win. Tails, I'm brave about it.
+bd.floor: The floor. Me. On the floor. I'm doing WONDERFULLY. | It's quite firm. One can feel one's soul.
+v.same: {other} has the very same one. We've both got excellent taste. Or neither. | You COPIED me, {other}! Good. I've arrived.
+v.got: I've acquired a {thing}. With my OWN taste. | My {thing}. Nobody inherited it. It's new. It's MINE.
+bx.mine: There are strange objects in my chest. Are they gifts? I'll be gracious. | Somebody's been at my chest, and left MORE in it. This never used to happen.
+sh.ad: I arranged that. By height, and then by how much I like them. | It's no gallery. But I can reach everything.
+sn.in: {other}'s out. I'll just see how the other half... oh. It's charming. | One doesn't pry. One admires, closely.
+sn.out: {other} has six spoons, and they're ALL different. Marvelous. | I left a note. It says, "Lovely." I signed it four times.
+gp.hello: {you}! We were just talking about you! All right, about ME! But fondly, about you! | Make way! Make way! It's {you}! Sit by the interesting one!
+gp.tale: ...and THAT is why one never proposes to a woman holding a trout. | ...so Cecil said, "Technically, your Grace, it's still a horse"...
+gp.gos: You didn't hear it from me. You DID hear it from me. {who} cries at weddings. | I'm told that {who} has a tattoo. I'm told that it's a potato.
+[rooms]
+r.move: This is mine? All of it? ...Both walls? | I had a wing. I got lost in it. I won't get lost in this. I'm so relieved.
+r.home: There you are! I've been host to nobody for HOURS. | Welcome home! I plumped a cushion! | Do sit. I'll do the talking. You look tired.
+r.better: You've had it DONE! | It has a certain something! It's a chair! But what a chair!
+r.top: It's perfect. And I'm only in it because you wanted me here. Give me a moment. | A palace is just a lot of rooms where nobody's sitting. THIS is a room.
+r.bed: I slept upright. I looked like a coat. | I don't need the canopy. I NEED the bed.
+r.light: One can't be admired in the dark. Believe me. | A candle or two? I've walked into the same vase three times. We're on terms now.
+r.open: It's very airy. There's a wall MISSING, but it's very airy. | The breeze is handling my curls without permission.
+r.fav: Were {thing} to turn up, I'd weep. Attractively. | I see {thing}. There. In the corner. Don't you see it? One DOES need to buy it first.
+r.decor: It has the look of somewhere that a potato would be happy. Something gold, perhaps? | Curtains. I'd do a DEED for curtains.
+r.visit: So THIS is where you hide, {other}. It's enchanting. Where's the rest of it? | {other}, I love what you've done with the... floor.
+r.host: {other}! Welcome! Sit! Admire something! | You've come to ME, {other}! Of your own accord! I'll get the good cups!
+r.steal: My {item}! ...Well. I suppose that my family's been doing it to everybody else for centuries. | You've an eye, I'll give you that. That's the best {item} in the room. | I'd have GIVEN you the {item}. I'm trying out giving.
+r.back: You returned it. I've never seen that done. | How decent of you. How annoyingly DECENT.
+[screen]
+gl.on: Do they make me look learned? They'd better. I'm not taking them off to read. | How awful. Everything has edges.
+gl.sun: Now nobody can tell where I'm looking. I'm looking at myself. | Mysterious. Wealthy. Slightly blind.
+[sightsee]
+g.up: Now THAT has some cut to it. | Splendid! You look like somebody I'd be rude to, by accident, and regret. | It gleams! It fits! My work here's done!
+g.down: We've come down in the world, have we? | Darling. No. Is it LAUNDRY day? | I'd not be stabbed in that. I'd not be SEEN in that.
+g.first: Ah! You've discovered getting dressed! | Do up the side. One's organs are private. | My father sent men out with less than that. I signed the paper. Wear it. ALWAYS wear it.
+g.same: A fresh look! I'm thrilled! Turn! | Same protection, better drama. | One never wears the same thing to two wars.
+g.bare: Off duty! I'll fetch the slippers! | How soft you look. It's a compliment. | At ease. I've always wanted to say it nicely.
+g.cold: Not OUT here! It's full of people with KNIVES! | Put it back on, or I'll have to stand in front of you, and I bruise like a plum. | Bravery is terribly badly dressed.
+s.pyramid: He had himself buried with his furniture. I considered it. | All this, for one dead man. I'm in no position to comment.
+s.jungle: The garden's got OUT. | Moss on everything. It's almost a color scheme.
+s.monument: Damp. Pointed. Full of eyes. It's exactly like my christening. | It's a palace with the people left out. They're the good part, you know.
+s.mansion: I've stayed here! ...No. I've stayed somewhere just as awful. | What dreadful hosts. What dreadful WALLPAPER.
+s.stronghold: A cellar with a guilty conscience. | They built miles of it, and not one comfortable chair.
+s.city: One sees what they thought of themselves. Look at the size of that doorway. | It must have had such parties. ...Whisper.
+s.trial: One pays, in blood, for a prize that one can't see. It's a lottery. It's a lottery with SPIDERS. | I don't do trials. I've got a feeling that I'd lose.
+s.fortress: I thought that MY halls were drafty. | No art. No rugs. A great many skeletons. It's a bachelor's house.
+s.bastion: They'd kill for gold. I grew up with people like that. They used forks. | Look poor! ...You're doing it beautifully.
+s.endcity: Purple! Finally, an architect with some courage! | Exquisite, and nobody's in. It's the best kind of party to arrive at, and the worst to stay for.
+s.outpost: Bandits. With a FLAG. It's just tax collectors with a hobby. | Let the poor devils out of those cages. Quickly. I know what it's like.
+s.wreck: Every one of these was going somewhere for somebody rich. | What a waste of good wood. And of everybody.
+[tempers]
+scold: You'll keep your hands to yourself. I've been murdered by a professional; you're not frightening. | I was cruel before you were BORN. It's tacky. Stop it.
+oh: Oh, don't. It isn't sport, if they can't answer back. I'm the expert. | It was just standing there. So were they all, you know. Just standing there.
+last: I was exactly like you. Look how it turned out. ...Precisely.
+[ties]
+ti.out: {other} and I have fallen out. I'm being magnificent about it. I'm MISERABLE. | You may tell {other} that I'm not speaking to them. You may tell them often.
+ti.sorry: {other}. I was a pig. A well-dressed one. I'm sorry. No "but." | I've written it down, so that I'd get it right, {other}. "I'm sorry." That's the whole page.
+ti.ok: Oh, thank goodness. I'd nobody to be rude WITH. | Forgiven? Just like that? You people are EXTRAORDINARY.
+mo.tired: I look like the back of a portrait. Don't say anything. | I didn't sleep. I lay there, being sorry at the ceiling.
+mo.buzz: {what}! I'm having it embroidered! | Has anybody NOT heard about {what}? Come here. Sit.
+mo.cheer: {other}, darling. Who's done this? Shall I be cutting about them? | Come along, {other}. We'll be wretched together, on the good sofa.
+mo.ta: That was kind. I'm still getting used to it. It itches. | You saw that. Nobody ever saw that. Thank you.
+nw.tell: {other}! Lean in. {news}. I KNOW. | I'm not one to gossip, {other}. {news}. There. I'm one to gossip.
+nw.hear: NO! ...Go on. | I'm agog. Look at me. I'm visibly agog.
+nw.you: The whole house says that {news}. I said, "And I KNOW them." | Tell me at once if {news}. I've already embroidered it.
+nw.fix: It pains me to say so, but it was both hands. Still very good hands. | I was THERE, dear. I was in the blue. It was smaller, and it was better.
+ry.eat: {other}. What IS this? It's peasant food. I want the recipe. I want all of it. | Seconds, {other}. No. Don't get up. I'll get it. I KNOW. I'm getting it.
+ry.wash: One puts the plate IN the water? And it comes out CLEAN? This has been going on the whole time? | Look at that. I can see my face in it. I'll do another.
+pj.do: {other} does the measuring. I do the sighing. The {project}'s coming along beautifully. | I've hammered a NAIL into this {project}. It's bent. It has character. So have I.
+pj.done: The {project}! {other} and I BUILT that! With SPLINTERS! | Finished, {other}. My first honest {project}. I may weep on it.
+tr.eve: {other}'s birthday, tomorrow. I've organized a fuss. | Don't tell {other}, but there's a cake. I iced it. It's... abstract.
+tr.mine: My birthday! It used to be a public holiday. Now it's just people who LIKE me. It's so much better. | Another year. I skipped some. I'm not counting them.
+tr.wish: Many happy returns, {other}! You look marvelous! You look thirty! Are you thirty? | To {other}! The rest of us are only here for the cake!
+tr.chair: Not that one. That's {other}'s. I've promised. | I'm keeping {other}'s place. I said that I would. I'm a man who does, now.
+tm.behind: Behind you! It's always BEHIND you! | TURN! That's how they got ME!
+tm.cover: Get away from {other}! Do you know who I AM? No? NOBODY DOES! HA! | Not {other}! I've few enough friends!
+tm.good: {other}, that was beautiful. I'd have applauded, but I was being bitten. | We make a handsome pair, {other}. You're the strong one. I'm the other thing.
+tm.gripe: {other}, you got blood on the CUFF. | You might have mentioned the second one, {other}. A cough. A glance. ANYTHING.
+as.hint: There's a small thing that I'd like. I'm going to ASK for it. Brace yourself. | Do you have a moment? I've been working up to a "please."
+as.stop: Wait. Let's stop. I never used to look OUT of the carriage. | One moment. I'd like to see this without anybody telling me who owns it.
+as.ta: You stopped. For me. Nobody said, "At once, my lord." You just stopped. | Thank you. That's three this week. I'm getting quite fluent.
+as.mem: I think of {wish}, when I'm being vain. It helps. | {wish}. I'd trade the coronation for it. I never got to HAVE the coronation. But still.
+[trance]
+w.off: I was NOT asleep. I was... gone. I don't like gone. Put it away. | Nice try. I've been bored by experts.
+w.see: {other}'s gone quite blank. I've known {them} to do it at dinner, but not standing up. | Somebody fetch {other} back. {They're} smiling at a doorknob.
+[week]
+wk.gift: We've drawn up a social calendar. There's a day for me. It's all of them. I was overruled. | One has to know what one's late for. Here.
+wk.on: It's {what}! What are you wearing? No. What are you REALLY wearing? | {what} today. I've canceled nothing. I'd nothing to cancel. It's lovely.
+sp.say: At last, something I'm GOOD at. | Clay. Cucumber. Silence. I could weep, but it'd crack.
+mr.in: I've just remembered a pressing engagement, {other}. With anywhere. | {other}, I adore you. I can't be seen in this. I'll write.
+mr.ow: They left. Over THAT? It's only the one... oh. It's under there, as well. | I've walked out of better rooms than this. I never thought about who had to clean them.
+[zoomies]
+zo.see: {other}'s running about like a peasant with good news! GO ON! | Heavens. {other}'s got loose.
+dn.on: I'm indisposed. I'm writing to somebody. It's a hard one. | I'm having an early night. I've earned it. I made TOAST.
+dn.you: Not you, dear. That's for everybody else. Come and tell me if this sounds sincere. | Oh, ignore the sign. I only wanted to see if they'd mind.
+sc.teeth: One's smile is the only thing that one can't buy. I did ask. | (he gargles, in tune)
+sc.clean: COLD! There used to be a man who warmed it! I ought to have THANKED him! | Behind the ears. Nobody told me that there was a behind.
+bl.toss: I'm parting with the {item}. No tears. ...A tear. | Out, {item}! I'm told that less is more. I'm told a lot of things.
+[rows]
+tastes: hate | hate | stroll | candle gold_block purple_carpet purple_wool lapis_block | sweet_berries glow_berries gold_nugget blue_dye purple_dye lilac
+treats: sweet_berries*8 gold_nugget*9 cookie*4 cake*1 | gold_ingot*4 golden_apple*1 bm:token*1
+furnish: purple_carpet blue_carpet gold candle chiseled_bookshelf lapis purple_wool | golden_apple golden_helmet clock lilac goat_horn | graham bouquet bust baroque aristocrat | humble backyard skull_and_roses

@@ -64,6 +64,7 @@ public final class Footwear {
 			if (biome.contains("beach") || temp >= 1.2f) return "loafer";
 			return "";
 		}
+		String themed = fitToes(lv, at, who, key, biome, temp); if (themed != null) return themed;
 		if (Outfits.COURT.contains(key) && Outfits.kingdom(lv, net.minecraft.world.phys.Vec3.atCenterOf(at))) return "";
 		if (rough(lv, at)) return "trek";
 		if (Outfits.open(who, key) && (!key.equals("celi") || hot(biome, temp))) return temp < 0.15f ? "snow" : openToeChoice(who, key);          // (4.4b, the owner: "for spring/summer outfits - the followers always choose open-toed shoes")
@@ -98,6 +99,16 @@ public final class Footwear {
 		return temp >= 0.5f && (temp >= 1.2f || lv.getDefaultClockTime() % 24000L < 13000L);
 	}
 	/** Returns the follower's daily open-toed shoe pick (heavily weighted toward flip-flops; sandals and unlocked lace-up sandals also in rotation). */
+	/** 5.7, the owner: "add open-toed shoe variants to all of their different outfits. They can choose at random to wear them, with the royals preferring them just slightly less than the main closed-toe footwear"; "These can be worn in the nether and end, too, though it still
+	 *  leans towards safety boots". Its own sandals (open_art.py), a different choice each day and for each outfit; null: not today, or it's in nothing that has any */
+	private static String fitToes(ServerLevel lv, BlockPos at, String who, String key, String biome, float temp) {
+		String fit = Outfits.worn(who, key); if (fit.isEmpty() || !Outfits.sandals(fit, key)) return null;
+		boolean celi = key.equals("celi"), warm = fit.equals("sp") || fit.equals("su"), wet = lv.isRaining() && Moments.exposedToRain(lv, at); int h = Math.floorMod((int) (Ties.today() * 37L + key.hashCode() * 11L + fit.hashCode() * 101L) >>> 2, 100);
+		int odds = rough(lv, at) ? celi ? 12 : 24 : temp < 0.15f ? celi ? 15 : 28 : wet ? 15 : warm && (!celi || hot(biome, temp)) ? 100 : celi ? hot(biome, temp) ? 70 : 30 : Outfits.sea(key) ? 45 : 55;
+		if (h >= odds) return null;
+		int w = Math.floorMod(h * 7 + (int) Ties.today(), 20);
+		return !rough(lv, at) && temp >= 0.15f && !wet && w < 8 ? "flip" : w % 5 < 2 ? "lace" : "sandal";             // (nobody goes into the Nether, or snow, in flip-flops)
+	}
 	private static String openToeChoice(String who, String key) {
 		String id = who + "|" + key;
 		int r = Math.floorMod((int) (Ties.today() * 31L + key.hashCode() * 17L), 100);
@@ -149,6 +160,7 @@ public final class Footwear {
 	static String off(String who, String key, String leg, boolean indoors) {
 		String hs = indoors ? homeShoe(who, key) : null;
 		String k = hs != null ? (!hs.isEmpty() && Seat.has(hs + "_" + leg) ? hs : "") : kind(who, key, leg);
+		if (k.equals("sandal") || k.equals("lace") || k.equals("flip")) { String fit = Outfits.worn(who, key), g = leg; if (!fit.isEmpty()) for (int i = 0; i < 3; i++) { if (Seat.has("fit_" + fit + "_" + k + "off_" + g)) return "fit_" + fit + "_" + k + "off_" + g; int u = g.lastIndexOf('_'); if (u < 3) break; g = g.substring(0, u); } }
 		if (!k.isEmpty() && Seat.has(k + "off_" + leg)) return k + "off_" + leg;
 		if (indoors && Seat.has("shoeonly_" + leg)) return "shoeonly_" + leg;
 		if (Seat.has("shoe_" + leg)) return "shoe_" + leg;

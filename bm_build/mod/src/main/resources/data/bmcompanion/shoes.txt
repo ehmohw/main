@@ -10,6 +10,9 @@
 @emma
 sh.walk: I'm leaving them off! Just for a bit! The grass is too GOOD! | Barefoot adventure! Leo's going to have SO many opinions! | I can feel everything! There's a pebble! There's a different pebble!
 sh.walkend: Okay, okay. Shoes. I've stepped on a thing. | That's enough adventure for my toes. They want to go back inside.
+sh.nether: Everything's so WARM! It's like walking on toast! | Don't tell anybody I did this. The floor is FIRE here. Not this bit! This bit's fine!
+sh.end: End stone is so SMOOTH! And a little bit tickly! | No shoes in outer space! I'm the first ever! Probably!
+sh.farend: Okay! Boots! The ground made a noise at me! | Shoes back on! That's going in my journal!
 sh.cold: I'm curious how long I can tolerate it! For SCIENCE! | Snow! No shoes! Somebody count!
 sh.coldmid: I can't feel the little ones. Is that... is that a RESULT? | Still fine! (hop) Totally FINE! (hop hop)
 sh.coldend: NOPE! Nope nope nope! Socks! TWO socks! On EACH! | New record! Never again! ...Till next time!
@@ -82,6 +85,9 @@ sh.stub: OW! Who put that right there?! ...Okay, I did. Ow ow ow! | Ouch! My poo
 @celi
 sh.walk: ...Shoes stay off a while. You didn't see anything. | Ground's decent. I'll put them back on when I feel like it.
 sh.walkend: Right. Boots. That's as soft as I get. | Fun's over. Boots.
+sh.nether: Netherrack's warm. Huh. Kind of like it. If you tell Leo, I'll deny it. | Everyone says don't. So.
+sh.end: This is moon rock, near enough. I'm walking on it properly. | Feels like home. The good part of home.
+sh.farend: Boots back on. I'm not losing a toe to a joke. | Right. Fun's over, this place bites.
 sh.cold: Lunar Elf. Snow. Bare feet. I want to know who quits first. | I've never actually tried it. Huh. Hold these.
 sh.coldmid: It's fine. It's cold. It's FINE. | Can't feel them. That's called winning.
 sh.coldend: Boots. Now. Nobody talk to me. | Okay. The snow won. Barely.
@@ -154,6 +160,9 @@ sh.stub: Ow! Who moved that?! ...Don't laugh. | Tsk. Stubbed my toe. Give me a b
 @ava
 sh.walk: Do you know, I believe I'll leave them off. Just as far as those trees. | Nobody's announcing me today. My feet may as well enjoy it.
 sh.walkend: There. That was lovely. Now I'll be sensible again. | I think I've found every acorn in the county. Shoes, please.
+sh.nether: It's warm as a hearthstone. I know, I know. Just this stretch. | My tutors never covered this. I'd like to report that it's rather pleasant.
+sh.end: It's cool, and quiet, and like walking on chalk. I'll carry them a while. | How many can say they've done this? I'd like to be one of them.
+sh.farend: There. Sensible shoes for a place that isn't. | That's enough daring for one dimension. Shoes, please.
 sh.cold: I'm curious how long I can tolerate it. Don't tell Emma that she gets it from me. | It looks so soft. I only want to see.
 sh.coldmid: Oh! Oh, that's bracing. No, no. A little further. | I've stopped being able to count to ten on them.
 sh.coldend: That's quite enough. I'd like my stockings, and a fire, and not to be teased. | I lasted longer than my mother would have liked!
@@ -288,6 +297,9 @@ sh.stub: OW! That table is KINDLING! | Stubbed it! Nobody laugh. I said NOBODY.
 @pearlq
 sh.walk: Boots off, hon! We're walking like sailors! | Can't feel a deck through leather! Can't feel a hill, neither! Off they stay!
 sh.walkend: All right, they've had their shore leave. Back in the boots! | I found a thistle. The hard way. Boots!
+sh.nether: Warmer than any sand back home! Give me a minute with my shoes off. | A pirate walks on hot decks, honey. This is only a bigger one.
+sh.end: No tide, no shells, and still a kind of beach. Off they come. | I want to say I've stood barefoot at the end of the world.
+sh.farend: Boots on, before the ground gets ideas. | That'll make a good story. Let's keep it a short one.
 sh.cold: Barefoot on the ice! I did this on a bet in the northern straits! I LOST! Let's go again! | How long can I stand it? Only one way to find out, hon!
 sh.coldmid: HA! That's COLD! That's a cold cold! Keep walkin'! | I'd be cussin' right now. I'm being so good.
 sh.coldend: SON of a... barnacle crate! Boots! BOOTS! | All right! I'm beat! Somebody rub some life into those!

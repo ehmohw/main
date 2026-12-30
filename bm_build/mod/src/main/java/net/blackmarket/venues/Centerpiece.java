@@ -23,7 +23,7 @@ public final class Centerpiece {
 		"Leo: Good crowd. Proud of this town.",
 		"Ava: The lights look lovely by the centerpiece.",
 		"Chef: Hot dishes are ready by the square!",
-		"The Gem of Chaos: (drifts over the crowd, turning one snowflake into a tiny violet star)"
+		"Chaos: (drifts over the crowd, turning one snowflake into a tiny violet star)"
 	);
 
 	public static void celebrate(ServerPlayer p, VenueData.Venue v) {
@@ -44,9 +44,6 @@ public final class Centerpiece {
 			lv.sendParticles(ParticleTypes.END_ROD, bp.getX() + 0.5, bp.getY() + 2.5, bp.getZ() + 0.5, 20, 2.5, 2.0, 2.5, 0.03);
 			lv.playSound(null, bp, SoundEvents.BELL_RESONATE, SoundSource.BLOCKS, 1.0f, 1.15f);
 		}
-		String cheer = CHEERS.get((int) Math.floorMod(day + p.tickCount, CHEERS.size()));
-		for (ServerPlayer sp : p.level().getServer().getPlayerList().getPlayers()) {
-			sp.sendSystemMessage(Component.literal("★ [" + v.name + "] ").withColor(0xFF9AC8).append(Component.literal(cheer).withColor(0xF8F0E8)));
-		}
+		if (!net.blackmarket.companion.life.Townsfolk.cheer(lv, bp, CHEERS, (int) Math.floorMod(day + p.tickCount, 97))) p.sendOverlayMessage(Component.literal("You celebrate at " + v.name + ". Bring some followers next time!").withColor(0xFF9AC8));
 	}
 }

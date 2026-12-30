@@ -54,6 +54,7 @@ public final class Venues {
 			if (existing != null) {
 				if (matched == null && !framed.isEmpty()) {
 					// Item renamed/replaced away from venue keyword -> unregister cleanly
+					net.blackmarket.companion.life.Museum.gone(lv.getServer(), existing);
 					VenueData.get().venues.remove(frameId);
 					BATHROOM_OCCUPANTS.remove(frameId);
 					VenueData.dirty = true;
@@ -84,27 +85,30 @@ public final class Venues {
 		return cn == null ? "" : cn.getString().trim();
 	}
 
+	/** as a word of its own, or words ("Barry's" isn't a bar, nor is "Miner" a mine), with an s or not */
+	private static boolean is(String name, String word) { return java.util.regex.Pattern.compile("(?<![\\p{L}])" + java.util.regex.Pattern.quote(word) + "s?(?![\\p{L}])").matcher(name).find(); }
 	public static VenueData.Type matchName(ItemStack st) {
 		String raw = customNameOf(st);
 		if (raw.isEmpty()) return null;
 		String n = raw.toLowerCase(Locale.ROOT);
-		if (n.contains("café") || n.contains("cafe") || n.contains("coffee") || n.contains("bakery")) return VenueData.Type.CAFE;
-		if (n.contains("tavern") || n.contains("restaurant") || n.contains("inn") || n.contains("pub") || n.contains("bar")) return VenueData.Type.TAVERN;
-		if (n.contains("stall") || n.contains("pop-up") || n.contains("popup") || n.contains("market stall")) return VenueData.Type.POPUP_STALL;
-		if (n.contains("shop") || n.contains("store") || n.contains("market")) return VenueData.Type.SHOP;
-		if (n.contains("mine") || n.contains("forge") || n.contains("smithy")) return VenueData.Type.MINE;
-		if (n.contains("quarry")) return VenueData.Type.QUARRY;
-		if (n.contains("lumber") || n.contains("sawmill") || n.contains("woodshop")) return VenueData.Type.LUMBER;
-		if (n.contains("church") || n.contains("chapel") || n.contains("sanctuary") || n.contains("shrine")) return VenueData.Type.CHURCH;
-		if (n.contains("centerpiece") || n.contains("plaza") || n.contains("town tree") || n.contains("statue") || n.contains("square")) return VenueData.Type.CENTERPIECE;
-		if (n.contains("florist") || n.contains("greenhouse") || n.contains("flower shop")) return VenueData.Type.FLORIST;
-		if (n.contains("library") || n.contains("study") || n.contains("school") || n.contains("learning center") || n.contains("archive")) return VenueData.Type.LIBRARY;
-		if (n.contains("kitchen") || n.contains("pantry") || n.contains("cookhouse") || n.contains("mess hall")) return VenueData.Type.KITCHEN;
-		if (n.contains("bathroom") || n.contains("restroom") || n.contains("washroom") || n.contains("outhouse") || n.equals("wc")) return VenueData.Type.BATHROOM;
-		if (n.contains("apothecary") || n.contains("infirmary") || n.contains("herbalist") || n.contains("healer") || n.contains("sickbay") || n.contains("remedy") || n.contains("clinic")) return VenueData.Type.APOTHECARY;
-		if (n.contains("spa") || n.contains("bathhouse") || n.contains("hot spring") || n.contains("onsen")) return VenueData.Type.SPA;
-		if (n.contains("post office") || n.contains("mail") || n.contains("notice board")) return VenueData.Type.POST_OFFICE;
-		if (n.contains("stage") || n.contains("amphitheater") || n.contains("theater")) return VenueData.Type.STAGE;
+		if (is(n, "museum") || is(n, "cabinet of curiosities") || is(n, "gallery") || is(n, "exhibit")) return VenueData.Type.MUSEUM;
+		if (is(n, "café") || is(n, "cafe") || is(n, "coffee") || is(n, "bakery")) return VenueData.Type.CAFE;
+		if (is(n, "tavern") || is(n, "restaurant") || is(n, "inn") || is(n, "pub") || is(n, "bar")) return VenueData.Type.TAVERN;
+		if (is(n, "stall") || is(n, "pop-up") || is(n, "popup") || is(n, "market stall")) return VenueData.Type.POPUP_STALL;
+		if (is(n, "shop") || is(n, "store") || is(n, "market")) return VenueData.Type.SHOP;
+		if (is(n, "mine") || is(n, "forge") || is(n, "smithy")) return VenueData.Type.MINE;
+		if (is(n, "quarry")) return VenueData.Type.QUARRY;
+		if (is(n, "lumber") || is(n, "sawmill") || is(n, "woodshop")) return VenueData.Type.LUMBER;
+		if (is(n, "church") || is(n, "chapel") || is(n, "sanctuary") || is(n, "shrine")) return VenueData.Type.CHURCH;
+		if (is(n, "centerpiece") || is(n, "plaza") || is(n, "town tree") || is(n, "statue") || is(n, "square")) return VenueData.Type.CENTERPIECE;
+		if (is(n, "florist") || is(n, "greenhouse") || is(n, "flower shop")) return VenueData.Type.FLORIST;
+		if (is(n, "library") || is(n, "study") || is(n, "school") || is(n, "learning center") || is(n, "archive")) return VenueData.Type.LIBRARY;
+		if (is(n, "kitchen") || is(n, "pantry") || is(n, "cookhouse") || is(n, "mess hall")) return VenueData.Type.KITCHEN;
+		if (is(n, "bathroom") || is(n, "restroom") || is(n, "washroom") || is(n, "outhouse") || n.equals("wc")) return VenueData.Type.BATHROOM;
+		if (is(n, "apothecary") || is(n, "infirmary") || is(n, "herbalist") || is(n, "healer") || is(n, "sickbay") || is(n, "remedy") || is(n, "clinic")) return VenueData.Type.APOTHECARY;
+		if (is(n, "spa") || is(n, "bathhouse") || is(n, "hot spring") || is(n, "onsen")) return VenueData.Type.SPA;
+		if (is(n, "post office") || is(n, "mail") || is(n, "notice board")) return VenueData.Type.POST_OFFICE;
+		if (is(n, "stage") || is(n, "amphitheater") || is(n, "theater")) return VenueData.Type.STAGE;
 		return null;
 	}
 
@@ -141,9 +145,10 @@ public final class Venues {
 		BlockPos c = new BlockPos(v.x, v.y, v.z);
 		if (!lv.isPositionEntityTicking(c)) return;
 		int r = v.kind().canNest ? 5 : (v.kind() == VenueData.Type.CENTERPIECE ? 10 : 8);
-		int containers = 0, cauldrons = 0, waterCauldrons = 0, brewingStands = 0, beds = 0, craftTables = 0, anvils = 0, smokers = 0, furnaces = 0, campfires = 0, bells = 0, lecterns = 0, candles = 0, jukeboxes = 0, shelves = 0, doors = 0, levers = 0, seats = 0;
+		int glass = 0, containers = 0, cauldrons = 0, waterCauldrons = 0, brewingStands = 0, beds = 0, craftTables = 0, anvils = 0, smokers = 0, furnaces = 0, campfires = 0, bells = 0, lecterns = 0, candles = 0, jukeboxes = 0, shelves = 0, doors = 0, levers = 0, seats = 0;
 		for (BlockPos bp : BlockPos.betweenClosed(c.offset(-r, -3, -r), c.offset(r, 4, r))) {
 			BlockState st = lv.getBlockState(bp);
+			if (net.blackmarket.companion.life.Museum.glass(st)) glass++;
 			if (st.is(Blocks.CHEST) || st.is(Blocks.TRAPPED_CHEST) || st.is(Blocks.BARREL)) containers++;
 			else if (st.is(Blocks.WATER_CAULDRON)) { waterCauldrons++; cauldrons++; }
 			else if (st.is(Blocks.CAULDRON)) cauldrons++;
@@ -180,6 +185,7 @@ public final class Venues {
 		if (candles > 0) feat.add("Candles (" + candles + ")");
 		if (jukeboxes > 0) feat.add("Jukebox (" + jukeboxes + ")");
 		if (seats > 0) feat.add("Seating/Tables");
+		if (v.kind() == VenueData.Type.MUSEUM && glass > 0) feat.add("Display cases (" + glass + ")");
 		v.features = feat;
 
 		// Required key-block check per venue type (1-3 key blocks needed for followers to use it!)
@@ -191,6 +197,7 @@ public final class Venues {
 			case CAFE -> (brewingStands > 0 && (seats > 0 || containers > 0)) ? "" : "a brewing stand and table/seating";
 			case APOTHECARY -> (brewingStands > 0 && (cauldrons + beds + lecterns > 0)) ? "" : "a brewing stand and a cauldron, bed, or lectern";
 			case CHURCH -> (bells > 0 || lecterns > 0) ? "" : "a bell or lectern";
+			case MUSEUM -> glass > 0 ? "" : "a block of glass, for a display case";
 			case SHOP, POPUP_STALL -> containers > 0 ? "" : "a chest or barrel";
 			case MINE, QUARRY, LUMBER -> (craftTables + anvils + furnaces + containers > 0) ? "" : "a crafting table, anvil, furnace, or chest";
 			default -> "";
@@ -227,6 +234,7 @@ public final class Venues {
 			}
 		}
 		for (String id : drop) {
+			net.blackmarket.companion.life.Museum.gone(server, VenueData.get().venues.get(id));
 			VenueData.get().venues.remove(id);
 			BATHROOM_OCCUPANTS.remove(id);
 			VenueData.dirty = true;

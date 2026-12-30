@@ -101,7 +101,7 @@ public final class Economy {
 			String staff = v.staff.get(0);
 			VenueData.addCoins(v.owner, staff, 5, day, "Player tip at " + v.name);
 			String msg = tipLine(staff);
-			p.sendSystemMessage(Component.literal(capitalize(staff) + ": ").withColor(v.kind().color).append(Component.literal(msg).withColor(0xE8E8E8)));
+			net.blackmarket.companion.life.Townsfolk.thanks(p, staff, msg);
 		} else {
 			VenueData.log(day, v.name, "Player left a tip jar token", 5);
 		}

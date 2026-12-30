@@ -385,7 +385,7 @@ final class FootSpa {
 	/* The owner: "Add certain environmental triggers that may cause a follower in the field to go barefoot or switch to open toed shoes, even if the biome doesn't normally call for it. Such as a lush cave biome triggering barefoot lounging or
 	 * resting feet in the water. Or a body of water in an autumn biome. Or playing barefoot in rain puddles. Or putting feet in a warm spring or by a campfire in a cold biome. For the Royals ... they may find more reasons ... Celi may rarely".
 	 * It's a notion one of them takes, now and then, where you've stopped: Footwear changes them (their own way: sat down, shoes set by), this finds something to do with it, and it's over as you move on. Never over a lock, or a pair you handed them. */
-	private static final class Whim { final String why, wear; final BlockPos at; final boolean play, roam; boolean half; final int since = Life.now; int until, next; Whim(String why, String wear, BlockPos at) { this.why = why; this.wear = wear; this.at = at; play = why.equals("rain"); roam = why.equals("walk") || why.equals("cold"); until = Life.now + (why.equals("walk") ? 2600 + Rooms.rnd(3400) : why.equals("cold") ? 1000 + Rooms.rnd(900) : 1500 + Rooms.rnd(1500)); } }
+	private static final class Whim { final String why, wear; final BlockPos at; final boolean play, roam; boolean half; final int since = Life.now; int until, next; boolean far() { return why.equals("nether") || why.equals("end"); } Whim(String why, String wear, BlockPos at) { this.why = why; this.wear = wear; this.at = at; play = why.equals("rain"); roam = why.equals("walk") || why.equals("cold") || far(); until = Life.now + (why.equals("walk") ? 2600 + Rooms.rnd(3400) : why.equals("cold") || why.equals("nether") ? 1000 + Rooms.rnd(900) : why.equals("end") ? 1800 + Rooms.rnd(1800) : 1500 + Rooms.rnd(1500)); } }
 	private static final Map<TamableAnimal, Whim> WHIMS = new WeakHashMap<>();
 	private static final Map<String, Integer> THOUGHT = new HashMap<>();          // (owner|key|why: when it last crossed their mind)
 	static String whim(TamableAnimal f) { Whim w = WHIMS.get(f); return w == null ? null : w.wear; }
@@ -414,9 +414,16 @@ final class FootSpa {
 		if (key.equals("ashur") || key.equals("keeper")) return 0;                                                               // (barefoot already; and hers are for home and the beach)
 		return Outfits.sea(key) ? why.equals("rain") ? 45 : 65 : why.equals("rain") ? 20 : 32;
 	}
+	private static String far(ServerLevel lv) { return lv.dimension() == net.minecraft.world.level.Level.NETHER ? "nether" : lv.dimension() == net.minecraft.world.level.Level.END ? "end" : ""; }
 	private static void roamSay(Life.S st, String k) { if (!Chatter.hushed(st.owner)) Words.say(st.owner, st.f, Barefoot.word(st.r.key, k), Chatter.Kind.REACT, "happy", ""); }
 	/** On the move, and with nothing to do with water: shoes off for the walk; and in the snow, to see how long it can stand it. Celi's sometimes dared to. */
 	private static boolean roams(Life.S st, TamableAnimal f, ServerLevel lv, String who, String key) {
+		String far = far(lv);                                             // (5.7, the owner: "There should also be barefoot moments in these dimensions")
+		if (!far.isEmpty()) {
+			String fid = who + "|" + key + "|" + far; boolean test = Boolean.getBoolean("bmcompanion.roam"); if (Life.now < THOUGHT.getOrDefault(fid, -1) && !test || !f.onGround() || hotUnder(lv.getBlockState(f.getOnPos())) || key.equals("ashur") || key.equals("keeper")) return false;
+			THOUGHT.put(fid, Life.now + 3600 + Rooms.rnd(3600)); if (Rooms.rnd(100) >= (test ? 100 : key.equals("celi") ? 6 : key.equals("allie") ? 18 : 12)) return false;
+			THOUGHT.put(fid, Life.now + 16000 + Rooms.rnd(8000)); WHIMS.put(f, new Whim(far, "__bare", f.blockPosition().immutable())); COOL.remove(f); roamSay(st, "sh." + far); return true;
+		}
 		if (lv.dimension() != net.minecraft.world.level.Level.OVERWORLD || lv.isThundering() || lv.getBrightness(net.minecraft.world.level.LightLayer.SKY, f.blockPosition().above()) < 9) return false;
 		float temp = Outfits.high(lv, f.blockPosition()) ? 0 : lv.getBiome(f.blockPosition()).value().getBaseTemperature(); boolean cold = temp <= 0.3f; if (!cold && (temp > 1.5f || lv.isRaining())) return false;
 		String why = cold ? "cold" : "walk", id = who + "|" + key + "|" + why; if (Life.now < THOUGHT.getOrDefault(id, -1) && !Boolean.getBoolean("bmcompanion.roam")) return false;
@@ -434,10 +441,10 @@ final class FootSpa {
 			String who = Footwear.who(st); if (who == null || Barefoot.isMaleFoot(who, key)) continue;
 			boolean fight = f.getTarget() != null; Whim w = WHIMS.get(f);
 			if (w != null) {
-				boolean over = fight || Life.now > w.until && !ACTIVE.containsKey(f) || !w.roam && st.owner.blockPosition().distSqr(w.at) > 16 * 16 || w.roam && lv.dimension() != net.minecraft.world.level.Level.OVERWORLD || Life.hovering(f) || w.play && !lv.isRaining() || Rooms.dread(lv.getServer(), lv);
+				boolean over = fight || Life.now > w.until && !ACTIVE.containsKey(f) || !w.roam && st.owner.blockPosition().distSqr(w.at) > 16 * 16 || w.roam && !w.why.equals("nether") && !w.why.equals("end") && lv.dimension() != net.minecraft.world.level.Level.OVERWORLD || w.far() && !w.why.equals(far(lv)) || w.why.equals("nether") && hotUnder(lv.getBlockState(f.getOnPos())) || Life.hovering(f) || w.play && !lv.isRaining() || Rooms.dread(lv.getServer(), lv);
 				if (over) {
-					WHIMS.remove(f); boolean calm = !fight && !Life.hovering(f) && !Rooms.dread(lv.getServer(), lv) && lv.dimension() == net.minecraft.world.level.Level.OVERWORLD;
-					if (w.roam) { if (calm) roamSay(st, w.why.equals("cold") ? "sh.coldend" : "sh.walkend"); continue; }
+					WHIMS.remove(f); boolean calm = !fight && !Life.hovering(f) && !Rooms.dread(lv.getServer(), lv) && (w.far() || lv.dimension() == net.minecraft.world.level.Level.OVERWORLD);
+					if (w.roam) { if (calm) roamSay(st, w.why.equals("cold") ? "sh.coldend" : w.far() ? "sh.farend" : "sh.walkend"); continue; }
 					// (5.6, the owner: "followers may decide to adventure a bit barefoot before deciding to put socks/shoes back on. They will comment on it if they decide to")
 					if (calm && w.wear.equals("__bare") && Rooms.rnd(100) < (key.equals("celi") ? 18 : 45) && lv.getBiome(f.blockPosition()).value().getBaseTemperature() > 0.3f) { WHIMS.put(f, new Whim("walk", "__bare", f.blockPosition().immutable())); roamSay(st, "sh.walk"); }
 					continue;

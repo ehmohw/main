@@ -1,0 +1,444 @@
+[abode]
+sc.cook: I dropped it in the fire! That's cooking, isn't it? | It's crunchy! It was a plate! It's crunchy, though!
+sz.grow: More ROOM! More room to be all over! | I can roll my leg ALL the way over there now!
+sz.shrink: Ooh, it's a box! I like a box! I came in lots of boxes! | Now if I fall apart I don't go far!
+[accessories]
+ac.on: Is it for me or for a BIT of me? | It's stuck on! I've only got one glue, and it's LOVE!
+[away]
+hm.wake: Wha! Who's holding my ear? Oh, it's me! | I'm up! Most of me's up! That leg's still asleep!
+hm.back: You're BACK! Did you bring anything BROKEN? | I waited in a pile! By the door!
+aw.1: Are you stuck? Did a bit of you stop? | I know this one! You're being a VASE!
+aw.2: You've gone all still. Did you crack? Where? I've got GOLD! | I'm going to jingle till you move! Jingle! Jingle!
+aw.poke: (tink. tink. It's checking you for chips) | Tap tap! Anyone in the pot?
+aw.throw: (it throws you its hand. The hand waves) | Catch my elbow! ...You didn't catch my elbow!
+aw.back: You WORK! You still WORK! | Phew! I thought I'd have to glue you!
+th.snow: BRRR! It's in all my cracks! It's in EVERY crack! | Hee! I'm a snow globe!
+th.egg: It BROKE! On ME! It's one of us now! | Can I keep the shell? The shell's the good bit!
+th.ice: TINK! That chipped me! ...It looks GOOD! | Cold shards! I've got those!
+go.web: I'm tied together! It's helping! | Ooh! Free string!
+go.sand: It's trying to keep my foot! I NEED that foot! Mostly! | There's sad faces down there. Do they want a spoon?
+bc.off: It's not broken! It just never got STARTED! | Big lamp's empty. I know. I was, too.
+bc.on: Look how far it goes! Did somebody lose the TOP of it? | My glass bits love it! Look! Rainbows! On EVERYBODY!
+bc.speed: My legs are going at DIFFERENT speeds! | WHEEE! Was that my arm? I'll get it on the way back!
+bc.haste: Glue glue glue glue DONE! | I fixed four things! One of them wasn't broken! It is now!
+bc.resist: Drop me! Go ON! Off something HIGH! | I went "clonk," and nothing came off!
+bc.jump: I jumped, and my bottom half jumped AFTER! | BOING-jingle! BOING-jingle!
+bc.strength: I picked up a cow! The cow was surprised! | Big Arm's EXTRA big!
+bc.regen: My cracks are all warm! | It's like when somebody finds the piece that you were missing!
+[bake]
+bk.wait: Is it broken yet? I mean baked. Is it BAKED? | My face is getting hot! My face is a POT!
+bk.done: It cracked on top! It's BEAUTIFUL! It's the best one! | Can I have the bit that fell off?
+[beds]
+bd.day: Is that the squishy box? I sleep NEXT to it! You have it! | Mind the button in there. And the spoon. And the other spoon.
+bd.eve: Lie down! I'll be all round you in bits! | It's soft! Nothing breaks on it! It's kind of boring!
+bd.late: Did YOUR head come loose, too? | Shh. My legs are asleep. They're over there.
+bd.woke: Whuh! I'll go in the drawer. I LIKE the drawer. | You're having it? Okay! Is my foot still in it? Keep it warm!
+[belongings]
+brick: A Good Corner ~ "It was a WALL once!"
+string: The String That Holds the Arm On ~ It isn't holding the arm on.
+amethyst_shard: First Bit of Me ~ "The spiky one dropped it on purpose."
+iron_nugget: Spare Tooth ~ It hasn't got teeth.
+paper: How to Make a Patch ~ "Step 1: oops."
+glass_bottle: Not Broken Yet ~ It's being very patient with it.
+[blasts]
+bl.tnt: It's going to make LOTS of bits! Too many bits! RUN! | Fizzy! The fizzy one! Get AWAY from the fizzy one!
+bl.boom: EVERYTHING'S bits! ...Is everybody still in one? | I was in nine places! I'm coming back! Hold on!
+bl.creep: It didn't even keep its pieces! What a WASTE! | It was sneaky! And then it was EVERYWHERE!
+bl.hurt: You're cracked! There! And THERE! Sit still! | Oh no. You don't go back together like I do. Do you? DO you?
+[brew]
+cf.brew: It goes in the pot! I'm PART pot! | It's brown! Is it meant to be brown? Dirt's brown!
+cf.sip: It's running out of my elbow! | Mmm! Hot! Leaky!
+cf.offer: Here! I made it in my own teapot bit! | It's yours! There's a chip in the mug! That's the lucky side!
+al.try: This one and this one and this one and THAT one! | What if the bottle goes IN as well?
+al.boom: HAHAHA! AGAIN! | I'm a different color! I've got a new bit! What IS it?
+[bunks]
+b.good: {other} finds my pieces in the morning and lines them up for me! | {other} doesn't mind the jingling! {other} says that it's like wind chimes!
+b.bad: {other} stepped on my hand! It wasn't even ON me! | {other} threw away my best junk.
+b.claim: {thing}'s got a scratch on it! That one's MINE! | Can {thing} be mine? I'll love it till it breaks! And AFTER!
+b.cramped: That's not my leg! Whose leg? Can I have it? | We're all in a heap! I LOVE a heap!
+b.company: I'm forty-one things, and it's STILL lonely by myself. | Somebody's got to be there to say, "You've dropped a bit."
+l.like: The light comes right through me! I'm on the WALL! | Ooh! I'm all sparkly in here!
+l.not: I can't find my foot! It's too dark to find my foot! | I need light! I'm mostly WINDOW!
+[carry]
+y.up: Emma's got me! Emma's got MOST of me! | I can see my legs! They're down THERE! Hi, legs!
+y.left: Go on! I'll roll! | Take my hand! No, TAKE it! It'll be company!
+[crafts]
+tg.do: I throw a bit, and it goes, "tink"! | Watch my elbow! Watch it GO!
+tg.hit: Right in the middle! That was my THUMB! | I'm stuck in it! I WON!
+sp.do: Take that! And my arm! And my OTHER arm! | It hit me back! ...No, I fell over!
+dn.bye: Oh! {other} wants to be by themselves! I'll take ALL my bits! | Bye, {other}! I'll check I haven't left a finger!
+[dangers]
+n.blood: The moon's cracked, and it's leaking! | Everybody's mad! Stick by me! I'm sticky!
+n.inv: They're all the SAME! Every one! Who'd want to be all the SAME? | They've got shiny bits! We could HAVE the shiny bits!
+n.dread: I don't like it. It's the dark that you get INSIDE the box. | Hold my hand. You can hold it even if I'm over here.
+n.lucky: Bits are falling out of the SKY! And they're all GLOWY! | Wish wish wish! I wished for a hinge!
+v.dragon: That's a BIG one! That'd make SO many bits! | She's all one piece. She must be so careful.
+v.wither: It breaks things, and it doesn't KEEP them! That's just MEAN! | Three heads! Lucky!
+v.warden: Shh, bits. Shh. Nobody jingle. | (it's holding all of itself very tightly)
+v.elder: That fish went THROUGH me! | My arm won't do the thing! NEITHER of my arms!
+v.ravager: Don't let it in the KITCHEN! | It's going to bump me! It's going to... (crash) IT BUMPED ME!
+v.creaking: It's a chair that got ANGRY! | Its middle's not in it! It's in the TREE! I do that!
+b.deep: I'm the jingliest thing in the world, and I'm HERE. | Every bit of me's scared separately.
+b.soul: They're bits of people. Only the sad bits. | I'd put you all back together if I knew which was which.
+b.basalt: It's a floor that somebody dropped. | Everything here's already burnt! What do you do with burnt?
+b.pale: Who took the color out? Is it in a box? | It creaks. I creak. We're not the same.
+b.void: Don't drop me. Don't drop me HERE. I'd never get to the floor. | There's no floor! How do you BREAK?
+h.in: We're robbing it? I'm VERY good! I'm made of robbed stuff! | If anybody looks, I'll be a pile of junk! I've been practicing for my whole LIFE!
+h.boss: He's going to break us! I'm USED to it! You go round! | Ooh, look at the big shiny plates on HIM!
+h.vault: It's all UNBROKEN! ...Can I have the box it came in? | Is there any with a dent? I want the one with the dent!
+h.win: WE DID IT! I lost a leg! Whose leg is THIS? | We got it! And nobody cracked!
+h.fail: It went wrong! It's OKAY! That's where I come from! | We're a bit smashed! We'll be BETTER smashed!
+[days]
+dy.morn: I put myself together in the dark, and I think my head's on right! | Morning! Is this YOUR foot?
+dy.bed: Night night! Mind where you step! | I'm going to pieces! In a GOOD way! Good night!
+dy.rain: Drip drip on my pot bit! I'm a DRUM! | I left a bit outside. It likes the rain.
+sk.ill: I keep sneezing my ear off. | My glue's gone all runny!
+sk.soup: Soup! It's inside me! It's going DOWN my inside! It's so WARM! | You made it for ME? But I'm made of JUNK!
+st.story: Once upon a time, there was a cup. And everybody only wanted the saucer. And the cup fell off. And it was the best day, 'cause there was a FLOOR down there, and the floor had FRIENDS. | The spiky one made four before me. They all fell down. It didn't say anything. It just started again. That's a LOVE story.
+st.snack: You have the big half! I'll have the CRUMBS! The crumbs are the best ones! | Let's break it! SNAP! Ahh. That's the best part.
+st.quiet: (it sits still for you. A button rolls away. It lets it) | (it's holding your sleeve with a hand that isn't attached)
+kn.who: Come IN! Don't knock too hard! I'm BEHIND it! | Tap tap! I tapped back! With my foot!
+kn.barge: AAH! (crash) ...It's okay! I'm all over! Come in! | You scared my arm off!
+dc.broke: You broke my {thing}! ...Can I have the PIECES? | {thing}'s gone to bits! Hello, bits!
+dc.back: {thing}'s back! It isn't the same one! I'm not, either! | You fixed it! You're a FIXER! You're one of US!
+[diary]
+di.day: FOUND A BUTTON. THERE'S A CAT ATTACHED. GAVE IT BACK. | FELL OFF THE ROOF. ON PURPOSE. TWICE. | THE BIG SPIKY ONE PATTED ME. IT SAID THAT IT DIDN'T.
+di.you: {you} PICKED UP MY EAR AND GAVE IT BACK, AND DIDN'T EVEN SAY "EW." | {you} SAID I'M "ONE OF A KIND." I'M ABOUT FORTY OF A KIND!
+di.other: {other} HAS A CRACK, BUT YOU CAN'T SEE IT. I LEFT A BIT OF GOLD BY THE BED. | {other} ASKED IF IT HURTS. ONLY WHEN NOBODY COMES TO LOOK.
+di.think: IF I SWAP ALL MY BITS, WHO GETS TO BE PATCH? (ME. I ASKED EVERY BIT.) | THINGS AREN'T JUNK TILL SOMEBODY SAYS SO.
+di.list: BITS I HAVE / SPOON / POT / GLASS / HOPE / OTHER SPOON | BITS I WANT / HINGE / BELL / A LETTER WITH MY NAME ON
+di.verse: I FELL OFF A SHELF / I WENT INTO TWO / I STUCK UP MYSELF / AND THE STICKY WAS YOU
+di.ps: I SPILLED ON THIS PAGE. IT'S A BETTER PAGE. | STILL FORTY-ONE. NO. FORTY-TWO! | READ IT TO MY FOOT. IT CRIED.
+[doings]
+a.craft: You're making a THING out of THINGS! Like ME! | Any left over? ANY? Even a little pointy bit? | Can you put a me in it?
+a.smelt: It goes all runny and then it's somebody NEW! | Don't put me in there! ...What would I come out as? | Hot! It's making my gold go wobbly!
+a.anvil: Eek! Is that one a FLATTENER? ...It's fixing? It's FIXING! Okay! | Clang! It's better there than it was before! That's my whole THING! | You can still see where it broke! GOOD!
+a.enchant: The letters are coming off the shelf! They're falling into it! | Does it know its name now? | Ooh, it's got a glow in its cracks!
+a.trade: You gave him green bits! He gave you other bits! | Ask if he's got anything that he DROPPED! | He looked at me and said, "How much for the lamp?" I'm not a LAMP!
+a.brew: It's all going plip! I go plip, too! | Can I have the bottle after? It's got a chip! | It smells like the inside of the spiky one!
+a.farm: You pulled it up, and it LET you! | They come out in ONE piece! That's so clever! | Is there a wonky one? I'd like the wonky one!
+[dreams]
+dm.talk: ...that's not... a spoon... that's my dad... | ...one more bit... just... one... | ...don't sweep... I'm not... junk...
+dm.mare: THE BROOM! They swept me UP! And they put me in the BAG! ...I'm here. I'm on the floor. Good floor. Good, good floor. | I was all fixed, and there wasn't a crack in me, and nobody KNEW me!
+dm.walk: (only its legs are sleepwalking) | ...looking for... my other... other... other half...
+[evil]
+ev.see: {other}, you're BREAKING things, but you're not KEEPING them! You're doing it WRONG! | Aw, {other}, you've got such a big crack! Want some gold?
+[fiddle]
+fd.bell: That's a GOOD one! That's nearly my cousin! | DING! My whole head went DING!
+fd.clock: It's full of BITS! And they're all HOLDING HANDS! | I've got a cog like that! It doesn't do anything! I love it!
+fd.cake: If it falls over, I'm RIGHT here. | It's in slices! It's ALREADY in bits! What a good food!
+fd.pot: I put a thing in it! It's a leaf! It's a leaf and a screw! | I've got a pot! I mean I AM one!
+fd.water: Drink up! I leaked some extra! | It's growing out of DIRT! See? JUNK!
+fd.ghast: {name}'s all dried out! Do we GLUE it? No? WATER? Just WATER? | Don't worry, {name}! I was worse than that!
+fd.note: Tink tonk! I can do that with my KNEE! | It's got a song stuck in it!
+fd.golem: Hi! You're metal bits! I'm OTHER bits! | He put my finger in a chest! He's so TIDY!
+fd.statue: He stopped. Can we have a turn at starting him? | I gave him a button. For when he gets up.
+fd.egg: Don't crack! I mean DO! I mean, when you're READY! | There's a somebody in there, and they've got to break something to come out! I'm so PROUD of them!
+fd.press: CLICK! Did something break? No? CLICK! | It goes in! And it comes OUT! It fixes ITSELF!
+[fits]
+fx.see: {other}! You swapped ALL your bits! | {other}, you look brand new! Don't worry, it wears off!
+[foes]
+f.warden: No no no no. That one doesn't leave any bits. | It'll hear me! I'm a bag of SPOONS!
+f.creaking: Not that bit! The HEART bit! It's in the tree! | Look at it LOOK at it LOOK at it! My eye's a BUTTON! I can't BLINK!
+f.enderman: He carries blocks round 'cause he hasn't got a home for them! | Don't look! He's shy! Then he's NOT shy!
+f.creeper: Get back! It's going to go to bits, and it doesn't come BACK! | It's a bang with FEET!
+f.alien: They're made of parts, and nobody ever told them GOOD JOB! | Bonk it! It's got a shiny knee!
+f.lucky: That one RATTLES! It's got good stuff in it! | Break it! Break it! It's like a present!
+f.prime: Big moo! Big DINNER! | Can I have the horns, after?
+[forms]
+x.eth: {other}! There's light coming out of ALL your cracks! | You're so shiny that I can see me in you, {other}! I look GREAT!
+x.wf: {other}'s got cold fire in the broken bit. I'll sit next to you. I'm not scared of broken bits. | It's okay, {other}. I fell apart, too. You get to come back.
+z.eth: It USED to be all one! And then it was BITS! And everybody went looking for them! ...I like that story. | It's the most famous broken thing in the WORLD!
+z.wf: Somebody's heart fell off. | I'd fix it. I would. I'd use ALL my gold.
+z.gem: {gem}! You're a BIT! I'M bits! HELLO! | {gem} got broken off, and it's STILL that pretty!
+[furnish_own]
+wear leather_chestplate#9a5ce0: Coat of Other Coats ~ Seven sleeves. It picked its two favorites.
+wear leather_helmet#c8a060: A Bucket Lid ~ It's a hat now.
+show brick: Family Portrait ~ It's a brick.
+show flint: Sharp Friend ~ Don't hug it.
+[furnish_own2]
+wear chainmail_chestplate+gold/shaper: Mended Armor ~ It's more gold than armor, by now.
+show clock: It's Always Then ~ The hands fell off. It's wearing them.
+keep amethyst_shard: From the Spiky One ~ "It said, 'Take this. I don't care.' It cared."
+[hearts]
+hi: Hi! I came as fast as all of me COULD! | You called! Which bit do you need? | Ta-DA! ...Hang on. (clink) NOW ta-da!
+am: Morning! Everything's got an edge on it!
+night: It's bedtime for some of me!
+rain: I'm going to rust in ONE place! Guess which!
+snow: Look, I've made a me! Out of SNOW! It's falling apart! It's PERFECT!
+hot: My glue's all stretchy! My arm's down HERE!
+ocean: The sea breaks everything, and then it makes it SMOOTH! And then it gives it BACK!
+cave: The ground's got shiny bits stuck in it! Like ME!
+nether: It's TOO hot! I'm going to get fired! Like a POT! Do you get it? 'Cause I'm a POT!
+end: These islands are bits! What were they bits OF?
+cherry: The tree's coming to pieces, and everybody's HAPPY about it!
+village: Hello! Have you got anything BROKEN? I'll take it! I'll take ALL of it!
+p.market: Look at all this STUFF! None of it matches! I'm HOME! | That man tried to sell me my own ELBOW!
+p.ship: They threw away their old ones. In THERE. I looked. I said hi to them. | It's all too new. It hasn't got a story on it yet.
+p.grave: You're all put away so nicely. | They've got their names on. I'd like that. Not yet, though.
+p.old: SO many good bits! Nobody's even picked them UP! | It was a palace, and now it's a LOT of things!
+p.dungeon: Bones! Rust! A bucket! It's a treasure room! | Whoever lives here doesn't mind a mess. That's the only nice thing about them.
+p.dread: It wants my bits, and it won't put them back. Let's go. | I don't jingle in here. Listen. I'm not even jingling.
+p.deep: I've stuffed a sock in my rattly bit. | Shh. Even my spoon's scared.
+p.nether: Do you smell something? It's ME! I'm SINGEING! | Who left the oven on? For EVERYBODY?
+p.ruin: It fell down. It fell down BEAUTIFULLY. | There's a cup here! There's a cup, and it's only a LITTLE bit broken! Come on, cup!
+p.odd: What's it FOR? Nobody knows what I'M for! | Can I lick it?
+m.elite: That one got the good bits! | Ooh, a fancy one! It'll make fancy pieces!
+m.champ: It's never been dropped! You can TELL!
+m.blood: Everybody's cracked the same way tonight.
+r.place: I've got a bit of {place} in my knee! Listen! (tink) | Remember {place}? I left a foot there! We went all the way BACK for it!
+r.boss: {boss} smashed me FLAT! And you said, "Get up, Patch!" And I DID! | You broke {boss}! And you didn't break! I was watching to see!
+r.close: You nearly broke for good, that time. I had all my gold ready. I didn't know where to PUT it.
+r.storm: The sky cracked right down the middle! And it was GOLD in the crack!
+low: I'm a pile today. It's okay. Sometimes you're a pile. | Do you think that somebody misses the cup? The cup that I was?
+high: Every bit of me's happy! I ASKED! The spoon's happiest! | I'm holding together with NO glue! Look! LOOK!
+fr: {other}! You can have one of my buttons! It's only a bit my eye! | {other}, if you ever fall off anything, I'll find ALL of you! | You smell nice, {other}! Like a new box!
+re: I'm going to keep that! In my teapot! | You too! Times forty-one! | (jingle!)
+food: gold_ingot ; gold_nugget string amethyst_shard brick flint cookie ; anvil water_bucket
+hint: You know what cracks like? GOLD. Cracks LOVE gold. | I'm getting a bit gappy. In a shiny sort of a way.
+picky: But {other}! It's only a LITTLE bit on the floor!
+yuck: {other} ate that and it wasn't even DROPPED first!
+disc: That one's got a SCRATCH in it! It goes round and round the same bit! It's my FAVORITE!
+biome: badlands eroded lush cave
+wish: bring:stick ~ Bring it a stick ~ Can I have a stick? A real one? That fell off all by ITSELF? ~ It's got to be one that nobody wanted! ~ It's PERFECT! It's got a wonky END! ~ I put it where my wish was! Now it's an ELBOW!
+wish: village:people ~ Look for broken things ~ Can we go where people are? People break SO many things! ~ A village! Look behind the houses! That's where they put the good stuff! ~ That lady gave me a jug with no handle! She said, "Take it, honey, I was only going to throw it out." ~ I've got a HANDLE! It just needed a JUG! We've been looking for each other!
+wish: camp:fire ~ Sit by a fire ~ I want to see what I look like with a fire behind me! ~ Make it big! Then stand THERE! ~ I'm on the GROUND! I'm on the TREES! I'm all the COLORS! ~ I thought I was the thing in the middle. But look how far I GO.
+k: copper_ingot ~ The Best Bit ~ regen:low ~ this is the best bit of me i looked at all of them. it goes where you crack and then it isnt a crack its a SHINY. love patch ~ You've got a bit of ME in your POCKET! I can FEEL it!
+home: chest anvil decorated_pot loom ~ spin ~ wax_on ~ (it's trying on different legs) | This is my house! That's my house's drawer! I LIVE in the drawer!
+[hobbies]
+hb: fixing things | flower_pot=A Pot, With a Seam | clock=A Clock That Says "Nearly" | bell=The Bell That Fell, Better
+hb.do: Bit, bit, glue, GOLD! Bit, bit, glue... that one's MY bit! | It's not going back how it was! It's going back how it IS!
+hb.done: {piece}! It works! It does a different thing, but it WORKS! | Look! {piece}! You can see ALL the places where it's been loved!
+gm.play: I've got a seven, a cup, and half a jack! | I dropped my cards! I dropped my HAND! They're the SAME thing!
+gm.win: I won?! With THAT?! | HAHA! The torn one was GOOD!
+so.over: I'm sleeping OVER! And under! And a bit in the hall! | I brought my drawer! I sleep in it!
+wl.hang: I stuck up {what}! With honey! And a tack! And my finger! Can somebody get my finger? | {what}! It's crooked! That's how I KNOW it's right!
+wl.look: {what}. That's when I got THIS bit. | I look at {what}, and all of me goes warm.
+[homelife]
+hd.as: decorated_pot=a pot that isn't broken
+hd.tree: I'm hanging my SPARE bits on it! They look so FANCY! | One of the shiny balls broke! It's the best one now! Put it in FRONT!
+hd.gift: {other}! I made you a thing! It used to be FIVE things! | Merry Christmas, {other}! It rattles! It's supposed to! I think!
+hd.ta: {other}! It's in ONE PIECE! Nobody ever gave me something in one PIECE! | For ME, {other}? I'm going to break it SO gently!
+hd.you: I found all the bits of this in different places, and I thought of you EVERY time! | Merry Christmas! It's got a crack, and I put my own gold in!
+hd.boo: Boo! I'm {costume}! See? No cracks! I HID them! | I'm {costume}! ...(crash) I'm not anymore!
+hd.trick: Trick or treat, {other}! My arm's in the bag! It's helping! | {other}! Have you got any BROKEN candy? The broken ones have more SIDES!
+hd.treat: Whoa, {other}! Are those your real bits? | Take lots, {other}! Take the bowl! The bowl's got a CHIP in it! It's LUCKY!
+hd.year: Happy New Year! The old one's got a crack in it! That's how the new one got OUT! | It's midnight! Drop something! It's TRADITION! ...Isn't it?
+wd.sun: It's breaking, and it's getting ALL over the sky! | It fits right in that gap! Like it was MADE for it!
+wd.mob: There's {mob}! It's missing an arm! I've got one it could HAVE! | {mob}'s out there going "uhhh." I know. I KNOW.
+wd.you: It's {you}! I know that walk! All your bits are in the right ORDER! | You're home! Everybody! {you}'s HOME! (crash)
+sg.look: Somebody dropped it, and nobody's swept it up, and it's the prettiest thing there IS. | There's a gap there. A star fell out. I hope that somebody kept it.
+sg.pair: That one's you, {other}, and that wobbly one's me! | If you join them up with gold, {other}, it's just one big plate!
+ty.do: I didn't make a mess! I AM the mess! | Whoops! That's my everything!
+ty.say: That's not junk, {other}, that's my COUSIN! | Okay, {other}! I'll pick it up! Some of it'll be ME after!
+sk.see: It's got a HOLE in it! {other}, it's got a HOLE! It's GORGEOUS! | {other}'s sock's all alone! I'll put it with my alone things!
+hw.gift: decorated_pot=a pot that I made better
+hw.in: New house, {other}! It hasn't got ONE crack! I'll help! Here's {gift}! | {other}! Put {gift} by the door! It likes doors!
+hw.ta: {other} came to MY house! On PURPOSE! | Is that for me, {other}? Is it the box? I like the BOX!
+bn.play: I'm the jingly bit! | I've got a spoon and a pot, and they're BOTH me!
+bn.done: I broke on the last note! Did it sound good? | We were all in different places, and it STILL fit!
+rg.wait: It's your time! I put your mug out! I fixed the handle! It's on the INSIDE now! | You always come when the light's THERE! So I sat THERE!
+rg.miss: We did {what}, and I kept a crumb of it for you! It's this crumb! | You missed {what}, so I'll do it for you! I'll be EVERYBODY!
+rm.tell: Remember {what}? I've got a bit from it! It's my SHOULDER! | {what}! I fell apart laughing! I REALLY did!
+rm.no: No, {other}, I wasn't UNDER the table, I WAS the table! | That's not my piece, {other}! Mine's got a different edge!
+[match]
+mt.on: Now you've got a BIT like me! We're the same SET! | Don't worry if it chips! Then it'll REALLY match!
+[mirror]
+t.meet: You've got MY spoon! No! You've got YOUR spoon! We've BOTH got a spoon! | Want to swap an arm? Just for today?
+t.re: What did YOU use to be? I was a LOT of cups! | If we both fall over, we'll never sort it OUT! LET'S!
+t.frame: Little me's got a little box! | Hi, me! Are you stuck? I'll JIGGLE it!
+t.two: There's two of {other}! Did you break in HALF? Did it WORK? | A spare {other}!
+o.new: I'm {outfit} now! All my bits had a MEETING! | {outfit}! Which bit's new? I can't tell! ALL of it!
+o.again: {outfit}! I found it in the drawer! With my foot! | This one still jingles right!
+o.off: I'm all my old bits again! Hello, spoon! | Ahh! That's my own dents!
+[modes]
+c: You can make things that were NEVER broken? Isn't that a bit sad? | Make me a hinge! Make me a HUNDRED hinges!
+f: You let go of the floor! It MISSED you! | Come down! If you fall, I can't do people!
+s: You can break again! ...Don't, though! | Back on the floor! The floor's NICE!
+g: You came apart, and I can't find ANY of the bits! | Nobody sweep! NOBODY SWEEP! They might be on the FLOOR!
+b: You're all THERE! I was looking under the RUG! | I only had one button of you! And it was MINE!
+m: You went to no-bits, that time. I didn't know that people could go to no-bits.
+[nights]
+pf.go: PILLOWS! I've got one! It's got my arm in it! | Hit me! Hit me hard! I want to see where I GO!
+pf.hit: Got you, {other}! With the pillow! And the elbow! Sorry about the elbow! | WHUMP! {other}'s got feathers in all their cracks!
+pf.win: I'm in the lamp! Part of me's in the LAMP! | We broke a pillow! There was a hundred little bits IN it!
+gh.tell: There was a doll with one eye, and every night it was sitting a bit closer. And in the morning, the girl went to give it back its eye. And it said, "It isn't MINE I'm looking for." | There's a man who comes round with a BROOM. And he sweeps... and he sweeps... and he never looks at what he's swept.
+gh.hear: My knees are knocking! They're in different ROOMS! | Is it real? Is the broom one REAL?
+gh.up: I can't sleep. The broom's in the corner. It's LOOKING at me. | I've put myself in the drawer. And shut it. And I'm STILL here.
+tk.ask: {other}! Do {trick}! I'll do it, too! Bits of me will! | Can you {trick}, {other}? I'll give you a BUTTON!
+tk.good: You did it! And nothing fell off! | Clever! CLEVER! You're all JOINED up!
+tk.not: That's okay! My leg doesn't listen, either! | It said no! With its whole TAIL!
+tk.treat: Here, {other}! It's food! I checked! It's not a bit of me! | You ate it! And my thumb! ...Give me my THUMB!
+tk.belly: Squishy! There's no CRACKS in it! How do you stay ON? | {other}'s leg's gone wobbly! Mine do that! Then they come OFF!
+[notes]
+n.open: HELLO THIS IS MY BOOK. ITS GOT A PAGE MISSING. I LIKE THAT PAGE BEST | IF I AM IN BITS PLEASE DONT SWEEP. LOVE PATCH
+n.thanks: {thing}!!! NOBODY EVER GAVE ME A WHOLE THING | I TOLD {thing} IT CAN STAY EVEN IF IT BREAKS. IT LOOKED HAPPY
+n.wish: I WOULD LIKE {thing}. IT CAN HAVE A CHIP IN IT. IT CAN BE ALL CHIP | THERES A {thing} SHAPED GAP HERE. I MEASURED IT WITH MY LEG
+n.egg: (somebody's glued a spoon in the book) | IF YOU FIND A SMALL ROUND THING ITS MY EYE. IF YOU FIND A SMALL SQUARE THING ITS CHEESE | THE SPIKY ONE CAME TO MY ROOM AND LOOKED AT EVERYTHING AND LEFT A CRYSTAL. IT SAYS IT DROPPED IT
+o.room: I've got a drawer! With my NAME on! I put the name on! It says "PACTH"! | My room's got all my bits in, even when I'm out here!
+o.thanks: I showed {thing} to my whole SELF! | {thing}! I keep nearly breaking it, 'cause I love it so MUCH!
+o.want: If somebody's thrown away {thing}, could we be there? | I dreamed about {thing}! It had a dent! JUST like I wanted!
+r.treat: I put {thing} in the chest! It's for you! It's hardly even BROKEN! | {thing}'s in the chest! I found it! Finders GIVERS!
+[outdoors]
+c.cold: My bits are all shrinking at different SPEEDS! | (clink clink clink) That's my shiver! | I've got ice in my cracks! It looks like I'm FIXED!
+c.hot: I'm getting droopy on the left! | My wax is going! My WAX is going! | I could fry an egg on my pot side!
+c.shore: SEA GLASS! It's broken bits that got SOFT! It's the best thing I ever SAW! | Can I have that shell? It's cracked! Can I have THAT shell? | The water takes my foot, and then it brings it BACK!
+c.near: Ooh! That's fixy! I like things that are fixy! | (it knocks on it, to see if it's hollow, too) | Can I live in it?
+[outside]
+ot.go: Outside! There's SO many things that nobody's picked up! | Come on! I'll race you! In bits!
+ot.play: Throw it! THROW it! I'll catch it with SOMETHING! | I caught it! In my CHEST! It's in my actual CHEST!
+ot.rest: I'm lying in the grass, and the grass is coming THROUGH! | That cloud's coming apart. Go, cloud!
+ot.wet: SPLOSH! I'm full up! I'm a JUG! | Mud's just glue that doesn't KNOW it yet!
+ot.sick: Ah... ah... (crash) CHOO. | My nose fell off, and it's STILL running!
+[paint]
+bk.thanks: {other} gave me a CAKE! It's got a dent! They KNOW me! | For me, {other}? Can I keep the plate? Can I BE the plate?
+[pastimes]
+og.constellations: That bunch is a spoon! That bunch is me! That bunch is a spoon AGAIN! | You just draw lines between the broken bits, and it's a PICTURE!
+og.fireflies: One got INSIDE me! I'm a LANTERN! LOOK! | Glowy bits! And they FLY!
+og.shells: This one's got a hole! It goes on a STRING! It's telling you what it WANTS! | I found a leg! It's a crab's! He wants it BACK!
+og.dodge: HA! You got my arm! That doesn't COUNT! I wasn't in it! | (it falls to pieces, and the ball goes right through)
+og.hide: You'll never find me! I'm in SIX places! | Found my foot! That's only one point!
+og.snowman: I gave him my nose! He LOOKS good! I'll ask for it back in the spring!
+og.dig: BITS! In the GROUND! It's FULL of them! | Somebody buried a pot! It's my GRANDMA!
+[perils]
+k.1: Was that my jingle? That was my jingle. | Uh oh. The floor YELLED.
+k.2: It yelled AGAIN. Hold my spoon. Hold it TIGHT. | I'm trying to be soft. I'm made of PLATES.
+k.3: One more, and something comes up. I don't want to see it. Can we go? Can ALL of us go? | I'll carry my feet! They're too LOUD!
+k.4: IT'S OUT! RUN! If I drop a bit, LEAVE it! | Throw my arm over THERE! It'll go THERE! THROW IT!
+d.fall: You bounced! ...You didn't bounce. Oh no. | Falling's MY job! You're not BUILT for it!
+d.drown: Get OUT of there! You'll go all SOFT! | You're bubbling! UP! Go UP!
+d.fire: You're getting FIRED! Not like a POT! | Hot hot hot! Pat it! With my HAND! TAKE my hand!
+d.cactus: It gave you bits of it! They're the POKEY bits! | Can I have those, after?
+d.lava: NO! Nothing comes back from THAT! NOTHING! OUT! | Lava doesn't leave BITS! Don't you EVER!
+[pets]
+pt.new: There's {pet}! In my DRAWER! It can HAVE my drawer! | {pet}! You came all in ONE piece! How'd you DO that?
+pt.name: You're {name}! I had that one SPARE! | Hi, {name}! I'm Patch! That's my arm! That's ALSO my arm!
+pt.names: Button | Spoon | Bits | Wobble | Other Patch | Clonk | Glue
+pt.day: {name} sleeps in my teapot bit! I'm not allowed to MOVE! | {name} hid my foot! Then brought it BACK! It's a GAME!
+pt.gone: {name} stopped. I tried gold. It isn't that kind. | I kept a bit of {name}'s fluff. It's in me now. In the middle.
+[pranks]
+pr.eek: AAA! (crash) ...{other}! That was GREAT! Now help me LOOK! | You scared me to PIECES, {other}! REALLY!
+pr.frame: I'm upside down! So THAT'S where my spoon is! | Leave it! I'm better that way up!
+pr.back: Is it a BIT? Did I put a bit on WRONG? ...There's nothing! {other}! There's NOTHING! | On my back? I'll take my back OFF and look!
+pr.hey: Hey, {other}! There's a thing on your back! It's me! It's my HAND! | {other}! You've dropped something! It's your whole BACK!
+pr.copy: {other}'s being ME! You've got to fall over MORE! | Do the clink, {other}! You forgot the CLINK!
+pr.snow: It's gone right THROUGH, {other}! It went in my ear and out my KNEE! | Snow in the teapot! {other}! COLD tea!
+pr.did: It was ME! I left my finger THERE, so you'd KNOW! | Hee hee! I'm so BAD! I'm part spoon, and ALL bad!
+pr.fake: HELLO I AM {other} AND I THINK PATCH SHOULD HAVE ALL THE SPOONS | dear book. today {other} (me) was very jealous of patchs elbow
+pr.cross: {other} WROTE IN MY BOOK. THEY SPELLED EVERYTHING RIGHT. THATS HOW I KNEW | THERES A JOKE IN HERE AND ITS NOT MINE. KEEPING IT
+pr.pay: HA! That's a broken for a broken, {other}! | We're stuck back together now, {other}!
+jk.off: Oh! Did it break? No? You just STOPPED it? You can DO that? | It's okay! I'll jingle!
+[room_life]
+ac.snack: Crunch! It's a cookie! No! It's a TILE! | I had a nail! With JAM!
+ac.read: This one's got a page torn out! I've got to GUESS! | I like the pictures! And the corners!
+ac.tea: I AM the teapot! Pour me! | It goes in the top and I go all WARM!
+ac.fit: One! Two! ...Leg! Where'd my leg go? | I can touch my toes! They're over THERE!
+ac.dance: Jingle! Clonk! Jingle! Clonk! | My top half's doing a different one!
+ac.loaf: I'm being a heap! Heaps are RESTFUL! | Don't tidy me!
+ac.train: Fall down! Get up! Fall down! Get up FASTER! | Big Arm! WHAM! ...It's stuck in the wall!
+ac.fart: Pfft! That was my LID! | (one of its bits rolls quickly under the bed)
+jk.play: It goes ROUND! And there's people IN it! | Let's have the scratchy one!
+jk.love: THIS one! All my bits are doing the SAME thing! | It makes my glass hum! FEEL!
+jk.hate: That one makes my cracks itch! | It sounds like when somebody SWEEPS!
+bd.fight: You have the top, {other}! I'll go in the drawer! And the shoe! | Can we both? I can be VERY flat, {other}!
+bd.floor: The floor! My first ever HOUSE! | Everybody ends up on the floor! I just got here EARLY!
+v.same: {other}! We've got the same ONE! Did they use to be the same THING? | That's MY {other}'s! I mean, {other}'s got MY... we MATCH!
+v.got: I've got a {thing}! A whole ONE! What do I DO? | My own {thing}! I'm going to fix it! It's not broken! I'm going to fix it ANYWAY!
+bx.mine: Somebody left STUFF in my chest! Can I keep it? Is it THROWN AWAY? | There's things here that aren't me! ...Yet!
+sh.ad: Look at them all UP there! Not falling off! So BRAVE! | That's my shelf! I came OFF a shelf!
+sn.in: {other}? You in? Can I look at your broken things? | Ooh, {other} hasn't got ANY dust! Poor {other}!
+sn.out: I left a button on the pillow! So it's not empty! | I didn't break anything! I broke one thing! I fixed it! It's a DIFFERENT thing!
+gp.hello: {you}! Sit HERE! I'll move my leg! I'll move it over THERE! | It's {you}! Now we've got ALL the bits!
+gp.tale: ...and I said, "That's not my head, that's a CABBAGE!" And it WAS! | ...so I rolled down the whole stairs, and at the bottom I was a CHAIR!
+gp.gos: {who} mended a sock and hid it! They're GOOD at it! They're one of US! | I found {who}'s old letter in the bin! I didn't read it! I put it BACK! In their pocket!
+[rooms]
+r.move: You're putting me SOMEWHERE? And it's not the BIN? | It's a big BOX! And I'm allowed to come OUT of it!
+r.home: You came HOME! Nobody's dropped anything! I was WAITING! | Hi! Mind my foot! And my other foot! And that's a cup! | You're here! Do you need fixing? Do you need a HUG? They're the SAME!
+r.better: Somebody fixed my ROOM! And it wasn't even BROKEN! | There's new stuff! It hasn't got ONE scratch! I'll be careful! I'll be a BIT careful!
+r.top: It's perfect. ...Can I chip it? A little bit? So it knows it's MINE? | I was a mess on somebody's floor. Now I've got a FLOOR.
+r.bed: I've got a drawer! But my legs want a BED! | Where do the whole people sleep? Can I have one of THOSE?
+r.light: It's dark in here, and I'm sharp! It's a bad MIX! | I need a light behind me! That's how you see the COLORS!
+r.open: There's a bit of the house MISSING! I LIKE it! But my bits roll OUT! | Somebody lost a wall! Have you looked under the couch?
+r.fav: I'd like {thing}! Can it be a wonky one? | There's a gap there! It's going "{thing}"! Can't you HEAR it?
+r.decor: Everything matches. Are you FEELING okay? | Could it have some STUFF in it? Any stuff! STUFF stuff!
+r.visit: {other}! I'm in your ROOM! It smells like nobody ever DROPPED anything! | I'll sit on my hands, {other}! They're over there!
+r.host: {other} came! Sit on the crate! It's a GOOD crate! | {other}! Do you want to see my nails? My BENT ones?
+r.steal: You took my {item}! It's okay! I took it, too! From the GROUND! | My {item}'s gone. That's a bit of me. ...Is it being a good bit of YOU? | Were you going to throw it away? DON'T throw it away!
+r.back: My {item}! It came BACK! Things don't usually come BACK! | You fixed the gap!
+[screen]
+gl.on: These have got TWO windows! | I can see ALL my cracks! There's so MANY! I'm so FANCY!
+gl.sun: Everything's gone like tea! | I'm a COOL lot of junk!
+[sightsee]
+g.up: Shiny! No dents! We'll fix that! | You've got a good outside now! | Knock knock! It goes DONG! That's a GOOD dong!
+g.down: That one's nearly bits! ...Can I have it when it is? | It's got a hole! You'll get draft on your YOU! | I'll put some gold in that! Hold STILL!
+g.first: You've got a SHELL! Now if you fall, you go CLONK! | About time! You were all squishy! | Your bits are IN there now! Good!
+g.same: New bits! You SWAPPED! I do that! | Same clonk! Different color! | What'd you do with the OLD ones? No reason!
+g.bare: Your soft bits are out! It must be a safe place! | Hello, elbow! I didn't know you HAD one! | You came out of the box!
+g.cold: Get back IN your shell! There's things that BITE! | You can't just be SQUISHY out here! | I'll be your armor! I'll hang on the FRONT!
+s.pyramid: He got wrapped up so he wouldn't break! That's so SMART! | A floor that goes BANG! Don't step on the click!
+s.jungle: The vines are holding it together! GOOD job, vines! | Levers! I had a lever! It was my nose!
+s.monument: It's all one color, and it's all WET, and it's all MAD! | The big fish wants us to go away! OKAY!
+s.mansion: They've got a room that's just a room with a room in it! | Nobody in here laughs right.
+s.stronghold: There's a cracked brick! And another! And another! I'm having a LOVELY time! | It's a maze of corners! I'm MADE of corners!
+s.city: Everybody dropped everything. All at once. And nobody came back for it. | I want to pick it all up. I'm not going to. It feels like somebody's.
+s.trial: It breaks, and it fixes, and it breaks, and it FIXES! It's a me for FIGHTING! | Heavy core! That's a good name for a TUMMY!
+s.fortress: The bridge broke off! What was on the other SIDE? | It's so MAD here! Even the bricks are mad!
+s.bastion: It's all fallen in, and there's GOLD in the cracks! THEY KNOW! | They hit me! With a really NICE axe!
+s.endcity: Purple! Somebody's got the spiky one's FAVORITE! | The little boxes OPEN! And they've got a face! Hi, box!
+s.outpost: There's somebody in a BOX, and they're not allowed OUT! OPEN it! | Those people don't share. Look at their eyebrows.
+s.wreck: It broke in HALF! Where's the other half? Does it KNOW? | There's a map with a rip in it! X marks the RIP!
+[tempers]
+scold: HEY! You broke somebody, and you're not going to FIX them! That's the only BAD kind! | Say sorry! Then get some GLUE!
+oh: Don't break that one! That one doesn't go BACK! | It's a WHOLE one! Leave it WHOLE!
+last: I've got a gap right here! It's you-shaped! For when you stop being horrible!
+[ties]
+ti.out: {other} and me came unstuck. | I'm not talking to {other}! I'm jingling AT them!
+ti.sorry: {other}, I broke it. Us. I brought the gold. Can you hold that end? | I'm sorry, {other}! ALL of me is! The spoon's sorriest!
+ti.ok: It's BETTER now! It's better than BEFORE! | It's got a line down it now! That's the STRONG part!
+mo.tired: My bits didn't line up last night. I'm on crooked. | I fell apart, and it was cold, and I didn't bother.
+mo.buzz: I'm still ALL shook up! {what}! | {what}! I keep telling the drawer! The drawer LOVES it!
+mo.cheer: {other}, are you in bits? I'm GOOD at bits! Move over! | You don't have to be fixed, {other}. I'll just sit in the pile, too.
+mo.ta: You found my missing one. It was a hug. | That went right in the crack. (sniff) It's shiny now.
+nw.tell: {other}! I've got a bit of NEWS! {news}! That's the WHOLE bit! | Guess what, {other}! {news}! I nearly dropped it!
+nw.hear: WOW! (something falls off) | Did it make a BIG noise?
+nw.you: They said that {news}! And I said, "That's MY one! That's my PERSON!" | Is it true that {news}? Did you keep a piece?
+nw.fix: That's not how it goes! There's a bit stuck on that came off something ELSE! | I was there! It was a bit smaller! And it had MORE spoons in it!
+ry.eat: {other}, it's SO good, and it's coming out of my SIDE! | You made it out of bits, {other}! And now it's a PIE!
+ry.wash: That plate's my FRIEND! Be gentle! | I cracked one! ...I'll fix it! I cracked one on PURPOSE a bit!
+pj.do: Me and {other} are making a {project}! I'm holding the glue! I'm stuck to the glue! I'm part of the {project}! | {other} said, "Measure it." So I used my leg! It's three legs!
+pj.done: We made a {project}, {other}! It was a lot of things, and now it's ONE! | It's finished! {other}! Our {project}! There's only four bits left OVER!
+tr.eve: It's {other}'s birthday tomorrow! I've made them a card! It's got a real NAIL in it! | Don't tell {other} it's their birthday tomorrow! Wait! They probably KNOW!
+tr.mine: It's the day that I got MADE! The spiky one put a crystal by my drawer! It said that it was LITTERING! | It's my birthday! Some of me's OLD! Some of me's from THURSDAY!
+tr.wish: Happy birthday, {other}! Here's a button! It's your birthday button! | {other}! You're a whole year MORE of you!
+tr.chair: That's {other}'s! I put my foot on it, to save it! | Don't sit there! That's the {other} gap!
+tm.behind: Behind you! There's a BITEY one! | TURN! Turn your WHOLE self!
+tm.cover: Leave {other} alone! Break ME! I LIKE it! | You can't have {other}'s bits! They're NOT done with them!
+tm.good: We smashed it, {other}! And we're not smashed! HOW? | You threw me, {other}! It was the BEST!
+tm.gripe: {other}! You put my arm on a ZOMBIE! | You stood on my foot, {other}! It was NINE FEET away! You had to TRY!
+as.hint: I've got a wish! It's a small one! It's got a chip in it! | There's something that I'd like. It's not a spoon! It's not ONLY a spoon!
+as.stop: Wait! There's something on the GROUND! | Stop stop stop! I want to put this in my REMEMBERING bit!
+as.ta: You waited while I looked at a ROCK! Nobody waits for a ROCK! | Okay! I've got it! It's in my head! (rattle) Hear it?
+as.mem: {wish}'s in me! It's this bit! The warm one! | When I'm in the drawer, I think about {wish}! And then the drawer's NICE!
+[trance]
+w.off: My eye's a BUTTON! It doesn't work on BUTTONS! | Swing... swing... ooh! Can I have the CHAIN?
+w.see: {other}'s stopped! Is there a KEY? Do you wind {them} UP? | {other}'s gone all "nobody in the pot." Should I tap {them}?
+[week]
+wk.gift: It's a week! In SEVEN bits! And they go in ORDER! | Here! I stuck on the days! Tuesday's upside DOWN!
+wk.on: It's {what}! I put my GOOD arm on! | {what}! {what}! Can I bring my spoon?
+sp.say: They polished me! There's a FACE in me! It's MINE! | The mud's going in my cracks! It's just like when I was a FLOOR!
+mr.in: {other}! This is the best room I've ever SEEN! Look at it ALL! | Can I LIVE here, {other}? Under THAT?
+mr.ow: They went away. Did they not want ANY of it? | I'll put it in a pile! A NICE pile!
+[zoomies]
+zo.run: WHEEEE! I'm shedding! I'm SHEDDING! Pick it UP! | FAST FAST FAST! Where's my... FAST!
+zo.bed: BOING! (clink) BOING! (clonk) BOING! | I went UP in one! I came DOWN in six!
+zo.puff: That's all the jingle that I had. | Pff. Pff. Where's my middle?
+zo.see: {other}'s going round! They'll come LOOSE! | Go, {other}! I'll catch what falls OFF!
+dn.on: I'm sorting my bits. It's a private sort of a sort. | I've put the sign up! It fell down! I put it up AGAIN!
+dn.you: You can come in! You can help me find the round one! | The sign's for people who SWEEP!
+sc.teeth: I haven't got teeth, so I'm brushing my SPOON! | Scrub scrub! That one's glass! Squeaky!
+sc.clean: Wash EACH bit! Then put them BACK! ...What was the order? | I'm clean! I've got a TILE in me! I thought it was DIRT!
+bl.toss: Bye, {item}. Somebody'll find you. That's how it WORKS. | I'm throwing out {item}! ...I'm throwing it out over THERE, where I can still see it.
+[rows]
+tastes: fine | fine | castle | decorated_pot anvil loom grindstone stained_glass amethyst smithing_table | string brick flint gold_nugget honeycomb iron_nugget
+treats: string*4 brick*6 gold_nugget*9 flint*4 | gold_ingot*4 amethyst_shard*8 bm:token*1
+furnish: decorated_pot stained_glass amethyst brick loom purple_wool yellow_wool cracked | brick amethyst_shard clock bucket string | kebab unpacked pool changing plant | wither fire burning_skull
