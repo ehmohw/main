@@ -21,7 +21,8 @@ SETS = {     # who: (their models, the cloth, its trim, what's on it, the color 
     'gem': ((), '#b8f0ff', '#ff9ad0', 'heart', '#ff9ad0'), 'chaos': ((), '#3a1f5a', '#c868ff', 'eye', '#c868ff'), 'apo': ((), '#1f4a34', '#e8c860', 'moon', '#e8c860'), 'omega': ((), '#5a3a2a', '#f0c050', 'dot', '#f0c050'),
     'pistachio': ((), '#cfe8a8', '#8a6a4a', 'dot', '#8a6a4a'), 'bones': ((), '#e8e8f0', '#4a4a5c', 'bone', '#4a4a5c'), 'glitch': ((), '#2a2a3c', '#4affd0', 'check', '#ff4ad0')}
 # (the owner: "No pajamas for very serious characters pls"; "Tullius is a more serious character, I'd remove PJs for him. And Leo is also serious, though some sensible soldier PJs are okay for him": plain, olive, no picture, no nightcap)
-SERIOUS = ('tul', 'demo', 'kw', 'apo', 'omega', 'sovereign', 'lightbringer', 'chaos')
+# (5.8: and Mr. Capshun, who's a drawing: his body went, and left his arms and legs in stripes; nor the Gem of Creativity: the nightcap came down over its face)
+SERIOUS = ('capshun', 'gem', 'tul', 'demo', 'kw', 'apo', 'omega', 'sovereign', 'lightbringer', 'chaos')
 for _w in SERIOUS: SETS.pop(_w, None)
 MARK = {     # (little pictures, 7 by 7)
     'leaf': '...#...|.#.#.#.|.#####.|#######|.#####.|..###..|...#...',
