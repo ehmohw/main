@@ -44,6 +44,7 @@ PAL = {
     'sp': dict(leo=('#8aa878', '#8a7a58', '#f4d0dc', '#fff4b8', '#c8b080', 'blossom'), cecil=('#8ab86a', '#5a7a44', '#ff9ac8', '#fff4b8', '#f4e8c0', 'blossom')), 'su': dict(leo=('#e8dcc0', '#7a8a98', '#e8a040', '#fff0b0', '#5a7a9a', 'sun'), cecil=('#f0d490', '#c88a4a', '#f08a3a', '#fff4b8', '#5ab8c0', 'sun')), 'au': dict(leo=('#8a4a2a', '#4a3c30', '#d8a040', '#ffe0a0', '#6a4428', 'leaf'), cecil=('#a8502a', '#6a2e1c', '#f0b040', '#ffe8a8', '#7a5a2a', 'leaf')), 'wi': dict(leo=('#3a5470', '#2c3440', '#e8eef4', '#ffffff', '#e8e4dc', 'flake'), cecil=('#5a86b8', '#34547e', '#ffffff', '#e8f8ff', '#f4f8fc', 'flake')),
     'ne': dict(cecil=('#3a2028', '#1e1014', '#ff7a1f', '#ffe27a', '#d8502a', 'flame')), 'en': dict(cecil=('#2a1c50', '#160e2e', '#e4b8ff', '#ffffff', '#ece6ae', 'chorus')), 'hl': dict(cecil=('#23303a', '#141c22', '#3fd0c8', '#d8fffb', '#c8a24a', 'crown')), 'cv': dict(cecil=('#5a4a3a', '#33291f', '#a56ae0', '#f0d8ff', '#c89a50', 'crystal')),
 }
+import retro_art                                                 # (5.5: rt rp gz g4)
 pal = lambda s, who: PAL[s].get(who) or PAL[s]['_']
 GLOWS = {'vo', 'dr', 'sc', 'ar', 'do', 'ne', 'hl', 'bl'}
 
@@ -154,6 +155,7 @@ def cloths(s, who):
     if who == 'cecil' and s not in ('sp', 'su', 'au', 'wi', 'ne', 'en', 'hl', 'cv'): l.band(26, 8, c1, c2, 'dot')
     l.shade(0, 0, 0); s in ('ws', 'ex') and seam(l, range(2, 64, 9), '#e8c888'); s == 'wi' and (l := fur('#f4f8fc', id + 'w')); s in ('hw',) and who == 'pearlq' and l.scallop(40, c1)
     r = dict(t=t, f=f, s=k, l=l, x=x, e=e)
+    if s in retro_art.NEW: retro_art.sew(s, who, r, pal(s, who), Cloth)
     if who == 'leo': r['p'] = T(below, 'twill', 2, 'p'); r['b'] = T(tr if s in ('ws', 'ex') else below, 'twill', 1, 'b'); r['b'].band(34, 3, c1); r['c'] = T(c0, 'twill', 4, 'c'); r['c'].pic(pic, 21, 14, c1, c2, 3); r['c'].band(56, 6, tr, c1, 'zig'); s in ('dr', 'bl', 'sc') and r['c'].torn('#0a060e', 50); s in ('dr', 'bl') and r['c'].cracks(c1, c2, 8, 30)
     return r
 
@@ -174,6 +176,7 @@ CUT = {'lu': dict(_=('puff', 'skirt', 'collar', ('sash', 'petti')), celi=('long'
 def extras(s, who, w):
     """what's sewn on over the front, the back and the neck"""
     x0, x1, z0, z1 = w['t']; top, waist = w['top'], w['waist']; m = 8; o = []; both = lambda a, b, c, rot=None: [box(a, b, c, rot), box((16 - b[0], a[1], a[2]), (16 - a[0], b[1], b[2]), c, rot and (rot[0], -rot[1] if rot[0] != 'x' else rot[1], (16 - rot[2][0],) + tuple(rot[2][1:])))]
+    if s in retro_art.NEW: return retro_art.extras(s, who, w, box, both)
     if s == 'lu': o += both((x0 - .12, waist + .4, z0 - .22), (x0 + 1.9, top - .5, z0 + .1), 'x') + [box((m - 1.5, top - 1.6, z0 - .5), (m - .2, top - .5, z0 - .2), 'l'), box((m + .2, top - 1.6, z0 - .5), (m + 1.5, top - .5, z0 - .2), 'l'), box((m - .35, top - 1.5, z0 - .6), (m + .35, top - .6, z0 - .15), 'g')]
     elif s == 'bl': o += [box((x0 - .3, top - 1.2, z1 - .2), (x1 + .3, top + .9, z1 + .7), 's'), box((x0 + .5, waist - 1.5, z1 + .25), (x1 - .5, top - .4, z1 + .6), 's', None, (2, 14))] + both((x0 - .3, top - 1.0, z0 - .1), (x0 + .8, top + .6, z1 + .4), 's') + [box((m - .6, top - 1.5, z0 - .6), (m + .6, top - .4, z0 - .2), 'e')]
     elif s == 'do': o += both((x0 + .1, top - .5, z0 + .2), (x0 + 1.9, top + .35, z1 - .2), 'l') + [box((m - 1.1, top - 3.4, z0 - .35), (m + 1.1, top - 1.4, z0 - .05), 'l'), box((m - .65, top - 2.95, z0 - .5), (m + .65, top - 1.85, z0 - .3), 'e'), box((x0 + 1, waist + 1.4, z1 + .02), (x1 - 1, top - .8, z1 + .3), 'x')]
@@ -243,19 +246,19 @@ def apply(root):
         for k, c in cloths(s, who).items(): c.img().save(A + f'textures/block/fit_{who}_{s}_{k}.png'); tx[k] = f'bm:block/fit_{who}_{s}_{k}'
         tx['g'] = 'bm:block/av_gold'; return tx
     for s, by in CUT.items():
-        for who in (('emma',) if s == 'qu' else ('leo',) if s in ('sp', 'su', 'au', 'wi') else ('emma', 'celi', 'ava', 'pearlq', 'leo')):
+        for who in (('emma',) if s == 'qu' else tuple(q for q in ('emma', 'celi', 'ava', 'pearlq', 'leo') if q in PAL[s]) if s in retro_art.NEW else ('leo',) if s in ('sp', 'su', 'au', 'wi') else ('emma', 'celi', 'ava', 'pearlq', 'leo')):
             fit = by.get(who) or by['_']; w = dict(F.WHO[who]); pre = w['pre']
             if s == 'qu': w.update(hem=1.6, w=6.6, d=5.8)
             tx = {'sk': makeup(A, who, f"bm:block/{w['skin']}") if s == 'ha' else f"bm:block/{w['skin']}", **paint(s, who)}; m = rd(w['base'] + '_body'); keep = [copy.deepcopy(e) for e in m['elements'] if all(re.match(w['keep'], t) for t in P.tex(m, e))]
             if 'straps' not in fit[3]: keep = [e for e in keep if not (w['skin'] in P.tex(m, e) and e['to'][1] <= w['top'] + .4)]
             if s in ('do', 'vo', 'sc', 'dr', 'hy', 'qu', 'bl', 'ar', 'at'): keep = [e for e in keep if not any(q in t for t in P.tex(m, e) for q in ('brooch', 'gem', 'violet', 'moon', 'gold', 'pearl'))]      # (their own brooch: there's something else there)
-            w['bare'] = s in ('ws', 'lu', 'ex', 'st', 'pi', 'mu', 'at', 'co', 'xm', 'ea', 'tg', 'va', 'ha', 'sp', 'su', 'au', 'wi')
+            w['bare'] = s in ('ws', 'lu', 'ex', 'st', 'pi', 'mu', 'at', 'co', 'xm', 'ea', 'tg', 'va', 'ha', 'sp', 'su', 'au', 'wi', 'rt', 'rp', 'gz')
             save(f'fit_{s}_{pre}_body', m, F.body(w, fit) + tuck(extras(s, who, w)) + keep, tx)
             if who == 'leo': leo(s, fit, w, tx, rd, save, A)
             if s == 'co' and who in ('emma', 'celi', 'leo'): tx = dict(tx, t=tx['x'])                # (a leather jacket: its sleeves)
             for part in w['arms']:
                 for sd in 'rl':
-                    q = part + sd; m = rd(f"{w['base']}_{q}"); w['m'] = m; els = F.arm(w, q, m['elements'], fit); save(f'fit_{s}_{pre}_{q}', m, els + (tuck(pads(s, els)) if part == 'arm' else []), tx)
+                    q = part + sd; m = rd(f"{w['base']}_{q}"); w['m'] = m; els = F.arm(w, q, m['elements'], fit); save(f'fit_{s}_{pre}_{q}', m, els + (tuck(pads('vo' if s == 'rt' and who == 'celi' or s == 'rp' and who == 'leo' else s, els)) if part == 'arm' else []), tx)
             for q in ('skirt', 'cape', 'pool'):
                 if not have(f'{pre}_{q}'): continue
                 m = rd(f'{pre}_{q}'); els = []
@@ -288,13 +291,17 @@ def apply(root):
                     save('fit_qu_' + os.path.basename(f)[:-5], m, tuck(c) + m['elements'], tx)
     hats(rd, save, A)
     for s in [k for k in PAL if 'cecil' in PAL[k] or '_' in PAL[k] and k in NEW and k not in ('qu', 'pd')]: cecil(s, paint(s, 'cecil'), rd, save)
-    demo(paint, rd, save, A)
+    demo(paint, rd, save, A); retro_art.four(A)
     # Emma's KillerWatt look, as one she can change into in a storm (Outfits: kw): the pack's own models under another name, a face for each of hers
     I = A + 'items/'
     for q in rd.all('em_'):
         b = re.match(r'em_(body|head|armr_free|armr|arml|legr|legl)(_|$)', q); x = re.search(r'_x[a-z]+', q); t = b and 'emkw_' + b[1] + (x[0] if x and b[1] == 'head' else '')
         if b and not os.path.exists(I + t + '.json'): t = 'emkw_' + b[1]
-        if b and os.path.exists(I + t + '.json'): open(I + f'fit_kw_{q}.json', 'w').write(open(I + t + '.json').read()); n += 1
+        if b and os.path.exists(I + t + '.json'):
+            j = json.load(open(I + t + '.json')); n += 1
+            if b[1] == 'head':                                  # (her bow stays on)
+                h = rd('em_head'); bow = [copy.deepcopy(e) for e in h['elements'] if any('pink' in x_ for x_ in P.tex(h, e)) and e['to'][1] > 16.2]; json.dump(dict(h, elements=bow), open(A + 'models/item/em_bow_only.json', 'w'), separators=(',', ':')); j = {'model': {'type': 'minecraft:composite', 'models': [j['model'], {'type': 'minecraft:model', 'model': 'bm:item/em_bow_only'}]}}
+            json.dump(j, open(I + f'fit_kw_{q}.json', 'w'), separators=(',', ':'))
     print('fits2_art:', n, 'parts')
 
 
@@ -418,8 +425,8 @@ def hats(rd, save, A):
     PAINTED.clear(); lantern(A)
     for s, (cut, cols) in HATS.items():
         for who, pre in (('emma', 'em'), ('celi', 'ce'), ('ava', 'av'), ('pearlq', 'pq'), ('leo', 'le'), ('cecil', 'cec2')):
-            if s in ('su', 'au', 'wi', 'co') and who != 'leo': continue
-            c = Cloth(cols.get(who, HAT[who][0]), 'cowboy' + who + (s if s != 'ws' else ''), 'twill', 1); c.down('#000000', .8, .25); c.img().save(A + f'textures/block/fit_{who}_{s}_h.png'); q = Cloth({'st': '#7af0d8', 'ea': '#ff9ac8', 'tg': '#f0b040'}.get(s, '#f4efe2'), 'q' + s + who, 'none', 0); [q.shade(a, b, 34 if (a + b) % 16 < 4 else 0) for a in range(64) for b in range(64)]; q.img().save(A + f'textures/block/fit_{who}_{s}_q.png'); tx = {k: f'bm:block/fit_{who}_{s}_{k}' for k in 'tlhq'}; tx['g'] = 'bm:block/av_gold'; tx['n'] = tx['h']; tx['d'] = 'bm:block/fit_leo_dr_t'
+            if s in ('su', 'au', 'wi', 'co') and who != 'leo' or s in retro_art.NEW and who not in PAL[s]: continue
+            c = Cloth(cols.get(who, HAT[who][0]), 'cowboy' + who + (s if s != 'ws' else ''), 'twill', 1); c.down('#000000', .8, .25); c.img().save(A + f'textures/block/fit_{who}_{s}_h.png'); q = Cloth({'st': '#7af0d8', 'ea': '#ff9ac8', 'tg': '#f0b040', 'rtceli': '#4aff8a', 'rpleo': '#d83a3a', 'rpava': '#e8404a', 'gzleo': '#f8f4e8'}.get(s + who if s + who in ('rtceli', 'rpleo', 'rpava', 'gzleo') else s, '#f4efe2'), 'q' + s + who, 'none', 0); [q.shade(a, b, 34 if (a + b) % 16 < 4 else 0) for a in range(64) for b in range(64)]; q.img().save(A + f'textures/block/fit_{who}_{s}_q.png'); tx = {k: f'bm:block/fit_{who}_{s}_{k}' for k in 'tlhq'}; tx['g'] = 'bm:block/av_gold'; tx['n'] = tx['h']; tx['d'] = 'bm:block/fit_leo_dr_t'
             if who == 'cecil': continue                        # (his goes on over his hood: cecil())
             for f in rd.all(pre + '_head'):
                 if re.search(r'_g(_|$)|_r$', f): continue
@@ -429,7 +436,18 @@ def hats(rd, save, A):
                 keep = m['elements'] if who != 'leo' and not off else [e for e in m['elements'] if not (any(re.search('gold|blue|green|violet|navy|gem|crown' + ('' if s == 'at' else '|pink'), t) for t in P.tex(m, e)) and e['to'][1] > 16.2 or s != 'at' and who == 'ava' and e['from'][1] >= 16.3 or s != 'at' and who == 'leo' and e['from'][1] >= 14.9 or s != 'at' and who in ('celi', 'pearlq') and e['from'][1] >= 16.1)]      # (the crown's off, and her hair's tucked up)
                 keep = copy.deepcopy(keep)
                 if s == 'ha': m = dict(m, textures={k: makeup(A, who, v) for k, v in m['textures'].items()})
-                save(f'fit_{s}_{f}', m, keep + cut(who), tx)
+                hat = cut(who)
+                if who == 'emma' and hat:                      # (5.5, the owner: "Emma shouldn't remove her bow for any outfits (except maybe her PJs)": on whatever hat it is, in front, off to one side)
+                    bow = [copy.deepcopy(e) for e in m['elements'] if any('pink' in t for t in P.tex(m, e)) and e['to'][1] > 16.2 and 'rotation' not in e]
+                    keep = [e for e in keep if not (any('pink' in t for t in P.tex(m, e)) and e['to'][1] > 16.2)]
+                    if bow:
+                        bx = sum(e['from'][0] + e['to'][0] for e in bow) / 2 / len(bow); by = sum(e['from'][1] + e['to'][1] for e in bow) / 2 / len(bow); bz = min(e['from'][2] for e in bow); X, Y = 10.6 if s in ('rt', 'rp', 'pi', 'st') else 5.4, {'rt': 18.0, 'st': 20.2, 'mu': 18.6, 'rp': 18.4, 'at': 18.6, 'xm': 18.0, 'pi': 18.2, 'gz': 19.4}.get(s, 17.4)
+                        zf = min([e['from'][2] for e in hat if e['from'][0] <= X <= e['to'][0] and e['from'][1] <= Y <= e['to'][1]] or [4.0])
+                        if s in ('ea', 'at', 'va', 'gz', 'rt') or zf > 6.5: X, Y, zf = (bx, max(by, max([e['to'][1] for e in hat if e['from'][0] <= bx <= e['to'][0] and e['from'][2] <= bz + .3 <= e['to'][2] and 'rotation' not in e] or [0]) + .7), bz + .6)
+                        for e in bow:
+                            for v in (e['from'], e['to']): v[0] += X - bx; v[1] += Y - by; v[2] += zf - .55 - bz
+                    hat = bow + hat
+                save(f'fit_{s}_{f}', m, keep + hat, tx)
 
 
 def leo(s, fit, w, tx, rd, save, A):
@@ -476,11 +494,11 @@ def cecil(s, tx, rd, save):
             o = [box((5.6, 1.6, 3.85), (7.2, 13.4, 4.2), 'l'), box((8.8, 1.6, 3.85), (10.4, 13.4, 4.2), 'l'), box((3.0, 1.2, 3.6), (13.0, 2.0, 13.4), 'l')] if s in ('hy', 'ro', 'hl', 'en', 'bl', 'dr', 'ar', 'wi', 'sp', 'su') else [box((3.6, 7.2, 4.2), (12.4, 8.5, 12.7), 'l'), box((7.0, 7.0, 3.9), (9.0, 8.7, 4.3), 'g'), box((3.0, 1.2, 3.6), (13.0, 2.0, 13.4), 'l')]
             if s in ('ro',): o += [box((3.9, 13.4, 3.6), (12.1, 15.0, 11.4), 'l'), box((6.9, 12.2, 3.4), (9.1, 14.2, 3.9), 'g'), box((7.4, 12.7, 3.2), (8.6, 13.7, 3.5), 'e')]
             elif s in ('vo', 'dr', 'sc', 'do', 'ne', 'cv', 'ar', 'bl', 'hl', 'en'): o += [box((7.2, 11.6, 3.7), (8.8, 13.2, 4.1), 'x'), box((7.5, 11.9, 3.55), (8.5, 12.9, 3.8), 'e')]
-            elif s in ('ws', 'ex', 'lu', 'st', 'pi', 'mu', 'at', 'co'): o += [box((12.3, 5.4, 6.8), (13.2, 7.6, 9.4), 'l')]
+            elif s in ('ws', 'ex', 'lu', 'st', 'pi', 'mu', 'at', 'co', 'rt'): o += [box((12.3, 5.4, 6.8), (13.2, 7.6, 9.4), 'l')]
             els += tuck(o)
         if part == 'head' and s == 'ro': els += tuck([box((3.2, 17.0, 2.5), (12.8, 18.2, 3.0), 'g'), box((7.2, 17.6, 2.2), (8.8, 19.4, 2.8), 'g'), box((7.6, 18.0, 2.05), (8.4, 18.8, 2.4), 'e'), box((3.1, 17.0, 2.6), (3.6, 18.2, 12.8), 'g'), box((12.4, 17.0, 2.6), (12.9, 18.2, 12.8), 'g')])
         if s == 'ha' and part == 'head': m['textures']['c_f'] = 'bm:block/fit_cecil_ha_face'
-        if part == 'head' and s in ('ws', 'pi', 'st', 'mu', 'at', 'xm', 'ea', 'tg', 'va', 'ha'): tx['h'], tx['q'], tx['n'], tx['d'] = f'bm:block/fit_cecil_{s}_h', f'bm:block/fit_cecil_{s}_q', f'bm:block/fit_cecil_{s}_h', 'bm:block/cec_black'; els += HATS[s][0]('cecil')
+        if part == 'head' and s in ('ws', 'pi', 'st', 'mu', 'at', 'xm', 'ea', 'tg', 'va', 'ha', 'rp', 'gz'): tx['h'], tx['q'], tx['n'], tx['d'] = f'bm:block/fit_cecil_{s}_h', f'bm:block/fit_cecil_{s}_q', f'bm:block/fit_cecil_{s}_h', 'bm:block/cec_black'; els += HATS[s][0]('cecil')
         if part == 'head' and s in ('vo', 'dr', 'sc'): els += tuck([box((3.2, 15.4, 2.4), (12.8, 15.9, 2.8), 'e')])
         save(f'fit_{s}_{name}', m, els, tx)
 
@@ -515,6 +533,7 @@ def demo(paint, rd, save, A):
                 save('fit_ro_' + os.path.basename(f)[:-5], m, keep + tuck(h), tx)
 
 
+import sys as _sys; retro_art.join(_sys.modules[__name__])
 if __name__ == '__main__':
     root = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'out_p2/BlackMarket_RP'); apply(root)
     if os.path.exists(root + '.done'): open(root + '.done', 'w').write(str(sum(len(fs) for _b, _d, fs in os.walk(root))))

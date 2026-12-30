@@ -1,6 +1,10 @@
 # 5.2: WHAT THEY SAY OF WHAT THEY'VE CHANGED INTO (life/Fits, through life/Dangers). @follower, then fx.<outfit>: a line | another
 # lu Lucky, bl Blood Moon, do Donadian, vo Vorn, dr Dread, hy Holy, ws Western, hw Halloween, sc Sculk, ar Aurora, ex Explorer, cv Caving, st Steampunk, pi Pirate, ro Royal, qu Queen's Gown, re Regal, pd Plague Doctor, ne en hl he. fx.see: somebody else's ({other}, {outfit}).
 @emma
+fx.rt: I'm going to catch EVERYTHING! ...And then be best friends with it! | I choose YOU! And you! And that cow!
+fx.rp: I'm the healer! Does anybody hurt? Please say somebody hurts a LITTLE! | It's my turn! I pick... HUG!
+fx.gz: Woooo! I'm the pink one! Pink ones are the fast ones! | Follow me, I know this maze! ...I don't know this maze.
+fx.g4: I'm GREEN! Everything's green! Is my hair green?! | I feel very... crunchy.
 fx.lu: I've got CLOVERS on! Tonight I'm not even going to look where I step! | It's a lucky dress! I dropped a cookie and it landed the RIGHT way up!
 fx.bl: The moon went red, so I went red. We're MATCHING. | It's a spooky dress for a spooky moon. I'm not scared if I'm part of it!
 fx.do: It's so SMOOTH! Do all their clothes feel like the inside of a shell? | Look at my badge! It BLINKS! I'm an honorary Donadian!
@@ -27,6 +31,10 @@ fx.va: I made everybody a card! EVERYBODY! Even the furnace! | There's so many h
 fx.ha: Braaaains! ...Do you have any candy, though? | I'm DEAD! It's okay! It washes off!
 fx.see: {other}! You changed! You look WONDERFUL! Do a spin! | Ooh, is that your {outfit} one? I love that one!
 @celi
+fx.rt: The suit's heavy. The cannon makes up for it. | Drop pod's on its way. Try to keep up.
+fx.rp: Thief? I prefer 'very quiet professional.' | I'll scout ahead. The rest of you argue about loot.
+fx.gz: Boo. ...That's all you're getting. | I corner better than any of them.
+fx.g4: Four colors. All of them green. Tactical. | Somebody adjust the contrast on me.
 fx.lu: I don't believe in luck. ...I'm keeping the horseshoe, though. | Lucky night, lucky vest. Let's go make some bad decisions.
 fx.bl: Red moon. Red skirt. Somebody's having a bad night, and it's not me. | Good. You can't see the stains on this one.
 fx.do: Okay, the shoulders are cool. I'll say it. The shoulders are COOL. | Clean lines, good boots, no lace. The Donadians get it.
@@ -51,6 +59,10 @@ fx.va: The horns are for anybody who hands me a poem. | Red's just my color. It 
 fx.ha: I vant to... no. I'm not doing the voice. | Pale, bitter and up all night. So, no change.
 fx.see: Huh. {other} cleans up okay. Don't tell anyone I said it. | {outfit}, huh, {other}? Bold. Yeah. I'm into it.
 @ava
+fx.rt: Oh, these overalls have POCKETS! Pearl, they have pockets! | I'm the tall one, honey. I jump a little higher.
+fx.rp: Shall I sing us into battle, sweetie? | A song, a sandwich, and then the dragon. That's the order.
+fx.gz: Boo, honey! Did I get you? | I go around the corners slowly. I like the view.
+fx.g4: Goodness, I look like an old photograph of a lime. | Hold me to the light, sweetie, or nobody will see me.
 fx.lu: Clovers, honey! I sewed the last one on myself, and I only pricked my finger twice! | Hold my hand, all of you. We're sharing the luck tonight.
 fx.bl: Stay close tonight, please. I've dressed for it, and I still don't care for that moon. | Red's more Pearl's color than mine. She's the one who'd stare that moon DOWN.
 fx.do: They took my measurements with a little light! It tickled! | Isn't it lovely? And they wouldn't take a thing for it, the darlings.
@@ -75,6 +87,10 @@ fx.va: I've cut out forty paper hearts, and I've only sat on one of them. | Love
 fx.ha: Double, double! ...That's all I know. It's mostly SOUP, this pot! | Don't mind the hat, sweethearts. I'm a GOOD witch. I give out the big ones.
 fx.see: {other}! Turn around, let me see the back! Oh, that's just darling! | Look at you in your {outfit}, {other}! I want a painting of this!
 @pearlq
+fx.rt: Which pipe? THAT pipe! Any pipe! JUMP! | A plumber-queen! I've fixed worse leaks on the high seas!
+fx.rp: I'm the pirate of this party! I get first pick of the treasure! | Roll for plunder!
+fx.gz: I'm the red one! I CHASE! | Out of my maze! Well, out of MY half!
+fx.g4: I've gone green! And I'm never seasick! | Ha! I'd make a fine stamp!
 fx.lu: Luck, darling, is only charm that's been waiting for you. And here I AM. | Green! I look like very expensive SEAWEED!
 fx.bl: The moon has dressed for ME, darling. I could hardly turn up in blue. | Scarlet at midnight! I feel positively DANGEROUS!
 fx.do: They gave me a PAW badge, darling! I'm never taking it off! | White, teal, and a touch of the stars. At LAST, a people with taste!
@@ -100,6 +116,10 @@ fx.va: Forty-one valentines, darling! All from ME! | Hearts EVERYWHERE! It's not
 fx.ha: I went down with my ship, darling, and I'm FURIOUS about it! | WooOOOoo! ...I'm rather good at this, aren't I?
 fx.see: {other}, darling! At LAST! I was starting to worry about you! | Now THAT is a {outfit}, {other}! Somebody fetch me a fan, I'm overcome!
 @leo
+fx.rt: Shield on back. Good. | I don't break pots, sir.
+fx.rp: Front line. That's me. | Heavy. I'm used to heavy.
+fx.gz: Yellow. Why yellow. | I eat dots now. Understood.
+fx.g4: Everything is green. | Good camouflage.
 fx.lu: Clover. Can't hurt. | Won't rely on it.
 fx.bl: Long night. I'm ready. | Red hides you from it. Slightly.
 fx.do: Light. Strong. Good armor. | Their smith knows his work.
@@ -128,6 +148,10 @@ fx.va: Celi said wear the red one. | It's a rose. It's not for anyone.
 fx.ha: Boo. | Celi painted it. Took an hour.
 fx.see: Suits you, {other}. | {outfit}. Good choice.
 @cecil
+fx.rt: Take your pick, my child! They're all perfectly friendly. Mostly. | I've made a study of all of them. I've filled in one page.
+fx.rp: I cast FIRE! ...Smoke. I cast smoke. It's a start. | Black magic is mostly reading, I'm afraid.
+fx.gz: I'm told I flee when I turn blue. Accurate. | Do be careful of the large round dots.
+fx.g4: How remarkable. I appear to have been simplified. | Four shades. I shall catalog all of them.
 fx.lu: Four-leaf CLOVERS! I ate one! I'm lucky on the INSIDE now! | Nobody trip me tonight! It'll bounce off and hit YOU!
 fx.bl: A blood moon robe! It's got a pocket for blood! ...It's just soup. | Red moon! Good! It makes my eyebrows look EXPENSIVE!
 fx.do: They made it with LASERS! I asked for soup stains, and they LASERED them on! | I'm the wizard from SPACE! Same wizard! More space!
@@ -160,6 +184,7 @@ fx.va: I'm CUPID! I've lost the ARROWS! Mind where you SIT! | Will you be my val
 fx.ha: My HEAD'S on FIRE! It's meant to BE! It's DECORATIVE! | BOO! ...I scared MYSELF! That's how GOOD I am!
 fx.see: {other}! You've changed! ...Have you? Who ARE you? You look GREAT! | {other}'s in the {outfit} one! I had one of those! I ATE it!
 @demo
+fx.g4: I have been reduced to four shades of green. Someone will answer for this. | Even simplified, I am the most complicated man here.
 fx.ro: A king's second son wore this. I'd not thought I'd see him again. | I handed out bread in this coat. I'd forgotten that it had been a good coat.
 fx.pd: It's a costume, before you ask. It's still kinder than the face under it. | The beak's full of herbs. Rosemary, mostly. I smell like a roast.
 fx.see: Well-cut, that, {other}. Somebody took care over it. | {other}. That {outfit}'s worth looking after. Mind the hem.
