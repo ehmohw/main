@@ -123,13 +123,14 @@ public final class Roster {
 			for (JsonElement e : o.getAsJsonArray("scenes")) SCENES.add(e.getAsJsonObject());
 			JsonArray b = o.getAsJsonArray("bond");
 			int baseLen = b.size();
-			int targetLen = Math.max(baseLen, 31);
+			int targetLen = Math.max(baseLen, 101);                  // (7.0: to 100, where the heirlooms are. It was 30, and so nobody could ever get there)
 			bondAt = new int[targetLen]; bondName = new String[targetLen];
 			for (int i = 0; i < baseLen; i++) { bondAt[i] = b.get(i).getAsJsonArray().get(0).getAsInt(); bondName[i] = b.get(i).getAsJsonArray().get(1).getAsString(); }
 			for (int i = baseLen; i < targetLen; i++) {
-				int step = 180 + (i - baseLen) * 15;
+				// (7.0, the owner: "Add a cap at level 20 for XP so it doesn't get insanely and incrementally harder. Lower the current amount required past level 15. My Emma has been stuck at level 16 for awile": 180 to 300 up to 15, as it was; 180 to 200 from there to 20; and 200 each after that, all the way)
+				int step = i <= 15 ? 180 + (i - baseLen) * 15 : Math.min(200, 180 + (i - 16) * 5);
 				bondAt[i] = bondAt[i - 1] + step;
-				bondName[i] = i >= 30 ? "Eternal" : i >= 24 ? "Legendary" : i >= 18 ? "Soulbound" : i >= 12 ? "Devoted" : "Kindred";
+				bondName[i] = i >= 100 ? "Forever" : i >= 75 ? "Starbound" : i >= 50 ? "Mythic" : i >= 30 ? "Eternal" : i >= 24 ? "Legendary" : i >= 18 ? "Soulbound" : i >= 12 ? "Devoted" : "Kindred";
 			}
 			forClient = cl.toString();
 			version++;
