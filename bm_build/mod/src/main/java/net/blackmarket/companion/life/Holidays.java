@@ -63,6 +63,11 @@ final class Holidays {
 		long off = now.toEpochDay() - LocalDate.of(y, (h + l - 7 * m + 114) / 31, (h + l - 7 * m + 114) % 31 + 1).toEpochDay();
 		return off >= -14 && off <= 1;
 	}
+	/** (Outfits) what's worn today, all day: "" on any other. An operator's word goes for this, too */
+	static String outfit() {
+		if (!forced.isEmpty()) return switch (forced) { case "xmas" -> "xm"; case "easter" -> "ea"; case "thanks" -> "tg"; case "valentine" -> "va"; case "halloween" -> "ha"; default -> ""; };
+		int d = date(); LocalDate n = LocalDate.now(); return d == 1224 || d == 1225 ? "xm" : d == 214 ? "va" : d == 1031 ? "ha" : easter(n) && !easter(n.plusDays(2)) && easter(n.plusDays(1)) ? "ea" : d / 100 == 11 && n.equals(LocalDate.of(n.getYear(), 11, 1).with(java.time.temporal.TemporalAdjusters.dayOfWeekInMonth(4, java.time.DayOfWeek.THURSDAY))) ? "tg" : "";
+	}
 	static boolean gifts() { int d = date(); return forced.equals("xmas") || forced.isEmpty() && d >= 1224 && d <= 1226; }
 	static boolean costumes() { int d = date(); return forced.equals("halloween") || forced.isEmpty() && d >= 1025 && d <= 1031; }
 	static boolean eve() { int d = date(); return forced.equals("newyear") || forced.isEmpty() && (d == 1231 || d == 101); }
@@ -451,7 +456,7 @@ final class Holidays {
 		// (the wreath they used to put in a frame: the owner, "The wreaths go on doors")
 		if (now.equals("xmas") && !l.h.starred && !l.h.decked.isEmpty()) { l.h.starred = true; Rooms.dirty = true; if (Hobbies.has(lv, l, "hx")) { Hobbies.drop(lv, l, "hx"); Hobbies.keep(lv, l, "bm:home_star", "The Star", "hx", "Up till January."); } }
 		Trimmings.keep(lv, l, ups);
-		if (l.host != null && (costumes() || Week.masked(l) || party(l))) dress(lv, l, d); else if (d.hat != null) { d.hat.discard(); d.hat = null; d.bone = null; }
+		if (l.host != null && (costumes() && !Outfits.hatted(l.host) || Week.masked(l) || party(l) && !Outfits.hatted(l.host))) dress(lv, l, d); else if (d.hat != null) { d.hat.discard(); d.hat = null; d.bone = null; }
 	}
 	static void tick(MinecraftServer s) {
 		for (net.minecraft.world.entity.Entity e : net.blackmarket.companion.body.Present.watched(HIT)) if (stands().stream().noneMatch(x -> x.d.hit == e)) e.discard();      // (left by a crash)
@@ -496,7 +501,7 @@ final class Holidays {
 		if (d.hat != null && !d.hat.done && d.hat.e != null && !d.hat.e.isRemoved() && d.bone != null && !d.bone.isRemoved()) return;
 		if (d.hat != null) d.hat.discard();
 		d.hat = null; d.bone = null;
-		String[] as = Week.masked(l) ? new String[] { "bm:home_facemask", "a mask" } : party(l) && !costumes() ? new String[] { "bm:home_partyhat", "a party hat" } : as(l.r.key);
+		String[] as = Week.masked(l) ? new String[] { "bm:home_facemask", "a mask" } : party(l) && !costumes() ? new String[] { "bm:home_partyhat", "a party hat" } : Outfits.hatted(l.host) ? null : as(l.r.key);      // (5.4: dressed from head to foot already)
 		String role = !(st.r.j.get("bones") instanceof com.google.gson.JsonObject b) || !b.has("head") || b.get("head").isJsonNull() ? "head" : b.get("head").getAsString();
 		Display.ItemDisplay head = Seat.part(l.host, role);
 		float[][] boxes = head == null || as == null ? null : Geom.boxesOf(head);

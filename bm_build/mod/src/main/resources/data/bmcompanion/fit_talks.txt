@@ -72,3 +72,18 @@ cecil emma | co | cecil: How do I look? | emma: They're upside down! | cecil: Th
 ava pearlq | co | ava: We could be anybody, out here. | pearlq: Speak for yourself, Ava. I'm wearing a flamingo.
 emma celi | at | emma: Same team! | celi: We're not on the same team. | emma: SAME TEAM!
 celi leo | at | celi: Loser does the dishes. | leo: You said that last time. | celi: And you had such clean hands!
+emma celi | xm | emma: You're a REINDEER! | celi: Say it louder, why don't you. | emma: CELI'S A REINDEER!
+celi leo | xm | celi: Nice sweater. | leo: Nice antlers. | celi: ...Truce?
+ava emma | xm | emma: Is it presents yet? | ava: It's four in the afternoon, honey. | emma: Is it presents NOW?
+cecil emma | xm | cecil: Have you been GOOD? | emma: Yes! | cecil: Have I?! Nobody'll TELL me!
+emma celi | ea | emma: Warmer... warmer... | celi: Emma, it's in your hand. | emma: ...You win!
+emma cecil | ea | cecil: I found an egg! | emma: That's a doorknob. | cecil: I found a DOORKNOB egg!
+ava pearlq | ea | ava: Pearl, there's a bird in your bonnet. | pearlq: He came with it, darling.
+emma leo | tg | emma: What are you thankful for? | leo: This. | emma: What's "this"? | leo: This.
+ava pearlq | tg | pearlq: Room for one more slice? | ava: You've had four. | pearlq: I've had four SLIVERS, Ava.
+emma ava | va | emma: This one's for you, Mom. It's all macaroni. | ava: It's the most beautiful thing I've ever been handed.
+celi leo | va | leo: Here. | celi: What's this? | leo: A rose. It was... lying there. | celi: In a ribbon? | leo: Yes.
+emma celi | ha | emma: Braaains! | celi: You've already got some. Use them. | emma: ...Candyyy!
+celi leo | ha | celi: You look awful. | leo: So do you. | celi: Thanks.
+cecil emma | ha | cecil: Are you a REAL zombie?! | emma: No! It's me! Emma! | cecil: That's what a real one would SAY!
+ava pearlq | ha | ava: Give the little ones the big pieces, Pearl. | pearlq: And what do the big ones get? | ava: Broccoli.

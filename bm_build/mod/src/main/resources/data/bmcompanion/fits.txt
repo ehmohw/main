@@ -20,6 +20,11 @@ fx.mu: I'm a MUSHROOM! Pick me! ...Don't really pick me! | If a frog sits under 
 fx.kw: The storm got in my hair again! It's all ZAPPY! | Don't worry. It's still me. I just crackle a bit when it thunders.
 fx.at: I'm number SEVEN! That's the fastest number! | I've got my sporty clothes on! I'm going to be SO sporty!
 fx.co: I'm COOL now. ...Is this how you stand when you're cool? | These glasses make everything look like a movie about me!
+fx.xm: I'm an ELF! I made one toy! It's a spoon! | Jingle jingle! That's me! I'm the one jingling!
+fx.ea: I'm a BUNNY! I hid eggs! I forgot where! | Hop, hop, hop! You have to hop, too! It's the RULES!
+fx.tg: Gobble! That's turkey for thank you! | I made a list of everything I'm thankful for. It's nine pages. You're on four of them.
+fx.va: I made everybody a card! EVERYBODY! Even the furnace! | There's so many hearts on me that I might FLOAT!
+fx.ha: Braaaains! ...Do you have any candy, though? | I'm DEAD! It's okay! It washes off!
 fx.see: {other}! You changed! You look WONDERFUL! Do a spin! | Ooh, is that your {outfit} one? I love that one!
 @celi
 fx.lu: I don't believe in luck. ...I'm keeping the horseshoe, though. | Lucky night, lucky vest. Let's go make some bad decisions.
@@ -39,6 +44,11 @@ fx.pi: I've always wanted to say this. Everybody give me your stuff. | Good hat.
 fx.mu: I look like something you'd find on a log. ...I look AMAZING. | One word about fun guys. One word.
 fx.at: Number one. Obviously. | Warmed up. Stretched. You're all in trouble.
 fx.co: This isn't a costume. This is just who I am. | Leather. Shades. No questions.
+fx.xm: It's a reindeer. I'm a reindeer. One nose joke and you're COAL. | I lost a bet. That's the whole story.
+fx.ea: The ears stay on till sundown. Then I burn them. | Found eleven eggs. Not that it's a competition. I WON.
+fx.tg: Good food, good people, and nobody's trying to kill us. I'll take it. | I'm thankful for you idiots. There. I said it. Pass the potatoes.
+fx.va: The horns are for anybody who hands me a poem. | Red's just my color. It doesn't MEAN anything.
+fx.ha: I vant to... no. I'm not doing the voice. | Pale, bitter and up all night. So, no change.
 fx.see: Huh. {other} cleans up okay. Don't tell anyone I said it. | {outfit}, huh, {other}? Bold. Yeah. I'm into it.
 @ava
 fx.lu: Clovers, honey! I sewed the last one on myself, and I only pricked my finger twice! | Hold my hand, all of you. We're sharing the luck tonight.
@@ -58,6 +68,11 @@ fx.pi: I got to that kingdom by shipwreck, honey. I'm halfway to a pirate alread
 fx.mu: I'm shade AND lunch! Everybody get under! | It's just the thing for standing very still and being pleasant, honey.
 fx.at: I haven't worn shorts since the shipwreck, honey! | If I pull something, nobody tell Emma.
 fx.co: There are palm trees on my shirt, honey. I'm officially on VACATION. | Emma says I look "so embarrassing." I've never been prouder.
+fx.xm: Come here, it's cold, and I've got fur ALL the way down the front! | Presents after breakfast! I MEAN it this year!
+fx.ea: There's an egg in my bonnet. I put it there. I'm not telling anyone. | Spring! You can smell it, honey! It smells like starting over!
+fx.tg: I had a whole list of things to say, and now you're all here, and I can't say any of them. | Everybody sit! No, SIT! Let me look at you!
+fx.va: I've cut out forty paper hearts, and I've only sat on one of them. | Love's not only for sweethearts, honey. Come and get your card.
+fx.ha: Double, double! ...That's all I know. It's mostly SOUP, this pot! | Don't mind the hat, sweethearts. I'm a GOOD witch. I give out the big ones.
 fx.see: {other}! Turn around, let me see the back! Oh, that's just darling! | Look at you in your {outfit}, {other}! I want a painting of this!
 @pearlq
 fx.lu: Luck, darling, is only charm that's been waiting for you. And here I AM. | Green! I look like very expensive SEAWEED!
@@ -78,6 +93,11 @@ fx.re: The kingdom, darling. One doesn't go home in one's sandals. | State color
 fx.mu: A PINK one, darling! The other mushrooms are simply SEETHING! | At last, a hat wider than my opinions!
 fx.at: SHORTS, darling! In PUBLIC! I feel twenty! | Number three! I demanded number three!
 fx.co: Sunglasses, darling! Now NOBODY will recognize me! ...Why is nobody recognizing me?! | I'm incognito! In PINK!
+fx.xm: I'm the STAR, darling! On TOP! Where else?! | Mistletoe, darling! Everybody keep WALKING!
+fx.ea: Look at this BONNET! It's got its own WEATHER! | I've hidden the eggs in the rigging, darlings! Good luck!
+fx.tg: I'm thankful for my sister, my niece, and whoever invented GRAVY! | To every one of you! And to seconds!
+fx.va: Forty-one valentines, darling! All from ME! | Hearts EVERYWHERE! It's not subtle! Neither am I!
+fx.ha: I went down with my ship, darling, and I'm FURIOUS about it! | WooOOOoo! ...I'm rather good at this, aren't I?
 fx.see: {other}, darling! At LAST! I was starting to worry about you! | Now THAT is a {outfit}, {other}! Somebody fetch me a fan, I'm overcome!
 @leo
 fx.lu: Clover. Can't hurt. | Won't rely on it.
@@ -101,6 +121,11 @@ fx.au: Warm. Smells like woodsmoke. | Good coat for splitting wood.
 fx.wi: Scarf's warm. Celi made fun of it. | Cold hands, warm hat. Fine.
 fx.at: Good shoes. Let's play. | Stretch first. Everyone.
 fx.co: Can't see much. Look good, though? | Celi picked the jacket.
+fx.xm: The sweater's warm. It's fine. | Merry Christmas. Double watch tonight.
+fx.ea: Yes. They're ears. | Found six eggs. Leaving some.
+fx.tg: Thankful. All of you. That's it. | I'll carve.
+fx.va: Celi said wear the red one. | It's a rose. It's not for anyone.
+fx.ha: Boo. | Celi painted it. Took an hour.
 fx.see: Suits you, {other}. | {outfit}. Good choice.
 @cecil
 fx.lu: Four-leaf CLOVERS! I ate one! I'm lucky on the INSIDE now! | Nobody trip me tonight! It'll bounce off and hit YOU!
@@ -128,6 +153,11 @@ fx.hl: Dark robe for a dark throne! I'm not sitting on it! It's got a draft! | A
 fx.mu: I'm a FUN GUY! ...I've waited a THOUSAND YEARS to say that! | Something's living in my hat! We've signed a LEASE!
 fx.at: It's my SPORTS robe! It's got a RACING stripe! | I'm sweating already, and I haven't STOOD UP!
 fx.co: Deal with it! DEAL WITH IT! ...With what? Is something WRONG?! | I can't see a THING! I've never looked BETTER!
+fx.xm: HO HO HO! I ate the COOKIES! I AM the cookies! | I've got a sack! There's a SMALLER sack in it!
+fx.ea: I LAID one! Don't ask HOW! | I'm the EASTER WIZARD! I turn eggs into SLIGHTLY DIFFERENT eggs!
+fx.tg: There's a turkey on my HEAD! He's giving DIRECTIONS! | I'm thankful for SOUP! And CHAIRS! And whoever's SCREAMING! Is that ME?!
+fx.va: I'm CUPID! I've lost the ARROWS! Mind where you SIT! | Will you be my valentine? You can say no! I'm asking a LAMP next!
+fx.ha: My HEAD'S on FIRE! It's meant to BE! It's DECORATIVE! | BOO! ...I scared MYSELF! That's how GOOD I am!
 fx.see: {other}! You've changed! ...Have you? Who ARE you? You look GREAT! | {other}'s in the {outfit} one! I had one of those! I ATE it!
 @demo
 fx.ro: A king's second son wore this. I'd not thought I'd see him again. | I handed out bread in this coat. I'd forgotten that it had been a good coat.

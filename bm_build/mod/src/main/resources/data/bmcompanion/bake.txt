@@ -1,0 +1,130 @@
+# 5.4: BAKING (life/Baking, through life/Dangers). @follower, then bk.go (let's), flour (it's got it all over it), egg, mix, wait (for the oven), burnt, ice, done: a line | another. Whoever has none for a thing says nothing
+@emma
+bk.go: We're BAKING! I call licking the spoon! I called it! | Aprons! Everybody get an apron! ...Do we have aprons?
+bk.flour: I'm a GHOST! Wooooo! ...It's in my nose! | It's snowing, and it's only on ME!
+bk.mix: Round and round and round and- ooh, a lump! | My arm's tired! My arm's tired, but I'm not STOPPING!
+bk.wait: Is it done? Is it done now? ...How about NOW? | I'm just going to look at it. With my face. On the glass.
+bk.burnt: It's not burnt! It's EXTRA cooked! | We can cut that bit off. And that bit. And... all the bits.
+bk.ice: More sprinkles! There's a bit there with NO sprinkles! | I'm doing a face! It's YOUR face!
+bk.done: We MADE this! With our HANDS! Quick, before Cecil sees it! | This one's yours! I put the most sprinkles on it!
+@celi
+bk.go: I'm in charge of the oven. Nobody else touches the oven. | Okay. We're doing this RIGHT. Leo, step away from the flour.
+bk.flour: Not a word. NOT. A. WORD. | Who did that? WHO DID THAT?
+bk.mix: You fold it. FOLD it. You're not drowning it. | My arms were made for spears and batter.
+bk.wait: If you open that door, it falls flat. And then so do you. | Four more minutes. I'm counting. In my head. Loudly.
+bk.burnt: I LEFT for ONE SECOND. | We're not telling anyone about this.
+bk.ice: That's not a flower. What IS that? ...Okay, it's kind of cute. | Steady. Steady. Nobody breathe.
+bk.done: That's the best one yet. I'm allowed to say it. I made it. | Eat it while it's warm. That's an order.
+@ava
+bk.go: Sleeves up, everybody! I don't care who you are, you're washing your hands! | We're baking, honey! Come and get your fingers in it!
+bk.flour: Well, now I look like my own ghost! | It's only flour. It suits me!
+bk.mix: Not so hard, sweetheart. You're waking it up, not telling it off. | I used to do this in the palace kitchen at midnight. Don't tell the cook.
+bk.wait: The smell's half of it, honey. Come and stand here. | It'll be done when it's done. That goes for most things.
+bk.burnt: Oh! Oh, no. ...I'll have two. Somebody's got to be kind to it. | Scrape it and put cream on. That's what cream's FOR.
+bk.ice: There's no wrong way to do it. ...Well, there's THAT way. | A bit of pink never hurt anybody!
+bk.done: Everybody gets a piece, and nobody measures! | Here, honey. This one's the corner. You always want the corner.
+@pearlq
+bk.go: I shall SUPERVISE, darling! With a SPOON! | Baking! How thrillingly DOMESTIC!
+bk.flour: Darling, I've been POWDERED! | This is precisely how I looked at court!
+bk.mix: One could use this on a hull! | I've commanded navies with less effort, darling!
+bk.wait: Can't one simply ORDER it to be ready? | I've my nose to the oven and my dignity on the hook by the door.
+bk.burnt: Call it a DELICACY! That's what I do! | Oh, @#%- ...SUGAR. I said sugar.
+bk.ice: MORE! It ought to be VISIBLE from the SEA! | I've put a crown on it. Naturally.
+bk.done: Cake for the people! Beginning with ME! | Taste that, darling, and tell me I'm not a GENIUS!
+@leo
+bk.mix: How long do I stir? | Arm's fine. Keep it coming.
+bk.flour: It's on my face. Isn't it. | Celi. Stop laughing.
+bk.egg: There's shell in it. Sorry. | Got one in. Mostly.
+bk.wait: I'll guard the oven. | Smells right.
+bk.burnt: I've eaten worse. On purpose. | That was my watch. Sorry.
+bk.ice: I made it straight. | It's a shield. Sort of.
+bk.done: Good work, everyone. | Save one for the road.
+@cecil
+bk.go: I know a cake spell! It's just a CAKE! You say "CAKE!" | I brought the secret ingredient! It's SECRET! Even from ME!
+bk.flour: I've gone OLD! ...Older! | It's DANDRUFF! From the FUTURE!
+bk.egg: I got one in! The shell went in, too! They're a TEAM! | There was a chicken in this one! Good MORNING!
+bk.mix: I'm stirring it the WRONG way, so it goes BACK in time! | It's fighting me! GOOD! It's got SPIRIT!
+bk.wait: What if we put ME in the oven, and the cake can wait out HERE? | It's getting BIGGER! It's ANGRY!
+bk.burnt: That's not burnt! That's WIZARD brown! | It's a ROCK! I made a ROCK! I'm a SCULPTOR!
+bk.ice: I put a button on it! For LUCK! Don't eat the button! | That's a self-portrait! It's mostly MOUTH!
+bk.done: It tastes like VICTORY and a bit like SOCK! | I ate mine already! And yours! I'll make you a new one out of SOUP!
+@chef
+bk.go: Today, we bake. You will do as I say, and it will be glorious. | Wash the hands. Wash them AGAIN.
+bk.mix: Gently! It is a batter, not an ENEMY! | From the wrist. The WRIST. ...Better.
+bk.wait: You do not look at the clock. You LISTEN to the cake. | It speaks. It says: not yet.
+bk.burnt: ...We do not speak of this. We begin again. | Who touched my OVEN?!
+bk.ice: A little restraint. ...No? No. Very well. More sprinkles. | Now it is not food. Now it is a GIFT.
+bk.done: Eat! Why are you looking at it? EAT! | Perfect. I weep a little. It is the onions. There are no onions.
+@keeper
+bk.go: Come along, dears. The oven's warm, and there's plenty of room round the table.
+bk.mix: Slow and steady. You can feel it come together, can't you?
+bk.wait: This is the best part, you know. All of us, waiting for something nice.
+bk.ice: Put your name on yours, if you like. Then we'll know who loved it.
+bk.done: There. And one kept back, for whoever's late.
+@pistachio
+bk.go: I've laid everything out in order. Do try to keep it that way.
+bk.flour: I went straight through me. It's all over the floor. I'll just... get the broom.
+bk.mix: A quarter turn at a time. Lovely.
+bk.ice: Oh, what a cheerful mess. I shan't tidy it yet.
+bk.done: Plates, everyone. PLATES. ...Never mind.
+@kettle
+bk.go: Baking! I'll be the hot part! I'm GOOD at the hot part!
+bk.wait: It's not whistling! How do you know it's ready if it doesn't WHISTLE?
+bk.done: I can't eat it, but I can STEAM at it!
+@fishy
+bk.go: A spot of baking! Splendid! Mind my bowl, it's not THAT kind of bowl!
+bk.mix: Capital stirring, everyone! Capital!
+bk.done: I say, that's a proper cake! Would somebody hold it up to the glass?
+@neighbor
+bk.go: Baking night! Okay, I need a beat. Whisk on the bowl. YEAH.
+bk.mix: Stir it on the ONE!
+bk.done: That's a hit! That's a number-one cake!
+@ashur
+bk.go: I'll do the oven! I don't even NEED the oven!
+bk.flour: Did you know flour EXPLODES?! ...I'm just SAYING!
+bk.egg: It cooked in my HAND! Look! Breakfast!
+bk.burnt: That's not burnt, that's CRUNCHY! Okay. It's burnt. | I only LOOKED at it! I looked at it a LOT!
+bk.done: Can I light the candle? Can I light ALL the candles?
+@dennis
+bk.go: Right! Who's got the wee hammer? ...Ye dinnae use a hammer?
+bk.egg: Och. It's away doon ma sleeve.
+bk.burnt: Aye, well. That'll hold up a mineshaft.
+bk.done: That's pure dead brilliant, that is!
+@apo
+bk.go: You shall ALL witness me BAKE! I have never done it! I shall be SUPERB!
+bk.egg: I closed my hand SLIGHTLY! It was an ACCIDENT!
+bk.burnt: I MEANT to do that! It is ASH! It is a PALACE dish!
+bk.done: I MADE it! With these CLAWS! I held a SPOON, and it did not DIE!
+@pearl
+bk.go: Fresh-baked! Ya know what the markup is on FRESH-BAKED?!
+bk.egg: Hey. HEY. That coulda been a cousin. ...I'm kiddin'. Crack it.
+bk.done: One for you, one for me, one for the display case!
+@glitch
+bk.mix: "ST1RR1NG... 47%... ST1RR1NG... 47%..."
+bk.burnt: "0V3N.EXE H4S ST0PP3D R3SP0ND1NG."
+@tul
+bk.mix: I've stirred tar with less trouble.
+bk.done: Real cake. ...D'ye know how long it's been since I'd a taste for anything?
+@omega
+bk.wait: Oh, that smell. I'd forgotten that a smell could be a place.
+bk.done: Eat mine for me, would you? And tell me about it.
+@demo
+bk.mix: My hands know this. Flour's flour. Bread was what I was good for.
+bk.done: Feed the others first. It tastes better that way around.
+@kw
+bk.mix: Round and round. How patient you all are with something you mean to cut.
+bk.done: You made one for me. ...Why did you make one for me?
+@bloo
+bk.mix: Bowl small. Hand big. Doing my best.
+bk.done: Cake good. Friends good. Good day.
+@vexis
+bk.mix: Viscosity within tolerance. Morale unusually high.
+bk.done: This serves no tactical purpose. I require a second piece.
+@capshun
+bk.wait: "They waited. The oven, sensing its power, took its time."
+bk.done: "And the cake, for once, was not a metaphor."
+@lightbringer
+bk.done: It's a fine thing, to make something that's gone by evening, and be glad of it.
+@sovereign
+bk.mix: IT RESISTS. IT WILL BE SMOOTH.
+bk.done: IT IS SWEET. I WILL ALLOW SWEETNESS.

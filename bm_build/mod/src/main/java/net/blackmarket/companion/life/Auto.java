@@ -31,7 +31,7 @@ public final class Auto {
 	/** what it is, what it's called, what it means; c clothes (go by "Out with you"), h held */
 	private static final String[][] KINDS = {
 		{ "clothes", "Outfits", "Seasonal and location outfits.", "c" }, { "shoes", "Shoes", "Sandals in warm places, boots in snow and dangerous places.", "c" }, { "hat", "Hats", "Straw hats on beaches, beanies in snow.", "c" }, { "hair", "Hair accents", "Flowers and ribbons in spring-like places.", "c" }, { "scarf", "Scarves & cloaks", "Worn in cold places.", "c" },
-		{ "back", "Backpacks", "Worn on trips.", "c" }, { "waist", "Belt charms", "Small charms worn on the belt.", "c" }, { "glasses", "Sunglasses", "Worn in sunny places.", "c" }, { "umbrella", "Umbrellas", "Held when it rains.", "h" }, { "lantern", "Lanterns", "Held in the dark: one lantern for every three followers.", "h" }, { "nights", "Special nights", "Lucky, Blood Moon and Dread outfits, worn on those nights once found.", "n" } };
+		{ "back", "Backpacks", "Worn on trips.", "c" }, { "waist", "Belt charms", "Small charms worn on the belt.", "c" }, { "glasses", "Sunglasses", "Worn in sunny places.", "c" }, { "umbrella", "Umbrellas", "Held when it rains.", "h" }, { "lantern", "Lanterns", "Held in the dark: one lantern for every three followers.", "h" }, { "nights", "Special days", "Holiday costumes, and Lucky, Blood Moon and Dread outfits on those nights once found.", "n" } };
 	private static final Set<UUID> ALL = new HashSet<>();                                          // (who's looking at everyone's)
 	/** (ten of them end the Dresser's block; the next few are a little before it, after the outfits) */
 	private static int row(int i) { return i < 10 ? ROW + i : Dresser.CODE + 33 + i; }

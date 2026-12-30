@@ -46,9 +46,37 @@ def models(box):
     M['out_stone'] = [box((3, 7, 4), (13, 9.4, 12), 'S'), box((4.4, 6.6, 3), (11.6, 9.8, 13), 'S')]
     M['out_mush_0'] = [mid(2.4, 8, 12.4, 'w'), mid(8, 11.6, 13.4, 'n'), mid(6, 13.2, 14.6, 'n'), mid(1.8, 8, 10.4, 'w', None, 12, 11), mid(5, 10, 11.6, 'C', None, 12, 11)]
     M['out_mush_1'] = [mid(2.4, 8, 12, 'w'), mid(8.4, 11.6, 14, 'r'), mid(6, 13.8, 15.2, 'r'), box((5, 13, 3.6), (6.6, 14.2, 5), 'w'), box((9.2, 14.4, 7), (10.8, 15.5, 8.8), 'w'), box((4, 12.4, 9), (5, 13.8, 10.6), 'w')]
+    # (5.4: baking - life/Baking - and what the wicked play with - life/Villainy)
+    M['bake_table'] = [box((-3, 16.6, 0), (19, 17.8, 16), 'n'), box((-2.4, 15.6, .6), (18.4, 16.7, 15.4), 't')] + [box((x, 8, z), (x + 1.6, 15.8, z + 1.6), 't') for x in (-2, 16.4) for z in (1, 13.4)] + [box((-3.1, 17.7, 4), (19.1, 17.95, 12), 'w'), box((-3.1, 14.6, 5), (-2.9, 17.9, 11), 'w'), box((18.9, 14.6, 5), (19.1, 17.9, 11), 'w')]
+    M['bake_bowl'] = [mid(7, 8, 9, 'b'), mid(10, 9, 11, 'b'), mid(12, 11, 14.4, 'b'), mid(12.4, 13.6, 14.6, 'w'), mid(10.6, 13.2, 14.8, 's'), box((9, 12, 9), (9.8, 22, 9.8), 'n', ((9, 13, 9), 'z', -18)), box((6, 14.7, 6), (8, 15.2, 8.4), 'w')]
+    M['bake_flour'] = [mid(9, 8, 17, 'w', 7), mid(9.4, 8, 9, 's', 7.4), mid(9.2, 11, 14.4, 'b', 7.2), mid(8, 17, 18.4, 'w', 5), mid(6.4, 17.6, 18.8, 'e', 4)]
+    M['bake_eggs'] = [box((2, 8, 4), (14, 9.6, 12), 'S')] + [mid(2.8, 9, 12.4, 'w', None, x, z) for x in (4, 8, 12) for z in (6, 10)]
+    M['bake_pin'] = [box((2, 8.2, 6.4), (14, 11.4, 9.6), 'n'), box((-.6, 9.2, 7.4), (2, 10.4, 8.6), 'r'), box((14, 9.2, 7.4), (16.6, 10.4, 8.6), 'r')]
+    M['bake_tin_0'] = [mid(12, 8, 8.6, 'S')] + [box((2, 8, 2), (14, 12, 2.8), 'S'), box((2, 8, 13.2), (14, 12, 14), 'S'), box((2, 8, 2.8), (2.8, 12, 13.2), 'S'), box((13.2, 8, 2.8), (14, 12, 13.2), 'S')]
+    M['bake_tin_1'] = M['bake_tin_0'] + [mid(10.6, 8.6, 11, 's')]
+    tray = [box((-1, 8, 2), (17, 8.6, 14), 'S'), box((-1, 8, 1.4), (17, 9.3, 2), 'S'), box((-1, 8, 14), (17, 9.3, 14.6), 'S')]
+    spots = [(x, z) for x in (2, 8, 14) for z in (5, 11)]
+    M['bake_tray_0'] = tray + [mid(3.6, 8.6, 9.5, 's', None, x, z) for x, z in spots]
+    M['bake_tray_1'] = tray + [q for i, (x, z) in enumerate(spots) for q in (mid(4.2, 8.6, 9.7, 'q', None, x, z), box((x - 1, 9.6, z - 1), (x - .3, 10, z - .3), 'C'), box((x + .4, 9.6, z + .3), (x + 1.1, 10, z + 1), 'C'))]
+    M['bake_tray_2'] = tray + [q for i, (x, z) in enumerate(spots) for q in (mid(4.2, 8.6, 9.7, 'q', None, x, z), mid(3.2, 9.6, 10.2, 'PLYwMV'[i], None, x, z), box((x - .9, 10.1, z - .2), (x - .3, 10.5, z + .4), 'rbVPYo'[i]), box((x + .4, 10.1, z - .8), (x + 1, 10.5, z - .2), 'wrwbrY'[i]))]
+    plate = [mid(15, 8, 8.7, 'e'), mid(9, 7.9, 8.2, 'e')]
+    M['bake_cake_0'] = plate + [mid(11, 8.7, 13.4, 'q'), mid(10.4, 13.2, 13.8, 'n')]
+    ice = [mid(11.4, 8.7, 10.6, 'q'), mid(11.5, 10.4, 11.4, 'r'), mid(11.4, 11.2, 13.2, 'q'), mid(12, 13, 14.6, 'w')] + [mid(1.8, 11.9 - (i * 7) % 3 * .5, 13.2, 'w', None, x, z) for i, (x, z) in enumerate([(3.4, 3), (6.8, 2.9), (10.6, 3), (13, 5), (13.1, 9), (12.8, 12.9), (9, 13.1), (5, 13), (2.9, 10.4), (2.9, 6.4)])]
+    M['bake_cake_1'] = plate + ice
+    M['bake_cake_2'] = plate + ice + [mid(1.9, 14.5, 16, 'r', None, 8 + 4.4 * math.cos(i * 1.047), 8 + 4.4 * math.sin(i * 1.047)) for i in range(6)] + [mid(2.4, 14.5, 15.3, 'P'), mid(.8, 15.2, 18.6, 'L'), mid(.6, 18.5, 19.8, 'Y')] + [box((8 + 2.6 * math.cos(i * 1.7), 14.55, 8 + 2.6 * math.sin(i * 1.7)), (8.7 + 2.6 * math.cos(i * 1.7), 14.85, 8.4 + 2.6 * math.sin(i * 1.7)), 'bVyMo'[i % 5]) for i in range(9)]
+    M['bake_cake_3'] = plate + [dict(b, **{'to': [min(b['to'][0], 8), b['to'][1], b['to'][2]]}) for b in M['bake_cake_2'][2:] if b['from'][0] < 7.4]
+    M['bake_slice'] = [box((4, 5, 5), (12, 7, 11), 'q'), box((3.9, 7, 4.9), (12.1, 7.8, 11.1), 'r'), box((4, 7.8, 5), (12, 9.8, 11), 'q'), box((3.8, 9.6, 4.8), (12.2, 11, 11.2), 'w'), box((7, 10.9, 7), (9, 12.6, 9), 'r')]
+    pins = [(2, 24, 'r'), (13, 25, 'y'), (6, 17, 'b'), (14.4, 16, 'r'), (-1, 15.4, 'M')]
+    M['evil_board'] = [box((-4, 10, 8), (20, 28, 9), 'n'), box((-4.6, 9.4, 7.8), (20.6, 10.2, 9.2), 't'), box((-4.6, 27.8, 7.8), (20.6, 28.6, 9.2), 't'), box((-4.6, 10, 7.8), (-3.8, 28, 9.2), 't'), box((19.8, 10, 7.8), (20.6, 28, 9.2), 't'), box((-3, 8, 8.4), (-1.6, 10, 10), 't'), box((17.6, 8, 8.4), (19, 10, 10), 't')]
+    M['evil_board'] += [box((x - 2, y - 2.2, 7.6), (x + 2, y + .4, 8), 'w') for x, y, _ in pins] + [box((x - 1.3, y - 1.7, 7.5), (x + 1.3, y - 1.4, 7.7), 'd') for x, y, _ in pins] + [box((x - .4, y - .1, 6.9), (x + .4, y + .7, 7.7), c) for x, y, c in pins]
+    for (x, y, _), (u, v, _) in zip(pins, pins[1:] + pins[:1]): n = math.hypot(u - x, v - y); M['evil_board'].append(box(((x + u) / 2 - n / 2, (y + v) / 2 + .2, 7.1), ((x + u) / 2 + n / 2, (y + v) / 2 + .45, 7.3), 'r', (((x + u) / 2, (y + v) / 2 + .3, 7.2), 'z', math.degrees(math.atan2(v - y, u - x)))))
+    M['evil_board'].append(box((8.4, 20, 7.5), (11.4, 23, 7.9), 'Y'))
+    M['evil_jar'] = [mid(8, 8, 17, 'L'), mid(6.6, 17, 18, 'L'), mid(7.4, 18, 20, 'k'), box((7, 10, 7), (9, 12.6, 9), 'Y'), box((8, 12, 7.4), (9.6, 15, 8.6), 'Y'), box((6.2, 13.6, 7.6), (8.4, 14.6, 8.8), 'M')]
+    M['evil_coins'] = [mid(11, 8, 9.4, 'y'), mid(8, 9.4, 10.8, 'y'), mid(4.4, 10.8, 12, 'y')] + [mid(3, 8, 9 + i % 3, 'y', None, 8 + 6.6 * math.cos(i * 1.2), 8 + 6.6 * math.sin(i * 1.2)) for i in range(5)] + [mid(1.6, 12, 13.2, 'r'), mid(1.6, 9.4, 10.8, 'b', None, 11, 5)]
     return M
 
 
 MADE = {**{f'out_mat_{i}': {k: 'cloth' for k in 'PVLMyo'} for i in range(3)}, **{f'out_kite_{i}': {k: 'cloth' for k in 'rybLPVMow'} for i in range(3)}, **{f'out_boat_{i}': dict(w='paper', r='paper', b='paper', y='paper', M='paper') for i in range(4)}, 'out_blanket': dict(r='cloth', R='cloth', w='cloth'), 'out_basket': dict(s='wicker', n='wicker', r='cloth', w='cloth'),
         'out_fire': dict(o='glow', y='glow', Y='glow', r='glow', D='stone', S='stone', C='wood'), 'out_jar': dict(Y='glow'), 'out_marsh': dict(s='felt'), **{f'out_snowman_{i}': dict(w='fur', e='fur', r='knit') for i in (1, 2, 3)}, **{f'out_castle_{i}': dict(s='stone', q='stone', r='cloth', C='stone', P='gloss', b='gloss') for i in (1, 2, 3)},
-        'out_shell': dict(P='gloss', w='gloss'), 'out_leaves': dict(o='leaf', O='leaf', r='leaf', R='leaf', y='leaf'), 'out_stone': dict(S='stone'), 'out_mush_0': dict(n='felt', C='felt'), 'out_mush_1': dict(r='felt')}
+        'out_shell': dict(P='gloss', w='gloss'), 'out_leaves': dict(o='leaf', O='leaf', r='leaf', R='leaf', y='leaf'), 'out_stone': dict(S='stone'), 'out_mush_0': dict(n='felt', C='felt'), 'out_mush_1': dict(r='felt'), 'bake_table': dict(w='cloth'), 'bake_bowl': dict(b='gloss', w='gloss', s='felt'), 'bake_flour': dict(w='paper', b='paper', e='felt', s='paper'), 'bake_eggs': dict(w='gloss', S='paper'), 'bake_pin': dict(r='gloss'), 'evil_board': dict(n='straw', w='paper', r='ribbon', Y='paper'), 'evil_jar': dict(Y='glow', M='glow'),
+        **{f'bake_cake_{i}': dict(q='felt', w='felt', r='gloss', P='felt', L='candy', Y='glow', e='gloss', n='felt') for i in range(4)}, 'bake_slice': dict(q='felt', w='felt', r='gloss'), **{f'bake_tray_{i}': dict(q='felt', s='felt', P='gloss', L='gloss', Y='gloss', w='gloss', M='gloss', V='gloss') for i in range(3)}, 'bake_tin_1': dict(s='felt')}

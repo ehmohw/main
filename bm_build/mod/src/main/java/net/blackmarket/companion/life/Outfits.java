@@ -27,12 +27,12 @@ public final class Outfits {
 	private Outfits() {}
 	static final List<String> ALL = List.of("sp", "su", "au", "wi", "ho");
 	/** the owner: "nether-themed, end-themed, hollow-themed, and heist-themed outfits for these followers (and Leo) that stay hidden until you visit those dimensions with them" */
-	static final List<String> FOUND = List.of("ne", "en", "hl", "he", "cv", "lu", "bl", "do", "vo", "dr", "hy", "ws", "hw", "sc", "ar", "ex", "ro", "qu", "pd", "st", "pi", "mu", "at", "co");
+	static final List<String> FOUND = List.of("ne", "en", "hl", "he", "cv", "lu", "bl", "do", "vo", "dr", "hy", "ws", "hw", "sc", "ar", "ex", "ro", "qu", "pd", "st", "pi", "mu", "at", "co", "xm", "ea", "tg", "va", "ha");
 	/** everybody has these from the start */
-	static final java.util.Set<String> FREE = java.util.Set.of("at");
+	static final java.util.Set<String> FREE = java.util.Set.of("at", "xm", "ea", "tg", "va", "ha");
 	static boolean got(String owner, String key, String s) { return FREE.contains(s) || Rooms.found(owner, key, s); }
 	private static final Map<String, String> NAME = new HashMap<>(Map.of("sp", "Spring", "su", "Summer", "au", "Autumn", "wi", "Winter", "ho", "Lounging", "ne", "Nether", "en", "End", "hl", "Hollow", "he", "Heist", "cv", "Caving"));
-	static { NAME.put("re", "Regal"); NAME.putAll(Map.of("lu", "Lucky", "bl", "Blood Moon", "do", "Donadian", "vo", "Vorn", "dr", "Dread", "hy", "Holy", "ws", "Western", "hw", "Halloween", "sc", "Sculk", "ar", "Aurora")); NAME.putAll(Map.of("ex", "Explorer", "ro", "Royal", "qu", "Queen's Gown", "pd", "Plague Doctor", "st", "Steampunk", "pi", "Pirate", "mu", "Mushroom", "kw", "KillerWatt", "at", "Athletic", "co", "Cool")); }
+	static { NAME.put("re", "Regal"); NAME.putAll(Map.of("lu", "Lucky", "bl", "Blood Moon", "do", "Donadian", "vo", "Vorn", "dr", "Dread", "hy", "Holy", "ws", "Western", "hw", "Spooky", "sc", "Sculk", "ar", "Aurora")); NAME.putAll(Map.of("ex", "Explorer", "ro", "Royal", "qu", "Queen's Gown", "pd", "Plague Doctor", "st", "Steampunk", "pi", "Pirate", "mu", "Mushroom", "kw", "KillerWatt", "at", "Athletic", "co", "Cool")); NAME.putAll(Map.of("xm", "Christmas", "ea", "Easter", "tg", "Thanksgiving", "va", "Valentine's", "ha", "Halloween")); }
 	/** 5.2: where you find the ones that are everybody's at once; the rest are found by whoever's there with you (place) */
 	static final Map<String, String> HOW = Map.ofEntries(Map.entry("lu", "Live through a Lucky Night"), Map.entry("bl", "Live through a Blood Moon"), Map.entry("do", "Visit an ally Mothership"), Map.entry("vo", "Board a Vorn Dreadnought"), Map.entry("dr", "Visit the Undercrown"), Map.entry("hy", "Defeat the Dread Sovereign"));
 	private static final Map<String, String> PRE = Map.of("emma", "em", "celi", "ce", "ava", "av", "pearlq", "pq", "leo", "le", "cecil", "cec2", "demo", "dm");
@@ -113,7 +113,7 @@ public final class Outfits {
 	/** (HomeWear) no helmet with a suit */
 	static boolean bareheaded(TamableAnimal f) { String s = WORN.getOrDefault(f, ""); return (s.equals("he") || s.equals("sp") || s.equals("lu") || s.equals("ex") || s.equals("co")) && !Pajamas.on(f); }
 	/** (Accessories) there's something on its head already: a cowboy hat, a crown, that mask */
-	static boolean hatted(TamableAnimal f) { String s = WORN.getOrDefault(f, ""); return (s.equals("ws") || s.equals("mu") || (s.equals("su") || s.equals("au") || s.equals("wi")) && Life.STATES.get(f) instanceof Life.S st && st.r.key.equals("leo") || s.equals("qu") || s.equals("pd") || s.equals("at") || s.equals("st") || s.equals("pi")) && !Pajamas.on(f); }
+	static boolean hatted(TamableAnimal f) { String s = WORN.getOrDefault(f, ""); return (s.equals("ws") || FREE.contains(s) || s.equals("mu") || (s.equals("su") || s.equals("au") || s.equals("wi")) && Life.STATES.get(f) instanceof Life.S st && st.r.key.equals("leo") || s.equals("qu") || s.equals("pd") || s.equals("at") || s.equals("st") || s.equals("pi")) && !Pajamas.on(f); }
 	static List<String> of(String key) { String p = PRE.get(key); List<String> l = new ArrayList<>(); if (p != null) for (String s : ALL) if (Seat.has("fit_" + s + "_" + p + "_body")) l.add(s); return l; }
 	static String name(String s) { return NAME.getOrDefault(s, s); }
 	/** in one of them, now (and not in its pajamas, nor in a form that has none) */
@@ -132,7 +132,7 @@ public final class Outfits {
 	/** by the real world's calendar */
 	private static String month() { return switch (java.time.LocalDate.now().getMonthValue()) { case 3, 4, 5 -> "sp"; case 6, 7, 8 -> "su"; case 9, 10, 11 -> "au"; default -> "wi"; }; }
 	/** (Footwear) how much likelier open toes are with it: "open-toed would be rarer [in] an autumn biome, but still possible" */
-	static double toes(String owner, String key) { return switch (worn(owner, key)) { case "au" -> 0.4; case "cs" -> 0.2; case "wi" -> 0; default -> 1; }; }
+	static double toes(String owner, String key) { return switch (worn(owner, key)) { case "au" -> 0.4; case "cs" -> 0.2; case "wi", "xm", "tg", "ha" -> 0; default -> 1; }; }
 	static String now(Entity f) { return f instanceof TamableAnimal t ? WORN.getOrDefault(t, "") : ""; }
 	static void stopping() { Fits.stopping(); STOOD.clear(); ABOARD.clear(); for (Props.Prop p : LEGS.values()) p.discard(); LEGS.clear(); WORN.clear(); WANT.clear(); TURN.clear(); LAST.clear(); }
 
@@ -172,6 +172,8 @@ public final class Outfits {
 		if ((c.isEmpty() || c.equals("cal") || c.equals("rnd")) && COURT.contains(key) && kingdom(st.f)) return key.equals("pearlq") ? "re" : "";
 		if (FOUND.contains(c)) return got(owner, key, c) ? c : "";
 		// (5.3, the owner: "athletic outfits for outdoor games")
+		// (5.4, the owner: "Christmas, Easter, Thanksgiving, Valentines, and Halloween costumes ... Followers will wear them for the entire day (superseding other outfits unless locked)")
+		if (c.isEmpty() || c.equals("cal") || c.equals("rnd")) { String hol = Holidays.outfit(); if (!hol.isEmpty() && has(key, hol) && Rooms.hasHome(owner, key) && !Rooms.keeps(owner, key, "nights")) return hol; }
 		if (has(key, "at") && Outside.sport(st.f) && !Rooms.keeps(owner, key, "clothes")) return "at";
 		boolean cal = c.equals("cal"); boolean any1 = c.equals("rnd"); if (!c.isEmpty() && !cal && !any1) return has.contains(c) ? c : "";
 		if (!(st.f.level() instanceof ServerLevel lv)) return "";
@@ -281,6 +283,8 @@ public final class Outfits {
 		return "";
 	}
 	private static final java.util.Set<Display> REGAL = java.util.Collections.newSetFromMap(new WeakHashMap<>());
+	/** Leo's heads in these are bare ones, with something on or painted: they go for his helmetless head as well */
+	private static final java.util.Set<String> HEADED = java.util.Set.of("ws", "st", "pi", "mu", "at", "su", "au", "wi", "xm", "ea", "tg", "va", "ha");
 	private static void dress(Display.ItemDisplay d, String s) {
 		var id = ((ItemDisplayAccess) d).bm$item().get(DataComponents.ITEM_MODEL);
 		if (id == null || !id.getNamespace().equals("bm")) return;
@@ -288,6 +292,10 @@ public final class Outfits {
 		// (Queen Pearl's regal gown: the pack's own cut of each part, its face too, over whichever she's in)
 		if (s.equals("re")) { String m = Seat.plain(d); if (m.startsWith("pq_") && !m.endsWith("_r") && Seat.has(m + "_r")) { REGAL.add(d); ((ItemDisplayAccess) d).bm$set(Seat.as(d, m + "_r")); } return; }
 		if (REGAL.remove(d) && p.endsWith("_r")) { p = p.substring(0, p.length() - 2); ((ItemDisplayAccess) d).bm$set(Seat.as(d, p)); }
+		if (p.startsWith("relax_le_head") && !s.isEmpty()) {              // (5.4: no helmet on, at home or under a hat; but this outfit has a head of its own: a cowboy hat, a painted face)
+			String h = p.substring(6); for (int i = 0; i < 4; i++) { if (Seat.has("fit_" + s + "_" + h)) { if (HEADED.contains(s)) Seat.over(d, "fit_" + s + "_" + h); break; } int u = h.lastIndexOf('_'); if (u < 6) break; h = h.substring(0, u); }
+			return;
+		}
 		if (p.startsWith("relax_le_head")) return;                       // (a hat on, or off for bed: no helmet, whichever)
 		if (p.contains("le_leg") && !p.startsWith("le_leg") && !p.startsWith("fit_")) return;      // (Leo's legs are his own, boots and all, but not when he has his shoes off)
 		String to = s.isEmpty() ? "" : cut(d, s, "fit_"), leg = s.isEmpty() ? "" : cut(d, s, "fitl_");

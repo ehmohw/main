@@ -1,0 +1,82 @@
+# 5.4: WHAT THE WICKED ARE UP TO AT HOME (life/Villainy, through life/Dangers). ev.plot, puppets, trap, throne, and their own: a line | another. ev.wet: the bucket got them. ev.see: what somebody better says to it ({other}: whose doing it is)
+@kw
+ev.plot: This string goes to what he's afraid of. This one goes to what he'd do about it. ...They all go to the same pin. How dull people are. | Step one: be patient. Step two: be patient. There's no step three. There doesn't need to be.
+ev.puppets: Here's the brave one, all alone. Here's the clever one, too late. And here's me. I'm the dark bit at the back. | "Oh, please," says the little one. It always says that. I don't even have to do the voice.
+ev.trap: It isn't the bucket, darling. It's the moment before the bucket. | I've put out a cookie. Somebody lonely always takes the cookie.
+ev.throne: You came to me because nobody else would listen. ...There's nobody there. I know that there's nobody there. | Kneel. ...No? Then sit. I don't mind which. I only wanted you to stay.
+ev.sparks: Hush. You were loud once, too. I'll keep you where it's quiet. | I give them names. They're the names of people who forgot mine.
+ev.wet: ...I see. So that's how it feels. | It fizzes. I'm fizzing. Don't look.
+@demo
+ev.plot: This road, then the granaries, then the gate. ...I've been drawing this same map for a thousand years. | Every plan I ever made was a good one, up to about here.
+ev.puppets: They'll cheer for this one. They'll cheer when he falls, too. Same folk. Same voices. | I used to do this for the village children. The king puppet always lost.
+ev.trap: It's only water. I've gone soft. | There. Anyone who comes to take what's mine gets what's coming.
+ev.throne: I'd have been a better king than any of them! ...That's what the last one said. And the one before. | You'd have followed me. You did follow me. Look where I took you.
+ev.letters: "You'll be sorry." No. "I'm sorry." No. ...I'll do it tomorrow. | It starts as a threat. It always ends up asking after the harvest.
+ev.wet: Aye. I earned that. | Best crop of nothing I ever watered.
+@count
+ev.plot: First, the moon! Then, the tax ON the moon! | One evil plan! Two evil plans! I am on a ROLL!
+ev.puppets: This one is me. He is TALLER. He has better HAIR.
+ev.trap: They will never suspect the bucket! NOBODY suspects the bucket!
+ev.throne: Behold! ...Behold LOUDER! There is an ECHO in here, and it is not IMPRESSED!
+ev.coins: Four hundred and six. Four hundred and... you TALKED! One! Two! | Each of these belonged to a fool. Now they belong to a COUNT!
+ev.wet: My CAPE! This is DRY CLEAN ONLY!
+@eggbert
+ev.plot: They laughed at the first egg. They will NOT laugh at the OMELET. | Phase one: the coop. Phase two: the WORLD.
+ev.puppets: Bow to your ruler! ...Do the bow. Fine. I will do the bow.
+ev.trap: Hatched it myself! The TRAP! It's a hatching JOKE!
+ev.throne: I was not born! I was LAID! For GREATNESS!
+ev.army: Attention! You! Third egg! Stop ROLLING! | Stand up straight! ...Rounder! STRAIGHT and ROUND!
+ev.wet: I'm POACHED!
+@batty
+ev.plot: It's upside down so that nobody ELSE can read it! | And then the lights go out! That's it! That's the whole plan! It's a GOOD plan!
+ev.puppets: Swoop! Swoop! Ha! Didn't see me! ...None of you can see anything!
+ev.trap: It goes splash! I can hear it! It hasn't even HAPPENED yet!
+ev.throne: Eee! EEE! ...That was my evil laugh. I'm WORKING on it.
+ev.swoop: You can't catch me! ...Nobody's trying? Well, you COULDN'T! | Fear me! I'm FLAPPING!
+ev.wet: My EARS! It's in my EARS!
+@emma
+ev.see: {other}, are you doing evil again? It's nearly lunchtime! | You left the string all over the floor. That's the REALLY evil part.
+@celi
+ev.see: {other}. I can SEE the bucket. Everybody can see the bucket. | Ooh, a board. With string. I'm terrified.
+@ava
+ev.see: That's nice, {other}. Put it away before supper. | You know, honey, you could just ASK people to sit with you.
+@pearlq
+ev.see: Marvelous monologue, {other}! Do the bit with the THUNDER again! | Darling, I've had tax collectors more frightening than that.
+@leo
+ev.see: I'm watching you, {other}. | Clean that up after.
+@cecil
+ev.see: Ooh! Evil! Can I hold the STRING?! | I had a plan like that, {other}! I ended up with a GOAT!
+@apo
+ev.see: AMATEUR, {other}! Where is your CAPE? Where is your PIT?! | I used to do this. It's a very lonely hobby. I've since found LUNCH.
+@pearl
+ev.see: Listen, {other}, I can get ya that bucket WHOLESALE.
+@omega
+ev.see: I've heard that speech before, {other}. My brother gave it better, and he regretted it more.
+@ashur
+ev.see: Is it a FIRE plan, {other}? It'd be better if it was a FIRE plan!
+@keeper
+ev.see: Come away from there, {other}. There's tea. There's always tea, even for you.
+@pistachio
+ev.see: Do you want this dusted around, {other}, or shall I leave the scheme as it is?
+@fishy
+ev.see: I say, {other}, are you quite all right in there?
+@dennis
+ev.see: Yer knots are shocking, {other}. If ye're gonnae be evil, tie it PROPERLY.
+@tul
+ev.see: I've sailed under worse than ye, {other}. They'd better hats.
+@chef
+ev.see: You may plot, {other}. You may NOT plot on the good table.
+@neighbor
+ev.see: That laugh's in B flat, {other}! Hold it! I can USE that!
+@kettle
+ev.see: Are we playing bad guys, {other}?! Can I be the VOLCANO?!
+@bloo
+ev.see: {other} sad? Looks sad. Sit by me.
+@vexis
+ev.see: Your plan has eleven flaws, {other}. I have annotated the board.
+@capshun
+ev.see: "It was a magnificent plan, thought {other}. Nobody had the heart."
+@lightbringer
+ev.see: You could put all that work into something you'd be proud of, {other}. I'd help you carry it.
+@sovereign
+ev.see: YOUR DARKNESS IS SMALL, {other}. IT IS ALSO CROOKED. MOVE THE LEFT PIN.
