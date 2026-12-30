@@ -613,14 +613,14 @@ public final class ChaosGem {
 		return null;
 	}
 
-	private static void runAs(MinecraftServer s, ServerPlayer p, String cmd) {
+	static void runAs(MinecraftServer s, ServerPlayer p, String cmd) {
 		var src = s.createCommandSourceStack().withSuppressedOutput()
 			.withPermission(net.minecraft.server.permissions.LevelBasedPermissionSet.OWNER);
 		s.getCommands().performPrefixedCommand(src, "execute as " + p.getStringUUID() + " at @s run " + cmd);
 	}
 
 	/** 3.5r: Enforce Overworld 3-follower cap (+ p282 "A FULL HOUSE" swap menu) & Heist Den raid rules (3 solo / 1 per player in party + Raid Contract). */
-	private static boolean checkSummonAllowed(MinecraftServer s, ServerPlayer p) {
+	static boolean checkSummonAllowed(MinecraftServer s, ServerPlayer p) {
 		if (!(p.level() instanceof ServerLevel sl)) return false;
 		// Ensure player has a bm.pid before running datapack counters/menus
 		if (score(s, p, "bm.pid") < 1) runAs(s, p, "function bm:p21/pid");

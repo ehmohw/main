@@ -193,6 +193,7 @@ public final class Laundry {
 		List<net.minecraft.server.dialog.ActionButton> a = new ArrayList<>();
 		Accessories.at(p, l); a.add(b("← Wardrobe", 0xFFD098, "Go back to the wardrobe.", Dresser.CODE));
 		if (RoomShoes.polishMenuOn() && !Barefoot.isMaleFoot(l.r.owner, l.r.key)) { PolishMenu.at(p, l); a.add(b("Polish & jewelry", 0xFFB8E0, "Nail polish, finishes and anklets.", PolishMenu.CODE)); }
+		if (!RoomShoes.polishMenuOn() && Pedicure.can(l.r.owner, l.r.key)) { PolishMenu.at(p, l); a.add(PolishMenu.lock(l)); if (RoomShoes.kit(l.r.owner, l.r.key)) a.add(PolishMenu.kit(l)); }
 		if (home) a.add(off ? b("Put shoes on", 0x9AD0FF, name + " puts shoes back on.", CODE + 2) : b("Take shoes off", 0x9AD0FF, name + " puts them on the rack.", CODE + 1));
 		boolean male = Barefoot.isMaleFoot(l.r.owner, l.r.key);
 		if (home && !male) a.add(b("Take socks off", 0x9AD0FF, off && on == null ? name + " isn't wearing socks." : off ? "Takes off the " + on.name() + "." : "Takes off shoes first, then socks.", CODE + 3));

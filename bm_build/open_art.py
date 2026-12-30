@@ -129,6 +129,29 @@ def boots(A, s, pre, r, memo):
     return n
 
 
+def treads(A, only=None):
+    """7.4c, the owner: "toe prints aren't visible on open toed shoes with grime". They were a dark brown, on soles as dark as they were (most outfits'), and a thirtieth of a pixel over them. Well clear of the sole now; and on a dark one, they're dust"""
+    L = lambda im: sum(im.convert('RGB').resize((1, 1), Image.BOX).getpixel((0, 0)))
+    for g in (1, 2, 3):
+        im = Image.open(A + f'textures/block/shoe_tread_{g}.png').convert('RGBA'); q = im.copy(); q.putdata([(min(255, r * 2 + 62), min(255, r2 * 2 + 66), min(255, b * 2 + 64), min(255, int(al * 1.25) + 30) if al else 0) for r, r2, b, al in im.getdata()]); q.save(A + f'textures/block/shoe_treadl_{g}.png')
+        for p in glob.glob(A + f'models/item/tread{g}_*.json'):
+            m = json.load(open(p)); top = max(e['to'][1] for e in m['elements']); up = 8.45 + g * .004 - top
+            if up > .01:
+                for e in m['elements']: e['from'][1] = round(e['from'][1] + up, 4); e['to'][1] = round(e['to'][1] + up, 4)
+                json.dump(m, open(p, 'w'), separators=(',', ':'))
+            m['textures'] = {k: v.replace('shoe_tread_', 'shoe_treadl_') for k, v in m['textures'].items()}; json.dump(m, open(p.replace(f'tread{g}_', f'treadl{g}_'), 'w'), separators=(',', ':'))
+    seen = {}
+    for p in glob.glob(A + 'items/*off_*_leg[rl].json'):
+        s = open(p).read()
+        if 'bm:item/tread' not in s: continue
+        src = re.search(r'bm:item/([a-z0-9_]*(?:sandal|flip|lace)off_\w+)', s)
+        if not src or not os.path.exists(A + f'models/item/{src[1]}.json'): continue
+        m = json.load(open(A + f'models/item/{src[1]}.json')); t = m['textures'][m['elements'][0]['faces']['up']['texture'][1:]].split(':')[-1]
+        if t not in seen: seen[t] = os.path.exists(A + f'textures/{t}.png') and L(Image.open(A + f'textures/{t}.png')) < 300
+        w = re.sub(r'bm:item/treadl?', 'bm:item/treadl' if seen[t] else 'bm:item/tread', s)
+        if w != s: open(p, 'w').write(w)
+
+
 def apply(root, only=None):
     A = root + '/assets/bm/'; T = A + 'textures/block/'; n = 0
     for f in () if only else glob.glob(A + 'models/item/fso_*.json') + glob.glob(A + 'models/item/fsb_*.json') + glob.glob(A + 'items/fit_*_snow*_leg*.json') + glob.glob(A + 'items/fit_*_rain*_leg*.json') + glob.glob(A + 'items/fit_*_trek*_leg*.json') + [q for q in glob.glob(A + 'models/item/fsc_*.json')] + [q for q in glob.glob(A + 'items/fit_*_leg[rl].json') if re.match(r'fit_[a-z0-9]{2}_(shoe_|shoeonly_)?(em|ce|av|pq)_leg', os.path.basename(q)) and 'fsc_' in open(q).read()] + glob.glob(A + 'items/fit_*_sandal*_*.json') + glob.glob(A + 'items/fit_*_lace*_*.json') + glob.glob(A + 'items/fit_*_flip*_*.json'):
@@ -138,7 +161,7 @@ def apply(root, only=None):
     for s, pre in have:
         if s in SKIP or only and s not in only: continue
         r = row(s, pre); key = f'{s}_{pre}'
-        SA._leather(r[0], 71, True).save(T + f'fso_{key}_0.png'); SA._leather(r[1], 72, True).save(T + f'fso_{key}_1.png'); SA._leather(r[2], 74, True).save(T + f'fso_{key}_2.png'); charm(*r[2:6]).save(T + f'fso_{key}_c.png')
+        SA._leather(r[0], 71, True).save(T + f'fso_{key}_0.png'); SA._leather(r[1], 72, True).save(T + f'fso_{key}_1.png'); SA._leather(r[2] if s != 'bk' else {'em': '#8a5a34', 'ce': '#5c5648', 'av': '#7a4038', 'pq': '#4a3a2e'}[pre], 74, True).save(T + f'fso_{key}_2.png'); charm(*r[2:6]).save(T + f'fso_{key}_c.png')
         if s in FLEECE: fleece('#f4f0ec').save(T + 'fso_fleece.png')
         if s in IRON or s in HEEL: SA._leather(r[4], 73, False).save(T + f'fso_{key}_m.png')
         if s != 're': n += closed(A, s, pre, r, memo)
@@ -177,6 +200,7 @@ def apply(root, only=None):
                 q = re.sub(r'"bm:item/((?:elf/)?(?:%s)_%s_leg[rl][a-z0-9_]*)"' % ('strap|sole[0-9]+' if kind == 'flip' else kind, pre), made, t)
                 if q == t: continue
                 open(A + f'items/fit_{s}_{kind}_{pre}_leg{sd}.json', 'w').write(q); n += 1
+    treads(A, only)
     print(f'open_art: {n} open-toed shoes for {len(have)} outfits'); return n
 
 

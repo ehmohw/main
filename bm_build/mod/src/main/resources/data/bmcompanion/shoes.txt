@@ -52,6 +52,8 @@ sh.long: They're getting long! I'm going to see how far they GO! | They click on
 sh.trim: Snip, snip! One of them went behind the bed. We're never getting that one back. | All even! I checked them with a RULER!
 sh.bare: All gone! Now I can pick a new one! | I got bored of it. That's allowed. It's toenails.
 sh.colors: bubblegum pink #ff6fb5 | sky blue #58b7f5 | sunshine yellow #ffd23c | storybook purple #9a5be0
+pk.gift: For ME?! With all the little bottles?! I'm bringing it EVERYWHERE! | Oh, I'm going to have a different color for every biome! You can't stop me!
+pk.did: Ta-da! New toes! What do you think? | I did them sitting on the grass! There's only a TINY bit of grass in it!
 sh.bold: electric blue #1f6fff | neon coral #ff5a5f | cotton-candy pink #ffb8e0 | sunshine and sky #ffd23c #58b7f5 | grape soda #8a3ee0 | mint sherbet #a8f0d0 | glitter-gum pink and purple #ff6fb5 #9a5be0 | rainbow #e8362e #-1 | candy shop #ff8ac8 #-3 | a different color on every toe #ff8ac0 #-9
 sh.show: Look look LOOK! I did something BRAVE! Is it too much? It's not too much, right?! | New colors! I'm trying a whole new ME! Tell me it's good, I'm gonna wiggle them till you do! | I picked two and couldn't choose, so I did both! Aren't they the BEST?
 sh.own: I got myself something shiny! It's a little gold! It jingles when I walk, listen! LISTEN! | Gold, all by myself! With my own money! Well, mostly. I'm a person with ANKLETS now!
@@ -129,6 +131,8 @@ sh.long: What? They're fine. They're traction. | Good grip on ice. That's my sto
 sh.trim: Done. Boots fit again. | Snip. Nobody sweep yet, I lost one.
 sh.bare: Took it off. It chipped. Everything chips if you kick enough things. | Back to plain. I was over it.
 sh.colors: midnight blue #2b3a9e | frost silver #cfe6f2 | black #23232c | northern-lights green #3fd6a0
+pk.gift: A kit. For my feet. ...I'm keeping it. Don't make it a thing. | Is there a dark blue in here? There's a dark blue. Okay. Good gift.
+pk.did: Changed my mind about the color. Don't stare. | Good light out here for it. That's the only reason.
 sh.bold: ice-storm white #f4fbff | deep violet #5a2fbf | aurora green and blue #3fd6a0 #2f7fe0 | blood red #b3121f | gunmetal #4a5260 | midnight and silver #2b3a9e #cfe6f2 | sunset #ffd24a #-4 | comic book #18c8f0 #-6
 sh.show: ...New color. Look, if you're going to. Don't make it weird. | Yeah, I changed it. It looks good. You can say it looks good. | Two colors. I was bored. Say something nice and I'll let you stand there.
 sh.own: I got myself a thing. Gold. Around the ankle. Don't make a face. | It's an anklet. I bought it. It's mine. Yes, it's nice. Yes, I know.
@@ -205,6 +209,8 @@ sh.long: Oh, look at that. They've grown, and I hadn't even noticed. | I kind of
 sh.trim: There. Neat as a pin. | Thank you for the shears, sweetie. You think of everything.
 sh.bare: I've taken it off. It was lovely, and now I'd like to look forward to the next. | Plain again. That's nice, too.
 sh.colors: rose #dd6480 | mother-of-pearl #f3e4ea | lavender #b79be6 | sea-glass #7fd0c4
+pk.gift: Oh, honey, how thoughtful! I haven't had a proper kit since I was a girl! | It folds up so small! It'll go in my bag, right next to the bandages.
+pk.did: There. A queen should have a moment to herself, now and then. | I felt like a change, sweetheart. What do you think?
 sh.bold: coral #ff6f61 | lemon ice #fff2a8 | rose and pearl #dd6480 #f7eef2 | palest mint #bff0dc | lavender and gold #c9b1f0 #e9c25a | tide blue #2f9fe0 | spring garden #f8b8d8 #-7 | autumn leaves #b8321e #-8 | mermaid #2ad0c8 #-5
 sh.show: Come and see! I've never been so daring in my life. Is it too much? Don't answer that. | I tried something new, honey. A queen's allowed a new idea now and then. | Well? I couldn't decide, so I didn't. I think I like it better that way.
 sh.own: I bought myself something, sweetie. It's only a little gold. I can't think when I last did that.
@@ -268,6 +274,8 @@ sh.long: They're getting long. Practically claws. I love it. | One more week and
 sh.trim: Snip, snip. Back in fighting shape. | Trimmed! Watch out for the shrapnel.
 sh.bare: All off. Clean slate! | Back to plain. It won't last, I get bored.
 sh.colors: ember orange #ff7a1f | lava red #d8301c | molten gold #f2b632 | charcoal #35302f
+pk.gift: Whoa, does this stuff burn?! ...It DOESN'T?! I love it! | A whole kit! My toes are gonna look like a sunset!
+pk.did: Dried it myself! Two seconds! Who needs to blow on it? | Check it OUT! Fresh coat, and nothing's on fire!
 sh.bold: blue flame #2f9bff | hot magenta #ff2f8a | two-alarm fire #ff3b1a #ffc72e | ash and ember #3a3534 #ff8a2a | sunset #ffd24a #-4 | autumn leaves #b8321e #-8
 sh.show: Check these out! They match the fireballs! | New color! Go on, tell me that's not the hottest thing in the room.
 sh.own: Bought myself some gold! It looks better with a fire under it. | Real gold, my own coin. Hah! Look at it shine!
@@ -344,6 +352,8 @@ sh.long: Ha! They're coming in NICELY! | I could climb the RIGGING with these!
 sh.trim: Trimmed the sails! All ten of 'em! | Duck! That one went over the BOW!
 sh.bare: Scrubbed the decks! Clean toes! Fresh start! | It's off. I got it on the CAT. Don't ask which cat.
 sh.colors: pirate red #d0202e | doubloon gold #e9b52e | sea green #1fa58c | royal purple #7a35c8
+pk.gift: A traveling kit! For a traveling QUEEN! Oh, you know me, darling! | Every pirate worth her salt has painted toes! Nobody TELLS you that!
+pk.did: A new color for a new shore! That's the RULE! | Look at them! LOOK at them! I'm an absolute JEWEL BOX!
 sh.bold: signal-flare orange #ff7a1f | electric teal #18e0d0 | port and starboard #e0303a #2fbf5a | cotton candy #ffb3da | black and gold #1c1c24 #f0b93a | lightning yellow #ffe81f | mermaid #2ad0c8 #-5 | rainbow #e8362e #-1 | sunset #ffd24a #-4
 sh.show: LOOK at that! That's a PAINT JOB! You could see that from the LIGHTHOUSE! | New colors, hon! I'm flying them like FLAGS! | Go on, tell me that isn't the best-looking thing in this harbor!
 sh.own: Treat from ME to ME! Real gold! Bought and PAID for! ...Mostly paid for!
@@ -394,6 +404,8 @@ sh.long: They've grown a little. Things do, dear, when you let them. | I could c
 sh.trim: Snip. I only ever cut what's ready to go. | Good shears, these. I've put them back just where you had them.
 sh.bare: I've unpicked it. I'll start another in the morning. | Back to plain thread. It shows up the next color so nicely.
 sh.colors: heart-thread pink #ff8ad8 | spun gold #e8b648 | twilight violet #9a7be0 | sea-glass green #6fd0a8
+pk.gift: What a careful little box. Everything's got its own place. Thank you. | I'll keep it by me. Small kindnesses should travel.
+pk.did: I thought I'd see what this one looked like in the open air. | There. A little thread of color, right at the end of me.
 sh.bold: morning peach #ffc9a3 | first-frost blue #cfe4ff | two threads, pink and mint #ffa6d6 #9fe8cc | firefly yellow #fff07a | violet and silver #8a5cf0 #dfe4ee | wild raspberry #e0186c | spring garden #f8b8d8 #-7 | rainbow #e8362e #-1
 sh.show: Come and look, dear. I was trying out a pattern. I do like a pattern. | I had two colors left over, and they'd always wanted to meet. | It's a bit bright for me. I find I don't mind being a bit bright.
 sh.own: I spun these myself, dear: gold, and a little patience. I've made so many for other people.
@@ -481,6 +493,8 @@ sh.long: They've gone LONG! I've got CLAWS! I'm a VIGILANTE! | Tick, tick, tick!
 sh.trim: Snip! ...Where'd it go? It's at LARGE! | All trimmed! They've got matching HAIRCUTS!
 sh.bare: Secret identity toes! Nobody'd KNOW! | All plain! For about FIVE minutes!
 sh.colors: rainbow #e8362e #-1 | superhero #e8262e #-2 | candy shop #ff8ac8 #-3 | comic book #18c8f0 #-6 | sunset #ffd24a #-4 | mermaid #2ad0c8 #-5 | a different color on every toe #ff8ac0 #-9 | hot pink #ff3aa8
+pk.gift: A HERO KIT! For TOES! This changes EVERYTHING! | Now I can match my boots, even when I'm not WEARING my boots!
+pk.did: New color! New POWER! ...It's just the color! But still! | Quick costume change! Only the toes! TA-DA!
 sh.bold: a different color on every toe #ffe23a #-9 | rainbow #e8362e #-1 | pink and yellow #ff6ab0 #ffe23a
 sh.show: BEHOLD! Five toes! FIVE colors! The other five are the SAME five! | Look DOWN! No, at MY feet! Aren't they a PARADE?!
 sh.own: I bought myself a gold thingy! For my ANKLE! It jingles! I'll never sneak AGAIN! | Hero jewelry! It's got NO powers! It's just PRETTY!
@@ -557,6 +571,8 @@ sh.long: Look at that. I could sign a contract with that. | (tick, tick, tick) T
 sh.trim: Short and neat. Like a good threat. | All trimmed. I kept them short for years. You'd catch them on the grates.
 sh.bare: Nothing on them at all. Don't tell the papers. | Plain. How modest. How AWFUL. Somebody get the gold.
 sh.colors: plum #7a2a6a | rose gold #e8a08a | gold leaf #ffc83a | emerald #1a8a5a | oxblood #7a1422 | black and gold #1a1418 #ffc83a | brass and violet #c08a3a #8a4ac0 | gems #b83a8a #-6
+pk.gift: Portable luxury! Somebody finally understands me! | It's got a little brass clasp. It's got a little brass CLASP! Sold!
+pk.did: A lady updates her brand daily, darling. | Two coats, no smudges, in a FIELD. I'm wasted on business!
 sh.bold: solid gold #ffd24a | black and gold #1a1418 #ffc83a | gems #1a8a5a #-6
 sh.show: Black and gold, alternating. Like a chessboard. I always win at chess, darling, I own the board. | Feast your eyes! That's a week's wages on every TOE!
 sh.own: It's an anklet. It's real. It's got a tiny little lock on it. I've got the tiny little key. | I bought myself gold for my FEET! I've run out of places! Isn't it WONDERFUL?!

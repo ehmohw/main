@@ -67,12 +67,17 @@ public final class PolishMenu {
 		a.add(Hearts.btn(Component.literal("Accent toes").withColor(0x8CE8FF), "Choose which toes get the accent color.", CODE + 5, 200));
 		a.add(Hearts.btn(Component.literal("Every toe its own color").withColor(0xFF8AC8), "Rainbow and other sets of five, or pick a color for each toe.", CODE + 7, 200));
 		a.add(Hearts.btn(Component.literal("Jewelry").withColor(0xFFE078), "Anklets, toe rings, and chime bells.", CODE + 6, 200));
+		if (RoomShoes.kit(l.r.owner, l.r.key)) a.add(kit(l));
 		String status = "Customize " + name + "'s polish and jewelry. Changes: " + (locked ? "Locked" : "Automatic") + ".";
 		var common = new CommonDialogData(Component.literal(name + "'s Polish & Jewelry").withColor(l.info().color()),
 			Optional.empty(), true, false, DialogAction.CLOSE,
 			List.of(new PlainMessage(Component.literal(status).withColor(0xD8D8D8), 300)), List.of());
 		p.openDialog(Holder.direct(new MultiActionDialog(common, a, Optional.of(new ActionButton(new CommonButtonData(Component.literal("Close"), 150), Optional.empty())), 2)));
 	}
+
+	/** (7.4c: here, and with their shoes while this page is off: Laundry) */
+	static ActionButton kit(Rooms.Live l) { boolean off = RoomShoes.kitOff(l.r.owner, l.r.key); String name = l.info().name(); return Hearts.btn(Component.literal("Pedicure kit: " + (off ? "Off" : "On")).withColor(off ? 0xD0A8A8 : 0x8AE08A), off ? name + " leaves the kit at home. Click to have " + name + " bring it along." : name + " may change polish once a day while out with you. Click to turn this off.", CODE + 8, 200); }
+	static ActionButton lock(Rooms.Live l) { boolean on = RoomShoes.polishLocked(l.r.owner, l.r.key); String name = l.info().name(); return Hearts.btn(Component.literal("Polish changes: " + (on ? "Locked" : "Automatic")).withColor(on ? 0xFFE08A : 0x9AD0FF), on ? name + " keeps the polish and jewelry on now. Click to let them change it." : name + " may change polish and jewelry on their own. Click to lock it.", CODE + 1, 200); }
 
 	private static void subPage(ServerPlayer p, Rooms.Live l, int sub) {
 		SUB.put(p.getUUID(), sub);
@@ -181,12 +186,13 @@ public final class PolishMenu {
 
 	public static boolean action(ServerPlayer p, int c) {
 		if (c < CODE || c > LAST) return false;
-		if (!RoomShoes.polishMenuOn()) return true;
+		if (!RoomShoes.polishMenuOn() && c != CODE + 1 && c != CODE + 8) return true;
 		if (!(PAGE.get(p.getUUID()) instanceof String id) || !(Rooms.liveOrVirtual(id) instanceof Rooms.Live l) || !l.r.owner.equals(p.getUUID().toString())) return true;
 		int n = c - CODE;
 		String owner = l.r.owner, key = l.r.key;
 		if (n == 0) { hub(p, l); return true; }
-		if (n == 1) { RoomShoes.setPolishLocked(owner, key, !RoomShoes.polishLocked(owner, key)); hub(p, l); return true; }
+		if (n == 1) { RoomShoes.setPolishLocked(owner, key, !RoomShoes.polishLocked(owner, key)); if (RoomShoes.polishMenuOn()) hub(p, l); else Laundry.page(p, l); return true; }
+		if (n == 8) { String k = owner + "|" + key; if (!RoomShoes.data.kitOff.remove(k)) RoomShoes.data.kitOff.add(k); RoomShoes.dirty = true; if (RoomShoes.polishMenuOn()) hub(p, l); else Laundry.page(p, l); return true; }
 		if (n == 7) { each(p, l.id); return true; }
 		if (n >= 2 && n <= 6) { subPage(p, l, n); return true; }
 		if (n >= 20 && n < 20 + COLOR_NAMES.length) {

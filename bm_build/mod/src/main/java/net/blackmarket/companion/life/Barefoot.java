@@ -98,7 +98,7 @@ public final class Barefoot {
 	/** (Life.init, first of all: dye/tickle/jewelry/gold/shears, before anything else a click might mean) */
 	static void clicks() {
 		net.fabricmc.fabric.api.event.player.UseEntityCallback.EVENT.register((player, level, hand, target, hit) ->
-			!level.isClientSide() && hand == net.minecraft.world.InteractionHand.MAIN_HAND && player instanceof ServerPlayer p && Roster.ready() && (Footwear.handed(p, target, p.getMainHandItem()) || FootSteps.clicked(p, target, p.getMainHandItem()) || gold(p, target, p.getMainHandItem()))
+			!level.isClientSide() && hand == net.minecraft.world.InteractionHand.MAIN_HAND && player instanceof ServerPlayer p && Roster.ready() && (Pedicure.give(p, target, p.getMainHandItem()) || Footwear.handed(p, target, p.getMainHandItem()) || FootSteps.clicked(p, target, p.getMainHandItem()) || gold(p, target, p.getMainHandItem()))
 				? net.minecraft.world.InteractionResult.SUCCESS : net.minecraft.world.InteractionResult.PASS);
 	}
 	/** (Life.init, last: its tick comes after everybody else's) */
@@ -110,7 +110,7 @@ public final class Barefoot {
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(s -> { if (Roster.ready()) tick(); if (Life.now % 6000 == 7) RoomShoes.save(); });
 	}
 
-	static void stopping() { for (Pair p : List.copyOf(PAIRS.values())) on(p, false); PAIRS.clear(); NEXT.clear(); FootSteps.stopping(); FootSpa.stopping(); SockRun.stopping(); Rack.stopping(); Towels.stopping(); RoomShoes.save(); }
+	static void stopping() { Pedicure.stopping(); for (Pair p : List.copyOf(PAIRS.values())) on(p, false); PAIRS.clear(); NEXT.clear(); FootSteps.stopping(); FootSpa.stopping(); SockRun.stopping(); Rack.stopping(); Towels.stopping(); RoomShoes.save(); }
 
 	// ------------------------------------------------------------------------------------------------ who, and in what
 	static SitPose.Rig rig(String key, String leg) { return SitPose.rig(key, leg); }
@@ -394,7 +394,7 @@ public final class Barefoot {
 
 	/** (body/Glue, once her skirt's where it's to be) and they go where it goes: the same place, the same turn, the same easing */
 	public static void feet(ServerLevel level) {
-		Footwear.each(level);
+		Footwear.each(level); Pedicure.each(level);
 		for (Pair a : PAIRS.values()) {
 			// (every tick: the pack dresses its legs afresh each second, and for a twentieth of one there it was in its boots again. The owner: "a bit of flashing")
 			if (!a.never && a.f.level() == level && !a.f.isRemoved()) dress(a);
@@ -572,7 +572,7 @@ public final class Barefoot {
 		for (int n = 0; n < 2; n++) { if (a.shoe[n] != null) a.shoe[n].discard(); a.shoe[n] = null; a.shoeModel[n] = ""; stand(a, n, 0); }
 	}
 	/** another pair, on the rack */
-	static void reshoe(TamableAnimal f) { Pair a = PAIRS.get(f); if (a != null && a.rack != null) for (int n = 0; n < 2; n++) if (a.shoe[n] != null && a.shoe[n].e != null && !a.shoe[n].e.isRemoved() && Seat.part(f, role(a, n)) instanceof Display.ItemDisplay d) { String m = Footwear.off(a.who, a.st.r.key, Seat.plain(d), a.indoors); if (m.isEmpty() || !Seat.has(m)) { a.shoe[n].discard(); a.shoe[n] = null; a.shoeModel[n] = ""; continue; } a.shoeModel[n] = m; a.shoe[n].e.getSlot(0).set(Seat.as(d, m)); } }
+	static void reshoe(TamableAnimal f) { Pair a = PAIRS.get(f); if (a != null && a.rack != null) for (int n = 0; n < 2; n++) if (a.shoe[n] != null && a.shoe[n].e != null && !a.shoe[n].e.isRemoved() && Seat.part(f, role(a, n)) instanceof Display.ItemDisplay d) { String m = Footwear.off(a.who, a.st.r.key, Seat.plain(d), a.indoors); if (m.isEmpty() || !Seat.has(m)) { a.shoe[n].discard(); a.shoe[n] = null; a.shoeModel[n] = ""; continue; } a.shoeModel[n] = m; a.shoe[n].e.getSlot(0).set(Rack.trod(Seat.as(d, m), m, a.who + "|" + a.st.r.key)); } }
 	/** true if this follower's shoes are currently left on the floor (not on a rack) */
 	static boolean onFloor(TamableAnimal f) { Pair a = PAIRS.get(f); return a != null && a.now == At.OFF && a.rack == null && a.shoe[0] != null && a.shoe[0].e != null && !a.shoe[0].e.isRemoved(); }
 	/** moves floor shoes neatly onto a free slot of the given shoe rack */
@@ -1000,7 +1000,7 @@ public final class Barefoot {
 				String m = a.shoeModel[n].isEmpty() ? Footwear.off(a.who, a.st.r.key, Seat.plain(leg), a.indoors) : a.shoeModel[n];
 				if (m.isEmpty() || !Seat.has(m)) return;
 				a.shoeModel[n] = m;
-				Props.Prop glued = handGlue(a, level, a.left, Seat.as(leg, m), a.r.k() * 16f * s.size(), s.tip());
+				Props.Prop glued = handGlue(a, level, a.left, Rack.trod(Seat.as(leg, m), m, a.who + "|" + a.st.r.key), a.r.k() * 16f * s.size(), s.tip());
 				if (glued != null) {
 					if (p != null) p.discard();
 					a.shoe[n] = glued;
@@ -1019,7 +1019,7 @@ public final class Barefoot {
 			String m = a.shoeModel[n].isEmpty() ? Footwear.off(a.who, a.st.r.key, Seat.plain(leg), a.indoors) : a.shoeModel[n];
 			if (m.isEmpty() || !Seat.has(m)) return;
 			a.shoeModel[n] = m;
-			p = a.shoe[n] = Seat.prop(level, at, yaw, Seat.as(leg, m));
+			p = a.shoe[n] = Seat.prop(level, at, yaw, Rack.trod(Seat.as(leg, m), m, a.who + "|" + a.st.r.key));
 			if (p == null) return;
 			over = 0;
 		} else p.e.snapTo(at, yaw, 0);
@@ -1129,7 +1129,7 @@ public final class Barefoot {
 			boolean male = isMaleFoot(a.who, a.st.r.key);
 			if ((male ? !Seat.has("msock_white_" + m) : !Seat.has("unshod_" + m)) || Life.hovering(a.f) || rig(a.st.r.key, m) != a.r) { on(a, false); return; }
 			if (!m.equals(a.legs)) {
-				if (!a.legs.isEmpty()) for (int n = 0; n < 2; n++) if (a.shoe[n] != null && a.shoe[n].e != null && Seat.part(a.f, role(a, n)) instanceof Display.ItemDisplay d) { String sm = a.shoeModel[n].isEmpty() ? Footwear.off(a.who, a.st.r.key, Seat.plain(d), a.indoors) : a.shoeModel[n]; a.shoeModel[n] = sm; a.shoe[n].e.getSlot(0).set(Seat.as(d, sm)); }
+				if (!a.legs.isEmpty()) for (int n = 0; n < 2; n++) if (a.shoe[n] != null && a.shoe[n].e != null && Seat.part(a.f, role(a, n)) instanceof Display.ItemDisplay d) { String sm = a.shoeModel[n].isEmpty() ? Footwear.off(a.who, a.st.r.key, Seat.plain(d), a.indoors) : a.shoeModel[n]; a.shoeModel[n] = sm; a.shoe[n].e.getSlot(0).set(Rack.trod(Seat.as(d, sm), sm, a.who + "|" + a.st.r.key)); }
 				a.legs = m;
 			}
 			dress(a);

@@ -31,10 +31,10 @@ import java.util.Set;
 final class Ensemble {
 	private Ensemble() {}
 	private record Fx(net.minecraft.core.Holder<MobEffect> e, int lv, String name) {}
-	private record Act(List<String> who, String name, List<Fx> fx, int a, int b, float dmg, String how, String sound) {}
+	private record Act(List<String> who, String name, List<Fx> fx, int a, int b, float dmg, String how, String sound, String id, List<String> meet, List<String> talk) {}
 	private static final List<Act> ALL = new ArrayList<>();
 	private static Fx fx(String s) { int lv = s.endsWith("2") ? 1 : 0; return switch (s.replace("2", "")) { case "strength" -> new Fx(MobEffects.STRENGTH, lv, "Strength"); case "speed" -> new Fx(MobEffects.SPEED, lv, "Speed"); case "resist" -> new Fx(MobEffects.RESISTANCE, lv, "Resistance"); case "regen" -> new Fx(MobEffects.REGENERATION, lv, "Regeneration"); case "haste" -> new Fx(MobEffects.HASTE, lv, "Haste"); case "luck" -> new Fx(MobEffects.LUCK, lv, "Luck"); default -> new Fx(MobEffects.JUMP_BOOST, lv, "Jump Boost"); }; }
-	private static void a(String who, String name, String fx, int c1, int c2, float dmg, String how, String sound) { List<Fx> l = new ArrayList<>(); for (String s : fx.split(" ")) l.add(fx(s)); ALL.add(new Act(List.of(who.split(" ")), name, l, c1, c2, dmg, how, sound)); }
+	private static void a(String who, String name, String fx, int c1, int c2, float dmg, String how, String sound) { List<Fx> l = new ArrayList<>(); for (String s : fx.split(" ")) l.add(fx(s)); ALL.add(new Act(List.of(who.split(" ")), name, l, c1, c2, dmg, how, sound, null, List.of(), List.of())); }
 	static {
 		a("emma axel", "Falling for You", "regen speed", 0xFFA0D8, 0xF0902A, 9, "whirl", "block.azalea_leaves.break");
 		a("axel axiom", "The King's Guard", "resist strength", 0xF0902A, 0x4A92E0, 12, "quake", "item.mace.smash_ground");
@@ -64,6 +64,25 @@ final class Ensemble {
 		a("aristo demo cecil", "The Old Days", "strength luck", 0xB03A5A, 0x9A6AE0, 18, "cross", "entity.illusioner.prepare_blindness");
 		a("steve allie patch", "The Fix-It Crew", "haste2 regen", 0x3AC0C0, 0xFF8AD8, 16, "quake", "block.anvil.use");
 	}
+	/** 7.4c: your shadow's (shadow_bonds.txt). The pack does everybody else's gifts, words and honors (bonds6.py); it isn't the pack's, so all of its are done here */
+	private static void shadows() {
+		for (var e : new java.util.TreeMap<>(Words.read("shadow_bonds.txt")).entrySet()) { var m = e.getValue(); String[] l = m.get("look").get(0).split(" "); List<Fx> f = new ArrayList<>(); for (String x : m.get("fx").get(0).split(" ")) f.add(fx(x));
+			ALL.add(new Act(List.of(m.get("who").get(0).split(" ")), m.get("name").get(0), f, Integer.parseInt(l[0].substring(1), 16), Integer.parseInt(l[1].substring(1), 16), Float.parseFloat(l[3]), l[2], l[4], e.getKey(), m.get("meet"), m.get("talk"))); }
+	}
+	static { shadows(); }
+	private static final Map<String, Integer> TALK = new HashMap<>();
+	private static void lines(ServerPlayer p, Map<String, net.minecraft.world.entity.TamableAnimal> by, List<String> l, Chatter.Kind k) {
+		int at = 1; for (String x : l) { int c = x.indexOf(": "); String who = x.substring(0, c).trim(), w = x.substring(c + 2).trim(); Duo.later(at, () -> { var f = by.get(who); if (f != null && f.isAlive() && f.distanceTo(p) < 24) Words.say(p, f, w, k, "", ""); }); at += 50 + w.length(); }
+	}
+	private static void together(ServerPlayer p, ServerLevel lv, Act x, List<LivingEntity> us, Map<String, net.minecraft.world.entity.TamableAnimal> by) {
+		for (LivingEntity u : us) for (Fx f : x.fx) { var had = u.getEffect(f.e); if (had == null || had.getAmplifier() <= f.lv && had.getDuration() < 25) u.addEffect(new MobEffectInstance(f.e, 110, f.lv, true, false, true)); }
+		String who = p.getStringUUID(), id = who + "|" + x.id;
+		if (seen.computeIfAbsent(who, k -> new HashSet<>()).add("shadow:" + x.id)) {
+			save(); var a = lv.getServer().getAdvancements().get(net.minecraft.resources.Identifier.fromNamespaceAndPath("bm", "story/" + (x.who.size() > 2 ? "trio" : "pair") + "_sh_" + x.id)); if (a != null) for (String c : p.getAdvancements().getOrStartProgress(a).getRemainingCriteria()) p.getAdvancements().award(a, c);
+			StringBuilder b = new StringBuilder(); for (Fx f : x.fx) b.append(b.isEmpty() ? "" : ", ").append(f.name).append(f.lv > 0 ? " II" : ""); p.sendSystemMessage(Component.literal((x.who.size() > 2 ? "New trio: " : "New duo: ") + x.name + ". ").withColor(x.b).append(Component.literal("Together they give you " + b + ".").withColor(0xAAAAAA))); lines(p, by, x.meet, Chatter.Kind.SCENE); TALK.put(id, Life.now + 5000); return;
+		}
+		if (Life.now >= TALK.computeIfAbsent(id, k -> Life.now + 2400 + Rooms.rnd(3000)) && !Chatter.hushed(p) && Chatter.quiet(p)) { TALK.put(id, Life.now + 9000 + Rooms.rnd(7000)); lines(p, by, List.of(Heard.pick("shb|" + who + "|" + x.id, x.talk).split(" / ")), Chatter.Kind.IDLE); for (String k : x.who) if (!k.equals("shadow")) Shade.closer(p, p.getUUID(), k, 2); }
+	}
 	private static Map<String, Set<String>> seen = new HashMap<>(); private static final Map<String, Integer> NEXT = new HashMap<>(); private static MinecraftServer from; private static Path file;
 	private static void load() {
 		MinecraftServer s = Life.server; if (s == null || from == s) return; from = s; seen = new HashMap<>(); NEXT.clear(); file = s.getWorldPath(LevelResource.ROOT).resolve("data").resolve("bmcompanion_ensemble.json");
@@ -73,14 +92,14 @@ final class Ensemble {
 
 	/** (Hearts.page) who it's good with, of these */
 	static String line(String key) { StringBuilder b = new StringBuilder(); for (Act x : ALL) if (x.who.contains(key)) { if (!b.isEmpty()) b.append(", "); boolean f = true; for (String w : x.who) if (!w.equals(key)) { b.append(f ? "" : " and ").append(name(w)); f = false; } } return b.toString(); }
-	private static String name(String k) { return k.equals("chaos") ? "The Gem of Chaos" : Roster.get(k) == null ? k : Roster.get(k).name; }
+	private static String name(String k) { return k.equals("chaos") ? "The Gem of Chaos" : k.equals("shadow") ? "Your Shadow" : Roster.get(k) == null ? k : Roster.get(k).name; }
 
 	/** (Life, once a second, for each of you) */
 	static void tick(ServerPlayer p, List<Life.S> crew) {
-		load(); if (p.isSpectator() || !(p.level() instanceof ServerLevel lv)) return; Map<String, Life.S> by = new HashMap<>(); for (Life.S s : crew) if (s.f.isAlive() && s.f.distanceTo(p) < 24) by.put(s.r.key, s);
-		boolean chaos = false; for (var w : lv.getEntitiesOfClass(net.minecraft.world.entity.TamableAnimal.class, p.getBoundingBox().inflate(20), e -> e.entityTags().contains("bm.cxpet") && e.getOwner() == p)) chaos = true;
+		load(); if (p.isSpectator() || !(p.level() instanceof ServerLevel lv)) return; Map<String, net.minecraft.world.entity.TamableAnimal> by = new HashMap<>(); for (Life.S s : crew) if (s.f.isAlive() && s.f.distanceTo(p) < 24) by.put(s.r.key, s.f); if (OwnShadow.body(p) instanceof net.minecraft.world.entity.TamableAnimal sh && sh.level() == lv && sh.distanceTo(p) < 24) by.put("shadow", sh);
+		boolean chaos = false; for (var w : lv.getEntitiesOfClass(net.minecraft.world.entity.TamableAnimal.class, p.getBoundingBox().inflate(20), e -> e.entityTags().contains("bm.cxpet") && e.getOwner() == p && !e.entityTags().contains("bm.ffpet"))) { chaos = true; by.put("chaos", w); }
 		for (Act x : ALL) {
-			boolean all = true; for (String k : x.who) if (!by.containsKey(k) && !(k.equals("chaos") && chaos)) { all = false; break; } if (!all) continue; List<LivingEntity> us = new ArrayList<>(List.of(p)); for (String k : x.who) if (by.get(k) != null) us.add(by.get(k).f);
+			boolean all = true; for (String k : x.who) if (!by.containsKey(k) && !(k.equals("chaos") && chaos)) { all = false; break; } if (!all) continue; List<LivingEntity> us = new ArrayList<>(List.of(p)); for (String k : x.who) if (by.get(k) != null) us.add(by.get(k)); if (x.id != null) together(p, lv, x, us, by);
 			// (6.5: what they do for each other, the news of it and the honor for it are the pack's now, as everybody else's are: bonds6.py. What's left here is the blow they strike together)
 			String id = p.getStringUUID() + x.name; if (Life.now < NEXT.getOrDefault(id, 0)) continue; LivingEntity foe = null; double bd = 14; for (LivingEntity q : us) if (q != p && q instanceof net.minecraft.world.entity.Mob m && m.getTarget() != null && m.getTarget().isAlive() && m.distanceTo(m.getTarget()) < bd && !Foes.spared(m.getTarget(), p)) { bd = m.distanceTo(m.getTarget()); foe = m.getTarget(); } if (foe == null) continue;
 			NEXT.put(id, Life.now + 260 + Rooms.rnd(120)); strike(p, lv, x, us, foe); return;

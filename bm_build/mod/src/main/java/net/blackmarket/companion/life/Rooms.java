@@ -906,13 +906,14 @@ public final class Rooms {
 		BlockPos on = f.blockPosition();
 		Live host = l.visiting == null ? null : LIVE.get(l.visiting);                              // (the owner: "make sure visiting followers also don't teleport outside of the room they're visiting")
 		Scan where = l.visiting == null ? l.scan : host != null && l.arrived ? host.scan : null;
-		if (Outlook.out(l) || Outside.out(l)) where = null;                                                           // (up on the roof)
+		if (Outlook.out(l) || Outside.out(l) || Shade.away(l)) where = null;                                                           // (up on the roof)
 		if (where == null || where.stands.isEmpty() || where.cells.contains(on) || where.cells.contains(on.above()) || l.visiting == null && Latch.in(l, on)) l.astray = 0;
 		else if (host != null) { if (++l.astray >= 5) { Vec3 to = spot(host); f.teleportTo(to.x, to.y, to.z); if (l.anchor != null) l.anchor.setPos(to.x, to.y, to.z); l.astray = 0; if (st != null) { st.moveTo = null; st.moveToE = null; } } }
 		else if (++l.astray >= 10) { bring(l); return; }
 		boolean close = near.distanceTo(f) < 14, trance = f.entityTags().contains(Trance.TAG);
 		boolean dread = dread(s, lv);
 		if (dread && l.visiting != null) l.visitAt = -100000;                                      // (home, now)
+		if (l.r.key.equals("shadow") && Shade.live(lv, l, dread)) return;                          // (7.4c: it's being somebody else's)
 		if (!dread && st != null && !trance && !l.scan.jukes.isEmpty()) RoomLife.ears(lv, l, st, own != null ? own : near);
 		if (!dread && RoomLife.party(l) != null) return;                                           // (a few of them together: RoomLife has them)
 		if (l.visiting != null) { visit(lv, l, st, near, close); return; }

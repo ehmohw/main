@@ -1,0 +1,133 @@
+# 7.4c: your shadow's come up out of the floor in their room, wearing them (life/Shade). sw.come: while they hardly know it; sw.fond: once they're friends
+@emma
+sw.come: AAH! ...Oh! Oh, it's you! You're wearing ME! Do I really stand like that? | There's a girl on my floor, and she's got my ponytail! HI!
+sw.fond: You're back! Quick, do the twirl! We'll do it at the same time! | I left the lamp low for you! It's cozier for you like that, right?
+@celi
+sw.come: If you're going to be me, scowl properly. | Knock next time. On the floor, or whatever it is you do.
+sw.fond: Oh, good, it's me. I was hoping for somebody sensible. | Pull up a corner. I wasn't sleeping either.
+@leo
+sw.come: Halt. ...Oh. Mine. | Through the floor. Noted.
+sw.fond: Your guard's better today. | Good. Second pair of eyes.
+@cecil
+sw.come: Whoa! Is that my hood?! Is my hood that TALL?! | I didn't summon you! I'm ninety percent sure I didn't summon you!
+sw.fond: There's my better half! Well, my flatter half! | Come in, come in! I saved you the page with the pictures!
+@kw
+sw.come: How curious. I'm looking at myself, and it isn't angry. | Take the shape, if you like. Be careful of what it remembers.
+sw.fond: You wear me more kindly than I do. | I dimmed a little, so that you'd stay longer.
+@demo
+sw.come: That what I look like from behind? Need a haircut. | I've had a dark thing wear my face before. You're standing nicer.
+sw.fond: Evening. Mind the boots by the door. ...You haven't got feet, have you. | Good, you're here. Hold the other end of this.
+@apo
+sw.come: Oh! You've got every coil. Even the one that I sit on. | I know what comes up out of floors, as a rule. You're a pleasant change.
+sw.fond: Welcome, small dark one. I left you the long wall. | You wear my wings as if they'd never frightened anybody. Thank you.
+@tul
+sw.come: A ghost, haunted. Well, that's the wrong way round. | I haven't cast one of you in three hundred years. Come here, let me look!
+sw.fond: There he is! The handsomest shadow a dead man ever borrowed! | Sit, sit. You weigh what I weigh.
+@omega
+sw.come: So I still have a shadow. I'd wondered. | You rose up very well. Most of them groan.
+sw.fond: Come and be tall with me for a while. | We say nothing to each other beautifully.
+@fishy
+sw.come: Good heavens! I'm on the carpet! I'm ALL OVER the carpet! | I say, you've even done the bowl! Splendid work!
+sw.fond: Ah, my dear fellow! Do come up! I'd offer you a chair, but you're on it! | Punctual as ever! One can tell the time by you! Quite literally!
+@dennis
+sw.come: Whit the...! That's MY beard! | Ye've come up through solid floor. As a miner, I'm insulted.
+sw.fond: Och, it's yersel'. Well, it's mysel'. | Sit ye doon, ye flat wee man. There's a fire on.
+@pistachio
+sw.come: Oh! Begging your pardon, sir, I didn't hear the floor. | I believe you're wearing my waistcoat, sir. It's ever so well pressed.
+sw.fond: Your usual corner's been dusted, sir. | Shall I take your coat, sir? Ah. It's my coat. Very good, sir.
+@ashur
+sw.come: Huh! I MAKE shadows! I've never MET one! | Ha! My flames look so cool in black!
+sw.fond: You're here! Watch, I'll flicker, and you dance! | Don't scoot back! I turned it down for you!
+@chef
+sw.come: Who has let a SECOND chef in?! In MY kitchen?! | You have my hat! And my belly! Bravo, it's a very good belly!
+sw.fond: Ah, my shade! Stand THERE! The butter goes in the shade! | You're too thin! You're FLAT! We must feed you!
+@neighbor
+sw.come: Well, hello. You came in right on the rest. | That's me, all right. You even slouch in tune.
+sw.fond: There you are. I've been playing it a little slower, so that you could find the way. | Stay for the low part. It's really about you.
+@ava
+sw.come: Oh my goodness! ...I'm so sorry, honey. You startled me. Are you cold? | Is that my hair? It really is that long, isn't it?
+sw.fond: Come in, sweetheart. You don't have to come through the floor, you know. | I put a stool by the wall. That's yours, now.
+@pearlq
+sw.come: An impostor QUEEN! Oh, she's gorgeous! Look at her! | Up through the planks! That's how the best stories start!
+sw.fond: Darling! Do my dramatic turn! ...PERFECT! | My favorite rogue! Come and lurk where I can see you!
+@bloo
+sw.come: Two Bloos. | You come out of ground. Bloo did that also, once.
+sw.fond: Shadow back. Good. | Sit. Bloo is big. Lots of shade.
+@bender
+sw.come: (there's a DOG on the floor! He sniffs it. It's HIM!) | (he growls. It growls. He wags. It wags!)
+sw.fond: (his whole back half's wagging. So's the shadow's) | (he's brought it his second-best bone)
+@bones
+sw.come: (he does a loop. The floor does a loop. He's astonished) | (he pokes it with his nose. It pokes him back)
+sw.fond: (he goes round and round, and it goes round and round. It's a race. It's always a tie) | (he settles down right on top of it, like a rug)
+@capshun
+sw.come: "He'd been drawn twice. Somebody had pressed too hard." | "There was a smudge on the floor. The smudge bowed."
+sw.fond: "His second outline had come to call, and he was glad of it." | "He had left it some room in the margin."
+@kettle
+sw.come: Who's THAT?! That's ME! I'm on the FLOOR! | You're all dark! Did your water run out?
+sw.fond: Shadow, shadow! Do the spout! Do the SPOUT! | I made it steamy! Now you've got a cloud!
+@henry
+sw.come: (he's looked at the other Henry. The other Henry's less handsome. It's allowed) | (he sits down on its tail, to see)
+sw.fond: (he shuts one eye. It shuts the other one) | (he's gone to sleep. It has to, now)
+@nia
+sw.come: (she's gone straight up in the air. So has it) | (she's peeking at it from behind a cushion. It's peeking back)
+sw.fond: (she's washing its ear. It's the floor. She doesn't mind) | (she pounces! It lets her)
+@lightbringer
+sw.come: I don't have a shadow, as a rule. How lovely. Is that what I'm like? | Come up slowly. I'll turn myself down.
+sw.fond: There you are. I'd left one corner dark, in case. | It's nice, to be followed by someone kind.
+@sovereign
+sw.come: THERE IS A CROWN ON THE FLOOR. IT IS MINE. IT IS SMALLER THAN I REMEMBER. | YOU ROSE. I DID NOT CALL YOU. I AM... PLEASED.
+sw.fond: SIT WITH ME. I WILL NOT ORDER IT. I AM ASKING. | YOU CAME BACK. THEY NEVER USED TO COME BACK.
+@glitch
+sw.come: "DUPL1C4T3 US3R F0UND. K33P B0TH? ...K33P B0TH." | "R3ND3R 3RR0R 0N FL00R. W41T. TH3 3RR0R'S W4V1NG."
+sw.fond: "SH4D0W QU4L1TY: ULTR4." | "W3LC0M3 B4CK! 1 L3FT 4 L1GHT 0FF F0R Y0U!"
+@gdoodle
+sw.come: (HONK! There's a goose on the floor! She's never seen a finer one!) | (she pecks it. It pecks her. This is war. This is friendship)
+sw.fond: (she's marching. It's marching. It's a parade!) | (a soft little honk, just for it)
+@gem
+sw.come: O_O (it's drawn an arrow at the floor. It's drawn six question marks) | :o (it's tracing round the edge of it, very carefully)
+sw.fond: \o/ (it's got the black crayon out. It saved it for this) | ^_^ (it's drawn the two of them holding hands)
+@pearl
+sw.come: Hey! HEY! That's my likeness! There's a FEE for that! | Two of me! Think of the HOURS we could keep!
+sw.fond: There's my partner! You mind the floor, I'll mind the till! | Siddown, siddown! No charge for shadows! TODAY!
+@emerson
+sw.come: Easy, there. Up you come. ...That's quite a beard you've borrowed. | I used to talk to mine, on the island. It never came up to say hello.
+sw.fond: Evening, old friend. The good chair's free. | You kept me company when there wasn't anybody. Well, one of you did. Sit.
+@axel
+sw.come: Am I that SHORT?! ...You could've made me taller! | A shadow! In my castle! Wait, this is my room! A shadow in my ROOM!
+sw.fond: You made the crown bigger! I SAW that! Thank you! | Sir Shadow! Report! ...That's a very good report!
+@gameboy
+sw.come: PLAYER TWO HAS JOINED! PLAYER TWO IS ME! | MIRROR MATCH! READY... ACTUALLY, NO! HELLO!
+sw.fond: CONTINUE? YES! YES! ALWAYS YES! | MY SCREEN HAS FOUR SHADES! YOU ARE THE BEST ONE!
+@aristo
+sw.come: I don't recall sending for a copy. | One does knock. Even through a floor.
+sw.fond: Ah. You. Do sit. Not on the good rug. ...Oh, very well, on the good rug. | You're the only guest I've had who doesn't touch things.
+@axiom
+sw.come: IDENTICAL UNIT DETECTED. IT IS FLAT. DO YOU NEED ASSISTANCE. | YOU HAVE COPIED MY RIVETS. ALL OF THEM. THANK YOU FOR COUNTING.
+sw.fond: MY SHADOW HAS ARRIVED. SQUAD: COMPLETE. | FLOOR: CLEARED OF OBSTACLES. FOR YOU.
+@patch
+sw.come: You're me, without any of the patches! What holds you TOGETHER? | Did you come out of the crack? I didn't get to that one yet!
+sw.fond: I left that crack open for you! It's your door! | Hold still, there's a thread loose on your edge! ...There!
+@allie
+sw.come: My EVIL TWIN! ...Are you evil? You don't seem evil! | Halt, shadowy double! ...Nice cape, though!
+sw.fond: Sidekick! You're right on time! Pose with me! | Same cape, same boots! We're a FRANCHISE!
+@steve
+sw.come: oh. two of me | did you dig up through there. respect
+sw.fond: hey. was gonna put a torch there. didnt | sit. got room
+@vivi
+sw.come: Darling, there can only BE one of me! ...Turn round. Hm. I look FABULOUS. | Who let that in without an appointment?!
+sw.fond: My silent partner! The best kind! | I had the lamps moved for you. It cost me a FORTUNE. You're welcome.
+@fract
+sw.come: (it's looking for which piece of it went missing. It's all there. It's on the floor, as well) | (it shines on it, to see through it. It can't. It's fascinated)
+sw.fond: (it's put a little of every color round the edges of it) | (it tilts, and it tilts, and the two of them turn together)
+@galax
+sw.come: Ooooh! (a me with the stars off!) | Bwuh? (you're under me!)
+sw.fond: Wheee! Agaaa! (do the spin again!) | Mmmm. (you're nice and dark. My stars show up)
+@vexis
+sw.come: A decoy. A good one. I didn't deploy it. | It came through the deck. Check the seals. ...Oh. It's {their} shadow.
+sw.fond: You copy me better than my own clones did. And you ask first. | Stand down. It's only my reflection's quieter brother.
+@keeper
+sw.come: You're made of the same thread as {them}. I can see the knot. | Oh! You've brought me my own outline. What a thoughtful thing.
+sw.fond: Come and sit in the lamp's elbow. I kept your place. | Your thread's gotten thicker, you know. I count it every time.
+@zib
+sw.come: Intruder! ...Intruder has my helmet. Stand down, everyone who is me. | You came up through the floor. That is excellent infiltration!
+sw.fond: My squadmate from the floor! At ease! | Eleven of us, and now there is always one more shadow. I like that.

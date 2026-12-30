@@ -248,8 +248,10 @@ public final class Footwear {
 		boolean mixed() { return shown != null && foot[0] != null && foot[1] != null && (!shown.equals(foot[0]) || !shown.equals(foot[1])); }
 	}
 	private static final Map<java.util.UUID, FieldSwap> FIELD_SWAPS = new java.util.HashMap<>();
+	/** (Pedicure) what its feet are in, out with you */
+	static String showing(TamableAnimal f) { FieldSwap fs = FIELD_SWAPS.get(f.getUUID()); return fs == null || fs.shown == null ? "" : fs.shown; }
 	static boolean swapping(TamableAnimal f) {
-		if (f == null) return false;
+		if (f == null) return false; if (Pedicure.on(f)) return true;
 		FieldSwap fs = FIELD_SWAPS.get(f.getUUID());
 		return fs != null && fs.swapping;
 	}
@@ -362,7 +364,7 @@ public final class Footwear {
 	/** what's coming off: the very one that's on that foot, if it's a shoe */
 	private static ItemStack comingOff(TamableAnimal f, int n, String state, String who, String key, String leg) {
 		if (state != null && state.startsWith("__")) return droppedItem(state, who, key, leg);
-		String m = took(Seat.part(f, n == 0 ? "legr" : "legl"), false); return m.isEmpty() ? droppedItem(state, who, key, leg) : Props.stack("bm:" + m);
+		String m = took(Seat.part(f, n == 0 ? "legr" : "legl"), false); return m.isEmpty() ? droppedItem(state, who, key, leg) : Rack.trod(Props.stack("bm:" + m), m, who + "|" + key);
 	}
 	private static ItemStack droppedItem(String state, String who, String key, String leg) {
 		if (state == null || state.equals("__bare")) return ItemStack.EMPTY;
@@ -372,11 +374,11 @@ public final class Footwear {
 			return item(s, grime(who, key));
 		}
 		// (7.3b, the owner: "Spawned shoe models (that appear next to a follower in the field) often dont match what followers actually end up putting on": it was the plain one of its sort, whatever they'd got on. The outfit's own, first)
-		String fit = Outfits.worn(who, key), g = leg; if (fit != null && !fit.isEmpty()) for (int i = 0; i < 4; i++) { for (String k : state.isEmpty() ? new String[] { "shoe_", "shoeonly_" } : new String[] { state + "off_" }) if (Seat.has("fit_" + fit + "_" + k + g)) return Props.stack("bm:fit_" + fit + "_" + k + g); int u = g.lastIndexOf('_'); if (u < 3) break; g = g.substring(0, u); }
+		String fit = Outfits.worn(who, key), g = leg; if (fit != null && !fit.isEmpty()) for (int i = 0; i < 4; i++) { for (String k : state.isEmpty() ? new String[] { "shoe_", "shoeonly_" } : new String[] { state + "off_" }) if (Seat.has("fit_" + fit + "_" + k + g)) return Rack.trod(Props.stack("bm:fit_" + fit + "_" + k + g), k, who + "|" + key); int u = g.lastIndexOf('_'); if (u < 3) break; g = g.substring(0, u); }
 		String model = state.isEmpty() ? (Seat.has("shoeonly_" + leg) ? "shoeonly_" + leg : Seat.has("shoe_" + leg) ? "shoe_" + leg : "")
 			: Seat.has(state + "off_" + leg) ? state + "off_" + leg
 			: Seat.has("shoeonly_" + leg) ? "shoeonly_" + leg : Seat.has("shoe_" + leg) ? "shoe_" + leg : "";
-		return model.isEmpty() ? ItemStack.EMPTY : Props.stack("bm:" + model);
+		return model.isEmpty() ? ItemStack.EMPTY : Rack.trod(Props.stack("bm:" + model), model, who + "|" + key);
 	}
 	private static void clearHands(FieldSwap fs) {
 		for (int n = 0; n < 2; n++) { if (fs.hand[n] != null) fs.hand[n].discard(); fs.hand[n] = null; }
@@ -747,7 +749,7 @@ public final class Footwear {
 		boolean mixed = fs.mixed(); if (want.equals(fs.shown) && !mixed) return;
 		if (blocked || Life.busy(st)) return;
 		// (the owner: "Let the outfit change occur first, locking out the shoe change until it's done playing")
-		if (Outfits.pending(f)) return;
+		if (Outfits.pending(f) || Pedicure.on(f)) return;
 		if (mixed && want.equals(fs.shown)) { String off = fs.foot[0].startsWith("__") ? fs.foot[0] : fs.foot[1]; if (!off.startsWith("__") || want.startsWith("__") && !want.equals(off)) { fs.foot[0] = fs.foot[1] = want; return; } fs.shown = off; }      // (it's to be the old pair after all: the one that's off goes back on)
 		beginFieldSwap(lv, st, fs, who, key, want);
 	}

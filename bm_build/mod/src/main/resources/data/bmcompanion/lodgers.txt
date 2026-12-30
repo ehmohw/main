@@ -300,3 +300,6 @@ lg.sit: (it pours into the seat)
 lg.like: (it's standing so that the thing's got two shadows)
 lg.disc: (every shadow in the room is dancing. Nobody else is)
 lg.bed: (it's under the bed. It's where it likes it)
+sh.copy: (it does what they do, a moment after) | ...hello. I'm you. | (it's got their shape on, and it's checking the sleeves) | (it's holding up its hand, to see if they'll wave)
+sh.show: (a shadow show! It's a wolf. It's a ship. It's everybody, one after another) | ...watch the wall.
+sh.back: (it's poured itself back in. It's humming something of theirs) | ...they said hello.

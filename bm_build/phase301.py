@@ -236,6 +236,7 @@ def generate(G):
     F['p282/call'].append(f'execute if score @s bm.fhw matches {FHW} run return run scoreboard players set @s bm.cx_call 1')
     F['p282/never'].append(f'execute if score @s bm.fhw matches {FHW} run scoreboard players set @s bm.menu 0')
 
+    shadow(G, fn, snbt)
     # ---- its trios' gifts (phase100 finds the three and calls these each second, as you)
     import phase188 as P188
     mine = lambda k: f'@e[type=minecraft:{P188.P100.WHO[k][0]},tag={P188.P100.WHO[k][1]},distance=..24]'
@@ -260,3 +261,40 @@ def rp(R):
                 p = os.path.relpath(os.path.join(d, f), src).split(os.sep)
                 shutil.copy(os.path.join(d, f), R2.p('assets', 'bm', *p))
     R.POST.append(post)
+
+
+def bonds():
+    """shadow_bonds.txt -> [(id, who, name, desc)]"""
+    out, d = [], None
+    for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mod/src/main/resources/data/bmcompanion/shadow_bonds.txt'), encoding='utf-8').read().split('\n'):
+        if l.startswith('@'): d = {'id': l[1:]}; out.append(d)
+        elif d is not None and ': ' in l: k, v = l.split(': ', 1); d[k] = v
+    return [(d['id'], d['who'].split(), d['name'], d['desc']) for d in out]
+
+
+def shadow_files():
+    """7.4c: your shadow (life/OwnShadow) takes one of your three places, the owner said: counted, on the full-house card, and asked for with it (77's its code there; the mod does the sending home and the calling). And an achievement for each of its duos and trios.
+    -> ({function: lines to go on its end, or a whole new one}, {advancement: json})"""
+    import phase282 as P282
+    H = 'type=minecraft:wolf,tag=bm.zqpet,tag=!bm.ffpet'; N, C = 'Your Shadow', '#e04060'; j = lambda o: json.dumps(o, ensure_ascii=False)
+    who = [T('You already have three followers with you. To call ', 'white'), T(N, C, bold=True), T(', send one of them home:', 'white')]
+    b = P28.btn([T('Send ', 'gray'), T(N, C, bold=True), T(' home', 'gray')], 100794, width=240, tooltip=T('Your shadow lies down again, and the one you called comes.', 'gray'))
+    fns = {'p58/count': [f'execute as @e[{H}] on owner if entity @s[tag=bm.fcme] run scoreboard players add #fc bm.rng 1'],
+           'p98/count': [f'execute as @e[{H}] if score @s bm.pid = #me bm.pid run scoreboard players add #fc bm.rng 1'],
+           'p282/rows': [f'execute as @e[{H}] if score @s bm.pid = #me bm.pid run data modify storage bm:ui fh.acts append value {j(b)}'],
+           'p282/call': ['execute if score @s bm.fhw matches 91 run return run tag @s add bm.zq_call'], 'p282/never': ['execute if score @s bm.fhw matches 91 run scoreboard players set @s bm.menu 0'],
+           'p282/ask/shadow': ['scoreboard players operation #me bm.pid = @s bm.pid', 'scoreboard players set @s bm.fhw 91', f'scoreboard players set @s bm.menu {P282.MENU}', 'tag @s add bm.fhcard',
+                               f'data modify storage bm:ui fh set value {{acts:[],r_who:{j(who)}}}', 'function bm:p282/rows', 'function bm:p282/show with storage bm:ui fh', 'return 1']}
+    adv = {f"story/{'trio' if len(w) > 2 else 'pair'}_sh_{i}": {'parent': 'bm:story/root', 'criteria': {'done': {'trigger': 'minecraft:impossible'}}, 'display': {'icon': {'id': 'minecraft:paper', 'components': {'minecraft:item_model': 'bm:shadow_tether'}},
+           'title': {'text': n, 'color': 'yellow', 'italic': False}, 'description': {'text': d, 'color': 'gray', 'italic': False}, 'frame': 'goal' if len(w) > 2 else 'task', 'show_toast': True, 'announce_to_chat': True, 'hidden': True}} for i, w, n, d in bonds()}
+    return fns, adv
+
+
+def shadow(G, fn, snbt):
+    F = G.FUNCS; fns, adv = shadow_files()
+    for k, l in fns.items():
+        if k not in F: fn(k, l)
+        elif k == 'p58/count': F[k][-1:-1] = l
+        elif k == 'p98/count': _before(F[k], 'scoreboard players set #np bm.rng 0', l)
+        else: F[k] += l
+    for k, a in adv.items(): G.wjson(f'bm/advancement/{k}.json', a)

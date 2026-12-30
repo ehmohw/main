@@ -69,6 +69,9 @@ final class Rack {
 		for (BlockPos b : RoomShoes.shelves(lv, l)) for (int i = 3; i < 6; i++) if (Barefoot.empty(lv, b, i)) return new Place(b, i);
 		return null;
 	}
+	private static final java.util.regex.Pattern OPEN = java.util.regex.Pattern.compile("(sandal|flip|lace)off_");
+	/** (7.4c, the owner: "toe prints aren't visible on open toed shoes with grime": a pair off its feet took its leg's clean floats with it, and only the ones on the shelf were ever trodden in) m, that's just come off id's feet: with its prints in it */
+	static ItemStack trod(ItemStack it, String m, String id) { var x = OPEN.matcher(m); if (it.isEmpty() || !x.find()) return it; int g = mud(id, x.group(1)); return g == 0 ? it : dirt(it, g); }
 	static ItemStack dirt(ItemStack it, int mud) { Float[] f = new Float[12]; java.util.Arrays.fill(f, 0f); f[11] = (float) mud; it.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(List.of(f), List.of(), List.of(), List.of())); return it; }
 	private static String modelName(String kind, String leg) {
 		if (kind.isEmpty()) {

@@ -43,6 +43,7 @@ final class RoomShoes {
 		Map<String, int[]> toes = new HashMap<>();          // (5.8: a color of its own on every toe, big one first)
 		Map<String, Used> used = new HashMap<>();
 		boolean off, polishMenu;
+		Set<String> kit = new HashSet<>(), kitOff = new HashSet<>(); Map<String, Long> kitDay = new HashMap<>();
 	}
 	/** legacy saved field kept for backwards-compatible JSON loading (barefoot progression removed in 4.1h) */
 	private static final class Used { int days; long last = -1; boolean own; }
@@ -58,7 +59,7 @@ final class RoomShoes {
 	static void load(MinecraftServer s) {
 		file = s.getWorldPath(LevelResource.ROOT).resolve("data").resolve("bmcompanion_feet.json");
 		data = new Data(); dirty = false; AT.clear(); RACK_CLAIM.clear(); server = s;
-		try { if (Files.exists(file)) { Data d = GSON.fromJson(Files.readString(file), Data.class); if (d != null && d.polish != null && d.gold != null && d.nails != null) data = d; if (data.basket == null) data.basket = new HashMap<>(); if (data.second == null) data.second = new HashMap<>(); if (data.third == null) data.third = new HashMap<>(); if (data.fourth == null) data.fourth = new HashMap<>(); if (data.pattern == null) data.pattern = new HashMap<>(); if (data.accentMask == null) data.accentMask = new HashMap<>(); if (data.used == null) data.used = new HashMap<>(); if (data.open == null || data.up == null || data.inside == null || data.worn == null) { data.open = new HashSet<>(); data.up = new HashSet<>(); data.inside = new HashSet<>(); data.worn = new HashMap<>(); } if (data.socks == null) data.socks = new HashMap<>(); if (data.ran == null) data.ran = new HashMap<>(); if (data.out == null || data.tread == null || data.serial == null || data.leg == null) { data.out = new HashMap<>(); data.tread = new HashMap<>(); data.serial = new HashMap<>(); data.leg = new HashMap<>(); } if (data.finish == null) data.finish = new HashMap<>(); if (data.jewel == null) data.jewel = new HashMap<>(); if (data.flowerDay == null) data.flowerDay = new HashMap<>(); if (data.bell == null) data.bell = new HashSet<>(); if (data.stirrup == null) data.stirrup = new HashSet<>(); if (data.lace == null) data.lace = new HashSet<>(); if (data.polishLock == null) data.polishLock = new HashSet<>(); if (data.jewelUnlocked == null) data.jewelUnlocked = new HashSet<>(); if (data.footLock == null) data.footLock = new HashSet<>(); if (data.footLockState == null) data.footLockState = new HashMap<>(); if (data.footLockShoe == null) data.footLockShoe = new HashMap<>(); if (data.footLockSock == null) data.footLockSock = new HashMap<>(); } }
+		try { if (Files.exists(file)) { Data d = GSON.fromJson(Files.readString(file), Data.class); if (d != null && d.polish != null && d.gold != null && d.nails != null) data = d; if (data.kit == null) data.kit = new HashSet<>(); if (data.kitOff == null) data.kitOff = new HashSet<>(); if (data.kitDay == null) data.kitDay = new HashMap<>(); if (data.basket == null) data.basket = new HashMap<>(); if (data.second == null) data.second = new HashMap<>(); if (data.third == null) data.third = new HashMap<>(); if (data.fourth == null) data.fourth = new HashMap<>(); if (data.pattern == null) data.pattern = new HashMap<>(); if (data.accentMask == null) data.accentMask = new HashMap<>(); if (data.used == null) data.used = new HashMap<>(); if (data.open == null || data.up == null || data.inside == null || data.worn == null) { data.open = new HashSet<>(); data.up = new HashSet<>(); data.inside = new HashSet<>(); data.worn = new HashMap<>(); } if (data.socks == null) data.socks = new HashMap<>(); if (data.ran == null) data.ran = new HashMap<>(); if (data.out == null || data.tread == null || data.serial == null || data.leg == null) { data.out = new HashMap<>(); data.tread = new HashMap<>(); data.serial = new HashMap<>(); data.leg = new HashMap<>(); } if (data.finish == null) data.finish = new HashMap<>(); if (data.jewel == null) data.jewel = new HashMap<>(); if (data.flowerDay == null) data.flowerDay = new HashMap<>(); if (data.bell == null) data.bell = new HashSet<>(); if (data.stirrup == null) data.stirrup = new HashSet<>(); if (data.lace == null) data.lace = new HashSet<>(); if (data.polishLock == null) data.polishLock = new HashSet<>(); if (data.jewelUnlocked == null) data.jewelUnlocked = new HashSet<>(); if (data.footLock == null) data.footLock = new HashSet<>(); if (data.footLockState == null) data.footLockState = new HashMap<>(); if (data.footLockShoe == null) data.footLockShoe = new HashMap<>(); if (data.footLockSock == null) data.footLockSock = new HashMap<>(); } }
 		catch (Exception e) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: followers' nails didn't load: {}", e.toString()); }
 	}
 	static void save() {
@@ -803,19 +804,20 @@ final class RoomShoes {
 	}
 
 	/** 4.1h: All polishes (standard, vivid, pastel, two-tone), finishes, and anklets/jewelry are available at random from the start! */
-	private static Coat coat(Rooms.Live l) {
-		if (Barefoot.isMaleFoot(l.r.owner, l.r.key) || polishLocked(l.r.owner, l.r.key)) return null;
-		int on = polish(l.r.owner, l.r.key);
+	private static Coat coat(Rooms.Live l) { return coat(l.r.owner, l.r.key); }
+	private static Coat coat(String owner, String key) {
+		if (Barefoot.isMaleFoot(owner, key) || polishLocked(owner, key)) return null;
+		int on = polish(owner, key);
 		Coat c = new Coat(); c.finish = -1; c.jewel = -1;
-		int maxJewel = l.r.key.equals("celi") ? 7 : 6;
+		int maxJewel = key.equals("celi") ? 7 : 6;
 		if (on != 0 && Life.chance(0.15)) {
 			c.finish = 0;
 			if (Life.chance(0.25)) c.jewel = 0;
 			return c;
 		}
 		List<String> pool = new ArrayList<>();
-		List<String> base = Barefoot.words(l.r.key, "sh.colors");
-		List<String> extra = Barefoot.words(l.r.key, "sh.bold");
+		List<String> base = Barefoot.words(key, "sh.colors");
+		List<String> extra = Barefoot.words(key, "sh.bold");
 		for (String w : base) if (Integer.parseInt(w.split("#")[1].trim(), 16) != on) pool.add(w);
 		int baseCount = pool.size();
 		for (String w : extra) if (Integer.parseInt(w.split("#")[1].trim(), 16) != on) pool.add(w);
@@ -838,6 +840,15 @@ final class RoomShoes {
 		else if (Life.chance(0.18)) c.jewel = 0;
 		return c;
 	}
+	/** (Pedicure) a coat out of its kit, with nobody's help: the color it'll be (null: it likes what it has on), and then, as it goes on, the rest of it */
+	static Integer fancy(String owner, String key) { Coat c = coat(owner, key); if (c == null) return null; KIT.put(owner + "|" + key, c); return c.color; }
+	static void lay(String owner, String key) {
+		Coat c = KIT.remove(owner + "|" + key); if (c == null || polishLocked(owner, key)) return; setPolish(owner, key, c.color); also(owner, key, c.second); setAccentMask(owner, key, c.accent); if (c.finish >= 0) setFinish(owner, key, c.finish); if (c.jewel >= 0) setJewel(owner, key, c.jewel); dirty = true;
+	}
+	private static final Map<String, Coat> KIT = new HashMap<>();
+	/** 7.4c: whose got the kit; whose is put away; and the last day each looked into it */
+	static boolean kit(String owner, String key) { return data.kit.contains(owner + "|" + key); }
+	static boolean kitOff(String owner, String key) { return data.kitOff.contains(owner + "|" + key); }
 	/** somewhere to sit with its legs out */
 	static Vec3 room(Rooms.Live l, float[] yaw) { Coat c = new Coat(); Vec3 v = room(l, c); yaw[0] = c.yaw; return v; }
 	private static Vec3 room(Rooms.Live l, Coat c) {
