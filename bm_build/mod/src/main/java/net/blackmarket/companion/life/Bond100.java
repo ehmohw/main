@@ -64,6 +64,7 @@ public final class Bond100 {
 		DEFS.put("steve", new Def("The First Pickaxe", "bm:hl_steve", 0x3AC0C0, "wood. still works", "Carry it: mine faster, all the time. Right-click: light up the dark around you for a minute."));
 		DEFS.put("patch", new Def("The Everything Drawer", "bm:hl_patch", 0xB070F0, "It rattles. That's how you know it's working.", "Right-click: open a crafting table anywhere. Sneak + right-click: a grindstone."));
 		DEFS.put("vexis", new Def("Vexis's Silver Key", "bm:hl_vexis", 0xA0FFB0, "It opens one door. The door is wherever you are.", "Right-click: open your Ender Chest anywhere."));
+		DEFS.put("zib", new Def("Donadian Distress Beacon", "bm:hl_zib", 0x3AD8C8, "The mothership knows your voice now.", "Right-click: call the Donadian fleet, even without Zib. Sneak + right-click: beam up onto a ship."));
 		DEFS.put("fishy", new Def("Endless Redstone", "minecraft:redstone", 0xFF5A5A, "I say, it just keeps COMING!", "Right-click: place redstone dust. Never runs out, and drops nothing when broken."));
 		DEFS.put("bloo", new Def("Bounce Cushion", "bm:hl_bloo", 0x7AB0FF, "Sat on once. Sprang back.", "Right-click: bounce high, and land softly."));
 		DEFS.put("henry", new Def("Treats Pouch", "bm:hl_henry", 0xD0A070, "(he's counted them. He knows.)", "Right-click a pet: heal it fully."));

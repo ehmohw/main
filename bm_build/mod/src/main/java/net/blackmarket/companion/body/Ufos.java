@@ -63,7 +63,7 @@ public final class Ufos {
 	static final String TMP = "bm.ufotmp", DONE = "bm.ufok", RAID = "bm.ufraid";
 	static final String[] BROOD = { "hive", "void", "ember" }, PAINT = { "tide", "sun", "rose" };
 	static final Map<String, Integer> COLOR = Map.of("hive", 0x7DFF6A, "void", 0xC27DFF, "ember", 0xFF6A4A, "tide", 0x5AE8D8, "sun", 0xFFD070, "rose", 0xFF9AC8);
-	private static final Set<Entity> MINE = Collections.newSetFromMap(new IdentityHashMap<>());
+	static final Set<Entity> MINE = Collections.newSetFromMap(new IdentityHashMap<>());
 	private static final List<Entity> STRAY = new ArrayList<>();
 	static int now;
 
@@ -79,7 +79,7 @@ public final class Ufos {
 	}
 	private static void warn(Exception x) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: ships", x); }
 	/** (Life.stopping) none of ours is saved */
-	public static void stopping() { UfoWar.stopping(); for (Entity e : List.copyOf(MINE)) e.discard(); MINE.clear(); WRECKS.clear(); for (Ship x : SHIPS) if (x.bar != null) x.bar.removeAllPlayers(); SHIPS.clear(); FLY.clear(); if (mbar != null) { mbar.removeAllPlayers(); mbar = null; } CAME.clear(); }
+	public static void stopping() { UfoWar.stopping(); Fleet.stopping(); for (Entity e : List.copyOf(MINE)) e.discard(); MINE.clear(); WRECKS.clear(); for (Ship x : SHIPS) if (x.bar != null) x.bar.removeAllPlayers(); SHIPS.clear(); FLY.clear(); if (mbar != null) { mbar.removeAllPlayers(); mbar = null; } CAME.clear(); }
 
 	// ================================================================ bits and pieces
 	static Display.ItemDisplay part(ServerLevel lv, Vec3 at, String model, float scale, boolean mine) {
@@ -105,6 +105,7 @@ public final class Ufos {
 	static int score(MinecraftServer s, String who) { var o = s.getScoreboard().getObjective("bm.bm"); var i = o == null ? null : s.getScoreboard().getPlayerScoreInfo(ScoreHolder.forNameOnly(who), o); return i == null ? 0 : i.value(); }
 	static void run(ServerLevel lv, Vec3 at, String c) { lv.getServer().getCommands().performPrefixedCommand(lv.getServer().createCommandSourceStack().withSuppressedOutput().withLevel(lv).withPosition(at), c); }
 	private static void as(Entity e, String c) { var s = e.level().getServer(); s.getCommands().performPrefixedCommand(s.createCommandSourceStack().withSuppressedOutput().withLevel((ServerLevel) e.level()).withPosition(e.position()).withEntity(e), c); }
+	private static boolean tonight; static boolean invasion() { return tonight; }
 	static double floor(ServerLevel lv, double x, double z) { return lv.getHeight(Heightmap.Types.MOTION_BLOCKING, (int) Math.floor(x), (int) Math.floor(z)); }
 	static float yaw(Vec3 from, Vec3 to) { return (float) Math.toDegrees(Math.atan2(-(to.x - from.x), to.z - from.z)); }
 	static float ease(float a, float b, float k) { return a + net.minecraft.util.Mth.wrapDegrees(b - a) * k; }
@@ -112,7 +113,7 @@ public final class Ufos {
 	static ServerPlayer near(ServerLevel lv, Vec3 at, double r, boolean fair) { ServerPlayer b = null; double bd = r * r; for (ServerPlayer p : lv.players()) if (p.isAlive() && !p.isSpectator() && (!fair || fair(p))) { double d = p.position().distanceToSqr(at); if (d < bd) { bd = d; b = p; } } return b; }
 
 	// ================================================================ the Vorn's
-	static final class Fly { int rock = 90 + rnd(120), can = 160, lock; TamableAnimal prey; String kind, brood; float a = (float) rnd(0, 6.28), yaw; int fire = 60, spawn = 200, side = rnd(2) == 0 ? 1 : -1; Display.ItemDisplay ring; }
+	static final class Fly { final UfoWar.Hop hop = new UfoWar.Hop(); double lift = rnd(0, 5); int busy; float grip; int rock = 90 + rnd(120), can = 160, lock; TamableAnimal prey; String kind, brood; float a = (float) rnd(0, 6.28), yaw; int fire = 60, spawn = 200, side = rnd(2) == 0 ? 1 : -1; Display.ItemDisplay ring; }
 	static final Map<Phantom, Fly> FLY = new IdentityHashMap<>();
 	private static ServerBossEvent mbar; private static long mday = -1; private static boolean mcome;
 	static String next;                                                                   // (what the next one's to be: a test, or the mothership)
@@ -122,16 +123,16 @@ public final class Ufos {
 		Display.ItemDisplay d = null; for (Entity e : f.getPassengers()) if (e instanceof Display.ItemDisplay q) d = q;
 		if (d == null) return;
 		String k = next != null ? next : f.entityTags().contains(RAID) || rnd(100) >= (inv ? 26 : 10) ? "vs" : "vw", b = any(BROOD); next = null;
-				if (k.equals("vw") && UfoWar.prey(f) && rnd(100) < 22) k = "va";                    // (7.2: one in five of the warships that come where Axiom is has come for Axiom)
-		int size = k.equals("vm") ? 44 : k.equals("va") ? 20 : k.equals("vw") ? 15 : 7; float scale = k.equals("vm") ? 8f : k.equals("va") ? 3.6f : k.equals("vw") ? 3f : 2.6f;
+				if ((k.equals("vw") || k.equals("vs") && inv) && UfoWar.sieges(f)) k = "va";                    // (7.2, the owner: only with Axiom about, likelier with Mega, and one at a time)
+		int size = k.equals("vm") ? 44 : k.equals("va") ? 20 : k.equals("ve") ? 22 : k.equals("vw") ? 15 : 7; float scale = k.equals("vm") ? 8f : k.equals("va") ? 3.6f : k.equals("ve") ? 4f : k.equals("vw") ? 3f : 2.6f;
 		f.addTag("bm.ufo_" + k); f.addTag("bm.ufb_" + b);
 		if (!k.equals("vs")) {
-			f.setPhantomSize(size); f.setNoAi(true); double hp = k.equals("vm") ? 420 : k.equals("va") ? 260 : 120;
+			f.setPhantomSize(size); f.setNoAi(true); double hp = k.equals("vm") ? 420 : k.equals("va") ? 260 : k.equals("ve") ? 340 : 120;
 			if (f.getAttribute(Attributes.MAX_HEALTH) != null) f.getAttribute(Attributes.MAX_HEALTH).setBaseValue(hp);
-			if (f.getAttribute(Attributes.ARMOR) != null) f.getAttribute(Attributes.ARMOR).setBaseValue(k.equals("vm") || k.equals("va") ? 10 : 6);
+			if (f.getAttribute(Attributes.ARMOR) != null) f.getAttribute(Attributes.ARMOR).setBaseValue(k.equals("vm") || k.equals("va") || k.equals("ve") ? 10 : 6);
 			f.setHealth((float) hp); f.setPersistenceRequired();
 		}
-		f.setCustomName(Component.literal(k.equals("vm") ? "Vorn Mothership" : k.equals("va") ? "Vorn Siegebreaker" : k.equals("vw") ? "Vorn Warship" : "Vorn Scout").withColor(COLOR.get(b)));
+		f.setCustomName(Component.literal(k.equals("vm") ? "Vorn Mothership" : k.equals("va") ? "Vorn Siegebreaker" : k.equals("ve") ? "Elite Vorn Harvester" : k.equals("vw") ? "Vorn Warship" : "Vorn Scout").withColor(COLOR.get(b)));
 		model(d, "ufo_" + k + "_" + b); look(d, scale);
 		// (it sits on the phantom's back, wherever that is at its size: brought down to its middle, so that what you see is what you hit)
 		f.positionRider(d); shape(d, 0, 0, 0, scale, (float) (f.getY() + f.getBbHeight() / 2 - d.getY()));
@@ -148,7 +149,12 @@ public final class Ufos {
 		Fly x = fly(f);
 		if (f.getY() < lv.getMinY() - 60) { if (x.ring != null) x.ring.discard(); f.discard(); return; }         // (beamed up, at dawn)
 		if (!f.entityTags().contains(RAID)) UfoWar.arms(lv, f, x);
-		if (f.entityTags().contains(RAID) || x.kind.equals("vs")) return;
+		if (f.entityTags().contains(RAID)) return;
+		if (!x.kind.equals("vm")) {                                                                    // (7.2: only the mothership's slow)
+			ServerPlayer q = near(lv, f.position(), 90, true); if (x.kind.equals("ve")) { UfoWar.harvest(lv, f, x); return; } UfoWar.steer(lv, f, x, q); Vec3 m = f.position().add(0, f.getBbHeight() / 2, 0);
+			if (!x.kind.equals("vs") && q != null && --x.fire <= 0 && q.distanceTo(f) <= 40) { x.fire = 95; for (int i = 0; i < 3; i++) later(i * 7, () -> { if (f.isAlive()) as(f, "function bm:p32/sauc/fire"); }); }
+			return;
+		}
 		Vec3 at = f.position(), mid = at.add(0, f.getBbHeight() / 2, 0); boolean big = x.kind.equals("vm");
 		ServerPlayer p = near(lv, at, 110, true); x.a += (big ? 0.0035f : 0.014f) * x.side;
 		double r = big ? 24 : 16; Vec3 c = p == null ? at : p.position(); double tx = c.x + Math.cos(x.a) * r, tz = c.z + Math.sin(x.a) * r;
@@ -211,14 +217,15 @@ public final class Ufos {
 		if (t.contains(RAID)) for (Ship s : SHIPS) if (s.raiders.remove(f)) { ServerPlayer p = by instanceof ServerPlayer q ? q : by instanceof TamableAnimal a && a.getOwner() instanceof ServerPlayer q ? q : null; if (p != null) s.helped.add(p.getUUID()); }
 		if (f.getY() < lv.getMinY() - 20) { if (x != null && x.ring != null) x.ring.discard(); return; }
 		for (Entity q : List.copyOf(f.getPassengers())) if (q instanceof Display) q.discard();
-		Vec3 mid = f.position().add(0, f.getBbHeight() / 2, 0); Wreck w = new Wreck(); w.lv = lv; w.mark = "v"; w.color = COLOR.get(b); w.size = switch (k) { case "vs" -> 1; case "vw" -> 2; case "va" -> 3; case "vm" -> 4; default -> 3; };
-		float sc = switch (k) { case "vs" -> 2.6f; case "vw" -> 3f; case "va" -> 3.6f; case "vm" -> 8f; case "vb" -> 4.4f; default -> 5.8f; };
+		Vec3 mid = f.position().add(0, f.getBbHeight() / 2, 0); Wreck w = new Wreck(); w.lv = lv; w.mark = "v"; w.color = COLOR.get(b); w.size = switch (k) { case "vs" -> 1; case "vw" -> 2; case "va", "ve" -> 3; case "vm" -> 4; default -> 3; };
+		float sc = switch (k) { case "vs" -> 2.6f; case "vw" -> 3f; case "va" -> 3.6f; case "ve" -> 4f; case "vm" -> 8f; case "vb" -> 4.4f; default -> 5.8f; };
 		Vec3 go = f.getDeltaMovement().multiply(1, 0, 1); if (go.length() < 0.1) go = new Vec3(rnd(-1, 1), 0, rnd(-1, 1)).normalize().scale(w.size > 2 ? 0.1 : 0.28);
 		w.hull.add(bit(part(lv, mid, k.equals("vo") ? "ufo_vo_ember" : "ufo_" + k + "_" + b, sc, true), mid, go.add(0, w.size > 2 ? 0 : 0.12, 0), (float) Math.toRadians(f.getYRot() + 180), sc, w.size));
 		if (x != null && x.ring != null) { Bit r = bit(x.ring, mid, go.scale(-1.6).add(0, 0.02, 0), now * 0.02f, 8, w.size); r.roll *= 2.2f; w.hull.add(r); }
 		w.half = sc * switch (k) { case "vm", "vo" -> 0.35; case "vb" -> 0.5; default -> 0.16; };
 		WRECKS.add(w); boom(w, mid, 0.6f);
-		UfoWar.lost(f, by);
+		UfoWar.lost(f, by, k);
+		if (k.equals("ve")) { for (int i = 0; i < 4; i++) run(lv, mid, "loot spawn " + xyz(mid) + " loot bm:p32/saucer"); run(lv, mid, "loot spawn " + xyz(mid) + " loot bm:gv/skiff_part"); }
 		if (k.equals("va")) { for (int i = 0; i < 3; i++) run(lv, mid, "loot spawn " + xyz(mid) + " loot bm:p32/saucer"); if (rnd(100) < 40) run(lv, mid, "loot spawn " + xyz(mid) + " loot bm:gv/skiff_part"); }
 		if (k.equals("vw")) run(lv, mid, "loot spawn " + xyz(mid) + " loot bm:p32/saucer");
 		if (k.equals("vm")) { for (int i = 0; i < 5; i++) run(lv, mid, "loot spawn " + xyz(mid) + " loot bm:p32/saucer"); run(lv, mid, "loot spawn " + xyz(mid) + " loot bm:gv/skiff_part"); if (mbar != null) { mbar.removeAllPlayers(); mbar = null; } }
@@ -301,7 +308,7 @@ public final class Ufos {
 	}
 
 	// ================================================================ the Donadians
-	private static final class Ship {
+	private static final class Ship { final UfoWar.Hop hop = new UfoWar.Hop();
 		ServerLevel lv; String kind, paint, state = "cruise"; Entity anchor; UUID who; Vec3 p, home; float yaw, a = (float) rnd(0, 6.28), scale; double r = rnd(32, 58), high = rnd(-34, 6); int side = rnd(2) == 0 ? 1 : -1, t, wink;
 		float hp, max; boolean raided; Display.ItemDisplay hull, ring; ServerBossEvent bar; final Set<Phantom> raiders = Collections.newSetFromMap(new IdentityHashMap<>()); final Set<UUID> helped = new HashSet<>();
 		String name() { return kind.equals("dc") ? "Donadian Cruiser" : "Donadian Skimmer"; }
@@ -378,11 +385,10 @@ public final class Ufos {
 				if (x.bar != null) x.bar.setProgress(Math.max(0, x.hp / x.max));
 				if (x.raiders.isEmpty()) { if (x.bar != null) { x.bar.removeAllPlayers(); x.bar = null; } x.state = p != null && x.helped.contains(x.who) ? "thanks" : "leave"; x.t = 0; break; }
 				if (!inv && x.t > 200 || p == null || x.t > 4000) { free(x); x.state = "leave"; x.t = 0; break; }
-				x.a += 0.02f * x.side; Vec3 c = p.position(); Vec3 to = new Vec3(c.x + Math.cos(x.a) * 15, 0, c.z + Math.sin(x.a) * 15); move(x, new Vec3(to.x, Math.max(c.y + 13, floor(lv, to.x, to.z) + 8) + Math.sin(now / 14.0) * 1.4, to.z), 0.4, 0.12f);
+				Vec3 c = p.position(); x.p = UfoWar.hop(lv, x.hop, x.p, UfoWar.over(lv, x.p, c.y, 13), 1.3, 26, COLOR.get(x.paint), () -> { double a = rnd(0, 6.28), r = rnd(9, 20); return new Vec3(c.x + Math.cos(a) * r, 0, c.z + Math.sin(a) * r); }); if (!x.raiders.isEmpty()) x.yaw = ease(x.yaw, yaw(x.p, x.raiders.iterator().next().position()), .2f); move(x, x.p, 0, 0);
 				int i = 0;
 				for (Phantom f : x.raiders) {
-					double a = now * 0.045 + i * 6.28 / x.raiders.size(); Vec3 at = x.p.add(Math.cos(a) * 8, 2.4 + Math.sin(now / 9.0 + i * 2) * 1.6, Math.sin(a) * 8), way = at.subtract(f.position()); if (way.length() > 0.62) way = way.normalize().scale(0.62);
-					f.setPos(f.position().add(way)); f.setDeltaMovement(way); float y = yaw(f.position(), x.p); f.setYRot(y); f.setYHeadRot(y); f.setYBodyRot(y);
+					Fly y0 = fly(f); f.setPos(UfoWar.hop(lv, y0.hop, f.position(), x.p.y + 2 + (i % 2) * 2.5, 1.7, 16, COLOR.get(y0.brood), () -> { double a = rnd(0, 6.28), r = rnd(7, 13); return new Vec3(x.p.x + Math.cos(a) * r, 0, x.p.z + Math.sin(a) * r); })); f.setDeltaMovement(Vec3.ZERO); float y = yaw(f.position(), x.p); f.setYRot(y); f.setYHeadRot(y); f.setYBodyRot(y);
 					if ((now + i * 17) % 44 == 0) { shot(lv, f.position().add(0, f.getBbHeight() / 2, 0), x.p, COLOR.get(fly(f).brood)); x.hp -= 2; if (rnd(3) == 0) puff(lv, ParticleTypes.LARGE_SMOKE, x.p, 6, 0.6, 0.3, 0.03); }
 					i++;
 				}
@@ -429,25 +435,25 @@ public final class Ufos {
 	private static void tick(MinecraftServer s) {
 		if (!STRAY.isEmpty()) { for (Entity e : List.copyOf(STRAY)) if (!MINE.contains(e)) e.discard(); STRAY.clear(); }
 		if (!LATER.isEmpty()) for (Later l : List.copyOf(LATER)) if (now >= l.at) { LATER.remove(l); l.r.run(); }
-		boolean inv = score(s, "#inv") == 1;
+		boolean inv = score(s, "#inv") == 1; tonight = inv;
 		for (Entity e : Present.watched("bm.vsauc")) if (e instanceof Phantom f) vorn(s, f, inv);
 		if (now % 10 == 0) { boss("bm.vb_abductor", "ufo_vb_hive", 4.4f); boss("bm.vb_overseer", "ufo_vo_ember", 5.8f); FLY.keySet().removeIf(f -> { if (!f.isRemoved()) return false; return true; }); }
-		UfoWar.tick(s, inv);
+		UfoWar.tick(s, inv); Fleet.tick(s, inv);
 		if (now % 20 == 3) mother(s, inv);
 		if (now % 100 == 7) { patrol(s, inv); MINE.removeIf(Entity::isRemoved); }
 		for (Ship x : List.copyOf(SHIPS)) if (!ship(s, x, inv)) { SHIPS.remove(x); if (!x.raiders.isEmpty()) free(x); if (x.bar != null) x.bar.removeAllPlayers(); if (x.hull != null) x.hull.discard(); if (x.ring != null) x.ring.discard(); }
 		for (Wreck w : List.copyOf(WRECKS)) if (!wreck(w)) { WRECKS.remove(w); for (Bit b : w.hull) b.d.discard(); for (Bit b : w.scraps) b.d.discard(); }
 	}
 
-	/** /bmcompanion ship scout|warship|breaker|mothership|donadian|cruiser|distress|battle|guards|crash (operators) */
+	/** /bmcompanion ship scout|warship|breaker|mothership|donadian|cruiser|distress|battle|guards|harvester|fleet|crash (operators) */
 	public static LiteralArgumentBuilder<CommandSourceStack> command() {
 		var h = Commands.literal("ship").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)));
-		for (String k : new String[] { "scout", "warship", "mothership", "donadian", "cruiser", "distress", "crash", "breaker", "battle", "guards" }) h.then(Commands.literal(k).executes(ctx -> {
+		for (String k : new String[] { "scout", "warship", "mothership", "donadian", "cruiser", "distress", "crash", "breaker", "battle", "guards", "harvester", "fleet" }) h.then(Commands.literal(k).executes(ctx -> {
 			ServerPlayer p = ctx.getSource().getPlayerOrException(); ServerLevel lv = p.level();
 			later(1, () -> {
 				Vec3 at = p.position().add(p.getLookAngle().multiply(1, 0, 1).normalize().scale(14)).add(0, 10, 0);
 				switch (k) {
-					case "scout" -> send(p, "vs"); case "warship" -> send(p, "vw"); case "mothership" -> send(p, "vm"); case "distress" -> distress(p); case "breaker" -> send(p, "va"); case "battle" -> UfoWar.force(p); case "guards" -> UfoWar.guard(p);
+					case "scout" -> send(p, "vs"); case "warship" -> send(p, "vw"); case "mothership" -> send(p, "vm"); case "distress" -> distress(p); case "breaker" -> send(p, "va"); case "harvester" -> send(p, "ve"); case "fleet" -> Fleet.force(p); case "battle" -> UfoWar.force(p); case "guards" -> UfoWar.guard(p);
 					case "donadian", "cruiser" -> { Ship x = ship(lv, at, null, k.equals("cruiser") ? "dc" : "ds"); x.home = p.position().add(0, 10, 0); x.r = 14; x.high = 0; }
 					default -> { for (Ship x : List.copyOf(SHIPS)) if (x.p.distanceToSqr(p.position()) < 80 * 80) { down(x); SHIPS.remove(x); } for (Entity e : Present.watched("bm.vsauc")) if (e.level() == lv && e.distanceTo(p) < 90 && e instanceof Phantom f) f.hurtServer(lv, lv.damageSources().playerAttack(p), 9999); }
 				}

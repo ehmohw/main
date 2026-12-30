@@ -122,6 +122,17 @@ def breaker(b):
     for z0, z1 in ((-3, 1), (13, 17)):                                                                                                # (claws: down, and in)
         s.both((14.4, -1, z0), (17.4, 4, z1), 'plate_l').both((13.6, -5.6, z0 + .5), (16, -.8, z1 - .5), 'plate_d').both((12, -8, z0 + 1), (14.6, -5.2, z1 - 1), 'skin').both((11.2, -9.6, z0 + 1.4), (13, -7.6, z1 - 1.4), 'glow')
     s.both((3, 6.8, 19.8), (7, 12, 23), 'vent').both((3.6, 7.4, 22.8), (6.4, 11.4, 23.8), 'core'); return s.e
+def harvester(b):
+    """7.2: the Elite Vorn's own ship. It comes for your followers: a crown of plates, a cage hung under it, and four long arms with a light at the end of each"""
+    s = Ship(b); s.disc(12, 8, 10.6, 'plate').disc(13, 8.7, 9.6, 'plate_d').disc(9, 10.5, 12.6, 'plate_l').disc(6, 12.5, 15, 'plate_d').disc(3.4, 14.9, 17, 'skin').box((5.4, 12.9, 1.7), (10.6, 14.6, 2.3), 'visor').box((6.6, 15.2, 4.2), (9.4, 16.8, 4.9), 'node')
+    for x, z in ((-4.4, 6.6), (17.6, 6.6), (6.6, -4.4), (6.6, 17.6)): s.box((x, 9.4, z), (x + 2.8, 17.4, z + 2.8), 'plate_l').box((x + .6, 17.2, z + .6), (x + 2.2, 19.2, z + 2.2), 'glow')          # (the crown)
+    s.disc(6.4, 6.6, 8.2, 'vent').box((4.4, 5.6, 4.4), (11.6, 6.8, 11.6), 'core')
+    for x in (3.2, 12): [s.box((x, .6, z), (x + .8, 6.8, z + .8), 'plate_d') for z in (3.2, 12)]                                                       # (the cage)
+    s.box((2.8, -.4, 2.8), (13.2, .8, 4.2), 'plate_d').box((2.8, -.4, 11.8), (13.2, .8, 13.2), 'plate_d').both((11.8, -.4, 4), (13.2, .8, 12), 'plate_d')
+    for x0, x1 in ((-3.4, -.8), (16.8, 19.4)):
+        for z0 in (-3.4, 16.8):
+            i, j = (1 if x0 < 8 else -1), (1 if z0 < 8 else -1); s.box((x0, 4, z0), (x1, 9, z0 + 2.6), 'plate').box((x0 + .4 - i * .8, -2, z0 + .4 - j * .8), (x1 - .4 - i * .8, 4.2, z0 + 2.2 - j * .8), 'skin').box((x0 + .3 + i * -.2, -6.4, z0 + .3 + j * -.2), (x1 - .3 + i * -.2, -1.8, z0 + 2.3 + j * -.2), 'plate_d').box((x0 + .8 + i * .4, -8, z0 + .8 + j * .4), (x1 - .8 + i * .4, -6.2, z0 + 1.8 + j * .4), 'glow')
+    return s.e
 def mring(b):
     s = Ship(b); s.ring(23.6, 2.4, 7.4, 9.2, 'plate_d').ring(23.9, .5, 8.0, 8.6, 'glow', gap=.35, k=2)
     for a in (0, 90): s.box((7, 6.6, -16), (9, 10.2, -13), 'skin', ('y', a, [8, 8, 8]) if a else None)
@@ -153,6 +164,13 @@ def cruiser(d):
     s.box((5.2, 10.4, 14.6), (10.8, 11.2, 18.2), 'mark').box((7, 10.6, 17.2), (9, 15, 19.4), 'plate').box((6.8, 14.8, 17.0), (9.2, 15.8, 19.6), 'lamp')
     for i in range(8): a = math.radians(i * 45 + 22.5); x, z = 8 + 10.8 * math.cos(a), 8 + 10.8 * math.sin(a); s.box((x - .9, 8.8, z - .9), (x + .9, 9.8, z + .9), 'lamp')
     return s.e
+def gunship(d):
+    """7.2: what comes when Zib calls. A deck, flat, for whoever wants to stand on it (its top's the model's middle: body/Fleet), a pilot out in front, an engine to each side and a gun under each"""
+    s = Ship(d); s.box((0, 5.6, 0), (16, 8, 16), 'deck').box((-.6, 6, -.6), (16.6, 7.5, 16.6), 'trim').box((1.4, 3.8, 1.4), (14.6, 5.7, 14.6), 'belly').box((5, 2.8, 5), (11, 4, 11), 'core')
+    for x, z in ((-.5, -.5), (15.3, -.5), (-.5, 15.3), (15.3, 15.3)): s.box((x, 7.4, z), (x + 1.2, 9.3, z + 1.2), 'plate').box((x + .2, 9.2, z + .2), (x + 1, 9.8, z + 1), 'lamp')
+    s.box((3.2, 4.6, -5.6), (12.8, 7.6, -.5), 'plate').box((4.4, 7.5, -4.8), (11.6, 10.2, -.9), 'dome').box((5.4, 10.1, -4), (10.6, 11.2, -1.7), 'dome').box((4.8, 5, -7.4), (11.2, 6.9, -5.5), 'trim').both((9.4, 5.4, -8), (10.6, 6.5, -7.3), 'lamp')
+    s.both((17, 4.4, 2.4), (21, 7.7, 14.6), 'plate').both((17.6, 5, 1.2), (20.4, 7.1, 2.5), 'lamp').both((17.6, 5, 14.5), (20.4, 7.1, 16), 'core').both((16.5, 5.3, 5), (17.2, 6.9, 12), 'deck').both((16.9, 5.7, 5), (21.2, 6.4, 12), 'trim')
+    s.both((18, 2.6, -2.4), (20, 4.5, 8), 'belly').both((18.4, 3, -3.4), (19.6, 4.1, -2.3), 'lamp').box((4.6, 5.2, 16.5), (11.4, 7.4, 19), 'plate').box((5.6, 5.6, 18.9), (10.4, 7, 19.8), 'core'); return s.e
 def cring(d):
     s = Ship(d); s.ring(17.6, 1.7, 7.5, 8.7, 'trim').ring(17.9, .5, 7.8, 8.3, 'lamp', gap=.55)
     for p, q in (((7.2, 7, -10.4), (8.8, 9.3, -7.6)), ((7.2, 7, 23.6), (8.8, 9.3, 26.4)), ((-10.4, 7, 7.2), (-7.6, 9.3, 8.8)), ((23.6, 7, 7.2), (26.4, 9.3, 8.8))): s.box(p, q, 'plate')
@@ -167,9 +185,9 @@ def scrap(i, v):
 
 def apply(root):
     A = root + '/assets/bm/'; tx = textures(A); n = 0; todo = {}
-    for b in ('hive', 'void', 'ember'): todo.update({f'ufo_vs_{b}': (b, scout(b)), f'ufo_vw_{b}': (b, warship(b)), f'ufo_va_{b}': (b, breaker(b)), f'ufo_vm_{b}': (b, mothership(b)), f'ufo_vm_ring_{b}': (b, mring(b))})
+    for b in ('hive', 'void', 'ember'): todo.update({f'ufo_vs_{b}': (b, scout(b)), f'ufo_vw_{b}': (b, warship(b)), f'ufo_va_{b}': (b, breaker(b)), f'ufo_ve_{b}': (b, harvester(b)), f'ufo_vm_{b}': (b, mothership(b)), f'ufo_vm_ring_{b}': (b, mring(b))})
     todo.update(ufo_vb_hive=('hive', abductor('hive')), ufo_vo_ember=('ember', mothership('ember')))
-    for d in ('tide', 'sun', 'rose'): todo.update({f'ufo_ds_{d}': (d, skimmer(d)), f'ufo_dc_{d}': (d, cruiser(d)), f'ufo_dc_ring_{d}': (d, cring(d))})
+    for d in ('tide', 'sun', 'rose'): todo.update({f'ufo_ds_{d}': (d, skimmer(d)), f'ufo_dg_{d}': (d, gunship(d)), f'ufo_dc_{d}': (d, cruiser(d)), f'ufo_dc_ring_{d}': (d, cring(d))})
     for i in (1, 2, 3): todo[f'ufo_scrap{i}_v'] = ('hive', scrap(i, 'hive')); todo[f'ufo_scrap{i}_d'] = ('tide', scrap(i, 'tide'))
     for name, (b, els) in todo.items():
         for e in els: assert all(-16 <= q <= 32 for q in e['from'] + e['to']), (name, e['from'], e['to'])

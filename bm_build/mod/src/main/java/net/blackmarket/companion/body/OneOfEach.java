@@ -72,6 +72,7 @@ public final class OneOfEach {
 			return false;
 		}
 		Crew.Info i = CALLS.get(id);
+		if (i != null && UfoWar.held(p, i.key(), i.name())) return true;          // (7.2: aboard a Harvester)
 		if (i == null) {
 			i = HOMES.get(id);
 			if (i != null) { for (TamableAnimal f : Crew.mine(p, 128)) if (Crew.info(f) == i) {

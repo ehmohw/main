@@ -18,8 +18,11 @@ import java.util.Set;
  * 3.5s: WHO A COMBO MAY HIT, in one place (gear combos, Emma's Crescent, the Gem of Chaos): each had its own list, and the gear
  * combos' let a 24-damage blast land on villagers, golems and other players' pets.
  */
-final class Foes {
+public final class Foes {
 	private Foes() {}
+	/** (body/Fleet) */
+	public static boolean foe(LivingEntity e, ServerPlayer p) { return caught(e, p); }
+	public static void hit(LivingEntity e, ServerLevel sl, ServerPlayer p, float amount) { spark(e, sl, p, amount); }
 
 	private static final Set<String> FRIENDS = Set.of("bm.npc", "bm.named", "bm.ally", "bm.ffpet", "bm.stalker");
 

@@ -170,8 +170,9 @@ public final class Axiom {
 		return true;
 	}
 	public static boolean is(net.minecraft.world.entity.Entity e) { return e instanceof TamableAnimal f && mine(f); }
-	public static boolean great(net.minecraft.world.entity.Entity e, boolean mega) { return e instanceof TamableAnimal f && Grip.mega(f); }
-	/** rolling, he's a hard thing to keep a lock on */
+	public static boolean mega(net.minecraft.world.entity.Entity e) { return e instanceof TamableAnimal f && Grip.mega(f); }
+	/** too big to be carried off, or to sit on somebody else's ship */
+	public static boolean huge(TamableAnimal q) { return great(q) || Set.of("axiom", "rex", "chaos", "fract", "galax", "kaiju").contains(Crewed.key(q)); }
 	public static void seen(TamableAnimal f) { if (Life.STATES.get(f) instanceof Life.S st) Life.sayText(st, "WARNING. SIEGEBREAKER. IT WAS BUILT FOR ME.", Chatter.Kind.URGENT); }
 	static boolean jammed(TamableAnimal f) { At a = ALL.get(f); return a != null && Life.now < a.jam; }
 	static At at(TamableAnimal f) { return ALL.computeIfAbsent(f, k -> new At()); }

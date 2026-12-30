@@ -36,6 +36,9 @@ public final class Front {
 		for (Rooms.Live l : Rooms.LIVE.values()) if (l.host == f) { if (l.r.owner.equals(p.getUUID().toString()) && Rooms.idOf(l.r) instanceof String i) Rooms.page(p, i, l.r); return; }      // (at home: its room's page is that)
 		if (f.getOwner() == p && Crew.info(f) instanceof Crew.Info i) page(p, i);
 	}
+	/** (the pack's own page is wanted: it was the front page that asked) */
+	private static boolean direct;
+	public static boolean zib(ServerPlayer p) { if (direct) return false; for (TamableAnimal f : Crew.mine(p, 64)) if (Crew.info(f) instanceof Crew.Info i && i.key().equals("zib")) { page(p, i); return true; } return false; }
 	/** (CallFunctionMixin: what's in its own item's menu) true: it's out, and this is its page */
 	public static boolean instead(ServerPlayer p, String key) { for (Life.S s : Life.crew(p)) if (s.r.key.equals(key) && Crew.info(s.f) instanceof Crew.Info i) { page(p, i); return true; } return false; }
 	static void page(ServerPlayer p, Crew.Info i) {
@@ -45,6 +48,7 @@ public final class Front {
 		a.add(b("Settings", 0x9AD0FF, "Chatter, particles, forms and returning items.", 3));
 		if (room(p, i.key()) != null) a.add(b("Room", 0xB8E0A0, "Open " + name + "'s room menu.", 4));
 		if (Heirlooms.lost(p, i.key())) a.add(b("Replace lost heirloom", 0xFFE066, "Ask " + name + " for another heirloom. Works once per day.", 6));
+		if (i.key().equals("zib")) { a.add(b(net.blackmarket.companion.body.Fleet.modeName(p), 0x5AE8D8, net.blackmarket.companion.body.Fleet.modeTip(p), 9)); a.add(b("Call the fleet", 0x5AE8D8, net.blackmarket.companion.body.Fleet.how(p), 7)); if (net.blackmarket.companion.body.Fleet.any(p)) { a.add(b("Beam aboard", 0x9AF0E8, "Beam up onto the nearest ship. Sneak on deck to steer.", 8)); } }
 		if (i.key().equals("axiom")) a.add(Axiom.front());
 		if (i.key().equals("steve")) a.add(Steve.front());
 		if (i.key().equals("gameboy")) a.add(Pocket.front()); if (i.key().equals("cake")) a.add(CakeWear.front());
@@ -52,7 +56,7 @@ public final class Front {
 		p.openDialog(Holder.direct(new MultiActionDialog(new CommonDialogData(Component.literal(name).withColor(i.color()), Optional.empty(), true, false, DialogAction.CLOSE, List.of(new PlainMessage(Component.literal(line(p, i.key())).withColor(0xD8D8D8), 300)), List.of()), a,
 			Optional.of(new ActionButton(new CommonButtonData(Component.literal("Close"), 150), Optional.empty())), 2)));
 	}
-	private static String line(ServerPlayer p, String key) { for (Life.S s : Life.crew(p)) if (s.r.key.equals(key)) return Hearts.feeling(s); return "At your side."; }
+	private static String line(ServerPlayer p, String key) { if (key.equals("zib")) return net.blackmarket.companion.body.Fleet.bond(p); for (Life.S s : Life.crew(p)) if (s.r.key.equals(key)) return Hearts.feeling(s); return "At your side."; }
 	static boolean action(ServerPlayer p, int c) {
 		if (c < CODE || c > LAST) return false;
 		String key = WHO.get(p.getUUID()); Crew.Info i = key == null ? null : Rooms.info(key); if (i == null) return true;
@@ -60,9 +64,12 @@ public final class Front {
 		switch (c - CODE) {
 			case 0 -> page(p, i);
 			case 1 -> Hearts.page(p, key);
-			case 2 -> { if (!Dresser.instead(p, key)) s.getCommands().performPrefixedCommand(src, as + "function bm:p119/plain/" + key); }
+			case 2 -> { if (!Dresser.instead(p, key)) { direct = true; s.getCommands().performPrefixedCommand(src, as + "function bm:p119/plain/" + key); direct = false; } }
 			case 3 -> s.getCommands().performPrefixedCommand(src, as + "function bm:p260/fs/open/" + key);
 			case 4 -> { if (room(p, key) instanceof Rooms.Room r && Rooms.idOf(r) instanceof String id) Rooms.page(p, id, r); }
+			case 7 -> net.blackmarket.companion.body.Fleet.signal(p, false);
+			case 8 -> { if (!net.blackmarket.companion.body.Fleet.board(p)) p.sendOverlayMessage(Component.literal("None of the fleet is near you.")); }
+			case 9 -> { net.blackmarket.companion.body.Fleet.turn(p); page(p, i); }
 			case 6 -> { Heirlooms.again(p, key); page(p, i); }
 			case 5 -> { s.getCommands().performPrefixedCommand(src, as + "scoreboard players operation #me bm.pid = @s bm.pid"); s.getCommands().performPrefixedCommand(src, as + "function bm:" + i.home()); }
 			default -> {}
