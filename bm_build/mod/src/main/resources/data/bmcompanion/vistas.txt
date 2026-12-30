@@ -357,3 +357,21 @@ vs.peak: The top. I always KNEW I'd be at the top. ...It's windy, isn't it? It's
 vs.mount: Somebody ought to put a hotel on that. I ought to. | It's been there forever, and it's never done a day's work.
 vs.cave: All of that dark, and just the one of me. Listen to me TICK. | You could fit nine vaults in here. I've measured. With my heart.
 vs.falls: There it goes, over the edge, and there's always MORE of it. That's how I'd like it to feel. | I'd have a wheel under that by noon.
+@fract
+vs.fire: (it's flickering with it, and it isn't doing it on purpose) | (it moves you back, with the flat of a wing)
+vs.lava: (it's gone red gold, to the tips, and it isn't getting any nearer) | (light that's too heavy to fly. It feels for it)
+vs.sea: (the sun's all in pieces on the water. It knows how it's done) | (it opens as wide as it goes, and it still can't get it all in)
+vs.peak: (it's the brightest thing up here, but for one) | (it sends its light out, over everything, and watches where it lands)
+vs.mount: (it dips, to the snow on the top. It's the first to get the morning, up there) | (it's thrown the mountain's shape on the clouds)
+vs.cave: (it lets out a little light, and the whole roof answers) | (that dark's a friendly sort. It goes ahead)
+vs.falls: (a rainbow! In the spray! It wants you to know that it had nothing to do with that one) | (it's hanging in the mist, and it's in heaven)
+c.wild: (it goes down to see it. It shines on it, just a bit, for luck) | (that grew here in the dark, all by itself. It bows)
+@galax
+vs.fire: Hot! No no no! | Waaa! (the trees!)
+vs.lava: Oooh! HOT! ...Oooh! | Bloop! (it goes "bloop"!)
+vs.sea: OOOOOH! (BIG BATH!) | Bwoooosh! (it's doing the waves)
+vs.peak: UP! UP! WE'RE UP! | Ba! (it can see everybody! Hi, EVERYBODY!)
+vs.mount: Oooooh. (bigger than it! For now!) | Ba! (snow hat!)
+vs.cave: BA! ("ba...") HEE! | Oooh. (sparkly! There's a sky down here!)
+vs.falls: Pssshhhh! (it's telling it to hush) | WEEE! (the water's going "WEE!")
+c.wild: Ba! (hi! You live HERE?!) | Oooh! (it's found one! It found it ITSELF!)

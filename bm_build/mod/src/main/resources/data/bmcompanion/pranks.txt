@@ -476,3 +476,27 @@ pr.fake: Dear diary, it's {other}. I wish I had a hat like Vivienne's. I cry abo
 pr.cross: This is forgery, {other}! And it's not even GOOD forgery! Come here. I'll show you. | {other}, I'd never write that. I'd have charged for it.
 pr.pay: Paid in full, {other}. With INTEREST. Shake? | We're square, {other}. I hate being square. I'd rather that you owed me.
 jk.off: You're no fun. I had a pulley set up and everything.
+@fract
+pr.eek: (it shattered! It's all over the hall! ...It looks at {other}, from forty places) | (a very high note)
+pr.frame: (it tips itself over, to match the picture. That's better) | (it's put a question mark on the wall, in light)
+pr.back: (it's turning round and round, to see its own back) | (there's paper on it. It's been shining through it all morning. Everybody's read it)
+pr.hey: (it's shining a small arrow at {other}'s back) | (it taps {other}, and points, and points again)
+pr.copy: ({other}'s hanging in the window with both arms out! It's flattered) | (it holds up a mirror to {other}. It's got plenty)
+pr.snow: (it's a snow globe, now. {other} did that) | (it melts it off, slowly, looking at {other} the whole time)
+pr.did: (it owns up: it lights itself, from above, like somebody on a stage) | (it's giggling. It sounds like a chandelier in a draft)
+pr.fake: (somebody's drawn a stick figure in its book, and signed it {other}) | (a page of scribble. It's hung it up)
+pr.cross: ({other}'s been in the book. It's drawn a small, black cloud over {other}) | (it's gone a cool sort of gray, at {other})
+pr.pay: (and THERE it is! Right in {other}'s eyes! It's a rainbow, but still) | (it bows to {other}. They're even)
+jk.off: (it was dancing to that. It stops, one petal at a time) | (it hums the next bit, by itself)
+@galax
+pr.eek: WAAAA! {other}! ...Hee! AGAIN! | EEP! (it swallowed a planet)
+pr.frame: Goo? (it's turned upside down, so it's right) | Ba! (it LIKES it like that)
+pr.back: Ba? (it's trying to see it, and it keeps going round) | Hee! (there's a sign on it! It's keeping it!)
+pr.hey: {other}! Hee hee! (it's pointing. It's laughing too much to point) | Ba! ({other}'s got a TAIL!)
+pr.copy: Hee! {other}! ({other}'s going round and round and round! That's IT! That's how you DO it!) | Ba? (another one?)
+pr.snow: Brrr! {other}! ...AGAIN! | Pfff! (it's a snowball with a star on)
+pr.did: Hee hee hee! (it was it! It can't keep it in!) | Ba! (it's hiding. It's put a cushion on its head. The cushion's laughing)
+pr.fake: (there's a grown-up sort of page in its book. It's in {other}'s writing. It says "I SMELL") | (it's drawn a mustache on it)
+pr.cross: (it's scribbled on {other}. Then it's drawn a heart on the scribble) | (a drawing: {other}, and a big, black crayon hole)
+pr.pay: Hee hee! {other}! BONK! (even!) | Ba! (gotcha! It's kissed {other}, straight after)
+jk.off: Aww. | Nnn! (MORE!)

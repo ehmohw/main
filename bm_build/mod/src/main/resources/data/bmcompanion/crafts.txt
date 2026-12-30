@@ -201,3 +201,13 @@ tg.do: One coin, dead center. I never miss. I can't afford to. I can, but it's t
 tg.hit: Bullseye! That's what a penny does, thrown by somebody who means it!
 pn.do: It's a portrait. It's of me. I've made me slightly bigger than the building.
 dn.bye: {other}'s closed for business. How rude. How WISE. I'll try that.
+@fract
+tg.do: (it lines the dart up with a thread of light. That's cheating. It knows) | (it throws with one feather, without a sound)
+tg.hit: (the middle. It bows) | (it lights the target up, so that you can see just how in the middle it is)
+sp.do: (it cuts the air on both sides of the dummy, and doesn't touch the dummy) | (a white edge, then a black one, then a white one)
+dn.bye: (it puts itself out politely, and leaves) | (it slides a square of light under {other}'s door, for later)
+@galax
+tg.do: Hup! (there goes the little red one) | Ba! (whoosh. Bonk. It's fetching it back)
+tg.hit: BA! (right in the middle! It goes to sit in the middle, too) | Hee hee! (bullseye! Now it's hugging the target)
+sp.do: Grrr! Bonk! Grrr! Bonk! | Ha! (it's walloped him with Saturn)
+dn.bye: Buh-bye, {other}! (it blows a kiss. It's a very small meteor) | Shhhh. (it's tiptoeing. It hasn't got toes)

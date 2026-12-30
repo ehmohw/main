@@ -329,3 +329,19 @@ f.creeper: Not near the merchandise!
 f.alien: Tell your admiral that I'll take twenty ships, and I want them in PLUM. | Your technology's lovely. I'll have it.
 f.lucky: That one's got money! I can SMELL it! | Look, he GLITTERS! Get him! Get him gently! Get his POCKETS!
 f.prime: Sorry, cow. You're a commodity.
+@fract
+f.warden: (it bends the sound round you both. It won't do that twice) | (one black pane, held up like a hand: stop)
+f.creaking: (it keeps its light fixed on it, and doesn't blink) | (it's pointing with one feather, at the heart)
+f.enderman: (it shuts its eye, politely) | (it looks at the ground beside it. Somebody taught it manners)
+f.creeper: (it slides in between) | (it holds up a pane, and gets smaller behind it)
+f.alien: (a beam, thin as a wire, straight down the middle of it) | (it's bright enough now that the thing's lost its shadow)
+f.lucky: (it glitters back at it)
+f.prime: (it's looking at the beef, and then at the sun, and then at the beef)
+@galax
+f.warden: ... (it's pointing. It's pointing the OTHER way) | Shhh! SHHH! (it's louder than you are)
+f.creaking: Tree! Bad TREE! | Nnn! (the glowy bit! Get the glowy bit!)
+f.enderman: Oooh! Taaaall! | Ba? (it's got a block. Can it have the block?)
+f.creeper: Sssss! (it's hissing back at it) | Uh-oh! UH-OH!
+f.alien: NNNN! (it's bitten it) | Pbbbbbt! (it's been saving that up)
+f.lucky: OOOH! Shiny piggy! | Gimme! ...(it said "gimmuh")
+f.prime: MOO! Big MOO! | Num! (big NUM!)

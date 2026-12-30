@@ -277,3 +277,19 @@ og.hide: I used to be so good at this. You had to be, on rent day.
 og.castle: It wants a moat, a vault, and a tasteful statue of me. | The tide's taken it. It didn't even give NOTICE.
 og.picnic: There's too much. I always order too much. Go on, all of you, EAT. I like to watch it go.
 og.leaves: Gold! Heaps of it! Just lying AROUND! (whump) | Nobody look at me. I'm having a lovely time.
+@fract
+og.constellations: (it draws the lines in for you, from star to star) | (it's found one with a piece missing, and it filled it in)
+og.fireflies: (it's blinking back at them. They've made it a captain) | (it's put out all of its own, not to be rude)
+og.shells: (it's shining through one, and it's pink all the way down) | (it holds the shell where an ear would be, if it had an ear)
+og.dodge: (it opened up a gap in the middle, and the ball went through) | (tink! All right. It's out. It shines on whoever threw it)
+og.hide: (it's hiding. There's a rainbow coming from behind that tree) | (it's gone perfectly clear, against the pond)
+og.snowman: (it's given him an eye. Just the one. He looks very wise) | (it's staying at the back, so as not to melt him)
+og.dig: (it's shining down the hole. There's a glint!) | (it sends a beam into the ground, and waits for it to come back)
+@galax
+og.constellations: Ba! (that's Grandpa) | Goo! (that one's a doggy. They ALL are)
+og.fireflies: Oooh! (stars! LITTLE ones! They came to see it!) | Hee! (they're going round it. It's a mama)
+og.shells: Oooh. (it can hear itself in there) | Ba! (a spiral! It's a spiral! LOOK! SAME!)
+og.dodge: Eep! WEE! Eep! | Hee hee! (it caught the ball. It isn't giving it back)
+og.hide: (there's a bush, and it's twinkling) | BA! (it's here! It's HERE! It couldn't stand it any longer)
+og.snowman: Ba! (it's given him a planet. For a nose) | Brrr! Hug!
+og.dig: Dig dig dig! Goo! | Ba! (a ROCK! It found a ROCK!)

@@ -946,3 +946,49 @@ sn.out: I didn't take a thing! Turn out my pockets! Not THAT one!
 gp.hello: {you}! Sit by me. I've had the seat warmed. | We were just talking about you! It was very profitable!
 gp.tale: ...so I said, "I don't want your factory." And he smiled. And I said, "I'd like you to sweep it." | ...and that, darlings, is how I got the elephant.
 gp.gos: I happen to know that {who} is worth less than they let on. And I like them MORE for it. Isn't that awful? | {who} gave away their lunch. The whole thing. I've been thinking about it all day. Who DOES that?
+@fract
+ac.snack: (it's got a berry, and it's lit it up from inside, and it's no idea what comes next) | (it breathes in the smell, and goes that color)
+ac.read: (it's reading both sides of the page at once) | (it's stopped at a picture. It's putting the light back in it)
+ac.tea: (it holds the cup till it's steamed up from top to bottom. Bliss) | (it's got the tea to hold a rainbow. It's showing everybody)
+ac.fit: (open. Shut. Open. Shut. It does it seven times, once for each) | (it's lifting a sunbeam. It's harder than it looks)
+ac.dance: (it's throwing spots on every wall, and it's going round with them) | (all of its panes sway, a little after one another, like corn)
+ac.loaf: (it's lying in the sun, being shone on, for once) | (it's doing nothing, in seven colors)
+ac.train: (it's cut an apple, a leaf, a feather, and somebody's sigh) | (white edge, black edge. It's practicing being fair to both)
+ac.fart: (a note comes out of it that it wasn't expecting) | (one pane's gone green)
+jk.play: (it can see the music. It shows you: there, there, and THERE) | (it's lit up the record while it spins)
+jk.love: (oh, this one. It breaks apart, and it dances with itself) | (every pane of it's singing along, very high up)
+jk.hate: (it's gone to stand behind the curtain) | (that note's the one that it broke at. It'd rather not)
+bd.fight: (it draws a line of light down the middle of the bed, and looks at {other}) | (it gives in to {other}. It's got all the blankets, though)
+bd.floor: (it's hung itself up on a nail. It's comfier than it looks) | (it's folded up under the window, where the moon comes in)
+v.same: ({other}'s got the very same one! It shines from hers to its own, and back) | (it holds its up beside {other}'s. The same. It chimes)
+v.got: (it wants you to see {thing}. It's put every light in the room on it) | (it's turning {thing} round, and round)
+bx.mine: (somebody's been in the chest! It's lit up what's new) | (it lifts it out on a beam, and looks at you: is it...?)
+sh.ad: (all the pretty shelf things, and the light coming in behind. It sighs) | (it's moved every one of them, by about the width of a hair)
+sn.in: (it's put half its eye round {other}'s door) | (it's shone on everything that {other} owns, and it hasn't touched a bit of it)
+sn.out: (it's gone, but the room's still a little bit violet) | (it straightened {other}'s picture. It couldn't help it)
+gp.hello: (there's a bright place kept, for {you}) | (it opens the circle, and pours some light in it)
+gp.tale: (it's acting it out. It's all of the parts. Now it's the horse) | (and then everything goes dark, and there's one light, and it bows)
+gp.gos: (it's done {who}, on the wall, and it's cruel, and it's exact) | (it shows them: {who}, and a cake, and nobody else about)
+@galax
+ac.snack: Num num num num num. | Num! (there were six cookies. It can only count to one, and that's how many there are)
+ac.read: Ba. Ba. Ba. (it's reading it out loud) | Oooh! (moo-cow! It's on the page with the moo-cow!)
+ac.tea: Glug. ...Bleh. ...Glug. | Ooh! (it's got a cup! Just like the big ones!)
+ac.fit: Hup! ...Hup! ...Hwaaah. | Hnnng! (it's lifting the red planet. It's the lightest one)
+ac.dance: Wiggle wiggle wiggle! | WEEE! (it only knows the one dance. It's very good at it)
+ac.loaf: Mmmmmm. | Goo... (it's looking at its own arm go by. There it is. There it is again)
+ac.train: Grrr! Hah! ...Ba! (it got the pillow!) | Pew! Pew! PEW!
+ac.fart: Pbbbbbbt. ...HEE HEE HEE HEE! | (a very small gas giant)
+jk.play: Oooh! Ba! (it's going ROUND!) | Doo doo DOO doo!
+jk.love: WEEEEE! (THIS one! THIS ONE!) | Ba ba ba BA ba! (it knows all of the words)
+jk.hate: Nnn! (it's put its planets over where its ears would be) | Pbbbt!
+bd.fight: Nnn! {other}! MINE! (it said "mai") | WAAA! ...Okay. (it's getting in with {other})
+bd.floor: Goo. (it's under the bed. It's cozy. It's its cave) | Ba! (camping!)
+v.same: SAME! {other}! SAME! | Ba! (two! TWO of them!)
+v.got: BA! (look at {thing}! LOOK AT IT!) | Oooh. ({thing}. It's petting {thing})
+bx.mine: Ooooh?! (is it its BIRTHDAY?!) | Ba! (somebody put a THING in its thing!)
+sh.ad: Ba? (up? It can't reach. It can fly. It's forgotten) | Oooh. (shinies, all in a row)
+sn.in: Ba? (hello? Anybody? ...Cookie?) | Shhhh! (it's sneaking about in {other}'s. It's knocked over a lamp)
+sn.out: Hee hee! (it's left a sticky print on {other}'s door) | Buh-bye, {other}'s room!
+gp.hello: {you}! BA! (it's kept {you} the middle. That's where the sun goes) | WEEE! (everybody's HERE!)
+gp.tale: Ba ba ba, goo, and ba! And BOOM! And... num. (everybody claps) | Bwoooo... (it's a long one. It starts before there were tables)
+gp.gos: Shhhh! {who}! Ba ba ba! HEE! (it's told everybody) | Oooooh! ({who}? REALLY?)

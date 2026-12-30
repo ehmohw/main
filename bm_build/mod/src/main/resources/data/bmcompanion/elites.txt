@@ -167,3 +167,11 @@ sn.free: And THAT'S teamwork! High five! Ew. Slime five!
 ev.see: What did that COST? Who's his backer? I want his BACKER! | He's five inches tall and he's got a better machine than me. I'll end him.
 sn.held: Unhand me! I'm INSURED! | My SPRING! It's got me by the SPRING!
 sn.free: I'd tip you. I'd actually tip you. That's how frightened I was.
+@fract
+ev.see: (it can see straight through the suit. It's very small in there) | (its light's gone hard, and thin, and it has an edge) | (it leans to look round the machine, at who's driving)
+sn.held: (it's pressed flat against the air, and every pane's creaking) | (it flickers: here, and here, and here)
+sn.free: (it opens all at once, and the thing that held it isn't there anymore) | (it touches your hand with something warm)
+@galax
+ev.see: NNNN! (it's one of THOSE ones! It's got a bit of those ones in it!) | GRRR! (its middle's gone white hot) | Ba?! (there's a little guy in there!)
+sn.held: Nnnn! NNNN! (it can't go round!) | WAAAA! (it's STUCK! PICK IT UP!)
+sn.free: WEEE! (round! And round! And ROUND!) | Pbbbbt! (to the thing that had it)

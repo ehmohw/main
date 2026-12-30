@@ -328,3 +328,19 @@ a.enchant: It's worth nine times as much when it glows. So am I. | Pay in knowle
 a.trade: You took his FIRST price?! Sit down. Give me the emerald. Watch. | "Hrmm," he says. "HRMM," I say back. That's how you get forty percent.
 a.brew: Bottle it. Label it. Mark it up. | It'll cure what ails you. Unless it's me.
 a.farm: Dirt that pays DIVIDENDS! | I never saw a vegetable till I was ten. I thought that carrots were a kind of candle.
+@fract
+a.craft: (it lights the bench for you, and doesn't get in the way) | (it turns what you've made round once in the air, and gives it back)
+a.smelt: (it looks into the fire, and the fire looks well) | (sand goes in. It watches the glass come out like somebody at a hospital window)
+a.anvil: (it rings with each blow, a fifth above) | (it stands well back from that)
+a.enchant: (the letters drift over, and go through it, and come out in color) | (it can read it. It isn't telling)
+a.trade: (it checked the emerald, from every side. It's good) | (it threw a rainbow on the trader's nose, for being fair)
+a.brew: (it holds the bottle in a sunbeam. It likes this one) | (each bubble's a planet, for a second)
+a.farm: (it's put a warm patch over the seedlings) | (it dips its light to every row)
+@galax
+a.craft: Oooh! Ba! (you MADE that?!) | Goo? (it's in the crafting table. It's helping)
+a.smelt: Hoooot. (it knows that word. That's nearly a word) | Oooh! (it's a star! A little, stuck one!)
+a.anvil: BONK! Hee! BONK! | Eep! (loud!)
+a.enchant: Bwooo... (it's trying to catch the letters) | Num? (it ate a letter)
+a.trade: Ba! Ba! (it's told the man that he's got a nice nose) | Ooooh! (green shiny!)
+a.brew: Blub blub! | Oooh! Num? (no. NO num)
+a.farm: Wee! (it's brought the sun closer. A bit. For the carrots) | Ba! (it found a worm! It's keeping it!)

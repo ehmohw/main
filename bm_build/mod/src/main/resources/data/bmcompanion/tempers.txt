@@ -189,3 +189,11 @@ last: I'm going to rehabilitate you SO hard.
 scold: That one? That one hadn't got a THING on them. What was it FOR? | I'm wicked, darling. I'm not WASTEFUL.
 oh: Ooh! And there's nobody to bill! | Well. That's one way to settle an account.
 last: I keep a list of people who do that. It's short. They don't stay on it long.
+@fract
+scold: (it turns its black side to {other}, and keeps it there) | (it's put a cold white light on what {other} did)
+oh: (it's shut its eye) | (it moves between you and it, without a sound)
+last: (it goes round the back of that one, and holds it there in the light, for you)
+@galax
+scold: NNNN! {other}! NO! (that's two words! It's so upset that it said two WORDS!) | Waaaa! ({other} hurt it!)
+oh: Waaa! | Nnn! (friend! FRIEND!)
+last: GRRRR! (it's gone white in the middle)

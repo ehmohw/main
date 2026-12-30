@@ -289,3 +289,17 @@ s: And you're down. Welcome back to having to pay for things.
 g: Where'd they... hello? That's not funny. I don't find that... darling? | They've been TAKEN! Somebody took something of MINE! Nobody LEAVE!
 b: You vanished. You were there, and I put out my hand, and you weren't. Don't. Don't do that. | Oh, it's you. I hadn't noticed. (she's got hold of your sleeve)
 m: Last time you left like that, I offered a reward. It was... quite a big reward. Don't ask.
+@fract
+c: (it looks at you, and looks at the sun, and it isn't sure who to bow to) | (you've got the light on you that things had at the start)
+f: (it opens its wings! At LAST! It goes up beside you) | (it's under you, just in case, with all of its softest panes)
+s: (it sees you come back into the light, and it lets go of a color it was holding) | (it taps you. Tink. Solid)
+g: (it can see the light bend, where you are. It keeps its eye on it) | (it's gone looking for you with every beam that it's got)
+b: (there you are! It throws the whole of the morning at you) | (it's round you like a lamp round a flame)
+m: (it kept a light on, where you were standing) | (it shows you: a gap, your shape. And then it fills it in)
+@galax
+c: Oooooh. (you've got ALL the blocks!) | Ba! (make a moon! MAKE A MOON!)
+f: WEEEEE! (you can DO it! You can do it, TOO!) | Ba! Ba! (up HERE! It'll show you where everything is!)
+s: Aww. (feet) | Bonk! (you're back! It bonked you, to see)
+g: ...Ba? (it's looking under things) | WAAAA! (you went OUT! Like a star!)
+b: BA! BA! BA! (peekaboo! That was the best peekaboo EVER!) | Waaa! ...Hee! (it can't decide)
+m: Nnn. (it's holding on to your sleeve. It's not letting go, this time) | Boo! (you did a peekaboo, before. It didn't like that one)

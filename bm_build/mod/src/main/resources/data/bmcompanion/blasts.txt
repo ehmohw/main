@@ -205,3 +205,13 @@ bl.tnt: DEMOLITION! Is it insured? Is it INSURED?! | Behind the parasol, darling
 bl.boom: Well. That's prime real estate now.
 bl.creep: He threw himself away. What a waste of raw materials. | Four legs, no arms, no assets. Poor little firework.
 bl.hurt: Who did that to you? Give me a name. I only need the name. | You're smoking. Hold still. I won't have my favorite scorched.
+@fract
+bl.tnt: (it goes flat as a pane, edge on to it) | (it spreads one wing in front of you. Just the one. It should do)
+bl.boom: (it's ringing all over. It puts a feather to its own middle, to stop it) | (it counts its pieces. Then it counts yours)
+bl.creep: (it watches the smoke go, and dips its light) | (that's how it was made, more or less. It doesn't hold it against anybody)
+bl.hurt: (it goes round you very close, looking for cracks) | (it holds the edges of you together with something warm)
+@galax
+bl.tnt: Oooh! (sparkly! It's going to go and see) | Ba? (it's fizzing! Like it!)
+bl.boom: AGAIN! ...Ba! BA! (it can't say "again." That's what it means, though) | HEE HEE HEE! (it likes the big ones)
+bl.creep: Boom! Hee! (all gone!) | Eep! ...Hee! (it's hiding behind you, and laughing)
+bl.hurt: Uh-oh. (it's kissing it better, with all three planets) | Waaa! (you're hurt, and so it's crying)

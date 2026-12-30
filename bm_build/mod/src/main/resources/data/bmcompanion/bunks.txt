@@ -328,3 +328,19 @@ b.cramped: I've lived nine to a room, and I swore I'd never... it's fine. Scoot 
 b.company: Somebody breathing on the other side of the room. I'd forgotten what that was worth.
 l.like: Candles! You can't see the patches by candlelight. ...What patches? | Low light, warm brass. I look like a painting of money.
 l.not: It's as dark as a boiler room. I'd like a lamp. I'd like it NOW, please.
+@fract
+b.good: ({other}'s night light. Nobody asked. It just is) | (it leaves the soft colors on that side of the room, for {other})
+b.bad: (it's hung a pane of the darkest glass it has between the beds) | ({other} said, "Lights OUT." It's trying. It's trying so hard)
+b.claim: (there's a neat rainbow round {thing}, and {other}'s on the outside of it) | (it's shining on {thing}, meaningfully)
+b.cramped: (it's folded so small that it's a book) | (every time {other} turns over, something chimes)
+b.company: (it goes to sleep facing them) | (two people's shadows on the wall. It keeps them there a while after)
+l.like: (it's all light in here! It spins, and the walls go with it) | (it hangs in the brightest spot, like something put there on purpose)
+l.not: (it's the only bright thing in here, and it's shy about it) | (the black pieces like it. The rest are being patient)
+@galax
+b.good: {other}! Ba! (it sleeps on {other}'s head) | Goo. (it's nobody's night light but {other}'s)
+b.bad: {other}! Pbbbbt! | Nnn! ({other}'s put a hat over it. It's still shining)
+b.claim: Mine! ...(no. It said "mmmai." But it meant {thing}) | Ba! (it's gone into orbit round {thing}. That's that)
+b.cramped: Bonk. "Ow." Bonk. "OW." (it goes round in its sleep) | Mmmf! (somebody's elbow's in its spiral)
+b.company: Ba! Ba! BA! (a sleepover! EVERY night's a sleepover!) | Goo goo. (it says goodnight to everybody, and then does it again)
+l.like: Oooooh. (nice and dark! You can see all of it!) | Wee! (it's showing off its stars)
+l.not: Nnn. (too bright. Nobody can see it twinkle) | Ba? (where'd its stars go?)

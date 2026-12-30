@@ -1,0 +1,475 @@
+[abode]
+sc.cook: Num num! (it's put a small sun under the pan) | Goo? (it's stirring the soup by spinning near it)
+sz.grow: Bwoooo! (it goes round the whole room, and it takes much longer than it used to) | Wee! (more room! It gets a bit bigger, on purpose)
+sz.shrink: Eep! (it bonks one arm on each wall) | Mmmmf. (snug. It's pulled its planets in)
+[accessories]
+ac.on: Ooooh! (it spins, so everybody can see it from every side) | Ba! (it's showing it to the ringed planet)
+[away]
+hm.wake: Hwaaah. (a yawn, with stars in it) | Nnn... goo? (one eye. Then the other. Then, WEE!)
+hm.back: BA! BABABA! (it hits you in the chest, softly, planets and all) | Weeeee! (it's been going round the doormat for an hour)
+aw.1: Ba? (it's gone round to look at the other side of you) | Goo? (it bumps you. Bonk)
+aw.2: Nnn? (it's gone into orbit round your head, to wait) | Ba. Ba. Ba? (it's trying all of its words)
+aw.poke: Boop! (the little red planet, right on your nose) | Pbbbt! (nothing? PBBBT!)
+aw.food: Num? (it's floating a cookie in front of your mouth. It's making the airplane noise) | Aaaah. (it opens its own mouth, to show you how)
+aw.throw: Wee! (a pebble goes round your head three times, and bounces off your ear)
+aw.back: BA! (every star that it's got comes on) | Hee hee hee! (it knew you'd be back! It's told the planets)
+th.snow: Brrr-hee! (the snowball's in orbit now) | Pfff! Ba! (it's got a comet! It's never had a comet!)
+th.egg: Uh-oh. (there's egg on the wet planet. There's weather) | Goo! (it's gooey! It LIKES gooey!)
+th.ice: Oooh! (a moon! For it!) | Num? (it licked it)
+go.web: Nnnn! (one arm's stuck, and the rest of it's still going round) | Waaa! (sticky! STICKY!)
+go.sand: Nnnn? (it isn't even touching the ground, and it still got stuck) | Bluh. (sand, in every arm)
+bc.off: Aww. (it pats it with a planet) | Ba? (it's trying to light it. It's too little)
+bc.on: OOOOOH. (a grown-up one!) | Bwaaa! (it's in the beam, going round and round and up and up)
+bc.speed: WEEEEEEE! (it's a ring. There's just a ring) | Zoooom! (its planets are having trouble keeping up)
+bc.haste: Babababababa! (everything it does, it does nine times) | Wiwiwiwi! (spin! Spin! Spin! Spin!)
+bc.resist: Bonk! Hee hee! Bonk! (it's running into the wall for fun) | Grrr! (it's a TOUGH galaxy)
+bc.jump: Boing! BOING! (it can't even jump. It's doing it anyway) | Wee! (up! UP! UP!)
+bc.strength: Hnnng! (it picked up the cow) | Grrr! (it's flexing. It hasn't got anything to flex)
+bc.regen: Mmmmm. (it's gone pink all through) | Aaah. (a new star just came on! There, look!)
+[bake]
+bk.wait: Num? ...Num? ...NUM? (it's got its face on the oven door) | Goo goo. (it's singing to the dough, to help it get big)
+bk.done: NUM NUM NUM! (there was a cookie. There's a very small dark place now, and no cookie) | Ooooh! (it's put its ringed planet beside the cake. Same!)
+[beds]
+bd.day: Shhhh. (it's turned itself down for you) | Goo... (it's going round over you, very slowly, like a thing over a crib)
+bd.eve: Hwaaah. (it's yawning, so you've got to) | Mmm. (it's tucked itself under your chin)
+bd.late: Shhhh. Shhhh. (it's humming. It's the same note that everything hums) | Ba. (night-night! It's put a star by your hand)
+bd.woke: Eep! (it was right there on your pillow, looking at you) | Ba! BA! (morning? MORNING?)
+[belongings]
+snowball: Comet ~ It's not allowed to have it near the fire.
+slime_ball: Goo ~ That's what it's called. Goo.
+paper: A Drawing ~ It's the Gem of Creativity, holding it. It was very small.
+ender_pearl: The Marble ~ It mustn't swallow that. It's been told.
+feather: From the Big Winged One ~ It's as long as it is.
+yellow_wool: Blankie ~ Do not wash blankie.
+[blasts]
+bl.tnt: Oooh! (sparkly! It's going to go and see) | Ba? (it's fizzing! Like it!)
+bl.boom: AGAIN! ...Ba! BA! (it can't say "again." That's what it means, though) | HEE HEE HEE! (it likes the big ones)
+bl.creep: Boom! Hee! (all gone!) | Eep! ...Hee! (it's hiding behind you, and laughing)
+bl.hurt: Uh-oh. (it's kissing it better, with all three planets) | Waaa! (you're hurt, and so it's crying)
+[brew]
+cf.brew: Blub blub blub! (it's doing the coffee's voice) | Oooh! (it's gone round the pot four times)
+cf.sip: Bleh! BLEH! (its whole face) | Num? ...WIWIWIWI! (somebody shouldn't have let it try that)
+cf.offer: Ba! (a cup for you! There's about half of it left)
+al.try: Goo! And goo! And GOO! (in it goes) | Hee hee. (it's stirring it with an arm)
+al.boom: BOOM! HEE HEE HEE! (it's upside down) | ...Bwuh. (three planets, going round in three directions)
+[bunks]
+b.good: {other}! Ba! (it sleeps on {other}'s head) | Goo. (it's nobody's night light but {other}'s)
+b.bad: {other}! Pbbbbt! | Nnn! ({other}'s put a hat over it. It's still shining)
+b.claim: Mine! ...(no. It said "mmmai." But it meant {thing}) | Ba! (it's gone into orbit round {thing}. That's that)
+b.cramped: Bonk. "Ow." Bonk. "OW." (it goes round in its sleep) | Mmmf! (somebody's elbow's in its spiral)
+b.company: Ba! Ba! BA! (a sleepover! EVERY night's a sleepover!) | Goo goo. (it says goodnight to everybody, and then does it again)
+l.like: Oooooh. (nice and dark! You can see all of it!) | Wee! (it's showing off its stars)
+l.not: Nnn. (too bright. Nobody can see it twinkle) | Ba? (where'd its stars go?)
+[carry]
+y.up: WEEEEEE! (Emma's got it! It's a galaxy on an airplane!) | Hee hee hee! (it's helping! It's pulling up!)
+y.left: Buh-bye! Buh-bye! (it's waving a planet) | Ba! (it's following, underneath, in case)
+[crafts]
+tg.do: Hup! (there goes the little red one) | Ba! (whoosh. Bonk. It's fetching it back)
+tg.hit: BA! (right in the middle! It goes to sit in the middle, too) | Hee hee! (bullseye! Now it's hugging the target)
+sp.do: Grrr! Bonk! Grrr! Bonk! | Ha! (it's walloped him with Saturn)
+dn.bye: Buh-bye, {other}! (it blows a kiss. It's a very small meteor) | Shhhh. (it's tiptoeing. It hasn't got toes)
+[dangers]
+n.blood: Eep. (the moon's got a bad face on) | Nnn. (it's hiding in your hood) | Waaa! (red! RED!)
+n.inv: NNNN! (it knows those ones) | Grrr! (its stars have all gone sharp) | Ba! BA! (there! And there! And THERE!)
+n.dread: ...Ba? (it's whispering) | Nnnnn. (that's not space. Space is nice) | (it's put its stars out. It's holding on to you)
+n.lucky: WEEEEE! (its cousins are here!) | Oooh! Oooh! OOOH! (it wants that one, and that one) | Ba! (it caught one! It let it go. It caught another one!)
+v.dragon: OOOOH. (it's got a big, big friend) | Rawr! (it's doing it back)
+v.wither: Nnn! (three mean faces) | Waaa! (no! NO!)
+v.warden: ... (not a goo) | (it's gone as small as it can. There's a marble in your pocket)
+v.elder: Bloop? (big fishy!) | Nnn! (big, BAD fishy!)
+v.ravager: Moo? ...NO! NOT MOO! | Eep! (big stompy cow!)
+v.creaking: Tree? ...TREE?! | Nnn. (it's looking at the tree. It's not going to blink. It blinked)
+b.deep: (it's holding its breath. It hasn't got any) | ...goo? (as quiet as a goo can be)
+b.soul: Ba...? (there are faces in the floor. It waved at them) | Nnn. (up! Pick it UP!)
+b.basalt: Pfff. Ptoo! (ash!) | Uh-oh! (it's gray! It's got a gray arm!)
+b.pale: Shhhh. (it thinks that everything's asleep) | Ba? (somebody forgot to color this in)
+b.void: OOOOOH! (HOME! It's nearly like HOME!) | Wee! (it's the only one here who isn't scared of down)
+h.in: Shhhh! (it's sneaking! It's GLOWING, but it's sneaking!) | Hee hee. (tippy, tippy)
+h.boss: GRRRR! (it's put itself in front of you. All eighteen inches of it) | Nnn! (bad man!)
+h.vault: OOOH! Shiny! (it's in the gold. It's IN the gold) | Num? (no! Not num!)
+h.win: WEEEE! BA! WEEEE! | Hee hee hee! (it's got a gold bar in orbit)
+h.fail: Aww. (it pats you) | Pbbbt! (that's to them)
+[days]
+dy.morn: BA! (sun's up! It's introduced itself) | Hwaaah. Goo! (it's been up since four)
+dy.bed: Nnn! (not sleepy! Not slee...) | Buh-bye, buh-bye, buh-bye. (it says it to every toy)
+dy.rain: Plip! Plip! Hee! (it's catching them on its planets) | Oooh. (it rained on the wet one. It's a bit wetter)
+sk.ill: Achoo! (a star fell out) | Snrrrf. (it's gone green. It's not that sort of galaxy)
+sk.soup: Num. ...Num. ...Ba! (better!) | Mmmm. (warm middle. Warm arms. Warm planets)
+st.story: Ba! Ba ba goo. Bwoo! BOOM! ...Ba. (it's the story of how it was born. There's a boom in it) | Goo... (it's telling you what each of the stars is called. They're all called "goo")
+st.snack: Num! (it's fed you a crumb) | Ba? (half for you. It licked it first)
+st.quiet: ...goo. (it's in your lap, turning, very slowly) | Mmmmm. (it hums. You can feel it in your teeth)
+kn.who: BA?! (who's THERE?!) | Goo! (that means "come in." So does everything else)
+kn.barge: EEP! (it's knocked over every one of its planets) | Ba! (it wasn't doing anything! There's jam on it)
+dc.broke: Uh-oh. Uh-oh. (it's looking at the {thing}. It's looking at you) | Waaa! ({thing}!)
+dc.back: BA! ({thing}! It's hugging {thing}!) | Ooooh! (good as new! It licked it, to check)
+[diary]
+di.day: (a crayon spiral. Another crayon spiral. The sun, with legs) | (it's drawn all over both pages, and the table)
+di.you: (a stick person, with a spiral on its head. That's {you}. That's it) | (it's put a sticker by {you}. It's its best sticker)
+di.other: ({other}, in orange crayon, with nine arms) | (a big heart, and "{other}" in somebody else's writing, underneath)
+di.think: (it's drawn a very big dark page. In the corner, there's one yellow dot, and it's smiling) | (three circles. One's got a ring. It's gone over the ring a lot)
+di.list: (five blobs. Somebody's helped: SUN, MOON, CAT, MOON, MOON) | (a drawing of a cookie. It's got a bite out of it. So's the page)
+di.verse: (BA BA GOO / BA BA MOON / BA BA GOO / BA BA SPOON. The Gem of Creativity wrote it down for it) | (a tune, in dots. They're stars. They really are)
+di.ps: (a jammy planet print) | (it's glued in a bit of glitter. It isn't glitter. It's still warm)
+[doings]
+a.craft: Oooh! Ba! (you MADE that?!) | Goo? (it's in the crafting table. It's helping)
+a.smelt: Hoooot. (it knows that word. That's nearly a word) | Oooh! (it's a star! A little, stuck one!)
+a.anvil: BONK! Hee! BONK! | Eep! (loud!)
+a.enchant: Bwooo... (it's trying to catch the letters) | Num? (it ate a letter)
+a.trade: Ba! Ba! (it's told the man that he's got a nice nose) | Ooooh! (green shiny!)
+a.brew: Blub blub! | Oooh! Num? (no. NO num)
+a.farm: Wee! (it's brought the sun closer. A bit. For the carrots) | Ba! (it found a worm! It's keeping it!)
+[dreams]
+dm.talk: goo... moon... goo... | (every so often, a very small shooting star goes over the ceiling) | hee hee... num...
+dm.mare: WAAAA! (everything in the room's a foot closer to it than it was) | Nnn! Nnn! (it was all by itself. There wasn't one star. It wants picking up)
+dm.walk: (it's asleep, and in orbit round the lamp) | ...ba... (bonk) ...ba...
+[elites]
+ev.see: NNNN! (it's one of THOSE ones! It's got a bit of those ones in it!) | GRRR! (its middle's gone white hot) | Ba?! (there's a little guy in there!)
+sn.held: Nnnn! NNNN! (it can't go round!) | WAAAA! (it's STUCK! PICK IT UP!)
+sn.free: WEEE! (round! And round! And ROUND!) | Pbbbbt! (to the thing that had it)
+[evil]
+ev.see: {other}! Nnn! (it's shaking its planets at {other}) | Uh-oh. (it saw that. It's going to tell the Lightbringer)
+[fiddle]
+fd.bell: DING! Hee! DING! Hee! DING! | Ooooh... (it's lying on the bell, to feel it)
+fd.clock: Tick! Ba! Tick! Ba! | Oooh. (round and round! It KNOWS this one!)
+fd.cake: Num! (it's got cake on every arm) | Ba! (there was cake here. Who had the cake? It's got icing on)
+fd.pot: Goo! (it's planted a pebble. It's going to be a moon) | Ba! (grow! Grow NOW!)
+fd.water: Plip plip plip! (all of it, on one flower) | Glug glug! (it's doing the flower's voice)
+fd.ghast: {name}! Ba! (it's giving {name} its blankie) | Aww. ({name}'s thirsty! It's brought the wet planet)
+fd.note: Doo! Doo! DOO! | Hee! (it did the note! It did the same note! It's doing it still)
+fd.golem: Ba! Ba! BA! (robot!) | Beep beep! (that's how you talk to them)
+fd.statue: Ba? ...Ba? (he won't play) | Shhhh. (he's asleep)
+fd.egg: Goo! (another baby!) | Shhhh. Hello... (it's telling it about outside)
+fd.press: Click! Hee! Click! Hee! Click! | Ooooh! (it did THAT! IT did that!)
+[fits]
+fx.see: OOOOH! {other}! (it's going round {other}, to see the back) | Ba! ({other}'s so pretty that it's put them in the middle)
+[flee]
+fl.dread: Nnnn! NNNN! (it wants to go HOME!) (and it folds up as small as a marble, and it's gone) | WAAAA! (too dark! Wrong dark!)
+fl.vorn: EEP! (it knows what those are! It's seen the inside of their jars!) (pop) | Nnn! Buh-bye! BUH-BYE!
+[foes]
+f.warden: ... (it's pointing. It's pointing the OTHER way) | Shhh! SHHH! (it's louder than you are)
+f.creaking: Tree! Bad TREE! | Nnn! (the glowy bit! Get the glowy bit!)
+f.enderman: Oooh! Taaaall! | Ba? (it's got a block. Can it have the block?)
+f.creeper: Sssss! (it's hissing back at it) | Uh-oh! UH-OH!
+f.alien: NNNN! (it's bitten it) | Pbbbbbt! (it's been saving that up)
+f.lucky: OOOH! Shiny piggy! | Gimme! ...(it said "gimmuh")
+f.prime: MOO! Big MOO! | Num! (big NUM!)
+[forms]
+x.eth: Ooooooh. {other}! (it's got its arms out to {other}) | Ba! ({other}'s all sparkly! Same! SAME!)
+x.wf: Brrr. (it's gone round to {other}'s warm side. There isn't one) | {other}? ...Ba? (is that still {other}?)
+z.eth: Oooooh! (it's going round it. Everybody's got to have a sun) | Ba! (star! STAR!)
+z.wf: Aww. (it pats it. It's cold) | Nnn. (somebody's sad in there)
+z.gem: {gem}! BA! (it's kissing it) | Goo! ({gem}'s like its mama! A bit!)
+[furnish_own]
+wear leather_chestplate#ff9ad4: A Onesie ~ It hasn't got the legs for it. Or the arms.
+wear leather_helmet#4a62f0: A Bonnet ~ The Lightbringer knitted it. It took a century.
+show ender_pearl: The Marble ~ Still not for swallowing.
+show clock: It Goes Round! ~ So does it!
+[furnish_own2]
+wear leather_chestplate#ffd84a: The Bee Costume ~ For the one time. It cried when it had to come off.
+show paper: Its First Drawing ~ It's a circle. It's a very good circle.
+keep feather: A Very Long Feather ~ It sleeps on the soft end.
+[hearts]
+hi: BA! (it's you! It's YOU!) | WEEEE! (it goes round you three times, and stops in front) | Goo! Goo! (up! Up!)
+am: Ba! (sun! Look! SUN!)
+night: Oooooh. (its turn! It's put all its stars on)
+rain: Plip! Hee! PLIP! Hee!
+snow: Ooooh! Brrr! Ooooh! (it's got a tiny snowstorm in one arm)
+hot: Hoooot. (it's gone a bit runny)
+ocean: Bwoooo! (big bath!)
+cave: Ba! (it said "ba," and the cave said "ba"! There's another one in there!)
+nether: Hot! Hot! Hot! (it's doing it like a song)
+end: OOOOH! (it knows this! There's nothing here, and it's all SKY!)
+cherry: Oooh! (it's got petals going round it. They match)
+village: Ba! Ba! Ba! (it's saying hello to everybody. EVERYBODY)
+p.market: OOOH! Ba! OOOH! (it wants one of each) | Gimme! (that's nearly a word. It learned it here)
+p.ship: Nnn. (it's got its face in your neck) | Pbbbt! (it's blown one at every door)
+p.grave: Shhh. (night-night, everybody) | Buh-bye. (it's saying it to each of the stones)
+p.old: Ba? (who lives here?) | Oooh. (it's putting a star in each of the empty lamps)
+p.dungeon: Eep! (spidey!) | Boo! (it said it first)
+p.dread: Nnnnn. (up. Pick it up. Now) | (its stars have all gone round behind it)
+p.deep: ... | (it's a marble. It's staying a marble)
+p.nether: Hoooot. | Ooooh! (red! Everything's RED!)
+p.ruin: Uh-oh! (it fell down!) | Bonk? (it didn't do it)
+p.odd: Goo? | Num? (no? ...Num?)
+m.elite: Oooh! Fancy! | Grrr! (bigger grrr!)
+m.champ: OOOH. (big shiny man!) | Ba! (it's saluting. With a planet)
+m.blood: Nnn. (red ones)
+r.place: Ba! {place}! (it can't say it. It's done you the noise of it) | Oooh! (it remembers {place}! It had a cookie there!)
+r.boss: {boss}! BOOM! Hee! (it's telling it to the planets. They were there) | GRRR! (that's {boss}. PBBBT! And that's you)
+r.close: Waaa. (you were nearly all gone, that time. It didn't like that) | (it's checking that you're warm)
+r.storm: BWAAAM! (that's how it went! BWAAAM!)
+low: ...goo. (a small one. Its arms are all droopy) | Snff. (it's only going round because it has to)
+high: WEEEE! Ba! Ba! WEEEEEE! | Hee hee hee hee! (nothing's even happened!)
+fr: {other}! Ba! (it's in {other}'s hair) | Goo! ({other}'s got a planet. {other}'s got to give it back by bedtime) | Hee! (it's gone into orbit round {other}. {other}'s the sun today)
+re: Ba! | Goo goo! | Hee hee!
+food: cookie ; sugar honey_bottle sweet_berries milk_bucket melon_slice cake ; spider_eye beetroot
+hint: Num? (it's drawn you a cookie, in stardust. It's going to keep drawing them) | Mmm... num... (it's looking at your bag. It's looking at you. It's looking at your bag)
+picky: Nnn! (it's put its beetroot in {other}'s bowl)
+yuck: Bleh! {other}! BLEH!
+disc: Ba ba BA ba! (it's going round the same way as the record!)
+biome: end peaks snowy plains
+wish: bring:cookie ~ Bring it a cookie ~ Num? Num num? (it's drawn a circle, with dots on. It's either a cookie or a galaxy) ~ Num! (it's looking in your pockets) ~ NUM! NUM! NUM! (it's got crumbs in every arm. It's put one in orbit, for later) ~ Num! (it's patting its middle. It remembers the cookie)
+wish: high:140 ~ Take it up high ~ Up! UP! (it's pointing at the sky. That's where the others are) ~ Ba? (higher?) ~ Oooooooh. (it's waving at them. Every one of them. It'll take a while) ~ (it points up, and waves. They'll be getting it about now)
+wish: village:people ~ Show it to some people ~ Ba? (it wants to say hello to somebody new) ~ Ba! Ba! (it's practicing) ~ BA! (somebody's grandma's got it! She's bouncing it! It's never been so HAPPY!) ~ Ba! (that's how you say hello. It learned it in the village. It knew it already)
+k: ender_pearl ~ A Star of Its Own ~ slow_fall ~ (a crayon drawing: a spiral, and a stick person, and the stick person's holding on to one of the arms, and they're both going "WEE!") ~ Ba! (that's its star! You've GOT it! It can hear it from here!)
+home: glowstone cake bookshelf bed ~ spin ~ end_rod ~ Ba! (it's its house! It's shown you the door) | Goo goo. (it's putting its toys to bed. All forty) | Wee! (it's got the ceiling doing it, too)
+[hobbies]
+hb: collecting pebbles | iron_nugget=A Moon | slime_ball=A Green One | snowball=Definitely a Comet
+hb.do: Ba! (pebble!) ...Ba! (PEBBLE!) | Goo. (that one's a planet. That one's a planet. That one's a button)
+hb.done: BA! (it's {piece}! It's found it an orbit!) | Oooh. ({piece}. It's shown it to everybody twice)
+gm.play: Ba! (it's eaten the ace) | Goo. (it's got four cards, and they're all going round)
+gm.win: WEEEE! (it doesn't know what it won) | Ba! BA! (it's showing everybody its cards. It was showing them already)
+so.over: Ba! Ba! (it's brought its blankie to {other}'s!) | Hwaaah. (it's asleep on {other} already)
+wl.hang: Ba! ({what}! Up! UP!) | Goo! (it's stuck {what} to the wall with jam)
+wl.look: Oooh. ({what}! It's kissed it) | Ba! (that's you! In {what}! That's YOU!)
+[homelife]
+hd.as: pumpkin=a pumpkin (it's very proud)
+hd.tree: OOOOOH. (it's going round the tree, and round, and round) | Ba! (it's put itself on top. It won't come down)
+hd.gift: {other}! Ba! (it's a pebble. It's its SECOND-best pebble) | Goo! (it wrapped {other}'s itself. It's mostly tape)
+hd.ta: OOOH! {other}! (it's playing with the box) | Ba! Ba! (it's hugging {other}, and the paper, and the bow)
+hd.you: BA! (for you! It's for YOU! Open it! It's already helped) | Hee hee! (it can't wait. It's told you what it is. It said "goo")
+hd.boo: Boo! (it's {costume}!) ...Boo! ...BOO! | BA! (that's "boo." It's {costume}, though! Look!)
+hd.trick: Num? {other}? NUM? (it's holding out a bucket that's bigger than it is) | Boo! Num! (it's got the order wrong, for {other})
+hd.treat: Ba! (it's given {other} one! It's given {other} ALL of them) | Hee! ({other}'s scary! It's hugging {other}!)
+hd.year: WEEEEE! (it's been round AGAIN!) | Hwaaah... BOOM! OOOH! (it stayed up! It stayed UP!)
+wd.sun: Buh-bye! (it does it every day, and it means it every day) | Oooooh. (pink)
+wd.mob: Eep! (there's {mob}! It's hiding under the sill. Its star's sticking up) | Pbbbt! (at {mob}. Through the glass)
+wd.you: BA! BA! ({you}! {you}! Coming up the PATH!) | WEEEE! (it's seen {you}. It's gone to stand at the door. It's come back to the window)
+sg.look: Oooooh. (Mama. Mama. Auntie. Mama) | Ba! (it's waving. That one winked! It DID!)
+sg.pair: {other}! Ba! (it's found {other} a star. It's giving it to them) | Goo... (it's leaning on {other}. It's nearly asleep)
+ty.do: Ba! (it's putting the blocks away. It's put one block away) | Wee! (all the dust's in orbit now! That's tidy!)
+ty.say: Uh-oh! {other}! (it's found a sock) | Oooh! (look at all this STUFF, {other}!)
+sk.see: Pee-yew! (it's got {other}'s sock on its star) | Ba! (sock! {other}'s sock! It's a HAT!)
+hw.gift: glowstone=a bit of light (it's from the fridge)
+hw.in: Oooooh! {other}! (it's been in every cupboard) | Ba! (it's gone round all of {other}'s walls, to say hello to them)
+hw.ta: {other}! BA! (this is its BED! This is its OTHER bed!) | Goo! (it's showing {other} everything. It's showing {other} the floor)
+bn.play: Ba! Ba! Ba! (it's the drum) | Dooooo. (it's one note. It's been one note for four hundred million years)
+bn.done: YAAAY! (it's clapping its planets together) | Ba! (again! Again! AGAIN!)
+rg.wait: Ba? ...Ba? (is it you? It's nearly your time!) | (it's on the mat. It's been told that you're coming)
+rg.miss: Ba! (we did {what}! Without you! It'll do it now! Look! LOOK!) | Aww. (it kept you some of {what}. It's sticky)
+rm.tell: Ba! {other}! {what}! (it's acting it out. It's mostly falling over) | Hee hee! ({what}! Remember, {other}? HEE!)
+rm.no: Nnn! {other}! (that's not how it went! There was a DOG!) | Ba ba ba. (it's putting {other} right. Nobody's any the wiser)
+[match]
+mt.on: BA! (you've got one! You've got one like IT!) | Oooh! (it's spinning, and yours is spinning! WEE!)
+[mirror]
+t.meet: BA?! ...BA!!! (there's TWO!) | Weeeee! (they're going round each other. They could do this for a billion years)
+t.re: Goo! ("Goo!" "Goo!" "Goo!" They understand each other perfectly) | Ba! (they swapped planets. They're swapping them back)
+t.frame: Oooh! (a little baby one!) | Ba? (come OUT!)
+t.two: {other}? ...{other}?! (it's hugged the one, and it's hugged the other one) | Uh-oh. (there's two of {other}. It only did one)
+o.new: Oooh! {outfit}! Ba! (look! LOOK! Look at it!) | WEEE! (new! It's {outfit}!)
+o.again: Ba! ({outfit}! It's its favorite! They're all its favorite) | Goo! (it remembers {outfit}! There's still jam on it)
+o.off: Wee! (it's in the nuddy) | Ba! (all its own stars again!)
+[modes]
+c: Oooooh. (you've got ALL the blocks!) | Ba! (make a moon! MAKE A MOON!)
+f: WEEEEE! (you can DO it! You can do it, TOO!) | Ba! Ba! (up HERE! It'll show you where everything is!)
+s: Aww. (feet) | Bonk! (you're back! It bonked you, to see)
+g: ...Ba? (it's looking under things) | WAAAA! (you went OUT! Like a star!)
+b: BA! BA! BA! (peekaboo! That was the best peekaboo EVER!) | Waaa! ...Hee! (it can't decide)
+m: Nnn. (it's holding on to your sleeve. It's not letting go, this time) | Boo! (you did a peekaboo, before. It didn't like that one)
+[nights]
+pf.go: Hup! (that pillow's in orbit now. Look out) | WEEE! BONK!
+pf.hit: Hee hee! {other}! BONK! | Ba! (it's got {other}! It's got {other} AGAIN!)
+pf.win: YAAAY! (it's in the pillowcase) | Grrr! (it's the WINNER! ...Hwaaah)
+gh.tell: Boo. ...Boo. ...BOO! (that's the whole of it. It's a good one) | Ooooooh. (that's the ghost.) Ba! (that's the man.) Buh-bye! (that's the end of the man)
+gh.hear: Nnn! (it's under the blanket. The blanket's glowing) | Eep! ...Goo? (what happened to the MAN?)
+gh.up: Ba? (you up? It's up) | Nnn. (it's looked under the bed. It was dark. It's usually fine with dark)
+tk.ask: {other}! Ba! (it's showing them {trick}. It's rolling) | Goo? ({trick}? {trick}? It's got a cookie!)
+tk.good: YAAAY! {other}! | Ba! (GOOD {other}! It ate the cookie)
+tk.not: Aww. (it pats {other}. It can't, either) | Hee! ({other} licked it!)
+tk.treat: Num! (one for {other}! One for it! One for {other}!) | Ba! (it's dropped it. {other} doesn't mind)
+tk.belly: Hee hee hee! (it's bouncing on the belly) | Goo! (sooooft)
+[notes]
+n.open: (crayon spirals, on every page. Somebody's written on the front: GALAX-WEE, HIS OR HER OR ITS BOOK) | (there's a cookie in it, for a bookmark)
+n.thanks: ({thing}, in purple crayon. It's got a face. It's smiling. There's a heart on it) | ({thing}! {thing}! {thing}! It's drawn it eleven times)
+n.wish: (a drawing that might be {thing}. There's an arrow. There are nine arrows) | ({thing}, with a big, sad face next to it)
+n.egg: (a jammy smear. If you hold it up to the light, it's exactly the Pleiades) | (someone's written, very neatly: "It said 'mama' today. I drew this so I'd remember." There's a heart, in pixels) | (a list, in gold ink: Feed. Wind. Do not let it collapse. Sing)
+o.room: Ba? (home? It's got a bed. It wants you to know that it's got a BED) | Goo. (it misses blankie)
+o.thanks: Ba! ({thing}! It's got a {thing}! At HOME!) | Oooh. (it's thinking about {thing})
+o.want: Ba? ({thing}? In a shop? In a tree? Anywhere?) | (it's made a {thing}, out of stars. It's not the same)
+r.treat: Hee hee! (there's {thing}! In the chest! It's a secret! It's told everybody!) | Ba! (for you! {thing}! It only licked it a bit)
+[outdoors]
+c.cold: Brrrr! Hee! (its breath's got snowflakes in) | Oooh! (cold's normal! It's cold where it's FROM!)
+c.hot: Hoooot. (it's lying on its back) | Pfff. (it's fanning itself with an arm)
+c.shore: OOOH! (there's more sand than STARS! ...Is there?) | Wee! (it made the tide come in. It didn't mean to)
+c.near: Ba! (its favorite! It's gone round it) | Oooh. (that. It likes that)
+[outside]
+ot.go: OUT! (it said "out"! It nearly said "out"!) | WEEEE! (it's gone round the house twice)
+ot.play: Ba! (it's got the ball! The ball's a planet now!) | Hee! (throw it! No, throw it ROUND!)
+ot.rest: Goo... (there's a ladybug on it. It's got life!) | Mmmm. (grass)
+ot.wet: SPLOOSH! HEE! | Plip! (it's put the puddle in orbit. Now it's raining UP)
+ot.sick: Ah... ah... CHOO! (there's a new nebula on the wall) | Snff.
+[paint]
+bk.thanks: {other}! NUM! (it's got its whole face in it) | Ba! Ba! ({other} made a CAKE!)
+[pastimes]
+og.constellations: Ba! (that's Grandpa) | Goo! (that one's a doggy. They ALL are)
+og.fireflies: Oooh! (stars! LITTLE ones! They came to see it!) | Hee! (they're going round it. It's a mama)
+og.shells: Oooh. (it can hear itself in there) | Ba! (a spiral! It's a spiral! LOOK! SAME!)
+og.dodge: Eep! WEE! Eep! | Hee hee! (it caught the ball. It isn't giving it back)
+og.hide: (there's a bush, and it's twinkling) | BA! (it's here! It's HERE! It couldn't stand it any longer)
+og.snowman: Ba! (it's given him a planet. For a nose) | Brrr! Hug!
+og.dig: Dig dig dig! Goo! | Ba! (a ROCK! It found a ROCK!)
+[perils]
+k.1: Eep. (it said "goo," and the floor said "AAAA") | Shhh! (to the floor)
+k.2: Nnn. Nnn. (it's put a planet in its own mouth) | (it's gone very little)
+k.3: Buh-bye? (please? Buh-bye?) | (it's pulling you by the sleeve, with everything that it's got)
+k.4: WAAAAA! (it's BIG! It's a big, BIG one!) | Buh-bye! BUH-BYE! BUH-BYE!
+d.fall: Uh-oh! (bonk!) | Aww. (up is easier. It's told you)
+d.drown: Blub! (no! UP! Up is THAT way!) | Ba! (breathe! Like this! ...It doesn't, but like THIS!)
+d.fire: Hot! HOT! HOT! | Fffff! (it's blowing on you. That's a solar wind. Sorry)
+d.cactus: Ow! (that's for you. It's saying it for you) | Nnn! (bad plant!)
+d.lava: NNNN! OUT! OUT! | WAAA! (hot, HOT, HOT!)
+[pets]
+pt.new: OOOH! {pet}! BA! ({pet}'s bigger than it is! It's in love!) | Goo! Goo! ({pet}! In its HOUSE!)
+pt.name: Ba! (that's {name}. It said "ba." It meant {name}) | {name}! (it nearly said it! It said "{name}," nearly!)
+pt.names: Goo | Ba | Moon | Bibi | Num | Star | Wawa
+pt.day: Shhhh! ({name}'s asleep on it. It's still going round. So's {name}) | Hee hee! ({name} licked its star!)
+pt.gone: ...{name}? (it's looking in all of the cupboards) | (there's a new star in it. A small one. It's called it {name})
+[pranks]
+pr.eek: WAAAA! {other}! ...Hee! AGAIN! | EEP! (it swallowed a planet)
+pr.frame: Goo? (it's turned upside down, so it's right) | Ba! (it LIKES it like that)
+pr.back: Ba? (it's trying to see it, and it keeps going round) | Hee! (there's a sign on it! It's keeping it!)
+pr.hey: {other}! Hee hee! (it's pointing. It's laughing too much to point) | Ba! ({other}'s got a TAIL!)
+pr.copy: Hee! {other}! ({other}'s going round and round and round! That's IT! That's how you DO it!) | Ba? (another one?)
+pr.snow: Brrr! {other}! ...AGAIN! | Pfff! (it's a snowball with a star on)
+pr.did: Hee hee hee! (it was it! It can't keep it in!) | Ba! (it's hiding. It's put a cushion on its head. The cushion's laughing)
+pr.fake: (there's a grown-up sort of page in its book. It's in {other}'s writing. It says "I SMELL") | (it's drawn a mustache on it)
+pr.cross: (it's scribbled on {other}. Then it's drawn a heart on the scribble) | (a drawing: {other}, and a big, black crayon hole)
+pr.pay: Hee hee! {other}! BONK! (even!) | Ba! (gotcha! It's kissed {other}, straight after)
+jk.off: Aww. | Nnn! (MORE!)
+[room_life]
+ac.snack: Num num num num num. | Num! (there were six cookies. It can only count to one, and that's how many there are)
+ac.read: Ba. Ba. Ba. (it's reading it out loud) | Oooh! (moo-cow! It's on the page with the moo-cow!)
+ac.tea: Glug. ...Bleh. ...Glug. | Ooh! (it's got a cup! Just like the big ones!)
+ac.fit: Hup! ...Hup! ...Hwaaah. | Hnnng! (it's lifting the red planet. It's the lightest one)
+ac.dance: Wiggle wiggle wiggle! | WEEE! (it only knows the one dance. It's very good at it)
+ac.loaf: Mmmmmm. | Goo... (it's looking at its own arm go by. There it is. There it is again)
+ac.train: Grrr! Hah! ...Ba! (it got the pillow!) | Pew! Pew! PEW!
+ac.fart: Pbbbbbbt. ...HEE HEE HEE HEE! | (a very small gas giant)
+jk.play: Oooh! Ba! (it's going ROUND!) | Doo doo DOO doo!
+jk.love: WEEEEE! (THIS one! THIS ONE!) | Ba ba ba BA ba! (it knows all of the words)
+jk.hate: Nnn! (it's put its planets over where its ears would be) | Pbbbt!
+bd.fight: Nnn! {other}! MINE! (it said "mai") | WAAA! ...Okay. (it's getting in with {other})
+bd.floor: Goo. (it's under the bed. It's cozy. It's its cave) | Ba! (camping!)
+v.same: SAME! {other}! SAME! | Ba! (two! TWO of them!)
+v.got: BA! (look at {thing}! LOOK AT IT!) | Oooh. ({thing}. It's petting {thing})
+bx.mine: Ooooh?! (is it its BIRTHDAY?!) | Ba! (somebody put a THING in its thing!)
+sh.ad: Ba? (up? It can't reach. It can fly. It's forgotten) | Oooh. (shinies, all in a row)
+sn.in: Ba? (hello? Anybody? ...Cookie?) | Shhhh! (it's sneaking about in {other}'s. It's knocked over a lamp)
+sn.out: Hee hee! (it's left a sticky print on {other}'s door) | Buh-bye, {other}'s room!
+gp.hello: {you}! BA! (it's kept {you} the middle. That's where the sun goes) | WEEE! (everybody's HERE!)
+gp.tale: Ba ba ba, goo, and ba! And BOOM! And... num. (everybody claps) | Bwoooo... (it's a long one. It starts before there were tables)
+gp.gos: Shhhh! {who}! Ba ba ba! HEE! (it's told everybody) | Oooooh! ({who}? REALLY?)
+[rooms]
+r.move: BA?! (its OWN room?!) ...WEEEEEE! | Oooh! (it's putting its pebbles out. All of them)
+r.home: BA! BA! BA! (you're HOME!) | WEEE! (it's come down the hall like a hockey puck)
+r.better: Oooh! (what's THAT?! That's NEW!) | Ba! (it likes it! It's licked it!)
+r.top: OOOOOOH. (it's stopped spinning. It never stops spinning) | Mmmm. (it's got everything. It's got EVERYTHING)
+r.bed: Hwaaah. Ba? (where's its beddy?) | Nnn. (it's asleep in a drawer)
+r.light: Ba! (there's something in the dark! ...It's its own planet) | Nnn. (it's on night-light duty, all by itself)
+r.open: Brrr! (there's a hole! There's OUTSIDE in here!) | Ba? (one of its pebbles rolled out)
+r.fav: {thing}? Ba? (it's holding its arms out, the size of a {thing}) | Goo! ({thing}! {thing}! {thing}!)
+r.decor: Oooh. (it's pretty! It's PRETTY in here!) | Ba! (it did some of it. The jam)
+r.visit: {other}! BA! (it came by itself! It's a big galaxy!) | Oooh! (it's having a look at all {other}'s things. With its mouth)
+r.host: {other}! WEEE! (it's got a VISITOR!) | Num? (it's giving {other} a cookie. It's a bit wet)
+r.steal: Waaa! ({item}! Where's its {item}?!) | Ba? (it's looking for {item}. It's looking at you)
+r.back: BA! {item}! (it's kissing it) | Goo goo goo! ({item}! {item} came HOME!)
+[screen]
+gl.on: Oooh! ...Oooh? (big. Little. Big. Little) | Ba! (it's a professor!)
+gl.sun: Ba? (night-night already?) | Heh. (it's cool now)
+[shadows]
+ds.me: Nnn?! (it's got no stars! Somebody took all its STARS!) | GRRR! (there's one of it already!)
+ds.won: (it's put a star down where it was. So that it's got one) | Ba! (all gone! Buh-bye!)
+hu.see: Grrr! (bad men! With a JAR! It doesn't go in JARS!) | Nnn! (it's behind you. It's between your feet. It's in your bag)
+hu.won: PBBBBBT! | Ba! (it's sitting on one of them)
+[sightsee]
+g.up: OOOH! Shiny! (it can see its face! Hi, face!) | Bonk! Bonk! (it's a drum!)
+g.down: Uh-oh. (hole) | Aww. (it's put its red planet over the hole)
+g.first: Ba! (you've got a SHELL! Like a turtle!) | Oooh!
+g.same: Ba! (new one! It's licked it) | Oooh! (is it THURSDAY?)
+g.bare: Hee hee! (belly!) | Brrr? (you cold? It'll sit on you)
+g.cold: Brrr! Ba! (put it ON!) | Mmmf! (it's being a scarf)
+s.pyramid: Ooooh! (big triangle!) | Ba? (who's in the box? Hello? HELLO?)
+s.jungle: Ooh ooh! Ah ah! | Ba! (monkey! ...No? Vine)
+s.monument: Bloop bloop! | Oooh! (fishy castle!)
+s.mansion: Boo! ...Boo? (it's gone round every room) | Nnn. (it doesn't like the ones with no faces)
+s.stronghold: Oooh. (it can feel something big, under here, and it's HUMMING) | Ba! (books! So many moo-cows!)
+s.city: Shhhhh. | (it's turned its stars down to one)
+s.trial: DING! Ba! DING! | Oooh! (it's a game! It's a GAME!)
+s.fortress: Hoooot. | Nnn! (bad campfires! Flying ones!)
+s.bastion: Oink! OINK! Hee! | Ooooh! (GOLD! No! It mustn't! ...Ooooh!)
+s.endcity: OOOH! (a tower! With a boat on!) | Ba! (up! Up! UP! UP!)
+s.outpost: Pbbbt! (at the tower) | Ba! (there's a big metal man in jail! Let him OUT!)
+s.wreck: Uh-oh! (it broke!) | Yo ho... goo!
+[slain]
+ds.slain: Oooooh. (that light! It went right up! It's going to be a STAR!) | Buh-bye. (it means it nicely) | Ba! (nobody's scared now. It's checked. It's checked everybody)
+ev.slain: BOOM! HEE HEE HEE! | Pbbbbt! (and that's for the JAR!) | Ba! (it's got a bolt! It's a planet now)
+[tempers]
+scold: NNNN! {other}! NO! (that's two words! It's so upset that it said two WORDS!) | Waaaa! ({other} hurt it!)
+oh: Waaa! | Nnn! (friend! FRIEND!)
+last: GRRRR! (it's gone white in the middle)
+[ties]
+ti.out: Hmph. {other}. (it's going round the other way, on purpose) | Nnn. (it's not showing {other} its pebbles)
+ti.sorry: {other}...? (it's brought its BEST pebble) | Goo? (it's got its head down. It's bumping {other}, very softly)
+ti.ok: WEEE! {other}! | Ba! (all better! It's kissed {other} on the ear)
+mo.tired: Hwaaah. Nnn. HWAAAH. | Waa. (it needs a nap. It does NOT need a nap)
+mo.buzz: WEEE! ({what}! It's still going!) | Ba! Ba! {what}! Ba!
+mo.cheer: {other}? Aww. (it's put blankie on {other}) | Hee! (it's making a face at {other}. That got a smile! It GOT one!)
+mo.ta: Mmmm. {other}. (it's leaning on them) | Ba! (all better! {other} did it!)
+nw.tell: {other}! {other}! Ba ba ba BA! | Shhh! {other}! (it's shouting it)
+nw.hear: OOOOOH! | Ba?! BA?!
+nw.you: Ba ba! ({news}! It's acting it out. You're the chair) | Hee hee! (it's heard! {news}!)
+nw.fix: Nnn! Nnn! (no no no! There were TWO of them!) | Ba. (it's shaking its planets. That's not right at all)
+ry.eat: NUM! {other}! NUM! (there's soup on the ceiling) | Mmmmm! (it's hugging the bowl. And {other})
+ry.wash: Bubbles! (it said "bubba." But BUBBLES!) | Wee! (it's put the plate on its ring. It's doing the drying by going round)
+pj.do: Bonk! Bonk! (it's helping {other} with the {project}!) | Ba! (it's holding the nail. It's lost the nail)
+pj.done: YAAAY! {other}! (the {project}! It's DONE! It's climbed on it!) | Oooh. (it's painted its own bit of the {project}. It's a circle)
+tr.eve: Shhhh! ({other}'s birthday! TOMORROW! SHHHH! It's told {other}) | Hee hee! (it's wrapped {other} a pebble)
+tr.mine: BA! (how old? ...It's holding up all its stars) | WEEEE! (four hundred million, and ONE!)
+tr.wish: Haaa ba ba baaaa! (it's singing it, for {other}! That's how it goes!) | {other}! Ba! (it blew out the candles. All of them. Everybody's. In the whole house)
+tr.chair: Nnn! ({other}'s! That's {other}'s chair!) | Ba! (it's sitting on it, to keep it for {other})
+tm.behind: EEP! BA! (behind! BEHIND!) | Uh-oh! UH-OH! (it's pointing! With everything!)
+tm.cover: NNNN! (leave {other} ALONE!) | GRRR! (it's put itself in the way of {other}'s one!)
+tm.good: YAAAY! {other}! (high five! It's used a planet!) | WEEEE! (us! US!)
+tm.gripe: Hey! {other}! (it got a boot in the spiral) | Nnn! ({other} had TWO! It only had ONE!)
+as.hint: Ba? (it's looking at you. It's got a wish. It's hiding it behind its back) | Goo... (it's thinking of something round. Or it might be a place)
+as.stop: Ba! (WAIT! A beetle!) | Oooh? (what's THAT? It's stopped. What IS it?)
+as.ta: Hee! (you waited! It's kissed you!) | Goo! (it's caught up. It's got a leaf for you)
+as.mem: Ba! ({wish}! It tells it to its planets, for a bedtime story) | Mmmm. {wish}. (its best day)
+[trance]
+w.off: Hee! (it goes back and forth! It's going back and forth with it! WEE!) | Ba! (the watch is in orbit now. That's not how it's meant to work)
+w.see: Shhhh. {other}'s night-night. | Ba? ({other}? ...Boop?)
+[tyrants]
+ty.crown: Nnnnn. (it wants up. It wants UP) | (it's stopped going round)
+ty.sov: ...Nnn? (that one was a somebody, once) | WAAAA! ...Grrr. GRRR! (it's crying, and it's coming with you anyway)
+[vistas]
+vs.fire: Hot! No no no! | Waaa! (the trees!)
+vs.lava: Oooh! HOT! ...Oooh! | Bloop! (it goes "bloop"!)
+vs.sea: OOOOOH! (BIG BATH!) | Bwoooosh! (it's doing the waves)
+vs.peak: UP! UP! WE'RE UP! | Ba! (it can see everybody! Hi, EVERYBODY!)
+vs.mount: Oooooh. (bigger than it! For now!) | Ba! (snow hat!)
+vs.cave: BA! ("ba...") HEE! | Oooh. (sparkly! There's a sky down here!)
+vs.falls: Pssshhhh! (it's telling it to hush) | WEEE! (the water's going "WEE!")
+c.wild: Ba! (hi! You live HERE?!) | Oooh! (it's found one! It found it ITSELF!)
+[week]
+wk.gift: Ba! (squares! Seven of them! It's put a sticker on each) | Goo! (it's drawn a face on Thursday)
+wk.on: BA! {what}! {what}! (it's been ready since breakfast) | WEEE! (it's {what} DAY!)
+sp.say: Blub blub! (it's in the bubbles. You can see its star) | Mmmmm. (somebody's rubbing its middle. It's gone all slow)
+mr.in: Ba! (oooh, a MESS! It's in it!) | Uh-oh. (it's found something with fur on, in {other}'s)
+mr.ow: Aww? (was it the jam?) | Buh-bye... (it's waving from the window)
+[zoomies]
+zo.run: WEEEEEEEEEEEEE! | Zoom! Ba! Zoom! Ba! ZOOM!
+zo.bed: BOING! Hee! BOING! Hee! | WEE! (it's bouncing. The bed's bouncing. Everything's bouncing)
+zo.puff: Hah... hah... goo. | (it's flat on its back, and still turning)
+zo.see: OOOH! {other}! WEEE! (wait for it! WAIT FOR IT!) | Ba! ({other}'s in ORBIT!)
+dn.on: Shhh. (nap) | Nnn. (it's got its blankie over its head)
+dn.you: Ba! (you? You can come in! You're not "people"!) | Goo. (it's lifted up a corner of the blankie)
+sc.teeth: Ah. (it's got two. They're VERY clean) | Pbbbt! (toothpaste, everywhere)
+sc.clean: SPLASH! Hee! SPLASH! | Bubba! (it's got a beard)
+bl.toss: Buh-bye, {item}! (it's waved till it's out of sight) | Nnn... okay. ({item}. Bye-bye)
+[concert]
+cs.watch: WEEE! Ba! WEEE! (it's going round over the stage, like a mirror ball) | Ba ba BA! (it's singing! It's nearly the right song!)
+cs.more: AGAH! (AGAIN! It nearly said it!) | Moooore! (that's a WORD! That's its first WORD!)
+[rows]
+tastes: like | fine | fine | glowstone sea_lantern end_rod cake amethyst bookshelf | snowball slime_ball cookie glowstone_dust ender_pearl sugar
+treats: cookie*6 sugar*8 snowball*8 slime_ball*4 | glowstone_dust*12 ender_pearl*2 bm:token*1
+furnish: glowstone sea_lantern end_rod cake purple_wool pink_wool blue_wool light_blue_wool | snowball slime_ball clock ender_pearl cookie | orb unpacked pool plant | wither fire burning_skull

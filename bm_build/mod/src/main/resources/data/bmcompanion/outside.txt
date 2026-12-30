@@ -246,3 +246,15 @@ ot.play: I never learned this one. We had a brick. ...No, the BRICK was the game
 ot.rest: Lying on grass. In the daytime. With nobody shouting. This is it. This is what it was FOR. | That cloud looks like a money bag. They all do. Every one.
 ot.wet: These boots are HANDMADE! ...(splash) ...Oh, hang the boots! | I've never been so undignified! AGAIN!
 ot.sick: I took a day off, and look what it GOT me. (sneeze) | A cold! From FUN! I knew there'd be a fee!
+@fract
+ot.go: (it goes out, and the garden's all different) | (it's looked at the sky, and opened up its wings to about half)
+ot.play: (it caught it! It's got it inside. It'll need a minute) | (it's lighting up where the ball's going to land)
+ot.rest: (it's lying across the grass, like a window that somebody took down) | (there's a rainbow on it, and a ladybug on that)
+ot.wet: (it's standing in the puddle, to be twice as tall) | (every drop that it shakes off's a different color)
+ot.sick: (it sneezes, and there's a small, sudden sunset) | (its light's gone fuzzy)
+@galax
+ot.go: OUT! (it said "out"! It nearly said "out"!) | WEEEE! (it's gone round the house twice)
+ot.play: Ba! (it's got the ball! The ball's a planet now!) | Hee! (throw it! No, throw it ROUND!)
+ot.rest: Goo... (there's a ladybug on it. It's got life!) | Mmmm. (grass)
+ot.wet: SPLOOSH! HEE! | Plip! (it's put the puddle in orbit. Now it's raining UP)
+ot.sick: Ah... ah... CHOO! (there's a new nebula on the wall) | Snff.

@@ -30,7 +30,7 @@ public final class Stomp {
 	private static final float[] BEAT = { 0f, 0.5f, 0.57f, 0.07f };                       // (corner to corner, the back one a shade after)
 	private static final float DOWN = 0.66f;                                                // (how much of a stride a foot's on the ground)
 	private static final class Two { float x, v; void to(float t, float w, float dt) { int n = Math.max(1, (int) Math.ceil(dt * 120)); float h = Math.min(dt, .2f) / n; for (int i = 0; i < n; i++) { v += ((t - x) * w * w - 2 * w * v) * h; x += v * h; } } void set(float t) { x = t; v = 0; } }
-	private static final class St { float key = -1, last = -1000, phase, yaw, turn, w, go, fly, sink, sinkV, puff, hangT = 1; double px, py, pz; boolean init; int grip; final Two big = new Two(), vx = new Two(), vy = new Two(), vz = new Two(), tn = new Two(); final boolean[] up = new boolean[4]; final Map<Integer, Transformation> out = new HashMap<>(); final Map<String, Vector3f> rest = new HashMap<>(), here = new HashMap<>();
+	private static final class St { float jaw; float key = -1, last = -1000, phase, yaw, turn, w, go, fly, sink, sinkV, puff, hangT = 1; double px, py, pz; boolean init; int grip; final Two big = new Two(), vx = new Two(), vy = new Two(), vz = new Two(), tn = new Two(); final boolean[] up = new boolean[4]; final Map<Integer, Transformation> out = new HashMap<>(); final Map<String, Vector3f> rest = new HashMap<>(), here = new HashMap<>();
 		final Quaternionf hang = new Quaternionf(), hangFrom = new Quaternionf(), all = new Quaternionf(), stunt = new Quaternionf(); float hoist; final float[] rise = new float[4]; final Vector3f allO = new Vector3f(), mid = new Vector3f(), bob = new Vector3f(); final Quaternionf rock = new Quaternionf(), legQ = new Quaternionf(); final Vector3f legO = new Vector3f(); float d = Grip.MID, dFrom = Grip.MID; }
 	private static final Map<Integer, St> ALL = new HashMap<>();
 
@@ -168,7 +168,7 @@ public final class Stomp {
 			if (mega && r.contains("chq") || mega && r.contains("medal")) tr.add(0, 13.5f * u, 2.4f * u);                          // (his medal: on his brow. It was behind his teeth, and it looked as if he was eating it)
 			if (mega && DBG && now % 200 < 1) System.out.println("STOMP " + part.keySet());
 			if (mega && r.equals("beam")) {                                                       // (his jaw, on its hinge)
-				float jw = (3 + 1.6f * breath + gk * 5 * Math.max(0, Mth.sin(2 * ph0 + 1)) + 44 * a.jaw) * D; Vector3f hg = new Vector3f(0, -4.6f * u, 7.6f * u); Quaternionf j = new Quaternionf().rotateX(jw); tr = j.transform(new Vector3f(n).sub(hg)).add(hg).sub(n); q0 = j; sc = size;
+				float jw = (3 + 1.6f * breath + gk * 5 * Math.max(0, Mth.sin(2 * ph0 + 1)) + 44 * a.jaw) * D; Vector3f hg = new Vector3f(0, -4.6f * u, 7.6f * u); s.jaw = jw; Quaternionf j = new Quaternionf().rotateX(jw); tr = j.transform(new Vector3f(n).sub(hg)).add(hg).sub(n); q0 = j; sc = size;
 			} else if (mega && r.equals("core")) { q0 = new Quaternionf().rotateY(now * .06f); tr = new Vector3f(0, .5f * u * Mth.sin(now * .08f), 0); sc = size; }
 			if (mega && gun) {
 				if (r.startsWith("bar")) continue; float side = r.endsWith("l") ? 1 : -1, tilt = -7 - 15 * a.guns + 2 * breath * side, kick = (g.equals("ax_barrage") || g.equals("ax_fire")) && el > (g.equals("ax_fire") ? -6 : 10) && el < cs.gTicks - 4 && ((int) (el / 3) % 2 == 0) == (side > 0) ? Math.max(0, 1 - (el % 3) / 2.4f) : g.equals("ax_sky") && (int) (now * .7f) % 2 == (side > 0 ? 0 : 1) ? .7f : 0; if (r.startsWith("fla") && kick < .55f) continue;
@@ -211,6 +211,8 @@ public final class Stomp {
 		s.puff += dt; if (s.puff > 0.05f) s.puff = 0; if (ALL.size() > 32) ALL.keySet().removeIf(k -> mc.level.getEntity(k) == null);
 	}
 	/** at: where it goes, from the turret's own middle, as if it stood on a floor; then the lot turned over, about its feet */
+	/** how far down Mega's jaw is just now (his medal hangs on it: ClientBodies) */
+	public static float jaw(Display bone) { for (St s : ALL.values()) if (s.out.containsKey(bone.getId())) return s.jaw; return 0; }
 	private static void put(St s, Display d, Transformation t, Vector3f at, Quaternionf q, Vector3f n, float sc, Vector3f feet, Quaternionf all, Vector3f allO, Vector3f stand) {
 		Vector3f p = all.transform(new Vector3f(at).sub(feet)).add(allO).add(stand).sub(n); Quaternionf o = new Quaternionf(all).mul(q); float w = ease(s.w);
 		if (!p.isFinite() || !Float.isFinite(o.x + o.y + o.z + o.w)) return;                 // (never a number the graphics card can't take)

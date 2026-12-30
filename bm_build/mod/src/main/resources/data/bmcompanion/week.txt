@@ -247,3 +247,15 @@ wk.on: It's {what}! I've had invitations ENGRAVED! | {what} tonight! I'd have pa
 sp.say: Cucumber on the eyes, gold on the toes, and NOBODY'S to talk about interest rates. | I used to do this for ladies at two coppers a foot. Sit DOWN, darling. It's my treat.
 mr.in: {other}, sweetie. I'll fetch the broom. I'll fetch MY broom. I still have it. | Has there been a RUN on the place, {other}?
 mr.ow: They left? Because of THAT? That's not mess! That's INVENTORY! | Fine! More cookies for ME! ...That's a lot of cookies.
+@fract
+wk.gift: (seven stripes, seven days. It's always thought so) | (it pours a different color on each day, and hands you the week)
+wk.on: (it's {what}! It's dressed for it. It's in {what} colors) | (it's flashing: {what}. {what}. {what})
+sp.say: (it's been polished, and it can't stop looking at everybody through itself) | (cucumber. It's put one over its eye. It's the wrong shape, and it's wonderful)
+mr.in: (it's come into {other}'s, and every speck of dust is showing. It's trying to dim) | ({other}'s room's got such good shadows)
+mr.ow: (they've gone. It puts a light in the window, in case they turn round) | (it looks round its own room, for what it was)
+@galax
+wk.gift: Ba! (squares! Seven of them! It's put a sticker on each) | Goo! (it's drawn a face on Thursday)
+wk.on: BA! {what}! {what}! (it's been ready since breakfast) | WEEE! (it's {what} DAY!)
+sp.say: Blub blub! (it's in the bubbles. You can see its star) | Mmmmm. (somebody's rubbing its middle. It's gone all slow)
+mr.in: Ba! (oooh, a MESS! It's in it!) | Uh-oh. (it's found something with fur on, in {other}'s)
+mr.ow: Aww? (was it the jam?) | Buh-bye... (it's waving from the window)

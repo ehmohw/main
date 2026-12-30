@@ -40,3 +40,5 @@ patch | decorated_pot stained_glass amethyst brick loom purple_wool yellow_wool 
 steve | crafting_table furnace chest oak_planks cobblestone torch red_bed grass_block | iron_pickaxe torch apple map compass wheat_seeds | creebet pigscene wanderer meditative | wither skull_and_roses
 allie | pink_wool pink_carpet white_wool yellow_wool pink_bed bell red_banner pink_stained_glass | cookie paper clock spyglass pink_tulip firework_rocket | match donkey_kong wanderer changing kebab | wither skull_and_roses wasteland
 vivi | purple_wool purple_carpet yellow_wool gold_block purple_bed clock yellow_banner lantern | gold_ingot clock emerald honey_bottle copper_ingot amethyst_shard | match wanderer aztec bust | wasteland creebet pool
+fract | stained_glass glass sea_lantern beacon end_rod amethyst quartz candle | prismarine_shard clock glowstone_dust amethyst_shard glass_pane | wanderer sunset_dense pond aztec | wither skull_and_roses burning_skull
+galax | glowstone sea_lantern end_rod cake purple_wool pink_wool blue_wool light_blue_wool | snowball slime_ball clock ender_pearl cookie | orb unpacked pool plant | wither fire burning_skull

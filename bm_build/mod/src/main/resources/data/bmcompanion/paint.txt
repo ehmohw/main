@@ -98,3 +98,7 @@ bk.thanks: {other}! A tribute from a grateful CITIZEN! It's still WARM! | {other
 @vivi
 og.easel: It's a landscape. I've put my name on the hill. And on the sky. | I need gold. Not yellow. If I'd wanted yellow, I'd have asked a child.
 bk.thanks: You kept me a slice, {other}? You could've had it, and you KEPT it? | {other}. It's the corner piece. That's the most valuable piece. Did you KNOW that?
+@fract
+bk.thanks: ({other}'s brought it cake! It lights the candle. There wasn't a candle) | (it's cut {other}'s cake so that everybody has a piece with a rose)
+@galax
+bk.thanks: {other}! NUM! (it's got its whole face in it) | Ba! Ba! ({other} made a CAKE!)

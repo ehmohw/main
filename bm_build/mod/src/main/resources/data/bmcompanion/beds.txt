@@ -205,3 +205,13 @@ bd.day: Napping at noon! That's real wealth, darling. | Go on. The sheets are si
 bd.eve: Take the good pillow. I've got six more good pillows. | You know what I love about beds? You can keep things under them.
 bd.late: Can't sleep? Count money. If you haven't any, count mine. | Hush. Listen to my heart. Tick, tick. I used to hate that sound. It's rather good company.
 bd.woke: This had better be a fire or a bargain. | Mmf. Take it. I've slept in a coal scuttle. I can sleep in a chair.
+@fract
+bd.day: (it draws the curtains, and then stands in front of them, so it isn't too dark) | (it puts a square of soft blue over your eyes)
+bd.eve: (it dims itself, one pane at a time, as somebody'd turn down lamps) | (it folds up at the end of the bed, like a screen)
+bd.late: (it throws slow stars across the ceiling, for you to count) | (one small light, by your hand. That's all it says)
+bd.woke: (it blinks, slides off the pillow, and leaves a warm patch) | (it offers you the side that isn't sharp)
+@galax
+bd.day: Shhhh. (it's turned itself down for you) | Goo... (it's going round over you, very slowly, like a thing over a crib)
+bd.eve: Hwaaah. (it's yawning, so you've got to) | Mmm. (it's tucked itself under your chin)
+bd.late: Shhhh. Shhhh. (it's humming. It's the same note that everything hums) | Ba. (night-night! It's put a star by your hand)
+bd.woke: Eep! (it was right there on your pillow, looking at you) | Ba! BA! (morning? MORNING?)

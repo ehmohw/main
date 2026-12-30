@@ -81,3 +81,7 @@ ac.on: oh sick, cosmetics | ty. does it have protection
 ac.on: A new gadget! What's it do? ...Look CUTE? Its power is CUTENESS! | Every hero needs an accessory! It's in the handbook! I wrote the handbook!
 @vivi
 ac.on: It suits me. Everything expensive does. | Is it one of a kind? Say yes. Lie to me.
+@fract
+ac.on: (it turns until it's caught the light, then holds quite still, so that you'll look) | (it looks at itself in one of its own pieces)
+@galax
+ac.on: Ooooh! (it spins, so everybody can see it from every side) | Ba! (it's showing it to the ringed planet)

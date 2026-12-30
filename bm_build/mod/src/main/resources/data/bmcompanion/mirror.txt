@@ -329,3 +329,19 @@ t.two: Two {other}s? It's a buy-one-get-one!
 o.new: {outfit}! Now you look like you've got a LAWYER! | Ooh, {outfit}! Spin for me. That's up nine points already.
 o.again: {outfit} again? Darling, the poor wear things twice. ...Don't you dare take it off, I like it.
 o.off: Back to basics. It's very... honest.
+@fract
+t.meet: (the two of them go round each other, and the light between them's something terrific) | (it's found that they broke in different places)
+t.re: (they've swapped a splinter each. It suits them both) | (it chimes, and the other one chimes a third above)
+t.frame: (a small window, of a small window) | (it's turned the little one to the sun)
+t.two: (there are two of {other}. It checks itself for cracks) | (it shines on both {other}s, to see if one's a reflection)
+o.new: ({outfit}! It goes round once, slowly, for everybody at the back) | (it's all new colors. It's looking at its own light, on the floor)
+o.again: ({outfit}, again. It hums) | (it settles into {outfit} like an evening)
+o.off: (it's gone back to all of its colors at once) | (plain glass. It stretches)
+@galax
+t.meet: BA?! ...BA!!! (there's TWO!) | Weeeee! (they're going round each other. They could do this for a billion years)
+t.re: Goo! ("Goo!" "Goo!" "Goo!" They understand each other perfectly) | Ba! (they swapped planets. They're swapping them back)
+t.frame: Oooh! (a little baby one!) | Ba? (come OUT!)
+t.two: {other}? ...{other}?! (it's hugged the one, and it's hugged the other one) | Uh-oh. (there's two of {other}. It only did one)
+o.new: Oooh! {outfit}! Ba! (look! LOOK! Look at it!) | WEEE! (new! It's {outfit}!)
+o.again: Ba! ({outfit}! It's its favorite! They're all its favorite) | Goo! (it remembers {outfit}! There's still jam on it)
+o.off: Wee! (it's in the nuddy) | Ba! (all its own stars again!)

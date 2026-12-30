@@ -78,7 +78,9 @@ public final class ClientBodies {
 		CompoundTag t = cd.copyTag();
 		if (!t.getBooleanOr("bmwear", false)) {
 			// (6.9, the owner: "Mega Axiom is still eating his regalia": his medal's made for the smaller one's chest, and that's the inside of the great one's mouth: so it hangs on his chin, out in front of it)
-			if (t.getStringOr("a", "").equals("bm.xjp_body") && boneOf(piece) instanceof Display.ItemDisplay q && ((net.blackmarket.companion.mixin.ItemDisplayAccess) q).bm$item().get(net.minecraft.core.component.DataComponents.ITEM_MODEL) instanceof net.minecraft.resources.Identifier m && m.getPath().startsWith("qx_")) { var out = new com.mojang.math.Transformation(new org.joml.Vector3f(0, CHIN_Y / 16, CHIN_Z / 16), null, null, null); return pt -> bone.get(pt).compose(out); }
+			if (t.getStringOr("a", "").equals("bm.xjp_body") && boneOf(piece) instanceof Display.ItemDisplay q && ((net.blackmarket.companion.mixin.ItemDisplayAccess) q).bm$item().get(net.minecraft.core.component.DataComponents.ITEM_MODEL) instanceof net.minecraft.resources.Identifier m && m.getPath().startsWith("qx_")) { return pt -> {
+				// (and it goes with the jaw. The owner: "moves with his upper teeth despite being mounted on his lower jaw": the same hinge, Stomp's)
+				var j = new org.joml.Quaternionf().rotateX(net.blackmarket.companion.life.Stomp.jaw(q)); var hinge = new org.joml.Vector3f(0, -4.6f / 16, 7.6f / 16); var at = j.transform(new org.joml.Vector3f(0, CHIN_Y / 16, CHIN_Z / 16).sub(hinge)).add(hinge); return bone.get(pt).compose(new com.mojang.math.Transformation(at, j, null, null)); }; }
 			return bone;
 		}
 		float s = t.getFloatOr("s", 1);

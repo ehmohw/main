@@ -286,3 +286,17 @@ copper_ingot: Spare Heart Part ~ It turns by itself, a little.
 clock: Somebody's Watch ~ It has somebody else's initials on it. She's never said whose.
 string: Boot Laces ~ Knotted in four places. She could buy the shop.
 glass_bottle: Perfume ~ "Eau de Interest." It's mostly violets.
+@fract
+glass_pane: The First Pane ~ It's older than windows.
+prismarine_shard: A Friend's Tooth ~ It isn't sure what it is. It keeps it anyway.
+quartz: Plain White ~ For when it's homesick.
+black_dye: A Little Dark ~ In a jar, with holes in the lid.
+candle: Practice ~ For being only one light at a time.
+glowstone_dust: Sweepings ~ It sheds.
+@galax
+snowball: Comet ~ It's not allowed to have it near the fire.
+slime_ball: Goo ~ That's what it's called. Goo.
+paper: A Drawing ~ It's the Gem of Creativity, holding it. It was very small.
+ender_pearl: The Marble ~ It mustn't swallow that. It's been told.
+feather: From the Big Winged One ~ It's as long as it is.
+yellow_wool: Blankie ~ Do not wash blankie.

@@ -125,3 +125,9 @@ ev.slain: And STAY down! ...It's staying down. Oh, good. | Heroes don't shake. T
 @vivi
 ds.slain: Whoever sent that light, I want them on RETAINER. ...I want to say thank you, I suppose. | It's gone. It's gone, it's gone. Don't look at me, I'm winding down.
 ev.slain: Terrible investment, being that tall. More to hit! | I was going to offer it money. I had the coin OUT. Don't tell anyone.
+@fract
+ds.slain: (the beam goes up, and it stands in it, with everything open) | (it's taken in the dark that was left. It isn't any darker) | (it's holding one black pane up to the light. It's going to be all right, in there)
+ev.slain: (the machine's dark. It puts out a hand of light to the little thing that's crawling off, and lets it go) | (every bolt of it's got a rainbow on) | (it dusts off its edges)
+@galax
+ds.slain: Oooooh. (that light! It went right up! It's going to be a STAR!) | Buh-bye. (it means it nicely) | Ba! (nobody's scared now. It's checked. It's checked everybody)
+ev.slain: BOOM! HEE HEE HEE! | Pbbbbt! (and that's for the JAR!) | Ba! (it's got a bolt! It's a planet now)

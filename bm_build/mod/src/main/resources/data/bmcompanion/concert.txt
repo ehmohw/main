@@ -143,3 +143,9 @@ cs.more: The people have spoken! Encore!
 @vivi
 cs.watch: I could've booked them. I could've OWNED this. Shh, I like this bit. | Free admission. I don't understand it. It's lovely. I don't understand it.
 cs.more: Again! I'll pay! I've never said that before!
+@fract
+cs.watch: (it's doing the lights. Nobody asked it to. It's doing ALL of the lights) | (it hums along, at the top of the glass)
+cs.more: (it flashes, on and off, on and off: again! Again!)
+@galax
+cs.watch: WEEE! Ba! WEEE! (it's going round over the stage, like a mirror ball) | Ba ba BA! (it's singing! It's nearly the right song!)
+cs.more: AGAH! (AGAIN! It nearly said it!) | Moooore! (that's a WORD! That's its first WORD!)

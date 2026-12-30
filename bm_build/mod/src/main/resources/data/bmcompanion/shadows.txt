@@ -204,3 +204,13 @@ ds.me: That's my coat! That's my FACE! ...It hasn't got the hat. It's an INFRING
 ds.won: It never even asked what I'd pay. | (she's got one hand on her heart. It's still ticking) Mine. Still mine.
 hu.see: Somebody's put a price on us, darling! Is it HIGH? It had better be HIGH! | You've been hired? By the DAY? Oh, sweetie, no. You always ask for half up front.
 hu.won: I've left them my card. | They were being underpaid. I could tell from the boots. I left them train fare. ...Don't look at me like that.
+@fract
+ds.me: (it's all the dark that it ever had, and none of the light. It opens its wings) | (it doesn't flinch. It's been carrying that one's brother, all this time)
+ds.won: (there's a shard of shadow on the ground. It picks it up, looks at it, and finds it a place) | (it's very bright, and it's quiet)
+hu.see: (they've brought a net. It's looking at the net, and it's nearly sorry for them) | (it flashes, right in their eyes)
+hu.won: (it's hung one of their arrows in the window) | (it goes round everybody, twice, and counts)
+@galax
+ds.me: Nnn?! (it's got no stars! Somebody took all its STARS!) | GRRR! (there's one of it already!)
+ds.won: (it's put a star down where it was. So that it's got one) | Ba! (all gone! Buh-bye!)
+hu.see: Grrr! (bad men! With a JAR! It doesn't go in JARS!) | Nnn! (it's behind you. It's between your feet. It's in your bag)
+hu.won: PBBBBBT! | Ba! (it's sitting on one of them)

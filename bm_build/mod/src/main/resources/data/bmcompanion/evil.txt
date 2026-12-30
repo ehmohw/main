@@ -98,3 +98,7 @@ ev.see: {other} is griefing | bro {other} just play normal
 ev.see: AHA! {other}! CAUGHT you! Mid-MONOLOGUE! ...Do you want to finish it? It was going really well! | Halt, {other}! ...Is that a trapdoor? Can I SEE it? I mean HALT!
 @vivi
 ev.see: {other}, sweetie, that's a TERRIBLE plan. Who's your investor? ...I'm not saying no. | Amateur hour, {other}. Where's the contract? You ALWAYS get it in a contract.
+@fract
+ev.see: (it shines on {other}'s hands, until {other} puts them behind their back) | (it shows {other} a small, black pane of itself, and shakes its head)
+@galax
+ev.see: {other}! Nnn! (it's shaking its planets at {other}) | Uh-oh. (it saw that. It's going to tell the Lightbringer)

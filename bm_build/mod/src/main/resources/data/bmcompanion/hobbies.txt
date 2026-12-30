@@ -365,3 +365,21 @@ gm.win: Pay up, darlings! ...It's buttons? We were playing for BUTTONS? Pay UP! 
 so.over: I've never been asked to one of these. I've brought my own sheets. And a guard. The guard's a doll. | Do we do hair? I heard that there's hair. I've got a budget.
 wl.hang: {what}. In a gold frame. You'd have used STRING, I expect. | I've hung {what} where the light hits it. That's where the safe was going to go.
 wl.look: {what}. I've had it valued. The man said "sentimental." I had him say it again. | I look at {what} more than I look at the gold. I'm seeing somebody about it.
+@fract
+hb: stained glass | light_blue_stained_glass_pane=A Small Sky | magenta_stained_glass_pane=Dusk, the Good Bit | yellow_stained_glass_pane=Yesterday
+hb.do: (it holds two pieces together until they agree) | (it's melting sand with a look)
+hb.done: ({piece}! It hangs it up, stands behind it, and shines) | (it's turned {piece} toward your chair)
+gm.play: (it holds its cards inside itself. Everybody can see them) | (it plays a queen, on a small red carpet of light)
+gm.win: (a sunrise, over the whole table) | (it bows to each of the others, one at a time)
+so.over: (it's brought its own dark, to sleep in) | (it folds up at {other}'s place, like a card on a mantelpiece)
+wl.hang: (it's framed {what} in seven colors) | (it burned {what} onto the wall, very lightly, with a sunbeam)
+wl.look: (it goes by {what}, and slows down) | (it's shining on {what} again)
+@galax
+hb: collecting pebbles | iron_nugget=A Moon | slime_ball=A Green One | snowball=Definitely a Comet
+hb.do: Ba! (pebble!) ...Ba! (PEBBLE!) | Goo. (that one's a planet. That one's a planet. That one's a button)
+hb.done: BA! (it's {piece}! It's found it an orbit!) | Oooh. ({piece}. It's shown it to everybody twice)
+gm.play: Ba! (it's eaten the ace) | Goo. (it's got four cards, and they're all going round)
+gm.win: WEEEE! (it doesn't know what it won) | Ba! BA! (it's showing everybody its cards. It was showing them already)
+so.over: Ba! Ba! (it's brought its blankie to {other}'s!) | Hwaaah. (it's asleep on {other} already)
+wl.hang: Ba! ({what}! Up! UP!) | Goo! (it's stuck {what} to the wall with jam)
+wl.look: Oooh. ({what}! It's kissed it) | Ba! (that's you! In {what}! That's YOU!)

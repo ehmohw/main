@@ -328,3 +328,19 @@ di.think: What do you give the girl who has everything? She never says. She does
 di.list: ACQUIRE / a mountain / a smaller mountain, to put next to it / whatever Emma's got | THINGS THAT CAN'T BE BOUGHT / (this page is blank. It's been rubbed out a lot)
 di.verse: Copper for the kettle, / silver for the spoon, / gold for the girl / who's going to own the moon.
 di.ps: P.S. I'm not lonely. I'm exclusive. | P.S. The penny's still there. I checked. I checked twice. | P.S. If you're reading this, that's twelve gold.
+@fract
+di.day: (a page of light and dark squares. If you squint, it's today) | (one long streak of gold, all across the page. It was a good day)
+di.you: (your outline, pricked out in tiny holes. Hold the page up: it shines) | (it's put {you} in the middle of the page, and colored everything else toward you)
+di.other: ({other}, in three shards. It's a very good likeness) | (a big shape and a little shape. The little one's holding the light)
+di.think: (a white square. A black square. A crack between them, and it's drawn that part with the most care) | (the page has been folded into a window)
+di.list: (seven stripes, and a check beside each) | (five small windows. There's somebody in every one)
+di.verse: (four lines of color. You can almost hum it) | (a circle, a break in it, light coming out of the break)
+di.ps: (one black splinter's pressed in the fold, like a flower) | (in the corner, very small, there's an eye. It's winking)
+@galax
+di.day: (a crayon spiral. Another crayon spiral. The sun, with legs) | (it's drawn all over both pages, and the table)
+di.you: (a stick person, with a spiral on its head. That's {you}. That's it) | (it's put a sticker by {you}. It's its best sticker)
+di.other: ({other}, in orange crayon, with nine arms) | (a big heart, and "{other}" in somebody else's writing, underneath)
+di.think: (it's drawn a very big dark page. In the corner, there's one yellow dot, and it's smiling) | (three circles. One's got a ring. It's gone over the ring a lot)
+di.list: (five blobs. Somebody's helped: SUN, MOON, CAT, MOON, MOON) | (a drawing of a cookie. It's got a bite out of it. So's the page)
+di.verse: (BA BA GOO / BA BA MOON / BA BA GOO / BA BA SPOON. The Gem of Creativity wrote it down for it) | (a tune, in dots. They're stars. They really are)
+di.ps: (a jammy planet print) | (it's glued in a bit of glitter. It isn't glitter. It's still warm)

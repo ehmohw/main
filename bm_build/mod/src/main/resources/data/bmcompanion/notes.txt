@@ -368,3 +368,21 @@ o.room: I've left nobody guarding my room. I'm in PAIN. | I miss my locks.
 o.thanks: That {thing} you gave me. I haven't put a price on it. I just thought you ought to know.
 o.want: I saw {thing}, and I thought about you buying it for me. It's only a daydream. A detailed one.
 r.treat: There's {thing} in the chest. For YOU. I left it before I could stop myself. | {thing}. It's yours. Quick, take it. TAKE it!
+@fract
+n.open: (the book opens, and it's pages and pages of color. The first one's been turned to a lot) | (it's cut a small window in the cover)
+n.thanks: ({thing}, drawn in light, seven times, once in each color) | (a page that's warm. {thing}'s in the middle of it)
+n.wish: ({thing}. It's drawn it with a frame round it, and the frame's empty) | (it's pressed the shape of {thing} into the page)
+n.egg: (hold this page up to the sun: there's a whole face in it, and it's laughing) | (a tiny black pane, taped down. There's a star in it, if you wait) | (somebody else's drawing: a spiky thing, and a stone. It's written under it, "sorry")
+o.room: (it shows you its own window, at home, and the light that comes in) | (it's thinking about its room. There's a patch of that floor on this one)
+o.thanks: (it shows you {thing}, just as it is at home, with the sun on it) | (it's gone {thing}-colored, thinking of it)
+o.want: (it makes a shape in the air. It's a bit like {thing}. It looks at you) | (there's a dark place at home, just the size of {thing}. It shows you)
+r.treat: (there's a light on over the chest. It wants you to look: {thing}) | (it's put {thing} away for you, and it's no good at secrets. It's glowing through the lid)
+@galax
+n.open: (crayon spirals, on every page. Somebody's written on the front: GALAX-WEE, HIS OR HER OR ITS BOOK) | (there's a cookie in it, for a bookmark)
+n.thanks: ({thing}, in purple crayon. It's got a face. It's smiling. There's a heart on it) | ({thing}! {thing}! {thing}! It's drawn it eleven times)
+n.wish: (a drawing that might be {thing}. There's an arrow. There are nine arrows) | ({thing}, with a big, sad face next to it)
+n.egg: (a jammy smear. If you hold it up to the light, it's exactly the Pleiades) | (someone's written, very neatly: "It said 'mama' today. I drew this so I'd remember." There's a heart, in pixels) | (a list, in gold ink: Feed. Wind. Do not let it collapse. Sing)
+o.room: Ba? (home? It's got a bed. It wants you to know that it's got a BED) | Goo. (it misses blankie)
+o.thanks: Ba! ({thing}! It's got a {thing}! At HOME!) | Oooh. (it's thinking about {thing})
+o.want: Ba? ({thing}? In a shop? In a tree? Anywhere?) | (it's made a {thing}, out of stars. It's not the same)
+r.treat: Hee hee! (there's {thing}! In the chest! It's a secret! It's told everybody!) | Ba! (for you! {thing}! It only licked it a bit)

@@ -197,3 +197,15 @@ cf.jitter: MY HEART'S RUNNING AT DOUBLE TIME! LITERALLY! I CAN HEAR THE GEARS! |
 cf.crash: ...markets... closed... | (she's asleep, upright, with one hand on her purse)
 al.try: A drop of gold, a drop of ambition. How hard can it be? | If it turns lead into gold I'll be INSUFFERABLE. Stand back.
 al.boom: That's coming out of somebody's wages! ...I'm the only one here.
+@fract
+cf.brew: (the coffee drips through three colors of light on its way to the cup) | (it heats the water by looking at it)
+cf.sip: (it stirs the cup, and watches the light go round in it. That's how it has it) | (it breathes in the steam, and fogs up)
+cf.offer: (a mug drifts over to you with a small sunrise in it)
+al.try: (it puts in a drop of violet. Then, after thinking, all of the violet) | (it's holding two bottles up to its eye at once)
+al.boom: (it's in forty places. It gathers itself up, and looks at the ceiling) | (a ring of smoke goes through the hole in its middle)
+@galax
+cf.brew: Blub blub blub! (it's doing the coffee's voice) | Oooh! (it's gone round the pot four times)
+cf.sip: Bleh! BLEH! (its whole face) | Num? ...WIWIWIWI! (somebody shouldn't have let it try that)
+cf.offer: Ba! (a cup for you! There's about half of it left)
+al.try: Goo! And goo! And GOO! (in it goes) | Hee hee. (it's stirring it with an arm)
+al.boom: BOOM! HEE HEE HEE! (it's upside down) | ...Bwuh. (three planets, going round in three directions)

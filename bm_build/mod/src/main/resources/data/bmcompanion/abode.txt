@@ -174,3 +174,11 @@ sc.cook: I had a chef. I had three. Now I've got an egg. We're negotiating. | On
 sc.lift: One. Two. A lady carries her own gold, darling. | This is a coin purse, and I can do this all day.
 sz.grow: MORE floor! I don't even need it! That's the best kind! | Now my echo has somewhere to live.
 sz.shrink: You've cut my square footage. I'll remember it so SWEETLY. | Smaller. Warmer. ...I grew up in a boiler closet, you know. I know how to do small.
+@fract
+sc.cook: (it holds a carrot up to a beam of itself until it's done. It's done on one side) | (it looks into the pot. The soup's seven colors now)
+sz.grow: (its wings go all the way out, for the first time in here) | (it sends a little light to every new corner, so none of them feels left out)
+sz.shrink: (it folds its wings, one pane at a time, and it fits) | (the whole room's full of color now. There isn't room for anything else)
+@galax
+sc.cook: Num num! (it's put a small sun under the pan) | Goo? (it's stirring the soup by spinning near it)
+sz.grow: Bwoooo! (it goes round the whole room, and it takes much longer than it used to) | Wee! (more room! It gets a bit bigger, on purpose)
+sz.shrink: Eep! (it bonks one arm on each wall) | Mmmmf. (snug. It's pulled its planets in)

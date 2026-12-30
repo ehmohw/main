@@ -125,3 +125,9 @@ fl.vorn: Okay! Bigger villain than I packed for! Up, up and AWAY! | This isn't r
 @vivi
 fl.dread: I pay people to die for me! Where ARE they?! I'm leaving! | You can't take it with you, so I'm NOT GOING!
 fl.vorn: That suit's worth more than I am. That's never HAPPENED before! Out of my way! | I'll buy one! I'll buy a bigger one! LATER!
+@fract
+fl.dread: (its light goes out like a blown candle, and there's a tinkling, going away) | (it knows that dark, and it isn't strong enough yet. It touches your hand, and it's gone)
+fl.vorn: (it goes edge on, and thinner, and then there's only a glint, a long way off) | (it folds itself down to a line, and the line slips away)
+@galax
+fl.dread: Nnnn! NNNN! (it wants to go HOME!) (and it folds up as small as a marble, and it's gone) | WAAAA! (too dark! Wrong dark!)
+fl.vorn: EEP! (it knows what those are! It's seen the inside of their jars!) (pop) | Nnn! Buh-bye! BUH-BYE!

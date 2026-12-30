@@ -360,3 +360,23 @@ sc.hair: Curl. Pin. Curl. Pin. There's eleven, and there's a knife in one of the
 sh.cream: Ladies used to have me do THEIRS. This is mine. This is all for me.
 sc.lotion: Soft hands. You'd never know. ...Nobody's ever going to know.
 bl.toss: Out with the {item}! I kept it nine years, in case! | It's only a {item}. I can let it go. I can. Give me a minute.
+@fract
+zo.run: (it's a comet! It's going round the room, and so's the room!) | (whoosh. There's a rainbow where it was)
+zo.bed: (boing. Tinkle. Boing. Tinkle) | (it's spinning, over the bed, like a dropped coin)
+zo.puff: (it's lying in pieces, on the rug, very happy) | (its light's coming in puffs)
+zo.see: ({other}'s going round and round! It's lighting the track) | (it's scoring {other}, on the wall. Nine. NINE)
+dn.on: (it's shut its shutters, for a bit) | (there's a dark pane, hung in the door: later)
+dn.you: (not you. The shutter opens, about as wide as you are) | (it lets you in, and there's only the one lamp)
+sc.teeth: (it's brushing its points. All of them) | (it's got a splinter for each brush, or the other way round)
+sc.clean: (it washes every pane, front and back, and then it has to do them again) | (soap bubbles! It's surrounded by relations)
+bl.toss: (it lets go of {item}, and shines after it as it goes) | (out goes {item}. It keeps the light that it had)
+@galax
+zo.run: WEEEEEEEEEEEEE! | Zoom! Ba! Zoom! Ba! ZOOM!
+zo.bed: BOING! Hee! BOING! Hee! | WEE! (it's bouncing. The bed's bouncing. Everything's bouncing)
+zo.puff: Hah... hah... goo. | (it's flat on its back, and still turning)
+zo.see: OOOH! {other}! WEEE! (wait for it! WAIT FOR IT!) | Ba! ({other}'s in ORBIT!)
+dn.on: Shhh. (nap) | Nnn. (it's got its blankie over its head)
+dn.you: Ba! (you? You can come in! You're not "people"!) | Goo. (it's lifted up a corner of the blankie)
+sc.teeth: Ah. (it's got two. They're VERY clean) | Pbbbt! (toothpaste, everywhere)
+sc.clean: SPLASH! Hee! SPLASH! | Bubba! (it's got a beard)
+bl.toss: Buh-bye, {item}! (it's waved till it's out of sight) | Nnn... okay. ({item}. Bye-bye)

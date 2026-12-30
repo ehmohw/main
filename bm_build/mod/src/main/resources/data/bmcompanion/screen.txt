@@ -123,3 +123,9 @@ gl.sun: Undercover! (she's walked into a pole) So far undercover that I can't SE
 @vivi
 gl.on: Now I can read the small print! I WROTE the small print! | I look like I'm about to turn down your loan. I love it.
 gl.sun: So nobody can see what I'm looking at. (it's your purse) | The future's so bright, I've taken out a patent.
+@fract
+gl.on: (glass, on glass. It thinks that this is the funniest thing it's ever seen) | (everything's got an edge, now. It likes an edge)
+gl.sun: (it's wearing them, and nobody else needs to) | (it's cut itself down to one color. It's very cool)
+@galax
+gl.on: Oooh! ...Oooh? (big. Little. Big. Little) | Ba! (it's a professor!)
+gl.sun: Ba? (night-night already?) | Heh. (it's cool now)

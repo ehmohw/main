@@ -539,3 +539,29 @@ kn.who: State your business and your net worth! ...Oh, it's YOU. Come in, come i
 kn.barge: I could have been counting! NAKED counting! With no GLOVES on!
 dc.broke: That was a {thing}. It was MINE. I'm not cross. I'm just going to write it down. | You broke my {thing}? Darling. Sweetie. Lamb. RUN.
 dc.back: My {thing}! You put it back. People don't. They really don't, you know.
+@fract
+dy.morn: (it opens like a shutter, and there's the day) | (seven stripes of light on the floor. It moves them so they start at your feet)
+dy.bed: (it closes, petal by petal, and leaves one ajar) | (its wings come round it, and the light in them goes down)
+dy.rain: (it's gone to the window to help) | (each drop that runs down it has the whole room in it)
+sk.ill: (it's flickering, and one petal's on the floor) | (its colors are all in the wrong order)
+sk.soup: (it holds the bowl up close until it's steamed over. It looks better already) | (its light comes up, the color of broth)
+st.story: (it throws it on the wall, in shapes: a light; a stone; a great many lights) | (two shadows, walking. One's you. It's gotten your walk just right)
+st.snack: (it sets the plate between you, in a patch of sun that isn't from outside) | (it cuts yours into a star)
+st.quiet: (it hangs beside you, and turns, about as fast as the day does) | (one feather of light across your shoulders)
+kn.who: (the crack under the door goes gold, then green: come in) | (the door's opened by a single beam)
+kn.barge: (it shatters. Neatly. It's back together before the door's stopped swinging) | (it's blinked every eye that it's got, which is one)
+dc.broke: (it's gathering up the bits of {thing}. It holds two of them together, and looks at you, and it isn't cross) | (it shines on where {thing} was)
+dc.back: ({thing}! It throws every color that it has at it) | (it puts {thing} straight, by about a hair)
+@galax
+dy.morn: BA! (sun's up! It's introduced itself) | Hwaaah. Goo! (it's been up since four)
+dy.bed: Nnn! (not sleepy! Not slee...) | Buh-bye, buh-bye, buh-bye. (it says it to every toy)
+dy.rain: Plip! Plip! Hee! (it's catching them on its planets) | Oooh. (it rained on the wet one. It's a bit wetter)
+sk.ill: Achoo! (a star fell out) | Snrrrf. (it's gone green. It's not that sort of galaxy)
+sk.soup: Num. ...Num. ...Ba! (better!) | Mmmm. (warm middle. Warm arms. Warm planets)
+st.story: Ba! Ba ba goo. Bwoo! BOOM! ...Ba. (it's the story of how it was born. There's a boom in it) | Goo... (it's telling you what each of the stars is called. They're all called "goo")
+st.snack: Num! (it's fed you a crumb) | Ba? (half for you. It licked it first)
+st.quiet: ...goo. (it's in your lap, turning, very slowly) | Mmmmm. (it hums. You can feel it in your teeth)
+kn.who: BA?! (who's THERE?!) | Goo! (that means "come in." So does everything else)
+kn.barge: EEP! (it's knocked over every one of its planets) | Ba! (it wasn't doing anything! There's jam on it)
+dc.broke: Uh-oh. Uh-oh. (it's looking at the {thing}. It's looking at you) | Waaa! ({thing}!)
+dc.back: BA! ({thing}! It's hugging {thing}!) | Ooooh! (good as new! It licked it, to check)

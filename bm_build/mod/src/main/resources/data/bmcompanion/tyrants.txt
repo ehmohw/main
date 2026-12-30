@@ -125,3 +125,9 @@ ty.sov: I can't- my legs won't- come ON, Avenger, people are WATCHING! | That's 
 @vivi
 ty.crown: Nobody has EVER looked at this and thought of buying it. Including me. | My heart's skipping. It's clockwork. It isn't supposed to be able to.
 ty.sov: Name a price! ANY price! ...It doesn't want money. What do you MEAN, it doesn't want MONEY?! | I came from nothing. I know what nothing looks like. THAT'S IT, STANDING UP!
+@fract
+ty.crown: (it goes by with its light down low. Whatever's in there knew it, when it was whole) | (its black pieces have all turned to face the door)
+ty.sov: (it opens. All the way. It's never opened all the way) | (that's what it might have been. It isn't. It shows it so)
+@galax
+ty.crown: Nnnnn. (it wants up. It wants UP) | (it's stopped going round)
+ty.sov: ...Nnn? (that one was a somebody, once) | WAAAA! ...Grrr. GRRR! (it's crying, and it's coming with you anyway)

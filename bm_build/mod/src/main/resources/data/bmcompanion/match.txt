@@ -81,3 +81,7 @@ mt.on: matching skins lets go | same team
 mt.on: We've got the same SIGNAL! | Now nobody can tell which of us is the sidekick! It's BOTH! We're both the sidekick!
 @vivi
 mt.on: We match! You're branded! In a NICE way! | Now everybody'll know who you belong with. I mean, to. I mean... it's a very pretty hat, isn't it?
+@fract
+mt.on: (it looks at the glass at your collar, and it goes the same color, all over) | (you've got a piece of it, and it's got a gap there, and it's never been prouder of a gap)
+@galax
+mt.on: BA! (you've got one! You've got one like IT!) | Oooh! (it's spinning, and yours is spinning! WEE!)

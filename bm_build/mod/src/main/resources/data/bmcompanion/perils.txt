@@ -411,3 +411,23 @@ d.drown: UP! Kick! I did NOT approve this! | You can't be liquid ALL the time, d
 d.fire: You're on FIRE! Put it OUT! You're not even INSURED! | Roll! In the DIRT! I don't care what it costs, ROLL!
 d.cactus: That plant's got a better lawyer than you have. | Ooh. Pointed. I like it. Not on you.
 d.lava: NO! Get OUT of there! Leave the things! LEAVE THEM! They're only THINGS! | (she's shaking) I've watched things go into a furnace. Don't. Not you.
+@fract
+k.1: (every pane of it stops, at once) | (it's put its light out)
+k.2: (it's holding a black petal in front of you) | (its eye's as wide as it goes)
+k.3: (it points at the way out, with the smallest light you've ever seen) | (it's got a wing round you, and it's moving you along)
+k.4: (it blazes! It wants it to look over HERE) | (it's thrown a light down the far tunnel, to draw it off. Now it's pulling at you)
+d.fall: (it lays a soft light where it hurts) | (it caught your hat)
+d.drown: (it's lit the way up. Up! That way!) | (it's shaking the water off you, a drop at a time)
+d.fire: (it drew the fire into itself. It's warm now, and you're not burning) | (it goes blue all over, and leans on you)
+d.cactus: (it's picking them out, with two splinters, very neatly) | (it knows about sharp things. It's sorry)
+d.lava: (it goes white, right through, till you're out) | (that light's not the good sort. It pushes you back from it)
+@galax
+k.1: Eep. (it said "goo," and the floor said "AAAA") | Shhh! (to the floor)
+k.2: Nnn. Nnn. (it's put a planet in its own mouth) | (it's gone very little)
+k.3: Buh-bye? (please? Buh-bye?) | (it's pulling you by the sleeve, with everything that it's got)
+k.4: WAAAAA! (it's BIG! It's a big, BIG one!) | Buh-bye! BUH-BYE! BUH-BYE!
+d.fall: Uh-oh! (bonk!) | Aww. (up is easier. It's told you)
+d.drown: Blub! (no! UP! Up is THAT way!) | Ba! (breathe! Like this! ...It doesn't, but like THIS!)
+d.fire: Hot! HOT! HOT! | Fffff! (it's blowing on you. That's a solar wind. Sorry)
+d.cactus: Ow! (that's for you. It's saying it for you) | Nnn! (bad plant!)
+d.lava: NNNN! OUT! OUT! | WAAA! (hot, HOT, HOT!)

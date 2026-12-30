@@ -199,3 +199,9 @@ w.see: {other}'s been MIND-CONTROLLED! Snap out of it! ...{They're} smiling. {Th
 @vivi
 w.off: It tried to pay me with my own watch. | I don't take ORDERS. ...What did I sign? Did I SIGN anything?
 w.see: Look at {other}. Somebody could sell {them} ANYTHING. ...I'm only noticing. | {other}'s gone all soft. {They're} not even guarding {their} pockets. Oh, honey.
+@fract
+w.off: (it's looking at the watch, and the watch is looking at it, and it isn't sure which of them's swinging) | (it's caught the gleam off it, and it bends it round, politely, to one side)
+w.see: ({other}'s light's gone somewhere else. It shines on them, till they blink) | (it hangs very close to {other}, and waits)
+@galax
+w.off: Hee! (it goes back and forth! It's going back and forth with it! WEE!) | Ba! (the watch is in orbit now. That's not how it's meant to work)
+w.see: Shhhh. {other}'s night-night. | Ba? ({other}? ...Boop?)

@@ -1018,3 +1018,31 @@ r.visit: {other}! I was just passing. In my best hat. With a bottle. | What a sw
 r.host: Come in, {other}! Sit! Not there, that's an antique! Not there, either! ...Oh, sit ANYWHERE. | {other}! A guest! I've got NINE kinds of cookie! I've been waiting for somebody to have nine kinds of cookie WITH!
 r.steal: Put that back. Sweetly, now. While I'm still smiling. | That's MY {item}. I KNOW where everything is. I know where every single thing IS. | You only had to ask for {item}. ...I'd have said no. But you only had to ASK.
 r.back: My {item}. (she's counted it. It's one thing. She counted it twice) | You brought {item} BACK. Nobody audits you, and you just... brought it back.
+@fract
+r.move: (a window of its own! It means the other sort. It IS the other sort. It's so happy) | (it goes into each corner, and leaves a color there)
+r.home: (you're home, and the whole house goes gold) | (it's facing the door, wide open)
+r.better: (it's found the new thing, straight away. It's shining on it) | (this is better. It chimes about it)
+r.top: (it can't find one thing to move. It looks for quite a while) | (it's perfect. It puts one small black pane on the sill, so that it isn't)
+r.bed: (it wants somewhere to fold up. It shows you: a long shape, soft in the middle) | (it's sleeping on a nail)
+r.light: (it's doing all of the lighting in here itself) | (dark. It's a bit much, even for the black ones)
+r.open: (there's a hole in the wall, and it's a bit too much like its own) | (its light's running out, at that side)
+r.fav: (it's lit up a spot on the floor. It's just the size of {thing}) | ({thing}! It draws it for you, and then it hugs the drawing)
+r.decor: (it goes round and round in here, and every way that it looks is nice) | (whoever did this knows about light)
+r.visit: (it's come to see {other}, and brought the sun) | (it goes along {other}'s shelves, and makes each thing a small shadow)
+r.host: ({other}'s come! It puts its best color on) | (it pats the good chair, with a sunbeam, for {other})
+r.steal: (there's a gap where its {item} was. It's shining through it, at you) | (it's drawn its {item}, and an arrow, and you)
+r.back: (its {item}! It's right back in its patch of sun) | (it lights up {item}, then you. It's forgiven)
+@galax
+r.move: BA?! (its OWN room?!) ...WEEEEEE! | Oooh! (it's putting its pebbles out. All of them)
+r.home: BA! BA! BA! (you're HOME!) | WEEE! (it's come down the hall like a hockey puck)
+r.better: Oooh! (what's THAT?! That's NEW!) | Ba! (it likes it! It's licked it!)
+r.top: OOOOOOH. (it's stopped spinning. It never stops spinning) | Mmmm. (it's got everything. It's got EVERYTHING)
+r.bed: Hwaaah. Ba? (where's its beddy?) | Nnn. (it's asleep in a drawer)
+r.light: Ba! (there's something in the dark! ...It's its own planet) | Nnn. (it's on night-light duty, all by itself)
+r.open: Brrr! (there's a hole! There's OUTSIDE in here!) | Ba? (one of its pebbles rolled out)
+r.fav: {thing}? Ba? (it's holding its arms out, the size of a {thing}) | Goo! ({thing}! {thing}! {thing}!)
+r.decor: Oooh. (it's pretty! It's PRETTY in here!) | Ba! (it did some of it. The jam)
+r.visit: {other}! BA! (it came by itself! It's a big galaxy!) | Oooh! (it's having a look at all {other}'s things. With its mouth)
+r.host: {other}! WEEE! (it's got a VISITOR!) | Num? (it's giving {other} a cookie. It's a bit wet)
+r.steal: Waaa! ({item}! Where's its {item}?!) | Ba? (it's looking for {item}. It's looking at you)
+r.back: BA! {item}! (it's kissing it) | Goo goo goo! ({item}! {item} came HOME!)

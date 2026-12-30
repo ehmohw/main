@@ -178,3 +178,13 @@ wear leather_chestplate#5a2a5e: The Boardroom Coat ~ There's a pocket in it for 
 wear leather_helmet#3a2418: Her Old Work Cap ~ She says it came with the stand.
 show gold_ingot: The First Bar ~ She sleeps better if she can see it.
 show paper: A Deed ~ It's to a boiler room. She's never let anybody clean it.
+@fract
+wear leather_chestplate#d0e8ff: The Dust Sheet ~ For days when it doesn't feel like shining.
+wear leather_helmet#f4f0ff: A Lampshade ~ A present. It's a joke, and it gets it.
+show glass_pane: Self-Portrait ~ You can see the room through it.
+show amethyst_shard: A Thank-You ~ From the one that broke it. Neither of them talks about it.
+@galax
+wear leather_chestplate#ff9ad4: A Onesie ~ It hasn't got the legs for it. Or the arms.
+wear leather_helmet#4a62f0: A Bonnet ~ The Lightbringer knitted it. It took a century.
+show ender_pearl: The Marble ~ Still not for swallowing.
+show clock: It Goes Round! ~ So does it!

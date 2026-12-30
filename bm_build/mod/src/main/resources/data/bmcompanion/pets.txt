@@ -277,3 +277,15 @@ pt.name: I'm calling you {name}. It's in the will. | {name}! From now on you wan
 pt.names: Dividend | Penny | Ducat | Mister Moneybags | Farthing | Collateral | Sterling
 pt.day: I've put {name} on the payroll. Vice president. | {name} was on my good chair. I moved to the bad chair.
 pt.gone: I'd have paid anything. You know that? I stood there with my purse open, and {name}... they don't TAKE it. | {name}'s collar's in the vault. The front of the vault. In front of everything.
+@fract
+pt.new: (there's {pet}, in its light! It's holding very still, so as not to scare it) | ({pet}'s chasing the spots on the floor. It moves them. It's lost, already: it's in love)
+pt.name: (it shows {name} to you, in every color that it's got. That's how it says {name}) | (it's written it on the floor, in light, letter by letter: {name})
+pt.names: Glint | Dusk | Shard | Violet | Noon | Ember | Pane
+pt.day: ({name}'s asleep in the warm patch. It's not going to move all day) | (it's teaching {name} to chase the red one, not the blue one)
+pt.gone: (there's a warm patch on the floor. It keeps putting it back where {name} was) | (one small, steady light. It hasn't let it out since {name})
+@galax
+pt.new: OOOH! {pet}! BA! ({pet}'s bigger than it is! It's in love!) | Goo! Goo! ({pet}! In its HOUSE!)
+pt.name: Ba! (that's {name}. It said "ba." It meant {name}) | {name}! (it nearly said it! It said "{name}," nearly!)
+pt.names: Goo | Ba | Moon | Bibi | Num | Star | Wawa
+pt.day: Shhhh! ({name}'s asleep on it. It's still going round. So's {name}) | Hee hee! ({name} licked its star!)
+pt.gone: ...{name}? (it's looking in all of the cupboards) | (there's a new star in it. A small one. It's called it {name})

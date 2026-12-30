@@ -489,3 +489,27 @@ tk.good: What TALENT! Who represents you? | You've earned it. That's the only wa
 tk.not: He's holding out for more. I respect that SO much. | No? Well played. We'll talk again Thursday.
 tk.treat: Wages, {other}. Paid the same day. Always pay them the same day. | There, {other}. Don't tell anybody that I do this for free.
 tk.belly: Oh, {other}. Look at you. No assets at all, and happy as a CLAM. | (she's looked both ways, taken off one glove, and is scratching {other}'s belly)
+@fract
+pf.go: (a pillow goes by on a beam of light, very fast) | (it's armed. It's got eight petals, and there's a pillow in each)
+pf.hit: (it's scored a hit on {other}, and it lights them up, so that everybody sees) | (feathers, in every color. {other}'s covered)
+pf.win: (it's draped itself over the lamp, in triumph) | (it takes a bow with a pillow on its head)
+gh.tell: (it does it all in shadows. There's a house. There's a window. ...There's something in the window) | (it puts out the candle. Then it makes a very small, red light, a long way off)
+gh.hear: (all of its panes are chattering) | (it's hidden in its own wings, with the eye out)
+gh.up: (it's left every light on that it has) | (it isn't scared. It's only checking behind the door again)
+tk.ask: (it shows {other} a picture of {trick}, on the floor, with arrows) | (it draws {trick} in the air for {other}, and dangles a treat of light)
+tk.good: (a rainbow, just for {other}!) | (it rings all the bells it has, for {other})
+tk.not: (it does it itself, to show {other}. It isn't very good at it, either) | (it dims, then it pats {other} with a sunbeam)
+tk.treat: (it floats a treat over to {other}, like a small moon) | ({other} gets the crunchy one)
+tk.belly: (a warm patch, right on the belly) | (it's tickling them with the end of a rainbow)
+@galax
+pf.go: Hup! (that pillow's in orbit now. Look out) | WEEE! BONK!
+pf.hit: Hee hee! {other}! BONK! | Ba! (it's got {other}! It's got {other} AGAIN!)
+pf.win: YAAAY! (it's in the pillowcase) | Grrr! (it's the WINNER! ...Hwaaah)
+gh.tell: Boo. ...Boo. ...BOO! (that's the whole of it. It's a good one) | Ooooooh. (that's the ghost.) Ba! (that's the man.) Buh-bye! (that's the end of the man)
+gh.hear: Nnn! (it's under the blanket. The blanket's glowing) | Eep! ...Goo? (what happened to the MAN?)
+gh.up: Ba? (you up? It's up) | Nnn. (it's looked under the bed. It was dark. It's usually fine with dark)
+tk.ask: {other}! Ba! (it's showing them {trick}. It's rolling) | Goo? ({trick}? {trick}? It's got a cookie!)
+tk.good: YAAAY! {other}! | Ba! (GOOD {other}! It ate the cookie)
+tk.not: Aww. (it pats {other}. It can't, either) | Hee! ({other} licked it!)
+tk.treat: Num! (one for {other}! One for it! One for {other}!) | Ba! (it's dropped it. {other} doesn't mind)
+tk.belly: Hee hee hee! (it's bouncing on the belly) | Goo! (sooooft)

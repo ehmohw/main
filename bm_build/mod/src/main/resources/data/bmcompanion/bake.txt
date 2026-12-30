@@ -169,3 +169,9 @@ bk.egg: Twelve eggs. A dozen. I still count them twice.
 bk.wait: Watching a thing get more valuable. It's my whole personality.
 bk.burnt: Burnt ones were free, darling. I LIKE the burnt ones. Give it here.
 bk.done: Gold leaf on top. Don't argue. It tastes like winning. | One for you. One for me. And one I'm going to hide, because I always do.
+@fract
+bk.wait: (it holds a warm patch of light on the oven door, to help) | (it's counting. Every few seconds one petal turns)
+bk.done: (it cuts the cake with the thinnest edge that it has. Nobody's ever seen slices so even) | (it puts a rainbow on top. It's not frosting. It's just a rainbow)
+@galax
+bk.wait: Num? ...Num? ...NUM? (it's got its face on the oven door) | Goo goo. (it's singing to the dough, to help it get big)
+bk.done: NUM NUM NUM! (there was a cookie. There's a very small dark place now, and no cookie) | Ooooh! (it's put its ringed planet beside the cake. Same!)

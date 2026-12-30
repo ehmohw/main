@@ -116,3 +116,9 @@ y.left: Go, go! I'll run underneath and look COOL! | I'll catch you if you fall!
 @vivi
 y.up: Hold me TIGHTER! I'm wearing eleven pounds of jewelry! | Emma, sweetie, if you drop me, I'll be so charming about it. In court.
 y.left: Off she goes. Without a ticket. Without so much as a TOLL. | Fine! I've got a parasol! I can float DOWN any time I like!
+@fract
+y.up: (from below, it looks like Emma's flying a stained-glass kite) | (Emma's all colors. She's laughing. It's going to remember that)
+y.left: (it puts a light on the ground where they'll come down) | (it goes up on its own, beside them)
+@galax
+y.up: WEEEEEE! (Emma's got it! It's a galaxy on an airplane!) | Hee hee hee! (it's helping! It's pulling up!)
+y.left: Buh-bye! Buh-bye! (it's waving a planet) | Ba! (it's following, underneath, in case)

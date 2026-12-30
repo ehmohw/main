@@ -40,3 +40,5 @@ patch | fine | fine | castle | decorated_pot anvil loom grindstone stained_glass
 steve | fine | fine | dig | crafting_table furnace chest torch bed oak grass_block | bread cooked_beef torch oak_sapling apple coal
 allie | hate | hate | castle | bell pink_wool banner cake jukebox painting | pink_dye paper cookie feather string pink_tulip
 vivi | hate | fine | castle | gold_block copper_block clock bell chest purple_wool glowstone jukebox | gold_ingot gold_nugget copper_ingot honey_bottle amethyst_shard glow_berries
+fract | like | fine | ice | stained_glass sea_lantern beacon end_rod amethyst glass | glass_pane prismarine_shard quartz glowstone_dust candle amethyst_shard
+galax | like | fine | fine | glowstone sea_lantern end_rod cake amethyst bookshelf | snowball slime_ball cookie glowstone_dust ender_pearl sugar

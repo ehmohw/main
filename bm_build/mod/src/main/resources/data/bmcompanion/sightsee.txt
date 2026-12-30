@@ -780,3 +780,41 @@ s.bastion: Pigs who'll drop everything for one gold bar. Finally. My PEOPLE.
 s.endcity: Penthouses! ALL of it's penthouses!
 s.outpost: Four men and a crossbow. That's not a business, that's a hobby. | They've got a banner. I'd have gone with a logo.
 s.wreck: Lost with all hands. (she's got her own hand on the coin) ...And cargo. Let's look at the cargo.
+@fract
+g.up: (you've gone all over shine! It's found somebody to play with) | (it's checking its reflection in your chest)
+g.down: (it shows you the crack in that one. It's an expert) | (it holds a splinter over the hole)
+g.first: (now you've got an outside, too) | (it taps it. Tink. It approves)
+g.same: (it's trying to match you. Give it a second. There) | (new! It throws it all on the wall)
+g.bare: (it goes round to the windy side of you) | (it's put a wing out in front)
+g.cold: (it's sending you all of the warm end of the rainbow) | (a patch of red light, on your hands)
+s.pyramid: (it's found the shaft where the sun comes in, once a year. It does it for you now) | (gold, and dark, and a door that nobody was meant to open. It waits by it)
+s.jungle: (green light, all the way down. It holds quite still in it) | (it's shone on the lever. It thinks you should know)
+s.monument: (it goes right through the water like a church window) | (all that glass, and nobody home but eyes)
+s.mansion: (it's opening the curtains. All of them. It's got strong feelings on this) | (there's a room in here with no windows at all. It won't go in)
+s.stronghold: (there's a window here! The only one. It goes up to it, and lays its light against it) | (that frame's empty. It knows where that goes)
+s.city: (it goes down the streets, and lights each lamp as it passes. Nobody's there to see) | (very, very softly)
+s.trial: (everything in here comes back after it breaks. It's taking notes) | (it spins with the spawner, for a while)
+s.fortress: (red, and black, and red. It does its own floor in blue) | (it's bending the blazes' fire round you)
+s.bastion: (gold! It's put it all on the ceiling. The piglins have stopped to look) | (a crack in the wall, with gold behind it. It understands that)
+s.endcity: (purple glass. It goes straight up to it, like somebody at a station) | (there's a ship in the sky. Its eye's on that)
+s.outpost: (it's shining on the cage. It looks at you) | (it puts out their banner, with one hot dot)
+s.wreck: (it's lit up the whole of the hull, from inside. It's nearly sailing) | (green light, and a bed that somebody made)
+@galax
+g.up: OOOH! Shiny! (it can see its face! Hi, face!) | Bonk! Bonk! (it's a drum!)
+g.down: Uh-oh. (hole) | Aww. (it's put its red planet over the hole)
+g.first: Ba! (you've got a SHELL! Like a turtle!) | Oooh!
+g.same: Ba! (new one! It's licked it) | Oooh! (is it THURSDAY?)
+g.bare: Hee hee! (belly!) | Brrr? (you cold? It'll sit on you)
+g.cold: Brrr! Ba! (put it ON!) | Mmmf! (it's being a scarf)
+s.pyramid: Ooooh! (big triangle!) | Ba? (who's in the box? Hello? HELLO?)
+s.jungle: Ooh ooh! Ah ah! | Ba! (monkey! ...No? Vine)
+s.monument: Bloop bloop! | Oooh! (fishy castle!)
+s.mansion: Boo! ...Boo? (it's gone round every room) | Nnn. (it doesn't like the ones with no faces)
+s.stronghold: Oooh. (it can feel something big, under here, and it's HUMMING) | Ba! (books! So many moo-cows!)
+s.city: Shhhhh. | (it's turned its stars down to one)
+s.trial: DING! Ba! DING! | Oooh! (it's a game! It's a GAME!)
+s.fortress: Hoooot. | Nnn! (bad campfires! Flying ones!)
+s.bastion: Oink! OINK! Hee! | Ooooh! (GOLD! No! It mustn't! ...Ooooh!)
+s.endcity: OOOH! (a tower! With a boat on!) | Ba! (up! Up! UP! UP!)
+s.outpost: Pbbbt! (at the tower) | Ba! (there's a big metal man in jail! Let him OUT!)
+s.wreck: Uh-oh! (it broke!) | Yo ho... goo!

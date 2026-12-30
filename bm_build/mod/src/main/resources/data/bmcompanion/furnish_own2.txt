@@ -158,3 +158,11 @@ keep emerald: A Kid's Allowance ~ "For being my favorite." She'd never spend it.
 wear diamond_chestplate+gold/spire: The Takeover Suit ~ Worn once. The company's gone.
 show clock: The Spare Movement ~ It's for her heart. It keeps very good time.
 keep copper_ingot: Wages ~ One week's, from when she was eight. She never picked it up. She went back and bought it.
+@fract
+wear chainmail_chestplate+quartz/flow: Someone's Mail ~ It was dark for so long, wherever this was. It's made it a window seat.
+show clock: It Was There ~ It's kind about it.
+keep ink_sac: The Other Half ~ It keeps it in the sun.
+@galax
+wear leather_chestplate#ffd84a: The Bee Costume ~ For the one time. It cried when it had to come off.
+show paper: Its First Drawing ~ It's a circle. It's a very good circle.
+keep feather: A Very Long Feather ~ It sleeps on the soft end.

@@ -223,3 +223,13 @@ c.cold: Nobody that I know is ever going to be cold again. That's not a kindness
 c.hot: I'm melting! I'm fourteen-carat, darling, I'll be a PUDDLE! | Shade costs nothing. (click goes the parasol) This shade cost nine hundred. | You'd be amazed at what I'd pay for a peach.
 c.shore: Buy beach. They're not making any more of it. ...That one's a wave. It IS making more of it. | I'm sunbathing. I'm an asset, APPRECIATING.
 c.near: Whose is that? Is anybody USING it? | I had one of those. I had TWO of those. | It's got good bones, that. I'd put a door on it, and charge.
+@fract
+c.cold: (frost! It's got a pattern on every pane, and it holds each one out for you) | (it's ringing, higher than usual)
+c.hot: (its edges have gone soft. It's a little like candle wax) | (it's sending all the heat out behind it, in one thin beam. There's a bush on fire)
+c.shore: (sea glass! It picks it up, puts it back, and picks it up) | (it writes on the wet sand with a sunbeam, and the sea reads it)
+c.near: (it goes past it twice, to see itself go past) | (it's lit it from behind. That's better)
+@galax
+c.cold: Brrrr! Hee! (its breath's got snowflakes in) | Oooh! (cold's normal! It's cold where it's FROM!)
+c.hot: Hoooot. (it's lying on its back) | Pfff. (it's fanning itself with an arm)
+c.shore: OOOH! (there's more sand than STARS! ...Is there?) | Wee! (it made the tide come in. It didn't mean to)
+c.near: Ba! (its favorite! It's gone round it) | Oooh. (that. It likes that)

@@ -324,3 +324,15 @@ x.wf: {other}, I know that fire. It's what you burn when you've run out of coal.
 z.eth: (she's stopped talking. She has never, ever wanted anything so much) ...How much?
 z.wf: Somebody's whole grudge, in one stone. I've got one of those. Mine ticks. | It's warm. That's how it gets you.
 z.gem: {gem}! Oh, you BEAUTY. I'm not touching. My hands are behind my back. I've got one eye shut.
+@fract
+x.eth: ({other}'s lit up, and it's matching the color, to keep them company) | (it goes round {other} once, slowly, like somebody in a gallery)
+x.wf: (the cold fire goes through it, and comes out very nearly white) | (it holds its black pieces nearer {other}. They understand each other)
+z.eth: (it leans toward it. They were the same thing once, or next door to it) | (every pane of it goes that color)
+z.wf: (it dims, for whoever's that was) | (it puts a light on either side of it, and backs away)
+z.gem: (it bows to {gem}. One broken thing to another) | (it throws {gem}'s light on the wall, and stands looking at it)
+@galax
+x.eth: Ooooooh. {other}! (it's got its arms out to {other}) | Ba! ({other}'s all sparkly! Same! SAME!)
+x.wf: Brrr. (it's gone round to {other}'s warm side. There isn't one) | {other}? ...Ba? (is that still {other}?)
+z.eth: Oooooh! (it's going round it. Everybody's got to have a sun) | Ba! (star! STAR!)
+z.wf: Aww. (it pats it. It's cold) | Nnn. (somebody's sad in there)
+z.gem: {gem}! BA! (it's kissing it) | Goo! ({gem}'s like its mama! A bit!)
