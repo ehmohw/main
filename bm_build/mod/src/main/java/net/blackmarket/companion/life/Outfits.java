@@ -36,7 +36,7 @@ public final class Outfits {
 	private static final Map<String, String> NAME = new HashMap<>(Map.of("sp", "Spring", "su", "Summer", "au", "Autumn", "wi", "Winter", "ho", "Lounging", "ne", "Nether", "en", "End", "hl", "Hollow", "he", "Heist", "cv", "Caving"));
 	static { NAME.putAll(Map.of("rt", "Retro Hero", "rp", "Adventuring Party", "gz", "Ghost Maze", "g4", "Four-Shade")); NAME.put("re", "Regal"); NAME.putAll(Map.of("lu", "Lucky", "bl", "Blood Moon", "do", "Donadian", "vo", "Vorn", "dr", "Dread", "hy", "Holy", "ws", "Western", "hw", "Spooky", "sc", "Sculk", "ar", "Aurora")); NAME.putAll(Map.of("ex", "Explorer", "ro", "Royal", "qu", "Queen's Gown", "pd", "Plague Doctor", "st", "Steampunk", "pi", "Pirate", "mu", "Mushroom", "kw", "KillerWatt", "at", "Athletic", "co", "Cool")); NAME.putAll(Map.of("xm", "Christmas", "ea", "Easter", "tg", "Thanksgiving", "va", "Valentine's", "ha", "Halloween")); }
 	/** 5.2: where you find the ones that are everybody's at once; the rest are found by whoever's there with you (place) */
-	static final Map<String, String> HOW = Map.ofEntries(Map.entry("rt", "Travel with the Glitch"), Map.entry("rp", "Travel with the Glitch"), Map.entry("gz", "Travel with the Glitch"), Map.entry("g4", "Travel with the Glitch"), Map.entry("lu", "Live through a Lucky Night"), Map.entry("bl", "Live through a Blood Moon"), Map.entry("do", "Visit an ally Mothership"), Map.entry("vo", "Board a Vorn Dreadnought"), Map.entry("dr", "Visit the Undercrown"), Map.entry("hy", "Defeat the Dread Sovereign"));
+	static final Map<String, String> HOW = Map.ofEntries(Map.entry("rt", "Travel with the Gameboy"), Map.entry("rp", "Travel with the Gameboy"), Map.entry("gz", "Travel with the Gameboy"), Map.entry("g4", "Travel with the Gameboy"), Map.entry("lu", "Live through a Lucky Night"), Map.entry("bl", "Live through a Blood Moon"), Map.entry("do", "Visit an ally Mothership"), Map.entry("vo", "Board a Vorn Dreadnought"), Map.entry("dr", "Visit the Undercrown"), Map.entry("hy", "Defeat the Dread Sovereign"));
 	private static final Map<String, String> PRE = Map.of("emma", "em", "celi", "ce", "ava", "av", "pearlq", "pq", "leo", "le", "cecil", "cec2", "demo", "dm");
 	private static final Map<TamableAnimal, String> WORN = new WeakHashMap<>();
 	private record Want(String s, int since) {}
@@ -117,8 +117,8 @@ public final class Outfits {
 		st.owner.sendOverlayMessage(net.minecraft.network.chat.Component.literal("New outfit for " + st.r.name + ": " + name(s) + "!  It's in the Wardrobe.").withColor(0xFFE08A));
 		Life.particles(st.f, "minecraft:wax_on", 14); Life.at(st.owner, "playsound minecraft:block.amethyst_block.chime player @s ~ ~ ~ 1 1.2");
 	}
-	/** the Glitch is out with you too, and near it */
-	private static boolean glitch(Life.S st) { for (Life.S x : Life.STATES.values()) if (x.r.key.equals("glitch") && x.owner == st.owner && !x.f.isRemoved() && !x.f.entityTags().contains(Rooms.PET) && x.f.level() == st.f.level() && x.f.distanceTo(st.f) < 28) return true; return false; }
+	/** (6.1, the owner: "the Gameboy should trigger the unlock ... not the glitch") the Gameboy is out with you too, and near it */
+	private static boolean glitch(Life.S st) { for (Life.S x : Life.STATES.values()) if (x.r.key.equals("gameboy") && x.owner == st.owner && !x.f.isRemoved() && !x.f.entityTags().contains(Rooms.PET) && x.f.level() == st.f.level() && x.f.distanceTo(st.f) < 28) return true; return false; }
 	/** (HomeWear) no helmet with a suit */
 	static boolean bareheaded(TamableAnimal f) { String s = WORN.getOrDefault(f, ""); return (s.equals("he") || s.equals("sp") || s.equals("lu") || s.equals("ex")) && !Pajamas.on(f); }
 	/** (Accessories) there's something on its head already: a cowboy hat, a crown, that mask */

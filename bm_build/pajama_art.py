@@ -241,8 +241,23 @@ def dennis(A):
     return n
 
 
+def democratus(A):
+    """(6.1, the owner: "the great bald plague of 2026 :("): long white hair, swept back off his brow, over his ears, and tied at the nape"""
+    n = 0
+    for f in glob.glob(A + 'models/item/relax_dm_head*.json'):
+        m = json.load(open(f)); t = lambda e: next(iter(e['faces'].values()))['texture']; els = [e for e in m['elements'] if t(e) != '#dm_hair']
+        def h(a, b, rot=None):
+            w, v, d = (min(12, b[i] - a[i]) for i in range(3)); e = {'from': a, 'to': b, 'faces': {q: {'uv': [2, 2, round(2 + x, 2), round(2 + y, 2)], 'texture': '#dm_hair'} for q, (x, y) in {'up': (w, d), 'down': (w, d), 'north': (w, v), 'south': (w, v), 'east': (d, v), 'west': (d, v)}.items()}}
+            if rot: e['rotation'] = {'angle': rot[1], 'axis': rot[0], 'origin': rot[2]}
+            return e
+        els += [h([4.3, 13.7, 4.7], [11.7, 15.5, 11.8]), h([4.9, 15.4, 5.3], [11.1, 16.2, 11.4]), h([4.25, 9.4, 7.0], [4.9, 13.9, 11.7]), h([11.1, 9.4, 7.0], [11.75, 13.9, 11.7]), h([4.4, 8.0, 11.1], [11.6, 14.6, 12.0]), h([5.1, 5.6, 11.3], [10.9, 8.2, 12.1]), h([6.7, 3.2, 11.6], [9.3, 5.8, 12.5]),
+                h([4.5, 14.1, 4.1], [7.4, 15.7, 6.4], ('x', 22.5, [6, 15, 4.6])), h([7.0, 14.4, 3.9], [9.7, 16.1, 6.4], ('x', 22.5, [8, 15, 4.6])), h([9.4, 14.1, 4.1], [11.5, 15.6, 6.2], ('x', 22.5, [10, 15, 4.6])), h([4.3, 11.6, 4.5], [4.85, 14.0, 7.2]), h([11.15, 11.6, 4.5], [11.7, 14.0, 7.2])]
+        m['elements'] = els; json.dump(m, open(f, 'w'), separators=(',', ':')); n += 1
+    return n
+
+
 def apply(root):
-    A = root + '/assets/bm/'; n = 0; bareheaded(A); dennis(A)
+    A = root + '/assets/bm/'; n = 0; bareheaded(A); dennis(A); democratus(A)
     for f in glob.glob(A + 'items/*.json') + glob.glob(A + 'models/item/*.json'):      # (what an older one of these made)
         if re.match(r'(pj_|pjl_|acc_pajamas_|acc_nightcap_|acc_pjcoat_)', os.path.basename(f)): os.remove(f)
     disp = {'gui': {'rotation': [18, 210, 0], 'scale': [.85] * 3}, 'ground': {'scale': [.45] * 3, 'translation': [0, 3, 0]}, 'fixed': {'rotation': [0, 180, 0], 'scale': [.85] * 3}}

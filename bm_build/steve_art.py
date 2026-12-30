@@ -87,9 +87,14 @@ def skins():
     return d
 
 
+def mine(name):
+    """(6.1) a skin the owner gave: an old sheet, 64 by 32, on a square one"""
+    im = Image.open(os.path.join(HERE, 'vendor', name)).convert('RGBA'); q = Image.new('RGBA', (64, 64)); q.paste(im, (0, 0)); return lefts(q)
+
+
 def sheets():
     st = jar('entity/player/wide/steve.png')
-    return {'': st, '_red': shirt(st, (200, 60, 50), (70, 60, 60)), '_grn': shirt(st, (90, 170, 70), (90, 70, 50)), '_blk': shirt(st, (62, 62, 74), (40, 40, 46)), '_sh': shirt(st, (244, 214, 96), (250, 250, 250)), **{'_s' + k: v for k, v in skins().items()}}
+    return {'': st, '_red': shirt(st, (200, 60, 50), (70, 60, 60)), '_grn': shirt(st, (90, 170, 70), (90, 70, 50)), '_blk': shirt(st, (62, 62, 74), (40, 40, 46)), '_sh': mine('steve_shiny_owner.png'), **{'_s' + k: v for k, v in skins().items()}}
 
 
 SH = sheets()

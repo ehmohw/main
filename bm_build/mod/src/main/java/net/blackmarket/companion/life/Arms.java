@@ -123,7 +123,7 @@ public final class Arms {
 		save();
 	}
 
-	private static final class At { long day = -1; boolean want, up; int next; Spot spot; Props.Prop p; Interaction hit; TamableAnimal f; }
+	private static final class At { long day = -1; boolean want, up; int next; Spot spot; Props.Prop p, p2; Interaction hit; TamableAnimal f; }
 	/** kind 0: on a shelf, 1: on the wall, 2: against it. cells: what it's in front of (or on); side: the way it faces, out from the wall */
 	private record Spot(int kind, List<BlockPos> cells, Direction side) {}
 	private static final Map<Rooms.Live, At> ALL = new HashMap<>();
@@ -152,7 +152,7 @@ public final class Arms {
 		return live(lv, l, st, near);
 	}
 	static void stopping() { save(); ALL.values().forEach(Arms::down); ALL.clear(); }
-	private static void down(At a) { if (a.p != null) a.p.discard(); a.p = null; if (a.hit != null && !a.hit.isRemoved()) a.hit.discard(); a.hit = null; a.spot = null; a.up = false; }
+	private static void down(At a) { if (a.p != null) a.p.discard(); a.p = null; if (a.p2 != null) a.p2.discard(); a.p2 = null; if (a.hit != null && !a.hit.isRemoved()) a.hit.discard(); a.hit = null; a.spot = null; a.up = false; }
 	/** (Rooms.scan, Decor.clear) that's somebody's weapon there: nothing else goes on it */
 	static boolean kept(BlockPos b) { for (At a : ALL.values()) if (a.up && a.spot.cells.contains(b)) return true; return false; }
 
@@ -222,6 +222,9 @@ public final class Arms {
 		ItemStack it = l.r.key.equals("emma") ? Props.stack("bm:suit_emma_axe") : real(arm); if (it.isEmpty()) return false;
 		a.p = Seat.prop(lv, c, s.side.toYRot(), it.copy()); if (a.p == null) return false;
 		a.p.landed = true; Seat.turn(a.p.e, q, z, 0); a.spot = s; a.up = true;
+		if (l.r.key.equals("tul") && Seat.part(l.host, "harpoon") instanceof Display.ItemDisplay h && s.kind != 0) {                 // (6.1: and his harpoon by it: beside it on the floor, or under it on the wall)
+			float hz = size(h); Vec3 w = c.add(s.kind == 2 ? new Vec3(-s.side.getStepZ() * 0.42, 0.12, s.side.getStepX() * 0.42) : new Vec3(0, -0.42, 0)); a.p2 = Seat.prop(lv, w, s.side.toYRot(), real(h).copy()); if (a.p2 != null) { a.p2.landed = true; Seat.turn(a.p2.e, q, hz, 0); }
+		}
 		if (a.hit != null && !a.hit.isRemoved()) a.hit.discard();
 		var hb = net.minecraft.world.entity.EntityTypes.INTERACTION.create(lv, net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);
 		if (hb != null) {
@@ -412,9 +415,24 @@ public final class Arms {
 				}
 				continue;
 			}
+			if (l.r.key.equals("demo") || l.r.key.equals("tul")) relax(l.host, l.r.key, a.up);
 			if (a.up && !gone(d)) { HID.put(d.getId(), ((ItemDisplayAccess) d).bm$item().copy()); ((ItemDisplayAccess) d).bm$set(Seat.as(d, GONE)); }
 			else if (!a.up && gone(d) && HID.remove(d.getId()) instanceof ItemStack was) ((ItemDisplayAccess) d).bm$set(was);
 		}
+	}
+	/** 6.1, the owner, of Democratus: "his arm is still raised upwards even though his scythe isn't against his shoulders"; of Tullius: "his arms should relax when he places it down". Nothing in it, so it hangs: as the other one does, and swinging against it as he walks. (Turned as it's written, before it's
+	 *  sent; what it was left with is kept, so that it's never done twice.) Tullius puts his harpoon by with his gun */
+	private static final Map<Display.ItemDisplay, com.mojang.math.Transformation> EASED = new java.util.WeakHashMap<>();
+	private static void relax(TamableAnimal f, String key, boolean up) {
+		if (key.equals("tul") && Seat.part(f, "harpoon") instanceof Display.ItemDisplay h) {
+			if (up && !gone(h)) { HID.put(h.getId(), ((ItemDisplayAccess) h).bm$item().copy()); ((ItemDisplayAccess) h).bm$set(Seat.as(h, GONE)); }
+			else if (!up && gone(h) && HID.remove(h.getId()) instanceof ItemStack was) ((ItemDisplayAccess) h).bm$set(was);
+		}
+		if (!up || f.isInSittingPose() || !(Life.STATES.get(f) instanceof Life.S st) || st.lying != 0 || !(Seat.part(f, "arml") instanceof Display.ItemDisplay l) || !(Seat.part(f, "armr") instanceof Display.ItemDisplay r)) return;
+		var id = ((ItemDisplayAccess) l).bm$item().get(DataComponents.ITEM_MODEL); if (id != null && id.getPath().contains("arml_rest")) ((ItemDisplayAccess) l).bm$set(Seat.as(l, id.getPath().replace("arml_rest", "arml")));
+		var a = DisplayAccess.bm$transformation(l.getEntityData()); if (EASED.get(l) instanceof com.mojang.math.Transformation t && net.blackmarket.companion.body.Rig.same(t, a)) return;
+		var o = DisplayAccess.bm$transformation(r.getEntityData()).leftRotation(); var n = new com.mojang.math.Transformation(new Vector3f(a.translation()), new Quaternionf(-o.x(), -o.y(), -o.z(), o.w()), new Vector3f(a.scale()), new Quaternionf(a.rightRotation()));
+		((DisplayAccess) l).bm$setTransformation(n); EASED.put(l, n);
 	}
 	/** (/bmcompanion town arms) */
 	static boolean now(Rooms.Live l) { if (!has(l.r.key)) return false; At a = ALL.computeIfAbsent(l, x -> new At()); a.day = Ties.today(); a.want = !a.up; a.next = 0; l.nextAct = 0; if (!l.task.isEmpty() && !l.task.equals("hw:arms")) Rooms.stop(l); return true; }

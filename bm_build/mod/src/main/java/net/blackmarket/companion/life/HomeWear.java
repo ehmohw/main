@@ -315,6 +315,7 @@ public final class HomeWear {
 				if ((bio.contains("beach") || bio.contains("dappled_forest")) && (key.equals("leo") || key.equals("celi"))) return true;
 			}
 		}
+		if (key.equals("demo") || key.equals("dennis")) return mode.equals("on");                       // (6.1: out with you, the hood's up, and the helmet's on)
 		return mode.equals("on") || WAS_ON.contains(owner + "|" + key);
 	}
 	/** 4.1f: Any worn hat (straw hat, beanie, cowboy hat, holiday hat, etc.) overrides Leo's helmet with his modeled casual bare head. */

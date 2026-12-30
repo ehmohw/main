@@ -43,7 +43,7 @@ public final class Pajamas {
 	private static final Map<TamableAnimal, Boolean> BARE = new WeakHashMap<>();
 	private static final Map<TamableAnimal, Props.Prop> DOWN = new WeakHashMap<>();
 	private static final Map<TamableAnimal, int[]> HAND = new WeakHashMap<>();       // {when it's off or on, which}
-	static boolean hatless(TamableAnimal f) { return Life.STATES.get(f) instanceof Life.S st && HATS.containsKey(st.r.key) && (st.lying != 0 || BARE.getOrDefault(f, false)); }
+	static boolean hatless(TamableAnimal f) { return Life.STATES.get(f) instanceof Life.S st && HATS.containsKey(st.r.key) && (st.lying != 0 || BARE.getOrDefault(f, false) && (f.entityTags().contains(Rooms.PET) || on(f))); }          // (6.1, the owner: "Democratus only seems to not want to put his hood back on in the field": off for bed at home, and it was never told to come back)
 	private static boolean hats(String key) { return HATS.containsKey(key); }
 	private static void hat(Life.S st, boolean off) {
 		if (HAND.containsKey(st.f)) return;

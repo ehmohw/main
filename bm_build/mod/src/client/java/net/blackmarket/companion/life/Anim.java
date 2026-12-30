@@ -913,13 +913,14 @@ public final class Anim {
 		float fold = Math.max(Math.max(sitA, smooth(m.seatAmt)), sp == null ? 0 : sp.fold * spw);   // [skirts]
 		if (who.kind.equals("biped") && fold > 0.001f && who.body != null) for (var pe : who.parent.entrySet())
 			if ((pe.getKey().contains("wing") || pe.getKey().contains("cape")) && who.body.equals(pe.getValue()))
-				m.rot.merge(pe.getKey(), new Quaternionf().rotateX(FOLD * D * fold), (a, c) -> a.mul(c));
+				m.rot.merge(pe.getKey(), new Quaternionf().rotateX((pe.getKey().contains("cape") ? 40 : FOLD) * D * fold), (a, c) -> a.mul(c));
 		// (4.4: Emma's wings are folded by the server, at home: Seat.wings. Folded here it was only for as long as a gesture lasted)
 		// springs: tails, capes, hair, wings, fins (a tail wags on "wag")
 		for (var spr : who.springs.entrySet()) {   // [skirts]
 			float[] st = m.spr.computeIfAbsent(spr.getKey(), k -> new float[4]);   // [skirts]
 			float w0 = spr.getValue()[0], z = Math.max(0.1f, spr.getValue()[1] / 100f);   // [skirts]
-			float swayT = clamp(-m.yawRate * 0.04f, -15, 15), swingT = clamp(-m.speed * 4f, -18, spr.getKey().contains("cape") ? 0 : 12);   // (3.4g: a third as hard - they flung)
+			float swayT = clamp(-m.yawRate * 0.04f, -15, 15), cape = spr.getKey().contains("cape") ? 1 : 0, swingT = cape > 0 ? clamp(m.speed * 4f, 0, 18) : clamp(-m.speed * 4f, -18, 12);   // (6.1: a cape goes back: it went forward, through whoever had it on)
+			if (cape > 0) { st[2] = Math.max(0, st[2]); }   // (3.4g: a third as hard - they flung)
 			if (g.equals("wag") && who.tail.contains(spr.getKey())) swayT += 35 * (float) Math.sin(t * 1.4) * e;   // [skirts]
 			if (g.equals("dance")) swayT += 15 * (float) Math.sin(t * 0.4) * e;
 			if (g.equals("dance_twirl") || g.equals("dance_pop")) swayT += 26 * (float) Math.sin(t * 0.55) * e;

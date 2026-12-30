@@ -467,7 +467,7 @@ PLANTED = qmul(qa('y', 180), qa('z', 4))
 LEVEL = qmul(qa('x', 90), qa('y', 180))
 def P(dy=0.0, cape=None, alt=None, slide=0.0, **parts):
     d = {k: I for k in PARTS}; d.update(parts); d['_dy'] = dy; d['_slide'] = slide        # (slide: his grip that far up the shaft)
-    d['cape'] = cape if cape is not None else qa('x', -4)
+    d['cape'] = cape if cape is not None else qa('x', 4)          # (6.1, the owner: "see Democratus's cape here", "Cape is clipping when sitting, too": back is +x, and every one of these was -)
     d['_alt'] = dict(alt or {})
     if 'scythe' not in parts: d['scythe'] = SHOULDER
     return d
@@ -480,53 +480,53 @@ KNEE_ARM_B = limb(1, 56, -29)                 #  so the glove rests on the knee 
 POSES = {
     'idle_a': R(body=torso(), head=torso(), arml=limb(-1, 10, 25), armr=limb(1, -4, 12)),
     'idle_b': R(0.012, body=torso(lean=-1.5), head=torso(lean=-3), legr=limb(1, 0, 3), legl=limb(-1, 0, 3), arml=limb(-1, 8, 25), armr=limb(1, -6, 14),
-                cape=qa('x', -6)),
+                cape=qa('x', 6)),
     'idle_look': R(body=torso(turn=-6), head=qmul(qa('y', 26), qa('x', 4)), arml=limb(-1, 10, 25), armr=limb(1, -4, 12)),
     # walk: a heavy, deliberate stride, the cloak swinging, the scythe on his shoulder, his free (right) arm swinging
     'walk_a': R(body=torso(tilt=2, turn=5), head=torso(turn=-4), legr=limb(1, 22), legl=limb(-1, -22), arml=limb(-1, 8, 25), armr=limb(1, -20, 10),
-                cape=qa('x', -14)),
-    'walk_up': R(0.04, body=torso(), legr=limb(1, 3), legl=limb(-1, -3), arml=limb(-1, 10, 25), armr=limb(1, 0, 10), cape=qa('x', -10)),
+                cape=qa('x', 14)),
+    'walk_up': R(0.04, body=torso(), legr=limb(1, 3), legl=limb(-1, -3), arml=limb(-1, 10, 25), armr=limb(1, 0, 10), cape=qa('x', 10)),
     'walk_b': R(body=torso(tilt=-2, turn=-5), head=torso(turn=4), legr=limb(1, -22), legl=limb(-1, 22), arml=limb(-1, 12, 25), armr=limb(1, 20, 10),
-                cape=qa('x', -14)),
+                cape=qa('x', 14)),
     # run: leaning in, the scythe trailing low behind him in his left hand, the cloak flying out
     'run_a': P(0.02, body=torso(lean=12, tilt=3), head=torso(lean=-10), legr=limb(1, 44), legl=limb(-1, -42), arml=limb(-1, -34, 12), armr=limb(1, 40, 12),
-               scythe=qmul(qa('x', 120), qa('y', 180)), cape=qa('x', -40)),
+               scythe=qmul(qa('x', 120), qa('y', 180)), cape=qa('x', 40)),
     'run_up': P(0.1, body=torso(lean=12), head=torso(lean=-10), legr=limb(1, 10), legl=limb(-1, -28), arml=limb(-1, -30, 12), armr=limb(1, 0, 16),
-                scythe=qmul(qa('x', 116), qa('y', 180)), cape=qa('x', -46)),
+                scythe=qmul(qa('x', 116), qa('y', 180)), cape=qa('x', 46)),
     'run_b': P(0.02, body=torso(lean=12, tilt=-3), head=torso(lean=-10), legr=limb(1, -42), legl=limb(-1, 44), arml=limb(-1, -38, 12), armr=limb(1, -40, 12),
-               scythe=qmul(qa('x', 124), qa('y', 180)), cape=qa('x', -40)),
-    'jump': R(body=torso(lean=8), head=torso(lean=-10), legr=limb(1, 30), legl=limb(-1, -36), arml=limb(-1, 14, 30), armr=limb(1, 20, 40), cape=qa('x', -30)),
+               scythe=qmul(qa('x', 124), qa('y', 180)), cape=qa('x', 40)),
+    'jump': R(body=torso(lean=8), head=torso(lean=-10), legr=limb(1, 30), legl=limb(-1, -36), arml=limb(-1, 14, 30), armr=limb(1, 20, 40), cape=qa('x', 30)),
     # the vigil (the storm encounter, as the sketch): down on his left knee, the right foot planted before him, his left fist on the
     # shaft of the scythe stood upright in front of his left shoulder (the elbow bent forward) - the blade over his head - his right
     # forearm across his raised knee, and his eyes straight ahead
     'kneel': P(-0.313, alt=VIGIL, slide=6.0, body=torso(lean=6), head=qa('x', -6), legr=limb(1, 88, 4), legl=limb(-1, -14, 3),
-               arml=limb(-1, 50, 6), armr=KNEE_ARM, scythe=PLANTED, cape=qa('x', -26)),
+               arml=limb(-1, 50, 6), armr=KNEE_ARM, scythe=PLANTED, cape=qa('x', 26)),
     'kneel_b': P(-0.308, alt=VIGIL, slide=6.0, body=torso(lean=5), head=qa('x', -6), legr=limb(1, 88, 4), legl=limb(-1, -14, 3),
-                 arml=limb(-1, 48, 6), armr=KNEE_ARM_B, scythe=PLANTED, cape=qa('x', -24)),
+                 arml=limb(-1, 48, 6), armr=KNEE_ARM_B, scythe=PLANTED, cape=qa('x', 24)),
     # sitting (right-click him): down on the ground, knees up, feet planted, the scythe stood upright at his left side in his left hand
     # (2.75: the thighs were only 66 degrees up - the shins ran down into the ground; now the hips sit on it, the cloak spread behind)
     'sit_a': P(-0.496, alt=KNEEL, slide=-9.0, body=torso(lean=-6), head=torso(lean=2), legr=limb(1, 126, 8), legl=limb(-1, 120, 8), arml=limb(-1, 14, 22),
-               armr=limb(1, 56, 4), scythe=PLANTED, cape=qa('x', -38)),
+               armr=limb(1, 56, 4), scythe=PLANTED, cape=qa('x', 58)),
     'sit_b': P(-0.494, alt=KNEEL, slide=-9.0, body=torso(lean=-8), head=qmul(qa('y', -12), qa('x', 0)), legr=limb(1, 126, 8), legl=limb(-1, 120, 8),
-               arml=limb(-1, 12, 22), armr=limb(1, 54, 4), scythe=PLANTED, cape=qa('x', -38)),
+               arml=limb(-1, 12, 22), armr=limb(1, 54, 4), scythe=PLANTED, cape=qa('x', 58)),
     'sit_look': P(-0.496, alt=KNEEL, slide=-9.0, body=torso(lean=-6, turn=6), head=qmul(qa('y', 30), qa('x', -4)), legr=limb(1, 126, 8), legl=limb(-1, 120, 8),
-                  arml=limb(-1, 14, 22), armr=limb(1, 56, 4), scythe=PLANTED, cape=qa('x', -38)),
+                  arml=limb(-1, 14, 22), armr=limb(1, 56, 4), scythe=PLANTED, cape=qa('x', 58)),
     # arriving: the butt of the scythe slammed into the ground at his side, chin up
     'plant': P(body=torso(lean=-3), head=torso(lean=-4), legr=limb(1, 10, 4), legl=limb(-1, -8, 4), arml=limb(-1, 22, 16), armr=limb(1, -8, 14), scythe=PLANTED,
-               cape=qa('x', -12)),
+               cape=qa('x', 12)),
     # the heavy swing (slow): hauled back over his left shoulder in both hands - then round in a great flat arc
     'swing_back': P(-0.04, body=torso(lean=-8, turn=30), head=torso(turn=-20), legr=limb(1, 22, 8), legl=limb(-1, -16, 8), arml=limb(-1, 150, 40),
-                    armr=limb(1, 150, -10), scythe=qmul(qa('y', 90), qa('x', -40)), cape=qa('x', -10)),
+                    armr=limb(1, 150, -10), scythe=qmul(qa('y', 90), qa('x', -40)), cape=qa('x', 10)),
     'swing': P(-0.08, body=torso(lean=12, turn=-40), head=torso(lean=-6, turn=30), legr=limb(1, 30, 10), legl=limb(-1, -26, 10), arml=limb(-1, 84, -30),
-               armr=limb(1, 84, 24), scythe=qmul(qa('y', -90), LEVEL), cape=qa('x', -22)),
+               armr=limb(1, 84, 24), scythe=qmul(qa('y', -90), LEVEL), cape=qa('x', 22)),
     # the spin (the charged attack): both arms out, the scythe held level - the whole rig turns about him
     'spin': P(0.04, body=torso(lean=4), head=torso(lean=-4), legr=limb(1, 6, 12), legl=limb(-1, -6, 12), arml=limb(-1, 84, -33), armr=limb(1, 84, -18),
-              scythe=LEVEL, cape=qa('x', -50)),
+              scythe=LEVEL, cape=qa('x', 50)),
     # the slam: the scythe raised overhead in both hands - then brought down into the ground with everything he has
     'overhead': P(0.06, body=torso(lean=-12), head=torso(lean=4), legr=limb(1, 14, 8), legl=limb(-1, -8, 8), arml=limb(-1, 170, 6), armr=limb(1, 166, -6),
-                  scythe=qa('x', -20), cape=qa('x', -18)),
+                  scythe=qa('x', -20), cape=qa('x', 18)),
     'slam': P(-0.3, body=torso(lean=30), head=torso(lean=-20), legr=limb(1, 50, 8), legl=limb(-1, -30, 8), arml=limb(-1, 60, 4), armr=limb(1, 56, -4),
-              scythe=qa('x', 100), cape=qa('x', -8)),
+              scythe=qa('x', 100), cape=qa('x', 8)),
     # beaten in a duel: down on his left knee, leaning on the scythe
     'yield': P(-0.47, alt=KNEEL, body=torso(lean=22), head=torso(lean=10), legr=limb(1, 82, 2), legl=limb(-1, -6, 3), arml=limb(-1, 40, 14), armr=limb(1, 46, 2),
                scythe=qmul(qa('y', 180), qmul(qa('z', -8), qa('x', 14))), cape=qa('x', 8)),
@@ -540,7 +540,7 @@ for _i in range(SWIM_FRAMES):
     POSES[f'swim_{_i}'] = P(-0.86 + 0.04 * math.sin(_p + 0.8), slide=10.0, body=torso(lean=18 + 3 * math.sin(_p), tilt=3 * math.sin(_p)), head=torso(lean=-18 - 3 * math.sin(_p)),
                             arml=limb(-1, 150, 30), scythe=qmul(qa('z', 22), PLANTED), armr=limb(1, 84 + 56 * math.sin(_p), 18 + 16 * math.cos(_p)),
                             legr=limb(1, -20 + 16 * math.cos(_p), 9 + 8 * math.sin(_p)), legl=limb(-1, -20 + 16 * math.cos(_p), 9 + 8 * math.sin(_p)),
-                            cape=qa('x', -48 - 6 * math.sin(_p)))
+                            cape=qa('x', 48 + 6 * math.sin(_p)))
 
 
 def _off(a, b):
