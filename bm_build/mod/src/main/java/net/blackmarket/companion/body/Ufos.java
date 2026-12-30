@@ -120,6 +120,7 @@ public final class Ufos {
 
 	static void dress(Phantom f, boolean inv) {
 		f.addTag(DONE);
+		if (next == null && !f.entityTags().contains(RAID) && f.level() instanceof ServerLevel l0 && UfoWar.about(l0, f.position(), f) >= UfoWar.most(l0.getServer())) { for (Entity e : List.copyOf(f.getPassengers())) e.discard(); f.discard(); return; }          // (7.3: there's enough of them up there)
 		Display.ItemDisplay d = null; for (Entity e : f.getPassengers()) if (e instanceof Display.ItemDisplay q) d = q;
 		if (d == null) return;
 		String k = next != null ? next : f.entityTags().contains(RAID) || rnd(100) >= (inv ? 26 : 10) ? "vs" : "vw", b = any(BROOD); next = null;
@@ -144,7 +145,7 @@ public final class Ufos {
 	}
 	private static void vorn(MinecraftServer s, Phantom f, boolean inv) {
 		if (!(f.level() instanceof ServerLevel lv) || !f.isAlive()) return;
-		if (!f.entityTags().contains(DONE)) dress(f, inv);
+		if (!f.entityTags().contains(DONE)) { dress(f, inv); if (f.isRemoved()) return; }
 		if (f.getRemainingFireTicks() > 0) f.clearFire();                                            // (by day a phantom burns: it's a ship)
 		Fly x = fly(f);
 		if (f.getY() < lv.getMinY() - 60) { if (x.ring != null) x.ring.discard(); f.discard(); return; }         // (beamed up, at dawn)
@@ -172,17 +173,20 @@ public final class Ufos {
 			if (mbar == null) { mbar = new ServerBossEvent(UUID.randomUUID(), Component.literal("Vorn Mothership").withColor(COLOR.get(x.brood)), BossEvent.BossBarColor.GREEN, BossEvent.BossBarOverlay.NOTCHED_10); }
 			mbar.setProgress(Math.max(0, f.getHealth() / f.getMaxHealth()));
 			if (now % 20 == 0) for (ServerPlayer q : s.getPlayerList().getPlayers()) if (q.level() == lv && q.distanceTo(f) < 110) mbar.addPlayer(q); else mbar.removePlayer(q);
-			if (p != null && --x.spawn <= 0) { x.spawn = 420; if (Present.watched("bm.vsauc").stream().filter(e -> e != f && e.level() == lv && e.distanceTo(f) < 90).count() < 4) { next = "vs"; run(lv, mid.add(0, -5, 0), "function bm:p32/spawn/saucer"); next = null; sound(lv, mid, "block.piston.extend", 4, 0.5f); } }
+			if (p != null && --x.spawn <= 0) { x.spawn = 420; if (Present.watched("bm.vsauc").stream().filter(e -> e != f && e.level() == lv && e.distanceTo(f) < 90).count() < 2) { next = "vs"; run(lv, mid.add(0, -5, 0), "function bm:p32/spawn/saucer"); next = null; sound(lv, mid, "block.piston.extend", 4, 0.5f); } }
 		} else if (now % 5 == 0) puff(lv, dust(COLOR.get(x.brood), 1.4f), mid.add(Math.sin(Math.toRadians(x.yaw)) * 3.4, -0.2, -Math.cos(Math.toRadians(x.yaw)) * 3.4), 3, 0.5, 0.2, 0);
 		if (p == null || --x.fire > 0 || p.distanceTo(f) > 40) return;
 		x.fire = big ? 110 : 95;
 		for (int i = 0; i < 3; i++) later(i * 7, () -> { if (f.isAlive()) as(f, "function bm:p32/sauc/fire"); });
 	}
+	/** the owner: "suppress boss spawns if an elite vorn spawns": the pack sends its own once a night, if this says that it hasn't yet */
+	static void noBoss(MinecraftServer s) { var o = s.getScoreboard().getObjective("bm.bm"); if (o != null && score(s, "#iboss") == 0) s.getScoreboard().getOrCreatePlayerScore(net.minecraft.world.scores.ScoreHolder.forNameOnly("#iboss"), o).set(1); }
 	/** one invasion night in four, once: over somebody who can see the sky */
 	private static void mother(MinecraftServer s, boolean inv) {
 		if (!inv) { mday = -1; mcome = false; if (mbar != null && Present.watched("bm.vsauc").stream().noneMatch(e -> e.entityTags().contains("bm.ufo_vm"))) { mbar.removeAllPlayers(); mbar = null; } return; }
 		long day = score(s, "#day");
 		if (mday != day && mday < 0) { mday = day; mcome = rnd(100) < 25; }
+		if (net.blackmarket.companion.life.Duel.elite(s)) return;                                  // (one great thing at a time)
 		if (!mcome || score(s, "#tod") < 14200 || rnd(12) != 0) return;
 		List<ServerPlayer> can = new ArrayList<>(); for (ServerPlayer p : s.overworld().players()) if (fair(p) && s.overworld().canSeeSky(p.blockPosition())) can.add(p);
 		if (!can.isEmpty() && send(can.get(rnd(can.size())), "vm")) mcome = false;

@@ -26,7 +26,7 @@ import net.minecraft.world.scores.ScoreHolder;
  *   PARRY        hit it back: who has only just swung, or got a shield up.
  *   MUSIC        client BattleMusic, by name.
  */
-final class Duel {
+public final class Duel {
 	private Duel() {}
 	static final double RING = 48;
 	/** (body/Hush) */
@@ -62,6 +62,9 @@ final class Duel {
 	}
 	/** by the world's own clock, that sleeping moves on and nothing sets back */
 	private static long clock(MinecraftServer s) { return s.overworld().getDefaultClockTime(); }
+	/** (body/UfoWar) an Elite's out now; or there's been one tonight, for anybody */
+	public static boolean elite(MinecraftServer s) { for (ServerPlayer p : s.getPlayerList().getPlayers()) if (Elites.on(p)) return true; return false; }
+	public static boolean eliteNight(MinecraftServer s) { long night = clock(s) / 24000L; for (ServerPlayer p : s.getPlayerList().getPlayers()) if (Elites.on(p) || Town.of(p.getUUID()).did.getOrDefault("vorn.night", -1L) == night) return true; return false; }
 	/** somebody else's fight: the pack's bosses, the great vanilla ones, and anything with a name over it and that much health */
 	private static boolean boss(ServerLevel lv, ServerPlayer p) { return !lv.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, p.getBoundingBox().inflate(96), m -> m.isAlive() && (m.entityTags().contains("bm.boss") || m.entityTags().contains("bm.vboss") || m.entityTags().contains("bm.salboss") || m instanceof net.minecraft.world.entity.boss.wither.WitherBoss || m instanceof net.minecraft.world.entity.boss.enderdragon.EnderDragon || m instanceof net.minecraft.world.entity.monster.warden.Warden || m instanceof net.minecraft.world.entity.monster.ElderGuardian) && !(m instanceof net.minecraft.world.entity.TamableAnimal t && t.isTame())).isEmpty(); }
 	/** one's come */

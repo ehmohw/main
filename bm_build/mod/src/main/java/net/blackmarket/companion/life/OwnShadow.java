@@ -74,8 +74,8 @@ public final class OwnShadow {
 			if (l.size() < 4 || l.size() > 45) continue; of(p).forms.put(k, l); save(); if (has(p)) p.sendSystemMessage(Component.literal("Your shadow has seen " + label(k) + ". It could stand like that.").withColor(0xE04060).withStyle(q -> q.withItalic(true)));
 		}
 	}
-	private static boolean has(ServerPlayer p) { for (int i = 0; i < p.getInventory().getContainerSize(); i++) if ("shadow_tether".equals(ChaosGem.bmId(p.getInventory().getItem(i)))) return true; return false; }
-	static String label(String k) { int c = k.indexOf(':'); String w = c < 0 ? k : k.substring(0, c), n = Roster.get(w) == null ? w : Roster.get(w).name; return c < 0 ? n : k.endsWith(":mega") ? "Mega " + n : k.endsWith(":eth") ? "Ethereal " + n : "Wraithfire " + n; }
+	private static boolean has(ServerPlayer p) { if (packed(p)) return true; for (int i = 0; i < p.getInventory().getContainerSize(); i++) if ("shadow_tether".equals(ChaosGem.bmId(p.getInventory().getItem(i)))) return true; return false; }
+	static String label(String k) { int c = k.indexOf(':'); String w = c < 0 ? k : k.substring(0, c), n = Roster.get(w) != null ? Roster.get(w).name : net.blackmarket.companion.body.Crew.named(w) instanceof net.blackmarket.companion.body.Crew.Info i ? i.name() : w.equals("chaos") ? "The Gem of Chaos" : w; return c < 0 ? n : k.endsWith(":mega") ? "Mega " + n : k.endsWith(":eth") ? "Ethereal " + n : "Wraithfire " + n; }
 	private static Shape shape(ServerPlayer p, String key) {
 		List<Cut> l = of(p).forms.get(key); if (l == null) { int c = key.indexOf(':'); return shape(c < 0 ? key : key.substring(0, c)); }
 		Shape h = new Shape(); float top = .2f; for (Cut c : l) { Bit k = new Bit(); k.model = c.m; String m = c.m.replaceFirst("^(fit|fitl)_[a-z0-9]+_", "").replaceFirst("^(relax|suit|casual|waist|pj)_", ""); int u = m.indexOf('_'); k.role = u < 0 ? m : m.substring(u + 1); k.t = new Vector3f(c.t[0], c.t[1], c.t[2]); k.l = new Quaternionf(c.l[0], c.l[1], c.l[2], c.l[3]); k.r = new Quaternionf(c.r[0], c.r[1], c.r[2], c.r[3]); k.s = new Vector3f(c.s[0], c.s[1], c.s[2]); try { k.d = net.minecraft.world.item.ItemDisplayContext.valueOf(c.d); } catch (Exception e) { k.d = net.minecraft.world.item.ItemDisplayContext.NONE; }
@@ -170,10 +170,10 @@ public final class OwnShadow {
 			if (id.equals("shadow_essence")) { rite(p, it); return InteractionResult.SUCCESS; }
 			if (!id.equals("shadow_tether")) return InteractionResult.PASS;
 			if (p.isShiftKeyDown()) { page(p); return InteractionResult.SUCCESS; }
-			if (ALL.get(p.getUUID()) instanceof Own o) { gone(o, true); return InteractionResult.SUCCESS; } int back = BACK.getOrDefault(p.getUUID(), 0); if (Life.now < back) { p.sendOverlayMessage(Component.literal("It's still gathering itself: " + (back - Life.now + 19) / 20 + "s").withColor(0xE04060)); return InteractionResult.SUCCESS; } call(p); return InteractionResult.SUCCESS;
+			toggle(p); return InteractionResult.SUCCESS;
 		});
 	}
-	private static final class Known { java.util.LinkedHashSet<String> shapes = new java.util.LinkedHashSet<>(); String now = "emma"; boolean calm; Map<String, List<Cut>> forms = new HashMap<>(); }
+	private static final class Known { java.util.LinkedHashSet<String> shapes = new java.util.LinkedHashSet<>(); String now = "emma"; boolean calm, packed; Map<String, List<Cut>> forms = new HashMap<>(); }
 	private static Map<String, Known> known = new HashMap<>(); private static MinecraftServer from; private static java.nio.file.Path file;
 	private static Known of(ServerPlayer p) {
 		MinecraftServer s = p.level().getServer(); if (from != s) { from = s; known = new HashMap<>(); file = s.getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT).resolve("data").resolve("bmcompanion_shadows.json"); try { if (java.nio.file.Files.exists(file)) { Map<String, Known> k = new com.google.gson.Gson().fromJson(java.nio.file.Files.readString(file), new com.google.gson.reflect.TypeToken<Map<String, Known>>() {}.getType()); if (k != null) known = k; } } catch (Exception e) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: bmcompanion_shadows.json", e); } }
@@ -182,9 +182,20 @@ public final class OwnShadow {
 	private static void save() { try { java.nio.file.Files.createDirectories(file.getParent()); java.nio.file.Files.writeString(file, new com.google.gson.Gson().toJson(known)); } catch (Exception e) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: your shadow wasn't kept", e); } }
 	/** (Shadows.fell) */
 	static void beat(ServerPlayer p, String key) { Known k = of(p); k.shapes.add(key); if (k.shapes.size() == 1) k.now = key; save(); }
+	/** 7.3, the owner: "Can't add the shadow tether to the ratpack". (Tethers) */
+	static boolean packed(ServerPlayer p) { return of(p).packed; }
+	static void pack(ServerPlayer p, boolean on) { of(p).packed = on; save(); }
+	static void open(ServerPlayer p) { page(p); }
+	static ItemStack made() { return tether(); }
+	/** called, or let go: what using it does */
+	private static void toggle(ServerPlayer p) {
+		if (ALL.get(p.getUUID()) instanceof Own o) { gone(o, true); return; } int back = BACK.getOrDefault(p.getUUID(), 0);
+		if (Life.now < back) { p.sendOverlayMessage(Component.literal("It's still gathering itself: " + (back - Life.now + 19) / 20 + "s").withColor(0xE04060)); return; } call(p);
+	}
+	private static void switchOn(ServerPlayer p, net.blackmarket.companion.ui.Page g) { boolean out = ALL.containsKey(p.getUUID()); g.button(out ? "Send away" : "Call", out ? 0xB0B0B0 : 0x8AE08A, out ? "Click to let it go." : "Click to call it to you.", q -> { toggle(q); page(q); }); }
 	private static void page(ServerPlayer p) {
-		Known k = of(p); var g = new net.blackmarket.companion.ui.Page("Your Shadow", 0xE04060).text("It takes the shape of anybody you've had with you, and of any form it's seen them in.", 0xC8B0B8); g.button("It: " + (k.calm ? "only walks with you" : "fights"), k.calm ? 0xB0B0B0 : 0xFF7A8A, "Click to change it.", q -> { k.calm = !k.calm; save(); page(q); });
-		for (String w : could(p)) { String n = label(w); g.button((w.equals(k.now) ? "✔ " : "") + n, w.equals(k.now) ? 0xFFD0D8 : 0xA08A92, "Click to give it this shape.", q -> { k.now = w; save(); if (ALL.get(q.getUUID()) instanceof Own o) { gone(o, true); call(q); } page(q); }); } g.show(p, 2);
+		Known k = of(p); var g = new net.blackmarket.companion.ui.Page("Your Shadow", 0xE04060).text("It takes the shape of anybody you've had with you, and of any form it's seen them in.", 0xC8B0B8); switchOn(p, g); g.button("It: " + (k.calm ? "only walks with you" : "fights"), k.calm ? 0xB0B0B0 : 0xFF7A8A, "Click to change it.", q -> { k.calm = !k.calm; save(); page(q); });
+		for (String w : could(p)) { String n = label(w); g.button((w.equals(k.now) ? "✔ " : "") + n, w.equals(k.now) ? 0xFFD0D8 : net.blackmarket.companion.body.Crew.named(w.replaceFirst(":.*", "")) instanceof net.blackmarket.companion.body.Crew.Info i ? i.color() : 0xA08A92, "Click to give it this shape.", q -> { k.now = w; save(); if (ALL.get(q.getUUID()) instanceof Own o) { gone(o, true); call(q); } page(q); }); } g.show(p, 2);
 	}
 	private static void rite(ServerPlayer p, ItemStack it) {
 		ServerLevel lv = p.level(); if (it.getCount() < 9) { p.sendOverlayMessage(Component.literal("Nine of these, and it'd be enough. You have " + it.getCount() + ".").withColor(0xC03050)); return; } if (!Shadows.dark(lv, p.blockPosition())) { p.sendOverlayMessage(Component.literal("Not in the light. At night, or somewhere dark.").withColor(0xC03050)); return; }

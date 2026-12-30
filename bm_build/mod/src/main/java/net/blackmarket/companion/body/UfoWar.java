@@ -116,7 +116,13 @@ final class UfoWar {
 	}
 	private static boolean out(String kind) { for (var e : Ufos.FLY.entrySet()) if (e.getValue().kind.equals(kind) && e.getKey().isAlive() && !e.getKey().isRemoved()) return true; return false; }
 	/** the owner: "the Siege breaker can only spawn if Axiom is active on the field. More common if Mega Axiom is present" */
-	static boolean sieges(Phantom f) { if (out("va")) return false; int c = 0; for (TamableAnimal a : f.level().getEntitiesOfClass(TamableAnimal.class, f.getBoundingBox().inflate(80), Axiom::is)) if (target(a)) c = Math.max(c, Axiom.mega(a) ? 40 : 14); return Ufos.rnd(100) < c; }
+	static boolean sieges(Phantom f) { MinecraftServer s = f.level().getServer(); int night = (int) (s.overworld().getDefaultClockTime() / 24000L) + 1; if (out("va") || net.blackmarket.companion.life.Duel.elite(s) || Ufos.score(s, "#siege") == night) return false; if (!rolls(f)) return false; mark(s, night); return true; }
+	/** the owner: "anti Axiom UFOs spawn constantly, even though it was supposed to be 1 per night": written down with the world, so that it's one, whatever's become of it */
+	private static void mark(MinecraftServer s, int night) { var o = s.getScoreboard().getObjective("bm.bm"); if (o != null) s.getScoreboard().getOrCreatePlayerScore(net.minecraft.world.scores.ScoreHolder.forNameOnly("#siege"), o).set(night); }
+	/** the owner: "Limit the amount of active Vorn UFOs": this many real ones about any one place, whoever sent them. (The big ones don't count, and nobody's turned away who's been asked for) */
+	static int most(MinecraftServer s) { return Shadows.hard(s) ? 4 : 3; }
+	static int about(ServerLevel lv, Vec3 at, Entity but) { int n = 0; for (Entity e : Present.watched("bm.vsauc")) if (e != but && e.level() == lv && e.isAlive() && e.position().distanceTo(at) < 160 && !e.entityTags().contains("bm.ufo_vm")) n++; return n; }
+	private static boolean rolls(Phantom f) { int c = 0; for (TamableAnimal a : f.level().getEntitiesOfClass(TamableAnimal.class, f.getBoundingBox().inflate(80), Axiom::is)) if (target(a)) c = Math.max(c, Axiom.mega(a) ? 40 : 14); return Ufos.rnd(100) < c; }
 	static boolean prey(Phantom f) { return !f.level().getEntitiesOfClass(TamableAnimal.class, f.getBoundingBox().inflate(80), Axiom::is).isEmpty(); }
 	static void arms(ServerLevel lv, Phantom f, Ufos.Fly x) {
 		ServerPlayer p = Ufos.near(lv, f.position(), 46, true); if (p == null) { x.lock = 0; return; } Vec3 mid = f.position().add(0, f.getBbHeight() * .4, 0); LivingEntity at = p.getRootVehicle() instanceof LivingEntity v && v != p && target(v) ? v : p; boolean gone = f.entityTags().contains("bm.nullified");
@@ -154,7 +160,7 @@ final class UfoWar {
 	private static void harvesters(MinecraftServer s, boolean inv) {
 		for (var e : List.copyOf(HELD.entrySet())) { Held h = e.getValue(); if (h.by.isAlive() && !h.by.isRemoved() && s.getPlayerList().getPlayer(h.who) != null) continue; HELD.remove(e.getKey()); ServerPlayer p = s.getPlayerList().getPlayer(h.who); if (p == null) continue;
 			p.sendSystemMessage(Component.literal(h.i.name() + " is free!").withColor(0x9AF0A0)); Ufos.later(10, () -> { if (p.isAlive()) s.getCommands().performPrefixedCommand(s.createCommandSourceStack().withSuppressedOutput(), "execute as " + p.getStringUUID() + " at @s run function bm:" + h.i.call()); }); }
-		if (!inv) { sent = 0; wait = 1200; return; } if (!Shadows.hard(s) || sent >= 3 || out("ve") || out("va") || (wait -= 20) > 0) return;
+		if (!inv) { sent = 0; wait = 1200; return; } if (net.blackmarket.companion.life.Duel.eliteNight(s)) Ufos.noBoss(s); if (!Shadows.hard(s) || sent >= 3 || out("ve") || out("va") || net.blackmarket.companion.life.Duel.elite(s) || (wait -= 20) > 0) return;
 		for (ServerPlayer p : s.getPlayerList().getPlayers()) { if (!Ufos.fair(p) || p.level().dimension() != net.minecraft.world.level.Level.OVERWORLD || !p.level().canSeeSky(p.blockPosition().above()) || Ufos.rnd(40) != 0) continue;
 			if (Crew.mine(p, 32).stream().noneMatch(f -> target(f) && !Axiom.huge(f))) continue; if (Ufos.send(p, "ve")) { sent++; wait = 2400; p.sendSystemMessage(Component.literal("An Elite Vorn Harvester is hunting your followers. Shoot it down before it carries one off!").withColor(0xFF6A4A)); } break; }
 	}
@@ -201,7 +207,7 @@ final class UfoWar {
 	private static void muster(MinecraftServer s, boolean inv) {
 		List<Entity> homes = new ArrayList<>(); if (now() < forced && FORCE != null) homes.add(FORCE);
 		if (inv) for (Entity h : Present.watched("bm.xholo")) if (h.level() instanceof ServerLevel lv && Ufos.near(lv, h.position(), 130, false) != null && Present.watched("bm.dread_core").stream().noneMatch(d -> d.level() == lv && d.distanceTo(h) < 10)) homes.add(h);
-		for (Entity h : homes) { ServerLevel lv = (ServerLevel) h.level(); for (boolean vorn : new boolean[] { true, false }) { long n = DOGS.stream().filter(x -> x.home == h && x.vorn == vorn && !x.leave).count(); if (n < 5 && (n < 3 || Ufos.rnd(4) == 0)) dog(lv, h, vorn); } }
+		for (Entity h : homes) { ServerLevel lv = (ServerLevel) h.level(); for (boolean vorn : new boolean[] { true, false }) { long n = DOGS.stream().filter(x -> x.home == h && x.vorn == vorn && !x.leave).count(); if (n < 3) dog(lv, h, vorn); } }
 		for (Dog x : DOGS) if (!homes.contains(x.home)) x.leave = true;
 	}
 	private static boolean fight(Dog x) {
@@ -233,7 +239,7 @@ final class UfoWar {
 	}
 
 	// ================================================================ a Dreadnought's guards
-	private static final int AT_ONCE = 4, WATCH = 8, PEACE = 12000; private static final String GUARD = "bm.ufg";
+	private static final int AT_ONCE = 3, WATCH = 8, PEACE = 12000; private static final String GUARD = "bm.ufg";
 	private static final class Post { int left = WATCH, peace, next = 60; final Set<Phantom> up = Collections.newSetFromMap(new IdentityHashMap<>()); }
 	private static final Map<BlockPos, Post> POSTS = new HashMap<>();
 	private static void guards() {
@@ -243,7 +249,7 @@ final class UfoWar {
 			if (p == null) { if (Ufos.near(lv, h.position(), 170, false) == null) { for (Phantom f : x.up) { x.left++; for (Entity q : List.copyOf(f.getPassengers())) q.discard(); f.discard(); } x.up.clear(); x.left = Math.min(WATCH, x.left); } continue; }
 			if (x.peace > 0) { x.peace -= 20; if (x.peace <= 0) x.left = WATCH; continue; }
 			if (x.left <= 0 && x.up.isEmpty()) { x.peace = PEACE; p.sendSystemMessage(Component.literal("The last of the Dreadnought's patrol is down. The sky's clear for a while.").withColor(0x9AF0A0)); continue; }
-			if (x.left <= 0 || x.up.size() >= AT_ONCE || (x.next -= 20) > 0) continue; x.next = 160 + Ufos.rnd(200);
+			if (x.left <= 0 || x.up.size() >= AT_ONCE || about(lv, p.position(), null) >= AT_ONCE || (x.next -= 20) > 0) continue; x.next = 160 + Ufos.rnd(200);
 			if (launch(lv, h, p, x)) { if (x.left == WATCH - 1) p.sendSystemMessage(Component.literal("The Dreadnought has seen you. Its patrol is launching.").withColor(0xFF6A4A)); }
 		}
 	}

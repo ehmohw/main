@@ -45,7 +45,7 @@ public final class OwnElite {
 	private static final String HOST = "bm.velown";
 	private static final class Own { ServerPlayer p; Wolf w; Elites.Rig u; String k; int col, busy, bolts = Life.now + 60, jump = Life.now + 160, n; float sky = 22; int born = Life.now; double lift; }
 	private static final Map<UUID, Own> ALL = new HashMap<>(); private static final Map<UUID, Integer> BACK = new HashMap<>();
-	private static final class Known { String now = "fl"; boolean calm; }
+	private static final class Known { String now = "fl"; boolean calm, packed; }
 	private static Map<String, Known> known = new HashMap<>(); private static MinecraftServer from; private static java.nio.file.Path file;
 	static void stopping() { from = null; for (Own o : List.copyOf(ALL.values())) gone(o, false); ALL.clear(); BACK.clear(); }
 	private static Known of(ServerPlayer p) {
@@ -64,11 +64,22 @@ public final class OwnElite {
 		net.fabricmc.fabric.api.event.player.UseItemCallback.EVENT.register((player, level, hand) -> {
 			if (level.isClientSide() || hand != InteractionHand.MAIN_HAND || !(player instanceof ServerPlayer p) || p.isSpectator()) return InteractionResult.PASS; ItemStack it = p.getMainHandItem(); String id = ChaosGem.bmId(it); if (id == null) return InteractionResult.PASS;
 			if (id.equals("vorn_dna")) { rite(p, it); return InteractionResult.SUCCESS; } if (!id.equals("vorn_key")) return InteractionResult.PASS; if (p.isShiftKeyDown()) { page(p); return InteractionResult.SUCCESS; }
-			if (ALL.get(p.getUUID()) instanceof Own o) { gone(o, true); return InteractionResult.SUCCESS; } int back = BACK.getOrDefault(p.getUUID(), 0); if (Life.now < back) { p.sendOverlayMessage(Component.literal("It's still in pieces: " + (back - Life.now + 19) / 20 + "s").withColor(0x5CFF70)); return InteractionResult.SUCCESS; } call(p); return InteractionResult.SUCCESS;
+			toggle(p); return InteractionResult.SUCCESS;
 		});
 	}
+	/** 7.3, the owner: "Can't add the shadow tether to the ratpack". (Tethers) */
+	static boolean packed(ServerPlayer p) { return of(p).packed; }
+	static void pack(ServerPlayer p, boolean on) { of(p).packed = on; save(); }
+	static void open(ServerPlayer p) { page(p); }
+	static ItemStack made() { return key(); }
+	/** called, or let go: what using it does */
+	private static void toggle(ServerPlayer p) {
+		if (ALL.get(p.getUUID()) instanceof Own o) { gone(o, true); return; } int back = BACK.getOrDefault(p.getUUID(), 0);
+		if (Life.now < back) { p.sendOverlayMessage(Component.literal("It's still in pieces: " + (back - Life.now + 19) / 20 + "s").withColor(0x5CFF70)); return; } call(p);
+	}
+	private static void switchOn(ServerPlayer p, net.blackmarket.companion.ui.Page g) { boolean out = ALL.containsKey(p.getUUID()); g.button(out ? "Send away" : "Call", out ? 0xB0B0B0 : 0x8AE08A, out ? "Click to let it go." : "Click to call it to you.", q -> { toggle(q); page(q); }); }
 	private static void page(ServerPlayer p) {
-		Known k = of(p); var g = new net.blackmarket.companion.ui.Page("Your Vorn Suit", 0x5CFF70).text("One suit, one very small pilot, and three ways of putting it together.", 0xB8C8C0); g.button("It: " + (k.calm ? "only walks with you" : "fights"), k.calm ? 0xB0B0B0 : 0x8AE08A, "Click to change it.", q -> { k.calm = !k.calm; save(); page(q); });
+		Known k = of(p); var g = new net.blackmarket.companion.ui.Page("Your Vorn Suit", 0x5CFF70).text("One suit, one very small pilot, and three ways of putting it together.", 0xB8C8C0); switchOn(p, g); g.button("It: " + (k.calm ? "only walks with you" : "fights"), k.calm ? 0xB0B0B0 : 0x8AE08A, "Click to change it.", q -> { k.calm = !k.calm; save(); page(q); });
 		String[][] w = { { "fl", "A glaive, and long legs. Quick; cuts and leaps." }, { "vo", "Four arms, and it floats. Bolts, from well back." }, { "sp", "A wall with a drill. The most health; it draws them off you." } }; for (String[] q : w) g.button((q[0].equals(k.now) ? "✔ " : "") + Elites.NAME.get(q[0]), Elites.COL.get(q[0]), q[1], r -> { k.now = q[0]; save(); if (ALL.get(r.getUUID()) instanceof Own o) { gone(o, true); call(r); } page(r); }); g.show(p, 2);
 	}
 	private static void rite(ServerPlayer p, ItemStack it) {

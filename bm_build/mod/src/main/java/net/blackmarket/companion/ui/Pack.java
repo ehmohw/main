@@ -58,7 +58,7 @@ public final class Pack {
 				ENTRIES.add(en); BY.put(en.iid, en);
 				if (!en.iid.equals("bm_handbook") && en.real != null && !en.real.isEmpty()) PACKABLE.add(en.real);
 			}
-			for (String b : List.of("backpack", "vacuum_satchel", "prime_cooler", net.blackmarket.companion.life.Week.ID)) PACKABLE.add(b);
+			for (String b : List.of("backpack", "vacuum_satchel", "prime_cooler", net.blackmarket.companion.life.Week.ID, "shadow_tether", "vorn_key")) PACKABLE.add(b);
 		} catch (Exception e) {
 			org.slf4j.LoggerFactory.getLogger("bmcompanion").warn("Black Market: no Rat Pack data in the jar - the Pack's own menus stay", e);
 		}
@@ -109,7 +109,7 @@ public final class Pack {
 		net.blackmarket.companion.life.Match.entries(p, list);                    // (3.7o: what your Kindred have given you to wear)
 		net.blackmarket.companion.life.Week.entry(p, list, CATS.isEmpty() ? "" : CATS.get(0));
 		net.blackmarket.companion.life.RoomManager.entry(p, list, CATS.isEmpty() ? "" : CATS.get(0));
-		net.blackmarket.companion.life.Heirlooms.entries(p, list, CATS.isEmpty() ? "" : CATS.get(0));
+		net.blackmarket.companion.life.Heirlooms.entries(p, list, CATS.isEmpty() ? "" : CATS.get(0)); net.blackmarket.companion.life.Tethers.entries(p, list, CATS.isEmpty() ? "" : CATS.get(0));
 		t.put("entries", list);
 		ListTag cats = new ListTag(); CATS.forEach(c -> cats.add(StringTag.valueOf(c))); t.put("cats", cats);
 		ListTag pk = new ListTag(); PACKABLE.forEach(c -> pk.add(StringTag.valueOf(c))); t.put("packable", pk);
@@ -123,7 +123,7 @@ public final class Pack {
 		switch (op) {
 			case "rp_open" -> {}
 			case "rp_use" -> {
-				if (net.blackmarket.companion.life.Heirlooms.use(p, ask.getStringOr("iid", ""))) return;
+				if (net.blackmarket.companion.life.Heirlooms.use(p, ask.getStringOr("iid", "")) || net.blackmarket.companion.life.Tethers.use(p, ask.getStringOr("iid", ""))) return;
 				if (net.blackmarket.companion.life.Week.use(p, ask.getStringOr("iid", ""))) return;
 				if (net.blackmarket.companion.life.RoomManager.use(p, ask.getStringOr("iid", ""))) return;
 				if (net.blackmarket.companion.life.Match.toggle(p, ask.getStringOr("iid", ""))) break;
@@ -131,7 +131,7 @@ public final class Pack {
 				if (e != null && count(s, p, e) > 0) Ui.run(s, p, e.iid.equals("pwheel") ? "" : "THE RAT PACK", "tag @s remove bm.rqtb", "function bm:p277/e/" + e.iid);      // (3.2n: the wheel opens its Partners page - not held back as the Pack's own)
 			}
 			case "rp_take" -> {
-				if (net.blackmarket.companion.life.Heirlooms.take(p, ask.getStringOr("iid", ""))) break;
+				if (net.blackmarket.companion.life.Heirlooms.take(p, ask.getStringOr("iid", "")) || net.blackmarket.companion.life.Tethers.take(p, ask.getStringOr("iid", ""))) break;
 				if (net.blackmarket.companion.life.Week.take(p, ask.getStringOr("iid", ""))) break;
 				if (net.blackmarket.companion.life.RoomManager.take(p, ask.getStringOr("iid", ""))) break;
 				Entry e = BY.get(ask.getStringOr("iid", ""));
@@ -154,7 +154,7 @@ public final class Pack {
 		if (slot < 0 || slot >= 36) return;
 		ItemStack st = inv.getItem(slot);
 		String bid = bmId(st);
-		if (net.blackmarket.companion.life.Heirlooms.put(p, st)) return;
+		if (net.blackmarket.companion.life.Heirlooms.put(p, st) || net.blackmarket.companion.life.Tethers.put(p, st)) return;
 		if (st.isEmpty() || !PACKABLE.contains(bid) && !net.blackmarket.companion.life.Week.ID.equals(bid) && !net.blackmarket.companion.life.RoomManager.ID.equals(bid) && !net.blackmarket.companion.life.RoomManager.isTool(st)) return;
 		if (net.blackmarket.companion.life.Week.put(p, st)) return;
 		if (net.blackmarket.companion.life.RoomManager.put(p, st)) return;
