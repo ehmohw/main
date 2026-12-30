@@ -103,12 +103,15 @@ public final class Footwear {
 	 *  leans towards safety boots". Its own sandals (open_art.py), a different choice each day and for each outfit; null: not today, or it's in nothing that has any */
 	private static String fitToes(ServerLevel lv, BlockPos at, String who, String key, String biome, float temp) {
 		String fit = Outfits.worn(who, key); if (fit.isEmpty() || !Outfits.sandals(fit, key)) return null;
-		boolean celi = key.equals("celi"), warm = fit.equals("sp") || fit.equals("su"), wet = lv.isRaining() && Moments.exposedToRain(lv, at); int h = Math.floorMod((int) (Ties.today() * 37L + key.hashCode() * 11L + fit.hashCode() * 101L) >>> 2, 100);
-		int odds = rough(lv, at) ? celi ? 12 : 24 : temp < 0.15f ? celi ? 15 : 28 : wet ? 15 : warm && (!celi || hot(biome, temp)) ? 100 : celi ? hot(biome, temp) ? 70 : 30 : Outfits.sea(key) ? 45 : 55;
+		boolean celi = key.equals("celi"), warm = fit.equals("sp") || fit.equals("su"), wet = lv.isRaining() && Moments.exposedToRain(lv, at);
+		int odds = rough(lv, at) ? celi ? 12 : 24 : temp < 0.15f ? celi ? 15 : 28 : wet ? 15 : warm && (!celi || hot(biome, temp)) ? 100 : celi ? hot(biome, temp) ? 70 : 30 : Outfits.sea(key) ? 40 : 55;
+		// (5.8, the owner: "Ava nor Pearl seem to have the open-toed preference. It definitely worked for Emma": one day's roll was next to the last one's, and it was six days of the one and then five of the other. Shaken up properly now; and never more than four days closed in a row, for whoever's fond of them)
+		long day = Ties.today(); int h = roll(day, key, fit); if (h >= odds && odds >= 40) { boolean dry = true; for (int i = 1; i < 5; i++) dry &= roll(day - i, key, fit) >= odds; if (dry) h = h % odds; }
 		if (h >= odds) return null;
 		int w = Math.floorMod(h * 7 + (int) Ties.today(), 20);
 		return !rough(lv, at) && temp >= 0.15f && !wet && w < 8 ? "flip" : w % 5 < 2 ? "lace" : "sandal";             // (nobody goes into the Nether, or snow, in flip-flops)
 	}
+	private static int roll(long day, String key, String fit) { long x = day * 0x9E3779B97F4A7C15L + key.hashCode() * 0xC2B2AE3D27D4EB4FL + fit.hashCode() * 0x165667B19E3779F9L; x ^= x >>> 31; x *= 0xBF58476D1CE4E5B9L; x ^= x >>> 29; return (int) Math.floorMod(x, 100L); }
 	private static String openToeChoice(String who, String key) {
 		String id = who + "|" + key;
 		int r = Math.floorMod((int) (Ties.today() * 31L + key.hashCode() * 17L), 100);
