@@ -209,3 +209,9 @@ cf.sip: Bleh! BLEH! (its whole face) | Num? ...WIWIWIWI! (somebody shouldn't hav
 cf.offer: Ba! (a cup for you! There's about half of it left)
 al.try: Goo! And goo! And GOO! (in it goes) | Hee hee. (it's stirring it with an arm)
 al.boom: BOOM! HEE HEE HEE! (it's upside down) | ...Bwuh. (three planets, going round in three directions)
+@zib
+cf.brew: Hot bean water. Your whole species runs on it. | I am brewing the fuel.
+cf.sip: Oh. OH. I can hear COLORS. | It is bitter, and I respect it.
+cf.offer: Fuel for the commander! | I made you one. I did not put a finger in it. This time.
+al.try: I have a certificate in chemistry. It is a drawing of a certificate. | Green goes in the purple. That is SCIENCE.
+al.boom: The experiment was a success! It proved that I am flammable! | (his antennae are smoking) Write that down.

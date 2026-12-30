@@ -383,3 +383,12 @@ gm.win: WEEEE! (it doesn't know what it won) | Ba! BA! (it's showing everybody i
 so.over: Ba! Ba! (it's brought its blankie to {other}'s!) | Hwaaah. (it's asleep on {other} already)
 wl.hang: Ba! ({what}! Up! UP!) | Goo! (it's stuck {what} to the wall with jam)
 wl.look: Oooh. ({what}! It's kissed it) | Ba! (that's you! In {what}! That's YOU!)
+@zib
+hb: listening to the stars | lightning_rod=An Antenna, Homemade | redstone_lamp=The Answering Light | jukebox=A Radio That Gets One Station
+hb.do: Hush. There was a beep. ...It was me. | Come in, anyone. This is Zib. The weather here is fine.
+hb.done: Behold, {piece}! It can hear a whisper from nine moons away! | {piece} is working! I heard a voice! It was selling mattresses!
+gm.play: I have a red one, a black one and an angry king! | Is it cheating if I can see through the cards? I am asking for a trooper.
+gm.win: VICTORY! Raise the flag! | I have conquered the table!
+so.over: I have packed for a sleepover! I brought a ration, a flare and a pillow! | Do we take shifts on watch? No? NOBODY keeps watch?
+wl.hang: {what}. I have hung it at eye level. MY eye level. | {what} belongs in the record!
+wl.look: {what}. A good mission. | I look at {what} when I forget how far I have come.

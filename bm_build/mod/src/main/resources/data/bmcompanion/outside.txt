@@ -258,3 +258,9 @@ ot.play: Ba! (it's got the ball! The ball's a planet now!) | Hee! (throw it! No,
 ot.rest: Goo... (there's a ladybug on it. It's got life!) | Mmmm. (grass)
 ot.wet: SPLOOSH! HEE! | Plip! (it's put the puddle in orbit. Now it's raining UP)
 ot.sick: Ah... ah... CHOO! (there's a new nebula on the wall) | Snff.
+@zib
+ot.go: Shore leave! | Away team, move out! Bring a ball!
+ot.play: Incoming! | I have caught it! With my FACE! It counts!
+ot.rest: That cloud is a cruiser. That one is a duck. The duck is winning. | The grass is very soft here. Ours bites.
+ot.wet: SPLASHDOWN! | The puddle is deeper than the briefing said!
+ot.sick: I have been defeated by a PUDDLE. | (his sneeze has rebooted him) ...What year is it?

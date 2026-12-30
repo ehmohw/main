@@ -293,3 +293,13 @@ og.dodge: Eep! WEE! Eep! | Hee hee! (it caught the ball. It isn't giving it back
 og.hide: (there's a bush, and it's twinkling) | BA! (it's here! It's HERE! It couldn't stand it any longer)
 og.snowman: Ba! (it's given him a planet. For a nose) | Brrr! Hug!
 og.dig: Dig dig dig! Goo! | Ba! (a ROCK! It found a ROCK!)
+@zib
+og.marsh: It is on fire! It is SUPPOSED to be on fire? | A soft white cube on a stick. This is why I stayed.
+og.skip: Five bounces! That stone is a PILOT! | It sank. It went down with honor.
+og.constellations: You call that one "the plow"? It is a parking lot! I have parked there! | Let me draw you ours. That one is called the Aunt.
+og.fireflies: Very small ships! Very bad pilots! | They blink, and I blink. We are having a CONVERSATION.
+og.shells: A tiny empty house! Where did he go? Is he all right? | I am collecting them by rank.
+og.dodge: Evasive action! EVASIVE... ow. | You cannot hit what you cannot... ow.
+og.hide: I am invisible. My antennae are not. | Life signs, behind the bush! I have a machine! It is not cheating!
+og.snowman: He is short, he is round, and he does not talk back. Best trooper that I ever had.
+og.dig: I have struck something! It is dirt! | Excavation is going well! I am in up to the antennae!

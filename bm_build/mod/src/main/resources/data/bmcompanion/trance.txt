@@ -205,3 +205,6 @@ w.see: ({other}'s light's gone somewhere else. It shines on them, till they blin
 @galax
 w.off: Hee! (it goes back and forth! It's going back and forth with it! WEE!) | Ba! (the watch is in orbit now. That's not how it's meant to work)
 w.see: Shhhh. {other}'s night-night. | Ba? ({other}? ...Boop?)
+@zib
+w.off: Hypnosis! They tried it at the academy! It only made me hungry! | My eyes do not do that, commander. I have more than one setting of eye.
+w.see: {other} is in standby! Who has the remote? | Wave at {other}! ...Nothing! {other} has left the building, and is still IN it!

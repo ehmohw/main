@@ -1295,3 +1295,31 @@ as.hint: Ba? (it's looking at you. It's got a wish. It's hiding it behind its ba
 as.stop: Ba! (WAIT! A beetle!) | Oooh? (what's THAT? It's stopped. What IS it?)
 as.ta: Hee! (you waited! It's kissed you!) | Goo! (it's caught up. It's got a leaf for you)
 as.mem: Ba! ({wish}! It tells it to its planets, for a bedtime story) | Mmmm. {wish}. (its best day)
+@zib
+ti.out: I have closed the channel with {other}. | {other} may speak to me when {other} has filled in the apology form.
+ti.sorry: {other}. I was wrong. I have it in writing. Please do not frame it. | This is Zib, to {other}. Do you receive? I am sorry. Over.
+ti.ok: Channel open! Loud and clear! | It is good to have you back on the radio.
+mo.tired: I sat up with the radio. It was a long night of nothing. | I am running on the spare battery.
+mo.buzz: Have you HEARD? {what}! I am telling the whole galaxy! | I am still orbiting! {what}!
+mo.cheer: {other}, your signal is weak today. I will sit on this side of you and boost it. | When a trooper is down, {other}, we sing. I will spare you. I will only hum.
+mo.ta: My lights are back on. That was you. | You came to look for me. Nobody has done that in a long time.
+nw.tell: {other}! Priority transmission! {news}! | I have intelligence for you, {other}! {news}!
+nw.hear: By my antennae! | I need to sit down, and I need a chart!
+nw.you: Commander! The reports say that {news}! Is it so? I have already told NINE people! | {news}, they say! I said, "That is MY commander!"
+nw.fix: Correction! I was there, and I have the log! It was not nearly so many explosions! | That is not what happened! It was BETTER!
+ry.eat: {other}, this is five stars! And I have SEEN five stars! | I will need the recipe, {other}, and a bigger stomach!
+ry.wash: Decontaminating the plates! | It squeaks! That means that it is telling the TRUTH!
+pj.do: {other} and I are building a {project}! I drew the plans! {other} is ignoring them! | The {project} is on schedule, {other}! I have lied to you! It is NOT on schedule!
+pj.done: The {project} is launched, {other}! | We built a {project}, {other}! It did not even need the self-destruct! I put one in!
+tr.eve: {other} has a birthday tomorrow! I have prepared a flyover! With paper ships! | Say nothing to {other}! Tomorrow is Operation Cake!
+tr.mine: It is my hatching day! I am two hundred and six! I look two hundred! | They used to wake me up with the song, on this day. All eleven of them. Badly.
+tr.wish: Happy hatching day, {other}! You were not hatched? Then HOW? | {other}! One more lap round the sun, and no collisions!
+tr.chair: That seat is reserved for {other}! I have put a flag in it! | Negative! That is {other}'s chair! I am guarding it!
+tm.behind: On your six! Your SIX! BEHIND you! | Contact! Right behind you, commander!
+tm.cover: Get away from {other}! That one is SQUAD! | Not another one! You do not get {other}!
+tm.good: Perfect formation, {other}! | We make a good two-person squad, {other}!
+tm.gripe: {other}! You were in my line of fire! Again! With your BIG HEAD! | That was my shot, {other}! I had yelled "mine" in FOUR languages!
+as.hint: I have a small mission in mind. Unofficial. | There is something that I would like to do, commander. Off the record.
+as.stop: Halt! Something interesting! | One moment, commander. I need to document this.
+as.ta: You waited! For a trooper! For a LEAF! | Documented! Carry on, commander! Thank you!
+as.mem: I have put {wish} in the log. On the page that I open the most. | {wish}. If they ask me what Earth was like, I will start with that.

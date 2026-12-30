@@ -300,3 +300,10 @@ paper: A Drawing ~ It's the Gem of Creativity, holding it. It was very small.
 ender_pearl: The Marble ~ It mustn't swallow that. It's been told.
 feather: From the Big Winged One ~ It's as long as it is.
 yellow_wool: Blankie ~ Do not wash blankie.
+@zib
+redstone: Ray Gun Battery ~ Nearly empty. He keeps saying he'll charge it.
+paper: Field Report ~ "Day 212. They put MILK on the small hoops."
+glowstone_dust: Spare Starlight ~ For emergencies, or parties.
+iron_nugget: Loose Bolt ~ Off his first ship. He's never found where it goes.
+feather: Specimen, Chicken ~ "It gave this willingly. We are friends."
+slime_ball: Do Not Touch ~ He has touched it.

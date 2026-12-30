@@ -214,3 +214,8 @@ ds.me: Nnn?! (it's got no stars! Somebody took all its STARS!) | GRRR! (there's 
 ds.won: (it's put a star down where it was. So that it's got one) | Ba! (all gone! Buh-bye!)
 hu.see: Grrr! (bad men! With a JAR! It doesn't go in JARS!) | Nnn! (it's behind you. It's between your feet. It's in your bag)
 hu.won: PBBBBBT! | Ba! (it's sitting on one of them)
+@zib
+ds.me: That is MY head! It has my HEAD! | It does not even salute properly!
+ds.won: It was only dark, commander. Dark is just space with nobody in it. | I have waved at where it was. Just in case.
+hu.see: Hunters! I have been in a cage. I am not going back in a cage! | They have nets, commander! I HATE nets!
+hu.won: Run! Tell the others! Tell them that ZIB sent you! | Cage-builders. I do not make jokes about them.

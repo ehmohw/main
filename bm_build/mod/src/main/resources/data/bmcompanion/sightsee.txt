@@ -818,3 +818,22 @@ s.bastion: Oink! OINK! Hee! | Ooooh! (GOLD! No! It mustn't! ...Ooooh!)
 s.endcity: OOOH! (a tower! With a boat on!) | Ba! (up! Up! UP! UP!)
 s.outpost: Pbbbt! (at the tower) | Ba! (there's a big metal man in jail! Let him OUT!)
 s.wreck: Uh-oh! (it broke!) | Yo ho... goo!
+@zib
+g.up: Armor! Now you look like a commander! | Hull plating installed! | You clank! It is a very reassuring clank!
+g.down: Your plating is cracked, commander! | That chestplate has seen things! | One more hit, and you are wearing a FRAME!
+g.first: Shields at last! | You were going into battle in a SHIRT? | I had written your medal citation already! I can put it away!
+g.same: New hull! Same captain! | A refit! Very smart! | I liked the old one, too. I like ALL of them.
+g.bare: Off duty! I see! | You are soft under there! We all are, I suppose. | At ease, commander. Very at ease.
+g.cold: Armor ON! There are hostiles! | You have dropped your shields in a WAR ZONE! | Put it back on! I beg you, with rank!
+s.pyramid: A pointed building full of traps, for ONE sleepy king? | We did NOT build these. I have checked. Everybody asks.
+s.jungle: The building has been eaten by salad! | Wires! In the wall! Primitive! Effective!
+s.monument: It is a base! Under the WATER! Why did we never think of that? | One-eyed fish with a laser. We had one of those. He was a sergeant.
+s.mansion: All of these rooms, and nobody in them has a hobby except for murder. | I do not trust a house with that much carpet.
+s.stronghold: It is a maze around a doorway to somewhere darker. I have lived in embassies like it. | Eyes in the door frame! It is LOOKING at us!
+s.city: A whole city, on mute. | They ran, and they did not get their coats.
+s.trial: It pays you to fight! We only got a pension! | Another round! Another! I was BORN for this! I was hatched for it!
+s.fortress: Who builds a bridge over fire, to MORE fire? | The skeletons here are BURNT!
+s.bastion: They will trade with you if you are shiny. I understand politics now. | Do not touch the gold! ...You touched the gold.
+s.endcity: NOW we are talking! Towers! Void! A ship at the top! This is NICE! | Whoever parked that ship is a professional!
+s.outpost: They have a watchtower, and not one friend. | There is a cage there. Open it, commander. Open it NOW.
+s.wreck: She went down with her lights off. I am sorry, ship. | I will check for survivors. I always check.

@@ -500,3 +500,15 @@ pr.fake: (there's a grown-up sort of page in its book. It's in {other}'s writing
 pr.cross: (it's scribbled on {other}. Then it's drawn a heart on the scribble) | (a drawing: {other}, and a big, black crayon hole)
 pr.pay: Hee hee! {other}! BONK! (even!) | Ba! (gotcha! It's kissed {other}, straight after)
 jk.off: Aww. | Nnn! (MORE!)
+@zib
+pr.eek: I have been BOARDED! ...{other}! I nearly vaporized your eyebrows! | {other}! My whole life just went past! It was mostly CORRIDORS!
+pr.frame: Somebody has reversed the gravity on my picture! | Upside down! In space, that is a matter of OPINION!
+pr.back: What is on my back? Is it a tracker? Is it a VORN tracker? | I have been going round in circles for a minute, {other}. There is nothing there. Well played.
+pr.hey: {other}! There is something on your back! It has LEGS! | Do not move, {other}! ...You moved! HA!
+pr.copy: That is NOT how I stand, {other}! ...Is it? | {other} is doing my salute! It is BETTER than my salute!
+pr.snow: Ambush! {other}, you will be court-martialed! | You have opened fire, {other}! I will need a bigger snowball!
+pr.did: It was I! I planned it for a WEEK! There is a DIAGRAM! | A flawless operation! The enemy was asleep!
+pr.fake: DEAR DIARY, IT IS I, {other}. ZIB IS VERY TALL. | TODAY I, {other}, LOST AT EVERYTHING, TO ZIB.
+pr.cross: SECURITY BREACH. {other} HAS BEEN IN THIS LOG. THE SPELLING IS WORSE THAN MINE. | {other} WROTE "BEEP BOOP" ON EVERY PAGE. I DO NOT EVEN SAY THAT.
+pr.pay: Revenge is a dish best served from ORBIT, {other}! | We are even, {other}! I will send you the paperwork!
+jk.off: Silence. It is only space, with furniture. | Who has cut the transmission?

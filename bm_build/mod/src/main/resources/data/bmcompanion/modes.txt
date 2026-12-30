@@ -303,3 +303,10 @@ s: Aww. (feet) | Bonk! (you're back! It bonked you, to see)
 g: ...Ba? (it's looking under things) | WAAAA! (you went OUT! Like a star!)
 b: BA! BA! BA! (peekaboo! That was the best peekaboo EVER!) | Waaa! ...Hee! (it can't decide)
 m: Nnn. (it's holding on to your sleeve. It's not letting go, this time) | Boo! (you did a peekaboo, before. It didn't like that one)
+@zib
+c: You have god powers? And you use them for HOUSES? | I will need a mothership, commander. A small one. Medium. Large.
+f: You are flying with no ship! My academy lied to me! | Permission to ask HOW!
+s: Welcome back to danger, commander! | Gravity has reclaimed you. It always wins.
+g: Commander? You have gone off the scanner. This is not funny. Everybody goes off the scanner. | Come in, commander. Come IN!
+b: There you are! There! On the screen! And in the ROOM! | Do not DO that! I have only got the one commander!
+m: You vanished, last time. I kept the channel open all night.

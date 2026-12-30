@@ -131,3 +131,6 @@ ty.sov: (it opens. All the way. It's never opened all the way) | (that's what it
 @galax
 ty.crown: Nnnnn. (it wants up. It wants UP) | (it's stopped going round)
 ty.sov: ...Nnn? (that one was a somebody, once) | WAAAA! ...Grrr. GRRR! (it's crying, and it's coming with you anyway)
+@zib
+ty.crown: It wants me to kneel. Troopers do not kneel. My knees disagree with me. | I cannot... reach... my ray gun...
+ty.sov: It has my friends in it, commander. The look of them. Do not let it look at you for long. | Hold the line! It is a short line! It is me!

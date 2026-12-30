@@ -1168,3 +1168,30 @@ rg.wait: Ba? ...Ba? (is it you? It's nearly your time!) | (it's on the mat. It's
 rg.miss: Ba! (we did {what}! Without you! It'll do it now! Look! LOOK!) | Aww. (it kept you some of {what}. It's sticky)
 rm.tell: Ba! {other}! {what}! (it's acting it out. It's mostly falling over) | Hee hee! ({what}! Remember, {other}? HEE!)
 rm.no: Nnn! {other}! (that's not how it went! There was a DOG!) | Ba ba ba. (it's putting {other} right. Nobody's any the wiser)
+@zib
+hd.as: jack_o_lantern=a terrifying Earthling
+hd.tree: You have brought a tree INSIDE, and you are giving it JEWELRY! | The star goes on top. Yes. I know about that. Lift me up.
+hd.gift: {other}! I have wrapped you an unidentified object! | Merry Christmas, {other}! It is from my planet! It is from my planet's gift shop!
+hd.ta: For ME, {other}? I did not get one last year! I was in a CAGE! | {other}! It is perfect! What is it?
+hd.you: Commander. Merry Christmas. I made it out of the good part of the ship. | This is for you! I asked the chicken what you would like!
+hd.boo: Boo! I am {costume}! See? I am paying TAXES! | Fear me! I am {costume}! I have a MORTGAGE!
+hd.trick: Trick or treat, {other}! Surrender the sugar! | {other}! Tonight, everybody looks like ME! It is my favorite!
+hd.treat: Take one, small ghost! {other}? Is that you, {other}? | A monster! At the DOOR! ...Wait, {other}, your shoe is showing!
+hd.year: Another lap around your star! Well flown, everybody! | Happy New Year! On my planet it is a Tuesday!
+wd.sun: There it goes. A yellow star, going down. My mother has a painting of one. | It has gone round to warm the others.
+wd.mob: {mob} is on the lawn. I have waved. It did not wave. | I have {mob} in my sights! May I? ...Fine. I will only glare.
+wd.you: Commander {you} is incoming! Battle... no! TEA stations! | It is {you}! I would know that walk from orbit!
+sg.look: That one is a sun. That one is a moon. That one is Dave. | The light is old. When it left, I still had all eleven.
+sg.pair: {other}, if I point, will you look? Most people look at my finger. | Our ships used to fly in that shape, {other}. Just that shape.
+ty.do: The deck will SHINE! | Dust detected! Dust DESTROYED!
+ty.say: {other}, a tidy cabin is a tidy mind! I have seen your cabin! | {other}, there is a sandwich under here with a pulse!
+sk.see: {other} sheds its foot skins on the FLOOR! | I have captured one of {other}'s feet! It is EMPTY!
+hw.gift: redstone_lamp=a lamp from home
+hw.in: Permission to come aboard, {other}? I bring {gift}! | Your new base, {other}! Here is {gift}! For the bridge!
+hw.ta: A gift, {other}! In my own quarters! I am a HOMEOWNER! | {other}, I will put it where the ship's wheel would go!
+bn.play: I will play the beeps! | My people have one song. It has four hundred verses. I will do a short one.
+bn.done: We were nearly all in the same solar system! | Again! From the part where nobody was crying!
+rg.wait: Fourteen hundred hours. The commander is due. The mug is hot. | You are on time! I had you on the radar!
+rg.miss: You missed {what}. I took notes. I have drawn you in. | We did {what}. I kept your seat, and I briefed it.
+rm.tell: Do you remember {what}? I have the full report. It is mostly exclamation marks. | {what}! I was so brave! Everybody was, but I was, TOO!
+rm.no: Negative, {other}! I was not screaming. That was the engine. | {other}, we did not HAVE an engine. ...Then it was me.

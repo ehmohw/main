@@ -517,3 +517,15 @@ fd.golem: Ba! Ba! BA! (robot!) | Beep beep! (that's how you talk to them)
 fd.statue: Ba? ...Ba? (he won't play) | Shhhh. (he's asleep)
 fd.egg: Goo! (another baby!) | Shhhh. Hello... (it's telling it about outside)
 fd.press: Click! Hee! Click! Hee! Click! | Ooooh! (it did THAT! IT did that!)
+@zib
+fd.bell: All hands! ...It worked. I have all hands. There are two of them. | It says one word, and it says it so WELL.
+fd.clock: You have put time in a small round jail! | We have eleven hours at home. You people are greedy.
+fd.cake: It is a round building made of food. | One slice, for morale!
+fd.pot: I have planted a specimen. Grow! That is an order! | It lives here now. I have given it a rank.
+fd.water: Drink, small green soldier! | I have watered the plant. I did not water my boots. That is a lie.
+fd.ghast: {name} is very dehydrated. We have all had shore leave like that. | Hold on, {name}! Help is on the way! Wet help!
+fd.note: That is the first note of our anthem! There are four hundred more! | Boop. It is a very honest machine.
+fd.golem: A small metal colleague! Report! | He put it in a chest. Then he looked for another chest. I understand him.
+fd.statue: He has gone into standby. | At ease, little one. You have earned it.
+fd.egg: There is a dragon in there, and nobody has put up a SIGN? | I tried to pick it up. It left. Very wise.
+fd.press: I must not press it. I must not... (click) | What does it do? WHAT DOES IT DO?

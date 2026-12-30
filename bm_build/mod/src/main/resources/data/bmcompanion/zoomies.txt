@@ -380,3 +380,13 @@ dn.you: Ba! (you? You can come in! You're not "people"!) | Goo. (it's lifted up 
 sc.teeth: Ah. (it's got two. They're VERY clean) | Pbbbt! (toothpaste, everywhere)
 sc.clean: SPLASH! Hee! SPLASH! | Bubba! (it's got a beard)
 bl.toss: Buh-bye, {item}! (it's waved till it's out of sight) | Nnn... okay. ({item}. Bye-bye)
+@zib
+zo.run: MAXIMUM VELOCITY! | Coming THROUGH! I have no brakes! I never had BRAKES!
+zo.bed: Zero gravity training! | Lift-off! ...Re-entry! Lift-off! ...Re-entry!
+zo.puff: Out of fuel. Tow me. | My engine is... it is... hoo.
+zo.see: {other} has broken orbit! | Clear the runway! {other} is on fire! With JOY!
+dn.on: Radio silence. I am off the grid. I am behind the door. | Do not disturb. Unless you are bringing cookies. Then disturb.
+dn.you: You have clearance, commander. You always do. | The sign is for civilians!
+sc.teeth: Polishing the fangs! I have nine! They are very SMALL fangs! | Foam! Everywhere! It is WINNING!
+sc.clean: Decontamination complete! I smell like a FLOWER! That is an insult at home, and I do not CARE! | Hot water, from a POT! You people are geniuses!
+bl.toss: Farewell, {item}. You served. I do not remember how. | Jettisoning {item}! For weight!

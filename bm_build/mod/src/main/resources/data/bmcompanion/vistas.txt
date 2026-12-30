@@ -375,3 +375,12 @@ vs.mount: Oooooh. (bigger than it! For now!) | Ba! (snow hat!)
 vs.cave: BA! ("ba...") HEE! | Oooh. (sparkly! There's a sky down here!)
 vs.falls: Pssshhhh! (it's telling it to hush) | WEEE! (the water's going "WEE!")
 c.wild: Ba! (hi! You live HERE?!) | Oooh! (it's found one! It found it ITSELF!)
+@zib
+vs.fire: The whole forest is a distress signal! | Fire does not take prisoners. Back up.
+vs.lava: Your planet is LEAKING! | It is the warmest thing that I have ever wanted to stay away from.
+vs.sea: All that water, and it stays where you put it! | You could land the whole fleet out there. There would be a splash.
+vs.peak: We are nearly in space! Hold on, I will wave. | From up here, there are no borders. There never are, from up here.
+vs.mount: The planet has a POINT! | I will name it Mount Zib. It does not have to know.
+vs.cave: The ground has a sky of its own! | It is like the inside of a ship that somebody forgot to finish.
+vs.falls: Somebody has left the river ON! | It falls the whole way, and it is not even sorry.
+c.wild: Look! It is only GROWING there! Nobody is guarding it! | A wild one! In its natural habitat!

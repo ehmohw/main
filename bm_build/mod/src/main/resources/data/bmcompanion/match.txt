@@ -85,3 +85,5 @@ mt.on: We match! You're branded! In a NICE way! | Now everybody'll know who you 
 mt.on: (it looks at the glass at your collar, and it goes the same color, all over) | (you've got a piece of it, and it's got a gap there, and it's never been prouder of a gap)
 @galax
 mt.on: BA! (you've got one! You've got one like IT!) | Oooh! (it's spinning, and yours is spinning! WEE!)
+@zib
+mt.on: We match! That makes it a UNIFORM! | You are wearing Donadian colors, commander. I am not crying. I leak.

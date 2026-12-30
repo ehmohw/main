@@ -42,3 +42,4 @@ allie | cookie*6 pink_dye*4 paper*6 apple*4 | golden_apple*1 firework_rocket*8 b
 vivi | gold_nugget*9 honey_bottle*2 emerald*2 copper_ingot*8 | golden_apple*1 gold_ingot*4 bm:token*1
 fract | glow_berries*6 glowstone_dust*8 quartz*8 amethyst_shard*4 | prismarine_crystals*8 candle*4 bm:token*1
 galax | cookie*6 sugar*8 snowball*8 slime_ball*4 | glowstone_dust*12 ender_pearl*2 bm:token*1
+zib | cookie*6 glowstone_dust*9 redstone*8 glow_berries*5 | ender_pearl*2 amethyst_shard*8 bm:token*1

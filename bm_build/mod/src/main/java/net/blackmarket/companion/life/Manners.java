@@ -17,7 +17,7 @@ final class Manners {
 	private static final Map<String, String> STYLE = Map.ofEntries(Map.entry("emma", "help"), Map.entry("ava", "help"), Map.entry("pistachio", "help"), Map.entry("keeper", "help"), Map.entry("demo", "help"), Map.entry("sovereign", "help"), Map.entry("lightbringer", "help"), Map.entry("gem", "help"),
 		Map.entry("leo", "scold"), Map.entry("vexis", "scold"), Map.entry("chef", "scold"),
 		Map.entry("fishy", "polite"), Map.entry("capshun", "polite"), Map.entry("omega", "polite"), Map.entry("neighbor", "polite"),
-		Map.entry("celi", "rude"), Map.entry("apo", "rude"), Map.entry("henry", "rude"), Map.entry("kw", "rude"), Map.entry("emerson", "help"), Map.entry("axiom", "help"), Map.entry("axel", "help"), Map.entry("aristo", "polite"), Map.entry("fract", "help"), Map.entry("galax", "help"), Map.entry("vivi", "rude"), Map.entry("allie", "help"), Map.entry("steve", "help"));
+		Map.entry("celi", "rude"), Map.entry("apo", "rude"), Map.entry("henry", "rude"), Map.entry("kw", "rude"), Map.entry("emerson", "help"), Map.entry("axiom", "help"), Map.entry("axel", "help"), Map.entry("aristo", "polite"), Map.entry("fract", "help"), Map.entry("galax", "help"), Map.entry("vivi", "rude"), Map.entry("allie", "help"), Map.entry("zib", "help"), Map.entry("steve", "help"));
 	/** water off a duck's back */
 	private static final java.util.Set<String> THICK = java.util.Set.of("cecil", "tul", "dennis", "bloo", "henry", "gdoodle", "kw", "omega", "axel", "gameboy", "patch", "steve");
 	private static final Map<Rooms.Live, Integer> LOOKED = new WeakHashMap<>();

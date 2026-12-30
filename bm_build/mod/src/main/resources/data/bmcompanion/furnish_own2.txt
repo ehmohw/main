@@ -166,3 +166,7 @@ keep ink_sac: The Other Half ~ It keeps it in the sun.
 wear leather_chestplate#ffd84a: The Bee Costume ~ For the one time. It cried when it had to come off.
 show paper: Its First Drawing ~ It's a circle. It's a very good circle.
 keep feather: A Very Long Feather ~ It sleeps on the soft end.
+@zib
+wear leather_chestplate+emerald/wild: Parade Armor ~ For the parade. When they all come back, there'll be a parade.
+show spyglass: Star-Finder ~ It's always pointed at the same one.
+keep glowstone_dust: From a Long Way Off ~ It's the last bit of the ship's running lights.

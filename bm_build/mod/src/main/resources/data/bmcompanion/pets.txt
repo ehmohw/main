@@ -289,3 +289,9 @@ pt.name: Ba! (that's {name}. It said "ba." It meant {name}) | {name}! (it nearly
 pt.names: Goo | Ba | Moon | Bibi | Num | Star | Wawa
 pt.day: Shhhh! ({name}'s asleep on it. It's still going round. So's {name}) | Hee hee! ({name} licked its star!)
 pt.gone: ...{name}? (it's looking in all of the cupboards) | (there's a new star in it. A small one. It's called it {name})
+@zib
+pt.new: {pet} has come aboard! Has it been cleared? I am clearing it! Cleared! | A new recruit! {pet}, you are on probation, and you are adorable!
+pt.name: I name you {name}! It is a hero's name! | Trooper {name}! Welcome to the squad!
+pt.names: Commander Two | Blip | Captain Beep | Orbit | Sergeant Fluff | Comet | Dave
+pt.day: {name} fell asleep on my boots. I have not moved since noon. | {name} and I did the patrol. {name} found a leaf.
+pt.gone: {name} has been taken off the duty roster. I wrote "with honors." | I put a light up for {name}. That is how we do it.

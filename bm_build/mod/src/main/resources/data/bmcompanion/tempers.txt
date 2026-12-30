@@ -197,3 +197,7 @@ last: (it goes round the back of that one, and holds it there in the light, for 
 scold: NNNN! {other}! NO! (that's two words! It's so upset that it said two WORDS!) | Waaaa! ({other} hurt it!)
 oh: Waaa! | Nnn! (friend! FRIEND!)
 last: GRRRR! (it's gone white in the middle)
+@zib
+scold: That one had SURRENDERED! There are RULES! | We are soldiers, not Vorn! Stand DOWN!
+oh: Hold fire! That is a civilian! | It has a little face! Stop!
+last: I have known your sort in better uniforms.

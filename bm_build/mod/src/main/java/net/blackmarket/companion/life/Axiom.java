@@ -142,16 +142,22 @@ public final class Axiom {
 	}
 	/** 7.0, the owner: "Pls add Axiom's dread and vorn skins to his wardrobe. I have no way to switch to those after unlocking them, and the new attacks shouldn't be contingent on him wearing those skins" (they aren't: what he's learned, he knows, whatever he's painted) */
 	static boolean more;
+	private static void coat(ServerPlayer q, String to) { Kept o = of(q); o.paint = to; dirty = true; save(); for (Life.S st : Life.crew(q)) if (st.r.key.equals("axiom")) { Life.particles(st.f, "minecraft:electric_spark", 24); Life.at(st.f, "playsound minecraft:item.dye.use neutral @a[distance=..20] ~ ~ ~ 1 0.8"); } }
+	/** 7.3, the owner: "Can't change Axiom back to his default skin now that he has vorn/dread skin", "please move his skins to his main wardobe page", "Blue steel is his kingdom blue. No need to lock it by default". There were two pages, and a coat on the one hid whatever you'd picked on the other. It's one page:
+	 *  a coat (rust, blue, dread, vorn) or a plating, and picking either takes off the other */
 	static void wardrobe(ServerPlayer p) {
-		Kept k = of(p); String now = paint(k); var g = new net.blackmarket.companion.ui.Page("Axiom's Wardrobe", 0x4A92E0).text("Both of his forms wear the same skin. His abilities work in all of them.");
-		String[][] all = { { "", "Rusted Autumn", "Orange and brown, as the Autumn Kingdom left him.", "" }, { "blue", "Kingdom Blue", "Blue steel, as he was made.", "Bring Axiom to the Underwater Kingdom to unlock this." }, { "dread", "Dread", "Black and red, with the dark in its seams.", "Give Axiom a Shadow Essence to unlock this and the Dread Spin." }, { "vorn", "Vorn", "Violet, black and green.", "Give Axiom Vorn DNA to unlock this and the Vorn Forcefield." } }; int[] col = { 0xD2702A, 0x4A92E0, 0xD01838, 0x5CFF70 }; List<String> can = paints(k);
-		for (int i = 0; i < all.length; i++) { String[] a = all[i]; boolean ok = can.contains(a[0]); g.button((a[0].equals(now) ? "\u2714 " : "") + a[1] + (ok ? "" : " (locked)"), ok ? col[i] : 0x808080, ok ? a[2] : a[3], q -> { Kept o = of(q); if (!paints(o).contains(a[0])) { q.sendOverlayMessage(Component.literal(a[3]).withColor(0xE8D8B0)); } else { o.paint = a[0].isEmpty() ? null : a[0]; dirty = true; save(); for (Life.S st : Life.crew(q)) if (st.r.key.equals("axiom")) { Life.particles(st.f, "minecraft:electric_spark", 24); Life.at(st.f, "playsound minecraft:item.dye.use neutral @a[distance=..20] ~ ~ ~ 1 0.8"); } } wardrobe(q); }); }
+		Kept k = of(p); List<Looks.Pick> rows = Looks.picks(p, "axiom"); String plate = ""; for (Looks.Pick r : rows) if (r.kind() == 'c' && r.on() && !r.name().equals("Blue steel")) plate = r.name(); String now = k.paint == null ? plate.isEmpty() ? "rust" : "plate" : k.paint;
+		var g = new net.blackmarket.companion.ui.Page("Axiom's Wardrobe", 0x4A92E0).text("Both of his forms wear the same skin. His abilities work in all of them.");
+		String[][] all = { { "blue", "Blue Steel", "The blue he was made in.", "" }, { "rust", "Rusted Autumn", "Orange and brown, as the Autumn Kingdom left him.", "" }, { "dread", "Dread", "Black and red, with the dark in its seams.", "Give Axiom a Shadow Essence to unlock this and the Dread Spin." }, { "vorn", "Vorn", "Violet, black and green.", "Give Axiom Vorn DNA to unlock this and the Vorn Forcefield." } }; int[] col = { 0x4A92E0, 0xD2702A, 0xD01838, 0x5CFF70 };
+		for (int i = 0; i < all.length; i++) { String[] a = all[i]; boolean ok = a[3].isEmpty() || k.coats != null && k.coats.contains(a[0]); g.button((a[0].equals(now) ? "\u2714 " : "") + a[1] + (ok ? "" : " (locked)"), ok ? col[i] : 0x808080, a[0].equals(now) ? "Wearing now." : ok ? a[2] : a[3], q -> { if (ok) coat(q, a[0]); else q.sendOverlayMessage(Component.literal(a[3]).withColor(0xE8D8B0)); wardrobe(q); }); }
 		boolean old = Classic.on(p, "axiom"); g.button("Look: " + (old ? "Classic" : "New"), 0xFFFFFF, "New: chunkier pixels. Classic: how he used to look. Works with every skin.", q -> Classic.turn(q, "axiom", !old));
-		g.button("Plating, aura & accessories", 0xE8C8F0, "Plating colors (they show on Rusted Autumn), particles, accessories and more.", q -> { more = true; try { if (!Dresser.instead(q, "axiom")) q.level().getServer().getCommands().performPrefixedCommand(q.level().getServer().createCommandSourceStack().withSuppressedOutput(), "execute as " + q.getStringUUID() + " at @s run function bm:p119/plain/axiom"); } finally { more = false; } });
+		if (Rooms.hasHome(p.getUUID().toString(), "axiom")) g.button("Accessories & more", 0xE8C8F0, "Hats, glasses and what changes by itself.", q -> { more = true; try { Dresser.instead(q, "axiom"); } finally { more = false; } });
+		for (Looks.Pick r : rows) {
+			if (r.name().equals("Blue steel")) continue; boolean c = r.kind() == 'c', on = c ? now.equals("plate") && r.on() : r.on();
+			g.button((on ? "\u2714 " : "") + r.name() + (r.locked() ? " (locked)" : ""), r.locked() ? 0x808080 : r.color(), r.locked() ? "Locked. Found in heists or sold by the Tailor." : on ? c ? "Wearing now." : "On. Click to turn it off." : c ? "Click to wear this." : "Particles around him. Click to turn them on.", q -> { if (r.locked()) q.sendOverlayMessage(Component.literal(r.name() + " is locked. Look for it in heists or at the Tailor.").withColor(0xC8B090)); else { r.pick().accept(q); if (c) coat(q, "plate"); } wardrobe(q); });
+		}
 		g.show(p, 2);
 	}
-	private static List<String> paints(Kept k) { List<String> l = new ArrayList<>(List.of("")); if (k.kingdom) l.add("blue"); if (k.coats != null) l.addAll(k.coats); return l; }
-	private static String paint(Kept k) { return k.paint == null ? "" : k.paint; }
 	private static boolean mine(TamableAnimal f) { return Crewed.key(f).equals("axiom"); }
 	private static void learn(ServerPlayer p, TamableAnimal f, String ore, ItemStack held) {
 		Ore o = ORES.get(ore); held.consume(1, p); of(p).learned.add(ore); dirty = true; eyes(f, ore); at(f).over = Life.now + 60; at(f).ore = ore;
@@ -197,8 +203,8 @@ public final class Axiom {
 			if (jets != st.f.entityTags().contains("bm.xjet")) { if (jets) st.f.addTag("bm.xjet"); else { st.f.removeTag("bm.xjet"); st.f.setNoGravity(false); if (!up) off(st.f, a); } }
 			if (jets && Life.now % 20 == 0 && a.sea == 0) { board(p, st.f, a); Life.at(st.f, "playsound minecraft:block.blastfurnace.fire_crackle neutral @a[distance=..24] ~ ~ ~ 1 0.6"); }
 			if (Life.now % 20 == 0 && !of(p).kingdom && Outfits.kingdom(st.f)) {                  // (the owner: "The blue is actually the paint job he receives from Emma and her people when he visits")
-				of(p).kingdom = true; of(p).paint = "blue"; dirty = true; Life.particles(st.f, "minecraft:splash", 30); Life.at(st.f, "playsound minecraft:item.dye.use neutral @a[distance=..20] ~ ~ ~ 1 0.7");
-				p.sendSystemMessage(Component.literal("The people of the Underwater Kingdom gave Axiom a fresh coat of blue! ").withColor(0x4A92E0).append(Component.literal("Change his paint under Axiom's works.").withColor(0xC8C8C8)));
+				of(p).kingdom = true; if (of(p).paint == null) of(p).paint = "blue"; dirty = true; Life.particles(st.f, "minecraft:splash", 30); Life.at(st.f, "playsound minecraft:item.dye.use neutral @a[distance=..20] ~ ~ ~ 1 0.7");
+				p.sendSystemMessage(Component.literal("The people of the Underwater Kingdom gave Axiom a fresh coat of blue! ").withColor(0x4A92E0).append(Component.literal("Change it in his Wardrobe.").withColor(0xC8C8C8)));
 				Life.sayText(st, "I HAVE BEEN PAINTED. IT IS BLUE. NOBODY HAS EVER PAINTED ME BEFORE.", Chatter.Kind.ANSWER);
 			}
 			if (!up && !jets) steady(st.f, p, a); else { a.markAt = -1; a.face = Float.NaN; }
@@ -556,10 +562,10 @@ public final class Axiom {
 	/** (Glue.beforeSend) 6.3, the owner: "Give Axiom a rusted "Autumn" skin that is unlocked by default": the pack's put its own plating on it; with none chosen, it's in its rust till it's been to the kingdom, and whichever you like after. At home as well */
 	public static void each(ServerLevel lv) {
 		for (Life.S st : Life.STATES.values()) {
-			if (!st.r.key.equals("axiom") || st.f.level() != lv || st.f.isRemoved()) continue; var b = net.blackmarket.companion.body.Bodies.of(st.f); if (b == null) continue; load(); String o = Footwear.who(st); Kept k = o == null ? null : data.get(o); boolean blue = k != null && "blue".equals(k.paint); String coat = k != null && ("dread".equals(k.paint) || "vorn".equals(k.paint)) ? "_" + k.paint : "_rust"; boolean mega = Grip.mega(st.f);
+			if (!st.r.key.equals("axiom") || st.f.level() != lv || st.f.isRemoved()) continue; var b = net.blackmarket.companion.body.Bodies.of(st.f); if (b == null) continue; load(); String o = Footwear.who(st); Kept k = o == null ? null : data.get(o); boolean blue = k != null && "blue".equals(k.paint); String coat = k != null && ("dread".equals(k.paint) || "vorn".equals(k.paint)) ? "_" + k.paint : "_rust"; boolean bare = k != null && k.paint != null && !k.paint.equals("plate"); boolean mega = Grip.mega(st.f);
 			for (var d : b.parts) {
 				if (!(d instanceof Display.ItemDisplay q)) continue; var sl = q.getSlot(0); ItemStack it = sl == null ? null : sl.get(); Identifier m = it == null ? null : it.get(DataComponents.ITEM_MODEL); if (m == null || !m.getNamespace().equals("bm")) continue; String p = Classic.plain(m.getPath()); if (!p.startsWith("qm_") && !p.startsWith("qj_") && !p.startsWith("qx_")) continue; String b0 = p.replaceFirst("^qx_", "qm_"); if (mega && b0.startsWith("qj_core")) b0 = "qm_core" + b0.substring(7);
-				if (!coat.equals("_rust")) b0 = b0.replaceFirst("_c\\d$", ""); String to = b0.matches(".*_c\\d$") ? b0 : blue ? b0.replaceFirst("_(rust|dread|vorn)$", "") : b0.replaceFirst("_(rust|dread|vorn)$", "") + coat; if (mega && to.startsWith("qm_") && Seat.has("qx_" + to.substring(3))) to = "qx_" + to.substring(3); if (!to.equals(p) && Seat.has(to)) { ItemStack c = it.copy(); c.set(DataComponents.ITEM_MODEL, Identifier.fromNamespaceAndPath("bm", to)); sl.set(c); }
+				if (bare) b0 = b0.replaceFirst("_c\\d$", ""); String to = b0.matches(".*_c\\d$") ? b0 : blue ? b0.replaceFirst("_(rust|dread|vorn)$", "") : b0.replaceFirst("_(rust|dread|vorn)$", "") + coat; if (mega && to.startsWith("qm_") && Seat.has("qx_" + to.substring(3))) to = "qx_" + to.substring(3); if (!to.equals(p) && Seat.has(to)) { ItemStack c = it.copy(); c.set(DataComponents.ITEM_MODEL, Identifier.fromNamespaceAndPath("bm", to)); sl.set(c); }
 			}
 		}
 	}
@@ -624,7 +630,7 @@ public final class Axiom {
 		if (f != null) a.add(b(p.getVehicle() == f ? "Get off" : "Ride", 0x8AD4F8, "Or sneak + left-click it. Hold jump and let go to leap where you look. Jump in the air to fly. Double-tap: jump to slam down (keep holding jump to brake and land softly; or grab a wall or ceiling), left or right to roll, back to loop. Left-click attacks. Swap hands (F) is the Skyfire. Get off in the air and it hovers.", 1));
 		a.add(b("Storage bin: " + in + "/54", 0xFFE08A, "Open Axiom's storage. It keeps this even while it's away.", 2));
 		a.add(b("Digging: " + (k.dig ? "On" : "Off"), k.dig ? 0x7AFF7A : 0xB0B0B0, "While you ride, Axiom drills a 3x3 path wherever you walk or fly. Look straight down and he digs down by himself. B goes through his tools as you ride: the drill, and with all three of Ava's honors a leveler (a flat road through anything) and a pump (hold right-click: water and lava). It won't break chests, protected places or unbreakable blocks. Click to turn it " + (k.dig ? "off." : "on."), 3));
-		a.add(b("Paint: " + switch (paint(k)) { case "blue" -> "Kingdom Blue"; case "dread" -> "Dread"; case "vorn" -> "Vorn"; default -> "Rusted Autumn"; }, switch (paint(k)) { case "blue" -> 0x4A92E0; case "dread" -> 0xD01838; case "vorn" -> 0x5CFF70; default -> 0xD2702A; }, "Click to change." + (k.kingdom ? "" : " Kingdom Blue: bring Axiom to the Underwater Kingdom.") + (knows(p, "dread") ? "" : " Dread: give him Shadow Essence.") + (knows(p, "vorn") ? "" : " Vorn: give him Vorn DNA."), 5));
+		a.add(b("Skins", 0x4A92E0, "Blue Steel, Rusted Autumn, Dread, Vorn and plating colors.", 5));
 		if (tier(p) < 3) a.add(b("Mega Axiom: Locked", 0x808080, "Raise Axiom to Queen Ava's third honor, then give him an Ethereal Gem.", 6));
 		else if (k.gem == null) a.add(b("Mega Axiom: Needs a gem", 0xE8B0FF, "Right-click Axiom with an Ethereal Gem to power his Mega form.", 6));
 		else { a.add(b("Mega Axiom: " + (k.mega ? "On" : "Off"), k.mega ? 0x7AFF7A : 0xB0B0B0, "Bigger, with rocket launchers, jaws and room for everyone, giants too. Needs Companion size off. Click to turn it " + (k.mega ? "off." : "on."), 6)); a.add(b("Take back the gem", 0xE8B0FF, "Take the Ethereal Gem out. Axiom goes back to his usual form.", 7)); }
@@ -647,7 +653,7 @@ public final class Axiom {
 			case 6 -> { if (k.gem != null && tier(p) >= 3) { k.mega = !k.mega; dirty = true; } }
 			case 7 -> { if (k.gem != null) { SimpleContainer g = new SimpleContainer(1); Bags.read(Life.server, k.gem, g); ItemStack it = g.getItem(0); k.gem = null; k.mega = false; dirty = true; save(); if (!it.isEmpty() && !p.getInventory().add(it)) Block.popResource(p.level(), p.blockPosition(), it); } }
 			case 8 -> { int n = Math.min(16, k.bottles); if (n > 0) { k.bottles -= n; dirty = true; ItemStack it = new ItemStack(Items.EXPERIENCE_BOTTLE, n); if (!p.getInventory().add(it)) Block.popResource(p.level(), p.blockPosition(), it); } }
-			case 5 -> { List<String> l = paints(k); if (l.size() < 2) p.sendOverlayMessage(Component.literal("Bring Axiom to the Underwater Kingdom to unlock Kingdom Blue.").withColor(0x4A92E0)); k.paint = l.get((l.indexOf(paint(k)) + 1) % l.size()); if (k.paint.isEmpty()) k.paint = null; dirty = true; }
+			case 5 -> { wardrobe(p); return true; }
 			case 4 -> { k.take = (k.take + 1) % 3; dirty = true; }
 			default -> {}
 		}

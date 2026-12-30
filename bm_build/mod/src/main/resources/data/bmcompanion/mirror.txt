@@ -345,3 +345,11 @@ t.two: {other}? ...{other}?! (it's hugged the one, and it's hugged the other one
 o.new: Oooh! {outfit}! Ba! (look! LOOK! Look at it!) | WEEE! (new! It's {outfit}!)
 o.again: Ba! ({outfit}! It's its favorite! They're all its favorite) | Goo! (it remembers {outfit}! There's still jam on it)
 o.off: Wee! (it's in the nuddy) | Ba! (all its own stars again!)
+@zib
+t.meet: Imposter! ...What is the password? ...That IS the password! | A second Zib! At last, somebody who will LISTEN!
+t.re: Do you also hear the beep? ...Good. It is not just me. | Which one of us is the evil one? It is usually the one with a beard.
+t.frame: You have me in a small square. Is this a wanted poster? | Hold on, little me! I will negotiate!
+t.two: There are two of {other}! Which one owes me a cookie? | A cloning accident! It happens! Do not panic, {other}s!
+o.new: {outfit}! How is my collar? Is my collar terrifying? | Full {outfit}! Somebody hold a parade!
+o.again: {outfit}, back in service! | This one still has a cookie in the pocket! {outfit}, you are a FRIEND!
+o.off: Standard issue again. | Out of uniform! I mean, INTO uniform!

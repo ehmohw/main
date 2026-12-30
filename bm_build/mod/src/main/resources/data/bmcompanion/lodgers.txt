@@ -1,0 +1,288 @@
+# 7.3: everybody who isn't a main follower, at home (life/Lodgers). The owner: "All followers should be able to room."
+# lg.food: what it eats | lg.home: you're back | lg.idle | lg.eat | lg.sit | lg.like: something in the room | lg.disc: a record's on | lg.bed
+@frog
+lg.food: slime_ball
+lg.home: You're back. Rent's paid. Mine, not yours. | Hm. Wipe your feet.
+lg.idle: (he combs the mustache) | A professional needs a quiet room. This will do. | Nobody saw me here. Nobody.
+lg.eat: Fly. Aged. Excellent year.
+lg.sit: Five minutes. I charge by the hour.
+lg.like: Tasteful. I'd rob it.
+lg.disc: I used to know the man who played that. I used to know where he was buried, too.
+lg.bed: Lights off. Nobody kiss anybody.
+@don
+lg.food: cooked_beef
+lg.home: WOOF! (all four paws leave the ground) | *AWOO!* (he's brought you a shoe. It's his now)
+lg.idle: (he turns round three times, and forgets why) | (he's guarding the door. From the door) | *boof* (at nothing. He's sure of it)
+lg.eat: *CHOMP* (gone. He's looking for it)
+lg.sit: (he sits, very straight, in case there's a treat)
+lg.like: *sniff sniff* ...*sneeze* (he approves)
+lg.disc: *AROOOO!* (he knows this one)
+lg.bed: *huff* (his feet are running already)
+@wil
+lg.food: bread
+lg.home: You came back. People do not always come back. | Good evening. I have kept the door.
+lg.idle: It is very quiet. It is a kind quiet. | I had a room once. It did not have a window. | I have slept for a long time. I would rather stand by the light a while.
+lg.eat: Bread. It has not changed at all.
+lg.sit: These old bones thank you for the seat.
+lg.like: My grandfather would have liked that.
+lg.disc: We had a fiddler. He knew only this one, I think.
+lg.bed: Rest well, friend. I will wake up this time.
+@stalker
+lg.food: rotten_flesh
+lg.home: (it's in the corner. It has been in the corner the whole time) | (it lowers its head, all the way to the floor)
+lg.idle: (it's watching the lamp. It has not decided about the lamp) | (it paces the wall, once, without a sound) | (its shadow gets up a moment after it does)
+lg.eat: (it turns its back to eat. It's being polite)
+lg.sit: (it folds up, and there's only the eyes)
+lg.like: (it puts one claw on it, very lightly)
+lg.disc: (its head tilts. And tilts. And tilts)
+lg.bed: (the dark in the corner breathes out)
+@lantern
+lg.food: pumpkin_pie
+lg.home: (it flares up, all orange, and skitters to your feet) | (eight little taps on the floor. Hello)
+lg.idle: (it's hanging a web, very neatly, where it'll catch the light) | (its candle gutters, and steadies) | (it's trying all the corners. That one's the best corner)
+lg.eat: (it eats the pie. It has thought about it, and it eats the pie)
+lg.sit: (it tucks its legs in, one, two, three... eight)
+lg.like: (it lights it up from underneath, to see)
+lg.disc: (its shadow's dancing on the ceiling)
+lg.bed: (it turns itself down to an ember)
+@rufus
+lg.food: cooked_chicken
+lg.home: Boss. Nobody came by. I checked twice. | You're late. Not that I was counting. I don't bill for counting.
+lg.idle: (he flips a coin, and doesn't look at it) | A roof, and nobody's shooting at it. Weird. | Best contract I ever had. Don't tell the others.
+lg.eat: Hot food. That wasn't in the contract. I'm not complaining.
+lg.sit: (he puts his boots up) Clock's still running.
+lg.like: That's worth something. ...I'm only saying.
+lg.disc: They played this at a job once. Bad job. Good song.
+lg.bed: Wake me if it's money. ...Or if it's you.
+@batty
+lg.food: sweet_berries
+lg.home: You came back! ...I mean. Whatever. | (she drops off the ceiling) Miss me?
+lg.idle: I'm not brooding. I'm RESTING. Broodily. | Nobody's ever given me a room without bars. | (she's upside down, reading something. She's holding it the right way up)
+lg.eat: Berry. Red. Dramatic. Perfect.
+lg.sit: The right way up. For YOU.
+lg.like: Okay. That's actually cute. Don't quote me.
+lg.disc: Turn it up! ...The gloomy part!
+lg.bed: Morning already? Good night.
+@eggbert
+lg.food: wheat_seeds
+lg.home: Reporting! Nothing's cracked! | You're home. It got warmer. That's just science.
+lg.idle: I used to have a lair. It was damp. This is better. | (he rolls from one end of the room to the other, on purpose) | Somebody put a cushion out. For ME?
+lg.eat: (crunch) Don't watch. I drip.
+lg.sit: (he settles down, like he's being kept warm)
+lg.like: It's round. I trust it.
+lg.disc: I can wobble to this!
+lg.bed: Careful round the edges. I'm asleep.
+@count
+lg.food: golden_apple
+lg.home: Ah. You find me at my leisure. | Welcome to my estate. It's cozy. One hears that's fashionable.
+lg.idle: One, one empty room. Two, two windows. Ha. Forgive me. A habit. | A gentleman doesn't lurk. He occupies. | I've begun a letter of apology. I'm on the fourth volume.
+lg.eat: From a plate. We are not animals.
+lg.sit: (he sweeps his cape aside, and sits, and sweeps it back)
+lg.like: Exquisite. I'd have stolen it, once.
+lg.disc: A waltz! ...It's not a waltz. I shall waltz.
+lg.bed: Draw the curtains. No. Draw them HARDER.
+@dragon
+lg.food: cookie
+lg.home: RAWR! That means hi! | You're HOME! I drew you! I mean, I'm drawn! Look!
+lg.idle: I'm guarding the treasure! It's a sock! | (he breathes a little crayon fire at the wall. It doesn't come off) | BRAINS! ...No. SNACKS!
+lg.eat: NOM! Nine teeth! I used ALL of them!
+lg.sit: Dragons do too sit!
+lg.like: MINE! ...You can share it.
+lg.disc: ROCK AND ROAR!
+lg.bed: I'm not tired! I'm a... I'm a... rawr.
+@eraser
+lg.food: paper
+lg.home: Oh! You're back! I tidied. I tidied a LOT. S-sorry about the rug. | H-hi! I only rubbed out one thing. It was a smudge. I think.
+lg.idle: (it's rubbing at a mark on the floor. It's a knot in the wood) | Is this okay? Am I in the way? I can be smaller. | I've left everybody's homework alone. All day!
+lg.eat: (it nibbles the corner, and says sorry to it)
+lg.sit: I'll only take up the edge.
+lg.like: That's so nice. I won't touch it. I WON'T touch it.
+lg.disc: Oh, I like it! It doesn't smudge!
+lg.bed: Good night. S-sorry if I snore. It's mostly squeaking.
+@cursor
+lg.food: cake
+lg.home: Welcome back! You have (1) new me! | (it clicks on you, twice, fondly)
+lg.idle: (it's hovering over everything, to see if it lights up) | (it turned into a little hourglass, and then it got over it) | I tried to drag the wall. Access denied.
+lg.eat: Downloading! ...Done!
+lg.sit: Idle! In a good way!
+lg.like: This one's clickable! I clicked it! It didn't do anything! It was great!
+lg.disc: Volume up!
+lg.bed: Entering sleep mode...
+@inkblot
+lg.food: ink_sac
+lg.home: (it goes splat, with joy, and it's shaped like you) | (it's a heart. It's a wobbly heart)
+lg.idle: (it's a cat. No, it's a boat. It's waiting for you to guess) | (it left a small footprint. It's admiring it) | (it's dripping up the wall, to see what's there)
+lg.eat: (it's bigger now. It's delighted)
+lg.sit: (it's a puddle. It's a very relaxed puddle)
+lg.like: (it turns into it, to be nice)
+lg.disc: (it's a note! It's two notes!)
+lg.bed: (it dries out a little round the edges. Zzz, in ink)
+@speech
+lg.food: paper
+lg.home: MEANWHILE... at home! You're HERE! | TA-DA!
+lg.idle: (it's got "..." in it) | THUD! That was the cat next door. I'm just captioning. | [quiet, cozy music plays]
+lg.eat: MUNCH! CRUNCH! GULP!
+lg.sit: PLOP!
+lg.like: OOOH! AAAH!
+lg.disc: BOOM! CHICKA! BOOM!
+lg.bed: ZZZZZ...
+@dryad
+lg.food: brown_mushroom
+lg.home: Hello again! Something came up by the window while you were out! | You smell of the road. It's a good smell. It's got seeds in it.
+lg.idle: (a very small mushroom comes up where she was standing) | It's dry in here. I don't mind. I'll be damp for everybody. | I told the floor about trees. It used to be one. It cried a bit.
+lg.eat: I'm not eating it. We're having lunch TOGETHER.
+lg.sit: I'll sit here till I sprout.
+lg.like: Can I grow something on it? Only a little something?
+lg.disc: Things grow faster when it plays. Look!
+lg.bed: Good night. Mind the sprouts.
+@mireling
+lg.food: slime_ball
+lg.home: (it blinks at you, one eye after another, and holds up its arms) | (it's got hold of your finger)
+lg.idle: (it's found the drip under the sink. It's in love) | (it peeks over the edge of its puddle, to check that you're there) | (it's made a smaller puddle, for a friend)
+lg.eat: (one long slurp. Every eye closes)
+lg.sit: (it sinks to its middle in nothing at all, and stays there)
+lg.like: (it pats it. It's a bit sticky now)
+lg.disc: (it's bobbing. All of the eyes are bobbing)
+lg.bed: (glub. ...glub)
+@pxcecil
+lg.food: golden_apple
+lg.home: Welcome back. I've saved your progress. | Ah! Player one returns! I've been in the pause menu for HOURS!
+lg.idle: This room has excellent resolution. Compared to me. | I walked into the wall for a while. It's how we find secrets. | My knees hurt. Both pixels.
+lg.eat: (one heart comes back)
+lg.sit: One frame, I'm up. The next frame, I'm down. Smooth.
+lg.like: A collectible! Is there a counter?
+lg.disc: Sixteen bits! What will they think of next?
+lg.bed: Please wait. Do not turn off the wizard.
+@pxleo
+lg.food: cooked_beef
+lg.home: Checkpoint reached. | All clear. Welcome home.
+lg.idle: (he walks to the end of the room, turns, and walks back) | I have not smashed the pots. I want that noted. | Quiet level.
+lg.eat: Health restored.
+lg.sit: A rest at the save point.
+lg.like: Key item.
+lg.disc: Good tempo. For marching.
+lg.bed: Saving. Good night.
+@pxemma
+lg.food: cookie
+lg.home: You're back on my SCREEN! | Player one! I waited in the lobby!
+lg.idle: I jumped at every wall! No secrets! YET! | This is my house level! It's got no enemies in it! It's the BEST one! | I found a coin! It was mine! I found it AGAIN!
+lg.eat: Power-up! Ba-da-DING!
+lg.sit: Pressing down! I'm crouching! Is this sitting?
+lg.like: Ooh! Shiny sprite!
+lg.disc: It's got the good beeps!
+lg.bed: Continue? Ten... nine... eight... zzz.
+@sky
+lg.food: honey_bottle
+lg.home: Sunny: They're BACK! Everybody shine! | Snooze: ...you're home... that's nice... five more minutes...
+lg.idle: Sunny: Four walls! We've never had WALLS! | (Twinkle's counting herself. One) | Snooze: ...is this a ceiling... I've always wanted to be under one...
+lg.eat: Sunny: We're sharing! Snooze had hers in her sleep!
+lg.sit: Snooze: ...finally...
+lg.like: Sunny: It's shiny! It's like Twinkle! ...Sorry, Twinkle!
+lg.disc: Sunny: From the TOP! Snooze: ...from the bottom...
+lg.bed: Sunny: That's me done! Twinkle, you're up!
+@ratking
+lg.food: golden_carrot
+lg.home: Ah, there you are. I've audited your cupboards. You're poor, but honest. Mostly. | Come in, come in. Mind the merchandise.
+lg.idle: (he's dealing himself a hand. He's cheating) | A king ought to have a crown, a cape and a back door. Where's the back door? | Dry floor, warm walls, and nobody's asking questions. I may retire.
+lg.eat: Is there cheese? There's always supposed to be cheese.
+lg.sit: This will do for a throne.
+lg.like: Lovely piece. Did it fall off a ship? The good ones do.
+lg.disc: The old smugglers' tune! ...It's about a duck. It's always about a duck.
+lg.bed: Bolt the door. I know people. I know the WRONG people.
+@cake
+lg.food: sugar
+lg.home: You're home! Did you bring a fork? NO fork? GOOD! | Surprise! ...I say that every time. It's the job.
+lg.idle: (it's checking its icing in a window) | I'm staying away from the oven. We've got history. | It's somebody's birthday somewhere!
+lg.eat: I'm only having the topping! It's not weird!
+lg.sit: I'm on DISPLAY!
+lg.like: Now THAT'S a centerpiece! After me!
+lg.disc: (its candle's flickering in time)
+lg.bed: Blow me out? Gently!
+@sapling
+lg.food: bone_meal
+lg.home: You came back! I grew! Look! ...It's a very small bit! | (it waves every leaf it's got)
+lg.idle: (it's following the sunny patch across the floor) | I've got a new leaf! I'm calling it Leaf! | Is it spring in here?
+lg.eat: (it wiggles its roots in it)
+lg.sit: I'm planted!
+lg.like: Can I grow up as big as that?
+lg.disc: Sing the other bit! I like the singing bit!
+lg.bed: (it folds all its leaves in)
+@spawner
+lg.food: bread
+lg.home: Friend! FRIEND! I made toast! | (its ember jumps up, bright yellow)
+lg.idle: (it's keeping the room warm. It's its favorite thing to make) | I nearly made a skeleton! I made a crumpet! | It's so quiet. I like it. Nobody's screaming.
+lg.eat: (crunch. It's the crust)
+lg.sit: (it settles, and glows, and ticks as it cools)
+lg.like: Ooh! Would it like to be warm?
+lg.disc: (its flame's keeping time)
+lg.bed: Down to the pilot light. Good night, friends.
+@cairn
+lg.food: flint
+lg.home: You found the way. Good. | Here you are. Here is a good place to be.
+lg.idle: (it's moved a stone from its left side to its right. It's thinking) | Someone will want to know which way the kitchen is. I'll stand here. | I've been a mile from anywhere. This is somewhere.
+lg.eat: (grind. grind. It's in no hurry)
+lg.sit: (it stacks itself up, and stops)
+lg.like: That'd make a fine marker.
+lg.disc: Low notes. I can feel those.
+lg.bed: I'll still be here in the morning. It's what I do.
+@knight
+lg.food: bread
+lg.home: My lord. The room is held. | Captain Vane, at the door. As ever.
+lg.idle: (it's standing to attention, facing the coat rack) | I guarded a stair for a hundred years. This has a better view. | No enemies. One draft. I am watching the draft.
+lg.eat: (the visor goes up. The bread goes in. The visor comes down)
+lg.sit: At ease. ...This is me at ease.
+lg.like: I will guard that, too.
+lg.disc: A march! ...It is not a march. I will march quietly.
+lg.bed: I do not sleep. I will close my eyes and be mistaken.
+@mimic
+lg.food: gold_nugget
+lg.home: (LICK. All the way up) | ...oh, it's YOU! I was being furniture!
+lg.idle: (it's standing next to a chest, being a chest) | I let somebody put a sock in me! I gave it back! | (its tongue's out. It's forgotten about it)
+lg.eat: CLANG! Mmm! Coins!
+lg.sit: (THUNK. It's a chest)
+lg.like: Hello, gorgeous. Do you open?
+lg.disc: (its lid's clapping along)
+lg.bed: (click. It's locked. Something inside is snoring)
+@ferro
+lg.food: iron_nugget
+lg.home: ...hello. (it's got two spoons and a nail on it) | (it slides up your boot, and back down. That's a hug)
+lg.idle: ...the doorknob likes me. | (it's a chair. It's a small table. It's bored) | (every pin in the room has turned to face it)
+lg.eat: ...sharp. Good.
+lg.sit: (it melts into the seat. All the way into the seat)
+lg.like: ...is it iron? It could be iron if it tried.
+lg.disc: (it's rippling, one ring for every beat)
+lg.bed: ...flat now. Mind your feet.
+@rex
+lg.food: beef
+lg.home: (a rumble you can feel in your teeth. It's happy) | (its tail's wagging. Several things have fallen over)
+lg.idle: (it's trying to turn round. It's a process) | (it put its chin on the windowsill. The windowsill's doing its best) | (its plates glow a little, blue, while it dreams with its eyes open)
+lg.eat: (one bite. It looks at you. Was that all?)
+lg.sit: (WHUMP. Dust comes down)
+lg.like: (it sniffs it. It's stuck to its nose)
+lg.disc: (stomp. stomp. The record skips)
+lg.bed: (it curls up, nose to tail, and the floor gets warm)
+@talus
+lg.food: melon_slice
+lg.home: (it thumps its chest, softly, so as not to wake the walls) | (it holds out one enormous finger)
+lg.idle: (it's moss-watching. Its own) | (it picked up a chair, looked under it, and put it back exactly) | (it's humming, like a hill hums)
+lg.eat: (it shares. It breaks it in half with two fingers)
+lg.sit: (it becomes a hill. There's a hill in the room)
+lg.like: (it turns it to the light, very gently)
+lg.disc: (it's drumming on its knees. It's good)
+lg.bed: (a deep breath in. ...A minute later, out)
+@trivyrn
+lg.food: cooked_salmon
+lg.home: (Squall: They're HOME! Cinder: Took them long enough. Hush: ...hi.) | (all three heads try to get under your arm)
+lg.idle: (Cinder: That's my cushion. Squall: It's our cushion! Hush: ...it's a cushion.) | (Hush is looking out of the window. She's seen a duck. She's told nobody) | (Squall and Cinder are having a staring contest. They've both forgotten why)
+lg.eat: (three heads, one fish. There's a vote)
+lg.sit: (Squall: Down! Cinder: Fine. Hush: ...comfy.)
+lg.like: (Cinder: Shiny. Squall: Very shiny! Hush: ...I like it.)
+lg.disc: (they're singing in three parts. It's not the same song)
+lg.bed: (two of them are asleep. Hush has the first watch)
+@chaos
+lg.home: (every picture in the room turns to look at you. Then it turns them back) | (it's put your shadow on the wrong way round. It's a greeting)
+lg.idle: (it broke a cup. It mended it. It's a slightly better cup) | (it's orbiting the lamp, or the lamp's orbiting it) | (a corner of the room has gone missing. It's looking for it)
+lg.sit: (it sits on the ceiling)
+lg.like: (it adds one small wrong thing to it. It's perfect)
+lg.disc: (it's playing backward. It's lovely backward)
+lg.bed: (it closes, like an eye)

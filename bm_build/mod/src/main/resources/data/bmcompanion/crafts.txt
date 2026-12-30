@@ -211,3 +211,8 @@ tg.do: Hup! (there goes the little red one) | Ba! (whoosh. Bonk. It's fetching i
 tg.hit: BA! (right in the middle! It goes to sit in the middle, too) | Hee hee! (bullseye! Now it's hugging the target)
 sp.do: Grrr! Bonk! Grrr! Bonk! | Ha! (it's walloped him with Saturn)
 dn.bye: Buh-bye, {other}! (it blows a kiss. It's a very small meteor) | Shhhh. (it's tiptoeing. It hasn't got toes)
+@zib
+tg.do: I had the highest score at the academy. Out of two. | Target acquired!
+tg.hit: BULLSEYE! What is a bullseye? Why the bull's? | Direct hit! Tell somebody!
+sp.do: Surrender, straw man! | This one has excellent discipline. It does not even blink.
+dn.bye: {other} requires radio silence. Withdrawing! | Understood, {other}. I will be on the usual frequency.

@@ -27,7 +27,7 @@ final class Pranks {
 
 	/** how fond each is of it (anybody will get their own back) */
 	private static final Map<String, Integer> WILL = Map.ofEntries(Map.entry("pearlq", 6), Map.entry("cecil", 6), Map.entry("emma", 5), Map.entry("kettle", 5), Map.entry("tul", 4), Map.entry("glitch", 4), Map.entry("gem", 4), Map.entry("ashur", 4), Map.entry("gdoodle", 4),
-		Map.entry("bender", 3), Map.entry("nia", 3), Map.entry("celi", 2), Map.entry("pearl", 2), Map.entry("capshun", 2), Map.entry("neighbor", 2), Map.entry("kw", 2), Map.entry("vexis", 1), Map.entry("apo", 1), Map.entry("leo", 1), Map.entry("fract", 3), Map.entry("galax", 5), Map.entry("patch", 5), Map.entry("axel", 4), Map.entry("gameboy", 4), Map.entry("aristo", 3), Map.entry("emerson", 2), Map.entry("axiom", 1), Map.entry("vivi", 3), Map.entry("allie", 4), Map.entry("steve", 3));
+		Map.entry("bender", 3), Map.entry("nia", 3), Map.entry("celi", 2), Map.entry("pearl", 2), Map.entry("capshun", 2), Map.entry("neighbor", 2), Map.entry("kw", 2), Map.entry("vexis", 1), Map.entry("apo", 1), Map.entry("leo", 1), Map.entry("fract", 3), Map.entry("galax", 5), Map.entry("patch", 5), Map.entry("axel", 4), Map.entry("gameboy", 4), Map.entry("aristo", 3), Map.entry("emerson", 2), Map.entry("axiom", 1), Map.entry("vivi", 3), Map.entry("allie", 4), Map.entry("zib", 2), Map.entry("steve", 3));
 	private static final List<String> LIVE = List.of("boo", "back", "copy", "snow");
 
 	private static final class Grudge { String owner, of, on; long day; }

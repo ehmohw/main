@@ -344,3 +344,11 @@ a.enchant: Bwooo... (it's trying to catch the letters) | Num? (it ate a letter)
 a.trade: Ba! Ba! (it's told the man that he's got a nice nose) | Ooooh! (green shiny!)
 a.brew: Blub blub! | Oooh! Num? (no. NO num)
 a.farm: Wee! (it's brought the sun closer. A bit. For the carrots) | Ba! (it found a worm! It's keeping it!)
+@zib
+a.craft: You put sticks in a square, and it becomes a TOOL? Explain! | At home we have a machine for that. It is always broken. | Excellent assembly, commander!
+a.smelt: Fire in a box! You have tamed it! | It went in as a rock! It came out as a better rock! | Is there a snack setting?
+a.anvil: Hit it again! That is how we fix our computers, too! | You named it! Weapons fight harder if they have a name! | CLANG! My antennae felt that.
+a.enchant: The book is speaking my language! It is about soup! | You have paid for magic with your own cleverness. Risky! | I scanned it. It says "sparkly." That is all that it says.
+a.trade: He said "hrmm." I think that you are engaged. | You gave him rocks, and he gave you bread. Do NOT tell him about rocks! | His nose is a communications array. I am sure of it.
+a.brew: Bubbles! Color! That is ALL of chemistry! | Drink it! For science! After somebody else does! | Ours came in a tube. This has more drama.
+a.farm: The ground makes FOOD? By ITSELF? | You bury it, and you wait. That is not farming. That is a funeral with a happy ending. | This one is orange, and it was hiding.

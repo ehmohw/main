@@ -102,3 +102,5 @@ ev.see: {other}, sweetie, that's a TERRIBLE plan. Who's your investor? ...I'm no
 ev.see: (it shines on {other}'s hands, until {other} puts them behind their back) | (it shows {other} a small, black pane of itself, and shakes its head)
 @galax
 ev.see: {other}! Nnn! (it's shaking its planets at {other}) | Uh-oh. (it saw that. It's going to tell the Lightbringer)
+@zib
+ev.see: {other}, that is villainy! I have a form for that! | I am watching you, {other}. I have three settings of watching.

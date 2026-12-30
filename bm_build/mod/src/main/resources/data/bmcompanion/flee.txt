@@ -131,3 +131,6 @@ fl.vorn: (it goes edge on, and thinner, and then there's only a glint, a long wa
 @galax
 fl.dread: Nnnn! NNNN! (it wants to go HOME!) (and it folds up as small as a marble, and it's gone) | WAAAA! (too dark! Wrong dark!)
 fl.vorn: EEP! (it knows what those are! It's seen the inside of their jars!) (pop) | Nnn! Buh-bye! BUH-BYE!
+@zib
+fl.dread: I have no training for that. Nobody has training for that. I am beaming up! | It looked like a hole in the sky, and it KNEW MY NAME! Retreat!
+fl.vorn: That is what took my squad. I cannot. I am sorry, commander. I cannot. (he's gone, in a beam of light) | My legs have decided! I am going with my legs!

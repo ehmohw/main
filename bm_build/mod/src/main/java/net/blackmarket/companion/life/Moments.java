@@ -398,6 +398,7 @@ final class Moments {
 			case "galax" -> "Oooooh! (hot star!)";
 			case "vivi" -> "A fire that's just for SITTING by. Imagine.";
 			case "allie" -> "Fire! ...The GOOD kind! Everybody, hero circle!";
+			case "zib" -> "You have captured a small star! And you are COOKING on it!";
 			case "steve" -> "s'mores mod when";
 			case "emerson" -> "There. That's the best ceiling there is, and the best company under it.";
 			case "axel" -> "OKAY! Who's got a story? I've got a story! It's got a goose in it!";
@@ -440,6 +441,7 @@ final class Moments {
 			case "galax" -> "Ba ba goo! And BOOM! (that is the whole story)";
 			case "vivi" -> "We used to burn chair legs. Then chairs. I bought a chair factory. Guess why.";
 			case "allie" -> "I once saved a marshmallow from a fire like this! I ATE it! But I SAVED it!";
+			case "zib" -> "On my ship, we had a song for this. I will hum the short part.";
 			case "steve" -> "(he looks at the fire. He puts a steak on it)";
 			case "emerson" -> "I used to look at a painted sky, and think that it was enough.";
 			case "axel" -> "The sparks look like leaves going UP! They're going home!";
@@ -482,6 +484,7 @@ final class Moments {
 			case "galax" -> "Nnn! (not sleepy! ...Hwaaah)";
 			case "vivi" -> "I'll take first watch. Nobody robs MY camp.";
 			case "allie" -> "I'll keep watch! All ni... (snore)";
+			case "zib" -> "I have the first watch! ...I will have the first watch lying down.";
 			case "steve" -> "gn all";
 			case "emerson" -> "I'll watch the embers. Sleep, all of you.";
 			case "axel" -> "Best night! Best night! Same again tomorrow?";
@@ -895,6 +898,7 @@ final class Moments {
 						case "galax" -> "GRRR! (big one! Big BAD one!)";
 						case "vivi" -> bname + "! Is that a crown?! Is that a REAL crown?!";
 						case "allie" -> bname + "! A SUPERVILLAIN! A real one! Hold my COOKIE!";
+						case "zib" -> bname + "! I have read the briefing! The briefing says RUN! We are not going to run!";
 						case "steve" -> bname + ". ok. sword out";
 						case "vexis" -> bname + ". It is one, and we are several. I know how that ends. I was the one.";
 						case "ashur" -> bname + "?! Ha! Let's burn it down to cinders!";
@@ -942,6 +946,7 @@ final class Moments {
 					case "galax" -> "Ba! BA! (it said OW!)";
 					case "vivi" -> "It's flinching! Raise the price!";
 					case "allie" -> "It's WINCING! I saw a WINCE! Keep going!";
+					case "zib" -> "It is weakening! Do not let up!";
 					case "steve" -> "half hp";
 					case "vexis" -> "It is losing count of us! I remember that part! Keep going!";
 					case "capshun" -> "*Phase two begins!* Halfway down — don't drop the controller now!";
@@ -1003,6 +1008,7 @@ final class Moments {
 			case "galax" -> "BA! (sun! SUN!)";
 			case "vivi" -> "Good morning! It's already up nine percent!";
 			case "allie" -> "GOOD MORNING, CITY! ...Morning, field!";
+			case "zib" -> "Your star is coming up! It is cooking the enemy! USEFUL star!";
 			case "steve" -> "mobs are burning";
 			case "emerson" -> "Another one. I'll never be tired of being given another one.";
 			case "axel" -> "It's ORANGE! Good MORNING, orange!";
@@ -1041,6 +1047,7 @@ final class Moments {
 			case "galax" -> "Buh-bye, sun! Buh-bye!";
 			case "vivi" -> "Gold! The whole SKY! Somebody get a bucket!";
 			case "allie" -> "The sky's gone my COLORS! It's a FAN!";
+			case "zib" -> "There goes the big light. Do not worry. It is on a schedule.";
 			case "steve" -> "should sleep soon";
 			case "emerson" -> "Lamps on. Let's see who's still out.";
 			case "axel" -> "That's the whole kingdom, that color. Right there.";

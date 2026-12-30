@@ -233,3 +233,8 @@ c.cold: Brrrr! Hee! (its breath's got snowflakes in) | Oooh! (cold's normal! It'
 c.hot: Hoooot. (it's lying on its back) | Pfff. (it's fanning itself with an arm)
 c.shore: OOOH! (there's more sand than STARS! ...Is there?) | Wee! (it made the tide come in. It didn't mean to)
 c.near: Ba! (its favorite! It's gone round it) | Oooh. (that. It likes that)
+@zib
+c.cold: My antennae have gone stiff. I am receiving Norway. | It is colder than space, and space has an EXCUSE! | I have lost contact with my toes.
+c.hot: I am a cool-climate alien, commander! | The air is wobbling! Is it ALIVE? | I am going to lie down on the outside of this rock and become part of it.
+c.shore: The sea goes out, and it comes back. Every day. Very reliable. I would hire it. | I have found a shell. I spoke into it. It put me on hold. | Sand! In the boots! Sand in the RAY GUN!
+c.near: This is well made. Who is its captain? | I like this. It hums on the right note. | (he gives it a small salute)

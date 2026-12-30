@@ -565,3 +565,16 @@ kn.who: BA?! (who's THERE?!) | Goo! (that means "come in." So does everything el
 kn.barge: EEP! (it's knocked over every one of its planets) | Ba! (it wasn't doing anything! There's jam on it)
 dc.broke: Uh-oh. Uh-oh. (it's looking at the {thing}. It's looking at you) | Waaa! ({thing}!)
 dc.back: BA! ({thing}! It's hugging {thing}!) | Ooooh! (good as new! It licked it, to check)
+@zib
+dy.morn: Your star is up, commander. It is a nice one. Small. | Good morning! All systems adequate!
+dy.bed: Lights down. Engines to a hum. Good night, commander. | I will sleep with one eye open. No. Both closed. I am tired.
+dy.rain: The sky is leaking, and nobody is fixing it! | I like the sound of it on the roof. It is like small meteors, but polite.
+sk.ill: I have caught an Earth germ. It is winning. | My antennae are drooping. Do not look at me.
+sk.soup: Warm! In a bowl! For the inside of me! | I feel eighty percent better! The rest is pride!
+st.story: There were twelve of us on that ship. We had a song. It was a terrible song. I still know my part. I still leave the gaps for theirs. | Donado was in a cage beside mine. He told me one bad joke a day, so that I would stay awake to hear the next one. Do not tell him that I liked them.
+st.snack: Try this. It is from home. Nearly all Earthlings keep it down. | We will share it. Half is for morale.
+st.quiet: (he sits with you and looks up. He doesn't explain anything, for once) | (he's drawing you a small map of where he's from. It takes both sides of the paper)
+kn.who: Who goes there? Friend, foe or delivery? | You knocked! On my planet, we just beam in. It has caused some divorces.
+kn.barge: Hull breach! ...It is only the door. | I nearly vaporized you! I am so glad that I am slow!
+dc.broke: My {thing} has been destroyed! Was it enemy action? | The {thing} is gone. It served with honor.
+dc.back: A new {thing}! Welcome aboard! | You replaced the {thing}! It is the same, but braver!

@@ -42,3 +42,4 @@ allie | pink_wool pink_carpet white_wool yellow_wool pink_bed bell red_banner pi
 vivi | purple_wool purple_carpet yellow_wool gold_block purple_bed clock yellow_banner lantern | gold_ingot clock emerald honey_bottle copper_ingot amethyst_shard | match wanderer aztec bust | wasteland creebet pool
 fract | stained_glass glass sea_lantern beacon end_rod amethyst quartz candle | prismarine_shard clock glowstone_dust amethyst_shard glass_pane | wanderer sunset_dense pond aztec | wither skull_and_roses burning_skull
 galax | glowstone sea_lantern end_rod cake purple_wool pink_wool blue_wool light_blue_wool | snowball slime_ball clock ender_pearl cookie | orb unpacked pool plant | wither fire burning_skull
+zib | redstone_lamp sea_lantern end_rod observer cyan_wool lime_wool iron_block tinted_glass | spyglass compass clock redstone_torch glowstone_dust | orb changing unpacked pointer wanderer | wither burning_skull skull_and_roses

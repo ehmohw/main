@@ -1046,3 +1046,17 @@ r.visit: {other}! BA! (it came by itself! It's a big galaxy!) | Oooh! (it's havi
 r.host: {other}! WEEE! (it's got a VISITOR!) | Num? (it's giving {other} a cookie. It's a bit wet)
 r.steal: Waaa! ({item}! Where's its {item}?!) | Ba? (it's looking for {item}. It's looking at you)
 r.back: BA! {item}! (it's kissing it) | Goo goo goo! ({item}! {item} came HOME!)
+@zib
+r.move: These are... my own quarters? Not a cell? Say it again, so that I can record it! | A base! On EARTH! I will need a flag!
+r.home: Commander on deck! At ease, furniture! | You are back! Nothing has exploded! I would like credit for that! | I kept a light on. It is what we do.
+r.better: Upgrades! Somebody has been in the engine room! | It is better in here! My antennae are STANDING UP!
+r.top: Finest ship in the fleet. It does not even fly. | I sent a picture home. I do not know if anybody got it. I sent it anyway.
+r.bed: Request: one bunk. The floor has been briefed, and it does not want me. | Where does a trooper lie down in here?
+r.light: I am the brightest thing in this room, commander, and I am not very bright! | More lamps! A ship should have running lights!
+r.open: There is a hole in the hull! | It is very... outdoors in here. We would all be in space by now.
+r.fav: A {thing} would look excellent on the bridge. | Permission to dream about a {thing}?
+r.decor: It is a box, commander. I have BEEN in a box. | Could we have one thing on the wall? Just one. So that it knows we live here.
+r.visit: {other}! What a base! What do THESE buttons do? They are cushions! | Requesting permission to touch everything, {other}!
+r.host: {other}! Welcome aboard! Mind the specimens! | Come in, {other}! I have baked! I have baked ALL of it!
+r.steal: My {item} is missing! Seal the exits! | Somebody has taken my {item}. I will find them. I will be very disappointed AT them. | The {item} was on the shelf at nine hundred hours. I have a CHART.
+r.back: The {item} is home! It is more than most of us get! | Rescued! Come here, {item}! What did they DO to you?

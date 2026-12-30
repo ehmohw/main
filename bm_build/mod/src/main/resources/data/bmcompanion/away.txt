@@ -924,3 +924,25 @@ bc.resist: Bonk! Hee hee! Bonk! (it's running into the wall for fun) | Grrr! (it
 bc.jump: Boing! BOING! (it can't even jump. It's doing it anyway) | Wee! (up! UP! UP!)
 bc.strength: Hnnng! (it picked up the cow) | Grrr! (it's flexing. It hasn't got anything to flex)
 bc.regen: Mmmmm. (it's gone pink all through) | Aaah. (a new star just came on! There, look!)
+@zib
+hm.wake: Battle stations! ...Oh. It is only you, commander. | I was not asleep. I was in standby.
+hm.back: Commander on deck! | You were gone for a long time. I counted. I am very good at counting.
+aw.1: Commander? You have stopped transmitting. | Is this a stealth exercise? You are very good at it.
+aw.2: Thirty seconds without a blink. That is an Earth record. | I am scanning you. You are still in there. Good.
+aw.poke: (he prods you with one careful finger, and writes down what happens) | Testing. Testing. Commander, do you receive?
+aw.food: Open the hatch, commander. Here comes the shuttle. | You need fuel. I have brought fuel. It is a cookie. I am being very brave about it.
+aw.throw: (a small pebble bounces off you. He notes the angle) | I have launched a probe. It was a bean.
+aw.back: Signal restored! I was about to send a rescue party. It would have been me. | You are back! I told the mothership that you were "buffering."
+th.snow: I am under fire! Cold fire! | You have declared snow war on a trained soldier. A mistake!
+th.egg: There was a small animal's future in that! | It is dripping down my visor. I do not have a visor. It is dripping down my FACE.
+th.ice: Direct hit! No structural damage! Some emotional damage. | Solid water, at that speed? Rude!
+go.web: I am held! Abort! Abort! | The small eight-legged ones have better engineers than we do.
+go.sand: The ground has my boots. The ground has my BOOTS! | There are faces in it. I have saluted them.
+bc.off: An unlit signal tower! No wonder that nobody visits. | It is only a lamp waiting for orders.
+bc.on: A beam! For ME? ...For us? For everybody. I understand. | My people could see that from orbit. If any of them are looking.
+bc.speed: Engines at one hundred and twenty percent! | Everything is slow! Or I am magnificent!
+bc.haste: My hands are ahead of my brain! | I have polished the ray gun nine times!
+bc.resist: Shields up! | Hit me! Not hard. Hit me medium!
+bc.jump: Low gravity! It is just like home! | I have achieved lift-off!
+bc.strength: I lifted a rock! It was a small rock! It is the principle! | I feel like TWO troopers!
+bc.regen: My old scar has stopped itching. | It is like the sick bay, but nobody shouts.

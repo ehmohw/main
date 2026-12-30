@@ -431,3 +431,13 @@ d.drown: Blub! (no! UP! Up is THAT way!) | Ba! (breathe! Like this! ...It doesn'
 d.fire: Hot! HOT! HOT! | Fffff! (it's blowing on you. That's a solar wind. Sorry)
 d.cactus: Ow! (that's for you. It's saying it for you) | Nnn! (bad plant!)
 d.lava: NNNN! OUT! OUT! | WAAA! (hot, HOT, HOT!)
+@zib
+k.1: Something heard us, and it was not friendly. | That was an alarm. I know an alarm when I trip one.
+k.2: Two alarms. On my ship, that was "get your boots on." | Slowly, commander. Slowly, and on tiptoe.
+k.3: One more, and it opens the hatch. | I want you behind me. I know that I am small. Behind me.
+k.4: It is UP! Run! I will cover you! I will cover you while ALSO running! | Go, go, GO! Do not look for me! I am in FRONT of you!
+d.fall: That is a crash landing, commander! | Your legs are not landing gear!
+d.drown: You breathe AIR! Remember? AIR! | Surface! Surface! That is an ORDER! From ME! To YOU!
+d.fire: Commander is on fire! I repeat, commander is on FIRE! | Vent the atmosphere! No! Do not vent the... ROLL!
+d.cactus: You hugged the wrong one, commander. | That plant is armed.
+d.lava: Not the LAVA! We do not go IN the lava! | Out! OUT! There is no form for this!

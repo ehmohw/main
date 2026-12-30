@@ -35,10 +35,12 @@ ROSTER = {
     'allie': ('f5art_allie', None, 'biped'), 'steve': ('f5art_steve', None, 'biped'), 'vivi': ('f5art_vivi', None, 'biped'),        # (5.7)
     'fract': ('f5art_fract', None, 'float'), 'galax': ('f5art_galax', None, 'float'),       # (7.0)
     'vexis': ('vexis_art', None, 'biped'),                      # (3.6i, the owner: "Vexis needs to be added to the followers' full of life")
+    'zib': ('phase72_art', 'bm.zbr_', 'biped'),                 # (7.3, the owner's yes: a page, a voice and a room of his own)
     'keeper': ('keeper_art', None, 'float'),                    # (3.4e: the Keeper of Bonds - its idle weaving and wings, and its threads)
 }
 # the parts each follower's displays really carry, where the art module's names differ (from the built pack's tags)
 PARTS = {
+    'zib': ('body', 'head', 'eyes', 'arml', 'armr', 'legl', 'legr', 'tail', 'gun'),          # (its "torso" is read as its body: life/Roster.role)
     'cecil': ('body', 'head', 'eyes', 'arm', 'larm'),
     'sovereign': ('body', 'chest', 'head', 'armr', 'arml', 'forer', 'forel', 'legr', 'legl', 'shinr', 'shinl', 'w1r', 'w1l', 'w2r', 'w2l', 'w3r', 'w3l', 'weapon', 'fx'),
 }
@@ -59,6 +61,7 @@ def parts_of(key, A):
 
 
 def parents(key, A, parts):
+    if key == 'zib': return {'body': None, 'head': 'body', 'eyes': 'head', 'arml': 'body', 'armr': 'body', 'legl': None, 'legr': None, 'tail': 'body', 'gun': 'armr'}
     par = dict(getattr(A, 'PARENT', None) or {})
     if par:
         return {p: par.get(p) for p in parts if p in par}

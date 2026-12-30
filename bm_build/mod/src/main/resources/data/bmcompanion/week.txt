@@ -259,3 +259,9 @@ wk.on: BA! {what}! {what}! (it's been ready since breakfast) | WEEE! (it's {what
 sp.say: Blub blub! (it's in the bubbles. You can see its star) | Mmmmm. (somebody's rubbing its middle. It's gone all slow)
 mr.in: Ba! (oooh, a MESS! It's in it!) | Uh-oh. (it's found something with fur on, in {other}'s)
 mr.ow: Aww? (was it the jam?) | Buh-bye... (it's waving from the window)
+@zib
+wk.gift: A duty roster! With FUN on it! I did not know that you could DO that! | Here, commander! I have scheduled spontaneity for Thursday!
+wk.on: Tonight's mission: {what}! | It is {what}! I have been dressed for it since DAWN!
+sp.say: There is mud on my face, and it is on PURPOSE! | They put vegetables on my eyes! I can taste with my eyes, commander! Cucumber!
+mr.in: {other}! Was there a battle? Are you hurt? Is it just... LIKE this? | I have found the floor, {other}! It was under the other floor!
+mr.ow: That visitor has retreated. From my SOCKS. | It was an organized system! It was organized by SMELL!

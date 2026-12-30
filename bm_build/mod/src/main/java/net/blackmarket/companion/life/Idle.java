@@ -258,6 +258,7 @@ final class Idle {
 			case "galax" -> "Hwaaah. Goo... (it is asleep already)";
 			case "vivi" -> "Closing my eyes. I'm not asleep. I'm UNAVAILABLE.";
 			case "allie" -> "Hero nap! In the BOOTS! ...Okay, no boots!";
+			case "zib" -> "Closing my eyes. If anything beeps, wake me.";
 			case "steve" -> "setting spawn";
 			case "emerson" -> "Only for a minute. Wake me if anyone calls.";
 			case "axel" -> "Dibs! Oh, it's bouncy! Oh, I'm asleep.";
@@ -302,6 +303,7 @@ final class Idle {
 			case "galax" -> "Goo! (the ground! Its bed is the GROUND!)";
 			case "vivi" -> "On the ground, darling? I've done it before. I know which rock's a pillow.";
 			case "allie" -> "The whole ground's my bed! It's got a ROOT in it!";
+			case "zib" -> "I have slept on asteroids. This one has grass.";
 			case "steve" -> "no bed. ok";
 			case "emerson" -> "The deck was harder. Good night, all.";
 			case "axel" -> "I've made a pile! Everybody in the pile!";
@@ -365,6 +367,7 @@ final class Idle {
 			case "galax" -> "Oooh! Boing! (sooooft!)";
 			case "vivi" -> "Ooh! It gives! Like a customer!";
 			case "allie" -> "PLOOF! It's a cloud that gave UP!";
+			case "zib" -> "It is soft! It is a TRAP! ...It is a very nice trap.";
 			case "steve" -> "soft block";
 			case "emerson" -> "Now, that's kind on old knees.";
 			case "axel" -> "It's a leaf pile that doesn't ESCAPE!";
@@ -414,6 +417,7 @@ final class Idle {
 			case "galax" -> "Ba! (a seat! It goes round on it)";
 			case "vivi" -> "I'll sit. It's worth more now.";
 			case "allie" -> "A hero's perch! It's very LOW!";
+			case "zib" -> "A seat, cut exactly in half. Who has the rest?";
 			case "steve" -> "half block";
 			case "emerson" -> "Good stone. It's still warm from the sun.";
 			case "axel" -> "Sit! Sit! I'll swing my legs!";
@@ -463,6 +467,7 @@ final class Idle {
 			case "galax" -> "Ba! (hi! Shove up!)";
 			case "vivi" -> "Is this seat taken? It's taken. It's MINE.";
 			case "allie" -> "Team meeting! On the FLOOR!";
+			case "zib" -> "Requesting permission to sit. Granted. By me.";
 			case "steve" -> "(he sits. His legs go straight out)";
 			case "emerson" -> "I'll join you. Mind the cloak.";
 			case "axel" -> "Grass break! Best kind of break!";

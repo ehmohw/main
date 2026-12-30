@@ -336,3 +336,9 @@ x.wf: Brrr. (it's gone round to {other}'s warm side. There isn't one) | {other}?
 z.eth: Oooooh! (it's going round it. Everybody's got to have a sun) | Ba! (star! STAR!)
 z.wf: Aww. (it pats it. It's cold) | Nnn. (somebody's sad in there)
 z.gem: {gem}! BA! (it's kissing it) | Goo! ({gem}'s like its mama! A bit!)
+@zib
+x.eth: {other}, your light readings are off the top of my chart! | {other} is glowing! Is it contagious? May I have some?
+x.wf: {other}, that is cold fire. Come and stand by me. I have a blanket. | I have lost people, too, {other}. It does not burn like that. But I know the smoke.
+z.eth: One stone, and the whole sea is alive from it. We never had a star that did that. | My scanner has begun to sing. It does not have a song setting.
+z.wf: It is a heart, and it is still sending. | Whoever loved that hard had better not be laughed at.
+z.gem: {gem} is a small star that somebody can hold! | {gem} is warm. My instruments are purring.

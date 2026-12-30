@@ -188,3 +188,8 @@ wear leather_chestplate#ff9ad4: A Onesie ~ It hasn't got the legs for it. Or the
 wear leather_helmet#4a62f0: A Bonnet ~ The Lightbringer knitted it. It took a century.
 show ender_pearl: The Marble ~ Still not for swallowing.
 show clock: It Goes Round! ~ So does it!
+@zib
+wear leather_chestplate#3ad8c8: Dress Uniform ~ Eleven buttons. One for each of them.
+wear leather_helmet#7ad87a: Field Cap ~ There are holes cut in it for the antennae.
+show redstone_torch: Mood Lamp ~ It has one mood.
+show compass: Which Way Is Up ~ It isn't sure, either.

@@ -149,3 +149,6 @@ cs.more: (it flashes, on and off, on and off: again! Again!)
 @galax
 cs.watch: WEEE! Ba! WEEE! (it's going round over the stage, like a mirror ball) | Ba ba BA! (it's singing! It's nearly the right song!)
 cs.more: AGAH! (AGAIN! It nearly said it!) | Moooore! (that's a WORD! That's its first WORD!)
+@zib
+cs.watch: It is a transmission, but with FEELINGS! | I am tapping my foot! I did not order it to!
+cs.more: Again! That is not a request! ...It is a request! | They are going to hear that on Neptune!

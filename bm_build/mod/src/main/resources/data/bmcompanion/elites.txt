@@ -175,3 +175,7 @@ sn.free: (it opens all at once, and the thing that held it isn't there anymore) 
 ev.see: NNNN! (it's one of THOSE ones! It's got a bit of those ones in it!) | GRRR! (its middle's gone white hot) | Ba?! (there's a little guy in there!)
 sn.held: Nnnn! NNNN! (it can't go round!) | WAAAA! (it's STUCK! PICK IT UP!)
 sn.free: WEEE! (round! And round! And ROUND!) | Pbbbbt! (to the thing that had it)
+@zib
+ev.see: An Elite. I have seen that suit walk through a wall. The wall was a ship. | There is a very small coward inside that very large suit! | Weapons ready, commander. That one gives the ORDERS.
+sn.held: It has me! It has me! NOT AGAIN! | Commander! I am being abducted! I do not LIKE it!
+sn.free: I am out! Nobody puts Zib in a jar! | Free! All limbs! All antennae!

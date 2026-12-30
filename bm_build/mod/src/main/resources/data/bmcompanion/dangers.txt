@@ -905,3 +905,24 @@ h.boss: GRRRR! (it's put itself in front of you. All eighteen inches of it) | Nn
 h.vault: OOOH! Shiny! (it's in the gold. It's IN the gold) | Num? (no! Not num!)
 h.win: WEEEE! BA! WEEEE! | Hee hee hee! (it's got a gold bar in orbit)
 h.fail: Aww. (it pats you) | Pbbbt! (that's to them)
+@zib
+n.blood: Your moon has changed color. Is anybody going to DO something about it? | The creatures are twice as angry. I have checked it with a chart.
+n.inv: Those are Vorn engines. I would know that sound anywhere. Weapons ready, commander. | They took my squad on a night like this. Not tonight.
+n.dread: My instruments all read zero. Even the clock. | I do not like this dark. It is not the good dark. The good dark has stars in it.
+n.lucky: The sky is dropping presents! We have nothing like this at home! | I have wished for a squad. And a sandwich.
+v.dragon: That creature is the size of a cruiser, and it has OPINIONS! | Aim for the crystals! Crystals are always holding something up!
+v.wither: Three heads, no brain! | It is made of sad sand and spite!
+v.warden: It has no eyes. It has something worse. It has ears. | (he has switched off everything that beeps)
+v.elder: That fish has cursed my thumbs! | A fish with one eye should not have such good aim!
+v.ravager: It has eaten the door! | That is a tank! Somebody has made a tank out of a COW!
+v.creaking: The tree got UP! | Do not look away! I will hold your blink for you!
+b.deep: I will whisper. I am whispering. This is me whispering. | There is something under us that is listening.
+b.soul: There were people here. I have taken off my helmet. I do not have a helmet. | The fire is the wrong color. So is the wind.
+b.basalt: I have landed on eleven moons, and this is the ugliest floor. | Watch your boots, commander.
+b.pale: Somebody has turned the color down on this forest. | The flowers have eyes. I am going to pretend that they do not.
+b.void: Do not step off, commander. I have known people who stepped off. | It is like home, but there are no windows.
+h.in: Going in quietly. (beep) That was not me. | I have studied your heist films. Nobody is allowed to say, "One last job."
+h.boss: That guard is large. I will scan for a weak point. It is his FACE. | Flank him! That is left! My other left!
+h.vault: So this is Earth treasure. It is mostly yellow. | Take only what we can carry! I can carry four things!
+h.win: Mission accomplished! I will need a bigger medal! | We are criminals! It is WONDERFUL!
+h.fail: Retreat! It is only an advance, the other way! | We will not put this in the report.

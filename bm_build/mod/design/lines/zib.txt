@@ -1,0 +1,479 @@
+[abode]
+sc.cook: I have heated the food until it stopped resisting. | On my ship, dinner was a button. This is nine steps, and one of them was fire.
+sc.lift: Earth gravity is heavier than it looks. I will not discuss my arms. | Trooper drill! Up! Down! Up! ...Down.
+sz.grow: The quarters have expanded! Did you use a field generator, or a pickaxe? | There is room for a squad in here now.
+sz.shrink: The hull is closing in! ...No. It is only cozy. | I once lived in an escape pod for a month. This is a palace.
+[accessories]
+ac.on: I have been decorated! For what bravery? | My antennae approve.
+[away]
+hm.wake: Battle stations! ...Oh. It is only you, commander. | I was not asleep. I was in standby.
+hm.back: Commander on deck! | You were gone for a long time. I counted. I am very good at counting.
+aw.1: Commander? You have stopped transmitting. | Is this a stealth exercise? You are very good at it.
+aw.2: Thirty seconds without a blink. That is an Earth record. | I am scanning you. You are still in there. Good.
+aw.poke: (he prods you with one careful finger, and writes down what happens) | Testing. Testing. Commander, do you receive?
+aw.food: Open the hatch, commander. Here comes the shuttle. | You need fuel. I have brought fuel. It is a cookie. I am being very brave about it.
+aw.throw: (a small pebble bounces off you. He notes the angle) | I have launched a probe. It was a bean.
+aw.back: Signal restored! I was about to send a rescue party. It would have been me. | You are back! I told the mothership that you were "buffering."
+th.snow: I am under fire! Cold fire! | You have declared snow war on a trained soldier. A mistake!
+th.egg: There was a small animal's future in that! | It is dripping down my visor. I do not have a visor. It is dripping down my FACE.
+th.ice: Direct hit! No structural damage! Some emotional damage. | Solid water, at that speed? Rude!
+go.web: I am held! Abort! Abort! | The small eight-legged ones have better engineers than we do.
+go.sand: The ground has my boots. The ground has my BOOTS! | There are faces in it. I have saluted them.
+bc.off: An unlit signal tower! No wonder that nobody visits. | It is only a lamp waiting for orders.
+bc.on: A beam! For ME? ...For us? For everybody. I understand. | My people could see that from orbit. If any of them are looking.
+bc.speed: Engines at one hundred and twenty percent! | Everything is slow! Or I am magnificent!
+bc.haste: My hands are ahead of my brain! | I have polished the ray gun nine times!
+bc.resist: Shields up! | Hit me! Not hard. Hit me medium!
+bc.jump: Low gravity! It is just like home! | I have achieved lift-off!
+bc.strength: I lifted a rock! It was a small rock! It is the principle! | I feel like TWO troopers!
+bc.regen: My old scar has stopped itching. | It is like the sick bay, but nobody shouts.
+[bake]
+bk.go: Assemble the ingredients! White dust! Yellow dust! EGG! | I will read the orders. You do the stirring.
+bk.wait: The dough is growing. Should we be armed? | It smells like a planet that I would like to visit.
+bk.done: It is edible! I have tested it four times! | Behold! A warm disc!
+[beds]
+bd.day: You are powering down at noon? Is that allowed? | Rest, commander. I have the watch.
+bd.eve: I have warmed the bed with my ray gun. Lightly. | The pillow is regulation. I checked it for spies.
+bd.late: You cannot sleep? I count stars. I know most of their names. | The quiet is loud here. On a ship, there is always a hum.
+bd.woke: Intruder! ...Commander. That is my bunk. You may have half. | I was dreaming in zero gravity. Then I was on the floor.
+[belongings]
+redstone: Ray Gun Battery ~ Nearly empty. He keeps saying he'll charge it.
+paper: Field Report ~ "Day 212. They put MILK on the small hoops."
+glowstone_dust: Spare Starlight ~ For emergencies, or parties.
+iron_nugget: Loose Bolt ~ Off his first ship. He's never found where it goes.
+feather: Specimen, Chicken ~ "It gave this willingly. We are friends."
+slime_ball: Do Not Touch ~ He has touched it.
+[blasts]
+bl.tnt: Self-destruct! Somebody has pressed the self-destruct! | Take cover, commander! Behind me! I am small, but I am brave!
+bl.boom: Everyone report! Arms? Legs? Antennae? | We used to call that a landing.
+bl.creep: It walked up and exploded. No demands. No speech. What do they WANT? | I tried to make first contact with one. Once.
+bl.hurt: Commander down! ...Commander mostly up! | You are smoking. I am told that is bad for Earthlings.
+[brew]
+cf.brew: Hot bean water. Your whole species runs on it. | I am brewing the fuel.
+cf.sip: Oh. OH. I can hear COLORS. | It is bitter, and I respect it.
+cf.offer: Fuel for the commander! | I made you one. I did not put a finger in it. This time.
+al.try: I have a certificate in chemistry. It is a drawing of a certificate. | Green goes in the purple. That is SCIENCE.
+al.boom: The experiment was a success! It proved that I am flammable! | (his antennae are smoking) Write that down.
+[bunks]
+b.good: {other} is an excellent bunkmate. {other} pretends not to hear me talk to the stars. | {other} asked about my planet. Nobody asks about my planet!
+b.bad: {other} has been relocating my specimens. | {other} breathes loudly. I have filed a report. To myself.
+b.claim: I claim this {thing} for Donadia! | This {thing} is now a restricted area. My restricted area.
+b.cramped: Six to a cabin! It is like the academy. I hated the academy. | Somebody's elbow is in my flight path.
+b.company: I shared a cabin with eleven others. It is good to hear breathing again. | One trooper is not a squad. Two is nearly a squad.
+l.like: Dim, with small lights. It is just like the bridge. | I can see my own glow in here.
+l.not: It is as dark as the space between places. | Request permission for a lamp, commander.
+[carry]
+y.up: I am flying without a ship! This is not regulation! | Mind the antennae!
+y.left: I will wait here, then. A soldier can wait. | Go on! I will guard this exact spot!
+[crafts]
+tg.do: I had the highest score at the academy. Out of two. | Target acquired!
+tg.hit: BULLSEYE! What is a bullseye? Why the bull's? | Direct hit! Tell somebody!
+sp.do: Surrender, straw man! | This one has excellent discipline. It does not even blink.
+dn.bye: {other} requires radio silence. Withdrawing! | Understood, {other}. I will be on the usual frequency.
+[dangers]
+n.blood: Your moon has changed color. Is anybody going to DO something about it? | The creatures are twice as angry. I have checked it with a chart.
+n.inv: Those are Vorn engines. I would know that sound anywhere. Weapons ready, commander. | They took my squad on a night like this. Not tonight.
+n.dread: My instruments all read zero. Even the clock. | I do not like this dark. It is not the good dark. The good dark has stars in it.
+n.lucky: The sky is dropping presents! We have nothing like this at home! | I have wished for a squad. And a sandwich.
+v.dragon: That creature is the size of a cruiser, and it has OPINIONS! | Aim for the crystals! Crystals are always holding something up!
+v.wither: Three heads, no brain! | It is made of sad sand and spite!
+v.warden: It has no eyes. It has something worse. It has ears. | (he has switched off everything that beeps)
+v.elder: That fish has cursed my thumbs! | A fish with one eye should not have such good aim!
+v.ravager: It has eaten the door! | That is a tank! Somebody has made a tank out of a COW!
+v.creaking: The tree got UP! | Do not look away! I will hold your blink for you!
+b.deep: I will whisper. I am whispering. This is me whispering. | There is something under us that is listening.
+b.soul: There were people here. I have taken off my helmet. I do not have a helmet. | The fire is the wrong color. So is the wind.
+b.basalt: I have landed on eleven moons, and this is the ugliest floor. | Watch your boots, commander.
+b.pale: Somebody has turned the color down on this forest. | The flowers have eyes. I am going to pretend that they do not.
+b.void: Do not step off, commander. I have known people who stepped off. | It is like home, but there are no windows.
+h.in: Going in quietly. (beep) That was not me. | I have studied your heist films. Nobody is allowed to say, "One last job."
+h.boss: That guard is large. I will scan for a weak point. It is his FACE. | Flank him! That is left! My other left!
+h.vault: So this is Earth treasure. It is mostly yellow. | Take only what we can carry! I can carry four things!
+h.win: Mission accomplished! I will need a bigger medal! | We are criminals! It is WONDERFUL!
+h.fail: Retreat! It is only an advance, the other way! | We will not put this in the report.
+[days]
+dy.morn: Your star is up, commander. It is a nice one. Small. | Good morning! All systems adequate!
+dy.bed: Lights down. Engines to a hum. Good night, commander. | I will sleep with one eye open. No. Both closed. I am tired.
+dy.rain: The sky is leaking, and nobody is fixing it! | I like the sound of it on the roof. It is like small meteors, but polite.
+sk.ill: I have caught an Earth germ. It is winning. | My antennae are drooping. Do not look at me.
+sk.soup: Warm! In a bowl! For the inside of me! | I feel eighty percent better! The rest is pride!
+st.story: There were twelve of us on that ship. We had a song. It was a terrible song. I still know my part. I still leave the gaps for theirs. | Donado was in a cage beside mine. He told me one bad joke a day, so that I would stay awake to hear the next one. Do not tell him that I liked them.
+st.snack: Try this. It is from home. Nearly all Earthlings keep it down. | We will share it. Half is for morale.
+st.quiet: (he sits with you and looks up. He doesn't explain anything, for once) | (he's drawing you a small map of where he's from. It takes both sides of the paper)
+kn.who: Who goes there? Friend, foe or delivery? | You knocked! On my planet, we just beam in. It has caused some divorces.
+kn.barge: Hull breach! ...It is only the door. | I nearly vaporized you! I am so glad that I am slow!
+dc.broke: My {thing} has been destroyed! Was it enemy action? | The {thing} is gone. It served with honor.
+dc.back: A new {thing}! Welcome aboard! | You replaced the {thing}! It is the same, but braver!
+[diary]
+di.day: MISSION LOG. ATE A POTATO. IT WAS BURIED WHEN THEY FOUND IT. THEY DO THIS ON PURPOSE. | MISSION LOG. A COW LOOKED AT ME. I LOOKED AT THE COW. NEITHER OF US REPORTED IT. | MISSION LOG. SCANNED THE SKY FOR TWO HOURS. NO SIGNAL. IT WAS A NICE SKY, THOUGH.
+di.you: {you} CALLED ME "BUDDY" TODAY. THE COMPUTER SAYS THAT IT IS A SMALL FLOWER. I DO NOT THINK THAT IT IS. | {you} WAITED FOR ME TO CATCH UP. IT IS IN THE RECORD NOW.
+di.other: {other} SHARED FOOD WITH ME. ON SOME PLANETS, WE WOULD BE MARRIED. | {other} IS STRANGE, LOUD AND KIND. I HAVE UPGRADED THEM FROM "SPECIMEN" TO "CREW."
+di.think: THEY SAY "HOW ARE YOU" AND DO NOT WAIT FOR THE REPORT. | IF HOME IS WHERE THE CREW IS, I HAVE MADE A NAVIGATION ERROR, AND I LIKE IT.
+di.list: THINGS THAT ARE NOT ATTACKS / SNEEZING / HUGS / SURPRISE PARTIES | THINGS TO TAKE HOME / HATS / JAM / ONE CHICKEN (ASK IT FIRST)
+di.verse: TWELVE LITTLE LIGHTS / WENT OUT TO SEE THE STARS / I KEEP THE WINDOW OPEN / IN CASE THEY FIND THE CAR
+di.ps: THIS LOG IS CLASSIFIED. PLEASE STOP READING IT. | THE CHICKEN IS NAMED COMMANDER TWO.
+[doings]
+a.craft: You put sticks in a square, and it becomes a TOOL? Explain! | At home we have a machine for that. It is always broken. | Excellent assembly, commander!
+a.smelt: Fire in a box! You have tamed it! | It went in as a rock! It came out as a better rock! | Is there a snack setting?
+a.anvil: Hit it again! That is how we fix our computers, too! | You named it! Weapons fight harder if they have a name! | CLANG! My antennae felt that.
+a.enchant: The book is speaking my language! It is about soup! | You have paid for magic with your own cleverness. Risky! | I scanned it. It says "sparkly." That is all that it says.
+a.trade: He said "hrmm." I think that you are engaged. | You gave him rocks, and he gave you bread. Do NOT tell him about rocks! | His nose is a communications array. I am sure of it.
+a.brew: Bubbles! Color! That is ALL of chemistry! | Drink it! For science! After somebody else does! | Ours came in a tube. This has more drama.
+a.farm: The ground makes FOOD? By ITSELF? | You bury it, and you wait. That is not farming. That is a funeral with a happy ending. | This one is orange, and it was hiding.
+[dreams]
+dm.talk: ...squad... sound off... one... two... three... | ...no, sir... I did not press it... it was pressed when I got here... | ...bring the ship down slowly... mind the chickens...
+dm.mare: They were calling, and I could not find the button! ...I am here. This is Earth. There is a blanket. | The Admiral had all of them in jars! All eleven! ...It was a dream. Say that it was a dream.
+dm.walk: ...on patrol... nothing to report... wall... | ...permission to come aboard... permission granted... I am very polite...
+[evil]
+ev.see: {other}, that is villainy! I have a form for that! | I am watching you, {other}. I have three settings of watching.
+[fiddle]
+fd.bell: All hands! ...It worked. I have all hands. There are two of them. | It says one word, and it says it so WELL.
+fd.clock: You have put time in a small round jail! | We have eleven hours at home. You people are greedy.
+fd.cake: It is a round building made of food. | One slice, for morale!
+fd.pot: I have planted a specimen. Grow! That is an order! | It lives here now. I have given it a rank.
+fd.water: Drink, small green soldier! | I have watered the plant. I did not water my boots. That is a lie.
+fd.ghast: {name} is very dehydrated. We have all had shore leave like that. | Hold on, {name}! Help is on the way! Wet help!
+fd.note: That is the first note of our anthem! There are four hundred more! | Boop. It is a very honest machine.
+fd.golem: A small metal colleague! Report! | He put it in a chest. Then he looked for another chest. I understand him.
+fd.statue: He has gone into standby. | At ease, little one. You have earned it.
+fd.egg: There is a dragon in there, and nobody has put up a SIGN? | I tried to pick it up. It left. Very wise.
+fd.press: I must not press it. I must not... (click) | What does it do? WHAT DOES IT DO?
+[fits]
+fx.see: {other}! New uniform! Have you been promoted? | {other} has changed color. Are you molting?
+[foes]
+f.warden: Do not beep, commander! Whatever you do, do not beep! | It heard my BLINK!
+f.creaking: The heart is in the wood! Somewhere in the wood! | Keep staring! I will describe what is happening behind you! It is BAD!
+f.enderman: He teleports, and he wastes it on carrying DIRT! | Do not look at his face! He is sensitive!
+f.creeper: Hissing! Hissing is never good news! | Back up! It is a walking bad idea!
+f.alien: VORN! For the squad! | I know how those suits come apart. I have had time to think about it.
+f.lucky: It glitters when you hit it! | Do not let it get away! It is full of prizes!
+f.prime: That cow has been to the GYM! | A superior specimen! ...Still a cow!
+[forms]
+x.eth: {other}, your light readings are off the top of my chart! | {other} is glowing! Is it contagious? May I have some?
+x.wf: {other}, that is cold fire. Come and stand by me. I have a blanket. | I have lost people, too, {other}. It does not burn like that. But I know the smoke.
+z.eth: One stone, and the whole sea is alive from it. We never had a star that did that. | My scanner has begun to sing. It does not have a song setting.
+z.wf: It is a heart, and it is still sending. | Whoever loved that hard had better not be laughed at.
+z.gem: {gem} is a small star that somebody can hold! | {gem} is warm. My instruments are purring.
+[furnish_own]
+wear leather_chestplate#3ad8c8: Dress Uniform ~ Eleven buttons. One for each of them.
+wear leather_helmet#7ad87a: Field Cap ~ There are holes cut in it for the antennae.
+show redstone_torch: Mood Lamp ~ It has one mood.
+show compass: Which Way Is Up ~ It isn't sure, either.
+[furnish_own2]
+wear leather_chestplate+emerald/wild: Parade Armor ~ For the parade. When they all come back, there'll be a parade.
+show spyglass: Star-Finder ~ It's always pointed at the same one.
+keep glowstone_dust: From a Long Way Off ~ It's the last bit of the ship's running lights.
+[hearts]
+hi: Trooper Zib, reporting! | You signaled, commander? | I came at once! There was some traffic!
+am: Good morning, commander! Your star has done it again!
+night: The good dark is out. I can see my street from here. Almost.
+rain: It is raining, and you are all just WALKING in it!
+snow: The weather has frozen halfway down!
+hot: My cooling system is only my ears, commander. I do not have ears.
+ocean: So much water! Who left it out?
+cave: It is like the lower decks. Dark, wet, and somebody is groaning.
+nether: Is this the engine room of your planet?
+end: Now THIS is a proper sky! Black! With nothing in it!
+cherry: It is snowing pink! I have no protocol for pink!
+village: Take me to your... no. I said that last time. They took me to a man with a bell.
+p.market: Everyone here is buying something suspicious! I love it! | Do they sell ship parts? I am only looking. I am ALWAYS only looking.
+p.ship: Donadian steel. Put your hand on it, commander. It hums. That is what home sounds like. | Corridor nine. The mess hall was always on corridor nine.
+p.grave: I do not know these ones. I will salute anyway. | On my planet, we put a light up for each. You use stones. Stones last longer.
+p.old: They had a whole city, and they left without closing the windows. | I would like to have met them.
+p.dungeon: A locked room of things that want to bite us. Your planet has HOBBIES. | Weapons out! Dignity optional!
+p.dread: The walls are breathing in, and they never breathe out. | We should not be here, commander. That was not fear. That was math.
+p.deep: (he has put a sock over his beeper) | Quietly. It is dark, and it is somebody's.
+p.nether: Hot, loud, and full of pigs with swords. | I have set my ray gun to "cool." It is not that sort of cool.
+p.ruin: There was a door here once. Somebody had a key to it. | I have found a cup! One cup! I am an ARCHAEOLOGIST!
+p.odd: I have no idea what this is, and I have been to SPACE! | Do not lick it. ...I have licked it.
+m.elite: That one is an officer! | It glows with bad intentions!
+m.champ: That is a champion! I am ALSO a champion! It just has not been announced!
+m.blood: They are coming in waves! I know about waves!
+r.place: Do you remember {place}? I have it marked on my chart, with a small heart. It is a TACTICAL heart. | I logged {place} as "worth coming back to."
+r.boss: When you beat {boss}, I told the whole fleet! I told them that I helped! | {boss} did not expect the commander. Nobody expects the commander!
+r.close: You nearly did not make it, that day. I had already begun the report. I tore it up.
+r.storm: That storm knocked out my antennae for a week. I heard only polka.
+low: I called on the old frequency last night. I do that sometimes. | Eleven is a small number. It is very big when it is missing.
+high: Everything is excellent! I checked twice! | I would like it recorded that I am happy! Time, place and witnesses!
+fr: {other}, I have added you to my squad. It has no paperwork. I did look for some. | If you were a planet, {other}, I would not invade you. | {other}! Teach me the hand slap again!
+re: Received and returned! | That is the nicest transmission of the day! | (he salutes, very fast)
+food: cookie ; bread baked_potato honey_bottle cake glow_berries ; spider_eye pufferfish
+hint: There is a round food. It has small dark rocks in it, and the rocks are GOOD. | I would do many things for a cookie. I should not have told you that.
+picky: {other} is eating leaves. On PURPOSE!
+yuck: {other} ate that, and is still ALIVE! Remarkable!
+disc: This one sounds like a ship that is happy to be going home!
+biome: plains desert end cherry
+wish: night:sky ~ Show him a clear night ~ Commander, may we go and stand under the stars? The good dark, with the lights in it. ~ Not yet. Your star is still showing off. ~ There! Do you see the small green one? Third from the hook. That one. ~ You looked for as long as I did. Nobody looks for that long.
+wish: village:people ~ Visit some Earthlings ~ I wish to observe Earthlings in the wild! ~ We need a settlement. With noses in it. ~ Look at them! They are doing NOTHING, and they are doing it so WELL! ~ One of them gave me a flower! I think that I am the mayor!
+wish: camp:fire ~ Sit by a fire ~ Donado says that Earthlings tell the truth around a fire. I would like to test it. ~ We need a fire. A small one. Not a crash. ~ My turn. The truth is... I pressed the button. That day. I thought it was the lights. ~ You did not laugh, and you did not leave. I will put that in the log, in ink.
+k: compass ~ Trooper's Homing Badge ~ speed:night ~ standard issue. it finds your squad. it has always pointed at a star. today it pointed at you, and i did not report it as a fault. zib ~ The badge points at you now, commander! I have checked it from FOUR directions!
+home: beacon lectern spyglass redstone_lamp ~ salute ~ end_rod ~ (he's polishing the ray gun, and humming somebody else's half of a song) | I keep one lamp on. It is so that a ship could find the place. Any ship.
+[hobbies]
+hb: listening to the stars | lightning_rod=An Antenna, Homemade | redstone_lamp=The Answering Light | jukebox=A Radio That Gets One Station
+hb.do: Hush. There was a beep. ...It was me. | Come in, anyone. This is Zib. The weather here is fine.
+hb.done: Behold, {piece}! It can hear a whisper from nine moons away! | {piece} is working! I heard a voice! It was selling mattresses!
+gm.play: I have a red one, a black one and an angry king! | Is it cheating if I can see through the cards? I am asking for a trooper.
+gm.win: VICTORY! Raise the flag! | I have conquered the table!
+so.over: I have packed for a sleepover! I brought a ration, a flare and a pillow! | Do we take shifts on watch? No? NOBODY keeps watch?
+wl.hang: {what}. I have hung it at eye level. MY eye level. | {what} belongs in the record!
+wl.look: {what}. A good mission. | I look at {what} when I forget how far I have come.
+[homelife]
+hd.as: jack_o_lantern=a terrifying Earthling
+hd.tree: You have brought a tree INSIDE, and you are giving it JEWELRY! | The star goes on top. Yes. I know about that. Lift me up.
+hd.gift: {other}! I have wrapped you an unidentified object! | Merry Christmas, {other}! It is from my planet! It is from my planet's gift shop!
+hd.ta: For ME, {other}? I did not get one last year! I was in a CAGE! | {other}! It is perfect! What is it?
+hd.you: Commander. Merry Christmas. I made it out of the good part of the ship. | This is for you! I asked the chicken what you would like!
+hd.boo: Boo! I am {costume}! See? I am paying TAXES! | Fear me! I am {costume}! I have a MORTGAGE!
+hd.trick: Trick or treat, {other}! Surrender the sugar! | {other}! Tonight, everybody looks like ME! It is my favorite!
+hd.treat: Take one, small ghost! {other}? Is that you, {other}? | A monster! At the DOOR! ...Wait, {other}, your shoe is showing!
+hd.year: Another lap around your star! Well flown, everybody! | Happy New Year! On my planet it is a Tuesday!
+wd.sun: There it goes. A yellow star, going down. My mother has a painting of one. | It has gone round to warm the others.
+wd.mob: {mob} is on the lawn. I have waved. It did not wave. | I have {mob} in my sights! May I? ...Fine. I will only glare.
+wd.you: Commander {you} is incoming! Battle... no! TEA stations! | It is {you}! I would know that walk from orbit!
+sg.look: That one is a sun. That one is a moon. That one is Dave. | The light is old. When it left, I still had all eleven.
+sg.pair: {other}, if I point, will you look? Most people look at my finger. | Our ships used to fly in that shape, {other}. Just that shape.
+ty.do: The deck will SHINE! | Dust detected! Dust DESTROYED!
+ty.say: {other}, a tidy cabin is a tidy mind! I have seen your cabin! | {other}, there is a sandwich under here with a pulse!
+sk.see: {other} sheds its foot skins on the FLOOR! | I have captured one of {other}'s feet! It is EMPTY!
+hw.gift: redstone_lamp=a lamp from home
+hw.in: Permission to come aboard, {other}? I bring {gift}! | Your new base, {other}! Here is {gift}! For the bridge!
+hw.ta: A gift, {other}! In my own quarters! I am a HOMEOWNER! | {other}, I will put it where the ship's wheel would go!
+bn.play: I will play the beeps! | My people have one song. It has four hundred verses. I will do a short one.
+bn.done: We were nearly all in the same solar system! | Again! From the part where nobody was crying!
+rg.wait: Fourteen hundred hours. The commander is due. The mug is hot. | You are on time! I had you on the radar!
+rg.miss: You missed {what}. I took notes. I have drawn you in. | We did {what}. I kept your seat, and I briefed it.
+rm.tell: Do you remember {what}? I have the full report. It is mostly exclamation marks. | {what}! I was so brave! Everybody was, but I was, TOO!
+rm.no: Negative, {other}! I was not screaming. That was the engine. | {other}, we did not HAVE an engine. ...Then it was me.
+[match]
+mt.on: We match! That makes it a UNIFORM! | You are wearing Donadian colors, commander. I am not crying. I leak.
+[mirror]
+t.meet: Imposter! ...What is the password? ...That IS the password! | A second Zib! At last, somebody who will LISTEN!
+t.re: Do you also hear the beep? ...Good. It is not just me. | Which one of us is the evil one? It is usually the one with a beard.
+t.frame: You have me in a small square. Is this a wanted poster? | Hold on, little me! I will negotiate!
+t.two: There are two of {other}! Which one owes me a cookie? | A cloning accident! It happens! Do not panic, {other}s!
+o.new: {outfit}! How is my collar? Is my collar terrifying? | Full {outfit}! Somebody hold a parade!
+o.again: {outfit}, back in service! | This one still has a cookie in the pocket! {outfit}, you are a FRIEND!
+o.off: Standard issue again. | Out of uniform! I mean, INTO uniform!
+[modes]
+c: You have god powers? And you use them for HOUSES? | I will need a mothership, commander. A small one. Medium. Large.
+f: You are flying with no ship! My academy lied to me! | Permission to ask HOW!
+s: Welcome back to danger, commander! | Gravity has reclaimed you. It always wins.
+g: Commander? You have gone off the scanner. This is not funny. Everybody goes off the scanner. | Come in, commander. Come IN!
+b: There you are! There! On the screen! And in the ROOM! | Do not DO that! I have only got the one commander!
+m: You vanished, last time. I kept the channel open all night.
+[nights]
+pf.go: To war! Soft war! | Load the cushions! FIRE!
+pf.hit: Direct hit on {other}! | {other} is down! {other} is FLUFFY!
+pf.win: The day is ours! There are feathers in my engine! | I will write to the mothership about this!
+gh.tell: A trooper heard a knock on the hull. Outside. In deep space. So he knocked back. And something knocked back... in HIS voice. | There was a radio that only ever played one message. "Do not land." One day they traced it. It came from their own ship.
+gh.hear: That is a protocol violation! That is SEVERAL! | I am not frightened. My antennae always do that.
+gh.up: I keep hearing the knock. It is the pipe. We do not HAVE a pipe. | I will sit here with the lamp and guard everybody. Mostly me.
+tk.ask: Earth beast {other}! Perform {trick}! That is an order! Please! | {other}, if you {trick}, I will promote you!
+tk.good: Remarkable, {other}! You outrank me! | It UNDERSTANDS! {other} is a genius!
+tk.not: Insubordination! ...It is all right, {other}. I never listened, either. | {other} looked at me, commander. {other} looked at me, and CHOSE not to.
+tk.treat: One ration for the trooper {other}! | {other} took it from my hand! I still have the hand!
+tk.belly: This is its weak point, and it is SHOWING me! {other}, that is trust! | {other}'s leg has gone into orbit!
+[notes]
+n.open: MISSION LOG OF TROOPER ZIB. IF FOUND, RETURN TO ZIB. IF VORN, DROP DEAD. | LOG. EARTH. STILL HERE. THEY HAVE INVENTED SOMETHING CALLED BRUNCH.
+n.thanks: THE COMMANDER GAVE ME {thing}. MORALE IS AT ELEVEN. | {thing} HAS BEEN ENTERED INTO THE SHIP'S STORES, UNDER "TREASURE."
+n.wish: SUPPLY REQUEST: ONE {thing}. REASON: I WANT IT. | IF A {thing} WERE TO LAND HERE, I WOULD NOT SHOOT IT DOWN.
+n.egg: (eleven names, and a tick box next to each. None of them is ticked. He's drawn the boxes very neatly) | (a sketch of a hat, with measurements for the antennae) | TODAY A CHILD SAID MY HEAD LOOKS LIKE A SPROUT. LOOKED UP "SPROUT." FURIOUS. THEN PROUD.
+o.room: I have quarters of my own, commander! With a DOOR! That opens from the INSIDE! | I left the lamp on in my room. It is not a mistake.
+o.thanks: The {thing} looks excellent on the bridge. | I salute {thing} every morning. It is good for discipline.
+o.want: Should we pass {thing}, commander, I would not object to capturing it. | On my supply list, underlined twice: {thing}.
+r.treat: There is a care package for you in the chest! It has {thing} in it! | I have hidden {thing} in the chest. It is a surprise. I have just ruined it.
+[outdoors]
+c.cold: My antennae have gone stiff. I am receiving Norway. | It is colder than space, and space has an EXCUSE! | I have lost contact with my toes.
+c.hot: I am a cool-climate alien, commander! | The air is wobbling! Is it ALIVE? | I am going to lie down on the outside of this rock and become part of it.
+c.shore: The sea goes out, and it comes back. Every day. Very reliable. I would hire it. | I have found a shell. I spoke into it. It put me on hold. | Sand! In the boots! Sand in the RAY GUN!
+c.near: This is well made. Who is its captain? | I like this. It hums on the right note. | (he gives it a small salute)
+[outside]
+ot.go: Shore leave! | Away team, move out! Bring a ball!
+ot.play: Incoming! | I have caught it! With my FACE! It counts!
+ot.rest: That cloud is a cruiser. That one is a duck. The duck is winning. | The grass is very soft here. Ours bites.
+ot.wet: SPLASHDOWN! | The puddle is deeper than the briefing said!
+ot.sick: I have been defeated by a PUDDLE. | (his sneeze has rebooted him) ...What year is it?
+[paint]
+bk.thanks: {other} baked for me! I will not even scan it! | {other}, this is the best thing that has ever been round!
+[pastimes]
+og.marsh: It is on fire! It is SUPPOSED to be on fire? | A soft white cube on a stick. This is why I stayed.
+og.skip: Five bounces! That stone is a PILOT! | It sank. It went down with honor.
+og.constellations: You call that one "the plow"? It is a parking lot! I have parked there! | Let me draw you ours. That one is called the Aunt.
+og.fireflies: Very small ships! Very bad pilots! | They blink, and I blink. We are having a CONVERSATION.
+og.shells: A tiny empty house! Where did he go? Is he all right? | I am collecting them by rank.
+og.dodge: Evasive action! EVASIVE... ow. | You cannot hit what you cannot... ow.
+og.hide: I am invisible. My antennae are not. | Life signs, behind the bush! I have a machine! It is not cheating!
+og.snowman: He is short, he is round, and he does not talk back. Best trooper that I ever had.
+og.dig: I have struck something! It is dirt! | Excavation is going well! I am in up to the antennae!
+[perils]
+k.1: Something heard us, and it was not friendly. | That was an alarm. I know an alarm when I trip one.
+k.2: Two alarms. On my ship, that was "get your boots on." | Slowly, commander. Slowly, and on tiptoe.
+k.3: One more, and it opens the hatch. | I want you behind me. I know that I am small. Behind me.
+k.4: It is UP! Run! I will cover you! I will cover you while ALSO running! | Go, go, GO! Do not look for me! I am in FRONT of you!
+d.fall: That is a crash landing, commander! | Your legs are not landing gear!
+d.drown: You breathe AIR! Remember? AIR! | Surface! Surface! That is an ORDER! From ME! To YOU!
+d.fire: Commander is on fire! I repeat, commander is on FIRE! | Vent the atmosphere! No! Do not vent the... ROLL!
+d.cactus: You hugged the wrong one, commander. | That plant is armed.
+d.lava: Not the LAVA! We do not go IN the lava! | Out! OUT! There is no form for this!
+[pets]
+pt.new: {pet} has come aboard! Has it been cleared? I am clearing it! Cleared! | A new recruit! {pet}, you are on probation, and you are adorable!
+pt.name: I name you {name}! It is a hero's name! | Trooper {name}! Welcome to the squad!
+pt.names: Commander Two | Blip | Captain Beep | Orbit | Sergeant Fluff | Comet | Dave
+pt.day: {name} fell asleep on my boots. I have not moved since noon. | {name} and I did the patrol. {name} found a leaf.
+pt.gone: {name} has been taken off the duty roster. I wrote "with honors." | I put a light up for {name}. That is how we do it.
+[pranks]
+pr.eek: I have been BOARDED! ...{other}! I nearly vaporized your eyebrows! | {other}! My whole life just went past! It was mostly CORRIDORS!
+pr.frame: Somebody has reversed the gravity on my picture! | Upside down! In space, that is a matter of OPINION!
+pr.back: What is on my back? Is it a tracker? Is it a VORN tracker? | I have been going round in circles for a minute, {other}. There is nothing there. Well played.
+pr.hey: {other}! There is something on your back! It has LEGS! | Do not move, {other}! ...You moved! HA!
+pr.copy: That is NOT how I stand, {other}! ...Is it? | {other} is doing my salute! It is BETTER than my salute!
+pr.snow: Ambush! {other}, you will be court-martialed! | You have opened fire, {other}! I will need a bigger snowball!
+pr.did: It was I! I planned it for a WEEK! There is a DIAGRAM! | A flawless operation! The enemy was asleep!
+pr.fake: DEAR DIARY, IT IS I, {other}. ZIB IS VERY TALL. | TODAY I, {other}, LOST AT EVERYTHING, TO ZIB.
+pr.cross: SECURITY BREACH. {other} HAS BEEN IN THIS LOG. THE SPELLING IS WORSE THAN MINE. | {other} WROTE "BEEP BOOP" ON EVERY PAGE. I DO NOT EVEN SAY THAT.
+pr.pay: Revenge is a dish best served from ORBIT, {other}! | We are even, {other}! I will send you the paperwork!
+jk.off: Silence. It is only space, with furniture. | Who has cut the transmission?
+[room_life]
+ac.snack: Emergency ration! The emergency was that I wanted it! | Crunch. Log it as "research."
+ac.read: This book is about a whale, and a man who will not let it GO! | "Once upon a time." WHICH time? Give me coordinates!
+ac.tea: Leaf soup. Very calming. Almost suspicious. | I have lifted the small finger! Am I a duke?
+ac.fit: One, two! Three, four! Who are we? I am ZIB! | (he's doing push-ups. They're mostly downs)
+ac.dance: This is the victory dance of my people! It is also the bathroom dance! | Shake the antennae! Now the OTHER antennae!
+ac.loaf: Low power mode. | I am doing nothing. I learned it from you people.
+ac.train: Pew! Pew! Roll! ...Ow! Pew! | The enemy is that chair!
+ac.fart: Gas leak! GAS LEAK! ...It was internal. | (his antennae shoot straight up) That was the ship.
+jk.play: The plate goes round, and there is a tiny band inside! | I will play the one that goes "doo."
+jk.love: THIS one! It is the first Earth sound that I ever picked up! | Turn it up! Let them hear it on Neptune!
+jk.hate: That is not music! That is a distress call! | We used this one for interrogations.
+bd.fight: There is one bunk, {other}, and I have rank! ...What IS my rank? | We will take shifts, {other}! I will take the night one!
+bd.floor: A trooper can sleep on anything! ...Ow. Nearly anything. | The floor is only a very wide bed.
+v.same: We have the same one, {other}! It is standard issue! | {other}! Your base has my thing in it! Great minds!
+v.got: I have requisitioned a {thing}! | At last! {thing}! The base is COMPLETE! Until the next thing!
+bx.mine: Unidentified cargo! In MY hold! | Somebody has made a deposit! I will guard it! I will also LOOK at it!
+sh.ad: Exhibit A! Exhibit B! Exhibit... I ran out of letters! | The museum is open! Admission is one compliment!
+sn.in: I am not snooping, {other}. This is reconnaissance. | {other} owns NINE pillows. What are they planning?
+sn.out: Withdrawing. No trace. I dropped my hat. | Report: {other} is clean, kind, and out of cookies. As of now.
+gp.hello: {you}! Sit! We are having a meeting about nothing! | Commander at the table! Somebody find a bigger chair!
+gp.tale: ...so I said, "Take me to your leader," and they took me to a SHEEP. | ...and THAT is why I am not allowed to park on the moon!
+gp.gos: Intelligence report! {who} hums in the bath! It is quite good! | I have learned that {who} talks to the furniture. I talk to the sky. I did not judge.
+[rooms]
+r.move: These are... my own quarters? Not a cell? Say it again, so that I can record it! | A base! On EARTH! I will need a flag!
+r.home: Commander on deck! At ease, furniture! | You are back! Nothing has exploded! I would like credit for that! | I kept a light on. It is what we do.
+r.better: Upgrades! Somebody has been in the engine room! | It is better in here! My antennae are STANDING UP!
+r.top: Finest ship in the fleet. It does not even fly. | I sent a picture home. I do not know if anybody got it. I sent it anyway.
+r.bed: Request: one bunk. The floor has been briefed, and it does not want me. | Where does a trooper lie down in here?
+r.light: I am the brightest thing in this room, commander, and I am not very bright! | More lamps! A ship should have running lights!
+r.open: There is a hole in the hull! | It is very... outdoors in here. We would all be in space by now.
+r.fav: A {thing} would look excellent on the bridge. | Permission to dream about a {thing}?
+r.decor: It is a box, commander. I have BEEN in a box. | Could we have one thing on the wall? Just one. So that it knows we live here.
+r.visit: {other}! What a base! What do THESE buttons do? They are cushions! | Requesting permission to touch everything, {other}!
+r.host: {other}! Welcome aboard! Mind the specimens! | Come in, {other}! I have baked! I have baked ALL of it!
+r.steal: My {item} is missing! Seal the exits! | Somebody has taken my {item}. I will find them. I will be very disappointed AT them. | The {item} was on the shelf at nine hundred hours. I have a CHART.
+r.back: The {item} is home! It is more than most of us get! | Rescued! Come here, {item}! What did they DO to you?
+[screen]
+gl.on: Enhanced vision! I can see your PORES, commander! | Now I look like a professor of ME!
+gl.sun: I am undercover! Nobody will ever know! | Your star is no match for me now!
+[sightsee]
+g.up: Armor! Now you look like a commander! | Hull plating installed! | You clank! It is a very reassuring clank!
+g.down: Your plating is cracked, commander! | That chestplate has seen things! | One more hit, and you are wearing a FRAME!
+g.first: Shields at last! | You were going into battle in a SHIRT? | I had written your medal citation already! I can put it away!
+g.same: New hull! Same captain! | A refit! Very smart! | I liked the old one, too. I like ALL of them.
+g.bare: Off duty! I see! | You are soft under there! We all are, I suppose. | At ease, commander. Very at ease.
+g.cold: Armor ON! There are hostiles! | You have dropped your shields in a WAR ZONE! | Put it back on! I beg you, with rank!
+s.pyramid: A pointed building full of traps, for ONE sleepy king? | We did NOT build these. I have checked. Everybody asks.
+s.jungle: The building has been eaten by salad! | Wires! In the wall! Primitive! Effective!
+s.monument: It is a base! Under the WATER! Why did we never think of that? | One-eyed fish with a laser. We had one of those. He was a sergeant.
+s.mansion: All of these rooms, and nobody in them has a hobby except for murder. | I do not trust a house with that much carpet.
+s.stronghold: It is a maze around a doorway to somewhere darker. I have lived in embassies like it. | Eyes in the door frame! It is LOOKING at us!
+s.city: A whole city, on mute. | They ran, and they did not get their coats.
+s.trial: It pays you to fight! We only got a pension! | Another round! Another! I was BORN for this! I was hatched for it!
+s.fortress: Who builds a bridge over fire, to MORE fire? | The skeletons here are BURNT!
+s.bastion: They will trade with you if you are shiny. I understand politics now. | Do not touch the gold! ...You touched the gold.
+s.endcity: NOW we are talking! Towers! Void! A ship at the top! This is NICE! | Whoever parked that ship is a professional!
+s.outpost: They have a watchtower, and not one friend. | There is a cage there. Open it, commander. Open it NOW.
+s.wreck: She went down with her lights off. I am sorry, ship. | I will check for survivors. I always check.
+[tempers]
+scold: That one had SURRENDERED! There are RULES! | We are soldiers, not Vorn! Stand DOWN!
+oh: Hold fire! That is a civilian! | It has a little face! Stop!
+last: I have known your sort in better uniforms.
+[ties]
+ti.out: I have closed the channel with {other}. | {other} may speak to me when {other} has filled in the apology form.
+ti.sorry: {other}. I was wrong. I have it in writing. Please do not frame it. | This is Zib, to {other}. Do you receive? I am sorry. Over.
+ti.ok: Channel open! Loud and clear! | It is good to have you back on the radio.
+mo.tired: I sat up with the radio. It was a long night of nothing. | I am running on the spare battery.
+mo.buzz: Have you HEARD? {what}! I am telling the whole galaxy! | I am still orbiting! {what}!
+mo.cheer: {other}, your signal is weak today. I will sit on this side of you and boost it. | When a trooper is down, {other}, we sing. I will spare you. I will only hum.
+mo.ta: My lights are back on. That was you. | You came to look for me. Nobody has done that in a long time.
+nw.tell: {other}! Priority transmission! {news}! | I have intelligence for you, {other}! {news}!
+nw.hear: By my antennae! | I need to sit down, and I need a chart!
+nw.you: Commander! The reports say that {news}! Is it so? I have already told NINE people! | {news}, they say! I said, "That is MY commander!"
+nw.fix: Correction! I was there, and I have the log! It was not nearly so many explosions! | That is not what happened! It was BETTER!
+ry.eat: {other}, this is five stars! And I have SEEN five stars! | I will need the recipe, {other}, and a bigger stomach!
+ry.wash: Decontaminating the plates! | It squeaks! That means that it is telling the TRUTH!
+pj.do: {other} and I are building a {project}! I drew the plans! {other} is ignoring them! | The {project} is on schedule, {other}! I have lied to you! It is NOT on schedule!
+pj.done: The {project} is launched, {other}! | We built a {project}, {other}! It did not even need the self-destruct! I put one in!
+tr.eve: {other} has a birthday tomorrow! I have prepared a flyover! With paper ships! | Say nothing to {other}! Tomorrow is Operation Cake!
+tr.mine: It is my hatching day! I am two hundred and six! I look two hundred! | They used to wake me up with the song, on this day. All eleven of them. Badly.
+tr.wish: Happy hatching day, {other}! You were not hatched? Then HOW? | {other}! One more lap round the sun, and no collisions!
+tr.chair: That seat is reserved for {other}! I have put a flag in it! | Negative! That is {other}'s chair! I am guarding it!
+tm.behind: On your six! Your SIX! BEHIND you! | Contact! Right behind you, commander!
+tm.cover: Get away from {other}! That one is SQUAD! | Not another one! You do not get {other}!
+tm.good: Perfect formation, {other}! | We make a good two-person squad, {other}!
+tm.gripe: {other}! You were in my line of fire! Again! With your BIG HEAD! | That was my shot, {other}! I had yelled "mine" in FOUR languages!
+as.hint: I have a small mission in mind. Unofficial. | There is something that I would like to do, commander. Off the record.
+as.stop: Halt! Something interesting! | One moment, commander. I need to document this.
+as.ta: You waited! For a trooper! For a LEAF! | Documented! Carry on, commander! Thank you!
+as.mem: I have put {wish} in the log. On the page that I open the most. | {wish}. If they ask me what Earth was like, I will start with that.
+[trance]
+w.off: Hypnosis! They tried it at the academy! It only made me hungry! | My eyes do not do that, commander. I have more than one setting of eye.
+w.see: {other} is in standby! Who has the remote? | Wave at {other}! ...Nothing! {other} has left the building, and is still IN it!
+[week]
+wk.gift: A duty roster! With FUN on it! I did not know that you could DO that! | Here, commander! I have scheduled spontaneity for Thursday!
+wk.on: Tonight's mission: {what}! | It is {what}! I have been dressed for it since DAWN!
+sp.say: There is mud on my face, and it is on PURPOSE! | They put vegetables on my eyes! I can taste with my eyes, commander! Cucumber!
+mr.in: {other}! Was there a battle? Are you hurt? Is it just... LIKE this? | I have found the floor, {other}! It was under the other floor!
+mr.ow: That visitor has retreated. From my SOCKS. | It was an organized system! It was organized by SMELL!
+[zoomies]
+zo.run: MAXIMUM VELOCITY! | Coming THROUGH! I have no brakes! I never had BRAKES!
+zo.bed: Zero gravity training! | Lift-off! ...Re-entry! Lift-off! ...Re-entry!
+zo.puff: Out of fuel. Tow me. | My engine is... it is... hoo.
+zo.see: {other} has broken orbit! | Clear the runway! {other} is on fire! With JOY!
+dn.on: Radio silence. I am off the grid. I am behind the door. | Do not disturb. Unless you are bringing cookies. Then disturb.
+dn.you: You have clearance, commander. You always do. | The sign is for civilians!
+sc.teeth: Polishing the fangs! I have nine! They are very SMALL fangs! | Foam! Everywhere! It is WINNING!
+sc.clean: Decontamination complete! I smell like a FLOWER! That is an insult at home, and I do not CARE! | Hot water, from a POT! You people are geniuses!
+bl.toss: Farewell, {item}. You served. I do not remember how. | Jettisoning {item}! For weight!
+[elites]
+ev.see: An Elite. I have seen that suit walk through a wall. The wall was a ship. | There is a very small coward inside that very large suit! | Weapons ready, commander. That one gives the ORDERS.
+sn.held: It has me! It has me! NOT AGAIN! | Commander! I am being abducted! I do not LIKE it!
+sn.free: I am out! Nobody puts Zib in a jar! | Free! All limbs! All antennae!
+[flee]
+fl.dread: I have no training for that. Nobody has training for that. I am beaming up! | It looked like a hole in the sky, and it KNEW MY NAME! Retreat!
+fl.vorn: That is what took my squad. I cannot. I am sorry, commander. I cannot. (he's gone, in a beam of light) | My legs have decided! I am going with my legs!
+[shadows]
+ds.me: That is MY head! It has my HEAD! | It does not even salute properly!
+ds.won: It was only dark, commander. Dark is just space with nobody in it. | I have waved at where it was. Just in case.
+hu.see: Hunters! I have been in a cage. I am not going back in a cage! | They have nets, commander! I HATE nets!
+hu.won: Run! Tell the others! Tell them that ZIB sent you! | Cage-builders. I do not make jokes about them.
+[slain]
+ds.slain: The light took it. That is a better end than most of us get. | Mission accomplished. Everybody sound off. Please. I need to hear all of you. | It came apart into stars! It was STARS the whole time?
+ev.slain: That was for the squad. All eleven. | Scrap! It is SCRAP! I am going to make a LAMP out of it!
+[tyrants]
+ty.crown: It wants me to kneel. Troopers do not kneel. My knees disagree with me. | I cannot... reach... my ray gun...
+ty.sov: It has my friends in it, commander. The look of them. Do not let it look at you for long. | Hold the line! It is a short line! It is me!
+[vistas]
+vs.fire: The whole forest is a distress signal! | Fire does not take prisoners. Back up.
+vs.lava: Your planet is LEAKING! | It is the warmest thing that I have ever wanted to stay away from.
+vs.sea: All that water, and it stays where you put it! | You could land the whole fleet out there. There would be a splash.
+vs.peak: We are nearly in space! Hold on, I will wave. | From up here, there are no borders. There never are, from up here.
+vs.mount: The planet has a POINT! | I will name it Mount Zib. It does not have to know.
+vs.cave: The ground has a sky of its own! | It is like the inside of a ship that somebody forgot to finish.
+vs.falls: Somebody has left the river ON! | It falls the whole way, and it is not even sorry.
+c.wild: Look! It is only GROWING there! Nobody is guarding it! | A wild one! In its natural habitat!
+[concert]
+cs.watch: It is a transmission, but with FEELINGS! | I am tapping my foot! I did not order it to!
+cs.more: Again! That is not a request! ...It is a request! | They are going to hear that on Neptune!
+[rows]
+tastes: hate | fine | end | beacon redstone_lamp daylight_detector observer end_rod sea_lantern lectern | glowstone_dust redstone cookie glow_berries iron_nugget amethyst_shard
+treats: cookie*6 glowstone_dust*9 redstone*8 glow_berries*5 | ender_pearl*2 amethyst_shard*8 bm:token*1
+furnish: redstone_lamp sea_lantern end_rod observer cyan_wool lime_wool iron_block tinted_glass | spyglass compass clock redstone_torch glowstone_dust | orb changing unpacked pointer wanderer | wither burning_skull skull_and_roses

@@ -131,3 +131,6 @@ ev.slain: (the machine's dark. It puts out a hand of light to the little thing t
 @galax
 ds.slain: Oooooh. (that light! It went right up! It's going to be a STAR!) | Buh-bye. (it means it nicely) | Ba! (nobody's scared now. It's checked. It's checked everybody)
 ev.slain: BOOM! HEE HEE HEE! | Pbbbbt! (and that's for the JAR!) | Ba! (it's got a bolt! It's a planet now)
+@zib
+ds.slain: The light took it. That is a better end than most of us get. | Mission accomplished. Everybody sound off. Please. I need to hear all of you. | It came apart into stars! It was STARS the whole time?
+ev.slain: That was for the squad. All eleven. | Scrap! It is SCRAP! I am going to make a LAMP out of it!

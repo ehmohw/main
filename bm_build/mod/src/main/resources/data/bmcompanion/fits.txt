@@ -248,3 +248,5 @@ fx.see: {other}! Is that VELVET? Let me feel it. ...It is. I'm so jealous I coul
 fx.see: ({other} walks through its light, and it makes sure to do the outfit justice) | (it changes its colors to go with {other}'s)
 @galax
 fx.see: OOOOH! {other}! (it's going round {other}, to see the back) | Ba! ({other}'s so pretty that it's put them in the middle)
+@zib
+fx.see: {other}! New uniform! Have you been promoted? | {other} has changed color. Are you molting?

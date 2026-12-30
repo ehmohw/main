@@ -344,3 +344,11 @@ b.cramped: Bonk. "Ow." Bonk. "OW." (it goes round in its sleep) | Mmmf! (somebod
 b.company: Ba! Ba! BA! (a sleepover! EVERY night's a sleepover!) | Goo goo. (it says goodnight to everybody, and then does it again)
 l.like: Oooooh. (nice and dark! You can see all of it!) | Wee! (it's showing off its stars)
 l.not: Nnn. (too bright. Nobody can see it twinkle) | Ba? (where'd its stars go?)
+@zib
+b.good: {other} is an excellent bunkmate. {other} pretends not to hear me talk to the stars. | {other} asked about my planet. Nobody asks about my planet!
+b.bad: {other} has been relocating my specimens. | {other} breathes loudly. I have filed a report. To myself.
+b.claim: I claim this {thing} for Donadia! | This {thing} is now a restricted area. My restricted area.
+b.cramped: Six to a cabin! It is like the academy. I hated the academy. | Somebody's elbow is in my flight path.
+b.company: I shared a cabin with eleven others. It is good to hear breathing again. | One trooper is not a squad. Two is nearly a squad.
+l.like: Dim, with small lights. It is just like the bridge. | I can see my own glow in here.
+l.not: It is as dark as the space between places. | Request permission for a lamp, commander.

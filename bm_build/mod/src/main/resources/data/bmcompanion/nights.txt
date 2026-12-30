@@ -513,3 +513,15 @@ tk.good: YAAAY! {other}! | Ba! (GOOD {other}! It ate the cookie)
 tk.not: Aww. (it pats {other}. It can't, either) | Hee! ({other} licked it!)
 tk.treat: Num! (one for {other}! One for it! One for {other}!) | Ba! (it's dropped it. {other} doesn't mind)
 tk.belly: Hee hee hee! (it's bouncing on the belly) | Goo! (sooooft)
+@zib
+pf.go: To war! Soft war! | Load the cushions! FIRE!
+pf.hit: Direct hit on {other}! | {other} is down! {other} is FLUFFY!
+pf.win: The day is ours! There are feathers in my engine! | I will write to the mothership about this!
+gh.tell: A trooper heard a knock on the hull. Outside. In deep space. So he knocked back. And something knocked back... in HIS voice. | There was a radio that only ever played one message. "Do not land." One day they traced it. It came from their own ship.
+gh.hear: That is a protocol violation! That is SEVERAL! | I am not frightened. My antennae always do that.
+gh.up: I keep hearing the knock. It is the pipe. We do not HAVE a pipe. | I will sit here with the lamp and guard everybody. Mostly me.
+tk.ask: Earth beast {other}! Perform {trick}! That is an order! Please! | {other}, if you {trick}, I will promote you!
+tk.good: Remarkable, {other}! You outrank me! | It UNDERSTANDS! {other} is a genius!
+tk.not: Insubordination! ...It is all right, {other}. I never listened, either. | {other} looked at me, commander. {other} looked at me, and CHOSE not to.
+tk.treat: One ration for the trooper {other}! | {other} took it from my hand! I still have the hand!
+tk.belly: This is its weak point, and it is SHOWING me! {other}, that is trust! | {other}'s leg has gone into orbit!

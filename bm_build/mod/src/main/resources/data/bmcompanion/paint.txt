@@ -102,3 +102,5 @@ bk.thanks: You kept me a slice, {other}? You could've had it, and you KEPT it? |
 bk.thanks: ({other}'s brought it cake! It lights the candle. There wasn't a candle) | (it's cut {other}'s cake so that everybody has a piece with a rose)
 @galax
 bk.thanks: {other}! NUM! (it's got its whole face in it) | Ba! Ba! ({other} made a CAKE!)
+@zib
+bk.thanks: {other} baked for me! I will not even scan it! | {other}, this is the best thing that has ever been round!

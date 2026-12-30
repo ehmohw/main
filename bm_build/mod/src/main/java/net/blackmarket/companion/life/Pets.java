@@ -35,7 +35,7 @@ public final class Pets {
 	public static final String KEPT = "bm.kept";
 	/** who'd like what, behind glass */
 	private static final Map<String, String> WANTS = Map.ofEntries(Map.entry("celi", "stray"), Map.entry("cecil", "creeper"), Map.entry("kw", "wither_skeleton"), Map.entry("apo", "blaze"), Map.entry("tul", "skeleton"), Map.entry("dennis", "silverfish"),
-		Map.entry("ashur", "magma_cube"), Map.entry("bones", "drowned"), Map.entry("capshun", "witch"), Map.entry("kettle", "slime"), Map.entry("sovereign", "zombie"), Map.entry("glitch", "endermite"), Map.entry("keeper", "spider"), Map.entry("vexis", "pillager"), Map.entry("gameboy", "creeper"), Map.entry("aristo", "evoker"), Map.entry("axiom", "silverfish"), Map.entry("fract", "skeleton"), Map.entry("galax", "slime"), Map.entry("patch", "husk"), Map.entry("vivi", "phantom"), Map.entry("allie", "pillager"), Map.entry("steve", "creeper"));
+		Map.entry("ashur", "magma_cube"), Map.entry("bones", "drowned"), Map.entry("capshun", "witch"), Map.entry("kettle", "slime"), Map.entry("sovereign", "zombie"), Map.entry("glitch", "endermite"), Map.entry("keeper", "spider"), Map.entry("vexis", "pillager"), Map.entry("gameboy", "creeper"), Map.entry("aristo", "evoker"), Map.entry("axiom", "silverfish"), Map.entry("fract", "skeleton"), Map.entry("galax", "slime"), Map.entry("patch", "husk"), Map.entry("vivi", "phantom"), Map.entry("allie", "pillager"), Map.entry("zib", "slime"), Map.entry("steve", "creeper"));
 	/** the pack's own: no pets of these */
 	private static final Set<String> OURS = Set.of("bm.npc", "bm.boss", "bm.elite", "bm.champion", "bm.blood", "bm.ally", "bm.ffpet", "bm.stalker", "bm.wil_body");
 	private static final Map<UUID, Integer> SEEN = new HashMap<>();

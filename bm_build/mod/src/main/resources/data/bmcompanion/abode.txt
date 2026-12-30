@@ -182,3 +182,8 @@ sz.shrink: (it folds its wings, one pane at a time, and it fits) | (the whole ro
 sc.cook: Num num! (it's put a small sun under the pan) | Goo? (it's stirring the soup by spinning near it)
 sz.grow: Bwoooo! (it goes round the whole room, and it takes much longer than it used to) | Wee! (more room! It gets a bit bigger, on purpose)
 sz.shrink: Eep! (it bonks one arm on each wall) | Mmmmf. (snug. It's pulled its planets in)
+@zib
+sc.cook: I have heated the food until it stopped resisting. | On my ship, dinner was a button. This is nine steps, and one of them was fire.
+sc.lift: Earth gravity is heavier than it looks. I will not discuss my arms. | Trooper drill! Up! Down! Up! ...Down.
+sz.grow: The quarters have expanded! Did you use a field generator, or a pickaxe? | There is room for a squad in here now.
+sz.shrink: The hull is closing in! ...No. It is only cozy. | I once lived in an escape pod for a month. This is a palace.

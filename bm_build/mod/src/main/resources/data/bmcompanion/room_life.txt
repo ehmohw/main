@@ -992,3 +992,26 @@ sn.out: Hee hee! (it's left a sticky print on {other}'s door) | Buh-bye, {other}
 gp.hello: {you}! BA! (it's kept {you} the middle. That's where the sun goes) | WEEE! (everybody's HERE!)
 gp.tale: Ba ba ba, goo, and ba! And BOOM! And... num. (everybody claps) | Bwoooo... (it's a long one. It starts before there were tables)
 gp.gos: Shhhh! {who}! Ba ba ba! HEE! (it's told everybody) | Oooooh! ({who}? REALLY?)
+@zib
+ac.snack: Emergency ration! The emergency was that I wanted it! | Crunch. Log it as "research."
+ac.read: This book is about a whale, and a man who will not let it GO! | "Once upon a time." WHICH time? Give me coordinates!
+ac.tea: Leaf soup. Very calming. Almost suspicious. | I have lifted the small finger! Am I a duke?
+ac.fit: One, two! Three, four! Who are we? I am ZIB! | (he's doing push-ups. They're mostly downs)
+ac.dance: This is the victory dance of my people! It is also the bathroom dance! | Shake the antennae! Now the OTHER antennae!
+ac.loaf: Low power mode. | I am doing nothing. I learned it from you people.
+ac.train: Pew! Pew! Roll! ...Ow! Pew! | The enemy is that chair!
+ac.fart: Gas leak! GAS LEAK! ...It was internal. | (his antennae shoot straight up) That was the ship.
+jk.play: The plate goes round, and there is a tiny band inside! | I will play the one that goes "doo."
+jk.love: THIS one! It is the first Earth sound that I ever picked up! | Turn it up! Let them hear it on Neptune!
+jk.hate: That is not music! That is a distress call! | We used this one for interrogations.
+bd.fight: There is one bunk, {other}, and I have rank! ...What IS my rank? | We will take shifts, {other}! I will take the night one!
+bd.floor: A trooper can sleep on anything! ...Ow. Nearly anything. | The floor is only a very wide bed.
+v.same: We have the same one, {other}! It is standard issue! | {other}! Your base has my thing in it! Great minds!
+v.got: I have requisitioned a {thing}! | At last! {thing}! The base is COMPLETE! Until the next thing!
+bx.mine: Unidentified cargo! In MY hold! | Somebody has made a deposit! I will guard it! I will also LOOK at it!
+sh.ad: Exhibit A! Exhibit B! Exhibit... I ran out of letters! | The museum is open! Admission is one compliment!
+sn.in: I am not snooping, {other}. This is reconnaissance. | {other} owns NINE pillows. What are they planning?
+sn.out: Withdrawing. No trace. I dropped my hat. | Report: {other} is clean, kind, and out of cookies. As of now.
+gp.hello: {you}! Sit! We are having a meeting about nothing! | Commander at the table! Somebody find a bigger chair!
+gp.tale: ...so I said, "Take me to your leader," and they took me to a SHEEP. | ...and THAT is why I am not allowed to park on the moon!
+gp.gos: Intelligence report! {who} hums in the bath! It is quite good! | I have learned that {who} talks to the furniture. I talk to the sky. I did not judge.

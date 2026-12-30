@@ -122,3 +122,6 @@ y.left: (it puts a light on the ground where they'll come down) | (it goes up on
 @galax
 y.up: WEEEEEE! (Emma's got it! It's a galaxy on an airplane!) | Hee hee hee! (it's helping! It's pulling up!)
 y.left: Buh-bye! Buh-bye! (it's waving a planet) | Ba! (it's following, underneath, in case)
+@zib
+y.up: I am flying without a ship! This is not regulation! | Mind the antennae!
+y.left: I will wait here, then. A soldier can wait. | Go on! I will guard this exact spot!

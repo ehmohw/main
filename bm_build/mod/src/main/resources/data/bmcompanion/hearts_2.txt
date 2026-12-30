@@ -915,3 +915,49 @@ wish: high:140 ~ Take it up high ~ Up! UP! (it's pointing at the sky. That's whe
 wish: village:people ~ Show it to some people ~ Ba? (it wants to say hello to somebody new) ~ Ba! Ba! (it's practicing) ~ BA! (somebody's grandma's got it! She's bouncing it! It's never been so HAPPY!) ~ Ba! (that's how you say hello. It learned it in the village. It knew it already)
 k: ender_pearl ~ A Star of Its Own ~ slow_fall ~ (a crayon drawing: a spiral, and a stick person, and the stick person's holding on to one of the arms, and they're both going "WEE!") ~ Ba! (that's its star! You've GOT it! It can hear it from here!)
 home: glowstone cake bookshelf bed ~ spin ~ end_rod ~ Ba! (it's its house! It's shown you the door) | Goo goo. (it's putting its toys to bed. All forty) | Wee! (it's got the ceiling doing it, too)
+
+@zib
+hi: Trooper Zib, reporting! | You signaled, commander? | I came at once! There was some traffic!
+am: Good morning, commander! Your star has done it again!
+night: The good dark is out. I can see my street from here. Almost.
+rain: It is raining, and you are all just WALKING in it!
+snow: The weather has frozen halfway down!
+hot: My cooling system is only my ears, commander. I do not have ears.
+ocean: So much water! Who left it out?
+cave: It is like the lower decks. Dark, wet, and somebody is groaning.
+nether: Is this the engine room of your planet?
+end: Now THIS is a proper sky! Black! With nothing in it!
+cherry: It is snowing pink! I have no protocol for pink!
+village: Take me to your... no. I said that last time. They took me to a man with a bell.
+p.market: Everyone here is buying something suspicious! I love it! | Do they sell ship parts? I am only looking. I am ALWAYS only looking.
+p.ship: Donadian steel. Put your hand on it, commander. It hums. That is what home sounds like. | Corridor nine. The mess hall was always on corridor nine.
+p.grave: I do not know these ones. I will salute anyway. | On my planet, we put a light up for each. You use stones. Stones last longer.
+p.old: They had a whole city, and they left without closing the windows. | I would like to have met them.
+p.dungeon: A locked room of things that want to bite us. Your planet has HOBBIES. | Weapons out! Dignity optional!
+p.dread: The walls are breathing in, and they never breathe out. | We should not be here, commander. That was not fear. That was math.
+p.deep: (he has put a sock over his beeper) | Quietly. It is dark, and it is somebody's.
+p.nether: Hot, loud, and full of pigs with swords. | I have set my ray gun to "cool." It is not that sort of cool.
+p.ruin: There was a door here once. Somebody had a key to it. | I have found a cup! One cup! I am an ARCHAEOLOGIST!
+p.odd: I have no idea what this is, and I have been to SPACE! | Do not lick it. ...I have licked it.
+m.elite: That one is an officer! | It glows with bad intentions!
+m.champ: That is a champion! I am ALSO a champion! It just has not been announced!
+m.blood: They are coming in waves! I know about waves!
+r.place: Do you remember {place}? I have it marked on my chart, with a small heart. It is a TACTICAL heart. | I logged {place} as "worth coming back to."
+r.boss: When you beat {boss}, I told the whole fleet! I told them that I helped! | {boss} did not expect the commander. Nobody expects the commander!
+r.close: You nearly did not make it, that day. I had already begun the report. I tore it up.
+r.storm: That storm knocked out my antennae for a week. I heard only polka.
+low: I called on the old frequency last night. I do that sometimes. | Eleven is a small number. It is very big when it is missing.
+high: Everything is excellent! I checked twice! | I would like it recorded that I am happy! Time, place and witnesses!
+fr: {other}, I have added you to my squad. It has no paperwork. I did look for some. | If you were a planet, {other}, I would not invade you. | {other}! Teach me the hand slap again!
+re: Received and returned! | That is the nicest transmission of the day! | (he salutes, very fast)
+food: cookie ; bread baked_potato honey_bottle cake glow_berries ; spider_eye pufferfish
+hint: There is a round food. It has small dark rocks in it, and the rocks are GOOD. | I would do many things for a cookie. I should not have told you that.
+picky: {other} is eating leaves. On PURPOSE!
+yuck: {other} ate that, and is still ALIVE! Remarkable!
+disc: This one sounds like a ship that is happy to be going home!
+biome: plains desert end cherry
+wish: night:sky ~ Show him a clear night ~ Commander, may we go and stand under the stars? The good dark, with the lights in it. ~ Not yet. Your star is still showing off. ~ There! Do you see the small green one? Third from the hook. That one. ~ You looked for as long as I did. Nobody looks for that long.
+wish: village:people ~ Visit some Earthlings ~ I wish to observe Earthlings in the wild! ~ We need a settlement. With noses in it. ~ Look at them! They are doing NOTHING, and they are doing it so WELL! ~ One of them gave me a flower! I think that I am the mayor!
+wish: camp:fire ~ Sit by a fire ~ Donado says that Earthlings tell the truth around a fire. I would like to test it. ~ We need a fire. A small one. Not a crash. ~ My turn. The truth is... I pressed the button. That day. I thought it was the lights. ~ You did not laugh, and you did not leave. I will put that in the log, in ink.
+k: compass ~ Trooper's Homing Badge ~ speed:night ~ standard issue. it finds your squad. it has always pointed at a star. today it pointed at you, and i did not report it as a fault. zib ~ The badge points at you now, commander! I have checked it from FOUR directions!
+home: beacon lectern spyglass redstone_lamp ~ salute ~ end_rod ~ (he's polishing the ray gun, and humming somebody else's half of a song) | I keep one lamp on. It is so that a ship could find the place. Any ship.

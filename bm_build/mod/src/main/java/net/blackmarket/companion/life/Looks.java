@@ -59,6 +59,13 @@ public final class Looks {
 	/** (Outfits) yours, on or off? */
 	static boolean owned(ServerPlayer p, String key, String row) { String w = state(p, key).getCompound(row).flatMap(c -> c.getString("text")).orElse("locked"); return !w.equals("locked") && !w.equals("???") && !w.isEmpty(); }
 
+	/** (Axiom.wardrobe: one page for the lot) each row's name, color, how it stands, and what picks it */
+	record Pick(String name, int color, char kind, String word, java.util.function.Consumer<ServerPlayer> pick) { boolean locked() { return word.equals("locked") || word.equals("???"); } boolean on() { return word.equals("wearing") || word.equals("on"); } }
+	static List<Pick> picks(ServerPlayer p, String key) {
+		CompoundTag s = state(p, key); List<Pick> o = new ArrayList<>();
+		for (Row r : all().getOrDefault(key, List.of())) o.add(new Pick(r.name, r.color, r.kind, word(s, r), q -> Ui.run(q.level().getServer(), q, "wardrobe", "function bm:p99/menu/" + key, "scoreboard players set @s bm.act " + r.code, "function bm:p28/act"))); return o;
+	}
+
 	/** one kind of them, as buttons */
 	static void rows(ServerPlayer p, String key, char kind, List<ActionButton> a) {
 		CompoundTag s = state(p, key); List<Row> l = all().getOrDefault(key, List.of()); int locked = 0;

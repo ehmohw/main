@@ -98,7 +98,7 @@ final class Practice {
 		Map.entry("leo", "sword"), Map.entry("celi", "sword"), Map.entry("dennis", "axe"),
 		Map.entry("emma", "stick"), Map.entry("ava", "bow"), Map.entry("keeper", "sword"),
 		Map.entry("ashur", "sword"), Map.entry("vexis", "sword"), Map.entry("sovereign", "sword"),
-		Map.entry("pearl", "bow"), Map.entry("pearlq", "sword"), Map.entry("emerson", "sword"), Map.entry("axel", "stick"), Map.entry("aristo", "sword"), Map.entry("steve", "sword"));
+		Map.entry("pearl", "bow"), Map.entry("pearlq", "sword"), Map.entry("emerson", "sword"), Map.entry("axel", "stick"), Map.entry("aristo", "sword"), Map.entry("zib", "sword"), Map.entry("steve", "sword"));
 
 	/** it only rocks, as it does when you hit it once — with punch, stick, weapon, or bow variety */
 	static void strike(Life.S st, ArmorStand a, boolean hard) {

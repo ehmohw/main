@@ -42,3 +42,4 @@ allie | hate | hate | castle | bell pink_wool banner cake jukebox painting | pin
 vivi | hate | fine | castle | gold_block copper_block clock bell chest purple_wool glowstone jukebox | gold_ingot gold_nugget copper_ingot honey_bottle amethyst_shard glow_berries
 fract | like | fine | ice | stained_glass sea_lantern beacon end_rod amethyst glass | glass_pane prismarine_shard quartz glowstone_dust candle amethyst_shard
 galax | like | fine | fine | glowstone sea_lantern end_rod cake amethyst bookshelf | snowball slime_ball cookie glowstone_dust ender_pearl sugar
+zib | hate | fine | end | beacon redstone_lamp daylight_detector observer end_rod sea_lantern lectern | glowstone_dust redstone cookie glow_berries iron_nugget amethyst_shard

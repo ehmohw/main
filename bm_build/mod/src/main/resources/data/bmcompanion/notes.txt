@@ -386,3 +386,12 @@ o.room: Ba? (home? It's got a bed. It wants you to know that it's got a BED) | G
 o.thanks: Ba! ({thing}! It's got a {thing}! At HOME!) | Oooh. (it's thinking about {thing})
 o.want: Ba? ({thing}? In a shop? In a tree? Anywhere?) | (it's made a {thing}, out of stars. It's not the same)
 r.treat: Hee hee! (there's {thing}! In the chest! It's a secret! It's told everybody!) | Ba! (for you! {thing}! It only licked it a bit)
+@zib
+n.open: MISSION LOG OF TROOPER ZIB. IF FOUND, RETURN TO ZIB. IF VORN, DROP DEAD. | LOG. EARTH. STILL HERE. THEY HAVE INVENTED SOMETHING CALLED BRUNCH.
+n.thanks: THE COMMANDER GAVE ME {thing}. MORALE IS AT ELEVEN. | {thing} HAS BEEN ENTERED INTO THE SHIP'S STORES, UNDER "TREASURE."
+n.wish: SUPPLY REQUEST: ONE {thing}. REASON: I WANT IT. | IF A {thing} WERE TO LAND HERE, I WOULD NOT SHOOT IT DOWN.
+n.egg: (eleven names, and a tick box next to each. None of them is ticked. He's drawn the boxes very neatly) | (a sketch of a hat, with measurements for the antennae) | TODAY A CHILD SAID MY HEAD LOOKS LIKE A SPROUT. LOOKED UP "SPROUT." FURIOUS. THEN PROUD.
+o.room: I have quarters of my own, commander! With a DOOR! That opens from the INSIDE! | I left the lamp on in my room. It is not a mistake.
+o.thanks: The {thing} looks excellent on the bridge. | I salute {thing} every morning. It is good for discipline.
+o.want: Should we pass {thing}, commander, I would not object to capturing it. | On my supply list, underlined twice: {thing}.
+r.treat: There is a care package for you in the chest! It has {thing} in it! | I have hidden {thing} in the chest. It is a surprise. I have just ruined it.

@@ -85,3 +85,5 @@ ac.on: It suits me. Everything expensive does. | Is it one of a kind? Say yes. L
 ac.on: (it turns until it's caught the light, then holds quite still, so that you'll look) | (it looks at itself in one of its own pieces)
 @galax
 ac.on: Ooooh! (it spins, so everybody can see it from every side) | Ba! (it's showing it to the ringed planet)
+@zib
+ac.on: I have been decorated! For what bravery? | My antennae approve.

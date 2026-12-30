@@ -923,8 +923,8 @@ public final class Rooms {
 		if (own != null) welcome(l, st, own);
 		if (st != null && Life.free(st) && Bunks.tick(lv, l, st, own != null ? own : near, LIVE.values())) return;
 		belongings(lv, l, st, near);
-		if (st == null && Nests.curl(lv, l)) return;
-		if (st == null) { if (Life.now >= l.nextAct && f.getNavigation().isDone()) { l.nextAct = Life.now + 100 + rnd(160); wander(l, null); } tether(l, null); return; }
+		if (st == null && Nests.curl(lv, l)) { Lodgers.bed(l, near); return; }
+		if (st == null) { Lodgers.risen(l); if (!tether(l, null)) Lodgers.live(lv, l, near, own); return; }          // (7.3: they only wandered)
 		if (st != null && Life.free(st) && awayGiftCheck(lv, l, st, near, close)) return;
 		if (RoomLife.live(lv, l, st, near, close)) return;
 		if (doing(lv, l, st, near, close)) return;
@@ -1292,7 +1292,7 @@ public final class Rooms {
 		Map.entry("gdoodle", Set.of("Tribute", "Lesser Feather")),
 		Map.entry("gem", Set.of(". . .")),
 		Map.entry("keeper", Set.of("The Red That Runs")),
-		Map.entry("vexis", Set.of("Cookie, Second Kind")), Map.entry("emerson", Set.of("Bent Quill")), Map.entry("axel", Set.of("Emergency Snack", "From a Really Good Goose")), Map.entry("gameboy", Set.of("Battery Crumbs", "A Spare A")), Map.entry("aristo", Set.of("A Button", "The Last of the '09")), Map.entry("axiom", Set.of("Oil, Emergency", "Off-cut")), Map.entry("fract", Set.of("Sweepings", "A Friend's Tooth")), Map.entry("galax", Set.of("Goo", "Comet")), Map.entry("patch", Set.of("Not Broken Yet", "A Good Corner")), Map.entry("vivi", Set.of("Spare Heart Part", "Perfume")), Map.entry("allie", Set.of("Mystery Goo", "Aerodynamics")), Map.entry("steve", Set.of("Still No Flint", "Extra Stick")));
+		Map.entry("vexis", Set.of("Cookie, Second Kind")), Map.entry("emerson", Set.of("Bent Quill")), Map.entry("axel", Set.of("Emergency Snack", "From a Really Good Goose")), Map.entry("gameboy", Set.of("Battery Crumbs", "A Spare A")), Map.entry("aristo", Set.of("A Button", "The Last of the '09")), Map.entry("axiom", Set.of("Oil, Emergency", "Off-cut")), Map.entry("fract", Set.of("Sweepings", "A Friend's Tooth")), Map.entry("galax", Set.of("Goo", "Comet")), Map.entry("patch", Set.of("Not Broken Yet", "A Good Corner")), Map.entry("vivi", Set.of("Spare Heart Part", "Perfume")), Map.entry("allie", Set.of("Mystery Goo", "Aerodynamics")), Map.entry("zib", Set.of("Do Not Touch")), Map.entry("steve", Set.of("Still No Flint", "Extra Stick")));
 	/** one of its own out of that chest (its mark's on it: never anything of yours, nor what it's left there for you): which slot it was in, or -1. It finds itself another in a week */
 	private static int throwOut(ServerLevel lv, Live l, BlockPos b, Container c) {
 		List<Thing> all = THINGS.get(l.r.key); Set<String> junk = JUNK.getOrDefault(l.r.key, Set.of());

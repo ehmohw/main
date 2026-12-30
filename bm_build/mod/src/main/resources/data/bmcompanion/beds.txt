@@ -215,3 +215,8 @@ bd.day: Shhhh. (it's turned itself down for you) | Goo... (it's going round over
 bd.eve: Hwaaah. (it's yawning, so you've got to) | Mmm. (it's tucked itself under your chin)
 bd.late: Shhhh. Shhhh. (it's humming. It's the same note that everything hums) | Ba. (night-night! It's put a star by your hand)
 bd.woke: Eep! (it was right there on your pillow, looking at you) | Ba! BA! (morning? MORNING?)
+@zib
+bd.day: You are powering down at noon? Is that allowed? | Rest, commander. I have the watch.
+bd.eve: I have warmed the bed with my ray gun. Lightly. | The pillow is regulation. I checked it for spies.
+bd.late: You cannot sleep? I count stars. I know most of their names. | The quiet is loud here. On a ship, there is always a hum.
+bd.woke: Intruder! ...Commander. That is my bunk. You may have half. | I was dreaming in zero gravity. Then I was on the floor.

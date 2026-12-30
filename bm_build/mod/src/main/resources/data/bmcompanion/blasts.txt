@@ -215,3 +215,8 @@ bl.tnt: Oooh! (sparkly! It's going to go and see) | Ba? (it's fizzing! Like it!)
 bl.boom: AGAIN! ...Ba! BA! (it can't say "again." That's what it means, though) | HEE HEE HEE! (it likes the big ones)
 bl.creep: Boom! Hee! (all gone!) | Eep! ...Hee! (it's hiding behind you, and laughing)
 bl.hurt: Uh-oh. (it's kissing it better, with all three planets) | Waaa! (you're hurt, and so it's crying)
+@zib
+bl.tnt: Self-destruct! Somebody has pressed the self-destruct! | Take cover, commander! Behind me! I am small, but I am brave!
+bl.boom: Everyone report! Arms? Legs? Antennae? | We used to call that a landing.
+bl.creep: It walked up and exploded. No demands. No speech. What do they WANT? | I tried to make first contact with one. Once.
+bl.hurt: Commander down! ...Commander mostly up! | You are smoking. I am told that is bad for Earthlings.

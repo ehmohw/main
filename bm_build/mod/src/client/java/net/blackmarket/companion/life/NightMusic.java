@@ -27,7 +27,7 @@ final class NightMusic extends AbstractTickableSoundInstance {
 	}
 	/** (each client tick) */
 	static void run(Minecraft mc) {
-		if (!heard) { heard = true; mc.getSoundManager().addListener((s, set, range, x) -> { if (s instanceof NightMusic) return; String id = s.getIdentifier().getPath(); boolean pack = s.getIdentifier().getNamespace().equals("bm") && id.startsWith("music"); if (pack || id.startsWith("music_disc")) OTHERS.add(s); }); }
+		if (!heard) { heard = true; mc.getSoundManager().addListener((s, set, range, x) -> { if (s instanceof NightMusic) return; String id = s.getIdentifier().getPath(); boolean pack = s.getIdentifier().getNamespace().equals("bm") && id.startsWith("music"); if (pack || id.startsWith("music_disc")) OTHERS.add(s); if (DEBUG && pack) System.out.println("PACK MUSIC " + id + " " + s.getSource() + " at " + s.getVolume()); }); }
 		if (mc.level == null) { OTHERS.clear(); want = ""; return; } long t = System.currentTimeMillis(); if (t - told > 7000) want = "";
 		boolean live = now != null && !now.isStopped() && mc.getSoundManager().isActive(now); if (want.isEmpty() && !live) return;
 		if (others(mc) || BattleMusic.on() || Stage.on()) quietTill = t + 9000;

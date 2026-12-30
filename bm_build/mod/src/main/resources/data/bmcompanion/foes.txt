@@ -345,3 +345,11 @@ f.creeper: Sssss! (it's hissing back at it) | Uh-oh! UH-OH!
 f.alien: NNNN! (it's bitten it) | Pbbbbbt! (it's been saving that up)
 f.lucky: OOOH! Shiny piggy! | Gimme! ...(it said "gimmuh")
 f.prime: MOO! Big MOO! | Num! (big NUM!)
+@zib
+f.warden: Do not beep, commander! Whatever you do, do not beep! | It heard my BLINK!
+f.creaking: The heart is in the wood! Somewhere in the wood! | Keep staring! I will describe what is happening behind you! It is BAD!
+f.enderman: He teleports, and he wastes it on carrying DIRT! | Do not look at his face! He is sensitive!
+f.creeper: Hissing! Hissing is never good news! | Back up! It is a walking bad idea!
+f.alien: VORN! For the squad! | I know how those suits come apart. I have had time to think about it.
+f.lucky: It glitters when you hit it! | Do not let it get away! It is full of prizes!
+f.prime: That cow has been to the GYM! | A superior specimen! ...Still a cow!

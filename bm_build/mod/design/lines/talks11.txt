@@ -1,0 +1,37 @@
+@any zib+vexis
+vexis: Trooper.
+zib: Admiral.
+vexis: I still have the list. Of who was aboard.
+zib: ...Is it a long list?
+vexis: Eleven names. I thought that you should have it.
+@any zib+vexis
+zib: You put me in cell nine.
+vexis: It had a window.
+zib: It did. ...I have never known if you did that on purpose.
+vexis: Nor did my superiors.
+@any zib+allie
+allie: Zib! Do the ALIEN thing!
+zib: I am always doing the alien thing.
+allie: He's SO GOOD at it!
+@any zib+emma
+emma: What's "friend" in your language?
+zib: We have no word for it. We say, "the one that I would turn the ship around for."
+emma: ...I'm going to cry on you now. Hold still.
+@any zib+kettle
+kettle: Are you a VEGETABLE?
+zib: I am a decorated soldier!
+kettle: Are you a decorated VEGETABLE?
+@any zib+leo
+leo: Your watch.
+zib: Anything to report?
+leo: A sheep.
+zib: Was it hostile?
+leo: Undecided.
+@any zib+galax
+galax: Ba! (up! Up!)
+zib: That is a galaxy. I have been THROUGH a galaxy. It did not have a blankie.
+galax: Goo. (it's sat on his head)
+@any zib+cecil
+cecil: Say something in alien.
+zib: I said, "Your robe is on backward."
+cecil: Beautiful. What a rich and ancient tongue.

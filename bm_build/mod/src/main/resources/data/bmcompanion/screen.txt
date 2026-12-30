@@ -129,3 +129,6 @@ gl.sun: (it's wearing them, and nobody else needs to) | (it's cut itself down to
 @galax
 gl.on: Oooh! ...Oooh? (big. Little. Big. Little) | Ba! (it's a professor!)
 gl.sun: Ba? (night-night already?) | Heh. (it's cool now)
+@zib
+gl.on: Enhanced vision! I can see your PORES, commander! | Now I look like a professor of ME!
+gl.sun: I am undercover! Nobody will ever know! | Your star is no match for me now!
