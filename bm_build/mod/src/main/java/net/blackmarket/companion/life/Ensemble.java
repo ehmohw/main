@@ -1,0 +1,105 @@
+package net.blackmarket.companion.life;
+
+import com.google.gson.Gson;
+import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.storage.LevelResource;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+/**
+ * 6.3: DUOS AND TRIOS FOR THE NEW ONES. The owner: "Did you incorporate duo and trio buffs for the new followers?" (Only the ones everybody has: Bender, Mr. Capshun, Henry and Nia.) "Emma and Axel need a duo buff. And Axel has no duo buff with Axiom."
+ * With all of one's members out and near you: its effects, on you and on them. And in a fight, now and then, the blow they strike together. All in the mod: a new one is a line here. The first time is announced, and kept (bmcompanion_ensemble.json); each follower's Talk page says who it fights well with.
+ */
+final class Ensemble {
+	private Ensemble() {}
+	private record Fx(net.minecraft.core.Holder<MobEffect> e, int lv, String name) {}
+	private record Act(List<String> who, String name, List<Fx> fx, int a, int b, float dmg, String how, String sound) {}
+	private static final List<Act> ALL = new ArrayList<>();
+	private static Fx fx(String s) { int lv = s.endsWith("2") ? 1 : 0; return switch (s.replace("2", "")) { case "strength" -> new Fx(MobEffects.STRENGTH, lv, "Strength"); case "speed" -> new Fx(MobEffects.SPEED, lv, "Speed"); case "resist" -> new Fx(MobEffects.RESISTANCE, lv, "Resistance"); case "regen" -> new Fx(MobEffects.REGENERATION, lv, "Regeneration"); case "haste" -> new Fx(MobEffects.HASTE, lv, "Haste"); case "luck" -> new Fx(MobEffects.LUCK, lv, "Luck"); default -> new Fx(MobEffects.JUMP_BOOST, lv, "Jump Boost"); }; }
+	private static void a(String who, String name, String fx, int c1, int c2, float dmg, String how, String sound) { List<Fx> l = new ArrayList<>(); for (String s : fx.split(" ")) l.add(fx(s)); ALL.add(new Act(List.of(who.split(" ")), name, l, c1, c2, dmg, how, sound)); }
+	static {
+		a("emma axel", "Falling for You", "regen speed", 0xFFA0D8, 0xF0902A, 9, "whirl", "block.azalea_leaves.break");
+		a("axel axiom", "The King's Guard", "resist strength", 0xF0902A, 0x4A92E0, 12, "quake", "item.mace.smash_ground");
+		a("emma axiom", "Fresh Coat", "resist speed", 0xFFA0D8, 0x4A92E0, 10, "quake", "block.amethyst_block.resonate");
+		a("emerson ava", "Home at Last", "regen resist", 0x5AC8F0, 0xFFE08A, 10, "wave", "block.bubble_column.whirlpool_inside");
+		a("emerson emma", "Checked Every Door", "resist regen", 0x5AC8F0, 0xFFA0D8, 9, "wave", "block.bubble_column.whirlpool_inside");
+		a("emerson pearlq", "Two Crowns", "resist luck", 0x5AC8F0, 0xF4F0FF, 9, "wave", "block.amethyst_block.chime");
+		a("aristo demo", "Unfinished Business", "strength2", 0xB03A5A, 0x9A6AE0, 14, "cross", "entity.player.attack.sweep");
+		a("aristo cecil", "The First Laugh", "luck speed", 0xB03A5A, 0x6AA0FF, 9, "burst", "entity.illusioner.cast_spell");
+		a("gameboy gem", "Drawn Together", "haste speed", 0xB8CC4A, 0xFF7AC8, 9, "burst", "block.note_block.bit");
+		a("gameboy glitch", "Two Players", "speed2", 0xB8CC4A, 0x3AF0C0, 11, "cross", "block.note_block.bit");
+		a("gameboy steve", "Block by Block", "haste2", 0xB8CC4A, 0x3AC0C0, 9, "quake", "block.stone.break");
+		a("patch chaos", "Kept for Once", "resist luck", 0xF4C93C, 0xB04AE0, 11, "burst", "block.decorated_pot.shatter");
+		a("patch kettle", "Odds and Ends", "luck regen", 0xF4C93C, 0xE8B06A, 7, "burst", "block.copper.hit");
+		a("allie steve", "Hero and Helper", "haste jump", 0xFF8AD8, 0x3AC0C0, 10, "cross", "block.note_block.bell");
+		a("allie zib", "Hats and Capes", "speed jump", 0xFF8AD8, 0x8AE05A, 9, "whirl", "block.note_block.bell");
+		a("steve axiom", "Down to Bedrock", "haste2 resist", 0x3AC0C0, 0x4A92E0, 12, "quake", "block.deepslate.break");
+		a("axiom kw", "High Voltage", "strength", 0x4A92E0, 0xFFE84A, 13, "cross", "entity.lightning_bolt.impact");
+		a("emma axel axiom", "The Autumn Court", "regen strength resist", 0xF0902A, 0xFFA0D8, 18, "whirl", "block.bell.use");
+		a("emerson ava emma", "All Home for Supper", "regen2 resist", 0x5AC8F0, 0xFFE08A, 17, "wave", "block.bell.use");
+		a("gameboy gem glitch", "High Score", "speed2 haste", 0xB8CC4A, 0xFF7AC8, 18, "burst", "ui.toast.challenge_complete");
+		a("aristo demo cecil", "The Old Days", "strength luck", 0xB03A5A, 0x9A6AE0, 18, "cross", "entity.illusioner.prepare_blindness");
+		a("steve allie patch", "The Fix-It Crew", "haste2 regen", 0x3AC0C0, 0xFF8AD8, 16, "quake", "block.anvil.use");
+	}
+	private static Map<String, Set<String>> seen = new HashMap<>(); private static final Map<String, Integer> NEXT = new HashMap<>(); private static MinecraftServer from; private static Path file;
+	private static void load() {
+		MinecraftServer s = Life.server; if (s == null || from == s) return; from = s; seen = new HashMap<>(); NEXT.clear(); file = s.getWorldPath(LevelResource.ROOT).resolve("data").resolve("bmcompanion_ensemble.json");
+		try { if (Files.exists(file)) { Map<String, Set<String>> d = new Gson().fromJson(Files.readString(file), new com.google.gson.reflect.TypeToken<Map<String, Set<String>>>() {}.getType()); if (d != null) seen = d; } } catch (Exception e) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: the duos didn't load", e); }
+	}
+	private static void save() { try { Files.createDirectories(file.getParent()); Files.writeString(file, new Gson().toJson(seen)); } catch (Exception e) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: the duos didn't save", e); } }
+
+	/** (Hearts.page) who it's good with, of these */
+	static String line(String key) { StringBuilder b = new StringBuilder(); for (Act x : ALL) if (x.who.contains(key)) { if (!b.isEmpty()) b.append(", "); boolean f = true; for (String w : x.who) if (!w.equals(key)) { b.append(f ? "" : " and ").append(name(w)); f = false; } } return b.toString(); }
+	private static String name(String k) { return k.equals("chaos") ? "The Gem of Chaos" : Roster.get(k) == null ? k : Roster.get(k).name; }
+
+	/** (Life, once a second, for each of you) */
+	static void tick(ServerPlayer p, List<Life.S> crew) {
+		load(); if (p.isSpectator() || !(p.level() instanceof ServerLevel lv)) return; Map<String, Life.S> by = new HashMap<>(); for (Life.S s : crew) if (s.f.isAlive() && s.f.distanceTo(p) < 24) by.put(s.r.key, s);
+		boolean chaos = false; for (var w : lv.getEntitiesOfClass(net.minecraft.world.entity.TamableAnimal.class, p.getBoundingBox().inflate(20), e -> e.entityTags().contains("bm.cxpet") && e.getOwner() == p)) chaos = true;
+		for (Act x : ALL) {
+			boolean all = true; for (String k : x.who) if (!by.containsKey(k) && !(k.equals("chaos") && chaos)) { all = false; break; } if (!all) continue; List<LivingEntity> us = new ArrayList<>(List.of(p)); for (String k : x.who) if (by.get(k) != null) us.add(by.get(k).f);
+			for (Fx f : x.fx) for (LivingEntity e : us) { var was = e.getEffect(f.e); if (was == null || was.getAmplifier() < f.lv || was.getAmplifier() == f.lv && was.getDuration() < 60) e.addEffect(new MobEffectInstance(f.e, 100, f.lv, true, false)); }
+			if (seen.computeIfAbsent(p.getStringUUID(), k -> new HashSet<>()).add(x.name)) {
+				save(); StringBuilder w = new StringBuilder(), n = new StringBuilder(); for (int i = 0; i < x.who.size(); i++) w.append(i == 0 ? "" : i == x.who.size() - 1 ? " and " : ", ").append(name(x.who.get(i))); for (Fx f : x.fx) n.append(n.isEmpty() ? "" : ", ").append(f.name).append(f.lv > 0 ? " II" : "");
+				p.sendSystemMessage(Component.literal(x.name).withColor(x.a).append(Component.literal(": " + w + " fight well together. " + n + " while they're both near you, and a blow of their own.".replace("they're both", x.who.size() > 2 ? "they're all" : "they're both")).withColor(0xC8C8C8))); Life.at(p, "playsound minecraft:block.note_block.chime player @s ~ ~ ~ 0.8 1.3");
+			}
+			String id = p.getStringUUID() + x.name; if (Life.now < NEXT.getOrDefault(id, 0)) continue; LivingEntity foe = null; double bd = 14; for (LivingEntity q : us) if (q != p && q instanceof net.minecraft.world.entity.Mob m && m.getTarget() != null && m.getTarget().isAlive() && m.distanceTo(m.getTarget()) < bd && !Foes.spared(m.getTarget(), p)) { bd = m.distanceTo(m.getTarget()); foe = m.getTarget(); } if (foe == null) continue;
+			NEXT.put(id, Life.now + 260 + Rooms.rnd(120)); strike(p, lv, x, us, foe); return;
+		}
+	}
+	private static void dot(ServerLevel lv, Vec3 v, int c, float z) { lv.sendParticles(new DustParticleOptions(c, z), v.x, v.y, v.z, 1, 0, 0, 0, 0); }
+	private static void strike(ServerPlayer p, ServerLevel lv, Act x, List<LivingEntity> us, LivingEntity foe) {
+		for (LivingEntity u : us) if (u != p) { Life.gesture(u, "point", 18, foe.getId()); for (int i = 0; i < 12; i++) dot(lv, u.position().add(Math.cos(i * .52) * .8, .2 + i * .12, Math.sin(i * .52) * .8), i % 2 == 0 ? x.a : x.b, 1.2f); }
+		Life.at(foe, "playsound minecraft:" + x.sound + " neutral @a[distance=..24] ~ ~ ~ 1 0.8"); Vec3[] c = { foe.position() };
+		for (int t = 1; t <= 16; t++) { int q = t; Duo.later(t, () -> {
+			if (foe.isAlive() && q < 12) c[0] = foe.position(); Vec3 o = c[0];
+			switch (x.how) {
+				case "whirl" -> { for (int i = 0; i < 6; i++) { double an = q * .5 + i * Math.PI / 3, r = 2.6 - q * .11; dot(lv, o.add(Math.cos(an) * r, .2 + q * .14 + i * .05, Math.sin(an) * r), i % 2 == 0 ? x.a : x.b, 1.4f); } lv.sendParticles(ParticleTypes.CHERRY_LEAVES, o.x, o.y + 1.6, o.z, 2, .8, .4, .8, 0); }
+				case "wave" -> { double r = 3.4 - q * .2; for (int i = 0; i < 16; i++) { double an = i * Math.PI / 8; dot(lv, o.add(Math.cos(an) * r, .15 + Math.sin(q * .2) * .9, Math.sin(an) * r), i % 2 == 0 ? x.a : 0xFFFFFF, 1.3f); } lv.sendParticles(ParticleTypes.SPLASH, o.x, o.y + .4, o.z, 10, 1.2, .2, 1.2, .1); }
+				case "cross" -> { double w = (q % 8) / 4.0 - 1, s = q <= 8 ? 1 : -1; Vec3 m = o.add(0, foe.getBbHeight() * .5, 0), d = p.position().subtract(o).multiply(1, 0, 1).normalize(), sd = new Vec3(-d.z, 0, d.x); for (int i = 0; i < 4; i++) dot(lv, m.add(sd.scale((w + i * .06) * 2 * s)).add(0, (w + i * .06) * 1.6, 0), s > 0 ? x.a : x.b, 1.8f); }
+				case "quake" -> { if (q % 4 == 0) AxiomFight.dust(lv, o, q * .2, 16); for (int i = 0; i < 6; i++) dot(lv, o.add((Rooms.rnd(20) - 10) * .16, q * .07, (Rooms.rnd(20) - 10) * .16), i % 2 == 0 ? x.a : x.b, 1.5f); }
+				default -> { for (LivingEntity u : us) if (u != p) { Vec3 v = u.position().add(0, u.getBbHeight() * .7, 0).lerp(o.add(0, foe.getBbHeight() * .5, 0), Math.min(1, q / 14.0)).add(0, Math.sin(q / 14.0 * Math.PI) * 1.2, 0); for (int i = 0; i < 3; i++) dot(lv, v.add((Rooms.rnd(9) - 4) * .04, (Rooms.rnd(9) - 4) * .04, 0), i == 0 ? 0xFFFFFF : i == 1 ? x.a : x.b, 1.4f); } }
+			}
+			if (q == 16) { for (LivingEntity e : lv.getEntitiesOfClass(LivingEntity.class, new AABB(o, o).inflate(3), e -> net.blackmarket.companion.gear.Kit.hostile(e) && !Foes.spared(e, p))) { e.setInvulnerableTime(0); e.hurtServer(lv, lv.damageSources().indirectMagic(us.get(us.size() - 1), us.get(us.size() - 1)), e == foe ? x.dmg : x.dmg * .5f); if (!e.entityTags().contains("bm.boss")) { Vec3 w = e.position().subtract(o); e.setDeltaMovement(w.x * .3, x.how.equals("quake") || x.how.equals("wave") ? .7 : .4, w.z * .3); e.syncVelocity = true; } }
+				for (int i = 0; i < 30; i++) { double an = i * .21; dot(lv, o.add(Math.cos(an) * 1.8, .5 + (i % 5) * .3, Math.sin(an) * 1.8), i % 2 == 0 ? x.a : x.b, 1.7f); } lv.sendParticles(ParticleTypes.FIREWORK, o.x, o.y + 1, o.z, 16, .3, .4, .3, .15); }
+		}); }
+	}
+}

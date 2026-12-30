@@ -264,15 +264,15 @@ public final class Axiom {
 		if (a.grip == 1) {
 			Vec3 d = Vec3.atLowerCornerOf(a.wall.getUnitVec3i()), left = new Vec3(d.z, 0, -d.x); turnTo(f, a.wall.toYRot(), 40);
 			if (press) { let(f, a); f.setDeltaMovement(d.scale(-0.7).add(0, 0.4, 0)); up(f, a, 0.4); a.way = d.scale(-0.7).add(0, 0.4, 0); return; }
-			double gap = wall(lv, f, a.wall, 2.6); if (gap < 0) { let(f, a); if (fw > 0) { a.mantle = 12; f.setDeltaMovement(d.scale(0.2).add(0, 0.5, 0)); } else up(f, a, 0); return; }
+			double gap = wall(lv, f, a.wall, 2.6 + Grip.wall(f)), hold = Grip.wall(f); if (gap < 0) { let(f, a); if (fw > 0) { a.mantle = 12; f.setDeltaMovement(d.scale(0.2).add(0, 0.5, 0)); } else up(f, a, 0); return; }
 			if (fw > 0 && !solid(lv, f.getX() + d.x * (f.getBbWidth() * 0.5 + gap + 0.1), f.getY() + 1.5, f.getZ() + d.z * (f.getBbWidth() * 0.5 + gap + 0.1)) && !solid(lv, f.getX() + d.x * (f.getBbWidth() * 0.5 + gap + 0.1), f.getY() + 0.9, f.getZ() + d.z * (f.getBbWidth() * 0.5 + gap + 0.1))) { let(f, a); a.mantle = 12; f.setDeltaMovement(d.scale(0.2).add(0, 0.55, 0)); return; }       // (the top: over it)
-			if (fw > 0 && ceiling(lv, f, 0.25) >= 0) { a.wall = a.wall.getOpposite(); turnTo(f, a.wall.toYRot(), 360); a.grip = 2; return; }       // (and along the ceiling)
+			if (fw > 0 && ceiling(lv, f, Grip.ceil(f) + 0.2) >= 0) { a.grip = 2; return; }       // (and along the ceiling)
 			if (fw < 0 && f.onGround()) { let(f, a); return; }
-			v = d.scale(Math.min(gap, 0.5)).add(left.scale(sd * sp * 0.85)).add(0, fw * sp, 0);
+			v = d.scale(Math.clamp(gap - hold, -0.3, 0.5)).add(left.scale(sd * sp * 0.85)).add(0, fw * sp, 0);
 		} else {
 			if (press) { let(f, a); f.setDeltaMovement(0, -0.3, 0); up(f, a, -0.5); a.way = new Vec3(0, -0.45, 0); return; }
-			double gap = ceiling(lv, f, 3.8); if (gap < 0) { let(f, a); up(f, a, 0); return; } if (in.shift()) return;
-			if (fw != 0 || sd != 0) turnTo(f, p.getYRot(), 12); Vec3 q = Mounts.push(p, sp); v = new Vec3(q.x, Math.min(gap, 0.6), q.z);
+			double gap = ceiling(lv, f, 3.8 + Grip.ceil(f)), hold = Grip.ceil(f); if (gap < 0) { let(f, a); up(f, a, 0); return; } if (in.shift()) return;
+			if (fw != 0 || sd != 0) turnTo(f, p.getYRot(), 12); Vec3 q = Mounts.push(p, sp); v = new Vec3(q.x, Math.clamp(gap - hold, -0.3, 0.6), q.z);
 		}
 		f.setDeltaMovement(v); f.syncVelocity = true; f.needsSync = true;
 	}

@@ -86,6 +86,7 @@
 		"DryHostMixin",
 		"HeldMixin",
 		"PortalMixin",
+		"GoneHomeMixin",
 		"RideHandsMixin"
 	],
 	"injectors": {

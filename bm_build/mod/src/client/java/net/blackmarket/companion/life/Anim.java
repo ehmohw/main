@@ -85,7 +85,7 @@ public final class Anim {
 		//  only while it plays something of its own (a gesture or a duo/trio scene: lifeg), never while the pack has it sitting;
 		//  the rest of the time it is drawn exactly as the pack posed it, as before the mod.)
 		boolean carryGear = s != null && (s.flags & (2048 | 4096)) != 0;
-		if (s == null || s.g.isEmpty() && !carryGear) return Steps.wrap(d, host, rs);                       // (but for its legs, when it's going along without them)
+		if (s == null || s.g.isEmpty() && !carryGear) return ClientLife.BODIES.get(host) instanceof ClientLife.Body br && Breath.is(br.key) ? Breath.wrap(d, host, rs) : Steps.wrap(d, host, rs);                       // (but for its legs, when it's going along without them)
 		// (whatever it carries is put down for its exercises)
 		if (!lying && WORKOUT.contains(s.g) && ClientLife.BODIES.get(host) instanceof ClientLife.Body wb && wb.role(d.getId()) instanceof String wr && STOWED.contains(wr) && !wr.equals("pool")) {
 			var in1 = rs.transformation();

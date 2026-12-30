@@ -48,6 +48,7 @@ public final class GemSongs {
 	private static int songTicks(String id) {
 		if (Tunes.has(id)) return Tunes.ticks(id);
 		return switch (id) {
+			case "victory" -> 64;
 			case "mii" -> 270;
 			case "mario", "tetris", "trio_pk_area_zero" -> 248;
 			case "zelda", "godzilla" -> 225;
@@ -253,32 +254,28 @@ public final class GemSongs {
 	}
 
 	public static void init() {
-		UseEntityCallback.EVENT.register((player, level, hand, target, hit) -> {
-			if (level.isClientSide() || hand != InteractionHand.MAIN_HAND || !(player instanceof ServerPlayer p) || !(level instanceof ServerLevel lv)) return InteractionResult.PASS;
-			ItemStack held = p.getMainHandItem();
-			if (held.isEmpty() || !held.has(DataComponents.JUKEBOX_PLAYABLE)) return InteractionResult.PASS;
-			TamableAnimal f = resolveTarget(lv, target);
-			if (f == null) return InteractionResult.PASS;
-			String k = keyOf(f);
-			boolean isChaos = "chaos".equals(k);
-			boolean isGem = "gem".equals(k);
-			boolean isEmma = "emma".equals(k);
-			if (!isChaos && !isGem && !isEmma) return InteractionResult.PASS;
-			// Right-clicking Emma with a disc triggers a Gem ensemble only when a Gem is nearby!
-			if (isEmma) {
-				TamableAnimal g = findNear(lv, f, "gem");
-				TamableAnimal c = findNear(lv, f, "chaos");
-				if (g == null && c == null) return InteractionResult.PASS;
-				f = g != null ? g : c;
-				isGem = g != null;
-				isChaos = !isGem;
-			}
-			int cd = DISC_CD.getOrDefault(f.getUUID(), 0);
-			if (Life.now < cd) return InteractionResult.SUCCESS;
-			DISC_CD.put(f.getUUID(), Life.now + 60);
-			play(p, f, isChaos, null, true);
-			return InteractionResult.SUCCESS;
+		// 6.3, the owner: "make it so you can interrupt its current song by right-clicking it with a disc, so it immediately goes to the next. And shift-right clicking it with a disc should have it repeat the last song. Shift left-clicking it with a disc has it play the previous song. Same for the Gem of Chaos, the trios, and duets"
+		UseEntityCallback.EVENT.register((player, level, hand, target, hit) -> hand == InteractionHand.MAIN_HAND && player instanceof ServerPlayer p && level instanceof ServerLevel lv && disc(p, lv, target, p.isShiftKeyDown() ? -1 : 0) ? InteractionResult.SUCCESS : InteractionResult.PASS);
+		net.fabricmc.fabric.api.event.player.AttackEntityCallback.EVENT.register((player, level, hand, target, hit) -> player instanceof ServerPlayer p && p.isShiftKeyDown() && level instanceof ServerLevel lv && disc(p, lv, target, -2) ? InteractionResult.SUCCESS : InteractionResult.PASS);
+		// and, "can play the victory fanfare rarely, after beating mobs": three or more down, and nobody left to fight
+		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STOPPED.register(sv -> { WON.clear(); LAST.clear(); });
+		net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.AFTER_DEATH.register((e, src) -> {
+			if (!net.blackmarket.companion.gear.Kit.hostile2(e) || !(src.getEntity() instanceof net.minecraft.world.entity.LivingEntity k) || !(e.level() instanceof ServerLevel lv)) return; ServerPlayer p = k instanceof ServerPlayer q ? q : k instanceof TamableAnimal t && t.getOwner() instanceof ServerPlayer q ? q : null; if (p == null) return;
+			int[] w = WON.computeIfAbsent(p.getUUID(), u -> new int[3]); if (Life.now - w[0] > 500) w[1] = 0; w[0] = Life.now; if (++w[1] < 3 || Life.now < w[2]) return; int at = Life.now;
+			Duo.later(50, () -> { if (w[0] != at || Life.now < w[2] || p.isRemoved()) return; for (Life.S st : Life.crew(p)) if (st.f.getTarget() != null) return; if (Rooms.rnd(7) != 0) { w[1] = 0; return; } for (Life.S st : Life.crew(p)) if (st.r.key.equals("gem") && st.f.distanceTo(p) < 20 && !Life.isSinging(st.f)) { w[1] = 0; w[2] = Life.now + 9000; play(p, st.f, false, "victory", false); Life.particles(st.f, "minecraft:firework", 12); return; } });
 		});
+	}
+	private static final Map<UUID, int[]> WON = new HashMap<>(); private static final Map<UUID, List<TamableAnimal>> LAST = new HashMap<>(); private static int plays;
+	private static boolean disc(ServerPlayer p, ServerLevel lv, Entity target, int back) {
+		ItemStack held = p.getMainHandItem(); if (held.isEmpty() || !held.has(DataComponents.JUKEBOX_PLAYABLE)) return false; TamableAnimal f = resolveTarget(lv, target); if (f == null) return false; String k = keyOf(f); boolean chaos = "chaos".equals(k);
+		if (!chaos && !"gem".equals(k) && !"emma".equals(k)) return false;
+		if ("emma".equals(k)) { TamableAnimal g = findNear(lv, f, "gem"), c = findNear(lv, f, "chaos"); if (g == null && c == null) return false; f = g != null ? g : c; chaos = g == null; }       // (Emma: only with one of them to play for her)
+		if (Life.now < DISC_CD.getOrDefault(f.getUUID(), 0)) return true; hush(f); play(p, f, chaos, null, true, back); DISC_CD.put(f.getUUID(), Life.now + 6); return true;
+	}
+	/** whatever it's playing, and whoever's playing it with it: stopped */
+	private static void hush(TamableAnimal f) {
+		List<TamableAnimal> all = LAST.remove(f.getUUID()); if (all == null) all = List.of(f);
+		for (TamableAnimal q : all) { LAST.remove(q.getUUID()); if (Life.STATES.get(q) instanceof Life.S st) st.singingUntil = 0; var t = new CompoundTag(); t.putString("screen", "humstop"); t.putInt("a", q.getId()); if (q.level() instanceof ServerLevel l) for (ServerPlayer sp : l.players()) if (sp.distanceTo(q) < 40 && ServerPlayNetworking.canSend(sp, net.blackmarket.companion.net.BmPayload.ToClient.TYPE)) ServerPlayNetworking.send(sp, new net.blackmarket.companion.net.BmPayload.ToClient(t)); }
 	}
 
 	static void stopping() {
@@ -341,7 +338,9 @@ public final class GemSongs {
 		return null;
 	}
 
-	public static void play(ServerPlayer p, TamableAnimal f, boolean chaos, String forcedId, boolean fromDisc) {
+	public static void play(ServerPlayer p, TamableAnimal f, boolean chaos, String forcedId, boolean fromDisc) { play(p, f, chaos, forcedId, fromDisc, 0); }
+	/** back: 0 the next; -1 the last one again; -2 the one before it */
+	private static void play(ServerPlayer p, TamableAnimal f, boolean chaos, String forcedId, boolean fromDisc, int back) {
 		if (f == null || f.isRemoved() || !(f.level() instanceof ServerLevel lv)) return;
 		TamableAnimal otherGem = findNear(lv, f, chaos ? "gem" : "chaos");
 		TamableAnimal emma = findNear(lv, f, "emma");
@@ -382,13 +381,14 @@ public final class GemSongs {
 		String id = forcedId;
 		if (id == null || id.isEmpty()) {
 			int idx = switch (mode) {
-				case "trio" -> Math.floorMod(trioIdx++, pool.length);
-				case "eg" -> Math.floorMod(egIdx++, pool.length);
-				case "ec" -> Math.floorMod(ecIdx++, pool.length);
-				case "duo" -> Math.floorMod(duoIdx++, pool.length);
-				case "chaos" -> Math.floorMod(chaosIdx++, pool.length);
-				default -> Math.floorMod(gemIdx++, pool.length);
+				case "trio" -> trioIdx = Math.floorMod(trioIdx + back, pool.length);
+				case "eg" -> egIdx = Math.floorMod(egIdx + back, pool.length);
+				case "ec" -> ecIdx = Math.floorMod(ecIdx + back, pool.length);
+				case "duo" -> duoIdx = Math.floorMod(duoIdx + back, pool.length);
+				case "chaos" -> chaosIdx = Math.floorMod(chaosIdx + back, pool.length);
+				default -> gemIdx = Math.floorMod(gemIdx + back, pool.length);
 			};
+			switch (mode) { case "trio" -> trioIdx++; case "eg" -> egIdx++; case "ec" -> ecIdx++; case "duo" -> duoIdx++; case "chaos" -> chaosIdx++; default -> gemIdx++; }
 			id = pool[idx];
 			pos = idx + 1;
 		} else {
@@ -412,8 +412,8 @@ public final class GemSongs {
 
 		for (TamableAnimal perf : performers) {
 			NEXT_SING.put(perf.getUUID(), Life.now + 3000 + Rooms.rnd(2400));
-			DISC_CD.put(perf.getUUID(), Life.now + Math.max(60, durTicks));
 		}
+		for (TamableAnimal perf : performers) LAST.put(perf.getUUID(), performers); int mine = ++plays; boolean won = "victory".equals(id);
 
 		if (fromDisc) {
 			for (TamableAnimal perf : performers) Life.particles(perf, "minecraft:note", 6);
@@ -450,8 +450,8 @@ public final class GemSongs {
 		// Schedule recognition chatter strictly AFTER the song finishes so nothing ever interrupts the music!
 		final String songId = id;
 		final String finalMode = mode;
-		if (p != null && Life.chance(fromDisc ? 0.90 : 0.72)) {
-			Duo.later(durTicks + 8, () -> recognize(lv, p, f, performers, songId, finalMode));
+		if (p != null && !won && Life.chance(fromDisc ? 0.90 : 0.72)) {
+			Duo.later(durTicks + 8, () -> { if (plays == mine) recognize(lv, p, f, performers, songId, finalMode); });
 		}
 	}
 

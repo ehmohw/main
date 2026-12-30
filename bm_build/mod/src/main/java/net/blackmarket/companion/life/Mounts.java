@@ -105,7 +105,6 @@ public final class Mounts {
 		if (a.hasModifier(SHOULDER)) { double k = a.getValue() / 2.8; x = -1.42 * k; y = 5.0 * k; z = 0.35 * k; }
 		else if (a.hasModifier(ROOF)) {
 			double k = a.getBaseValue() / 1.925; int i = 0; if (rider instanceof TamableAnimal) { for (Entity e : f.getPassengers()) { if (e == rider) break; if (e instanceof TamableAnimal) i++; } x = (i == 0 ? -0.62 : 0.62) * k; y = 1.92 * k + rider.getVehicleAttachmentPoint(f).y; z = -0.55 * k; } else { x = 0; y = 1.98 * k; z = 0.32 * k; }
-			Vec3 q = Grip.seat(Grip.on(t), t, x, y, z); x = q.x; y = q.y; z = q.z;                                       // (6.3: on a wall, under a ceiling)
 		} else return null;
 		double r = Math.toRadians(t.getYRot()), c = Math.cos(r), s = Math.sin(r); return new Vec3(c * x - s * z, y, s * x + c * z);
 	}

@@ -98,7 +98,7 @@ public final class Pocket {
 			}
 		}
 	}
-	private static void shoot(ServerLevel lv, TamableAnimal f, LivingEntity to, String n, int wait, float side) { Shot s = new Shot(); s.w = ALL.get(n); s.by = f; s.to = to; s.wait = wait; s.side = side; SHOTS.add(s); }
+	static void shoot(ServerLevel lv, TamableAnimal f, LivingEntity to, String n, int wait, float side) { Shot s = new Shot(); s.w = ALL.get(n); s.by = f; s.to = to; s.wait = wait; s.side = side; SHOTS.add(s); }
 	private static Vec3 lens(TamableAnimal f) { Vec3 v = Vec3.directionFromRotation(0, Seat.part(f, "body") instanceof Display.ItemDisplay b ? b.getYRot() : f.yBodyRot); return f.position().add(0, 0.86, 0).add(v.scale(0.35)); }
 	private static void fly(ServerLevel lv) {
 		for (var it = SHOTS.iterator(); it.hasNext(); ) {

@@ -218,6 +218,8 @@ public final class Kit {
 	}
 
 	// ================================================================== helpers
+	/** (it's just been killed: it was one) */
+	public static boolean hostile2(Entity e) { return e instanceof Enemy && !e.entityTags().contains("bm.npc") && !e.entityTags().contains("bm.ally"); }
 	public static boolean hostile(Entity e) {
 		if (!(e instanceof LivingEntity le) || !le.isAlive() || !(e instanceof Enemy)) return false;
 		Set<String> t = e.entityTags();

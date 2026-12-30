@@ -30,7 +30,7 @@ public final class Stomp {
 	private static final float DOWN = 0.66f;                                                // (how much of a stride a foot's on the ground)
 	private static final class Two { float x, v; void to(float t, float w, float dt) { int n = Math.max(1, (int) Math.ceil(dt * 120)); float h = Math.min(dt, .2f) / n; for (int i = 0; i < n; i++) { v += ((t - x) * w * w - 2 * w * v) * h; x += v * h; } } void set(float t) { x = t; v = 0; } }
 	private static final class St { float key = -1, last = -1000, phase, yaw, turn, w, go, fly, sink, sinkV, puff, hangT = 1; double px, py, pz; boolean init; int grip; final Two vx = new Two(), vy = new Two(), vz = new Two(), tn = new Two(); final boolean[] up = new boolean[4]; final Map<Integer, Transformation> out = new HashMap<>(); final Map<String, Vector3f> rest = new HashMap<>();
-		final Quaternionf hang = new Quaternionf(), hangFrom = new Quaternionf(), all = new Quaternionf(), stunt = new Quaternionf(); final Vector3f hangO = new Vector3f(), hangOF = new Vector3f(), allO = new Vector3f(), mid = new Vector3f(); }
+		final Quaternionf hang = new Quaternionf(), hangFrom = new Quaternionf(), all = new Quaternionf(), stunt = new Quaternionf(); final Vector3f allO = new Vector3f(), mid = new Vector3f(), bob = new Vector3f(); final Quaternionf rock = new Quaternionf(), legQ = new Quaternionf(); final Vector3f legO = new Vector3f(); float d = Grip.MID, dFrom = Grip.MID; }
 	private static final Map<Integer, St> ALL = new HashMap<>();
 
 	static Display.RenderState wrap(Display d, int host, Display.RenderState rs) {
@@ -107,7 +107,7 @@ public final class Stomp {
 			s.vx.to(v.x, q, dt); s.vy.to(v.y, q, dt); s.vz.to(v.z, q, dt); s.tn.to(Math.clamp(Mth.wrapDegrees(yaw - s.yaw) / dt, -200f, 200f), 6, dt); s.turn = s.tn.x; s.px = root.x; s.py = root.y; s.pz = root.z; s.yaw = yaw;
 		}
 		float vx = s.vx.x, vy = s.vy.x, vz = s.vz.x; ClientLife.State cs = ClientLife.STATES.get(host); String g = cs == null ? "" : cs.g; float el = cs == null ? 0 : now - cs.gAt; if (!g.isEmpty() && (el > cs.gTicks + 1 || el < -5)) { if (el > cs.gTicks + 4 || el < -5) cs.g = ""; g = ""; } g = own(g);
-		Act a = act(g, Math.max(0, el), cs == null ? 1 : cs.gTicks, now); boolean acting = !g.isEmpty();
+		Act a = act(g, Math.max(0, el), cs == null ? 1 : cs.gTicks, now); boolean acting = !g.isEmpty(); if (h.getControllingPassenger() != null || h.getPassengers().stream().anyMatch(e -> e instanceof net.minecraft.world.entity.player.Player)) a.y = Math.min(a.y, 5);
 		// what the pack has it doing: standing about, or something of its own
 		Quaternionf rl = left(raw.get("legfr")), rb = left(raw.get("body")), r2 = left(raw.get("legbl")); boolean plain = acting || grip != 0 || jets || turned(rl) < 9 && turned(rb) < 8 && turned(r2) < 9;
 		s.w = fresh ? plain ? 1 : 0 : to(s.w, plain ? 1 : 0, dt * (plain ? 8 : 12)); s.fly = to(s.fly, jets ? 1 : 0, dt * 5);
@@ -124,12 +124,14 @@ public final class Stomp {
 		float lean = fl * Math.clamp(vz * 1.5f - Math.max(0, vy) * 1.6f, -14f, 30f) * load, bank = fl * Math.clamp(-s.turn * 0.16f - vx * 1.2f, -24f, 24f) * load, breath = Mth.sin(now * .055f), slow = Mth.sin(now * .021f + host);
 		Quaternionf rot = new Quaternionf().rotateY((gk * 3.2f * Mth.sin(ph0) + a.yaw + still * 7 * slow * Mth.sin(now * .008f)) * D).rotateX((lean + gk * (3 + 1.8f * Mth.cos(2 * ph0)) + s.sink * 14 + a.pitch + still * 1.2f * breath) * D).rotateZ((bank + gk * 3.4f * Mth.cos(ph0) + a.roll + still * 1.3f * slow) * D);
 		Vector3f off = new Vector3f(gk * 0.9f * u * Mth.cos(ph0) + a.x * u + still * .5f * u * slow, s.sink + gk * (-1.4f + 0.7f * Mth.sin(2 * ph0)) * u + fl * 0.6f * u * Mth.sin(now * 0.09f) + a.y * u + still * .35f * u * breath, a.z * u);
+		s.bob.set(rot.transform(new Vector3f(0, 8 * u, 0))).sub(0, 8 * u, 0).add(off); s.rock.set(rot);                       // (whoever's up there goes down with it, and up)
 		// and all of it, over: a somersault; or hung on a wall. (Worked out as if it stood on a floor; turned at the end, feet and all)
-		if (s.grip != grip) { s.hangFrom.set(new Quaternionf(back).mul(s.hang)); s.hangOF.set(back.transform(new Vector3f(s.hangO))); s.grip = grip; s.hangT = 0; } s.hangT = Math.min(1, s.hangT + dt * 2.6f);
-		Vector3f ho = Grip.foot(grip, h); Quaternionf hq = lie; if (s.hangT < 1) { float t = ease(s.hangT); hq = new Quaternionf(level).mul(s.hangFrom).slerp(lie, t); ho = level.transform(new Vector3f(s.hangOF)).lerp(ho, t).add(0, Mth.sin((float) Math.PI * t) * .35f * (grip == 2 ? -1 : 1), 0); } s.hang.set(hq); s.hangO.set(ho);
+		// (only the ring his legs are on goes round, about the turret's middle; and it stands off a ceiling further than off a floor: there's you to fit under it)
+		if (s.grip != grip) { s.hangFrom.set(new Quaternionf(back).mul(s.hang)); s.dFrom = s.d; s.grip = grip; s.hangT = 0; } s.hangT = Math.min(1, s.hangT + dt * 2.4f); Quaternionf hq = lie; s.d = Grip.off(grip); if (s.hangT < 1) { float t = ease(s.hangT); hq = new Quaternionf(level).mul(s.hangFrom).slerp(lie, t); s.d = s.dFrom + (s.d - s.dFrom) * t; } s.hang.set(hq);
 		Vector3f mid = new Vector3f(0, 17 * u, 0), feet = new Vector3f(0, -bodyUp, 0); s.mid.set(mid); s.stunt.set(a.over);
-		Quaternionf all = new Quaternionf(hq).mul(a.over); Vector3f over = new Vector3f(mid).sub(a.over.transform(new Vector3f(mid)));                               // (over about its middle: p -> hq * (over + mid stuff) from its feet)
-		s.all.set(all); s.allO.set(hq.transform(new Vector3f(over)).add(ho));
+		Quaternionf all = new Quaternionf(a.over); Vector3f over = new Vector3f(mid).sub(a.over.transform(new Vector3f(mid)));                               // (over, about its middle)
+		s.all.set(all); s.allO.set(over); Vector3f ring = new Vector3f(0, Grip.MID * u, 0), lo = new Vector3f(ring).sub(hq.transform(new Vector3f(0, s.d * u, 0))); s.legQ.set(new Quaternionf(a.over).mul(hq)); s.legO.set(a.over.transform(new Vector3f(lo))).add(over); float tall = (s.d - Grip.MID) * u;
+		if (grip != 0) { rot.slerp(new Quaternionf(), .55f); off.mul(.4f); }
 		for (var e : part.entrySet()) {
 			String r = e.getKey(); if (r.startsWith("leg") || r.startsWith("shin")) continue; Transformation t = raw.get(r); Vector3f n = s.rest.get(r), tr = new Vector3f(t.translation()); Quaternionf q0 = left(t); float sc = 0;
 			boolean gun = r.startsWith("gun") || r.startsWith("bar") || r.startsWith("fla"); if (acting || grip != 0) { tr.zero(); q0.identity(); }
@@ -142,7 +144,7 @@ public final class Stomp {
 				Quaternionf q = new Quaternionf(); Vector3f to; float j = Mth.sin(now * 3.1f) * .3f * u; if (drill.equals("down")) to = new Vector3f(j, 13 * u, 0); else if (drill.equals("up")) { to = new Vector3f(j, 24 * u, 0); q.rotateX((float) Math.PI); } else { to = new Vector3f(j, 15 * u, 13 * u); q.rotateX((float) -Math.PI / 2); } q.rotateY(now * 1.15f);
 				tr = to.sub(n).sub(0, bodyUp, 0); q0 = q; sc = size * 1.45f;
 			}
-			Vector3f at = rot.transform(new Vector3f(n).add(tr)).add(off); put(s, e.getValue(), t, at, new Quaternionf(rot).mul(q0), n, sc, feet, all, r);
+			Vector3f at = rot.transform(new Vector3f(n).add(tr)).add(off); put(s, e.getValue(), t, at, new Quaternionf(rot).mul(q0), n, sc, feet, all, s.allO);
 		}
 		for (int i = 0; i < 4; i++) {
 			Display ld = part.get("leg" + LEG[i]), sd = part.get("shin" + LEG[i]); if (ld == null || sd == null) continue; Vector3f hip = s.rest.get("leg" + LEG[i]), knee = s.rest.get("shin" + LEG[i]), th = new Vector3f(knee).sub(hip); float len = th.length();
@@ -151,7 +153,7 @@ public final class Stomp {
 			float tw = -s.turn * 0.0022f * gk * d, wide = 1 + .22f * a.brace;                    // (turning on the spot: they walk round it)
 			Vector3f foot = new Vector3f(knee.x * wide + gk * d * reach * dx, feet.y + gk * Math.max(0, lift) * (4.2f + speed * 0.55f + (grip != 0 ? 3 : 0)) * u, knee.z * wide + gk * d * reach * dz); foot.rotateY(tw * 6);
 			if (a.air[i] > 0) { Vector3f fr = rot.transform(new Vector3f(knee.x, feet.y, knee.z)).add(off).add(rot.transform(new Vector3f(a.foot[i]).mul(u))); foot.lerp(fr, Math.min(1, a.air[i])); }
-			Vector3f hw = rot.transform(new Vector3f(hip)).add(off);
+			Vector3f hw = rot.transform(new Vector3f(hip)).add(off).add(0, tall, 0);
 			// the knee: out along the hip's own way, turned a little after the foot, and as high as the shin needs
 			Vector3f ot = rot.transform(new Vector3f(th)); float yw = (float) Math.atan2(ot.x, ot.z) + (th.x > 0 ? -1 : 1) * Math.clamp(gk * d * reach * dz * 0.32f / Math.max(0.05f, Math.abs(th.x)), -0.6f, 0.6f); if (a.air[i] > .3f) { Vector3f fd = new Vector3f(foot).sub(hw); float fy = (float) Math.atan2(fd.x, fd.z), df = Mth.wrapDegrees((fy - yw) / D) * D; yw += Math.clamp(df, -1.1f, 1.1f) * .75f * a.air[i]; } Vector3f k = new Vector3f(knee);
 			for (int n = 0; n < 4; n++) { float ox = foot.x - k.x, oz = foot.z - k.z, hy = (float) Math.sqrt(Math.max(shin * shin * 0.2f, shin * shin - ox * ox - oz * oz)), e1 = (float) Math.asin(Math.clamp((foot.y + hy - hw.y) / len, -0.8f, 0.92f)); k.set(hw.x + Mth.sin(yw) * Mth.cos(e1) * len, hw.y + Mth.sin(e1) * len, hw.z + Mth.cos(yw) * Mth.cos(e1) * len); }
@@ -162,15 +164,15 @@ public final class Stomp {
 				Vector3f push = new Vector3f(-vx * 0.055f + side * 0.10f, -1 - Math.max(0, vy) * 0.03f, -Math.clamp(vz * 0.075f, -0.5f, 2.6f)).normalize(); Quaternionf q2 = new Quaternionf().rotationTo(new Vector3f(0, -1, 0), push).rotateX(wob * D).rotateZ(wob * 0.7f * D);
 				k.lerp(k2, fk); qs.slerp(q2, fk);
 			}
-			if (jets && dt > 0) flame(mc, s, hp, back, k, qs, u, speed + Math.abs(vy), feet, all);
+			if (jets && dt > 0) flame(mc, s, hp, back, k, qs, u, speed + Math.abs(vy), feet, s.legQ);
 			Vector3f v = new Vector3f(k).sub(hw); if (v.lengthSquared() < 1e-6f) continue; Quaternionf qt = new Quaternionf().rotationTo(new Vector3f(th).normalize(), v.normalize());
-			put(s, ld, raw.get("leg" + LEG[i]), hw, qt, hip, 0, feet, all, "leg"); put(s, sd, raw.get("shin" + LEG[i]), new Vector3f(k), qs, knee, 0, feet, all, "shin");
+			put(s, ld, raw.get("leg" + LEG[i]), hw, qt, hip, 0, feet, s.legQ, s.legO); put(s, sd, raw.get("shin" + LEG[i]), new Vector3f(k), qs, knee, 0, feet, s.legQ, s.legO);
 		}
 		s.puff += dt; if (s.puff > 0.05f) s.puff = 0; if (ALL.size() > 32) ALL.keySet().removeIf(k -> mc.level.getEntity(k) == null);
 	}
 	/** at: where it goes, from the turret's own middle, as if it stood on a floor; then the lot turned over, about its feet */
-	private static void put(St s, Display d, Transformation t, Vector3f at, Quaternionf q, Vector3f n, float sc, Vector3f feet, Quaternionf all, String r) {
-		Vector3f p = all.transform(new Vector3f(at).sub(feet)).add(s.allO).add(feet).sub(n); Quaternionf o = new Quaternionf(all).mul(q); float w = ease(s.w);
+	private static void put(St s, Display d, Transformation t, Vector3f at, Quaternionf q, Vector3f n, float sc, Vector3f feet, Quaternionf all, Vector3f allO) {
+		Vector3f p = all.transform(new Vector3f(at).sub(feet)).add(allO).add(feet).sub(n); Quaternionf o = new Quaternionf(all).mul(q); float w = ease(s.w);
 		if (!p.isFinite() || !Float.isFinite(o.x + o.y + o.z + o.w)) return;                 // (never a number the graphics card can't take)
 		if (s.w < 0.995f) { p = new Vector3f(t.translation()).lerp(p, w); o = left(t).slerp(o, w); } s.out.put(d.getId(), new Transformation(p, o.normalize(), new Vector3f(sc > 0 ? sc : 1), new Quaternionf()));
 	}
@@ -187,11 +189,11 @@ public final class Stomp {
 			Vector3f tr = ql.transform(new Vector3f(n).add(t.translation())).sub(n).add(m); return tr.isFinite() ? new Transformation(tr, ql.mul(new Quaternionf(t.leftRotation())), new Vector3f(t.scale()), new Quaternionf(t.rightRotation())) : t;
 		}, rs.billboardConstraints(), rs.brightnessOverride(), rs.shadowRadius(), rs.shadowStrength(), rs.glowColorOverride());
 	}
-	private static boolean calm(St s) { return turned(s.all) < .3f; }
+	private static boolean calm(St s) { return turned(s.all) < .3f && turned(s.rock) < .3f && s.bob.length() < .004f; }
 	/** how whoever's sat there is turned (in the world), about their middle, and how far that middle's carried */
 	private static void turn(St s, LivingEntity v, net.minecraft.world.entity.Entity rider, Quaternionf vy, Quaternionf q, Vector3f mv, float pt) {
-		Quaternionf back = new Quaternionf(vy).conjugate(); q.set(new Quaternionf(back).mul(s.all).mul(vy)); if (turned(s.stunt) < .3f) return;                            // (the seat's been put where it should be already: SeatMixin)
-		Vec3 c = rider.getPosition(pt).add(0, .9, 0).subtract(v.getPosition(pt)); Vector3f r = new Vector3f((float) c.x, (float) c.y, (float) c.z), m = back.transform(new Quaternionf(s.hang).transform(new Vector3f(s.mid)).add(s.hangO)); Quaternionf so = new Quaternionf(back).mul(s.hang).mul(s.stunt).mul(new Quaternionf(s.hang).conjugate()).mul(vy); mv.set(so.transform(new Vector3f(r).sub(m)).add(m).sub(r));
+		Quaternionf back = new Quaternionf(vy).conjugate(); q.set(new Quaternionf(back).mul(s.all).mul(s.rock).mul(vy)); Vector3f bob = back.transform(s.all.transform(new Vector3f(s.bob))); mv.set(bob); if (turned(s.stunt) < .3f) return;
+		Vec3 c = rider.getPosition(pt).add(0, .9, 0).subtract(v.getPosition(pt)); Vector3f r = new Vector3f((float) c.x, (float) c.y, (float) c.z), m = back.transform(new Vector3f(s.mid)); Quaternionf so = new Quaternionf(back).mul(s.stunt).mul(vy); mv.set(so.transform(new Vector3f(r).sub(m)).add(m).sub(r)).add(bob);
 	}
 	/** (mixin/RiderTurnMixin) you, as you're seen */
 	public static void rider(int id, com.mojang.blaze3d.vertex.PoseStack st) {
@@ -204,14 +206,14 @@ public final class Stomp {
 
 	/** a foot's down: the ground jumps, and so does the turret. On a wall: it bites */
 	private static void land(Minecraft mc, LivingEntity h, St s, Quaternionf back, Vector3f f, float speed, int grip, Vec3 hp) {
-		s.sinkV -= 0.55f + Math.min(0.5f, speed * 0.05f); Vector3f p = back.transform(s.all.transform(new Vector3f(f)).add(s.allO)), dn = back.transform(s.all.transform(new Vector3f(0, -.25f, 0))); double wx = hp.x + p.x, wy = hp.y + p.y, wz = hp.z + p.z; BlockPos b = BlockPos.containing(wx + dn.x, wy + dn.y, wz + dn.z); var st = mc.level.getBlockState(b); if (st.isAir()) return; var r = mc.level.getRandom();
-		var o = new BlockParticleOption(ParticleTypes.BLOCK, st); int n = 9 + (int) Math.min(10, speed * 2) + (grip != 0 ? 8 : 0); for (int k = 0; k < n; k++) { double a = r.nextDouble() * Math.PI * 2, q = 0.3 + r.nextDouble() * 0.35; Vector3f w = new Vector3f((float) (Math.cos(a) * q), .06f, (float) (Math.sin(a) * q)), v = new Vector3f((float) Math.cos(a) * .16f, .12f + r.nextFloat() * .16f, (float) Math.sin(a) * .16f); if (grip != 0) { back.transform(s.all.transform(w)); back.transform(s.all.transform(v)); } mc.level.addParticle(o, wx + w.x, wy + w.y, wz + w.z, v.x, v.y, v.z); }
+		s.sinkV -= 0.55f + Math.min(0.5f, speed * 0.05f); Vector3f p = back.transform(s.legQ.transform(new Vector3f(f)).add(s.legO)), dn = back.transform(s.legQ.transform(new Vector3f(0, -.25f, 0))); double wx = hp.x + p.x, wy = hp.y + p.y, wz = hp.z + p.z; BlockPos b = BlockPos.containing(wx + dn.x, wy + dn.y, wz + dn.z); var st = mc.level.getBlockState(b); if (st.isAir()) return; var r = mc.level.getRandom();
+		var o = new BlockParticleOption(ParticleTypes.BLOCK, st); int n = 9 + (int) Math.min(10, speed * 2) + (grip != 0 ? 8 : 0); for (int k = 0; k < n; k++) { double a = r.nextDouble() * Math.PI * 2, q = 0.3 + r.nextDouble() * 0.35; Vector3f w = new Vector3f((float) (Math.cos(a) * q), .06f, (float) (Math.sin(a) * q)), v = new Vector3f((float) Math.cos(a) * .16f, .12f + r.nextFloat() * .16f, (float) Math.sin(a) * .16f); if (grip != 0) { back.transform(s.legQ.transform(w)); back.transform(s.legQ.transform(v)); } mc.level.addParticle(o, wx + w.x, wy + w.y, wz + w.z, v.x, v.y, v.z); }
 		if (grip != 0) { for (int k = 0; k < 4; k++) mc.level.addParticle(ParticleTypes.CRIT, wx, wy, wz, (r.nextDouble() - .5) * .5, (r.nextDouble() - .5) * .5, (r.nextDouble() - .5) * .5); mc.level.playLocalSound(wx, wy, wz, SoundEvents.ANVIL_LAND, SoundSource.NEUTRAL, .22f, .55f + r.nextFloat() * .15f, false); mc.level.playLocalSound(wx, wy, wz, SoundEvents.MACE_SMASH_GROUND, SoundSource.NEUTRAL, .25f, .7f, false); }
 		else for (int k = 0; k < 4; k++) { double a = r.nextDouble() * Math.PI * 2; mc.level.addParticle(ParticleTypes.POOF, wx + Math.cos(a) * 0.4, wy + 0.08, wz + Math.sin(a) * 0.4, Math.cos(a) * 0.05, 0.02, Math.sin(a) * 0.05); }
 		mc.level.playLocalSound(wx, wy, wz, SoundEvents.IRON_GOLEM_STEP, SoundSource.NEUTRAL, 0.55f, 0.55f + r.nextFloat() * 0.12f, false);
 	}
 	private static void flame(Minecraft mc, St s, Vec3 hp, Quaternionf back, Vector3f k, Quaternionf q, float u, float speed, Vector3f feet, Quaternionf all) {
-		if (s.puff != 0) return; Vector3f dir = q.transform(new Vector3f(0, -1, 0)), end = back.transform(all.transform(new Vector3f(dir).mul(11 * u).add(k).sub(feet)).add(s.allO)), w = back.transform(all.transform(new Vector3f(dir))); var r = mc.level.getRandom(); double f = 0.18 + Math.min(0.5, speed * 0.02);
+		if (s.puff != 0) return; Vector3f dir = q.transform(new Vector3f(0, -1, 0)), end = back.transform(all.transform(new Vector3f(dir).mul(11 * u).add(k).sub(feet)).add(s.legO)), w = back.transform(all.transform(new Vector3f(dir))); var r = mc.level.getRandom(); double f = 0.18 + Math.min(0.5, speed * 0.02);
 		mc.level.addParticle(ParticleTypes.SOUL_FIRE_FLAME, hp.x + end.x, hp.y + end.y, hp.z + end.z, w.x * f, w.y * f, w.z * f); if (speed > 14 || r.nextInt(5) == 0) mc.level.addParticle(speed > 22 ? ParticleTypes.CLOUD : ParticleTypes.SMOKE, hp.x + end.x, hp.y + end.y, hp.z + end.z, w.x * f * 0.4, w.y * f * 0.4, w.z * f * 0.4);
 	}
 }

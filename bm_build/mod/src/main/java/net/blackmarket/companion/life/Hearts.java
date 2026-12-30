@@ -736,6 +736,7 @@ public final class Hearts {
 		if (Ties.cross(p.getUUID(), key) != null) body.add(t("Not speaking to " + Ties.name(Ties.cross(p.getUUID(), key)) + " just now. It'll pass.", 0xE09060));
 		if (Town.birthday(key) >= 0) body.add(t("Birthday: ", 0xAAAAAA).append(t(Town.birthday(key) == 0 ? "today!" : "in " + Town.birthday(key) + (Town.birthday(key) == 1 ? " day" : " days") + ".", Town.birthday(key) == 0 ? 0xFFE066 : 0xFFFFFF)));
 		if (bf != null) body.add(t("Closest to ", 0xAAAAAA).append(t(Roster.get(bf) == null ? bf : Roster.get(bf).name, 0xFFB0D8)).append(t(n >= CLOSE ? " (close friends)." : ".", 0xAAAAAA)));
+		String with = Ensemble.line(key); if (!with.isEmpty()) body.add(t("Fights well with: ", 0xAAAAAA).append(t(with + ".", 0xB8E0A0)));
 		body.add(me.foundFavFood ? t("Favourite food: ", 0xAAAAAA).append(Component.translatable(BuiltInRegistries.ITEM.getValue(Identifier.parse(h.fav)).getDescriptionId()).withColor(0xFFE066)) : t("Favourite food: you haven't found it yet. Listen for hints.", 0xAAAAAA));
 		b.add(btn(t("Another time", 0xAAAAAA), "", NOT_NOW, 150));
 		var common = new CommonDialogData(t(st.r.name, st.r.col).withStyle(x -> x.withBold(true)), Optional.empty(), true, false, DialogAction.CLOSE, body.stream().<net.minecraft.server.dialog.body.DialogBody>map(c -> new PlainMessage(c, 320)).toList(), List.of());
