@@ -466,7 +466,7 @@ final class FootSpa {
 			if (w != null) {
 				boolean over = fight || Life.now > w.until && !ACTIVE.containsKey(f) || !w.roam && st.owner.blockPosition().distSqr(w.at) > 16 * 16 || w.roam && !w.why.equals("nether") && !w.why.equals("end") && lv.dimension() != net.minecraft.world.level.Level.OVERWORLD || w.far() && !w.why.equals(far(lv)) || w.why.equals("nether") && hotUnder(lv.getBlockState(f.getOnPos())) || Life.hovering(f) || w.play && !lv.isRaining() || Rooms.dread(lv.getServer(), lv);
 				if (over) {
-					WHIMS.remove(f); boolean calm = !fight && !Life.hovering(f) && !Rooms.dread(lv.getServer(), lv) && (w.far() || lv.dimension() == net.minecraft.world.level.Level.OVERWORLD);
+					WHIMS.remove(f); Footwear.release(f); boolean calm = !fight && !Life.hovering(f) && !Rooms.dread(lv.getServer(), lv) && (w.far() || lv.dimension() == net.minecraft.world.level.Level.OVERWORLD);
 					if (w.roam) { if (calm) roamSay(st, w.why.equals("cold") ? "sh.coldend" : w.far() ? "sh.farend" : "sh.walkend"); continue; }
 					// (5.6, the owner: "followers may decide to adventure a bit barefoot before deciding to put socks/shoes back on. They will comment on it if they decide to")
 					if (calm && w.wear.equals("__bare") && Rooms.rnd(100) < (key.equals("celi") ? 18 : 45) && lv.getBiome(f.blockPosition()).value().getBaseTemperature() > 0.3f) { WHIMS.put(f, new Whim("walk", "__bare", f.blockPosition().immutable())); roamSay(st, "sh.walk"); }
@@ -481,6 +481,7 @@ final class FootSpa {
 				continue;
 			}
 			if (fight || !Life.free(st) || st.lying != 0 || Life.hovering(f) || Barefoot.off(f) || Footwear.swapping(f) || Chatter.hushed(st.owner) || Rooms.dread(lv.getServer(), lv) || Rooms.fieldMode(who, key) != Rooms.FM_SMART || RoomShoes.footLocked(who, key) || Outfits.kingdom(lv, f.position())) continue;
+			if (Footwear.settled(f, who, key) && !Boolean.getBoolean("bmcompanion.roam") && !Boolean.getBoolean("bmcompanion.whim")) continue;                                            // (5.8: it changed only a while ago)
 			if (key.equals("celi") && talkedRound(st, f, lv, who)) continue;
 			if (roams(st, f, lv, who, key)) continue;
 			Life.P pp = Life.PLAYERS.get(st.owner.getUUID()); if (pp == null || Life.now - pp.idleSince < 100 || f.distanceTo(st.owner) > 10) continue;                 // (you've stopped here)

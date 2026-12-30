@@ -295,7 +295,31 @@ public final class Footwear {
 		fs.lastX = p.getX(); fs.lastZ = p.getZ(); fs.hasPos = true; fs.at = Life.now;
 		return fs.stillTicks < 35;
 	}
+	/**
+	 * 5.8, the owner: "Emma does change her shoes a lot. Aside from biome, dimension, weather, dynamic changes... may be good to put in a cooldown for how often she changes them as a follower if she's been in the same biome with the same weather". Whatever it's in stays on for ten
+	 * minutes, as long as it's the same place, the same weather and the same outfit; the corner of another biome isn't another place for half a minute; and from one room to the next, indoors, isn't outside.
+	 */
+	private static final class Settled { String on, where, dim; int since, inside = -100000; boolean room, after; }
+	private static final Map<TamableAnimal, Settled> SETTLED = new WeakHashMap<>();
+	private static final int COOL = 12000;
+	private static String where(ServerLevel lv, TamableAnimal f, String who, String key, Settled t) {
+		BlockPos at = f.blockPosition(); boolean in = ownRoom(lv, f, who, key) != null; if (in) { t.inside = Life.now; t.room = true; } else if (t.room && (Life.now - t.inside > 2400 || lv.canSeeSky(at))) t.room = false;
+		return lv.dimension().identifier() + "|" + lv.getBiome(at).unwrapKey().map(k -> k.identifier().getPath()).orElse("") + "|" + (lv.isRaining() && Moments.exposedToRain(lv, at)) + "|" + t.room + "|" + rough(lv, at) + "|" + Outfits.worn(who, key);
+	}
+	/** (FootSpa) it's changed too lately to go changing again of its own accord */
+	static boolean settled(TamableAnimal f, String who, String key) { Settled t = SETTLED.get(f); return t != null && t.on != null && Life.now >= t.since && Life.now - t.since < COOL && f.level() instanceof ServerLevel lv && where(lv, f, who, key, t).equals(t.where); }
+	/** (FootSpa, as a moment without them ends) */
+	static void release(TamableAnimal f) { Settled t = new Settled(); t.after = true; SETTLED.put(f, t); }
 	private static String wantField(ServerLevel lv, TamableAnimal f, String who, String key) {
+		String want = wantNow(lv, f, who, key), id = who + "|" + key;
+		if (who == null || RoomShoes.disabled() || Barefoot.barefooter(key) || RoomShoes.footLocked(who, key) || Rooms.fieldMode(who, key) != Rooms.FM_SMART || Rooms.keeps(who, key, "shoes") || HANDED_OVERRIDE.containsKey(id) || FootSpa.whim(f) != null) { SETTLED.remove(f); return want; }
+		Settled t = SETTLED.computeIfAbsent(f, k -> new Settled()); String w = where(lv, f, who, key, t), dim = lv.dimension().identifier().toString();
+		if (t.on == null) { t.on = want; t.where = w; t.dim = dim; t.since = t.after ? Life.now : Life.now - COOL; return want; }                                   // (just out: whatever it's in is where it starts from)
+		if (want.equals(t.on)) { t.where = w; t.dim = dim; return want; }
+		if (Life.now >= t.since && dim.equals(t.dim) && Life.now - t.since < (w.equals(t.where) ? COOL : 600)) return t.on;
+		t.on = want; t.where = w; t.dim = dim; t.since = Life.now; return want;
+	}
+	private static String wantNow(ServerLevel lv, TamableAnimal f, String who, String key) {
 		if (Barefoot.barefooter(key) && !RoomShoes.disabled()) {                                   // (Ashur: whatever the place, or the weather)
 			String lm = RoomShoes.footLockState(who, key), sh = RoomShoes.footLockShoe(who, key);
 			return "socks".equals(lm) ? "__socks" : "shoes".equals(lm) && !sh.isEmpty() ? sh : "__bare";
