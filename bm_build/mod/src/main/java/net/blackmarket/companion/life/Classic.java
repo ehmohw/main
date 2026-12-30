@@ -20,7 +20,7 @@ public final class Classic {
 	private static final Map<String, Pattern> PARTS = new java.util.HashMap<>(); private static final Map<String, String> NAME = new java.util.LinkedHashMap<>();
 	private static void of(String key, String parts) { PARTS.put(key, Pattern.compile("(" + parts + ").*")); }
 	static {
-		of("gdoodle", "gq_|gk_|gh_"); of("talus", "tl_"); of("trivyrn", "tw_"); of("ferro", "fe_"); of("sapling", "sp3_"); of("dryad", "pd_head"); of("patch", "pt_"); of("mimic", "mm_lid"); of("axiom", "qm_|qx_"); of("eraser", "er_body"); of("knight", "hk_hollow_"); of("stalker", "st_head|st_body"); of("cairn", "cn_eyes"); of("chef", "cf_head|relax_cf_head");
+		of("gdoodle", "gq_|gk_|gh_"); of("talus", "tl_"); of("trivyrn", "tw_"); of("ferro", "fe_"); of("sapling", "sp3_"); of("dryad", "pd_head"); of("patch", "pt_"); of("mimic", "mm_lid"); of("axiom", "qm_|qx_"); of("eraser", "er_body"); of("knight", "hk_hollow_|ss_head"); of("apo", "apo_head"); of("omega", "om_head"); of("stalker", "st_head|st_body"); of("cairn", "cn_eyes"); of("chef", "cf_head|relax_cf_head");
 	}
 	public static boolean has(String key) { return PARTS.containsKey(key); }
 	public static String plain(String path) { return path.startsWith("old_") ? path.substring(4) : path; }

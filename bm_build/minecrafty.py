@@ -280,13 +280,13 @@ def outfits(rp):
     with mp.Pool(4) as pool: pool.map(_down, todo, 16)
     json.dump(sorted(a[0].split('/')[-1] for a in todo), open(done, 'w')); return f'outfits: {len(todo)} of {len(by)} textures, on Emma\'s grid'
 # ------------------------------------------------------------------------------------------------ what they were, put by
-CLASSIC = ('relax_cf', 'qx', 'gq', 'gk', 'gh', 'tl', 'tw', 'fe', 'sp3', 'pd', 'pt', 'mm', 'qm', 'er', 'hk', 'st', 'cn', 'cf')
+CLASSIC = ('apo', 'om', 'ss', 'relax_cf', 'qx', 'gq', 'gk', 'gh', 'tl', 'tw', 'fe', 'sp3', 'pd', 'pt', 'mm', 'qm', 'er', 'hk', 'st', 'cn', 'cf')
 def classic(rp):
     M, I = f'{rp}/assets/bm/models/item/', f'{rp}/assets/bm/items/'; n = 0; rx = re.compile(r'"bm:item/((?:' + '|'.join(CLASSIC) + r')_[a-z0-9_]+)"')
     for d in (M, I):
         for f in os.listdir(d):
             if not f.startswith(tuple(c + '_' for c in CLASSIC)) or os.path.exists(d + 'old_' + f): continue
-            s = open(d + f).read(); open(d + 'old_' + f, 'w').write(rx.sub(r'"bm:item/old_\1"', s)); n += 1
+            s = open(d + f).read(); open(d + 'old_' + f, 'w').write(s if '"layer0"' in s else rx.sub(r'"bm:item/old_\1"', s)); n += 1      # (a flat picture's a picture, not a model)
     return n
 def trance(rp):
     """the swirl was laid over where the old eyes were: ours have a face for it"""
@@ -316,11 +316,11 @@ def posed(name, pose):
 def dolls(rp):
     """the ones with new bodies, small; and solid gold"""
     import importlib, dolls_bake as DB, numpy as np; M, T = f'{rp}/assets/bm/models/item/', f'{rp}/assets/bm/textures/block/'; n = 0
-    for who, k in (('gdoodle', 'goose'), ('talus', 'talus'), ('trivyrn', 'trivyrn'), ('ferro', 'ferro'), ('sapling', 'sapling'), ('dryad', None)):
+    for who, k in (('gdoodle', 'goose'), ('talus', 'talus'), ('trivyrn', 'trivyrn'), ('ferro', 'ferro'), ('sapling', 'sapling'), ('dryad', None), ('apo', None), ('omega', None), ('knight', None)):
         if k: mod = importlib.import_module(MODS[RIGS[k]().pre]); po = rig(RIGS[k]().pre).POSES; pose = getattr(mod, 'DOLL_POSE', None); pose = pose if pose in po else 'doll' if 'doll' in po else 'sit_a' if who == 'x' else 'idle_a'; parts = posed(k, pose); kw = dict(getattr(mod, 'DOLL', {}) or {}); g = getattr(mod, 'DOLL_GROUPS', None); kw.update(groups=g) if g else None
         if who == 'ferro': parts, kw = posed(k, 'idle_a'), dict(kh=1.0, kb=1.0, kl=1.0)                      # (he's all head already)
         if who == 'talus': parts, kw = posed(k, 'idle_a'), dict(kh=1.45, kb=.86, kl=.7, groups={f'bm:tl_{q}': 'head' if q in ('head', 'jaw') else 'legs' if q[:-1] in ('thigh', 'shin', 'foot') else 'body' for q in RIGS[k]().P})
-        if not k: d = {x['k']: x for x in json.load(open(HERE + '/mod/gen/assets/bmcompanion/dex.json'))}[who]; parts = [(p['m'], tuple(p['t']), tuple(p['l']), tuple(p['r']), p['s'][0]) for p in d['p']]; kw = dict(groups={'bm:pd_head': 'head'})
+        if not k: d = {x['k']: x for x in json.load(open(HERE + '/mod/gen/assets/bmcompanion/dex.json'))}[who]; parts = [(p['m'], tuple(p['t']), tuple(p['l']), tuple(p['r']), p['s'][0]) for p in d['p']]; kw = dict(groups={'bm:pd_head': 'head', 'bm:apo_head': 'head', 'bm:apo_jaw': 'head', 'bm:om_head': 'head', 'bm:om_jaw': 'head', 'bm:hk_hollow_head': 'head', **{f'bm:hk_hollow_{q}{z}': 'legs' for q in ('leg', 'shin') for z in 'rl'}})
         lo = min(p[1][1] for p in parts); kw.pop('ground', None); tx, els = DB.bake(rp, parts, **kw); f = M + f'doll_{who}.json'; old = json.load(open(f)); o = {q: v for q, v in old.items() if q not in ('elements', 'textures')}; o.update(textures=tx, elements=els); json.dump(o, open(f, 'w'), separators=(',', ':')); n += 1
         g = M + f'gdoll_{who}.json'
         if os.path.exists(g):
@@ -355,6 +355,13 @@ def wings(rp):
         if not re.fullmatch(r'(sov_wings(_holy)?_3d|sv[nl]_[a-z0-9_]+)\.json', f): continue
         s = open(M + f).read(); q = re.sub(r'"bm:block/([a-z0-9_]+)"', lambda m: f'"bm:block/nw_{to[m[1]]}"' if m[1] in to else m[0], s); open(M + f, 'w').write(q); n += q != s
     return n
+def mount(rp):
+    """the Admiral's own ship, to ride: square plates, where it was a disc of sixteen sides. As big as it was, and its middle where it was"""
+    import blockies, tempfile; F = blockies.mount(); d = tempfile.mkdtemp(); F.write(d); M = f'{rp}/assets/bm/models/item/mothership3d.json'; j = json.load(open(d + '/bm/models/item/dr_mount.json')); old = json.load(open(M)); shutil.copy(d + '/bm/textures/block/dr_mount.png', f'{rp}/assets/bm/textures/block/bk_mount.png'); shutil.rmtree(d); k = 23.6 / 54
+    for n, e in enumerate(j['elements']):
+        g = (n % 9) * .003
+        for q, sg in (('from', -1), ('to', 1)): x, y, z = e[q]; e[q] = [round(8 + (x - 8) * k + sg * g, 3), round(1.2 + (y - 8) * k + sg * g, 3), round(8 + (z - 8) * k + sg * g, 3)]
+    old['textures'] = dict(t='bm:block/bk_mount', particle='bm:block/bk_mount'); old['elements'] = j['elements']; json.dump(old, open(M, 'w'), separators=(',', ':')); return 1
 def apply(rp):
     eyes()
     a = classic(rp); n = sum(f().write(rp, None) for f in RIGS.values()); t = trance(rp); new = faces(rp); M = f'{rp}/assets/bm/models/item/'; c = 0; rx = re.compile(r'"bm:block/([a-z0-9_]+)"')
@@ -362,7 +369,7 @@ def apply(rp):
         if f.startswith(('old_', 'dsk_', 'dsh_')) or not f.endswith('.json'): continue
         s = open(M + f).read(); q = rx.sub(lambda m: f'"bm:block/nw_{m[1]}"' if m[1] in new else m[0], s)
         if q != s: open(M + f, 'w').write(q); c += 1
-    return f'minecrafty: {a} put by, {n} bodies, {t} trances, {len(new)} textures on {c} models, {dolls(rp)} dolls, {wings(rp)} wings; ' + outfits(rp)
+    return f'minecrafty: {a} put by, {n} bodies, {t} trances, {len(new)} textures on {c} models, {wings(rp)} wings, {__import__("serpent_heads").apply(rp)} serpents, {mount(rp)} ship, {dolls(rp)} dolls; ' + outfits(rp)
 if __name__ == '__main__':
     sys.path.insert(0, HERE + '/tools')
     if 'check' in sys.argv: sys.exit(joints())
