@@ -88,6 +88,7 @@ def apply(root):
             for x in (0, 1): im.putpixel((c * 2 + x, i), col)
         json.dump(model(i, shape), open(A + f'models/item/eyewear_{k}.json', 'w'), separators=(',', ':')); json.dump({'model': {'type': 'minecraft:model', 'model': f'bm:item/eyewear_{k}'}}, open(A + f'items/eyewear_{k}.json', 'w'))
     im.save(A + 'textures/block/eyewear.png'); t = eyes(A)
+    t['zbr_head'] = [8.0, 12.45, 4.88, 4.4, 0]                       # (7.3: Zib)
     open(HERE + '/mod/src/main/resources/data/bmcompanion/eyes.json', 'w').write('{\n' + ',\n'.join(f'{json.dumps(k)}: {json.dumps(v)}' for k, v in sorted(t.items())) + '\n}\n')
     print('eyewear_art:', len(PAIRS), 'pairs;', len(t), 'faces to fit')
 
