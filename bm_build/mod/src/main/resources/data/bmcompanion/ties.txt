@@ -900,6 +900,29 @@ as.stop: Oh, stop a minute, dear. That would make such a pretty yarn. | Let me j
 as.ta: There. Now that's a real knot. Waiting's how you tie them. | Thank you, dear. I've tucked it in.
 as.mem: I've got {wish} wound on its own little spool. I don't knit with it. I just like to have it. | When my hands are tired, dear, I take out {wish}, and look at it.
 @wish
+Bring her a bottle of honey: that bottle of honey
+Bring her a cookie: that cookie you brought me
+Bring him bread: that bread you brought me
+Bring it a snack: that snack you brought me
+Bring it a stick: that stick
+Bring it raw iron: the raw iron you brought
+Go and stand in the woods: standing in the woods with you
+Go back to the palace: going back to the palace
+Go down a cave: going down that cave
+Hear a record: that record
+Look for broken things: looking for broken things
+Look out from somewhere high: that view from up high
+Patrol a village: our patrol
+Reach the top: reaching the top
+See a village with people in it: that village
+Sit round a fire: sitting round that fire
+Stand by the sea: standing by the sea
+Stand somewhere high: standing up there, over everything
+Stand somewhere high up: standing up there with you
+Try plain bread: that plain bread
+Visit a village: visiting that village
+Watch a sunset: that sunset
+Watch the sun go down: watching the sun go down
 See the open sea: the open sea
 Go home to the kingdom: going home to the kingdom
 Go somewhere cold: that trip to the cold

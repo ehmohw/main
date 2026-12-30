@@ -113,7 +113,7 @@ def art(w):
     elif w == 'vivi':                                                # (6.5)
         import vivi_art as VA
         wear = [t for t in ('coat', 'coat2', 'damask', 'under', 'para', 'pod', 'hat', 'band', 'pants', 'boot') if t in base(VA.VIVI)]
-        A = Art(w, VA.VIVI, KING, wear, drop=('_sh', '_brass', '_emerald', '_noir'), drawn={1: '_brass', 2: '_emerald', 3: '_noir'}, gild=wear, shiny=('_sh', '#ffc8b0', 'pink'), doll_groups={**{p: g for p, g in GENT_G.items() if p in VA.VIVI.PARTS}, 'fxk': GENT_G['body']})
+        A = Art(w, VA.VIVI, KING, wear, drop=('_sh', '_gilt', '_emerald', '_noir'), drawn={1: '_gilt', 2: '_emerald', 3: '_noir'}, gild=wear, shiny=('_sh', '#ffc8b0', 'pink'), doll_groups={**{p: g for p, g in GENT_G.items() if p in VA.VIVI.PARTS}, 'fxk': GENT_G['body']})
     elif w == 'steve':
         import steve_art as SA
         A = Art(w, SA.R, {'happy': 'happy', 'surprised': 'hurt', 'hurt': 'hurt', 'sleepy': 'blink', 'blink': 'blink', 'squint': 'happy', 'serious': 'blink'}, ('top',), drop=tuple(SA.R._skins), drawn={1: '_red', 2: '_grn', 3: '_blk'}, gild=('top',), shiny=('_sh', '#ffd23c', 'yellow'), doll_groups={p: g for p, g in GENT_G.items() if p in SA.R.PARTS})
