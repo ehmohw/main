@@ -331,13 +331,38 @@ def dolls(rp):
                 L = (a[..., :3] @ [.3, .59, .11]) / 255; r = np.array([[0x6a, 0x40, 0x08], [0xb8, 0x80, 0x18], [0xf0, 0xc0, 0x38], [0xff, 0xf0, 0xa8]], float); x = np.clip((.25 + L * .75) * 3, 0, 2.999); i0 = x.astype(int); c = r[i0] + (r[i0 + 1] - r[i0]) * (x - i0)[..., None]; nm = 'gd7_' + t.split('/')[-1]; Image.fromarray(np.dstack([c, a[..., 3]]).astype('uint8')).save(f'{T}{nm}.png'); gt[q] = f'bm:block/{nm}'
             o = {q: v for q, v in old.items() if q not in ('elements', 'textures')}; o.update(textures=gt, elements=els); json.dump(o, open(g, 'w'), separators=(',', ':')); n += 1
     return n
+EYES = dict(gq_head=[8, 10.9, 4.9, 3.9, 0], tl_head=[8, 10.2, -3.3, 6, 0], sp3_head=[8, 11.9, 3.4, 4.5, 0], fe_eyes=[8, 6.85, 7.9, 6, 0], tw_hs=[8, 11.5, 3.9, 7, 0])
+def eyes():
+    """where a pair of glasses goes, and a shadow's red eyes: theirs have moved (eyewear_art's own finder looks for the old ones)"""
+    f = HERE + '/mod/src/main/resources/data/bmcompanion/eyes.json'; j = json.load(open(f)); j.update(EYES); [j.pop(k, None) for k in ('tl_head_c4', 'tl_head_c5', 'tl_head_c6')]; open(f, 'w').write('{\n' + ',\n'.join(f'{json.dumps(k)}: {json.dumps(v)}' for k, v in j.items()) + '\n}\n')
+def wings(rp):
+    """the Sovereign's wings, and the holy pair. (The owner, of the first go: "Pls try again ... They lost a lot with the visual revision": so not a box of them has moved. The Dread's are the Dread armor's own stuff now, plates with black between them, bone for the arms, red only where it's meant; the holy
+    ones' feathers lie in clean layers, dipped in gold. They were speckled all over, four times as fine)"""
+    import random
+    def pic(n, fn, k): im = Image.new('RGBA', (64, 64)); [im.paste(tuple(blockrig.h(fn(x, y))) + (255,), (x * k, y * k, x * k + k, y * k + k)) for y in range(64 // k) for x in range(64 // k)]; im.save(f'{rp}/assets/bm/textures/block/nw_{n}.png')
+    red = {(2, 5), (2, 6), (11, 1), (11, 2), (7, 10), (7, 11)}
+    pl = lambda x, y, c: c[0] if x % 5 == 4 or (y + (x // 5) * 2) % 6 == 5 else c[3] if (y + (x // 5) * 2) % 6 == 0 else c[2] if (y + (x // 5) * 2) % 6 < 3 else c[1]
+    pic('sovn_m', lambda x, y: ('#e0283a' if (x, y - 1) not in red else '#a01424') if (x, y) in red else pl(x, y, ('#050409', '#130f1a', '#1c1626', '#2f2540')), 4)
+    pic('sovn_t', lambda x, y: ('#ff4a50' if (x, y) == (6, 3) else '#c02030') if (x, y) in {(6, 3), (6, 4), (13, 9), (13, 10)} else pl(x, y, ('#0c0408', '#2a0c14', '#3e121e', '#5c1c2a')), 4)
+    pic('sovn_b', lambda x, y: ('#8a7a60', '#f0e6cc', '#d8cbaa', '#c4b592')[y % 4] if x % 8 != 7 else ('#75674f', '#cfc3a4', '#b8aa88', '#a39472')[y % 4], 4)
+    pic('sovn_r', lambda x, y: ('#8c1420', '#c81e2c', '#e8323c', '#c81e2c')[y % 4], 8); pic('sovn_l', lambda x, y: '#ff8078' if (x + y) % 4 == 0 else '#f04a50', 8); pic('sovn_i', lambda x, y: '#24202e' if x % 4 == 3 or y % 4 == 3 else '#6e6682' if y % 4 == 0 else '#463f56', 4)
+    pic('sovl_f', lambda x, y: ('#d6d2e2', '#f4f2fa', '#ffffff', '#fffdf6', '#e9e4d6', '#fffdf6', '#ffffff', '#dcd8e6')[x] if y % 4 != 3 else ('#c2bed2', '#dedae8', '#eceaf4', '#e6e2da', '#d6cfbc', '#e6e2da', '#eceaf4', '#c8c4d6')[x], 8)
+    pic('sovl_d', lambda x, y: ('#c4c0d4', '#dedaea', '#ebe8f4', '#efeaf0', '#d8d2d0', '#efeaf0', '#ebe8f4', '#cac6d8')[x] if y % 4 != 3 else ('#aeaac2', '#c8c4d8', '#d6d2e2', '#d2ccd2', '#c2bab2', '#d2ccd2', '#d6d2e2', '#b6b2c8')[x], 8)
+    pic('sovl_t', lambda x, y: ('#fff8e4', '#ffeebc', '#ffe08a', '#fccc58', '#f4b834', '#e6a01e', '#d48a12', '#bc740a')[y] if x not in (0, 7) else ('#f0e4c4', '#f0d898', '#ecc666', '#e2b03c', '#d49a20', '#c48412', '#b0700a', '#985c06')[y], 8)
+    pic('sovl_g', lambda x, y: ('#a87410', '#d89c1e', '#f4c440', '#ffe48a', '#f4c440', '#d89c1e')[y % 6] if x % 8 != 7 else '#8a5c0c', 4); pic('sovl_h', lambda x, y: ('#ffd860', '#fff2b0', '#ffffff', '#fff2b0')[y % 4], 8)
+    to = dict(ds_membrane='sovn_m', ds_membrane_t='sovn_t', ds_wbone='sovn_b', ds_horn_r='sovn_r', ds_red_l='sovn_l', ds_iron='sovn_i', dvn_feather='sovl_f', dvn_feather_d='sovl_d', dvn_ftip='sovl_t', dvn_gold='sovl_g', dvn_halo='sovl_h', dvn_halo_w='sovl_h'); M = f'{rp}/assets/bm/models/item/'; n = 0
+    for f in os.listdir(M):
+        if not re.fullmatch(r'(sov_wings(_holy)?_3d|sv[nl]_[a-z0-9_]+)\.json', f): continue
+        s = open(M + f).read(); q = re.sub(r'"bm:block/([a-z0-9_]+)"', lambda m: f'"bm:block/nw_{to[m[1]]}"' if m[1] in to else m[0], s); open(M + f, 'w').write(q); n += q != s
+    return n
 def apply(rp):
+    eyes()
     a = classic(rp); n = sum(f().write(rp, None) for f in RIGS.values()); t = trance(rp); new = faces(rp); M = f'{rp}/assets/bm/models/item/'; c = 0; rx = re.compile(r'"bm:block/([a-z0-9_]+)"')
     for f in os.listdir(M):
         if f.startswith(('old_', 'dsk_', 'dsh_')) or not f.endswith('.json'): continue
         s = open(M + f).read(); q = rx.sub(lambda m: f'"bm:block/nw_{m[1]}"' if m[1] in new else m[0], s)
         if q != s: open(M + f, 'w').write(q); c += 1
-    return f'minecrafty: {a} put by, {n} bodies, {t} trances, {len(new)} textures on {c} models, {dolls(rp)} dolls; ' + outfits(rp)
+    return f'minecrafty: {a} put by, {n} bodies, {t} trances, {len(new)} textures on {c} models, {dolls(rp)} dolls, {wings(rp)} wings; ' + outfits(rp)
 if __name__ == '__main__':
     sys.path.insert(0, HERE + '/tools')
     if 'check' in sys.argv: sys.exit(joints())
